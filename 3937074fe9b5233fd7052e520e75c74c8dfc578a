@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "f98ecb40_31b78af0",
+        "filename": "src/runtime/mkfuchsia.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 304,
+      "author": {
+        "id": 5165
+      },
+      "writtenOn": "2016-08-09T19:54:47Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "996a2f2c_a676e8e4",
+      "range": {
+        "startLine": 304,
+        "startChar": 2,
+        "endLine": 304,
+        "endChar": 42
+      },
+      "revId": "3937074fe9b5233fd7052e520e75c74c8dfc578a",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "996a2f2c_06afbc31",
         "filename": "src/runtime/mkfuchsia.go",
         "patchSetId": 1
@@ -36,6 +60,30 @@
       "writtenOn": "2016-08-09T18:08:33Z",
       "side": 1,
       "message": "Dead code?",
+      "range": {
+        "startLine": 312,
+        "startChar": 0,
+        "endLine": 323,
+        "endChar": 6
+      },
+      "revId": "3937074fe9b5233fd7052e520e75c74c8dfc578a",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "f98ecb40_71c1124d",
+        "filename": "src/runtime/mkfuchsia.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 323,
+      "author": {
+        "id": 5165
+      },
+      "writtenOn": "2016-08-09T19:54:47Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "996a2f2c_06afbc31",
       "range": {
         "startLine": 312,
         "startChar": 0,
