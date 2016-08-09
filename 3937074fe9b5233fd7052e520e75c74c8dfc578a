@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "996a2f2c_a676e8e4",
+        "filename": "src/runtime/mkfuchsia.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 304,
+      "author": {
+        "id": 5041
+      },
+      "writtenOn": "2016-08-09T18:08:33Z",
+      "side": 1,
+      "message": "Shouldn\u0027t this be a panic?",
+      "range": {
+        "startLine": 304,
+        "startChar": 2,
+        "endLine": 304,
+        "endChar": 42
+      },
+      "revId": "3937074fe9b5233fd7052e520e75c74c8dfc578a",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "996a2f2c_06afbc31",
+        "filename": "src/runtime/mkfuchsia.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 323,
+      "author": {
+        "id": 5041
+      },
+      "writtenOn": "2016-08-09T18:08:33Z",
+      "side": 1,
+      "message": "Dead code?",
+      "range": {
+        "startLine": 312,
+        "startChar": 0,
+        "endLine": 323,
+        "endChar": 6
+      },
+      "revId": "3937074fe9b5233fd7052e520e75c74c8dfc578a",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    }
+  ]
+}
