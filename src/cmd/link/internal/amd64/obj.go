@@ -105,6 +105,7 @@ func archinit() {
 	case obj.Hdarwin,
 		obj.Hdragonfly,
 		obj.Hfreebsd,
+		obj.Hfuchsia,
 		obj.Hlinux,
 		obj.Hnacl,
 		obj.Hnetbsd,
@@ -147,6 +148,7 @@ func archinit() {
 
 	case obj.Hlinux, /* elf64 executable */
 		obj.Hfreebsd,   /* freebsd */
+		obj.Hfuchsia,   /* fuchsia */
 		obj.Hnetbsd,    /* netbsd */
 		obj.Hopenbsd,   /* openbsd */
 		obj.Hdragonfly, /* dragonfly */

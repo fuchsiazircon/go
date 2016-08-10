@@ -718,6 +718,7 @@ const (
 	Hdarwin
 	Hdragonfly
 	Hfreebsd
+	Hfuchsia
 	Hlinux
 	Hnacl
 	Hnetbsd

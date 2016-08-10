@@ -46,6 +46,7 @@ var headers = []struct {
 	{"darwin", Hdarwin},
 	{"dragonfly", Hdragonfly},
 	{"freebsd", Hfreebsd},
+	{"fuchsia", Hfuchsia},
 	{"linux", Hlinux},
 	{"android", Hlinux}, // must be after "linux" entry or else headstr(Hlinux) == "android"
 	{"nacl", Hnacl},

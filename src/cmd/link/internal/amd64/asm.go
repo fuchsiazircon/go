@@ -661,6 +661,7 @@ func asmb() {
 
 	case obj.Hlinux,
 		obj.Hfreebsd,
+		obj.Hfuchsia,
 		obj.Hnetbsd,
 		obj.Hopenbsd,
 		obj.Hdragonfly,
@@ -692,6 +693,7 @@ func asmb() {
 
 		case obj.Hlinux,
 			obj.Hfreebsd,
+			obj.Hfuchsia,
 			obj.Hnetbsd,
 			obj.Hopenbsd,
 			obj.Hdragonfly,
@@ -776,6 +778,7 @@ func asmb() {
 
 	case obj.Hlinux,
 		obj.Hfreebsd,
+		obj.Hfuchsia,
 		obj.Hnetbsd,
 		obj.Hopenbsd,
 		obj.Hdragonfly,

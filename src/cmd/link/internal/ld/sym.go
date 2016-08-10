@@ -45,6 +45,7 @@ var headers = []struct {
 	{"darwin", obj.Hdarwin},
 	{"dragonfly", obj.Hdragonfly},
 	{"freebsd", obj.Hfreebsd},
+	{"fuchsia", obj.Hfuchsia},
 	{"linux", obj.Hlinux},
 	{"android", obj.Hlinux}, // must be after "linux" entry or else headstr(Hlinux) == "android"
 	{"nacl", obj.Hnacl},
@@ -113,6 +114,9 @@ func linknew(arch *sys.Arch) *Link {
 		} else {
 			ctxt.Tlsoffset = -1 * ctxt.Arch.PtrSize
 		}
+
+	case obj.Hfuchsia:
+		ctxt.Tlsoffset = -1 * ctxt.Arch.PtrSize
 
 	case obj.Hnacl:
 		switch ctxt.Arch.Family {

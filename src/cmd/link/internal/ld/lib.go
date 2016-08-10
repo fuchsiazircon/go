@@ -1271,6 +1271,9 @@ func hostlink() {
 	if HEADTYPE == obj.Hwindows {
 		argv = append(argv, peimporteddlls()...)
 	}
+	if HEADTYPE == obj.Hfuchsia {
+		argv = append(argv, "-lruntime", "-lmagenta", "-lmxio")
+	}
 
 	if Debug['v'] != 0 {
 		fmt.Fprintf(Bso, "host link:")
