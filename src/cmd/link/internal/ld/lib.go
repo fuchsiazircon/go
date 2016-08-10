@@ -1314,6 +1314,9 @@ func (ctxt *Link) hostlink() {
 		argv = append(argv, "-Wl,--start-group", "-lmingwex", "-lmingw32", "-Wl,--end-group")
 		argv = append(argv, peimporteddlls()...)
 	}
+	if Headtype == obj.Hfuchsia {
+		argv = append(argv, "-lruntime", "-lmagenta", "-lmxio")
+	}
 
 	if ctxt.Debugvlog != 0 {
 		ctxt.Logf("%5.2f host link:", Cputime())
