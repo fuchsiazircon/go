@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "7ebc8197_f04e1896",
+        "filename": "src/runtime/asm_amd64.s",
+        "patchSetId": 1
+      },
+      "lineNbr": 119,
+      "author": {
+        "id": 5041
+      },
+      "writtenOn": "2016-08-11T23:48:42Z",
+      "side": 1,
+      "message": "Aren\u0027t you pushing \"DI\" twice? You push it here, and as the first op in runtime.settls.",
+      "range": {
+        "startLine": 119,
+        "startChar": 8,
+        "endLine": 119,
+        "endChar": 10
+      },
+      "revId": "8f1391365377e69868d3aa5ef572d88b6735bbb4",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    }
+  ]
+}
