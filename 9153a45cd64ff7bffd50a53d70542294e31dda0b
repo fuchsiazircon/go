@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "7ee9e168_9f3eace0",
+        "filename": "misc/fuchsia/README",
+        "patchSetId": 1
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 5041
+      },
+      "writtenOn": "2016-08-11T19:31:41Z",
+      "side": 1,
+      "message": "The manifest README instructions didn\u0027t specify where the SDK should be located -- you happened to place it in \"buildtools\". Is that a requirement?",
+      "range": {
+        "startLine": 9,
+        "startChar": 40,
+        "endLine": 9,
+        "endChar": 59
+      },
+      "revId": "9153a45cd64ff7bffd50a53d70542294e31dda0b",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    }
+  ]
+}
