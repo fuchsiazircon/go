@@ -22,6 +22,30 @@
       "revId": "9153a45cd64ff7bffd50a53d70542294e31dda0b",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "1eb1c5f1_b74e2895",
+        "filename": "misc/fuchsia/README",
+        "patchSetId": 1
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 5375
+      },
+      "writtenOn": "2016-08-12T12:58:33Z",
+      "side": 1,
+      "message": "If you follow the \"Creating a new checkout\" steps, it drops the SDK here. (I believe it\u0027s a pre-built version.)",
+      "parentUuid": "7ee9e168_9f3eace0",
+      "range": {
+        "startLine": 9,
+        "startChar": 40,
+        "endLine": 9,
+        "endChar": 59
+      },
+      "revId": "9153a45cd64ff7bffd50a53d70542294e31dda0b",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
     }
   ]
 }
