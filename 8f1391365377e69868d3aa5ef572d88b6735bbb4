@@ -22,6 +22,30 @@
       "revId": "8f1391365377e69868d3aa5ef572d88b6735bbb4",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "1eb1c5f1_372a1893",
+        "filename": "src/runtime/asm_amd64.s",
+        "patchSetId": 1
+      },
+      "lineNbr": 119,
+      "author": {
+        "id": 5165
+      },
+      "writtenOn": "2016-08-12T13:03:49Z",
+      "side": 1,
+      "message": "Done.\n\n(This was a leftover of a more complex settls function, that may be coming back soon.)",
+      "parentUuid": "7ebc8197_f04e1896",
+      "range": {
+        "startLine": 119,
+        "startChar": 8,
+        "endLine": 119,
+        "endChar": 10
+      },
+      "revId": "8f1391365377e69868d3aa5ef572d88b6735bbb4",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
     }
   ]
 }
