@@ -22,6 +22,30 @@
       "revId": "22397c224fdf84866360f112b67c7f5e11721f33",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "3b3dbbbd_dfb307e3",
+        "filename": "src/internal/syscall/fuchsia/syscalls_fuchsia_amd64.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 29,
+      "author": {
+        "id": 5165
+      },
+      "writtenOn": "2016-08-16T10:40:46Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3bd93b0e_90cb14bc",
+      "range": {
+        "startLine": 29,
+        "startChar": 2,
+        "endLine": 29,
+        "endChar": 3
+      },
+      "revId": "22397c224fdf84866360f112b67c7f5e11721f33",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
     }
   ]
 }
