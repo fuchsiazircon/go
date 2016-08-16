@@ -129,10 +129,15 @@ type MxioPacket struct {
 	Reserved  uint32
 }
 
+type MxioProtocol uint32
+
 // All available MXIO protocols
 const (
-	ProtoclUndefined = iota
+	ProtocolUndefined = MxioProtocol(iota)
+	// The PIPE protocol uses message ports as simple, no-flow-control io pipes.
 	ProtocolPipe
+	// The REMOTEIO protocol uses message ports to implement synchronous remoting of
+	// read/write/close operations.
 	ProtocolRemote
 )
 
