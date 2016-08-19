@@ -313,7 +313,7 @@ func (mode *BuildMode) Set(s string) error {
 		*mode = BuildmodeExe
 	case "pie":
 		switch goos {
-		case "android", "linux":
+		case "android", "fuchsia", "linux":
 		default:
 			return badmode()
 		}
