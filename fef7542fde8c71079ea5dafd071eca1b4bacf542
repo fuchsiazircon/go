@@ -1,0 +1,55 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "bb1d2b4f_3849b165",
+        "filename": "src/internal/syscall/fuchsia/handle.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 42,
+      "author": {
+        "id": 5165
+      },
+      "writtenOn": "2016-08-19T09:33:26Z",
+      "side": 1,
+      "message": "runtime.KeepAlive(handles)",
+      "revId": "fef7542fde8c71079ea5dafd071eca1b4bacf542",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "bb1d2b4f_f86639f3",
+        "filename": "src/internal/syscall/fuchsia/handle.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 66,
+      "author": {
+        "id": 5165
+      },
+      "writtenOn": "2016-08-19T09:33:26Z",
+      "side": 1,
+      "message": "add after Sys_message_read:\n\nruntime.KeepAlive(dataPtr)\nruntime.KeepAlive(handlePtr)",
+      "revId": "fef7542fde8c71079ea5dafd071eca1b4bacf542",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "bb1d2b4f_184cf574",
+        "filename": "src/internal/syscall/fuchsia/handle.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 78,
+      "author": {
+        "id": 5165
+      },
+      "writtenOn": "2016-08-19T09:33:26Z",
+      "side": 1,
+      "message": "status :\u003d Sys_message_write(...)\nruntime.KeepAlive(dataPtr)\nruntime.KeepAlive(handlePtr)\nreturn status",
+      "revId": "fef7542fde8c71079ea5dafd071eca1b4bacf542",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    }
+  ]
+}
