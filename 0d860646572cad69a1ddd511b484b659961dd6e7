@@ -1,0 +1,55 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "bb1d2b4f_937fe6bb",
+        "filename": "src/internal/syscall/fuchsia/dispatcher.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 2,
+      "author": {
+        "id": 5165
+      },
+      "writtenOn": "2016-08-19T16:52:43Z",
+      "side": 1,
+      "message": "Unusual license formatting.",
+      "revId": "0d860646572cad69a1ddd511b484b659961dd6e7",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "bb1d2b4f_b384e2ba",
+        "filename": "src/internal/syscall/fuchsia/dispatcher.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 5165
+      },
+      "writtenOn": "2016-08-19T16:52:43Z",
+      "side": 1,
+      "message": "// A DispatcherCallback is called ...",
+      "revId": "0d860646572cad69a1ddd511b484b659961dd6e7",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "bb1d2b4f_3ef7d9c1",
+        "filename": "src/internal/syscall/fuchsia/dispatcher.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 158,
+      "author": {
+        "id": 5165
+      },
+      "writtenOn": "2016-08-19T16:52:43Z",
+      "side": 1,
+      "message": "Yes.\n\nI think the straightforward thing to do here is to number the handlers, and instead of providing the kernel with a pointer, provide it with the number.\n\nThat is, flip the handlers map around: map[int64]*handler, and add a nextHandleID field to be guarded by the same mutex.",
+      "revId": "0d860646572cad69a1ddd511b484b659961dd6e7",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    }
+  ]
+}
