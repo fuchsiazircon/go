@@ -1,0 +1,106 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "25de7af7_b27c1ec0",
+        "filename": "src/internal/syscall/fuchsia/mxio/mxio.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 5165
+      },
+      "writtenOn": "2016-08-25T17:14:57Z",
+      "side": 1,
+      "message": "Add package docs:\n\n// Package mxio ...\n\nIn particular, include the path to the mxio header in the magenta repository.",
+      "revId": "0949cc9c4de4c044371c6f074367d5599100f47b",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "25de7af7_d250c234",
+        "filename": "src/internal/syscall/fuchsia/mxio/mxio.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 5165
+      },
+      "writtenOn": "2016-08-25T17:14:57Z",
+      "side": 1,
+      "message": "MXIO",
+      "revId": "0949cc9c4de4c044371c6f074367d5599100f47b",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "25de7af7_323caee2",
+        "filename": "src/internal/syscall/fuchsia/mxio/mxio.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 5165
+      },
+      "writtenOn": "2016-08-25T17:14:57Z",
+      "side": 1,
+      "message": "fuchsia.Status should implement the error interface, and these methods should return error.\n\nIn part because this is typical Go style, and in part because it means this is an io.Reader, io.Writer, etc.",
+      "revId": "0949cc9c4de4c044371c6f074367d5599100f47b",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "25de7af7_9298fa10",
+        "filename": "src/internal/syscall/fuchsia/mxio/rio/client.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 5165
+      },
+      "writtenOn": "2016-08-25T17:14:57Z",
+      "side": 1,
+      "message": "// Package rio ...",
+      "revId": "0949cc9c4de4c044371c6f074367d5599100f47b",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "25de7af7_92255ab1",
+        "filename": "src/internal/syscall/fuchsia/mxio/rio/message.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 52,
+      "author": {
+        "id": 5165
+      },
+      "writtenOn": "2016-08-25T17:14:57Z",
+      "side": 1,
+      "message": "The int64 throws this into question. (Otherwise a bunch of 4-byte fields pack as C would expect.)",
+      "revId": "0949cc9c4de4c044371c6f074367d5599100f47b",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "25de7af7_72147652",
+        "filename": "src/internal/syscall/fuchsia/mxio/rio/server.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 5165
+      },
+      "writtenOn": "2016-08-25T17:14:57Z",
+      "side": 1,
+      "message": "The piping style isn\u0027t used in Go comments, just use the name. E.g. \"from the handle h.\"",
+      "revId": "0949cc9c4de4c044371c6f074367d5599100f47b",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    }
+  ]
+}
