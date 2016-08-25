@@ -8,6 +8,8 @@
 package rio
 
 import (
+	"sync/atomic"
+
 	"internal/syscall/fuchsia"
 	"internal/syscall/fuchsia/mxio"
 )
@@ -15,9 +17,10 @@ import (
 // RemoteIO is an object which manages file-like operations on a remote object, accessible through a
 // handle.
 type RemoteIO struct {
-	h     fuchsia.Handle // Message pipe handle for the RPC
-	e     fuchsia.Handle // Event handle for device state signals
-	flags uint32
+	h        fuchsia.Handle // Message pipe handle for the RPC
+	e        fuchsia.Handle // Event handle for device state signals
+	flags    uint32
+	refcount int32 // Count of references to this file
 }
 
 // New returns a new RemoteIO object
@@ -30,6 +33,21 @@ func New(handle []fuchsia.Handle) (*RemoteIO, error) {
 		r.e = handle[1]
 	}
 	return r, nil
+}
+
+func (r *RemoteIO) Acquire() {
+	atomic.AddInt32(&r.refcount, 1)
+}
+
+func (r *RemoteIO) Release() bool {
+	refcount := atomic.AddInt32(&r.refcount, -1)
+	if refcount < 0 {
+		panic("Invalid refcount")
+	}
+	if refcount == 0 {
+		return true
+	}
+	return false
 }
 
 // txn completes the client-side part of the RIO transaction.

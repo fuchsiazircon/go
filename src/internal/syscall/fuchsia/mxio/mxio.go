@@ -25,6 +25,10 @@ type MXIO interface {
 	Clone() ([]fuchsia.Handle, error)
 	Ioctl(op uint32, in []byte) ([]byte, []fuchsia.Handle, error)
 	// TODO(smklein): Add missing ops, like "Misc" and "Wait"
+
+	// Keep track of the number of references to this MXIO object
+	Acquire()
+	Release() (close bool)
 }
 
 const (
