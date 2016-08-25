@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "25de7af7_b5c4083f",
+        "filename": "src/internal/syscall/fuchsia/mxio/mxio.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 5041
+      },
+      "writtenOn": "2016-08-25T19:04:32Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "25de7af7_b27c1ec0",
+      "revId": "0949cc9c4de4c044371c6f074367d5599100f47b",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "25de7af7_d250c234",
         "filename": "src/internal/syscall/fuchsia/mxio/mxio.go",
         "patchSetId": 5
@@ -30,6 +48,24 @@
       "writtenOn": "2016-08-25T17:14:57Z",
       "side": 1,
       "message": "MXIO",
+      "revId": "0949cc9c4de4c044371c6f074367d5599100f47b",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "25de7af7_75f8e078",
+        "filename": "src/internal/syscall/fuchsia/mxio/mxio.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 5041
+      },
+      "writtenOn": "2016-08-25T19:04:32Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "25de7af7_d250c234",
       "revId": "0949cc9c4de4c044371c6f074367d5599100f47b",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
       "unresolved": false
@@ -53,6 +89,24 @@
     },
     {
       "key": {
+        "uuid": "25de7af7_d89ea1fe",
+        "filename": "src/internal/syscall/fuchsia/mxio/mxio.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 5041
+      },
+      "writtenOn": "2016-08-25T19:04:32Z",
+      "side": 1,
+      "message": "Done. I may later further reduce the number of functions in internal/syscall/fuchsia that return \"fuchsia.Status\", since I find the combination of \"valid\" return values with error codes really confusing in Magenta.",
+      "parentUuid": "25de7af7_323caee2",
+      "revId": "0949cc9c4de4c044371c6f074367d5599100f47b",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "25de7af7_9298fa10",
         "filename": "src/internal/syscall/fuchsia/mxio/rio/client.go",
         "patchSetId": 5
@@ -64,6 +118,24 @@
       "writtenOn": "2016-08-25T17:14:57Z",
       "side": 1,
       "message": "// Package rio ...",
+      "revId": "0949cc9c4de4c044371c6f074367d5599100f47b",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "25de7af7_783695e8",
+        "filename": "src/internal/syscall/fuchsia/mxio/rio/client.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 5041
+      },
+      "writtenOn": "2016-08-25T19:04:32Z",
+      "side": 1,
+      "message": "Done (also for dispatcher)",
+      "parentUuid": "25de7af7_9298fa10",
       "revId": "0949cc9c4de4c044371c6f074367d5599100f47b",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
       "unresolved": false
@@ -87,6 +159,24 @@
     },
     {
       "key": {
+        "uuid": "25de7af7_785f751e",
+        "filename": "src/internal/syscall/fuchsia/mxio/rio/message.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 52,
+      "author": {
+        "id": 5041
+      },
+      "writtenOn": "2016-08-25T19:04:32Z",
+      "side": 1,
+      "message": "Yeah, I\u0027m leaving this TODO here since I don\u0027t have a mechanism to communicate with the Magenta C interface (yet). I\u0027ll sort out padding once I can test everything -- though this might include adding padding pragmas on the Magenta side of the codebase.",
+      "parentUuid": "25de7af7_92255ab1",
+      "revId": "0949cc9c4de4c044371c6f074367d5599100f47b",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "25de7af7_72147652",
         "filename": "src/internal/syscall/fuchsia/mxio/rio/server.go",
         "patchSetId": 5
@@ -98,6 +188,24 @@
       "writtenOn": "2016-08-25T17:14:57Z",
       "side": 1,
       "message": "The piping style isn\u0027t used in Go comments, just use the name. E.g. \"from the handle h.\"",
+      "revId": "0949cc9c4de4c044371c6f074367d5599100f47b",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "25de7af7_18b6693e",
+        "filename": "src/internal/syscall/fuchsia/mxio/rio/server.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 5041
+      },
+      "writtenOn": "2016-08-25T19:04:32Z",
+      "side": 1,
+      "message": "Bummer. I find the piping style makes comments so much easier to read.\n\nFixed (here and elsewhere in internal/syscall/fuchsia where I let it slip in)",
+      "parentUuid": "25de7af7_72147652",
       "revId": "0949cc9c4de4c044371c6f074367d5599100f47b",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
       "unresolved": false
