@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "25bd9ae6_40e1e4c1",
+        "filename": "src/cmd/go/pkg.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 859,
+      "author": {
+        "id": 5041
+      },
+      "writtenOn": "2016-08-26T20:42:06Z",
+      "side": 1,
+      "message": "Is our behavior here extremely fuchsia-specific? Shouldn\u0027t we depend on \"internal/syscall/\" + GOOS (or that equivalent)?",
+      "range": {
+        "startLine": 859,
+        "startChar": 168,
+        "endLine": 859,
+        "endChar": 175
+      },
+      "revId": "cb82c3eeab6b1eb5199a6ce7e3ea89204d1de429",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "25bd9ae6_e009188c",
+        "filename": "src/runtime/sys_manual_fuchsia_amd64.s",
+        "patchSetId": 1
+      },
+      "lineNbr": 57,
+      "author": {
+        "id": 5041
+      },
+      "writtenOn": "2016-08-26T20:42:06Z",
+      "side": 1,
+      "message": "What\u0027s blocking us from doing this right now?",
+      "range": {
+        "startLine": 57,
+        "startChar": 4,
+        "endLine": 57,
+        "endChar": 8
+      },
+      "revId": "cb82c3eeab6b1eb5199a6ce7e3ea89204d1de429",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    }
+  ]
+}
