@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "e58b8231_8d1821d3",
+        "filename": "src/runtime/stubs_fuchsia_amd64.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 6,
+      "author": {
+        "id": 5041
+      },
+      "writtenOn": "2016-08-26T17:06:34Z",
+      "side": 1,
+      "message": "This isn\u0027t super-specific to this CL, but just wondering: What\u0027s the long-term plan for using these stubs / syscalls in \"internal/syscall/fuchsia\"? We had been copying this file and making chunks of it public. Ideally, updating syscall information shouldn\u0027t involve a manual copy/modification of any files.",
+      "range": {
+        "startLine": 6,
+        "startChar": 0,
+        "endLine": 6,
+        "endChar": 42
+      },
+      "revId": "4e4ea7966e8fb6e603a433a73b50499cbb38d5e1",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    }
+  ]
+}
