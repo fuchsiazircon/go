@@ -1565,6 +1565,11 @@ func SafeArg(name string) bool {
 
 // LinkerDeps returns the list of linker-induced dependencies for main package p.
 func LinkerDeps(p *Package) []string {
+	// Don't add deps to Fuchsia internal syscall stuff.
+	if p.ImportPath == "internal/syscall/fuchsia" {
+		return []string{}
+	}
+
 	// Everything links runtime.
 	deps := []string{"runtime"}
 
