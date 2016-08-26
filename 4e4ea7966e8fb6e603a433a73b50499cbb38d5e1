@@ -22,6 +22,24 @@
       "revId": "4e4ea7966e8fb6e603a433a73b50499cbb38d5e1",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "25bd9ae6_776830f0",
+        "filename": "src/runtime/stubs_fuchsia_amd64.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 6,
+      "author": {
+        "id": 5165
+      },
+      "writtenOn": "2016-08-26T18:11:55Z",
+      "side": 1,
+      "message": "The plan is to make the runtime package depend on the internal/syscall/fuchsia package. I\u0027ve been putting it off because down the road it will cause some problems with tests, but as I need to update that package anyway I\u0027ll try it now.",
+      "parentUuid": "e58b8231_8d1821d3",
+      "revId": "4e4ea7966e8fb6e603a433a73b50499cbb38d5e1",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
     }
   ]
 }
