@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "25bd9ae6_2042709b",
+        "filename": "src/internal/syscall/fuchsia/syscalls_fuchsia_amd64.s",
+        "patchSetId": 1
+      },
+      "lineNbr": 305,
+      "author": {
+        "id": 5041
+      },
+      "writtenOn": "2016-08-26T20:49:48Z",
+      "side": 0,
+      "message": "This still seems like a potentially blocking syscall to me. If N gothreads are running on 1 OS-level thread, and this call blocks, won\u0027t all gothreads block? Isn\u0027t that a problem? Why are we removing these calls into the runtime?\n\nIf this is a temporary fix, can we leave a comment?",
+      "range": {
+        "startLine": 305,
+        "startChar": 6,
+        "endLine": 305,
+        "endChar": 26
+      },
+      "revId": "cb82c3eeab6b1eb5199a6ce7e3ea89204d1de429",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    }
+  ]
+}
