@@ -25,6 +25,24 @@
     },
     {
       "key": {
+        "uuid": "65ecf20a_314bf088",
+        "filename": "src/cmd/go/pkg.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 859,
+      "author": {
+        "id": 5165
+      },
+      "writtenOn": "2016-08-27T01:55:37Z",
+      "side": 1,
+      "message": "Fuchsia is actually unusual here. Other OSs don\u0027t need so much machinery, so this is a special case.",
+      "parentUuid": "25bd9ae6_40e1e4c1",
+      "revId": "cb82c3eeab6b1eb5199a6ce7e3ea89204d1de429",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "25bd9ae6_e009188c",
         "filename": "src/runtime/sys_manual_fuchsia_amd64.s",
         "patchSetId": 1
@@ -42,6 +60,24 @@
         "endLine": 57,
         "endChar": 8
       },
+      "revId": "cb82c3eeab6b1eb5199a6ce7e3ea89204d1de429",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "65ecf20a_514e7498",
+        "filename": "src/runtime/sys_manual_fuchsia_amd64.s",
+        "patchSetId": 1
+      },
+      "lineNbr": 57,
+      "author": {
+        "id": 5165
+      },
+      "writtenOn": "2016-08-27T01:55:37Z",
+      "side": 1,
+      "message": "This syntax doesn\u0027t work. The assembler chokes on the \u0027/\u0027 in the package path. We can bounce through a linked symbol, which I\u0027ll do in a followup CL.",
+      "parentUuid": "25bd9ae6_e009188c",
       "revId": "cb82c3eeab6b1eb5199a6ce7e3ea89204d1de429",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
       "unresolved": false
