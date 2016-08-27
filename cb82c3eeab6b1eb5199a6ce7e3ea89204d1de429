@@ -22,6 +22,24 @@
       "revId": "cb82c3eeab6b1eb5199a6ce7e3ea89204d1de429",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "65ecf20a_51a67405",
+        "filename": "src/internal/syscall/fuchsia/syscalls_fuchsia_amd64.s",
+        "patchSetId": 1
+      },
+      "lineNbr": 305,
+      "author": {
+        "id": 5165
+      },
+      "writtenOn": "2016-08-27T14:35:14Z",
+      "side": 0,
+      "message": "It definitely is a blocking syscall, but it\u0027s a special one. The way futexes are used in the runtime, the goroutine calling futexwait is already setup with the intention of blocking.\n\nFor comparison, see how futexsleep is implemented in runtime/os_linux.go, where it makes a direct syscall.",
+      "parentUuid": "25bd9ae6_2042709b",
+      "revId": "cb82c3eeab6b1eb5199a6ce7e3ea89204d1de429",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
     }
   ]
 }
