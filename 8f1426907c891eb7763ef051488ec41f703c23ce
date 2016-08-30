@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "718af9dc_c7bd7223",
+        "filename": "src/runtime/cgo/gcc_fuchsia_amd64.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 59,
+      "author": {
+        "id": 5375
+      },
+      "writtenOn": "2016-08-30T21:28:28Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "718af9dc_44164057",
+      "range": {
+        "startLine": 57,
+        "startChar": 0,
+        "endLine": 59,
+        "endChar": 10
+      },
+      "revId": "8f1426907c891eb7763ef051488ec41f703c23ce",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "718af9dc_2433fc1b",
         "filename": "src/runtime/cgo/gcc_mxio.c",
         "patchSetId": 1
@@ -36,6 +60,30 @@
       "writtenOn": "2016-08-30T20:55:02Z",
       "side": 1,
       "message": "Does this imply that we\u0027ll have an unused fd table (including handles to things like stdin/out/err) in C which we will ignore for the lifetime of Go programs running on Fuchsia?\n\nOr are we planning on sharing that between Go and C as well?",
+      "range": {
+        "startLine": 19,
+        "startChar": 35,
+        "endLine": 20,
+        "endChar": 16
+      },
+      "revId": "8f1426907c891eb7763ef051488ec41f703c23ce",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "718af9dc_0746fa49",
+        "filename": "src/runtime/cgo/gcc_mxio.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 5375
+      },
+      "writtenOn": "2016-08-30T21:28:28Z",
+      "side": 1,
+      "message": "Yes. I\u0027m not too worried about the shared fd table except for stdio. (I can\u0027t think of any significant code in Go that actually shares an fd value across the cgo boundary.)\n\nMy crude plan for stdio is to make a msgpipe, write some C to glue one end of the msgpipe onto stdio in C, and then use it as the stdio endpoint here in Go. But besides fmt.Printf I don\u0027t think it matters much, I\u0027m much more concerned with FS access, and the only weakness of this strategy is CWD.\n\n(I\u0027m considering adding a callback to the C library for CWD changes, but I want to think more on it before asking the magenta folks for a hack.)",
+      "parentUuid": "718af9dc_2433fc1b",
       "range": {
         "startLine": 19,
         "startChar": 35,
