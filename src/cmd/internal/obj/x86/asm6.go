@@ -2350,9 +2350,11 @@ func prefixof(ctxt *obj.Link, a *obj.Addr) int {
 					return 0x64 // FS
 				}
 
+			case objabi.Hfuchsia:
+				log.Fatalf("unknown TLS base register, fuchsia requires PIC code")
+
 			case objabi.Hdragonfly,
 				objabi.Hfreebsd,
-				objabi.Hfuchsia,
 				objabi.Hnetbsd,
 				objabi.Hopenbsd,
 				objabi.Hsolaris:
@@ -5000,6 +5002,9 @@ func (ab *AsmBuf) doasm(ctxt *obj.Link, cursym *obj.LSym, p *obj.Prog) {
 						r.Siz = 4
 						r.Add = -4
 						ab.PutInt32(0)
+
+					case objabi.Hfuchsia:
+						log.Fatalf("unknown TLS base register, fuchsia requires PIC code")
 
 					case objabi.Hplan9:
 						pp.From = obj.Addr{}
