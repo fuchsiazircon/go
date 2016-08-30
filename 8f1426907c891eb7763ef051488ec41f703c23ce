@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "718af9dc_44164057",
+        "filename": "src/runtime/cgo/gcc_fuchsia_amd64.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 59,
+      "author": {
+        "id": 5041
+      },
+      "writtenOn": "2016-08-30T20:55:02Z",
+      "side": 1,
+      "message": "What\u0027s going on here? Two returns?",
+      "range": {
+        "startLine": 57,
+        "startChar": 0,
+        "endLine": 59,
+        "endChar": 10
+      },
+      "revId": "8f1426907c891eb7763ef051488ec41f703c23ce",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "718af9dc_2433fc1b",
+        "filename": "src/runtime/cgo/gcc_mxio.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 5041
+      },
+      "writtenOn": "2016-08-30T20:55:02Z",
+      "side": 1,
+      "message": "Does this imply that we\u0027ll have an unused fd table (including handles to things like stdin/out/err) in C which we will ignore for the lifetime of Go programs running on Fuchsia?\n\nOr are we planning on sharing that between Go and C as well?",
+      "range": {
+        "startLine": 19,
+        "startChar": 35,
+        "endLine": 20,
+        "endChar": 16
+      },
+      "revId": "8f1426907c891eb7763ef051488ec41f703c23ce",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    }
+  ]
+}
