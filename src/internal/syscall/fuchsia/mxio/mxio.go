@@ -24,7 +24,27 @@ type MXIO interface {
 	Open(path string, flags int32, mode uint32) (MXIO, error)
 	Clone() ([]fuchsia.Handle, error)
 	Ioctl(op uint32, in []byte) ([]byte, []fuchsia.Handle, error)
-	// TODO(smklein): Add missing ops, like "Misc" and "Wait"
+	// Readdir returns some number of bytes, consisting of one or more "Dirent" structures
+	Readdir() ([]byte, error)
+	Stat() (*Attr, error)
+	Unlink(path string) error
+	// TODO(smklein): Add missing ops, like "Wait"
+}
+
+// VFS types which are converted to a byte array and transferred over mxio.
+// Definitions from Magenta's VFS layer.
+
+type Dirent struct {
+	size uint32
+	ty   uint32
+	name [ChunkSize - 8]byte // In C, this field is "char name[0]"
+}
+
+type Attr struct {
+	Mode     uint32
+	Reserved uint32
+	Inode    uint64
+	Size     uint64
 }
 
 const (

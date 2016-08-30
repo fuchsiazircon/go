@@ -8,6 +8,8 @@
 package rio
 
 import (
+	"unsafe"
+
 	"internal/syscall/fuchsia"
 	"internal/syscall/fuchsia/mxio"
 )
@@ -308,4 +310,47 @@ func (r *RemoteIO) Ioctl(op uint32, in []byte) ([]byte, []fuchsia.Handle, error)
 		msg.DiscardHandles()
 		return msg.Data[:msg.Datalen], nil, nil
 	}
+}
+
+func (r *RemoteIO) Readdir() ([]byte, error) {
+	var msg Msg
+	msg.SetOp(OpReaddir)
+	msg.Arg = MessageChunkSize
+	if _, err := r.txn(&msg); err != nil {
+		return nil, err
+	}
+	msg.DiscardHandles()
+	if msg.Datalen > MessageChunkSize {
+		return nil, fuchsia.ErrIO
+	}
+	return msg.Data[:msg.Datalen], nil
+}
+
+func (r *RemoteIO) Unlink(path string) error {
+	var msg Msg
+	msg.SetOp(OpUnlink)
+	msg.Datalen = uint32(len(path))
+	copy(msg.Data[:], path)
+	if _, err := r.txn(&msg); err != nil {
+		return err
+	}
+	msg.DiscardHandles()
+	if msg.Datalen != 0 {
+		return fuchsia.ErrIO
+	}
+	return nil
+}
+
+func (r *RemoteIO) Stat() (*mxio.Attr, error) {
+	var msg Msg
+	msg.SetOp(OpStat)
+	msg.Arg = MessageChunkSize
+	if _, err := r.txn(&msg); err != nil {
+		return nil, err
+	}
+	msg.DiscardHandles()
+	if msg.Datalen != uint32(unsafe.Sizeof(mxio.Attr{})) {
+		return nil, fuchsia.ErrIO
+	}
+	return (*mxio.Attr)(unsafe.Pointer(&msg.Data[0])), nil
 }
