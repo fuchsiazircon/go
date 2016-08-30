@@ -24,7 +24,27 @@ type MXIO interface {
 	Open(path string, flags int32, mode uint32) (MXIO, error)
 	Clone() ([]fuchsia.Handle, error)
 	Ioctl(op uint32, in []byte) ([]byte, []fuchsia.Handle, error)
-	// TODO(smklein): Add missing ops, like "Misc" and "Wait"
+	// Readdir returns some number of bytes, consisting of one or more "Dirent" structures
+	Readdir() ([]byte, error)
+	Stat() (*Attr, error)
+	Unlink(path string) error
+	// TODO(smklein): Add missing ops, like "Wait"
+}
+
+// VFS types which are converted to a byte array and transferred over mxio.
+// Definitions from Magenta's VFS layer.
+
+type Dirent struct {
+	size uint32
+	ty   uint32
+	name [0]byte // XXX This limit is arbitrary? In C, is "char name[0]"
+}
+
+type Attr struct {
+	mode     uint32
+	reserved uint32
+	inode    uint64
+	size     uint64
 }
 
 const (
