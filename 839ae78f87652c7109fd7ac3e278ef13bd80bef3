@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "c5967ec8_06ff1b51",
+        "filename": "src/cmd/link/internal/ld/elf.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 2217,
+      "author": {
+        "id": 5041
+      },
+      "writtenOn": "2016-08-30T18:15:33Z",
+      "side": 1,
+      "message": "Not using \"Thearch.Fuchsiadynld\" ?",
+      "range": {
+        "startLine": 2217,
+        "startChar": 18,
+        "endLine": 2217,
+        "endChar": 31
+      },
+      "revId": "839ae78f87652c7109fd7ac3e278ef13bd80bef3",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "c5967ec8_0651db68",
+        "filename": "src/runtime/asm_amd64.s",
+        "patchSetId": 1
+      },
+      "lineNbr": 118,
+      "author": {
+        "id": 5041
+      },
+      "writtenOn": "2016-08-30T18:15:33Z",
+      "side": 1,
+      "message": "Isn\u0027t \"get_tls(BX)\" equivalent to \"MOVQ TLS, BX\"? Doesn\u0027t that make this line pointless, since BX will be overwritten?",
+      "range": {
+        "startLine": 118,
+        "startChar": 1,
+        "endLine": 118,
+        "endChar": 13
+      },
+      "revId": "839ae78f87652c7109fd7ac3e278ef13bd80bef3",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "c5967ec8_c66d3335",
+        "filename": "src/runtime/asm_amd64.s",
+        "patchSetId": 1
+      },
+      "lineNbr": 121,
+      "author": {
+        "id": 5041
+      },
+      "writtenOn": "2016-08-30T18:15:33Z",
+      "side": 1,
+      "message": "Aren\u0027t we overwriting AX on the next line? What\u0027s the point of this instruction?",
+      "range": {
+        "startLine": 121,
+        "startChar": 1,
+        "endLine": 121,
+        "endChar": 13
+      },
+      "revId": "839ae78f87652c7109fd7ac3e278ef13bd80bef3",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    }
+  ]
+}
