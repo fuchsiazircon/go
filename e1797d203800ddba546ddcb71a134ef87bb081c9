@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "c5967ec8_4303d519",
+        "filename": "src/internal/syscall/fuchsia/mxio/rio/client.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 100,
+      "author": {
+        "id": 5165
+      },
+      "writtenOn": "2016-08-30T17:20:18Z",
+      "side": 1,
+      "message": "perhaps make this -1 to make it clear it is unused",
+      "revId": "e1797d203800ddba546ddcb71a134ef87bb081c9",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    }
+  ]
+}
