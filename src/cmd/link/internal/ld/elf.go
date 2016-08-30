@@ -2213,6 +2213,9 @@ func Asmbelf(symo int64) {
 			case obj.Hfreebsd:
 				interpreter = Thearch.Freebsddynld
 
+			case obj.Hfuchsia:
+				interpreter = "lib/ld.so.1"
+
 			case obj.Hnetbsd:
 				interpreter = Thearch.Netbsddynld
 
@@ -2451,7 +2454,7 @@ func Asmbelf(symo int64) {
 		}
 	}
 
-	if HEADTYPE == obj.Hlinux {
+	if HEADTYPE == obj.Hlinux || HEADTYPE == obj.Hfuchsia {
 		ph := newElfPhdr()
 		ph.type_ = PT_GNU_STACK
 		ph.flags = PF_W + PF_R

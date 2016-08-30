@@ -111,20 +111,14 @@ needtls:
 	JMP ok
 #endif
 
-#ifdef GOOS_fuchsia
-	LEAQ	runtime·g0(SB), CX
-	MOVQ	CX, g(BX)
-	LEAQ	runtime·m0(SB), AX
-	LEAQ	runtime·m0+m_tls(SB), DI
-	CALL	runtime·settls(SB)
-#else
-        LEAQ    runtime·m0+m_tls(SB), DI
-        CALL    runtime·settls(SB)
-#endif
+	LEAQ    runtime·m0+m_tls(SB), DI
+	CALL    runtime·settls(SB)
 
 	// store through it, to make sure it works
+	MOVQ 	$0, BX
 	get_tls(BX)
 	MOVQ	$0x123, g(BX)
+	MOVQ 	$0, AX
 	MOVQ	runtime·m0+m_tls(SB), AX
 	CMPQ	AX, $0x123
 	JEQ 2(PC)

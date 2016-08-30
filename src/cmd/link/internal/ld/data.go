@@ -400,7 +400,7 @@ func relocsym(s *LSym) {
 		case obj.R_TLS_LE:
 			isAndroidX86 := goos == "android" && (SysArch.InFamily(sys.AMD64, sys.I386))
 
-			if Linkmode == LinkExternal && Iself && HEADTYPE != obj.Hopenbsd && !isAndroidX86 && HEADTYPE != obj.Hfuchsia {
+			if Linkmode == LinkExternal && Iself && HEADTYPE != obj.Hopenbsd && !isAndroidX86 {
 				r.Done = 0
 				if r.Sym == nil {
 					r.Sym = Ctxt.Tlsg
@@ -423,11 +423,6 @@ func relocsym(s *LSym) {
 				// related to the fact that our own TLS storage happens
 				// to take up 8 bytes.
 				o = 8 + r.Sym.Value
-			} else if Ctxt.Headtype == obj.Hfuchsia && SysArch.InFamily(sys.AMD64) {
-				o = 0 + r.Add
-				if Debug['v'] != 0 && o != 0 {
-					fmt.Printf("R_TLS_LE: o=0x%x\n", o)
-				}
 			} else if Iself || Ctxt.Headtype == obj.Hplan9 || Ctxt.Headtype == obj.Hdarwin || isAndroidX86 {
 				o = int64(Ctxt.Tlsoffset) + r.Add
 			} else if Ctxt.Headtype == obj.Hwindows {
