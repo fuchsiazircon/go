@@ -16,6 +16,24 @@
       "revId": "e1797d203800ddba546ddcb71a134ef87bb081c9",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "c5967ec8_c39e0562",
+        "filename": "src/internal/syscall/fuchsia/mxio/rio/client.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 100,
+      "author": {
+        "id": 5041
+      },
+      "writtenOn": "2016-08-30T17:48:57Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c5967ec8_4303d519",
+      "revId": "e1797d203800ddba546ddcb71a134ef87bb081c9",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
     }
   ]
 }
