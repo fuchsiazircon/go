@@ -4980,7 +4980,7 @@ func (ab *AsmBuf) doasm(ctxt *obj.Link, cursym *obj.LSym, p *obj.Prog) {
 					default:
 						log.Fatalf("unknown TLS base location for %v", ctxt.Headtype)
 
-					case objabi.Hlinux, objabi.Hfreebsd:
+					case objabi.Hlinux, objabi.Hfreebsd, objabi.Hfuchsia:
 						if !ctxt.Flag_shared {
 							log.Fatalf("unknown TLS base location for linux/freebsd without -shared")
 						}
@@ -5002,9 +5002,6 @@ func (ab *AsmBuf) doasm(ctxt *obj.Link, cursym *obj.LSym, p *obj.Prog) {
 						r.Siz = 4
 						r.Add = -4
 						ab.PutInt32(0)
-
-					case objabi.Hfuchsia:
-						log.Fatalf("unknown TLS base register, fuchsia requires PIC code")
 
 					case objabi.Hplan9:
 						pp.From = obj.Addr{}
