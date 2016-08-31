@@ -1178,7 +1178,16 @@ func hostlink() {
 	}
 
 	// Force global symbols to be exported for dlopen, etc.
-	if Iself {
+	if HEADTYPE == obj.Hfuchsia && !strings.Contains(argv[0], "clang") {
+		// Find libgcc
+		printArgs := hostlinkArchArgs()
+		printArgs = append(printArgs, "--print-libgcc-file-name")
+		out, err := exec.Command(extld, printArgs...).Output()
+		if err != nil {
+			libgccfile := strings.TrimSpace(string(out))
+			argv = append(argv, libgccfile)
+		}
+	} else if Iself {
 		argv = append(argv, "-rdynamic")
 	}
 
@@ -1271,7 +1280,7 @@ func hostlink() {
 	if HEADTYPE == obj.Hwindows {
 		argv = append(argv, peimporteddlls()...)
 	}
-	if HEADTYPE == obj.Hfuchsia {
+	if HEADTYPE == obj.Hfuchsia && strings.Contains(argv[0], "clang") {
 		argv = append(argv, "-lruntime", "-lmagenta", "-lmxio")
 	}
 
