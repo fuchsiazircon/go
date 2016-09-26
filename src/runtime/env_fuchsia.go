@@ -3,7 +3,3 @@
 // license that can be found in the LICENSE file.
 
 package runtime
-
-func gogetenv(key string) string {
-	return "TODO_gogetenv"
-}
