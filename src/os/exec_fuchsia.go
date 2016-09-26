@@ -65,12 +65,6 @@ func hostname() (name string, err error) {
 	panic("TODO os.hostname")
 }
 
-func isExist(err error) bool      { panic("TODO os.isExist") }
-func isNotExist(err error) bool   { panic("TODO os.isNotExist") }
-func isPermission(err error) bool { panic("TODO os.isPermission") }
-
-func Lstat(name string) (FileInfo, error) { panic("TODO os.Lstat") }
-
 type signal string
 
 func (s signal) String() string { return string(s) }
