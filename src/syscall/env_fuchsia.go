@@ -4,6 +4,7 @@
 
 package syscall
 
+/*
 func Unsetenv(key string) error {
 	panic("syscall.Unsetenv TODO")
 }
@@ -24,3 +25,4 @@ func Clearenv() {
 func Environ() []string {
 	panic("syscall.Environ TODO")
 }
+*/
