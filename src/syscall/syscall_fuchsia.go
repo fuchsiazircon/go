@@ -10,6 +10,7 @@ import (
 	"internal/syscall/fuchsia/mxio/rio"
 	"io"
 	"sync"
+	"unsafe"
 )
 
 var (
@@ -340,4 +341,48 @@ func Link(oldpath string, newpath string) (err error) {
 }
 func Symlink(oldpath string, newpath string) (err error) {
 	panic("syscall.Symlink TODO")
+}
+
+func clen(n []byte) int {
+	for i := 0; i < len(n); i++ {
+		if n[i] == 0 {
+			return i
+		}
+	}
+	return len(n)
+}
+
+func ReadDirent(fd int, buf []byte) (n int, err error) {
+	fdsMu.Lock()
+	f := fds[fd-fdsOff]
+	fdsMu.Unlock()
+
+	return f.Misc(rio.OpReaddir, nil, buf)
+}
+
+func ParseDirent(buf []byte, max int, names []string) (consumed int, count int, newnames []string) {
+	origlen := len(buf)
+	for max != 0 && len(buf) >= 8 {
+		dirent := (*Dirent)(unsafe.Pointer(&buf[0]))
+		if dirent.Size == 0 {
+			panic("syscall: empty dirent")
+		}
+		buf = buf[dirent.Size:]
+		bytes := (*[10000]byte)(unsafe.Pointer(&dirent.Name[0]))
+		name := string(bytes[:clen(bytes[:])])
+		if name == "." || name == ".." {
+			continue
+		}
+		max--
+		count++
+		names = append(names, name)
+	}
+	consumed = origlen - len(buf)
+	return consumed, count, names
+}
+
+type Dirent struct {
+	Size uint32
+	Type uint32
+	Name [1]byte
 }
