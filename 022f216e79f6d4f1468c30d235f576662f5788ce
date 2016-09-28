@@ -22,6 +22,24 @@
       "revId": "022f216e79f6d4f1468c30d235f576662f5788ce",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "e51d474e_24cc322d",
+        "filename": "src/syscall/syscall_fuchsia.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 44,
+      "author": {
+        "id": 5165
+      },
+      "writtenOn": "2016-09-28T22:31:41Z",
+      "side": 1,
+      "message": "Yup, it\u0027s somewhere down the todo list.",
+      "parentUuid": "05d89b6b_c120520a",
+      "revId": "022f216e79f6d4f1468c30d235f576662f5788ce",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
     }
   ]
 }
