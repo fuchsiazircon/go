@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "e5c1c7c3_d669621f",
+        "filename": "src/internal/syscall/fuchsia/mxio/rio/vmo.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 37,
+      "author": {
+        "id": 5041
+      },
+      "writtenOn": "2016-09-28T22:50:10Z",
+      "side": 1,
+      "message": "Are these functions intentionally not thread-safe? There is locking on the corresponding C side.",
+      "range": {
+        "startLine": 37,
+        "startChar": 1,
+        "endLine": 37,
+        "endChar": 35
+      },
+      "revId": "174698c496ec76511ea62ecb1a16a74cee47e460",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    }
+  ]
+}
