@@ -16,6 +16,24 @@
       "revId": "7b3707293fd49c53168e24c473233e7b2b958ff7",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "e51d474e_247a72c1",
+        "filename": "src/runtime/env_fuchsia.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 6,
+      "author": {
+        "id": 5165
+      },
+      "writtenOn": "2016-09-28T23:43:19Z",
+      "side": 0,
+      "message": "Done",
+      "parentUuid": "e5c1c7c3_76bb4e2e",
+      "revId": "7b3707293fd49c53168e24c473233e7b2b958ff7",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
     }
   ]
 }
