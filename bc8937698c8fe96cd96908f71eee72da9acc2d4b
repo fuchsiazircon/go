@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "e5c1c7c3_b6f306fa",
+        "filename": "src/runtime/os_fuchsia.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 45,
+      "author": {
+        "id": 5041
+      },
+      "writtenOn": "2016-09-28T23:07:38Z",
+      "side": 1,
+      "message": "Why are we declaring these as int32s (here and in C)? Why not just as fuchsia.Handle / mx_handle_t?",
+      "range": {
+        "startLine": 45,
+        "startChar": 15,
+        "endLine": 45,
+        "endChar": 20
+      },
+      "revId": "bc8937698c8fe96cd96908f71eee72da9acc2d4b",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "e5c1c7c3_b6cae697",
+        "filename": "src/runtime/os_fuchsia.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 57,
+      "author": {
+        "id": 5041
+      },
+      "writtenOn": "2016-09-28T23:07:38Z",
+      "side": 1,
+      "message": "Magic?",
+      "range": {
+        "startLine": 57,
+        "startChar": 15,
+        "endLine": 57,
+        "endChar": 22
+      },
+      "revId": "bc8937698c8fe96cd96908f71eee72da9acc2d4b",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    }
+  ]
+}
