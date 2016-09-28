@@ -22,6 +22,30 @@
       "revId": "174698c496ec76511ea62ecb1a16a74cee47e460",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "e51d474e_a4e662a3",
+        "filename": "src/internal/syscall/fuchsia/mxio/rio/vmo.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 37,
+      "author": {
+        "id": 5375
+      },
+      "writtenOn": "2016-09-28T23:30:02Z",
+      "side": 1,
+      "message": "That\u0027s an interesting question.\n\nThe C version needs to be thread-safe, because it is a userland implementation of what is typically a UNIX system call, and the system call is thread-safe. I don\u0027t know if it\u0027s a POSIX promise, but it\u0027s such a widely-true norm that I\u0027d be amazed to find a system that defies it.\n\nBut the Go os/syscall packages make no promises about an *os.File being safe for concurrent access. We are completely within contract to do this.\n\nI\u0027m not sure if we should make this thread-safe, or leave it as is. The race detector will show any race on this, so we are not leaving a completely undetectable disaster for the future, so I\u0027m happy enough deferring this decision.",
+      "parentUuid": "e5c1c7c3_d669621f",
+      "range": {
+        "startLine": 37,
+        "startChar": 1,
+        "endLine": 37,
+        "endChar": 35
+      },
+      "revId": "174698c496ec76511ea62ecb1a16a74cee47e460",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
     }
   ]
 }
