@@ -25,6 +25,24 @@
     },
     {
       "key": {
+        "uuid": "a28505ca_76e9b8a4",
+        "filename": "src/syscall/syscall_fuchsia.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 365,
+      "author": {
+        "id": 5165
+      },
+      "writtenOn": "2016-09-29T21:57:58Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e5c1c7c3_dc1d0329",
+      "revId": "31bfd76e687e4128d295bee08063f0e45ff7b3bf",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "e5c1c7c3_bc176701",
         "filename": "src/syscall/syscall_fuchsia.go",
         "patchSetId": 2
@@ -42,6 +60,24 @@
         "endLine": 368,
         "endChar": 33
       },
+      "revId": "31bfd76e687e4128d295bee08063f0e45ff7b3bf",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "a28505ca_16daac0b",
+        "filename": "src/syscall/syscall_fuchsia.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 368,
+      "author": {
+        "id": 5165
+      },
+      "writtenOn": "2016-09-29T21:57:58Z",
+      "side": 1,
+      "message": "Done.",
+      "parentUuid": "e5c1c7c3_bc176701",
       "revId": "31bfd76e687e4128d295bee08063f0e45ff7b3bf",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
       "unresolved": false
@@ -71,6 +107,24 @@
     },
     {
       "key": {
+        "uuid": "a28505ca_96eebcac",
+        "filename": "src/syscall/syscall_fuchsia.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 371,
+      "author": {
+        "id": 5165
+      },
+      "writtenOn": "2016-09-29T21:57:58Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e5c1c7c3_dc44e302",
+      "revId": "31bfd76e687e4128d295bee08063f0e45ff7b3bf",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "e5c1c7c3_7c032fb7",
         "filename": "src/syscall/syscall_fuchsia.go",
         "patchSetId": 2
@@ -88,6 +142,24 @@
         "endLine": 372,
         "endChar": 28
       },
+      "revId": "31bfd76e687e4128d295bee08063f0e45ff7b3bf",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "a28505ca_56e8349e",
+        "filename": "src/syscall/syscall_fuchsia.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 372,
+      "author": {
+        "id": 5165
+      },
+      "writtenOn": "2016-09-29T21:57:58Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e5c1c7c3_7c032fb7",
       "revId": "31bfd76e687e4128d295bee08063f0e45ff7b3bf",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
       "unresolved": false
