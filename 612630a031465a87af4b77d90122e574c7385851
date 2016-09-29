@@ -1,0 +1,67 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "e5c1c7c3_7fdcc108",
+        "filename": "src/syscall/env_fuchsia.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 5041
+      },
+      "writtenOn": "2016-09-29T01:01:36Z",
+      "side": 1,
+      "message": "Should we just delete this file?",
+      "revId": "612630a031465a87af4b77d90122e574c7385851",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "e5c1c7c3_1f982d25",
+        "filename": "src/syscall/syscall_fuchsia.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 68,
+      "author": {
+        "id": 5041
+      },
+      "writtenOn": "2016-09-29T01:01:36Z",
+      "side": 1,
+      "message": "Are handles universally distinct integers, or just unique per-process?",
+      "range": {
+        "startLine": 68,
+        "startChar": 8,
+        "endLine": 68,
+        "endChar": 31
+      },
+      "revId": "612630a031465a87af4b77d90122e574c7385851",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "e5c1c7c3_5fa10540",
+        "filename": "src/syscall/syscall_fuchsia.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 119,
+      "author": {
+        "id": 5041
+      },
+      "writtenOn": "2016-09-29T01:01:36Z",
+      "side": 1,
+      "message": "I think this is fixed by the next patch, but relative paths should be disallowed.",
+      "range": {
+        "startLine": 119,
+        "startChar": 1,
+        "endLine": 119,
+        "endChar": 38
+      },
+      "revId": "612630a031465a87af4b77d90122e574c7385851",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    }
+  ]
+}
