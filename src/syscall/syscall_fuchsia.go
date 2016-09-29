@@ -47,8 +47,8 @@ const (
 const (
 	EPERM        = Errno(0x01)
 	ENOENT       = Errno(0x02)
-	EACCES       = Errno(0x02) // TODO: not defined in magenta yet
 	EINTR        = Errno(0x04)
+	EACCES       = Errno(0x0d) // TODO: not defined in magenta yet
 	EEXIST       = Errno(0x11)
 	ENOTDIR      = Errno(0x14)
 	EISDIR       = Errno(0x15)
@@ -58,6 +58,7 @@ const (
 	ENAMETOOLONG = Errno(0x24)
 	ENOTEMPTY    = Errno(0x27)
 	ENOPROTOOPT  = Errno(0x5c)
+	EOPNOTSUPP   = Errno(0x5f) // TODO: not defined in magenta yet
 	EFUCHSIA     = Errno(0xfa)
 )
 
