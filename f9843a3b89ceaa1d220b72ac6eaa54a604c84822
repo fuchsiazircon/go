@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "e5c1c7c3_9fa53d9d",
+        "filename": "src/syscall/syscall_fuchsia.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 182,
+      "author": {
+        "id": 5041
+      },
+      "writtenOn": "2016-09-29T00:40:34Z",
+      "side": 1,
+      "message": "Go strings aren\u0027t necessarily null terminated, are they? Shouldn\u0027t we right-trim \"null\", and manually add it after both the old and new path?",
+      "range": {
+        "startLine": 182,
+        "startChar": 1,
+        "endLine": 182,
+        "endChar": 19
+      },
+      "revId": "f9843a3b89ceaa1d220b72ac6eaa54a604c84822",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    }
+  ]
+}
