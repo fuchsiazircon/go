@@ -1,0 +1,96 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "e5c1c7c3_dc1d0329",
+        "filename": "src/syscall/syscall_fuchsia.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 365,
+      "author": {
+        "id": 5041
+      },
+      "writtenOn": "2016-09-29T00:31:38Z",
+      "side": 1,
+      "message": "This is Size + Type, right?\n1) This is magic.\n2) What if we\u0027re passed a buffer that includes part of a name? Say, dirent.Size \u003d 50 but buf is only 40 bytes long. Maybe we should have another conditional inside the loop instead which breaks if (len(buf) \u003c unsafe.Sizeof(dirent) + dirent.Size)?",
+      "range": {
+        "startLine": 365,
+        "startChar": 29,
+        "endLine": 365,
+        "endChar": 30
+      },
+      "revId": "31bfd76e687e4128d295bee08063f0e45ff7b3bf",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "e5c1c7c3_bc176701",
+        "filename": "src/syscall/syscall_fuchsia.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 368,
+      "author": {
+        "id": 5041
+      },
+      "writtenOn": "2016-09-29T00:31:38Z",
+      "side": 1,
+      "message": "I\u0027m not sure we should panic here. Readdir is the result of a cross-process call -- it may or may not be buggy. In particular, if a RIO filesystem bugs out and dies, we don\u0027t want our Go programs to crash.",
+      "range": {
+        "startLine": 368,
+        "startChar": 3,
+        "endLine": 368,
+        "endChar": 33
+      },
+      "revId": "31bfd76e687e4128d295bee08063f0e45ff7b3bf",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "e5c1c7c3_dc44e302",
+        "filename": "src/syscall/syscall_fuchsia.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 371,
+      "author": {
+        "id": 5041
+      },
+      "writtenOn": "2016-09-29T00:31:38Z",
+      "side": 1,
+      "message": "Magic number.",
+      "range": {
+        "startLine": 371,
+        "startChar": 14,
+        "endLine": 371,
+        "endChar": 19
+      },
+      "revId": "31bfd76e687e4128d295bee08063f0e45ff7b3bf",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "e5c1c7c3_7c032fb7",
+        "filename": "src/syscall/syscall_fuchsia.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 372,
+      "author": {
+        "id": 5041
+      },
+      "writtenOn": "2016-09-29T00:31:38Z",
+      "side": 1,
+      "message": "If readdir returns a non-null-terminated buffer, we\u0027ll probably be reading memory that doesn\u0027t belong to us.",
+      "range": {
+        "startLine": 372,
+        "startChar": 24,
+        "endLine": 372,
+        "endChar": 28
+      },
+      "revId": "31bfd76e687e4128d295bee08063f0e45ff7b3bf",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    }
+  ]
+}
