@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "a28505ca_2c067c2f",
+        "filename": "src/syscall/syscall_fuchsia.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 398,
+      "author": {
+        "id": 5041
+      },
+      "writtenOn": "2016-09-30T02:08:00Z",
+      "side": 1,
+      "message": "Seems like this could still go out of bounds to me.\n\nWe are converting a pointer of \u0026d.Name[0] --\u003e [dirBufsize (aka Rio chunk size)]byte.\nWhat if we read a bunch of dirents into a buffer, but the last one has a C string that isn\u0027t null terminated? \"clen(bytes[:])\" will read outside allocated memory.\n\nWe don\u0027t ACTUALLY want to pass clen(bytes[:]) here, right? We probably want to pass clen(bytes[:dirBufsize - bytesProcessed])",
+      "range": {
+        "startLine": 398,
+        "startChar": 11,
+        "endLine": 398,
+        "endChar": 41
+      },
+      "revId": "e8b0bb45e48190e98db3508c0ce4fa673fb56493",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    }
+  ]
+}
