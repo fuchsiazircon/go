@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "423c49f2_1f8d43e5",
+        "filename": "src/runtime/os_fuchsia.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 8,
+      "author": {
+        "id": 5165
+      },
+      "writtenOn": "2016-09-30T19:25:41Z",
+      "side": 1,
+      "message": "why the rename on import?",
+      "revId": "561d61175261d12d3053dad80a9e9e3d0da4d32d",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "423c49f2_7f928f08",
+        "filename": "src/syscall/mx/types.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 5165
+      },
+      "writtenOn": "2016-09-30T19:25:41Z",
+      "side": 1,
+      "message": "package mx?",
+      "revId": "561d61175261d12d3053dad80a9e9e3d0da4d32d",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    }
+  ]
+}
