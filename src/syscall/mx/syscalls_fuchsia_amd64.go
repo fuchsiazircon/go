@@ -1,4 +1,3 @@
-
 // Copyright 2016 The Go Authors. All rights reserved.
 // Use of this source code is governed by a BSD-style
 // license that can be found in the LICENSE file.
@@ -419,4 +418,3 @@ func Sys_thread_read_state(handle Handle, kind uint32, buffer unsafe.Pointer, bu
 //go:noescape
 //go:nosplit
 func Sys_thread_write_state(handle Handle, kind uint32, buffer unsafe.Pointer, buffer_len uint32) Status
-
