@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "a28505ca_8ebc58d9",
+        "filename": "src/runtime/os_fuchsia.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 8,
+      "author": {
+        "id": 5041
+      },
+      "writtenOn": "2016-09-30T19:31:44Z",
+      "side": 1,
+      "message": "100% just because I forgot to rename the package. I\u0027ll do that now.",
+      "parentUuid": "423c49f2_1f8d43e5",
+      "revId": "561d61175261d12d3053dad80a9e9e3d0da4d32d",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "423c49f2_7f928f08",
         "filename": "src/syscall/mx/types.go",
         "patchSetId": 3
@@ -30,6 +48,24 @@
       "writtenOn": "2016-09-30T19:25:41Z",
       "side": 1,
       "message": "package mx?",
+      "revId": "561d61175261d12d3053dad80a9e9e3d0da4d32d",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "a28505ca_4ec65063",
+        "filename": "src/syscall/mx/types.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 5041
+      },
+      "writtenOn": "2016-09-30T19:31:44Z",
+      "side": 1,
+      "message": "done.",
+      "parentUuid": "423c49f2_7f928f08",
       "revId": "561d61175261d12d3053dad80a9e9e3d0da4d32d",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
       "unresolved": false
