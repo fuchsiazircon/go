@@ -22,6 +22,24 @@
       "revId": "e8b0bb45e48190e98db3508c0ce4fa673fb56493",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "a28505ca_0cd13850",
+        "filename": "src/syscall/syscall_fuchsia.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 398,
+      "author": {
+        "id": 5165
+      },
+      "writtenOn": "2016-09-30T02:38:38Z",
+      "side": 1,
+      "message": "Done. I\u0027m having trouble getting worked up about bad data, but you are right, we are meant to treat this like a network service now, not the kernel. PTAL.",
+      "parentUuid": "a28505ca_2c067c2f",
+      "revId": "e8b0bb45e48190e98db3508c0ce4fa673fb56493",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
     }
   ]
 }
