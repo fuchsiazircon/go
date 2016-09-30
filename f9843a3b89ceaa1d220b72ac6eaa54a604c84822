@@ -22,6 +22,30 @@
       "revId": "f9843a3b89ceaa1d220b72ac6eaa54a604c84822",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "a28505ca_8c4a2825",
+        "filename": "src/syscall/syscall_fuchsia.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 182,
+      "author": {
+        "id": 5375
+      },
+      "writtenOn": "2016-09-30T02:40:52Z",
+      "side": 1,
+      "message": "Go strings are not NUL-terminated.\n\nThe spec promises to zero the memory created by make. Here we create len(oldpath+1 /* NUL */ + len(newpath) + 1 /* NUL */. The make builtin gave us the NULs, we just have to fill in the not-NUL values.",
+      "parentUuid": "e5c1c7c3_9fa53d9d",
+      "range": {
+        "startLine": 182,
+        "startChar": 1,
+        "endLine": 182,
+        "endChar": 19
+      },
+      "revId": "f9843a3b89ceaa1d220b72ac6eaa54a604c84822",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
     }
   ]
 }
