@@ -15,7 +15,7 @@
 
 extern char **environ;
 
-// mxio_init matches a Go struct of the same name in os_fuchsia.go.
+// mxio_init matches a Go struct of the same name in os_mx.go.
 struct mxio_init {
 	int32_t rootClone;
 	int32_t stdioClone;
