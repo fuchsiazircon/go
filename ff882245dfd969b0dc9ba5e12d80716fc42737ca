@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "bc9b6e32_fe391dd9",
+        "filename": "src/runtime/os_fuchsia.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 215,
+      "author": {
+        "id": 5165
+      },
+      "writtenOn": "2016-10-12T18:51:40Z",
+      "side": 1,
+      "message": "clear logBuffer before checking status",
+      "revId": "ff882245dfd969b0dc9ba5e12d80716fc42737ca",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    }
+  ]
+}
