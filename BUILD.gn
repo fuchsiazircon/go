@@ -1,0 +1,17 @@
+# Copyright 2016 The Fuchsia Authors. All rights reserved.
+# Use of this source code is governed by a BSD-style license that can be
+# found in the LICENSE file.
+
+action("go_runtime") {
+  print("Building Go Runtime at: ")
+  print("$target_gen_dir/bin/go")
+  print(rebase_path("//."))
+  script = "magenta.py"
+
+  outputs = [ "$target_gen_dir/bin/go" ]
+
+  args = [
+    rebase_path("//."),
+    rebase_path("$target_gen_dir/bin/go"),
+  ]
+}
