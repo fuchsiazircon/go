@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "bc79ae40_6b1f217a",
+        "filename": "magenta.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 5165
+      },
+      "writtenOn": "2016-10-14T19:06:49Z",
+      "side": 1,
+      "message": "So this script exists because BUILD.gn can set flags, but can\u0027t set environment variables?",
+      "revId": "2962167fe5cfdf52318af66b31fafa9b1fc46f4d",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "bc79ae40_8b37ed00",
+        "filename": "magenta.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 43,
+      "author": {
+        "id": 5165
+      },
+      "writtenOn": "2016-10-14T19:06:49Z",
+      "side": 1,
+      "message": "As this is for fuchsia, should this be using clangwrap.sh?\n\nIf gccwrap.sh is working, don\u0027t worry about it now. But I very much just meant it to be for \"weird\" setups like one I have where I have just magenta and Go.",
+      "revId": "2962167fe5cfdf52318af66b31fafa9b1fc46f4d",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    }
+  ]
+}
