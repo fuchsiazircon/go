@@ -87,6 +87,24 @@
       "revId": "2962167fe5cfdf52318af66b31fafa9b1fc46f4d",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "3cecde3b_28f20f5f",
+        "filename": "magenta.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 43,
+      "author": {
+        "id": 5165
+      },
+      "writtenOn": "2016-10-15T02:39:56Z",
+      "side": 1,
+      "message": "SGTM",
+      "parentUuid": "5c6993e3_20b1b099",
+      "revId": "2962167fe5cfdf52318af66b31fafa9b1fc46f4d",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
     }
   ]
 }
