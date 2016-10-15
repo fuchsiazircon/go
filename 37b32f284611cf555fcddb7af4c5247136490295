@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "fc73265a_e1bd6ed2",
+        "filename": "magenta.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 5041
+      },
+      "writtenOn": "2016-10-15T00:58:56Z",
+      "side": 1,
+      "message": "I\u0027m not 100% sure about how to avoid this.\nmake.bash does not let me set \"GOROOT_BOOTSTRAP\" to the third_party/go.\n\nI could call something like \u0027which go\u0027 to call whatever Go is installed on the host machine, but I wasn\u0027t sure if there was a less hacky technique I could use?",
+      "range": {
+        "startLine": 27,
+        "startChar": 2,
+        "endLine": 27,
+        "endChar": 60
+      },
+      "revId": "37b32f284611cf555fcddb7af4c5247136490295",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    }
+  ]
+}
