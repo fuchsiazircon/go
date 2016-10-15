@@ -22,6 +22,30 @@
       "revId": "37b32f284611cf555fcddb7af4c5247136490295",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "5c6993e3_c0c1d4e7",
+        "filename": "magenta.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 5041
+      },
+      "writtenOn": "2016-10-15T01:00:10Z",
+      "side": 1,
+      "message": "Odd. I thought I sent this comment a while ago. I\u0027m using the prebuilt \u0027go\u0027 we have in the fuchsia source already.",
+      "parentUuid": "fc73265a_e1bd6ed2",
+      "range": {
+        "startLine": 27,
+        "startChar": 2,
+        "endLine": 27,
+        "endChar": 60
+      },
+      "revId": "37b32f284611cf555fcddb7af4c5247136490295",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
     }
   ]
 }
