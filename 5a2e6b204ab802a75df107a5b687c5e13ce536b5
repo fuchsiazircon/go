@@ -1,0 +1,55 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "5c6993e3_86f8d4a8",
+        "filename": "magenta.py",
+        "patchSetId": 5
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 5050
+      },
+      "writtenOn": "2016-10-16T21:23:53Z",
+      "side": 1,
+      "message": "nit: we are using 4 spaces for indentation following the Google Python Style Guide",
+      "revId": "5a2e6b204ab802a75df107a5b687c5e13ce536b5",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "5c6993e3_4602bcb8",
+        "filename": "magenta.py",
+        "patchSetId": 5
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 5050
+      },
+      "writtenOn": "2016-10-16T21:23:53Z",
+      "side": 1,
+      "message": "nit: the words should be separated by dashes not underscores",
+      "revId": "5a2e6b204ab802a75df107a5b687c5e13ce536b5",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "5c6993e3_a61078fe",
+        "filename": "magenta.py",
+        "patchSetId": 5
+      },
+      "lineNbr": 55,
+      "author": {
+        "id": 5050
+      },
+      "writtenOn": "2016-10-16T21:23:53Z",
+      "side": 1,
+      "message": "What if the compilation fails and does not produce a valid binary? Shouldn\u0027t you check the value of r before executing the statements below?",
+      "revId": "5a2e6b204ab802a75df107a5b687c5e13ce536b5",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    }
+  ]
+}
