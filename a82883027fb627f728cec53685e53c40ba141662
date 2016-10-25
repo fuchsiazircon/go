@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "81ac849c_98923570",
+        "filename": "src/syscall/mx/mkfuchsia.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 466,
+      "author": {
+        "id": 5165
+      },
+      "writtenOn": "2016-10-25T12:48:29Z",
+      "side": 1,
+      "message": "I believe this is fine.\n\nIt turns out volatile in C++ does not promise a memory barrier or anything atomic. It\u0027s just a compiler hint to turn off optimizations around reads and writes. (Why on earth does it exist?)\n\nAs we are generating an explicit move, we are meeting the standard of C++\u0027s volatile.",
+      "revId": "a82883027fb627f728cec53685e53c40ba141662",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    }
+  ]
+}
