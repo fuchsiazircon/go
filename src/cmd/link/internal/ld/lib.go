@@ -1281,7 +1281,7 @@ func hostlink() {
 		argv = append(argv, peimporteddlls()...)
 	}
 	if HEADTYPE == obj.Hfuchsia && strings.Contains(argv[0], "clang") {
-		argv = append(argv, "-lruntime", "-lmagenta", "-lmxio")
+		argv = append(argv, "-lmagenta", "-lmxio")
 	}
 
 	if Debug['v'] != 0 {
