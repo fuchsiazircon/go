@@ -101,6 +101,10 @@ func archinit() {
 		}
 	case obj.Hlinux, obj.Hdarwin:
 		break
+	case obj.Hfuchsia:
+		// TODO: because adddynrel is busted
+		ld.Linkmode = ld.LinkExternal
+		break
 	}
 
 	if ld.Buildmode == ld.BuildmodeCShared || ld.DynlinkingGo() {
@@ -124,7 +128,7 @@ func archinit() {
 			ld.INITRND = 4096
 		}
 
-	case obj.Hlinux: /* arm64 elf */
+	case obj.Hlinux, obj.Hfuchsia: /* arm64 elf */
 		ld.Elfinit()
 		ld.HEADR = ld.ELFRESERVE
 		if ld.INITTEXT == -1 {

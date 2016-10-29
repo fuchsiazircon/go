@@ -361,7 +361,7 @@ func archreloc(r *ld.Reloc, s *ld.LSym, val *int64) int {
 
 	case obj.R_ARM64_TLS_LE:
 		r.Done = 0
-		if ld.HEADTYPE != obj.Hlinux {
+		if ld.HEADTYPE != obj.Hlinux && ld.HEADTYPE != obj.Hfuchsia {
 			ld.Diag("TLS reloc on unsupported OS %s", ld.Headstr(int(ld.HEADTYPE)))
 		}
 		// The TCB is two pointers. This is not documented anywhere, but is
@@ -515,6 +515,7 @@ func asmb() {
 		ld.Thearch.Lput(uint32(ld.Lcsize))
 
 	case obj.Hlinux,
+		obj.Hfuchsia,
 		obj.Hfreebsd,
 		obj.Hnetbsd,
 		obj.Hopenbsd,
