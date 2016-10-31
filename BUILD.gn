@@ -9,6 +9,19 @@ action("go_runtime") {
 
   outputs = [ "$target_gen_dir/bin/go" ]
 
+  # TODO(smklein): Create a better mechanism for specifying dependencies
+  # between Go / gn. For now, rebuild if any Go, C, or ASM files have changed.
+  sources = exec_script("/usr/bin/find",
+                        [
+                          rebase_path("src"),
+                          "-type",
+                          "f",
+                          "-regex",
+                          ".*\.\(c\|go\|s\|S\)",
+                          "-print",
+                        ],
+                        "list lines")
+
   args = [
     "--fuchsia-root",
     rebase_path("//."),
