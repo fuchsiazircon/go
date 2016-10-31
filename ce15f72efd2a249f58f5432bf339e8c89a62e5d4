@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "86501a4a_b59a7754",
+        "filename": "src/runtime/os_fuchsia.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 237,
+      "author": {
+        "id": 5041
+      },
+      "writtenOn": "2016-10-31T16:08:04Z",
+      "side": 1,
+      "message": "Won\u0027t this usage of append use the heap?",
+      "range": {
+        "startLine": 237,
+        "startChar": 15,
+        "endLine": 237,
+        "endChar": 21
+      },
+      "revId": "ce15f72efd2a249f58f5432bf339e8c89a62e5d4",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    }
+  ]
+}
