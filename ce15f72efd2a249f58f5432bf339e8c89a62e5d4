@@ -22,6 +22,30 @@
       "revId": "ce15f72efd2a249f58f5432bf339e8c89a62e5d4",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "861e5aa4_6e130bcd",
+        "filename": "src/runtime/os_fuchsia.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 237,
+      "author": {
+        "id": 5375
+      },
+      "writtenOn": "2016-10-31T16:19:01Z",
+      "side": 1,
+      "message": "You\u0027re right it will if the length of logBuffer exceeds 1024. (I didn\u0027t run into it because my printlns were short.) I\u0027ll look into making this properly heapless in a followup CL.",
+      "parentUuid": "86501a4a_b59a7754",
+      "range": {
+        "startLine": 237,
+        "startChar": 15,
+        "endLine": 237,
+        "endChar": 21
+      },
+      "revId": "ce15f72efd2a249f58f5432bf339e8c89a62e5d4",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
     }
   ]
 }
