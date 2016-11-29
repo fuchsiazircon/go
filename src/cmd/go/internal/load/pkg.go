@@ -1598,7 +1598,7 @@ func LinkerDeps(p *Package) []string {
 func externalLinkingForced(p *Package) bool {
 	// Some targets must use external linking even inside GOROOT.
 	switch cfg.BuildContext.GOOS {
-	case "android":
+	case "android", "fuchsia":
 		return true
 	case "darwin":
 		switch cfg.BuildContext.GOARCH {
