@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "3a2b0780_9197a895",
+        "filename": "src/runtime/cgo/gcc_fuchsia_amd64.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 5155
+      },
+      "writtenOn": "2016-12-12T21:53:47Z",
+      "side": 1,
+      "message": "These end up being necessary due to -Werror not liking some unused functions",
+      "revId": "b2eaf72c29035edbfe2b784dcf898adc5b3a08b9",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    }
+  ]
+}
