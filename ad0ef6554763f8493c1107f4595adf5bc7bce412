@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "ba31b718_a204fe7f",
+        "filename": "src/syscall/mx/syscalls_fuchsia.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 215,
+      "author": {
+        "id": 5165
+      },
+      "writtenOn": "2016-12-12T21:14:39Z",
+      "side": 1,
+      "message": "please run \"gofmt -w *.go\" on these files.\n\n(it\u0027s weird mkfuchsia.go doesn\u0027t do that automatically, I\u0027ll look into that)",
+      "revId": "ad0ef6554763f8493c1107f4595adf5bc7bce412",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    }
+  ]
+}
