@@ -16,6 +16,24 @@
       "revId": "ad0ef6554763f8493c1107f4595adf5bc7bce412",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "3a2b0780_f66822d0",
+        "filename": "src/syscall/mx/syscalls_fuchsia.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 215,
+      "author": {
+        "id": 5155
+      },
+      "writtenOn": "2016-12-12T21:21:03Z",
+      "side": 1,
+      "message": "Oh, sure, sorry about that",
+      "parentUuid": "ba31b718_a204fe7f",
+      "revId": "ad0ef6554763f8493c1107f4595adf5bc7bce412",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
     }
   ]
 }
