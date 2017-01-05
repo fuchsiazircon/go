@@ -132,6 +132,9 @@ func Chdir(path string) (err error) {
 }
 
 func Mkdir(path string, mode uint32) (err error) {
+	if path.EndsWith("/") {
+		path = path[:len(path)-1]
+	}
 	f, err := openPath(path, O_CREAT|O_EXCL|O_RDWR, mode&0777|S_IFDIR)
 	if err != nil {
 		return err
