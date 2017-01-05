@@ -12,7 +12,7 @@ import (
 )
 
 const (
-	debugSelect = false
+	debugSelect = true
 
 	// scase.kind
 	caseRecv = iota
