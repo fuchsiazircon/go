@@ -146,6 +146,13 @@ func init() {
 
 	addBuildFlags(cmdBuild)
 	addBuildFlags(cmdInstall)
+
+	go watchdog()
+}
+
+func watchdog() {
+	time.Sleep(5 * time.Second)
+	panic("watchdog expired! make sure GOTRACEBACK=2 to see all stacks")
 }
 
 // Flags set by multiple commands.
@@ -1244,6 +1251,9 @@ func (b *builder) do(root *action) {
 
 	b.readySema = make(chan bool, len(all))
 
+	useReadyCount := buildP == 1 || buildN
+	readyCount := 0 // Only used when useReadyCount = 1
+
 	// Initialize per-action execution state.
 	for _, a := range all {
 		for _, a1 := range a.deps {
@@ -1252,6 +1262,10 @@ func (b *builder) do(root *action) {
 		a.pending = len(a.deps)
 		if a.pending == 0 {
 			b.ready.push(a)
+			if useReadyCount {
+				readyCount = readyCount + 1
+				fmt.Println("(init) writing to readySema, readyCount =", readyCount)
+			}
 			b.readySema <- true
 		}
 	}
@@ -1284,15 +1298,19 @@ func (b *builder) do(root *action) {
 			}
 			if a0.pending--; a0.pending == 0 {
 				b.ready.push(a0)
+				if useReadyCount {
+					readyCount = readyCount + 1
+					fmt.Println("(handle) writing to readySema, readyCount =", readyCount)
+				}
 				b.readySema <- true
 			}
 		}
 
 		if a == root {
+			fmt.Println("closing readySema")
 			close(b.readySema)
 		}
 	}
-
 	var wg sync.WaitGroup
 
 	// Kick off goroutines according to parallelism.
@@ -1303,11 +1321,14 @@ func (b *builder) do(root *action) {
 	if buildN {
 		par = 1
 	}
+
 	for i := 0; i < par; i++ {
 		wg.Add(1)
 		go func() {
+			popCount := 0
 			defer wg.Done()
 			for {
+				fmt.Println("entering select, popCount =", popCount)
 				select {
 				case _, ok := <-b.readySema:
 					if !ok {
@@ -1318,6 +1339,7 @@ func (b *builder) do(root *action) {
 					b.exec.Lock()
 					a := b.ready.pop()
 					b.exec.Unlock()
+					popCount = popCount + 1
 					handle(a)
 				case <-interrupted:
 					setExitStatus(1)
@@ -3070,6 +3092,9 @@ func (b *builder) gccSupportsNoPie() bool {
 
 // gccSupportsFlag checks to see if the compiler supports a flag.
 func (b *builder) gccSupportsFlag(flag string) bool {
+	if runtime.GOOS == "fuchsia" {
+		return false
+	}
 	b.exec.Lock()
 	defer b.exec.Unlock()
 	if b, ok := b.flagCache[flag]; ok {
