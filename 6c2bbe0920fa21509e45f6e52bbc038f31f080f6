@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "b7b632e5_88500af0",
+        "filename": "src/syscall/syscall_fuchsia.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 135,
+      "author": {
+        "id": 5165
+      },
+      "writtenOn": "2017-01-05T22:37:08Z",
+      "side": 1,
+      "message": "Strings don\u0027t have methods. There\u0027s strings.HasSuffix. But in this case:\n\nif len(path) \u003e 0 \u0026\u0026 path[len(path)-1] \u003d\u003d \u0027/\u0027",
+      "revId": "6c2bbe0920fa21509e45f6e52bbc038f31f080f6",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    }
+  ]
+}
