@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "b7b632e5_0a2867b0",
+        "filename": "src/os/exec_fuchsia_cgo.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 4,
+      "author": {
+        "id": 5030
+      },
+      "writtenOn": "2017-01-06T18:02:54Z",
+      "side": 1,
+      "message": "Should \u0027gofmt\u0027 do this? My editor\u0027s been acting up",
+      "parentUuid": "b7b632e5_2a78cb2d",
+      "revId": "c29bdfa683736490a277c041aa2f721ac0d26578",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "b7b632e5_6aa2c381",
         "filename": "src/os/exec_fuchsia_cgo.go",
         "patchSetId": 1
@@ -36,6 +54,24 @@
     },
     {
       "key": {
+        "uuid": "b7b632e5_4a417f77",
+        "filename": "src/os/exec_fuchsia_cgo.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 5030
+      },
+      "writtenOn": "2017-01-06T18:02:54Z",
+      "side": 1,
+      "message": "Sure does, but it was leading to crashes (hence the WIP).  Will dig some more today",
+      "parentUuid": "b7b632e5_6aa2c381",
+      "revId": "c29bdfa683736490a277c041aa2f721ac0d26578",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "b7b632e5_8ab8f7a4",
         "filename": "src/os/exec_fuchsia_cgo.go",
         "patchSetId": 1
@@ -47,6 +83,24 @@
       "writtenOn": "2017-01-06T17:49:33Z",
       "side": 1,
       "message": "The CL that adds handle to type Process is elsewhere?",
+      "revId": "c29bdfa683736490a277c041aa2f721ac0d26578",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "b7b632e5_0a2147c6",
+        "filename": "src/os/exec_fuchsia_cgo.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 41,
+      "author": {
+        "id": 5030
+      },
+      "writtenOn": "2017-01-06T18:02:54Z",
+      "side": 1,
+      "message": "handle is on Process as a uintptr - I realized after chatting that the stuff on the generic Process type was sufficient and I could stuff fuchsia-specific stuff on the ProcessState / sys.ProcAttr types.",
+      "parentUuid": "b7b632e5_8ab8f7a4",
       "revId": "c29bdfa683736490a277c041aa2f721ac0d26578",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
       "unresolved": false
