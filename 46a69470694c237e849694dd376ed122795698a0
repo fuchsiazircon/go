@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "b7b632e5_1d0a7044",
+        "filename": "src/os/exec_fuchsia.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 65,
+      "author": {
+        "id": 5020
+      },
+      "writtenOn": "2017-01-06T21:06:54Z",
+      "side": 1,
+      "message": "Probably not a lot. libc currently tells everyone they are pid 3 and their parent is pid 2. Based on a conversation with Roland about nacl\u0027s experience, I don\u0027t think anyone uses these in a particularly interesting way (pretty much just identifying things in logs, it felt like).",
+      "range": {
+        "startLine": 65,
+        "startChar": 13,
+        "endLine": 65,
+        "endChar": 17
+      },
+      "revId": "46a69470694c237e849694dd376ed122795698a0",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    }
+  ]
+}
