@@ -37,6 +37,24 @@
     },
     {
       "key": {
+        "uuid": "b7b632e5_0a75c7a8",
+        "filename": "src/os/exec_fuchsia_cgo.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 4,
+      "author": {
+        "id": 5165
+      },
+      "writtenOn": "2017-01-06T18:05:20Z",
+      "side": 1,
+      "message": "gofmt does not distinguish copyright notices.",
+      "parentUuid": "b7b632e5_0a2867b0",
+      "revId": "c29bdfa683736490a277c041aa2f721ac0d26578",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "b7b632e5_6aa2c381",
         "filename": "src/os/exec_fuchsia_cgo.go",
         "patchSetId": 1
