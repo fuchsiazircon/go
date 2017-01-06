@@ -1,0 +1,55 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "b7b632e5_2a78cb2d",
+        "filename": "src/os/exec_fuchsia_cgo.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 4,
+      "author": {
+        "id": 5165
+      },
+      "writtenOn": "2017-01-06T17:49:33Z",
+      "side": 1,
+      "message": "Add a blank line between copyright and package declaration (so the copyright isn\u0027t part of the package docs).",
+      "revId": "c29bdfa683736490a277c041aa2f721ac0d26578",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "b7b632e5_6aa2c381",
+        "filename": "src/os/exec_fuchsia_cgo.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 5165
+      },
+      "writtenOn": "2017-01-06T17:49:33Z",
+      "side": 1,
+      "message": "These defers certainly look like a good idea. :-)",
+      "revId": "c29bdfa683736490a277c041aa2f721ac0d26578",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "b7b632e5_8ab8f7a4",
+        "filename": "src/os/exec_fuchsia_cgo.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 41,
+      "author": {
+        "id": 5165
+      },
+      "writtenOn": "2017-01-06T17:49:33Z",
+      "side": 1,
+      "message": "The CL that adds handle to type Process is elsewhere?",
+      "revId": "c29bdfa683736490a277c041aa2f721ac0d26578",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    }
+  ]
+}
