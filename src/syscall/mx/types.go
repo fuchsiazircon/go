@@ -195,8 +195,10 @@ const (
 	SignalUser1
 	SignalUser2
 	SignalUser3
-	SignalUserAll = Signals(15 << 4)
-	SignalNone    = Signals(0)
+	// Aliases
+	SignalTaskTerminated = SignalUser3
+	SignalUserAll        = Signals(15 << 4)
+	SignalNone           = Signals(0)
 )
 
 const (
@@ -208,6 +210,17 @@ const (
 	RightDebug
 	RightSameRights = Rights(1 << 31)
 	RightNone       = Rights(0)
+)
+
+// Topics for object_get_info
+const (
+	ObjectInfoHandleValid = iota
+	ObjectInfoHandleBasic
+	ObjectInfoProcess
+	ObjectInfoProcessThreads
+	ObjectInfoResourceChildren
+	ObjectInfoResourceRecords
+	ObjectInfoVMAR
 )
 
 const (
