@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "b7b632e5_18c0b31e",
+        "filename": "src/syscall/syscall_fuchsia.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 335,
+      "author": {
+        "id": 5165
+      },
+      "writtenOn": "2017-01-09T14:14:09Z",
+      "side": 1,
+      "message": "If Instead of this you had:\n\nfunc MXIOForFD(fd int) mxio.MXIO\n\n(returning nil if fd is invalid), then the calling code could type-switch on mxio.MXIO to work out if it is a pipe or rio:\n\nf :\u003d syscall.MXIOForFD(fd)\nif f \u003d\u003d nil {\n   ....\n}\nswitch f.(type) {\ncase *rio.RemoteIO:\ncase *pipe.Pipe:\n...\n}",
+      "revId": "26a6a183cd2acc27a5f606c16ab1edfee3f263ee",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    }
+  ]
+}
