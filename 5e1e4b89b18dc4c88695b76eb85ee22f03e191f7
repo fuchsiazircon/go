@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "a3d9950f_d3ad26dc",
+        "filename": "src/os/exec_fuchsia_cgo.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 101,
+      "author": {
+        "id": 5030
+      },
+      "writtenOn": "2017-01-11T02:29:24Z",
+      "side": 1,
+      "message": "this copies what the C code does, and seems to work, but is pretty weird (IMO):\n\nhttps://fuchsia.googlesource.com/magenta/+/master/system/ulib/mxio/unistd.c#453",
+      "revId": "5e1e4b89b18dc4c88695b76eb85ee22f03e191f7",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    }
+  ]
+}
