@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "a3d9950f_624ed82f",
+        "filename": "src/syscall/mx/mxio/pipe/pipe.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 5030
+      },
+      "writtenOn": "2017-01-12T02:36:45Z",
+      "side": 1,
+      "message": "David - what\u0027s the right way to wire this up? I can\u0027t depend on syscall.EPIPE since syscall/syscall_fuchsia.go can call in to pipe to wrap stdio.",
+      "revId": "2e9de1b8a77a0782a4796f33d914d047ecec16b4",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    }
+  ]
+}
