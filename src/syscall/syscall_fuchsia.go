@@ -11,6 +11,7 @@ import (
 
 	"syscall/mx"
 	"syscall/mx/mxio"
+	"syscall/mx/mxio/pipe"
 	"syscall/mx/mxio/rio"
 )
 
@@ -264,7 +265,15 @@ func init() {
 	cwdMu.Unlock()
 
 	stdioMu.Lock()
-	stdio, err = rio.New([]mx.Handle{mx.StdioHandle})
+	switch mx.StdioHandleType {
+	case mxio.HandleTypeRemote:
+		stdio, err = rio.New([]mx.Handle{mx.StdioHandle})
+	case mxio.HandleTypePipe:
+		stdio, err = pipe.New([]mx.Handle{mx.StdioHandle})
+	default:
+		print("unknown handle type for stdio")
+		err = EINVAL
+	}
 	if err != nil {
 		println("syscall: failed to create mxio stdio: ", err.Error())
 	}
