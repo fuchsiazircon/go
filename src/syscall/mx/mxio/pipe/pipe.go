@@ -7,10 +7,12 @@
 package pipe
 
 import (
-	"syscall"
+	"errors"
 	"syscall/mx"
 	"syscall/mx/mxio"
 )
+
+var EPIPE = errors.New("EPIPE") // TODO: This avoids an import cycle with syscall_fuchsia.go's init, but seems wrong
 
 type Pipe struct {
 	s mx.Socket
@@ -22,6 +24,10 @@ func NewPipe() (*Pipe, *Pipe, error) {
 		return nil, nil, err
 	}
 	return &Pipe{s0}, &Pipe{s1}, nil
+}
+
+func New(h []mx.Handle) (*Pipe, error) {
+	return &Pipe{mx.Socket(h[0])}, nil
 }
 
 func (f *Pipe) Read(data []byte) (n int, err error) {
@@ -58,7 +64,7 @@ func (f *Pipe) Write(data []byte) (n int, err error) {
 			return n, nil
 		}
 		if err == mx.ErrRemoteClosed {
-			return 0, syscall.EPIPE
+			return 0, EPIPE
 		}
 		if err == mx.ErrShouldWait {
 			pending, err := f.s.WaitOne(mx.SignalSocketWritable|mx.SignalSocketPeerClosed, mx.TimensecInfinite)
@@ -69,7 +75,7 @@ func (f *Pipe) Write(data []byte) (n int, err error) {
 				continue
 			}
 			if pending&mx.SignalSocketPeerClosed != 0 {
-				return 0, syscall.EPIPE
+				return 0, EPIPE
 			}
 			// impossible
 			return 0, mx.ErrInternal
