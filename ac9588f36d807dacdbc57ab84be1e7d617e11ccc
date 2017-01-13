@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "e39b8d7a_a7cfb836",
+        "filename": "src/runtime/cgo/gcc_mxio.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 58,
+      "author": {
+        "id": 5041
+      },
+      "writtenOn": "2017-01-13T22:57:08Z",
+      "side": 1,
+      "message": "dead code",
+      "range": {
+        "startLine": 58,
+        "startChar": 0,
+        "endLine": 58,
+        "endChar": 124
+      },
+      "revId": "ac9588f36d807dacdbc57ab84be1e7d617e11ccc",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "e39b8d7a_47db6cd0",
+        "filename": "src/runtime/cgo/gcc_mxio.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 63,
+      "author": {
+        "id": 5041
+      },
+      "writtenOn": "2017-01-13T22:57:08Z",
+      "side": 1,
+      "message": "This is making me a bit curious, though it\u0027s only tangentially related to this patch. If a C program launches a Go program, and, let\u0027s say, wants to pass fd \u003d 200 to the child process, is that ever detected on the Go side? Where would be pick up that file descriptor\u0027s handle(s)?\n\nThe equivalent C function, \"__libc_extensions_init\", doesn\u0027t make assumptions about the count / ordering of input problems. Should we make this Go code functionally equivalent?",
+      "range": {
+        "startLine": 63,
+        "startChar": 1,
+        "endLine": 63,
+        "endChar": 2
+      },
+      "revId": "ac9588f36d807dacdbc57ab84be1e7d617e11ccc",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    }
+  ]
+}
