@@ -10,12 +10,12 @@ import "unsafe"
 
 // Process-wide MXIO handles.
 var (
-	RootHandle      Handle
-	StdioHandle     Handle
-	StdioHandleType int
-	CwdHandle       Handle
-	ProcHandle      Handle
-	VmarRootHandle  Handle
+	RootHandle       Handle
+	StdioHandles     [3]Handle
+	StdioHandleTypes [3]int
+	CwdHandle        Handle
+	ProcHandle       Handle
+	VmarRootHandle   Handle
 )
 
 type Socket Handle
