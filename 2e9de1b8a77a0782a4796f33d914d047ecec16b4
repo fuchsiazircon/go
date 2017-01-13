@@ -34,6 +34,24 @@
       "revId": "2e9de1b8a77a0782a4796f33d914d047ecec16b4",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "a3d9950f_3d21c66d",
+        "filename": "src/syscall/mx/mxio/pipe/pipe.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 5030
+      },
+      "writtenOn": "2017-01-13T00:21:38Z",
+      "side": 1,
+      "message": "That\u0027d make sense for this code but several places in syscall that aren\u0027t fuchsia-specific depend on errno errors:\n\nhttps://github.com/golang/go/blob/master/src/syscall/syscall.go#L52\nhttps://github.com/golang/go/blob/master/src/syscall/env_unix.go#L96\n\nmaybe this could do a trick like mx.EOF (aka io.EOF), but that seems slightly dodgy.  Will give it a shot.",
+      "parentUuid": "8323b1eb_a7cfea36",
+      "revId": "2e9de1b8a77a0782a4796f33d914d047ecec16b4",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
     }
   ]
 }
