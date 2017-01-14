@@ -269,7 +269,7 @@ func init() {
 
 	stdioMu.Lock()
 	switch mx.StdioHandleType {
-	case mxio.HandleTypeRemote:
+	case mxio.HandleTypeRemote, mxio.HandleTypeLogger:
 		stdio, err = rio.New([]mx.Handle{mx.StdioHandle})
 	case mxio.HandleTypePipe:
 		stdio, err = pipe.New([]mx.Handle{mx.StdioHandle})
