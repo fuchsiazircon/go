@@ -135,3 +135,16 @@ func atime(fi FileInfo) time.Time {
 func executable() (string, error) {
 	return "", errors.New("os.Executable not supported on fuchsia")
 }
+
+func ExtractCMXIO(fd int) (uintptr, error) {
+	// Extract the 'C' mxio
+	println("TransferMXIO From C FD")
+	f := transferMXIOFromCFD(fd)
+	if f == nil {
+		println("TransferMXIO From C FD -- failure")
+		return 0, errors.New("Failed to transfer C fd to Go")
+	}
+	println("TransferMXIO From C FD -- success")
+	// Convert it to a 'Go' mxio
+	return uintptr(syscall.OpenMXIO(f)), nil
+}
