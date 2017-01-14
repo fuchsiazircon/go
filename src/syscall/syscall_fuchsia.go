@@ -11,6 +11,7 @@ import (
 
 	"syscall/mx"
 	"syscall/mx/mxio"
+	"syscall/mx/mxio/logger"
 	"syscall/mx/mxio/pipe"
 	"syscall/mx/mxio/rio"
 )
@@ -273,6 +274,8 @@ func init() {
 		stdio, err = rio.New([]mx.Handle{mx.StdioHandle})
 	case mxio.HandleTypePipe:
 		stdio, err = pipe.New([]mx.Handle{mx.StdioHandle})
+	case mxio.HandleTypeLogger:
+		stdio, err = logger.New(mx.StdioHandle)
 	default:
 		print("unknown handle type for stdio")
 		err = EINVAL
