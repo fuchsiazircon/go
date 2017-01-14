@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "e39b8d7a_b2e9b568",
+        "filename": "src/runtime/cgo/gcc_mxio.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 56,
+      "author": {
+        "id": 5030
+      },
+      "writtenOn": "2017-01-14T01:22:11Z",
+      "side": 1,
+      "message": "this has a subtle bug - sometimes mxio FDs are multiple handles and there\u0027s only storage space for one, so the first type field (for stdin) is sometimes clobbered by the second handle value for stderr! the fix here is fairly simple - allocate storage for all handles.",
+      "revId": "1b41b45a65d33ba1703fd9f6b647041bbeddd162",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    }
+  ]
+}
