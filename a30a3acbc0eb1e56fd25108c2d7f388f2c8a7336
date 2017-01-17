@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "434619f3_9ddbc32f",
+        "filename": "src/syscall/mx/mxio/mxc/mxc_no_cgo.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 5165
+      },
+      "writtenOn": "2017-01-17T21:17:48Z",
+      "side": 1,
+      "message": "Returning an error would do.",
+      "revId": "a30a3acbc0eb1e56fd25108c2d7f388f2c8a7336",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    }
+  ]
+}
