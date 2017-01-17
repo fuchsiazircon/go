@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "036b4132_1db543c0",
+        "filename": "src/os/file_fuchsia_cgo.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 5041
+      },
+      "writtenOn": "2017-01-17T22:13:03Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "434619f3_9dd503cc",
+      "revId": "8f6b27299eadb0e6068f492ede2fc076c9c250fb",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "434619f3_dde94b8c",
         "filename": "src/os/file_fuchsia_cgo.go",
         "patchSetId": 2
@@ -30,6 +48,24 @@
       "writtenOn": "2017-01-17T20:32:46Z",
       "side": 1,
       "message": "the types value from C can have other flags set in the high bits, you probably want to mask before testing for type: https://fuchsia.googlesource.com/magenta/+/master/system/public/magenta/processargs.h#49",
+      "revId": "8f6b27299eadb0e6068f492ede2fc076c9c250fb",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "c39e897c_0a32df30",
+        "filename": "src/os/file_fuchsia_cgo.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 33,
+      "author": {
+        "id": 5041
+      },
+      "writtenOn": "2017-01-17T22:13:03Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "434619f3_dde94b8c",
       "revId": "8f6b27299eadb0e6068f492ede2fc076c9c250fb",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
       "unresolved": false
