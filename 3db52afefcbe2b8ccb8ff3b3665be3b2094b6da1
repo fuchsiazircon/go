@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "e39b8d7a_357764a3",
+        "filename": "src/runtime/cgo/gcc_mxio.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 57,
+      "author": {
+        "id": 5030
+      },
+      "writtenOn": "2017-01-17T19:18:09Z",
+      "side": 1,
+      "message": "whoops, types is also an array. fixed in PS5",
+      "revId": "3db52afefcbe2b8ccb8ff3b3665be3b2094b6da1",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    }
+  ]
+}
