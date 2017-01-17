@@ -14,9 +14,6 @@ import (
 )
 
 const (
-	// MessageMagic is the magic number to verify the RIO message
-	MessageMagic = 0x024F4952
-
 	// MessageChunkSize is the largest size of 'data' in an RIO message
 	MessageChunkSize = 8192
 
@@ -65,7 +62,7 @@ const (
 
 // TODO(smklein): Confirm padding compatibility when communicating with C code implementing RIO.
 type MsgHeader struct {
-	Magic    uint32
+	txid     uint32
 	op       uint32
 	Datalen  uint32
 	Arg      int32
@@ -143,7 +140,7 @@ func (m *Msg) SetIoctlOp(v uint32) {
 }
 
 func (m *Msg) IsValid() bool {
-	if m.Magic != MessageMagic || m.Datalen > MessageChunkSize || m.Hcount > MessageMaxHandles {
+	if m.Datalen > MessageChunkSize || m.Hcount > MessageMaxHandles {
 		return false
 	}
 	return true

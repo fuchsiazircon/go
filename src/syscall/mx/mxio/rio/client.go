@@ -37,7 +37,6 @@ func New(handle []mx.Handle) (*RemoteIO, error) {
 // It creates a message pipe, writes msg (+ reply pipe), waits for a response, reads the
 // response back into msg, and signals an error if anything goes wrong along the way.
 func (r *RemoteIO) txn(msg *Msg) (uint32, error) {
-	msg.Magic = MessageMagic
 	if !msg.IsValid() {
 		return 0, mx.ErrInvalidArgs
 	}

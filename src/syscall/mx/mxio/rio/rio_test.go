@@ -187,11 +187,6 @@ func TestRIO(t *testing.T) {
 		if cookie != testCookie {
 			t.Fatalf("%d: unexpected cookie", opIndex)
 		}
-		if rh != 0 && msg.Magic != rio.MessageMagic {
-			// The 'magic' value should only be checked if the message was actually sent from the
-			// remote side, and not sent as a 'close' notification.
-			t.Fatalf("%d: unexpected magic", opIndex)
-		}
 		if msg.Hcount != 0 {
 			t.Fatalf("%d: unexpectedly sent a handle to the server", opIndex)
 		}

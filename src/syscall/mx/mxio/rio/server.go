@@ -98,7 +98,6 @@ func Handler(h mx.Handle, cb interface{}, cookie int64) error {
 // The other server will reply using rh, and this call will return immediately.
 // rh is not closed on error.
 func TxnHandoff(srv *mx.Channel, rh mx.Handle, msg *Msg) error {
-	msg.Magic = MessageMagic
 	msg.Handle[0] = rh
 	msg.Hcount = 1
 	msg.SetReplyPipe()
