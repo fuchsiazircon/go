@@ -127,6 +127,26 @@ func (*RrecIRQ) rrec()    {}
 func (*RrecMMIO) rrec()   {}
 func (*RrecIOPort) rrec() {}
 
+/*
+typedef struct {
+    void* wr_bytes;
+    mx_handle_t* wr_handles;
+    void *rd_bytes;
+    mx_handle_t* rd_handles;
+    uint32_t wr_num_bytes;
+    uint32_t wr_num_handles;
+    uint32_t rd_num_bytes;
+    uint32_t rd_num_handles;
+} mx_channel_call_args_t;
+*/
+
+type ChannelCallArgs struct {
+}
+
+type FIFOState struct {
+	head, tail uint64
+}
+
 // Status codes. See magenta/system/public/magenta/errors.h
 const (
 	ErrOk Status = -iota
