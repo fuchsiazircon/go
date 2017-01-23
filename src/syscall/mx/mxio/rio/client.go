@@ -8,6 +8,7 @@
 package rio
 
 import (
+	"sync/atomic"
 	"syscall/mx"
 	"syscall/mx/mxio"
 	"unsafe"
@@ -16,9 +17,10 @@ import (
 // RemoteIO is an object which manages file-like operations on a remote object, accessible through a
 // handle.
 type RemoteIO struct {
-	h     *mx.Channel // Message pipe handle for the RPC
-	e     mx.Handle   // Event handle for device state signals
-	flags uint32
+	h *mx.Channel // Message pipe handle for the RPC
+	e mx.Handle   // Event handle for device state signals
+	//	flags uint32
+	txid uint32 // Transaction ID used for synchronous remoteio calls
 }
 
 // New returns a new RemoteIO object
@@ -37,50 +39,23 @@ func New(handle []mx.Handle) (*RemoteIO, error) {
 // It creates a message pipe, writes msg (+ reply pipe), waits for a response, reads the
 // response back into msg, and signals an error if anything goes wrong along the way.
 func (r *RemoteIO) txn(msg *Msg) (uint32, error) {
-	msg.Magic = MessageMagic
 	if !msg.IsValid() {
 		return 0, mx.ErrInvalidArgs
 	}
-	rpipe0, rpipe1, err := mx.NewChannel(mxio.FlagReplyPipe)
+
+	msg.Txid = atomic.AddUint32(&r.txid, 1) - 1
+	numBytes, _, rs, err := msg.CallMsg(r.h)
 	if err != nil {
-		return 0, err
+		if err == mx.ErrCallFailed {
+			// Read failure: Real error in rs
+			msg.Hcount = 0
+			return 0, rs
+		} else {
+			// Write failure
+			msg.DiscardHandles()
+			return 0, err
+		}
 	}
-
-	// Package the reply pipe into the message itself
-	msg.SetReplyPipe()
-	msg.Handle[msg.Hcount] = rpipe1.Handle
-	msg.Hcount++
-	rh := rpipe0
-	defer rh.Close() // Our end of the reply pipe -- close it before returning
-
-	// Send the message (containing the reply pipe) over the RIO handle
-	if err := msg.WriteMsg(r.h); err != nil {
-		msg.DiscardHandles() // If we can't transmit these handles, drop them
-		return 0, err
-	}
-
-	// Wait for a response on the reply pipe
-	signals, err := rh.Handle.WaitOne(mx.SignalChannelReadable|mx.SignalChannelPeerClosed, mx.TimensecInfinite)
-	if err != nil {
-		return 0, err
-	}
-	if signals&mx.SignalChannelPeerClosed != 0 && signals&mx.SignalChannelReadable == 0 {
-		return 0, mx.ErrRemoteClosed
-	}
-
-	// Set the Handle count to the maximum possible value. This is just a conservative mechanism; if
-	// the message is poorly transmitted, this encourages 'DiscardHandles' to throw away as many
-	// handles as possible.
-	msg.Hcount = MessageMaxHandles + 1
-
-	// Read the response which is ready on the handle
-	numBytes, _, err := msg.ReadMsg(rh)
-	if err != nil {
-		return 0, err
-	}
-	// The kernel ensures that the reply pipe endpoint is the last handle returned
-	msg.Hcount--
-	msg.Handle[msg.Hcount].Close()
 
 	if !msg.IsValidIncoming(numBytes) || msg.Op() != OpStatus {
 		msg.DiscardHandles() // If these handles were transmitted poorly, drop them
