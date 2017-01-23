@@ -16,6 +16,24 @@
       "revId": "a78b7bab634796bb9d3b0d1d74561301253f677a",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "88558e3b_668e8015",
+        "filename": "src/runtime/os_fuchsia.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 285,
+      "author": {
+        "id": 5165
+      },
+      "writtenOn": "2017-01-23T20:48:51Z",
+      "side": 0,
+      "message": "This function appears to be unused, I cannot find any callsites for magenta_settls.\n\nUnfortunately, I appear to have left an old asm call to the function in sys_manual_fuchsia_amd64.s. The plan was probably to change that to use this. I don\u0027t believe it\u0027s being used, as we are not using CGO_ENABLED\u003d0 yet.\n\nI think this TODO is a good enough reminder to me to fix this when I get back to this mode.",
+      "parentUuid": "284ae270_1056f370",
+      "revId": "a78b7bab634796bb9d3b0d1d74561301253f677a",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
     }
   ]
 }
