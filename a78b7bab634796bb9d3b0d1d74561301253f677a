@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "284ae270_1056f370",
+        "filename": "src/runtime/os_fuchsia.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 285,
+      "author": {
+        "id": 5030
+      },
+      "writtenOn": "2017-01-23T20:00:37Z",
+      "side": 0,
+      "message": "note: this syscall hasn\u0027t existed in Magenta since Jan 18, so if anything is working with kernels newer than that this codepath must be dead. The replacement looks fairly easy to wire up so long as we can easily get a thread handle to this location.",
+      "revId": "a78b7bab634796bb9d3b0d1d74561301253f677a",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    }
+  ]
+}
