@@ -40,6 +40,24 @@
       "revId": "c50468142c8a0a86e2f3a83696b317634f28d5b1",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "14735fe6_f842c4bf",
+        "filename": "src/runtime/os_fuchsia.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 221,
+      "author": {
+        "id": 5020
+      },
+      "writtenOn": "2017-02-03T21:02:00Z",
+      "side": 1,
+      "message": "Ah, yes. We recently reverted back to a very old mutex implementation because of a condvar bug :)",
+      "parentUuid": "9da4526d_76e955ac",
+      "revId": "c50468142c8a0a86e2f3a83696b317634f28d5b1",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
     }
   ]
 }
