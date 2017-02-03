@@ -22,6 +22,24 @@
       "revId": "c50468142c8a0a86e2f3a83696b317634f28d5b1",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9da4526d_76e955ac",
+        "filename": "src/runtime/os_fuchsia.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 221,
+      "author": {
+        "id": 5165
+      },
+      "writtenOn": "2017-02-03T20:29:28Z",
+      "side": 1,
+      "message": "So it does. Done. You may want to see the TODO in futex_wait_abstime with your name on it. :-)\n\nTurns out the big bug here was that time_get gives nanoseconds, and they were being processed like microseconds.",
+      "parentUuid": "939ab482_420cd22d",
+      "revId": "c50468142c8a0a86e2f3a83696b317634f28d5b1",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
     }
   ]
 }
