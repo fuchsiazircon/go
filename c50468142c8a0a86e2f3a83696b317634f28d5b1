@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "939ab482_420cd22d",
+        "filename": "src/runtime/os_fuchsia.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 221,
+      "author": {
+        "id": 5020
+      },
+      "writtenOn": "2017-02-03T20:22:50Z",
+      "side": 1,
+      "message": "But it does exist.",
+      "range": {
+        "startLine": 221,
+        "startChar": 13,
+        "endLine": 221,
+        "endChar": 25
+      },
+      "revId": "c50468142c8a0a86e2f3a83696b317634f28d5b1",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    }
+  ]
+}
