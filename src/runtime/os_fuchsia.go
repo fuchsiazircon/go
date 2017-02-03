@@ -119,7 +119,7 @@ func sigignore(sig uint32) {
 }
 
 func crash() {
-	// TODO
+	*(*int32)(nil) = 0
 }
 
 func threadinit(mp *m)
@@ -208,19 +208,19 @@ func goenvs() {
 }
 
 const _NSIG = 65 // TODO
+const _MX_CLOCK_MONOTONIC = 0
 
 //go:nosplit
 func nanotime() int64 {
-	const MX_CLOCK_MONOTONIC = 1
-	return int64(mx.Sys_time_get(MX_CLOCK_MONOTONIC))
+	return int64(mx.Sys_time_get(_MX_CLOCK_MONOTONIC))
 }
 
 //go:linkname time_now time.now
 //go:nosplit
 func time_now() (sec int64, nsec int32) {
-	const MX_CLOCK_UTC = 1
-	x := int64(mx.Sys_time_get(MX_CLOCK_UTC))
-	return int64(x / 1e6), int32(x % 1e6)
+	// TODO use MX_CLOCK_UTC when it exists
+	x := int64(mx.Sys_time_get(_MX_CLOCK_MONOTONIC))
+	return int64(x / 1e9), int32(x % 1e9)
 }
 
 func unixnanotime() int64 {
