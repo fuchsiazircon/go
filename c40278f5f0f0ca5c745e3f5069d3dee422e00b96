@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "0ebc8494_3b4e16ab",
+        "filename": "src/syscall/mx/handle.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 50,
+      "author": {
+        "id": 5041
+      },
+      "writtenOn": "2017-02-10T20:33:51Z",
+      "side": 1,
+      "message": "This seems a bit unrelated, but whatever",
+      "range": {
+        "startLine": 47,
+        "startChar": 1,
+        "endLine": 50,
+        "endChar": 2
+      },
+      "revId": "c40278f5f0f0ca5c745e3f5069d3dee422e00b96",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    }
+  ]
+}
