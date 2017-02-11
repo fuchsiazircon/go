@@ -88,7 +88,7 @@ TEXT ·sys_handle_wait_one(SB),NOSPLIT,$0-28
 	MOVL waitfor+4(FP), SI
 	MOVQ timeout+8(FP), DX
 	MOVQ observed+16(FP), CX
-	MOVQ vdso_mx_handle_wait_one(SB), AX
+	MOVQ vdso_mx_object_wait_one(SB), AX
 	CALL AX
 	MOVL AX, ret+24(FP)
 	CALL runtime·exitsyscall(SB)
@@ -100,7 +100,7 @@ TEXT ·sys_handle_wait_many(SB),NOSPLIT,$0-28
 	MOVQ items+0(FP), DI
 	MOVL count+8(FP), SI
 	MOVQ timeout+16(FP), DX
-	MOVQ vdso_mx_handle_wait_many(SB), AX
+	MOVQ vdso_mx_object_wait_many(SB), AX
 	CALL AX
 	MOVL AX, ret+24(FP)
 	CALL runtime·exitsyscall(SB)

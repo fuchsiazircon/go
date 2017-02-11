@@ -18,8 +18,8 @@ import "unsafe"
 //go:cgo_import_dynamic vdso_mx_handle_close mx_handle_close "libmagenta.so"
 //go:cgo_import_dynamic vdso_mx_handle_duplicate mx_handle_duplicate "libmagenta.so"
 //go:cgo_import_dynamic vdso_mx_handle_replace mx_handle_replace "libmagenta.so"
-//go:cgo_import_dynamic vdso_mx_handle_wait_one mx_handle_wait_one "libmagenta.so"
-//go:cgo_import_dynamic vdso_mx_handle_wait_many mx_handle_wait_many "libmagenta.so"
+//go:cgo_import_dynamic vdso_mx_object_wait_one mx_object_wait_one "libmagenta.so"
+//go:cgo_import_dynamic vdso_mx_object_wait_many mx_object_wait_many "libmagenta.so"
 //go:cgo_import_dynamic vdso_mx_object_signal mx_object_signal "libmagenta.so"
 //go:cgo_import_dynamic vdso_mx_object_signal_peer mx_object_signal_peer "libmagenta.so"
 //go:cgo_import_dynamic vdso_mx_object_get_property mx_object_get_property "libmagenta.so"
@@ -126,8 +126,8 @@ import "unsafe"
 //go:linkname vdso_mx_handle_close vdso_mx_handle_close
 //go:linkname vdso_mx_handle_duplicate vdso_mx_handle_duplicate
 //go:linkname vdso_mx_handle_replace vdso_mx_handle_replace
-//go:linkname vdso_mx_handle_wait_one vdso_mx_handle_wait_one
-//go:linkname vdso_mx_handle_wait_many vdso_mx_handle_wait_many
+//go:linkname vdso_mx_object_wait_one vdso_mx_object_wait_one
+//go:linkname vdso_mx_object_wait_many vdso_mx_object_wait_many
 //go:linkname vdso_mx_object_signal vdso_mx_object_signal
 //go:linkname vdso_mx_object_signal_peer vdso_mx_object_signal_peer
 //go:linkname vdso_mx_object_get_property vdso_mx_object_get_property
@@ -235,8 +235,8 @@ var (
 	vdso_mx_handle_close               uintptr
 	vdso_mx_handle_duplicate           uintptr
 	vdso_mx_handle_replace             uintptr
-	vdso_mx_handle_wait_one            uintptr
-	vdso_mx_handle_wait_many           uintptr
+	vdso_mx_object_wait_one            uintptr
+	vdso_mx_object_wait_many           uintptr
 	vdso_mx_object_signal              uintptr
 	vdso_mx_object_signal_peer         uintptr
 	vdso_mx_object_get_property        uintptr

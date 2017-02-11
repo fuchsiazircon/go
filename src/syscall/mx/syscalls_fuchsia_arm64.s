@@ -79,7 +79,7 @@ TEXT ·sys_handle_wait_one(SB),NOSPLIT,$0-28
 	MOVW waitfor+4(FP), R1
 	MOVD timeout+8(FP), R2
 	MOVD observed+16(FP), R3
-	BL vdso_mx_handle_wait_one(SB)
+	BL vdso_mx_object_wait_one(SB)
 	MOVW R0, ret+24(FP)
 	BL runtime·exitsyscall(SB)
 	RET
@@ -90,7 +90,7 @@ TEXT ·sys_handle_wait_many(SB),NOSPLIT,$0-28
 	MOVD items+0(FP), R0
 	MOVW count+8(FP), R1
 	MOVD timeout+16(FP), R2
-	BL vdso_mx_handle_wait_many(SB)
+	BL vdso_mx_object_wait_many(SB)
 	MOVW R0, ret+24(FP)
 	BL runtime·exitsyscall(SB)
 	RET
