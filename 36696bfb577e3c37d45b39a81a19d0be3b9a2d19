@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "17834f77_a0ab4d62",
+        "filename": "src/syscall/mx/syscalls_fuchsia_amd64.s",
+        "patchSetId": 1
+      },
+      "lineNbr": 85,
+      "author": {
+        "id": 5165
+      },
+      "writtenOn": "2017-02-11T13:44:52Z",
+      "side": 1,
+      "message": "This change is fine but doesn\u0027t propagate it at all into go. These function names need a similar s/handle/object/ treatment. But I suppose that can be in another CL.",
+      "revId": "36696bfb577e3c37d45b39a81a19d0be3b9a2d19",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    }
+  ]
+}
