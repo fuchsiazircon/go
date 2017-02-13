@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "ed80ec37_26e6abf4",
+        "filename": "src/syscall/mx/syscalls_fuchsia_amd64.s",
+        "patchSetId": 1
+      },
+      "lineNbr": 771,
+      "author": {
+        "id": 5020
+      },
+      "writtenOn": "2017-02-13T18:58:22Z",
+      "side": 1,
+      "message": "This is the one spot I don\u0027t understand if it should be 28 or 32.",
+      "range": {
+        "startLine": 771,
+        "startChar": 14,
+        "endLine": 771,
+        "endChar": 16
+      },
+      "revId": "2cf0614871756a28dcea234b8f52a11001105bc8",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    }
+  ]
+}
