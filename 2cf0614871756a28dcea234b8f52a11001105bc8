@@ -46,6 +46,30 @@
       "revId": "2cf0614871756a28dcea234b8f52a11001105bc8",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7b1b07c9_6f535c5e",
+        "filename": "src/syscall/mx/syscalls_fuchsia_amd64.s",
+        "patchSetId": 1
+      },
+      "lineNbr": 771,
+      "author": {
+        "id": 5165
+      },
+      "writtenOn": "2017-02-13T19:12:44Z",
+      "side": 1,
+      "message": "Intuitively I agree with you, so I went digging. Luckily I found go vet implements some calling convention checking for go asm. When I change this to 28:\n\nsyscalls_fuchsia_amd64.s:771: [amd64] Sys_mtrace_control: invalid offset ret+28(FP); expected ret+32(FP)\n\nSo I think this is right. Unfortunately running the tool suggested there are some other bugs in this asm, but they\u0027re mostly in pci-related syscalls we are not using, so I\u0027m putting those off for now.",
+      "parentUuid": "4ba22b3d_9f457e0b",
+      "range": {
+        "startLine": 771,
+        "startChar": 14,
+        "endLine": 771,
+        "endChar": 16
+      },
+      "revId": "2cf0614871756a28dcea234b8f52a11001105bc8",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
     }
   ]
 }
