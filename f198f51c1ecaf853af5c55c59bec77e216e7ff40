@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "96ef4827_671b8afa",
+        "filename": "src/syscall/mx/mxio/rio/client.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 314,
+      "author": {
+        "id": 5041
+      },
+      "writtenOn": "2017-02-13T16:52:55Z",
+      "side": 1,
+      "message": "Will this need to be adjusted for multiple handles?",
+      "range": {
+        "startLine": 312,
+        "startChar": 1,
+        "endLine": 314,
+        "endChar": 9
+      },
+      "revId": "f198f51c1ecaf853af5c55c59bec77e216e7ff40",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    }
+  ]
+}
