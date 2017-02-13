@@ -22,6 +22,30 @@
       "revId": "2cf0614871756a28dcea234b8f52a11001105bc8",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4ba22b3d_9f457e0b",
+        "filename": "src/syscall/mx/syscalls_fuchsia_amd64.s",
+        "patchSetId": 1
+      },
+      "lineNbr": 771,
+      "author": {
+        "id": 5020
+      },
+      "writtenOn": "2017-02-13T19:00:20Z",
+      "side": 1,
+      "message": "I\u0027d think 28. Everything else seems to be naturally packed/aligned, and both size (at +24) and ret status are 4 bytes. But maybe ret is special?",
+      "parentUuid": "ed80ec37_26e6abf4",
+      "range": {
+        "startLine": 771,
+        "startChar": 14,
+        "endLine": 771,
+        "endChar": 16
+      },
+      "revId": "2cf0614871756a28dcea234b8f52a11001105bc8",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
     }
   ]
 }
