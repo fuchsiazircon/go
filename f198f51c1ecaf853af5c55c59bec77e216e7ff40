@@ -22,6 +22,30 @@
       "revId": "f198f51c1ecaf853af5c55c59bec77e216e7ff40",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "bd0ff2db_1d9f94ae",
+        "filename": "src/syscall/mx/mxio/rio/client.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 314,
+      "author": {
+        "id": 5165
+      },
+      "writtenOn": "2017-02-13T17:40:19Z",
+      "side": 1,
+      "message": "Ah yes, that\u0027s awkward. I think the safe thing to do is to set msg.Arg to MessageChunkSize. (Which I did, and it seems to work.)\n\nProblem is Arg must be big enough for the handles + any output data. This old code assumes that if IoctlKindGetHandle, there\u0027s only the one handle.",
+      "parentUuid": "96ef4827_671b8afa",
+      "range": {
+        "startLine": 312,
+        "startChar": 1,
+        "endLine": 314,
+        "endChar": 9
+      },
+      "revId": "f198f51c1ecaf853af5c55c59bec77e216e7ff40",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
     }
   ]
 }
