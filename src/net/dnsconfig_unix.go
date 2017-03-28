@@ -2,7 +2,7 @@
 // Use of this source code is governed by a BSD-style
 // license that can be found in the LICENSE file.
 
-// +build darwin dragonfly freebsd linux netbsd openbsd solaris
+// +build darwin dragonfly freebsd fuchsia linux netbsd openbsd solaris
 
 // Read system DNS config from /etc/resolv.conf
 
@@ -15,7 +15,7 @@ import (
 )
 
 var (
-	defaultNS   = []string{"127.0.0.1:53", "[::1]:53"}
+	defaultNS   = []string{"8.8.8.8:53"}
 	getHostname = os.Hostname // variable for testing
 )
 
