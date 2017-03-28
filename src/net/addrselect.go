@@ -2,7 +2,7 @@
 // Use of this source code is governed by a BSD-style
 // license that can be found in the LICENSE file.
 
-// +build darwin dragonfly freebsd linux netbsd openbsd solaris
+// +build darwin dragonfly freebsd fuchsia linux netbsd openbsd solaris
 
 // Minimal RFC 6724 address selection.
 
@@ -47,6 +47,9 @@ func srcAddrs(addrs []IPAddr) []IP {
 		c, err := DialUDP("udp", nil, &dst)
 		if err == nil {
 			if src, ok := c.LocalAddr().(*UDPAddr); ok {
+				if src == nil {
+					panic("src UDPAddr is nil")
+				}
 				srcs[i] = src.IP
 			}
 			c.Close()
