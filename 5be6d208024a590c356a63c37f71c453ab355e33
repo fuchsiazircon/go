@@ -1,0 +1,119 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "334d0069_d5451c12",
+        "filename": "src/syscall/mx/mxio/rio/socket.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 59,
+      "author": {
+        "id": 5041
+      },
+      "writtenOn": "2017-03-29T00:27:52Z",
+      "side": 1,
+      "message": "This is defined as \"SignalSocketPeerClosed\" in types.go; no need to redefine it here.",
+      "range": {
+        "startLine": 59,
+        "startChar": 3,
+        "endLine": 59,
+        "endChar": 39
+      },
+      "revId": "5be6d208024a590c356a63c37f71c453ab355e33",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e0b4467a_705f27d2",
+        "filename": "src/syscall/mx/mxio/rio/socket.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 89,
+      "author": {
+        "id": 5041
+      },
+      "writtenOn": "2017-03-29T00:27:52Z",
+      "side": 1,
+      "message": "\"mxio_...\"",
+      "range": {
+        "startLine": 89,
+        "startChar": 9,
+        "endLine": 89,
+        "endChar": 27
+      },
+      "revId": "5be6d208024a590c356a63c37f71c453ab355e33",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c485baf8_34852b58",
+        "filename": "src/syscall/mx/mxio/rio/socket.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 109,
+      "author": {
+        "id": 5041
+      },
+      "writtenOn": "2017-03-29T00:27:52Z",
+      "side": 1,
+      "message": "Does it really make sense to pass the \"b\" buffer as an argument, if we\u0027re just going to allocate a larger underlying array, copy into it, and pass it back? Why not avoid the copy,  and have \"RecvMsg\" only take a size parameter, returning a slice of the resultant buffer?",
+      "range": {
+        "startLine": 109,
+        "startChar": 17,
+        "endLine": 109,
+        "endChar": 24
+      },
+      "revId": "5be6d208024a590c356a63c37f71c453ab355e33",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ade6af98_9be2babb",
+        "filename": "src/syscall/mx/mxio/rio/socket.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 191,
+      "author": {
+        "id": 5041
+      },
+      "writtenOn": "2017-03-29T00:27:52Z",
+      "side": 1,
+      "message": "s",
+      "range": {
+        "startLine": 191,
+        "startChar": 6,
+        "endLine": 191,
+        "endChar": 8
+      },
+      "revId": "5be6d208024a590c356a63c37f71c453ab355e33",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "faa5b041_b5e66efa",
+        "filename": "src/syscall/mx/mxio/rio/socket.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 248,
+      "author": {
+        "id": 5041
+      },
+      "writtenOn": "2017-03-29T00:27:52Z",
+      "side": 1,
+      "message": "Should this be defined in \"types.go\"?",
+      "range": {
+        "startLine": 248,
+        "startChar": 0,
+        "endLine": 248,
+        "endChar": 47
+      },
+      "revId": "5be6d208024a590c356a63c37f71c453ab355e33",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    }
+  ]
+}
