@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "4a778cef_3ca6725c",
+        "filename": "src/syscall/ztypes_fuchsia_amd64.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 5041
+      },
+      "writtenOn": "2017-03-29T00:02:05Z",
+      "side": 1,
+      "message": "Copyright? This and the next file?",
+      "range": {
+        "startLine": 1,
+        "startChar": 0,
+        "endLine": 1,
+        "endChar": 7
+      },
+      "revId": "0f533e40d7d5724d61e68e4f378a077d4f55cbae",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    }
+  ]
+}
