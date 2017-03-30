@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "ae1aa277_d9853a91",
+        "filename": "src/net/dnsconfig_fuchsia.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 40,
+      "author": {
+        "id": 5165
+      },
+      "writtenOn": "2017-03-30T02:32:47Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "681d6fd2_c090ed48",
+      "range": {
+        "startLine": 40,
+        "startChar": 12,
+        "endLine": 40,
+        "endChar": 34
+      },
+      "revId": "ee11e90e61805a5fba8632ffe1d5a196d35da751",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "662033c9_ee0b35cb",
         "filename": "src/net/fd_fuchsia.go",
         "patchSetId": 1
@@ -45,6 +69,30 @@
       "revId": "ee11e90e61805a5fba8632ffe1d5a196d35da751",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "18a8ac56_f893a48a",
+        "filename": "src/net/fd_fuchsia.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 94,
+      "author": {
+        "id": 5165
+      },
+      "writtenOn": "2017-03-30T02:32:47Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "662033c9_ee0b35cb",
+      "range": {
+        "startLine": 80,
+        "startChar": 0,
+        "endLine": 94,
+        "endChar": 1
+      },
+      "revId": "ee11e90e61805a5fba8632ffe1d5a196d35da751",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
     }
   ]
 }
