@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "7859e0eb_a68287c3",
+        "filename": "src/syscall/mx/mxio/rio/socket.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 59,
+      "author": {
+        "id": 5165
+      },
+      "writtenOn": "2017-03-30T02:32:40Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "334d0069_d5451c12",
+      "range": {
+        "startLine": 59,
+        "startChar": 3,
+        "endLine": 59,
+        "endChar": 39
+      },
+      "revId": "5be6d208024a590c356a63c37f71c453ab355e33",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "e0b4467a_705f27d2",
         "filename": "src/syscall/mx/mxio/rio/socket.go",
         "patchSetId": 1
@@ -45,6 +69,30 @@
       "revId": "5be6d208024a590c356a63c37f71c453ab355e33",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8453a534_c568b882",
+        "filename": "src/syscall/mx/mxio/rio/socket.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 89,
+      "author": {
+        "id": 5165
+      },
+      "writtenOn": "2017-03-30T02:32:40Z",
+      "side": 1,
+      "message": "Actually mxsio_write_stream is an internal static function of the mxio implementation that does exactly what this function does.",
+      "parentUuid": "e0b4467a_705f27d2",
+      "range": {
+        "startLine": 89,
+        "startChar": 9,
+        "endLine": 89,
+        "endChar": 27
+      },
+      "revId": "5be6d208024a590c356a63c37f71c453ab355e33",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
     },
     {
       "key": {
@@ -71,6 +119,30 @@
     },
     {
       "key": {
+        "uuid": "ff7c6125_49b428a5",
+        "filename": "src/syscall/mx/mxio/rio/socket.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 109,
+      "author": {
+        "id": 5165
+      },
+      "writtenOn": "2017-03-30T02:32:40Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c485baf8_34852b58",
+      "range": {
+        "startLine": 109,
+        "startChar": 17,
+        "endLine": 109,
+        "endChar": 24
+      },
+      "revId": "5be6d208024a590c356a63c37f71c453ab355e33",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "ade6af98_9be2babb",
         "filename": "src/syscall/mx/mxio/rio/socket.go",
         "patchSetId": 1
@@ -94,6 +166,30 @@
     },
     {
       "key": {
+        "uuid": "bd9f17d7_f8f74911",
+        "filename": "src/syscall/mx/mxio/rio/socket.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 191,
+      "author": {
+        "id": 5165
+      },
+      "writtenOn": "2017-03-30T02:32:40Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ade6af98_9be2babb",
+      "range": {
+        "startLine": 191,
+        "startChar": 6,
+        "endLine": 191,
+        "endChar": 8
+      },
+      "revId": "5be6d208024a590c356a63c37f71c453ab355e33",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "faa5b041_b5e66efa",
         "filename": "src/syscall/mx/mxio/rio/socket.go",
         "patchSetId": 1
@@ -114,6 +210,30 @@
       "revId": "5be6d208024a590c356a63c37f71c453ab355e33",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7d11ec59_0fe7f2c5",
+        "filename": "src/syscall/mx/mxio/rio/socket.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 248,
+      "author": {
+        "id": 5165
+      },
+      "writtenOn": "2017-03-30T02:32:40Z",
+      "side": 1,
+      "message": "Done, in that it\u0027s defined in mxnet already, so I switched to using that.\n\nBut I should revisit the casing at some point. We already have SignalSocket... in the mxio implementation, but these are grep-matchable with magenta.",
+      "parentUuid": "faa5b041_b5e66efa",
+      "range": {
+        "startLine": 248,
+        "startChar": 0,
+        "endLine": 248,
+        "endChar": 47
+      },
+      "revId": "5be6d208024a590c356a63c37f71c453ab355e33",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
     }
   ]
 }
