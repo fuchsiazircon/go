@@ -96,6 +96,30 @@
     },
     {
       "key": {
+        "uuid": "1afd08c4_89985149",
+        "filename": "src/syscall/mx/mxio/rio/socket.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 89,
+      "author": {
+        "id": 5041
+      },
+      "writtenOn": "2017-03-30T03:13:38Z",
+      "side": 1,
+      "message": "Whoops. My bad. Shoulda known, the \u0027s\u0027 stands for socket...",
+      "parentUuid": "8453a534_c568b882",
+      "range": {
+        "startLine": 89,
+        "startChar": 9,
+        "endLine": 89,
+        "endChar": 27
+      },
+      "revId": "5be6d208024a590c356a63c37f71c453ab355e33",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "c485baf8_34852b58",
         "filename": "src/syscall/mx/mxio/rio/socket.go",
         "patchSetId": 1
