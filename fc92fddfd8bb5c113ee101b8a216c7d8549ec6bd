@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "709e9a43_c0ae08d4",
+        "filename": "src/runtime/mem_fuchsia.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 5041
+      },
+      "writtenOn": "2017-03-31T01:12:32Z",
+      "side": 1,
+      "message": "These should probably be defined in mx/types.go, no? They\u0027ll be useful for any other Go clients calling vmar-related syscalls.",
+      "range": {
+        "startLine": 13,
+        "startChar": 0,
+        "endLine": 19,
+        "endChar": 40
+      },
+      "revId": "fc92fddfd8bb5c113ee101b8a216c7d8549ec6bd",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    }
+  ]
+}
