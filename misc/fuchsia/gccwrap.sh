@@ -1,6 +1,8 @@
 #!/bin/bash
 # This uses the magenta prebuild C++ toolchain
 
+MAGENTA=${MAGENTA:-MAGENTA_DIR}
+
 if [ "$MAGENTA" == "" ]; then
 	echo "gccwrap.sh: missing MAGENTA env variable" >&2
 	exit 1
