@@ -1,6 +1,10 @@
 #!/bin/bash
 # This uses the magenta prebuild C++ toolchain
 
+if [[ $GOOS != "fuchsia" ]]; then
+	exec `which cc` "$@"
+fi
+
 if [ "$MAGENTA" == "" ]; then
 	echo "gccwrap.sh: missing MAGENTA env variable" >&2
 	exit 1
