@@ -34,7 +34,13 @@ if [ "$FUCHSIA" == "" ]; then
 	exit 1
 fi
 
-exec ${FUCHSIA}/buildtools/toolchain/clang+llvm-${HOST_ARCH}-${HOST_OS}/bin/clang \
+compiler=${FUCHSIA}/buildtools/toolchain/clang+llvm-${HOST_ARCH}-${HOST_OS}/bin/clang
+
+if [[ $GOOS != "fuchsia" ]]; then
+	exec $compiler "$@"
+fi
+
+exec $compiler \
 	--target=${TARGET_ARCH}-fuchsia \
 	--sysroot=${FUCHSIA}/out/sysroot/${TARGET_ARCH}-fuchsia \
 	"$@"

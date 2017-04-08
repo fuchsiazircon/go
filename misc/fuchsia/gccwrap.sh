@@ -17,6 +17,10 @@ else
 	exit 1
 fi
 
+if [[ $GOOS != "fuchsia" ]]; then
+	exec $gccbin "$@"
+fi
+
 compiler=false
 extra_args=""
 
