@@ -2,6 +2,10 @@
 # This uses the Fuchsia clang and Magenta sysroot.
 set -eu
 
+if [[ $GOOS != "fuchsia" ]]; then
+	exec `which cc` "$@"
+fi
+
 if [ "$GOHOSTARCH" == "amd64" ]; then
 	HOST_ARCH="x86_64"
 elif [ "$GOHOSTARCH" == "arm64" ]; then
