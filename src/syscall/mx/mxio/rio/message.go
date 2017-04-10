@@ -159,14 +159,13 @@ func IndirectError(h mx.Handle, status mx.Status) mx.Status {
 }
 
 type MsgHeader struct {
-	Txid     uint32
-	op       uint32
-	Datalen  uint32
-	Arg      int32
-	arg2     int64
-	Reserved int32
-	Hcount   uint32
-	Handle   [MessageMaxHandles + 1]mx.Handle // 3 handles + reply pipe
+	Txid    uint64
+	op      uint32
+	Datalen uint32
+	Hcount  uint32
+	Arg     int32
+	arg2    int64
+	Handle  [MessageMaxHandles + 1]mx.Handle // 3 handles + reply pipe
 }
 
 // Msg is the message sent in the Remote IO protocol

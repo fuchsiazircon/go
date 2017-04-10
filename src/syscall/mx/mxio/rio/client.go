@@ -20,7 +20,7 @@ import (
 type RemoteIO struct {
 	h    *mx.Channel // Channel handle for the RPC
 	e    mx.Handle   // Event handle for device state signals
-	txid uint32      // Transaction ID used for synchronous remoteio calls
+	txid uint64      // Transaction ID used for synchronous remoteio calls
 }
 
 // New returns a new RemoteIO object
@@ -42,7 +42,7 @@ func (r *RemoteIO) txn(msg *Msg) (uint32, error) {
 		return 0, mx.Error{Status: mx.ErrInvalidArgs, Text: "RemoteIO"}
 	}
 
-	msg.Txid = atomic.AddUint32(&r.txid, 1) - 1
+	msg.Txid = atomic.AddUint64(&r.txid, 1) - 1
 	numBytes, _, rs, err := msg.CallMsg(r.h)
 	if err != nil {
 		if mxerr, hasStatus := err.(mx.Error); hasStatus && mxerr.Status == mx.ErrCallFailed {
