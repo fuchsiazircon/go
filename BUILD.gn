@@ -7,13 +7,18 @@
 action("go_runtime") {
   script = "magenta.py"
 
-  outputs = [ "$target_gen_dir/bin/go" ]
+  outputs = [ "$root_gen_dir/goroot/bin/go" ]
+  depfile_path = "$root_gen_dir/goroot.d"
+
+  depfile = depfile_path
 
   args = [
     "--fuchsia-root",
     rebase_path("//."),
-    "--go-output-path",
-    rebase_path("$target_gen_dir/bin/go"),
+    "--goroot-final",
+    rebase_path("$root_gen_dir/goroot"),
+    "--depfile",
+    rebase_path(depfile_path),
   ]
 
   # Convert "host" and "target" info to "GO{ARCH,OS}" formats
