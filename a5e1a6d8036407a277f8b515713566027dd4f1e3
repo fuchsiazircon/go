@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "1e44f1d9_2b3862bb",
+        "filename": "misc/fuchsia/gccwrap.sh",
+        "patchSetId": 2
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 5165
+      },
+      "writtenOn": "2017-04-11T19:33:06Z",
+      "side": 1,
+      "message": "This is the wrong gcc. This is the prebuilt toolchain for building binaries for fuchsia. If GOOS !\u003d \"fuchsia\", then this can\u0027t be the right C/C++ toolchain.\n\nI don\u0027t see how this script can handle this case.",
+      "revId": "a5e1a6d8036407a277f8b515713566027dd4f1e3",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    }
+  ]
+}
