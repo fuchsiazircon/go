@@ -19,6 +19,29 @@
     },
     {
       "key": {
+        "uuid": "e049dd1c_9b0af802",
+        "filename": "magenta.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 52,
+      "author": {
+        "id": 5041
+      },
+      "writtenOn": "2017-04-11T22:36:54Z",
+      "side": 1,
+      "message": "touch, though it\u0027s probably not tourching them either",
+      "range": {
+        "startLine": 52,
+        "startChar": 62,
+        "endLine": 52,
+        "endChar": 68
+      },
+      "revId": "5c8c2fef7d1c42e85ac3686fea8aa06993de7937",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "171b9824_75e1e805",
         "filename": "magenta.py",
         "patchSetId": 1
@@ -47,6 +70,29 @@
       "writtenOn": "2017-04-11T22:35:47Z",
       "side": 1,
       "message": "It\u0027d be more future-proof to pass this path from GN file than hardcoding it here.",
+      "revId": "5c8c2fef7d1c42e85ac3686fea8aa06993de7937",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "95754d11_5a80c557",
+        "filename": "magenta.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 80,
+      "author": {
+        "id": 5041
+      },
+      "writtenOn": "2017-04-11T22:36:54Z",
+      "side": 1,
+      "message": "This is somewhat of a nit, but why not just:\n\nopen args.depfile\nwalk src tree\nappend dep_files as we see them\n\nRather than creating a huge in-memory array?",
+      "range": {
+        "startLine": 78,
+        "startChar": 4,
+        "endLine": 80,
+        "endChar": 32
+      },
       "revId": "5c8c2fef7d1c42e85ac3686fea8aa06993de7937",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
       "unresolved": true
