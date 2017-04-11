@@ -10,16 +10,15 @@ import argparse
 import os
 import stat
 import subprocess
+import shutil
 import sys
-from shutil import copyfile
-from shutil import rmtree
 
 
 def main():
     parser = argparse.ArgumentParser()
     parser.add_argument('--fuchsia-root', help='Path to root of Fuchsia project',
                         required=True)
-    parser.add_argument('--go-output-path', help='Path to go ouput binary',
+    parser.add_argument('--goroot-final', help='Path to final Go root',
                         required=True)
     parser.add_argument('--go-bootstrap-path', help='Path to bootstrap go',
                         required=True)
@@ -28,15 +27,14 @@ def main():
     parser.add_argument('--go-target-arch', required=True)
     args = parser.parse_args()
 
-    old_cwd = os.getcwd()
-    go_dir = os.path.dirname(os.path.realpath(__file__))
-    os.chdir(os.path.join(go_dir, 'src'))
     os.environ['GOROOT_BOOTSTRAP'] = args.go_bootstrap_path
+    os.environ['GOROOT_FINAL'] = args.goroot_final
     os.environ['CGO_ENABLED'] = '1'
 
     os.environ['FUCHSIA'] = args.fuchsia_root
     os.environ['MAGENTA'] = os.path.join(args.fuchsia_root, 'magenta')
-    os.environ['CC_FOR_TARGET'] = os.path.join(go_dir, 'misc/fuchsia/gccwrap.sh')
+    os.environ['CC_FOR_TARGET'] = os.path.join(args.goroot_final,
+                                               'misc/fuchsia/gccwrap.sh')
 
     # Host
     os.environ['GOHOSTOS'] = args.go_host_os
@@ -46,10 +44,29 @@ def main():
     os.environ['GOOS'] = 'fuchsia'
     os.environ['GOARCH'] = args.go_target_arch
 
-    # TODO(smklein): Remove this hack once crawshaw fixes the corresponding
-    # 'cmd/dst' bug.
-    rmtree(os.path.join(go_dir, 'pkg/fuchsia_' + args.go_target_arch), True)
-    rmtree(os.path.join(go_dir, 'pkg/fuchsia_' + args.go_target_arch + '_shared'), True)
+    # Make a target-specific GOROOT.
+    #
+    # This ensures that the ninja build for a target does not tourch
+    # the source directories, an important invariant for building
+    # against multiple architectures.
+    gosrc_dir = os.path.dirname(os.path.realpath(__file__))
+
+    shutil.rmtree(args.goroot_final)
+    os.mkdir(args.goroot_final)
+    os.mkdir(os.path.join(args.goroot_final, "misc"))
+    shutil.copytree(os.path.join(gosrc_dir, "misc/fuchsia"),
+                    os.path.join(args.goroot_final, "misc/fuchsia"))
+    shutil.copytree(os.path.join(gosrc_dir, "src"),
+                    os.path.join(args.goroot_final, "src"))
+
+    old_cwd = os.getcwd()
+    os.chdir(gosrc_dir)
+    ver = subprocess.check_output("git log -n 1 '--format=format:fuchsia:%h %cd' HEAD", shell=True)
+
+    os.chdir(os.path.join(args.goroot_final, 'src'))
+    ver_file = open("../VERSION", mode="w")
+    ver_file.write(ver)
+    ver_file.close()
 
     # Actually compile Go
     try:
@@ -58,13 +75,6 @@ def main():
         print e.output
         print "FAILED: Go compiler toolchain build"
         return 1
-
-    # Copy the output binary into a known location
-    copyfile(os.path.join(go_dir, 'bin/go'), args.go_output_path)
-
-    # Ensure the output binary is executable
-    st = os.stat(args.go_output_path)
-    os.chmod(args.go_output_path, st.st_mode | stat.S_IEXEC)
 
     os.chdir(old_cwd)
     return 0
