@@ -2,6 +2,15 @@
 # This uses the Fuchsia clang and Magenta sysroot.
 set -eu
 
+if [ "$FUCHSIA_ROOT" == "" ]; then
+	echo "clangwrap.sh: missing FUCHSIA_ROOT env variable" >&2
+	exit 1
+fi
+if [ "$FUCHSIA_OUT_DIR" == "" ]; then
+	echo "clangwrap.sh: missing FUCHSIA_OUT_DIR env variable" >&2
+	exit 1
+fi
+
 if [ "$GOHOSTARCH" == "amd64" ]; then
 	HOST_ARCH="x86_64"
 elif [ "$GOHOSTARCH" == "arm64" ]; then
@@ -29,12 +38,7 @@ else
 	exit 1
 fi
 
-if [ "$FUCHSIA" == "" ]; then
-	echo "clangwrap.sh: missing FUCHSIA env variable" >&2
-	exit 1
-fi
-
-compiler=${FUCHSIA}/buildtools/toolchain/clang+llvm-${HOST_ARCH}-${HOST_OS}/bin/clang
+compiler=${FUCHSIA_ROOT}/buildtools/toolchain/clang+llvm-${HOST_ARCH}-${HOST_OS}/bin/clang
 
 if [[ $GOOS != "fuchsia" ]]; then
 	exec $compiler "$@"
@@ -42,5 +46,5 @@ fi
 
 exec $compiler \
 	--target=${TARGET_ARCH}-fuchsia \
-	--sysroot=${FUCHSIA}/out/sysroot/${TARGET_ARCH}-fuchsia \
+	--sysroot=${FUCHSIA_OUT_DIR}/sysroot/${TARGET_ARCH}-fuchsia \
 	"$@"
