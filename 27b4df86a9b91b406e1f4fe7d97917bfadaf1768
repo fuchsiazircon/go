@@ -16,6 +16,24 @@
       "revId": "27b4df86a9b91b406e1f4fe7d97917bfadaf1768",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f634af30_c52822ea",
+        "filename": "makestdlib.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 64,
+      "author": {
+        "id": 5165
+      },
+      "writtenOn": "2017-04-12T19:27:04Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ea059ea0_42a400ce",
+      "revId": "27b4df86a9b91b406e1f4fe7d97917bfadaf1768",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
     }
   ]
 }
