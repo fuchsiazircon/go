@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "8f21af14_91f5f861",
+        "filename": "src/syscall/mx/types_string.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 67,
+      "author": {
+        "id": 5020
+      },
+      "writtenOn": "2017-04-12T20:48:26Z",
+      "side": 1,
+      "message": "This junk I dunno how to regenerate. Also, wow.",
+      "revId": "ada89e11feb461d45eb9b683e21e73a720df1e2a",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    }
+  ]
+}
