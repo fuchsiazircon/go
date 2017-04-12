@@ -16,6 +16,24 @@
       "revId": "a5e1a6d8036407a277f8b515713566027dd4f1e3",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "54dec70d_d0453174",
+        "filename": "misc/fuchsia/gccwrap.sh",
+        "patchSetId": 2
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 5345
+      },
+      "writtenOn": "2017-04-12T18:33:15Z",
+      "side": 1,
+      "message": "The host toolchain is under //build/toolchain/clang+llvm-$(uname -p)-$(uname -s|tr \u0027[:upper:]\u0027 \u0027[:lower:]\u0027)",
+      "parentUuid": "1e44f1d9_2b3862bb",
+      "revId": "a5e1a6d8036407a277f8b515713566027dd4f1e3",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
     }
   ]
 }
