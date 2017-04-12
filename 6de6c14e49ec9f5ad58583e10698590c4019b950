@@ -16,6 +16,24 @@
       "revId": "6de6c14e49ec9f5ad58583e10698590c4019b950",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9abd6c0e_1a21868d",
+        "filename": "makefuchsia.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 207,
+      "author": {
+        "id": 5165
+      },
+      "writtenOn": "2017-04-12T18:57:58Z",
+      "side": 1,
+      "message": "This is what it looks like as two different scripts. A little repeated code, but I agree that overall it\u0027s better.",
+      "parentUuid": "b0950fae_e7dbf0f9",
+      "revId": "6de6c14e49ec9f5ad58583e10698590c4019b950",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
     }
   ]
 }
