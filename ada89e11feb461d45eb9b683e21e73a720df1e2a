@@ -2,6 +2,23 @@
   "comments": [
     {
       "key": {
+        "uuid": "1b08a0b4_14fd7dcd",
+        "filename": "src/syscall/mx/types.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 187,
+      "author": {
+        "id": 5165
+      },
+      "writtenOn": "2017-04-12T22:36:54Z",
+      "side": 1,
+      "message": "In Go style, this should stay as IO, not Io.",
+      "revId": "ada89e11feb461d45eb9b683e21e73a720df1e2a",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "8f21af14_91f5f861",
         "filename": "src/syscall/mx/types_string.go",
         "patchSetId": 1
@@ -31,6 +48,24 @@
       "side": 1,
       "message": "As far as I can tell:\n\n$ go get golang.org/x/tools/cmd/stringer\n$ ~/go/bin/stringer -type\u003dStatus types.go",
       "parentUuid": "8f21af14_91f5f861",
+      "revId": "ada89e11feb461d45eb9b683e21e73a720df1e2a",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4157e964_aab48f89",
+        "filename": "src/syscall/mx/types_string.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 67,
+      "author": {
+        "id": 5165
+      },
+      "writtenOn": "2017-04-12T22:36:54Z",
+      "side": 1,
+      "message": "Sorry about this, it\u0027s an annoying manual edit of the stringer output.\n\nAfter running stringer, you need to pull out the use of fmt and replace it with this iota function.\n\nI really should fix this. I should probably drop my own stringer fork in the tree. Maybe one that actually generates readable code instead of this mess.",
+      "parentUuid": "483455bb_3444fd6b",
       "revId": "ada89e11feb461d45eb9b683e21e73a720df1e2a",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
       "unresolved": true
