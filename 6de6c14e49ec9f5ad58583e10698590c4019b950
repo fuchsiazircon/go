@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "b0950fae_e7dbf0f9",
+        "filename": "makefuchsia.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 207,
+      "author": {
+        "id": 5050
+      },
+      "writtenOn": "2017-04-12T18:40:39Z",
+      "side": 1,
+      "message": "It almost feels like as this were two programs in one file given how much the behavior depends on this flag. Would it make sense to split this into two different .go files?",
+      "revId": "6de6c14e49ec9f5ad58583e10698590c4019b950",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    }
+  ]
+}
