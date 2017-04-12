@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "e69c1ef5_18522047",
+        "filename": "src/syscall/mx/types.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 187,
+      "author": {
+        "id": 5020
+      },
+      "writtenOn": "2017-04-12T22:46:09Z",
+      "side": 1,
+      "message": "Done. I did this with some emacs bashing on the C header, so it\u0027s just whatever emacs thinks \"capitalize\" means.",
+      "parentUuid": "1b08a0b4_14fd7dcd",
+      "revId": "ada89e11feb461d45eb9b683e21e73a720df1e2a",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "8f21af14_91f5f861",
         "filename": "src/syscall/mx/types_string.go",
         "patchSetId": 1
