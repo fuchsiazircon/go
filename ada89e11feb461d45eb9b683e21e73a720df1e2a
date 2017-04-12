@@ -16,6 +16,24 @@
       "revId": "ada89e11feb461d45eb9b683e21e73a720df1e2a",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "483455bb_3444fd6b",
+        "filename": "src/syscall/mx/types_string.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 67,
+      "author": {
+        "id": 5041
+      },
+      "writtenOn": "2017-04-12T22:33:26Z",
+      "side": 1,
+      "message": "As far as I can tell:\n\n$ go get golang.org/x/tools/cmd/stringer\n$ ~/go/bin/stringer -type\u003dStatus types.go",
+      "parentUuid": "8f21af14_91f5f861",
+      "revId": "ada89e11feb461d45eb9b683e21e73a720df1e2a",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
     }
   ]
 }
