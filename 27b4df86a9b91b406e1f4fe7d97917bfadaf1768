@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "ea059ea0_42a400ce",
+        "filename": "makestdlib.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 64,
+      "author": {
+        "id": 5050
+      },
+      "writtenOn": "2017-04-12T19:25:40Z",
+      "side": 1,
+      "message": "nit: makestdlib.go",
+      "revId": "27b4df86a9b91b406e1f4fe7d97917bfadaf1768",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    }
+  ]
+}
