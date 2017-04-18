@@ -61,3 +61,34 @@ action("go_toolchain") {
     assert(false, "Go cross compiler currently only supported on Linux and Mac")
   }
 }
+
+# TODO: Template? Groups
+action("go_os_test") {
+  out_path = "$root_out_dir/go_os_test"
+
+  outputs = [ out_path ]
+
+  script = rebase_path("//.") + "/build/gobuild.py"
+  depfile_path = "${out_path}.d"
+  depfile = depfile_path
+  console = true # only run one gobuild.py at once
+
+  args = [
+    "--fuchsia-root",
+    rebase_path("//."),
+    "--root-out-dir",
+    rebase_path("$root_out_dir"),
+    "--depfile",
+    rebase_path(depfile_path),
+    "--current-cpu",
+    current_cpu,
+    "--is-test=true",
+    "--binname",
+    target_name,
+    rebase_path("src/os", root_build_dir),
+  ]
+
+  deps = [
+    "//third_party/go:go_runtime",
+  ]
+}
