@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "b4513fd2_f1fd798c",
+        "filename": "makefuchsia.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 6,
+      "author": {
+        "id": 5050
+      },
+      "writtenOn": "2017-04-19T21:27:53Z",
+      "side": 1,
+      "message": "Does it mean that this script is actually modifying the source tree?",
+      "revId": "8de4887fc838df4d32b47471c3987580924c1854",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    }
+  ]
+}
