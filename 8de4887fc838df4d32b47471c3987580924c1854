@@ -16,6 +16,24 @@
       "revId": "8de4887fc838df4d32b47471c3987580924c1854",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "835bcc42_4f53edd0",
+        "filename": "makefuchsia.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 6,
+      "author": {
+        "id": 5165
+      },
+      "writtenOn": "2017-04-19T21:30:22Z",
+      "side": 1,
+      "message": "It\u0027s modifying the contents of ./buildtools/linux64/go, which is unpacked from a tarball.\n\nThat\u0027s not \"the source tree\" in the sense that it\u0027s not modifying something checked into git. And what it\u0027s modifying is safe across ARCH/{debug,release} combos.\n\nBut maybe?",
+      "parentUuid": "b4513fd2_f1fd798c",
+      "revId": "8de4887fc838df4d32b47471c3987580924c1854",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
     }
   ]
 }
