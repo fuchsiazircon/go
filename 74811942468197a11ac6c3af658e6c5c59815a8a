@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "e58144b5_9db74f5b",
+        "filename": "src/internal/testenv/testenv.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 107,
+      "author": {
+        "id": 5041
+      },
+      "writtenOn": "2017-04-20T20:33:15Z",
+      "side": 1,
+      "message": "This was originally disabled because of how many tests were failing. Removed here, disabling those tests individually in os tests (which rely on \"HasExec\")",
+      "parentUuid": "aab7c1e0_d8674aaf",
+      "revId": "74811942468197a11ac6c3af658e6c5c59815a8a",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "b8a983c0_1d7c2c18",
         "filename": "src/os/error_fuchsia.go",
         "patchSetId": 3
@@ -36,6 +54,24 @@
     },
     {
       "key": {
+        "uuid": "ced4c2b4_bb1812dc",
+        "filename": "src/os/error_fuchsia.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 5041
+      },
+      "writtenOn": "2017-04-20T20:33:15Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b8a983c0_1d7c2c18",
+      "revId": "74811942468197a11ac6c3af658e6c5c59815a8a",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "5d831565_65e19de9",
         "filename": "src/os/executable_procfs.go",
         "patchSetId": 3
@@ -47,6 +83,24 @@
       "writtenOn": "2017-04-20T20:06:58Z",
       "side": 1,
       "message": "I double this code will ever work for fuchsia. Add a new executable_fuchsia.go file with a func executable that returns an error.",
+      "revId": "74811942468197a11ac6c3af658e6c5c59815a8a",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7b7d0368_157de834",
+        "filename": "src/os/executable_procfs.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 5,
+      "author": {
+        "id": 5041
+      },
+      "writtenOn": "2017-04-20T20:33:15Z",
+      "side": 1,
+      "message": "This file includes the \"return an error case\" for Fuchsia, so I\u0027m keeping it",
+      "parentUuid": "5d831565_65e19de9",
       "revId": "74811942468197a11ac6c3af658e6c5c59815a8a",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
       "unresolved": true
