@@ -1,0 +1,55 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "601b1ad4_7461bba7",
+        "filename": "src/os/error_fuchsia.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 8285
+      },
+      "writtenOn": "2017-04-20T21:55:17Z",
+      "side": 1,
+      "message": "is this the right copyright?",
+      "revId": "f37f2c95b8b93eb193bbde9737a6b0c925cf5f73",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "ec5b7588_b253d574",
+        "filename": "src/os/os_test.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 969,
+      "author": {
+        "id": 8285
+      },
+      "writtenOn": "2017-04-20T21:55:17Z",
+      "side": 1,
+      "message": "Is the intention that we\u0027ll never support things like chmod?",
+      "revId": "f37f2c95b8b93eb193bbde9737a6b0c925cf5f73",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "b61cf64f_46a73249",
+        "filename": "src/os/os_test.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 1042,
+      "author": {
+        "id": 8285
+      },
+      "writtenOn": "2017-04-20T21:55:17Z",
+      "side": 1,
+      "message": "Is there a reasonable way to add a boolean constant that we we\u0027d flip to \u0027true\u0027 when we support chtimes? If this constant is also checked in the implementation of chtimes this will help remind us to update the test then as well.",
+      "revId": "f37f2c95b8b93eb193bbde9737a6b0c925cf5f73",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    }
+  ]
+}
