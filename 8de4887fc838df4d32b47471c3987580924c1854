@@ -52,6 +52,24 @@
       "revId": "8de4887fc838df4d32b47471c3987580924c1854",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8e52280e_06509382",
+        "filename": "makefuchsia.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 6,
+      "author": {
+        "id": 5165
+      },
+      "writtenOn": "2017-04-20T12:11:36Z",
+      "side": 1,
+      "message": "The GOROOT is\n1. the compiler+linker+assembler (built for the host and target any os/arch)\n2. the standard library sources\n3. the standard library intermediate object artifacts for host and each target os/arch\n\n(Changing this arrangement would mean serious work upstream, and I haven\u0027t found any change that I\u0027m very happy with yet.)\n\nWe want the standard library sources from third_party/go, so iterative work on the syscall/mx packages trigger rebuilds of the package objects, and so we don\u0027t have to rebuild the prebuilt toolchain.\n\nThat means we need to assemble a GOROOT with (1) from the buildtools prebuilt, (2) from third_party/go, and then use \"go install std\" to create (3).\n\nI can do that somewhere else if you want. I co-opted buildtools/go so we would have fewer GOROOTs hanging about.",
+      "parentUuid": "ec883d2b_c9672a11",
+      "revId": "8de4887fc838df4d32b47471c3987580924c1854",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
     }
   ]
 }
