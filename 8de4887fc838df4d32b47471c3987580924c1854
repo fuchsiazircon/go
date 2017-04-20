@@ -106,6 +106,24 @@
       "revId": "8de4887fc838df4d32b47471c3987580924c1854",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d7e13959_d0552206",
+        "filename": "makefuchsia.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 6,
+      "author": {
+        "id": 5050
+      },
+      "writtenOn": "2017-04-20T21:13:22Z",
+      "side": 1,
+      "message": "How long does it take to construct the GOROOT using the new setup?",
+      "parentUuid": "006316c2_1ba7f288",
+      "revId": "8de4887fc838df4d32b47471c3987580924c1854",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
     }
   ]
 }
