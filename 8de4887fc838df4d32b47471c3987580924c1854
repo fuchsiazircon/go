@@ -88,6 +88,24 @@
       "revId": "8de4887fc838df4d32b47471c3987580924c1854",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "006316c2_1ba7f288",
+        "filename": "makefuchsia.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 6,
+      "author": {
+        "id": 5165
+      },
+      "writtenOn": "2017-04-20T19:23:02Z",
+      "side": 1,
+      "message": "OK, I\u0027ll come up with something soon.\n\nIt\u0027s a little tricky because it\u0027s not tied to target arch, but maybe I can put it directly in ./out/goroot.",
+      "parentUuid": "56cf4d1d_213c92b5",
+      "revId": "8de4887fc838df4d32b47471c3987580924c1854",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
     }
   ]
 }
