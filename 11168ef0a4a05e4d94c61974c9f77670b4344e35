@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "6bf8370e_cc6742ff",
+        "filename": "src/syscall/mx/mxio/rio/client.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 352,
+      "author": {
+        "id": 5165
+      },
+      "writtenOn": "2017-04-20T18:06:52Z",
+      "side": 1,
+      "message": "Maybe \"RemoteIO.Ioctl too few handles\"",
+      "revId": "11168ef0a4a05e4d94c61974c9f77670b4344e35",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    }
+  ]
+}
