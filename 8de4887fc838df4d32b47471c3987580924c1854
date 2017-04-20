@@ -70,6 +70,24 @@
       "revId": "8de4887fc838df4d32b47471c3987580924c1854",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "56cf4d1d_213c92b5",
+        "filename": "makefuchsia.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 6,
+      "author": {
+        "id": 5050
+      },
+      "writtenOn": "2017-04-20T19:09:31Z",
+      "side": 1,
+      "message": "I\u0027d prefer to use a different location, primarily because in the future, things in buildtools might be handled differently, most likely using CIPD to take the advantages of shared CIPD cache on bots, which means that packages inside buildtools are just going to be symlinked from the cache. Ideally we should treat content inside buildtools as read-only.",
+      "parentUuid": "8e52280e_06509382",
+      "revId": "8de4887fc838df4d32b47471c3987580924c1854",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
     }
   ]
 }
