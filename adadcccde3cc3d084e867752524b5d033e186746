@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "a03598f1_730636ef",
+        "filename": "src/syscall/mx/mxio/mxio.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 108,
+      "author": {
+        "id": 5041
+      },
+      "writtenOn": "2017-04-20T18:20:49Z",
+      "side": 1,
+      "message": "You can just move this up in the \"IoctlFamily\" const block. Declaring it will cause \"iota\" to be ignored (well, reset, but there\u0027s nothing after it, so whatever).",
+      "range": {
+        "startLine": 108,
+        "startChar": 0,
+        "endLine": 108,
+        "endChar": 29
+      },
+      "revId": "adadcccde3cc3d084e867752524b5d033e186746",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    }
+  ]
+}
