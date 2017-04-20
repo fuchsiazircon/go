@@ -16,6 +16,24 @@
       "revId": "11168ef0a4a05e4d94c61974c9f77670b4344e35",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0ad26f82_2228dcf1",
+        "filename": "src/syscall/mx/mxio/rio/client.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 352,
+      "author": {
+        "id": 5041
+      },
+      "writtenOn": "2017-04-20T18:08:46Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "6bf8370e_cc6742ff",
+      "revId": "11168ef0a4a05e4d94c61974c9f77670b4344e35",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
     }
   ]
 }
