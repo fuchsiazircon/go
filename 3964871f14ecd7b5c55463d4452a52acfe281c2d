@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "411b2b4d_8d92b0dc",
+        "filename": "misc/fuchsia/go_stdlib_tests.json",
+        "patchSetId": 1
+      },
+      "lineNbr": 5,
+      "author": {
+        "id": 9007
+      },
+      "writtenOn": "2017-04-21T01:03:54Z",
+      "side": 1,
+      "message": "This should be:\n\n/system/bin/report_result /system/test/go_os_test\n\nOtherwise it will always be marked as \"fail\" because /system/test/go_os_test doesn\u0027t report any result to the TestRunner service, which wants results over FIDL rather than exit code.\n\nI also need to land a CL in the packages repo so /system/bin/report_result actually exists.",
+      "range": {
+        "startLine": 5,
+        "startChar": 14,
+        "endLine": 5,
+        "endChar": 37
+      },
+      "revId": "3964871f14ecd7b5c55463d4452a52acfe281c2d",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    }
+  ]
+}
