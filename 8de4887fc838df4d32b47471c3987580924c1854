@@ -124,6 +124,24 @@
       "revId": "8de4887fc838df4d32b47471c3987580924c1854",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3af69d87_ec2d20d8",
+        "filename": "makefuchsia.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 6,
+      "author": {
+        "id": 5165
+      },
+      "writtenOn": "2017-04-21T16:31:12Z",
+      "side": 1,
+      "message": "The first action that sets up the GOROOT is extremely fast, sub-second even on the slow macs.\n\nThe second action takes about 7 seconds to go install std for both the host and the target.\n\nThere\u0027s no performance reason to reuse buildtools/linux64/go, it was entirely because I kept confusing myself about the various states of the GOROOTs. When I switch to constructing a new one again, the three the cases will be:\n\n- third_party/go, source only\n- buildtools/ARCH/go, build host binaries only\n- out/something/go, build host binaries and target binaries.\n\nSo I\u0027ll probably have the ./buildtools/go selection script look for the generated out GOROOT, and use it if its available. That way I can have a simple rule for everyone: always use ./buildtools/go as the go command to execute.",
+      "parentUuid": "d7e13959_d0552206",
+      "revId": "8de4887fc838df4d32b47471c3987580924c1854",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
     }
   ]
 }
