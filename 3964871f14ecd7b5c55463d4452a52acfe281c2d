@@ -22,6 +22,30 @@
       "revId": "3964871f14ecd7b5c55463d4452a52acfe281c2d",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a092c099_6528056f",
+        "filename": "misc/fuchsia/go_stdlib_tests.json",
+        "patchSetId": 1
+      },
+      "lineNbr": 5,
+      "author": {
+        "id": 5041
+      },
+      "writtenOn": "2017-04-21T16:03:39Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "411b2b4d_8d92b0dc",
+      "range": {
+        "startLine": 5,
+        "startChar": 14,
+        "endLine": 5,
+        "endChar": 37
+      },
+      "revId": "3964871f14ecd7b5c55463d4452a52acfe281c2d",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
     }
   ]
 }
