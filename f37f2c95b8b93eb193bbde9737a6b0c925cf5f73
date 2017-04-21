@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "58f47d26_c9449ddd",
+        "filename": "src/os/error_fuchsia.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 5041
+      },
+      "writtenOn": "2017-04-21T16:26:49Z",
+      "side": 1,
+      "message": "eh, the year is off, but it\u0027s the right copyright, since we\u0027ll be upstreaming it. I\u0027m going to leave this as-is for the moment since it was directly copied from one of the other \"error.go\" files.",
+      "parentUuid": "601b1ad4_7461bba7",
+      "revId": "f37f2c95b8b93eb193bbde9737a6b0c925cf5f73",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "ec5b7588_b253d574",
         "filename": "src/os/os_test.go",
         "patchSetId": 4
@@ -36,6 +54,24 @@
     },
     {
       "key": {
+        "uuid": "07560c7f_6b30f2e3",
+        "filename": "src/os/os_test.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 969,
+      "author": {
+        "id": 5041
+      },
+      "writtenOn": "2017-04-21T16:26:49Z",
+      "side": 1,
+      "message": "For the moment, yes.",
+      "parentUuid": "ec5b7588_b253d574",
+      "revId": "f37f2c95b8b93eb193bbde9737a6b0c925cf5f73",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "b61cf64f_46a73249",
         "filename": "src/os/os_test.go",
         "patchSetId": 4
@@ -47,6 +83,24 @@
       "writtenOn": "2017-04-20T21:55:17Z",
       "side": 1,
       "message": "Is there a reasonable way to add a boolean constant that we we\u0027d flip to \u0027true\u0027 when we support chtimes? If this constant is also checked in the implementation of chtimes this will help remind us to update the test then as well.",
+      "revId": "f37f2c95b8b93eb193bbde9737a6b0c925cf5f73",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "415a96ce_1f076909",
+        "filename": "src/os/os_test.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 1042,
+      "author": {
+        "id": 5041
+      },
+      "writtenOn": "2017-04-21T16:26:49Z",
+      "side": 1,
+      "message": "I\u0027d rather not -- this is a legitimate bug (as are many of the things in this OS tests, like chdir not working too well) so I\u0027d rather just fix them.\n\nWe won\u0027t forget, since fixing these will be a requirement for upstream support.",
+      "parentUuid": "b61cf64f_46a73249",
       "revId": "f37f2c95b8b93eb193bbde9737a6b0c925cf5f73",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
       "unresolved": false
