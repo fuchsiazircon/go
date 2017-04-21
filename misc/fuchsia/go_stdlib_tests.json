@@ -1,0 +1,8 @@
+{
+  "tests":[
+    {
+      "name":"go_os_test",
+      "exec":"/system/test/go_os_test",
+    }
+  ]
+}
