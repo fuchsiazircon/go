@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "2c8b810c_9c8e2c57",
+        "filename": "src/syscall/mx/mxio/rio/socket.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 265,
+      "author": {
+        "id": 9210
+      },
+      "writtenOn": "2017-04-26T21:51:24Z",
+      "side": 1,
+      "message": "binary.PutUint32?",
+      "revId": "f6c91fe980f1abdd8bffecfe81a60b774810278c",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    }
+  ]
+}
