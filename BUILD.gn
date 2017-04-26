@@ -24,7 +24,10 @@ action("go_runtime") {
     "-target-cpu",
     target_cpu,
   ]
-  deps = [ ":go_toolchain" ]
+  deps = [
+    ":go_toolchain",
+    "//magenta/system/ulib/mx",
+  ]
 
   if (host_os == "linux") {
     args += [

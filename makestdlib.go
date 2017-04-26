@@ -111,7 +111,11 @@ func main() {
 	wg.Add(1)
 	go func() {
 		// Now generate the stdlib for the Fuchsia target.
-		cmd := exec.Command(filepath.Join(*flagBootstrapPath, "bin/go"), "install", "std")
+		//
+		// We use -a in case some magenta change means that
+		// runtime/cgo needs to be rebuilt. The go tool is
+		// incapable of tracking those dependency edges.
+		cmd := exec.Command(filepath.Join(*flagBootstrapPath, "bin/go"), "install", "-a", "std")
 		cmd.Env = []string{
 			"PATH=" + os.Getenv("PATH"),
 			"GOOS=fuchsia",
