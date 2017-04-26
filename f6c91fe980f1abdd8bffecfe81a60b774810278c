@@ -2,6 +2,52 @@
   "comments": [
     {
       "key": {
+        "uuid": "8d1d3a66_a282be48",
+        "filename": "src/net/fd_fuchsia.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 112,
+      "author": {
+        "id": 5041
+      },
+      "writtenOn": "2017-04-26T21:56:56Z",
+      "side": 1,
+      "message": "This is a scary TODO to see",
+      "range": {
+        "startLine": 112,
+        "startChar": 22,
+        "endLine": 112,
+        "endChar": 36
+      },
+      "revId": "f6c91fe980f1abdd8bffecfe81a60b774810278c",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "03d7ca84_b3730171",
+        "filename": "src/net/tcpsock_fuchsia.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 60,
+      "author": {
+        "id": 5041
+      },
+      "writtenOn": "2017-04-26T21:56:56Z",
+      "side": 1,
+      "message": "While we\u0027re at it, should we return an error (not supported) rather than panicking here?",
+      "range": {
+        "startLine": 60,
+        "startChar": 1,
+        "endLine": 60,
+        "endChar": 14
+      },
+      "revId": "f6c91fe980f1abdd8bffecfe81a60b774810278c",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "2c8b810c_9c8e2c57",
         "filename": "src/syscall/mx/mxio/rio/socket.go",
         "patchSetId": 1
@@ -13,6 +59,29 @@
       "writtenOn": "2017-04-26T21:51:24Z",
       "side": 1,
       "message": "binary.PutUint32?",
+      "revId": "f6c91fe980f1abdd8bffecfe81a60b774810278c",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e3f69b68_42a5c3d9",
+        "filename": "src/syscall/mx/mxio/rio/socket.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 303,
+      "author": {
+        "id": 5041
+      },
+      "writtenOn": "2017-04-26T21:56:56Z",
+      "side": 1,
+      "message": "Should we be closing \"newm\" here?",
+      "range": {
+        "startLine": 303,
+        "startChar": 2,
+        "endLine": 303,
+        "endChar": 8
+      },
       "revId": "f6c91fe980f1abdd8bffecfe81a60b774810278c",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
       "unresolved": true
