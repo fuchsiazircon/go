@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "4b7ea767_e6c6e281",
+        "filename": "src/net/fd_fuchsia.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 112,
+      "author": {
+        "id": 5165
+      },
+      "writtenOn": "2017-04-27T11:15:15Z",
+      "side": 1,
+      "message": "Oops, it\u0027s actually cruft. It applied to the line below before I uploaded it, when I was using a fake raddr value. (I should go back to using XXX for my own notes.)",
+      "parentUuid": "8d1d3a66_a282be48",
+      "range": {
+        "startLine": 112,
+        "startChar": 22,
+        "endLine": 112,
+        "endChar": 36
+      },
+      "revId": "f6c91fe980f1abdd8bffecfe81a60b774810278c",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "03d7ca84_b3730171",
         "filename": "src/net/tcpsock_fuchsia.go",
         "patchSetId": 1
@@ -48,6 +72,30 @@
     },
     {
       "key": {
+        "uuid": "7024be64_1b0bb3df",
+        "filename": "src/net/tcpsock_fuchsia.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 60,
+      "author": {
+        "id": 5165
+      },
+      "writtenOn": "2017-04-27T11:15:15Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "03d7ca84_b3730171",
+      "range": {
+        "startLine": 60,
+        "startChar": 1,
+        "endLine": 60,
+        "endChar": 14
+      },
+      "revId": "f6c91fe980f1abdd8bffecfe81a60b774810278c",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "2c8b810c_9c8e2c57",
         "filename": "src/syscall/mx/mxio/rio/socket.go",
         "patchSetId": 1
@@ -62,6 +110,24 @@
       "revId": "f6c91fe980f1abdd8bffecfe81a60b774810278c",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b7c9bba0_61390a73",
+        "filename": "src/syscall/mx/mxio/rio/socket.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 265,
+      "author": {
+        "id": 5165
+      },
+      "writtenOn": "2017-04-27T11:15:15Z",
+      "side": 1,
+      "message": "I\u0027m avoiding the extra dependency. The Go stdlib has tests in go/build/dep_test.go enforcing what packages can depend on what, and net cannot depend on encoding/binary.",
+      "parentUuid": "2c8b810c_9c8e2c57",
+      "revId": "f6c91fe980f1abdd8bffecfe81a60b774810278c",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
     },
     {
       "key": {
@@ -85,6 +151,30 @@
       "revId": "f6c91fe980f1abdd8bffecfe81a60b774810278c",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7fd2acbb_f8e20018",
+        "filename": "src/syscall/mx/mxio/rio/socket.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 303,
+      "author": {
+        "id": 5165
+      },
+      "writtenOn": "2017-04-27T11:15:15Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e3f69b68_42a5c3d9",
+      "range": {
+        "startLine": 303,
+        "startChar": 2,
+        "endLine": 303,
+        "endChar": 8
+      },
+      "revId": "f6c91fe980f1abdd8bffecfe81a60b774810278c",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
     }
   ]
 }
