@@ -22,6 +22,30 @@
       "revId": "e62262d2bc786ec035941367f5d90d5c5d2651fe",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "90e20abf_fbe870ac",
+        "filename": "src/net/hook_fuchsia.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 5165
+      },
+      "writtenOn": "2017-04-28T21:31:46Z",
+      "side": 1,
+      "message": "oops, cruft. removed.",
+      "parentUuid": "ca97c577_970bff71",
+      "range": {
+        "startLine": 18,
+        "startChar": 1,
+        "endLine": 18,
+        "endChar": 3
+      },
+      "revId": "e62262d2bc786ec035941367f5d90d5c5d2651fe",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
     }
   ]
 }
