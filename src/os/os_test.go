@@ -32,7 +32,7 @@ var dot = func() []string {
 			"dev",
 			"boot",
 			"tmp",
-			"blobstore",
+			//			"blobstore",
 			"data",
 			"volume",
 			"system",
