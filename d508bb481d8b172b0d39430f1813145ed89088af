@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "e8f58c73_ce9ae7ee",
+        "filename": "src/os/os_test.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 65,
+      "author": {
+        "id": 5030
+      },
+      "writtenOn": "2017-05-09T22:13:09Z",
+      "side": 0,
+      "message": "actually this is strange - I get the path updates, but why are these strings different?",
+      "revId": "d508bb481d8b172b0d39430f1813145ed89088af",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    }
+  ]
+}
