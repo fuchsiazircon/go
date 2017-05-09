@@ -101,11 +101,17 @@ const (
 )
 
 const (
-	IoctlFamilyReserved = iota
-	IoctlFamilyDevice
-	IoctlFamilyDevmgr
+	IoctlFamilyReserved = 0x00
+	IoctlFamilyDevice   = 0x01
+	IoctlFamilyDevmgr   = 0x02 // TODO rename to VFS
+	IoctlFamilyDMCTL    = 0x03
+	IoctlFamilyTest     = 0x04
 )
-const IoctlFamilyBlock = 0x13
+
+const (
+	IoctlFamilyBlock     = 0x13
+	IoctlFamilyNetconfig = 0xff
+)
 
 var IoctlDeviceBind = IoctlNum(IoctlKindDefault, IoctlFamilyDevice, 0)
 var IoctlDeviceWatchDir = IoctlNum(IoctlKindGetHandle, IoctlFamilyDevice, 1)
