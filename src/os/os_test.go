@@ -33,7 +33,7 @@ var dot = func() []string {
 			"boot",
 			"tmp",
 			"data",
-			"volume",
+			"wrong-name-for-volume",
 			"system",
 		}
 	default:
