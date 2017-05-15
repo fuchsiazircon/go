@@ -16,6 +16,24 @@
       "revId": "8a790b98eb7b882462f26e48123be671ccde6953",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d510bb2b_a19a2883",
+        "filename": "src/syscall/mx/mxio/dispatcher/dispatcher.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 100,
+      "author": {
+        "id": 5041
+      },
+      "writtenOn": "2017-05-15T17:21:46Z",
+      "side": 1,
+      "message": "This will cause some problems -- the \"mx_port_queue\" syscall passes a size argument, which is in between the header size and the max packet size.\n\nIf I update the interface to Queue(packet *mx.PacketHeader), the size will be unknown.\n\nWhat do you think about \"Queue(packet *mx.PacketHeader, uint32 len)\"?",
+      "parentUuid": "9198c3d7_9c50ce40",
+      "revId": "8a790b98eb7b882462f26e48123be671ccde6953",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
     }
   ]
 }
