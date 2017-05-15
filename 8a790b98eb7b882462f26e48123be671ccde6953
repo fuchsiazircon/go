@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "321e97b8_7fac58dd",
+        "filename": "src/syscall/mx/handle.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 263,
+      "author": {
+        "id": 5041
+      },
+      "writtenOn": "2017-05-15T20:34:46Z",
+      "side": 1,
+      "message": "Done -- though the documentation is inconsistent (port_wait2.md expects it to be an int32 named status)",
+      "parentUuid": "4336e723_d57be5e4",
+      "revId": "8a790b98eb7b882462f26e48123be671ccde6953",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "9198c3d7_9c50ce40",
         "filename": "src/syscall/mx/mxio/dispatcher/dispatcher.go",
         "patchSetId": 1
@@ -66,6 +84,24 @@
       "side": 1,
       "message": "Ah, I confused myself with a different structure and thought the size was in the header.\n\nHow about:\n\nfunc (*Port) Queue(pkt PortPacket)\n\nwith:\n\ntype PortPacket interface {\n    Header() *PacketHeader\n    Len() int\n}\n\ntype PacketSignal struct {\n        Header PacketHeader\n\tTrigger  Signals\n\tObserved Signals\n\tCount    uint64\n}\n\nfunc (sig *PacketSignal) Header() *PacketHeader {\n        return \u0026sig.Header\n}\n\nfunc (sig *PacketSignal) Length() int {\n        return int(unsafe.Sizeof(*sig))\n}\n\nThen to use it:\n\nsignal :\u003d PacketSignal{ ... }\nd.port.Queue(signal.Header())",
       "parentUuid": "d510bb2b_a19a2883",
+      "revId": "8a790b98eb7b882462f26e48123be671ccde6953",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9733ccd6_21e47c6b",
+        "filename": "src/syscall/mx/mxio/dispatcher/dispatcher.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 100,
+      "author": {
+        "id": 5041
+      },
+      "writtenOn": "2017-05-15T20:34:46Z",
+      "side": 1,
+      "message": "Done.",
+      "parentUuid": "74dd0d83_60fca521",
       "revId": "8a790b98eb7b882462f26e48123be671ccde6953",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
       "unresolved": true
