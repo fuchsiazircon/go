@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "eb80f4c4_278a00eb",
+        "filename": "src/syscall/mx/handle.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 249,
+      "author": {
+        "id": 5165
+      },
+      "writtenOn": "2017-05-15T20:40:54Z",
+      "side": 1,
+      "message": "If we are encouraging every type to have its own PacketHeader field, I don\u0027t think this type is much use any more.  I\u0027d just make the User field in Packet a [32]uint8.",
+      "revId": "ee7b5d6247efc7cba6c2eadb9bb85a83b721f1ce",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3599af8c_bbecc0bf",
+        "filename": "src/syscall/mx/handle.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 262,
+      "author": {
+        "id": 5165
+      },
+      "writtenOn": "2017-05-15T20:40:54Z",
+      "side": 1,
+      "message": "comment is now out of date.",
+      "revId": "ee7b5d6247efc7cba6c2eadb9bb85a83b721f1ce",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    }
+  ]
+}
