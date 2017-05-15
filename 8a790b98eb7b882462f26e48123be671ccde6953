@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "9198c3d7_9c50ce40",
+        "filename": "src/syscall/mx/mxio/dispatcher/dispatcher.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 100,
+      "author": {
+        "id": 5165
+      },
+      "writtenOn": "2017-05-15T13:25:48Z",
+      "side": 1,
+      "message": "Maybe the Queue method should take a *mx.PacketHeader argument. Then this could be:\n\nd.port.Queue(\u0026packet.Hdr)\n\nThe pointer will have the same address value as unsafe.Pointer(\u0026packet), because Hdr is the first thing in the struct. And it should be a generally usable interface, because anything passed to Queue should start with an mx.PacketHeader.",
+      "revId": "8a790b98eb7b882462f26e48123be671ccde6953",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    }
+  ]
+}
