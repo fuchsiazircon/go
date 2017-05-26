@@ -97,7 +97,6 @@ func main() {
 		// It is changed by third_party/go srcs being symlinked into buildtools.
 		cmd := exec.Command(filepath.Join(*flagBootstrapPath, "bin/go"), "install", "std")
 		cmd.Env = []string{
-			"PATH=" + os.Getenv("PATH"),
 			"GOROOT=" + *flagBootstrapPath,
 		}
 		cmd.Stdout = os.Stdout
@@ -113,14 +112,13 @@ func main() {
 		// Now generate the stdlib for the Fuchsia target.
 		cmd := exec.Command(filepath.Join(*flagBootstrapPath, "bin/go"), "install", "std")
 		cmd.Env = []string{
-			"PATH=" + os.Getenv("PATH"),
 			"GOOS=fuchsia",
 			"GOARCH=" + goarchTarget,
 			"GOROOT=" + *flagBootstrapPath,
 			"CGO_ENABLED=1",
 			"CC=" + filepath.Join(*flagBootstrapPath, "misc/fuchsia/gccwrap.sh"),
 			"MAGENTA=" + filepath.Join(*flagFuchsiaRoot, "magenta"), // used by gccwrap.sh
-			"MAGENTA_BUILD_DIR=" + os.Getenv("MAGENTA_BUILD_DIR"), // used by gccwrap.sh
+			"MAGENTA_BUILD_DIR=" + os.Getenv("MAGENTA_BUILD_DIR"),   // used by gccwrap.sh
 		}
 		cmd.Stdout = os.Stdout
 		cmd.Stderr = os.Stderr
