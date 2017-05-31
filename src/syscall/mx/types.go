@@ -201,6 +201,10 @@ const (
 	ErrRemoteClosed = ErrPeerClosed
 )
 
+func (s Status) Error() string {
+	return s.String()
+}
+
 const (
 	SignalObject0 = (1 << iota)
 	SignalObject1
