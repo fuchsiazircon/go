@@ -10,6 +10,7 @@ package dispatcher
 import (
 	"sync"
 
+	"sync/atomic"
 	"syscall/mx"
 )
 
@@ -143,16 +144,8 @@ func (d *Dispatcher) AddHandler(h mx.Handle, callback interface{}, cookie int64)
 		cookie:   cookie,
 	}
 
+	handlerID := atomic.AddUint64(&d.nextHandlerID, 1)
 	d.mu.Lock()
-	var handlerID uint64
-	for {
-		// Find a handlerID which is not already in use
-		handlerID = d.nextHandlerID
-		d.nextHandlerID++
-		if _, ok := d.handlers[handlerID]; !ok {
-			break
-		}
-	}
 	d.handlers[handlerID] = hr
 	d.mu.Unlock()
 
