@@ -52,6 +52,24 @@
       "revId": "d613b4dc3ffdc6e63028418e9d020f211a0bc5d8",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b5ac223a_73ced18d",
+        "filename": "src/syscall/mx/mxio/dispatcher/dispatcher.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 90,
+      "author": {
+        "id": 5275
+      },
+      "writtenOn": "2017-05-31T14:21:37Z",
+      "side": 1,
+      "message": "It\u0027s more that port.Wait consumes the WaitAsync because we use the PortWaitAsyncOnce flag.  That means a given WaitAsync will result in at most one packet arriving at the port.Wait.",
+      "parentUuid": "5666a650_4b420e6d",
+      "revId": "d613b4dc3ffdc6e63028418e9d020f211a0bc5d8",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
     }
   ]
 }
