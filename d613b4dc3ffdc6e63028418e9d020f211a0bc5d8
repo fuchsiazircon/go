@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "d9ea52fb_63390a5d",
+        "filename": "src/syscall/mx/mxio/dispatcher/dispatcher.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 90,
+      "author": {
+        "id": 9210
+      },
+      "writtenOn": "2017-05-31T07:09:20Z",
+      "side": 1,
+      "message": "It now seems possible for this to run after destroyHandler has been called and \"the final callback\" issued. I have no idea if that\u0027s a problem.",
+      "revId": "d613b4dc3ffdc6e63028418e9d020f211a0bc5d8",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    }
+  ]
+}
