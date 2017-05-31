@@ -16,6 +16,24 @@
       "revId": "d613b4dc3ffdc6e63028418e9d020f211a0bc5d8",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3bce559d_bd49f51b",
+        "filename": "src/syscall/mx/mxio/dispatcher/dispatcher.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 90,
+      "author": {
+        "id": 5275
+      },
+      "writtenOn": "2017-05-31T07:13:24Z",
+      "side": 1,
+      "message": "That would be a problem.  How could that happen?\n\nThe key invariant is that we only ever have one outstanding wait on a handleID at a time.  The only ways to call destroyHandler are either after this call or when a wait terminates.  If we\u0027re about to make this call, then there cannot be a pending wait (because we don\u0027t re-arm the wait until like 97 of this function).",
+      "parentUuid": "d9ea52fb_63390a5d",
+      "revId": "d613b4dc3ffdc6e63028418e9d020f211a0bc5d8",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
     }
   ]
 }
