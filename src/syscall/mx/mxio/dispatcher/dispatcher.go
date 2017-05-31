@@ -100,6 +100,22 @@ func (d *Dispatcher) disconnectHandler(hr *handler, handlerID uint64, doCloseCal
 	hr.flags |= flagDisconnected
 }
 
+func (d *Dispatcher) dispatchHandler(hr *handler, handlerID uint64) {
+	if err := d.callback(hr.h, hr.callback, hr.cookie); err != nil {
+		if err != ErrNoWork {
+			d.disconnectHandler(hr, handlerID, err != nil)
+			return
+		}
+	}
+	// Requeue the handler
+	err := d.port.WaitAsync(hr.h, handlerID, mx.SignalChannelReadable|mx.SignalChannelPeerClosed, mx.PortWaitAsyncOnce)
+	if err != nil {
+		d.mu.Lock()
+		delete(d.handlers, handlerID)
+		d.mu.Unlock()
+	}
+}
+
 // Serve launches a dispatcher, which will continue serving 'forever'.
 // The dispatcher waits on all handlers bound to it, and calls the callback of these handles as soon
 // as any of them become readable or closed.
@@ -128,22 +144,9 @@ func (d *Dispatcher) Serve() {
 			}
 			continue
 		}
-		// Read everything we can from this single handler
+		// Dispatch to the appropriate handler.
 		if (packet.Signal().Observed & mx.SignalChannelReadable) != 0 {
-			if err := d.callback(hr.h, hr.callback, hr.cookie); err != nil {
-				if err != ErrNoWork {
-					d.disconnectHandler(hr, handlerID, err != nil)
-					continue
-				}
-			}
-			// Requeue the handler
-			err := d.port.WaitAsync(hr.h, handlerID, mx.SignalChannelReadable|mx.SignalChannelPeerClosed, mx.PortWaitAsyncOnce)
-			if err != nil {
-				d.mu.Lock()
-				delete(d.handlers, handlerID)
-				d.mu.Unlock()
-			}
-
+			go d.dispatchHandler(hr, handlerID)
 		}
 		// We haven't yet disconnected from the handler. Should we?
 		if (packet.Signal().Observed & mx.SignalChannelPeerClosed) != 0 {
