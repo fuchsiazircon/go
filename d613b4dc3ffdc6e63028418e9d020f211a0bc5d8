@@ -34,6 +34,24 @@
       "revId": "d613b4dc3ffdc6e63028418e9d020f211a0bc5d8",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5666a650_4b420e6d",
+        "filename": "src/syscall/mx/mxio/dispatcher/dispatcher.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 90,
+      "author": {
+        "id": 9210
+      },
+      "writtenOn": "2017-05-31T07:42:24Z",
+      "side": 1,
+      "message": "Oh, I didn\u0027t realize port.Wait() consumed the signal. So once we observe SIgnalChanelReadable for a given handlerID, we can\u0027t observe SignalChannelPeerClosed until we call WaitAsync again? In that case, nevermind!",
+      "parentUuid": "3bce559d_bd49f51b",
+      "revId": "d613b4dc3ffdc6e63028418e9d020f211a0bc5d8",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
     }
   ]
 }
