@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "1cf2222f_f8a85708",
+        "filename": "src/runtime/cgo/gcc_mxio.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 56,
+      "author": {
+        "id": 9210
+      },
+      "writtenOn": "2017-05-31T23:17:04Z",
+      "side": 1,
+      "message": "Did you mean to leave this commented?",
+      "revId": "337fce792a6a7aab818c8209157451ad6cce07b3",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "70558084_c6358657",
+        "filename": "src/syscall/mx/mxio/rio/client.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 281,
+      "author": {
+        "id": 9210
+      },
+      "writtenOn": "2017-05-31T23:17:04Z",
+      "side": 1,
+      "message": "nit: End comments with a \u0027.\u0027",
+      "revId": "337fce792a6a7aab818c8209157451ad6cce07b3",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    }
+  ]
+}
