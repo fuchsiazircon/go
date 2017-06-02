@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "743a0dcc_4f51c90e",
+        "filename": "src/runtime/mem_fuchsia.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 45,
+      "author": {
+        "id": 5020
+      },
+      "writtenOn": "2017-06-02T20:07:24Z",
+      "side": 1,
+      "message": "Should this string contain the substring \"go\"?",
+      "range": {
+        "startLine": 45,
+        "startChar": 51,
+        "endLine": 45,
+        "endChar": 59
+      },
+      "revId": "8de9f6a26233d64e236642f2c4c381d5c1aba4cf",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d2edcc76_17a31049",
+        "filename": "src/syscall/mx/types.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 324,
+      "author": {
+        "id": 5020
+      },
+      "writtenOn": "2017-06-02T20:07:24Z",
+      "side": 1,
+      "message": "I suspect this should look more like the error and signal bits above:\n\nconst (\n    _ \u003d iota // 0\n    _ // 1\n    PropNumStateKinds\n...\n)\n\nuntyped go constants are magical and intended to do the Right Thing when you e.g. pass them as an argument to a function that takes a specific type, such as uint32. cf https://tour.golang.org/basics/16",
+      "range": {
+        "startLine": 317,
+        "startChar": 0,
+        "endLine": 324,
+        "endChar": 1
+      },
+      "revId": "8de9f6a26233d64e236642f2c4c381d5c1aba4cf",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    }
+  ]
+}
