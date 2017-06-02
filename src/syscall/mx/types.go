@@ -315,6 +315,17 @@ const (
 )
 
 const (
+	_ = iota // 0
+	_        // 1
+	PropNumStateKinds
+	PropName
+	PropRegisterFS
+	PropProcessDebugAddr
+	PropProcessVDSOBaseAddress
+	PropJobMaxHeight
+)
+
+const (
 	TimensecInfinite = Time(0xFFFFFFFFFFFFFFFF)
 )
 
