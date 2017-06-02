@@ -315,6 +315,15 @@ const (
 )
 
 const (
+	PropNumStateKinds          uint32 = 2
+	PropName                   uint32 = 3
+	PropRegisterFS             uint32 = 4
+	PropProcessDebugAddr       uint32 = 5
+	PropProcessVDSOBaseAddress uint32 = 6
+	PropJobMaxHeight           uint32 = 7
+)
+
+const (
 	TimensecInfinite = Time(0xFFFFFFFFFFFFFFFF)
 )
 
