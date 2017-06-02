@@ -22,6 +22,30 @@
       "revId": "b088372bc6ea33f5d55483b0a01f3dad54d99728",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "e8e188c1_31a9009a",
+        "filename": "src/syscall/mx/handle.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 161,
+      "author": {
+        "id": 5275
+      },
+      "writtenOn": "2017-06-02T21:58:02Z",
+      "side": 1,
+      "message": "Copy pasta",
+      "parentUuid": "34f254d7_fa20b2c3",
+      "range": {
+        "startLine": 161,
+        "startChar": 59,
+        "endLine": 161,
+        "endChar": 68
+      },
+      "revId": "b088372bc6ea33f5d55483b0a01f3dad54d99728",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
     }
   ]
 }
