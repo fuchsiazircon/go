@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "34f254d7_fa20b2c3",
+        "filename": "src/syscall/mx/handle.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 161,
+      "author": {
+        "id": 5030
+      },
+      "writtenOn": "2017-06-02T21:54:40Z",
+      "side": 1,
+      "message": "why SetCookie?",
+      "range": {
+        "startLine": 161,
+        "startChar": 59,
+        "endLine": 161,
+        "endChar": 68
+      },
+      "revId": "b088372bc6ea33f5d55483b0a01f3dad54d99728",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    }
+  ]
+}
