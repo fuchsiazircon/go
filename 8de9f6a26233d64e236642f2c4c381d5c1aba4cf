@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "7868f76e_0dbb39b1",
+        "filename": "src/runtime/mem_fuchsia.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 45,
+      "author": {
+        "id": 5275
+      },
+      "writtenOn": "2017-06-02T20:11:41Z",
+      "side": 1,
+      "message": "Sure.",
+      "parentUuid": "743a0dcc_4f51c90e",
+      "range": {
+        "startLine": 45,
+        "startChar": 51,
+        "endLine": 45,
+        "endChar": 59
+      },
+      "revId": "8de9f6a26233d64e236642f2c4c381d5c1aba4cf",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "d2edcc76_17a31049",
         "filename": "src/syscall/mx/types.go",
         "patchSetId": 1
@@ -45,6 +69,30 @@
       "revId": "8de9f6a26233d64e236642f2c4c381d5c1aba4cf",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b2ba59be_c2b6b27d",
+        "filename": "src/syscall/mx/types.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 324,
+      "author": {
+        "id": 5275
+      },
+      "writtenOn": "2017-06-02T20:11:41Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d2edcc76_17a31049",
+      "range": {
+        "startLine": 317,
+        "startChar": 0,
+        "endLine": 324,
+        "endChar": 1
+      },
+      "revId": "8de9f6a26233d64e236642f2c4c381d5c1aba4cf",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
     }
   ]
 }
