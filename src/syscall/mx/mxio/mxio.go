@@ -112,6 +112,8 @@ type Vnattr struct {
 	ModifyTime uint64
 }
 
+const VnattrBlksize = 512
+
 const (
 	AttrCtime = 1 << iota
 	AttrMtime
