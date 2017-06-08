@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "eb83afb0_524f347e",
+        "filename": "src/runtime/os_fuchsia.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 221,
+      "author": {
+        "id": 5010
+      },
+      "writtenOn": "2017-06-08T18:39:19Z",
+      "side": 1,
+      "message": "I tried to call it in osinit, but gostring() and map operations crashed at mallocgc(). I suspect it is because gc is not ready at the time of osinit(). I found calling it in goenvs() works and I think it is because gc is already initialized at the point. I\u0027m not sure if this is the best place to call it, though.",
+      "parentUuid": "7fc0a09b_27f2eba3",
+      "revId": "7fc5d265d602561672eb5643460777b8376688ba",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "967c046a_e7c019ef",
         "filename": "src/syscall/mx/mxio/rio/client.go",
         "patchSetId": 3
@@ -33,6 +51,24 @@
       "revId": "7fc5d265d602561672eb5643460777b8376688ba",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "46e0a1a5_c987f2ed",
+        "filename": "src/syscall/mx/mxio/rio/client.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 256,
+      "author": {
+        "id": 5010
+      },
+      "writtenOn": "2017-06-08T18:39:19Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "967c046a_e7c019ef",
+      "revId": "7fc5d265d602561672eb5643460777b8376688ba",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
     },
     {
       "key": {
@@ -53,6 +89,24 @@
     },
     {
       "key": {
+        "uuid": "3f02af05_c1253f5c",
+        "filename": "src/syscall/mx/mxio/rio/client.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 261,
+      "author": {
+        "id": 5010
+      },
+      "writtenOn": "2017-06-08T18:39:19Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "676aebed_5cb3e985",
+      "revId": "7fc5d265d602561672eb5643460777b8376688ba",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "82662cbe_f5967c1c",
         "filename": "src/syscall/mx/mxio/rio/client.go",
         "patchSetId": 3
@@ -64,6 +118,24 @@
       "writtenOn": "2017-06-08T14:45:27Z",
       "side": 1,
       "message": "What does the \"proto\" mean here?  It\u0027s not in the C name.",
+      "revId": "7fc5d265d602561672eb5643460777b8376688ba",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "99124844_6222bfed",
+        "filename": "src/syscall/mx/mxio/rio/client.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 264,
+      "author": {
+        "id": 5010
+      },
+      "writtenOn": "2017-06-08T18:39:19Z",
+      "side": 1,
+      "message": "I meant \"protocol\". I wanted it shorter, but maybe I shouldn\u0027t do that.\nI defined it in message.go:\n\n// Top 4 bits of open flags are reserved for the protocol\nconst (\n        OpOpenFlagProtoMask     \u003d uint32(0xf0000000)\n        OpOpenFlagProtoPipeline \u003d uint32(0x10000000)\n)\n\nInstead, how about this?\nconst (\n        OpOpenFlagProtocolMask \u003d uint32(0xf0000000)\n        OpOpenFlagPipeline     \u003d uint32(0x10000000)\n)",
+      "parentUuid": "82662cbe_f5967c1c",
       "revId": "7fc5d265d602561672eb5643460777b8376688ba",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
       "unresolved": true
@@ -87,6 +159,24 @@
     },
     {
       "key": {
+        "uuid": "70f77c5f_3fd57524",
+        "filename": "src/syscall/mx/mxio/rio/message.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 72,
+      "author": {
+        "id": 5010
+      },
+      "writtenOn": "2017-06-08T18:39:19Z",
+      "side": 1,
+      "message": "Sounds good.",
+      "parentUuid": "78b0a7dc_217ce706",
+      "revId": "7fc5d265d602561672eb5643460777b8376688ba",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "8e8ea37d_0c935524",
         "filename": "src/syscall/mx/mxio/rio/namespace.go",
         "patchSetId": 3
@@ -98,6 +188,24 @@
       "writtenOn": "2017-06-08T14:45:27Z",
       "side": 1,
       "message": "In C, we don\u0027t have this hack here.  Instead, we put the hack in the callers that care about svcfs (which is only one place).  The reason we did it that way was that it will be easier to clean up when we fix svcfs.  If you put the hack here, it will apply to every file system, which means removing it will be riskier.",
+      "revId": "7fc5d265d602561672eb5643460777b8376688ba",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e2ce9d1b_1eda8dfd",
+        "filename": "src/syscall/mx/mxio/rio/namespace.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 49,
+      "author": {
+        "id": 5010
+      },
+      "writtenOn": "2017-06-08T18:39:19Z",
+      "side": 1,
+      "message": "I agree the risk. The reason I couldn\u0027t use the same hack was that the path.Clean() (line 38) to normalize the path removes the \"/.\" at the end of the path. Maybe I should do this:\n\n        pathEndsWithSlashDot :\u003d strings.HasSuffix(p, \"/.\")\n        p \u003d path.Clean(p)\n        if pathEndsWithSlashDot {\n                p \u003d p + \"/.\"\n\t}\n\nThen I can use the same hack in the callers.",
+      "parentUuid": "8e8ea37d_0c935524",
       "revId": "7fc5d265d602561672eb5643460777b8376688ba",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
       "unresolved": true
