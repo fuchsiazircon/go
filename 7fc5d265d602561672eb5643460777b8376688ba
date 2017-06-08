@@ -335,6 +335,24 @@
       "revId": "7fc5d265d602561672eb5643460777b8376688ba",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4483eda0_cd3b2d7a",
+        "filename": "src/syscall/mx/mxio/rio/namespace.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 49,
+      "author": {
+        "id": 5010
+      },
+      "writtenOn": "2017-06-08T20:58:54Z",
+      "side": 1,
+      "message": "I checked the C version again. My impression that the C version supports non canonical paths might be wrong. So I\u0027m fine to remove path.Clean().",
+      "parentUuid": "a58c68a5_7c80115f",
+      "revId": "7fc5d265d602561672eb5643460777b8376688ba",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
     }
   ]
 }
