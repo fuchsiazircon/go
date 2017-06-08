@@ -37,6 +37,24 @@
     },
     {
       "key": {
+        "uuid": "8fbe11ce_1b2d18ff",
+        "filename": "src/runtime/os_fuchsia.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 221,
+      "author": {
+        "id": 5165
+      },
+      "writtenOn": "2017-06-08T19:07:46Z",
+      "side": 1,
+      "message": "This is not the worst place to do it. We can think about some other place when adding CGO_ENABLED\u003d0 support and upstreaming the port.",
+      "parentUuid": "eb83afb0_524f347e",
+      "revId": "7fc5d265d602561672eb5643460777b8376688ba",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "967c046a_e7c019ef",
         "filename": "src/syscall/mx/mxio/rio/client.go",
         "patchSetId": 3
@@ -119,6 +137,24 @@
       "side": 1,
       "message": "Actually if I do it, I have compiler errors:\n\n../../buildtools/mac/go/src/syscall/mx/mxio/rio/client.go:261: unknown field \u0027Arg\u0027 in struct literal of type Msg\n../../buildtools/mac/go/src/syscall/mx/mxio/rio/client.go:262: unknown field \u0027Hcount\u0027 in struct literal of type Msg\n../../buildtools/mac/go/src/syscall/mx/mxio/rio/client.go:263: unknown field \u0027Datalen\u0027 in struct literal of type Msg\n\nI think it is because they are actually the fields of type MsgHeader, which is an anonymous field of type Msg:\n\ntype Msg struct {\n        MsgHeader\n        Data [MessageChunkSize]uint8\n}\n\nSo I tried:\n\n\tmsg :\u003d Msg{\n\t\tMsgHeader{\n                \tArg: int32(OpOpenFlagPipeline | OpOpenFlagRDWR),\n                \tHcount: 1,\n                \tDatalen: uint32(len(name)),\n\t\t},\n        }\n\nBut I still get an error:\n\n../../buildtools/mac/go/src/syscall/mx/mxio/rio/client.go:261: too few values in struct initializer\n\nAny idea how to do it correctly?",
       "parentUuid": "3f02af05_c1253f5c",
+      "revId": "7fc5d265d602561672eb5643460777b8376688ba",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "f700b029_66d7d9e0",
+        "filename": "src/syscall/mx/mxio/rio/client.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 261,
+      "author": {
+        "id": 5165
+      },
+      "writtenOn": "2017-06-08T19:07:46Z",
+      "side": 1,
+      "message": "Dealing with embedding is probably not worth it. (You can do it with: Msg{ MsgHeader: MsgHeader{ ... } } but by that point, it looks nicer the way you originally wrote it.)",
+      "parentUuid": "4dc03e2b_75686917",
       "revId": "7fc5d265d602561672eb5643460777b8376688ba",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
       "unresolved": false
