@@ -50,6 +50,57 @@
       "revId": "7fc5d265d602561672eb5643460777b8376688ba",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "82662cbe_f5967c1c",
+        "filename": "src/syscall/mx/mxio/rio/client.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 264,
+      "author": {
+        "id": 5275
+      },
+      "writtenOn": "2017-06-08T14:45:27Z",
+      "side": 1,
+      "message": "What does the \"proto\" mean here?  It\u0027s not in the C name.",
+      "revId": "7fc5d265d602561672eb5643460777b8376688ba",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "78b0a7dc_217ce706",
+        "filename": "src/syscall/mx/mxio/rio/message.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 72,
+      "author": {
+        "id": 5275
+      },
+      "writtenOn": "2017-06-08T14:45:27Z",
+      "side": 1,
+      "message": "In my branch, I added a Pipelined() method on Msg* to check the pipeline bit.  I also added an OpenFlag() method that applied the ~OpOpenFlagProtoMask mask.  I was also going to audit all the direct accesses of Arg to see if they were confused about pipelining, but I didn\u0027t get around to it.",
+      "revId": "7fc5d265d602561672eb5643460777b8376688ba",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8e8ea37d_0c935524",
+        "filename": "src/syscall/mx/mxio/rio/namespace.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 49,
+      "author": {
+        "id": 5275
+      },
+      "writtenOn": "2017-06-08T14:45:27Z",
+      "side": 1,
+      "message": "In C, we don\u0027t have this hack here.  Instead, we put the hack in the callers that care about svcfs (which is only one place).  The reason we did it that way was that it will be easier to clean up when we fix svcfs.  If you put the hack here, it will apply to every file system, which means removing it will be riskier.",
+      "revId": "7fc5d265d602561672eb5643460777b8376688ba",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
     }
   ]
 }
