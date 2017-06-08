@@ -107,6 +107,24 @@
     },
     {
       "key": {
+        "uuid": "4dc03e2b_75686917",
+        "filename": "src/syscall/mx/mxio/rio/client.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 261,
+      "author": {
+        "id": 5010
+      },
+      "writtenOn": "2017-06-08T19:02:30Z",
+      "side": 1,
+      "message": "Actually if I do it, I have compiler errors:\n\n../../buildtools/mac/go/src/syscall/mx/mxio/rio/client.go:261: unknown field \u0027Arg\u0027 in struct literal of type Msg\n../../buildtools/mac/go/src/syscall/mx/mxio/rio/client.go:262: unknown field \u0027Hcount\u0027 in struct literal of type Msg\n../../buildtools/mac/go/src/syscall/mx/mxio/rio/client.go:263: unknown field \u0027Datalen\u0027 in struct literal of type Msg\n\nI think it is because they are actually the fields of type MsgHeader, which is an anonymous field of type Msg:\n\ntype Msg struct {\n        MsgHeader\n        Data [MessageChunkSize]uint8\n}\n\nSo I tried:\n\n\tmsg :\u003d Msg{\n\t\tMsgHeader{\n                \tArg: int32(OpOpenFlagPipeline | OpOpenFlagRDWR),\n                \tHcount: 1,\n                \tDatalen: uint32(len(name)),\n\t\t},\n        }\n\nBut I still get an error:\n\n../../buildtools/mac/go/src/syscall/mx/mxio/rio/client.go:261: too few values in struct initializer\n\nAny idea how to do it correctly?",
+      "parentUuid": "3f02af05_c1253f5c",
+      "revId": "7fc5d265d602561672eb5643460777b8376688ba",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "82662cbe_f5967c1c",
         "filename": "src/syscall/mx/mxio/rio/client.go",
         "patchSetId": 3
