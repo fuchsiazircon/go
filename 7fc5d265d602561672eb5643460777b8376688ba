@@ -1,0 +1,55 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "7fc0a09b_27f2eba3",
+        "filename": "src/runtime/os_fuchsia.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 221,
+      "author": {
+        "id": 5165
+      },
+      "writtenOn": "2017-06-08T11:41:45Z",
+      "side": 1,
+      "message": "Why are you calling this here and not in osinit?",
+      "revId": "7fc5d265d602561672eb5643460777b8376688ba",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "967c046a_e7c019ef",
+        "filename": "src/syscall/mx/mxio/rio/client.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 256,
+      "author": {
+        "id": 5165
+      },
+      "writtenOn": "2017-06-08T11:41:45Z",
+      "side": 1,
+      "message": "len(name) is handled very efficiently by the compiler. It\u0027s not a function call, just the read of a word (and these days doesn\u0027t even cause another register load). As such, there\u0027s no need to assign it to a variable unless you are actively changing the value.\n\nSo instead of this, just use len(name) below.",
+      "revId": "7fc5d265d602561672eb5643460777b8376688ba",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "676aebed_5cb3e985",
+        "filename": "src/syscall/mx/mxio/rio/client.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 261,
+      "author": {
+        "id": 5165
+      },
+      "writtenOn": "2017-06-08T11:41:45Z",
+      "side": 1,
+      "message": "Favor composite literals for the variables you can:\n\nmsg :\u003d Msg{\n    Arg: ...,\n    Hcount: ...,\n    Datalen: ...,\n}\nmsg.Handle[0] \u003d ...",
+      "revId": "7fc5d265d602561672eb5643460777b8376688ba",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    }
+  ]
+}
