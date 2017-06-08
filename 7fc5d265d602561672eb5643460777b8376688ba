@@ -232,6 +232,24 @@
     },
     {
       "key": {
+        "uuid": "28f4deb7_ebe40133",
+        "filename": "src/syscall/mx/mxio/rio/client.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 264,
+      "author": {
+        "id": 5275
+      },
+      "writtenOn": "2017-06-08T21:03:42Z",
+      "side": 1,
+      "message": "Makes sense.  Thanks!",
+      "parentUuid": "196bd5ec_6916f962",
+      "revId": "7fc5d265d602561672eb5643460777b8376688ba",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "78b0a7dc_217ce706",
         "filename": "src/syscall/mx/mxio/rio/message.go",
         "patchSetId": 3
@@ -350,6 +368,24 @@
       "side": 1,
       "message": "I checked the C version again. My impression that the C version supports non canonical paths might be wrong. So I\u0027m fine to remove path.Clean().",
       "parentUuid": "a58c68a5_7c80115f",
+      "revId": "7fc5d265d602561672eb5643460777b8376688ba",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "03cb90f9_71c1b929",
+        "filename": "src/syscall/mx/mxio/rio/namespace.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 49,
+      "author": {
+        "id": 5275
+      },
+      "writtenOn": "2017-06-08T21:03:42Z",
+      "side": 1,
+      "message": "The C version does clean the path, but at the POSIX layer.  mxio_service_connect* are more literal.",
+      "parentUuid": "4483eda0_cd3b2d7a",
       "revId": "7fc5d265d602561672eb5643460777b8376688ba",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
       "unresolved": true
