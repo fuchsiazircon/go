@@ -196,6 +196,24 @@
     },
     {
       "key": {
+        "uuid": "a60de8f6_8a5507ac",
+        "filename": "src/syscall/mx/mxio/rio/client.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 264,
+      "author": {
+        "id": 5275
+      },
+      "writtenOn": "2017-06-08T19:58:58Z",
+      "side": 1,
+      "message": "What is the \"protocol\" ?  Naively, it would seem that all the bits in the message are part of the protocol to which the message belongs.\n\nI don\u0027t actually mind what you call these.  Feel free to use the names you\u0027ve got.",
+      "parentUuid": "99124844_6222bfed",
+      "revId": "7fc5d265d602561672eb5643460777b8376688ba",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "78b0a7dc_217ce706",
         "filename": "src/syscall/mx/mxio/rio/message.go",
         "patchSetId": 3
@@ -260,6 +278,24 @@
       "side": 1,
       "message": "I agree the risk. The reason I couldn\u0027t use the same hack was that the path.Clean() (line 38) to normalize the path removes the \"/.\" at the end of the path. Maybe I should do this:\n\n        pathEndsWithSlashDot :\u003d strings.HasSuffix(p, \"/.\")\n        p \u003d path.Clean(p)\n        if pathEndsWithSlashDot {\n                p \u003d p + \"/.\"\n\t}\n\nThen I can use the same hack in the callers.",
       "parentUuid": "8e8ea37d_0c935524",
+      "revId": "7fc5d265d602561672eb5643460777b8376688ba",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6008bd7a_800c04a6",
+        "filename": "src/syscall/mx/mxio/rio/namespace.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 49,
+      "author": {
+        "id": 5275
+      },
+      "writtenOn": "2017-06-08T19:58:58Z",
+      "side": 1,
+      "message": "Why is there an extra Clean() call in the Go version that doesn\u0027t exist in the C version?",
+      "parentUuid": "e2ce9d1b_1eda8dfd",
       "revId": "7fc5d265d602561672eb5643460777b8376688ba",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
       "unresolved": true
