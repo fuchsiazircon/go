@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "808403f2_051b579c",
+        "filename": "src/syscall/mx/mxio/rio/client.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 363,
+      "author": {
+        "id": 5165
+      },
+      "writtenOn": "2017-06-12T19:04:12Z",
+      "side": 1,
+      "message": "OK, but it it\u0027s a strange interface to make people encode the handle into the bytes. Maybe worth some thought.",
+      "revId": "4dd5afa1e2ef214843a632753a13b7cf7640299c",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    }
+  ]
+}
