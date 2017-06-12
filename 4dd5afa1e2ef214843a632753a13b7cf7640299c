@@ -16,6 +16,24 @@
       "revId": "4dd5afa1e2ef214843a632753a13b7cf7640299c",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "1f74c170_5a0f9bd2",
+        "filename": "src/syscall/mx/mxio/rio/client.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 363,
+      "author": {
+        "id": 5041
+      },
+      "writtenOn": "2017-06-12T19:08:37Z",
+      "side": 1,
+      "message": "That\u0027s fair, but the reason I bring it up is because on the Magenta (C/C++) side of things, these ioctls commonly pack all fields in a struct, with the transmitted handle as the first member (see: vfs_watch_dir_t, mount_mkdir_config, etc). We should only keep this function around if we want this as a special case.",
+      "parentUuid": "808403f2_051b579c",
+      "revId": "4dd5afa1e2ef214843a632753a13b7cf7640299c",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
     }
   ]
 }
