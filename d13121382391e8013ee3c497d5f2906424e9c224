@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "ed3497a6_1664ccad",
+        "filename": "src/syscall/mx/handle.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 23,
+      "author": {
+        "id": 5165
+      },
+      "writtenOn": "2017-06-15T21:18:01Z",
+      "side": 1,
+      "message": "I\u0027d rather not export this value from the package. Please prefix it with _ or give it some other lower-case initial name.",
+      "revId": "d13121382391e8013ee3c497d5f2906424e9c224",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    }
+  ]
+}
