@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "be9ac797_a7264ebe",
+        "filename": "src/syscall/mx/mxio/rio/client.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 155,
+      "author": {
+        "id": 5041
+      },
+      "writtenOn": "2017-06-19T23:46:27Z",
+      "side": 1,
+      "message": "If this is causing a bug, shouldn\u0027t we have an else statement with \"status \u003d mx.ErrIO\", or something similar?",
+      "range": {
+        "startLine": 153,
+        "startChar": 0,
+        "endLine": 155,
+        "endChar": 4
+      },
+      "revId": "7fae2c2fb8c0fb80fda620e7ad8a93a7ef2ae838",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    }
+  ]
+}
