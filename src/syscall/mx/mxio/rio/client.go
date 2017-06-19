@@ -150,6 +150,9 @@ func (r *RemoteIO) write(op uint32, p []byte, off int64) (int, error) {
 
 		transferred, err := r.txn(&msg)
 		if err != nil {
+			if mxe, ok := err.(mx.Error); ok {
+				status = mxe.Status
+			}
 			break
 		}
 		msg.DiscardHandles() // We shouldn't be receiving handles
