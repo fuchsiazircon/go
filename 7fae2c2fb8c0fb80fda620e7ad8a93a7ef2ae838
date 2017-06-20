@@ -46,6 +46,30 @@
       "revId": "7fae2c2fb8c0fb80fda620e7ad8a93a7ef2ae838",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "018fad2e_0f60998f",
+        "filename": "src/syscall/mx/mxio/rio/client.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 155,
+      "author": {
+        "id": 9195
+      },
+      "writtenOn": "2017-06-20T23:34:23Z",
+      "side": 1,
+      "message": "Good call. Done.",
+      "parentUuid": "281be9c1_8a92eea6",
+      "range": {
+        "startLine": 153,
+        "startChar": 0,
+        "endLine": 155,
+        "endChar": 4
+      },
+      "revId": "7fae2c2fb8c0fb80fda620e7ad8a93a7ef2ae838",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
     }
   ]
 }
