@@ -22,6 +22,30 @@
       "revId": "7fae2c2fb8c0fb80fda620e7ad8a93a7ef2ae838",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "281be9c1_8a92eea6",
+        "filename": "src/syscall/mx/mxio/rio/client.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 155,
+      "author": {
+        "id": 5165
+      },
+      "writtenOn": "2017-06-20T17:38:50Z",
+      "side": 1,
+      "message": "Agreed.",
+      "parentUuid": "be9ac797_a7264ebe",
+      "range": {
+        "startLine": 153,
+        "startChar": 0,
+        "endLine": 155,
+        "endChar": 4
+      },
+      "revId": "7fae2c2fb8c0fb80fda620e7ad8a93a7ef2ae838",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
     }
   ]
 }
