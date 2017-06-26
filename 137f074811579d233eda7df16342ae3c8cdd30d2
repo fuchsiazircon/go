@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "66bbb536_92af2298",
+        "filename": "src/syscall/mx/mxio/rio/client.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 287,
+      "author": {
+        "id": 5165
+      },
+      "writtenOn": "2017-06-26T21:45:02Z",
+      "side": 1,
+      "message": "Comment is out of date.",
+      "revId": "137f074811579d233eda7df16342ae3c8cdd30d2",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    }
+  ]
+}
