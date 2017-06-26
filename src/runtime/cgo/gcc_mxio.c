@@ -18,24 +18,21 @@ extern char **environ;
 
 // mxio_init matches a Go struct of the same name in os_fuchsia.go.
 struct mxio_init {
-	mx_handle_t rootClone;
 	mx_handle_t stdioClones[3 * MXIO_MAX_HANDLES];
 	uint32_t stdioCloneNumHandles[3];
 	uint32_t stdioCloneTypes[3];
 	mx_handle_t cwd;
 	mx_handle_t processSelf;
 	mx_handle_t vmarRootSelf;
-	int32_t unused;
 	int32_t envlen;
 	char**  environ;
-	mx_handle_t svcRootClone;
 	int32_t rootNSNumHandles;
 	mx_handle_t *rootNSHandles;
 	char** rootNSPaths;
 };
 
 void
-x_cgo_get_mxio_root(struct mxio_init *handles)
+x_cgo_get_startup_handles(struct mxio_init *handles)
 {
 	// When running with cgo support, there are two MXIO libraries in the
 	// same process. We let the C MXIO start first, then clone its root
@@ -44,17 +41,7 @@ x_cgo_get_mxio_root(struct mxio_init *handles)
 	//       have to share between Go and C, in particular, cwd.
 	//       Work out how.
 
-	uint32_t type;
 	mx_status_t r;
-	r = mxio_clone_root(&handles->rootClone, &type);
-	if (r <= 0 || type != PA_MXIO_ROOT) {
-		printf("runtime/cgo: mxio_clone_root failed: %d\n", r);
-		handles->rootClone = 0;
-	}
-	r = mxio_clone_svcroot(&handles->svcRootClone, &type);
-	if (r <= 0 || type != PA_SERVICE_ROOT) {
-		handles->svcRootClone = 0;
-	}
 	// mxio may have initialized std{in,out,err} with a single fd if the MXIO_FLAG_USE_FOR_STDIO
 	// flag was set, or have separate in/out/err fds. We clone fds {0,1,2} to separate fds for use
 	// in the Go runtime. The cloned fds aren't installed into mxio's fd table so they are only
@@ -70,7 +57,7 @@ x_cgo_get_mxio_root(struct mxio_init *handles)
 			handles->stdioCloneTypes[i] = MX_HND_INFO_TYPE(handle_types[0]);
 		}
 	}
-	type = 0;
+	uint32_t type = 0;
 	r = mxio_clone_cwd(&handles->cwd, &type);
 	if (r <= 0) {
 		printf("runtime/cgo: mxio_clone_cwd failed: %d\n", r);
