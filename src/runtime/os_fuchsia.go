@@ -46,10 +46,8 @@ func osyield() {
 func cgocallm0(fn, arg unsafe.Pointer)
 
 func osinit() {
-	if _cgo_get_mxio_root != nil {
-		cgocallm0(_cgo_get_mxio_root, unsafe.Pointer(&mxioHandles))
-		mx.RootHandle = mx.Handle(mxioHandles.rootClone)
-		mx.SVCRootHandle = mx.Handle(mxioHandles.svcRootClone)
+	if _cgo_get_mxio_startup_handles != nil {
+		cgocallm0(_cgo_get_mxio_startup_handles, unsafe.Pointer(&mxioHandles))
 		for i := 0; i < 3; i = i + 1 {
 			for j := 0; j < int(mxioHandles.stdioCloneNumHandles[i]); j = j + 1 {
 				mx.StdioHandles[i][j] = mxioHandles.stdioClones[i*3+j]
@@ -70,7 +68,7 @@ func osinit() {
 }
 
 func parseRootNS() {
-	if (mxioHandles.rootNSNumHandles > 0) {
+	if mxioHandles.rootNSNumHandles > 0 {
 		const maxHandleCount = 1 << 20 // arbitrary
 		paths := (*(*[maxHandleCount]*byte)(unsafe.Pointer(mxioHandles.rootNSPaths)))[:mxioHandles.rootNSNumHandles]
 		handles := (*(*[maxHandleCount]mx.Handle)(unsafe.Pointer(mxioHandles.rootNSHandles)))[:mxioHandles.rootNSNumHandles]
@@ -82,7 +80,7 @@ func parseRootNS() {
 }
 
 // Filled in by runtime/cgo when linked into binary.
-var _cgo_get_mxio_root unsafe.Pointer // pointer to C function
+var _cgo_get_mxio_startup_handles unsafe.Pointer // pointer to C function
 
 func minit() {
 }
@@ -191,17 +189,14 @@ func resetcpuprofiler(hz int32) {
 
 // mxio_init matches a Go struct of the same name in gcc_mxio.c.
 type mxio_init struct {
-	rootClone            mx.Handle
 	stdioClones          [9]mx.Handle // 3 * mxio.MaxHandles
 	stdioCloneNumHandles [3]uint32
 	stdioCloneTypes      [3]uint32
 	cwd                  mx.Handle
 	processSelf          mx.Handle
 	vmarRootSelf         mx.Handle
-	_                    int32
 	envlen               int32
 	environ              **byte
-	svcRootClone         mx.Handle
 	rootNSNumHandles     int32
 	rootNSHandles        *mx.Handle
 	rootNSPaths          **byte
@@ -210,7 +205,7 @@ type mxio_init struct {
 var mxioHandles mxio_init
 
 func goenvs() {
-	if _cgo_get_mxio_root != nil {
+	if _cgo_get_mxio_startup_handles != nil {
 		const maxEnvSize = 1 << 20 // arbitrary
 		envp := (*(*[maxEnvSize]*byte)(unsafe.Pointer(mxioHandles.environ)))[:mxioHandles.envlen]
 		envs = make([]string, len(envp))

@@ -285,13 +285,6 @@ func init() {
 
 	var err error
 
-	rootMu.Lock()
-	root, err = rio.New([]mx.Handle{mx.RootHandle})
-	rootMu.Unlock()
-	if err != nil {
-		println("syscall: failed to create mxio root: ", err.Error())
-	}
-
 	cwdMu.Lock()
 	cwd, err = rio.New([]mx.Handle{mx.CwdHandle})
 	cwdMu.Unlock()
