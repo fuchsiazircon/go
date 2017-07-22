@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "94e0fb99_da1ca1c6",
+        "filename": "src/os/exec_fuchsia_cgo.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 162,
+      "author": {
+        "id": 5180
+      },
+      "writtenOn": "2017-07-22T17:59:13Z",
+      "side": 1,
+      "message": "this call is equivalent to vmo_from_file + elf_load + load_vdso",
+      "range": {
+        "startLine": 162,
+        "startChar": 1,
+        "endLine": 162,
+        "endChar": 58
+      },
+      "revId": "bf6ccdedba4715a01599543a334a61146e16604f",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    }
+  ]
+}
