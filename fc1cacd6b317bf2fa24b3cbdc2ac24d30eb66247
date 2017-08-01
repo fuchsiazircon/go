@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "ad4ddf3e_86ed262f",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 8890
+      },
+      "writtenOn": "2017-08-01T23:55:03Z",
+      "side": 1,
+      "message": "\u0027unre[a]chable\u0027",
+      "range": {
+        "startLine": 7,
+        "startChar": 5,
+        "endLine": 7,
+        "endChar": 15
+      },
+      "revId": "fc1cacd6b317bf2fa24b3cbdc2ac24d30eb66247",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    }
+  ]
+}
