@@ -52,8 +52,6 @@ func (s *Socket) Read(data []byte) (n int, err error) {
 	for {
 		n, err = mx.Socket(s.socket).Read(data, 0)
 		switch mxStatus(err) {
-		case mx.ErrOk:
-			return n, nil
 		case mx.ErrPeerClosed:
 			return 0, io.EOF
 		case mx.ErrShouldWait:
@@ -71,9 +69,8 @@ func (s *Socket) Read(data []byte) (n int, err error) {
 			default:
 				return 0, err
 			}
-		default:
-			return 0, err
 		}
+		return n, err
 	}
 }
 
@@ -89,16 +86,14 @@ func (s *Socket) Write(data []byte) (int, error) {
 	// c.f. mxsio_write_stream
 	for {
 		n, err := mx.Socket(s.socket).Write(data, 0)
-		switch mxStatus(err) {
-		case mx.ErrOk:
-			return n, nil
-		case mx.ErrShouldWait:
+		if mxStatus(err) == mx.ErrShouldWait {
 			_, err := s.socket.WaitOne(mx.SignalSocketWritable, mx.TimensecInfinite)
 			if err != nil {
 				return n, err
 			}
 			continue
 		}
+		return n, nil
 	}
 }
 
