@@ -27,6 +27,8 @@ if (current_toolchain == target_toolchain) {
       rebase_path("$root_gen_dir"),
       "-target-cpu",
       target_cpu,
+      "-magenta_project",
+      magenta_project,
     ]
     deps = [ ":go_toolchain" ]
 

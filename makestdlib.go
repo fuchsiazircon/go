@@ -26,6 +26,7 @@ var (
 	flagRootOutDir    = flag.String("root-out-dir", "", "GN variable")
 	flagRootGenDir    = flag.String("root-gen-dir", "", "GN variable")
 	flagTargetCPU     = flag.String("target-cpu", "", "GN variable")
+	flagTargetDevice  = flag.String("magenta_project", "", "GN variable")
 	flagBootstrapPath = flag.String("bootstrap-path", "", "Path to bootstrap Go installation")
 )
 
@@ -121,6 +122,7 @@ func main() {
 			"CC=" + filepath.Join(*flagBootstrapPath, "misc/fuchsia/gccwrap.sh"),
 			"MAGENTA=" + filepath.Join(*flagFuchsiaRoot, "magenta"), // used by gccwrap.sh
 			"MAGENTA_BUILD_DIR=" + os.Getenv("MAGENTA_BUILD_DIR"), // used by gccwrap.sh
+			"MAGENTA_PROJECT=" + *flagTargetDevice, // used by gccwrap.sh
 		}
 		cmd.Stdout = os.Stdout
 		cmd.Stderr = os.Stderr
