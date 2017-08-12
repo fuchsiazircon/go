@@ -7,6 +7,22 @@ import("//build/go/go_test.gni")
 # The go_runtime action wraps go_toolchain, rebuilding just the standard
 # if it has changed.
 if (current_toolchain == target_toolchain) {
+  if (host_cpu == "arm64") {
+    _cipd_arch = "arm64"
+  } else if (host_cpu == "x64") {
+    _cipd_arch = "amd64"
+  } else {
+    assert(false, "Host CPU not supported")
+  }
+
+  if (host_os == "linux") {
+    _cipd_os = "linux"
+  } else if (host_os == "mac") {
+    _cipd_os = "mac"
+  } else {
+    assert(false, "Host OS not supported")
+  }
+
   action("go_runtime_internal") {
 
     visibility = [":*"]
@@ -27,22 +43,10 @@ if (current_toolchain == target_toolchain) {
       rebase_path("$root_gen_dir"),
       "-target-cpu",
       target_cpu,
+      "--bootstrap-path",
+      rebase_path("//buildtools/$_cipd_os-$_cipd_arch/go"),
     ]
     deps = [ ":go_toolchain" ]
-
-    if (host_os == "linux") {
-      args += [
-        "--bootstrap-path",
-        rebase_path("//buildtools/linux64/go"),
-      ]
-    } else if (host_os == "mac") {
-      args += [
-        "--bootstrap-path",
-        rebase_path("//buildtools/mac/go"),
-      ]
-    } else {
-      assert(false, "Go cross compiler currently only supported on Linux and Mac")
-    }
   }
 
   action("go_toolchain") {
@@ -58,21 +62,9 @@ if (current_toolchain == target_toolchain) {
       rebase_path("//."),
       "-root-gen-dir",
       rebase_path("$root_gen_dir"),
+      "--bootstrap-path",
+      rebase_path("//buildtools/$_cipd_os-$_cipd_arch/go"),
     ]
-
-    if (host_os == "linux") {
-      args += [
-        "--bootstrap-path",
-        rebase_path("//buildtools/linux64/go"),
-      ]
-    } else if (host_os == "mac") {
-      args += [
-        "--bootstrap-path",
-        rebase_path("//buildtools/mac/go"),
-      ]
-    } else {
-      assert(false, "Go cross compiler currently only supported on Linux and Mac")
-    }
   }
 
 }
