@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "6f64ebf4_54af12fd",
+        "filename": "src/net/ipsock_fuchsia.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 5010
+      },
+      "writtenOn": "2017-09-06T17:46:57Z",
+      "side": 1,
+      "message": "\"syscall/mx/mxio\" is missing.",
+      "revId": "b34e062574b1f6f842474315d944fe7d109f3d20",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    }
+  ]
+}
