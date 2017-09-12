@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "a9791649_d7f06fe5",
+        "filename": "src/net/ipsock_fuchsia.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 98,
+      "author": {
+        "id": 5165
+      },
+      "writtenOn": "2017-09-12T15:23:20Z",
+      "side": 1,
+      "message": "While you\u0027re here, hoist this definition outside the for loop.",
+      "revId": "99224ac15a369ce812cc3c5220eaf929368be756",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    }
+  ]
+}
