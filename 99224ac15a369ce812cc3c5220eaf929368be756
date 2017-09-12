@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "4068da0c_8efe5ae2",
+        "filename": "src/net/ipsock_fuchsia.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 79,
+      "author": {
+        "id": 5010
+      },
+      "writtenOn": "2017-09-12T21:08:38Z",
+      "side": 1,
+      "message": "if any error happens, netstack.h is not updated. Then the initial value of netstack.h(mx.HANDLE_INVALID) returns.",
+      "parentUuid": "43114784_7a72bb48",
+      "range": {
+        "startLine": 79,
+        "startChar": 0,
+        "endLine": 79,
+        "endChar": 4
+      },
+      "revId": "99224ac15a369ce812cc3c5220eaf929368be756",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "41ea4e82_ed9daaff",
         "filename": "src/net/ipsock_fuchsia.go",
         "patchSetId": 1
@@ -36,6 +60,30 @@
       "writtenOn": "2017-09-12T17:16:41Z",
       "side": 1,
       "message": "The flow within this function can be simplified:\n\nif netstack.h !\u003d mx.HANDLE_INVALID return netstack.h\n// Invalid case\nc0, c1, err :\u003d mx.NewChannel(0)\nif err !\u003d nil return netstack.h\n// Error in creating channel. Try to connect\nif err \u003d mxio.ServiceConnect(); err !\u003d nil {\n netstack.h \u003d c1.Handle\nreturn netstack.h\n}\n\n// Handle ultimate error case.",
+      "range": {
+        "startLine": 73,
+        "startChar": 0,
+        "endLine": 82,
+        "endChar": 18
+      },
+      "revId": "99224ac15a369ce812cc3c5220eaf929368be756",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e0bb4b28_84edd1f2",
+        "filename": "src/net/ipsock_fuchsia.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 82,
+      "author": {
+        "id": 5010
+      },
+      "writtenOn": "2017-09-12T21:08:38Z",
+      "side": 1,
+      "message": "That\u0027s similar to my first attempt, but I didn\u0027t like the repetition of \"return netstack.h\".",
+      "parentUuid": "41ea4e82_ed9daaff",
       "range": {
         "startLine": 73,
         "startChar": 0,
@@ -85,6 +133,48 @@
       "revId": "99224ac15a369ce812cc3c5220eaf929368be756",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b92e72a3_0357881f",
+        "filename": "src/net/ipsock_fuchsia.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 98,
+      "author": {
+        "id": 5010
+      },
+      "writtenOn": "2017-09-12T21:08:38Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "4173d13d_7b94a63d",
+      "range": {
+        "startLine": 97,
+        "startChar": 1,
+        "endLine": 98,
+        "endChar": 99
+      },
+      "revId": "99224ac15a369ce812cc3c5220eaf929368be756",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "29e49ecb_765f67ed",
+        "filename": "src/net/ipsock_fuchsia.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 98,
+      "author": {
+        "id": 5010
+      },
+      "writtenOn": "2017-09-12T21:08:38Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a9791649_d7f06fe5",
+      "revId": "99224ac15a369ce812cc3c5220eaf929368be756",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
     }
   ]
 }
