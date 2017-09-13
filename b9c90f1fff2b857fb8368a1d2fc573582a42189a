@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "72aa548d_1833b3c8",
+        "filename": "src/syscall/syscall_fuchsia.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 419,
+      "author": {
+        "id": 5041
+      },
+      "writtenOn": "2017-09-13T16:30:33Z",
+      "side": 1,
+      "message": "Out of curiosity, what happens if someone just tries opening \"/dev\" or \"/svc\"?\n\nWhat if someone opens \"/\" and opens \"dev\" relative to root?",
+      "range": {
+        "startLine": 419,
+        "startChar": 37,
+        "endLine": 419,
+        "endChar": 40
+      },
+      "revId": "b9c90f1fff2b857fb8368a1d2fc573582a42189a",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    }
+  ]
+}
