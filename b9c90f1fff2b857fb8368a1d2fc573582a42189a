@@ -70,6 +70,30 @@
       "revId": "b9c90f1fff2b857fb8368a1d2fc573582a42189a",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "fc1d582f_87949b44",
+        "filename": "src/syscall/syscall_fuchsia.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 419,
+      "author": {
+        "id": 5010
+      },
+      "writtenOn": "2017-09-13T21:40:26Z",
+      "side": 1,
+      "message": "Yeah, that doesn\u0027t work. I think we need to make the namespace code more filesystem-like to make that kind of open pattern to work. We should do it. Meanwhile, this patch can probably cover the current existing use cases, hopefully.",
+      "parentUuid": "0c54158a_8ff67453",
+      "range": {
+        "startLine": 419,
+        "startChar": 37,
+        "endLine": 419,
+        "endChar": 40
+      },
+      "revId": "b9c90f1fff2b857fb8368a1d2fc573582a42189a",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
     }
   ]
 }
