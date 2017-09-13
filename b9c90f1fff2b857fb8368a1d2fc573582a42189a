@@ -46,6 +46,30 @@
       "revId": "b9c90f1fff2b857fb8368a1d2fc573582a42189a",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0c54158a_8ff67453",
+        "filename": "src/syscall/syscall_fuchsia.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 419,
+      "author": {
+        "id": 5041
+      },
+      "writtenOn": "2017-09-13T19:46:38Z",
+      "side": 1,
+      "message": "\u003e \u003e What if someone opens \"/\" and opens \"dev\" relative to root?\n\u003e \n\u003e That won\u0027t work. it is a limitation. But I guess you\u0027d have to chdir to \"/\" first to do that. I don\u0027t see a single Go API to open a file relative to another open directory. So I don\u0027t think many people would need it.\n\nWhat about the \"OpenAt\" call? (see like 442).\n\nfd, _ :\u003d OpenPath(\"/\", ...)\nfd2, _ :\u003d OpenAt(fd, \"svc/my-special-service\", ...)",
+      "parentUuid": "3f0e9c36_2109aa2c",
+      "range": {
+        "startLine": 419,
+        "startChar": 37,
+        "endLine": 419,
+        "endChar": 40
+      },
+      "revId": "b9c90f1fff2b857fb8368a1d2fc573582a42189a",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
     }
   ]
 }
