@@ -8,7 +8,7 @@ package os
 
 import (
 	"syscall"
-	"syscall/mx"
+	"syscall/zx"
 )
 
 func isExist(err error) bool {

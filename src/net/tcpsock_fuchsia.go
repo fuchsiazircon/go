@@ -9,12 +9,12 @@ import (
 	"io"
 	"os"
 	"syscall"
-	"syscall/mx/mxnet"
+	"syscall/zx/zxnet"
 )
 
 func (a *TCPAddr) encode() ([]byte, error) { // TODO remove
-	b := make([]byte, mxnet.SockaddrLen)
-	_, err := mxnet.EncodeSockaddr(b, mxnet.Addr(a.IP), uint16(a.Port))
+	b := make([]byte, zxnet.SockaddrLen)
+	_, err := zxnet.EncodeSockaddr(b, zxnet.Addr(a.IP), uint16(a.Port))
 	return b, err
 }
 
@@ -28,7 +28,7 @@ func (a *TCPAddr) family() int {
 	return syscall.AF_INET6
 }
 
-func (a *TCPAddr) sockaddr(family int) (addr mxnet.Addr, port uint16, err error) {
+func (a *TCPAddr) sockaddr(family int) (addr zxnet.Addr, port uint16, err error) {
 	if a == nil {
 		return "", 0, nil
 	}

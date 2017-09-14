@@ -7,7 +7,7 @@
 package io
 
 import (
-	"syscall/mx"
+	"syscall/zx"
 )
 
 func init() {
