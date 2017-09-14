@@ -6,7 +6,7 @@
 
 package rand
 
-import "syscall/mx"
+import "syscall/zx"
 
 func init() {
 	Reader = new(cprngReader)
