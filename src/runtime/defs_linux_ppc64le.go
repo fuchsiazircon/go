@@ -187,7 +187,7 @@ type sigcontext struct {
 	gp_regs     [48]uint64
 	fp_regs     [33]float64
 	v_regs      *vreg
-	vmx_reserve [101]int64
+	vzx_reserve [101]int64
 }
 
 type ucontext struct {

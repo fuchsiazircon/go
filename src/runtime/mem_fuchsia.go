@@ -5,7 +5,7 @@
 package runtime
 
 import (
-	"syscall/mx"
+	"syscall/zx"
 	"unsafe"
 )
 
