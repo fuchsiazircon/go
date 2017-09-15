@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "0a2c7b00_9b1418d4",
+        "filename": "src/runtime/defs_linux_ppc64.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 190,
+      "author": {
+        "id": 5260
+      },
+      "writtenOn": "2017-09-15T00:03:59Z",
+      "side": 1,
+      "message": "unintentional change",
+      "revId": "1d66b8cb71c239ddbbe4ced69964272245f3ca91",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4af777fb_0cff61be",
+        "filename": "src/runtime/defs_linux_ppc64le.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 190,
+      "author": {
+        "id": 5260
+      },
+      "writtenOn": "2017-09-15T00:03:59Z",
+      "side": 1,
+      "message": "casualty",
+      "revId": "1d66b8cb71c239ddbbe4ced69964272245f3ca91",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    }
+  ]
+}
