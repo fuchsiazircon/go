@@ -2,7 +2,7 @@
 
 // +build fuchsia
 
-package mx
+package zx
 
 const (
 	_Status_name_0 = "ErrNoSpaceErrFileBigErrNotFileErrNotDirErrBadPath"
@@ -43,7 +43,7 @@ func (i Status) String() string {
 		return _Status_name_5[_Status_index_5[i]:_Status_index_5[i+1]]
 	default:
 		var buf [20]byte
-		return "mx.Status(" + string(itoa(buf[:], int(i))) + ")"
+		return "zx.Status(" + string(itoa(buf[:], int(i))) + ")"
 	}
 }
 

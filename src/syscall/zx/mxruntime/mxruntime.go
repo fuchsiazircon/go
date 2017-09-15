@@ -9,7 +9,7 @@ package mxruntime
 
 // TODO: move process handle globals from mx into mxruntime.
 
-import "syscall/mx"
+import "syscall/zx"
 
 type HandleType uint16
 
@@ -24,6 +24,6 @@ type HandleInfo struct {
 	Arg  uint16
 }
 
-func GetStartupHandle(info HandleInfo) mx.Handle {
+func GetStartupHandle(info HandleInfo) zx.Handle {
 	return getStartupHandle(info)
 }

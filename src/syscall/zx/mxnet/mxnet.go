@@ -8,17 +8,17 @@
 package mxnet
 
 import (
-	"syscall/mx"
+	"syscall/zx"
 	"unsafe"
 )
 
 const MX_SOCKET_HALF_CLOSE = 1
-const MX_SOCKET_READABLE = mx.SignalObject0
-const MX_SOCKET_WRITABLE = mx.SignalObject1
-const MX_SOCKET_PEER_CLOSED = mx.SignalObject2
-const MXSIO_SIGNAL_INCOMING = mx.SignalUser0
-const MXSIO_SIGNAL_CONNECTED = mx.SignalUser3
-const MXSIO_SIGNAL_HALFCLOSED = mx.SignalUser4
+const MX_SOCKET_READABLE = zx.SignalObject0
+const MX_SOCKET_WRITABLE = zx.SignalObject1
+const MX_SOCKET_PEER_CLOSED = zx.SignalObject2
+const MXSIO_SIGNAL_INCOMING = zx.SignalUser0
+const MXSIO_SIGNAL_CONNECTED = zx.SignalUser3
+const MXSIO_SIGNAL_HALFCLOSED = zx.SignalUser4
 
 // Addr is an IP address.
 // It has either len == 4 (if it is IPv4) or len == 16 (IPv6).

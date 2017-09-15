@@ -10,7 +10,7 @@ import (
 	"testing"
 	"unsafe"
 
-	"syscall/mx"
+	"syscall/zx"
 )
 
 // Test creating a dispatcher which both sums integers.
@@ -28,7 +28,7 @@ func TestDispatcher(t *testing.T) {
 
 	expectedCookie := int64(1234)
 
-	dispatcherCb := func(h mx.Handle, cb interface{}, cookie int64) error {
+	dispatcherCb := func(h zx.Handle, cb interface{}, cookie int64) error {
 		if cookie != expectedCookie {
 			t.Fatalf("cookie=%q, want %q", cookie, expectedCookie)
 		}
@@ -44,10 +44,10 @@ func TestDispatcher(t *testing.T) {
 			handlerCb(-1)
 		} else {
 			data := make([]byte, 8)
-			ch := &mx.Channel{h}
+			ch := &zx.Channel{h}
 			numBytes, numHandles, err := ch.Read(data, nil, 0)
 			if err != nil {
-				if err == mx.ErrBadState {
+				if err == zx.ErrBadState {
 					// This error implies there are no messages currently in the pipe
 					return ErrNoWork
 				}
@@ -66,7 +66,7 @@ func TestDispatcher(t *testing.T) {
 		panic(err)
 	}
 	go d.Serve()
-	h0, h1, err := mx.NewChannel(0)
+	h0, h1, err := zx.NewChannel(0)
 	if err != nil {
 		panic(err)
 	}

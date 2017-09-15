@@ -9,7 +9,7 @@ package fdio
 import (
 	"sync"
 
-	"syscall/mx"
+	"syscall/zx"
 )
 
 // A DispatcherCallback is called when the handle is readable or closed.
@@ -19,17 +19,17 @@ import (
 // A return value of ErrNoWork causes the message draining to end.
 // A return value of ErrDisconnectNoCallback disconnects the handler WITHOUT a callback.
 // Any other error as a return value disconnects the handler WITH a final callback on an empty handle.
-type DispatcherCallback func(h mx.Handle, callback interface{}, cookie int64) error
+type DispatcherCallback func(h zx.Handle, callback interface{}, cookie int64) error
 
 type handler struct {
-	h        mx.Handle
+	h        zx.Handle
 	callback interface{}
 	cookie   int64
 }
 
 // Dispatcher can read messages from a handle and assign them to a callback.
 type Dispatcher struct {
-	port     *mx.Port
+	port     *zx.Port
 	callback DispatcherCallback
 
 	mu            sync.Mutex
@@ -41,17 +41,17 @@ type Dispatcher struct {
 var (
 	// If returned from dispatcher callback, indicates that the dispatcher should immediately
 	// disconnect with no additional callbacks.
-	ErrDisconnectNoCallback = mx.Error{Status: 1, Text: "fdio.Dispatcher"}
+	ErrDisconnectNoCallback = zx.Error{Status: 1, Text: "fdio.Dispatcher"}
 	// If returned from dispatcher callback, indicates that there are no more messages to read.
-	ErrNoWork = mx.Error{Status: -9999, Text: "fdio.Dispatcher.NoWork"}
+	ErrNoWork = zx.Error{Status: -9999, Text: "fdio.Dispatcher.NoWork"}
 	// If returned from dispatcher callback, indicates that the message was handed to another
 	// server.
-	ErrIndirect = mx.Error{Status: -9998, Text: "fdio.Dispatcher.Indirect"}
+	ErrIndirect = zx.Error{Status: -9998, Text: "fdio.Dispatcher.Indirect"}
 )
 
 // New creates a new dispatcher.
 func NewDispatcher(callback DispatcherCallback) (*Dispatcher, error) {
-	port, err := mx.NewPort(0)
+	port, err := zx.NewPort(0)
 	if err != nil {
 		return nil, err
 	}
@@ -93,7 +93,7 @@ func (d *Dispatcher) dispatchHandler(hr *handler, handlerID uint64) {
 		}
 	}
 	// Rearm the handler
-	err := d.port.WaitAsync(hr.h, handlerID, mx.SignalChannelReadable|mx.SignalChannelPeerClosed, mx.PortWaitAsyncOnce)
+	err := d.port.WaitAsync(hr.h, handlerID, zx.SignalChannelReadable|zx.SignalChannelPeerClosed, zx.PortWaitAsyncOnce)
 	if err != nil {
 		d.mu.Lock()
 		delete(d.handlers, handlerID)
@@ -107,8 +107,8 @@ func (d *Dispatcher) dispatchHandler(hr *handler, handlerID uint64) {
 func (d *Dispatcher) Serve() {
 	for {
 		// Wait for any handler to be ready
-		var packet mx.Packet
-		err := d.port.Wait(&packet, mx.TimensecInfinite)
+		var packet zx.Packet
+		err := d.port.Wait(&packet, zx.TimensecInfinite)
 		if err != nil {
 			d.close()
 			return
@@ -122,12 +122,12 @@ func (d *Dispatcher) Serve() {
 			continue
 		}
 		// Dispatch to the appropriate handler.
-		if (packet.Signal().Observed & mx.SignalChannelReadable) != 0 {
+		if (packet.Signal().Observed & zx.SignalChannelReadable) != 0 {
 			go d.dispatchHandler(hr, handlerID)
 			continue
 		}
 		// Destroy the handler and issue a final callback.
-		if (packet.Signal().Observed & mx.SignalChannelPeerClosed) != 0 {
+		if (packet.Signal().Observed & zx.SignalChannelPeerClosed) != 0 {
 			go d.destroyHandler(hr, handlerID, true)
 		}
 	}
@@ -135,7 +135,7 @@ func (d *Dispatcher) Serve() {
 
 // AddHandler adds a handle to the dispatcher, with an associated callback.  The callback will be
 // called by the dispatcher server, as soon as h becomes readable or closed.
-func (d *Dispatcher) AddHandler(h mx.Handle, callback interface{}, cookie int64) error {
+func (d *Dispatcher) AddHandler(h zx.Handle, callback interface{}, cookie int64) error {
 	hr := &handler{
 		h:        h,
 		callback: callback,
@@ -155,7 +155,7 @@ func (d *Dispatcher) AddHandler(h mx.Handle, callback interface{}, cookie int64)
 	d.handlers[handlerID] = hr
 	d.mu.Unlock()
 
-	err := d.port.WaitAsync(h, handlerID, mx.SignalChannelReadable|mx.SignalChannelPeerClosed, mx.PortWaitAsyncOnce)
+	err := d.port.WaitAsync(h, handlerID, zx.SignalChannelReadable|zx.SignalChannelPeerClosed, zx.PortWaitAsyncOnce)
 	if err != nil {
 		d.mu.Lock()
 		delete(d.handlers, handlerID)

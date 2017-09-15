@@ -15,8 +15,8 @@ package mxc
 import "C"
 import (
 	"errors"
-	"syscall/mx"
-	"syscall/mx/fdio"
+	"syscall/zx"
+	"syscall/zx/fdio"
 )
 
 func transferFDIOFromCFD(fd int) (fdio.FDIO, error) {
@@ -24,15 +24,15 @@ func transferFDIOFromCFD(fd int) (fdio.FDIO, error) {
 	typesC := make([]C.uint32_t, fdio.MaxHandles)
 	status := C.fdio_transfer_fd(C.int(fd), 0, (*C.zx_handle_t)(&handlesC[0]), (*C.uint32_t)(&typesC[0]))
 	if status < 0 {
-		return nil, mx.Error{Status: mx.Status(status), Text: "mxc"}
+		return nil, zx.Error{Status: zx.Status(status), Text: "mxc"}
 	} else if status == 0 || fdio.MaxHandles < status {
 		return nil, errors.New("Invalid handle from fdio_transfer_fd")
 	}
-	handles := make([]mx.Handle, int(status))
+	handles := make([]zx.Handle, int(status))
 	for i := 0; i < int(status); i++ {
-		handles[i] = mx.Handle(handlesC[i])
+		handles[i] = zx.Handle(handlesC[i])
 	}
-	switch mx.HandleInfo(typesC[0]).Type() {
+	switch zx.HandleInfo(typesC[0]).Type() {
 	case fdio.HandleTypeRemote:
 		return fdio.NewRIO(handles)
 	case fdio.HandleTypePipe:

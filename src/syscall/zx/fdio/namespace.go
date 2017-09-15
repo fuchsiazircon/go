@@ -9,31 +9,31 @@ package fdio
 import (
 	"path"
 	"strings"
-	"syscall/mx"
+	"syscall/zx"
 )
 
 type NS struct {
-	m map[string]mx.Handle
+	m map[string]zx.Handle
 }
 
 func NewNS() *NS {
-	return &NS{m: make(map[string]mx.Handle)}
+	return &NS{m: make(map[string]zx.Handle)}
 }
 
-func NewNSFromMap(m map[string]mx.Handle) (*NS, error) {
+func NewNSFromMap(m map[string]zx.Handle) (*NS, error) {
 	if m == nil {
-		return nil, mx.Error{Status: mx.ErrInvalidArgs, Text: "namespace.NewFromNSMAP"}
+		return nil, zx.Error{Status: zx.ErrInvalidArgs, Text: "namespace.NewFromNSMAP"}
 	}
 	return &NS{m: m}, nil
 }
 
-func (ns *NS) Bind(p string, h mx.Handle) {
+func (ns *NS) Bind(p string, h zx.Handle) {
 	ns.m[p] = h
 }
 
-func (ns *NS) Connect(p string, h mx.Handle) error {
+func (ns *NS) Connect(p string, h zx.Handle) error {
 	if p[0] != '/' {
-		return mx.Error{Status: mx.ErrNotFound, Text: "namespace.Connect"}
+		return zx.Error{Status: zx.ErrNotFound, Text: "namespace.Connect"}
 	}
 	node := p
 	for {
@@ -48,7 +48,7 @@ func (ns *NS) Connect(p string, h mx.Handle) error {
 		}
 		node = path.Dir(node)
 	}
-	return mx.Error{Status: mx.ErrNotFound, Text: "namespace.Connect"}
+	return zx.Error{Status: zx.ErrNotFound, Text: "namespace.Connect"}
 }
 
 // TODO: support directory creation

@@ -6,7 +6,7 @@
 
 package rand
 
-import "syscall/mx"
+import "syscall/zx"
 
 func init() {
 	Reader = new(cprngReader)
@@ -20,5 +20,5 @@ func init() {
 type cprngReader struct{}
 
 func (r *cprngReader) Read(b []byte) (n int, err error) {
-	return mx.RandRead(b)
+	return zx.RandRead(b)
 }

@@ -7,18 +7,18 @@
 package fdio
 
 import (
-	"syscall/mx"
+	"syscall/zx"
 )
 
 // ServerHandler is the type of the callback which contains the remoteio "server". It is called from
 // the server handler function.
 // - msg.Datalen represents the size of the incoming/outgoing message in msg.Data.
 // - Return values are placed in msg.Arg. Negative is error.
-type ServerHandler func(msg *Msg, rh mx.Handle, cookie int64) mx.Status
+type ServerHandler func(msg *Msg, rh zx.Handle, cookie int64) zx.Status
 
 // Handler reads a single RIO message from the handle h. If the message is valid, the callback
 // cb is invoked. If the callback is successful, a response may be sent back on handle h.
-func Handler(h mx.Handle, cb interface{}, cookie int64) error {
+func Handler(h zx.Handle, cb interface{}, cookie int64) error {
 	var msg Msg
 
 	serverCb := cb.(ServerHandler)
@@ -32,37 +32,37 @@ func Handler(h mx.Handle, cb interface{}, cookie int64) error {
 		return nil
 	}
 	msg.Hcount = MessageMaxHandles
-	numBytes, _, err := msg.ReadMsg(&mx.Channel{h}) // TODO: take *mx.Channel as arugment
+	numBytes, _, err := msg.ReadMsg(&zx.Channel{h}) // TODO: take *zx.Channel as arugment
 	if err != nil {
-		if mxerr, hasStatus := err.(mx.Error); hasStatus && mxerr.Status == mx.ErrBadState {
+		if mxerr, hasStatus := err.(zx.Error); hasStatus && mxerr.Status == zx.ErrBadState {
 			return ErrNoWork
 		}
 		return err
 	}
 	if !msg.IsValidIncoming(numBytes) {
 		msg.DiscardHandles()
-		return mx.Error{Status: mx.ErrInvalidArgs, Text: "rio.Handler"}
+		return zx.Error{Status: zx.ErrInvalidArgs, Text: "rio.Handler"}
 	}
 
 	isClose := (msg.Op() == OpClose)
 	status := serverCb(&msg, h, cookie)
 	msg.Arg = int32(status)
-	if mx.Status(msg.Arg) == ErrIndirect.Status {
+	if zx.Status(msg.Arg) == ErrIndirect.Status {
 		// The callback is handling the reply itself
 		return nil
 	} else if status < 0 || !msg.IsValid() {
-		// mx.Error case
+		// zx.Error case
 		msg.DiscardHandles()
 		msg.Datalen = 0
 		if msg.Arg >= 0 {
 			// TODO(smklein): This error code may change. It currently is set to "ERR_FAULT" in
 			// Magenta, but is scheduled to change.
-			msg.Arg = int32(mx.ErrIO)
+			msg.Arg = int32(zx.ErrIO)
 		}
 	}
 
 	msg.SetOp(OpStatus)
-	err = msg.WriteMsg(&mx.Channel{h}) // TODO: make h an *mx.Channel
+	err = msg.WriteMsg(&zx.Channel{h}) // TODO: make h an *zx.Channel
 	if err != nil {
 		msg.DiscardHandles()
 	}
@@ -75,14 +75,14 @@ func Handler(h mx.Handle, cb interface{}, cookie int64) error {
 
 // TxnHandoff passes a message to srv along with a reply handle 'reply'
 // The other server will reply using 'reply', and this call will return immediately.
-func TxnHandoff(srv *mx.Channel, reply mx.Handle, msg *Msg) {
+func TxnHandoff(srv *zx.Channel, reply zx.Handle, msg *Msg) {
 	msg.Txid = 0
 	msg.Handle[0] = reply
 	msg.Hcount = 1
 
 	if !msg.IsValid() {
-		IndirectError(reply, mx.ErrInvalidArgs)
+		IndirectError(reply, zx.ErrInvalidArgs)
 	} else if err := msg.WriteMsg(srv); err != nil {
-		IndirectError(reply, err.(mx.Error).Status)
+		IndirectError(reply, err.(zx.Error).Status)
 	}
 }

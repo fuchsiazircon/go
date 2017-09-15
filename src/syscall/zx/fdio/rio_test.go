@@ -10,7 +10,7 @@ import (
 	"bytes"
 	"testing"
 
-	"syscall/mx"
+	"syscall/zx"
 )
 
 // Create a new dispatcher, running a RIO server. It is initialized with no clients.
@@ -25,7 +25,7 @@ func CreateRIOServer() *Dispatcher {
 
 // Create a pair of handles, and add one end to the RIO server, along with a RIO Server callback.
 func CreateRIOClient(d *Dispatcher, cb ServerHandler, cookie int64) *RemoteIO {
-	h0, h1, err := mx.NewChannel(0)
+	h0, h1, err := zx.NewChannel(0)
 	if err != nil {
 		panic(err)
 	}
@@ -35,7 +35,7 @@ func CreateRIOClient(d *Dispatcher, cb ServerHandler, cookie int64) *RemoteIO {
 	}
 
 	// TODO(smklein): Add 'event' handle to clientHandles when testing 'wait'
-	client, err := NewRIO([]mx.Handle{h1.Handle})
+	client, err := NewRIO([]zx.Handle{h1.Handle})
 	if err != nil {
 		panic(err)
 	}
@@ -50,44 +50,44 @@ var testData = []struct {
 	inData []uint8 // 'data', or 0 if ignored
 
 	// Output messages
-	outRetval  mx.Status   // Expected return value from server
+	outRetval  zx.Status   // Expected return value from server
 	outArg2    int64       // 'arg2', or 0 if ignored
 	outData    []uint8     // 'data', or empty if ignored
-	outHandles []mx.Handle // 'handles', or empty if ignored
+	outHandles []zx.Handle // 'handles', or empty if ignored
 }{
 	// IN: Arg: Flags, Arg2: Mode, Data: Name
 	// OUT: Retval: 0, Arg2: Protocol, Handles: Opened object (set elsewhere)
-	{OpOpen, 12, 34, []uint8{'f', 'i', 'l', 'e'}, 0, int64(ProtocolRemote), []uint8{}, []mx.Handle{}},
+	{OpOpen, 12, 34, []uint8{'f', 'i', 'l', 'e'}, 0, int64(ProtocolRemote), []uint8{}, []zx.Handle{}},
 	// IN: Nothing
 	// OUT: Retval: 0, Arg2: Protocol, Handles: Opened object (set elsewhere)
-	{OpClone, 0, 0, []uint8{}, 0, int64(ProtocolRemote), []uint8{}, []mx.Handle{}},
+	{OpClone, 0, 0, []uint8{}, 0, int64(ProtocolRemote), []uint8{}, []zx.Handle{}},
 	// IN: Arg: Max bytes to read
 	// OUT: Retval: Bytes read, Arg2: New offset, Data: Data read
-	{OpRead, 4, 0, []uint8{}, 4, 5, []uint8{'d', 'a', 't', 'a'}, []mx.Handle{}},
+	{OpRead, 4, 0, []uint8{}, 4, 5, []uint8{'d', 'a', 't', 'a'}, []zx.Handle{}},
 	// IN: Data: Data to write
 	// OUT: Retval: Bytes read, Arg2: New offset
-	{OpWrite, 0, 0, []uint8{'i', 'n', 'p', 'u', 't'}, 5, 10, []uint8{}, []mx.Handle{}},
+	{OpWrite, 0, 0, []uint8{'i', 'n', 'p', 'u', 't'}, 5, 10, []uint8{}, []zx.Handle{}},
 	// IN: Arg: Whence, Arg2: Offset
 	// OUT: Retval: 0, Arg2: Offset
-	{OpSeek, 1, 0x1234567, []uint8{}, 0, 0x7654321, []uint8{}, []mx.Handle{}},
+	{OpSeek, 1, 0x1234567, []uint8{}, 0, 0x7654321, []uint8{}, []zx.Handle{}},
 	// IN: Arg: Max length of "out", Arg2: Opcode (arbitrary), Data: Arbitrary bytes
 	// OUT: Retval: 0, Data: Arbitrary bytes
-	{OpIoctl, MessageChunkSize, 1337, []uint8{'i', 'n'}, 0, 0, []uint8{'o', 'u', 't'}, []mx.Handle{}},
+	{OpIoctl, MessageChunkSize, 1337, []uint8{'i', 'n'}, 0, 0, []uint8{'o', 'u', 't'}, []zx.Handle{}},
 	// IN: Arg: Max length of "out", Arg2: Opcode (IoctlVFS)
 	// OUT: Retval: 0, Handles: Opened object (set elsewhere)
-	{OpIoctl, MessageChunkSize, int64(IoctlVFSMountFS), []uint8{}, 0, 0, []uint8{}, []mx.Handle{}},
+	{OpIoctl, MessageChunkSize, int64(IoctlVFSMountFS), []uint8{}, 0, 0, []uint8{}, []zx.Handle{}},
 	// IN: Nothing
 	// OUT: Nothing
-	{OpClose, 0, 0, []uint8{}, 0, 0, []uint8{}, []mx.Handle{}},
+	{OpClose, 0, 0, []uint8{}, 0, 0, []uint8{}, []zx.Handle{}},
 }
 
 func checkOpen(client *RemoteIO, opIndex int) {
 	// Create the expected return handle here, since dummy values would be rejected.
-	h0, _, err := mx.NewChannel(0)
+	h0, _, err := zx.NewChannel(0)
 	if err != nil {
 		panic(err)
 	}
-	testData[opIndex].outHandles = []mx.Handle{h0.Handle}
+	testData[opIndex].outHandles = []zx.Handle{h0.Handle}
 	_, err = client.Open(string(testData[opIndex].inData), testData[opIndex].inArg, uint32(testData[opIndex].inArg2))
 	if err != nil {
 		panic(err)
@@ -96,11 +96,11 @@ func checkOpen(client *RemoteIO, opIndex int) {
 
 func checkClone(client *RemoteIO, opIndex int) {
 	// Create the expected return handle here, since dummy values would be rejected.
-	h0, _, err := mx.NewChannel(0)
+	h0, _, err := zx.NewChannel(0)
 	if err != nil {
 		panic(err)
 	}
-	testData[opIndex].outHandles = []mx.Handle{h0.Handle}
+	testData[opIndex].outHandles = []zx.Handle{h0.Handle}
 	handles, err := client.Clone()
 	if err != nil {
 		panic(err)
@@ -144,11 +144,11 @@ func checkSeek(client *RemoteIO, opIndex int) {
 func checkIoctl(client *RemoteIO, opIndex int) {
 	if testData[opIndex].inArg2 == int64(IoctlVFSMountFS) {
 		// Create the expected return handle here, since dummy values would be rejected.
-		h0, _, err := mx.NewChannel(0)
+		h0, _, err := zx.NewChannel(0)
 		if err != nil {
 			panic(err)
 		}
-		testData[opIndex].outHandles = []mx.Handle{h0.Handle}
+		testData[opIndex].outHandles = []zx.Handle{h0.Handle}
 	}
 
 	outData, outHandles, err := client.Ioctl(uint32(testData[opIndex].inArg2), testData[opIndex].inData)
@@ -179,7 +179,7 @@ func TestRIO(t *testing.T) {
 	// This function will be called on the "fake" server. Check that everything is plumbed through
 	// correctly. In a realistic use of RIO, this function might exist in another process
 	// completely.
-	serverCb := func(msg *Msg, rh mx.Handle, cookie int64) mx.Status {
+	serverCb := func(msg *Msg, rh zx.Handle, cookie int64) zx.Status {
 		// Check incoming message
 		if cookie != testCookie {
 			t.Fatalf("%d: unexpected cookie", opIndex)

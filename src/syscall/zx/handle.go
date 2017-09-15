@@ -4,7 +4,7 @@
 
 // +build fuchsia
 
-package mx
+package zx
 
 import "unsafe"
 
@@ -41,7 +41,7 @@ func (s Socket) Read(data []byte, flags uint32) (n int, err error) {
 	var actual uint
 	status := sys_socket_read(Handle(s), 0, unsafe.Pointer(&data[0]), uint(len(data)), &actual)
 	if status != ErrOk {
-		return int(actual), Error{Status: status, Text: "mx.Socket.Read"}
+		return int(actual), Error{Status: status, Text: "zx.Socket.Read"}
 	}
 	return int(actual), nil
 }
@@ -54,7 +54,7 @@ func (s Socket) Write(data []byte, flags uint32) (n int, err error) {
 	var actual uint
 	status := sys_socket_write(Handle(s), flags, p, uint(len(data)), &actual)
 	if status != ErrOk {
-		return int(actual), Error{Status: status, Text: "mx.Socket.Write"}
+		return int(actual), Error{Status: status, Text: "zx.Socket.Write"}
 	}
 	return int(actual), nil
 }
@@ -67,7 +67,7 @@ func (s Socket) WaitOne(waitFor Signals, timeout Time) (Signals, error) {
 func NewSocket(flags uint32) (s0, s1 Socket, err error) {
 	var h0, h1 Handle
 	if status := sys_socket_create(flags, &h0, &h1); status != ErrOk {
-		return 0, 0, Error{Status: status, Text: "mx.Socket"}
+		return 0, 0, Error{Status: status, Text: "zx.Socket"}
 	}
 	return Socket(h0), Socket(h1), nil
 }
@@ -77,7 +77,7 @@ type Event Handle
 func NewEvent(options uint32) (e Event, err error) {
 	var h Handle
 	if status := Sys_event_create(options, &h); status != ErrOk {
-		return 0, Error{Status: status, Text: "mx.Event"}
+		return 0, Error{Status: status, Text: "zx.Event"}
 	}
 	return Event(h), nil
 }
@@ -93,7 +93,7 @@ func (e Event) Duplicate(rights Rights) (Event, error) {
 
 func (h Handle) Close() error {
 	if status := sys_handle_close(h); status != ErrOk {
-		return Error{Status: status, Text: "mx.Handle.Close"}
+		return Error{Status: status, Text: "zx.Handle.Close"}
 	}
 	return nil
 }
@@ -101,35 +101,35 @@ func (h Handle) Close() error {
 func (h Handle) Duplicate(rights Rights) (Handle, error) {
 	var dup Handle
 	if status := sys_handle_duplicate(h, rights, &dup); status != ErrOk {
-		return 0, Error{Status: status, Text: "mx.Handle.Duplicate"}
+		return 0, Error{Status: status, Text: "zx.Handle.Duplicate"}
 	}
 	return dup, nil
 }
 
 func (h Handle) WaitOne(waitFor Signals, timeout Time) (observed Signals, err error) {
 	if status := sys_object_wait_one(h, waitFor, timeout, &observed); status != ErrOk {
-		return observed, Error{Status: status, Text: "mx.Handle.WaitOne"}
+		return observed, Error{Status: status, Text: "zx.Handle.WaitOne"}
 	}
 	return observed, nil
 }
 
 func (h Handle) Signal(clearMask, setMask Signals) error {
 	if status := Sys_object_signal(h, uint32(clearMask), uint32(setMask)); status != ErrOk {
-		return Error{Status: status, Text: "mx.Handle.Signal"}
+		return Error{Status: status, Text: "zx.Handle.Signal"}
 	}
 	return nil
 }
 
 func (h Handle) SignalPeer(clearMask, setMask Signals) error {
 	if status := Sys_object_signal_peer(h, uint32(clearMask), uint32(setMask)); status != ErrOk {
-		return Error{Status: status, Text: "mx.Handle.SignalPeer"}
+		return Error{Status: status, Text: "zx.Handle.SignalPeer"}
 	}
 	return nil
 }
 
 func (h Handle) SetCookie(scope Handle, cookie uint64) error {
 	if status := Sys_object_set_cookie(h, scope, cookie); status != ErrOk {
-		return Error{Status: status, Text: "mx.Handle.SetCookie"}
+		return Error{Status: status, Text: "zx.Handle.SetCookie"}
 	}
 	return nil
 }
@@ -137,7 +137,7 @@ func (h Handle) SetCookie(scope Handle, cookie uint64) error {
 func (h Handle) GetCookie(scope Handle) (uint64, error) {
 	var cookie uint64
 	if status := Sys_object_get_cookie(h, scope, &cookie); status != ErrOk {
-		return 0, Error{Status: status, Text: "mx.Handle.GetCookie"}
+		return 0, Error{Status: status, Text: "zx.Handle.GetCookie"}
 	}
 	return cookie, nil
 }
@@ -149,7 +149,7 @@ func (h Handle) GetProperty(property uint32, data []byte) error {
 		dataPtr = unsafe.Pointer(&data[0])
 	}
 	if status := Sys_object_get_property(h, property, dataPtr, numBytes); status != ErrOk {
-		return Error{Status: status, Text: "mx.Handle.GetProperty"}
+		return Error{Status: status, Text: "zx.Handle.GetProperty"}
 	}
 	return nil
 }
@@ -161,7 +161,7 @@ func (h Handle) SetProperty(property uint32, data []byte) error {
 		dataPtr = unsafe.Pointer(&data[0])
 	}
 	if status := Sys_object_set_property(h, property, dataPtr, numBytes); status != ErrOk {
-		return Error{Status: status, Text: "mx.Handle.SetProperty"}
+		return Error{Status: status, Text: "zx.Handle.SetProperty"}
 	}
 	return nil
 }
@@ -172,7 +172,7 @@ func (h Handle) IsValid() bool {
 
 func WaitMany(items []WaitItem, timeout Time) error {
 	if status := sys_object_wait_many(&items[0], uint32(len(items)), timeout); status != ErrOk {
-		return Error{Status: status, Text: "mx.Handle.WaitMany"}
+		return Error{Status: status, Text: "zx.Handle.WaitMany"}
 	}
 	return nil
 }
@@ -199,7 +199,7 @@ func (c *Channel) Read(data []byte, handles []Handle, flags uint32) (numBytes, n
 		handlePtr = &handles[0]
 	}
 	if status := sys_channel_read(c.Handle, flags, dataPtr, handlePtr, numBytes, numHandles, &numBytes, &numHandles); status != ErrOk {
-		err = Error{Status: status, Text: "mx.Channel.Read"}
+		err = Error{Status: status, Text: "zx.Channel.Read"}
 	}
 	return numBytes, numHandles, err
 }
@@ -215,7 +215,7 @@ func (c *Channel) Write(data []byte, handles []Handle, flags uint32) error {
 	}
 	status := sys_channel_write(c.Handle, flags, dataPtr, uint32(len(data)), handlePtr, uint32(len(handles)))
 	if status != ErrOk {
-		return Error{Status: status, Text: "mx.Channel.Write"}
+		return Error{Status: status, Text: "zx.Channel.Write"}
 	}
 	return nil
 }
@@ -250,7 +250,7 @@ func (c *Channel) Call(flags uint32, deadline Time, wData []byte, wHandles []Han
 
 	status := Sys_channel_call(c.Handle, flags, deadline, args, &actualBytes, &actualHandles, &actualStatus)
 	if status != ErrOk {
-		err = Error{Status: status, Text: "mx.Channel.Call"}
+		err = Error{Status: status, Text: "zx.Channel.Call"}
 	}
 	return actualBytes, actualHandles, actualStatus, err
 }
@@ -258,7 +258,7 @@ func (c *Channel) Call(flags uint32, deadline Time, wData []byte, wHandles []Han
 func NewChannel(flags uint32) (c0, c1 *Channel, err error) {
 	c0, c1 = new(Channel), new(Channel)
 	if status := sys_channel_create(flags, &c0.Handle, &c1.Handle); status != ErrOk {
-		return nil, nil, Error{Status: status, Text: "mx.Channel"}
+		return nil, nil, Error{Status: status, Text: "zx.Channel"}
 	}
 	return c0, c1, nil
 }
@@ -329,7 +329,7 @@ func (p *Port) Close() error {
 // Queue a PortPacket, which may have a varying size.
 func (p *Port) Queue(packet PortPacket) error {
 	if status := Sys_port_queue(p.Handle, unsafe.Pointer(packet.Header()), uint(packet.Length())); status != ErrOk {
-		return Error{Status: status, Text: "mx.Port.Queue"}
+		return Error{Status: status, Text: "zx.Port.Queue"}
 	}
 	return nil
 }
@@ -338,14 +338,14 @@ func (p *Port) Queue(packet PortPacket) error {
 // possible packet that may be received.
 func (p *Port) Wait(packet *Packet, deadline Time) error {
 	if status := Sys_port_wait(p.Handle, deadline, unsafe.Pointer(packet), 0); status != ErrOk {
-		return Error{Status: status, Text: "mx.Port.Wait"}
+		return Error{Status: status, Text: "zx.Port.Wait"}
 	}
 	return nil
 }
 
 func (p *Port) Cancel(source Handle, key uint64) error {
 	if status := Sys_port_cancel(p.Handle, source, key); status != ErrOk {
-		return Error{Status: status, Text: "mx.Port.Cancel"}
+		return Error{Status: status, Text: "zx.Port.Cancel"}
 	}
 	return nil
 }
@@ -360,7 +360,7 @@ func (p *Port) WaitAsync(handle Handle, key uint64, signals Signals, options uin
 func NewPort(options uint32) (*Port, error) {
 	p := new(Port)
 	if status := Sys_port_create(options, &p.Handle); status != ErrOk {
-		return nil, Error{Status: status, Text: "mx.Port"}
+		return nil, Error{Status: status, Text: "zx.Port"}
 	}
 	return p, nil
 }
@@ -370,7 +370,7 @@ type VMO Handle
 func (vmo VMO) Clone(options uint32, offset, size uint64) (VMO, error) {
 	var h Handle
 	if status := Sys_vmo_clone(Handle(vmo), options, offset, size, &h); status != ErrOk {
-		return 0, Error{Status: status, Text: "mx.VMO.Clone"}
+		return 0, Error{Status: status, Text: "zx.VMO.Clone"}
 	}
 	return VMO(h), nil
 }
@@ -378,7 +378,7 @@ func (vmo VMO) Clone(options uint32, offset, size uint64) (VMO, error) {
 func (vmo VMO) Read(b []byte, offset uint64) (n int, err error) {
 	var actual uint
 	if status := sys_vmo_read(Handle(vmo), unsafe.Pointer(&b[0]), offset, uint(len(b)), &actual); status != ErrOk {
-		return int(actual), Error{Status: status, Text: "mx.VMO.Read"}
+		return int(actual), Error{Status: status, Text: "zx.VMO.Read"}
 	}
 	return int(actual), nil
 }
@@ -386,7 +386,7 @@ func (vmo VMO) Read(b []byte, offset uint64) (n int, err error) {
 func (vmo VMO) Write(b []byte, offset uint64) (n int, err error) {
 	var actual uint
 	if status := sys_vmo_write(Handle(vmo), unsafe.Pointer(&b[0]), offset, uint(len(b)), &actual); status != ErrOk {
-		return int(actual), Error{Status: status, Text: "mx.VMO.Write"}
+		return int(actual), Error{Status: status, Text: "zx.VMO.Write"}
 	}
 	return int(actual), nil
 }
@@ -394,21 +394,21 @@ func (vmo VMO) Write(b []byte, offset uint64) (n int, err error) {
 func (vmo VMO) Size() (uint64, error) {
 	var size uint64
 	if status := sys_vmo_get_size(Handle(vmo), &size); status != ErrOk {
-		return size, Error{Status: status, Text: "mx.VMO.Size"}
+		return size, Error{Status: status, Text: "zx.VMO.Size"}
 	}
 	return size, nil
 }
 
 func (vmo VMO) SetSize(size uint64) error {
 	if status := sys_vmo_set_size(Handle(vmo), size); status != ErrOk {
-		return Error{Status: status, Text: "mx.VMO.SetSize"}
+		return Error{Status: status, Text: "zx.VMO.SetSize"}
 	}
 	return nil
 }
 
 func (vmo VMO) OpRange(op uint32, offset, size uint64, b []byte) error {
 	if status := sys_vmo_op_range(Handle(vmo), op, offset, size, unsafe.Pointer(&b[0]), uint(len(b))); status != ErrOk {
-		return Error{Status: status, Text: "mx.VMO.OpRange"}
+		return Error{Status: status, Text: "zx.VMO.OpRange"}
 	}
 	return nil
 }
@@ -420,7 +420,7 @@ func (vmo VMO) Close() error {
 func NewVMO(size uint64, options uint32) (VMO, error) {
 	var h Handle
 	if status := sys_vmo_create(size, options, &h); status != ErrOk {
-		return 0, Error{Status: status, Text: "mx.VMO"}
+		return 0, Error{Status: status, Text: "zx.VMO"}
 	}
 	return VMO(h), nil
 }
@@ -429,7 +429,7 @@ type VMAR Handle
 
 func (v VMAR) Destroy() error {
 	if status := sys_vmar_destroy(Handle(v)); status != ErrOk {
-		return Error{Status: status, Text: "mx.VMAR.Destroy"}
+		return Error{Status: status, Text: "zx.VMAR.Destroy"}
 	}
 	return nil
 }
@@ -437,7 +437,7 @@ func (v VMAR) Destroy() error {
 func (v VMAR) Map(vmarOffset uint64, vmo VMO, vmoOffset, len uint64, flags VMFlag) (addr uintptr, err error) {
 	status := sys_vmar_map(Handle(v), uint(vmarOffset), Handle(vmo), vmoOffset, uint(len), uint32(flags), &addr)
 	if status != ErrOk {
-		return 0, Error{Status: status, Text: "mx.VMAR.Map"}
+		return 0, Error{Status: status, Text: "zx.VMAR.Map"}
 	}
 	return addr, nil
 }
@@ -445,7 +445,7 @@ func (v VMAR) Map(vmarOffset uint64, vmo VMO, vmoOffset, len uint64, flags VMFla
 func (v VMAR) Unmap(addr uintptr, len uint64) error {
 	status := sys_vmar_unmap(Handle(v), addr, uint(len))
 	if status != ErrOk {
-		return Error{Status: status, Text: "mx.VMAR.Unmap"}
+		return Error{Status: status, Text: "zx.VMAR.Unmap"}
 	}
 	return nil
 }
@@ -453,7 +453,7 @@ func (v VMAR) Unmap(addr uintptr, len uint64) error {
 func (v VMAR) Protect(addr uintptr, len uint64, flags VMFlag) error {
 	status := sys_vmar_protect(Handle(v), addr, uint(len), uint32(flags))
 	if status != ErrOk {
-		return Error{Status: status, Text: "mx.VMAR.Protect"}
+		return Error{Status: status, Text: "zx.VMAR.Protect"}
 	}
 	return nil
 }
@@ -462,7 +462,7 @@ func NewVMAR(parent VMAR, offset, size uint64, flags VMFlag) (child VMAR, addr u
 	var childHandle Handle
 	status := sys_vmar_allocate(Handle(parent), uint(offset), uint(size), uint32(flags), &childHandle, &addr)
 	if status != ErrOk {
-		return 0, 0, Error{Status: status, Text: "mx.NewVMAR"}
+		return 0, 0, Error{Status: status, Text: "zx.NewVMAR"}
 	}
 	return VMAR(childHandle), addr, nil
 }
@@ -483,7 +483,7 @@ func NewLog(options uint32) *Log {
 func (l *Log) Write(b []byte) (n int, err error) {
 	status := Sys_log_write(l.Handle, uint32(len(b)), unsafe.Pointer(&b[0]), 0)
 	if status != ErrOk {
-		return 0, Error{Status: status, Text: "mx.Log.Write"}
+		return 0, Error{Status: status, Text: "zx.Log.Write"}
 	}
 	return len(b), nil
 }
@@ -491,7 +491,7 @@ func (l *Log) Write(b []byte) (n int, err error) {
 func (l *Log) Read(b []byte) (n int, err error) {
 	status := Sys_log_read(l.Handle, uint32(len(b)), unsafe.Pointer(&b[0]), 0)
 	if status != ErrOk {
-		return 0, Error{Status: status, Text: "mx.Log.Read"}
+		return 0, Error{Status: status, Text: "zx.Log.Read"}
 	}
 	return len(b), nil
 }
@@ -511,7 +511,7 @@ func RandRead(b []byte) (n int, err error) {
 		var actual uint
 		if status := sys_cprng_draw(unsafe.Pointer(&b[start]), uint(toRead), &actual); status != ErrOk {
 			total += actual
-			return int(total), Error{Status: status, Text: "mx.RandRead"}
+			return int(total), Error{Status: status, Text: "zx.RandRead"}
 		}
 		total += actual
 	}
@@ -528,7 +528,7 @@ type Error struct {
 
 func (e Error) Error() string {
 	if e.Text == "" {
-		return "mx.Status: " + e.Status.String()
+		return "zx.Status: " + e.Status.String()
 	}
 	return e.Status.String() + ": " + e.Text
 }

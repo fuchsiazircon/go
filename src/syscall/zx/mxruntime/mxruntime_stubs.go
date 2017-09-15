@@ -7,6 +7,6 @@
 
 package mxruntime
 
-func getStartupHandle(info HandleInfo) mx.Handle {
+func getStartupHandle(info HandleInfo) zx.Handle {
 	panic("mxruntime.GetStartupHandle not implemented")
 }

@@ -8,10 +8,10 @@
 package mxc
 
 import (
-	"syscall/mx"
-	"syscall/mx/fdio"
+	"syscall/zx"
+	"syscall/zx/fdio"
 )
 
 func transferFDIOFromCFD(fd int) (fdio.FDIO, error) {
-	return nil, mx.ErrNotSupported
+	return nil, zx.ErrNotSupported
 }

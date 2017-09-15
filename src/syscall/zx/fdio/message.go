@@ -9,7 +9,7 @@ package fdio
 import (
 	"unsafe"
 
-	"syscall/mx"
+	"syscall/zx"
 )
 
 const (
@@ -95,7 +95,7 @@ const (
 )
 
 type RioObjectHeader struct {
-	Status mx.Status
+	Status zx.Status
 	Type   uint32
 }
 
@@ -109,12 +109,12 @@ type RioObject struct {
 	// OOB Data
 	Esize  uint32
 	Hcount uint32
-	Handle [MessageMaxHandles]mx.Handle
+	Handle [MessageMaxHandles]zx.Handle
 }
 
 // Helper to write back a RIO object. Does not consume h.
-func (ro *RioObject) Write(h mx.Handle, flags uint32) {
-	c := &mx.Channel{h}
+func (ro *RioObject) Write(h zx.Handle, flags uint32) {
+	c := &zx.Channel{h}
 
 	// Prepare the raw data
 	size := RioObjectMinSize + ro.Esize
@@ -125,7 +125,7 @@ func (ro *RioObject) Write(h mx.Handle, flags uint32) {
 	data := msgBytes[:size]
 
 	// Prepare the handles
-	var handles []mx.Handle
+	var handles []zx.Handle
 	if ro.Hcount > 0 {
 		handles = ro.Handle[:ro.Hcount]
 	}
@@ -133,19 +133,19 @@ func (ro *RioObject) Write(h mx.Handle, flags uint32) {
 }
 
 // Helper to read a RIO object. Consumes h.
-func (ro *RioObject) Read(h mx.Handle, flags uint32) mx.Status {
-	c := &mx.Channel{h}
+func (ro *RioObject) Read(h zx.Handle, flags uint32) zx.Status {
+	c := &zx.Channel{h}
 	msgBytes := (*[RioObjectMaxSize]byte)(unsafe.Pointer(ro))
 	numBytes, numHandles, err := c.Read(msgBytes[:], ro.Handle[1:], flags)
 	if err != nil {
 		c.Close()
-		return err.(mx.Error).Status
+		return err.(zx.Error).Status
 	}
 	ro.Handle[0] = c.Handle
 	numHandles++
 	if numBytes < RioObjectMinSize {
 		ro.DiscardHandles()
-		return mx.ErrIO
+		return zx.ErrIO
 	}
 	ro.Hcount = numHandles
 	ro.Esize = numBytes - RioObjectMinSize
@@ -165,7 +165,7 @@ func (ro *RioObject) DiscardHandles() {
 }
 
 // Helper wrapping the common case of 'write back only a status'
-func IndirectError(h mx.Handle, status mx.Status) mx.Status {
+func IndirectError(h zx.Handle, status zx.Status) zx.Status {
 	ro := &RioObject{
 		RioObjectHeader: RioObjectHeader{
 			Status: status,
@@ -186,7 +186,7 @@ type MsgHeader struct {
 	arg2     int64
 	Reserved int32
 	Hcount   uint32
-	Handle   [MessageMaxHandles + 1]mx.Handle // 3 handles + reply pipe
+	Handle   [MessageMaxHandles + 1]zx.Handle // 3 handles + reply pipe
 }
 
 // Msg is the message sent in the Remote IO protocol
@@ -195,21 +195,21 @@ type Msg struct {
 	Data [MessageChunkSize]uint8
 }
 
-func (m *Msg) CallMsg(c *mx.Channel) (numBytes, numHandles uint32, callStatus mx.Status, err error) {
+func (m *Msg) CallMsg(c *zx.Channel) (numBytes, numHandles uint32, callStatus zx.Status, err error) {
 	wData := (*[MessageSizeMax]byte)(unsafe.Pointer(m))[:MessageHeaderSize+m.Datalen]
-	var wHandles []mx.Handle
+	var wHandles []zx.Handle
 	if m.Hcount > 0 {
 		wHandles = m.Handle[:m.Hcount]
 	}
 	rData := (*[MessageSizeMax]byte)(unsafe.Pointer(m))[:]
 	rHandles := m.Handle[:]
-	numBytes, numHandles, callStatus, err = c.Call(0, mx.TimensecInfinite, wData, wHandles, rData, rHandles)
+	numBytes, numHandles, callStatus, err = c.Call(0, zx.TimensecInfinite, wData, wHandles, rData, rHandles)
 	m.Hcount = numHandles
 	return
 }
 
 // ReadMsg reads a message from a handle
-func (m *Msg) ReadMsg(c *mx.Channel) (numBytes, numHandles uint32, err error) {
+func (m *Msg) ReadMsg(c *zx.Channel) (numBytes, numHandles uint32, err error) {
 	msgBytes := (*[MessageSizeMax]byte)(unsafe.Pointer(m))
 	numBytes, numHandles, err = c.Read(msgBytes[:], m.Handle[:], 0)
 	m.Hcount = numHandles
@@ -217,10 +217,10 @@ func (m *Msg) ReadMsg(c *mx.Channel) (numBytes, numHandles uint32, err error) {
 }
 
 // WriteMsg writes a message to a handle
-func (m *Msg) WriteMsg(c *mx.Channel) error {
+func (m *Msg) WriteMsg(c *zx.Channel) error {
 	msgBytes := (*[MessageSizeMax]byte)(unsafe.Pointer(m))
 	data := msgBytes[:MessageHeaderSize+m.Datalen]
-	var handles []mx.Handle
+	var handles []zx.Handle
 	if m.Hcount > 0 {
 		handles = m.Handle[:m.Hcount]
 	}

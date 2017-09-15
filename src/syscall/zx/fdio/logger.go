@@ -7,23 +7,23 @@
 package fdio
 
 import (
-	"syscall/mx"
+	"syscall/zx"
 )
 
 type Logger struct {
-	log            mx.Log
+	log            zx.Log
 	logBufferArray [1024]byte
 	logBufferN     int
 }
 
-func NewLogger(h mx.Handle) (*Logger, error) {
+func NewLogger(h zx.Handle) (*Logger, error) {
 	return &Logger{
-		log: mx.Log{Handle: h},
+		log: zx.Log{Handle: h},
 	}, nil
 }
 
 func (f *Logger) Read(data []byte) (n int, err error) {
-	return 0, mx.Error{Status: mx.ErrNotSupported, Text: "mx.Logger"}
+	return 0, zx.Error{Status: zx.ErrNotSupported, Text: "zx.Logger"}
 }
 
 func (f *Logger) Write(data []byte) (n int, err error) {
@@ -43,15 +43,15 @@ func (f *Logger) Write(data []byte) (n int, err error) {
 }
 
 func (f *Logger) ReadAt(data []byte, off int64) (int, error) {
-	return 0, mx.Error{Status: mx.ErrNotSupported, Text: "mx.Logger"}
+	return 0, zx.Error{Status: zx.ErrNotSupported, Text: "zx.Logger"}
 }
 
 func (f *Logger) WriteAt(data []byte, off int64) (int, error) {
-	return 0, mx.Error{Status: mx.ErrNotSupported, Text: "mx.Logger"}
+	return 0, zx.Error{Status: zx.ErrNotSupported, Text: "zx.Logger"}
 }
 
 func (f *Logger) Seek(offset int64, whence int) (int64, error) {
-	return 0, mx.Error{Status: mx.ErrNotSupported, Text: "mx.Logger"}
+	return 0, zx.Error{Status: zx.ErrNotSupported, Text: "zx.Logger"}
 }
 
 func (f *Logger) Close() error {
@@ -62,24 +62,24 @@ func (f *Logger) Close() error {
 }
 
 func (f *Logger) Open(path string, flags int32, mode uint32) (FDIO, error) {
-	return nil, mx.Error{Status: mx.ErrNotSupported, Text: "mx.Logger"}
+	return nil, zx.Error{Status: zx.ErrNotSupported, Text: "zx.Logger"}
 }
 
-func (f *Logger) Clone() ([]mx.Handle, error) {
-	h, err := mx.Handle(f.log.Handle).Duplicate(mx.RightSameRights)
+func (f *Logger) Clone() ([]zx.Handle, error) {
+	h, err := zx.Handle(f.log.Handle).Duplicate(zx.RightSameRights)
 	if err != nil {
 		return nil, err
 	}
-	return []mx.Handle{h}, nil
+	return []zx.Handle{h}, nil
 }
 
-func (f *Logger) Ioctl(op uint32, in, out []byte) ([]mx.Handle, error) {
-	return nil, mx.Error{Status: mx.ErrNotSupported, Text: "mx.Logger"}
+func (f *Logger) Ioctl(op uint32, in, out []byte) ([]zx.Handle, error) {
+	return nil, zx.Error{Status: zx.ErrNotSupported, Text: "zx.Logger"}
 }
-func (f *Logger) IoctlSetHandle(op uint32, in mx.Handle) error {
-	return mx.Error{Status: mx.ErrNotSupported, Text: "mx.Logger"}
+func (f *Logger) IoctlSetHandle(op uint32, in zx.Handle) error {
+	return zx.Error{Status: zx.ErrNotSupported, Text: "zx.Logger"}
 }
 
-func (f *Logger) Misc(op uint32, off int64, in, out []byte, handles []mx.Handle) (n int, err error) {
-	return 0, mx.Error{Status: mx.ErrNotSupported, Text: "mx.Logger"}
+func (f *Logger) Misc(op uint32, off int64, in, out []byte, handles []zx.Handle) (n int, err error) {
+	return 0, zx.Error{Status: zx.ErrNotSupported, Text: "zx.Logger"}
 }

@@ -8,25 +8,25 @@ package mxerror
 
 import (
 	"fmt"
-	"syscall/mx"
+	"syscall/zx"
 )
 
-// Status extracts an mx.Status from an error.
-func Status(err error) mx.Status {
+// Status extracts an zx.Status from an error.
+func Status(err error) zx.Status {
 	if err == nil {
-		return mx.ErrOk
+		return zx.ErrOk
 	}
-	if s, hasStatus := err.(mx.Error); hasStatus {
+	if s, hasStatus := err.(zx.Error); hasStatus {
 		return s.Status
 	}
-	return mx.ErrInternal
+	return zx.ErrInternal
 }
 
 // Prependf prepends a format string onto an error.
-// If the error is an mx.Error, the status code is retained.
+// If the error is an zx.Error, the status code is retained.
 func Prependf(err error, format string, args ...interface{}) error {
 	str := fmt.Sprintf(format, args...)
-	if e, isError := err.(mx.Error); isError {
+	if e, isError := err.(zx.Error); isError {
 		if e.Text == "" {
 			e.Text = str
 		} else {
@@ -37,9 +37,9 @@ func Prependf(err error, format string, args ...interface{}) error {
 	return fmt.Errorf("%s: %v", str, err)
 }
 
-// Errorf creates an error with an mx.Status code.
-func Errorf(s mx.Status, format string, args ...interface{}) error {
-	return &mx.Error{
+// Errorf creates an error with an zx.Status code.
+func Errorf(s zx.Status, format string, args ...interface{}) error {
+	return &zx.Error{
 		Status: s,
 		Text:   fmt.Sprintf(format, args...),
 	}

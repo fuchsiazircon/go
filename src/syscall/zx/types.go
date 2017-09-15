@@ -4,7 +4,7 @@
 
 // +build fuchsia
 
-package mx
+package zx
 
 import "unsafe"
 
@@ -377,7 +377,7 @@ var EOF error = eof{}
 
 type eof struct{}
 
-func (eof) Error() string { return "mx.EOF" }
+func (eof) Error() string { return "zx.EOF" }
 
 // EPIPE is used like syscall.EPIPE
 

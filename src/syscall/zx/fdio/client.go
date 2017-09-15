@@ -8,23 +8,23 @@ package fdio
 
 import (
 	"sync/atomic"
-	"syscall/mx"
+	"syscall/zx"
 	"unsafe"
 )
 
 // RemoteIO is an object which manages file-like operations on a remote object, accessible through a
 // handle.
 type RemoteIO struct {
-	h    *mx.Channel // Channel handle for the RPC
-	e    mx.Handle   // Event handle for device state signals
+	h    *zx.Channel // Channel handle for the RPC
+	e    zx.Handle   // Event handle for device state signals
 	txid uint32      // Transaction ID used for synchronous remoteio calls
 }
 
 // New returns a new RemoteIO object
-func NewRIO(handle []mx.Handle) (*RemoteIO, error) {
+func NewRIO(handle []zx.Handle) (*RemoteIO, error) {
 	r := &RemoteIO{}
 	if len(handle) > 0 {
-		r.h = &mx.Channel{handle[0]}
+		r.h = &zx.Channel{handle[0]}
 	}
 	if len(handle) > 1 {
 		r.e = handle[1]
@@ -36,16 +36,16 @@ func NewRIO(handle []mx.Handle) (*RemoteIO, error) {
 // It wraps the raw 'Call Message' syscall with some error checking.
 func (r *RemoteIO) txn(msg *Msg) (uint32, error) {
 	if !msg.IsValid() {
-		return 0, mx.Error{Status: mx.ErrInvalidArgs, Text: "RemoteIO"}
+		return 0, zx.Error{Status: zx.ErrInvalidArgs, Text: "RemoteIO"}
 	}
 
 	msg.Txid = atomic.AddUint32(&r.txid, 1) - 1
 	numBytes, _, rs, err := msg.CallMsg(r.h)
 	if err != nil {
-		if mxerr, hasStatus := err.(mx.Error); hasStatus && mxerr.Status == mx.ErrCallFailed {
+		if mxerr, hasStatus := err.(zx.Error); hasStatus && mxerr.Status == zx.ErrCallFailed {
 			// Read failure: Real error in rs
 			msg.Hcount = 0
-			return 0, mx.Error{Status: rs, Text: "RemoteIO"}
+			return 0, zx.Error{Status: rs, Text: "RemoteIO"}
 		} else {
 			// Write failure
 			msg.DiscardHandles()
@@ -55,14 +55,14 @@ func (r *RemoteIO) txn(msg *Msg) (uint32, error) {
 
 	if !msg.IsValidIncoming(numBytes) || msg.Op() != OpStatus {
 		msg.DiscardHandles() // If these handles were transmitted poorly, drop them
-		return 0, mx.Error{Status: mx.ErrIO, Text: "RemoteIO"}
+		return 0, zx.Error{Status: zx.ErrIO, Text: "RemoteIO"}
 	}
 
 	// Check for remote error
-	status := mx.Status(msg.Arg)
+	status := zx.Status(msg.Arg)
 	if status < 0 {
 		msg.DiscardHandles() // Throw away any remaining handles; no one else will see them
-		return 0, mx.Error{Status: status, Text: "RemoteIO"}
+		return 0, zx.Error{Status: status, Text: "RemoteIO"}
 	}
 	return uint32(status), nil
 }
@@ -76,7 +76,7 @@ func (r *RemoteIO) ReadAt(out []byte, off int64) (int, error) {
 }
 
 func (r *RemoteIO) read(op uint32, out []byte, off int64) (int, error) {
-	var status mx.Status
+	var status zx.Status
 	size := uint32(len(out))
 	xferTotal := 0
 	for size > 0 {
@@ -94,17 +94,17 @@ func (r *RemoteIO) read(op uint32, out []byte, off int64) (int, error) {
 
 		r, err := r.txn(&msg)
 		if err != nil {
-			if mxe, ok := err.(mx.Error); ok {
+			if mxe, ok := err.(zx.Error); ok {
 				status = mxe.Status
 			} else {
-				status = mx.ErrIO
+				status = zx.ErrIO
 			}
 			break
 		}
 		msg.DiscardHandles()
 
 		if r > msg.Datalen || r > xfer {
-			status = mx.ErrIO
+			status = zx.ErrIO
 			break
 		}
 		copy(out[xferTotal:], msg.Data[:r])
@@ -121,7 +121,7 @@ func (r *RemoteIO) read(op uint32, out []byte, off int64) (int, error) {
 	}
 
 	if status != 0 {
-		return xferTotal, mx.Error{Status: status, Text: "RemoteIO.read"}
+		return xferTotal, zx.Error{Status: status, Text: "RemoteIO.read"}
 	}
 	return xferTotal, nil
 }
@@ -133,7 +133,7 @@ func (r *RemoteIO) WriteAt(p []byte, off int64) (int, error) {
 	return r.write(OpWriteAt, p, off)
 }
 func (r *RemoteIO) write(op uint32, p []byte, off int64) (int, error) {
-	var status mx.Status
+	var status zx.Status
 	xferTotal := 0
 	for len(p) > 0 {
 		xfer := uint32(MessageChunkSize) // Write p in chunks
@@ -151,16 +151,16 @@ func (r *RemoteIO) write(op uint32, p []byte, off int64) (int, error) {
 
 		transferred, err := r.txn(&msg)
 		if err != nil {
-			if mxe, ok := err.(mx.Error); ok {
+			if mxe, ok := err.(zx.Error); ok {
 				status = mxe.Status
 			} else {
-				status = mx.ErrIO
+				status = zx.ErrIO
 			}
 			break
 		}
 		msg.DiscardHandles() // We shouldn't be receiving handles
 		if transferred > xfer {
-			status = mx.ErrIO
+			status = zx.ErrIO
 			break
 		}
 		xferTotal += int(transferred)
@@ -169,13 +169,13 @@ func (r *RemoteIO) write(op uint32, p []byte, off int64) (int, error) {
 			off += int64(transferred)
 		}
 		if transferred < xfer { // Short write
-			status = mx.ErrIO
+			status = zx.ErrIO
 			break
 		}
 	}
 
 	if len(p) != 0 {
-		return xferTotal, mx.Error{Status: status, Text: "RemoteIO.write"}
+		return xferTotal, zx.Error{Status: status, Text: "RemoteIO.write"}
 	}
 	return xferTotal, nil
 }
@@ -218,7 +218,7 @@ func (r *RemoteIO) Close() error {
 // getObject requests an FDIO object remotely
 func (r *RemoteIO) getObject(op uint32, name string, flags int32, mode uint32) (*RioObject, error) {
 	if len(name) > MessageChunkSize {
-		return nil, mx.Error{Status: mx.ErrInvalidArgs, Text: "RemoteIO"}
+		return nil, zx.Error{Status: zx.ErrInvalidArgs, Text: "RemoteIO"}
 	}
 	var msg Msg
 	msg.SetOp(op)
@@ -232,7 +232,7 @@ func (r *RemoteIO) getObject(op uint32, name string, flags int32, mode uint32) (
 
 func (r *RemoteIO) replyChannelCall(msg *Msg) (*RioObject, error) {
 	// Create a new channel to receive the 'callback' on
-	h, rh, err := mx.NewChannel(0)
+	h, rh, err := zx.NewChannel(0)
 	if err != nil {
 		return nil, err
 	}
@@ -247,20 +247,20 @@ func (r *RemoteIO) replyChannelCall(msg *Msg) (*RioObject, error) {
 	}
 
 	// Wait
-	h.Handle.WaitOne(mx.SignalChannelReadable|mx.SignalChannelPeerClosed, mx.TimensecInfinite)
+	h.Handle.WaitOne(zx.SignalChannelReadable|zx.SignalChannelPeerClosed, zx.TimensecInfinite)
 
 	// Attempt to read the callback response
 	var ro RioObject
 	if status := ro.Read(h.Handle, 0); status < 0 {
-		return nil, mx.Error{Status: status, Text: "RemoteIO.replyChannelCall"}
+		return nil, zx.Error{Status: status, Text: "RemoteIO.replyChannelCall"}
 	} else {
 		return &ro, nil
 	}
 }
 
-func connect(svc mx.Handle, cnxn mx.Handle, op uint32, name string) error {
+func connect(svc zx.Handle, cnxn zx.Handle, op uint32, name string) error {
 	if len(name) >= PathMax {
-		return mx.Error{Status: mx.ErrInvalidArgs, Text: "RemoteIO.connect"}
+		return zx.Error{Status: zx.ErrInvalidArgs, Text: "RemoteIO.connect"}
 	}
 
 	msg := Msg{}
@@ -272,7 +272,7 @@ func connect(svc mx.Handle, cnxn mx.Handle, op uint32, name string) error {
 	msg.Handle[0] = cnxn
 	copy(msg.Data[:], name)
 
-	if err := msg.WriteMsg(&mx.Channel{svc}); err != nil {
+	if err := msg.WriteMsg(&zx.Channel{svc}); err != nil {
 		cnxn.Close()
 		return err
 	}
@@ -280,48 +280,48 @@ func connect(svc mx.Handle, cnxn mx.Handle, op uint32, name string) error {
 	return nil
 }
 
-func ServiceConnect(svcpath string, h mx.Handle) error {
+func ServiceConnect(svcpath string, h zx.Handle) error {
 	// Otherwise attempt to connect through the root namespace.
-	ns, err := NewNSFromMap(mx.RootNSMap)
+	ns, err := NewNSFromMap(zx.RootNSMap)
 	if err == nil {
 		return ns.Connect(svcpath, h)
 	}
 	h.Close()
-	return mx.Error{Status: mx.ErrNotFound, Text: "RemoteIO.ServiceConnect"}
+	return zx.Error{Status: zx.ErrNotFound, Text: "RemoteIO.ServiceConnect"}
 }
 
-func ServiceConnectAt(dir mx.Handle, path string, h mx.Handle) error {
+func ServiceConnectAt(dir zx.Handle, path string, h zx.Handle) error {
 	if !dir.IsValid() || !h.IsValid() {
-		return mx.Error{Status: mx.ErrInvalidArgs, Text: "RemoteIO.ServiceConnectAt"}
+		return zx.Error{Status: zx.ErrInvalidArgs, Text: "RemoteIO.ServiceConnectAt"}
 	}
 	return connect(dir, h, OpOpen, path)
 }
 
-func closeAll(handles []mx.Handle) {
+func closeAll(handles []zx.Handle) {
 	for i := range handles {
 		handles[i].Close()
 	}
 }
 
 // Consumes handles, wrapping them in fdio object or closing them on error.
-func createFromHandles(protocol Protocol, handles []mx.Handle, extra []byte) (FDIO, error) {
+func createFromHandles(protocol Protocol, handles []zx.Handle, extra []byte) (FDIO, error) {
 	switch protocol {
 	case ProtocolPipe:
 		if len(handles) != 1 {
 			closeAll(handles)
-			return nil, mx.Error{Status: mx.ErrInvalidArgs, Text: "createFromHandles: Pipe"}
+			return nil, zx.Error{Status: zx.ErrInvalidArgs, Text: "createFromHandles: Pipe"}
 		}
 		return NewPipe(handles)
 	case ProtocolRemote:
 		if len(handles) == 0 || len(handles) > 2 {
 			closeAll(handles)
-			return nil, mx.Error{Status: mx.ErrInvalidArgs, Text: "createFromHandles: RemoteIO"}
+			return nil, zx.Error{Status: zx.ErrInvalidArgs, Text: "createFromHandles: RemoteIO"}
 		}
 		return NewRIO(handles)
 	case ProtocolVMOFile:
 		if len(handles) != 2 || len(extra) != 16 {
 			closeAll(handles)
-			return nil, mx.Error{Status: mx.ErrInvalidArgs, Text: "createFromHandles: VMOFile"}
+			return nil, zx.Error{Status: zx.ErrInvalidArgs, Text: "createFromHandles: VMOFile"}
 		}
 		handles[0].Close()
 		return NewVMOFile(handles[1], extra)
@@ -331,7 +331,7 @@ func createFromHandles(protocol Protocol, handles []mx.Handle, extra []byte) (FD
 		println("Unknown fdio protocol, ", protocol)
 		// In the error case, the server may have given us handles -- close them
 		closeAll(handles)
-		return nil, mx.Error{Status: mx.ErrNotSupported, Text: "RemoteIO"}
+		return nil, zx.Error{Status: zx.ErrNotSupported, Text: "RemoteIO"}
 	}
 }
 
@@ -343,7 +343,7 @@ func (r *RemoteIO) Open(path string, flags int32, mode uint32) (FDIO, error) {
 	return createFromHandles(Protocol(ro.Type), ro.Handle[:ro.Hcount], ro.Extra[:ro.Esize])
 }
 
-func (r *RemoteIO) Clone() ([]mx.Handle, error) {
+func (r *RemoteIO) Clone() ([]zx.Handle, error) {
 	ro, err := r.getObject(OpClone, "", 0, 0)
 	if err != nil {
 		return nil, err
@@ -351,12 +351,12 @@ func (r *RemoteIO) Clone() ([]mx.Handle, error) {
 	return ro.Handle[:ro.Hcount], nil
 }
 
-const handleSize = uint32(unsafe.Sizeof(mx.Handle(0)))
+const handleSize = uint32(unsafe.Sizeof(zx.Handle(0)))
 
 // TODO(smklein): Remove; this function is a subset of "Ioctl".
-func (r *RemoteIO) IoctlSetHandle(op uint32, in mx.Handle) error {
+func (r *RemoteIO) IoctlSetHandle(op uint32, in zx.Handle) error {
 	if IoctlKind(op) != IoctlKindSetHandle {
-		return mx.Error{Status: mx.ErrInvalidArgs, Text: "RemoteIO"}
+		return zx.Error{Status: zx.ErrInvalidArgs, Text: "RemoteIO"}
 	}
 	var msg Msg
 	msg.SetOp(OpIoctlOneHandle)
@@ -371,10 +371,10 @@ func (r *RemoteIO) IoctlSetHandle(op uint32, in mx.Handle) error {
 	return nil
 }
 
-func (r *RemoteIO) Ioctl(op uint32, in, out []byte) ([]mx.Handle, error) {
+func (r *RemoteIO) Ioctl(op uint32, in, out []byte) ([]zx.Handle, error) {
 	var msg Msg
 	if len(in) > IoctlMaxInput {
-		return nil, mx.Error{Status: mx.ErrInvalidArgs, Text: "RemoteIO"}
+		return nil, zx.Error{Status: zx.ErrInvalidArgs, Text: "RemoteIO"}
 	}
 	msg.SetOp(OpIoctl)
 	msg.Datalen = uint32(len(in))
@@ -388,9 +388,9 @@ func (r *RemoteIO) Ioctl(op uint32, in, out []byte) ([]mx.Handle, error) {
 	case IoctlKindSetHandle:
 		msg.SetOp(OpIoctlOneHandle)
 		if len(in) < int(handleSize) {
-			return nil, mx.Error{Status: mx.ErrInvalidArgs, Text: "RemoteIO"}
+			return nil, zx.Error{Status: zx.ErrInvalidArgs, Text: "RemoteIO"}
 		}
-		msg.Handle[0] = mx.Handle(*(*mx.Handle)(unsafe.Pointer(&in[0])))
+		msg.Handle[0] = zx.Handle(*(*zx.Handle)(unsafe.Pointer(&in[0])))
 		msg.Hcount = 1
 	}
 	msg.Arg += int32(len(out))
@@ -405,9 +405,9 @@ func (r *RemoteIO) Ioctl(op uint32, in, out []byte) ([]mx.Handle, error) {
 	switch IoctlKind(op) {
 	case IoctlKindGetHandle:
 		if msg.Hcount < 1 {
-			return nil, mx.Error{Status: mx.ErrIO, Text: "RemoteIO.Ioctl too few handles"}
+			return nil, zx.Error{Status: zx.ErrIO, Text: "RemoteIO.Ioctl too few handles"}
 		}
-		outh := []mx.Handle{msg.Handle[0]}
+		outh := []zx.Handle{msg.Handle[0]}
 		msg.Handle[0] = 0
 		msg.DiscardHandles()
 		if msg.Datalen > handleSize {
@@ -417,9 +417,9 @@ func (r *RemoteIO) Ioctl(op uint32, in, out []byte) ([]mx.Handle, error) {
 	case IoctlKindGetTwoHandles:
 		if msg.Hcount < 2 {
 			msg.DiscardHandles()
-			return nil, mx.Error{Status: mx.ErrIO, Text: "RemoteIO.Ioctl too few handles"}
+			return nil, zx.Error{Status: zx.ErrIO, Text: "RemoteIO.Ioctl too few handles"}
 		}
-		outh := []mx.Handle{msg.Handle[0], msg.Handle[1]}
+		outh := []zx.Handle{msg.Handle[0], msg.Handle[1]}
 		msg.Handle[0] = 0
 		msg.Handle[1] = 0
 		msg.DiscardHandles()
@@ -430,9 +430,9 @@ func (r *RemoteIO) Ioctl(op uint32, in, out []byte) ([]mx.Handle, error) {
 	case IoctlKindGetThreeHandles:
 		if msg.Hcount < 3 {
 			msg.DiscardHandles()
-			return nil, mx.Error{Status: mx.ErrIO, Text: "RemoteIO.Ioctl too few handles"}
+			return nil, zx.Error{Status: zx.ErrIO, Text: "RemoteIO.Ioctl too few handles"}
 		}
-		outh := []mx.Handle{msg.Handle[0], msg.Handle[1], msg.Handle[2]}
+		outh := []zx.Handle{msg.Handle[0], msg.Handle[1], msg.Handle[2]}
 		msg.Handle[0] = 0
 		msg.Handle[1] = 0
 		msg.Handle[2] = 0
@@ -448,9 +448,9 @@ func (r *RemoteIO) Ioctl(op uint32, in, out []byte) ([]mx.Handle, error) {
 	}
 }
 
-func (r *RemoteIO) Misc(op uint32, off int64, in, out []byte, handles []mx.Handle) (n int, err error) {
+func (r *RemoteIO) Misc(op uint32, off int64, in, out []byte, handles []zx.Handle) (n int, err error) {
 	if len(in) > MessageChunkSize || len(out) > MessageChunkSize {
-		return 0, mx.Error{Status: mx.ErrInvalidArgs, Text: "RemoteIO"}
+		return 0, zx.Error{Status: zx.ErrInvalidArgs, Text: "RemoteIO"}
 	}
 
 	var msg Msg
@@ -470,7 +470,7 @@ func (r *RemoteIO) Misc(op uint32, off int64, in, out []byte, handles []mx.Handl
 	msg.DiscardHandles()
 
 	if int(msg.Datalen) > len(out) {
-		return 0, mx.Error{Status: mx.ErrIO, Text: "RemoteIO"}
+		return 0, zx.Error{Status: zx.ErrIO, Text: "RemoteIO"}
 	}
 	n = copy(out, msg.Data[:msg.Datalen])
 	return n, nil

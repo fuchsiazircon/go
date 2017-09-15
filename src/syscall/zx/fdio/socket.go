@@ -9,14 +9,14 @@ package fdio
 import (
 	"errors"
 	"io"
-	"syscall/mx"
-	"syscall/mx/mxnet"
+	"syscall/zx"
+	"syscall/zx/mxnet"
 )
 
 // Socket is an FDIO socket.
 type Socket struct {
-	ctrl   mx.Channel
-	socket mx.Socket
+	ctrl   zx.Channel
+	socket zx.Socket
 
 	dgram bool
 
@@ -26,17 +26,17 @@ type Socket struct {
 }
 
 // NewSocket creates a new FDIO Socket.
-func NewSocket(handles []mx.Handle) (*Socket, error) {
+func NewSocket(handles []zx.Handle) (*Socket, error) {
 	r, err := NewRIO(handles)
 	if err != nil {
 		return nil, err
 	}
 	s := &Socket{
-		ctrl: mx.Channel{Handle: handles[0]},
+		ctrl: zx.Channel{Handle: handles[0]},
 		r:    r,
 	}
 	if len(handles) > 1 {
-		s.socket = mx.Socket(handles[1])
+		s.socket = zx.Socket(handles[1])
 	}
 	return s, nil
 }
@@ -49,23 +49,23 @@ func (s *Socket) Read(data []byte) (n int, err error) {
 	}
 	// c.f. mxsio_read_stream in zircon/system/ulib/fdio/remoteio.c
 	for {
-		n, err = mx.Socket(s.socket).Read(data, 0)
+		n, err = zx.Socket(s.socket).Read(data, 0)
 		switch mxStatus(err) {
-		case mx.ErrOk:
+		case zx.ErrOk:
 			return n, nil
-		case mx.ErrPeerClosed:
+		case zx.ErrPeerClosed:
 			return 0, io.EOF
-		case mx.ErrShouldWait:
-			obs, err := s.socket.WaitOne(mx.SignalSocketReadable|mx.SignalSocketPeerClosed, mx.TimensecInfinite)
+		case zx.ErrShouldWait:
+			obs, err := s.socket.WaitOne(zx.SignalSocketReadable|zx.SignalSocketPeerClosed, zx.TimensecInfinite)
 			switch mxStatus(err) {
-			case mx.ErrOk:
+			case zx.ErrOk:
 				switch {
-				case obs&mx.SignalSocketReadable != 0:
+				case obs&zx.SignalSocketReadable != 0:
 					continue
-				case obs&mx.SignalSocketPeerClosed != 0:
+				case obs&zx.SignalSocketPeerClosed != 0:
 					return 0, io.EOF
 				}
-			case mx.ErrBadHandle, mx.ErrCanceled:
+			case zx.ErrBadHandle, zx.ErrCanceled:
 				return 0, io.EOF
 			default:
 				return 0, err
@@ -77,7 +77,7 @@ func (s *Socket) Read(data []byte) (n int, err error) {
 }
 
 func (s *Socket) ReadAt(data []byte, off int64) (int, error) {
-	return 0, mx.Error{Status: mx.ErrNotSupported, Text: "rio.Socket.ReadAt"}
+	return 0, zx.Error{Status: zx.ErrNotSupported, Text: "rio.Socket.ReadAt"}
 }
 
 func (s *Socket) Write(data []byte) (int, error) {
@@ -87,12 +87,12 @@ func (s *Socket) Write(data []byte) (int, error) {
 	}
 	// c.f. mxsio_write_stream
 	for {
-		n, err := mx.Socket(s.socket).Write(data, 0)
+		n, err := zx.Socket(s.socket).Write(data, 0)
 		switch mxStatus(err) {
-		case mx.ErrOk:
+		case zx.ErrOk:
 			return n, nil
-		case mx.ErrShouldWait:
-			_, err := s.socket.WaitOne(mx.SignalSocketWritable, mx.TimensecInfinite)
+		case zx.ErrShouldWait:
+			_, err := s.socket.WaitOne(zx.SignalSocketWritable, zx.TimensecInfinite)
 			if err != nil {
 				return n, err
 			}
@@ -102,7 +102,7 @@ func (s *Socket) Write(data []byte) (int, error) {
 }
 
 func (s *Socket) WriteAt(data []byte, off int64) (int, error) {
-	return 0, mx.Error{Status: mx.ErrNotSupported, Text: "rio.Socket.WriteAt"}
+	return 0, zx.Error{Status: zx.ErrNotSupported, Text: "rio.Socket.WriteAt"}
 }
 
 func (s *Socket) RecvMsg(maxLen int) (b []byte, flags int, addr string, port uint16, err error) {
@@ -124,20 +124,20 @@ func (s *Socket) recvMsg(data []byte) (n int, err error) {
 	for {
 		n, err := s.socket.Read(data, 0)
 		switch mxStatus(err) {
-		case mx.ErrOk:
+		case zx.ErrOk:
 			return int(n), err
-		case mx.ErrShouldWait:
-			obs, err := s.socket.WaitOne(mx.SignalChannelReadable|mx.SignalChannelPeerClosed, mx.TimensecInfinite)
+		case zx.ErrShouldWait:
+			obs, err := s.socket.WaitOne(zx.SignalChannelReadable|zx.SignalChannelPeerClosed, zx.TimensecInfinite)
 			if err != nil {
 				return 0, err
 			}
-			if obs&mx.SignalChannelReadable != 0 {
+			if obs&zx.SignalChannelReadable != 0 {
 				continue
 			}
-			if obs&mx.SignalChannelPeerClosed != 0 {
-				return 0, mx.Error{Status: mx.ErrPeerClosed, Text: "rio.Socket.recvMsg"}
+			if obs&zx.SignalChannelPeerClosed != 0 {
+				return 0, zx.Error{Status: zx.ErrPeerClosed, Text: "rio.Socket.recvMsg"}
 			}
-			return 0, mx.Error{Status: mx.ErrInternal, Text: "rio.Socket.recvMsg"}
+			return 0, zx.Error{Status: zx.ErrInternal, Text: "rio.Socket.recvMsg"}
 		default:
 			return 0, err
 		}
@@ -159,7 +159,7 @@ func (s *Socket) SendMsg(b []byte, addr string, port uint16) (n int, err error) 
 }
 
 func (s *Socket) Seek(offset int64, whence int) (int64, error) {
-	return 0, mx.Error{Status: mx.ErrNotSupported, Text: "rio.Socket.Seek"}
+	return 0, zx.Error{Status: zx.ErrNotSupported, Text: "rio.Socket.Seek"}
 }
 
 func (s *Socket) Close() error {
@@ -167,7 +167,7 @@ func (s *Socket) Close() error {
 	if err := s.socket.Close(); err != nil {
 		return err
 	}
-	s.ctrl = mx.Channel{}
+	s.ctrl = zx.Channel{}
 	s.socket = 0
 	return nil
 }
@@ -175,16 +175,16 @@ func (s *Socket) Close() error {
 func (s *Socket) Open(path string, flags int32, mode uint32) (FDIO, error) {
 	return s.r.Open(path, flags, mode)
 }
-func (*Socket) Clone() ([]mx.Handle, error) {
-	return nil, mx.Error{Status: mx.ErrNotSupported, Text: "rio.Socket.Clone"}
+func (*Socket) Clone() ([]zx.Handle, error) {
+	return nil, zx.Error{Status: zx.ErrNotSupported, Text: "rio.Socket.Clone"}
 }
-func (s *Socket) Ioctl(op uint32, in, out []byte) ([]mx.Handle, error) {
+func (s *Socket) Ioctl(op uint32, in, out []byte) ([]zx.Handle, error) {
 	return s.r.Ioctl(op, in, out)
 }
-func (s *Socket) IoctlSetHandle(op uint32, in mx.Handle) error {
+func (s *Socket) IoctlSetHandle(op uint32, in zx.Handle) error {
 	return s.r.IoctlSetHandle(op, in)
 }
-func (s *Socket) Misc(op uint32, off int64, in, out []byte, handles []mx.Handle) (n int, err error) {
+func (s *Socket) Misc(op uint32, off int64, in, out []byte, handles []zx.Handle) (n int, err error) {
 	return s.r.Misc(op, off, in, out, handles)
 }
 
@@ -239,7 +239,7 @@ func Connect(m FDIO, addr mxnet.Addr, port uint16) error {
 		return errors.New("rio.Connect: argument is not a *Socket")
 	}
 	_, err = s.Misc(OpConnect, 0, b, nil, nil)
-	if err != nil && mxStatus(err) != mx.ErrShouldWait {
+	if err != nil && mxStatus(err) != zx.ErrShouldWait {
 		return err
 	}
 	if !s.dgram {
@@ -280,12 +280,12 @@ func Accept(m FDIO) (newm FDIO, err error) {
 		if err == nil {
 			break
 		}
-		if mxStatus(err) != mx.ErrShouldWait {
+		if mxStatus(err) != zx.ErrShouldWait {
 			return nil, err
 		}
 		// TODO: non-blocking support, pass this to the poller
-		const MXSIO_SIGNAL_INCOMING = mx.SignalUser0
-		_, err = s.socket.WaitOne(mxnet.MXSIO_SIGNAL_INCOMING, mx.TimensecInfinite)
+		const MXSIO_SIGNAL_INCOMING = zx.SignalUser0
+		_, err = s.socket.WaitOne(mxnet.MXSIO_SIGNAL_INCOMING, zx.TimensecInfinite)
 		if err != nil {
 			return nil, err
 		}
@@ -323,12 +323,12 @@ func GetPeerName(m FDIO) (addr mxnet.Addr, port uint16, err error) {
 	return getName(m, OpGetPeerName, "GetPeerName")
 }
 
-func mxStatus(err error) mx.Status {
+func mxStatus(err error) zx.Status {
 	if err == nil {
-		return mx.ErrOk
+		return zx.ErrOk
 	}
-	if status, ok := err.(mx.Error); ok {
+	if status, ok := err.(zx.Error); ok {
 		return status.Status
 	}
-	return mx.ErrInternal
+	return zx.ErrInternal
 }

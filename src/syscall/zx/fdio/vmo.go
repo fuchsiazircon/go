@@ -9,21 +9,21 @@ package fdio
 import (
 	"unsafe"
 
-	"syscall/mx"
+	"syscall/zx"
 )
 
 type VMOFile struct {
-	h   mx.VMO
+	h   zx.VMO
 	off int64
 	len int64
 	end int64
 	at  int64
 }
 
-func NewVMOFile(handle mx.Handle, extra []byte) (*VMOFile, error) {
+func NewVMOFile(handle zx.Handle, extra []byte) (*VMOFile, error) {
 	// fdio_vmofile_create
 	f := &VMOFile{
-		h:   mx.VMO(handle),
+		h:   zx.VMO(handle),
 		off: *(*int64)(unsafe.Pointer(&extra[0:8][0])),
 		len: *(*int64)(unsafe.Pointer(&extra[8:16][0])),
 	}
@@ -35,7 +35,7 @@ func NewVMOFile(handle mx.Handle, extra []byte) (*VMOFile, error) {
 func (f *VMOFile) Read(data []byte) (n int, err error) {
 	if int64(len(data)) > f.end-f.at {
 		data = data[:f.end-f.at]
-		err = mx.EOF
+		err = zx.EOF
 	}
 	if len(data) == 0 {
 		return 0, err
@@ -50,11 +50,11 @@ func (f *VMOFile) ReadAt(data []byte, off int64) (int, error) {
 }
 
 func (f *VMOFile) Write(data []byte) (int, error) {
-	return 0, mx.Error{Status: mx.ErrNotSupported, Text: "rio.VMOFile"}
+	return 0, zx.Error{Status: zx.ErrNotSupported, Text: "rio.VMOFile"}
 }
 
 func (f *VMOFile) WriteAt(data []byte, off int64) (int, error) {
-	return 0, mx.Error{Status: mx.ErrNotSupported, Text: "rio.VMOFile"}
+	return 0, zx.Error{Status: zx.ErrNotSupported, Text: "rio.VMOFile"}
 }
 
 func (f *VMOFile) Seek(offset int64, whence int) (int64, error) {
@@ -69,7 +69,7 @@ func (f *VMOFile) Seek(offset int64, whence int) (int64, error) {
 	}
 
 	if at > f.end-f.off {
-		return 0, mx.Error{Status: mx.ErrOutOfRange, Text: "rio.VMOFile"}
+		return 0, zx.Error{Status: zx.ErrOutOfRange, Text: "rio.VMOFile"}
 	}
 	f.at = f.off + at
 	return at, nil
@@ -84,19 +84,19 @@ func (f *VMOFile) Close() error {
 }
 
 func (f *VMOFile) Open(path string, flags int32, mode uint32) (FDIO, error) {
-	return nil, mx.Error{Status: mx.ErrNotSupported, Text: "rio.VMOFile"}
+	return nil, zx.Error{Status: zx.ErrNotSupported, Text: "rio.VMOFile"}
 }
-func (f *VMOFile) Clone() ([]mx.Handle, error) {
-	return nil, mx.Error{Status: mx.ErrNotSupported, Text: "rio.VMOFile"}
+func (f *VMOFile) Clone() ([]zx.Handle, error) {
+	return nil, zx.Error{Status: zx.ErrNotSupported, Text: "rio.VMOFile"}
 }
-func (f *VMOFile) Ioctl(op uint32, in, out []byte) ([]mx.Handle, error) {
-	return nil, mx.Error{Status: mx.ErrNotSupported, Text: "rio.VMOFile"}
+func (f *VMOFile) Ioctl(op uint32, in, out []byte) ([]zx.Handle, error) {
+	return nil, zx.Error{Status: zx.ErrNotSupported, Text: "rio.VMOFile"}
 }
-func (f *VMOFile) IoctlSetHandle(op uint32, in mx.Handle) error {
-	return mx.Error{Status: mx.ErrNotSupported, Text: "rio.VMOFile"}
+func (f *VMOFile) IoctlSetHandle(op uint32, in zx.Handle) error {
+	return zx.Error{Status: zx.ErrNotSupported, Text: "rio.VMOFile"}
 }
 
-func (f *VMOFile) Misc(op uint32, off int64, in, out []byte, handles []mx.Handle) (n int, err error) {
+func (f *VMOFile) Misc(op uint32, off int64, in, out []byte, handles []zx.Handle) (n int, err error) {
 	for _, h := range handles {
 		h.Close()
 	}
@@ -108,11 +108,11 @@ func (f *VMOFile) Misc(op uint32, off int64, in, out []byte, handles []mx.Handle
 			Mode: VtypeFile | VtypeIRUSR,
 		}
 		if unsafe.Sizeof(attr) > uintptr(len(out)) {
-			return 0, mx.Error{Status: mx.ErrInvalidArgs, Text: "rio.VMOFile"}
+			return 0, zx.Error{Status: zx.ErrInvalidArgs, Text: "rio.VMOFile"}
 		}
 		*(*Vnattr)(unsafe.Pointer(&out[0])) = attr
 		return int(unsafe.Sizeof(attr)), nil
 	default:
-		return 0, mx.Error{Status: mx.ErrInvalidArgs, Text: "rio.VMOFile"}
+		return 0, zx.Error{Status: zx.ErrInvalidArgs, Text: "rio.VMOFile"}
 	}
 }

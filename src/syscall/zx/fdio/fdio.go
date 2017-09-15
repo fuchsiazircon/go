@@ -8,7 +8,7 @@
 package fdio
 
 import (
-	"syscall/mx"
+	"syscall/zx"
 )
 
 // FDIO provides classic unix-style IO over various transports
@@ -20,10 +20,10 @@ type FDIO interface {
 	Seek(offset int64, whence int) (int64, error)
 	Close() error
 	Open(path string, flags int32, mode uint32) (FDIO, error)
-	Clone() ([]mx.Handle, error) // TODO(smklein): Pass type back from Clone
-	Ioctl(op uint32, in, out []byte) ([]mx.Handle, error)
-	IoctlSetHandle(op uint32, in mx.Handle) error
-	Misc(op uint32, off int64, in, out []byte, handles []mx.Handle) (n int, err error)
+	Clone() ([]zx.Handle, error) // TODO(smklein): Pass type back from Clone
+	Ioctl(op uint32, in, out []byte) ([]zx.Handle, error)
+	IoctlSetHandle(op uint32, in zx.Handle) error
+	Misc(op uint32, off int64, in, out []byte, handles []zx.Handle) (n int, err error)
 	// TODO(smklein): Add missing ops, like "Wait"
 }
 
@@ -148,7 +148,7 @@ const (
 )
 
 type VFSWatchDirRequest struct {
-	H       mx.Handle
+	H       zx.Handle
 	Mask    uint32
 	Options uint32
 }
