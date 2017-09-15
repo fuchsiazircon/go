@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "c459a902_16ed71ed",
+        "filename": "src/runtime/defs_linux_ppc64.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 190,
+      "author": {
+        "id": 5020
+      },
+      "writtenOn": "2017-09-15T00:05:44Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "0a2c7b00_9b1418d4",
+      "revId": "1d66b8cb71c239ddbbe4ced69964272245f3ca91",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "4af777fb_0cff61be",
         "filename": "src/runtime/defs_linux_ppc64le.go",
         "patchSetId": 2
@@ -33,6 +51,24 @@
       "revId": "1d66b8cb71c239ddbbe4ced69964272245f3ca91",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1ea3ac76_ae73930d",
+        "filename": "src/runtime/defs_linux_ppc64le.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 190,
+      "author": {
+        "id": 5020
+      },
+      "writtenOn": "2017-09-15T00:05:44Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "4af777fb_0cff61be",
+      "revId": "1d66b8cb71c239ddbbe4ced69964272245f3ca91",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
     }
   ]
 }
