@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "7697ec85_2bda7fb4",
+        "filename": "src/syscall/zx/mkfuchsia.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 5041
+      },
+      "writtenOn": "2017-09-15T23:57:10Z",
+      "side": 1,
+      "message": "zircon",
+      "range": {
+        "startLine": 7,
+        "startChar": 36,
+        "endLine": 7,
+        "endChar": 43
+      },
+      "revId": "3534883a213bd603181dfed7ab8f2d7b6feb6abf",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0ec6bf87_66d549e5",
+        "filename": "src/syscall/zx/mkfuchsia.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 73,
+      "author": {
+        "id": 5041
+      },
+      "writtenOn": "2017-09-15T23:57:10Z",
+      "side": 1,
+      "message": "libzircon? Same with rest of this file?\n\n(We renamed MAGENTA_SYSCALL_MAGIC; we should probably be consistent and update the rest of the generator)",
+      "range": {
+        "startLine": 73,
+        "startChar": 67,
+        "endLine": 73,
+        "endChar": 74
+      },
+      "revId": "3534883a213bd603181dfed7ab8f2d7b6feb6abf",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    }
+  ]
+}
