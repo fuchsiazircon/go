@@ -25,6 +25,29 @@
     },
     {
       "key": {
+        "uuid": "ac0950d1_8f38456e",
+        "filename": "src/syscall/zx/mkfuchsia.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 5020
+      },
+      "writtenOn": "2017-09-15T23:57:19Z",
+      "side": 1,
+      "message": "There are still a few prose references to magenta around.",
+      "range": {
+        "startLine": 7,
+        "startChar": 36,
+        "endLine": 7,
+        "endChar": 43
+      },
+      "revId": "3534883a213bd603181dfed7ab8f2d7b6feb6abf",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "0ec6bf87_66d549e5",
         "filename": "src/syscall/zx/mkfuchsia.go",
         "patchSetId": 1
@@ -41,6 +64,29 @@
         "startChar": 67,
         "endLine": 73,
         "endChar": 74
+      },
+      "revId": "3534883a213bd603181dfed7ab8f2d7b6feb6abf",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d3a16663_7ed6d54a",
+        "filename": "src/syscall/zx/mxnet/mxnet.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 5020
+      },
+      "writtenOn": "2017-09-15T23:57:19Z",
+      "side": 1,
+      "message": "When should |package mxnet| be renamed?\n\nWhat about these constants?",
+      "range": {
+        "startLine": 7,
+        "startChar": 0,
+        "endLine": 22,
+        "endChar": 0
       },
       "revId": "3534883a213bd603181dfed7ab8f2d7b6feb6abf",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
