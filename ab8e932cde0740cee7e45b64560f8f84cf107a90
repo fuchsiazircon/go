@@ -1,0 +1,225 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "0979db07_4098c967",
+        "filename": "src/syscall/syscall_fuchsia.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 288,
+      "author": {
+        "id": 5350
+      },
+      "writtenOn": "2017-09-15T05:07:44Z",
+      "side": 1,
+      "message": "missing mx-\u003ezx?",
+      "revId": "ab8e932cde0740cee7e45b64560f8f84cf107a90",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2033e17a_51426566",
+        "filename": "src/syscall/syscall_fuchsia.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 295,
+      "author": {
+        "id": 5350
+      },
+      "writtenOn": "2017-09-15T05:07:44Z",
+      "side": 1,
+      "message": "missing mx-\u003ezx?",
+      "revId": "ab8e932cde0740cee7e45b64560f8f84cf107a90",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "26904bf9_6da62019",
+        "filename": "src/syscall/syscall_fuchsia.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 306,
+      "author": {
+        "id": 5350
+      },
+      "writtenOn": "2017-09-15T05:07:44Z",
+      "side": 1,
+      "message": "missing mx-\u003ezx? (next 6 lines, including L312)",
+      "revId": "ab8e932cde0740cee7e45b64560f8f84cf107a90",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8f3edc56_0a21080d",
+        "filename": "src/syscall/zx/mkfuchsia.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 5350
+      },
+      "writtenOn": "2017-09-15T05:07:44Z",
+      "side": 1,
+      "message": "zircon kernel",
+      "revId": "ab8e932cde0740cee7e45b64560f8f84cf107a90",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ff8dbe0f_06806050",
+        "filename": "src/syscall/zx/mkfuchsia.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 73,
+      "author": {
+        "id": 5350
+      },
+      "writtenOn": "2017-09-15T05:07:44Z",
+      "side": 1,
+      "message": "libzircon?",
+      "revId": "ab8e932cde0740cee7e45b64560f8f84cf107a90",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "10e3d83b_00d62f2e",
+        "filename": "src/syscall/zx/mkfuchsia.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 107,
+      "author": {
+        "id": 5350
+      },
+      "writtenOn": "2017-09-15T05:07:44Z",
+      "side": 1,
+      "message": "Zircon",
+      "revId": "ab8e932cde0740cee7e45b64560f8f84cf107a90",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "bc271920_eb41cc88",
+        "filename": "src/syscall/zx/mkfuchsia.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 270,
+      "author": {
+        "id": 5350
+      },
+      "writtenOn": "2017-09-15T05:07:44Z",
+      "side": 1,
+      "message": "zirconType?",
+      "revId": "ab8e932cde0740cee7e45b64560f8f84cf107a90",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3a7cd541_e5e26f35",
+        "filename": "src/syscall/zx/mkfuchsia.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 322,
+      "author": {
+        "id": 5350
+      },
+      "writtenOn": "2017-09-15T05:07:44Z",
+      "side": 1,
+      "message": "zirconType?",
+      "revId": "ab8e932cde0740cee7e45b64560f8f84cf107a90",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "40335505_e6dfbc8d",
+        "filename": "src/syscall/zx/mkfuchsia.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 396,
+      "author": {
+        "id": 5350
+      },
+      "writtenOn": "2017-09-15T05:07:44Z",
+      "side": 1,
+      "message": "zirconSyscall?",
+      "revId": "ab8e932cde0740cee7e45b64560f8f84cf107a90",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "12682e30_c05cac44",
+        "filename": "src/syscall/zx/mkfuchsia.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 741,
+      "author": {
+        "id": 5350
+      },
+      "writtenOn": "2017-09-15T05:07:44Z",
+      "side": 1,
+      "message": "zirconType and zirconTypeNamed?",
+      "revId": "ab8e932cde0740cee7e45b64560f8f84cf107a90",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9507aa80_8998c46f",
+        "filename": "src/syscall/zx/mkfuchsia.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 750,
+      "author": {
+        "id": 5350
+      },
+      "writtenOn": "2017-09-15T05:07:44Z",
+      "side": 1,
+      "message": "zirconTypeNamed?",
+      "revId": "ab8e932cde0740cee7e45b64560f8f84cf107a90",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "07559612_ae29c955",
+        "filename": "src/syscall/zx/mkfuchsia.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 784,
+      "author": {
+        "id": 5350
+      },
+      "writtenOn": "2017-09-15T05:07:44Z",
+      "side": 1,
+      "message": "zirconTypeNamedStr and zirconTypeNamed?",
+      "revId": "ab8e932cde0740cee7e45b64560f8f84cf107a90",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e0eb7a13_c0f5c909",
+        "filename": "src/syscall/zx/syscalls_fuchsia.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 5350
+      },
+      "writtenOn": "2017-09-15T05:07:44Z",
+      "side": 1,
+      "message": "libzircon.so? (actually, looks like its auto-generated from above... do we need to call the script again?)",
+      "revId": "ab8e932cde0740cee7e45b64560f8f84cf107a90",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    }
+  ]
+}
