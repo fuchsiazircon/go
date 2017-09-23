@@ -18,17 +18,13 @@ if (current_toolchain == target_toolchain) {
     ]
 
     inputs = copied_files
-    inputs += [
-      "makefuchsia.go",
-    ]
+    inputs += [ "makefuchsia.go" ]
 
     outputs = [
       "$root_gen_dir/goroot.done",
     ]
     foreach(file, copied_files) {
-      outputs += [
-        "$go_root/$file",
-      ]
+      outputs += [ "$go_root/$file" ]
     }
 
     depfile = "$root_gen_dir/goroot.d"
@@ -67,6 +63,10 @@ go_test("go_dispatch_test") {
   gopackage = "syscall/zx/dispatch"
 }
 
+go_test("go_zxwait_test") {
+  gopackage = "syscall/zx/zxwait"
+}
+
 go_test("go_os_test") {
   gopackage = "os"
 }
@@ -78,10 +78,18 @@ package("go_stdlib_tests") {
   deps = [
     ":go_dispatch_test",
     ":go_os_test",
+    ":go_zxwait_test",
   ]
 
   tests = [
-    { name = "go_dispatch_test" },
-    { name = "go_os_test" },
+    {
+      name = "go_dispatch_test"
+    },
+    {
+      name = "go_os_test"
+    },
+    {
+      name = "go_zxwait_test"
+    },
   ]
 }
