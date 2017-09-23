@@ -9,6 +9,7 @@ package fdio
 import (
 	"sync/atomic"
 	"syscall/zx"
+	"syscall/zx/zxwait"
 	"unsafe"
 )
 
@@ -251,7 +252,7 @@ func replyChannelCall(rio zx.Channel, msg *Msg) (zx.Channel, *RioDescription, er
 	}
 
 	// Wait
-	h.Handle().WaitOne(zx.SignalChannelReadable|zx.SignalChannelPeerClosed, zx.TimensecInfinite)
+	zxwait.Wait(*h.Handle(), zx.SignalChannelReadable|zx.SignalChannelPeerClosed, zx.TimensecInfinite)
 
 	// Attempt to read the callback response
 	var ro RioDescription
