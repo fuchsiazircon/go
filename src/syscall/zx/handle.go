@@ -328,7 +328,7 @@ func (p *Port) Close() error {
 
 // Queue a PortPacket, which may have a varying size.
 func (p *Port) Queue(packet PortPacket) error {
-	if status := Sys_port_queue(p.Handle, unsafe.Pointer(packet.Header()), uint(packet.Length())); status != ErrOk {
+	if status := Sys_port_queue(p.Handle, unsafe.Pointer(packet.Header()), 0); status != ErrOk {
 		return Error{Status: status, Text: "zx.Port.Queue"}
 	}
 	return nil
