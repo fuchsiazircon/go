@@ -218,7 +218,7 @@ func WaitMany(items []WaitItem, timeout Time) error {
 }
 
 const (
-	ChannelMaxMessageBytes = 65536
+	ChannelMaxMessageBytes   = 65536
 	ChannelMaxMessageHandles = 64
 )
 
