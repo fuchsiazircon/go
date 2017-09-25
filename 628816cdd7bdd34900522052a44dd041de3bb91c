@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "97fc5657_80c5eeca",
+        "filename": "src/syscall/zx/zxwait/zxwait.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 5165
+      },
+      "writtenOn": "2017-09-25T21:00:20Z",
+      "side": 1,
+      "message": "That\u0027s right.\n\nWe do actually provide a function to the runtime to call, that\u0027s unlockf. It\u0027s the funkiest part of this whole setup, because that function is called in a weird state (it has no g). That means it can\u0027t do obvious things like use a mutex.\n\nI\u0027ve been exploring what an exported, public version of gopark/goready would look like. Figuring out a good story for unlockf is the hard part.",
+      "parentUuid": "56af994d_01457459",
+      "revId": "628816cdd7bdd34900522052a44dd041de3bb91c",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "b4b3f168_2bd0154c",
         "filename": "src/syscall/zx/zxwait/zxwait.go",
         "patchSetId": 1
@@ -30,6 +48,24 @@
       "writtenOn": "2017-09-25T20:47:00Z",
       "side": 1,
       "message": "so the contract on this is that calling zxwait.Wait() blocks the calling Goroutine without eating a thread? is there a way for a Goroutine to park itself on multiple handle/signal pairs?",
+      "revId": "628816cdd7bdd34900522052a44dd041de3bb91c",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "bdcbfbf7_4c70ba81",
+        "filename": "src/syscall/zx/zxwait/zxwait.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 139,
+      "author": {
+        "id": 5165
+      },
+      "writtenOn": "2017-09-25T21:00:20Z",
+      "side": 1,
+      "message": "Yes. Docs coming before this is ready for a real review.\n\nNo way to park on multiple handle/signal pairs yet. Netstack (for example), will have separate goroutines for separate handles, I expect that\u0027s the common case.\n\nBut we might want to have a version of Wait that waits on any packet coming in on a port, then you could setup your own port with calls to wait_async, and wait without blocking a thread on mulitple handle/pairs. Doing that without any spinning would require something more invasive in the scheduler I think.",
+      "parentUuid": "b4b3f168_2bd0154c",
       "revId": "628816cdd7bdd34900522052a44dd041de3bb91c",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
       "unresolved": false
