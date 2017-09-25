@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "56af994d_01457459",
+        "filename": "src/syscall/zx/zxwait/zxwait.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 5030
+      },
+      "writtenOn": "2017-09-25T20:47:00Z",
+      "side": 1,
+      "message": "oh i see - is this just a way to \u0027forward declare\u0027 the gopark function, i.e. call the function from inside this package and have the call resolve to runtime.gopark? i was expecting this to go the other way (provide a function that runtime calls)",
+      "revId": "628816cdd7bdd34900522052a44dd041de3bb91c",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "b4b3f168_2bd0154c",
+        "filename": "src/syscall/zx/zxwait/zxwait.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 139,
+      "author": {
+        "id": 5030
+      },
+      "writtenOn": "2017-09-25T20:47:00Z",
+      "side": 1,
+      "message": "so the contract on this is that calling zxwait.Wait() blocks the calling Goroutine without eating a thread? is there a way for a Goroutine to park itself on multiple handle/signal pairs?",
+      "revId": "628816cdd7bdd34900522052a44dd041de3bb91c",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    }
+  ]
+}
