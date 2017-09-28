@@ -69,6 +69,24 @@
       "revId": "628816cdd7bdd34900522052a44dd041de3bb91c",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "d2de74a4_c6e9467f",
+        "filename": "src/syscall/zx/zxwait/zxwait.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 139,
+      "author": {
+        "id": 5030
+      },
+      "writtenOn": "2017-09-28T18:27:37Z",
+      "side": 1,
+      "message": "netstack currently has 3 per handle (i.e. per socket), for readable writable and closed. that feels excessive, even at a really slim usage of 8k per goroutine assuming they\u0027re very judicious with stack use. i\u0027d hope netstack would do at least 1 goroutine per handle and deal with all of the signals it cares about on that handle. i guess that\u0027s possible in this design so long as sockets are actually 1:1 with zx handles",
+      "parentUuid": "bdcbfbf7_4c70ba81",
+      "revId": "628816cdd7bdd34900522052a44dd041de3bb91c",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
     }
   ]
 }
