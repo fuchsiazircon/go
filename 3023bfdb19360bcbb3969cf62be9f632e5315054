@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "2888c5e9_71ea42ea",
+        "filename": "src/syscall/zx/zxwait/zxwait.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 101,
+      "author": {
+        "id": 5030
+      },
+      "writtenOn": "2017-09-28T18:26:02Z",
+      "side": 1,
+      "message": "I think this all works, but it took me a little while to puzzle through the state transitions and invariants for |obs|, |ready|, and |g|.  I think myself (and future readers) would benefit from some documentation - maybe in the waiter definition itself - about the rules for what can manipulate the various bits.  Here\u0027s what I inferred, you can tell me if it\u0027s right or wrong:\n\nobs: stored by the waiter goroutine, loaded by the waiting goroutine. is always stored before attempting to set ready and always loaded after gopark returns\n\ng: stored by the waiting goroutine before attempting to set ready. loaded by waiter goroutine after failing to set ready\n\nready: always initialized to 0 on waiting goroutine. both waiting and waiter goroutine attempt to transition 0-\u003e1. -\n- waiting goroutine attempts to transition in unlockf call, if it succeeds then it informs the runtime that the goroutine is successfully parked. if it fails, informs the runtime that the goroutine didn\u0027t actually park\n- waiter goroutine attempts to transition 0-\u003e1 when it receives a matching packet from the port. if it succeeds, it means that the goroutine became logically runnable before it actually parked. if it fails, it means that the goroutine was parked at some point in the past so it tells the runtime to ready the goroutine again",
+      "range": {
+        "startLine": 101,
+        "startChar": 43,
+        "endLine": 101,
+        "endChar": 48
+      },
+      "revId": "3023bfdb19360bcbb3969cf62be9f632e5315054",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    }
+  ]
+}
