@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "5f5d3bd7_cc477b55",
+        "filename": "src/syscall/zx/zxwait/zxwait.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 47,
+      "author": {
+        "id": 12631
+      },
+      "writtenOn": "2017-10-02T18:59:34Z",
+      "side": 1,
+      "message": "I withdraw this.\nWhen we get waitingG from free list, we don\u0027t know its index in all.",
+      "parentUuid": "3d804d8b_afad33be",
+      "revId": "3023bfdb19360bcbb3969cf62be9f632e5315054",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "2dc728f4_a346f537",
         "filename": "src/syscall/zx/zxwait/zxwait.go",
         "patchSetId": 3
