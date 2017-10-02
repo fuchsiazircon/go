@@ -2,6 +2,40 @@
   "comments": [
     {
       "key": {
+        "uuid": "3d804d8b_afad33be",
+        "filename": "src/syscall/zx/zxwait/zxwait.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 47,
+      "author": {
+        "id": 12631
+      },
+      "writtenOn": "2017-10-02T18:43:53Z",
+      "side": 1,
+      "message": "key only seems to be used as local variable in Wait. No much point having it as field of this struct.\nIf you also get rid of ready, then we shrink this struct twice.",
+      "revId": "3023bfdb19360bcbb3969cf62be9f632e5315054",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "2dc728f4_a346f537",
+        "filename": "src/syscall/zx/zxwait/zxwait.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 100,
+      "author": {
+        "id": 12631
+      },
+      "writtenOn": "2017-10-02T18:43:53Z",
+      "side": 1,
+      "message": "waiting.obs should not be manipulated with atomic operations. It is confusing. When signaler to it, waiter must not read it yet. When waiter reads it, signaler must have been stored the final value. obs is always synchronized by means of waiting.ready. If there are any races on obs, we are doomed anyway.",
+      "revId": "3023bfdb19360bcbb3969cf62be9f632e5315054",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "2888c5e9_71ea42ea",
         "filename": "src/syscall/zx/zxwait/zxwait.go",
         "patchSetId": 3
@@ -19,6 +53,159 @@
         "endLine": 101,
         "endChar": 48
       },
+      "revId": "3023bfdb19360bcbb3969cf62be9f632e5315054",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "d4ff2b58_24285509",
+        "filename": "src/syscall/zx/zxwait/zxwait.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 106,
+      "author": {
+        "id": 12631
+      },
+      "writtenOn": "2017-10-02T18:43:53Z",
+      "side": 1,
+      "message": "Similarly waiting.g should not be manipulated with atomic operations. If there are any races on it, we are in deep trouble already.",
+      "revId": "3023bfdb19360bcbb3969cf62be9f632e5315054",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "6e2ea2b4_027b1674",
+        "filename": "src/syscall/zx/zxwait/zxwait.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 129,
+      "author": {
+        "id": 12631
+      },
+      "writtenOn": "2017-10-02T18:43:53Z",
+      "side": 1,
+      "message": "I don\u0027t see where pkt is used. Besides pkt.Hdr.Key in WaitAsync call below. But Trigger and the rest seems to be unused. What am I missing?",
+      "revId": "3023bfdb19360bcbb3969cf62be9f632e5315054",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "aed54daa_47e6ec2c",
+        "filename": "src/syscall/zx/zxwait/zxwait.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 134,
+      "author": {
+        "id": 12631
+      },
+      "writtenOn": "2017-10-02T18:43:53Z",
+      "side": 1,
+      "message": "What is ZX_WAIT_ASYNC_ONCE?\n\nThe only mention in the docs is:\n\n\"\nfor ZX_WAIT_ASYNC_ONCE and ZX_WAIT_ASYNC_REPEATING: trigger is the signals used in the call to object_wait_async() and count is a per object defined count of pending operations. Use key to track what object this packet corresponds to and therefore match count with the operation.\n\"\n\nand it does not make distinction between ZX_WAIT_ASYNC_ONCE and ZX_WAIT_ASYNC_REPEATING.\n\nIn particular, are notifications level-triggered or edge-triggered? If the object is already ready, will we receive an immediate notification?",
+      "revId": "3023bfdb19360bcbb3969cf62be9f632e5315054",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "b94cab69_57486911",
+        "filename": "src/syscall/zx/zxwait/zxwait.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 138,
+      "author": {
+        "id": 12631
+      },
+      "writtenOn": "2017-10-02T18:43:53Z",
+      "side": 1,
+      "message": "Is it a temporal or final solution? It really feels that it should be part of runtime/netpoll (which already has lots of this logic). Have you considered implementing runtime/netpoll backend for zx ports?",
+      "revId": "3023bfdb19360bcbb3969cf62be9f632e5315054",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "71618e4a_efe0b6d6",
+        "filename": "src/syscall/zx/zxwait/zxwait.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 139,
+      "author": {
+        "id": 12631
+      },
+      "writtenOn": "2017-10-02T18:43:53Z",
+      "side": 1,
+      "message": "Not sure how much you care about performance, but I guess this w.unlockf allocates a closure. There are more elaborate way to fix this, but it seems that unlockf simply does not use w, so can be a standalone function.",
+      "revId": "3023bfdb19360bcbb3969cf62be9f632e5315054",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "203e76d5_2f9f75aa",
+        "filename": "src/syscall/zx/zxwait/zxwait.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 170,
+      "author": {
+        "id": 12631
+      },
+      "writtenOn": "2017-10-02T18:43:53Z",
+      "side": 1,
+      "message": "Took me some time to figure out how it is that waiter sets own readiness. I think a better name for this would be writing/parked/etc. It means \"I am _not_ ready and waiting\".\n\nYou can as well piggy back on waiting.g. Namely, unlockf CASes waiting.g from 0 to own g. dequeue CASes waiting.g from 0 to 1 (READY).",
+      "revId": "3023bfdb19360bcbb3969cf62be9f632e5315054",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "7940af82_a3a4f700",
+        "filename": "src/syscall/zx/zxwait/zxwait_test.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 43,
+      "author": {
+        "id": 12631
+      },
+      "writtenOn": "2017-10-02T18:43:53Z",
+      "side": 1,
+      "message": "drop?",
+      "revId": "3023bfdb19360bcbb3969cf62be9f632e5315054",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "c2c308fe_830362d5",
+        "filename": "src/syscall/zx/zxwait/zxwait_test.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 62,
+      "author": {
+        "id": 12631
+      },
+      "writtenOn": "2017-10-02T18:43:53Z",
+      "side": 1,
+      "message": "drop?",
+      "revId": "3023bfdb19360bcbb3969cf62be9f632e5315054",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "0d5fc4e3_3e911968",
+        "filename": "src/syscall/zx/zxwait/zxwait_test.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 70,
+      "author": {
+        "id": 12631
+      },
+      "writtenOn": "2017-10-02T18:43:53Z",
+      "side": 1,
+      "message": "drop?",
       "revId": "3023bfdb19360bcbb3969cf62be9f632e5315054",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
       "unresolved": false
