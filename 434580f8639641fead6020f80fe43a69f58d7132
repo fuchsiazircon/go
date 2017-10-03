@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "4398e613_05e24a47",
+        "filename": "src/syscall/zx/fdio/socket.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 246,
+      "author": {
+        "id": 9210
+      },
+      "writtenOn": "2017-10-03T20:14:05Z",
+      "side": 1,
+      "message": "You\u0027re waiting on OUTGOING but checking for CONNECTED below. Is that intentional?",
+      "revId": "434580f8639641fead6020f80fe43a69f58d7132",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    }
+  ]
+}
