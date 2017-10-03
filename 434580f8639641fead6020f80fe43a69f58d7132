@@ -16,6 +16,24 @@
       "revId": "434580f8639641fead6020f80fe43a69f58d7132",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "c8510c3a_c8f241d3",
+        "filename": "src/syscall/zx/fdio/socket.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 246,
+      "author": {
+        "id": 5010
+      },
+      "writtenOn": "2017-10-03T21:47:37Z",
+      "side": 1,
+      "message": "Yes, OUTGOING signals the end of the connect op. If the connect op was successful, CONNECTED is also signaled.",
+      "parentUuid": "4398e613_05e24a47",
+      "revId": "434580f8639641fead6020f80fe43a69f58d7132",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
     }
   ]
 }
