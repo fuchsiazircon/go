@@ -2,6 +2,23 @@
   "comments": [
     {
       "key": {
+        "uuid": "28b44566_55023a17",
+        "filename": "src/syscall/zx/fdio/socket.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 245,
+      "author": {
+        "id": 5165
+      },
+      "writtenOn": "2017-10-05T19:35:04Z",
+      "side": 1,
+      "message": "Later CL, but would a better condition here be \"if err \u003d\u003d zx.ErrShouldWait\"?",
+      "revId": "434580f8639641fead6020f80fe43a69f58d7132",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "4398e613_05e24a47",
         "filename": "src/syscall/zx/fdio/socket.go",
         "patchSetId": 2
