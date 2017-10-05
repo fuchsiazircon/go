@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "d52c4eb5_deb03266",
+        "filename": "src/syscall/zx/fdio/socket.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 245,
+      "author": {
+        "id": 5010
+      },
+      "writtenOn": "2017-10-05T21:30:41Z",
+      "side": 1,
+      "message": "I think so. I\u0027ll test it and write a CL if it works.",
+      "parentUuid": "28b44566_55023a17",
+      "revId": "434580f8639641fead6020f80fe43a69f58d7132",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "4398e613_05e24a47",
         "filename": "src/syscall/zx/fdio/socket.go",
         "patchSetId": 2
