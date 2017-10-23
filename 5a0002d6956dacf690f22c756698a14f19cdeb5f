@@ -16,6 +16,24 @@
       "revId": "5a0002d6956dacf690f22c756698a14f19cdeb5f",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6d7bd551_e13e7e79",
+        "filename": "src/syscall/syscall_fuchsia.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 325,
+      "author": {
+        "id": 5041
+      },
+      "writtenOn": "2017-10-23T16:09:39Z",
+      "side": 1,
+      "message": "I\u0027d rather keep this with the current implementation, setting cwd as root.\n\nOpenPath may attempt to open a path relative to root, or relative to the \"cwd handle\".\n\nAlthough I try to ensure the \"cwdStr\" is absolute before calling OpenPath, if it *somehow isn\u0027t*, then OpenPath would try to open relative to \"cwd\", which, in your \"if/else\" proposal, would be an uninitialized handle.\n\nPractically, your proposal *shouldn\u0027t* change behavior, but I think the current implementation is ever-so-slightly more conservative.",
+      "parentUuid": "08ce16ad_8a9ada70",
+      "revId": "5a0002d6956dacf690f22c756698a14f19cdeb5f",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
     }
   ]
 }
