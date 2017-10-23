@@ -34,6 +34,24 @@
       "revId": "5a0002d6956dacf690f22c756698a14f19cdeb5f",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c3c621c2_14f8f2af",
+        "filename": "src/syscall/syscall_fuchsia.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 325,
+      "author": {
+        "id": 8285
+      },
+      "writtenOn": "2017-10-23T16:52:02Z",
+      "side": 1,
+      "message": "Ah, interesting. I\u0027d mistakenly assumed that \"OpenPath\" would fail if the path was not absolute.",
+      "parentUuid": "6d7bd551_e13e7e79",
+      "revId": "5a0002d6956dacf690f22c756698a14f19cdeb5f",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
     }
   ]
 }
