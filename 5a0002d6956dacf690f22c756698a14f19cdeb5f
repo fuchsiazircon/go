@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "08ce16ad_8a9ada70",
+        "filename": "src/syscall/syscall_fuchsia.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 325,
+      "author": {
+        "id": 8285
+      },
+      "writtenOn": "2017-10-23T16:03:33Z",
+      "side": 1,
+      "message": "This is a stylistic nit and I don\u0027t know if Go has an opinion that as-written is Go-esque, but...\n\nThe assignment in L325 is the assignment we want if and only if cwdStr \u003d\u003d \"/\". We then test the anti-case for this in L326. I think this would read more easily if it was an if-else test with a positive conditional.\n\nif cwdStr \u003d\u003d \"/\" {\n  cwd \u003d root\n} else {\n  cwd, err \u003d OpenPath(cwdStr, 0, 0)\n}\n\nThoughts?\n\nI\u0027m happy to prepare the change.",
+      "revId": "5a0002d6956dacf690f22c756698a14f19cdeb5f",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    }
+  ]
+}
