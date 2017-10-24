@@ -74,6 +74,7 @@ var okgoos = []string{
 	"android",
 	"solaris",
 	"freebsd",
+	"fuchsia",
 	"nacl",
 	"netbsd",
 	"openbsd",
@@ -931,6 +932,8 @@ func clean() {
 		xremoveall(pathf("%s/pkg/%s_%s", goroot, goos, goarch))
 		xremoveall(pathf("%s/pkg/%s_%s_race", goroot, gohostos, gohostarch))
 		xremoveall(pathf("%s/pkg/%s_%s_race", goroot, goos, goarch))
+		xremoveall(pathf("%s/pkg/%s_%s_shared", goroot, gohostos, gohostarch))
+		xremoveall(pathf("%s/pkg/%s_%s_shared", goroot, goos, goarch))
 		xremoveall(tooldir)
 
 		// Remove cached version info.
@@ -1078,6 +1081,8 @@ var cgoEnabled = map[string]bool{
 	"freebsd/386":     true,
 	"freebsd/amd64":   true,
 	"freebsd/arm":     false,
+	"fuchsia/amd64":   true,
+	"fuchsia/arm64":   true,
 	"linux/386":       true,
 	"linux/amd64":     true,
 	"linux/arm":       true,

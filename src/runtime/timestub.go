@@ -7,6 +7,7 @@
 
 // +build !darwin !amd64,!386
 // +build !windows
+// +build !fuchsia
 
 package runtime
 

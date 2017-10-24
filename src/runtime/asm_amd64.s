@@ -218,8 +218,8 @@ needtls:
 	JMP ok
 #endif
 
-	LEAQ	runtime·m0+m_tls(SB), DI
-	CALL	runtime·settls(SB)
+	LEAQ    runtime·m0+m_tls(SB), DI
+	CALL    runtime·settls(SB)
 
 	// store through it, to make sure it works
 	get_tls(BX)
@@ -228,6 +228,7 @@ needtls:
 	CMPQ	AX, $0x123
 	JEQ 2(PC)
 	MOVL	AX, 0	// abort
+
 ok:
 	// set the per-goroutine and per-mach "registers"
 	get_tls(BX)

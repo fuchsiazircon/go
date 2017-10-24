@@ -66,6 +66,8 @@ func CanUse1InsnTLS(ctxt *obj.Link) bool {
 		return false
 	case objabi.Hlinux:
 		return !ctxt.Flag_shared
+	case objabi.Hfuchsia:
+		return false
 	}
 
 	return true

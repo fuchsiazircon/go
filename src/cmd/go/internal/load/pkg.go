@@ -925,6 +925,10 @@ func (p *Package) load(stk *ImportStack, bp *build.Package, err error) {
 		}
 		importPaths = append(importPaths, path)
 	}
+	// Currently all fuchsia builds are externally linked.
+	if p.Name == "main" && cfg.BuildContext.GOOS == "fuchsia" {
+		importPaths = append(importPaths, "runtime/cgo")
+	}
 
 	// Cgo translation adds imports of "runtime/cgo" and "syscall",
 	// except for certain packages, to avoid circular dependencies.
@@ -956,6 +960,8 @@ func (p *Package) load(stk *ImportStack, bp *build.Package, err error) {
 		// nothing
 	case p.Standard && p.ImportPath == "unsafe":
 		// nothing - not a real package, and used by runtime
+	case p.Standard && p.ImportPath == "syscall/zx":
+		// nothing
 	case p.Standard && strings.HasPrefix(p.ImportPath, "runtime"):
 		addImport("runtime/internal/sys")
 	default:

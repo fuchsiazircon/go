@@ -96,6 +96,9 @@ func (ctxt *Link) computeTLSOffset() {
 			ctxt.Tlsoffset = -1 * ctxt.Arch.PtrSize
 		}
 
+	case objabi.Hfuchsia:
+		ctxt.Tlsoffset = -1 * ctxt.Arch.PtrSize
+
 	case objabi.Hnacl:
 		switch ctxt.Arch.Family {
 		default:

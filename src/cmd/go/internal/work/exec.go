@@ -1271,6 +1271,8 @@ func (b *Builder) compilerCmd(envvar, defcmd, incdir, workdir string) []string {
 		switch cfg.Goos {
 		case "windows":
 			a = append(a, "-mthreads")
+		case "fuchsia":
+			// nothing
 		default:
 			a = append(a, "-pthread")
 		}
