@@ -54,6 +54,11 @@ func (r *RemoteIO) txn(msg *Msg) (uint32, error) {
 	}
 
 	if !msg.IsValidIncoming(numBytes) || msg.Op() != OpStatus {
+		if !msg.IsValidIncoming(numBytes) {
+			println("Bad incoming msg")
+		} else {
+			println("Bad Status: ", msg.Op())
+		}
 		msg.DiscardHandles() // If these handles were transmitted poorly, drop them
 		return 0, zx.Error{Status: zx.ErrIO, Text: "RemoteIO"}
 	}
@@ -216,14 +221,14 @@ func (r *RemoteIO) Close() error {
 }
 
 // getObject requests an FDIO object remotely
-func (r *RemoteIO) getObject(op uint32, name string, flags int32, mode uint32) (*RioObject, error) {
+func (r *RemoteIO) getObject(op uint32, name string, flags uint32, mode uint32) (*RioObject, error) {
 	if len(name) > MessageChunkSize {
 		return nil, zx.Error{Status: zx.ErrInvalidArgs, Text: "RemoteIO"}
 	}
 	var msg Msg
 	msg.SetOp(op)
 	msg.Datalen = uint32(len(name))
-	msg.Arg = flags
+	msg.Arg = int32(flags)
 	msg.SetMode(mode)
 	copy(msg.Data[:], name)
 
@@ -335,7 +340,7 @@ func createFromHandles(protocol Protocol, handles []zx.Handle, extra []byte) (FD
 	}
 }
 
-func (r *RemoteIO) Open(path string, flags int32, mode uint32) (FDIO, error) {
+func (r *RemoteIO) Open(path string, flags uint32, mode uint32) (FDIO, error) {
 	ro, err := r.getObject(OpOpen, path, flags, mode)
 	if err != nil {
 		return nil, err

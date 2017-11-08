@@ -273,6 +273,8 @@ func (m *Msg) SetFcntlFlags(v uint32) {
 
 func (m *Msg) IsValid() bool {
 	if m.Datalen > MessageChunkSize || m.Hcount > MessageMaxHandles {
+		println("MessageChunkSize: ", MessageChunkSize)
+		println("m.Hcount: ", m.Hcount)
 		return false
 	}
 	return true
@@ -280,6 +282,11 @@ func (m *Msg) IsValid() bool {
 
 func (m *Msg) IsValidIncoming(size uint32) bool {
 	if (size < MessageHeaderSize) || m.Datalen != (size-MessageHeaderSize) {
+		println("Bad incoming message")
+		println("Size: ", size)
+		println("m.Datalen: ", m.Datalen)
+		println("m.Datalen @", unsafe.Offsetof(m.Datalen))
+		println("MessageHeaderSize: ", MessageHeaderSize)
 		return false
 	}
 	return m.IsValid()
