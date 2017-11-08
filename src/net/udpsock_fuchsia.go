@@ -38,7 +38,7 @@ func (c *UDPConn) readFrom(b []byte) (n int, addr *UDPAddr, err error) {
 }
 
 func (c *UDPConn) readMsg(b, oob []byte) (n, oobn, flags int, addr *UDPAddr, err error) {
-	n, flags, addrstr, port, err := c.fd.recvMsg(b)
+	n, flags, addrstr, port, err := c.fd.readMsg(b)
 	if err != nil {
 		return 0, 0, 0, nil, err
 	}

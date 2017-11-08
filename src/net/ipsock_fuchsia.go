@@ -7,7 +7,6 @@ package net
 import (
 	"context"
 	"errors"
-	"os"
 	"strconv"
 	"sync"
 	"syscall"
@@ -17,12 +16,10 @@ import (
 	"time"
 )
 
-func probeIPv4Stack() bool {
-	return true
-}
-
-func probeIPv6Stack() (supportsIPv6, supportsIPv4map bool) {
-	return true, true
+func (p *ipStackCapabilities) probe() {
+	p.ipv4Enabled = true
+	p.ipv6Enabled = true
+	p.ipv4MappedIPv6Enabled = true
 }
 
 // A sockaddr represents a TCP, UDP, IP or Unix network endpoint
@@ -44,7 +41,7 @@ func favoriteAddrFamily(net string, laddr, raddr sockaddr, mode string) (family 
 	}
 
 	if mode == "listen" && (laddr == nil || laddr.isWildcard()) {
-		if supportsIPv4map || !supportsIPv4 {
+		if supportsIPv4map() || !supportsIPv4() {
 			return syscall.AF_INET6, false
 		}
 		if laddr == nil {
@@ -114,20 +111,14 @@ func dialFuchsia(ctx context.Context, net string, laddr, raddr sockaddr) (fd *ne
 		fdio.SetDgram(m)
 	}
 
-	fd = &netFD{
-		hsrc:   os.NewFile(uintptr(syscall.OpenFDIO(m)), "socket"),
-		m:      m,
-		family: family,
-		sotype: sotype,
-		net:    net,
-	}
+	fd = newFD(m, family, sotype, net)
 	if laddr != nil {
 		addr, port, err := laddr.sockaddr(family)
 		if err != nil {
 			return nil, err
 		}
 		if addr != "" || port != 0 {
-			if err := fdio.Bind(fd.m, addr, port); err != nil {
+			if err := fdio.Bind(m, addr, port); err != nil {
 				return nil, err
 			}
 		}
@@ -147,7 +138,7 @@ func dialFuchsia(ctx context.Context, net string, laddr, raddr sockaddr) (fd *ne
 		if err != nil {
 			return nil, err
 		}
-		if err := fdio.Connect(fd.m, addr, port); err != nil {
+		if err := fdio.Connect(m, addr, port); err != nil {
 			return nil, err
 		}
 		fd.isConnected = true

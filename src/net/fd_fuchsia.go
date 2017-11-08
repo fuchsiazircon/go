@@ -2,10 +2,13 @@
 // Use of this source code is governed by a BSD-style
 // license that can be found in the LICENSE file.
 
+// TODO: move to using fd_unix for fuchsia?
+
 package net
 
 import (
 	"errors"
+	"internal/poll"
 	"os"
 	"runtime"
 	"syscall"
@@ -27,10 +30,7 @@ func mxStatus(err error) zx.Status {
 
 // Network file descriptor.
 type netFD struct {
-	// locking/lifetime of sysfd + serialize access to Read and Write methods
-	fdmu fdMutex
-	hsrc *os.File
-	m    fdio.FDIO
+	pfd poll.FD
 
 	// immutable until Close
 	net         string
@@ -40,6 +40,19 @@ type netFD struct {
 	isConnected bool
 	laddr       Addr
 	raddr       Addr
+}
+
+func newFD(handle fdio.FDIO, family, sotype int, net string) *netFD {
+	netfd := &netFD{
+		pfd: poll.FD{
+			Sysfd: syscall.OpenFDIO(handle),
+			FDIO:  handle,
+		},
+		family: family,
+		sotype: sotype,
+		net:    net,
+	}
+	return netfd
 }
 
 func (fd *netFD) destroy() {
@@ -54,21 +67,27 @@ func (fd *netFD) isTCP() bool {
 }
 
 func (fd *netFD) Read(b []byte) (n int, err error) {
-	return fd.m.Read(b)
+	n, err = fd.pfd.Read(b)
+	runtime.KeepAlive(fd)
+	return n, err
 }
 
 func (fd *netFD) Write(b []byte) (n int, err error) {
-	return fd.m.Write(b)
+	n, err = fd.pfd.Write(b)
+	runtime.KeepAlive(fd)
+	return n, err
 }
 
-func (fd *netFD) recvMsg(b []byte) (n, flags int, addr string, port uint16, err error) {
-	data, flags, addr, port, err := fd.m.(*fdio.Socket).RecvMsg(len(b))
+func (fd *netFD) readMsg(b []byte) (n, flags int, addr string, port uint16, err error) {
+	// TODO: move call to pfd
+	data, flags, addr, port, err := fd.pfd.FDIO.(*fdio.Socket).RecvMsg(len(b))
 	n = copy(b, data)
 	return n, flags, addr, port, err
 }
 
 func (fd *netFD) sendMsg(b []byte, addr string, port uint16) (n int, err error) {
-	return fd.m.(*fdio.Socket).SendMsg(b, addr, port)
+	// TODO: move call to pfd
+	return fd.pfd.FDIO.(*fdio.Socket).SendMsg(b, addr, port)
 }
 
 func (fd *netFD) closeRead() error {
@@ -80,7 +99,7 @@ func (fd *netFD) closeWrite() error {
 }
 
 func (fd *netFD) Close() error {
-	return fd.hsrc.Close()
+	return fd.pfd.Close()
 }
 
 func (fd *netFD) dup() (*os.File, error) {
@@ -100,22 +119,11 @@ func (fd *netFD) setWriteDeadline(t time.Time) error {
 }
 
 func (fd *netFD) accept() (netfd *netFD, err error) {
-	if err := fd.readLock(); err != nil {
-		return nil, err
-	}
-	defer fd.readUnlock()
-
-	m, err := fdio.Accept(fd.m)
+	newm, err := fd.pfd.Accept()
 	if err != nil {
 		return nil, err
 	}
-	netfd = &netFD{
-		hsrc:   os.NewFile(uintptr(syscall.OpenFDIO(m)), "socket"),
-		m:      m,
-		family: fd.family,
-		sotype: fd.sotype,
-		net:    fd.net,
-	}
+	netfd = newFD(newm, fd.family, fd.sotype, fd.net)
 	netfd.setAddr()
 	return netfd, nil
 }
@@ -138,7 +146,7 @@ func (fd *netFD) asAddr(ipAddr mxnet.Addr, port uint16, err error) sockaddr {
 }
 
 func (fd *netFD) setAddr() {
-	fd.laddr = fd.asAddr(fdio.GetSockName(fd.m))
-	fd.raddr = fd.asAddr(fdio.GetPeerName(fd.m))
+	fd.laddr = fd.asAddr(fdio.GetSockName(fd.pfd.FDIO))
+	fd.raddr = fd.asAddr(fdio.GetPeerName(fd.pfd.FDIO))
 	runtime.SetFinalizer(fd, (*netFD).Close)
 }

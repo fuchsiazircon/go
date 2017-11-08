@@ -236,6 +236,13 @@ func CloseOnExec(r int) {
 	panic("syscall.CloseOnExec TODO")
 }
 
+func SetNonblock(fd int, nonblocking bool) (err error) {
+	if nonblocking {
+		return errors.New("syscall.SetNonblock: non-blocking not supported on fuchsia")
+	}
+	return nil
+}
+
 var (
 	rootMu sync.Mutex
 	root   fdio.FDIO

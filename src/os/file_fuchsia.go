@@ -11,26 +11,18 @@ import (
 	"time"
 )
 
-func (f *File) Chmod(mode FileMode) error {
-	return errors.New("Chmod unimplemented")
-}
-
-func (f *File) Chown(uid, gid int) error {
-	return errors.New("Chown unimplemented")
-}
-
 func (f *File) Truncate(size int64) error {
-	if f == nil {
-		return ErrInvalid
+	if err := f.checkValid("truncate"); err != nil {
+		return err
 	}
-	return syscall.Ftruncate(f.fd, size)
+	return syscall.Ftruncate(f.pfd.Sysfd, size)
 }
 
 func (f *File) Sync() error {
 	if f == nil {
 		return ErrInvalid
 	}
-	return syscall.Fsync(f.fd)
+	return syscall.Fsync(f.pfd.Sysfd)
 }
 
 func syscallMode(i FileMode) (o uint32) {
@@ -41,12 +33,20 @@ func syscallMode(i FileMode) (o uint32) {
 	return o
 }
 
-func Chmod(name string, mode FileMode) error {
-	return errors.New("Chmod unimplemented")
+func (f *File) chmod(mode FileMode) error {
+	return errors.New("os: Chmod unimplemented on fuchsia")
+}
+
+func (f *File) Chown(uid, gid int) error {
+	return errors.New("os: Chown unimplemented on fuchsia")
+}
+
+func chmod(name string, mode FileMode) error {
+	return errors.New("os: chmod unimplemented on fuchsia")
 }
 
 func Chown(name string, uid, gid int) error {
-	return errors.New("Chown unimplemented")
+	return errors.New("os: Chown unimplemented on fuchsia")
 }
 
 func Chtimes(name string, atime time.Time, mtime time.Time) error {
@@ -103,4 +103,12 @@ func fillFileStatFromSys(fs *fileStat, name string) {
 func atime(fi FileInfo) time.Time {
 	// TODO: fdio doesn't have atime yet
 	return time.Time{}
+}
+
+// checkValid checks whether f is valid for use.
+func (f *File) checkValid(op string) error {
+	if f == nil {
+		return ErrInvalid
+	}
+	return nil
 }

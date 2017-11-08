@@ -340,3 +340,9 @@ func mxStatus(err error) zx.Status {
 	}
 	return zx.ErrInternal
 }
+
+type SockAddr struct {
+	Addr [16]byte
+	IPv4 bool
+	Port uint16
+}
