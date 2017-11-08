@@ -216,14 +216,14 @@ func (r *RemoteIO) Close() error {
 }
 
 // getObject requests an FDIO object remotely
-func (r *RemoteIO) getObject(op uint32, name string, flags int32, mode uint32) (*RioObject, error) {
+func (r *RemoteIO) getObject(op uint32, name string, flags uint32, mode uint32) (*RioObject, error) {
 	if len(name) > MessageChunkSize {
 		return nil, zx.Error{Status: zx.ErrInvalidArgs, Text: "RemoteIO"}
 	}
 	var msg Msg
 	msg.SetOp(op)
 	msg.Datalen = uint32(len(name))
-	msg.Arg = flags
+	msg.Arg = int32(flags)
 	msg.SetMode(mode)
 	copy(msg.Data[:], name)
 
@@ -266,7 +266,11 @@ func connect(svc zx.Handle, cnxn zx.Handle, op uint32, name string) error {
 	msg := Msg{}
 	msg.SetOp(op)
 	msg.Datalen = uint32(len(name))
-	msg.Arg = int32(OpOpenFlagPipeline | OpOpenFlagRDWR)
+	// TODO(smklein): Avoid using this weird pointer magic if we can make
+	// msg.Arg unsigned -- it's caused because OpOpenFlagPipeline is the top
+	// bit of a 32-bit constant.
+	uarg := OpOpenFlagPipeline | OpOpenFlagRDWR
+	msg.Arg = *(*int32)(unsafe.Pointer(&uarg))
 	msg.SetMode(0755)
 	msg.Hcount = 1
 	msg.Handle[0] = cnxn
@@ -335,7 +339,7 @@ func createFromHandles(protocol Protocol, handles []zx.Handle, extra []byte) (FD
 	}
 }
 
-func (r *RemoteIO) Open(path string, flags int32, mode uint32) (FDIO, error) {
+func (r *RemoteIO) Open(path string, flags uint32, mode uint32) (FDIO, error) {
 	ro, err := r.getObject(OpOpen, path, flags, mode)
 	if err != nil {
 		return nil, err
