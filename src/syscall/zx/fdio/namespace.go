@@ -51,4 +51,66 @@ func (ns *NS) Connect(p string, h zx.Handle) error {
 	return zx.Error{Status: zx.ErrNotFound, Text: "namespace.Connect"}
 }
 
-// TODO: support directory creation
+type vnode struct {
+	child  *vnode
+	parent *vnode
+	next   *vnode
+	r      zx.Handle
+	name   string
+}
+
+type dir struct {
+	rio RemoteIO
+	vn  *nsVnode
+    ns  *NS
+}
+
+func (d *dir) Read(data []byte) (int, error) {
+	return 0, zx.Error{Status: zx.ErrNotSupported, Text: "fdio.dir"}
+}
+
+func (d *dir) ReadAt(data []byte, off int64) (int, error) {
+	return 0, zx.Error{Status: zx.ErrNotSupported, Text: "fdio.dir"}
+}
+
+func (d *dir) Write(data []byte) (n int, err error) {
+	return 0, zx.Error{Status: zx.ErrNotSupported, Text: "fdio.dir"}
+}
+
+func (d *dir) WriteAt(data []byte, off int64) (int, error) {
+	return 0, zx.Error{Status: zx.ErrNotSupported, Text: "fdio.dir"}
+}
+
+func (d *dir) Seek(offset int64, whence int) (int64, error) {
+	return 0, zx.Error{Status: zx.ErrNotSupported, Text: "fdio.dir"}
+}
+
+func (d *dir) Close() error {
+	d.rio.h.Close()
+	d.vn = nil
+	d.ns = nil
+	return nil
+}
+
+func (d *dir) Open(path string, flags int32, mode uint32) (FDIO, error) {
+	return nil, zx.Error{Status: zx.ErrNotSupported, Text: "fdio.dir"}
+}
+
+func (d *dir) Clone() ([]zx.Handle, error) {
+	h, err := zx.Handle(f.s).Duplicate(zx.RightSameRights)
+	if err != nil {
+		return nil, err
+	}
+	return []zx.Handle{h}, nil
+}
+
+func (d *dir) Ioctl(op uint32, in, out []byte) ([]zx.Handle, error) {
+	return d.rio.Ioctl(op, out)
+}
+func (d *dir) IoctlSetHandle(op uint32, in zx.Handle) error {
+	return d.rio.IoctlSetHandle(op, in)
+}
+
+func (d *dir) Misc(op uint32, off int64, in, out []byte, handles []zx.Handle) (n int, err error) {
+	return 0, zx.Error{Status: zx.ErrNotSupported, Text: "fdio.dir"}
+}

@@ -241,11 +241,6 @@ func CloseOnExec(r int) {
 }
 
 var (
-	rootMu sync.Mutex
-	root   fdio.FDIO
-)
-
-var (
 	cwdMu  sync.Mutex
 	cwd    fdio.FDIO
 	cwdStr string
@@ -298,13 +293,6 @@ func init() {
 	EPIPE = zx.EPIPE
 
 	var err error
-
-	rootMu.Lock()
-	root, err = fdio.NewRIO([]zx.Handle{zx.RootHandle})
-	rootMu.Unlock()
-	if err != nil {
-		println("syscall: failed to create fdio root: ", err.Error())
-	}
 
 	nsMu.Lock()
 	ns, err = fdio.NewNSFromMap(zx.RootNSMap)
