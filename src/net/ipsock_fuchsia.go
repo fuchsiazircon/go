@@ -70,7 +70,7 @@ var netstack netstackInfo
 func getNetstack() zx.Handle {
 	netstack.mu.Lock()
 	defer netstack.mu.Unlock()
-	if netstack.h == zx.HANDLE_INVALID {
+	if !netstack.h.IsValid() {
 		c0, c1, err := zx.NewChannel(0)
 		if err == nil {
 			err = fdio.ServiceConnect("/svc/net.Netstack", c0.Handle)
