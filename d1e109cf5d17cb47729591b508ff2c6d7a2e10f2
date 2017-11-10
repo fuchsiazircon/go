@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "b7ed9afc_33595838",
+        "filename": "misc/fuchsia/gccwrap.sh",
+        "patchSetId": 1
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 5235
+      },
+      "writtenOn": "2017-11-10T23:58:12Z",
+      "side": 1,
+      "message": "update error msg env var name",
+      "revId": "d1e109cf5d17cb47729591b508ff2c6d7a2e10f2",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    }
+  ]
+}
