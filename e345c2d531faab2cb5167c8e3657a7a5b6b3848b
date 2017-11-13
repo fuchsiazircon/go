@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "41a10160_24774cd2",
+        "filename": "src/syscall/syscall_fuchsia.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 59,
+      "author": {
+        "id": 5165
+      },
+      "writtenOn": "2017-11-13T13:18:46Z",
+      "side": 1,
+      "message": "new name?",
+      "range": {
+        "startLine": 59,
+        "startChar": 34,
+        "endLine": 59,
+        "endChar": 38
+      },
+      "revId": "e345c2d531faab2cb5167c8e3657a7a5b6b3848b",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "be22676e_98b4d4f7",
+        "filename": "src/syscall/zx/fdio/client.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 269,
+      "author": {
+        "id": 5165
+      },
+      "writtenOn": "2017-11-13T13:18:46Z",
+      "side": 1,
+      "message": "Are these different? https://play.golang.org/p/fMenRgmFMS\n\n(Though I agree with your point that it should be a uint32.)",
+      "revId": "e345c2d531faab2cb5167c8e3657a7a5b6b3848b",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    }
+  ]
+}
