@@ -16,6 +16,29 @@
       "revId": "d1e109cf5d17cb47729591b508ff2c6d7a2e10f2",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3d36891b_9b1c4f95",
+        "filename": "misc/fuchsia/gccwrap.sh",
+        "patchSetId": 1
+      },
+      "lineNbr": 41,
+      "author": {
+        "id": 9195
+      },
+      "writtenOn": "2017-11-13T00:48:45Z",
+      "side": 1,
+      "message": "Are these two flags actually needed?",
+      "range": {
+        "startLine": 40,
+        "startChar": 0,
+        "endLine": 41,
+        "endChar": 23
+      },
+      "revId": "d1e109cf5d17cb47729591b508ff2c6d7a2e10f2",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
     }
   ]
 }
