@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "42ad7f17_a14d875d",
+        "filename": "src/syscall/zx/fdio/namespace.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 196,
+      "author": {
+        "id": 5275
+      },
+      "writtenOn": "2017-11-13T17:42:06Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1999df99_dceaa380",
+      "range": {
+        "startLine": 196,
+        "startChar": 12,
+        "endLine": 196,
+        "endChar": 18
+      },
+      "revId": "68131d8bd0763fec2dced983b1789e8c0f17f56a",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "98fa56ee_04fb3cee",
         "filename": "src/syscall/zx/fdio/namespace.go",
         "patchSetId": 4
@@ -45,6 +69,30 @@
       "revId": "68131d8bd0763fec2dced983b1789e8c0f17f56a",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "09239fc1_554a91cb",
+        "filename": "src/syscall/zx/fdio/namespace.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 222,
+      "author": {
+        "id": 5275
+      },
+      "writtenOn": "2017-11-13T17:42:06Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "98fa56ee_04fb3cee",
+      "range": {
+        "startLine": 222,
+        "startChar": 10,
+        "endLine": 222,
+        "endChar": 11
+      },
+      "revId": "68131d8bd0763fec2dced983b1789e8c0f17f56a",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
     }
   ]
 }
