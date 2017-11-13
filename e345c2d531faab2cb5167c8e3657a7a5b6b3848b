@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "083f544a_cb954d6f",
+        "filename": "src/syscall/syscall_fuchsia.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 59,
+      "author": {
+        "id": 5041
+      },
+      "writtenOn": "2017-11-13T18:44:00Z",
+      "side": 1,
+      "message": "Updated comment. In Zircon, they\u0027re of the form ZXIO_FS_FLAG_* and ZXIO_FS_RIGHT_*.",
+      "parentUuid": "41a10160_24774cd2",
+      "range": {
+        "startLine": 59,
+        "startChar": 34,
+        "endLine": 59,
+        "endChar": 38
+      },
+      "revId": "e345c2d531faab2cb5167c8e3657a7a5b6b3848b",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "be22676e_98b4d4f7",
         "filename": "src/syscall/zx/fdio/client.go",
         "patchSetId": 2
@@ -36,6 +60,24 @@
       "writtenOn": "2017-11-13T13:18:46Z",
       "side": 1,
       "message": "Are these different? https://play.golang.org/p/fMenRgmFMS\n\n(Though I agree with your point that it should be a uint32.)",
+      "revId": "e345c2d531faab2cb5167c8e3657a7a5b6b3848b",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "fd176fe5_5fb867d2",
+        "filename": "src/syscall/zx/fdio/client.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 269,
+      "author": {
+        "id": 5041
+      },
+      "writtenOn": "2017-11-13T18:44:00Z",
+      "side": 1,
+      "message": "In Zircon, the pipeline flag is the top bit, ins your sketch, it isn\u0027t.\nTry changing your playground code to use:\n\nOpOpenFlagPipeline \u003d uint32(0x80000000)\n\nAnd you\u0027ll see the compiler error I encountered.",
+      "parentUuid": "be22676e_98b4d4f7",
       "revId": "e345c2d531faab2cb5167c8e3657a7a5b6b3848b",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
       "unresolved": true
