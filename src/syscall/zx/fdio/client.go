@@ -220,7 +220,7 @@ func (r *RemoteIO) Close() error {
 }
 
 // getObject requests an FDIO object remotely
-func getObject(rio *zx.Channel, op uint32, name string, flags uint32, mode uint32) (*RioObject, error) {
+func getObject(rio *zx.Channel, op uint32, name string, flags uint32, mode uint32) (*Msg, error) {
 	if len(name) > MessageChunkSize {
 		return nil, zx.Error{Status: zx.ErrInvalidArgs, Text: "RemoteIO"}
 	}
@@ -234,32 +234,43 @@ func getObject(rio *zx.Channel, op uint32, name string, flags uint32, mode uint3
 	return replyChannelCall(rio, &msg)
 }
 
-func replyChannelCall(rio *zx.Channel, msg *Msg) (*RioObject, error) {
+func replyChannelCall(rio *zx.Channel, msg *Msg) (*Msg, error) {
 	// Create a new channel to receive the 'callback' on
-	h, rh, err := zx.NewChannel(0)
+	c, rc, err := zx.NewChannel(0)
 	if err != nil {
 		return nil, err
 	}
-	msg.Handle[0] = rh.Handle
+	msg.Handle[0] = rc.Handle
 	msg.Hcount = 1
 
 	// Write the (one-way) OPEN or CLONE request message
 	if err := msg.WriteMsg(rio); err != nil {
 		msg.DiscardHandles()
-		h.Close()
+		c.Close()
 		return nil, err
 	}
 
-	// Wait
-	h.Handle.WaitOne(zx.SignalChannelReadable|zx.SignalChannelPeerClosed, zx.TimensecInfinite)
-
-	// Attempt to read the callback response
-	var ro RioObject
-	if status := ro.Read(h.Handle, 0); status < 0 {
-		return nil, zx.Error{Status: status, Text: "RemoteIO.replyChannelCall"}
-	} else {
-		return &ro, nil
+	// Enqueue the query request as the first message on the connection.
+	var query Msg
+	query.Txid = 1
+	query.SetOp(OpQuery)
+	bytes, handles, _, err := query.CallMsg(c)
+	if err != nil {
+		query.DiscardHandles()
+		var e RioEpitaph
+		return nil, e.Read(c)
+	} else if bytes < MessageHeaderSize {
+		query.DiscardHandles()
+		c.Close()
+		return nil, zx.Error{Status: zx.ErrIO, Text: "RemoteIO.replyChannelCall"}
 	}
+
+	for i := uint32(0); i < handles; i++ {
+		query.Handle[i+1] = query.Handle[i]
+	}
+	query.Handle[0] = c.Handle
+	query.Hcount++
+	return &query, nil
 }
 
 func connect(svc zx.Handle, cnxn zx.Handle, op uint32, name string) error {
@@ -344,19 +355,19 @@ func createFromHandles(protocol Protocol, handles []zx.Handle, extra []byte) (FD
 }
 
 func OpenHandle(rio *zx.Channel, path string, flags uint32, mode uint32) (FDIO, error) {
-	ro, err := getObject(rio, OpOpen, path, flags, mode)
+	msg, err := getObject(rio, OpOpen, path, flags, mode)
 	if err != nil {
 		return nil, err
 	}
-	return createFromHandles(Protocol(ro.Type), ro.Handle[:ro.Hcount], ro.Extra[:ro.Esize])
+	return createFromHandles(Protocol(msg.Protocol()), msg.Handle[:msg.Hcount], msg.Data[:msg.Datalen])
 }
 
 func CloneHandle(rio *zx.Channel) ([]zx.Handle, error) {
-	ro, err := getObject(rio, OpClone, "", 0, 0)
+	msg, err := getObject(rio, OpClone, "", 0, 0)
 	if err != nil {
 		return nil, err
 	}
-	return ro.Handle[:ro.Hcount], nil
+	return msg.Handle[:msg.Hcount], nil
 }
 
 func (r *RemoteIO) Open(path string, flags uint32, mode uint32) (FDIO, error) {

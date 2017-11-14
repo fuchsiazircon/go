@@ -63,7 +63,9 @@ const (
 	OpLink = uint32(iota) | OpFlagOneHandle
 	OpMmap = uint32(iota)
 	OpFcntl
-	OpNumOps = uint32(iota) // The total number of operations
+	OpQuery
+	OpNumOps  = uint32(iota) // The total number of operations
+	OpEpitaph = uint32(0x80000001)
 )
 
 // Top 4 bits of open flags are reserved for the protocol
@@ -89,100 +91,46 @@ const (
 )
 
 const (
-	RioObjectExtra   = 32
-	RioObjectMinSize = uint32(unsafe.Sizeof(RioObjectHeader{}))
-	RioObjectMaxSize = RioObjectMinSize + RioObjectExtra
+	RioEpitaphSize = uint32(unsafe.Sizeof(RioEpitaph{}))
 )
 
-type RioObjectHeader struct {
-	Status zx.Status
-	Type   uint32
-}
-
-type RioObject struct {
-	// Required Header
-	RioObjectHeader
-
-	// Optional Extra Data
-	Extra [RioObjectExtra]uint8
-
-	// OOB Data
-	Esize  uint32
-	Hcount uint32
-	Handle [MessageMaxHandles]zx.Handle
-}
-
-// Helper to write back a RIO object. Does not consume h.
-func (ro *RioObject) Write(h zx.Handle, flags uint32) {
-	c := &zx.Channel{h}
-
-	// Prepare the raw data
-	size := RioObjectMinSize + ro.Esize
-	if size > RioObjectMaxSize {
-		panic("Invalid RIO Object (too large): RIO Implementation error")
-	}
-	msgBytes := (*[RioObjectMaxSize]byte)(unsafe.Pointer(ro))
-	data := msgBytes[:size]
-
-	// Prepare the handles
-	var handles []zx.Handle
-	if ro.Hcount > 0 {
-		handles = ro.Handle[:ro.Hcount]
-	}
-	c.Write(data, handles, flags)
-}
-
-// Helper to read a RIO object. Consumes h.
-func (ro *RioObject) Read(h zx.Handle, flags uint32) zx.Status {
-	c := &zx.Channel{h}
-	msgBytes := (*[RioObjectMaxSize]byte)(unsafe.Pointer(ro))
-	numBytes, numHandles, err := c.Read(msgBytes[:], ro.Handle[1:], flags)
-	if err != nil {
-		c.Close()
-		return err.(zx.Error).Status
-	}
-	ro.Handle[0] = c.Handle
-	numHandles++
-	if numBytes < RioObjectMinSize {
-		ro.DiscardHandles()
-		return zx.ErrIO
-	}
-	ro.Hcount = numHandles
-	ro.Esize = numBytes - RioObjectMinSize
-	r := ro.Status
-	if r < 0 {
-		ro.DiscardHandles()
-	}
-	return r
-}
-
-// DiscardHandles throws away any handles that might exist within the object
-func (ro *RioObject) DiscardHandles() {
-	for i := uint32(0); i < ro.Hcount; i++ {
-		ro.Handle[i].Close()
-	}
-	ro.Hcount = 0
-}
-
-// Helper wrapping the common case of 'write back only a status'
-func IndirectError(h zx.Handle, status zx.Status) zx.Status {
-	ro := &RioObject{
-		RioObjectHeader: RioObjectHeader{
-			Status: status,
-		},
-		Esize:  0,
-		Hcount: 0,
-	}
-	ro.Write(h, 0)
-	h.Close()
-	return ErrIndirect.Status
-}
-
-type MsgHeader struct {
+type FidlMsgHeader struct {
 	Txid      uint32 // FIDL2 message header
 	reserved0 uint32
 	flags     uint32
 	op        uint32
+}
+
+type RioEpitaph struct {
+	FidlMsgHeader
+	status zx.Status
+}
+
+// Helper to write back a RIO object. Consumes h.
+func (e *RioEpitaph) Write(c *zx.Channel, status zx.Status) {
+	e.op = OpEpitaph
+	e.status = status
+	// Prepare the raw data
+	data := (*[RioEpitaphSize]byte)(unsafe.Pointer(e))
+	c.Write(data[:], nil, 0)
+	c.Close()
+}
+
+// Consumes h.
+func (e *RioEpitaph) Read(c *zx.Channel) error {
+	defer c.Close()
+	data := (*[RioEpitaphSize]byte)(unsafe.Pointer(e))
+	bytes, _, err := c.Read(data[:], nil, 0)
+	if err != nil {
+		return err
+	} else if bytes < RioEpitaphSize || e.op != OpEpitaph {
+		return zx.Error{zx.ErrIO, "RioEpitaph.read"}
+	}
+	return zx.Error{e.status, "Epitaph Status"}
+}
+
+type MsgHeader struct {
+	FidlMsgHeader
 	Datalen   uint32
 	Arg       int32
 	arg2      int64

@@ -72,17 +72,3 @@ func Handler(h zx.Handle, cb interface{}, cookie int64) error {
 	}
 	return err
 }
-
-// TxnHandoff passes a message to srv along with a reply handle 'reply'
-// The other server will reply using 'reply', and this call will return immediately.
-func TxnHandoff(srv *zx.Channel, reply zx.Handle, msg *Msg) {
-	msg.Txid = 0
-	msg.Handle[0] = reply
-	msg.Hcount = 1
-
-	if !msg.IsValid() {
-		IndirectError(reply, zx.ErrInvalidArgs)
-	} else if err := msg.WriteMsg(srv); err != nil {
-		IndirectError(reply, err.(zx.Error).Status)
-	}
-}
