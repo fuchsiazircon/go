@@ -1113,15 +1113,14 @@ func TestTransportProxy(t *testing.T) {
 						Header:     make(Header),
 					}
 
-					log.Printf("Dialing %s", r.URL.Host)
 					targetConn, err := net.Dial("tcp", r.URL.Host)
 					if err != nil {
-						t.Errorf("net.Dial failed")
+						t.Errorf("net.Dial(%q) failed: %v", r.URL.Host, err)
 						return
 					}
 
 					if err := res.Write(clientConn); err != nil {
-						t.Errorf("Writing 200 OK failed")
+						t.Errorf("Writing 200 OK failed: %v", err)
 						return
 					}
 
@@ -4349,6 +4348,12 @@ func TestNoBodyOnChunked304Response(t *testing.T) {
 		conn.Close()
 	}))
 	defer cst.close()
+
+	// Our test server above is sending back bogus data after the
+	// response (the "0\r\n\r\n" part), which causes the Transport
+	// code to log spam. Disable keep-alives so we never even try
+	// to reuse the connection.
+	cst.tr.DisableKeepAlives = true
 
 	res, err := cst.c.Get(cst.ts.URL)
 	if err != nil {

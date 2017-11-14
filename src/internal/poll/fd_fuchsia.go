@@ -217,6 +217,15 @@ func (fd *FD) ReadDirent(buf []byte) (int, error) {
 	return fd.FDIO.Misc(fdio.OpReaddir, 0, nil, buf, nil)
 }
 
+// Fchdir wraps syscall.Fchdir.
+func (fd *FD) Fchdir() error {
+	if err := fd.incref(); err != nil {
+		return err
+	}
+	defer fd.decref()
+	return syscall.Fchdir(fd.Sysfd)
+}
+
 // Fstat wraps syscall.Fstat
 func (fd *FD) Fstat(s *syscall.Stat_t) error {
 	if err := fd.incref(); err != nil {
