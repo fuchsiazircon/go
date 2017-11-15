@@ -322,7 +322,16 @@ const (
 	RightRead
 	RightWrite
 	RightExecute
-	RightDebug
+	RightMap
+	RightGetProperty
+	RightSetProperty
+	RightEnumerate
+	RightDestroy
+	RightSetPolicy
+	RightGetPolicy
+	RightSignal
+	RightSignalPeer
+	RightWait
 	RightSameRights = Rights(1 << 31)
 	RightNone       = Rights(0)
 )
