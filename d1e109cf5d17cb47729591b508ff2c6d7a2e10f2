@@ -39,6 +39,30 @@
       "revId": "d1e109cf5d17cb47729591b508ff2c6d7a2e10f2",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "260dc3fe_adba7107",
+        "filename": "misc/fuchsia/gccwrap.sh",
+        "patchSetId": 1
+      },
+      "lineNbr": 41,
+      "author": {
+        "id": 5235
+      },
+      "writtenOn": "2017-11-15T00:27:28Z",
+      "side": 1,
+      "message": "They should not be but that\u0027s orthogonal to this change.",
+      "parentUuid": "3d36891b_9b1c4f95",
+      "range": {
+        "startLine": 40,
+        "startChar": 0,
+        "endLine": 41,
+        "endChar": 23
+      },
+      "revId": "d1e109cf5d17cb47729591b508ff2c6d7a2e10f2",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
     }
   ]
 }
