@@ -151,10 +151,11 @@ func (s *Socket) SendMsg(b []byte, addr string, port uint16) (n int, err error) 
 		return 0, err
 	}
 	copy(data[mxnet.SockmsgHdrLen:], b)
-	_, err = s.socket.Write(data, 0)
+	n, err = s.socket.Write(data, 0)
 	if err != nil {
 		return 0, err
 	}
+	n -= mxnet.SockmsgHdrLen
 	return n, nil
 }
 

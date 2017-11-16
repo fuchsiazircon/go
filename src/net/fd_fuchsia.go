@@ -81,13 +81,16 @@ func (fd *netFD) Write(b []byte) (n int, err error) {
 func (fd *netFD) readMsg(b []byte) (n, flags int, addr string, port uint16, err error) {
 	// TODO: move call to pfd
 	data, flags, addr, port, err := fd.pfd.FDIO.(*fdio.Socket).RecvMsg(len(b))
+	runtime.KeepAlive(fd)
 	n = copy(b, data)
 	return n, flags, addr, port, err
 }
 
 func (fd *netFD) sendMsg(b []byte, addr string, port uint16) (n int, err error) {
 	// TODO: move call to pfd
-	return fd.pfd.FDIO.(*fdio.Socket).SendMsg(b, addr, port)
+	n, err = fd.pfd.FDIO.(*fdio.Socket).SendMsg(b, addr, port)
+	runtime.KeepAlive(fd)
+	return n, err
 }
 
 func (fd *netFD) closeRead() error {

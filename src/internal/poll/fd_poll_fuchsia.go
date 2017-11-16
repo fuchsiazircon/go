@@ -68,25 +68,7 @@ func (fd *FD) SetWriteDeadline(t time.Time) error {
 }
 
 func setDeadlineImpl(fd *FD, t time.Time, mode int) error {
-	panic("TODO set deadline")
-	/*d := t.UnixNano()
-	if t.IsZero() {
-		d = 0
-	}
-	if err := fd.incref(); err != nil {
-		return err
-	}
-	switch mode {
-	case 'r':
-		syscall.SetReadDeadline(fd.Sysfd, d)
-	case 'w':
-		syscall.SetWriteDeadline(fd.Sysfd, d)
-	case 'r' + 'w':
-		syscall.SetReadDeadline(fd.Sysfd, d)
-		syscall.SetWriteDeadline(fd.Sysfd, d)
-	}
-	fd.decref()
-	return nil*/
+	return ErrNoDeadline // TODO set deadline
 }
 
 // PollDescriptor returns the descriptor being used by the poller,

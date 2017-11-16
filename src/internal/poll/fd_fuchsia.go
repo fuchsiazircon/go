@@ -143,7 +143,7 @@ func (fd *FD) Write(p []byte) (int, error) {
 	var nn int
 	for {
 		// TODO: speculative read if fd.pd.pollable()
-		n, err := syscall.Write(fd.Sysfd, p)
+		n, err := syscall.Write(fd.Sysfd, p[nn:])
 		if n > 0 {
 			nn += n
 		}
