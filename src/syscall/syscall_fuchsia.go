@@ -391,7 +391,17 @@ func Seek(fd int, offset int64, whence int) (off int64, err error) {
 	fdsMu.Lock()
 	f := fds[fd-fdsOff]
 	fdsMu.Unlock()
-	return f.Seek(offset, whence)
+	off, err = f.Seek(offset, whence)
+	if err != nil {
+		if status, isStatus := err.(zx.Error); isStatus {
+			if status.Status == zx.ErrNotSupported {
+				if _, isPipe := f.(*fdio.Pipe); isPipe {
+					return off, ESPIPE
+				}
+			}
+		}
+	}
+	return off, err
 }
 
 func Close(fd int) (err error) {

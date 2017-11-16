@@ -206,6 +206,11 @@ func MustHaveLink(t testing.TB) {
 	}
 }
 
+// HasChmod reports whether the current system can use os.Chmod.
+func HasChmod() bool {
+	return runtime.GOOS != "fuchsia"
+}
+
 var flaky = flag.Bool("flaky", false, "run known-flaky tests too")
 
 func SkipFlaky(t testing.TB, issue int) {

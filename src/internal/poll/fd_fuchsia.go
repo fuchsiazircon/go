@@ -203,7 +203,7 @@ func (fd *FD) Seek(offset int64, whence int) (int64, error) {
 		return 0, err
 	}
 	defer fd.decref()
-	return fd.FDIO.Seek(offset, whence)
+	return syscall.Seek(fd.Sysfd, offset, whence)
 }
 
 // ReadDirent wraps syscall.ReadDirent.
