@@ -209,6 +209,17 @@ func main() {
 	copyfile(join(srcGoroot, "VERSION.cache"), join(dstGoroot, "VERSION.cache"))
 	copyfile(join(srcGoroot, "VERSION.cache"), join(dstGoroot, "VERSION"))
 
+	versionFile := join(dstGoroot, "VERSION")
+	if _, err := os.Stat(versionFile); err != nil {
+		if !os.IsNotExist(err) {
+			log.Fatal(err)
+		}
+		_, err := ioutil.WriteFile(versionFile, []byte("devel third_party/go fuchsia"))
+		if err != nil {
+			log.Fatal(err)
+		}
+	}
+
 	srcFiles, err := filepath.Glob(join(src, "*"))
 	if err != nil {
 		log.Fatalf("could not glob source files: %v", err)
