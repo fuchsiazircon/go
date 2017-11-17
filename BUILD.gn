@@ -11,6 +11,9 @@ if (current_toolchain == target_toolchain) {
   action("go_runtime_internal") {
     visibility = [ ":*" ]
 
+    zircon_out_dir = get_label_info("//build/zircon(//build/zircon/toolchain)", "target_out_dir")
+    zircon_build_dir = "$zircon_out_dir/build-$zircon_project"
+
     inputs = [ "makestdlib.go" ]
     outputs = [
       "$root_gen_dir/gostdlib.done",
@@ -23,7 +26,7 @@ if (current_toolchain == target_toolchain) {
       "-fuchsia-root",
       rebase_path("//."),
       "-zircon-build-dir",
-      rebase_path("//out/build-zircon/build-${zircon_project}"),
+      rebase_path(zircon_build_dir),
       "-depfile",
       rebase_path(depfile),
       "-root-out-dir",
