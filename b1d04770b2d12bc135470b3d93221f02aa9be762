@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "74e3716a_70ed700d",
+        "filename": "makefuchsia.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 5050
+      },
+      "writtenOn": "2017-11-17T09:23:21Z",
+      "side": 1,
+      "message": "It seems like this is only used to compute the path to //third_party/go/src, can we instead require the invoker to pass the path to go/src directly? That way this script would be independent of the location of go/src within the Fuchsia tree.",
+      "revId": "b1d04770b2d12bc135470b3d93221f02aa9be762",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    }
+  ]
+}
