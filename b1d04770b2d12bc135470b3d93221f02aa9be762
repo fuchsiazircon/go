@@ -16,6 +16,24 @@
       "revId": "b1d04770b2d12bc135470b3d93221f02aa9be762",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4ddfa2db_32563ffb",
+        "filename": "makefuchsia.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 5165
+      },
+      "writtenOn": "2017-11-17T13:54:01Z",
+      "side": 1,
+      "message": "Done.\n\nThere\u0027s a lot more cleanup (simplification) possible in this whole setup once garnet has successfully moved to 1.10.",
+      "parentUuid": "74e3716a_70ed700d",
+      "revId": "b1d04770b2d12bc135470b3d93221f02aa9be762",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
     }
   ]
 }
