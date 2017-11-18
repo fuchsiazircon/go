@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "52972ebc_8255a320",
+        "filename": "src/syscall/zx/fdio/vmo.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 52,
+      "author": {
+        "id": 5041
+      },
+      "writtenOn": "2017-11-18T17:53:39Z",
+      "side": 1,
+      "message": "Can we make this \"if off \u003e\u003d f.end\"? Otherwise we\u0027ll try calling f.h.Reed from an empty data buffer.",
+      "range": {
+        "startLine": 52,
+        "startChar": 8,
+        "endLine": 52,
+        "endChar": 9
+      },
+      "revId": "405eac5bcb486738445098e66abc48cd616e8829",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    }
+  ]
+}
