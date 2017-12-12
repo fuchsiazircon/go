@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "1b4958a0_79157989",
+        "filename": "src/syscall/zx/zxsocket/message.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 39,
+      "author": {
+        "id": 5041
+      },
+      "writtenOn": "2017-12-12T20:29:35Z",
+      "side": 1,
+      "message": "Which operations are needed by sockets? Shouldn\u0027t we remove the rest?",
+      "range": {
+        "startLine": 39,
+        "startChar": 1,
+        "endLine": 39,
+        "endChar": 9
+      },
+      "revId": "e3f50c07c6767ec2e68f785145dea8a7db4146b0",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2baa0778_8641ad72",
+        "filename": "src/syscall/zx/zxsocket/server.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 5041
+      },
+      "writtenOn": "2017-12-12T20:29:35Z",
+      "side": 1,
+      "message": "I\u0027m not sure this handler will work out-of-the-box. I think we should also identify if the ReadMsg operation should read via \"zx_socket_accept\" or \"zx_socket_read\", perhaps as an argument to Handler.\n\nI\u0027m a bit worried that by reusing so much channel/RIO-centric code, we\u0027re not capturing some of the complexities of the dual-purpose socket control flow.",
+      "range": {
+        "startLine": 22,
+        "startChar": 5,
+        "endLine": 22,
+        "endChar": 12
+      },
+      "revId": "e3f50c07c6767ec2e68f785145dea8a7db4146b0",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7fe91d55_7de7c60c",
+        "filename": "src/syscall/zx/zxsocket/server.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 45,
+      "author": {
+        "id": 5041
+      },
+      "writtenOn": "2017-12-12T20:29:35Z",
+      "side": 1,
+      "message": "This is unnecessary if we expect ReadMsg will just call socket_read, right? Same elsewhere.",
+      "range": {
+        "startLine": 45,
+        "startChar": 6,
+        "endLine": 45,
+        "endChar": 20
+      },
+      "revId": "e3f50c07c6767ec2e68f785145dea8a7db4146b0",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    }
+  ]
+}
