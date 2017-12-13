@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "18324688_a604540d",
+        "filename": "src/syscall/zx/zxsocket/message.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 39,
+      "author": {
+        "id": 9210
+      },
+      "writtenOn": "2017-12-13T21:15:14Z",
+      "side": 1,
+      "message": "Done. (I just removed everything and I\u0027m using fdio constants for now.)",
+      "parentUuid": "1b4958a0_79157989",
+      "range": {
+        "startLine": 39,
+        "startChar": 1,
+        "endLine": 39,
+        "endChar": 9
+      },
+      "revId": "e3f50c07c6767ec2e68f785145dea8a7db4146b0",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "2baa0778_8641ad72",
         "filename": "src/syscall/zx/zxsocket/server.go",
         "patchSetId": 1
@@ -48,6 +72,30 @@
     },
     {
       "key": {
+        "uuid": "24c0894c_2052a356",
+        "filename": "src/syscall/zx/zxsocket/server.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 9210
+      },
+      "writtenOn": "2017-12-13T21:15:14Z",
+      "side": 1,
+      "message": "Agreed. This is just a first pass, so I expect this to change as I add support for other operations. For now, this works enough to support getaddrinfo().",
+      "parentUuid": "2baa0778_8641ad72",
+      "range": {
+        "startLine": 22,
+        "startChar": 5,
+        "endLine": 22,
+        "endChar": 12
+      },
+      "revId": "e3f50c07c6767ec2e68f785145dea8a7db4146b0",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "7fe91d55_7de7c60c",
         "filename": "src/syscall/zx/zxsocket/server.go",
         "patchSetId": 1
@@ -68,6 +116,30 @@
       "revId": "e3f50c07c6767ec2e68f785145dea8a7db4146b0",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "68bb8aed_f7152710",
+        "filename": "src/syscall/zx/zxsocket/server.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 45,
+      "author": {
+        "id": 9210
+      },
+      "writtenOn": "2017-12-13T21:15:14Z",
+      "side": 1,
+      "message": "See above.",
+      "parentUuid": "7fe91d55_7de7c60c",
+      "range": {
+        "startLine": 45,
+        "startChar": 6,
+        "endLine": 45,
+        "endChar": 20
+      },
+      "revId": "e3f50c07c6767ec2e68f785145dea8a7db4146b0",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
     }
   ]
 }
