@@ -22,6 +22,30 @@
       "revId": "760d5790b482b03b8674ebfac22fdece753e6eaf",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5ccb392f_30577d58",
+        "filename": "makefuchsia.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 5050
+      },
+      "writtenOn": "2017-12-14T05:11:48Z",
+      "side": 1,
+      "message": "That matches my recent experience. While testing https://fuchsia-review.googlesource.com/c/buildtools/+/94836, my Go checkout got into an inconsistent state with broken symlink which totally broke the build. I had to nuke out/*, third_party/go and buildtools/linux-x64/go to get back to a working state. The errors I was getting during the build matched the ones we\u0027re seeing occasionally on bots (e.g. when building BoringSSL).",
+      "parentUuid": "0575f835_6b0b4328",
+      "range": {
+        "startLine": 8,
+        "startChar": 0,
+        "endLine": 12,
+        "endChar": 30
+      },
+      "revId": "760d5790b482b03b8674ebfac22fdece753e6eaf",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
     }
   ]
 }
