@@ -46,6 +46,30 @@
       "revId": "760d5790b482b03b8674ebfac22fdece753e6eaf",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "375ff7fd_9854c1da",
+        "filename": "makefuchsia.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 5165
+      },
+      "writtenOn": "2017-12-14T23:16:51Z",
+      "side": 1,
+      "message": "I\u0027ve modified this script to look for any files in the destination goroot that are not present in the source goroot, and delete them. I believe this is equivalent to what you\u0027re asking for.\n\n(I don\u0027t want to nuke the entire goroot because it slows down working on packages in the Go stdlib even more. With this it\u0027s only 3-4s to modify src/net and then gn build the network stack and a network client program and run fuchsia. Removing everything and running make turns that into a 60s+ turnaround.)",
+      "parentUuid": "5ccb392f_30577d58",
+      "range": {
+        "startLine": 8,
+        "startChar": 0,
+        "endLine": 12,
+        "endChar": 30
+      },
+      "revId": "760d5790b482b03b8674ebfac22fdece753e6eaf",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
     }
   ]
 }
