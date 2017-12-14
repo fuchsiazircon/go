@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "0737a976_bd3f2699",
+        "filename": "src/syscall/zx/zxsocket/message.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 5041
+      },
+      "writtenOn": "2017-12-14T19:04:18Z",
+      "side": 1,
+      "message": "We should probably just be using the FDIO versions directly of these two constants, since they exist within the shared part of the header.",
+      "range": {
+        "startLine": 22,
+        "startChar": 0,
+        "endLine": 27,
+        "endChar": 22
+      },
+      "revId": "6fac269698551811ca733dcb498cd966988c4273",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    }
+  ]
+}
