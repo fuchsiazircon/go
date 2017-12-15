@@ -93,6 +93,30 @@
       "revId": "55d1a7d41262b67776eb4900d84f3c324a3a6fbe",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "a866497f_5ae8056b",
+        "filename": "makefuchsia.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 266,
+      "author": {
+        "id": 5050
+      },
+      "writtenOn": "2017-12-15T02:40:32Z",
+      "side": 1,
+      "message": "Ah, ignore me I was reading this as invoking \"env GOROOT\" and forgot about the go bit.",
+      "parentUuid": "3854df0f_090c14ef",
+      "range": {
+        "startLine": 266,
+        "startChar": 71,
+        "endLine": 266,
+        "endChar": 86
+      },
+      "revId": "55d1a7d41262b67776eb4900d84f3c324a3a6fbe",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
     }
   ]
 }
