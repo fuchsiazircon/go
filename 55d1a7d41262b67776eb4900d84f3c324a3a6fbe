@@ -45,6 +45,54 @@
       "revId": "55d1a7d41262b67776eb4900d84f3c324a3a6fbe",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3854df0f_090c14ef",
+        "filename": "makefuchsia.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 266,
+      "author": {
+        "id": 5165
+      },
+      "writtenOn": "2017-12-15T02:29:47Z",
+      "side": 1,
+      "message": "I don\u0027t understand what you mean. I\u0027m calling the command \"go env GOROOT\" and using its output to set an env var on the next command.",
+      "parentUuid": "0409f360_adaabc8b",
+      "range": {
+        "startLine": 266,
+        "startChar": 71,
+        "endLine": 266,
+        "endChar": 86
+      },
+      "revId": "55d1a7d41262b67776eb4900d84f3c324a3a6fbe",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "5451ef87_bfdc3173",
+        "filename": "makefuchsia.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 266,
+      "author": {
+        "id": 5165
+      },
+      "writtenOn": "2017-12-15T02:29:47Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "bdc41870_350c0fef",
+      "range": {
+        "startLine": 266,
+        "startChar": 48,
+        "endLine": 266,
+        "endChar": 67
+      },
+      "revId": "55d1a7d41262b67776eb4900d84f3c324a3a6fbe",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
     }
   ]
 }
