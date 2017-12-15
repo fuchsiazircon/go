@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "bdc41870_350c0fef",
+        "filename": "makefuchsia.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 266,
+      "author": {
+        "id": 5050
+      },
+      "writtenOn": "2017-12-15T02:21:08Z",
+      "side": 1,
+      "message": "Could we pass this in through a flag? We\u0027re generally trying to avoid hardcoding paths to various pieces of infrastructure (especially when it\u0027s across repositories).",
+      "range": {
+        "startLine": 266,
+        "startChar": 48,
+        "endLine": 266,
+        "endChar": 67
+      },
+      "revId": "55d1a7d41262b67776eb4900d84f3c324a3a6fbe",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0409f360_adaabc8b",
+        "filename": "makefuchsia.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 266,
+      "author": {
+        "id": 5050
+      },
+      "writtenOn": "2017-12-15T02:21:08Z",
+      "side": 1,
+      "message": "Wouldn\u0027t it be better to set this in Cmd.Env?",
+      "range": {
+        "startLine": 266,
+        "startChar": 71,
+        "endLine": 266,
+        "endChar": 86
+      },
+      "revId": "55d1a7d41262b67776eb4900d84f3c324a3a6fbe",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    }
+  ]
+}
