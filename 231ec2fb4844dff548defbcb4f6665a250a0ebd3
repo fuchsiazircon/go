@@ -1,0 +1,96 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "ef962b98_dcc5b0ac",
+        "filename": "src/syscall/zx/fdio/message.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 102,
+      "author": {
+        "id": 9195
+      },
+      "writtenOn": "2018-01-04T01:20:17Z",
+      "side": 1,
+      "message": "it is typically style in Go to uppercase acronyms, but I hold no strict opinion on whether that\u0027s really necessary here.",
+      "range": {
+        "startLine": 102,
+        "startChar": 1,
+        "endLine": 102,
+        "endChar": 5
+      },
+      "revId": "231ec2fb4844dff548defbcb4f6665a250a0ebd3",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c413e57d_aac6526c",
+        "filename": "src/syscall/zx/fdio/message.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 102,
+      "author": {
+        "id": 9195
+      },
+      "writtenOn": "2018-01-04T01:20:17Z",
+      "side": 1,
+      "message": "txid is publicly accessible unlike the other fields in this struct - why?",
+      "range": {
+        "startLine": 102,
+        "startChar": 0,
+        "endLine": 102,
+        "endChar": 17
+      },
+      "revId": "231ec2fb4844dff548defbcb4f6665a250a0ebd3",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "03359298_93d6c8bf",
+        "filename": "src/syscall/zx/fdio/message.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 104,
+      "author": {
+        "id": 9195
+      },
+      "writtenOn": "2018-01-04T01:20:17Z",
+      "side": 1,
+      "message": "there\u0027s no getter/setter for flags, is this intentional?",
+      "range": {
+        "startLine": 104,
+        "startChar": 0,
+        "endLine": 104,
+        "endChar": 17
+      },
+      "revId": "231ec2fb4844dff548defbcb4f6665a250a0ebd3",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2c078705_7d26e97b",
+        "filename": "src/syscall/zx/fdio/message.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 105,
+      "author": {
+        "id": 9195
+      },
+      "writtenOn": "2018-01-04T01:20:17Z",
+      "side": 1,
+      "message": "formatting",
+      "range": {
+        "startLine": 105,
+        "startChar": 0,
+        "endLine": 105,
+        "endChar": 13
+      },
+      "revId": "231ec2fb4844dff548defbcb4f6665a250a0ebd3",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    }
+  ]
+}
