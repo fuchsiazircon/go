@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "dbdb5a3a_794b854d",
+        "filename": "src/syscall/zx/fdio/message.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 72,
+      "author": {
+        "id": 5041
+      },
+      "writtenOn": "2018-01-05T17:24:22Z",
+      "side": 1,
+      "message": "It distinguishes this operation from \"OpOpen\".\n\n\"OpOpen\" is a request operation from client --\u003e server, asking to open a node.\n\n\"OpOnOpen\" is an event operation, sent unsolicited, from server --\u003e client, providing information about a node. It is the result of \"Open\", but is not sent on the same channel that sent the \"OpOpen\" request.\n\nZircon uses the same language: https://fuchsia-review.googlesource.com/c/zircon/+/86586/22/system/ulib/fdio/include/fdio/remoteio.h",
+      "parentUuid": "cb831963_71eb9d58",
+      "range": {
+        "startLine": 72,
+        "startChar": 3,
+        "endLine": 72,
+        "endChar": 5
+      },
+      "revId": "231ec2fb4844dff548defbcb4f6665a250a0ebd3",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "ef962b98_dcc5b0ac",
         "filename": "src/syscall/zx/fdio/message.go",
         "patchSetId": 2
@@ -71,6 +95,54 @@
     },
     {
       "key": {
+        "uuid": "f2b95175_5ab67866",
+        "filename": "src/syscall/zx/fdio/message.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 102,
+      "author": {
+        "id": 5041
+      },
+      "writtenOn": "2018-01-05T17:24:22Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "ef962b98_dcc5b0ac",
+      "range": {
+        "startLine": 102,
+        "startChar": 1,
+        "endLine": 102,
+        "endChar": 5
+      },
+      "revId": "231ec2fb4844dff548defbcb4f6665a250a0ebd3",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "82b91e8d_3b8ba019",
+        "filename": "src/syscall/zx/fdio/message.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 102,
+      "author": {
+        "id": 5041
+      },
+      "writtenOn": "2018-01-05T17:24:22Z",
+      "side": 1,
+      "message": "For RIO messages, op also encodes the number of handles expected, so it must be modified before being accessed.\n\n\"flags\" and \"reserved0\" are unused, so they are set to private by default.\n\n\"Txid\", however, can (and is) used directly since it is not modified in any way before being get/set.",
+      "parentUuid": "c413e57d_aac6526c",
+      "range": {
+        "startLine": 102,
+        "startChar": 0,
+        "endLine": 102,
+        "endChar": 17
+      },
+      "revId": "231ec2fb4844dff548defbcb4f6665a250a0ebd3",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "03359298_93d6c8bf",
         "filename": "src/syscall/zx/fdio/message.go",
         "patchSetId": 2
@@ -94,6 +166,30 @@
     },
     {
       "key": {
+        "uuid": "8d21d088_85d2ff7f",
+        "filename": "src/syscall/zx/fdio/message.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 104,
+      "author": {
+        "id": 5041
+      },
+      "writtenOn": "2018-01-05T17:24:22Z",
+      "side": 1,
+      "message": "The flags field is specified as part of the FIDL2 spec, but is currently not being used. Until there is a known use, I\u0027ve left it as private.",
+      "parentUuid": "03359298_93d6c8bf",
+      "range": {
+        "startLine": 104,
+        "startChar": 0,
+        "endLine": 104,
+        "endChar": 17
+      },
+      "revId": "231ec2fb4844dff548defbcb4f6665a250a0ebd3",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "2c078705_7d26e97b",
         "filename": "src/syscall/zx/fdio/message.go",
         "patchSetId": 2
@@ -114,6 +210,30 @@
       "revId": "231ec2fb4844dff548defbcb4f6665a250a0ebd3",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "79740302_72907fb9",
+        "filename": "src/syscall/zx/fdio/message.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 105,
+      "author": {
+        "id": 5041
+      },
+      "writtenOn": "2018-01-05T17:24:22Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "2c078705_7d26e97b",
+      "range": {
+        "startLine": 105,
+        "startChar": 0,
+        "endLine": 105,
+        "endChar": 13
+      },
+      "revId": "231ec2fb4844dff548defbcb4f6665a250a0ebd3",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
     }
   ]
 }
