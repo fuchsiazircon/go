@@ -314,6 +314,8 @@ func typeSize(t zirconType) int {
 		panic("cannot pass zx_process_info_t")
 	case zx_exception_status_t, zx_exception_behaviour_t:
 		return 4
+	case zx_system_powerctl_arg_t:
+		return 10 // alignment?
 	default:
 		panic(fmt.Sprintf("UNKNOWN(%s)", t.named))
 	}
@@ -388,6 +390,8 @@ func printGoType(buf *bytes.Buffer, t zirconType) {
 		fmt.Fprint(buf, "ChannelCallArgs")
 	case zx_fifo_state_t:
 		fmt.Fprint(buf, "FIFOState")
+	case zx_system_powerctl_arg_t:
+		fmt.Fprint(buf, "interface{}")
 	default:
 		panic(fmt.Sprintf("UNKNOWN type: %s", t.named))
 	}
@@ -629,7 +633,12 @@ func (p *parser) nextIdent() string {
 	for isLetter(p.r) || isNumber(p.r) {
 		p.nextRune()
 	}
-	return string(p.buf[off : p.off-1])
+	r := string(p.buf[off : p.off-1])
+	if r == "type" {
+		// "type" is a reserved word in Go.
+		return "typ"
+	}
+	return r
 }
 
 func (p *parser) nextNumber() string {
@@ -790,6 +799,7 @@ const (
 	zx_rrec_t
 	zx_channel_call_args_t
 	zx_fifo_state_t
+	zx_system_powerctl_arg_t
 )
 
 var zirconTypeNamedStr = map[string]zirconTypeNamed{
@@ -827,6 +837,7 @@ var zirconTypeNamedStr = map[string]zirconTypeNamed{
 	"zx_rrec_t":                zx_rrec_t,
 	"zx_channel_call_args_t":   zx_channel_call_args_t,
 	"zx_fifo_state_t":          zx_fifo_state_t,
+	"zx_system_powerctl_arg_t": zx_system_powerctl_arg_t,
 	// TODO(smklein): Remove the following temporary types. They could be blacklisted, but this is
 	// easier.
 	"zx_cache_policy_t":      zx_int,
