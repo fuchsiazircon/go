@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "14e66b7b_f247b52b",
+        "filename": "src/syscall/zx/mkfuchsia.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 318,
+      "author": {
+        "id": 5030
+      },
+      "writtenOn": "2018-01-10T21:35:14Z",
+      "side": 1,
+      "message": "this comment is a big vague - is there a question here that you think you need to resolve before landing, or a TODO to look at later, or an action item for someone else? if there\u0027s something unresolved here i think you should like to a jira ticket with details on what actions need to be taken\n\ndo we need to map this syscall through? do we have any Go programs that want to call it? it\u0027s not even documented (currently)",
+      "range": {
+        "startLine": 318,
+        "startChar": 15,
+        "endLine": 318,
+        "endChar": 25
+      },
+      "revId": "cfb0c9b1d03455e5dc941ca3e31bc722c80367fb",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    }
+  ]
+}
