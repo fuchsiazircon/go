@@ -22,6 +22,30 @@
       "revId": "cfb0c9b1d03455e5dc941ca3e31bc722c80367fb",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "f29bd830_49b57b63",
+        "filename": "src/syscall/zx/mkfuchsia.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 318,
+      "author": {
+        "id": 9210
+      },
+      "writtenOn": "2018-01-10T21:59:45Z",
+      "side": 1,
+      "message": "We don\u0027t need to map it. I was just attempting to make the compiler happy. Is there a better policy for this situation? I see a bunch of types mapped to zx_int at the end of the file - I\u0027ll try that instead.",
+      "parentUuid": "14e66b7b_f247b52b",
+      "range": {
+        "startLine": 318,
+        "startChar": 15,
+        "endLine": 318,
+        "endChar": 25
+      },
+      "revId": "cfb0c9b1d03455e5dc941ca3e31bc722c80367fb",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
     }
   ]
 }
