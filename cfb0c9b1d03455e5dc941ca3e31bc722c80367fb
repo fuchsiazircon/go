@@ -46,6 +46,30 @@
       "revId": "cfb0c9b1d03455e5dc941ca3e31bc722c80367fb",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "fd6728b7_68c15eb1",
+        "filename": "src/syscall/zx/mkfuchsia.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 318,
+      "author": {
+        "id": 5030
+      },
+      "writtenOn": "2018-01-10T22:14:43Z",
+      "side": 1,
+      "message": "i\u0027m not sure about policy - in the past I\u0027ve skipped generation for syscalls that seemed difficult to map cleanly and not necessarily needed in the short term",
+      "parentUuid": "f29bd830_49b57b63",
+      "range": {
+        "startLine": 318,
+        "startChar": 15,
+        "endLine": 318,
+        "endChar": 25
+      },
+      "revId": "cfb0c9b1d03455e5dc941ca3e31bc722c80367fb",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
     }
   ]
 }
