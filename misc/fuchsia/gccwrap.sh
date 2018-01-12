@@ -6,15 +6,9 @@ if [ -z "${ZIRCON}" ]; then
 	exit 1
 fi
 
-# TODO(mcgrathr): Remove this fallback when everything has percolated through
-# to passing sysroot instead of build-dir.
-if [ -z "$ZIRCON_SYSROOT" -a -n "$ZIRCON_BUILD_DIR" ]; then
-	ZIRCON_SYSROOT="${ZIRCON_BUILD_DIR}/sysroot"
-fi
-
-zirconsysroot="${ZIRCON_SYSROOT}"
-if [ -z "${zirconsysroot}" ]; then
-	echo "gccwrap.sh: missing ZIRCON_SYSROOT env variable" >&2
+zirconsdk="${ZIRCON_SDK}"
+if [ -z "${zirconsdk}" ]; then
+	echo "gccwrap.sh: missing ZIRCON_SDK env variable" >&2
 	exit 1
 fi
 
@@ -37,14 +31,25 @@ do
 	fi
 done
 
+zirconpkg="$zirconsdk/pkg"
+
 if ! $compiler; then
-	extra_args="-lc $zirconsysroot/lib/Scrt1.o $zirconsysroot/../system/ulib/zircon/libzircon.so.abi"
+	extra_args="-lc $zirconpkg/sysroot/lib/Scrt1.o $zirconpkg/sysroot/lib/libzircon.so"
 fi
 
+includepaths=
+searchpaths=
+packages=(sysroot fdio fs-management launchpad)
+for package in "${packages[@]}"
+do
+	includepaths="$includepaths -I$zirconpkg/$package/include"
+	searchpaths="$searchpaths -L$zirconpkg/$package/lib"
+done
+
 exec $gccbin \
-	--sysroot=$zirconsysroot \
-	-I$zirconsysroot/include \
-	-L$zirconsysroot/lib \
+	--sysroot=$zirconpkg/sysroot \
+	$includepaths \
+	$searchpaths \
 	-nostdlib \
 	-fuse-ld=gold \
 	-fno-use-linker-plugin \
