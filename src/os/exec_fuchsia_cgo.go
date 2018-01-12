@@ -6,7 +6,6 @@
 
 package os
 
-// #cgo fuchsia LDFLAGS: -llaunchpad
 // #include <launchpad/launchpad.h>
 // #include <launchpad/vmo.h>
 // #include <zircon/process.h>

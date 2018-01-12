@@ -7,7 +7,6 @@
 
 package mxc
 
-// #cgo fuchsia LDFLAGS: -lfdio
 // #include <zircon/types.h>
 // #include <zircon/syscalls.h>
 // #include <stdlib.h>

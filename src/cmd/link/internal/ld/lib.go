@@ -1208,7 +1208,7 @@ func (l *Link) hostlink() {
 		argv = append(argv, peimporteddlls()...)
 	}
 	if Headtype == obj.Hfuchsia && strings.Contains(argv[0], "clang") {
-		argv = append(argv, "-lzircon", "-lfdio")
+		argv = append(argv, "-lzircon")
 	}
 
 	if l.Debugvlog != 0 {

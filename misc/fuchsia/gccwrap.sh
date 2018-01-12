@@ -18,6 +18,18 @@ if [ -z "${zirconsysroot}" ]; then
 	exit 1
 fi
 
+if [ -z "${ZIRCON_INCLUDES}" ]; then
+	echo "gccwrap.sh: missing ZIRCON_INCLUDES env variable" >&2
+	exit 1
+fi
+zirconincludes="${ZIRCON_INCLUDES}"
+
+if [ -z "${ZIRCON_LIBS}" ]; then
+	echo "gccwrap.sh: missing ZIRCON_LIBS env variable" >&2
+	exit 1
+fi
+zirconlibs="${ZIRCON_LIBS}"
+
 if [ "$GOARCH" == "amd64" ]; then
 	gccbin="$ZIRCON/prebuilt/downloads/x86_64-elf-6.3.0-$(uname)-x86_64/bin/x86_64-elf-gcc"
 elif [ "$GOARCH" == "arm64" ]; then
@@ -38,12 +50,25 @@ do
 done
 
 if ! $compiler; then
-	extra_args="-lc $zirconsysroot/lib/Scrt1.o $zirconsysroot/../system/ulib/zircon/libzircon.so.abi"
+	extra_args="-lc $zirconsysroot/lib/Scrt1.o $zirconsysroot/lib/libzircon.so"
+	IFS=',' read -r -a libs <<< "$zirconlibs"
+	for lib in "${libs[@]}"
+	do
+		extra_args="${extra_args} ${lib}"
+	done
 fi
+
+IFS=',' read -r -a include_list <<< "$zirconincludes"
+extra_includes=""
+for include in "${include_list[@]}"
+do
+	extra_includes="${extra_includes} -I${include}"
+done
 
 exec $gccbin \
 	--sysroot=$zirconsysroot \
 	-I$zirconsysroot/include \
+	$extra_includes \
 	-L$zirconsysroot/lib \
 	-nostdlib \
 	-fuse-ld=gold \
