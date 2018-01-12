@@ -16,6 +16,24 @@
       "revId": "63c25afff500bad8cc92f2242f53edf51f8df9b3",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "f255a0b7_ab0dc7d7",
+        "filename": "BUILD.gn",
+        "patchSetId": 1
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 9195
+      },
+      "writtenOn": "2018-01-12T19:48:38Z",
+      "side": 1,
+      "message": "I don\u0027t think this will be what we want, because when updating things, the go script is run outside of the GN build, which is easier for development.",
+      "parentUuid": "9bfc6ac8_4f6b2423",
+      "revId": "63c25afff500bad8cc92f2242f53edf51f8df9b3",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
     }
   ]
 }
