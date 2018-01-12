@@ -52,6 +52,24 @@
       "revId": "63c25afff500bad8cc92f2242f53edf51f8df9b3",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "74eff454_4ebecf13",
+        "filename": "BUILD.gn",
+        "patchSetId": 1
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 5113
+      },
+      "writtenOn": "2018-01-12T23:39:18Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b717cf12_5a5c57a2",
+      "revId": "63c25afff500bad8cc92f2242f53edf51f8df9b3",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
     }
   ]
 }
