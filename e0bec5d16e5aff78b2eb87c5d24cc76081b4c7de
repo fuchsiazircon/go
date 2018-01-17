@@ -2,6 +2,29 @@
   "comments": [
     {
       "key": {
+        "uuid": "f48bd5d1_13f5372c",
+        "filename": "BUILD.gn",
+        "patchSetId": 3
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 9195
+      },
+      "writtenOn": "2018-01-17T21:16:47Z",
+      "side": 1,
+      "message": "I mentioned this to David, but he\u0027s away. This builds a set of host binaries into $root_out_dir. I think we may want to consider moving these into gen or better into the host tools path.",
+      "range": {
+        "startLine": 11,
+        "startChar": 0,
+        "endLine": 11,
+        "endChar": 36
+      },
+      "revId": "e0bec5d16e5aff78b2eb87c5d24cc76081b4c7de",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "96c132b3_51c3f6e5",
         "filename": "src/os/exec_fuchsia_cgo.go",
         "patchSetId": 3

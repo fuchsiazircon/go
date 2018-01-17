@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "8d7d063a_81cc2034",
+        "filename": "src/os/exec_fuchsia_cgo.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 9195
+      },
+      "writtenOn": "2018-01-17T21:16:47Z",
+      "side": 0,
+      "message": "this file references launchpad symbols, so this flag should remain",
+      "range": {
+        "startLine": 9,
+        "startChar": 0,
+        "endLine": 9,
+        "endChar": 36
+      },
+      "revId": "f8b939d1b6bfa7065fd1adb455cb411cb11a6339",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8eb50055_37d3d56b",
+        "filename": "src/syscall/zx/fdio/mxc/mxc_cgo.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 9195
+      },
+      "writtenOn": "2018-01-17T21:16:47Z",
+      "side": 0,
+      "message": "This file references fdio symbols, this flag should be retained.",
+      "range": {
+        "startLine": 10,
+        "startChar": 0,
+        "endLine": 10,
+        "endChar": 31
+      },
+      "revId": "f8b939d1b6bfa7065fd1adb455cb411cb11a6339",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    }
+  ]
+}
