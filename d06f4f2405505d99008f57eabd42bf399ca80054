@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "1cab7bc4_c599a431",
+        "filename": "misc/fuchsia/gccwrap.sh",
+        "patchSetId": 4
+      },
+      "lineNbr": 42,
+      "author": {
+        "id": 5050
+      },
+      "writtenOn": "2018-01-28T03:40:19Z",
+      "side": 1,
+      "message": "If we\u0027re going to treat sysroot as package, we shouldn\u0027t be calling it a \"sysroot\". Standard definition of sysroot is \"the root directory where headers and libraries are located\" which is not the case anymore, now it\u0027s just a package like any other, calling it \"sysroot\" is misleading. In our case sysroot would be an amalgamation of all packages.",
+      "range": {
+        "startLine": 42,
+        "startChar": 10,
+        "endLine": 42,
+        "endChar": 17
+      },
+      "revId": "d06f4f2405505d99008f57eabd42bf399ca80054",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    }
+  ]
+}
