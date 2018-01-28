@@ -46,6 +46,30 @@
       "revId": "d06f4f2405505d99008f57eabd42bf399ca80054",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a093df13_90bb0bdf",
+        "filename": "misc/fuchsia/gccwrap.sh",
+        "patchSetId": 4
+      },
+      "lineNbr": 42,
+      "author": {
+        "id": 5050
+      },
+      "writtenOn": "2018-01-28T03:47:18Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "49caca6c_9f83c284",
+      "range": {
+        "startLine": 42,
+        "startChar": 10,
+        "endLine": 42,
+        "endChar": 17
+      },
+      "revId": "d06f4f2405505d99008f57eabd42bf399ca80054",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
     }
   ]
 }
