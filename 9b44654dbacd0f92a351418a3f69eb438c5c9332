@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "23fdcb15_b66e47cb",
+        "filename": "misc/fuchsia/gccwrap.sh",
+        "patchSetId": 1
+      },
+      "lineNbr": 41,
+      "author": {
+        "id": 5113
+      },
+      "writtenOn": "2018-02-01T01:08:56Z",
+      "side": 1,
+      "message": "I tried removing these but they are needed, so I just updated the path to libzircon.",
+      "revId": "9b44654dbacd0f92a351418a3f69eb438c5c9332",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    }
+  ]
+}
