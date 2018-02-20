@@ -20,6 +20,7 @@ if (current_toolchain == target_toolchain) {
     inputs = copied_files
     inputs += [
       "makefuchsia.go",
+      "src/os/os_test.go",
     ]
 
     outputs = [
@@ -65,6 +66,10 @@ group("go_runtime") {
 
 go_test("go_os_test") {
   gopackage = "os"
+
+  deps = [
+    ":go_runtime",
+  ]
 }
 
 package("go_stdlib_tests") {
