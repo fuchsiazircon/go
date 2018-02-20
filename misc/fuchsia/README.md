@@ -1,33 +1,26 @@
 Go on Fuchsia
 =========
 
-To build a toolchain on Linux for Fuchsia, first follow the
-instructions on
+The Fuchsia Go compiler uses a two-step build, where the "bootstrap" Go in
+`buildtools` is used to build the actual Go compiler used in Fuchsia.
 
-  https://fuchsia.googlesource.com/manifest/
+To build a toolchain on Linux for Fuchsia, use the standard build commands
+via the `fx` tool:
 
-Then,
-* Set the SDK environment variable to the location of the Fuchsia SDK:
-  If you downloaded fuchsia to your ${HOME} directory:
+  TODO replace this url:
   ```
-  export SDK=${HOME}/fuchsia/buildtools
+  scripts/fx set [x86-64 || aarch64]
+  scripts/fx full-build
   ```
+  The resulting Go compiler will be placed in `${FUCHSIA_BUILD_DIR}/goroot`.
+  
+  However, there are some extra environment variables that need to be set to
+  use the compiler effectively, which are automatically set by `fx set`. So,
+  use the `fx go build` command to build with the Go compiler.
 
-* Identify where a host version of go exists, with:
+* For instance, to build a program, junk.go in go/src, use:
   ```
-  export GOROOT_BOOTSTRAP=`path to directory containing go`
-  ```
-  On my machine, `which go` returned /usr/lib/golang/bin/go, so I set
-  GOROOT_BOOTSTRAP=/usr/lib/golang/
-
-* Build Go in `fuchsia/third_party/go/src` using
-  ```
-  GOOS=fuchsia CC_FOR_TARGET=../misc/fuchsia/clangwrap.sh ./make.bash
-  ```
-
-* To build a program, junk.go in go/src, use:
-  ```
-  GOOS=fuchsia ../bin/go build junk.go
+  scripts/fx go build go/src/junk.go
   ```
   This program can be put in a bootfs and run on qemu with:
   ```
@@ -35,13 +28,3 @@ Then,
   fuchsia/buildtools/mkbootfs -o junk.bootfs junk.manifest
   ./scripts/run-zircon-x86-64 -x path/to/fuchsia/third_party/go/src/junk.bootfs
   ```
-  A cgo variant can be build by adding CGO_ENABLED=1 to both
-  the make.bash command and the go build command.
-
-* To build a program using just the zircon prebuild toolchain
-  (useful for debugging if the fuchsia sysroot is out of sync
-  with your zircon) set the environment variable ZIRCON to
-  the location of your zircon and build with the gccwrap.sh
-  script:
-  ```
-  ZIRCON=$HOME/zircon CGO_ENABLED=1 CC_FOR_TARGET=$(pwd)/../misc/fuchsia/gccwrap.sh GOOS=fuchsia ./make.bash
