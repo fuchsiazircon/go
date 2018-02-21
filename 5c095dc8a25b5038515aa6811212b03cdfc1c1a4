@@ -1,0 +1,96 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "4c6a355e_bd148480",
+        "filename": "src/syscall/zx/fdio/fdio.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 60,
+      "author": {
+        "id": 9195
+      },
+      "writtenOn": "2018-02-21T00:44:28Z",
+      "side": 1,
+      "message": "What\u0027s the difference between socket and socketconnected?",
+      "range": {
+        "startLine": 60,
+        "startChar": 0,
+        "endLine": 60,
+        "endChar": 24
+      },
+      "revId": "5c095dc8a25b5038515aa6811212b03cdfc1c1a4",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4cf5d834_fa21821e",
+        "filename": "src/syscall/zx/fdio/message.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 251,
+      "author": {
+        "id": 9195
+      },
+      "writtenOn": "2018-02-21T00:44:28Z",
+      "side": 1,
+      "message": "Does this actually work if you don\u0027t set r?",
+      "range": {
+        "startLine": 251,
+        "startChar": 0,
+        "endLine": 251,
+        "endChar": 20
+      },
+      "revId": "5c095dc8a25b5038515aa6811212b03cdfc1c1a4",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1dbac383_8b9367fc",
+        "filename": "src/syscall/zx/fdio/message.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 259,
+      "author": {
+        "id": 9195
+      },
+      "writtenOn": "2018-02-21T00:44:28Z",
+      "side": 1,
+      "message": "zx/fdio.",
+      "range": {
+        "startLine": 259,
+        "startChar": 10,
+        "endLine": 259,
+        "endChar": 11
+      },
+      "revId": "5c095dc8a25b5038515aa6811212b03cdfc1c1a4",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "38cf79c9_f9a023cd",
+        "filename": "src/syscall/zx/fdio/message.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 305,
+      "author": {
+        "id": 9195
+      },
+      "writtenOn": "2018-02-21T00:44:28Z",
+      "side": 1,
+      "message": "println(\"zx/fdio.RioDescription.Read: unknown protocol\")",
+      "range": {
+        "startLine": 305,
+        "startChar": 0,
+        "endLine": 305,
+        "endChar": 32
+      },
+      "revId": "5c095dc8a25b5038515aa6811212b03cdfc1c1a4",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    }
+  ]
+}
