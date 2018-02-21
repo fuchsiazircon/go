@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "f1b870d8_ecef59f1",
+        "filename": "src/syscall/zx/fdio/fdio.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 60,
+      "author": {
+        "id": 5041
+      },
+      "writtenOn": "2018-02-21T02:02:01Z",
+      "side": 1,
+      "message": "\"ProtocolSocket\" implies a control channel which may or may not have a corresponding socket handle. It may be a control channel which has not yet acquired a socket.\n\n\"ProtocolSocketConnected\" implies the socket handle has been acquired. It is not yet in use in Go, but it is in use in Zircon, where a socket fd may be backed by a socket handle without a control channel (see https://fuchsia.atlassian.net/browse/ZX-1134 for more context).\n\nComment added.",
+      "parentUuid": "4c6a355e_bd148480",
+      "range": {
+        "startLine": 60,
+        "startChar": 0,
+        "endLine": 60,
+        "endChar": 24
+      },
+      "revId": "5c095dc8a25b5038515aa6811212b03cdfc1c1a4",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "4cf5d834_fa21821e",
         "filename": "src/syscall/zx/fdio/message.go",
         "patchSetId": 2
@@ -45,6 +69,30 @@
       "revId": "5c095dc8a25b5038515aa6811212b03cdfc1c1a4",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9218d157_c0fa89ca",
+        "filename": "src/syscall/zx/fdio/message.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 251,
+      "author": {
+        "id": 5041
+      },
+      "writtenOn": "2018-02-21T02:02:01Z",
+      "side": 1,
+      "message": "Yes:\n\nhttps://play.golang.org/p/LHjPpEDDQ_K",
+      "parentUuid": "4cf5d834_fa21821e",
+      "range": {
+        "startLine": 251,
+        "startChar": 0,
+        "endLine": 251,
+        "endChar": 20
+      },
+      "revId": "5c095dc8a25b5038515aa6811212b03cdfc1c1a4",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
     },
     {
       "key": {
@@ -71,6 +119,30 @@
     },
     {
       "key": {
+        "uuid": "bc28cd9e_d286d9dc",
+        "filename": "src/syscall/zx/fdio/message.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 259,
+      "author": {
+        "id": 5041
+      },
+      "writtenOn": "2018-02-21T02:02:01Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1dbac383_8b9367fc",
+      "range": {
+        "startLine": 259,
+        "startChar": 10,
+        "endLine": 259,
+        "endChar": 11
+      },
+      "revId": "5c095dc8a25b5038515aa6811212b03cdfc1c1a4",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "38cf79c9_f9a023cd",
         "filename": "src/syscall/zx/fdio/message.go",
         "patchSetId": 2
@@ -91,6 +163,30 @@
       "revId": "5c095dc8a25b5038515aa6811212b03cdfc1c1a4",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "dd6d9b0e_77cd1850",
+        "filename": "src/syscall/zx/fdio/message.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 305,
+      "author": {
+        "id": 5041
+      },
+      "writtenOn": "2018-02-21T02:02:01Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "38cf79c9_f9a023cd",
+      "range": {
+        "startLine": 305,
+        "startChar": 0,
+        "endLine": 305,
+        "endChar": 32
+      },
+      "revId": "5c095dc8a25b5038515aa6811212b03cdfc1c1a4",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
     }
   ]
 }
