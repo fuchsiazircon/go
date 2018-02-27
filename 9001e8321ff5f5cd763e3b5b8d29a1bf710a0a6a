@@ -70,6 +70,24 @@
       "revId": "9001e8321ff5f5cd763e3b5b8d29a1bf710a0a6a",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "afd9da2b_5bc8239e",
+        "filename": "src/syscall/zx/fdio/dispatcher.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 146,
+      "author": {
+        "id": 5275
+      },
+      "writtenOn": "2018-02-27T06:37:26Z",
+      "side": 1,
+      "message": "That\u0027s a good question.  I dug into it a bit at the time and figured that\u0027s just how Go was designed to work (i.e., spawn lots of go routines that do blocking I/O).  I\u0027m far from an expert, so you might come to an entirely different conclusion when you dig into the issue.",
+      "parentUuid": "a11154e5_964f91b0",
+      "revId": "9001e8321ff5f5cd763e3b5b8d29a1bf710a0a6a",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
     }
   ]
 }
