@@ -34,6 +34,24 @@
       "revId": "9001e8321ff5f5cd763e3b5b8d29a1bf710a0a6a",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c1350841_c2a121f6",
+        "filename": "src/syscall/zx/fdio/dispatcher.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 146,
+      "author": {
+        "id": 5275
+      },
+      "writtenOn": "2018-02-27T05:44:04Z",
+      "side": 1,
+      "message": "https://github.com/dart-lang/sdk/blob/master/runtime/bin/socket_base_fuchsia.cc#L216 looks like it calls getaddrinfo",
+      "parentUuid": "0dd6bf7e_189ad382",
+      "revId": "9001e8321ff5f5cd763e3b5b8d29a1bf710a0a6a",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
     }
   ]
 }
