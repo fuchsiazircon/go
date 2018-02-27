@@ -22,6 +22,30 @@
       "revId": "d3828e6764c87b952dbc413181279e54131b0543",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "94ef8ecb_8eb23a47",
+        "filename": "src/syscall/zx/fdio/socket.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 105,
+      "author": {
+        "id": 9195
+      },
+      "writtenOn": "2018-02-27T02:47:45Z",
+      "side": 1,
+      "message": "Good call.",
+      "parentUuid": "860153b7_1dc20d60",
+      "range": {
+        "startLine": 100,
+        "startChar": 0,
+        "endLine": 105,
+        "endChar": 5
+      },
+      "revId": "d3828e6764c87b952dbc413181279e54131b0543",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
     }
   ]
 }
