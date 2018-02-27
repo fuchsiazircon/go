@@ -66,7 +66,12 @@ func NewDispatcher(callback DispatcherCallback) (*Dispatcher, error) {
 // handles from being added.
 func (d *Dispatcher) close() {
 	d.port.Close()
-	// TODO(abarth): We need to close all the handlers in d.handlers.
+
+	d.mu.Lock()
+	for _, hnd := range d.handlers {
+		hnd.h.Close()
+	}
+	d.mu.Unlock()
 }
 
 func (d *Dispatcher) destroyHandler(hr *handler, handlerID uint64, doCloseCallback bool) {
@@ -77,7 +82,14 @@ func (d *Dispatcher) destroyHandler(hr *handler, handlerID uint64, doCloseCallba
 
 	// Issue the final callback to this handler, if required.
 	if doCloseCallback {
-		d.callback(0, hr.callback, hr.cookie)
+		func() {
+			defer func() {
+				if r := recover(); r != nil {
+					println("zx/fdio.destroyHandler panic in destroy callback", r)
+				}
+			}()
+			d.callback(0, hr.callback, hr.cookie)
+		}()
 	}
 
 	// Close the underlying channel.
@@ -86,24 +98,31 @@ func (d *Dispatcher) destroyHandler(hr *handler, handlerID uint64, doCloseCallba
 
 func (d *Dispatcher) dispatchHandler(hr *handler, handlerID uint64) {
 	// Actually call the handler's callback.
+	defer func() {
+		if r := recover(); r != nil {
+			println("zx/fdio.dispatchHandler panic in handler", r)
+			d.destroyHandler(hr, handlerID, true)
+		}
+	}()
+
 	if err := d.callback(hr.h, hr.callback, hr.cookie); err != nil {
 		if err != ErrNoWork {
-			d.destroyHandler(hr, handlerID, err != nil)
+			d.destroyHandler(hr, handlerID, true)
 			return
 		}
 	}
+
 	// Rearm the handler
 	err := d.port.WaitAsync(hr.h, handlerID, zx.SignalChannelReadable|zx.SignalChannelPeerClosed, zx.PortWaitAsyncOnce)
 	if err != nil {
-		d.mu.Lock()
-		delete(d.handlers, handlerID)
-		d.mu.Unlock()
+		d.destroyHandler(hr, handlerID, true)
 	}
 }
 
 // Serve launches a dispatcher, which will continue serving 'forever'.
 // The dispatcher waits on all handlers bound to it, and calls the callback of these handles as soon
-// as any of them become readable or closed.
+// as any of them become readable or closed. To add concurrency to the
+// dispatcher, call Serve() in more goroutines.
 func (d *Dispatcher) Serve() {
 	for {
 		// Wait for any handler to be ready
@@ -121,14 +140,15 @@ func (d *Dispatcher) Serve() {
 			// The handler was removed while this packet was in the queue.
 			continue
 		}
+
 		// Dispatch to the appropriate handler.
 		if (packet.Signal().Observed & zx.SignalChannelReadable) != 0 {
-			go d.dispatchHandler(hr, handlerID)
+			d.dispatchHandler(hr, handlerID)
 			continue
 		}
 		// Destroy the handler and issue a final callback.
 		if (packet.Signal().Observed & zx.SignalChannelPeerClosed) != 0 {
-			go d.destroyHandler(hr, handlerID, true)
+			d.destroyHandler(hr, handlerID, true)
 		}
 	}
 }
