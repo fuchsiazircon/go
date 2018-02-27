@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "b68aad09_e19dfa7b",
+        "filename": "src/syscall/zx/fdio/dispatcher.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 146,
+      "author": {
+        "id": 5275
+      },
+      "writtenOn": "2018-02-27T03:35:06Z",
+      "side": 1,
+      "message": "Please make sure the netstack has enough concurrency.  The reason I added these were because the netstack would block on getHostByName and then all its clients would pile up in calls that should otherwise have been serviced promptly.  Maybe we just need getHostByName (and friends) to spawn goroutines before they block on the network?",
+      "revId": "9001e8321ff5f5cd763e3b5b8d29a1bf710a0a6a",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    }
+  ]
+}
