@@ -15,9 +15,9 @@ import (
 // RemoteIO is an object which manages file-like operations on a remote object, accessible through a
 // handle.
 type RemoteIO struct {
-	h    *zx.Channel // Channel handle for the RPC
-	e    zx.Handle   // Event handle for device state signals
-	txid uint32      // Transaction ID used for synchronous remoteio calls
+	h     *zx.Channel // Channel handle for the RPC
+	Event zx.Handle   // Event handle for device state signals
+	txid  uint32      // Transaction ID used for synchronous remoteio calls
 }
 
 // New returns a new RemoteIO object
@@ -27,7 +27,7 @@ func NewRIO(handle []zx.Handle) (*RemoteIO, error) {
 		r.h = &zx.Channel{handle[0]}
 	}
 	if len(handle) > 1 {
-		r.e = handle[1]
+		r.Event = handle[1]
 	}
 	return r, nil
 }
@@ -208,9 +208,9 @@ func (r *RemoteIO) Close() error {
 
 	r.h.Close()
 	r.h = nil
-	if r.e > 0 {
-		r.e.Close()
-		r.e = 0
+	if r.Event > 0 {
+		r.Event.Close()
+		r.Event = 0
 	}
 
 	if err != nil {
