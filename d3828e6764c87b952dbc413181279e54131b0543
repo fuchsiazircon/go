@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "860153b7_1dc20d60",
+        "filename": "src/syscall/zx/fdio/socket.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 105,
+      "author": {
+        "id": 5041
+      },
+      "writtenOn": "2018-02-27T02:05:43Z",
+      "side": 1,
+      "message": "Does this check for Writable before PeerClosed?\n\nI know this is a bit of a nitpick, but should we be checking for the PeerClosed case first, if for some reason both are set?",
+      "range": {
+        "startLine": 100,
+        "startChar": 0,
+        "endLine": 105,
+        "endChar": 5
+      },
+      "revId": "d3828e6764c87b952dbc413181279e54131b0543",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    }
+  ]
+}
