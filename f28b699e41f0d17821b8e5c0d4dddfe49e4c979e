@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "04ca8695_53a20f39",
+        "filename": "misc/fuchsia/README.md",
+        "patchSetId": 1
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 5210
+      },
+      "writtenOn": "2018-02-28T21:07:59Z",
+      "side": 1,
+      "message": "which URL?",
+      "range": {
+        "startLine": 10,
+        "startChar": 2,
+        "endLine": 10,
+        "endChar": 24
+      },
+      "revId": "f28b699e41f0d17821b8e5c0d4dddfe49e4c979e",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f6ce4e38_537f7e1b",
+        "filename": "misc/fuchsia/README.md",
+        "patchSetId": 1
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 5210
+      },
+      "writtenOn": "2018-02-28T21:07:59Z",
+      "side": 1,
+      "message": "nit: delete",
+      "range": {
+        "startLine": 16,
+        "startChar": 0,
+        "endLine": 16,
+        "endChar": 2
+      },
+      "revId": "f28b699e41f0d17821b8e5c0d4dddfe49e4c979e",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "bf2d12ed_4fe300af",
+        "filename": "misc/fuchsia/README.md",
+        "patchSetId": 1
+      },
+      "lineNbr": 29,
+      "author": {
+        "id": 5210
+      },
+      "writtenOn": "2018-02-28T21:07:59Z",
+      "side": 1,
+      "message": "FYI we use fvm.blk by default now and not bootfs (e.g. fx run now uses fvm.blk by default, to use bootfs you need to run run-bootfs). You might want to update this with the fvm.blk setup (or just tell the user to sftp/scp the binary over).\n\nWith that said bootfs is still used by some, so it probably makes sense to still have this here.",
+      "range": {
+        "startLine": 27,
+        "startChar": 0,
+        "endLine": 29,
+        "endChar": 79
+      },
+      "revId": "f28b699e41f0d17821b8e5c0d4dddfe49e4c979e",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    }
+  ]
+}
