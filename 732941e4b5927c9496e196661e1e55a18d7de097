@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "85efaff3_a3d171b6",
+        "filename": "src/syscall/zx/zxsocket/message.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 34,
+      "author": {
+        "id": 5041
+      },
+      "writtenOn": "2018-03-05T18:52:08Z",
+      "side": 1,
+      "message": "Which one of these ops do you actually need?\n\nThis list of ops is deprecated; we\u0027re going to be shifting to FIDL ordinals ASAP.\n\nI know you\u0027re communicating on a slightly different plane here than normal RIO ops, but it would be good to make it clear what minimal subset we\u0027re using.\n\n(Same thing for the \"OpFlag*Handle[s]\")",
+      "range": {
+        "startLine": 34,
+        "startChar": 0,
+        "endLine": 34,
+        "endChar": 6
+      },
+      "revId": "732941e4b5927c9496e196661e1e55a18d7de097",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    }
+  ]
+}
