@@ -22,6 +22,30 @@
       "revId": "732941e4b5927c9496e196661e1e55a18d7de097",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ccf259b9_333f9921",
+        "filename": "src/syscall/zx/zxsocket/message.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 34,
+      "author": {
+        "id": 9210
+      },
+      "writtenOn": "2018-03-05T19:00:24Z",
+      "side": 1,
+      "message": "I\u0027m using the first 10 or so, and OpBind, OpListen, and some others. It\u0027s a good chunk.\n\nMy plan for these changes is:\n1. Submit this.\n2. Remove FDIO.\n3. Switch to FIDL2.\n4. Remove zxsocket.\n\nIs there a reason to bother trimming this down before the switch to FIDL2?",
+      "parentUuid": "85efaff3_a3d171b6",
+      "range": {
+        "startLine": 34,
+        "startChar": 0,
+        "endLine": 34,
+        "endChar": 6
+      },
+      "revId": "732941e4b5927c9496e196661e1e55a18d7de097",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
     }
   ]
 }
