@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "acb4785e_b0ee5f17",
+        "filename": "src/syscall/zx/zxsocket/message.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 34,
+      "author": {
+        "id": 9210
+      },
+      "writtenOn": "2018-03-05T22:11:40Z",
+      "side": 1,
+      "message": "I\u0027ve removed the ops that are unused by sockets.",
+      "revId": "1c514d69c8bb9dd40445dcef83438ae69fdbcea8",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    }
+  ]
+}
