@@ -16,6 +16,47 @@
       "revId": "1c514d69c8bb9dd40445dcef83438ae69fdbcea8",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "cb675034_a1a2c4a0",
+        "filename": "src/syscall/zx/zxsocket/message.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 34,
+      "author": {
+        "id": 5041
+      },
+      "writtenOn": "2018-03-05T22:23:48Z",
+      "side": 1,
+      "message": "Why are:\n\nOpSeek\nOpReadAt\nOpWriteAt\n\nStill on this list? Are we using them anywhere?\n\nAlso, is \"Ioctl\" used by sockets?",
+      "parentUuid": "acb4785e_b0ee5f17",
+      "revId": "1c514d69c8bb9dd40445dcef83438ae69fdbcea8",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e719bd92_7339c284",
+        "filename": "src/syscall/zx/zxsocket/socket.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 5041
+      },
+      "writtenOn": "2018-03-05T22:23:48Z",
+      "side": 1,
+      "message": "This model seems fairly quirky to me, especially because (as mentioned earlier) a lot of ops aren\u0027t being used here, it\u0027s a copy from zx/fdio/RemoteIO (just with the name changed) and it seems kinda like \"zxsocket.Socket\" and \"zxsocket.RemoteZXIO\" should be the same class: just \"zxsocket.Socket\".\n\nAFAICT, you\u0027re actually only using \"r\" for ioctl, misc, and a flag. Seems weird to be copying so much of fdio/RemoteIO into a slightly-different version if most of it is going unused.",
+      "range": {
+        "startLine": 25,
+        "startChar": 4,
+        "endLine": 25,
+        "endChar": 14
+      },
+      "revId": "1c514d69c8bb9dd40445dcef83438ae69fdbcea8",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
     }
   ]
 }
