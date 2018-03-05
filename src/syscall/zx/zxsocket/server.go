@@ -1,55 +1,53 @@
-// Copyright 2017 The Go Authors. All rights reserved.
+// Copyright 2016 The Go Authors. All rights reserved.
 // Use of this source code is governed by a BSD-style
 // license that can be found in the LICENSE file.
 
 // +build fuchsia
 
-package zxsocket
+package fdio
 
 import (
 	"syscall/zx"
-	"syscall/zx/fdio"
 )
 
 // ServerHandler is the type of the callback which contains the remoteio "server". It is called from
 // the server handler function.
 // - msg.Datalen represents the size of the incoming/outgoing message in msg.Data.
 // - Return values are placed in msg.Arg. Negative is error.
-type ServerHandler func(msg *Msg, rh zx.Socket, cookie int64) zx.Status
+type ServerHandler func(msg *Msg, rh zx.Handle, cookie int64) zx.Status
 
 // Handler reads a single RIO message from the handle h. If the message is valid, the callback
 // cb is invoked. If the callback is successful, a response may be sent back on handle h.
-func Handler(h zx.Socket, cb interface{}, cookie int64) error {
+func Handler(h zx.Handle, cb interface{}, cookie int64) error {
 	var msg Msg
 
 	serverCb := cb.(ServerHandler)
 	if h == 0 {
 		// The remote side has been closed. Send our final callback and leave.
-		msg.SetOp(fdio.OpClose)
+		msg.SetOp(OpClose)
 		msg.Arg = 0
 		msg.Datalen = 0
 		msg.Hcount = 0
 		serverCb(&msg, 0, cookie)
 		return nil
 	}
-	msg.Hcount = fdio.MessageMaxHandles
-	numBytesInt, _, err := msg.ReadMsg(h)
-	numBytes := uint32(numBytesInt)
+	msg.Hcount = MessageMaxHandles
+	numBytes, _, err := msg.ReadMsg(&zx.Channel{h}) // TODO: take *zx.Channel as arugment
 	if err != nil {
 		if mxerr, hasStatus := err.(zx.Error); hasStatus && mxerr.Status == zx.ErrBadState {
-			return fdio.ErrNoWork
+			return ErrNoWork
 		}
 		return err
 	}
 	if !msg.IsValidIncoming(numBytes) {
 		msg.DiscardHandles()
-		return zx.Error{Status: zx.ErrInvalidArgs, Text: "zxsocket.Handler"}
+		return zx.Error{Status: zx.ErrInvalidArgs, Text: "rio.Handler"}
 	}
 
-	isClose := (msg.Op() == fdio.OpClose)
+	isClose := (msg.Op() == OpClose)
 	status := serverCb(&msg, h, cookie)
 	msg.Arg = int32(status)
-	if zx.Status(msg.Arg) == fdio.ErrIndirect.Status {
+	if zx.Status(msg.Arg) == ErrIndirect.Status {
 		// The callback is handling the reply itself
 		return nil
 	} else if status < 0 || !msg.IsValid() {
@@ -63,14 +61,32 @@ func Handler(h zx.Socket, cb interface{}, cookie int64) error {
 		}
 	}
 
-	msg.SetOp(fdio.OpStatus)
-	_, err = msg.WriteMsg(h)
+	msg.SetOp(OpStatus)
+	err = msg.WriteMsg(&zx.Channel{h}) // TODO: make h an *zx.Channel
 	if err != nil {
 		msg.DiscardHandles()
 	}
 	if isClose {
 		// Signals that a close callback is not necessary -- the op has already completed
-		return fdio.ErrDisconnectNoCallback
+		return ErrDisconnectNoCallback
 	}
 	return err
+}
+
+// TxnHandoff passes a message to srv along with a reply handle 'reply'
+// The other server will reply using 'reply', and this call will return immediately.
+func TxnHandoff(srv *zx.Channel, reply zx.Handle, msg *Msg) {
+	msg.Txid = 0
+	msg.Handle[0] = reply
+
+	ro := &RioDescription{}
+	ro.SetOp(OpOnOpen)
+
+	if !msg.IsValid() {
+		ro.Status = zx.ErrInvalidArgs
+		ro.Write(reply, 0)
+	} else if err := msg.WriteMsg(srv); err != nil {
+		ro.Status = err.(zx.Error).Status
+		ro.Write(reply, 0)
+	}
 }
