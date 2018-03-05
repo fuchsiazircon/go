@@ -46,6 +46,30 @@
       "revId": "732941e4b5927c9496e196661e1e55a18d7de097",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0d9e66af_c1ec96e2",
+        "filename": "src/syscall/zx/zxsocket/message.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 34,
+      "author": {
+        "id": 5041
+      },
+      "writtenOn": "2018-03-05T21:42:54Z",
+      "side": 1,
+      "message": "I can empathize with a transitionary solution that mostly copies, but I think that we\u0027re including a lot of stuff that\u0027s really confusing to apply to sockets, and which would be a fairly small effort to trim down.\n\nFor example...\nAny seeking operation? Replace with err not supported, or remove altogether\nAll irrelevant ops (i.e., OpUnlink) can be replaced with \"_\"\n\nI think this will act as a bit of a sanity check that we are using the subset we think we are, and will make it more clear which parts of this interface need to have a new FIDL2 interface.\n\nFor example, do you need Ioctl as part of the transition? It\u0027s not totally clear to me.\n\nlmk if you think this is excessive, but it\u0027s mostly just deleting code, so hopefully not too big of a diff?",
+      "parentUuid": "ccf259b9_333f9921",
+      "range": {
+        "startLine": 34,
+        "startChar": 0,
+        "endLine": 34,
+        "endChar": 6
+      },
+      "revId": "732941e4b5927c9496e196661e1e55a18d7de097",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
     }
   ]
 }
