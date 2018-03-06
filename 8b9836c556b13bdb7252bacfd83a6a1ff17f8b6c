@@ -1,0 +1,96 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "de40a196_8e694fe5",
+        "filename": "src/syscall/zx/zxsocket/client.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 5041
+      },
+      "writtenOn": "2018-03-06T00:32:17Z",
+      "side": 1,
+      "message": "Dead code?",
+      "range": {
+        "startLine": 21,
+        "startChar": 1,
+        "endLine": 21,
+        "endChar": 47
+      },
+      "revId": "8b9836c556b13bdb7252bacfd83a6a1ff17f8b6c",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "aca63fbd_f489c0f8",
+        "filename": "src/syscall/zx/zxsocket/client.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 148,
+      "author": {
+        "id": 5041
+      },
+      "writtenOn": "2018-03-06T00:32:17Z",
+      "side": 1,
+      "message": "Can we just use \"fdio.OpenHandle\"? We already depend on syscall/zx/fdio.\n\n(This would also mean we could remove \"getObject\"? But I\u0027m not sure if there\u0027s a difference between this version and the fdio version I can\u0027t find at a cursory glance)",
+      "range": {
+        "startLine": 112,
+        "startChar": 0,
+        "endLine": 148,
+        "endChar": 0
+      },
+      "revId": "8b9836c556b13bdb7252bacfd83a6a1ff17f8b6c",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b66cc257_58c1d7fa",
+        "filename": "src/syscall/zx/zxsocket/client.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 167,
+      "author": {
+        "id": 5041
+      },
+      "writtenOn": "2018-03-06T00:32:17Z",
+      "side": 1,
+      "message": "Can this be removed?",
+      "range": {
+        "startLine": 149,
+        "startChar": 0,
+        "endLine": 167,
+        "endChar": 1
+      },
+      "revId": "8b9836c556b13bdb7252bacfd83a6a1ff17f8b6c",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "bdfce624_9b0eae12",
+        "filename": "src/syscall/zx/zxsocket/message.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 33,
+      "author": {
+        "id": 5041
+      },
+      "writtenOn": "2018-03-06T00:32:17Z",
+      "side": 1,
+      "message": "Recommend a comment here indicating these are deprecated, since I assume we\u0027re going to be migrating to FIDL2 ordinals soonish.",
+      "range": {
+        "startLine": 31,
+        "startChar": 0,
+        "endLine": 33,
+        "endChar": 19
+      },
+      "revId": "8b9836c556b13bdb7252bacfd83a6a1ff17f8b6c",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    }
+  ]
+}
