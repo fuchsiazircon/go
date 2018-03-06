@@ -143,6 +143,30 @@
     },
     {
       "key": {
+        "uuid": "8e5b3714_19ab0813",
+        "filename": "src/syscall/zx/zxsocket/client.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 167,
+      "author": {
+        "id": 9210
+      },
+      "writtenOn": "2018-03-06T20:54:52Z",
+      "side": 1,
+      "message": "Nevermind - netstack is using the FDIO version. This can be removed.",
+      "parentUuid": "11e7202f_fc2ce512",
+      "range": {
+        "startLine": 149,
+        "startChar": 0,
+        "endLine": 167,
+        "endChar": 1
+      },
+      "revId": "8b9836c556b13bdb7252bacfd83a6a1ff17f8b6c",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "bdfce624_9b0eae12",
         "filename": "src/syscall/zx/zxsocket/message.go",
         "patchSetId": 4
