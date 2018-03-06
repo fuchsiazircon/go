@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "3031a5df_f3b33f51",
+        "filename": "src/syscall/zx/zxsocket/client.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 9210
+      },
+      "writtenOn": "2018-03-06T20:01:22Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "de40a196_8e694fe5",
+      "range": {
+        "startLine": 21,
+        "startChar": 1,
+        "endLine": 21,
+        "endChar": 47
+      },
+      "revId": "8b9836c556b13bdb7252bacfd83a6a1ff17f8b6c",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "aca63fbd_f489c0f8",
         "filename": "src/syscall/zx/zxsocket/client.go",
         "patchSetId": 4
@@ -36,6 +60,30 @@
       "writtenOn": "2018-03-06T00:32:17Z",
       "side": 1,
       "message": "Can we just use \"fdio.OpenHandle\"? We already depend on syscall/zx/fdio.\n\n(This would also mean we could remove \"getObject\"? But I\u0027m not sure if there\u0027s a difference between this version and the fdio version I can\u0027t find at a cursory glance)",
+      "range": {
+        "startLine": 112,
+        "startChar": 0,
+        "endLine": 148,
+        "endChar": 0
+      },
+      "revId": "8b9836c556b13bdb7252bacfd83a6a1ff17f8b6c",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "11c5821a_a24d4185",
+        "filename": "src/syscall/zx/zxsocket/client.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 148,
+      "author": {
+        "id": 9210
+      },
+      "writtenOn": "2018-03-06T20:01:22Z",
+      "side": 1,
+      "message": "I couldn\u0027t figure out a way to remove this. The problem is that I want this to call zxsocket.NewSocket, while the fdio version calls fdio.NewSocket. Since zxsocket imports fdio, fdio can\u0027t import zxsocket. So the fdio version *can\u0027t* call zxsocket.NewSocket (I get an import cycle.)\n\nI could remove the fdio version and keep this one, though. WDYT?",
+      "parentUuid": "aca63fbd_f489c0f8",
       "range": {
         "startLine": 112,
         "startChar": 0,
@@ -71,6 +119,30 @@
     },
     {
       "key": {
+        "uuid": "11e7202f_fc2ce512",
+        "filename": "src/syscall/zx/zxsocket/client.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 167,
+      "author": {
+        "id": 9210
+      },
+      "writtenOn": "2018-03-06T20:01:22Z",
+      "side": 1,
+      "message": "No, it\u0027s used by netstack. Though now that I look at it more closely, it won\u0027t work via a socket - we can\u0027t transmit handles. I need to investigate this.",
+      "parentUuid": "b66cc257_58c1d7fa",
+      "range": {
+        "startLine": 149,
+        "startChar": 0,
+        "endLine": 167,
+        "endChar": 1
+      },
+      "revId": "8b9836c556b13bdb7252bacfd83a6a1ff17f8b6c",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "bdfce624_9b0eae12",
         "filename": "src/syscall/zx/zxsocket/message.go",
         "patchSetId": 4
@@ -91,6 +163,30 @@
       "revId": "8b9836c556b13bdb7252bacfd83a6a1ff17f8b6c",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "32bd983f_51afc9da",
+        "filename": "src/syscall/zx/zxsocket/message.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 33,
+      "author": {
+        "id": 9210
+      },
+      "writtenOn": "2018-03-06T20:01:22Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "bdfce624_9b0eae12",
+      "range": {
+        "startLine": 31,
+        "startChar": 0,
+        "endLine": 33,
+        "endChar": 19
+      },
+      "revId": "8b9836c556b13bdb7252bacfd83a6a1ff17f8b6c",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
     }
   ]
 }
