@@ -96,6 +96,30 @@
     },
     {
       "key": {
+        "uuid": "37b7185b_4e5cabae",
+        "filename": "src/syscall/zx/zxsocket/client.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 148,
+      "author": {
+        "id": 9210
+      },
+      "writtenOn": "2018-03-06T22:06:10Z",
+      "side": 1,
+      "message": "On further inspection, I can\u0027t remove the fdio one either, since it\u0027s called from within fdio. I\u0027d have to find a new common place to put it that both zxsocket and fdio can reference. Is there a good place?",
+      "parentUuid": "11c5821a_a24d4185",
+      "range": {
+        "startLine": 112,
+        "startChar": 0,
+        "endLine": 148,
+        "endChar": 0
+      },
+      "revId": "8b9836c556b13bdb7252bacfd83a6a1ff17f8b6c",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "b66cc257_58c1d7fa",
         "filename": "src/syscall/zx/zxsocket/client.go",
         "patchSetId": 4
