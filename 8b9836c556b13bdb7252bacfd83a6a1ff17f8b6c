@@ -144,6 +144,30 @@
     },
     {
       "key": {
+        "uuid": "91c43d34_713797f0",
+        "filename": "src/syscall/zx/zxsocket/client.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 148,
+      "author": {
+        "id": 9210
+      },
+      "writtenOn": "2018-03-08T20:25:09Z",
+      "side": 1,
+      "message": "OK, I exposed fdio.GetObject.\n\nOnly dialFuchsia is calling zxsocket.OpenHandle, so it will only ever get a socket. I\u0027ve removed all the non-socket cases.",
+      "parentUuid": "12ea541a_84cf1ebf",
+      "range": {
+        "startLine": 112,
+        "startChar": 0,
+        "endLine": 148,
+        "endChar": 0
+      },
+      "revId": "8b9836c556b13bdb7252bacfd83a6a1ff17f8b6c",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "b66cc257_58c1d7fa",
         "filename": "src/syscall/zx/zxsocket/client.go",
         "patchSetId": 4
