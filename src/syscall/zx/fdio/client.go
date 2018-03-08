@@ -219,8 +219,8 @@ func (r *RemoteIO) Close() error {
 	return nil
 }
 
-// getObject requests an FDIO object remotely
-func getObject(rio *zx.Channel, op uint32, name string, flags uint32, mode uint32) (*zx.Channel, *RioDescription, error) {
+// GetObject requests an FDIO object remotely
+func GetObject(rio *zx.Channel, op uint32, name string, flags uint32, mode uint32) (*zx.Channel, *RioDescription, error) {
 	if len(name) > MessageChunkSize {
 		return nil, nil, zx.Error{Status: zx.ErrInvalidArgs, Text: "RemoteIO"}
 	}
