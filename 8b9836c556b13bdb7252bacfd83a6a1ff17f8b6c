@@ -120,6 +120,30 @@
     },
     {
       "key": {
+        "uuid": "12ea541a_84cf1ebf",
+        "filename": "src/syscall/zx/zxsocket/client.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 148,
+      "author": {
+        "id": 5041
+      },
+      "writtenOn": "2018-03-08T20:19:00Z",
+      "side": 1,
+      "message": "I\u0027m not sure. fdio is somewhat of the \"base\" package for all IO operations; there really shouldn\u0027t be a layer underneath.\n\nMaybe we expose \"getObject\" from fdio and allow socket to implement its own \"createFromHandles\".\n\nBy the way, who is calling \"zxsocket.OpenHandle\"? Would anyone reasonably expect to call this and get something *other* than a socket out?",
+      "parentUuid": "37b7185b_4e5cabae",
+      "range": {
+        "startLine": 112,
+        "startChar": 0,
+        "endLine": 148,
+        "endChar": 0
+      },
+      "revId": "8b9836c556b13bdb7252bacfd83a6a1ff17f8b6c",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "b66cc257_58c1d7fa",
         "filename": "src/syscall/zx/zxsocket/client.go",
         "patchSetId": 4
