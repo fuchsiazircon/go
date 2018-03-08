@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "1abb3578_996e6533",
+        "filename": "src/syscall/zx/zxsocket/socket.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 167,
+      "author": {
+        "id": 9210
+      },
+      "writtenOn": "2018-03-08T21:19:21Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a6a69c13_4e7b4e7c",
+      "range": {
+        "startLine": 167,
+        "startChar": 9,
+        "endLine": 167,
+        "endChar": 17
+      },
+      "revId": "22de23ee6917100b8cc8ce9f77f502a84cd63505",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "d44922de_e2c4e919",
         "filename": "src/syscall/zx/zxsocket/socket.go",
         "patchSetId": 1
@@ -45,6 +69,30 @@
       "revId": "22de23ee6917100b8cc8ce9f77f502a84cd63505",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f71cee31_e1846826",
+        "filename": "src/syscall/zx/zxsocket/socket.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 207,
+      "author": {
+        "id": 9210
+      },
+      "writtenOn": "2018-03-08T21:19:21Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d44922de_e2c4e919",
+      "range": {
+        "startLine": 207,
+        "startChar": 73,
+        "endLine": 207,
+        "endChar": 78
+      },
+      "revId": "22de23ee6917100b8cc8ce9f77f502a84cd63505",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
     }
   ]
 }
