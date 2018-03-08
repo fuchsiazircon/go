@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "a6a69c13_4e7b4e7c",
+        "filename": "src/syscall/zx/zxsocket/socket.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 167,
+      "author": {
+        "id": 5041
+      },
+      "writtenOn": "2018-03-08T21:16:20Z",
+      "side": 1,
+      "message": "Nit: Should this be \"zxStatus\"?",
+      "range": {
+        "startLine": 167,
+        "startChar": 9,
+        "endLine": 167,
+        "endChar": 17
+      },
+      "revId": "22de23ee6917100b8cc8ce9f77f502a84cd63505",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d44922de_e2c4e919",
+        "filename": "src/syscall/zx/zxsocket/socket.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 207,
+      "author": {
+        "id": 5041
+      },
+      "writtenOn": "2018-03-08T21:16:20Z",
+      "side": 1,
+      "message": "Open",
+      "range": {
+        "startLine": 207,
+        "startChar": 73,
+        "endLine": 207,
+        "endChar": 78
+      },
+      "revId": "22de23ee6917100b8cc8ce9f77f502a84cd63505",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    }
+  ]
+}
