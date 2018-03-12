@@ -32,7 +32,7 @@ func NewSocket(handles []zx.Handle) (*Socket, error) {
 		return nil, err
 	}
 	s := &Socket{
-		ctrl: zx.Channel{Handle: handles[0]},
+		ctrl: zx.Channel(handles[0]),
 		r:    r,
 	}
 	if len(handles) > 1 {
@@ -180,7 +180,7 @@ func (s *Socket) Close() error {
 	if err := s.socket.Close(); err != nil {
 		return err
 	}
-	s.ctrl = zx.Channel{}
+	s.ctrl = 0
 	s.socket = 0
 	return nil
 }

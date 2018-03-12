@@ -194,17 +194,13 @@ func WaitMany(items []WaitItem, timeout Time) error {
 	return nil
 }
 
-type Channel struct {
-	Handle Handle
+type Channel Handle
+
+func (c Channel) Close() error {
+	return Handle(c).Close()
 }
 
-func (s *Channel) Close() error {
-	err := s.Handle.Close()
-	s.Handle = 0
-	return err
-}
-
-func (c *Channel) Read(data []byte, handles []Handle, flags uint32) (numBytes, numHandles uint32, err error) {
+func (c Channel) Read(data []byte, handles []Handle, flags uint32) (numBytes, numHandles uint32, err error) {
 	numBytes = uint32(len(data))
 	numHandles = uint32(len(handles))
 	var dataPtr unsafe.Pointer
@@ -215,13 +211,13 @@ func (c *Channel) Read(data []byte, handles []Handle, flags uint32) (numBytes, n
 	if len(handles) > 0 {
 		handlePtr = &handles[0]
 	}
-	if status := sys_channel_read(c.Handle, flags, dataPtr, handlePtr, numBytes, numHandles, &numBytes, &numHandles); status != ErrOk {
+	if status := sys_channel_read(Handle(c), flags, dataPtr, handlePtr, numBytes, numHandles, &numBytes, &numHandles); status != ErrOk {
 		err = Error{Status: status, Text: "zx.Channel.Read"}
 	}
 	return numBytes, numHandles, err
 }
 
-func (c *Channel) Write(data []byte, handles []Handle, flags uint32) error {
+func (c Channel) Write(data []byte, handles []Handle, flags uint32) error {
 	var dataPtr unsafe.Pointer
 	if len(data) > 0 {
 		dataPtr = unsafe.Pointer(&data[0])
@@ -230,14 +226,14 @@ func (c *Channel) Write(data []byte, handles []Handle, flags uint32) error {
 	if len(handles) > 0 {
 		handlePtr = &handles[0]
 	}
-	status := sys_channel_write(c.Handle, flags, dataPtr, uint32(len(data)), handlePtr, uint32(len(handles)))
+	status := sys_channel_write(Handle(c), flags, dataPtr, uint32(len(data)), handlePtr, uint32(len(handles)))
 	if status != ErrOk {
 		return Error{Status: status, Text: "zx.Channel.Write"}
 	}
 	return nil
 }
 
-func (c *Channel) Call(flags uint32, deadline Time, wData []byte, wHandles []Handle, rData []byte, rHandles []Handle) (actualBytes, actualHandles uint32, actualStatus Status, err error) {
+func (c Channel) Call(flags uint32, deadline Time, wData []byte, wHandles []Handle, rData []byte, rHandles []Handle) (actualBytes, actualHandles uint32, actualStatus Status, err error) {
 	var writeDataPtr uintptr
 	if len(wData) > 0 {
 		writeDataPtr = uintptr(unsafe.Pointer(&wData[0]))
@@ -265,19 +261,19 @@ func (c *Channel) Call(flags uint32, deadline Time, wData []byte, wHandles []Han
 		ReadNumHandles:  uint32(len(rHandles)),
 	}
 
-	status := Sys_channel_call(c.Handle, flags, deadline, args, &actualBytes, &actualHandles, &actualStatus)
+	status := Sys_channel_call(Handle(c), flags, deadline, args, &actualBytes, &actualHandles, &actualStatus)
 	if status != ErrOk {
 		err = Error{Status: status, Text: "zx.Channel.Call"}
 	}
 	return actualBytes, actualHandles, actualStatus, err
 }
 
-func NewChannel(flags uint32) (c0, c1 *Channel, err error) {
-	c0, c1 = new(Channel), new(Channel)
-	if status := sys_channel_create(flags, &c0.Handle, &c1.Handle); status != ErrOk {
-		return nil, nil, Error{Status: status, Text: "zx.Channel"}
+func NewChannel(flags uint32) (c0, c1 Channel, err error) {
+	var h0, h1 Handle
+	if status := sys_channel_create(flags, &h0, &h1); status != ErrOk {
+		return 0, 0, Error{Status: status, Text: "zx.Channel"}
 	}
-	return c0, c1, nil
+	return Channel(h0), Channel(h1), nil
 }
 
 const (
@@ -333,19 +329,15 @@ func (s *PacketSignal) Length() int {
 	return int(unsafe.Sizeof(*s))
 }
 
-type Port struct {
-	Handle Handle
-}
+type Port Handle
 
-func (p *Port) Close() error {
-	err := p.Handle.Close()
-	p.Handle = 0
-	return err
+func (p Port) Close() error {
+	return Handle(p).Close()
 }
 
 // Queue a PortPacket, which may have a varying size.
-func (p *Port) Queue(packet PortPacket) error {
-	if status := Sys_port_queue(p.Handle, (*int)(unsafe.Pointer(packet.Header())), uint(packet.Length())); status != ErrOk {
+func (p Port) Queue(packet PortPacket) error {
+	if status := Sys_port_queue(Handle(p), (*int)(unsafe.Pointer(packet.Header())), uint(packet.Length())); status != ErrOk {
 		return Error{Status: status, Text: "zx.Port.Queue"}
 	}
 	return nil
@@ -353,33 +345,33 @@ func (p *Port) Queue(packet PortPacket) error {
 
 // Wait for a Packet, which must be as large as the largest
 // possible packet that may be received.
-func (p *Port) Wait(packet *Packet, deadline Time) error {
-	if status := Sys_port_wait(p.Handle, deadline, (*int)(unsafe.Pointer(packet)), 0); status != ErrOk {
+func (p Port) Wait(packet *Packet, deadline Time) error {
+	if status := Sys_port_wait(Handle(p), deadline, (*int)(unsafe.Pointer(packet)), 0); status != ErrOk {
 		return Error{Status: status, Text: "zx.Port.Wait"}
 	}
 	return nil
 }
 
-func (p *Port) Cancel(source Handle, key uint64) error {
-	if status := Sys_port_cancel(p.Handle, source, key); status != ErrOk {
+func (p Port) Cancel(source Handle, key uint64) error {
+	if status := Sys_port_cancel(Handle(p), source, key); status != ErrOk {
 		return Error{Status: status, Text: "zx.Port.Cancel"}
 	}
 	return nil
 }
 
-func (p *Port) WaitAsync(handle Handle, key uint64, signals Signals, options uint32) error {
-	if status := Sys_object_wait_async(handle, p.Handle, key, signals, options); status != ErrOk {
+func (p Port) WaitAsync(handle Handle, key uint64, signals Signals, options uint32) error {
+	if status := Sys_object_wait_async(handle, Handle(p), key, signals, options); status != ErrOk {
 		return Error{Status: status, Text: "fdio.Port.WaitAsync"}
 	}
 	return nil
 }
 
-func NewPort(options uint32) (*Port, error) {
-	p := new(Port)
-	if status := Sys_port_create(options, &p.Handle); status != ErrOk {
-		return nil, Error{Status: status, Text: "zx.Port"}
+func NewPort(options uint32) (Port, error) {
+	var h Handle
+	if status := Sys_port_create(options, &h); status != ErrOk {
+		return 0, Error{Status: status, Text: "zx.Port"}
 	}
-	return p, nil
+	return Port(h), nil
 }
 
 type VMO Handle
@@ -484,37 +476,35 @@ func NewVMAR(parent VMAR, offset, size uint64, flags VMFlag) (child VMAR, addr u
 	return VMAR(childHandle), addr, nil
 }
 
-type Log struct {
-	Handle Handle
-}
+type Log Handle
 
-func NewLog(options uint32) *Log {
-	log := &Log{}
-	status := Sys_log_create(options, &log.Handle)
+func NewLog(options uint32) Log {
+	var h Handle
+	status := Sys_log_create(options, &h)
 	if status != ErrOk {
-		return nil
+		return 0
 	}
-	return log
+	return Log(h)
 }
 
-func (l *Log) Write(b []byte) (n int, err error) {
-	status := Sys_log_write(l.Handle, uint32(len(b)), unsafe.Pointer(&b[0]), 0)
+func (l Log) Write(b []byte) (n int, err error) {
+	status := Sys_log_write(Handle(l), uint32(len(b)), unsafe.Pointer(&b[0]), 0)
 	if status != ErrOk {
 		return 0, Error{Status: status, Text: "zx.Log.Write"}
 	}
 	return len(b), nil
 }
 
-func (l *Log) Read(b []byte) (n int, err error) {
-	status := Sys_log_read(l.Handle, uint32(len(b)), unsafe.Pointer(&b[0]), 0)
+func (l Log) Read(b []byte) (n int, err error) {
+	status := Sys_log_read(Handle(l), uint32(len(b)), unsafe.Pointer(&b[0]), 0)
 	if status != ErrOk {
 		return 0, Error{Status: status, Text: "zx.Log.Read"}
 	}
 	return len(b), nil
 }
 
-func (l *Log) Close() (err error) {
-	return l.Handle.Close()
+func (l Log) Close() (err error) {
+	return Handle(l).Close()
 }
 
 func RandRead(b []byte) (n int, err error) {
