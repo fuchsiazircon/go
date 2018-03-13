@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "75ab2d77_5bdb14b5",
+        "filename": "src/syscall/zx/fdio/client.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 225,
+      "author": {
+        "id": 9195
+      },
+      "writtenOn": "2018-03-13T00:45:02Z",
+      "side": 1,
+      "message": "prefer zx.HANDLE_INVALID",
+      "range": {
+        "startLine": 225,
+        "startChar": 9,
+        "endLine": 225,
+        "endChar": 10
+      },
+      "revId": "deee0fe0d1c18452c56fc5d501d666ec3dbe5c75",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "38f68a17_6889c331",
+        "filename": "src/syscall/zx/handle.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 200,
+      "author": {
+        "id": 9195
+      },
+      "writtenOn": "2018-03-13T00:45:02Z",
+      "side": 1,
+      "message": "close here doesn\u0027t invalidate \"c\", as \"c\" is only a copy it can\u0027t invalidate it.\n\nthis means read/write/etc might try to re-use the handle valid, which is UDB",
+      "range": {
+        "startLine": 200,
+        "startChar": 0,
+        "endLine": 200,
+        "endChar": 25
+      },
+      "revId": "deee0fe0d1c18452c56fc5d501d666ec3dbe5c75",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    }
+  ]
+}
