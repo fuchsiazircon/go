@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "7dda9ada_625076fa",
+        "filename": "src/syscall/zx/fdio/client.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 225,
+      "author": {
+        "id": 5041
+      },
+      "writtenOn": "2018-03-13T17:51:23Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "75ab2d77_5bdb14b5",
+      "range": {
+        "startLine": 225,
+        "startChar": 9,
+        "endLine": 225,
+        "endChar": 10
+      },
+      "revId": "deee0fe0d1c18452c56fc5d501d666ec3dbe5c75",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "38f68a17_6889c331",
         "filename": "src/syscall/zx/handle.go",
         "patchSetId": 1
@@ -36,6 +60,30 @@
       "writtenOn": "2018-03-13T00:45:02Z",
       "side": 1,
       "message": "close here doesn\u0027t invalidate \"c\", as \"c\" is only a copy it can\u0027t invalidate it.\n\nthis means read/write/etc might try to re-use the handle valid, which is UDB",
+      "range": {
+        "startLine": 200,
+        "startChar": 0,
+        "endLine": 200,
+        "endChar": 25
+      },
+      "revId": "deee0fe0d1c18452c56fc5d501d666ec3dbe5c75",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2477c253_e41dcc73",
+        "filename": "src/syscall/zx/handle.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 200,
+      "author": {
+        "id": 5041
+      },
+      "writtenOn": "2018-03-13T17:51:23Z",
+      "side": 1,
+      "message": "My attempt was consistency with other handle types (such as socket, event, and handle) which use non-reference function methods, and also don\u0027t invalidate.\n\nIt seems very odd to me to invalidate *some* of the handle types, but not others.\n\nI\u0027ve updated the CL to convert all handle types to be reference-based, and they now all invalidate the underlying handle value on close.\n\nPTAL.",
+      "parentUuid": "38f68a17_6889c331",
       "range": {
         "startLine": 200,
         "startChar": 0,
