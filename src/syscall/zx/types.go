@@ -24,6 +24,8 @@ type WaitItem struct {
 
 const HANDLE_INVALID = Handle(0)
 
+const TIME_INFINITE = Time(1<<64 - 1)
+
 const MX_MAX_NAME_LEN = 32
 
 const (
