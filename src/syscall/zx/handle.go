@@ -217,6 +217,11 @@ func WaitMany(items []WaitItem, timeout Time) error {
 	return nil
 }
 
+const (
+	CHANNEL_MAX_MSG_BYTES = 65536
+	CHANNEL_MAX_MSG_HANDLES = 64
+)
+
 type Channel Handle
 
 func (c *Channel) Handle() *Handle {

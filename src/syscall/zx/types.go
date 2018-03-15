@@ -6,7 +6,10 @@
 
 package zx
 
-import "unsafe"
+import (
+	"math"
+	"unsafe"
+)
 
 type Status int32    // zx_status_t
 type Handle uint32   // zx_handle_t
@@ -23,6 +26,8 @@ type WaitItem struct {
 } // zx_wait_item_t
 
 const HANDLE_INVALID = Handle(0)
+
+const TIME_INFINITE = Time(math.MaxUint64)
 
 const MX_MAX_NAME_LEN = 32
 
