@@ -33,6 +33,29 @@
       "revId": "b2f3063189e6cd1ba54755d9c242122c20f3f72a",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6401e142_106a06dd",
+        "filename": "src/syscall/zx/dispatch/dispatcher.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 173,
+      "author": {
+        "id": 9195
+      },
+      "writtenOn": "2018-03-16T02:37:45Z",
+      "side": 1,
+      "message": "I know that the fdio dispatcher does this, but right now that is the cause of processes having potentially hundreds or more threads.\n\nIt would be better to allow users to control the concurrency level. You could for example define this API such that users can call Serve() as many times as they want goroutines to process events. This pattern of spawning goroutines will be ok for larger fidl messages, but for general signalling events it might be too heavyweight even in the case when we\u0027ve fixed g/M pooling.",
+      "range": {
+        "startLine": 173,
+        "startChar": 3,
+        "endLine": 173,
+        "endChar": 5
+      },
+      "revId": "b2f3063189e6cd1ba54755d9c242122c20f3f72a",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
     }
   ]
 }
