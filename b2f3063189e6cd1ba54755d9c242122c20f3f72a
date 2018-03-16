@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "cfda5bfc_45bb286c",
+        "filename": "src/syscall/zx/dispatch/dispatcher.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 79,
+      "author": {
+        "id": 5275
+      },
+      "writtenOn": "2018-03-16T01:01:17Z",
+      "side": 1,
+      "message": "Is this the Go idiom for emptying the map?",
+      "revId": "b2f3063189e6cd1ba54755d9c242122c20f3f72a",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c695f6a7_cb7eb13b",
+        "filename": "src/syscall/zx/dispatch/dispatcher.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 132,
+      "author": {
+        "id": 5275
+      },
+      "writtenOn": "2018-03-16T01:01:17Z",
+      "side": 1,
+      "message": "Shouldn\u0027t we deregister even if the cancel fails?\n\nI\u0027d probably do the lookup and removal under a single lock.",
+      "revId": "b2f3063189e6cd1ba54755d9c242122c20f3f72a",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    }
+  ]
+}
