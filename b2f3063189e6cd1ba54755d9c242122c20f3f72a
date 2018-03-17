@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "475874d6_bba079fb",
+        "filename": "src/syscall/zx/dispatch/dispatcher.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 79,
+      "author": {
+        "id": 5210
+      },
+      "writtenOn": "2018-03-17T03:39:02Z",
+      "side": 1,
+      "message": "pretty much; the alternative is to iterate over the map, which seems unnecessary.",
+      "parentUuid": "cfda5bfc_45bb286c",
+      "revId": "b2f3063189e6cd1ba54755d9c242122c20f3f72a",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "c695f6a7_cb7eb13b",
         "filename": "src/syscall/zx/dispatch/dispatcher.go",
         "patchSetId": 3
@@ -33,6 +51,24 @@
       "revId": "b2f3063189e6cd1ba54755d9c242122c20f3f72a",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8948a6f1_5f00d80a",
+        "filename": "src/syscall/zx/dispatch/dispatcher.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 132,
+      "author": {
+        "id": 5210
+      },
+      "writtenOn": "2018-03-17T03:39:02Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c695f6a7_cb7eb13b",
+      "revId": "b2f3063189e6cd1ba54755d9c242122c20f3f72a",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
     },
     {
       "key": {
@@ -56,6 +92,30 @@
       "revId": "b2f3063189e6cd1ba54755d9c242122c20f3f72a",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5d895c8f_4300098c",
+        "filename": "src/syscall/zx/dispatch/dispatcher.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 173,
+      "author": {
+        "id": 5210
+      },
+      "writtenOn": "2018-03-17T03:39:02Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "6401e142_106a06dd",
+      "range": {
+        "startLine": 173,
+        "startChar": 3,
+        "endLine": 173,
+        "endChar": 5
+      },
+      "revId": "b2f3063189e6cd1ba54755d9c242122c20f3f72a",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
     }
   ]
 }
