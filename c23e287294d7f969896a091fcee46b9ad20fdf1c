@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "1454980a_7506411e",
+        "filename": "makefuchsia.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 130,
+      "author": {
+        "id": 5041
+      },
+      "writtenOn": "2018-03-19T01:12:28Z",
+      "side": 1,
+      "message": "If os.Stat(join(dstGoroot)) fails, shouldn\u0027t we fail hard, rather than continuing while leaving dstFiles empty? Don\u0027t we expect it to exist for this script to succeed?",
+      "range": {
+        "startLine": 130,
+        "startChar": 27,
+        "endLine": 130,
+        "endChar": 36
+      },
+      "revId": "c23e287294d7f969896a091fcee46b9ad20fdf1c",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2c089998_213d2dca",
+        "filename": "makefuchsia.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 142,
+      "author": {
+        "id": 5041
+      },
+      "writtenOn": "2018-03-19T01:12:28Z",
+      "side": 1,
+      "message": "Why bother making \"toDelete\" ? Why not just call \"os.Remove\" in-place and simplify things?\n\nAlso: You call \"os.Remove\" below prepending the \"src\" string, which assumes the file exists in \"src\", but it could exist in \"misc/fuchsia\", right?",
+      "range": {
+        "startLine": 142,
+        "startChar": 4,
+        "endLine": 142,
+        "endChar": 34
+      },
+      "revId": "c23e287294d7f969896a091fcee46b9ad20fdf1c",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2d7a9c7f_33955060",
+        "filename": "makefuchsia.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 171,
+      "author": {
+        "id": 5041
+      },
+      "writtenOn": "2018-03-19T01:12:28Z",
+      "side": 1,
+      "message": "What does this do?",
+      "range": {
+        "startLine": 171,
+        "startChar": 12,
+        "endLine": 171,
+        "endChar": 34
+      },
+      "revId": "c23e287294d7f969896a091fcee46b9ad20fdf1c",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    }
+  ]
+}
