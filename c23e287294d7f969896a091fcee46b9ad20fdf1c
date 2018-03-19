@@ -140,6 +140,30 @@
       "revId": "c23e287294d7f969896a091fcee46b9ad20fdf1c",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "0286db09_3503805c",
+        "filename": "makefuchsia.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 171,
+      "author": {
+        "id": 5041
+      },
+      "writtenOn": "2018-03-19T21:36:33Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "cc07fd13_f14bf4f7",
+      "range": {
+        "startLine": 171,
+        "startChar": 12,
+        "endLine": 171,
+        "endChar": 34
+      },
+      "revId": "c23e287294d7f969896a091fcee46b9ad20fdf1c",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
     }
   ]
 }

@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "ed302fc0_f3f6293d",
+        "filename": "makefuchsia.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 44,
+      "author": {
+        "id": 5041
+      },
+      "writtenOn": "2018-03-19T21:36:33Z",
+      "side": 1,
+      "message": "This is unused now",
+      "range": {
+        "startLine": 44,
+        "startChar": 0,
+        "endLine": 44,
+        "endChar": 24
+      },
+      "revId": "20adeba4455c3e1842733b5afc0e5c58a7bf407d",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    }
+  ]
+}
