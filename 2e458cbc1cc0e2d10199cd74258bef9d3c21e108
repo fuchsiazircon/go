@@ -34,6 +34,24 @@
       "revId": "2e458cbc1cc0e2d10199cd74258bef9d3c21e108",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c7d70c5b_3b583501",
+        "filename": "src/syscall/zx/dispatch/dispatcher.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 157,
+      "author": {
+        "id": 5210
+      },
+      "writtenOn": "2018-03-20T17:02:37Z",
+      "side": 1,
+      "message": "ah, no you\u0027re right. the invoke_wait_handler call does. my bad!",
+      "parentUuid": "baa051d5_ffc4b2fd",
+      "revId": "2e458cbc1cc0e2d10199cd74258bef9d3c21e108",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
     }
   ]
 }
