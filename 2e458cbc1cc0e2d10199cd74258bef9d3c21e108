@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "791d9e10_f5df8e85",
+        "filename": "src/syscall/zx/dispatch/dispatcher.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 157,
+      "author": {
+        "id": 5275
+      },
+      "writtenOn": "2018-03-20T03:24:47Z",
+      "side": 1,
+      "message": "I think the C implementation asserts that this callback returns WaitFinished",
+      "revId": "2e458cbc1cc0e2d10199cd74258bef9d3c21e108",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    }
+  ]
+}
