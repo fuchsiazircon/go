@@ -16,6 +16,24 @@
       "revId": "46f6a2eef5a9b4915c5e3bbbf77bff987a26a600",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d2a68f8e_a826224d",
+        "filename": "src/syscall/zx/fdio/vmo.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 43,
+      "author": {
+        "id": 24521
+      },
+      "writtenOn": "2018-03-28T04:35:47Z",
+      "side": 1,
+      "message": "I don\u0027t know the first thing about Go, but err2 is consistent with this file prior to the change. It was already used in ReadAt.\nJames Tucker and Tim Kilbourn are pretty active on the Go chat, so adding them to reviewers. Raggi/Tim, what do you think?",
+      "parentUuid": "f05a1baf_2420e740",
+      "revId": "46f6a2eef5a9b4915c5e3bbbf77bff987a26a600",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
     }
   ]
 }
