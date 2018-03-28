@@ -52,6 +52,24 @@
       "revId": "46f6a2eef5a9b4915c5e3bbbf77bff987a26a600",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d67ee4bb_0b887817",
+        "filename": "src/syscall/zx/fdio/vmo.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 43,
+      "author": {
+        "id": 24521
+      },
+      "writtenOn": "2018-03-28T16:31:05Z",
+      "side": 1,
+      "message": "If I\u0027m not mistaken, ReadAt is using err2 because if max \u003c n then err is set to zx.EOF ahead of the call to f.h.Read, and they don\u0027t want a successful Read to clobber zx.EOF with zx.OK.\nEither way, thank you for the vote in favor. Ready for +2?",
+      "parentUuid": "6e6d5f5f_623faf2c",
+      "revId": "46f6a2eef5a9b4915c5e3bbbf77bff987a26a600",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
     }
   ]
 }
