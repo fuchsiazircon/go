@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "f05a1baf_2420e740",
+        "filename": "src/syscall/zx/fdio/vmo.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 43,
+      "author": {
+        "id": 5275
+      },
+      "writtenOn": "2018-03-28T02:01:01Z",
+      "side": 1,
+      "message": "Is err2 idiomatic?  I probably should defer to a Go expert here.",
+      "revId": "46f6a2eef5a9b4915c5e3bbbf77bff987a26a600",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    }
+  ]
+}
