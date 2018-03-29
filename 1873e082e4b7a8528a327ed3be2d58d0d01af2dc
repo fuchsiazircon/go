@@ -46,6 +46,30 @@
       "revId": "1873e082e4b7a8528a327ed3be2d58d0d01af2dc",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "26e3d723_e4a94b60",
+        "filename": "src/syscall/zx/dispatch/dispatcher.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 141,
+      "author": {
+        "id": 5210
+      },
+      "writtenOn": "2018-03-29T20:47:09Z",
+      "side": 1,
+      "message": "right yes, my bad.",
+      "parentUuid": "9a95e6ec_8f584065",
+      "range": {
+        "startLine": 141,
+        "startChar": 9,
+        "endLine": 141,
+        "endChar": 41
+      },
+      "revId": "1873e082e4b7a8528a327ed3be2d58d0d01af2dc",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
     }
   ]
 }
