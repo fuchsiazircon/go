@@ -22,6 +22,30 @@
       "revId": "1873e082e4b7a8528a327ed3be2d58d0d01af2dc",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9a95e6ec_8f584065",
+        "filename": "src/syscall/zx/dispatch/dispatcher.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 141,
+      "author": {
+        "id": 5041
+      },
+      "writtenOn": "2018-03-29T20:45:50Z",
+      "side": 1,
+      "message": "third_party/go is pinned, you should be able to land the fix with the revision roll, no?",
+      "parentUuid": "9117ce46_560f136e",
+      "range": {
+        "startLine": 141,
+        "startChar": 9,
+        "endLine": 141,
+        "endChar": 41
+      },
+      "revId": "1873e082e4b7a8528a327ed3be2d58d0d01af2dc",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
     }
   ]
 }
