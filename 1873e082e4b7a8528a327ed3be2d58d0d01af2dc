@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "9117ce46_560f136e",
+        "filename": "src/syscall/zx/dispatch/dispatcher.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 141,
+      "author": {
+        "id": 5210
+      },
+      "writtenOn": "2018-03-29T20:43:58Z",
+      "side": 1,
+      "message": "I believe this is going to cause some tests to fail since the garnet-side change in calls to CancelWait explicitly check for ErrNotFound, currently by pointer.",
+      "range": {
+        "startLine": 141,
+        "startChar": 9,
+        "endLine": 141,
+        "endChar": 41
+      },
+      "revId": "1873e082e4b7a8528a327ed3be2d58d0d01af2dc",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    }
+  ]
+}
