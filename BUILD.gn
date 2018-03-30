@@ -6,9 +6,16 @@ import("//build/config/sysroot.gni")
 import("//build/go/go_test.gni")
 import("//build/package.gni")
 
-if (current_toolchain == target_toolchain) {
+# We only need one go toolchain, it works for both host and target.
+# The comparison is with host_toolchain because the resulting Go
+# toolchain runs on the host, and we want the toolchain to be put in
+# the host build output directory.
+if (current_toolchain == host_toolchain) {
   action("go_toolchain") {
-    go_root = "$root_out_dir/goroot"
+    # This is not named "go_root" or "goroot" as we reserve that for
+    # //build/go/go_build.gni to allow the user to specify
+    # the goroot to use for the build.
+    out_goroot = "$root_out_dir/goroot"
 
     # These files are copied over to //out by makefuchsia.go.
     copied_files = [
@@ -27,7 +34,7 @@ if (current_toolchain == target_toolchain) {
     ]
     foreach(file, copied_files) {
       outputs += [
-        "$go_root/$file",
+        "$out_goroot/$file",
       ]
     }
 
@@ -35,12 +42,14 @@ if (current_toolchain == target_toolchain) {
 
     visibility = [ ":*" ]
 
-    script = rebase_path("//buildtools/go")
+    bootstrap_go = rebase_path("//buildtools/go")
+
+    script = bootstrap_go
     args = [
       "run",
       rebase_path("makefuchsia.go", root_build_dir),
       "-buildtools-go",
-      rebase_path("//buildtools/go"),
+      bootstrap_go,
       "-fuchsia-goroot",
       rebase_path("."),
       "-depfile",
@@ -50,7 +59,7 @@ if (current_toolchain == target_toolchain) {
       "-root-out-dir",
       rebase_path("$root_out_dir"),
       "--out-goroot",
-      rebase_path(go_root),
+      rebase_path(out_goroot),
       "-target-cpu",
       target_cpu,
     ]
@@ -59,7 +68,9 @@ if (current_toolchain == target_toolchain) {
 
 group("go_runtime") {
   public_deps = [
-    ":go_toolchain(${target_toolchain})",
+    # Explicitly depend on the host toolchain as there is only one toolchain,
+    # and it works for both host and target.
+    ":go_toolchain($host_toolchain)",
   ]
 }
 
