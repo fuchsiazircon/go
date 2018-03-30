@@ -8,7 +8,7 @@ import("//build/package.gni")
 
 if (current_toolchain == target_toolchain) {
   action("go_toolchain") {
-    go_root = "$root_out_dir/goroot"
+    target_go_root = "$root_out_dir/goroot"
 
     # These files are copied over to //out by makefuchsia.go.
     copied_files = [
@@ -27,7 +27,7 @@ if (current_toolchain == target_toolchain) {
     ]
     foreach(file, copied_files) {
       outputs += [
-        "$go_root/$file",
+        "$target_go_root/$file",
       ]
     }
 
@@ -35,12 +35,18 @@ if (current_toolchain == target_toolchain) {
 
     visibility = [ ":*" ]
 
-    script = rebase_path("//buildtools/go")
+    if (go_root != "default") {
+      bootstrap_go = "$go_root/bin/go"
+    } else {
+      bootstrap_go = rebase_path("//buildtools/go")
+    }
+
+    script = bootstrap_go
     args = [
       "run",
       rebase_path("makefuchsia.go", root_build_dir),
       "-buildtools-go",
-      rebase_path("//buildtools/go"),
+      bootstrap_go,
       "-fuchsia-goroot",
       rebase_path("."),
       "-depfile",
@@ -50,7 +56,7 @@ if (current_toolchain == target_toolchain) {
       "-root-out-dir",
       rebase_path("$root_out_dir"),
       "--out-goroot",
-      rebase_path(go_root),
+      rebase_path(target_go_root),
       "-target-cpu",
       target_cpu,
     ]
