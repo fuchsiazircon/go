@@ -38,6 +38,9 @@ func transferFDIOFromCFD(fd int) (fdio.FDIO, error) {
 	case fdio.HandleTypePipe:
 		return fdio.NewPipe(handles)
 	default:
+		for _, h := range handles {
+			h.Close()
+		}
 		return nil, errors.New("Unexpected C handle type")
 	}
 }

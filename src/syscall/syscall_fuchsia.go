@@ -186,7 +186,12 @@ func Chdir(dir string) (err error) {
 		return err
 	}
 	cwdMu.Lock()
-	cwd = f
+	var old fdio.FDIO
+	old, cwd = cwd, f
+	// cwd starts as a reference to root, which should remain open.
+	if old != nil && old != root {
+		defer old.Close()
+	}
 	if path.IsAbs(dir) {
 		cwdStr = path.Clean(dir)
 	} else {
@@ -645,6 +650,7 @@ func UtimesNano(path string, ts []Timespec) (err error) {
 	if err != nil {
 		return err
 	}
+	defer f.Close()
 	vn := &fdio.Vnattr{
 		Valid:      fdio.AttrMtime,
 		ModifyTime: uint64(TimespecToNsec(ts[1])),
