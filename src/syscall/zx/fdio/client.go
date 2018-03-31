@@ -47,6 +47,7 @@ func (r *RemoteIO) txn(msg *Msg) (uint32, error) {
 	numBytes, _, rs, err := msg.CallMsg(r.h)
 	if err != nil {
 		if mxerr, hasStatus := err.(zx.Error); hasStatus && mxerr.Status == zx.ErrCallFailed {
+			msg.DiscardHandles()
 			// Read failure: Real error in rs
 			msg.Hcount = 0
 			return 0, zx.Error{Status: rs, Text: "RemoteIO"}
@@ -263,6 +264,7 @@ func replyChannelCall(rio zx.Channel, msg *Msg) (zx.Channel, *RioDescription, er
 
 func connect(svc zx.Handle, cnxn zx.Handle, op uint32, name string) error {
 	if len(name) >= PathMax {
+		cnxn.Close()
 		return zx.Error{Status: zx.ErrInvalidArgs, Text: "RemoteIO.connect"}
 	}
 

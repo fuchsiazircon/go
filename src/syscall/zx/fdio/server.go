@@ -67,6 +67,7 @@ func Handler(h zx.Handle, cb interface{}, cookie int64) error {
 		msg.DiscardHandles()
 	}
 	if isClose {
+		h.Close()
 		// Signals that a close callback is not necessary -- the op has already completed
 		return ErrDisconnectNoCallback
 	}
@@ -78,6 +79,7 @@ func Handler(h zx.Handle, cb interface{}, cookie int64) error {
 func TxnHandoff(srv zx.Channel, reply zx.Handle, msg *Msg) {
 	msg.Txid = 0
 	msg.Handle[0] = reply
+	defer reply.Close()
 
 	ro := &RioDescription{}
 	ro.SetOp(OpOnOpen)

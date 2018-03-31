@@ -45,6 +45,7 @@ func (ns *NS) Bind(p string, h zx.Handle) {
 
 func (ns *NS) Connect(p string, h zx.Handle) error {
 	if p[0] != '/' {
+		h.Close()
 		return zx.Error{Status: zx.ErrNotFound, Text: "namespace.Connect"}
 	}
 	node := p
@@ -60,6 +61,7 @@ func (ns *NS) Connect(p string, h zx.Handle) error {
 		}
 		node = path.Dir(node)
 	}
+	h.Close()
 	return zx.Error{Status: zx.ErrNotFound, Text: "namespace.Connect"}
 }
 
@@ -149,7 +151,11 @@ func (d *dir) Seek(offset int64, whence int) (int64, error) {
 
 func (d *dir) Close() error {
 	d.vn = nil
-	d.rio = nil
+	if d.rio != nil {
+		err := d.rio.Close()
+		d.rio = nil
+		return err
+	}
 	return nil
 }
 

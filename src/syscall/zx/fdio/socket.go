@@ -182,6 +182,7 @@ func (s *Socket) Close() error {
 	}
 	s.ctrl = 0
 	s.socket = 0
+	s.r.Close()
 	return nil
 }
 
