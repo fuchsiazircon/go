@@ -75,29 +75,27 @@ func (d *Dispatcher) destroyHandler(hr *handler, handlerID uint64, doCloseCallba
 	delete(d.handlers, handlerID)
 	d.mu.Unlock()
 
+	// Close the underlying channel.
+	defer hr.h.Close()
+
 	// Issue the final callback to this handler, if required.
 	if doCloseCallback {
 		d.callback(0, hr.callback, hr.cookie)
 	}
-
-	// Close the underlying channel.
-	hr.h.Close()
 }
 
 func (d *Dispatcher) dispatchHandler(hr *handler, handlerID uint64) {
 	// Actually call the handler's callback.
 	if err := d.callback(hr.h, hr.callback, hr.cookie); err != nil {
 		if err != ErrNoWork {
-			d.destroyHandler(hr, handlerID, err != nil)
+			d.destroyHandler(hr, handlerID, err != ErrDisconnectNoCallback)
 			return
 		}
 	}
 	// Rearm the handler
 	err := d.port.WaitAsync(hr.h, handlerID, zx.SignalChannelReadable|zx.SignalChannelPeerClosed, zx.PortWaitAsyncOnce)
 	if err != nil {
-		d.mu.Lock()
-		delete(d.handlers, handlerID)
-		d.mu.Unlock()
+		d.destroyHandler(hr, handlerID, true)
 	}
 }
 
@@ -157,9 +155,7 @@ func (d *Dispatcher) AddHandler(h zx.Handle, callback interface{}, cookie int64)
 
 	err := d.port.WaitAsync(h, handlerID, zx.SignalChannelReadable|zx.SignalChannelPeerClosed, zx.PortWaitAsyncOnce)
 	if err != nil {
-		d.mu.Lock()
-		delete(d.handlers, handlerID)
-		d.mu.Unlock()
+		d.destroyHandler(hr, handlerID, false)
 	}
 	return err
 }

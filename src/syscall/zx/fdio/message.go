@@ -344,6 +344,11 @@ func (m *Msg) CallMsg(c zx.Channel) (numBytes, numHandles uint32, callStatus zx.
 	rData := (*[MessageSizeMax]byte)(unsafe.Pointer(m))[:]
 	rHandles := m.Handle[:]
 	numBytes, numHandles, callStatus, err = c.Call(0, zx.TimensecInfinite, wData, wHandles, rData, rHandles)
+	if err != nil {
+		for _, h := range wHandles {
+			h.Close()
+		}
+	}
 	m.Hcount = numHandles
 	return
 }
@@ -364,7 +369,11 @@ func (m *Msg) WriteMsg(c zx.Channel) error {
 	if m.Hcount > 0 {
 		handles = m.Handle[:m.Hcount]
 	}
-	return c.Write(data, handles, 0)
+	err := c.Write(data, handles, 0)
+	if err != nil {
+		m.DiscardHandles()
+	}
+	return err
 }
 
 func (m *MsgHeader) Op() uint32 {

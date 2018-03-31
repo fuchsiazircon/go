@@ -47,6 +47,7 @@ func (r *RemoteIO) txn(msg *Msg) (uint32, error) {
 	numBytes, _, rs, err := msg.CallMsg(r.h)
 	if err != nil {
 		if mxerr, hasStatus := err.(zx.Error); hasStatus && mxerr.Status == zx.ErrCallFailed {
+			msg.DiscardHandles()
 			// Read failure: Real error in rs
 			msg.Hcount = 0
 			return 0, zx.Error{Status: rs, Text: "RemoteIO"}
@@ -255,6 +256,7 @@ func replyChannelCall(rio zx.Channel, msg *Msg) (zx.Channel, *RioDescription, er
 	// Attempt to read the callback response
 	var ro RioDescription
 	if status := ro.Read(zx.Handle(h), 0); status < 0 {
+		h.Close()
 		return zx.Channel(zx.HANDLE_INVALID), nil, zx.Error{Status: status, Text: "RemoteIO.replyChannelCall"}
 	} else {
 		return h, &ro, nil
@@ -263,6 +265,7 @@ func replyChannelCall(rio zx.Channel, msg *Msg) (zx.Channel, *RioDescription, er
 
 func connect(svc zx.Handle, cnxn zx.Handle, op uint32, name string) error {
 	if len(name) >= PathMax {
+		cnxn.Close()
 		return zx.Error{Status: zx.ErrInvalidArgs, Text: "RemoteIO.connect"}
 	}
 
@@ -343,11 +346,11 @@ func OpenHandle(rio zx.Channel, path string, flags uint32, mode uint32) (FDIO, e
 }
 
 func CloneHandle(rio zx.Channel) ([]zx.Handle, error) {
-	c, _, err := GetObject(rio, OpClone, "", 0, 0)
+	c, ro, err := GetObject(rio, OpClone, "", 0, 0)
 	if err != nil {
 		return nil, err
 	}
-	return []zx.Handle{zx.Handle(c)}, nil
+	return append([]zx.Handle{zx.Handle(c)}, ro.Info.GetHandles()...), nil
 }
 
 func (r *RemoteIO) Open(path string, flags uint32, mode uint32) (FDIO, error) {
