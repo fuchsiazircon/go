@@ -1,0 +1,55 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "2ecd82a4_b03936ad",
+        "filename": "src/syscall/zx/fdio/message.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 376,
+      "author": {
+        "id": 5275
+      },
+      "writtenOn": "2018-03-31T16:09:43Z",
+      "side": 1,
+      "message": "Why not call DiscardHandles?  This way doesn\u0027t reset Hcount",
+      "revId": "50d41674a0560b9afdf38e9ce74ad21b55650f3a",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a811bb25_2df6a537",
+        "filename": "src/syscall/zx/fdio/server.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 82,
+      "author": {
+        "id": 5275
+      },
+      "writtenOn": "2018-03-31T16:09:43Z",
+      "side": 1,
+      "message": "Do we want this in the success case too?  I guess you\u0027re relying on the close being a no-op in that case?",
+      "revId": "50d41674a0560b9afdf38e9ce74ad21b55650f3a",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6d36fa6b_96187f26",
+        "filename": "src/syscall/zx/fdio/socket.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 185,
+      "author": {
+        "id": 5275
+      },
+      "writtenOn": "2018-03-31T16:09:43Z",
+      "side": 1,
+      "message": "When can we hit line 181?  Do we not want to close the handle in that case?",
+      "revId": "50d41674a0560b9afdf38e9ce74ad21b55650f3a",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    }
+  ]
+}
