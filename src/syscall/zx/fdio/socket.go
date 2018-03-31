@@ -177,6 +177,7 @@ func (s *Socket) Seek(offset int64, whence int) (int64, error) {
 
 func (s *Socket) Close() error {
 	s.ctrl.Close()
+	defer s.r.Close()
 	if err := s.socket.Close(); err != nil {
 		return err
 	}

@@ -67,6 +67,7 @@ func Handler(h zx.Handle, cb interface{}, cookie int64) error {
 		msg.DiscardHandles()
 	}
 	if isClose {
+		h.Close()
 		// Signals that a close callback is not necessary -- the op has already completed
 		return ErrDisconnectNoCallback
 	}
@@ -85,8 +86,10 @@ func TxnHandoff(srv zx.Channel, reply zx.Handle, msg *Msg) {
 	if !msg.IsValid() {
 		ro.Status = zx.ErrInvalidArgs
 		ro.Write(reply, 0)
+		reply.Close()
 	} else if err := msg.WriteMsg(srv); err != nil {
 		ro.Status = err.(zx.Error).Status
 		ro.Write(reply, 0)
+		reply.Close()
 	}
 }

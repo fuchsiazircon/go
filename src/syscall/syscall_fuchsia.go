@@ -186,7 +186,9 @@ func Chdir(dir string) (err error) {
 		return err
 	}
 	cwdMu.Lock()
-	cwd = f
+	var old fdio.FDIO
+	old, cwd = cwd, f
+	defer old.Close()
 	if path.IsAbs(dir) {
 		cwdStr = path.Clean(dir)
 	} else {
@@ -345,6 +347,36 @@ func init() {
 
 	var err error
 
+	initStdio := func(i int) (fdio.FDIO, error) {
+		switch zx.StdioHandleTypes[i] {
+		case 0:
+			return nil, EINVAL
+		case fdio.HandleTypeRemote:
+			return fdio.NewRIO(zx.StdioHandles[i][:])
+		case fdio.HandleTypePipe:
+			return fdio.NewPipe([]zx.Handle{zx.StdioHandles[i][0]})
+		case fdio.HandleTypeLogger:
+			return fdio.NewLogger(zx.StdioHandles[i][0])
+		default:
+			println("syscall: unknown handle type for stdio: " + itoa(zx.StdioHandleTypes[i]))
+			return nil, EINVAL
+		}
+	}
+	stdioMu.Lock()
+	stdin, err = initStdio(0)
+	if err != nil {
+		println("syscall: failed to create fdio stdin: ", err.Error())
+	}
+	stdout, err = initStdio(1)
+	if err != nil {
+		println("syscall: failed to create fdio stdiout: ", err.Error())
+	}
+	stderr, err = initStdio(2)
+	if err != nil {
+		println("syscall: failed to create fdio stderr: ", err.Error())
+	}
+	stdioMu.Unlock()
+
 	nsMu.Lock()
 	ns, err = fdio.NewNSFromMap(zx.RootNSMap)
 	nsMu.Unlock()
@@ -376,36 +408,6 @@ func init() {
 	if err != nil {
 		println("syscall: failed to create fdio cwd: ", err.Error())
 	}
-
-	initStdio := func(i int) (fdio.FDIO, error) {
-		switch zx.StdioHandleTypes[i] {
-		case 0:
-			return nil, EINVAL
-		case fdio.HandleTypeRemote:
-			return fdio.NewRIO(zx.StdioHandles[i][:])
-		case fdio.HandleTypePipe:
-			return fdio.NewPipe([]zx.Handle{zx.StdioHandles[i][0]})
-		case fdio.HandleTypeLogger:
-			return fdio.NewLogger(zx.StdioHandles[i][0])
-		default:
-			println("syscall: unknown handle type for stdio: " + itoa(zx.StdioHandleTypes[i]))
-			return nil, EINVAL
-		}
-	}
-	stdioMu.Lock()
-	stdin, err = initStdio(0)
-	if err != nil {
-		println("syscall: failed to create fdio stdin: ", err.Error())
-	}
-	stdout, err = initStdio(1)
-	if err != nil {
-		println("syscall: failed to create fdio stdiout: ", err.Error())
-	}
-	stderr, err = initStdio(2)
-	if err != nil {
-		println("syscall: failed to create fdio stderr: ", err.Error())
-	}
-	stdioMu.Unlock()
 }
 
 func Write(fd int, p []byte) (n int, err error) {
@@ -645,6 +647,7 @@ func UtimesNano(path string, ts []Timespec) (err error) {
 	if err != nil {
 		return err
 	}
+	defer f.Close()
 	vn := &fdio.Vnattr{
 		Valid:      fdio.AttrMtime,
 		ModifyTime: uint64(TimespecToNsec(ts[1])),
