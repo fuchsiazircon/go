@@ -2,6 +2,29 @@
   "comments": [
     {
       "key": {
+        "uuid": "076d6eb7_64d6a6e6",
+        "filename": "src/syscall/syscall_fuchsia.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 191,
+      "author": {
+        "id": 5041
+      },
+      "writtenOn": "2018-03-31T17:29:20Z",
+      "side": 1,
+      "message": "nit: opinion on deferring this, so we do it outside the lock?",
+      "range": {
+        "startLine": 191,
+        "startChar": 1,
+        "endLine": 191,
+        "endChar": 12
+      },
+      "revId": "50d41674a0560b9afdf38e9ce74ad21b55650f3a",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "2ecd82a4_b03936ad",
         "filename": "src/syscall/zx/fdio/message.go",
         "patchSetId": 1
