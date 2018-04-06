@@ -9,6 +9,7 @@ package fdio
 import (
 	"path"
 	"strings"
+	"sync"
 	"syscall/zx"
 	"unsafe"
 )
@@ -25,7 +26,8 @@ func splitPath(path string) (name string, remaining string) {
 }
 
 type NS struct {
-	m map[string]zx.Handle
+	mu sync.Mutex
+	m  map[string]zx.Handle
 }
 
 func NewNS() *NS {
@@ -36,11 +38,17 @@ func NewNSFromMap(m map[string]zx.Handle) (*NS, error) {
 	if m == nil {
 		return nil, zx.Error{Status: zx.ErrInvalidArgs, Text: "namespace.NewFromNSMAP"}
 	}
-	return &NS{m: m}, nil
+	ns := &NS{m: make(map[string]zx.Handle)}
+	for k, v := range m {
+		ns.m[k] = v
+	}
+	return ns, nil
 }
 
 func (ns *NS) Bind(p string, h zx.Handle) {
+	ns.mu.Lock()
 	ns.m[p] = h
+	ns.mu.Unlock()
 }
 
 func (ns *NS) Connect(p string, h zx.Handle) error {
@@ -50,7 +58,9 @@ func (ns *NS) Connect(p string, h zx.Handle) error {
 	}
 	node := p
 	for {
+		ns.mu.Lock()
 		svcHandle := ns.m[node]
+		ns.mu.Unlock()
 		if svcHandle.IsValid() {
 			rest := strings.TrimPrefix(p, node)
 			rest = strings.TrimPrefix(rest, "/")
@@ -67,6 +77,8 @@ func (ns *NS) Connect(p string, h zx.Handle) error {
 
 func (ns *NS) OpenRoot() (FDIO, error) {
 	root := &vnode{}
+	ns.mu.Lock()
+	defer ns.mu.Unlock()
 	for path, h := range ns.m {
 		if path == "" || path[0] != '/' {
 			return nil, zx.Error{Status: zx.ErrBadPath, Text: "fdio.OpenRoot"}
