@@ -153,10 +153,22 @@ func (d *dir) Close() error {
 	return nil
 }
 
+const (
+	FsRightReadable = 0x00000001
+	FsFlagDirectory = 0x00080000
+)
+
+func openRemote(rio zx.Channel) (FDIO, error) {
+	return OpenHandle(rio, ".", FsRightReadable, FsFlagDirectory)
+}
+
 func (d *dir) Open(path string, flags uint32, mode uint32) (FDIO, error) {
 	vn := d.vn
 
 	if path == "." || path == "" {
+		if vn.remote != 0 {
+			return openRemote(vn.remote)
+		}
 		return newDir(vn)
 	}
 
@@ -179,11 +191,7 @@ func (d *dir) Open(path string, flags uint32, mode uint32) (FDIO, error) {
 				// We've resolved all the path segments and found the vnode we're
 				// looking for.
 				if child.remote != 0 {
-					handles, err := CloneHandle(child.remote)
-					if err != nil {
-						return nil, err
-					}
-					return NewRIO(handles)
+					return openRemote(child.remote)
 				} else {
 					return newDir(child)
 				}
