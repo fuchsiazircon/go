@@ -373,6 +373,10 @@ func (m *Msg) WriteMsg(c zx.Channel) error {
 	if err != nil {
 		m.DiscardHandles()
 	}
+	// After a successful write, all of the handles are locally invalid references,
+	// but they could race and become valid handle references to new objects, so
+	// clearing all of the references defends bad callers from UDB.
+	m.clearHandles()
 	return err
 }
 
@@ -434,6 +438,15 @@ func (m *Msg) IsValidIncoming(size uint32) bool {
 func (m *Msg) DiscardHandles() {
 	for i := uint32(0); i < m.Hcount; i++ {
 		m.Handle[i].Close()
+	}
+	m.Hcount = 0
+}
+
+// clearHandles throws away handle references, but does not close the handles.
+// This is used to clear a message after a successful write.
+func (m *Msg) clearHandles() {
+	for i := uint32(0); i < m.Hcount; i++ {
+		m.Handle[i] = 0
 	}
 	m.Hcount = 0
 }
