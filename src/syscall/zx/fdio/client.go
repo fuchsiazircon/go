@@ -221,7 +221,7 @@ func (r *RemoteIO) Close() error {
 // GetObject requests an FDIO object remotely
 func GetObject(rio zx.Channel, op uint32, name string, flags uint32, mode uint32) (zx.Channel, *RioDescription, error) {
 	if len(name) > MessageChunkSize {
-		return zx.Channel(zx.HANDLE_INVALID), nil, zx.Error{Status: zx.ErrInvalidArgs, Text: "RemoteIO"}
+		return zx.Channel(zx.HandleInvalid), nil, zx.Error{Status: zx.ErrInvalidArgs, Text: "RemoteIO"}
 	}
 	var msg Msg
 	msg.SetOp(op)
@@ -237,7 +237,7 @@ func replyChannelCall(rio zx.Channel, msg *Msg) (zx.Channel, *RioDescription, er
 	// Create a new channel to receive the 'callback' on
 	h, rh, err := zx.NewChannel(0)
 	if err != nil {
-		return zx.Channel(zx.HANDLE_INVALID), nil, err
+		return zx.Channel(zx.HandleInvalid), nil, err
 	}
 	msg.Arg |= OpenFlagDescribe
 	msg.Handle[0] = zx.Handle(rh)
@@ -247,7 +247,7 @@ func replyChannelCall(rio zx.Channel, msg *Msg) (zx.Channel, *RioDescription, er
 	if err := msg.WriteMsg(rio); err != nil {
 		msg.DiscardHandles()
 		h.Close()
-		return zx.Channel(zx.HANDLE_INVALID), nil, err
+		return zx.Channel(zx.HandleInvalid), nil, err
 	}
 
 	// Wait
@@ -257,7 +257,7 @@ func replyChannelCall(rio zx.Channel, msg *Msg) (zx.Channel, *RioDescription, er
 	var ro RioDescription
 	if status := ro.Read(zx.Handle(h), 0); status < 0 {
 		h.Close()
-		return zx.Channel(zx.HANDLE_INVALID), nil, zx.Error{Status: status, Text: "RemoteIO.replyChannelCall"}
+		return zx.Channel(zx.HandleInvalid), nil, zx.Error{Status: status, Text: "RemoteIO.replyChannelCall"}
 	} else {
 		return h, &ro, nil
 	}
