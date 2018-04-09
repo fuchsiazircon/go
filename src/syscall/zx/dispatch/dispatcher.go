@@ -53,6 +53,10 @@ type Dispatcher struct {
 	objects    map[WaitID]*waitContext
 	nextWaitID WaitID
 
+	// handling is a map that manages which wait IDs that are current being
+	// handled. It is also protected by mu.
+	handling   map[WaitID]struct{}
+
 	// shutdown is whether the dispatcher has shut down.
 	shutdown bool
 }
@@ -141,6 +145,14 @@ func (d *Dispatcher) CancelWait(id WaitID) error {
 		return zx.Error{Status: zx.ErrNotFound}
 	}
 
+	// Check if we're handling this ID currently, and if so, note to the user that
+	// the wait exists, but is currently unavailable (not registered) because it's
+	// being handled.
+	_, ok := d.handling[id]
+	if ok {
+		return zx.Error{Status: zx.ErrUnavailable}
+	}
+
 	// Deregister no matter what here. Due to stack semantics of defer, this will always
 	// execute before the lock is released.
 	defer delete(d.objects, id)
@@ -152,19 +164,19 @@ func (d *Dispatcher) CancelWait(id WaitID) error {
 func (d *Dispatcher) dispatch(id WaitID, wc *waitContext, signals *zx.PacketSignal) {
 	// Deregister the handler before invoking it.
 	d.mu.Lock()
-	delete(d.objects, id)
+	d.handling[id] = struct{}{}
 	d.mu.Unlock()
 
 	// Call the handler.
 	result := wc.callback(d, zx.ErrOk, signals)
 	assertWaitResult(result, zx.ErrOk)
-	if result == WaitAgain {
+	switch result {
+	case WaitAgain:
 		// Re-arm the handler, as the handler requested. Use a fresh ID since there's a
 		// chance the old ID has already been re-used.
 		d.mu.Lock()
-		newID := d.getWaitID()
-		d.objects[newID] = wc
-		err := d.port.WaitAsync(wc.object, uint64(newID), wc.trigger, zx.PortWaitAsyncOnce)
+		delete(d.handling, id)
+		err := d.port.WaitAsync(wc.object, uint64(id), wc.trigger, zx.PortWaitAsyncOnce)
 		d.mu.Unlock()
 
 		// If we fail to re-arm, notify the handler of what happened.
@@ -173,6 +185,11 @@ func (d *Dispatcher) dispatch(id WaitID, wc *waitContext, signals *zx.PacketSign
 			result = wc.callback(d, zxErr.Status, nil)
 			assertWaitResult(result, zxErr.Status)
 		}
+	case WaitFinished:
+		d.mu.Lock()
+		delete(d.handling, id)
+		delete(d.objects, id)
+		d.mu.Unlock()
 	}
 }
 
