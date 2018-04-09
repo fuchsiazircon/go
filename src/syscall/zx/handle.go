@@ -83,7 +83,7 @@ func (s *Socket) Accept(h *Handle) error {
 func (s *Socket) Close() error {
 	h := Handle(*s)
 	err := h.Close()
-	*s = Socket(HANDLE_INVALID)
+	*s = Socket(HandleInvalid)
 	return err
 }
 
@@ -95,7 +95,7 @@ func (s *Socket) WaitOne(waitFor Signals, timeout Time) (Signals, error) {
 func NewSocket(flags uint32) (s0, s1 Socket, err error) {
 	var h0, h1 Handle
 	if status := sys_socket_create(flags, &h0, &h1); status != ErrOk {
-		return Socket(HANDLE_INVALID), Socket(HANDLE_INVALID), Error{Status: status, Text: "zx.Socket"}
+		return Socket(HandleInvalid), Socket(HandleInvalid), Error{Status: status, Text: "zx.Socket"}
 	}
 	return Socket(h0), Socket(h1), nil
 }
@@ -105,7 +105,7 @@ type Event Handle
 func NewEvent(options uint32) (e Event, err error) {
 	var h Handle
 	if status := Sys_event_create(options, &h); status != ErrOk {
-		return Event(HANDLE_INVALID), Error{Status: status, Text: "zx.Event"}
+		return Event(HandleInvalid), Error{Status: status, Text: "zx.Event"}
 	}
 	return Event(h), nil
 }
@@ -117,7 +117,7 @@ func (e *Event) Handle() *Handle {
 func (e *Event) Close() error {
 	h := Handle(*e)
 	err := h.Close()
-	*e = Event(HANDLE_INVALID)
+	*e = Event(HandleInvalid)
 	return err
 }
 
@@ -125,7 +125,7 @@ func (e *Event) Duplicate(rights Rights) (Event, error) {
 	h := Handle(*e)
 	h, err := h.Duplicate(rights)
 	if err != nil {
-		return Event(HANDLE_INVALID), err
+		return Event(HandleInvalid), err
 	}
 	return Event(h), nil
 }
@@ -134,14 +134,14 @@ func (h *Handle) Close() error {
 	if status := sys_handle_close(*h); status != ErrOk {
 		return Error{Status: status, Text: "zx.Handle.Close"}
 	}
-	*h = HANDLE_INVALID
+	*h = HandleInvalid
 	return nil
 }
 
 func (h *Handle) Duplicate(rights Rights) (Handle, error) {
 	var dup Handle
 	if status := sys_handle_duplicate(*h, rights, &dup); status != ErrOk {
-		return HANDLE_INVALID, Error{Status: status, Text: "zx.Handle.Duplicate"}
+		return HandleInvalid, Error{Status: status, Text: "zx.Handle.Duplicate"}
 	}
 	return dup, nil
 }
@@ -207,7 +207,7 @@ func (h *Handle) SetProperty(property uint32, data []byte) error {
 }
 
 func (h *Handle) IsValid() bool {
-	return *h > HANDLE_INVALID
+	return *h > HandleInvalid
 }
 
 func WaitMany(items []WaitItem, timeout Time) error {
@@ -231,7 +231,7 @@ func (c *Channel) Handle() *Handle {
 func (c *Channel) Close() error {
 	h := Handle(*c)
 	err := h.Close()
-	*c = Channel(HANDLE_INVALID)
+	*c = Channel(HandleInvalid)
 	return err
 }
 
@@ -306,7 +306,7 @@ func (c *Channel) Call(flags uint32, deadline Time, wData []byte, wHandles []Han
 func NewChannel(flags uint32) (c0, c1 Channel, err error) {
 	var h0, h1 Handle
 	if status := sys_channel_create(flags, &h0, &h1); status != ErrOk {
-		return Channel(HANDLE_INVALID), Channel(HANDLE_INVALID), Error{Status: status, Text: "zx.Channel"}
+		return Channel(HandleInvalid), Channel(HandleInvalid), Error{Status: status, Text: "zx.Channel"}
 	}
 	return Channel(h0), Channel(h1), nil
 }
@@ -373,7 +373,7 @@ func (p *Port) Handle() *Handle {
 func (p *Port) Close() error {
 	h := Handle(*p)
 	err := h.Close()
-	*p = Port(HANDLE_INVALID)
+	*p = Port(HandleInvalid)
 	return err
 }
 
@@ -411,7 +411,7 @@ func (p *Port) WaitAsync(handle Handle, key uint64, signals Signals, options uin
 func NewPort(options uint32) (Port, error) {
 	var h Handle
 	if status := Sys_port_create(options, &h); status != ErrOk {
-		return Port(HANDLE_INVALID), Error{Status: status, Text: "zx.Port"}
+		return Port(HandleInvalid), Error{Status: status, Text: "zx.Port"}
 	}
 	return Port(h), nil
 }
@@ -425,7 +425,7 @@ func (vmo *VMO) Handle() *Handle {
 func (vmo *VMO) Clone(options uint32, offset, size uint64) (VMO, error) {
 	var h Handle
 	if status := Sys_vmo_clone(Handle(*vmo), options, offset, size, &h); status != ErrOk {
-		return VMO(HANDLE_INVALID), Error{Status: status, Text: "zx.VMO.Clone"}
+		return VMO(HandleInvalid), Error{Status: status, Text: "zx.VMO.Clone"}
 	}
 	return VMO(h), nil
 }
@@ -469,14 +469,14 @@ func (vmo *VMO) OpRange(op uint32, offset, size uint64, b []byte) error {
 func (vmo *VMO) Close() error {
 	h := Handle(*vmo)
 	err := h.Close()
-	*vmo = VMO(HANDLE_INVALID)
+	*vmo = VMO(HandleInvalid)
 	return err
 }
 
 func NewVMO(size uint64, options uint32) (VMO, error) {
 	var h Handle
 	if status := sys_vmo_create(size, options, &h); status != ErrOk {
-		return VMO(HANDLE_INVALID), Error{Status: status, Text: "zx.VMO"}
+		return VMO(HandleInvalid), Error{Status: status, Text: "zx.VMO"}
 	}
 	return VMO(h), nil
 }
@@ -529,7 +529,7 @@ func NewLog(options uint32) Log {
 	var h Handle
 	status := Sys_log_create(options, &h)
 	if status != ErrOk {
-		return Log(HANDLE_INVALID)
+		return Log(HandleInvalid)
 	}
 	return Log(h)
 }
@@ -557,7 +557,7 @@ func (l Log) Read(b []byte) (n int, err error) {
 func (l *Log) Close() (err error) {
 	h := Handle(*l)
 	err = h.Close()
-	*l = Log(HANDLE_INVALID)
+	*l = Log(HandleInvalid)
 	return err
 }
 
