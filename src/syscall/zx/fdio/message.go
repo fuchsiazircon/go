@@ -189,7 +189,7 @@ func (o *ObjectInfo) GetHandles() []zx.Handle {
 		return []zx.Handle{}
 	case ProtocolFile:
 		h := o.File().Handle
-		if h != zx.HANDLE_INVALID {
+		if h != zx.HandleInvalid {
 			return []zx.Handle{h}
 		}
 	case ProtocolDirectory:
@@ -200,12 +200,12 @@ func (o *ObjectInfo) GetHandles() []zx.Handle {
 		return []zx.Handle{o.VMOFile().Handle}
 	case ProtocolDevice:
 		h := o.Device().Handle
-		if h != zx.HANDLE_INVALID {
+		if h != zx.HandleInvalid {
 			return []zx.Handle{h}
 		}
 	case ProtocolSocket:
 		h := o.Socket().Handle
-		if h != zx.HANDLE_INVALID {
+		if h != zx.HandleInvalid {
 			return []zx.Handle{h}
 		}
 	}
@@ -273,7 +273,7 @@ func (ro *RioDescription) Read(h zx.Handle, flags uint32) (r zx.Status) {
 		if numHandles == 1 {
 			ro.Info.File().Handle = handles[0]
 		} else {
-			ro.Info.File().Handle = zx.HANDLE_INVALID
+			ro.Info.File().Handle = zx.HandleInvalid
 		}
 	case ProtocolDirectory:
 		if numHandles != 0 {
@@ -293,13 +293,13 @@ func (ro *RioDescription) Read(h zx.Handle, flags uint32) (r zx.Status) {
 		if numHandles == 1 {
 			ro.Info.Device().Handle = handles[0]
 		} else {
-			ro.Info.Device().Handle = zx.HANDLE_INVALID
+			ro.Info.Device().Handle = zx.HandleInvalid
 		}
 	case ProtocolSocket:
 		if numHandles == 1 {
 			ro.Info.Socket().Handle = handles[0]
 		} else {
-			ro.Info.Socket().Handle = zx.HANDLE_INVALID
+			ro.Info.Socket().Handle = zx.HandleInvalid
 		}
 	default:
 		println("Unexpected Protocol")

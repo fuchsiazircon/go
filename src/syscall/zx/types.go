@@ -22,6 +22,9 @@ type WaitItem struct {
 	Pending Signals
 } // zx_wait_item_t
 
+const HandleInvalid = Handle(0)
+
+// deprecated name
 const HANDLE_INVALID = Handle(0)
 
 const MX_MAX_NAME_LEN = 32

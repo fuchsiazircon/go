@@ -71,7 +71,7 @@ var netstack netstackInfo
 func getNetstack() zx.Handle {
 	netstack.mu.Lock()
 	defer netstack.mu.Unlock()
-	if netstack.h == zx.HANDLE_INVALID {
+	if netstack.h == zx.HandleInvalid {
 		c0, c1, err := zx.NewChannel(0)
 		if err == nil {
 			err = fdio.ServiceConnect("/svc/net.Netstack", zx.Handle(c0))
@@ -99,7 +99,7 @@ func dialFuchsia(ctx context.Context, net string, laddr, raddr sockaddr) (fd *ne
 	// See similar logic in zircon/system/ulib/fdio/bsdsocket.c.
 	for i := 0; i < 40; i++ {
 		ns := zx.Channel(getNetstack())
-		if zx.Handle(ns) != zx.HANDLE_INVALID {
+		if zx.Handle(ns) != zx.HandleInvalid {
 			m, err = zxsocket.OpenHandle(ns, path, 0, 0644)
 			if err == nil {
 				break
