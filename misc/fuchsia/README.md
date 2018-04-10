@@ -33,7 +33,7 @@ Then,
   ```
   echo bin/junk=junk > junk.manifest
   fuchsia/buildtools/mkbootfs -o junk.bootfs junk.manifest
-  ./scripts/run-zircon-x86-64 -x path/to/fuchsia/third_party/go/src/junk.bootfs
+  ./scripts/run-zircon-x64 -x path/to/fuchsia/third_party/go/src/junk.bootfs
   ```
   A cgo variant can be build by adding CGO_ENABLED=1 to both
   the make.bash command and the go build command.
