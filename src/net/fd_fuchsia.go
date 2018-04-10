@@ -11,7 +11,7 @@ import (
 	"syscall"
 	"syscall/zx"
 	"syscall/zx/fdio"
-	"syscall/zx/mxnet"
+	"syscall/zx/zxnet"
 	"syscall/zx/zxsocket"
 	"time"
 )
@@ -121,7 +121,7 @@ func (fd *netFD) accept() (netfd *netFD, err error) {
 	return netfd, nil
 }
 
-func (fd *netFD) asAddr(ipAddr mxnet.Addr, port uint16, err error) sockaddr {
+func (fd *netFD) asAddr(ipAddr zxnet.Addr, port uint16, err error) sockaddr {
 	if err != nil {
 		return nil
 	}

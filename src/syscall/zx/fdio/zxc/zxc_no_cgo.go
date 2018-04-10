@@ -5,7 +5,7 @@
 // +build fuchsia
 // +build !cgo
 
-package mxc
+package zxc
 
 import (
 	"syscall/zx"
