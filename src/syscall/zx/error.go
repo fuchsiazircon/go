@@ -4,12 +4,27 @@
 
 // +build fuchsia
 
-package mxerror
+package zx
 
 import (
 	"fmt"
 	"syscall/zx"
 )
+
+// Error is a Status with associated error text.
+// It is used as a Go error.
+type Error struct {
+	Status Status
+	Text   string
+}
+
+// Error implements the error interface.
+func (e Error) Error() string {
+	if e.Text == "" {
+		return "zx.Status: " + e.Status.String()
+	}
+	return e.Status.String() + ": " + e.Text
+}
 
 // Status extracts an zx.Status from an error.
 func Status(err error) zx.Status {

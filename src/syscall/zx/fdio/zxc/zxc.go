@@ -4,7 +4,7 @@
 
 // +build fuchsia
 
-package mxc
+package zxc
 
 import "syscall"
 

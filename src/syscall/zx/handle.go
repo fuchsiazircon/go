@@ -579,17 +579,3 @@ func RandRead(b []byte) (n int, err error) {
 
 	return int(total), nil
 }
-
-// Error is a Status with associated error text.
-// It is used as a Go error.
-type Error struct {
-	Status Status
-	Text   string
-}
-
-func (e Error) Error() string {
-	if e.Text == "" {
-		return "zx.Status: " + e.Status.String()
-	}
-	return e.Status.String() + ": " + e.Text
-}

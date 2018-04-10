@@ -5,7 +5,7 @@
 // +build fuchsia
 // +build cgo
 
-package mxc
+package zxc
 
 // #cgo fuchsia LDFLAGS: -lfdio
 // #include <zircon/types.h>
@@ -24,7 +24,7 @@ func transferFDIOFromCFD(fd int) (fdio.FDIO, error) {
 	typesC := make([]C.uint32_t, fdio.MaxHandles)
 	status := C.fdio_transfer_fd(C.int(fd), 0, (*C.zx_handle_t)(&handlesC[0]), (*C.uint32_t)(&typesC[0]))
 	if status < 0 {
-		return nil, zx.Error{Status: zx.Status(status), Text: "mxc"}
+		return nil, zx.Error{Status: zx.Status(status), Text: "zxc"}
 	} else if status == 0 || fdio.MaxHandles < status {
 		return nil, errors.New("Invalid handle from fdio_transfer_fd")
 	}

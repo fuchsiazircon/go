@@ -4,8 +4,8 @@
 
 // +build fuchsia
 
-// Package mxnet contains types for talking to Fuchsia's fdio net interface.
-package mxnet
+// Package zxnet contains types for talking to Fuchsia's fdio net interface.
+package zxnet
 
 import (
 	"syscall/zx"
@@ -40,7 +40,7 @@ const SockaddrReplyLen = c_mxrio_sockaddr_reply_len
 
 func EncodeSockmsgHdr(dst []byte, addr Addr, port uint16, flags int) (err error) {
 	if len(dst) < SockmsgHdrLen {
-		return errString("mxnet.EncodeSockmsgHdr: dst too short")
+		return errString("zxnet.EncodeSockmsgHdr: dst too short")
 	}
 	var n int
 	if addr != "" || port != 0 {
@@ -57,7 +57,7 @@ func EncodeSockmsgHdr(dst []byte, addr Addr, port uint16, flags int) (err error)
 
 func DecodeSockmsgHdr(src []byte) (addr Addr, port uint16, flags int, err error) {
 	if len(src) < SockmsgHdrLen {
-		return "", 0, 0, errString("mxnet.DecodeSockmsgHdr: src too short")
+		return "", 0, 0, errString("zxnet.DecodeSockmsgHdr: src too short")
 	}
 	addr, port, err = DecodeSockaddr(src)
 	if err != nil {
@@ -70,13 +70,13 @@ func DecodeSockmsgHdr(src []byte) (addr Addr, port uint16, flags int, err error)
 
 func DecodeSockaddr(data []byte) (addr Addr, port uint16, err error) {
 	if len(data) < 2 {
-		return "", 0, errString("mxnet:DecodeSockaddr: data too short")
+		return "", 0, errString("zxnet:DecodeSockaddr: data too short")
 	}
 	family := uint16(data[0]) | uint16(data[1])<<8
 	switch family {
 	case AF_INET:
 		if len(data) < int(unsafe.Sizeof(c_sockaddr_in{})) {
-			return "", 0, errString("mxnet:DecodeSockaddr: data too short for ipv4")
+			return "", 0, errString("zxnet:DecodeSockaddr: data too short for ipv4")
 		}
 		v := (*c_sockaddr_in)(unsafe.Pointer(&data[0]))
 		port = uint16(data[3]) | uint16(data[2])<<8
@@ -86,7 +86,7 @@ func DecodeSockaddr(data []byte) (addr Addr, port uint16, err error) {
 		return addr, port, nil
 	case AF_INET6:
 		if len(data) < int(unsafe.Sizeof(c_sockaddr_in6{})) {
-			return "", 0, errString("mxnet:DecodeSockaddr: data too short for ipv6")
+			return "", 0, errString("zxnet:DecodeSockaddr: data too short for ipv6")
 		}
 		v := (*c_sockaddr_in6)(unsafe.Pointer(&data[0]))
 		port = uint16(data[3]) | uint16(data[2])<<8
@@ -95,7 +95,7 @@ func DecodeSockaddr(data []byte) (addr Addr, port uint16, err error) {
 		}
 		return addr, port, nil
 	default:
-		return "", 0, errString("mxnet:DecodeSockaddr: unknown family")
+		return "", 0, errString("zxnet:DecodeSockaddr: unknown family")
 	}
 }
 
@@ -103,7 +103,7 @@ func EncodeSockaddr(dst []byte, addr Addr, port uint16) (int, error) {
 	switch len(addr) {
 	case 0, 4:
 		if len(dst) < c_sockaddr_in_len {
-			return 0, errString("mxnet: dst too small for c_sockaddr_in")
+			return 0, errString("zxnet: dst too small for c_sockaddr_in")
 		}
 		sockaddr := c_sockaddr_in{sin_family: AF_INET}
 		sockaddr.sin_port.setPort(port)
@@ -112,7 +112,7 @@ func EncodeSockaddr(dst []byte, addr Addr, port uint16) (int, error) {
 		return copy(dst, srcb), nil
 	case 16:
 		if len(dst) < c_sockaddr_in_len {
-			return 0, errString("mxnet: dst too small for c_sockaddr_in6")
+			return 0, errString("zxnet: dst too small for c_sockaddr_in6")
 		}
 		sockaddr := c_sockaddr_in6{sin6_family: AF_INET6}
 		sockaddr.sin6_port.setPort(port)
@@ -120,7 +120,7 @@ func EncodeSockaddr(dst []byte, addr Addr, port uint16) (int, error) {
 		srcb := (*[unsafe.Sizeof(sockaddr)]byte)(unsafe.Pointer(&sockaddr))[:]
 		return copy(dst, srcb), nil
 	default:
-		return 0, errString("mxnet: bad address length")
+		return 0, errString("zxnet: bad address length")
 	}
 }
 
