@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "b895c737_8f52e490",
+        "filename": "src/syscall/syscall_fuchsia.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 191,
+      "author": {
+        "id": 9195
+      },
+      "writtenOn": "2018-04-10T04:48:28Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "076d6eb7_64d6a6e6",
+      "range": {
+        "startLine": 191,
+        "startChar": 1,
+        "endLine": 191,
+        "endChar": 12
+      },
+      "revId": "50d41674a0560b9afdf38e9ce74ad21b55650f3a",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "2ecd82a4_b03936ad",
         "filename": "src/syscall/zx/fdio/message.go",
         "patchSetId": 1
@@ -39,6 +63,24 @@
       "revId": "50d41674a0560b9afdf38e9ce74ad21b55650f3a",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "47afbf72_55918611",
+        "filename": "src/syscall/zx/fdio/message.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 376,
+      "author": {
+        "id": 9195
+      },
+      "writtenOn": "2018-04-10T04:48:28Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "2ecd82a4_b03936ad",
+      "revId": "50d41674a0560b9afdf38e9ce74ad21b55650f3a",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
     },
     {
       "key": {
@@ -59,6 +101,24 @@
     },
     {
       "key": {
+        "uuid": "2420cc0b_53830f78",
+        "filename": "src/syscall/zx/fdio/server.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 82,
+      "author": {
+        "id": 9195
+      },
+      "writtenOn": "2018-04-10T04:48:28Z",
+      "side": 1,
+      "message": "I wash, I can just dup it in both the branches below, that\u0027s fine.",
+      "parentUuid": "a811bb25_2df6a537",
+      "revId": "50d41674a0560b9afdf38e9ce74ad21b55650f3a",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "6d36fa6b_96187f26",
         "filename": "src/syscall/zx/fdio/socket.go",
         "patchSetId": 1
@@ -73,6 +133,24 @@
       "revId": "50d41674a0560b9afdf38e9ce74ad21b55650f3a",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6861d53b_aaf6e299",
+        "filename": "src/syscall/zx/fdio/socket.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 185,
+      "author": {
+        "id": 9195
+      },
+      "writtenOn": "2018-04-10T04:48:28Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "6d36fa6b_96187f26",
+      "revId": "50d41674a0560b9afdf38e9ce74ad21b55650f3a",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
     }
   ]
 }
