@@ -4,7 +4,7 @@
 
 // +build fuchsia
 
-package mxerror
+package zxerror
 
 import (
 	"fmt"

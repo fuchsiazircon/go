@@ -4,7 +4,7 @@
 
 // +build fuchsia
 
-package mxnet
+package zxnet
 
 // Types from <fdio/socket.h>.
 // These were extracted from cgo by building the program:

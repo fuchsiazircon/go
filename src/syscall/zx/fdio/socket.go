@@ -10,7 +10,7 @@ import (
 	"errors"
 	"io"
 	"syscall/zx"
-	"syscall/zx/mxnet"
+	"syscall/zx/zxnet"
 )
 
 // Socket is an FDIO socket.
@@ -119,18 +119,18 @@ func (s *Socket) WriteAt(data []byte, off int64) (int, error) {
 }
 
 func (s *Socket) RecvMsg(maxLen int) (b []byte, flags int, addr string, port uint16, err error) {
-	mlen := maxLen + mxnet.SockmsgHdrLen
+	mlen := maxLen + zxnet.SockmsgHdrLen
 	msgdata := make([]byte, mlen)
 	n, err := s.recvMsg(msgdata)
 	if err != nil {
 		return nil, 0, "", 0, err
 	}
 	msgdata = msgdata[:n]
-	addrstr, port, flags, err := mxnet.DecodeSockmsgHdr(msgdata)
+	addrstr, port, flags, err := zxnet.DecodeSockmsgHdr(msgdata)
 	if err != nil {
 		return nil, 0, "", 0, err
 	}
-	return msgdata[mxnet.SockmsgHdrLen:], flags, string(addrstr), port, nil
+	return msgdata[zxnet.SockmsgHdrLen:], flags, string(addrstr), port, nil
 }
 
 func (s *Socket) recvMsg(data []byte) (n int, err error) {
@@ -158,12 +158,12 @@ func (s *Socket) recvMsg(data []byte) (n int, err error) {
 }
 
 func (s *Socket) SendMsg(b []byte, addr string, port uint16) (n int, err error) {
-	data := make([]byte, len(b)+mxnet.SockmsgHdrLen)
-	err = mxnet.EncodeSockmsgHdr(data, mxnet.Addr(addr), port, 0)
+	data := make([]byte, len(b)+zxnet.SockmsgHdrLen)
+	err = zxnet.EncodeSockmsgHdr(data, zxnet.Addr(addr), port, 0)
 	if err != nil {
 		return 0, err
 	}
-	copy(data[mxnet.SockmsgHdrLen:], b)
+	copy(data[zxnet.SockmsgHdrLen:], b)
 	_, err = s.socket.Write(data, 0)
 	if err != nil {
 		return 0, err
@@ -217,12 +217,12 @@ func SetDgram(m FDIO) error {
 }
 
 // Bind is BSD Sockets bind on a *Socket.
-func Bind(m FDIO, addr mxnet.Addr, port uint16) error {
+func Bind(m FDIO, addr zxnet.Addr, port uint16) error {
 	if m == nil {
 		return errors.New("rio.Bind: nil argument")
 	}
-	b := make([]byte, mxnet.SockaddrLen)
-	addrlen, err := mxnet.EncodeSockaddr(b, addr, port)
+	b := make([]byte, zxnet.SockaddrLen)
+	addrlen, err := zxnet.EncodeSockaddr(b, addr, port)
 	if err != nil {
 		return err
 	}
@@ -237,12 +237,12 @@ func Bind(m FDIO, addr mxnet.Addr, port uint16) error {
 }
 
 // Connect is BSD Sockets connect on a *Socket.
-func Connect(m FDIO, addr mxnet.Addr, port uint16) error {
+func Connect(m FDIO, addr zxnet.Addr, port uint16) error {
 	if m == nil {
 		return errors.New("rio.Connect: nil argument")
 	}
-	b := make([]byte, mxnet.SockaddrLen)
-	addrlen, err := mxnet.EncodeSockaddr(b, addr, port)
+	b := make([]byte, zxnet.SockaddrLen)
+	addrlen, err := zxnet.EncodeSockaddr(b, addr, port)
 	if err != nil {
 		return err
 	}
@@ -254,11 +254,11 @@ func Connect(m FDIO, addr mxnet.Addr, port uint16) error {
 	}
 	_, err = s.Misc(OpConnect, 0, b, nil, nil)
 	if err != nil && mxStatus(err) == zx.ErrShouldWait {
-		obs, err := s.socket.WaitOne(mxnet.MXSIO_SIGNAL_OUTGOING, zx.TimensecInfinite)
+		obs, err := s.socket.WaitOne(zxnet.MXSIO_SIGNAL_OUTGOING, zx.TimensecInfinite)
 		switch mxStatus(err) {
 		case zx.ErrOk:
 			switch {
-			case obs&mxnet.MXSIO_SIGNAL_CONNECTED != 0:
+			case obs&zxnet.MXSIO_SIGNAL_CONNECTED != 0:
 				return nil
 			default:
 				// TODO: Use opSetSockOpt to get the reason of the error.
@@ -307,7 +307,7 @@ func Accept(m FDIO) (newm FDIO, err error) {
 		}
 		// TODO: non-blocking support, pass this to the poller
 		const MXSIO_SIGNAL_INCOMING = zx.SignalUser0
-		_, err = s.socket.WaitOne(mxnet.MXSIO_SIGNAL_INCOMING, zx.TimensecInfinite)
+		_, err = s.socket.WaitOne(zxnet.MXSIO_SIGNAL_INCOMING, zx.TimensecInfinite)
 		if err != nil {
 			return nil, err
 		}
@@ -316,7 +316,7 @@ func Accept(m FDIO) (newm FDIO, err error) {
 	return newm, nil
 }
 
-func getName(m FDIO, op uint32, debug string) (addr mxnet.Addr, port uint16, err error) {
+func getName(m FDIO, op uint32, debug string) (addr zxnet.Addr, port uint16, err error) {
 	if m == nil {
 		return "", 0, errors.New("rio." + debug + ": nil argument")
 	}
@@ -324,12 +324,12 @@ func getName(m FDIO, op uint32, debug string) (addr mxnet.Addr, port uint16, err
 	if !ok {
 		return "", 0, errors.New("rio." + debug + ": argument is not a *Socket")
 	}
-	out := make([]byte, mxnet.SockaddrReplyLen)
+	out := make([]byte, zxnet.SockaddrReplyLen)
 	_, err = s.Misc(OpGetSockname, 0, nil, out, nil)
 	if err != nil {
 		return "", 0, err
 	}
-	addr, port, err = mxnet.DecodeSockaddr(out)
+	addr, port, err = zxnet.DecodeSockaddr(out)
 	if err != nil {
 		return "", 0, err
 	}
@@ -337,11 +337,11 @@ func getName(m FDIO, op uint32, debug string) (addr mxnet.Addr, port uint16, err
 	return addr, port, nil
 }
 
-func GetSockName(m FDIO) (addr mxnet.Addr, port uint16, err error) {
+func GetSockName(m FDIO) (addr zxnet.Addr, port uint16, err error) {
 	return getName(m, OpGetSockname, "GetSockName")
 }
 
-func GetPeerName(m FDIO) (addr mxnet.Addr, port uint16, err error) {
+func GetPeerName(m FDIO) (addr zxnet.Addr, port uint16, err error) {
 	return getName(m, OpGetPeerName, "GetPeerName")
 }
 
