@@ -4,10 +4,10 @@
 
 // +build fuchsia
 
-// Package mxruntime provides access to FDIO process state.
-package mxruntime
+// Package zxruntime provides access to FDIO process state.
+package zxruntime
 
-// TODO: move process handle globals from mx into mxruntime.
+// TODO: move process handle globals from mx into zxruntime.
 
 import "syscall/zx"
 

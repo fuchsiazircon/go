@@ -575,6 +575,7 @@ type Error struct {
 	Text   string
 }
 
+// Error implements the error interface.
 func (e Error) Error() string {
 	if e.Text == "" {
 		return "zx.Status: " + e.Status.String()
