@@ -5,8 +5,8 @@
 // +build fuchsia
 // +build !cgo
 
-package mxruntime
+package zxruntime
 
 func getStartupHandle(info HandleInfo) zx.Handle {
-	panic("mxruntime.GetStartupHandle not implemented")
+	panic("zxruntime.GetStartupHandle not implemented")
 }

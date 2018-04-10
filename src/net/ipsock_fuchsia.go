@@ -13,7 +13,7 @@ import (
 	"syscall"
 	"syscall/zx"
 	"syscall/zx/fdio"
-	"syscall/zx/mxnet"
+	"syscall/zx/zxnet"
 	"syscall/zx/zxsocket"
 	"time"
 )
@@ -33,7 +33,7 @@ type sockaddr interface {
 
 	family() int
 	isWildcard() bool
-	sockaddr(family int) (addr mxnet.Addr, port uint16, err error)
+	sockaddr(family int) (addr zxnet.Addr, port uint16, err error)
 }
 
 func favoriteAddrFamily(net string, laddr, raddr sockaddr, mode string) (family int, ipv6only bool) {
@@ -157,7 +157,7 @@ func dialFuchsia(ctx context.Context, net string, laddr, raddr sockaddr) (fd *ne
 	return fd, nil
 }
 
-func ipToSockaddr(family int, ip IP, port int, zone string) (addr mxnet.Addr, portres uint16, err error) {
+func ipToSockaddr(family int, ip IP, port int, zone string) (addr zxnet.Addr, portres uint16, err error) {
 	switch family {
 	case syscall.AF_INET:
 		if len(ip) == 0 {
@@ -167,7 +167,7 @@ func ipToSockaddr(family int, ip IP, port int, zone string) (addr mxnet.Addr, po
 		if ip4 == nil {
 			return "", 0, &AddrError{Err: "non-IPv4 address", Addr: ip.String()}
 		}
-		return mxnet.Addr(ip4)[:4], uint16(port), nil
+		return zxnet.Addr(ip4)[:4], uint16(port), nil
 	case syscall.AF_INET6:
 		if len(ip) == 0 || ip.Equal(IPv4zero) {
 			ip = IPv6zero
@@ -176,7 +176,7 @@ func ipToSockaddr(family int, ip IP, port int, zone string) (addr mxnet.Addr, po
 		if ip6 == nil {
 			return "", 0, &AddrError{Err: "non-IPv6 address", Addr: ip.String()}
 		}
-		return mxnet.Addr(ip6), uint16(port), nil
+		return zxnet.Addr(ip6), uint16(port), nil
 	}
 	return "", 0, &AddrError{Err: "invalid address family", Addr: ip.String()}
 }

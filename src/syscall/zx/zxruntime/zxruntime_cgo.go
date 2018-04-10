@@ -4,7 +4,7 @@
 
 // +build fuchsia
 
-package mxruntime
+package zxruntime
 
 import "syscall/zx"
 
