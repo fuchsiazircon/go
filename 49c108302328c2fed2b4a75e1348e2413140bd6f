@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "13e27c8d_629673f4",
+        "filename": "src/syscall/zx/fdio/message.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 375,
+      "author": {
+        "id": 5041
+      },
+      "writtenOn": "2018-04-10T04:50:44Z",
+      "side": 1,
+      "message": "As a safety precaution, should we set \"m.Hcount \u003d 0\" in the success case?",
+      "range": {
+        "startLine": 375,
+        "startChar": 0,
+        "endLine": 375,
+        "endChar": 2
+      },
+      "revId": "49c108302328c2fed2b4a75e1348e2413140bd6f",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    }
+  ]
+}
