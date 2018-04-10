@@ -73,7 +73,7 @@ go_test("go_os_test") {
 
 package("go_stdlib_tests") {
   testonly = true
-  system_image = true
+  deprecated_system_image = true
 
   deps = [
     ":go_dispatch_test",
