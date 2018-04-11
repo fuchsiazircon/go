@@ -24,40 +24,40 @@ type WaitItem struct {
 
 const HANDLE_INVALID = Handle(0)
 
-const MX_MAX_NAME_LEN = 32
+const ZX_MAX_NAME_LEN = 32
 
 const (
-	MX_RREC_DELETED = 0
-	MX_RREC_SELF    = 1
-	MX_RREC_DATA    = 2
-	MX_RREC_IRQ     = 3
-	MX_RREC_MMIO    = 4
-	MX_RREC_IOPORT  = 5
+	ZX_RREC_DELETED = 0
+	ZX_RREC_SELF    = 1
+	ZX_RREC_DATA    = 2
+	ZX_RREC_IRQ     = 3
+	ZX_RREC_MMIO    = 4
+	ZX_RREC_IOPORT  = 5
 )
 
 const (
-	MX_RACT_ENABLE  = 1
-	MX_RACT_DISABLE = 2
+	ZX_RACT_ENABLE  = 1
+	ZX_RACT_DISABLE = 2
 )
 
 const (
-	MX_RREC_SELF_GENERIC = 0
-	MX_RREC_SELF_ROOT    = 1
+	ZX_RREC_SELF_GENERIC = 0
+	ZX_RREC_SELF_ROOT    = 1
 )
 
 type RrecSelf struct {
-	Type        uint16 // MX_RREC_SELF
+	Type        uint16 // ZX_RREC_SELF
 	Subtype     uint16
 	Options     uint32
 	Koid        uint64
 	RecordCount uint32
 	ChildCount  uint32
 	_           [2]uint32
-	Name        [MX_MAX_NAME_LEN]uint8
+	Name        [ZX_MAX_NAME_LEN]uint8
 } // zx_rrec_self_t
 
 type RrecMMIO struct {
-	Type     uint16 // MX_RREC_MMIO
+	Type     uint16 // ZX_RREC_MMIO
 	Subtype  uint16
 	Options  uint32
 	PhysBase uint64
@@ -66,7 +66,7 @@ type RrecMMIO struct {
 } // zx_rrec_mmio_t
 
 type RrecIRQ struct {
-	Type     uint16 // MX_RREC_IRQ
+	Type     uint16 // ZX_RREC_IRQ
 	Subtype  uint16
 	Options  uint32
 	IRQBase  uint32
@@ -75,7 +75,7 @@ type RrecIRQ struct {
 } // zx_rrec_irq_t
 
 type RrecIOPort struct {
-	Type      uint16 // MX_RREC_IOPORT
+	Type      uint16 // ZX_RREC_IOPORT
 	Subtype   uint16
 	Options   uint32
 	PortBase  uint32
@@ -97,17 +97,17 @@ type Rrec struct {
 
 func (r *Rrec) Box() RrecValue {
 	switch r.typ {
-	case MX_RREC_DELETED:
+	case ZX_RREC_DELETED:
 		return nil
-	case MX_RREC_SELF:
+	case ZX_RREC_SELF:
 		return (*RrecSelf)(unsafe.Pointer(r))
-	case MX_RREC_DATA:
+	case ZX_RREC_DATA:
 		return (*RrecData)(unsafe.Pointer(r))
-	case MX_RREC_IRQ:
+	case ZX_RREC_IRQ:
 		return (*RrecIRQ)(unsafe.Pointer(r))
-	case MX_RREC_MMIO:
+	case ZX_RREC_MMIO:
 		return (*RrecMMIO)(unsafe.Pointer(r))
-	case MX_RREC_IOPORT:
+	case ZX_RREC_IOPORT:
 		return (*RrecIOPort)(unsafe.Pointer(r))
 	default:
 		return nil
@@ -366,12 +366,12 @@ const (
 const (
 	_                          = iota // 0
 	_                                 // 1
-	PropNumStateKinds                 // MX_PROP_NUM_STATE_KINDS
-	PropName                          // MX_PROP_NAME
-	PropRegisterFS                    // MX_PROP_REGISTER_FS
-	PropProcessDebugAddr              // MX_PROP_PROCESS_DEBUG_ADDR
-	PropProcessVDSOBaseAddress        // MX_PROP_PROCESS_VDSO_BASE_ADDRESS
-	PropJobMaxHeight                  // MX_PROP_JOB_MAX_HEIGHT
+	PropNumStateKinds                 // ZX_PROP_NUM_STATE_KINDS
+	PropName                          // ZX_PROP_NAME
+	PropRegisterFS                    // ZX_PROP_REGISTER_FS
+	PropProcessDebugAddr              // ZX_PROP_PROCESS_DEBUG_ADDR
+	PropProcessVDSOBaseAddress        // ZX_PROP_PROCESS_VDSO_BASE_ADDRESS
+	PropJobMaxHeight                  // ZX_PROP_JOB_MAX_HEIGHT
 )
 
 const (
@@ -403,14 +403,14 @@ func (epipe) Error() string { return "errno(32)" }
 type VMFlag int
 
 const (
-	VMFlagPermRead          VMFlag = 1 << 0 // MX_VM_FLAG_PERM_READ
-	VMFlagPermWrite         VMFlag = 1 << 1 // MX_VM_FLAG_PERM_WRITE
-	VMFlagPermExecute       VMFlag = 1 << 2 // MX_VM_FLAG_PERM_EXECUTE
-	VMFlagCompact           VMFlag = 1 << 3 // MX_VM_FLAG_COMPACT
-	VMFlagSpecific          VMFlag = 1 << 4 // MX_VM_FLAG_SPECIFIC
-	VMFlagSpecificOverwrite VMFlag = 1 << 5 // MX_VM_FLAG_SPECIFIC_OVERWRITE
-	VMFlagCanMapSpecific    VMFlag = 1 << 6 // MX_VM_FLAG_CAN_MAP_SPECIFIC
-	VMFlagCanMapRead        VMFlag = 1 << 7 // MX_VM_FLAG_CAN_MAP_READ
-	VMFlagCanMapWrite       VMFlag = 1 << 8 // MX_VM_FLAG_CAN_MAP_WRITE
-	VMFlagCanMapExecute     VMFlag = 1 << 9 // MX_VM_FLAG_CAN_MAP_EXECUTE
+	VMFlagPermRead          VMFlag = 1 << 0 // ZX_VM_FLAG_PERM_READ
+	VMFlagPermWrite         VMFlag = 1 << 1 // ZX_VM_FLAG_PERM_WRITE
+	VMFlagPermExecute       VMFlag = 1 << 2 // ZX_VM_FLAG_PERM_EXECUTE
+	VMFlagCompact           VMFlag = 1 << 3 // ZX_VM_FLAG_COMPACT
+	VMFlagSpecific          VMFlag = 1 << 4 // ZX_VM_FLAG_SPECIFIC
+	VMFlagSpecificOverwrite VMFlag = 1 << 5 // ZX_VM_FLAG_SPECIFIC_OVERWRITE
+	VMFlagCanMapSpecific    VMFlag = 1 << 6 // ZX_VM_FLAG_CAN_MAP_SPECIFIC
+	VMFlagCanMapRead        VMFlag = 1 << 7 // ZX_VM_FLAG_CAN_MAP_READ
+	VMFlagCanMapWrite       VMFlag = 1 << 8 // ZX_VM_FLAG_CAN_MAP_WRITE
+	VMFlagCanMapExecute     VMFlag = 1 << 9 // ZX_VM_FLAG_CAN_MAP_EXECUTE
 )

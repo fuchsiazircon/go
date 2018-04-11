@@ -18,7 +18,7 @@ var (
 	RootNSMap        map[string]Handle
 )
 
-const _MX_CPRNG_DRAW_MAX_LEN = 256
+const _ZX_CPRNG_DRAW_MAX_LEN = 256
 
 type HandleInfo uint32
 
@@ -564,8 +564,8 @@ func (l *Log) Close() (err error) {
 func RandRead(b []byte) (n int, err error) {
 	var total uint
 
-	toRead := _MX_CPRNG_DRAW_MAX_LEN
-	for start := 0; start < len(b); start += _MX_CPRNG_DRAW_MAX_LEN {
+	toRead := _ZX_CPRNG_DRAW_MAX_LEN
+	for start := 0; start < len(b); start += _ZX_CPRNG_DRAW_MAX_LEN {
 		if start+toRead > len(b) {
 			toRead = len(b) - start
 		}
