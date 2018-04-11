@@ -225,15 +225,15 @@ const _NSIG = 65 // TODO
 
 //go:nosplit
 func nanotime() int64 {
-	const MX_CLOCK_MONOTONIC = 0
-	return int64(zx.Sys_clock_get(MX_CLOCK_MONOTONIC))
+	const ZX_CLOCK_MONOTONIC = 0
+	return int64(zx.Sys_clock_get(ZX_CLOCK_MONOTONIC))
 }
 
 //go:linkname time_now time.now
 //go:nosplit
 func time_now() (sec int64, nsec int32) {
-	const MX_CLOCK_UTC = 1
-	x := int64(zx.Sys_clock_get(MX_CLOCK_UTC))
+	const ZX_CLOCK_UTC = 1
+	x := int64(zx.Sys_clock_get(ZX_CLOCK_UTC))
 	return int64(x / 1e9), int32(x % 1e9)
 }
 
@@ -295,8 +295,8 @@ func zircon_mktls() {
 
 //go:nosplit
 func zircon_settls(val uintptr) {
-	// TODO: should call zx_set_object_property with property MX_PROP_REGISTER_FS in amd64 or
-	// MX_PROP_REGISTER_CP15 on arm.
+	// TODO: should call zx_set_object_property with property ZX_PROP_REGISTER_FS in amd64 or
+	// ZX_PROP_REGISTER_CP15 on arm.
 }
 
 //go:linkname os_sigpipe os.sigpipe
