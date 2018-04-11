@@ -12,10 +12,10 @@ import (
 	"unsafe"
 )
 
-const MX_SOCKET_HALF_CLOSE = 1
-const MX_SOCKET_READABLE = zx.SignalObject0
-const MX_SOCKET_WRITABLE = zx.SignalObject1
-const MX_SOCKET_PEER_CLOSED = zx.SignalObject2
+const ZX_SOCKET_HALF_CLOSE = 1
+const ZX_SOCKET_READABLE = zx.SignalObject0
+const ZX_SOCKET_WRITABLE = zx.SignalObject1
+const ZX_SOCKET_PEER_CLOSED = zx.SignalObject2
 const MXSIO_SIGNAL_INCOMING = zx.SignalUser0
 const MXSIO_SIGNAL_OUTGOING = zx.SignalUser1
 const MXSIO_SIGNAL_CONNECTED = zx.SignalUser3
