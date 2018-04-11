@@ -14,9 +14,11 @@ import "syscall/zx"
 type HandleType uint16
 
 const (
-	HandleUser0 HandleType = 0xF0
-	HandleUser1 HandleType = 0xF1
-	HandleUser2 HandleType = 0xF2
+	HandleDirectoryRequest HandleType = 0x3B
+	HandleAppServices      HandleType = 0x43
+	HandleUser0            HandleType = 0xF0
+	HandleUser1            HandleType = 0xF1
+	HandleUser2            HandleType = 0xF2
 )
 
 type HandleInfo struct {
