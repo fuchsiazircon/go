@@ -218,7 +218,7 @@ func WaitMany(items []WaitItem, timeout Time) error {
 }
 
 const (
-	ChannelMaxMessageBytes = 65536
+	ChannelMaxMessageBytes   = 65536
 	ChannelMaxMessageHandles = 64
 )
 
@@ -379,7 +379,7 @@ func (p *Port) Close() error {
 
 // Queue a PortPacket, which may have a varying size.
 func (p *Port) Queue(packet PortPacket) error {
-	if status := Sys_port_queue(Handle(*p), (*int)(unsafe.Pointer(packet.Header())), uint(packet.Length())); status != ErrOk {
+	if status := Sys_port_queue(Handle(*p), (*int)(unsafe.Pointer(packet.Header())), 1); status != ErrOk {
 		return Error{Status: status, Text: "zx.Port.Queue"}
 	}
 	return nil
@@ -388,7 +388,7 @@ func (p *Port) Queue(packet PortPacket) error {
 // Wait for a Packet, which must be as large as the largest
 // possible packet that may be received.
 func (p *Port) Wait(packet *Packet, deadline Time) error {
-	if status := Sys_port_wait(Handle(*p), deadline, (*int)(unsafe.Pointer(packet)), 0); status != ErrOk {
+	if status := Sys_port_wait(Handle(*p), deadline, (*int)(unsafe.Pointer(packet)), 1); status != ErrOk {
 		return Error{Status: status, Text: "zx.Port.Wait"}
 	}
 	return nil
