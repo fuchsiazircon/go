@@ -15,7 +15,9 @@ type sigset struct{}
 
 //go:nosplit
 func getRandomData(r []byte) {
-	// TODO
+	if _, err := zx.RandRead(r); err != nil {
+		panic("runtime: RandRead failure: " + err.Error())
+	}
 }
 
 //go:nosplit
