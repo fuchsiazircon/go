@@ -156,7 +156,6 @@ var blockingSyscalls = map[string]bool{
 	"port_wait":        true,
 	"object_wait_one":  true,
 	"object_wait_many": true,
-	"waitset_wait":     true,
 }
 
 const ZIRCON_SYSCALL_MAGIC = 0x00ff00ff00000000
