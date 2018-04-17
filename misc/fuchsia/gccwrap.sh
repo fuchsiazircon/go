@@ -12,6 +12,11 @@ if [ -z "${zirconsysroot}" ]; then
 	exit 1
 fi
 
+if [ -z "${FUCHSIA_ROOT_OUT_DIR}" ]; then
+	echo "gccwrap.sh: missing FUCHSIA_ROOT_OUT_DIR env variable" >&2
+	exit 1
+fi
+
 if [ "$GOARCH" == "amd64" ]; then
 	gccbin="$ZIRCON/prebuilt/downloads/gcc/bin/x86_64-elf-gcc"
 elif [ "$GOARCH" == "arm64" ]; then
@@ -39,6 +44,7 @@ exec $gccbin \
 	--sysroot=$zirconsysroot \
 	-I$zirconsysroot/include \
 	-L$zirconsysroot/lib \
+	-L${FUCHSIA_ROOT_OUT_DIR}/x64-shared \
 	-nostdlib \
 	-fuse-ld=gold \
 	-fno-use-linker-plugin \
