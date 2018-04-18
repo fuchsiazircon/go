@@ -16,6 +16,24 @@
       "revId": "93ef4af0149c1ff9288b0121926508368062df32",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "99565a79_5a0219c2",
+        "filename": "src/syscall/zx/zxwait/zxwait.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 5010
+      },
+      "writtenOn": "2018-04-18T22:35:19Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "225b4090_cf28be8b",
+      "revId": "93ef4af0149c1ff9288b0121926508368062df32",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
     }
   ]
 }
