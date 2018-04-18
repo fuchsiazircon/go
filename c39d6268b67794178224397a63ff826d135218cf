@@ -34,6 +34,24 @@
       "revId": "c39d6268b67794178224397a63ff826d135218cf",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "317847bd_1ce1b0d8",
+        "filename": "src/syscall/zx/handle.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 149,
+      "author": {
+        "id": 5010
+      },
+      "writtenOn": "2018-04-18T07:32:09Z",
+      "side": 0,
+      "message": "Ack",
+      "parentUuid": "868cdf9a_b39c11b1",
+      "revId": "c39d6268b67794178224397a63ff826d135218cf",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
     }
   ]
 }
