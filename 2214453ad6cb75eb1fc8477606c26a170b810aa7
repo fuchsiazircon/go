@@ -16,6 +16,24 @@
       "revId": "2214453ad6cb75eb1fc8477606c26a170b810aa7",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "187e2bfd_aa0dbc18",
+        "filename": "src/os/exec_fuchsia_cgo.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 5275
+      },
+      "writtenOn": "2018-04-18T17:51:54Z",
+      "side": 1,
+      "message": "\u003e This isn\u0027t upstreamable (really, news at 11 :-) ).\n\nThat\u0027s true, but the plan is to remove the dependency on launchpad (and cgo) entirely.\n\n\u003e Is it possible to do this differently?\n\nUndoubtedly.\n\n\u003e Why is it needed?\n\nPreviously this file could find the launchpad headers because gccwrap.sh has a -I line for the sysroot and the launchpad headers were in the sysroot.  We could add a -I line for the new location of launchpad to gccwrap.sh, but this approach seemed better to localize the nuttiness.\n\nThe real solution is to finish making launchpad into a service and switch to using the service rather than the library to create processes.  That also aligns with our goal to remove the cgo dependency.",
+      "parentUuid": "7c3c0d4a_e5d15e36",
+      "revId": "2214453ad6cb75eb1fc8477606c26a170b810aa7",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
     }
   ]
 }
