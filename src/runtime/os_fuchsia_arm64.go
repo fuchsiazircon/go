@@ -4,7 +4,9 @@
 
 package runtime
 
+import "syscall/zx"
+
 //go:nosplit
 func cputicks() int64 {
-	zx.Sys_ticks_get()
+	return zx.Sys_ticks_get()
 }
