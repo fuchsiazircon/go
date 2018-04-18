@@ -18,8 +18,10 @@ if [ -z "${FUCHSIA_ROOT_OUT_DIR}" ]; then
 fi
 
 if [ "$GOARCH" == "amd64" ]; then
+	libdir="x64-shared"
 	gccbin="$ZIRCON/prebuilt/downloads/gcc/bin/x86_64-elf-gcc"
 elif [ "$GOARCH" == "arm64" ]; then
+	libdir="arm64-shared"
 	gccbin="$ZIRCON/prebuilt/downloads/gcc/bin/aarch64-elf-gcc"
 else
 	echo "gccwrap.sh: unsupported GOARCH: $GOARCH" >&2
@@ -44,7 +46,7 @@ exec $gccbin \
 	--sysroot=$zirconsysroot \
 	-I$zirconsysroot/include \
 	-L$zirconsysroot/lib \
-	-L${FUCHSIA_ROOT_OUT_DIR}/x64-shared \
+	-L${FUCHSIA_ROOT_OUT_DIR}/${libdir} \
 	-nostdlib \
 	-fuse-ld=gold \
 	-fno-use-linker-plugin \
