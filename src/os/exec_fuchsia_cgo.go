@@ -6,6 +6,7 @@
 
 package os
 
+// #cgo fuchsia CFLAGS: -I${SRCDIR}/../../../../../zircon/system/ulib/launchpad/include
 // #cgo fuchsia LDFLAGS: -llaunchpad
 // #include <launchpad/launchpad.h>
 // #include <launchpad/vmo.h>

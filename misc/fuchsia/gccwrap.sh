@@ -39,12 +39,13 @@ do
 done
 
 if ! $compiler; then
-	extra_args="-lc $zirconsysroot/lib/Scrt1.o $zirconsysroot/lib/libzircon.so"
+	extra_args="-lc $zirconsysroot/lib/Scrt1.o $zirconsysroot/lib/libzircon.so -lfdio"
 fi
 
 exec $gccbin \
 	--sysroot=$zirconsysroot \
 	-I$zirconsysroot/include \
+	-I${ZIRCON}/system/ulib/fdio/include \
 	-L$zirconsysroot/lib \
 	-L${FUCHSIA_ROOT_OUT_DIR}/${libdir} \
 	-nostdlib \
