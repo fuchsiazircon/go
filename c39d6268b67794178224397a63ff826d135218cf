@@ -16,6 +16,24 @@
       "revId": "c39d6268b67794178224397a63ff826d135218cf",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "868cdf9a_b39c11b1",
+        "filename": "src/syscall/zx/handle.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 149,
+      "author": {
+        "id": 5275
+      },
+      "writtenOn": "2018-04-18T06:02:29Z",
+      "side": 0,
+      "message": "Yes, that would be ideal, but we couldn\u0027t get the dependencies to work out without cycles.",
+      "parentUuid": "d1a1f7d9_8f5b840f",
+      "revId": "c39d6268b67794178224397a63ff826d135218cf",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
     }
   ]
 }
