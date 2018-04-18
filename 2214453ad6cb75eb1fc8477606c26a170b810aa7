@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "7c3c0d4a_e5d15e36",
+        "filename": "src/os/exec_fuchsia_cgo.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 5080
+      },
+      "writtenOn": "2018-04-18T17:23:24Z",
+      "side": 1,
+      "message": "This isn\u0027t upstreamable (really, news at 11 :-) ).\nIs it possible to do this differently? Why is it needed?",
+      "revId": "2214453ad6cb75eb1fc8477606c26a170b810aa7",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    }
+  ]
+}
