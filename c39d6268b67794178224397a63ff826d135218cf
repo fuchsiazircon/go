@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "d1a1f7d9_8f5b840f",
+        "filename": "src/syscall/zx/handle.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 149,
+      "author": {
+        "id": 5010
+      },
+      "writtenOn": "2018-04-18T05:55:42Z",
+      "side": 0,
+      "message": "I guess we could call zxwait.Wait here. That would probably affect all waitOne call. Is that too aggressive?",
+      "revId": "c39d6268b67794178224397a63ff826d135218cf",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    }
+  ]
+}
