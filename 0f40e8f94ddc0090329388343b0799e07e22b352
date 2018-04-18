@@ -22,6 +22,30 @@
       "revId": "0f40e8f94ddc0090329388343b0799e07e22b352",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "7ad86a93_b97f7d38",
+        "filename": "misc/fuchsia/gccwrap.sh",
+        "patchSetId": 1
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 5275
+      },
+      "writtenOn": "2018-04-18T04:19:58Z",
+      "side": 1,
+      "message": "Will do.  Thanks!",
+      "parentUuid": "9f13d1bd_b4c1eab3",
+      "range": {
+        "startLine": 15,
+        "startChar": 0,
+        "endLine": 15,
+        "endChar": 41
+      },
+      "revId": "0f40e8f94ddc0090329388343b0799e07e22b352",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
     }
   ]
 }
