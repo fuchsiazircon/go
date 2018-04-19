@@ -11,6 +11,7 @@ import (
 	"io"
 	"syscall/zx"
 	"syscall/zx/mxnet"
+	"syscall/zx/zxwait"
 )
 
 // Socket is an FDIO socket.
@@ -41,6 +42,10 @@ func NewSocket(handles []zx.Handle) (*Socket, error) {
 	return s, nil
 }
 
+func (s *Socket) WaitOne(signals zx.Signals, timeout zx.Time) (observed zx.Signals, err error) {
+	return zxwait.Wait(zx.Handle(s.socket), signals, timeout)
+}
+
 func (s *Socket) Read(data []byte) (n int, err error) {
 	if s.dgram {
 		b, _, _, _, err := s.RecvMsg(len(data))
@@ -56,7 +61,7 @@ func (s *Socket) Read(data []byte) (n int, err error) {
 		case zx.ErrPeerClosed:
 			return 0, io.EOF
 		case zx.ErrShouldWait:
-			obs, err := s.socket.WaitOne(zx.SignalSocketReadable|zx.SignalSocketPeerClosed, zx.TimensecInfinite)
+			obs, err := s.WaitOne(zx.SignalSocketReadable|zx.SignalSocketPeerClosed, zx.TimensecInfinite)
 			switch mxStatus(err) {
 			case zx.ErrOk:
 				switch {
@@ -94,7 +99,7 @@ func (s *Socket) Write(data []byte) (int, error) {
 		case zx.ErrPeerClosed:
 			return 0, io.EOF
 		case zx.ErrShouldWait:
-			obs, err := s.socket.WaitOne(zx.SignalSocketWritable|zx.SignalSocketPeerClosed, zx.TimensecInfinite)
+			obs, err := s.WaitOne(zx.SignalSocketWritable|zx.SignalSocketPeerClosed, zx.TimensecInfinite)
 			switch mxStatus(err) {
 			case zx.ErrOk:
 				switch {
@@ -140,7 +145,7 @@ func (s *Socket) recvMsg(data []byte) (n int, err error) {
 		case zx.ErrOk:
 			return int(n), err
 		case zx.ErrShouldWait:
-			obs, err := s.socket.WaitOne(zx.SignalChannelReadable|zx.SignalChannelPeerClosed, zx.TimensecInfinite)
+			obs, err := s.WaitOne(zx.SignalChannelReadable|zx.SignalChannelPeerClosed, zx.TimensecInfinite)
 			if err != nil {
 				return 0, err
 			}
@@ -254,7 +259,7 @@ func Connect(m FDIO, addr mxnet.Addr, port uint16) error {
 	}
 	_, err = s.Misc(OpConnect, 0, b, nil, nil)
 	if err != nil && mxStatus(err) == zx.ErrShouldWait {
-		obs, err := s.socket.WaitOne(mxnet.MXSIO_SIGNAL_OUTGOING, zx.TimensecInfinite)
+		obs, err := s.WaitOne(mxnet.MXSIO_SIGNAL_OUTGOING, zx.TimensecInfinite)
 		switch mxStatus(err) {
 		case zx.ErrOk:
 			switch {
@@ -307,7 +312,7 @@ func Accept(m FDIO) (newm FDIO, err error) {
 		}
 		// TODO: non-blocking support, pass this to the poller
 		const MXSIO_SIGNAL_INCOMING = zx.SignalUser0
-		_, err = s.socket.WaitOne(mxnet.MXSIO_SIGNAL_INCOMING, zx.TimensecInfinite)
+		_, err = s.WaitOne(mxnet.MXSIO_SIGNAL_INCOMING, zx.TimensecInfinite)
 		if err != nil {
 			return nil, err
 		}

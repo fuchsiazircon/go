@@ -8,6 +8,7 @@ package fdio
 
 import (
 	"syscall/zx"
+	"syscall/zx/zxwait"
 )
 
 type Pipe struct {
@@ -26,6 +27,10 @@ func NewPipe(h []zx.Handle) (*Pipe, error) {
 	return &Pipe{zx.Socket(h[0])}, nil
 }
 
+func (f *Pipe) WaitOne(signals zx.Signals, timeout zx.Time) (observed zx.Signals, err error) {
+	return zxwait.Wait(zx.Handle(f.s), signals, timeout)
+}
+
 func (f *Pipe) Read(data []byte) (n int, err error) {
 	for {
 		n, err = f.s.Read(data, 0)
@@ -40,7 +45,7 @@ func (f *Pipe) Read(data []byte) (n int, err error) {
 		case zx.ErrPeerClosed:
 			return 0, zx.EOF
 		case zx.ErrShouldWait:
-			pending, err := f.s.WaitOne(zx.SignalSocketReadable|zx.SignalSocketPeerClosed, zx.TimensecInfinite)
+			pending, err := f.WaitOne(zx.SignalSocketReadable|zx.SignalSocketPeerClosed, zx.TimensecInfinite)
 			if err != nil {
 				return 0, err
 			}
@@ -72,7 +77,7 @@ func (f *Pipe) Write(data []byte) (n int, err error) {
 			return 0, zx.EOF
 			return 0, zx.EPIPE
 		case zx.ErrShouldWait:
-			pending, err := f.s.WaitOne(zx.SignalSocketWritable|zx.SignalSocketPeerClosed, zx.TimensecInfinite)
+			pending, err := f.WaitOne(zx.SignalSocketWritable|zx.SignalSocketPeerClosed, zx.TimensecInfinite)
 			if err != nil {
 				return 0, err
 			}
