@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "13c654e0_9db7effe",
+        "filename": "src/syscall/zx/zxsocket/socket.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 39,
+      "author": {
+        "id": 5275
+      },
+      "writtenOn": "2018-04-19T03:19:41Z",
+      "side": 1,
+      "message": "Wait",
+      "revId": "a052ca0630fbc65a55d669f40e65c949f3ebc726",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    }
+  ]
+}
