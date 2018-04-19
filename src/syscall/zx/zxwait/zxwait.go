@@ -27,8 +27,12 @@ import (
 // However it is not implemented with zx_object_wait_one, instead it uses
 // zx_object_wait_async and a port to wait for signals.
 func Wait(handle zx.Handle, signals zx.Signals, timeout zx.Time) (observed zx.Signals, err error) {
+	// TODO: support finite timeouts.
 	if timeout != zx.TimensecInfinite {
-		panic("zxwait.Wait supports zx.TimensecInfinite only")
+		if status := zx.Sys_object_wait_one(handle, signals, timeout, &observed); status != zx.ErrOk {
+			return observed, zx.Error{Status: status, Text: "zx.Handle.WaitOne"}
+		}
+		return observed, nil
 	}
 	sysWaiterOnce.Do(sysWaiterInit)
 	return sysWaiter.Wait(handle, signals)

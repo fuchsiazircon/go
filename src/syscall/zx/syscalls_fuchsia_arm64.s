@@ -117,8 +117,8 @@ TEXT ·Sys_handle_replace(SB),NOSPLIT,$0-20
 	MOVW R0, ret+16(FP)
 	RET
 
-// func sys_object_wait_one(handle Handle, waitfor Signals, deadline Time, observed *Signals) Status
-TEXT ·sys_object_wait_one(SB),NOSPLIT,$0-28
+// func Sys_object_wait_one(handle Handle, waitfor Signals, deadline Time, observed *Signals) Status
+TEXT ·Sys_object_wait_one(SB),NOSPLIT,$0-28
 	CALL runtime·entersyscall(SB)
 	MOVW handle+0(FP), R0
 	MOVW waitfor+4(FP), R1
@@ -520,6 +520,23 @@ TEXT ·Sys_task_resume(SB),NOSPLIT,$0-12
 	MOVW options+4(FP), R1
 	BL vdso_zx_task_resume(SB)
 	MOVW R0, ret+8(FP)
+	RET
+
+// func Sys_task_suspend_token(task_handle Handle, token *Handle) Status
+TEXT ·Sys_task_suspend_token(SB),NOSPLIT,$0-20
+	MOVW task_handle+0(FP), R0
+	MOVD token+8(FP), R1
+	BL vdso_zx_task_suspend_token(SB)
+	MOVW R0, ret+16(FP)
+	RET
+
+// func Sys_task_resume_from_exception(task_handle Handle, eport Handle, options uint32) Status
+TEXT ·Sys_task_resume_from_exception(SB),NOSPLIT,$0-20
+	MOVW task_handle+0(FP), R0
+	MOVW eport+4(FP), R1
+	MOVW options+8(FP), R2
+	BL vdso_zx_task_resume_from_exception(SB)
+	MOVW R0, ret+16(FP)
 	RET
 
 // func Sys_task_kill(task_handle Handle) Status
@@ -960,28 +977,28 @@ TEXT ·Sys_mtrace_control(SB),NOSPLIT,$0-36
 	MOVW R0, ret+32(FP)
 	RET
 
-// func Sys_debug_read(handle Handle, buffer unsafe.Pointer, length uint32) Status
+// func Sys_debug_read(handle Handle, buffer *uint8, length *uint) Status
 TEXT ·Sys_debug_read(SB),NOSPLIT,$0-28
 	MOVW handle+0(FP), R0
 	MOVD buffer+8(FP), R1
-	MOVW length+16(FP), R2
+	MOVD length+16(FP), R2
 	BL vdso_zx_debug_read(SB)
 	MOVW R0, ret+24(FP)
 	RET
 
-// func Sys_debug_write(buffer unsafe.Pointer, length uint32) Status
+// func Sys_debug_write(buffer *uint8, length uint) Status
 TEXT ·Sys_debug_write(SB),NOSPLIT,$0-20
 	MOVD buffer+0(FP), R0
-	MOVW length+8(FP), R1
+	MOVD length+8(FP), R1
 	BL vdso_zx_debug_write(SB)
 	MOVW R0, ret+16(FP)
 	RET
 
-// func Sys_debug_send_command(resource_handle Handle, buffer unsafe.Pointer, length uint32) Status
+// func Sys_debug_send_command(resource_handle Handle, buffer *uint8, length uint) Status
 TEXT ·Sys_debug_send_command(SB),NOSPLIT,$0-28
 	MOVW resource_handle+0(FP), R0
 	MOVD buffer+8(FP), R1
-	MOVW length+16(FP), R2
+	MOVD length+16(FP), R2
 	BL vdso_zx_debug_send_command(SB)
 	MOVW R0, ret+24(FP)
 	RET
@@ -1092,9 +1109,9 @@ TEXT ·Sys_mmap_device_io(SB),NOSPLIT,$0-20
 	MOVW R0, ret+16(FP)
 	RET
 
-// func Sys_vmo_create_contiguous(rsrc_handle Handle, size uint, alignment_log2 uint32, out *Handle) Status
+// func Sys_vmo_create_contiguous(bti Handle, size uint, alignment_log2 uint32, out *Handle) Status
 TEXT ·Sys_vmo_create_contiguous(SB),NOSPLIT,$0-36
-	MOVW rsrc_handle+0(FP), R0
+	MOVW bti+0(FP), R0
 	MOVD size+8(FP), R1
 	MOVW alignment_log2+16(FP), R2
 	MOVD out+24(FP), R3
@@ -1133,8 +1150,8 @@ TEXT ·Sys_bti_create(SB),NOSPLIT,$0-28
 	MOVW R0, ret+24(FP)
 	RET
 
-// func Sys_bti_pin(bti Handle, options uint32, vmo Handle, offset uint64, size uint64, addrs *Paddr, addrs_count uint) Status
-TEXT ·Sys_bti_pin(SB),NOSPLIT,$0-52
+// func Sys_bti_pin(bti Handle, options uint32, vmo Handle, offset uint64, size uint64, addrs *Paddr, addrs_count uint, out *Handle) Status
+TEXT ·Sys_bti_pin(SB),NOSPLIT,$0-60
 	MOVW bti+0(FP), R0
 	MOVW options+4(FP), R1
 	MOVW vmo+8(FP), R2
@@ -1142,16 +1159,23 @@ TEXT ·Sys_bti_pin(SB),NOSPLIT,$0-52
 	MOVD size+24(FP), R4
 	MOVD addrs+32(FP), R5
 	MOVD addrs_count+40(FP), R6
+	MOVD out+48(FP), R7
 	BL vdso_zx_bti_pin(SB)
-	MOVW R0, ret+48(FP)
+	MOVW R0, ret+56(FP)
 	RET
 
-// func Sys_bti_unpin(bti Handle, base_addr Paddr) Status
-TEXT ·Sys_bti_unpin(SB),NOSPLIT,$0-20
+// func Sys_bti_release_quarantine(bti Handle) Status
+TEXT ·Sys_bti_release_quarantine(SB),NOSPLIT,$0-12
 	MOVW bti+0(FP), R0
-	MOVD base_addr+8(FP), R1
-	BL vdso_zx_bti_unpin(SB)
-	MOVW R0, ret+16(FP)
+	BL vdso_zx_bti_release_quarantine(SB)
+	MOVW R0, ret+8(FP)
+	RET
+
+// func Sys_pmt_unpin(pmt Handle) Status
+TEXT ·Sys_pmt_unpin(SB),NOSPLIT,$0-12
+	MOVW pmt+0(FP), R0
+	BL vdso_zx_pmt_unpin(SB)
+	MOVW R0, ret+8(FP)
 	RET
 
 // func Sys_bootloader_fb_get_info(format *uint32, width *uint32, height *uint32, stride *uint32) Status

@@ -64,6 +64,8 @@ import "unsafe"
 //go:cgo_import_dynamic vdso_zx_task_bind_exception_port zx_task_bind_exception_port "libzircon.so"
 //go:cgo_import_dynamic vdso_zx_task_suspend zx_task_suspend "libzircon.so"
 //go:cgo_import_dynamic vdso_zx_task_resume zx_task_resume "libzircon.so"
+//go:cgo_import_dynamic vdso_zx_task_suspend_token zx_task_suspend_token "libzircon.so"
+//go:cgo_import_dynamic vdso_zx_task_resume_from_exception zx_task_resume_from_exception "libzircon.so"
 //go:cgo_import_dynamic vdso_zx_task_kill zx_task_kill "libzircon.so"
 //go:cgo_import_dynamic vdso_zx_event_create zx_event_create "libzircon.so"
 //go:cgo_import_dynamic vdso_zx_eventpair_create zx_eventpair_create "libzircon.so"
@@ -130,7 +132,8 @@ import "unsafe"
 //go:cgo_import_dynamic vdso_zx_iommu_create zx_iommu_create "libzircon.so"
 //go:cgo_import_dynamic vdso_zx_bti_create zx_bti_create "libzircon.so"
 //go:cgo_import_dynamic vdso_zx_bti_pin zx_bti_pin "libzircon.so"
-//go:cgo_import_dynamic vdso_zx_bti_unpin zx_bti_unpin "libzircon.so"
+//go:cgo_import_dynamic vdso_zx_bti_release_quarantine zx_bti_release_quarantine "libzircon.so"
+//go:cgo_import_dynamic vdso_zx_pmt_unpin zx_pmt_unpin "libzircon.so"
 //go:cgo_import_dynamic vdso_zx_bootloader_fb_get_info zx_bootloader_fb_get_info "libzircon.so"
 //go:cgo_import_dynamic vdso_zx_set_framebuffer zx_set_framebuffer "libzircon.so"
 //go:cgo_import_dynamic vdso_zx_set_framebuffer_vmo zx_set_framebuffer_vmo "libzircon.so"
@@ -195,6 +198,8 @@ import "unsafe"
 //go:linkname vdso_zx_task_bind_exception_port vdso_zx_task_bind_exception_port
 //go:linkname vdso_zx_task_suspend vdso_zx_task_suspend
 //go:linkname vdso_zx_task_resume vdso_zx_task_resume
+//go:linkname vdso_zx_task_suspend_token vdso_zx_task_suspend_token
+//go:linkname vdso_zx_task_resume_from_exception vdso_zx_task_resume_from_exception
 //go:linkname vdso_zx_task_kill vdso_zx_task_kill
 //go:linkname vdso_zx_event_create vdso_zx_event_create
 //go:linkname vdso_zx_eventpair_create vdso_zx_eventpair_create
@@ -261,7 +266,8 @@ import "unsafe"
 //go:linkname vdso_zx_iommu_create vdso_zx_iommu_create
 //go:linkname vdso_zx_bti_create vdso_zx_bti_create
 //go:linkname vdso_zx_bti_pin vdso_zx_bti_pin
-//go:linkname vdso_zx_bti_unpin vdso_zx_bti_unpin
+//go:linkname vdso_zx_bti_release_quarantine vdso_zx_bti_release_quarantine
+//go:linkname vdso_zx_pmt_unpin vdso_zx_pmt_unpin
 //go:linkname vdso_zx_bootloader_fb_get_info vdso_zx_bootloader_fb_get_info
 //go:linkname vdso_zx_set_framebuffer vdso_zx_set_framebuffer
 //go:linkname vdso_zx_set_framebuffer_vmo vdso_zx_set_framebuffer_vmo
@@ -272,136 +278,139 @@ import "unsafe"
 //go:linkname vdso_zx_job_set_relative_importance vdso_zx_job_set_relative_importance
 
 var (
-	vdso_zx_clock_get uintptr
-	vdso_zx_nanosleep uintptr
-	vdso_zx_ticks_get uintptr
-	vdso_zx_ticks_per_second uintptr
-	vdso_zx_deadline_after uintptr
-	vdso_zx_clock_adjust uintptr
-	vdso_zx_system_get_dcache_line_size uintptr
-	vdso_zx_system_get_num_cpus uintptr
-	vdso_zx_system_get_version uintptr
-	vdso_zx_system_get_physmem uintptr
-	vdso_zx_system_get_features uintptr
-	vdso_zx_cache_flush uintptr
-	vdso_zx_handle_close uintptr
-	vdso_zx_handle_duplicate uintptr
-	vdso_zx_handle_replace uintptr
-	vdso_zx_object_wait_one uintptr
-	vdso_zx_object_wait_many uintptr
-	vdso_zx_object_wait_async uintptr
-	vdso_zx_object_signal uintptr
-	vdso_zx_object_signal_peer uintptr
-	vdso_zx_object_get_property uintptr
-	vdso_zx_object_set_property uintptr
-	vdso_zx_object_set_cookie uintptr
-	vdso_zx_object_get_cookie uintptr
-	vdso_zx_object_get_info uintptr
-	vdso_zx_object_get_child uintptr
-	vdso_zx_object_set_profile uintptr
-	vdso_zx_channel_create uintptr
-	vdso_zx_channel_read uintptr
-	vdso_zx_channel_read_etc uintptr
-	vdso_zx_channel_write uintptr
-	vdso_zx_channel_call_noretry uintptr
-	vdso_zx_channel_call_finish uintptr
-	vdso_zx_channel_call uintptr
-	vdso_zx_socket_create uintptr
-	vdso_zx_socket_write uintptr
-	vdso_zx_socket_read uintptr
-	vdso_zx_socket_share uintptr
-	vdso_zx_socket_accept uintptr
-	vdso_zx_thread_exit uintptr
-	vdso_zx_thread_create uintptr
-	vdso_zx_thread_start uintptr
-	vdso_zx_thread_read_state uintptr
-	vdso_zx_thread_write_state uintptr
-	vdso_zx_thread_set_priority uintptr
-	vdso_zx_process_exit uintptr
-	vdso_zx_process_create uintptr
-	vdso_zx_process_start uintptr
-	vdso_zx_process_read_memory uintptr
-	vdso_zx_process_write_memory uintptr
-	vdso_zx_job_create uintptr
-	vdso_zx_job_set_policy uintptr
-	vdso_zx_task_bind_exception_port uintptr
-	vdso_zx_task_suspend uintptr
-	vdso_zx_task_resume uintptr
-	vdso_zx_task_kill uintptr
-	vdso_zx_event_create uintptr
-	vdso_zx_eventpair_create uintptr
-	vdso_zx_futex_wait uintptr
-	vdso_zx_futex_wake uintptr
-	vdso_zx_futex_requeue uintptr
-	vdso_zx_port_create uintptr
-	vdso_zx_port_queue uintptr
-	vdso_zx_port_wait uintptr
-	vdso_zx_port_cancel uintptr
-	vdso_zx_timer_create uintptr
-	vdso_zx_timer_set uintptr
-	vdso_zx_timer_cancel uintptr
-	vdso_zx_vmo_create uintptr
-	vdso_zx_vmo_read uintptr
-	vdso_zx_vmo_write uintptr
-	vdso_zx_vmo_get_size uintptr
-	vdso_zx_vmo_set_size uintptr
-	vdso_zx_vmo_op_range uintptr
-	vdso_zx_vmo_clone uintptr
-	vdso_zx_vmo_set_cache_policy uintptr
-	vdso_zx_vmar_allocate uintptr
-	vdso_zx_vmar_destroy uintptr
-	vdso_zx_vmar_map uintptr
-	vdso_zx_vmar_unmap uintptr
-	vdso_zx_vmar_protect uintptr
-	vdso_zx_cprng_draw uintptr
-	vdso_zx_cprng_add_entropy uintptr
-	vdso_zx_fifo_create uintptr
-	vdso_zx_fifo_read uintptr
-	vdso_zx_fifo_read_old uintptr
-	vdso_zx_fifo_write uintptr
-	vdso_zx_fifo_write_old uintptr
-	vdso_zx_profile_create uintptr
+	vdso_zx_clock_get                           uintptr
+	vdso_zx_nanosleep                           uintptr
+	vdso_zx_ticks_get                           uintptr
+	vdso_zx_ticks_per_second                    uintptr
+	vdso_zx_deadline_after                      uintptr
+	vdso_zx_clock_adjust                        uintptr
+	vdso_zx_system_get_dcache_line_size         uintptr
+	vdso_zx_system_get_num_cpus                 uintptr
+	vdso_zx_system_get_version                  uintptr
+	vdso_zx_system_get_physmem                  uintptr
+	vdso_zx_system_get_features                 uintptr
+	vdso_zx_cache_flush                         uintptr
+	vdso_zx_handle_close                        uintptr
+	vdso_zx_handle_duplicate                    uintptr
+	vdso_zx_handle_replace                      uintptr
+	vdso_zx_object_wait_one                     uintptr
+	vdso_zx_object_wait_many                    uintptr
+	vdso_zx_object_wait_async                   uintptr
+	vdso_zx_object_signal                       uintptr
+	vdso_zx_object_signal_peer                  uintptr
+	vdso_zx_object_get_property                 uintptr
+	vdso_zx_object_set_property                 uintptr
+	vdso_zx_object_set_cookie                   uintptr
+	vdso_zx_object_get_cookie                   uintptr
+	vdso_zx_object_get_info                     uintptr
+	vdso_zx_object_get_child                    uintptr
+	vdso_zx_object_set_profile                  uintptr
+	vdso_zx_channel_create                      uintptr
+	vdso_zx_channel_read                        uintptr
+	vdso_zx_channel_read_etc                    uintptr
+	vdso_zx_channel_write                       uintptr
+	vdso_zx_channel_call_noretry                uintptr
+	vdso_zx_channel_call_finish                 uintptr
+	vdso_zx_channel_call                        uintptr
+	vdso_zx_socket_create                       uintptr
+	vdso_zx_socket_write                        uintptr
+	vdso_zx_socket_read                         uintptr
+	vdso_zx_socket_share                        uintptr
+	vdso_zx_socket_accept                       uintptr
+	vdso_zx_thread_exit                         uintptr
+	vdso_zx_thread_create                       uintptr
+	vdso_zx_thread_start                        uintptr
+	vdso_zx_thread_read_state                   uintptr
+	vdso_zx_thread_write_state                  uintptr
+	vdso_zx_thread_set_priority                 uintptr
+	vdso_zx_process_exit                        uintptr
+	vdso_zx_process_create                      uintptr
+	vdso_zx_process_start                       uintptr
+	vdso_zx_process_read_memory                 uintptr
+	vdso_zx_process_write_memory                uintptr
+	vdso_zx_job_create                          uintptr
+	vdso_zx_job_set_policy                      uintptr
+	vdso_zx_task_bind_exception_port            uintptr
+	vdso_zx_task_suspend                        uintptr
+	vdso_zx_task_resume                         uintptr
+	vdso_zx_task_suspend_token                  uintptr
+	vdso_zx_task_resume_from_exception          uintptr
+	vdso_zx_task_kill                           uintptr
+	vdso_zx_event_create                        uintptr
+	vdso_zx_eventpair_create                    uintptr
+	vdso_zx_futex_wait                          uintptr
+	vdso_zx_futex_wake                          uintptr
+	vdso_zx_futex_requeue                       uintptr
+	vdso_zx_port_create                         uintptr
+	vdso_zx_port_queue                          uintptr
+	vdso_zx_port_wait                           uintptr
+	vdso_zx_port_cancel                         uintptr
+	vdso_zx_timer_create                        uintptr
+	vdso_zx_timer_set                           uintptr
+	vdso_zx_timer_cancel                        uintptr
+	vdso_zx_vmo_create                          uintptr
+	vdso_zx_vmo_read                            uintptr
+	vdso_zx_vmo_write                           uintptr
+	vdso_zx_vmo_get_size                        uintptr
+	vdso_zx_vmo_set_size                        uintptr
+	vdso_zx_vmo_op_range                        uintptr
+	vdso_zx_vmo_clone                           uintptr
+	vdso_zx_vmo_set_cache_policy                uintptr
+	vdso_zx_vmar_allocate                       uintptr
+	vdso_zx_vmar_destroy                        uintptr
+	vdso_zx_vmar_map                            uintptr
+	vdso_zx_vmar_unmap                          uintptr
+	vdso_zx_vmar_protect                        uintptr
+	vdso_zx_cprng_draw                          uintptr
+	vdso_zx_cprng_add_entropy                   uintptr
+	vdso_zx_fifo_create                         uintptr
+	vdso_zx_fifo_read                           uintptr
+	vdso_zx_fifo_read_old                       uintptr
+	vdso_zx_fifo_write                          uintptr
+	vdso_zx_fifo_write_old                      uintptr
+	vdso_zx_profile_create                      uintptr
 	vdso_zx_vmar_unmap_handle_close_thread_exit uintptr
 	vdso_zx_futex_wake_handle_close_thread_exit uintptr
-	vdso_zx_log_create uintptr
-	vdso_zx_log_write uintptr
-	vdso_zx_log_read uintptr
-	vdso_zx_debuglog_create uintptr
-	vdso_zx_debuglog_write uintptr
-	vdso_zx_debuglog_read uintptr
-	vdso_zx_ktrace_read uintptr
-	vdso_zx_ktrace_control uintptr
-	vdso_zx_ktrace_write uintptr
-	vdso_zx_mtrace_control uintptr
-	vdso_zx_debug_read uintptr
-	vdso_zx_debug_write uintptr
-	vdso_zx_debug_send_command uintptr
-	vdso_zx_interrupt_create uintptr
-	vdso_zx_interrupt_bind uintptr
-	vdso_zx_interrupt_wait uintptr
-	vdso_zx_interrupt_get_timestamp uintptr
-	vdso_zx_interrupt_signal uintptr
-	vdso_zx_irq_create uintptr
-	vdso_zx_irq_bind uintptr
-	vdso_zx_irq_wait uintptr
-	vdso_zx_irq_destroy uintptr
-	vdso_zx_irq_ack uintptr
-	vdso_zx_irq_trigger uintptr
-	vdso_zx_mmap_device_io uintptr
-	vdso_zx_vmo_create_contiguous uintptr
-	vdso_zx_vmo_create_physical uintptr
-	vdso_zx_iommu_create uintptr
-	vdso_zx_bti_create uintptr
-	vdso_zx_bti_pin uintptr
-	vdso_zx_bti_unpin uintptr
-	vdso_zx_bootloader_fb_get_info uintptr
-	vdso_zx_set_framebuffer uintptr
-	vdso_zx_set_framebuffer_vmo uintptr
-	vdso_zx_acpi_uefi_rsdp uintptr
-	vdso_zx_resource_create uintptr
-	vdso_zx_system_mexec uintptr
-	vdso_zx_system_powerctl uintptr
-	vdso_zx_job_set_relative_importance uintptr
+	vdso_zx_log_create                          uintptr
+	vdso_zx_log_write                           uintptr
+	vdso_zx_log_read                            uintptr
+	vdso_zx_debuglog_create                     uintptr
+	vdso_zx_debuglog_write                      uintptr
+	vdso_zx_debuglog_read                       uintptr
+	vdso_zx_ktrace_read                         uintptr
+	vdso_zx_ktrace_control                      uintptr
+	vdso_zx_ktrace_write                        uintptr
+	vdso_zx_mtrace_control                      uintptr
+	vdso_zx_debug_read                          uintptr
+	vdso_zx_debug_write                         uintptr
+	vdso_zx_debug_send_command                  uintptr
+	vdso_zx_interrupt_create                    uintptr
+	vdso_zx_interrupt_bind                      uintptr
+	vdso_zx_interrupt_wait                      uintptr
+	vdso_zx_interrupt_get_timestamp             uintptr
+	vdso_zx_interrupt_signal                    uintptr
+	vdso_zx_irq_create                          uintptr
+	vdso_zx_irq_bind                            uintptr
+	vdso_zx_irq_wait                            uintptr
+	vdso_zx_irq_destroy                         uintptr
+	vdso_zx_irq_ack                             uintptr
+	vdso_zx_irq_trigger                         uintptr
+	vdso_zx_mmap_device_io                      uintptr
+	vdso_zx_vmo_create_contiguous               uintptr
+	vdso_zx_vmo_create_physical                 uintptr
+	vdso_zx_iommu_create                        uintptr
+	vdso_zx_bti_create                          uintptr
+	vdso_zx_bti_pin                             uintptr
+	vdso_zx_bti_release_quarantine              uintptr
+	vdso_zx_pmt_unpin                           uintptr
+	vdso_zx_bootloader_fb_get_info              uintptr
+	vdso_zx_set_framebuffer                     uintptr
+	vdso_zx_set_framebuffer_vmo                 uintptr
+	vdso_zx_acpi_uefi_rsdp                      uintptr
+	vdso_zx_resource_create                     uintptr
+	vdso_zx_system_mexec                        uintptr
+	vdso_zx_system_powerctl                     uintptr
+	vdso_zx_job_set_relative_importance         uintptr
 )
 
 //go:noescape
@@ -466,7 +475,7 @@ func Sys_handle_replace(handle Handle, rights Rights, out *Handle) Status
 
 //go:noescape
 //go:nosplit
-func sys_object_wait_one(handle Handle, waitfor Signals, deadline Time, observed *Signals) Status
+func Sys_object_wait_one(handle Handle, waitfor Signals, deadline Time, observed *Signals) Status
 
 //go:noescape
 //go:nosplit
@@ -623,6 +632,14 @@ func Sys_task_suspend(task_handle Handle) Status
 //go:noescape
 //go:nosplit
 func Sys_task_resume(task_handle Handle, options uint32) Status
+
+//go:noescape
+//go:nosplit
+func Sys_task_suspend_token(task_handle Handle, token *Handle) Status
+
+//go:noescape
+//go:nosplit
+func Sys_task_resume_from_exception(task_handle Handle, eport Handle, options uint32) Status
 
 //go:noescape
 //go:nosplit
@@ -810,15 +827,15 @@ func Sys_mtrace_control(handle Handle, kind uint32, action uint32, options uint3
 
 //go:noescape
 //go:nosplit
-func Sys_debug_read(handle Handle, buffer unsafe.Pointer, length uint32) Status
+func Sys_debug_read(handle Handle, buffer *uint8, length *uint) Status
 
 //go:noescape
 //go:nosplit
-func Sys_debug_write(buffer unsafe.Pointer, length uint32) Status
+func Sys_debug_write(buffer *uint8, length uint) Status
 
 //go:noescape
 //go:nosplit
-func Sys_debug_send_command(resource_handle Handle, buffer unsafe.Pointer, length uint32) Status
+func Sys_debug_send_command(resource_handle Handle, buffer *uint8, length uint) Status
 
 //go:noescape
 //go:nosplit
@@ -870,7 +887,7 @@ func Sys_mmap_device_io(handle Handle, io_addr uint32, len uint32) Status
 
 //go:noescape
 //go:nosplit
-func Sys_vmo_create_contiguous(rsrc_handle Handle, size uint, alignment_log2 uint32, out *Handle) Status
+func Sys_vmo_create_contiguous(bti Handle, size uint, alignment_log2 uint32, out *Handle) Status
 
 //go:noescape
 //go:nosplit
@@ -886,11 +903,15 @@ func Sys_bti_create(iommu Handle, options uint32, bti_id uint64, out *Handle) St
 
 //go:noescape
 //go:nosplit
-func Sys_bti_pin(bti Handle, options uint32, vmo Handle, offset uint64, size uint64, addrs *Paddr, addrs_count uint) Status
+func Sys_bti_pin(bti Handle, options uint32, vmo Handle, offset uint64, size uint64, addrs *Paddr, addrs_count uint, out *Handle) Status
 
 //go:noescape
 //go:nosplit
-func Sys_bti_unpin(bti Handle, base_addr Paddr) Status
+func Sys_bti_release_quarantine(bti Handle) Status
+
+//go:noescape
+//go:nosplit
+func Sys_pmt_unpin(pmt Handle) Status
 
 //go:noescape
 //go:nosplit
@@ -923,4 +944,3 @@ func Sys_system_powerctl(root_rsrc Handle, cmd uint32, arg *int) Status
 //go:noescape
 //go:nosplit
 func Sys_job_set_relative_importance(root_resource Handle, job Handle, less_important_job Handle) Status
-

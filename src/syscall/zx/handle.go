@@ -87,11 +87,6 @@ func (s *Socket) Close() error {
 	return err
 }
 
-func (s *Socket) WaitOne(waitFor Signals, timeout Time) (Signals, error) {
-	h := Handle(*s)
-	return h.WaitOne(waitFor, timeout)
-}
-
 func NewSocket(flags uint32) (s0, s1 Socket, err error) {
 	var h0, h1 Handle
 	if status := sys_socket_create(flags, &h0, &h1); status != ErrOk {
@@ -144,13 +139,6 @@ func (h *Handle) Duplicate(rights Rights) (Handle, error) {
 		return HandleInvalid, Error{Status: status, Text: "zx.Handle.Duplicate"}
 	}
 	return dup, nil
-}
-
-func (h *Handle) WaitOne(waitFor Signals, timeout Time) (observed Signals, err error) {
-	if status := sys_object_wait_one(*h, waitFor, timeout, &observed); status != ErrOk {
-		return observed, Error{Status: status, Text: "zx.Handle.WaitOne"}
-	}
-	return observed, nil
 }
 
 func (h *Handle) Signal(clearMask, setMask Signals) error {
