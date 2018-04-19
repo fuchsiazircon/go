@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "3dffd1b7_1370d0d2",
+        "filename": "src/syscall/zx/fdio/pipe.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 5010
+      },
+      "writtenOn": "2018-04-19T01:42:38Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a473bd18_f78e521c",
+      "revId": "d5296bc95d7722d592cf880febf876c12a12c668",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "ffc87297_5ba2780c",
         "filename": "src/syscall/zx/fdio/socket.go",
         "patchSetId": 2
@@ -36,6 +54,24 @@
     },
     {
       "key": {
+        "uuid": "86630b42_6b548eb7",
+        "filename": "src/syscall/zx/fdio/socket.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 45,
+      "author": {
+        "id": 5010
+      },
+      "writtenOn": "2018-04-19T01:42:38Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ffc87297_5ba2780c",
+      "revId": "d5296bc95d7722d592cf880febf876c12a12c668",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "27385951_85a1842d",
         "filename": "src/syscall/zx/syscalls_fuchsia_arm64.s",
         "patchSetId": 2
@@ -50,6 +86,24 @@
       "revId": "d5296bc95d7722d592cf880febf876c12a12c668",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "51612f48_d4ebbbd6",
+        "filename": "src/syscall/zx/syscalls_fuchsia_arm64.s",
+        "patchSetId": 2
+      },
+      "lineNbr": 121,
+      "author": {
+        "id": 5010
+      },
+      "writtenOn": "2018-04-19T01:42:38Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "27385951_85a1842d",
+      "revId": "d5296bc95d7722d592cf880febf876c12a12c668",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
     }
   ]
 }
