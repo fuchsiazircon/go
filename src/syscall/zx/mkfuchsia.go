@@ -727,7 +727,6 @@ func (call zirconSyscallDef) exported() bool {
 	case "handle_close",
 		"handle_duplicate",
 		"object_set_profile",
-		"object_wait_one",
 		"object_wait_many",
 		"channel_create",
 		"channel_read",

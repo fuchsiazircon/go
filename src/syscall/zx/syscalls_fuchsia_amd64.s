@@ -132,8 +132,8 @@ TEXT ·Sys_handle_replace(SB),NOSPLIT,$0-20
 	MOVL AX, ret+16(FP)
 	RET
 
-// func sys_object_wait_one(handle Handle, waitfor Signals, deadline Time, observed *Signals) Status
-TEXT ·sys_object_wait_one(SB),NOSPLIT,$0-28
+// func Sys_object_wait_one(handle Handle, waitfor Signals, deadline Time, observed *Signals) Status
+TEXT ·Sys_object_wait_one(SB),NOSPLIT,$0-28
 	CALL runtime·entersyscall(SB)
 	MOVL handle+0(FP), DI
 	MOVL waitfor+4(FP), SI
@@ -599,6 +599,25 @@ TEXT ·Sys_task_resume(SB),NOSPLIT,$0-12
 	MOVQ vdso_zx_task_resume(SB), AX
 	CALL AX
 	MOVL AX, ret+8(FP)
+	RET
+
+// func Sys_task_suspend_token(task_handle Handle, token *Handle) Status
+TEXT ·Sys_task_suspend_token(SB),NOSPLIT,$0-20
+	MOVL task_handle+0(FP), DI
+	MOVQ token+8(FP), SI
+	MOVQ vdso_zx_task_suspend_token(SB), AX
+	CALL AX
+	MOVL AX, ret+16(FP)
+	RET
+
+// func Sys_task_resume_from_exception(task_handle Handle, eport Handle, options uint32) Status
+TEXT ·Sys_task_resume_from_exception(SB),NOSPLIT,$0-20
+	MOVL task_handle+0(FP), DI
+	MOVL eport+4(FP), SI
+	MOVL options+8(FP), DX
+	MOVQ vdso_zx_task_resume_from_exception(SB), AX
+	CALL AX
+	MOVL AX, ret+16(FP)
 	RET
 
 // func Sys_task_kill(task_handle Handle) Status
@@ -1090,30 +1109,30 @@ TEXT ·Sys_mtrace_control(SB),NOSPLIT,$0-36
 	MOVL AX, ret+32(FP)
 	RET
 
-// func Sys_debug_read(handle Handle, buffer unsafe.Pointer, length uint32) Status
+// func Sys_debug_read(handle Handle, buffer *uint8, length *uint) Status
 TEXT ·Sys_debug_read(SB),NOSPLIT,$0-28
 	MOVL handle+0(FP), DI
 	MOVQ buffer+8(FP), SI
-	MOVL length+16(FP), DX
+	MOVQ length+16(FP), DX
 	MOVQ vdso_zx_debug_read(SB), AX
 	CALL AX
 	MOVL AX, ret+24(FP)
 	RET
 
-// func Sys_debug_write(buffer unsafe.Pointer, length uint32) Status
+// func Sys_debug_write(buffer *uint8, length uint) Status
 TEXT ·Sys_debug_write(SB),NOSPLIT,$0-20
 	MOVQ buffer+0(FP), DI
-	MOVL length+8(FP), SI
+	MOVQ length+8(FP), SI
 	MOVQ vdso_zx_debug_write(SB), AX
 	CALL AX
 	MOVL AX, ret+16(FP)
 	RET
 
-// func Sys_debug_send_command(resource_handle Handle, buffer unsafe.Pointer, length uint32) Status
+// func Sys_debug_send_command(resource_handle Handle, buffer *uint8, length uint) Status
 TEXT ·Sys_debug_send_command(SB),NOSPLIT,$0-28
 	MOVL resource_handle+0(FP), DI
 	MOVQ buffer+8(FP), SI
-	MOVL length+16(FP), DX
+	MOVQ length+16(FP), DX
 	MOVQ vdso_zx_debug_send_command(SB), AX
 	CALL AX
 	MOVL AX, ret+24(FP)
@@ -1237,9 +1256,9 @@ TEXT ·Sys_mmap_device_io(SB),NOSPLIT,$0-20
 	MOVL AX, ret+16(FP)
 	RET
 
-// func Sys_vmo_create_contiguous(rsrc_handle Handle, size uint, alignment_log2 uint32, out *Handle) Status
+// func Sys_vmo_create_contiguous(bti Handle, size uint, alignment_log2 uint32, out *Handle) Status
 TEXT ·Sys_vmo_create_contiguous(SB),NOSPLIT,$0-36
-	MOVL rsrc_handle+0(FP), DI
+	MOVL bti+0(FP), DI
 	MOVQ size+8(FP), SI
 	MOVL alignment_log2+16(FP), DX
 	MOVQ out+24(FP), CX
@@ -1282,8 +1301,8 @@ TEXT ·Sys_bti_create(SB),NOSPLIT,$0-28
 	MOVL AX, ret+24(FP)
 	RET
 
-// func Sys_bti_pin(bti Handle, options uint32, vmo Handle, offset uint64, size uint64, addrs *Paddr, addrs_count uint) Status
-TEXT ·Sys_bti_pin(SB),NOSPLIT,$24-52
+// func Sys_bti_pin(bti Handle, options uint32, vmo Handle, offset uint64, size uint64, addrs *Paddr, addrs_count uint, out *Handle) Status
+TEXT ·Sys_bti_pin(SB),NOSPLIT,$32-60
 	MOVL bti+0(FP), DI
 	MOVL options+4(FP), SI
 	MOVL vmo+8(FP), DX
@@ -1291,23 +1310,33 @@ TEXT ·Sys_bti_pin(SB),NOSPLIT,$24-52
 	MOVQ size+24(FP), R8
 	MOVQ addrs+32(FP), R9
 	MOVQ addrs_count+40(FP), R12
+	MOVQ out+48(FP), R13
 	MOVQ SP, BP   // BP is preserved across vsdo call by the x86-64 ABI
 	ANDQ $~15, SP // stack alignment for x86-64 ABI
+	PUSHQ R13
 	PUSHQ R12
 	MOVQ vdso_zx_bti_pin(SB), AX
 	CALL AX
 	POPQ R12
+	POPQ R13
 	MOVQ BP, SP
-	MOVL AX, ret+48(FP)
+	MOVL AX, ret+56(FP)
 	RET
 
-// func Sys_bti_unpin(bti Handle, base_addr Paddr) Status
-TEXT ·Sys_bti_unpin(SB),NOSPLIT,$0-20
+// func Sys_bti_release_quarantine(bti Handle) Status
+TEXT ·Sys_bti_release_quarantine(SB),NOSPLIT,$0-12
 	MOVL bti+0(FP), DI
-	MOVQ base_addr+8(FP), SI
-	MOVQ vdso_zx_bti_unpin(SB), AX
+	MOVQ vdso_zx_bti_release_quarantine(SB), AX
 	CALL AX
-	MOVL AX, ret+16(FP)
+	MOVL AX, ret+8(FP)
+	RET
+
+// func Sys_pmt_unpin(pmt Handle) Status
+TEXT ·Sys_pmt_unpin(SB),NOSPLIT,$0-12
+	MOVL pmt+0(FP), DI
+	MOVQ vdso_zx_pmt_unpin(SB), AX
+	CALL AX
+	MOVL AX, ret+8(FP)
 	RET
 
 // func Sys_bootloader_fb_get_info(format *uint32, width *uint32, height *uint32, stride *uint32) Status
