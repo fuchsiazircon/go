@@ -1,0 +1,55 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "a473bd18_f78e521c",
+        "filename": "src/syscall/zx/fdio/pipe.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 5275
+      },
+      "writtenOn": "2018-04-19T01:20:52Z",
+      "side": 1,
+      "message": "Maybe rename to \"Wait\" now that the backend is zxwait.Wait?",
+      "revId": "d5296bc95d7722d592cf880febf876c12a12c668",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ffc87297_5ba2780c",
+        "filename": "src/syscall/zx/fdio/socket.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 45,
+      "author": {
+        "id": 5275
+      },
+      "writtenOn": "2018-04-19T01:20:52Z",
+      "side": 1,
+      "message": "ditto",
+      "revId": "d5296bc95d7722d592cf880febf876c12a12c668",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "27385951_85a1842d",
+        "filename": "src/syscall/zx/syscalls_fuchsia_arm64.s",
+        "patchSetId": 2
+      },
+      "lineNbr": 121,
+      "author": {
+        "id": 5275
+      },
+      "writtenOn": "2018-04-19T01:20:52Z",
+      "side": 1,
+      "message": "I believe this code is generated.  Can we patch up the generator too?",
+      "revId": "d5296bc95d7722d592cf880febf876c12a12c668",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    }
+  ]
+}
