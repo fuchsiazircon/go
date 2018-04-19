@@ -58,6 +58,7 @@ exec $gccbin \
 	-Wl,-z,relro \
 	-Wl,-z,now \
 	-Wl,-z,text \
+	-Wl,-z,noexecstack \
 	-Wl,--hash-style=gnu \
 	-Wl,--eh-frame-hdr \
 	-Wl,-dynamic-linker=ld.so.1 \
