@@ -16,6 +16,24 @@
       "revId": "a052ca0630fbc65a55d669f40e65c949f3ebc726",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "db92959c_77753131",
+        "filename": "src/syscall/zx/zxsocket/socket.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 39,
+      "author": {
+        "id": 5010
+      },
+      "writtenOn": "2018-04-19T03:58:21Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "13c654e0_9db7effe",
+      "revId": "a052ca0630fbc65a55d669f40e65c949f3ebc726",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
     }
   ]
 }
