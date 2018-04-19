@@ -20,6 +20,7 @@ import (
 	"syscall"
 	"syscall/zx"
 	"syscall/zx/fdio"
+	"syscall/zx/zxwait"
 	"unsafe"
 )
 
@@ -217,7 +218,7 @@ func (p *Process) kill() error {
 
 func (p *Process) wait() (ps *ProcessState, err error) {
 	procHandle := zx.Handle(p.handle)
-	_, err = procHandle.WaitOne(zx.SignalTaskTerminated, zx.TimensecInfinite)
+	_, err = zxwait.Wait(procHandle, zx.SignalTaskTerminated, zx.TimensecInfinite)
 	if err != nil {
 		return nil, err
 	}

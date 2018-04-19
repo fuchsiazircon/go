@@ -466,7 +466,7 @@ func Sys_handle_replace(handle Handle, rights Rights, out *Handle) Status
 
 //go:noescape
 //go:nosplit
-func sys_object_wait_one(handle Handle, waitfor Signals, deadline Time, observed *Signals) Status
+func Sys_object_wait_one(handle Handle, waitfor Signals, deadline Time, observed *Signals) Status
 
 //go:noescape
 //go:nosplit

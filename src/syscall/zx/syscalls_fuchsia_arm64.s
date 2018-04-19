@@ -117,8 +117,8 @@ TEXT ·Sys_handle_replace(SB),NOSPLIT,$0-20
 	MOVW R0, ret+16(FP)
 	RET
 
-// func sys_object_wait_one(handle Handle, waitfor Signals, deadline Time, observed *Signals) Status
-TEXT ·sys_object_wait_one(SB),NOSPLIT,$0-28
+// func Sys_object_wait_one(handle Handle, waitfor Signals, deadline Time, observed *Signals) Status
+TEXT ·Sys_object_wait_one(SB),NOSPLIT,$0-28
 	CALL runtime·entersyscall(SB)
 	MOVW handle+0(FP), R0
 	MOVW waitfor+4(FP), R1
