@@ -11,6 +11,7 @@ import (
 	"io"
 	"syscall/zx"
 	"syscall/zx/fdio"
+	"syscall/zx/mxerror"
 	"syscall/zx/mxnet"
 	"syscall/zx/zxwait"
 )
@@ -44,14 +45,14 @@ func ReadControl(s zx.Socket, data []byte) (n int, err error) {
 	// c.f. zxsocket._read_control in zircon/system/ulib/fdio/remoteio.c
 	for {
 		n, err = s.Read(data, zx.SocketControl)
-		switch zxStatus(err) {
+		switch mxerror.Status(err) {
 		case zx.ErrOk:
 			return n, nil
 		case zx.ErrPeerClosed:
 			return 0, io.EOF
 		case zx.ErrShouldWait:
 			obs, err := zxwait.Wait(zx.Handle(s), zx.SignalSocketControlReadable|zx.SignalSocketPeerClosed, zx.TimensecInfinite)
-			switch zxStatus(err) {
+			switch mxerror.Status(err) {
 			case zx.ErrOk:
 				switch {
 				case obs&zx.SignalSocketControlReadable != 0:
@@ -79,14 +80,14 @@ func (s *Socket) Read(data []byte) (n int, err error) {
 	// c.f. mxsio_read_stream in zircon/system/ulib/fdio/remoteio.c
 	for {
 		n, err = s.socket.Read(data, 0)
-		switch zxStatus(err) {
+		switch mxerror.Status(err) {
 		case zx.ErrOk:
 			return n, nil
 		case zx.ErrPeerClosed:
 			return 0, io.EOF
 		case zx.ErrShouldWait:
 			obs, err := s.Wait(zx.SignalSocketReadable|zx.SignalSocketPeerClosed, zx.TimensecInfinite)
-			switch zxStatus(err) {
+			switch mxerror.Status(err) {
 			case zx.ErrOk:
 				switch {
 				case obs&zx.SignalSocketReadable != 0:
@@ -113,7 +114,7 @@ func WriteControl(s zx.Socket, data []byte) (int, error) {
 	// c.f. zxsocket._write_control
 	for {
 		n, err := s.Write(data, zx.SocketControl)
-		switch zxStatus(err) {
+		switch mxerror.Status(err) {
 		case zx.ErrOk:
 			return n, nil
 		case zx.ErrShouldWait:
@@ -134,7 +135,7 @@ func (s *Socket) Write(data []byte) (int, error) {
 	// c.f. mxsio_write_stream
 	for {
 		n, err := s.socket.Write(data, 0)
-		switch zxStatus(err) {
+		switch mxerror.Status(err) {
 		case zx.ErrOk:
 			return n, nil
 		case zx.ErrShouldWait:
@@ -169,7 +170,7 @@ func (s *Socket) RecvMsg(maxLen int) (b []byte, flags int, addr string, port uin
 func (s *Socket) recvMsg(data []byte) (n int, err error) {
 	for {
 		n, err := s.socket.Read(data, 0)
-		switch zxStatus(err) {
+		switch mxerror.Status(err) {
 		case zx.ErrOk:
 			return int(n), err
 		case zx.ErrShouldWait:
@@ -267,9 +268,9 @@ func Connect(m fdio.FDIO, addr mxnet.Addr, port uint16) error {
 		return errors.New("zxsocket.Connect: argument is not a *Socket")
 	}
 	_, err = s.Misc(OpConnect, 0, b, nil, nil)
-	if err != nil && zxStatus(err) == zx.ErrShouldWait {
+	if err != nil && mxerror.Status(err) == zx.ErrShouldWait {
 		obs, err := s.Wait(mxnet.MXSIO_SIGNAL_OUTGOING, zx.TimensecInfinite)
-		switch zxStatus(err) {
+		switch mxerror.Status(err) {
 		case zx.ErrOk:
 			switch {
 			case obs&mxnet.MXSIO_SIGNAL_CONNECTED != 0:
@@ -320,7 +321,7 @@ func Accept(m fdio.FDIO) (newm fdio.FDIO, err error) {
 		if err == nil {
 			break
 		}
-		if zxStatus(err) != zx.ErrShouldWait {
+		if mxerror.Status(err) != zx.ErrShouldWait {
 			return nil, err
 		}
 		s.socket.Handle().SignalPeer(0, zx.SignalUser7)
@@ -369,14 +370,4 @@ func GetSockName(m fdio.FDIO) (addr mxnet.Addr, port uint16, err error) {
 
 func GetPeerName(m fdio.FDIO) (addr mxnet.Addr, port uint16, err error) {
 	return getName(m, OpGetPeerName, "GetPeerName")
-}
-
-func zxStatus(err error) zx.Status {
-	if err == nil {
-		return zx.ErrOk
-	}
-	if status, ok := err.(zx.Error); ok {
-		return status.Status
-	}
-	return zx.ErrInternal
 }
