@@ -4,7 +4,7 @@
 
 // +build fuchsia
 
-package bindings
+package fidl
 
 import (
 	"errors"
