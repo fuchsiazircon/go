@@ -32,6 +32,42 @@ func NewVMOFile(handle zx.Handle, offset uint64, length uint64) (*VMOFile, error
 	return f, nil
 }
 
+func (f *VMOFile) Clone() (FDIO, error) {
+	h, err := f.s.Handle().Duplicate(zx.RightSameRights)
+	if err != nil {
+		return nil, err
+	}
+	return NewVMOFile(zx.Socket(h))
+}
+
+func (f *VMOFile) Close() error {
+	if err := f.h.Close(); err != nil {
+		return err
+	}
+	f.h = 0
+	return nil
+}
+
+func (f *VMOFile) Sync() error {
+	return zx.Error{Status: zx.ErrNotSupported, Text: "fdio.VMOFile"}
+}
+
+func (f *VMOFile) GetAttr() (io.NodeAttributes, error) {
+	return io.NodeAttributes{
+		ContentSize: uint64(f.end - f.off),
+		StorageSize: uint64(f.end - f.off),
+		Mode: io.KModeTypeFile | VtypeIRUSR,
+	}, nil
+}
+
+func (f *VMOFile) SetAttr(flags uint32, attr io.NodeAttributes) error {
+	return zx.Error{Status: zx.ErrNotSupported, Text: "fdio.VMOFile"}
+}
+
+func (f *VMOFile) Ioctl(op uint32, max uint64, in []byte, handles []zx.Handle) ([]byte, []zx.Handle, error) {
+	return nil, nil, zx.Error{Status: zx.ErrNotSupported, Text: "fdio.VMOFile"}
+}
+
 func (f *VMOFile) Read(data []byte) (n int, err error) {
 	if int64(len(data)) > f.end-f.at {
 		data = data[:f.end-f.at]
@@ -72,11 +108,11 @@ func (f *VMOFile) ReadAt(data []byte, off int64) (n int, err error) {
 }
 
 func (f *VMOFile) Write(data []byte) (int, error) {
-	return 0, zx.Error{Status: zx.ErrNotSupported, Text: "rio.VMOFile"}
+	return 0, zx.Error{Status: zx.ErrNotSupported, Text: "fdio.VMOFile"}
 }
 
 func (f *VMOFile) WriteAt(data []byte, off int64) (int, error) {
-	return 0, zx.Error{Status: zx.ErrNotSupported, Text: "rio.VMOFile"}
+	return 0, zx.Error{Status: zx.ErrNotSupported, Text: "fdio.VMOFile"}
 }
 
 func (f *VMOFile) Seek(offset int64, whence int) (int64, error) {
@@ -91,50 +127,36 @@ func (f *VMOFile) Seek(offset int64, whence int) (int64, error) {
 	}
 
 	if at > f.end-f.off {
-		return 0, zx.Error{Status: zx.ErrOutOfRange, Text: "rio.VMOFile"}
+		return 0, zx.Error{Status: zx.ErrOutOfRange, Text: "fdio.VMOFile"}
 	}
 	f.at = f.off + at
 	return at, nil
 }
 
-func (f *VMOFile) Close() error {
-	if err := f.h.Close(); err != nil {
-		return err
-	}
-	f.h = 0
-	return nil
+func (f *VMOFile) Truncate(length uint64) error {
+	return zx.Error{Status: zx.ErrNotSupported, Text: "fdio.VMOFile"}
 }
 
 func (f *VMOFile) Open(path string, flags uint32, mode uint32) (FDIO, error) {
-	return nil, zx.Error{Status: zx.ErrNotSupported, Text: "rio.VMOFile"}
-}
-func (f *VMOFile) Clone() ([]zx.Handle, error) {
-	return nil, zx.Error{Status: zx.ErrNotSupported, Text: "rio.VMOFile"}
-}
-func (f *VMOFile) Ioctl(op uint32, in, out []byte) ([]zx.Handle, error) {
-	return nil, zx.Error{Status: zx.ErrNotSupported, Text: "rio.VMOFile"}
-}
-func (f *VMOFile) IoctlSetHandle(op uint32, in zx.Handle) error {
-	return zx.Error{Status: zx.ErrNotSupported, Text: "rio.VMOFile"}
+	return nil, zx.Error{Status: zx.ErrNotSupported, Text: "fdio.VMOFile"}
 }
 
-func (f *VMOFile) Misc(op uint32, off int64, in, out []byte, handles []zx.Handle) (n int, err error) {
-	for _, h := range handles {
-		h.Close()
-	}
+func (f *VMOFile) Link(oldpath, newpath string) error {
+	return zx.Error{Status: zx.ErrNotSupported, Text: "fdio.VMOFile"}
+}
 
-	switch op {
-	case OpStat:
-		attr := Vnattr{
-			Size: uint64(f.end - f.off),
-			Mode: VtypeFile | VtypeIRUSR,
-		}
-		if unsafe.Sizeof(attr) > uintptr(len(out)) {
-			return 0, zx.Error{Status: zx.ErrInvalidArgs, Text: "rio.VMOFile"}
-		}
-		*(*Vnattr)(unsafe.Pointer(&out[0])) = attr
-		return int(unsafe.Sizeof(attr)), nil
-	default:
-		return 0, zx.Error{Status: zx.ErrInvalidArgs, Text: "rio.VMOFile"}
-	}
+func (f *VMOFile) Rename(oldpath, newpath string) error {
+	return zx.Error{Status: zx.ErrNotSupported, Text: "fdio.VMOFile"}
+}
+
+func (f *VMOFile) Unlink(path string) error {
+	return zx.Error{Status: zx.ErrNotSupported, Text: "fdio.VMOFile"}
+}
+
+func (f *VMOFile) ReadDirents(max uint64) ([]byte, error) {
+	return nil, zx.Error{Status: zx.ErrNotSupported, Text: "fdio.VMOFile"}
+}
+
+func (f *VMOFile) Rewind() error {
+	return zx.Error{Status: zx.ErrNotSupported, Text: "fdio.VMOFile"}
 }

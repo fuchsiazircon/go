@@ -210,77 +210,48 @@ func Mkdir(path string, mode uint32) (err error) {
 	return nil
 }
 
-func Rmdir(path string) (err error) {
+func Rmdir(path string) error {
 	return Unlink(path)
 }
 
-func Unlink(path string) (err error) {
-	dir, file := splitpath(path)
-
-	f, err := OpenPath(dir, 0, 0)
-	if err != nil {
-		return err
-	}
-	err = fdio.UnlinkAt(f, file)
-	f.Close()
-	return err
+func Unlink(p string) error {
+	dir, relp := fdioPath(path.Clean(p))
+	return dir.Unlink(relp)
 }
 
-func splitpath(path string) (dir, file string) {
-	i := len(path) - 1
-	for i >= 0 && path[i] != '/' {
-		i--
+func makeAbs(paths ...string) []string {
+	cwdMu.Lock()
+	dir := cwdStr
+	cwdMu.Unlock()
+	for i := range paths {
+		if path.IsAbs(paths[i]) {
+			paths[i] = path.Join(cwdStr, paths[i])
+		}
 	}
-	dir = path[:i+1]
-	file = path[i+1:]
-	return dir, file
+	return paths
 }
 
 func Rename(oldpath, newpath string) error {
-	return twoPathOp(oldpath, newpath, fdio.OpRename)
+	abs := makeAbs(oldpath, newpath)
+	rootMu.Lock()
+	r := root
+	rootMu.Unlock()
+	return r.Rename(abs[0][1:], abs[1][1:])
 }
 
 func Link(oldpath, newpath string) error {
-	return twoPathOp(oldpath, newpath, fdio.OpLink)
+	abs := makeAbs(oldpath, newpath)
+	rootMu.Lock()
+	r := root
+	rootMu.Unlock()
+	return r.Link(abs[0][1:], abs[1][1:])
 }
 
-func twoPathOp(oldpath, newpath string, op uint32) (err error) {
-	if oldpath == "" || newpath == "" {
-		return EINVAL
-	}
-
-	olddir, oldfile := splitpath(oldpath)
-	newdir, newfile := splitpath(newpath)
-
-	old, err := OpenPath(olddir, O_DIRECTORY, 0)
-	if err != nil {
-		return err
-	}
-	defer old.Close()
-	new, err := OpenPath(newdir, O_DIRECTORY, 0)
-	if err != nil {
-		return err
-	}
-	defer new.Close()
-
-	token, err := new.Ioctl(fdio.IoctlVFSGetTokenFS, nil, nil)
-	if err != nil {
-		return err
-	}
-	buf := make([]byte, len(oldfile)+len(newfile)+2)
-	copy(buf, oldfile)
-	copy(buf[len(oldfile)+1:], newfile)
-	_, err = old.Misc(op, 0, buf, nil, token)
-	return err
-}
-
-func Fsync(fd int) (err error) {
+func Fsync(fd int) error {
 	fdsMu.Lock()
 	f := fds[fd-fdsOff]
 	fdsMu.Unlock()
-
-	_, err = f.Misc(fdio.OpSync, 0, nil, nil, nil)
-	return err
+	return f.Sync()
 }
 
 func Fchdir(fd int) (err error) {
@@ -387,7 +358,8 @@ func init() {
 		case 0:
 			return nil, EINVAL
 		case fdio.HandleTypeRemote:
-			return fdio.NewRIO(zx.StdioHandles[i][:])
+			obj := (*ObjectInterface)(&fidl.Proxy{Channel: zx.Channel(zx.StdioHandles[i][0])})
+			return &fdio.File{Node: fdio.Node{Object: fdio.Object{obj}}}
 		case fdio.HandleTypePipe:
 			return fdio.NewPipe([]zx.Handle{zx.StdioHandles[i][0]})
 		case fdio.HandleTypeLogger:
@@ -456,24 +428,25 @@ func Close(fd int) (err error) {
 	return f.Close()
 }
 
+func fdioPath(p string) (fdio.FDIO, string) {
+	if path.IsAbs(p) {
+		rootMu.Lock()
+		r := root
+		rootMu.Unlock()
+		return r, p[1:]
+	}
+	cwdMu.Lock()
+	c := cwd
+	cwdMu.Unlock()
+	return c, p
+}
+
 func OpenPath(p string, mode int, perm uint32) (f fdio.FDIO, err error) {
 	if strings.Contains(p, "\x00") {
 		return nil, EINVAL
 	}
-
-	p = path.Clean(p)
-
-	if p[0] != '/' {
-		cwdMu.Lock()
-		c := cwd
-		cwdMu.Unlock()
-		f, err = c.Open(p, FdioFlagsToZxio(uint32(mode)), perm)
-	} else {
-		rootMu.Lock()
-		r := root
-		rootMu.Unlock()
-		f, err = r.Open(p[1:], FdioFlagsToZxio(uint32(mode)), perm)
-	}
+	dir, relp := fdioPath(path.Clean(p))
+	return dir.Open(relp, FdioFlagsToZxio(uint32(mode)), perm)
 	return f, err
 }
 
@@ -539,18 +512,11 @@ func OpenFDIO(f fdio.FDIO) (fd int) {
 	return i + fdsOff
 }
 
-func Ioctl(fd int, op uint32, in, out []byte) ([]zx.Handle, error) {
+func Ioctl(fd int, op uint32, max uint64, in []byte, handles []zx.Handle) ([]byte, []zx.Handle, error) {
 	fdsMu.Lock()
 	f := fds[fd-fdsOff]
 	fdsMu.Unlock()
-	return f.Ioctl(op, in, out)
-}
-
-func IoctlSetHandle(fd int, op uint32, in zx.Handle) error {
-	fdsMu.Lock()
-	f := fds[fd-fdsOff]
-	fdsMu.Unlock()
-	return f.IoctlSetHandle(op, in)
+	return f.Ioctl(op, max, in, handles)
 }
 
 func Fstat(fd int, stat *Stat_t) (err error) {
@@ -558,15 +524,15 @@ func Fstat(fd int, stat *Stat_t) (err error) {
 	f := fds[fd-fdsOff]
 	fdsMu.Unlock()
 
-	attr, err := fdio.Stat(f)
+	attr, err := f.GetAttr()
 	if err != nil {
 		return err
 	}
 	stat.Dev = uint64(attr.Mode)
-	stat.Ino = attr.Inode
-	stat.Size = attr.Size
-	stat.CreateTime = attr.CreateTime
-	stat.ModifyTime = attr.ModifyTime
+	stat.Ino = attr.Id
+	stat.Size = attr.ContentSize
+	stat.CreateTime = attr.CreationTime
+	stat.ModifyTime = attr.ModificationTime
 	return nil
 }
 
@@ -621,12 +587,7 @@ func Ftruncate(fd int, length int64) (err error) {
 	fdsMu.Lock()
 	f := fds[fd-fdsOff]
 	fdsMu.Unlock()
-
-	_, err = f.Misc(fdio.OpTruncate, length, nil, nil, nil)
-	if err != nil {
-		return err
-	}
-	return nil
+	return f.Truncate(length)
 }
 
 func Truncate(path string, length int64) (err error) {
@@ -651,12 +612,9 @@ func UtimesNano(path string, ts []Timespec) (err error) {
 		return err
 	}
 	defer f.Close()
-	vn := &fdio.Vnattr{
-		Valid:      fdio.AttrMtime,
-		ModifyTime: uint64(TimespecToNsec(ts[1])),
-	}
-	_, err = f.Misc(fdio.OpSetAttr, 0, (*[unsafe.Sizeof(fdio.Vnattr{})]byte)(unsafe.Pointer(vn))[:], nil, nil)
-	return err
+	return f.SetAttr(io.KNodeAttributeFlagModificationTime, io.NodeAttributes{
+		ModificationTime: uint64(TimespecToNsec(ts[1])),
+	})
 }
 
 func clen(n []byte) int {
@@ -672,8 +630,11 @@ func ReadDirent(fd int, buf []byte) (n int, err error) {
 	fdsMu.Lock()
 	f := fds[fd-fdsOff]
 	fdsMu.Unlock()
-
-	return f.Misc(fdio.OpReaddir, 0, nil, buf, nil)
+	dirent, err := f.ReadDirents(1)
+	if err != nil {
+		return 0, err
+	}
+	return copy(buf, dirents), nil
 }
 
 func direntIno(buf []byte) (uint64, bool) {

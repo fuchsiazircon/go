@@ -78,19 +78,21 @@ func (ns *NS) OpenRoot() (FDIO, error) {
 			vn = vn.getOrAddChild(name)
 			path = remaining
 		}
-		if vn.remote != 0 {
+		if vn.remote != zx.HandleInvalid {
 			return nil, zx.Error{Status: zx.ErrAlreadyExists, Text: "fdio.OpenRoot"}
 		}
-		vn.remote = zx.Channel(h)
+		obj := (*ObjectInterface)(&fidl.Proxy{Channel: zx.Channel(h)})
+		vn.remote = Directory{Node: Node{Object: Object{obj}}}
 	}
-	return newDir(root)
+	return &dir{root}
 }
 
+// vnode is a virtual node in the namespace "filesystem".
 type vnode struct {
 	child  *vnode
 	parent *vnode
 	next   *vnode
-	remote zx.Channel
+	remote Directory
 	name   string
 }
 
@@ -116,17 +118,46 @@ func (vn *vnode) getChild(name string) *vnode {
 	return nil
 }
 
+// dir represents a directory in the namespace.
 type dir struct {
-	vn  *vnode
-	rio *RemoteIO
+	vn *vnode
 }
 
-func newDir(vn *vnode) (*dir, error) {
-	d := &dir{vn: vn}
-	if vn.remote != 0 {
-		d.rio = NewRIOFromChannel(vn.remote)
+// Clone makes a clone of the dir, if possible.
+func (d *dir) Clone() (FDIO, error) {
+	if !d.vn.remote.IsValid() {
+		return nil, zx.Error{Status: zx.ErrNotSupported, Text: "fdio.ns.dir"}
 	}
-	return d, nil
+	return d.vn.remote.Clone()
+}
+
+// Close closes the dir.
+func (d *dir) Close() error {
+	return d.vn.remote.Close()
+}
+
+// Sync implements FDIO for dir.
+func (d *dir) Sync() error {
+	return zx.Error{Status: zx.ErrNotSupported, Text: "fdio.ns.dir"}
+}
+
+// GetAttr implements FDIO for dir.
+func (d *dir) GetAttr() (io.NodeAttributes, error) {
+	return io.NodeAttributes{
+		Mode: io.KModeTypeDirectory | VtypeIRUSR,
+		Id: 1,
+		LinkCount: 1,
+	}, nil
+}
+
+// SetAttr implements FDIO for dir.
+func (d *dir) SetAttr(flags uint32, attr io.NodeAttributes) error {
+	return zx.Error{Status: zx.ErrNotSupported, Text: "fdio.ns.dir"}
+}
+
+// Ioctl implements FDIO for dir.
+func (d *dir) Ioctl(op uint32, max uint64, in []byte, handles []zx.Handle) ([]byte, []zx.Handle, error) {
+	return nil, zx.Error{Status: zx.ErrNotSupported, Text: "fdio.ns.dir"}
 }
 
 func (d *dir) Read(data []byte) (int, error) {
@@ -149,29 +180,20 @@ func (d *dir) Seek(offset int64, whence int) (int64, error) {
 	return 0, zx.Error{Status: zx.ErrNotSupported, Text: "fdio.dir"}
 }
 
-func (d *dir) Close() error {
-	d.vn = nil
-	d.rio = nil
-	return nil
+// Truncate implements FDIO for dir.
+func (d *dir) Truncate(length uint64) error {
+	return zx.Error{Status: zx.ErrNotSupported, Text: "fdio.ns.dir"}
 }
 
-const (
-	FsRightReadable = 0x00000001
-	FsFlagDirectory = 0x00080000
-)
-
-func openRemote(rio zx.Channel) (FDIO, error) {
-	return OpenHandle(rio, ".", FsRightReadable, FsFlagDirectory)
-}
-
+// Open implements FDIO for dir.
 func (d *dir) Open(path string, flags uint32, mode uint32) (FDIO, error) {
 	vn := d.vn
 
 	if path == "." || path == "" {
 		if vn.remote != 0 {
-			return openRemote(vn.remote)
+			return vn.remote.Open(".", io.KOpenRightReadable, io.KOpenFlagDirectory)
 		}
-		return newDir(vn)
+		return &dir{vn}
 	}
 
 	originalPath := path
@@ -193,9 +215,9 @@ func (d *dir) Open(path string, flags uint32, mode uint32) (FDIO, error) {
 				// We've resolved all the path segments and found the vnode we're
 				// looking for.
 				if child.remote != 0 {
-					return openRemote(child.remote)
+					return vn.remote.Open(".", io.KOpenRightReadable, io.KOpenFlagDirectory)
 				} else {
-					return newDir(child)
+					return &dir{child}
 				}
 			} else {
 				// We've got more path to resolve.
@@ -220,13 +242,13 @@ func (d *dir) Open(path string, flags uint32, mode uint32) (FDIO, error) {
 		if vn.remote != 0 {
 			// We've got a remote file system at this vnode. We can hand off
 			// directly to that file system.
-			return OpenHandle(vn.remote, path, flags, mode)
+			return vn.remote.Open(path, flags, mode)
 		}
 
 		// We saw a remote file system earlier in our walk that might have this
 		// path. Let's hand off to it.
 		if savedVn != nil {
-			return OpenHandle(savedVn.remote, savedPath, flags, mode)
+			return savedVn.remote.Open(savedPath, flags, mode)
 		}
 
 		// There is no remote file system to resolve the path against,
@@ -235,36 +257,27 @@ func (d *dir) Open(path string, flags uint32, mode uint32) (FDIO, error) {
 	}
 }
 
-func (d *dir) Clone() ([]zx.Handle, error) {
-	if d.rio != nil {
-		return nil, zx.Error{Status: zx.ErrNotSupported, Text: "fdio.dir"}
-	}
-	return d.rio.Clone()
+// Link implements FDIO for dir.
+func (d *dir) Link(oldpath, newpath string) error {
+	return zx.Error{Status: zx.ErrNotSupported, Text: "fdio.ns.dir"}
 }
 
-func (d *dir) Ioctl(op uint32, in, out []byte) ([]zx.Handle, error) {
-	return nil, zx.Error{Status: zx.ErrNotSupported, Text: "fdio.dir"}
+// Rename implements FDIO for dir.
+func (d *dir) Rename(oldpath, newpath string) error {
+	return zx.Error{Status: zx.ErrNotSupported, Text: "fdio.ns.dir"}
 }
 
-func (d *dir) IoctlSetHandle(op uint32, in zx.Handle) error {
-	return zx.Error{Status: zx.ErrNotSupported, Text: "fdio.dir"}
+// Unlink implements FDIO for dir.
+func (d *dir) Unlink(path string) error {
+	return zx.Error{Status: zx.ErrNotSupported, Text: "fdio.ns.dir"}
 }
 
-func (d *dir) Misc(op uint32, off int64, in, out []byte, handles []zx.Handle) (n int, err error) {
-	switch op {
-	// TODO(abarth): Implement OpReaddir
-	case OpStat:
-		attr := Vnattr{
-			Mode:  VtypeDir | VtypeIRUSR,
-			Inode: 1,
-			Nlink: 1,
-		}
-		if unsafe.Sizeof(attr) > uintptr(len(out)) {
-			return 0, zx.Error{Status: zx.ErrInvalidArgs, Text: "fdio.dir"}
-		}
-		*(*Vnattr)(unsafe.Pointer(&out[0])) = attr
-		return int(unsafe.Sizeof(attr)), nil
-	default:
-		return 0, zx.Error{Status: zx.ErrInvalidArgs, Text: "fdio.dir"}
-	}
+// ReadDirents implements FDIO for dir.
+func (d *dir) ReadDirents(max uint64) ([]byte, error) {
+	return nil, zx.Error{Status: zx.ErrNotSupported, Text: "fdio.ns.dir"}
+}
+
+// Rewind implements FDIO for dir.
+func (d *dir) Rewind() error {
+	return nil, zx.Error{Status: zx.ErrNotSupported, Text: "fdio.ns.dir"}
 }
