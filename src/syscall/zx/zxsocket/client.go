@@ -12,6 +12,47 @@ import (
 	"unsafe"
 )
 
+
+// Bind is BSD Sockets bind on a *Socket.
+func (s *Socket) Bind(addr mxnet.Addr, port uint16) error {
+	b := make([]byte, mxnet.SockaddrLen)
+	addrlen, err := mxnet.EncodeSockaddr(b, addr, port)
+	if err != nil {
+		return err
+	}
+	b = b[:addrlen]
+	_, err = s.Misc(OpBind, 0, b, nil, nil)
+	return err
+}
+
+// Connect is BSD Sockets connect on a *Socket.
+func (s *Socket) Connect(addr mxnet.Addr, port uint16) error {
+	b := make([]byte, mxnet.SockaddrLen)
+	addrlen, err := mxnet.EncodeSockaddr(b, addr, port)
+	if err != nil {
+		return err
+	}
+	b = b[:addrlen]
+
+	_, err = s.Misc(OpConnect, 0, b, nil, nil)
+	if err != nil && mxerror.Status(err) == zx.ErrShouldWait {
+		obs, err := s.Wait(mxnet.MXSIO_SIGNAL_OUTGOING, zx.TimensecInfinite)
+		switch mxerror.Status(err) {
+		case zx.ErrOk:
+			switch {
+			case obs&mxnet.MXSIO_SIGNAL_CONNECTED != 0:
+				return nil
+			default:
+				// TODO: Use opSetSockOpt to get the reason of the error.
+				return errors.New("zxsocket.Connect: OpConnect was not successful")
+			}
+		default:
+			return err
+		}
+	}
+	return err
+}
+
 // txn completes the client-side part of the RIO transaction.
 func (s *Socket) txn(msg *Msg) (uint32, error) {
 	if !msg.IsValid() {
@@ -40,78 +81,68 @@ func (s *Socket) txn(msg *Msg) (uint32, error) {
 	return uint32(status), nil
 }
 
-func (s *Socket) Close() error {
-	var msg Msg
-	msg.SetOp(OpClose)
+func (s *Socket) ListenStream(backlog int) error {
+	b := make([]byte, 4)
+	b[0] = byte(backlog)
+	b[1] = byte(backlog >> 8)
+	b[2] = byte(backlog >> 16)
+	b[3] = byte(backlog >> 24)
+	_, err := s.Misc(OpListen, 0, b, nil, nil)
+	return err
+}
 
-	_, err := s.txn(&msg)
+func (s *Socket) Accept() (*Socket, err error) {
+	if s.flags&SocketFlagsDidListen == 0 {
+		return nil, errors.New("zxsocket.Accept: listen was not called")
+	}
 
-	s.socket.Close()
-	s.socket = 0
+	var h zx.Handle
+	for {
+		err = s.socket.Accept(&h)
+		if err == nil {
+			break
+		}
+		if mxerror.Status(err) != zx.ErrShouldWait {
+			return nil, err
+		}
+		s.socket.Handle().SignalPeer(0, zx.SignalUser7)
+		// TODO: non-blocking support, pass this to the poller
+		const ZX_SOCKET_ACCEPT = zx.SignalSocketAccept
+		const ZX_SOCKET_PEER_CLOSED = zx.SignalSocketPeerClosed
+		pending, err := s.Wait(ZX_SOCKET_ACCEPT|ZX_SOCKET_PEER_CLOSED, zx.TimensecInfinite)
+		if err != nil {
+			return nil, err
+		}
+		if pending&ZX_SOCKET_ACCEPT != 0 {
+			continue
+		}
+		if pending&ZX_SOCKET_PEER_CLOSED != 0 {
+			return nil, zx.Error{Status: zx.ErrPeerClosed, Text: "zxsocket"}
+		}
+	}
+	return NewSocket(zx.Socket(h))
+}
 
+func (s *Socket) getName(op uint32, debug string) (addr mxnet.Addr, port uint16, err error) {
+	out := make([]byte, mxnet.SockaddrReplyLen)
+	_, err = s.Misc(OpGetSockname, 0, nil, out, nil)
 	if err != nil {
-		return err
+		return "", 0, err
 	}
-	return nil
-}
-
-func closeAll(handles []zx.Handle) {
-	for i := range handles {
-		handles[i].Close()
-	}
-}
-
-// Consumes handles, wrapping them in fdio object or closing them on error.
-func createFromHandles(handle zx.Handle, info fdio.ObjectInfo) (fdio.FDIO, error) {
-	handles := append([]zx.Handle{handle}, info.GetHandles()...)
-	switch info.Tag {
-	case fdio.ProtocolSocket:
-		handles[0].Close()
-		return NewSocket(handles[1])
-	default:
-		println("Unknown fdio protocol, ", info.Tag)
-		// In the error case, the server may have given us handles -- close them
-		closeAll(handles)
-		return nil, zx.Error{Status: zx.ErrNotSupported, Text: "zxsocket"}
-	}
-}
-
-func OpenHandle(rio zx.Channel, path string, flags uint32, mode uint32) (fdio.FDIO, error) {
-	c, ro, err := fdio.GetObject(rio, OpOpen, path, flags, mode)
+	addr, port, err = mxnet.DecodeSockaddr(out)
 	if err != nil {
-		return nil, err
+		return "", 0, err
 	}
-	return createFromHandles(zx.Handle(c), ro.Info)
+
+	return addr, port, nil
 }
 
-// TODO(smklein): Remove; this function is a subset of "Ioctl".
-func (s *Socket) IoctlSetHandle(op uint32, in zx.Handle) error {
-	return zx.Error{Status: zx.ErrNotSupported, Text: "zxsocket.Socket.IoctlSetHandle"}
+func (s *Socket) SockName() (addr mxnet.Addr, port uint16, err error) {
+	return s.getName(OpGetSockname, "GetSockName")
 }
 
-func (s *Socket) Ioctl(op uint32, in, out []byte) ([]zx.Handle, error) {
-	var msg Msg
-	if len(in) > fdio.IoctlMaxInput {
-		return nil, zx.Error{Status: zx.ErrInvalidArgs, Text: "zxsocket.Ioctl"}
-	}
-
-	if fdio.IoctlKind(op) != fdio.IoctlKindDefault {
-		return nil, zx.Error{Status: zx.ErrNotSupported, Text: "zxsocket.Ioctl"}
-	}
-
-	msg.SetOp(OpIoctl)
-	msg.Datalen = uint32(len(in))
-	msg.Arg = int32(len(out))
-	msg.SetIoctlOp(op)
-	copy(msg.Data[:], in)
-
-	_, err := s.txn(&msg)
-	if err != nil {
-		return nil, err
-	}
-
-	copy(out, msg.Data[:msg.Datalen])
-	return nil, nil
+func (s *Socket) PeerName() (addr mxnet.Addr, port uint16, err error) {
+	return s.getName(OpGetPeerName, "GetPeerName")
 }
 
 func (s *Socket) Misc(op uint32, off int64, in, out []byte, handles []zx.Handle) (n int, err error) {
