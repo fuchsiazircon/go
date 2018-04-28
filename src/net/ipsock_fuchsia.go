@@ -7,12 +7,13 @@ package net
 import (
 	"context"
 	"errors"
-	"os"
 	"strconv"
 	"sync"
 	"syscall"
 	"syscall/zx"
 	"syscall/zx/fdio"
+	"syscall/zx/fidl"
+	"syscall/zx/io"
 	"syscall/zx/mxnet"
 	"syscall/zx/zxsocket"
 	"time"
@@ -63,24 +64,53 @@ func favoriteAddrFamily(net string, laddr, raddr sockaddr, mode string) (family 
 
 type netstackInfo struct {
 	mu sync.Mutex
-	h  zx.Handle
+	// Use an io.DirectoryInterface instead of an fdio.Directory here because
+	// there's no reason to jump through the hoops of FDIO. Net-related resources
+	// aren't managed through the typical file descriptor setup at all.
+	*io.DirectoryInterface
 }
 
 var netstack netstackInfo
 
-func getNetstack() zx.Handle {
+func getNetstack() *netstackInfo {
 	netstack.mu.Lock()
 	defer netstack.mu.Unlock()
-	if netstack.h == zx.HandleInvalid {
-		c0, c1, err := zx.NewChannel(0)
-		if err == nil {
-			err = fdio.ServiceConnect("/svc/net.Netstack", zx.Handle(c0))
-			if err == nil {
-				netstack.h = zx.Handle(c1)
-			}
-		}
+	if ((*fidl.Proxy)(netstack.DirectoryInterface)).IsValid() {
+		return &netstack
 	}
-	return netstack.h
+	req, pxy, err := io.NewDirectoryInterfaceRequest()
+	if err != nil {
+		return nil
+	}
+	h := zx.Handle((fidl.InterfaceRequest(req)).Channel)
+	if err = fdio.ServiceConnect("/svc/net.Netstack", h); err != nil {
+		return nil
+	}
+	netstack.DirectoryInterface = pxy
+	return &netstack
+}
+
+func (i *netstackInfo) openSocket(path string) (*zxsocket.Socket, error) {
+	// TODO(mknyszek): Consider not exposing a filesystem-style interface and
+	// instead expose a more proper interface for sockets.
+	req, obj, err := io.NewObjectInterfaceRequest()
+	if err != nil {
+		return nil, err
+	}
+	err = i.DirectoryInterface.Open(io.KOpenFlagDescribe, 0644, path, req)
+	if err != nil {
+		return nil, err
+	}
+	status, info, err := obj.ExpectOnOpen()
+	if err != nil {
+		return nil, err
+	} else if status != zx.ErrOk {
+		return nil, zx.Error{Status: status, Text: "net.openSocket"}
+	}
+	if info.ObjectInfoTag != io.ObjectInfoPipe {
+		panic("server served an unexpected object type")
+	}
+	return zxsocket.NewSocket(info.Pipe.Socket), nil
 }
 
 func dialFuchsia(ctx context.Context, net string, laddr, raddr sockaddr) (fd *netFD, err error) {
@@ -94,13 +124,13 @@ func dialFuchsia(ctx context.Context, net string, laddr, raddr sockaddr) (fd *ne
 
 	path := "socket-v2/" + strconv.Itoa(family) + "/" + strconv.Itoa(sotype) + "/" + strconv.Itoa(proto)
 
-	var m fdio.FDIO
+	var sock *zxsocket.Socket
 	// Wait for the network stack to publish the socket device.
 	// See similar logic in zircon/system/ulib/fdio/bsdsocket.c.
 	for i := 0; i < 40; i++ {
-		ns := zx.Channel(getNetstack())
-		if zx.Handle(ns) != zx.HandleInvalid {
-			m, err = zxsocket.OpenHandle(ns, path, 0, 0644)
+		ns := getNetstack()
+		if ns != nil {
+			sock, err = ns.openSocket(path)
 			if err == nil {
 				break
 			}
@@ -111,12 +141,11 @@ func dialFuchsia(ctx context.Context, net string, laddr, raddr sockaddr) (fd *ne
 		return nil, err
 	}
 	if sotype == syscall.SOCK_DGRAM {
-		zxsocket.SetDgram(m)
+		sock.SetDgram()
 	}
 
 	fd = &netFD{
-		hsrc:   os.NewFile(uintptr(syscall.OpenFDIO(m)), "socket"),
-		m:      m,
+		sock:   sock,
 		family: family,
 		sotype: sotype,
 		net:    net,
@@ -127,14 +156,14 @@ func dialFuchsia(ctx context.Context, net string, laddr, raddr sockaddr) (fd *ne
 			return nil, err
 		}
 		if addr != "" || port != 0 {
-			if err := zxsocket.Bind(fd.m, addr, port); err != nil {
+			if err := fd.sock.Bind(addr, port); err != nil {
 				return nil, err
 			}
 		}
 		if raddr == nil {
 			switch sotype {
 			case syscall.SOCK_STREAM:
-				if err := zxsocket.ListenStream(m, listenerBacklog); err != nil {
+				if err := fd.sock.ListenStream(listenerBacklog); err != nil {
 					return nil, err
 				}
 			case syscall.SOCK_DGRAM:
@@ -147,7 +176,7 @@ func dialFuchsia(ctx context.Context, net string, laddr, raddr sockaddr) (fd *ne
 		if err != nil {
 			return nil, err
 		}
-		if err := zxsocket.Connect(fd.m, addr, port); err != nil {
+		if err := fd.sock.Connect(addr, port); err != nil {
 			return nil, err
 		}
 		fd.isConnected = true
