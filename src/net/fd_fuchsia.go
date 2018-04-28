@@ -11,27 +11,17 @@ import (
 	"syscall"
 	"syscall/zx"
 	"syscall/zx/fdio"
+	"syscall/zx/mxerror"
 	"syscall/zx/mxnet"
 	"syscall/zx/zxsocket"
 	"time"
 )
 
-func mxStatus(err error) zx.Status {
-	if err == nil {
-		return zx.ErrOk
-	}
-	if status, ok := err.(zx.Error); ok {
-		return status.Status
-	}
-	return zx.ErrInternal
-}
-
 // Network file descriptor.
 type netFD struct {
 	// locking/lifetime of sysfd + serialize access to Read and Write methods
 	fdmu fdMutex
-	hsrc *os.File
-	m    fdio.FDIO
+	sock zxsocket.Socket
 
 	// immutable until Close
 	net         string
@@ -55,21 +45,21 @@ func (fd *netFD) isTCP() bool {
 }
 
 func (fd *netFD) Read(b []byte) (n int, err error) {
-	return fd.m.Read(b)
+	return fd.sock.Read(b)
 }
 
 func (fd *netFD) Write(b []byte) (n int, err error) {
-	return fd.m.Write(b)
+	return fd.sock.Write(b)
 }
 
 func (fd *netFD) recvMsg(b []byte) (n, flags int, addr string, port uint16, err error) {
-	data, flags, addr, port, err := fd.m.(*zxsocket.Socket).RecvMsg(len(b))
+	data, flags, addr, port, err := fd.sock.RecvMsg(len(b))
 	n = copy(b, data)
 	return n, flags, addr, port, err
 }
 
 func (fd *netFD) sendMsg(b []byte, addr string, port uint16) (n int, err error) {
-	return fd.m.(*zxsocket.Socket).SendMsg(b, addr, port)
+	return fd.sock.SendMsg(b, addr, port)
 }
 
 func (fd *netFD) closeRead() error {
@@ -81,10 +71,12 @@ func (fd *netFD) closeWrite() error {
 }
 
 func (fd *netFD) Close() error {
-	return fd.hsrc.Close()
+	return fd.sock.Close()
 }
 
 func (fd *netFD) dup() (*os.File, error) {
+	// TODO(mknyszek): fd.sock is an FDIO so one can make an FD from it to
+	// implement this.
 	return nil, errors.New("net: dup not implemented on fuchsia")
 }
 
@@ -106,13 +98,12 @@ func (fd *netFD) accept() (netfd *netFD, err error) {
 	}
 	defer fd.readUnlock()
 
-	m, err := zxsocket.Accept(fd.m)
+	sock, err := fd.sock.Accept()
 	if err != nil {
 		return nil, err
 	}
 	netfd = &netFD{
-		hsrc:   os.NewFile(uintptr(syscall.OpenFDIO(m)), "socket"),
-		m:      m,
+		sock:   sock,
 		family: fd.family,
 		sotype: fd.sotype,
 		net:    fd.net,
@@ -139,7 +130,7 @@ func (fd *netFD) asAddr(ipAddr mxnet.Addr, port uint16, err error) sockaddr {
 }
 
 func (fd *netFD) setAddr() {
-	fd.laddr = fd.asAddr(zxsocket.GetSockName(fd.m))
-	fd.raddr = fd.asAddr(zxsocket.GetPeerName(fd.m))
+	fd.laddr = fd.asAddr(fd.sock.SockName())
+	fd.raddr = fd.asAddr(fd.sock.PeerName())
 	runtime.SetFinalizer(fd, (*netFD).Close)
 }
