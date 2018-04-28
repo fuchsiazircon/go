@@ -7,12 +7,12 @@ package net
 import (
 	"context"
 	"errors"
-	"os"
-	"strconv"
 	"sync"
 	"syscall"
 	"syscall/zx"
 	"syscall/zx/fdio"
+	"syscall/zx/fidl"
+	_net "syscall/zx/net"
 	"syscall/zx/mxnet"
 	"syscall/zx/zxsocket"
 	"time"
@@ -83,6 +83,28 @@ func getNetstack() zx.Handle {
 	return netstack.h
 }
 
+type socketProviderInfo struct {
+	mu sync.Mutex
+	h  zx.Handle
+}
+
+var socketProvider socketProviderInfo
+
+func getSocketProvider() zx.Handle {
+	socketProvider.mu.Lock()
+	defer socketProvider.mu.Unlock()
+	if socketProvider.h == zx.HandleInvalid {
+		c0, c1, err := zx.NewChannel(0)
+		if err == nil {
+			err = fdio.ServiceConnect("/svc/fuchsia.net.LegacySocketProvider", zx.Handle(c0))
+			if err == nil {
+				socketProvider.h = zx.Handle(c1)
+			}
+		}
+	}
+	return socketProvider.h
+}
+
 func dialFuchsia(ctx context.Context, net string, laddr, raddr sockaddr) (fd *netFD, err error) {
 	family, _ := favoriteAddrFamily(net, laddr, raddr, "dial")
 
@@ -92,16 +114,16 @@ func dialFuchsia(ctx context.Context, net string, laddr, raddr sockaddr) (fd *ne
 	}
 	proto := syscall.IPPROTO_IP
 
-	path := "socket-v2/" + strconv.Itoa(family) + "/" + strconv.Itoa(sotype) + "/" + strconv.Itoa(proto)
-
-	var m fdio.FDIO
+	var sock *zxsocket.Socket
 	// Wait for the network stack to publish the socket device.
 	// See similar logic in zircon/system/ulib/fdio/bsdsocket.c.
-	for i := 0; i < 40; i++ {
-		ns := zx.Channel(getNetstack())
-		if zx.Handle(ns) != zx.HandleInvalid {
-			m, err = zxsocket.OpenHandle(ns, path, 0, 0644)
+        for i := 0; i < 40; i++ {
+		c := zx.Channel(getSocketProvider())
+		if c.Handle().IsValid() {
+			sp := _net.LegacySocketProviderInterface(fidl.Proxy{Channel: c})
+			s, _, err := sp.OpenSocket(_net.SocketDomain(family), _net.SocketType(sotype), _net.SocketProtocol(proto))
 			if err == nil {
+				sock = zxsocket.NewSocket(s)
 				break
 			}
 		}
@@ -111,12 +133,11 @@ func dialFuchsia(ctx context.Context, net string, laddr, raddr sockaddr) (fd *ne
 		return nil, err
 	}
 	if sotype == syscall.SOCK_DGRAM {
-		zxsocket.SetDgram(m)
+		sock.SetDgram()
 	}
 
 	fd = &netFD{
-		hsrc:   os.NewFile(uintptr(syscall.OpenFDIO(m)), "socket"),
-		m:      m,
+		sock:   sock,
 		family: family,
 		sotype: sotype,
 		net:    net,
@@ -127,14 +148,14 @@ func dialFuchsia(ctx context.Context, net string, laddr, raddr sockaddr) (fd *ne
 			return nil, err
 		}
 		if addr != "" || port != 0 {
-			if err := zxsocket.Bind(fd.m, addr, port); err != nil {
+			if err := fd.sock.Bind(addr, port); err != nil {
 				return nil, err
 			}
 		}
 		if raddr == nil {
 			switch sotype {
 			case syscall.SOCK_STREAM:
-				if err := zxsocket.ListenStream(m, listenerBacklog); err != nil {
+				if err := fd.sock.ListenStream(listenerBacklog); err != nil {
 					return nil, err
 				}
 			case syscall.SOCK_DGRAM:
@@ -147,7 +168,7 @@ func dialFuchsia(ctx context.Context, net string, laddr, raddr sockaddr) (fd *ne
 		if err != nil {
 			return nil, err
 		}
-		if err := zxsocket.Connect(fd.m, addr, port); err != nil {
+		if err := fd.sock.Connect(addr, port); err != nil {
 			return nil, err
 		}
 		fd.isConnected = true
