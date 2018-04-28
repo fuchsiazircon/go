@@ -10,7 +10,6 @@ import (
 	"unsafe"
 
 	"syscall/zx"
-	"syscall/zx/fdio"
 )
 
 const (
@@ -21,7 +20,24 @@ const (
 	MessageSizeMax = uint32(unsafe.Sizeof(Msg{}))
 
 	// MessageHeaderSize is the size of zxsocket message without 'data'
-	MessageHeaderSize = fdio.MessageHeaderSize
+	MessageHeaderSize = uint32(unsafe.Sizeof(MsgHeader{}))
+
+	// MessageMaxHandles is the maximum number of handles a message may carry.
+	// In reality, zx.Sockets can't hold handles, but this is used to support
+	// the deprecated RemoteIO protocol over a socket.
+	MessageMaxHandles = 3
+)
+
+// Custom errors for zxsocket RemoteIO.
+var (
+	// If returned from dispatcher callback, indicates that the dispatcher should immediately
+	// disconnect with no additional callbacks.
+	ErrDisconnectNoCallback = zx.Error{Status: 1, Text: "fdio.Dispatcher"}
+	// If returned from dispatcher callback, indicates that there are no more messages to read.
+	ErrNoWork = zx.Error{Status: -9999, Text: "fdio.Dispatcher.NoWork"}
+	// If returned from dispatcher callback, indicates that the message was handed to another
+	// server.
+	ErrIndirect = zx.Error{Status: -9998, Text: "fdio.Dispatcher.Indirect"}
 )
 
 const (
@@ -65,14 +81,93 @@ const (
 	OpNumOps = uint32(iota) // The total number of operations
 )
 
+type Protocol uint32
+
+// All available FDIO protocols
+const (
+	// The SERVICE protocol allows access to a generic interface.
+	ProtocolService = Protocol(iota)
+	// The FILE protocol allows access to a regular file.
+	ProtocolFile
+	// The DIRECTORY protocol allows access to a directory, which may
+	// contain additional nodes.
+	ProtocolDirectory
+	// The PIPE protocol uses message ports as simple, no-flow-control io pipes.
+	ProtocolPipe
+	// The VMOFILE protocol accesses a file as a VMO.
+	ProtocolVMOFile
+	// The DEVICE protocol allows access to a generic device.
+	ProtocolDevice
+	// The SOCKET protocol provides socket access.
+	ProtocolSocket
+	ProtocolSocketConnected
+)
+
 const (
 	OpenFlagDescribe = 0x00800000
 )
 
+// FIDL2 message header
+type FIDLHeader struct {
+	Txid      uint32
+	reserved0 uint32
+	flags     uint32
+	op        uint32
+}
+
+type MsgHeader struct {
+	FIDLHeader
+	Datalen   uint32
+	Arg       int32
+	arg2      int64
+	reserved1 int32
+	Hcount    uint32
+	Handle    [4]zx.Handle // 3 handles + reply pipe, unused here though.
+}
+
+func (m *MsgHeader) Op() uint32 {
+	return m.op & 0x3FFF
+}
+func (m *MsgHeader) SetOp(v uint32) {
+	m.op = (v & 0x3FFF)
+}
+func (m *MsgHeader) OpHandleCount() uint32 {
+	return (m.op >> 8) & 3
+}
+func (m *MsgHeader) Off() int64 {
+	return m.arg2
+}
+func (m *MsgHeader) SetOff(v int64) {
+	m.arg2 = v
+}
+func (m *MsgHeader) Mode() uint32 {
+	return uint32(m.arg2)
+}
+func (m *MsgHeader) SetMode(v uint32) {
+	m.arg2 = int64(v)
+}
+func (m *MsgHeader) Protocol() Protocol {
+	return Protocol(m.arg2)
+}
+func (m *MsgHeader) SetProtocol(p Protocol) {
+	m.arg2 = int64(p)
+}
+func (m *MsgHeader) IoctlOp() uint32 {
+	return uint32(m.arg2)
+}
+func (m *MsgHeader) SetIoctlOp(v uint32) {
+	m.arg2 = int64(v)
+}
+func (m *MsgHeader) FcntlFlags() uint32 {
+	return uint32(m.arg2)
+}
+func (m *MsgHeader) SetFcntlFlags(v uint32) {
+	m.arg2 = int64(v)
+}
+
 // Msg is the message sent in the zxsocket protocol.
-// Its format must mirror fdio.Msg, though its Data field is a different size.
 type Msg struct {
-	fdio.MsgHeader
+	MsgHeader
 	Data [MessageChunkSize]uint8
 }
 
