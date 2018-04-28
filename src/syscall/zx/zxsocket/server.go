@@ -8,7 +8,6 @@ package zxsocket
 
 import (
 	"syscall/zx"
-	"syscall/zx/fdio"
 )
 
 // ServerHandler is the type of the callback which contains the remoteio "server". It is called from
@@ -25,19 +24,19 @@ func Handler(h zx.Socket, cb interface{}, cookie int64) error {
 	serverCb := cb.(ServerHandler)
 	if h == 0 {
 		// The remote side has been closed. Send our final callback and leave.
-		msg.SetOp(fdio.OpClose)
+		msg.SetOp(OpClose)
 		msg.Arg = 0
 		msg.Datalen = 0
 		msg.Hcount = 0
 		serverCb(&msg, 0, cookie)
 		return nil
 	}
-	msg.Hcount = fdio.MessageMaxHandles
+	msg.Hcount = MessageMaxHandles
 	numBytesInt, _, err := msg.ReadMsg(h)
 	numBytes := uint32(numBytesInt)
 	if err != nil {
 		if mxerr, hasStatus := err.(zx.Error); hasStatus && mxerr.Status == zx.ErrBadState {
-			return fdio.ErrNoWork
+			return ErrNoWork
 		}
 		return err
 	}
@@ -45,10 +44,10 @@ func Handler(h zx.Socket, cb interface{}, cookie int64) error {
 		return zx.Error{Status: zx.ErrInvalidArgs, Text: "zxsocket.Handler"}
 	}
 
-	isClose := (msg.Op() == fdio.OpClose)
+	isClose := (msg.Op() == OpClose)
 	status := serverCb(&msg, h, cookie)
 	msg.Arg = int32(status)
-	if zx.Status(msg.Arg) == fdio.ErrIndirect.Status {
+	if zx.Status(msg.Arg) == ErrIndirect.Status {
 		// The callback is handling the reply itself
 		return nil
 	} else if status < 0 || !msg.IsValid() {
@@ -64,7 +63,7 @@ func Handler(h zx.Socket, cb interface{}, cookie int64) error {
 	_, err = msg.WriteMsg(h)
 	if isClose {
 		// Signals that a close callback is not necessary -- the op has already completed
-		return fdio.ErrDisconnectNoCallback
+		return ErrDisconnectNoCallback
 	}
 	return err
 }

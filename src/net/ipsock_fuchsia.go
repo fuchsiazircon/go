@@ -7,7 +7,6 @@ package net
 import (
 	"context"
 	"errors"
-	"os"
 	"sync"
 	"syscall"
 	"syscall/zx"
@@ -93,16 +92,16 @@ func dialFuchsia(ctx context.Context, net string, laddr, raddr sockaddr) (fd *ne
 	}
 	proto := syscall.IPPROTO_IP
 
-	var m fdio.FDIO
+	var sock *zxsocket.Socket
 	// Wait for the network stack to publish the socket device.
 	// See similar logic in zircon/system/ulib/fdio/bsdsocket.c.
 	for i := 0; i < 40; i++ {
 		c := zx.Channel(getSocketProvider())
 		if c.Handle().IsValid() {
 			sp := zxnet.LegacySocketProviderInterface(fidl.Proxy{Channel: c})
-			sock, _, err := sp.OpenSocket(zxnet.SocketDomain(family), zxnet.SocketType(sotype), zxnet.SocketProtocol(proto))
+			s, _, err := sp.OpenSocket(zxnet.SocketDomain(family), zxnet.SocketType(sotype), zxnet.SocketProtocol(proto))
 			if err == nil {
-				m, _ = zxsocket.NewSocket(*sock.Handle())
+				sock = zxsocket.NewSocket(s)
 				break
 			}
 		}
@@ -112,12 +111,11 @@ func dialFuchsia(ctx context.Context, net string, laddr, raddr sockaddr) (fd *ne
 		return nil, err
 	}
 	if sotype == syscall.SOCK_DGRAM {
-		zxsocket.SetDgram(m)
+		sock.SetDgram()
 	}
 
 	fd = &netFD{
-		hsrc:   os.NewFile(uintptr(syscall.OpenFDIO(m)), "socket"),
-		m:      m,
+		sock:   sock,
 		family: family,
 		sotype: sotype,
 		net:    net,
@@ -128,14 +126,14 @@ func dialFuchsia(ctx context.Context, net string, laddr, raddr sockaddr) (fd *ne
 			return nil, err
 		}
 		if addr != "" || port != 0 {
-			if err := zxsocket.Bind(fd.m, addr, port); err != nil {
+			if err := fd.sock.Bind(addr, port); err != nil {
 				return nil, err
 			}
 		}
 		if raddr == nil {
 			switch sotype {
 			case syscall.SOCK_STREAM:
-				if err := zxsocket.ListenStream(m, listenerBacklog); err != nil {
+				if err := fd.sock.ListenStream(listenerBacklog); err != nil {
 					return nil, err
 				}
 			case syscall.SOCK_DGRAM:
@@ -148,7 +146,7 @@ func dialFuchsia(ctx context.Context, net string, laddr, raddr sockaddr) (fd *ne
 		if err != nil {
 			return nil, err
 		}
-		if err := zxsocket.Connect(fd.m, addr, port); err != nil {
+		if err := fd.sock.Connect(addr, port); err != nil {
 			return nil, err
 		}
 		fd.isConnected = true
