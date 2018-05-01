@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "b378fa51_0baa1f06",
+        "filename": "BUILD.gn",
+        "patchSetId": 5
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 5113
+      },
+      "writtenOn": "2018-05-01T03:48:27Z",
+      "side": 1,
+      "message": "This variable is local to this action\u0027s scope, why would it matter what it\u0027s named?",
+      "revId": "5d37568d4f798dbaaff4e59fbe04d1b8b12dc02d",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    }
+  ]
+}
