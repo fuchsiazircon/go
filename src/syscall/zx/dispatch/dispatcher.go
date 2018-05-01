@@ -7,7 +7,7 @@
 package dispatch
 
 import (
-	"fmt"
+	"strconv"
 	"sync"
 	"syscall/zx"
 )
@@ -71,7 +71,7 @@ func NewDispatcher() (*Dispatcher, error) {
 
 func assertWaitResult(result WaitResult, status zx.Status) {
 	if !(result == WaitFinished || (result == WaitAgain && status == zx.ErrOk)) {
-		panic(fmt.Sprintf("expected %d for status %d", result, status))
+		panic("expected " + strconv.Itoa(int(result)) + " for status " + strconv.Itoa(int(status)))
 	}
 }
 
