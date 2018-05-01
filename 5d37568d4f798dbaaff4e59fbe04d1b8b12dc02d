@@ -16,6 +16,24 @@
       "revId": "5d37568d4f798dbaaff4e59fbe04d1b8b12dc02d",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8c6e1356_8b208ecb",
+        "filename": "BUILD.gn",
+        "patchSetId": 5
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 5080
+      },
+      "writtenOn": "2018-05-01T19:07:16Z",
+      "side": 1,
+      "message": "The thought is: Some day one will be able to specify at configure time the go toolchain to use, and what will that variable be named? [What will the user pass to gn, and what will this script look at to see if a go toolchain was specified by the user?]\nIf we name it goroot or go_root (*1) then that would collide with this script\u0027s use of that symbol (right?).\n\n---\n(*1) arguably too short (too easy to collide with),\nbut OTOH it\u0027s what I\u0027d expect it\u0027d be named when I run gn.",
+      "parentUuid": "b378fa51_0baa1f06",
+      "revId": "5d37568d4f798dbaaff4e59fbe04d1b8b12dc02d",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
     }
   ]
 }
