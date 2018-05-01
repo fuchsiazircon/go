@@ -34,6 +34,47 @@
       "revId": "5d37568d4f798dbaaff4e59fbe04d1b8b12dc02d",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4b7835a9_d59b477d",
+        "filename": "BUILD.gn",
+        "patchSetId": 5
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 9195
+      },
+      "writtenOn": "2018-05-01T23:36:33Z",
+      "side": 1,
+      "message": "any reason this dir name isn\u0027t just \"go\" now it\u0027s here?",
+      "range": {
+        "startLine": 19,
+        "startChar": 34,
+        "endLine": 19,
+        "endChar": 40
+      },
+      "revId": "5d37568d4f798dbaaff4e59fbe04d1b8b12dc02d",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b09b499a_02f8c898",
+        "filename": "BUILD.gn",
+        "patchSetId": 5
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 9195
+      },
+      "writtenOn": "2018-05-01T23:36:33Z",
+      "side": 1,
+      "message": "goroot_out_dir",
+      "parentUuid": "8c6e1356_8b208ecb",
+      "revId": "5d37568d4f798dbaaff4e59fbe04d1b8b12dc02d",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
     }
   ]
 }
