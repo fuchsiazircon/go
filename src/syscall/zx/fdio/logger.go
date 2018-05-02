@@ -8,6 +8,7 @@ package fdio
 
 import (
 	"syscall/zx"
+	"syscall/zx/io"
 )
 
 type Logger struct {
@@ -16,17 +17,62 @@ type Logger struct {
 	logBufferN     int
 }
 
-func NewLogger(h zx.Handle) (*Logger, error) {
-	return &Logger{
-		log: zx.Log(h),
-	}, nil
+func NewLogger(log zx.Log) *Logger {
+	return &Logger{log: log}
 }
 
-func (f *Logger) Read(data []byte) (n int, err error) {
-	return 0, zx.Error{Status: zx.ErrNotSupported, Text: "zx.Logger"}
+// Clone makes a clone of the object.
+func (f *Logger) Clone() (FDIO, error) {
+	logHandle := zx.Handle(f.log)
+	h, err := logHandle.Duplicate(zx.RightSameRights)
+	if err != nil {
+		return nil, err
+	}
+	return NewLogger(zx.Log(h)), nil
 }
 
-func (f *Logger) Write(data []byte) (n int, err error) {
+// Handle returns the underlying log handle as an untyped handle.
+func (f *Logger) Handles() []zx.Handle {
+	return []zx.Handle{zx.Handle(f.log)}
+}
+
+// Close closes the object.
+func (f *Logger) Close() error {
+	return f.log.Close()
+}
+
+// Sync implements FDIO for Logger.
+func (f *Logger) Sync() error {
+	return zx.Error{Status: zx.ErrNotSupported, Text: "fdio.logger"}
+}
+
+// GetAttr implements FDIO for Logger.
+func (f *Logger) GetAttr() (io.NodeAttributes, error) {
+	return io.NodeAttributes{}, zx.Error{Status: zx.ErrNotSupported, Text: "fdio.logger"}
+}
+
+// SetAttr implements FDIO for Logger.
+func (f *Logger) SetAttr(flags uint32, attr io.NodeAttributes) error {
+	return zx.Error{Status: zx.ErrNotSupported, Text: "fdio.logger"}
+}
+
+// Ioctl implements FDIO for Logger.
+func (f *Logger) Ioctl(op uint32, max uint64, in []byte, handles []zx.Handle) ([]byte, []zx.Handle, error) {
+	return nil, nil, zx.Error{Status: zx.ErrNotSupported, Text: "fdio.logger"}
+}
+
+// Read implements FDIO for Logger.
+func (f *Logger) Read(data []byte) (int, error) {
+	return 0, zx.Error{Status: zx.ErrNotSupported, Text: "fdio.logger"}
+}
+
+// ReadAt implements FDIO for Logger.
+func (f *Logger) ReadAt(data []byte, off int64) (int, error) {
+	return 0, zx.Error{Status: zx.ErrNotSupported, Text: "fdio.logger"}
+}
+
+// Write implements FDIO for Logger.
+func (f *Logger) Write(data []byte) (int, error) {
 	// Sys_log_write adds a newline to output buffers. To prevent fragmented logs, we buffer
 	// output until a newline character is encountered.
 	f.logBufferN += copy(f.logBufferArray[f.logBufferN:], data)
@@ -42,44 +88,47 @@ func (f *Logger) Write(data []byte) (n int, err error) {
 	return len(data), nil
 }
 
-func (f *Logger) ReadAt(data []byte, off int64) (int, error) {
-	return 0, zx.Error{Status: zx.ErrNotSupported, Text: "zx.Logger"}
-}
-
+// WriteAt implements FDIO for Logger.
 func (f *Logger) WriteAt(data []byte, off int64) (int, error) {
-	return 0, zx.Error{Status: zx.ErrNotSupported, Text: "zx.Logger"}
+	return 0, zx.Error{Status: zx.ErrNotSupported, Text: "fdio.logger"}
 }
 
+// Seek implements FDIO for Logger.
 func (f *Logger) Seek(offset int64, whence int) (int64, error) {
-	return 0, zx.Error{Status: zx.ErrNotSupported, Text: "zx.Logger"}
+	return 0, zx.Error{Status: zx.ErrNotSupported, Text: "fdio.logger"}
 }
 
-func (f *Logger) Close() error {
-	if err := f.log.Close(); err != nil {
-		return err
-	}
-	return nil
+// Truncate implements FDIO for Logger.
+func (f *Logger) Truncate(length uint64) error {
+	return zx.Error{Status: zx.ErrNotSupported, Text: "fdio.logger"}
 }
 
+// Open implements FDIO for Logger.
 func (f *Logger) Open(path string, flags uint32, mode uint32) (FDIO, error) {
-	return nil, zx.Error{Status: zx.ErrNotSupported, Text: "zx.Logger"}
+	return nil, zx.Error{Status: zx.ErrNotSupported, Text: "fdio.logger"}
 }
 
-func (f *Logger) Clone() ([]zx.Handle, error) {
-	h, err := f.log.Handle().Duplicate(zx.RightSameRights)
-	if err != nil {
-		return nil, err
-	}
-	return []zx.Handle{h}, nil
+// Link implements FDIO for Logger.
+func (f *Logger) Link(oldpath, newpath string) error {
+	return zx.Error{Status: zx.ErrNotSupported, Text: "fdio.logger"}
 }
 
-func (f *Logger) Ioctl(op uint32, in, out []byte) ([]zx.Handle, error) {
-	return nil, zx.Error{Status: zx.ErrNotSupported, Text: "zx.Logger"}
-}
-func (f *Logger) IoctlSetHandle(op uint32, in zx.Handle) error {
-	return zx.Error{Status: zx.ErrNotSupported, Text: "zx.Logger"}
+// Rename implements FDIO for Logger.
+func (f *Logger) Rename(oldpath, newpath string) error {
+	return zx.Error{Status: zx.ErrNotSupported, Text: "fdio.logger"}
 }
 
-func (f *Logger) Misc(op uint32, off int64, in, out []byte, handles []zx.Handle) (n int, err error) {
-	return 0, zx.Error{Status: zx.ErrNotSupported, Text: "zx.Logger"}
+// Unlink implements FDIO for Logger.
+func (f *Logger) Unlink(path string) error {
+	return zx.Error{Status: zx.ErrNotSupported, Text: "fdio.logger"}
+}
+
+// ReadDirents implements FDIO for Logger.
+func (f *Logger) ReadDirents(max uint64) ([]byte, error) {
+	return nil, zx.Error{Status: zx.ErrNotSupported, Text: "fdio.logger"}
+}
+
+// Rewind implements FDIO for Logger.
+func (f *Logger) Rewind() error {
+	return zx.Error{Status: zx.ErrNotSupported, Text: "fdio.logger"}
 }
