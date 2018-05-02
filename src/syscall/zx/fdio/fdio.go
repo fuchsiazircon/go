@@ -9,56 +9,41 @@ package fdio
 
 import (
 	"syscall/zx"
+	"syscall/zx/io"
+)
+
+const (
+	// MaxUnderlyingHandles is the maximum number of handles which are
+	// necessary to implement any FDIO object.
+	MaxUnderlyingHandles = 2
 )
 
 // FDIO provides classic unix-style IO over various transports
 type FDIO interface {
+	Handles() []zx.Handle
+
+	Clone() (FDIO, error)
+	Close() error
+
+	Sync() error
+	GetAttr() (io.NodeAttributes, error)
+	SetAttr(flags uint32, attr io.NodeAttributes) error
+	Ioctl(op uint32, max uint64, in []byte, handles []zx.Handle) ([]byte, []zx.Handle, error)
+
 	Read(data []byte) (int, error)
 	ReadAt(data []byte, off int64) (int, error)
 	Write(data []byte) (int, error)
 	WriteAt(data []byte, off int64) (int, error)
 	Seek(offset int64, whence int) (int64, error)
-	Close() error
+	Truncate(length uint64) error
+
 	Open(path string, flags uint32, mode uint32) (FDIO, error)
-	Clone() ([]zx.Handle, error) // TODO(smklein): Pass type back from Clone
-	Ioctl(op uint32, in, out []byte) ([]zx.Handle, error)
-	IoctlSetHandle(op uint32, in zx.Handle) error
-	Misc(op uint32, off int64, in, out []byte, handles []zx.Handle) (n int, err error)
-	// TODO(smklein): Add missing ops, like "Wait"
+	Link(oldpath, newpath string) error
+	Rename(oldpath, newpath string) error
+	Unlink(path string) error
+	ReadDirents(max uint64) ([]byte, error)
+	Rewind() error
 }
-
-const (
-	// MaxHandles is the maximum number of handles which can be transferred in an fdio op.
-	MaxHandles = 3
-	// ChunkSize is the largest number of bytes which can be used in a single low-level op.
-	ChunkSize = 8192
-	// IoctlMaxInput is the largest acceptable size for an Ioctl op input.
-	IoctlMaxInput = 1024
-	// maximum number of bytes in a path
-	PathMax = 4096
-)
-
-type Protocol uint32
-
-// All available FDIO protocols
-const (
-	// The SERVICE protocol allows access to a generic interface.
-	ProtocolService = Protocol(iota)
-	// The FILE protocol allows access to a regular file.
-	ProtocolFile
-	// The DIRECTORY protocol allows access to a directory, which may
-	// contain additional nodes.
-	ProtocolDirectory
-	// The PIPE protocol uses message ports as simple, no-flow-control io pipes.
-	ProtocolPipe
-	// The VMOFILE protocol accesses a file as a VMO.
-	ProtocolVMOFile
-	// The DEVICE protocol allows access to a generic device.
-	ProtocolDevice
-	// The SOCKET protocol provides socket access.
-	ProtocolSocket
-	ProtocolSocketConnected
-)
 
 // FDIO Ioctls
 func IoctlNum(kind, family, number uint32) uint32 {
@@ -73,6 +58,11 @@ func IoctlFamily(ioctl uint32) uint32 {
 func IoctlNumber(ioctl uint32) uint32 {
 	return ioctl & 0xFF
 }
+
+const (
+	// IoctlMaxInput is the largest acceptable size for an Ioctl op input.
+	IoctlMaxInput = 1024
+)
 
 const (
 	IoctlKindDefault         = 0x0 // IOCTL_KIND_DEFAULT
