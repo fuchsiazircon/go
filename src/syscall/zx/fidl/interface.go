@@ -120,6 +120,9 @@ func (p *Proxy) Call(ordinal uint32, req Payload, resp Payload) error {
 	header := MessageHeader{
 		Ordinal: ordinal,
 	}
+	if ordinal == 0x82000002 {
+		println("marshalling in call")
+	}
 	nb, nh, err := MarshalMessage(&header, req, respb[:], resph[:])
 	if err != nil {
 		return err
@@ -132,8 +135,14 @@ func (p *Proxy) Call(ordinal uint32, req Payload, resp Payload) error {
 	}
 
 	// Unmarshal the message.
+	if ordinal == 0x82000002 {
+		println("unmarshalling in call")
+	}
 	if err := UnmarshalMessage(respb[:cnb], resph[:cnh], &header, resp); err != nil {
 		return err
+	}
+	if ordinal == 0x82000002 {
+		println("success")
 	}
 	if header.Ordinal != ordinal {
 		return newExpectError(ErrUnexpectedOrdinal, ordinal, header.Ordinal)
