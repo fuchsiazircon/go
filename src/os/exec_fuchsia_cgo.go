@@ -54,26 +54,27 @@ func freeCStringArray(a []*C.char) {
 
 // Clone an fdio to a C array of handle values and types.
 func cloneHandleToCHandleArray(m fdio.FDIO) (int, []C.zx_handle_t, []C.uint32_t, error) {
-	handles, err := m.Clone()
+	mCopy, err := m.Clone()
 	if err != nil {
 		return 0, nil, nil, ErrInvalid
 	}
-	handlesC := make([]C.zx_handle_t, fdio.MaxHandles)
-	typesC := make([]C.uint32_t, fdio.MaxHandles)
+	// Note that no more than 2 handles are ever present for
+	// an FDIO object.
+	handlesC := make([]C.zx_handle_t, fdio.MaxUnderlyingHandles)
+	typesC := make([]C.uint32_t, fdio.MaxUnderlyingHandles)
 	fdioType := 0
 	switch m.(type) {
-	case *fdio.RemoteIO:
+	case *fdio.Object, *fdio.Node, *fdio.File, *fdio.Directory:
 		fdioType = fdio.HandleTypeRemote
 	case *fdio.Pipe:
 		fdioType = fdio.HandleTypePipe
 	case *fdio.Logger:
 		fdioType = fdio.HandleTypeLogger
 	default:
-		for _, h := range handles {
-			h.Close()
-		}
+		mCopy.Close()
 		return 0, nil, nil, ErrInvalid
 	}
+	handles := mCopy.Handles()
 	for i, h := range handles {
 		handlesC[i] = C.zx_handle_t(h)
 		typesC[i] = C.uint32_t(fdioType)
