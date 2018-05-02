@@ -58,7 +58,7 @@ func asLibfdioFD(f *File) (int, error) {
 
 	var fdioType C.uint32_t
 	switch m.(type) {
-	case *fdio.RemoteIO:
+	case *fdio.Object, *fdio.Node, *fdio.File, *fdio.Directory:
 		fdioType = fdio.HandleTypeRemote
 	case *fdio.Pipe:
 		fdioType = fdio.HandleTypePipe
@@ -68,13 +68,14 @@ func asLibfdioFD(f *File) (int, error) {
 		return -1, ErrInvalid
 	}
 
-	handles, err := m.Clone()
+	mCopy, err := m.Clone()
 	if err != nil {
 		return -1, err
 	}
+	handles := mCopy.Handles()
 
-	var handlesC [fdio.MaxHandles]C.zx_handle_t
-	var typesC [fdio.MaxHandles]C.uint32_t
+	var handlesC [fdio.MaxUnderlyingHandles]C.zx_handle_t
+	var typesC [fdio.MaxUnderlyingHandles]C.uint32_t
 	for i, h := range handles {
 		handlesC[i] = C.zx_handle_t(h)
 		typesC[i] = C.uint32_t(fdioType)
@@ -83,6 +84,7 @@ func asLibfdioFD(f *File) (int, error) {
 	var fd C.int
 	status := zx.Status(C.fdio_create_fd(&handlesC[0], &typesC[0], C.size_t(len(handles)), &fd))
 	if status != zx.ErrOk {
+		mCopy.Close()
 		return -1, errors.New("fdio_create_fd failed")
 	}
 	return int(fd), nil
