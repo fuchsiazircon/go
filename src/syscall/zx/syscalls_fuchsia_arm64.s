@@ -809,14 +809,15 @@ TEXT ·Sys_fifo_create(SB),NOSPLIT,$0-36
 	MOVW R0, ret+32(FP)
 	RET
 
-// func Sys_fifo_read(handle Handle, data unsafe.Pointer, len uint, num_written *uint32) Status
-TEXT ·Sys_fifo_read(SB),NOSPLIT,$0-36
+// func Sys_fifo_read(handle Handle, elem_size uint, data unsafe.Pointer, count uint, actual_count *uint) Status
+TEXT ·Sys_fifo_read(SB),NOSPLIT,$0-44
 	MOVW handle+0(FP), R0
-	MOVD data+8(FP), R1
-	MOVD len+16(FP), R2
-	MOVD num_written+24(FP), R3
+	MOVD elem_size+8(FP), R1
+	MOVD data+16(FP), R2
+	MOVD count+24(FP), R3
+	MOVD actual_count+32(FP), R4
 	BL vdso_zx_fifo_read(SB)
-	MOVW R0, ret+32(FP)
+	MOVW R0, ret+40(FP)
 	RET
 
 // func Sys_fifo_read_old(handle Handle, data unsafe.Pointer, len uint, num_written *uint32) Status
@@ -829,14 +830,15 @@ TEXT ·Sys_fifo_read_old(SB),NOSPLIT,$0-36
 	MOVW R0, ret+32(FP)
 	RET
 
-// func Sys_fifo_write(handle Handle, data unsafe.Pointer, len uint, num_written *uint32) Status
-TEXT ·Sys_fifo_write(SB),NOSPLIT,$0-36
+// func Sys_fifo_write(handle Handle, elem_size uint, data unsafe.Pointer, count uint, actual_count *uint) Status
+TEXT ·Sys_fifo_write(SB),NOSPLIT,$0-44
 	MOVW handle+0(FP), R0
-	MOVD data+8(FP), R1
-	MOVD len+16(FP), R2
-	MOVD num_written+24(FP), R3
+	MOVD elem_size+8(FP), R1
+	MOVD data+16(FP), R2
+	MOVD count+24(FP), R3
+	MOVD actual_count+32(FP), R4
 	BL vdso_zx_fifo_write(SB)
-	MOVW R0, ret+32(FP)
+	MOVW R0, ret+40(FP)
 	RET
 
 // func Sys_fifo_write_old(handle Handle, data unsafe.Pointer, len uint, num_written *uint32) Status
@@ -1003,100 +1005,54 @@ TEXT ·Sys_debug_send_command(SB),NOSPLIT,$0-28
 	MOVW R0, ret+24(FP)
 	RET
 
-// func Sys_interrupt_create(hrsrc Handle, options uint32, out_handle *Handle) Status
-TEXT ·Sys_interrupt_create(SB),NOSPLIT,$0-20
-	MOVW hrsrc+0(FP), R0
-	MOVW options+4(FP), R1
-	MOVD out_handle+8(FP), R2
-	BL vdso_zx_interrupt_create(SB)
-	MOVW R0, ret+16(FP)
-	RET
-
-// func Sys_interrupt_bind(handle Handle, slot uint32, hrsrc Handle, vector uint32, options uint32) Status
-TEXT ·Sys_interrupt_bind(SB),NOSPLIT,$0-28
-	MOVW handle+0(FP), R0
-	MOVW slot+4(FP), R1
-	MOVW hrsrc+8(FP), R2
-	MOVW vector+12(FP), R3
-	MOVW options+16(FP), R4
-	BL vdso_zx_interrupt_bind(SB)
-	MOVW R0, ret+24(FP)
-	RET
-
-// func Sys_interrupt_wait(handle Handle, slots *uint64) Status
-TEXT ·Sys_interrupt_wait(SB),NOSPLIT,$0-20
-	MOVW handle+0(FP), R0
-	MOVD slots+8(FP), R1
-	BL vdso_zx_interrupt_wait(SB)
-	MOVW R0, ret+16(FP)
-	RET
-
-// func Sys_interrupt_get_timestamp(handle Handle, slot uint32, timestamp *Time) Status
-TEXT ·Sys_interrupt_get_timestamp(SB),NOSPLIT,$0-20
-	MOVW handle+0(FP), R0
-	MOVW slot+4(FP), R1
-	MOVD timestamp+8(FP), R2
-	BL vdso_zx_interrupt_get_timestamp(SB)
-	MOVW R0, ret+16(FP)
-	RET
-
-// func Sys_interrupt_signal(handle Handle, slot uint32, timestamp Time) Status
-TEXT ·Sys_interrupt_signal(SB),NOSPLIT,$0-20
-	MOVW handle+0(FP), R0
-	MOVW slot+4(FP), R1
-	MOVD timestamp+8(FP), R2
-	BL vdso_zx_interrupt_signal(SB)
-	MOVW R0, ret+16(FP)
-	RET
-
-// func Sys_irq_create(src_obj Handle, src_num uint32, options uint32, out_handle *Handle) Status
-TEXT ·Sys_irq_create(SB),NOSPLIT,$0-28
+// func Sys_interrupt_create(src_obj Handle, src_num uint32, options uint32, out_handle *Handle) Status
+TEXT ·Sys_interrupt_create(SB),NOSPLIT,$0-28
 	MOVW src_obj+0(FP), R0
 	MOVW src_num+4(FP), R1
 	MOVW options+8(FP), R2
 	MOVD out_handle+16(FP), R3
-	BL vdso_zx_irq_create(SB)
+	BL vdso_zx_interrupt_create(SB)
 	MOVW R0, ret+24(FP)
 	RET
 
-// func Sys_irq_bind(inth Handle, porth Handle, key uint64, options uint32) Status
-TEXT ·Sys_irq_bind(SB),NOSPLIT,$0-28
+// func Sys_interrupt_bind(inth Handle, porth Handle, key uint64, options uint32) Status
+TEXT ·Sys_interrupt_bind(SB),NOSPLIT,$0-28
 	MOVW inth+0(FP), R0
 	MOVW porth+4(FP), R1
 	MOVD key+8(FP), R2
 	MOVW options+16(FP), R3
-	BL vdso_zx_irq_bind(SB)
+	BL vdso_zx_interrupt_bind(SB)
 	MOVW R0, ret+24(FP)
 	RET
 
-// func Sys_irq_wait(handle Handle, out_timestamp *Time) Status
-TEXT ·Sys_irq_wait(SB),NOSPLIT,$0-20
+// func Sys_interrupt_wait(handle Handle, out_timestamp *Time) Status
+TEXT ·Sys_interrupt_wait(SB),NOSPLIT,$0-20
 	MOVW handle+0(FP), R0
 	MOVD out_timestamp+8(FP), R1
-	BL vdso_zx_irq_wait(SB)
+	BL vdso_zx_interrupt_wait(SB)
 	MOVW R0, ret+16(FP)
 	RET
 
-// func Sys_irq_destroy(handle Handle) Status
-TEXT ·Sys_irq_destroy(SB),NOSPLIT,$0-12
+// func Sys_interrupt_destroy(handle Handle) Status
+TEXT ·Sys_interrupt_destroy(SB),NOSPLIT,$0-12
 	MOVW handle+0(FP), R0
-	BL vdso_zx_irq_destroy(SB)
+	BL vdso_zx_interrupt_destroy(SB)
 	MOVW R0, ret+8(FP)
 	RET
 
-// func Sys_irq_ack(handle Handle) Status
-TEXT ·Sys_irq_ack(SB),NOSPLIT,$0-12
+// func Sys_interrupt_ack(handle Handle) Status
+TEXT ·Sys_interrupt_ack(SB),NOSPLIT,$0-12
 	MOVW handle+0(FP), R0
-	BL vdso_zx_irq_ack(SB)
+	BL vdso_zx_interrupt_ack(SB)
 	MOVW R0, ret+8(FP)
 	RET
 
-// func Sys_irq_trigger(handle Handle, options uint32, timestamp Time) Status
-TEXT ·Sys_irq_trigger(SB),NOSPLIT,$0-20
+// func Sys_interrupt_trigger(handle Handle, options uint32, timestamp Time) Status
+TEXT ·Sys_interrupt_trigger(SB),NOSPLIT,$0-20
 	MOVW handle+0(FP), R0
 	MOVW options+4(FP), R1
 	MOVD timestamp+8(FP), R2
-	BL vdso_zx_irq_trigger(SB)
+	BL vdso_zx_interrupt_trigger(SB)
 	MOVW R0, ret+16(FP)
 	RET
 
@@ -1214,11 +1170,25 @@ TEXT ·Sys_set_framebuffer_vmo(SB),NOSPLIT,$0-36
 	MOVW R0, ret+32(FP)
 	RET
 
-// func Sys_acpi_uefi_rsdp(handle Handle) uint64
-TEXT ·Sys_acpi_uefi_rsdp(SB),NOSPLIT,$0-16
+// func Sys_pc_firmware_tables(handle Handle, acpi_rsdp *Paddr, smbios *Paddr) Status
+TEXT ·Sys_pc_firmware_tables(SB),NOSPLIT,$0-28
 	MOVW handle+0(FP), R0
-	BL vdso_zx_acpi_uefi_rsdp(SB)
-	MOVD R0, ret+8(FP)
+	MOVD acpi_rsdp+8(FP), R1
+	MOVD smbios+16(FP), R2
+	BL vdso_zx_pc_firmware_tables(SB)
+	MOVW R0, ret+24(FP)
+	RET
+
+// func Sys_smc_call(rsrc_handle Handle, arg0 uint64, arg1 uint64, arg2 uint64, arg3 uint64, out_smc_status *uint64) Status
+TEXT ·Sys_smc_call(SB),NOSPLIT,$0-52
+	MOVW rsrc_handle+0(FP), R0
+	MOVD arg0+8(FP), R1
+	MOVD arg1+16(FP), R2
+	MOVD arg2+24(FP), R3
+	MOVD arg3+32(FP), R4
+	MOVD out_smc_status+40(FP), R5
+	BL vdso_zx_smc_call(SB)
+	MOVW R0, ret+48(FP)
 	RET
 
 // func Sys_resource_create(parent_handle Handle, kind uint32, low uint64, high uint64, resource_out *Handle) Status
