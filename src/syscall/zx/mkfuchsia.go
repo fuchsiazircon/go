@@ -555,6 +555,11 @@ func (p *parser) parseType() (t zirconType, err error) {
 		p.nextRune()
 		t.isArray = true
 		t.arraySize = p.nextIdent()
+		p.skipWhitespace();
+		for p.r == '*' {
+			p.nextRune()
+			t.arraySize += " * " + p.nextIdent();
+		}
 		p.expect(']')
 	}
 	return t, nil
