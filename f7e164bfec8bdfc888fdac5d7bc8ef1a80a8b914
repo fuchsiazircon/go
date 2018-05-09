@@ -52,6 +52,24 @@
       "revId": "f7e164bfec8bdfc888fdac5d7bc8ef1a80a8b914",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8b1171ce_fe7ed348",
+        "filename": "BUILD.gn",
+        "patchSetId": 1
+      },
+      "lineNbr": 56,
+      "author": {
+        "id": 9195
+      },
+      "writtenOn": "2018-05-09T21:20:26Z",
+      "side": 1,
+      "message": "Ideally any //build/go/go_build rule that is cgo (currently all) should also take a dep on these libs, as they\u0027re required inputs for the end user binaries to build as well.",
+      "parentUuid": "934df29f_c39028a1",
+      "revId": "f7e164bfec8bdfc888fdac5d7bc8ef1a80a8b914",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
     }
   ]
 }
