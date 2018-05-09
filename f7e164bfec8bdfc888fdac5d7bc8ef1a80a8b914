@@ -88,6 +88,24 @@
       "revId": "f7e164bfec8bdfc888fdac5d7bc8ef1a80a8b914",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c58979a5_fe038756",
+        "filename": "BUILD.gn",
+        "patchSetId": 1
+      },
+      "lineNbr": 56,
+      "author": {
+        "id": 9195
+      },
+      "writtenOn": "2018-05-09T21:55:15Z",
+      "side": 1,
+      "message": "You\u0027re correct. Sorry for not catching this - it used to be the case that we prebuilt the stdlib intermediates, which required at least the headers, but we don\u0027t do that anymore.\n\nThey\u0027re needed `if (is_fuchsia)`, which currently that\u0027s never the case because we guard to only build the toolchain for host.\n\nYes, they should be added to the go_binary and go_test rules, by way of the go_build action in //build/go/go_build.gni.",
+      "parentUuid": "5b16b5c6_4abe613b",
+      "revId": "f7e164bfec8bdfc888fdac5d7bc8ef1a80a8b914",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
     }
   ]
 }
