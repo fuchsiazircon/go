@@ -34,6 +34,24 @@
       "revId": "f7e164bfec8bdfc888fdac5d7bc8ef1a80a8b914",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "934df29f_c39028a1",
+        "filename": "BUILD.gn",
+        "patchSetId": 1
+      },
+      "lineNbr": 56,
+      "author": {
+        "id": 9195
+      },
+      "writtenOn": "2018-05-09T21:19:34Z",
+      "side": 1,
+      "message": "The above target, go_toolchain is where these deps should be (and they should be public there too).",
+      "parentUuid": "6d281017_a310c340",
+      "revId": "f7e164bfec8bdfc888fdac5d7bc8ef1a80a8b914",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
     }
   ]
 }
