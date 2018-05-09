@@ -56,6 +56,8 @@ if (current_toolchain == target_toolchain) {
 group("go_runtime") {
   public_deps = [
     ":go_toolchain(${target_toolchain})",
+    "//zircon/public/lib/fdio(${target_toolchain})",
+    "//zircon/public/lib/launchpad(${target_toolchain})",
   ]
 }
 
