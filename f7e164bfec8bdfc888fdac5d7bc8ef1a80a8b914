@@ -16,6 +16,24 @@
       "revId": "f7e164bfec8bdfc888fdac5d7bc8ef1a80a8b914",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6d281017_a310c340",
+        "filename": "BUILD.gn",
+        "patchSetId": 1
+      },
+      "lineNbr": 56,
+      "author": {
+        "id": 5080
+      },
+      "writtenOn": "2018-05-09T20:18:10Z",
+      "side": 1,
+      "message": "I couldn\u0027t think of a better one?\n\nEvery go build (ref: //build/go/go_build.gni) has a dependency on this target, and fdio/launchpad are implicit dependencies of the Go runtime (right?). Putting these here ensures these libraries exist by the time the Go compiler is invoked.",
+      "parentUuid": "ce1a5471_4d02383d",
+      "revId": "f7e164bfec8bdfc888fdac5d7bc8ef1a80a8b914",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
     }
   ]
 }
