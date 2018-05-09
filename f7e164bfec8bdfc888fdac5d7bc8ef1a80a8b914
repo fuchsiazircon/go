@@ -70,6 +70,24 @@
       "revId": "f7e164bfec8bdfc888fdac5d7bc8ef1a80a8b914",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5b16b5c6_4abe613b",
+        "filename": "BUILD.gn",
+        "patchSetId": 1
+      },
+      "lineNbr": 56,
+      "author": {
+        "id": 5080
+      },
+      "writtenOn": "2018-05-09T21:35:09Z",
+      "side": 1,
+      "message": "I don\u0027t know the go toolchain build well enough, but note that building the go toolchain doesn\u0027t need these deps. Maybe it should or eventually will (modulo launchpad changes, et.al.). But they\u0027re not needed today (right?). That\u0027s why I didn\u0027t put them there: it would be confusing because building the toolchain doesn\u0027t need them.\n\nPerhaps we should just add the deps to go_binary/go_test?",
+      "parentUuid": "8b1171ce_fe7ed348",
+      "revId": "f7e164bfec8bdfc888fdac5d7bc8ef1a80a8b914",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
     }
   ]
 }
