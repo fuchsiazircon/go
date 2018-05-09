@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "ce1a5471_4d02383d",
+        "filename": "BUILD.gn",
+        "patchSetId": 1
+      },
+      "lineNbr": 56,
+      "author": {
+        "id": 5275
+      },
+      "writtenOn": "2018-05-09T20:06:30Z",
+      "side": 1,
+      "message": "Why this target?  This target isn\u0027t attempting to link against these library because its just a group.",
+      "revId": "f7e164bfec8bdfc888fdac5d7bc8ef1a80a8b914",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    }
+  ]
+}
