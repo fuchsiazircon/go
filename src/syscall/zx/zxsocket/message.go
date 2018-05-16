@@ -33,7 +33,7 @@ const (
 // options removed. Note that these are deprecated. We will be migrating to
 // FIDL2 ordinals soon.
 const (
-	OpStatus = uint32(iota)
+	_ = uint32(iota)
 	OpClose
 	OpClone = uint32(iota) | OpFlagOneHandle
 	OpOpen  = uint32(iota) | OpFlagOneHandle

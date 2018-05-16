@@ -44,6 +44,7 @@ func (r *RemoteIO) txn(msg *Msg) (uint32, error) {
 		return 0, zx.Error{Status: zx.ErrInvalidArgs, Text: "RemoteIO"}
 	}
 
+	op := msg.op
 	msg.Txid = atomic.AddUint32(&r.txid, 1) - 1
 	numBytes, _, rs, err := msg.CallMsg(r.h)
 	if err != nil {
@@ -59,7 +60,7 @@ func (r *RemoteIO) txn(msg *Msg) (uint32, error) {
 		}
 	}
 
-	if !msg.IsValidIncoming(numBytes) || msg.Op() != OpStatus {
+	if !msg.IsValidIncoming(numBytes) || msg.Op() != op {
 		msg.DiscardHandles() // If these handles were transmitted poorly, drop them
 		return 0, zx.Error{Status: zx.ErrIO, Text: "RemoteIO"}
 	}

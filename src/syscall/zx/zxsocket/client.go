@@ -28,7 +28,7 @@ func (s *Socket) txn(msg *Msg) (uint32, error) {
 		return 0, err
 	}
 
-	if !msg.IsValidIncoming(uint32(numBytes)) || msg.Op() != OpStatus {
+	if !msg.IsValidIncoming(uint32(numBytes)) {
 		return 0, zx.Error{Status: zx.ErrIO, Text: "zxsocket.txn"}
 	}
 
