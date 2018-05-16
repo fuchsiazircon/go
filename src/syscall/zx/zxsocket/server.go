@@ -61,7 +61,6 @@ func Handler(h zx.Socket, cb interface{}, cookie int64) error {
 		}
 	}
 
-	msg.SetOp(fdio.OpStatus)
 	_, err = msg.WriteMsg(h)
 	if isClose {
 		// Signals that a close callback is not necessary -- the op has already completed
