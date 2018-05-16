@@ -34,8 +34,7 @@ const (
 
 // Values for op. Each one will signify a request for a different operation.
 const (
-	OpStatus = uint32(iota)
-	OpClose
+	OpClose = uint32(iota + 1)
 	OpClone = uint32(iota) | OpFlagOneHandle
 	OpOpen  = uint32(iota) | OpFlagOneHandle
 	OpMisc  = uint32(iota)

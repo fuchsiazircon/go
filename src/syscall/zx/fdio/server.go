@@ -61,7 +61,6 @@ func Handler(h zx.Handle, cb interface{}, cookie int64) error {
 		}
 	}
 
-	msg.SetOp(OpStatus)
 	err = msg.WriteMsg(zx.Channel(h)) // TODO: make h an zx.Channel
 	if err != nil {
 		msg.DiscardHandles()
