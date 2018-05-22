@@ -820,16 +820,6 @@ TEXT ·Sys_fifo_read(SB),NOSPLIT,$0-44
 	MOVW R0, ret+40(FP)
 	RET
 
-// func Sys_fifo_read_old(handle Handle, data unsafe.Pointer, len uint, num_written *uint32) Status
-TEXT ·Sys_fifo_read_old(SB),NOSPLIT,$0-36
-	MOVW handle+0(FP), R0
-	MOVD data+8(FP), R1
-	MOVD len+16(FP), R2
-	MOVD num_written+24(FP), R3
-	BL vdso_zx_fifo_read_old(SB)
-	MOVW R0, ret+32(FP)
-	RET
-
 // func Sys_fifo_write(handle Handle, elem_size uint, data unsafe.Pointer, count uint, actual_count *uint) Status
 TEXT ·Sys_fifo_write(SB),NOSPLIT,$0-44
 	MOVW handle+0(FP), R0
@@ -839,16 +829,6 @@ TEXT ·Sys_fifo_write(SB),NOSPLIT,$0-44
 	MOVD actual_count+32(FP), R4
 	BL vdso_zx_fifo_write(SB)
 	MOVW R0, ret+40(FP)
-	RET
-
-// func Sys_fifo_write_old(handle Handle, data unsafe.Pointer, len uint, num_written *uint32) Status
-TEXT ·Sys_fifo_write_old(SB),NOSPLIT,$0-36
-	MOVW handle+0(FP), R0
-	MOVD data+8(FP), R1
-	MOVD len+16(FP), R2
-	MOVD num_written+24(FP), R3
-	BL vdso_zx_fifo_write_old(SB)
-	MOVW R0, ret+32(FP)
 	RET
 
 // func Sys_profile_create(resource Handle, profile *int, out *Handle) Status

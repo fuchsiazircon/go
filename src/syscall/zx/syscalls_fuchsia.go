@@ -96,9 +96,7 @@ import "unsafe"
 //go:cgo_import_dynamic vdso_zx_cprng_add_entropy zx_cprng_add_entropy "libzircon.so"
 //go:cgo_import_dynamic vdso_zx_fifo_create zx_fifo_create "libzircon.so"
 //go:cgo_import_dynamic vdso_zx_fifo_read zx_fifo_read "libzircon.so"
-//go:cgo_import_dynamic vdso_zx_fifo_read_old zx_fifo_read_old "libzircon.so"
 //go:cgo_import_dynamic vdso_zx_fifo_write zx_fifo_write "libzircon.so"
-//go:cgo_import_dynamic vdso_zx_fifo_write_old zx_fifo_write_old "libzircon.so"
 //go:cgo_import_dynamic vdso_zx_profile_create zx_profile_create "libzircon.so"
 //go:cgo_import_dynamic vdso_zx_vmar_unmap_handle_close_thread_exit zx_vmar_unmap_handle_close_thread_exit "libzircon.so"
 //go:cgo_import_dynamic vdso_zx_futex_wake_handle_close_thread_exit zx_futex_wake_handle_close_thread_exit "libzircon.so"
@@ -226,9 +224,7 @@ import "unsafe"
 //go:linkname vdso_zx_cprng_add_entropy vdso_zx_cprng_add_entropy
 //go:linkname vdso_zx_fifo_create vdso_zx_fifo_create
 //go:linkname vdso_zx_fifo_read vdso_zx_fifo_read
-//go:linkname vdso_zx_fifo_read_old vdso_zx_fifo_read_old
 //go:linkname vdso_zx_fifo_write vdso_zx_fifo_write
-//go:linkname vdso_zx_fifo_write_old vdso_zx_fifo_write_old
 //go:linkname vdso_zx_profile_create vdso_zx_profile_create
 //go:linkname vdso_zx_vmar_unmap_handle_close_thread_exit vdso_zx_vmar_unmap_handle_close_thread_exit
 //go:linkname vdso_zx_futex_wake_handle_close_thread_exit vdso_zx_futex_wake_handle_close_thread_exit
@@ -357,9 +353,7 @@ var (
 	vdso_zx_cprng_add_entropy uintptr
 	vdso_zx_fifo_create uintptr
 	vdso_zx_fifo_read uintptr
-	vdso_zx_fifo_read_old uintptr
 	vdso_zx_fifo_write uintptr
-	vdso_zx_fifo_write_old uintptr
 	vdso_zx_profile_create uintptr
 	vdso_zx_vmar_unmap_handle_close_thread_exit uintptr
 	vdso_zx_futex_wake_handle_close_thread_exit uintptr
@@ -751,15 +745,7 @@ func Sys_fifo_read(handle Handle, elem_size uint, data unsafe.Pointer, count uin
 
 //go:noescape
 //go:nosplit
-func Sys_fifo_read_old(handle Handle, data unsafe.Pointer, len uint, num_written *uint32) Status
-
-//go:noescape
-//go:nosplit
 func Sys_fifo_write(handle Handle, elem_size uint, data unsafe.Pointer, count uint, actual_count *uint) Status
-
-//go:noescape
-//go:nosplit
-func Sys_fifo_write_old(handle Handle, data unsafe.Pointer, len uint, num_written *uint32) Status
 
 //go:noescape
 //go:nosplit
