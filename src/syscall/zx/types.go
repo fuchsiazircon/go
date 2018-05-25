@@ -11,8 +11,8 @@ import "unsafe"
 type Status int32    // zx_status_t
 type Handle uint32   // zx_handle_t
 type Clock uint32    // zx_clock_t,
-type Time uint64     // zx_time_t, nanoseconds
-type Duration uint64 // zx_duration_t, nanoseconds
+type Time int64      // zx_time_t, nanoseconds
+type Duration int64  // zx_duration_t, nanoseconds
 type Signals uint32  // zx_signals_t
 type Rights uint32   // zx_rights_t
 type Paddr uintptr   // zx_paddr_t
@@ -392,7 +392,7 @@ const (
 )
 
 const (
-	TimensecInfinite = Time(0xFFFFFFFFFFFFFFFF)
+	TimensecInfinite = Time(0x7FFFFFFFFFFFFFFF)
 )
 
 // EOF is used like io.EOF.
