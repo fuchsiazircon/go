@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "19c22c37_f19415c4",
+        "filename": "src/net/fd_fuchsia.go",
+        "patchSetId": 18
+      },
+      "lineNbr": 64,
+      "author": {
+        "id": 9195
+      },
+      "writtenOn": "2018-05-30T06:07:26Z",
+      "side": 1,
+      "message": "todo for whenever, we should probably use the zx.ErrNotImplemented for this.",
+      "range": {
+        "startLine": 63,
+        "startChar": 8,
+        "endLine": 64,
+        "endChar": 1
+      },
+      "revId": "1ddf6e787cc5e649cd3c1c2468e6e37e286ad6b2",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    }
+  ]
+}
