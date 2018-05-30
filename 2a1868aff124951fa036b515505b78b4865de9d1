@@ -1,0 +1,257 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "7437eca5_5afd68e8",
+        "filename": "src/syscall/zx/fidl/bindings.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 9195
+      },
+      "writtenOn": "2018-05-30T05:55:44Z",
+      "side": 1,
+      "message": "add a \"zx/fidl: \" prefix so that users don\u0027t need to do a global search for this message.",
+      "range": {
+        "startLine": 21,
+        "startChar": 8,
+        "endLine": 21,
+        "endChar": 10
+      },
+      "revId": "2a1868aff124951fa036b515505b78b4865de9d1",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f78854f5_1ea11940",
+        "filename": "src/syscall/zx/fidl/bindings.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 46,
+      "author": {
+        "id": 9195
+      },
+      "writtenOn": "2018-05-30T05:55:44Z",
+      "side": 1,
+      "message": "\"id is an identifier for this waiter in the process-local dispatcher.\"",
+      "range": {
+        "startLine": 45,
+        "startChar": 4,
+        "endLine": 46,
+        "endChar": 52
+      },
+      "revId": "2a1868aff124951fa036b515505b78b4865de9d1",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2ba9fa27_da0f79eb",
+        "filename": "src/syscall/zx/fidl/bindings.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 50,
+      "author": {
+        "id": 9195
+      },
+      "writtenOn": "2018-05-30T05:55:44Z",
+      "side": 1,
+      "message": "\"errHandler is called with connection errors, when encountered\"",
+      "range": {
+        "startLine": 49,
+        "startChar": 4,
+        "endLine": 50,
+        "endChar": 35
+      },
+      "revId": "2a1868aff124951fa036b515505b78b4865de9d1",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f4e6d7bc_ed202146",
+        "filename": "src/syscall/zx/fidl/bindings.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 56,
+      "author": {
+        "id": 9195
+      },
+      "writtenOn": "2018-05-30T05:55:44Z",
+      "side": 1,
+      "message": "I see this is the case - but why?",
+      "range": {
+        "startLine": 56,
+        "startChar": 0,
+        "endLine": 56,
+        "endChar": 42
+      },
+      "revId": "2a1868aff124951fa036b515505b78b4865de9d1",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c9430343_d35f7cfc",
+        "filename": "src/syscall/zx/fidl/bindings.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 90,
+      "author": {
+        "id": 9195
+      },
+      "writtenOn": "2018-05-30T05:55:44Z",
+      "side": 1,
+      "message": "If the wait dispatched on a separate thread, then this could race, as this field is being used by the closure passed to beginwait. Is there any reason not to set errHandler earlier?",
+      "range": {
+        "startLine": 90,
+        "startChar": 0,
+        "endLine": 90,
+        "endChar": 26
+      },
+      "revId": "2a1868aff124951fa036b515505b78b4865de9d1",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "30412734_2b5f6968",
+        "filename": "src/syscall/zx/fidl/bindings.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 96,
+      "author": {
+        "id": 9195
+      },
+      "writtenOn": "2018-05-30T05:55:44Z",
+      "side": 1,
+      "message": "\"continue\" is confusing here. dispatch is not called while in a waiting state, but while in a non-waiting state. a bool value of true returned should mean newly entering wait.\n\nreturns true if the channel should be waited, or false if there is more data to be read.",
+      "range": {
+        "startLine": 96,
+        "startChar": 29,
+        "endLine": 96,
+        "endChar": 37
+      },
+      "revId": "2a1868aff124951fa036b515505b78b4865de9d1",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "370b142d_e812e6e4",
+        "filename": "src/syscall/zx/fidl/bindings.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 98,
+      "author": {
+        "id": 9195
+      },
+      "writtenOn": "2018-05-30T05:55:44Z",
+      "side": 1,
+      "message": "Although we don\u0027t use them to set the values of the returns, in this case (having a boolean) it can be useful to aid documentation to name the return values, e.g. `shouldWait bool, err error`",
+      "range": {
+        "startLine": 98,
+        "startChar": 29,
+        "endLine": 98,
+        "endChar": 42
+      },
+      "revId": "2a1868aff124951fa036b515505b78b4865de9d1",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0c471972_fab5f569",
+        "filename": "src/syscall/zx/fidl/bindings.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 107,
+      "author": {
+        "id": 9195
+      },
+      "writtenOn": "2018-05-30T05:55:44Z",
+      "side": 1,
+      "message": "It seems that this is the only case that returns true. It also appears that this case could return zx.Error{Status: zx.ErrShouldWait}. Do we need two return values here?",
+      "range": {
+        "startLine": 104,
+        "startChar": 0,
+        "endLine": 107,
+        "endChar": 3
+      },
+      "revId": "2a1868aff124951fa036b515505b78b4865de9d1",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9b9e8caf_f8198f35",
+        "filename": "src/syscall/zx/fidl/bindings.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 234,
+      "author": {
+        "id": 9195
+      },
+      "writtenOn": "2018-05-30T05:55:44Z",
+      "side": 1,
+      "message": "This panic condition would hold the lock.",
+      "range": {
+        "startLine": 234,
+        "startChar": 0,
+        "endLine": 234,
+        "endChar": 13
+      },
+      "revId": "2a1868aff124951fa036b515505b78b4865de9d1",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "323b26c0_425a02a9",
+        "filename": "src/syscall/zx/fidl/encoding_test.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 162,
+      "author": {
+        "id": 9195
+      },
+      "writtenOn": "2018-05-30T05:55:44Z",
+      "side": 1,
+      "message": "HandleInvalid, here and elsewhere.",
+      "range": {
+        "startLine": 162,
+        "startChar": 9,
+        "endLine": 162,
+        "endChar": 23
+      },
+      "revId": "2a1868aff124951fa036b515505b78b4865de9d1",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0bcc235b_3c6d3255",
+        "filename": "src/syscall/zx/fidl/interface.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 9195
+      },
+      "writtenOn": "2018-05-30T05:55:44Z",
+      "side": 1,
+      "message": "What are the ownership semantics after this channel is returned?",
+      "range": {
+        "startLine": 19,
+        "startChar": 0,
+        "endLine": 21,
+        "endChar": 23
+      },
+      "revId": "2a1868aff124951fa036b515505b78b4865de9d1",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    }
+  ]
+}
