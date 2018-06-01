@@ -59,7 +59,22 @@ func (fd *netFD) Read(b []byte) (n int, err error) {
 }
 
 func (fd *netFD) Write(b []byte) (n int, err error) {
-	return fd.m.Write(b)
+	// The Go std library expects that writes must return either an error or a full
+	// write, however, this is not the pattern used in Zircon or FDIO. We implement
+	// that behavior here:
+	l, t := len(b), 0
+	for {
+		n, err := fd.m.Write(b)
+		t += n
+		if err != nil {
+			return t, err
+		}
+		// If the total is not all of the requested data to be written, and there's no
+		// error, we loop and write again.
+		if t != l {
+			b = b[n:]
+		}
+	}
 }
 
 func (fd *netFD) recvMsg(b []byte) (n, flags int, addr string, port uint16, err error) {
