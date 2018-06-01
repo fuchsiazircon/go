@@ -19,6 +19,29 @@
     },
     {
       "key": {
+        "uuid": "4c0d6070_f0956a58",
+        "filename": "src/syscall/zx/handle.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 71,
+      "author": {
+        "id": 9195
+      },
+      "writtenOn": "2018-06-01T23:22:25Z",
+      "side": 1,
+      "message": "This is inconsistent with other parts of the system, where they return n \u003c 1 and err \u003d\u003d nil, but a subsequent write of 0 bytes will errshouldwait.",
+      "range": {
+        "startLine": 70,
+        "startChar": 0,
+        "endLine": 71,
+        "endChar": 0
+      },
+      "revId": "fcf3b05907752433e5e5207debb4c8737d83929b",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "a647d509_e9355f90",
         "filename": "src/syscall/zx/zxsocket/socket.go",
         "patchSetId": 1
