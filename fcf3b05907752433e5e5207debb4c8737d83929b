@@ -42,6 +42,30 @@
     },
     {
       "key": {
+        "uuid": "9b18104a_16aa3193",
+        "filename": "src/syscall/zx/handle.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 71,
+      "author": {
+        "id": 22173
+      },
+      "writtenOn": "2018-06-01T23:53:20Z",
+      "side": 1,
+      "message": "I\u0027m not sure what you\u0027re saying here. n \u003c 1 means n \u003d\u003d 0. What are you saying could happen when n \u003d\u003d 0 and err \u003d\u003d nil?",
+      "parentUuid": "4c0d6070_f0956a58",
+      "range": {
+        "startLine": 70,
+        "startChar": 0,
+        "endLine": 71,
+        "endChar": 0
+      },
+      "revId": "fcf3b05907752433e5e5207debb4c8737d83929b",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "a647d509_e9355f90",
         "filename": "src/syscall/zx/zxsocket/socket.go",
         "patchSetId": 1
