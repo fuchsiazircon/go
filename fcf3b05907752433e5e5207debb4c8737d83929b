@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "9868c391_c149cb74",
+        "filename": "src/syscall/zx/handle.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 61,
+      "author": {
+        "id": 5010
+      },
+      "writtenOn": "2018-06-01T21:38:57Z",
+      "side": 1,
+      "message": "bufSize :\u003d uint(len(data))\n\ndoes the same thing and it is more compact.",
+      "revId": "fcf3b05907752433e5e5207debb4c8737d83929b",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a647d509_e9355f90",
+        "filename": "src/syscall/zx/zxsocket/socket.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 135,
+      "author": {
+        "id": 5010
+      },
+      "writtenOn": "2018-06-01T21:38:57Z",
+      "side": 1,
+      "message": "total :\u003d 0\n\nwould be more explicit about the initial value.",
+      "revId": "fcf3b05907752433e5e5207debb4c8737d83929b",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    }
+  ]
+}
