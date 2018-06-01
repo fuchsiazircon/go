@@ -4,7 +4,8 @@
 
 package syscall
 
-import ()
+import "syscall/zx"
 
 type SysProcAttr struct {
+	Job zx.Handle
 }
