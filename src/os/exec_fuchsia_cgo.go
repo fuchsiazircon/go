@@ -148,7 +148,12 @@ func launchpadLaunchFdio(name string, argv []string, attr *ProcAttr) (zx.Handle,
 	envC := makeCStringArray(env)
 	defer freeCStringArray(envC)
 	jobToChild := zx.Handle(0)
-	job := zx.Handle(C.zx_job_default())
+	var job zx.Handle
+	if attr.Sys.Job != 0 {
+		job = attr.Sys.Job
+	} else {
+		job = zx.Handle(C.zx_job_default())
+	}
 	if job > 0 {
 		err := error(nil)
 		jobToChild, err = job.Duplicate(zx.RightSameRights)
