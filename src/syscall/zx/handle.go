@@ -58,10 +58,16 @@ func (s *Socket) Write(data []byte, flags uint32) (n int, err error) {
 	if len(data) > 0 {
 		p = unsafe.Pointer(&data[0])
 	}
+	var bufSize uint = uint(len(data))
 	var actual uint
-	status := sys_socket_write(Handle(*s), flags, p, uint(len(data)), &actual)
+	status := sys_socket_write(Handle(*s), flags, p, bufSize, &actual)
 	if status != ErrOk {
 		return int(actual), Error{Status: status, Text: "zx.Socket.Write"}
+	} else if actual < bufSize {
+		// A partial write to a socket apparently returns ErrOK. Let the caller
+		// know to wait for space to free up before writing the rest of the buffer's
+		// data.
+		return int(actual), Error{Status: ErrShouldWait, Text: "zx.Socket.Write socket full"}
 	}
 	return int(actual), nil
 }

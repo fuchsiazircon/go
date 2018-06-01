@@ -132,15 +132,18 @@ func (s *Socket) Write(data []byte) (int, error) {
 		return n, err
 	}
 	// c.f. mxsio_write_stream
+	var total int
 	for {
 		n, err := s.socket.Write(data, 0)
+		total += n
 		switch zxStatus(err) {
 		case zx.ErrOk:
-			return n, nil
+			return total, nil
 		case zx.ErrShouldWait:
+			data = data[n:]
 			_, err := s.Wait(zx.SignalSocketWritable, zx.TimensecInfinite)
 			if err != nil {
-				return n, err
+				return total, err
 			}
 			continue
 		}
