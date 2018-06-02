@@ -66,6 +66,30 @@
     },
     {
       "key": {
+        "uuid": "6a52aef1_94a7981c",
+        "filename": "src/syscall/zx/handle.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 71,
+      "author": {
+        "id": 9195
+      },
+      "writtenOn": "2018-06-02T00:04:15Z",
+      "side": 1,
+      "message": "Sorry, I mis-typed. I mean tot say that other parts of the system, both Zircon and FDIO have API patterns where n \u003c len(buf) and status \u003d\u003d errok, and that\u0027s considered valid state. It does not imply ErrShouldWait, it simply means that only a portion of the requested write was accepted. There are more reasons than \"shouldwait\" why this might be the case. In order to discover a shouldwait, callers are expected in these APIs to keep trying to write until they receive ErrShouldWait. In some cases a subsequent write will result in an error that is not ErrOk, and is also not ErrShouldWait, but some other condition, such as ErrPeerClosed.",
+      "parentUuid": "9b18104a_16aa3193",
+      "range": {
+        "startLine": 70,
+        "startChar": 0,
+        "endLine": 71,
+        "endChar": 0
+      },
+      "revId": "fcf3b05907752433e5e5207debb4c8737d83929b",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "a647d509_e9355f90",
         "filename": "src/syscall/zx/zxsocket/socket.go",
         "patchSetId": 1
