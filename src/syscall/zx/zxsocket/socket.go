@@ -131,18 +131,27 @@ func (s *Socket) Write(data []byte) (int, error) {
 		n, err := s.SendMsg(data, "", 0)
 		return n, err
 	}
-	// c.f. mxsio_write_stream
+	// c.f. zxsio_write_stream
 	for {
 		n, err := s.socket.Write(data, 0)
 		switch zxStatus(err) {
 		case zx.ErrOk:
 			return n, nil
 		case zx.ErrShouldWait:
-			_, err := s.Wait(zx.SignalSocketWritable, zx.TimensecInfinite)
+			obs, err := s.Wait(zx.SignalSocketWritable|zx.SignalSocketPeerClosed|zx.SignalSocketWriteDisabled, zx.TimensecInfinite)
 			if err != nil {
 				return n, err
 			}
-			continue
+			if obs&zx.SignalSocketPeerClosed != 0 || obs&zx.SignalSocketWriteDisabled != 0 {
+				return n, zx.Error{Status: zx.ErrPeerClosed, Text: "zxsocket.Socket.Write"}
+			}
+			if obs&zx.SignalSocketWritable != 0 {
+				continue
+			}
+			// This case should be impossible:
+			return n, zx.Error{Status: zx.ErrInternal, Text: "zxsocket.Socket.Write(impossible state)"}
+		default:
+			return n, err
 		}
 	}
 }
