@@ -138,6 +138,30 @@
     },
     {
       "key": {
+        "uuid": "a2d3c050_bb17b2fc",
+        "filename": "src/syscall/zx/handle.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 71,
+      "author": {
+        "id": 9195
+      },
+      "writtenOn": "2018-06-02T00:17:14Z",
+      "side": 1,
+      "message": "The documentation for socket write is here, and it documents that the kernel returns ZX_ERR_SHOULD_WAIT when the socket is full, not ZX_OK: https://fuchsia.googlesource.com/zircon/+/master/docs/syscalls/socket_write.md",
+      "parentUuid": "de97cc67_429751b9",
+      "range": {
+        "startLine": 70,
+        "startChar": 0,
+        "endLine": 71,
+        "endChar": 0
+      },
+      "revId": "fcf3b05907752433e5e5207debb4c8737d83929b",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "a647d509_e9355f90",
         "filename": "src/syscall/zx/zxsocket/socket.go",
         "patchSetId": 1
