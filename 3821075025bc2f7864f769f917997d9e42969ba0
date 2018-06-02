@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "8b7bb6db_0b28cf7e",
+        "filename": "src/net/fd_fuchsia.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 73,
+      "author": {
+        "id": 22173
+      },
+      "writtenOn": "2018-06-02T00:05:13Z",
+      "side": 1,
+      "message": "The problem with looping like this at this level in the code is basically polling until the client is ready to accept more data, which could be an arbitrarily long time in the future.",
+      "range": {
+        "startLine": 73,
+        "startChar": 5,
+        "endLine": 73,
+        "endChar": 35
+      },
+      "revId": "3821075025bc2f7864f769f917997d9e42969ba0",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7bb12667_3d188783",
+        "filename": "src/net/fd_fuchsia.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 75,
+      "author": {
+        "id": 22173
+      },
+      "writtenOn": "2018-06-02T00:05:13Z",
+      "side": 1,
+      "message": "Should this be b \u003d b[n:] ?",
+      "range": {
+        "startLine": 75,
+        "startChar": 0,
+        "endLine": 75,
+        "endChar": 12
+      },
+      "revId": "3821075025bc2f7864f769f917997d9e42969ba0",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    }
+  ]
+}
