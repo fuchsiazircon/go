@@ -90,6 +90,30 @@
     },
     {
       "key": {
+        "uuid": "45f98689_3865c20e",
+        "filename": "src/syscall/zx/handle.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 71,
+      "author": {
+        "id": 22173
+      },
+      "writtenOn": "2018-06-02T00:11:49Z",
+      "side": 1,
+      "message": "OK, thanks for the extended explanation (some of this was missing from our chat).\n\nI\u0027m OK with leaving handle.go as is and addressing this issue further up.\n\nYou are saying that the zircon convention is to poll after a noErr partial write. If this is true I can change socket.go to conform, but I would like to see where that\u0027s documented. If a socket is full and there\u0027s a zircon syscall that allows us to wait until it becomes writable, it doesn\u0027t make much sense to me why we would be polling.",
+      "parentUuid": "6a52aef1_94a7981c",
+      "range": {
+        "startLine": 70,
+        "startChar": 0,
+        "endLine": 71,
+        "endChar": 0
+      },
+      "revId": "fcf3b05907752433e5e5207debb4c8737d83929b",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "a647d509_e9355f90",
         "filename": "src/syscall/zx/zxsocket/socket.go",
         "patchSetId": 1
