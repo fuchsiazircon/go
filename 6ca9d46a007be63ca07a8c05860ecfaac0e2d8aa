@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "3ead5ae4_607446c8",
+        "filename": "src/syscall/zx/zxsocket/socket.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 152,
+      "author": {
+        "id": 5041
+      },
+      "writtenOn": "2018-06-02T23:55:55Z",
+      "side": 1,
+      "message": "Nit: zxsocket.Socket.Write, for consistency.",
+      "range": {
+        "startLine": 152,
+        "startChar": 54,
+        "endLine": 152,
+        "endChar": 63
+      },
+      "revId": "6ca9d46a007be63ca07a8c05860ecfaac0e2d8aa",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    }
+  ]
+}
