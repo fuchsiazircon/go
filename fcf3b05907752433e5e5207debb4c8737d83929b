@@ -114,6 +114,30 @@
     },
     {
       "key": {
+        "uuid": "de97cc67_429751b9",
+        "filename": "src/syscall/zx/handle.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 71,
+      "author": {
+        "id": 9195
+      },
+      "writtenOn": "2018-06-02T00:16:17Z",
+      "side": 1,
+      "message": "You keep restarting this with \"If the socket is full\", but unless you have received a shouldwait, that is not a state you can assert. We\u0027re not polling against a full socket, we\u0027re pumping writes until we\u0027re told to wait by the kernel.",
+      "parentUuid": "45f98689_3865c20e",
+      "range": {
+        "startLine": 70,
+        "startChar": 0,
+        "endLine": 71,
+        "endChar": 0
+      },
+      "revId": "fcf3b05907752433e5e5207debb4c8737d83929b",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "a647d509_e9355f90",
         "filename": "src/syscall/zx/zxsocket/socket.go",
         "patchSetId": 1
