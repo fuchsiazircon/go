@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "fe47f202_a2be6d2c",
+        "filename": "src/net/fd_fuchsia.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 73,
+      "author": {
+        "id": 9195
+      },
+      "writtenOn": "2018-06-02T00:09:02Z",
+      "side": 1,
+      "message": "That is the expected behavior, see https://golang.org/pkg/io/#Writer",
+      "parentUuid": "8b7bb6db_0b28cf7e",
+      "range": {
+        "startLine": 73,
+        "startChar": 5,
+        "endLine": 73,
+        "endChar": 35
+      },
+      "revId": "3821075025bc2f7864f769f917997d9e42969ba0",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "7bb12667_3d188783",
         "filename": "src/net/fd_fuchsia.go",
         "patchSetId": 6
@@ -45,6 +69,30 @@
       "revId": "3821075025bc2f7864f769f917997d9e42969ba0",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "988b5d02_01c07638",
+        "filename": "src/net/fd_fuchsia.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 75,
+      "author": {
+        "id": 9195
+      },
+      "writtenOn": "2018-06-02T00:09:02Z",
+      "side": 1,
+      "message": "Good catch!",
+      "parentUuid": "7bb12667_3d188783",
+      "range": {
+        "startLine": 75,
+        "startChar": 0,
+        "endLine": 75,
+        "endChar": 12
+      },
+      "revId": "3821075025bc2f7864f769f917997d9e42969ba0",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
     }
   ]
 }
