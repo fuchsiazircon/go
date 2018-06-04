@@ -8,6 +8,7 @@ package zxsocket
 
 import (
 	"errors"
+	"fmt"
 	"io"
 	"syscall/zx"
 	"syscall/zx/fdio"
@@ -131,9 +132,21 @@ func (s *Socket) Write(data []byte) (int, error) {
 		n, err := s.SendMsg(data, "", 0)
 		return n, err
 	}
+
+	var lastn int = -1
+	var lastStatus zx.Status
+
 	// c.f. zxsio_write_stream
 	for {
 		n, err := s.socket.Write(data, 0)
+
+		if n != lastn || zxStatus(err) != lastStatus {
+			dbg := fmt.Sprintf("zxsocket.Socket.socket.Write(%d, 0) = %d, %s", len(data), n, err)
+			println(dbg)
+		}
+		lastn = n
+		lastStatus = zxStatus(err)
+
 		switch zxStatus(err) {
 		case zx.ErrOk:
 			return n, nil
