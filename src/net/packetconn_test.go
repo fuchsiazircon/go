@@ -9,6 +9,7 @@ package net
 
 import (
 	"os"
+	"runtime"
 	"testing"
 	"time"
 )
@@ -36,6 +37,10 @@ var packetConnTests = []struct {
 }
 
 func TestPacketConn(t *testing.T) {
+	// TODO(TC-149): disabled without further triage. Needs work.
+	if runtime.GOOS == "fuchsia" {
+		t.Skip("network test disabled for GOOS=fuchsia")
+	}
 	closer := func(c PacketConn, net, addr1, addr2 string) {
 		c.Close()
 		switch net {
@@ -90,6 +95,10 @@ func TestPacketConn(t *testing.T) {
 }
 
 func TestConnAndPacketConn(t *testing.T) {
+	// TODO(TC-149): disabled without further triage. Needs work.
+	if runtime.GOOS == "fuchsia" {
+		t.Skip("network test disabled for GOOS=fuchsia")
+	}
 	closer := func(c PacketConn, net, addr1, addr2 string) {
 		c.Close()
 		switch net {

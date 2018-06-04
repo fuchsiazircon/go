@@ -74,7 +74,7 @@ func TestDialLocal(t *testing.T) {
 
 func TestDialTimeoutFDLeak(t *testing.T) {
 	switch runtime.GOOS {
-	case "plan9":
+	case "plan9", "fuchsia":
 		t.Skipf("%s does not have full support of socktest", runtime.GOOS)
 	case "openbsd":
 		testenv.SkipFlaky(t, 15157)
@@ -138,7 +138,7 @@ func TestDialTimeoutFDLeak(t *testing.T) {
 
 func TestDialerDualStackFDLeak(t *testing.T) {
 	switch runtime.GOOS {
-	case "plan9":
+	case "plan9", "fuchsia":
 		t.Skipf("%s does not have full support of socktest", runtime.GOOS)
 	case "windows":
 		t.Skipf("not implemented a way to cancel dial racers in TCP SYN-SENT state on %s", runtime.GOOS)
@@ -494,6 +494,10 @@ func TestDialParallelSpuriousConnection(t *testing.T) {
 	if !supportsIPv4 || !supportsIPv6 {
 		t.Skip("both IPv4 and IPv6 are required")
 	}
+	// TODO(TC-149): disabled without further triage. Needs work.
+	if runtime.GOOS == "fuchsia" {
+		t.Skip("network test disabled for GOOS=fuchsia")
+	}
 
 	var wg sync.WaitGroup
 	wg.Add(2)
@@ -602,6 +606,10 @@ func TestDialerPartialDeadline(t *testing.T) {
 func TestDialerLocalAddr(t *testing.T) {
 	if !supportsIPv4 || !supportsIPv6 {
 		t.Skip("both IPv4 and IPv6 are required")
+	}
+	// TODO(TC-149): disabled without further triage. Needs work.
+	if runtime.GOOS == "fuchsia" {
+		t.Skip("network test disabled for GOOS=fuchsia")
 	}
 
 	type test struct {
@@ -771,6 +779,11 @@ func TestDialerDualStack(t *testing.T) {
 }
 
 func TestDialerKeepAlive(t *testing.T) {
+	// TODO(TC-149): disabled without further triage. Needs work.
+	if runtime.GOOS == "fuchsia" {
+		t.Skip("network test disabled for GOOS=fuchsia")
+	}
+
 	handler := func(ls *localServer, ln Listener) {
 		for {
 			c, err := ln.Accept()
