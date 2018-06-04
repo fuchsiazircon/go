@@ -2,6 +2,23 @@
   "comments": [
     {
       "key": {
+        "uuid": "6ccec987_543d9d1d",
+        "filename": "src/syscall/zx/zxsocket/socket.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 146,
+      "author": {
+        "id": 5010
+      },
+      "writtenOn": "2018-06-04T18:15:14Z",
+      "side": 1,
+      "message": "I don\u0027t think this works as intended. The case matches only if both signals turned on.\nI think it should be written like this:\n\nswitch {\ncase obs\u0026(zx.SignalSocketPeerClosed|zx.SignalSocketWriteDisabled) !\u003d 0:\n  ...\ncase obs\u0026zx.SignalSocket !\u003d 0:\n  ...\n}",
+      "revId": "6ca9d46a007be63ca07a8c05860ecfaac0e2d8aa",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "3ead5ae4_607446c8",
         "filename": "src/syscall/zx/zxsocket/socket.go",
         "patchSetId": 1
