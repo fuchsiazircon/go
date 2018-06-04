@@ -71,12 +71,17 @@ go_test("go_os_test") {
   gopackage = "os"
 }
 
+go_test("go_net_test") {
+  gopackage = "net"
+}
+
 package("go_stdlib_tests") {
   testonly = true
   deprecated_system_image = true
 
   deps = [
     ":go_dispatch_test",
+    ":go_net_test",
     ":go_os_test",
     ":go_zxwait_test",
   ]
@@ -84,6 +89,9 @@ package("go_stdlib_tests") {
   tests = [
     {
       name = "go_dispatch_test"
+    },
+    {
+      name = "go_net_test"
     },
     {
       name = "go_os_test"
