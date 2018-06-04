@@ -22,6 +22,30 @@
       "revId": "aebf7fcb29fd15b36f55c62311f2a011423282bb",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5b8c45e9_34e36eb0",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 9195
+      },
+      "writtenOn": "2018-06-04T20:46:59Z",
+      "side": 1,
+      "message": "Can you propose a better term?\n\nThe definition of deadlock that I ma using here is: \"a situation, typically one involving opposing parties, in which no progress can be made.\"",
+      "parentUuid": "fba5ec52_c755e391",
+      "range": {
+        "startLine": 9,
+        "startChar": 33,
+        "endLine": 9,
+        "endChar": 43
+      },
+      "revId": "aebf7fcb29fd15b36f55c62311f2a011423282bb",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
     }
   ]
 }
