@@ -20,7 +20,7 @@ import (
 )
 
 var (
-	flagBuiltoolsGo   = flag.String("buildtools-go", "", "Path to go tool used for bootstrap")
+	flagBuildtoolsGo   = flag.String("buildtools-go", "", "Path to go tool used for bootstrap")
 	flagFuchsiaGoroot = flag.String("fuchsia-goroot", "", "Path to Fuchsia's source GOROOT")
 	flagDepfile       = flag.String("depfile", "", "Stdlib depfile")
 	flagRootOutDir    = flag.String("root-out-dir", "", "GN variable")
@@ -149,7 +149,7 @@ func main() {
 		log.Fatal(err)
 	}
 
-	cmd := exec.Command(*flagBuiltoolsGo, "env", "GOROOT")
+	cmd := exec.Command(*flagBuildtoolsGo, "env", "GOROOT")
 	out, err := cmd.CombinedOutput()
 	if err != nil {
 		log.Fatalf("cannot find bootstrap GOROOT: %v", err)
