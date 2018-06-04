@@ -24,10 +24,12 @@ func TestConnAndListener(t *testing.T) {
 			continue
 		}
 
+		println("Starting new local server for " + network)
 		ls, err := newLocalServer(network)
 		if err != nil {
 			t.Fatal(err)
 		}
+		println("Server started")
 		defer ls.teardown()
 		ch := make(chan error, 1)
 		handler := func(ls *localServer, ln Listener) { transponder(ln, ch) }
@@ -37,11 +39,14 @@ func TestConnAndListener(t *testing.T) {
 		if ls.Listener.Addr().Network() != network {
 			t.Fatalf("got %s; want %s", ls.Listener.Addr().Network(), network)
 		}
+		println("Network found")
 
+		println("Dialing")
 		c, err := Dial(ls.Listener.Addr().Network(), ls.Listener.Addr().String())
 		if err != nil {
 			t.Fatal(err)
 		}
+		println("Dial done")
 		defer c.Close()
 		if c.LocalAddr().Network() != network || c.RemoteAddr().Network() != network {
 			t.Fatalf("got %s->%s; want %s->%s", c.LocalAddr().Network(), c.RemoteAddr().Network(), network, network)
@@ -49,14 +54,17 @@ func TestConnAndListener(t *testing.T) {
 		c.SetDeadline(time.Now().Add(someTimeout))
 		c.SetReadDeadline(time.Now().Add(someTimeout))
 		c.SetWriteDeadline(time.Now().Add(someTimeout))
+		println("Deadlines set")
 
 		if _, err := c.Write([]byte("CONN AND LISTENER TEST")); err != nil {
 			t.Fatal(err)
 		}
+		println("Write done")
 		rb := make([]byte, 128)
 		if _, err := c.Read(rb); err != nil {
 			t.Fatal(err)
 		}
+		println("Read done")
 
 		for err := range ch {
 			t.Errorf("#%d: %v", i, err)
