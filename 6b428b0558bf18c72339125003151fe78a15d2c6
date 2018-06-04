@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "1bdb4c89_05798288",
+        "filename": "src/syscall/zx/zxsocket/socket.go",
+        "patchSetId": 8
+      },
+      "lineNbr": 145,
+      "author": {
+        "id": 5010
+      },
+      "writtenOn": "2018-06-04T22:11:55Z",
+      "side": 1,
+      "message": "nit: switch is used at other parts of this file (e.g. Line 56, 91) so would be more consistent.\n(but I kind of agree \"if\" is more readable so I\u0027m okay if you want to leave it)",
+      "revId": "6b428b0558bf18c72339125003151fe78a15d2c6",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    }
+  ]
+}
