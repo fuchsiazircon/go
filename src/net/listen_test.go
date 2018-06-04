@@ -122,8 +122,9 @@ var udpListenerTests = []struct {
 // listener with same address family, same listening address and
 // same port.
 func TestUDPListener(t *testing.T) {
+	// TODO(TC-149): disabled without further triage. Needs work.
 	switch runtime.GOOS {
-	case "plan9":
+	case "plan9", "fuchsia":
 		t.Skipf("not supported on %s", runtime.GOOS)
 	}
 
@@ -311,8 +312,9 @@ var dualStackUDPListenerTests = []struct {
 // On DragonFly BSD, we expect the kernel version of node under test
 // to be greater than or equal to 4.4.
 func TestDualStackUDPListener(t *testing.T) {
+	// TODO(TC-149): disabled without further triage. Needs work.
 	switch runtime.GOOS {
-	case "nacl", "plan9":
+	case "nacl", "plan9", "fuchsia":
 		t.Skipf("not supported on %s", runtime.GOOS)
 	}
 	if !supportsIPv4 || !supportsIPv6 {
@@ -486,8 +488,9 @@ func checkDualStackAddrFamily(fd *netFD) error {
 func TestWildWildcardListener(t *testing.T) {
 	testenv.MustHaveExternalNetwork(t)
 
+	// TODO(TC-149): disabled without further triage. Needs work.
 	switch runtime.GOOS {
-	case "plan9":
+	case "plan9", "fuchsia":
 		t.Skipf("not supported on %s", runtime.GOOS)
 	}
 
@@ -529,8 +532,9 @@ var ipv4MulticastListenerTests = []struct {
 func TestIPv4MulticastListener(t *testing.T) {
 	testenv.MustHaveExternalNetwork(t)
 
+	// TODO(TC-149): disabled without further triage. Needs work.
 	switch runtime.GOOS {
-	case "android", "nacl", "plan9":
+	case "android", "nacl", "plan9", "fuchsia":
 		t.Skipf("not supported on %s", runtime.GOOS)
 	case "solaris":
 		t.Skipf("not supported on solaris, see golang.org/issue/7399")
@@ -604,8 +608,9 @@ var ipv6MulticastListenerTests = []struct {
 func TestIPv6MulticastListener(t *testing.T) {
 	testenv.MustHaveExternalNetwork(t)
 
+	// TODO(TC-149): disabled without further triage. Needs work.
 	switch runtime.GOOS {
-	case "plan9":
+	case "plan9", "fuchsia":
 		t.Skipf("not supported on %s", runtime.GOOS)
 	case "solaris":
 		t.Skipf("not supported on solaris, see issue 7399")

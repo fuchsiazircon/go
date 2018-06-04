@@ -131,9 +131,11 @@ func (s *Socket) Write(data []byte) (int, error) {
 		n, err := s.SendMsg(data, "", 0)
 		return n, err
 	}
+
 	// c.f. zxsio_write_stream
 	for {
 		n, err := s.socket.Write(data, 0)
+
 		switch zxStatus(err) {
 		case zx.ErrOk:
 			return n, nil
