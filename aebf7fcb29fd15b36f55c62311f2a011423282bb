@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "fba5ec52_c755e391",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 22173
+      },
+      "writtenOn": "2018-06-04T18:37:04Z",
+      "side": 1,
+      "message": "I don\u0027t believe it\u0027s correct to say there\u0027s a potential deadlock situation here. The server may lock up because it doesn\u0027t correctly handle an error condition from the socket, and the client may hang waiting for more data from the server, but that is not deadlock (where neither client nor server can make progress because each is waiting on the other).",
+      "range": {
+        "startLine": 9,
+        "startChar": 33,
+        "endLine": 9,
+        "endChar": 43
+      },
+      "revId": "aebf7fcb29fd15b36f55c62311f2a011423282bb",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    }
+  ]
+}
