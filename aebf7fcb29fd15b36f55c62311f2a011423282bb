@@ -46,6 +46,30 @@
       "revId": "aebf7fcb29fd15b36f55c62311f2a011423282bb",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "168cca08_fbcada4d",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 22173
+      },
+      "writtenOn": "2018-06-04T21:09:04Z",
+      "side": 1,
+      "message": "\u003e Can you propose a better term?\n\nI think it\u0027s just that the write may block indefinitely. Deadlock is the specific kind of blockage where two or more processes are waiting on each other and all wind up blocked. Here the client might be blocked waiting on data from the server, but the server is not blocked waiting on the client. What\u0027s more, it\u0027s not a given that the client is blocked - it could be running fine, having moved on from the error on its end of the socket, but the server is blocked because it didn\u0027t properly catch that error.",
+      "parentUuid": "5b8c45e9_34e36eb0",
+      "range": {
+        "startLine": 9,
+        "startChar": 33,
+        "endLine": 9,
+        "endChar": 43
+      },
+      "revId": "aebf7fcb29fd15b36f55c62311f2a011423282bb",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
     }
   ]
 }
