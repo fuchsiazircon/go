@@ -6,6 +6,7 @@ package net
 
 import (
 	"os"
+	"runtime"
 	"testing"
 )
 
@@ -51,6 +52,10 @@ var tcpServerTests = []struct {
 
 // TestTCPServer tests concurrent accept-read-write servers.
 func TestTCPServer(t *testing.T) {
+	// TODO(TC-149): disabled without further triage. Needs work.
+	if runtime.GOOS == "fuchsia" {
+		t.Skip("network test disabled for GOOS=fuchsia")
+	}
 	const N = 3
 
 	for i, tt := range tcpServerTests {
@@ -135,6 +140,10 @@ var unixAndUnixpacketServerTests = []struct {
 // TestUnixAndUnixpacketServer tests concurrent accept-read-write
 // servers
 func TestUnixAndUnixpacketServer(t *testing.T) {
+	// TODO(TC-149): disabled without further triage. Needs work.
+	if runtime.GOOS == "fuchsia" {
+		t.Skip("network test disabled for GOOS=fuchsia")
+	}
 	const N = 3
 
 	for i, tt := range unixAndUnixpacketServerTests {
@@ -249,6 +258,10 @@ var udpServerTests = []struct {
 }
 
 func TestUDPServer(t *testing.T) {
+	// TODO(TC-149): disabled without further triage. Needs work.
+	if runtime.GOOS == "fuchsia" {
+		t.Skip("network test disabled for GOOS=fuchsia")
+	}
 	for i, tt := range udpServerTests {
 		if !testableListenArgs(tt.snet, tt.saddr, tt.taddr) {
 			t.Logf("skipping %s test", tt.snet+" "+tt.saddr+"<-"+tt.taddr)
@@ -327,6 +340,10 @@ var unixgramServerTests = []struct {
 }
 
 func TestUnixgramServer(t *testing.T) {
+	// TODO(TC-149): disabled without further triage. Needs work.
+	if runtime.GOOS == "fuchsia" {
+		t.Skip("network test disabled for GOOS=fuchsia")
+	}
 	for i, tt := range unixgramServerTests {
 		if !testableListenArgs("unixgram", tt.saddr, "") {
 			t.Logf("skipping %s test", "unixgram "+tt.saddr+"<-"+tt.caddr)
