@@ -16,6 +16,24 @@
       "revId": "ae3e61a29e3d6ca3ccafa24fddaba9ad9b4413d6",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a1a8c664_8179388a",
+        "filename": "src/os/exec_fuchsia_cgo.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 226,
+      "author": {
+        "id": 10795
+      },
+      "writtenOn": "2018-06-05T23:47:02Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "718509d6_c56621fe",
+      "revId": "ae3e61a29e3d6ca3ccafa24fddaba9ad9b4413d6",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
     }
   ]
 }
