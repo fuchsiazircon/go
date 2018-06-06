@@ -10,9 +10,9 @@
 #include <stdlib.h>
 #include <zircon/process.h>
 #include <zircon/processargs.h>
-#include <fdio/io.h>
-#include <fdio/namespace.h>
-#include <fdio/util.h>
+#include <lib/fdio/io.h>
+#include <lib/fdio/namespace.h>
+#include <lib/fdio/util.h>
 
 extern char **environ;
 

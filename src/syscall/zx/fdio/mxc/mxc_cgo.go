@@ -11,7 +11,7 @@ package mxc
 // #include <zircon/types.h>
 // #include <zircon/syscalls.h>
 // #include <stdlib.h>
-// #include <fdio/util.h>
+// #include <lib/fdio/util.h>
 import "C"
 import (
 	"errors"
