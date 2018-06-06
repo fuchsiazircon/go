@@ -6,7 +6,7 @@
 
 package mxnet
 
-// Types from <fdio/socket.h>.
+// Types from <lib/fdio/socket.h>.
 // These were extracted from cgo by building the program:
 //
 //	package typesextract
@@ -18,7 +18,7 @@ package mxnet
 //	// #include <sys/ioctl.h>
 //	// #include <sys/socket.h>
 //	// #include <sys/types.h>
-//	// #include <fdio/socket.h>
+//	// #include <lib/fdio/socket.h>
 //	import "C"
 //
 //	func F() {
