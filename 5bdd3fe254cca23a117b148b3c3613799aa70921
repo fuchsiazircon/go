@@ -1,0 +1,96 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "73fc583c_e029beec",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 8
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 5041
+      },
+      "writtenOn": "2018-06-06T01:02:11Z",
+      "side": 1,
+      "message": "nit: line length",
+      "range": {
+        "startLine": 9,
+        "startChar": 68,
+        "endLine": 9,
+        "endChar": 73
+      },
+      "revId": "5bdd3fe254cca23a117b148b3c3613799aa70921",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "90eb7b5c_966b0d88",
+        "filename": "src/net/error_fuchsia_test.go",
+        "patchSetId": 8
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 5041
+      },
+      "writtenOn": "2018-06-06T01:02:11Z",
+      "side": 1,
+      "message": "2018",
+      "range": {
+        "startLine": 1,
+        "startChar": 13,
+        "endLine": 1,
+        "endChar": 17
+      },
+      "revId": "5bdd3fe254cca23a117b148b3c3613799aa70921",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "49cd7725_f743416d",
+        "filename": "src/net/timeout_test.go",
+        "patchSetId": 8
+      },
+      "lineNbr": 670,
+      "author": {
+        "id": 5041
+      },
+      "writtenOn": "2018-06-06T01:02:11Z",
+      "side": 1,
+      "message": "Copypaste gone bad?",
+      "range": {
+        "startLine": 667,
+        "startChar": 0,
+        "endLine": 670,
+        "endChar": 2
+      },
+      "revId": "5bdd3fe254cca23a117b148b3c3613799aa70921",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1eeb2d01_66a3aac0",
+        "filename": "src/net/udpsock_test.go",
+        "patchSetId": 8
+      },
+      "lineNbr": 120,
+      "author": {
+        "id": 5041
+      },
+      "writtenOn": "2018-06-06T01:02:11Z",
+      "side": 1,
+      "message": "Only so much skipping we can do...",
+      "range": {
+        "startLine": 117,
+        "startChar": 0,
+        "endLine": 120,
+        "endChar": 2
+      },
+      "revId": "5bdd3fe254cca23a117b148b3c3613799aa70921",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    }
+  ]
+}
