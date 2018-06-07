@@ -133,27 +133,30 @@ func (s *Socket) Write(data []byte) (int, error) {
 	}
 
 	// c.f. zxsio_write_stream
+	var total int
 	for {
 		n, err := s.socket.Write(data, 0)
+		total += n
 
 		switch zxStatus(err) {
 		case zx.ErrOk:
-			return n, nil
+			return total, nil
 		case zx.ErrShouldWait:
 			obs, err := s.Wait(zx.SignalSocketWritable|zx.SignalSocketPeerClosed|zx.SignalSocketWriteDisabled, zx.TimensecInfinite)
 			if err != nil {
-				return n, err
+				return total, err
 			}
 			if obs&zx.SignalSocketPeerClosed != 0 || obs&zx.SignalSocketWriteDisabled != 0 {
-				return n, zx.Error{Status: zx.ErrPeerClosed, Text: "zxsocket.Socket.Write"}
+				return total, zx.Error{Status: zx.ErrPeerClosed, Text: "zxsocket.Socket.Write"}
 			}
 			if obs&zx.SignalSocketWritable != 0 {
+				data = data[n:]
 				continue
 			}
 			// This case should be impossible:
-			return n, zx.Error{Status: zx.ErrInternal, Text: "zxsocket.Socket.Write(impossible state)"}
+			return total, zx.Error{Status: zx.ErrInternal, Text: "zxsocket.Socket.Write(impossible state)"}
 		default:
-			return n, err
+			return total, err
 		}
 	}
 }
@@ -177,42 +180,70 @@ func (s *Socket) RecvMsg(maxLen int) (b []byte, flags int, addr string, port uin
 	return msgdata[mxnet.SockmsgHdrLen:], flags, string(addrstr), port, nil
 }
 
-func (s *Socket) recvMsg(data []byte) (n int, err error) {
+func (s *Socket) recvMsg(data []byte) (int, error) {
 	for {
 		n, err := s.socket.Read(data, 0)
 		switch zxStatus(err) {
 		case zx.ErrOk:
-			return int(n), err
+			return n, err
 		case zx.ErrShouldWait:
-			obs, err := s.Wait(zx.SignalChannelReadable|zx.SignalChannelPeerClosed, zx.TimensecInfinite)
-			if err != nil {
-				return 0, err
+			if n != 0 {
+				return n, zx.Error{Status: zx.ErrInternal, Text: "zsocket.Socket.recvMsg(datagram short-read)"}
 			}
-			if obs&zx.SignalChannelReadable != 0 {
+
+			obs, err := s.Wait(zx.SignalSocketReadable|zx.SignalSocketPeerClosed|zx.SignalSocketReadDisabled, zx.TimensecInfinite)
+			if err != nil {
+				return n, err
+			}
+			if obs&zx.SignalSocketReadable != 0 {
 				continue
 			}
-			if obs&zx.SignalChannelPeerClosed != 0 {
-				return 0, zx.Error{Status: zx.ErrPeerClosed, Text: "zxsocket.Socket.recvMsg"}
+			if obs&zx.SignalSocketPeerClosed != 0 || obs&zx.SignalSocketReadDisabled != 0 {
+				return n, zx.Error{Status: zx.ErrPeerClosed, Text: "zxsocket.Socket.recvMsg"}
 			}
-			return 0, zx.Error{Status: zx.ErrInternal, Text: "zxsocket.Socket.recvMsg"}
+			return n, zx.Error{Status: zx.ErrInternal, Text: "zxsocket.Socket.recvMsg"}
 		default:
-			return 0, err
+			return n, err
 		}
 	}
 }
 
-func (s *Socket) SendMsg(b []byte, addr string, port uint16) (n int, err error) {
+func (s *Socket) SendMsg(b []byte, addr string, port uint16) (int, error) {
 	data := make([]byte, len(b)+mxnet.SockmsgHdrLen)
-	err = mxnet.EncodeSockmsgHdr(data, mxnet.Addr(addr), port, 0)
+	err := mxnet.EncodeSockmsgHdr(data, mxnet.Addr(addr), port, 0)
 	if err != nil {
 		return 0, err
 	}
 	copy(data[mxnet.SockmsgHdrLen:], b)
-	_, err = s.socket.Write(data, 0)
-	if err != nil {
-		return 0, err
+
+	for {
+		n, err := s.socket.Write(data, 0)
+		switch zxStatus(err) {
+		case zx.ErrOk:
+			return len(b), nil
+		case zx.ErrShouldWait:
+			if n != 0 {
+				return n, zx.Error{Status: zx.ErrInternal, Text: "zxsocket.Socket.SendMsg(datagram short-write)"}
+			}
+
+			obs, err := s.Wait(zx.SignalSocketWritable|zx.SignalSocketPeerClosed|zx.SignalSocketWriteDisabled, zx.TimensecInfinite)
+			if err != nil {
+				return 0, err
+			}
+			if obs&zx.SignalSocketWritable != 0 {
+				continue
+			}
+			if obs&zx.SignalSocketPeerClosed != 0 || obs&zx.SignalSocketWriteDisabled != 0 {
+				return 0, zx.Error{Status: zx.ErrPeerClosed, Text: "zxsocket.Socket.SendMsg"}
+			}
+			return 0, zx.Error{Status: zx.ErrInternal, Text: "zxsocket.Socket.SendMsg(impossible state)"}
+		default:
+			if n != 0 {
+				return n, zx.Error{Status: zx.ErrInternal, Text: "zxsocket.Socket.SendMsg(datagram short-write)"}
+			}
+			return 0, err
+		}
 	}
-	return n, nil
 }
 
 func (s *Socket) Seek(offset int64, whence int) (int64, error) {
