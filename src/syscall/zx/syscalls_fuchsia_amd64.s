@@ -1371,13 +1371,3 @@ TEXT ·Sys_system_powerctl(SB),NOSPLIT,$0-20
 	MOVL AX, ret+16(FP)
 	RET
 
-// func Sys_job_set_relative_importance(root_resource Handle, job Handle, less_important_job Handle) Status
-TEXT ·Sys_job_set_relative_importance(SB),NOSPLIT,$0-20
-	MOVL root_resource+0(FP), DI
-	MOVL job+4(FP), SI
-	MOVL less_important_job+8(FP), DX
-	MOVQ vdso_zx_job_set_relative_importance(SB), AX
-	CALL AX
-	MOVL AX, ret+16(FP)
-	RET
-
