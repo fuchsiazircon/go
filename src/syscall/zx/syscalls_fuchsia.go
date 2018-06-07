@@ -135,7 +135,6 @@ import "unsafe"
 //go:cgo_import_dynamic vdso_zx_resource_create zx_resource_create "libzircon.so"
 //go:cgo_import_dynamic vdso_zx_system_mexec zx_system_mexec "libzircon.so"
 //go:cgo_import_dynamic vdso_zx_system_powerctl zx_system_powerctl "libzircon.so"
-//go:cgo_import_dynamic vdso_zx_job_set_relative_importance zx_job_set_relative_importance "libzircon.so"
 
 //go:linkname vdso_zx_clock_get vdso_zx_clock_get
 //go:linkname vdso_zx_nanosleep vdso_zx_nanosleep
@@ -263,7 +262,6 @@ import "unsafe"
 //go:linkname vdso_zx_resource_create vdso_zx_resource_create
 //go:linkname vdso_zx_system_mexec vdso_zx_system_mexec
 //go:linkname vdso_zx_system_powerctl vdso_zx_system_powerctl
-//go:linkname vdso_zx_job_set_relative_importance vdso_zx_job_set_relative_importance
 
 var (
 	vdso_zx_clock_get uintptr
@@ -392,7 +390,6 @@ var (
 	vdso_zx_resource_create uintptr
 	vdso_zx_system_mexec uintptr
 	vdso_zx_system_powerctl uintptr
-	vdso_zx_job_set_relative_importance uintptr
 )
 
 //go:noescape
@@ -899,7 +896,4 @@ func Sys_system_mexec(kernel Handle, bootimage Handle) Status
 //go:nosplit
 func Sys_system_powerctl(root_rsrc Handle, cmd uint32, arg *int) Status
 
-//go:noescape
-//go:nosplit
-func Sys_job_set_relative_importance(root_resource Handle, job Handle, less_important_job Handle) Status
 
