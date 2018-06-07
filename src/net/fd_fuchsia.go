@@ -66,7 +66,10 @@ func (fd *netFD) Write(b []byte) (n int, err error) {
 	for {
 		n, err := fd.m.Write(b)
 		t += n
-		if err != nil || t == l {
+		if t == l {
+			return t, err
+		}
+		if err != nil {
 			return t, err
 		}
 
