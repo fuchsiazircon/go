@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "6df943a7_86802646",
+        "filename": "src/os/exec_fuchsia_cgo.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 154,
+      "author": {
+        "id": 5275
+      },
+      "writtenOn": "2018-06-08T23:21:46Z",
+      "side": 1,
+      "message": "+1 is not necessary.  Is there a change we could make to the docs to make that clearer?",
+      "revId": "8f21c08cd16fc4d852bbd33272a51d660b5d2b70",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    }
+  ]
+}
