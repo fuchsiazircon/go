@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "776c5f6e_0ee25179",
+        "filename": "src/net/fd_fuchsia.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 69,
+      "author": {
+        "id": 9195
+      },
+      "writtenOn": "2018-06-08T00:33:32Z",
+      "side": 1,
+      "message": "Yeah, it was useful when I needed to add more logging, so I decided to land it.",
+      "parentUuid": "78323a48_af730f9d",
+      "revId": "90236c09ba7893aaefaa28297c0f72c1884f3cce",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "283c212d_eb4455de",
         "filename": "src/syscall/zx/zxsocket/socket.go",
         "patchSetId": 1
