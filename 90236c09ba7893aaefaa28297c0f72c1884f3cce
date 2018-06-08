@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "39ace5ca_fa2758a1",
+        "filename": "src/syscall/zx/zxsocket/socket.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 143,
+      "author": {
+        "id": 9195
+      },
+      "writtenOn": "2018-06-08T00:16:21Z",
+      "side": 1,
+      "message": "It\u0027s possible, yes. Short writes are sometimes ok, and the layer that calls this handles that case.",
+      "parentUuid": "283c212d_eb4455de",
+      "range": {
+        "startLine": 143,
+        "startChar": 10,
+        "endLine": 143,
+        "endChar": 15
+      },
+      "revId": "90236c09ba7893aaefaa28297c0f72c1884f3cce",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "f8a7ff66_d4ef108d",
         "filename": "src/syscall/zx/zxsocket/socket.go",
         "patchSetId": 1
@@ -36,6 +60,30 @@
       "writtenOn": "2018-06-08T00:03:03Z",
       "side": 1,
       "message": "proposal: don\u0027t do this, instead on L138 s.socket.Write(data[total:], 0)",
+      "range": {
+        "startLine": 153,
+        "startChar": 4,
+        "endLine": 153,
+        "endChar": 19
+      },
+      "revId": "90236c09ba7893aaefaa28297c0f72c1884f3cce",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0a137af1_7792039e",
+        "filename": "src/syscall/zx/zxsocket/socket.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 153,
+      "author": {
+        "id": 9195
+      },
+      "writtenOn": "2018-06-08T00:16:21Z",
+      "side": 1,
+      "message": "The problem with that approach is that in the happy path it makes an extra allocation of a SliceHeader struct.",
+      "parentUuid": "f8a7ff66_d4ef108d",
       "range": {
         "startLine": 153,
         "startChar": 4,
