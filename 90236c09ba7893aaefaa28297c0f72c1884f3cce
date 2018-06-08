@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "283c212d_eb4455de",
+        "filename": "src/syscall/zx/zxsocket/socket.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 143,
+      "author": {
+        "id": 8285
+      },
+      "writtenOn": "2018-06-08T00:03:03Z",
+      "side": 1,
+      "message": "Question, do we ever expect total !\u003d n? Should we do something if it is false?",
+      "range": {
+        "startLine": 143,
+        "startChar": 10,
+        "endLine": 143,
+        "endChar": 15
+      },
+      "revId": "90236c09ba7893aaefaa28297c0f72c1884f3cce",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f8a7ff66_d4ef108d",
+        "filename": "src/syscall/zx/zxsocket/socket.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 153,
+      "author": {
+        "id": 8285
+      },
+      "writtenOn": "2018-06-08T00:03:03Z",
+      "side": 1,
+      "message": "proposal: don\u0027t do this, instead on L138 s.socket.Write(data[total:], 0)",
+      "range": {
+        "startLine": 153,
+        "startChar": 4,
+        "endLine": 153,
+        "endChar": 19
+      },
+      "revId": "90236c09ba7893aaefaa28297c0f72c1884f3cce",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    }
+  ]
+}
