@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "28e31a58_aea5823b",
+        "filename": "src/os/exec_fuchsia_cgo.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 55,
+      "author": {
+        "id": 9195
+      },
+      "writtenOn": "2018-06-11T23:23:31Z",
+      "side": 1,
+      "message": "We may not want to address this now, but there are may be cases where the fd is less than syscall.fdsOff that might not map to a type from the switch below. I\u0027m not certain offhand if those can be created, and probably the ideal fix is to remove the fdsOff strategy, instead to share the fd table with C under CGO. See syscall_fuchsia.go for more info.",
+      "range": {
+        "startLine": 54,
+        "startChar": 0,
+        "endLine": 55,
+        "endChar": 0
+      },
+      "revId": "9587d231e8d99d94ecb23c9481cf361fe66ee5dd",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a94938ff_aeb3290c",
+        "filename": "src/os/exec_fuchsia_cgo.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 134,
+      "author": {
+        "id": 9195
+      },
+      "writtenOn": "2018-06-11T23:23:31Z",
+      "side": 1,
+      "message": "I don\u0027t think FDIO consumes this, maybe only Go does - do we want to retain this behavior?",
+      "range": {
+        "startLine": 122,
+        "startChar": 0,
+        "endLine": 134,
+        "endChar": 2
+      },
+      "revId": "9587d231e8d99d94ecb23c9481cf361fe66ee5dd",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    }
+  ]
+}
