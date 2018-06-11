@@ -16,6 +16,24 @@
       "revId": "8f21c08cd16fc4d852bbd33272a51d660b5d2b70",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3213f4e4_80e5a27b",
+        "filename": "src/os/exec_fuchsia_cgo.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 154,
+      "author": {
+        "id": 5055
+      },
+      "writtenOn": "2018-06-11T18:39:17Z",
+      "side": 1,
+      "message": "Looking again at the docs, I see \"Including the null terminator,\" which I think is sufficiently clear.\n\nI added this code in a hurry to figure out why fdio_spawn was failing (in short, I was confusing handles with FDs), and just didn\u0027t read the docs closely enough in my haste. I added the TODO because I doubted the +1 was necessary, but I wanted to make sure I didn\u0027t introduce additional crashes while still debugging the main failure.",
+      "parentUuid": "6df943a7_86802646",
+      "revId": "8f21c08cd16fc4d852bbd33272a51d660b5d2b70",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
     }
   ]
 }
