@@ -893,14 +893,13 @@ TEXT ·sys_vmar_protect(SB),NOSPLIT,$0-36
 	MOVL AX, ret+32(FP)
 	RET
 
-// func sys_cprng_draw(buffer unsafe.Pointer, len uint, actual *uint) Status
-TEXT ·sys_cprng_draw(SB),NOSPLIT,$0-28
+// func sys_cprng_draw_new(buffer unsafe.Pointer, len uint) Status
+TEXT ·sys_cprng_draw_new(SB),NOSPLIT,$0-28
 	MOVQ buffer+0(FP), DI
 	MOVQ len+8(FP), SI
-	MOVQ actual+16(FP), DX
-	MOVQ vdso_zx_cprng_draw(SB), AX
+	MOVQ vdso_zx_cprng_draw_new(SB), AX
 	CALL AX
-	MOVL AX, ret+24(FP)
+	MOVL AX, ret+16(FP)
 	RET
 
 // func Sys_cprng_add_entropy(buffer unsafe.Pointer, len uint) Status

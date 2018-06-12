@@ -557,12 +557,10 @@ func RandRead(b []byte) (n int, err error) {
 		if start+toRead > len(b) {
 			toRead = len(b) - start
 		}
-		var actual uint
-		if status := sys_cprng_draw(unsafe.Pointer(&b[start]), uint(toRead), &actual); status != ErrOk {
-			total += actual
+		if status := sys_cprng_draw_new(unsafe.Pointer(&b[start]), uint(toRead)); status != ErrOk {
 			return int(total), Error{Status: status, Text: "zx.RandRead"}
 		}
-		total += actual
+		total += toRead
 	}
 
 	return int(total), nil
