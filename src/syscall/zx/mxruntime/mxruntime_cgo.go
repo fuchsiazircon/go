@@ -13,6 +13,6 @@ import "C"
 
 func getStartupHandle(info HandleInfo) zx.Handle {
 	id := uint32(info.Arg)<<16 | uint32(info.Type)
-	h := C.zx_get_startup_handle(C.uint32_t(id))
+	h := C.zx_take_startup_handle(C.uint32_t(id))
 	return zx.Handle(h)
 }
