@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "ec4f6605_180d7853",
+        "filename": "src/os/exec_fuchsia_cgo.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 55,
+      "author": {
+        "id": 5055
+      },
+      "writtenOn": "2018-06-13T17:56:05Z",
+      "side": 1,
+      "message": "Ack, just reusing libfdio\u0027s state in the cgo build case seems best to me too.\n\nBut seems out of scope for this CL.",
+      "parentUuid": "28e31a58_aea5823b",
+      "range": {
+        "startLine": 54,
+        "startChar": 0,
+        "endLine": 55,
+        "endChar": 0
+      },
+      "revId": "9587d231e8d99d94ecb23c9481cf361fe66ee5dd",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "a94938ff_aeb3290c",
         "filename": "src/os/exec_fuchsia_cgo.go",
         "patchSetId": 3
@@ -36,6 +60,30 @@
       "writtenOn": "2018-06-11T23:23:31Z",
       "side": 1,
       "message": "I don\u0027t think FDIO consumes this, maybe only Go does - do we want to retain this behavior?",
+      "range": {
+        "startLine": 122,
+        "startChar": 0,
+        "endLine": 134,
+        "endChar": 2
+      },
+      "revId": "9587d231e8d99d94ecb23c9481cf361fe66ee5dd",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ce5ce0a6_20d46f49",
+        "filename": "src/os/exec_fuchsia_cgo.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 134,
+      "author": {
+        "id": 5055
+      },
+      "writtenOn": "2018-06-13T17:56:05Z",
+      "side": 1,
+      "message": "What\u0027s the correct way to set the CWD for a child process with fdio_spawn?\n\nI was trying this way because in system/ulib/fio/unistd.c\u0027s __libc_extensions_init I found:\n\n    const char* cwd \u003d getenv(\"PWD\");\n    cwd \u003d (cwd \u003d\u003d NULL) ? \"/\" : cwd;\n\n    update_cwd_path(cwd);\n\nso setting PWD seemed like the supported mechanism.",
+      "parentUuid": "a94938ff_aeb3290c",
       "range": {
         "startLine": 122,
         "startChar": 0,
