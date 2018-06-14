@@ -22,6 +22,30 @@
       "revId": "25252d70ab22472c53b06927dbbcdee08831e71d",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "837acf7a_fb9aafc7",
+        "filename": "src/syscall/zx/syscalls_fuchsia_amd64.s",
+        "patchSetId": 2
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 24558
+      },
+      "writtenOn": "2018-06-14T22:42:59Z",
+      "side": 1,
+      "message": "I had declared zx_clock_t to int32 instead of uint32. It\u0027s fixed now.",
+      "parentUuid": "69cde77a_b12a015d",
+      "range": {
+        "startLine": 10,
+        "startChar": 31,
+        "endLine": 10,
+        "endChar": 36
+      },
+      "revId": "25252d70ab22472c53b06927dbbcdee08831e71d",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
     }
   ]
 }
