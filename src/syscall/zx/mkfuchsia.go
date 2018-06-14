@@ -100,7 +100,7 @@ func main() {
 }
 
 const stubsHeader = `
-// Copyright 2016 The Go Authors. All rights reserved.
+// Copyright 2018 The Go Authors. All rights reserved.
 // Use of this source code is governed by a BSD-style
 // license that can be found in the LICENSE file.
 
@@ -295,6 +295,8 @@ func typeSize(t zirconType) int {
 		return 8
 	case zx_status_t:
 		return 4
+	case zx_clock_t:
+		return 4
 	case zx_time_t:
 		return 8
 	case zx_duration_t:
@@ -355,6 +357,8 @@ func printGoType(buf *bytes.Buffer, t zirconType) {
 		fmt.Fprint(buf, "uintptr")
 	case zx_status_t:
 		fmt.Fprint(buf, "Status")
+	case zx_clock_t:
+		fmt.Fprint(buf, "Clock")
 	case zx_time_t:
 		fmt.Fprint(buf, "Time")
 	case zx_duration_t:
@@ -387,6 +391,10 @@ func printGoType(buf *bytes.Buffer, t zirconType) {
 		fmt.Fprint(buf, "ChannelCallArgs")
 	case zx_fifo_state_t:
 		fmt.Fprint(buf, "FIFOState")
+	case zx_smc_parameters_t:
+		fmt.Fprint(buf, "SMCParameters")
+	case zx_smc_result_t:
+		fmt.Fprint(buf, "SMCResult")
 	default:
 		panic(fmt.Sprintf("UNKNOWN type: %s", t.named))
 	}
@@ -555,10 +563,10 @@ func (p *parser) parseType() (t zirconType, err error) {
 		p.nextRune()
 		t.isArray = true
 		t.arraySize = p.nextIdent()
-		p.skipWhitespace();
+		p.skipWhitespace()
 		for p.r == '*' {
 			p.nextRune()
-			t.arraySize += " * " + p.nextIdent();
+			t.arraySize += " * " + p.nextIdent()
 		}
 		p.expect(']')
 	}
@@ -793,12 +801,15 @@ const (
 	zx_uintptr_t
 	zx_size_t
 	zx_status_t
+	zx_clock_t
 	zx_time_t
 	zx_duration_t
 	zx_koid_t
 	zx_handle_t
 	zx_signals_t
 	zx_signals_state_t
+	zx_smc_parameters_t
+	zx_smc_result_t
 	zx_wait_item_t
 	zx_rights_t
 	zx_vaddr_t
@@ -829,6 +840,7 @@ var zirconTypeNamedStr = map[string]zirconTypeNamed{
 	"uintptr_t":                zx_uintptr_t,
 	"size_t":                   zx_size_t,
 	"zx_status_t":              zx_status_t,   // int32_t
+	"zx_clock_t":               zx_int32_t,
 	"zx_time_t":                zx_time_t,     // uint64_t monotonic time
 	"zx_duration_t":            zx_duration_t, // uint64_t nanoseconds
 	"zx_koid_t":                zx_koid_t,
@@ -840,6 +852,8 @@ var zirconTypeNamedStr = map[string]zirconTypeNamed{
 	"zx_rights_t":              zx_rights_t,
 	"zx_vaddr_t":               zx_vaddr_t,
 	"zx_paddr_t":               zx_paddr_t,
+	"zx_smc_parameters_t":      zx_smc_parameters_t,
+	"zx_smc_result_t":          zx_smc_result_t,
 	"zx_process_info_t":        zx_process_info_t,
 	"zx_exception_status_t":    zx_exception_status_t,
 	"zx_exception_behaviour_t": zx_exception_behaviour_t,
