@@ -167,7 +167,7 @@ func Getgroups() (gids []int, err error) {
 }
 
 func Exit(code int) {
-	zx.Sys_process_exit(code)
+	zx.Sys_process_exit(int64(code))
 }
 
 const ImplementsGetwd = true
