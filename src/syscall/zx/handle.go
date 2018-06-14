@@ -199,7 +199,7 @@ func (h *Handle) IsValid() bool {
 }
 
 func WaitMany(items []WaitItem, timeout Time) error {
-	if status := sys_object_wait_many(&items[0], uint32(len(items)), timeout); status != ErrOk {
+	if status := sys_object_wait_many(&items[0], uint(len(items)), timeout); status != ErrOk {
 		return Error{Status: status, Text: "zx.Handle.WaitMany"}
 	}
 	return nil
@@ -367,7 +367,7 @@ func (p *Port) Close() error {
 
 // Queue a PortPacket, which may have a varying size.
 func (p *Port) Queue(packet PortPacket) error {
-	if status := Sys_port_queue(Handle(*p), (*int)(unsafe.Pointer(packet.Header())), 1); status != ErrOk {
+	if status := Sys_port_queue(Handle(*p), (*int)(unsafe.Pointer(packet.Header()))); status != ErrOk {
 		return Error{Status: status, Text: "zx.Port.Queue"}
 	}
 	return nil
@@ -376,7 +376,7 @@ func (p *Port) Queue(packet PortPacket) error {
 // Wait for a Packet, which must be as large as the largest
 // possible packet that may be received.
 func (p *Port) Wait(packet *Packet, deadline Time) error {
-	if status := Sys_port_wait(Handle(*p), deadline, (*int)(unsafe.Pointer(packet)), 1); status != ErrOk {
+	if status := Sys_port_wait(Handle(*p), deadline, (*int)(unsafe.Pointer(packet))); status != ErrOk {
 		return Error{Status: status, Text: "zx.Port.Wait"}
 	}
 	return nil
@@ -479,7 +479,7 @@ func (v VMAR) Destroy() error {
 }
 
 func (v VMAR) Map(vmarOffset uint64, vmo VMO, vmoOffset, len uint64, flags VMFlag) (addr uintptr, err error) {
-	status := sys_vmar_map(Handle(v), uint(vmarOffset), Handle(vmo), vmoOffset, uint(len), uint32(flags), &addr)
+	status := sys_vmar_map(Handle(v), uint64(vmarOffset), Handle(vmo), vmoOffset, uint64(len), uint32(flags), (*Vaddr)(&addr))
 	if status != ErrOk {
 		return 0, Error{Status: status, Text: "zx.VMAR.Map"}
 	}
@@ -487,7 +487,7 @@ func (v VMAR) Map(vmarOffset uint64, vmo VMO, vmoOffset, len uint64, flags VMFla
 }
 
 func (v VMAR) Unmap(addr uintptr, len uint64) error {
-	status := sys_vmar_unmap(Handle(v), addr, uint(len))
+	status := sys_vmar_unmap(Handle(v), Vaddr(addr), uint64(len))
 	if status != ErrOk {
 		return Error{Status: status, Text: "zx.VMAR.Unmap"}
 	}
@@ -495,7 +495,7 @@ func (v VMAR) Unmap(addr uintptr, len uint64) error {
 }
 
 func (v VMAR) Protect(addr uintptr, len uint64, flags VMFlag) error {
-	status := sys_vmar_protect(Handle(v), addr, uint(len), uint32(flags))
+	status := sys_vmar_protect(Handle(v), Vaddr(addr), uint64(len), uint32(flags))
 	if status != ErrOk {
 		return Error{Status: status, Text: "zx.VMAR.Protect"}
 	}
@@ -504,7 +504,7 @@ func (v VMAR) Protect(addr uintptr, len uint64, flags VMFlag) error {
 
 func NewVMAR(parent VMAR, offset, size uint64, flags VMFlag) (child VMAR, addr uintptr, err error) {
 	var childHandle Handle
-	status := sys_vmar_allocate(Handle(parent), uint(offset), uint(size), uint32(flags), &childHandle, &addr)
+	status := sys_vmar_allocate(Handle(parent), uint64(offset), uint64(size), uint32(flags), &childHandle, (*Vaddr)(&addr))
 	if status != ErrOk {
 		return 0, 0, Error{Status: status, Text: "zx.NewVMAR"}
 	}

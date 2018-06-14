@@ -10,11 +10,13 @@ import "unsafe"
 
 type Status int32    // zx_status_t
 type Handle uint32   // zx_handle_t
+type Clock uint32    // zx_clock_t,
 type Time uint64     // zx_time_t, nanoseconds
 type Duration uint64 // zx_duration_t, nanoseconds
 type Signals uint32  // zx_signals_t
 type Rights uint32   // zx_rights_t
 type Paddr uintptr   // zx_paddr_t
+type Vaddr uintptr   // zx_vaddr_t
 
 type WaitItem struct {
 	Handle  Handle
@@ -140,6 +142,16 @@ type ChannelCallArgs struct {
 
 type FIFOState struct {
 	head, tail uint64
+}
+
+type SMCParameters struct {
+	funcID                             uint32
+	arg1, arg2, arg3, arg4, arg5, arg6 uint64
+	clientId, secureOSID               uint16
+}
+
+type SMCResult struct {
+	arg0, arg1, arg2, arg3 uint64
 }
 
 // Status codes. See zircon/system/public/zircon/errors.h

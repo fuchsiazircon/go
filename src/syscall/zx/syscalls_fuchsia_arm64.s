@@ -14,6 +14,14 @@ TEXT ·Sys_clock_get(SB),NOSPLIT,$0-16
 	MOVD R0, ret+8(FP)
 	RET
 
+// func Sys_clock_get_new(clock_id uint32, out *Time) Status
+TEXT ·Sys_clock_get_new(SB),NOSPLIT,$0-20
+	MOVW clock_id+0(FP), R0
+	MOVD out+8(FP), R1
+	BL vdso_zx_clock_get_new(SB)
+	MOVW R0, ret+16(FP)
+	RET
+
 // func Sys_nanosleep(deadline Time) Status
 TEXT ·Sys_nanosleep(SB),NOSPLIT,$0-12
 	MOVD deadline+0(FP), R0
@@ -61,10 +69,10 @@ TEXT ·Sys_system_get_num_cpus(SB),NOSPLIT,$0-4
 	MOVW R0, ret+0(FP)
 	RET
 
-// func Sys_system_get_version(version *uint8, version_len uint32) Status
+// func Sys_system_get_version(version *uint8, version_size uint) Status
 TEXT ·Sys_system_get_version(SB),NOSPLIT,$0-20
 	MOVD version+0(FP), R0
-	MOVW version_len+8(FP), R1
+	MOVD version_size+8(FP), R1
 	BL vdso_zx_system_get_version(SB)
 	MOVW R0, ret+16(FP)
 	RET
@@ -83,10 +91,10 @@ TEXT ·sys_system_get_features(SB),NOSPLIT,$0-20
 	MOVW R0, ret+16(FP)
 	RET
 
-// func Sys_cache_flush(addr unsafe.Pointer, len uint, options uint32) Status
+// func Sys_cache_flush(addr unsafe.Pointer, size uint, options uint32) Status
 TEXT ·Sys_cache_flush(SB),NOSPLIT,$0-28
 	MOVD addr+0(FP), R0
-	MOVD len+8(FP), R1
+	MOVD size+8(FP), R1
 	MOVW options+16(FP), R2
 	BL vdso_zx_cache_flush(SB)
 	MOVW R0, ret+24(FP)
@@ -117,11 +125,11 @@ TEXT ·Sys_handle_replace(SB),NOSPLIT,$0-20
 	MOVW R0, ret+16(FP)
 	RET
 
-// func Sys_object_wait_one(handle Handle, waitfor Signals, deadline Time, observed *Signals) Status
+// func Sys_object_wait_one(handle Handle, signals Signals, deadline Time, observed *Signals) Status
 TEXT ·Sys_object_wait_one(SB),NOSPLIT,$0-28
 	CALL runtime·entersyscall(SB)
 	MOVW handle+0(FP), R0
-	MOVW waitfor+4(FP), R1
+	MOVW signals+4(FP), R1
 	MOVD deadline+8(FP), R2
 	MOVD observed+16(FP), R3
 	BL vdso_zx_object_wait_one(SB)
@@ -129,21 +137,21 @@ TEXT ·Sys_object_wait_one(SB),NOSPLIT,$0-28
 	BL runtime·exitsyscall(SB)
 	RET
 
-// func sys_object_wait_many(items *WaitItem, count uint32, deadline Time) Status
+// func sys_object_wait_many(items *WaitItem, count uint, deadline Time) Status
 TEXT ·sys_object_wait_many(SB),NOSPLIT,$0-28
 	CALL runtime·entersyscall(SB)
 	MOVD items+0(FP), R0
-	MOVW count+8(FP), R1
+	MOVD count+8(FP), R1
 	MOVD deadline+16(FP), R2
 	BL vdso_zx_object_wait_many(SB)
 	MOVW R0, ret+24(FP)
 	BL runtime·exitsyscall(SB)
 	RET
 
-// func Sys_object_wait_async(handle Handle, port_handle Handle, key uint64, signals Signals, options uint32) Status
+// func Sys_object_wait_async(handle Handle, port Handle, key uint64, signals Signals, options uint32) Status
 TEXT ·Sys_object_wait_async(SB),NOSPLIT,$0-28
 	MOVW handle+0(FP), R0
-	MOVW port_handle+4(FP), R1
+	MOVW port+4(FP), R1
 	MOVD key+8(FP), R2
 	MOVW signals+16(FP), R3
 	MOVW options+20(FP), R4
@@ -169,22 +177,22 @@ TEXT ·Sys_object_signal_peer(SB),NOSPLIT,$0-20
 	MOVW R0, ret+16(FP)
 	RET
 
-// func Sys_object_get_property(handle Handle, property uint32, value unsafe.Pointer, size uint) Status
+// func Sys_object_get_property(handle Handle, property uint32, value unsafe.Pointer, value_size uint) Status
 TEXT ·Sys_object_get_property(SB),NOSPLIT,$0-28
 	MOVW handle+0(FP), R0
 	MOVW property+4(FP), R1
 	MOVD value+8(FP), R2
-	MOVD size+16(FP), R3
+	MOVD value_size+16(FP), R3
 	BL vdso_zx_object_get_property(SB)
 	MOVW R0, ret+24(FP)
 	RET
 
-// func Sys_object_set_property(handle Handle, property uint32, value unsafe.Pointer, size uint) Status
+// func Sys_object_set_property(handle Handle, property uint32, value unsafe.Pointer, value_size uint) Status
 TEXT ·Sys_object_set_property(SB),NOSPLIT,$0-28
 	MOVW handle+0(FP), R0
 	MOVW property+4(FP), R1
 	MOVD value+8(FP), R2
-	MOVD size+16(FP), R3
+	MOVD value_size+16(FP), R3
 	BL vdso_zx_object_set_property(SB)
 	MOVW R0, ret+24(FP)
 	RET
@@ -333,23 +341,23 @@ TEXT ·sys_socket_create(SB),NOSPLIT,$0-28
 	MOVW R0, ret+24(FP)
 	RET
 
-// func sys_socket_write(handle Handle, options uint32, buffer unsafe.Pointer, size uint, actual *uint) Status
+// func sys_socket_write(handle Handle, options uint32, buffer unsafe.Pointer, buffer_size uint, actual *uint) Status
 TEXT ·sys_socket_write(SB),NOSPLIT,$0-36
 	MOVW handle+0(FP), R0
 	MOVW options+4(FP), R1
 	MOVD buffer+8(FP), R2
-	MOVD size+16(FP), R3
+	MOVD buffer_size+16(FP), R3
 	MOVD actual+24(FP), R4
 	BL vdso_zx_socket_write(SB)
 	MOVW R0, ret+32(FP)
 	RET
 
-// func sys_socket_read(handle Handle, options uint32, buffer unsafe.Pointer, size uint, actual *uint) Status
+// func sys_socket_read(handle Handle, options uint32, buffer unsafe.Pointer, buffer_size uint, actual *uint) Status
 TEXT ·sys_socket_read(SB),NOSPLIT,$0-36
 	MOVW handle+0(FP), R0
 	MOVW options+4(FP), R1
 	MOVD buffer+8(FP), R2
-	MOVD size+16(FP), R3
+	MOVD buffer_size+16(FP), R3
 	MOVD actual+24(FP), R4
 	BL vdso_zx_socket_read(SB)
 	MOVW R0, ret+32(FP)
@@ -376,18 +384,18 @@ TEXT ·Sys_thread_exit(SB),NOSPLIT,$0-0
 	BL vdso_zx_thread_exit(SB)
 	RET
 
-// func Sys_thread_create(process Handle, name *uint8, name_len uint32, options uint32, out *Handle) Status
-TEXT ·Sys_thread_create(SB),NOSPLIT,$0-36
+// func Sys_thread_create(process Handle, name *uint8, name_size uint, options uint32, out *Handle) Status
+TEXT ·Sys_thread_create(SB),NOSPLIT,$0-44
 	MOVW process+0(FP), R0
 	MOVD name+8(FP), R1
-	MOVW name_len+16(FP), R2
-	MOVW options+20(FP), R3
-	MOVD out+24(FP), R4
+	MOVD name_size+16(FP), R2
+	MOVW options+24(FP), R3
+	MOVD out+32(FP), R4
 	BL vdso_zx_thread_create(SB)
-	MOVW R0, ret+32(FP)
+	MOVW R0, ret+40(FP)
 	RET
 
-// func Sys_thread_start(handle Handle, thread_entry uintptr, stack uintptr, arg1 uintptr, arg2 uintptr) Status
+// func Sys_thread_start(handle Handle, thread_entry Vaddr, stack Vaddr, arg1 uintptr, arg2 uintptr) Status
 TEXT ·Sys_thread_start(SB),NOSPLIT,$0-44
 	MOVW handle+0(FP), R0
 	MOVD thread_entry+8(FP), R1
@@ -398,22 +406,22 @@ TEXT ·Sys_thread_start(SB),NOSPLIT,$0-44
 	MOVW R0, ret+40(FP)
 	RET
 
-// func Sys_thread_read_state(handle Handle, kind uint32, buffer unsafe.Pointer, len uint) Status
+// func Sys_thread_read_state(handle Handle, kind uint32, buffer unsafe.Pointer, buffer_size uint) Status
 TEXT ·Sys_thread_read_state(SB),NOSPLIT,$0-28
 	MOVW handle+0(FP), R0
 	MOVW kind+4(FP), R1
 	MOVD buffer+8(FP), R2
-	MOVD len+16(FP), R3
+	MOVD buffer_size+16(FP), R3
 	BL vdso_zx_thread_read_state(SB)
 	MOVW R0, ret+24(FP)
 	RET
 
-// func Sys_thread_write_state(handle Handle, kind uint32, buffer unsafe.Pointer, buffer_len uint) Status
+// func Sys_thread_write_state(handle Handle, kind uint32, buffer unsafe.Pointer, buffer_size uint) Status
 TEXT ·Sys_thread_write_state(SB),NOSPLIT,$0-28
 	MOVW handle+0(FP), R0
 	MOVW kind+4(FP), R1
 	MOVD buffer+8(FP), R2
-	MOVD buffer_len+16(FP), R3
+	MOVD buffer_size+16(FP), R3
 	BL vdso_zx_thread_write_state(SB)
 	MOVW R0, ret+24(FP)
 	RET
@@ -425,53 +433,53 @@ TEXT ·Sys_thread_set_priority(SB),NOSPLIT,$0-12
 	MOVW R0, ret+8(FP)
 	RET
 
-// func Sys_process_exit(retcode int)
+// func Sys_process_exit(retcode int64)
 TEXT ·Sys_process_exit(SB),NOSPLIT,$0-8
 	MOVD retcode+0(FP), R0
 	BL vdso_zx_process_exit(SB)
 	RET
 
-// func Sys_process_create(job Handle, name *uint8, name_len uint32, options uint32, proc_handle *Handle, vmar_handle *Handle) Status
-TEXT ·Sys_process_create(SB),NOSPLIT,$0-44
+// func Sys_process_create(job Handle, name *uint8, name_size uint, options uint32, proc_handle *Handle, vmar_handle *Handle) Status
+TEXT ·Sys_process_create(SB),NOSPLIT,$0-52
 	MOVW job+0(FP), R0
 	MOVD name+8(FP), R1
-	MOVW name_len+16(FP), R2
-	MOVW options+20(FP), R3
-	MOVD proc_handle+24(FP), R4
-	MOVD vmar_handle+32(FP), R5
+	MOVD name_size+16(FP), R2
+	MOVW options+24(FP), R3
+	MOVD proc_handle+32(FP), R4
+	MOVD vmar_handle+40(FP), R5
 	BL vdso_zx_process_create(SB)
-	MOVW R0, ret+40(FP)
+	MOVW R0, ret+48(FP)
 	RET
 
-// func Sys_process_start(process_handle Handle, thread_handle Handle, entry uintptr, stack uintptr, arg_handle Handle, arg2 uintptr) Status
+// func Sys_process_start(handle Handle, thread Handle, entry Vaddr, stack Vaddr, arg1 Handle, arg2 uintptr) Status
 TEXT ·Sys_process_start(SB),NOSPLIT,$0-44
-	MOVW process_handle+0(FP), R0
-	MOVW thread_handle+4(FP), R1
+	MOVW handle+0(FP), R0
+	MOVW thread+4(FP), R1
 	MOVD entry+8(FP), R2
 	MOVD stack+16(FP), R3
-	MOVW arg_handle+24(FP), R4
+	MOVW arg1+24(FP), R4
 	MOVD arg2+32(FP), R5
 	BL vdso_zx_process_start(SB)
 	MOVW R0, ret+40(FP)
 	RET
 
-// func Sys_process_read_memory(proc Handle, vaddr uintptr, buffer unsafe.Pointer, len uint, actual *uint) Status
+// func Sys_process_read_memory(proc Handle, vaddr Vaddr, buffer unsafe.Pointer, buffer_size uint, actual *uint) Status
 TEXT ·Sys_process_read_memory(SB),NOSPLIT,$0-44
 	MOVW proc+0(FP), R0
 	MOVD vaddr+8(FP), R1
 	MOVD buffer+16(FP), R2
-	MOVD len+24(FP), R3
+	MOVD buffer_size+24(FP), R3
 	MOVD actual+32(FP), R4
 	BL vdso_zx_process_read_memory(SB)
 	MOVW R0, ret+40(FP)
 	RET
 
-// func Sys_process_write_memory(proc Handle, vaddr uintptr, buffer unsafe.Pointer, len uint, actual *uint) Status
+// func Sys_process_write_memory(proc Handle, vaddr Vaddr, buffer unsafe.Pointer, buffer_size uint, actual *uint) Status
 TEXT ·Sys_process_write_memory(SB),NOSPLIT,$0-44
 	MOVW proc+0(FP), R0
 	MOVD vaddr+8(FP), R1
 	MOVD buffer+16(FP), R2
-	MOVD len+24(FP), R3
+	MOVD buffer_size+24(FP), R3
 	MOVD actual+32(FP), R4
 	BL vdso_zx_process_write_memory(SB)
 	MOVW R0, ret+40(FP)
@@ -497,51 +505,51 @@ TEXT ·Sys_job_set_policy(SB),NOSPLIT,$0-36
 	MOVW R0, ret+32(FP)
 	RET
 
-// func Sys_task_bind_exception_port(object Handle, eport Handle, key uint64, options uint32) Status
+// func Sys_task_bind_exception_port(handle Handle, port Handle, key uint64, options uint32) Status
 TEXT ·Sys_task_bind_exception_port(SB),NOSPLIT,$0-28
-	MOVW object+0(FP), R0
-	MOVW eport+4(FP), R1
+	MOVW handle+0(FP), R0
+	MOVW port+4(FP), R1
 	MOVD key+8(FP), R2
 	MOVW options+16(FP), R3
 	BL vdso_zx_task_bind_exception_port(SB)
 	MOVW R0, ret+24(FP)
 	RET
 
-// func Sys_task_suspend(task_handle Handle) Status
+// func Sys_task_suspend(handle Handle) Status
 TEXT ·Sys_task_suspend(SB),NOSPLIT,$0-12
-	MOVW task_handle+0(FP), R0
+	MOVW handle+0(FP), R0
 	BL vdso_zx_task_suspend(SB)
 	MOVW R0, ret+8(FP)
 	RET
 
-// func Sys_task_resume(task_handle Handle, options uint32) Status
+// func Sys_task_resume(handle Handle, options uint32) Status
 TEXT ·Sys_task_resume(SB),NOSPLIT,$0-12
-	MOVW task_handle+0(FP), R0
+	MOVW handle+0(FP), R0
 	MOVW options+4(FP), R1
 	BL vdso_zx_task_resume(SB)
 	MOVW R0, ret+8(FP)
 	RET
 
-// func Sys_task_suspend_token(task_handle Handle, token *Handle) Status
+// func Sys_task_suspend_token(handle Handle, token *Handle) Status
 TEXT ·Sys_task_suspend_token(SB),NOSPLIT,$0-20
-	MOVW task_handle+0(FP), R0
+	MOVW handle+0(FP), R0
 	MOVD token+8(FP), R1
 	BL vdso_zx_task_suspend_token(SB)
 	MOVW R0, ret+16(FP)
 	RET
 
-// func Sys_task_resume_from_exception(task_handle Handle, eport Handle, options uint32) Status
+// func Sys_task_resume_from_exception(handle Handle, port Handle, options uint32) Status
 TEXT ·Sys_task_resume_from_exception(SB),NOSPLIT,$0-20
-	MOVW task_handle+0(FP), R0
-	MOVW eport+4(FP), R1
+	MOVW handle+0(FP), R0
+	MOVW port+4(FP), R1
 	MOVW options+8(FP), R2
 	BL vdso_zx_task_resume_from_exception(SB)
 	MOVW R0, ret+16(FP)
 	RET
 
-// func Sys_task_kill(task_handle Handle) Status
+// func Sys_task_kill(handle Handle) Status
 TEXT ·Sys_task_kill(SB),NOSPLIT,$0-12
-	MOVW task_handle+0(FP), R0
+	MOVW handle+0(FP), R0
 	BL vdso_zx_task_kill(SB)
 	MOVW R0, ret+8(FP)
 	RET
@@ -563,10 +571,10 @@ TEXT ·Sys_eventpair_create(SB),NOSPLIT,$0-28
 	MOVW R0, ret+24(FP)
 	RET
 
-// func Sys_futex_wait(value_ptr *int, current_value int, deadline Time) Status
+// func Sys_futex_wait(value_ptr *int, current_value int32, deadline Time) Status
 TEXT ·Sys_futex_wait(SB),NOSPLIT,$0-28
 	MOVD value_ptr+0(FP), R0
-	MOVD current_value+8(FP), R1
+	MOVW current_value+8(FP), R1
 	MOVD deadline+16(FP), R2
 	BL vdso_zx_futex_wait(SB)
 	MOVW R0, ret+24(FP)
@@ -580,15 +588,15 @@ TEXT ·Sys_futex_wake(SB),NOSPLIT,$0-20
 	MOVW R0, ret+16(FP)
 	RET
 
-// func Sys_futex_requeue(wake_ptr *int, wake_count uint32, current_value int, requeue_ptr *int, requeue_count uint32) Status
-TEXT ·Sys_futex_requeue(SB),NOSPLIT,$0-44
+// func Sys_futex_requeue(wake_ptr *int, wake_count uint32, current_value int32, requeue_ptr *int, requeue_count uint32) Status
+TEXT ·Sys_futex_requeue(SB),NOSPLIT,$0-36
 	MOVD wake_ptr+0(FP), R0
 	MOVW wake_count+8(FP), R1
-	MOVD current_value+16(FP), R2
-	MOVD requeue_ptr+24(FP), R3
-	MOVW requeue_count+32(FP), R4
+	MOVW current_value+12(FP), R2
+	MOVD requeue_ptr+16(FP), R3
+	MOVW requeue_count+24(FP), R4
 	BL vdso_zx_futex_requeue(SB)
-	MOVW R0, ret+40(FP)
+	MOVW R0, ret+32(FP)
 	RET
 
 // func Sys_port_create(options uint32, out *Handle) Status
@@ -599,24 +607,22 @@ TEXT ·Sys_port_create(SB),NOSPLIT,$0-20
 	MOVW R0, ret+16(FP)
 	RET
 
-// func Sys_port_queue(handle Handle, packet *int, count uint) Status
-TEXT ·Sys_port_queue(SB),NOSPLIT,$0-28
+// func Sys_port_queue(handle Handle, packet *int) Status
+TEXT ·Sys_port_queue(SB),NOSPLIT,$0-20
 	MOVW handle+0(FP), R0
 	MOVD packet+8(FP), R1
-	MOVD count+16(FP), R2
 	BL vdso_zx_port_queue(SB)
-	MOVW R0, ret+24(FP)
+	MOVW R0, ret+16(FP)
 	RET
 
-// func Sys_port_wait(handle Handle, deadline Time, packet *int, count uint) Status
-TEXT ·Sys_port_wait(SB),NOSPLIT,$0-36
+// func Sys_port_wait(handle Handle, deadline Time, packet *int) Status
+TEXT ·Sys_port_wait(SB),NOSPLIT,$0-28
 	CALL runtime·entersyscall(SB)
 	MOVW handle+0(FP), R0
 	MOVD deadline+8(FP), R1
 	MOVD packet+16(FP), R2
-	MOVD count+24(FP), R3
 	BL vdso_zx_port_wait(SB)
-	MOVW R0, ret+32(FP)
+	MOVW R0, ret+24(FP)
 	BL runtime·exitsyscall(SB)
 	RET
 
@@ -663,22 +669,22 @@ TEXT ·sys_vmo_create(SB),NOSPLIT,$0-28
 	MOVW R0, ret+24(FP)
 	RET
 
-// func sys_vmo_read(handle Handle, data unsafe.Pointer, offset uint64, len uint) Status
+// func sys_vmo_read(handle Handle, buffer unsafe.Pointer, offset uint64, buffer_size uint) Status
 TEXT ·sys_vmo_read(SB),NOSPLIT,$0-36
 	MOVW handle+0(FP), R0
-	MOVD data+8(FP), R1
+	MOVD buffer+8(FP), R1
 	MOVD offset+16(FP), R2
-	MOVD len+24(FP), R3
+	MOVD buffer_size+24(FP), R3
 	BL vdso_zx_vmo_read(SB)
 	MOVW R0, ret+32(FP)
 	RET
 
-// func sys_vmo_write(handle Handle, data unsafe.Pointer, offset uint64, len uint) Status
+// func sys_vmo_write(handle Handle, buffer unsafe.Pointer, offset uint64, buffer_size uint) Status
 TEXT ·sys_vmo_write(SB),NOSPLIT,$0-36
 	MOVW handle+0(FP), R0
-	MOVD data+8(FP), R1
+	MOVD buffer+8(FP), R1
 	MOVD offset+16(FP), R2
-	MOVD len+24(FP), R3
+	MOVD buffer_size+24(FP), R3
 	BL vdso_zx_vmo_write(SB)
 	MOVW R0, ret+32(FP)
 	RET
@@ -730,9 +736,9 @@ TEXT ·Sys_vmo_set_cache_policy(SB),NOSPLIT,$0-12
 	MOVW R0, ret+8(FP)
 	RET
 
-// func sys_vmar_allocate(parent_vmar_handle Handle, offset uint, size uint, map_flags uint32, child_vmar *Handle, child_addr *uintptr) Status
+// func sys_vmar_allocate(parent_vmar Handle, offset uint64, size uint64, map_flags uint32, child_vmar *Handle, child_addr *Vaddr) Status
 TEXT ·sys_vmar_allocate(SB),NOSPLIT,$0-52
-	MOVW parent_vmar_handle+0(FP), R0
+	MOVW parent_vmar+0(FP), R0
 	MOVD offset+8(FP), R1
 	MOVD size+16(FP), R2
 	MOVW map_flags+24(FP), R3
@@ -742,18 +748,18 @@ TEXT ·sys_vmar_allocate(SB),NOSPLIT,$0-52
 	MOVW R0, ret+48(FP)
 	RET
 
-// func sys_vmar_destroy(vmar_handle Handle) Status
+// func sys_vmar_destroy(handle Handle) Status
 TEXT ·sys_vmar_destroy(SB),NOSPLIT,$0-12
-	MOVW vmar_handle+0(FP), R0
+	MOVW handle+0(FP), R0
 	BL vdso_zx_vmar_destroy(SB)
 	MOVW R0, ret+8(FP)
 	RET
 
-// func sys_vmar_map(vmar_handle Handle, vmar_offset uint, vmo_handle Handle, vmo_offset uint64, len uint, map_flags uint32, mapped_addr *uintptr) Status
+// func sys_vmar_map(handle Handle, vmar_offset uint64, vmo Handle, vmo_offset uint64, len uint64, map_flags uint32, mapped_addr *Vaddr) Status
 TEXT ·sys_vmar_map(SB),NOSPLIT,$0-60
-	MOVW vmar_handle+0(FP), R0
+	MOVW handle+0(FP), R0
 	MOVD vmar_offset+8(FP), R1
-	MOVW vmo_handle+16(FP), R2
+	MOVW vmo+16(FP), R2
 	MOVD vmo_offset+24(FP), R3
 	MOVD len+32(FP), R4
 	MOVW map_flags+40(FP), R5
@@ -762,18 +768,18 @@ TEXT ·sys_vmar_map(SB),NOSPLIT,$0-60
 	MOVW R0, ret+56(FP)
 	RET
 
-// func sys_vmar_unmap(vmar_handle Handle, addr uintptr, len uint) Status
+// func sys_vmar_unmap(handle Handle, addr Vaddr, len uint64) Status
 TEXT ·sys_vmar_unmap(SB),NOSPLIT,$0-28
-	MOVW vmar_handle+0(FP), R0
+	MOVW handle+0(FP), R0
 	MOVD addr+8(FP), R1
 	MOVD len+16(FP), R2
 	BL vdso_zx_vmar_unmap(SB)
 	MOVW R0, ret+24(FP)
 	RET
 
-// func sys_vmar_protect(vmar_handle Handle, addr uintptr, len uint, prot_flags uint32) Status
+// func sys_vmar_protect(handle Handle, addr Vaddr, len uint64, prot_flags uint32) Status
 TEXT ·sys_vmar_protect(SB),NOSPLIT,$0-36
-	MOVW vmar_handle+0(FP), R0
+	MOVW handle+0(FP), R0
 	MOVD addr+8(FP), R1
 	MOVD len+16(FP), R2
 	MOVW prot_flags+24(FP), R3
@@ -781,10 +787,19 @@ TEXT ·sys_vmar_protect(SB),NOSPLIT,$0-36
 	MOVW R0, ret+32(FP)
 	RET
 
-// func sys_cprng_draw_new(buffer unsafe.Pointer, len uint) Status
-TEXT ·sys_cprng_draw_new(SB),NOSPLIT,$0-28
+// func Sys_cprng_draw(buffer unsafe.Pointer, data_size uint, actual *uint) Status
+TEXT ·Sys_cprng_draw(SB),NOSPLIT,$0-28
 	MOVD buffer+0(FP), R0
-	MOVD len+8(FP), R1
+	MOVD data_size+8(FP), R1
+	MOVD actual+16(FP), R2
+	BL vdso_zx_cprng_draw(SB)
+	MOVW R0, ret+24(FP)
+	RET
+
+// func sys_cprng_draw_new(buffer unsafe.Pointer, data_size uint) Status
+TEXT ·sys_cprng_draw_new(SB),NOSPLIT,$0-20
+	MOVD buffer+0(FP), R0
+	MOVD data_size+8(FP), R1
 	BL vdso_zx_cprng_draw_new(SB)
 	MOVW R0, ret+16(FP)
 	RET
@@ -797,15 +812,15 @@ TEXT ·Sys_cprng_add_entropy(SB),NOSPLIT,$0-20
 	MOVW R0, ret+16(FP)
 	RET
 
-// func Sys_fifo_create(elem_count uint32, elem_size uint32, options uint32, out0 *Handle, out1 *Handle) Status
-TEXT ·Sys_fifo_create(SB),NOSPLIT,$0-36
-	MOVW elem_count+0(FP), R0
-	MOVW elem_size+4(FP), R1
-	MOVW options+8(FP), R2
-	MOVD out0+16(FP), R3
-	MOVD out1+24(FP), R4
+// func Sys_fifo_create(elem_count uint, elem_size uint, options uint32, out0 *Handle, out1 *Handle) Status
+TEXT ·Sys_fifo_create(SB),NOSPLIT,$0-44
+	MOVD elem_count+0(FP), R0
+	MOVD elem_size+8(FP), R1
+	MOVW options+16(FP), R2
+	MOVD out0+24(FP), R3
+	MOVD out1+32(FP), R4
 	BL vdso_zx_fifo_create(SB)
-	MOVW R0, ret+32(FP)
+	MOVW R0, ret+40(FP)
 	RET
 
 // func Sys_fifo_read(handle Handle, elem_size uint, data unsafe.Pointer, count uint, actual_count *uint) Status
@@ -839,22 +854,22 @@ TEXT ·Sys_profile_create(SB),NOSPLIT,$0-28
 	MOVW R0, ret+24(FP)
 	RET
 
-// func Sys_vmar_unmap_handle_close_thread_exit(vmar_handle Handle, addr uintptr, len uint, handle Handle) Status
+// func Sys_vmar_unmap_handle_close_thread_exit(vmar_handle Handle, addr Vaddr, size uint, handle Handle) Status
 TEXT ·Sys_vmar_unmap_handle_close_thread_exit(SB),NOSPLIT,$0-36
 	MOVW vmar_handle+0(FP), R0
 	MOVD addr+8(FP), R1
-	MOVD len+16(FP), R2
+	MOVD size+16(FP), R2
 	MOVW handle+24(FP), R3
 	BL vdso_zx_vmar_unmap_handle_close_thread_exit(SB)
 	MOVW R0, ret+32(FP)
 	RET
 
-// func Sys_futex_wake_handle_close_thread_exit(value_ptr *int, count uint32, new_value int, handle Handle)
-TEXT ·Sys_futex_wake_handle_close_thread_exit(SB),NOSPLIT,$0-32
+// func Sys_futex_wake_handle_close_thread_exit(value_ptr *int, count uint32, new_value int32, handle Handle)
+TEXT ·Sys_futex_wake_handle_close_thread_exit(SB),NOSPLIT,$0-24
 	MOVD value_ptr+0(FP), R0
 	MOVW count+8(FP), R1
-	MOVD new_value+16(FP), R2
-	MOVW handle+24(FP), R3
+	MOVW new_value+12(FP), R2
+	MOVW handle+16(FP), R3
 	BL vdso_zx_futex_wake_handle_close_thread_exit(SB)
 	RET
 
@@ -895,35 +910,35 @@ TEXT ·Sys_debuglog_create(SB),NOSPLIT,$0-20
 	MOVW R0, ret+16(FP)
 	RET
 
-// func Sys_debuglog_write(handle Handle, options uint32, buffer unsafe.Pointer, len uint) Status
+// func Sys_debuglog_write(handle Handle, options uint32, buffer unsafe.Pointer, buffer_size uint) Status
 TEXT ·Sys_debuglog_write(SB),NOSPLIT,$0-28
 	MOVW handle+0(FP), R0
 	MOVW options+4(FP), R1
 	MOVD buffer+8(FP), R2
-	MOVD len+16(FP), R3
+	MOVD buffer_size+16(FP), R3
 	BL vdso_zx_debuglog_write(SB)
 	MOVW R0, ret+24(FP)
 	RET
 
-// func Sys_debuglog_read(handle Handle, options uint32, buffer unsafe.Pointer, len uint) Status
+// func Sys_debuglog_read(handle Handle, options uint32, buffer unsafe.Pointer, buffer_size uint) Status
 TEXT ·Sys_debuglog_read(SB),NOSPLIT,$0-28
 	MOVW handle+0(FP), R0
 	MOVW options+4(FP), R1
 	MOVD buffer+8(FP), R2
-	MOVD len+16(FP), R3
+	MOVD buffer_size+16(FP), R3
 	BL vdso_zx_debuglog_read(SB)
 	MOVW R0, ret+24(FP)
 	RET
 
-// func Sys_ktrace_read(handle Handle, data unsafe.Pointer, offset uint32, len uint32, actual *uint32) Status
-TEXT ·Sys_ktrace_read(SB),NOSPLIT,$0-36
+// func Sys_ktrace_read(handle Handle, data unsafe.Pointer, offset uint32, data_size uint, actual *uint) Status
+TEXT ·Sys_ktrace_read(SB),NOSPLIT,$0-44
 	MOVW handle+0(FP), R0
 	MOVD data+8(FP), R1
 	MOVW offset+16(FP), R2
-	MOVW len+20(FP), R3
-	MOVD actual+24(FP), R4
+	MOVD data_size+24(FP), R3
+	MOVD actual+32(FP), R4
 	BL vdso_zx_ktrace_read(SB)
-	MOVW R0, ret+32(FP)
+	MOVW R0, ret+40(FP)
 	RET
 
 // func Sys_ktrace_control(handle Handle, action uint32, options uint32, ptr unsafe.Pointer) Status
@@ -946,58 +961,58 @@ TEXT ·Sys_ktrace_write(SB),NOSPLIT,$0-20
 	MOVW R0, ret+16(FP)
 	RET
 
-// func Sys_mtrace_control(handle Handle, kind uint32, action uint32, options uint32, ptr unsafe.Pointer, size uint32) Status
+// func Sys_mtrace_control(handle Handle, kind uint32, action uint32, options uint32, ptr unsafe.Pointer, ptr_size uint) Status
 TEXT ·Sys_mtrace_control(SB),NOSPLIT,$0-36
 	MOVW handle+0(FP), R0
 	MOVW kind+4(FP), R1
 	MOVW action+8(FP), R2
 	MOVW options+12(FP), R3
 	MOVD ptr+16(FP), R4
-	MOVW size+24(FP), R5
+	MOVD ptr_size+24(FP), R5
 	BL vdso_zx_mtrace_control(SB)
 	MOVW R0, ret+32(FP)
 	RET
 
-// func Sys_debug_read(handle Handle, buffer *uint8, length *uint) Status
+// func Sys_debug_read(handle Handle, buffer *uint8, buffer_size *uint) Status
 TEXT ·Sys_debug_read(SB),NOSPLIT,$0-28
 	MOVW handle+0(FP), R0
 	MOVD buffer+8(FP), R1
-	MOVD length+16(FP), R2
+	MOVD buffer_size+16(FP), R2
 	BL vdso_zx_debug_read(SB)
 	MOVW R0, ret+24(FP)
 	RET
 
-// func Sys_debug_write(buffer *uint8, length uint) Status
+// func Sys_debug_write(buffer *uint8, buffer_size uint) Status
 TEXT ·Sys_debug_write(SB),NOSPLIT,$0-20
 	MOVD buffer+0(FP), R0
-	MOVD length+8(FP), R1
+	MOVD buffer_size+8(FP), R1
 	BL vdso_zx_debug_write(SB)
 	MOVW R0, ret+16(FP)
 	RET
 
-// func Sys_debug_send_command(resource_handle Handle, buffer *uint8, length uint) Status
+// func Sys_debug_send_command(resource Handle, buffer *uint8, buffer_size uint) Status
 TEXT ·Sys_debug_send_command(SB),NOSPLIT,$0-28
-	MOVW resource_handle+0(FP), R0
+	MOVW resource+0(FP), R0
 	MOVD buffer+8(FP), R1
-	MOVD length+16(FP), R2
+	MOVD buffer_size+16(FP), R2
 	BL vdso_zx_debug_send_command(SB)
 	MOVW R0, ret+24(FP)
 	RET
 
-// func Sys_interrupt_create(src_obj Handle, src_num uint32, options uint32, out_handle *Handle) Status
+// func Sys_interrupt_create(src_obj Handle, src_num uint32, options uint32, out *Handle) Status
 TEXT ·Sys_interrupt_create(SB),NOSPLIT,$0-28
 	MOVW src_obj+0(FP), R0
 	MOVW src_num+4(FP), R1
 	MOVW options+8(FP), R2
-	MOVD out_handle+16(FP), R3
+	MOVD out+16(FP), R3
 	BL vdso_zx_interrupt_create(SB)
 	MOVW R0, ret+24(FP)
 	RET
 
-// func Sys_interrupt_bind(inth Handle, porth Handle, key uint64, options uint32) Status
+// func Sys_interrupt_bind(handle Handle, port Handle, key uint64, options uint32) Status
 TEXT ·Sys_interrupt_bind(SB),NOSPLIT,$0-28
-	MOVW inth+0(FP), R0
-	MOVW porth+4(FP), R1
+	MOVW handle+0(FP), R0
+	MOVW port+4(FP), R1
 	MOVD key+8(FP), R2
 	MOVW options+16(FP), R3
 	BL vdso_zx_interrupt_bind(SB)
@@ -1054,9 +1069,9 @@ TEXT ·Sys_vmo_create_contiguous(SB),NOSPLIT,$0-36
 	MOVW R0, ret+32(FP)
 	RET
 
-// func Sys_vmo_create_physical(rsrc_handle Handle, paddr Paddr, size uint, out *Handle) Status
+// func Sys_vmo_create_physical(resource Handle, paddr Paddr, size uint, out *Handle) Status
 TEXT ·Sys_vmo_create_physical(SB),NOSPLIT,$0-36
-	MOVW rsrc_handle+0(FP), R0
+	MOVW resource+0(FP), R0
 	MOVD paddr+8(FP), R1
 	MOVD size+16(FP), R2
 	MOVD out+24(FP), R3
@@ -1064,12 +1079,12 @@ TEXT ·Sys_vmo_create_physical(SB),NOSPLIT,$0-36
 	MOVW R0, ret+32(FP)
 	RET
 
-// func Sys_iommu_create(rsrc_handle Handle, typ uint32, desc unsafe.Pointer, desc_len uint32, out *Handle) Status
+// func Sys_iommu_create(resource Handle, typ uint32, desc unsafe.Pointer, desc_size uint, out *Handle) Status
 TEXT ·Sys_iommu_create(SB),NOSPLIT,$0-36
-	MOVW rsrc_handle+0(FP), R0
+	MOVW resource+0(FP), R0
 	MOVW typ+4(FP), R1
 	MOVD desc+8(FP), R2
-	MOVW desc_len+16(FP), R3
+	MOVD desc_size+16(FP), R3
 	MOVD out+24(FP), R4
 	BL vdso_zx_iommu_create(SB)
 	MOVW R0, ret+32(FP)
@@ -1085,9 +1100,9 @@ TEXT ·Sys_bti_create(SB),NOSPLIT,$0-28
 	MOVW R0, ret+24(FP)
 	RET
 
-// func Sys_bti_pin(bti Handle, options uint32, vmo Handle, offset uint64, size uint64, addrs *Paddr, addrs_count uint, out *Handle) Status
+// func Sys_bti_pin(handle Handle, options uint32, vmo Handle, offset uint64, size uint64, addrs *Paddr, addrs_count uint, out *Handle) Status
 TEXT ·Sys_bti_pin(SB),NOSPLIT,$0-60
-	MOVW bti+0(FP), R0
+	MOVW handle+0(FP), R0
 	MOVW options+4(FP), R1
 	MOVW vmo+8(FP), R2
 	MOVD offset+16(FP), R3
@@ -1099,53 +1114,41 @@ TEXT ·Sys_bti_pin(SB),NOSPLIT,$0-60
 	MOVW R0, ret+56(FP)
 	RET
 
-// func Sys_bti_release_quarantine(bti Handle) Status
+// func Sys_bti_release_quarantine(handle Handle) Status
 TEXT ·Sys_bti_release_quarantine(SB),NOSPLIT,$0-12
-	MOVW bti+0(FP), R0
+	MOVW handle+0(FP), R0
 	BL vdso_zx_bti_release_quarantine(SB)
 	MOVW R0, ret+8(FP)
 	RET
 
-// func Sys_pmt_unpin(pmt Handle) Status
+// func Sys_pmt_unpin(handle Handle) Status
 TEXT ·Sys_pmt_unpin(SB),NOSPLIT,$0-12
-	MOVW pmt+0(FP), R0
+	MOVW handle+0(FP), R0
 	BL vdso_zx_pmt_unpin(SB)
 	MOVW R0, ret+8(FP)
 	RET
 
-// func Sys_bootloader_fb_get_info(format *uint32, width *uint32, height *uint32, stride *uint32) Status
-TEXT ·Sys_bootloader_fb_get_info(SB),NOSPLIT,$0-36
-	MOVD format+0(FP), R0
-	MOVD width+8(FP), R1
-	MOVD height+16(FP), R2
-	MOVD stride+24(FP), R3
-	BL vdso_zx_bootloader_fb_get_info(SB)
-	MOVW R0, ret+32(FP)
-	RET
-
-// func Sys_set_framebuffer(handle Handle, vaddr unsafe.Pointer, len uint32, format uint32, width uint32, height uint32, stride uint32) Status
-TEXT ·Sys_set_framebuffer(SB),NOSPLIT,$0-44
-	MOVW handle+0(FP), R0
-	MOVD vaddr+8(FP), R1
-	MOVW len+16(FP), R2
-	MOVW format+20(FP), R3
-	MOVW width+24(FP), R4
-	MOVW height+28(FP), R5
-	MOVW stride+32(FP), R6
-	BL vdso_zx_set_framebuffer(SB)
+// func Sys_framebuffer_get_info(resource Handle, format *uint32, width *uint32, height *uint32, stride *uint32) Status
+TEXT ·Sys_framebuffer_get_info(SB),NOSPLIT,$0-44
+	MOVW resource+0(FP), R0
+	MOVD format+8(FP), R1
+	MOVD width+16(FP), R2
+	MOVD height+24(FP), R3
+	MOVD stride+32(FP), R4
+	BL vdso_zx_framebuffer_get_info(SB)
 	MOVW R0, ret+40(FP)
 	RET
 
-// func Sys_set_framebuffer_vmo(handle Handle, vmo Handle, len uint32, format uint32, width uint32, height uint32, stride uint32) Status
-TEXT ·Sys_set_framebuffer_vmo(SB),NOSPLIT,$0-36
-	MOVW handle+0(FP), R0
+// func Sys_framebuffer_set_range(resource Handle, vmo Handle, len uint32, format uint32, width uint32, height uint32, stride uint32) Status
+TEXT ·Sys_framebuffer_set_range(SB),NOSPLIT,$0-36
+	MOVW resource+0(FP), R0
 	MOVW vmo+4(FP), R1
 	MOVW len+8(FP), R2
 	MOVW format+12(FP), R3
 	MOVW width+16(FP), R4
 	MOVW height+20(FP), R5
 	MOVW stride+24(FP), R6
-	BL vdso_zx_set_framebuffer_vmo(SB)
+	BL vdso_zx_framebuffer_set_range(SB)
 	MOVW R0, ret+32(FP)
 	RET
 
@@ -1158,21 +1161,18 @@ TEXT ·Sys_pc_firmware_tables(SB),NOSPLIT,$0-28
 	MOVW R0, ret+24(FP)
 	RET
 
-// func Sys_smc_call(rsrc_handle Handle, arg0 uint64, arg1 uint64, arg2 uint64, arg3 uint64, out_smc_status *uint64) Status
-TEXT ·Sys_smc_call(SB),NOSPLIT,$0-52
-	MOVW rsrc_handle+0(FP), R0
-	MOVD arg0+8(FP), R1
-	MOVD arg1+16(FP), R2
-	MOVD arg2+24(FP), R3
-	MOVD arg3+32(FP), R4
-	MOVD out_smc_status+40(FP), R5
+// func Sys_smc_call(handle Handle, parameters *SMCParameters, out_smc_result *SMCResult) Status
+TEXT ·Sys_smc_call(SB),NOSPLIT,$0-28
+	MOVW handle+0(FP), R0
+	MOVD parameters+8(FP), R1
+	MOVD out_smc_result+16(FP), R2
 	BL vdso_zx_smc_call(SB)
-	MOVW R0, ret+48(FP)
+	MOVW R0, ret+24(FP)
 	RET
 
-// func Sys_resource_create(parent_handle Handle, kind uint32, low uint64, high uint64, resource_out *Handle) Status
+// func Sys_resource_create(parent_resource Handle, kind uint32, low uint64, high uint64, resource_out *Handle) Status
 TEXT ·Sys_resource_create(SB),NOSPLIT,$0-36
-	MOVW parent_handle+0(FP), R0
+	MOVW parent_resource+0(FP), R0
 	MOVW kind+4(FP), R1
 	MOVD low+8(FP), R2
 	MOVD high+16(FP), R3
@@ -1181,17 +1181,18 @@ TEXT ·Sys_resource_create(SB),NOSPLIT,$0-36
 	MOVW R0, ret+32(FP)
 	RET
 
-// func Sys_system_mexec(kernel Handle, bootimage Handle) Status
-TEXT ·Sys_system_mexec(SB),NOSPLIT,$0-12
-	MOVW kernel+0(FP), R0
-	MOVW bootimage+4(FP), R1
+// func Sys_system_mexec(resource Handle, kernel Handle, bootimage Handle) Status
+TEXT ·Sys_system_mexec(SB),NOSPLIT,$0-20
+	MOVW resource+0(FP), R0
+	MOVW kernel+4(FP), R1
+	MOVW bootimage+8(FP), R2
 	BL vdso_zx_system_mexec(SB)
-	MOVW R0, ret+8(FP)
+	MOVW R0, ret+16(FP)
 	RET
 
-// func Sys_system_powerctl(root_rsrc Handle, cmd uint32, arg *int) Status
+// func Sys_system_powerctl(resource Handle, cmd uint32, arg *int) Status
 TEXT ·Sys_system_powerctl(SB),NOSPLIT,$0-20
-	MOVW root_rsrc+0(FP), R0
+	MOVW resource+0(FP), R0
 	MOVW cmd+4(FP), R1
 	MOVD arg+8(FP), R2
 	BL vdso_zx_system_powerctl(SB)
