@@ -26,7 +26,7 @@ func futexsleep(addr *uint32, val uint32, ns int64) {
 	if ns < 0 {
 		deadline = zx.Time(zx.TimensecInfinite)
 	}
-	zx.Sys_futex_wait((*int)(unsafe.Pointer(addr)), int(val), deadline)
+	zx.Sys_futex_wait((*int)(unsafe.Pointer(addr)), int32(val), deadline)
 }
 
 //go:nosplit
@@ -142,13 +142,13 @@ var gothreadname = []byte("gothread")
 func newosproc(mp *m, stk unsafe.Pointer) {
 	p := zx.Handle(0) // TODO: only works due to temporary hack in zircon
 	var h zx.Handle
-	status := zx.Sys_thread_create(p, &gothreadname[0], uint32(len(gothreadname)), 0, &h)
+	status := zx.Sys_thread_create(p, &gothreadname[0], uint(len(gothreadname)), 0, &h)
 	if status < 0 {
 		println("runtime: newosproc zx.Sys_thread_create failed:", h)
 		exit(2)
 	}
 
-	status = zx.Sys_thread_start(h, funcPC(threadinit), uintptr(stk), uintptr(unsafe.Pointer(mp)), 0)
+	status = zx.Sys_thread_start(h, zx.Vaddr(funcPC(threadinit)), zx.Vaddr(stk), uintptr(unsafe.Pointer(mp)), 0)
 	if status < 0 {
 		println("runtime: newosproc zx.Sys_thread_start failed:", h)
 		exit(2)
@@ -277,7 +277,7 @@ func write(fd uintptr, buf unsafe.Pointer, n int32) int32 {
 
 //go:nosplit
 func exit(code int32) {
-	zx.Sys_process_exit(int(code))
+	zx.Sys_process_exit(int64(code))
 }
 
 //go:nosplit
