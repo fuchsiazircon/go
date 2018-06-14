@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "69cde77a_b12a015d",
+        "filename": "src/syscall/zx/syscalls_fuchsia_amd64.s",
+        "patchSetId": 2
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 5020
+      },
+      "writtenOn": "2018-06-14T22:16:59Z",
+      "side": 1,
+      "message": "I don\u0027t understand why the clock ID types in this file are int32 rather than uint32.",
+      "range": {
+        "startLine": 10,
+        "startChar": 31,
+        "endLine": 10,
+        "endChar": 36
+      },
+      "revId": "25252d70ab22472c53b06927dbbcdee08831e71d",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    }
+  ]
+}
