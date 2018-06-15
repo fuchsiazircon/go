@@ -736,6 +736,41 @@ TEXT ·Sys_vmo_set_cache_policy(SB),NOSPLIT,$0-12
 	MOVW R0, ret+8(FP)
 	RET
 
+// func Sys_vmar_allocate_old(parent_vmar Handle, offset uint64, size uint64, map_flags uint32, child_vmar *Handle, child_addr *Vaddr) Status
+TEXT ·Sys_vmar_allocate_old(SB),NOSPLIT,$0-52
+	MOVW parent_vmar+0(FP), R0
+	MOVD offset+8(FP), R1
+	MOVD size+16(FP), R2
+	MOVW map_flags+24(FP), R3
+	MOVD child_vmar+32(FP), R4
+	MOVD child_addr+40(FP), R5
+	BL vdso_zx_vmar_allocate_old(SB)
+	MOVW R0, ret+48(FP)
+	RET
+
+// func Sys_vmar_map_old(handle Handle, vmar_offset uint64, vmo Handle, vmo_offset uint64, len uint64, map_flags uint32, mapped_addr *Vaddr) Status
+TEXT ·Sys_vmar_map_old(SB),NOSPLIT,$0-60
+	MOVW handle+0(FP), R0
+	MOVD vmar_offset+8(FP), R1
+	MOVW vmo+16(FP), R2
+	MOVD vmo_offset+24(FP), R3
+	MOVD len+32(FP), R4
+	MOVW map_flags+40(FP), R5
+	MOVD mapped_addr+48(FP), R6
+	BL vdso_zx_vmar_map_old(SB)
+	MOVW R0, ret+56(FP)
+	RET
+
+// func Sys_vmar_protect_old(handle Handle, addr Vaddr, len uint64, prot_flags uint32) Status
+TEXT ·Sys_vmar_protect_old(SB),NOSPLIT,$0-36
+	MOVW handle+0(FP), R0
+	MOVD addr+8(FP), R1
+	MOVD len+16(FP), R2
+	MOVW prot_flags+24(FP), R3
+	BL vdso_zx_vmar_protect_old(SB)
+	MOVW R0, ret+32(FP)
+	RET
+
 // func sys_vmar_allocate(parent_vmar Handle, offset uint64, size uint64, map_flags uint32, child_vmar *Handle, child_addr *Vaddr) Status
 TEXT ·sys_vmar_allocate(SB),NOSPLIT,$0-52
 	MOVW parent_vmar+0(FP), R0
