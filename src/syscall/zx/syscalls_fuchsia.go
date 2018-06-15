@@ -88,6 +88,9 @@ import "unsafe"
 //go:cgo_import_dynamic vdso_zx_vmo_op_range zx_vmo_op_range "libzircon.so"
 //go:cgo_import_dynamic vdso_zx_vmo_clone zx_vmo_clone "libzircon.so"
 //go:cgo_import_dynamic vdso_zx_vmo_set_cache_policy zx_vmo_set_cache_policy "libzircon.so"
+//go:cgo_import_dynamic vdso_zx_vmar_allocate_old zx_vmar_allocate_old "libzircon.so"
+//go:cgo_import_dynamic vdso_zx_vmar_map_old zx_vmar_map_old "libzircon.so"
+//go:cgo_import_dynamic vdso_zx_vmar_protect_old zx_vmar_protect_old "libzircon.so"
 //go:cgo_import_dynamic vdso_zx_vmar_allocate zx_vmar_allocate "libzircon.so"
 //go:cgo_import_dynamic vdso_zx_vmar_destroy zx_vmar_destroy "libzircon.so"
 //go:cgo_import_dynamic vdso_zx_vmar_map zx_vmar_map "libzircon.so"
@@ -216,6 +219,9 @@ import "unsafe"
 //go:linkname vdso_zx_vmo_op_range vdso_zx_vmo_op_range
 //go:linkname vdso_zx_vmo_clone vdso_zx_vmo_clone
 //go:linkname vdso_zx_vmo_set_cache_policy vdso_zx_vmo_set_cache_policy
+//go:linkname vdso_zx_vmar_allocate_old vdso_zx_vmar_allocate_old
+//go:linkname vdso_zx_vmar_map_old vdso_zx_vmar_map_old
+//go:linkname vdso_zx_vmar_protect_old vdso_zx_vmar_protect_old
 //go:linkname vdso_zx_vmar_allocate vdso_zx_vmar_allocate
 //go:linkname vdso_zx_vmar_destroy vdso_zx_vmar_destroy
 //go:linkname vdso_zx_vmar_map vdso_zx_vmar_map
@@ -345,6 +351,9 @@ var (
 	vdso_zx_vmo_op_range                        uintptr
 	vdso_zx_vmo_clone                           uintptr
 	vdso_zx_vmo_set_cache_policy                uintptr
+	vdso_zx_vmar_allocate_old                   uintptr
+	vdso_zx_vmar_map_old                        uintptr
+	vdso_zx_vmar_protect_old                    uintptr
 	vdso_zx_vmar_allocate                       uintptr
 	vdso_zx_vmar_destroy                        uintptr
 	vdso_zx_vmar_map                            uintptr
@@ -710,6 +719,18 @@ func Sys_vmo_clone(handle Handle, options uint32, offset uint64, size uint64, ou
 //go:noescape
 //go:nosplit
 func Sys_vmo_set_cache_policy(handle Handle, cache_policy uint32) Status
+
+//go:noescape
+//go:nosplit
+func Sys_vmar_allocate_old(parent_vmar Handle, offset uint64, size uint64, map_flags uint32, child_vmar *Handle, child_addr *Vaddr) Status
+
+//go:noescape
+//go:nosplit
+func Sys_vmar_map_old(handle Handle, vmar_offset uint64, vmo Handle, vmo_offset uint64, len uint64, map_flags uint32, mapped_addr *Vaddr) Status
+
+//go:noescape
+//go:nosplit
+func Sys_vmar_protect_old(handle Handle, addr Vaddr, len uint64, prot_flags uint32) Status
 
 //go:noescape
 //go:nosplit
