@@ -341,7 +341,7 @@ TEXT ·sys_channel_write(SB),NOSPLIT,$0-44
 	MOVL AX, ret+40(FP)
 	RET
 
-// func Sys_channel_call_noretry(handle Handle, options uint32, deadline Time, args *ChannelCallArgs, actual_bytes *uint32, actual_handles *uint32, read_status *Status) Status
+// func Sys_channel_call_noretry(handle Handle, options uint32, deadline Time, args *ChannelCallArgs, actual_bytes *uint32, actual_handles *uint32) Status
 TEXT ·Sys_channel_call_noretry(SB),NOSPLIT,$24-52
 	MOVL handle+0(FP), DI
 	MOVL options+4(FP), SI
@@ -349,7 +349,6 @@ TEXT ·Sys_channel_call_noretry(SB),NOSPLIT,$24-52
 	MOVQ args+16(FP), CX
 	MOVQ actual_bytes+24(FP), R8
 	MOVQ actual_handles+32(FP), R9
-	MOVQ read_status+40(FP), R12
 	MOVQ SP, BP   // BP is preserved across vsdo call by the x86-64 ABI
 	ANDQ $~15, SP // stack alignment for x86-64 ABI
 	PUSHQ R12
@@ -357,22 +356,21 @@ TEXT ·Sys_channel_call_noretry(SB),NOSPLIT,$24-52
 	CALL AX
 	POPQ R12
 	MOVQ BP, SP
-	MOVL AX, ret+48(FP)
+	MOVL AX, ret+40(FP)
 	RET
 
-// func Sys_channel_call_finish(deadline Time, args *ChannelCallArgs, actual_bytes *uint32, actual_handles *uint32, read_status *Status) Status
+// func Sys_channel_call_finish(deadline Time, args *ChannelCallArgs, actual_bytes *uint32, actual_handles *uint32) Status
 TEXT ·Sys_channel_call_finish(SB),NOSPLIT,$0-44
 	MOVQ deadline+0(FP), DI
 	MOVQ args+8(FP), SI
 	MOVQ actual_bytes+16(FP), DX
 	MOVQ actual_handles+24(FP), CX
-	MOVQ read_status+32(FP), R8
 	MOVQ vdso_zx_channel_call_finish(SB), AX
 	CALL AX
-	MOVL AX, ret+40(FP)
+	MOVL AX, ret+32(FP)
 	RET
 
-// func Sys_channel_call(handle Handle, options uint32, deadline Time, args *ChannelCallArgs, actual_bytes *uint32, actual_handles *uint32, read_status *Status) Status
+// func Sys_channel_call(handle Handle, options uint32, deadline Time, args *ChannelCallArgs, actual_bytes *uint32, actual_handles *uint32) Status
 TEXT ·Sys_channel_call(SB),NOSPLIT,$24-52
 	MOVL handle+0(FP), DI
 	MOVL options+4(FP), SI
@@ -380,7 +378,6 @@ TEXT ·Sys_channel_call(SB),NOSPLIT,$24-52
 	MOVQ args+16(FP), CX
 	MOVQ actual_bytes+24(FP), R8
 	MOVQ actual_handles+32(FP), R9
-	MOVQ read_status+40(FP), R12
 	MOVQ SP, BP   // BP is preserved across vsdo call by the x86-64 ABI
 	ANDQ $~15, SP // stack alignment for x86-64 ABI
 	PUSHQ R12
@@ -388,7 +385,7 @@ TEXT ·Sys_channel_call(SB),NOSPLIT,$24-52
 	CALL AX
 	POPQ R12
 	MOVQ BP, SP
-	MOVL AX, ret+48(FP)
+	MOVL AX, ret+40(FP)
 	RET
 
 // func sys_socket_create(options uint32, out0 *Handle, out1 *Handle) Status

@@ -256,7 +256,7 @@ func (c *Channel) Write(data []byte, handles []Handle, flags uint32) error {
 	return nil
 }
 
-func (c *Channel) Call(flags uint32, deadline Time, wData []byte, wHandles []Handle, rData []byte, rHandles []Handle) (actualBytes, actualHandles uint32, actualStatus Status, err error) {
+func (c *Channel) Call(flags uint32, deadline Time, wData []byte, wHandles []Handle, rData []byte, rHandles []Handle) (actualBytes, actualHandles uint32, err error) {
 	var writeDataPtr uintptr
 	if len(wData) > 0 {
 		writeDataPtr = uintptr(unsafe.Pointer(&wData[0]))
@@ -284,11 +284,11 @@ func (c *Channel) Call(flags uint32, deadline Time, wData []byte, wHandles []Han
 		ReadNumHandles:  uint32(len(rHandles)),
 	}
 
-	status := Sys_channel_call(Handle(*c), flags, deadline, args, &actualBytes, &actualHandles, &actualStatus)
+	status := Sys_channel_call(Handle(*c), flags, deadline, args, &actualBytes, &actualHandles)
 	if status != ErrOk {
 		err = Error{Status: status, Text: "zx.Channel.Call"}
 	}
-	return actualBytes, actualHandles, actualStatus, err
+	return actualBytes, actualHandles, err
 }
 
 func NewChannel(flags uint32) (c0, c1 Channel, err error) {
