@@ -295,7 +295,7 @@ TEXT ·sys_channel_write(SB),NOSPLIT,$0-44
 	MOVW R0, ret+40(FP)
 	RET
 
-// func Sys_channel_call_noretry(handle Handle, options uint32, deadline Time, args *ChannelCallArgs, actual_bytes *uint32, actual_handles *uint32, read_status *Status) Status
+// func Sys_channel_call_noretry(handle Handle, options uint32, deadline Time, args *ChannelCallArgs, actual_bytes *uint32, actual_handles *uint32) Status
 TEXT ·Sys_channel_call_noretry(SB),NOSPLIT,$0-52
 	MOVW handle+0(FP), R0
 	MOVW options+4(FP), R1
@@ -303,23 +303,21 @@ TEXT ·Sys_channel_call_noretry(SB),NOSPLIT,$0-52
 	MOVD args+16(FP), R3
 	MOVD actual_bytes+24(FP), R4
 	MOVD actual_handles+32(FP), R5
-	MOVD read_status+40(FP), R6
 	BL vdso_zx_channel_call_noretry(SB)
-	MOVW R0, ret+48(FP)
+	MOVW R0, ret+40(FP)
 	RET
 
-// func Sys_channel_call_finish(deadline Time, args *ChannelCallArgs, actual_bytes *uint32, actual_handles *uint32, read_status *Status) Status
+// func Sys_channel_call_finish(deadline Time, args *ChannelCallArgs, actual_bytes *uint32, actual_handles *uint32) Status
 TEXT ·Sys_channel_call_finish(SB),NOSPLIT,$0-44
 	MOVD deadline+0(FP), R0
 	MOVD args+8(FP), R1
 	MOVD actual_bytes+16(FP), R2
 	MOVD actual_handles+24(FP), R3
-	MOVD read_status+32(FP), R4
 	BL vdso_zx_channel_call_finish(SB)
-	MOVW R0, ret+40(FP)
+	MOVW R0, ret+32(FP)
 	RET
 
-// func Sys_channel_call(handle Handle, options uint32, deadline Time, args *ChannelCallArgs, actual_bytes *uint32, actual_handles *uint32, read_status *Status) Status
+// func Sys_channel_call(handle Handle, options uint32, deadline Time, args *ChannelCallArgs, actual_bytes *uint32, actual_handles *uint32) Status
 TEXT ·Sys_channel_call(SB),NOSPLIT,$0-52
 	MOVW handle+0(FP), R0
 	MOVW options+4(FP), R1
@@ -327,9 +325,8 @@ TEXT ·Sys_channel_call(SB),NOSPLIT,$0-52
 	MOVD args+16(FP), R3
 	MOVD actual_bytes+24(FP), R4
 	MOVD actual_handles+32(FP), R5
-	MOVD read_status+40(FP), R6
 	BL vdso_zx_channel_call(SB)
-	MOVW R0, ret+48(FP)
+	MOVW R0, ret+40(FP)
 	RET
 
 // func sys_socket_create(options uint32, out0 *Handle, out1 *Handle) Status
