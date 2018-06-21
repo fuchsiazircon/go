@@ -46,18 +46,10 @@ func (r *RemoteIO) txn(msg *Msg) (uint32, error) {
 
 	op := msg.op
 	msg.Txid = atomic.AddUint32(&r.txid, 1) - 1
-	numBytes, _, rs, err := msg.CallMsg(r.h)
+	numBytes, _, err := msg.CallMsg(r.h)
 	if err != nil {
-		if mxerr, hasStatus := err.(zx.Error); hasStatus && mxerr.Status == zx.ErrCallFailed {
-			msg.DiscardHandles()
-			// Read failure: Real error in rs
-			msg.Hcount = 0
-			return 0, zx.Error{Status: rs, Text: "RemoteIO"}
-		} else {
-			// Write failure
-			msg.DiscardHandles()
-			return 0, err
-		}
+		msg.Hcount = 0
+		return 0, err
 	}
 
 	if !msg.IsValidIncoming(numBytes) || msg.Op() != op {

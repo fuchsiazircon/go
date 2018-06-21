@@ -76,7 +76,7 @@ type Msg struct {
 	Data [MessageChunkSize]uint8
 }
 
-func (m *Msg) CallMsg(c *zx.Channel) (numBytes, numHandles uint32, callStatus zx.Status, err error) {
+func (m *Msg) CallMsg(c *zx.Channel) (numBytes, numHandles uint32, err error) {
 	wData := (*[MessageSizeMax]byte)(unsafe.Pointer(m))[:MessageHeaderSize+m.Datalen]
 	var wHandles []zx.Handle
 	if m.Hcount > 0 {
@@ -84,7 +84,7 @@ func (m *Msg) CallMsg(c *zx.Channel) (numBytes, numHandles uint32, callStatus zx
 	}
 	rData := (*[MessageSizeMax]byte)(unsafe.Pointer(m))[:]
 	rHandles := m.Handle[:]
-	numBytes, numHandles, callStatus, err = c.Call(0, zx.TimensecInfinite, wData, wHandles, rData, rHandles)
+	numBytes, numHandles, err = c.Call(0, zx.TimensecInfinite, wData, wHandles, rData, rHandles)
 	m.Hcount = numHandles
 	return
 }
