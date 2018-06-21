@@ -223,6 +223,10 @@ func (c *Channel) Close() error {
 	return err
 }
 
+func (c *Channel) IsValid() bool {
+	return (*Handle)(c).IsValid()
+}
+
 func (c *Channel) Read(data []byte, handles []Handle, flags uint32) (numBytes, numHandles uint32, err error) {
 	numBytes = uint32(len(data))
 	numHandles = uint32(len(handles))
