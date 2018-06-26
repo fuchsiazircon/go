@@ -940,14 +940,13 @@ TEXT ·sys_vmar_protect(SB),NOSPLIT,$0-36
 	MOVL AX, ret+32(FP)
 	RET
 
-// func Sys_cprng_draw(buffer unsafe.Pointer, data_size uint, actual *uint) Status
+// func Sys_cprng_draw(buffer unsafe.Pointer, data_size uint) Status
 TEXT ·Sys_cprng_draw(SB),NOSPLIT,$0-28
 	MOVQ buffer+0(FP), DI
 	MOVQ data_size+8(FP), SI
-	MOVQ actual+16(FP), DX
 	MOVQ vdso_zx_cprng_draw(SB), AX
 	CALL AX
-	MOVL AX, ret+24(FP)
+	MOVL AX, ret+16(FP)
 	RET
 
 // func sys_cprng_draw_new(buffer unsafe.Pointer, data_size uint) Status
