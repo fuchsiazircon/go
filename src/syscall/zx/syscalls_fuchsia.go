@@ -754,7 +754,7 @@ func sys_vmar_protect(handle Handle, addr Vaddr, len uint64, prot_flags uint32) 
 
 //go:noescape
 //go:nosplit
-func Sys_cprng_draw(buffer unsafe.Pointer, data_size uint, actual *uint) Status
+func Sys_cprng_draw(buffer unsafe.Pointer, data_size uint) Status
 
 //go:noescape
 //go:nosplit
