@@ -4,11 +4,12 @@
 
 import("//build/config/sysroot.gni")
 import("//build/go/go_test.gni")
+import("//build/host.gni")
 import("//build/package.gni")
 
 if (current_toolchain == target_toolchain) {
   action("go_toolchain") {
-    go_root = "$root_out_dir/goroot"
+    go_root = "$host_tools_dir/goroot"
 
     # These files are copied over to //out by makefuchsia.go.
     copied_files = [
@@ -51,11 +52,31 @@ if (current_toolchain == target_toolchain) {
       target_cpu,
     ]
   }
+
+  # A symlink from the old location to the new, while we're transitioning
+  # to the new.
+  action("old_go_toolchain_symlink") {
+    old_go_root = "$root_out_dir/goroot"
+    go_root = "$host_tools_dir/goroot"
+    script = "/bin/ln"
+    args = [
+      "-snf",
+      rebase_path(go_root),
+      rebase_path(old_go_root),
+    ]
+    outputs = [
+      old_go_root
+    ]
+    deps = [
+      ":go_toolchain"
+    ]
+  }
 }
 
 group("go_runtime") {
   public_deps = [
     ":go_toolchain(${target_toolchain})",
+    ":old_go_toolchain_symlink(${target_toolchain})",
   ]
 }
 
