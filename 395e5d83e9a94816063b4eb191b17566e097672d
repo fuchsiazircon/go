@@ -22,6 +22,30 @@
       "revId": "395e5d83e9a94816063b4eb191b17566e097672d",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8ddae04f_da3fdc46",
+        "filename": "BUILD.gn",
+        "patchSetId": 1
+      },
+      "lineNbr": 65,
+      "author": {
+        "id": 5080
+      },
+      "writtenOn": "2018-06-27T04:02:41Z",
+      "side": 1,
+      "message": "I\u0027m all for movable trees, but we\u0027re so far away from that I punted.\ne.g.,\nfind out -type l | xargs ls -l\n\nAre we going to formally commit to movable trees?\n[I remember moving a tree and even git complained.]",
+      "parentUuid": "e5afddef_f435ccde",
+      "range": {
+        "startLine": 64,
+        "startChar": 0,
+        "endLine": 65,
+        "endChar": 31
+      },
+      "revId": "395e5d83e9a94816063b4eb191b17566e097672d",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
     }
   ]
 }
