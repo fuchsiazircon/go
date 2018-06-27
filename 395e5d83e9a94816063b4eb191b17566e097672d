@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "e5afddef_f435ccde",
+        "filename": "BUILD.gn",
+        "patchSetId": 1
+      },
+      "lineNbr": 65,
+      "author": {
+        "id": 9195
+      },
+      "writtenOn": "2018-06-27T02:30:38Z",
+      "side": 1,
+      "message": "I think we will want the link to be relative instead of absolute.",
+      "range": {
+        "startLine": 64,
+        "startChar": 0,
+        "endLine": 65,
+        "endChar": 31
+      },
+      "revId": "395e5d83e9a94816063b4eb191b17566e097672d",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    }
+  ]
+}
