@@ -20,5 +20,6 @@ func init() {
 type cprngReader struct{}
 
 func (r *cprngReader) Read(b []byte) (n int, err error) {
-	return zx.RandRead(b)
+	zx.RandRead(b)
+	return len(b), nil
 }

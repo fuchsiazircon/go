@@ -549,21 +549,8 @@ func (l *Log) Close() (err error) {
 	return err
 }
 
-func RandRead(b []byte) (n int, err error) {
-	var total uint
-
-	toRead := ZX_CPRNG_DRAW_MAX_LEN
-	for start := 0; start < len(b); start += ZX_CPRNG_DRAW_MAX_LEN {
-		if start+toRead > len(b) {
-			toRead = len(b) - start
-		}
-		if status := sys_cprng_draw_new(unsafe.Pointer(&b[start]), uint(toRead)); status != ErrOk {
-			return int(total), Error{Status: status, Text: "zx.RandRead"}
-		}
-		total += uint(toRead)
-	}
-
-	return int(total), nil
+func RandRead(b []byte) {
+	sys_cprng_draw(unsafe.Pointer(&b[0]), len(b))
 }
 
 // Error is a Status with associated error text.
