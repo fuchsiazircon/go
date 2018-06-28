@@ -97,7 +97,6 @@ import "unsafe"
 //go:cgo_import_dynamic vdso_zx_vmar_unmap zx_vmar_unmap "libzircon.so"
 //go:cgo_import_dynamic vdso_zx_vmar_protect zx_vmar_protect "libzircon.so"
 //go:cgo_import_dynamic vdso_zx_cprng_draw zx_cprng_draw "libzircon.so"
-//go:cgo_import_dynamic vdso_zx_cprng_draw_new zx_cprng_draw_new "libzircon.so"
 //go:cgo_import_dynamic vdso_zx_cprng_add_entropy zx_cprng_add_entropy "libzircon.so"
 //go:cgo_import_dynamic vdso_zx_fifo_create zx_fifo_create "libzircon.so"
 //go:cgo_import_dynamic vdso_zx_fifo_read zx_fifo_read "libzircon.so"
@@ -228,7 +227,6 @@ import "unsafe"
 //go:linkname vdso_zx_vmar_unmap vdso_zx_vmar_unmap
 //go:linkname vdso_zx_vmar_protect vdso_zx_vmar_protect
 //go:linkname vdso_zx_cprng_draw vdso_zx_cprng_draw
-//go:linkname vdso_zx_cprng_draw_new vdso_zx_cprng_draw_new
 //go:linkname vdso_zx_cprng_add_entropy vdso_zx_cprng_add_entropy
 //go:linkname vdso_zx_fifo_create vdso_zx_fifo_create
 //go:linkname vdso_zx_fifo_read vdso_zx_fifo_read
@@ -360,7 +358,6 @@ var (
 	vdso_zx_vmar_unmap                          uintptr
 	vdso_zx_vmar_protect                        uintptr
 	vdso_zx_cprng_draw                          uintptr
-	vdso_zx_cprng_draw_new                      uintptr
 	vdso_zx_cprng_add_entropy                   uintptr
 	vdso_zx_fifo_create                         uintptr
 	vdso_zx_fifo_read                           uintptr
@@ -754,11 +751,7 @@ func sys_vmar_protect(handle Handle, addr Vaddr, len uint64, prot_flags uint32) 
 
 //go:noescape
 //go:nosplit
-func Sys_cprng_draw(buffer unsafe.Pointer, data_size uint) Status
-
-//go:noescape
-//go:nosplit
-func sys_cprng_draw_new(buffer unsafe.Pointer, data_size uint) Status
+func Sys_cprng_draw(buffer unsafe.Pointer, data_size uint)
 
 //go:noescape
 //go:nosplit
