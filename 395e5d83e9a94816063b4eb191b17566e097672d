@@ -46,6 +46,30 @@
       "revId": "395e5d83e9a94816063b4eb191b17566e097672d",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "719f4361_41a26f7e",
+        "filename": "BUILD.gn",
+        "patchSetId": 1
+      },
+      "lineNbr": 65,
+      "author": {
+        "id": 9195
+      },
+      "writtenOn": "2018-06-28T00:07:57Z",
+      "side": 1,
+      "message": "Good point. I looked at the output from my Garnet build and found that it\u0027s primarily build/go/build.py that is creating violations. I prepared a CL here: https://fuchsia-review.googlesource.com/c/build/+/170092",
+      "parentUuid": "8ddae04f_da3fdc46",
+      "range": {
+        "startLine": 64,
+        "startChar": 0,
+        "endLine": 65,
+        "endChar": 31
+      },
+      "revId": "395e5d83e9a94816063b4eb191b17566e097672d",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
     }
   ]
 }
