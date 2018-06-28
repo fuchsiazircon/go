@@ -1,0 +1,67 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "8bf5545f_a7f8a4d3",
+        "filename": "src/syscall/zx/syscalls_fuchsia_amd64.s",
+        "patchSetId": 3
+      },
+      "lineNbr": 508,
+      "author": {
+        "id": 5020
+      },
+      "writtenOn": "2018-06-28T15:38:43Z",
+      "side": 1,
+      "message": "For instance you can see the difference in this call: no moving a return value out of AX.",
+      "revId": "1f8f26dbd4f624c42bfa60cd918ba21cfdc51c91",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "dfc46ac6_86de6eb7",
+        "filename": "src/syscall/zx/syscalls_fuchsia_amd64.s",
+        "patchSetId": 3
+      },
+      "lineNbr": 950,
+      "author": {
+        "id": 5020
+      },
+      "writtenOn": "2018-06-28T15:38:43Z",
+      "side": 1,
+      "message": "I\u0027m curious if these are supposed to be generated, and you manually edited.\n\nThis leaves the MOVL AX, ret+16(FP) line on 949. That shouldn\u0027t be needed now that this doesn\u0027t return a value.",
+      "range": {
+        "startLine": 943,
+        "startChar": 0,
+        "endLine": 950,
+        "endChar": 4
+      },
+      "revId": "1f8f26dbd4f624c42bfa60cd918ba21cfdc51c91",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f4ae1722_fa88c6d0",
+        "filename": "src/syscall/zx/syscalls_fuchsia_arm64.s",
+        "patchSetId": 3
+      },
+      "lineNbr": 828,
+      "author": {
+        "id": 5020
+      },
+      "writtenOn": "2018-06-28T15:38:43Z",
+      "side": 1,
+      "message": "Here too.",
+      "range": {
+        "startLine": 823,
+        "startChar": 0,
+        "endLine": 828,
+        "endChar": 4
+      },
+      "revId": "1f8f26dbd4f624c42bfa60cd918ba21cfdc51c91",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    }
+  ]
+}
