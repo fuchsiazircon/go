@@ -66,6 +66,30 @@
     },
     {
       "key": {
+        "uuid": "56edd5e9_3fc9d3f9",
+        "filename": "src/syscall/zx/syscalls_fuchsia_amd64.s",
+        "patchSetId": 3
+      },
+      "lineNbr": 950,
+      "author": {
+        "id": 9195
+      },
+      "writtenOn": "2018-06-28T16:21:26Z",
+      "side": 1,
+      "message": "Yes, the generator is preferred. If it generates a larger than expected diff, let me know and I will assist.",
+      "parentUuid": "09b7a694_8874c478",
+      "range": {
+        "startLine": 943,
+        "startChar": 0,
+        "endLine": 950,
+        "endChar": 4
+      },
+      "revId": "1f8f26dbd4f624c42bfa60cd918ba21cfdc51c91",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "f4ae1722_fa88c6d0",
         "filename": "src/syscall/zx/syscalls_fuchsia_arm64.s",
         "patchSetId": 3
