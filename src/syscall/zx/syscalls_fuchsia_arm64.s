@@ -22,6 +22,12 @@ TEXT ·Sys_clock_get_new(SB),NOSPLIT,$0-20
 	MOVW R0, ret+16(FP)
 	RET
 
+// func Sys_clock_get_monotonic() Time
+TEXT ·Sys_clock_get_monotonic(SB),NOSPLIT,$0-8
+	BL vdso_zx_clock_get_monotonic(SB)
+	MOVD R0, ret+0(FP)
+	RET
+
 // func Sys_nanosleep(deadline Time) Status
 TEXT ·Sys_nanosleep(SB),NOSPLIT,$0-12
 	MOVD deadline+0(FP), R0
@@ -105,6 +111,14 @@ TEXT ·sys_handle_close(SB),NOSPLIT,$0-12
 	MOVW handle+0(FP), R0
 	BL vdso_zx_handle_close(SB)
 	MOVW R0, ret+8(FP)
+	RET
+
+// func Sys_handle_close_many(handles *Handle, num_handles uint) Status
+TEXT ·Sys_handle_close_many(SB),NOSPLIT,$0-20
+	MOVD handles+0(FP), R0
+	MOVD num_handles+8(FP), R1
+	BL vdso_zx_handle_close_many(SB)
+	MOVW R0, ret+16(FP)
 	RET
 
 // func sys_handle_duplicate(handle Handle, rights Rights, out *Handle) Status
@@ -296,7 +310,7 @@ TEXT ·sys_channel_write(SB),NOSPLIT,$0-44
 	RET
 
 // func Sys_channel_call_noretry(handle Handle, options uint32, deadline Time, args *ChannelCallArgs, actual_bytes *uint32, actual_handles *uint32) Status
-TEXT ·Sys_channel_call_noretry(SB),NOSPLIT,$0-52
+TEXT ·Sys_channel_call_noretry(SB),NOSPLIT,$0-44
 	MOVW handle+0(FP), R0
 	MOVW options+4(FP), R1
 	MOVD deadline+8(FP), R2
@@ -308,7 +322,7 @@ TEXT ·Sys_channel_call_noretry(SB),NOSPLIT,$0-52
 	RET
 
 // func Sys_channel_call_finish(deadline Time, args *ChannelCallArgs, actual_bytes *uint32, actual_handles *uint32) Status
-TEXT ·Sys_channel_call_finish(SB),NOSPLIT,$0-44
+TEXT ·Sys_channel_call_finish(SB),NOSPLIT,$0-36
 	MOVD deadline+0(FP), R0
 	MOVD args+8(FP), R1
 	MOVD actual_bytes+16(FP), R2
@@ -318,7 +332,7 @@ TEXT ·Sys_channel_call_finish(SB),NOSPLIT,$0-44
 	RET
 
 // func Sys_channel_call(handle Handle, options uint32, deadline Time, args *ChannelCallArgs, actual_bytes *uint32, actual_handles *uint32) Status
-TEXT ·Sys_channel_call(SB),NOSPLIT,$0-52
+TEXT ·Sys_channel_call(SB),NOSPLIT,$0-44
 	MOVW handle+0(FP), R0
 	MOVW options+4(FP), R1
 	MOVD deadline+8(FP), R2
@@ -819,16 +833,23 @@ TEXT ·sys_vmar_protect(SB),NOSPLIT,$0-36
 	MOVW R0, ret+32(FP)
 	RET
 
-// func Sys_cprng_draw(buffer unsafe.Pointer, data_size uint) Status
-TEXT ·Sys_cprng_draw(SB),NOSPLIT,$0-28
+// func Sys_cprng_draw_once(buffer unsafe.Pointer, buffer_size uint) Status
+TEXT ·Sys_cprng_draw_once(SB),NOSPLIT,$0-20
 	MOVD buffer+0(FP), R0
-	MOVD data_size+8(FP), R1
-	BL vdso_zx_cprng_draw(SB)
+	MOVD buffer_size+8(FP), R1
+	BL vdso_zx_cprng_draw_once(SB)
 	MOVW R0, ret+16(FP)
 	RET
 
-// func sys_cprng_draw_new(buffer unsafe.Pointer, data_size uint) Status
-TEXT ·sys_cprng_draw_new(SB),NOSPLIT,$0-20
+// func Sys_cprng_draw(buffer unsafe.Pointer, buffer_size uint)
+TEXT ·Sys_cprng_draw(SB),NOSPLIT,$0-16
+	MOVD buffer+0(FP), R0
+	MOVD buffer_size+8(FP), R1
+	BL vdso_zx_cprng_draw(SB)
+	RET
+
+// func Sys_cprng_draw_new(buffer unsafe.Pointer, data_size uint) Status
+TEXT ·Sys_cprng_draw_new(SB),NOSPLIT,$0-20
 	MOVD buffer+0(FP), R0
 	MOVD data_size+8(FP), R1
 	BL vdso_zx_cprng_draw_new(SB)

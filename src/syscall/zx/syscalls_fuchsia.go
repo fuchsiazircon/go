@@ -11,6 +11,7 @@ import "unsafe"
 
 //go:cgo_import_dynamic vdso_zx_clock_get zx_clock_get "libzircon.so"
 //go:cgo_import_dynamic vdso_zx_clock_get_new zx_clock_get_new "libzircon.so"
+//go:cgo_import_dynamic vdso_zx_clock_get_monotonic zx_clock_get_monotonic "libzircon.so"
 //go:cgo_import_dynamic vdso_zx_nanosleep zx_nanosleep "libzircon.so"
 //go:cgo_import_dynamic vdso_zx_ticks_get zx_ticks_get "libzircon.so"
 //go:cgo_import_dynamic vdso_zx_ticks_per_second zx_ticks_per_second "libzircon.so"
@@ -23,6 +24,7 @@ import "unsafe"
 //go:cgo_import_dynamic vdso_zx_system_get_features zx_system_get_features "libzircon.so"
 //go:cgo_import_dynamic vdso_zx_cache_flush zx_cache_flush "libzircon.so"
 //go:cgo_import_dynamic vdso_zx_handle_close zx_handle_close "libzircon.so"
+//go:cgo_import_dynamic vdso_zx_handle_close_many zx_handle_close_many "libzircon.so"
 //go:cgo_import_dynamic vdso_zx_handle_duplicate zx_handle_duplicate "libzircon.so"
 //go:cgo_import_dynamic vdso_zx_handle_replace zx_handle_replace "libzircon.so"
 //go:cgo_import_dynamic vdso_zx_object_wait_one zx_object_wait_one "libzircon.so"
@@ -96,6 +98,7 @@ import "unsafe"
 //go:cgo_import_dynamic vdso_zx_vmar_map zx_vmar_map "libzircon.so"
 //go:cgo_import_dynamic vdso_zx_vmar_unmap zx_vmar_unmap "libzircon.so"
 //go:cgo_import_dynamic vdso_zx_vmar_protect zx_vmar_protect "libzircon.so"
+//go:cgo_import_dynamic vdso_zx_cprng_draw_once zx_cprng_draw_once "libzircon.so"
 //go:cgo_import_dynamic vdso_zx_cprng_draw zx_cprng_draw "libzircon.so"
 //go:cgo_import_dynamic vdso_zx_cprng_draw_new zx_cprng_draw_new "libzircon.so"
 //go:cgo_import_dynamic vdso_zx_cprng_add_entropy zx_cprng_add_entropy "libzircon.so"
@@ -142,6 +145,7 @@ import "unsafe"
 
 //go:linkname vdso_zx_clock_get vdso_zx_clock_get
 //go:linkname vdso_zx_clock_get_new vdso_zx_clock_get_new
+//go:linkname vdso_zx_clock_get_monotonic vdso_zx_clock_get_monotonic
 //go:linkname vdso_zx_nanosleep vdso_zx_nanosleep
 //go:linkname vdso_zx_ticks_get vdso_zx_ticks_get
 //go:linkname vdso_zx_ticks_per_second vdso_zx_ticks_per_second
@@ -154,6 +158,7 @@ import "unsafe"
 //go:linkname vdso_zx_system_get_features vdso_zx_system_get_features
 //go:linkname vdso_zx_cache_flush vdso_zx_cache_flush
 //go:linkname vdso_zx_handle_close vdso_zx_handle_close
+//go:linkname vdso_zx_handle_close_many vdso_zx_handle_close_many
 //go:linkname vdso_zx_handle_duplicate vdso_zx_handle_duplicate
 //go:linkname vdso_zx_handle_replace vdso_zx_handle_replace
 //go:linkname vdso_zx_object_wait_one vdso_zx_object_wait_one
@@ -227,6 +232,7 @@ import "unsafe"
 //go:linkname vdso_zx_vmar_map vdso_zx_vmar_map
 //go:linkname vdso_zx_vmar_unmap vdso_zx_vmar_unmap
 //go:linkname vdso_zx_vmar_protect vdso_zx_vmar_protect
+//go:linkname vdso_zx_cprng_draw_once vdso_zx_cprng_draw_once
 //go:linkname vdso_zx_cprng_draw vdso_zx_cprng_draw
 //go:linkname vdso_zx_cprng_draw_new vdso_zx_cprng_draw_new
 //go:linkname vdso_zx_cprng_add_entropy vdso_zx_cprng_add_entropy
@@ -274,6 +280,7 @@ import "unsafe"
 var (
 	vdso_zx_clock_get                           uintptr
 	vdso_zx_clock_get_new                       uintptr
+	vdso_zx_clock_get_monotonic                 uintptr
 	vdso_zx_nanosleep                           uintptr
 	vdso_zx_ticks_get                           uintptr
 	vdso_zx_ticks_per_second                    uintptr
@@ -286,6 +293,7 @@ var (
 	vdso_zx_system_get_features                 uintptr
 	vdso_zx_cache_flush                         uintptr
 	vdso_zx_handle_close                        uintptr
+	vdso_zx_handle_close_many                   uintptr
 	vdso_zx_handle_duplicate                    uintptr
 	vdso_zx_handle_replace                      uintptr
 	vdso_zx_object_wait_one                     uintptr
@@ -359,6 +367,7 @@ var (
 	vdso_zx_vmar_map                            uintptr
 	vdso_zx_vmar_unmap                          uintptr
 	vdso_zx_vmar_protect                        uintptr
+	vdso_zx_cprng_draw_once                     uintptr
 	vdso_zx_cprng_draw                          uintptr
 	vdso_zx_cprng_draw_new                      uintptr
 	vdso_zx_cprng_add_entropy                   uintptr
@@ -414,6 +423,10 @@ func Sys_clock_get_new(clock_id uint32, out *Time) Status
 
 //go:noescape
 //go:nosplit
+func Sys_clock_get_monotonic() Time
+
+//go:noescape
+//go:nosplit
 func Sys_nanosleep(deadline Time) Status
 
 //go:noescape
@@ -459,6 +472,10 @@ func Sys_cache_flush(addr unsafe.Pointer, size uint, options uint32) Status
 //go:noescape
 //go:nosplit
 func sys_handle_close(handle Handle) Status
+
+//go:noescape
+//go:nosplit
+func Sys_handle_close_many(handles *Handle, num_handles uint) Status
 
 //go:noescape
 //go:nosplit
@@ -754,11 +771,15 @@ func sys_vmar_protect(handle Handle, addr Vaddr, len uint64, prot_flags uint32) 
 
 //go:noescape
 //go:nosplit
-func Sys_cprng_draw(buffer unsafe.Pointer, data_size uint) Status
+func Sys_cprng_draw_once(buffer unsafe.Pointer, buffer_size uint) Status
 
 //go:noescape
 //go:nosplit
-func sys_cprng_draw_new(buffer unsafe.Pointer, data_size uint) Status
+func Sys_cprng_draw(buffer unsafe.Pointer, buffer_size uint)
+
+//go:noescape
+//go:nosplit
+func Sys_cprng_draw_new(buffer unsafe.Pointer, data_size uint) Status
 
 //go:noescape
 //go:nosplit

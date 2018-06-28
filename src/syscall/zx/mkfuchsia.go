@@ -771,8 +771,7 @@ func (call zirconSyscallDef) exported() bool {
 		"vmo_get_size",
 		"vmo_set_size",
 		"vmo_create",
-		"vmo_op_range",
-		"cprng_draw_new":
+		"vmo_op_range":
 		return false
 	default:
 		return true
