@@ -58,9 +58,8 @@ if (current_toolchain == target_toolchain) {
   action("old_go_toolchain_symlink") {
     old_go_root = "$root_out_dir/goroot"
     go_root = "$host_tools_dir/goroot"
-    script = "/bin/ln"
+    script = "make-goroot-symlink.sh"
     args = [
-      "-snf",
       rebase_path(go_root),
       rebase_path(old_go_root),
     ]
