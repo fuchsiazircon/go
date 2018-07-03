@@ -461,9 +461,9 @@ func (vmo *VMO) Close() error {
 	return err
 }
 
-func NewVMO(size uint64, options uint32) (VMO, error) {
+func NewVMO(size uint64, options VMOOption) (VMO, error) {
 	var h Handle
-	if status := sys_vmo_create(size, options, &h); status != ErrOk {
+	if status := sys_vmo_create(size, uint32(options), &h); status != ErrOk {
 		return VMO(HandleInvalid), Error{Status: status, Text: "zx.VMO"}
 	}
 	return VMO(h), nil
