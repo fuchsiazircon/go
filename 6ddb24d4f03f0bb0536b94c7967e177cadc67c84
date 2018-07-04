@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "f5a91973_3d38dc86",
+        "filename": "src/syscall/zx/fidl/interface.go",
+        "patchSetId": 12
+      },
+      "lineNbr": 93,
+      "author": {
+        "id": 5010
+      },
+      "writtenOn": "2018-07-04T04:37:12Z",
+      "side": 1,
+      "message": "The server may have sent a response before it closed the channel so we should make sure the channel is not readable before reporting an error.",
+      "range": {
+        "startLine": 90,
+        "startChar": 0,
+        "endLine": 93,
+        "endChar": 2
+      },
+      "revId": "6ddb24d4f03f0bb0536b94c7967e177cadc67c84",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    }
+  ]
+}
