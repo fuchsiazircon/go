@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "23b2b207_bbde1ead",
+        "filename": "src/syscall/zx/fdio/directory.go",
+        "patchSetId": 25
+      },
+      "lineNbr": 72,
+      "author": {
+        "id": 5010
+      },
+      "writtenOn": "2018-07-04T07:14:25Z",
+      "side": 1,
+      "message": "I think this should be Link(oldpath string, token zx.Handle, newpath string).",
+      "range": {
+        "startLine": 72,
+        "startChar": 20,
+        "endLine": 72,
+        "endChar": 49
+      },
+      "revId": "b22b12357eaf7e6196aeb09d2bdf9a579d36c392",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "da87159e_07f74d4f",
+        "filename": "src/syscall/zx/fdio/directory.go",
+        "patchSetId": 25
+      },
+      "lineNbr": 73,
+      "author": {
+        "id": 5010
+      },
+      "writtenOn": "2018-07-04T07:14:25Z",
+      "side": 1,
+      "message": "This code only works if newpath is in the same directory. Instead I think we should pass a token as an argument.",
+      "range": {
+        "startLine": 73,
+        "startChar": 1,
+        "endLine": 73,
+        "endChar": 27
+      },
+      "revId": "b22b12357eaf7e6196aeb09d2bdf9a579d36c392",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1a9fb969_5966b681",
+        "filename": "src/syscall/zx/fdio/directory.go",
+        "patchSetId": 25
+      },
+      "lineNbr": 87,
+      "author": {
+        "id": 5010
+      },
+      "writtenOn": "2018-07-04T07:14:25Z",
+      "side": 1,
+      "message": "Same as Link. This should be Rename(oldpath string, token zx.Handle, newpath string).",
+      "range": {
+        "startLine": 87,
+        "startChar": 20,
+        "endLine": 87,
+        "endChar": 51
+      },
+      "revId": "b22b12357eaf7e6196aeb09d2bdf9a579d36c392",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    }
+  ]
+}
