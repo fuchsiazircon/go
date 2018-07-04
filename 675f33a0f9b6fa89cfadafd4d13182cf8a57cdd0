@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "0f64b1fe_aa3dda1c",
+        "filename": "src/syscall/zx/fdio/namespace.go",
+        "patchSetId": 24
+      },
+      "lineNbr": 280,
+      "author": {
+        "id": 5010
+      },
+      "writtenOn": "2018-07-04T05:29:38Z",
+      "side": 1,
+      "message": "go_os_test needs this.",
+      "range": {
+        "startLine": 280,
+        "startChar": 1,
+        "endLine": 280,
+        "endChar": 65
+      },
+      "revId": "675f33a0f9b6fa89cfadafd4d13182cf8a57cdd0",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5dd0608f_be2dc6a1",
+        "filename": "src/syscall/zx/fdio/namespace.go",
+        "patchSetId": 24
+      },
+      "lineNbr": 285,
+      "author": {
+        "id": 5010
+      },
+      "writtenOn": "2018-07-04T05:29:38Z",
+      "side": 1,
+      "message": "go_os_test needs this.",
+      "range": {
+        "startLine": 285,
+        "startChar": 1,
+        "endLine": 285,
+        "endChar": 65
+      },
+      "revId": "675f33a0f9b6fa89cfadafd4d13182cf8a57cdd0",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d4826dd2_c520a3ca",
+        "filename": "src/syscall/zx/fdio/namespace.go",
+        "patchSetId": 24
+      },
+      "lineNbr": 290,
+      "author": {
+        "id": 5010
+      },
+      "writtenOn": "2018-07-04T05:29:38Z",
+      "side": 1,
+      "message": "go_os_test needs this.",
+      "range": {
+        "startLine": 290,
+        "startChar": 1,
+        "endLine": 290,
+        "endChar": 65
+      },
+      "revId": "675f33a0f9b6fa89cfadafd4d13182cf8a57cdd0",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    }
+  ]
+}
