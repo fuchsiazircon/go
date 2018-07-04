@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "c5440cb1_f0792c87",
+        "filename": "src/syscall/syscall_fuchsia.go",
+        "patchSetId": 23
+      },
+      "lineNbr": 229,
+      "author": {
+        "id": 5010
+      },
+      "writtenOn": "2018-07-04T04:52:17Z",
+      "side": 1,
+      "message": "!path.IsAbs",
+      "range": {
+        "startLine": 229,
+        "startChar": 5,
+        "endLine": 229,
+        "endChar": 15
+      },
+      "revId": "d83f51e44faf80684a03f50e395099029698c83a",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    }
+  ]
+}
