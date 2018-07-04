@@ -22,6 +22,30 @@
       "revId": "d83f51e44faf80684a03f50e395099029698c83a",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3f420aa5_5bc68a4d",
+        "filename": "src/syscall/syscall_fuchsia.go",
+        "patchSetId": 23
+      },
+      "lineNbr": 229,
+      "author": {
+        "id": 5010
+      },
+      "writtenOn": "2018-07-04T04:59:40Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c5440cb1_f0792c87",
+      "range": {
+        "startLine": 229,
+        "startChar": 5,
+        "endLine": 229,
+        "endChar": 15
+      },
+      "revId": "d83f51e44faf80684a03f50e395099029698c83a",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
     }
   ]
 }
