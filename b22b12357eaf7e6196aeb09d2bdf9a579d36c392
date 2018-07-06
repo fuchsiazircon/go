@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "f91087ac_ea776bbb",
+        "filename": "src/syscall/zx/fdio/directory.go",
+        "patchSetId": 25
+      },
+      "lineNbr": 72,
+      "author": {
+        "id": 5010
+      },
+      "writtenOn": "2018-07-06T19:40:16Z",
+      "side": 1,
+      "message": "According to Michael, token is intentionally hidden because POSIX doesn\u0027t have it. So I\u0027m fine to leave this as it is.",
+      "parentUuid": "23b2b207_bbde1ead",
+      "range": {
+        "startLine": 72,
+        "startChar": 20,
+        "endLine": 72,
+        "endChar": 49
+      },
+      "revId": "b22b12357eaf7e6196aeb09d2bdf9a579d36c392",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "da87159e_07f74d4f",
         "filename": "src/syscall/zx/fdio/directory.go",
         "patchSetId": 25
@@ -48,6 +72,30 @@
     },
     {
       "key": {
+        "uuid": "c49b9767_4ba479c3",
+        "filename": "src/syscall/zx/fdio/directory.go",
+        "patchSetId": 25
+      },
+      "lineNbr": 73,
+      "author": {
+        "id": 5010
+      },
+      "writtenOn": "2018-07-06T19:40:16Z",
+      "side": 1,
+      "message": "we can fix this differently without using a token argument. we can create a common utility function that opens the immediate parent directory and call it here.",
+      "parentUuid": "da87159e_07f74d4f",
+      "range": {
+        "startLine": 73,
+        "startChar": 1,
+        "endLine": 73,
+        "endChar": 27
+      },
+      "revId": "b22b12357eaf7e6196aeb09d2bdf9a579d36c392",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "1a9fb969_5966b681",
         "filename": "src/syscall/zx/fdio/directory.go",
         "patchSetId": 25
@@ -59,6 +107,30 @@
       "writtenOn": "2018-07-04T07:14:25Z",
       "side": 1,
       "message": "Same as Link. This should be Rename(oldpath string, token zx.Handle, newpath string).",
+      "range": {
+        "startLine": 87,
+        "startChar": 20,
+        "endLine": 87,
+        "endChar": 51
+      },
+      "revId": "b22b12357eaf7e6196aeb09d2bdf9a579d36c392",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "bf5fd77f_472c02bc",
+        "filename": "src/syscall/zx/fdio/directory.go",
+        "patchSetId": 25
+      },
+      "lineNbr": 87,
+      "author": {
+        "id": 5010
+      },
+      "writtenOn": "2018-07-06T19:40:16Z",
+      "side": 1,
+      "message": "Same as above, I\u0027m fine to leave this as it is.",
+      "parentUuid": "1a9fb969_5966b681",
       "range": {
         "startLine": 87,
         "startChar": 20,
