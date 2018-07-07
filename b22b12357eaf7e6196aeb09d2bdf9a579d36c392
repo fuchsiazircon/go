@@ -282,6 +282,30 @@
       "revId": "b22b12357eaf7e6196aeb09d2bdf9a579d36c392",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1f2166e3_8e55b935",
+        "filename": "src/syscall/zx/fdio/directory.go",
+        "patchSetId": 25
+      },
+      "lineNbr": 103,
+      "author": {
+        "id": 5010
+      },
+      "writtenOn": "2018-07-07T18:14:55Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "10199672_4693298e",
+      "range": {
+        "startLine": 103,
+        "startChar": 49,
+        "endLine": 103,
+        "endChar": 53
+      },
+      "revId": "b22b12357eaf7e6196aeb09d2bdf9a579d36c392",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
     }
   ]
 }
