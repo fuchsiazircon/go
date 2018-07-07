@@ -259,6 +259,29 @@
       "revId": "b22b12357eaf7e6196aeb09d2bdf9a579d36c392",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "10199672_4693298e",
+        "filename": "src/syscall/zx/fdio/directory.go",
+        "patchSetId": 25
+      },
+      "lineNbr": 103,
+      "author": {
+        "id": 5010
+      },
+      "writtenOn": "2018-07-07T18:12:39Z",
+      "side": 1,
+      "message": "we should fix this one, too. If path has a slash, it would fail.",
+      "range": {
+        "startLine": 103,
+        "startChar": 49,
+        "endLine": 103,
+        "endChar": 53
+      },
+      "revId": "b22b12357eaf7e6196aeb09d2bdf9a579d36c392",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
     }
   ]
 }
