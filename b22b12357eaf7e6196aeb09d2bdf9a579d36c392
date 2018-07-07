@@ -2,6 +2,29 @@
   "comments": [
     {
       "key": {
+        "uuid": "dabeceef_5232d19b",
+        "filename": "src/syscall/zx/fdio/directory.go",
+        "patchSetId": 25
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 5010
+      },
+      "writtenOn": "2018-07-07T06:41:24Z",
+      "side": 1,
+      "message": "I think we need to get a new token every time we make an API call so shouldn\u0027t hold it.",
+      "range": {
+        "startLine": 18,
+        "startChar": 1,
+        "endLine": 18,
+        "endChar": 16
+      },
+      "revId": "b22b12357eaf7e6196aeb09d2bdf9a579d36c392",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "23b2b207_bbde1ead",
         "filename": "src/syscall/zx/fdio/directory.go",
         "patchSetId": 25
