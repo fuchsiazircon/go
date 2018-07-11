@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "4b6a67e0_9995e84b",
+        "filename": "src/net/ipsock_fuchsia.go",
+        "patchSetId": 24
+      },
+      "lineNbr": 70,
+      "author": {
+        "id": 5010
+      },
+      "writtenOn": "2018-07-11T23:05:54Z",
+      "side": 1,
+      "message": "My understanding is that we will deprecate the socket creation mechanism via fdio.Open (US-505), so we don\u0027t even need to support an io.DirectoryInterface here. Instead we will eventually support a direct (non-fdio) fidl call to netstack to acquire a socket handle. Until then, we can use a custom open protocol for transition (which is already implemented on netstack).",
+      "range": {
+        "startLine": 67,
+        "startChar": 1,
+        "endLine": 70,
+        "endChar": 23
+      },
+      "revId": "676482318d14a4c3ec59b335733f3fec548d67b1",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    }
+  ]
+}
