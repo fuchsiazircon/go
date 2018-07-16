@@ -1,0 +1,96 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "96381244_9c0b3ce2",
+        "filename": "src/syscall/syscall_fuchsia.go",
+        "patchSetId": 27
+      },
+      "lineNbr": 233,
+      "author": {
+        "id": 9195
+      },
+      "writtenOn": "2018-07-16T16:04:01Z",
+      "side": 1,
+      "message": "note: this doesn\u0027t actually create an absolute path.\n\nif the path contains many relative elements those are not resolved.\n\nThis should probably always be doing a path.Clean(path) in order to be ready to be passed to Rename. Servers won\u0027t interpret \u0027..\u0027, so it must be fully resolved AOT.",
+      "range": {
+        "startLine": 224,
+        "startChar": 1,
+        "endLine": 233,
+        "endChar": 13
+      },
+      "revId": "0ab34cacc0c61d845108c59d873b8997737e5727",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9b1932c9_addfa0e1",
+        "filename": "src/syscall/syscall_fuchsia.go",
+        "patchSetId": 27
+      },
+      "lineNbr": 443,
+      "author": {
+        "id": 9195
+      },
+      "writtenOn": "2018-07-16T16:04:01Z",
+      "side": 1,
+      "message": "As per the comment in makeAbs, as this path has not yet been cleaned, it may be that it starts above cwd. This concern raises an interesting problem, because there are different interpretations possible.\n\nconsider:\n\n  namespace \u003d {\n    \"/foo/bar/baz\": fdio1,\n    \"/baz\": fdio2\n  }\n  cwd \u003d \"/foo/bar/baz\"\n\n  open(\"../baz\")\n\nIt should be cleaned and resolved by the namespace as it has a local absolute path of \"/foo/bar/baz/../baz\", which is \"/foo/bar/baz\", or \".\" at \"fdio1\".\n\nIn order to achieve this in a stable way, paths need to first be lexically bound to their parent, then cleaned following path rules, then remapped via a lookup in the process namespace. The only time that the cwd FDIO becomes a direct receiver is after a binding and cleaning process resolves that the path is still downward-relative of cwd.\n\nThis may well be a pre-existing bug, but I think we need test cases to cover these behaviors. We should cover:\n\n * A relative path that walks up above cwd\n * A relative path that remains below cwd\n * A relative path that matches exactly an entry in the namespace that is not cwd\n * A relative path that does not match any entry in the namespace\n * A relative path that re-enters cwd by resolution",
+      "range": {
+        "startLine": 433,
+        "startChar": 0,
+        "endLine": 443,
+        "endChar": 12
+      },
+      "revId": "0ab34cacc0c61d845108c59d873b8997737e5727",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2777560b_af5b3e88",
+        "filename": "src/syscall/zx/fdio/file.go",
+        "patchSetId": 27
+      },
+      "lineNbr": 117,
+      "author": {
+        "id": 9195
+      },
+      "writtenOn": "2018-07-16T16:04:01Z",
+      "side": 1,
+      "message": "This semantic does not match the go stdlib semantic. I imagine you could be trying to handle this in a layer between the stdlib and here, but if so, then it seems ambiguous to use ErrIO for this case, as the server might return ErrIO and a short write for specific error cases (such as backing block device went away or somesuch).\n\nWe might well find it simpler to integrate with the stdlib API to pump writes until the remote errors here.\n\nSee https://golang.org/pkg/io#Writer for the go-native writer contract.",
+      "range": {
+        "startLine": 114,
+        "startChar": 0,
+        "endLine": 117,
+        "endChar": 3
+      },
+      "revId": "0ab34cacc0c61d845108c59d873b8997737e5727",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9f4560a0_9e443f51",
+        "filename": "src/syscall/zx/fdio/namespace.go",
+        "patchSetId": 27
+      },
+      "lineNbr": 291,
+      "author": {
+        "id": 9195
+      },
+      "writtenOn": "2018-07-16T16:04:01Z",
+      "side": 1,
+      "message": "Is it certain that pathname is absolute at this time? We may want it to be, in order to avoid a subset of traversal issues. path.Dir(\"..\") returns \".\" for example.",
+      "range": {
+        "startLine": 290,
+        "startChar": 0,
+        "endLine": 291,
+        "endChar": 0
+      },
+      "revId": "0ab34cacc0c61d845108c59d873b8997737e5727",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    }
+  ]
+}
