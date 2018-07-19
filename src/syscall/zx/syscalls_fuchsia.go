@@ -108,7 +108,6 @@ import "unsafe"
 //go:cgo_import_dynamic vdso_zx_profile_create zx_profile_create "libzircon.so"
 //go:cgo_import_dynamic vdso_zx_vmar_unmap_handle_close_thread_exit zx_vmar_unmap_handle_close_thread_exit "libzircon.so"
 //go:cgo_import_dynamic vdso_zx_futex_wake_handle_close_thread_exit zx_futex_wake_handle_close_thread_exit "libzircon.so"
-//go:cgo_import_dynamic vdso_zx_log_create zx_log_create "libzircon.so"
 //go:cgo_import_dynamic vdso_zx_log_write zx_log_write "libzircon.so"
 //go:cgo_import_dynamic vdso_zx_log_read zx_log_read "libzircon.so"
 //go:cgo_import_dynamic vdso_zx_debuglog_create zx_debuglog_create "libzircon.so"
@@ -242,7 +241,6 @@ import "unsafe"
 //go:linkname vdso_zx_profile_create vdso_zx_profile_create
 //go:linkname vdso_zx_vmar_unmap_handle_close_thread_exit vdso_zx_vmar_unmap_handle_close_thread_exit
 //go:linkname vdso_zx_futex_wake_handle_close_thread_exit vdso_zx_futex_wake_handle_close_thread_exit
-//go:linkname vdso_zx_log_create vdso_zx_log_create
 //go:linkname vdso_zx_log_write vdso_zx_log_write
 //go:linkname vdso_zx_log_read vdso_zx_log_read
 //go:linkname vdso_zx_debuglog_create vdso_zx_debuglog_create
@@ -377,7 +375,6 @@ var (
 	vdso_zx_profile_create                      uintptr
 	vdso_zx_vmar_unmap_handle_close_thread_exit uintptr
 	vdso_zx_futex_wake_handle_close_thread_exit uintptr
-	vdso_zx_log_create                          uintptr
 	vdso_zx_log_write                           uintptr
 	vdso_zx_log_read                            uintptr
 	vdso_zx_debuglog_create                     uintptr
@@ -808,10 +805,6 @@ func Sys_vmar_unmap_handle_close_thread_exit(vmar_handle Handle, addr Vaddr, siz
 //go:noescape
 //go:nosplit
 func Sys_futex_wake_handle_close_thread_exit(value_ptr *int, count uint32, new_value int32, handle Handle)
-
-//go:noescape
-//go:nosplit
-func Sys_log_create(options uint32, out *Handle) Status
 
 //go:noescape
 //go:nosplit

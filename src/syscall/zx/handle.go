@@ -515,7 +515,7 @@ type Log Handle
 
 func NewLog(options uint32) Log {
 	var h Handle
-	status := Sys_log_create(options, &h)
+	status := Sys_debuglog_create(HandleInvalid, options, &h)
 	if status != ErrOk {
 		return Log(HandleInvalid)
 	}

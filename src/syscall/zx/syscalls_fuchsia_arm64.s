@@ -925,14 +925,6 @@ TEXT ·Sys_futex_wake_handle_close_thread_exit(SB),NOSPLIT,$0-24
 	BL vdso_zx_futex_wake_handle_close_thread_exit(SB)
 	RET
 
-// func Sys_log_create(options uint32, out *Handle) Status
-TEXT ·Sys_log_create(SB),NOSPLIT,$0-20
-	MOVW options+0(FP), R0
-	MOVD out+8(FP), R1
-	BL vdso_zx_log_create(SB)
-	MOVW R0, ret+16(FP)
-	RET
-
 // func Sys_log_write(handle Handle, len uint32, buffer unsafe.Pointer, options uint32) Status
 TEXT ·Sys_log_write(SB),NOSPLIT,$0-28
 	MOVW handle+0(FP), R0
