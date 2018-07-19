@@ -1048,15 +1048,6 @@ TEXT ·Sys_futex_wake_handle_close_thread_exit(SB),NOSPLIT,$0-24
 	CALL AX
 	RET
 
-// func Sys_log_create(options uint32, out *Handle) Status
-TEXT ·Sys_log_create(SB),NOSPLIT,$0-20
-	MOVL options+0(FP), DI
-	MOVQ out+8(FP), SI
-	MOVQ vdso_zx_log_create(SB), AX
-	CALL AX
-	MOVL AX, ret+16(FP)
-	RET
-
 // func Sys_log_write(handle Handle, len uint32, buffer unsafe.Pointer, options uint32) Status
 TEXT ·Sys_log_write(SB),NOSPLIT,$0-28
 	MOVL handle+0(FP), DI
