@@ -117,6 +117,30 @@
     },
     {
       "key": {
+        "uuid": "090ce136_27218f30",
+        "filename": "src/syscall/zx/fdio/object.go",
+        "patchSetId": 27
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 5010
+      },
+      "writtenOn": "2018-07-23T05:14:42Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b6d269a7_a6a414f9",
+      "range": {
+        "startLine": 16,
+        "startChar": 8,
+        "endLine": 16,
+        "endChar": 12
+      },
+      "revId": "0ab34cacc0c61d845108c59d873b8997737e5727",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "b684d7e8_06d6c324",
         "filename": "src/syscall/zx/fdio/object.go",
         "patchSetId": 27
@@ -137,6 +161,30 @@
       "revId": "0ab34cacc0c61d845108c59d873b8997737e5727",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "83a10664_122185c4",
+        "filename": "src/syscall/zx/fdio/object.go",
+        "patchSetId": 27
+      },
+      "lineNbr": 44,
+      "author": {
+        "id": 5010
+      },
+      "writtenOn": "2018-07-23T05:14:42Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b684d7e8_06d6c324",
+      "range": {
+        "startLine": 44,
+        "startChar": 2,
+        "endLine": 44,
+        "endChar": 37
+      },
+      "revId": "0ab34cacc0c61d845108c59d873b8997737e5727",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
     }
   ]
 }
