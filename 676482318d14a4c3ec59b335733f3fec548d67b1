@@ -22,6 +22,30 @@
       "revId": "676482318d14a4c3ec59b335733f3fec548d67b1",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "379f92e4_35db400c",
+        "filename": "src/net/ipsock_fuchsia.go",
+        "patchSetId": 24
+      },
+      "lineNbr": 70,
+      "author": {
+        "id": 5010
+      },
+      "writtenOn": "2018-07-23T16:00:42Z",
+      "side": 1,
+      "message": "Netstack has implemented OpenSocket FIDL API. We should use it instead of fdio.Open.",
+      "parentUuid": "4b6a67e0_9995e84b",
+      "range": {
+        "startLine": 67,
+        "startChar": 1,
+        "endLine": 70,
+        "endChar": 23
+      },
+      "revId": "676482318d14a4c3ec59b335733f3fec548d67b1",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
     }
   ]
 }
