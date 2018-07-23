@@ -91,6 +91,52 @@
       "revId": "0ab34cacc0c61d845108c59d873b8997737e5727",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b6d269a7_a6a414f9",
+        "filename": "src/syscall/zx/fdio/object.go",
+        "patchSetId": 27
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 5010
+      },
+      "writtenOn": "2018-07-23T04:54:32Z",
+      "side": 1,
+      "message": "A bad server may return \"nil\" for info then we would crash. We should check if info is not nil.",
+      "range": {
+        "startLine": 16,
+        "startChar": 8,
+        "endLine": 16,
+        "endChar": 12
+      },
+      "revId": "0ab34cacc0c61d845108c59d873b8997737e5727",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b684d7e8_06d6c324",
+        "filename": "src/syscall/zx/fdio/object.go",
+        "patchSetId": 27
+      },
+      "lineNbr": 44,
+      "author": {
+        "id": 5010
+      },
+      "writtenOn": "2018-07-23T04:54:32Z",
+      "side": 1,
+      "message": "We probably should not panic if a bad server returns a wrong tag.",
+      "range": {
+        "startLine": 44,
+        "startChar": 2,
+        "endLine": 44,
+        "endChar": 37
+      },
+      "revId": "0ab34cacc0c61d845108c59d873b8997737e5727",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
     }
   ]
 }
