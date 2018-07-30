@@ -129,6 +129,10 @@ const (
 	SOMAXCONN = 0x80
 )
 
+const (
+	PathMax = 4096
+)
+
 type Stat_t struct {
 	Dev        uint64
 	Ino        uint64
