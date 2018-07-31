@@ -492,6 +492,30 @@
       "revId": "2a1868aff124951fa036b515505b78b4865de9d1",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "27caf226_d3af9f2b",
+        "filename": "src/syscall/zx/fidl/interface.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 5010
+      },
+      "writtenOn": "2018-07-31T19:10:51Z",
+      "side": 1,
+      "message": "ToChannel is used by ConnectToService. The service will have the ownership.",
+      "parentUuid": "0bcc235b_3c6d3255",
+      "range": {
+        "startLine": 19,
+        "startChar": 0,
+        "endLine": 21,
+        "endChar": 23
+      },
+      "revId": "2a1868aff124951fa036b515505b78b4865de9d1",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
     }
   ]
 }
