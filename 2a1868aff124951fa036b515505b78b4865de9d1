@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "6faf1ac7_28c6112b",
+        "filename": "src/syscall/zx/fidl/bindings.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 5010
+      },
+      "writtenOn": "2018-07-31T18:58:02Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "7437eca5_5afd68e8",
+      "range": {
+        "startLine": 21,
+        "startChar": 8,
+        "endLine": 21,
+        "endChar": 10
+      },
+      "revId": "2a1868aff124951fa036b515505b78b4865de9d1",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "f78854f5_1ea11940",
         "filename": "src/syscall/zx/fidl/bindings.go",
         "patchSetId": 9
@@ -45,6 +69,30 @@
       "revId": "2a1868aff124951fa036b515505b78b4865de9d1",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1e33d0f3_6be3670c",
+        "filename": "src/syscall/zx/fidl/bindings.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 46,
+      "author": {
+        "id": 5010
+      },
+      "writtenOn": "2018-07-31T18:58:02Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f78854f5_1ea11940",
+      "range": {
+        "startLine": 45,
+        "startChar": 4,
+        "endLine": 46,
+        "endChar": 52
+      },
+      "revId": "2a1868aff124951fa036b515505b78b4865de9d1",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
     },
     {
       "key": {
@@ -71,6 +119,30 @@
     },
     {
       "key": {
+        "uuid": "e052ef5e_9fd0f57d",
+        "filename": "src/syscall/zx/fidl/bindings.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 50,
+      "author": {
+        "id": 5010
+      },
+      "writtenOn": "2018-07-31T18:58:02Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "2ba9fa27_da0f79eb",
+      "range": {
+        "startLine": 49,
+        "startChar": 4,
+        "endLine": 50,
+        "endChar": 35
+      },
+      "revId": "2a1868aff124951fa036b515505b78b4865de9d1",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "f4e6d7bc_ed202146",
         "filename": "src/syscall/zx/fidl/bindings.go",
         "patchSetId": 9
@@ -82,6 +154,30 @@
       "writtenOn": "2018-05-30T05:55:44Z",
       "side": 1,
       "message": "I see this is the case - but why?",
+      "range": {
+        "startLine": 56,
+        "startChar": 0,
+        "endLine": 56,
+        "endChar": 42
+      },
+      "revId": "2a1868aff124951fa036b515505b78b4865de9d1",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b68d7d43_acdffe44",
+        "filename": "src/syscall/zx/fidl/bindings.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 56,
+      "author": {
+        "id": 5010
+      },
+      "writtenOn": "2018-07-31T18:58:02Z",
+      "side": 1,
+      "message": "I think the comment is just saying this is the wait handler for the dispatcher.",
+      "parentUuid": "f4e6d7bc_ed202146",
       "range": {
         "startLine": 56,
         "startChar": 0,
@@ -117,6 +213,30 @@
     },
     {
       "key": {
+        "uuid": "b69e6dfc_55c8367e",
+        "filename": "src/syscall/zx/fidl/bindings.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 90,
+      "author": {
+        "id": 5010
+      },
+      "writtenOn": "2018-07-31T18:58:02Z",
+      "side": 1,
+      "message": "Moved it.",
+      "parentUuid": "c9430343_d35f7cfc",
+      "range": {
+        "startLine": 90,
+        "startChar": 0,
+        "endLine": 90,
+        "endChar": 26
+      },
+      "revId": "2a1868aff124951fa036b515505b78b4865de9d1",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "30412734_2b5f6968",
         "filename": "src/syscall/zx/fidl/bindings.go",
         "patchSetId": 9
@@ -137,6 +257,30 @@
       "revId": "2a1868aff124951fa036b515505b78b4865de9d1",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2d1115cb_006ab659",
+        "filename": "src/syscall/zx/fidl/bindings.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 96,
+      "author": {
+        "id": 5010
+      },
+      "writtenOn": "2018-07-31T18:58:02Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "30412734_2b5f6968",
+      "range": {
+        "startLine": 96,
+        "startChar": 29,
+        "endLine": 96,
+        "endChar": 37
+      },
+      "revId": "2a1868aff124951fa036b515505b78b4865de9d1",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
     },
     {
       "key": {
@@ -163,6 +307,30 @@
     },
     {
       "key": {
+        "uuid": "579e6659_9e140ff6",
+        "filename": "src/syscall/zx/fidl/bindings.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 98,
+      "author": {
+        "id": 5010
+      },
+      "writtenOn": "2018-07-31T18:58:02Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "370b142d_e812e6e4",
+      "range": {
+        "startLine": 98,
+        "startChar": 29,
+        "endLine": 98,
+        "endChar": 42
+      },
+      "revId": "2a1868aff124951fa036b515505b78b4865de9d1",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "0c471972_fab5f569",
         "filename": "src/syscall/zx/fidl/bindings.go",
         "patchSetId": 9
@@ -174,6 +342,30 @@
       "writtenOn": "2018-05-30T05:55:44Z",
       "side": 1,
       "message": "It seems that this is the only case that returns true. It also appears that this case could return zx.Error{Status: zx.ErrShouldWait}. Do we need two return values here?",
+      "range": {
+        "startLine": 104,
+        "startChar": 0,
+        "endLine": 107,
+        "endChar": 3
+      },
+      "revId": "2a1868aff124951fa036b515505b78b4865de9d1",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b7f69174_de22b00d",
+        "filename": "src/syscall/zx/fidl/bindings.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 107,
+      "author": {
+        "id": 5010
+      },
+      "writtenOn": "2018-07-31T18:58:02Z",
+      "side": 1,
+      "message": "The current logic on the caller is like this:\n\nif err !\u003d nil {\n    // call errHandler\n    return\n}\nif shouldWait {\n    // wait\n}\n\nIt is possible to do the same with zx.Error and switch, but I think the current logic is easier to read.",
+      "parentUuid": "0c471972_fab5f569",
       "range": {
         "startLine": 104,
         "startChar": 0,
@@ -209,6 +401,30 @@
     },
     {
       "key": {
+        "uuid": "2d8941b0_0e647f36",
+        "filename": "src/syscall/zx/fidl/bindings.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 234,
+      "author": {
+        "id": 5010
+      },
+      "writtenOn": "2018-07-31T18:58:02Z",
+      "side": 1,
+      "message": "This seems already fixed in the latest patch set.",
+      "parentUuid": "9b9e8caf_f8198f35",
+      "range": {
+        "startLine": 234,
+        "startChar": 0,
+        "endLine": 234,
+        "endChar": 13
+      },
+      "revId": "2a1868aff124951fa036b515505b78b4865de9d1",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "323b26c0_425a02a9",
         "filename": "src/syscall/zx/fidl/encoding_test.go",
         "patchSetId": 9
@@ -229,6 +445,30 @@
       "revId": "2a1868aff124951fa036b515505b78b4865de9d1",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "33979c9b_052266d7",
+        "filename": "src/syscall/zx/fidl/encoding_test.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 162,
+      "author": {
+        "id": 5010
+      },
+      "writtenOn": "2018-07-31T18:58:02Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "323b26c0_425a02a9",
+      "range": {
+        "startLine": 162,
+        "startChar": 9,
+        "endLine": 162,
+        "endChar": 23
+      },
+      "revId": "2a1868aff124951fa036b515505b78b4865de9d1",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
     },
     {
       "key": {
