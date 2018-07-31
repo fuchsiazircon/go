@@ -29,6 +29,8 @@ const HandleInvalid = Handle(0)
 // deprecated name
 const HANDLE_INVALID = Handle(0)
 
+const HandleSize = uint64(unsafe.Sizeof(Handle(0)))
+
 const ZX_MAX_NAME_LEN = 32
 
 const (
