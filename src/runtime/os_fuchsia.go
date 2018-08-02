@@ -234,7 +234,7 @@ func nanotime() int64 {
 func time_now() (sec int64, nsec int32) {
 	const ZX_CLOCK_UTC = 1
 	x := int64(zx.Sys_clock_get(ZX_CLOCK_UTC))
-	return int64(x / 1e9), int32(x % 1e9)
+	return int64(x / 1e9), int32(x % 1e9), nanotime() - startNano
 }
 
 func unixnanotime() int64 {
@@ -303,3 +303,6 @@ func zircon_settls(val uintptr) {
 func os_sigpipe() {
 	// TODO
 }
+
+// gsignalStack is unused on fuchsia
+type gsignalStack struct{}
