@@ -6,6 +6,7 @@ package os
 
 import (
 	"errors"
+	"internal/poll"
 	"syscall"
 	"syscall/zx/fdio"
 	"time"
@@ -74,6 +75,19 @@ func Pipe() (r *File, w *File, err error) {
 	return r, w, nil
 }
 
+// Chdir changes the current working directory to the file,
+// which must be a directory.
+// If there is an error, it will be of type *PathError.
+func (f *File) Chdir() error {
+	if err := f.checkValid("chdir"); err != nil {
+		return err
+	}
+	if e := syscall.Fchdir(f.pfd.Sysfd); e != nil {
+		return &PathError{"chdir", f.name, e}
+	}
+	return nil
+}
+
 func sigpipe() // implemented in package runtime
 
 var supportsCloseOnExec = true
@@ -103,4 +117,36 @@ func fillFileStatFromSys(fs *fileStat, name string) {
 func atime(fi FileInfo) time.Time {
 	// TODO: fdio doesn't have atime yet
 	return time.Time{}
+}
+
+// setDeadline sets the read and write deadline.
+func (f *File) setDeadline(time.Time) error {
+	if err := f.checkValid("SetDeadline"); err != nil {
+		return err
+	}
+	return poll.ErrNoDeadline
+}
+
+// setReadDeadline sets the read deadline.
+func (f *File) setReadDeadline(time.Time) error {
+	if err := f.checkValid("SetReadDeadline"); err != nil {
+		return err
+	}
+	return poll.ErrNoDeadline
+}
+
+// setWriteDeadline sets the write deadline.
+func (f *File) setWriteDeadline(time.Time) error {
+	if err := f.checkValid("SetWriteDeadline"); err != nil {
+		return err
+	}
+	return poll.ErrNoDeadline
+}
+
+// checkValid checks whether f is valid for use.
+func (f *File) checkValid(op string) error {
+	if f == nil {
+		return ErrInvalid
+	}
+	return nil
 }

@@ -61,11 +61,11 @@ func (c *UDPConn) writeMsg(b, oob []byte, addr *UDPAddr) (n, oobn int, err error
 	return n, 0, err
 }
 
-func dialUDP(ctx context.Context, net string, laddr, raddr *UDPAddr) (*UDPConn, error) {
-	switch net {
+func (sd *sysDialer) dialUDP(ctx context.Context, laddr, raddr *UDPAddr) (*UDPConn, error) {
+	switch sd.network {
 	case "udp", "udp4", "udp6":
 	default:
-		return nil, UnknownNetworkError(net)
+		return nil, UnknownNetworkError(sd.network)
 	}
 	if raddr == nil {
 		return nil, errMissingAddress
@@ -74,7 +74,7 @@ func dialUDP(ctx context.Context, net string, laddr, raddr *UDPAddr) (*UDPConn, 
 	if laddr != nil {
 		laddrif = laddr
 	}
-	fd, err := dialFuchsia(ctx, net, laddrif, raddr)
+	fd, err := dialFuchsia(ctx, sd.network, laddrif, raddr)
 	if err != nil {
 		return nil, err
 	}
@@ -83,10 +83,10 @@ func dialUDP(ctx context.Context, net string, laddr, raddr *UDPAddr) (*UDPConn, 
 
 const udpHeaderSize = 16*3 + 2*2
 
-func listenUDP(ctx context.Context, network string, laddr *UDPAddr) (*UDPConn, error) {
+func (sl *sysListener) listenUDP(ctx context.Context, laddr *UDPAddr) (*UDPConn, error) {
 	panic("TODO listenUDP")
 }
 
-func listenMulticastUDP(ctx context.Context, network string, ifi *Interface, gaddr *UDPAddr) (*UDPConn, error) {
+func (sl *sysListener) listenMulticastUDP(ctx context.Context, ifi *Interface, gaddr *UDPAddr) (*UDPConn, error) {
 	return nil, syscall.EFUCHSIA
 }

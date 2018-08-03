@@ -8,11 +8,7 @@ func initLocal() {
 	localLoc.name = "UTC"
 }
 
-func loadLocation(name string) (*Location, error) {
-	panic("TODO")
-}
-
-func readFile(name string) ([]byte, error) {
+func read(fd uintptr, buf []byte) (int, error) {
 	panic("TODO")
 }
 

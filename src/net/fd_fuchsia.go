@@ -94,18 +94,6 @@ func (fd *netFD) dup() (*os.File, error) {
 	return nil, errors.New("net: dup not implemented on fuchsia")
 }
 
-func (fd *netFD) setDeadline(t time.Time) error {
-	return errors.New("net: setDeadline not implemented on fuchsia")
-}
-
-func (fd *netFD) setReadDeadline(t time.Time) error {
-	return errors.New("net: setReadDeadline not implemented on fuchsia")
-}
-
-func (fd *netFD) setWriteDeadline(t time.Time) error {
-	return errors.New("net: setWriteDeadline not implemented on fuchsia")
-}
-
 func (fd *netFD) accept() (netfd *netFD, err error) {
 	if err := fd.readLock(); err != nil {
 		return nil, err
@@ -147,4 +135,16 @@ func (fd *netFD) setAddr() {
 	fd.laddr = fd.asAddr(fd.sock.SockName())
 	fd.raddr = fd.asAddr(fd.sock.PeerName())
 	runtime.SetFinalizer(fd, (*netFD).Close)
+}
+
+func (fd *netFD) SetDeadline(t time.Time) error {
+	return fd.pfd.SetDeadline(t)
+}
+
+func (fd *netFD) SetReadDeadline(t time.Time) error {
+	return fd.pfd.SetReadDeadline(t)
+}
+
+func (fd *netFD) SetWriteDeadline(t time.Time) error {
+	return fd.pfd.SetWriteDeadline(t)
 }

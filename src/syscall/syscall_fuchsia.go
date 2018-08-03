@@ -96,6 +96,7 @@ const (
 	S_IFMT  = 0000170000
 	S_IFDIR = 0000040000
 	S_IFREG = 0000100000
+	S_IFIFO = 0000010000
 )
 
 // TODO(crawshaw): generate a zerrors file once cgo is working
@@ -141,6 +142,7 @@ type Stat_t struct {
 	Size       uint64
 	CreateTime uint64
 	ModifyTime uint64
+	Mode       uint64
 }
 
 func Getpid() (pid int) {
@@ -172,9 +174,9 @@ func Getgroups() (gids []int, err error) {
 	return nil, errors.New("Getgroups unimplemented")
 }
 
-func Exit(code int) {
-	zx.Sys_process_exit(int64(code))
-}
+//func Exit(code int) {
+//zx.Sys_process_exit(int64(code))
+//}
 
 const ImplementsGetwd = true
 
@@ -416,7 +418,17 @@ func Seek(fd int, offset int64, whence int) (off int64, err error) {
 	fdsMu.Lock()
 	f := fds[fd-fdsOff]
 	fdsMu.Unlock()
-	return f.Seek(offset, whence)
+	off, err = f.Seek(offset, whence)
+	if err != nil {
+		if status, isStatus := err.(zx.Error); isStatus {
+			if status.Status == zx.ErrNotSupported {
+				if _, isPipe := f.(*fdio.Pipe); isPipe {
+					return off, ESPIPE
+				}
+			}
+		}
+	}
+	return off, err
 }
 
 func Close(fd int) (err error) {

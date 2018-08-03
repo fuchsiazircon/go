@@ -61,14 +61,13 @@ var (
 	sysVMARBaseAddr uintptr
 )
 
-func sysReserve(v unsafe.Pointer, n uintptr, reserved *bool) unsafe.Pointer {
+func sysReserve(v unsafe.Pointer, n uintptr) unsafe.Pointer {
 	if sysVMAR != 0 {
 		println("runtime: system vmar already reserved")
 		exit(2)
 	}
 
 	var err error
-	*reserved = true
 	flags := zx.VMFlagCanMapSpecific | zx.VMFlagCanMapRead | zx.VMFlagCanMapWrite
 	sysVMAR, sysVMARBaseAddr, err = zx.NewVMAR(zx.VMARRoot, 0, uint64(n), flags)
 	if err != nil {
@@ -82,7 +81,7 @@ func sysFault(v unsafe.Pointer, n uintptr) {
 	println("TODO sysFault")
 }
 
-func sysMap(v unsafe.Pointer, n uintptr, reserved bool, sysStat *uint64) {
+func sysMap(v unsafe.Pointer, n uintptr, sysStat *uint64) {
 	mSysStatInc(sysStat, n)
 
 	vmo, err := zx.NewVMO(uint64(n), 0)

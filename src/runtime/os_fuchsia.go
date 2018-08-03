@@ -137,7 +137,8 @@ func threadinit(mp *m)
 var gothreadname = []byte("gothread")
 
 //go:nowritebarrier
-func newosproc(mp *m, stk unsafe.Pointer) {
+func newosproc(mp *m) {
+	stk := unsafe.Pointer(mp.g0.stack.hi)
 	p := zx.Handle(0) // TODO: only works due to temporary hack in zircon
 	var h zx.Handle
 	status := zx.Sys_thread_create(p, &gothreadname[0], uint(len(gothreadname)), 0, &h)
@@ -231,7 +232,7 @@ func nanotime() int64 {
 
 //go:linkname time_now time.now
 //go:nosplit
-func time_now() (sec int64, nsec int32) {
+func time_now() (sec int64, nsec int32, mono int64) {
 	const ZX_CLOCK_UTC = 1
 	x := int64(zx.Sys_clock_get(ZX_CLOCK_UTC))
 	return int64(x / 1e9), int32(x % 1e9), nanotime() - startNano
@@ -306,3 +307,11 @@ func os_sigpipe() {
 
 // gsignalStack is unused on fuchsia
 type gsignalStack struct{}
+
+func exitThread(wait *uint32)        {}
+func setProcessCPUProfiler(hz int32) {}
+func setThreadCPUProfiler(hz int32)  {}
+
+//go:nosplit
+//go:nowritebarrierrec
+func clearSignalHandlers() {}
