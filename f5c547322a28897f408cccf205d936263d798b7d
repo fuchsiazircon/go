@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "2826695a_941b47f8",
+        "filename": "src/syscall/syscall_fuchsia.go",
+        "patchSetId": 32
+      },
+      "lineNbr": 234,
+      "author": {
+        "id": 5010
+      },
+      "writtenOn": "2018-08-06T22:38:06Z",
+      "side": 1,
+      "message": "I added this path.Clean, but it is not necessary because path.Join does path.Clean internally.\nI\u0027ll remove it.",
+      "revId": "f5c547322a28897f408cccf205d936263d798b7d",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    }
+  ]
+}
