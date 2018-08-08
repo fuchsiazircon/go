@@ -119,6 +119,30 @@
     },
     {
       "key": {
+        "uuid": "67f661e2_a6435cc2",
+        "filename": "src/syscall/zx/fdio/file.go",
+        "patchSetId": 27
+      },
+      "lineNbr": 117,
+      "author": {
+        "id": 5010
+      },
+      "writtenOn": "2018-08-08T21:02:29Z",
+      "side": 1,
+      "message": "https://golang.org/pkg/io#Writer\n\n\"Write writes len(p) bytes from p to the underlying data stream. It returns the number of bytes written from p (0 \u003c\u003d n \u003c\u003d len(p)) and any error encountered that caused the write to stop early. Write must return a non-nil error if it returns n \u003c len(p). Write must not modify the slice data, even temporarily.\"\n\nThe code seems to be doing it. Is the concern that ErrShouldWait from the remote server is not propagated to the caller?",
+      "parentUuid": "2777560b_af5b3e88",
+      "range": {
+        "startLine": 114,
+        "startChar": 0,
+        "endLine": 117,
+        "endChar": 3
+      },
+      "revId": "0ab34cacc0c61d845108c59d873b8997737e5727",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "9f4560a0_9e443f51",
         "filename": "src/syscall/zx/fdio/namespace.go",
         "patchSetId": 27
