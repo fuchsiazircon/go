@@ -478,18 +478,24 @@ func (v VMAR) Destroy() error {
 	return nil
 }
 
+var mapErr error = Error{Status: 1, Text: "zx.VMAR.Map"}
+
 func (v VMAR) Map(vmarOffset uint64, vmo VMO, vmoOffset, len uint64, flags VMFlag) (addr uintptr, err error) {
 	status := sys_vmar_map_old(Handle(v), uint64(vmarOffset), Handle(vmo), vmoOffset, uint64(len), uint32(flags), (*Vaddr)(&addr))
 	if status != ErrOk {
-		return 0, Error{Status: status, Text: "zx.VMAR.Map"}
+		println("zx.VMAR.Map failed: status: ", status)
+		return 0, mapErr
 	}
 	return addr, nil
 }
 
+var unmapErr error = Error{Status: 1, Text: "zx.VMAR.Unmap"}
+
 func (v VMAR) Unmap(addr uintptr, len uint64) error {
 	status := sys_vmar_unmap(Handle(v), Vaddr(addr), uint64(len))
 	if status != ErrOk {
-		return Error{Status: status, Text: "zx.VMAR.Unmap"}
+		println(status)
+		return unmapErr
 	}
 	return nil
 }

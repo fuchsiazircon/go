@@ -12,7 +12,7 @@ import (
 //go:nosplit
 func sysAlloc(n uintptr, sysStat *uint64) unsafe.Pointer {
 	var p unsafe.Pointer
-	sysMmap(unsafe.Pointer(&p), n, 0)
+	sysMmap(unsafe.Pointer(&p), n, zx.VMFlagPermRead|zx.VMFlagPermWrite)
 	if uintptr(p) < 4096 {
 		println("runtime: sysMmap failed n=", n)
 		exit(2)
@@ -22,12 +22,11 @@ func sysAlloc(n uintptr, sysStat *uint64) unsafe.Pointer {
 }
 
 func sysUnused(v unsafe.Pointer, n uintptr) {
-	// TODO: enable unmapping when sysUsed is implemented.
-	//off := uintptr(v) - sysVMARBaseAddr
-	//sysVMAR.Unmap(sysVmar, off, uint(n))
+	// TODO(dho): Implement this based on ZX_VMO_OP_DECOMMIT
 }
 
 func sysUsed(v unsafe.Pointer, n uintptr) {
+	// TODO(dho): Maybe implement this based on ZX_VMO_OP_COMMIT
 }
 
 //go:nosplit
@@ -35,19 +34,18 @@ func sysFree(v unsafe.Pointer, n uintptr, sysStat *uint64) {
 	mSysStatDec(sysStat, n)
 	err := zx.VMARRoot.Unmap(uintptr(v), uint64(n))
 	if err != nil {
-		println("runtime: zx.VMAR.Unmap failed, err=", err.Error())
+		println("runtime: zx.VMAR.Unmap failed")
 	}
 }
 
-func sysMmap(ptr unsafe.Pointer, len uintptr, flags uint32) {
+func sysMmap(ptr unsafe.Pointer, len uintptr, flags zx.VMFlag) {
 	vmo, err := zx.NewVMO(uint64(len), 0)
 	if err != nil {
 		println("runtime: zx.NewVMO failed, len=", len, " err=", err.Error())
 		exit(2)
 	}
 	vmo.Handle().SetProperty(zx.PropName, []byte("go-sys-mmap"))
-	vmflags := zx.VMFlagPermRead | zx.VMFlagPermWrite
-	res, err := zx.VMARRoot.Map(0, vmo, 0, uint64(len), vmflags)
+	res, err := zx.VMARRoot.Map(0, vmo, 0, uint64(len), flags)
 	*(*uintptr)(ptr) = res
 	vmo.Close()
 	if err != nil {
@@ -56,25 +54,10 @@ func sysMmap(ptr unsafe.Pointer, len uintptr, flags uint32) {
 	}
 }
 
-var (
-	sysVMAR         zx.VMAR
-	sysVMARBaseAddr uintptr
-)
-
 func sysReserve(v unsafe.Pointer, n uintptr) unsafe.Pointer {
-	if sysVMAR != 0 {
-		println("runtime: system vmar already reserved")
-		exit(2)
-	}
-
-	var err error
-	flags := zx.VMFlagCanMapSpecific | zx.VMFlagCanMapRead | zx.VMFlagCanMapWrite
-	sysVMAR, sysVMARBaseAddr, err = zx.NewVMAR(zx.VMARRoot, 0, uint64(n), flags)
-	if err != nil {
-		println("runtime: vmar allocate failed, err=", err.Error())
-		exit(2)
-	}
-	return unsafe.Pointer(sysVMARBaseAddr)
+	p := v
+	sysMmap(unsafe.Pointer(&p), n, 0)
+	return p
 }
 
 func sysFault(v unsafe.Pointer, n uintptr) {
@@ -83,24 +66,9 @@ func sysFault(v unsafe.Pointer, n uintptr) {
 
 func sysMap(v unsafe.Pointer, n uintptr, sysStat *uint64) {
 	mSysStatInc(sysStat, n)
-
-	vmo, err := zx.NewVMO(uint64(n), 0)
+	err := zx.VMARRoot.Protect(uintptr(v), uint64(n), zx.VMFlagPermRead|zx.VMFlagPermWrite)
 	if err != nil {
-		println("runtime: zx.NewVMO failed, n=", n, " err=", err.Error())
+		println("runtime: zx.VMAR.Protect failed")
 		exit(2)
 	}
-	vmo.Handle().SetProperty(zx.PropName, []byte("go-sys-map"))
-
-	off := uint64(uintptr(v) - sysVMARBaseAddr)
-	flags := zx.VMFlagPermRead | zx.VMFlagPermWrite | zx.VMFlagSpecificOverwrite
-	res, err := sysVMAR.Map(off, vmo, 0, uint64(n), flags)
-	if err != nil {
-		println("runtime: vmar map failed, off=", off, " n=", n, " err=", err.Error())
-		exit(2)
-	}
-	if res != uintptr(v) {
-		println("runtime: vmar map resulted in an unexpected address ", res, "v=", uintptr(v))
-		exit(2)
-	}
-	vmo.Close()
 }
