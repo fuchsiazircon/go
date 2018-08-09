@@ -143,6 +143,30 @@
     },
     {
       "key": {
+        "uuid": "7548fca8_cc7d2e6b",
+        "filename": "src/syscall/zx/fdio/file.go",
+        "patchSetId": 27
+      },
+      "lineNbr": 117,
+      "author": {
+        "id": 9195
+      },
+      "writtenOn": "2018-08-09T02:20:40Z",
+      "side": 1,
+      "message": "That is correct - ErrShouldWait should not be returned from something that is pretending to be an io.Writer - the Go APIs expect the internal reactor to do I/O pumping.",
+      "parentUuid": "67f661e2_a6435cc2",
+      "range": {
+        "startLine": 114,
+        "startChar": 0,
+        "endLine": 117,
+        "endChar": 3
+      },
+      "revId": "0ab34cacc0c61d845108c59d873b8997737e5727",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "9f4560a0_9e443f51",
         "filename": "src/syscall/zx/fdio/namespace.go",
         "patchSetId": 27
