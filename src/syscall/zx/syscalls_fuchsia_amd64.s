@@ -120,8 +120,8 @@ TEXT ·Sys_cache_flush(SB),NOSPLIT,$0-28
 	MOVL AX, ret+24(FP)
 	RET
 
-// func sys_handle_close(handle Handle) Status
-TEXT ·sys_handle_close(SB),NOSPLIT,$0-12
+// func Sys_handle_close(handle Handle) Status
+TEXT ·Sys_handle_close(SB),NOSPLIT,$0-12
 	MOVL handle+0(FP), DI
 	MOVQ vdso_zx_handle_close(SB), AX
 	CALL AX
@@ -596,14 +596,6 @@ TEXT ·Sys_task_bind_exception_port(SB),NOSPLIT,$0-28
 	MOVL AX, ret+24(FP)
 	RET
 
-// func Sys_task_suspend(handle Handle) Status
-TEXT ·Sys_task_suspend(SB),NOSPLIT,$0-12
-	MOVL handle+0(FP), DI
-	MOVQ vdso_zx_task_suspend(SB), AX
-	CALL AX
-	MOVL AX, ret+8(FP)
-	RET
-
 // func Sys_task_resume(handle Handle, options uint32) Status
 TEXT ·Sys_task_resume(SB),NOSPLIT,$0-12
 	MOVL handle+0(FP), DI
@@ -611,6 +603,15 @@ TEXT ·Sys_task_resume(SB),NOSPLIT,$0-12
 	MOVQ vdso_zx_task_resume(SB), AX
 	CALL AX
 	MOVL AX, ret+8(FP)
+	RET
+
+// func Sys_task_suspend(handle Handle, token *Handle) Status
+TEXT ·Sys_task_suspend(SB),NOSPLIT,$0-20
+	MOVL handle+0(FP), DI
+	MOVQ token+8(FP), SI
+	MOVQ vdso_zx_task_suspend(SB), AX
+	CALL AX
+	MOVL AX, ret+16(FP)
 	RET
 
 // func Sys_task_suspend_token(handle Handle, token *Handle) Status
@@ -758,8 +759,8 @@ TEXT ·Sys_timer_cancel(SB),NOSPLIT,$0-12
 	MOVL AX, ret+8(FP)
 	RET
 
-// func sys_vmo_create(size uint64, options uint32, out *Handle) Status
-TEXT ·sys_vmo_create(SB),NOSPLIT,$0-28
+// func Sys_vmo_create(size uint64, options uint32, out *Handle) Status
+TEXT ·Sys_vmo_create(SB),NOSPLIT,$0-28
 	MOVQ size+0(FP), DI
 	MOVL options+8(FP), SI
 	MOVQ out+16(FP), DX
@@ -906,8 +907,8 @@ TEXT ·sys_vmar_destroy(SB),NOSPLIT,$0-12
 	MOVL AX, ret+8(FP)
 	RET
 
-// func sys_vmar_map(handle Handle, vmar_offset uint64, vmo Handle, vmo_offset uint64, len uint64, map_flags uint32, mapped_addr *Vaddr) Status
-TEXT ·sys_vmar_map(SB),NOSPLIT,$24-60
+// func Sys_vmar_map(handle Handle, vmar_offset uint64, vmo Handle, vmo_offset uint64, len uint64, map_flags uint32, mapped_addr *Vaddr) Status
+TEXT ·Sys_vmar_map(SB),NOSPLIT,$24-60
 	MOVL handle+0(FP), DI
 	MOVQ vmar_offset+8(FP), SI
 	MOVL vmo+16(FP), DX
@@ -925,8 +926,8 @@ TEXT ·sys_vmar_map(SB),NOSPLIT,$24-60
 	MOVL AX, ret+56(FP)
 	RET
 
-// func sys_vmar_unmap(handle Handle, addr Vaddr, len uint64) Status
-TEXT ·sys_vmar_unmap(SB),NOSPLIT,$0-28
+// func Sys_vmar_unmap(handle Handle, addr Vaddr, len uint64) Status
+TEXT ·Sys_vmar_unmap(SB),NOSPLIT,$0-28
 	MOVL handle+0(FP), DI
 	MOVQ addr+8(FP), SI
 	MOVQ len+16(FP), DX
@@ -935,8 +936,8 @@ TEXT ·sys_vmar_unmap(SB),NOSPLIT,$0-28
 	MOVL AX, ret+24(FP)
 	RET
 
-// func sys_vmar_protect(handle Handle, addr Vaddr, len uint64, prot_flags uint32) Status
-TEXT ·sys_vmar_protect(SB),NOSPLIT,$0-36
+// func Sys_vmar_protect(handle Handle, addr Vaddr, len uint64, prot_flags uint32) Status
+TEXT ·Sys_vmar_protect(SB),NOSPLIT,$0-36
 	MOVL handle+0(FP), DI
 	MOVQ addr+8(FP), SI
 	MOVQ len+16(FP), DX
@@ -1235,12 +1236,12 @@ TEXT ·Sys_interrupt_trigger(SB),NOSPLIT,$0-20
 	MOVL AX, ret+16(FP)
 	RET
 
-// func Sys_mmap_device_io(handle Handle, io_addr uint32, len uint32) Status
-TEXT ·Sys_mmap_device_io(SB),NOSPLIT,$0-20
-	MOVL handle+0(FP), DI
-	MOVL io_addr+4(FP), SI
+// func Sys_ioports_request(resource Handle, io_addr uint16, len uint32) Status
+TEXT ·Sys_ioports_request(SB),NOSPLIT,$0-20
+	MOVL resource+0(FP), DI
+	MOVQ io_addr+4(FP), SI
 	MOVL len+8(FP), DX
-	MOVQ vdso_zx_mmap_device_io(SB), AX
+	MOVQ vdso_zx_ioports_request(SB), AX
 	CALL AX
 	MOVL AX, ret+16(FP)
 	RET
@@ -1379,16 +1380,23 @@ TEXT ·Sys_smc_call(SB),NOSPLIT,$0-28
 	MOVL AX, ret+24(FP)
 	RET
 
-// func Sys_resource_create(parent_resource Handle, kind uint32, low uint64, high uint64, resource_out *Handle) Status
-TEXT ·Sys_resource_create(SB),NOSPLIT,$0-36
-	MOVL parent_resource+0(FP), DI
-	MOVL kind+4(FP), SI
-	MOVQ low+8(FP), DX
-	MOVQ high+16(FP), CX
-	MOVQ resource_out+24(FP), R8
+// func Sys_resource_create(parent_rsrc Handle, options uint32, base uint64, size uint, name *uint8, name_size uint, resource_out *Handle) Status
+TEXT ·Sys_resource_create(SB),NOSPLIT,$24-52
+	MOVL parent_rsrc+0(FP), DI
+	MOVL options+4(FP), SI
+	MOVQ base+8(FP), DX
+	MOVQ size+16(FP), CX
+	MOVQ name+24(FP), R8
+	MOVQ name_size+32(FP), R9
+	MOVQ resource_out+40(FP), R12
+	MOVQ SP, BP   // BP is preserved across vsdo call by the x86-64 ABI
+	ANDQ $~15, SP // stack alignment for x86-64 ABI
+	PUSHQ R12
 	MOVQ vdso_zx_resource_create(SB), AX
 	CALL AX
-	MOVL AX, ret+32(FP)
+	POPQ R12
+	MOVQ BP, SP
+	MOVL AX, ret+48(FP)
 	RET
 
 // func Sys_system_mexec(resource Handle, kernel Handle, bootimage Handle) Status

@@ -737,8 +737,7 @@ func (call zirconSyscallDef) sysname() string {
 
 func (call zirconSyscallDef) exported() bool {
 	switch call.name {
-	case "handle_close",
-		"handle_duplicate",
+	case "handle_duplicate",
 		"object_set_profile",
 		"object_wait_many",
 		"channel_create",
@@ -761,16 +760,12 @@ func (call zirconSyscallDef) exported() bool {
 		"vmar_allocate",
 		"vmar_allocate_old",
 		"vmar_destroy",
-		"vmar_map",
 		"vmar_map_old",
-		"vmar_unmap",
-		"vmar_protect",
 		"vmar_protect_old",
 		"vmo_read",
 		"vmo_write",
 		"vmo_get_size",
 		"vmo_set_size",
-		"vmo_create",
 		"vmo_op_range":
 		return false
 	default:

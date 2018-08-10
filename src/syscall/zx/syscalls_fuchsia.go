@@ -65,8 +65,8 @@ import "unsafe"
 //go:cgo_import_dynamic vdso_zx_job_create zx_job_create "libzircon.so"
 //go:cgo_import_dynamic vdso_zx_job_set_policy zx_job_set_policy "libzircon.so"
 //go:cgo_import_dynamic vdso_zx_task_bind_exception_port zx_task_bind_exception_port "libzircon.so"
-//go:cgo_import_dynamic vdso_zx_task_suspend zx_task_suspend "libzircon.so"
 //go:cgo_import_dynamic vdso_zx_task_resume zx_task_resume "libzircon.so"
+//go:cgo_import_dynamic vdso_zx_task_suspend zx_task_suspend "libzircon.so"
 //go:cgo_import_dynamic vdso_zx_task_suspend_token zx_task_suspend_token "libzircon.so"
 //go:cgo_import_dynamic vdso_zx_task_resume_from_exception zx_task_resume_from_exception "libzircon.so"
 //go:cgo_import_dynamic vdso_zx_task_kill zx_task_kill "libzircon.so"
@@ -126,7 +126,7 @@ import "unsafe"
 //go:cgo_import_dynamic vdso_zx_interrupt_destroy zx_interrupt_destroy "libzircon.so"
 //go:cgo_import_dynamic vdso_zx_interrupt_ack zx_interrupt_ack "libzircon.so"
 //go:cgo_import_dynamic vdso_zx_interrupt_trigger zx_interrupt_trigger "libzircon.so"
-//go:cgo_import_dynamic vdso_zx_mmap_device_io zx_mmap_device_io "libzircon.so"
+//go:cgo_import_dynamic vdso_zx_ioports_request zx_ioports_request "libzircon.so"
 //go:cgo_import_dynamic vdso_zx_vmo_create_contiguous zx_vmo_create_contiguous "libzircon.so"
 //go:cgo_import_dynamic vdso_zx_vmo_create_physical zx_vmo_create_physical "libzircon.so"
 //go:cgo_import_dynamic vdso_zx_iommu_create zx_iommu_create "libzircon.so"
@@ -198,8 +198,8 @@ import "unsafe"
 //go:linkname vdso_zx_job_create vdso_zx_job_create
 //go:linkname vdso_zx_job_set_policy vdso_zx_job_set_policy
 //go:linkname vdso_zx_task_bind_exception_port vdso_zx_task_bind_exception_port
-//go:linkname vdso_zx_task_suspend vdso_zx_task_suspend
 //go:linkname vdso_zx_task_resume vdso_zx_task_resume
+//go:linkname vdso_zx_task_suspend vdso_zx_task_suspend
 //go:linkname vdso_zx_task_suspend_token vdso_zx_task_suspend_token
 //go:linkname vdso_zx_task_resume_from_exception vdso_zx_task_resume_from_exception
 //go:linkname vdso_zx_task_kill vdso_zx_task_kill
@@ -259,7 +259,7 @@ import "unsafe"
 //go:linkname vdso_zx_interrupt_destroy vdso_zx_interrupt_destroy
 //go:linkname vdso_zx_interrupt_ack vdso_zx_interrupt_ack
 //go:linkname vdso_zx_interrupt_trigger vdso_zx_interrupt_trigger
-//go:linkname vdso_zx_mmap_device_io vdso_zx_mmap_device_io
+//go:linkname vdso_zx_ioports_request vdso_zx_ioports_request
 //go:linkname vdso_zx_vmo_create_contiguous vdso_zx_vmo_create_contiguous
 //go:linkname vdso_zx_vmo_create_physical vdso_zx_vmo_create_physical
 //go:linkname vdso_zx_iommu_create vdso_zx_iommu_create
@@ -332,8 +332,8 @@ var (
 	vdso_zx_job_create                          uintptr
 	vdso_zx_job_set_policy                      uintptr
 	vdso_zx_task_bind_exception_port            uintptr
-	vdso_zx_task_suspend                        uintptr
 	vdso_zx_task_resume                         uintptr
+	vdso_zx_task_suspend                        uintptr
 	vdso_zx_task_suspend_token                  uintptr
 	vdso_zx_task_resume_from_exception          uintptr
 	vdso_zx_task_kill                           uintptr
@@ -393,7 +393,7 @@ var (
 	vdso_zx_interrupt_destroy                   uintptr
 	vdso_zx_interrupt_ack                       uintptr
 	vdso_zx_interrupt_trigger                   uintptr
-	vdso_zx_mmap_device_io                      uintptr
+	vdso_zx_ioports_request                     uintptr
 	vdso_zx_vmo_create_contiguous               uintptr
 	vdso_zx_vmo_create_physical                 uintptr
 	vdso_zx_iommu_create                        uintptr
@@ -468,7 +468,7 @@ func Sys_cache_flush(addr unsafe.Pointer, size uint, options uint32) Status
 
 //go:noescape
 //go:nosplit
-func sys_handle_close(handle Handle) Status
+func Sys_handle_close(handle Handle) Status
 
 //go:noescape
 //go:nosplit
@@ -636,11 +636,11 @@ func Sys_task_bind_exception_port(handle Handle, port Handle, key uint64, option
 
 //go:noescape
 //go:nosplit
-func Sys_task_suspend(handle Handle) Status
+func Sys_task_resume(handle Handle, options uint32) Status
 
 //go:noescape
 //go:nosplit
-func Sys_task_resume(handle Handle, options uint32) Status
+func Sys_task_suspend(handle Handle, token *Handle) Status
 
 //go:noescape
 //go:nosplit
@@ -704,7 +704,7 @@ func Sys_timer_cancel(handle Handle) Status
 
 //go:noescape
 //go:nosplit
-func sys_vmo_create(size uint64, options uint32, out *Handle) Status
+func Sys_vmo_create(size uint64, options uint32, out *Handle) Status
 
 //go:noescape
 //go:nosplit
@@ -756,15 +756,15 @@ func sys_vmar_destroy(handle Handle) Status
 
 //go:noescape
 //go:nosplit
-func sys_vmar_map(handle Handle, vmar_offset uint64, vmo Handle, vmo_offset uint64, len uint64, map_flags uint32, mapped_addr *Vaddr) Status
+func Sys_vmar_map(handle Handle, vmar_offset uint64, vmo Handle, vmo_offset uint64, len uint64, map_flags uint32, mapped_addr *Vaddr) Status
 
 //go:noescape
 //go:nosplit
-func sys_vmar_unmap(handle Handle, addr Vaddr, len uint64) Status
+func Sys_vmar_unmap(handle Handle, addr Vaddr, len uint64) Status
 
 //go:noescape
 //go:nosplit
-func sys_vmar_protect(handle Handle, addr Vaddr, len uint64, prot_flags uint32) Status
+func Sys_vmar_protect(handle Handle, addr Vaddr, len uint64, prot_flags uint32) Status
 
 //go:noescape
 //go:nosplit
@@ -880,7 +880,7 @@ func Sys_interrupt_trigger(handle Handle, options uint32, timestamp Time) Status
 
 //go:noescape
 //go:nosplit
-func Sys_mmap_device_io(handle Handle, io_addr uint32, len uint32) Status
+func Sys_ioports_request(resource Handle, io_addr uint16, len uint32) Status
 
 //go:noescape
 //go:nosplit
@@ -928,7 +928,7 @@ func Sys_smc_call(handle Handle, parameters *SMCParameters, out_smc_result *SMCR
 
 //go:noescape
 //go:nosplit
-func Sys_resource_create(parent_resource Handle, kind uint32, low uint64, high uint64, resource_out *Handle) Status
+func Sys_resource_create(parent_rsrc Handle, options uint32, base uint64, size uint, name *uint8, name_size uint, resource_out *Handle) Status
 
 //go:noescape
 //go:nosplit

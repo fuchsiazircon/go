@@ -126,7 +126,7 @@ func (e *Event) Duplicate(rights Rights) (Event, error) {
 }
 
 func (h *Handle) Close() error {
-	if status := sys_handle_close(*h); status != ErrOk {
+	if status := Sys_handle_close(*h); status != ErrOk {
 		return Error{Status: status, Text: "zx.Handle.Close"}
 	}
 	*h = HandleInvalid
@@ -463,7 +463,7 @@ func (vmo *VMO) Close() error {
 
 func NewVMO(size uint64, options VMOOption) (VMO, error) {
 	var h Handle
-	if status := sys_vmo_create(size, uint32(options), &h); status != ErrOk {
+	if status := Sys_vmo_create(size, uint32(options), &h); status != ErrOk {
 		return VMO(HandleInvalid), Error{Status: status, Text: "zx.VMO"}
 	}
 	return VMO(h), nil
@@ -492,7 +492,7 @@ func (v VMAR) Map(vmarOffset uint64, vmo VMO, vmoOffset, len uint64, flags VMFla
 var unmapErr error = Error{Status: 1, Text: "zx.VMAR.Unmap"}
 
 func (v VMAR) Unmap(addr uintptr, len uint64) error {
-	status := sys_vmar_unmap(Handle(v), Vaddr(addr), uint64(len))
+	status := Sys_vmar_unmap(Handle(v), Vaddr(addr), uint64(len))
 	if status != ErrOk {
 		println(status)
 		return unmapErr

@@ -106,8 +106,8 @@ TEXT ·Sys_cache_flush(SB),NOSPLIT,$0-28
 	MOVW R0, ret+24(FP)
 	RET
 
-// func sys_handle_close(handle Handle) Status
-TEXT ·sys_handle_close(SB),NOSPLIT,$0-12
+// func Sys_handle_close(handle Handle) Status
+TEXT ·Sys_handle_close(SB),NOSPLIT,$0-12
 	MOVW handle+0(FP), R0
 	BL vdso_zx_handle_close(SB)
 	MOVW R0, ret+8(FP)
@@ -526,19 +526,20 @@ TEXT ·Sys_task_bind_exception_port(SB),NOSPLIT,$0-28
 	MOVW R0, ret+24(FP)
 	RET
 
-// func Sys_task_suspend(handle Handle) Status
-TEXT ·Sys_task_suspend(SB),NOSPLIT,$0-12
-	MOVW handle+0(FP), R0
-	BL vdso_zx_task_suspend(SB)
-	MOVW R0, ret+8(FP)
-	RET
-
 // func Sys_task_resume(handle Handle, options uint32) Status
 TEXT ·Sys_task_resume(SB),NOSPLIT,$0-12
 	MOVW handle+0(FP), R0
 	MOVW options+4(FP), R1
 	BL vdso_zx_task_resume(SB)
 	MOVW R0, ret+8(FP)
+	RET
+
+// func Sys_task_suspend(handle Handle, token *Handle) Status
+TEXT ·Sys_task_suspend(SB),NOSPLIT,$0-20
+	MOVW handle+0(FP), R0
+	MOVD token+8(FP), R1
+	BL vdso_zx_task_suspend(SB)
+	MOVW R0, ret+16(FP)
 	RET
 
 // func Sys_task_suspend_token(handle Handle, token *Handle) Status
@@ -671,8 +672,8 @@ TEXT ·Sys_timer_cancel(SB),NOSPLIT,$0-12
 	MOVW R0, ret+8(FP)
 	RET
 
-// func sys_vmo_create(size uint64, options uint32, out *Handle) Status
-TEXT ·sys_vmo_create(SB),NOSPLIT,$0-28
+// func Sys_vmo_create(size uint64, options uint32, out *Handle) Status
+TEXT ·Sys_vmo_create(SB),NOSPLIT,$0-28
 	MOVD size+0(FP), R0
 	MOVW options+8(FP), R1
 	MOVD out+16(FP), R2
@@ -801,8 +802,8 @@ TEXT ·sys_vmar_destroy(SB),NOSPLIT,$0-12
 	MOVW R0, ret+8(FP)
 	RET
 
-// func sys_vmar_map(handle Handle, vmar_offset uint64, vmo Handle, vmo_offset uint64, len uint64, map_flags uint32, mapped_addr *Vaddr) Status
-TEXT ·sys_vmar_map(SB),NOSPLIT,$0-60
+// func Sys_vmar_map(handle Handle, vmar_offset uint64, vmo Handle, vmo_offset uint64, len uint64, map_flags uint32, mapped_addr *Vaddr) Status
+TEXT ·Sys_vmar_map(SB),NOSPLIT,$0-60
 	MOVW handle+0(FP), R0
 	MOVD vmar_offset+8(FP), R1
 	MOVW vmo+16(FP), R2
@@ -814,8 +815,8 @@ TEXT ·sys_vmar_map(SB),NOSPLIT,$0-60
 	MOVW R0, ret+56(FP)
 	RET
 
-// func sys_vmar_unmap(handle Handle, addr Vaddr, len uint64) Status
-TEXT ·sys_vmar_unmap(SB),NOSPLIT,$0-28
+// func Sys_vmar_unmap(handle Handle, addr Vaddr, len uint64) Status
+TEXT ·Sys_vmar_unmap(SB),NOSPLIT,$0-28
 	MOVW handle+0(FP), R0
 	MOVD addr+8(FP), R1
 	MOVD len+16(FP), R2
@@ -823,8 +824,8 @@ TEXT ·sys_vmar_unmap(SB),NOSPLIT,$0-28
 	MOVW R0, ret+24(FP)
 	RET
 
-// func sys_vmar_protect(handle Handle, addr Vaddr, len uint64, prot_flags uint32) Status
-TEXT ·sys_vmar_protect(SB),NOSPLIT,$0-36
+// func Sys_vmar_protect(handle Handle, addr Vaddr, len uint64, prot_flags uint32) Status
+TEXT ·Sys_vmar_protect(SB),NOSPLIT,$0-36
 	MOVW handle+0(FP), R0
 	MOVD addr+8(FP), R1
 	MOVD len+16(FP), R2
@@ -1094,12 +1095,12 @@ TEXT ·Sys_interrupt_trigger(SB),NOSPLIT,$0-20
 	MOVW R0, ret+16(FP)
 	RET
 
-// func Sys_mmap_device_io(handle Handle, io_addr uint32, len uint32) Status
-TEXT ·Sys_mmap_device_io(SB),NOSPLIT,$0-20
-	MOVW handle+0(FP), R0
-	MOVW io_addr+4(FP), R1
+// func Sys_ioports_request(resource Handle, io_addr uint16, len uint32) Status
+TEXT ·Sys_ioports_request(SB),NOSPLIT,$0-20
+	MOVW resource+0(FP), R0
+	MOVD io_addr+4(FP), R1
 	MOVW len+8(FP), R2
-	BL vdso_zx_mmap_device_io(SB)
+	BL vdso_zx_ioports_request(SB)
 	MOVW R0, ret+16(FP)
 	RET
 
@@ -1214,15 +1215,17 @@ TEXT ·Sys_smc_call(SB),NOSPLIT,$0-28
 	MOVW R0, ret+24(FP)
 	RET
 
-// func Sys_resource_create(parent_resource Handle, kind uint32, low uint64, high uint64, resource_out *Handle) Status
-TEXT ·Sys_resource_create(SB),NOSPLIT,$0-36
-	MOVW parent_resource+0(FP), R0
-	MOVW kind+4(FP), R1
-	MOVD low+8(FP), R2
-	MOVD high+16(FP), R3
-	MOVD resource_out+24(FP), R4
+// func Sys_resource_create(parent_rsrc Handle, options uint32, base uint64, size uint, name *uint8, name_size uint, resource_out *Handle) Status
+TEXT ·Sys_resource_create(SB),NOSPLIT,$0-52
+	MOVW parent_rsrc+0(FP), R0
+	MOVW options+4(FP), R1
+	MOVD base+8(FP), R2
+	MOVD size+16(FP), R3
+	MOVD name+24(FP), R4
+	MOVD name_size+32(FP), R5
+	MOVD resource_out+40(FP), R6
 	BL vdso_zx_resource_create(SB)
-	MOVW R0, ret+32(FP)
+	MOVW R0, ret+48(FP)
 	RET
 
 // func Sys_system_mexec(resource Handle, kernel Handle, bootimage Handle) Status

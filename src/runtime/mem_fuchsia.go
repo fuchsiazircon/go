@@ -32,24 +32,31 @@ func sysUsed(v unsafe.Pointer, n uintptr) {
 //go:nosplit
 func sysFree(v unsafe.Pointer, n uintptr, sysStat *uint64) {
 	mSysStatDec(sysStat, n)
-	err := zx.VMARRoot.Unmap(uintptr(v), uint64(n))
-	if err != nil {
-		println("runtime: zx.VMAR.Unmap failed")
+	if status := zx.Sys_vmar_unmap(zx.Handle(zx.VMARRoot), zx.Vaddr(v), uint64(n)); status != zx.ErrOk {
+		println("runtime: zx.Sys_vmar_unmap failed: ", status.String())
 	}
 }
 
-func sysMmap(ptr unsafe.Pointer, len uintptr, flags zx.VMFlag) {
-	vmo, err := zx.NewVMO(uint64(len), 0)
-	if err != nil {
-		println("runtime: zx.NewVMO failed, len=", len, " err=", err.Error())
+func sysMmap(ptr unsafe.Pointer, sz uintptr, flags zx.VMFlag) {
+	var h zx.Handle
+	if status := zx.Sys_vmo_create(uint64(sz), 0, &h); status != zx.ErrOk {
+		println("runtime: zx.Sys_vmo_create failed: ", status.String())
 		exit(2)
 	}
-	vmo.Handle().SetProperty(zx.PropName, []byte("go-sys-mmap"))
-	res, err := zx.VMARRoot.Map(0, vmo, 0, uint64(len), flags)
-	*(*uintptr)(ptr) = res
-	vmo.Close()
-	if err != nil {
-		println("runtime: zx.VMAR.Map failed, err=", err.Error())
+
+	prop := []byte("go-sys-mmap")
+	if status := zx.Sys_object_set_property(h, zx.PropName, unsafe.Pointer(&prop[0]), uint(len(prop))); status != zx.ErrOk {
+		println("runtime: zx.Sys_object_set_property failed: ", status.String())
+		exit(2)
+	}
+
+	if status := zx.Sys_vmar_map(zx.Handle(zx.VMARRoot), 0, h, 0, uint64(sz), uint32(flags), (*zx.Vaddr)(ptr)); status != zx.ErrOk {
+		println("runtime: zx.Sys_vmar_map failed: ", status.String())
+		exit(2)
+	}
+
+	if status := zx.Sys_handle_close(h); status != zx.ErrOk {
+		println("runtime: zx.Sys_handle_close failed: ", status.String())
 		exit(2)
 	}
 }
@@ -66,9 +73,9 @@ func sysFault(v unsafe.Pointer, n uintptr) {
 
 func sysMap(v unsafe.Pointer, n uintptr, sysStat *uint64) {
 	mSysStatInc(sysStat, n)
-	err := zx.VMARRoot.Protect(uintptr(v), uint64(n), zx.VMFlagPermRead|zx.VMFlagPermWrite)
-	if err != nil {
-		println("runtime: zx.VMAR.Protect failed")
+
+	if status := zx.Sys_vmar_protect(zx.Handle(zx.VMARRoot), zx.Vaddr(v), uint64(n), uint32(zx.VMFlagPermRead|zx.VMFlagPermWrite)); status != zx.ErrOk {
+		println("runtime: zx.Sys_vmar_protect failed: ", status.String())
 		exit(2)
 	}
 }
