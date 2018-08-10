@@ -15,6 +15,10 @@ import (
 )
 
 func BenchmarkUDP6LinkLocalUnicast(b *testing.B) {
+	if runtime.GOOS == "fuchsia" {
+		b.Skip("Fuchsia doesn't implement UDP")
+	}
+
 	testHookUninstaller.Do(uninstallTestHooks)
 
 	if !supportsIPv6() {
@@ -132,6 +136,10 @@ func TestWriteToUDP(t *testing.T) {
 }
 
 func testWriteToConn(t *testing.T, raddr string) {
+	if runtime.GOOS == "fuchsia" {
+		t.Skip("Fuchsia doesn't implement UDP")
+	}
+
 	c, err := Dial("udp", raddr)
 	if err != nil {
 		t.Fatal(err)
@@ -181,6 +189,10 @@ func testWriteToConn(t *testing.T, raddr string) {
 }
 
 func testWriteToPacketConn(t *testing.T, raddr string) {
+	if runtime.GOOS == "fuchsia" {
+		t.Skip("Fuchsia doesn't implement UDP")
+	}
+
 	c, err := ListenPacket("udp", "127.0.0.1:0")
 	if err != nil {
 		t.Fatal(err)
@@ -437,7 +449,7 @@ func TestUDPZeroByteBuffer(t *testing.T) {
 
 func TestUDPReadSizeError(t *testing.T) {
 	switch runtime.GOOS {
-	case "nacl", "plan9":
+	case "fuchsia", "nacl", "plan9":
 		t.Skipf("not supported on %s", runtime.GOOS)
 	}
 

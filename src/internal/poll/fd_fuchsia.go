@@ -9,6 +9,7 @@ import (
 	"sync/atomic"
 	"syscall"
 	"syscall/zx/fdio"
+	"syscall/zx/zxsocket"
 )
 
 // FD is a file descriptor. The net and os packages embed this type in
@@ -199,7 +200,7 @@ func (fd *FD) Accept() (newm fdio.FDIO, err error) {
 		return nil, err
 	}
 
-	return fdio.Accept(fd.FDIO)
+	return zxsocket.Accept(fd.FDIO)
 }
 
 // Seek wraps syscall.Seek.
