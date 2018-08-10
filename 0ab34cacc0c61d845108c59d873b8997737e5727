@@ -190,6 +190,30 @@
     },
     {
       "key": {
+        "uuid": "b373bdeb_b5d22fc8",
+        "filename": "src/syscall/zx/fdio/namespace.go",
+        "patchSetId": 27
+      },
+      "lineNbr": 291,
+      "author": {
+        "id": 5010
+      },
+      "writtenOn": "2018-08-10T00:11:54Z",
+      "side": 1,
+      "message": "Having looked at https://fuchsia.googlesource.com/zircon/+/master/system/utest/fs/test-dot-dot.c#71, I think we need to rather reject the arg like \"..\" as invalid. We should probably implement a func to canonicalize a path in such a way that this test case checks.",
+      "parentUuid": "9f4560a0_9e443f51",
+      "range": {
+        "startLine": 290,
+        "startChar": 0,
+        "endLine": 291,
+        "endChar": 0
+      },
+      "revId": "0ab34cacc0c61d845108c59d873b8997737e5727",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "b6d269a7_a6a414f9",
         "filename": "src/syscall/zx/fdio/object.go",
         "patchSetId": 27
