@@ -1,0 +1,142 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "2f8f4b71_de68edcb",
+        "filename": "src/syscall/zx/fdio/directory.go",
+        "patchSetId": 33
+      },
+      "lineNbr": 142,
+      "author": {
+        "id": 30867
+      },
+      "writtenOn": "2018-08-10T17:09:27Z",
+      "side": 1,
+      "message": "typo",
+      "range": {
+        "startLine": 142,
+        "startChar": 33,
+        "endLine": 142,
+        "endChar": 38
+      },
+      "revId": "d37d8978eb23af5ea02e5a97434cdfeb2511c4b5",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a1ddcbb9_bcaa266a",
+        "filename": "src/syscall/zx/fdio/fdio.go",
+        "patchSetId": 33
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 30867
+      },
+      "writtenOn": "2018-08-10T17:09:27Z",
+      "side": 1,
+      "message": "Since this interface is being extended nontrivially, can we use this as an opportunity to add godoc comments for the methods attached?",
+      "range": {
+        "startLine": 22,
+        "startChar": 0,
+        "endLine": 22,
+        "endChar": 21
+      },
+      "revId": "d37d8978eb23af5ea02e5a97434cdfeb2511c4b5",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "61513010_36b9c216",
+        "filename": "src/syscall/zx/fdio/logger.go",
+        "patchSetId": 33
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 30867
+      },
+      "writtenOn": "2018-08-10T17:09:27Z",
+      "side": 1,
+      "message": "Godoc",
+      "range": {
+        "startLine": 20,
+        "startChar": 5,
+        "endLine": 20,
+        "endChar": 14
+      },
+      "revId": "d37d8978eb23af5ea02e5a97434cdfeb2511c4b5",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2b51b8ca_41c44f0e",
+        "filename": "src/syscall/zx/fdio/namespace.go",
+        "patchSetId": 33
+      },
+      "lineNbr": 197,
+      "author": {
+        "id": 30867
+      },
+      "writtenOn": "2018-08-10T17:09:27Z",
+      "side": 1,
+      "message": "Can these non-modified methods be given comments for godoc?",
+      "range": {
+        "startLine": 197,
+        "startChar": 14,
+        "endLine": 197,
+        "endChar": 18
+      },
+      "revId": "d37d8978eb23af5ea02e5a97434cdfeb2511c4b5",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "093a2ac3_afc9d5ca",
+        "filename": "src/syscall/zx/fdio/pipe.go",
+        "patchSetId": 33
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 30867
+      },
+      "writtenOn": "2018-08-10T17:09:27Z",
+      "side": 1,
+      "message": "Godoc here and below?",
+      "range": {
+        "startLine": 15,
+        "startChar": 5,
+        "endLine": 15,
+        "endChar": 9
+      },
+      "revId": "d37d8978eb23af5ea02e5a97434cdfeb2511c4b5",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "fba03cdd_6288c1ce",
+        "filename": "src/syscall/zx/fdio/vmo.go",
+        "patchSetId": 33
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 30867
+      },
+      "writtenOn": "2018-08-10T17:09:27Z",
+      "side": 1,
+      "message": "Godoc here and below?",
+      "range": {
+        "startLine": 14,
+        "startChar": 5,
+        "endLine": 14,
+        "endChar": 12
+      },
+      "revId": "d37d8978eb23af5ea02e5a97434cdfeb2511c4b5",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    }
+  ]
+}
