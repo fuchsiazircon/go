@@ -96,6 +96,30 @@
     },
     {
       "key": {
+        "uuid": "8732946d_44c818c3",
+        "filename": "src/syscall/syscall_fuchsia.go",
+        "patchSetId": 27
+      },
+      "lineNbr": 443,
+      "author": {
+        "id": 5010
+      },
+      "writtenOn": "2018-08-10T01:08:20Z",
+      "side": 1,
+      "message": "It is actually how it is implemented for Rename and Link, but not for Open and Unlink currently.\nI\u0027m also looking at two_path_op_at() in zircon, which rename() and link() use in unistd.c, they don\u0027t concatenate the cwd path to make a relative path to be absolute. So if I\u0027m reading it correctly, open(\"../baz\") and open(\"baz\") are always sent to the same server. I wonder if we should do the same.",
+      "parentUuid": "a89289d3_86b63fab",
+      "range": {
+        "startLine": 433,
+        "startChar": 0,
+        "endLine": 443,
+        "endChar": 12
+      },
+      "revId": "0ab34cacc0c61d845108c59d873b8997737e5727",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "2777560b_af5b3e88",
         "filename": "src/syscall/zx/fdio/file.go",
         "patchSetId": 27
