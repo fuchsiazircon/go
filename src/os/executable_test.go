@@ -20,9 +20,8 @@ func TestExecutable(t *testing.T) {
 	testenv.MustHaveExec(t) // will also exclude nacl, which doesn't support Executable anyway
 	ep, err := os.Executable()
 	if err != nil {
-		switch goos := runtime.GOOS; goos {
-		case "fuchsia": // procfs is not mounted by default
-			t.Skipf("Executable failed on %s: %v, expected", goos, err)
+		if runtime.GOOS == "fuchsia" {
+			t.Skipf("Executable failed on %s: %v, expected", runtime.GOOS, err) // TODO(dhobsd): rebase
 		}
 		t.Fatalf("Executable failed: %v", err)
 	}

@@ -18,12 +18,10 @@ import (
 	"time"
 )
 
-func probeIPv4Stack() bool {
-	return true
-}
-
-func probeIPv6Stack() (supportsIPv6, supportsIPv4map bool) {
-	return true, true
+func (p *ipStackCapabilities) probe() {
+	p.ipv4Enabled = true
+	p.ipv6Enabled = true
+	p.ipv4MappedIPv6Enabled = true
 }
 
 // A sockaddr represents a TCP, UDP, IP or Unix network endpoint
@@ -45,7 +43,7 @@ func favoriteAddrFamily(net string, laddr, raddr sockaddr, mode string) (family 
 	}
 
 	if mode == "listen" && (laddr == nil || laddr.isWildcard()) {
-		if supportsIPv4map || !supportsIPv4 {
+		if supportsIPv4map() || !supportsIPv4() {
 			return syscall.AF_INET6, false
 		}
 		if laddr == nil {
@@ -114,26 +112,21 @@ func dialFuchsia(ctx context.Context, net string, laddr, raddr sockaddr) (fd *ne
 		sock.SetDgram()
 	}
 
-	fd = &netFD{
-		sock:   sock,
-		family: family,
-		sotype: sotype,
-		net:    net,
-	}
+	fd = newFD(sock, family, sotype, net)
 	if laddr != nil {
 		addr, port, err := laddr.sockaddr(family)
 		if err != nil {
 			return nil, err
 		}
 		if addr != "" || port != 0 {
-			if err := fd.sock.Bind(addr, port); err != nil {
+			if err := fd.pfd.Handle.(*zxsocket.Socket).Bind(addr, port); err != nil {
 				return nil, err
 			}
 		}
 		if raddr == nil {
 			switch sotype {
 			case syscall.SOCK_STREAM:
-				if err := fd.sock.ListenStream(listenerBacklog); err != nil {
+				if err := fd.pfd.Handle.(*zxsocket.Socket).ListenStream(listenerBacklog); err != nil {
 					return nil, err
 				}
 			case syscall.SOCK_DGRAM:
@@ -146,7 +139,7 @@ func dialFuchsia(ctx context.Context, net string, laddr, raddr sockaddr) (fd *ne
 		if err != nil {
 			return nil, err
 		}
-		if err := fd.sock.Connect(addr, port); err != nil {
+		if err := fd.pfd.Handle.(*zxsocket.Socket).Connect(addr, port); err != nil {
 			return nil, err
 		}
 		fd.isConnected = true

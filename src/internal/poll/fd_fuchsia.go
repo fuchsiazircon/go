@@ -19,8 +19,8 @@ type FD struct {
 	fdmu fdMutex
 
 	// System file descriptor. Immutable until Close.
-	Sysfd int
-	FDIO  fdio.FDIO
+	Sysfd  int
+	Handle fdio.FDIO
 
 	// I/O poller.
 	pd pollDesc
@@ -53,9 +53,11 @@ func (fd *FD) Init(net string, pollable bool) error {
 	if net == "file" {
 		fd.isFile = true
 	}
-	fd.FDIO = syscall.FDIOForFD(fd.Sysfd)
-	if fd.FDIO == nil {
-		panic("No FDIO available")
+	if fd.Handle == nil {
+		fd.Handle = syscall.FDIOForFD(fd.Sysfd)
+		if fd.Handle == nil {
+			panic("No Handle available")
+		}
 	}
 	if !pollable {
 		fd.isBlocking = 1
@@ -70,9 +72,9 @@ func (fd *FD) destroy() error {
 	// Poller may want to unregister fd in readiness notification mechanism,
 	// so this must be executed before closing the fd.
 	fd.pd.close()
-	err := syscall.Close(fd.Sysfd)
+	err := fd.Handle.Close()
 	fd.Sysfd = -1
-	fd.FDIO = nil
+	fd.Handle = nil
 	runtime_Semrelease(&fd.csema)
 	return err
 }
@@ -148,8 +150,7 @@ func (fd *FD) Write(p []byte) (int, error) {
 	}
 	var nn int
 	for {
-		// TODO: speculative read if fd.pd.pollable()
-		n, err := syscall.Write(fd.Sysfd, p[nn:])
+		n, err := fd.Handle.Write(p[nn:])
 		if n > 0 {
 			nn += n
 		}
@@ -190,7 +191,7 @@ func (fd *FD) Pwrite(p []byte, off int64) (int, error) {
 }
 
 // Accept wraps the accept network call.
-func (fd *FD) Accept() (newm fdio.FDIO, err error) {
+func (fd *FD) Accept() (newm *zxsocket.Socket, err error) {
 	if err := fd.readLock(); err != nil {
 		return nil, err
 	}
@@ -200,7 +201,7 @@ func (fd *FD) Accept() (newm fdio.FDIO, err error) {
 		return nil, err
 	}
 
-	return zxsocket.Accept(fd.FDIO)
+	return fd.Handle.(*zxsocket.Socket).Accept()
 }
 
 // Seek wraps syscall.Seek.
@@ -220,7 +221,7 @@ func (fd *FD) ReadDirent(buf []byte) (int, error) {
 		return 0, err
 	}
 	defer fd.decref()
-	return fd.FDIO.Misc(fdio.OpReaddir, 0, nil, buf, nil)
+	return syscall.ReadDirent(fd.Sysfd, buf)
 }
 
 // Fstat wraps syscall.Fstat

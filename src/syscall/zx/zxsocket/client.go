@@ -9,11 +9,9 @@ package zxsocket
 import (
 	"errors"
 	"syscall/zx"
-	"syscall/zx/mxerror"
 	"syscall/zx/mxnet"
 	"unsafe"
 )
-
 
 // Bind is BSD Sockets bind on a *Socket.
 func (s *Socket) Bind(addr mxnet.Addr, port uint16) error {
@@ -37,9 +35,9 @@ func (s *Socket) Connect(addr mxnet.Addr, port uint16) error {
 	b = b[:addrlen]
 
 	_, err = s.Misc(OpConnect, 0, b, nil, nil)
-	if err != nil && mxerror.Status(err) == zx.ErrShouldWait {
+	if err != nil && status(err) == zx.ErrShouldWait {
 		obs, err := s.Wait(mxnet.MXSIO_SIGNAL_OUTGOING, zx.TimensecInfinite)
-		switch mxerror.Status(err) {
+		switch status(err) {
 		case zx.ErrOk:
 			switch {
 			case obs&mxnet.MXSIO_SIGNAL_CONNECTED != 0:
@@ -104,7 +102,7 @@ func (s *Socket) Accept() (*Socket, error) {
 		if err == nil {
 			break
 		}
-		if mxerror.Status(err) != zx.ErrShouldWait {
+		if status(err) != zx.ErrShouldWait {
 			return nil, err
 		}
 		s.socket.Handle().SignalPeer(0, zx.SignalUser7)
