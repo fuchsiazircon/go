@@ -2,10 +2,13 @@
 // Use of this source code is governed by a BSD-style
 // license that can be found in the LICENSE file.
 
+// TODO: move to using fd_unix for fuchsia?
+
 package net
 
 import (
 	"errors"
+	"internal/poll"
 	"os"
 	"runtime"
 	"syscall"
@@ -16,9 +19,7 @@ import (
 
 // Network file descriptor.
 type netFD struct {
-	// locking/lifetime of sysfd + serialize access to Read and Write methods
-	fdmu fdMutex
-	sock *zxsocket.Socket
+	pfd poll.FD
 
 	// immutable until Close
 	net         string
@@ -28,6 +29,19 @@ type netFD struct {
 	isConnected bool
 	laddr       Addr
 	raddr       Addr
+}
+
+func newFD(handle *zxsocket.Socket, family, sotype int, net string) *netFD {
+	netfd := &netFD{
+		pfd: poll.FD{
+			Sysfd:  syscall.OpenFDIO(handle),
+			Handle: handle,
+		},
+		family: family,
+		sotype: sotype,
+		net:    net,
+	}
+	return netfd
 }
 
 func (fd *netFD) destroy() {
@@ -42,38 +56,30 @@ func (fd *netFD) isTCP() bool {
 }
 
 func (fd *netFD) Read(b []byte) (n int, err error) {
-	return fd.sock.Read(b)
+	n, err = fd.pfd.Read(b)
+	runtime.KeepAlive(fd)
+	return n, err
 }
 
 func (fd *netFD) Write(b []byte) (n int, err error) {
-	// The Go std library expects that writes must return either an error or a full
-	// write, however, this is not the pattern used in Zircon or FDIO. We implement
-	// that behavior here:
-	l, t := len(b), 0
-	for {
-		n, err := fd.sock.Write(b)
-		t += n
-		if t == l {
-			return t, err
-		}
-		if err != nil {
-			return t, err
-		}
-
-		// If the total is not all of the requested data to be written, and there's no
-		// error, we loop and write again.
-		b = b[n:]
-	}
+	n, err = fd.pfd.Write(b)
+	runtime.KeepAlive(fd)
+	return n, err
 }
 
-func (fd *netFD) recvMsg(b []byte) (n, flags int, addr string, port uint16, err error) {
-	data, flags, addr, port, err := fd.sock.RecvMsg(len(b))
+func (fd *netFD) readMsg(b []byte) (n, flags int, addr string, port uint16, err error) {
+	// TODO: move call to pfd
+	data, flags, addr, port, err := fd.pfd.Handle.(*zxsocket.Socket).RecvMsg(len(b))
+	runtime.KeepAlive(fd)
 	n = copy(b, data)
 	return n, flags, addr, port, err
 }
 
 func (fd *netFD) sendMsg(b []byte, addr string, port uint16) (n int, err error) {
-	return fd.sock.SendMsg(b, addr, port)
+	// TODO: move call to pfd
+	n, err = fd.pfd.Handle.(*zxsocket.Socket).SendMsg(b, addr, port)
+	runtime.KeepAlive(fd)
+	return n, err
 }
 
 func (fd *netFD) closeRead() error {
@@ -85,7 +91,7 @@ func (fd *netFD) closeWrite() error {
 }
 
 func (fd *netFD) Close() error {
-	return fd.sock.Close()
+	return fd.pfd.Close()
 }
 
 func (fd *netFD) dup() (*os.File, error) {
@@ -95,21 +101,11 @@ func (fd *netFD) dup() (*os.File, error) {
 }
 
 func (fd *netFD) accept() (netfd *netFD, err error) {
-	if err := fd.readLock(); err != nil {
-		return nil, err
-	}
-	defer fd.readUnlock()
-
-	sock, err := fd.sock.Accept()
+	newm, err := fd.pfd.Accept()
 	if err != nil {
 		return nil, err
 	}
-	netfd = &netFD{
-		sock:   sock,
-		family: fd.family,
-		sotype: fd.sotype,
-		net:    fd.net,
-	}
+	netfd = newFD(newm, fd.family, fd.sotype, fd.net)
 	netfd.setAddr()
 	return netfd, nil
 }
@@ -132,8 +128,8 @@ func (fd *netFD) asAddr(ipAddr mxnet.Addr, port uint16, err error) sockaddr {
 }
 
 func (fd *netFD) setAddr() {
-	fd.laddr = fd.asAddr(fd.sock.SockName())
-	fd.raddr = fd.asAddr(fd.sock.PeerName())
+	fd.laddr = fd.asAddr(fd.pfd.Handle.(*zxsocket.Socket).SockName())
+	fd.raddr = fd.asAddr(fd.pfd.Handle.(*zxsocket.Socket).PeerName())
 	runtime.SetFinalizer(fd, (*netFD).Close)
 }
 

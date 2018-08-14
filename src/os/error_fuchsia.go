@@ -37,3 +37,14 @@ func isPermission(err error) bool {
 	}
 	return err == syscall.EACCES || err == syscall.EPERM || err == ErrPermission
 }
+
+func wrapSyscallError(name string, err error) error {
+	if zerr, ok := err.(zx.Error); ok {
+		text := name
+		if zerr.Text != "" {
+			text = text + ": " + zerr.Text
+		}
+		err = zx.Error{Status: zerr.Status, Text: zerr.Text}
+	}
+	return err
+}
