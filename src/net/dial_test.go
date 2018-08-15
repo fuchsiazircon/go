@@ -945,7 +945,7 @@ func TestDialListenerAddr(t *testing.T) {
 
 func TestDialerControl(t *testing.T) {
 	switch runtime.GOOS {
-	case "nacl", "plan9":
+	case "fuchsia", "nacl", "plan9":
 		t.Skipf("not supported on %s", runtime.GOOS)
 	}
 
