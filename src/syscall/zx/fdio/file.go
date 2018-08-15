@@ -18,7 +18,7 @@ type File struct {
 }
 
 // FileInterface returns the underlying File FIDL interface.
-func (f *File) FileInterface() (*io.FileInterface) {
+func (f *File) FileInterface() *io.FileInterface {
 	return (*io.FileInterface)(f.Node.Object.ObjectInterface)
 }
 
@@ -41,7 +41,7 @@ func (f *File) read(data []byte, off int64) (int, error) {
 	ptr := 0
 	for ptr < len(data) {
 		bytesToRead := int(io.KMaxBuf)
-		if len(data) - ptr < int(io.KMaxBuf) {
+		if len(data)-ptr < int(io.KMaxBuf) {
 			bytesToRead = len(data) - ptr
 		}
 		var status zx.Status
@@ -52,7 +52,7 @@ func (f *File) read(data []byte, off int64) (int, error) {
 		} else {
 			status, out, err = f.FileInterface().ReadAt(
 				uint64(bytesToRead),
-				uint64(int64(ptr) + off),
+				uint64(int64(ptr)+off),
 			)
 		}
 		if err != nil {
@@ -89,7 +89,7 @@ func (f *File) write(data []byte, off int64) (int, error) {
 	ptr := 0
 	for ptr < len(data) {
 		bytesToWrite := int(io.KMaxBuf)
-		if len(data) - ptr < int(io.KMaxBuf) {
+		if len(data)-ptr < int(io.KMaxBuf) {
 			bytesToWrite = len(data) - ptr
 		}
 		var status zx.Status
@@ -97,12 +97,12 @@ func (f *File) write(data []byte, off int64) (int, error) {
 		var err error
 		if off == -1 {
 			status, written, err = f.FileInterface().Write(
-				data[ptr:ptr+bytesToWrite],
+				data[ptr : ptr+bytesToWrite],
 			)
 		} else {
 			status, written, err = f.FileInterface().WriteAt(
 				data[ptr:ptr+bytesToWrite],
-				uint64(int64(ptr) + off),
+				uint64(int64(ptr)+off),
 			)
 		}
 		if err != nil {
@@ -111,10 +111,6 @@ func (f *File) write(data []byte, off int64) (int, error) {
 			return ptr, zx.Error{Status: status, Text: "io.file"}
 		}
 		ptr += int(written)
-		// Error on a short write.
-		if int(written) < bytesToWrite {
-			return ptr, zx.Error{Status: zx.ErrIO, Text: "io.file"}
-		}
 	}
 	return ptr, nil
 }
@@ -150,4 +146,3 @@ func (f *File) Truncate(length uint64) error {
 	}
 	return nil
 }
-
