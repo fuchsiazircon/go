@@ -126,7 +126,7 @@ func MustHaveExec(t *testing.T) {
 // HasExternalNetwork reports whether the current system can use
 // external (non-localhost) networks.
 func HasExternalNetwork() bool {
-	return !testing.Short()
+	return !testing.Short() && runtime.GOOS != "fuchsia"
 }
 
 // MustHaveExternalNetwork checks that the current system can use
@@ -135,6 +135,10 @@ func HasExternalNetwork() bool {
 func MustHaveExternalNetwork(t *testing.T) {
 	if testing.Short() {
 		t.Skipf("skipping test: no external network in -short mode")
+	}
+
+	if runtime.GOOS == "fuchsia" {
+		t.Skipf("external network tests disabled on fuchsia; not all builders have one.")
 	}
 }
 
