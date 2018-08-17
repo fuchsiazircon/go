@@ -252,10 +252,6 @@ func dialClosedPort() (actual, expected time.Duration) {
 }
 
 func TestDialParallel(t *testing.T) {
-	// TODO(TC-149): disabled without further triage. Needs work.
-	if runtime.GOOS == "fuchsia" {
-		t.Skip("network test disabled for GOOS=fuchsia")
-	}
 	testenv.MustHaveExternalNetwork(t)
 
 	if !supportsIPv4 || !supportsIPv6 {
@@ -427,10 +423,6 @@ func lookupSlowFast(ctx context.Context, fn func(context.Context, string) ([]IPA
 }
 
 func TestDialerFallbackDelay(t *testing.T) {
-	// TODO(TC-149): disabled without further triage. Needs work.
-	if runtime.GOOS == "fuchsia" {
-		t.Skip("network test disabled for GOOS=fuchsia")
-	}
 	testenv.MustHaveExternalNetwork(t)
 
 	if !supportsIPv4 || !supportsIPv6 {
@@ -830,10 +822,6 @@ func TestDialerKeepAlive(t *testing.T) {
 }
 
 func TestDialCancel(t *testing.T) {
-	// TODO(TC-149): disabled without further triage. Needs work.
-	if runtime.GOOS == "fuchsia" {
-		t.Skip("network test disabled for GOOS=fuchsia")
-	}
 	switch testenv.Builder() {
 	case "linux-arm64-buildlet":
 		t.Skip("skipping on linux-arm64-buildlet; incompatible network config? issue 15191")
