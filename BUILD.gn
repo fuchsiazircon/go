@@ -91,8 +91,19 @@ go_test("go_os_test") {
   gopackage = "os"
 }
 
-go_test("go_net_test") {
+go_test("go_net_test_real") {
   gopackage = "net"
+}
+
+package("go_net_test") {
+  testonly = true
+
+  tests = [
+    {
+      name = rebase_path("go_net_test")
+      dest = "go_net_test"
+    },
+  ]
 }
 
 package("go_stdlib_tests") {
@@ -100,9 +111,10 @@ package("go_stdlib_tests") {
 
   deps = [
     ":go_dispatch_test",
-    ":go_net_test",
     ":go_os_test",
+    ":go_net_test",
     ":go_zxwait_test",
+    ":nt_sh",
   ]
 
   tests = [
