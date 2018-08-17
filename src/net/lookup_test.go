@@ -240,6 +240,10 @@ func TestLookupGooglePublicDNSAddr(t *testing.T) {
 }
 
 func TestLookupIPv6LinkLocalAddr(t *testing.T) {
+	if runtime.GOOS == "fuchsia" {
+		t.Skip("network test disabled for GOOS=fuchsia")
+	}
+
 	if !supportsIPv6 || !*testIPv6 {
 		t.Skip("IPv6 is required")
 	}
@@ -482,6 +486,10 @@ func TestDNSFlood(t *testing.T) {
 }
 
 func TestLookupDotsWithLocalSource(t *testing.T) {
+	if runtime.GOOS == "fuchsia" {
+		t.Skip("network test disabled for GOOS=fuchsia")
+	}
+
 	if !supportsIPv4 || !*testIPv4 {
 		t.Skip("IPv4 is required")
 	}
@@ -764,8 +772,8 @@ func TestLookupProtocol_Minimal(t *testing.T) {
 }
 
 func TestLookupNonLDH(t *testing.T) {
-	if runtime.GOOS == "nacl" {
-		t.Skip("skip on nacl")
+	if runtime.GOOS == "nacl" || runtime.GOOS == "fuchsia" {
+		t.Skip("skip on nacl and fuchsia")
 	}
 	if fixup := forceGoDNS(); fixup != nil {
 		defer fixup()

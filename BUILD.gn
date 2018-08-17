@@ -95,14 +95,20 @@ go_test("go_net_test") {
   gopackage = "net"
 }
 
+copy("nt_sh") {
+  sources = [ "nt.sh" ]
+  outputs = [ "${root_build_dir}/nt.sh" ]
+}
+
 package("go_stdlib_tests") {
   testonly = true
 
   deps = [
     ":go_dispatch_test",
-    ":go_net_test",
     ":go_os_test",
+    ":go_net_test",
     ":go_zxwait_test",
+    ":nt_sh",
   ]
 
   tests = [
@@ -110,7 +116,7 @@ package("go_stdlib_tests") {
       name = "go_dispatch_test"
     },
     {
-      name = "go_net_test"
+      name = "nt.sh"
     },
     {
       name = "go_os_test"
