@@ -6,6 +6,7 @@ package net
 
 import (
 	"bytes"
+	"internal/testenv"
 	"reflect"
 	"runtime"
 	"testing"
@@ -58,6 +59,9 @@ func TestParseIP(t *testing.T) {
 }
 
 func TestLookupWithIP(t *testing.T) {
+	if testenv.Builder() == "" {
+		testenv.MustHaveExternalNetwork(t)
+	}
 	_, err := LookupIP("")
 	if err == nil {
 		t.Errorf(`LookupIP("") succeeded, should fail`)

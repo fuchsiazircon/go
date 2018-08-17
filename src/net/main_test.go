@@ -43,6 +43,8 @@ var (
 	testIPv6 = flag.Bool("ipv6", false, "assume external IPv6 connectivity exists")
 )
 
+func init() { flag.CommandLine.Set("test.v", "true") }
+
 func TestMain(m *testing.M) {
 	setupTestData()
 	installTestHooks()
