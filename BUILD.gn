@@ -100,8 +100,8 @@ package("go_stdlib_tests") {
 
   deps = [
     ":go_dispatch_test",
-    ":go_net_test",
     ":go_os_test",
+    ":go_net_test",
     ":go_zxwait_test",
   ]
 
@@ -111,6 +111,11 @@ package("go_stdlib_tests") {
     },
     {
       name = "go_net_test"
+      disabled = 1
+    },
+    {
+      name = rebase_path("nt.sh")
+      dest = "nt.sh"
     },
     {
       name = "go_os_test"
