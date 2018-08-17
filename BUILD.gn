@@ -100,8 +100,8 @@ package("go_stdlib_tests") {
 
   deps = [
     ":go_dispatch_test",
-    ":go_net_test",
     ":go_os_test",
+    ":go_net_test",
     ":go_zxwait_test",
   ]
 
