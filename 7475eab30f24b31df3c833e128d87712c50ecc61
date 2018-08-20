@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "deda81e2_0367eaba",
+        "filename": "src/net/lookup_test.go",
+        "patchSetId": 19
+      },
+      "lineNbr": 733,
+      "author": {
+        "id": 19891
+      },
+      "writtenOn": "2018-08-20T20:25:09Z",
+      "side": 1,
+      "message": "But the if statement only checks for nacl?",
+      "range": {
+        "startLine": 732,
+        "startChar": 36,
+        "endLine": 733,
+        "endChar": 0
+      },
+      "revId": "7475eab30f24b31df3c833e128d87712c50ecc61",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    }
+  ]
+}
