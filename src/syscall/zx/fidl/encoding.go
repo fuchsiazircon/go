@@ -469,9 +469,15 @@ func (e *encoder) marshalVector(t reflect.Type, v reflect.Value, n nestedTypeDat
 	// Encode in the out-of-line object.
 	oldHead := e.head
 	e.head = e.newObject(v.Len() * elemSize)
-	for i := 0; i < v.Len(); i++ {
-		if err := e.marshal(elemType, v.Index(i), n); err != nil {
-			return err
+
+	if elemType.Kind() == reflect.Uint8 {
+		// optimize the fdio case of a vector of bytes
+		copy(e.buffer[e.head:], v.Bytes())
+	} else {
+		for i := 0; i < v.Len(); i++ {
+			if err := e.marshal(elemType, v.Index(i), n); err != nil {
+				return err
+			}
 		}
 	}
 	e.head = oldHead
@@ -856,9 +862,13 @@ func (d *decoder) unmarshalVector(t reflect.Type, v reflect.Value, n nestedTypeD
 		return err
 	}
 	d.nextObject += align(int(size)*elemSize, 8)
-	for i := 0; i < int(size); i++ {
-		if err := d.unmarshal(elemType, s.Index(i), n); err != nil {
-			return err
+	if elemType.Kind() == reflect.Uint8 {
+		copy(s.Bytes(), d.buffer[d.head:])
+	} else {
+		for i := 0; i < int(size); i++ {
+			if err := d.unmarshal(elemType, s.Index(i), n); err != nil {
+				return err
+			}
 		}
 	}
 	d.head = oldHead
