@@ -8,15 +8,15 @@ package zx
 
 import "unsafe"
 
-type Status int32    // zx_status_t
-type Handle uint32   // zx_handle_t
-type Clock uint32    // zx_clock_t,
-type Time int64      // zx_time_t, nanoseconds
-type Duration int64  // zx_duration_t, nanoseconds
-type Signals uint32  // zx_signals_t
-type Rights uint32   // zx_rights_t
-type Paddr uintptr   // zx_paddr_t
-type Vaddr uintptr   // zx_vaddr_t
+type Status int32   // zx_status_t
+type Handle uint32  // zx_handle_t
+type Clock uint32   // zx_clock_t,
+type Time int64     // zx_time_t, nanoseconds
+type Duration int64 // zx_duration_t, nanoseconds
+type Signals uint32 // zx_signals_t
+type Rights uint32  // zx_rights_t
+type Paddr uintptr  // zx_paddr_t
+type Vaddr uintptr  // zx_vaddr_t
 
 type WaitItem struct {
 	Handle  Handle
@@ -436,4 +436,17 @@ const (
 	VMFlagCanMapRead        VMFlag = 1 << 7 // ZX_VM_FLAG_CAN_MAP_READ
 	VMFlagCanMapWrite       VMFlag = 1 << 8 // ZX_VM_FLAG_CAN_MAP_WRITE
 	VMFlagCanMapExecute     VMFlag = 1 << 9 // ZX_VM_FLAG_CAN_MAP_EXECUTE
+)
+
+const (
+	_             = iota // 0
+	VMOOpCommit          // ZX_VMO_OP_COMMIT
+	VMOOpDecommit        // ZX_VMO_OP_DECOMMIT
+	VMOOpLock            // ZX_VMO_OP_LOCK
+	VMOOpUnlock          // ZX_VMO_OP_UNLOCK
+	_
+	VMOOpCacheSync            // ZX_VMO_OP_CACHE_SYNC
+	VMOOpCacheInvalidate      // ZX_VMO_OP_CACHE_INVALIDATE
+	VMOOpCacheClean           // ZX_VMO_OP_CACHE_CLEAN
+	VMOOpCacheCleanInvalidate // ZX_VMO_OP_CACHE_CLEAN_INVALIDATE
 )
