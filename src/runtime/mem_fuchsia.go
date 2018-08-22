@@ -9,6 +9,12 @@ import (
 	"unsafe"
 )
 
+var (
+	heapHandle zx.Handle
+	heapBase   uintptr
+	heapSize   uintptr
+)
+
 //go:nosplit
 func sysAlloc(n uintptr, sysStat *uint64) unsafe.Pointer {
 	var p unsafe.Pointer
@@ -22,7 +28,12 @@ func sysAlloc(n uintptr, sysStat *uint64) unsafe.Pointer {
 }
 
 func sysUnused(v unsafe.Pointer, n uintptr) {
-	// TODO(dho): Implement this based on ZX_VMO_OP_DECOMMIT
+	if heapHandle != zx.HandleInvalid && uintptr(v) >= heapBase && uintptr(v)+n < heapBase+heapSize {
+		if status := zx.Sys_vmo_op_range(zx.Handle(zx.VMARRoot), zx.VMOOpDecommit, uint64(uintptr(v))-uint64(heapBase), uint64(n), nil, 0); status != zx.ErrOk {
+			println("runtime: zx.Sys_vmo_op_range failed: ", status.String())
+			exit(2)
+		}
+	}
 }
 
 func sysUsed(v unsafe.Pointer, n uintptr) {
@@ -62,9 +73,41 @@ func sysMmap(ptr unsafe.Pointer, sz uintptr, flags zx.VMFlag) {
 }
 
 func sysReserve(v unsafe.Pointer, n uintptr) unsafe.Pointer {
-	p := v
-	sysMmap(unsafe.Pointer(&p), n, 0)
-	return p
+	p := unsafe.Pointer(&v)
+	if heapHandle == zx.HandleInvalid && v != nil {
+		if status := zx.Sys_vmo_create(uint64(n), 0, &heapHandle); status != zx.ErrOk {
+			println("runtime: zx.Sys_vmo_create failed: ", status.String())
+			exit(2)
+		}
+		prop := []byte("go-sys-heap")
+		if status := zx.Sys_object_set_property(heapHandle, zx.PropName, unsafe.Pointer(&prop[0]), uint(len(prop))); status != zx.ErrOk {
+			println("runtime: zx.Sys_object_set_property failed: ", status.String())
+			exit(2)
+		}
+		if status := zx.Sys_vmar_map(zx.Handle(zx.VMARRoot), uint64(uintptr(v))-uint64(vmarInfo.base), heapHandle, 0, uint64(n), uint32(zx.VMFlagSpecific), (*zx.Vaddr)(p)); status != zx.ErrOk {
+			println("runtime: zx.Sys_vmar_map failed: ", status.String())
+			exit(2)
+		}
+		heapBase = uintptr(v)
+		heapSize += n
+	} else {
+		if v != nil {
+			if status := zx.Sys_vmo_set_size(heapHandle, uint64(heapSize)+uint64(n)); status != zx.ErrOk {
+				println("runtime: zx.Sys_vmo_set_size failed: ", status.String())
+				exit(2)
+			}
+			vmarOff := uint64(uintptr(v)) - uint64(vmarInfo.base)
+			if status := zx.Sys_vmar_map(zx.Handle(zx.VMARRoot), vmarOff, heapHandle, uint64(heapSize), uint64(n), uint32(zx.VMFlagSpecific), (*zx.Vaddr)(p)); status != zx.ErrOk {
+				println("runtime: zx.Sys_vmar_map failed: ", status.String())
+				exit(2)
+			}
+			heapSize += n
+		} else {
+			sysMmap(p, n, 0)
+		}
+	}
+
+	return v
 }
 
 func sysFault(v unsafe.Pointer, n uintptr) {

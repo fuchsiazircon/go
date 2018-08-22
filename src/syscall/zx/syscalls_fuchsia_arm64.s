@@ -709,16 +709,16 @@ TEXT ·sys_vmo_get_size(SB),NOSPLIT,$0-20
 	MOVW R0, ret+16(FP)
 	RET
 
-// func sys_vmo_set_size(handle Handle, size uint64) Status
-TEXT ·sys_vmo_set_size(SB),NOSPLIT,$0-20
+// func Sys_vmo_set_size(handle Handle, size uint64) Status
+TEXT ·Sys_vmo_set_size(SB),NOSPLIT,$0-20
 	MOVW handle+0(FP), R0
 	MOVD size+8(FP), R1
 	BL vdso_zx_vmo_set_size(SB)
 	MOVW R0, ret+16(FP)
 	RET
 
-// func sys_vmo_op_range(handle Handle, op uint32, offset uint64, size uint64, buffer unsafe.Pointer, buffer_size uint) Status
-TEXT ·sys_vmo_op_range(SB),NOSPLIT,$0-44
+// func Sys_vmo_op_range(handle Handle, op uint32, offset uint64, size uint64, buffer unsafe.Pointer, buffer_size uint) Status
+TEXT ·Sys_vmo_op_range(SB),NOSPLIT,$0-44
 	MOVW handle+0(FP), R0
 	MOVW op+4(FP), R1
 	MOVD offset+8(FP), R2
@@ -847,14 +847,6 @@ TEXT ·Sys_cprng_draw(SB),NOSPLIT,$0-16
 	MOVD buffer+0(FP), R0
 	MOVD buffer_size+8(FP), R1
 	BL vdso_zx_cprng_draw(SB)
-	RET
-
-// func Sys_cprng_draw_new(buffer unsafe.Pointer, data_size uint) Status
-TEXT ·Sys_cprng_draw_new(SB),NOSPLIT,$0-20
-	MOVD buffer+0(FP), R0
-	MOVD data_size+8(FP), R1
-	BL vdso_zx_cprng_draw_new(SB)
-	MOVW R0, ret+16(FP)
 	RET
 
 // func Sys_cprng_add_entropy(buffer unsafe.Pointer, len uint) Status
