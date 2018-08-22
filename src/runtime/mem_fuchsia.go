@@ -9,6 +9,15 @@ import (
 	"unsafe"
 )
 
+var (
+	heapHandle zx.Handle
+	heapBase   uintptr
+	heapSize   uintptr
+	heapVMAR   zx.Handle
+)
+
+const maxHeapSize = 1 << 41
+
 //go:nosplit
 func sysAlloc(n uintptr, sysStat *uint64) unsafe.Pointer {
 	var p unsafe.Pointer
@@ -22,7 +31,12 @@ func sysAlloc(n uintptr, sysStat *uint64) unsafe.Pointer {
 }
 
 func sysUnused(v unsafe.Pointer, n uintptr) {
-	// TODO(dho): Implement this based on ZX_VMO_OP_DECOMMIT
+	if heapHandle != zx.HandleInvalid && uintptr(v) >= heapBase && uintptr(v)+n < heapBase+heapSize {
+		if status := zx.Sys_vmo_op_range(zx.Handle(zx.VMARRoot), zx.VMOOpDecommit, uint64(uintptr(v))-uint64(heapBase), uint64(n), nil, 0); status != zx.ErrOk {
+			println("runtime: zx.Sys_vmo_op_range failed: ", status.String())
+			exit(2)
+		}
+	}
 }
 
 func sysUsed(v unsafe.Pointer, n uintptr) {
@@ -62,9 +76,49 @@ func sysMmap(ptr unsafe.Pointer, sz uintptr, flags zx.VMFlag) {
 }
 
 func sysReserve(v unsafe.Pointer, n uintptr) unsafe.Pointer {
-	p := v
-	sysMmap(unsafe.Pointer(&p), n, 0)
-	return p
+	p := unsafe.Pointer(&v)
+	if heapHandle == zx.HandleInvalid && v != nil {
+		// Create a parent VMAR to prevent sysAlloc (or nil calls to sysReserve) from ever ending up near the heap.
+		vmarOffset := uint64(uintptr(v)) - uint64(vmarInfo.base)
+		flags := uint32(zx.VMFlagSpecific | zx.VMFlagCanMapSpecific | zx.VMFlagCanMapRead | zx.VMFlagCanMapWrite)
+		if status := zx.Sys_vmar_allocate(zx.Handle(zx.VMARRoot), vmarOffset, maxHeapSize, flags, &heapVMAR, (*zx.Vaddr)(&heapBase)); status != zx.ErrOk {
+			println("runtime: zx.Sys_vmar_allocate failed: ", status.String())
+		}
+		// Create a new VMO of the requested size to map into our child VMAR, and map it at offset 0.
+		if status := zx.Sys_vmo_create(uint64(n), 0, &heapHandle); status != zx.ErrOk {
+			println("runtime: zx.Sys_vmo_create failed: ", status.String())
+			exit(2)
+		}
+		prop := []byte("go-sys-heap")
+		if status := zx.Sys_object_set_property(heapHandle, zx.PropName, unsafe.Pointer(&prop[0]), uint(len(prop))); status != zx.ErrOk {
+			println("runtime: zx.Sys_object_set_property failed: ", status.String())
+			exit(2)
+		}
+		if status := zx.Sys_vmar_map(heapVMAR, 0, heapHandle, 0, uint64(n), uint32(zx.VMFlagSpecific), (*zx.Vaddr)(p)); status != zx.ErrOk {
+			println("runtime: zx.Sys_vmar_map failed: ", status.String())
+			exit(2)
+		}
+		heapSize += n
+	} else {
+		if v != nil {
+			if status := zx.Sys_vmo_set_size(heapHandle, uint64(heapSize)+uint64(n)); status != zx.ErrOk {
+				println("runtime: zx.Sys_vmo_set_size failed: ", status.String())
+				exit(2)
+			}
+			// Our extension will be from the start of this pointer away from the base of our heap,
+			// and we are mapping n new bytes from heapSize from the VMO.
+			vmarOff := uint64(uintptr(v)) - uint64(heapBase)
+			if status := zx.Sys_vmar_map(heapVMAR, vmarOff, heapHandle, uint64(heapSize), uint64(n), uint32(zx.VMFlagSpecific), (*zx.Vaddr)(p)); status != zx.ErrOk {
+				println("runtime: zx.Sys_vmar_map failed: ", status.String())
+				exit(2)
+			}
+			heapSize += n
+		} else {
+			sysMmap(p, n, 0)
+		}
+	}
+
+	return v
 }
 
 func sysFault(v unsafe.Pointer, n uintptr) {
@@ -74,7 +128,7 @@ func sysFault(v unsafe.Pointer, n uintptr) {
 func sysMap(v unsafe.Pointer, n uintptr, sysStat *uint64) {
 	mSysStatInc(sysStat, n)
 
-	if status := zx.Sys_vmar_protect(zx.Handle(zx.VMARRoot), zx.Vaddr(v), uint64(n), uint32(zx.VMFlagPermRead|zx.VMFlagPermWrite)); status != zx.ErrOk {
+	if status := zx.Sys_vmar_protect(heapVMAR, zx.Vaddr(v), uint64(n), uint32(zx.VMFlagPermRead|zx.VMFlagPermWrite)); status != zx.ErrOk {
 		println("runtime: zx.Sys_vmar_protect failed: ", status.String())
 		exit(2)
 	}
