@@ -13,6 +13,13 @@ type mOS struct{}
 
 type sigset struct{}
 
+type vmarInf struct {
+	base uintptr
+	l    uint64
+}
+
+var vmarInfo vmarInf
+
 //go:nosplit
 func getRandomData(r []byte) {
 	zx.RandRead(r)
@@ -56,6 +63,11 @@ func osinit() {
 		}
 		zx.ProcHandle = zx.Handle(fdioHandles.processSelf)
 		zx.VMARRoot = zx.VMAR(fdioHandles.vmarRootSelf)
+
+		if status := zx.Sys_object_get_info(zx.Handle(zx.VMARRoot), zx.ObjectInfoVMAR, unsafe.Pointer(&vmarInfo), uint(unsafe.Sizeof(vmarInfo)), nil, nil); status != zx.ErrOk {
+			println("runtime: zx.Sys_object_get_info failed: ", status.String())
+			exit(2)
+		}
 	} else {
 		// TODO: implement cgo-less init
 		println("runtime: no fuchsia process handle without cgo yet")
