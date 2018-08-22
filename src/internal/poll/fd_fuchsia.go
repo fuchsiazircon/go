@@ -150,10 +150,12 @@ func (fd *FD) Write(p []byte) (int, error) {
 	}
 	var nn int
 	for {
+		println("XXX: len(p) = ", len(p), " cap(p) = ", cap(p), " nn = ", nn)
 		n, err := fd.Handle.Write(p[nn:])
 		if n > 0 {
 			nn += n
 		}
+		println("XXX: n = ", n, " nn = ", nn)
 		if nn == len(p) {
 			return nn, err
 		}
