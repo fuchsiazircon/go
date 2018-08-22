@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "125823c8_e89444b8",
+        "filename": "src/syscall/zx/fdio/file.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 64,
+      "author": {
+        "id": 5041
+      },
+      "writtenOn": "2018-08-22T00:20:29Z",
+      "side": 1,
+      "message": "This is the important bit; thanks to gofmt for the rest.",
+      "range": {
+        "startLine": 64,
+        "startChar": 10,
+        "endLine": 64,
+        "endChar": 13
+      },
+      "revId": "9e4d09e91b5dc749f883b2e9a3853d6ebda210cb",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    }
+  ]
+}
