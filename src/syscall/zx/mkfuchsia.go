@@ -757,16 +757,13 @@ func (call zirconSyscallDef) exported() bool {
 		"socket_share",
 		"system_get_dcache_line_size",
 		"system_get_features",
-		"vmar_allocate",
 		"vmar_allocate_old",
 		"vmar_destroy",
 		"vmar_map_old",
 		"vmar_protect_old",
 		"vmo_read",
 		"vmo_write",
-		"vmo_get_size",
-		"vmo_set_size",
-		"vmo_op_range":
+		"vmo_get_size":
 		return false
 	default:
 		return true
