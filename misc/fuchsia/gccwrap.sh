@@ -45,6 +45,7 @@ fi
 exec $gccbin \
 	--sysroot=$zirconsysroot \
 	-I$zirconsysroot/include \
+        -I$zirconsysroot/.. \
 	-I${ZIRCON}/system/ulib/fdio/include \
 	-L$zirconsysroot/lib \
 	-L${FUCHSIA_ROOT_OUT_DIR}/${libdir} \

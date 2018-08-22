@@ -764,9 +764,7 @@ func (call zirconSyscallDef) exported() bool {
 		"vmar_protect_old",
 		"vmo_read",
 		"vmo_write",
-		"vmo_get_size",
-		"vmo_set_size",
-		"vmo_op_range":
+		"vmo_get_size":
 		return false
 	default:
 		return true

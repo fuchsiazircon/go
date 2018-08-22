@@ -800,8 +800,8 @@ TEXT ·sys_vmo_get_size(SB),NOSPLIT,$0-20
 	MOVL AX, ret+16(FP)
 	RET
 
-// func sys_vmo_set_size(handle Handle, size uint64) Status
-TEXT ·sys_vmo_set_size(SB),NOSPLIT,$0-20
+// func Sys_vmo_set_size(handle Handle, size uint64) Status
+TEXT ·Sys_vmo_set_size(SB),NOSPLIT,$0-20
 	MOVL handle+0(FP), DI
 	MOVQ size+8(FP), SI
 	MOVQ vdso_zx_vmo_set_size(SB), AX
@@ -809,8 +809,8 @@ TEXT ·sys_vmo_set_size(SB),NOSPLIT,$0-20
 	MOVL AX, ret+16(FP)
 	RET
 
-// func sys_vmo_op_range(handle Handle, op uint32, offset uint64, size uint64, buffer unsafe.Pointer, buffer_size uint) Status
-TEXT ·sys_vmo_op_range(SB),NOSPLIT,$0-44
+// func Sys_vmo_op_range(handle Handle, op uint32, offset uint64, size uint64, buffer unsafe.Pointer, buffer_size uint) Status
+TEXT ·Sys_vmo_op_range(SB),NOSPLIT,$0-44
 	MOVL handle+0(FP), DI
 	MOVL op+4(FP), SI
 	MOVQ offset+8(FP), DX
@@ -962,15 +962,6 @@ TEXT ·Sys_cprng_draw(SB),NOSPLIT,$0-16
 	MOVQ buffer_size+8(FP), SI
 	MOVQ vdso_zx_cprng_draw(SB), AX
 	CALL AX
-	RET
-
-// func Sys_cprng_draw_new(buffer unsafe.Pointer, data_size uint) Status
-TEXT ·Sys_cprng_draw_new(SB),NOSPLIT,$0-20
-	MOVQ buffer+0(FP), DI
-	MOVQ data_size+8(FP), SI
-	MOVQ vdso_zx_cprng_draw_new(SB), AX
-	CALL AX
-	MOVL AX, ret+16(FP)
 	RET
 
 // func Sys_cprng_add_entropy(buffer unsafe.Pointer, len uint) Status

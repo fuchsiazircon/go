@@ -441,14 +441,14 @@ func (vmo *VMO) Size() (uint64, error) {
 }
 
 func (vmo *VMO) SetSize(size uint64) error {
-	if status := sys_vmo_set_size(Handle(*vmo), size); status != ErrOk {
+	if status := Sys_vmo_set_size(Handle(*vmo), size); status != ErrOk {
 		return Error{Status: status, Text: "zx.VMO.SetSize"}
 	}
 	return nil
 }
 
 func (vmo *VMO) OpRange(op uint32, offset, size uint64, b []byte) error {
-	if status := sys_vmo_op_range(Handle(*vmo), op, offset, size, unsafe.Pointer(&b[0]), uint(len(b))); status != ErrOk {
+	if status := Sys_vmo_op_range(Handle(*vmo), op, offset, size, unsafe.Pointer(&b[0]), uint(len(b))); status != ErrOk {
 		return Error{Status: status, Text: "zx.VMO.OpRange"}
 	}
 	return nil
