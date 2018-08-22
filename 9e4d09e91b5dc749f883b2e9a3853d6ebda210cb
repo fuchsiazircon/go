@@ -2,6 +2,23 @@
   "comments": [
     {
       "key": {
+        "uuid": "007e48cd_389a1803",
+        "filename": "src/syscall/zx/fdio/file.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 44,
+      "author": {
+        "id": 8285
+      },
+      "writtenOn": "2018-08-22T00:36:05Z",
+      "side": 1,
+      "message": "I realize this is not changed here, but seems like I\u0027d write\n\n  len(data)-ptr \u003c bytesToRead\n\nactually we could also write \n\n  bytesToRead :\u003d len(data)-ptr\n  if bytesToRead \u003e int(io.KMaxBuf) {\n    bytesToRead \u003d int(io.KMaxBuf)\n  }\n\nand save ourselves an operation\n\nEven if does seem like a reasonable change to make I think it is reasonable not to do this at all or in this change.",
+      "revId": "9e4d09e91b5dc749f883b2e9a3853d6ebda210cb",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "125823c8_e89444b8",
         "filename": "src/syscall/zx/fdio/file.go",
         "patchSetId": 1
