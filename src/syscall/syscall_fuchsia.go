@@ -16,6 +16,7 @@ import (
 	"syscall/zx/fdio"
 	"syscall/zx/fidl"
 	fidlIo "syscall/zx/io"
+	"syscall/zx/zxsocket"
 )
 
 var (
@@ -253,6 +254,17 @@ func Link(oldpath, newpath string) error {
 	r := root
 	rootMu.Unlock()
 	return r.Link(abs[0][1:], abs[1][1:])
+}
+
+func Accept(fd int) (fdio.FDIO, error) {
+	fdsMu.Lock()
+	f := fds[fd-fdsOff]
+	fdsMu.Unlock()
+	s, ok := f.(*zxsocket.Socket)
+	if !ok {
+		return nil, EBADF
+	}
+	return s.Accept()
 }
 
 func Fsync(fd int) error {

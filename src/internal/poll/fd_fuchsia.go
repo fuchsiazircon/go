@@ -9,7 +9,6 @@ import (
 	"sync/atomic"
 	"syscall"
 	"syscall/zx/fdio"
-	"syscall/zx/zxsocket"
 )
 
 // FD is a file descriptor. The net and os packages embed this type in
@@ -19,8 +18,7 @@ type FD struct {
 	fdmu fdMutex
 
 	// System file descriptor. Immutable until Close.
-	Sysfd  int
-	Handle fdio.FDIO
+	Sysfd int
 
 	// I/O poller.
 	pd pollDesc
@@ -53,12 +51,6 @@ func (fd *FD) Init(net string, pollable bool) error {
 	if net == "file" {
 		fd.isFile = true
 	}
-	if fd.Handle == nil {
-		fd.Handle = syscall.FDIOForFD(fd.Sysfd)
-		if fd.Handle == nil {
-			panic("No Handle available")
-		}
-	}
 	if !pollable {
 		fd.isBlocking = 1
 		return nil
@@ -72,9 +64,8 @@ func (fd *FD) destroy() error {
 	// Poller may want to unregister fd in readiness notification mechanism,
 	// so this must be executed before closing the fd.
 	fd.pd.close()
-	err := fd.Handle.Close()
+	err := syscall.Close(fd.Sysfd)
 	fd.Sysfd = -1
-	fd.Handle = nil
 	runtime_Semrelease(&fd.csema)
 	return err
 }
@@ -150,7 +141,7 @@ func (fd *FD) Write(p []byte) (int, error) {
 	}
 	var nn int
 	for {
-		n, err := fd.Handle.Write(p[nn:])
+		n, err := syscall.Write(fd.Sysfd, p[nn:])
 		if n > 0 {
 			nn += n
 		}
@@ -191,7 +182,7 @@ func (fd *FD) Pwrite(p []byte, off int64) (int, error) {
 }
 
 // Accept wraps the accept network call.
-func (fd *FD) Accept() (newm *zxsocket.Socket, err error) {
+func (fd *FD) Accept() (newm fdio.FDIO, err error) {
 	if err := fd.readLock(); err != nil {
 		return nil, err
 	}
@@ -201,7 +192,7 @@ func (fd *FD) Accept() (newm *zxsocket.Socket, err error) {
 		return nil, err
 	}
 
-	return fd.Handle.(*zxsocket.Socket).Accept()
+	return syscall.Accept(fd.Sysfd)
 }
 
 // Seek wraps syscall.Seek.

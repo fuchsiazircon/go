@@ -22,6 +22,7 @@ type netFD struct {
 	pfd poll.FD
 
 	// immutable until Close
+	sock        *zxsocket.Socket
 	net         string
 	family      int
 	sotype      int
@@ -31,12 +32,12 @@ type netFD struct {
 	raddr       Addr
 }
 
-func newFD(handle *zxsocket.Socket, family, sotype int, net string) *netFD {
+func newFD(sock *zxsocket.Socket, family, sotype int, net string) *netFD {
 	netfd := &netFD{
 		pfd: poll.FD{
-			Sysfd:  syscall.OpenFDIO(handle),
-			Handle: handle,
+			Sysfd: syscall.OpenFDIO(sock),
 		},
+		sock:   sock,
 		family: family,
 		sotype: sotype,
 		net:    net,
@@ -69,7 +70,7 @@ func (fd *netFD) Write(b []byte) (n int, err error) {
 
 func (fd *netFD) readMsg(b []byte) (n, flags int, addr string, port uint16, err error) {
 	// TODO: move call to pfd
-	data, flags, addr, port, err := fd.pfd.Handle.(*zxsocket.Socket).RecvMsg(len(b))
+	data, flags, addr, port, err := fd.sock.RecvMsg(len(b))
 	runtime.KeepAlive(fd)
 	n = copy(b, data)
 	return n, flags, addr, port, err
@@ -77,7 +78,7 @@ func (fd *netFD) readMsg(b []byte) (n, flags int, addr string, port uint16, err 
 
 func (fd *netFD) sendMsg(b []byte, addr string, port uint16) (n int, err error) {
 	// TODO: move call to pfd
-	n, err = fd.pfd.Handle.(*zxsocket.Socket).SendMsg(b, addr, port)
+	n, err = fd.sock.SendMsg(b, addr, port)
 	runtime.KeepAlive(fd)
 	return n, err
 }
@@ -105,7 +106,7 @@ func (fd *netFD) accept() (netfd *netFD, err error) {
 	if err != nil {
 		return nil, err
 	}
-	netfd = newFD(newm, fd.family, fd.sotype, fd.net)
+	netfd = newFD(newm.(*zxsocket.Socket), fd.family, fd.sotype, fd.net)
 	netfd.setAddr()
 	return netfd, nil
 }
@@ -128,8 +129,8 @@ func (fd *netFD) asAddr(ipAddr mxnet.Addr, port uint16, err error) sockaddr {
 }
 
 func (fd *netFD) setAddr() {
-	fd.laddr = fd.asAddr(fd.pfd.Handle.(*zxsocket.Socket).SockName())
-	fd.raddr = fd.asAddr(fd.pfd.Handle.(*zxsocket.Socket).PeerName())
+	fd.laddr = fd.asAddr(fd.sock.SockName())
+	fd.raddr = fd.asAddr(fd.sock.PeerName())
 	runtime.SetFinalizer(fd, (*netFD).Close)
 }
 

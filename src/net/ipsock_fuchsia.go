@@ -119,14 +119,14 @@ func dialFuchsia(ctx context.Context, net string, laddr, raddr sockaddr) (fd *ne
 			return nil, err
 		}
 		if addr != "" || port != 0 {
-			if err := fd.pfd.Handle.(*zxsocket.Socket).Bind(addr, port); err != nil {
+			if err := fd.sock.Bind(addr, port); err != nil {
 				return nil, err
 			}
 		}
 		if raddr == nil {
 			switch sotype {
 			case syscall.SOCK_STREAM:
-				if err := fd.pfd.Handle.(*zxsocket.Socket).ListenStream(listenerBacklog); err != nil {
+				if err := fd.sock.ListenStream(listenerBacklog); err != nil {
 					return nil, err
 				}
 			case syscall.SOCK_DGRAM:
@@ -139,7 +139,7 @@ func dialFuchsia(ctx context.Context, net string, laddr, raddr sockaddr) (fd *ne
 		if err != nil {
 			return nil, err
 		}
-		if err := fd.pfd.Handle.(*zxsocket.Socket).Connect(addr, port); err != nil {
+		if err := fd.sock.Connect(addr, port); err != nil {
 			return nil, err
 		}
 		fd.isConnected = true
