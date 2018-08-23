@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "55061a48_b3579747",
+        "filename": "src/internal/poll/fd_fuchsia.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 153,
+      "author": {
+        "id": 30867
+      },
+      "writtenOn": "2018-08-23T21:32:08Z",
+      "side": 1,
+      "message": "ITYM syscall.Write(fd.Sysfd, p[nn:])?",
+      "range": {
+        "startLine": 153,
+        "startChar": 12,
+        "endLine": 153,
+        "endChar": 33
+      },
+      "revId": "1cf21ce8ed8fe1bdda5868d239c184af0ea4c003",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    }
+  ]
+}
