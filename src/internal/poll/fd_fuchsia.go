@@ -150,7 +150,7 @@ func (fd *FD) Write(p []byte) (int, error) {
 	}
 	var nn int
 	for {
-		n, err := fd.Handle.Write(p[nn:])
+		n, err := syscall.Write(fd.Sysfd, p[nn:])
 		if n > 0 {
 			nn += n
 		}
