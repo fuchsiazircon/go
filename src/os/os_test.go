@@ -48,6 +48,8 @@ var dot = func() []string {
 	}
 }()
 
+func init() { flag.CommandLine.Set("test.v", "true") }
+
 func tmpInit(t *testing.T) {
 	if runtime.GOOS == "fuchsia" {
 		dir, err := ioutil.TempDir("", "")
