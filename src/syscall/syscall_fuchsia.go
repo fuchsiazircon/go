@@ -255,6 +255,17 @@ func Link(oldpath, newpath string) error {
 	return r.Link(abs[0][1:], abs[1][1:])
 }
 
+func Accept(fd int) (fdio.FDIO, error) {
+	fdsMu.Lock()
+	f := fds[fd-fdsOff]
+	fdsMu.Unlock()
+	s, ok := f.(*zxsocket.Socket)
+	if err != nil {
+		return nil, EBADFD
+	}
+	return s.Accept()
+}
+
 func Fsync(fd int) error {
 	fdsMu.Lock()
 	f := fds[fd-fdsOff]
