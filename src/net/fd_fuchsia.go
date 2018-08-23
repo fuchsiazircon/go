@@ -34,8 +34,7 @@ type netFD struct {
 func newFD(handle *zxsocket.Socket, family, sotype int, net string) *netFD {
 	netfd := &netFD{
 		pfd: poll.FD{
-			Sysfd:  syscall.OpenFDIO(handle),
-			Handle: handle,
+			Sysfd: syscall.OpenFDIO(handle),
 		},
 		family: family,
 		sotype: sotype,
