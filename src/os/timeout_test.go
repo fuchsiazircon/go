@@ -485,6 +485,10 @@ func testVariousDeadlines(t *testing.T) {
 }
 
 func TestReadWriteDeadlineRace(t *testing.T) {
+	if runtime.GOOS == "fuchsia" {
+		t.Skip("deadlines are TODO on fuchsia")
+	}
+
 	t.Parallel()
 
 	N := 1000
@@ -541,6 +545,10 @@ func TestReadWriteDeadlineRace(t *testing.T) {
 // TestRacyRead tests that it is safe to mutate the input Read buffer
 // immediately after cancelation has occurred.
 func TestRacyRead(t *testing.T) {
+	if runtime.GOOS == "fuchsia" {
+		t.Skip("deadlines are TODO on fuchsia")
+	}
+
 	t.Parallel()
 
 	r, w, err := os.Pipe()
@@ -580,6 +588,10 @@ func TestRacyRead(t *testing.T) {
 // TestRacyWrite tests that it is safe to mutate the input Write buffer
 // immediately after cancelation has occurred.
 func TestRacyWrite(t *testing.T) {
+	if runtime.GOOS == "fuchsia" {
+		t.Skip("deadlines are TODO on fuchsia")
+	}
+
 	t.Parallel()
 
 	r, w, err := os.Pipe()

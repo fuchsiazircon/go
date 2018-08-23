@@ -397,6 +397,10 @@ func TestFdRace(t *testing.T) {
 }
 
 func TestFdReadRace(t *testing.T) {
+	if runtime.GOOS == "fuchsia" {
+		t.Skip("deadlines are TODO on fuchsia")
+	}
+
 	t.Parallel()
 
 	r, w, err := os.Pipe()
