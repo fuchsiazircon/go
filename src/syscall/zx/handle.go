@@ -481,7 +481,7 @@ func (v VMAR) Destroy() error {
 var mapErr error = Error{Status: 1, Text: "zx.VMAR.Map"}
 
 func (v VMAR) Map(vmarOffset uint64, vmo VMO, vmoOffset, len uint64, flags VMFlag) (addr uintptr, err error) {
-	status := sys_vmar_map_old(Handle(v), uint64(vmarOffset), Handle(vmo), vmoOffset, uint64(len), uint32(flags), (*Vaddr)(&addr))
+	status := Sys_vmar_map_old(Handle(v), uint64(vmarOffset), Handle(vmo), vmoOffset, uint64(len), uint32(flags), (*Vaddr)(&addr))
 	if status != ErrOk {
 		println("zx.VMAR.Map failed: status: ", status)
 		return 0, mapErr
@@ -501,7 +501,7 @@ func (v VMAR) Unmap(addr uintptr, len uint64) error {
 }
 
 func (v VMAR) Protect(addr uintptr, len uint64, flags VMFlag) error {
-	status := sys_vmar_protect_old(Handle(v), Vaddr(addr), uint64(len), uint32(flags))
+	status := Sys_vmar_protect_old(Handle(v), Vaddr(addr), uint64(len), uint32(flags))
 	if status != ErrOk {
 		return Error{Status: status, Text: "zx.VMAR.Protect"}
 	}
