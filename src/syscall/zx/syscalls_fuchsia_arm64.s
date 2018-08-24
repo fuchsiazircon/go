@@ -748,6 +748,15 @@ TEXT ·Sys_vmo_set_cache_policy(SB),NOSPLIT,$0-12
 	MOVW R0, ret+8(FP)
 	RET
 
+// func sys_vmo_replace_as_executable(handle Handle, vmex Handle, out *Handle) Status
+TEXT ·sys_vmo_replace_as_executable(SB),NOSPLIT,$0-20
+	MOVW handle+0(FP), R0
+	MOVW vmex+4(FP), R1
+	MOVD out+8(FP), R2
+	BL vdso_zx_vmo_replace_as_executable(SB)
+	MOVW R0, ret+16(FP)
+	RET
+
 // func sys_vmar_allocate_old(parent_vmar Handle, offset uint64, size uint64, map_flags uint32, child_vmar *Handle, child_addr *Vaddr) Status
 TEXT ·sys_vmar_allocate_old(SB),NOSPLIT,$0-52
 	MOVW parent_vmar+0(FP), R0
@@ -760,8 +769,8 @@ TEXT ·sys_vmar_allocate_old(SB),NOSPLIT,$0-52
 	MOVW R0, ret+48(FP)
 	RET
 
-// func sys_vmar_map_old(handle Handle, vmar_offset uint64, vmo Handle, vmo_offset uint64, len uint64, map_flags uint32, mapped_addr *Vaddr) Status
-TEXT ·sys_vmar_map_old(SB),NOSPLIT,$0-60
+// func Sys_vmar_map_old(handle Handle, vmar_offset uint64, vmo Handle, vmo_offset uint64, len uint64, map_flags uint32, mapped_addr *Vaddr) Status
+TEXT ·Sys_vmar_map_old(SB),NOSPLIT,$0-60
 	MOVW handle+0(FP), R0
 	MOVD vmar_offset+8(FP), R1
 	MOVW vmo+16(FP), R2
@@ -773,8 +782,8 @@ TEXT ·sys_vmar_map_old(SB),NOSPLIT,$0-60
 	MOVW R0, ret+56(FP)
 	RET
 
-// func sys_vmar_protect_old(handle Handle, addr Vaddr, len uint64, prot_flags uint32) Status
-TEXT ·sys_vmar_protect_old(SB),NOSPLIT,$0-36
+// func Sys_vmar_protect_old(handle Handle, addr Vaddr, len uint64, prot_flags uint32) Status
+TEXT ·Sys_vmar_protect_old(SB),NOSPLIT,$0-36
 	MOVW handle+0(FP), R0
 	MOVD addr+8(FP), R1
 	MOVD len+16(FP), R2
@@ -847,14 +856,6 @@ TEXT ·Sys_cprng_draw(SB),NOSPLIT,$0-16
 	MOVD buffer+0(FP), R0
 	MOVD buffer_size+8(FP), R1
 	BL vdso_zx_cprng_draw(SB)
-	RET
-
-// func Sys_cprng_draw_new(buffer unsafe.Pointer, data_size uint) Status
-TEXT ·Sys_cprng_draw_new(SB),NOSPLIT,$0-20
-	MOVD buffer+0(FP), R0
-	MOVD data_size+8(FP), R1
-	BL vdso_zx_cprng_draw_new(SB)
-	MOVW R0, ret+16(FP)
 	RET
 
 // func Sys_cprng_add_entropy(buffer unsafe.Pointer, len uint) Status

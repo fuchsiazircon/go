@@ -50,7 +50,7 @@ func sysMmap(ptr unsafe.Pointer, sz uintptr, flags zx.VMFlag) {
 		exit(2)
 	}
 
-	if status := zx.Sys_vmar_map(zx.Handle(zx.VMARRoot), 0, h, 0, uint64(sz), uint32(flags), (*zx.Vaddr)(ptr)); status != zx.ErrOk {
+	if status := zx.Sys_vmar_map_old(zx.Handle(zx.VMARRoot), 0, h, 0, uint64(sz), uint32(flags), (*zx.Vaddr)(ptr)); status != zx.ErrOk {
 		println("runtime: zx.Sys_vmar_map failed: ", status.String())
 		exit(2)
 	}
@@ -74,7 +74,7 @@ func sysFault(v unsafe.Pointer, n uintptr) {
 func sysMap(v unsafe.Pointer, n uintptr, sysStat *uint64) {
 	mSysStatInc(sysStat, n)
 
-	if status := zx.Sys_vmar_protect(zx.Handle(zx.VMARRoot), zx.Vaddr(v), uint64(n), uint32(zx.VMFlagPermRead|zx.VMFlagPermWrite)); status != zx.ErrOk {
+	if status := zx.Sys_vmar_protect_old(zx.Handle(zx.VMARRoot), zx.Vaddr(v), uint64(n), uint32(zx.VMFlagPermRead|zx.VMFlagPermWrite)); status != zx.ErrOk {
 		println("runtime: zx.Sys_vmar_protect failed: ", status.String())
 		exit(2)
 	}

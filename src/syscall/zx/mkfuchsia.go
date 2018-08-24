@@ -309,6 +309,8 @@ func typeSize(t zirconType) int {
 		return 4
 	case zx_rights_t:
 		return 4
+	case zx_vm_option_t:
+		return 4
 	case zx_vaddr_t, zx_paddr_t:
 		return regSize
 	case zx_process_info_t:
@@ -395,6 +397,8 @@ func printGoType(buf *bytes.Buffer, t zirconType) {
 		fmt.Fprint(buf, "SMCParameters")
 	case zx_smc_result_t:
 		fmt.Fprint(buf, "SMCResult")
+	case zx_vm_option_t:
+		fmt.Fprint(buf, "VMFlag")
 	default:
 		panic(fmt.Sprintf("UNKNOWN type: %s", t.named))
 	}
@@ -760,13 +764,13 @@ func (call zirconSyscallDef) exported() bool {
 		"vmar_allocate",
 		"vmar_allocate_old",
 		"vmar_destroy",
-		"vmar_map_old",
-		"vmar_protect_old",
 		"vmo_read",
 		"vmo_write",
 		"vmo_get_size",
 		"vmo_set_size",
-		"vmo_op_range":
+		"vmo_op_range",
+		"vmo_replace_as_executable":
+
 		return false
 	default:
 		return true
@@ -818,6 +822,7 @@ const (
 	zx_rrec_t
 	zx_channel_call_args_t
 	zx_fifo_state_t
+	zx_vm_option_t
 )
 
 var zirconTypeNamedStr = map[string]zirconTypeNamed{
@@ -858,6 +863,7 @@ var zirconTypeNamedStr = map[string]zirconTypeNamed{
 	"zx_rrec_t":                zx_rrec_t,
 	"zx_channel_call_args_t":   zx_channel_call_args_t,
 	"zx_fifo_state_t":          zx_fifo_state_t,
+	"zx_vm_option_t":           zx_vm_option_t,
 	// TODO(smklein): Remove the following temporary types. They could be blacklisted, but this is
 	// easier.
 	"zx_cache_policy_t":        zx_int,

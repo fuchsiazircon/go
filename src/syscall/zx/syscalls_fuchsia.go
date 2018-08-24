@@ -90,6 +90,7 @@ import "unsafe"
 //go:cgo_import_dynamic vdso_zx_vmo_op_range zx_vmo_op_range "libzircon.so"
 //go:cgo_import_dynamic vdso_zx_vmo_clone zx_vmo_clone "libzircon.so"
 //go:cgo_import_dynamic vdso_zx_vmo_set_cache_policy zx_vmo_set_cache_policy "libzircon.so"
+//go:cgo_import_dynamic vdso_zx_vmo_replace_as_executable zx_vmo_replace_as_executable "libzircon.so"
 //go:cgo_import_dynamic vdso_zx_vmar_allocate_old zx_vmar_allocate_old "libzircon.so"
 //go:cgo_import_dynamic vdso_zx_vmar_map_old zx_vmar_map_old "libzircon.so"
 //go:cgo_import_dynamic vdso_zx_vmar_protect_old zx_vmar_protect_old "libzircon.so"
@@ -100,7 +101,6 @@ import "unsafe"
 //go:cgo_import_dynamic vdso_zx_vmar_protect zx_vmar_protect "libzircon.so"
 //go:cgo_import_dynamic vdso_zx_cprng_draw_once zx_cprng_draw_once "libzircon.so"
 //go:cgo_import_dynamic vdso_zx_cprng_draw zx_cprng_draw "libzircon.so"
-//go:cgo_import_dynamic vdso_zx_cprng_draw_new zx_cprng_draw_new "libzircon.so"
 //go:cgo_import_dynamic vdso_zx_cprng_add_entropy zx_cprng_add_entropy "libzircon.so"
 //go:cgo_import_dynamic vdso_zx_fifo_create zx_fifo_create "libzircon.so"
 //go:cgo_import_dynamic vdso_zx_fifo_read zx_fifo_read "libzircon.so"
@@ -223,6 +223,7 @@ import "unsafe"
 //go:linkname vdso_zx_vmo_op_range vdso_zx_vmo_op_range
 //go:linkname vdso_zx_vmo_clone vdso_zx_vmo_clone
 //go:linkname vdso_zx_vmo_set_cache_policy vdso_zx_vmo_set_cache_policy
+//go:linkname vdso_zx_vmo_replace_as_executable vdso_zx_vmo_replace_as_executable
 //go:linkname vdso_zx_vmar_allocate_old vdso_zx_vmar_allocate_old
 //go:linkname vdso_zx_vmar_map_old vdso_zx_vmar_map_old
 //go:linkname vdso_zx_vmar_protect_old vdso_zx_vmar_protect_old
@@ -233,7 +234,6 @@ import "unsafe"
 //go:linkname vdso_zx_vmar_protect vdso_zx_vmar_protect
 //go:linkname vdso_zx_cprng_draw_once vdso_zx_cprng_draw_once
 //go:linkname vdso_zx_cprng_draw vdso_zx_cprng_draw
-//go:linkname vdso_zx_cprng_draw_new vdso_zx_cprng_draw_new
 //go:linkname vdso_zx_cprng_add_entropy vdso_zx_cprng_add_entropy
 //go:linkname vdso_zx_fifo_create vdso_zx_fifo_create
 //go:linkname vdso_zx_fifo_read vdso_zx_fifo_read
@@ -357,6 +357,7 @@ var (
 	vdso_zx_vmo_op_range                        uintptr
 	vdso_zx_vmo_clone                           uintptr
 	vdso_zx_vmo_set_cache_policy                uintptr
+	vdso_zx_vmo_replace_as_executable           uintptr
 	vdso_zx_vmar_allocate_old                   uintptr
 	vdso_zx_vmar_map_old                        uintptr
 	vdso_zx_vmar_protect_old                    uintptr
@@ -367,7 +368,6 @@ var (
 	vdso_zx_vmar_protect                        uintptr
 	vdso_zx_cprng_draw_once                     uintptr
 	vdso_zx_cprng_draw                          uintptr
-	vdso_zx_cprng_draw_new                      uintptr
 	vdso_zx_cprng_add_entropy                   uintptr
 	vdso_zx_fifo_create                         uintptr
 	vdso_zx_fifo_read                           uintptr
@@ -736,15 +736,19 @@ func Sys_vmo_set_cache_policy(handle Handle, cache_policy uint32) Status
 
 //go:noescape
 //go:nosplit
+func sys_vmo_replace_as_executable(handle Handle, vmex Handle, out *Handle) Status
+
+//go:noescape
+//go:nosplit
 func sys_vmar_allocate_old(parent_vmar Handle, offset uint64, size uint64, map_flags uint32, child_vmar *Handle, child_addr *Vaddr) Status
 
 //go:noescape
 //go:nosplit
-func sys_vmar_map_old(handle Handle, vmar_offset uint64, vmo Handle, vmo_offset uint64, len uint64, map_flags uint32, mapped_addr *Vaddr) Status
+func Sys_vmar_map_old(handle Handle, vmar_offset uint64, vmo Handle, vmo_offset uint64, len uint64, map_flags uint32, mapped_addr *Vaddr) Status
 
 //go:noescape
 //go:nosplit
-func sys_vmar_protect_old(handle Handle, addr Vaddr, len uint64, prot_flags uint32) Status
+func Sys_vmar_protect_old(handle Handle, addr Vaddr, len uint64, prot_flags uint32) Status
 
 //go:noescape
 //go:nosplit
@@ -773,10 +777,6 @@ func Sys_cprng_draw_once(buffer unsafe.Pointer, buffer_size uint) Status
 //go:noescape
 //go:nosplit
 func Sys_cprng_draw(buffer unsafe.Pointer, buffer_size uint)
-
-//go:noescape
-//go:nosplit
-func Sys_cprng_draw_new(buffer unsafe.Pointer, data_size uint) Status
 
 //go:noescape
 //go:nosplit
