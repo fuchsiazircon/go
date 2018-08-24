@@ -1,0 +1,89 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "a8557226_f30fa9cd",
+        "filename": "src/runtime/mem_fuchsia.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 5235
+      },
+      "writtenOn": "2018-08-24T21:35:34Z",
+      "side": 1,
+      "message": "heapHandle is a lousy name when there are two things called heapSomething that are handles.\nThis one should be heapVMO.  There should be comments here explaining how these four variables relate to each other (and to maxHeapSize).  I think it\u0027s:\n\nheapBase and heapSize give the bounds of the contiguous heap region that\u0027s presently usable (absolute address within this process).\nheapVMO is a VMO whose size is also heapSize.  This VMO is resized as needed to increase or trim the heap actually in use.\n\nheapVMAR is a VMAR of size maxHeapSize that reserves the address space into which portions of heapVMO will be mapped.\n\nBut I\u0027m not sure and some other details aren\u0027t clear.  This file needs a big explanatory comment describing the whole theory of operation.",
+      "revId": "6e5c80fe9e04ba4bf3948da9f17fd75cbf5bb757",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "91ec2954_f487fd16",
+        "filename": "src/runtime/mem_fuchsia.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 34,
+      "author": {
+        "id": 5235
+      },
+      "writtenOn": "2018-08-24T21:35:34Z",
+      "side": 1,
+      "message": "Shouldn\u0027t the \u003e\u003d heapBase \u0026\u0026 \u003c\u003d heapBase+heapSize be an assert?\ni.e., is it ever valid for this to be called with something other than an address previously returned by sysReserve?",
+      "revId": "6e5c80fe9e04ba4bf3948da9f17fd75cbf5bb757",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ffceedc0_1a208da2",
+        "filename": "src/runtime/mem_fuchsia.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 85,
+      "author": {
+        "id": 5235
+      },
+      "writtenOn": "2018-08-24T21:35:34Z",
+      "side": 1,
+      "message": "exit?",
+      "revId": "6e5c80fe9e04ba4bf3948da9f17fd75cbf5bb757",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2d74cdc8_2000cae3",
+        "filename": "src/runtime/os_fuchsia.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 5235
+      },
+      "writtenOn": "2018-08-24T21:35:34Z",
+      "side": 1,
+      "message": "Comment that this is zx_info_vmar_t.",
+      "revId": "6e5c80fe9e04ba4bf3948da9f17fd75cbf5bb757",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3bc0ca57_08896c60",
+        "filename": "src/runtime/os_fuchsia.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 5235
+      },
+      "writtenOn": "2018-08-24T21:35:34Z",
+      "side": 1,
+      "message": "This is probably a poor name.  Comment (and better name) to say that this describes the bounds of the process address space where mappings can be made.",
+      "revId": "6e5c80fe9e04ba4bf3948da9f17fd75cbf5bb757",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    }
+  ]
+}
