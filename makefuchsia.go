@@ -20,13 +20,14 @@ import (
 )
 
 var (
-	flagBuildtoolsGo   = flag.String("buildtools-go", "", "Path to go tool used for bootstrap")
-	flagFuchsiaGoroot = flag.String("fuchsia-goroot", "", "Path to Fuchsia's source GOROOT")
-	flagDepfile       = flag.String("depfile", "", "Stdlib depfile")
-	flagRootOutDir    = flag.String("root-out-dir", "", "GN variable")
-	flagRootGenDir    = flag.String("root-gen-dir", "", "GN variable")
-	flagTargetCPU     = flag.String("target-cpu", "", "GN variable")
-	flagOutGoroot     = flag.String("out-goroot", "", "Path to the output GOROOT")
+	flagBuildtoolsGo    = flag.String("buildtools-go", "", "Path to go tool used for bootstrap (deprecated)")
+	flagBootstrapGoroot = flag.String("bootstrap-goroot", "", "Path to go root used for bootstrap")
+	flagFuchsiaGoroot   = flag.String("fuchsia-goroot", "", "Path to Fuchsia's source GOROOT")
+	flagDepfile         = flag.String("depfile", "", "Stdlib depfile")
+	flagRootOutDir      = flag.String("root-out-dir", "", "GN variable")
+	flagRootGenDir      = flag.String("root-gen-dir", "", "GN variable")
+	flagTargetCPU       = flag.String("target-cpu", "", "GN variable")
+	flagOutGoroot       = flag.String("out-goroot", "", "Path to the output GOROOT")
 )
 
 func relGenDir() string {
@@ -149,17 +150,20 @@ func main() {
 		log.Fatal(err)
 	}
 
-	cmd := exec.Command(*flagBuildtoolsGo, "env", "GOROOT")
-	out, err := cmd.CombinedOutput()
-	if err != nil {
-		log.Fatalf("cannot find bootstrap GOROOT: %v", err)
-	}
-
 	env := os.Environ()
-	env = append(env, "GOROOT_BOOTSTRAP="+strings.TrimSpace(string(out)))
+	if *flagBootstrapGoroot == "" {
+		cmd := exec.Command(*flagBuildtoolsGo, "env", "GOROOT")
+		out, err := cmd.CombinedOutput()
+		if err != nil {
+			log.Fatalf("cannot find bootstrap GOROOT: %v", err)
+		}
+		env = append(env, "GOROOT_BOOTSTRAP="+strings.TrimSpace(string(out)))
+	} else {
+		env = append(env, "GOROOT_BOOTSTRAP="+strings.TrimSpace(*flagBootstrapGoroot))
+	}
 	env = append(env, "CC_FOR_fuchsia_"+goarchTarget+"="+dstGoroot+"/misc/fuchsia/gccwrap.sh")
 
-	cmd = exec.Command(join(dstGoroot, "src", "make.bash"))
+	cmd := exec.Command(join(dstGoroot, "src", "make.bash"))
 	cmd.Args = []string{"--no-clean"}
 	cmd.Dir = join(dstGoroot, "src")
 	cmd.Env = env
