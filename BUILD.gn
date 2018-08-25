@@ -32,12 +32,13 @@ if (current_toolchain == target_toolchain) {
 
     visibility = [ ":*" ]
 
-    script = rebase_path("//buildtools/go")
+    _bootstrap_goroot = "//buildtools/${host_platform}/go"
+    script = rebase_path(_bootstrap_goroot + "/bin/go")
     args = [
       "run",
       rebase_path("makefuchsia.go", root_build_dir),
-      "-buildtools-go",
-      rebase_path("//buildtools/go"),
+      "-bootstrap-goroot",
+      rebase_path(_bootstrap_goroot),
       "-fuchsia-goroot",
       rebase_path("."),
       "-depfile",
