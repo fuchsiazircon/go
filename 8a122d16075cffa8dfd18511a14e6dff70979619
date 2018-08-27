@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "39fe5274_d7e5b752",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 24558
+      },
+      "writtenOn": "2018-08-27T21:06:59Z",
+      "side": 1,
+      "message": "I\u0027ve updated the message and also made sure not to export the new functions.",
+      "parentUuid": "a99ceb88_1e3a5e1d",
+      "revId": "8a122d16075cffa8dfd18511a14e6dff70979619",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "7dd85160_9705355b",
         "filename": "src/runtime/mem_fuchsia.go",
         "patchSetId": 1
@@ -33,6 +51,24 @@
       "revId": "8a122d16075cffa8dfd18511a14e6dff70979619",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "23dd3905_2f96517a",
+        "filename": "src/runtime/mem_fuchsia.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 53,
+      "author": {
+        "id": 24558
+      },
+      "writtenOn": "2018-08-27T21:06:59Z",
+      "side": 1,
+      "message": "This was an accident. Thanks for the catch.",
+      "parentUuid": "7dd85160_9705355b",
+      "revId": "8a122d16075cffa8dfd18511a14e6dff70979619",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
     },
     {
       "key": {
@@ -53,6 +89,24 @@
     },
     {
       "key": {
+        "uuid": "f5f23ce0_27686376",
+        "filename": "src/syscall/zx/mkfuchsia.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 292,
+      "author": {
+        "id": 24558
+      },
+      "writtenOn": "2018-08-27T21:06:59Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "29a3bae3_1f83626d",
+      "revId": "8a122d16075cffa8dfd18511a14e6dff70979619",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "ff1ccea3_87f0f1e1",
         "filename": "src/syscall/zx/mkfuchsia.go",
         "patchSetId": 1
@@ -67,6 +121,24 @@
       "revId": "8a122d16075cffa8dfd18511a14e6dff70979619",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2357ad05_089c64a1",
+        "filename": "src/syscall/zx/mkfuchsia.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 862,
+      "author": {
+        "id": 24558
+      },
+      "writtenOn": "2018-08-27T21:06:59Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ff1ccea3_87f0f1e1",
+      "revId": "8a122d16075cffa8dfd18511a14e6dff70979619",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
     }
   ]
 }
