@@ -1,0 +1,72 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "a99ceb88_1e3a5e1d",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 23653
+      },
+      "writtenOn": "2018-08-27T16:34:30Z",
+      "side": 1,
+      "message": "It looks like there are quite a few things going on in this change:\n(1) Export two vmar_*_old (and move runtime instances over to this signature)\n(2) Addition of a vmo_replace_as_executable impl\n(3) removal of cprng_draw_new\n(4) The updating of the non-old vmar signatures\n\nif that sounds right, may we update the commit message to reflect this?",
+      "revId": "8a122d16075cffa8dfd18511a14e6dff70979619",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7dd85160_9705355b",
+        "filename": "src/runtime/mem_fuchsia.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 53,
+      "author": {
+        "id": 23653
+      },
+      "writtenOn": "2018-08-27T16:34:30Z",
+      "side": 1,
+      "message": "I notice that you\u0027re also updating the signature of vmar_map below. Does that mean that there are no more vmar_map instances (and are all currently vmar_map_old)? If that\u0027s the case, might it be worth making this use the new signature and skip the export of the old?",
+      "revId": "8a122d16075cffa8dfd18511a14e6dff70979619",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "29a3bae3_1f83626d",
+        "filename": "src/syscall/zx/mkfuchsia.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 292,
+      "author": {
+        "id": 23653
+      },
+      "writtenOn": "2018-08-27T16:34:30Z",
+      "side": 1,
+      "message": "Might this be more natural in its own case?\n(It seems like conceptually different type groups each get their own)",
+      "revId": "8a122d16075cffa8dfd18511a14e6dff70979619",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ff1ccea3_87f0f1e1",
+        "filename": "src/syscall/zx/mkfuchsia.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 862,
+      "author": {
+        "id": 23653
+      },
+      "writtenOn": "2018-08-27T16:34:30Z",
+      "side": 1,
+      "message": "Too many tabs",
+      "revId": "8a122d16075cffa8dfd18511a14e6dff70979619",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    }
+  ]
+}
