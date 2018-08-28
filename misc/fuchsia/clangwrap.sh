@@ -1,40 +1,28 @@
 #!/bin/bash
-# This uses the Fuchsia clang and Zircon sysroot.
 set -eu
 
-if [ "$GOHOSTARCH" == "amd64" ]; then
-	HOST_ARCH="x64"
-elif [ "$GOHOSTARCH" == "arm64" ]; then
-	HOST_ARCH="arm64"
-else
-	echo "clangwrap.sh: missing/invalid GOHOSTARCH env variable" >&2
-	exit 1
+if [[ "${GOOS}" != "fuchsia" ]]; then
+	exec "${CLANG_PREFIX}/bin/clang"
 fi
 
-if [ "$GOHOSTOS" == "linux" ]; then
-	HOST_OS="linux"
-elif [ "$GOHOSTOS" == "darwin" ]; then
-	HOST_OS="mac"
-else
-	echo "clangwrap.sh: missing/invalid GOHOSTOS env variable" >&2
-	exit 1
-fi
+case "${GOARCH}" in
+arm64)
+	CLANG_TRIPLE="arm64-fuchsia";;
+amd64)
+	CLANG_TRIPLE="x86_64-fuchsia";;
+*)
+	echo >&2 "Unsupported architecture: ${GOARCH}"
+	exit 1;;
+esac
 
-if [ "$GOARCH" == "amd64" ]; then
-	TARGET_ARCH="x86_64"
-elif [ "$GOHOSTARCH" == "arm64" ]; then
-	TARGET_ARCH="aarch64"
-else
-	echo "clangwrap.sh: missing/invalid GOARCH env variable" >&2
-	exit 1
-fi
+extra_args=(-v)
+# -Qunused-arguments is used to avoid issues with intermediate builds that don't directly link fdio.
+extra_args+=(-Qunused-arguments)
+extra_args+=(-I"${FDIO_INCLUDE}")
+extra_args+=(-L"${FUCHSIA_SHARED_LIBS}")
 
-if [ "$FUCHSIA" == "" ]; then
-	echo "clangwrap.sh: missing FUCHSIA env variable" >&2
-	exit 1
-fi
-
-exec ${FUCHSIA}/buildtools/${HOST_OS}-${HOST_ARCH}/clang/bin/clang \
-	--target=${TARGET_ARCH}-fuchsia \
-	--sysroot=${FUCHSIA}/out/sysroot/${TARGET_ARCH}-fuchsia \
+exec ${CLANG_PREFIX}/clang \
+	--target=${CLANG_TRIPLE} \
+	--sysroot=${ZIRCON_SYSROOT} \
+	"${extra_args[@]}" \
 	"$@"
