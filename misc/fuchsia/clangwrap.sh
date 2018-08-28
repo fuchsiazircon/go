@@ -7,7 +7,7 @@ fi
 
 case "${GOARCH}" in
 arm64)
-	CLANG_TRIPLE="arm64-fuchsia";;
+	CLANG_TRIPLE="aarch64-fuchsia";;
 amd64)
 	CLANG_TRIPLE="x86_64-fuchsia";;
 *)
