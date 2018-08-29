@@ -77,6 +77,8 @@ func (fd *FD) destroy() error {
 // Close closes the FD. The underlying file descriptor is closed by the
 // destroy method when there are no remaining references.
 func (fd *FD) Close() error {
+	println("JMATTZZ: closing fd fuchsia")
+	defer println("JMATTZZ: leaving FD close")
 	if !fd.fdmu.increfAndClose() {
 		return errClosing(fd.isFile)
 	}
