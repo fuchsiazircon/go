@@ -116,6 +116,12 @@ func (p *Proxy) Recv(ordinal uint32, resp Payload) error {
 // and synchronously waits for a response. It then writes the response into the
 // response payload.
 func (p *Proxy) Call(ordinal uint32, req Payload, resp Payload) error {
+	ourCall := false
+	if uint32(9) == ordinal {
+		println("JMATT: Ordinal 9 call received")
+		ourCall = true
+	}
+
 	respb := messageBytesPool.Get().([]byte)
 	resph := messageHandlesPool.Get().([]zx.Handle)
 
@@ -131,10 +137,19 @@ func (p *Proxy) Call(ordinal uint32, req Payload, resp Payload) error {
 		return err
 	}
 
+	if ourCall {
+		println("JMATT: Calling over IPC")
+	}
 	// Make the IPC call.
 	cnb, cnh, err := p.Channel.Call(0, zx.TimensecInfinite, respb[:nb], resph[:nh], respb[:], resph[:])
 	if err != nil {
+		if ourCall {
+			println("JMATT: Error issuing call")
+		}
 		return err
+	}
+	if ourCall {
+		println("JMATT: IPC call complete")
 	}
 
 	// Unmarshal the message.

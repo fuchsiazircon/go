@@ -247,8 +247,10 @@ func send(ireq *Request, rt RoundTripper, deadline time.Time) (resp *Response, d
 	}
 	stopTimer, didTimeout := setRequestCancel(req, rt, deadline)
 
+	log.Println("JMATTZZ: Invoking round tripper  ")
 	resp, err = rt.RoundTrip(req)
 	if err != nil {
+		log.Printf("JMATTZZ: Got error getting round tripper: %s", err)
 		stopTimer()
 		if resp != nil {
 			log.Printf("RoundTripper returned a response & error; ignoring response")

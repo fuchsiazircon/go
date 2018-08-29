@@ -16,14 +16,14 @@ func (f *File) Truncate(size int64) error {
 	if err := f.checkValid("truncate"); err != nil {
 		return err
 	}
-	return syscall.Ftruncate(f.pfd.Sysfd, size)
+	return syscall.Ftruncate(int(f.pfd.Sysfd), size)
 }
 
 func (f *File) Sync() error {
 	if f == nil {
 		return ErrInvalid
 	}
-	return syscall.Fsync(f.pfd.Sysfd)
+	return syscall.Fsync(int(f.pfd.Sysfd))
 }
 
 func syscallMode(i FileMode) (o uint32) {
@@ -82,7 +82,7 @@ func (f *File) Chdir() error {
 	if err := f.checkValid("chdir"); err != nil {
 		return err
 	}
-	if e := syscall.Fchdir(f.pfd.Sysfd); e != nil {
+	if e := syscall.Fchdir(int(f.pfd.Sysfd)); e != nil {
 		return &PathError{"chdir", f.name, e}
 	}
 	return nil

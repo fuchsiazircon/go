@@ -130,6 +130,7 @@ func (d *Dispatcher) BeginWait(h zx.Handle, t zx.Signals, f WaitFlags, c Handler
 
 	// If we fail, make sure to de-register the wait.
 	if err != nil {
+		println("JMATT$$$$$: Initial registration of port wait failed")
 		delete(d.objects, id)
 	}
 	return id, err
@@ -162,16 +163,22 @@ func (d *Dispatcher) CancelWait(id WaitID) error {
 }
 
 func (d *Dispatcher) dispatch(id WaitID, wc *waitContext, signals *zx.PacketSignal) {
+	println("JMATT: Entering dispatch, getting lock")
 	// Deregister the handler before invoking it.
 	d.mu.Lock()
 	d.handling[id] = struct{}{}
 	d.mu.Unlock()
 
 	// Call the handler.
+	println("JMATT: Calling into dispatcher handler")
 	result := wc.callback(d, zx.ErrOk, signals)
+	print("JMATT: Dispatcher callback complete! \n")
+	print("JMATT: result: ", result, "\n")
 	assertWaitResult(result, zx.ErrOk)
 	switch result {
 	case WaitAgain:
+		println("JMATT: re-arming handler")
+		defer println("JMATT: re-arming complete")
 		// Re-arm the handler, as the handler requested. Use a fresh ID since there's a
 		// chance the old ID has already been re-used.
 		d.mu.Lock()
@@ -181,11 +188,13 @@ func (d *Dispatcher) dispatch(id WaitID, wc *waitContext, signals *zx.PacketSign
 
 		// If we fail to re-arm, notify the handler of what happened.
 		if err != nil {
+			println("JMATT$$$$$: AGGHDHHDHD re-arm failed!")
 			zxErr := err.(zx.Error)
 			result = wc.callback(d, zxErr.Status, nil)
 			assertWaitResult(result, zxErr.Status)
 		}
 	case WaitFinished:
+		println("JMATT: not re-arming")
 		d.mu.Lock()
 		delete(d.handling, id)
 		delete(d.objects, id)
@@ -199,7 +208,9 @@ func (d *Dispatcher) Serve() {
 	for {
 		// Wait for any handler to be ready
 		var packet zx.Packet
+		println("JMATT: waiting for a packet!")
 		err := d.port.Wait(&packet, zx.TimensecInfinite)
+		println("JMATT: Packet received! ")
 		if err != nil {
 			d.Close()
 			return

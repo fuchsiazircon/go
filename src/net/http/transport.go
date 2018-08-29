@@ -383,6 +383,8 @@ func (tr *transportRequest) setError(err error) {
 
 // roundTrip implements a RoundTripper over HTTP.
 func (t *Transport) roundTrip(req *Request) (*Response, error) {
+	defer log.Println("JMATTZZ: leaving round trip")
+	log.Println("JMATTZZ: Entering round tripper")
 	t.nextProtoOnce.Do(t.onceSetNextProtoDefaults)
 	ctx := req.Context()
 	trace := httptrace.ContextClientTrace(ctx)
@@ -448,7 +450,9 @@ func (t *Transport) roundTrip(req *Request) (*Response, error) {
 		// host (for http or https), the http proxy, or the http proxy
 		// pre-CONNECTed to https server. In any case, we'll be ready
 		// to send it requests.
+		log.Println("JMATTZZ: Getting connection")
 		pconn, err := t.getConn(treq, cm)
+		log.Println("JMATTZZ: Connection gotten")
 		if err != nil {
 			t.setReqCanceler(req, nil)
 			req.closeBody()
@@ -457,12 +461,16 @@ func (t *Transport) roundTrip(req *Request) (*Response, error) {
 
 		var resp *Response
 		if pconn.alt != nil {
+			log.Println("JMATTZZ: Using http2 path")
 			// HTTP/2 path.
 			t.decHostConnCount(cm.key()) // don't count cached http2 conns toward conns per host
 			t.setReqCanceler(req, nil)   // not cancelable with CancelRequest
 			resp, err = pconn.alt.RoundTrip(req)
+			log.Println("JMATTZZ: HTTP2 request complete")
 		} else {
+			log.Println("JMATTZZ: using HTTP1 path")
 			resp, err = pconn.roundTrip(treq)
+			log.Println("JMATTZZ: HTTP1 request complete")
 		}
 		if err == nil {
 			return resp, nil
@@ -812,7 +820,10 @@ func (t *Transport) getIdleConnCh(cm connectMethod) chan *persistConn {
 
 func (t *Transport) getIdleConn(cm connectMethod) (pconn *persistConn, idleSince time.Time) {
 	key := cm.key()
+	log.Println("JMATTZZ: Starting idle connection search")
+	defer log.Println("JMATTZZ: leaving idle connection find")
 	t.idleMu.Lock()
+	log.Println("JMATTZZ: Locked mutex")
 	defer t.idleMu.Unlock()
 	for {
 		pconns, ok := t.idleConn[key]
@@ -830,6 +841,7 @@ func (t *Transport) getIdleConn(cm connectMethod) (pconn *persistConn, idleSince
 		}
 		t.idleLRU.remove(pconn)
 		if pconn.isBroken() {
+			log.Println("JMATTZZ: Connection is broken")
 			// There is a tiny window where this is
 			// possible, between the connecting dying and
 			// the persistConn readLoop calling
@@ -843,6 +855,7 @@ func (t *Transport) getIdleConn(cm connectMethod) (pconn *persistConn, idleSince
 
 // removeIdleConn marks pconn as dead.
 func (t *Transport) removeIdleConn(pconn *persistConn) {
+	log.Println("JMATTZZ: ")
 	t.idleMu.Lock()
 	defer t.idleMu.Unlock()
 	t.removeIdleConnLocked(pconn)
@@ -851,7 +864,9 @@ func (t *Transport) removeIdleConn(pconn *persistConn) {
 // t.idleMu must be held.
 func (t *Transport) removeIdleConnLocked(pconn *persistConn) {
 	if pconn.idleTimer != nil {
+		log.Println("JMATTZZ: Stopping idle timer")
 		pconn.idleTimer.Stop()
+		log.Println("JMATTZZ: Stop complete")
 	}
 	t.idleLRU.remove(pconn)
 	key := pconn.cacheKey
@@ -936,6 +951,7 @@ func (t *Transport) getConn(treq *transportRequest, cm connectMethod) (*persistC
 	if trace != nil && trace.GetConn != nil {
 		trace.GetConn(cm.addr())
 	}
+	log.Println("JMATTZZ: looking for idle connection")
 	if pc, idleSince := t.getIdleConn(cm); pc != nil {
 		if trace != nil && trace.GotConn != nil {
 			trace.GotConn(pc.gotIdleConnTrace(idleSince))
@@ -946,6 +962,7 @@ func (t *Transport) getConn(treq *transportRequest, cm connectMethod) (*persistC
 		t.setReqCanceler(req, func(error) {})
 		return pc, nil
 	}
+	log.Println("JMATTZZ: Didn't find idle connection, creating new?")
 
 	type dialRes struct {
 		pc  *persistConn
@@ -996,7 +1013,9 @@ func (t *Transport) getConn(treq *transportRequest, cm connectMethod) (*persistC
 	}
 
 	go func() {
+		log.Println("JMATTZZ: Dialing the number")
 		pc, err := t.dialConn(ctx, cm)
+		log.Println("JMATTZZ: Dial complete")
 		dialc <- dialRes{pc, err}
 	}()
 
@@ -1335,6 +1354,7 @@ func (t *Transport) dialConn(ctx context.Context, cm connectMethod) (*persistCon
 	}
 	pconn.br = bufio.NewReader(pconn)
 	pconn.bw = bufio.NewWriter(persistConnWriter{pconn})
+	log.Println("JMATTZZ: starting dailing loops")
 	go pconn.readLoop()
 	go pconn.writeLoop()
 	return pconn, nil
@@ -1549,15 +1569,21 @@ func (pc *persistConn) cancelRequest(err error) {
 // This is what's called by the persistConn's idleTimer, and is run in its
 // own goroutine.
 func (pc *persistConn) closeConnIfStillIdle() {
+	log.Println("JMATTZZ: Checking idle connection")
+	defer log.Println("JMATTZZ: Connection close complete")
 	t := pc.t
 	t.idleMu.Lock()
 	defer t.idleMu.Unlock()
 	if _, ok := t.idleLRU.m[pc]; !ok {
+		log.Println("JMATTZZ: Connection not idle")
 		// Not idle.
 		return
 	}
+	log.Println("JMATTZZ: Connection idle, removing.")
 	t.removeIdleConnLocked(pc)
+	log.Println("JMATTZZ: idle remove complete")
 	pc.close(errIdleConnTimeout)
+	log.Println("JMATTZZ: persistent connection closed")
 }
 
 // mapRoundTripError returns the appropriate error value for
@@ -2178,6 +2204,7 @@ func (pc *persistConn) close(err error) {
 }
 
 func (pc *persistConn) closeLocked(err error) {
+	log.Println("JMATTZZ: closing connection")
 	if err == nil {
 		panic("nil error")
 	}
@@ -2193,8 +2220,11 @@ func (pc *persistConn) closeLocked(err error) {
 			// freelist for http2. That's done by the
 			// alternate protocol's RoundTripper.
 		} else {
+			log.Println("JMATTZZ: taking other branch")
 			pc.conn.Close()
+			log.Println("JMATTZZ: connection close complete")
 			close(pc.closech)
+			log.Println("JMATTZZ: close close complete")
 		}
 	}
 	pc.mutateHeaderFunc = nil

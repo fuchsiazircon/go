@@ -257,6 +257,7 @@ func (c *Channel) Write(data []byte, handles []Handle, flags uint32) error {
 }
 
 func (c *Channel) Call(flags uint32, deadline Time, wData []byte, wHandles []Handle, rData []byte, rHandles []Handle) (actualBytes, actualHandles uint32, err error) {
+	println("JMATT: Channel call engaged")
 	var writeDataPtr uintptr
 	if len(wData) > 0 {
 		writeDataPtr = uintptr(unsafe.Pointer(&wData[0]))
@@ -284,7 +285,9 @@ func (c *Channel) Call(flags uint32, deadline Time, wData []byte, wHandles []Han
 		ReadNumHandles:  uint32(len(rHandles)),
 	}
 
+	println("JMATT: making syscall")
 	status := Sys_channel_call(Handle(*c), flags, deadline, args, &actualBytes, &actualHandles)
+	println("JMATT: syscall complete")
 	if status != ErrOk {
 		err = Error{Status: status, Text: "zx.Channel.Call"}
 	}
@@ -292,6 +295,8 @@ func (c *Channel) Call(flags uint32, deadline Time, wData []byte, wHandles []Han
 }
 
 func NewChannel(flags uint32) (c0, c1 Channel, err error) {
+	println("JMATT: Creating new channel")
+	defer println("JMATT: Channel created")
 	var h0, h1 Handle
 	if status := sys_channel_create(flags, &h0, &h1); status != ErrOk {
 		return Channel(HandleInvalid), Channel(HandleInvalid), Error{Status: status, Text: "zx.Channel"}

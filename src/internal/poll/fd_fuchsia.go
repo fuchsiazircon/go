@@ -82,6 +82,8 @@ func (fd *FD) destroy() error {
 // Close closes the FD. The underlying file descriptor is closed by the
 // destroy method when there are no remaining references.
 func (fd *FD) Close() error {
+	println("JMATTZZ: closing fd fuchsia")
+	defer println("JMATTZZ: leaving FD close")
 	if !fd.fdmu.increfAndClose() {
 		return errClosing(fd.isFile)
 	}
@@ -121,7 +123,7 @@ func (fd *FD) Read(p []byte) (int, error) {
 		return 0, err
 	}
 	// TODO: pollable() read
-	n, err := syscall.Read(fd.Sysfd, p)
+	n, err := syscall.Read(int(fd.Sysfd), p)
 	err = fd.eofError(n, err)
 	return n, err
 }
@@ -134,7 +136,7 @@ func (fd *FD) Pread(p []byte, off int64) (int, error) {
 	if err := fd.incref(); err != nil {
 		return 0, err
 	}
-	n, err := syscall.Pread(fd.Sysfd, p, off)
+	n, err := syscall.Pread(int(fd.Sysfd), p, off)
 	if err != nil {
 		n = 0
 	}
@@ -154,7 +156,7 @@ func (fd *FD) Write(p []byte) (int, error) {
 	}
 	var nn int
 	for {
-		n, err := syscall.Write(fd.Sysfd, p[nn:])
+		n, err := syscall.Write(int(fd.Sysfd), p[nn:])
 		if n > 0 {
 			nn += n
 		}
@@ -181,7 +183,7 @@ func (fd *FD) Pwrite(p []byte, off int64) (int, error) {
 	defer fd.decref()
 	var nn int
 	for {
-		n, err := syscall.Pwrite(fd.Sysfd, p[nn:], off+int64(nn))
+		n, err := syscall.Pwrite(int(fd.Sysfd), p[nn:], off+int64(nn))
 		if n > 0 {
 			nn += n
 		}
@@ -208,7 +210,7 @@ func (fd *FD) Accept() (newm fdio.FDIO, err error) {
 		return nil, err
 	}
 
-	return syscall.Accept(fd.Sysfd)
+	return syscall.Accept(int(fd.Sysfd))
 }
 
 // Seek wraps syscall.Seek.
@@ -217,7 +219,7 @@ func (fd *FD) Seek(offset int64, whence int) (int64, error) {
 		return 0, err
 	}
 	defer fd.decref()
-	return syscall.Seek(fd.Sysfd, offset, whence)
+	return syscall.Seek(int(fd.Sysfd), offset, whence)
 }
 
 // ReadDirent wraps syscall.ReadDirent.
@@ -228,7 +230,7 @@ func (fd *FD) ReadDirent(buf []byte) (int, error) {
 		return 0, err
 	}
 	defer fd.decref()
-	return syscall.ReadDirent(fd.Sysfd, buf)
+	return syscall.ReadDirent(int(fd.Sysfd), buf)
 }
 
 // Fstat wraps syscall.Fstat
@@ -237,7 +239,7 @@ func (fd *FD) Fstat(s *syscall.Stat_t) error {
 		return err
 	}
 	defer fd.decref()
-	return syscall.Fstat(fd.Sysfd, s)
+	return syscall.Fstat(int(fd.Sysfd), s)
 }
 
 // eofError returns io.EOF when fd is available for reading end of
@@ -308,5 +310,5 @@ func (fd *FD) SetBlocking() error {
 	// do not cause a race condition. isBlocking only ever goes
 	// from 0 to 1 so there is no real race here.
 	atomic.StoreUint32(&fd.isBlocking, 1)
-	return syscall.SetNonblock(fd.Sysfd, false)
+	return syscall.SetNonblock(int(fd.Sysfd), false)
 }

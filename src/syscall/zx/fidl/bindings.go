@@ -120,6 +120,7 @@ func (b *Binding) Init(errHandler func(error)) error {
 		h,
 	)
 	if err != nil {
+		println("JMATT$$$$$: Arming handler in BeginWait failed!")
 		return err
 	}
 	b.id = &id
@@ -136,7 +137,9 @@ func (b *Binding) dispatch() (shouldWait bool, err error) {
 	defer messageBytesPool.Put(respb)
 	defer messageHandlesPool.Put(resph)
 
+	println("JMATT: About to read channel")
 	nb, nh, err := b.Channel.Read(respb[:], resph[:], 0)
+	println("JMATT: Channel read completed")
 	if err != nil {
 		zxErr, ok := err.(zx.Error)
 		if ok && zxErr.Status == zx.ErrShouldWait {
@@ -144,12 +147,20 @@ func (b *Binding) dispatch() (shouldWait bool, err error) {
 		}
 		return false, err
 	}
+	println("JMATT: Read successful without error")
 	var header MessageHeader
 	if err := UnmarshalHeader(respb[:], &header); err != nil {
 		return false, err
 	}
 	start := MessageHeaderSize
+	if header.Ordinal == 9 {
+		println("JMATT: Dispatching ordinal 9")
+		defer println("JMATT: Leaving ordinal 9 dispatch")
+	}
 	p, err := b.Stub.Dispatch(header.Ordinal, respb[start:int(nb)], resph[:nh])
+	if header.Ordinal == 9 {
+		println("JMATT: Dispatch of 9 COMPLETE")
+	}
 	switch {
 	case err == ErrUnknownOrdinal:
 		// If we couldn't determine the ordinal, we still own the
@@ -169,8 +180,14 @@ func (b *Binding) dispatch() (shouldWait bool, err error) {
 	if err != nil {
 		return false, err
 	}
+	if header.Ordinal == 9 {
+		println("JMATT: Starting channel write")
+	}
 	if err := b.Channel.Write(respb[:cnb], resph[:cnh], 0); err != nil {
 		return false, err
+	}
+	if header.Ordinal == 9 {
+		println("JMATT: CHannel write complete")
 	}
 	return false, nil
 }
