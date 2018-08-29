@@ -1550,13 +1550,16 @@ func (pc *persistConn) cancelRequest(err error) {
 // own goroutine.
 func (pc *persistConn) closeConnIfStillIdle() {
 	t := pc.t
+	// TODO(PKG-206) use `defer t.idleMu.Unlock()` once the call on L1562
+	// doesn't block indefinitely tring to close the file descriptor
 	t.idleMu.Lock()
-	defer t.idleMu.Unlock()
 	if _, ok := t.idleLRU.m[pc]; !ok {
 		// Not idle.
+		t.idleMu.Unlock()
 		return
 	}
 	t.removeIdleConnLocked(pc)
+	t.idleMu.Unlock()
 	pc.close(errIdleConnTimeout)
 }
 
