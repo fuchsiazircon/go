@@ -1551,12 +1551,13 @@ func (pc *persistConn) cancelRequest(err error) {
 func (pc *persistConn) closeConnIfStillIdle() {
 	t := pc.t
 	t.idleMu.Lock()
-	defer t.idleMu.Unlock()
 	if _, ok := t.idleLRU.m[pc]; !ok {
 		// Not idle.
+		t.idleMu.Unlock()
 		return
 	}
 	t.removeIdleConnLocked(pc)
+	t.idleMu.Unlock()
 	pc.close(errIdleConnTimeout)
 }
 
