@@ -2221,7 +2221,7 @@ func (pc *persistConn) closeLocked(err error) {
 			// alternate protocol's RoundTripper.
 		} else {
 			log.Println("JMATTZZ: taking other branch")
-			go pc.conn.Close()
+			pc.conn.Close()
 			log.Println("JMATTZZ: connection close complete")
 			close(pc.closech)
 			log.Println("JMATTZZ: close close complete")
