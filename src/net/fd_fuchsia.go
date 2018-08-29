@@ -9,6 +9,7 @@ package net
 import (
 	"errors"
 	"internal/poll"
+	"log"
 	"os"
 	"runtime"
 	"syscall"
@@ -92,6 +93,8 @@ func (fd *netFD) closeWrite() error {
 }
 
 func (fd *netFD) Close() error {
+	log.Println("JMATTZZ: Closing FD")
+	defer log.Println("JMATTZZ: Close complete")
 	return fd.pfd.Close()
 }
 
