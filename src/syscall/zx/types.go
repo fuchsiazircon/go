@@ -423,17 +423,17 @@ const (
 	VMOOptionNonResizable VMOOption = 1 << 0 // ZX_VMO_NON_RESIZABLE
 )
 
-type VMFlag int
+type VMFlag uint32
 
 const (
-	VMFlagPermRead          VMFlag = 1 << 0 // ZX_VM_FLAG_PERM_READ
-	VMFlagPermWrite         VMFlag = 1 << 1 // ZX_VM_FLAG_PERM_WRITE
-	VMFlagPermExecute       VMFlag = 1 << 2 // ZX_VM_FLAG_PERM_EXECUTE
-	VMFlagCompact           VMFlag = 1 << 3 // ZX_VM_FLAG_COMPACT
-	VMFlagSpecific          VMFlag = 1 << 4 // ZX_VM_FLAG_SPECIFIC
-	VMFlagSpecificOverwrite VMFlag = 1 << 5 // ZX_VM_FLAG_SPECIFIC_OVERWRITE
-	VMFlagCanMapSpecific    VMFlag = 1 << 6 // ZX_VM_FLAG_CAN_MAP_SPECIFIC
-	VMFlagCanMapRead        VMFlag = 1 << 7 // ZX_VM_FLAG_CAN_MAP_READ
-	VMFlagCanMapWrite       VMFlag = 1 << 8 // ZX_VM_FLAG_CAN_MAP_WRITE
-	VMFlagCanMapExecute     VMFlag = 1 << 9 // ZX_VM_FLAG_CAN_MAP_EXECUTE
+	VMFlagPermRead          VMFlag = 1 << 0 // ZX_VM_PERM_READ
+	VMFlagPermWrite         VMFlag = 1 << 1 // ZX_VM_PERM_WRITE
+	VMFlagPermExecute       VMFlag = 1 << 2 // ZX_VM_PERM_EXECUTE
+	VMFlagCompact           VMFlag = 1 << 3 // ZX_VM_COMPACT
+	VMFlagSpecific          VMFlag = 1 << 4 // ZX_VM_SPECIFIC
+	VMFlagSpecificOverwrite VMFlag = 1 << 5 // ZX_VM_SPECIFIC_OVERWRITE
+	VMFlagCanMapSpecific    VMFlag = 1 << 6 // ZX_VM_CAN_MAP_SPECIFIC
+	VMFlagCanMapRead        VMFlag = 1 << 7 // ZX_VM_CAN_MAP_READ
+	VMFlagCanMapWrite       VMFlag = 1 << 8 // ZX_VM_CAN_MAP_WRITE
+	VMFlagCanMapExecute     VMFlag = 1 << 9 // ZX_VM_CAN_MAP_EXECUTE
 )
