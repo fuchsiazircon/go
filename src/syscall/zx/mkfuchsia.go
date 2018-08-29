@@ -763,6 +763,8 @@ func (call zirconSyscallDef) exported() bool {
 		"system_get_features",
 		"vmar_allocate",
 		"vmar_allocate_old",
+		"vmar_map_old",
+		"vmar_protect_old",
 		"vmar_destroy",
 		"vmo_read",
 		"vmo_write",
