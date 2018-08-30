@@ -45,11 +45,9 @@ func newFD(sock *zxsocket.Socket, family, sotype int, net string) *netFD {
 	return netfd
 }
 
-func (fd *netFD) destroy() {
-	panic("TODO")
-}
-
-func sysInit() {
+func (fd *netFD) init() error {
+	// TODO: flip to true after implementing netpoller for real
+	return fd.pfd.Init(fd.net, false)
 }
 
 func (fd *netFD) isTCP() bool {
@@ -107,6 +105,10 @@ func (fd *netFD) accept() (netfd *netFD, err error) {
 		return nil, err
 	}
 	netfd = newFD(newm.(*zxsocket.Socket), fd.family, fd.sotype, fd.net)
+	if err = netfd.init(); err != nil {
+		fd.Close()
+		return nil, err
+	}
 	netfd.setAddr()
 	return netfd, nil
 }
