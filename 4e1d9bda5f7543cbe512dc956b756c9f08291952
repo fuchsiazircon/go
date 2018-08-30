@@ -16,6 +16,24 @@
       "revId": "4e1d9bda5f7543cbe512dc956b756c9f08291952",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "16ab0295_0fc0945f",
+        "filename": "src/syscall/zx/syscalls_fuchsia.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 24558
+      },
+      "writtenOn": "2018-08-30T01:42:15Z",
+      "side": 1,
+      "message": "no. these need to match the underlying zircon apis.",
+      "parentUuid": "af414f0a_e93325b2",
+      "revId": "4e1d9bda5f7543cbe512dc956b756c9f08291952",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
     }
   ]
 }
