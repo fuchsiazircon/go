@@ -21,9 +21,6 @@ func (pd *pollDesc) close() {}
 
 func (pd *pollDesc) evict() {
 	pd.closing = true
-	if pd.fd != nil {
-		// TODO syscall.StopIO(pd.fd.Sysfd)
-	}
 }
 
 func (pd *pollDesc) prepare(mode int, isFile bool) error {
