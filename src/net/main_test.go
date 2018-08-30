@@ -49,6 +49,8 @@ func TestMain(m *testing.M) {
 	setupTestData()
 	installTestHooks()
 
+	flag.CommandLine.Set("test.v", "true")
+
 	st := m.Run()
 
 	testHookUninstaller.Do(uninstallTestHooks)
