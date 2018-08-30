@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "af414f0a_e93325b2",
+        "filename": "src/syscall/zx/syscalls_fuchsia.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 23653
+      },
+      "writtenOn": "2018-08-30T01:38:38Z",
+      "side": 1,
+      "message": "For the non-old signatures, should we be keeping the position of the flag arg the same in this change?",
+      "revId": "4e1d9bda5f7543cbe512dc956b756c9f08291952",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    }
+  ]
+}
