@@ -34,6 +34,24 @@
       "revId": "4e1d9bda5f7543cbe512dc956b756c9f08291952",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3fa05f5d_2c05b756",
+        "filename": "src/syscall/zx/syscalls_fuchsia.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 23653
+      },
+      "writtenOn": "2018-08-30T01:54:18Z",
+      "side": 1,
+      "message": "Discussed over chat. The underlying syscall has already been changed - and there are no more callers of these functions.",
+      "parentUuid": "16ab0295_0fc0945f",
+      "revId": "4e1d9bda5f7543cbe512dc956b756c9f08291952",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
     }
   ]
 }
