@@ -9,6 +9,7 @@ import (
 	"sync/atomic"
 	"syscall"
 	"syscall/zx/fdio"
+	"unsafe"
 )
 
 // FD is a file descriptor. The net and os packages embed this type in
@@ -22,9 +23,6 @@ type FD struct {
 
 	// I/O poller.
 	pd pollDesc
-
-	// Semaphore signaled when file is closed.
-	csema uint32
 
 	// Whether this is a streaming descriptor, as opposed to a
 	// packet-based descriptor like a UDP socket.
@@ -62,16 +60,23 @@ func (fd *FD) Init(net string, pollable bool) error {
 	return err
 }
 
+// see fd.Close() for reasoning.
+func close(fd *FD) error {
+	sysfd := atomic.SwapInt64((*int64)(unsafe.Pointer(&fd.Sysfd)), -1)
+	if sysfd != -1 {
+		return syscall.Close(int(sysfd))
+	}
+	return nil
+}
+
 // Destroy closes the file descriptor. This is called when there are
 // no remaining references.
 func (fd *FD) destroy() error {
 	// Poller may want to unregister fd in readiness notification mechanism,
 	// so this must be executed before closing the fd.
 	fd.pd.close()
-	err := syscall.Close(fd.Sysfd)
-	fd.Sysfd = -1
-	runtime_Semrelease(&fd.csema)
-	return err
+
+	return close(fd)
 }
 
 // Close closes the FD. The underlying file descriptor is closed by the
@@ -80,17 +85,14 @@ func (fd *FD) Close() error {
 	if !fd.fdmu.increfAndClose() {
 		return errClosing(fd.isFile)
 	}
+
 	fd.pd.evict()
-	err := fd.decref()
-	// Wait until the descriptor is closed. If this was the only
-	// reference, it is already closed. Only wait if the file has
-	// not been set to blocking mode, as otherwise any current I/O
-	// may be blocking, and that would block the Close.
-	// No need for an atomic read of isBlocking, increfAndClose means
-	// we have exclusive access to fd.
-	if fd.isBlocking == 0 {
-		runtime_Semacquire(&fd.csema)
-	}
+	// Note: On other implementations, evict will unblock sibling refs, however,
+	// that can't be done yet here. Instead, we have to forcefully close the
+	// connection, sadly ahead of destroy, in order to unblock others.
+	err := close(fd)
+
+	fd.decref()
 
 	return err
 }
