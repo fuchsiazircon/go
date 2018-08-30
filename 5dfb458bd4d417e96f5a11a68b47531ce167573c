@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "5601cd52_0c5f4ef3",
+        "filename": "src/internal/poll/fd_fuchsia.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 65,
+      "author": {
+        "id": 8285
+      },
+      "writtenOn": "2018-08-30T02:26:47Z",
+      "side": 1,
+      "message": "this is `int` instead of int64, but I\u0027m guessing we could safely change Sysfd to an int64?",
+      "range": {
+        "startLine": 65,
+        "startChar": 18,
+        "endLine": 65,
+        "endChar": 27
+      },
+      "revId": "5dfb458bd4d417e96f5a11a68b47531ce167573c",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    }
+  ]
+}
