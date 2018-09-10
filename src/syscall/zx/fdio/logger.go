@@ -9,11 +9,15 @@ package fdio
 import (
 	"syscall/zx"
 	"syscall/zx/io"
+	"unsafe"
 )
+
+// #define LOGBUF_MAX (ZX_LOG_RECORD_MAX - sizeof(zx_log_record_t))
+const logBufMax = 224
 
 type Logger struct {
 	log            zx.Log
-	logBufferArray [1024]byte
+	logBufferArray [logBufMax]byte
 	logBufferN     int
 }
 
@@ -73,19 +77,37 @@ func (f *Logger) ReadAt(data []byte, off int64) (int, error) {
 
 // Write implements FDIO for Logger.
 func (f *Logger) Write(data []byte) (int, error) {
-	// Sys_log_write adds a newline to output buffers. To prevent fragmented logs, we buffer
-	// output until a newline character is encountered.
-	f.logBufferN += copy(f.logBufferArray[f.logBufferN:], data)
-	if f.logBufferArray[f.logBufferN-1] == '\n' {
-		n, err := f.log.Write(f.logBufferArray[:f.logBufferN])
-		// Flush buffer, regardless of status returned from write
-		f.logBufferN = 0
-		if err != nil {
-			return len(data), nil
+	written := 0
+
+	for i := 0; i < len(data); i++ {
+		c := data[i]
+		written++
+
+		if c == '\n' {
+			_, err := f.log.Write(f.logBufferArray[:f.logBufferN])
+			f.logBufferN = 0
+			if err != nil {
+				return written, err
+			}
+			continue
 		}
-		return n, err
+
+		if c < ' ' {
+			continue
+		}
+
+		f.logBufferArray[f.logBufferN] = c
+		f.logBufferN++
+
+		if f.logBufferN == len(f.logBufferArray) {
+			_, err := f.log.Write(f.logBufferArray[:f.logBufferN])
+			f.logBufferN = 0
+			if err != nil {
+				return written, err
+		}
 	}
-	return len(data), nil
+
+	return written, nil
 }
 
 // WriteAt implements FDIO for Logger.
