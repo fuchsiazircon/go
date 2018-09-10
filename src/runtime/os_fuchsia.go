@@ -270,6 +270,7 @@ func write(fd uintptr, buf unsafe.Pointer, n int32) int32 {
 			}
 		}
 	}
+	panic("runtime.write() to non-stdio fd")
 	// TODO
 	return n
 }
