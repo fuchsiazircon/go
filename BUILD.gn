@@ -6,6 +6,7 @@ import("//build/config/sysroot.gni")
 import("//build/go/go_test.gni")
 import("//build/host.gni")
 import("//build/package.gni")
+import("//build/fidl/fidl.gni")
 
 if (current_toolchain == target_toolchain) {
   action("go_toolchain") {
@@ -82,6 +83,20 @@ group("go_runtime") {
 
 go_test("go_dispatch_test") {
   gopackage = "syscall/zx/dispatch"
+}
+
+fidl("gofidlbindingstest") {
+  sources = [
+    "src/syscall/zx/fidl/bindings_test/test.fidl",
+  ]
+}
+
+go_test("go_fidl_test") {
+  gopackage = "syscall/zx/fidl/fidl_test"
+
+  deps = [
+    ":gofidlbindingstest($go_toolchain)",
+  ]
 }
 
 go_test("go_zxwait_test") {

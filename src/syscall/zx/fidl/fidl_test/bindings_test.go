@@ -11,8 +11,8 @@ import (
 	"testing"
 	"time"
 
-	. "fidl/bindings"
-	. "fuchsia/go/go_fidl_bindings_test"
+	// . "fidl/bindings"
+	. "fuchsia/go/gofidlbindingstest"
 )
 
 type Test1Impl struct{}

@@ -11,8 +11,8 @@ import (
 	"syscall/zx"
 	"testing"
 
-	. "fidl/bindings"
-	. "fuchsia/go/go_fidl_bindings_test"
+	// . "fidl/bindings"
+	. "fuchsia/go/gofidlbindingstest"
 )
 
 func testIdentity(t *testing.T, input Payload, expectSize int, output Payload) {
