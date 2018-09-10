@@ -242,35 +242,53 @@ func unixnanotime() int64 {
 	return nanotime()
 }
 
+// #define LOGBUF_MAX (ZX_LOG_RECORD_MAX - sizeof(zx_log_record_t))
+const logBufMax = 224
+
 var logger zx.Handle
-var logBufferArray [1024]byte
+var logBufferArray [logBufMax]byte
 var logBufferN int
 
 //go:nosplit
 func write(fd uintptr, buf unsafe.Pointer, n int32) int32 {
-	if fd == 1 || fd == 2 {
-		// This initialization mechanism is not thread-safe, but if the only calls to 'write' with
-		// these file descriptors come from print, they will already be serialized by a lock in
-		// print's implementation.
-		if logger <= 0 {
-			zx.Sys_debuglog_create(0, 0, &logger)
+	if fd != 1 && fd != 2 {
+		panic("runtime.write(): can not write to non-log fd")
+	}
+
+	// This initialization mechanism is not thread-safe, but if the only calls to 'write' with
+	// these file descriptors come from print, they will already be serialized by a lock in
+	// print's implementation.
+	if logger <= 0 {
+		zx.Sys_debuglog_create(0, 0, &logger)
+		logBufferN = 0
+	}
+	// Ideally this should panic, but that would go down "blind", which is arguably worse.
+	if logger <= 0 {
+		return -1
+	}
+
+	for i := int32(0); i < n; i++ {
+		c := *(*byte)(unsafe.Pointer(uintptr(buf) + uintptr(i)))
+
+		if c == '\n' {
+			zx.Sys_log_write(logger, uint32(logBufferN), unsafe.Pointer(&logBufferArray[0]), 0)
+			logBufferN = 0
+			continue
+		}
+
+		if c < ' ' {
+			continue
+		}
+
+		logBufferArray[logBufferN] = c
+		logBufferN++
+
+		if logBufferN == len(logBufferArray) {
+			zx.Sys_log_write(logger, uint32(logBufferN), unsafe.Pointer(&logBufferArray[0]), 0)
 			logBufferN = 0
 		}
-		if logger > 0 {
-			// Sys_log_write adds a newline to output buffers. To prevent fragmented logs, we buffer
-			// output until a newline character is encountered.
-			logBufferN += copy(logBufferArray[logBufferN:], (*[1 << 30]byte)(buf)[:n])
-			if logBufferArray[logBufferN-1] == '\n' {
-				status := zx.Sys_log_write(logger, uint32(logBufferN), unsafe.Pointer(&logBufferArray[0]), 0)
-				// Flush buffer, regardless of status returned from write
-				logBufferN = 0
-				if status < 0 {
-					return int32(status)
-				}
-			}
-		}
 	}
-	// TODO
+
 	return n
 }
 
