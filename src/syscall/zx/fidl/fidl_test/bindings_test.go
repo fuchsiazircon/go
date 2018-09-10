@@ -11,8 +11,8 @@ import (
 	"testing"
 	"time"
 
-	. "fidl/bindings"
-	. "fuchsia/go/go_fidl_bindings_test"
+	. "syscall/zx/fidl"
+	. "syscall/zx/fidl/bindingstest"
 )
 
 type Test1Impl struct{}
