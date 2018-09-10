@@ -46,6 +46,8 @@ var (
 )
 
 func TestMain(m *testing.M) {
+	flag.CommandLine.Set("test.v", "true")
+
 	setupTestData()
 	installTestHooks()
 
