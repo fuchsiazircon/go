@@ -8,75 +8,66 @@ import("//build/host.gni")
 import("//build/package.gni")
 
 if (current_toolchain == target_toolchain) {
-  action("go_toolchain") {
-    go_root = "$host_tools_dir/goroot"
+  _go_root = "$host_tools_dir/goroot"
+  _bootstrap_goroot = "//buildtools/${host_platform}/go"
 
-    # These files are copied over to //out by makefuchsia.go.
-    copied_files = [
-      "misc/fuchsia/clangwrap.sh",
-      "misc/fuchsia/gccwrap.sh",
-      "misc/fuchsia/go_stdlib_tests.json",
+  action("makeroot") {
+    visibility = [ ":makefuchsia" ]
+
+    inputs = [ "makeroot.go" ]
+
+    depfile = "$target_gen_dir/$target_name.d"
+    outputs = [ "$target_gen_dir/$target_name.stamp" ]
+
+    script = rebase_path(_bootstrap_goroot + "/bin/go")
+    args = [
+      "run",
+      rebase_path("makeroot.go", root_build_dir),
+      "-source-goroot",
+      rebase_path(".", root_build_dir),
+      "-target-goroot",
+      rebase_path(_go_root, root_build_dir),
+
+      "-depfile",
+      rebase_path(depfile, root_build_dir),
+      "-depfile-root",
+      rebase_path(root_build_dir),
+      "-stamp-file",
+      rebase_path(outputs[0], root_build_dir)
     ]
+  }
 
-    inputs = copied_files
-    inputs += [ "makefuchsia.go" ]
+  action("makefuchsia") {
+    visibility = [ ":go_runtime" ]
+    deps = [":makeroot"]
 
-    outputs = [
-      "$root_gen_dir/goroot.done",
-    ]
-    foreach(file, copied_files) {
-      outputs += [ "$go_root/$file" ]
-    }
+    depfile = "$target_gen_dir/$target_name.d"
+    outputs = [ "$target_gen_dir/$target_name.stamp" ]
 
-    depfile = "$root_gen_dir/goroot.d"
-
-    visibility = [ ":*" ]
-
-    _bootstrap_goroot = "//buildtools/${host_platform}/go"
     script = rebase_path(_bootstrap_goroot + "/bin/go")
     args = [
       "run",
       rebase_path("makefuchsia.go", root_build_dir),
       "-bootstrap-goroot",
       rebase_path(_bootstrap_goroot),
-      "-fuchsia-goroot",
-      rebase_path("."),
-      "-depfile",
-      rebase_path(depfile),
-      "-root-gen-dir",
-      rebase_path("$root_gen_dir"),
-      "-root-out-dir",
-      rebase_path("$root_out_dir"),
-      "--out-goroot",
-      rebase_path(go_root),
       "-target-cpu",
       target_cpu,
-    ]
-  }
+      "-goroot",
+      rebase_path(_go_root, root_build_dir),
 
-  # A symlink from the old location to the new, while we're transitioning
-  # to the new.
-  action("old_go_toolchain_symlink") {
-    old_go_root = "$root_out_dir/goroot"
-    go_root = "$host_tools_dir/goroot"
-    script = "make-goroot-symlink.sh"
-    args = [
-      rebase_path(go_root),
-      rebase_path(old_go_root),
-    ]
-    outputs = [
-      old_go_root
-    ]
-    deps = [
-      ":go_toolchain"
+      "-depfile",
+      rebase_path(depfile, root_build_dir),
+      "-depfile-root",
+      rebase_path(root_build_dir),
+      "-stamp-file",
+      rebase_path(outputs[0], root_build_dir),
     ]
   }
 }
 
 group("go_runtime") {
   public_deps = [
-    ":go_toolchain(${target_toolchain})",
-    ":old_go_toolchain_symlink(${target_toolchain})",
+    ":makefuchsia(${target_toolchain})",
   ]
 }
 
