@@ -22,6 +22,30 @@
       "revId": "0de64f71b20a7ff2604036e559dcb98262865b49",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "139de29a_20a6b387",
+        "filename": "makefuchsia.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 51,
+      "author": {
+        "id": 9195
+      },
+      "writtenOn": "2018-09-11T18:07:09Z",
+      "side": 1,
+      "message": "I added a naive guard around it that will attempt to avoid adding more than one instance of \"fuchsia\" into it.",
+      "parentUuid": "88aea775_2dd48da3",
+      "range": {
+        "startLine": 51,
+        "startChar": 18,
+        "endLine": 51,
+        "endChar": 27
+      },
+      "revId": "0de64f71b20a7ff2604036e559dcb98262865b49",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
     }
   ]
 }
