@@ -58,7 +58,7 @@ func asLibfdioFD(f *File) (int, error) {
 
 	var fdioType C.uint32_t
 	switch m.(type) {
-	case *fdio.Object, *fdio.Node, *fdio.File, *fdio.Directory:
+	case *fdio.Node, *fdio.File, *fdio.Directory:
 		fdioType = fdio.HandleTypeRemote
 	case *fdio.Pipe:
 		fdioType = fdio.HandleTypePipe
@@ -156,7 +156,7 @@ func fdioStartProcess(name string, argv []string, attr *ProcAttr) (zx.Handle, er
 	var errmsg [C.FDIO_SPAWN_ERR_MSG_MAX_LENGTH]C.char
 	status := zx.Status(C.fdio_spawn_etc(
 		C.ZX_HANDLE_INVALID,
-		C.FDIO_SPAWN_CLONE_JOB | C.FDIO_SPAWN_CLONE_LDSVC | C.FDIO_SPAWN_CLONE_NAMESPACE, // TODO(mdempsky): Flags.
+		C.FDIO_SPAWN_CLONE_JOB|C.FDIO_SPAWN_CLONE_LDSVC|C.FDIO_SPAWN_CLONE_NAMESPACE, // TODO(mdempsky): Flags.
 		nameC,
 		&argvC[0],
 		&envC[0],

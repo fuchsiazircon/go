@@ -36,13 +36,13 @@ func transferFDIOFromCFD(fd int) (fdio.FDIO, error) {
 	}
 	switch zx.HandleInfo(typesC[0]).Type() {
 	case fdio.HandleTypeRemote:
-		obj := (*io.ObjectInterface)(&fidl.Proxy{Channel: zx.Channel(handles[0])})
+		node := (*io.NodeInterface)(&fidl.Proxy{Channel: zx.Channel(handles[0])})
 		if len(handles) > 1 {
 			for _, h := range handles[1:] {
 				h.Close()
 			}
 		}
-		return &fdio.File{Node: fdio.Node{Object: fdio.Object{obj}}}, nil
+		return &fdio.File{Node: fdio.Node{node}}, nil
 	case fdio.HandleTypePipe:
 		if len(handles) > 1 {
 			for _, h := range handles[1:] {
