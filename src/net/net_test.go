@@ -206,6 +206,10 @@ func TestConnClose(t *testing.T) {
 }
 
 func TestListenerClose(t *testing.T) {
+	if runtime.GOOS == "fuchsia" {
+		t.Skip("Time based test is unstable on Fuchsia CI")
+	}
+
 	for _, network := range []string{"tcp", "unix", "unixpacket"} {
 		if !testableNetwork(network) {
 			t.Logf("skipping %s test", network)
