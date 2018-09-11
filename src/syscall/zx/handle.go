@@ -533,7 +533,12 @@ func (l *Log) Handle() *Handle {
 }
 
 func (l Log) Write(b []byte) (n int, err error) {
-	status := Sys_log_write(Handle(l), uint32(len(b)), unsafe.Pointer(&b[0]), 0)
+	var p unsafe.Pointer
+	if len(b) > 0 {
+		p = unsafe.Pointer(&b[0])
+	}
+
+	status := Sys_log_write(Handle(l), uint32(len(b)), p, 0)
 	if status != ErrOk {
 		return 0, Error{Status: status, Text: "zx.Log.Write"}
 	}
