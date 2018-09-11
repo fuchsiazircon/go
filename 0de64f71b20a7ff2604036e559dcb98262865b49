@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "88aea775_2dd48da3",
+        "filename": "makefuchsia.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 51,
+      "author": {
+        "id": 5041
+      },
+      "writtenOn": "2018-09-11T16:22:38Z",
+      "side": 1,
+      "message": "Am I misunderstanding, or is \"versionFile\" going to be continually increasing in length every time this is executed?\n\n\"a\" \u003d contents of versionFile\nwrite to versionFile: \"devel(\u0027a\u0027) third_party/go fuchsia\"\n\n(next iteration)\n\n\"devel(\u0027a\u0027) third_party/go fuchsia\" \u003d contents of versionFile\nwrite to versionFile: \"devel(devel(\u0027a\u0027) third_party/go fuchsia) third_party/go fuchsia\"\n\nAnd so on?",
+      "range": {
+        "startLine": 51,
+        "startChar": 18,
+        "endLine": 51,
+        "endChar": 27
+      },
+      "revId": "0de64f71b20a7ff2604036e559dcb98262865b49",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    }
+  ]
+}
