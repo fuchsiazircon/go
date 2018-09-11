@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "099c4972_181fd802",
+        "filename": "src/syscall/zx/fdio/node.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 65,
+      "author": {
+        "id": 30867
+      },
+      "writtenOn": "2018-09-11T18:10:21Z",
+      "side": 1,
+      "message": "I don\u0027t think this comment is quite right, maybe\n\n\"Handles returns a slice of untyped zx handles containing the underlying channel of the Node.\"\n\n?",
+      "range": {
+        "startLine": 65,
+        "startChar": 3,
+        "endLine": 65,
+        "endChar": 9
+      },
+      "revId": "4e8c2bece151a57be7f578dbb6916fbe9793de03",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    }
+  ]
+}
