@@ -19,7 +19,7 @@ type File struct {
 
 // FileInterface returns the underlying File FIDL interface.
 func (f *File) FileInterface() *io.FileInterface {
-	return (*io.FileInterface)(f.Node.Object.ObjectInterface)
+	return (*io.FileInterface)(f.Node.NodeInterface)
 }
 
 // Handles returns all the underlying handles for this file,

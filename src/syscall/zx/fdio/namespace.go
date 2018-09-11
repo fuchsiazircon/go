@@ -94,8 +94,8 @@ func (ns *NS) OpenRoot() (FDIO, error) {
 		if vn.remote.IsValid() {
 			return nil, zx.Error{Status: zx.ErrAlreadyExists, Text: "fdio.OpenRoot"}
 		}
-		obj := (*io.ObjectInterface)(&fidl.Proxy{Channel: zx.Channel(h)})
-		vn.remote = Directory{Node: Node{Object: Object{obj}}}
+		obj := (*io.NodeInterface)(&fidl.Proxy{Channel: zx.Channel(h)})
+		vn.remote = Directory{Node: Node{obj}}
 	}
 	return &dir{root}, nil
 }

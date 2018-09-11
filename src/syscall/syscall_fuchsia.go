@@ -385,8 +385,8 @@ func init() {
 		case 0:
 			return nil, EINVAL
 		case fdio.HandleTypeRemote:
-			obj := (*fidlIo.ObjectInterface)(&fidl.Proxy{Channel: zx.Channel(zx.StdioHandles[i][0])})
-			return &fdio.File{Node: fdio.Node{Object: fdio.Object{obj}}}, nil
+			obj := (*fidlIo.NodeInterface)(&fidl.Proxy{Channel: zx.Channel(zx.StdioHandles[i][0])})
+			return &fdio.File{Node: fdio.Node{obj}}, nil
 		case fdio.HandleTypePipe:
 			return fdio.NewPipe(zx.Socket(zx.StdioHandles[i][0])), nil
 		case fdio.HandleTypeLogger:
@@ -674,25 +674,26 @@ func ReadDirent(fd int, buf []byte) (n int, err error) {
 }
 
 func direntIno(buf []byte) (uint64, bool) {
-	// Inodes aren't exposed through Fuchsia; just lie.
-	// Use '1' instead of '0', since '0' means "entry not filled" on some operating systems.
-	return 1, true
+	return readInt(buf, unsafe.Offsetof(Dirent{}.Ino), unsafe.Sizeof(Dirent{}.Ino))
 }
 
 func direntReclen(buf []byte) (uint64, bool) {
-	return readInt(buf, unsafe.Offsetof(Dirent{}.Size), unsafe.Sizeof(Dirent{}.Size))
+	if namelen, ok := direntNamlen(buf); ok {
+		return namelen + uint64(direntSize), true
+	} else {
+		return 0, false
+	}
 }
 
 func direntNamlen(buf []byte) (uint64, bool) {
-	reclen, ok := direntReclen(buf)
-	if !ok {
-		return 0, false
-	}
-	return reclen - uint64(unsafe.Offsetof(Dirent{}.Name)), true
+	return readInt(buf, unsafe.Offsetof(Dirent{}.Size), unsafe.Sizeof(Dirent{}.Size))
 }
 
 type Dirent struct {
-	Size uint32
-	Type uint32
+	Ino  uint64
+	Size uint8
+	Type uint8
 	Name [1]byte
 }
+
+const direntSize = int(unsafe.Offsetof(Dirent{}.Name))

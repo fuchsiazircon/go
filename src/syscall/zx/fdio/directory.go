@@ -30,13 +30,13 @@ func (d *Directory) getToken() (zx.Handle, error) {
 
 // DirectoryInterface returns the underlying Directory FIDL interface.
 func (d *Directory) DirectoryInterface() *io.DirectoryInterface {
-	return (*io.DirectoryInterface)(d.Node.Object.ObjectInterface)
+	return (*io.DirectoryInterface)(d.Node.NodeInterface)
 }
 
 // Close closes the Directory object.
 func (d *Directory) Close() error {
-	defer ((*fidl.Proxy)(d.Node.Object.ObjectInterface)).Close()
-	if status, err := d.Node.Object.ObjectInterface.Close(); err != nil {
+	defer ((*fidl.Proxy)(d.Node.NodeInterface)).Close()
+	if status, err := d.Node.NodeInterface.Close(); err != nil {
 		return err
 	} else if status != zx.ErrOk {
 		return zx.Error{Status: status, Text: "io.directory"}
@@ -47,7 +47,7 @@ func (d *Directory) Close() error {
 // Open opens an FDIO at path with the given flags and mode relative to this
 // Directory.
 func (d *Directory) Open(pathname string, flags uint32, mode uint32) (FDIO, error) {
-	req, obj, err := io.NewObjectInterfaceRequest()
+	req, obj, err := io.NewNodeInterfaceRequest()
 	if err != nil {
 		return nil, err
 	}
@@ -61,7 +61,7 @@ func (d *Directory) Open(pathname string, flags uint32, mode uint32) (FDIO, erro
 	} else if status != zx.ErrOk {
 		return nil, zx.Error{Status: status, Text: "io.directory"}
 	}
-	return objectFromInfo(info, obj)
+	return nodeFromInfo(info, obj)
 }
 
 func (d *Directory) openParent(pathname string) (FDIO, string, error) {
