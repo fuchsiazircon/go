@@ -30,7 +30,9 @@ func MarshalNew(message Payload2, data []byte, handles []zx.Handle) (int, int, e
 }
 
 func (e *encoder) marshalStructNew(message Payload2) error {
-	for _, field := range message.Fields() {
+	// for _, field := range message.Fields() {
+	for i := 0; i < message.FieldNum(); i++ {
+		field := message.Field(i)
 		// nested type data?
 		if err := e.marshalNew(field); err != nil {
 			return err

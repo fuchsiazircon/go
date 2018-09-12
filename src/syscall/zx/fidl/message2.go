@@ -6,8 +6,6 @@
 
 package fidl
 
-import ()
-
 type Kind uint
 
 const (
@@ -40,6 +38,14 @@ func (_ Int8) Fields() []Payload2 {
 	panic("disallowed on non-struct kind")
 }
 
+func (_ Int8) FieldNum() int {
+	panic("unused")
+}
+
+func (_ Int8) Field(index int) Payload2 {
+	panic("unused")
+}
+
 func (_ Int8) Kind() Kind {
 	return kInt8
 }
@@ -64,6 +70,14 @@ func (v Uint32) Uint() uint64 {
 
 func (_ Uint32) Fields() []Payload2 {
 	panic("disallowed on non-struct kind")
+}
+
+func (_ Uint32) FieldNum() int {
+	panic("unused")
+}
+
+func (_ Uint32) Field(index int) Payload2 {
+	panic("unused")
 }
 
 func (_ Uint32) Kind() Kind {
@@ -92,6 +106,14 @@ func (_ Struct) Fields() []Payload2 {
 	panic("must be overriden")
 }
 
+func (_ Struct) FieldNum() int {
+	panic("must be overriden")
+}
+
+func (_ Struct) Field(index int) Payload2 {
+	panic("must be overriden")
+}
+
 func (_ Struct) Kind() Kind {
 	return kStruct
 }
@@ -103,49 +125,49 @@ var _ = []Payload2{
 	Struct{},
 }
 
-type Payload2Impl struct {
-	TheSize      int
-	TheAlignment int
-	TheKind      Kind
-	TheInt       int64
-	TheUint      uint64
-	TheFields    []Payload2
-}
-
-var _ Payload2 = Payload2Impl{}
-
-func (impl Payload2Impl) Kind() Kind {
-	return impl.TheKind
-}
-
-func (impl Payload2Impl) InlineSize() int {
-	return impl.TheSize
-}
-
-func (impl Payload2Impl) InlineAlignment() int {
-	return impl.TheAlignment
-}
-
-func (impl Payload2Impl) Int() int64 {
-	if impl.TheKind != kInt8 {
-		panic("should not call Int on non-int")
-	}
-	return impl.TheInt
-}
-
-func (impl Payload2Impl) Uint() uint64 {
-	if impl.TheKind != kUint32 {
-		panic("should not call Uint on non-uint")
-	}
-	return impl.TheUint
-}
-
-func (impl Payload2Impl) Fields() []Payload2 {
-	if impl.TheKind != kStruct {
-		panic("should not call Fields on non-struct")
-	}
-	return impl.TheFields
-}
+// type Payload2Impl struct {
+// 	TheSize      int
+// 	TheAlignment int
+// 	TheKind      Kind
+// 	TheInt       int64
+// 	TheUint      uint64
+// 	TheFields    []Payload2
+// }
+//
+// var _ Payload2 = Payload2Impl{}
+//
+// func (impl Payload2Impl) Kind() Kind {
+// 	return impl.TheKind
+// }
+//
+// func (impl Payload2Impl) InlineSize() int {
+// 	return impl.TheSize
+// }
+//
+// func (impl Payload2Impl) InlineAlignment() int {
+// 	return impl.TheAlignment
+// }
+//
+// func (impl Payload2Impl) Int() int64 {
+// 	if impl.TheKind != kInt8 {
+// 		panic("should not call Int on non-int")
+// 	}
+// 	return impl.TheInt
+// }
+//
+// func (impl Payload2Impl) Uint() uint64 {
+// 	if impl.TheKind != kUint32 {
+// 		panic("should not call Uint on non-uint")
+// 	}
+// 	return impl.TheUint
+// }
+//
+// func (impl Payload2Impl) Fields() []Payload2 {
+// 	if impl.TheKind != kStruct {
+// 		panic("should not call Fields on non-struct")
+// 	}
+// 	return impl.TheFields
+// }
 
 type Payload2 interface {
 	// TODO explore combining size & alignement
@@ -161,6 +183,10 @@ type Payload2 interface {
 
 	// Fields only valid if Kind == Struct
 	Fields() []Payload2
+
+	FieldNum() int
+
+	Field(index int) Payload2
 }
 
 // TODO(pascallouis): We'd want to export a struct rather than an interface

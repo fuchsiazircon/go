@@ -29,3 +29,20 @@ func (msg *TestAlignment1) Fields() []_bindings.Payload2 {
 		_bindings.Uint32(msg.Z),
 	}
 }
+
+func (msg *TestAlignment1) FieldNum() int {
+	return 3
+}
+
+func (msg *TestAlignment1) Field(index int) _bindings.Payload2 {
+	switch index {
+	case 0:
+		return _bindings.Int8(msg.X)
+	case 1:
+		return _bindings.Int8(msg.Y)
+	case 2:
+		return _bindings.Uint32(msg.Z)
+	default:
+		panic("out-of-bounds")
+	}
+}
