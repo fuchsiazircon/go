@@ -19,6 +19,8 @@ import (
 const ()
 
 type TestSimple struct {
+	_bindings.Struct `fidl:"-"`
+
 	X int64
 }
 
@@ -48,9 +50,10 @@ func (_ *TestSimpleBool) InlineSize() int {
 
 type TestAlignment1 struct {
 	_bindings.Struct `fidl:"-"`
-	X                int8
-	Y                int8
-	Z                uint32
+
+	X int8
+	Y int8
+	Z uint32
 }
 
 // Implements Payload.
@@ -131,6 +134,8 @@ func (_ *TestFloat3) InlineSize() int {
 }
 
 type TestArray1 struct {
+	_bindings.Struct `fidl:"-"`
+
 	A [5]int8
 }
 
@@ -190,6 +195,8 @@ func (_ *TestArray4) InlineSize() int {
 }
 
 type TestString1 struct {
+	_bindings.Struct `fidl:"-"`
+
 	A string
 	B *string
 }

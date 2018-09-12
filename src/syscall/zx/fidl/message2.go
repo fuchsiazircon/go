@@ -9,165 +9,194 @@ package fidl
 type Kind uint
 
 const (
-	// MVP for TestAlignment1
+	// MVP
 	kInvalid Kind = iota
 	kInt8
+	kInt64
 	kUint32
 	kStruct
+	kArray
+	kString
+	kOptString
 )
 
-type Int8 int64
-
-func (_ Int8) InlineSize() int {
-	panic("unused")
+// Assert that all value types properly implement the Payload2 interface.
+var _ = []Payload2{
+	Int8{},
+	Uint32{},
+	Struct{},
 }
 
-func (_ Int8) InlineAlignment() int {
-	panic("unused")
-}
-
-func (v Int8) Int() int64 {
-	return int64(v)
-}
-
-func (_ Int8) Uint() uint64 {
-	panic("disallowed on non-uint kind")
-}
-
-func (_ Int8) Fields() []Payload2 {
-	panic("disallowed on non-struct kind")
-}
-
-func (_ Int8) FieldNum() int {
-	panic("unused")
-}
-
-func (_ Int8) Field(index int) Payload2 {
-	panic("unused")
+type Int8 struct {
+	Base
+	X *int8
 }
 
 func (_ Int8) Kind() Kind {
 	return kInt8
 }
 
-type Uint32 uint64
-
-func (_ Uint32) InlineSize() int {
-	panic("unused")
+func (v Int8) Int() int64 {
+	return int64(*v.X)
 }
 
-func (_ Uint32) InlineAlignment() int {
-	panic("unused")
+func (v Int8) SetInt(x int64) {
+	*v.X = int8(x)
 }
 
-func (_ Uint32) Int() int64 {
-	panic("disallowed on non-int kind")
+type Int64 struct {
+	Base
+	X *int64
 }
 
-func (v Uint32) Uint() uint64 {
-	return uint64(v)
+func (_ Int64) Kind() Kind {
+	return kInt64
 }
 
-func (_ Uint32) Fields() []Payload2 {
-	panic("disallowed on non-struct kind")
+func (v Int64) Int() int64 {
+	return *v.X
 }
 
-func (_ Uint32) FieldNum() int {
-	panic("unused")
+func (v Int64) SetInt(x int64) {
+	*v.X = x
 }
 
-func (_ Uint32) Field(index int) Payload2 {
-	panic("unused")
+type Uint32 struct {
+	Base
+	X *uint32
 }
 
 func (_ Uint32) Kind() Kind {
 	return kUint32
 }
 
-type Struct struct{}
-
-func (_ Struct) InlineSize() int {
-	panic("must be overriden")
+func (v Uint32) Uint() uint64 {
+	return uint64(*v.X)
 }
 
-func (_ Struct) InlineAlignment() int {
-	panic("must be overriden")
+func (v Uint32) SetUint(x uint64) {
+	*v.X = uint32(x)
 }
 
-func (_ Struct) Int() int64 {
-	panic("disallowed on non-int kind")
-}
-
-func (v Struct) Uint() uint64 {
-	panic("disallowed on non-uint kind")
-}
-
-func (_ Struct) Fields() []Payload2 {
-	panic("must be overriden")
-}
-
-func (_ Struct) FieldNum() int {
-	panic("must be overriden")
-}
-
-func (_ Struct) Field(index int) Payload2 {
-	panic("must be overriden")
+type Struct struct {
+	Base
 }
 
 func (_ Struct) Kind() Kind {
 	return kStruct
 }
 
-// Assert that all value types properly implement the Payload2 interface.
-var _ = []Payload2{
-	Int8(0),
-	Uint32(0),
-	Struct{},
+type Array struct {
+	Base
 }
 
-// type Payload2Impl struct {
-// 	TheSize      int
-// 	TheAlignment int
-// 	TheKind      Kind
-// 	TheInt       int64
-// 	TheUint      uint64
-// 	TheFields    []Payload2
-// }
-//
-// var _ Payload2 = Payload2Impl{}
-//
-// func (impl Payload2Impl) Kind() Kind {
-// 	return impl.TheKind
-// }
-//
-// func (impl Payload2Impl) InlineSize() int {
-// 	return impl.TheSize
-// }
-//
-// func (impl Payload2Impl) InlineAlignment() int {
-// 	return impl.TheAlignment
-// }
-//
-// func (impl Payload2Impl) Int() int64 {
-// 	if impl.TheKind != kInt8 {
-// 		panic("should not call Int on non-int")
-// 	}
-// 	return impl.TheInt
-// }
-//
-// func (impl Payload2Impl) Uint() uint64 {
-// 	if impl.TheKind != kUint32 {
-// 		panic("should not call Uint on non-uint")
-// 	}
-// 	return impl.TheUint
-// }
-//
-// func (impl Payload2Impl) Fields() []Payload2 {
-// 	if impl.TheKind != kStruct {
-// 		panic("should not call Fields on non-struct")
-// 	}
-// 	return impl.TheFields
-// }
+func (_ Array) Kind() Kind {
+	return kArray
+}
+
+type String struct {
+	Base
+	S *string
+}
+
+func (_ String) Kind() Kind {
+	return kString
+}
+
+type OptString struct {
+	Base
+	S **string
+}
+
+func (_ OptString) Kind() Kind {
+	return kString
+}
+
+func (v OptString) IsNil() bool {
+	return *v.S == nil
+}
+
+func (v OptString) SetNil() {
+	*v.S = nil
+}
+
+func (v OptString) OptElem() Payload2 {
+	return String{S: *v.S}
+}
+
+type Base struct{}
+
+func (_ Base) InlineSize() int {
+	panic("must be overidden")
+}
+
+func (_ Base) InlineAlignment() int {
+	panic("must be overidden")
+}
+
+func (_ Base) Kind() Kind {
+	panic("must be overidden")
+}
+
+func (_ Base) Int() int64 {
+	panic("must be overidden")
+}
+
+func (_ Base) SetInt(int64) {
+	panic("must be overidden")
+}
+
+func (_ Base) Uint() uint64 {
+	panic("must be overidden")
+}
+
+func (_ Base) SetUint(uint64) {
+	panic("must be overidden")
+}
+
+func (_ Base) Fields() []Payload2 {
+	panic("must be overidden")
+}
+
+func (_ Base) NumField() int {
+	panic("must be overidden")
+}
+
+func (_ Base) Field(index int) Payload2 {
+	panic("must be overidden")
+}
+
+func (_ Base) Len() int {
+	panic("must be overidden")
+}
+
+func (_ Base) ElemKind() Kind {
+	panic("must be overidden")
+}
+
+func (_ Base) Elem(i int) Payload2 {
+	panic("must be overidden")
+}
+
+func (_ Base) IsNil() bool {
+	panic("must be overidden")
+}
+
+func (_ Base) SetNil() {
+	panic("must be overidden")
+}
+
+func (_ Base) OptElem() Payload2 {
+	panic("must be overidden")
+}
+
+func (_ Base) String() string {
+	panic("must be overidden")
+}
+
+func (_ Base) SetString(s string) {
+	panic("must be overidden")
+}
 
 type Payload2 interface {
 	// TODO explore combining size & alignement
@@ -175,23 +204,26 @@ type Payload2 interface {
 
 	Kind() Kind
 
-	// Int() only valid if Kind == int8, int16, etc.
 	Int() int64
+	SetInt(int64)
 
-	// Uint() only valid if Kind == uint8, uint16, etc.
 	Uint() uint64
+	SetUint(uint64)
 
-	// Fields only valid if Kind == Struct
-	Fields() []Payload2
-
-	FieldNum() int
-
+	NumField() int
 	Field(index int) Payload2
-}
 
-// TODO(pascallouis): We'd want to export a struct rather than an interface
-type Encoder interface {
-}
+	Len() int
+	ElemKind() Kind
+	Elem(i int) Payload2
+	// TODO more direct access for primitives
+	// ElemInt(i int) int64
+	// SetElemInt(i int, int64)
 
-// Assert that encoder implements the Encoder interface.
-var _ Encoder = &encoder{}
+	IsNil() bool
+	SetNil()
+	OptElem() Payload2
+
+	String() string
+	SetString(s string)
+}
