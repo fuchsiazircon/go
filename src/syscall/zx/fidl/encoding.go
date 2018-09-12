@@ -194,10 +194,12 @@ func (n *nestedTypeData) Unnest() *int {
 
 // FromTag derives metadata from data serialized into a golang struct field
 // tag.
-func (n *nestedTypeData) FromTag(tag reflect.StructTag) error {
+func (n *nestedTypeData) FromTag(tag reflect.StructTag) (bool, error) {
 	raw, ok := tag.Lookup("fidl")
 	if !ok {
-		return nil
+		return false, nil
+	} else if raw == "-" {
+		return true, nil
 	}
 	split := strings.Split(raw, ",")
 	if split[0] == "*" {
@@ -212,13 +214,13 @@ func (n *nestedTypeData) FromTag(tag reflect.StructTag) error {
 		}
 		i, err := strconv.ParseInt(e, 0, 64)
 		if err != nil {
-			return err
+			return false, err
 		}
 		val := int(i)
 		maxElems = append(maxElems, &val)
 	}
 	n.maxElems = maxElems
-	return nil
+	return false, nil
 }
 
 // align increases size such that size is aligned to bytes, and returns the new size.
@@ -348,10 +350,11 @@ func (e *encoder) marshalStructFields(t reflect.Type, v reflect.Value) error {
 			continue
 		}
 		var n nestedTypeData
-		if err := n.FromTag(f.Tag); err != nil {
+		if ignore, err := n.FromTag(f.Tag); err != nil {
 			return err
-		}
-		if err := e.marshal(f.Type, v.Field(i), n); err != nil {
+		} else if ignore {
+			continue
+		} else if err := e.marshal(f.Type, v.Field(i), n); err != nil {
 			return err
 		}
 	}
@@ -371,15 +374,18 @@ func (e *encoder) marshalUnion(t reflect.Type, v reflect.Value, alignment int) e
 	if fieldIndex >= t.NumField() {
 		return newValueError(ErrInvalidUnionTag, kind)
 	}
+	f := t.Field(fieldIndex)
+	var n nestedTypeData
+	if ignore, err := n.FromTag(f.Tag); err != nil {
+		return err
+	} else if ignore {
+		return nil
+	}
+
 	// Save the head for proper padding.
 	head := e.head
 	e.writeUint(kind, 4)
 
-	f := t.Field(fieldIndex)
-	var n nestedTypeData
-	if err := n.FromTag(f.Tag); err != nil {
-		return err
-	}
 	// Re-align to the union's alignment before writing its field.
 	e.head = align(e.head, alignment)
 	if err := e.marshal(f.Type, v.Field(fieldIndex), n); err != nil {
@@ -723,10 +729,11 @@ func (d *decoder) unmarshalStructFields(t reflect.Type, v reflect.Value) error {
 			continue
 		}
 		var n nestedTypeData
-		if err := n.FromTag(f.Tag); err != nil {
+		if ignore, err := n.FromTag(f.Tag); err != nil {
 			return err
-		}
-		if err := d.unmarshal(f.Type, v.Field(i), n); err != nil {
+		} else if ignore {
+			continue
+		} else if err := d.unmarshal(f.Type, v.Field(i), n); err != nil {
 			return err
 		}
 	}
@@ -752,9 +759,12 @@ func (d *decoder) unmarshalUnion(t reflect.Type, v reflect.Value, alignment int)
 
 	f := t.Field(fieldIndex)
 	var n nestedTypeData
-	if err := n.FromTag(f.Tag); err != nil {
+	if ignore, err := n.FromTag(f.Tag); err != nil {
 		return err
+	} else if ignore {
+		panic("bad: we should have ignored this before reading the kind")
 	}
+
 	d.head = align(d.head, alignment)
 	if err := d.unmarshal(f.Type, v.Field(fieldIndex), n); err != nil {
 		return err
