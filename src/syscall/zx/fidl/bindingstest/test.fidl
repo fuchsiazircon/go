@@ -4,6 +4,8 @@
 
 library bindingstest;
 
+using zx;
+
 struct TestSimple {
     int64 x;
 };
@@ -142,4 +144,18 @@ struct TestInterface1 {
     Test1? b;
     request<Test1> c;
     request<Test1>? d;
+};
+
+// examples from fuchsia world.
+
+const uint64 kMaxBuf = 8192;
+
+struct TestFuchsiaIoReadAtResponse {
+    zx.status s;
+    vector<uint8>:kMaxBuf data;
+};
+
+struct TestFuchsiaIoWriteAtRequest {
+    vector<uint8>:kMaxBuf data;
+    uint64 offset;
 };
