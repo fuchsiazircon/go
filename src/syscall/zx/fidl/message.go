@@ -54,6 +54,7 @@ type Payload interface {
 // that is, header and payload.
 func MarshalMessage(header *MessageHeader, s Payload, data []byte, handles []zx.Handle) (int, int, error) {
 	MarshalHeader(header, data[:MessageHeaderSize])
+	// TODO(pascallouis): switch to MarshalNew when ready.
 	nb, nh, err := Marshal(s, data[MessageHeaderSize:], handles[:])
 	return nb + MessageHeaderSize, nh, err
 }
@@ -64,5 +65,6 @@ func UnmarshalMessage(data []byte, handles []zx.Handle, header *MessageHeader, s
 	if err := UnmarshalHeader(data[:MessageHeaderSize], header); err != nil {
 		return err
 	}
+	// TODO(pascallouis): switch to MarshalNew when ready.
 	return Unmarshal(data[MessageHeaderSize:], handles[:], s)
 }
