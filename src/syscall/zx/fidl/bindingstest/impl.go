@@ -16,11 +16,10 @@ import (
 	_bindings "syscall/zx/fidl"
 )
 
-const (
-)
+const ()
 
 type TestSimple struct {
-	X int64
+	X int64 `fidl2:""`
 }
 
 // Implements Payload.
@@ -32,8 +31,9 @@ func (_ *TestSimple) InlineAlignment() int {
 func (_ *TestSimple) InlineSize() int {
 	return 8
 }
+
 type TestSimpleBool struct {
-	X bool
+	X bool `fidl2:""`
 }
 
 // Implements Payload.
@@ -45,10 +45,11 @@ func (_ *TestSimpleBool) InlineAlignment() int {
 func (_ *TestSimpleBool) InlineSize() int {
 	return 1
 }
+
 type TestAlignment1 struct {
-	X int8
-	Y int8
-	Z uint32
+	X int8   `fidl2:""`
+	Y int8   `fidl2:""`
+	Z uint32 `fidl2:""`
 }
 
 // Implements Payload.
@@ -60,16 +61,17 @@ func (_ *TestAlignment1) InlineAlignment() int {
 func (_ *TestAlignment1) InlineSize() int {
 	return 8
 }
+
 type TestAlignment2 struct {
-	A uint32
-	B uint32
-	C int8
-	D int8
-	E int8
-	F uint8
-	G uint32
-	H uint16
-	I uint16
+	A uint32 `fidl2:""`
+	B uint32 `fidl2:""`
+	C int8   `fidl2:""`
+	D int8   `fidl2:""`
+	E int8   `fidl2:""`
+	F uint8  `fidl2:""`
+	G uint32 `fidl2:""`
+	H uint16 `fidl2:""`
+	I uint16 `fidl2:""`
 }
 
 // Implements Payload.
@@ -81,8 +83,9 @@ func (_ *TestAlignment2) InlineAlignment() int {
 func (_ *TestAlignment2) InlineSize() int {
 	return 20
 }
+
 type TestFloat1 struct {
-	A float32
+	A float32 `fidl2:""`
 }
 
 // Implements Payload.
@@ -94,8 +97,9 @@ func (_ *TestFloat1) InlineAlignment() int {
 func (_ *TestFloat1) InlineSize() int {
 	return 4
 }
+
 type TestFloat2 struct {
-	A float64
+	A float64 `fidl2:""`
 }
 
 // Implements Payload.
@@ -107,11 +111,12 @@ func (_ *TestFloat2) InlineAlignment() int {
 func (_ *TestFloat2) InlineSize() int {
 	return 8
 }
+
 type TestFloat3 struct {
-	A float32
-	B float64
-	C uint64
-	D float32
+	A float32 `fidl2:""`
+	B float64 `fidl2:""`
+	C uint64  `fidl2:""`
+	D float32 `fidl2:""`
 }
 
 // Implements Payload.
@@ -123,8 +128,9 @@ func (_ *TestFloat3) InlineAlignment() int {
 func (_ *TestFloat3) InlineSize() int {
 	return 32
 }
+
 type TestArray1 struct {
-	A [5]int8
+	A [5]int8 `fidl2:"5"`
 }
 
 // Implements Payload.
@@ -136,9 +142,10 @@ func (_ *TestArray1) InlineAlignment() int {
 func (_ *TestArray1) InlineSize() int {
 	return 5
 }
+
 type TestArray2 struct {
-	A float64
-	B [1]float32
+	A float64    `fidl2:""`
+	B [1]float32 `fidl2:""`
 }
 
 // Implements Payload.
@@ -150,10 +157,11 @@ func (_ *TestArray2) InlineAlignment() int {
 func (_ *TestArray2) InlineSize() int {
 	return 16
 }
+
 type TestArray3 struct {
-	A int32
-	B [3]uint16
-	C uint64
+	A int32     `fidl2:""`
+	B [3]uint16 `fidl2:""`
+	C uint64    `fidl2:""`
 }
 
 // Implements Payload.
@@ -165,8 +173,9 @@ func (_ *TestArray3) InlineAlignment() int {
 func (_ *TestArray3) InlineSize() int {
 	return 24
 }
+
 type TestArray4 struct {
-	A [9]bool
+	A [9]bool `fidl2:""`
 }
 
 // Implements Payload.
@@ -178,9 +187,10 @@ func (_ *TestArray4) InlineAlignment() int {
 func (_ *TestArray4) InlineSize() int {
 	return 9
 }
+
 type TestString1 struct {
-	A string
-	B *string
+	A string  `fidl2:""`
+	B *string `fidl2:""`
 }
 
 // Implements Payload.
@@ -192,8 +202,9 @@ func (_ *TestString1) InlineAlignment() int {
 func (_ *TestString1) InlineSize() int {
 	return 32
 }
+
 type TestString2 struct {
-	A [2]string
+	A [2]string `fidl2:""`
 }
 
 // Implements Payload.
@@ -205,9 +216,10 @@ func (_ *TestString2) InlineAlignment() int {
 func (_ *TestString2) InlineSize() int {
 	return 32
 }
+
 type TestString3 struct {
-	A [2]string `fidl:"4"`
-	B [2]*string `fidl:"4"`
+	A [2]string  `fidl2:"" fidl:"4"`
+	B [2]*string `fidl2:"" fidl:"4"`
 }
 
 // Implements Payload.
@@ -219,10 +231,11 @@ func (_ *TestString3) InlineAlignment() int {
 func (_ *TestString3) InlineSize() int {
 	return 64
 }
+
 type TestVector1 struct {
 	A []int8
 	B *[]int16
-	C []int32 `fidl:"2"`
+	C []int32  `fidl:"2"`
 	D *[]int64 `fidl:"2"`
 }
 
@@ -235,9 +248,10 @@ func (_ *TestVector1) InlineAlignment() int {
 func (_ *TestVector1) InlineSize() int {
 	return 64
 }
+
 type TestVector2 struct {
 	A [2][]int8
-	B [][]int8 `fidl:",2"`
+	B [][]int8    `fidl:",2"`
 	C []*[]string `fidl:"5,2,2"`
 }
 
@@ -250,6 +264,7 @@ func (_ *TestVector2) InlineAlignment() int {
 func (_ *TestVector2) InlineSize() int {
 	return 64
 }
+
 type TestStruct1 struct {
 	A TestSimple
 	B *TestSimple
@@ -264,6 +279,7 @@ func (_ *TestStruct1) InlineAlignment() int {
 func (_ *TestStruct1) InlineSize() int {
 	return 16
 }
+
 type TestStruct2 struct {
 	A TestArray1
 	B TestFloat1
@@ -280,6 +296,7 @@ func (_ *TestStruct2) InlineAlignment() int {
 func (_ *TestStruct2) InlineSize() int {
 	return 88
 }
+
 type TestUnion1 struct {
 	A Union1
 	B *Union1
@@ -294,6 +311,7 @@ func (_ *TestUnion1) InlineAlignment() int {
 func (_ *TestUnion1) InlineSize() int {
 	return 24
 }
+
 type TestUnion2 struct {
 	A []Union1
 	B []*Union1
@@ -308,6 +326,7 @@ func (_ *TestUnion2) InlineAlignment() int {
 func (_ *TestUnion2) InlineSize() int {
 	return 32
 }
+
 type TestHandle1 struct {
 	A _zx.Handle
 	B _zx.Handle `fidl:"*"`
@@ -324,9 +343,10 @@ func (_ *TestHandle1) InlineAlignment() int {
 func (_ *TestHandle1) InlineSize() int {
 	return 16
 }
+
 type TestHandle2 struct {
 	A []_zx.Handle `fidl:"1"`
-	B []_zx.VMO `fidl:"*,1"`
+	B []_zx.VMO    `fidl:"*,1"`
 }
 
 // Implements Payload.
@@ -338,6 +358,7 @@ func (_ *TestHandle2) InlineAlignment() int {
 func (_ *TestHandle2) InlineSize() int {
 	return 32
 }
+
 type TestInterface1 struct {
 	A Test1Interface
 	B Test1Interface `fidl:"*"`
@@ -354,7 +375,9 @@ func (_ *TestInterface1) InlineAlignment() int {
 func (_ *TestInterface1) InlineSize() int {
 	return 16
 }
+
 type Union1Tag uint32
+
 const (
 	Union1A Union1Tag = iota
 	Union1B Union1Tag = iota
@@ -365,10 +388,10 @@ const (
 // Union1 is a FIDL union.
 type Union1 struct {
 	Union1Tag `fidl:"tag"`
-	A [3]int8
-	B TestSimple
-	C *TestSimple
-	D float32
+	A         [3]int8
+	B         TestSimple
+	C         *TestSimple
+	D         float32
 }
 
 // Implements Payload.
@@ -404,10 +427,12 @@ func (u *Union1) SetD(d float32) {
 	u.Union1Tag = Union1D
 	u.D = d
 }
+
 const (
-	Test1EchoOrdinal uint32 = 10
+	Test1EchoOrdinal     uint32 = 10
 	Test1SurpriseOrdinal uint32 = 11
 )
+
 // Request for Echo.
 type Test1EchoRequest struct {
 	In *string
@@ -422,6 +447,7 @@ func (_ *Test1EchoRequest) InlineAlignment() int {
 func (_ *Test1EchoRequest) InlineSize() int {
 	return 16
 }
+
 // Response for Echo.
 type Test1EchoResponse struct {
 	Out *string
@@ -436,6 +462,7 @@ func (_ *Test1EchoResponse) InlineAlignment() int {
 func (_ *Test1EchoResponse) InlineSize() int {
 	return 16
 }
+
 // Request for Surprise.
 // Surprise has no request.
 // Response for Surprise.
