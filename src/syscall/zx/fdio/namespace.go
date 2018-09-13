@@ -27,77 +27,108 @@ func splitPath(path string) (name string, remaining string) {
 }
 
 type NS struct {
-	mu sync.Mutex
-	m  map[string]zx.Handle
+	mu   sync.Mutex
+	root *dir
 }
 
 func NewNS() *NS {
-	return &NS{m: make(map[string]zx.Handle)}
+	ns := &NS{}
+	vn := &vnode{}
+	ns.root = &dir{vn: vn, ns: ns}
+	return ns
 }
 
 func NewNSFromMap(m map[string]zx.Handle) (*NS, error) {
-	if m == nil {
-		return nil, zx.Error{Status: zx.ErrInvalidArgs, Text: "namespace.NewFromNSMAP"}
-	}
-	ns := &NS{m: make(map[string]zx.Handle)}
-	for k, v := range m {
-		ns.m[k] = v
+	ns := NewNS()
+	for path, h := range m {
+		err := ns.Bind(path, h)
+		if err != nil {
+			return nil, err
+		}
 	}
 	return ns, nil
 }
 
-func (ns *NS) Bind(p string, h zx.Handle) {
+func (ns *NS) Bind(path string, h zx.Handle) error {
+	if path == "" || path[0] != '/' {
+		return zx.Error{Status: zx.ErrBadPath, Text: "namespace.Bind"}
+	}
 	ns.mu.Lock()
-	ns.m[p] = h
-	ns.mu.Unlock()
+	defer ns.mu.Unlock()
+	if ns.root == nil || ns.root.vn == nil {
+		return zx.Error{Status: zx.ErrBadPath, Text: "namespace.Bind"}
+	}
+	vn := ns.root.vn
+	path = path[1:]
+	for path != "" {
+		name, remaining := splitPath(path)
+		vn = vn.getOrAddChild(name)
+		path = remaining
+	}
+	if vn.remote.IsValid() {
+		return zx.Error{Status: zx.ErrAlreadyExists, Text: "namespace.Bind"}
+	}
+	obj := (*io.ObjectInterface)(&fidl.Proxy{Channel: zx.Channel(h)})
+	vn.remote = Directory{Node: Node{Object: Object{obj}}}
+	return nil
 }
 
-func (ns *NS) Connect(p string, h zx.Handle) error {
-	if p[0] != '/' {
+func (ns *NS) ExportToMap() (map[string]zx.Handle, error) {
+	ns.mu.Lock()
+	defer ns.mu.Unlock()
+	if ns.root == nil || ns.root.vn == nil {
+		return nil, zx.Error{Status: zx.ErrNotFound, Text: "namespace.ExportToMap"}
+	}
+	m := make(map[string]zx.Handle)
+	ns.root.vn.exportToMap("/", m)
+	return m, nil
+}
+
+func (vn *vnode) exportToMap(path string, m map[string]zx.Handle) {
+	if vn.remote.IsValid() {
+		rh := vn.remote.Node.Object.Handles()
+		m[path] = rh[0]
+	}
+	if path == "/" {
+		// If we are root, avoid prepending two slashes.
+		path = ""
+	}
+	for vn = vn.child; vn != nil; vn = vn.next {
+		vn.exportToMap(path+"/"+vn.name, m)
+	}
+}
+
+func (ns *NS) Connect(path string, h zx.Handle) error {
+	if path[0] != '/' {
 		h.Close()
 		return zx.Error{Status: zx.ErrNotFound, Text: "namespace.Connect"}
 	}
-	node := p
-	for {
-		ns.mu.Lock()
-		svcHandle := ns.m[node]
-		ns.mu.Unlock()
-		if svcHandle.IsValid() {
-			rest := strings.TrimPrefix(p, node)
-			rest = strings.TrimPrefix(rest, "/")
-			return ServiceConnectAt(svcHandle, rest, h)
-		}
-		if node == "/" {
-			break
-		}
-		node = path.Dir(node)
+	path = path[1:]
+	ns.mu.Lock()
+	defer ns.mu.Unlock()
+	if ns.root == nil {
+		return zx.Error{Status: zx.ErrNotFound, Text: "namespace.Connect"}
 	}
+	vn, relp, isRemote, err := ns.root.getVnode(path)
+	if err != nil {
+		return err
+	}
+	if isRemote {
+		rh := vn.remote.Node.Object.Handles()
+		return ServiceConnectAt(rh[0], relp, h)
+	}
+	// A remote vnode is not found.
 	h.Close()
 	return zx.Error{Status: zx.ErrNotFound, Text: "namespace.Connect"}
 }
 
 func (ns *NS) OpenRoot() (FDIO, error) {
-	root := &vnode{}
 	ns.mu.Lock()
 	defer ns.mu.Unlock()
-	for path, h := range ns.m {
-		if path == "" || path[0] != '/' {
-			return nil, zx.Error{Status: zx.ErrBadPath, Text: "fdio.OpenRoot"}
-		}
-		vn := root
-		path = path[1:]
-		for path != "" {
-			name, remaining := splitPath(path)
-			vn = vn.getOrAddChild(name)
-			path = remaining
-		}
-		if vn.remote.IsValid() {
-			return nil, zx.Error{Status: zx.ErrAlreadyExists, Text: "fdio.OpenRoot"}
-		}
-		obj := (*io.ObjectInterface)(&fidl.Proxy{Channel: zx.Channel(h)})
-		vn.remote = Directory{Node: Node{Object: Object{obj}}}
+	if ns.root == nil {
+		return nil, zx.Error{Status: zx.ErrNotFound, Text: "namespace.OpenRoot"}
 	}
-	return &dir{root}, nil
+	return ns.root, nil
 }
 
 // vnode is a virtual node in the namespace "filesystem".
@@ -134,15 +165,20 @@ func (vn *vnode) getChild(name string) *vnode {
 // dir represents a directory in the namespace.
 type dir struct {
 	vn *vnode
+	ns *NS
 }
 
 // Handle returns the underlying handle as an untyped handle.
 func (d *dir) Handles() []zx.Handle {
+	d.ns.mu.Lock()
+	defer d.ns.mu.Unlock()
 	return d.vn.remote.Handles()
 }
 
 // Clone makes a clone of the dir, if possible.
 func (d *dir) Clone() (FDIO, error) {
+	d.ns.mu.Lock()
+	defer d.ns.mu.Unlock()
 	if !d.vn.remote.IsValid() {
 		return nil, zx.Error{Status: zx.ErrNotSupported, Text: "fdio.ns.dir"}
 	}
@@ -151,6 +187,11 @@ func (d *dir) Clone() (FDIO, error) {
 
 // Close closes the dir.
 func (d *dir) Close() error {
+	d.ns.mu.Lock()
+	defer d.ns.mu.Unlock()
+	if !d.vn.remote.IsValid() {
+		return nil
+	}
 	return d.vn.remote.Close()
 }
 
@@ -276,6 +317,8 @@ func (d *dir) getVnode(path string) (vn *vnode, rpath string, isRemote bool, err
 
 // Open implements FDIO for dir.
 func (d *dir) Open(pathname string, flags uint32, mode uint32) (FDIO, error) {
+	d.ns.mu.Lock()
+	defer d.ns.mu.Unlock()
 	vn, relp, isRemote, err := d.getVnode(pathname)
 	if err != nil {
 		return nil, err
@@ -283,7 +326,7 @@ func (d *dir) Open(pathname string, flags uint32, mode uint32) (FDIO, error) {
 	if isRemote {
 		return vn.remote.Open(relp, flags, mode)
 	}
-	return &dir{vn}, nil
+	return &dir{vn: vn, ns: d.ns}, nil
 }
 
 func (d *dir) openParent(pathname string) (FDIO, string, error) {

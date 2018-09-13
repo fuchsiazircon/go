@@ -73,6 +73,10 @@ go_test("go_dispatch_test") {
   gopackage = "syscall/zx/dispatch"
 }
 
+go_test("go_fdio_test") {
+  gopackage = "syscall/zx/fdio"
+}
+
 go_test("go_zxwait_test") {
   gopackage = "syscall/zx/zxwait"
 }
@@ -90,6 +94,7 @@ package("go_stdlib_tests") {
 
   deps = [
     ":go_dispatch_test",
+    ":go_fdio_test",
     ":go_os_test",
     ":go_net_test",
     ":go_zxwait_test",
@@ -98,6 +103,9 @@ package("go_stdlib_tests") {
   tests = [
     {
       name = "go_dispatch_test"
+    },
+    {
+      name = "go_fdio_test"
     },
     {
       name = "go_net_test"
