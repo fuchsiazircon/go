@@ -1034,37 +1034,6 @@ func (_ *FileGetVmoResponse) InlineAlignment() int {
 func (_ *FileGetVmoResponse) InlineSize() int {
 	return 8
 }
-// Request for GetVmoAt.
-type FileGetVmoAtRequest struct {
-	Flags uint32 
-	Offset uint64 
-	Length uint64 
-}
-
-// Implements Payload.
-func (_ *FileGetVmoAtRequest) InlineAlignment() int {
-	return 0
-}
-
-// Implements Payload.
-func (_ *FileGetVmoAtRequest) InlineSize() int {
-	return 24
-}
-// Response for GetVmoAt.
-type FileGetVmoAtResponse struct {
-	S _zx.Status 
-	Vmo _zx.VMO 
-}
-
-// Implements Payload.
-func (_ *FileGetVmoAtResponse) InlineAlignment() int {
-	return 0
-}
-
-// Implements Payload.
-func (_ *FileGetVmoAtResponse) InlineSize() int {
-	return 8
-}
 
 type FileInterface _bindings.Proxy
 
@@ -1142,17 +1111,6 @@ func (p *FileInterface) GetVmo(flags uint32) (_zx.Status, _zx.VMO, error) {
 	err := ((*_bindings.Proxy)(p)).Call(2181038089, &req_, &resp_)
 	return resp_.S, resp_.Vmo, err
 }
-func (p *FileInterface) GetVmoAt(flags uint32,offset uint64,length uint64) (_zx.Status, _zx.VMO, error) {
-	req_ := FileGetVmoAtRequest{
-		Flags: flags,
-		Offset: offset,
-		Length: length,
-	}
-	resp_ := FileGetVmoAtResponse{}
-	err := ((*_bindings.Proxy)(p)).Call(2181038090, &req_, &resp_)
-	return resp_.S, resp_.Vmo, err
-}
-
 // File server interface.
 type File interface {
 	Clone(flags uint32,object ObjectInterfaceRequest) error
@@ -1173,7 +1131,6 @@ type File interface {
 	GetFlags() (_zx.Status, uint32, error)
 	SetFlags(flags uint32) (_zx.Status, error)
 	GetVmo(flags uint32) (_zx.Status, _zx.VMO, error)
-	GetVmoAt(flags uint32,offset uint64,length uint64) (_zx.Status, _zx.VMO, error)
 }
 
 type FileInterfaceRequest _bindings.InterfaceRequest
@@ -1354,16 +1311,6 @@ func (s *FileStub) Dispatch(ord uint32, b_ []byte, h_ []_zx.Handle) (_bindings.P
 		}
 		out_ := FileGetVmoResponse{}
 		s, vmo, err_ := s.Impl.GetVmo(in_.Flags)
-		out_.S = s
-		out_.Vmo = vmo
-		return &out_, err_
-	case 2181038090:
-		in_ := FileGetVmoAtRequest{}
-		if err_ := _bindings.Unmarshal(b_, h_, &in_); err_ != nil {
-			return nil, err_
-		}
-		out_ := FileGetVmoAtResponse{}
-		s, vmo, err_ := s.Impl.GetVmoAt(in_.Flags,in_.Offset,in_.Length)
 		out_.S = s
 		out_.Vmo = vmo
 		return &out_, err_
