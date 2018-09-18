@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "3675f866_b6b9cd72",
+        "filename": "src/syscall/zx/fdio/pipe.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 119,
+      "author": {
+        "id": 30867
+      },
+      "writtenOn": "2018-09-18T23:48:13Z",
+      "side": 0,
+      "message": "In what conditions should we be returning EPIPE? In particular, I notice that Read doesn\u0027t agree with Write about whether it returns EOF or EPIPE -- it seems like we might take this opportunity to also clear up what we return and being consistent about it?",
+      "range": {
+        "startLine": 119,
+        "startChar": 3,
+        "endLine": 119,
+        "endChar": 21
+      },
+      "revId": "2e585e9e505907719efebac1363a43af400f9d8b",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    }
+  ]
+}
