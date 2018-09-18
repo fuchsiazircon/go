@@ -116,7 +116,6 @@ func (f *Pipe) Write(data []byte) (n int, err error) {
 		switch mxerr.Status {
 		case zx.ErrPeerClosed:
 			return 0, zx.EOF
-			return 0, zx.EPIPE
 		case zx.ErrShouldWait:
 			pending, err := f.Wait(zx.SignalSocketWritable|zx.SignalSocketPeerClosed, zx.TimensecInfinite)
 			if err != nil {
