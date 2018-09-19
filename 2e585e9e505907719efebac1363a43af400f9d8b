@@ -94,6 +94,30 @@
       "revId": "2e585e9e505907719efebac1363a43af400f9d8b",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "107e294a_1224e9ea",
+        "filename": "src/syscall/zx/fdio/pipe.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 119,
+      "author": {
+        "id": 5010
+      },
+      "writtenOn": "2018-09-19T20:27:25Z",
+      "side": 0,
+      "message": "The line 118 was introduced in https://fuchsia-review.googlesource.com/c/third_party/go/+/21537/2/src/syscall/mx/mxio/pipe/pipe.go#73\nAnd I think it is a typo.",
+      "parentUuid": "500295bc_2bb8e761",
+      "range": {
+        "startLine": 119,
+        "startChar": 3,
+        "endLine": 119,
+        "endChar": 21
+      },
+      "revId": "2e585e9e505907719efebac1363a43af400f9d8b",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
     }
   ]
 }
