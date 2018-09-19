@@ -46,6 +46,30 @@
       "revId": "2e585e9e505907719efebac1363a43af400f9d8b",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c20bd433_ca4a6f28",
+        "filename": "src/syscall/zx/fdio/pipe.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 119,
+      "author": {
+        "id": 30867
+      },
+      "writtenOn": "2018-09-19T17:46:43Z",
+      "side": 0,
+      "message": "Thanks for clearing that up!",
+      "parentUuid": "fdfca0c6_7724f7f9",
+      "range": {
+        "startLine": 119,
+        "startChar": 3,
+        "endLine": 119,
+        "endChar": 21
+      },
+      "revId": "2e585e9e505907719efebac1363a43af400f9d8b",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
     }
   ]
 }
