@@ -22,6 +22,30 @@
       "revId": "2e585e9e505907719efebac1363a43af400f9d8b",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "fdfca0c6_7724f7f9",
+        "filename": "src/syscall/zx/fdio/pipe.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 119,
+      "author": {
+        "id": 5010
+      },
+      "writtenOn": "2018-09-19T04:26:48Z",
+      "side": 0,
+      "message": "Looks like zx.EOF \u003d\u003d io.EOF and zx.EPIPE \u003d\u003d syscall.EPIPE.\nAnd Read and Write need to work differently according to this CL: https://fuchsia-review.googlesource.com/c/third_party/go/+/18239",
+      "parentUuid": "3675f866_b6b9cd72",
+      "range": {
+        "startLine": 119,
+        "startChar": 3,
+        "endLine": 119,
+        "endChar": 21
+      },
+      "revId": "2e585e9e505907719efebac1363a43af400f9d8b",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
     }
   ]
 }
