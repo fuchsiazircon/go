@@ -40,8 +40,8 @@ func (f *File) Close() error {
 func (f *File) read(data []byte, off int64) (int, error) {
 	ptr := 0
 	for ptr < len(data) {
-		bytesToRead := int(io.KMaxBuf)
-		if len(data)-ptr < int(io.KMaxBuf) {
+		bytesToRead := int(io.MaxBuf)
+		if len(data)-ptr < int(io.MaxBuf) {
 			bytesToRead = len(data) - ptr
 		}
 		var status zx.Status
@@ -88,8 +88,8 @@ func (f *File) ReadAt(data []byte, off int64) (int, error) {
 func (f *File) write(data []byte, off int64) (int, error) {
 	ptr := 0
 	for ptr < len(data) {
-		bytesToWrite := int(io.KMaxBuf)
-		if len(data)-ptr < int(io.KMaxBuf) {
+		bytesToWrite := int(io.MaxBuf)
+		if len(data)-ptr < int(io.MaxBuf) {
 			bytesToWrite = len(data) - ptr
 		}
 		var status zx.Status

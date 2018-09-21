@@ -14,42 +14,55 @@ import (
 )
 
 const (
-	KOpenRightReadable                 uint32 = 0x00000001
-	KOpenRightWritable                 uint32 = 0x00000002
-	KOpenRightAdmin                    uint32 = 0x00000004
-	KOpenFlagCreate                    uint32 = 0x00010000
-	KOpenFlagCreateIfAbsent            uint32 = 0x00020000
-	KOpenFlagTruncate                  uint32 = 0x00040000
-	KOpenFlagDirectory                 uint32 = 0x00080000
-	KOpenFlagAppend                    uint32 = 0x00100000
-	KOpenFlagNoRemote                  uint32 = 0x00200000
-	KOpenFlagNodeReference             uint32 = 0x00400000
-	KOpenFlagDescribe                  uint32 = 0x00800000
-	KOpenFlagStatus                    uint32 = 0x01000000
-	KModeProtectionMask                uint32 = 0x00FFF
-	KModeTypeMask                      uint32 = 0xFF000
-	KModeTypeDirectory                 uint32 = 0x04000
-	KModeTypeBlockDevice               uint32 = 0x06000
-	KModeTypeFile                      uint32 = 0x08000
-	KModeTypeSocket                    uint32 = 0x0C000
-	KModeTypeService                   uint32 = 0x10000
-	KMaxIoctlHandles                   uint64 = 2
-	KMaxBuf                            uint64 = 8192
-	KMaxPath                           uint64 = 4096
-	KMaxFileName                       uint64 = 255
-	KNodeAttributeFlagCreationTime     uint32 = 0x00000001
-	KNodeAttributeFlagModificationTime uint32 = 0x00000002
-	KVmoFlagRead                       uint32 = 0x00000001
-	KVmoFlagWrite                      uint32 = 0x00000002
-	KVmoFlagExec                       uint32 = 0x00000004
-	KVmoFlagPrivate                    uint32 = 0x00010000
-	KDirentTypeUnknown                 uint32 = 0
-	KDirentTypeDirectory               uint32 = 4
-	KDirentTypeBlockDevice             uint32 = 6
-	KDirentTypeFile                    uint32 = 8
-	KDirentTypeSocket                  uint32 = 12
-	KDirentTypeService                 uint32 = 16
-	KInoUnknown                        uint64 = 0xFFFFFFFFFFFFFFFF
+	OpenRightReadable                 uint32 = 0x00000001
+	OpenRightWritable                 uint32 = 0x00000002
+	OpenRightAdmin                    uint32 = 0x00000004
+	OpenFlagCreate                    uint32 = 0x00010000
+	OpenFlagCreateIfAbsent            uint32 = 0x00020000
+	OpenFlagTruncate                  uint32 = 0x00040000
+	OpenFlagDirectory                 uint32 = 0x00080000
+	OpenFlagAppend                    uint32 = 0x00100000
+	OpenFlagNoRemote                  uint32 = 0x00200000
+	OpenFlagNodeReference             uint32 = 0x00400000
+	OpenFlagDescribe                  uint32 = 0x00800000
+	OpenFlagStatus                    uint32 = 0x01000000
+	ModeProtectionMask                uint32 = 0x00FFF
+	ModeTypeMask                      uint32 = 0xFF000
+	ModeTypeDirectory                 uint32 = 0x04000
+	ModeTypeBlockDevice               uint32 = 0x06000
+	ModeTypeFile                      uint32 = 0x08000
+	ModeTypeSocket                    uint32 = 0x0C000
+	ModeTypeService                   uint32 = 0x10000
+	MaxIoctlHandles                   uint64 = 2
+	MaxBuf                            uint64 = 8192
+	MaxPath                           uint64 = 4096
+	MaxFilename                       uint64 = 255
+	NodeAttributeFlagCreationTime     uint32 = 0x00000001
+	NodeAttributeFlagModificationTime uint32 = 0x00000002
+	VmoFlagRead                       uint32 = 0x00000001
+	VmoFlagWrite                      uint32 = 0x00000002
+	VmoFlagExec                       uint32 = 0x00000004
+	VmoFlagPrivate                    uint32 = 0x00010000
+	DirentTypeUnknown                 uint32 = 0
+	DirentTypeDirectory               uint32 = 4
+	DirentTypeBlockDevice             uint32 = 6
+	DirentTypeFile                    uint32 = 8
+	DirentTypeSocket                  uint32 = 12
+	DirentTypeService                 uint32 = 16
+	InoUnknown                        uint64 = 0xFFFFFFFFFFFFFFFF
+	WatchEventDeleted                 uint8  = 0
+	WatchEventAdded                   uint8  = 1
+	WatchEventRemoved                 uint8  = 2
+	WatchEventExisting                uint8  = 3
+	WatchEventIdle                    uint8  = 4
+	WatchMaskDeleted                  uint32 = 0x00000001
+	WatchMaskAdded                    uint32 = 0x00000002
+	WatchMaskRemoved                  uint32 = 0x00000004
+	WatchMaskExisting                 uint32 = 0x00000008
+	WatchMaskIdle                     uint32 = 0x00000010
+	WatchMaskAll                      uint32 = 0x0000001F
+	MountCreateFlagReplace            uint32 = 0x00000001
+	MaxFsNameBuffer                   uint64 = 32
 )
 
 type SeekOrigin uint32
@@ -176,6 +189,45 @@ func (_ *NodeAttributes) InlineAlignment() int {
 // Implements Payload.
 func (_ *NodeAttributes) InlineSize() int {
 	return 56
+}
+
+type WatchedEvent struct {
+	Event uint8
+	Len   uint8
+	Name  []uint8 `fidl:"255"`
+}
+
+// Implements Payload.
+func (_ *WatchedEvent) InlineAlignment() int {
+	return 8
+}
+
+// Implements Payload.
+func (_ *WatchedEvent) InlineSize() int {
+	return 24
+}
+
+type FilesystemInfo struct {
+	TotalBytes      uint64
+	UsedBytes       uint64
+	TotalNodes      uint64
+	UsedNodes       uint64
+	FsId            uint64
+	BlockSize       uint32
+	MaxFilenameSize uint32
+	FsType          uint32
+	Padding         uint32
+	Name            [32]int8
+}
+
+// Implements Payload.
+func (_ *FilesystemInfo) InlineAlignment() int {
+	return 8
+}
+
+// Implements Payload.
+func (_ *FilesystemInfo) InlineSize() int {
+	return 88
 }
 
 type NodeInfoTag uint32
@@ -1511,6 +1563,81 @@ func (p *FileEventProxy) OnOpen(s _zx.Status, info *NodeInfo) error {
 }
 
 const (
+	DirectoryWatcherOnEventOrdinal uint32 = 2214592513
+)
+
+// Request for OnEvent.
+type DirectoryWatcherOnEventRequest struct {
+	Events []uint8 `fidl:"8192"`
+}
+
+// Implements Payload.
+func (_ *DirectoryWatcherOnEventRequest) InlineAlignment() int {
+	return 0
+}
+
+// Implements Payload.
+func (_ *DirectoryWatcherOnEventRequest) InlineSize() int {
+	return 16
+}
+
+// OnEvent has no response.
+
+type DirectoryWatcherInterface _bindings.Proxy
+
+func (p *DirectoryWatcherInterface) OnEvent(events []uint8) error {
+	req_ := DirectoryWatcherOnEventRequest{
+		Events: events,
+	}
+	err := ((*_bindings.Proxy)(p)).Send(DirectoryWatcherOnEventOrdinal, &req_)
+	return err
+}
+
+// DirectoryWatcher server interface.
+type DirectoryWatcher interface {
+	OnEvent(events []uint8) error
+}
+
+type DirectoryWatcherInterfaceRequest _bindings.InterfaceRequest
+
+func NewDirectoryWatcherInterfaceRequest() (DirectoryWatcherInterfaceRequest, *DirectoryWatcherInterface, error) {
+	req, cli, err := _bindings.NewInterfaceRequest()
+	return DirectoryWatcherInterfaceRequest(req), (*DirectoryWatcherInterface)(cli), err
+}
+
+type DirectoryWatcherStub struct {
+	Impl DirectoryWatcher
+}
+
+func (s *DirectoryWatcherStub) Dispatch(ord uint32, b_ []byte, h_ []_zx.Handle) (_bindings.Payload, error) {
+	switch ord {
+	case DirectoryWatcherOnEventOrdinal:
+		in_ := DirectoryWatcherOnEventRequest{}
+		if err_ := _bindings.Unmarshal(b_, h_, &in_); err_ != nil {
+			return nil, err_
+		}
+		err_ := s.Impl.OnEvent(in_.Events)
+		return nil, err_
+	}
+	return nil, _bindings.ErrUnknownOrdinal
+}
+
+type DirectoryWatcherService struct {
+	_bindings.BindingSet
+}
+
+func (s *DirectoryWatcherService) Add(impl DirectoryWatcher, c _zx.Channel, onError func(error)) (_bindings.BindingKey, error) {
+	return s.BindingSet.Add(&DirectoryWatcherStub{Impl: impl}, c, onError)
+}
+
+func (s *DirectoryWatcherService) EventProxyFor(key _bindings.BindingKey) (*DirectoryWatcherEventProxy, bool) {
+	pxy, err := s.BindingSet.ProxyFor(key)
+	return (*DirectoryWatcherEventProxy)(pxy), err
+}
+
+type DirectoryWatcherEventProxy _bindings.Proxy
+
+const (
 	DirectoryCloneOrdinal       uint32 = 2147483649
 	DirectoryCloseOrdinal       uint32 = 2147483650
 	DirectoryDescribeOrdinal    uint32 = 2147483654
@@ -1526,6 +1653,7 @@ const (
 	DirectoryGetTokenOrdinal    uint32 = 2197815301
 	DirectoryRenameOrdinal      uint32 = 2197815302
 	DirectoryLinkOrdinal        uint32 = 2197815303
+	DirectoryWatchOrdinal       uint32 = 2197815304
 )
 
 // Request for Clone.
@@ -1949,6 +2077,38 @@ func (_ *DirectoryLinkResponse) InlineSize() int {
 	return 4
 }
 
+// Request for Watch.
+type DirectoryWatchRequest struct {
+	Mask    uint32
+	Options uint32
+	Watcher _zx.Channel
+}
+
+// Implements Payload.
+func (_ *DirectoryWatchRequest) InlineAlignment() int {
+	return 0
+}
+
+// Implements Payload.
+func (_ *DirectoryWatchRequest) InlineSize() int {
+	return 12
+}
+
+// Response for Watch.
+type DirectoryWatchResponse struct {
+	S _zx.Status
+}
+
+// Implements Payload.
+func (_ *DirectoryWatchResponse) InlineAlignment() int {
+	return 0
+}
+
+// Implements Payload.
+func (_ *DirectoryWatchResponse) InlineSize() int {
+	return 4
+}
+
 type DirectoryInterface _bindings.Proxy
 
 func (p *DirectoryInterface) Clone(flags uint32, object NodeInterfaceRequest) error {
@@ -2066,6 +2226,16 @@ func (p *DirectoryInterface) Link(src string, dstParentToken _zx.Handle, dst str
 	err := ((*_bindings.Proxy)(p)).Call(DirectoryLinkOrdinal, &req_, &resp_)
 	return resp_.S, err
 }
+func (p *DirectoryInterface) Watch(mask uint32, options uint32, watcher _zx.Channel) (_zx.Status, error) {
+	req_ := DirectoryWatchRequest{
+		Mask:    mask,
+		Options: options,
+		Watcher: watcher,
+	}
+	resp_ := DirectoryWatchResponse{}
+	err := ((*_bindings.Proxy)(p)).Call(DirectoryWatchOrdinal, &req_, &resp_)
+	return resp_.S, err
+}
 
 // Directory server interface.
 type Directory interface {
@@ -2083,6 +2253,7 @@ type Directory interface {
 	GetToken() (_zx.Status, _zx.Handle, error)
 	Rename(src string, dstParentToken _zx.Handle, dst string) (_zx.Status, error)
 	Link(src string, dstParentToken _zx.Handle, dst string) (_zx.Status, error)
+	Watch(mask uint32, options uint32, watcher _zx.Channel) (_zx.Status, error)
 }
 
 type DirectoryInterfaceRequest _bindings.InterfaceRequest
@@ -2225,6 +2396,15 @@ func (s *DirectoryStub) Dispatch(ord uint32, b_ []byte, h_ []_zx.Handle) (_bindi
 		s, err_ := s.Impl.Link(in_.Src, in_.DstParentToken, in_.Dst)
 		out_.S = s
 		return &out_, err_
+	case DirectoryWatchOrdinal:
+		in_ := DirectoryWatchRequest{}
+		if err_ := _bindings.Unmarshal(b_, h_, &in_); err_ != nil {
+			return nil, err_
+		}
+		out_ := DirectoryWatchResponse{}
+		s, err_ := s.Impl.Watch(in_.Mask, in_.Options, in_.Watcher)
+		out_.S = s
+		return &out_, err_
 	}
 	return nil, _bindings.ErrUnknownOrdinal
 }
@@ -2250,4 +2430,1091 @@ func (p *DirectoryEventProxy) OnOpen(s _zx.Status, info *NodeInfo) error {
 		Info: info,
 	}
 	return ((*_bindings.Proxy)(p)).Send(DirectoryOnOpenOrdinal, &event_)
+}
+
+const (
+	DirectoryAdminCloneOrdinal           uint32 = 2147483649
+	DirectoryAdminCloseOrdinal           uint32 = 2147483650
+	DirectoryAdminDescribeOrdinal        uint32 = 2147483654
+	DirectoryAdminOnOpenOrdinal          uint32 = 2147483655
+	DirectoryAdminSyncOrdinal            uint32 = 2164260865
+	DirectoryAdminGetAttrOrdinal         uint32 = 2164260866
+	DirectoryAdminSetAttrOrdinal         uint32 = 2164260867
+	DirectoryAdminIoctlOrdinal           uint32 = 2164260868
+	DirectoryAdminOpenOrdinal            uint32 = 2197815297
+	DirectoryAdminUnlinkOrdinal          uint32 = 2197815298
+	DirectoryAdminReadDirentsOrdinal     uint32 = 2197815299
+	DirectoryAdminRewindOrdinal          uint32 = 2197815300
+	DirectoryAdminGetTokenOrdinal        uint32 = 2197815301
+	DirectoryAdminRenameOrdinal          uint32 = 2197815302
+	DirectoryAdminLinkOrdinal            uint32 = 2197815303
+	DirectoryAdminWatchOrdinal           uint32 = 2197815304
+	DirectoryAdminMountOrdinal           uint32 = 2231369729
+	DirectoryAdminMountAndCreateOrdinal  uint32 = 2231369730
+	DirectoryAdminUnmountOrdinal         uint32 = 2231369731
+	DirectoryAdminUnmountNodeOrdinal     uint32 = 2231369732
+	DirectoryAdminQueryFilesystemOrdinal uint32 = 2231369733
+	DirectoryAdminGetDevicePathOrdinal   uint32 = 2231369734
+)
+
+// Request for Clone.
+type DirectoryAdminCloneRequest struct {
+	Flags  uint32
+	Object NodeInterfaceRequest
+}
+
+// Implements Payload.
+func (_ *DirectoryAdminCloneRequest) InlineAlignment() int {
+	return 0
+}
+
+// Implements Payload.
+func (_ *DirectoryAdminCloneRequest) InlineSize() int {
+	return 8
+}
+
+// Clone has no response.
+// Request for Close.
+type DirectoryAdminCloseRequest struct {
+}
+
+// Implements Payload.
+func (_ *DirectoryAdminCloseRequest) InlineAlignment() int {
+	return 0
+}
+
+// Implements Payload.
+func (_ *DirectoryAdminCloseRequest) InlineSize() int {
+	return 0
+}
+
+// Response for Close.
+type DirectoryAdminCloseResponse struct {
+	S _zx.Status
+}
+
+// Implements Payload.
+func (_ *DirectoryAdminCloseResponse) InlineAlignment() int {
+	return 0
+}
+
+// Implements Payload.
+func (_ *DirectoryAdminCloseResponse) InlineSize() int {
+	return 4
+}
+
+// Request for Describe.
+type DirectoryAdminDescribeRequest struct {
+}
+
+// Implements Payload.
+func (_ *DirectoryAdminDescribeRequest) InlineAlignment() int {
+	return 0
+}
+
+// Implements Payload.
+func (_ *DirectoryAdminDescribeRequest) InlineSize() int {
+	return 0
+}
+
+// Response for Describe.
+type DirectoryAdminDescribeResponse struct {
+	Info NodeInfo
+}
+
+// Implements Payload.
+func (_ *DirectoryAdminDescribeResponse) InlineAlignment() int {
+	return 0
+}
+
+// Implements Payload.
+func (_ *DirectoryAdminDescribeResponse) InlineSize() int {
+	return 32
+}
+
+// Request for OnOpen.
+// OnOpen has no request.
+// Response for OnOpen.
+type DirectoryAdminOnOpenResponse struct {
+	S    _zx.Status
+	Info *NodeInfo
+}
+
+// Implements Payload.
+func (_ *DirectoryAdminOnOpenResponse) InlineAlignment() int {
+	return 0
+}
+
+// Implements Payload.
+func (_ *DirectoryAdminOnOpenResponse) InlineSize() int {
+	return 16
+}
+
+// Request for Sync.
+type DirectoryAdminSyncRequest struct {
+}
+
+// Implements Payload.
+func (_ *DirectoryAdminSyncRequest) InlineAlignment() int {
+	return 0
+}
+
+// Implements Payload.
+func (_ *DirectoryAdminSyncRequest) InlineSize() int {
+	return 0
+}
+
+// Response for Sync.
+type DirectoryAdminSyncResponse struct {
+	S _zx.Status
+}
+
+// Implements Payload.
+func (_ *DirectoryAdminSyncResponse) InlineAlignment() int {
+	return 0
+}
+
+// Implements Payload.
+func (_ *DirectoryAdminSyncResponse) InlineSize() int {
+	return 4
+}
+
+// Request for GetAttr.
+type DirectoryAdminGetAttrRequest struct {
+}
+
+// Implements Payload.
+func (_ *DirectoryAdminGetAttrRequest) InlineAlignment() int {
+	return 0
+}
+
+// Implements Payload.
+func (_ *DirectoryAdminGetAttrRequest) InlineSize() int {
+	return 0
+}
+
+// Response for GetAttr.
+type DirectoryAdminGetAttrResponse struct {
+	S          _zx.Status
+	Attributes NodeAttributes
+}
+
+// Implements Payload.
+func (_ *DirectoryAdminGetAttrResponse) InlineAlignment() int {
+	return 0
+}
+
+// Implements Payload.
+func (_ *DirectoryAdminGetAttrResponse) InlineSize() int {
+	return 64
+}
+
+// Request for SetAttr.
+type DirectoryAdminSetAttrRequest struct {
+	Flags      uint32
+	Attributes NodeAttributes
+}
+
+// Implements Payload.
+func (_ *DirectoryAdminSetAttrRequest) InlineAlignment() int {
+	return 0
+}
+
+// Implements Payload.
+func (_ *DirectoryAdminSetAttrRequest) InlineSize() int {
+	return 64
+}
+
+// Response for SetAttr.
+type DirectoryAdminSetAttrResponse struct {
+	S _zx.Status
+}
+
+// Implements Payload.
+func (_ *DirectoryAdminSetAttrResponse) InlineAlignment() int {
+	return 0
+}
+
+// Implements Payload.
+func (_ *DirectoryAdminSetAttrResponse) InlineSize() int {
+	return 4
+}
+
+// Request for Ioctl.
+type DirectoryAdminIoctlRequest struct {
+	Opcode  uint32
+	MaxOut  uint64
+	Handles []_zx.Handle `fidl:"2"`
+	In      []uint8      `fidl:"8192"`
+}
+
+// Implements Payload.
+func (_ *DirectoryAdminIoctlRequest) InlineAlignment() int {
+	return 0
+}
+
+// Implements Payload.
+func (_ *DirectoryAdminIoctlRequest) InlineSize() int {
+	return 48
+}
+
+// Response for Ioctl.
+type DirectoryAdminIoctlResponse struct {
+	S       _zx.Status
+	Handles []_zx.Handle `fidl:"2"`
+	Out     []uint8      `fidl:"8192"`
+}
+
+// Implements Payload.
+func (_ *DirectoryAdminIoctlResponse) InlineAlignment() int {
+	return 0
+}
+
+// Implements Payload.
+func (_ *DirectoryAdminIoctlResponse) InlineSize() int {
+	return 40
+}
+
+// Request for Open.
+type DirectoryAdminOpenRequest struct {
+	Flags  uint32
+	Mode   uint32
+	Path   string `fidl:"4096"`
+	Object NodeInterfaceRequest
+}
+
+// Implements Payload.
+func (_ *DirectoryAdminOpenRequest) InlineAlignment() int {
+	return 0
+}
+
+// Implements Payload.
+func (_ *DirectoryAdminOpenRequest) InlineSize() int {
+	return 32
+}
+
+// Open has no response.
+// Request for Unlink.
+type DirectoryAdminUnlinkRequest struct {
+	Path string `fidl:"4096"`
+}
+
+// Implements Payload.
+func (_ *DirectoryAdminUnlinkRequest) InlineAlignment() int {
+	return 0
+}
+
+// Implements Payload.
+func (_ *DirectoryAdminUnlinkRequest) InlineSize() int {
+	return 16
+}
+
+// Response for Unlink.
+type DirectoryAdminUnlinkResponse struct {
+	S _zx.Status
+}
+
+// Implements Payload.
+func (_ *DirectoryAdminUnlinkResponse) InlineAlignment() int {
+	return 0
+}
+
+// Implements Payload.
+func (_ *DirectoryAdminUnlinkResponse) InlineSize() int {
+	return 4
+}
+
+// Request for ReadDirents.
+type DirectoryAdminReadDirentsRequest struct {
+	MaxOut uint64
+}
+
+// Implements Payload.
+func (_ *DirectoryAdminReadDirentsRequest) InlineAlignment() int {
+	return 0
+}
+
+// Implements Payload.
+func (_ *DirectoryAdminReadDirentsRequest) InlineSize() int {
+	return 8
+}
+
+// Response for ReadDirents.
+type DirectoryAdminReadDirentsResponse struct {
+	S       _zx.Status
+	Dirents []uint8 `fidl:"8192"`
+}
+
+// Implements Payload.
+func (_ *DirectoryAdminReadDirentsResponse) InlineAlignment() int {
+	return 0
+}
+
+// Implements Payload.
+func (_ *DirectoryAdminReadDirentsResponse) InlineSize() int {
+	return 24
+}
+
+// Request for Rewind.
+type DirectoryAdminRewindRequest struct {
+}
+
+// Implements Payload.
+func (_ *DirectoryAdminRewindRequest) InlineAlignment() int {
+	return 0
+}
+
+// Implements Payload.
+func (_ *DirectoryAdminRewindRequest) InlineSize() int {
+	return 0
+}
+
+// Response for Rewind.
+type DirectoryAdminRewindResponse struct {
+	S _zx.Status
+}
+
+// Implements Payload.
+func (_ *DirectoryAdminRewindResponse) InlineAlignment() int {
+	return 0
+}
+
+// Implements Payload.
+func (_ *DirectoryAdminRewindResponse) InlineSize() int {
+	return 4
+}
+
+// Request for GetToken.
+type DirectoryAdminGetTokenRequest struct {
+}
+
+// Implements Payload.
+func (_ *DirectoryAdminGetTokenRequest) InlineAlignment() int {
+	return 0
+}
+
+// Implements Payload.
+func (_ *DirectoryAdminGetTokenRequest) InlineSize() int {
+	return 0
+}
+
+// Response for GetToken.
+type DirectoryAdminGetTokenResponse struct {
+	S     _zx.Status
+	Token _zx.Handle `fidl:"*"`
+}
+
+// Implements Payload.
+func (_ *DirectoryAdminGetTokenResponse) InlineAlignment() int {
+	return 0
+}
+
+// Implements Payload.
+func (_ *DirectoryAdminGetTokenResponse) InlineSize() int {
+	return 8
+}
+
+// Request for Rename.
+type DirectoryAdminRenameRequest struct {
+	Src            string `fidl:"4096"`
+	DstParentToken _zx.Handle
+	Dst            string `fidl:"4096"`
+}
+
+// Implements Payload.
+func (_ *DirectoryAdminRenameRequest) InlineAlignment() int {
+	return 0
+}
+
+// Implements Payload.
+func (_ *DirectoryAdminRenameRequest) InlineSize() int {
+	return 40
+}
+
+// Response for Rename.
+type DirectoryAdminRenameResponse struct {
+	S _zx.Status
+}
+
+// Implements Payload.
+func (_ *DirectoryAdminRenameResponse) InlineAlignment() int {
+	return 0
+}
+
+// Implements Payload.
+func (_ *DirectoryAdminRenameResponse) InlineSize() int {
+	return 4
+}
+
+// Request for Link.
+type DirectoryAdminLinkRequest struct {
+	Src            string `fidl:"4096"`
+	DstParentToken _zx.Handle
+	Dst            string `fidl:"4096"`
+}
+
+// Implements Payload.
+func (_ *DirectoryAdminLinkRequest) InlineAlignment() int {
+	return 0
+}
+
+// Implements Payload.
+func (_ *DirectoryAdminLinkRequest) InlineSize() int {
+	return 40
+}
+
+// Response for Link.
+type DirectoryAdminLinkResponse struct {
+	S _zx.Status
+}
+
+// Implements Payload.
+func (_ *DirectoryAdminLinkResponse) InlineAlignment() int {
+	return 0
+}
+
+// Implements Payload.
+func (_ *DirectoryAdminLinkResponse) InlineSize() int {
+	return 4
+}
+
+// Request for Watch.
+type DirectoryAdminWatchRequest struct {
+	Mask    uint32
+	Options uint32
+	Watcher _zx.Channel
+}
+
+// Implements Payload.
+func (_ *DirectoryAdminWatchRequest) InlineAlignment() int {
+	return 0
+}
+
+// Implements Payload.
+func (_ *DirectoryAdminWatchRequest) InlineSize() int {
+	return 12
+}
+
+// Response for Watch.
+type DirectoryAdminWatchResponse struct {
+	S _zx.Status
+}
+
+// Implements Payload.
+func (_ *DirectoryAdminWatchResponse) InlineAlignment() int {
+	return 0
+}
+
+// Implements Payload.
+func (_ *DirectoryAdminWatchResponse) InlineSize() int {
+	return 4
+}
+
+// Request for Mount.
+type DirectoryAdminMountRequest struct {
+	Remote DirectoryInterface
+}
+
+// Implements Payload.
+func (_ *DirectoryAdminMountRequest) InlineAlignment() int {
+	return 0
+}
+
+// Implements Payload.
+func (_ *DirectoryAdminMountRequest) InlineSize() int {
+	return 4
+}
+
+// Response for Mount.
+type DirectoryAdminMountResponse struct {
+	S _zx.Status
+}
+
+// Implements Payload.
+func (_ *DirectoryAdminMountResponse) InlineAlignment() int {
+	return 0
+}
+
+// Implements Payload.
+func (_ *DirectoryAdminMountResponse) InlineSize() int {
+	return 4
+}
+
+// Request for MountAndCreate.
+type DirectoryAdminMountAndCreateRequest struct {
+	Remote DirectoryInterface
+	Name   string `fidl:"255"`
+	Flags  uint32
+}
+
+// Implements Payload.
+func (_ *DirectoryAdminMountAndCreateRequest) InlineAlignment() int {
+	return 0
+}
+
+// Implements Payload.
+func (_ *DirectoryAdminMountAndCreateRequest) InlineSize() int {
+	return 32
+}
+
+// Response for MountAndCreate.
+type DirectoryAdminMountAndCreateResponse struct {
+	S _zx.Status
+}
+
+// Implements Payload.
+func (_ *DirectoryAdminMountAndCreateResponse) InlineAlignment() int {
+	return 0
+}
+
+// Implements Payload.
+func (_ *DirectoryAdminMountAndCreateResponse) InlineSize() int {
+	return 4
+}
+
+// Request for Unmount.
+type DirectoryAdminUnmountRequest struct {
+}
+
+// Implements Payload.
+func (_ *DirectoryAdminUnmountRequest) InlineAlignment() int {
+	return 0
+}
+
+// Implements Payload.
+func (_ *DirectoryAdminUnmountRequest) InlineSize() int {
+	return 0
+}
+
+// Response for Unmount.
+type DirectoryAdminUnmountResponse struct {
+	S _zx.Status
+}
+
+// Implements Payload.
+func (_ *DirectoryAdminUnmountResponse) InlineAlignment() int {
+	return 0
+}
+
+// Implements Payload.
+func (_ *DirectoryAdminUnmountResponse) InlineSize() int {
+	return 4
+}
+
+// Request for UnmountNode.
+type DirectoryAdminUnmountNodeRequest struct {
+}
+
+// Implements Payload.
+func (_ *DirectoryAdminUnmountNodeRequest) InlineAlignment() int {
+	return 0
+}
+
+// Implements Payload.
+func (_ *DirectoryAdminUnmountNodeRequest) InlineSize() int {
+	return 0
+}
+
+// Response for UnmountNode.
+type DirectoryAdminUnmountNodeResponse struct {
+	S      _zx.Status
+	Remote DirectoryInterface `fidl:"*"`
+}
+
+// Implements Payload.
+func (_ *DirectoryAdminUnmountNodeResponse) InlineAlignment() int {
+	return 0
+}
+
+// Implements Payload.
+func (_ *DirectoryAdminUnmountNodeResponse) InlineSize() int {
+	return 8
+}
+
+// Request for QueryFilesystem.
+type DirectoryAdminQueryFilesystemRequest struct {
+}
+
+// Implements Payload.
+func (_ *DirectoryAdminQueryFilesystemRequest) InlineAlignment() int {
+	return 0
+}
+
+// Implements Payload.
+func (_ *DirectoryAdminQueryFilesystemRequest) InlineSize() int {
+	return 0
+}
+
+// Response for QueryFilesystem.
+type DirectoryAdminQueryFilesystemResponse struct {
+	S    _zx.Status
+	Info *FilesystemInfo
+}
+
+// Implements Payload.
+func (_ *DirectoryAdminQueryFilesystemResponse) InlineAlignment() int {
+	return 0
+}
+
+// Implements Payload.
+func (_ *DirectoryAdminQueryFilesystemResponse) InlineSize() int {
+	return 16
+}
+
+// Request for GetDevicePath.
+type DirectoryAdminGetDevicePathRequest struct {
+}
+
+// Implements Payload.
+func (_ *DirectoryAdminGetDevicePathRequest) InlineAlignment() int {
+	return 0
+}
+
+// Implements Payload.
+func (_ *DirectoryAdminGetDevicePathRequest) InlineSize() int {
+	return 0
+}
+
+// Response for GetDevicePath.
+type DirectoryAdminGetDevicePathResponse struct {
+	S    _zx.Status
+	Path *string `fidl:"4096"`
+}
+
+// Implements Payload.
+func (_ *DirectoryAdminGetDevicePathResponse) InlineAlignment() int {
+	return 0
+}
+
+// Implements Payload.
+func (_ *DirectoryAdminGetDevicePathResponse) InlineSize() int {
+	return 24
+}
+
+type DirectoryAdminInterface _bindings.Proxy
+
+func (p *DirectoryAdminInterface) Clone(flags uint32, object NodeInterfaceRequest) error {
+	req_ := DirectoryAdminCloneRequest{
+		Flags:  flags,
+		Object: object,
+	}
+	err := ((*_bindings.Proxy)(p)).Send(DirectoryAdminCloneOrdinal, &req_)
+	return err
+}
+func (p *DirectoryAdminInterface) Close() (_zx.Status, error) {
+	req_ := DirectoryAdminCloseRequest{}
+	resp_ := DirectoryAdminCloseResponse{}
+	err := ((*_bindings.Proxy)(p)).Call(DirectoryAdminCloseOrdinal, &req_, &resp_)
+	return resp_.S, err
+}
+func (p *DirectoryAdminInterface) Describe() (NodeInfo, error) {
+	req_ := DirectoryAdminDescribeRequest{}
+	resp_ := DirectoryAdminDescribeResponse{}
+	err := ((*_bindings.Proxy)(p)).Call(DirectoryAdminDescribeOrdinal, &req_, &resp_)
+	return resp_.Info, err
+}
+func (p *DirectoryAdminInterface) ExpectOnOpen() (_zx.Status, *NodeInfo, error) {
+	resp_ := DirectoryAdminOnOpenResponse{}
+	err := ((*_bindings.Proxy)(p)).Recv(DirectoryAdminOnOpenOrdinal, &resp_)
+	return resp_.S, resp_.Info, err
+}
+func (p *DirectoryAdminInterface) Sync() (_zx.Status, error) {
+	req_ := DirectoryAdminSyncRequest{}
+	resp_ := DirectoryAdminSyncResponse{}
+	err := ((*_bindings.Proxy)(p)).Call(DirectoryAdminSyncOrdinal, &req_, &resp_)
+	return resp_.S, err
+}
+func (p *DirectoryAdminInterface) GetAttr() (_zx.Status, NodeAttributes, error) {
+	req_ := DirectoryAdminGetAttrRequest{}
+	resp_ := DirectoryAdminGetAttrResponse{}
+	err := ((*_bindings.Proxy)(p)).Call(DirectoryAdminGetAttrOrdinal, &req_, &resp_)
+	return resp_.S, resp_.Attributes, err
+}
+func (p *DirectoryAdminInterface) SetAttr(flags uint32, attributes NodeAttributes) (_zx.Status, error) {
+	req_ := DirectoryAdminSetAttrRequest{
+		Flags:      flags,
+		Attributes: attributes,
+	}
+	resp_ := DirectoryAdminSetAttrResponse{}
+	err := ((*_bindings.Proxy)(p)).Call(DirectoryAdminSetAttrOrdinal, &req_, &resp_)
+	return resp_.S, err
+}
+func (p *DirectoryAdminInterface) Ioctl(opcode uint32, maxOut uint64, handles []_zx.Handle, in []uint8) (_zx.Status, []_zx.Handle, []uint8, error) {
+	req_ := DirectoryAdminIoctlRequest{
+		Opcode:  opcode,
+		MaxOut:  maxOut,
+		Handles: handles,
+		In:      in,
+	}
+	resp_ := DirectoryAdminIoctlResponse{}
+	err := ((*_bindings.Proxy)(p)).Call(DirectoryAdminIoctlOrdinal, &req_, &resp_)
+	return resp_.S, resp_.Handles, resp_.Out, err
+}
+func (p *DirectoryAdminInterface) Open(flags uint32, mode uint32, path string, object NodeInterfaceRequest) error {
+	req_ := DirectoryAdminOpenRequest{
+		Flags:  flags,
+		Mode:   mode,
+		Path:   path,
+		Object: object,
+	}
+	err := ((*_bindings.Proxy)(p)).Send(DirectoryAdminOpenOrdinal, &req_)
+	return err
+}
+func (p *DirectoryAdminInterface) Unlink(path string) (_zx.Status, error) {
+	req_ := DirectoryAdminUnlinkRequest{
+		Path: path,
+	}
+	resp_ := DirectoryAdminUnlinkResponse{}
+	err := ((*_bindings.Proxy)(p)).Call(DirectoryAdminUnlinkOrdinal, &req_, &resp_)
+	return resp_.S, err
+}
+func (p *DirectoryAdminInterface) ReadDirents(maxOut uint64) (_zx.Status, []uint8, error) {
+	req_ := DirectoryAdminReadDirentsRequest{
+		MaxOut: maxOut,
+	}
+	resp_ := DirectoryAdminReadDirentsResponse{}
+	err := ((*_bindings.Proxy)(p)).Call(DirectoryAdminReadDirentsOrdinal, &req_, &resp_)
+	return resp_.S, resp_.Dirents, err
+}
+func (p *DirectoryAdminInterface) Rewind() (_zx.Status, error) {
+	req_ := DirectoryAdminRewindRequest{}
+	resp_ := DirectoryAdminRewindResponse{}
+	err := ((*_bindings.Proxy)(p)).Call(DirectoryAdminRewindOrdinal, &req_, &resp_)
+	return resp_.S, err
+}
+func (p *DirectoryAdminInterface) GetToken() (_zx.Status, _zx.Handle, error) {
+	req_ := DirectoryAdminGetTokenRequest{}
+	resp_ := DirectoryAdminGetTokenResponse{}
+	err := ((*_bindings.Proxy)(p)).Call(DirectoryAdminGetTokenOrdinal, &req_, &resp_)
+	return resp_.S, resp_.Token, err
+}
+func (p *DirectoryAdminInterface) Rename(src string, dstParentToken _zx.Handle, dst string) (_zx.Status, error) {
+	req_ := DirectoryAdminRenameRequest{
+		Src:            src,
+		DstParentToken: dstParentToken,
+		Dst:            dst,
+	}
+	resp_ := DirectoryAdminRenameResponse{}
+	err := ((*_bindings.Proxy)(p)).Call(DirectoryAdminRenameOrdinal, &req_, &resp_)
+	return resp_.S, err
+}
+func (p *DirectoryAdminInterface) Link(src string, dstParentToken _zx.Handle, dst string) (_zx.Status, error) {
+	req_ := DirectoryAdminLinkRequest{
+		Src:            src,
+		DstParentToken: dstParentToken,
+		Dst:            dst,
+	}
+	resp_ := DirectoryAdminLinkResponse{}
+	err := ((*_bindings.Proxy)(p)).Call(DirectoryAdminLinkOrdinal, &req_, &resp_)
+	return resp_.S, err
+}
+func (p *DirectoryAdminInterface) Watch(mask uint32, options uint32, watcher _zx.Channel) (_zx.Status, error) {
+	req_ := DirectoryAdminWatchRequest{
+		Mask:    mask,
+		Options: options,
+		Watcher: watcher,
+	}
+	resp_ := DirectoryAdminWatchResponse{}
+	err := ((*_bindings.Proxy)(p)).Call(DirectoryAdminWatchOrdinal, &req_, &resp_)
+	return resp_.S, err
+}
+func (p *DirectoryAdminInterface) Mount(remote DirectoryInterface) (_zx.Status, error) {
+	req_ := DirectoryAdminMountRequest{
+		Remote: remote,
+	}
+	resp_ := DirectoryAdminMountResponse{}
+	err := ((*_bindings.Proxy)(p)).Call(DirectoryAdminMountOrdinal, &req_, &resp_)
+	return resp_.S, err
+}
+func (p *DirectoryAdminInterface) MountAndCreate(remote DirectoryInterface, name string, flags uint32) (_zx.Status, error) {
+	req_ := DirectoryAdminMountAndCreateRequest{
+		Remote: remote,
+		Name:   name,
+		Flags:  flags,
+	}
+	resp_ := DirectoryAdminMountAndCreateResponse{}
+	err := ((*_bindings.Proxy)(p)).Call(DirectoryAdminMountAndCreateOrdinal, &req_, &resp_)
+	return resp_.S, err
+}
+func (p *DirectoryAdminInterface) Unmount() (_zx.Status, error) {
+	req_ := DirectoryAdminUnmountRequest{}
+	resp_ := DirectoryAdminUnmountResponse{}
+	err := ((*_bindings.Proxy)(p)).Call(DirectoryAdminUnmountOrdinal, &req_, &resp_)
+	return resp_.S, err
+}
+func (p *DirectoryAdminInterface) UnmountNode() (_zx.Status, DirectoryInterface, error) {
+	req_ := DirectoryAdminUnmountNodeRequest{}
+	resp_ := DirectoryAdminUnmountNodeResponse{}
+	err := ((*_bindings.Proxy)(p)).Call(DirectoryAdminUnmountNodeOrdinal, &req_, &resp_)
+	return resp_.S, resp_.Remote, err
+}
+func (p *DirectoryAdminInterface) QueryFilesystem() (_zx.Status, *FilesystemInfo, error) {
+	req_ := DirectoryAdminQueryFilesystemRequest{}
+	resp_ := DirectoryAdminQueryFilesystemResponse{}
+	err := ((*_bindings.Proxy)(p)).Call(DirectoryAdminQueryFilesystemOrdinal, &req_, &resp_)
+	return resp_.S, resp_.Info, err
+}
+func (p *DirectoryAdminInterface) GetDevicePath() (_zx.Status, *string, error) {
+	req_ := DirectoryAdminGetDevicePathRequest{}
+	resp_ := DirectoryAdminGetDevicePathResponse{}
+	err := ((*_bindings.Proxy)(p)).Call(DirectoryAdminGetDevicePathOrdinal, &req_, &resp_)
+	return resp_.S, resp_.Path, err
+}
+
+// DirectoryAdmin server interface.
+type DirectoryAdmin interface {
+	Clone(flags uint32, object NodeInterfaceRequest) error
+	Close() (_zx.Status, error)
+	Describe() (NodeInfo, error)
+	Sync() (_zx.Status, error)
+	GetAttr() (_zx.Status, NodeAttributes, error)
+	SetAttr(flags uint32, attributes NodeAttributes) (_zx.Status, error)
+	Ioctl(opcode uint32, maxOut uint64, handles []_zx.Handle, in []uint8) (_zx.Status, []_zx.Handle, []uint8, error)
+	Open(flags uint32, mode uint32, path string, object NodeInterfaceRequest) error
+	Unlink(path string) (_zx.Status, error)
+	ReadDirents(maxOut uint64) (_zx.Status, []uint8, error)
+	Rewind() (_zx.Status, error)
+	GetToken() (_zx.Status, _zx.Handle, error)
+	Rename(src string, dstParentToken _zx.Handle, dst string) (_zx.Status, error)
+	Link(src string, dstParentToken _zx.Handle, dst string) (_zx.Status, error)
+	Watch(mask uint32, options uint32, watcher _zx.Channel) (_zx.Status, error)
+	Mount(remote DirectoryInterface) (_zx.Status, error)
+	MountAndCreate(remote DirectoryInterface, name string, flags uint32) (_zx.Status, error)
+	Unmount() (_zx.Status, error)
+	UnmountNode() (_zx.Status, DirectoryInterface, error)
+	QueryFilesystem() (_zx.Status, *FilesystemInfo, error)
+	GetDevicePath() (_zx.Status, *string, error)
+}
+
+type DirectoryAdminInterfaceRequest _bindings.InterfaceRequest
+
+func NewDirectoryAdminInterfaceRequest() (DirectoryAdminInterfaceRequest, *DirectoryAdminInterface, error) {
+	req, cli, err := _bindings.NewInterfaceRequest()
+	return DirectoryAdminInterfaceRequest(req), (*DirectoryAdminInterface)(cli), err
+}
+
+type DirectoryAdminStub struct {
+	Impl DirectoryAdmin
+}
+
+func (s *DirectoryAdminStub) Dispatch(ord uint32, b_ []byte, h_ []_zx.Handle) (_bindings.Payload, error) {
+	switch ord {
+	case DirectoryAdminCloneOrdinal:
+		in_ := DirectoryAdminCloneRequest{}
+		if err_ := _bindings.Unmarshal(b_, h_, &in_); err_ != nil {
+			return nil, err_
+		}
+		err_ := s.Impl.Clone(in_.Flags, in_.Object)
+		return nil, err_
+	case DirectoryAdminCloseOrdinal:
+		in_ := DirectoryAdminCloseRequest{}
+		if err_ := _bindings.Unmarshal(b_, h_, &in_); err_ != nil {
+			return nil, err_
+		}
+		out_ := DirectoryAdminCloseResponse{}
+		s, err_ := s.Impl.Close()
+		out_.S = s
+		return &out_, err_
+	case DirectoryAdminDescribeOrdinal:
+		in_ := DirectoryAdminDescribeRequest{}
+		if err_ := _bindings.Unmarshal(b_, h_, &in_); err_ != nil {
+			return nil, err_
+		}
+		out_ := DirectoryAdminDescribeResponse{}
+		info, err_ := s.Impl.Describe()
+		out_.Info = info
+		return &out_, err_
+	case DirectoryAdminSyncOrdinal:
+		in_ := DirectoryAdminSyncRequest{}
+		if err_ := _bindings.Unmarshal(b_, h_, &in_); err_ != nil {
+			return nil, err_
+		}
+		out_ := DirectoryAdminSyncResponse{}
+		s, err_ := s.Impl.Sync()
+		out_.S = s
+		return &out_, err_
+	case DirectoryAdminGetAttrOrdinal:
+		in_ := DirectoryAdminGetAttrRequest{}
+		if err_ := _bindings.Unmarshal(b_, h_, &in_); err_ != nil {
+			return nil, err_
+		}
+		out_ := DirectoryAdminGetAttrResponse{}
+		s, attributes, err_ := s.Impl.GetAttr()
+		out_.S = s
+		out_.Attributes = attributes
+		return &out_, err_
+	case DirectoryAdminSetAttrOrdinal:
+		in_ := DirectoryAdminSetAttrRequest{}
+		if err_ := _bindings.Unmarshal(b_, h_, &in_); err_ != nil {
+			return nil, err_
+		}
+		out_ := DirectoryAdminSetAttrResponse{}
+		s, err_ := s.Impl.SetAttr(in_.Flags, in_.Attributes)
+		out_.S = s
+		return &out_, err_
+	case DirectoryAdminIoctlOrdinal:
+		in_ := DirectoryAdminIoctlRequest{}
+		if err_ := _bindings.Unmarshal(b_, h_, &in_); err_ != nil {
+			return nil, err_
+		}
+		out_ := DirectoryAdminIoctlResponse{}
+		s, handles, out, err_ := s.Impl.Ioctl(in_.Opcode, in_.MaxOut, in_.Handles, in_.In)
+		out_.S = s
+		out_.Handles = handles
+		out_.Out = out
+		return &out_, err_
+	case DirectoryAdminOpenOrdinal:
+		in_ := DirectoryAdminOpenRequest{}
+		if err_ := _bindings.Unmarshal(b_, h_, &in_); err_ != nil {
+			return nil, err_
+		}
+		err_ := s.Impl.Open(in_.Flags, in_.Mode, in_.Path, in_.Object)
+		return nil, err_
+	case DirectoryAdminUnlinkOrdinal:
+		in_ := DirectoryAdminUnlinkRequest{}
+		if err_ := _bindings.Unmarshal(b_, h_, &in_); err_ != nil {
+			return nil, err_
+		}
+		out_ := DirectoryAdminUnlinkResponse{}
+		s, err_ := s.Impl.Unlink(in_.Path)
+		out_.S = s
+		return &out_, err_
+	case DirectoryAdminReadDirentsOrdinal:
+		in_ := DirectoryAdminReadDirentsRequest{}
+		if err_ := _bindings.Unmarshal(b_, h_, &in_); err_ != nil {
+			return nil, err_
+		}
+		out_ := DirectoryAdminReadDirentsResponse{}
+		s, dirents, err_ := s.Impl.ReadDirents(in_.MaxOut)
+		out_.S = s
+		out_.Dirents = dirents
+		return &out_, err_
+	case DirectoryAdminRewindOrdinal:
+		in_ := DirectoryAdminRewindRequest{}
+		if err_ := _bindings.Unmarshal(b_, h_, &in_); err_ != nil {
+			return nil, err_
+		}
+		out_ := DirectoryAdminRewindResponse{}
+		s, err_ := s.Impl.Rewind()
+		out_.S = s
+		return &out_, err_
+	case DirectoryAdminGetTokenOrdinal:
+		in_ := DirectoryAdminGetTokenRequest{}
+		if err_ := _bindings.Unmarshal(b_, h_, &in_); err_ != nil {
+			return nil, err_
+		}
+		out_ := DirectoryAdminGetTokenResponse{}
+		s, token, err_ := s.Impl.GetToken()
+		out_.S = s
+		out_.Token = token
+		return &out_, err_
+	case DirectoryAdminRenameOrdinal:
+		in_ := DirectoryAdminRenameRequest{}
+		if err_ := _bindings.Unmarshal(b_, h_, &in_); err_ != nil {
+			return nil, err_
+		}
+		out_ := DirectoryAdminRenameResponse{}
+		s, err_ := s.Impl.Rename(in_.Src, in_.DstParentToken, in_.Dst)
+		out_.S = s
+		return &out_, err_
+	case DirectoryAdminLinkOrdinal:
+		in_ := DirectoryAdminLinkRequest{}
+		if err_ := _bindings.Unmarshal(b_, h_, &in_); err_ != nil {
+			return nil, err_
+		}
+		out_ := DirectoryAdminLinkResponse{}
+		s, err_ := s.Impl.Link(in_.Src, in_.DstParentToken, in_.Dst)
+		out_.S = s
+		return &out_, err_
+	case DirectoryAdminWatchOrdinal:
+		in_ := DirectoryAdminWatchRequest{}
+		if err_ := _bindings.Unmarshal(b_, h_, &in_); err_ != nil {
+			return nil, err_
+		}
+		out_ := DirectoryAdminWatchResponse{}
+		s, err_ := s.Impl.Watch(in_.Mask, in_.Options, in_.Watcher)
+		out_.S = s
+		return &out_, err_
+	case DirectoryAdminMountOrdinal:
+		in_ := DirectoryAdminMountRequest{}
+		if err_ := _bindings.Unmarshal(b_, h_, &in_); err_ != nil {
+			return nil, err_
+		}
+		out_ := DirectoryAdminMountResponse{}
+		s, err_ := s.Impl.Mount(in_.Remote)
+		out_.S = s
+		return &out_, err_
+	case DirectoryAdminMountAndCreateOrdinal:
+		in_ := DirectoryAdminMountAndCreateRequest{}
+		if err_ := _bindings.Unmarshal(b_, h_, &in_); err_ != nil {
+			return nil, err_
+		}
+		out_ := DirectoryAdminMountAndCreateResponse{}
+		s, err_ := s.Impl.MountAndCreate(in_.Remote, in_.Name, in_.Flags)
+		out_.S = s
+		return &out_, err_
+	case DirectoryAdminUnmountOrdinal:
+		in_ := DirectoryAdminUnmountRequest{}
+		if err_ := _bindings.Unmarshal(b_, h_, &in_); err_ != nil {
+			return nil, err_
+		}
+		out_ := DirectoryAdminUnmountResponse{}
+		s, err_ := s.Impl.Unmount()
+		out_.S = s
+		return &out_, err_
+	case DirectoryAdminUnmountNodeOrdinal:
+		in_ := DirectoryAdminUnmountNodeRequest{}
+		if err_ := _bindings.Unmarshal(b_, h_, &in_); err_ != nil {
+			return nil, err_
+		}
+		out_ := DirectoryAdminUnmountNodeResponse{}
+		s, remote, err_ := s.Impl.UnmountNode()
+		out_.S = s
+		out_.Remote = remote
+		return &out_, err_
+	case DirectoryAdminQueryFilesystemOrdinal:
+		in_ := DirectoryAdminQueryFilesystemRequest{}
+		if err_ := _bindings.Unmarshal(b_, h_, &in_); err_ != nil {
+			return nil, err_
+		}
+		out_ := DirectoryAdminQueryFilesystemResponse{}
+		s, info, err_ := s.Impl.QueryFilesystem()
+		out_.S = s
+		out_.Info = info
+		return &out_, err_
+	case DirectoryAdminGetDevicePathOrdinal:
+		in_ := DirectoryAdminGetDevicePathRequest{}
+		if err_ := _bindings.Unmarshal(b_, h_, &in_); err_ != nil {
+			return nil, err_
+		}
+		out_ := DirectoryAdminGetDevicePathResponse{}
+		s, path, err_ := s.Impl.GetDevicePath()
+		out_.S = s
+		out_.Path = path
+		return &out_, err_
+	}
+	return nil, _bindings.ErrUnknownOrdinal
+}
+
+type DirectoryAdminService struct {
+	_bindings.BindingSet
+}
+
+func (s *DirectoryAdminService) Add(impl DirectoryAdmin, c _zx.Channel, onError func(error)) (_bindings.BindingKey, error) {
+	return s.BindingSet.Add(&DirectoryAdminStub{Impl: impl}, c, onError)
+}
+
+func (s *DirectoryAdminService) EventProxyFor(key _bindings.BindingKey) (*DirectoryAdminEventProxy, bool) {
+	pxy, err := s.BindingSet.ProxyFor(key)
+	return (*DirectoryAdminEventProxy)(pxy), err
+}
+
+type DirectoryAdminEventProxy _bindings.Proxy
+
+func (p *DirectoryAdminEventProxy) OnOpen(s _zx.Status, info *NodeInfo) error {
+	event_ := DirectoryAdminOnOpenResponse{
+		S:    s,
+		Info: info,
+	}
+	return ((*_bindings.Proxy)(p)).Send(DirectoryAdminOnOpenOrdinal, &event_)
 }

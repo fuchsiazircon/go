@@ -648,7 +648,7 @@ func UtimesNano(path string, ts []Timespec) (err error) {
 		return err
 	}
 	defer f.Close()
-	return f.SetAttr(fidlIo.KNodeAttributeFlagModificationTime, fidlIo.NodeAttributes{
+	return f.SetAttr(fidlIo.NodeAttributeFlagModificationTime, fidlIo.NodeAttributes{
 		ModificationTime: uint64(TimespecToNsec(ts[1])),
 	})
 }

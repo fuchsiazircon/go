@@ -55,7 +55,7 @@ func (f *VMOFile) GetAttr() (io.NodeAttributes, error) {
 	return io.NodeAttributes{
 		ContentSize: uint64(f.len),
 		StorageSize: uint64(f.len),
-		Mode: uint32(io.KModeTypeFile) | uint32(VtypeIRUSR),
+		Mode:        uint32(io.ModeTypeFile) | uint32(VtypeIRUSR),
 	}, nil
 }
 

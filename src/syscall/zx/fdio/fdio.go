@@ -75,7 +75,6 @@ const (
 const (
 	IoctlFamilyReserved = 0x00 // IOCTL_FAMILY_RESERVED
 	IoctlFamilyDevice   = 0x01 // IOCTL_FAMILY_DEVICE
-	IoctlFamilyVFS      = 0x02 // IOCTL_FAMILY_VFS
 	IoctlFamilyDMCTL    = 0x03 // IOCTL_FAMILY_DMCTL
 	IoctlFamilyTest     = 0x04 // IOCTL_FAMILY_TEST
 )
@@ -97,14 +96,6 @@ var IoctlDeviceGetTopoPath = IoctlNum(IoctlKindDefault, IoctlFamilyDevice, 4)
 var IoctlDeviceSync = IoctlNum(IoctlKindDefault, IoctlFamilyDevice, 6)
 var IoctlDeviceDebugSuspend = IoctlNum(IoctlKindDefault, IoctlFamilyDevice, 7)
 var IoctlDeviceDebugResume = IoctlNum(IoctlKindDefault, IoctlFamilyDevice, 8)
-
-var IoctlVFSMountFS = IoctlNum(IoctlKindSetHandle, IoctlFamilyVFS, 0)
-var IoctlVFSUnmountFS = IoctlNum(IoctlKindDefault, IoctlFamilyVFS, 1)
-var IoctlVFSUnmountNode = IoctlNum(IoctlKindGetHandle, IoctlFamilyVFS, 2)
-var IoctlVFSQueryFS = IoctlNum(IoctlKindDefault, IoctlFamilyVFS, 4)
-var IoctlVFSGetTokenFS = IoctlNum(IoctlKindGetHandle, IoctlFamilyVFS, 5)
-var IoctlVFSWatchDir = IoctlNum(IoctlKindSetHandle, IoctlFamilyVFS, 8)
-var IoctlVFSGetDevicePath = IoctlNum(IoctlKindDefault, IoctlFamilyVFS, 9)
 
 var IoctlPowerGetInfo = IoctlNum(IoctlKindDefault, IoctlFamilyPower, 1)
 var IoctlPowerGetBatteryInfo = IoctlNum(IoctlKindDefault, IoctlFamilyPower, 2)
@@ -147,23 +138,6 @@ type VFSWatchDirRequest struct {
 	Mask    uint32
 	Options uint32
 }
-
-const (
-	VFSWatchEventDeleted = iota
-	VFSWatchEventAdded
-	VFSWatchEventRemoved
-	VFSWatchEventExisting
-	VFSWatchEventIdle
-)
-
-const (
-	VFSWatchMaskDeleted = 1 << iota
-	VFSWatchMaskAdded
-	VFSWatchMaskRemoved
-	VFSWatchMaskExisting
-	VFSWatchMaskIdle
-	VFSWatchMaskAll = 0x1F
-)
 
 type Vnattr struct {
 	Valid      uint32

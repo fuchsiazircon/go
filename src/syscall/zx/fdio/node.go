@@ -76,7 +76,7 @@ func (n *Node) Clone() (FDIO, error) {
 	if err != nil {
 		return nil, err
 	}
-	if err := n.NodeInterface.Clone(io.KOpenFlagDescribe, req); err != nil {
+	if err := n.NodeInterface.Clone(io.OpenFlagDescribe, req); err != nil {
 		return nil, err
 	}
 	status, info, err := newNode.ExpectOnOpen()
