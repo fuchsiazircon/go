@@ -13,7 +13,7 @@ import (
 	"syscall/zx/io"
 )
 
-// Directory is a wrapper around a DirectoryInterface which implements FDIO.
+// Directory is a wrapper around a DirectoryAdminInterface which implements FDIO.
 type Directory struct {
 	Node
 }
@@ -29,8 +29,10 @@ func (d *Directory) getToken() (zx.Handle, error) {
 }
 
 // DirectoryInterface returns the underlying Directory FIDL interface.
-func (d *Directory) DirectoryInterface() *io.DirectoryInterface {
-	return (*io.DirectoryInterface)(d.Node.NodeInterface)
+// It lies a little, in the sense that it always returns a "DirectoryAdminInterface"
+// for convenience.
+func (d *Directory) DirectoryInterface() *io.DirectoryAdminInterface {
+	return (*io.DirectoryAdminInterface)(d.Node.NodeInterface)
 }
 
 // Close closes the Directory object.
@@ -51,7 +53,7 @@ func (d *Directory) Open(pathname string, flags uint32, mode uint32) (FDIO, erro
 	if err != nil {
 		return nil, err
 	}
-	err = d.DirectoryInterface().Open(flags|io.KOpenFlagDescribe, mode, pathname, req)
+	err = d.DirectoryInterface().Open(flags|io.OpenFlagDescribe, mode, pathname, req)
 	if err != nil {
 		return nil, err
 	}
@@ -66,7 +68,7 @@ func (d *Directory) Open(pathname string, flags uint32, mode uint32) (FDIO, erro
 
 func (d *Directory) openParent(pathname string) (FDIO, string, error) {
 	dirpath, name := path.Split(pathname)
-	parent, err := d.Open(path.Dir(dirpath), io.KOpenRightReadable, io.KOpenFlagDirectory)
+	parent, err := d.Open(path.Dir(dirpath), io.OpenRightReadable, io.OpenFlagDirectory)
 	if err != nil {
 		return nil, "", err
 	}

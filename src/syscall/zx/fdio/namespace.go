@@ -162,7 +162,7 @@ func (d *dir) Sync() error {
 // GetAttr implements FDIO for dir.
 func (d *dir) GetAttr() (io.NodeAttributes, error) {
 	return io.NodeAttributes{
-		Mode:      uint32(io.KModeTypeDirectory) | uint32(VtypeIRUSR),
+		Mode:      uint32(io.ModeTypeDirectory) | uint32(VtypeIRUSR),
 		Id:        1,
 		LinkCount: 1,
 	}, nil
@@ -288,7 +288,7 @@ func (d *dir) Open(pathname string, flags uint32, mode uint32) (FDIO, error) {
 
 func (d *dir) openParent(pathname string) (FDIO, string, error) {
 	dirpath, name := path.Split(pathname)
-	parent, err := d.Open(path.Dir(dirpath), io.KOpenRightReadable, io.KOpenFlagDirectory)
+	parent, err := d.Open(path.Dir(dirpath), io.OpenRightReadable, io.OpenFlagDirectory)
 	if err != nil {
 		return nil, "", err
 	}
