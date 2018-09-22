@@ -218,8 +218,6 @@ const (
 
 const (
 	HandleTypeRemote = 0x32
-	HandleTypePipe   = 0x33
-	HandleTypeEvent  = 0x34
 	HandleTypeLogger = 0x35
 	HandleTypeSocket = 0x36
 )

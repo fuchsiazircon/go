@@ -43,7 +43,7 @@ func transferFDIOFromCFD(fd int) (fdio.FDIO, error) {
 			}
 		}
 		return &fdio.File{Node: fdio.Node{node}}, nil
-	case fdio.HandleTypePipe:
+	case fdio.HandleTypeSocket:
 		if len(handles) > 1 {
 			for _, h := range handles[1:] {
 				h.Close()

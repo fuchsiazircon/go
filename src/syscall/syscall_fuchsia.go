@@ -387,7 +387,7 @@ func init() {
 		case fdio.HandleTypeRemote:
 			obj := (*fidlIo.NodeInterface)(&fidl.Proxy{Channel: zx.Channel(zx.StdioHandles[i][0])})
 			return &fdio.File{Node: fdio.Node{obj}}, nil
-		case fdio.HandleTypePipe:
+		case fdio.HandleTypeSocket:
 			return fdio.NewPipe(zx.Socket(zx.StdioHandles[i][0])), nil
 		case fdio.HandleTypeLogger:
 			return fdio.NewLogger(zx.Log(zx.StdioHandles[i][0])), nil

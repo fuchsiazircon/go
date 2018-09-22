@@ -61,7 +61,7 @@ func asLibfdioFD(f *File) (int, error) {
 	case *fdio.Node, *fdio.File, *fdio.Directory:
 		fdioType = fdio.HandleTypeRemote
 	case *fdio.Pipe:
-		fdioType = fdio.HandleTypePipe
+		fdioType = fdio.HandleTypeSocket
 	case *fdio.Logger:
 		fdioType = fdio.HandleTypeLogger
 	default:
