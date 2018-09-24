@@ -7,6 +7,8 @@
 
 package mxruntime
 
+import "syscall/zx"
+
 func getStartupHandle(info HandleInfo) zx.Handle {
 	panic("mxruntime.GetStartupHandle not implemented")
 }
