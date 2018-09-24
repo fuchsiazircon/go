@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "731b1098_ea9316d2",
+        "filename": "src/syscall/zx/fidl/fidl_test/encoding_new_test.go",
+        "patchSetId": 24
+      },
+      "lineNbr": 321,
+      "author": {
+        "id": 31168
+      },
+      "writtenOn": "2018-09-24T21:39:15Z",
+      "side": 1,
+      "message": "We check all combinations of Marshal/MarshalNew with Unmarshal/UnmarshalNew to ensure that the new code is compatible with the current code, and vice-versa.",
+      "revId": "e22ce60a17cc26f28248950a4cbec892dd15493b",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    }
+  ]
+}
