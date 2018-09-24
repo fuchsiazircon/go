@@ -20,12 +20,20 @@ type ValidationError interface {
 	Code() ErrorCode
 }
 
+// Assert that valueError and expectError both implement the ValidationError
+// interface.
+var _ = []ValidationError{
+	valueError{},
+	expectError{},
+}
+
 // ErrorCode represents a set of machine-readable error codes each ValidationError
 // has.
 type ErrorCode uint32
 
 const (
-	ErrUnknownOrdinal ErrorCode = iota
+	Invalid ErrorCode = iota
+	ErrUnknownOrdinal
 	ErrInvalidInlineType
 	ErrInvalidPointerType
 	ErrVectorTooLong
@@ -41,6 +49,32 @@ const (
 	ErrStructIsNotPayload
 	ErrInvalidUnionTag
 )
+
+var errorCodeNames = []string{
+	Invalid:                 "Invalid",
+	ErrUnknownOrdinal:       "ErrUnknownOrdinal",
+	ErrInvalidInlineType:    "ErrInvalidInlineType",
+	ErrInvalidPointerType:   "ErrInvalidPointerType",
+	ErrVectorTooLong:        "ErrVectorTooLong",
+	ErrStringTooLong:        "ErrStringTooLong",
+	ErrUnexpectedOrdinal:    "ErrUnexpectedOrdinal",
+	ErrUnexpectedNullHandle: "ErrUnexpectedNullHandle",
+	ErrUnexpectedNullRef:    "ErrUnexpectedNullRef",
+	ErrInvalidBoolValue:     "ErrInvalidBoolValue",
+	ErrNotEnoughHandles:     "ErrNotEnoughHandles",
+	ErrBadHandleEncoding:    "ErrBadHandleEncoding",
+	ErrBadRefEncoding:       "ErrBadRefEncoding",
+	ErrMessageTooSmall:      "ErrMessageTooSmall",
+	ErrStructIsNotPayload:   "ErrStructIsNotPayload",
+	ErrInvalidUnionTag:      "ErrInvalidUnionTag",
+}
+
+func (c ErrorCode) String() string {
+	if len(errorCodeNames) < int(c) {
+		return strconv.Itoa(int(c))
+	}
+	return errorCodeNames[int(c)]
+}
 
 // Error implements error for ErrorCode
 func (e ErrorCode) Error() string {
