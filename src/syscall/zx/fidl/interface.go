@@ -53,7 +53,7 @@ func (p Proxy) IsValid() bool {
 
 // Send sends the request payload over the channel with the specified ordinal
 // without a response.
-func (p *Proxy) Send(ordinal uint32, req Payload) error {
+func (p *Proxy) Send(ordinal uint32, req Message) error {
 	respb := messageBytesPool.Get().([]byte)
 	resph := messageHandlesPool.Get().([]zx.Handle)
 
@@ -75,7 +75,7 @@ func (p *Proxy) Send(ordinal uint32, req Payload) error {
 }
 
 // Recv waits for an event and writes the response into the response payload.
-func (p *Proxy) Recv(ordinal uint32, resp Payload) error {
+func (p *Proxy) Recv(ordinal uint32, resp Message) error {
 	respb := messageBytesPool.Get().([]byte)
 	resph := messageHandlesPool.Get().([]zx.Handle)
 
@@ -115,7 +115,7 @@ func (p *Proxy) Recv(ordinal uint32, resp Payload) error {
 // Call sends the request payload over the channel with the specified ordinal
 // and synchronously waits for a response. It then writes the response into the
 // response payload.
-func (p *Proxy) Call(ordinal uint32, req Payload, resp Payload) error {
+func (p *Proxy) Call(ordinal uint32, req Message, resp Message) error {
 	respb := messageBytesPool.Get().([]byte)
 	resph := messageHandlesPool.Get().([]zx.Handle)
 
@@ -159,5 +159,5 @@ type Stub interface {
 	// It also takes the data as bytes and transforms it into arguments usable by
 	// the method implementation. It then optionally returns a response if the
 	// method has a response.
-	Dispatch(ordinal uint32, bytes []byte, handles []zx.Handle) (Payload, error)
+	Dispatch(ordinal uint32, bytes []byte, handles []zx.Handle) (Message, error)
 }
