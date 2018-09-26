@@ -24,6 +24,9 @@ type FD struct {
 	// I/O poller.
 	pd pollDesc
 
+	// Semaphore signaled when file is closed.
+	csema uint32
+
 	// Whether this is a streaming descriptor, as opposed to a
 	// packet-based descriptor like a UDP socket.
 	IsStream bool
@@ -39,21 +42,42 @@ type FD struct {
 	isBlocking uint32
 }
 
+type errNotPollable struct{}
+
+func (e errNotPollable) Error() string { return "poll/fuchsia: fd is not pollable" }
+
 // Init initializes the FD. The Sysfd field should already be set.
 // This can be called multiple times on a single FD.
 // The net argument is a network name from the net package (e.g., "tcp"),
 // or "file".
 // Set pollable to true if fd should be managed by runtime netpoll.
 func (fd *FD) Init(net string, pollable bool) error {
+
 	// We don't actually care about the various network types.
 	if net == "file" {
 		fd.isFile = true
 	}
-	if !pollable {
+
+	hnds := syscall.FDIOForFD(fd.Sysfd).Handles()
+
+	if !pollable || len(hnds) == 0 {
 		fd.isBlocking = 1
-		return nil
+		return errNotPollable{}
 	}
+
+	// Note: CRITICAL HACK HERE.
+	// We update the Sysfd to be the poll Handle value for the duration of the
+	// pd.init() call, in order to have pd.fd set to the value of the Handle that
+	// needs to be polled. This is done to avoid a dependency from syscall ->
+	// runtime, because the fd table is in syscall.
+	sysfd := fd.Sysfd
+	fd.Sysfd = int(hnds[0])
+
 	err := fd.pd.init(fd)
+
+	// Undo hack immediately.
+	fd.Sysfd = sysfd
+
 	if err != nil {
 		fd.isBlocking = 1
 	}
@@ -75,8 +99,10 @@ func (fd *FD) destroy() error {
 	// Poller may want to unregister fd in readiness notification mechanism,
 	// so this must be executed before closing the fd.
 	fd.pd.close()
-
-	return close(fd)
+	err := close(fd)
+	fd.Sysfd = -1
+	runtime_Semrelease(&fd.csema)
+	return err
 }
 
 // Close closes the FD. The underlying file descriptor is closed by the
@@ -87,12 +113,12 @@ func (fd *FD) Close() error {
 	}
 
 	fd.pd.evict()
-	// Note: On other implementations, evict will unblock sibling refs, however,
-	// that can't be done yet here. Instead, we have to forcefully close the
-	// connection, sadly ahead of destroy, in order to unblock others.
-	err := close(fd)
 
-	fd.decref()
+	err := fd.decref()
+
+	if fd.isBlocking == 0 {
+		runtime_Semacquire(&fd.csema)
+	}
 
 	return err
 }
@@ -107,6 +133,22 @@ func (fd *FD) Shutdown(how int) error {
 	//return syscall.Shutdown(fd.Sysfd, how) // TODO
 }
 
+// SetBlocking puts the file into blocking mode.
+func (fd *FD) SetBlocking() error {
+	if err := fd.incref(); err != nil {
+		return err
+	}
+	defer fd.decref()
+	// Atomic store so that concurrent calls to SetBlocking
+	// do not cause a race condition. isBlocking only ever goes
+	// from 0 to 1 so there is no real race here.
+	atomic.StoreUint32(&fd.isBlocking, 1)
+	return syscall.SetNonblock(fd.Sysfd, false)
+}
+
+// maxRW isn't really important on Fuchsia, however, it is here to retain greater consistency between implementations.
+const maxRW = 1 << 30
+
 func (fd *FD) Read(p []byte) (int, error) {
 	if err := fd.readLock(); err != nil {
 		return 0, err
@@ -120,10 +162,22 @@ func (fd *FD) Read(p []byte) (int, error) {
 	if err := fd.pd.prepareRead(fd.isFile); err != nil {
 		return 0, err
 	}
-	// TODO: pollable() read
-	n, err := syscall.Read(fd.Sysfd, p)
-	err = fd.eofError(n, err)
-	return n, err
+	if fd.IsStream && len(p) > maxRW {
+		p = p[:maxRW]
+	}
+	for {
+		n, err := syscall.Read(fd.Sysfd, p)
+		if err != nil {
+			n = 0
+			if fdio.IsShouldWait(err) && fd.pd.pollable() {
+				if err = fd.pd.waitRead(fd.isFile); err == nil {
+					continue
+				}
+			}
+		}
+		err = fd.eofError(n, err)
+		return n, err
+	}
 }
 
 // Pread wraps the pread system call.
@@ -133,6 +187,9 @@ func (fd *FD) Pread(p []byte, off int64) (int, error) {
 	// Similarly, using the poller doesn't make sense for pread.
 	if err := fd.incref(); err != nil {
 		return 0, err
+	}
+	if fd.IsStream && len(p) > maxRW {
+		p = p[:maxRW]
 	}
 	n, err := syscall.Pread(fd.Sysfd, p, off)
 	if err != nil {
@@ -154,12 +211,21 @@ func (fd *FD) Write(p []byte) (int, error) {
 	}
 	var nn int
 	for {
-		n, err := syscall.Write(fd.Sysfd, p[nn:])
+		max := len(p)
+		if fd.IsStream && max-nn > maxRW {
+			max = nn + maxRW
+		}
+		n, err := syscall.Write(fd.Sysfd, p[nn:max])
 		if n > 0 {
 			nn += n
 		}
 		if nn == len(p) {
 			return nn, err
+		}
+		if fdio.IsShouldWait(err) && fd.pd.pollable() {
+			if err = fd.pd.waitWrite(fd.isFile); err == nil {
+				continue
+			}
 		}
 		if err != nil {
 			return nn, err
@@ -181,7 +247,11 @@ func (fd *FD) Pwrite(p []byte, off int64) (int, error) {
 	defer fd.decref()
 	var nn int
 	for {
-		n, err := syscall.Pwrite(fd.Sysfd, p[nn:], off+int64(nn))
+		max := len(p)
+		if fd.IsStream && max-nn > maxRW {
+			max = nn + maxRW
+		}
+		n, err := syscall.Pwrite(fd.Sysfd, p[nn:max], off+int64(nn))
 		if n > 0 {
 			nn += n
 		}
@@ -208,6 +278,8 @@ func (fd *FD) Accept() (newm fdio.FDIO, err error) {
 		return nil, err
 	}
 
+	// TODO(raggi): poller support
+
 	return syscall.Accept(fd.Sysfd)
 }
 
@@ -228,6 +300,9 @@ func (fd *FD) ReadDirent(buf []byte) (int, error) {
 		return 0, err
 	}
 	defer fd.decref()
+
+	// TODO(raggi): poller support
+
 	return syscall.ReadDirent(fd.Sysfd, buf)
 }
 
@@ -296,17 +371,4 @@ func (fd *FD) RawWrite(f func(uintptr) bool) error {
 			return err
 		}
 	}
-}
-
-// SetBlocking puts the file into blocking mode.
-func (fd *FD) SetBlocking() error {
-	if err := fd.incref(); err != nil {
-		return err
-	}
-	defer fd.decref()
-	// Atomic store so that concurrent calls to SetBlocking
-	// do not cause a race condition. isBlocking only ever goes
-	// from 0 to 1 so there is no real race here.
-	atomic.StoreUint32(&fd.isBlocking, 1)
-	return syscall.SetNonblock(fd.Sysfd, false)
 }

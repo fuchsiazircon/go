@@ -2,7 +2,7 @@
 // Use of this source code is governed by a BSD-style
 // license that can be found in the LICENSE file.
 
-// +build darwin dragonfly freebsd js,wasm linux nacl netbsd openbsd solaris windows
+// +build darwin dragonfly freebsd fuchsia js,wasm linux nacl netbsd openbsd solaris windows
 
 package runtime
 
@@ -167,7 +167,7 @@ func poll_runtime_pollWait(pd *pollDesc, mode int) int {
 		return err
 	}
 	// As for now only Solaris uses level-triggered IO.
-	if GOOS == "solaris" {
+	if GOOS == "solaris" || GOOS == "fuchsia" {
 		netpollarm(pd, mode)
 	}
 	for !netpollblock(pd, int32(mode), false) {

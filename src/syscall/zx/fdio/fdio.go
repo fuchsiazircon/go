@@ -45,6 +45,13 @@ type FDIO interface {
 	Rewind() error
 }
 
+func IsShouldWait(err error) bool {
+	if e, ok := err.(zx.Error); ok && e.Status == zx.ErrShouldWait {
+		return true
+	}
+	return false
+}
+
 // FDIO Ioctls
 func IoctlNum(kind, family, number uint32) uint32 {
 	return ((kind & 0xF) << 20) | ((family & 0xFF) << 8) | (number & 0xFF)
