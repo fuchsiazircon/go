@@ -46,8 +46,7 @@ func newFD(sock *zxsocket.Socket, family, sotype int, net string) *netFD {
 }
 
 func (fd *netFD) init() error {
-	// TODO: flip to true after implementing netpoller for real
-	return fd.pfd.Init(fd.net, false)
+	return fd.pfd.Init(fd.net, true)
 }
 
 func (fd *netFD) isTCP() bool {
