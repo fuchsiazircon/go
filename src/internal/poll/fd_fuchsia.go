@@ -45,17 +45,35 @@ type FD struct {
 // or "file".
 // Set pollable to true if fd should be managed by runtime netpoll.
 func (fd *FD) Init(net string, pollable bool) error {
+
 	// We don't actually care about the various network types.
 	if net == "file" {
 		fd.isFile = true
 	}
-	if !pollable {
+
+	hnds := syscall.FDIOForFD(fd.Sysfd).Handles()
+
+	if !pollable || len(hnds) == 0 {
 		fd.isBlocking = 1
 		return nil
 	}
+
+	// Note: CRITICAL HACK HERE.
+	// We update the Sysfd to be the poll Handle value for the duration of the
+	// pd.init() call, in order to have pd.fd set to the value of the Handle that
+	// needs to be polled. This is done to avoid a dependency from syscall ->
+	// runtime, because the fd table is in syscall.
+	sysfd := fd.Sysfd
+	fd.Sysfd = int(hnds[0])
+
 	err := fd.pd.init(fd)
+
+	// Undo hack immediately.
+	fd.Sysfd = sysfd
+
 	if err != nil {
 		fd.isBlocking = 1
+		return err
 	}
 	return err
 }
