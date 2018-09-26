@@ -492,6 +492,7 @@ const (
 
 // Request for Echo.
 type Test1EchoRequest struct {
+    _ struct{} `fidl2:"s,16,0"`
 	In *string
 }
 
@@ -507,6 +508,7 @@ func (_ *Test1EchoRequest) InlineSize() int {
 
 // Response for Echo.
 type Test1EchoResponse struct {
+    _ struct{} `fidl2:"s,16,0"`
 	Out *string
 }
 
@@ -524,6 +526,7 @@ func (_ *Test1EchoResponse) InlineSize() int {
 // Surprise has no request.
 // Response for Surprise.
 type Test1SurpriseResponse struct {
+    _ struct{} `fidl2:"s,16,0"`
 	Foo string
 }
 
@@ -569,7 +572,7 @@ type Test1Stub struct {
 	Impl Test1
 }
 
-func (s *Test1Stub) Dispatch(ord uint32, b_ []byte, h_ []_zx.Handle) (_bindings.Payload, error) {
+func (s *Test1Stub) Dispatch(ord uint32, b_ []byte, h_ []_zx.Handle) (_bindings.Message, error) {
 	switch ord {
 	case Test1EchoOrdinal:
 		in_ := Test1EchoRequest{}

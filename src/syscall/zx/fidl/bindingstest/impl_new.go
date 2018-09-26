@@ -159,3 +159,21 @@ var _mTestFuchsiaIoWriteAtRequest = _bindings.CreateLazyMarshaler(TestFuchsiaIoW
 func (msg *TestFuchsiaIoWriteAtRequest) Marshaler() _bindings.Marshaler {
 	return _mTestFuchsiaIoWriteAtRequest
 }
+
+var _mTest1EchoRequest = _bindings.MustCreateMarshaler(Test1EchoRequest{})
+
+func (msg *Test1EchoRequest) Marshaler() _bindings.Marshaler {
+	return _mTest1EchoRequest
+}
+
+var _mTest1EchoResponse = _bindings.MustCreateMarshaler(Test1EchoResponse{})
+
+func (msg *Test1EchoResponse) Marshaler() _bindings.Marshaler {
+	return _mTest1EchoResponse
+}
+
+var _mTest1SurpriseResponse = _bindings.MustCreateMarshaler(Test1SurpriseResponse{})
+
+func (msg *Test1SurpriseResponse) Marshaler() _bindings.Marshaler {
+	return _mTest1SurpriseResponse
+}
