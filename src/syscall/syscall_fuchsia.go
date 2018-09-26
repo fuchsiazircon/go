@@ -283,9 +283,10 @@ func CloseOnExec(r int) {
 }
 
 func SetNonblock(fd int, nonblocking bool) (err error) {
-	if nonblocking {
-		return errors.New("syscall.SetNonblock: non-blocking not supported on fuchsia")
-	}
+	// XXX(raggi): this is primarily going to be used by the poller, and it needs to succeed.
+	// if nonblocking {
+	// 	return errors.New("syscall.SetNonblock: non-blocking not supported on fuchsia")
+	// }
 	return nil
 }
 

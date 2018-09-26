@@ -35,7 +35,9 @@ type netFD struct {
 func newFD(sock *zxsocket.Socket, family, sotype int, net string) *netFD {
 	netfd := &netFD{
 		pfd: poll.FD{
-			Sysfd: syscall.OpenFDIO(sock),
+			Sysfd:         syscall.OpenFDIO(sock),
+			IsStream:      sotype == syscall.SOCK_STREAM,
+			ZeroReadIsEOF: sotype != syscall.SOCK_DGRAM && sotype != syscall.SOCK_RAW,
 		},
 		sock:   sock,
 		family: family,
@@ -46,8 +48,7 @@ func newFD(sock *zxsocket.Socket, family, sotype int, net string) *netFD {
 }
 
 func (fd *netFD) init() error {
-	// TODO: flip to true after implementing netpoller for real
-	return fd.pfd.Init(fd.net, false)
+	return fd.pfd.Init(fd.net, true)
 }
 
 func (fd *netFD) isTCP() bool {
