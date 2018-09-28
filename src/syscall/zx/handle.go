@@ -6,7 +6,10 @@
 
 package zx
 
-import "unsafe"
+import (
+	"sync/atomic"
+	"unsafe"
+)
 
 // Process-wide FDIO handles.
 var (
@@ -126,10 +129,11 @@ func (e *Event) Duplicate(rights Rights) (Event, error) {
 }
 
 func (h *Handle) Close() error {
-	if status := Sys_handle_close(*h); status != ErrOk {
+	invalid := HandleInvalid
+	p := (*Handle)(atomic.SwapPointer((*unsafe.Pointer)(unsafe.Pointer(&h)), unsafe.Pointer(&invalid)))
+	if status := Sys_handle_close(*p); status != ErrOk {
 		return Error{Status: status, Text: "zx.Handle.Close"}
 	}
-	*h = HandleInvalid
 	return nil
 }
 
