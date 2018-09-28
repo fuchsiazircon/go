@@ -55,12 +55,15 @@ func (d *Directory) Open(pathname string, flags uint32, mode uint32) (FDIO, erro
 	}
 	err = d.DirectoryInterface().Open(flags|io.OpenFlagDescribe, mode, pathname, req)
 	if err != nil {
+		((*fidl.Proxy)(obj)).Close()
 		return nil, err
 	}
 	status, info, err := obj.ExpectOnOpen()
 	if err != nil {
+		((*fidl.Proxy)(obj)).Close()
 		return nil, err
 	} else if status != zx.ErrOk {
+		((*fidl.Proxy)(obj)).Close()
 		return nil, zx.Error{Status: status, Text: "io.directory"}
 	}
 	return nodeFromInfo(info, obj)
