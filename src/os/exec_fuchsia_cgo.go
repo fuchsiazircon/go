@@ -188,6 +188,7 @@ func (p *Process) kill() error {
 	if status != zx.ErrOk {
 		return errors.New("kill error: " + itoa(int(status)))
 	}
+	defer p.Release()
 	return nil
 }
 
@@ -200,7 +201,8 @@ func (p *Process) wait() (ps *ProcessState, err error) {
 	procInfo := C.zx_info_process_t{}
 	status := zx.Sys_object_get_info(procHandle, zx.ObjectInfoProcess, unsafe.Pointer(&procInfo), C.sizeof_zx_info_process_t, nil, nil)
 	if status != zx.ErrOk {
-		return nil, errors.New("error retreiving process info: " + itoa(int(status)))
+		return nil, errors.New("error retrieving process info: " + itoa(int(status)))
 	}
+	defer p.Release()
 	return &ProcessState{int(procInfo.return_code)}, nil
 }
