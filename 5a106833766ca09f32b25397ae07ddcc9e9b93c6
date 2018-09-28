@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "0e3257da_10bcdb38",
+        "filename": "src/os/exec_fuchsia.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 64,
+      "author": {
+        "id": 9195
+      },
+      "writtenOn": "2018-09-28T18:33:30Z",
+      "side": 1,
+      "message": "this is racy, why not use an atomic swap?\n\nnote that calling close on an invalid handle will return a zx status, but effectively the same error as syscall.einval\n\nAlso note that all handle types these days set their value to HandleInvalid after close:\nhttps://fuchsia.googlesource.com/third_party/go/+/master/src/syscall/zx/handle.go#128",
+      "range": {
+        "startLine": 56,
+        "startChar": 0,
+        "endLine": 64,
+        "endChar": 58
+      },
+      "revId": "5a106833766ca09f32b25397ae07ddcc9e9b93c6",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    }
+  ]
+}
