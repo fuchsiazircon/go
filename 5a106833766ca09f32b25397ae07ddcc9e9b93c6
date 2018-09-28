@@ -2,6 +2,29 @@
   "comments": [
     {
       "key": {
+        "uuid": "db6243cf_34d671df",
+        "filename": "src/os/exec_fuchsia.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 56,
+      "author": {
+        "id": 29645
+      },
+      "writtenOn": "2018-09-28T18:33:33Z",
+      "side": 1,
+      "message": "I understand that this is the approach exec_windows takes, but shouldn\u0027t this be a SwapUintptr to truly avoid a race with the finalizer calling this method?",
+      "range": {
+        "startLine": 56,
+        "startChar": 18,
+        "endLine": 56,
+        "endChar": 29
+      },
+      "revId": "5a106833766ca09f32b25397ae07ddcc9e9b93c6",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "0e3257da_10bcdb38",
         "filename": "src/os/exec_fuchsia.go",
         "patchSetId": 1
