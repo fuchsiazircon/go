@@ -25,6 +25,7 @@ import "C"
 import (
 	"errors"
 	"strings"
+	"sync/atomic"
 	"syscall"
 	"syscall/zx"
 	"syscall/zx/fdio"
@@ -183,16 +184,19 @@ func charsAsString(s []C.char) string {
 }
 
 func (p *Process) kill() error {
-	procHandle := zx.Handle(p.handle)
+	handle := atomic.LoadUintptr(&p.handle)
+	procHandle := zx.Handle(handle)
 	status := zx.Sys_task_kill(procHandle)
 	if status != zx.ErrOk {
 		return errors.New("kill error: " + itoa(int(status)))
 	}
+	defer p.Release()
 	return nil
 }
 
 func (p *Process) wait() (ps *ProcessState, err error) {
-	procHandle := zx.Handle(p.handle)
+	handle := atomic.LoadUintptr(&p.handle)
+	procHandle := zx.Handle(handle)
 	_, err = zxwait.Wait(procHandle, zx.SignalTaskTerminated, zx.TimensecInfinite)
 	if err != nil {
 		return nil, err
@@ -200,7 +204,8 @@ func (p *Process) wait() (ps *ProcessState, err error) {
 	procInfo := C.zx_info_process_t{}
 	status := zx.Sys_object_get_info(procHandle, zx.ObjectInfoProcess, unsafe.Pointer(&procInfo), C.sizeof_zx_info_process_t, nil, nil)
 	if status != zx.ErrOk {
-		return nil, errors.New("error retreiving process info: " + itoa(int(status)))
+		return nil, errors.New("error retrieving process info: " + itoa(int(status)))
 	}
+	defer p.Release()
 	return &ProcessState{int(procInfo.return_code)}, nil
 }

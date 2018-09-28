@@ -6,6 +6,9 @@ package os
 
 import (
 	"errors"
+	"runtime"
+	"sync/atomic"
+	"syscall"
 	"syscall/zx"
 	"time"
 )
@@ -50,8 +53,18 @@ func (p *ProcessState) userTime() time.Duration {
 }
 
 func (p *Process) release() error {
-	procHandle := zx.Handle(p.handle)
-	return procHandle.Close()
+	handle := atomic.LoadUintptr(&p.handle)
+	if handle == uintptr(zx.HandleInvalid) {
+		return syscall.EINVAL
+	}
+	procHandle := zx.Handle(handle)
+	if err := procHandle.Close(); err != nil {
+		return err
+	}
+	atomic.StoreUintptr(&p.handle, uintptr(zx.HandleInvalid))
+	// no need for a finalizer anymore
+	runtime.SetFinalizer(p, nil)
+	return nil
 }
 
 func (p *Process) signal(sig Signal) error {
