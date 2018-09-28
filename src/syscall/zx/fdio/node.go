@@ -77,12 +77,15 @@ func (n *Node) Clone() (FDIO, error) {
 		return nil, err
 	}
 	if err := n.NodeInterface.Clone(io.OpenFlagDescribe, req); err != nil {
+		((*fidl.Proxy)(newNode)).Close()
 		return nil, err
 	}
 	status, info, err := newNode.ExpectOnOpen()
 	if err != nil {
+		((*fidl.Proxy)(newNode)).Close()
 		return nil, err
 	} else if status != zx.ErrOk {
+		((*fidl.Proxy)(newNode)).Close()
 		return nil, zx.Error{Status: status, Text: "io.node"}
 	}
 	return nodeFromInfo(info, newNode)
