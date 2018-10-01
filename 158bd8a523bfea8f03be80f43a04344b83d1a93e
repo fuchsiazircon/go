@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "991f8e8b_2a21b778",
+        "filename": "src/os/exec_fuchsia.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 55,
+      "author": {
+        "id": 29645
+      },
+      "writtenOn": "2018-10-01T19:19:15Z",
+      "side": 1,
+      "message": "If the plan is for prcoHandle.Close to atomically set p.handle to InvalidHandle, I think you\u0027ll have to do that in this release method.  procHandle is a copy of p.handle, so procHandle.Close() leaves p.handle dangling.\n\nThe underlying types of p.handle and procHandle are different (p.handle is a uintptr for cross-platform-ness, and a zx.Handle is a uint32), so you can\u0027t cast a pointer type either:\nprocHandle :\u003d (*zx.Handle)(\u0026p.handle)\n\nhttps://play.golang.org/p/L8Z0v7JQyJB",
+      "range": {
+        "startLine": 55,
+        "startChar": 11,
+        "endLine": 55,
+        "endChar": 21
+      },
+      "revId": "158bd8a523bfea8f03be80f43a04344b83d1a93e",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    }
+  ]
+}
