@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "3f407c32_3c6211ec",
+        "filename": "src/os/exec_fuchsia.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 56,
+      "author": {
+        "id": 28182
+      },
+      "writtenOn": "2018-10-01T18:00:34Z",
+      "side": 1,
+      "message": "We talked this over with James, and we decided the right place to do this is to have `Handle.Close()` do the atomic swapping, which I\u0027ll do in a future patch.",
+      "parentUuid": "db6243cf_34d671df",
+      "range": {
+        "startLine": 56,
+        "startChar": 18,
+        "endLine": 56,
+        "endChar": 29
+      },
+      "revId": "5a106833766ca09f32b25397ae07ddcc9e9b93c6",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "0e3257da_10bcdb38",
         "filename": "src/os/exec_fuchsia.go",
         "patchSetId": 1
@@ -45,6 +69,30 @@
       "revId": "5a106833766ca09f32b25397ae07ddcc9e9b93c6",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "68a37229_53795024",
+        "filename": "src/os/exec_fuchsia.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 64,
+      "author": {
+        "id": 28182
+      },
+      "writtenOn": "2018-10-01T18:00:34Z",
+      "side": 1,
+      "message": "See the above comment.",
+      "parentUuid": "0e3257da_10bcdb38",
+      "range": {
+        "startLine": 56,
+        "startChar": 0,
+        "endLine": 64,
+        "endChar": 58
+      },
+      "revId": "5a106833766ca09f32b25397ae07ddcc9e9b93c6",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
     }
   ]
 }
