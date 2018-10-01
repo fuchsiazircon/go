@@ -14,6 +14,9 @@ import (
 
 func nodeFromInfo(info *io.NodeInfo, node *io.NodeInterface) (result FDIO, err error) {
 	if info == nil {
+		if err = ((*fidl.Proxy)(node)).Close(); err != nil {
+			return nil, err
+		}
 		return nil, zx.Error{Status: zx.ErrNotSupported, Text: "io.node"}
 	}
 	switch info.NodeInfoTag {
@@ -41,9 +44,15 @@ func nodeFromInfo(info *io.NodeInfo, node *io.NodeInterface) (result FDIO, err e
 			info.Vmofile.Length,
 		)
 		if err != nil {
+			if err = ((*fidl.Proxy)(node)).Close(); err != nil {
+				return nil, err
+			}
 			return nil, err
 		}
 	default:
+		if err = ((*fidl.Proxy)(node)).Close(); err != nil {
+			return nil, err
+		}
 		return nil, zx.Error{Status: zx.ErrNotSupported, Text: "io.node"}
 	}
 	return result, nil
