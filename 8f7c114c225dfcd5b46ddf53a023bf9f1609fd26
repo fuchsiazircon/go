@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "44bdc258_2c061c32",
+        "filename": "src/syscall/zx/fdio/directory.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 69,
+      "author": {
+        "id": 29645
+      },
+      "writtenOn": "2018-10-01T21:21:40Z",
+      "side": 1,
+      "message": "nodeFromInfo also has some error cases that wouldn\u0027t be closing the proxy.  Maybe those should also be calling Close on the remote endpoint?",
+      "range": {
+        "startLine": 69,
+        "startChar": 8,
+        "endLine": 69,
+        "endChar": 20
+      },
+      "revId": "8f7c114c225dfcd5b46ddf53a023bf9f1609fd26",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    }
+  ]
+}
