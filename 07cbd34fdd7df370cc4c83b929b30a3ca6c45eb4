@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "8bf463c2_ba801057",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 20301
+      },
+      "writtenOn": "2018-10-02T23:55:57Z",
+      "side": 1,
+      "message": "golan -\u003e golang",
+      "revId": "07cbd34fdd7df370cc4c83b929b30a3ca6c45eb4",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9bb9d8e2_722a2c2f",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 20301
+      },
+      "writtenOn": "2018-10-02T23:55:57Z",
+      "side": 1,
+      "message": "un -\u003e on",
+      "revId": "07cbd34fdd7df370cc4c83b929b30a3ca6c45eb4",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    }
+  ]
+}
