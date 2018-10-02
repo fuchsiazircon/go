@@ -12,6 +12,7 @@ import (
 	"reflect"
 	"strconv"
 	"strings"
+	"sync"
 	"syscall/zx"
 )
 
@@ -36,6 +37,61 @@ func CreateMarshaler(sample interface{}) (Marshaler, error) {
 		return createMarshaler(typ)
 	}
 	return nil, errors.New("unable to create marshaler for " + nicefmt(typ))
+}
+
+// CreateMarshaler creates a lazy marshaler from a sample struct. This lazy
+// marshaler initializes its actual delegate marshaler on first use, rather
+// than on creation. As a result, there is no validation on creation, and
+// instead the lazy marshaler will panic on first use if a marshaler
+// cannot be created of the sample provided.
+func CreateLazyMarshaler(sample interface{}) Marshaler {
+	return &lazyMarshaler{
+		sample: sample,
+	}
+}
+
+type lazyMarshaler struct {
+	sync.Mutex
+	sample   interface{}
+	delegate Marshaler
+}
+
+// Assert that lazyMarshaler implements the Marshaler interface.
+var _ Marshaler = &lazyMarshaler{}
+
+func (m *lazyMarshaler) init() {
+	m.Lock()
+	defer m.Unlock()
+
+	// Someone could have raced us between a call to init() and
+	// locking, avoid erroring out by referencing a nil sample.
+	if m.sample == nil {
+		return
+	}
+
+	m.delegate = MustCreateMarshaler(m.sample)
+	m.sample = nil
+}
+
+func (m *lazyMarshaler) getSize() int {
+	if m.delegate == nil {
+		m.init()
+	}
+	return m.delegate.getSize()
+}
+
+func (m *lazyMarshaler) marshal(v reflect.Value, out *encoder) error {
+	if m.delegate == nil {
+		m.init()
+	}
+	return m.delegate.marshal(v, out)
+}
+
+func (m *lazyMarshaler) unmarshal(in *decoder, v reflect.Value) error {
+	if m.delegate == nil {
+		m.init()
+	}
+	return m.delegate.unmarshal(in, v)
 }
 
 // MarshalNew marshals (or encodes) a message into the data and handles slices.
