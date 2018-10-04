@@ -22,6 +22,30 @@
       "revId": "3a282147f7900b76a80bba48e3d20c05f0b18099",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "551698b6_dfb2a9fa",
+        "filename": "src/syscall/zx/handle.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 133,
+      "author": {
+        "id": 8285
+      },
+      "writtenOn": "2018-10-04T23:57:46Z",
+      "side": 1,
+      "message": "In other words, I think, to swap the value pointed to, not swap the pointer value itself.",
+      "parentUuid": "e8cc0d15_c8fe81f8",
+      "range": {
+        "startLine": 133,
+        "startChar": 53,
+        "endLine": 133,
+        "endChar": 59
+      },
+      "revId": "3a282147f7900b76a80bba48e3d20c05f0b18099",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
     }
   ]
 }
