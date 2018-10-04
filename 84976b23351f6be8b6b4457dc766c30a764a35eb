@@ -1,0 +1,72 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "29e47982_206910d2",
+        "filename": "src/syscall/zx/fidl/encoding.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 368,
+      "author": {
+        "id": 31168
+      },
+      "writtenOn": "2018-10-04T18:42:15Z",
+      "side": 1,
+      "message": "By changing to\n\nif kind \u003c 1 || t.NumField() \u003c kind\n\nyou can avoid the if below (they are both checking the same property)\n\n(Having \u003c 1 is stylistic, but also safer to refactoring / copy paste)",
+      "revId": "84976b23351f6be8b6b4457dc766c30a764a35eb",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5b0bc3c1_c65faf2f",
+        "filename": "src/syscall/zx/fidl/encoding.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 748,
+      "author": {
+        "id": 31168
+      },
+      "writtenOn": "2018-10-04T18:42:15Z",
+      "side": 1,
+      "message": "Ha, the code doesn\u0027t properly validate on read... No need to address since this is being replaced.",
+      "revId": "84976b23351f6be8b6b4457dc766c30a764a35eb",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "421ba3a7_1d232e8d",
+        "filename": "src/syscall/zx/fidl/fidl_test/encoding_new_test.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 304,
+      "author": {
+        "id": 31168
+      },
+      "writtenOn": "2018-10-04T18:42:15Z",
+      "side": 1,
+      "message": "Based on your explanation, we should add t.Helper() here too, correct?",
+      "revId": "84976b23351f6be8b6b4457dc766c30a764a35eb",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3c3968bc_24526536",
+        "filename": "src/syscall/zx/fidl/fidl_test/encoding_new_test.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 365,
+      "author": {
+        "id": 31168
+      },
+      "writtenOn": "2018-10-04T18:42:15Z",
+      "side": 1,
+      "message": "+1!\n\nglad to see it\u0027s that much easier to change the new bindings ;)",
+      "revId": "84976b23351f6be8b6b4457dc766c30a764a35eb",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    }
+  ]
+}
