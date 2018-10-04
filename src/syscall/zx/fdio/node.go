@@ -36,8 +36,14 @@ func nodeFromInfo(info *io.NodeInfo, node *io.NodeInterface) (result FDIO, err e
 	case io.NodeInfoDirectory:
 		result = &Directory{Node: Node{NodeInterface: node}}
 	case io.NodeInfoPipe:
+		if err = ((*fidl.Proxy)(node)).Close(); err != nil {
+			return nil, err
+		}
 		result = NewPipe(info.Pipe.Socket)
 	case io.NodeInfoVmofile:
+		if err = ((*fidl.Proxy)(node)).Close(); err != nil {
+			return nil, err
+		}
 		result, err = NewVMOFile(
 			info.Vmofile.Vmo,
 			info.Vmofile.Offset,
