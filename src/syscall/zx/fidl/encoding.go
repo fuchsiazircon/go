@@ -365,6 +365,10 @@ func (e *encoder) marshalStructFields(t reflect.Type, v reflect.Value) error {
 // pointer. The alignment field is used to align the union's field.
 func (e *encoder) marshalUnion(t reflect.Type, v reflect.Value, alignment int) error {
 	kind := v.Field(0).Uint()
+	if kind == 0 {
+		return newValueError(ErrInvalidUnionTag, kind)
+	}
+	kind -= 1
 
 	// Index into the fields of the struct, adding 1 for the tag.
 	fieldIndex := int(kind) + 1
@@ -748,7 +752,7 @@ func (d *decoder) unmarshalUnion(t reflect.Type, v reflect.Value, alignment int)
 	if fieldIndex >= t.NumField() {
 		return ErrInvalidUnionTag
 	}
-	v.Field(0).SetUint(kind)
+	v.Field(0).SetUint(kind + 1)
 
 	f := t.Field(fieldIndex)
 	var n nestedTypeData

@@ -362,6 +362,10 @@ func TestNegativeMarshal(t *testing.T) {
 			C: []int32{99},
 			D: &v1, // limit is 2, provided is 3
 		}, ErrVectorTooLong},
+		{"union1-A-uninitialized", &TestUnion1{
+			A: Union1{}, // Intentionally don't set any members of the union.
+			B: nil,
+		}, ErrInvalidUnionTag},
 	}
 	for _, ex := range cases {
 		t.Run(ex.name, func(t *testing.T) {
