@@ -16,6 +16,7 @@ import (
 )
 
 func testIdentity(t *testing.T, input Payload, expectSize int, output Payload) {
+	t.Helper()
 	var respb [zx.ChannelMaxMessageBytes]byte
 	var resph [zx.ChannelMaxMessageHandles]zx.Handle
 	nb, nh, err := Marshal(input, respb[:], resph[:])
@@ -151,6 +152,20 @@ func TestEncodingIdentity(t *testing.T) {
 			A: []Union1{u1, u1, u1},
 			B: []*Union1{&u1, nil, nil},
 		}, 120, &TestUnion2{})
+	})
+	t.Run("Uninitialized unions", func(t *testing.T) {
+		u1 := Union1{}
+		// Intentionally don't set any members of the union.
+		tu1 := TestUnion1{
+			A: u1,
+			B: nil,
+		}
+		var respb [zx.ChannelMaxMessageBytes]byte
+		var resph [zx.ChannelMaxMessageHandles]zx.Handle
+		_, _, err := Marshal(&tu1, respb[:], resph[:])
+		if err == nil {
+			t.Errorf("got %v when marshalling invalid union but expected ErrInvalidUnionTag", err)
+		}
 	})
 	t.Run("Handles", func(t *testing.T) {
 		vmo, err := zx.NewVMO(10, 0)
