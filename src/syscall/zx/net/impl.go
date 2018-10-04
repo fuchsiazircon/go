@@ -294,6 +294,7 @@ func (_ *AddrInfo) InlineSize() int {
 type IpAddressTag uint32
 
 const (
+	_                          = iota
 	IpAddressIpv4 IpAddressTag = iota
 	IpAddressIpv6 IpAddressTag = iota
 )

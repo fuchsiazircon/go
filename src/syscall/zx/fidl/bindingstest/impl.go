@@ -586,6 +586,7 @@ func (_ *TestFuchsiaIoWriteAtRequest) InlineSize() int {
 type Union1Tag uint32
 
 const (
+	_                 = iota
 	Union1A Union1Tag = iota
 	Union1B Union1Tag = iota
 	Union1C Union1Tag = iota

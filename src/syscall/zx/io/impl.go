@@ -297,6 +297,7 @@ func (_ *FilesystemInfo) InlineSize() int {
 type NodeInfoTag uint32
 
 const (
+	_                             = iota
 	NodeInfoService   NodeInfoTag = iota
 	NodeInfoFile      NodeInfoTag = iota
 	NodeInfoDirectory NodeInfoTag = iota
