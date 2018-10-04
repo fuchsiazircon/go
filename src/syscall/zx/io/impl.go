@@ -297,12 +297,13 @@ func (_ *FilesystemInfo) InlineSize() int {
 type NodeInfoTag uint32
 
 const (
-	NodeInfoService   NodeInfoTag = iota
-	NodeInfoFile      NodeInfoTag = iota
-	NodeInfoDirectory NodeInfoTag = iota
-	NodeInfoPipe      NodeInfoTag = iota
-	NodeInfoVmofile   NodeInfoTag = iota
-	NodeInfoDevice    NodeInfoTag = iota
+	_ NodeInfoTag = iota
+	NodeInfoService
+	NodeInfoFile
+	NodeInfoDirectory
+	NodeInfoPipe
+	NodeInfoVmofile
+	NodeInfoDevice
 )
 
 // NodeInfo is a FIDL union.

@@ -294,8 +294,9 @@ func (_ *AddrInfo) InlineSize() int {
 type IpAddressTag uint32
 
 const (
-	IpAddressIpv4 IpAddressTag = iota
-	IpAddressIpv6 IpAddressTag = iota
+	_ IpAddressTag = iota
+	IpAddressIpv4
+	IpAddressIpv6
 )
 
 // IpAddress is a FIDL union.

@@ -417,7 +417,7 @@ func (m mUnion) getSize() int {
 
 func (m mUnion) marshal(v reflect.Value, out *encoder) error {
 	// Kind.
-	kind := int(v.Field(0).Uint())
+	kind := int(v.Field(0).Uint()) - 1
 	if kind < 0 || len(m.fields) <= kind {
 		return newValueError(ErrInvalidUnionTag, kind)
 	}
@@ -449,7 +449,7 @@ func (m mUnion) unmarshal(in *decoder, v reflect.Value) error {
 	if kind < 0 || len(m.fields) <= kind {
 		return newValueError(ErrInvalidUnionTag, kind)
 	}
-	v.Field(0).SetUint(uint64(kind))
+	v.Field(0).SetUint(uint64(kind) + 1)
 
 	// Re-align to the union's alignement before writing its field.
 	in.head = align(in.head, m.alignment)

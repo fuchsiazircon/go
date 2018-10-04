@@ -586,10 +586,11 @@ func (_ *TestFuchsiaIoWriteAtRequest) InlineSize() int {
 type Union1Tag uint32
 
 const (
-	Union1A Union1Tag = iota
-	Union1B Union1Tag = iota
-	Union1C Union1Tag = iota
-	Union1D Union1Tag = iota
+	_ Union1Tag = iota
+	Union1A
+	Union1B
+	Union1C
+	Union1D
 )
 
 // Union1 is a FIDL union.

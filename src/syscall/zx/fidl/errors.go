@@ -107,6 +107,8 @@ func (e ErrorCode) Error() string {
 		return "message too small to have FIDL header"
 	case ErrStructIsNotPayload:
 		return "golang struct type must implement Payload"
+	case ErrInvalidUnionTag:
+		return "union tag out of bounds"
 	default:
 		return "unknown error code"
 	}
