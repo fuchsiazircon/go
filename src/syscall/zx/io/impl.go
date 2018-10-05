@@ -86,7 +86,14 @@ func (x SeekOrigin) String() string {
 }
 
 type Service struct {
+	_        struct{} `fidl2:"s,1,1"`
 	Reserved uint8
+}
+
+var _mService = _bindings.CreateLazyMarshaler(Service{})
+
+func (msg *Service) Marshaler() _bindings.Marshaler {
+	return _mService
 }
 
 // Implements Payload.
@@ -100,7 +107,14 @@ func (_ *Service) InlineSize() int {
 }
 
 type FileObject struct {
-	Event _zx.Event `fidl:"*"`
+	_     struct{}  `fidl2:"s,4,4"`
+	Event _zx.Event `fidl:"*" fidl2:"1"`
+}
+
+var _mFileObject = _bindings.CreateLazyMarshaler(FileObject{})
+
+func (msg *FileObject) Marshaler() _bindings.Marshaler {
+	return _mFileObject
 }
 
 // Implements Payload.
@@ -114,7 +128,14 @@ func (_ *FileObject) InlineSize() int {
 }
 
 type DirectoryObject struct {
+	_        struct{} `fidl2:"s,1,1"`
 	Reserved uint8
+}
+
+var _mDirectoryObject = _bindings.CreateLazyMarshaler(DirectoryObject{})
+
+func (msg *DirectoryObject) Marshaler() _bindings.Marshaler {
+	return _mDirectoryObject
 }
 
 // Implements Payload.
@@ -128,7 +149,14 @@ func (_ *DirectoryObject) InlineSize() int {
 }
 
 type Pipe struct {
-	Socket _zx.Socket
+	_      struct{}   `fidl2:"s,4,4"`
+	Socket _zx.Socket `fidl2:"0"`
+}
+
+var _mPipe = _bindings.CreateLazyMarshaler(Pipe{})
+
+func (msg *Pipe) Marshaler() _bindings.Marshaler {
+	return _mPipe
 }
 
 // Implements Payload.
@@ -142,9 +170,16 @@ func (_ *Pipe) InlineSize() int {
 }
 
 type Vmofile struct {
-	Vmo    _zx.VMO
+	_      struct{} `fidl2:"s,24,8"`
+	Vmo    _zx.VMO  `fidl2:"0"`
 	Offset uint64
 	Length uint64
+}
+
+var _mVmofile = _bindings.CreateLazyMarshaler(Vmofile{})
+
+func (msg *Vmofile) Marshaler() _bindings.Marshaler {
+	return _mVmofile
 }
 
 // Implements Payload.
@@ -158,7 +193,14 @@ func (_ *Vmofile) InlineSize() int {
 }
 
 type Device struct {
-	Event _zx.Event `fidl:"*"`
+	_     struct{}  `fidl2:"s,4,4"`
+	Event _zx.Event `fidl:"*" fidl2:"1"`
+}
+
+var _mDevice = _bindings.CreateLazyMarshaler(Device{})
+
+func (msg *Device) Marshaler() _bindings.Marshaler {
+	return _mDevice
 }
 
 // Implements Payload.
@@ -172,6 +214,7 @@ func (_ *Device) InlineSize() int {
 }
 
 type NodeAttributes struct {
+	_                struct{} `fidl2:"s,56,8"`
 	Mode             uint32
 	Id               uint64
 	ContentSize      uint64
@@ -179,6 +222,12 @@ type NodeAttributes struct {
 	LinkCount        uint64
 	CreationTime     uint64
 	ModificationTime uint64
+}
+
+var _mNodeAttributes = _bindings.CreateLazyMarshaler(NodeAttributes{})
+
+func (msg *NodeAttributes) Marshaler() _bindings.Marshaler {
+	return _mNodeAttributes
 }
 
 // Implements Payload.
@@ -192,9 +241,16 @@ func (_ *NodeAttributes) InlineSize() int {
 }
 
 type WatchedEvent struct {
+	_     struct{} `fidl2:"s,24,8"`
 	Event uint8
 	Len   uint8
-	Name  []uint8 `fidl:"255"`
+	Name  []uint8 `fidl:"255" fidl2:"255"`
+}
+
+var _mWatchedEvent = _bindings.CreateLazyMarshaler(WatchedEvent{})
+
+func (msg *WatchedEvent) Marshaler() _bindings.Marshaler {
+	return _mWatchedEvent
 }
 
 // Implements Payload.
@@ -208,16 +264,24 @@ func (_ *WatchedEvent) InlineSize() int {
 }
 
 type FilesystemInfo struct {
-	TotalBytes      uint64
-	UsedBytes       uint64
-	TotalNodes      uint64
-	UsedNodes       uint64
-	FsId            uint64
-	BlockSize       uint32
-	MaxFilenameSize uint32
-	FsType          uint32
-	Padding         uint32
-	Name            [32]int8
+	_                   struct{} `fidl2:"s,96,8"`
+	TotalBytes          uint64
+	UsedBytes           uint64
+	TotalNodes          uint64
+	UsedNodes           uint64
+	FreeSharedPoolBytes uint64
+	FsId                uint64
+	BlockSize           uint32
+	MaxFilenameSize     uint32
+	FsType              uint32
+	Padding             uint32
+	Name                [32]int8
+}
+
+var _mFilesystemInfo = _bindings.CreateLazyMarshaler(FilesystemInfo{})
+
+func (msg *FilesystemInfo) Marshaler() _bindings.Marshaler {
+	return _mFilesystemInfo
 }
 
 // Implements Payload.
@@ -227,7 +291,7 @@ func (_ *FilesystemInfo) InlineAlignment() int {
 
 // Implements Payload.
 func (_ *FilesystemInfo) InlineSize() int {
-	return 88
+	return 96
 }
 
 type NodeInfoTag uint32
@@ -243,7 +307,7 @@ const (
 
 // NodeInfo is a FIDL union.
 type NodeInfo struct {
-	NodeInfoTag `fidl:"tag"`
+	NodeInfoTag `fidl:"tag" fidl2:"u,32,8"`
 	Service     Service
 	File        FileObject
 	Directory   DirectoryObject
@@ -309,8 +373,15 @@ const (
 
 // Request for Clone.
 type NodeCloneRequest struct {
+	_      struct{} `fidl2:"s,8,0"`
 	Flags  uint32
-	Object NodeInterfaceRequest
+	Object NodeInterfaceRequest `fidl2:"0"`
+}
+
+var _mNodeCloneRequest = _bindings.CreateLazyMarshaler(NodeCloneRequest{})
+
+func (msg *NodeCloneRequest) Marshaler() _bindings.Marshaler {
+	return _mNodeCloneRequest
 }
 
 // Implements Payload.
@@ -326,6 +397,13 @@ func (_ *NodeCloneRequest) InlineSize() int {
 // Clone has no response.
 // Request for Close.
 type NodeCloseRequest struct {
+	_ struct{} `fidl2:"s,0,0"`
+}
+
+var _mNodeCloseRequest = _bindings.CreateLazyMarshaler(NodeCloseRequest{})
+
+func (msg *NodeCloseRequest) Marshaler() _bindings.Marshaler {
+	return _mNodeCloseRequest
 }
 
 // Implements Payload.
@@ -340,7 +418,14 @@ func (_ *NodeCloseRequest) InlineSize() int {
 
 // Response for Close.
 type NodeCloseResponse struct {
+	_ struct{} `fidl2:"s,4,0"`
 	S _zx.Status
+}
+
+var _mNodeCloseResponse = _bindings.CreateLazyMarshaler(NodeCloseResponse{})
+
+func (msg *NodeCloseResponse) Marshaler() _bindings.Marshaler {
+	return _mNodeCloseResponse
 }
 
 // Implements Payload.
@@ -355,6 +440,13 @@ func (_ *NodeCloseResponse) InlineSize() int {
 
 // Request for Describe.
 type NodeDescribeRequest struct {
+	_ struct{} `fidl2:"s,0,0"`
+}
+
+var _mNodeDescribeRequest = _bindings.CreateLazyMarshaler(NodeDescribeRequest{})
+
+func (msg *NodeDescribeRequest) Marshaler() _bindings.Marshaler {
+	return _mNodeDescribeRequest
 }
 
 // Implements Payload.
@@ -369,7 +461,14 @@ func (_ *NodeDescribeRequest) InlineSize() int {
 
 // Response for Describe.
 type NodeDescribeResponse struct {
+	_    struct{} `fidl2:"s,32,0"`
 	Info NodeInfo
+}
+
+var _mNodeDescribeResponse = _bindings.CreateLazyMarshaler(NodeDescribeResponse{})
+
+func (msg *NodeDescribeResponse) Marshaler() _bindings.Marshaler {
+	return _mNodeDescribeResponse
 }
 
 // Implements Payload.
@@ -386,8 +485,15 @@ func (_ *NodeDescribeResponse) InlineSize() int {
 // OnOpen has no request.
 // Response for OnOpen.
 type NodeOnOpenResponse struct {
+	_    struct{} `fidl2:"s,16,0"`
 	S    _zx.Status
 	Info *NodeInfo
+}
+
+var _mNodeOnOpenResponse = _bindings.CreateLazyMarshaler(NodeOnOpenResponse{})
+
+func (msg *NodeOnOpenResponse) Marshaler() _bindings.Marshaler {
+	return _mNodeOnOpenResponse
 }
 
 // Implements Payload.
@@ -402,6 +508,13 @@ func (_ *NodeOnOpenResponse) InlineSize() int {
 
 // Request for Sync.
 type NodeSyncRequest struct {
+	_ struct{} `fidl2:"s,0,0"`
+}
+
+var _mNodeSyncRequest = _bindings.CreateLazyMarshaler(NodeSyncRequest{})
+
+func (msg *NodeSyncRequest) Marshaler() _bindings.Marshaler {
+	return _mNodeSyncRequest
 }
 
 // Implements Payload.
@@ -416,7 +529,14 @@ func (_ *NodeSyncRequest) InlineSize() int {
 
 // Response for Sync.
 type NodeSyncResponse struct {
+	_ struct{} `fidl2:"s,4,0"`
 	S _zx.Status
+}
+
+var _mNodeSyncResponse = _bindings.CreateLazyMarshaler(NodeSyncResponse{})
+
+func (msg *NodeSyncResponse) Marshaler() _bindings.Marshaler {
+	return _mNodeSyncResponse
 }
 
 // Implements Payload.
@@ -431,6 +551,13 @@ func (_ *NodeSyncResponse) InlineSize() int {
 
 // Request for GetAttr.
 type NodeGetAttrRequest struct {
+	_ struct{} `fidl2:"s,0,0"`
+}
+
+var _mNodeGetAttrRequest = _bindings.CreateLazyMarshaler(NodeGetAttrRequest{})
+
+func (msg *NodeGetAttrRequest) Marshaler() _bindings.Marshaler {
+	return _mNodeGetAttrRequest
 }
 
 // Implements Payload.
@@ -445,8 +572,15 @@ func (_ *NodeGetAttrRequest) InlineSize() int {
 
 // Response for GetAttr.
 type NodeGetAttrResponse struct {
+	_          struct{} `fidl2:"s,64,0"`
 	S          _zx.Status
 	Attributes NodeAttributes
+}
+
+var _mNodeGetAttrResponse = _bindings.CreateLazyMarshaler(NodeGetAttrResponse{})
+
+func (msg *NodeGetAttrResponse) Marshaler() _bindings.Marshaler {
+	return _mNodeGetAttrResponse
 }
 
 // Implements Payload.
@@ -461,8 +595,15 @@ func (_ *NodeGetAttrResponse) InlineSize() int {
 
 // Request for SetAttr.
 type NodeSetAttrRequest struct {
+	_          struct{} `fidl2:"s,64,0"`
 	Flags      uint32
 	Attributes NodeAttributes
+}
+
+var _mNodeSetAttrRequest = _bindings.CreateLazyMarshaler(NodeSetAttrRequest{})
+
+func (msg *NodeSetAttrRequest) Marshaler() _bindings.Marshaler {
+	return _mNodeSetAttrRequest
 }
 
 // Implements Payload.
@@ -477,7 +618,14 @@ func (_ *NodeSetAttrRequest) InlineSize() int {
 
 // Response for SetAttr.
 type NodeSetAttrResponse struct {
+	_ struct{} `fidl2:"s,4,0"`
 	S _zx.Status
+}
+
+var _mNodeSetAttrResponse = _bindings.CreateLazyMarshaler(NodeSetAttrResponse{})
+
+func (msg *NodeSetAttrResponse) Marshaler() _bindings.Marshaler {
+	return _mNodeSetAttrResponse
 }
 
 // Implements Payload.
@@ -492,10 +640,17 @@ func (_ *NodeSetAttrResponse) InlineSize() int {
 
 // Request for Ioctl.
 type NodeIoctlRequest struct {
+	_       struct{} `fidl2:"s,48,0"`
 	Opcode  uint32
 	MaxOut  uint64
-	Handles []_zx.Handle `fidl:"2"`
-	In      []uint8      `fidl:"8192"`
+	Handles []_zx.Handle `fidl:"2" fidl2:"2,0"`
+	In      []uint8      `fidl:"8192" fidl2:"8192"`
+}
+
+var _mNodeIoctlRequest = _bindings.CreateLazyMarshaler(NodeIoctlRequest{})
+
+func (msg *NodeIoctlRequest) Marshaler() _bindings.Marshaler {
+	return _mNodeIoctlRequest
 }
 
 // Implements Payload.
@@ -510,9 +665,16 @@ func (_ *NodeIoctlRequest) InlineSize() int {
 
 // Response for Ioctl.
 type NodeIoctlResponse struct {
+	_       struct{} `fidl2:"s,40,0"`
 	S       _zx.Status
-	Handles []_zx.Handle `fidl:"2"`
-	Out     []uint8      `fidl:"8192"`
+	Handles []_zx.Handle `fidl:"2" fidl2:"2,0"`
+	Out     []uint8      `fidl:"8192" fidl2:"8192"`
+}
+
+var _mNodeIoctlResponse = _bindings.CreateLazyMarshaler(NodeIoctlResponse{})
+
+func (msg *NodeIoctlResponse) Marshaler() _bindings.Marshaler {
+	return _mNodeIoctlResponse
 }
 
 // Implements Payload.
@@ -722,8 +884,15 @@ const (
 
 // Request for Clone.
 type FileCloneRequest struct {
+	_      struct{} `fidl2:"s,8,0"`
 	Flags  uint32
-	Object NodeInterfaceRequest
+	Object NodeInterfaceRequest `fidl2:"0"`
+}
+
+var _mFileCloneRequest = _bindings.CreateLazyMarshaler(FileCloneRequest{})
+
+func (msg *FileCloneRequest) Marshaler() _bindings.Marshaler {
+	return _mFileCloneRequest
 }
 
 // Implements Payload.
@@ -739,6 +908,13 @@ func (_ *FileCloneRequest) InlineSize() int {
 // Clone has no response.
 // Request for Close.
 type FileCloseRequest struct {
+	_ struct{} `fidl2:"s,0,0"`
+}
+
+var _mFileCloseRequest = _bindings.CreateLazyMarshaler(FileCloseRequest{})
+
+func (msg *FileCloseRequest) Marshaler() _bindings.Marshaler {
+	return _mFileCloseRequest
 }
 
 // Implements Payload.
@@ -753,7 +929,14 @@ func (_ *FileCloseRequest) InlineSize() int {
 
 // Response for Close.
 type FileCloseResponse struct {
+	_ struct{} `fidl2:"s,4,0"`
 	S _zx.Status
+}
+
+var _mFileCloseResponse = _bindings.CreateLazyMarshaler(FileCloseResponse{})
+
+func (msg *FileCloseResponse) Marshaler() _bindings.Marshaler {
+	return _mFileCloseResponse
 }
 
 // Implements Payload.
@@ -768,6 +951,13 @@ func (_ *FileCloseResponse) InlineSize() int {
 
 // Request for Describe.
 type FileDescribeRequest struct {
+	_ struct{} `fidl2:"s,0,0"`
+}
+
+var _mFileDescribeRequest = _bindings.CreateLazyMarshaler(FileDescribeRequest{})
+
+func (msg *FileDescribeRequest) Marshaler() _bindings.Marshaler {
+	return _mFileDescribeRequest
 }
 
 // Implements Payload.
@@ -782,7 +972,14 @@ func (_ *FileDescribeRequest) InlineSize() int {
 
 // Response for Describe.
 type FileDescribeResponse struct {
+	_    struct{} `fidl2:"s,32,0"`
 	Info NodeInfo
+}
+
+var _mFileDescribeResponse = _bindings.CreateLazyMarshaler(FileDescribeResponse{})
+
+func (msg *FileDescribeResponse) Marshaler() _bindings.Marshaler {
+	return _mFileDescribeResponse
 }
 
 // Implements Payload.
@@ -799,8 +996,15 @@ func (_ *FileDescribeResponse) InlineSize() int {
 // OnOpen has no request.
 // Response for OnOpen.
 type FileOnOpenResponse struct {
+	_    struct{} `fidl2:"s,16,0"`
 	S    _zx.Status
 	Info *NodeInfo
+}
+
+var _mFileOnOpenResponse = _bindings.CreateLazyMarshaler(FileOnOpenResponse{})
+
+func (msg *FileOnOpenResponse) Marshaler() _bindings.Marshaler {
+	return _mFileOnOpenResponse
 }
 
 // Implements Payload.
@@ -815,6 +1019,13 @@ func (_ *FileOnOpenResponse) InlineSize() int {
 
 // Request for Sync.
 type FileSyncRequest struct {
+	_ struct{} `fidl2:"s,0,0"`
+}
+
+var _mFileSyncRequest = _bindings.CreateLazyMarshaler(FileSyncRequest{})
+
+func (msg *FileSyncRequest) Marshaler() _bindings.Marshaler {
+	return _mFileSyncRequest
 }
 
 // Implements Payload.
@@ -829,7 +1040,14 @@ func (_ *FileSyncRequest) InlineSize() int {
 
 // Response for Sync.
 type FileSyncResponse struct {
+	_ struct{} `fidl2:"s,4,0"`
 	S _zx.Status
+}
+
+var _mFileSyncResponse = _bindings.CreateLazyMarshaler(FileSyncResponse{})
+
+func (msg *FileSyncResponse) Marshaler() _bindings.Marshaler {
+	return _mFileSyncResponse
 }
 
 // Implements Payload.
@@ -844,6 +1062,13 @@ func (_ *FileSyncResponse) InlineSize() int {
 
 // Request for GetAttr.
 type FileGetAttrRequest struct {
+	_ struct{} `fidl2:"s,0,0"`
+}
+
+var _mFileGetAttrRequest = _bindings.CreateLazyMarshaler(FileGetAttrRequest{})
+
+func (msg *FileGetAttrRequest) Marshaler() _bindings.Marshaler {
+	return _mFileGetAttrRequest
 }
 
 // Implements Payload.
@@ -858,8 +1083,15 @@ func (_ *FileGetAttrRequest) InlineSize() int {
 
 // Response for GetAttr.
 type FileGetAttrResponse struct {
+	_          struct{} `fidl2:"s,64,0"`
 	S          _zx.Status
 	Attributes NodeAttributes
+}
+
+var _mFileGetAttrResponse = _bindings.CreateLazyMarshaler(FileGetAttrResponse{})
+
+func (msg *FileGetAttrResponse) Marshaler() _bindings.Marshaler {
+	return _mFileGetAttrResponse
 }
 
 // Implements Payload.
@@ -874,8 +1106,15 @@ func (_ *FileGetAttrResponse) InlineSize() int {
 
 // Request for SetAttr.
 type FileSetAttrRequest struct {
+	_          struct{} `fidl2:"s,64,0"`
 	Flags      uint32
 	Attributes NodeAttributes
+}
+
+var _mFileSetAttrRequest = _bindings.CreateLazyMarshaler(FileSetAttrRequest{})
+
+func (msg *FileSetAttrRequest) Marshaler() _bindings.Marshaler {
+	return _mFileSetAttrRequest
 }
 
 // Implements Payload.
@@ -890,7 +1129,14 @@ func (_ *FileSetAttrRequest) InlineSize() int {
 
 // Response for SetAttr.
 type FileSetAttrResponse struct {
+	_ struct{} `fidl2:"s,4,0"`
 	S _zx.Status
+}
+
+var _mFileSetAttrResponse = _bindings.CreateLazyMarshaler(FileSetAttrResponse{})
+
+func (msg *FileSetAttrResponse) Marshaler() _bindings.Marshaler {
+	return _mFileSetAttrResponse
 }
 
 // Implements Payload.
@@ -905,10 +1151,17 @@ func (_ *FileSetAttrResponse) InlineSize() int {
 
 // Request for Ioctl.
 type FileIoctlRequest struct {
+	_       struct{} `fidl2:"s,48,0"`
 	Opcode  uint32
 	MaxOut  uint64
-	Handles []_zx.Handle `fidl:"2"`
-	In      []uint8      `fidl:"8192"`
+	Handles []_zx.Handle `fidl:"2" fidl2:"2,0"`
+	In      []uint8      `fidl:"8192" fidl2:"8192"`
+}
+
+var _mFileIoctlRequest = _bindings.CreateLazyMarshaler(FileIoctlRequest{})
+
+func (msg *FileIoctlRequest) Marshaler() _bindings.Marshaler {
+	return _mFileIoctlRequest
 }
 
 // Implements Payload.
@@ -923,9 +1176,16 @@ func (_ *FileIoctlRequest) InlineSize() int {
 
 // Response for Ioctl.
 type FileIoctlResponse struct {
+	_       struct{} `fidl2:"s,40,0"`
 	S       _zx.Status
-	Handles []_zx.Handle `fidl:"2"`
-	Out     []uint8      `fidl:"8192"`
+	Handles []_zx.Handle `fidl:"2" fidl2:"2,0"`
+	Out     []uint8      `fidl:"8192" fidl2:"8192"`
+}
+
+var _mFileIoctlResponse = _bindings.CreateLazyMarshaler(FileIoctlResponse{})
+
+func (msg *FileIoctlResponse) Marshaler() _bindings.Marshaler {
+	return _mFileIoctlResponse
 }
 
 // Implements Payload.
@@ -940,7 +1200,14 @@ func (_ *FileIoctlResponse) InlineSize() int {
 
 // Request for Read.
 type FileReadRequest struct {
+	_     struct{} `fidl2:"s,8,0"`
 	Count uint64
+}
+
+var _mFileReadRequest = _bindings.CreateLazyMarshaler(FileReadRequest{})
+
+func (msg *FileReadRequest) Marshaler() _bindings.Marshaler {
+	return _mFileReadRequest
 }
 
 // Implements Payload.
@@ -955,8 +1222,15 @@ func (_ *FileReadRequest) InlineSize() int {
 
 // Response for Read.
 type FileReadResponse struct {
+	_    struct{} `fidl2:"s,24,0"`
 	S    _zx.Status
-	Data []uint8 `fidl:"8192"`
+	Data []uint8 `fidl:"8192" fidl2:"8192"`
+}
+
+var _mFileReadResponse = _bindings.CreateLazyMarshaler(FileReadResponse{})
+
+func (msg *FileReadResponse) Marshaler() _bindings.Marshaler {
+	return _mFileReadResponse
 }
 
 // Implements Payload.
@@ -971,8 +1245,15 @@ func (_ *FileReadResponse) InlineSize() int {
 
 // Request for ReadAt.
 type FileReadAtRequest struct {
+	_      struct{} `fidl2:"s,16,0"`
 	Count  uint64
 	Offset uint64
+}
+
+var _mFileReadAtRequest = _bindings.CreateLazyMarshaler(FileReadAtRequest{})
+
+func (msg *FileReadAtRequest) Marshaler() _bindings.Marshaler {
+	return _mFileReadAtRequest
 }
 
 // Implements Payload.
@@ -987,8 +1268,15 @@ func (_ *FileReadAtRequest) InlineSize() int {
 
 // Response for ReadAt.
 type FileReadAtResponse struct {
+	_    struct{} `fidl2:"s,24,0"`
 	S    _zx.Status
-	Data []uint8 `fidl:"8192"`
+	Data []uint8 `fidl:"8192" fidl2:"8192"`
+}
+
+var _mFileReadAtResponse = _bindings.CreateLazyMarshaler(FileReadAtResponse{})
+
+func (msg *FileReadAtResponse) Marshaler() _bindings.Marshaler {
+	return _mFileReadAtResponse
 }
 
 // Implements Payload.
@@ -1003,7 +1291,14 @@ func (_ *FileReadAtResponse) InlineSize() int {
 
 // Request for Write.
 type FileWriteRequest struct {
-	Data []uint8 `fidl:"8192"`
+	_    struct{} `fidl2:"s,16,0"`
+	Data []uint8  `fidl:"8192" fidl2:"8192"`
+}
+
+var _mFileWriteRequest = _bindings.CreateLazyMarshaler(FileWriteRequest{})
+
+func (msg *FileWriteRequest) Marshaler() _bindings.Marshaler {
+	return _mFileWriteRequest
 }
 
 // Implements Payload.
@@ -1018,8 +1313,15 @@ func (_ *FileWriteRequest) InlineSize() int {
 
 // Response for Write.
 type FileWriteResponse struct {
+	_      struct{} `fidl2:"s,16,0"`
 	S      _zx.Status
 	Actual uint64
+}
+
+var _mFileWriteResponse = _bindings.CreateLazyMarshaler(FileWriteResponse{})
+
+func (msg *FileWriteResponse) Marshaler() _bindings.Marshaler {
+	return _mFileWriteResponse
 }
 
 // Implements Payload.
@@ -1034,8 +1336,15 @@ func (_ *FileWriteResponse) InlineSize() int {
 
 // Request for WriteAt.
 type FileWriteAtRequest struct {
-	Data   []uint8 `fidl:"8192"`
+	_      struct{} `fidl2:"s,24,0"`
+	Data   []uint8  `fidl:"8192" fidl2:"8192"`
 	Offset uint64
+}
+
+var _mFileWriteAtRequest = _bindings.CreateLazyMarshaler(FileWriteAtRequest{})
+
+func (msg *FileWriteAtRequest) Marshaler() _bindings.Marshaler {
+	return _mFileWriteAtRequest
 }
 
 // Implements Payload.
@@ -1050,8 +1359,15 @@ func (_ *FileWriteAtRequest) InlineSize() int {
 
 // Response for WriteAt.
 type FileWriteAtResponse struct {
+	_      struct{} `fidl2:"s,16,0"`
 	S      _zx.Status
 	Actual uint64
+}
+
+var _mFileWriteAtResponse = _bindings.CreateLazyMarshaler(FileWriteAtResponse{})
+
+func (msg *FileWriteAtResponse) Marshaler() _bindings.Marshaler {
+	return _mFileWriteAtResponse
 }
 
 // Implements Payload.
@@ -1066,8 +1382,15 @@ func (_ *FileWriteAtResponse) InlineSize() int {
 
 // Request for Seek.
 type FileSeekRequest struct {
+	_      struct{} `fidl2:"s,16,0"`
 	Offset int64
 	Start  SeekOrigin
+}
+
+var _mFileSeekRequest = _bindings.CreateLazyMarshaler(FileSeekRequest{})
+
+func (msg *FileSeekRequest) Marshaler() _bindings.Marshaler {
+	return _mFileSeekRequest
 }
 
 // Implements Payload.
@@ -1082,8 +1405,15 @@ func (_ *FileSeekRequest) InlineSize() int {
 
 // Response for Seek.
 type FileSeekResponse struct {
+	_      struct{} `fidl2:"s,16,0"`
 	S      _zx.Status
 	Offset uint64
+}
+
+var _mFileSeekResponse = _bindings.CreateLazyMarshaler(FileSeekResponse{})
+
+func (msg *FileSeekResponse) Marshaler() _bindings.Marshaler {
+	return _mFileSeekResponse
 }
 
 // Implements Payload.
@@ -1098,7 +1428,14 @@ func (_ *FileSeekResponse) InlineSize() int {
 
 // Request for Truncate.
 type FileTruncateRequest struct {
+	_      struct{} `fidl2:"s,8,0"`
 	Length uint64
+}
+
+var _mFileTruncateRequest = _bindings.CreateLazyMarshaler(FileTruncateRequest{})
+
+func (msg *FileTruncateRequest) Marshaler() _bindings.Marshaler {
+	return _mFileTruncateRequest
 }
 
 // Implements Payload.
@@ -1113,7 +1450,14 @@ func (_ *FileTruncateRequest) InlineSize() int {
 
 // Response for Truncate.
 type FileTruncateResponse struct {
+	_ struct{} `fidl2:"s,4,0"`
 	S _zx.Status
+}
+
+var _mFileTruncateResponse = _bindings.CreateLazyMarshaler(FileTruncateResponse{})
+
+func (msg *FileTruncateResponse) Marshaler() _bindings.Marshaler {
+	return _mFileTruncateResponse
 }
 
 // Implements Payload.
@@ -1128,6 +1472,13 @@ func (_ *FileTruncateResponse) InlineSize() int {
 
 // Request for GetFlags.
 type FileGetFlagsRequest struct {
+	_ struct{} `fidl2:"s,0,0"`
+}
+
+var _mFileGetFlagsRequest = _bindings.CreateLazyMarshaler(FileGetFlagsRequest{})
+
+func (msg *FileGetFlagsRequest) Marshaler() _bindings.Marshaler {
+	return _mFileGetFlagsRequest
 }
 
 // Implements Payload.
@@ -1142,8 +1493,15 @@ func (_ *FileGetFlagsRequest) InlineSize() int {
 
 // Response for GetFlags.
 type FileGetFlagsResponse struct {
+	_     struct{} `fidl2:"s,8,0"`
 	S     _zx.Status
 	Flags uint32
+}
+
+var _mFileGetFlagsResponse = _bindings.CreateLazyMarshaler(FileGetFlagsResponse{})
+
+func (msg *FileGetFlagsResponse) Marshaler() _bindings.Marshaler {
+	return _mFileGetFlagsResponse
 }
 
 // Implements Payload.
@@ -1158,7 +1516,14 @@ func (_ *FileGetFlagsResponse) InlineSize() int {
 
 // Request for SetFlags.
 type FileSetFlagsRequest struct {
+	_     struct{} `fidl2:"s,4,0"`
 	Flags uint32
+}
+
+var _mFileSetFlagsRequest = _bindings.CreateLazyMarshaler(FileSetFlagsRequest{})
+
+func (msg *FileSetFlagsRequest) Marshaler() _bindings.Marshaler {
+	return _mFileSetFlagsRequest
 }
 
 // Implements Payload.
@@ -1173,7 +1538,14 @@ func (_ *FileSetFlagsRequest) InlineSize() int {
 
 // Response for SetFlags.
 type FileSetFlagsResponse struct {
+	_ struct{} `fidl2:"s,4,0"`
 	S _zx.Status
+}
+
+var _mFileSetFlagsResponse = _bindings.CreateLazyMarshaler(FileSetFlagsResponse{})
+
+func (msg *FileSetFlagsResponse) Marshaler() _bindings.Marshaler {
+	return _mFileSetFlagsResponse
 }
 
 // Implements Payload.
@@ -1188,7 +1560,14 @@ func (_ *FileSetFlagsResponse) InlineSize() int {
 
 // Request for GetVmo.
 type FileGetVmoRequest struct {
+	_     struct{} `fidl2:"s,4,0"`
 	Flags uint32
+}
+
+var _mFileGetVmoRequest = _bindings.CreateLazyMarshaler(FileGetVmoRequest{})
+
+func (msg *FileGetVmoRequest) Marshaler() _bindings.Marshaler {
+	return _mFileGetVmoRequest
 }
 
 // Implements Payload.
@@ -1203,8 +1582,15 @@ func (_ *FileGetVmoRequest) InlineSize() int {
 
 // Response for GetVmo.
 type FileGetVmoResponse struct {
+	_   struct{} `fidl2:"s,8,0"`
 	S   _zx.Status
-	Vmo _zx.VMO `fidl:"*"`
+	Vmo _zx.VMO `fidl:"*" fidl2:"1"`
+}
+
+var _mFileGetVmoResponse = _bindings.CreateLazyMarshaler(FileGetVmoResponse{})
+
+func (msg *FileGetVmoResponse) Marshaler() _bindings.Marshaler {
+	return _mFileGetVmoResponse
 }
 
 // Implements Payload.
@@ -1568,7 +1954,14 @@ const (
 
 // Request for OnEvent.
 type DirectoryWatcherOnEventRequest struct {
-	Events []uint8 `fidl:"8192"`
+	_      struct{} `fidl2:"s,16,0"`
+	Events []uint8  `fidl:"8192" fidl2:"8192"`
+}
+
+var _mDirectoryWatcherOnEventRequest = _bindings.CreateLazyMarshaler(DirectoryWatcherOnEventRequest{})
+
+func (msg *DirectoryWatcherOnEventRequest) Marshaler() _bindings.Marshaler {
+	return _mDirectoryWatcherOnEventRequest
 }
 
 // Implements Payload.
@@ -1658,8 +2051,15 @@ const (
 
 // Request for Clone.
 type DirectoryCloneRequest struct {
+	_      struct{} `fidl2:"s,8,0"`
 	Flags  uint32
-	Object NodeInterfaceRequest
+	Object NodeInterfaceRequest `fidl2:"0"`
+}
+
+var _mDirectoryCloneRequest = _bindings.CreateLazyMarshaler(DirectoryCloneRequest{})
+
+func (msg *DirectoryCloneRequest) Marshaler() _bindings.Marshaler {
+	return _mDirectoryCloneRequest
 }
 
 // Implements Payload.
@@ -1675,6 +2075,13 @@ func (_ *DirectoryCloneRequest) InlineSize() int {
 // Clone has no response.
 // Request for Close.
 type DirectoryCloseRequest struct {
+	_ struct{} `fidl2:"s,0,0"`
+}
+
+var _mDirectoryCloseRequest = _bindings.CreateLazyMarshaler(DirectoryCloseRequest{})
+
+func (msg *DirectoryCloseRequest) Marshaler() _bindings.Marshaler {
+	return _mDirectoryCloseRequest
 }
 
 // Implements Payload.
@@ -1689,7 +2096,14 @@ func (_ *DirectoryCloseRequest) InlineSize() int {
 
 // Response for Close.
 type DirectoryCloseResponse struct {
+	_ struct{} `fidl2:"s,4,0"`
 	S _zx.Status
+}
+
+var _mDirectoryCloseResponse = _bindings.CreateLazyMarshaler(DirectoryCloseResponse{})
+
+func (msg *DirectoryCloseResponse) Marshaler() _bindings.Marshaler {
+	return _mDirectoryCloseResponse
 }
 
 // Implements Payload.
@@ -1704,6 +2118,13 @@ func (_ *DirectoryCloseResponse) InlineSize() int {
 
 // Request for Describe.
 type DirectoryDescribeRequest struct {
+	_ struct{} `fidl2:"s,0,0"`
+}
+
+var _mDirectoryDescribeRequest = _bindings.CreateLazyMarshaler(DirectoryDescribeRequest{})
+
+func (msg *DirectoryDescribeRequest) Marshaler() _bindings.Marshaler {
+	return _mDirectoryDescribeRequest
 }
 
 // Implements Payload.
@@ -1718,7 +2139,14 @@ func (_ *DirectoryDescribeRequest) InlineSize() int {
 
 // Response for Describe.
 type DirectoryDescribeResponse struct {
+	_    struct{} `fidl2:"s,32,0"`
 	Info NodeInfo
+}
+
+var _mDirectoryDescribeResponse = _bindings.CreateLazyMarshaler(DirectoryDescribeResponse{})
+
+func (msg *DirectoryDescribeResponse) Marshaler() _bindings.Marshaler {
+	return _mDirectoryDescribeResponse
 }
 
 // Implements Payload.
@@ -1735,8 +2163,15 @@ func (_ *DirectoryDescribeResponse) InlineSize() int {
 // OnOpen has no request.
 // Response for OnOpen.
 type DirectoryOnOpenResponse struct {
+	_    struct{} `fidl2:"s,16,0"`
 	S    _zx.Status
 	Info *NodeInfo
+}
+
+var _mDirectoryOnOpenResponse = _bindings.CreateLazyMarshaler(DirectoryOnOpenResponse{})
+
+func (msg *DirectoryOnOpenResponse) Marshaler() _bindings.Marshaler {
+	return _mDirectoryOnOpenResponse
 }
 
 // Implements Payload.
@@ -1751,6 +2186,13 @@ func (_ *DirectoryOnOpenResponse) InlineSize() int {
 
 // Request for Sync.
 type DirectorySyncRequest struct {
+	_ struct{} `fidl2:"s,0,0"`
+}
+
+var _mDirectorySyncRequest = _bindings.CreateLazyMarshaler(DirectorySyncRequest{})
+
+func (msg *DirectorySyncRequest) Marshaler() _bindings.Marshaler {
+	return _mDirectorySyncRequest
 }
 
 // Implements Payload.
@@ -1765,7 +2207,14 @@ func (_ *DirectorySyncRequest) InlineSize() int {
 
 // Response for Sync.
 type DirectorySyncResponse struct {
+	_ struct{} `fidl2:"s,4,0"`
 	S _zx.Status
+}
+
+var _mDirectorySyncResponse = _bindings.CreateLazyMarshaler(DirectorySyncResponse{})
+
+func (msg *DirectorySyncResponse) Marshaler() _bindings.Marshaler {
+	return _mDirectorySyncResponse
 }
 
 // Implements Payload.
@@ -1780,6 +2229,13 @@ func (_ *DirectorySyncResponse) InlineSize() int {
 
 // Request for GetAttr.
 type DirectoryGetAttrRequest struct {
+	_ struct{} `fidl2:"s,0,0"`
+}
+
+var _mDirectoryGetAttrRequest = _bindings.CreateLazyMarshaler(DirectoryGetAttrRequest{})
+
+func (msg *DirectoryGetAttrRequest) Marshaler() _bindings.Marshaler {
+	return _mDirectoryGetAttrRequest
 }
 
 // Implements Payload.
@@ -1794,8 +2250,15 @@ func (_ *DirectoryGetAttrRequest) InlineSize() int {
 
 // Response for GetAttr.
 type DirectoryGetAttrResponse struct {
+	_          struct{} `fidl2:"s,64,0"`
 	S          _zx.Status
 	Attributes NodeAttributes
+}
+
+var _mDirectoryGetAttrResponse = _bindings.CreateLazyMarshaler(DirectoryGetAttrResponse{})
+
+func (msg *DirectoryGetAttrResponse) Marshaler() _bindings.Marshaler {
+	return _mDirectoryGetAttrResponse
 }
 
 // Implements Payload.
@@ -1810,8 +2273,15 @@ func (_ *DirectoryGetAttrResponse) InlineSize() int {
 
 // Request for SetAttr.
 type DirectorySetAttrRequest struct {
+	_          struct{} `fidl2:"s,64,0"`
 	Flags      uint32
 	Attributes NodeAttributes
+}
+
+var _mDirectorySetAttrRequest = _bindings.CreateLazyMarshaler(DirectorySetAttrRequest{})
+
+func (msg *DirectorySetAttrRequest) Marshaler() _bindings.Marshaler {
+	return _mDirectorySetAttrRequest
 }
 
 // Implements Payload.
@@ -1826,7 +2296,14 @@ func (_ *DirectorySetAttrRequest) InlineSize() int {
 
 // Response for SetAttr.
 type DirectorySetAttrResponse struct {
+	_ struct{} `fidl2:"s,4,0"`
 	S _zx.Status
+}
+
+var _mDirectorySetAttrResponse = _bindings.CreateLazyMarshaler(DirectorySetAttrResponse{})
+
+func (msg *DirectorySetAttrResponse) Marshaler() _bindings.Marshaler {
+	return _mDirectorySetAttrResponse
 }
 
 // Implements Payload.
@@ -1841,10 +2318,17 @@ func (_ *DirectorySetAttrResponse) InlineSize() int {
 
 // Request for Ioctl.
 type DirectoryIoctlRequest struct {
+	_       struct{} `fidl2:"s,48,0"`
 	Opcode  uint32
 	MaxOut  uint64
-	Handles []_zx.Handle `fidl:"2"`
-	In      []uint8      `fidl:"8192"`
+	Handles []_zx.Handle `fidl:"2" fidl2:"2,0"`
+	In      []uint8      `fidl:"8192" fidl2:"8192"`
+}
+
+var _mDirectoryIoctlRequest = _bindings.CreateLazyMarshaler(DirectoryIoctlRequest{})
+
+func (msg *DirectoryIoctlRequest) Marshaler() _bindings.Marshaler {
+	return _mDirectoryIoctlRequest
 }
 
 // Implements Payload.
@@ -1859,9 +2343,16 @@ func (_ *DirectoryIoctlRequest) InlineSize() int {
 
 // Response for Ioctl.
 type DirectoryIoctlResponse struct {
+	_       struct{} `fidl2:"s,40,0"`
 	S       _zx.Status
-	Handles []_zx.Handle `fidl:"2"`
-	Out     []uint8      `fidl:"8192"`
+	Handles []_zx.Handle `fidl:"2" fidl2:"2,0"`
+	Out     []uint8      `fidl:"8192" fidl2:"8192"`
+}
+
+var _mDirectoryIoctlResponse = _bindings.CreateLazyMarshaler(DirectoryIoctlResponse{})
+
+func (msg *DirectoryIoctlResponse) Marshaler() _bindings.Marshaler {
+	return _mDirectoryIoctlResponse
 }
 
 // Implements Payload.
@@ -1876,10 +2367,17 @@ func (_ *DirectoryIoctlResponse) InlineSize() int {
 
 // Request for Open.
 type DirectoryOpenRequest struct {
+	_      struct{} `fidl2:"s,32,0"`
 	Flags  uint32
 	Mode   uint32
-	Path   string `fidl:"4096"`
-	Object NodeInterfaceRequest
+	Path   string               `fidl:"4096" fidl2:"4096"`
+	Object NodeInterfaceRequest `fidl2:"0"`
+}
+
+var _mDirectoryOpenRequest = _bindings.CreateLazyMarshaler(DirectoryOpenRequest{})
+
+func (msg *DirectoryOpenRequest) Marshaler() _bindings.Marshaler {
+	return _mDirectoryOpenRequest
 }
 
 // Implements Payload.
@@ -1895,7 +2393,14 @@ func (_ *DirectoryOpenRequest) InlineSize() int {
 // Open has no response.
 // Request for Unlink.
 type DirectoryUnlinkRequest struct {
-	Path string `fidl:"4096"`
+	_    struct{} `fidl2:"s,16,0"`
+	Path string   `fidl:"4096" fidl2:"4096"`
+}
+
+var _mDirectoryUnlinkRequest = _bindings.CreateLazyMarshaler(DirectoryUnlinkRequest{})
+
+func (msg *DirectoryUnlinkRequest) Marshaler() _bindings.Marshaler {
+	return _mDirectoryUnlinkRequest
 }
 
 // Implements Payload.
@@ -1910,7 +2415,14 @@ func (_ *DirectoryUnlinkRequest) InlineSize() int {
 
 // Response for Unlink.
 type DirectoryUnlinkResponse struct {
+	_ struct{} `fidl2:"s,4,0"`
 	S _zx.Status
+}
+
+var _mDirectoryUnlinkResponse = _bindings.CreateLazyMarshaler(DirectoryUnlinkResponse{})
+
+func (msg *DirectoryUnlinkResponse) Marshaler() _bindings.Marshaler {
+	return _mDirectoryUnlinkResponse
 }
 
 // Implements Payload.
@@ -1925,7 +2437,14 @@ func (_ *DirectoryUnlinkResponse) InlineSize() int {
 
 // Request for ReadDirents.
 type DirectoryReadDirentsRequest struct {
-	MaxOut uint64
+	_        struct{} `fidl2:"s,8,0"`
+	MaxBytes uint64
+}
+
+var _mDirectoryReadDirentsRequest = _bindings.CreateLazyMarshaler(DirectoryReadDirentsRequest{})
+
+func (msg *DirectoryReadDirentsRequest) Marshaler() _bindings.Marshaler {
+	return _mDirectoryReadDirentsRequest
 }
 
 // Implements Payload.
@@ -1940,8 +2459,15 @@ func (_ *DirectoryReadDirentsRequest) InlineSize() int {
 
 // Response for ReadDirents.
 type DirectoryReadDirentsResponse struct {
+	_       struct{} `fidl2:"s,24,0"`
 	S       _zx.Status
-	Dirents []uint8 `fidl:"8192"`
+	Dirents []uint8 `fidl:"8192" fidl2:"8192"`
+}
+
+var _mDirectoryReadDirentsResponse = _bindings.CreateLazyMarshaler(DirectoryReadDirentsResponse{})
+
+func (msg *DirectoryReadDirentsResponse) Marshaler() _bindings.Marshaler {
+	return _mDirectoryReadDirentsResponse
 }
 
 // Implements Payload.
@@ -1956,6 +2482,13 @@ func (_ *DirectoryReadDirentsResponse) InlineSize() int {
 
 // Request for Rewind.
 type DirectoryRewindRequest struct {
+	_ struct{} `fidl2:"s,0,0"`
+}
+
+var _mDirectoryRewindRequest = _bindings.CreateLazyMarshaler(DirectoryRewindRequest{})
+
+func (msg *DirectoryRewindRequest) Marshaler() _bindings.Marshaler {
+	return _mDirectoryRewindRequest
 }
 
 // Implements Payload.
@@ -1970,7 +2503,14 @@ func (_ *DirectoryRewindRequest) InlineSize() int {
 
 // Response for Rewind.
 type DirectoryRewindResponse struct {
+	_ struct{} `fidl2:"s,4,0"`
 	S _zx.Status
+}
+
+var _mDirectoryRewindResponse = _bindings.CreateLazyMarshaler(DirectoryRewindResponse{})
+
+func (msg *DirectoryRewindResponse) Marshaler() _bindings.Marshaler {
+	return _mDirectoryRewindResponse
 }
 
 // Implements Payload.
@@ -1985,6 +2525,13 @@ func (_ *DirectoryRewindResponse) InlineSize() int {
 
 // Request for GetToken.
 type DirectoryGetTokenRequest struct {
+	_ struct{} `fidl2:"s,0,0"`
+}
+
+var _mDirectoryGetTokenRequest = _bindings.CreateLazyMarshaler(DirectoryGetTokenRequest{})
+
+func (msg *DirectoryGetTokenRequest) Marshaler() _bindings.Marshaler {
+	return _mDirectoryGetTokenRequest
 }
 
 // Implements Payload.
@@ -1999,8 +2546,15 @@ func (_ *DirectoryGetTokenRequest) InlineSize() int {
 
 // Response for GetToken.
 type DirectoryGetTokenResponse struct {
+	_     struct{} `fidl2:"s,8,0"`
 	S     _zx.Status
-	Token _zx.Handle `fidl:"*"`
+	Token _zx.Handle `fidl:"*" fidl2:"1"`
+}
+
+var _mDirectoryGetTokenResponse = _bindings.CreateLazyMarshaler(DirectoryGetTokenResponse{})
+
+func (msg *DirectoryGetTokenResponse) Marshaler() _bindings.Marshaler {
+	return _mDirectoryGetTokenResponse
 }
 
 // Implements Payload.
@@ -2015,9 +2569,16 @@ func (_ *DirectoryGetTokenResponse) InlineSize() int {
 
 // Request for Rename.
 type DirectoryRenameRequest struct {
-	Src            string `fidl:"4096"`
-	DstParentToken _zx.Handle
-	Dst            string `fidl:"4096"`
+	_              struct{}   `fidl2:"s,40,0"`
+	Src            string     `fidl:"4096" fidl2:"4096"`
+	DstParentToken _zx.Handle `fidl2:"0"`
+	Dst            string     `fidl:"4096" fidl2:"4096"`
+}
+
+var _mDirectoryRenameRequest = _bindings.CreateLazyMarshaler(DirectoryRenameRequest{})
+
+func (msg *DirectoryRenameRequest) Marshaler() _bindings.Marshaler {
+	return _mDirectoryRenameRequest
 }
 
 // Implements Payload.
@@ -2032,7 +2593,14 @@ func (_ *DirectoryRenameRequest) InlineSize() int {
 
 // Response for Rename.
 type DirectoryRenameResponse struct {
+	_ struct{} `fidl2:"s,4,0"`
 	S _zx.Status
+}
+
+var _mDirectoryRenameResponse = _bindings.CreateLazyMarshaler(DirectoryRenameResponse{})
+
+func (msg *DirectoryRenameResponse) Marshaler() _bindings.Marshaler {
+	return _mDirectoryRenameResponse
 }
 
 // Implements Payload.
@@ -2047,9 +2615,16 @@ func (_ *DirectoryRenameResponse) InlineSize() int {
 
 // Request for Link.
 type DirectoryLinkRequest struct {
-	Src            string `fidl:"4096"`
-	DstParentToken _zx.Handle
-	Dst            string `fidl:"4096"`
+	_              struct{}   `fidl2:"s,40,0"`
+	Src            string     `fidl:"4096" fidl2:"4096"`
+	DstParentToken _zx.Handle `fidl2:"0"`
+	Dst            string     `fidl:"4096" fidl2:"4096"`
+}
+
+var _mDirectoryLinkRequest = _bindings.CreateLazyMarshaler(DirectoryLinkRequest{})
+
+func (msg *DirectoryLinkRequest) Marshaler() _bindings.Marshaler {
+	return _mDirectoryLinkRequest
 }
 
 // Implements Payload.
@@ -2064,7 +2639,14 @@ func (_ *DirectoryLinkRequest) InlineSize() int {
 
 // Response for Link.
 type DirectoryLinkResponse struct {
+	_ struct{} `fidl2:"s,4,0"`
 	S _zx.Status
+}
+
+var _mDirectoryLinkResponse = _bindings.CreateLazyMarshaler(DirectoryLinkResponse{})
+
+func (msg *DirectoryLinkResponse) Marshaler() _bindings.Marshaler {
+	return _mDirectoryLinkResponse
 }
 
 // Implements Payload.
@@ -2079,9 +2661,16 @@ func (_ *DirectoryLinkResponse) InlineSize() int {
 
 // Request for Watch.
 type DirectoryWatchRequest struct {
+	_       struct{} `fidl2:"s,12,0"`
 	Mask    uint32
 	Options uint32
-	Watcher _zx.Channel
+	Watcher _zx.Channel `fidl2:"0"`
+}
+
+var _mDirectoryWatchRequest = _bindings.CreateLazyMarshaler(DirectoryWatchRequest{})
+
+func (msg *DirectoryWatchRequest) Marshaler() _bindings.Marshaler {
+	return _mDirectoryWatchRequest
 }
 
 // Implements Payload.
@@ -2096,7 +2685,14 @@ func (_ *DirectoryWatchRequest) InlineSize() int {
 
 // Response for Watch.
 type DirectoryWatchResponse struct {
+	_ struct{} `fidl2:"s,4,0"`
 	S _zx.Status
+}
+
+var _mDirectoryWatchResponse = _bindings.CreateLazyMarshaler(DirectoryWatchResponse{})
+
+func (msg *DirectoryWatchResponse) Marshaler() _bindings.Marshaler {
+	return _mDirectoryWatchResponse
 }
 
 // Implements Payload.
@@ -2186,9 +2782,9 @@ func (p *DirectoryInterface) Unlink(path string) (_zx.Status, error) {
 	err := ((*_bindings.Proxy)(p)).Call(DirectoryUnlinkOrdinal, &req_, &resp_)
 	return resp_.S, err
 }
-func (p *DirectoryInterface) ReadDirents(maxOut uint64) (_zx.Status, []uint8, error) {
+func (p *DirectoryInterface) ReadDirents(maxBytes uint64) (_zx.Status, []uint8, error) {
 	req_ := DirectoryReadDirentsRequest{
-		MaxOut: maxOut,
+		MaxBytes: maxBytes,
 	}
 	resp_ := DirectoryReadDirentsResponse{}
 	err := ((*_bindings.Proxy)(p)).Call(DirectoryReadDirentsOrdinal, &req_, &resp_)
@@ -2248,7 +2844,7 @@ type Directory interface {
 	Ioctl(opcode uint32, maxOut uint64, handles []_zx.Handle, in []uint8) (_zx.Status, []_zx.Handle, []uint8, error)
 	Open(flags uint32, mode uint32, path string, object NodeInterfaceRequest) error
 	Unlink(path string) (_zx.Status, error)
-	ReadDirents(maxOut uint64) (_zx.Status, []uint8, error)
+	ReadDirents(maxBytes uint64) (_zx.Status, []uint8, error)
 	Rewind() (_zx.Status, error)
 	GetToken() (_zx.Status, _zx.Handle, error)
 	Rename(src string, dstParentToken _zx.Handle, dst string) (_zx.Status, error)
@@ -2355,7 +2951,7 @@ func (s *DirectoryStub) Dispatch(ord uint32, b_ []byte, h_ []_zx.Handle) (_bindi
 			return nil, err_
 		}
 		out_ := DirectoryReadDirentsResponse{}
-		s, dirents, err_ := s.Impl.ReadDirents(in_.MaxOut)
+		s, dirents, err_ := s.Impl.ReadDirents(in_.MaxBytes)
 		out_.S = s
 		out_.Dirents = dirents
 		return &out_, err_
@@ -2459,8 +3055,15 @@ const (
 
 // Request for Clone.
 type DirectoryAdminCloneRequest struct {
+	_      struct{} `fidl2:"s,8,0"`
 	Flags  uint32
-	Object NodeInterfaceRequest
+	Object NodeInterfaceRequest `fidl2:"0"`
+}
+
+var _mDirectoryAdminCloneRequest = _bindings.CreateLazyMarshaler(DirectoryAdminCloneRequest{})
+
+func (msg *DirectoryAdminCloneRequest) Marshaler() _bindings.Marshaler {
+	return _mDirectoryAdminCloneRequest
 }
 
 // Implements Payload.
@@ -2476,6 +3079,13 @@ func (_ *DirectoryAdminCloneRequest) InlineSize() int {
 // Clone has no response.
 // Request for Close.
 type DirectoryAdminCloseRequest struct {
+	_ struct{} `fidl2:"s,0,0"`
+}
+
+var _mDirectoryAdminCloseRequest = _bindings.CreateLazyMarshaler(DirectoryAdminCloseRequest{})
+
+func (msg *DirectoryAdminCloseRequest) Marshaler() _bindings.Marshaler {
+	return _mDirectoryAdminCloseRequest
 }
 
 // Implements Payload.
@@ -2490,7 +3100,14 @@ func (_ *DirectoryAdminCloseRequest) InlineSize() int {
 
 // Response for Close.
 type DirectoryAdminCloseResponse struct {
+	_ struct{} `fidl2:"s,4,0"`
 	S _zx.Status
+}
+
+var _mDirectoryAdminCloseResponse = _bindings.CreateLazyMarshaler(DirectoryAdminCloseResponse{})
+
+func (msg *DirectoryAdminCloseResponse) Marshaler() _bindings.Marshaler {
+	return _mDirectoryAdminCloseResponse
 }
 
 // Implements Payload.
@@ -2505,6 +3122,13 @@ func (_ *DirectoryAdminCloseResponse) InlineSize() int {
 
 // Request for Describe.
 type DirectoryAdminDescribeRequest struct {
+	_ struct{} `fidl2:"s,0,0"`
+}
+
+var _mDirectoryAdminDescribeRequest = _bindings.CreateLazyMarshaler(DirectoryAdminDescribeRequest{})
+
+func (msg *DirectoryAdminDescribeRequest) Marshaler() _bindings.Marshaler {
+	return _mDirectoryAdminDescribeRequest
 }
 
 // Implements Payload.
@@ -2519,7 +3143,14 @@ func (_ *DirectoryAdminDescribeRequest) InlineSize() int {
 
 // Response for Describe.
 type DirectoryAdminDescribeResponse struct {
+	_    struct{} `fidl2:"s,32,0"`
 	Info NodeInfo
+}
+
+var _mDirectoryAdminDescribeResponse = _bindings.CreateLazyMarshaler(DirectoryAdminDescribeResponse{})
+
+func (msg *DirectoryAdminDescribeResponse) Marshaler() _bindings.Marshaler {
+	return _mDirectoryAdminDescribeResponse
 }
 
 // Implements Payload.
@@ -2536,8 +3167,15 @@ func (_ *DirectoryAdminDescribeResponse) InlineSize() int {
 // OnOpen has no request.
 // Response for OnOpen.
 type DirectoryAdminOnOpenResponse struct {
+	_    struct{} `fidl2:"s,16,0"`
 	S    _zx.Status
 	Info *NodeInfo
+}
+
+var _mDirectoryAdminOnOpenResponse = _bindings.CreateLazyMarshaler(DirectoryAdminOnOpenResponse{})
+
+func (msg *DirectoryAdminOnOpenResponse) Marshaler() _bindings.Marshaler {
+	return _mDirectoryAdminOnOpenResponse
 }
 
 // Implements Payload.
@@ -2552,6 +3190,13 @@ func (_ *DirectoryAdminOnOpenResponse) InlineSize() int {
 
 // Request for Sync.
 type DirectoryAdminSyncRequest struct {
+	_ struct{} `fidl2:"s,0,0"`
+}
+
+var _mDirectoryAdminSyncRequest = _bindings.CreateLazyMarshaler(DirectoryAdminSyncRequest{})
+
+func (msg *DirectoryAdminSyncRequest) Marshaler() _bindings.Marshaler {
+	return _mDirectoryAdminSyncRequest
 }
 
 // Implements Payload.
@@ -2566,7 +3211,14 @@ func (_ *DirectoryAdminSyncRequest) InlineSize() int {
 
 // Response for Sync.
 type DirectoryAdminSyncResponse struct {
+	_ struct{} `fidl2:"s,4,0"`
 	S _zx.Status
+}
+
+var _mDirectoryAdminSyncResponse = _bindings.CreateLazyMarshaler(DirectoryAdminSyncResponse{})
+
+func (msg *DirectoryAdminSyncResponse) Marshaler() _bindings.Marshaler {
+	return _mDirectoryAdminSyncResponse
 }
 
 // Implements Payload.
@@ -2581,6 +3233,13 @@ func (_ *DirectoryAdminSyncResponse) InlineSize() int {
 
 // Request for GetAttr.
 type DirectoryAdminGetAttrRequest struct {
+	_ struct{} `fidl2:"s,0,0"`
+}
+
+var _mDirectoryAdminGetAttrRequest = _bindings.CreateLazyMarshaler(DirectoryAdminGetAttrRequest{})
+
+func (msg *DirectoryAdminGetAttrRequest) Marshaler() _bindings.Marshaler {
+	return _mDirectoryAdminGetAttrRequest
 }
 
 // Implements Payload.
@@ -2595,8 +3254,15 @@ func (_ *DirectoryAdminGetAttrRequest) InlineSize() int {
 
 // Response for GetAttr.
 type DirectoryAdminGetAttrResponse struct {
+	_          struct{} `fidl2:"s,64,0"`
 	S          _zx.Status
 	Attributes NodeAttributes
+}
+
+var _mDirectoryAdminGetAttrResponse = _bindings.CreateLazyMarshaler(DirectoryAdminGetAttrResponse{})
+
+func (msg *DirectoryAdminGetAttrResponse) Marshaler() _bindings.Marshaler {
+	return _mDirectoryAdminGetAttrResponse
 }
 
 // Implements Payload.
@@ -2611,8 +3277,15 @@ func (_ *DirectoryAdminGetAttrResponse) InlineSize() int {
 
 // Request for SetAttr.
 type DirectoryAdminSetAttrRequest struct {
+	_          struct{} `fidl2:"s,64,0"`
 	Flags      uint32
 	Attributes NodeAttributes
+}
+
+var _mDirectoryAdminSetAttrRequest = _bindings.CreateLazyMarshaler(DirectoryAdminSetAttrRequest{})
+
+func (msg *DirectoryAdminSetAttrRequest) Marshaler() _bindings.Marshaler {
+	return _mDirectoryAdminSetAttrRequest
 }
 
 // Implements Payload.
@@ -2627,7 +3300,14 @@ func (_ *DirectoryAdminSetAttrRequest) InlineSize() int {
 
 // Response for SetAttr.
 type DirectoryAdminSetAttrResponse struct {
+	_ struct{} `fidl2:"s,4,0"`
 	S _zx.Status
+}
+
+var _mDirectoryAdminSetAttrResponse = _bindings.CreateLazyMarshaler(DirectoryAdminSetAttrResponse{})
+
+func (msg *DirectoryAdminSetAttrResponse) Marshaler() _bindings.Marshaler {
+	return _mDirectoryAdminSetAttrResponse
 }
 
 // Implements Payload.
@@ -2642,10 +3322,17 @@ func (_ *DirectoryAdminSetAttrResponse) InlineSize() int {
 
 // Request for Ioctl.
 type DirectoryAdminIoctlRequest struct {
+	_       struct{} `fidl2:"s,48,0"`
 	Opcode  uint32
 	MaxOut  uint64
-	Handles []_zx.Handle `fidl:"2"`
-	In      []uint8      `fidl:"8192"`
+	Handles []_zx.Handle `fidl:"2" fidl2:"2,0"`
+	In      []uint8      `fidl:"8192" fidl2:"8192"`
+}
+
+var _mDirectoryAdminIoctlRequest = _bindings.CreateLazyMarshaler(DirectoryAdminIoctlRequest{})
+
+func (msg *DirectoryAdminIoctlRequest) Marshaler() _bindings.Marshaler {
+	return _mDirectoryAdminIoctlRequest
 }
 
 // Implements Payload.
@@ -2660,9 +3347,16 @@ func (_ *DirectoryAdminIoctlRequest) InlineSize() int {
 
 // Response for Ioctl.
 type DirectoryAdminIoctlResponse struct {
+	_       struct{} `fidl2:"s,40,0"`
 	S       _zx.Status
-	Handles []_zx.Handle `fidl:"2"`
-	Out     []uint8      `fidl:"8192"`
+	Handles []_zx.Handle `fidl:"2" fidl2:"2,0"`
+	Out     []uint8      `fidl:"8192" fidl2:"8192"`
+}
+
+var _mDirectoryAdminIoctlResponse = _bindings.CreateLazyMarshaler(DirectoryAdminIoctlResponse{})
+
+func (msg *DirectoryAdminIoctlResponse) Marshaler() _bindings.Marshaler {
+	return _mDirectoryAdminIoctlResponse
 }
 
 // Implements Payload.
@@ -2677,10 +3371,17 @@ func (_ *DirectoryAdminIoctlResponse) InlineSize() int {
 
 // Request for Open.
 type DirectoryAdminOpenRequest struct {
+	_      struct{} `fidl2:"s,32,0"`
 	Flags  uint32
 	Mode   uint32
-	Path   string `fidl:"4096"`
-	Object NodeInterfaceRequest
+	Path   string               `fidl:"4096" fidl2:"4096"`
+	Object NodeInterfaceRequest `fidl2:"0"`
+}
+
+var _mDirectoryAdminOpenRequest = _bindings.CreateLazyMarshaler(DirectoryAdminOpenRequest{})
+
+func (msg *DirectoryAdminOpenRequest) Marshaler() _bindings.Marshaler {
+	return _mDirectoryAdminOpenRequest
 }
 
 // Implements Payload.
@@ -2696,7 +3397,14 @@ func (_ *DirectoryAdminOpenRequest) InlineSize() int {
 // Open has no response.
 // Request for Unlink.
 type DirectoryAdminUnlinkRequest struct {
-	Path string `fidl:"4096"`
+	_    struct{} `fidl2:"s,16,0"`
+	Path string   `fidl:"4096" fidl2:"4096"`
+}
+
+var _mDirectoryAdminUnlinkRequest = _bindings.CreateLazyMarshaler(DirectoryAdminUnlinkRequest{})
+
+func (msg *DirectoryAdminUnlinkRequest) Marshaler() _bindings.Marshaler {
+	return _mDirectoryAdminUnlinkRequest
 }
 
 // Implements Payload.
@@ -2711,7 +3419,14 @@ func (_ *DirectoryAdminUnlinkRequest) InlineSize() int {
 
 // Response for Unlink.
 type DirectoryAdminUnlinkResponse struct {
+	_ struct{} `fidl2:"s,4,0"`
 	S _zx.Status
+}
+
+var _mDirectoryAdminUnlinkResponse = _bindings.CreateLazyMarshaler(DirectoryAdminUnlinkResponse{})
+
+func (msg *DirectoryAdminUnlinkResponse) Marshaler() _bindings.Marshaler {
+	return _mDirectoryAdminUnlinkResponse
 }
 
 // Implements Payload.
@@ -2726,7 +3441,14 @@ func (_ *DirectoryAdminUnlinkResponse) InlineSize() int {
 
 // Request for ReadDirents.
 type DirectoryAdminReadDirentsRequest struct {
-	MaxOut uint64
+	_        struct{} `fidl2:"s,8,0"`
+	MaxBytes uint64
+}
+
+var _mDirectoryAdminReadDirentsRequest = _bindings.CreateLazyMarshaler(DirectoryAdminReadDirentsRequest{})
+
+func (msg *DirectoryAdminReadDirentsRequest) Marshaler() _bindings.Marshaler {
+	return _mDirectoryAdminReadDirentsRequest
 }
 
 // Implements Payload.
@@ -2741,8 +3463,15 @@ func (_ *DirectoryAdminReadDirentsRequest) InlineSize() int {
 
 // Response for ReadDirents.
 type DirectoryAdminReadDirentsResponse struct {
+	_       struct{} `fidl2:"s,24,0"`
 	S       _zx.Status
-	Dirents []uint8 `fidl:"8192"`
+	Dirents []uint8 `fidl:"8192" fidl2:"8192"`
+}
+
+var _mDirectoryAdminReadDirentsResponse = _bindings.CreateLazyMarshaler(DirectoryAdminReadDirentsResponse{})
+
+func (msg *DirectoryAdminReadDirentsResponse) Marshaler() _bindings.Marshaler {
+	return _mDirectoryAdminReadDirentsResponse
 }
 
 // Implements Payload.
@@ -2757,6 +3486,13 @@ func (_ *DirectoryAdminReadDirentsResponse) InlineSize() int {
 
 // Request for Rewind.
 type DirectoryAdminRewindRequest struct {
+	_ struct{} `fidl2:"s,0,0"`
+}
+
+var _mDirectoryAdminRewindRequest = _bindings.CreateLazyMarshaler(DirectoryAdminRewindRequest{})
+
+func (msg *DirectoryAdminRewindRequest) Marshaler() _bindings.Marshaler {
+	return _mDirectoryAdminRewindRequest
 }
 
 // Implements Payload.
@@ -2771,7 +3507,14 @@ func (_ *DirectoryAdminRewindRequest) InlineSize() int {
 
 // Response for Rewind.
 type DirectoryAdminRewindResponse struct {
+	_ struct{} `fidl2:"s,4,0"`
 	S _zx.Status
+}
+
+var _mDirectoryAdminRewindResponse = _bindings.CreateLazyMarshaler(DirectoryAdminRewindResponse{})
+
+func (msg *DirectoryAdminRewindResponse) Marshaler() _bindings.Marshaler {
+	return _mDirectoryAdminRewindResponse
 }
 
 // Implements Payload.
@@ -2786,6 +3529,13 @@ func (_ *DirectoryAdminRewindResponse) InlineSize() int {
 
 // Request for GetToken.
 type DirectoryAdminGetTokenRequest struct {
+	_ struct{} `fidl2:"s,0,0"`
+}
+
+var _mDirectoryAdminGetTokenRequest = _bindings.CreateLazyMarshaler(DirectoryAdminGetTokenRequest{})
+
+func (msg *DirectoryAdminGetTokenRequest) Marshaler() _bindings.Marshaler {
+	return _mDirectoryAdminGetTokenRequest
 }
 
 // Implements Payload.
@@ -2800,8 +3550,15 @@ func (_ *DirectoryAdminGetTokenRequest) InlineSize() int {
 
 // Response for GetToken.
 type DirectoryAdminGetTokenResponse struct {
+	_     struct{} `fidl2:"s,8,0"`
 	S     _zx.Status
-	Token _zx.Handle `fidl:"*"`
+	Token _zx.Handle `fidl:"*" fidl2:"1"`
+}
+
+var _mDirectoryAdminGetTokenResponse = _bindings.CreateLazyMarshaler(DirectoryAdminGetTokenResponse{})
+
+func (msg *DirectoryAdminGetTokenResponse) Marshaler() _bindings.Marshaler {
+	return _mDirectoryAdminGetTokenResponse
 }
 
 // Implements Payload.
@@ -2816,9 +3573,16 @@ func (_ *DirectoryAdminGetTokenResponse) InlineSize() int {
 
 // Request for Rename.
 type DirectoryAdminRenameRequest struct {
-	Src            string `fidl:"4096"`
-	DstParentToken _zx.Handle
-	Dst            string `fidl:"4096"`
+	_              struct{}   `fidl2:"s,40,0"`
+	Src            string     `fidl:"4096" fidl2:"4096"`
+	DstParentToken _zx.Handle `fidl2:"0"`
+	Dst            string     `fidl:"4096" fidl2:"4096"`
+}
+
+var _mDirectoryAdminRenameRequest = _bindings.CreateLazyMarshaler(DirectoryAdminRenameRequest{})
+
+func (msg *DirectoryAdminRenameRequest) Marshaler() _bindings.Marshaler {
+	return _mDirectoryAdminRenameRequest
 }
 
 // Implements Payload.
@@ -2833,7 +3597,14 @@ func (_ *DirectoryAdminRenameRequest) InlineSize() int {
 
 // Response for Rename.
 type DirectoryAdminRenameResponse struct {
+	_ struct{} `fidl2:"s,4,0"`
 	S _zx.Status
+}
+
+var _mDirectoryAdminRenameResponse = _bindings.CreateLazyMarshaler(DirectoryAdminRenameResponse{})
+
+func (msg *DirectoryAdminRenameResponse) Marshaler() _bindings.Marshaler {
+	return _mDirectoryAdminRenameResponse
 }
 
 // Implements Payload.
@@ -2848,9 +3619,16 @@ func (_ *DirectoryAdminRenameResponse) InlineSize() int {
 
 // Request for Link.
 type DirectoryAdminLinkRequest struct {
-	Src            string `fidl:"4096"`
-	DstParentToken _zx.Handle
-	Dst            string `fidl:"4096"`
+	_              struct{}   `fidl2:"s,40,0"`
+	Src            string     `fidl:"4096" fidl2:"4096"`
+	DstParentToken _zx.Handle `fidl2:"0"`
+	Dst            string     `fidl:"4096" fidl2:"4096"`
+}
+
+var _mDirectoryAdminLinkRequest = _bindings.CreateLazyMarshaler(DirectoryAdminLinkRequest{})
+
+func (msg *DirectoryAdminLinkRequest) Marshaler() _bindings.Marshaler {
+	return _mDirectoryAdminLinkRequest
 }
 
 // Implements Payload.
@@ -2865,7 +3643,14 @@ func (_ *DirectoryAdminLinkRequest) InlineSize() int {
 
 // Response for Link.
 type DirectoryAdminLinkResponse struct {
+	_ struct{} `fidl2:"s,4,0"`
 	S _zx.Status
+}
+
+var _mDirectoryAdminLinkResponse = _bindings.CreateLazyMarshaler(DirectoryAdminLinkResponse{})
+
+func (msg *DirectoryAdminLinkResponse) Marshaler() _bindings.Marshaler {
+	return _mDirectoryAdminLinkResponse
 }
 
 // Implements Payload.
@@ -2880,9 +3665,16 @@ func (_ *DirectoryAdminLinkResponse) InlineSize() int {
 
 // Request for Watch.
 type DirectoryAdminWatchRequest struct {
+	_       struct{} `fidl2:"s,12,0"`
 	Mask    uint32
 	Options uint32
-	Watcher _zx.Channel
+	Watcher _zx.Channel `fidl2:"0"`
+}
+
+var _mDirectoryAdminWatchRequest = _bindings.CreateLazyMarshaler(DirectoryAdminWatchRequest{})
+
+func (msg *DirectoryAdminWatchRequest) Marshaler() _bindings.Marshaler {
+	return _mDirectoryAdminWatchRequest
 }
 
 // Implements Payload.
@@ -2897,7 +3689,14 @@ func (_ *DirectoryAdminWatchRequest) InlineSize() int {
 
 // Response for Watch.
 type DirectoryAdminWatchResponse struct {
+	_ struct{} `fidl2:"s,4,0"`
 	S _zx.Status
+}
+
+var _mDirectoryAdminWatchResponse = _bindings.CreateLazyMarshaler(DirectoryAdminWatchResponse{})
+
+func (msg *DirectoryAdminWatchResponse) Marshaler() _bindings.Marshaler {
+	return _mDirectoryAdminWatchResponse
 }
 
 // Implements Payload.
@@ -2912,7 +3711,14 @@ func (_ *DirectoryAdminWatchResponse) InlineSize() int {
 
 // Request for Mount.
 type DirectoryAdminMountRequest struct {
+	_      struct{} `fidl2:"s,4,0"`
 	Remote DirectoryInterface
+}
+
+var _mDirectoryAdminMountRequest = _bindings.CreateLazyMarshaler(DirectoryAdminMountRequest{})
+
+func (msg *DirectoryAdminMountRequest) Marshaler() _bindings.Marshaler {
+	return _mDirectoryAdminMountRequest
 }
 
 // Implements Payload.
@@ -2927,7 +3733,14 @@ func (_ *DirectoryAdminMountRequest) InlineSize() int {
 
 // Response for Mount.
 type DirectoryAdminMountResponse struct {
+	_ struct{} `fidl2:"s,4,0"`
 	S _zx.Status
+}
+
+var _mDirectoryAdminMountResponse = _bindings.CreateLazyMarshaler(DirectoryAdminMountResponse{})
+
+func (msg *DirectoryAdminMountResponse) Marshaler() _bindings.Marshaler {
+	return _mDirectoryAdminMountResponse
 }
 
 // Implements Payload.
@@ -2942,9 +3755,16 @@ func (_ *DirectoryAdminMountResponse) InlineSize() int {
 
 // Request for MountAndCreate.
 type DirectoryAdminMountAndCreateRequest struct {
+	_      struct{} `fidl2:"s,32,0"`
 	Remote DirectoryInterface
-	Name   string `fidl:"255"`
+	Name   string `fidl:"255" fidl2:"255"`
 	Flags  uint32
+}
+
+var _mDirectoryAdminMountAndCreateRequest = _bindings.CreateLazyMarshaler(DirectoryAdminMountAndCreateRequest{})
+
+func (msg *DirectoryAdminMountAndCreateRequest) Marshaler() _bindings.Marshaler {
+	return _mDirectoryAdminMountAndCreateRequest
 }
 
 // Implements Payload.
@@ -2959,7 +3779,14 @@ func (_ *DirectoryAdminMountAndCreateRequest) InlineSize() int {
 
 // Response for MountAndCreate.
 type DirectoryAdminMountAndCreateResponse struct {
+	_ struct{} `fidl2:"s,4,0"`
 	S _zx.Status
+}
+
+var _mDirectoryAdminMountAndCreateResponse = _bindings.CreateLazyMarshaler(DirectoryAdminMountAndCreateResponse{})
+
+func (msg *DirectoryAdminMountAndCreateResponse) Marshaler() _bindings.Marshaler {
+	return _mDirectoryAdminMountAndCreateResponse
 }
 
 // Implements Payload.
@@ -2974,6 +3801,13 @@ func (_ *DirectoryAdminMountAndCreateResponse) InlineSize() int {
 
 // Request for Unmount.
 type DirectoryAdminUnmountRequest struct {
+	_ struct{} `fidl2:"s,0,0"`
+}
+
+var _mDirectoryAdminUnmountRequest = _bindings.CreateLazyMarshaler(DirectoryAdminUnmountRequest{})
+
+func (msg *DirectoryAdminUnmountRequest) Marshaler() _bindings.Marshaler {
+	return _mDirectoryAdminUnmountRequest
 }
 
 // Implements Payload.
@@ -2988,7 +3822,14 @@ func (_ *DirectoryAdminUnmountRequest) InlineSize() int {
 
 // Response for Unmount.
 type DirectoryAdminUnmountResponse struct {
+	_ struct{} `fidl2:"s,4,0"`
 	S _zx.Status
+}
+
+var _mDirectoryAdminUnmountResponse = _bindings.CreateLazyMarshaler(DirectoryAdminUnmountResponse{})
+
+func (msg *DirectoryAdminUnmountResponse) Marshaler() _bindings.Marshaler {
+	return _mDirectoryAdminUnmountResponse
 }
 
 // Implements Payload.
@@ -3003,6 +3844,13 @@ func (_ *DirectoryAdminUnmountResponse) InlineSize() int {
 
 // Request for UnmountNode.
 type DirectoryAdminUnmountNodeRequest struct {
+	_ struct{} `fidl2:"s,0,0"`
+}
+
+var _mDirectoryAdminUnmountNodeRequest = _bindings.CreateLazyMarshaler(DirectoryAdminUnmountNodeRequest{})
+
+func (msg *DirectoryAdminUnmountNodeRequest) Marshaler() _bindings.Marshaler {
+	return _mDirectoryAdminUnmountNodeRequest
 }
 
 // Implements Payload.
@@ -3017,8 +3865,15 @@ func (_ *DirectoryAdminUnmountNodeRequest) InlineSize() int {
 
 // Response for UnmountNode.
 type DirectoryAdminUnmountNodeResponse struct {
+	_      struct{} `fidl2:"s,8,0"`
 	S      _zx.Status
 	Remote DirectoryInterface `fidl:"*"`
+}
+
+var _mDirectoryAdminUnmountNodeResponse = _bindings.CreateLazyMarshaler(DirectoryAdminUnmountNodeResponse{})
+
+func (msg *DirectoryAdminUnmountNodeResponse) Marshaler() _bindings.Marshaler {
+	return _mDirectoryAdminUnmountNodeResponse
 }
 
 // Implements Payload.
@@ -3033,6 +3888,13 @@ func (_ *DirectoryAdminUnmountNodeResponse) InlineSize() int {
 
 // Request for QueryFilesystem.
 type DirectoryAdminQueryFilesystemRequest struct {
+	_ struct{} `fidl2:"s,0,0"`
+}
+
+var _mDirectoryAdminQueryFilesystemRequest = _bindings.CreateLazyMarshaler(DirectoryAdminQueryFilesystemRequest{})
+
+func (msg *DirectoryAdminQueryFilesystemRequest) Marshaler() _bindings.Marshaler {
+	return _mDirectoryAdminQueryFilesystemRequest
 }
 
 // Implements Payload.
@@ -3047,8 +3909,15 @@ func (_ *DirectoryAdminQueryFilesystemRequest) InlineSize() int {
 
 // Response for QueryFilesystem.
 type DirectoryAdminQueryFilesystemResponse struct {
+	_    struct{} `fidl2:"s,16,0"`
 	S    _zx.Status
 	Info *FilesystemInfo
+}
+
+var _mDirectoryAdminQueryFilesystemResponse = _bindings.CreateLazyMarshaler(DirectoryAdminQueryFilesystemResponse{})
+
+func (msg *DirectoryAdminQueryFilesystemResponse) Marshaler() _bindings.Marshaler {
+	return _mDirectoryAdminQueryFilesystemResponse
 }
 
 // Implements Payload.
@@ -3063,6 +3932,13 @@ func (_ *DirectoryAdminQueryFilesystemResponse) InlineSize() int {
 
 // Request for GetDevicePath.
 type DirectoryAdminGetDevicePathRequest struct {
+	_ struct{} `fidl2:"s,0,0"`
+}
+
+var _mDirectoryAdminGetDevicePathRequest = _bindings.CreateLazyMarshaler(DirectoryAdminGetDevicePathRequest{})
+
+func (msg *DirectoryAdminGetDevicePathRequest) Marshaler() _bindings.Marshaler {
+	return _mDirectoryAdminGetDevicePathRequest
 }
 
 // Implements Payload.
@@ -3077,8 +3953,15 @@ func (_ *DirectoryAdminGetDevicePathRequest) InlineSize() int {
 
 // Response for GetDevicePath.
 type DirectoryAdminGetDevicePathResponse struct {
+	_    struct{} `fidl2:"s,24,0"`
 	S    _zx.Status
-	Path *string `fidl:"4096"`
+	Path *string `fidl:"4096" fidl2:"4096"`
+}
+
+var _mDirectoryAdminGetDevicePathResponse = _bindings.CreateLazyMarshaler(DirectoryAdminGetDevicePathResponse{})
+
+func (msg *DirectoryAdminGetDevicePathResponse) Marshaler() _bindings.Marshaler {
+	return _mDirectoryAdminGetDevicePathResponse
 }
 
 // Implements Payload.
@@ -3168,9 +4051,9 @@ func (p *DirectoryAdminInterface) Unlink(path string) (_zx.Status, error) {
 	err := ((*_bindings.Proxy)(p)).Call(DirectoryAdminUnlinkOrdinal, &req_, &resp_)
 	return resp_.S, err
 }
-func (p *DirectoryAdminInterface) ReadDirents(maxOut uint64) (_zx.Status, []uint8, error) {
+func (p *DirectoryAdminInterface) ReadDirents(maxBytes uint64) (_zx.Status, []uint8, error) {
 	req_ := DirectoryAdminReadDirentsRequest{
-		MaxOut: maxOut,
+		MaxBytes: maxBytes,
 	}
 	resp_ := DirectoryAdminReadDirentsResponse{}
 	err := ((*_bindings.Proxy)(p)).Call(DirectoryAdminReadDirentsOrdinal, &req_, &resp_)
@@ -3272,7 +4155,7 @@ type DirectoryAdmin interface {
 	Ioctl(opcode uint32, maxOut uint64, handles []_zx.Handle, in []uint8) (_zx.Status, []_zx.Handle, []uint8, error)
 	Open(flags uint32, mode uint32, path string, object NodeInterfaceRequest) error
 	Unlink(path string) (_zx.Status, error)
-	ReadDirents(maxOut uint64) (_zx.Status, []uint8, error)
+	ReadDirents(maxBytes uint64) (_zx.Status, []uint8, error)
 	Rewind() (_zx.Status, error)
 	GetToken() (_zx.Status, _zx.Handle, error)
 	Rename(src string, dstParentToken _zx.Handle, dst string) (_zx.Status, error)
@@ -3385,7 +4268,7 @@ func (s *DirectoryAdminStub) Dispatch(ord uint32, b_ []byte, h_ []_zx.Handle) (_
 			return nil, err_
 		}
 		out_ := DirectoryAdminReadDirentsResponse{}
-		s, dirents, err_ := s.Impl.ReadDirents(in_.MaxOut)
+		s, dirents, err_ := s.Impl.ReadDirents(in_.MaxBytes)
 		out_.S = s
 		out_.Dirents = dirents
 		return &out_, err_
