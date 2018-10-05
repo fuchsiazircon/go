@@ -2,6 +2,29 @@
   "comments": [
     {
       "key": {
+        "uuid": "99ce8f8e_61482daf",
+        "filename": "src/syscall/zx/fidl/bindingstest/impl.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 440,
+      "author": {
+        "id": 9195
+      },
+      "writtenOn": "2018-10-05T18:52:14Z",
+      "side": 1,
+      "message": "there\u0027s no need for repeating `\u003d iota`, only the first assignment is required.",
+      "range": {
+        "startLine": 440,
+        "startChar": 19,
+        "endLine": 440,
+        "endChar": 25
+      },
+      "revId": "84976b23351f6be8b6b4457dc766c30a764a35eb",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "29e47982_206910d2",
         "filename": "src/syscall/zx/fidl/encoding.go",
         "patchSetId": 1
@@ -64,6 +87,29 @@
       "writtenOn": "2018-10-04T18:42:15Z",
       "side": 1,
       "message": "+1!\n\nglad to see it\u0027s that much easier to change the new bindings ;)",
+      "revId": "84976b23351f6be8b6b4457dc766c30a764a35eb",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b42ce9d9_2ffc00c8",
+        "filename": "src/syscall/zx/fidl/fidl_test/encoding_test.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 167,
+      "author": {
+        "id": 9195
+      },
+      "writtenOn": "2018-10-05T18:52:14Z",
+      "side": 1,
+      "message": "The error message string suggests an assertion that the test does not make. Should this be `if err !\u003d ErrInvalidUnionTag`?",
+      "range": {
+        "startLine": 166,
+        "startChar": 0,
+        "endLine": 167,
+        "endChar": 89
+      },
       "revId": "84976b23351f6be8b6b4457dc766c30a764a35eb",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
       "unresolved": true
