@@ -189,6 +189,23 @@
     },
     {
       "key": {
+        "uuid": "c84c6eea_906b6034",
+        "filename": "src/syscall/zx/fidl/fidl_test/encoding_new_test.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 375,
+      "author": {
+        "id": 31168
+      },
+      "writtenOn": "2018-10-08T15:26:21Z",
+      "side": 1,
+      "message": "cc raggi@: this is the code that will live much longer than the other over which we\u0027re arguing... so I\u0027m fine things being landed as is, because this is the code path that we\u0027re going to rely on",
+      "revId": "84976b23351f6be8b6b4457dc766c30a764a35eb",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "b42ce9d9_2ffc00c8",
         "filename": "src/syscall/zx/fidl/fidl_test/encoding_test.go",
         "patchSetId": 1
