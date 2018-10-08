@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "0cfad1a1_603c36f6",
+        "filename": "src/syscall/zx/fdio/node.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 39,
+      "author": {
+        "id": 31168
+      },
+      "writtenOn": "2018-10-08T15:12:19Z",
+      "side": 1,
+      "message": "Consider changing to\n\nif err \u003d ((*fidl.Proxy)(node)).Channel.Close(); err !\u003d nil {\n\nto make it clear that you\u0027re calling the Close() method on the channel (not on the proxy). The NodeInterface has a Close() method too, because of the FIDL definition (https://fuchsia.googlesource.com/zircon/+/HEAD/system/fidl/fuchsia-io/io.fidl#91) which shadows the underlying Close() of the channel being embedded into the NodeInterface struct.",
+      "revId": "87f6283a61047219f32805a819098c4c2344d9e4",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    }
+  ]
+}
