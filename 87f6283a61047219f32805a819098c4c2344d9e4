@@ -16,6 +16,24 @@
       "revId": "87f6283a61047219f32805a819098c4c2344d9e4",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "50001976_9334ef95",
+        "filename": "src/syscall/zx/fdio/node.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 39,
+      "author": {
+        "id": 28182
+      },
+      "writtenOn": "2018-10-08T20:49:41Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "0cfad1a1_603c36f6",
+      "revId": "87f6283a61047219f32805a819098c4c2344d9e4",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
     }
   ]
 }
