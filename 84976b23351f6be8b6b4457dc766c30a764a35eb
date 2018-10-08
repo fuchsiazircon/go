@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "5df3b630_5b21f4ec",
+        "filename": "src/syscall/zx/fidl/bindingstest/impl.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 440,
+      "author": {
+        "id": 31362
+      },
+      "writtenOn": "2018-10-08T15:09:00Z",
+      "side": 1,
+      "message": "I tried what you said but it did not work:\n\ngofmt errors:\n/usr/local/google/home/eyalsoha/fuchsia/third_party/go/src/syscall/zx/fidl/bindingstest/impl.go:590:2: missing constant value\n/usr/local/google/home/eyalsoha/fuchsia/third_party/go/src/syscall/zx/fidl/bindingstest/impl.go:591:2: missing constant value\n/usr/local/google/home/eyalsoha/fuchsia/third_party/go/src/syscall/zx/fidl/bindingstest/impl.go:592:2: missing constant value\n/usr/local/google/home/eyalsoha/fuchsia/third_party/go/src/syscall/zx/fidl/bindingstest/impl.go:593:2: missing constant value\\\n\nAre you sure?",
+      "parentUuid": "99ce8f8e_61482daf",
+      "range": {
+        "startLine": 440,
+        "startChar": 19,
+        "endLine": 440,
+        "endChar": 25
+      },
+      "revId": "84976b23351f6be8b6b4457dc766c30a764a35eb",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "29e47982_206910d2",
         "filename": "src/syscall/zx/fidl/encoding.go",
         "patchSetId": 1
@@ -39,6 +63,24 @@
       "revId": "84976b23351f6be8b6b4457dc766c30a764a35eb",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9ff8e730_d7e36088",
+        "filename": "src/syscall/zx/fidl/encoding.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 368,
+      "author": {
+        "id": 31362
+      },
+      "writtenOn": "2018-10-08T15:09:00Z",
+      "side": 1,
+      "message": "I cleaned it up a bit.  PTAL.",
+      "parentUuid": "29e47982_206910d2",
+      "revId": "84976b23351f6be8b6b4457dc766c30a764a35eb",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
     },
     {
       "key": {
@@ -59,6 +101,24 @@
     },
     {
       "key": {
+        "uuid": "3a278940_aaf59c40",
+        "filename": "src/syscall/zx/fidl/encoding.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 748,
+      "author": {
+        "id": 31362
+      },
+      "writtenOn": "2018-10-08T15:09:00Z",
+      "side": 1,
+      "message": "It validates below \"if fieldIndex \u003e\u003d t.NumField()\" and no need to check for \u003c0 because it is a Uint anyway.  If the value is negative (like 0xffffffffffffffff) then casting to int will cause a runtime failure.",
+      "parentUuid": "5b0bc3c1_c65faf2f",
+      "revId": "84976b23351f6be8b6b4457dc766c30a764a35eb",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "421ba3a7_1d232e8d",
         "filename": "src/syscall/zx/fidl/fidl_test/encoding_new_test.go",
         "patchSetId": 1
@@ -76,6 +136,24 @@
     },
     {
       "key": {
+        "uuid": "fc8f243e_78ae5f96",
+        "filename": "src/syscall/zx/fidl/fidl_test/encoding_new_test.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 304,
+      "author": {
+        "id": 31362
+      },
+      "writtenOn": "2018-10-08T15:09:00Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "421ba3a7_1d232e8d",
+      "revId": "84976b23351f6be8b6b4457dc766c30a764a35eb",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "3c3968bc_24526536",
         "filename": "src/syscall/zx/fidl/fidl_test/encoding_new_test.go",
         "patchSetId": 1
@@ -90,6 +168,24 @@
       "revId": "84976b23351f6be8b6b4457dc766c30a764a35eb",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a7094fdd_18b0d86c",
+        "filename": "src/syscall/zx/fidl/fidl_test/encoding_new_test.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 365,
+      "author": {
+        "id": 31362
+      },
+      "writtenOn": "2018-10-08T15:09:00Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "3c3968bc_24526536",
+      "revId": "84976b23351f6be8b6b4457dc766c30a764a35eb",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
     },
     {
       "key": {
@@ -113,6 +209,30 @@
       "revId": "84976b23351f6be8b6b4457dc766c30a764a35eb",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1ec46e1c_9c989dcd",
+        "filename": "src/syscall/zx/fidl/fidl_test/encoding_test.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 167,
+      "author": {
+        "id": 31362
+      },
+      "writtenOn": "2018-10-08T15:09:00Z",
+      "side": 1,
+      "message": "That strikes me as a \"brittle\" test: https://g3doc.corp.google.com/devtools/library_club/g3doc/totw/135.md?cl\u003dhead\n\nI don\u0027t want for this test to fail if a different error type is reported.  Any error will suffice.",
+      "parentUuid": "b42ce9d9_2ffc00c8",
+      "range": {
+        "startLine": 166,
+        "startChar": 0,
+        "endLine": 167,
+        "endChar": 89
+      },
+      "revId": "84976b23351f6be8b6b4457dc766c30a764a35eb",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
     }
   ]
 }
