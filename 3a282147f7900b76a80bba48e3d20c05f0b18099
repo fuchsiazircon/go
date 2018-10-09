@@ -46,6 +46,30 @@
       "revId": "3a282147f7900b76a80bba48e3d20c05f0b18099",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5e424ceb_b73ff449",
+        "filename": "src/syscall/zx/handle.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 133,
+      "author": {
+        "id": 28182
+      },
+      "writtenOn": "2018-10-09T18:04:54Z",
+      "side": 1,
+      "message": "I believe my logic is correct, *but* your way is cleaner so I\u0027ll use it instead :)",
+      "parentUuid": "551698b6_dfb2a9fa",
+      "range": {
+        "startLine": 133,
+        "startChar": 53,
+        "endLine": 133,
+        "endChar": 59
+      },
+      "revId": "3a282147f7900b76a80bba48e3d20c05f0b18099",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
     }
   ]
 }
