@@ -391,7 +391,7 @@ type ConnectivityStub struct {
 	Impl Connectivity
 }
 
-func (s *ConnectivityStub) Dispatch(ord uint32, b_ []byte, h_ []_zx.Handle) (_bindings.Payload, error) {
+func (s *ConnectivityStub) Dispatch(ord uint32, b_ []byte, h_ []_zx.Handle) (_bindings.Message, error) {
 	switch ord {
 	}
 	return nil, _bindings.ErrUnknownOrdinal
@@ -572,11 +572,11 @@ type LegacySocketProviderStub struct {
 	Impl LegacySocketProvider
 }
 
-func (s *LegacySocketProviderStub) Dispatch(ord uint32, b_ []byte, h_ []_zx.Handle) (_bindings.Payload, error) {
+func (s *LegacySocketProviderStub) Dispatch(ord uint32, b_ []byte, h_ []_zx.Handle) (_bindings.Message, error) {
 	switch ord {
 	case LegacySocketProviderOpenSocketOrdinal:
 		in_ := LegacySocketProviderOpenSocketRequest{}
-		if err_ := _bindings.Unmarshal(b_, h_, &in_); err_ != nil {
+		if err_ := _bindings.UnmarshalNew(b_, h_, &in_); err_ != nil {
 			return nil, err_
 		}
 		out_ := LegacySocketProviderOpenSocketResponse{}
@@ -586,7 +586,7 @@ func (s *LegacySocketProviderStub) Dispatch(ord uint32, b_ []byte, h_ []_zx.Hand
 		return &out_, err_
 	case LegacySocketProviderGetAddrInfoOrdinal:
 		in_ := LegacySocketProviderGetAddrInfoRequest{}
-		if err_ := _bindings.Unmarshal(b_, h_, &in_); err_ != nil {
+		if err_ := _bindings.UnmarshalNew(b_, h_, &in_); err_ != nil {
 			return nil, err_
 		}
 		out_ := LegacySocketProviderGetAddrInfoResponse{}

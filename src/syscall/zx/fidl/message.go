@@ -52,19 +52,17 @@ type Payload interface {
 
 // MarshalMessage is a convenience function for marshalling a full FIDL message,
 // that is, header and payload.
-func MarshalMessage(header *MessageHeader, s Payload, data []byte, handles []zx.Handle) (int, int, error) {
+func MarshalMessage(header *MessageHeader, s Message, data []byte, handles []zx.Handle) (int, int, error) {
 	MarshalHeader(header, data[:MessageHeaderSize])
-	// TODO(pascallouis): switch to MarshalNew when ready.
-	nb, nh, err := Marshal(s, data[MessageHeaderSize:], handles[:])
+	nb, nh, err := MarshalNew(s, data[MessageHeaderSize:], handles[:])
 	return nb + MessageHeaderSize, nh, err
 }
 
 // UnmarshalMessage is a convenience function for unmarshalling a full FIDL message,
 // that is, header and payload.
-func UnmarshalMessage(data []byte, handles []zx.Handle, header *MessageHeader, s Payload) error {
+func UnmarshalMessage(data []byte, handles []zx.Handle, header *MessageHeader, s Message) error {
 	if err := UnmarshalHeader(data[:MessageHeaderSize], header); err != nil {
 		return err
 	}
-	// TODO(pascallouis): switch to MarshalNew when ready.
-	return Unmarshal(data[MessageHeaderSize:], handles[:], s)
+	return UnmarshalNew(data[MessageHeaderSize:], handles[:], s)
 }

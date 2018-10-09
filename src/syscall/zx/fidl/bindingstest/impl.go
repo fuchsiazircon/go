@@ -741,11 +741,11 @@ type Test1Stub struct {
 	Impl Test1
 }
 
-func (s *Test1Stub) Dispatch(ord uint32, b_ []byte, h_ []_zx.Handle) (_bindings.Payload, error) {
+func (s *Test1Stub) Dispatch(ord uint32, b_ []byte, h_ []_zx.Handle) (_bindings.Message, error) {
 	switch ord {
 	case Test1EchoOrdinal:
 		in_ := Test1EchoRequest{}
-		if err_ := _bindings.Unmarshal(b_, h_, &in_); err_ != nil {
+		if err_ := _bindings.UnmarshalNew(b_, h_, &in_); err_ != nil {
 			return nil, err_
 		}
 		out_ := Test1EchoResponse{}

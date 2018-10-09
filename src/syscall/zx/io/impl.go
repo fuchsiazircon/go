@@ -770,18 +770,18 @@ type NodeStub struct {
 	Impl Node
 }
 
-func (s *NodeStub) Dispatch(ord uint32, b_ []byte, h_ []_zx.Handle) (_bindings.Payload, error) {
+func (s *NodeStub) Dispatch(ord uint32, b_ []byte, h_ []_zx.Handle) (_bindings.Message, error) {
 	switch ord {
 	case NodeCloneOrdinal:
 		in_ := NodeCloneRequest{}
-		if err_ := _bindings.Unmarshal(b_, h_, &in_); err_ != nil {
+		if err_ := _bindings.UnmarshalNew(b_, h_, &in_); err_ != nil {
 			return nil, err_
 		}
 		err_ := s.Impl.Clone(in_.Flags, in_.Object)
 		return nil, err_
 	case NodeCloseOrdinal:
 		in_ := NodeCloseRequest{}
-		if err_ := _bindings.Unmarshal(b_, h_, &in_); err_ != nil {
+		if err_ := _bindings.UnmarshalNew(b_, h_, &in_); err_ != nil {
 			return nil, err_
 		}
 		out_ := NodeCloseResponse{}
@@ -790,7 +790,7 @@ func (s *NodeStub) Dispatch(ord uint32, b_ []byte, h_ []_zx.Handle) (_bindings.P
 		return &out_, err_
 	case NodeDescribeOrdinal:
 		in_ := NodeDescribeRequest{}
-		if err_ := _bindings.Unmarshal(b_, h_, &in_); err_ != nil {
+		if err_ := _bindings.UnmarshalNew(b_, h_, &in_); err_ != nil {
 			return nil, err_
 		}
 		out_ := NodeDescribeResponse{}
@@ -799,7 +799,7 @@ func (s *NodeStub) Dispatch(ord uint32, b_ []byte, h_ []_zx.Handle) (_bindings.P
 		return &out_, err_
 	case NodeSyncOrdinal:
 		in_ := NodeSyncRequest{}
-		if err_ := _bindings.Unmarshal(b_, h_, &in_); err_ != nil {
+		if err_ := _bindings.UnmarshalNew(b_, h_, &in_); err_ != nil {
 			return nil, err_
 		}
 		out_ := NodeSyncResponse{}
@@ -808,7 +808,7 @@ func (s *NodeStub) Dispatch(ord uint32, b_ []byte, h_ []_zx.Handle) (_bindings.P
 		return &out_, err_
 	case NodeGetAttrOrdinal:
 		in_ := NodeGetAttrRequest{}
-		if err_ := _bindings.Unmarshal(b_, h_, &in_); err_ != nil {
+		if err_ := _bindings.UnmarshalNew(b_, h_, &in_); err_ != nil {
 			return nil, err_
 		}
 		out_ := NodeGetAttrResponse{}
@@ -818,7 +818,7 @@ func (s *NodeStub) Dispatch(ord uint32, b_ []byte, h_ []_zx.Handle) (_bindings.P
 		return &out_, err_
 	case NodeSetAttrOrdinal:
 		in_ := NodeSetAttrRequest{}
-		if err_ := _bindings.Unmarshal(b_, h_, &in_); err_ != nil {
+		if err_ := _bindings.UnmarshalNew(b_, h_, &in_); err_ != nil {
 			return nil, err_
 		}
 		out_ := NodeSetAttrResponse{}
@@ -827,7 +827,7 @@ func (s *NodeStub) Dispatch(ord uint32, b_ []byte, h_ []_zx.Handle) (_bindings.P
 		return &out_, err_
 	case NodeIoctlOrdinal:
 		in_ := NodeIoctlRequest{}
-		if err_ := _bindings.Unmarshal(b_, h_, &in_); err_ != nil {
+		if err_ := _bindings.UnmarshalNew(b_, h_, &in_); err_ != nil {
 			return nil, err_
 		}
 		out_ := NodeIoctlResponse{}
@@ -1768,18 +1768,18 @@ type FileStub struct {
 	Impl File
 }
 
-func (s *FileStub) Dispatch(ord uint32, b_ []byte, h_ []_zx.Handle) (_bindings.Payload, error) {
+func (s *FileStub) Dispatch(ord uint32, b_ []byte, h_ []_zx.Handle) (_bindings.Message, error) {
 	switch ord {
 	case FileCloneOrdinal:
 		in_ := FileCloneRequest{}
-		if err_ := _bindings.Unmarshal(b_, h_, &in_); err_ != nil {
+		if err_ := _bindings.UnmarshalNew(b_, h_, &in_); err_ != nil {
 			return nil, err_
 		}
 		err_ := s.Impl.Clone(in_.Flags, in_.Object)
 		return nil, err_
 	case FileCloseOrdinal:
 		in_ := FileCloseRequest{}
-		if err_ := _bindings.Unmarshal(b_, h_, &in_); err_ != nil {
+		if err_ := _bindings.UnmarshalNew(b_, h_, &in_); err_ != nil {
 			return nil, err_
 		}
 		out_ := FileCloseResponse{}
@@ -1788,7 +1788,7 @@ func (s *FileStub) Dispatch(ord uint32, b_ []byte, h_ []_zx.Handle) (_bindings.P
 		return &out_, err_
 	case FileDescribeOrdinal:
 		in_ := FileDescribeRequest{}
-		if err_ := _bindings.Unmarshal(b_, h_, &in_); err_ != nil {
+		if err_ := _bindings.UnmarshalNew(b_, h_, &in_); err_ != nil {
 			return nil, err_
 		}
 		out_ := FileDescribeResponse{}
@@ -1797,7 +1797,7 @@ func (s *FileStub) Dispatch(ord uint32, b_ []byte, h_ []_zx.Handle) (_bindings.P
 		return &out_, err_
 	case FileSyncOrdinal:
 		in_ := FileSyncRequest{}
-		if err_ := _bindings.Unmarshal(b_, h_, &in_); err_ != nil {
+		if err_ := _bindings.UnmarshalNew(b_, h_, &in_); err_ != nil {
 			return nil, err_
 		}
 		out_ := FileSyncResponse{}
@@ -1806,7 +1806,7 @@ func (s *FileStub) Dispatch(ord uint32, b_ []byte, h_ []_zx.Handle) (_bindings.P
 		return &out_, err_
 	case FileGetAttrOrdinal:
 		in_ := FileGetAttrRequest{}
-		if err_ := _bindings.Unmarshal(b_, h_, &in_); err_ != nil {
+		if err_ := _bindings.UnmarshalNew(b_, h_, &in_); err_ != nil {
 			return nil, err_
 		}
 		out_ := FileGetAttrResponse{}
@@ -1816,7 +1816,7 @@ func (s *FileStub) Dispatch(ord uint32, b_ []byte, h_ []_zx.Handle) (_bindings.P
 		return &out_, err_
 	case FileSetAttrOrdinal:
 		in_ := FileSetAttrRequest{}
-		if err_ := _bindings.Unmarshal(b_, h_, &in_); err_ != nil {
+		if err_ := _bindings.UnmarshalNew(b_, h_, &in_); err_ != nil {
 			return nil, err_
 		}
 		out_ := FileSetAttrResponse{}
@@ -1825,7 +1825,7 @@ func (s *FileStub) Dispatch(ord uint32, b_ []byte, h_ []_zx.Handle) (_bindings.P
 		return &out_, err_
 	case FileIoctlOrdinal:
 		in_ := FileIoctlRequest{}
-		if err_ := _bindings.Unmarshal(b_, h_, &in_); err_ != nil {
+		if err_ := _bindings.UnmarshalNew(b_, h_, &in_); err_ != nil {
 			return nil, err_
 		}
 		out_ := FileIoctlResponse{}
@@ -1836,7 +1836,7 @@ func (s *FileStub) Dispatch(ord uint32, b_ []byte, h_ []_zx.Handle) (_bindings.P
 		return &out_, err_
 	case FileReadOrdinal:
 		in_ := FileReadRequest{}
-		if err_ := _bindings.Unmarshal(b_, h_, &in_); err_ != nil {
+		if err_ := _bindings.UnmarshalNew(b_, h_, &in_); err_ != nil {
 			return nil, err_
 		}
 		out_ := FileReadResponse{}
@@ -1846,7 +1846,7 @@ func (s *FileStub) Dispatch(ord uint32, b_ []byte, h_ []_zx.Handle) (_bindings.P
 		return &out_, err_
 	case FileReadAtOrdinal:
 		in_ := FileReadAtRequest{}
-		if err_ := _bindings.Unmarshal(b_, h_, &in_); err_ != nil {
+		if err_ := _bindings.UnmarshalNew(b_, h_, &in_); err_ != nil {
 			return nil, err_
 		}
 		out_ := FileReadAtResponse{}
@@ -1856,7 +1856,7 @@ func (s *FileStub) Dispatch(ord uint32, b_ []byte, h_ []_zx.Handle) (_bindings.P
 		return &out_, err_
 	case FileWriteOrdinal:
 		in_ := FileWriteRequest{}
-		if err_ := _bindings.Unmarshal(b_, h_, &in_); err_ != nil {
+		if err_ := _bindings.UnmarshalNew(b_, h_, &in_); err_ != nil {
 			return nil, err_
 		}
 		out_ := FileWriteResponse{}
@@ -1866,7 +1866,7 @@ func (s *FileStub) Dispatch(ord uint32, b_ []byte, h_ []_zx.Handle) (_bindings.P
 		return &out_, err_
 	case FileWriteAtOrdinal:
 		in_ := FileWriteAtRequest{}
-		if err_ := _bindings.Unmarshal(b_, h_, &in_); err_ != nil {
+		if err_ := _bindings.UnmarshalNew(b_, h_, &in_); err_ != nil {
 			return nil, err_
 		}
 		out_ := FileWriteAtResponse{}
@@ -1876,7 +1876,7 @@ func (s *FileStub) Dispatch(ord uint32, b_ []byte, h_ []_zx.Handle) (_bindings.P
 		return &out_, err_
 	case FileSeekOrdinal:
 		in_ := FileSeekRequest{}
-		if err_ := _bindings.Unmarshal(b_, h_, &in_); err_ != nil {
+		if err_ := _bindings.UnmarshalNew(b_, h_, &in_); err_ != nil {
 			return nil, err_
 		}
 		out_ := FileSeekResponse{}
@@ -1886,7 +1886,7 @@ func (s *FileStub) Dispatch(ord uint32, b_ []byte, h_ []_zx.Handle) (_bindings.P
 		return &out_, err_
 	case FileTruncateOrdinal:
 		in_ := FileTruncateRequest{}
-		if err_ := _bindings.Unmarshal(b_, h_, &in_); err_ != nil {
+		if err_ := _bindings.UnmarshalNew(b_, h_, &in_); err_ != nil {
 			return nil, err_
 		}
 		out_ := FileTruncateResponse{}
@@ -1895,7 +1895,7 @@ func (s *FileStub) Dispatch(ord uint32, b_ []byte, h_ []_zx.Handle) (_bindings.P
 		return &out_, err_
 	case FileGetFlagsOrdinal:
 		in_ := FileGetFlagsRequest{}
-		if err_ := _bindings.Unmarshal(b_, h_, &in_); err_ != nil {
+		if err_ := _bindings.UnmarshalNew(b_, h_, &in_); err_ != nil {
 			return nil, err_
 		}
 		out_ := FileGetFlagsResponse{}
@@ -1905,7 +1905,7 @@ func (s *FileStub) Dispatch(ord uint32, b_ []byte, h_ []_zx.Handle) (_bindings.P
 		return &out_, err_
 	case FileSetFlagsOrdinal:
 		in_ := FileSetFlagsRequest{}
-		if err_ := _bindings.Unmarshal(b_, h_, &in_); err_ != nil {
+		if err_ := _bindings.UnmarshalNew(b_, h_, &in_); err_ != nil {
 			return nil, err_
 		}
 		out_ := FileSetFlagsResponse{}
@@ -1914,7 +1914,7 @@ func (s *FileStub) Dispatch(ord uint32, b_ []byte, h_ []_zx.Handle) (_bindings.P
 		return &out_, err_
 	case FileGetVmoOrdinal:
 		in_ := FileGetVmoRequest{}
-		if err_ := _bindings.Unmarshal(b_, h_, &in_); err_ != nil {
+		if err_ := _bindings.UnmarshalNew(b_, h_, &in_); err_ != nil {
 			return nil, err_
 		}
 		out_ := FileGetVmoResponse{}
@@ -2003,11 +2003,11 @@ type DirectoryWatcherStub struct {
 	Impl DirectoryWatcher
 }
 
-func (s *DirectoryWatcherStub) Dispatch(ord uint32, b_ []byte, h_ []_zx.Handle) (_bindings.Payload, error) {
+func (s *DirectoryWatcherStub) Dispatch(ord uint32, b_ []byte, h_ []_zx.Handle) (_bindings.Message, error) {
 	switch ord {
 	case DirectoryWatcherOnEventOrdinal:
 		in_ := DirectoryWatcherOnEventRequest{}
-		if err_ := _bindings.Unmarshal(b_, h_, &in_); err_ != nil {
+		if err_ := _bindings.UnmarshalNew(b_, h_, &in_); err_ != nil {
 			return nil, err_
 		}
 		err_ := s.Impl.OnEvent(in_.Events)
@@ -2864,18 +2864,18 @@ type DirectoryStub struct {
 	Impl Directory
 }
 
-func (s *DirectoryStub) Dispatch(ord uint32, b_ []byte, h_ []_zx.Handle) (_bindings.Payload, error) {
+func (s *DirectoryStub) Dispatch(ord uint32, b_ []byte, h_ []_zx.Handle) (_bindings.Message, error) {
 	switch ord {
 	case DirectoryCloneOrdinal:
 		in_ := DirectoryCloneRequest{}
-		if err_ := _bindings.Unmarshal(b_, h_, &in_); err_ != nil {
+		if err_ := _bindings.UnmarshalNew(b_, h_, &in_); err_ != nil {
 			return nil, err_
 		}
 		err_ := s.Impl.Clone(in_.Flags, in_.Object)
 		return nil, err_
 	case DirectoryCloseOrdinal:
 		in_ := DirectoryCloseRequest{}
-		if err_ := _bindings.Unmarshal(b_, h_, &in_); err_ != nil {
+		if err_ := _bindings.UnmarshalNew(b_, h_, &in_); err_ != nil {
 			return nil, err_
 		}
 		out_ := DirectoryCloseResponse{}
@@ -2884,7 +2884,7 @@ func (s *DirectoryStub) Dispatch(ord uint32, b_ []byte, h_ []_zx.Handle) (_bindi
 		return &out_, err_
 	case DirectoryDescribeOrdinal:
 		in_ := DirectoryDescribeRequest{}
-		if err_ := _bindings.Unmarshal(b_, h_, &in_); err_ != nil {
+		if err_ := _bindings.UnmarshalNew(b_, h_, &in_); err_ != nil {
 			return nil, err_
 		}
 		out_ := DirectoryDescribeResponse{}
@@ -2893,7 +2893,7 @@ func (s *DirectoryStub) Dispatch(ord uint32, b_ []byte, h_ []_zx.Handle) (_bindi
 		return &out_, err_
 	case DirectorySyncOrdinal:
 		in_ := DirectorySyncRequest{}
-		if err_ := _bindings.Unmarshal(b_, h_, &in_); err_ != nil {
+		if err_ := _bindings.UnmarshalNew(b_, h_, &in_); err_ != nil {
 			return nil, err_
 		}
 		out_ := DirectorySyncResponse{}
@@ -2902,7 +2902,7 @@ func (s *DirectoryStub) Dispatch(ord uint32, b_ []byte, h_ []_zx.Handle) (_bindi
 		return &out_, err_
 	case DirectoryGetAttrOrdinal:
 		in_ := DirectoryGetAttrRequest{}
-		if err_ := _bindings.Unmarshal(b_, h_, &in_); err_ != nil {
+		if err_ := _bindings.UnmarshalNew(b_, h_, &in_); err_ != nil {
 			return nil, err_
 		}
 		out_ := DirectoryGetAttrResponse{}
@@ -2912,7 +2912,7 @@ func (s *DirectoryStub) Dispatch(ord uint32, b_ []byte, h_ []_zx.Handle) (_bindi
 		return &out_, err_
 	case DirectorySetAttrOrdinal:
 		in_ := DirectorySetAttrRequest{}
-		if err_ := _bindings.Unmarshal(b_, h_, &in_); err_ != nil {
+		if err_ := _bindings.UnmarshalNew(b_, h_, &in_); err_ != nil {
 			return nil, err_
 		}
 		out_ := DirectorySetAttrResponse{}
@@ -2921,7 +2921,7 @@ func (s *DirectoryStub) Dispatch(ord uint32, b_ []byte, h_ []_zx.Handle) (_bindi
 		return &out_, err_
 	case DirectoryIoctlOrdinal:
 		in_ := DirectoryIoctlRequest{}
-		if err_ := _bindings.Unmarshal(b_, h_, &in_); err_ != nil {
+		if err_ := _bindings.UnmarshalNew(b_, h_, &in_); err_ != nil {
 			return nil, err_
 		}
 		out_ := DirectoryIoctlResponse{}
@@ -2932,14 +2932,14 @@ func (s *DirectoryStub) Dispatch(ord uint32, b_ []byte, h_ []_zx.Handle) (_bindi
 		return &out_, err_
 	case DirectoryOpenOrdinal:
 		in_ := DirectoryOpenRequest{}
-		if err_ := _bindings.Unmarshal(b_, h_, &in_); err_ != nil {
+		if err_ := _bindings.UnmarshalNew(b_, h_, &in_); err_ != nil {
 			return nil, err_
 		}
 		err_ := s.Impl.Open(in_.Flags, in_.Mode, in_.Path, in_.Object)
 		return nil, err_
 	case DirectoryUnlinkOrdinal:
 		in_ := DirectoryUnlinkRequest{}
-		if err_ := _bindings.Unmarshal(b_, h_, &in_); err_ != nil {
+		if err_ := _bindings.UnmarshalNew(b_, h_, &in_); err_ != nil {
 			return nil, err_
 		}
 		out_ := DirectoryUnlinkResponse{}
@@ -2948,7 +2948,7 @@ func (s *DirectoryStub) Dispatch(ord uint32, b_ []byte, h_ []_zx.Handle) (_bindi
 		return &out_, err_
 	case DirectoryReadDirentsOrdinal:
 		in_ := DirectoryReadDirentsRequest{}
-		if err_ := _bindings.Unmarshal(b_, h_, &in_); err_ != nil {
+		if err_ := _bindings.UnmarshalNew(b_, h_, &in_); err_ != nil {
 			return nil, err_
 		}
 		out_ := DirectoryReadDirentsResponse{}
@@ -2958,7 +2958,7 @@ func (s *DirectoryStub) Dispatch(ord uint32, b_ []byte, h_ []_zx.Handle) (_bindi
 		return &out_, err_
 	case DirectoryRewindOrdinal:
 		in_ := DirectoryRewindRequest{}
-		if err_ := _bindings.Unmarshal(b_, h_, &in_); err_ != nil {
+		if err_ := _bindings.UnmarshalNew(b_, h_, &in_); err_ != nil {
 			return nil, err_
 		}
 		out_ := DirectoryRewindResponse{}
@@ -2967,7 +2967,7 @@ func (s *DirectoryStub) Dispatch(ord uint32, b_ []byte, h_ []_zx.Handle) (_bindi
 		return &out_, err_
 	case DirectoryGetTokenOrdinal:
 		in_ := DirectoryGetTokenRequest{}
-		if err_ := _bindings.Unmarshal(b_, h_, &in_); err_ != nil {
+		if err_ := _bindings.UnmarshalNew(b_, h_, &in_); err_ != nil {
 			return nil, err_
 		}
 		out_ := DirectoryGetTokenResponse{}
@@ -2977,7 +2977,7 @@ func (s *DirectoryStub) Dispatch(ord uint32, b_ []byte, h_ []_zx.Handle) (_bindi
 		return &out_, err_
 	case DirectoryRenameOrdinal:
 		in_ := DirectoryRenameRequest{}
-		if err_ := _bindings.Unmarshal(b_, h_, &in_); err_ != nil {
+		if err_ := _bindings.UnmarshalNew(b_, h_, &in_); err_ != nil {
 			return nil, err_
 		}
 		out_ := DirectoryRenameResponse{}
@@ -2986,7 +2986,7 @@ func (s *DirectoryStub) Dispatch(ord uint32, b_ []byte, h_ []_zx.Handle) (_bindi
 		return &out_, err_
 	case DirectoryLinkOrdinal:
 		in_ := DirectoryLinkRequest{}
-		if err_ := _bindings.Unmarshal(b_, h_, &in_); err_ != nil {
+		if err_ := _bindings.UnmarshalNew(b_, h_, &in_); err_ != nil {
 			return nil, err_
 		}
 		out_ := DirectoryLinkResponse{}
@@ -2995,7 +2995,7 @@ func (s *DirectoryStub) Dispatch(ord uint32, b_ []byte, h_ []_zx.Handle) (_bindi
 		return &out_, err_
 	case DirectoryWatchOrdinal:
 		in_ := DirectoryWatchRequest{}
-		if err_ := _bindings.Unmarshal(b_, h_, &in_); err_ != nil {
+		if err_ := _bindings.UnmarshalNew(b_, h_, &in_); err_ != nil {
 			return nil, err_
 		}
 		out_ := DirectoryWatchResponse{}
@@ -4181,18 +4181,18 @@ type DirectoryAdminStub struct {
 	Impl DirectoryAdmin
 }
 
-func (s *DirectoryAdminStub) Dispatch(ord uint32, b_ []byte, h_ []_zx.Handle) (_bindings.Payload, error) {
+func (s *DirectoryAdminStub) Dispatch(ord uint32, b_ []byte, h_ []_zx.Handle) (_bindings.Message, error) {
 	switch ord {
 	case DirectoryAdminCloneOrdinal:
 		in_ := DirectoryAdminCloneRequest{}
-		if err_ := _bindings.Unmarshal(b_, h_, &in_); err_ != nil {
+		if err_ := _bindings.UnmarshalNew(b_, h_, &in_); err_ != nil {
 			return nil, err_
 		}
 		err_ := s.Impl.Clone(in_.Flags, in_.Object)
 		return nil, err_
 	case DirectoryAdminCloseOrdinal:
 		in_ := DirectoryAdminCloseRequest{}
-		if err_ := _bindings.Unmarshal(b_, h_, &in_); err_ != nil {
+		if err_ := _bindings.UnmarshalNew(b_, h_, &in_); err_ != nil {
 			return nil, err_
 		}
 		out_ := DirectoryAdminCloseResponse{}
@@ -4201,7 +4201,7 @@ func (s *DirectoryAdminStub) Dispatch(ord uint32, b_ []byte, h_ []_zx.Handle) (_
 		return &out_, err_
 	case DirectoryAdminDescribeOrdinal:
 		in_ := DirectoryAdminDescribeRequest{}
-		if err_ := _bindings.Unmarshal(b_, h_, &in_); err_ != nil {
+		if err_ := _bindings.UnmarshalNew(b_, h_, &in_); err_ != nil {
 			return nil, err_
 		}
 		out_ := DirectoryAdminDescribeResponse{}
@@ -4210,7 +4210,7 @@ func (s *DirectoryAdminStub) Dispatch(ord uint32, b_ []byte, h_ []_zx.Handle) (_
 		return &out_, err_
 	case DirectoryAdminSyncOrdinal:
 		in_ := DirectoryAdminSyncRequest{}
-		if err_ := _bindings.Unmarshal(b_, h_, &in_); err_ != nil {
+		if err_ := _bindings.UnmarshalNew(b_, h_, &in_); err_ != nil {
 			return nil, err_
 		}
 		out_ := DirectoryAdminSyncResponse{}
@@ -4219,7 +4219,7 @@ func (s *DirectoryAdminStub) Dispatch(ord uint32, b_ []byte, h_ []_zx.Handle) (_
 		return &out_, err_
 	case DirectoryAdminGetAttrOrdinal:
 		in_ := DirectoryAdminGetAttrRequest{}
-		if err_ := _bindings.Unmarshal(b_, h_, &in_); err_ != nil {
+		if err_ := _bindings.UnmarshalNew(b_, h_, &in_); err_ != nil {
 			return nil, err_
 		}
 		out_ := DirectoryAdminGetAttrResponse{}
@@ -4229,7 +4229,7 @@ func (s *DirectoryAdminStub) Dispatch(ord uint32, b_ []byte, h_ []_zx.Handle) (_
 		return &out_, err_
 	case DirectoryAdminSetAttrOrdinal:
 		in_ := DirectoryAdminSetAttrRequest{}
-		if err_ := _bindings.Unmarshal(b_, h_, &in_); err_ != nil {
+		if err_ := _bindings.UnmarshalNew(b_, h_, &in_); err_ != nil {
 			return nil, err_
 		}
 		out_ := DirectoryAdminSetAttrResponse{}
@@ -4238,7 +4238,7 @@ func (s *DirectoryAdminStub) Dispatch(ord uint32, b_ []byte, h_ []_zx.Handle) (_
 		return &out_, err_
 	case DirectoryAdminIoctlOrdinal:
 		in_ := DirectoryAdminIoctlRequest{}
-		if err_ := _bindings.Unmarshal(b_, h_, &in_); err_ != nil {
+		if err_ := _bindings.UnmarshalNew(b_, h_, &in_); err_ != nil {
 			return nil, err_
 		}
 		out_ := DirectoryAdminIoctlResponse{}
@@ -4249,14 +4249,14 @@ func (s *DirectoryAdminStub) Dispatch(ord uint32, b_ []byte, h_ []_zx.Handle) (_
 		return &out_, err_
 	case DirectoryAdminOpenOrdinal:
 		in_ := DirectoryAdminOpenRequest{}
-		if err_ := _bindings.Unmarshal(b_, h_, &in_); err_ != nil {
+		if err_ := _bindings.UnmarshalNew(b_, h_, &in_); err_ != nil {
 			return nil, err_
 		}
 		err_ := s.Impl.Open(in_.Flags, in_.Mode, in_.Path, in_.Object)
 		return nil, err_
 	case DirectoryAdminUnlinkOrdinal:
 		in_ := DirectoryAdminUnlinkRequest{}
-		if err_ := _bindings.Unmarshal(b_, h_, &in_); err_ != nil {
+		if err_ := _bindings.UnmarshalNew(b_, h_, &in_); err_ != nil {
 			return nil, err_
 		}
 		out_ := DirectoryAdminUnlinkResponse{}
@@ -4265,7 +4265,7 @@ func (s *DirectoryAdminStub) Dispatch(ord uint32, b_ []byte, h_ []_zx.Handle) (_
 		return &out_, err_
 	case DirectoryAdminReadDirentsOrdinal:
 		in_ := DirectoryAdminReadDirentsRequest{}
-		if err_ := _bindings.Unmarshal(b_, h_, &in_); err_ != nil {
+		if err_ := _bindings.UnmarshalNew(b_, h_, &in_); err_ != nil {
 			return nil, err_
 		}
 		out_ := DirectoryAdminReadDirentsResponse{}
@@ -4275,7 +4275,7 @@ func (s *DirectoryAdminStub) Dispatch(ord uint32, b_ []byte, h_ []_zx.Handle) (_
 		return &out_, err_
 	case DirectoryAdminRewindOrdinal:
 		in_ := DirectoryAdminRewindRequest{}
-		if err_ := _bindings.Unmarshal(b_, h_, &in_); err_ != nil {
+		if err_ := _bindings.UnmarshalNew(b_, h_, &in_); err_ != nil {
 			return nil, err_
 		}
 		out_ := DirectoryAdminRewindResponse{}
@@ -4284,7 +4284,7 @@ func (s *DirectoryAdminStub) Dispatch(ord uint32, b_ []byte, h_ []_zx.Handle) (_
 		return &out_, err_
 	case DirectoryAdminGetTokenOrdinal:
 		in_ := DirectoryAdminGetTokenRequest{}
-		if err_ := _bindings.Unmarshal(b_, h_, &in_); err_ != nil {
+		if err_ := _bindings.UnmarshalNew(b_, h_, &in_); err_ != nil {
 			return nil, err_
 		}
 		out_ := DirectoryAdminGetTokenResponse{}
@@ -4294,7 +4294,7 @@ func (s *DirectoryAdminStub) Dispatch(ord uint32, b_ []byte, h_ []_zx.Handle) (_
 		return &out_, err_
 	case DirectoryAdminRenameOrdinal:
 		in_ := DirectoryAdminRenameRequest{}
-		if err_ := _bindings.Unmarshal(b_, h_, &in_); err_ != nil {
+		if err_ := _bindings.UnmarshalNew(b_, h_, &in_); err_ != nil {
 			return nil, err_
 		}
 		out_ := DirectoryAdminRenameResponse{}
@@ -4303,7 +4303,7 @@ func (s *DirectoryAdminStub) Dispatch(ord uint32, b_ []byte, h_ []_zx.Handle) (_
 		return &out_, err_
 	case DirectoryAdminLinkOrdinal:
 		in_ := DirectoryAdminLinkRequest{}
-		if err_ := _bindings.Unmarshal(b_, h_, &in_); err_ != nil {
+		if err_ := _bindings.UnmarshalNew(b_, h_, &in_); err_ != nil {
 			return nil, err_
 		}
 		out_ := DirectoryAdminLinkResponse{}
@@ -4312,7 +4312,7 @@ func (s *DirectoryAdminStub) Dispatch(ord uint32, b_ []byte, h_ []_zx.Handle) (_
 		return &out_, err_
 	case DirectoryAdminWatchOrdinal:
 		in_ := DirectoryAdminWatchRequest{}
-		if err_ := _bindings.Unmarshal(b_, h_, &in_); err_ != nil {
+		if err_ := _bindings.UnmarshalNew(b_, h_, &in_); err_ != nil {
 			return nil, err_
 		}
 		out_ := DirectoryAdminWatchResponse{}
@@ -4321,7 +4321,7 @@ func (s *DirectoryAdminStub) Dispatch(ord uint32, b_ []byte, h_ []_zx.Handle) (_
 		return &out_, err_
 	case DirectoryAdminMountOrdinal:
 		in_ := DirectoryAdminMountRequest{}
-		if err_ := _bindings.Unmarshal(b_, h_, &in_); err_ != nil {
+		if err_ := _bindings.UnmarshalNew(b_, h_, &in_); err_ != nil {
 			return nil, err_
 		}
 		out_ := DirectoryAdminMountResponse{}
@@ -4330,7 +4330,7 @@ func (s *DirectoryAdminStub) Dispatch(ord uint32, b_ []byte, h_ []_zx.Handle) (_
 		return &out_, err_
 	case DirectoryAdminMountAndCreateOrdinal:
 		in_ := DirectoryAdminMountAndCreateRequest{}
-		if err_ := _bindings.Unmarshal(b_, h_, &in_); err_ != nil {
+		if err_ := _bindings.UnmarshalNew(b_, h_, &in_); err_ != nil {
 			return nil, err_
 		}
 		out_ := DirectoryAdminMountAndCreateResponse{}
@@ -4339,7 +4339,7 @@ func (s *DirectoryAdminStub) Dispatch(ord uint32, b_ []byte, h_ []_zx.Handle) (_
 		return &out_, err_
 	case DirectoryAdminUnmountOrdinal:
 		in_ := DirectoryAdminUnmountRequest{}
-		if err_ := _bindings.Unmarshal(b_, h_, &in_); err_ != nil {
+		if err_ := _bindings.UnmarshalNew(b_, h_, &in_); err_ != nil {
 			return nil, err_
 		}
 		out_ := DirectoryAdminUnmountResponse{}
@@ -4348,7 +4348,7 @@ func (s *DirectoryAdminStub) Dispatch(ord uint32, b_ []byte, h_ []_zx.Handle) (_
 		return &out_, err_
 	case DirectoryAdminUnmountNodeOrdinal:
 		in_ := DirectoryAdminUnmountNodeRequest{}
-		if err_ := _bindings.Unmarshal(b_, h_, &in_); err_ != nil {
+		if err_ := _bindings.UnmarshalNew(b_, h_, &in_); err_ != nil {
 			return nil, err_
 		}
 		out_ := DirectoryAdminUnmountNodeResponse{}
@@ -4358,7 +4358,7 @@ func (s *DirectoryAdminStub) Dispatch(ord uint32, b_ []byte, h_ []_zx.Handle) (_
 		return &out_, err_
 	case DirectoryAdminQueryFilesystemOrdinal:
 		in_ := DirectoryAdminQueryFilesystemRequest{}
-		if err_ := _bindings.Unmarshal(b_, h_, &in_); err_ != nil {
+		if err_ := _bindings.UnmarshalNew(b_, h_, &in_); err_ != nil {
 			return nil, err_
 		}
 		out_ := DirectoryAdminQueryFilesystemResponse{}
@@ -4368,7 +4368,7 @@ func (s *DirectoryAdminStub) Dispatch(ord uint32, b_ []byte, h_ []_zx.Handle) (_
 		return &out_, err_
 	case DirectoryAdminGetDevicePathOrdinal:
 		in_ := DirectoryAdminGetDevicePathRequest{}
-		if err_ := _bindings.Unmarshal(b_, h_, &in_); err_ != nil {
+		if err_ := _bindings.UnmarshalNew(b_, h_, &in_); err_ != nil {
 			return nil, err_
 		}
 		out_ := DirectoryAdminGetDevicePathResponse{}
