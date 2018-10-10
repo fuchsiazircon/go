@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "b7cdafad_c564fbd8",
+        "filename": "src/syscall/zx/fidl/encoding_new.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 749,
+      "author": {
+        "id": 23851
+      },
+      "writtenOn": "2018-10-10T21:06:59Z",
+      "side": 1,
+      "message": "int64 cast here too (see comment on line 910)",
+      "revId": "07edf6e6cd51a9a98ead2040ef8a730dfa609aeb",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e0e2e9a7_908f2c94",
+        "filename": "src/syscall/zx/fidl/encoding_new.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 910,
+      "author": {
+        "id": 23851
+      },
+      "writtenOn": "2018-10-10T21:06:59Z",
+      "side": 1,
+      "message": "there\u0027s four uses of \"int(size)\" in this file. WDYT about adding a safeReadInt method, so that we can avoid the cast? (then we could also do range checking etc in one place, if we\u0027d like that.)",
+      "revId": "07edf6e6cd51a9a98ead2040ef8a730dfa609aeb",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    }
+  ]
+}
