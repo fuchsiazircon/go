@@ -367,12 +367,40 @@ func TestNegativeMarshal(t *testing.T) {
 			A: Union1{}, // Intentionally don't set any members of the union.
 			B: nil,
 		}, ErrInvalidUnionTag},
+		{"union1-A-tag-out-of-bounds", &TestUnion1{
+			A: Union1{Union1Tag: Union1D + 1},
+			B: nil,
+		}, ErrInvalidUnionTag},
 	}
 	for _, ex := range cases {
 		t.Run(ex.name, func(t *testing.T) {
 			var respb [zx.ChannelMaxMessageBytes]byte
 			var resph [zx.ChannelMaxMessageHandles]zx.Handle
 			_, _, err := MarshalNew(ex.input, respb[:], resph[:])
+			validationErr, ok := err.(ValidationError)
+			if !ok {
+				t.Fatalf("expected ValidationError, was %v", err)
+			}
+			if validationErr.Code() != ex.errorCode {
+				t.Fatalf("expected %s, was %s", ex.errorCode, validationErr.Code())
+			}
+		})
+	}
+}
+func TestNegativeUnmarshalNoHandles(t *testing.T) {
+	cases := []struct {
+		name      string
+		input     []byte
+		message   Message
+		errorCode ErrorCode
+	}{
+		{"zero-bytes", []byte{}, &TestSimple{}, ErrPayloadTooSmall},
+		{"non-zero-or-one-bool", []byte{2}, &TestSimpleBool{}, ErrInvalidBoolValue},
+		{"wrong-tag", []byte{0, 0, 0, 4}, &TestUnion1{}, ErrInvalidUnionTag},
+	}
+	for _, ex := range cases {
+		t.Run(ex.name, func(t *testing.T) {
+			err := UnmarshalNew(ex.input, nil, ex.message)
 			validationErr, ok := err.(ValidationError)
 			if !ok {
 				t.Fatalf("expected ValidationError, was %v", err)
