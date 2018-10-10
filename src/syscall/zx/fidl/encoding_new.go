@@ -387,7 +387,6 @@ func (m mStruct) getSize() int {
 }
 
 func (m mStruct) marshal(v reflect.Value, out *encoder) error {
-	// v must be addressable Struct
 	for _, field := range m.fields {
 		if err := field.Marshaler.marshal(v.Field(field.index), out); err != nil {
 			return err
@@ -397,7 +396,6 @@ func (m mStruct) marshal(v reflect.Value, out *encoder) error {
 }
 
 func (m mStruct) unmarshal(in *decoder, v reflect.Value) error {
-	// v must be addressable Struct
 	for _, field := range m.fields {
 		if err := field.Marshaler.unmarshal(in, v.Field(field.index)); err != nil {
 			return err
@@ -445,17 +443,21 @@ func (m mUnion) unmarshal(in *decoder, v reflect.Value) error {
 	head := in.head
 
 	// Kind.
-	kind := int(in.readUint(4))
-	if kind < 0 || len(m.fields) <= kind {
+	kind, err := in.safeReadUint(4)
+	if err != nil {
+		return err
+	}
+	if uint64(len(m.fields)) <= kind {
 		return newValueError(ErrInvalidUnionTag, kind)
 	}
-	v.Field(0).SetUint(uint64(kind) + 1)
+	v.Field(0).SetUint(kind + 1)
 
 	// Re-align to the union's alignement before writing its field.
 	in.head = align(in.head, m.alignment)
 
 	// Unmarshal field.
-	if err := m.fields[kind].Marshaler.unmarshal(in, v.Field(kind+1)); err != nil {
+	ikind := int(kind)
+	if err := m.fields[ikind].Marshaler.unmarshal(in, v.Field(ikind+1)); err != nil {
 		return err
 	}
 
@@ -501,9 +503,18 @@ func (m mOptStructOrUnion) marshal(v reflect.Value, out *encoder) error {
 
 func (m mOptStructOrUnion) unmarshal(in *decoder, v reflect.Value) error {
 	// Nil?
-	if in.readUint(8) == noAlloc {
+	ptr, err := in.safeReadUint(8)
+	if err != nil {
+		return err
+	}
+	switch ptr {
+	case noAlloc:
 		v.Set(reflect.Zero(v.Type()))
 		return nil
+	case allocPresent:
+		// good
+	default:
+		return newValueError(ErrBadRefEncoding, v)
 	}
 
 	// Create the new struct.
@@ -535,7 +546,6 @@ func (m mArray) getSize() int {
 }
 
 func (m mArray) marshal(v reflect.Value, out *encoder) error {
-	// v must be addressable Array, or Slice
 	for i, len := 0, v.Len(); i < len; i++ {
 		if err := m.Marshaler.marshal(v.Index(i), out); err != nil {
 			return err
@@ -545,7 +555,6 @@ func (m mArray) marshal(v reflect.Value, out *encoder) error {
 }
 
 func (m mArray) unmarshal(in *decoder, v reflect.Value) error {
-	// v must be addressable Array, or Slice
 	for i, len := 0, v.Len(); i < len; i++ {
 		if err := m.Marshaler.unmarshal(in, v.Index(i)); err != nil {
 			return err
@@ -603,11 +612,22 @@ func (m mVector) marshal(v reflect.Value, out *encoder) error {
 }
 
 func (m mVector) unmarshal(in *decoder, v reflect.Value) error {
-	size := int(in.readUint(8))
-	if ptr := in.readUint(8); ptr == noAlloc {
-		return newValueError(ErrUnexpectedNullRef, "vector")
+	size, err := in.safeReadUint(8)
+	if err != nil {
+		return err
 	}
-	return m.unmarshalWithUncheckedSize(in, v, size)
+	ptr, err := in.safeReadUint(8)
+	if err != nil {
+		return err
+	}
+	switch ptr {
+	case noAlloc:
+		return newValueError(ErrUnexpectedNullRef, v)
+	case allocPresent:
+		return m.unmarshalWithUncheckedSize(in, v, int(size))
+	default:
+		return newValueError(ErrBadRefEncoding, v)
+	}
 }
 
 func (m mVector) unmarshalWithUncheckedSize(in *decoder, v reflect.Value, size int) error {
@@ -658,14 +678,24 @@ func (m mOptVector) marshal(v reflect.Value, out *encoder) error {
 }
 
 func (m mOptVector) unmarshal(in *decoder, v reflect.Value) error {
-	size := int(in.readUint(8))
-	if ptr := in.readUint(8); ptr == noAlloc {
+	size, err := in.safeReadUint(8)
+	if err != nil {
+		return err
+	}
+	ptr, err := in.safeReadUint(8)
+	if err != nil {
+		return err
+	}
+	switch ptr {
+	case noAlloc:
 		v.Set(reflect.Zero(reflect.PtrTo(m.sliceTyp)))
 		return nil
+	case allocPresent:
+		v.Set(reflect.New(m.sliceTyp))
+		return mVector(m).unmarshalWithUncheckedSize(in, v.Elem(), int(size))
+	default:
+		return newValueError(ErrBadRefEncoding, v)
 	}
-
-	v.Set(reflect.New(m.sliceTyp))
-	return mVector(m).unmarshalWithUncheckedSize(in, v.Elem(), size)
 }
 
 type mBool struct{}
@@ -684,16 +714,17 @@ func (m mBool) marshal(v reflect.Value, out *encoder) error {
 }
 
 func (m mBool) unmarshal(in *decoder, v reflect.Value) error {
-	b := in.readUint(1)
+	b, err := in.safeReadUint(1)
+	if err != nil {
+		return err
+	}
 	switch b {
-	case 1:
-		v.SetBool(true)
-	case 0:
-		v.SetBool(false)
+	case 0, 1:
+		v.SetBool(b == 1)
+		return nil
 	default:
 		return newValueError(ErrInvalidBoolValue, b)
 	}
-	return nil
 }
 
 // int is size (1 for int8, 2 for int16, etc.)
@@ -711,7 +742,11 @@ func (m mInt) marshal(v reflect.Value, out *encoder) error {
 
 func (m mInt) unmarshal(in *decoder, v reflect.Value) error {
 	size := int(m)
-	v.SetInt(in.readInt(size))
+	val, err := in.safeReadUint(size)
+	if err != nil {
+		return err
+	}
+	v.SetInt(int64(val))
 	return nil
 }
 
@@ -730,7 +765,11 @@ func (m mUint) marshal(v reflect.Value, out *encoder) error {
 
 func (m mUint) unmarshal(in *decoder, v reflect.Value) error {
 	size := int(m)
-	v.SetUint(in.readUint(size))
+	val, err := in.safeReadUint(size)
+	if err != nil {
+		return err
+	}
+	v.SetUint(val)
 	return nil
 }
 
@@ -746,7 +785,11 @@ func (m mFloat32) marshal(v reflect.Value, out *encoder) error {
 }
 
 func (m mFloat32) unmarshal(in *decoder, v reflect.Value) error {
-	v.SetFloat(float64(math.Float32frombits(uint32(in.readUint(4)))))
+	val, err := in.safeReadUint(4)
+	if err != nil {
+		return err
+	}
+	v.SetFloat(float64(math.Float32frombits(uint32(val))))
 	return nil
 }
 
@@ -762,7 +805,11 @@ func (m mFloat64) marshal(v reflect.Value, out *encoder) error {
 }
 
 func (m mFloat64) unmarshal(in *decoder, v reflect.Value) error {
-	v.SetFloat(math.Float64frombits(in.readUint(8)))
+	val, err := in.safeReadUint(8)
+	if err != nil {
+		return err
+	}
+	v.SetFloat(math.Float64frombits(val))
 	return nil
 }
 
@@ -795,11 +842,22 @@ func (m mString) marshal(v reflect.Value, out *encoder) error {
 }
 
 func (m mString) unmarshal(in *decoder, v reflect.Value) error {
-	size := int(in.readUint(8))
-	if ptr := in.readUint(8); ptr == noAlloc {
-		return newValueError(ErrUnexpectedNullRef, "string")
+	size, err := in.safeReadUint(8)
+	if err != nil {
+		return err
 	}
-	return m.unmarshalWithUncheckedSize(in, v, size)
+	ptr, err := in.safeReadUint(8)
+	if err != nil {
+		return err
+	}
+	switch ptr {
+	case noAlloc:
+		return newValueError(ErrUnexpectedNullRef, "string")
+	case allocPresent:
+		return m.unmarshalWithUncheckedSize(in, v, int(size))
+	default:
+		return newValueError(ErrBadRefEncoding, "string")
+	}
 }
 
 func (m mString) unmarshalWithUncheckedSize(in *decoder, v reflect.Value, size int) error {
@@ -835,14 +893,24 @@ var (
 )
 
 func (m mOptString) unmarshal(in *decoder, v reflect.Value) error {
-	size := int(in.readUint(8))
-	if ptr := in.readUint(8); ptr == noAlloc {
+	size, err := in.safeReadUint(8)
+	if err != nil {
+		return err
+	}
+	ptr, err := in.safeReadUint(8)
+	if err != nil {
+		return err
+	}
+	switch ptr {
+	case noAlloc:
 		v.Set(nilString)
 		return nil
+	case allocPresent:
+		v.Set(reflect.New(typString))
+		return mString(m).unmarshalWithUncheckedSize(in, v.Elem(), int(size))
+	default:
+		return newValueError(ErrBadRefEncoding, v)
 	}
-
-	v.Set(reflect.New(typString))
-	return mString(m).unmarshalWithUncheckedSize(in, v.Elem(), size)
 }
 
 type mHandle bool
@@ -872,23 +940,27 @@ func (m mHandle) marshal(v reflect.Value, out *encoder) error {
 }
 
 func (m mHandle) unmarshal(in *decoder, v reflect.Value) error {
-	h := in.readUint(4)
-	switch h {
-	case uint64(noHandle):
+	h, err := in.safeReadUint(4)
+	if err != nil {
+		return err
+	}
+	switch uint32(h) {
+	case noHandle:
 		if !m.isOpt() {
 			return ErrUnexpectedNullHandle
 		}
 		v.SetUint(uint64(zx.HandleInvalid))
-	case uint64(handlePresent):
+		return nil
+	case handlePresent:
 		if len(in.handles) == 0 {
 			return ErrNotEnoughHandles
 		}
 		v.SetUint(uint64(in.handles[0]))
 		in.handles = in.handles[1:]
+		return nil
 	default:
 		return newValueError(ErrBadHandleEncoding, h)
 	}
-	return nil
 }
 
 // An interface is represented by a Proxy, whose first field is

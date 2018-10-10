@@ -629,6 +629,7 @@ type decoder struct {
 // aligned with the byte-width of the integer it is reading.
 //
 // size must be a power of 2 <= 8.
+// TODO(pascallouis): remove when switched over to new marshaling.
 func (d *decoder) readInt(size int) int64 {
 	return int64(d.readUint(size))
 }
@@ -639,15 +640,27 @@ func (d *decoder) readInt(size int) int64 {
 // aligned with the byte-width of the integer it is reading.
 //
 // size must be a power of 2 <= 8.
+// TODO(pascallouis): remove when switched over to new marshaling.
 func (d *decoder) readUint(size int) uint64 {
+	val, err := d.safeReadUint(size)
+	if err != nil {
+		panic(err)
+	}
+	return val
+}
+
+func (d *decoder) safeReadUint(size int) (uint64, error) {
 	d.head = align(d.head, size)
+	if len(d.buffer) < d.head+size {
+		return 0, ErrPayloadTooSmall
+	}
 	var val uint64
 	for i := d.head + size - 1; i >= d.head; i-- {
 		val <<= 8
 		val |= uint64(d.buffer[i])
 	}
 	d.head += size
-	return val
+	return val, nil
 }
 
 // unmarshalStructOrUnionInline unmarshals a struct or union inline based on Type t
