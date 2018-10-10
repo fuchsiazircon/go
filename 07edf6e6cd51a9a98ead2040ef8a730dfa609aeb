@@ -33,6 +33,24 @@
       "revId": "07edf6e6cd51a9a98ead2040ef8a730dfa609aeb",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ae2b98da_0658f371",
+        "filename": "src/syscall/zx/fidl/encoding_new.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 910,
+      "author": {
+        "id": 31168
+      },
+      "writtenOn": "2018-10-10T23:55:48Z",
+      "side": 1,
+      "message": "Yes, my thinking is that the piece dealing with the byte buffer only offers a uint64 interface to make conversions more explicit. Otherwise, it\u0027s easy to have a uint64 -\u003e int -\u003e int16 chain rather than simply doing uint64 -\u003e int16. (And there were many such conversion chains before.)",
+      "parentUuid": "e0e2e9a7_908f2c94",
+      "revId": "07edf6e6cd51a9a98ead2040ef8a730dfa609aeb",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
     }
   ]
 }
