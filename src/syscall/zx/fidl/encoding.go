@@ -629,6 +629,7 @@ type decoder struct {
 // aligned with the byte-width of the integer it is reading.
 //
 // size must be a power of 2 <= 8.
+// TODO(pascallouis): remove when switched over to new marshaling.
 func (d *decoder) readInt(size int) int64 {
 	return int64(d.readUint(size))
 }
@@ -639,15 +640,38 @@ func (d *decoder) readInt(size int) int64 {
 // aligned with the byte-width of the integer it is reading.
 //
 // size must be a power of 2 <= 8.
+// TODO(pascallouis): remove when switched over to new marshaling.
 func (d *decoder) readUint(size int) uint64 {
+	val, err := d.safeReadUint(size)
+	if err != nil {
+		panic(err)
+	}
+	return val
+}
+
+// safeReadUint reads an unsigned integer value of byte-width size from the
+// buffer, and protects against buffer overflows.
+//
+// Before a read, the head is moved forward so as to be naturally aligned with
+// the byte-width of the integer it is reading.
+//
+// Since this is a low-level read, directly off a byte buffer, the only exposed
+// shape is `uint64` with the expectation that callers will do the appropriate
+// conversation.
+//
+// size must be a power of 2 <= 8.
+func (d *decoder) safeReadUint(size int) (uint64, error) {
 	d.head = align(d.head, size)
+	if len(d.buffer) < d.head+size {
+		return 0, ErrPayloadTooSmall
+	}
 	var val uint64
 	for i := d.head + size - 1; i >= d.head; i-- {
 		val <<= 8
 		val |= uint64(d.buffer[i])
 	}
 	d.head += size
-	return val
+	return val, nil
 }
 
 // unmarshalStructOrUnionInline unmarshals a struct or union inline based on Type t
