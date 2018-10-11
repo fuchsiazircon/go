@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "54329bba_886c311e",
+        "filename": "src/syscall/zx/fidl/encoding.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 658,
+      "author": {
+        "id": 31168
+      },
+      "writtenOn": "2018-10-11T13:31:32Z",
+      "side": 1,
+      "message": "Added comments per our discussion on the CL.",
+      "revId": "91254341ec45d74b358edb7dffd2fa1f1cd70262",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    }
+  ]
+}
