@@ -128,6 +128,8 @@ func general() []example {
 			A: [2]string{"boop", "g"},
 			B: [2]*string{&s, nil},
 		}, 88},
+		{"string-with-bound", &TestStringWithBound{A: "str"}, 24},
+		{"opt-string-with-bound", &TestOptStringWithBound{A: &s}, 24},
 
 		// vectors
 		{"vector1", &TestVector1{
@@ -456,6 +458,35 @@ var baseErrorCasesUnmarshal = []errorCaseUnmarshal{
 	{"wrong-tag", &TestUnion1{}, []byte{0, 0, 0, 4}, ErrInvalidUnionTag},
 }
 
+var allErrorCasesUnmarshal = append(baseErrorCasesUnmarshal, []errorCaseUnmarshal{
+	{"string-wrong-ptr-no-alloc", &TestStringWithBound{}, []byte{
+		3, 0, 0, 0, 0, 0, 0, 0, // length
+		0, 0, 0, 0, 0, 0, 0, 0, // ptr (no alloc)
+		// no data, unmarshal should fail before
+	}, ErrUnexpectedNullRef},
+	{"string-wrong-ptr-incorrect", &TestStringWithBound{}, []byte{
+		3, 0, 0, 0, 0, 0, 0, 0, // length
+		0, 0, 0, 0, 0, 0, 0, 1, // ptr (no alloc)
+		// no data, unmarshal should fail before
+	}, ErrBadRefEncoding},
+	{"string-too-long", &TestStringWithBound{}, []byte{
+		9, 0, 0, 0, 0, 0, 0, 0, // length (too long)
+		0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff, // ptr
+		// no data, unmarshal should fail before
+	}, ErrStringTooLong},
+
+	{"opt-string-wrong-ptr-incorrect", &TestOptStringWithBound{}, []byte{
+		3, 0, 0, 0, 0, 0, 0, 0, // length
+		0, 0, 0, 0, 0, 0, 0, 1, // ptr (no alloc)
+		// no data, unmarshal should fail before
+	}, ErrBadRefEncoding},
+	{"opt-string-too-long", &TestOptStringWithBound{}, []byte{
+		9, 0, 0, 0, 0, 0, 0, 0, // length (too long)
+		0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff, // ptr
+		// no data, unmarshal should fail before
+	}, ErrStringTooLong},
+}...)
+
 var simpleTableWithXY = []byte{
 	5, 0, 0, 0, 0, 0, 0, 0, // max ordinal
 	255, 255, 255, 255, 255, 255, 255, 255, // alloc present
@@ -666,7 +697,7 @@ func TestFailuresMarshal(t *testing.T) {
 }
 
 func TestFailuresUnmarshalNoHandles(t *testing.T) {
-	for _, ex := range baseErrorCasesUnmarshal {
+	for _, ex := range allErrorCasesUnmarshal {
 		t.Run(ex.name, func(t *testing.T) {
 			err := UnmarshalNew(ex.input, nil, ex.message)
 			validationErr, ok := err.(ValidationError)

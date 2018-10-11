@@ -80,6 +80,14 @@ struct TestString3 {
     array<string:4?>:2 b;
 };
 
+struct TestStringWithBound {
+    string:8 a;
+};
+
+struct TestOptStringWithBound {
+    string:8? a;
+};
+
 struct TestVector1 {
     vector<int8> a;
     vector<int16>? b;
