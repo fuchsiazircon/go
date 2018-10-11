@@ -1023,7 +1023,6 @@ func (m mString) getSize() int {
 }
 
 func (m mString) marshal(v reflect.Value, out *encoder) error {
-	// v must be addressable string
 	var (
 		maxSize = int(m)
 		s       = v.String()
@@ -1080,7 +1079,6 @@ func (m mOptString) getSize() int {
 }
 
 func (m mOptString) marshal(v reflect.Value, out *encoder) error {
-	// v must be Ptr, to string
 	if v.IsNil() {
 		out.writeUint(0, 8)
 		out.writeUint(noAlloc, 8)
