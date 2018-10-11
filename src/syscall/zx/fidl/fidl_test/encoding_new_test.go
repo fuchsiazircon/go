@@ -125,6 +125,8 @@ func general() []example {
 			A: [2]string{"boop", "g"},
 			B: [2]*string{&s, nil},
 		}, 88, &TestString3{}},
+		{"string-with-bound", &TestStringWithBound{A: "str"}, 24, &TestStringWithBound{}},
+		{"opt-string-with-bound", &TestOptStringWithBound{A: &s}, 24, &TestOptStringWithBound{}},
 
 		// vectors
 		{"vector1", &TestVector1{
@@ -397,6 +399,33 @@ func TestNegativeUnmarshalNoHandles(t *testing.T) {
 		{"zero-bytes", []byte{}, &TestSimple{}, ErrPayloadTooSmall},
 		{"non-zero-or-one-bool", []byte{2}, &TestSimpleBool{}, ErrInvalidBoolValue},
 		{"wrong-tag", []byte{0, 0, 0, 4}, &TestUnion1{}, ErrInvalidUnionTag},
+
+		{"string-wrong-ptr-no-alloc", []byte{
+			3, 0, 0, 0, 0, 0, 0, 0, // length
+			0, 0, 0, 0, 0, 0, 0, 0, // ptr (no alloc)
+			// no data, unmarshal should fail before
+		}, &TestStringWithBound{}, ErrUnexpectedNullRef},
+		{"string-wrong-ptr-incorrect", []byte{
+			3, 0, 0, 0, 0, 0, 0, 0, // length
+			0, 0, 0, 0, 0, 0, 0, 1, // ptr (no alloc)
+			// no data, unmarshal should fail before
+		}, &TestStringWithBound{}, ErrBadRefEncoding},
+		{"string-too-long", []byte{
+			9, 0, 0, 0, 0, 0, 0, 0, // length (too long)
+			0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff, // ptr
+			// no data, unmarshal should fail before
+		}, &TestStringWithBound{}, ErrStringTooLong},
+
+		{"opt-string-wrong-ptr-incorrect", []byte{
+			3, 0, 0, 0, 0, 0, 0, 0, // length
+			0, 0, 0, 0, 0, 0, 0, 1, // ptr (no alloc)
+			// no data, unmarshal should fail before
+		}, &TestOptStringWithBound{}, ErrBadRefEncoding},
+		{"opt-string-too-long", []byte{
+			9, 0, 0, 0, 0, 0, 0, 0, // length (too long)
+			0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff, // ptr
+			// no data, unmarshal should fail before
+		}, &TestOptStringWithBound{}, ErrStringTooLong},
 	}
 	for _, ex := range cases {
 		t.Run(ex.name, func(t *testing.T) {

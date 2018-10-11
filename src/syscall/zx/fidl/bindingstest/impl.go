@@ -332,6 +332,48 @@ func (_ *TestString3) InlineSize() int {
 	return 64
 }
 
+type TestStringWithBound struct {
+	_ struct{} `fidl2:"s,16,8"`
+	A string   `fidl:"8" fidl2:"8"`
+}
+
+var _mTestStringWithBound = _bindings.CreateLazyMarshaler(TestStringWithBound{})
+
+func (msg *TestStringWithBound) Marshaler() _bindings.Marshaler {
+	return _mTestStringWithBound
+}
+
+// Implements Payload.
+func (_ *TestStringWithBound) InlineAlignment() int {
+	return 8
+}
+
+// Implements Payload.
+func (_ *TestStringWithBound) InlineSize() int {
+	return 16
+}
+
+type TestOptStringWithBound struct {
+	_ struct{} `fidl2:"s,16,8"`
+	A *string  `fidl:"8" fidl2:"8"`
+}
+
+var _mTestOptStringWithBound = _bindings.CreateLazyMarshaler(TestOptStringWithBound{})
+
+func (msg *TestOptStringWithBound) Marshaler() _bindings.Marshaler {
+	return _mTestOptStringWithBound
+}
+
+// Implements Payload.
+func (_ *TestOptStringWithBound) InlineAlignment() int {
+	return 8
+}
+
+// Implements Payload.
+func (_ *TestOptStringWithBound) InlineSize() int {
+	return 16
+}
+
 type TestVector1 struct {
 	_ struct{} `fidl2:"s,64,8"`
 	A []int8
