@@ -88,9 +88,10 @@ go_test("go_fidl_test") {
   #
   # Not being able to depend on automated generation is due to where code is
   # placed, and how this relates to the tree structure of the toolchain.
-  deps = [
-    "src/syscall/zx/fidl/bindingstest($go_toolchain)",
-  ]
+  # Disabling while fidlgen table generation is pending.
+  #deps = [
+  #  "src/syscall/zx/fidl/bindingstest($go_toolchain)",
+  #]
 }
 
 go_test("go_zxwait_test") {
