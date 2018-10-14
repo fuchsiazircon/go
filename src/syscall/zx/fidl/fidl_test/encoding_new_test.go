@@ -80,6 +80,10 @@ func general() []example {
 		panic(fmt.Sprintf("failed to create vmo: %v", err))
 	}
 
+	st1 := SimpleTable{}
+	st1.SetX(42)
+	st1.SetY(67)
+
 	return []example{
 		// simple (to get started)
 		{"simple", &TestSimple{X: 124}, 8, &TestSimple{}},
@@ -202,6 +206,14 @@ func general() []example {
 				Channel: zx.Channel(zx.HandleInvalid),
 			}),
 		}, 16, &TestInterface1{}},
+
+		// tables
+		{"table1", &TestSimpleTable{
+			Table: st1,
+		}, 112, &TestSimpleTable{}},
+		{"opt-table1", &TestOptSimpleTable{
+			OptTable: &st1,
+		}, 120, &TestOptSimpleTable{}},
 	}
 }
 
@@ -337,7 +349,154 @@ func TestCorrectness(t *testing.T) {
 	}
 }
 
-func TestNegativeMarshal(t *testing.T) {
+func makeDefault(msg Message) Message {
+	typ := reflect.TypeOf(msg)
+	if typ.Kind() != reflect.Ptr && typ.Elem().Kind() != reflect.Struct {
+		panic("expecting *struct")
+	}
+	return reflect.New(typ.Elem()).Interface().(Message)
+}
+
+// successCase represents a golden test for a success case, where encoding
+// and decoding should succceed.
+type successCase struct {
+	name  string
+	input Message
+	bytes []byte
+}
+
+func (ex successCase) check(t *testing.T) {
+	for _, mFn := range marshalFuncs {
+		for _, uFn := range unmarshalFuncs {
+			t.Run(ex.name+"_"+mFn.name+"_"+uFn.name, func(t *testing.T) {
+				var respb [zx.ChannelMaxMessageBytes]byte
+				var resph [zx.ChannelMaxMessageHandles]zx.Handle
+				nb, nh, err := mFn.fn(ex.input, respb[:], resph[:])
+				if err != nil {
+					t.Fatal(err)
+				}
+				if nh != 0 {
+					t.Fatalf("no handles expected, got %d", nh)
+				}
+				if !reflect.DeepEqual(ex.bytes, respb[:nb]) {
+					t.Fatalf("expected %v, got %v", ex.bytes, respb[:nb])
+				}
+				output := makeDefault(ex.input)
+				if err := uFn.fn(respb[:nb], resph[:nh], output); err != nil {
+					t.Fatalf("unmarshal: failed: %s", err)
+				}
+				if !reflect.DeepEqual(ex.input, output) {
+					t.Fatalf("unmarshal: expected: %v, got: %v", ex.input, output)
+				}
+			})
+		}
+	}
+}
+
+var simpleTableWithXY = []byte{
+	5, 0, 0, 0, 0, 0, 0, 0, // max ordinal
+	255, 255, 255, 255, 255, 255, 255, 255, // alloc present
+	8, 0, 0, 0, 0, 0, 0, 0, // envelope 1: num bytes / num handles
+	255, 255, 255, 255, 255, 255, 255, 255, // alloc present
+	0, 0, 0, 0, 0, 0, 0, 0, // envelope 2: num bytes / num handles
+	0, 0, 0, 0, 0, 0, 0, 0, // no alloc
+	0, 0, 0, 0, 0, 0, 0, 0, // envelope 3: num bytes / num handles
+	0, 0, 0, 0, 0, 0, 0, 0, // no alloc
+	0, 0, 0, 0, 0, 0, 0, 0, // envelope 4: num bytes / num handles
+	0, 0, 0, 0, 0, 0, 0, 0, // no alloc
+	8, 0, 0, 0, 0, 0, 0, 0, // envelope 5: num bytes / num handles
+	255, 255, 255, 255, 255, 255, 255, 255, // alloc present
+	42, 0, 0, 0, 0, 0, 0, 0, // field X
+	67, 0, 0, 0, 0, 0, 0, 0, // field Y
+}
+
+var simpleTableWithY = []byte{
+	5, 0, 0, 0, 0, 0, 0, 0, // max ordinal
+	255, 255, 255, 255, 255, 255, 255, 255, // alloc present
+	0, 0, 0, 0, 0, 0, 0, 0, // envelope 1: num bytes / num handles
+	0, 0, 0, 0, 0, 0, 0, 0, // no alloc
+	0, 0, 0, 0, 0, 0, 0, 0, // envelope 2: num bytes / num handles
+	0, 0, 0, 0, 0, 0, 0, 0, // no alloc
+	0, 0, 0, 0, 0, 0, 0, 0, // envelope 3: num bytes / num handles
+	0, 0, 0, 0, 0, 0, 0, 0, // no alloc
+	0, 0, 0, 0, 0, 0, 0, 0, // envelope 4: num bytes / num handles
+	0, 0, 0, 0, 0, 0, 0, 0, // no alloc
+	8, 0, 0, 0, 0, 0, 0, 0, // envelope 5: num bytes / num handles
+	255, 255, 255, 255, 255, 255, 255, 255, // alloc present
+	67, 0, 0, 0, 0, 0, 0, 0, // field Y
+}
+
+func TestAllSuccessCases(t *testing.T) {
+	st1 := SimpleTable{}
+	st1.SetX(42)
+	st1.SetY(67)
+	successCase{
+		name: "simpletable-x-and-y",
+		input: &TestSimpleTable{
+			Table: st1,
+		},
+		bytes: simpleTableWithXY,
+	}.check(t)
+
+	st2 := SimpleTable{}
+	st2.SetY(67)
+	successCase{
+		name: "simpletable-just-y",
+		input: &TestSimpleTable{
+			Table: st2,
+		},
+		bytes: simpleTableWithY,
+	}.check(t)
+}
+
+func TestTableCompatibilityWithXY(t *testing.T) {
+	ost := OlderSimpleTable{}
+	ost.SetX(42)
+	st := SimpleTable{}
+	st.SetX(42)
+	st.SetY(67)
+	nst := NewerSimpleTable{}
+	nst.SetX(42)
+	nst.SetY(67)
+	cases := []Message{
+		&TestOlderSimpleTable{Table: ost},
+		&TestSimpleTable{Table: st},
+		&TestNewerSimpleTable{Table: nst},
+	}
+	for _, expected := range cases {
+		for _, u := range unmarshalFuncs {
+			output := makeDefault(expected)
+			u.fn(simpleTableWithXY, nil, output)
+			if !reflect.DeepEqual(expected, output) {
+				t.Fatalf("unmarshal: expected: %v, got: %v", expected, output)
+			}
+		}
+	}
+}
+
+func TestTableCompatibilityWithY(t *testing.T) {
+	ost := OlderSimpleTable{}
+	st := SimpleTable{}
+	st.SetY(67)
+	nst := NewerSimpleTable{}
+	nst.SetY(67)
+	cases := []Message{
+		&TestOlderSimpleTable{Table: ost},
+		&TestSimpleTable{Table: st},
+		&TestNewerSimpleTable{Table: nst},
+	}
+	for _, expected := range cases {
+		for _, u := range unmarshalFuncs {
+			output := makeDefault(expected)
+			u.fn(simpleTableWithY, nil, output)
+			if !reflect.DeepEqual(expected, output) {
+				t.Fatalf("unmarshal: expected: %v, got: %v", expected, output)
+			}
+		}
+	}
+}
+
+func TestFailuresMarshal(t *testing.T) {
 	v1 := []int64{1, 2, 3}
 	cases := []struct {
 		name      string
@@ -387,7 +546,7 @@ func TestNegativeMarshal(t *testing.T) {
 		})
 	}
 }
-func TestNegativeUnmarshalNoHandles(t *testing.T) {
+func TestFailuresUnmarshalNoHandles(t *testing.T) {
 	cases := []struct {
 		name      string
 		input     []byte

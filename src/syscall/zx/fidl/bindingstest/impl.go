@@ -539,6 +539,90 @@ func (_ *TestInterface1) InlineSize() int {
 	return 16
 }
 
+type TestSimpleTable struct {
+	_     struct{} `fidl2:"s,16,8"`
+	Table SimpleTable
+}
+
+var _mTestSimpleTable = _bindings.CreateLazyMarshaler(TestSimpleTable{})
+
+func (msg *TestSimpleTable) Marshaler() _bindings.Marshaler {
+	return _mTestSimpleTable
+}
+
+// Implements Payload.
+func (_ *TestSimpleTable) InlineAlignment() int {
+	return 8
+}
+
+// Implements Payload.
+func (_ *TestSimpleTable) InlineSize() int {
+	return 16
+}
+
+type TestOlderSimpleTable struct {
+	_     struct{} `fidl2:"s,16,8"`
+	Table OlderSimpleTable
+}
+
+var _mTestOlderSimpleTable = _bindings.CreateLazyMarshaler(TestOlderSimpleTable{})
+
+func (msg *TestOlderSimpleTable) Marshaler() _bindings.Marshaler {
+	return _mTestOlderSimpleTable
+}
+
+// Implements Payload.
+func (_ *TestOlderSimpleTable) InlineAlignment() int {
+	return 8
+}
+
+// Implements Payload.
+func (_ *TestOlderSimpleTable) InlineSize() int {
+	return 16
+}
+
+type TestOptSimpleTable struct {
+	_        struct{} `fidl2:"s,8,8"`
+	OptTable *SimpleTable
+}
+
+var _mTestOptSimpleTable = _bindings.CreateLazyMarshaler(TestOptSimpleTable{})
+
+func (msg *TestOptSimpleTable) Marshaler() _bindings.Marshaler {
+	return _mTestOptSimpleTable
+}
+
+// Implements Payload.
+func (_ *TestOptSimpleTable) InlineAlignment() int {
+	return 8
+}
+
+// Implements Payload.
+func (_ *TestOptSimpleTable) InlineSize() int {
+	return 8
+}
+
+type TestNewerSimpleTable struct {
+	_     struct{} `fidl2:"s,16,8"`
+	Table NewerSimpleTable
+}
+
+var _mTestNewerSimpleTable = _bindings.CreateLazyMarshaler(TestNewerSimpleTable{})
+
+func (msg *TestNewerSimpleTable) Marshaler() _bindings.Marshaler {
+	return _mTestNewerSimpleTable
+}
+
+// Implements Payload.
+func (_ *TestNewerSimpleTable) InlineAlignment() int {
+	return 8
+}
+
+// Implements Payload.
+func (_ *TestNewerSimpleTable) InlineSize() int {
+	return 16
+}
+
 type TestFuchsiaIoReadAtResponse struct {
 	_    struct{} `fidl2:"s,24,8"`
 	S    int32
@@ -634,6 +718,162 @@ func (u *Union1) SetC(c *TestSimple) {
 func (u *Union1) SetD(d float32) {
 	u.Union1Tag = Union1D
 	u.D = d
+}
+
+type SimpleTable struct {
+	_        struct{} `fidl2:"t,16,8"`
+	X        int64    `fidl:"1" fidl2:"1"`
+	XPresent bool
+	Y        int64 `fidl:"5" fidl2:"5"`
+	YPresent bool
+}
+
+// Implements Payload.
+func (_ *SimpleTable) InlineAlignment() int {
+	return 8
+}
+
+// Implements Payload.
+func (_ *SimpleTable) InlineSize() int {
+	return 16
+}
+
+func (u *SimpleTable) SetX(x int64) {
+	u.X = x
+	u.XPresent = true
+}
+
+func (u *SimpleTable) GetX() int64 {
+	return u.X
+}
+
+func (u *SimpleTable) HasX() bool {
+	return u.XPresent
+}
+
+func (u *SimpleTable) ClearX() {
+	u.XPresent = false
+}
+
+func (u *SimpleTable) SetY(y int64) {
+	u.Y = y
+	u.YPresent = true
+}
+
+func (u *SimpleTable) GetY() int64 {
+	return u.Y
+}
+
+func (u *SimpleTable) HasY() bool {
+	return u.YPresent
+}
+
+func (u *SimpleTable) ClearY() {
+	u.YPresent = false
+}
+
+type OlderSimpleTable struct {
+	_        struct{} `fidl2:"t,16,8"`
+	X        int64    `fidl:"1" fidl2:"1"`
+	XPresent bool
+}
+
+// Implements Payload.
+func (_ *OlderSimpleTable) InlineAlignment() int {
+	return 8
+}
+
+// Implements Payload.
+func (_ *OlderSimpleTable) InlineSize() int {
+	return 16
+}
+
+func (u *OlderSimpleTable) SetX(x int64) {
+	u.X = x
+	u.XPresent = true
+}
+
+func (u *OlderSimpleTable) GetX() int64 {
+	return u.X
+}
+
+func (u *OlderSimpleTable) HasX() bool {
+	return u.XPresent
+}
+
+func (u *OlderSimpleTable) ClearX() {
+	u.XPresent = false
+}
+
+type NewerSimpleTable struct {
+	_        struct{} `fidl2:"t,16,8"`
+	X        int64    `fidl:"1" fidl2:"1"`
+	XPresent bool
+	Y        int64 `fidl:"5" fidl2:"5"`
+	YPresent bool
+	Z        int64 `fidl:"6" fidl2:"6"`
+	ZPresent bool
+}
+
+// Implements Payload.
+func (_ *NewerSimpleTable) InlineAlignment() int {
+	return 8
+}
+
+// Implements Payload.
+func (_ *NewerSimpleTable) InlineSize() int {
+	return 16
+}
+
+func (u *NewerSimpleTable) SetX(x int64) {
+	u.X = x
+	u.XPresent = true
+}
+
+func (u *NewerSimpleTable) GetX() int64 {
+	return u.X
+}
+
+func (u *NewerSimpleTable) HasX() bool {
+	return u.XPresent
+}
+
+func (u *NewerSimpleTable) ClearX() {
+	u.XPresent = false
+}
+
+func (u *NewerSimpleTable) SetY(y int64) {
+	u.Y = y
+	u.YPresent = true
+}
+
+func (u *NewerSimpleTable) GetY() int64 {
+	return u.Y
+}
+
+func (u *NewerSimpleTable) HasY() bool {
+	return u.YPresent
+}
+
+func (u *NewerSimpleTable) ClearY() {
+	u.YPresent = false
+}
+
+func (u *NewerSimpleTable) SetZ(z int64) {
+	u.Z = z
+	u.ZPresent = true
+}
+
+func (u *NewerSimpleTable) GetZ() int64 {
+	return u.Z
+}
+
+func (u *NewerSimpleTable) HasZ() bool {
+	return u.ZPresent
+}
+
+func (u *NewerSimpleTable) ClearZ() {
+	u.ZPresent = false
 }
 
 const (
