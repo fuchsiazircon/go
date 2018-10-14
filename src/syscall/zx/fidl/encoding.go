@@ -41,14 +41,30 @@ var (
 	proxyType                         = reflect.TypeOf(Proxy{})
 )
 
-// isUnionType returns true if the reflected type is a FIDL union type.
-func isUnionType(t reflect.Type) bool {
+type structKind int
+
+const (
+	_ structKind = iota
+	aStruct
+	aUnion
+	aTable
+)
+
+// whichStructKind returns the kind of FIDL type this golang type represents.
+func whichStructKind(t reflect.Type) structKind {
 	// This is a safe way to check if it's a union type because the generated
 	// code inserts a "dummy" field (of type struct{}) at the beginning as a
 	// marker that the struct should be treated as a FIDL union. Because all FIDL
 	// fields are exported, there's no potential for name collision either, and a
 	// struct accidentally being treated as a union.
-	return t.Kind() == reflect.Struct && t.NumField() > 1 && t.Field(0).Tag.Get("fidl") == "tag"
+	if t.Kind() == reflect.Struct && t.NumField() > 1 && t.Field(0).Tag.Get("fidl") == "tag" {
+		return aUnion
+	}
+	// We place a marker "t,..." on tables in the first field of the struct.
+	if t.Kind() == reflect.Struct && t.NumField() > 1 && strings.HasPrefix(t.Field(0).Tag.Get("fidl2"), "t") {
+		return aTable
+	}
+	return aStruct
 }
 
 // isHandleType returns true if the reflected type is a Fuchsia handle type.
@@ -116,7 +132,7 @@ func getSize(t reflect.Type, v reflect.Value) (int, error) {
 		case reflect.String:
 			return 16, nil
 		case reflect.Struct:
-			// Handles both structs and unions.
+			// Handles structs, unions, and tables.
 			return 8, nil
 		}
 		return 0, newValueError(ErrInvalidPointerType, t.Name())
@@ -125,7 +141,7 @@ func getSize(t reflect.Type, v reflect.Value) (int, error) {
 	case reflect.Slice:
 		return 16, nil
 	case reflect.Struct:
-		// Handles both structs and unions.
+		// Handles structs, unions, and tables.
 		return getPayloadSize(t, v)
 	}
 	return 0, newValueError(ErrInvalidInlineType, t.Name())
@@ -179,6 +195,9 @@ type nestedTypeData struct {
 	// This is only used for types where nullability is non-obvious, which is only
 	// handles for now.
 	nullable bool
+
+	// ordinal captures the table ordinal if applicable
+	ordinal int
 }
 
 // Unnest attempts to unnest the nestedTypeData one level. If it succeeds, it returns the type
@@ -194,7 +213,7 @@ func (n *nestedTypeData) Unnest() *int {
 
 // FromTag derives metadata from data serialized into a golang struct field
 // tag.
-func (n *nestedTypeData) FromTag(tag reflect.StructTag) error {
+func (n *nestedTypeData) FromTag(tag reflect.StructTag, isTable bool) error {
 	raw, ok := tag.Lookup("fidl")
 	if !ok {
 		return nil
@@ -216,6 +235,11 @@ func (n *nestedTypeData) FromTag(tag reflect.StructTag) error {
 		}
 		val := int(i)
 		maxElems = append(maxElems, &val)
+	}
+	if isTable {
+		lenMaxElems := len(maxElems)
+		n.ordinal = *maxElems[lenMaxElems-1]
+		maxElems = maxElems[:lenMaxElems-1]
 	}
 	n.maxElems = maxElems
 	return nil
@@ -292,10 +316,13 @@ func (e *encoder) marshalStructOrUnionInline(t reflect.Type, v reflect.Value) er
 		return err
 	}
 	e.head = align(e.head, a)
-	if isUnionType(t) {
+	switch whichStructKind(t) {
+	case aUnion:
 		err = e.marshalUnion(t, v, a)
-	} else {
+	case aStruct:
 		err = e.marshalStructFields(t, v)
+	case aTable:
+		err = e.marshalTable(t, v)
 	}
 	if err != nil {
 		return err
@@ -323,10 +350,13 @@ func (e *encoder) marshalStructOrUnionPointer(t reflect.Type, v reflect.Value) e
 	}
 	oldHead := e.head
 	e.head = e.newObject(align(payload.InlineSize(), 8))
-	if isUnionType(et) {
+	switch whichStructKind(et) {
+	case aUnion:
 		err = e.marshalUnion(et, ev, payload.InlineAlignment())
-	} else {
+	case aStruct:
 		err = e.marshalStructFields(et, ev)
+	case aTable:
+		err = e.marshalUnion(et, ev, payload.InlineAlignment())
 	}
 	if err != nil {
 		return err
@@ -348,7 +378,7 @@ func (e *encoder) marshalStructFields(t reflect.Type, v reflect.Value) error {
 			continue
 		}
 		var n nestedTypeData
-		if err := n.FromTag(f.Tag); err != nil {
+		if err := n.FromTag(f.Tag, false); err != nil {
 			return err
 		}
 		if err := e.marshal(f.Type, v.Field(i), n); err != nil {
@@ -376,7 +406,7 @@ func (e *encoder) marshalUnion(t reflect.Type, v reflect.Value, alignment int) e
 
 	f := t.Field(fieldIndex)
 	var n nestedTypeData
-	if err := n.FromTag(f.Tag); err != nil {
+	if err := n.FromTag(f.Tag, false); err != nil {
 		return err
 	}
 	// Re-align to the union's alignment before writing its field.
@@ -390,6 +420,14 @@ func (e *encoder) marshalUnion(t reflect.Type, v reflect.Value, alignment int) e
 	}
 	e.head = head + s
 	return nil
+}
+
+func (e *encoder) marshalTable(t reflect.Type, v reflect.Value) error {
+	m, err := createMarshaler(t)
+	if err != nil {
+		return err
+	}
+	return m.marshal(v, e)
 }
 
 // marshalArray marshals a FIDL array inline.
@@ -684,10 +722,13 @@ func (d *decoder) unmarshalStructOrUnionInline(t reflect.Type, v reflect.Value) 
 		return err
 	}
 	d.head = align(d.head, a)
-	if isUnionType(t) {
+	switch whichStructKind(t) {
+	case aUnion:
 		err = d.unmarshalUnion(t, v, a)
-	} else {
+	case aStruct:
 		err = d.unmarshalStructFields(t, v)
+	case aTable:
+		err = d.unmarshalTable(t, v)
 	}
 	if err != nil {
 		return err
@@ -720,10 +761,13 @@ func (d *decoder) unmarshalStructOrUnionPointer(t reflect.Type, v reflect.Value)
 	d.nextObject += align(payload.InlineSize(), 8)
 
 	// Unmarshal the value itself out-of-line.
-	if isUnionType(et) {
+	switch whichStructKind(et) {
+	case aUnion:
 		err = d.unmarshalUnion(et, ev, payload.InlineAlignment())
-	} else {
+	case aStruct:
 		err = d.unmarshalStructFields(et, ev)
+	case aTable:
+		err = d.unmarshalTable(et, ev)
 	}
 	if err != nil {
 		return err
@@ -746,7 +790,7 @@ func (d *decoder) unmarshalStructFields(t reflect.Type, v reflect.Value) error {
 			continue
 		}
 		var n nestedTypeData
-		if err := n.FromTag(f.Tag); err != nil {
+		if err := n.FromTag(f.Tag, false); err != nil {
 			return err
 		}
 		if err := d.unmarshal(f.Type, v.Field(i), n); err != nil {
@@ -775,7 +819,7 @@ func (d *decoder) unmarshalUnion(t reflect.Type, v reflect.Value, alignment int)
 
 	f := t.Field(fieldIndex)
 	var n nestedTypeData
-	if err := n.FromTag(f.Tag); err != nil {
+	if err := n.FromTag(f.Tag, false); err != nil {
 		return err
 	}
 	d.head = align(d.head, alignment)
@@ -788,6 +832,14 @@ func (d *decoder) unmarshalUnion(t reflect.Type, v reflect.Value, alignment int)
 	}
 	d.head = head + s
 	return nil
+}
+
+func (d *decoder) unmarshalTable(t reflect.Type, v reflect.Value) error {
+	m, err := createMarshaler(t)
+	if err != nil {
+		return err
+	}
+	return m.unmarshal(d, v)
 }
 
 // unmarshalArray unmarshals an array inline based on Type t into Value v, taking into account
