@@ -200,4 +200,12 @@ func TestEncodingIdentity(t *testing.T) {
 			}),
 		}, 16, &TestInterface1{})
 	})
+	t.Run("Tables", func(t *testing.T) {
+		st := SimpleTable{}
+		st.SetX(5)
+		st.SetY(7)
+		testIdentity(t, &TestSimpleTable{
+			Table: st,
+		}, 112, &TestSimpleTable{})
+	})
 }

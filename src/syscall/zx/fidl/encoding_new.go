@@ -147,6 +147,7 @@ const (
 	_                 = iota
 	structTag tagKind = iota
 	unionTag
+	tableTag
 	boundsTag
 )
 
@@ -168,26 +169,41 @@ func nicefmt(typ reflect.Type) string {
 }
 
 func createMarshaler(typ reflect.Type) (Marshaler, error) {
+	// field 0 holds the tag
+	marshalerKind, marshalerBounds := readTag(typ.Field(0))
 	var (
-		kind      tagKind
-		size      int
-		alignment int
+		kind      = marshalerKind
+		size      = marshalerBounds[0]
+		alignment = marshalerBounds[1]
 		fields    []mField
+		ordinals  []int
+		presense  []int
 	)
-	for index := 0; index < typ.NumField(); index++ {
+	// field 1 and up are the actual data fields
+	// - structs and unions have fields one after the other;
+	// - tables have a field, followed by a bool presence indicator, etc.
+	for index := 1; index < typ.NumField(); index++ {
 		field := typ.Field(index)
-		fieldKind, fieldBounds := readTag(field)
-		if fieldKind == structTag || fieldKind == unionTag {
-			kind = fieldKind
-			size = fieldBounds[0]
-			alignment = fieldBounds[1]
-			continue
+		_, fieldBounds := readTag(field)
+		if kind == tableTag {
+			ordinal, actualBounds := fieldBounds.pop()
+			ordinals = append(ordinals, ordinal)
+			fieldBounds = actualBounds
 		}
 		fieldMarshaler, err := createMarshalerForField(field.Type, fieldBounds)
 		if err != nil {
 			return nil, err
 		}
 		fields = append(fields, mField{fieldMarshaler, index})
+		if kind == tableTag {
+			presenseFieldIndex := index + 1
+			presenseField := typ.Field(presenseFieldIndex)
+			if presenseField.Type.Kind() != reflect.Bool {
+				return nil, errors.New("incorrect presence field on " + nicefmt(typ))
+			}
+			presense = append(presense, index+1)
+			index++
+		}
 	}
 
 	switch kind {
@@ -203,6 +219,16 @@ func createMarshaler(typ reflect.Type) (Marshaler, error) {
 			size:      size,
 			alignment: alignment,
 		}, nil
+	case tableTag:
+		return mTable{
+			mStruct: mStruct{
+				fields:    fields,
+				size:      size,
+				alignment: alignment,
+			},
+			ordinals: ordinals,
+			presence: presense,
+		}, nil
 	default:
 		return nil, errors.New("missing kind marker on " + nicefmt(typ))
 	}
@@ -211,7 +237,8 @@ func createMarshaler(typ reflect.Type) (Marshaler, error) {
 // readTag reads a fidl tag which can be one of
 //
 //     s,size,alignement -- marking a struct, with its size, and alignment
-//     s,size,alignement -- marking a union, with its size, and alignment
+//     u,size,alignement -- marking a union, with its size, and alignment
+//     t,size,alignement -- marking a table, with its size, and alignment
 //     num1, num2, ...   -- recording bounds of the types present on the field
 //
 // When handles or interfaces are present, the bounds indicate nullability,
@@ -227,6 +254,8 @@ func readTag(field reflect.StructField) (tagKind, bounds) {
 		return structTag, toBounds(elems[1:])
 	case "u":
 		return unionTag, toBounds(elems[1:])
+	case "t":
+		return tableTag, toBounds(elems[1:])
 	default:
 		return boundsTag, toBounds(elems)
 	}
@@ -330,12 +359,17 @@ func createOptMarshalerForField(typ reflect.Type, bounds bounds) (Marshaler, err
 	case mVector:
 		return mOptVector(m), nil
 	case mStruct:
-		return mOptStructOrUnion{
+		return mOptStructUnionTable{
 			Marshaler: m,
 			elemTyp:   typ,
 		}, nil
 	case mUnion:
-		return mOptStructOrUnion{
+		return mOptStructUnionTable{
+			Marshaler: m,
+			elemTyp:   typ,
+		}, nil
+	case mTable:
+		return mOptStructUnionTable{
 			Marshaler: m,
 			elemTyp:   typ,
 		}, nil
@@ -360,7 +394,8 @@ type Marshaler interface {
 var _ = []Marshaler{
 	mStruct{},
 	mUnion{},
-	mOptStructOrUnion{},
+	mTable{},
+	mOptStructUnionTable{},
 	mArray{},
 	mVector{},
 	mBool{},
@@ -465,16 +500,115 @@ func (m mUnion) unmarshal(in *decoder, v reflect.Value) error {
 	return nil
 }
 
-type mOptStructOrUnion struct {
+type mTable struct {
+	mStruct
+	ordinals []int
+	presence []int
+}
+
+func (m mTable) marshal(v reflect.Value, out *encoder) error {
+	// Sizing.
+	numKnown := len(m.ordinals)
+	maxOrdinal := m.ordinals[numKnown-1]
+
+	// Vector of envelopes header.
+	out.writeUint(uint64(maxOrdinal), 8)
+	out.writeUint(allocPresent, 8)
+
+	// Sizing.
+	numBytesPerElement := m.fields[0].Marshaler.getSize()
+
+	// Encode in the out-of-line object.
+	oldHead := out.head
+	out.head = out.newObject(maxOrdinal*16 + numKnown*numBytesPerElement)
+
+	// Envelopes.
+	index := 0
+	for ordinal := 1; ordinal <= maxOrdinal; ordinal++ {
+		fieldKnown := index < numKnown && ordinal == m.ordinals[index]
+		fieldPresent := fieldKnown && v.Field(m.presence[index]).Bool()
+
+		var (
+			numHandles = uint64(0) // TODO
+		)
+		out.writeUint(uint64(numBytesPerElement), 4)
+		out.writeUint(numHandles, 4)
+		if fieldPresent {
+			out.writeUint(allocPresent, 8)
+		} else {
+			out.writeUint(noAlloc, 8)
+		}
+		if fieldKnown {
+			index++
+		}
+	}
+
+	// Fields
+	if err := m.mStruct.marshal(v, out); err != nil {
+		return err
+	}
+
+	// Re-position head.
+	out.head = oldHead
+
+	return nil
+}
+
+func (m mTable) unmarshal(in *decoder, v reflect.Value) error {
+	maxOrdinal := int(in.readUint(8))
+	allocPtr := in.readUint(8)
+	switch allocPtr {
+	case allocPresent:
+		// good
+	case noAlloc:
+		// TODO unexepected
+	default:
+		return newValueError(ErrBadRefEncoding, v)
+	}
+
+	// Envelopes.
+	numKnown := len(m.ordinals)
+	index := 0
+	nextFieldHead := in.head + maxOrdinal*16
+	for ordinal := 1; ordinal <= maxOrdinal; ordinal++ {
+		fieldKnown := index < numKnown && ordinal == m.ordinals[index]
+		numBytesPerElement := int(in.readUint(4))
+		in.readUint(4) // todo numHandles
+		fieldPresent := in.readUint(8)
+		switch fieldPresent {
+		case allocPresent:
+			if fieldKnown {
+				savedHead := in.head
+				in.head = nextFieldHead
+				if err := m.fields[index].unmarshal(in, v.Field(1+2*index)); err != nil {
+					return err
+				}
+				in.head = savedHead
+				v.Field(2 + 2*index).SetBool(true)
+			} else {
+				// TODO need to close the handles
+			}
+			nextFieldHead += numBytesPerElement
+		case noAlloc:
+			// TODO check that num handles is 0?
+		default:
+			return newValueError(ErrBadRefEncoding, v)
+		}
+	}
+
+	return nil
+}
+
+type mOptStructUnionTable struct {
 	Marshaler
 	elemTyp reflect.Type
 }
 
-func (m mOptStructOrUnion) getSize() int {
+func (m mOptStructUnionTable) getSize() int {
 	return 8
 }
 
-func (m mOptStructOrUnion) marshal(v reflect.Value, out *encoder) error {
+func (m mOptStructUnionTable) marshal(v reflect.Value, out *encoder) error {
 	// Nil?
 	if v.IsNil() {
 		out.writeUint(noAlloc, 8)
@@ -499,7 +633,7 @@ func (m mOptStructOrUnion) marshal(v reflect.Value, out *encoder) error {
 	return nil
 }
 
-func (m mOptStructOrUnion) unmarshal(in *decoder, v reflect.Value) error {
+func (m mOptStructUnionTable) unmarshal(in *decoder, v reflect.Value) error {
 	// Nil?
 	if in.readUint(8) == noAlloc {
 		v.Set(reflect.Zero(v.Type()))

@@ -146,6 +146,45 @@ struct TestInterface1 {
     request<Test1>? d;
 };
 
+table SimpleTable {
+    1: int64 x;
+    2: reserved;
+    3: reserved;
+    4: reserved;
+    5: int64 y;
+};
+
+struct TestSimpleTable {
+    SimpleTable table;
+};
+
+// A variant of SimpleTable that has just the first few fields.
+// Think of this as an older variant of that type!
+table OlderSimpleTable {
+    1: int64 x;
+    2: reserved;
+};
+
+struct TestOlderSimpleTable {
+    OlderSimpleTable table;
+};
+
+// A variant of SimpleTable that has some additional new fields.
+// Think of this as an newer variant of that type!
+table NewerSimpleTable {
+    1: int64 x;
+    2: reserved;
+    3: reserved;
+    4: reserved;
+    5: int64 y;
+    6: int64 z;
+    7: reserved;
+};
+
+struct TestNewerSimpleTable {
+    NewerSimpleTable table;
+};
+
 // examples from fuchsia world.
 
 const uint64 kMaxBuf = 8192;
