@@ -1,0 +1,89 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "c9c05546_6bde5408",
+        "filename": "src/syscall/zx/fidl/bindingstest/impl.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 751,
+      "author": {
+        "id": 31168
+      },
+      "writtenOn": "2018-10-15T22:17:32Z",
+      "side": 1,
+      "message": "When we clear, we do not alter the actual field.. This may be surprising, as a reference may be held longer than the caller intended, and lead to memory not being deallocated. Pointing it out for discussion.",
+      "revId": "844b46b6c5cadac5402c2a67be13d104cf5af1fc",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ac66699d_4fed75d0",
+        "filename": "src/syscall/zx/fidl/encoding.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 425,
+      "author": {
+        "id": 31168
+      },
+      "writtenOn": "2018-10-15T22:17:32Z",
+      "side": 1,
+      "message": "The currently used encodings (which are being replaced) simple delegate to the new paths. This avoids implementing things twice.",
+      "revId": "844b46b6c5cadac5402c2a67be13d104cf5af1fc",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1a0bb32b_b2482d57",
+        "filename": "src/syscall/zx/fidl/encoding_new.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 635,
+      "author": {
+        "id": 31168
+      },
+      "writtenOn": "2018-10-15T22:17:32Z",
+      "side": 1,
+      "message": "FYI when we introduce \"box\" we can simply rename this to mBox, and reuse for optionality handling. Then you can have optional or non-optional boxes, and handle all in the same place.",
+      "revId": "844b46b6c5cadac5402c2a67be13d104cf5af1fc",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ee7496ce_47fd8e6f",
+        "filename": "src/syscall/zx/fidl/fidl_test/encoding_new_test.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 340,
+      "author": {
+        "id": 31168
+      },
+      "writtenOn": "2018-10-15T22:17:32Z",
+      "side": 1,
+      "message": "FYI planning to reuse this throughout this test file to simplify many of the other cases. Not doing in this CL to keep things small.",
+      "revId": "844b46b6c5cadac5402c2a67be13d104cf5af1fc",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "06cf5cf8_3bf7cf30",
+        "filename": "src/syscall/zx/fidl/fidl_test/encoding_new_test.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 385,
+      "author": {
+        "id": 31168
+      },
+      "writtenOn": "2018-10-15T22:17:32Z",
+      "side": 1,
+      "message": "ctiller@: Can you verify that this indeed the expected encoding? Since we do not have Go in the compatibility tests yet, we\u0027re not checking various bindings against each other.",
+      "revId": "844b46b6c5cadac5402c2a67be13d104cf5af1fc",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    }
+  ]
+}
