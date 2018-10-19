@@ -19,6 +19,40 @@
     },
     {
       "key": {
+        "uuid": "ae549b06_53ab1bb5",
+        "filename": "src/syscall/zx/fidl/encoding.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 67,
+      "author": {
+        "id": 23851
+      },
+      "writtenOn": "2018-10-19T00:25:28Z",
+      "side": 1,
+      "message": "this is a bit of a nit and very subjective, but how about:\n\nif … {\n  …\n} else if … {\n  …\n} else {\n  …\n}\n\ni just like knowing that the code paths are mutually exclusive (XOR). feel free to ignore if you disagree, no big deal :)",
+      "revId": "844b46b6c5cadac5402c2a67be13d104cf5af1fc",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "fa1fe0be_68388d6c",
+        "filename": "src/syscall/zx/fidl/encoding.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 359,
+      "author": {
+        "id": 23851
+      },
+      "writtenOn": "2018-10-19T00:25:28Z",
+      "side": 1,
+      "message": "double-checking that it\u0027s correct to call e.marshalUnion, not .marshalTable? probably deserves a comment if so, to clarify why.",
+      "revId": "844b46b6c5cadac5402c2a67be13d104cf5af1fc",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "ac66699d_4fed75d0",
         "filename": "src/syscall/zx/fidl/encoding.go",
         "patchSetId": 2
@@ -30,6 +64,74 @@
       "writtenOn": "2018-10-15T22:17:32Z",
       "side": 1,
       "message": "The currently used encodings (which are being replaced) simple delegate to the new paths. This avoids implementing things twice.",
+      "revId": "844b46b6c5cadac5402c2a67be13d104cf5af1fc",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3512e41e_322c1844",
+        "filename": "src/syscall/zx/fidl/encoding_new.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 356,
+      "author": {
+        "id": 23851
+      },
+      "writtenOn": "2018-10-19T00:25:28Z",
+      "side": 1,
+      "message": "should we fold the mStruct/mUnion/mTable cases here into a single one? it feels more explicit and clearer to me that they execute the same code path.",
+      "revId": "844b46b6c5cadac5402c2a67be13d104cf5af1fc",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "616f7a9f_4521bf32",
+        "filename": "src/syscall/zx/fidl/encoding_new.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 556,
+      "author": {
+        "id": 23851
+      },
+      "writtenOn": "2018-10-19T00:25:28Z",
+      "side": 1,
+      "message": "comment why +\u003d2 here?",
+      "revId": "844b46b6c5cadac5402c2a67be13d104cf5af1fc",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "732a7cb1_9090a2d4",
+        "filename": "src/syscall/zx/fidl/encoding_new.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 610,
+      "author": {
+        "id": 23851
+      },
+      "writtenOn": "2018-10-19T00:25:28Z",
+      "side": 1,
+      "message": "open a bug for these TODOs?",
+      "revId": "844b46b6c5cadac5402c2a67be13d104cf5af1fc",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "db5532bd_044523a8",
+        "filename": "src/syscall/zx/fidl/encoding_new.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 619,
+      "author": {
+        "id": 23851
+      },
+      "writtenOn": "2018-10-19T00:25:28Z",
+      "side": 1,
+      "message": "ditto (comment why +\u003d 2)",
       "revId": "844b46b6c5cadac5402c2a67be13d104cf5af1fc",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
       "unresolved": true
@@ -64,6 +166,29 @@
       "writtenOn": "2018-10-15T22:17:32Z",
       "side": 1,
       "message": "FYI planning to reuse this throughout this test file to simplify many of the other cases. Not doing in this CL to keep things small.",
+      "revId": "844b46b6c5cadac5402c2a67be13d104cf5af1fc",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "08f0515f_ee60e953",
+        "filename": "src/syscall/zx/fidl/fidl_test/encoding_new_test.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 350,
+      "author": {
+        "id": 23851
+      },
+      "writtenOn": "2018-10-19T00:25:28Z",
+      "side": 1,
+      "message": "rename to successCase?",
+      "range": {
+        "startLine": 350,
+        "startChar": 5,
+        "endLine": 350,
+        "endChar": 17
+      },
       "revId": "844b46b6c5cadac5402c2a67be13d104cf5af1fc",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
       "unresolved": true
