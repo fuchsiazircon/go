@@ -36,6 +36,24 @@
     },
     {
       "key": {
+        "uuid": "fa613519_8ea67441",
+        "filename": "src/syscall/zx/fidl/encoding.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 67,
+      "author": {
+        "id": 30867
+      },
+      "writtenOn": "2018-10-19T20:12:28Z",
+      "side": 1,
+      "message": "N.B. since the final else would be \"return aStruct\", idiomatic Go style would elide that else entirely since it is the only other logic that could be executed.",
+      "parentUuid": "ae549b06_53ab1bb5",
+      "revId": "844b46b6c5cadac5402c2a67be13d104cf5af1fc",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "fa1fe0be_68388d6c",
         "filename": "src/syscall/zx/fidl/encoding.go",
         "patchSetId": 2
