@@ -4,15 +4,15 @@
 
 // +build ignore
 
-// Parses syscalls.abigen of Fuchsia's zircon kernel and produces Go
-// assembly for calling the system calls.
+// Parses syscalls.abigen of Fuchsia's zircon kernel and produces Go assembly
+// for calling the system calls.
 //
 // Regenerate syscall/zx with:
 //
 //	go run mkfuchsia.go -stubs > syscalls_fuchsia.go
 //	go run mkfuchsia.go -goarch=amd64 > syscalls_fuchsia_amd64.s
 //	go run mkfuchsia.go -goarch=arm64 > syscalls_fuchsia_arm64.s
-//	gofmt -w *.go
+//	gofmt -w syscalls_fuchsia.go
 package main
 
 import (
@@ -70,7 +70,7 @@ func main() {
 	if *stubs {
 		fmt.Fprint(buf, stubsHeader[1:])
 		for _, call := range syscalls {
-			fmt.Fprintf(buf, "//go:cgo_import_dynamic vdso_zx_%s zx_%s \"libzircon.so\"\n", call.name, call.name)
+			fmt.Fprintf(buf, "//go:cgo_import_dynamic vdso_zx_%s zx_%s\n", call.name, call.name)
 		}
 		fmt.Fprint(buf, "\n")
 		for _, call := range syscalls {
