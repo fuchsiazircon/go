@@ -1318,7 +1318,7 @@ func (ctxt *Link) hostlink() {
 		argv = append(argv, peimporteddlls()...)
 	}
 	if ctxt.HeadType == objabi.Hfuchsia && strings.Contains(argv[0], "clang") {
-		argv = append(argv, "-lzircon", "-lfdio")
+		argv = append(argv, "-lfdio")
 	}
 
 	if ctxt.Debugvlog != 0 {
