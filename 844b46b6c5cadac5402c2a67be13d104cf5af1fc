@@ -227,6 +227,24 @@
       "revId": "844b46b6c5cadac5402c2a67be13d104cf5af1fc",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4e5aacde_96e62251",
+        "filename": "src/syscall/zx/fidl/fidl_test/encoding_new_test.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 385,
+      "author": {
+        "id": 21953
+      },
+      "writtenOn": "2018-10-22T20:41:01Z",
+      "side": 1,
+      "message": "I believe this is right.\n\n3 Craig points awarded for extending the C++ test to have this same encode and byte array.",
+      "parentUuid": "06cf5cf8_3bf7cf30",
+      "revId": "844b46b6c5cadac5402c2a67be13d104cf5af1fc",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
     }
   ]
 }
