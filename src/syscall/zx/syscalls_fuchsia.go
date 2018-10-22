@@ -9,138 +9,138 @@ package zx
 
 import "unsafe"
 
-//go:cgo_import_dynamic vdso_zx_clock_get zx_clock_get "libzircon.so"
-//go:cgo_import_dynamic vdso_zx_clock_get_new zx_clock_get_new "libzircon.so"
-//go:cgo_import_dynamic vdso_zx_clock_get_monotonic zx_clock_get_monotonic "libzircon.so"
-//go:cgo_import_dynamic vdso_zx_nanosleep zx_nanosleep "libzircon.so"
-//go:cgo_import_dynamic vdso_zx_ticks_get zx_ticks_get "libzircon.so"
-//go:cgo_import_dynamic vdso_zx_ticks_per_second zx_ticks_per_second "libzircon.so"
-//go:cgo_import_dynamic vdso_zx_deadline_after zx_deadline_after "libzircon.so"
-//go:cgo_import_dynamic vdso_zx_clock_adjust zx_clock_adjust "libzircon.so"
-//go:cgo_import_dynamic vdso_zx_system_get_dcache_line_size zx_system_get_dcache_line_size "libzircon.so"
-//go:cgo_import_dynamic vdso_zx_system_get_num_cpus zx_system_get_num_cpus "libzircon.so"
-//go:cgo_import_dynamic vdso_zx_system_get_version zx_system_get_version "libzircon.so"
-//go:cgo_import_dynamic vdso_zx_system_get_physmem zx_system_get_physmem "libzircon.so"
-//go:cgo_import_dynamic vdso_zx_system_get_features zx_system_get_features "libzircon.so"
-//go:cgo_import_dynamic vdso_zx_cache_flush zx_cache_flush "libzircon.so"
-//go:cgo_import_dynamic vdso_zx_handle_close zx_handle_close "libzircon.so"
-//go:cgo_import_dynamic vdso_zx_handle_close_many zx_handle_close_many "libzircon.so"
-//go:cgo_import_dynamic vdso_zx_handle_duplicate zx_handle_duplicate "libzircon.so"
-//go:cgo_import_dynamic vdso_zx_handle_replace zx_handle_replace "libzircon.so"
-//go:cgo_import_dynamic vdso_zx_object_wait_one zx_object_wait_one "libzircon.so"
-//go:cgo_import_dynamic vdso_zx_object_wait_many zx_object_wait_many "libzircon.so"
-//go:cgo_import_dynamic vdso_zx_object_wait_async zx_object_wait_async "libzircon.so"
-//go:cgo_import_dynamic vdso_zx_object_signal zx_object_signal "libzircon.so"
-//go:cgo_import_dynamic vdso_zx_object_signal_peer zx_object_signal_peer "libzircon.so"
-//go:cgo_import_dynamic vdso_zx_object_get_property zx_object_get_property "libzircon.so"
-//go:cgo_import_dynamic vdso_zx_object_set_property zx_object_set_property "libzircon.so"
-//go:cgo_import_dynamic vdso_zx_object_set_cookie zx_object_set_cookie "libzircon.so"
-//go:cgo_import_dynamic vdso_zx_object_get_cookie zx_object_get_cookie "libzircon.so"
-//go:cgo_import_dynamic vdso_zx_object_get_info zx_object_get_info "libzircon.so"
-//go:cgo_import_dynamic vdso_zx_object_get_child zx_object_get_child "libzircon.so"
-//go:cgo_import_dynamic vdso_zx_object_set_profile zx_object_set_profile "libzircon.so"
-//go:cgo_import_dynamic vdso_zx_channel_create zx_channel_create "libzircon.so"
-//go:cgo_import_dynamic vdso_zx_channel_read zx_channel_read "libzircon.so"
-//go:cgo_import_dynamic vdso_zx_channel_read_etc zx_channel_read_etc "libzircon.so"
-//go:cgo_import_dynamic vdso_zx_channel_write zx_channel_write "libzircon.so"
-//go:cgo_import_dynamic vdso_zx_channel_call_noretry zx_channel_call_noretry "libzircon.so"
-//go:cgo_import_dynamic vdso_zx_channel_call_finish zx_channel_call_finish "libzircon.so"
-//go:cgo_import_dynamic vdso_zx_channel_call zx_channel_call "libzircon.so"
-//go:cgo_import_dynamic vdso_zx_socket_create zx_socket_create "libzircon.so"
-//go:cgo_import_dynamic vdso_zx_socket_write zx_socket_write "libzircon.so"
-//go:cgo_import_dynamic vdso_zx_socket_read zx_socket_read "libzircon.so"
-//go:cgo_import_dynamic vdso_zx_socket_share zx_socket_share "libzircon.so"
-//go:cgo_import_dynamic vdso_zx_socket_accept zx_socket_accept "libzircon.so"
-//go:cgo_import_dynamic vdso_zx_thread_exit zx_thread_exit "libzircon.so"
-//go:cgo_import_dynamic vdso_zx_thread_create zx_thread_create "libzircon.so"
-//go:cgo_import_dynamic vdso_zx_thread_start zx_thread_start "libzircon.so"
-//go:cgo_import_dynamic vdso_zx_thread_read_state zx_thread_read_state "libzircon.so"
-//go:cgo_import_dynamic vdso_zx_thread_write_state zx_thread_write_state "libzircon.so"
-//go:cgo_import_dynamic vdso_zx_thread_set_priority zx_thread_set_priority "libzircon.so"
-//go:cgo_import_dynamic vdso_zx_process_exit zx_process_exit "libzircon.so"
-//go:cgo_import_dynamic vdso_zx_process_create zx_process_create "libzircon.so"
-//go:cgo_import_dynamic vdso_zx_process_start zx_process_start "libzircon.so"
-//go:cgo_import_dynamic vdso_zx_process_read_memory zx_process_read_memory "libzircon.so"
-//go:cgo_import_dynamic vdso_zx_process_write_memory zx_process_write_memory "libzircon.so"
-//go:cgo_import_dynamic vdso_zx_job_create zx_job_create "libzircon.so"
-//go:cgo_import_dynamic vdso_zx_job_set_policy zx_job_set_policy "libzircon.so"
-//go:cgo_import_dynamic vdso_zx_task_bind_exception_port zx_task_bind_exception_port "libzircon.so"
-//go:cgo_import_dynamic vdso_zx_task_resume zx_task_resume "libzircon.so"
-//go:cgo_import_dynamic vdso_zx_task_suspend zx_task_suspend "libzircon.so"
-//go:cgo_import_dynamic vdso_zx_task_suspend_token zx_task_suspend_token "libzircon.so"
-//go:cgo_import_dynamic vdso_zx_task_resume_from_exception zx_task_resume_from_exception "libzircon.so"
-//go:cgo_import_dynamic vdso_zx_task_kill zx_task_kill "libzircon.so"
-//go:cgo_import_dynamic vdso_zx_event_create zx_event_create "libzircon.so"
-//go:cgo_import_dynamic vdso_zx_eventpair_create zx_eventpair_create "libzircon.so"
-//go:cgo_import_dynamic vdso_zx_futex_wait zx_futex_wait "libzircon.so"
-//go:cgo_import_dynamic vdso_zx_futex_wake zx_futex_wake "libzircon.so"
-//go:cgo_import_dynamic vdso_zx_futex_requeue zx_futex_requeue "libzircon.so"
-//go:cgo_import_dynamic vdso_zx_port_create zx_port_create "libzircon.so"
-//go:cgo_import_dynamic vdso_zx_port_queue zx_port_queue "libzircon.so"
-//go:cgo_import_dynamic vdso_zx_port_wait zx_port_wait "libzircon.so"
-//go:cgo_import_dynamic vdso_zx_port_cancel zx_port_cancel "libzircon.so"
-//go:cgo_import_dynamic vdso_zx_timer_create zx_timer_create "libzircon.so"
-//go:cgo_import_dynamic vdso_zx_timer_set zx_timer_set "libzircon.so"
-//go:cgo_import_dynamic vdso_zx_timer_cancel zx_timer_cancel "libzircon.so"
-//go:cgo_import_dynamic vdso_zx_vmo_create zx_vmo_create "libzircon.so"
-//go:cgo_import_dynamic vdso_zx_vmo_read zx_vmo_read "libzircon.so"
-//go:cgo_import_dynamic vdso_zx_vmo_write zx_vmo_write "libzircon.so"
-//go:cgo_import_dynamic vdso_zx_vmo_get_size zx_vmo_get_size "libzircon.so"
-//go:cgo_import_dynamic vdso_zx_vmo_set_size zx_vmo_set_size "libzircon.so"
-//go:cgo_import_dynamic vdso_zx_vmo_op_range zx_vmo_op_range "libzircon.so"
-//go:cgo_import_dynamic vdso_zx_vmo_clone zx_vmo_clone "libzircon.so"
-//go:cgo_import_dynamic vdso_zx_vmo_set_cache_policy zx_vmo_set_cache_policy "libzircon.so"
-//go:cgo_import_dynamic vdso_zx_vmo_replace_as_executable zx_vmo_replace_as_executable "libzircon.so"
-//go:cgo_import_dynamic vdso_zx_vmar_allocate_old zx_vmar_allocate_old "libzircon.so"
-//go:cgo_import_dynamic vdso_zx_vmar_map_old zx_vmar_map_old "libzircon.so"
-//go:cgo_import_dynamic vdso_zx_vmar_protect_old zx_vmar_protect_old "libzircon.so"
-//go:cgo_import_dynamic vdso_zx_vmar_allocate zx_vmar_allocate "libzircon.so"
-//go:cgo_import_dynamic vdso_zx_vmar_destroy zx_vmar_destroy "libzircon.so"
-//go:cgo_import_dynamic vdso_zx_vmar_map zx_vmar_map "libzircon.so"
-//go:cgo_import_dynamic vdso_zx_vmar_unmap zx_vmar_unmap "libzircon.so"
-//go:cgo_import_dynamic vdso_zx_vmar_protect zx_vmar_protect "libzircon.so"
-//go:cgo_import_dynamic vdso_zx_cprng_draw_once zx_cprng_draw_once "libzircon.so"
-//go:cgo_import_dynamic vdso_zx_cprng_draw zx_cprng_draw "libzircon.so"
-//go:cgo_import_dynamic vdso_zx_cprng_add_entropy zx_cprng_add_entropy "libzircon.so"
-//go:cgo_import_dynamic vdso_zx_fifo_create zx_fifo_create "libzircon.so"
-//go:cgo_import_dynamic vdso_zx_fifo_read zx_fifo_read "libzircon.so"
-//go:cgo_import_dynamic vdso_zx_fifo_write zx_fifo_write "libzircon.so"
-//go:cgo_import_dynamic vdso_zx_profile_create zx_profile_create "libzircon.so"
-//go:cgo_import_dynamic vdso_zx_vmar_unmap_handle_close_thread_exit zx_vmar_unmap_handle_close_thread_exit "libzircon.so"
-//go:cgo_import_dynamic vdso_zx_futex_wake_handle_close_thread_exit zx_futex_wake_handle_close_thread_exit "libzircon.so"
-//go:cgo_import_dynamic vdso_zx_log_write zx_log_write "libzircon.so"
-//go:cgo_import_dynamic vdso_zx_log_read zx_log_read "libzircon.so"
-//go:cgo_import_dynamic vdso_zx_debuglog_create zx_debuglog_create "libzircon.so"
-//go:cgo_import_dynamic vdso_zx_debuglog_write zx_debuglog_write "libzircon.so"
-//go:cgo_import_dynamic vdso_zx_debuglog_read zx_debuglog_read "libzircon.so"
-//go:cgo_import_dynamic vdso_zx_ktrace_read zx_ktrace_read "libzircon.so"
-//go:cgo_import_dynamic vdso_zx_ktrace_control zx_ktrace_control "libzircon.so"
-//go:cgo_import_dynamic vdso_zx_ktrace_write zx_ktrace_write "libzircon.so"
-//go:cgo_import_dynamic vdso_zx_mtrace_control zx_mtrace_control "libzircon.so"
-//go:cgo_import_dynamic vdso_zx_debug_read zx_debug_read "libzircon.so"
-//go:cgo_import_dynamic vdso_zx_debug_write zx_debug_write "libzircon.so"
-//go:cgo_import_dynamic vdso_zx_debug_send_command zx_debug_send_command "libzircon.so"
-//go:cgo_import_dynamic vdso_zx_interrupt_create zx_interrupt_create "libzircon.so"
-//go:cgo_import_dynamic vdso_zx_interrupt_bind zx_interrupt_bind "libzircon.so"
-//go:cgo_import_dynamic vdso_zx_interrupt_wait zx_interrupt_wait "libzircon.so"
-//go:cgo_import_dynamic vdso_zx_interrupt_destroy zx_interrupt_destroy "libzircon.so"
-//go:cgo_import_dynamic vdso_zx_interrupt_ack zx_interrupt_ack "libzircon.so"
-//go:cgo_import_dynamic vdso_zx_interrupt_trigger zx_interrupt_trigger "libzircon.so"
-//go:cgo_import_dynamic vdso_zx_ioports_request zx_ioports_request "libzircon.so"
-//go:cgo_import_dynamic vdso_zx_vmo_create_contiguous zx_vmo_create_contiguous "libzircon.so"
-//go:cgo_import_dynamic vdso_zx_vmo_create_physical zx_vmo_create_physical "libzircon.so"
-//go:cgo_import_dynamic vdso_zx_iommu_create zx_iommu_create "libzircon.so"
-//go:cgo_import_dynamic vdso_zx_bti_create zx_bti_create "libzircon.so"
-//go:cgo_import_dynamic vdso_zx_bti_pin zx_bti_pin "libzircon.so"
-//go:cgo_import_dynamic vdso_zx_bti_release_quarantine zx_bti_release_quarantine "libzircon.so"
-//go:cgo_import_dynamic vdso_zx_pmt_unpin zx_pmt_unpin "libzircon.so"
-//go:cgo_import_dynamic vdso_zx_framebuffer_get_info zx_framebuffer_get_info "libzircon.so"
-//go:cgo_import_dynamic vdso_zx_framebuffer_set_range zx_framebuffer_set_range "libzircon.so"
-//go:cgo_import_dynamic vdso_zx_pc_firmware_tables zx_pc_firmware_tables "libzircon.so"
-//go:cgo_import_dynamic vdso_zx_smc_call zx_smc_call "libzircon.so"
-//go:cgo_import_dynamic vdso_zx_resource_create zx_resource_create "libzircon.so"
-//go:cgo_import_dynamic vdso_zx_system_mexec zx_system_mexec "libzircon.so"
-//go:cgo_import_dynamic vdso_zx_system_powerctl zx_system_powerctl "libzircon.so"
+//go:cgo_import_dynamic vdso_zx_clock_get zx_clock_get
+//go:cgo_import_dynamic vdso_zx_clock_get_new zx_clock_get_new
+//go:cgo_import_dynamic vdso_zx_clock_get_monotonic zx_clock_get_monotonic
+//go:cgo_import_dynamic vdso_zx_nanosleep zx_nanosleep
+//go:cgo_import_dynamic vdso_zx_ticks_get zx_ticks_get
+//go:cgo_import_dynamic vdso_zx_ticks_per_second zx_ticks_per_second
+//go:cgo_import_dynamic vdso_zx_deadline_after zx_deadline_after
+//go:cgo_import_dynamic vdso_zx_clock_adjust zx_clock_adjust
+//go:cgo_import_dynamic vdso_zx_system_get_dcache_line_size zx_system_get_dcache_line_size
+//go:cgo_import_dynamic vdso_zx_system_get_num_cpus zx_system_get_num_cpus
+//go:cgo_import_dynamic vdso_zx_system_get_version zx_system_get_version
+//go:cgo_import_dynamic vdso_zx_system_get_physmem zx_system_get_physmem
+//go:cgo_import_dynamic vdso_zx_system_get_features zx_system_get_features
+//go:cgo_import_dynamic vdso_zx_cache_flush zx_cache_flush
+//go:cgo_import_dynamic vdso_zx_handle_close zx_handle_close
+//go:cgo_import_dynamic vdso_zx_handle_close_many zx_handle_close_many
+//go:cgo_import_dynamic vdso_zx_handle_duplicate zx_handle_duplicate
+//go:cgo_import_dynamic vdso_zx_handle_replace zx_handle_replace
+//go:cgo_import_dynamic vdso_zx_object_wait_one zx_object_wait_one
+//go:cgo_import_dynamic vdso_zx_object_wait_many zx_object_wait_many
+//go:cgo_import_dynamic vdso_zx_object_wait_async zx_object_wait_async
+//go:cgo_import_dynamic vdso_zx_object_signal zx_object_signal
+//go:cgo_import_dynamic vdso_zx_object_signal_peer zx_object_signal_peer
+//go:cgo_import_dynamic vdso_zx_object_get_property zx_object_get_property
+//go:cgo_import_dynamic vdso_zx_object_set_property zx_object_set_property
+//go:cgo_import_dynamic vdso_zx_object_set_cookie zx_object_set_cookie
+//go:cgo_import_dynamic vdso_zx_object_get_cookie zx_object_get_cookie
+//go:cgo_import_dynamic vdso_zx_object_get_info zx_object_get_info
+//go:cgo_import_dynamic vdso_zx_object_get_child zx_object_get_child
+//go:cgo_import_dynamic vdso_zx_object_set_profile zx_object_set_profile
+//go:cgo_import_dynamic vdso_zx_channel_create zx_channel_create
+//go:cgo_import_dynamic vdso_zx_channel_read zx_channel_read
+//go:cgo_import_dynamic vdso_zx_channel_read_etc zx_channel_read_etc
+//go:cgo_import_dynamic vdso_zx_channel_write zx_channel_write
+//go:cgo_import_dynamic vdso_zx_channel_call_noretry zx_channel_call_noretry
+//go:cgo_import_dynamic vdso_zx_channel_call_finish zx_channel_call_finish
+//go:cgo_import_dynamic vdso_zx_channel_call zx_channel_call
+//go:cgo_import_dynamic vdso_zx_socket_create zx_socket_create
+//go:cgo_import_dynamic vdso_zx_socket_write zx_socket_write
+//go:cgo_import_dynamic vdso_zx_socket_read zx_socket_read
+//go:cgo_import_dynamic vdso_zx_socket_share zx_socket_share
+//go:cgo_import_dynamic vdso_zx_socket_accept zx_socket_accept
+//go:cgo_import_dynamic vdso_zx_thread_exit zx_thread_exit
+//go:cgo_import_dynamic vdso_zx_thread_create zx_thread_create
+//go:cgo_import_dynamic vdso_zx_thread_start zx_thread_start
+//go:cgo_import_dynamic vdso_zx_thread_read_state zx_thread_read_state
+//go:cgo_import_dynamic vdso_zx_thread_write_state zx_thread_write_state
+//go:cgo_import_dynamic vdso_zx_thread_set_priority zx_thread_set_priority
+//go:cgo_import_dynamic vdso_zx_process_exit zx_process_exit
+//go:cgo_import_dynamic vdso_zx_process_create zx_process_create
+//go:cgo_import_dynamic vdso_zx_process_start zx_process_start
+//go:cgo_import_dynamic vdso_zx_process_read_memory zx_process_read_memory
+//go:cgo_import_dynamic vdso_zx_process_write_memory zx_process_write_memory
+//go:cgo_import_dynamic vdso_zx_job_create zx_job_create
+//go:cgo_import_dynamic vdso_zx_job_set_policy zx_job_set_policy
+//go:cgo_import_dynamic vdso_zx_task_bind_exception_port zx_task_bind_exception_port
+//go:cgo_import_dynamic vdso_zx_task_resume zx_task_resume
+//go:cgo_import_dynamic vdso_zx_task_suspend zx_task_suspend
+//go:cgo_import_dynamic vdso_zx_task_suspend_token zx_task_suspend_token
+//go:cgo_import_dynamic vdso_zx_task_resume_from_exception zx_task_resume_from_exception
+//go:cgo_import_dynamic vdso_zx_task_kill zx_task_kill
+//go:cgo_import_dynamic vdso_zx_event_create zx_event_create
+//go:cgo_import_dynamic vdso_zx_eventpair_create zx_eventpair_create
+//go:cgo_import_dynamic vdso_zx_futex_wait zx_futex_wait
+//go:cgo_import_dynamic vdso_zx_futex_wake zx_futex_wake
+//go:cgo_import_dynamic vdso_zx_futex_requeue zx_futex_requeue
+//go:cgo_import_dynamic vdso_zx_port_create zx_port_create
+//go:cgo_import_dynamic vdso_zx_port_queue zx_port_queue
+//go:cgo_import_dynamic vdso_zx_port_wait zx_port_wait
+//go:cgo_import_dynamic vdso_zx_port_cancel zx_port_cancel
+//go:cgo_import_dynamic vdso_zx_timer_create zx_timer_create
+//go:cgo_import_dynamic vdso_zx_timer_set zx_timer_set
+//go:cgo_import_dynamic vdso_zx_timer_cancel zx_timer_cancel
+//go:cgo_import_dynamic vdso_zx_vmo_create zx_vmo_create
+//go:cgo_import_dynamic vdso_zx_vmo_read zx_vmo_read
+//go:cgo_import_dynamic vdso_zx_vmo_write zx_vmo_write
+//go:cgo_import_dynamic vdso_zx_vmo_get_size zx_vmo_get_size
+//go:cgo_import_dynamic vdso_zx_vmo_set_size zx_vmo_set_size
+//go:cgo_import_dynamic vdso_zx_vmo_op_range zx_vmo_op_range
+//go:cgo_import_dynamic vdso_zx_vmo_clone zx_vmo_clone
+//go:cgo_import_dynamic vdso_zx_vmo_set_cache_policy zx_vmo_set_cache_policy
+//go:cgo_import_dynamic vdso_zx_vmo_replace_as_executable zx_vmo_replace_as_executable
+//go:cgo_import_dynamic vdso_zx_vmar_allocate_old zx_vmar_allocate_old
+//go:cgo_import_dynamic vdso_zx_vmar_map_old zx_vmar_map_old
+//go:cgo_import_dynamic vdso_zx_vmar_protect_old zx_vmar_protect_old
+//go:cgo_import_dynamic vdso_zx_vmar_allocate zx_vmar_allocate
+//go:cgo_import_dynamic vdso_zx_vmar_destroy zx_vmar_destroy
+//go:cgo_import_dynamic vdso_zx_vmar_map zx_vmar_map
+//go:cgo_import_dynamic vdso_zx_vmar_unmap zx_vmar_unmap
+//go:cgo_import_dynamic vdso_zx_vmar_protect zx_vmar_protect
+//go:cgo_import_dynamic vdso_zx_cprng_draw_once zx_cprng_draw_once
+//go:cgo_import_dynamic vdso_zx_cprng_draw zx_cprng_draw
+//go:cgo_import_dynamic vdso_zx_cprng_add_entropy zx_cprng_add_entropy
+//go:cgo_import_dynamic vdso_zx_fifo_create zx_fifo_create
+//go:cgo_import_dynamic vdso_zx_fifo_read zx_fifo_read
+//go:cgo_import_dynamic vdso_zx_fifo_write zx_fifo_write
+//go:cgo_import_dynamic vdso_zx_profile_create zx_profile_create
+//go:cgo_import_dynamic vdso_zx_vmar_unmap_handle_close_thread_exit zx_vmar_unmap_handle_close_thread_exit
+//go:cgo_import_dynamic vdso_zx_futex_wake_handle_close_thread_exit zx_futex_wake_handle_close_thread_exit
+//go:cgo_import_dynamic vdso_zx_log_write zx_log_write
+//go:cgo_import_dynamic vdso_zx_log_read zx_log_read
+//go:cgo_import_dynamic vdso_zx_debuglog_create zx_debuglog_create
+//go:cgo_import_dynamic vdso_zx_debuglog_write zx_debuglog_write
+//go:cgo_import_dynamic vdso_zx_debuglog_read zx_debuglog_read
+//go:cgo_import_dynamic vdso_zx_ktrace_read zx_ktrace_read
+//go:cgo_import_dynamic vdso_zx_ktrace_control zx_ktrace_control
+//go:cgo_import_dynamic vdso_zx_ktrace_write zx_ktrace_write
+//go:cgo_import_dynamic vdso_zx_mtrace_control zx_mtrace_control
+//go:cgo_import_dynamic vdso_zx_debug_read zx_debug_read
+//go:cgo_import_dynamic vdso_zx_debug_write zx_debug_write
+//go:cgo_import_dynamic vdso_zx_debug_send_command zx_debug_send_command
+//go:cgo_import_dynamic vdso_zx_interrupt_create zx_interrupt_create
+//go:cgo_import_dynamic vdso_zx_interrupt_bind zx_interrupt_bind
+//go:cgo_import_dynamic vdso_zx_interrupt_wait zx_interrupt_wait
+//go:cgo_import_dynamic vdso_zx_interrupt_destroy zx_interrupt_destroy
+//go:cgo_import_dynamic vdso_zx_interrupt_ack zx_interrupt_ack
+//go:cgo_import_dynamic vdso_zx_interrupt_trigger zx_interrupt_trigger
+//go:cgo_import_dynamic vdso_zx_ioports_request zx_ioports_request
+//go:cgo_import_dynamic vdso_zx_vmo_create_contiguous zx_vmo_create_contiguous
+//go:cgo_import_dynamic vdso_zx_vmo_create_physical zx_vmo_create_physical
+//go:cgo_import_dynamic vdso_zx_iommu_create zx_iommu_create
+//go:cgo_import_dynamic vdso_zx_bti_create zx_bti_create
+//go:cgo_import_dynamic vdso_zx_bti_pin zx_bti_pin
+//go:cgo_import_dynamic vdso_zx_bti_release_quarantine zx_bti_release_quarantine
+//go:cgo_import_dynamic vdso_zx_pmt_unpin zx_pmt_unpin
+//go:cgo_import_dynamic vdso_zx_framebuffer_get_info zx_framebuffer_get_info
+//go:cgo_import_dynamic vdso_zx_framebuffer_set_range zx_framebuffer_set_range
+//go:cgo_import_dynamic vdso_zx_pc_firmware_tables zx_pc_firmware_tables
+//go:cgo_import_dynamic vdso_zx_smc_call zx_smc_call
+//go:cgo_import_dynamic vdso_zx_resource_create zx_resource_create
+//go:cgo_import_dynamic vdso_zx_system_mexec zx_system_mexec
+//go:cgo_import_dynamic vdso_zx_system_powerctl zx_system_powerctl
 
 //go:linkname vdso_zx_clock_get vdso_zx_clock_get
 //go:linkname vdso_zx_clock_get_new vdso_zx_clock_get_new
