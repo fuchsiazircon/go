@@ -1,0 +1,61 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "4296b4c7_d3260e80",
+        "filename": "src/runtime/vdso_fuchsia.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 47,
+      "author": {
+        "id": 9195
+      },
+      "writtenOn": "2018-10-23T22:11:33Z",
+      "side": 1,
+      "message": "In the past I have found unsafe.Sizeof to be somewhat dangerous because it includes Go specific padding in it\u0027s sizes, and doesn\u0027t conform to the C ABI structure size.\n\nThat might not be an issue here, but the point is that this statement may not mean in perpetuity what it means today. I\u0027m not sure really if I\u0027m even asking for a change, but it seems important to mention.\n\nWhat I have done in the past where this matters is to add a static assertion in a test package that this matches a known expected constant value, which at least might indicate a potential issue.",
+      "range": {
+        "startLine": 47,
+        "startChar": 37,
+        "endLine": 47,
+        "endChar": 50
+      },
+      "revId": "0fba43e0a2c61f24870bc7209824425eba478c8c",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "cf94fdeb_95419fd9",
+        "filename": "src/runtime/vdso_fuchsia.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 111,
+      "author": {
+        "id": 9195
+      },
+      "writtenOn": "2018-10-23T22:11:33Z",
+      "side": 1,
+      "message": "consider injecting a segfault or a div 0 error in these cases so that the resulting crash will have a PC pointing at the failure?",
+      "revId": "0fba43e0a2c61f24870bc7209824425eba478c8c",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "051eaefe_6a1aff67",
+        "filename": "src/runtime/vdso_fuchsia.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 134,
+      "author": {
+        "id": 9195
+      },
+      "writtenOn": "2018-10-23T22:11:33Z",
+      "side": 1,
+      "message": "as above",
+      "revId": "0fba43e0a2c61f24870bc7209824425eba478c8c",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    }
+  ]
+}
