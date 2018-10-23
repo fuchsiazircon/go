@@ -3838,7 +3838,7 @@ func sigprof(pc, sp, lr uintptr, gp *g, mp *m) {
 		if n == 0 {
 			// If all of the above has failed, account it against abstract "System" or "GC".
 			n = 2
-			if inVDSOPage(pc) {
+			if inVDSO(pc) {
 				pc = funcPC(_VDSO) + sys.PCQuantum
 			} else if pc > firstmoduledata.etext {
 				// "ExternalCode" is better than "etext".
