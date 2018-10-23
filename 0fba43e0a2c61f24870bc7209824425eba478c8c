@@ -2,6 +2,40 @@
   "comments": [
     {
       "key": {
+        "uuid": "8ff7f52d_6345660b",
+        "filename": "src/runtime/vdso_fuchsia.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 5235
+      },
+      "writtenOn": "2018-10-23T22:44:15Z",
+      "side": 1,
+      "message": "There really isn\u0027t an existing Go package for ELF constants and file formats?",
+      "revId": "0fba43e0a2c61f24870bc7209824425eba478c8c",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "824eaf20_f48ccb2c",
+        "filename": "src/runtime/vdso_fuchsia.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 5235
+      },
+      "writtenOn": "2018-10-23T22:44:15Z",
+      "side": 1,
+      "message": "Symbol versioning stuff is not used in Fuchsia.",
+      "revId": "0fba43e0a2c61f24870bc7209824425eba478c8c",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "4296b4c7_d3260e80",
         "filename": "src/runtime/vdso_fuchsia.go",
         "patchSetId": 1
@@ -19,6 +53,40 @@
         "endLine": 47,
         "endChar": 50
       },
+      "revId": "0fba43e0a2c61f24870bc7209824425eba478c8c",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "58f0fc08_d94011e0",
+        "filename": "src/runtime/vdso_fuchsia.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 81,
+      "author": {
+        "id": 5235
+      },
+      "writtenOn": "2018-10-23T22:44:15Z",
+      "side": 1,
+      "message": "We use DT_GNU_HASH exclusively in Fuchsia.\nThere\u0027s no need to support DT_HASH format at all.",
+      "revId": "0fba43e0a2c61f24870bc7209824425eba478c8c",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2cb79bf7_b7f043b4",
+        "filename": "src/runtime/vdso_fuchsia.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 86,
+      "author": {
+        "id": 5235
+      },
+      "writtenOn": "2018-10-23T22:44:15Z",
+      "side": 1,
+      "message": "This name doesn\u0027t make sense.  It\u0027s copied from Linux where AT_SYSINFO_EHDR is how the vDSO base pointer is discovered.",
       "revId": "0fba43e0a2c61f24870bc7209824425eba478c8c",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
       "unresolved": true
@@ -53,6 +121,40 @@
       "writtenOn": "2018-10-23T22:11:33Z",
       "side": 1,
       "message": "as above",
+      "revId": "0fba43e0a2c61f24870bc7209824425eba478c8c",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ab06b865_66e0cddd",
+        "filename": "src/runtime/vdso_fuchsia.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 220,
+      "author": {
+        "id": 5235
+      },
+      "writtenOn": "2018-10-23T22:44:15Z",
+      "side": 1,
+      "message": "It\u0027s not a page (even on Linux, any more), but anyway.  I can\u0027t tell from the one use of this exactly what the use is doing.  It merits a comment here explaining what the answer is actually used for.",
+      "revId": "0fba43e0a2c61f24870bc7209824425eba478c8c",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6864ca1a_5a8070b1",
+        "filename": "src/runtime/vdso_fuchsia.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 221,
+      "author": {
+        "id": 5235
+      },
+      "writtenOn": "2018-10-23T22:44:15Z",
+      "side": 1,
+      "message": "This implementation seems utterly bizarre to me.\nJust store the address range of the PT_LOAD whose p_flags has PF_X and check if the PC value is inside that range.",
       "revId": "0fba43e0a2c61f24870bc7209824425eba478c8c",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
       "unresolved": true
