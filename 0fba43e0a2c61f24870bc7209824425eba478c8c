@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "2f743f93_97bdaee9",
+        "filename": "src/runtime/vdso_fuchsia.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 30867
+      },
+      "writtenOn": "2018-10-24T14:37:38Z",
+      "side": 1,
+      "message": "There is, but it\u0027s unclear whether it would (or could later) result in import cycles. I\u0027ve moved these into a shared file.",
+      "parentUuid": "8ff7f52d_6345660b",
+      "revId": "0fba43e0a2c61f24870bc7209824425eba478c8c",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "824eaf20_f48ccb2c",
         "filename": "src/runtime/vdso_fuchsia.go",
         "patchSetId": 1
@@ -33,6 +51,24 @@
       "revId": "0fba43e0a2c61f24870bc7209824425eba478c8c",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9b53f5b2_d4952101",
+        "filename": "src/runtime/vdso_fuchsia.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 30867
+      },
+      "writtenOn": "2018-10-24T14:37:38Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "824eaf20_f48ccb2c",
+      "revId": "0fba43e0a2c61f24870bc7209824425eba478c8c",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
     },
     {
       "key": {
@@ -59,6 +95,30 @@
     },
     {
       "key": {
+        "uuid": "0988ecbf_54f65516",
+        "filename": "src/runtime/vdso_fuchsia.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 47,
+      "author": {
+        "id": 30867
+      },
+      "writtenOn": "2018-10-24T14:37:38Z",
+      "side": 1,
+      "message": "This is going to stay because I\u0027ve moved these constants out into a file shared between Linux and Fuchsia instead of just duplicating; Linux builds for 386 and arm, where this use matters and I\u0027d prefer not to change this existing code. I\u0027ll make a note for tests later!",
+      "parentUuid": "4296b4c7_d3260e80",
+      "range": {
+        "startLine": 47,
+        "startChar": 37,
+        "endLine": 47,
+        "endChar": 50
+      },
+      "revId": "0fba43e0a2c61f24870bc7209824425eba478c8c",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "58f0fc08_d94011e0",
         "filename": "src/runtime/vdso_fuchsia.go",
         "patchSetId": 1
@@ -73,6 +133,24 @@
       "revId": "0fba43e0a2c61f24870bc7209824425eba478c8c",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2b3a070d_bbcf64c0",
+        "filename": "src/runtime/vdso_fuchsia.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 81,
+      "author": {
+        "id": 30867
+      },
+      "writtenOn": "2018-10-24T14:37:38Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "58f0fc08_d94011e0",
+      "revId": "0fba43e0a2c61f24870bc7209824425eba478c8c",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
     },
     {
       "key": {
@@ -93,6 +171,24 @@
     },
     {
       "key": {
+        "uuid": "f281fff2_ef137040",
+        "filename": "src/runtime/vdso_fuchsia.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 86,
+      "author": {
+        "id": 30867
+      },
+      "writtenOn": "2018-10-24T14:37:38Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "2cb79bf7_b7f043b4",
+      "revId": "0fba43e0a2c61f24870bc7209824425eba478c8c",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "cf94fdeb_95419fd9",
         "filename": "src/runtime/vdso_fuchsia.go",
         "patchSetId": 1
@@ -107,6 +203,24 @@
       "revId": "0fba43e0a2c61f24870bc7209824425eba478c8c",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "bbea561d_207b7120",
+        "filename": "src/runtime/vdso_fuchsia.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 111,
+      "author": {
+        "id": 30867
+      },
+      "writtenOn": "2018-10-24T14:37:38Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "cf94fdeb_95419fd9",
+      "revId": "0fba43e0a2c61f24870bc7209824425eba478c8c",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
     },
     {
       "key": {
@@ -127,6 +241,24 @@
     },
     {
       "key": {
+        "uuid": "62924f0f_86547fee",
+        "filename": "src/runtime/vdso_fuchsia.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 134,
+      "author": {
+        "id": 30867
+      },
+      "writtenOn": "2018-10-24T14:37:38Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "051eaefe_6a1aff67",
+      "revId": "0fba43e0a2c61f24870bc7209824425eba478c8c",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "ab06b865_66e0cddd",
         "filename": "src/runtime/vdso_fuchsia.go",
         "patchSetId": 1
@@ -144,6 +276,24 @@
     },
     {
       "key": {
+        "uuid": "d0ec55d5_ae968a10",
+        "filename": "src/runtime/vdso_fuchsia.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 220,
+      "author": {
+        "id": 30867
+      },
+      "writtenOn": "2018-10-24T14:37:38Z",
+      "side": 1,
+      "message": "This would work even for multiple pages, assuming no implementation of some symbol crosses a page boundary. For each resolved symbol, check whether the PC is in the same page as that symbol.\n\nI don\u0027t think a comment about its use belongs with the function. It\u0027s currently used in the profiler for accounting. I\u0027m sure it will later be used elsewhere, at which point that comment would just get stale, like the function name.",
+      "parentUuid": "ab06b865_66e0cddd",
+      "revId": "0fba43e0a2c61f24870bc7209824425eba478c8c",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "6864ca1a_5a8070b1",
         "filename": "src/runtime/vdso_fuchsia.go",
         "patchSetId": 1
@@ -158,6 +308,24 @@
       "revId": "0fba43e0a2c61f24870bc7209824425eba478c8c",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2bcebb78_6f76c5df",
+        "filename": "src/runtime/vdso_fuchsia.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 221,
+      "author": {
+        "id": 30867
+      },
+      "writtenOn": "2018-10-24T14:37:38Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "6864ca1a_5a8070b1",
+      "revId": "0fba43e0a2c61f24870bc7209824425eba478c8c",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
     }
   ]
 }
