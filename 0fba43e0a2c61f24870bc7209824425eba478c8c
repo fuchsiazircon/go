@@ -294,6 +294,24 @@
     },
     {
       "key": {
+        "uuid": "32d24cd7_747a7258",
+        "filename": "src/runtime/vdso_fuchsia.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 220,
+      "author": {
+        "id": 5235
+      },
+      "writtenOn": "2018-10-24T21:17:58Z",
+      "side": 1,
+      "message": "That\u0027s not a valid assumption.\n\nThe comment needs to explain what the predicate actually means to its callers.  It is completely unclear what the intended API here is.",
+      "parentUuid": "d0ec55d5_ae968a10",
+      "revId": "0fba43e0a2c61f24870bc7209824425eba478c8c",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "6864ca1a_5a8070b1",
         "filename": "src/runtime/vdso_fuchsia.go",
         "patchSetId": 1
