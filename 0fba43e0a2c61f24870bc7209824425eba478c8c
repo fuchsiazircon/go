@@ -312,6 +312,24 @@
     },
     {
       "key": {
+        "uuid": "313a0b85_e67f4ffb",
+        "filename": "src/runtime/vdso_fuchsia.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 220,
+      "author": {
+        "id": 30867
+      },
+      "writtenOn": "2018-10-25T01:05:27Z",
+      "side": 1,
+      "message": "Patchset 2 changed the code per your earlier suggestion, so that assumption is no longer made here. It also updates the name and comment. I believe they are consistent now.",
+      "parentUuid": "32d24cd7_747a7258",
+      "revId": "0fba43e0a2c61f24870bc7209824425eba478c8c",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "6864ca1a_5a8070b1",
         "filename": "src/runtime/vdso_fuchsia.go",
         "patchSetId": 1
