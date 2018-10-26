@@ -247,3 +247,83 @@ func (t SysType) GoType() string {
 
 	return t.goType()
 }
+
+// NativeType returns a size-compatible Go native type for the SysType.
+func (t SysType) NativeType() string {
+	if t.Array {
+		return "unsafe.Pointer"
+	}
+
+	switch t.Name {
+	case zxVoid:
+		return "BAD(void)"
+	case zxAny:
+		return "uintptr"
+	case zxBool:
+		return "bool"
+	case zxUint:
+		return "uint"
+	case zxInt:
+		return "int"
+	case zxChar, zxUint8:
+		return "uint8"
+	case zxInt16:
+		return "int16"
+	case zxUint16:
+		return "uint16"
+	case zxInt32:
+		return "int32"
+	case zxUint32:
+		return "uint32"
+	case zxInt64:
+		return "int64"
+	case zxUint64:
+		return "uint64"
+	case zxUintptr:
+		return "uintptr"
+	case zxStatus:
+		return "int32"
+	case zxClock:
+		return "uint32"
+	case zxTime:
+		return "int64"
+	case zxDuration:
+		return "int64"
+	case zxKOID:
+		return "uint64"
+	case zxHandle:
+		return "uint32"
+	case zxSignals:
+		return "uint32"
+	case zxWaitItem:
+		return "uintptr"
+	case zxRights:
+		return "uint32"
+	case zxVAddr:
+		return "uintptr"
+	case zxPAddr:
+		return "uintptr"
+	case zxSize:
+		return "uint"
+	case zxProcessInfo:
+		return "uintptr"
+	case zxExceptionStatus:
+		return "uintptr"
+	case zxExceptionBehaviour:
+		return "uintptr"
+	case zxRRec:
+		return "uintptr"
+	case zxChannelCallArgs:
+		return "uintptr"
+	case zxFIFOState:
+		return "uintptr"
+	case zxSMCParameters:
+		return "uintptr"
+	case zxSMCResult:
+		return "uintptr"
+	case zxVMOption:
+		return "uint32"
+	default:
+		panic(fmt.Sprintf("UNKNOWN(%s)", t.Name))
+	}
+}
