@@ -2,7 +2,8 @@
 set -eu
 
 if [[ "${GOOS}" != "fuchsia" ]]; then
-	exec "${CLANG_PREFIX}/bin/clang"
+	echo >&2 "This script should not be used unless GOOS=fuchsia"
+	exit 1
 fi
 
 case "${GOARCH}" in
@@ -18,11 +19,12 @@ esac
 extra_args=()
 # -Qunused-arguments is used to avoid issues with intermediate builds that don't directly link fdio.
 extra_args+=(-Qunused-arguments)
-extra_args+=(-I"${FDIO_INCLUDE}")
-extra_args+=(-L"${FUCHSIA_SHARED_LIBS}")
+[[ -n "${FDIO_INCLUDE}" ]] && extra_args+=(-I"${FDIO_INCLUDE}")
+[[ -n "${FUCHSIA_SHARED_LIBS}" ]] && extra_args+=(-L"${FUCHSIA_SHARED_LIBS}")
 
-exec ${CLANG_PREFIX}/clang \
-	--target=${CLANG_TRIPLE} \
-	--sysroot=${ZIRCON_SYSROOT} \
-	"${extra_args[@]}" \
-	"$@"
+clangbin="clang"
+if [[ -n "${CLANG_PREFIX}" ]]; then
+	clangbin="${CLANG_PREFIX}/${clangbin}"
+fi
+
+exec "${clangbin}" --target="${CLANG_TRIPLE}" "${extra_args[@]}" "$@"
