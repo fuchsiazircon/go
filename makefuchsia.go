@@ -22,6 +22,8 @@ import (
 var (
 	flagBootstrapGoroot = flag.String("bootstrap-goroot", "", "Path to go root used for bootstrap")
 	flagGoroot          = flag.String("goroot", "", "Path to the output GOROOT")
+	flagClangPrefix     = flag.String("clang-prefix", "", "Path to the clang toolchain")
+	flagSysroot         = flag.String("sysroot", "", "Path to the sysroot")
 
 	flagDepfilePath   = flag.String("depfile", "", "depfile to write into")
 	flagDepfileTarget = flag.String("depfile-target", "", "depfile `make` target")
@@ -57,6 +59,8 @@ func main() {
 	env = append(env, "GOROOT_BOOTSTRAP="+strings.TrimSpace(*flagBootstrapGoroot))
 	env = append(env, "CC_FOR_fuchsia_amd64="+*flagGoroot+"/misc/fuchsia/clangwrap.sh")
 	env = append(env, "CC_FOR_fuchsia_arm64="+*flagGoroot+"/misc/fuchsia/clangwrap.sh")
+	env = append(env, "CLANG_PREFIX="+*flagClangPrefix)
+	env = append(env, "CGO_CFLAGS="+*flagSysroot)
 
 	abs, err := filepath.Abs(join(*flagGoroot, "src", "make.bash"))
 	if err != nil {
