@@ -1,0 +1,140 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "7fc00316_c4611265",
+        "filename": "src/runtime/mkfuchsiavdso.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 5235
+      },
+      "writtenOn": "2018-10-27T00:29:15Z",
+      "side": 1,
+      "message": "It\u0027s entirely reasonable to extend abigen with some output that\u0027s easier for you to consume, e.g. JSON or even directly just what you need.",
+      "revId": "cfa9067060762478c41f7ecaae1e02edf7264461",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "18cecb8b_57a51b63",
+        "filename": "src/runtime/vdso_fuchsia.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 62,
+      "author": {
+        "id": 5235
+      },
+      "writtenOn": "2018-10-27T00:29:15Z",
+      "side": 1,
+      "message": "I don\u0027t understand what you think you need loadOffset for.  The vDSO is already mapped into your address space.  The p_offset fields in its phdrs are not relevant to you and you should not assume they mean anything useful.  The p_vaddr fields tell you what you might need to know: the address in memory relative to the load base (the pointer passed in at process start).",
+      "revId": "cfa9067060762478c41f7ecaae1e02edf7264461",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5349c16a_2e432fab",
+        "filename": "src/runtime/vdso_fuchsia.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 68,
+      "author": {
+        "id": 5235
+      },
+      "writtenOn": "2018-10-27T00:29:15Z",
+      "side": 1,
+      "message": "This is not a good assumption to make.  You\u0027re assuming how the PT_LOADs work here--i.e. how the memory layout and the file layout relate.  Don\u0027t do that.  The PT_DYNAMIC\u0027s p_vaddr + the load base points to the .dynamic section.  That\u0027s all you need to know.",
+      "revId": "cfa9067060762478c41f7ecaae1e02edf7264461",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2c6f637f_6b69400f",
+        "filename": "src/runtime/vdso_fuchsia.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 82,
+      "author": {
+        "id": 5235
+      },
+      "writtenOn": "2018-10-27T00:29:15Z",
+      "side": 1,
+      "message": "loadAddr",
+      "revId": "cfa9067060762478c41f7ecaae1e02edf7264461",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e0240dc4_0f256bbb",
+        "filename": "src/runtime/vdso_fuchsia.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 105,
+      "author": {
+        "id": 5235
+      },
+      "writtenOn": "2018-10-27T00:29:15Z",
+      "side": 1,
+      "message": "Needs comments.",
+      "revId": "cfa9067060762478c41f7ecaae1e02edf7264461",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "71061824_9b15c44f",
+        "filename": "src/runtime/vdso_fuchsia.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 117,
+      "author": {
+        "id": 5235
+      },
+      "writtenOn": "2018-10-27T00:29:15Z",
+      "side": 1,
+      "message": "\u0026\u0026 nested inside || without parens is confusing",
+      "revId": "cfa9067060762478c41f7ecaae1e02edf7264461",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0865e9df_ac3a2802",
+        "filename": "src/runtime/vdso_fuchsia.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 120,
+      "author": {
+        "id": 5235
+      },
+      "writtenOn": "2018-10-27T00:29:15Z",
+      "side": 1,
+      "message": "The hash function is not necessarily perfect.  This needs to be `if hash|1 \u003d\u003d k_gnuhash|1 \u0026\u0026 k.name \u003d\u003d ...` in the main if of the inner loop.",
+      "revId": "cfa9067060762478c41f7ecaae1e02edf7264461",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "96c2728e_dbe2cc5e",
+        "filename": "src/runtime/vdso_fuchsia.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 124,
+      "author": {
+        "id": 5235
+      },
+      "writtenOn": "2018-10-27T00:29:15Z",
+      "side": 1,
+      "message": "loadAddr",
+      "revId": "cfa9067060762478c41f7ecaae1e02edf7264461",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    }
+  ]
+}
