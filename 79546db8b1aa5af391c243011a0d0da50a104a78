@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "221d286c_e8304030",
+        "filename": "src/syscall/zx/fidl/bindingstest/impl.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 755,
+      "author": {
+        "id": 31168
+      },
+      "writtenOn": "2018-10-29T14:58:05Z",
+      "side": 1,
+      "message": "Tamir: pointing you to the \"ClearField\" generated function which _does not_ clear the underlying field, and this could lead to objects being held longer than intended. I see this as a design flaw, but would prefer addressing this in a separate CL.",
+      "revId": "79546db8b1aa5af391c243011a0d0da50a104a78",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    }
+  ]
+}
