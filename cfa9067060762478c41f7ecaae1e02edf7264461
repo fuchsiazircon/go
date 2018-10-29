@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "8ea5b2a5_fc5093a4",
+        "filename": "src/runtime/mkfuchsiavdso.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 30867
+      },
+      "writtenOn": "2018-10-29T22:18:00Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "7fc00316_c4611265",
+      "revId": "cfa9067060762478c41f7ecaae1e02edf7264461",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "18cecb8b_57a51b63",
         "filename": "src/runtime/vdso_fuchsia.go",
         "patchSetId": 3
@@ -33,6 +51,24 @@
       "revId": "cfa9067060762478c41f7ecaae1e02edf7264461",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7f989cdc_c3f5df44",
+        "filename": "src/runtime/vdso_fuchsia.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 62,
+      "author": {
+        "id": 30867
+      },
+      "writtenOn": "2018-10-29T22:18:00Z",
+      "side": 1,
+      "message": "The context is most of this came from vdso_linux.go and I\u0027m still learning a bit about it. Thanks for these comments; I\u0027ve updated to address.",
+      "parentUuid": "18cecb8b_57a51b63",
+      "revId": "cfa9067060762478c41f7ecaae1e02edf7264461",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
     },
     {
       "key": {
@@ -53,6 +89,24 @@
     },
     {
       "key": {
+        "uuid": "d54d6200_3d9709bf",
+        "filename": "src/runtime/vdso_fuchsia.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 68,
+      "author": {
+        "id": 30867
+      },
+      "writtenOn": "2018-10-29T22:18:00Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "5349c16a_2e432fab",
+      "revId": "cfa9067060762478c41f7ecaae1e02edf7264461",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "2c6f637f_6b69400f",
         "filename": "src/runtime/vdso_fuchsia.go",
         "patchSetId": 3
@@ -67,6 +121,24 @@
       "revId": "cfa9067060762478c41f7ecaae1e02edf7264461",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b8160d70_dad2a7e7",
+        "filename": "src/runtime/vdso_fuchsia.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 82,
+      "author": {
+        "id": 30867
+      },
+      "writtenOn": "2018-10-29T22:18:00Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "2c6f637f_6b69400f",
+      "revId": "cfa9067060762478c41f7ecaae1e02edf7264461",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
     },
     {
       "key": {
@@ -87,6 +159,24 @@
     },
     {
       "key": {
+        "uuid": "a4590001_a83aa109",
+        "filename": "src/runtime/vdso_fuchsia.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 105,
+      "author": {
+        "id": 30867
+      },
+      "writtenOn": "2018-10-29T22:18:00Z",
+      "side": 1,
+      "message": "Thanks. This forced me to understand what was going on a bit better and so I\u0027ve reworked things to fix expectations.",
+      "parentUuid": "e0240dc4_0f256bbb",
+      "revId": "cfa9067060762478c41f7ecaae1e02edf7264461",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "71061824_9b15c44f",
         "filename": "src/runtime/vdso_fuchsia.go",
         "patchSetId": 3
@@ -101,6 +191,24 @@
       "revId": "cfa9067060762478c41f7ecaae1e02edf7264461",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "52a92c3f_294960db",
+        "filename": "src/runtime/vdso_fuchsia.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 117,
+      "author": {
+        "id": 30867
+      },
+      "writtenOn": "2018-10-29T22:18:00Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "71061824_9b15c44f",
+      "revId": "cfa9067060762478c41f7ecaae1e02edf7264461",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
     },
     {
       "key": {
@@ -121,6 +229,24 @@
     },
     {
       "key": {
+        "uuid": "69ebf129_d7373cc2",
+        "filename": "src/runtime/vdso_fuchsia.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 120,
+      "author": {
+        "id": 30867
+      },
+      "writtenOn": "2018-10-29T22:18:00Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "0865e9df_ac3a2802",
+      "revId": "cfa9067060762478c41f7ecaae1e02edf7264461",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "96c2728e_dbe2cc5e",
         "filename": "src/runtime/vdso_fuchsia.go",
         "patchSetId": 3
@@ -135,6 +261,24 @@
       "revId": "cfa9067060762478c41f7ecaae1e02edf7264461",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "484e04cc_ac103a4d",
+        "filename": "src/runtime/vdso_fuchsia.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 124,
+      "author": {
+        "id": 30867
+      },
+      "writtenOn": "2018-10-29T22:18:00Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "96c2728e_dbe2cc5e",
+      "revId": "cfa9067060762478c41f7ecaae1e02edf7264461",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
     }
   ]
 }
