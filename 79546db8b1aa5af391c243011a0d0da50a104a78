@@ -16,6 +16,24 @@
       "revId": "79546db8b1aa5af391c243011a0d0da50a104a78",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e3bc42ac_f79d8de9",
+        "filename": "src/syscall/zx/fidl/bindingstest/impl.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 755,
+      "author": {
+        "id": 30935
+      },
+      "writtenOn": "2018-10-29T15:27:06Z",
+      "side": 1,
+      "message": "Ack. I\u0027m not sure I understand the problem you\u0027re pointing out, though, since optional fields aren\u0027t allowed on tables, which means there are never pointers in generated tables (in Go), which means there\u0027s never any GC work to be done on such structures.",
+      "parentUuid": "221d286c_e8304030",
+      "revId": "79546db8b1aa5af391c243011a0d0da50a104a78",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
     }
   ]
 }

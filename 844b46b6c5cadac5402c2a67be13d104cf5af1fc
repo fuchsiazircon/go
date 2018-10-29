@@ -90,6 +90,24 @@
     },
     {
       "key": {
+        "uuid": "aa8a391d_a0c935a2",
+        "filename": "src/syscall/zx/fidl/encoding.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 67,
+      "author": {
+        "id": 30935
+      },
+      "writtenOn": "2018-10-29T15:27:06Z",
+      "side": 1,
+      "message": "I would only suggest to DRY this up a bit\n\n```\nif t.Kind() \u003d\u003d reflect.Struct \u0026\u0026 t.NumFields() \u003e 1 {\n  tag :\u003d t.Fields(0).Tag\n  if tag.Get(\"fidl\") \u003d\u003d \"tag\" {\n    return aUnion\n  }\n  if strings.... {\n    return aTable\n  }\n}\nreturn aStruct\n```",
+      "parentUuid": "48458de5_f568e1e0",
+      "revId": "844b46b6c5cadac5402c2a67be13d104cf5af1fc",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "fa1fe0be_68388d6c",
         "filename": "src/syscall/zx/fidl/encoding.go",
         "patchSetId": 2
