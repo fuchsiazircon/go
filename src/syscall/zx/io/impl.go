@@ -43,12 +43,12 @@ const (
 	VmoFlagWrite                      uint32 = 0x00000002
 	VmoFlagExec                       uint32 = 0x00000004
 	VmoFlagPrivate                    uint32 = 0x00010000
-	DirentTypeUnknown                 uint32 = 0
-	DirentTypeDirectory               uint32 = 4
-	DirentTypeBlockDevice             uint32 = 6
-	DirentTypeFile                    uint32 = 8
-	DirentTypeSocket                  uint32 = 12
-	DirentTypeService                 uint32 = 16
+	DirentTypeUnknown                 uint8  = 0
+	DirentTypeDirectory               uint8  = 4
+	DirentTypeBlockDevice             uint8  = 6
+	DirentTypeFile                    uint8  = 8
+	DirentTypeSocket                  uint8  = 12
+	DirentTypeService                 uint8  = 16
 	InoUnknown                        uint64 = 0xFFFFFFFFFFFFFFFF
 	WatchEventDeleted                 uint8  = 0
 	WatchEventAdded                   uint8  = 1
@@ -306,7 +306,6 @@ const (
 	NodeInfoDevice
 )
 
-// NodeInfo is a FIDL union.
 type NodeInfo struct {
 	NodeInfoTag `fidl:"tag" fidl2:"u,32,8"`
 	Service     Service
@@ -373,6 +372,7 @@ const (
 )
 
 // Request for Clone.
+
 type NodeCloneRequest struct {
 	_      struct{} `fidl2:"s,8,0"`
 	Flags  uint32
@@ -397,6 +397,7 @@ func (_ *NodeCloneRequest) InlineSize() int {
 
 // Clone has no response.
 // Request for Close.
+
 type NodeCloseRequest struct {
 	_ struct{} `fidl2:"s,0,0"`
 }
@@ -418,6 +419,7 @@ func (_ *NodeCloseRequest) InlineSize() int {
 }
 
 // Response for Close.
+
 type NodeCloseResponse struct {
 	_ struct{} `fidl2:"s,4,0"`
 	S _zx.Status
@@ -440,6 +442,7 @@ func (_ *NodeCloseResponse) InlineSize() int {
 }
 
 // Request for Describe.
+
 type NodeDescribeRequest struct {
 	_ struct{} `fidl2:"s,0,0"`
 }
@@ -461,6 +464,7 @@ func (_ *NodeDescribeRequest) InlineSize() int {
 }
 
 // Response for Describe.
+
 type NodeDescribeResponse struct {
 	_    struct{} `fidl2:"s,32,0"`
 	Info NodeInfo
@@ -485,6 +489,7 @@ func (_ *NodeDescribeResponse) InlineSize() int {
 // Request for OnOpen.
 // OnOpen has no request.
 // Response for OnOpen.
+
 type NodeOnOpenResponse struct {
 	_    struct{} `fidl2:"s,16,0"`
 	S    _zx.Status
@@ -508,6 +513,7 @@ func (_ *NodeOnOpenResponse) InlineSize() int {
 }
 
 // Request for Sync.
+
 type NodeSyncRequest struct {
 	_ struct{} `fidl2:"s,0,0"`
 }
@@ -529,6 +535,7 @@ func (_ *NodeSyncRequest) InlineSize() int {
 }
 
 // Response for Sync.
+
 type NodeSyncResponse struct {
 	_ struct{} `fidl2:"s,4,0"`
 	S _zx.Status
@@ -551,6 +558,7 @@ func (_ *NodeSyncResponse) InlineSize() int {
 }
 
 // Request for GetAttr.
+
 type NodeGetAttrRequest struct {
 	_ struct{} `fidl2:"s,0,0"`
 }
@@ -572,6 +580,7 @@ func (_ *NodeGetAttrRequest) InlineSize() int {
 }
 
 // Response for GetAttr.
+
 type NodeGetAttrResponse struct {
 	_          struct{} `fidl2:"s,64,0"`
 	S          _zx.Status
@@ -595,6 +604,7 @@ func (_ *NodeGetAttrResponse) InlineSize() int {
 }
 
 // Request for SetAttr.
+
 type NodeSetAttrRequest struct {
 	_          struct{} `fidl2:"s,64,0"`
 	Flags      uint32
@@ -618,6 +628,7 @@ func (_ *NodeSetAttrRequest) InlineSize() int {
 }
 
 // Response for SetAttr.
+
 type NodeSetAttrResponse struct {
 	_ struct{} `fidl2:"s,4,0"`
 	S _zx.Status
@@ -640,6 +651,7 @@ func (_ *NodeSetAttrResponse) InlineSize() int {
 }
 
 // Request for Ioctl.
+
 type NodeIoctlRequest struct {
 	_       struct{} `fidl2:"s,48,0"`
 	Opcode  uint32
@@ -665,6 +677,7 @@ func (_ *NodeIoctlRequest) InlineSize() int {
 }
 
 // Response for Ioctl.
+
 type NodeIoctlResponse struct {
 	_       struct{} `fidl2:"s,40,0"`
 	S       _zx.Status
@@ -748,7 +761,6 @@ func (p *NodeInterface) Ioctl(opcode uint32, maxOut uint64, handles []_zx.Handle
 	return resp_.S, resp_.Handles, resp_.Out, err
 }
 
-// Node server interface.
 type Node interface {
 	Clone(flags uint32, object NodeInterfaceRequest) error
 	Close() (_zx.Status, error)
@@ -884,6 +896,7 @@ const (
 )
 
 // Request for Clone.
+
 type FileCloneRequest struct {
 	_      struct{} `fidl2:"s,8,0"`
 	Flags  uint32
@@ -908,6 +921,7 @@ func (_ *FileCloneRequest) InlineSize() int {
 
 // Clone has no response.
 // Request for Close.
+
 type FileCloseRequest struct {
 	_ struct{} `fidl2:"s,0,0"`
 }
@@ -929,6 +943,7 @@ func (_ *FileCloseRequest) InlineSize() int {
 }
 
 // Response for Close.
+
 type FileCloseResponse struct {
 	_ struct{} `fidl2:"s,4,0"`
 	S _zx.Status
@@ -951,6 +966,7 @@ func (_ *FileCloseResponse) InlineSize() int {
 }
 
 // Request for Describe.
+
 type FileDescribeRequest struct {
 	_ struct{} `fidl2:"s,0,0"`
 }
@@ -972,6 +988,7 @@ func (_ *FileDescribeRequest) InlineSize() int {
 }
 
 // Response for Describe.
+
 type FileDescribeResponse struct {
 	_    struct{} `fidl2:"s,32,0"`
 	Info NodeInfo
@@ -996,6 +1013,7 @@ func (_ *FileDescribeResponse) InlineSize() int {
 // Request for OnOpen.
 // OnOpen has no request.
 // Response for OnOpen.
+
 type FileOnOpenResponse struct {
 	_    struct{} `fidl2:"s,16,0"`
 	S    _zx.Status
@@ -1019,6 +1037,7 @@ func (_ *FileOnOpenResponse) InlineSize() int {
 }
 
 // Request for Sync.
+
 type FileSyncRequest struct {
 	_ struct{} `fidl2:"s,0,0"`
 }
@@ -1040,6 +1059,7 @@ func (_ *FileSyncRequest) InlineSize() int {
 }
 
 // Response for Sync.
+
 type FileSyncResponse struct {
 	_ struct{} `fidl2:"s,4,0"`
 	S _zx.Status
@@ -1062,6 +1082,7 @@ func (_ *FileSyncResponse) InlineSize() int {
 }
 
 // Request for GetAttr.
+
 type FileGetAttrRequest struct {
 	_ struct{} `fidl2:"s,0,0"`
 }
@@ -1083,6 +1104,7 @@ func (_ *FileGetAttrRequest) InlineSize() int {
 }
 
 // Response for GetAttr.
+
 type FileGetAttrResponse struct {
 	_          struct{} `fidl2:"s,64,0"`
 	S          _zx.Status
@@ -1106,6 +1128,7 @@ func (_ *FileGetAttrResponse) InlineSize() int {
 }
 
 // Request for SetAttr.
+
 type FileSetAttrRequest struct {
 	_          struct{} `fidl2:"s,64,0"`
 	Flags      uint32
@@ -1129,6 +1152,7 @@ func (_ *FileSetAttrRequest) InlineSize() int {
 }
 
 // Response for SetAttr.
+
 type FileSetAttrResponse struct {
 	_ struct{} `fidl2:"s,4,0"`
 	S _zx.Status
@@ -1151,6 +1175,7 @@ func (_ *FileSetAttrResponse) InlineSize() int {
 }
 
 // Request for Ioctl.
+
 type FileIoctlRequest struct {
 	_       struct{} `fidl2:"s,48,0"`
 	Opcode  uint32
@@ -1176,6 +1201,7 @@ func (_ *FileIoctlRequest) InlineSize() int {
 }
 
 // Response for Ioctl.
+
 type FileIoctlResponse struct {
 	_       struct{} `fidl2:"s,40,0"`
 	S       _zx.Status
@@ -1200,6 +1226,7 @@ func (_ *FileIoctlResponse) InlineSize() int {
 }
 
 // Request for Read.
+
 type FileReadRequest struct {
 	_     struct{} `fidl2:"s,8,0"`
 	Count uint64
@@ -1222,6 +1249,7 @@ func (_ *FileReadRequest) InlineSize() int {
 }
 
 // Response for Read.
+
 type FileReadResponse struct {
 	_    struct{} `fidl2:"s,24,0"`
 	S    _zx.Status
@@ -1245,6 +1273,7 @@ func (_ *FileReadResponse) InlineSize() int {
 }
 
 // Request for ReadAt.
+
 type FileReadAtRequest struct {
 	_      struct{} `fidl2:"s,16,0"`
 	Count  uint64
@@ -1268,6 +1297,7 @@ func (_ *FileReadAtRequest) InlineSize() int {
 }
 
 // Response for ReadAt.
+
 type FileReadAtResponse struct {
 	_    struct{} `fidl2:"s,24,0"`
 	S    _zx.Status
@@ -1291,6 +1321,7 @@ func (_ *FileReadAtResponse) InlineSize() int {
 }
 
 // Request for Write.
+
 type FileWriteRequest struct {
 	_    struct{} `fidl2:"s,16,0"`
 	Data []uint8  `fidl:"8192" fidl2:"8192"`
@@ -1313,6 +1344,7 @@ func (_ *FileWriteRequest) InlineSize() int {
 }
 
 // Response for Write.
+
 type FileWriteResponse struct {
 	_      struct{} `fidl2:"s,16,0"`
 	S      _zx.Status
@@ -1336,6 +1368,7 @@ func (_ *FileWriteResponse) InlineSize() int {
 }
 
 // Request for WriteAt.
+
 type FileWriteAtRequest struct {
 	_      struct{} `fidl2:"s,24,0"`
 	Data   []uint8  `fidl:"8192" fidl2:"8192"`
@@ -1359,6 +1392,7 @@ func (_ *FileWriteAtRequest) InlineSize() int {
 }
 
 // Response for WriteAt.
+
 type FileWriteAtResponse struct {
 	_      struct{} `fidl2:"s,16,0"`
 	S      _zx.Status
@@ -1382,6 +1416,7 @@ func (_ *FileWriteAtResponse) InlineSize() int {
 }
 
 // Request for Seek.
+
 type FileSeekRequest struct {
 	_      struct{} `fidl2:"s,16,0"`
 	Offset int64
@@ -1405,6 +1440,7 @@ func (_ *FileSeekRequest) InlineSize() int {
 }
 
 // Response for Seek.
+
 type FileSeekResponse struct {
 	_      struct{} `fidl2:"s,16,0"`
 	S      _zx.Status
@@ -1428,6 +1464,7 @@ func (_ *FileSeekResponse) InlineSize() int {
 }
 
 // Request for Truncate.
+
 type FileTruncateRequest struct {
 	_      struct{} `fidl2:"s,8,0"`
 	Length uint64
@@ -1450,6 +1487,7 @@ func (_ *FileTruncateRequest) InlineSize() int {
 }
 
 // Response for Truncate.
+
 type FileTruncateResponse struct {
 	_ struct{} `fidl2:"s,4,0"`
 	S _zx.Status
@@ -1472,6 +1510,7 @@ func (_ *FileTruncateResponse) InlineSize() int {
 }
 
 // Request for GetFlags.
+
 type FileGetFlagsRequest struct {
 	_ struct{} `fidl2:"s,0,0"`
 }
@@ -1493,6 +1532,7 @@ func (_ *FileGetFlagsRequest) InlineSize() int {
 }
 
 // Response for GetFlags.
+
 type FileGetFlagsResponse struct {
 	_     struct{} `fidl2:"s,8,0"`
 	S     _zx.Status
@@ -1516,6 +1556,7 @@ func (_ *FileGetFlagsResponse) InlineSize() int {
 }
 
 // Request for SetFlags.
+
 type FileSetFlagsRequest struct {
 	_     struct{} `fidl2:"s,4,0"`
 	Flags uint32
@@ -1538,6 +1579,7 @@ func (_ *FileSetFlagsRequest) InlineSize() int {
 }
 
 // Response for SetFlags.
+
 type FileSetFlagsResponse struct {
 	_ struct{} `fidl2:"s,4,0"`
 	S _zx.Status
@@ -1560,6 +1602,7 @@ func (_ *FileSetFlagsResponse) InlineSize() int {
 }
 
 // Request for GetVmo.
+
 type FileGetVmoRequest struct {
 	_     struct{} `fidl2:"s,4,0"`
 	Flags uint32
@@ -1582,6 +1625,7 @@ func (_ *FileGetVmoRequest) InlineSize() int {
 }
 
 // Response for GetVmo.
+
 type FileGetVmoResponse struct {
 	_   struct{} `fidl2:"s,8,0"`
 	S   _zx.Status
@@ -1737,7 +1781,6 @@ func (p *FileInterface) GetVmo(flags uint32) (_zx.Status, _zx.VMO, error) {
 	return resp_.S, resp_.Vmo, err
 }
 
-// File server interface.
 type File interface {
 	Clone(flags uint32, object NodeInterfaceRequest) error
 	Close() (_zx.Status, error)
@@ -1954,6 +1997,7 @@ const (
 )
 
 // Request for OnEvent.
+
 type DirectoryWatcherOnEventRequest struct {
 	_      struct{} `fidl2:"s,16,0"`
 	Events []uint8  `fidl:"8192" fidl2:"8192"`
@@ -1987,7 +2031,6 @@ func (p *DirectoryWatcherInterface) OnEvent(events []uint8) error {
 	return err
 }
 
-// DirectoryWatcher server interface.
 type DirectoryWatcher interface {
 	OnEvent(events []uint8) error
 }
@@ -2051,6 +2094,7 @@ const (
 )
 
 // Request for Clone.
+
 type DirectoryCloneRequest struct {
 	_      struct{} `fidl2:"s,8,0"`
 	Flags  uint32
@@ -2075,6 +2119,7 @@ func (_ *DirectoryCloneRequest) InlineSize() int {
 
 // Clone has no response.
 // Request for Close.
+
 type DirectoryCloseRequest struct {
 	_ struct{} `fidl2:"s,0,0"`
 }
@@ -2096,6 +2141,7 @@ func (_ *DirectoryCloseRequest) InlineSize() int {
 }
 
 // Response for Close.
+
 type DirectoryCloseResponse struct {
 	_ struct{} `fidl2:"s,4,0"`
 	S _zx.Status
@@ -2118,6 +2164,7 @@ func (_ *DirectoryCloseResponse) InlineSize() int {
 }
 
 // Request for Describe.
+
 type DirectoryDescribeRequest struct {
 	_ struct{} `fidl2:"s,0,0"`
 }
@@ -2139,6 +2186,7 @@ func (_ *DirectoryDescribeRequest) InlineSize() int {
 }
 
 // Response for Describe.
+
 type DirectoryDescribeResponse struct {
 	_    struct{} `fidl2:"s,32,0"`
 	Info NodeInfo
@@ -2163,6 +2211,7 @@ func (_ *DirectoryDescribeResponse) InlineSize() int {
 // Request for OnOpen.
 // OnOpen has no request.
 // Response for OnOpen.
+
 type DirectoryOnOpenResponse struct {
 	_    struct{} `fidl2:"s,16,0"`
 	S    _zx.Status
@@ -2186,6 +2235,7 @@ func (_ *DirectoryOnOpenResponse) InlineSize() int {
 }
 
 // Request for Sync.
+
 type DirectorySyncRequest struct {
 	_ struct{} `fidl2:"s,0,0"`
 }
@@ -2207,6 +2257,7 @@ func (_ *DirectorySyncRequest) InlineSize() int {
 }
 
 // Response for Sync.
+
 type DirectorySyncResponse struct {
 	_ struct{} `fidl2:"s,4,0"`
 	S _zx.Status
@@ -2229,6 +2280,7 @@ func (_ *DirectorySyncResponse) InlineSize() int {
 }
 
 // Request for GetAttr.
+
 type DirectoryGetAttrRequest struct {
 	_ struct{} `fidl2:"s,0,0"`
 }
@@ -2250,6 +2302,7 @@ func (_ *DirectoryGetAttrRequest) InlineSize() int {
 }
 
 // Response for GetAttr.
+
 type DirectoryGetAttrResponse struct {
 	_          struct{} `fidl2:"s,64,0"`
 	S          _zx.Status
@@ -2273,6 +2326,7 @@ func (_ *DirectoryGetAttrResponse) InlineSize() int {
 }
 
 // Request for SetAttr.
+
 type DirectorySetAttrRequest struct {
 	_          struct{} `fidl2:"s,64,0"`
 	Flags      uint32
@@ -2296,6 +2350,7 @@ func (_ *DirectorySetAttrRequest) InlineSize() int {
 }
 
 // Response for SetAttr.
+
 type DirectorySetAttrResponse struct {
 	_ struct{} `fidl2:"s,4,0"`
 	S _zx.Status
@@ -2318,6 +2373,7 @@ func (_ *DirectorySetAttrResponse) InlineSize() int {
 }
 
 // Request for Ioctl.
+
 type DirectoryIoctlRequest struct {
 	_       struct{} `fidl2:"s,48,0"`
 	Opcode  uint32
@@ -2343,6 +2399,7 @@ func (_ *DirectoryIoctlRequest) InlineSize() int {
 }
 
 // Response for Ioctl.
+
 type DirectoryIoctlResponse struct {
 	_       struct{} `fidl2:"s,40,0"`
 	S       _zx.Status
@@ -2367,6 +2424,7 @@ func (_ *DirectoryIoctlResponse) InlineSize() int {
 }
 
 // Request for Open.
+
 type DirectoryOpenRequest struct {
 	_      struct{} `fidl2:"s,32,0"`
 	Flags  uint32
@@ -2393,6 +2451,7 @@ func (_ *DirectoryOpenRequest) InlineSize() int {
 
 // Open has no response.
 // Request for Unlink.
+
 type DirectoryUnlinkRequest struct {
 	_    struct{} `fidl2:"s,16,0"`
 	Path string   `fidl:"4096" fidl2:"4096"`
@@ -2415,6 +2474,7 @@ func (_ *DirectoryUnlinkRequest) InlineSize() int {
 }
 
 // Response for Unlink.
+
 type DirectoryUnlinkResponse struct {
 	_ struct{} `fidl2:"s,4,0"`
 	S _zx.Status
@@ -2437,6 +2497,7 @@ func (_ *DirectoryUnlinkResponse) InlineSize() int {
 }
 
 // Request for ReadDirents.
+
 type DirectoryReadDirentsRequest struct {
 	_        struct{} `fidl2:"s,8,0"`
 	MaxBytes uint64
@@ -2459,6 +2520,7 @@ func (_ *DirectoryReadDirentsRequest) InlineSize() int {
 }
 
 // Response for ReadDirents.
+
 type DirectoryReadDirentsResponse struct {
 	_       struct{} `fidl2:"s,24,0"`
 	S       _zx.Status
@@ -2482,6 +2544,7 @@ func (_ *DirectoryReadDirentsResponse) InlineSize() int {
 }
 
 // Request for Rewind.
+
 type DirectoryRewindRequest struct {
 	_ struct{} `fidl2:"s,0,0"`
 }
@@ -2503,6 +2566,7 @@ func (_ *DirectoryRewindRequest) InlineSize() int {
 }
 
 // Response for Rewind.
+
 type DirectoryRewindResponse struct {
 	_ struct{} `fidl2:"s,4,0"`
 	S _zx.Status
@@ -2525,6 +2589,7 @@ func (_ *DirectoryRewindResponse) InlineSize() int {
 }
 
 // Request for GetToken.
+
 type DirectoryGetTokenRequest struct {
 	_ struct{} `fidl2:"s,0,0"`
 }
@@ -2546,6 +2611,7 @@ func (_ *DirectoryGetTokenRequest) InlineSize() int {
 }
 
 // Response for GetToken.
+
 type DirectoryGetTokenResponse struct {
 	_     struct{} `fidl2:"s,8,0"`
 	S     _zx.Status
@@ -2569,6 +2635,7 @@ func (_ *DirectoryGetTokenResponse) InlineSize() int {
 }
 
 // Request for Rename.
+
 type DirectoryRenameRequest struct {
 	_              struct{}   `fidl2:"s,40,0"`
 	Src            string     `fidl:"4096" fidl2:"4096"`
@@ -2593,6 +2660,7 @@ func (_ *DirectoryRenameRequest) InlineSize() int {
 }
 
 // Response for Rename.
+
 type DirectoryRenameResponse struct {
 	_ struct{} `fidl2:"s,4,0"`
 	S _zx.Status
@@ -2615,6 +2683,7 @@ func (_ *DirectoryRenameResponse) InlineSize() int {
 }
 
 // Request for Link.
+
 type DirectoryLinkRequest struct {
 	_              struct{}   `fidl2:"s,40,0"`
 	Src            string     `fidl:"4096" fidl2:"4096"`
@@ -2639,6 +2708,7 @@ func (_ *DirectoryLinkRequest) InlineSize() int {
 }
 
 // Response for Link.
+
 type DirectoryLinkResponse struct {
 	_ struct{} `fidl2:"s,4,0"`
 	S _zx.Status
@@ -2661,6 +2731,7 @@ func (_ *DirectoryLinkResponse) InlineSize() int {
 }
 
 // Request for Watch.
+
 type DirectoryWatchRequest struct {
 	_       struct{} `fidl2:"s,12,0"`
 	Mask    uint32
@@ -2685,6 +2756,7 @@ func (_ *DirectoryWatchRequest) InlineSize() int {
 }
 
 // Response for Watch.
+
 type DirectoryWatchResponse struct {
 	_ struct{} `fidl2:"s,4,0"`
 	S _zx.Status
@@ -2834,7 +2906,6 @@ func (p *DirectoryInterface) Watch(mask uint32, options uint32, watcher _zx.Chan
 	return resp_.S, err
 }
 
-// Directory server interface.
 type Directory interface {
 	Clone(flags uint32, object NodeInterfaceRequest) error
 	Close() (_zx.Status, error)
@@ -3055,6 +3126,7 @@ const (
 )
 
 // Request for Clone.
+
 type DirectoryAdminCloneRequest struct {
 	_      struct{} `fidl2:"s,8,0"`
 	Flags  uint32
@@ -3079,6 +3151,7 @@ func (_ *DirectoryAdminCloneRequest) InlineSize() int {
 
 // Clone has no response.
 // Request for Close.
+
 type DirectoryAdminCloseRequest struct {
 	_ struct{} `fidl2:"s,0,0"`
 }
@@ -3100,6 +3173,7 @@ func (_ *DirectoryAdminCloseRequest) InlineSize() int {
 }
 
 // Response for Close.
+
 type DirectoryAdminCloseResponse struct {
 	_ struct{} `fidl2:"s,4,0"`
 	S _zx.Status
@@ -3122,6 +3196,7 @@ func (_ *DirectoryAdminCloseResponse) InlineSize() int {
 }
 
 // Request for Describe.
+
 type DirectoryAdminDescribeRequest struct {
 	_ struct{} `fidl2:"s,0,0"`
 }
@@ -3143,6 +3218,7 @@ func (_ *DirectoryAdminDescribeRequest) InlineSize() int {
 }
 
 // Response for Describe.
+
 type DirectoryAdminDescribeResponse struct {
 	_    struct{} `fidl2:"s,32,0"`
 	Info NodeInfo
@@ -3167,6 +3243,7 @@ func (_ *DirectoryAdminDescribeResponse) InlineSize() int {
 // Request for OnOpen.
 // OnOpen has no request.
 // Response for OnOpen.
+
 type DirectoryAdminOnOpenResponse struct {
 	_    struct{} `fidl2:"s,16,0"`
 	S    _zx.Status
@@ -3190,6 +3267,7 @@ func (_ *DirectoryAdminOnOpenResponse) InlineSize() int {
 }
 
 // Request for Sync.
+
 type DirectoryAdminSyncRequest struct {
 	_ struct{} `fidl2:"s,0,0"`
 }
@@ -3211,6 +3289,7 @@ func (_ *DirectoryAdminSyncRequest) InlineSize() int {
 }
 
 // Response for Sync.
+
 type DirectoryAdminSyncResponse struct {
 	_ struct{} `fidl2:"s,4,0"`
 	S _zx.Status
@@ -3233,6 +3312,7 @@ func (_ *DirectoryAdminSyncResponse) InlineSize() int {
 }
 
 // Request for GetAttr.
+
 type DirectoryAdminGetAttrRequest struct {
 	_ struct{} `fidl2:"s,0,0"`
 }
@@ -3254,6 +3334,7 @@ func (_ *DirectoryAdminGetAttrRequest) InlineSize() int {
 }
 
 // Response for GetAttr.
+
 type DirectoryAdminGetAttrResponse struct {
 	_          struct{} `fidl2:"s,64,0"`
 	S          _zx.Status
@@ -3277,6 +3358,7 @@ func (_ *DirectoryAdminGetAttrResponse) InlineSize() int {
 }
 
 // Request for SetAttr.
+
 type DirectoryAdminSetAttrRequest struct {
 	_          struct{} `fidl2:"s,64,0"`
 	Flags      uint32
@@ -3300,6 +3382,7 @@ func (_ *DirectoryAdminSetAttrRequest) InlineSize() int {
 }
 
 // Response for SetAttr.
+
 type DirectoryAdminSetAttrResponse struct {
 	_ struct{} `fidl2:"s,4,0"`
 	S _zx.Status
@@ -3322,6 +3405,7 @@ func (_ *DirectoryAdminSetAttrResponse) InlineSize() int {
 }
 
 // Request for Ioctl.
+
 type DirectoryAdminIoctlRequest struct {
 	_       struct{} `fidl2:"s,48,0"`
 	Opcode  uint32
@@ -3347,6 +3431,7 @@ func (_ *DirectoryAdminIoctlRequest) InlineSize() int {
 }
 
 // Response for Ioctl.
+
 type DirectoryAdminIoctlResponse struct {
 	_       struct{} `fidl2:"s,40,0"`
 	S       _zx.Status
@@ -3371,6 +3456,7 @@ func (_ *DirectoryAdminIoctlResponse) InlineSize() int {
 }
 
 // Request for Open.
+
 type DirectoryAdminOpenRequest struct {
 	_      struct{} `fidl2:"s,32,0"`
 	Flags  uint32
@@ -3397,6 +3483,7 @@ func (_ *DirectoryAdminOpenRequest) InlineSize() int {
 
 // Open has no response.
 // Request for Unlink.
+
 type DirectoryAdminUnlinkRequest struct {
 	_    struct{} `fidl2:"s,16,0"`
 	Path string   `fidl:"4096" fidl2:"4096"`
@@ -3419,6 +3506,7 @@ func (_ *DirectoryAdminUnlinkRequest) InlineSize() int {
 }
 
 // Response for Unlink.
+
 type DirectoryAdminUnlinkResponse struct {
 	_ struct{} `fidl2:"s,4,0"`
 	S _zx.Status
@@ -3441,6 +3529,7 @@ func (_ *DirectoryAdminUnlinkResponse) InlineSize() int {
 }
 
 // Request for ReadDirents.
+
 type DirectoryAdminReadDirentsRequest struct {
 	_        struct{} `fidl2:"s,8,0"`
 	MaxBytes uint64
@@ -3463,6 +3552,7 @@ func (_ *DirectoryAdminReadDirentsRequest) InlineSize() int {
 }
 
 // Response for ReadDirents.
+
 type DirectoryAdminReadDirentsResponse struct {
 	_       struct{} `fidl2:"s,24,0"`
 	S       _zx.Status
@@ -3486,6 +3576,7 @@ func (_ *DirectoryAdminReadDirentsResponse) InlineSize() int {
 }
 
 // Request for Rewind.
+
 type DirectoryAdminRewindRequest struct {
 	_ struct{} `fidl2:"s,0,0"`
 }
@@ -3507,6 +3598,7 @@ func (_ *DirectoryAdminRewindRequest) InlineSize() int {
 }
 
 // Response for Rewind.
+
 type DirectoryAdminRewindResponse struct {
 	_ struct{} `fidl2:"s,4,0"`
 	S _zx.Status
@@ -3529,6 +3621,7 @@ func (_ *DirectoryAdminRewindResponse) InlineSize() int {
 }
 
 // Request for GetToken.
+
 type DirectoryAdminGetTokenRequest struct {
 	_ struct{} `fidl2:"s,0,0"`
 }
@@ -3550,6 +3643,7 @@ func (_ *DirectoryAdminGetTokenRequest) InlineSize() int {
 }
 
 // Response for GetToken.
+
 type DirectoryAdminGetTokenResponse struct {
 	_     struct{} `fidl2:"s,8,0"`
 	S     _zx.Status
@@ -3573,6 +3667,7 @@ func (_ *DirectoryAdminGetTokenResponse) InlineSize() int {
 }
 
 // Request for Rename.
+
 type DirectoryAdminRenameRequest struct {
 	_              struct{}   `fidl2:"s,40,0"`
 	Src            string     `fidl:"4096" fidl2:"4096"`
@@ -3597,6 +3692,7 @@ func (_ *DirectoryAdminRenameRequest) InlineSize() int {
 }
 
 // Response for Rename.
+
 type DirectoryAdminRenameResponse struct {
 	_ struct{} `fidl2:"s,4,0"`
 	S _zx.Status
@@ -3619,6 +3715,7 @@ func (_ *DirectoryAdminRenameResponse) InlineSize() int {
 }
 
 // Request for Link.
+
 type DirectoryAdminLinkRequest struct {
 	_              struct{}   `fidl2:"s,40,0"`
 	Src            string     `fidl:"4096" fidl2:"4096"`
@@ -3643,6 +3740,7 @@ func (_ *DirectoryAdminLinkRequest) InlineSize() int {
 }
 
 // Response for Link.
+
 type DirectoryAdminLinkResponse struct {
 	_ struct{} `fidl2:"s,4,0"`
 	S _zx.Status
@@ -3665,6 +3763,7 @@ func (_ *DirectoryAdminLinkResponse) InlineSize() int {
 }
 
 // Request for Watch.
+
 type DirectoryAdminWatchRequest struct {
 	_       struct{} `fidl2:"s,12,0"`
 	Mask    uint32
@@ -3689,6 +3788,7 @@ func (_ *DirectoryAdminWatchRequest) InlineSize() int {
 }
 
 // Response for Watch.
+
 type DirectoryAdminWatchResponse struct {
 	_ struct{} `fidl2:"s,4,0"`
 	S _zx.Status
@@ -3711,6 +3811,7 @@ func (_ *DirectoryAdminWatchResponse) InlineSize() int {
 }
 
 // Request for Mount.
+
 type DirectoryAdminMountRequest struct {
 	_      struct{} `fidl2:"s,4,0"`
 	Remote DirectoryInterface
@@ -3733,6 +3834,7 @@ func (_ *DirectoryAdminMountRequest) InlineSize() int {
 }
 
 // Response for Mount.
+
 type DirectoryAdminMountResponse struct {
 	_ struct{} `fidl2:"s,4,0"`
 	S _zx.Status
@@ -3755,6 +3857,7 @@ func (_ *DirectoryAdminMountResponse) InlineSize() int {
 }
 
 // Request for MountAndCreate.
+
 type DirectoryAdminMountAndCreateRequest struct {
 	_      struct{} `fidl2:"s,32,0"`
 	Remote DirectoryInterface
@@ -3779,6 +3882,7 @@ func (_ *DirectoryAdminMountAndCreateRequest) InlineSize() int {
 }
 
 // Response for MountAndCreate.
+
 type DirectoryAdminMountAndCreateResponse struct {
 	_ struct{} `fidl2:"s,4,0"`
 	S _zx.Status
@@ -3801,6 +3905,7 @@ func (_ *DirectoryAdminMountAndCreateResponse) InlineSize() int {
 }
 
 // Request for Unmount.
+
 type DirectoryAdminUnmountRequest struct {
 	_ struct{} `fidl2:"s,0,0"`
 }
@@ -3822,6 +3927,7 @@ func (_ *DirectoryAdminUnmountRequest) InlineSize() int {
 }
 
 // Response for Unmount.
+
 type DirectoryAdminUnmountResponse struct {
 	_ struct{} `fidl2:"s,4,0"`
 	S _zx.Status
@@ -3844,6 +3950,7 @@ func (_ *DirectoryAdminUnmountResponse) InlineSize() int {
 }
 
 // Request for UnmountNode.
+
 type DirectoryAdminUnmountNodeRequest struct {
 	_ struct{} `fidl2:"s,0,0"`
 }
@@ -3865,6 +3972,7 @@ func (_ *DirectoryAdminUnmountNodeRequest) InlineSize() int {
 }
 
 // Response for UnmountNode.
+
 type DirectoryAdminUnmountNodeResponse struct {
 	_      struct{} `fidl2:"s,8,0"`
 	S      _zx.Status
@@ -3888,6 +3996,7 @@ func (_ *DirectoryAdminUnmountNodeResponse) InlineSize() int {
 }
 
 // Request for QueryFilesystem.
+
 type DirectoryAdminQueryFilesystemRequest struct {
 	_ struct{} `fidl2:"s,0,0"`
 }
@@ -3909,6 +4018,7 @@ func (_ *DirectoryAdminQueryFilesystemRequest) InlineSize() int {
 }
 
 // Response for QueryFilesystem.
+
 type DirectoryAdminQueryFilesystemResponse struct {
 	_    struct{} `fidl2:"s,16,0"`
 	S    _zx.Status
@@ -3932,6 +4042,7 @@ func (_ *DirectoryAdminQueryFilesystemResponse) InlineSize() int {
 }
 
 // Request for GetDevicePath.
+
 type DirectoryAdminGetDevicePathRequest struct {
 	_ struct{} `fidl2:"s,0,0"`
 }
@@ -3953,6 +4064,7 @@ func (_ *DirectoryAdminGetDevicePathRequest) InlineSize() int {
 }
 
 // Response for GetDevicePath.
+
 type DirectoryAdminGetDevicePathResponse struct {
 	_    struct{} `fidl2:"s,24,0"`
 	S    _zx.Status
@@ -4145,7 +4257,6 @@ func (p *DirectoryAdminInterface) GetDevicePath() (_zx.Status, *string, error) {
 	return resp_.S, resp_.Path, err
 }
 
-// DirectoryAdmin server interface.
 type DirectoryAdmin interface {
 	Clone(flags uint32, object NodeInterfaceRequest) error
 	Close() (_zx.Status, error)
