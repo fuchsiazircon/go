@@ -175,49 +175,6 @@ func (_ *Subnet) InlineSize() int {
 	return 24
 }
 
-type MacAddress struct {
-	_    struct{} `fidl2:"s,6,1"`
-	Addr [6]uint8
-}
-
-var _mMacAddress = _bindings.CreateLazyMarshaler(MacAddress{})
-
-func (msg *MacAddress) Marshaler() _bindings.Marshaler {
-	return _mMacAddress
-}
-
-// Implements Payload.
-func (_ *MacAddress) InlineAlignment() int {
-	return 1
-}
-
-// Implements Payload.
-func (_ *MacAddress) InlineSize() int {
-	return 6
-}
-
-type String struct {
-	_   struct{} `fidl2:"s,260,4"`
-	Val [256]uint8
-	Len uint32
-}
-
-var _mString = _bindings.CreateLazyMarshaler(String{})
-
-func (msg *String) Marshaler() _bindings.Marshaler {
-	return _mString
-}
-
-// Implements Payload.
-func (_ *String) InlineAlignment() int {
-	return 4
-}
-
-// Implements Payload.
-func (_ *String) InlineSize() int {
-	return 260
-}
-
 type AddrInfoHints struct {
 	_        struct{} `fidl2:"s,16,4"`
 	Flags    int32
@@ -246,7 +203,7 @@ type AddrStorage struct {
 	_      struct{} `fidl2:"s,24,4"`
 	Val    [16]uint8
 	Len    uint32
-	Unused int32
+	Unused [4]uint8
 }
 
 var _mAddrStorage = _bindings.CreateLazyMarshaler(AddrStorage{})
@@ -266,13 +223,14 @@ func (_ *AddrStorage) InlineSize() int {
 }
 
 type AddrInfo struct {
-	_        struct{} `fidl2:"s,44,4"`
+	_        struct{} `fidl2:"s,48,4"`
 	Flags    int32
 	Family   int32
 	SockType int32
 	Protocol int32
 	Addr     AddrStorage
 	Port     uint16
+	Unused   [6]uint8
 }
 
 var _mAddrInfo = _bindings.CreateLazyMarshaler(AddrInfo{})
@@ -288,7 +246,7 @@ func (_ *AddrInfo) InlineAlignment() int {
 
 // Implements Payload.
 func (_ *AddrInfo) InlineSize() int {
-	return 44
+	return 48
 }
 
 type IpAddressTag uint32
@@ -299,7 +257,6 @@ const (
 	IpAddressIpv6
 )
 
-// IpAddress is a FIDL union.
 type IpAddress struct {
 	IpAddressTag `fidl:"tag" fidl2:"u,20,4"`
 	Ipv4         IPv4Address
@@ -337,6 +294,7 @@ const (
 // Request for OnNetworkReachable.
 // OnNetworkReachable has no request.
 // Response for OnNetworkReachable.
+
 type ConnectivityOnNetworkReachableResponse struct {
 	_         struct{} `fidl2:"s,4,0"`
 	Reachable bool
@@ -366,7 +324,6 @@ func (p *ConnectivityInterface) ExpectOnNetworkReachable() (bool, error) {
 	return resp_.Reachable, err
 }
 
-// Connectivity server interface.
 type Connectivity interface {
 }
 
@@ -425,6 +382,7 @@ const (
 )
 
 // Request for OpenSocket.
+
 type LegacySocketProviderOpenSocketRequest struct {
 	_        struct{} `fidl2:"s,12,0"`
 	Domain   SocketDomain
@@ -449,6 +407,7 @@ func (_ *LegacySocketProviderOpenSocketRequest) InlineSize() int {
 }
 
 // Response for OpenSocket.
+
 type LegacySocketProviderOpenSocketResponse struct {
 	_      struct{}   `fidl2:"s,8,0"`
 	S      _zx.Socket `fidl:"*" fidl2:"1"`
@@ -472,10 +431,11 @@ func (_ *LegacySocketProviderOpenSocketResponse) InlineSize() int {
 }
 
 // Request for GetAddrInfo.
+
 type LegacySocketProviderGetAddrInfoRequest struct {
-	_       struct{} `fidl2:"s,24,0"`
-	Node    *String
-	Service *String
+	_       struct{} `fidl2:"s,40,0"`
+	Node    *string  `fidl:"256" fidl2:"256"`
+	Service *string  `fidl:"256" fidl2:"256"`
 	Hints   *AddrInfoHints
 }
 
@@ -492,18 +452,16 @@ func (_ *LegacySocketProviderGetAddrInfoRequest) InlineAlignment() int {
 
 // Implements Payload.
 func (_ *LegacySocketProviderGetAddrInfoRequest) InlineSize() int {
-	return 24
+	return 40
 }
 
 // Response for GetAddrInfo.
+
 type LegacySocketProviderGetAddrInfoResponse struct {
-	_      struct{} `fidl2:"s,40,0"`
+	_      struct{} `fidl2:"s,200,0"`
 	Status AddrInfoStatus
-	Nres   int32
-	Ai0    *AddrInfo
-	Ai1    *AddrInfo
-	Ai2    *AddrInfo
-	Ai3    *AddrInfo
+	Nres   uint32
+	Res    [4]AddrInfo
 }
 
 var _mLegacySocketProviderGetAddrInfoResponse = _bindings.CreateLazyMarshaler(LegacySocketProviderGetAddrInfoResponse{})
@@ -519,7 +477,7 @@ func (_ *LegacySocketProviderGetAddrInfoResponse) InlineAlignment() int {
 
 // Implements Payload.
 func (_ *LegacySocketProviderGetAddrInfoResponse) InlineSize() int {
-	return 40
+	return 200
 }
 
 type LegacySocketProviderInterface _bindings.Proxy
@@ -534,7 +492,7 @@ func (p *LegacySocketProviderInterface) OpenSocket(domain SocketDomain, type_ So
 	err := ((*_bindings.Proxy)(p)).Call(LegacySocketProviderOpenSocketOrdinal, &req_, &resp_)
 	return resp_.S, resp_.Status, err
 }
-func (p *LegacySocketProviderInterface) GetAddrInfo(node *String, service *String, hints *AddrInfoHints) (AddrInfoStatus, int32, *AddrInfo, *AddrInfo, *AddrInfo, *AddrInfo, error) {
+func (p *LegacySocketProviderInterface) GetAddrInfo(node *string, service *string, hints *AddrInfoHints) (AddrInfoStatus, uint32, [4]AddrInfo, error) {
 	req_ := LegacySocketProviderGetAddrInfoRequest{
 		Node:    node,
 		Service: service,
@@ -542,13 +500,12 @@ func (p *LegacySocketProviderInterface) GetAddrInfo(node *String, service *Strin
 	}
 	resp_ := LegacySocketProviderGetAddrInfoResponse{}
 	err := ((*_bindings.Proxy)(p)).Call(LegacySocketProviderGetAddrInfoOrdinal, &req_, &resp_)
-	return resp_.Status, resp_.Nres, resp_.Ai0, resp_.Ai1, resp_.Ai2, resp_.Ai3, err
+	return resp_.Status, resp_.Nres, resp_.Res, err
 }
 
-// LegacySocketProvider server interface.
 type LegacySocketProvider interface {
 	OpenSocket(domain SocketDomain, type_ SocketType, protocol SocketProtocol) (_zx.Socket, int32, error)
-	GetAddrInfo(node *String, service *String, hints *AddrInfoHints) (AddrInfoStatus, int32, *AddrInfo, *AddrInfo, *AddrInfo, *AddrInfo, error)
+	GetAddrInfo(node *string, service *string, hints *AddrInfoHints) (AddrInfoStatus, uint32, [4]AddrInfo, error)
 }
 
 type LegacySocketProviderInterfaceRequest _bindings.InterfaceRequest
@@ -590,13 +547,10 @@ func (s *LegacySocketProviderStub) Dispatch(ord uint32, b_ []byte, h_ []_zx.Hand
 			return nil, err_
 		}
 		out_ := LegacySocketProviderGetAddrInfoResponse{}
-		status, nres, ai0, ai1, ai2, ai3, err_ := s.Impl.GetAddrInfo(in_.Node, in_.Service, in_.Hints)
+		status, nres, res, err_ := s.Impl.GetAddrInfo(in_.Node, in_.Service, in_.Hints)
 		out_.Status = status
 		out_.Nres = nres
-		out_.Ai0 = ai0
-		out_.Ai1 = ai1
-		out_.Ai2 = ai2
-		out_.Ai3 = ai3
+		out_.Res = res
 		return &out_, err_
 	}
 	return nil, _bindings.ErrUnknownOrdinal
