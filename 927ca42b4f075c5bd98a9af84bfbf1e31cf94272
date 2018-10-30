@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "bd67b06c_efac2422",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 31168
+      },
+      "writtenOn": "2018-10-30T21:11:17Z",
+      "side": 1,
+      "message": "Can you add:\n\nRegenerate fidlgen code.",
+      "revId": "927ca42b4f075c5bd98a9af84bfbf1e31cf94272",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d470e58f_6baffdf3",
+        "filename": "src/syscall/zx/net/impl.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 385,
+      "author": {
+        "id": 31168
+      },
+      "writtenOn": "2018-10-30T21:11:17Z",
+      "side": 1,
+      "message": "ah, that\u0027s a fidlgen bug, will take care of it",
+      "revId": "927ca42b4f075c5bd98a9af84bfbf1e31cf94272",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    }
+  ]
+}
