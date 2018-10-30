@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "adfffc01_5202eca7",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 30935
+      },
+      "writtenOn": "2018-10-30T21:13:42Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "bd67b06c_efac2422",
+      "revId": "927ca42b4f075c5bd98a9af84bfbf1e31cf94272",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "d470e58f_6baffdf3",
         "filename": "src/syscall/zx/net/impl.go",
         "patchSetId": 1
@@ -33,6 +51,24 @@
       "revId": "927ca42b4f075c5bd98a9af84bfbf1e31cf94272",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0c478cf3_ec949789",
+        "filename": "src/syscall/zx/net/impl.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 385,
+      "author": {
+        "id": 30935
+      },
+      "writtenOn": "2018-10-30T21:13:42Z",
+      "side": 1,
+      "message": "cool, let me know if you get in first, I\u0027ll rebase.",
+      "parentUuid": "d470e58f_6baffdf3",
+      "revId": "927ca42b4f075c5bd98a9af84bfbf1e31cf94272",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
     }
   ]
 }
