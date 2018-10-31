@@ -13,7 +13,7 @@ import (
 
 // Process-wide FDIO handles.
 var (
-	StdioHandles     [3][3]Handle // 3 stdio files, each with up to 3 (fdio.MaxHandles) handles
+	StdioHandles     [3]Handle // in/out/err
 	StdioHandleTypes [3]int
 	CwdHandle        Handle
 	ProcHandle       Handle

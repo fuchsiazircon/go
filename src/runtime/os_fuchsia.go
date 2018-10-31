@@ -49,9 +49,7 @@ func osinit() {
 	if _cgo_get_initial_handles != nil {
 		cgocallm0(_cgo_get_initial_handles, unsafe.Pointer(&fdioHandles))
 		for i := 0; i < 3; i = i + 1 {
-			for j := 0; j < int(fdioHandles.stdioCloneNumHandles[i]); j = j + 1 {
-				zx.StdioHandles[i][j] = fdioHandles.stdioClones[i*3+j]
-			}
+			zx.StdioHandles[i] = fdioHandles.stdioClones[i]
 			zx.StdioHandleTypes[i] = int(fdioHandles.stdioCloneTypes[i])
 		}
 		zx.ProcHandle = zx.Handle(fdioHandles.processSelf)
@@ -189,15 +187,14 @@ func resetcpuprofiler(hz int32) {
 
 // fdio_init matches a Go struct of the same name in gcc_fdio.c.
 type fdio_init struct {
-	stdioClones          [9]zx.Handle // 3 * fdio.MaxHandles
+	stdioClones          [3]zx.Handle
 	stdioCloneNumHandles [3]uint32
 	stdioCloneTypes      [3]uint32
 	processSelf          zx.Handle
 	vmarRootSelf         zx.Handle
-	_                    int32
 	envlen               int32
 	environ              **byte
-	_                    int32
+	_                    [4]byte
 	rootNSNumHandles     int32
 	rootNSHandles        *zx.Handle
 	rootNSPaths          **byte

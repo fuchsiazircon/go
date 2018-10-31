@@ -18,15 +18,14 @@ extern char **environ;
 
 // fdio_init matches a Go struct of the same name in os_fuchsia.go.
 struct fdio_init {
-	zx_handle_t stdioClones[3 * FDIO_MAX_HANDLES];
+	zx_handle_t stdioClones[3];
 	uint32_t stdioCloneNumHandles[3];
 	uint32_t stdioCloneTypes[3];
 	zx_handle_t processSelf;
 	zx_handle_t vmarRootSelf;
-	int32_t unused;
 	int32_t envlen;
 	char**  environ;
-	int32_t unused2;
+	uint8_t padding[4];
 	int32_t rootNSNumHandles;
 	zx_handle_t *rootNSHandles;
 	char** rootNSPaths;
@@ -49,7 +48,7 @@ x_cgo_get_initial_handles(struct fdio_init *handles)
 	zx_status_t r;
 	for (int i = 0; i < 3; ++i) {
 		uint32_t handle_types[FDIO_MAX_HANDLES];
-		r = fdio_clone_fd(i, 0, &handles->stdioClones[i * FDIO_MAX_HANDLES], handle_types);
+		r = fdio_clone_fd(i, 0, &handles->stdioClones[i], handle_types);
 		if (r <= 0) {
 			printf("runtime/cgo: fdio_clone_fd of stdio[%d] failed: %d\n", i, r);
 			handles->stdioCloneNumHandles[i] = 0;
