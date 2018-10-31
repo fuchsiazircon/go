@@ -16,6 +16,24 @@
       "revId": "813b6c9c4d54bafc6d3917d698c93d1df5d80182",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5d819719_c8eb9d89",
+        "filename": "src/runtime/vdso_fuchsia.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 43,
+      "author": {
+        "id": 30867
+      },
+      "writtenOn": "2018-10-31T18:01:06Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "bcd19470_33544254",
+      "revId": "813b6c9c4d54bafc6d3917d698c93d1df5d80182",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
     }
   ]
 }
