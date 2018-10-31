@@ -108,6 +108,24 @@
     },
     {
       "key": {
+        "uuid": "e069be0b_1b1a9559",
+        "filename": "src/syscall/zx/fidl/encoding.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 67,
+      "author": {
+        "id": 31168
+      },
+      "writtenOn": "2018-10-31T14:43:43Z",
+      "side": 1,
+      "message": "This is not the cleanest code in the first place, and is being replaced. Going to side with keeping the diff small, despite a bit of a clumsy impl.",
+      "parentUuid": "aa8a391d_a0c935a2",
+      "revId": "844b46b6c5cadac5402c2a67be13d104cf5af1fc",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "fa1fe0be_68388d6c",
         "filename": "src/syscall/zx/fidl/encoding.go",
         "patchSetId": 2
