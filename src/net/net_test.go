@@ -300,10 +300,6 @@ func TestPacketConnClose(t *testing.T) {
 
 // nacl was previous failing to reuse an address.
 func TestListenCloseListen(t *testing.T) {
-	// TODO(NET-1266): disabled.
-	if runtime.GOOS == "fuchsia" {
-		t.Skip("network test disabled for GOOS=fuchsia")
-	}
 	const maxTries = 10
 	for tries := 0; tries < maxTries; tries++ {
 		ln, err := newLocalListener("tcp")
