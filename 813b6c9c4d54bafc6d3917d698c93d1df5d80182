@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "bcd19470_33544254",
+        "filename": "src/runtime/vdso_fuchsia.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 43,
+      "author": {
+        "id": 5235
+      },
+      "writtenOn": "2018-10-31T17:45:55Z",
+      "side": 1,
+      "message": "unused",
+      "revId": "813b6c9c4d54bafc6d3917d698c93d1df5d80182",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    }
+  ]
+}
