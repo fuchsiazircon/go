@@ -2426,3 +2426,24 @@ func TestDoubleCloseError(t *testing.T) {
 		t.Logf("second close returned expected error %q", err)
 	}
 }
+
+func TestRemove(t *testing.T) {
+	tmpDir := TempDir()
+	path := tmpDir + "/_TestRemove_"
+
+	if err := MkdirAll(path, 0777); err != nil {
+		t.Fatalf("MkdirAll %q: %s", path, err)
+	}
+
+	if err := Remove(path); err != nil {
+		t.Fatalf("Remove %q: %s", path, err)
+	}
+
+	if _, err := Lstat(path); err == nil {
+		t.Fatalf("Lstat %q succeeded after Remove", path)
+	}
+
+	if _, err := Lstat(tmpDir); err != nil {
+		t.Fatalf("Lstat %q failed despite not being removed", tmpDir)
+	}
+}

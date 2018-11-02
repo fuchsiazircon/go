@@ -7,7 +7,6 @@
 package fdio
 
 import (
-	"path"
 	"syscall/zx"
 	"syscall/zx/fidl"
 	"syscall/zx/io"
@@ -69,9 +68,30 @@ func (d *Directory) Open(pathname string, flags uint32, mode uint32) (FDIO, erro
 	return nodeFromInfo(info, obj)
 }
 
+// openParent assumes that the supplied pathname is cleaned; it will not work as expected
+// with a pathname like `/foo/bar/../bat`.
 func (d *Directory) openParent(pathname string) (FDIO, string, error) {
-	dirpath, name := path.Split(pathname)
-	parent, err := d.Open(path.Dir(dirpath), io.OpenRightReadable, io.OpenFlagDirectory)
+	if pathname == "" {
+		return nil, "", zx.Error{Status: zx.ErrInvalidArgs, Text: "empty path"}
+	}
+
+	// We explicitly do not use the path package here as it causes an import loop
+	// if this package is used in runtime.
+	var path, name string
+
+	for i := len(pathname) - 1; i >= 0; i-- {
+		if pathname[i] == '/' {
+			path, name = pathname[:i+1], pathname[i+1:]
+		}
+	}
+
+	// Pathname consisted only of a slash, or only a name.
+	if path == "" && name == "" {
+		name = pathname
+		path = "/"
+	}
+
+	parent, err := d.Open(path, io.OpenRightReadable, io.OpenFlagDirectory)
 	if err != nil {
 		return nil, "", err
 	}
@@ -79,6 +99,7 @@ func (d *Directory) openParent(pathname string) (FDIO, string, error) {
 }
 
 // Link creates a link between two paths under this Directory.
+// Both path arguments must be cleaned using e.g. path.Clean before calling this function.
 func (d *Directory) Link(oldpath, newpath string) error {
 	oldparent, oldname, err := d.openParent(oldpath)
 	if err != nil {
@@ -112,6 +133,7 @@ func (d *Directory) Link(oldpath, newpath string) error {
 }
 
 // Rename renames an object at one path to another under this Directory.
+// Both path arguments must be cleaned using e.g. path.Clean before calling this function.
 func (d *Directory) Rename(oldpath, newpath string) error {
 	oldf, oldname, err := d.openParent(oldpath)
 	if err != nil {
@@ -145,6 +167,7 @@ func (d *Directory) Rename(oldpath, newpath string) error {
 }
 
 // Unlink unlinks an object at a pauth under this Directory.
+// The pathname argument must be cleaned before calling this function.
 func (d *Directory) Unlink(pathname string) error {
 	parent, name, err := d.openParent(pathname)
 	if err != nil {
