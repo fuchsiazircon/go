@@ -7,24 +7,11 @@
 package fdio
 
 import (
-	"path"
-	"strings"
 	"sync"
 	"syscall/zx"
 	"syscall/zx/fidl"
 	"syscall/zx/io"
 )
-
-func splitPath(path string) (name string, remaining string) {
-	slash := strings.IndexByte(path, '/')
-	if slash == 0 || slash == len(path)-1 {
-		return "", ""
-	} else if slash == -1 {
-		return path, ""
-	} else {
-		return path[:slash], path[slash+1:]
-	}
-}
 
 type NS struct {
 	mu sync.Mutex
@@ -63,14 +50,14 @@ func (ns *NS) Connect(p string, h zx.Handle) error {
 		svcHandle := ns.m[node]
 		ns.mu.Unlock()
 		if svcHandle.IsValid() {
-			rest := strings.TrimPrefix(p, node)
-			rest = strings.TrimPrefix(rest, "/")
+			rest := trimPrefix(p, node)
+			rest = trimPrefix(rest, "/")
 			return ServiceConnectAt(svcHandle, rest, h)
 		}
 		if node == "/" {
 			break
 		}
-		node = path.Dir(node)
+		node = pathDir(node)
 	}
 	h.Close()
 	return zx.Error{Status: zx.ErrNotFound, Text: "namespace.Connect"}
@@ -87,7 +74,7 @@ func (ns *NS) OpenRoot() (FDIO, error) {
 		vn := root
 		path = path[1:]
 		for path != "" {
-			name, remaining := splitPath(path)
+			name, remaining := pathSplitForward(path)
 			vn = vn.getOrAddChild(name)
 			path = remaining
 		}
@@ -219,7 +206,7 @@ func (d *dir) getVnode(path string) (vn *vnode, rpath string, isRemote bool, err
 	var savedPath string
 
 	for {
-		name, remaining := splitPath(path)
+		name, remaining := pathSplitForward(path)
 
 		if name == "" {
 			return nil, "", false, zx.Error{Status: zx.ErrBadPath, Text: path}
@@ -287,8 +274,8 @@ func (d *dir) Open(pathname string, flags uint32, mode uint32) (FDIO, error) {
 }
 
 func (d *dir) openParent(pathname string) (FDIO, string, error) {
-	dirpath, name := path.Split(pathname)
-	parent, err := d.Open(path.Dir(dirpath), io.OpenRightReadable, io.OpenFlagDirectory)
+	dirpath, name := pathSplit(pathname)
+	parent, err := d.Open(pathDir(dirpath), io.OpenRightReadable, io.OpenFlagDirectory)
 	if err != nil {
 		return nil, "", err
 	}
