@@ -7,7 +7,6 @@
 package fdio
 
 import (
-	"path"
 	"syscall/zx"
 	"syscall/zx/fidl"
 	"syscall/zx/io"
@@ -70,8 +69,8 @@ func (d *Directory) Open(pathname string, flags uint32, mode uint32) (FDIO, erro
 }
 
 func (d *Directory) openParent(pathname string) (FDIO, string, error) {
-	dirpath, name := path.Split(pathname)
-	parent, err := d.Open(path.Dir(dirpath), io.OpenRightReadable, io.OpenFlagDirectory)
+	dirpath, name := pathSplit(pathname)
+	parent, err := d.Open(pathDir(dirpath), io.OpenRightReadable, io.OpenFlagDirectory)
 	if err != nil {
 		return nil, "", err
 	}
@@ -79,6 +78,7 @@ func (d *Directory) openParent(pathname string) (FDIO, string, error) {
 }
 
 // Link creates a link between two paths under this Directory.
+// Both path arguments must be cleaned using e.g. path.Clean before calling this function.
 func (d *Directory) Link(oldpath, newpath string) error {
 	oldparent, oldname, err := d.openParent(oldpath)
 	if err != nil {
@@ -112,6 +112,7 @@ func (d *Directory) Link(oldpath, newpath string) error {
 }
 
 // Rename renames an object at one path to another under this Directory.
+// Both path arguments must be cleaned using e.g. path.Clean before calling this function.
 func (d *Directory) Rename(oldpath, newpath string) error {
 	oldf, oldname, err := d.openParent(oldpath)
 	if err != nil {
@@ -145,6 +146,7 @@ func (d *Directory) Rename(oldpath, newpath string) error {
 }
 
 // Unlink unlinks an object at a pauth under this Directory.
+// The pathname argument must be cleaned before calling this function.
 func (d *Directory) Unlink(pathname string) error {
 	parent, name, err := d.openParent(pathname)
 	if err != nil {
