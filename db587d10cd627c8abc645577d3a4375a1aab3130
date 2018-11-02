@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "907b6387_599104fe",
+        "filename": "BUILD.gn",
+        "patchSetId": 6
+      },
+      "lineNbr": 86,
+      "author": {
+        "id": 31168
+      },
+      "writtenOn": "2018-11-02T13:55:30Z",
+      "side": 1,
+      "message": "Please note I\u0027m temporarily disabling this rule. The fidlgen change just landed, so should be able to re-enable this very soon.",
+      "revId": "db587d10cd627c8abc645577d3a4375a1aab3130",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    }
+  ]
+}

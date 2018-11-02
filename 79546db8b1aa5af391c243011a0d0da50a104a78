@@ -34,6 +34,24 @@
       "revId": "79546db8b1aa5af391c243011a0d0da50a104a78",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "38057d2f_cd201f06",
+        "filename": "src/syscall/zx/fidl/bindingstest/impl.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 755,
+      "author": {
+        "id": 31168
+      },
+      "writtenOn": "2018-11-02T13:55:30Z",
+      "side": 1,
+      "message": "Discussed in person. Problem is say if a table field is a ref type, such as a slice (which would be the representation for a vector\u003cT\u003e). If it were nil\u0027ed, the gc could free the slice, which is what one would expect with a clear. Will track this, and solve separately.",
+      "parentUuid": "e3bc42ac_f79d8de9",
+      "revId": "79546db8b1aa5af391c243011a0d0da50a104a78",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
     }
   ]
 }
