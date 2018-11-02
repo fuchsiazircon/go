@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "939b409e_07b7168d",
+        "filename": "src/syscall/zx/fdio/directory.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 71,
+      "author": {
+        "id": 5041
+      },
+      "writtenOn": "2018-11-02T23:26:58Z",
+      "side": 1,
+      "message": "\"openParent\" also has the requirement that the path has been cleaned, right?",
+      "range": {
+        "startLine": 71,
+        "startChar": 31,
+        "endLine": 71,
+        "endChar": 39
+      },
+      "revId": "5f978ca1283b7e303a25949795f45faa00f3b29e",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    }
+  ]
+}
