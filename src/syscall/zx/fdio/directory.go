@@ -7,7 +7,6 @@
 package fdio
 
 import (
-	"path"
 	"syscall/zx"
 	"syscall/zx/fidl"
 	"syscall/zx/io"
@@ -70,8 +69,8 @@ func (d *Directory) Open(pathname string, flags uint32, mode uint32) (FDIO, erro
 }
 
 func (d *Directory) openParent(pathname string) (FDIO, string, error) {
-	dirpath, name := path.Split(pathname)
-	parent, err := d.Open(path.Dir(dirpath), io.OpenRightReadable, io.OpenFlagDirectory)
+	dirpath, name := pathSplit(pathname)
+	parent, err := d.Open(pathDir(dirpath), io.OpenRightReadable, io.OpenFlagDirectory)
 	if err != nil {
 		return nil, "", err
 	}
