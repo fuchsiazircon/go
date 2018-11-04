@@ -431,18 +431,21 @@ var simpleTableWithY = []byte{
 //     bar: 27,
 // }
 var tableWithStringAndVectorHello27 = []byte{
-	3, 0, 0, 0, 0, 0, 0, 0, // max ordinal
+	2, 0, 0, 0, 0, 0, 0, 0, // max ordinal
 	255, 255, 255, 255, 255, 255, 255, 255, // alloc present
 	24, 0, 0, 0, 0, 0, 0, 0, // envelope 1: num bytes / num handles
 	255, 255, 255, 255, 255, 255, 255, 255, // envelope 1: alloc present
 	8, 0, 0, 0, 0, 0, 0, 0, // envelope 2: num bytes / num handles
 	255, 255, 255, 255, 255, 255, 255, 255, // envelope 2: alloc present
-	0, 0, 0, 0, 0, 0, 0, 0, // no alloc
-	0, 0, 0, 0, 0, 0, 0, 0, // envelope 3: num bytes / num handles
 	5, 0, 0, 0, 0, 0, 0, 0, // element 1: length
 	255, 255, 255, 255, 255, 255, 255, 255, // element 1: alloc present
 	104, 101, 108, 108, 111, 0, 0, 0, // element 1: hello
 	27, 0, 0, 0, 0, 0, 0, 0, // element 2: value
+}
+
+var emptyTable = []byte{
+	0, 0, 0, 0, 0, 0, 0, 0, // max ordinal
+	255, 255, 255, 255, 255, 255, 255, 255, // alloc present
 }
 
 func TestAllSuccessCases(t *testing.T) {
@@ -492,6 +495,12 @@ func TestAllSuccessCases(t *testing.T) {
 			},
 		},
 		bytes: tableWithStringAndVectorHello27,
+	}.check(t)
+
+	successCase{
+		name:  "empty-table",
+		input: &TestSimpleTable{},
+		bytes: emptyTable,
 	}.check(t)
 }
 

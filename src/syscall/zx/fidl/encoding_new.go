@@ -505,11 +505,29 @@ type mTable struct {
 const envelopeSize = 16
 
 func (m mTable) marshal(v reflect.Value, out *encoder) error {
+	// Determining max ordinal.
+	var (
+		maxOrdinal int
+		numKnown   = len(m.ordinals)
+	)
+	for index := 0; index < numKnown; index++ {
+		presenceIndex := index*2 + 2
+		fieldPresent := v.Field(presenceIndex).Bool()
+		if fieldPresent {
+			if fieldOrdinal := m.ordinals[index]; maxOrdinal < fieldOrdinal {
+				maxOrdinal = fieldOrdinal
+			}
+		}
+	}
+
 	// Vector of envelopes header.
-	numKnown := len(m.ordinals)
-	maxOrdinal := m.ordinals[numKnown-1]
 	out.writeUint(uint64(maxOrdinal), 8)
 	out.writeUint(allocPresent, 8)
+
+	// Early exit on empty table.
+	if maxOrdinal == 0 {
+		return nil
+	}
 
 	// Encode in the out-of-line object.
 	oldHead := out.head
@@ -568,6 +586,11 @@ func (m mTable) unmarshal(in *decoder, v reflect.Value) error {
 		return newValueError(ErrUnexpectedNullRef, v)
 	default:
 		return newValueError(ErrBadRefEncoding, v)
+	}
+
+	// Early exit on empty table.
+	if maxOrdinal == 0 {
+		return nil
 	}
 
 	// Envelopes.
