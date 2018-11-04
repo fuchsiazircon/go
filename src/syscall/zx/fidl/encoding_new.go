@@ -502,6 +502,8 @@ type mTable struct {
 	ordinals []int
 }
 
+const envelopeSize = 16
+
 func (m mTable) marshal(v reflect.Value, out *encoder) error {
 	// Vector of envelopes header.
 	numKnown := len(m.ordinals)
@@ -509,24 +511,14 @@ func (m mTable) marshal(v reflect.Value, out *encoder) error {
 	out.writeUint(uint64(maxOrdinal), 8)
 	out.writeUint(allocPresent, 8)
 
-	// Sizing.
-	numPresent := 0
-	for i := 0; i < len(m.fields); i++ {
-		if v.Field(2 * (i + 1)).Bool() {
-			numPresent++
-		}
-	}
-	numBytesPerElement := m.fields[0].Marshaler.getSize()
-
 	// Encode in the out-of-line object.
 	oldHead := out.head
-	out.head = out.newObject(maxOrdinal*16 + numPresent*numBytesPerElement)
+	out.head = out.newObject(maxOrdinal * envelopeSize)
 
 	// Envelopes.
 	var (
 		ordinal                          = 1
 		index, fieldIndex, presenceIndex = 0, 1, 2
-		nextFieldHead                    = out.head + maxOrdinal*16
 	)
 	for ordinal <= maxOrdinal {
 		fieldKnown := index < numKnown && ordinal == m.ordinals[index]
@@ -534,15 +526,16 @@ func (m mTable) marshal(v reflect.Value, out *encoder) error {
 
 		if fieldPresent {
 			numHandles := len(out.handles)
-			savedHead := out.head
-			out.head = nextFieldHead
+			envelopeHead := out.head
+			elementHead := len(out.buffer)
+			out.head = out.newObject(m.fields[index].getSize())
 			if err := m.fields[index].marshal(v.Field(fieldIndex), out); err != nil {
 				return err
 			}
 			numHandles = len(out.handles) - numHandles
-			out.head = savedHead
-			nextFieldHead += numBytesPerElement
-			out.writeUint(uint64(numBytesPerElement), 4)
+			numBytes := len(out.buffer) - elementHead
+			out.head = envelopeHead
+			out.writeUint(uint64(numBytes), 4)
 			out.writeUint(uint64(numHandles), 4)
 			out.writeUint(allocPresent, 8)
 		} else {
@@ -582,7 +575,7 @@ func (m mTable) unmarshal(in *decoder, v reflect.Value) error {
 		numKnown                         = len(m.ordinals)
 		ordinal                          = 1
 		index, fieldIndex, presenceIndex = 0, 1, 2
-		nextFieldHead                    = in.head + maxOrdinal*16
+		nextFieldHead                    = in.head + maxOrdinal*envelopeSize
 	)
 	for ordinal <= maxOrdinal {
 		fieldKnown := index < numKnown && ordinal == m.ordinals[index]
@@ -595,6 +588,7 @@ func (m mTable) unmarshal(in *decoder, v reflect.Value) error {
 			if fieldKnown {
 				savedHead := in.head
 				in.head = nextFieldHead
+				in.nextObject = in.head + m.fields[index].getSize()
 				if err := m.fields[index].unmarshal(in, v.Field(fieldIndex)); err != nil {
 					return err
 				}

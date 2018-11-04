@@ -189,6 +189,16 @@ struct TestNewerSimpleTable {
     NewerSimpleTable table;
 };
 
+table TableWithStringAndVector {
+    1: string foo;
+    2: int32 bar;
+    3: vector<uint8> baz;
+};
+
+struct TestTableWithStringAndVector {
+    TableWithStringAndVector table;
+};
+
 // examples from fuchsia world.
 
 const uint64 kMaxBuf = 8192;
