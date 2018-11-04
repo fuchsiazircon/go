@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "fcf9a82d_dfdcefd0",
+        "filename": "src/syscall/zx/fidl/fidl_test/encoding_new_test.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 447,
+      "author": {
+        "id": 31168
+      },
+      "writtenOn": "2018-11-04T16:52:27Z",
+      "side": 1,
+      "message": "Also: from my quick reading of the C++ encoding/decoding, we do not support this case today. Will add tests, and fix.\n\nHoping for an additional award of 1 Craig point for this.",
+      "revId": "d8ef8028138277a4b53ae9ea82f9178450f72f2b",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    }
+  ]
+}
