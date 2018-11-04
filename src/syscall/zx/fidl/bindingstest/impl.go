@@ -623,6 +623,27 @@ func (_ *TestNewerSimpleTable) InlineSize() int {
 	return 16
 }
 
+type TestTableWithStringAndVector struct {
+	_     struct{} `fidl2:"s,16,8"`
+	Table TableWithStringAndVector
+}
+
+var _mTestTableWithStringAndVector = _bindings.CreateLazyMarshaler(TestTableWithStringAndVector{})
+
+func (msg *TestTableWithStringAndVector) Marshaler() _bindings.Marshaler {
+	return _mTestTableWithStringAndVector
+}
+
+// Implements Payload.
+func (_ *TestTableWithStringAndVector) InlineAlignment() int {
+	return 8
+}
+
+// Implements Payload.
+func (_ *TestTableWithStringAndVector) InlineSize() int {
+	return 16
+}
+
 type TestFuchsiaIoReadAtResponse struct {
 	_    struct{} `fidl2:"s,24,8"`
 	S    int32
@@ -677,7 +698,6 @@ const (
 	Union1D
 )
 
-// Union1 is a FIDL union.
 type Union1 struct {
 	Union1Tag `fidl:"tag" fidl2:"u,16,8"`
 	A         [3]int8
@@ -876,12 +896,84 @@ func (u *NewerSimpleTable) ClearZ() {
 	u.ZPresent = false
 }
 
+type TableWithStringAndVector struct {
+	_          struct{} `fidl2:"t,16,8"`
+	Foo        string   `fidl:",1" fidl2:"1,"`
+	FooPresent bool
+	Bar        int32 `fidl:"2" fidl2:"2"`
+	BarPresent bool
+	Baz        []uint8 `fidl:",3" fidl2:"3,"`
+	BazPresent bool
+}
+
+// Implements Payload.
+func (_ *TableWithStringAndVector) InlineAlignment() int {
+	return 8
+}
+
+// Implements Payload.
+func (_ *TableWithStringAndVector) InlineSize() int {
+	return 16
+}
+
+func (u *TableWithStringAndVector) SetFoo(foo string) {
+	u.Foo = foo
+	u.FooPresent = true
+}
+
+func (u *TableWithStringAndVector) GetFoo() string {
+	return u.Foo
+}
+
+func (u *TableWithStringAndVector) HasFoo() bool {
+	return u.FooPresent
+}
+
+func (u *TableWithStringAndVector) ClearFoo() {
+	u.FooPresent = false
+}
+
+func (u *TableWithStringAndVector) SetBar(bar int32) {
+	u.Bar = bar
+	u.BarPresent = true
+}
+
+func (u *TableWithStringAndVector) GetBar() int32 {
+	return u.Bar
+}
+
+func (u *TableWithStringAndVector) HasBar() bool {
+	return u.BarPresent
+}
+
+func (u *TableWithStringAndVector) ClearBar() {
+	u.BarPresent = false
+}
+
+func (u *TableWithStringAndVector) SetBaz(baz []uint8) {
+	u.Baz = baz
+	u.BazPresent = true
+}
+
+func (u *TableWithStringAndVector) GetBaz() []uint8 {
+	return u.Baz
+}
+
+func (u *TableWithStringAndVector) HasBaz() bool {
+	return u.BazPresent
+}
+
+func (u *TableWithStringAndVector) ClearBaz() {
+	u.BazPresent = false
+}
+
 const (
 	Test1EchoOrdinal     uint32 = 10
 	Test1SurpriseOrdinal uint32 = 11
 )
 
 // Request for Echo.
+
 type Test1EchoRequest struct {
 	_  struct{} `fidl2:"s,16,0"`
 	In *string
@@ -904,6 +996,7 @@ func (_ *Test1EchoRequest) InlineSize() int {
 }
 
 // Response for Echo.
+
 type Test1EchoResponse struct {
 	_   struct{} `fidl2:"s,16,0"`
 	Out *string
@@ -928,6 +1021,7 @@ func (_ *Test1EchoResponse) InlineSize() int {
 // Request for Surprise.
 // Surprise has no request.
 // Response for Surprise.
+
 type Test1SurpriseResponse struct {
 	_   struct{} `fidl2:"s,16,0"`
 	Foo string
@@ -965,7 +1059,6 @@ func (p *Test1Interface) ExpectSurprise() (string, error) {
 	return resp_.Foo, err
 }
 
-// Test1 server interface.
 type Test1 interface {
 	Echo(in *string) (*string, error)
 }
