@@ -44,15 +44,8 @@ func nodeFromInfo(info *io.NodeInfo, node *io.NodeInterface) (result FDIO, err e
 		if err = ((*fidl.Proxy)(node)).Channel.Close(); err != nil {
 			return nil, err
 		}
-		result, err = NewVMOFile(
-			info.Vmofile.Vmo,
-			info.Vmofile.Offset,
-			info.Vmofile.Length,
-		)
+		result, err = NewVMOFile(info.Vmofile.Vmo, info.Vmofile.Offset, info.Vmofile.Length)
 		if err != nil {
-			if err = ((*fidl.Proxy)(node)).Channel.Close(); err != nil {
-				return nil, err
-			}
 			return nil, err
 		}
 	default:
