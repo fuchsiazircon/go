@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "d2ab6389_60a7e82f",
+        "filename": "src/runtime/mkfuchsiavdso.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 39,
+      "author": {
+        "id": 30867
+      },
+      "writtenOn": "2018-11-07T18:20:17Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "2559d2cb_f19a856b",
+      "range": {
+        "startLine": 39,
+        "startChar": 6,
+        "endLine": 39,
+        "endChar": 7
+      },
+      "revId": "63965a1077f4b84e82c630a18ecc3f92334fd091",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "fe56de36_a813d2d6",
         "filename": "src/runtime/mkfuchsiavdso.go",
         "patchSetId": 6
@@ -36,6 +60,30 @@
       "writtenOn": "2018-11-07T07:15:39Z",
       "side": 1,
       "message": "nanosleep, channel_call, and iirc some other should appear here in future.",
+      "range": {
+        "startLine": 184,
+        "startChar": 0,
+        "endLine": 184,
+        "endChar": 63
+      },
+      "revId": "63965a1077f4b84e82c630a18ecc3f92334fd091",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "b5550046_65a41c5e",
+        "filename": "src/runtime/mkfuchsiavdso.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 184,
+      "author": {
+        "id": 30867
+      },
+      "writtenOn": "2018-11-07T18:20:17Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "fe56de36_a813d2d6",
       "range": {
         "startLine": 184,
         "startChar": 0,
