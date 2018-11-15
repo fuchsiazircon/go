@@ -428,6 +428,15 @@ TEXT ·sys_socket_read(SB),NOSPLIT,$0-36
 	MOVL AX, ret+32(FP)
 	RET
 
+// func sys_socket_shutdown(handle Handle, options uint32) Status
+TEXT ·sys_socket_shutdown(SB),NOSPLIT,$0-12
+	MOVL handle+0(FP), DI
+	MOVL options+4(FP), SI
+	MOVQ vdso_zx_socket_shutdown(SB), AX
+	CALL AX
+	MOVL AX, ret+8(FP)
+	RET
+
 // func sys_socket_share(handle Handle, socket_to_share Handle) Status
 TEXT ·sys_socket_share(SB),NOSPLIT,$0-12
 	MOVL handle+0(FP), DI
