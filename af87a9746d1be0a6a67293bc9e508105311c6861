@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "925c4161_af04d3e9",
+        "filename": "src/syscall/zx/fidl/fidl_test/encoding_new_test.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 352,
+      "author": {
+        "id": 31168
+      },
+      "writtenOn": "2018-11-16T15:46:53Z",
+      "side": 1,
+      "message": "fyi: here is the tiny little helper, it was introduced in another CL, with the refactoring here planned for later to avoid too big of a diff then",
+      "revId": "af87a9746d1be0a6a67293bc9e508105311c6861",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    }
+  ]
+}
