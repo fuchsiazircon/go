@@ -83,8 +83,9 @@ var vdsoSymbolKeys = []vdsoSymbolKey{
 	{"_zx_futex_wait", 0xb089e255, &vdso_zx_futex_wait},
 	{"_zx_futex_wake", 0xb089e288, &vdso_zx_futex_wake},
 	{"_zx_futex_requeue", 0xd509be7c, &vdso_zx_futex_requeue},
-	{"_zx_futex_wait_deprecated", 0x5fd30a05, &vdso_zx_futex_wait_deprecated},
-	{"_zx_futex_requeue_deprecated", 0xf0449fcc, &vdso_zx_futex_requeue_deprecated},
+	{"_zx_futex_wake_single_owner", 0x63970173, &vdso_zx_futex_wake_single_owner},
+	{"_zx_futex_requeue_single_owner", 0x8f9a9e7, &vdso_zx_futex_requeue_single_owner},
+	{"_zx_futex_get_owner", 0xf16dec6a, &vdso_zx_futex_get_owner},
 	{"_zx_port_create", 0x5294baed, &vdso_zx_port_create},
 	{"_zx_port_queue", 0x8f22883e, &vdso_zx_port_queue},
 	{"_zx_port_wait", 0xfc97666e, &vdso_zx_port_wait},
@@ -222,8 +223,9 @@ var vdsoSymbolKeys = []vdsoSymbolKey{
 //go:cgo_import_dynamic vdso_zx_futex_wait _zx_futex_wait
 //go:cgo_import_dynamic vdso_zx_futex_wake _zx_futex_wake
 //go:cgo_import_dynamic vdso_zx_futex_requeue _zx_futex_requeue
-//go:cgo_import_dynamic vdso_zx_futex_wait_deprecated _zx_futex_wait_deprecated
-//go:cgo_import_dynamic vdso_zx_futex_requeue_deprecated _zx_futex_requeue_deprecated
+//go:cgo_import_dynamic vdso_zx_futex_wake_single_owner _zx_futex_wake_single_owner
+//go:cgo_import_dynamic vdso_zx_futex_requeue_single_owner _zx_futex_requeue_single_owner
+//go:cgo_import_dynamic vdso_zx_futex_get_owner _zx_futex_get_owner
 //go:cgo_import_dynamic vdso_zx_port_create _zx_port_create
 //go:cgo_import_dynamic vdso_zx_port_queue _zx_port_queue
 //go:cgo_import_dynamic vdso_zx_port_wait _zx_port_wait
@@ -360,8 +362,9 @@ var vdsoSymbolKeys = []vdsoSymbolKey{
 //go:linkname vdso_zx_futex_wait vdso_zx_futex_wait
 //go:linkname vdso_zx_futex_wake vdso_zx_futex_wake
 //go:linkname vdso_zx_futex_requeue vdso_zx_futex_requeue
-//go:linkname vdso_zx_futex_wait_deprecated vdso_zx_futex_wait_deprecated
-//go:linkname vdso_zx_futex_requeue_deprecated vdso_zx_futex_requeue_deprecated
+//go:linkname vdso_zx_futex_wake_single_owner vdso_zx_futex_wake_single_owner
+//go:linkname vdso_zx_futex_requeue_single_owner vdso_zx_futex_requeue_single_owner
+//go:linkname vdso_zx_futex_get_owner vdso_zx_futex_get_owner
 //go:linkname vdso_zx_port_create vdso_zx_port_create
 //go:linkname vdso_zx_port_queue vdso_zx_port_queue
 //go:linkname vdso_zx_port_wait vdso_zx_port_wait
@@ -689,7 +692,7 @@ func vdsoCall_zx_eventpair_create(options uint32, out0 unsafe.Pointer, out1 unsa
 
 //go:noescape
 //go:nosplit
-func vdsoCall_zx_futex_wait(value_ptr unsafe.Pointer, current_value int32, deadline int64) int32
+func vdsoCall_zx_futex_wait(value_ptr unsafe.Pointer, current_value int32, new_futex_owner uint32, deadline int64) int32
 
 //go:noescape
 //go:nosplit
@@ -697,15 +700,19 @@ func vdsoCall_zx_futex_wake(value_ptr unsafe.Pointer, count uint32) int32
 
 //go:noescape
 //go:nosplit
-func vdsoCall_zx_futex_requeue(wake_ptr unsafe.Pointer, wake_count uint32, current_value int32, requeue_ptr unsafe.Pointer, requeue_count uint32) int32
+func vdsoCall_zx_futex_requeue(wake_ptr unsafe.Pointer, wake_count uint32, current_value int32, requeue_ptr unsafe.Pointer, requeue_count uint32, new_requeue_owner uint32) int32
 
 //go:noescape
 //go:nosplit
-func vdsoCall_zx_futex_wait_deprecated(value_ptr unsafe.Pointer, current_value int32, deadline int64) int32
+func vdsoCall_zx_futex_wake_single_owner(value_ptr unsafe.Pointer) int32
 
 //go:noescape
 //go:nosplit
-func vdsoCall_zx_futex_requeue_deprecated(wake_ptr unsafe.Pointer, wake_count uint32, current_value int32, requeue_ptr unsafe.Pointer, requeue_count uint32) int32
+func vdsoCall_zx_futex_requeue_single_owner(wake_ptr unsafe.Pointer, current_value int32, requeue_ptr unsafe.Pointer, requeue_count uint32, new_requeue_owner uint32) int32
+
+//go:noescape
+//go:nosplit
+func vdsoCall_zx_futex_get_owner(value_ptr unsafe.Pointer, koid unsafe.Pointer) int32
 
 //go:noescape
 //go:nosplit
@@ -1047,8 +1054,9 @@ var (
 	vdso_zx_futex_wait                          uintptr
 	vdso_zx_futex_wake                          uintptr
 	vdso_zx_futex_requeue                       uintptr
-	vdso_zx_futex_wait_deprecated               uintptr
-	vdso_zx_futex_requeue_deprecated            uintptr
+	vdso_zx_futex_wake_single_owner             uintptr
+	vdso_zx_futex_requeue_single_owner          uintptr
+	vdso_zx_futex_get_owner                     uintptr
 	vdso_zx_port_create                         uintptr
 	vdso_zx_port_queue                          uintptr
 	vdso_zx_port_wait                           uintptr

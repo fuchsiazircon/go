@@ -262,7 +262,7 @@ TEXT ·Sys_event_create(SB),NOSPLIT,$0
 TEXT ·Sys_eventpair_create(SB),NOSPLIT,$0
 	JMP runtime·vdsoCall_zx_eventpair_create(SB)
 
-// func Sys_futex_wait(value_ptr *int32, current_value int32, deadline Time) Status
+// func Sys_futex_wait(value_ptr *int32, current_value int32, new_futex_owner Handle, deadline Time) Status
 TEXT ·Sys_futex_wait(SB),NOSPLIT,$0
 	JMP runtime·vdsoCall_zx_futex_wait(SB)
 
@@ -270,17 +270,21 @@ TEXT ·Sys_futex_wait(SB),NOSPLIT,$0
 TEXT ·Sys_futex_wake(SB),NOSPLIT,$0
 	JMP runtime·vdsoCall_zx_futex_wake(SB)
 
-// func Sys_futex_requeue(wake_ptr *int32, wake_count uint32, current_value int32, requeue_ptr *int32, requeue_count uint32) Status
+// func Sys_futex_requeue(wake_ptr *int32, wake_count uint32, current_value int32, requeue_ptr *int32, requeue_count uint32, new_requeue_owner Handle) Status
 TEXT ·Sys_futex_requeue(SB),NOSPLIT,$0
 	JMP runtime·vdsoCall_zx_futex_requeue(SB)
 
-// func Sys_futex_wait_deprecated(value_ptr *int32, current_value int32, deadline Time) Status
-TEXT ·Sys_futex_wait_deprecated(SB),NOSPLIT,$0
-	JMP runtime·vdsoCall_zx_futex_wait_deprecated(SB)
+// func Sys_futex_wake_single_owner(value_ptr *int32) Status
+TEXT ·Sys_futex_wake_single_owner(SB),NOSPLIT,$0
+	JMP runtime·vdsoCall_zx_futex_wake_single_owner(SB)
 
-// func Sys_futex_requeue_deprecated(wake_ptr *int32, wake_count uint32, current_value int32, requeue_ptr *int32, requeue_count uint32) Status
-TEXT ·Sys_futex_requeue_deprecated(SB),NOSPLIT,$0
-	JMP runtime·vdsoCall_zx_futex_requeue_deprecated(SB)
+// func Sys_futex_requeue_single_owner(wake_ptr *int32, current_value int32, requeue_ptr *int32, requeue_count uint32, new_requeue_owner Handle) Status
+TEXT ·Sys_futex_requeue_single_owner(SB),NOSPLIT,$0
+	JMP runtime·vdsoCall_zx_futex_requeue_single_owner(SB)
+
+// func Sys_futex_get_owner(value_ptr *int32, koid *uint64) Status
+TEXT ·Sys_futex_get_owner(SB),NOSPLIT,$0
+	JMP runtime·vdsoCall_zx_futex_get_owner(SB)
 
 // func Sys_port_create(options uint32, out *Handle) Status
 TEXT ·Sys_port_create(SB),NOSPLIT,$0
