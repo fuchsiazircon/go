@@ -787,13 +787,14 @@ TEXT runtime·vdsoCall_zx_eventpair_create(SB),NOSPLIT,$0-28
 	MOVL AX, ret+24(FP)
 	RET
 
-// func vdsoCall_zx_futex_wait(value_ptr unsafe.Pointer, current_value int32, deadline int64) int32
+// func vdsoCall_zx_futex_wait(value_ptr unsafe.Pointer, current_value int32, new_futex_owner uint32, deadline int64) int32
 TEXT runtime·vdsoCall_zx_futex_wait(SB),NOSPLIT,$0-28
 	GO_ARGS
 	NO_LOCAL_POINTERS
 	MOVQ value_ptr+0(FP), DI
 	MOVL current_value+8(FP), SI
-	MOVQ deadline+16(FP), DX
+	MOVL new_futex_owner+12(FP), DX
+	MOVQ deadline+16(FP), CX
 	MOVQ vdso_zx_futex_wait(SB), AX
 	CALL AX
 	MOVL AX, ret+24(FP)
@@ -810,7 +811,7 @@ TEXT runtime·vdsoCall_zx_futex_wake(SB),NOSPLIT,$0-20
 	MOVL AX, ret+16(FP)
 	RET
 
-// func vdsoCall_zx_futex_requeue(wake_ptr unsafe.Pointer, wake_count uint32, current_value int32, requeue_ptr unsafe.Pointer, requeue_count uint32) int32
+// func vdsoCall_zx_futex_requeue(wake_ptr unsafe.Pointer, wake_count uint32, current_value int32, requeue_ptr unsafe.Pointer, requeue_count uint32, new_requeue_owner uint32) int32
 TEXT runtime·vdsoCall_zx_futex_requeue(SB),NOSPLIT,$0-36
 	GO_ARGS
 	NO_LOCAL_POINTERS
@@ -819,35 +820,45 @@ TEXT runtime·vdsoCall_zx_futex_requeue(SB),NOSPLIT,$0-36
 	MOVL current_value+12(FP), DX
 	MOVQ requeue_ptr+16(FP), CX
 	MOVL requeue_count+24(FP), R8
+	MOVL new_requeue_owner+28(FP), R9
 	MOVQ vdso_zx_futex_requeue(SB), AX
 	CALL AX
 	MOVL AX, ret+32(FP)
 	RET
 
-// func vdsoCall_zx_futex_wait_deprecated(value_ptr unsafe.Pointer, current_value int32, deadline int64) int32
-TEXT runtime·vdsoCall_zx_futex_wait_deprecated(SB),NOSPLIT,$0-28
+// func vdsoCall_zx_futex_wake_single_owner(value_ptr unsafe.Pointer) int32
+TEXT runtime·vdsoCall_zx_futex_wake_single_owner(SB),NOSPLIT,$0-12
 	GO_ARGS
 	NO_LOCAL_POINTERS
 	MOVQ value_ptr+0(FP), DI
-	MOVL current_value+8(FP), SI
-	MOVQ deadline+16(FP), DX
-	MOVQ vdso_zx_futex_wait_deprecated(SB), AX
+	MOVQ vdso_zx_futex_wake_single_owner(SB), AX
 	CALL AX
-	MOVL AX, ret+24(FP)
+	MOVL AX, ret+8(FP)
 	RET
 
-// func vdsoCall_zx_futex_requeue_deprecated(wake_ptr unsafe.Pointer, wake_count uint32, current_value int32, requeue_ptr unsafe.Pointer, requeue_count uint32) int32
-TEXT runtime·vdsoCall_zx_futex_requeue_deprecated(SB),NOSPLIT,$0-36
+// func vdsoCall_zx_futex_requeue_single_owner(wake_ptr unsafe.Pointer, current_value int32, requeue_ptr unsafe.Pointer, requeue_count uint32, new_requeue_owner uint32) int32
+TEXT runtime·vdsoCall_zx_futex_requeue_single_owner(SB),NOSPLIT,$0-36
 	GO_ARGS
 	NO_LOCAL_POINTERS
 	MOVQ wake_ptr+0(FP), DI
-	MOVL wake_count+8(FP), SI
-	MOVL current_value+12(FP), DX
-	MOVQ requeue_ptr+16(FP), CX
-	MOVL requeue_count+24(FP), R8
-	MOVQ vdso_zx_futex_requeue_deprecated(SB), AX
+	MOVL current_value+8(FP), SI
+	MOVQ requeue_ptr+16(FP), DX
+	MOVL requeue_count+24(FP), CX
+	MOVL new_requeue_owner+28(FP), R8
+	MOVQ vdso_zx_futex_requeue_single_owner(SB), AX
 	CALL AX
 	MOVL AX, ret+32(FP)
+	RET
+
+// func vdsoCall_zx_futex_get_owner(value_ptr unsafe.Pointer, koid unsafe.Pointer) int32
+TEXT runtime·vdsoCall_zx_futex_get_owner(SB),NOSPLIT,$0-20
+	GO_ARGS
+	NO_LOCAL_POINTERS
+	MOVQ value_ptr+0(FP), DI
+	MOVQ koid+8(FP), SI
+	MOVQ vdso_zx_futex_get_owner(SB), AX
+	CALL AX
+	MOVL AX, ret+16(FP)
 	RET
 
 // func vdsoCall_zx_port_create(options uint32, out unsafe.Pointer) int32
