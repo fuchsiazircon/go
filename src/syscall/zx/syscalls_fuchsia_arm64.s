@@ -390,6 +390,14 @@ TEXT ·sys_socket_accept(SB),NOSPLIT,$0-20
 	MOVW R0, ret+16(FP)
 	RET
 
+// func Sys_socket_shutdown(handle Handle, options uint32) Status
+TEXT ·Sys_socket_shutdown(SB),NOSPLIT,$0-12
+	MOVW handle+0(FP), R0
+	MOVW options+4(FP), R1
+	BL vdso_zx_socket_shutdown(SB)
+	MOVW R0, ret+8(FP)
+	RET
+
 // func Sys_thread_exit()
 TEXT ·Sys_thread_exit(SB),NOSPLIT,$0-0
 	BL vdso_zx_thread_exit(SB)
@@ -608,6 +616,26 @@ TEXT ·Sys_futex_requeue(SB),NOSPLIT,$0-36
 	MOVD requeue_ptr+16(FP), R3
 	MOVW requeue_count+24(FP), R4
 	BL vdso_zx_futex_requeue(SB)
+	MOVW R0, ret+32(FP)
+	RET
+
+// func Sys_futex_wait_deprecated(value_ptr *int, current_value int32, deadline Time) Status
+TEXT ·Sys_futex_wait_deprecated(SB),NOSPLIT,$0-28
+	MOVD value_ptr+0(FP), R0
+	MOVW current_value+8(FP), R1
+	MOVD deadline+16(FP), R2
+	BL vdso_zx_futex_wait_deprecated(SB)
+	MOVW R0, ret+24(FP)
+	RET
+
+// func Sys_futex_requeue_deprecated(wake_ptr *int, wake_count uint32, current_value int32, requeue_ptr *int, requeue_count uint32) Status
+TEXT ·Sys_futex_requeue_deprecated(SB),NOSPLIT,$0-36
+	MOVD wake_ptr+0(FP), R0
+	MOVW wake_count+8(FP), R1
+	MOVW current_value+12(FP), R2
+	MOVD requeue_ptr+16(FP), R3
+	MOVW requeue_count+24(FP), R4
+	BL vdso_zx_futex_requeue_deprecated(SB)
 	MOVW R0, ret+32(FP)
 	RET
 
@@ -1093,6 +1121,15 @@ TEXT ·Sys_interrupt_trigger(SB),NOSPLIT,$0-20
 	MOVW options+4(FP), R1
 	MOVD timestamp+8(FP), R2
 	BL vdso_zx_interrupt_trigger(SB)
+	MOVW R0, ret+16(FP)
+	RET
+
+// func Sys_interrupt_bind_vcpu(handle Handle, vcpu Handle, options uint32) Status
+TEXT ·Sys_interrupt_bind_vcpu(SB),NOSPLIT,$0-20
+	MOVW handle+0(FP), R0
+	MOVW vcpu+4(FP), R1
+	MOVW options+8(FP), R2
+	BL vdso_zx_interrupt_bind_vcpu(SB)
 	MOVW R0, ret+16(FP)
 	RET
 

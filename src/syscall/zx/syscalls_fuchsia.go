@@ -51,6 +51,7 @@ import "unsafe"
 //go:cgo_import_dynamic vdso_zx_socket_read zx_socket_read "libzircon.so"
 //go:cgo_import_dynamic vdso_zx_socket_share zx_socket_share "libzircon.so"
 //go:cgo_import_dynamic vdso_zx_socket_accept zx_socket_accept "libzircon.so"
+//go:cgo_import_dynamic vdso_zx_socket_shutdown zx_socket_shutdown "libzircon.so"
 //go:cgo_import_dynamic vdso_zx_thread_exit zx_thread_exit "libzircon.so"
 //go:cgo_import_dynamic vdso_zx_thread_create zx_thread_create "libzircon.so"
 //go:cgo_import_dynamic vdso_zx_thread_start zx_thread_start "libzircon.so"
@@ -75,6 +76,8 @@ import "unsafe"
 //go:cgo_import_dynamic vdso_zx_futex_wait zx_futex_wait "libzircon.so"
 //go:cgo_import_dynamic vdso_zx_futex_wake zx_futex_wake "libzircon.so"
 //go:cgo_import_dynamic vdso_zx_futex_requeue zx_futex_requeue "libzircon.so"
+//go:cgo_import_dynamic vdso_zx_futex_wait_deprecated zx_futex_wait_deprecated "libzircon.so"
+//go:cgo_import_dynamic vdso_zx_futex_requeue_deprecated zx_futex_requeue_deprecated "libzircon.so"
 //go:cgo_import_dynamic vdso_zx_port_create zx_port_create "libzircon.so"
 //go:cgo_import_dynamic vdso_zx_port_queue zx_port_queue "libzircon.so"
 //go:cgo_import_dynamic vdso_zx_port_wait zx_port_wait "libzircon.so"
@@ -126,6 +129,7 @@ import "unsafe"
 //go:cgo_import_dynamic vdso_zx_interrupt_destroy zx_interrupt_destroy "libzircon.so"
 //go:cgo_import_dynamic vdso_zx_interrupt_ack zx_interrupt_ack "libzircon.so"
 //go:cgo_import_dynamic vdso_zx_interrupt_trigger zx_interrupt_trigger "libzircon.so"
+//go:cgo_import_dynamic vdso_zx_interrupt_bind_vcpu zx_interrupt_bind_vcpu "libzircon.so"
 //go:cgo_import_dynamic vdso_zx_ioports_request zx_ioports_request "libzircon.so"
 //go:cgo_import_dynamic vdso_zx_vmo_create_contiguous zx_vmo_create_contiguous "libzircon.so"
 //go:cgo_import_dynamic vdso_zx_vmo_create_physical zx_vmo_create_physical "libzircon.so"
@@ -184,6 +188,7 @@ import "unsafe"
 //go:linkname vdso_zx_socket_read vdso_zx_socket_read
 //go:linkname vdso_zx_socket_share vdso_zx_socket_share
 //go:linkname vdso_zx_socket_accept vdso_zx_socket_accept
+//go:linkname vdso_zx_socket_shutdown vdso_zx_socket_shutdown
 //go:linkname vdso_zx_thread_exit vdso_zx_thread_exit
 //go:linkname vdso_zx_thread_create vdso_zx_thread_create
 //go:linkname vdso_zx_thread_start vdso_zx_thread_start
@@ -208,6 +213,8 @@ import "unsafe"
 //go:linkname vdso_zx_futex_wait vdso_zx_futex_wait
 //go:linkname vdso_zx_futex_wake vdso_zx_futex_wake
 //go:linkname vdso_zx_futex_requeue vdso_zx_futex_requeue
+//go:linkname vdso_zx_futex_wait_deprecated vdso_zx_futex_wait_deprecated
+//go:linkname vdso_zx_futex_requeue_deprecated vdso_zx_futex_requeue_deprecated
 //go:linkname vdso_zx_port_create vdso_zx_port_create
 //go:linkname vdso_zx_port_queue vdso_zx_port_queue
 //go:linkname vdso_zx_port_wait vdso_zx_port_wait
@@ -259,6 +266,7 @@ import "unsafe"
 //go:linkname vdso_zx_interrupt_destroy vdso_zx_interrupt_destroy
 //go:linkname vdso_zx_interrupt_ack vdso_zx_interrupt_ack
 //go:linkname vdso_zx_interrupt_trigger vdso_zx_interrupt_trigger
+//go:linkname vdso_zx_interrupt_bind_vcpu vdso_zx_interrupt_bind_vcpu
 //go:linkname vdso_zx_ioports_request vdso_zx_ioports_request
 //go:linkname vdso_zx_vmo_create_contiguous vdso_zx_vmo_create_contiguous
 //go:linkname vdso_zx_vmo_create_physical vdso_zx_vmo_create_physical
@@ -318,6 +326,7 @@ var (
 	vdso_zx_socket_read                         uintptr
 	vdso_zx_socket_share                        uintptr
 	vdso_zx_socket_accept                       uintptr
+	vdso_zx_socket_shutdown                     uintptr
 	vdso_zx_thread_exit                         uintptr
 	vdso_zx_thread_create                       uintptr
 	vdso_zx_thread_start                        uintptr
@@ -342,6 +351,8 @@ var (
 	vdso_zx_futex_wait                          uintptr
 	vdso_zx_futex_wake                          uintptr
 	vdso_zx_futex_requeue                       uintptr
+	vdso_zx_futex_wait_deprecated               uintptr
+	vdso_zx_futex_requeue_deprecated            uintptr
 	vdso_zx_port_create                         uintptr
 	vdso_zx_port_queue                          uintptr
 	vdso_zx_port_wait                           uintptr
@@ -393,6 +404,7 @@ var (
 	vdso_zx_interrupt_destroy                   uintptr
 	vdso_zx_interrupt_ack                       uintptr
 	vdso_zx_interrupt_trigger                   uintptr
+	vdso_zx_interrupt_bind_vcpu                 uintptr
 	vdso_zx_ioports_request                     uintptr
 	vdso_zx_vmo_create_contiguous               uintptr
 	vdso_zx_vmo_create_physical                 uintptr
@@ -580,6 +592,10 @@ func sys_socket_accept(handle Handle, out_socket *Handle) Status
 
 //go:noescape
 //go:nosplit
+func Sys_socket_shutdown(handle Handle, options uint32) Status
+
+//go:noescape
+//go:nosplit
 func Sys_thread_exit()
 
 //go:noescape
@@ -673,6 +689,14 @@ func Sys_futex_wake(value_ptr *int, count uint32) Status
 //go:noescape
 //go:nosplit
 func Sys_futex_requeue(wake_ptr *int, wake_count uint32, current_value int32, requeue_ptr *int, requeue_count uint32) Status
+
+//go:noescape
+//go:nosplit
+func Sys_futex_wait_deprecated(value_ptr *int, current_value int32, deadline Time) Status
+
+//go:noescape
+//go:nosplit
+func Sys_futex_requeue_deprecated(wake_ptr *int, wake_count uint32, current_value int32, requeue_ptr *int, requeue_count uint32) Status
 
 //go:noescape
 //go:nosplit
@@ -877,6 +901,10 @@ func Sys_interrupt_ack(handle Handle) Status
 //go:noescape
 //go:nosplit
 func Sys_interrupt_trigger(handle Handle, options uint32, timestamp Time) Status
+
+//go:noescape
+//go:nosplit
+func Sys_interrupt_bind_vcpu(handle Handle, vcpu Handle, options uint32) Status
 
 //go:noescape
 //go:nosplit
