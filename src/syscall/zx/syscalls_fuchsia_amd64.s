@@ -274,6 +274,14 @@ TEXT ·Sys_futex_wake(SB),NOSPLIT,$0
 TEXT ·Sys_futex_requeue(SB),NOSPLIT,$0
 	JMP runtime·vdsoCall_zx_futex_requeue(SB)
 
+// func Sys_futex_wait_deprecated(value_ptr *int, current_value int32, deadline Time) Status
+TEXT ·Sys_futex_wait_deprecated(SB),NOSPLIT,$0
+	JMP runtime·vdsoCall_zx_futex_wait_deprecated(SB)
+
+// func Sys_futex_requeue_deprecated(wake_ptr *int, wake_count uint32, current_value int32, requeue_ptr *int, requeue_count uint32) Status
+TEXT ·Sys_futex_requeue_deprecated(SB),NOSPLIT,$0
+	JMP runtime·vdsoCall_zx_futex_requeue_deprecated(SB)
+
 // func Sys_port_create(options uint32, out *Handle) Status
 TEXT ·Sys_port_create(SB),NOSPLIT,$0
 	JMP runtime·vdsoCall_zx_port_create(SB)
@@ -537,6 +545,10 @@ TEXT ·Sys_resource_create(SB),NOSPLIT,$0
 // func Sys_system_mexec(resource Handle, kernel Handle, bootimage Handle) Status
 TEXT ·Sys_system_mexec(SB),NOSPLIT,$0
 	JMP runtime·vdsoCall_zx_system_mexec(SB)
+
+// func Sys_system_mexec_payload_get(resource Handle, buffer unsafe.Pointer, buffer_size uint) Status
+TEXT ·Sys_system_mexec_payload_get(SB),NOSPLIT,$0
+	JMP runtime·vdsoCall_zx_system_mexec_payload_get(SB)
 
 // func Sys_system_powerctl(resource Handle, cmd uint32, arg *int) Status
 TEXT ·Sys_system_powerctl(SB),NOSPLIT,$0

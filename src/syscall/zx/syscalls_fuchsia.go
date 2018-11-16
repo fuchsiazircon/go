@@ -279,6 +279,14 @@ func Sys_futex_requeue(wake_ptr *int, wake_count uint32, current_value int32, re
 
 //go:noescape
 //go:nosplit
+func Sys_futex_wait_deprecated(value_ptr *int, current_value int32, deadline Time) Status
+
+//go:noescape
+//go:nosplit
+func Sys_futex_requeue_deprecated(wake_ptr *int, wake_count uint32, current_value int32, requeue_ptr *int, requeue_count uint32) Status
+
+//go:noescape
+//go:nosplit
 func Sys_port_create(options uint32, out *Handle) Status
 
 //go:noescape
@@ -540,6 +548,10 @@ func Sys_resource_create(parent_rsrc Handle, options uint32, base uint64, size u
 //go:noescape
 //go:nosplit
 func Sys_system_mexec(resource Handle, kernel Handle, bootimage Handle) Status
+
+//go:noescape
+//go:nosplit
+func Sys_system_mexec_payload_get(resource Handle, buffer unsafe.Pointer, buffer_size uint) Status
 
 //go:noescape
 //go:nosplit

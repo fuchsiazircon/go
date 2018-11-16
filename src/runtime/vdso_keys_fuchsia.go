@@ -14,7 +14,6 @@ const (
 	// See cmd/compile/internal/amd64/galign.go arch.MAXWIDTH initialization.
 	vdsoArrayMax = 1<<50 - 1
 )
-
 var vdsoSymbolKeys = []vdsoSymbolKey{
 	{"_zx_clock_get", 0x3fb5d7c0, &vdso_zx_clock_get},
 	{"_zx_clock_get_new", 0x5291b129, &vdso_zx_clock_get_new},
@@ -83,6 +82,8 @@ var vdsoSymbolKeys = []vdsoSymbolKey{
 	{"_zx_futex_wait", 0xb089e255, &vdso_zx_futex_wait},
 	{"_zx_futex_wake", 0xb089e288, &vdso_zx_futex_wake},
 	{"_zx_futex_requeue", 0xd509be7c, &vdso_zx_futex_requeue},
+	{"_zx_futex_wait_deprecated", 0x5fd30a05, &vdso_zx_futex_wait_deprecated},
+	{"_zx_futex_requeue_deprecated", 0xf0449fcc, &vdso_zx_futex_requeue_deprecated},
 	{"_zx_port_create", 0x5294baed, &vdso_zx_port_create},
 	{"_zx_port_queue", 0x8f22883e, &vdso_zx_port_queue},
 	{"_zx_port_wait", 0xfc97666e, &vdso_zx_port_wait},
@@ -149,6 +150,7 @@ var vdsoSymbolKeys = []vdsoSymbolKey{
 	{"_zx_smc_call", 0x63f0533, &vdso_zx_smc_call},
 	{"_zx_resource_create", 0x22a0d150, &vdso_zx_resource_create},
 	{"_zx_system_mexec", 0xd142362b, &vdso_zx_system_mexec},
+	{"_zx_system_mexec_payload_get", 0x34bd22b3, &vdso_zx_system_mexec_payload_get},
 	{"_zx_system_powerctl", 0x43f6ae09, &vdso_zx_system_powerctl},
 }
 
@@ -219,6 +221,8 @@ var vdsoSymbolKeys = []vdsoSymbolKey{
 //go:cgo_import_dynamic vdso_zx_futex_wait _zx_futex_wait
 //go:cgo_import_dynamic vdso_zx_futex_wake _zx_futex_wake
 //go:cgo_import_dynamic vdso_zx_futex_requeue _zx_futex_requeue
+//go:cgo_import_dynamic vdso_zx_futex_wait_deprecated _zx_futex_wait_deprecated
+//go:cgo_import_dynamic vdso_zx_futex_requeue_deprecated _zx_futex_requeue_deprecated
 //go:cgo_import_dynamic vdso_zx_port_create _zx_port_create
 //go:cgo_import_dynamic vdso_zx_port_queue _zx_port_queue
 //go:cgo_import_dynamic vdso_zx_port_wait _zx_port_wait
@@ -285,6 +289,7 @@ var vdsoSymbolKeys = []vdsoSymbolKey{
 //go:cgo_import_dynamic vdso_zx_smc_call _zx_smc_call
 //go:cgo_import_dynamic vdso_zx_resource_create _zx_resource_create
 //go:cgo_import_dynamic vdso_zx_system_mexec _zx_system_mexec
+//go:cgo_import_dynamic vdso_zx_system_mexec_payload_get _zx_system_mexec_payload_get
 //go:cgo_import_dynamic vdso_zx_system_powerctl _zx_system_powerctl
 
 //go:linkname vdso_zx_clock_get vdso_zx_clock_get
@@ -354,6 +359,8 @@ var vdsoSymbolKeys = []vdsoSymbolKey{
 //go:linkname vdso_zx_futex_wait vdso_zx_futex_wait
 //go:linkname vdso_zx_futex_wake vdso_zx_futex_wake
 //go:linkname vdso_zx_futex_requeue vdso_zx_futex_requeue
+//go:linkname vdso_zx_futex_wait_deprecated vdso_zx_futex_wait_deprecated
+//go:linkname vdso_zx_futex_requeue_deprecated vdso_zx_futex_requeue_deprecated
 //go:linkname vdso_zx_port_create vdso_zx_port_create
 //go:linkname vdso_zx_port_queue vdso_zx_port_queue
 //go:linkname vdso_zx_port_wait vdso_zx_port_wait
@@ -420,6 +427,7 @@ var vdsoSymbolKeys = []vdsoSymbolKey{
 //go:linkname vdso_zx_smc_call vdso_zx_smc_call
 //go:linkname vdso_zx_resource_create vdso_zx_resource_create
 //go:linkname vdso_zx_system_mexec vdso_zx_system_mexec
+//go:linkname vdso_zx_system_mexec_payload_get vdso_zx_system_mexec_payload_get
 //go:linkname vdso_zx_system_powerctl vdso_zx_system_powerctl
 
 //go:noescape
@@ -692,6 +700,14 @@ func vdsoCall_zx_futex_requeue(wake_ptr unsafe.Pointer, wake_count uint32, curre
 
 //go:noescape
 //go:nosplit
+func vdsoCall_zx_futex_wait_deprecated(value_ptr unsafe.Pointer, current_value int32, deadline int64) int32
+
+//go:noescape
+//go:nosplit
+func vdsoCall_zx_futex_requeue_deprecated(wake_ptr unsafe.Pointer, wake_count uint32, current_value int32, requeue_ptr unsafe.Pointer, requeue_count uint32) int32
+
+//go:noescape
+//go:nosplit
 func vdsoCall_zx_port_create(options uint32, out unsafe.Pointer) int32
 
 //go:noescape
@@ -956,141 +972,148 @@ func vdsoCall_zx_system_mexec(resource uint32, kernel uint32, bootimage uint32) 
 
 //go:noescape
 //go:nosplit
+func vdsoCall_zx_system_mexec_payload_get(resource uint32, buffer unsafe.Pointer, buffer_size uint) int32
+
+//go:noescape
+//go:nosplit
 func vdsoCall_zx_system_powerctl(resource uint32, cmd uint32, arg unsafe.Pointer) int32
 
 var (
-	vdso_zx_clock_get                           uintptr
-	vdso_zx_clock_get_new                       uintptr
-	vdso_zx_clock_get_monotonic                 uintptr
-	vdso_zx_nanosleep                           uintptr
-	vdso_zx_ticks_get                           uintptr
-	vdso_zx_ticks_per_second                    uintptr
-	vdso_zx_deadline_after                      uintptr
-	vdso_zx_clock_adjust                        uintptr
-	vdso_zx_system_get_dcache_line_size         uintptr
-	vdso_zx_system_get_num_cpus                 uintptr
-	vdso_zx_system_get_version                  uintptr
-	vdso_zx_system_get_physmem                  uintptr
-	vdso_zx_system_get_features                 uintptr
-	vdso_zx_cache_flush                         uintptr
-	vdso_zx_handle_close                        uintptr
-	vdso_zx_handle_close_many                   uintptr
-	vdso_zx_handle_duplicate                    uintptr
-	vdso_zx_handle_replace                      uintptr
-	vdso_zx_object_wait_one                     uintptr
-	vdso_zx_object_wait_many                    uintptr
-	vdso_zx_object_wait_async                   uintptr
-	vdso_zx_object_signal                       uintptr
-	vdso_zx_object_signal_peer                  uintptr
-	vdso_zx_object_get_property                 uintptr
-	vdso_zx_object_set_property                 uintptr
-	vdso_zx_object_set_cookie                   uintptr
-	vdso_zx_object_get_cookie                   uintptr
-	vdso_zx_object_get_info                     uintptr
-	vdso_zx_object_get_child                    uintptr
-	vdso_zx_object_set_profile                  uintptr
-	vdso_zx_channel_create                      uintptr
-	vdso_zx_channel_read                        uintptr
-	vdso_zx_channel_read_etc                    uintptr
-	vdso_zx_channel_write                       uintptr
-	vdso_zx_channel_call_noretry                uintptr
-	vdso_zx_channel_call_finish                 uintptr
-	vdso_zx_channel_call                        uintptr
-	vdso_zx_socket_create                       uintptr
-	vdso_zx_socket_write                        uintptr
-	vdso_zx_socket_read                         uintptr
-	vdso_zx_socket_share                        uintptr
-	vdso_zx_socket_accept                       uintptr
-	vdso_zx_socket_shutdown                     uintptr
-	vdso_zx_thread_exit                         uintptr
-	vdso_zx_thread_create                       uintptr
-	vdso_zx_thread_start                        uintptr
-	vdso_zx_thread_read_state                   uintptr
-	vdso_zx_thread_write_state                  uintptr
-	vdso_zx_thread_set_priority                 uintptr
-	vdso_zx_process_exit                        uintptr
-	vdso_zx_process_create                      uintptr
-	vdso_zx_process_start                       uintptr
-	vdso_zx_process_read_memory                 uintptr
-	vdso_zx_process_write_memory                uintptr
-	vdso_zx_job_create                          uintptr
-	vdso_zx_job_set_policy                      uintptr
-	vdso_zx_task_bind_exception_port            uintptr
-	vdso_zx_task_resume                         uintptr
-	vdso_zx_task_suspend                        uintptr
-	vdso_zx_task_suspend_token                  uintptr
-	vdso_zx_task_resume_from_exception          uintptr
-	vdso_zx_task_kill                           uintptr
-	vdso_zx_event_create                        uintptr
-	vdso_zx_eventpair_create                    uintptr
-	vdso_zx_futex_wait                          uintptr
-	vdso_zx_futex_wake                          uintptr
-	vdso_zx_futex_requeue                       uintptr
-	vdso_zx_port_create                         uintptr
-	vdso_zx_port_queue                          uintptr
-	vdso_zx_port_wait                           uintptr
-	vdso_zx_port_cancel                         uintptr
-	vdso_zx_timer_create                        uintptr
-	vdso_zx_timer_set                           uintptr
-	vdso_zx_timer_cancel                        uintptr
-	vdso_zx_vmo_create                          uintptr
-	vdso_zx_vmo_read                            uintptr
-	vdso_zx_vmo_write                           uintptr
-	vdso_zx_vmo_get_size                        uintptr
-	vdso_zx_vmo_set_size                        uintptr
-	vdso_zx_vmo_op_range                        uintptr
-	vdso_zx_vmo_clone                           uintptr
-	vdso_zx_vmo_set_cache_policy                uintptr
-	vdso_zx_vmo_replace_as_executable           uintptr
-	vdso_zx_vmar_allocate_old                   uintptr
-	vdso_zx_vmar_map_old                        uintptr
-	vdso_zx_vmar_protect_old                    uintptr
-	vdso_zx_vmar_allocate                       uintptr
-	vdso_zx_vmar_destroy                        uintptr
-	vdso_zx_vmar_map                            uintptr
-	vdso_zx_vmar_unmap                          uintptr
-	vdso_zx_vmar_protect                        uintptr
-	vdso_zx_cprng_draw_once                     uintptr
-	vdso_zx_cprng_draw                          uintptr
-	vdso_zx_cprng_add_entropy                   uintptr
-	vdso_zx_fifo_create                         uintptr
-	vdso_zx_fifo_read                           uintptr
-	vdso_zx_fifo_write                          uintptr
-	vdso_zx_profile_create                      uintptr
+	vdso_zx_clock_get uintptr
+	vdso_zx_clock_get_new uintptr
+	vdso_zx_clock_get_monotonic uintptr
+	vdso_zx_nanosleep uintptr
+	vdso_zx_ticks_get uintptr
+	vdso_zx_ticks_per_second uintptr
+	vdso_zx_deadline_after uintptr
+	vdso_zx_clock_adjust uintptr
+	vdso_zx_system_get_dcache_line_size uintptr
+	vdso_zx_system_get_num_cpus uintptr
+	vdso_zx_system_get_version uintptr
+	vdso_zx_system_get_physmem uintptr
+	vdso_zx_system_get_features uintptr
+	vdso_zx_cache_flush uintptr
+	vdso_zx_handle_close uintptr
+	vdso_zx_handle_close_many uintptr
+	vdso_zx_handle_duplicate uintptr
+	vdso_zx_handle_replace uintptr
+	vdso_zx_object_wait_one uintptr
+	vdso_zx_object_wait_many uintptr
+	vdso_zx_object_wait_async uintptr
+	vdso_zx_object_signal uintptr
+	vdso_zx_object_signal_peer uintptr
+	vdso_zx_object_get_property uintptr
+	vdso_zx_object_set_property uintptr
+	vdso_zx_object_set_cookie uintptr
+	vdso_zx_object_get_cookie uintptr
+	vdso_zx_object_get_info uintptr
+	vdso_zx_object_get_child uintptr
+	vdso_zx_object_set_profile uintptr
+	vdso_zx_channel_create uintptr
+	vdso_zx_channel_read uintptr
+	vdso_zx_channel_read_etc uintptr
+	vdso_zx_channel_write uintptr
+	vdso_zx_channel_call_noretry uintptr
+	vdso_zx_channel_call_finish uintptr
+	vdso_zx_channel_call uintptr
+	vdso_zx_socket_create uintptr
+	vdso_zx_socket_write uintptr
+	vdso_zx_socket_read uintptr
+	vdso_zx_socket_share uintptr
+	vdso_zx_socket_accept uintptr
+	vdso_zx_socket_shutdown uintptr
+	vdso_zx_thread_exit uintptr
+	vdso_zx_thread_create uintptr
+	vdso_zx_thread_start uintptr
+	vdso_zx_thread_read_state uintptr
+	vdso_zx_thread_write_state uintptr
+	vdso_zx_thread_set_priority uintptr
+	vdso_zx_process_exit uintptr
+	vdso_zx_process_create uintptr
+	vdso_zx_process_start uintptr
+	vdso_zx_process_read_memory uintptr
+	vdso_zx_process_write_memory uintptr
+	vdso_zx_job_create uintptr
+	vdso_zx_job_set_policy uintptr
+	vdso_zx_task_bind_exception_port uintptr
+	vdso_zx_task_resume uintptr
+	vdso_zx_task_suspend uintptr
+	vdso_zx_task_suspend_token uintptr
+	vdso_zx_task_resume_from_exception uintptr
+	vdso_zx_task_kill uintptr
+	vdso_zx_event_create uintptr
+	vdso_zx_eventpair_create uintptr
+	vdso_zx_futex_wait uintptr
+	vdso_zx_futex_wake uintptr
+	vdso_zx_futex_requeue uintptr
+	vdso_zx_futex_wait_deprecated uintptr
+	vdso_zx_futex_requeue_deprecated uintptr
+	vdso_zx_port_create uintptr
+	vdso_zx_port_queue uintptr
+	vdso_zx_port_wait uintptr
+	vdso_zx_port_cancel uintptr
+	vdso_zx_timer_create uintptr
+	vdso_zx_timer_set uintptr
+	vdso_zx_timer_cancel uintptr
+	vdso_zx_vmo_create uintptr
+	vdso_zx_vmo_read uintptr
+	vdso_zx_vmo_write uintptr
+	vdso_zx_vmo_get_size uintptr
+	vdso_zx_vmo_set_size uintptr
+	vdso_zx_vmo_op_range uintptr
+	vdso_zx_vmo_clone uintptr
+	vdso_zx_vmo_set_cache_policy uintptr
+	vdso_zx_vmo_replace_as_executable uintptr
+	vdso_zx_vmar_allocate_old uintptr
+	vdso_zx_vmar_map_old uintptr
+	vdso_zx_vmar_protect_old uintptr
+	vdso_zx_vmar_allocate uintptr
+	vdso_zx_vmar_destroy uintptr
+	vdso_zx_vmar_map uintptr
+	vdso_zx_vmar_unmap uintptr
+	vdso_zx_vmar_protect uintptr
+	vdso_zx_cprng_draw_once uintptr
+	vdso_zx_cprng_draw uintptr
+	vdso_zx_cprng_add_entropy uintptr
+	vdso_zx_fifo_create uintptr
+	vdso_zx_fifo_read uintptr
+	vdso_zx_fifo_write uintptr
+	vdso_zx_profile_create uintptr
 	vdso_zx_vmar_unmap_handle_close_thread_exit uintptr
 	vdso_zx_futex_wake_handle_close_thread_exit uintptr
-	vdso_zx_log_write                           uintptr
-	vdso_zx_log_read                            uintptr
-	vdso_zx_debuglog_create                     uintptr
-	vdso_zx_debuglog_write                      uintptr
-	vdso_zx_debuglog_read                       uintptr
-	vdso_zx_ktrace_read                         uintptr
-	vdso_zx_ktrace_control                      uintptr
-	vdso_zx_ktrace_write                        uintptr
-	vdso_zx_mtrace_control                      uintptr
-	vdso_zx_debug_read                          uintptr
-	vdso_zx_debug_write                         uintptr
-	vdso_zx_debug_send_command                  uintptr
-	vdso_zx_interrupt_create                    uintptr
-	vdso_zx_interrupt_bind                      uintptr
-	vdso_zx_interrupt_wait                      uintptr
-	vdso_zx_interrupt_destroy                   uintptr
-	vdso_zx_interrupt_ack                       uintptr
-	vdso_zx_interrupt_trigger                   uintptr
-	vdso_zx_interrupt_bind_vcpu                 uintptr
-	vdso_zx_ioports_request                     uintptr
-	vdso_zx_vmo_create_contiguous               uintptr
-	vdso_zx_vmo_create_physical                 uintptr
-	vdso_zx_iommu_create                        uintptr
-	vdso_zx_bti_create                          uintptr
-	vdso_zx_bti_pin                             uintptr
-	vdso_zx_bti_release_quarantine              uintptr
-	vdso_zx_pmt_unpin                           uintptr
-	vdso_zx_framebuffer_get_info                uintptr
-	vdso_zx_framebuffer_set_range               uintptr
-	vdso_zx_pc_firmware_tables                  uintptr
-	vdso_zx_smc_call                            uintptr
-	vdso_zx_resource_create                     uintptr
-	vdso_zx_system_mexec                        uintptr
-	vdso_zx_system_powerctl                     uintptr
+	vdso_zx_log_write uintptr
+	vdso_zx_log_read uintptr
+	vdso_zx_debuglog_create uintptr
+	vdso_zx_debuglog_write uintptr
+	vdso_zx_debuglog_read uintptr
+	vdso_zx_ktrace_read uintptr
+	vdso_zx_ktrace_control uintptr
+	vdso_zx_ktrace_write uintptr
+	vdso_zx_mtrace_control uintptr
+	vdso_zx_debug_read uintptr
+	vdso_zx_debug_write uintptr
+	vdso_zx_debug_send_command uintptr
+	vdso_zx_interrupt_create uintptr
+	vdso_zx_interrupt_bind uintptr
+	vdso_zx_interrupt_wait uintptr
+	vdso_zx_interrupt_destroy uintptr
+	vdso_zx_interrupt_ack uintptr
+	vdso_zx_interrupt_trigger uintptr
+	vdso_zx_interrupt_bind_vcpu uintptr
+	vdso_zx_ioports_request uintptr
+	vdso_zx_vmo_create_contiguous uintptr
+	vdso_zx_vmo_create_physical uintptr
+	vdso_zx_iommu_create uintptr
+	vdso_zx_bti_create uintptr
+	vdso_zx_bti_pin uintptr
+	vdso_zx_bti_release_quarantine uintptr
+	vdso_zx_pmt_unpin uintptr
+	vdso_zx_framebuffer_get_info uintptr
+	vdso_zx_framebuffer_set_range uintptr
+	vdso_zx_pc_firmware_tables uintptr
+	vdso_zx_smc_call uintptr
+	vdso_zx_resource_create uintptr
+	vdso_zx_system_mexec uintptr
+	vdso_zx_system_mexec_payload_get uintptr
+	vdso_zx_system_powerctl uintptr
 )

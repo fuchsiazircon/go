@@ -24,7 +24,7 @@ func futexsleep(addr *uint32, val uint32, ns int64) {
 	if ns < 0 {
 		deadline = zx.Time(zx.TimensecInfinite)
 	}
-	zx.Sys_futex_wait((*int)(unsafe.Pointer(addr)), int32(val), deadline)
+	zx.Sys_futex_wait_deprecated((*int)(unsafe.Pointer(addr)), int32(val), deadline)
 }
 
 //go:nosplit
