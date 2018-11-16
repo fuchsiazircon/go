@@ -591,11 +591,12 @@ TEXT ·Sys_eventpair_create(SB),NOSPLIT,$0-28
 	MOVW R0, ret+24(FP)
 	RET
 
-// func Sys_futex_wait(value_ptr *int, current_value int32, deadline Time) Status
+// func Sys_futex_wait(value_ptr *int, current_value int32, new_futex_owner Handle, deadline Time) Status
 TEXT ·Sys_futex_wait(SB),NOSPLIT,$0-28
 	MOVD value_ptr+0(FP), R0
 	MOVW current_value+8(FP), R1
-	MOVD deadline+16(FP), R2
+	MOVW new_futex_owner+12(FP), R2
+	MOVD deadline+16(FP), R3
 	BL vdso_zx_futex_wait(SB)
 	MOVW R0, ret+24(FP)
 	RET
@@ -608,35 +609,42 @@ TEXT ·Sys_futex_wake(SB),NOSPLIT,$0-20
 	MOVW R0, ret+16(FP)
 	RET
 
-// func Sys_futex_requeue(wake_ptr *int, wake_count uint32, current_value int32, requeue_ptr *int, requeue_count uint32) Status
+// func Sys_futex_requeue(wake_ptr *int, wake_count uint32, current_value int32, requeue_ptr *int, requeue_count uint32, new_requeue_owner Handle) Status
 TEXT ·Sys_futex_requeue(SB),NOSPLIT,$0-36
 	MOVD wake_ptr+0(FP), R0
 	MOVW wake_count+8(FP), R1
 	MOVW current_value+12(FP), R2
 	MOVD requeue_ptr+16(FP), R3
 	MOVW requeue_count+24(FP), R4
+	MOVW new_requeue_owner+28(FP), R5
 	BL vdso_zx_futex_requeue(SB)
 	MOVW R0, ret+32(FP)
 	RET
 
-// func Sys_futex_wait_deprecated(value_ptr *int, current_value int32, deadline Time) Status
-TEXT ·Sys_futex_wait_deprecated(SB),NOSPLIT,$0-28
+// func Sys_futex_wake_single_owner(value_ptr *int) Status
+TEXT ·Sys_futex_wake_single_owner(SB),NOSPLIT,$0-12
 	MOVD value_ptr+0(FP), R0
-	MOVW current_value+8(FP), R1
-	MOVD deadline+16(FP), R2
-	BL vdso_zx_futex_wait_deprecated(SB)
-	MOVW R0, ret+24(FP)
+	BL vdso_zx_futex_wake_single_owner(SB)
+	MOVW R0, ret+8(FP)
 	RET
 
-// func Sys_futex_requeue_deprecated(wake_ptr *int, wake_count uint32, current_value int32, requeue_ptr *int, requeue_count uint32) Status
-TEXT ·Sys_futex_requeue_deprecated(SB),NOSPLIT,$0-36
+// func Sys_futex_requeue_single_owner(wake_ptr *int, current_value int32, requeue_ptr *int, requeue_count uint32, new_requeue_owner Handle) Status
+TEXT ·Sys_futex_requeue_single_owner(SB),NOSPLIT,$0-36
 	MOVD wake_ptr+0(FP), R0
-	MOVW wake_count+8(FP), R1
-	MOVW current_value+12(FP), R2
-	MOVD requeue_ptr+16(FP), R3
-	MOVW requeue_count+24(FP), R4
-	BL vdso_zx_futex_requeue_deprecated(SB)
+	MOVW current_value+8(FP), R1
+	MOVD requeue_ptr+16(FP), R2
+	MOVW requeue_count+24(FP), R3
+	MOVW new_requeue_owner+28(FP), R4
+	BL vdso_zx_futex_requeue_single_owner(SB)
 	MOVW R0, ret+32(FP)
+	RET
+
+// func Sys_futex_get_owner(value_ptr *int, koid *uint64) Status
+TEXT ·Sys_futex_get_owner(SB),NOSPLIT,$0-20
+	MOVD value_ptr+0(FP), R0
+	MOVD koid+8(FP), R1
+	BL vdso_zx_futex_get_owner(SB)
+	MOVW R0, ret+16(FP)
 	RET
 
 // func Sys_port_create(options uint32, out *Handle) Status

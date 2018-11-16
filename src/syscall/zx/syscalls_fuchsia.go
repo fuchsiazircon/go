@@ -76,8 +76,9 @@ import "unsafe"
 //go:cgo_import_dynamic vdso_zx_futex_wait zx_futex_wait "libzircon.so"
 //go:cgo_import_dynamic vdso_zx_futex_wake zx_futex_wake "libzircon.so"
 //go:cgo_import_dynamic vdso_zx_futex_requeue zx_futex_requeue "libzircon.so"
-//go:cgo_import_dynamic vdso_zx_futex_wait_deprecated zx_futex_wait_deprecated "libzircon.so"
-//go:cgo_import_dynamic vdso_zx_futex_requeue_deprecated zx_futex_requeue_deprecated "libzircon.so"
+//go:cgo_import_dynamic vdso_zx_futex_wake_single_owner zx_futex_wake_single_owner "libzircon.so"
+//go:cgo_import_dynamic vdso_zx_futex_requeue_single_owner zx_futex_requeue_single_owner "libzircon.so"
+//go:cgo_import_dynamic vdso_zx_futex_get_owner zx_futex_get_owner "libzircon.so"
 //go:cgo_import_dynamic vdso_zx_port_create zx_port_create "libzircon.so"
 //go:cgo_import_dynamic vdso_zx_port_queue zx_port_queue "libzircon.so"
 //go:cgo_import_dynamic vdso_zx_port_wait zx_port_wait "libzircon.so"
@@ -213,8 +214,9 @@ import "unsafe"
 //go:linkname vdso_zx_futex_wait vdso_zx_futex_wait
 //go:linkname vdso_zx_futex_wake vdso_zx_futex_wake
 //go:linkname vdso_zx_futex_requeue vdso_zx_futex_requeue
-//go:linkname vdso_zx_futex_wait_deprecated vdso_zx_futex_wait_deprecated
-//go:linkname vdso_zx_futex_requeue_deprecated vdso_zx_futex_requeue_deprecated
+//go:linkname vdso_zx_futex_wake_single_owner vdso_zx_futex_wake_single_owner
+//go:linkname vdso_zx_futex_requeue_single_owner vdso_zx_futex_requeue_single_owner
+//go:linkname vdso_zx_futex_get_owner vdso_zx_futex_get_owner
 //go:linkname vdso_zx_port_create vdso_zx_port_create
 //go:linkname vdso_zx_port_queue vdso_zx_port_queue
 //go:linkname vdso_zx_port_wait vdso_zx_port_wait
@@ -351,8 +353,9 @@ var (
 	vdso_zx_futex_wait                          uintptr
 	vdso_zx_futex_wake                          uintptr
 	vdso_zx_futex_requeue                       uintptr
-	vdso_zx_futex_wait_deprecated               uintptr
-	vdso_zx_futex_requeue_deprecated            uintptr
+	vdso_zx_futex_wake_single_owner             uintptr
+	vdso_zx_futex_requeue_single_owner          uintptr
+	vdso_zx_futex_get_owner                     uintptr
 	vdso_zx_port_create                         uintptr
 	vdso_zx_port_queue                          uintptr
 	vdso_zx_port_wait                           uintptr
@@ -680,7 +683,7 @@ func Sys_eventpair_create(options uint32, out0 *Handle, out1 *Handle) Status
 
 //go:noescape
 //go:nosplit
-func Sys_futex_wait(value_ptr *int, current_value int32, deadline Time) Status
+func Sys_futex_wait(value_ptr *int, current_value int32, new_futex_owner Handle, deadline Time) Status
 
 //go:noescape
 //go:nosplit
@@ -688,15 +691,19 @@ func Sys_futex_wake(value_ptr *int, count uint32) Status
 
 //go:noescape
 //go:nosplit
-func Sys_futex_requeue(wake_ptr *int, wake_count uint32, current_value int32, requeue_ptr *int, requeue_count uint32) Status
+func Sys_futex_requeue(wake_ptr *int, wake_count uint32, current_value int32, requeue_ptr *int, requeue_count uint32, new_requeue_owner Handle) Status
 
 //go:noescape
 //go:nosplit
-func Sys_futex_wait_deprecated(value_ptr *int, current_value int32, deadline Time) Status
+func Sys_futex_wake_single_owner(value_ptr *int) Status
 
 //go:noescape
 //go:nosplit
-func Sys_futex_requeue_deprecated(wake_ptr *int, wake_count uint32, current_value int32, requeue_ptr *int, requeue_count uint32) Status
+func Sys_futex_requeue_single_owner(wake_ptr *int, current_value int32, requeue_ptr *int, requeue_count uint32, new_requeue_owner Handle) Status
+
+//go:noescape
+//go:nosplit
+func Sys_futex_get_owner(value_ptr *int, koid *uint64) Status
 
 //go:noescape
 //go:nosplit
