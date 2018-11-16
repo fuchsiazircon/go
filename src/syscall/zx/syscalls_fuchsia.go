@@ -267,7 +267,7 @@ func Sys_eventpair_create(options uint32, out0 *Handle, out1 *Handle) Status
 
 //go:noescape
 //go:nosplit
-func Sys_futex_wait(value_ptr *int, current_value int32, deadline Time) Status
+func Sys_futex_wait(value_ptr *int, current_value int32, new_futex_owner Handle, deadline Time) Status
 
 //go:noescape
 //go:nosplit
@@ -275,15 +275,19 @@ func Sys_futex_wake(value_ptr *int, count uint32) Status
 
 //go:noescape
 //go:nosplit
-func Sys_futex_requeue(wake_ptr *int, wake_count uint32, current_value int32, requeue_ptr *int, requeue_count uint32) Status
+func Sys_futex_requeue(wake_ptr *int, wake_count uint32, current_value int32, requeue_ptr *int, requeue_count uint32, new_requeue_owner Handle) Status
 
 //go:noescape
 //go:nosplit
-func Sys_futex_wait_deprecated(value_ptr *int, current_value int32, deadline Time) Status
+func Sys_futex_wake_single_owner(value_ptr *int) Status
 
 //go:noescape
 //go:nosplit
-func Sys_futex_requeue_deprecated(wake_ptr *int, wake_count uint32, current_value int32, requeue_ptr *int, requeue_count uint32) Status
+func Sys_futex_requeue_single_owner(wake_ptr *int, current_value int32, requeue_ptr *int, requeue_count uint32, new_requeue_owner Handle) Status
+
+//go:noescape
+//go:nosplit
+func Sys_futex_get_owner(value_ptr *int, koid *uint64) Status
 
 //go:noescape
 //go:nosplit
