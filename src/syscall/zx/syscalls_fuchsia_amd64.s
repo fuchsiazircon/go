@@ -446,6 +446,15 @@ TEXT ·sys_socket_accept(SB),NOSPLIT,$0-20
 	MOVL AX, ret+16(FP)
 	RET
 
+// func Sys_socket_shutdown(handle Handle, options uint32) Status
+TEXT ·Sys_socket_shutdown(SB),NOSPLIT,$0-12
+	MOVL handle+0(FP), DI
+	MOVL options+4(FP), SI
+	MOVQ vdso_zx_socket_shutdown(SB), AX
+	CALL AX
+	MOVL AX, ret+8(FP)
+	RET
+
 // func Sys_thread_exit()
 TEXT ·Sys_thread_exit(SB),NOSPLIT,$0-0
 	MOVQ vdso_zx_thread_exit(SB), AX
@@ -1233,6 +1242,16 @@ TEXT ·Sys_interrupt_trigger(SB),NOSPLIT,$0-20
 	MOVL options+4(FP), SI
 	MOVQ timestamp+8(FP), DX
 	MOVQ vdso_zx_interrupt_trigger(SB), AX
+	CALL AX
+	MOVL AX, ret+16(FP)
+	RET
+
+// func Sys_interrupt_bind_vcpu(handle Handle, vcpu Handle, options uint32) Status
+TEXT ·Sys_interrupt_bind_vcpu(SB),NOSPLIT,$0-20
+	MOVL handle+0(FP), DI
+	MOVL vcpu+4(FP), SI
+	MOVL options+8(FP), DX
+	MOVQ vdso_zx_interrupt_bind_vcpu(SB), AX
 	CALL AX
 	MOVL AX, ret+16(FP)
 	RET

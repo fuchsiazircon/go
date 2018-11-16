@@ -51,6 +51,7 @@ import "unsafe"
 //go:cgo_import_dynamic vdso_zx_socket_read zx_socket_read "libzircon.so"
 //go:cgo_import_dynamic vdso_zx_socket_share zx_socket_share "libzircon.so"
 //go:cgo_import_dynamic vdso_zx_socket_accept zx_socket_accept "libzircon.so"
+//go:cgo_import_dynamic vdso_zx_socket_shutdown zx_socket_shutdown "libzircon.so"
 //go:cgo_import_dynamic vdso_zx_thread_exit zx_thread_exit "libzircon.so"
 //go:cgo_import_dynamic vdso_zx_thread_create zx_thread_create "libzircon.so"
 //go:cgo_import_dynamic vdso_zx_thread_start zx_thread_start "libzircon.so"
@@ -126,6 +127,7 @@ import "unsafe"
 //go:cgo_import_dynamic vdso_zx_interrupt_destroy zx_interrupt_destroy "libzircon.so"
 //go:cgo_import_dynamic vdso_zx_interrupt_ack zx_interrupt_ack "libzircon.so"
 //go:cgo_import_dynamic vdso_zx_interrupt_trigger zx_interrupt_trigger "libzircon.so"
+//go:cgo_import_dynamic vdso_zx_interrupt_bind_vcpu zx_interrupt_bind_vcpu "libzircon.so"
 //go:cgo_import_dynamic vdso_zx_ioports_request zx_ioports_request "libzircon.so"
 //go:cgo_import_dynamic vdso_zx_vmo_create_contiguous zx_vmo_create_contiguous "libzircon.so"
 //go:cgo_import_dynamic vdso_zx_vmo_create_physical zx_vmo_create_physical "libzircon.so"
@@ -184,6 +186,7 @@ import "unsafe"
 //go:linkname vdso_zx_socket_read vdso_zx_socket_read
 //go:linkname vdso_zx_socket_share vdso_zx_socket_share
 //go:linkname vdso_zx_socket_accept vdso_zx_socket_accept
+//go:linkname vdso_zx_socket_shutdown vdso_zx_socket_shutdown
 //go:linkname vdso_zx_thread_exit vdso_zx_thread_exit
 //go:linkname vdso_zx_thread_create vdso_zx_thread_create
 //go:linkname vdso_zx_thread_start vdso_zx_thread_start
@@ -259,6 +262,7 @@ import "unsafe"
 //go:linkname vdso_zx_interrupt_destroy vdso_zx_interrupt_destroy
 //go:linkname vdso_zx_interrupt_ack vdso_zx_interrupt_ack
 //go:linkname vdso_zx_interrupt_trigger vdso_zx_interrupt_trigger
+//go:linkname vdso_zx_interrupt_bind_vcpu vdso_zx_interrupt_bind_vcpu
 //go:linkname vdso_zx_ioports_request vdso_zx_ioports_request
 //go:linkname vdso_zx_vmo_create_contiguous vdso_zx_vmo_create_contiguous
 //go:linkname vdso_zx_vmo_create_physical vdso_zx_vmo_create_physical
@@ -318,6 +322,7 @@ var (
 	vdso_zx_socket_read                         uintptr
 	vdso_zx_socket_share                        uintptr
 	vdso_zx_socket_accept                       uintptr
+	vdso_zx_socket_shutdown                     uintptr
 	vdso_zx_thread_exit                         uintptr
 	vdso_zx_thread_create                       uintptr
 	vdso_zx_thread_start                        uintptr
@@ -393,6 +398,7 @@ var (
 	vdso_zx_interrupt_destroy                   uintptr
 	vdso_zx_interrupt_ack                       uintptr
 	vdso_zx_interrupt_trigger                   uintptr
+	vdso_zx_interrupt_bind_vcpu                 uintptr
 	vdso_zx_ioports_request                     uintptr
 	vdso_zx_vmo_create_contiguous               uintptr
 	vdso_zx_vmo_create_physical                 uintptr
@@ -577,6 +583,10 @@ func sys_socket_share(handle Handle, socket_to_share Handle) Status
 //go:noescape
 //go:nosplit
 func sys_socket_accept(handle Handle, out_socket *Handle) Status
+
+//go:noescape
+//go:nosplit
+func Sys_socket_shutdown(handle Handle, options uint32) Status
 
 //go:noescape
 //go:nosplit
@@ -877,6 +887,10 @@ func Sys_interrupt_ack(handle Handle) Status
 //go:noescape
 //go:nosplit
 func Sys_interrupt_trigger(handle Handle, options uint32, timestamp Time) Status
+
+//go:noescape
+//go:nosplit
+func Sys_interrupt_bind_vcpu(handle Handle, vcpu Handle, options uint32) Status
 
 //go:noescape
 //go:nosplit

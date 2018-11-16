@@ -69,6 +69,14 @@ func (s *Socket) Write(data []byte, flags uint32) (n int, err error) {
 	return int(actual), nil
 }
 
+func (s *Socket) Shutdown(flags uint32) (err error) {
+	status := sys_socket_shutdown(Handle(*s), flags)
+	if status != ErrOk {
+		return Error{Status: status, Text: "zx.Socket.Write"}
+	}
+	return nil
+}
+
 func (s *Socket) Share(h Handle) error {
 	if status := sys_socket_share(Handle(*s), h); status != ErrOk {
 		return Error{Status: status, Text: "zx.Socket.Share"}
