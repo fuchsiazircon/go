@@ -835,6 +835,32 @@ TEXT runtime·vdsoCall_zx_futex_requeue(SB),NOSPLIT,$0-36
 	MOVL AX, ret+32(FP)
 	RET
 
+// func vdsoCall_zx_futex_wait_deprecated(value_ptr unsafe.Pointer, current_value int32, deadline int64) int32
+TEXT runtime·vdsoCall_zx_futex_wait_deprecated(SB),NOSPLIT,$0-28
+	GO_ARGS
+	NO_LOCAL_POINTERS
+	MOVQ value_ptr+0(FP), DI
+	MOVL current_value+8(FP), SI
+	MOVQ deadline+16(FP), DX
+	MOVQ vdso_zx_futex_wait_deprecated(SB), AX
+	CALL AX
+	MOVL AX, ret+24(FP)
+	RET
+
+// func vdsoCall_zx_futex_requeue_deprecated(wake_ptr unsafe.Pointer, wake_count uint32, current_value int32, requeue_ptr unsafe.Pointer, requeue_count uint32) int32
+TEXT runtime·vdsoCall_zx_futex_requeue_deprecated(SB),NOSPLIT,$0-36
+	GO_ARGS
+	NO_LOCAL_POINTERS
+	MOVQ wake_ptr+0(FP), DI
+	MOVL wake_count+8(FP), SI
+	MOVL current_value+12(FP), DX
+	MOVQ requeue_ptr+16(FP), CX
+	MOVL requeue_count+24(FP), R8
+	MOVQ vdso_zx_futex_requeue_deprecated(SB), AX
+	CALL AX
+	MOVL AX, ret+32(FP)
+	RET
+
 // func vdsoCall_zx_port_create(options uint32, out unsafe.Pointer) int32
 TEXT runtime·vdsoCall_zx_port_create(SB),NOSPLIT,$0-20
 	GO_ARGS
@@ -1694,6 +1720,18 @@ TEXT runtime·vdsoCall_zx_system_mexec(SB),NOSPLIT,$0-20
 	MOVQ vdso_zx_system_mexec(SB), AX
 	CALL AX
 	MOVL AX, ret+16(FP)
+	RET
+
+// func vdsoCall_zx_system_mexec_payload_get(resource uint32, buffer unsafe.Pointer, buffer_size uint) int32
+TEXT runtime·vdsoCall_zx_system_mexec_payload_get(SB),NOSPLIT,$0-28
+	GO_ARGS
+	NO_LOCAL_POINTERS
+	MOVL resource+0(FP), DI
+	MOVQ buffer+8(FP), SI
+	MOVQ buffer_size+16(FP), DX
+	MOVQ vdso_zx_system_mexec_payload_get(SB), AX
+	CALL AX
+	MOVL AX, ret+24(FP)
 	RET
 
 // func vdsoCall_zx_system_powerctl(resource uint32, cmd uint32, arg unsafe.Pointer) int32

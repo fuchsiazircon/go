@@ -267,15 +267,23 @@ func Sys_eventpair_create(options uint32, out0 *Handle, out1 *Handle) Status
 
 //go:noescape
 //go:nosplit
-func Sys_futex_wait(value_ptr *int, current_value int32, deadline Time) Status
+func Sys_futex_wait(value_ptr *int32, current_value int32, deadline Time) Status
 
 //go:noescape
 //go:nosplit
-func Sys_futex_wake(value_ptr *int, count uint32) Status
+func Sys_futex_wake(value_ptr *int32, count uint32) Status
 
 //go:noescape
 //go:nosplit
-func Sys_futex_requeue(wake_ptr *int, wake_count uint32, current_value int32, requeue_ptr *int, requeue_count uint32) Status
+func Sys_futex_requeue(wake_ptr *int32, wake_count uint32, current_value int32, requeue_ptr *int32, requeue_count uint32) Status
+
+//go:noescape
+//go:nosplit
+func Sys_futex_wait_deprecated(value_ptr *int32, current_value int32, deadline Time) Status
+
+//go:noescape
+//go:nosplit
+func Sys_futex_requeue_deprecated(wake_ptr *int32, wake_count uint32, current_value int32, requeue_ptr *int32, requeue_count uint32) Status
 
 //go:noescape
 //go:nosplit
@@ -407,7 +415,7 @@ func Sys_vmar_unmap_handle_close_thread_exit(vmar_handle Handle, addr Vaddr, siz
 
 //go:noescape
 //go:nosplit
-func Sys_futex_wake_handle_close_thread_exit(value_ptr *int, count uint32, new_value int32, handle Handle)
+func Sys_futex_wake_handle_close_thread_exit(value_ptr *int32, count uint32, new_value int32, handle Handle)
 
 //go:noescape
 //go:nosplit
@@ -540,6 +548,10 @@ func Sys_resource_create(parent_rsrc Handle, options uint32, base uint64, size u
 //go:noescape
 //go:nosplit
 func Sys_system_mexec(resource Handle, kernel Handle, bootimage Handle) Status
+
+//go:noescape
+//go:nosplit
+func Sys_system_mexec_payload_get(resource Handle, buffer unsafe.Pointer, buffer_size uint) Status
 
 //go:noescape
 //go:nosplit
