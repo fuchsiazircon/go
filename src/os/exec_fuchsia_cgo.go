@@ -156,7 +156,7 @@ func fdioStartProcess(name string, argv []string, attr *ProcAttr) (zx.Handle, er
 	var errmsg [C.FDIO_SPAWN_ERR_MSG_MAX_LENGTH]C.char
 	status := zx.Status(C.fdio_spawn_etc(
 		C.ZX_HANDLE_INVALID,
-		C.FDIO_SPAWN_CLONE_JOB|C.FDIO_SPAWN_CLONE_LDSVC|C.FDIO_SPAWN_CLONE_NAMESPACE, // TODO(mdempsky): Flags.
+		C.FDIO_SPAWN_CLONE_JOB|C.FDIO_SPAWN_DEFAULT_LDSVC|C.FDIO_SPAWN_CLONE_NAMESPACE, // TODO(mdempsky): Flags.
 		nameC,
 		&argvC[0],
 		&envC[0],
