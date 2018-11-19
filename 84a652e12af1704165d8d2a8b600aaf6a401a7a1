@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "01577d69_b0aac1a8",
+        "filename": "regen-fidl",
+        "patchSetId": 6
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 30935
+      },
+      "writtenOn": "2018-11-19T22:28:03Z",
+      "side": 1,
+      "message": "I\u0027d change it, but it doesn\u0027t seem to matter enough to eat another CQ cycle.",
+      "parentUuid": "76060dd7_b6cdce9d",
+      "revId": "84a652e12af1704165d8d2a8b600aaf6a401a7a1",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "978dce4d_9e45401a",
         "filename": "regen-fidl",
         "patchSetId": 6
@@ -33,6 +51,24 @@
       "revId": "84a652e12af1704165d8d2a8b600aaf6a401a7a1",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c48710a2_d15765a4",
+        "filename": "regen-fidl",
+        "patchSetId": 6
+      },
+      "lineNbr": 3,
+      "author": {
+        "id": 30935
+      },
+      "writtenOn": "2018-11-19T22:28:03Z",
+      "side": 1,
+      "message": "I\u0027m pretty sure the same is true of this script; it makes no assumptions about where you run it from...?",
+      "parentUuid": "978dce4d_9e45401a",
+      "revId": "84a652e12af1704165d8d2a8b600aaf6a401a7a1",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
     }
   ]
 }
