@@ -58,6 +58,7 @@ var vdsoSymbolKeys = []vdsoSymbolKey{
 	{"_zx_socket_read", 0xb5443cd9, &vdso_zx_socket_read},
 	{"_zx_socket_share", 0x5ddf97d0, &vdso_zx_socket_share},
 	{"_zx_socket_accept", 0xef7c1f4d, &vdso_zx_socket_accept},
+	{"_zx_socket_shutdown", 0x78afef9, &vdso_zx_socket_shutdown},
 	{"_zx_thread_exit", 0xed44fe6, &vdso_zx_thread_exit},
 	{"_zx_thread_create", 0x100e8a20, &vdso_zx_thread_create},
 	{"_zx_thread_start", 0xea59505a, &vdso_zx_thread_start},
@@ -133,6 +134,7 @@ var vdsoSymbolKeys = []vdsoSymbolKey{
 	{"_zx_interrupt_destroy", 0x2cb5724b, &vdso_zx_interrupt_destroy},
 	{"_zx_interrupt_ack", 0x3b390f10, &vdso_zx_interrupt_ack},
 	{"_zx_interrupt_trigger", 0x19f00875, &vdso_zx_interrupt_trigger},
+	{"_zx_interrupt_bind_vcpu", 0x505f9f1b, &vdso_zx_interrupt_bind_vcpu},
 	{"_zx_ioports_request", 0xb8f1c0ad, &vdso_zx_ioports_request},
 	{"_zx_vmo_create_contiguous", 0x466a8289, &vdso_zx_vmo_create_contiguous},
 	{"_zx_vmo_create_physical", 0x659677b6, &vdso_zx_vmo_create_physical},
@@ -192,6 +194,7 @@ var vdsoSymbolKeys = []vdsoSymbolKey{
 //go:cgo_import_dynamic vdso_zx_socket_read _zx_socket_read
 //go:cgo_import_dynamic vdso_zx_socket_share _zx_socket_share
 //go:cgo_import_dynamic vdso_zx_socket_accept _zx_socket_accept
+//go:cgo_import_dynamic vdso_zx_socket_shutdown _zx_socket_shutdown
 //go:cgo_import_dynamic vdso_zx_thread_exit _zx_thread_exit
 //go:cgo_import_dynamic vdso_zx_thread_create _zx_thread_create
 //go:cgo_import_dynamic vdso_zx_thread_start _zx_thread_start
@@ -267,6 +270,7 @@ var vdsoSymbolKeys = []vdsoSymbolKey{
 //go:cgo_import_dynamic vdso_zx_interrupt_destroy _zx_interrupt_destroy
 //go:cgo_import_dynamic vdso_zx_interrupt_ack _zx_interrupt_ack
 //go:cgo_import_dynamic vdso_zx_interrupt_trigger _zx_interrupt_trigger
+//go:cgo_import_dynamic vdso_zx_interrupt_bind_vcpu _zx_interrupt_bind_vcpu
 //go:cgo_import_dynamic vdso_zx_ioports_request _zx_ioports_request
 //go:cgo_import_dynamic vdso_zx_vmo_create_contiguous _zx_vmo_create_contiguous
 //go:cgo_import_dynamic vdso_zx_vmo_create_physical _zx_vmo_create_physical
@@ -325,6 +329,7 @@ var vdsoSymbolKeys = []vdsoSymbolKey{
 //go:linkname vdso_zx_socket_read vdso_zx_socket_read
 //go:linkname vdso_zx_socket_share vdso_zx_socket_share
 //go:linkname vdso_zx_socket_accept vdso_zx_socket_accept
+//go:linkname vdso_zx_socket_shutdown vdso_zx_socket_shutdown
 //go:linkname vdso_zx_thread_exit vdso_zx_thread_exit
 //go:linkname vdso_zx_thread_create vdso_zx_thread_create
 //go:linkname vdso_zx_thread_start vdso_zx_thread_start
@@ -400,6 +405,7 @@ var vdsoSymbolKeys = []vdsoSymbolKey{
 //go:linkname vdso_zx_interrupt_destroy vdso_zx_interrupt_destroy
 //go:linkname vdso_zx_interrupt_ack vdso_zx_interrupt_ack
 //go:linkname vdso_zx_interrupt_trigger vdso_zx_interrupt_trigger
+//go:linkname vdso_zx_interrupt_bind_vcpu vdso_zx_interrupt_bind_vcpu
 //go:linkname vdso_zx_ioports_request vdso_zx_ioports_request
 //go:linkname vdso_zx_vmo_create_contiguous vdso_zx_vmo_create_contiguous
 //go:linkname vdso_zx_vmo_create_physical vdso_zx_vmo_create_physical
@@ -583,6 +589,10 @@ func vdsoCall_zx_socket_share(handle uint32, socket_to_share uint32) int32
 //go:noescape
 //go:nosplit
 func vdsoCall_zx_socket_accept(handle uint32, out_socket unsafe.Pointer) int32
+
+//go:noescape
+//go:nosplit
+func vdsoCall_zx_socket_shutdown(handle uint32, options uint32) int32
 
 //go:noescape
 //go:nosplit
@@ -886,6 +896,10 @@ func vdsoCall_zx_interrupt_trigger(handle uint32, options uint32, timestamp int6
 
 //go:noescape
 //go:nosplit
+func vdsoCall_zx_interrupt_bind_vcpu(handle uint32, vcpu uint32, options uint32) int32
+
+//go:noescape
+//go:nosplit
 func vdsoCall_zx_ioports_request(resource uint32, io_addr uint16, len uint32) int32
 
 //go:noescape
@@ -987,6 +1001,7 @@ var (
 	vdso_zx_socket_read                         uintptr
 	vdso_zx_socket_share                        uintptr
 	vdso_zx_socket_accept                       uintptr
+	vdso_zx_socket_shutdown                     uintptr
 	vdso_zx_thread_exit                         uintptr
 	vdso_zx_thread_create                       uintptr
 	vdso_zx_thread_start                        uintptr
@@ -1062,6 +1077,7 @@ var (
 	vdso_zx_interrupt_destroy                   uintptr
 	vdso_zx_interrupt_ack                       uintptr
 	vdso_zx_interrupt_trigger                   uintptr
+	vdso_zx_interrupt_bind_vcpu                 uintptr
 	vdso_zx_ioports_request                     uintptr
 	vdso_zx_vmo_create_contiguous               uintptr
 	vdso_zx_vmo_create_physical                 uintptr

@@ -179,6 +179,10 @@ func sys_socket_accept(handle Handle, out_socket *Handle) Status
 
 //go:noescape
 //go:nosplit
+func Sys_socket_shutdown(handle Handle, options uint32) Status
+
+//go:noescape
+//go:nosplit
 func Sys_thread_exit()
 
 //go:noescape
@@ -479,6 +483,10 @@ func Sys_interrupt_trigger(handle Handle, options uint32, timestamp Time) Status
 
 //go:noescape
 //go:nosplit
+func Sys_interrupt_bind_vcpu(handle Handle, vcpu Handle, options uint32) Status
+
+//go:noescape
+//go:nosplit
 func Sys_ioports_request(resource Handle, io_addr uint16, len uint32) Status
 
 //go:noescape
@@ -536,4 +544,3 @@ func Sys_system_mexec(resource Handle, kernel Handle, bootimage Handle) Status
 //go:noescape
 //go:nosplit
 func Sys_system_powerctl(resource Handle, cmd uint32, arg *int) Status
-

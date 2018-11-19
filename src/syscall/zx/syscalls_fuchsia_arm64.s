@@ -174,6 +174,10 @@ TEXT ·sys_socket_share(SB),NOSPLIT,$0
 TEXT ·sys_socket_accept(SB),NOSPLIT,$0
 	JMP runtime·vdsoCall_zx_socket_accept(SB)
 
+// func Sys_socket_shutdown(handle Handle, options uint32) Status
+TEXT ·Sys_socket_shutdown(SB),NOSPLIT,$0
+	JMP runtime·vdsoCall_zx_socket_shutdown(SB)
+
 // func Sys_thread_exit()
 TEXT ·Sys_thread_exit(SB),NOSPLIT,$0
 	JMP runtime·vdsoCall_zx_thread_exit(SB)
@@ -473,6 +477,10 @@ TEXT ·Sys_interrupt_ack(SB),NOSPLIT,$0
 // func Sys_interrupt_trigger(handle Handle, options uint32, timestamp Time) Status
 TEXT ·Sys_interrupt_trigger(SB),NOSPLIT,$0
 	JMP runtime·vdsoCall_zx_interrupt_trigger(SB)
+
+// func Sys_interrupt_bind_vcpu(handle Handle, vcpu Handle, options uint32) Status
+TEXT ·Sys_interrupt_bind_vcpu(SB),NOSPLIT,$0
+	JMP runtime·vdsoCall_zx_interrupt_bind_vcpu(SB)
 
 // func Sys_ioports_request(resource Handle, io_addr uint16, len uint32) Status
 TEXT ·Sys_ioports_request(SB),NOSPLIT,$0
