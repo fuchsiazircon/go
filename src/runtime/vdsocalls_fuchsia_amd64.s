@@ -531,6 +531,17 @@ TEXT runtime·vdsoCall_zx_socket_accept(SB),NOSPLIT,$0-20
 	MOVL AX, ret+16(FP)
 	RET
 
+// func vdsoCall_zx_socket_shutdown(handle uint32, options uint32) int32
+TEXT runtime·vdsoCall_zx_socket_shutdown(SB),NOSPLIT,$0-12
+	GO_ARGS
+	NO_LOCAL_POINTERS
+	MOVL handle+0(FP), DI
+	MOVL options+4(FP), SI
+	MOVQ vdso_zx_socket_shutdown(SB), AX
+	CALL AX
+	MOVL AX, ret+8(FP)
+	RET
+
 // func vdsoCall_zx_thread_exit()
 TEXT runtime·vdsoCall_zx_thread_exit(SB),NOSPLIT,$0-0
 	GO_ARGS
@@ -1468,6 +1479,18 @@ TEXT runtime·vdsoCall_zx_interrupt_trigger(SB),NOSPLIT,$0-20
 	MOVL options+4(FP), SI
 	MOVQ timestamp+8(FP), DX
 	MOVQ vdso_zx_interrupt_trigger(SB), AX
+	CALL AX
+	MOVL AX, ret+16(FP)
+	RET
+
+// func vdsoCall_zx_interrupt_bind_vcpu(handle uint32, vcpu uint32, options uint32) int32
+TEXT runtime·vdsoCall_zx_interrupt_bind_vcpu(SB),NOSPLIT,$0-20
+	GO_ARGS
+	NO_LOCAL_POINTERS
+	MOVL handle+0(FP), DI
+	MOVL vcpu+4(FP), SI
+	MOVL options+8(FP), DX
+	MOVQ vdso_zx_interrupt_bind_vcpu(SB), AX
 	CALL AX
 	MOVL AX, ret+16(FP)
 	RET
