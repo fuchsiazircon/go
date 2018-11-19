@@ -90,6 +90,14 @@ func (s *Socket) Close() error {
 	return err
 }
 
+func (s *Socket) Shutdown(flags uint32) (err error) {
+	status := Sys_socket_shutdown(Handle(*s), flags)
+	if status != ErrOk {
+		return Error{Status: status, Text: "zx.Socket.Shutdown"}
+	}
+	return nil
+}
+
 func NewSocket(flags uint32) (s0, s1 Socket, err error) {
 	var h0, h1 Handle
 	if status := sys_socket_create(flags, &h0, &h1); status != ErrOk {
