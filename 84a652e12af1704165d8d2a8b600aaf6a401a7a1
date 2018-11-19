@@ -69,6 +69,24 @@
       "revId": "84a652e12af1704165d8d2a8b600aaf6a401a7a1",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "629dc979_5c16313a",
+        "filename": "regen-fidl",
+        "patchSetId": 6
+      },
+      "lineNbr": 3,
+      "author": {
+        "id": 31168
+      },
+      "writtenOn": "2018-11-19T22:29:52Z",
+      "side": 1,
+      "message": "Ack!",
+      "parentUuid": "c48710a2_d15765a4",
+      "revId": "84a652e12af1704165d8d2a8b600aaf6a401a7a1",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
     }
   ]
 }
