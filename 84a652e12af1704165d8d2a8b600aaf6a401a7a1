@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "76060dd7_b6cdce9d",
+        "filename": "regen-fidl",
+        "patchSetId": 6
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 31168
+      },
+      "writtenOn": "2018-11-19T22:26:02Z",
+      "side": 1,
+      "message": "regen.sh?",
+      "revId": "84a652e12af1704165d8d2a8b600aaf6a401a7a1",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "978dce4d_9e45401a",
+        "filename": "regen-fidl",
+        "patchSetId": 6
+      },
+      "lineNbr": 3,
+      "author": {
+        "id": 31168
+      },
+      "writtenOn": "2018-11-19T22:26:02Z",
+      "side": 1,
+      "message": "Can you follow what is done here: https://fuchsia.googlesource.com/garnet/+/master/go/src/fidl/compiler/backend/typestest/regen.sh\n\nThis regen.sh can be ran from anywhere, and still be safe.\n\nAlso totally fine to respond \"nah, captured by the TODO(pascallouis)!\"",
+      "revId": "84a652e12af1704165d8d2a8b600aaf6a401a7a1",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    }
+  ]
+}
