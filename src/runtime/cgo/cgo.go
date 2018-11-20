@@ -22,9 +22,12 @@ package cgo
 #cgo netbsd LDFLAGS: -lpthread
 #cgo openbsd LDFLAGS: -lpthread
 
-#cgo CFLAGS: -Wall -Werror
+#cgo !darwin CFLAGS: -Wall -Werror
+#cgo darwin CFLAGS: -Wall -Wno-unused-command-line-argument -Werror
 
 #cgo solaris CPPFLAGS: -D_POSIX_PTHREAD_SEMANTICS
 
 */
 import "C"
+
+// TODO(INTK-705): Remove darwin CFLAGS hack when we figure out the cause of these failures on Mac
