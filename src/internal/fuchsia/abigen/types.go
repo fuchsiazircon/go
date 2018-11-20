@@ -75,7 +75,7 @@ var sysTypeNames = map[string]SysTypeName{
 	"zx_duration_t":            zxDuration, // uint64_t nanoseconds
 	"zx_koid_t":                zxKOID,
 	"zx_handle_t":              zxHandle, // int32_t
-	"zx_futex_t":               zxInt,
+	"zx_futex_t":               zxInt32,
 	"zx_signals_t":             zxSignals,
 	"zx_signals_state_t":       zxSignalsState,
 	"zx_wait_item_t":           zxWaitItem,
@@ -198,7 +198,7 @@ func (t SysType) goType() string {
 	case zxDuration:
 		return "Duration"
 	case zxKOID:
-		return "Koid"
+		return "uint64"
 	case zxHandle:
 		return "Handle"
 	case zxSignals:
