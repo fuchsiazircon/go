@@ -160,6 +160,9 @@ needtls:
 	// skip TLS setup on Darwin
 	JMP ok
 #endif
+#ifdef GOOS_fuchsia
+	// TODO(dhobsd): Fuchsia needs thread handle.
+#endif
 
 	LEAQ    runtime·m0+m_tls(SB), DI
 	CALL    runtime·settls(SB)
