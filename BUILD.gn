@@ -106,6 +106,10 @@ go_test("go_net_test") {
   gopackage = "net"
 }
 
+go_test("go_pprof_test") {
+  gopackage = "runtime/pprof"
+}
+
 package("go_stdlib_tests") {
   testonly = true
 
@@ -115,6 +119,7 @@ package("go_stdlib_tests") {
     ":go_os_test",
     ":go_net_test",
     ":go_zxwait_test",
+    ":go_pprof_test",
   ]
 
   tests = [
@@ -132,6 +137,9 @@ package("go_stdlib_tests") {
     },
     {
       name = "go_zxwait_test"
+    },
+    {
+      name = "go_pprof_test"
     },
   ]
 }
