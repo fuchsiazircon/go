@@ -8,8 +8,12 @@
 #include "libcgo.h"
 
 #include <stdlib.h>
+#include <pthread.h>
+
 #include <zircon/process.h>
 #include <zircon/processargs.h>
+#include <zircon/threads.h>
+
 #include <lib/fdio/io.h>
 #include <lib/fdio/namespace.h>
 #include <lib/fdio/util.h>
@@ -77,4 +81,12 @@ x_cgo_get_initial_handles(struct fdio_init *handles)
 		handles->rootNSHandles = rootNS->handle;
 		handles->rootNSPaths = (char**)rootNS->path;
 	}
+}
+
+void
+x_cgo_get_thread_self_handle(zx_handle_t *h)
+{
+	// N.B.: libc currently (and probably always will) share the same type for
+	// C11 threads and pthreads.
+	*h = thrd_get_zx_handle(pthread_self());
 }

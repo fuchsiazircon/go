@@ -5,6 +5,7 @@
 package runtime
 
 import (
+	"runtime/internal/atomic"
 	"syscall/zx"
 	"unsafe"
 )
@@ -77,9 +78,17 @@ func parseRootNS() {
 }
 
 // Filled in by runtime/cgo when linked into binary.
-var _cgo_get_initial_handles unsafe.Pointer // pointer to C function
 
+var (
+	_cgo_get_initial_handles    unsafe.Pointer
+	_cgo_get_thread_self_handle unsafe.Pointer
+)
+
+//go:nosplit
 func minit() {
+	var h zx.Handle
+	asmcgocall(_cgo_get_thread_self_handle, unsafe.Pointer(&h))
+	atomic.Storeuintptr(&getg().m.thread, uintptr(h))
 }
 
 //go:nosplit
@@ -144,6 +153,8 @@ func newosproc(mp *m) {
 		println("runtime: newosproc zx.Sys_thread_create failed:", h)
 		exit(2)
 	}
+
+	mp.thread = uintptr(h)
 
 	status = zx.Sys_thread_start(h, zx.Vaddr(funcPC(threadinit)), zx.Vaddr(stk), uintptr(unsafe.Pointer(mp)), 0)
 	if status < 0 {
@@ -221,9 +232,22 @@ func goenvs() {
 
 const _NSIG = 65 // TODO
 
+const (
+	ZX_CLOCK_MONOTONIC           = 0
+	ZX_HANDLE_INVALID            = 0
+	ZX_INFO_THREAD               = uint32(10)
+	ZX_OK                        = int32(0)
+	ZX_THREAD_STATE_GENERAL_REGS = uint32(0)
+	ZX_THREAD_STATE_NEW          = uint32(0)
+	ZX_THREAD_SUSPENDED          = uint32(1 << 5)
+	ZX_THREAD_TERMINATED         = uint32(1 << 3)
+	ZX_TIME_INFINITE             = int64(^uint64(1 << 63))
+	ZX_TIMER_SIGNALED            = uint32(1 << 3)
+	ZX_TIMER_SLACK_EARLY         = 1
+)
+
 //go:nosplit
 func nanotime() int64 {
-	const ZX_CLOCK_MONOTONIC = 0
 	return int64(zx.Sys_clock_get(ZX_CLOCK_MONOTONIC))
 }
 
@@ -323,9 +347,151 @@ func os_sigpipe() {
 // gsignalStack is unused on fuchsia
 type gsignalStack struct{}
 
-func exitThread(wait *uint32)        {}
-func setProcessCPUProfiler(hz int32) {}
-func setThreadCPUProfiler(hz int32)  {}
+const (
+	profStkSize = uintptr(1 << 16)
+)
+
+var (
+	profTimer   uint32 // timer handle
+	profThread  uint32 // thread handle
+	profHz      = ZX_TIME_INFINITE
+	profName    = []byte("profiler")
+	profStk     unsafe.Pointer
+	profStkFail = []byte("runtime: failed to allocate stack for the new OS thread\n")
+)
+
+type zxInfoThread struct {
+	state                 uint32
+	waitExceptionPortType uint32
+}
+
+//go:noescape
+//go:nosplit
+func profiler_object_wait_one(handle uint32, signals uint32, deadline int64, observed *uint32) int32
+
+func profilem(mp *m, thread uint32) {
+	// Ignore nascent threads.
+	var observed uint32
+	var info zxInfoThread
+	var actualSize uint64
+	var availSize uint64
+	if status := vdsoCall_zx_object_get_info(thread, ZX_INFO_THREAD, unsafe.Pointer(&info), uint(unsafe.Sizeof(info)), unsafe.Pointer(&actualSize), unsafe.Pointer(&availSize)); status != ZX_OK {
+		return
+	}
+	if info.state == ZX_THREAD_STATE_NEW {
+		return
+	}
+
+	// Wait for the thread to be suspended.
+	if status := profiler_object_wait_one(thread, ZX_THREAD_SUSPENDED|ZX_THREAD_TERMINATED, ZX_TIME_INFINITE, &observed); status != ZX_OK {
+		return
+	}
+
+	// Ignore threads that were terminated as a result of suspension.
+	if observed&ZX_THREAD_TERMINATED == ZX_THREAD_TERMINATED {
+		return
+	}
+
+	var r generalRegs
+	if status := vdsoCall_zx_thread_read_state(thread, ZX_THREAD_STATE_GENERAL_REGS, unsafe.Pointer(&r), uint(unsafe.Sizeof(r))); status != ZX_OK {
+		return
+	}
+
+	if mp.curg != nil {
+		sigprof(r.rPC(), r.rSP(), r.rLR(), mp.curg, mp)
+	} else {
+		sigprofNonGoPC(r.rPC())
+	}
+}
+
+// profileLoop is called when pprof CPU tracing is enabled. It runs without a p, hence nowritebarrierrec.
+//
+//go:nosplit
+//go:nowritebarrierrec
+func profileLoop() {
+	me := getg().m
+	for {
+		var observed uint32
+		if status := profiler_object_wait_one(profTimer, ZX_TIMER_SIGNALED, ZX_TIME_INFINITE, &observed); status != ZX_OK {
+			continue
+		}
+
+		// Scan over all threads and suspend them, then trace. Ideally, we'd scan over
+		// all of them and give them a chance to suspend before this, but I don't want
+		// to deal with allocation here.
+		first := (*m)(atomic.Loadp(unsafe.Pointer(&allm)))
+		for mp := first; mp != nil; mp = mp.alllink {
+			thread := uint32(atomic.Loaduintptr(&mp.thread))
+			// Do not profile threads blocked on Notes (this includes idle worker threads, idle timer thread,
+			// idle heap scavenger, etc.). Do not profile this thread.
+			if thread == ZX_HANDLE_INVALID || mp.profilehz == 0 || mp.blocked || mp == me {
+				continue
+			}
+
+			var token uint32
+			if status := vdsoCall_zx_task_suspend_token(thread, unsafe.Pointer(&token)); status == ZX_OK {
+				profilem(mp, thread)
+			}
+			vdsoCall_zx_handle_close(token)
+
+		}
+
+		due := vdsoCall_zx_deadline_after(profHz)
+		if status := vdsoCall_zx_timer_set(profTimer, due, ZX_TIMER_SLACK_EARLY); status != ZX_OK {
+			// TODO: what do?
+			return
+		}
+	}
+}
+
+// profileloop is defined in sys_fuchsia_{amd,arm}64.s
+func profileloop()
+
+func setProcessCPUProfiler(hz int32) {
+	// This function is entered in the critical section guarded by
+	// prof.signalLock in proc.go and is thus safe to assume the profiler's
+	// timer is created atomically.
+	if profTimer == ZX_HANDLE_INVALID {
+		if status := vdsoCall_zx_timer_create(ZX_TIMER_SLACK_EARLY, ZX_CLOCK_MONOTONIC, unsafe.Pointer(&profTimer)); status != ZX_OK {
+			// TODO: what do?
+			return
+		}
+
+		newm(profileLoop, nil)
+	}
+}
+
+func setThreadCPUProfiler(hz int32) {
+	// Don't do anything if we don't have a timer yet.
+	if profTimer == ZX_HANDLE_INVALID {
+		return
+	}
+
+	atomic.Store((*uint32)(unsafe.Pointer(&getg().m.profilehz)), uint32(hz))
+
+	if hz > 0 {
+		ns := int64(int64(1000000000) / int64(hz))
+		// Bound tracing frequency to microseconds. This is likely
+		// already well above the granularity traces can actually
+		// provide.
+		if ns < 1000 {
+			ns = 1000
+		}
+
+		profHz = ns
+		due := vdsoCall_zx_deadline_after(ns)
+		if status := vdsoCall_zx_timer_set(profTimer, due, ZX_TIMER_SLACK_EARLY); status != ZX_OK {
+			// TODO: what do?
+			return
+		}
+	} else {
+		if status := vdsoCall_zx_timer_cancel(profTimer); status != ZX_OK {
+			return
+		}
+	}
+}
+
+func exitThread(wait *uint32) {}
 
 //go:nosplit
 //go:nowritebarrierrec
