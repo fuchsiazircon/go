@@ -234,10 +234,6 @@ TEXT ·Sys_job_set_policy(SB),NOSPLIT,$0
 TEXT ·Sys_task_bind_exception_port(SB),NOSPLIT,$0
 	JMP runtime·vdsoCall_zx_task_bind_exception_port(SB)
 
-// func Sys_task_resume(handle Handle, options uint32) Status
-TEXT ·Sys_task_resume(SB),NOSPLIT,$0
-	JMP runtime·vdsoCall_zx_task_resume(SB)
-
 // func Sys_task_suspend(handle Handle, token *Handle) Status
 TEXT ·Sys_task_suspend(SB),NOSPLIT,$0
 	JMP runtime·vdsoCall_zx_task_suspend(SB)

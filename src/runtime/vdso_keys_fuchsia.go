@@ -73,7 +73,6 @@ var vdsoSymbolKeys = []vdsoSymbolKey{
 	{"_zx_job_create", 0x6b9cbb63, &vdso_zx_job_create},
 	{"_zx_job_set_policy", 0xa45d60ea, &vdso_zx_job_set_policy},
 	{"_zx_task_bind_exception_port", 0xbf7013d6, &vdso_zx_task_bind_exception_port},
-	{"_zx_task_resume", 0x77b9b998, &vdso_zx_task_resume},
 	{"_zx_task_suspend", 0xe13ad509, &vdso_zx_task_suspend},
 	{"_zx_task_suspend_token", 0x341e98a9, &vdso_zx_task_suspend_token},
 	{"_zx_task_resume_from_exception", 0x185b8e99, &vdso_zx_task_resume_from_exception},
@@ -212,7 +211,6 @@ var vdsoSymbolKeys = []vdsoSymbolKey{
 //go:cgo_import_dynamic vdso_zx_job_create _zx_job_create
 //go:cgo_import_dynamic vdso_zx_job_set_policy _zx_job_set_policy
 //go:cgo_import_dynamic vdso_zx_task_bind_exception_port _zx_task_bind_exception_port
-//go:cgo_import_dynamic vdso_zx_task_resume _zx_task_resume
 //go:cgo_import_dynamic vdso_zx_task_suspend _zx_task_suspend
 //go:cgo_import_dynamic vdso_zx_task_suspend_token _zx_task_suspend_token
 //go:cgo_import_dynamic vdso_zx_task_resume_from_exception _zx_task_resume_from_exception
@@ -350,7 +348,6 @@ var vdsoSymbolKeys = []vdsoSymbolKey{
 //go:linkname vdso_zx_job_create vdso_zx_job_create
 //go:linkname vdso_zx_job_set_policy vdso_zx_job_set_policy
 //go:linkname vdso_zx_task_bind_exception_port vdso_zx_task_bind_exception_port
-//go:linkname vdso_zx_task_resume vdso_zx_task_resume
 //go:linkname vdso_zx_task_suspend vdso_zx_task_suspend
 //go:linkname vdso_zx_task_suspend_token vdso_zx_task_suspend_token
 //go:linkname vdso_zx_task_resume_from_exception vdso_zx_task_resume_from_exception
@@ -658,10 +655,6 @@ func vdsoCall_zx_job_set_policy(job uint32, options uint32, topic uint32, policy
 //go:noescape
 //go:nosplit
 func vdsoCall_zx_task_bind_exception_port(handle uint32, port uint32, key uint64, options uint32) int32
-
-//go:noescape
-//go:nosplit
-func vdsoCall_zx_task_resume(handle uint32, options uint32) int32
 
 //go:noescape
 //go:nosplit
@@ -1037,7 +1030,6 @@ var (
 	vdso_zx_job_create                          uintptr
 	vdso_zx_job_set_policy                      uintptr
 	vdso_zx_task_bind_exception_port            uintptr
-	vdso_zx_task_resume                         uintptr
 	vdso_zx_task_suspend                        uintptr
 	vdso_zx_task_suspend_token                  uintptr
 	vdso_zx_task_resume_from_exception          uintptr

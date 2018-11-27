@@ -239,10 +239,6 @@ func Sys_task_bind_exception_port(handle Handle, port Handle, key uint64, option
 
 //go:noescape
 //go:nosplit
-func Sys_task_resume(handle Handle, options uint32) Status
-
-//go:noescape
-//go:nosplit
 func Sys_task_suspend(handle Handle, token *Handle) Status
 
 //go:noescape
