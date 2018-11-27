@@ -649,16 +649,6 @@ TEXT runtime·vdsoCall_zx_task_bind_exception_port(SB),NOSPLIT,$0-28
 	MOVW R0, ret+24(FP)
 	RET
 
-// func vdsoCall_zx_task_resume(handle uint32, options uint32) int32
-TEXT runtime·vdsoCall_zx_task_resume(SB),NOSPLIT,$0-12
-	GO_ARGS
-	NO_LOCAL_POINTERS
-	MOVW handle+0(FP), R0
-	MOVW options+4(FP), R1
-	BL vdso_zx_task_resume(SB)
-	MOVW R0, ret+8(FP)
-	RET
-
 // func vdsoCall_zx_task_suspend(handle uint32, token unsafe.Pointer) int32
 TEXT runtime·vdsoCall_zx_task_suspend(SB),NOSPLIT,$0-20
 	GO_ARGS
