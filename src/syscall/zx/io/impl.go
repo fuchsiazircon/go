@@ -43,6 +43,7 @@ const (
 	VmoFlagWrite                      uint32 = 0x00000002
 	VmoFlagExec                       uint32 = 0x00000004
 	VmoFlagPrivate                    uint32 = 0x00010000
+	VmoFlagExact                      uint32 = 0x00020000
 	DirentTypeUnknown                 uint8  = 0
 	DirentTypeDirectory               uint8  = 4
 	DirentTypeBlockDevice             uint8  = 6
@@ -361,14 +362,14 @@ func (u *NodeInfo) SetDevice(device Device) {
 }
 
 const (
-	NodeCloneOrdinal    uint32 = 2147483649
-	NodeCloseOrdinal    uint32 = 2147483650
-	NodeDescribeOrdinal uint32 = 2147483654
-	NodeOnOpenOrdinal   uint32 = 2147483655
-	NodeSyncOrdinal     uint32 = 2164260865
-	NodeGetAttrOrdinal  uint32 = 2164260866
-	NodeSetAttrOrdinal  uint32 = 2164260867
-	NodeIoctlOrdinal    uint32 = 2164260868
+	NodeCloneOrdinal    uint32 = 402549324
+	NodeCloseOrdinal    uint32 = 1387878023
+	NodeDescribeOrdinal uint32 = 526573406
+	NodeOnOpenOrdinal   uint32 = 1191225277
+	NodeSyncOrdinal     uint32 = 1648508842
+	NodeGetAttrOrdinal  uint32 = 1166403528
+	NodeSetAttrOrdinal  uint32 = 198530458
+	NodeIoctlOrdinal    uint32 = 905161895
 )
 
 // Request for Clone.
@@ -421,7 +422,7 @@ func (_ *NodeCloseRequest) InlineSize() int {
 // Response for Close.
 
 type NodeCloseResponse struct {
-	_ struct{} `fidl2:"s,4,0"`
+	_ struct{} `fidl2:"s,8,0"`
 	S _zx.Status
 }
 
@@ -438,7 +439,7 @@ func (_ *NodeCloseResponse) InlineAlignment() int {
 
 // Implements Payload.
 func (_ *NodeCloseResponse) InlineSize() int {
-	return 4
+	return 8
 }
 
 // Request for Describe.
@@ -537,7 +538,7 @@ func (_ *NodeSyncRequest) InlineSize() int {
 // Response for Sync.
 
 type NodeSyncResponse struct {
-	_ struct{} `fidl2:"s,4,0"`
+	_ struct{} `fidl2:"s,8,0"`
 	S _zx.Status
 }
 
@@ -554,7 +555,7 @@ func (_ *NodeSyncResponse) InlineAlignment() int {
 
 // Implements Payload.
 func (_ *NodeSyncResponse) InlineSize() int {
-	return 4
+	return 8
 }
 
 // Request for GetAttr.
@@ -630,7 +631,7 @@ func (_ *NodeSetAttrRequest) InlineSize() int {
 // Response for SetAttr.
 
 type NodeSetAttrResponse struct {
-	_ struct{} `fidl2:"s,4,0"`
+	_ struct{} `fidl2:"s,8,0"`
 	S _zx.Status
 }
 
@@ -647,7 +648,7 @@ func (_ *NodeSetAttrResponse) InlineAlignment() int {
 
 // Implements Payload.
 func (_ *NodeSetAttrResponse) InlineSize() int {
-	return 4
+	return 8
 }
 
 // Request for Ioctl.
@@ -876,23 +877,23 @@ func (p *NodeEventProxy) OnOpen(s _zx.Status, info *NodeInfo) error {
 }
 
 const (
-	FileCloneOrdinal    uint32 = 2147483649
-	FileCloseOrdinal    uint32 = 2147483650
-	FileDescribeOrdinal uint32 = 2147483654
-	FileOnOpenOrdinal   uint32 = 2147483655
-	FileSyncOrdinal     uint32 = 2164260865
-	FileGetAttrOrdinal  uint32 = 2164260866
-	FileSetAttrOrdinal  uint32 = 2164260867
-	FileIoctlOrdinal    uint32 = 2164260868
-	FileReadOrdinal     uint32 = 2181038081
-	FileReadAtOrdinal   uint32 = 2181038082
-	FileWriteOrdinal    uint32 = 2181038083
-	FileWriteAtOrdinal  uint32 = 2181038084
-	FileSeekOrdinal     uint32 = 2181038085
-	FileTruncateOrdinal uint32 = 2181038086
-	FileGetFlagsOrdinal uint32 = 2181038087
-	FileSetFlagsOrdinal uint32 = 2181038088
-	FileGetVmoOrdinal   uint32 = 2181038089
+	FileCloneOrdinal    uint32 = 402549324
+	FileCloseOrdinal    uint32 = 1387878023
+	FileDescribeOrdinal uint32 = 526573406
+	FileOnOpenOrdinal   uint32 = 1191225277
+	FileSyncOrdinal     uint32 = 1648508842
+	FileGetAttrOrdinal  uint32 = 1166403528
+	FileSetAttrOrdinal  uint32 = 198530458
+	FileIoctlOrdinal    uint32 = 905161895
+	FileReadOrdinal     uint32 = 636961156
+	FileReadAtOrdinal   uint32 = 2087865796
+	FileWriteOrdinal    uint32 = 85125024
+	FileWriteAtOrdinal  uint32 = 1045766885
+	FileSeekOrdinal     uint32 = 2016048965
+	FileTruncateOrdinal uint32 = 1118517818
+	FileGetFlagsOrdinal uint32 = 1679205366
+	FileSetFlagsOrdinal uint32 = 1059310710
+	FileGetVmoOrdinal   uint32 = 2001324484
 )
 
 // Request for Clone.
@@ -945,7 +946,7 @@ func (_ *FileCloseRequest) InlineSize() int {
 // Response for Close.
 
 type FileCloseResponse struct {
-	_ struct{} `fidl2:"s,4,0"`
+	_ struct{} `fidl2:"s,8,0"`
 	S _zx.Status
 }
 
@@ -962,7 +963,7 @@ func (_ *FileCloseResponse) InlineAlignment() int {
 
 // Implements Payload.
 func (_ *FileCloseResponse) InlineSize() int {
-	return 4
+	return 8
 }
 
 // Request for Describe.
@@ -1061,7 +1062,7 @@ func (_ *FileSyncRequest) InlineSize() int {
 // Response for Sync.
 
 type FileSyncResponse struct {
-	_ struct{} `fidl2:"s,4,0"`
+	_ struct{} `fidl2:"s,8,0"`
 	S _zx.Status
 }
 
@@ -1078,7 +1079,7 @@ func (_ *FileSyncResponse) InlineAlignment() int {
 
 // Implements Payload.
 func (_ *FileSyncResponse) InlineSize() int {
-	return 4
+	return 8
 }
 
 // Request for GetAttr.
@@ -1154,7 +1155,7 @@ func (_ *FileSetAttrRequest) InlineSize() int {
 // Response for SetAttr.
 
 type FileSetAttrResponse struct {
-	_ struct{} `fidl2:"s,4,0"`
+	_ struct{} `fidl2:"s,8,0"`
 	S _zx.Status
 }
 
@@ -1171,7 +1172,7 @@ func (_ *FileSetAttrResponse) InlineAlignment() int {
 
 // Implements Payload.
 func (_ *FileSetAttrResponse) InlineSize() int {
-	return 4
+	return 8
 }
 
 // Request for Ioctl.
@@ -1489,7 +1490,7 @@ func (_ *FileTruncateRequest) InlineSize() int {
 // Response for Truncate.
 
 type FileTruncateResponse struct {
-	_ struct{} `fidl2:"s,4,0"`
+	_ struct{} `fidl2:"s,8,0"`
 	S _zx.Status
 }
 
@@ -1506,7 +1507,7 @@ func (_ *FileTruncateResponse) InlineAlignment() int {
 
 // Implements Payload.
 func (_ *FileTruncateResponse) InlineSize() int {
-	return 4
+	return 8
 }
 
 // Request for GetFlags.
@@ -1558,7 +1559,7 @@ func (_ *FileGetFlagsResponse) InlineSize() int {
 // Request for SetFlags.
 
 type FileSetFlagsRequest struct {
-	_     struct{} `fidl2:"s,4,0"`
+	_     struct{} `fidl2:"s,8,0"`
 	Flags uint32
 }
 
@@ -1575,13 +1576,13 @@ func (_ *FileSetFlagsRequest) InlineAlignment() int {
 
 // Implements Payload.
 func (_ *FileSetFlagsRequest) InlineSize() int {
-	return 4
+	return 8
 }
 
 // Response for SetFlags.
 
 type FileSetFlagsResponse struct {
-	_ struct{} `fidl2:"s,4,0"`
+	_ struct{} `fidl2:"s,8,0"`
 	S _zx.Status
 }
 
@@ -1598,13 +1599,13 @@ func (_ *FileSetFlagsResponse) InlineAlignment() int {
 
 // Implements Payload.
 func (_ *FileSetFlagsResponse) InlineSize() int {
-	return 4
+	return 8
 }
 
 // Request for GetVmo.
 
 type FileGetVmoRequest struct {
-	_     struct{} `fidl2:"s,4,0"`
+	_     struct{} `fidl2:"s,8,0"`
 	Flags uint32
 }
 
@@ -1621,7 +1622,7 @@ func (_ *FileGetVmoRequest) InlineAlignment() int {
 
 // Implements Payload.
 func (_ *FileGetVmoRequest) InlineSize() int {
-	return 4
+	return 8
 }
 
 // Response for GetVmo.
@@ -1993,7 +1994,7 @@ func (p *FileEventProxy) OnOpen(s _zx.Status, info *NodeInfo) error {
 }
 
 const (
-	DirectoryWatcherOnEventOrdinal uint32 = 2214592513
+	DirectoryWatcherOnEventOrdinal uint32 = 546032797
 )
 
 // Request for OnEvent.
@@ -2075,22 +2076,22 @@ func (s *DirectoryWatcherService) EventProxyFor(key _bindings.BindingKey) (*Dire
 type DirectoryWatcherEventProxy _bindings.Proxy
 
 const (
-	DirectoryCloneOrdinal       uint32 = 2147483649
-	DirectoryCloseOrdinal       uint32 = 2147483650
-	DirectoryDescribeOrdinal    uint32 = 2147483654
-	DirectoryOnOpenOrdinal      uint32 = 2147483655
-	DirectorySyncOrdinal        uint32 = 2164260865
-	DirectoryGetAttrOrdinal     uint32 = 2164260866
-	DirectorySetAttrOrdinal     uint32 = 2164260867
-	DirectoryIoctlOrdinal       uint32 = 2164260868
-	DirectoryOpenOrdinal        uint32 = 2197815297
-	DirectoryUnlinkOrdinal      uint32 = 2197815298
-	DirectoryReadDirentsOrdinal uint32 = 2197815299
-	DirectoryRewindOrdinal      uint32 = 2197815300
-	DirectoryGetTokenOrdinal    uint32 = 2197815301
-	DirectoryRenameOrdinal      uint32 = 2197815302
-	DirectoryLinkOrdinal        uint32 = 2197815303
-	DirectoryWatchOrdinal       uint32 = 2197815304
+	DirectoryCloneOrdinal       uint32 = 402549324
+	DirectoryCloseOrdinal       uint32 = 1387878023
+	DirectoryDescribeOrdinal    uint32 = 526573406
+	DirectoryOnOpenOrdinal      uint32 = 1191225277
+	DirectorySyncOrdinal        uint32 = 1648508842
+	DirectoryGetAttrOrdinal     uint32 = 1166403528
+	DirectorySetAttrOrdinal     uint32 = 198530458
+	DirectoryIoctlOrdinal       uint32 = 905161895
+	DirectoryOpenOrdinal        uint32 = 2011483371
+	DirectoryUnlinkOrdinal      uint32 = 750443289
+	DirectoryReadDirentsOrdinal uint32 = 782580781
+	DirectoryRewindOrdinal      uint32 = 1886584199
+	DirectoryGetTokenOrdinal    uint32 = 840416493
+	DirectoryRenameOrdinal      uint32 = 1251258540
+	DirectoryLinkOrdinal        uint32 = 462052964
+	DirectoryWatchOrdinal       uint32 = 1522700084
 )
 
 // Request for Clone.
@@ -2143,7 +2144,7 @@ func (_ *DirectoryCloseRequest) InlineSize() int {
 // Response for Close.
 
 type DirectoryCloseResponse struct {
-	_ struct{} `fidl2:"s,4,0"`
+	_ struct{} `fidl2:"s,8,0"`
 	S _zx.Status
 }
 
@@ -2160,7 +2161,7 @@ func (_ *DirectoryCloseResponse) InlineAlignment() int {
 
 // Implements Payload.
 func (_ *DirectoryCloseResponse) InlineSize() int {
-	return 4
+	return 8
 }
 
 // Request for Describe.
@@ -2259,7 +2260,7 @@ func (_ *DirectorySyncRequest) InlineSize() int {
 // Response for Sync.
 
 type DirectorySyncResponse struct {
-	_ struct{} `fidl2:"s,4,0"`
+	_ struct{} `fidl2:"s,8,0"`
 	S _zx.Status
 }
 
@@ -2276,7 +2277,7 @@ func (_ *DirectorySyncResponse) InlineAlignment() int {
 
 // Implements Payload.
 func (_ *DirectorySyncResponse) InlineSize() int {
-	return 4
+	return 8
 }
 
 // Request for GetAttr.
@@ -2352,7 +2353,7 @@ func (_ *DirectorySetAttrRequest) InlineSize() int {
 // Response for SetAttr.
 
 type DirectorySetAttrResponse struct {
-	_ struct{} `fidl2:"s,4,0"`
+	_ struct{} `fidl2:"s,8,0"`
 	S _zx.Status
 }
 
@@ -2369,7 +2370,7 @@ func (_ *DirectorySetAttrResponse) InlineAlignment() int {
 
 // Implements Payload.
 func (_ *DirectorySetAttrResponse) InlineSize() int {
-	return 4
+	return 8
 }
 
 // Request for Ioctl.
@@ -2476,7 +2477,7 @@ func (_ *DirectoryUnlinkRequest) InlineSize() int {
 // Response for Unlink.
 
 type DirectoryUnlinkResponse struct {
-	_ struct{} `fidl2:"s,4,0"`
+	_ struct{} `fidl2:"s,8,0"`
 	S _zx.Status
 }
 
@@ -2493,7 +2494,7 @@ func (_ *DirectoryUnlinkResponse) InlineAlignment() int {
 
 // Implements Payload.
 func (_ *DirectoryUnlinkResponse) InlineSize() int {
-	return 4
+	return 8
 }
 
 // Request for ReadDirents.
@@ -2568,7 +2569,7 @@ func (_ *DirectoryRewindRequest) InlineSize() int {
 // Response for Rewind.
 
 type DirectoryRewindResponse struct {
-	_ struct{} `fidl2:"s,4,0"`
+	_ struct{} `fidl2:"s,8,0"`
 	S _zx.Status
 }
 
@@ -2585,7 +2586,7 @@ func (_ *DirectoryRewindResponse) InlineAlignment() int {
 
 // Implements Payload.
 func (_ *DirectoryRewindResponse) InlineSize() int {
-	return 4
+	return 8
 }
 
 // Request for GetToken.
@@ -2662,7 +2663,7 @@ func (_ *DirectoryRenameRequest) InlineSize() int {
 // Response for Rename.
 
 type DirectoryRenameResponse struct {
-	_ struct{} `fidl2:"s,4,0"`
+	_ struct{} `fidl2:"s,8,0"`
 	S _zx.Status
 }
 
@@ -2679,7 +2680,7 @@ func (_ *DirectoryRenameResponse) InlineAlignment() int {
 
 // Implements Payload.
 func (_ *DirectoryRenameResponse) InlineSize() int {
-	return 4
+	return 8
 }
 
 // Request for Link.
@@ -2710,7 +2711,7 @@ func (_ *DirectoryLinkRequest) InlineSize() int {
 // Response for Link.
 
 type DirectoryLinkResponse struct {
-	_ struct{} `fidl2:"s,4,0"`
+	_ struct{} `fidl2:"s,8,0"`
 	S _zx.Status
 }
 
@@ -2727,13 +2728,13 @@ func (_ *DirectoryLinkResponse) InlineAlignment() int {
 
 // Implements Payload.
 func (_ *DirectoryLinkResponse) InlineSize() int {
-	return 4
+	return 8
 }
 
 // Request for Watch.
 
 type DirectoryWatchRequest struct {
-	_       struct{} `fidl2:"s,12,0"`
+	_       struct{} `fidl2:"s,16,0"`
 	Mask    uint32
 	Options uint32
 	Watcher _zx.Channel `fidl2:"0"`
@@ -2752,13 +2753,13 @@ func (_ *DirectoryWatchRequest) InlineAlignment() int {
 
 // Implements Payload.
 func (_ *DirectoryWatchRequest) InlineSize() int {
-	return 12
+	return 16
 }
 
 // Response for Watch.
 
 type DirectoryWatchResponse struct {
-	_ struct{} `fidl2:"s,4,0"`
+	_ struct{} `fidl2:"s,8,0"`
 	S _zx.Status
 }
 
@@ -2775,7 +2776,7 @@ func (_ *DirectoryWatchResponse) InlineAlignment() int {
 
 // Implements Payload.
 func (_ *DirectoryWatchResponse) InlineSize() int {
-	return 4
+	return 8
 }
 
 type DirectoryInterface _bindings.Proxy
@@ -3101,28 +3102,28 @@ func (p *DirectoryEventProxy) OnOpen(s _zx.Status, info *NodeInfo) error {
 }
 
 const (
-	DirectoryAdminCloneOrdinal           uint32 = 2147483649
-	DirectoryAdminCloseOrdinal           uint32 = 2147483650
-	DirectoryAdminDescribeOrdinal        uint32 = 2147483654
-	DirectoryAdminOnOpenOrdinal          uint32 = 2147483655
-	DirectoryAdminSyncOrdinal            uint32 = 2164260865
-	DirectoryAdminGetAttrOrdinal         uint32 = 2164260866
-	DirectoryAdminSetAttrOrdinal         uint32 = 2164260867
-	DirectoryAdminIoctlOrdinal           uint32 = 2164260868
-	DirectoryAdminOpenOrdinal            uint32 = 2197815297
-	DirectoryAdminUnlinkOrdinal          uint32 = 2197815298
-	DirectoryAdminReadDirentsOrdinal     uint32 = 2197815299
-	DirectoryAdminRewindOrdinal          uint32 = 2197815300
-	DirectoryAdminGetTokenOrdinal        uint32 = 2197815301
-	DirectoryAdminRenameOrdinal          uint32 = 2197815302
-	DirectoryAdminLinkOrdinal            uint32 = 2197815303
-	DirectoryAdminWatchOrdinal           uint32 = 2197815304
-	DirectoryAdminMountOrdinal           uint32 = 2231369729
-	DirectoryAdminMountAndCreateOrdinal  uint32 = 2231369730
-	DirectoryAdminUnmountOrdinal         uint32 = 2231369731
-	DirectoryAdminUnmountNodeOrdinal     uint32 = 2231369732
-	DirectoryAdminQueryFilesystemOrdinal uint32 = 2231369733
-	DirectoryAdminGetDevicePathOrdinal   uint32 = 2231369734
+	DirectoryAdminCloneOrdinal           uint32 = 402549324
+	DirectoryAdminCloseOrdinal           uint32 = 1387878023
+	DirectoryAdminDescribeOrdinal        uint32 = 526573406
+	DirectoryAdminOnOpenOrdinal          uint32 = 1191225277
+	DirectoryAdminSyncOrdinal            uint32 = 1648508842
+	DirectoryAdminGetAttrOrdinal         uint32 = 1166403528
+	DirectoryAdminSetAttrOrdinal         uint32 = 198530458
+	DirectoryAdminIoctlOrdinal           uint32 = 905161895
+	DirectoryAdminOpenOrdinal            uint32 = 2011483371
+	DirectoryAdminUnlinkOrdinal          uint32 = 750443289
+	DirectoryAdminReadDirentsOrdinal     uint32 = 782580781
+	DirectoryAdminRewindOrdinal          uint32 = 1886584199
+	DirectoryAdminGetTokenOrdinal        uint32 = 840416493
+	DirectoryAdminRenameOrdinal          uint32 = 1251258540
+	DirectoryAdminLinkOrdinal            uint32 = 462052964
+	DirectoryAdminWatchOrdinal           uint32 = 1522700084
+	DirectoryAdminMountOrdinal           uint32 = 2120159974
+	DirectoryAdminMountAndCreateOrdinal  uint32 = 841348753
+	DirectoryAdminUnmountOrdinal         uint32 = 620898132
+	DirectoryAdminUnmountNodeOrdinal     uint32 = 383400103
+	DirectoryAdminQueryFilesystemOrdinal uint32 = 1713999250
+	DirectoryAdminGetDevicePathOrdinal   uint32 = 787943096
 )
 
 // Request for Clone.
@@ -3175,7 +3176,7 @@ func (_ *DirectoryAdminCloseRequest) InlineSize() int {
 // Response for Close.
 
 type DirectoryAdminCloseResponse struct {
-	_ struct{} `fidl2:"s,4,0"`
+	_ struct{} `fidl2:"s,8,0"`
 	S _zx.Status
 }
 
@@ -3192,7 +3193,7 @@ func (_ *DirectoryAdminCloseResponse) InlineAlignment() int {
 
 // Implements Payload.
 func (_ *DirectoryAdminCloseResponse) InlineSize() int {
-	return 4
+	return 8
 }
 
 // Request for Describe.
@@ -3291,7 +3292,7 @@ func (_ *DirectoryAdminSyncRequest) InlineSize() int {
 // Response for Sync.
 
 type DirectoryAdminSyncResponse struct {
-	_ struct{} `fidl2:"s,4,0"`
+	_ struct{} `fidl2:"s,8,0"`
 	S _zx.Status
 }
 
@@ -3308,7 +3309,7 @@ func (_ *DirectoryAdminSyncResponse) InlineAlignment() int {
 
 // Implements Payload.
 func (_ *DirectoryAdminSyncResponse) InlineSize() int {
-	return 4
+	return 8
 }
 
 // Request for GetAttr.
@@ -3384,7 +3385,7 @@ func (_ *DirectoryAdminSetAttrRequest) InlineSize() int {
 // Response for SetAttr.
 
 type DirectoryAdminSetAttrResponse struct {
-	_ struct{} `fidl2:"s,4,0"`
+	_ struct{} `fidl2:"s,8,0"`
 	S _zx.Status
 }
 
@@ -3401,7 +3402,7 @@ func (_ *DirectoryAdminSetAttrResponse) InlineAlignment() int {
 
 // Implements Payload.
 func (_ *DirectoryAdminSetAttrResponse) InlineSize() int {
-	return 4
+	return 8
 }
 
 // Request for Ioctl.
@@ -3508,7 +3509,7 @@ func (_ *DirectoryAdminUnlinkRequest) InlineSize() int {
 // Response for Unlink.
 
 type DirectoryAdminUnlinkResponse struct {
-	_ struct{} `fidl2:"s,4,0"`
+	_ struct{} `fidl2:"s,8,0"`
 	S _zx.Status
 }
 
@@ -3525,7 +3526,7 @@ func (_ *DirectoryAdminUnlinkResponse) InlineAlignment() int {
 
 // Implements Payload.
 func (_ *DirectoryAdminUnlinkResponse) InlineSize() int {
-	return 4
+	return 8
 }
 
 // Request for ReadDirents.
@@ -3600,7 +3601,7 @@ func (_ *DirectoryAdminRewindRequest) InlineSize() int {
 // Response for Rewind.
 
 type DirectoryAdminRewindResponse struct {
-	_ struct{} `fidl2:"s,4,0"`
+	_ struct{} `fidl2:"s,8,0"`
 	S _zx.Status
 }
 
@@ -3617,7 +3618,7 @@ func (_ *DirectoryAdminRewindResponse) InlineAlignment() int {
 
 // Implements Payload.
 func (_ *DirectoryAdminRewindResponse) InlineSize() int {
-	return 4
+	return 8
 }
 
 // Request for GetToken.
@@ -3694,7 +3695,7 @@ func (_ *DirectoryAdminRenameRequest) InlineSize() int {
 // Response for Rename.
 
 type DirectoryAdminRenameResponse struct {
-	_ struct{} `fidl2:"s,4,0"`
+	_ struct{} `fidl2:"s,8,0"`
 	S _zx.Status
 }
 
@@ -3711,7 +3712,7 @@ func (_ *DirectoryAdminRenameResponse) InlineAlignment() int {
 
 // Implements Payload.
 func (_ *DirectoryAdminRenameResponse) InlineSize() int {
-	return 4
+	return 8
 }
 
 // Request for Link.
@@ -3742,7 +3743,7 @@ func (_ *DirectoryAdminLinkRequest) InlineSize() int {
 // Response for Link.
 
 type DirectoryAdminLinkResponse struct {
-	_ struct{} `fidl2:"s,4,0"`
+	_ struct{} `fidl2:"s,8,0"`
 	S _zx.Status
 }
 
@@ -3759,13 +3760,13 @@ func (_ *DirectoryAdminLinkResponse) InlineAlignment() int {
 
 // Implements Payload.
 func (_ *DirectoryAdminLinkResponse) InlineSize() int {
-	return 4
+	return 8
 }
 
 // Request for Watch.
 
 type DirectoryAdminWatchRequest struct {
-	_       struct{} `fidl2:"s,12,0"`
+	_       struct{} `fidl2:"s,16,0"`
 	Mask    uint32
 	Options uint32
 	Watcher _zx.Channel `fidl2:"0"`
@@ -3784,13 +3785,13 @@ func (_ *DirectoryAdminWatchRequest) InlineAlignment() int {
 
 // Implements Payload.
 func (_ *DirectoryAdminWatchRequest) InlineSize() int {
-	return 12
+	return 16
 }
 
 // Response for Watch.
 
 type DirectoryAdminWatchResponse struct {
-	_ struct{} `fidl2:"s,4,0"`
+	_ struct{} `fidl2:"s,8,0"`
 	S _zx.Status
 }
 
@@ -3807,13 +3808,13 @@ func (_ *DirectoryAdminWatchResponse) InlineAlignment() int {
 
 // Implements Payload.
 func (_ *DirectoryAdminWatchResponse) InlineSize() int {
-	return 4
+	return 8
 }
 
 // Request for Mount.
 
 type DirectoryAdminMountRequest struct {
-	_      struct{} `fidl2:"s,4,0"`
+	_      struct{} `fidl2:"s,8,0"`
 	Remote DirectoryInterface
 }
 
@@ -3830,13 +3831,13 @@ func (_ *DirectoryAdminMountRequest) InlineAlignment() int {
 
 // Implements Payload.
 func (_ *DirectoryAdminMountRequest) InlineSize() int {
-	return 4
+	return 8
 }
 
 // Response for Mount.
 
 type DirectoryAdminMountResponse struct {
-	_ struct{} `fidl2:"s,4,0"`
+	_ struct{} `fidl2:"s,8,0"`
 	S _zx.Status
 }
 
@@ -3853,7 +3854,7 @@ func (_ *DirectoryAdminMountResponse) InlineAlignment() int {
 
 // Implements Payload.
 func (_ *DirectoryAdminMountResponse) InlineSize() int {
-	return 4
+	return 8
 }
 
 // Request for MountAndCreate.
@@ -3884,7 +3885,7 @@ func (_ *DirectoryAdminMountAndCreateRequest) InlineSize() int {
 // Response for MountAndCreate.
 
 type DirectoryAdminMountAndCreateResponse struct {
-	_ struct{} `fidl2:"s,4,0"`
+	_ struct{} `fidl2:"s,8,0"`
 	S _zx.Status
 }
 
@@ -3901,7 +3902,7 @@ func (_ *DirectoryAdminMountAndCreateResponse) InlineAlignment() int {
 
 // Implements Payload.
 func (_ *DirectoryAdminMountAndCreateResponse) InlineSize() int {
-	return 4
+	return 8
 }
 
 // Request for Unmount.
@@ -3929,7 +3930,7 @@ func (_ *DirectoryAdminUnmountRequest) InlineSize() int {
 // Response for Unmount.
 
 type DirectoryAdminUnmountResponse struct {
-	_ struct{} `fidl2:"s,4,0"`
+	_ struct{} `fidl2:"s,8,0"`
 	S _zx.Status
 }
 
@@ -3946,7 +3947,7 @@ func (_ *DirectoryAdminUnmountResponse) InlineAlignment() int {
 
 // Implements Payload.
 func (_ *DirectoryAdminUnmountResponse) InlineSize() int {
-	return 4
+	return 8
 }
 
 // Request for UnmountNode.
