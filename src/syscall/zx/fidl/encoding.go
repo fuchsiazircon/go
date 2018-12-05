@@ -857,41 +857,36 @@ func (d *decoder) unmarshalArray(t reflect.Type, v reflect.Value, n nestedTypeDa
 // unmarshalInline unmarshals a variety of types inline, or delegates to their types' specific
 // unmarshalling functions.
 func (d *decoder) unmarshalInline(t reflect.Type, v reflect.Value, n nestedTypeData) error {
-	switch t.Kind() {
-	case reflect.Array:
+	if t.Kind() == reflect.Array {
 		return d.unmarshalArray(t, v, n)
+	}
+	if t.Kind() == reflect.Struct {
+		return d.unmarshalStructOrUnionInline(t, v)
+	}
+
+	val, err := d.safeReadUint(int(t.Size()))
+	if err != nil {
+		return err
+	}
+
+	switch t.Kind() {
 	case reflect.Bool:
-		i := d.readUint(1)
-		switch i {
+		switch val {
 		case 0:
 			v.SetBool(false)
 		case 1:
 			v.SetBool(true)
 		default:
-			return newValueError(ErrInvalidBoolValue, i)
+			return newValueError(ErrInvalidBoolValue, val)
 		}
-	case reflect.Int8:
-		v.SetInt(d.readInt(1))
-	case reflect.Int16:
-		v.SetInt(d.readInt(2))
-	case reflect.Int32:
-		v.SetInt(d.readInt(4))
-	case reflect.Int64:
-		v.SetInt(d.readInt(8))
-	case reflect.Uint8:
-		v.SetUint(d.readUint(1))
-	case reflect.Uint16:
-		v.SetUint(d.readUint(2))
-	case reflect.Uint32:
-		v.SetUint(d.readUint(4))
-	case reflect.Uint64:
-		v.SetUint(d.readUint(8))
+	case reflect.Int8, reflect.Int16, reflect.Int32, reflect.Int64:
+		v.SetInt(int64(val))
+	case reflect.Uint8, reflect.Uint16, reflect.Uint32, reflect.Uint64:
+		v.SetUint(val)
 	case reflect.Float32:
-		v.SetFloat(float64(math.Float32frombits(uint32(d.readUint(4)))))
+		v.SetFloat(float64(math.Float32frombits(uint32(val))))
 	case reflect.Float64:
-		v.SetFloat(math.Float64frombits(d.readUint(8)))
-	case reflect.Struct:
-		return d.unmarshalStructOrUnionInline(t, v)
+		v.SetFloat(math.Float64frombits(val))
 	default:
 		return newValueError(ErrInvalidInlineType, t.Name())
 	}

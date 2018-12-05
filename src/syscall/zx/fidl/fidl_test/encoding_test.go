@@ -209,3 +209,47 @@ func TestEncodingIdentity(t *testing.T) {
 		}, 112, &TestSimpleTable{})
 	})
 }
+
+func TestDontPanicOnSmallPayloads(t *testing.T) {
+	var tests = []struct {
+		name    string
+		payload Payload
+		data    []byte
+	}{
+		{"EmptyArray TestSimple", &TestSimple{}, []byte{}},
+		{"Nil Array TestSimple", &TestSimple{}, nil},
+		{"Small Array TestSimple", &TestSimple{}, []byte{0x00, 0x0}},
+		{"EmptyArray TestSimpleBool", &TestSimpleBool{}, []byte{}},
+		{"Nil Array TestSimpleBool", &TestSimpleBool{}, nil},
+		{"EmptyArray TestAlignment1", &TestAlignment1{}, []byte{}},
+		{"Nil Array TestAlignment1", &TestAlignment1{}, nil},
+		{"Small Array TestAlignment1", &TestAlignment1{}, []byte{0x00, 0x0}},
+		{"EmptyArray TestAlignment2", &TestAlignment2{}, []byte{}},
+		{"Nil Array TestAlignment2", &TestAlignment2{}, nil},
+		{"Small Array TestAlignment2", &TestAlignment2{}, []byte{0x00, 0x0}},
+		{"Small Array TestAlignment2 2", &TestAlignment2{}, make([]byte, 10)},
+		{"EmptyArray TestFloat1", &TestFloat1{}, []byte{}},
+		{"Nil Array TestFloat1", &TestFloat1{}, nil},
+		{"Small Array TestFloat1", &TestFloat1{}, []byte{0x00, 0x0}},
+		{"EmptyArray TestFloat2", &TestFloat2{}, []byte{}},
+		{"Nil Array TestFloat2", &TestFloat2{}, nil},
+		{"Small Array TestFloat2", &TestFloat2{}, []byte{0x00, 0x0}},
+		{"EmptyArray TestFloat3", &TestFloat3{}, []byte{}},
+		{"Nil Array TestFloat3", &TestFloat3{}, nil},
+		{"Small Array TestFloat3", &TestFloat3{}, []byte{0x00, 0x0}},
+		{"Small Array TestFloat3 2", &TestFloat3{}, make([]byte, 6)},
+	}
+
+	for _, tt := range tests {
+		t.Run(tt.name, func(t *testing.T) {
+			defer func() {
+				if r := recover(); r != nil {
+					t.Fatalf("code did panic: %v", r)
+				}
+			}()
+			if err := Unmarshal(tt.data, nil, tt.payload); err != ErrPayloadTooSmall {
+				t.Fatalf("Unexpected error: %v", err)
+			}
+		})
+	}
+}
