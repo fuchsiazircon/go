@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "02e14498_791e01e5",
+        "filename": "src/syscall/zx/fidl/encoding.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 681,
+      "author": {
+        "id": 24295
+      },
+      "writtenOn": "2018-12-05T23:40:08Z",
+      "side": 1,
+      "message": "Do you mean to change all the code in this library to use `safeReadUint` ? In that case, I would prefer to do that in a separate CL, just to make sure this small issue is fixed.",
+      "parentUuid": "8e6d6bb3_b3e0726b",
+      "revId": "d63e4f73207aa9f3730379dedaf9acd220a1ff68",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "3ed27db0_7cf6b77f",
         "filename": "src/syscall/zx/fidl/encoding_new.go",
         "patchSetId": 5
