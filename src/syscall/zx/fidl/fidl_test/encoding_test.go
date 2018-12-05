@@ -209,3 +209,76 @@ func TestEncodingIdentity(t *testing.T) {
 		}, 112, &TestSimpleTable{})
 	})
 }
+
+type structWithInt struct {
+	Id int64
+}
+
+func (s *structWithInt) InlineSize() int      { return 8 }
+func (s *structWithInt) InlineAlignment() int { return 0 }
+
+type structWithUint struct {
+	Id uint64
+}
+
+func (s *structWithUint) InlineSize() int      { return 8 }
+func (s *structWithUint) InlineAlignment() int { return 0 }
+
+type structWithFloat struct {
+	Val float32
+}
+
+func (s *structWithFloat) InlineSize() int      { return 4 }
+func (s *structWithFloat) InlineAlignment() int { return 0 }
+
+type structWithTwoValues struct {
+	Val1 uint64
+	Val2 float64
+}
+
+func (s *structWithTwoValues) InlineSize() int      { return 16 }
+func (s *structWithTwoValues) InlineAlignment() int { return 0 }
+
+type structWithBool struct {
+	Val bool
+}
+
+func (s *structWithBool) InlineSize() int      { return 1 }
+func (s *structWithBool) InlineAlignment() int { return 0 }
+
+func TestDontPanicOnSmallPayloads(t *testing.T) {
+	var tests = []struct {
+		name    string
+		payload Payload
+		data    []byte
+	}{
+		{"Empty array int", &structWithInt{}, make([]byte, 0)},
+		{"Nil Array int", &structWithInt{}, nil},
+		{"Small Array int", &structWithInt{}, make([]byte, 3)},
+		{"Empty array uint", &structWithUint{}, make([]byte, 0)},
+		{"Nil Array uint", &structWithUint{}, nil},
+		{"Small Array uint", &structWithUint{}, make([]byte, 3)},
+		{"Empty array float", &structWithFloat{}, make([]byte, 0)},
+		{"Nil Array float", &structWithFloat{}, nil},
+		{"Small Array float", &structWithFloat{}, make([]byte, 3)},
+		{"Empty array bool", &structWithBool{}, make([]byte, 0)},
+		{"Nil Array bool", &structWithBool{}, nil},
+		{"Empty array 2 vals", &structWithTwoValues{}, make([]byte, 0)},
+		{"Nil Array 2 vals", &structWithTwoValues{}, nil},
+		{"Smaller Array 2 vals", &structWithTwoValues{}, make([]byte, 3)},
+		{"Small Array 2 vals", &structWithTwoValues{}, make([]byte, 10)},
+	}
+
+	for _, tt := range tests {
+		t.Run(tt.name, func(t *testing.T) {
+			defer func() {
+				if r := recover(); r != nil {
+					t.Fatalf("code did panic: %v", r)
+				}
+			}()
+			if err := Unmarshal(tt.data, nil, tt.payload); err != ErrPayloadTooSmall {
+				t.Fatalf("Unexpected error: %v", err)
+			}
+		})
+	}
+}
