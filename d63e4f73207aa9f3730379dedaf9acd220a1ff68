@@ -1,0 +1,106 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "8e6d6bb3_b3e0726b",
+        "filename": "src/syscall/zx/fidl/encoding.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 681,
+      "author": {
+        "id": 31168
+      },
+      "writtenOn": "2018-12-05T23:29:29Z",
+      "side": 1,
+      "message": "Let\u0027s simply remove this, and change all the code to use it. I missed a few in the new encoding myself!",
+      "revId": "d63e4f73207aa9f3730379dedaf9acd220a1ff68",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3ed27db0_7cf6b77f",
+        "filename": "src/syscall/zx/fidl/encoding_new.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 579,
+      "author": {
+        "id": 31168
+      },
+      "writtenOn": "2018-12-05T23:29:29Z",
+      "side": 1,
+      "message": "I used the wrong readUint when implementating tables :(",
+      "revId": "d63e4f73207aa9f3730379dedaf9acd220a1ff68",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f7dddfe8_31dc9c07",
+        "filename": "src/syscall/zx/fidl/encoding_new.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 605,
+      "author": {
+        "id": 31168
+      },
+      "writtenOn": "2018-12-05T23:29:29Z",
+      "side": 1,
+      "message": "Here too :(",
+      "revId": "d63e4f73207aa9f3730379dedaf9acd220a1ff68",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a54e3547_1ed46054",
+        "filename": "src/syscall/zx/fidl/fidl_test/encoding_new_test.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 362,
+      "author": {
+        "id": 31168
+      },
+      "writtenOn": "2018-12-05T23:29:29Z",
+      "side": 1,
+      "message": "[1/3 -- multipart comment]\n\nCan you follow the pattern here, and define:\n\ntype errorCaseUnmarshal struct {\n    name      string\n    input     []byte\n    message   Message\n    errorCode ErrorCode\n}",
+      "revId": "d63e4f73207aa9f3730379dedaf9acd220a1ff68",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8bcd2f46_0e38f22a",
+        "filename": "src/syscall/zx/fidl/fidl_test/encoding_new_test.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 605,
+      "author": {
+        "id": 31168
+      },
+      "writtenOn": "2018-12-05T23:29:29Z",
+      "side": 1,
+      "message": "[3/3 -- multipart comment]\n\nAnd here, you can merge both the baseErrorCasesUnmarshal in encoding_test.go and the ones defined below to ensure the new unmarshaling handles all cases.",
+      "revId": "d63e4f73207aa9f3730379dedaf9acd220a1ff68",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "27914183_cdc21ce6",
+        "filename": "src/syscall/zx/fidl/fidl_test/encoding_test.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 214,
+      "author": {
+        "id": 31168
+      },
+      "writtenOn": "2018-12-05T23:29:29Z",
+      "side": 1,
+      "message": "[2/3 -- multipart comment]\n\nYou can then define those cases in\n\nvar baseErrorCasesUnmarshal \u003d {...}\n\nand ensure Unmarshal adheres to that.",
+      "revId": "d63e4f73207aa9f3730379dedaf9acd220a1ff68",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    }
+  ]
+}
