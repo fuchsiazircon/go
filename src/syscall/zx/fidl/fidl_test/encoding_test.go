@@ -209,3 +209,23 @@ func TestEncodingIdentity(t *testing.T) {
 		}, 112, &TestSimpleTable{})
 	})
 }
+
+func TestDontPanic(t *testing.T) {
+	for _, tt := range baseErrorCasesUnmarshal {
+		t.Run(tt.name, func(t *testing.T) {
+			defer func() {
+				if r := recover(); r != nil {
+					t.Fatalf("code did panic: %v", r)
+				}
+			}()
+			err := Unmarshal(tt.input, nil, tt.message)
+			validationErr, ok := err.(ValidationError)
+			if !ok {
+				t.Fatalf("expected ValidationError, was %v", err)
+			}
+			if validationErr.Code() != tt.errorCode {
+				t.Fatalf("expected %s, was %s", tt.errorCode, validationErr.Code())
+			}
+		})
+	}
+}

@@ -393,6 +393,40 @@ func (ex successCase) check(t *testing.T) {
 	}
 }
 
+type errorCaseUnmarshal struct {
+	name      string
+	message   Message
+	input     []byte
+	errorCode ErrorCode
+}
+
+var baseErrorCasesUnmarshal []errorCaseUnmarshal = []errorCaseUnmarshal{
+	{"EmptyArray TestSimple", &TestSimple{}, []byte{}, ErrPayloadTooSmall},
+	{"Nil Array TestSimple", &TestSimple{}, nil, ErrPayloadTooSmall},
+	{"Small Array TestSimple", &TestSimple{}, []byte{0x00, 0x0}, ErrPayloadTooSmall},
+	{"EmptyArray TestSimpleBool", &TestSimpleBool{}, []byte{}, ErrPayloadTooSmall},
+	{"Nil Array TestSimpleBool", &TestSimpleBool{}, nil, ErrPayloadTooSmall},
+	{"EmptyArray TestAlignment1", &TestAlignment1{}, []byte{}, ErrPayloadTooSmall},
+	{"Nil Array TestAlignment1", &TestAlignment1{}, nil, ErrPayloadTooSmall},
+	{"Small Array TestAlignment1", &TestAlignment1{}, []byte{0x00, 0x0}, ErrPayloadTooSmall},
+	{"EmptyArray TestAlignment2", &TestAlignment2{}, []byte{}, ErrPayloadTooSmall},
+	{"Nil Array TestAlignment2", &TestAlignment2{}, nil, ErrPayloadTooSmall},
+	{"Small Array TestAlignment2", &TestAlignment2{}, []byte{0x00, 0x0}, ErrPayloadTooSmall},
+	{"Small Array TestAlignment2 2", &TestAlignment2{}, make([]byte, 10), ErrPayloadTooSmall},
+	{"EmptyArray TestFloat1", &TestFloat1{}, []byte{}, ErrPayloadTooSmall},
+	{"Nil Array TestFloat1", &TestFloat1{}, nil, ErrPayloadTooSmall},
+	{"Small Array TestFloat1", &TestFloat1{}, []byte{0x00, 0x0}, ErrPayloadTooSmall},
+	{"EmptyArray TestFloat2", &TestFloat2{}, []byte{}, ErrPayloadTooSmall},
+	{"Nil Array TestFloat2", &TestFloat2{}, nil, ErrPayloadTooSmall},
+	{"Small Array TestFloat2", &TestFloat2{}, []byte{0x00, 0x0}, ErrPayloadTooSmall},
+	{"EmptyArray TestFloat3", &TestFloat3{}, []byte{}, ErrPayloadTooSmall},
+	{"Nil Array TestFloat3", &TestFloat3{}, nil, ErrPayloadTooSmall},
+	{"Small Array TestFloat3", &TestFloat3{}, []byte{0x00, 0x0}, ErrPayloadTooSmall},
+	{"Small Array TestFloat3 2", &TestFloat3{}, make([]byte, 6), ErrPayloadTooSmall},
+	{"non-zero-or-one-bool", &TestSimpleBool{}, []byte{2}, ErrInvalidBoolValue},
+	{"wrong-tag", &TestUnion1{}, []byte{0, 0, 0, 4}, ErrInvalidUnionTag},
+}
+
 var simpleTableWithXY = []byte{
 	5, 0, 0, 0, 0, 0, 0, 0, // max ordinal
 	255, 255, 255, 255, 255, 255, 255, 255, // alloc present
@@ -601,18 +635,9 @@ func TestFailuresMarshal(t *testing.T) {
 		})
 	}
 }
+
 func TestFailuresUnmarshalNoHandles(t *testing.T) {
-	cases := []struct {
-		name      string
-		input     []byte
-		message   Message
-		errorCode ErrorCode
-	}{
-		{"zero-bytes", []byte{}, &TestSimple{}, ErrPayloadTooSmall},
-		{"non-zero-or-one-bool", []byte{2}, &TestSimpleBool{}, ErrInvalidBoolValue},
-		{"wrong-tag", []byte{0, 0, 0, 4}, &TestUnion1{}, ErrInvalidUnionTag},
-	}
-	for _, ex := range cases {
+	for _, ex := range baseErrorCasesUnmarshal {
 		t.Run(ex.name, func(t *testing.T) {
 			err := UnmarshalNew(ex.input, nil, ex.message)
 			validationErr, ok := err.(ValidationError)
