@@ -209,3 +209,36 @@ func TestEncodingIdentity(t *testing.T) {
 		}, 112, &TestSimpleTable{})
 	})
 }
+
+type structWithInt struct {
+	Id int64
+}
+
+func (s *structWithInt) InlineSize() int { return 8 }
+
+func (s *structWithInt) InlineAlignment() int { return 0 }
+
+func TestDontPanicOnSmallPayloads(t *testing.T) {
+	var tests = []struct {
+		name    string
+		payload Payload
+		data    []byte
+	}{
+		{"Empty array", &structWithInt{}, make([]byte, 0)},
+		{"Nil Array", &structWithInt{}, nil},
+		{"Small Array", &structWithInt{}, make([]byte, 3)},
+	}
+
+	for _, tt := range tests {
+		t.Run(tt.name, func(t *testing.T) {
+			defer func() {
+				if r := recover(); r != nil {
+					t.Fatalf("code did panic: %v", r)
+				}
+			}()
+			if err := Unmarshal(tt.data, nil, tt.payload); err != ErrPayloadTooSmall {
+				t.Fatalf("Unexpected error: %v", err)
+			}
+		})
+	}
+}
