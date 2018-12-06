@@ -400,31 +400,70 @@ type errorCaseUnmarshal struct {
 	errorCode ErrorCode
 }
 
-var baseErrorCasesUnmarshal = []errorCaseUnmarshal{
-	{"empty-array-TestSimple", &TestSimple{}, []byte{}, ErrPayloadTooSmall},
-	{"nil-array-TestSimple", &TestSimple{}, nil, ErrPayloadTooSmall},
-	{"small-array-TestSimple", &TestSimple{}, []byte{0x00, 0x0}, ErrPayloadTooSmall},
-	{"empty-array-TestSimpleBool", &TestSimpleBool{}, []byte{}, ErrPayloadTooSmall},
-	{"nil-array-TestSimpleBool", &TestSimpleBool{}, nil, ErrPayloadTooSmall},
-	{"empty-array-TestAlignment1", &TestAlignment1{}, []byte{}, ErrPayloadTooSmall},
-	{"nil-array-TestAlignment1", &TestAlignment1{}, nil, ErrPayloadTooSmall},
-	{"small-array-TestAlignment1", &TestAlignment1{}, []byte{0x00, 0x0}, ErrPayloadTooSmall},
-	{"empty-array-TestAlignment2", &TestAlignment2{}, []byte{}, ErrPayloadTooSmall},
-	{"nil-array-TestAlignment2", &TestAlignment2{}, nil, ErrPayloadTooSmall},
-	{"small-array-TestAlignment2", &TestAlignment2{}, []byte{0x00, 0x0}, ErrPayloadTooSmall},
-	{"small-array-TestAlignment2-2", &TestAlignment2{}, make([]byte, 10), ErrPayloadTooSmall},
-	{"empty-array-TestFloat1", &TestFloat1{}, []byte{}, ErrPayloadTooSmall},
-	{"nil-array-TestFloat1", &TestFloat1{}, nil, ErrPayloadTooSmall},
-	{"small-array-TestFloat1", &TestFloat1{}, []byte{0x00, 0x0}, ErrPayloadTooSmall},
-	{"empty-array-TestFloat2", &TestFloat2{}, []byte{}, ErrPayloadTooSmall},
-	{"nil-array-TestFloat2", &TestFloat2{}, nil, ErrPayloadTooSmall},
-	{"small-array-TestFloat2", &TestFloat2{}, []byte{0x00, 0x0}, ErrPayloadTooSmall},
-	{"empty-array-TestFloat3", &TestFloat3{}, []byte{}, ErrPayloadTooSmall},
-	{"nil-array-TestFloat3", &TestFloat3{}, nil, ErrPayloadTooSmall},
-	{"small-array-TestFloat3", &TestFloat3{}, []byte{0x00, 0x0}, ErrPayloadTooSmall},
-	{"small-array-TestFloat3-2", &TestFloat3{}, make([]byte, 6), ErrPayloadTooSmall},
+var baseErrorCasesUnmarshal = append([]errorCaseUnmarshal{
 	{"non-zero-or-one-bool", &TestSimpleBool{}, []byte{2}, ErrInvalidBoolValue},
 	{"wrong-tag", &TestUnion1{}, []byte{0, 0, 0, 4}, ErrInvalidUnionTag},
+}, smallPayloadErrorCases()...)
+
+// smallPayloadErrorCases generates a list of error cases that expect to receive an ErrPayloadTooSmall error.
+func smallPayloadErrorCases() []errorCaseUnmarshal {
+	var types = []Message{
+		&TestSimple{},
+		&TestAlignment1{},
+		&TestAlignment2{},
+		&TestFloat1{},
+		&TestFloat2{},
+		&TestFloat3{},
+		&TestArray1{},
+		&TestArray2{},
+		&TestArray3{},
+		&TestArray4{},
+		&TestString1{},
+		&TestString2{},
+		&TestString3{},
+		&TestVector1{},
+		&TestVector2{},
+		&TestStruct1{},
+		&TestStruct2{},
+		&TestUnion1{},
+		&TestUnion2{},
+		&TestHandle1{},
+		&TestHandle2{},
+		&TestInterface1{},
+		&TestOptSimpleTable{},
+		&TestNewerSimpleTable{},
+		&TestTableWithStringAndVector{},
+		&TestFuchsiaIoReadAtResponse{},
+		&TestFuchsiaIoWriteAtRequest{},
+		&Test1EchoRequest{},
+		&Test1EchoResponse{},
+		&Test1SurpriseResponse{},
+	}
+
+	errorCases := []errorCaseUnmarshal{}
+
+	for _, t := range types {
+		val := reflect.TypeOf(t).Elem()
+		name := val.Name()
+		size := int(val.Size()) - 8 // All these structs have a fidl struct annotation that takes 8 bytes.
+		fmt.Println(name, size)
+		cases := []errorCaseUnmarshal{
+			{fmt.Sprintf("nil-array-%s", name), t, nil, ErrPayloadTooSmall},
+			{fmt.Sprintf("empty-array-%s", name), t, []byte{}, ErrPayloadTooSmall},
+			{fmt.Sprintf("one-byte-array-%s", name), t, []byte{0x0}, ErrPayloadTooSmall},
+			{fmt.Sprintf("two-bytes-array-%s", name), t, []byte{0x0, 0x0}, ErrPayloadTooSmall},
+			{fmt.Sprintf("two-bytes-short-%s", name), t, make([]byte, size-2), ErrPayloadTooSmall},
+			{fmt.Sprintf("one-byte-short-%s", name), t, make([]byte, size-1), ErrPayloadTooSmall},
+		}
+		errorCases = append(errorCases, cases...)
+	}
+
+	errorCases = append(errorCases,
+		errorCaseUnmarshal{"nil-array-TestSimpleBool", &TestSimpleBool{}, nil, ErrPayloadTooSmall},
+		errorCaseUnmarshal{"empty-array-TestSimpleBool", &TestSimpleBool{}, []byte{}, ErrPayloadTooSmall},
+	)
+
+	return errorCases
 }
 
 var simpleTableWithXY = []byte{
