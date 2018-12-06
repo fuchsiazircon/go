@@ -1,0 +1,55 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "6e1dc37c_d26014cd",
+        "filename": "src/syscall/zx/fidl/encoding.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 860,
+      "author": {
+        "id": 31168
+      },
+      "writtenOn": "2018-12-06T03:52:56Z",
+      "side": 1,
+      "message": "Of note, t.Kind() is a cheap call, see https://golang.org/src/reflect/type.go#L785\n\nHere, the two ifs + switch (i.e. 3 jumps) is the bigger factor.\n\nThese small optimizations aren\u0027t that important though :)",
+      "revId": "bb399115a513cfd12f591c275866cb1a5428ad52",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3b038889_6b848f09",
+        "filename": "src/syscall/zx/fidl/fidl_test/encoding_new_test.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 403,
+      "author": {
+        "id": 31168
+      },
+      "writtenOn": "2018-12-06T03:52:56Z",
+      "side": 1,
+      "message": "nit: you don\u0027t need to dup the type\n\nvar foo \u003d []errorCaseUnmarshal{ ...\n\nis enough",
+      "revId": "bb399115a513cfd12f591c275866cb1a5428ad52",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c3ae3e92_c7ab45cb",
+        "filename": "src/syscall/zx/fidl/fidl_test/encoding_new_test.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 404,
+      "author": {
+        "id": 31168
+      },
+      "writtenOn": "2018-12-06T03:52:56Z",
+      "side": 1,
+      "message": "nit: because these names are used in t.Run() they\u0027ll be converted to hyphenated names, which can be confusing if you\u0027re grepping abck into the code to figure out where a test failure comes from. As a result, it\u0027s traditional to only use mixed case with hyphens.\n\nNot a big deal, just mentioning it for Go fu.",
+      "revId": "bb399115a513cfd12f591c275866cb1a5428ad52",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    }
+  ]
+}
