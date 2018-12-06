@@ -576,8 +576,22 @@ func (m mTable) marshal(v reflect.Value, out *encoder) error {
 }
 
 func (m mTable) unmarshal(in *decoder, v reflect.Value) error {
-	maxOrdinal := int(in.readUint(8))
-	allocPtr := in.readUint(8)
+	mou, err := in.safeReadUint(8)
+	if err != nil {
+		return err
+	}
+
+	// uints/ints are only guaranteed to be 32 bit longs.
+	// we use maxOrdinal as an int, so we must make sure that it fits.
+	if mou > uint64(^uint(0)) {
+		return newValueError(ErrUnexpectedOrdinal, v)
+	}
+	maxOrdinal := int(mou)
+
+	allocPtr, err := in.safeReadUint(8)
+	if err != nil {
+		return err
+	}
 	switch allocPtr {
 	case allocPresent:
 		// good
@@ -602,9 +616,22 @@ func (m mTable) unmarshal(in *decoder, v reflect.Value) error {
 	for ordinal <= maxOrdinal {
 		fieldKnown := index < numKnown && ordinal == m.ordinals[index]
 
-		numBytes := int(in.readUint(4))
-		numHandles := int(in.readUint(4))
-		fieldPresent := in.readUint(8)
+		nbu, err := in.safeReadUint(4)
+		if err != nil {
+			return err
+		}
+		numBytes := int(nbu)
+
+		nhu, err := in.safeReadUint(4)
+		if err != nil {
+			return err
+		}
+		numHandles := int(nhu)
+
+		fieldPresent, err := in.safeReadUint(8)
+		if err != nil {
+			return err
+		}
 		switch fieldPresent {
 		case allocPresent:
 			if fieldKnown {

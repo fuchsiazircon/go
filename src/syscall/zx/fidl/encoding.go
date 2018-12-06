@@ -661,30 +661,16 @@ type decoder struct {
 	handles []zx.Handle
 }
 
-// readInt reads a signed integer value of byte-width size from the buffer.
+// safeReadUint reads an integer value of byte-width size from the
+// buffer, and protects against buffer overflows.
 //
-// Before it reads, however, it moves the head forward so as to be naturally
-// aligned with the byte-width of the integer it is reading.
-//
-// size must be a power of 2 <= 8.
-// TODO(pascallouis): remove when switched over to new marshaling.
-func (d *decoder) readInt(size int) int64 {
-	return int64(d.readUint(size))
-}
-
-// readUint reads an unsigned integer value of byte-width size from the buffer.
-//
-// Before it reads, however, it moves the head forward so as to be naturally
-// aligned with the byte-width of the integer it is reading.
+// Before a read, the head is moved forward so as to be naturally aligned with
+// the byte-width of the integer it is reading.
 //
 // size must be a power of 2 <= 8.
-// TODO(pascallouis): remove when switched over to new marshaling.
-func (d *decoder) readUint(size int) uint64 {
-	val, err := d.safeReadUint(size)
-	if err != nil {
-		panic(err)
-	}
-	return val
+func (d *decoder) safeReadInt(size int) (int64, error) {
+	i, err := d.safeReadUint(size)
+	return int64(i), err
 }
 
 // safeReadUint reads an unsigned integer value of byte-width size from the
@@ -742,10 +728,13 @@ func (d *decoder) unmarshalStructOrUnionInline(t reflect.Type, v reflect.Value) 
 //
 // Expects the Type t and Value v to refer to a pointer to a golang struct.
 func (d *decoder) unmarshalStructOrUnionPointer(t reflect.Type, v reflect.Value) error {
-	if d.readUint(8) == noAlloc {
+	if i, err := d.safeReadUint(8); err != nil {
+		return err
+	} else if i == noAlloc {
 		v.Set(reflect.Zero(t))
 		return nil
 	}
+
 	// Create the new struct.
 	v.Set(reflect.New(t.Elem()))
 	et := t.Elem()
@@ -808,7 +797,10 @@ func (d *decoder) unmarshalStructFields(t reflect.Type, v reflect.Value) error {
 func (d *decoder) unmarshalUnion(t reflect.Type, v reflect.Value, alignment int) error {
 	// Save the head for proper padding.
 	head := d.head
-	kind := d.readUint(4)
+	kind, err := d.safeReadUint(4)
+	if err != nil {
+		return err
+	}
 
 	// Index into the fields of the struct, adding 1 for the tag.
 	fieldIndex := int(kind) + 1
@@ -899,11 +891,15 @@ func (d *decoder) unmarshalInline(t reflect.Type, v reflect.Value, n nestedTypeD
 // expected types and values are either pointers, i.e. *[]int8 or an "inline" vector value
 // i.e. []int8.
 func (d *decoder) unmarshalVector(t reflect.Type, v reflect.Value, n nestedTypeData) error {
-	size := int64(d.readUint(8))
-	if size < 0 {
+	size, err := d.safeReadInt(8)
+	if err != nil {
+		return err
+	} else if size < 0 {
 		return newExpectError(ErrVectorTooLong, math.MaxInt64, size)
 	}
-	if ptr := d.readUint(8); ptr == noAlloc {
+	if ptr, err := d.safeReadUint(8); err != nil {
+		return err
+	} else if ptr == noAlloc {
 		if t.Kind() != reflect.Ptr {
 			return newValueError(ErrUnexpectedNullRef, "vector")
 		}
@@ -958,11 +954,16 @@ func (d *decoder) unmarshalVector(t reflect.Type, v reflect.Value, n nestedTypeD
 // This method uses whether or not the type is a golang pointer type to determine if it is
 // nullable.
 func (d *decoder) unmarshalString(t reflect.Type, v reflect.Value, n nestedTypeData) error {
-	size := int64(d.readUint(8))
-	if size < 0 {
-		return newExpectError(ErrStringTooLong, math.MaxInt64, size)
+	size, err := d.safeReadInt(8)
+	if err != nil {
+		return err
+	} else if size < 0 {
+		return newExpectError(ErrVectorTooLong, math.MaxInt64, size)
 	}
-	if ptr := d.readUint(8); ptr == noAlloc {
+
+	if ptr, err := d.safeReadUint(8); err != nil {
+		return err
+	} else if ptr == noAlloc {
 		if t.Kind() != reflect.Ptr {
 			return newValueError(ErrUnexpectedNullRef, "string")
 		}
@@ -987,7 +988,10 @@ func (d *decoder) unmarshalString(t reflect.Type, v reflect.Value, n nestedTypeD
 // unmarshalHandle unmarshals a handle into a value, validating that it is valid if the handle is
 // not nullable.
 func (d *decoder) unmarshalHandle(v reflect.Value, n nestedTypeData) error {
-	h := d.readUint(4)
+	h, err := d.safeReadUint(4)
+	if err != nil {
+		return err
+	}
 	switch h {
 	case uint64(noHandle):
 		if !n.nullable {
@@ -1051,10 +1055,27 @@ func UnmarshalHeader(data []byte, m *MessageHeader) error {
 		return ErrMessageTooSmall
 	}
 	d := decoder{buffer: data}
-	m.Txid = uint32(d.readUint(4))
-	m.Reserved = uint32(d.readUint(4))
-	m.Flags = uint32(d.readUint(4))
-	m.Ordinal = uint32(d.readUint(4))
+	txid, err := d.safeReadUint(4)
+	if err != nil {
+		return err
+	}
+	reserved, err := d.safeReadUint(4)
+	if err != nil {
+		return err
+	}
+	flags, err := d.safeReadUint(4)
+	if err != nil {
+		return err
+	}
+	ordinal, err := d.safeReadUint(4)
+	if err != nil {
+		return err
+	}
+
+	m.Txid = uint32(txid)
+	m.Reserved = uint32(reserved)
+	m.Flags = uint32(flags)
+	m.Ordinal = uint32(ordinal)
 	return nil
 }
 
