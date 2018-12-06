@@ -37,6 +37,24 @@
     },
     {
       "key": {
+        "uuid": "ed45a41e_486db99f",
+        "filename": "src/syscall/zx/fidl/encoding.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 681,
+      "author": {
+        "id": 24295
+      },
+      "writtenOn": "2018-12-06T01:36:18Z",
+      "side": 1,
+      "message": "Will be addressed in a future CL",
+      "parentUuid": "02e14498_791e01e5",
+      "revId": "d63e4f73207aa9f3730379dedaf9acd220a1ff68",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "3ed27db0_7cf6b77f",
         "filename": "src/syscall/zx/fidl/encoding_new.go",
         "patchSetId": 5
@@ -48,6 +66,24 @@
       "writtenOn": "2018-12-05T23:29:29Z",
       "side": 1,
       "message": "I used the wrong readUint when implementating tables :(",
+      "revId": "d63e4f73207aa9f3730379dedaf9acd220a1ff68",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4655efc7_2d08a774",
+        "filename": "src/syscall/zx/fidl/encoding_new.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 579,
+      "author": {
+        "id": 24295
+      },
+      "writtenOn": "2018-12-06T01:36:18Z",
+      "side": 1,
+      "message": "Will be addressed in a future CL.",
+      "parentUuid": "3ed27db0_7cf6b77f",
       "revId": "d63e4f73207aa9f3730379dedaf9acd220a1ff68",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
       "unresolved": true
@@ -71,6 +107,24 @@
     },
     {
       "key": {
+        "uuid": "2942e3ae_5f697cab",
+        "filename": "src/syscall/zx/fidl/encoding_new.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 605,
+      "author": {
+        "id": 24295
+      },
+      "writtenOn": "2018-12-06T01:36:18Z",
+      "side": 1,
+      "message": "Will be addressed in a future CL.",
+      "parentUuid": "f7dddfe8_31dc9c07",
+      "revId": "d63e4f73207aa9f3730379dedaf9acd220a1ff68",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "a54e3547_1ed46054",
         "filename": "src/syscall/zx/fidl/fidl_test/encoding_new_test.go",
         "patchSetId": 5
@@ -85,6 +139,24 @@
       "revId": "d63e4f73207aa9f3730379dedaf9acd220a1ff68",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c2b72a76_2cdb4517",
+        "filename": "src/syscall/zx/fidl/fidl_test/encoding_new_test.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 362,
+      "author": {
+        "id": 24295
+      },
+      "writtenOn": "2018-12-06T01:36:18Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a54e3547_1ed46054",
+      "revId": "d63e4f73207aa9f3730379dedaf9acd220a1ff68",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
     },
     {
       "key": {
@@ -105,6 +177,24 @@
     },
     {
       "key": {
+        "uuid": "c634553e_04064d7f",
+        "filename": "src/syscall/zx/fidl/fidl_test/encoding_new_test.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 605,
+      "author": {
+        "id": 24295
+      },
+      "writtenOn": "2018-12-06T01:36:18Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "8bcd2f46_0e38f22a",
+      "revId": "d63e4f73207aa9f3730379dedaf9acd220a1ff68",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "27914183_cdc21ce6",
         "filename": "src/syscall/zx/fidl/fidl_test/encoding_test.go",
         "patchSetId": 5
@@ -119,6 +209,24 @@
       "revId": "d63e4f73207aa9f3730379dedaf9acd220a1ff68",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b055448b_6c049a28",
+        "filename": "src/syscall/zx/fidl/fidl_test/encoding_test.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 214,
+      "author": {
+        "id": 24295
+      },
+      "writtenOn": "2018-12-06T01:36:18Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "27914183_cdc21ce6",
+      "revId": "d63e4f73207aa9f3730379dedaf9acd220a1ff68",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
     }
   ]
 }
