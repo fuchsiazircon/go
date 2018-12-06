@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "792210e0_aa085ac8",
+        "filename": "src/syscall/zx/fidl/encoding.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 860,
+      "author": {
+        "id": 24295
+      },
+      "writtenOn": "2018-12-06T05:28:12Z",
+      "side": 1,
+      "message": "Thanks for pointing that out! I just always assume that anything that comes from `reflect` is super slow.",
+      "parentUuid": "6e1dc37c_d26014cd",
+      "revId": "bb399115a513cfd12f591c275866cb1a5428ad52",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "3b038889_6b848f09",
         "filename": "src/syscall/zx/fidl/fidl_test/encoding_new_test.go",
         "patchSetId": 7
@@ -36,6 +54,24 @@
     },
     {
       "key": {
+        "uuid": "2a5e446d_13bdc1af",
+        "filename": "src/syscall/zx/fidl/fidl_test/encoding_new_test.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 403,
+      "author": {
+        "id": 24295
+      },
+      "writtenOn": "2018-12-06T05:28:12Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3b038889_6b848f09",
+      "revId": "bb399115a513cfd12f591c275866cb1a5428ad52",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "c3ae3e92_c7ab45cb",
         "filename": "src/syscall/zx/fidl/fidl_test/encoding_new_test.go",
         "patchSetId": 7
@@ -50,6 +86,24 @@
       "revId": "bb399115a513cfd12f591c275866cb1a5428ad52",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3a069e49_9191c6c6",
+        "filename": "src/syscall/zx/fidl/fidl_test/encoding_new_test.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 404,
+      "author": {
+        "id": 24295
+      },
+      "writtenOn": "2018-12-06T05:28:12Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c3ae3e92_c7ab45cb",
+      "revId": "bb399115a513cfd12f591c275866cb1a5428ad52",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
     }
   ]
 }
