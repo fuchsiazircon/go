@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "eee241ca_cc33571c",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 4
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 31168
+      },
+      "writtenOn": "2018-12-07T16:01:29Z",
+      "side": 1,
+      "message": "[fidl][go]?",
+      "revId": "e6eb6b0452922009a8bb58531488703c51a0d860",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    }
+  ]
+}
