@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "d0c9416d_843f0d43",
+        "filename": "src/syscall/zx/fidl/fidl_test/encoding_new_test.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 409,
+      "author": {
+        "id": 24295
+      },
+      "writtenOn": "2018-12-07T01:26:04Z",
+      "side": 1,
+      "message": "This was an attempt to generate a bunch of test cases for all the test structures, but it had a couple of shortcomings:\n\n+ Using InlineSize() does not necessarily match the real size of the struct fields. For example, TestFloat3 reports a size of 32 when the fields have size 24.\n+ Using reflect\u0027s Type.Size() is not necessarily accurate (unexported fields should be ignored).\n+ This approach falls short when working with handles, interfaces and pointers, as it is hard to generate those values with the test.\n\nI am going to go back to the old way of adding the test cases and just add tests for array, string, vector, struct and union.",
+      "range": {
+        "startLine": 409,
+        "startChar": 32,
+        "endLine": 409,
+        "endChar": 50
+      },
+      "revId": "0ba0644da0ce600a11c81ff666aeaec56168dd64",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    }
+  ]
+}
