@@ -42,6 +42,30 @@
     },
     {
       "key": {
+        "uuid": "d0705422_8f3d8285",
+        "filename": "src/syscall/zx/fidl/encoding.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 665,
+      "author": {
+        "id": 24295
+      },
+      "writtenOn": "2018-12-08T00:06:42Z",
+      "side": 1,
+      "message": "True. I just copied the comment from the other function. Changed it!",
+      "parentUuid": "6e93329c_dd9d9ab8",
+      "range": {
+        "startLine": 665,
+        "startChar": 11,
+        "endLine": 665,
+        "endChar": 48
+      },
+      "revId": "e6eb6b0452922009a8bb58531488703c51a0d860",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "dc81bd8d_2e43d1d5",
         "filename": "src/syscall/zx/fidl/encoding.go",
         "patchSetId": 4
@@ -53,6 +77,30 @@
       "writtenOn": "2018-12-07T19:22:47Z",
       "side": 1,
       "message": "There\u0027s no \"unsafeReadInt\" or \"readInt\" anymore, so the \"safe\" qualifier makes me think, \"Safer than what?\" Can we just call these functions \"readInt\" and \"readUint\"?",
+      "range": {
+        "startLine": 671,
+        "startChar": 18,
+        "endLine": 671,
+        "endChar": 29
+      },
+      "revId": "e6eb6b0452922009a8bb58531488703c51a0d860",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f0033e2a_fd77d1af",
+        "filename": "src/syscall/zx/fidl/encoding.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 671,
+      "author": {
+        "id": 24295
+      },
+      "writtenOn": "2018-12-08T00:06:42Z",
+      "side": 1,
+      "message": "Good point! Renamed everywhere.",
+      "parentUuid": "dc81bd8d_2e43d1d5",
       "range": {
         "startLine": 671,
         "startChar": 18,
