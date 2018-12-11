@@ -306,10 +306,11 @@ var (
 )
 
 var (
-	stdioMu sync.Mutex
-	stdin   fdio.FDIO
-	stdout  fdio.FDIO
-	stderr  fdio.FDIO
+	stdioMu   sync.Mutex
+	stdin     fdio.FDIO
+	stdout    fdio.FDIO
+	stderr    fdio.FDIO
+	stdioDone bool
 )
 
 const fdsOff = 1e6 // move outside the fd range of unistd.c  FDIO
@@ -409,6 +410,7 @@ func init() {
 	if err != nil {
 		println("syscall: failed to create fdio stderr: ", err.Error())
 	}
+	stdioDone = true
 	stdioMu.Unlock()
 }
 
@@ -416,13 +418,16 @@ func Write(fd int, p []byte) (n int, err error) {
 	switch fd {
 	case Stdout:
 		stdioMu.Lock()
+		defer stdioMu.Unlock()
 		n, err := stdout.Write(p)
-		stdioMu.Unlock()
 		return n, err
 	case Stderr:
 		stdioMu.Lock()
+		defer stdioMu.Unlock()
+		if stdioDone == false {
+			return 0, nil
+		}
 		n, err := stderr.Write(p)
-		stdioMu.Unlock()
 		return n, err
 	default:
 		fdsMu.Lock()

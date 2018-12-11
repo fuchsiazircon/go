@@ -244,9 +244,14 @@ const logBufMax = 224
 
 var logger zx.Handle
 var logBufferArray [logBufMax]byte
+var logBufferSlice slice
 var logBufferN int
 
+//go:linkname xxxsyswrite syscall.Write
+func xxxsyswrite(fd int, p []byte) (n int, err error)
+
 //go:nosplit
+//go:yeswritebarrierrec
 func write(fd uintptr, buf unsafe.Pointer, n int32) int32 {
 	if fd != 1 && fd != 2 {
 		panic("runtime.write(): can not write to non-log fd")
@@ -268,6 +273,14 @@ func write(fd uintptr, buf unsafe.Pointer, n int32) int32 {
 		c := *(*byte)(unsafe.Pointer(uintptr(buf) + uintptr(i)))
 
 		if c == '\n' {
+			logBufferSlice.array = unsafe.Pointer(&logBufferArray[0])
+			logBufferSlice.len = logBufferN
+			logBufferSlice.cap = logBufferN
+			s := *(*[]byte)(unsafe.Pointer(&logBufferSlice))
+			if _, err := xxxsyswrite(2, s); err != nil {
+				continue
+			}
+
 			zx.Sys_log_write(logger, uint32(logBufferN), unsafe.Pointer(&logBufferArray[0]), 0)
 			logBufferN = 0
 			continue
@@ -281,6 +294,14 @@ func write(fd uintptr, buf unsafe.Pointer, n int32) int32 {
 		logBufferN++
 
 		if logBufferN == len(logBufferArray) {
+			logBufferSlice.array = unsafe.Pointer(&logBufferArray[0])
+			logBufferSlice.len = logBufferN
+			logBufferSlice.cap = logBufferN
+			s := *(*[]byte)(unsafe.Pointer(&logBufferSlice))
+			if _, err := xxxsyswrite(2, s); err != nil {
+				continue
+			}
+
 			zx.Sys_log_write(logger, uint32(logBufferN), unsafe.Pointer(&logBufferArray[0]), 0)
 			logBufferN = 0
 		}
