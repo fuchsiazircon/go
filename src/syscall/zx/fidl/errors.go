@@ -49,6 +49,7 @@ const (
 	ErrStructIsNotPayload
 	ErrInvalidUnionTag
 	ErrPayloadTooSmall
+	ErrInvalidEmptyStruct
 )
 
 var errorCodeNames = []string{
@@ -69,6 +70,7 @@ var errorCodeNames = []string{
 	ErrStructIsNotPayload:   "ErrStructIsNotPayload",
 	ErrInvalidUnionTag:      "ErrInvalidUnionTag",
 	ErrPayloadTooSmall:      "ErrPayloadTooSmall",
+	ErrInvalidEmptyStruct:   "ErrInvalidEmptyStruct",
 }
 
 func (c ErrorCode) String() string {
@@ -113,6 +115,8 @@ func (e ErrorCode) Error() string {
 		return "union tag out of bounds"
 	case ErrPayloadTooSmall:
 		return "payload too small"
+	case ErrInvalidEmptyStruct:
+		return "invalid empty struct"
 	default:
 		return e.String()
 	}

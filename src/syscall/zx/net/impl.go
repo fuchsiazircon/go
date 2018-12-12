@@ -200,10 +200,9 @@ func (_ *AddrInfoHints) InlineSize() int {
 }
 
 type AddrStorage struct {
-	_      struct{} `fidl2:"s,24,4"`
-	Val    [16]uint8
-	Len    uint32
-	Unused [4]uint8
+	_   struct{} `fidl2:"s,20,4"`
+	Val [16]uint8
+	Len uint32
 }
 
 var _mAddrStorage = _bindings.CreateLazyMarshaler(AddrStorage{})
@@ -219,18 +218,17 @@ func (_ *AddrStorage) InlineAlignment() int {
 
 // Implements Payload.
 func (_ *AddrStorage) InlineSize() int {
-	return 24
+	return 20
 }
 
 type AddrInfo struct {
-	_        struct{} `fidl2:"s,48,4"`
+	_        struct{} `fidl2:"s,40,4"`
 	Flags    int32
 	Family   int32
 	SockType int32
 	Protocol int32
 	Addr     AddrStorage
 	Port     uint16
-	Unused   [6]uint8
 }
 
 var _mAddrInfo = _bindings.CreateLazyMarshaler(AddrInfo{})
@@ -246,7 +244,7 @@ func (_ *AddrInfo) InlineAlignment() int {
 
 // Implements Payload.
 func (_ *AddrInfo) InlineSize() int {
-	return 48
+	return 40
 }
 
 type IpAddressTag uint32
@@ -291,12 +289,8 @@ const (
 	ConnectivityOnNetworkReachableOrdinal uint32 = 1
 )
 
-// Request for OnNetworkReachable.
-// OnNetworkReachable has no request.
-// Response for OnNetworkReachable.
-
 type ConnectivityOnNetworkReachableResponse struct {
-	_         struct{} `fidl2:"s,4,0"`
+	_         struct{} `fidl2:"s,8,0"`
 	Reachable bool
 }
 
@@ -313,7 +307,7 @@ func (_ *ConnectivityOnNetworkReachableResponse) InlineAlignment() int {
 
 // Implements Payload.
 func (_ *ConnectivityOnNetworkReachableResponse) InlineSize() int {
-	return 4
+	return 8
 }
 
 type ConnectivityInterface _bindings.Proxy
@@ -381,10 +375,8 @@ const (
 	LegacySocketProviderGetAddrInfoOrdinal uint32 = 2
 )
 
-// Request for OpenSocket.
-
 type LegacySocketProviderOpenSocketRequest struct {
-	_        struct{} `fidl2:"s,12,0"`
+	_        struct{} `fidl2:"s,16,0"`
 	Domain   SocketDomain
 	Type     SocketType
 	Protocol SocketProtocol
@@ -403,10 +395,8 @@ func (_ *LegacySocketProviderOpenSocketRequest) InlineAlignment() int {
 
 // Implements Payload.
 func (_ *LegacySocketProviderOpenSocketRequest) InlineSize() int {
-	return 12
+	return 16
 }
-
-// Response for OpenSocket.
 
 type LegacySocketProviderOpenSocketResponse struct {
 	_      struct{}   `fidl2:"s,8,0"`
@@ -429,8 +419,6 @@ func (_ *LegacySocketProviderOpenSocketResponse) InlineAlignment() int {
 func (_ *LegacySocketProviderOpenSocketResponse) InlineSize() int {
 	return 8
 }
-
-// Request for GetAddrInfo.
 
 type LegacySocketProviderGetAddrInfoRequest struct {
 	_       struct{} `fidl2:"s,40,0"`
@@ -455,10 +443,8 @@ func (_ *LegacySocketProviderGetAddrInfoRequest) InlineSize() int {
 	return 40
 }
 
-// Response for GetAddrInfo.
-
 type LegacySocketProviderGetAddrInfoResponse struct {
-	_      struct{} `fidl2:"s,200,0"`
+	_      struct{} `fidl2:"s,168,0"`
 	Status AddrInfoStatus
 	Nres   uint32
 	Res    [4]AddrInfo
@@ -477,7 +463,7 @@ func (_ *LegacySocketProviderGetAddrInfoResponse) InlineAlignment() int {
 
 // Implements Payload.
 func (_ *LegacySocketProviderGetAddrInfoResponse) InlineSize() int {
-	return 200
+	return 168
 }
 
 type LegacySocketProviderInterface _bindings.Proxy
@@ -492,6 +478,7 @@ func (p *LegacySocketProviderInterface) OpenSocket(domain SocketDomain, type_ So
 	err := ((*_bindings.Proxy)(p)).Call(LegacySocketProviderOpenSocketOrdinal, &req_, &resp_)
 	return resp_.S, resp_.Status, err
 }
+
 func (p *LegacySocketProviderInterface) GetAddrInfo(node *string, service *string, hints *AddrInfoHints) (AddrInfoStatus, uint32, [4]AddrInfo, error) {
 	req_ := LegacySocketProviderGetAddrInfoRequest{
 		Node:    node,

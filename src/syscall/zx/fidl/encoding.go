@@ -371,12 +371,25 @@ func (e *encoder) marshalStructOrUnionPointer(t reflect.Type, v reflect.Value) e
 //
 // It marshals only exported struct fields.
 func (e *encoder) marshalStructFields(t reflect.Type, v reflect.Value) error {
+	// TODO(FIDL-410): Currently, we generate a request or response struct with
+	// size 0 for methods and events with no arguments or returns. This escapes
+	// this case. We shouldn't generate those structs, and instead assemble
+	// transactional messages differently.
+	if v.Addr().Interface().(Payload).InlineSize() == 0 {
+		return nil
+	}
+
+	var exportedNumFields int
+
 	for i := 0; i < t.NumField(); i++ {
 		f := t.Field(i)
 		// If it's an unexported field, ignore it.
 		if f.PkgPath != "" {
 			continue
 		}
+
+		exportedNumFields++
+
 		var n nestedTypeData
 		if err := n.FromTag(f.Tag, false); err != nil {
 			return err
@@ -385,6 +398,12 @@ func (e *encoder) marshalStructFields(t reflect.Type, v reflect.Value) error {
 			return err
 		}
 	}
+
+	if exportedNumFields == 0 {
+		// Encountered an empty struct, which is all-zero and has a size of 1.
+		e.writeUint(0, 1)
+	}
+
 	return nil
 }
 
@@ -772,20 +791,47 @@ func (d *decoder) unmarshalStructOrUnionPointer(t reflect.Type, v reflect.Value)
 //
 // Expects the Type t and Value v to refer to a struct value, not a pointer.
 func (d *decoder) unmarshalStructFields(t reflect.Type, v reflect.Value) error {
+	// TODO(FIDL-410): Currently, we generate a request or response struct with
+	// size 0 for methods and events with no arguments or returns. This escapes
+	// this case. We shouldn't generate those structs, and instead assemble
+	// transactional messages differently.
+	if v.Addr().Interface().(Payload).InlineSize() == 0 {
+		return nil
+	}
+
+	var exportedNumFields int
+
 	for i := 0; i < t.NumField(); i++ {
 		f := t.Field(i)
+
 		// If it's an unexported field, ignore it.
 		if f.PkgPath != "" {
 			continue
 		}
+
+		exportedNumFields++
+
 		var n nestedTypeData
 		if err := n.FromTag(f.Tag, false); err != nil {
 			return err
 		}
+
 		if err := d.unmarshal(f.Type, v.Field(i), n); err != nil {
 			return err
 		}
 	}
+
+	if exportedNumFields == 0 {
+		// Encountered an empty struct, which should be all-zero and has a size of
+		// 1.
+		expectedZero, err := d.readUint(1)
+		if err != nil {
+			return err
+		} else if expectedZero != 0 {
+			return newValueError(ErrInvalidEmptyStruct, expectedZero)
+		}
+	}
+
 	return nil
 }
 
@@ -1046,6 +1092,7 @@ func (d *decoder) unmarshal(t reflect.Type, v reflect.Value, n nestedTypeData) e
 		// first field is a zx.Channel.
 		return d.unmarshalHandle(v.Field(0), n)
 	}
+
 	return d.unmarshalInline(t, v, n)
 }
 
@@ -1105,5 +1152,6 @@ func Unmarshal(data []byte, handles []zx.Handle, s Payload) error {
 		handles:    handles,
 		nextObject: nextObject,
 	}
+
 	return d.unmarshalStructFields(t, reflect.ValueOf(s).Elem())
 }
