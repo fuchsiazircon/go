@@ -45,9 +45,10 @@ func CreateMarshaler(sample interface{}) (Marshaler, error) {
 // instead the lazy marshaler will panic on first use if a marshaler
 // cannot be created of the sample provided.
 func CreateLazyMarshaler(sample interface{}) Marshaler {
-	return &lazyMarshaler{
-		sample: sample,
-	}
+	return MustCreateMarshaler(sample)
+	// return &lazyMarshaler{
+	// 	sample: sample,
+	// }
 }
 
 type lazyMarshaler struct {
@@ -109,7 +110,7 @@ func MarshalNew(message Message, data []byte, handles []zx.Handle) (int, int, er
 	// Now, let's get the value of s, marshal the header into a starting
 	// buffer, and then marshal the rest of the payload in s.
 	out := &encoder{buffer: data[:0], handles: handles[:0]}
-	out.head = out.newObject(m.getSize())
+	out.head = out.newObject(m.getSize(), true)
 	if err := m.marshal(v, out); err != nil {
 		return 0, 0, err
 	}
@@ -119,6 +120,7 @@ func MarshalNew(message Message, data []byte, handles []zx.Handle) (int, int, er
 // UnmarshalNew unmarshals (or decodes) into message using the data and handles
 // slices.
 func UnmarshalNew(data []byte, handles []zx.Handle, message Message) error {
+	println("UnmarshalNew0")
 	// By construction, we know that message is a pointer to a struct since
 	// we only generate pointer receiver methods for top-level messages.
 	// Should one implement the interface differently, and call into this
@@ -532,7 +534,7 @@ func (m mTable) marshal(v reflect.Value, out *encoder) error {
 
 	// Encode in the out-of-line object.
 	oldHead := out.head
-	out.head = out.newObject(maxOrdinal * envelopeSize)
+	out.head = out.newObject(maxOrdinal*envelopeSize, true)
 
 	// Envelopes.
 	var (
@@ -545,7 +547,7 @@ func (m mTable) marshal(v reflect.Value, out *encoder) error {
 			numHandles := len(out.handles)
 			envelopeHead := out.head
 			elementHead := len(out.buffer)
-			out.head = out.newObject(m.fields[index].getSize())
+			out.head = out.newObject(m.fields[index].getSize(), true)
 			if err := m.fields[index].marshal(v.Field(fieldIndex), out); err != nil {
 				return err
 			}
@@ -664,7 +666,7 @@ func (m mOptStructUnionTable) marshal(v reflect.Value, out *encoder) error {
 
 	// Set up the out-of-line space and the head.
 	oldHead := out.head
-	out.head = out.newObject(align(m.Marshaler.getSize(), 8))
+	out.head = out.newObject(align(m.Marshaler.getSize(), 8), true)
 
 	// Marshal field.
 	if err := m.Marshaler.marshal(v.Elem(), out); err != nil {
@@ -768,7 +770,7 @@ func (m mVector) marshal(v reflect.Value, out *encoder) error {
 
 	// Encode in the out-of-line object.
 	oldHead := out.head
-	out.head = out.newObject(vLen * m.Marshaler.getSize())
+	out.head = out.newObject(vLen*m.Marshaler.getSize(), true)
 
 	// Marshal elements.
 	if m.isVectorUint8 {
@@ -1011,7 +1013,7 @@ func (m mString) marshal(v reflect.Value, out *encoder) error {
 	out.writeUint(allocPresent, 8)
 
 	// Create a new out-of-line object and write bytes of the string.
-	head := out.newObject(length)
+	head := out.newObject(length, true)
 	copy(out.buffer[head:], s)
 
 	return nil

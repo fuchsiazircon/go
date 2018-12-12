@@ -140,6 +140,14 @@ func TestEncodingIdentity(t *testing.T) {
 				B: nil,
 			},
 		}, 152, &TestStruct2{})
+		testIdentity(t, &TestUint8Struct{}, 8, &TestUint8Struct{})
+		testIdentity(t, &TestEmptyStruct{}, 8, &TestEmptyStruct{})
+		testIdentity(t, &TestLotsOfEmpty{}, 8, &TestLotsOfEmpty{})
+		testIdentity(t, &TestEmptyStructContainer{
+			F: 2.35,
+			G: 6.91,
+			I: 29,
+		}, 24, &TestEmptyStructContainer{})
 	})
 	t.Run("Unions", func(t *testing.T) {
 		u1 := Union1{}

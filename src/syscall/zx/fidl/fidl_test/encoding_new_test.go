@@ -4,6 +4,8 @@
 
 // +build fuchsia
 
+// TODO(apang): Add empty struct test here, gets run against old and new encoding code
+
 package fidl_test
 
 import (
