@@ -204,18 +204,42 @@ func createMarshaler(typ reflect.Type) (Marshaler, error) {
 
 	switch kind {
 	case structTag:
+		debug(func() {
+			print("encoding_new/createMarshaler for ", typ.String(), ": ")
+		})
+
+		if len(fields) == 0 {
+			debug(func() {
+				println(": mEmptyStruct")
+			})
+
+			return mEmptyStruct{}, nil
+		}
+
+		debug(func() {
+			println(": mStruct (" + strconv.Itoa(len(fields)) + " fields)")
+		})
+
 		return mStruct{
 			fields:    fields,
 			size:      size,
 			alignment: alignment,
 		}, nil
 	case unionTag:
+		debug(func() {
+			println(": mUnion")
+		})
+
 		return mUnion{
 			fields:    fields,
 			size:      size,
 			alignment: alignment,
 		}, nil
 	case tableTag:
+		debug(func() {
+			println(": mTable")
+		})
+
 		return mTable{
 			mStruct: mStruct{
 				fields:    fields,
@@ -225,6 +249,10 @@ func createMarshaler(typ reflect.Type) (Marshaler, error) {
 			ordinals: ordinals,
 		}, nil
 	default:
+		debug(func() {
+			println(": (missing kind marker)")
+		})
+
 		return nil, errors.New("missing kind marker on " + nicefmt(typ))
 	}
 }
@@ -388,6 +416,7 @@ type Marshaler interface {
 // Assert various encoders implement the Marshaler interface.
 var _ = []Marshaler{
 	mStruct{},
+	mEmptyStruct{},
 	mUnion{},
 	mTable{},
 	mOptStructUnionTable{},
@@ -417,6 +446,10 @@ func (m mStruct) getSize() int {
 }
 
 func (m mStruct) marshal(v reflect.Value, out *encoder) error {
+	debug(func() {
+		println(strconv.Itoa(out.head) + " " + strconv.Itoa(int(v.Type().Size())) + "  # encoding_new/mStruct.marshal: " + v.Type().String())
+	})
+
 	for _, field := range m.fields {
 		if err := field.Marshaler.marshal(v.Field(field.index), out); err != nil {
 			return err
@@ -426,11 +459,49 @@ func (m mStruct) marshal(v reflect.Value, out *encoder) error {
 }
 
 func (m mStruct) unmarshal(in *decoder, v reflect.Value) error {
-	for _, field := range m.fields {
+	debug(func() {
+		println(strconv.Itoa(in.head) + " " + strconv.Itoa(int(v.Type().Size())) + "  # encoding_new/mStruct.unmarshal: " + v.Type().String())
+	})
+
+	for i, field := range m.fields {
+		debug(func() {
+			println("# encoding_new/mStruct.unmarshal[" + strconv.Itoa(i) + "]: " + v.Type().String())
+		})
+
 		if err := field.Marshaler.unmarshal(in, v.Field(field.index)); err != nil {
 			return err
 		}
 	}
+	return nil
+}
+
+type mEmptyStruct struct{}
+
+func (_ mEmptyStruct) getSize() int {
+	return 1
+}
+
+func (_ mEmptyStruct) marshal(v reflect.Value, out *encoder) error {
+	debug(func() {
+		println(strconv.Itoa(out.head) + " " + strconv.Itoa(int(v.Type().Size())) + "  # encoding_new/mEmptyStruct.marshal: " + v.Type().String())
+	})
+
+	out.writeUint(0, 1)
+	return nil
+}
+
+func (_ mEmptyStruct) unmarshal(in *decoder, v reflect.Value) error {
+	debug(func() {
+		println(strconv.Itoa(in.head) + " " + strconv.Itoa(int(v.Type().Size())) + "  # encoding_new/mEmptyStruct.unmarshal: " + v.Type().String())
+	})
+
+	zero, err := in.readUint(1)
+	if err != nil {
+		return err
+	} else if zero != 0 {
+		return newValueError(ErrInvalidEmptyStruct, zero)
+	}
+
 	return nil
 }
 
