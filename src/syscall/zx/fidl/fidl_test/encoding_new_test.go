@@ -456,6 +456,7 @@ var baseErrorCasesUnmarshal = []errorCaseUnmarshal{
 	{"small-array-TestUnion1", &TestUnion1{}, []byte{0x00, 0x0}, ErrPayloadTooSmall},
 	{"non-zero-or-one-bool", &TestSimpleBool{}, []byte{2}, ErrInvalidBoolValue},
 	{"wrong-tag", &TestUnion1{}, []byte{0, 0, 0, 4}, ErrInvalidUnionTag},
+	{"empty-struct-non-zero", &TestEmptyStructSandwich{}, emptyStructSandwichWithOneInsteadOfZero, ErrInvalidEmptyStruct},
 }
 
 var allErrorCasesUnmarshal = append(baseErrorCasesUnmarshal, []errorCaseUnmarshal{
@@ -543,6 +544,16 @@ var emptyTable = []byte{
 }
 
 func TestAllSuccessCases(t *testing.T) {
+	successCase{
+		name: "empty-struct-sandwich",
+		input: &TestEmptyStructSandwich{
+			Before: "before",
+			Es:     EmptyStruct{},
+			After:  "after",
+		},
+		bytes: emptyStructSandwich,
+	}.check(t)
+
 	st1 := SimpleTable{}
 	st1.SetX(42)
 	st1.SetY(67)
