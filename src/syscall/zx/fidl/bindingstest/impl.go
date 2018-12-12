@@ -464,6 +464,49 @@ func (_ *TestStruct2) InlineSize() int {
 	return 88
 }
 
+type EmptyStruct struct {
+	_ struct{} `fidl2:"s,1,1"`
+}
+
+var _mEmptyStruct = _bindings.CreateLazyMarshaler(EmptyStruct{})
+
+func (msg *EmptyStruct) Marshaler() _bindings.Marshaler {
+	return _mEmptyStruct
+}
+
+// Implements Payload.
+func (_ *EmptyStruct) InlineAlignment() int {
+	return 1
+}
+
+// Implements Payload.
+func (_ *EmptyStruct) InlineSize() int {
+	return 1
+}
+
+type TestEmptyStructSandwich struct {
+	_      struct{} `fidl2:"s,40,8"`
+	Before string
+	Es     EmptyStruct
+	After  string
+}
+
+var _mTestEmptyStructSandwich = _bindings.CreateLazyMarshaler(TestEmptyStructSandwich{})
+
+func (msg *TestEmptyStructSandwich) Marshaler() _bindings.Marshaler {
+	return _mTestEmptyStructSandwich
+}
+
+// Implements Payload.
+func (_ *TestEmptyStructSandwich) InlineAlignment() int {
+	return 8
+}
+
+// Implements Payload.
+func (_ *TestEmptyStructSandwich) InlineSize() int {
+	return 40
+}
+
 type TestUnion1 struct {
 	_ struct{} `fidl2:"s,24,8"`
 	A Union1
@@ -1011,8 +1054,6 @@ const (
 	Test1SurpriseOrdinal uint32 = 11
 )
 
-// Request for Echo.
-
 type Test1EchoRequest struct {
 	_  struct{} `fidl2:"s,16,0"`
 	In *string
@@ -1034,8 +1075,6 @@ func (_ *Test1EchoRequest) InlineSize() int {
 	return 16
 }
 
-// Response for Echo.
-
 type Test1EchoResponse struct {
 	_   struct{} `fidl2:"s,16,0"`
 	Out *string
@@ -1056,10 +1095,6 @@ func (_ *Test1EchoResponse) InlineAlignment() int {
 func (_ *Test1EchoResponse) InlineSize() int {
 	return 16
 }
-
-// Request for Surprise.
-// Surprise has no request.
-// Response for Surprise.
 
 type Test1SurpriseResponse struct {
 	_   struct{} `fidl2:"s,16,0"`
@@ -1092,6 +1127,7 @@ func (p *Test1Interface) Echo(in *string) (*string, error) {
 	err := ((*_bindings.Proxy)(p)).Call(Test1EchoOrdinal, &req_, &resp_)
 	return resp_.Out, err
 }
+
 func (p *Test1Interface) ExpectSurprise() (string, error) {
 	resp_ := Test1SurpriseResponse{}
 	err := ((*_bindings.Proxy)(p)).Recv(Test1SurpriseOrdinal, &resp_)
