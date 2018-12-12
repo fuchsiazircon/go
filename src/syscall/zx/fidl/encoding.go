@@ -371,12 +371,17 @@ func (e *encoder) marshalStructOrUnionPointer(t reflect.Type, v reflect.Value) e
 //
 // It marshals only exported struct fields.
 func (e *encoder) marshalStructFields(t reflect.Type, v reflect.Value) error {
+	var count int
+
 	for i := 0; i < t.NumField(); i++ {
 		f := t.Field(i)
 		// If it's an unexported field, ignore it.
 		if f.PkgPath != "" {
 			continue
 		}
+
+		count++
+
 		var n nestedTypeData
 		if err := n.FromTag(f.Tag, false); err != nil {
 			return err
@@ -385,6 +390,11 @@ func (e *encoder) marshalStructFields(t reflect.Type, v reflect.Value) error {
 			return err
 		}
 	}
+
+	if count == 0 {
+		e.writeUint(0, 1)
+	}
+
 	return nil
 }
 
@@ -659,6 +669,8 @@ type decoder struct {
 
 	// handles represents the input untyped handled we're decoding.
 	handles []zx.Handle
+
+	debugIndent int
 }
 
 // readInt reads an integer value of byte-width size from the
@@ -772,20 +784,54 @@ func (d *decoder) unmarshalStructOrUnionPointer(t reflect.Type, v reflect.Value)
 //
 // Expects the Type t and Value v to refer to a struct value, not a pointer.
 func (d *decoder) unmarshalStructFields(t reflect.Type, v reflect.Value) error {
+	debugString := strings.Repeat(" ", d.debugIndent) + " " + strconv.Itoa(d.head) + " " + strconv.Itoa(int(t.Size())) + " " + t.String() + "  # unmarshalStructFields"
+	debugString += " (" + strconv.Itoa(t.NumField()) + " fields)"
+	println(debugString)
+
+	var count int
+
 	for i := 0; i < t.NumField(); i++ {
 		f := t.Field(i)
+
+		print(" # unmarshalStructFields[" + strconv.Itoa(i) + "]: " + f.Name)
+
 		// If it's an unexported field, ignore it.
 		if f.PkgPath != "" {
+			// TODO(apang): fix this
+			println(" (ignoring, advancing " + strconv.Itoa(int(f.Type.Size())) + " bytes)")
+
 			continue
 		}
+
+		count++
+
 		var n nestedTypeData
+		d.debugIndent = d.debugIndent + 1
 		if err := n.FromTag(f.Tag, false); err != nil {
+			println("unmarshalStructFields FromTag err: ", err.Error())
 			return err
 		}
+
+		println("")
+
 		if err := d.unmarshal(f.Type, v.Field(i), n); err != nil {
+			println("unmarshalStructFields/unmarshal err: ", err.Error())
 			return err
 		}
+		d.debugIndent = d.debugIndent - 1
 	}
+
+	if count == 0 {
+		expectedZero, err := d.safeReadUint(1)
+		if err != nil {
+			return err
+		} else if expectedZero != 0 {
+			return newValueError(ErrInvalidEmptyStruct, expectedZero)
+		}
+
+		d.head += 1
+	}
+
 	return nil
 }
 
@@ -849,6 +895,9 @@ func (d *decoder) unmarshalArray(t reflect.Type, v reflect.Value, n nestedTypeDa
 // unmarshalInline unmarshals a variety of types inline, or delegates to their types' specific
 // unmarshalling functions.
 func (d *decoder) unmarshalInline(t reflect.Type, v reflect.Value, n nestedTypeData) error {
+	debugString := strings.Repeat(" ", d.debugIndent) + strconv.Itoa(d.head) + " " + strconv.Itoa(int(t.Size())) + " " + t.String() + "  # unmarshalInline"
+	println(debugString)
+
 	kind := t.Kind()
 	if kind == reflect.Array {
 		return d.unmarshalArray(t, v, n)
@@ -1028,6 +1077,10 @@ func (d *decoder) unmarshalPointer(t reflect.Type, v reflect.Value, n nestedType
 // traverses the tree-like structure of the input type t. v represents
 // the value associated with the type t.
 func (d *decoder) unmarshal(t reflect.Type, v reflect.Value, n nestedTypeData) error {
+	debugString := strings.Repeat(" ", d.debugIndent) + " " + strconv.Itoa(d.head) + " " + strconv.Itoa(int(t.Size())) + " " + t.String() + "  # unmarshal"
+	println(debugString)
+
+	d.debugIndent = d.debugIndent + 1
 	switch t.Kind() {
 	case reflect.Ptr:
 		return d.unmarshalPointer(t, v, n)
@@ -1046,6 +1099,8 @@ func (d *decoder) unmarshal(t reflect.Type, v reflect.Value, n nestedTypeData) e
 		// first field is a zx.Channel.
 		return d.unmarshalHandle(v.Field(0), n)
 	}
+	d.debugIndent = d.debugIndent - 1
+
 	return d.unmarshalInline(t, v, n)
 }
 
@@ -1088,15 +1143,25 @@ func UnmarshalHeader(data []byte, m *MessageHeader) error {
 //
 // TODO(mknyszek): More rigorously validate the input.
 func Unmarshal(data []byte, handles []zx.Handle, s Payload) error {
+	debugString := "0 " + strconv.Itoa(len(data)) + " "
+
 	// First, let's make sure we have the right type in s.
 	t := reflect.TypeOf(s)
 	if t.Kind() != reflect.Ptr {
+		debugString += " ERROR: expected a pointer"
+		println(debugString)
+
 		return errors.New("expected a pointer")
 	}
 	t = t.Elem()
 	if t.Kind() != reflect.Struct {
+		debugString += " ERROR: primary object must be a struct"
+		println(debugString)
+
 		return errors.New("primary object must be a struct")
 	}
+
+	debugString += t.String() + "  # Unmarshal"
 
 	// Get the payload's value and unmarshal it.
 	nextObject := align(s.InlineSize(), 8)
@@ -1105,5 +1170,8 @@ func Unmarshal(data []byte, handles []zx.Handle, s Payload) error {
 		handles:    handles,
 		nextObject: nextObject,
 	}
+
+	println(debugString)
+
 	return d.unmarshalStructFields(t, reflect.ValueOf(s).Elem())
 }
