@@ -140,6 +140,7 @@ func TestEncodingIdentity(t *testing.T) {
 				B: nil,
 			},
 		}, 152, &TestStruct2{})
+		// TODO(apang): Do we need to modify this too?
 	})
 	t.Run("Unions", func(t *testing.T) {
 		u1 := Union1{}

@@ -4,6 +4,8 @@
 
 // +build fuchsia
 
+// TODO(apang): Add empty struct test here, gets run against old and new encoding code
+
 package fidl_test
 
 import (
@@ -400,33 +402,6 @@ type errorCaseUnmarshal struct {
 	errorCode ErrorCode
 }
 
-var baseErrorCasesUnmarshal = []errorCaseUnmarshal{
-	{"empty-array-TestSimple", &TestSimple{}, []byte{}, ErrPayloadTooSmall},
-	{"nil-array-TestSimple", &TestSimple{}, nil, ErrPayloadTooSmall},
-	{"small-array-TestSimple", &TestSimple{}, []byte{0x00, 0x0}, ErrPayloadTooSmall},
-	{"empty-array-TestSimpleBool", &TestSimpleBool{}, []byte{}, ErrPayloadTooSmall},
-	{"nil-array-TestSimpleBool", &TestSimpleBool{}, nil, ErrPayloadTooSmall},
-	{"empty-array-TestAlignment1", &TestAlignment1{}, []byte{}, ErrPayloadTooSmall},
-	{"nil-array-TestAlignment1", &TestAlignment1{}, nil, ErrPayloadTooSmall},
-	{"small-array-TestAlignment1", &TestAlignment1{}, []byte{0x00, 0x0}, ErrPayloadTooSmall},
-	{"empty-array-TestAlignment2", &TestAlignment2{}, []byte{}, ErrPayloadTooSmall},
-	{"nil-array-TestAlignment2", &TestAlignment2{}, nil, ErrPayloadTooSmall},
-	{"small-array-TestAlignment2", &TestAlignment2{}, []byte{0x00, 0x0}, ErrPayloadTooSmall},
-	{"small-array-TestAlignment2-2", &TestAlignment2{}, make([]byte, 10), ErrPayloadTooSmall},
-	{"empty-array-TestFloat1", &TestFloat1{}, []byte{}, ErrPayloadTooSmall},
-	{"nil-array-TestFloat1", &TestFloat1{}, nil, ErrPayloadTooSmall},
-	{"small-array-TestFloat1", &TestFloat1{}, []byte{0x00, 0x0}, ErrPayloadTooSmall},
-	{"empty-array-TestFloat2", &TestFloat2{}, []byte{}, ErrPayloadTooSmall},
-	{"nil-array-TestFloat2", &TestFloat2{}, nil, ErrPayloadTooSmall},
-	{"small-array-TestFloat2", &TestFloat2{}, []byte{0x00, 0x0}, ErrPayloadTooSmall},
-	{"empty-array-TestFloat3", &TestFloat3{}, []byte{}, ErrPayloadTooSmall},
-	{"nil-array-TestFloat3", &TestFloat3{}, nil, ErrPayloadTooSmall},
-	{"small-array-TestFloat3", &TestFloat3{}, []byte{0x00, 0x0}, ErrPayloadTooSmall},
-	{"small-array-TestFloat3-2", &TestFloat3{}, make([]byte, 6), ErrPayloadTooSmall},
-	{"non-zero-or-one-bool", &TestSimpleBool{}, []byte{2}, ErrInvalidBoolValue},
-	{"wrong-tag", &TestUnion1{}, []byte{0, 0, 0, 4}, ErrInvalidUnionTag},
-}
-
 var simpleTableWithXY = []byte{
 	5, 0, 0, 0, 0, 0, 0, 0, // max ordinal
 	255, 255, 255, 255, 255, 255, 255, 255, // alloc present
@@ -460,10 +435,32 @@ var simpleTableWithY = []byte{
 	67, 0, 0, 0, 0, 0, 0, 0, // field Y
 }
 
-// TableWithStringAndVector: {
-//     foo: "hello",
-//     bar: 27,
-// }
+var emptyStructSandwich = []byte{
+	6, 0, 0, 0, 0, 0, 0, 0, // length of "before"
+	255, 255, 255, 255, 255, 255, 255, 255, // "before" is present
+	0,                   // empty struct zero field
+	0, 0, 0, 0, 0, 0, 0, // 7 bytes of padding after empty struct, to align to 64 bits
+	5, 0, 0, 0, 0, 0, 0, 0, // length of "world"
+	255, 255, 255, 255, 255, 255, 255, 255, // "after" is present
+	'b', 'e', 'f', 'o', 'r', 'e',
+	0, 0, // 2 bytes of padding after "hello", to align to 64 bits
+	'a', 'f', 't', 'e', 'r', // "world" string
+	0, 0, 0, // 3 bytes of padding after "world", to align to 64 bits
+}
+
+var emptyStructSandwichWithOneInsteadOfZero = []byte{
+	6, 0, 0, 0, 0, 0, 0, 0, // length of "before"
+	255, 255, 255, 255, 255, 255, 255, 255, // "before" is present
+	1,                   // empty struct with invalid value of 1 (instead of zero)
+	0, 0, 0, 0, 0, 0, 0, // 7 bytes of padding after empty struct, to align to 64 bits
+	5, 0, 0, 0, 0, 0, 0, 0, // length of "world"
+	255, 255, 255, 255, 255, 255, 255, 255, // "after" is present
+	'b', 'e', 'f', 'o', 'r', 'e',
+	0, 0, // 2 bytes of padding after "hello", to align to 64 bits
+	'a', 'f', 't', 'e', 'r', // "world" string
+	0, 0, 0, // 3 bytes of padding after "world", to align to 64 bits
+}
+
 var tableWithStringAndVectorHello27 = []byte{
 	2, 0, 0, 0, 0, 0, 0, 0, // max ordinal
 	255, 255, 255, 255, 255, 255, 255, 255, // alloc present
@@ -482,7 +479,45 @@ var emptyTable = []byte{
 	255, 255, 255, 255, 255, 255, 255, 255, // alloc present
 }
 
+var baseErrorCasesUnmarshal = []errorCaseUnmarshal{
+	{"empty-array-TestSimple", &TestSimple{}, []byte{}, ErrPayloadTooSmall},
+	{"nil-array-TestSimple", &TestSimple{}, nil, ErrPayloadTooSmall},
+	{"small-array-TestSimple", &TestSimple{}, []byte{0x00, 0x0}, ErrPayloadTooSmall},
+	{"empty-array-TestSimpleBool", &TestSimpleBool{}, []byte{}, ErrPayloadTooSmall},
+	{"nil-array-TestSimpleBool", &TestSimpleBool{}, nil, ErrPayloadTooSmall},
+	{"empty-array-TestAlignment1", &TestAlignment1{}, []byte{}, ErrPayloadTooSmall},
+	{"nil-array-TestAlignment1", &TestAlignment1{}, nil, ErrPayloadTooSmall},
+	{"small-array-TestAlignment1", &TestAlignment1{}, []byte{0x00, 0x0}, ErrPayloadTooSmall},
+	{"empty-array-TestAlignment2", &TestAlignment2{}, []byte{}, ErrPayloadTooSmall},
+	{"nil-array-TestAlignment2", &TestAlignment2{}, nil, ErrPayloadTooSmall},
+	{"small-array-TestAlignment2", &TestAlignment2{}, []byte{0x00, 0x0}, ErrPayloadTooSmall},
+	{"small-array-TestAlignment2-2", &TestAlignment2{}, make([]byte, 10), ErrPayloadTooSmall},
+	{"empty-array-TestFloat1", &TestFloat1{}, []byte{}, ErrPayloadTooSmall},
+	{"nil-array-TestFloat1", &TestFloat1{}, nil, ErrPayloadTooSmall},
+	{"small-array-TestFloat1", &TestFloat1{}, []byte{0x00, 0x0}, ErrPayloadTooSmall},
+	{"empty-array-TestFloat2", &TestFloat2{}, []byte{}, ErrPayloadTooSmall},
+	{"nil-array-TestFloat2", &TestFloat2{}, nil, ErrPayloadTooSmall},
+	{"small-array-TestFloat2", &TestFloat2{}, []byte{0x00, 0x0}, ErrPayloadTooSmall},
+	{"empty-array-TestFloat3", &TestFloat3{}, []byte{}, ErrPayloadTooSmall},
+	{"nil-array-TestFloat3", &TestFloat3{}, nil, ErrPayloadTooSmall},
+	{"small-array-TestFloat3", &TestFloat3{}, []byte{0x00, 0x0}, ErrPayloadTooSmall},
+	{"small-array-TestFloat3-2", &TestFloat3{}, make([]byte, 6), ErrPayloadTooSmall},
+	{"non-zero-or-one-bool", &TestSimpleBool{}, []byte{2}, ErrInvalidBoolValue},
+	{"wrong-tag", &TestUnion1{}, []byte{0, 0, 0, 4}, ErrInvalidUnionTag},
+	{"empty-struct-non-zero", &TestEmptyStructSandwich{}, emptyStructSandwichWithOneInsteadOfZero, ErrInvalidEmptyStruct},
+}
+
 func TestAllSuccessCases(t *testing.T) {
+	successCase{
+		name: "empty-struct-sandwich",
+		input: &TestEmptyStructSandwich{
+			Before: "before",
+			Es:     EmptyStruct{},
+			After:  "after",
+		},
+		bytes: emptyStructSandwich,
+	}.check(t)
+
 	st1 := SimpleTable{}
 	st1.SetX(42)
 	st1.SetY(67)
