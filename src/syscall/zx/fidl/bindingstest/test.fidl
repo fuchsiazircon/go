@@ -105,6 +105,15 @@ struct TestStruct2 {
     TestString1? d;
 };
 
+struct EmptyStruct {
+};
+
+struct TestEmptyStructSandwich {
+  string before;
+  EmptyStruct es;
+  string after;
+};
+
 union Union1 {
     array<int8>:3 a;
     TestSimple b;
