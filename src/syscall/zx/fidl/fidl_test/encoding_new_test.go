@@ -395,6 +395,83 @@ func (ex successCase) check(t *testing.T) {
 	}
 }
 
+var simpleTableWithXY = []byte{
+	5, 0, 0, 0, 0, 0, 0, 0, // max ordinal
+	255, 255, 255, 255, 255, 255, 255, 255, // alloc present
+	8, 0, 0, 0, 0, 0, 0, 0, // envelope 1: num bytes / num handles
+	255, 255, 255, 255, 255, 255, 255, 255, // alloc present
+	0, 0, 0, 0, 0, 0, 0, 0, // envelope 2: num bytes / num handles
+	0, 0, 0, 0, 0, 0, 0, 0, // no alloc
+	0, 0, 0, 0, 0, 0, 0, 0, // envelope 3: num bytes / num handles
+	0, 0, 0, 0, 0, 0, 0, 0, // no alloc
+	0, 0, 0, 0, 0, 0, 0, 0, // envelope 4: num bytes / num handles
+	0, 0, 0, 0, 0, 0, 0, 0, // no alloc
+	8, 0, 0, 0, 0, 0, 0, 0, // envelope 5: num bytes / num handles
+	255, 255, 255, 255, 255, 255, 255, 255, // alloc present
+	42, 0, 0, 0, 0, 0, 0, 0, // field X
+	67, 0, 0, 0, 0, 0, 0, 0, // field Y
+}
+
+var simpleTableWithY = []byte{
+	5, 0, 0, 0, 0, 0, 0, 0, // max ordinal
+	255, 255, 255, 255, 255, 255, 255, 255, // alloc present
+	0, 0, 0, 0, 0, 0, 0, 0, // envelope 1: num bytes / num handles
+	0, 0, 0, 0, 0, 0, 0, 0, // no alloc
+	0, 0, 0, 0, 0, 0, 0, 0, // envelope 2: num bytes / num handles
+	0, 0, 0, 0, 0, 0, 0, 0, // no alloc
+	0, 0, 0, 0, 0, 0, 0, 0, // envelope 3: num bytes / num handles
+	0, 0, 0, 0, 0, 0, 0, 0, // no alloc
+	0, 0, 0, 0, 0, 0, 0, 0, // envelope 4: num bytes / num handles
+	0, 0, 0, 0, 0, 0, 0, 0, // no alloc
+	8, 0, 0, 0, 0, 0, 0, 0, // envelope 5: num bytes / num handles
+	255, 255, 255, 255, 255, 255, 255, 255, // alloc present
+	67, 0, 0, 0, 0, 0, 0, 0, // field Y
+}
+
+var emptyStructSandwich = []byte{
+	6, 0, 0, 0, 0, 0, 0, 0, // length of "before"
+	255, 255, 255, 255, 255, 255, 255, 255, // "before" is present
+	0,                   // empty struct zero field
+	0, 0, 0, 0, 0, 0, 0, // 7 bytes of padding after empty struct, to align to 64 bits
+	5, 0, 0, 0, 0, 0, 0, 0, // length of "world"
+	255, 255, 255, 255, 255, 255, 255, 255, // "after" is present
+	'b', 'e', 'f', 'o', 'r', 'e',
+	0, 0, // 2 bytes of padding after "hello", to align to 64 bits
+	'a', 'f', 't', 'e', 'r', // "world" string
+	0, 0, 0, // 3 bytes of padding after "world", to align to 64 bits
+}
+
+var emptyStructSandwichWithOneInsteadOfZero = []byte{
+	6, 0, 0, 0, 0, 0, 0, 0, // length of "before"
+	255, 255, 255, 255, 255, 255, 255, 255, // "before" is present
+	1,                   // empty struct with invalid value of 1 (instead of zero)
+	0, 0, 0, 0, 0, 0, 0, // 7 bytes of padding after empty struct, to align to 64 bits
+	5, 0, 0, 0, 0, 0, 0, 0, // length of "world"
+	255, 255, 255, 255, 255, 255, 255, 255, // "after" is present
+	'b', 'e', 'f', 'o', 'r', 'e',
+	0, 0, // 2 bytes of padding after "hello", to align to 64 bits
+	'a', 'f', 't', 'e', 'r', // "world" string
+	0, 0, 0, // 3 bytes of padding after "world", to align to 64 bits
+}
+
+var tableWithStringAndVectorHello27 = []byte{
+	2, 0, 0, 0, 0, 0, 0, 0, // max ordinal
+	255, 255, 255, 255, 255, 255, 255, 255, // alloc present
+	24, 0, 0, 0, 0, 0, 0, 0, // envelope 1: num bytes / num handles
+	255, 255, 255, 255, 255, 255, 255, 255, // envelope 1: alloc present
+	8, 0, 0, 0, 0, 0, 0, 0, // envelope 2: num bytes / num handles
+	255, 255, 255, 255, 255, 255, 255, 255, // envelope 2: alloc present
+	5, 0, 0, 0, 0, 0, 0, 0, // element 1: length
+	255, 255, 255, 255, 255, 255, 255, 255, // element 1: alloc present
+	104, 101, 108, 108, 111, 0, 0, 0, // element 1: hello
+	27, 0, 0, 0, 0, 0, 0, 0, // element 2: value
+}
+
+var emptyTable = []byte{
+	0, 0, 0, 0, 0, 0, 0, 0, // max ordinal
+	255, 255, 255, 255, 255, 255, 255, 255, // alloc present
+}
+
 type errorCaseUnmarshal struct {
 	name      string
 	message   Message
@@ -456,6 +533,7 @@ var baseErrorCasesUnmarshal = []errorCaseUnmarshal{
 	{"small-array-TestUnion1", &TestUnion1{}, []byte{0x00, 0x0}, ErrPayloadTooSmall},
 	{"non-zero-or-one-bool", &TestSimpleBool{}, []byte{2}, ErrInvalidBoolValue},
 	{"wrong-tag", &TestUnion1{}, []byte{0, 0, 0, 4}, ErrInvalidUnionTag},
+	{"empty-struct-non-zero", &TestEmptyStructSandwich{}, emptyStructSandwichWithOneInsteadOfZero, ErrInvalidEmptyStruct},
 }
 
 var allErrorCasesUnmarshal = append(baseErrorCasesUnmarshal, []errorCaseUnmarshal{
@@ -543,6 +621,16 @@ var emptyTable = []byte{
 }
 
 func TestAllSuccessCases(t *testing.T) {
+	successCase{
+		name: "empty-struct-sandwich",
+		input: &TestEmptyStructSandwich{
+			Before: "before",
+			Es:     EmptyStruct{},
+			After:  "after",
+		},
+		bytes: emptyStructSandwich,
+	}.check(t)
+
 	st1 := SimpleTable{}
 	st1.SetX(42)
 	st1.SetY(67)
