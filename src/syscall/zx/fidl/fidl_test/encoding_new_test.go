@@ -4,6 +4,8 @@
 
 // +build fuchsia
 
+// TODO(apang): Add empty struct test here, gets run against old and new encoding code
+
 package fidl_test
 
 import (
@@ -460,6 +462,27 @@ var simpleTableWithY = []byte{
 	67, 0, 0, 0, 0, 0, 0, 0, // field Y
 }
 
+// var emptyStructWithIntAfterwards = []byte{
+// 	0,        // empty struct zero field
+// 	0, 0, 0,  // padding
+// 	100, 101, 102, 103  // little-endian int32 0x66676465
+// }
+
+// TODO: var emptyStructWithOneInsteadOfZero
+
+var emptyStructSandwich = []byte{
+	6, 0, 0, 0, 0, 0, 0, 0, // length of "before"
+	255, 255, 255, 255, 255, 255, 255, 255, // "before" is present
+	0,                   // empty struct zero field
+	0, 0, 0, 0, 0, 0, 0, // 7 bytes of padding for empty struct to align to 64 bits
+	5, 0, 0, 0, 0, 0, 0, 0, // length of "world"
+	255, 255, 255, 255, 255, 255, 255, 255, // "after" is present
+	'b', 'e', 'f', 'o', 'r', 'e',
+	0, 0, // 3 bytes of padding for "hello" to align to 64 bits
+	'a', 'f', 't', 'e', 'r', // "world" string
+	0, 0, 0, // 3 bytes of padding for "world" to align to 64 bits
+}
+
 // TableWithStringAndVector: {
 //     foo: "hello",
 //     bar: 27,
@@ -483,6 +506,16 @@ var emptyTable = []byte{
 }
 
 func TestAllSuccessCases(t *testing.T) {
+	successCase{
+		name: "empty-struct-sandwich",
+		input: &EmptyStructSandwich{
+			Before: "before",
+			Es:     TestEmptyStruct{},
+			After:  "after",
+		},
+		bytes: emptyStructSandwich,
+	}.check(t)
+
 	st1 := SimpleTable{}
 	st1.SetX(42)
 	st1.SetY(67)

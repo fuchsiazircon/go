@@ -105,6 +105,33 @@ struct TestStruct2 {
     TestString1? d;
 };
 
+struct TestUint8Struct {
+    uint8 dummy;
+};
+
+struct TestEmptyStruct {
+};
+
+struct TestLotsOfEmpty {
+  TestEmptyStruct e1;
+  TestEmptyStruct e2;
+  TestEmptyStruct e3;
+};
+
+struct TestEmptyStructContainer {
+  float32 f;
+  TestEmptyStruct e1;
+  float64 g;
+  TestEmptyStruct e2;
+  int8 i;
+};
+
+struct EmptyStructSandwich {
+  string before;
+  TestEmptyStruct es;
+  string after;
+};
+
 union Union1 {
     array<int8>:3 a;
     TestSimple b;
