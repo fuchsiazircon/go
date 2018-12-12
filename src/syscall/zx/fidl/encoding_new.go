@@ -204,6 +204,10 @@ func createMarshaler(typ reflect.Type) (Marshaler, error) {
 
 	switch kind {
 	case structTag:
+		if len(fields) == 0 {
+			return mEmptyStruct{}, nil
+		}
+
 		return mStruct{
 			fields:    fields,
 			size:      size,
@@ -388,6 +392,7 @@ type Marshaler interface {
 // Assert various encoders implement the Marshaler interface.
 var _ = []Marshaler{
 	mStruct{},
+	mEmptyStruct{},
 	mUnion{},
 	mTable{},
 	mOptStructUnionTable{},
@@ -431,6 +436,28 @@ func (m mStruct) unmarshal(in *decoder, v reflect.Value) error {
 			return err
 		}
 	}
+	return nil
+}
+
+type mEmptyStruct struct{}
+
+func (_ mEmptyStruct) getSize() int {
+	return 1
+}
+
+func (_ mEmptyStruct) marshal(v reflect.Value, out *encoder) error {
+	out.writeUint(0, 1)
+	return nil
+}
+
+func (_ mEmptyStruct) unmarshal(in *decoder, v reflect.Value) error {
+	zero, err := in.safeReadUint(1)
+	if err != nil {
+		return err
+	} else if zero != 0 {
+		return newValueError(ErrInvalidEmptyStruct, zero)
+	}
+
 	return nil
 }
 
