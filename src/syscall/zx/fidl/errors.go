@@ -49,6 +49,7 @@ const (
 	ErrStructIsNotPayload
 	ErrInvalidUnionTag
 	ErrPayloadTooSmall
+	ErrInvalidEmptyStruct
 )
 
 var errorCodeNames = []string{
@@ -69,6 +70,7 @@ var errorCodeNames = []string{
 	ErrStructIsNotPayload:   "ErrStructIsNotPayload",
 	ErrInvalidUnionTag:      "ErrInvalidUnionTag",
 	ErrPayloadTooSmall:      "ErrPayloadTooSmall",
+	ErrInvalidEmptyStruct:   "ErrInvalidEmptyStruct",
 }
 
 func (c ErrorCode) String() string {
