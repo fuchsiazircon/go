@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "ce53736a_5233dd6b",
+        "filename": "src/syscall/zx/fidl/bindings.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 154,
+      "author": {
+        "id": 24295
+      },
+      "writtenOn": "2018-12-14T19:50:26Z",
+      "side": 1,
+      "message": "This was the reason why it was panicking, nb could be 0, and start is always MessageHeaderSize.\nThe new code makes this line unreachable if respb is smaller than MessageHeaderSize (UnmarshalHeader will fail)",
+      "parentUuid": "91094af0_14d1c1ab",
+      "range": {
+        "startLine": 153,
+        "startChar": 0,
+        "endLine": 154,
+        "endChar": 71
+      },
+      "revId": "4fb520ef5c180e9df8a034565f5846ac3ea09d21",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "f642fce0_71388689",
         "filename": "src/syscall/zx/fidl/fidl_test/bindings_test.go",
         "patchSetId": 4
@@ -48,6 +72,30 @@
     },
     {
       "key": {
+        "uuid": "5dd6bbdb_f8ae9bc1",
+        "filename": "src/syscall/zx/fidl/fidl_test/bindings_test.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 24295
+      },
+      "writtenOn": "2018-12-14T19:50:26Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f642fce0_71388689",
+      "range": {
+        "startLine": 28,
+        "startChar": 5,
+        "endLine": 28,
+        "endChar": 38
+      },
+      "revId": "4fb520ef5c180e9df8a034565f5846ac3ea09d21",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "afcbd6cb_6601cd10",
         "filename": "src/syscall/zx/fidl/fidl_test/bindings_test.go",
         "patchSetId": 4
@@ -68,6 +116,30 @@
       "revId": "4fb520ef5c180e9df8a034565f5846ac3ea09d21",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "79344d3d_4b4a32e0",
+        "filename": "src/syscall/zx/fidl/fidl_test/bindings_test.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 45,
+      "author": {
+        "id": 24295
+      },
+      "writtenOn": "2018-12-14T19:50:26Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "afcbd6cb_6601cd10",
+      "range": {
+        "startLine": 45,
+        "startChar": 2,
+        "endLine": 45,
+        "endChar": 14
+      },
+      "revId": "4fb520ef5c180e9df8a034565f5846ac3ea09d21",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
     }
   ]
 }
