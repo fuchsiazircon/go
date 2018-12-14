@@ -49,6 +49,30 @@
     },
     {
       "key": {
+        "uuid": "405d3d48_6c3a3b08",
+        "filename": "src/syscall/zx/fidl/bindings.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 154,
+      "author": {
+        "id": 30867
+      },
+      "writtenOn": "2018-12-14T19:55:00Z",
+      "side": 1,
+      "message": "Thanks for the clarification!",
+      "parentUuid": "ce53736a_5233dd6b",
+      "range": {
+        "startLine": 153,
+        "startChar": 0,
+        "endLine": 154,
+        "endChar": 71
+      },
+      "revId": "4fb520ef5c180e9df8a034565f5846ac3ea09d21",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "f642fce0_71388689",
         "filename": "src/syscall/zx/fidl/fidl_test/bindings_test.go",
         "patchSetId": 4
