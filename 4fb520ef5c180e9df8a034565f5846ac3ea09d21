@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "91094af0_14d1c1ab",
+        "filename": "src/syscall/zx/fidl/bindings.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 154,
+      "author": {
+        "id": 30867
+      },
+      "writtenOn": "2018-12-14T19:35:20Z",
+      "side": 1,
+      "message": "Is there any case here where nb could be smaller than start?",
+      "range": {
+        "startLine": 153,
+        "startChar": 0,
+        "endLine": 154,
+        "endChar": 71
+      },
+      "revId": "4fb520ef5c180e9df8a034565f5846ac3ea09d21",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f642fce0_71388689",
+        "filename": "src/syscall/zx/fidl/fidl_test/bindings_test.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 30867
+      },
+      "writtenOn": "2018-12-14T19:35:20Z",
+      "side": 1,
+      "message": "I find the passive voice in this name (and the error string below) hard to read in terms of helping me build a mental model of what\u0027s going on. `TestEmptyWriteErrors` and `write panicked` are more direct in this sense.",
+      "range": {
+        "startLine": 28,
+        "startChar": 5,
+        "endLine": 28,
+        "endChar": 38
+      },
+      "revId": "4fb520ef5c180e9df8a034565f5846ac3ea09d21",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "afcbd6cb_6601cd10",
+        "filename": "src/syscall/zx/fidl/fidl_test/bindings_test.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 45,
+      "author": {
+        "id": 30867
+      },
+      "writtenOn": "2018-12-14T19:35:20Z",
+      "side": 1,
+      "message": "Please use t.Fatalf for these error cases so that disambiguating between errors that occur in NewChannel/Write/server.Add is easier.",
+      "range": {
+        "startLine": 45,
+        "startChar": 2,
+        "endLine": 45,
+        "endChar": 14
+      },
+      "revId": "4fb520ef5c180e9df8a034565f5846ac3ea09d21",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    }
+  ]
+}
