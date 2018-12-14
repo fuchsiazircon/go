@@ -93,7 +93,7 @@ func (b *Binding) Init(errHandler func(error)) error {
 			for i := uint64(0); i < sigs.Count; i++ {
 				shouldWait, err := b.dispatch()
 				if err != nil {
-					b.errHandler(err)
+					errHandler(err)
 					return dispatch.WaitFinished
 				}
 				if shouldWait {
@@ -136,7 +136,7 @@ func (b *Binding) dispatch() (shouldWait bool, err error) {
 	defer messageBytesPool.Put(respb)
 	defer messageHandlesPool.Put(resph)
 
-	nb, nh, err := b.Channel.Read(respb[:], resph[:], 0)
+	nb, nh, err := b.Channel.Read(respb, resph, 0)
 	if err != nil {
 		zxErr, ok := err.(zx.Error)
 		if ok && zxErr.Status == zx.ErrShouldWait {
@@ -144,17 +144,18 @@ func (b *Binding) dispatch() (shouldWait bool, err error) {
 		}
 		return false, err
 	}
+	msg := respb[:nb]
+	handles := resph[:nh]
 	var header MessageHeader
-	if err := UnmarshalHeader(respb[:], &header); err != nil {
+	if err := UnmarshalHeader(msg, &header); err != nil {
 		return false, err
 	}
-	start := MessageHeaderSize
-	p, err := b.Stub.Dispatch(header.Ordinal, respb[start:int(nb)], resph[:nh])
+	p, err := b.Stub.Dispatch(header.Ordinal, msg[MessageHeaderSize:], handles)
 	switch {
 	case err == ErrUnknownOrdinal:
 		// If we couldn't determine the ordinal, we still own the
 		// handles, so we should close them all.
-		for _, h := range resph[:nh] {
+		for _, h := range handles {
 			h.Close()
 		}
 		fallthrough
@@ -165,7 +166,7 @@ func (b *Binding) dispatch() (shouldWait bool, err error) {
 	if p == nil {
 		return false, nil
 	}
-	cnb, cnh, err := MarshalMessage(&header, p, respb[:], resph[:])
+	cnb, cnh, err := MarshalMessage(&header, p, respb, resph)
 	if err != nil {
 		return false, err
 	}
