@@ -8,6 +8,7 @@ package fidl_test
 
 import (
 	"flag"
+	"fmt"
 	"syscall/zx"
 	"testing"
 	"time"
@@ -22,6 +23,47 @@ type Test1Impl struct{}
 
 func (t *Test1Impl) Echo(s *string) (*string, error) {
 	return s, nil
+}
+
+func TestEmptyBufferMessageShouldError(t *testing.T) {
+	t.Parallel()
+	chErr := make(chan error)
+	errFunc := func(err error) { chErr <- err }
+	chPanic := make(chan error)
+	go func() {
+		defer func() {
+			if r := recover(); r != nil {
+				chPanic <- fmt.Errorf("code did panic: %v", r)
+			}
+		}()
+
+		Serve()
+	}()
+
+	ch, sh, err := zx.NewChannel(0)
+	if err != nil {
+		t.Fatal(err)
+	}
+	if err := ch.Write([]byte{0x0}, []zx.Handle{}, 0); err != nil {
+		t.Fatal(err)
+	}
+
+	server := Test1Service{}
+	if _, err := server.Add(&Test1Impl{}, sh, errFunc); err != nil {
+		t.Fatal(err)
+	}
+
+	select {
+	case <-chErr:
+		// Everything went well.
+	case err := <-chPanic:
+		t.Fatal(err)
+	case <-time.After(time.Second * 5):
+		t.Fatal("test timed out")
+	}
+
+	ch.Close()
+	server.Close()
 }
 
 func TestEcho(t *testing.T) {

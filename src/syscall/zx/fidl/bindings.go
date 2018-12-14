@@ -144,17 +144,19 @@ func (b *Binding) dispatch() (shouldWait bool, err error) {
 		}
 		return false, err
 	}
+	respb = respb[:nb]
+	resph = resph[:nh]
 	var header MessageHeader
-	if err := UnmarshalHeader(respb[:], &header); err != nil {
+	if err := UnmarshalHeader(respb, &header); err != nil {
 		return false, err
 	}
 	start := MessageHeaderSize
-	p, err := b.Stub.Dispatch(header.Ordinal, respb[start:int(nb)], resph[:nh])
+	p, err := b.Stub.Dispatch(header.Ordinal, respb[start:int(nb)], resph)
 	switch {
 	case err == ErrUnknownOrdinal:
 		// If we couldn't determine the ordinal, we still own the
 		// handles, so we should close them all.
-		for _, h := range resph[:nh] {
+		for _, h := range resph {
 			h.Close()
 		}
 		fallthrough
@@ -165,7 +167,7 @@ func (b *Binding) dispatch() (shouldWait bool, err error) {
 	if p == nil {
 		return false, nil
 	}
-	cnb, cnh, err := MarshalMessage(&header, p, respb[:], resph[:])
+	cnb, cnh, err := MarshalMessage(&header, p, respb, resph)
 	if err != nil {
 		return false, err
 	}
