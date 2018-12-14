@@ -1,0 +1,55 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "121eb835_294aad13",
+        "filename": "src/syscall/zx/fidl/encoding.go",
+        "patchSetId": 15
+      },
+      "lineNbr": 388,
+      "author": {
+        "id": 31168
+      },
+      "writtenOn": "2018-12-14T23:04:57Z",
+      "side": 1,
+      "message": "Add:\n\nCurrently, we generate a request or response struct with size 0 for methods and events with no arguments or returns. This escapes this case. We shouldn\u0027t generate those structs, and instead assemble transactional messages differently.",
+      "revId": "677ad250227e19e3f05fcf7b6a3898ac781c38ec",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "05e7453c_e9b941fc",
+        "filename": "src/syscall/zx/fidl/encoding.go",
+        "patchSetId": 15
+      },
+      "lineNbr": 396,
+      "author": {
+        "id": 31168
+      },
+      "writtenOn": "2018-12-14T23:04:57Z",
+      "side": 1,
+      "message": "actualNumFields?",
+      "revId": "677ad250227e19e3f05fcf7b6a3898ac781c38ec",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "620fa980_dcbc650f",
+        "filename": "src/syscall/zx/fidl/errors.go",
+        "patchSetId": 15
+      },
+      "lineNbr": 84,
+      "author": {
+        "id": 31168
+      },
+      "writtenOn": "2018-12-14T23:04:57Z",
+      "side": 1,
+      "message": "here too...",
+      "revId": "677ad250227e19e3f05fcf7b6a3898ac781c38ec",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    }
+  ]
+}
