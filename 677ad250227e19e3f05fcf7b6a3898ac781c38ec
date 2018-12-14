@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "d83f4ae5_33aed75a",
+        "filename": "src/syscall/zx/fidl/encoding.go",
+        "patchSetId": 15
+      },
+      "lineNbr": 388,
+      "author": {
+        "id": 23851
+      },
+      "writtenOn": "2018-12-14T23:18:03Z",
+      "side": 1,
+      "message": "Done, and created FIDL-410.",
+      "parentUuid": "121eb835_294aad13",
+      "revId": "677ad250227e19e3f05fcf7b6a3898ac781c38ec",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "05e7453c_e9b941fc",
         "filename": "src/syscall/zx/fidl/encoding.go",
         "patchSetId": 15
@@ -36,6 +54,24 @@
     },
     {
       "key": {
+        "uuid": "52ffe4c3_9e7ff19d",
+        "filename": "src/syscall/zx/fidl/encoding.go",
+        "patchSetId": 15
+      },
+      "lineNbr": 396,
+      "author": {
+        "id": 23851
+      },
+      "writtenOn": "2018-12-14T23:18:03Z",
+      "side": 1,
+      "message": "renamed to exportedNumFields, which i think is more precise. (i called it just \"exports\" since i was trying to fit into the golang culture where brief names are used.)",
+      "parentUuid": "05e7453c_e9b941fc",
+      "revId": "677ad250227e19e3f05fcf7b6a3898ac781c38ec",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "620fa980_dcbc650f",
         "filename": "src/syscall/zx/fidl/errors.go",
         "patchSetId": 15
@@ -50,6 +86,24 @@
       "revId": "677ad250227e19e3f05fcf7b6a3898ac781c38ec",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "98a30edf_51bad9e4",
+        "filename": "src/syscall/zx/fidl/errors.go",
+        "patchSetId": 15
+      },
+      "lineNbr": 84,
+      "author": {
+        "id": 23851
+      },
+      "writtenOn": "2018-12-14T23:18:03Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "620fa980_dcbc650f",
+      "revId": "677ad250227e19e3f05fcf7b6a3898ac781c38ec",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
     }
   ]
 }
