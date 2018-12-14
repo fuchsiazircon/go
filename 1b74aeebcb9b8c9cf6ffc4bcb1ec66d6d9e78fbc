@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "4cde4a13_e0b0ba80",
+        "filename": "src/syscall/zx/fidl/bindings.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 148,
+      "author": {
+        "id": 24295
+      },
+      "writtenOn": "2018-12-14T23:26:45Z",
+      "side": 0,
+      "message": "A simpler fix could be just changing this to respb[:nb], but I think that approach is too error prone. Thoughts?",
+      "range": {
+        "startLine": 148,
+        "startChar": 27,
+        "endLine": 148,
+        "endChar": 35
+      },
+      "revId": "1b74aeebcb9b8c9cf6ffc4bcb1ec66d6d9e78fbc",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    }
+  ]
+}

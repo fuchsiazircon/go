@@ -22,6 +22,30 @@
       "revId": "14b61f7b65e58721d1332b01da01381c048ce77f",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e13b93a9_16048978",
+        "filename": "src/syscall/zx/fidl/fidl_test/bindings_test.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 45,
+      "author": {
+        "id": 24295
+      },
+      "writtenOn": "2018-12-14T23:26:45Z",
+      "side": 1,
+      "message": "oops. Thanks for catching it!",
+      "parentUuid": "8a78b2c3_c0dcfc77",
+      "range": {
+        "startLine": 45,
+        "startChar": 29,
+        "endLine": 45,
+        "endChar": 35
+      },
+      "revId": "14b61f7b65e58721d1332b01da01381c048ce77f",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
     }
   ]
 }
