@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "9248ef8f_8ab6c287",
+        "filename": "regen-fidl",
+        "patchSetId": 10
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 23851
+      },
+      "writtenOn": "2018-12-14T22:49:51Z",
+      "side": 1,
+      "message": "note that this change from sed to perl makes this script works on macOS. it did not previously, which took me a while to find out :(.\n\n(and it still works on linux.)",
+      "revId": "fe4b1fd931489916b4f21bd16582bef11a32efde",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    }
+  ]
+}
