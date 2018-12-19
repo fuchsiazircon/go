@@ -1,0 +1,95 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "ad084894_35677046",
+        "filename": "src/runtime/cgo/gcc_fuchsia.c",
+        "patchSetId": 8
+      },
+      "lineNbr": 91,
+      "author": {
+        "id": 5055
+      },
+      "writtenOn": "2018-12-19T23:52:55Z",
+      "side": 1,
+      "message": "Can you use thrd_current instead of pthread_self to avoid the theoretical concern?",
+      "revId": "9b5c4187e7bfd932eef3129e5f527afe5d2fd6c0",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "871d58d2_81701675",
+        "filename": "src/runtime/defs_fuchsia_amd64.go",
+        "patchSetId": 8
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 5055
+      },
+      "writtenOn": "2018-12-19T23:52:55Z",
+      "side": 1,
+      "message": "Should probably have either a copyright notice or a \"created by\" comment?",
+      "revId": "9b5c4187e7bfd932eef3129e5f527afe5d2fd6c0",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "503ebea6_2d28fa04",
+        "filename": "src/runtime/defs_fuchsia_amd64.go",
+        "patchSetId": 8
+      },
+      "lineNbr": 29,
+      "author": {
+        "id": 5055
+      },
+      "writtenOn": "2018-12-19T23:52:55Z",
+      "side": 1,
+      "message": "I would add three functions:\n\n    func (r *generalRegs) pc() uintptr { return uintptr(r.rip) }\n    func (r *generalRegs) sp() uintptr { return uintptr(r.rsp) }\n    func (r *generalRegs) lr() uintptr { return 0 }\n\nand a similar three to defs_fuchsia_arm64.go.\n\nThen you can use these methods inside of profilem, and its definition becomes CPU-independent and can be moved to os_fuchsia.go instead.",
+      "revId": "9b5c4187e7bfd932eef3129e5f527afe5d2fd6c0",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "db73c83e_dafb88ba",
+        "filename": "src/runtime/os_fuchsia.go",
+        "patchSetId": 8
+      },
+      "lineNbr": 372,
+      "author": {
+        "id": 5055
+      },
+      "writtenOn": "2018-12-19T23:52:55Z",
+      "side": 1,
+      "message": "Might as well change this to *uint32 (if you\u0027re keeping it).",
+      "range": {
+        "startLine": 372,
+        "startChar": 86,
+        "endLine": 372,
+        "endChar": 100
+      },
+      "revId": "9b5c4187e7bfd932eef3129e5f527afe5d2fd6c0",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "424b39e4_a4f37da0",
+        "filename": "src/runtime/os_fuchsia.go",
+        "patchSetId": 8
+      },
+      "lineNbr": 410,
+      "author": {
+        "id": 5055
+      },
+      "writtenOn": "2018-12-19T23:52:55Z",
+      "side": 1,
+      "message": "There\u0027s a lot of these handle_close calls. I wonder if it would make sense to pull out the inspection code into a helper function. Like (pseudo-code):\n\n    var token uint32\n    if status :\u003d zx_task_suspend_token(thread, \u0026token); status \u003d\u003d ZX_OK {\n        profileSuspendedThread(thread)\n        zx_handle_close(token)\n    }\n\nThen profileSuspendedThread doesn\u0027t have to be indented so far, and it can just return on error without worrying about the suspend token.\n\nYou can probably then merge it with profilem (once moved from the defs*.go files).",
+      "revId": "9b5c4187e7bfd932eef3129e5f527afe5d2fd6c0",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    }
+  ]
+}

@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "817c85c4_3275dcc9",
+        "filename": "src/runtime/cgo/fuchsia.go",
+        "patchSetId": 8
+      },
+      "lineNbr": 5,
+      "author": {
+        "id": 5055
+      },
+      "writtenOn": "2018-12-19T23:52:55Z",
+      "side": 0,
+      "message": "Keep this line.",
+      "revId": "159dfcd22401a0385acdb105e1ee21dfa9091445",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    }
+  ]
+}
