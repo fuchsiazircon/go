@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "28394aed_ad3373f9",
+        "filename": "src/runtime/defs_fuchsia_amd64.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 4,
+      "author": {
+        "id": 5055
+      },
+      "writtenOn": "2018-12-20T00:23:44Z",
+      "side": 1,
+      "message": "Add a blank line before package, otherwise it will be included in the package\u0027s godocs.",
+      "revId": "3fd7b5346a8f798682789b892264839080f89806",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    }
+  ]
+}
