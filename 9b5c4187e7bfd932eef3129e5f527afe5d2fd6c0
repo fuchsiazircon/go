@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "5bec8860_2e3f3a73",
+        "filename": "src/runtime/cgo/gcc_fuchsia.c",
+        "patchSetId": 8
+      },
+      "lineNbr": 91,
+      "author": {
+        "id": 30867
+      },
+      "writtenOn": "2018-12-20T00:17:32Z",
+      "side": 1,
+      "message": "I can, but it doesn\u0027t actually solve the problem since the threads are created with pthreads in the first place, so I\u0027m semi-tempted to leave as-is so that it\u0027s at least not unobvious when that (use of pthreads) changes in the future. Let me know if you\u0027d like me to do this anyway.",
+      "parentUuid": "ad084894_35677046",
+      "revId": "9b5c4187e7bfd932eef3129e5f527afe5d2fd6c0",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "871d58d2_81701675",
         "filename": "src/runtime/defs_fuchsia_amd64.go",
         "patchSetId": 8
@@ -36,6 +54,24 @@
     },
     {
       "key": {
+        "uuid": "0230c506_ef604667",
+        "filename": "src/runtime/defs_fuchsia_amd64.go",
+        "patchSetId": 8
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 30867
+      },
+      "writtenOn": "2018-12-20T00:17:32Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "871d58d2_81701675",
+      "revId": "9b5c4187e7bfd932eef3129e5f527afe5d2fd6c0",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "503ebea6_2d28fa04",
         "filename": "src/runtime/defs_fuchsia_amd64.go",
         "patchSetId": 8
@@ -50,6 +86,24 @@
       "revId": "9b5c4187e7bfd932eef3129e5f527afe5d2fd6c0",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1fc79b8b_a046537c",
+        "filename": "src/runtime/defs_fuchsia_amd64.go",
+        "patchSetId": 8
+      },
+      "lineNbr": 29,
+      "author": {
+        "id": 30867
+      },
+      "writtenOn": "2018-12-20T00:17:32Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "503ebea6_2d28fa04",
+      "revId": "9b5c4187e7bfd932eef3129e5f527afe5d2fd6c0",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
     },
     {
       "key": {
@@ -76,6 +130,30 @@
     },
     {
       "key": {
+        "uuid": "ebd80e34_d83a7172",
+        "filename": "src/runtime/os_fuchsia.go",
+        "patchSetId": 8
+      },
+      "lineNbr": 372,
+      "author": {
+        "id": 30867
+      },
+      "writtenOn": "2018-12-20T00:17:32Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "db73c83e_dafb88ba",
+      "range": {
+        "startLine": 372,
+        "startChar": 86,
+        "endLine": 372,
+        "endChar": 100
+      },
+      "revId": "9b5c4187e7bfd932eef3129e5f527afe5d2fd6c0",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "424b39e4_a4f37da0",
         "filename": "src/runtime/os_fuchsia.go",
         "patchSetId": 8
@@ -90,6 +168,24 @@
       "revId": "9b5c4187e7bfd932eef3129e5f527afe5d2fd6c0",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9ba5f744_d31cd6b3",
+        "filename": "src/runtime/os_fuchsia.go",
+        "patchSetId": 8
+      },
+      "lineNbr": 410,
+      "author": {
+        "id": 30867
+      },
+      "writtenOn": "2018-12-20T00:17:32Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "424b39e4_a4f37da0",
+      "revId": "9b5c4187e7bfd932eef3129e5f527afe5d2fd6c0",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
     }
   ]
 }
