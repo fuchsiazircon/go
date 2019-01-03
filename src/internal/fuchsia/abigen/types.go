@@ -72,6 +72,7 @@ var sysTypeNames = map[string]SysTypeName{
 	"zx_status_t":              zxStatus, // int32_t
 	"zx_clock_t":               zxUint32,
 	"zx_time_t":                zxTime,     // uint64_t monotonic time
+	"zx_ticks_t":               zxUint64,
 	"zx_duration_t":            zxDuration, // uint64_t nanoseconds
 	"zx_koid_t":                zxKOID,
 	"zx_handle_t":              zxHandle, // int32_t

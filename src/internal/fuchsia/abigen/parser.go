@@ -76,6 +76,11 @@ func (p *Parser) Parse() (defs []SysDef, err error) {
 				continue
 			}
 
+			// Ignore syscalls that are left just for compatibility.
+			if def.Deprecated() {
+				continue
+			}
+
 			defs = append(defs, def)
 		} else {
 			return nil, p.errorf("unexpected token: %q (literal %q)", t, lit)

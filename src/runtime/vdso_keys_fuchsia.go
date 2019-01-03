@@ -101,9 +101,6 @@ var vdsoSymbolKeys = []vdsoSymbolKey{
 	{"_zx_vmo_clone", 0xc755ed37, &vdso_zx_vmo_clone},
 	{"_zx_vmo_set_cache_policy", 0xe509bad4, &vdso_zx_vmo_set_cache_policy},
 	{"_zx_vmo_replace_as_executable", 0xbd38e576, &vdso_zx_vmo_replace_as_executable},
-	{"_zx_vmar_allocate_old", 0x3a81e3ed, &vdso_zx_vmar_allocate_old},
-	{"_zx_vmar_map_old", 0x6d5ee6c6, &vdso_zx_vmar_map_old},
-	{"_zx_vmar_protect_old", 0xe8a75b89, &vdso_zx_vmar_protect_old},
 	{"_zx_vmar_allocate", 0x4cac85ef, &vdso_zx_vmar_allocate},
 	{"_zx_vmar_destroy", 0xc2294134, &vdso_zx_vmar_destroy},
 	{"_zx_vmar_map", 0xc7b00448, &vdso_zx_vmar_map},
@@ -153,6 +150,8 @@ var vdsoSymbolKeys = []vdsoSymbolKey{
 	{"_zx_system_mexec", 0xd142362b, &vdso_zx_system_mexec},
 	{"_zx_system_mexec_payload_get", 0x34bd22b3, &vdso_zx_system_mexec_payload_get},
 	{"_zx_system_powerctl", 0x43f6ae09, &vdso_zx_system_powerctl},
+	{"_zx_pager_create", 0x8d44ed57, &vdso_zx_pager_create},
+	{"_zx_pager_create_vmo", 0x564fdd48, &vdso_zx_pager_create_vmo},
 }
 
 //go:cgo_import_dynamic vdso_zx_clock_get _zx_clock_get
@@ -240,9 +239,6 @@ var vdsoSymbolKeys = []vdsoSymbolKey{
 //go:cgo_import_dynamic vdso_zx_vmo_clone _zx_vmo_clone
 //go:cgo_import_dynamic vdso_zx_vmo_set_cache_policy _zx_vmo_set_cache_policy
 //go:cgo_import_dynamic vdso_zx_vmo_replace_as_executable _zx_vmo_replace_as_executable
-//go:cgo_import_dynamic vdso_zx_vmar_allocate_old _zx_vmar_allocate_old
-//go:cgo_import_dynamic vdso_zx_vmar_map_old _zx_vmar_map_old
-//go:cgo_import_dynamic vdso_zx_vmar_protect_old _zx_vmar_protect_old
 //go:cgo_import_dynamic vdso_zx_vmar_allocate _zx_vmar_allocate
 //go:cgo_import_dynamic vdso_zx_vmar_destroy _zx_vmar_destroy
 //go:cgo_import_dynamic vdso_zx_vmar_map _zx_vmar_map
@@ -292,6 +288,8 @@ var vdsoSymbolKeys = []vdsoSymbolKey{
 //go:cgo_import_dynamic vdso_zx_system_mexec _zx_system_mexec
 //go:cgo_import_dynamic vdso_zx_system_mexec_payload_get _zx_system_mexec_payload_get
 //go:cgo_import_dynamic vdso_zx_system_powerctl _zx_system_powerctl
+//go:cgo_import_dynamic vdso_zx_pager_create _zx_pager_create
+//go:cgo_import_dynamic vdso_zx_pager_create_vmo _zx_pager_create_vmo
 
 //go:linkname vdso_zx_clock_get vdso_zx_clock_get
 //go:linkname vdso_zx_clock_get_new vdso_zx_clock_get_new
@@ -378,9 +376,6 @@ var vdsoSymbolKeys = []vdsoSymbolKey{
 //go:linkname vdso_zx_vmo_clone vdso_zx_vmo_clone
 //go:linkname vdso_zx_vmo_set_cache_policy vdso_zx_vmo_set_cache_policy
 //go:linkname vdso_zx_vmo_replace_as_executable vdso_zx_vmo_replace_as_executable
-//go:linkname vdso_zx_vmar_allocate_old vdso_zx_vmar_allocate_old
-//go:linkname vdso_zx_vmar_map_old vdso_zx_vmar_map_old
-//go:linkname vdso_zx_vmar_protect_old vdso_zx_vmar_protect_old
 //go:linkname vdso_zx_vmar_allocate vdso_zx_vmar_allocate
 //go:linkname vdso_zx_vmar_destroy vdso_zx_vmar_destroy
 //go:linkname vdso_zx_vmar_map vdso_zx_vmar_map
@@ -430,6 +425,8 @@ var vdsoSymbolKeys = []vdsoSymbolKey{
 //go:linkname vdso_zx_system_mexec vdso_zx_system_mexec
 //go:linkname vdso_zx_system_mexec_payload_get vdso_zx_system_mexec_payload_get
 //go:linkname vdso_zx_system_powerctl vdso_zx_system_powerctl
+//go:linkname vdso_zx_pager_create vdso_zx_pager_create
+//go:linkname vdso_zx_pager_create_vmo vdso_zx_pager_create_vmo
 
 //go:noescape
 //go:nosplit
@@ -481,7 +478,7 @@ func vdsoCall_zx_system_get_physmem() uint64
 
 //go:noescape
 //go:nosplit
-func vdsoCall_zx_system_get_features(kind uint32, out unsafe.Pointer) int32
+func vdsoCall_zx_system_get_features(kind uint32, features unsafe.Pointer) int32
 
 //go:noescape
 //go:nosplit
@@ -541,7 +538,7 @@ func vdsoCall_zx_object_get_cookie(handle uint32, scope uint32, cookie unsafe.Po
 
 //go:noescape
 //go:nosplit
-func vdsoCall_zx_object_get_info(handle uint32, topic uint32, buffer unsafe.Pointer, buffer_size uint, actual_count unsafe.Pointer, avail_count unsafe.Pointer) int32
+func vdsoCall_zx_object_get_info(handle uint32, topic uint32, buffer unsafe.Pointer, buffer_size uint, actual unsafe.Pointer, avail unsafe.Pointer) int32
 
 //go:noescape
 //go:nosplit
@@ -641,11 +638,11 @@ func vdsoCall_zx_process_start(handle uint32, thread uint32, entry uintptr, stac
 
 //go:noescape
 //go:nosplit
-func vdsoCall_zx_process_read_memory(proc uint32, vaddr uintptr, buffer unsafe.Pointer, buffer_size uint, actual unsafe.Pointer) int32
+func vdsoCall_zx_process_read_memory(handle uint32, vaddr uintptr, buffer unsafe.Pointer, buffer_size uint, actual unsafe.Pointer) int32
 
 //go:noescape
 //go:nosplit
-func vdsoCall_zx_process_write_memory(proc uint32, vaddr uintptr, buffer unsafe.Pointer, buffer_size uint, actual unsafe.Pointer) int32
+func vdsoCall_zx_process_write_memory(handle uint32, vaddr uintptr, buffer unsafe.Pointer, buffer_size uint, actual unsafe.Pointer) int32
 
 //go:noescape
 //go:nosplit
@@ -653,7 +650,7 @@ func vdsoCall_zx_job_create(parent_job uint32, options uint32, out unsafe.Pointe
 
 //go:noescape
 //go:nosplit
-func vdsoCall_zx_job_set_policy(job uint32, options uint32, topic uint32, policy unsafe.Pointer, count uint32) int32
+func vdsoCall_zx_job_set_policy(handle uint32, options uint32, topic uint32, policy unsafe.Pointer, count uint32) int32
 
 //go:noescape
 //go:nosplit
@@ -689,11 +686,11 @@ func vdsoCall_zx_futex_wait(value_ptr unsafe.Pointer, current_value int32, new_f
 
 //go:noescape
 //go:nosplit
-func vdsoCall_zx_futex_wake(value_ptr unsafe.Pointer, count uint32) int32
+func vdsoCall_zx_futex_wake(value_ptr unsafe.Pointer, wake_count uint32) int32
 
 //go:noescape
 //go:nosplit
-func vdsoCall_zx_futex_requeue(wake_ptr unsafe.Pointer, wake_count uint32, current_value int32, requeue_ptr unsafe.Pointer, requeue_count uint32, new_requeue_owner uint32) int32
+func vdsoCall_zx_futex_requeue(value_ptr unsafe.Pointer, wake_count uint32, current_value int32, requeue_ptr unsafe.Pointer, requeue_count uint32, new_requeue_owner uint32) int32
 
 //go:noescape
 //go:nosplit
@@ -701,7 +698,7 @@ func vdsoCall_zx_futex_wake_single_owner(value_ptr unsafe.Pointer) int32
 
 //go:noescape
 //go:nosplit
-func vdsoCall_zx_futex_requeue_single_owner(wake_ptr unsafe.Pointer, current_value int32, requeue_ptr unsafe.Pointer, requeue_count uint32, new_requeue_owner uint32) int32
+func vdsoCall_zx_futex_requeue_single_owner(value_ptr unsafe.Pointer, current_value int32, requeue_ptr unsafe.Pointer, requeue_count uint32, new_requeue_owner uint32) int32
 
 //go:noescape
 //go:nosplit
@@ -773,18 +770,6 @@ func vdsoCall_zx_vmo_replace_as_executable(handle uint32, vmex uint32, out unsaf
 
 //go:noescape
 //go:nosplit
-func vdsoCall_zx_vmar_allocate_old(parent_vmar uint32, offset uint64, size uint64, map_flags uint32, child_vmar unsafe.Pointer, child_addr unsafe.Pointer) int32
-
-//go:noescape
-//go:nosplit
-func vdsoCall_zx_vmar_map_old(handle uint32, vmar_offset uint64, vmo uint32, vmo_offset uint64, len uint64, map_flags uint32, mapped_addr unsafe.Pointer) int32
-
-//go:noescape
-//go:nosplit
-func vdsoCall_zx_vmar_protect_old(handle uint32, addr uintptr, len uint64, prot_flags uint32) int32
-
-//go:noescape
-//go:nosplit
 func vdsoCall_zx_vmar_allocate(parent_vmar uint32, options uint32, offset uint64, size uint64, child_vmar unsafe.Pointer, child_addr unsafe.Pointer) int32
 
 //go:noescape
@@ -813,7 +798,7 @@ func vdsoCall_zx_cprng_draw(buffer unsafe.Pointer, buffer_size uint)
 
 //go:noescape
 //go:nosplit
-func vdsoCall_zx_cprng_add_entropy(buffer unsafe.Pointer, len uint) int32
+func vdsoCall_zx_cprng_add_entropy(buffer unsafe.Pointer, buffer_size uint) int32
 
 //go:noescape
 //go:nosplit
@@ -829,15 +814,15 @@ func vdsoCall_zx_fifo_write(handle uint32, elem_size uint, data unsafe.Pointer, 
 
 //go:noescape
 //go:nosplit
-func vdsoCall_zx_profile_create(resource uint32, profile unsafe.Pointer, out unsafe.Pointer) int32
+func vdsoCall_zx_profile_create(root_job uint32, profile unsafe.Pointer, out unsafe.Pointer) int32
 
 //go:noescape
 //go:nosplit
-func vdsoCall_zx_vmar_unmap_handle_close_thread_exit(vmar_handle uint32, addr uintptr, size uint, handle uint32) int32
+func vdsoCall_zx_vmar_unmap_handle_close_thread_exit(vmar_handle uint32, addr uintptr, size uint, close_handle uint32) int32
 
 //go:noescape
 //go:nosplit
-func vdsoCall_zx_futex_wake_handle_close_thread_exit(value_ptr unsafe.Pointer, count uint32, new_value int32, handle uint32)
+func vdsoCall_zx_futex_wake_handle_close_thread_exit(value_ptr unsafe.Pointer, wake_count uint32, new_value int32, close_handle uint32)
 
 //go:noescape
 //go:nosplit
@@ -889,11 +874,11 @@ func vdsoCall_zx_debug_send_command(resource uint32, buffer unsafe.Pointer, buff
 
 //go:noescape
 //go:nosplit
-func vdsoCall_zx_interrupt_create(src_obj uint32, src_num uint32, options uint32, out unsafe.Pointer) int32
+func vdsoCall_zx_interrupt_create(src_obj uint32, src_num uint32, options uint32, out_handle unsafe.Pointer) int32
 
 //go:noescape
 //go:nosplit
-func vdsoCall_zx_interrupt_bind(handle uint32, port uint32, key uint64, options uint32) int32
+func vdsoCall_zx_interrupt_bind(handle uint32, port_handle uint32, key uint64, options uint32) int32
 
 //go:noescape
 //go:nosplit
@@ -937,7 +922,7 @@ func vdsoCall_zx_bti_create(iommu uint32, options uint32, bti_id uint64, out uns
 
 //go:noescape
 //go:nosplit
-func vdsoCall_zx_bti_pin(handle uint32, options uint32, vmo uint32, offset uint64, size uint64, addrs unsafe.Pointer, addrs_count uint, out unsafe.Pointer) int32
+func vdsoCall_zx_bti_pin(handle uint32, options uint32, vmo uint32, offset uint64, size uint64, addrs unsafe.Pointer, addrs_count uint, pmt unsafe.Pointer) int32
 
 //go:noescape
 //go:nosplit
@@ -969,7 +954,7 @@ func vdsoCall_zx_resource_create(parent_rsrc uint32, options uint32, base uint64
 
 //go:noescape
 //go:nosplit
-func vdsoCall_zx_system_mexec(resource uint32, kernel uint32, bootimage uint32) int32
+func vdsoCall_zx_system_mexec(resource uint32, kernel_vmo uint32, bootimage_vmo uint32) int32
 
 //go:noescape
 //go:nosplit
@@ -978,6 +963,14 @@ func vdsoCall_zx_system_mexec_payload_get(resource uint32, buffer unsafe.Pointer
 //go:noescape
 //go:nosplit
 func vdsoCall_zx_system_powerctl(resource uint32, cmd uint32, arg unsafe.Pointer) int32
+
+//go:noescape
+//go:nosplit
+func vdsoCall_zx_pager_create(options uint32, out_pager unsafe.Pointer) int32
+
+//go:noescape
+//go:nosplit
+func vdsoCall_zx_pager_create_vmo(pager uint32, port uint32, key uint64, size uint64, options uint32, out_pager_vmo unsafe.Pointer) int32
 
 var (
 	vdso_zx_clock_get                           uintptr
@@ -1065,9 +1058,6 @@ var (
 	vdso_zx_vmo_clone                           uintptr
 	vdso_zx_vmo_set_cache_policy                uintptr
 	vdso_zx_vmo_replace_as_executable           uintptr
-	vdso_zx_vmar_allocate_old                   uintptr
-	vdso_zx_vmar_map_old                        uintptr
-	vdso_zx_vmar_protect_old                    uintptr
 	vdso_zx_vmar_allocate                       uintptr
 	vdso_zx_vmar_destroy                        uintptr
 	vdso_zx_vmar_map                            uintptr
@@ -1117,4 +1107,6 @@ var (
 	vdso_zx_system_mexec                        uintptr
 	vdso_zx_system_mexec_payload_get            uintptr
 	vdso_zx_system_powerctl                     uintptr
+	vdso_zx_pager_create                        uintptr
+	vdso_zx_pager_create_vmo                    uintptr
 )

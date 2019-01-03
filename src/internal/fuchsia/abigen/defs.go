@@ -48,9 +48,6 @@ func (d *SysDef) Exported() bool {
 		"system_get_dcache_line_size",
 		"system_get_features",
 		"vmar_allocate",
-		"vmar_allocate_old",
-		"vmar_map_old",
-		"vmar_protect_old",
 		"vmar_destroy",
 		"vmo_read",
 		"vmo_write",
@@ -61,5 +58,18 @@ func (d *SysDef) Exported() bool {
 		return false
 	default:
 		return true
+	}
+}
+
+func (d *SysDef) Deprecated() bool {
+	switch d.Name {
+	case "vmar_allocate_old",
+		"vmar_map_old",
+		"vmar_protect_old",
+		"futex_wait_deprecated",
+		"futex_requeue_deprecated":
+		return true
+	default:
+		return false
 	}
 }
