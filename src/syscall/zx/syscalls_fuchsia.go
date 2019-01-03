@@ -59,7 +59,7 @@ func Sys_system_get_physmem() uint64
 
 //go:noescape
 //go:nosplit
-func sys_system_get_features(kind uint32, out *uint32) Status
+func sys_system_get_features(kind uint32, features *uint32) Status
 
 //go:noescape
 //go:nosplit
@@ -119,7 +119,7 @@ func Sys_object_get_cookie(handle Handle, scope Handle, cookie *uint64) Status
 
 //go:noescape
 //go:nosplit
-func Sys_object_get_info(handle Handle, topic uint32, buffer unsafe.Pointer, buffer_size uint, actual_count *uint, avail_count *uint) Status
+func Sys_object_get_info(handle Handle, topic uint32, buffer unsafe.Pointer, buffer_size uint, actual *uint, avail *uint) Status
 
 //go:noescape
 //go:nosplit
@@ -219,11 +219,11 @@ func Sys_process_start(handle Handle, thread Handle, entry Vaddr, stack Vaddr, a
 
 //go:noescape
 //go:nosplit
-func Sys_process_read_memory(proc Handle, vaddr Vaddr, buffer unsafe.Pointer, buffer_size uint, actual *uint) Status
+func Sys_process_read_memory(handle Handle, vaddr Vaddr, buffer unsafe.Pointer, buffer_size uint, actual *uint) Status
 
 //go:noescape
 //go:nosplit
-func Sys_process_write_memory(proc Handle, vaddr Vaddr, buffer unsafe.Pointer, buffer_size uint, actual *uint) Status
+func Sys_process_write_memory(handle Handle, vaddr Vaddr, buffer unsafe.Pointer, buffer_size uint, actual *uint) Status
 
 //go:noescape
 //go:nosplit
@@ -231,7 +231,7 @@ func Sys_job_create(parent_job Handle, options uint32, out *Handle) Status
 
 //go:noescape
 //go:nosplit
-func Sys_job_set_policy(job Handle, options uint32, topic uint32, policy unsafe.Pointer, count uint32) Status
+func Sys_job_set_policy(handle Handle, options uint32, topic uint32, policy unsafe.Pointer, count uint32) Status
 
 //go:noescape
 //go:nosplit
@@ -267,11 +267,11 @@ func Sys_futex_wait(value_ptr *int32, current_value int32, new_futex_owner Handl
 
 //go:noescape
 //go:nosplit
-func Sys_futex_wake(value_ptr *int32, count uint32) Status
+func Sys_futex_wake(value_ptr *int32, wake_count uint32) Status
 
 //go:noescape
 //go:nosplit
-func Sys_futex_requeue(wake_ptr *int32, wake_count uint32, current_value int32, requeue_ptr *int32, requeue_count uint32, new_requeue_owner Handle) Status
+func Sys_futex_requeue(value_ptr *int32, wake_count uint32, current_value int32, requeue_ptr *int32, requeue_count uint32, new_requeue_owner Handle) Status
 
 //go:noescape
 //go:nosplit
@@ -279,7 +279,7 @@ func Sys_futex_wake_single_owner(value_ptr *int32) Status
 
 //go:noescape
 //go:nosplit
-func Sys_futex_requeue_single_owner(wake_ptr *int32, current_value int32, requeue_ptr *int32, requeue_count uint32, new_requeue_owner Handle) Status
+func Sys_futex_requeue_single_owner(value_ptr *int32, current_value int32, requeue_ptr *int32, requeue_count uint32, new_requeue_owner Handle) Status
 
 //go:noescape
 //go:nosplit
@@ -351,18 +351,6 @@ func sys_vmo_replace_as_executable(handle Handle, vmex Handle, out *Handle) Stat
 
 //go:noescape
 //go:nosplit
-func sys_vmar_allocate_old(parent_vmar Handle, offset uint64, size uint64, map_flags uint32, child_vmar *Handle, child_addr *Vaddr) Status
-
-//go:noescape
-//go:nosplit
-func sys_vmar_map_old(handle Handle, vmar_offset uint64, vmo Handle, vmo_offset uint64, len uint64, map_flags uint32, mapped_addr *Vaddr) Status
-
-//go:noescape
-//go:nosplit
-func sys_vmar_protect_old(handle Handle, addr Vaddr, len uint64, prot_flags uint32) Status
-
-//go:noescape
-//go:nosplit
 func sys_vmar_allocate(parent_vmar Handle, options VMFlag, offset uint64, size uint64, child_vmar *Handle, child_addr *Vaddr) Status
 
 //go:noescape
@@ -391,7 +379,7 @@ func Sys_cprng_draw(buffer unsafe.Pointer, buffer_size uint)
 
 //go:noescape
 //go:nosplit
-func Sys_cprng_add_entropy(buffer unsafe.Pointer, len uint) Status
+func Sys_cprng_add_entropy(buffer unsafe.Pointer, buffer_size uint) Status
 
 //go:noescape
 //go:nosplit
@@ -407,15 +395,15 @@ func Sys_fifo_write(handle Handle, elem_size uint, data unsafe.Pointer, count ui
 
 //go:noescape
 //go:nosplit
-func Sys_profile_create(resource Handle, profile *int, out *Handle) Status
+func Sys_profile_create(root_job Handle, profile *int, out *Handle) Status
 
 //go:noescape
 //go:nosplit
-func Sys_vmar_unmap_handle_close_thread_exit(vmar_handle Handle, addr Vaddr, size uint, handle Handle) Status
+func Sys_vmar_unmap_handle_close_thread_exit(vmar_handle Handle, addr Vaddr, size uint, close_handle Handle) Status
 
 //go:noescape
 //go:nosplit
-func Sys_futex_wake_handle_close_thread_exit(value_ptr *int32, count uint32, new_value int32, handle Handle)
+func Sys_futex_wake_handle_close_thread_exit(value_ptr *int32, wake_count uint32, new_value int32, close_handle Handle)
 
 //go:noescape
 //go:nosplit
@@ -467,11 +455,11 @@ func Sys_debug_send_command(resource Handle, buffer *uint8, buffer_size uint) St
 
 //go:noescape
 //go:nosplit
-func Sys_interrupt_create(src_obj Handle, src_num uint32, options uint32, out *Handle) Status
+func Sys_interrupt_create(src_obj Handle, src_num uint32, options uint32, out_handle *Handle) Status
 
 //go:noescape
 //go:nosplit
-func Sys_interrupt_bind(handle Handle, port Handle, key uint64, options uint32) Status
+func Sys_interrupt_bind(handle Handle, port_handle Handle, key uint64, options uint32) Status
 
 //go:noescape
 //go:nosplit
@@ -515,7 +503,7 @@ func Sys_bti_create(iommu Handle, options uint32, bti_id uint64, out *Handle) St
 
 //go:noescape
 //go:nosplit
-func Sys_bti_pin(handle Handle, options uint32, vmo Handle, offset uint64, size uint64, addrs *Paddr, addrs_count uint, out *Handle) Status
+func Sys_bti_pin(handle Handle, options uint32, vmo Handle, offset uint64, size uint64, addrs *Paddr, addrs_count uint, pmt *Handle) Status
 
 //go:noescape
 //go:nosplit
@@ -547,7 +535,7 @@ func Sys_resource_create(parent_rsrc Handle, options uint32, base uint64, size u
 
 //go:noescape
 //go:nosplit
-func Sys_system_mexec(resource Handle, kernel Handle, bootimage Handle) Status
+func Sys_system_mexec(resource Handle, kernel_vmo Handle, bootimage_vmo Handle) Status
 
 //go:noescape
 //go:nosplit
@@ -556,3 +544,11 @@ func Sys_system_mexec_payload_get(resource Handle, buffer unsafe.Pointer, buffer
 //go:noescape
 //go:nosplit
 func Sys_system_powerctl(resource Handle, cmd uint32, arg *int) Status
+
+//go:noescape
+//go:nosplit
+func Sys_pager_create(options uint32, out_pager *Handle) Status
+
+//go:noescape
+//go:nosplit
+func Sys_pager_create_vmo(pager Handle, port Handle, key uint64, size uint64, options uint32, out_pager_vmo *Handle) Status
