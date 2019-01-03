@@ -76,6 +76,10 @@ func (p *Parser) Parse() (defs []SysDef, err error) {
 				continue
 			}
 
+			if strings.Contains(def.Name, "_deprecated") {
+				continue
+			}
+
 			defs = append(defs, def)
 		} else {
 			return nil, p.errorf("unexpected token: %q (literal %q)", t, lit)

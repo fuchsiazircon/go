@@ -114,12 +114,12 @@ TEXT runtime·vdsoCall_zx_system_get_physmem(SB),NOSPLIT,$0-8
 	MOVD R0, ret+0(FP)
 	RET
 
-// func vdsoCall_zx_system_get_features(kind uint32, out unsafe.Pointer) int32
+// func vdsoCall_zx_system_get_features(kind uint32, features unsafe.Pointer) int32
 TEXT runtime·vdsoCall_zx_system_get_features(SB),NOSPLIT,$0-20
 	GO_ARGS
 	NO_LOCAL_POINTERS
 	MOVW kind+0(FP), R0
-	MOVD out+8(FP), R1
+	MOVD features+8(FP), R1
 	BL vdso_zx_system_get_features(SB)
 	MOVW R0, ret+16(FP)
 	RET
@@ -284,7 +284,7 @@ TEXT runtime·vdsoCall_zx_object_get_cookie(SB),NOSPLIT,$0-20
 	MOVW R0, ret+16(FP)
 	RET
 
-// func vdsoCall_zx_object_get_info(handle uint32, topic uint32, buffer unsafe.Pointer, buffer_size uint, actual_count unsafe.Pointer, avail_count unsafe.Pointer) int32
+// func vdsoCall_zx_object_get_info(handle uint32, topic uint32, buffer unsafe.Pointer, buffer_size uint, actual unsafe.Pointer, avail unsafe.Pointer) int32
 TEXT runtime·vdsoCall_zx_object_get_info(SB),NOSPLIT,$0-44
 	GO_ARGS
 	NO_LOCAL_POINTERS
@@ -292,8 +292,8 @@ TEXT runtime·vdsoCall_zx_object_get_info(SB),NOSPLIT,$0-44
 	MOVW topic+4(FP), R1
 	MOVD buffer+8(FP), R2
 	MOVD buffer_size+16(FP), R3
-	MOVD actual_count+24(FP), R4
-	MOVD avail_count+32(FP), R5
+	MOVD actual+24(FP), R4
+	MOVD avail+32(FP), R5
 	BL vdso_zx_object_get_info(SB)
 	MOVW R0, ret+40(FP)
 	RET
@@ -587,11 +587,11 @@ TEXT runtime·vdsoCall_zx_process_start(SB),NOSPLIT,$0-44
 	MOVW R0, ret+40(FP)
 	RET
 
-// func vdsoCall_zx_process_read_memory(proc uint32, vaddr uintptr, buffer unsafe.Pointer, buffer_size uint, actual unsafe.Pointer) int32
+// func vdsoCall_zx_process_read_memory(handle uint32, vaddr uintptr, buffer unsafe.Pointer, buffer_size uint, actual unsafe.Pointer) int32
 TEXT runtime·vdsoCall_zx_process_read_memory(SB),NOSPLIT,$0-44
 	GO_ARGS
 	NO_LOCAL_POINTERS
-	MOVW proc+0(FP), R0
+	MOVW handle+0(FP), R0
 	MOVD vaddr+8(FP), R1
 	MOVD buffer+16(FP), R2
 	MOVD buffer_size+24(FP), R3
@@ -600,11 +600,11 @@ TEXT runtime·vdsoCall_zx_process_read_memory(SB),NOSPLIT,$0-44
 	MOVW R0, ret+40(FP)
 	RET
 
-// func vdsoCall_zx_process_write_memory(proc uint32, vaddr uintptr, buffer unsafe.Pointer, buffer_size uint, actual unsafe.Pointer) int32
+// func vdsoCall_zx_process_write_memory(handle uint32, vaddr uintptr, buffer unsafe.Pointer, buffer_size uint, actual unsafe.Pointer) int32
 TEXT runtime·vdsoCall_zx_process_write_memory(SB),NOSPLIT,$0-44
 	GO_ARGS
 	NO_LOCAL_POINTERS
-	MOVW proc+0(FP), R0
+	MOVW handle+0(FP), R0
 	MOVD vaddr+8(FP), R1
 	MOVD buffer+16(FP), R2
 	MOVD buffer_size+24(FP), R3
@@ -624,11 +624,11 @@ TEXT runtime·vdsoCall_zx_job_create(SB),NOSPLIT,$0-20
 	MOVW R0, ret+16(FP)
 	RET
 
-// func vdsoCall_zx_job_set_policy(job uint32, options uint32, topic uint32, policy unsafe.Pointer, count uint32) int32
+// func vdsoCall_zx_job_set_policy(handle uint32, options uint32, topic uint32, policy unsafe.Pointer, count uint32) int32
 TEXT runtime·vdsoCall_zx_job_set_policy(SB),NOSPLIT,$0-36
 	GO_ARGS
 	NO_LOCAL_POINTERS
-	MOVW job+0(FP), R0
+	MOVW handle+0(FP), R0
 	MOVW options+4(FP), R1
 	MOVW topic+8(FP), R2
 	MOVD policy+16(FP), R3
@@ -722,21 +722,21 @@ TEXT runtime·vdsoCall_zx_futex_wait(SB),NOSPLIT,$0-28
 	MOVW R0, ret+24(FP)
 	RET
 
-// func vdsoCall_zx_futex_wake(value_ptr unsafe.Pointer, count uint32) int32
+// func vdsoCall_zx_futex_wake(value_ptr unsafe.Pointer, wake_count uint32) int32
 TEXT runtime·vdsoCall_zx_futex_wake(SB),NOSPLIT,$0-20
 	GO_ARGS
 	NO_LOCAL_POINTERS
 	MOVD value_ptr+0(FP), R0
-	MOVW count+8(FP), R1
+	MOVW wake_count+8(FP), R1
 	BL vdso_zx_futex_wake(SB)
 	MOVW R0, ret+16(FP)
 	RET
 
-// func vdsoCall_zx_futex_requeue(wake_ptr unsafe.Pointer, wake_count uint32, current_value int32, requeue_ptr unsafe.Pointer, requeue_count uint32, new_requeue_owner uint32) int32
+// func vdsoCall_zx_futex_requeue(value_ptr unsafe.Pointer, wake_count uint32, current_value int32, requeue_ptr unsafe.Pointer, requeue_count uint32, new_requeue_owner uint32) int32
 TEXT runtime·vdsoCall_zx_futex_requeue(SB),NOSPLIT,$0-36
 	GO_ARGS
 	NO_LOCAL_POINTERS
-	MOVD wake_ptr+0(FP), R0
+	MOVD value_ptr+0(FP), R0
 	MOVW wake_count+8(FP), R1
 	MOVW current_value+12(FP), R2
 	MOVD requeue_ptr+16(FP), R3
@@ -755,11 +755,11 @@ TEXT runtime·vdsoCall_zx_futex_wake_single_owner(SB),NOSPLIT,$0-12
 	MOVW R0, ret+8(FP)
 	RET
 
-// func vdsoCall_zx_futex_requeue_single_owner(wake_ptr unsafe.Pointer, current_value int32, requeue_ptr unsafe.Pointer, requeue_count uint32, new_requeue_owner uint32) int32
+// func vdsoCall_zx_futex_requeue_single_owner(value_ptr unsafe.Pointer, current_value int32, requeue_ptr unsafe.Pointer, requeue_count uint32, new_requeue_owner uint32) int32
 TEXT runtime·vdsoCall_zx_futex_requeue_single_owner(SB),NOSPLIT,$0-36
 	GO_ARGS
 	NO_LOCAL_POINTERS
-	MOVD wake_ptr+0(FP), R0
+	MOVD value_ptr+0(FP), R0
 	MOVW current_value+8(FP), R1
 	MOVD requeue_ptr+16(FP), R2
 	MOVW requeue_count+24(FP), R3
@@ -1077,12 +1077,12 @@ TEXT runtime·vdsoCall_zx_cprng_draw(SB),NOSPLIT,$0-16
 	BL vdso_zx_cprng_draw(SB)
 	RET
 
-// func vdsoCall_zx_cprng_add_entropy(buffer unsafe.Pointer, len uint) int32
+// func vdsoCall_zx_cprng_add_entropy(buffer unsafe.Pointer, buffer_size uint) int32
 TEXT runtime·vdsoCall_zx_cprng_add_entropy(SB),NOSPLIT,$0-20
 	GO_ARGS
 	NO_LOCAL_POINTERS
 	MOVD buffer+0(FP), R0
-	MOVD len+8(FP), R1
+	MOVD buffer_size+8(FP), R1
 	BL vdso_zx_cprng_add_entropy(SB)
 	MOVW R0, ret+16(FP)
 	RET
@@ -1126,37 +1126,37 @@ TEXT runtime·vdsoCall_zx_fifo_write(SB),NOSPLIT,$0-44
 	MOVW R0, ret+40(FP)
 	RET
 
-// func vdsoCall_zx_profile_create(resource uint32, profile unsafe.Pointer, out unsafe.Pointer) int32
+// func vdsoCall_zx_profile_create(root_job uint32, profile unsafe.Pointer, out unsafe.Pointer) int32
 TEXT runtime·vdsoCall_zx_profile_create(SB),NOSPLIT,$0-28
 	GO_ARGS
 	NO_LOCAL_POINTERS
-	MOVW resource+0(FP), R0
+	MOVW root_job+0(FP), R0
 	MOVD profile+8(FP), R1
 	MOVD out+16(FP), R2
 	BL vdso_zx_profile_create(SB)
 	MOVW R0, ret+24(FP)
 	RET
 
-// func vdsoCall_zx_vmar_unmap_handle_close_thread_exit(vmar_handle uint32, addr uintptr, size uint, handle uint32) int32
+// func vdsoCall_zx_vmar_unmap_handle_close_thread_exit(vmar_handle uint32, addr uintptr, size uint, close_handle uint32) int32
 TEXT runtime·vdsoCall_zx_vmar_unmap_handle_close_thread_exit(SB),NOSPLIT,$0-36
 	GO_ARGS
 	NO_LOCAL_POINTERS
 	MOVW vmar_handle+0(FP), R0
 	MOVD addr+8(FP), R1
 	MOVD size+16(FP), R2
-	MOVW handle+24(FP), R3
+	MOVW close_handle+24(FP), R3
 	BL vdso_zx_vmar_unmap_handle_close_thread_exit(SB)
 	MOVW R0, ret+32(FP)
 	RET
 
-// func vdsoCall_zx_futex_wake_handle_close_thread_exit(value_ptr unsafe.Pointer, count uint32, new_value int32, handle uint32)
+// func vdsoCall_zx_futex_wake_handle_close_thread_exit(value_ptr unsafe.Pointer, wake_count uint32, new_value int32, close_handle uint32)
 TEXT runtime·vdsoCall_zx_futex_wake_handle_close_thread_exit(SB),NOSPLIT,$0-24
 	GO_ARGS
 	NO_LOCAL_POINTERS
 	MOVD value_ptr+0(FP), R0
-	MOVW count+8(FP), R1
+	MOVW wake_count+8(FP), R1
 	MOVW new_value+12(FP), R2
-	MOVW handle+16(FP), R3
+	MOVW close_handle+16(FP), R3
 	BL vdso_zx_futex_wake_handle_close_thread_exit(SB)
 	RET
 
@@ -1302,24 +1302,24 @@ TEXT runtime·vdsoCall_zx_debug_send_command(SB),NOSPLIT,$0-28
 	MOVW R0, ret+24(FP)
 	RET
 
-// func vdsoCall_zx_interrupt_create(src_obj uint32, src_num uint32, options uint32, out unsafe.Pointer) int32
+// func vdsoCall_zx_interrupt_create(src_obj uint32, src_num uint32, options uint32, out_handle unsafe.Pointer) int32
 TEXT runtime·vdsoCall_zx_interrupt_create(SB),NOSPLIT,$0-28
 	GO_ARGS
 	NO_LOCAL_POINTERS
 	MOVW src_obj+0(FP), R0
 	MOVW src_num+4(FP), R1
 	MOVW options+8(FP), R2
-	MOVD out+16(FP), R3
+	MOVD out_handle+16(FP), R3
 	BL vdso_zx_interrupt_create(SB)
 	MOVW R0, ret+24(FP)
 	RET
 
-// func vdsoCall_zx_interrupt_bind(handle uint32, port uint32, key uint64, options uint32) int32
+// func vdsoCall_zx_interrupt_bind(handle uint32, port_handle uint32, key uint64, options uint32) int32
 TEXT runtime·vdsoCall_zx_interrupt_bind(SB),NOSPLIT,$0-28
 	GO_ARGS
 	NO_LOCAL_POINTERS
 	MOVW handle+0(FP), R0
-	MOVW port+4(FP), R1
+	MOVW port_handle+4(FP), R1
 	MOVD key+8(FP), R2
 	MOVW options+16(FP), R3
 	BL vdso_zx_interrupt_bind(SB)
@@ -1436,7 +1436,7 @@ TEXT runtime·vdsoCall_zx_bti_create(SB),NOSPLIT,$0-28
 	MOVW R0, ret+24(FP)
 	RET
 
-// func vdsoCall_zx_bti_pin(handle uint32, options uint32, vmo uint32, offset uint64, size uint64, addrs unsafe.Pointer, addrs_count uint, out unsafe.Pointer) int32
+// func vdsoCall_zx_bti_pin(handle uint32, options uint32, vmo uint32, offset uint64, size uint64, addrs unsafe.Pointer, addrs_count uint, pmt unsafe.Pointer) int32
 TEXT runtime·vdsoCall_zx_bti_pin(SB),NOSPLIT,$0-60
 	GO_ARGS
 	NO_LOCAL_POINTERS
@@ -1447,7 +1447,7 @@ TEXT runtime·vdsoCall_zx_bti_pin(SB),NOSPLIT,$0-60
 	MOVD size+24(FP), R4
 	MOVD addrs+32(FP), R5
 	MOVD addrs_count+40(FP), R6
-	MOVD out+48(FP), R7
+	MOVD pmt+48(FP), R7
 	BL vdso_zx_bti_pin(SB)
 	MOVW R0, ret+56(FP)
 	RET
@@ -1535,13 +1535,13 @@ TEXT runtime·vdsoCall_zx_resource_create(SB),NOSPLIT,$0-52
 	MOVW R0, ret+48(FP)
 	RET
 
-// func vdsoCall_zx_system_mexec(resource uint32, kernel uint32, bootimage uint32) int32
+// func vdsoCall_zx_system_mexec(resource uint32, kernel_vmo uint32, bootimage_vmo uint32) int32
 TEXT runtime·vdsoCall_zx_system_mexec(SB),NOSPLIT,$0-20
 	GO_ARGS
 	NO_LOCAL_POINTERS
 	MOVW resource+0(FP), R0
-	MOVW kernel+4(FP), R1
-	MOVW bootimage+8(FP), R2
+	MOVW kernel_vmo+4(FP), R1
+	MOVW bootimage_vmo+8(FP), R2
 	BL vdso_zx_system_mexec(SB)
 	MOVW R0, ret+16(FP)
 	RET
@@ -1566,5 +1566,29 @@ TEXT runtime·vdsoCall_zx_system_powerctl(SB),NOSPLIT,$0-20
 	MOVD arg+8(FP), R2
 	BL vdso_zx_system_powerctl(SB)
 	MOVW R0, ret+16(FP)
+	RET
+
+// func vdsoCall_zx_pager_create(options uint32, out_pager unsafe.Pointer) int32
+TEXT runtime·vdsoCall_zx_pager_create(SB),NOSPLIT,$0-20
+	GO_ARGS
+	NO_LOCAL_POINTERS
+	MOVW options+0(FP), R0
+	MOVD out_pager+8(FP), R1
+	BL vdso_zx_pager_create(SB)
+	MOVW R0, ret+16(FP)
+	RET
+
+// func vdsoCall_zx_pager_create_vmo(pager uint32, port uint32, key uint64, size uint64, options uint32, out_pager_vmo unsafe.Pointer) int32
+TEXT runtime·vdsoCall_zx_pager_create_vmo(SB),NOSPLIT,$0-44
+	GO_ARGS
+	NO_LOCAL_POINTERS
+	MOVW pager+0(FP), R0
+	MOVW port+4(FP), R1
+	MOVD key+8(FP), R2
+	MOVD size+16(FP), R3
+	MOVW options+24(FP), R4
+	MOVD out_pager_vmo+32(FP), R5
+	BL vdso_zx_pager_create_vmo(SB)
+	MOVW R0, ret+40(FP)
 	RET
 
