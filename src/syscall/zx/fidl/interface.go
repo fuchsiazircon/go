@@ -40,20 +40,42 @@ func NewInterfaceRequest() (InterfaceRequest, *Proxy, error) {
 }
 
 // Proxy represents the client side of a FIDL interface.
-type Proxy struct {
+type Proxy interface {
+	IsValid() bool
+	Send(ordinal uint32, req Payload) error
+	Recv(ordinal uint32, resp Payload) error
+}
+
+// Stub represents a generated type which wraps the server-side implementation of a
+// FIDL interface.
+//
+// It contains logic which is able to dispatch into the correct implementation given
+// the incoming message ordinal and its data.
+type Stub interface {
+	// Dispatch dispatches into the appropriate method implementation for a FIDL
+	// interface by using the ordinal.
+	//
+	// It also takes the data as bytes and transforms it into arguments usable by
+	// the method implementation. It then optionally returns a response if the
+	// method has a response.
+	Dispatch(ordinal uint32, bytes []byte, handles []zx.Handle) (Payload, error)
+}
+
+// ChannelProxy a Proxy that is backed by a channel.
+type ChannelProxy struct {
 	// Channel is the underlying channel endpoint for this interface.
 	zx.Channel
 }
 
 // IsValid returns true if the underlying channel is a valid handle.
-func (p Proxy) IsValid() bool {
+func (p ChannelProxy) IsValid() bool {
 	h := zx.Handle(p.Channel)
 	return h.IsValid()
 }
 
 // Send sends the request payload over the channel with the specified ordinal
 // without a response.
-func (p *Proxy) Send(ordinal uint32, req Payload) error {
+func (p *ChannelProxy) Send(ordinal uint32, req Payload) error {
 	respb := messageBytesPool.Get().([]byte)
 	resph := messageHandlesPool.Get().([]zx.Handle)
 
@@ -75,7 +97,7 @@ func (p *Proxy) Send(ordinal uint32, req Payload) error {
 }
 
 // Recv waits for an event and writes the response into the response payload.
-func (p *Proxy) Recv(ordinal uint32, resp Payload) error {
+func (p *ChannelProxy) Recv(ordinal uint32, resp Payload) error {
 	respb := messageBytesPool.Get().([]byte)
 	resph := messageHandlesPool.Get().([]zx.Handle)
 
@@ -115,7 +137,7 @@ func (p *Proxy) Recv(ordinal uint32, resp Payload) error {
 // Call sends the request payload over the channel with the specified ordinal
 // and synchronously waits for a response. It then writes the response into the
 // response payload.
-func (p *Proxy) Call(ordinal uint32, req Payload, resp Payload) error {
+func (p *ChannelProxy) Call(ordinal uint32, req Payload, resp Payload) error {
 	respb := messageBytesPool.Get().([]byte)
 	resph := messageHandlesPool.Get().([]zx.Handle)
 
@@ -147,17 +169,91 @@ func (p *Proxy) Call(ordinal uint32, req Payload, resp Payload) error {
 	return nil
 }
 
-// Stub represents a generated type which wraps the server-side implementation of a
-// FIDL interface.
-//
-// It contains logic which is able to dispatch into the correct implementation given
-// the incoming message ordinal and its data.
-type Stub interface {
-	// Dispatch dispatches into the appropriate method implementation for a FIDL
-	// interface by using the ordinal.
-	//
-	// It also takes the data as bytes and transforms it into arguments usable by
-	// the method implementation. It then optionally returns a response if the
-	// method has a response.
-	Dispatch(ordinal uint32, bytes []byte, handles []zx.Handle) (Payload, error)
+// Assert that SocketControlProxy implements the Proxy interface.
+var _ Proxy = &ChannelProxy{}
+
+// SocketControlProxy is a Proxy that is backed by the control plane of a socket.
+type SocketControlProxy struct {
+	// Socket is the underlying socket transport for this interface.
+	zx.Socket
 }
+
+// IsValid returns true if the underlying channel is a valid handle.
+func (p SocketControlProxy) IsValid() bool {
+	h := zx.Handle(p.Socket)
+	return h.IsValid()
+}
+
+// Send sends the request payload over the socket control plane with the
+// specified ordinal without a response.
+func (p *SocketControlProxy) Send(ordinal uint32, req Payload) error {
+	respb := messageBytesPool.Get().([]byte)
+
+	defer messageBytesPool.Put(respb)
+
+	// Marshal the message into the buffer.
+	header := MessageHeader{
+		Txid:    0, // Txid == 0 for messages without a response.
+		Ordinal: ordinal,
+	}
+	nb, _, err := MarshalMessage(&header, req, respb[:], nil)
+	if err != nil {
+		return err
+	}
+
+	// Write the encoded bytes to the socket control plane.
+	_, err = p.Socket.Write(respb[:nb], zx.SocketControl)
+	return err
+}
+
+// Recv waits for an event and writes the response into the response payload.
+func (p *SocketControlProxy) Recv(ordinal uint32, resp Payload) error {
+	respb := messageBytesPool.Get().([]byte)
+
+	defer messageBytesPool.Put(respb)
+
+	// Wait on the socket control plane to be readable or close.
+	h := zx.Handle(p.Socket)
+	sigs, err := zxwait.Wait(h,
+		zx.SignalSocketControlReadable|zx.SignalSocketPeerClosed,
+		zx.TimensecInfinite,
+	)
+	if err != nil {
+		return err
+	}
+	// If it is closed and not readable, let's just report that and stop here.
+	if (sigs&zx.SignalSocketPeerClosed) != 0 && (sigs&zx.SignalSocketControlReadable) == 0 {
+		return &zx.Error{Status: zx.ErrPeerClosed}
+	}
+	// Otherwise, now we can read!
+	nb, err := p.Socket.Read(respb[:], zx.SocketControl)
+	if err != nil {
+		return err
+	}
+
+	// Unmarshal the message.
+	var header MessageHeader
+	if err := UnmarshalMessage(respb[:nb], nil, &header, resp); err != nil {
+		return err
+	}
+	if header.Ordinal != ordinal {
+		return newExpectError(ErrUnexpectedOrdinal, ordinal, header.Ordinal)
+	}
+	return nil
+}
+
+// Call sends the request payload over the socket control plane with the specified
+// ordinal and waits for a response. It then writes the response into the response
+// payload.
+func (p *SocketControlProxy) Call(ordinal uint32, req Payload, resp Payload) error {
+	if err := p.Send(ordinal, req); err != nil {
+		return err
+	}
+	if err := p.Recv(ordinal, resp); err != nil {
+		return err
+	}
+	return nil
+}
+
+// Assert that SocketControlProxy implements the Proxy interface.
+var _ Proxy = &SocketControlProxy{}
