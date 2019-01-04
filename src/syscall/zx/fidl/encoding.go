@@ -38,7 +38,7 @@ var (
 	socketType                        = reflect.TypeOf(zx.Socket(0))
 	vmarType                          = reflect.TypeOf(zx.VMAR(0))
 	interfaceRequestType              = reflect.TypeOf(InterfaceRequest{})
-	proxyType                         = reflect.TypeOf(Proxy{})
+	proxyType                         = reflect.TypeOf(ChannelProxy{})
 )
 
 type structKind int

@@ -14,7 +14,7 @@ import (
 
 func nodeFromInfo(info *io.NodeInfo, node *io.NodeInterface) (result FDIO, err error) {
 	if info == nil {
-		if err = ((*fidl.Proxy)(node)).Channel.Close(); err != nil {
+		if err = ((*fidl.ChannelProxy)(node)).Channel.Close(); err != nil {
 			return nil, err
 		}
 		return nil, zx.Error{Status: zx.ErrNotSupported, Text: "io.node"}
@@ -36,12 +36,12 @@ func nodeFromInfo(info *io.NodeInfo, node *io.NodeInterface) (result FDIO, err e
 	case io.NodeInfoDirectory:
 		result = &Directory{Node: Node{NodeInterface: node}}
 	case io.NodeInfoPipe:
-		if err = ((*fidl.Proxy)(node)).Channel.Close(); err != nil {
+		if err = ((*fidl.ChannelProxy)(node)).Channel.Close(); err != nil {
 			return nil, err
 		}
 		result = NewPipe(info.Pipe.Socket)
 	case io.NodeInfoVmofile:
-		if err = ((*fidl.Proxy)(node)).Channel.Close(); err != nil {
+		if err = ((*fidl.ChannelProxy)(node)).Channel.Close(); err != nil {
 			return nil, err
 		}
 		result, err = NewVMOFile(info.Vmofile.Vmo, info.Vmofile.Offset, info.Vmofile.Length)
@@ -49,7 +49,7 @@ func nodeFromInfo(info *io.NodeInfo, node *io.NodeInterface) (result FDIO, err e
 			return nil, err
 		}
 	default:
-		if err = ((*fidl.Proxy)(node)).Channel.Close(); err != nil {
+		if err = ((*fidl.ChannelProxy)(node)).Channel.Close(); err != nil {
 			return nil, err
 		}
 		return nil, zx.Error{Status: zx.ErrNotSupported, Text: "io.node"}
@@ -67,14 +67,14 @@ func (n *Node) IsValid() bool {
 	if n.NodeInterface == nil {
 		return false
 	}
-	return ((*fidl.Proxy)(n.NodeInterface)).IsValid()
+	return ((*fidl.ChannelProxy)(n.NodeInterface)).IsValid()
 }
 
 // Handles returns a slice of untyped zx handles containing the underlying
 // channel of the Node.
 func (n *Node) Handles() []zx.Handle {
 	return []zx.Handle{
-		zx.Handle(((*fidl.Proxy)(n.NodeInterface)).Channel),
+		zx.Handle(((*fidl.ChannelProxy)(n.NodeInterface)).Channel),
 	}
 }
 
@@ -85,15 +85,15 @@ func (n *Node) Clone() (FDIO, error) {
 		return nil, err
 	}
 	if err := n.NodeInterface.Clone(io.OpenFlagDescribe, req); err != nil {
-		((*fidl.Proxy)(newNode)).Close()
+		((*fidl.ChannelProxy)(newNode)).Close()
 		return nil, err
 	}
 	status, info, err := newNode.ExpectOnOpen()
 	if err != nil {
-		((*fidl.Proxy)(newNode)).Close()
+		((*fidl.ChannelProxy)(newNode)).Close()
 		return nil, err
 	} else if status != zx.ErrOk {
-		((*fidl.Proxy)(newNode)).Close()
+		((*fidl.ChannelProxy)(newNode)).Close()
 		return nil, zx.Error{Status: status, Text: "io.node"}
 	}
 	return nodeFromInfo(info, newNode)
@@ -101,7 +101,7 @@ func (n *Node) Clone() (FDIO, error) {
 
 // Close closes the node.
 func (n *Node) Close() error {
-	defer ((*fidl.Proxy)(n.NodeInterface)).Close()
+	defer ((*fidl.ChannelProxy)(n.NodeInterface)).Close()
 	if status, err := n.NodeInterface.Close(); err != nil {
 		return err
 	} else if status != zx.ErrOk {
