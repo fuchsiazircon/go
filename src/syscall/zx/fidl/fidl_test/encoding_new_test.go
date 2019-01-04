@@ -200,8 +200,8 @@ func general() []example {
 
 		// interfaces
 		{"interface1", &TestInterface1{
-			A: Test1Interface(Proxy{Channel: h0}),
-			B: Test1Interface(Proxy{Channel: zx.Channel(zx.HandleInvalid)}),
+			A: Test1Interface(ChannelProxy{Channel: h0}),
+			B: Test1Interface(ChannelProxy{Channel: zx.Channel(zx.HandleInvalid)}),
 			C: Test1InterfaceRequest(InterfaceRequest{Channel: h1}),
 			D: Test1InterfaceRequest(InterfaceRequest{
 				Channel: zx.Channel(zx.HandleInvalid),

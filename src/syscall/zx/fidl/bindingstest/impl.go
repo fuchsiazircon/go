@@ -1117,20 +1117,20 @@ func (_ *Test1SurpriseResponse) InlineSize() int {
 	return 16
 }
 
-type Test1Interface _bindings.Proxy
+type Test1Interface _bindings.ChannelProxy
 
 func (p *Test1Interface) Echo(in *string) (*string, error) {
 	req_ := Test1EchoRequest{
 		In: in,
 	}
 	resp_ := Test1EchoResponse{}
-	err := ((*_bindings.Proxy)(p)).Call(Test1EchoOrdinal, &req_, &resp_)
+	err := ((*_bindings.ChannelProxy)(p)).Call(Test1EchoOrdinal, &req_, &resp_)
 	return resp_.Out, err
 }
 
 func (p *Test1Interface) ExpectSurprise() (string, error) {
 	resp_ := Test1SurpriseResponse{}
-	err := ((*_bindings.Proxy)(p)).Recv(Test1SurpriseOrdinal, &resp_)
+	err := ((*_bindings.ChannelProxy)(p)).Recv(Test1SurpriseOrdinal, &resp_)
 	return resp_.Foo, err
 }
 
@@ -1177,11 +1177,11 @@ func (s *Test1Service) EventProxyFor(key _bindings.BindingKey) (*Test1EventProxy
 	return (*Test1EventProxy)(pxy), err
 }
 
-type Test1EventProxy _bindings.Proxy
+type Test1EventProxy _bindings.ChannelProxy
 
 func (p *Test1EventProxy) Surprise(foo string) error {
 	event_ := Test1SurpriseResponse{
 		Foo: foo,
 	}
-	return ((*_bindings.Proxy)(p)).Send(Test1SurpriseOrdinal, &event_)
+	return ((*_bindings.ChannelProxy)(p)).Send(Test1SurpriseOrdinal, &event_)
 }

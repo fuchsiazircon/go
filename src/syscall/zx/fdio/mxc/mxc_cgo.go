@@ -36,7 +36,7 @@ func transferFDIOFromCFD(fd int) (fdio.FDIO, error) {
 	}
 	switch zx.HandleInfo(typesC[0]).Type() {
 	case fdio.HandleTypeRemote:
-		node := (*io.NodeInterface)(&fidl.Proxy{Channel: zx.Channel(handles[0])})
+		node := (*io.NodeInterface)(&fidl.ChannelProxy{Channel: zx.Channel(handles[0])})
 		if len(handles) > 1 {
 			for _, h := range handles[1:] {
 				h.Close()
