@@ -161,3 +161,85 @@ type Stub interface {
 	// method has a response.
 	Dispatch(ordinal uint32, bytes []byte, handles []zx.Handle) (Payload, error)
 }
+
+// SocketControlProxy represents the client side of a FIDL interface that uses
+// the SocketControl transport.
+type SocketControlProxy struct {
+	// Socket is the underlying socket transport for this interface.
+	zx.Socket
+}
+
+// IsValid returns true if the underlying channel is a valid handle.
+func (p SocketControlProxy) IsValid() bool {
+	h := zx.Handle(p.Socket)
+	return h.IsValid()
+}
+
+// Send sends the request payload over the socket control plane with the
+// specified ordinal without a response.
+func (p *SocketControlProxy) Send(ordinal uint32, req Payload) error {
+	respb := messageBytesPool.Get().([]byte)
+
+	defer messageBytesPool.Put(respb)
+
+	// Marshal the message into the buffer.
+	header := MessageHeader{
+		Txid:    0, // Txid == 0 for messages without a response.
+		Ordinal: ordinal,
+	}
+	nb, _, err := MarshalMessage(&header, req, respb[:], []zx.Handle{})
+	if err != nil {
+		return err
+	}
+
+	// Write the encoded bytes to the socket control plane.
+	_, err = p.Socket.Write(respb[:nb], zx.SocketControl)
+	return err
+}
+
+// Recv waits for an event and writes the response into the response payload.
+func (p *SocketControlProxy) Recv(ordinal uint32, resp Payload) error {
+	respb := messageBytesPool.Get().([]byte)
+
+	defer messageBytesPool.Put(respb)
+
+	// Wait on the socket control plane to be readable or close.
+	h := zx.Handle(p.Socket)
+	sigs, err := zxwait.Wait(h,
+		zx.SignalSocketControlReadable|zx.SignalSocketPeerClosed,
+		zx.TimensecInfinite,
+	)
+	if err != nil {
+		return err
+	}
+	// If it is closed and not readable, let's just report that and stop here.
+	if (sigs&zx.SignalSocketPeerClosed) != 0 && (sigs&zx.SignalSocketControlReadable) == 0 {
+		return &zx.Error{Status: zx.ErrPeerClosed}
+	}
+	// Otherwise, now we can read!
+	nb, err := p.Socket.Read(respb[:], zx.SocketControl)
+	if err != nil {
+		return err
+	}
+
+	// Unmarshal the message.
+	var header MessageHeader
+	if err := UnmarshalMessage(respb[:nb], []zx.Handle{}, &header, resp); err != nil {
+		return err
+	}
+	if header.Ordinal != ordinal {
+		return newExpectError(ErrUnexpectedOrdinal, ordinal, header.Ordinal)
+	}
+	return nil
+}
+
+// Call sends the request payload over the socket control plane with the specified
+// ordinal and waits for a response. It then writes the response into the response
+// payload.
+func (p *SocketControlProxy) Call(ordinal uint32, req Payload, resp Payload) error {
+	err := p.Send(ordinal, req)
+	if err != nil {
+		return err
+	}
+	return p.Recv(ordinal, resp)
+}
