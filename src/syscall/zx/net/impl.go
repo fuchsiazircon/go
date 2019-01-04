@@ -310,11 +310,11 @@ func (_ *ConnectivityOnNetworkReachableResponse) InlineSize() int {
 	return 8
 }
 
-type ConnectivityInterface _bindings.Proxy
+type ConnectivityInterface _bindings.ChannelProxy
 
 func (p *ConnectivityInterface) ExpectOnNetworkReachable() (bool, error) {
 	resp_ := ConnectivityOnNetworkReachableResponse{}
-	err := ((*_bindings.Proxy)(p)).Recv(ConnectivityOnNetworkReachableOrdinal, &resp_)
+	err := ((*_bindings.ChannelProxy)(p)).Recv(ConnectivityOnNetworkReachableOrdinal, &resp_)
 	return resp_.Reachable, err
 }
 
@@ -325,7 +325,7 @@ type ConnectivityInterfaceRequest _bindings.InterfaceRequest
 
 func NewConnectivityInterfaceRequest() (ConnectivityInterfaceRequest, *ConnectivityInterface, error) {
 	req, cli, err := _bindings.NewInterfaceRequest()
-	return ConnectivityInterfaceRequest(req), (*ConnectivityInterface)(cli), err
+	return ConnectivityInterfaceRequest(req), (*ConnectivityInterface)(cli.(*_bindings.ChannelProxy)), err
 }
 
 // Implements ServiceRequest.
@@ -361,13 +361,13 @@ func (s *ConnectivityService) EventProxyFor(key _bindings.BindingKey) (*Connecti
 	return (*ConnectivityEventProxy)(pxy), err
 }
 
-type ConnectivityEventProxy _bindings.Proxy
+type ConnectivityEventProxy _bindings.ChannelProxy
 
 func (p *ConnectivityEventProxy) OnNetworkReachable(reachable bool) error {
 	event_ := ConnectivityOnNetworkReachableResponse{
 		Reachable: reachable,
 	}
-	return ((*_bindings.Proxy)(p)).Send(ConnectivityOnNetworkReachableOrdinal, &event_)
+	return ((*_bindings.ChannelProxy)(p)).Send(ConnectivityOnNetworkReachableOrdinal, &event_)
 }
 
 const (
@@ -466,7 +466,7 @@ func (_ *LegacySocketProviderGetAddrInfoResponse) InlineSize() int {
 	return 168
 }
 
-type LegacySocketProviderInterface _bindings.Proxy
+type LegacySocketProviderInterface _bindings.ChannelProxy
 
 func (p *LegacySocketProviderInterface) OpenSocket(domain SocketDomain, type_ SocketType, protocol SocketProtocol) (_zx.Socket, int32, error) {
 	req_ := LegacySocketProviderOpenSocketRequest{
@@ -475,7 +475,7 @@ func (p *LegacySocketProviderInterface) OpenSocket(domain SocketDomain, type_ So
 		Protocol: protocol,
 	}
 	resp_ := LegacySocketProviderOpenSocketResponse{}
-	err := ((*_bindings.Proxy)(p)).Call(LegacySocketProviderOpenSocketOrdinal, &req_, &resp_)
+	err := ((*_bindings.ChannelProxy)(p)).Call(LegacySocketProviderOpenSocketOrdinal, &req_, &resp_)
 	return resp_.S, resp_.Status, err
 }
 
@@ -486,7 +486,7 @@ func (p *LegacySocketProviderInterface) GetAddrInfo(node *string, service *strin
 		Hints:   hints,
 	}
 	resp_ := LegacySocketProviderGetAddrInfoResponse{}
-	err := ((*_bindings.Proxy)(p)).Call(LegacySocketProviderGetAddrInfoOrdinal, &req_, &resp_)
+	err := ((*_bindings.ChannelProxy)(p)).Call(LegacySocketProviderGetAddrInfoOrdinal, &req_, &resp_)
 	return resp_.Status, resp_.Nres, resp_.Res, err
 }
 
@@ -499,7 +499,7 @@ type LegacySocketProviderInterfaceRequest _bindings.InterfaceRequest
 
 func NewLegacySocketProviderInterfaceRequest() (LegacySocketProviderInterfaceRequest, *LegacySocketProviderInterface, error) {
 	req, cli, err := _bindings.NewInterfaceRequest()
-	return LegacySocketProviderInterfaceRequest(req), (*LegacySocketProviderInterface)(cli), err
+	return LegacySocketProviderInterfaceRequest(req), (*LegacySocketProviderInterface)(cli.(*_bindings.ChannelProxy)), err
 }
 
 // Implements ServiceRequest.
@@ -556,4 +556,4 @@ func (s *LegacySocketProviderService) EventProxyFor(key _bindings.BindingKey) (*
 	return (*LegacySocketProviderEventProxy)(pxy), err
 }
 
-type LegacySocketProviderEventProxy _bindings.Proxy
+type LegacySocketProviderEventProxy _bindings.ChannelProxy

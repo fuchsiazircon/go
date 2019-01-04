@@ -73,7 +73,7 @@ func TestEcho(t *testing.T) {
 	if err != nil {
 		t.Fatal(err)
 	}
-	client := Test1Interface(Proxy{Channel: ch})
+	client := Test1Interface(ChannelProxy{Channel: ch})
 	server := Test1Service{}
 	clientKey, err := server.Add(&Test1Impl{}, sh, nil)
 	if err != nil {

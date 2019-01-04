@@ -96,7 +96,7 @@ func dialFuchsia(ctx context.Context, net string, laddr, raddr sockaddr) (fd *ne
 	for i := 0; i < 40; i++ {
 		c := zx.Channel(getSocketProvider())
 		if c.Handle().IsValid() {
-			sp := zxnet.LegacySocketProviderInterface(fidl.Proxy{Channel: c})
+			sp := zxnet.LegacySocketProviderInterface(fidl.ChannelProxy{Channel: c})
 			s, _, err := sp.OpenSocket(zxnet.SocketDomain(family), zxnet.SocketType(sotype), zxnet.SocketProtocol(proto))
 			if err == nil {
 				sock = zxsocket.NewSocket(s)

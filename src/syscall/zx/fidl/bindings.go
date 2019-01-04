@@ -256,11 +256,11 @@ func (b *BindingSet) Add(s Stub, c zx.Channel, onError func(error)) (BindingKey,
 
 // ProxyFor returns an event proxy created from the channel of the binding referred
 // to by key.
-func (b *BindingSet) ProxyFor(key BindingKey) (*Proxy, bool) {
+func (b *BindingSet) ProxyFor(key BindingKey) (*ChannelProxy, bool) {
 	b.mu.Lock()
 	defer b.mu.Unlock()
 	if binding, ok := b.Bindings[key]; ok {
-		return &Proxy{Channel: binding.Channel}, true
+		return &ChannelProxy{Channel: binding.Channel}, true
 	}
 	return nil, false
 }

@@ -36,7 +36,7 @@ func (d *Directory) DirectoryInterface() *io.DirectoryAdminInterface {
 
 // Close closes the Directory object.
 func (d *Directory) Close() error {
-	defer ((*fidl.Proxy)(d.Node.NodeInterface)).Close()
+	defer ((*fidl.ChannelProxy)(d.Node.NodeInterface)).Close()
 	if status, err := d.Node.NodeInterface.Close(); err != nil {
 		return err
 	} else if status != zx.ErrOk {
@@ -54,15 +54,15 @@ func (d *Directory) Open(pathname string, flags uint32, mode uint32) (FDIO, erro
 	}
 	err = d.DirectoryInterface().Open(flags|io.OpenFlagDescribe, mode, pathname, req)
 	if err != nil {
-		((*fidl.Proxy)(obj)).Close()
+		((*fidl.ChannelProxy)(obj)).Close()
 		return nil, err
 	}
 	status, info, err := obj.ExpectOnOpen()
 	if err != nil {
-		((*fidl.Proxy)(obj)).Close()
+		((*fidl.ChannelProxy)(obj)).Close()
 		return nil, err
 	} else if status != zx.ErrOk {
-		((*fidl.Proxy)(obj)).Close()
+		((*fidl.ChannelProxy)(obj)).Close()
 		return nil, zx.Error{Status: status, Text: "io.directory"}
 	}
 	return nodeFromInfo(info, obj)
