@@ -2,6 +2,23 @@
   "comments": [
     {
       "key": {
+        "uuid": "ca39c843_c85030d7",
+        "filename": "src/syscall/zx/fidl/interface.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 164,
+      "author": {
+        "id": 31168
+      },
+      "writtenOn": "2019-01-07T13:22:20Z",
+      "side": 1,
+      "message": "Coming back to this CL after reviewing the garnet codegen one: since we need both SocketControlProxy and Proxy to have similar methods (IsValid/Send/Recv) we should document this\n\ntype Proxy interface {\n  IsValid() bool\n  Send(ordinal uint32, req Payload) error\n  Recv(ordinal uint32, resp Payload) error\n}\n\nrename Proxy to ChannelProxy, and then make type assertions as so\n\n// Assert that ChannelProxy implements the Proxy interface\nvar _ Proxy \u003d \u0026ChannelProxy{}\n\nand same for SocketControlProxy.\n\nIn the codegen change, we can then use either one depending on the socket control attribute more clearly. We\u0027ll just need to roll third_party/go into garnet as part of the change to the codegen due to the type rename.\n\n(Also totally fine with coming up with another name for the interface above to make things simpler.)",
+      "revId": "2fe8f13553fa281a1e7e76ee0113a48b7d2610b2",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "71446826_f5e51c94",
         "filename": "src/syscall/zx/fidl/interface.go",
         "patchSetId": 1
