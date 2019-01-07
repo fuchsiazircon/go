@@ -22,6 +22,53 @@
       "revId": "cd7a8457b6170270666056a85a08d70d0df26ef1",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "51665298_700cbd9e",
+        "filename": "src/syscall/zx/fidl/interface.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 34,
+      "author": {
+        "id": 30935
+      },
+      "writtenOn": "2019-01-07T21:47:25Z",
+      "side": 1,
+      "message": "I should have been clearer: those type assertions will always fail for SocketControl.\n\nI have made this change locally and it predictably makes compilation of the generated code fail in the presence of SocketControl:\n\n```\n# fidl/fuchsia/net\ngen/gopaths/netstack_netstat_test/src/fidl/fuchsia/net/impl.go:1051:58: cannot convert cli (type *fidl.ChannelProxy) to type *ControlInterface\n```",
+      "parentUuid": "64b88693_337af41b",
+      "range": {
+        "startLine": 34,
+        "startChar": 46,
+        "endLine": 34,
+        "endChar": 51
+      },
+      "revId": "cd7a8457b6170270666056a85a08d70d0df26ef1",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6396c85d_f41a7c87",
+        "filename": "src/syscall/zx/fidl/interface.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 46,
+      "author": {
+        "id": 30935
+      },
+      "writtenOn": "2019-01-07T21:47:25Z",
+      "side": 1,
+      "message": "should this interface also include Call?",
+      "range": {
+        "startLine": 46,
+        "startChar": 1,
+        "endLine": 46,
+        "endChar": 41
+      },
+      "revId": "cd7a8457b6170270666056a85a08d70d0df26ef1",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
     }
   ]
 }
