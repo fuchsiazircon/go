@@ -37,6 +37,75 @@
     },
     {
       "key": {
+        "uuid": "497805af_3bd0d03a",
+        "filename": "src/syscall/zx/fidl/interface.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 173,
+      "author": {
+        "id": 30935
+      },
+      "writtenOn": "2019-01-07T18:23:48Z",
+      "side": 1,
+      "message": "FYI you can do this without allocation: `var _ Proxy \u003d (*ChannelProxy)(nil)`",
+      "range": {
+        "startLine": 173,
+        "startChar": 0,
+        "endLine": 173,
+        "endChar": 29
+      },
+      "revId": "250d047312b37dc67cd6930cd0cf9c541ad618aa",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f43f55cb_ce6dce81",
+        "filename": "src/syscall/zx/fidl/interface.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 192,
+      "author": {
+        "id": 30935
+      },
+      "writtenOn": "2019-01-07T18:23:48Z",
+      "side": 1,
+      "message": "nit: it\u0027s customary not to leave a newline between these",
+      "range": {
+        "startLine": 192,
+        "startChar": 1,
+        "endLine": 192,
+        "endChar": 34
+      },
+      "revId": "250d047312b37dc67cd6930cd0cf9c541ad618aa",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7ed98a78_79ac4354",
+        "filename": "src/syscall/zx/fidl/interface.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 205,
+      "author": {
+        "id": 30935
+      },
+      "writtenOn": "2019-01-07T18:23:48Z",
+      "side": 1,
+      "message": "```\nif _, err :\u003d ...; err !\u003d nil {\n  return err\n}\nreturn nil\n```\n\nit is generally considered good practice to avoid overwriting variables (especially err) when possible",
+      "range": {
+        "startLine": 205,
+        "startChar": 2,
+        "endLine": 205,
+        "endChar": 54
+      },
+      "revId": "250d047312b37dc67cd6930cd0cf9c541ad618aa",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "605fe62b_8370f2d0",
         "filename": "src/syscall/zx/fidl/interface.go",
         "patchSetId": 3
@@ -69,6 +138,29 @@
       "revId": "250d047312b37dc67cd6930cd0cf9c541ad618aa",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "5f12cd82_5010e7a7",
+        "filename": "src/syscall/zx/fidl/interface.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 259,
+      "author": {
+        "id": 30935
+      },
+      "writtenOn": "2019-01-07T18:23:48Z",
+      "side": 1,
+      "message": "ditto",
+      "range": {
+        "startLine": 259,
+        "startChar": 15,
+        "endLine": 259,
+        "endChar": 33
+      },
+      "revId": "250d047312b37dc67cd6930cd0cf9c541ad618aa",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
     }
   ]
 }
