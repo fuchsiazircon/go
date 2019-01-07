@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "18c1ca1a_ff8b2fe9",
+        "filename": "src/syscall/zx/fidl/interface.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 172,
+      "author": {
+        "id": 31168
+      },
+      "writtenOn": "2019-01-07T17:34:20Z",
+      "side": 1,
+      "message": "nit: this is usually right after the type declaration",
+      "revId": "250d047312b37dc67cd6930cd0cf9c541ad618aa",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "605fe62b_8370f2d0",
+        "filename": "src/syscall/zx/fidl/interface.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 258,
+      "author": {
+        "id": 31168
+      },
+      "writtenOn": "2019-01-07T17:34:20Z",
+      "side": 1,
+      "message": "nit: same comment re colocating this with type declaration",
+      "revId": "250d047312b37dc67cd6930cd0cf9c541ad618aa",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    }
+  ]
+}
