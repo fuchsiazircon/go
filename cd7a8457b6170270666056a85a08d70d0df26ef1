@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "64b88693_337af41b",
+        "filename": "src/syscall/zx/fidl/interface.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 34,
+      "author": {
+        "id": 30935
+      },
+      "writtenOn": "2019-01-07T21:27:42Z",
+      "side": 1,
+      "message": "this (and the same change to ProxyFor) is incorrect (or at least pointless; this function always returns *ChannelProxy, never any other implementation)\n\nthis is also the reason type assertions had to be added in the generated code",
+      "range": {
+        "startLine": 34,
+        "startChar": 46,
+        "endLine": 34,
+        "endChar": 51
+      },
+      "revId": "cd7a8457b6170270666056a85a08d70d0df26ef1",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    }
+  ]
+}
