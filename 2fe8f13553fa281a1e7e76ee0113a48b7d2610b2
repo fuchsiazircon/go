@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "71446826_f5e51c94",
+        "filename": "src/syscall/zx/fidl/interface.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 190,
+      "author": {
+        "id": 31168
+      },
+      "writtenOn": "2019-01-07T13:16:06Z",
+      "side": 1,
+      "message": "you can pass nil instead of []zx.Handle{}",
+      "revId": "2fe8f13553fa281a1e7e76ee0113a48b7d2610b2",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0c9acb56_68127faf",
+        "filename": "src/syscall/zx/fidl/interface.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 240,
+      "author": {
+        "id": 31168
+      },
+      "writtenOn": "2019-01-07T13:16:06Z",
+      "side": 1,
+      "message": "nit: would rather write this as\n\nif err :\u003d p.Send(ordinal, req); err !\u003d nil {\n  return err\n}\nif err :\u003d p.Recv(ordinal, resp); err !\u003d nil {\n  return err\n}\nreturn nil",
+      "revId": "2fe8f13553fa281a1e7e76ee0113a48b7d2610b2",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    }
+  ]
+}
