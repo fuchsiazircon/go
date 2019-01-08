@@ -407,14 +407,6 @@ func Sys_futex_wake_handle_close_thread_exit(value_ptr *int32, wake_count uint32
 
 //go:noescape
 //go:nosplit
-func Sys_log_write(handle Handle, len uint32, buffer unsafe.Pointer, options uint32) Status
-
-//go:noescape
-//go:nosplit
-func Sys_log_read(handle Handle, len uint32, buffer unsafe.Pointer, options uint32) Status
-
-//go:noescape
-//go:nosplit
 func Sys_debuglog_create(resource Handle, options uint32, out *Handle) Status
 
 //go:noescape
