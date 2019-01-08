@@ -549,7 +549,7 @@ func (l Log) Write(b []byte) (n int, err error) {
 		p = unsafe.Pointer(&b[0])
 	}
 
-	status := Sys_log_write(Handle(l), uint32(len(b)), p, 0)
+	status := Sys_debuglog_write(Handle(l), 0, p, uint32(len(b)))
 	if status != ErrOk {
 		return 0, Error{Status: status, Text: "zx.Log.Write"}
 	}
@@ -557,7 +557,7 @@ func (l Log) Write(b []byte) (n int, err error) {
 }
 
 func (l Log) Read(b []byte) (n int, err error) {
-	status := Sys_log_read(Handle(l), uint32(len(b)), unsafe.Pointer(&b[0]), 0)
+	status := Sys_debuglog_read(Handle(l), 0, unsafe.Pointer(&b[0]), uint32(len(b)))
 	if status != ErrOk {
 		return 0, Error{Status: status, Text: "zx.Log.Read"}
 	}
