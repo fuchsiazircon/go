@@ -115,8 +115,6 @@ var vdsoSymbolKeys = []vdsoSymbolKey{
 	{"_zx_profile_create", 0x28e1bf39, &vdso_zx_profile_create},
 	{"_zx_vmar_unmap_handle_close_thread_exit", 0x5a372afb, &vdso_zx_vmar_unmap_handle_close_thread_exit},
 	{"_zx_futex_wake_handle_close_thread_exit", 0x49731cb8, &vdso_zx_futex_wake_handle_close_thread_exit},
-	{"_zx_log_write", 0xac986281, &vdso_zx_log_write},
-	{"_zx_log_read", 0x33c39852, &vdso_zx_log_read},
 	{"_zx_debuglog_create", 0x2504f1, &vdso_zx_debuglog_create},
 	{"_zx_debuglog_write", 0x3f7aa088, &vdso_zx_debuglog_write},
 	{"_zx_debuglog_read", 0x66c2b179, &vdso_zx_debuglog_read},
@@ -253,8 +251,6 @@ var vdsoSymbolKeys = []vdsoSymbolKey{
 //go:cgo_import_dynamic vdso_zx_profile_create _zx_profile_create
 //go:cgo_import_dynamic vdso_zx_vmar_unmap_handle_close_thread_exit _zx_vmar_unmap_handle_close_thread_exit
 //go:cgo_import_dynamic vdso_zx_futex_wake_handle_close_thread_exit _zx_futex_wake_handle_close_thread_exit
-//go:cgo_import_dynamic vdso_zx_log_write _zx_log_write
-//go:cgo_import_dynamic vdso_zx_log_read _zx_log_read
 //go:cgo_import_dynamic vdso_zx_debuglog_create _zx_debuglog_create
 //go:cgo_import_dynamic vdso_zx_debuglog_write _zx_debuglog_write
 //go:cgo_import_dynamic vdso_zx_debuglog_read _zx_debuglog_read
@@ -390,8 +386,6 @@ var vdsoSymbolKeys = []vdsoSymbolKey{
 //go:linkname vdso_zx_profile_create vdso_zx_profile_create
 //go:linkname vdso_zx_vmar_unmap_handle_close_thread_exit vdso_zx_vmar_unmap_handle_close_thread_exit
 //go:linkname vdso_zx_futex_wake_handle_close_thread_exit vdso_zx_futex_wake_handle_close_thread_exit
-//go:linkname vdso_zx_log_write vdso_zx_log_write
-//go:linkname vdso_zx_log_read vdso_zx_log_read
 //go:linkname vdso_zx_debuglog_create vdso_zx_debuglog_create
 //go:linkname vdso_zx_debuglog_write vdso_zx_debuglog_write
 //go:linkname vdso_zx_debuglog_read vdso_zx_debuglog_read
@@ -826,14 +820,6 @@ func vdsoCall_zx_futex_wake_handle_close_thread_exit(value_ptr unsafe.Pointer, w
 
 //go:noescape
 //go:nosplit
-func vdsoCall_zx_log_write(handle uint32, len uint32, buffer unsafe.Pointer, options uint32) int32
-
-//go:noescape
-//go:nosplit
-func vdsoCall_zx_log_read(handle uint32, len uint32, buffer unsafe.Pointer, options uint32) int32
-
-//go:noescape
-//go:nosplit
 func vdsoCall_zx_debuglog_create(resource uint32, options uint32, out unsafe.Pointer) int32
 
 //go:noescape
@@ -1072,8 +1058,6 @@ var (
 	vdso_zx_profile_create                      uintptr
 	vdso_zx_vmar_unmap_handle_close_thread_exit uintptr
 	vdso_zx_futex_wake_handle_close_thread_exit uintptr
-	vdso_zx_log_write                           uintptr
-	vdso_zx_log_read                            uintptr
 	vdso_zx_debuglog_create                     uintptr
 	vdso_zx_debuglog_write                      uintptr
 	vdso_zx_debuglog_read                       uintptr
