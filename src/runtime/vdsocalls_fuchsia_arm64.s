@@ -1616,40 +1616,6 @@ TEXT runtime·vdsoCall_zx_futex_wake_handle_close_thread_exit(SB),NOSPLIT,$0-24
 	MOVD $0, m_vdsoSP(R21)
 	RET
 
-// func vdsoCall_zx_log_write(handle uint32, len uint32, buffer unsafe.Pointer, options uint32) int32
-TEXT runtime·vdsoCall_zx_log_write(SB),NOSPLIT,$0-28
-	GO_ARGS
-	NO_LOCAL_POINTERS
-	MOVD g_m(g), R21
-	MOVD LR, m_vdsoPC(R21)
-	MOVD RSP, R20
-	MOVD R20, m_vdsoSP(R21)
-	MOVW handle+0(FP), R0
-	MOVW len+4(FP), R1
-	MOVD buffer+8(FP), R2
-	MOVW options+16(FP), R3
-	BL vdso_zx_log_write(SB)
-	MOVW R0, ret+24(FP)
-	MOVD $0, m_vdsoSP(R21)
-	RET
-
-// func vdsoCall_zx_log_read(handle uint32, len uint32, buffer unsafe.Pointer, options uint32) int32
-TEXT runtime·vdsoCall_zx_log_read(SB),NOSPLIT,$0-28
-	GO_ARGS
-	NO_LOCAL_POINTERS
-	MOVD g_m(g), R21
-	MOVD LR, m_vdsoPC(R21)
-	MOVD RSP, R20
-	MOVD R20, m_vdsoSP(R21)
-	MOVW handle+0(FP), R0
-	MOVW len+4(FP), R1
-	MOVD buffer+8(FP), R2
-	MOVW options+16(FP), R3
-	BL vdso_zx_log_read(SB)
-	MOVW R0, ret+24(FP)
-	MOVD $0, m_vdsoSP(R21)
-	RET
-
 // func vdsoCall_zx_debuglog_create(resource uint32, options uint32, out unsafe.Pointer) int32
 TEXT runtime·vdsoCall_zx_debuglog_create(SB),NOSPLIT,$0-20
 	GO_ARGS

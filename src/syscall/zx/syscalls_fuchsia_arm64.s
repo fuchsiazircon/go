@@ -402,14 +402,6 @@ TEXT ·Sys_vmar_unmap_handle_close_thread_exit(SB),NOSPLIT,$0
 TEXT ·Sys_futex_wake_handle_close_thread_exit(SB),NOSPLIT,$0
 	JMP runtime·vdsoCall_zx_futex_wake_handle_close_thread_exit(SB)
 
-// func Sys_log_write(handle Handle, len uint32, buffer unsafe.Pointer, options uint32) Status
-TEXT ·Sys_log_write(SB),NOSPLIT,$0
-	JMP runtime·vdsoCall_zx_log_write(SB)
-
-// func Sys_log_read(handle Handle, len uint32, buffer unsafe.Pointer, options uint32) Status
-TEXT ·Sys_log_read(SB),NOSPLIT,$0
-	JMP runtime·vdsoCall_zx_log_read(SB)
-
 // func Sys_debuglog_create(resource Handle, options uint32, out *Handle) Status
 TEXT ·Sys_debuglog_create(SB),NOSPLIT,$0
 	JMP runtime·vdsoCall_zx_debuglog_create(SB)

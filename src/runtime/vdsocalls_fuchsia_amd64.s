@@ -2229,52 +2229,6 @@ TEXT runtime·vdsoCall_zx_futex_wake_handle_close_thread_exit(SB),NOSPLIT,$8-24
 	MOVQ $0, m_vdsoSP(R14)
 	RET
 
-// func vdsoCall_zx_log_write(handle uint32, len uint32, buffer unsafe.Pointer, options uint32) int32
-TEXT runtime·vdsoCall_zx_log_write(SB),NOSPLIT,$8-28
-	GO_ARGS
-	NO_LOCAL_POINTERS
-	get_tls(CX)
-	MOVQ g(CX), AX
-	MOVQ g_m(AX), R14
-	PUSHQ R14
-	MOVQ 24(SP), DX
-	MOVQ DX, m_vdsoPC(R14)
-	LEAQ 24(SP), DX
-	MOVQ DX, m_vdsoSP(R14)
-	MOVL handle+0(FP), DI
-	MOVL len+4(FP), SI
-	MOVQ buffer+8(FP), DX
-	MOVL options+16(FP), CX
-	MOVQ vdso_zx_log_write(SB), AX
-	CALL AX
-	MOVL AX, ret+24(FP)
-	POPQ R14
-	MOVQ $0, m_vdsoSP(R14)
-	RET
-
-// func vdsoCall_zx_log_read(handle uint32, len uint32, buffer unsafe.Pointer, options uint32) int32
-TEXT runtime·vdsoCall_zx_log_read(SB),NOSPLIT,$8-28
-	GO_ARGS
-	NO_LOCAL_POINTERS
-	get_tls(CX)
-	MOVQ g(CX), AX
-	MOVQ g_m(AX), R14
-	PUSHQ R14
-	MOVQ 24(SP), DX
-	MOVQ DX, m_vdsoPC(R14)
-	LEAQ 24(SP), DX
-	MOVQ DX, m_vdsoSP(R14)
-	MOVL handle+0(FP), DI
-	MOVL len+4(FP), SI
-	MOVQ buffer+8(FP), DX
-	MOVL options+16(FP), CX
-	MOVQ vdso_zx_log_read(SB), AX
-	CALL AX
-	MOVL AX, ret+24(FP)
-	POPQ R14
-	MOVQ $0, m_vdsoSP(R14)
-	RET
-
 // func vdsoCall_zx_debuglog_create(resource uint32, options uint32, out unsafe.Pointer) int32
 TEXT runtime·vdsoCall_zx_debuglog_create(SB),NOSPLIT,$8-20
 	GO_ARGS
