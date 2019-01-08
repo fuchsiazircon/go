@@ -292,7 +292,7 @@ func write(fd uintptr, buf unsafe.Pointer, n int32) int32 {
 		c := *(*byte)(unsafe.Pointer(uintptr(buf) + uintptr(i)))
 
 		if c == '\n' {
-			zx.Sys_log_write(logger, uint32(logBufferN), unsafe.Pointer(&logBufferArray[0]), 0)
+			zx.Sys_debuglog_write(logger, 0, unsafe.Pointer(&logBufferArray[0]), uint32(logBufferN))
 			logBufferN = 0
 			continue
 		}
@@ -305,7 +305,7 @@ func write(fd uintptr, buf unsafe.Pointer, n int32) int32 {
 		logBufferN++
 
 		if logBufferN == len(logBufferArray) {
-			zx.Sys_log_write(logger, uint32(logBufferN), unsafe.Pointer(&logBufferArray[0]), 0)
+			zx.Sys_debuglog_write(logger, 0, unsafe.Pointer(&logBufferArray[0]), uint32(logBufferN))
 			logBufferN = 0
 		}
 	}
