@@ -43,7 +43,7 @@ func NewInterfaceRequest() (InterfaceRequest, *ChannelProxy, error) {
 type Proxy interface {
 	IsValid() bool
 	Send(ordinal uint32, req Payload) error
-	Recv(ordinal uint32, resp Payload) error
+	Recv(ordinal uint32, resp Payload, gen_ordinal ...uint32) error
 	Call(ordinal uint32, req Payload, resp Payload) error
 }
 
@@ -101,7 +101,7 @@ func (p *ChannelProxy) Send(ordinal uint32, req Payload) error {
 }
 
 // Recv waits for an event and writes the response into the response payload.
-func (p *ChannelProxy) Recv(ordinal uint32, resp Payload) error {
+func (p *ChannelProxy) Recv(ordinal uint32, resp Payload, gen_ordinal ...uint32) error {
 	respb := messageBytesPool.Get().([]byte)
 	resph := messageHandlesPool.Get().([]zx.Handle)
 
@@ -132,7 +132,13 @@ func (p *ChannelProxy) Recv(ordinal uint32, resp Payload) error {
 	if err := UnmarshalMessage(respb[:nb], resph[:nh], &header, resp); err != nil {
 		return err
 	}
-	if header.Ordinal != ordinal {
+	var expectedOrdinal bool
+	if len(gen_ordinal) == 0 {
+		expectedOrdinal = header.Ordinal == ordinal
+	} else {
+		expectedOrdinal = header.Ordinal == ordinal || header.Ordinal == gen_ordinal[0]
+	}
+	if !expectedOrdinal {
 		return newExpectError(ErrUnexpectedOrdinal, ordinal, header.Ordinal)
 	}
 	return nil
@@ -211,7 +217,7 @@ func (p *SocketControlProxy) Send(ordinal uint32, req Payload) error {
 }
 
 // Recv waits for an event and writes the response into the response payload.
-func (p *SocketControlProxy) Recv(ordinal uint32, resp Payload) error {
+func (p *SocketControlProxy) Recv(ordinal uint32, resp Payload, gen_ordinal ...uint32) error {
 	respb := messageBytesPool.Get().([]byte)
 
 	defer messageBytesPool.Put(respb)
@@ -240,7 +246,13 @@ func (p *SocketControlProxy) Recv(ordinal uint32, resp Payload) error {
 	if err := UnmarshalMessage(respb[:nb], nil, &header, resp); err != nil {
 		return err
 	}
-	if header.Ordinal != ordinal {
+	var expectedOrdinal bool
+	if len(gen_ordinal) == 0 {
+		expectedOrdinal = header.Ordinal == ordinal
+	} else {
+		expectedOrdinal = header.Ordinal == ordinal || header.Ordinal == gen_ordinal[0]
+	}
+	if !expectedOrdinal {
 		return newExpectError(ErrUnexpectedOrdinal, ordinal, header.Ordinal)
 	}
 	return nil
