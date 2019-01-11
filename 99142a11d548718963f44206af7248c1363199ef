@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "95e4df82_3bad1038",
+        "filename": "src/syscall/zx/fidl/interface.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 46,
+      "author": {
+        "id": 23851
+      },
+      "writtenOn": "2019-01-11T22:46:05Z",
+      "side": 1,
+      "message": "varargs in go! well i never…",
+      "revId": "99142a11d548718963f44206af7248c1363199ef",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "daae818a_c1eea808",
+        "filename": "src/syscall/zx/fidl/interface.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 104,
+      "author": {
+        "id": 23851
+      },
+      "writtenOn": "2019-01-11T22:46:05Z",
+      "side": 1,
+      "message": "maybe add // TODO(FIDL-425) here, so it\u0027s easy to find \u0026 change this code later? (and a nice reminder to do so if we don\u0027t get around to it soon.)\n\n(also in the method below)",
+      "revId": "99142a11d548718963f44206af7248c1363199ef",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    }
+  ]
+}
