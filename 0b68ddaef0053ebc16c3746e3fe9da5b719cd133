@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "d7f26a62_ac0482ad",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 8285
+      },
+      "writtenOn": "2019-01-14T19:12:56Z",
+      "side": 1,
+      "message": "style nit. change this to be more descriptive of what\u0027s happening, like, \"Re-land this change because \u003creason\u003e\"",
+      "range": {
+        "startLine": 6,
+        "startChar": 0,
+        "endLine": 7,
+        "endChar": 84
+      },
+      "revId": "0b68ddaef0053ebc16c3746e3fe9da5b719cd133",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    }
+  ]
+}
