@@ -1,4 +1,4 @@
-// Copyright 2018 The Fuchsia Authors. All rights reserved.
+// Copyright 2019 The Fuchsia Authors. All rights reserved.
 // Use of this source code is governed by a BSD-style license that can be
 // found in the LICENSE file.
 //
@@ -11,6 +11,7 @@ package io
 import (
 	_zx "syscall/zx"
 	_bindings "syscall/zx/fidl"
+	fuchsiamem "syscall/zx/mem"
 )
 
 const (
@@ -25,7 +26,6 @@ const (
 	OpenFlagNoRemote                  uint32 = 0x00200000
 	OpenFlagNodeReference             uint32 = 0x00400000
 	OpenFlagDescribe                  uint32 = 0x00800000
-	OpenFlagStatus                    uint32 = 0x01000000
 	ModeProtectionMask                uint32 = 0x00FFF
 	ModeTypeMask                      uint32 = 0xFF000
 	ModeTypeDirectory                 uint32 = 0x04000
@@ -416,7 +416,7 @@ func (_ *NodeCloseRequest) InlineSize() int {
 
 type NodeCloseResponse struct {
 	_ struct{} `fidl2:"s,8,0"`
-	S _zx.Status
+	S int32
 }
 
 var _mNodeCloseResponse = _bindings.CreateLazyMarshaler(NodeCloseResponse{})
@@ -478,7 +478,7 @@ func (_ *NodeDescribeResponse) InlineSize() int {
 
 type NodeOnOpenResponse struct {
 	_    struct{} `fidl2:"s,16,0"`
-	S    _zx.Status
+	S    int32
 	Info *NodeInfo
 }
 
@@ -520,7 +520,7 @@ func (_ *NodeSyncRequest) InlineSize() int {
 
 type NodeSyncResponse struct {
 	_ struct{} `fidl2:"s,8,0"`
-	S _zx.Status
+	S int32
 }
 
 var _mNodeSyncResponse = _bindings.CreateLazyMarshaler(NodeSyncResponse{})
@@ -561,7 +561,7 @@ func (_ *NodeGetAttrRequest) InlineSize() int {
 
 type NodeGetAttrResponse struct {
 	_          struct{} `fidl2:"s,64,0"`
-	S          _zx.Status
+	S          int32
 	Attributes NodeAttributes
 }
 
@@ -605,7 +605,7 @@ func (_ *NodeSetAttrRequest) InlineSize() int {
 
 type NodeSetAttrResponse struct {
 	_ struct{} `fidl2:"s,8,0"`
-	S _zx.Status
+	S int32
 }
 
 var _mNodeSetAttrResponse = _bindings.CreateLazyMarshaler(NodeSetAttrResponse{})
@@ -650,7 +650,7 @@ func (_ *NodeIoctlRequest) InlineSize() int {
 
 type NodeIoctlResponse struct {
 	_       struct{} `fidl2:"s,40,0"`
-	S       _zx.Status
+	S       int32
 	Handles []_zx.Handle `fidl:"2" fidl2:"2,0"`
 	Out     []uint8      `fidl:"8192" fidl2:"8192"`
 }
@@ -682,7 +682,7 @@ func (p *NodeInterface) Clone(flags uint32, object NodeInterfaceRequest) error {
 	return err
 }
 
-func (p *NodeInterface) Close() (_zx.Status, error) {
+func (p *NodeInterface) Close() (int32, error) {
 	req_ := NodeCloseRequest{}
 	resp_ := NodeCloseResponse{}
 	err := ((*_bindings.ChannelProxy)(p)).Call(NodeCloseOrdinal, &req_, &resp_)
@@ -696,27 +696,27 @@ func (p *NodeInterface) Describe() (NodeInfo, error) {
 	return resp_.Info, err
 }
 
-func (p *NodeInterface) ExpectOnOpen() (_zx.Status, *NodeInfo, error) {
+func (p *NodeInterface) ExpectOnOpen() (int32, *NodeInfo, error) {
 	resp_ := NodeOnOpenResponse{}
 	err := ((*_bindings.ChannelProxy)(p)).Recv(NodeOnOpenOrdinal, &resp_)
 	return resp_.S, resp_.Info, err
 }
 
-func (p *NodeInterface) Sync() (_zx.Status, error) {
+func (p *NodeInterface) Sync() (int32, error) {
 	req_ := NodeSyncRequest{}
 	resp_ := NodeSyncResponse{}
 	err := ((*_bindings.ChannelProxy)(p)).Call(NodeSyncOrdinal, &req_, &resp_)
 	return resp_.S, err
 }
 
-func (p *NodeInterface) GetAttr() (_zx.Status, NodeAttributes, error) {
+func (p *NodeInterface) GetAttr() (int32, NodeAttributes, error) {
 	req_ := NodeGetAttrRequest{}
 	resp_ := NodeGetAttrResponse{}
 	err := ((*_bindings.ChannelProxy)(p)).Call(NodeGetAttrOrdinal, &req_, &resp_)
 	return resp_.S, resp_.Attributes, err
 }
 
-func (p *NodeInterface) SetAttr(flags uint32, attributes NodeAttributes) (_zx.Status, error) {
+func (p *NodeInterface) SetAttr(flags uint32, attributes NodeAttributes) (int32, error) {
 	req_ := NodeSetAttrRequest{
 		Flags:      flags,
 		Attributes: attributes,
@@ -726,7 +726,7 @@ func (p *NodeInterface) SetAttr(flags uint32, attributes NodeAttributes) (_zx.St
 	return resp_.S, err
 }
 
-func (p *NodeInterface) Ioctl(opcode uint32, maxOut uint64, handles []_zx.Handle, in []uint8) (_zx.Status, []_zx.Handle, []uint8, error) {
+func (p *NodeInterface) Ioctl(opcode uint32, maxOut uint64, handles []_zx.Handle, in []uint8) (int32, []_zx.Handle, []uint8, error) {
 	req_ := NodeIoctlRequest{
 		Opcode:  opcode,
 		MaxOut:  maxOut,
@@ -740,13 +740,15 @@ func (p *NodeInterface) Ioctl(opcode uint32, maxOut uint64, handles []_zx.Handle
 
 type Node interface {
 	Clone(flags uint32, object NodeInterfaceRequest) error
-	Close() (_zx.Status, error)
+	Close() (int32, error)
 	Describe() (NodeInfo, error)
-	Sync() (_zx.Status, error)
-	GetAttr() (_zx.Status, NodeAttributes, error)
-	SetAttr(flags uint32, attributes NodeAttributes) (_zx.Status, error)
-	Ioctl(opcode uint32, maxOut uint64, handles []_zx.Handle, in []uint8) (_zx.Status, []_zx.Handle, []uint8, error)
+	Sync() (int32, error)
+	GetAttr() (int32, NodeAttributes, error)
+	SetAttr(flags uint32, attributes NodeAttributes) (int32, error)
+	Ioctl(opcode uint32, maxOut uint64, handles []_zx.Handle, in []uint8) (int32, []_zx.Handle, []uint8, error)
 }
+
+type NodeTransitionalBase struct{}
 
 type NodeInterfaceRequest _bindings.InterfaceRequest
 
@@ -844,7 +846,7 @@ func (s *NodeService) EventProxyFor(key _bindings.BindingKey) (*NodeEventProxy, 
 
 type NodeEventProxy _bindings.ChannelProxy
 
-func (p *NodeEventProxy) OnOpen(s _zx.Status, info *NodeInfo) error {
+func (p *NodeEventProxy) OnOpen(s int32, info *NodeInfo) error {
 	event_ := NodeOnOpenResponse{
 		S:    s,
 		Info: info,
@@ -853,23 +855,24 @@ func (p *NodeEventProxy) OnOpen(s _zx.Status, info *NodeInfo) error {
 }
 
 const (
-	FileCloneOrdinal    uint32 = 402549324
-	FileCloseOrdinal    uint32 = 1387878023
-	FileDescribeOrdinal uint32 = 526573406
-	FileOnOpenOrdinal   uint32 = 1191225277
-	FileSyncOrdinal     uint32 = 1648508842
-	FileGetAttrOrdinal  uint32 = 1166403528
-	FileSetAttrOrdinal  uint32 = 198530458
-	FileIoctlOrdinal    uint32 = 905161895
-	FileReadOrdinal     uint32 = 636961156
-	FileReadAtOrdinal   uint32 = 2087865796
-	FileWriteOrdinal    uint32 = 85125024
-	FileWriteAtOrdinal  uint32 = 1045766885
-	FileSeekOrdinal     uint32 = 2016048965
-	FileTruncateOrdinal uint32 = 1118517818
-	FileGetFlagsOrdinal uint32 = 1679205366
-	FileSetFlagsOrdinal uint32 = 1059310710
-	FileGetVmoOrdinal   uint32 = 2001324484
+	FileCloneOrdinal     uint32 = 402549324
+	FileCloseOrdinal     uint32 = 1387878023
+	FileDescribeOrdinal  uint32 = 526573406
+	FileOnOpenOrdinal    uint32 = 1191225277
+	FileSyncOrdinal      uint32 = 1648508842
+	FileGetAttrOrdinal   uint32 = 1166403528
+	FileSetAttrOrdinal   uint32 = 198530458
+	FileIoctlOrdinal     uint32 = 905161895
+	FileReadOrdinal      uint32 = 636961156
+	FileReadAtOrdinal    uint32 = 2087865796
+	FileWriteOrdinal     uint32 = 85125024
+	FileWriteAtOrdinal   uint32 = 1045766885
+	FileSeekOrdinal      uint32 = 2016048965
+	FileTruncateOrdinal  uint32 = 1118517818
+	FileGetFlagsOrdinal  uint32 = 1679205366
+	FileSetFlagsOrdinal  uint32 = 1059310710
+	FileGetVmoOrdinal    uint32 = 2001324484
+	FileGetBufferOrdinal uint32 = 1958938995
 )
 
 type FileCloneRequest struct {
@@ -916,7 +919,7 @@ func (_ *FileCloseRequest) InlineSize() int {
 
 type FileCloseResponse struct {
 	_ struct{} `fidl2:"s,8,0"`
-	S _zx.Status
+	S int32
 }
 
 var _mFileCloseResponse = _bindings.CreateLazyMarshaler(FileCloseResponse{})
@@ -978,7 +981,7 @@ func (_ *FileDescribeResponse) InlineSize() int {
 
 type FileOnOpenResponse struct {
 	_    struct{} `fidl2:"s,16,0"`
-	S    _zx.Status
+	S    int32
 	Info *NodeInfo
 }
 
@@ -1020,7 +1023,7 @@ func (_ *FileSyncRequest) InlineSize() int {
 
 type FileSyncResponse struct {
 	_ struct{} `fidl2:"s,8,0"`
-	S _zx.Status
+	S int32
 }
 
 var _mFileSyncResponse = _bindings.CreateLazyMarshaler(FileSyncResponse{})
@@ -1061,7 +1064,7 @@ func (_ *FileGetAttrRequest) InlineSize() int {
 
 type FileGetAttrResponse struct {
 	_          struct{} `fidl2:"s,64,0"`
-	S          _zx.Status
+	S          int32
 	Attributes NodeAttributes
 }
 
@@ -1105,7 +1108,7 @@ func (_ *FileSetAttrRequest) InlineSize() int {
 
 type FileSetAttrResponse struct {
 	_ struct{} `fidl2:"s,8,0"`
-	S _zx.Status
+	S int32
 }
 
 var _mFileSetAttrResponse = _bindings.CreateLazyMarshaler(FileSetAttrResponse{})
@@ -1150,7 +1153,7 @@ func (_ *FileIoctlRequest) InlineSize() int {
 
 type FileIoctlResponse struct {
 	_       struct{} `fidl2:"s,40,0"`
-	S       _zx.Status
+	S       int32
 	Handles []_zx.Handle `fidl:"2" fidl2:"2,0"`
 	Out     []uint8      `fidl:"8192" fidl2:"8192"`
 }
@@ -1194,7 +1197,7 @@ func (_ *FileReadRequest) InlineSize() int {
 
 type FileReadResponse struct {
 	_    struct{} `fidl2:"s,24,0"`
-	S    _zx.Status
+	S    int32
 	Data []uint8 `fidl:"8192" fidl2:"8192"`
 }
 
@@ -1238,7 +1241,7 @@ func (_ *FileReadAtRequest) InlineSize() int {
 
 type FileReadAtResponse struct {
 	_    struct{} `fidl2:"s,24,0"`
-	S    _zx.Status
+	S    int32
 	Data []uint8 `fidl:"8192" fidl2:"8192"`
 }
 
@@ -1281,7 +1284,7 @@ func (_ *FileWriteRequest) InlineSize() int {
 
 type FileWriteResponse struct {
 	_      struct{} `fidl2:"s,16,0"`
-	S      _zx.Status
+	S      int32
 	Actual uint64
 }
 
@@ -1325,7 +1328,7 @@ func (_ *FileWriteAtRequest) InlineSize() int {
 
 type FileWriteAtResponse struct {
 	_      struct{} `fidl2:"s,16,0"`
-	S      _zx.Status
+	S      int32
 	Actual uint64
 }
 
@@ -1369,7 +1372,7 @@ func (_ *FileSeekRequest) InlineSize() int {
 
 type FileSeekResponse struct {
 	_      struct{} `fidl2:"s,16,0"`
-	S      _zx.Status
+	S      int32
 	Offset uint64
 }
 
@@ -1412,7 +1415,7 @@ func (_ *FileTruncateRequest) InlineSize() int {
 
 type FileTruncateResponse struct {
 	_ struct{} `fidl2:"s,8,0"`
-	S _zx.Status
+	S int32
 }
 
 var _mFileTruncateResponse = _bindings.CreateLazyMarshaler(FileTruncateResponse{})
@@ -1453,7 +1456,7 @@ func (_ *FileGetFlagsRequest) InlineSize() int {
 
 type FileGetFlagsResponse struct {
 	_     struct{} `fidl2:"s,8,0"`
-	S     _zx.Status
+	S     int32
 	Flags uint32
 }
 
@@ -1496,7 +1499,7 @@ func (_ *FileSetFlagsRequest) InlineSize() int {
 
 type FileSetFlagsResponse struct {
 	_ struct{} `fidl2:"s,8,0"`
-	S _zx.Status
+	S int32
 }
 
 var _mFileSetFlagsResponse = _bindings.CreateLazyMarshaler(FileSetFlagsResponse{})
@@ -1538,7 +1541,7 @@ func (_ *FileGetVmoRequest) InlineSize() int {
 
 type FileGetVmoResponse struct {
 	_   struct{} `fidl2:"s,8,0"`
-	S   _zx.Status
+	S   int32
 	Vmo _zx.VMO `fidl:"*" fidl2:"1"`
 }
 
@@ -1558,6 +1561,49 @@ func (_ *FileGetVmoResponse) InlineSize() int {
 	return 8
 }
 
+type FileGetBufferRequest struct {
+	_     struct{} `fidl2:"s,8,0"`
+	Flags uint32
+}
+
+var _mFileGetBufferRequest = _bindings.CreateLazyMarshaler(FileGetBufferRequest{})
+
+func (msg *FileGetBufferRequest) Marshaler() _bindings.Marshaler {
+	return _mFileGetBufferRequest
+}
+
+// Implements Payload.
+func (_ *FileGetBufferRequest) InlineAlignment() int {
+	return 0
+}
+
+// Implements Payload.
+func (_ *FileGetBufferRequest) InlineSize() int {
+	return 8
+}
+
+type FileGetBufferResponse struct {
+	_      struct{} `fidl2:"s,16,0"`
+	S      int32
+	Buffer *fuchsiamem.Buffer
+}
+
+var _mFileGetBufferResponse = _bindings.CreateLazyMarshaler(FileGetBufferResponse{})
+
+func (msg *FileGetBufferResponse) Marshaler() _bindings.Marshaler {
+	return _mFileGetBufferResponse
+}
+
+// Implements Payload.
+func (_ *FileGetBufferResponse) InlineAlignment() int {
+	return 0
+}
+
+// Implements Payload.
+func (_ *FileGetBufferResponse) InlineSize() int {
+	return 16
+}
+
 type FileInterface _bindings.ChannelProxy
 
 func (p *FileInterface) Clone(flags uint32, object NodeInterfaceRequest) error {
@@ -1569,7 +1615,7 @@ func (p *FileInterface) Clone(flags uint32, object NodeInterfaceRequest) error {
 	return err
 }
 
-func (p *FileInterface) Close() (_zx.Status, error) {
+func (p *FileInterface) Close() (int32, error) {
 	req_ := FileCloseRequest{}
 	resp_ := FileCloseResponse{}
 	err := ((*_bindings.ChannelProxy)(p)).Call(FileCloseOrdinal, &req_, &resp_)
@@ -1583,27 +1629,27 @@ func (p *FileInterface) Describe() (NodeInfo, error) {
 	return resp_.Info, err
 }
 
-func (p *FileInterface) ExpectOnOpen() (_zx.Status, *NodeInfo, error) {
+func (p *FileInterface) ExpectOnOpen() (int32, *NodeInfo, error) {
 	resp_ := FileOnOpenResponse{}
 	err := ((*_bindings.ChannelProxy)(p)).Recv(FileOnOpenOrdinal, &resp_)
 	return resp_.S, resp_.Info, err
 }
 
-func (p *FileInterface) Sync() (_zx.Status, error) {
+func (p *FileInterface) Sync() (int32, error) {
 	req_ := FileSyncRequest{}
 	resp_ := FileSyncResponse{}
 	err := ((*_bindings.ChannelProxy)(p)).Call(FileSyncOrdinal, &req_, &resp_)
 	return resp_.S, err
 }
 
-func (p *FileInterface) GetAttr() (_zx.Status, NodeAttributes, error) {
+func (p *FileInterface) GetAttr() (int32, NodeAttributes, error) {
 	req_ := FileGetAttrRequest{}
 	resp_ := FileGetAttrResponse{}
 	err := ((*_bindings.ChannelProxy)(p)).Call(FileGetAttrOrdinal, &req_, &resp_)
 	return resp_.S, resp_.Attributes, err
 }
 
-func (p *FileInterface) SetAttr(flags uint32, attributes NodeAttributes) (_zx.Status, error) {
+func (p *FileInterface) SetAttr(flags uint32, attributes NodeAttributes) (int32, error) {
 	req_ := FileSetAttrRequest{
 		Flags:      flags,
 		Attributes: attributes,
@@ -1613,7 +1659,7 @@ func (p *FileInterface) SetAttr(flags uint32, attributes NodeAttributes) (_zx.St
 	return resp_.S, err
 }
 
-func (p *FileInterface) Ioctl(opcode uint32, maxOut uint64, handles []_zx.Handle, in []uint8) (_zx.Status, []_zx.Handle, []uint8, error) {
+func (p *FileInterface) Ioctl(opcode uint32, maxOut uint64, handles []_zx.Handle, in []uint8) (int32, []_zx.Handle, []uint8, error) {
 	req_ := FileIoctlRequest{
 		Opcode:  opcode,
 		MaxOut:  maxOut,
@@ -1625,7 +1671,7 @@ func (p *FileInterface) Ioctl(opcode uint32, maxOut uint64, handles []_zx.Handle
 	return resp_.S, resp_.Handles, resp_.Out, err
 }
 
-func (p *FileInterface) Read(count uint64) (_zx.Status, []uint8, error) {
+func (p *FileInterface) Read(count uint64) (int32, []uint8, error) {
 	req_ := FileReadRequest{
 		Count: count,
 	}
@@ -1634,7 +1680,7 @@ func (p *FileInterface) Read(count uint64) (_zx.Status, []uint8, error) {
 	return resp_.S, resp_.Data, err
 }
 
-func (p *FileInterface) ReadAt(count uint64, offset uint64) (_zx.Status, []uint8, error) {
+func (p *FileInterface) ReadAt(count uint64, offset uint64) (int32, []uint8, error) {
 	req_ := FileReadAtRequest{
 		Count:  count,
 		Offset: offset,
@@ -1644,7 +1690,7 @@ func (p *FileInterface) ReadAt(count uint64, offset uint64) (_zx.Status, []uint8
 	return resp_.S, resp_.Data, err
 }
 
-func (p *FileInterface) Write(data []uint8) (_zx.Status, uint64, error) {
+func (p *FileInterface) Write(data []uint8) (int32, uint64, error) {
 	req_ := FileWriteRequest{
 		Data: data,
 	}
@@ -1653,7 +1699,7 @@ func (p *FileInterface) Write(data []uint8) (_zx.Status, uint64, error) {
 	return resp_.S, resp_.Actual, err
 }
 
-func (p *FileInterface) WriteAt(data []uint8, offset uint64) (_zx.Status, uint64, error) {
+func (p *FileInterface) WriteAt(data []uint8, offset uint64) (int32, uint64, error) {
 	req_ := FileWriteAtRequest{
 		Data:   data,
 		Offset: offset,
@@ -1663,7 +1709,7 @@ func (p *FileInterface) WriteAt(data []uint8, offset uint64) (_zx.Status, uint64
 	return resp_.S, resp_.Actual, err
 }
 
-func (p *FileInterface) Seek(offset int64, start SeekOrigin) (_zx.Status, uint64, error) {
+func (p *FileInterface) Seek(offset int64, start SeekOrigin) (int32, uint64, error) {
 	req_ := FileSeekRequest{
 		Offset: offset,
 		Start:  start,
@@ -1673,7 +1719,7 @@ func (p *FileInterface) Seek(offset int64, start SeekOrigin) (_zx.Status, uint64
 	return resp_.S, resp_.Offset, err
 }
 
-func (p *FileInterface) Truncate(length uint64) (_zx.Status, error) {
+func (p *FileInterface) Truncate(length uint64) (int32, error) {
 	req_ := FileTruncateRequest{
 		Length: length,
 	}
@@ -1682,14 +1728,14 @@ func (p *FileInterface) Truncate(length uint64) (_zx.Status, error) {
 	return resp_.S, err
 }
 
-func (p *FileInterface) GetFlags() (_zx.Status, uint32, error) {
+func (p *FileInterface) GetFlags() (int32, uint32, error) {
 	req_ := FileGetFlagsRequest{}
 	resp_ := FileGetFlagsResponse{}
 	err := ((*_bindings.ChannelProxy)(p)).Call(FileGetFlagsOrdinal, &req_, &resp_)
 	return resp_.S, resp_.Flags, err
 }
 
-func (p *FileInterface) SetFlags(flags uint32) (_zx.Status, error) {
+func (p *FileInterface) SetFlags(flags uint32) (int32, error) {
 	req_ := FileSetFlagsRequest{
 		Flags: flags,
 	}
@@ -1698,7 +1744,7 @@ func (p *FileInterface) SetFlags(flags uint32) (_zx.Status, error) {
 	return resp_.S, err
 }
 
-func (p *FileInterface) GetVmo(flags uint32) (_zx.Status, _zx.VMO, error) {
+func (p *FileInterface) GetVmo(flags uint32) (int32, _zx.VMO, error) {
 	req_ := FileGetVmoRequest{
 		Flags: flags,
 	}
@@ -1707,24 +1753,36 @@ func (p *FileInterface) GetVmo(flags uint32) (_zx.Status, _zx.VMO, error) {
 	return resp_.S, resp_.Vmo, err
 }
 
+func (p *FileInterface) GetBuffer(flags uint32) (int32, *fuchsiamem.Buffer, error) {
+	req_ := FileGetBufferRequest{
+		Flags: flags,
+	}
+	resp_ := FileGetBufferResponse{}
+	err := ((*_bindings.ChannelProxy)(p)).Call(FileGetBufferOrdinal, &req_, &resp_)
+	return resp_.S, resp_.Buffer, err
+}
+
 type File interface {
 	Clone(flags uint32, object NodeInterfaceRequest) error
-	Close() (_zx.Status, error)
+	Close() (int32, error)
 	Describe() (NodeInfo, error)
-	Sync() (_zx.Status, error)
-	GetAttr() (_zx.Status, NodeAttributes, error)
-	SetAttr(flags uint32, attributes NodeAttributes) (_zx.Status, error)
-	Ioctl(opcode uint32, maxOut uint64, handles []_zx.Handle, in []uint8) (_zx.Status, []_zx.Handle, []uint8, error)
-	Read(count uint64) (_zx.Status, []uint8, error)
-	ReadAt(count uint64, offset uint64) (_zx.Status, []uint8, error)
-	Write(data []uint8) (_zx.Status, uint64, error)
-	WriteAt(data []uint8, offset uint64) (_zx.Status, uint64, error)
-	Seek(offset int64, start SeekOrigin) (_zx.Status, uint64, error)
-	Truncate(length uint64) (_zx.Status, error)
-	GetFlags() (_zx.Status, uint32, error)
-	SetFlags(flags uint32) (_zx.Status, error)
-	GetVmo(flags uint32) (_zx.Status, _zx.VMO, error)
+	Sync() (int32, error)
+	GetAttr() (int32, NodeAttributes, error)
+	SetAttr(flags uint32, attributes NodeAttributes) (int32, error)
+	Ioctl(opcode uint32, maxOut uint64, handles []_zx.Handle, in []uint8) (int32, []_zx.Handle, []uint8, error)
+	Read(count uint64) (int32, []uint8, error)
+	ReadAt(count uint64, offset uint64) (int32, []uint8, error)
+	Write(data []uint8) (int32, uint64, error)
+	WriteAt(data []uint8, offset uint64) (int32, uint64, error)
+	Seek(offset int64, start SeekOrigin) (int32, uint64, error)
+	Truncate(length uint64) (int32, error)
+	GetFlags() (int32, uint32, error)
+	SetFlags(flags uint32) (int32, error)
+	GetVmo(flags uint32) (int32, _zx.VMO, error)
+	GetBuffer(flags uint32) (int32, *fuchsiamem.Buffer, error)
 }
+
+type FileTransitionalBase struct{}
 
 type FileInterfaceRequest _bindings.InterfaceRequest
 
@@ -1891,6 +1949,16 @@ func (s *FileStub) Dispatch(ord uint32, b_ []byte, h_ []_zx.Handle) (_bindings.P
 		out_.S = s
 		out_.Vmo = vmo
 		return &out_, err_
+	case FileGetBufferOrdinal:
+		in_ := FileGetBufferRequest{}
+		if err_ := _bindings.Unmarshal(b_, h_, &in_); err_ != nil {
+			return nil, err_
+		}
+		out_ := FileGetBufferResponse{}
+		s, buffer, err_ := s.Impl.GetBuffer(in_.Flags)
+		out_.S = s
+		out_.Buffer = buffer
+		return &out_, err_
 	}
 	return nil, _bindings.ErrUnknownOrdinal
 }
@@ -1910,7 +1978,7 @@ func (s *FileService) EventProxyFor(key _bindings.BindingKey) (*FileEventProxy, 
 
 type FileEventProxy _bindings.ChannelProxy
 
-func (p *FileEventProxy) OnOpen(s _zx.Status, info *NodeInfo) error {
+func (p *FileEventProxy) OnOpen(s int32, info *NodeInfo) error {
 	event_ := FileOnOpenResponse{
 		S:    s,
 		Info: info,
@@ -1956,6 +2024,8 @@ func (p *DirectoryWatcherInterface) OnEvent(events []uint8) error {
 type DirectoryWatcher interface {
 	OnEvent(events []uint8) error
 }
+
+type DirectoryWatcherTransitionalBase struct{}
 
 type DirectoryWatcherInterfaceRequest _bindings.InterfaceRequest
 
@@ -2059,7 +2129,7 @@ func (_ *DirectoryCloseRequest) InlineSize() int {
 
 type DirectoryCloseResponse struct {
 	_ struct{} `fidl2:"s,8,0"`
-	S _zx.Status
+	S int32
 }
 
 var _mDirectoryCloseResponse = _bindings.CreateLazyMarshaler(DirectoryCloseResponse{})
@@ -2121,7 +2191,7 @@ func (_ *DirectoryDescribeResponse) InlineSize() int {
 
 type DirectoryOnOpenResponse struct {
 	_    struct{} `fidl2:"s,16,0"`
-	S    _zx.Status
+	S    int32
 	Info *NodeInfo
 }
 
@@ -2163,7 +2233,7 @@ func (_ *DirectorySyncRequest) InlineSize() int {
 
 type DirectorySyncResponse struct {
 	_ struct{} `fidl2:"s,8,0"`
-	S _zx.Status
+	S int32
 }
 
 var _mDirectorySyncResponse = _bindings.CreateLazyMarshaler(DirectorySyncResponse{})
@@ -2204,7 +2274,7 @@ func (_ *DirectoryGetAttrRequest) InlineSize() int {
 
 type DirectoryGetAttrResponse struct {
 	_          struct{} `fidl2:"s,64,0"`
-	S          _zx.Status
+	S          int32
 	Attributes NodeAttributes
 }
 
@@ -2248,7 +2318,7 @@ func (_ *DirectorySetAttrRequest) InlineSize() int {
 
 type DirectorySetAttrResponse struct {
 	_ struct{} `fidl2:"s,8,0"`
-	S _zx.Status
+	S int32
 }
 
 var _mDirectorySetAttrResponse = _bindings.CreateLazyMarshaler(DirectorySetAttrResponse{})
@@ -2293,7 +2363,7 @@ func (_ *DirectoryIoctlRequest) InlineSize() int {
 
 type DirectoryIoctlResponse struct {
 	_       struct{} `fidl2:"s,40,0"`
-	S       _zx.Status
+	S       int32
 	Handles []_zx.Handle `fidl:"2" fidl2:"2,0"`
 	Out     []uint8      `fidl:"8192" fidl2:"8192"`
 }
@@ -2361,7 +2431,7 @@ func (_ *DirectoryUnlinkRequest) InlineSize() int {
 
 type DirectoryUnlinkResponse struct {
 	_ struct{} `fidl2:"s,8,0"`
-	S _zx.Status
+	S int32
 }
 
 var _mDirectoryUnlinkResponse = _bindings.CreateLazyMarshaler(DirectoryUnlinkResponse{})
@@ -2403,7 +2473,7 @@ func (_ *DirectoryReadDirentsRequest) InlineSize() int {
 
 type DirectoryReadDirentsResponse struct {
 	_       struct{} `fidl2:"s,24,0"`
-	S       _zx.Status
+	S       int32
 	Dirents []uint8 `fidl:"8192" fidl2:"8192"`
 }
 
@@ -2445,7 +2515,7 @@ func (_ *DirectoryRewindRequest) InlineSize() int {
 
 type DirectoryRewindResponse struct {
 	_ struct{} `fidl2:"s,8,0"`
-	S _zx.Status
+	S int32
 }
 
 var _mDirectoryRewindResponse = _bindings.CreateLazyMarshaler(DirectoryRewindResponse{})
@@ -2486,7 +2556,7 @@ func (_ *DirectoryGetTokenRequest) InlineSize() int {
 
 type DirectoryGetTokenResponse struct {
 	_     struct{} `fidl2:"s,8,0"`
-	S     _zx.Status
+	S     int32
 	Token _zx.Handle `fidl:"*" fidl2:"1"`
 }
 
@@ -2531,7 +2601,7 @@ func (_ *DirectoryRenameRequest) InlineSize() int {
 
 type DirectoryRenameResponse struct {
 	_ struct{} `fidl2:"s,8,0"`
-	S _zx.Status
+	S int32
 }
 
 var _mDirectoryRenameResponse = _bindings.CreateLazyMarshaler(DirectoryRenameResponse{})
@@ -2575,7 +2645,7 @@ func (_ *DirectoryLinkRequest) InlineSize() int {
 
 type DirectoryLinkResponse struct {
 	_ struct{} `fidl2:"s,8,0"`
-	S _zx.Status
+	S int32
 }
 
 var _mDirectoryLinkResponse = _bindings.CreateLazyMarshaler(DirectoryLinkResponse{})
@@ -2619,7 +2689,7 @@ func (_ *DirectoryWatchRequest) InlineSize() int {
 
 type DirectoryWatchResponse struct {
 	_ struct{} `fidl2:"s,8,0"`
-	S _zx.Status
+	S int32
 }
 
 var _mDirectoryWatchResponse = _bindings.CreateLazyMarshaler(DirectoryWatchResponse{})
@@ -2649,7 +2719,7 @@ func (p *DirectoryInterface) Clone(flags uint32, object NodeInterfaceRequest) er
 	return err
 }
 
-func (p *DirectoryInterface) Close() (_zx.Status, error) {
+func (p *DirectoryInterface) Close() (int32, error) {
 	req_ := DirectoryCloseRequest{}
 	resp_ := DirectoryCloseResponse{}
 	err := ((*_bindings.ChannelProxy)(p)).Call(DirectoryCloseOrdinal, &req_, &resp_)
@@ -2663,27 +2733,27 @@ func (p *DirectoryInterface) Describe() (NodeInfo, error) {
 	return resp_.Info, err
 }
 
-func (p *DirectoryInterface) ExpectOnOpen() (_zx.Status, *NodeInfo, error) {
+func (p *DirectoryInterface) ExpectOnOpen() (int32, *NodeInfo, error) {
 	resp_ := DirectoryOnOpenResponse{}
 	err := ((*_bindings.ChannelProxy)(p)).Recv(DirectoryOnOpenOrdinal, &resp_)
 	return resp_.S, resp_.Info, err
 }
 
-func (p *DirectoryInterface) Sync() (_zx.Status, error) {
+func (p *DirectoryInterface) Sync() (int32, error) {
 	req_ := DirectorySyncRequest{}
 	resp_ := DirectorySyncResponse{}
 	err := ((*_bindings.ChannelProxy)(p)).Call(DirectorySyncOrdinal, &req_, &resp_)
 	return resp_.S, err
 }
 
-func (p *DirectoryInterface) GetAttr() (_zx.Status, NodeAttributes, error) {
+func (p *DirectoryInterface) GetAttr() (int32, NodeAttributes, error) {
 	req_ := DirectoryGetAttrRequest{}
 	resp_ := DirectoryGetAttrResponse{}
 	err := ((*_bindings.ChannelProxy)(p)).Call(DirectoryGetAttrOrdinal, &req_, &resp_)
 	return resp_.S, resp_.Attributes, err
 }
 
-func (p *DirectoryInterface) SetAttr(flags uint32, attributes NodeAttributes) (_zx.Status, error) {
+func (p *DirectoryInterface) SetAttr(flags uint32, attributes NodeAttributes) (int32, error) {
 	req_ := DirectorySetAttrRequest{
 		Flags:      flags,
 		Attributes: attributes,
@@ -2693,7 +2763,7 @@ func (p *DirectoryInterface) SetAttr(flags uint32, attributes NodeAttributes) (_
 	return resp_.S, err
 }
 
-func (p *DirectoryInterface) Ioctl(opcode uint32, maxOut uint64, handles []_zx.Handle, in []uint8) (_zx.Status, []_zx.Handle, []uint8, error) {
+func (p *DirectoryInterface) Ioctl(opcode uint32, maxOut uint64, handles []_zx.Handle, in []uint8) (int32, []_zx.Handle, []uint8, error) {
 	req_ := DirectoryIoctlRequest{
 		Opcode:  opcode,
 		MaxOut:  maxOut,
@@ -2716,7 +2786,7 @@ func (p *DirectoryInterface) Open(flags uint32, mode uint32, path string, object
 	return err
 }
 
-func (p *DirectoryInterface) Unlink(path string) (_zx.Status, error) {
+func (p *DirectoryInterface) Unlink(path string) (int32, error) {
 	req_ := DirectoryUnlinkRequest{
 		Path: path,
 	}
@@ -2725,7 +2795,7 @@ func (p *DirectoryInterface) Unlink(path string) (_zx.Status, error) {
 	return resp_.S, err
 }
 
-func (p *DirectoryInterface) ReadDirents(maxBytes uint64) (_zx.Status, []uint8, error) {
+func (p *DirectoryInterface) ReadDirents(maxBytes uint64) (int32, []uint8, error) {
 	req_ := DirectoryReadDirentsRequest{
 		MaxBytes: maxBytes,
 	}
@@ -2734,21 +2804,21 @@ func (p *DirectoryInterface) ReadDirents(maxBytes uint64) (_zx.Status, []uint8, 
 	return resp_.S, resp_.Dirents, err
 }
 
-func (p *DirectoryInterface) Rewind() (_zx.Status, error) {
+func (p *DirectoryInterface) Rewind() (int32, error) {
 	req_ := DirectoryRewindRequest{}
 	resp_ := DirectoryRewindResponse{}
 	err := ((*_bindings.ChannelProxy)(p)).Call(DirectoryRewindOrdinal, &req_, &resp_)
 	return resp_.S, err
 }
 
-func (p *DirectoryInterface) GetToken() (_zx.Status, _zx.Handle, error) {
+func (p *DirectoryInterface) GetToken() (int32, _zx.Handle, error) {
 	req_ := DirectoryGetTokenRequest{}
 	resp_ := DirectoryGetTokenResponse{}
 	err := ((*_bindings.ChannelProxy)(p)).Call(DirectoryGetTokenOrdinal, &req_, &resp_)
 	return resp_.S, resp_.Token, err
 }
 
-func (p *DirectoryInterface) Rename(src string, dstParentToken _zx.Handle, dst string) (_zx.Status, error) {
+func (p *DirectoryInterface) Rename(src string, dstParentToken _zx.Handle, dst string) (int32, error) {
 	req_ := DirectoryRenameRequest{
 		Src:            src,
 		DstParentToken: dstParentToken,
@@ -2759,7 +2829,7 @@ func (p *DirectoryInterface) Rename(src string, dstParentToken _zx.Handle, dst s
 	return resp_.S, err
 }
 
-func (p *DirectoryInterface) Link(src string, dstParentToken _zx.Handle, dst string) (_zx.Status, error) {
+func (p *DirectoryInterface) Link(src string, dstParentToken _zx.Handle, dst string) (int32, error) {
 	req_ := DirectoryLinkRequest{
 		Src:            src,
 		DstParentToken: dstParentToken,
@@ -2770,7 +2840,7 @@ func (p *DirectoryInterface) Link(src string, dstParentToken _zx.Handle, dst str
 	return resp_.S, err
 }
 
-func (p *DirectoryInterface) Watch(mask uint32, options uint32, watcher _zx.Channel) (_zx.Status, error) {
+func (p *DirectoryInterface) Watch(mask uint32, options uint32, watcher _zx.Channel) (int32, error) {
 	req_ := DirectoryWatchRequest{
 		Mask:    mask,
 		Options: options,
@@ -2783,21 +2853,23 @@ func (p *DirectoryInterface) Watch(mask uint32, options uint32, watcher _zx.Chan
 
 type Directory interface {
 	Clone(flags uint32, object NodeInterfaceRequest) error
-	Close() (_zx.Status, error)
+	Close() (int32, error)
 	Describe() (NodeInfo, error)
-	Sync() (_zx.Status, error)
-	GetAttr() (_zx.Status, NodeAttributes, error)
-	SetAttr(flags uint32, attributes NodeAttributes) (_zx.Status, error)
-	Ioctl(opcode uint32, maxOut uint64, handles []_zx.Handle, in []uint8) (_zx.Status, []_zx.Handle, []uint8, error)
+	Sync() (int32, error)
+	GetAttr() (int32, NodeAttributes, error)
+	SetAttr(flags uint32, attributes NodeAttributes) (int32, error)
+	Ioctl(opcode uint32, maxOut uint64, handles []_zx.Handle, in []uint8) (int32, []_zx.Handle, []uint8, error)
 	Open(flags uint32, mode uint32, path string, object NodeInterfaceRequest) error
-	Unlink(path string) (_zx.Status, error)
-	ReadDirents(maxBytes uint64) (_zx.Status, []uint8, error)
-	Rewind() (_zx.Status, error)
-	GetToken() (_zx.Status, _zx.Handle, error)
-	Rename(src string, dstParentToken _zx.Handle, dst string) (_zx.Status, error)
-	Link(src string, dstParentToken _zx.Handle, dst string) (_zx.Status, error)
-	Watch(mask uint32, options uint32, watcher _zx.Channel) (_zx.Status, error)
+	Unlink(path string) (int32, error)
+	ReadDirents(maxBytes uint64) (int32, []uint8, error)
+	Rewind() (int32, error)
+	GetToken() (int32, _zx.Handle, error)
+	Rename(src string, dstParentToken _zx.Handle, dst string) (int32, error)
+	Link(src string, dstParentToken _zx.Handle, dst string) (int32, error)
+	Watch(mask uint32, options uint32, watcher _zx.Channel) (int32, error)
 }
+
+type DirectoryTransitionalBase struct{}
 
 type DirectoryInterfaceRequest _bindings.InterfaceRequest
 
@@ -2967,7 +3039,7 @@ func (s *DirectoryService) EventProxyFor(key _bindings.BindingKey) (*DirectoryEv
 
 type DirectoryEventProxy _bindings.ChannelProxy
 
-func (p *DirectoryEventProxy) OnOpen(s _zx.Status, info *NodeInfo) error {
+func (p *DirectoryEventProxy) OnOpen(s int32, info *NodeInfo) error {
 	event_ := DirectoryOnOpenResponse{
 		S:    s,
 		Info: info,
@@ -3044,7 +3116,7 @@ func (_ *DirectoryAdminCloseRequest) InlineSize() int {
 
 type DirectoryAdminCloseResponse struct {
 	_ struct{} `fidl2:"s,8,0"`
-	S _zx.Status
+	S int32
 }
 
 var _mDirectoryAdminCloseResponse = _bindings.CreateLazyMarshaler(DirectoryAdminCloseResponse{})
@@ -3106,7 +3178,7 @@ func (_ *DirectoryAdminDescribeResponse) InlineSize() int {
 
 type DirectoryAdminOnOpenResponse struct {
 	_    struct{} `fidl2:"s,16,0"`
-	S    _zx.Status
+	S    int32
 	Info *NodeInfo
 }
 
@@ -3148,7 +3220,7 @@ func (_ *DirectoryAdminSyncRequest) InlineSize() int {
 
 type DirectoryAdminSyncResponse struct {
 	_ struct{} `fidl2:"s,8,0"`
-	S _zx.Status
+	S int32
 }
 
 var _mDirectoryAdminSyncResponse = _bindings.CreateLazyMarshaler(DirectoryAdminSyncResponse{})
@@ -3189,7 +3261,7 @@ func (_ *DirectoryAdminGetAttrRequest) InlineSize() int {
 
 type DirectoryAdminGetAttrResponse struct {
 	_          struct{} `fidl2:"s,64,0"`
-	S          _zx.Status
+	S          int32
 	Attributes NodeAttributes
 }
 
@@ -3233,7 +3305,7 @@ func (_ *DirectoryAdminSetAttrRequest) InlineSize() int {
 
 type DirectoryAdminSetAttrResponse struct {
 	_ struct{} `fidl2:"s,8,0"`
-	S _zx.Status
+	S int32
 }
 
 var _mDirectoryAdminSetAttrResponse = _bindings.CreateLazyMarshaler(DirectoryAdminSetAttrResponse{})
@@ -3278,7 +3350,7 @@ func (_ *DirectoryAdminIoctlRequest) InlineSize() int {
 
 type DirectoryAdminIoctlResponse struct {
 	_       struct{} `fidl2:"s,40,0"`
-	S       _zx.Status
+	S       int32
 	Handles []_zx.Handle `fidl:"2" fidl2:"2,0"`
 	Out     []uint8      `fidl:"8192" fidl2:"8192"`
 }
@@ -3346,7 +3418,7 @@ func (_ *DirectoryAdminUnlinkRequest) InlineSize() int {
 
 type DirectoryAdminUnlinkResponse struct {
 	_ struct{} `fidl2:"s,8,0"`
-	S _zx.Status
+	S int32
 }
 
 var _mDirectoryAdminUnlinkResponse = _bindings.CreateLazyMarshaler(DirectoryAdminUnlinkResponse{})
@@ -3388,7 +3460,7 @@ func (_ *DirectoryAdminReadDirentsRequest) InlineSize() int {
 
 type DirectoryAdminReadDirentsResponse struct {
 	_       struct{} `fidl2:"s,24,0"`
-	S       _zx.Status
+	S       int32
 	Dirents []uint8 `fidl:"8192" fidl2:"8192"`
 }
 
@@ -3430,7 +3502,7 @@ func (_ *DirectoryAdminRewindRequest) InlineSize() int {
 
 type DirectoryAdminRewindResponse struct {
 	_ struct{} `fidl2:"s,8,0"`
-	S _zx.Status
+	S int32
 }
 
 var _mDirectoryAdminRewindResponse = _bindings.CreateLazyMarshaler(DirectoryAdminRewindResponse{})
@@ -3471,7 +3543,7 @@ func (_ *DirectoryAdminGetTokenRequest) InlineSize() int {
 
 type DirectoryAdminGetTokenResponse struct {
 	_     struct{} `fidl2:"s,8,0"`
-	S     _zx.Status
+	S     int32
 	Token _zx.Handle `fidl:"*" fidl2:"1"`
 }
 
@@ -3516,7 +3588,7 @@ func (_ *DirectoryAdminRenameRequest) InlineSize() int {
 
 type DirectoryAdminRenameResponse struct {
 	_ struct{} `fidl2:"s,8,0"`
-	S _zx.Status
+	S int32
 }
 
 var _mDirectoryAdminRenameResponse = _bindings.CreateLazyMarshaler(DirectoryAdminRenameResponse{})
@@ -3560,7 +3632,7 @@ func (_ *DirectoryAdminLinkRequest) InlineSize() int {
 
 type DirectoryAdminLinkResponse struct {
 	_ struct{} `fidl2:"s,8,0"`
-	S _zx.Status
+	S int32
 }
 
 var _mDirectoryAdminLinkResponse = _bindings.CreateLazyMarshaler(DirectoryAdminLinkResponse{})
@@ -3604,7 +3676,7 @@ func (_ *DirectoryAdminWatchRequest) InlineSize() int {
 
 type DirectoryAdminWatchResponse struct {
 	_ struct{} `fidl2:"s,8,0"`
-	S _zx.Status
+	S int32
 }
 
 var _mDirectoryAdminWatchResponse = _bindings.CreateLazyMarshaler(DirectoryAdminWatchResponse{})
@@ -3646,7 +3718,7 @@ func (_ *DirectoryAdminMountRequest) InlineSize() int {
 
 type DirectoryAdminMountResponse struct {
 	_ struct{} `fidl2:"s,8,0"`
-	S _zx.Status
+	S int32
 }
 
 var _mDirectoryAdminMountResponse = _bindings.CreateLazyMarshaler(DirectoryAdminMountResponse{})
@@ -3690,7 +3762,7 @@ func (_ *DirectoryAdminMountAndCreateRequest) InlineSize() int {
 
 type DirectoryAdminMountAndCreateResponse struct {
 	_ struct{} `fidl2:"s,8,0"`
-	S _zx.Status
+	S int32
 }
 
 var _mDirectoryAdminMountAndCreateResponse = _bindings.CreateLazyMarshaler(DirectoryAdminMountAndCreateResponse{})
@@ -3731,7 +3803,7 @@ func (_ *DirectoryAdminUnmountRequest) InlineSize() int {
 
 type DirectoryAdminUnmountResponse struct {
 	_ struct{} `fidl2:"s,8,0"`
-	S _zx.Status
+	S int32
 }
 
 var _mDirectoryAdminUnmountResponse = _bindings.CreateLazyMarshaler(DirectoryAdminUnmountResponse{})
@@ -3772,7 +3844,7 @@ func (_ *DirectoryAdminUnmountNodeRequest) InlineSize() int {
 
 type DirectoryAdminUnmountNodeResponse struct {
 	_      struct{} `fidl2:"s,8,0"`
-	S      _zx.Status
+	S      int32
 	Remote DirectoryInterface `fidl:"*"`
 }
 
@@ -3814,7 +3886,7 @@ func (_ *DirectoryAdminQueryFilesystemRequest) InlineSize() int {
 
 type DirectoryAdminQueryFilesystemResponse struct {
 	_    struct{} `fidl2:"s,16,0"`
-	S    _zx.Status
+	S    int32
 	Info *FilesystemInfo
 }
 
@@ -3856,7 +3928,7 @@ func (_ *DirectoryAdminGetDevicePathRequest) InlineSize() int {
 
 type DirectoryAdminGetDevicePathResponse struct {
 	_    struct{} `fidl2:"s,24,0"`
-	S    _zx.Status
+	S    int32
 	Path *string `fidl:"4096" fidl2:"4096"`
 }
 
@@ -3887,7 +3959,7 @@ func (p *DirectoryAdminInterface) Clone(flags uint32, object NodeInterfaceReques
 	return err
 }
 
-func (p *DirectoryAdminInterface) Close() (_zx.Status, error) {
+func (p *DirectoryAdminInterface) Close() (int32, error) {
 	req_ := DirectoryAdminCloseRequest{}
 	resp_ := DirectoryAdminCloseResponse{}
 	err := ((*_bindings.ChannelProxy)(p)).Call(DirectoryAdminCloseOrdinal, &req_, &resp_)
@@ -3901,27 +3973,27 @@ func (p *DirectoryAdminInterface) Describe() (NodeInfo, error) {
 	return resp_.Info, err
 }
 
-func (p *DirectoryAdminInterface) ExpectOnOpen() (_zx.Status, *NodeInfo, error) {
+func (p *DirectoryAdminInterface) ExpectOnOpen() (int32, *NodeInfo, error) {
 	resp_ := DirectoryAdminOnOpenResponse{}
 	err := ((*_bindings.ChannelProxy)(p)).Recv(DirectoryAdminOnOpenOrdinal, &resp_)
 	return resp_.S, resp_.Info, err
 }
 
-func (p *DirectoryAdminInterface) Sync() (_zx.Status, error) {
+func (p *DirectoryAdminInterface) Sync() (int32, error) {
 	req_ := DirectoryAdminSyncRequest{}
 	resp_ := DirectoryAdminSyncResponse{}
 	err := ((*_bindings.ChannelProxy)(p)).Call(DirectoryAdminSyncOrdinal, &req_, &resp_)
 	return resp_.S, err
 }
 
-func (p *DirectoryAdminInterface) GetAttr() (_zx.Status, NodeAttributes, error) {
+func (p *DirectoryAdminInterface) GetAttr() (int32, NodeAttributes, error) {
 	req_ := DirectoryAdminGetAttrRequest{}
 	resp_ := DirectoryAdminGetAttrResponse{}
 	err := ((*_bindings.ChannelProxy)(p)).Call(DirectoryAdminGetAttrOrdinal, &req_, &resp_)
 	return resp_.S, resp_.Attributes, err
 }
 
-func (p *DirectoryAdminInterface) SetAttr(flags uint32, attributes NodeAttributes) (_zx.Status, error) {
+func (p *DirectoryAdminInterface) SetAttr(flags uint32, attributes NodeAttributes) (int32, error) {
 	req_ := DirectoryAdminSetAttrRequest{
 		Flags:      flags,
 		Attributes: attributes,
@@ -3931,7 +4003,7 @@ func (p *DirectoryAdminInterface) SetAttr(flags uint32, attributes NodeAttribute
 	return resp_.S, err
 }
 
-func (p *DirectoryAdminInterface) Ioctl(opcode uint32, maxOut uint64, handles []_zx.Handle, in []uint8) (_zx.Status, []_zx.Handle, []uint8, error) {
+func (p *DirectoryAdminInterface) Ioctl(opcode uint32, maxOut uint64, handles []_zx.Handle, in []uint8) (int32, []_zx.Handle, []uint8, error) {
 	req_ := DirectoryAdminIoctlRequest{
 		Opcode:  opcode,
 		MaxOut:  maxOut,
@@ -3954,7 +4026,7 @@ func (p *DirectoryAdminInterface) Open(flags uint32, mode uint32, path string, o
 	return err
 }
 
-func (p *DirectoryAdminInterface) Unlink(path string) (_zx.Status, error) {
+func (p *DirectoryAdminInterface) Unlink(path string) (int32, error) {
 	req_ := DirectoryAdminUnlinkRequest{
 		Path: path,
 	}
@@ -3963,7 +4035,7 @@ func (p *DirectoryAdminInterface) Unlink(path string) (_zx.Status, error) {
 	return resp_.S, err
 }
 
-func (p *DirectoryAdminInterface) ReadDirents(maxBytes uint64) (_zx.Status, []uint8, error) {
+func (p *DirectoryAdminInterface) ReadDirents(maxBytes uint64) (int32, []uint8, error) {
 	req_ := DirectoryAdminReadDirentsRequest{
 		MaxBytes: maxBytes,
 	}
@@ -3972,21 +4044,21 @@ func (p *DirectoryAdminInterface) ReadDirents(maxBytes uint64) (_zx.Status, []ui
 	return resp_.S, resp_.Dirents, err
 }
 
-func (p *DirectoryAdminInterface) Rewind() (_zx.Status, error) {
+func (p *DirectoryAdminInterface) Rewind() (int32, error) {
 	req_ := DirectoryAdminRewindRequest{}
 	resp_ := DirectoryAdminRewindResponse{}
 	err := ((*_bindings.ChannelProxy)(p)).Call(DirectoryAdminRewindOrdinal, &req_, &resp_)
 	return resp_.S, err
 }
 
-func (p *DirectoryAdminInterface) GetToken() (_zx.Status, _zx.Handle, error) {
+func (p *DirectoryAdminInterface) GetToken() (int32, _zx.Handle, error) {
 	req_ := DirectoryAdminGetTokenRequest{}
 	resp_ := DirectoryAdminGetTokenResponse{}
 	err := ((*_bindings.ChannelProxy)(p)).Call(DirectoryAdminGetTokenOrdinal, &req_, &resp_)
 	return resp_.S, resp_.Token, err
 }
 
-func (p *DirectoryAdminInterface) Rename(src string, dstParentToken _zx.Handle, dst string) (_zx.Status, error) {
+func (p *DirectoryAdminInterface) Rename(src string, dstParentToken _zx.Handle, dst string) (int32, error) {
 	req_ := DirectoryAdminRenameRequest{
 		Src:            src,
 		DstParentToken: dstParentToken,
@@ -3997,7 +4069,7 @@ func (p *DirectoryAdminInterface) Rename(src string, dstParentToken _zx.Handle, 
 	return resp_.S, err
 }
 
-func (p *DirectoryAdminInterface) Link(src string, dstParentToken _zx.Handle, dst string) (_zx.Status, error) {
+func (p *DirectoryAdminInterface) Link(src string, dstParentToken _zx.Handle, dst string) (int32, error) {
 	req_ := DirectoryAdminLinkRequest{
 		Src:            src,
 		DstParentToken: dstParentToken,
@@ -4008,7 +4080,7 @@ func (p *DirectoryAdminInterface) Link(src string, dstParentToken _zx.Handle, ds
 	return resp_.S, err
 }
 
-func (p *DirectoryAdminInterface) Watch(mask uint32, options uint32, watcher _zx.Channel) (_zx.Status, error) {
+func (p *DirectoryAdminInterface) Watch(mask uint32, options uint32, watcher _zx.Channel) (int32, error) {
 	req_ := DirectoryAdminWatchRequest{
 		Mask:    mask,
 		Options: options,
@@ -4019,7 +4091,7 @@ func (p *DirectoryAdminInterface) Watch(mask uint32, options uint32, watcher _zx
 	return resp_.S, err
 }
 
-func (p *DirectoryAdminInterface) Mount(remote DirectoryInterface) (_zx.Status, error) {
+func (p *DirectoryAdminInterface) Mount(remote DirectoryInterface) (int32, error) {
 	req_ := DirectoryAdminMountRequest{
 		Remote: remote,
 	}
@@ -4028,7 +4100,7 @@ func (p *DirectoryAdminInterface) Mount(remote DirectoryInterface) (_zx.Status, 
 	return resp_.S, err
 }
 
-func (p *DirectoryAdminInterface) MountAndCreate(remote DirectoryInterface, name string, flags uint32) (_zx.Status, error) {
+func (p *DirectoryAdminInterface) MountAndCreate(remote DirectoryInterface, name string, flags uint32) (int32, error) {
 	req_ := DirectoryAdminMountAndCreateRequest{
 		Remote: remote,
 		Name:   name,
@@ -4039,28 +4111,28 @@ func (p *DirectoryAdminInterface) MountAndCreate(remote DirectoryInterface, name
 	return resp_.S, err
 }
 
-func (p *DirectoryAdminInterface) Unmount() (_zx.Status, error) {
+func (p *DirectoryAdminInterface) Unmount() (int32, error) {
 	req_ := DirectoryAdminUnmountRequest{}
 	resp_ := DirectoryAdminUnmountResponse{}
 	err := ((*_bindings.ChannelProxy)(p)).Call(DirectoryAdminUnmountOrdinal, &req_, &resp_)
 	return resp_.S, err
 }
 
-func (p *DirectoryAdminInterface) UnmountNode() (_zx.Status, DirectoryInterface, error) {
+func (p *DirectoryAdminInterface) UnmountNode() (int32, DirectoryInterface, error) {
 	req_ := DirectoryAdminUnmountNodeRequest{}
 	resp_ := DirectoryAdminUnmountNodeResponse{}
 	err := ((*_bindings.ChannelProxy)(p)).Call(DirectoryAdminUnmountNodeOrdinal, &req_, &resp_)
 	return resp_.S, resp_.Remote, err
 }
 
-func (p *DirectoryAdminInterface) QueryFilesystem() (_zx.Status, *FilesystemInfo, error) {
+func (p *DirectoryAdminInterface) QueryFilesystem() (int32, *FilesystemInfo, error) {
 	req_ := DirectoryAdminQueryFilesystemRequest{}
 	resp_ := DirectoryAdminQueryFilesystemResponse{}
 	err := ((*_bindings.ChannelProxy)(p)).Call(DirectoryAdminQueryFilesystemOrdinal, &req_, &resp_)
 	return resp_.S, resp_.Info, err
 }
 
-func (p *DirectoryAdminInterface) GetDevicePath() (_zx.Status, *string, error) {
+func (p *DirectoryAdminInterface) GetDevicePath() (int32, *string, error) {
 	req_ := DirectoryAdminGetDevicePathRequest{}
 	resp_ := DirectoryAdminGetDevicePathResponse{}
 	err := ((*_bindings.ChannelProxy)(p)).Call(DirectoryAdminGetDevicePathOrdinal, &req_, &resp_)
@@ -4069,27 +4141,29 @@ func (p *DirectoryAdminInterface) GetDevicePath() (_zx.Status, *string, error) {
 
 type DirectoryAdmin interface {
 	Clone(flags uint32, object NodeInterfaceRequest) error
-	Close() (_zx.Status, error)
+	Close() (int32, error)
 	Describe() (NodeInfo, error)
-	Sync() (_zx.Status, error)
-	GetAttr() (_zx.Status, NodeAttributes, error)
-	SetAttr(flags uint32, attributes NodeAttributes) (_zx.Status, error)
-	Ioctl(opcode uint32, maxOut uint64, handles []_zx.Handle, in []uint8) (_zx.Status, []_zx.Handle, []uint8, error)
+	Sync() (int32, error)
+	GetAttr() (int32, NodeAttributes, error)
+	SetAttr(flags uint32, attributes NodeAttributes) (int32, error)
+	Ioctl(opcode uint32, maxOut uint64, handles []_zx.Handle, in []uint8) (int32, []_zx.Handle, []uint8, error)
 	Open(flags uint32, mode uint32, path string, object NodeInterfaceRequest) error
-	Unlink(path string) (_zx.Status, error)
-	ReadDirents(maxBytes uint64) (_zx.Status, []uint8, error)
-	Rewind() (_zx.Status, error)
-	GetToken() (_zx.Status, _zx.Handle, error)
-	Rename(src string, dstParentToken _zx.Handle, dst string) (_zx.Status, error)
-	Link(src string, dstParentToken _zx.Handle, dst string) (_zx.Status, error)
-	Watch(mask uint32, options uint32, watcher _zx.Channel) (_zx.Status, error)
-	Mount(remote DirectoryInterface) (_zx.Status, error)
-	MountAndCreate(remote DirectoryInterface, name string, flags uint32) (_zx.Status, error)
-	Unmount() (_zx.Status, error)
-	UnmountNode() (_zx.Status, DirectoryInterface, error)
-	QueryFilesystem() (_zx.Status, *FilesystemInfo, error)
-	GetDevicePath() (_zx.Status, *string, error)
+	Unlink(path string) (int32, error)
+	ReadDirents(maxBytes uint64) (int32, []uint8, error)
+	Rewind() (int32, error)
+	GetToken() (int32, _zx.Handle, error)
+	Rename(src string, dstParentToken _zx.Handle, dst string) (int32, error)
+	Link(src string, dstParentToken _zx.Handle, dst string) (int32, error)
+	Watch(mask uint32, options uint32, watcher _zx.Channel) (int32, error)
+	Mount(remote DirectoryInterface) (int32, error)
+	MountAndCreate(remote DirectoryInterface, name string, flags uint32) (int32, error)
+	Unmount() (int32, error)
+	UnmountNode() (int32, DirectoryInterface, error)
+	QueryFilesystem() (int32, *FilesystemInfo, error)
+	GetDevicePath() (int32, *string, error)
 }
+
+type DirectoryAdminTransitionalBase struct{}
 
 type DirectoryAdminInterfaceRequest _bindings.InterfaceRequest
 
@@ -4316,7 +4390,7 @@ func (s *DirectoryAdminService) EventProxyFor(key _bindings.BindingKey) (*Direct
 
 type DirectoryAdminEventProxy _bindings.ChannelProxy
 
-func (p *DirectoryAdminEventProxy) OnOpen(s _zx.Status, info *NodeInfo) error {
+func (p *DirectoryAdminEventProxy) OnOpen(s int32, info *NodeInfo) error {
 	event_ := DirectoryAdminOnOpenResponse{
 		S:    s,
 		Info: info,
