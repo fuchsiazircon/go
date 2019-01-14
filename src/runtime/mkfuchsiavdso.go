@@ -258,7 +258,6 @@ func printAsm(buf *bytes.Buffer, def abigen.SysDef) {
 		fmt.Fprint(buf, "\tMOVD LR, m_vdsoPC(R21)\n")
 		fmt.Fprint(buf, "\tMOVD RSP, R20\n")
 		fmt.Fprint(buf, "\tMOVD R20, m_vdsoSP(R21)\n")
-		fmt.Fprint(buf, "\tMOVD R21, 8(RSP)\n")
 	}
 
 	if _, ok := blockingSyscalls[def.Name]; ok {
