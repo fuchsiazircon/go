@@ -44,7 +44,7 @@ func (f *File) read(data []byte, off int64) (int, error) {
 		if len(data)-ptr < int(io.MaxBuf) {
 			bytesToRead = len(data) - ptr
 		}
-		var status zx.Status
+		var status int32
 		var out []byte
 		var err error
 		if off == -1 {
@@ -57,8 +57,8 @@ func (f *File) read(data []byte, off int64) (int, error) {
 		}
 		if err != nil {
 			return ptr, err
-		} else if status != zx.ErrOk {
-			return ptr, zx.Error{Status: status, Text: "io.file"}
+		} else if zx.Status(status) != zx.ErrOk {
+			return ptr, zx.Error{Status: zx.Status(status), Text: "io.file"}
 		}
 		if len(out) == 0 {
 			return ptr, nil
@@ -92,7 +92,7 @@ func (f *File) write(data []byte, off int64) (int, error) {
 		if len(data)-ptr < int(io.MaxBuf) {
 			bytesToWrite = len(data) - ptr
 		}
-		var status zx.Status
+		var status int32
 		var written uint64
 		var err error
 		if off == -1 {
@@ -107,8 +107,8 @@ func (f *File) write(data []byte, off int64) (int, error) {
 		}
 		if err != nil {
 			return ptr, err
-		} else if status != zx.ErrOk {
-			return ptr, zx.Error{Status: status, Text: "io.file"}
+		} else if zx.Status(status) != zx.ErrOk {
+			return ptr, zx.Error{Status: zx.Status(status), Text: "io.file"}
 		}
 		ptr += int(written)
 		// Error on a short write.
@@ -134,8 +134,8 @@ func (f *File) Seek(offset int64, whence int) (int64, error) {
 	status, off, err := f.FileInterface().Seek(offset, io.SeekOrigin(whence))
 	if err != nil {
 		return -1, err
-	} else if status != zx.ErrOk {
-		return -1, zx.Error{Status: status, Text: "io.file"}
+	} else if zx.Status(status) != zx.ErrOk {
+		return -1, zx.Error{Status: zx.Status(status), Text: "io.file"}
 	}
 	return int64(off), nil
 }
@@ -145,8 +145,8 @@ func (f *File) Truncate(length uint64) error {
 	status, err := f.FileInterface().Truncate(length)
 	if err != nil {
 		return err
-	} else if status != zx.ErrOk {
-		return zx.Error{Status: status, Text: "io.file"}
+	} else if zx.Status(status) != zx.ErrOk {
+		return zx.Error{Status: zx.Status(status), Text: "io.file"}
 	}
 	return nil
 }

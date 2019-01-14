@@ -92,9 +92,9 @@ func (n *Node) Clone() (FDIO, error) {
 	if err != nil {
 		((*fidl.ChannelProxy)(newNode)).Close()
 		return nil, err
-	} else if status != zx.ErrOk {
+	} else if zx.Status(status) != zx.ErrOk {
 		((*fidl.ChannelProxy)(newNode)).Close()
-		return nil, zx.Error{Status: status, Text: "io.node"}
+		return nil, zx.Error{Status: zx.Status(status), Text: "io.node"}
 	}
 	return nodeFromInfo(info, newNode)
 }
@@ -104,8 +104,8 @@ func (n *Node) Close() error {
 	defer ((*fidl.ChannelProxy)(n.NodeInterface)).Close()
 	if status, err := n.NodeInterface.Close(); err != nil {
 		return err
-	} else if status != zx.ErrOk {
-		return zx.Error{Status: status, Text: "io.node"}
+	} else if zx.Status(status) != zx.ErrOk {
+		return zx.Error{Status: zx.Status(status), Text: "io.node"}
 	}
 	return nil
 }
@@ -114,8 +114,8 @@ func (n *Node) Close() error {
 func (n *Node) Sync() error {
 	if status, err := n.NodeInterface.Sync(); err != nil {
 		return err
-	} else if status != zx.ErrOk {
-		return zx.Error{Status: status, Text: "io.node"}
+	} else if zx.Status(status) != zx.ErrOk {
+		return zx.Error{Status: zx.Status(status), Text: "io.node"}
 	}
 	return nil
 }
@@ -125,8 +125,8 @@ func (n *Node) GetAttr() (io.NodeAttributes, error) {
 	status, attrs, err := n.NodeInterface.GetAttr()
 	if err != nil {
 		return io.NodeAttributes{}, err
-	} else if status != zx.ErrOk {
-		return io.NodeAttributes{}, zx.Error{Status: status, Text: "io.node"}
+	} else if zx.Status(status) != zx.ErrOk {
+		return io.NodeAttributes{}, zx.Error{Status: zx.Status(status), Text: "io.node"}
 	}
 	return attrs, nil
 }
@@ -135,8 +135,8 @@ func (n *Node) GetAttr() (io.NodeAttributes, error) {
 func (n *Node) SetAttr(flags uint32, attr io.NodeAttributes) error {
 	if status, err := n.NodeInterface.SetAttr(flags, attr); err != nil {
 		return err
-	} else if status != zx.ErrOk {
-		return zx.Error{Status: status, Text: "io.node"}
+	} else if zx.Status(status) != zx.ErrOk {
+		return zx.Error{Status: zx.Status(status), Text: "io.node"}
 	}
 	return nil
 }
@@ -146,8 +146,8 @@ func (n *Node) Ioctl(op uint32, max uint64, in []byte, handles []zx.Handle) ([]b
 	status, h, b, err := n.NodeInterface.Ioctl(op, max, handles, in)
 	if err != nil {
 		return nil, nil, err
-	} else if status != zx.ErrOk {
-		return nil, nil, zx.Error{Status: status, Text: "io.node"}
+	} else if zx.Status(status) != zx.ErrOk {
+		return nil, nil, zx.Error{Status: zx.Status(status), Text: "io.node"}
 	}
 	return b, h, nil
 }
