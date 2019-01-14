@@ -33,6 +33,24 @@
       "revId": "99142a11d548718963f44206af7248c1363199ef",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ffcf156e_3d66064f",
+        "filename": "src/syscall/zx/fidl/interface.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 104,
+      "author": {
+        "id": 31168
+      },
+      "writtenOn": "2019-01-14T16:37:46Z",
+      "side": 1,
+      "message": "Ack\n\nadded \"// TODO(FIDL-425): Remove temporary handling of two ordinals.\"",
+      "parentUuid": "daae818a_c1eea808",
+      "revId": "99142a11d548718963f44206af7248c1363199ef",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
     }
   ]
 }
