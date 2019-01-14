@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "40aec72f_12edc17a",
+        "filename": "src/syscall/zx/io/impl.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 5275
+      },
+      "writtenOn": "2019-01-14T17:48:58Z",
+      "side": 1,
+      "message": "The copyright is added manually.  I can leave it as 2018.",
+      "parentUuid": "ff9b2972_05adc1e9",
+      "range": {
+        "startLine": 1,
+        "startChar": 13,
+        "endLine": 1,
+        "endChar": 17
+      },
+      "revId": "394106fa83c7d3ef6a2d3104e376e07173edb153",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "bc3a81c2_e87f5ca8",
         "filename": "src/syscall/zx/io/impl.go",
         "patchSetId": 1
@@ -36,6 +60,30 @@
       "writtenOn": "2019-01-14T17:45:28Z",
       "side": 1,
       "message": "I\u0027m curious why this is no longer being generated as a zx.Status?",
+      "range": {
+        "startLine": 419,
+        "startChar": 3,
+        "endLine": 419,
+        "endChar": 8
+      },
+      "revId": "394106fa83c7d3ef6a2d3104e376e07173edb153",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9b6abfa1_031de4eb",
+        "filename": "src/syscall/zx/io/impl.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 419,
+      "author": {
+        "id": 5275
+      },
+      "writtenOn": "2019-01-14T17:48:58Z",
+      "side": 1,
+      "message": "This changed a while ago in the FIDL compiler.  Previously, \"status\" was a built-in type that mapped to zx.Status in Go.  Now \"zx.status\" is a type alias defined by the \"zx\" library in FIDL to be int32, so the Go backend generates this code now.\n\nThere\u0027s been some discussion about improving type aliasing in FIDL so that backends can generate more idiomatic code based on the alias itself, but that hasn\u0027t happened yet.",
+      "parentUuid": "bc3a81c2_e87f5ca8",
       "range": {
         "startLine": 419,
         "startChar": 3,
