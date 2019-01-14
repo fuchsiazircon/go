@@ -309,8 +309,8 @@ func (d *dir) Link(oldpath, newpath string) error {
 	status, err := olddir.DirectoryInterface().Link(oldname, token, newname)
 	if err != nil {
 		return err
-	} else if status != zx.ErrOk {
-		return zx.Error{Status: status, Text: "fdio.ns.dir"}
+	} else if zx.Status(status) != zx.ErrOk {
+		return zx.Error{Status: zx.Status(status), Text: "fdio.ns.dir"}
 	}
 	return nil
 }
@@ -342,8 +342,8 @@ func (d *dir) Rename(oldpath, newpath string) error {
 	status, err := olddir.DirectoryInterface().Rename(oldname, token, newname)
 	if err != nil {
 		return err
-	} else if status != zx.ErrOk {
-		return zx.Error{Status: status, Text: "fdio.ns.dir"}
+	} else if zx.Status(status) != zx.ErrOk {
+		return zx.Error{Status: zx.Status(status), Text: "fdio.ns.dir"}
 	}
 	return nil
 }
@@ -361,8 +361,8 @@ func (d *dir) Unlink(pathname string) error {
 	}
 	if status, err := parentdir.DirectoryInterface().Unlink(name); err != nil {
 		return err
-	} else if status != zx.ErrOk {
-		return zx.Error{Status: status, Text: "fdio.ns.dir"}
+	} else if zx.Status(status) != zx.ErrOk {
+		return zx.Error{Status: zx.Status(status), Text: "fdio.ns.dir"}
 	}
 	return nil
 }

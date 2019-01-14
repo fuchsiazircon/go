@@ -21,8 +21,8 @@ func (d *Directory) getToken() (zx.Handle, error) {
 	status, token, err := d.DirectoryInterface().GetToken()
 	if err != nil {
 		return zx.HandleInvalid, err
-	} else if status != zx.ErrOk {
-		return zx.HandleInvalid, zx.Error{Status: status, Text: "io.directory"}
+	} else if zx.Status(status) != zx.ErrOk {
+		return zx.HandleInvalid, zx.Error{Status: zx.Status(status), Text: "io.directory"}
 	}
 	return token, nil
 }
@@ -39,8 +39,8 @@ func (d *Directory) Close() error {
 	defer ((*fidl.ChannelProxy)(d.Node.NodeInterface)).Close()
 	if status, err := d.Node.NodeInterface.Close(); err != nil {
 		return err
-	} else if status != zx.ErrOk {
-		return zx.Error{Status: status, Text: "io.directory"}
+	} else if zx.Status(status) != zx.ErrOk {
+		return zx.Error{Status: zx.Status(status), Text: "io.directory"}
 	}
 	return nil
 }
@@ -61,9 +61,9 @@ func (d *Directory) Open(pathname string, flags uint32, mode uint32) (FDIO, erro
 	if err != nil {
 		((*fidl.ChannelProxy)(obj)).Close()
 		return nil, err
-	} else if status != zx.ErrOk {
+	} else if zx.Status(status) != zx.ErrOk {
 		((*fidl.ChannelProxy)(obj)).Close()
-		return nil, zx.Error{Status: status, Text: "io.directory"}
+		return nil, zx.Error{Status: zx.Status(status), Text: "io.directory"}
 	}
 	return nodeFromInfo(info, obj)
 }
@@ -104,8 +104,8 @@ func (d *Directory) Link(oldpath, newpath string) error {
 	status, err := olddir.DirectoryInterface().Link(oldname, token, newname)
 	if err != nil {
 		return err
-	} else if status != zx.ErrOk {
-		return zx.Error{Status: status, Text: "io.directory"}
+	} else if zx.Status(status) != zx.ErrOk {
+		return zx.Error{Status: zx.Status(status), Text: "io.directory"}
 	}
 	return nil
 }
@@ -137,8 +137,8 @@ func (d *Directory) Rename(oldpath, newpath string) error {
 	status, err := olddir.DirectoryInterface().Rename(oldname, token, newname)
 	if err != nil {
 		return err
-	} else if status != zx.ErrOk {
-		return zx.Error{Status: status, Text: "io.directory"}
+	} else if zx.Status(status) != zx.ErrOk {
+		return zx.Error{Status: zx.Status(status), Text: "io.directory"}
 	}
 	return nil
 }
@@ -156,8 +156,8 @@ func (d *Directory) Unlink(pathname string) error {
 	}
 	if status, err := parentdir.DirectoryInterface().Unlink(name); err != nil {
 		return err
-	} else if status != zx.ErrOk {
-		return zx.Error{Status: status, Text: "io.directory"}
+	} else if zx.Status(status) != zx.ErrOk {
+		return zx.Error{Status: zx.Status(status), Text: "io.directory"}
 	}
 	return nil
 }
@@ -169,8 +169,8 @@ func (d *Directory) ReadDirents(max uint64) ([]byte, error) {
 	status, dirents, err := d.DirectoryInterface().ReadDirents(max)
 	if err != nil {
 		return nil, err
-	} else if status != zx.ErrOk {
-		return nil, zx.Error{Status: status, Text: "io.file"}
+	} else if zx.Status(status) != zx.ErrOk {
+		return nil, zx.Error{Status: zx.Status(status), Text: "io.file"}
 	}
 	return dirents, nil
 }
@@ -179,8 +179,8 @@ func (d *Directory) ReadDirents(max uint64) ([]byte, error) {
 func (d *Directory) Rewind() error {
 	if status, err := d.DirectoryInterface().Rewind(); err != nil {
 		return err
-	} else if status != zx.ErrOk {
-		return zx.Error{Status: status, Text: "io.directory"}
+	} else if zx.Status(status) != zx.ErrOk {
+		return zx.Error{Status: zx.Status(status), Text: "io.directory"}
 	}
 	return nil
 }
