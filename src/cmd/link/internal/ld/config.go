@@ -63,7 +63,7 @@ func (mode *BuildMode) Set(s string) error {
 			}
 		case "windows":
 			switch objabi.GOARCH {
-			case "amd64", "386":
+			case "amd64", "386", "arm":
 			default:
 				return badmode()
 			}
@@ -202,8 +202,8 @@ func mustLinkExternal(ctxt *Link) (res bool, reason string) {
 	// When the race flag is set, the LLVM tsan relocatable file is linked
 	// into the final binary, which means external linking is required because
 	// internal linking does not support it.
-	if *flagRace && ctxt.Arch.InFamily(sys.PPC64) {
-		return true, "race on ppc64le"
+	if *flagRace && ctxt.Arch.InFamily(sys.PPC64, sys.ARM64) {
+		return true, "race on " + objabi.GOARCH
 	}
 
 	// Some build modes require work the internal linker cannot do (yet).
@@ -251,7 +251,7 @@ func determineLinkMode(ctxt *Link) {
 			ctxt.LinkMode = LinkInternal
 		case "1":
 			if objabi.GOARCH == "ppc64" {
-				Exitf("external linking requested via GO_EXTLINK_ENABLED but not supported for linux/ppc64")
+				Exitf("external linking requested via GO_EXTLINK_ENABLED but not supported for %s/ppc64", objabi.GOOS)
 			}
 			ctxt.LinkMode = LinkExternal
 		default:
@@ -265,7 +265,7 @@ func determineLinkMode(ctxt *Link) {
 				ctxt.LinkMode = LinkInternal
 			}
 			if objabi.GOARCH == "ppc64" && ctxt.LinkMode == LinkExternal {
-				Exitf("external linking is not supported for linux/ppc64")
+				Exitf("external linking is not supported for %s/ppc64", objabi.GOOS)
 			}
 		}
 	case LinkInternal:
@@ -274,7 +274,7 @@ func determineLinkMode(ctxt *Link) {
 		}
 	case LinkExternal:
 		if objabi.GOARCH == "ppc64" {
-			Exitf("external linking not supported for linux/ppc64")
+			Exitf("external linking not supported for %s/ppc64", objabi.GOOS)
 		}
 	}
 }
