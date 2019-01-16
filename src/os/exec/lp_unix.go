@@ -2,7 +2,11 @@
 // Use of this source code is governed by a BSD-style
 // license that can be found in the LICENSE file.
 
+<<<<<<< HEAD   (d7e4f4 Update generated code for fuchsia.io)
 // +build darwin dragonfly freebsd fuchsia linux nacl netbsd openbsd solaris
+=======
+// +build aix darwin dragonfly freebsd linux nacl netbsd openbsd solaris
+>>>>>>> BRANCH (4b3f04 runtime: make mTreap iterator bidirectional)
 
 package exec
 
