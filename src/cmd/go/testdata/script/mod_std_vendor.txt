@@ -4,7 +4,11 @@ go list -f '{{.TestImports}}'
 stdout net/http # from .TestImports
 
 go list -test -f '{{.Deps}}'
+<<<<<<< HEAD   (d7e4f4 Update generated code for fuchsia.io)
 stdout golang_org/x/crypto # dep of .TestImports
+=======
+stdout internal/x/crypto # dep of .TestImports
+>>>>>>> BRANCH (4b3f04 runtime: make mTreap iterator bidirectional)
 
 -- go.mod --
 module m
