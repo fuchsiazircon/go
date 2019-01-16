@@ -126,7 +126,7 @@ func dialFuchsia(ctx context.Context, net string, laddr, raddr sockaddr) (fd *ne
 		if raddr == nil {
 			switch sotype {
 			case syscall.SOCK_STREAM:
-				if err := fd.sock.ListenStream(listenerBacklog); err != nil {
+				if err := fd.sock.ListenStream(listenerBacklog()); err != nil {
 					return nil, err
 				}
 			case syscall.SOCK_DGRAM:

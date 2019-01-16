@@ -33,6 +33,8 @@ const (
 
 	_STT_FUNC = 2 /* Symbol is a code object */
 
+	_STT_NOTYPE = 0 /* Symbol type is not specified */
+
 	_STB_GLOBAL = 1 /* Global symbol */
 	_STB_WEAK   = 2 /* Weak symbol */
 

@@ -23,3 +23,7 @@ func disableSignal(sig int) {
 func ignoreSignal(sig int) {
 	panic("TODO")
 }
+
+func signalIgnored(sig int) bool {
+	panic("TODO")
+}

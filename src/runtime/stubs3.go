@@ -9,6 +9,7 @@
 // +build !freebsd
 // +build !darwin
 // +build !fuchsia
+// +build !aix
 
 package runtime
 

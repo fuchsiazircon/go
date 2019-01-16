@@ -154,7 +154,7 @@ func loadVDSO(val uintptr) {
 	vdsoResolveSymbols(info1)
 }
 
-// inVDSO returns whether an observed PC falls within the VDSO mapping.
-func inVDSO(pc uintptr) bool {
+// inVDSOPage returns whether an observed PC falls within the VDSO mapping.
+func inVDSOPage(pc uintptr) bool {
 	return pc >= vdsoLoadBase && pc < vdsoLoadBase+vdsoMemSize
 }
