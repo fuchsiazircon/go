@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "30faa633_b06c7f46",
+        "filename": "regen-fidl",
+        "patchSetId": 3
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 30079
+      },
+      "writtenOn": "2019-01-17T21:15:10Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a7302792_0c163d55",
+      "revId": "36644d95aefe6fc0d236c9f32200e8cbaa4b476c",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "62b1035d_c97b129e",
         "filename": "regen-fidl",
         "patchSetId": 3
@@ -33,6 +51,24 @@
       "revId": "36644d95aefe6fc0d236c9f32200e8cbaa4b476c",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5065028a_d61456e0",
+        "filename": "regen-fidl",
+        "patchSetId": 3
+      },
+      "lineNbr": 64,
+      "author": {
+        "id": 30079
+      },
+      "writtenOn": "2019-01-17T21:15:10Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "62b1035d_c97b129e",
+      "revId": "36644d95aefe6fc0d236c9f32200e8cbaa4b476c",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
     }
   ]
 }
