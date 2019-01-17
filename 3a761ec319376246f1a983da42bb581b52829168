@@ -16,6 +16,47 @@
       "revId": "3a761ec319376246f1a983da42bb581b52829168",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "88d33923_fcc3a7c6",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 30867
+      },
+      "writtenOn": "2019-01-17T17:49:28Z",
+      "side": 1,
+      "message": "+1 to these files having a comment to show how they were generated",
+      "parentUuid": "b94d5bef_f0d5e131",
+      "revId": "3a761ec319376246f1a983da42bb581b52829168",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7bc84224_9f306aa3",
+        "filename": "regen-fidl",
+        "patchSetId": 1
+      },
+      "lineNbr": 40,
+      "author": {
+        "id": 30867
+      },
+      "writtenOn": "2019-01-17T17:49:28Z",
+      "side": 1,
+      "message": "The copyright date of these files shouldn\u0027t change with the year. The current year should only be added for new files.",
+      "range": {
+        "startLine": 40,
+        "startChar": 105,
+        "endLine": 40,
+        "endChar": 118
+      },
+      "revId": "3a761ec319376246f1a983da42bb581b52829168",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
     }
   ]
 }
