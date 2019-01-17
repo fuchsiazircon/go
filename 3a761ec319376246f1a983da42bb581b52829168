@@ -37,6 +37,24 @@
     },
     {
       "key": {
+        "uuid": "f63346ce_5c09e9d4",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 30079
+      },
+      "writtenOn": "2019-01-17T21:00:01Z",
+      "side": 1,
+      "message": "Done.",
+      "parentUuid": "88d33923_fcc3a7c6",
+      "revId": "3a761ec319376246f1a983da42bb581b52829168",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "7bc84224_9f306aa3",
         "filename": "regen-fidl",
         "patchSetId": 1
@@ -57,6 +75,30 @@
       "revId": "3a761ec319376246f1a983da42bb581b52829168",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0f51f9da_1afdeea6",
+        "filename": "regen-fidl",
+        "patchSetId": 1
+      },
+      "lineNbr": 40,
+      "author": {
+        "id": 30079
+      },
+      "writtenOn": "2019-01-17T21:00:01Z",
+      "side": 1,
+      "message": "You and Adam nerd sniped me into rewriting this script from scratch.",
+      "parentUuid": "7bc84224_9f306aa3",
+      "range": {
+        "startLine": 40,
+        "startChar": 105,
+        "endLine": 40,
+        "endChar": 118
+      },
+      "revId": "3a761ec319376246f1a983da42bb581b52829168",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
     }
   ]
 }
