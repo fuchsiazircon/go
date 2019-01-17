@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "b94d5bef_f0d5e131",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 5275
+      },
+      "writtenOn": "2019-01-17T03:30:34Z",
+      "side": 1,
+      "message": "Oh, I had no idea regen-fidl existed.  Can you add a comment to the generated files that refers back to it?",
+      "revId": "3a761ec319376246f1a983da42bb581b52829168",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    }
+  ]
+}
