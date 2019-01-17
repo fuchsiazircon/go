@@ -1,4 +1,4 @@
-// Copyright 2018 The Fuchsia Authors. All rights reserved.
+// Copyright 2019 The Fuchsia Authors. All rights reserved.
 // Use of this source code is governed by a BSD-style license that can be
 // found in the LICENSE file.
 //
@@ -728,7 +728,7 @@ func (_ *TestTableWithStringAndVector) InlineSize() int {
 
 type TestFuchsiaIoReadAtResponse struct {
 	_    struct{} `fidl2:"s,24,8"`
-	S    _zx.Status
+	S    int32
 	Data []uint8 `fidl:"8192" fidl2:"8192"`
 }
 
@@ -1050,8 +1050,10 @@ func (u *TableWithStringAndVector) ClearBaz() {
 }
 
 const (
-	Test1EchoOrdinal     uint32 = 10
-	Test1SurpriseOrdinal uint32 = 11
+	Test1EchoOrdinal        uint32 = 10
+	Test1EchoGenOrdinal     uint32 = 1246312959
+	Test1SurpriseOrdinal    uint32 = 11
+	Test1SurpriseGenOrdinal uint32 = 1272344178
 )
 
 type Test1EchoRequest struct {
@@ -1130,13 +1132,15 @@ func (p *Test1Interface) Echo(in *string) (*string, error) {
 
 func (p *Test1Interface) ExpectSurprise() (string, error) {
 	resp_ := Test1SurpriseResponse{}
-	err := ((*_bindings.ChannelProxy)(p)).Recv(Test1SurpriseOrdinal, &resp_)
+	err := ((*_bindings.ChannelProxy)(p)).Recv(Test1SurpriseOrdinal, &resp_, Test1SurpriseGenOrdinal)
 	return resp_.Foo, err
 }
 
 type Test1 interface {
 	Echo(in *string) (*string, error)
 }
+
+type Test1TransitionalBase struct{}
 
 type Test1InterfaceRequest _bindings.InterfaceRequest
 
@@ -1151,6 +1155,9 @@ type Test1Stub struct {
 
 func (s *Test1Stub) Dispatch(ord uint32, b_ []byte, h_ []_zx.Handle) (_bindings.Payload, error) {
 	switch ord {
+	case Test1EchoGenOrdinal:
+		fallthrough
+
 	case Test1EchoOrdinal:
 		in_ := Test1EchoRequest{}
 		if err_ := _bindings.Unmarshal(b_, h_, &in_); err_ != nil {

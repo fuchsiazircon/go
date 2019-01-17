@@ -1,4 +1,4 @@
-// Copyright 2018 The Fuchsia Authors. All rights reserved.
+// Copyright 2019 The Fuchsia Authors. All rights reserved.
 // Use of this source code is governed by a BSD-style license that can be
 // found in the LICENSE file.
 //
@@ -175,6 +175,27 @@ func (_ *Subnet) InlineSize() int {
 	return 24
 }
 
+type MacAddress struct {
+	_      struct{} `fidl2:"s,6,1"`
+	Octets [6]uint8
+}
+
+var _mMacAddress = _bindings.CreateLazyMarshaler(MacAddress{})
+
+func (msg *MacAddress) Marshaler() _bindings.Marshaler {
+	return _mMacAddress
+}
+
+// Implements Payload.
+func (_ *MacAddress) InlineAlignment() int {
+	return 1
+}
+
+// Implements Payload.
+func (_ *MacAddress) InlineSize() int {
+	return 6
+}
+
 type AddrInfoHints struct {
 	_        struct{} `fidl2:"s,16,4"`
 	Flags    int32
@@ -286,7 +307,8 @@ func (u *IpAddress) SetIpv6(ipv6 IPv6Address) {
 }
 
 const (
-	ConnectivityOnNetworkReachableOrdinal uint32 = 1
+	ConnectivityOnNetworkReachableOrdinal    uint32 = 1
+	ConnectivityOnNetworkReachableGenOrdinal uint32 = 1703348424
 )
 
 type ConnectivityOnNetworkReachableResponse struct {
@@ -314,12 +336,14 @@ type ConnectivityInterface _bindings.ChannelProxy
 
 func (p *ConnectivityInterface) ExpectOnNetworkReachable() (bool, error) {
 	resp_ := ConnectivityOnNetworkReachableResponse{}
-	err := ((*_bindings.ChannelProxy)(p)).Recv(ConnectivityOnNetworkReachableOrdinal, &resp_)
+	err := ((*_bindings.ChannelProxy)(p)).Recv(ConnectivityOnNetworkReachableOrdinal, &resp_, ConnectivityOnNetworkReachableGenOrdinal)
 	return resp_.Reachable, err
 }
 
 type Connectivity interface {
 }
+
+type ConnectivityTransitionalBase struct{}
 
 type ConnectivityInterfaceRequest _bindings.InterfaceRequest
 
@@ -371,8 +395,10 @@ func (p *ConnectivityEventProxy) OnNetworkReachable(reachable bool) error {
 }
 
 const (
-	LegacySocketProviderOpenSocketOrdinal  uint32 = 1
-	LegacySocketProviderGetAddrInfoOrdinal uint32 = 2
+	LegacySocketProviderOpenSocketOrdinal     uint32 = 1
+	LegacySocketProviderOpenSocketGenOrdinal  uint32 = 535395309
+	LegacySocketProviderGetAddrInfoOrdinal    uint32 = 2
+	LegacySocketProviderGetAddrInfoGenOrdinal uint32 = 1390681109
 )
 
 type LegacySocketProviderOpenSocketRequest struct {
@@ -495,6 +521,8 @@ type LegacySocketProvider interface {
 	GetAddrInfo(node *string, service *string, hints *AddrInfoHints) (AddrInfoStatus, uint32, [4]AddrInfo, error)
 }
 
+type LegacySocketProviderTransitionalBase struct{}
+
 type LegacySocketProviderInterfaceRequest _bindings.InterfaceRequest
 
 func NewLegacySocketProviderInterfaceRequest() (LegacySocketProviderInterfaceRequest, *LegacySocketProviderInterface, error) {
@@ -518,6 +546,9 @@ type LegacySocketProviderStub struct {
 
 func (s *LegacySocketProviderStub) Dispatch(ord uint32, b_ []byte, h_ []_zx.Handle) (_bindings.Payload, error) {
 	switch ord {
+	case LegacySocketProviderOpenSocketGenOrdinal:
+		fallthrough
+
 	case LegacySocketProviderOpenSocketOrdinal:
 		in_ := LegacySocketProviderOpenSocketRequest{}
 		if err_ := _bindings.Unmarshal(b_, h_, &in_); err_ != nil {
@@ -528,6 +559,9 @@ func (s *LegacySocketProviderStub) Dispatch(ord uint32, b_ []byte, h_ []_zx.Hand
 		out_.S = s
 		out_.Status = status
 		return &out_, err_
+	case LegacySocketProviderGetAddrInfoGenOrdinal:
+		fallthrough
+
 	case LegacySocketProviderGetAddrInfoOrdinal:
 		in_ := LegacySocketProviderGetAddrInfoRequest{}
 		if err_ := _bindings.Unmarshal(b_, h_, &in_); err_ != nil {
