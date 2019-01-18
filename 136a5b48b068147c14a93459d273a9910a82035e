@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "0ea3244d_94bd67ff",
+        "filename": "src/syscall/zx/fidl/bindings.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 226,
+      "author": {
+        "id": 30935
+      },
+      "writtenOn": "2019-01-18T15:41:11Z",
+      "side": 1,
+      "message": "while you\u0027re here, or as an alternative, consider using the anonymous struct pattern to clarify which fields should be accessed under lock:\n\ntype BindingSet struct {\n  mu struct {\n    sync.Mutex\n    nextKey BindingKey\n    bindings map[BindingKey]*Binding\n  }\n}\n\nI say \"alternative\" above because you could also keep things public by s/mu/Mu/ and s/bindings/Bindings/.\n\nTotally unrelated: the map value type being a pointer is pretty weird here, since Binding appears to be a copyable type \u003d/",
+      "range": {
+        "startLine": 225,
+        "startChar": 0,
+        "endLine": 226,
+        "endChar": 33
+      },
+      "revId": "136a5b48b068147c14a93459d273a9910a82035e",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    }
+  ]
+}
