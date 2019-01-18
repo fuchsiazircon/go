@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "2e842f65_a522a815",
+        "filename": "src/syscall/zx/fidl/bindings.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 266,
+      "author": {
+        "id": 30935
+      },
+      "writtenOn": "2019-01-18T15:42:08Z",
+      "side": 1,
+      "message": "r :\u003d make([]Bindingkey, 0, len(b.Bindings))\nfor key :\u003d range b.Bindings {\n  r \u003d append(r, key)\n}\nreturn r",
+      "range": {
+        "startLine": 260,
+        "startChar": 0,
+        "endLine": 266,
+        "endChar": 9
+      },
+      "revId": "f9ea35088e0311b99c8efd506f4266bac641960b",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    }
+  ]
+}
