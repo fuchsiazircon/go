@@ -254,6 +254,18 @@ func (b *BindingSet) Add(s Stub, c zx.Channel, onError func(error)) (BindingKey,
 	return key, nil
 }
 
+func (b *BindingSet) GetAllBindings() []BindingKey {
+	b.mu.Lock()
+	defer b.mu.Unlock()
+	r := make([]BindingKey, len(b.Bindings))
+	i := 0
+	for key := range b.Bindings {
+		r[i] = key
+		i++
+	}
+	return r
+}
+
 // ProxyFor returns an event proxy created from the channel of the binding referred
 // to by key.
 func (b *BindingSet) ProxyFor(key BindingKey) (*ChannelProxy, bool) {
