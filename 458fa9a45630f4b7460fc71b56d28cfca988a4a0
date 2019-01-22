@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "7a422c29_649b465e",
+        "filename": "src/syscall/zx/fidl/bindings.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 258,
+      "author": {
+        "id": 31168
+      },
+      "writtenOn": "2019-01-22T18:18:30Z",
+      "side": 1,
+      "message": "Not \"AllBindings\", but \"BindingKeys\" because you\u0027re return all the binding keys (you\u0027re not returning bindings)\n\nDoc comments in Go must start with the name of the method, e.g.\n\n// BindingKeys returns all binding keys.",
+      "revId": "458fa9a45630f4b7460fc71b56d28cfca988a4a0",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    }
+  ]
+}
