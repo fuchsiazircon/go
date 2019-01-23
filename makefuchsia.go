@@ -60,8 +60,7 @@ func main() {
 	if err != nil {
 		log.Fatal(err)
 	}
-	cmd := exec.Command(abs)
-	cmd.Args = []string{"--no-clean"}
+	cmd := exec.Command(abs, "--no-clean")
 	cmd.Dir = join(*flagGoroot, "src")
 	cmd.Env = env
 	buf := new(bytes.Buffer)
