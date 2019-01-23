@@ -60,7 +60,6 @@ func main() {
 	env = append(env, "CC_FOR_fuchsia_amd64="+*flagGoroot+"/misc/fuchsia/clangwrap.sh")
 	env = append(env, "CC_FOR_fuchsia_arm64="+*flagGoroot+"/misc/fuchsia/clangwrap.sh")
 	env = append(env, "CLANG_PREFIX="+*flagClangPrefix)
-	env = append(env, "CGO_CFLAGS="+*flagSysroot)
 
 	abs, err := filepath.Abs(join(*flagGoroot, "src", "make.bash"))
 	if err != nil {
