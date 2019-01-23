@@ -54,10 +54,6 @@ if (current_toolchain == target_toolchain) {
       rebase_path(_bootstrap_goroot),
       "-goroot",
       rebase_path(_go_root, root_build_dir),
-      "-sysroot",
-      sysroot,
-      "-clang-prefix",
-      rebase_path(clang_prefix, "", root_build_dir),
 
       "-depfile",
       rebase_path(depfile, root_build_dir),
