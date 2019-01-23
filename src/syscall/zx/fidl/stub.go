@@ -1,0 +1,3 @@
+package fidl
+
+//+build !fuchsia

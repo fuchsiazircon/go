@@ -1,0 +1,3 @@
+package fdio
+
+//+build !fuchsia
