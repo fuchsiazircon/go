@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "13907c05_a5b652bb",
+        "filename": "src/cmd/go/internal/load/pkg.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 1551,
+      "author": {
+        "id": 5050
+      },
+      "writtenOn": "2019-01-23T17:27:38Z",
+      "side": 1,
+      "message": "Do we still use \"mx\" name anywhere?",
+      "range": {
+        "startLine": 1551,
+        "startChar": 66,
+        "endLine": 1551,
+        "endChar": 76
+      },
+      "revId": "412b52cb2659a476ab71b91c8f41f60fa16e1db0",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    }
+  ]
+}
