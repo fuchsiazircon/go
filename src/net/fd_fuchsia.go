@@ -99,13 +99,13 @@ func (fd *netFD) dup() (*os.File, error) {
 	return nil, errors.New("net: dup not implemented on fuchsia")
 }
 
-func (fd *netFD) accept() (netfd *netFD, err error) {
+func (fd *netFD) accept() (*netFD, error) {
 	newm, err := fd.pfd.Accept()
 	if err != nil {
 		return nil, err
 	}
-	netfd = newFD(newm.(*zxsocket.Socket), fd.family, fd.sotype, fd.net)
-	if err = netfd.init(); err != nil {
+	netfd := newFD(newm, fd.family, fd.sotype, fd.net)
+	if err := netfd.init(); err != nil {
 		fd.Close()
 		return nil, err
 	}
@@ -113,11 +113,18 @@ func (fd *netFD) accept() (netfd *netFD, err error) {
 	return netfd, nil
 }
 
-func (fd *netFD) asAddr(ipAddr mxnet.Addr, port uint16, err error) sockaddr {
+func (fd *netFD) asAddr(code int16, b []byte, err error) sockaddr {
 	if err != nil {
 		return nil
 	}
-	ip := IP(ipAddr)
+	if code != 0 {
+		return nil
+	}
+	addr, port, err := mxnet.DecodeSockaddr(b)
+	if err != nil {
+		return nil
+	}
+	ip := IP(addr)
 	if isZeros(ip) && port == 0 {
 		return nil
 	}
@@ -131,8 +138,8 @@ func (fd *netFD) asAddr(ipAddr mxnet.Addr, port uint16, err error) sockaddr {
 }
 
 func (fd *netFD) setAddr() {
-	fd.laddr = fd.asAddr(fd.sock.SockName())
-	fd.raddr = fd.asAddr(fd.sock.PeerName())
+	fd.laddr = fd.asAddr(fd.sock.GetSockName())
+	fd.raddr = fd.asAddr(fd.sock.GetPeerName())
 	runtime.SetFinalizer(fd, (*netFD).Close)
 }
 

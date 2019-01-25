@@ -1052,10 +1052,10 @@ func (u *TableWithStringAndVector) ClearBaz() {
 }
 
 const (
-	Test1EchoOrdinal        uint32 = 10
-	Test1EchoGenOrdinal     uint32 = 1246312959
-	Test1SurpriseOrdinal    uint32 = 11
-	Test1SurpriseGenOrdinal uint32 = 1272344178
+	Test1EchoOrdinal        uint32 = 1246312959
+	Test1EchoGenOrdinal     uint32 = 10
+	Test1SurpriseOrdinal    uint32 = 1272344178
+	Test1SurpriseGenOrdinal uint32 = 11
 )
 
 type Test1EchoRequest struct {

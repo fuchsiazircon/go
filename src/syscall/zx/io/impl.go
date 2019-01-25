@@ -897,8 +897,6 @@ const (
 	FileGetFlagsGenOrdinal  uint32 = 1679205366
 	FileSetFlagsOrdinal     uint32 = 1059310710
 	FileSetFlagsGenOrdinal  uint32 = 1059310710
-	FileGetVmoOrdinal       uint32 = 2001324484
-	FileGetVmoGenOrdinal    uint32 = 2001324484
 	FileGetBufferOrdinal    uint32 = 1958938995
 	FileGetBufferGenOrdinal uint32 = 1958938995
 )
@@ -1546,49 +1544,6 @@ func (_ *FileSetFlagsResponse) InlineSize() int {
 	return 8
 }
 
-type FileGetVmoRequest struct {
-	_     struct{} `fidl2:"s,8,0"`
-	Flags uint32
-}
-
-var _mFileGetVmoRequest = _bindings.CreateLazyMarshaler(FileGetVmoRequest{})
-
-func (msg *FileGetVmoRequest) Marshaler() _bindings.Marshaler {
-	return _mFileGetVmoRequest
-}
-
-// Implements Payload.
-func (_ *FileGetVmoRequest) InlineAlignment() int {
-	return 0
-}
-
-// Implements Payload.
-func (_ *FileGetVmoRequest) InlineSize() int {
-	return 8
-}
-
-type FileGetVmoResponse struct {
-	_   struct{} `fidl2:"s,8,0"`
-	S   int32
-	Vmo _zx.VMO `fidl:"*" fidl2:"1"`
-}
-
-var _mFileGetVmoResponse = _bindings.CreateLazyMarshaler(FileGetVmoResponse{})
-
-func (msg *FileGetVmoResponse) Marshaler() _bindings.Marshaler {
-	return _mFileGetVmoResponse
-}
-
-// Implements Payload.
-func (_ *FileGetVmoResponse) InlineAlignment() int {
-	return 0
-}
-
-// Implements Payload.
-func (_ *FileGetVmoResponse) InlineSize() int {
-	return 8
-}
-
 type FileGetBufferRequest struct {
 	_     struct{} `fidl2:"s,8,0"`
 	Flags uint32
@@ -1772,15 +1727,6 @@ func (p *FileInterface) SetFlags(flags uint32) (int32, error) {
 	return resp_.S, err
 }
 
-func (p *FileInterface) GetVmo(flags uint32) (int32, _zx.VMO, error) {
-	req_ := FileGetVmoRequest{
-		Flags: flags,
-	}
-	resp_ := FileGetVmoResponse{}
-	err := ((*_bindings.ChannelProxy)(p)).Call(FileGetVmoOrdinal, &req_, &resp_)
-	return resp_.S, resp_.Vmo, err
-}
-
 func (p *FileInterface) GetBuffer(flags uint32) (int32, *fuchsiamem.Buffer, error) {
 	req_ := FileGetBufferRequest{
 		Flags: flags,
@@ -1806,7 +1752,6 @@ type File interface {
 	Truncate(length uint64) (int32, error)
 	GetFlags() (int32, uint32, error)
 	SetFlags(flags uint32) (int32, error)
-	GetVmo(flags uint32) (int32, _zx.VMO, error)
 	GetBuffer(flags uint32) (int32, *fuchsiamem.Buffer, error)
 }
 
@@ -1966,16 +1911,6 @@ func (s *FileStub) Dispatch(ord uint32, b_ []byte, h_ []_zx.Handle) (_bindings.P
 		out_ := FileSetFlagsResponse{}
 		s, err_ := s.Impl.SetFlags(in_.Flags)
 		out_.S = s
-		return &out_, err_
-	case FileGetVmoOrdinal:
-		in_ := FileGetVmoRequest{}
-		if err_ := _bindings.Unmarshal(b_, h_, &in_); err_ != nil {
-			return nil, err_
-		}
-		out_ := FileGetVmoResponse{}
-		s, vmo, err_ := s.Impl.GetVmo(in_.Flags)
-		out_.S = s
-		out_.Vmo = vmo
 		return &out_, err_
 	case FileGetBufferOrdinal:
 		in_ := FileGetBufferRequest{}

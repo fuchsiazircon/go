@@ -25,10 +25,6 @@ package mxnet
 //		_ = C.struct_addrinfo{}
 //		_ = C.struct_sockaddr_in{}
 //		_ = C.struct_sockaddr_in6{}
-//		_ = C.struct_mxrio_gai_req{}
-//		_ = C.struct_mxrio_gai_reply{}
-//		_ = C.struct_mxrio_sockaddr_reply{}
-//		_ = C.struct_mxrio_sockopt_req_reply{}
 //		_ = C.struct_fdio_socket_msg{}
 //		_ = C.AF_INET
 //		_ = C.AF_INET6
@@ -76,39 +72,6 @@ type c_addrinfo struct {
 	ai_addr      uintptr // *c_sockaddr
 	ai_canonname uintptr // *int8
 	ai_next      uintptr // *c_addrinfo
-}
-
-type c_mxrio_gai_reply struct {
-	res [MXRIO_GAI_REPLY_MAX]struct {
-		ai   c_addrinfo
-		addr c_sockaddr_storage
-	}
-	nres   int32
-	retval int32
-}
-
-type c_mxrio_gai_req struct {
-	node_is_null    uint8
-	service_is_null uint8
-	hints_is_null   uint8
-	reserved        uint8
-	reserved2       uint32
-	node            [MXRIO_GAI_REQ_NODE_MAXLEN]uint8
-	service         [MXRIO_GAI_REQ_SERVICE_MAXLEN]uint8
-	hints           c_addrinfo
-}
-
-type c_mxrio_sockaddr_reply struct {
-	addr c_sockaddr_storage
-	len  c_socklen
-	_    [4]byte
-}
-
-type c_mxrio_sockopt_req_reply struct {
-	level   int32
-	optname int32
-	optval  [8]uint8
-	optlen  c_socklen
 }
 
 type c_sockaddr struct {

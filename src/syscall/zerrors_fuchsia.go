@@ -5,6 +5,11 @@
 package syscall
 
 const (
+	EAGAIN      = 11
+	EINPROGRESS = 115
+)
+
+const (
 	SOCK_STREAM = 1
 	SOCK_DGRAM  = 2
 	SOCK_RAW    = 3
