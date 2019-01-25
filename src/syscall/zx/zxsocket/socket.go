@@ -8,49 +8,39 @@ package zxsocket
 
 import (
 	"io"
+	"syscall"
 	"syscall/zx"
 	"syscall/zx/fdio"
 	fidlIo "syscall/zx/io"
+	"syscall/zx/mxerror"
 	"syscall/zx/mxnet"
+	"syscall/zx/net"
 	"syscall/zx/zxwait"
 )
 
-// Status extracts an zx.Status from an error. This is duplicated from syscall/zx/merror,
-// but we can't import that directly because it causes an import loop.
-func status(err error) zx.Status {
-	if err == nil {
-		return zx.ErrOk
-	}
-	if s, hasStatus := err.(zx.Error); hasStatus {
-		return s.Status
-	}
-	return zx.ErrInternal
-}
-
 // Socket is an fdio.FDIO socket.
 type Socket struct {
-	socket zx.Socket
+	net.SocketControlInterface
 
 	dgram bool
 	flags uint32
 }
 
-// Socket flags
-const (
-	SocketFlagsDidListen = 1 << iota // zxsocket._DID_LISTEN
-)
-
 func NewSocket(s zx.Socket) *Socket {
-	return &Socket{socket: s}
+	return &Socket{
+		SocketControlInterface: net.SocketControlInterface{
+			Socket: s,
+		},
+	}
 }
 
 func (s *Socket) Wait(signals zx.Signals, timeout zx.Time) (observed zx.Signals, err error) {
-	return zxwait.Wait(zx.Handle(s.socket), signals, timeout)
+	return zxwait.Wait(zx.Handle(s.Socket), signals, timeout)
 }
 
 // Handles returns the underlying handles for this Socket.
 func (s *Socket) Handles() []zx.Handle {
-	return []zx.Handle{zx.Handle(s.socket)}
+	return []zx.Handle{zx.Handle(s.Socket)}
 }
 
 // Clone makes a clone of the object.
@@ -60,20 +50,18 @@ func (s *Socket) Clone() (fdio.FDIO, error) {
 
 // Close closes the object.
 func (s *Socket) Close() error {
-	if s.socket == 0 {
+	if s.Socket == zx.Socket(zx.HandleInvalid) {
 		return nil
 	}
-	var msg Msg
-	msg.SetOp(OpClose)
-
-	_, err := s.txn(&msg)
-
-	s.socket.Close()
-	s.socket = 0
-
-	if err != nil {
+	if code, err := s.SocketControlInterface.Close(); err != nil {
 		return err
+	} else if code != 0 {
+		return syscall.Errno(code)
 	}
+
+	s.Socket.Close()
+	s.Socket = zx.Socket(zx.HandleInvalid)
+
 	return nil
 }
 
@@ -94,7 +82,6 @@ func (s *Socket) SetAttr(flags uint32, attr fidlIo.NodeAttributes) error {
 
 // Ioctl implements fdio.FDIO for Socket.
 func (s *Socket) Ioctl(op uint32, max uint64, in []byte, _ []zx.Handle) ([]byte, []zx.Handle, error) {
-	var msg Msg
 	if len(in) > fdio.IoctlMaxInput {
 		return nil, nil, zx.Error{Status: zx.ErrInvalidArgs, Text: "zxsocket.Ioctl"}
 	}
@@ -102,21 +89,14 @@ func (s *Socket) Ioctl(op uint32, max uint64, in []byte, _ []zx.Handle) ([]byte,
 	if fdio.IoctlKind(op) != fdio.IoctlKindDefault {
 		return nil, nil, zx.Error{Status: zx.ErrNotSupported, Text: "zxsocket.Ioctl"}
 	}
-
-	out := make([]byte, MessageSizeMax)
-	msg.SetOp(OpIoctl)
-	msg.Datalen = uint32(len(in))
-	msg.Arg = int32(len(out))
-	msg.SetIoctlOp(op)
-	copy(msg.Data[:], in)
-
-	_, err := s.txn(&msg)
+	code, out, err := s.SocketControlInterface.Ioctl(int16(op), in)
 	if err != nil {
 		return nil, nil, err
 	}
-
-	copy(out, msg.Data[:msg.Datalen])
-	return out[:msg.Datalen], nil, nil
+	if code != 0 {
+		return nil, nil, syscall.Errno(code)
+	}
+	return out, nil, nil
 }
 
 // Read implements fdio.FDIO for Socket.
@@ -128,15 +108,15 @@ func (s *Socket) Read(data []byte) (n int, err error) {
 	}
 	// c.f. mxsio_read_stream in zircon/system/ulib/fdio/remoteio.c
 	for {
-		n, err = s.socket.Read(data, 0)
-		switch status(err) {
+		n, err = s.Socket.Read(data, 0)
+		switch mxerror.Status(err) {
 		case zx.ErrOk:
 			return n, nil
 		case zx.ErrPeerClosed:
 			return 0, io.EOF
 		case zx.ErrShouldWait:
 			obs, err := s.Wait(zx.SignalSocketReadable|zx.SignalSocketPeerClosed, zx.TimensecInfinite)
-			switch status(err) {
+			switch mxerror.Status(err) {
 			case zx.ErrOk:
 				switch {
 				case obs&zx.SignalSocketReadable != 0:
@@ -170,10 +150,10 @@ func (s *Socket) Write(data []byte) (int, error) {
 	// c.f. zxsio_write_stream
 	var total int
 	for {
-		n, err := s.socket.Write(data, 0)
+		n, err := s.Socket.Write(data, 0)
 		total += n
 
-		switch status(err) {
+		switch mxerror.Status(err) {
 		case zx.ErrOk:
 			return total, nil
 		case zx.ErrShouldWait:
@@ -258,8 +238,8 @@ func (s *Socket) RecvMsg(maxLen int) (b []byte, flags int, addr string, port uin
 
 func (s *Socket) recvMsg(data []byte) (int, error) {
 	for {
-		n, err := s.socket.Read(data, 0)
-		switch status(err) {
+		n, err := s.Socket.Read(data, 0)
+		switch mxerror.Status(err) {
 		case zx.ErrOk:
 			return n, err
 		case zx.ErrShouldWait:
@@ -293,8 +273,8 @@ func (s *Socket) SendMsg(b []byte, addr string, port uint16) (int, error) {
 	copy(data[mxnet.SockmsgHdrLen:], b)
 
 	for {
-		n, err := s.socket.Write(data, 0)
-		switch status(err) {
+		n, err := s.Socket.Write(data, 0)
+		switch mxerror.Status(err) {
 		case zx.ErrOk:
 			return len(b), nil
 		case zx.ErrShouldWait:
@@ -332,7 +312,7 @@ func ReadControl(s zx.Socket, data []byte) (n int, err error) {
 	// c.f. zxsocket._read_control in zircon/system/ulib/fdio/remoteio.c
 	for {
 		n, err = s.Read(data, zx.SocketControl)
-		switch status(err) {
+		switch mxerror.Status(err) {
 		case zx.ErrOk:
 			return n, nil
 		case zx.ErrPeerClosed:
@@ -343,7 +323,7 @@ func ReadControl(s zx.Socket, data []byte) (n int, err error) {
 				zx.SignalSocketControlReadable|zx.SignalSocketPeerClosed,
 				zx.TimensecInfinite,
 			)
-			switch status(err) {
+			switch mxerror.Status(err) {
 			case zx.ErrOk:
 				switch {
 				case obs&zx.SignalSocketControlReadable != 0:
@@ -366,7 +346,7 @@ func WriteControl(s zx.Socket, data []byte) (int, error) {
 	// c.f. zxsocket._write_control
 	for {
 		n, err := s.Write(data, zx.SocketControl)
-		switch status(err) {
+		switch mxerror.Status(err) {
 		case zx.ErrOk:
 			return n, nil
 		case zx.ErrShouldWait:

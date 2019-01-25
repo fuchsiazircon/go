@@ -8,7 +8,9 @@ import (
 	"io"
 	"sync/atomic"
 	"syscall"
-	"syscall/zx/fdio"
+	"syscall/zx"
+	"syscall/zx/mxnet"
+	"syscall/zx/zxsocket"
 	"unsafe"
 )
 
@@ -198,7 +200,7 @@ func (fd *FD) Pwrite(p []byte, off int64) (int, error) {
 }
 
 // Accept wraps the accept network call.
-func (fd *FD) Accept() (newm fdio.FDIO, err error) {
+func (fd *FD) Accept() (*zxsocket.Socket, error) {
 	if err := fd.readLock(); err != nil {
 		return nil, err
 	}
@@ -208,7 +210,36 @@ func (fd *FD) Accept() (newm fdio.FDIO, err error) {
 		return nil, err
 	}
 
-	return syscall.Accept(fd.Sysfd)
+	if s, ok := syscall.FDIOForFD(fd.Sysfd).(*zxsocket.Socket); ok {
+		code, err := s.Accept(0)
+		if code == syscall.EAGAIN {
+			// TODO: non-blocking support, pass this to the poller
+			obs, err := s.Wait(mxnet.MXSIO_SIGNAL_INCOMING|zx.SignalSocketPeerClosed, zx.TimensecInfinite)
+			if err != nil {
+				return nil, err
+			}
+			if obs&zx.SignalSocketPeerClosed != 0 {
+				return nil, zx.Error{Status: zx.ErrPeerClosed, Text: "zxsocket"}
+			}
+			if obs&mxnet.MXSIO_SIGNAL_INCOMING != 0 {
+				code, err = s.Accept(0)
+			} else {
+				panic("unreachable")
+			}
+		}
+		if err != nil {
+			return nil, err
+		}
+		if code != 0 {
+			return nil, syscall.Errno(code)
+		}
+		var h zx.Handle
+		if err := s.Socket.Accept(&h); err != nil {
+			return nil, err
+		}
+		return zxsocket.NewSocket(zx.Socket(h)), nil
+	}
+	return nil, syscall.EBADF
 }
 
 // Seek wraps syscall.Seek.
