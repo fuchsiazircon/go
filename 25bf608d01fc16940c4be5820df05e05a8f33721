@@ -1,0 +1,112 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "53129c2a_7fa7c52c",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 8,
+      "author": {
+        "id": 18697
+      },
+      "writtenOn": "2019-01-30T23:22:27Z",
+      "side": 1,
+      "message": "Should probably mention that you inlined some stuff from zxsocket/client.go into src/net and src/internal/poll/fd_fuchsia.go and regenerated some checked-in bindings.\n\nThe CL was pretty easy to review once I figured that out.",
+      "revId": "25bf608d01fc16940c4be5820df05e05a8f33721",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5b5bba1e_b44ce4f7",
+        "filename": "src/internal/poll/fd_fuchsia.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 18697
+      },
+      "writtenOn": "2019-01-30T23:22:27Z",
+      "side": 1,
+      "message": "Changes in this file aren\u0027t all necessarily due to FIDL socket control, right? They\u0027re due to a behavior change in the garnet CL this depends on?\n\ns.socket.Accept now might return ErrShouldWait (and there are other changes).\nWe should make that clear in the commit message.",
+      "revId": "25bf608d01fc16940c4be5820df05e05a8f33721",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "427919a4_4411c6bc",
+        "filename": "src/internal/poll/fd_fuchsia.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 216,
+      "author": {
+        "id": 18697
+      },
+      "writtenOn": "2019-01-30T23:22:27Z",
+      "side": 1,
+      "message": "Bug #",
+      "range": {
+        "startLine": 216,
+        "startChar": 6,
+        "endLine": 216,
+        "endChar": 10
+      },
+      "revId": "25bf608d01fc16940c4be5820df05e05a8f33721",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e2ef56a9_200ebc8a",
+        "filename": "src/syscall/zerrors_fuchsia.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 18697
+      },
+      "writtenOn": "2019-01-30T23:22:27Z",
+      "side": 1,
+      "message": "Note where these are duplicated from; if we have ifchange-thenchange support that would be ideal.",
+      "revId": "25bf608d01fc16940c4be5820df05e05a8f33721",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9e661ca2_402c9384",
+        "filename": "src/syscall/zx/io/impl.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 18697
+      },
+      "writtenOn": "2019-01-30T23:22:27Z",
+      "side": 1,
+      "message": "Maybe comment the CL desc with something of the form \"also regen zxio and other bindings, which results in dead code getting deleted\"",
+      "revId": "25bf608d01fc16940c4be5820df05e05a8f33721",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4ed1f3f6_02ef7d31",
+        "filename": "src/syscall/zx/net/impl.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 18697
+      },
+      "writtenOn": "2019-01-30T23:22:27Z",
+      "side": 1,
+      "message": "(not reviewing generated code)",
+      "revId": "25bf608d01fc16940c4be5820df05e05a8f33721",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    }
+  ]
+}
