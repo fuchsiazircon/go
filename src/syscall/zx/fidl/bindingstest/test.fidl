@@ -216,6 +216,34 @@ struct TestTableWithStringAndVector {
     TableWithStringAndVector table;
 };
 
+struct Int64Struct {
+    int64 x;
+};
+
+union SimpleUnion {
+    int32 i32;
+    int64 i64;
+    Int64Struct s;
+    Int64Struct? os;
+    string str;
+};
+
+xunion SampleXUnion {
+    uint32 u;
+    SimpleUnion su;
+    SimpleTable st;
+};
+
+struct TestSampleXUnion {
+    SampleXUnion value;
+};
+
+struct TestXUnionContainer {
+    string before;
+    SampleXUnion? xu;
+    string after;
+};
+
 // examples from fuchsia world.
 
 const uint64 kMaxBuf = 8192;

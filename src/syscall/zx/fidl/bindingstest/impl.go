@@ -728,6 +728,71 @@ func (_ *TestTableWithStringAndVector) InlineSize() int {
 	return 16
 }
 
+type Int64Struct struct {
+	_ struct{} `fidl2:"s,8,8"`
+	X int64
+}
+
+var _mInt64Struct = _bindings.CreateLazyMarshaler(Int64Struct{})
+
+func (msg *Int64Struct) Marshaler() _bindings.Marshaler {
+	return _mInt64Struct
+}
+
+// Implements Payload.
+func (_ *Int64Struct) InlineAlignment() int {
+	return 8
+}
+
+// Implements Payload.
+func (_ *Int64Struct) InlineSize() int {
+	return 8
+}
+
+type TestSampleXUnion struct {
+	_     struct{} `fidl2:"s,24,8"`
+	Value SampleXUnion
+}
+
+var _mTestSampleXUnion = _bindings.CreateLazyMarshaler(TestSampleXUnion{})
+
+func (msg *TestSampleXUnion) Marshaler() _bindings.Marshaler {
+	return _mTestSampleXUnion
+}
+
+// Implements Payload.
+func (_ *TestSampleXUnion) InlineAlignment() int {
+	return 8
+}
+
+// Implements Payload.
+func (_ *TestSampleXUnion) InlineSize() int {
+	return 24
+}
+
+type TestXUnionContainer struct {
+	_      struct{} `fidl2:"s,40,8"`
+	Before string
+	Xu     *SampleXUnion
+	After  string
+}
+
+var _mTestXUnionContainer = _bindings.CreateLazyMarshaler(TestXUnionContainer{})
+
+func (msg *TestXUnionContainer) Marshaler() _bindings.Marshaler {
+	return _mTestXUnionContainer
+}
+
+// Implements Payload.
+func (_ *TestXUnionContainer) InlineAlignment() int {
+	return 8
+}
+
+// Implements Payload.
+func (_ *TestXUnionContainer) InlineSize() int {
+	return 40
+}
+
 type TestFuchsiaIoReadAtResponse struct {
 	_    struct{} `fidl2:"s,24,8"`
 	S    int32
@@ -822,6 +887,99 @@ func (u *Union1) SetC(c *TestSimple) {
 func (u *Union1) SetD(d float32) {
 	u.Union1Tag = Union1D
 	u.D = d
+}
+
+type SimpleUnionTag uint32
+
+const (
+	_ SimpleUnionTag = iota
+	SimpleUnionI32
+	SimpleUnionI64
+	SimpleUnionS
+	SimpleUnionOs
+	SimpleUnionStr
+)
+
+type SimpleUnion struct {
+	SimpleUnionTag `fidl:"tag" fidl2:"u,24,8"`
+	I32            int32
+	I64            int64
+	S              Int64Struct
+	Os             *Int64Struct
+	Str            string
+}
+
+// Implements Payload.
+func (_ *SimpleUnion) InlineAlignment() int {
+	return 8
+}
+
+// Implements Payload.
+func (_ *SimpleUnion) InlineSize() int {
+	return 24
+}
+
+func (u *SimpleUnion) Which() SimpleUnionTag {
+	return u.SimpleUnionTag
+}
+
+func (u *SimpleUnion) SetI32(i32 int32) {
+	u.SimpleUnionTag = SimpleUnionI32
+	u.I32 = i32
+}
+
+func (u *SimpleUnion) SetI64(i64 int64) {
+	u.SimpleUnionTag = SimpleUnionI64
+	u.I64 = i64
+}
+
+func (u *SimpleUnion) SetS(s Int64Struct) {
+	u.SimpleUnionTag = SimpleUnionS
+	u.S = s
+}
+
+func (u *SimpleUnion) SetOs(os *Int64Struct) {
+	u.SimpleUnionTag = SimpleUnionOs
+	u.Os = os
+}
+
+func (u *SimpleUnion) SetStr(str string) {
+	u.SimpleUnionTag = SimpleUnionStr
+	u.Str = str
+}
+
+type SampleXUnionTag uint32
+
+const (
+	SampleXUnionU  = 2039012153
+	SampleXUnionSu = 1050654350
+	SampleXUnionSt = 1086116147
+)
+
+type SampleXUnion struct {
+	SampleXUnionTag `fidl2:"x,24,8"`
+	U               uint32
+	Su              SimpleUnion
+	St              SimpleTable
+}
+
+func (xu SampleXUnion) Which() SampleXUnionTag {
+	return xu.SampleXUnionTag
+}
+
+func (xu *SampleXUnion) SetU(u uint32) {
+	xu.SampleXUnionTag = SampleXUnionU
+	xu.U = u
+}
+
+func (xu *SampleXUnion) SetSu(su SimpleUnion) {
+	xu.SampleXUnionTag = SampleXUnionSu
+	xu.Su = su
+}
+
+func (xu *SampleXUnion) SetSt(st SimpleTable) {
+	xu.SampleXUnionTag = SampleXUnionSt
+	xu.St = st
 }
 
 type SimpleTable struct {
@@ -1052,10 +1210,10 @@ func (u *TableWithStringAndVector) ClearBaz() {
 }
 
 const (
-	Test1EchoOrdinal        uint32 = 10
-	Test1EchoGenOrdinal     uint32 = 1246312959
-	Test1SurpriseOrdinal    uint32 = 11
-	Test1SurpriseGenOrdinal uint32 = 1272344178
+	Test1EchoOrdinal        uint32 = 1246312959
+	Test1EchoGenOrdinal     uint32 = 10
+	Test1SurpriseOrdinal    uint32 = 1272344178
+	Test1SurpriseGenOrdinal uint32 = 11
 )
 
 type Test1EchoRequest struct {

@@ -48,6 +48,7 @@ const (
 	aStruct
 	aUnion
 	aTable
+	aXUnion
 )
 
 // whichStructKind returns the kind of FIDL type this golang type represents.
@@ -60,9 +61,15 @@ func whichStructKind(t reflect.Type) structKind {
 	if t.Kind() == reflect.Struct && t.NumField() > 1 && t.Field(0).Tag.Get("fidl") == "tag" {
 		return aUnion
 	}
-	// We place a marker "t,..." on tables in the first field of the struct.
-	if t.Kind() == reflect.Struct && t.NumField() > 1 && strings.HasPrefix(t.Field(0).Tag.Get("fidl2"), "t") {
-		return aTable
+	if t.Kind() == reflect.Struct && t.NumField() >= 1 {
+		// We place a marker "x,..." on xunion in the first field of the struct.
+		if strings.HasPrefix(t.Field(0).Tag.Get("fidl2"), "x") {
+			return aXUnion
+		}
+		// We place a marker "t,..." on tables in the first field of the struct.
+		if strings.HasPrefix(t.Field(0).Tag.Get("fidl2"), "t") {
+			return aTable
+		}
 	}
 	return aStruct
 }
@@ -322,7 +329,9 @@ func (e *encoder) marshalStructOrUnionInline(t reflect.Type, v reflect.Value) er
 	case aStruct:
 		err = e.marshalStructFields(t, v)
 	case aTable:
-		err = e.marshalTable(t, v)
+		err = e.marshalWithNew(t, v)
+	case aXUnion:
+		err = e.marshalWithNew(t, v)
 	}
 	if err != nil {
 		return err
@@ -356,7 +365,9 @@ func (e *encoder) marshalStructOrUnionPointer(t reflect.Type, v reflect.Value) e
 	case aStruct:
 		err = e.marshalStructFields(et, ev)
 	case aTable:
-		err = e.marshalTable(et, ev)
+		err = e.marshalWithNew(et, ev)
+	case aXUnion:
+		err = e.marshalWithNew(et, ev)
 	}
 	if err != nil {
 		return err
@@ -441,7 +452,7 @@ func (e *encoder) marshalUnion(t reflect.Type, v reflect.Value, alignment int) e
 	return nil
 }
 
-func (e *encoder) marshalTable(t reflect.Type, v reflect.Value) error {
+func (e *encoder) marshalWithNew(t reflect.Type, v reflect.Value) error {
 	m, err := createMarshaler(t)
 	if err != nil {
 		return err
@@ -733,7 +744,9 @@ func (d *decoder) unmarshalStructOrUnionInline(t reflect.Type, v reflect.Value) 
 	case aStruct:
 		err = d.unmarshalStructFields(t, v)
 	case aTable:
-		err = d.unmarshalTable(t, v)
+		err = d.unmarshalWithNew(t, v)
+	case aXUnion:
+		err = d.unmarshalWithNew(t, v)
 	}
 	if err != nil {
 		return err
@@ -775,7 +788,9 @@ func (d *decoder) unmarshalStructOrUnionPointer(t reflect.Type, v reflect.Value)
 	case aStruct:
 		err = d.unmarshalStructFields(et, ev)
 	case aTable:
-		err = d.unmarshalTable(et, ev)
+		err = d.unmarshalWithNew(et, ev)
+	case aXUnion:
+		err = d.unmarshalWithNew(et, ev)
 	}
 	if err != nil {
 		return err
@@ -872,7 +887,7 @@ func (d *decoder) unmarshalUnion(t reflect.Type, v reflect.Value, alignment int)
 	return nil
 }
 
-func (d *decoder) unmarshalTable(t reflect.Type, v reflect.Value) error {
+func (d *decoder) unmarshalWithNew(t reflect.Type, v reflect.Value) error {
 	m, err := createMarshaler(t)
 	if err != nil {
 		return err
