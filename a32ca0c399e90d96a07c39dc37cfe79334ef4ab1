@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "589eb5e2_3023d2df",
+        "filename": "src/syscall/zx/fidl/fidl_test/encoding_new_test.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 641,
+      "author": {
+        "id": 17380
+      },
+      "writtenOn": "2019-02-01T02:16:15Z",
+      "side": 1,
+      "message": "Since there\u0027s no presence indicator (because there\u0027s no variant) how can an optional union that is none be distinguished from a non-variants empty union? (or is this just not something we\u0027re worried about since it\u0027s a bizarre edge case ;) )\n\nIn Rust, it isn\u0027t even possible for me to write this test since you can\u0027t construct a union with no value (and, fwiw, I\u0027d expect this to be an error in C/C++/Dart as well-- it certainly seems like a bug to encode a union without setting a variant)",
+      "revId": "a32ca0c399e90d96a07c39dc37cfe79334ef4ab1",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    }
+  ]
+}
