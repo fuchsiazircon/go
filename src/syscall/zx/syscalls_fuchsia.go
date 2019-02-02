@@ -111,14 +111,6 @@ func Sys_object_set_property(handle Handle, property uint32, value unsafe.Pointe
 
 //go:noescape
 //go:nosplit
-func Sys_object_set_cookie(handle Handle, scope Handle, cookie uint64) Status
-
-//go:noescape
-//go:nosplit
-func Sys_object_get_cookie(handle Handle, scope Handle, cookie *uint64) Status
-
-//go:noescape
-//go:nosplit
 func Sys_object_get_info(handle Handle, topic uint32, buffer unsafe.Pointer, buffer_size uint, actual *uint, avail *uint) Status
 
 //go:noescape

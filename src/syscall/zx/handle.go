@@ -166,21 +166,6 @@ func (h *Handle) SignalPeer(clearMask, setMask Signals) error {
 	return nil
 }
 
-func (h *Handle) SetCookie(scope Handle, cookie uint64) error {
-	if status := Sys_object_set_cookie(*h, scope, cookie); status != ErrOk {
-		return Error{Status: status, Text: "zx.Handle.SetCookie"}
-	}
-	return nil
-}
-
-func (h *Handle) GetCookie(scope Handle) (uint64, error) {
-	var cookie uint64
-	if status := Sys_object_get_cookie(*h, scope, &cookie); status != ErrOk {
-		return 0, Error{Status: status, Text: "zx.Handle.GetCookie"}
-	}
-	return cookie, nil
-}
-
 func (h *Handle) GetInfo(topic uint32, data []byte) (actual, avail uint, err error) {
 	dataBytes := uint(len(data))
 	var dataPtr unsafe.Pointer

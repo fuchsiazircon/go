@@ -106,14 +106,6 @@ TEXT ·Sys_object_get_property(SB),NOSPLIT,$0
 TEXT ·Sys_object_set_property(SB),NOSPLIT,$0
 	JMP runtime·vdsoCall_zx_object_set_property(SB)
 
-// func Sys_object_set_cookie(handle Handle, scope Handle, cookie uint64) Status
-TEXT ·Sys_object_set_cookie(SB),NOSPLIT,$0
-	JMP runtime·vdsoCall_zx_object_set_cookie(SB)
-
-// func Sys_object_get_cookie(handle Handle, scope Handle, cookie *uint64) Status
-TEXT ·Sys_object_get_cookie(SB),NOSPLIT,$0
-	JMP runtime·vdsoCall_zx_object_get_cookie(SB)
-
 // func Sys_object_get_info(handle Handle, topic uint32, buffer unsafe.Pointer, buffer_size uint, actual *uint, avail *uint) Status
 TEXT ·Sys_object_get_info(SB),NOSPLIT,$0
 	JMP runtime·vdsoCall_zx_object_get_info(SB)
