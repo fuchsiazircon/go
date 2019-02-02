@@ -372,13 +372,24 @@ func init() {
 		switch zx.StdioHandleTypes[i] {
 		case 0:
 			return nil, EINVAL
-		case fdio.HandleTypeRemote:
-			obj := (*fidlIo.NodeInterface)(&fidl.ChannelProxy{Channel: zx.Channel(zx.StdioHandles[i])})
-			return &fdio.File{Node: fdio.Node{obj}}, nil
-		case fdio.HandleTypeSocket:
-			return fdio.NewPipe(zx.Socket(zx.StdioHandles[i])), nil
-		case fdio.HandleTypeLogger:
-			return fdio.NewLogger(zx.Log(zx.StdioHandles[i])), nil
+		case fdio.HandleTypeRemote, fdio.HandleTypeSocket, fdio.HandleTypeLogger, fdio.HandleTypeFileDescriptor:
+			info, err := zx.StdioHandles[i].GetInfoHandleBasic()
+			if err != nil {
+				println("syscall: GetInfoHandleBasic failed", err);
+				return nil, EINVAL
+			}
+			switch info.Type {
+			case zx.ObjectTypeChannel:
+				obj := (*fidlIo.NodeInterface)(&fidl.ChannelProxy{Channel: zx.Channel(zx.StdioHandles[i])})
+				return &fdio.File{Node: fdio.Node{obj}}, nil
+			case zx.ObjectTypeSocket:
+				return fdio.NewPipe(zx.Socket(zx.StdioHandles[i])), nil
+			case zx.ObjectTypeLog:
+				return fdio.NewLogger(zx.Log(zx.StdioHandles[i])), nil
+			default:
+				println("syscall: unknown object type for stdio: ", info.Type)
+				return nil, EINVAL
+			}
 		default:
 			println("syscall: unknown handle type for stdio: " + itoa(zx.StdioHandleTypes[i]))
 			return nil, EINVAL
@@ -391,7 +402,7 @@ func init() {
 	}
 	stdout, err = initStdio(1)
 	if err != nil {
-		println("syscall: failed to create fdio stdiout: ", err.Error())
+		println("syscall: failed to create fdio stdout: ", err.Error())
 	}
 	stderr, err = initStdio(2)
 	if err != nil {

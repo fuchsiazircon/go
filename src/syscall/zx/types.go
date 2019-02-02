@@ -8,15 +8,16 @@ package zx
 
 import "unsafe"
 
-type Status int32   // zx_status_t
-type Handle uint32  // zx_handle_t
-type Clock uint32   // zx_clock_t,
-type Time int64     // zx_time_t, nanoseconds
-type Duration int64 // zx_duration_t, nanoseconds
-type Signals uint32 // zx_signals_t
-type Rights uint32  // zx_rights_t
-type Paddr uintptr  // zx_paddr_t
-type Vaddr uintptr  // zx_vaddr_t
+type Status int32      // zx_status_t
+type Handle uint32     // zx_handle_t
+type Clock uint32      // zx_clock_t,
+type Time int64        // zx_time_t, nanoseconds
+type Duration int64    // zx_duration_t, nanoseconds
+type Signals uint32    // zx_signals_t
+type Rights uint32     // zx_rights_t
+type Paddr uintptr     // zx_paddr_t
+type Vaddr uintptr     // zx_vaddr_t
+type ObjectType uint32 //zx_obj_type_t
 
 type WaitItem struct {
 	Handle  Handle
@@ -51,6 +52,14 @@ const (
 	ZX_RREC_SELF_GENERIC = 0
 	ZX_RREC_SELF_ROOT    = 1
 )
+
+type InfoHandleBasic struct {
+	Koid        uint64
+	Rights      Rights
+	Type        ObjectType
+	RelatedKoid uint64
+	Props       uint32
+} // zx_info_handle_basic_t
 
 type RrecSelf struct {
 	Type        uint16 // ZX_RREC_SELF
@@ -358,6 +367,38 @@ const (
 	ObjectInfoResourceChildren
 	ObjectInfoResourceRecords
 	ObjectInfoVMAR
+)
+
+const (
+	ObjectTypeNone = ObjectType(iota)
+	ObjectTypeProcess
+	ObjectTypeThread
+	ObjectTypeVmo
+	ObjectTypeChannel
+	ObjectTypeEvent
+	ObjectTypePort
+	_ // 7
+	_ // 8
+	ObjectTypeInterrupt
+	_ // 10
+	ObjectTypePciDevice
+	ObjectTypeLog
+	_ // 13
+	ObjectTypeSocket
+	ObjectTypeResource
+	ObjectTypeEventPair
+	ObjectTypeJob
+	ObjectTypeVmar
+	ObjectTypeFifo
+	ObjectTypeGuest
+	ObjectTypeVcpu
+	ObjectTypeTimer
+	ObjectTypeIommu
+	ObjectTypeBti
+	ObjectTypeProfile
+	ObjectTypePmt
+	ObjectTypeSuspendToken
+	ObjectTypePager
 )
 
 // Options for socket_create
