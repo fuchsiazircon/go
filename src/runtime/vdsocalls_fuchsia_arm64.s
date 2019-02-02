@@ -414,40 +414,6 @@ TEXT runtime·vdsoCall_zx_object_set_property(SB),NOSPLIT,$0-28
 	MOVD $0, m_vdsoSP(R21)
 	RET
 
-// func vdsoCall_zx_object_set_cookie(handle uint32, scope uint32, cookie uint64) int32
-TEXT runtime·vdsoCall_zx_object_set_cookie(SB),NOSPLIT,$0-20
-	GO_ARGS
-	NO_LOCAL_POINTERS
-	MOVD g_m(g), R21
-	MOVD LR, m_vdsoPC(R21)
-	MOVD RSP, R20
-	MOVD R20, m_vdsoSP(R21)
-	MOVW handle+0(FP), R0
-	MOVW scope+4(FP), R1
-	MOVD cookie+8(FP), R2
-	BL vdso_zx_object_set_cookie(SB)
-	MOVW R0, ret+16(FP)
-	MOVD g_m(g), R21
-	MOVD $0, m_vdsoSP(R21)
-	RET
-
-// func vdsoCall_zx_object_get_cookie(handle uint32, scope uint32, cookie unsafe.Pointer) int32
-TEXT runtime·vdsoCall_zx_object_get_cookie(SB),NOSPLIT,$0-20
-	GO_ARGS
-	NO_LOCAL_POINTERS
-	MOVD g_m(g), R21
-	MOVD LR, m_vdsoPC(R21)
-	MOVD RSP, R20
-	MOVD R20, m_vdsoSP(R21)
-	MOVW handle+0(FP), R0
-	MOVW scope+4(FP), R1
-	MOVD cookie+8(FP), R2
-	BL vdso_zx_object_get_cookie(SB)
-	MOVW R0, ret+16(FP)
-	MOVD g_m(g), R21
-	MOVD $0, m_vdsoSP(R21)
-	RET
-
 // func vdsoCall_zx_object_get_info(handle uint32, topic uint32, buffer unsafe.Pointer, buffer_size uint, actual unsafe.Pointer, avail unsafe.Pointer) int32
 TEXT runtime·vdsoCall_zx_object_get_info(SB),NOSPLIT,$0-44
 	GO_ARGS
