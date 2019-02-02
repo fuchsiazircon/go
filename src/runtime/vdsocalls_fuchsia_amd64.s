@@ -539,50 +539,6 @@ TEXT runtime·vdsoCall_zx_object_set_property(SB),NOSPLIT,$8-28
 	MOVQ $0, m_vdsoSP(R14)
 	RET
 
-// func vdsoCall_zx_object_set_cookie(handle uint32, scope uint32, cookie uint64) int32
-TEXT runtime·vdsoCall_zx_object_set_cookie(SB),NOSPLIT,$8-20
-	GO_ARGS
-	NO_LOCAL_POINTERS
-	get_tls(CX)
-	MOVQ g(CX), AX
-	MOVQ g_m(AX), R14
-	PUSHQ R14
-	MOVQ 24(SP), DX
-	MOVQ DX, m_vdsoPC(R14)
-	LEAQ 24(SP), DX
-	MOVQ DX, m_vdsoSP(R14)
-	MOVL handle+0(FP), DI
-	MOVL scope+4(FP), SI
-	MOVQ cookie+8(FP), DX
-	MOVQ vdso_zx_object_set_cookie(SB), AX
-	CALL AX
-	MOVL AX, ret+16(FP)
-	POPQ R14
-	MOVQ $0, m_vdsoSP(R14)
-	RET
-
-// func vdsoCall_zx_object_get_cookie(handle uint32, scope uint32, cookie unsafe.Pointer) int32
-TEXT runtime·vdsoCall_zx_object_get_cookie(SB),NOSPLIT,$8-20
-	GO_ARGS
-	NO_LOCAL_POINTERS
-	get_tls(CX)
-	MOVQ g(CX), AX
-	MOVQ g_m(AX), R14
-	PUSHQ R14
-	MOVQ 24(SP), DX
-	MOVQ DX, m_vdsoPC(R14)
-	LEAQ 24(SP), DX
-	MOVQ DX, m_vdsoSP(R14)
-	MOVL handle+0(FP), DI
-	MOVL scope+4(FP), SI
-	MOVQ cookie+8(FP), DX
-	MOVQ vdso_zx_object_get_cookie(SB), AX
-	CALL AX
-	MOVL AX, ret+16(FP)
-	POPQ R14
-	MOVQ $0, m_vdsoSP(R14)
-	RET
-
 // func vdsoCall_zx_object_get_info(handle uint32, topic uint32, buffer unsafe.Pointer, buffer_size uint, actual unsafe.Pointer, avail unsafe.Pointer) int32
 TEXT runtime·vdsoCall_zx_object_get_info(SB),NOSPLIT,$8-44
 	GO_ARGS

@@ -41,8 +41,6 @@ var vdsoSymbolKeys = []vdsoSymbolKey{
 	{"_zx_object_signal_peer", 0xe90c8694, &vdso_zx_object_signal_peer},
 	{"_zx_object_get_property", 0xd60c8aef, &vdso_zx_object_get_property},
 	{"_zx_object_set_property", 0x2174eb7b, &vdso_zx_object_set_property},
-	{"_zx_object_set_cookie", 0x4491210, &vdso_zx_object_set_cookie},
-	{"_zx_object_get_cookie", 0xd3ca4484, &vdso_zx_object_get_cookie},
 	{"_zx_object_get_info", 0x7582ddf6, &vdso_zx_object_get_info},
 	{"_zx_object_get_child", 0x256ecc2e, &vdso_zx_object_get_child},
 	{"_zx_object_set_profile", 0x7d1d2727, &vdso_zx_object_set_profile},
@@ -177,8 +175,6 @@ var vdsoSymbolKeys = []vdsoSymbolKey{
 //go:cgo_import_dynamic vdso_zx_object_signal_peer _zx_object_signal_peer
 //go:cgo_import_dynamic vdso_zx_object_get_property _zx_object_get_property
 //go:cgo_import_dynamic vdso_zx_object_set_property _zx_object_set_property
-//go:cgo_import_dynamic vdso_zx_object_set_cookie _zx_object_set_cookie
-//go:cgo_import_dynamic vdso_zx_object_get_cookie _zx_object_get_cookie
 //go:cgo_import_dynamic vdso_zx_object_get_info _zx_object_get_info
 //go:cgo_import_dynamic vdso_zx_object_get_child _zx_object_get_child
 //go:cgo_import_dynamic vdso_zx_object_set_profile _zx_object_set_profile
@@ -312,8 +308,6 @@ var vdsoSymbolKeys = []vdsoSymbolKey{
 //go:linkname vdso_zx_object_signal_peer vdso_zx_object_signal_peer
 //go:linkname vdso_zx_object_get_property vdso_zx_object_get_property
 //go:linkname vdso_zx_object_set_property vdso_zx_object_set_property
-//go:linkname vdso_zx_object_set_cookie vdso_zx_object_set_cookie
-//go:linkname vdso_zx_object_get_cookie vdso_zx_object_get_cookie
 //go:linkname vdso_zx_object_get_info vdso_zx_object_get_info
 //go:linkname vdso_zx_object_get_child vdso_zx_object_get_child
 //go:linkname vdso_zx_object_set_profile vdso_zx_object_set_profile
@@ -521,14 +515,6 @@ func vdsoCall_zx_object_get_property(handle uint32, property uint32, value unsaf
 //go:noescape
 //go:nosplit
 func vdsoCall_zx_object_set_property(handle uint32, property uint32, value unsafe.Pointer, value_size uint) int32
-
-//go:noescape
-//go:nosplit
-func vdsoCall_zx_object_set_cookie(handle uint32, scope uint32, cookie uint64) int32
-
-//go:noescape
-//go:nosplit
-func vdsoCall_zx_object_get_cookie(handle uint32, scope uint32, cookie unsafe.Pointer) int32
 
 //go:noescape
 //go:nosplit
@@ -984,8 +970,6 @@ var (
 	vdso_zx_object_signal_peer                  uintptr
 	vdso_zx_object_get_property                 uintptr
 	vdso_zx_object_set_property                 uintptr
-	vdso_zx_object_set_cookie                   uintptr
-	vdso_zx_object_get_cookie                   uintptr
 	vdso_zx_object_get_info                     uintptr
 	vdso_zx_object_get_child                    uintptr
 	vdso_zx_object_set_profile                  uintptr
