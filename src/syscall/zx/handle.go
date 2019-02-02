@@ -181,6 +181,21 @@ func (h *Handle) GetCookie(scope Handle) (uint64, error) {
 	return cookie, nil
 }
 
+func (h *Handle) GetInfo(topic uint32, data []byte) (actual, avail uint, err error) {
+	actual = 0
+	avail = 0
+	err = nil
+	dataBytes := uint(len(data))
+	var dataPtr unsafe.Pointer
+	if (dataBytes > 0) {
+		dataPtr = unsafe.Pointer(&data[0])
+	}
+	if status := Sys_object_get_info(*h, topic, dataPtr, dataBytes, &actual, &avail); status != ErrOk {
+		err = Error{Status: status, Text: "zx.Handle.GetInfo"}
+	}
+	return
+}
+
 func (h *Handle) GetProperty(property uint32, data []byte) error {
 	var numBytes = uint(len(data))
 	var dataPtr unsafe.Pointer
