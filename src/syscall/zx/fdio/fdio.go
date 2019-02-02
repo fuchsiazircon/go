@@ -74,7 +74,8 @@ const (
 )
 
 const (
-	HandleTypeRemote = 0x32
-	HandleTypeLogger = 0x35
-	HandleTypeSocket = 0x36
+	HandleTypeFileDescriptor = 0x30
+	HandleTypeRemote         = 0x32
+	HandleTypeLogger         = 0x35
+	HandleTypeSocket         = 0x36
 )
