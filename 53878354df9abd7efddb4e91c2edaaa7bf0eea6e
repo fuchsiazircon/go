@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "7eb28f2d_5bae0159",
+        "filename": "src/syscall/zx/handle.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 187,
+      "author": {
+        "id": 30867
+      },
+      "writtenOn": "2019-02-03T09:03:20Z",
+      "side": 1,
+      "message": "these lines aren\u0027t necessary as the default value for these names is already the zero value",
+      "range": {
+        "startLine": 185,
+        "startChar": 0,
+        "endLine": 187,
+        "endChar": 10
+      },
+      "revId": "53878354df9abd7efddb4e91c2edaaa7bf0eea6e",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "74c192c9_91aa60d5",
+        "filename": "src/syscall/zx/handle.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 189,
+      "author": {
+        "id": 30867
+      },
+      "writtenOn": "2019-02-03T09:03:20Z",
+      "side": 1,
+      "message": "just want to be sure that this is fine with NULL/0 as inputs to get_info",
+      "range": {
+        "startLine": 188,
+        "startChar": 0,
+        "endLine": 189,
+        "endChar": 27
+      },
+      "revId": "53878354df9abd7efddb4e91c2edaaa7bf0eea6e",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    }
+  ]
+}
