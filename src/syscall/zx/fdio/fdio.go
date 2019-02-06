@@ -12,11 +12,9 @@ import (
 	"syscall/zx/io"
 )
 
-const (
-	// MaxUnderlyingHandles is the maximum number of handles which are
-	// necessary to implement any FDIO object.
-	MaxUnderlyingHandles = 2
-)
+// MaxUnderlyingHandles is the maximum number of handles which are
+// necessary to implement any FDIO object.
+const MaxUnderlyingHandles = 2
 
 // FDIO provides classic unix-style IO over various transports
 type FDIO interface {
@@ -44,121 +42,6 @@ type FDIO interface {
 	ReadDirents(max uint64) ([]byte, error)
 	Rewind() error
 }
-
-// FDIO Ioctls
-func IoctlNum(kind, family, number uint32) uint32 {
-	return ((kind & 0xF) << 20) | ((family & 0xFF) << 8) | (number & 0xFF)
-}
-func IoctlKind(ioctl uint32) uint32 {
-	return (ioctl >> 20) & 0xF
-}
-func IoctlFamily(ioctl uint32) uint32 {
-	return (ioctl >> 8) & 0xFF
-}
-func IoctlNumber(ioctl uint32) uint32 {
-	return ioctl & 0xFF
-}
-
-const (
-	// IoctlMaxInput is the largest acceptable size for an Ioctl op input.
-	IoctlMaxInput = 1024
-)
-
-const (
-	IoctlKindDefault         = 0x0 // IOCTL_KIND_DEFAULT
-	IoctlKindGetHandle       = 0x1 // IOCTL_KIND_GET_HANDLE
-	IoctlKindGetTwoHandles   = 0x2 // IOCTL_KIND_GET_TWO_HANDLES
-	IoctlKindSetHandle       = 0x3 // IOCTL_KIND_SET_HANDLE
-	IoctlKindGetThreeHandles = 0x4 // IOCTL_KIND_GET_THREE_HANDLES
-)
-
-const (
-	IoctlFamilyReserved = 0x00 // IOCTL_FAMILY_RESERVED
-	IoctlFamilyDevice   = 0x01 // IOCTL_FAMILY_DEVICE
-	IoctlFamilyDMCTL    = 0x03 // IOCTL_FAMILY_DMCTL
-	IoctlFamilyTest     = 0x04 // IOCTL_FAMILY_TEST
-)
-
-const (
-	IoctlFamilyBlock     = 0x13 // IOCTL_FAMILY_BLOCK
-	IoctlFamilyNetconfig = 0x26 // IOCTL_FAMILY_NETCONFIG
-)
-
-const (
-	IoctlFamilyPower = 0x30 // IOCTL_FAMILY_POWER
-)
-
-var IoctlDeviceBind = IoctlNum(IoctlKindDefault, IoctlFamilyDevice, 0)
-var IoctlDeviceGetEventHandle = IoctlNum(IoctlKindGetHandle, IoctlFamilyDevice, 1)
-var IoctlDeviceGetDriverName = IoctlNum(IoctlKindDefault, IoctlFamilyDevice, 2)
-var IoctlDeviceGetDeviceName = IoctlNum(IoctlKindDefault, IoctlFamilyDevice, 3)
-var IoctlDeviceGetTopoPath = IoctlNum(IoctlKindDefault, IoctlFamilyDevice, 4)
-var IoctlDeviceSync = IoctlNum(IoctlKindDefault, IoctlFamilyDevice, 6)
-var IoctlDeviceDebugSuspend = IoctlNum(IoctlKindDefault, IoctlFamilyDevice, 7)
-var IoctlDeviceDebugResume = IoctlNum(IoctlKindDefault, IoctlFamilyDevice, 8)
-
-var IoctlPowerGetInfo = IoctlNum(IoctlKindDefault, IoctlFamilyPower, 1)
-var IoctlPowerGetBatteryInfo = IoctlNum(IoctlKindDefault, IoctlFamilyPower, 2)
-var IoctlPowerGetStateChangeEvent = IoctlNum(IoctlKindGetHandle, IoctlFamilyPower, 3)
-
-type PowerInfoResult struct {
-	PowerType uint32
-	State     uint32
-}
-
-type BatteryInfoResult struct {
-	Unit                           uint32
-	DesignCapacity                 uint32
-	LastFullCapacity               uint32
-	DesignVoltage                  uint32
-	CapacityWarning                uint32
-	CapacityLow                    uint32
-	CapacityGranularityLowWarning  uint32
-	CapacityGranularityWarningFull uint32
-	PresentRate                    int32
-	RemainingCapacity              uint32
-	PresentVoltage                 uint32
-}
-
-const (
-	PowerTypeAC      = 0
-	PowerTypeBattery = 1
-
-	PowerStateOnline      = 1 << 0
-	PowerStateDischarging = 1 << 1
-	PowerStateCharging    = 1 << 2
-	PowerStateCritical    = 1 << 3
-
-	BatteryUnitMW = 0
-	BatteryUnitMA = 1
-)
-
-type VFSWatchDirRequest struct {
-	H       zx.Handle
-	Mask    uint32
-	Options uint32
-}
-
-type Vnattr struct {
-	Valid      uint32
-	Mode       Vtype
-	Inode      uint64
-	Size       uint64
-	Blksize    uint64
-	Blkcount   uint64
-	Nlink      uint64
-	CreateTime uint64
-	ModifyTime uint64
-}
-
-// VnattrBlksize is the size of block used in "Blockcount", which may be distinct from Blksize.
-const VnattrBlksize = 512
-
-const (
-	AttrCtime = 1 << iota
-	AttrMtime
-	AttrAtime
-)
 
 type Vtype uint32
 

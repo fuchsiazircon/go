@@ -82,13 +82,6 @@ func (s *Socket) SetAttr(flags uint32, attr fidlIo.NodeAttributes) error {
 
 // Ioctl implements fdio.FDIO for Socket.
 func (s *Socket) Ioctl(op uint32, max uint64, in []byte, _ []zx.Handle) ([]byte, []zx.Handle, error) {
-	if len(in) > fdio.IoctlMaxInput {
-		return nil, nil, zx.Error{Status: zx.ErrInvalidArgs, Text: "zxsocket.Ioctl"}
-	}
-
-	if fdio.IoctlKind(op) != fdio.IoctlKindDefault {
-		return nil, nil, zx.Error{Status: zx.ErrNotSupported, Text: "zxsocket.Ioctl"}
-	}
 	code, out, err := s.SocketControlInterface.Ioctl(int16(op), in)
 	if err != nil {
 		return nil, nil, err
