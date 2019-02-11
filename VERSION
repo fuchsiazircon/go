@@ -1,1 +1,5 @@
+<<<<<<< HEAD   (5aeec8 [fidl] return zx.Error by value)
 go1.11.1
+=======
+go1.12rc1
+>>>>>>> BRANCH (1af509 [release-branch.go1.12] go1.12rc1)
