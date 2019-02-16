@@ -22,6 +22,30 @@
       "revId": "e7898e9946d9efdc6e1124d8198236de607f569e",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "24318884_309c89a0",
+        "filename": "src/syscall/syscall_fuchsia.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 381,
+      "author": {
+        "id": 5275
+      },
+      "writtenOn": "2019-02-16T00:20:30Z",
+      "side": 1,
+      "message": "Oh, nice.  Didn\u0027t know about that syntax.",
+      "parentUuid": "72dce41c_a6f4eeb4",
+      "range": {
+        "startLine": 375,
+        "startChar": 0,
+        "endLine": 381,
+        "endChar": 37
+      },
+      "revId": "e7898e9946d9efdc6e1124d8198236de607f569e",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
     }
   ]
 }
