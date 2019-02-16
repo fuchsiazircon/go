@@ -12,10 +12,6 @@ import (
 	"syscall/zx/io"
 )
 
-// MaxUnderlyingHandles is the maximum number of handles which are
-// necessary to implement any FDIO object.
-const MaxUnderlyingHandles = 2
-
 // FDIO provides classic unix-style IO over various transports
 type FDIO interface {
 	Handles() []zx.Handle
