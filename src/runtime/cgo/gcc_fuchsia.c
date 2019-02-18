@@ -10,13 +10,12 @@
 #include <stdlib.h>
 #include <pthread.h>
 
+#include <lib/fdio/fd.h>
+#include <lib/fdio/namespace.h>
 #include <zircon/process.h>
 #include <zircon/processargs.h>
 #include <zircon/threads.h>
-
-#include <lib/fdio/io.h>
-#include <lib/fdio/namespace.h>
-#include <lib/fdio/util.h>
+#include <zircon/types.h>
 
 extern char **environ;
 
@@ -39,7 +38,7 @@ void
 x_cgo_get_initial_handles(struct fdio_init *handles)
 {
 	// When running with cgo support, there are two FDIO libraries in the
-	// same process. We let the C FDIO start first, then clone its root
+	// same process. We let the C FDIO start first, then clone its namespace
 	// and use that for Go.
 	// TODO: there is some small amount of fdio library state we
 	//       have to share between Go and C, in particular, cwd.
@@ -49,16 +48,14 @@ x_cgo_get_initial_handles(struct fdio_init *handles)
 	// flag was set, or have separate in/out/err fds. We clone fds {0,1,2} to separate fds for use
 	// in the Go runtime. The cloned fds aren't installed into fdio's fd table so they are only
 	// usable from Go's table.
-	zx_status_t r;
 	for (int i = 0; i < 3; ++i) {
-		uint32_t handle_types[FDIO_MAX_HANDLES];
-		r = fdio_clone_fd(i, 0, &handles->stdioClones[i], handle_types);
-		if (r <= 0) {
-			printf("runtime/cgo: fdio_clone_fd of stdio[%d] failed: %d\n", i, r);
+		zx_status_t status = fdio_fd_clone(i, &handles->stdioClones[i]);
+		if (status != ZX_OK) {
+			printf("runtime/cgo: fdio_fd_clone of stdio[%d] failed: %d\n", i, status);
 			handles->stdioCloneNumHandles[i] = 0;
 		} else {
-			handles->stdioCloneNumHandles[i] = r;
-			handles->stdioCloneTypes[i] = PA_HND_TYPE(handle_types[0]);
+			handles->stdioCloneNumHandles[i] = 1;
+			handles->stdioCloneTypes[i] = PA_FD;
 		}
 	}
 
