@@ -112,7 +112,6 @@ package("go_stdlib_tests") {
 
   deps = [
     ":go_dispatch_test",
-    ":go_fidl_test",
     ":go_os_test",
     ":go_net_test",
     ":go_zxwait_test",
@@ -122,9 +121,6 @@ package("go_stdlib_tests") {
   tests = [
     {
       name = "go_dispatch_test"
-    },
-    {
-      name = "go_fidl_test"
     },
     {
       name = "go_net_test"
@@ -137,6 +133,20 @@ package("go_stdlib_tests") {
     },
     {
       name = "go_pprof_test"
+    },
+  ]
+}
+
+package("go_fidl_tests") {
+  testonly = true
+
+  deps = [
+    ":go_fidl_test",
+  ]
+
+  tests = [
+    {
+      name = "go_fidl_test"
     },
   ]
 }

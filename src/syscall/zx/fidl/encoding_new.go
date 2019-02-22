@@ -147,6 +147,7 @@ const (
 	_                 = iota
 	structTag tagKind = iota
 	unionTag
+	xunionTag
 	tableTag
 	boundsTag
 )
@@ -179,12 +180,12 @@ func createMarshaler(typ reflect.Type) (Marshaler, error) {
 		ordinals  []int
 	)
 	// field 1 and up are the actual data fields
-	// - structs and unions have fields one after the other;
+	// - structs, unions, and xunions have fields one after the other;
 	// - tables have a field, followed by a bool presence indicator, etc.
 	for index := 1; index < typ.NumField(); index++ {
 		field := typ.Field(index)
 		_, fieldBounds := readTag(field)
-		if kind == tableTag {
+		if kind == xunionTag || kind == tableTag {
 			ordinal, actualBounds := fieldBounds.pop()
 			ordinals = append(ordinals, ordinal)
 			fieldBounds = actualBounds
@@ -219,6 +220,16 @@ func createMarshaler(typ reflect.Type) (Marshaler, error) {
 			size:      size,
 			alignment: alignment,
 		}, nil
+	case xunionTag:
+		ordinalTofields := make(map[int]mField)
+		for i := 0; i < len(fields); i++ {
+			ordinalTofields[ordinals[i]] = fields[i]
+		}
+		return mXUnion{
+			fields:    ordinalTofields,
+			size:      size,
+			alignment: alignment,
+		}, nil
 	case tableTag:
 		return mTable{
 			mStruct: mStruct{
@@ -237,6 +248,7 @@ func createMarshaler(typ reflect.Type) (Marshaler, error) {
 //
 //     s,size,alignement -- marking a struct, with its size, and alignment
 //     u,size,alignement -- marking a union, with its size, and alignment
+//     x,size,alignement -- marking a xunion, with its size, and alignment
 //     t,size,alignement -- marking a table, with its size, and alignment
 //     num1, num2, ...   -- recording bounds of the types present on the field
 //
@@ -253,6 +265,8 @@ func readTag(field reflect.StructField) (tagKind, bounds) {
 		return structTag, toBounds(elems[1:])
 	case "u":
 		return unionTag, toBounds(elems[1:])
+	case "x":
+		return xunionTag, toBounds(elems[1:])
 	case "t":
 		return tableTag, toBounds(elems[1:])
 	default:
@@ -367,6 +381,11 @@ func createOptMarshalerForField(typ reflect.Type, bounds bounds) (Marshaler, err
 			Marshaler: m,
 			elemTyp:   typ,
 		}, nil
+	case mXUnion:
+		return mOptXUnion{
+			mXUnion: m,
+			typ:     typ,
+		}, nil
 	case mTable:
 		return mOptStructUnionTable{
 			Marshaler: m,
@@ -394,10 +413,13 @@ var _ = []Marshaler{
 	mStruct{},
 	mEmptyStruct{},
 	mUnion{},
+	mXUnion{},
+	mOptXUnion{},
 	mTable{},
 	mOptStructUnionTable{},
 	mArray{},
 	mVector{},
+	mOptVector{},
 	mBool{},
 	mInt(0),
 	mUint(0),
@@ -524,12 +546,212 @@ func (m mUnion) unmarshal(in *decoder, v reflect.Value) error {
 	return nil
 }
 
+type mXUnion struct {
+	fields          map[int]mField
+	size, alignment int
+}
+
+func (m mXUnion) getSize() int {
+	return m.size
+}
+
+func (m mXUnion) marshal(v reflect.Value, out *encoder) error {
+	// Ordinal.
+	ordinal := int(v.Field(0).Uint())
+	field, ok := m.fields[ordinal]
+	if !ok {
+		return newValueError(ErrInvalidUnionTag, ordinal)
+	}
+	out.writeUint(uint64(ordinal), 8)
+
+	// Field.
+	if err := marshalEnvelopePresent(field, v.Field(field.index), out); err != nil {
+		return err
+	}
+
+	return nil
+}
+
+func (m mXUnion) unmarshal(in *decoder, v reflect.Value) error {
+	return m.unmarshalWithOptSpecified(in, v, nil)
+}
+
+func (m mXUnion) unmarshalWithOptSpecified(in *decoder, v reflect.Value, typ reflect.Type) error {
+	// Can this envelope be optional? If it can, the type must be provided
+	// in order to reflectively create a pointer container.
+	optAllowed := typ != nil
+
+	// Ordinal.
+	ordinal, err := in.readUint(4)
+	if err != nil {
+		return err
+	}
+	var (
+		fieldMarshaler Marshaler
+		fieldV         reflect.Value
+	)
+	if ordinal != 0 {
+		// Regardless of context, envelope must be present if the ordinal is
+		// non-zero.
+		optAllowed = false
+
+		field, ok := m.fields[int(ordinal)]
+		if !ok {
+			return newValueError(ErrInvalidUnionTag, ordinal)
+		}
+		if typ != nil {
+			v.Set(reflect.New(typ))
+			v = v.Elem()
+		}
+		v.Field(0).SetUint(ordinal)
+		fieldMarshaler = field.Marshaler
+		fieldV = v.Field(field.index)
+	} else if !optAllowed {
+		return newValueError(ErrInvalidUnionTag, ordinal)
+	}
+
+	// Field.
+	var mode unmarshalEnvelopeMode
+	if optAllowed {
+		mode = knownMayBeAbsent
+	} else {
+		mode = knowMustBePresent
+	}
+	isPresent, err := unmarshalEnvelope(fieldMarshaler, in, fieldV, mode)
+	if err != nil {
+		return err
+	}
+	if !isPresent {
+		v.Set(reflect.Zero(reflect.PtrTo(typ)))
+	}
+	return nil
+}
+
+type mOptXUnion struct {
+	mXUnion
+	typ reflect.Type
+}
+
+func (m mOptXUnion) getSize() int {
+	return m.size
+}
+
+func (m mOptXUnion) marshal(v reflect.Value, out *encoder) error {
+	if v.IsNil() {
+		out.writeUint(0, 8) // ordinal + padding
+		marshalEnvelopeAbsent(out)
+		return nil
+	} else {
+		return m.mXUnion.marshal(v.Elem(), out)
+	}
+}
+
+func (m mOptXUnion) unmarshal(in *decoder, v reflect.Value) error {
+	return m.unmarshalWithOptSpecified(in, v, m.typ)
+}
+
 type mTable struct {
 	mStruct
 	ordinals []int
 }
 
 const envelopeSize = 16
+
+func marshalEnvelopePresent(m Marshaler, v reflect.Value, out *encoder) error {
+	numHandles := len(out.handles)
+	numBytes := len(out.buffer)
+	head := out.head
+	out.head = out.newObject(m.getSize())
+	if err := m.marshal(v, out); err != nil {
+		return err
+	}
+	numHandles = len(out.handles) - numHandles
+	numBytes = len(out.buffer) - numBytes
+	out.head = head
+	out.writeUint(uint64(numBytes), 4)
+	out.writeUint(uint64(numHandles), 4)
+	out.writeUint(allocPresent, 8)
+	return nil
+}
+
+func marshalEnvelopeAbsent(out *encoder) {
+	out.writeUint(0, 8) // both numBytes, and numHandles
+	out.writeUint(noAlloc, 8)
+}
+
+type unmarshalEnvelopeMode int
+
+const (
+	_ unmarshalEnvelopeMode = iota
+
+	// knownMayBeAbsent indicates that the content of the envelope is known,
+	// and that it may be absent, i.e. encountering an empty envelope is
+	// expected
+	knownMayBeAbsent
+
+	// knowMustBePresent indicates that the content of the envelope is known,
+	// and that it must be present, i.e. encountering an empty envelope
+	// should be considered a failure
+	knowMustBePresent
+
+	// unknown indicates that the content of the envelope is unknown
+	// TODO(FTP-033): we are clarifying whether we should be strict (i.e. fail
+	// on unknown content), extensible (i.e. safely skip content), or allow
+	// both modes as proposed. For now, we choose in this implementation to
+	// be extensible
+	unknown
+)
+
+func unmarshalEnvelope(m Marshaler, in *decoder, v reflect.Value, mode unmarshalEnvelopeMode) (bool, error) {
+	nbu, err := in.readUint(4)
+	if err != nil {
+		return false, err
+	}
+	numBytes := int(nbu)
+
+	nhu, err := in.readUint(4)
+	if err != nil {
+		return false, err
+	}
+	numHandles := int(nhu)
+
+	fieldPresent, err := in.readUint(8)
+	if err != nil {
+		return false, err
+	}
+	switch fieldPresent {
+	case allocPresent:
+		if mode == unknown {
+			for i := 0; i < numHandles; i++ {
+				in.handles[0].Close() // best effort
+				in.handles = in.handles[1:]
+			}
+			return false, nil
+		} else {
+			savedHead := in.head
+			in.head = in.nextObject
+			in.nextObject += align(m.getSize(), 8)
+			if err := m.unmarshal(in, v); err != nil {
+				return false, err
+			}
+			in.head = savedHead
+			return true, nil
+		}
+	case noAlloc:
+		if mode == knowMustBePresent {
+			return false, newValueError(ErrUnexpectedNullRef, v)
+		}
+		if numBytes != 0 {
+			return false, newValueError(ErrUnexpectedNumBytes, numBytes)
+		}
+		if numHandles != 0 {
+			return false, newValueError(ErrUnexpectedNumHandles, numHandles)
+		}
+		return false, nil
+	default:
+		return false, newValueError(ErrBadRefEncoding, v)
+	}
+}
 
 func (m mTable) marshal(v reflect.Value, out *encoder) error {
 	// Determining max ordinal.
@@ -569,23 +791,11 @@ func (m mTable) marshal(v reflect.Value, out *encoder) error {
 	for ordinal <= maxOrdinal {
 		fieldKnown := index < numKnown && ordinal == m.ordinals[index]
 		if fieldKnown && fieldPresent[index] {
-			numHandles := len(out.handles)
-			envelopeHead := out.head
-			elementHead := len(out.buffer)
-			out.head = out.newObject(m.fields[index].getSize())
-			if err := m.fields[index].marshal(v.Field(fieldIndex), out); err != nil {
+			if err := marshalEnvelopePresent(m.fields[index], v.Field(fieldIndex), out); err != nil {
 				return err
 			}
-			numHandles = len(out.handles) - numHandles
-			numBytes := len(out.buffer) - elementHead
-			out.head = envelopeHead
-			out.writeUint(uint64(numBytes), 4)
-			out.writeUint(uint64(numHandles), 4)
-			out.writeUint(allocPresent, 8)
 		} else {
-			// Write both num bytes and num handles at once.
-			out.writeUint(0, 8)
-			out.writeUint(noAlloc, 8)
+			marshalEnvelopeAbsent(out)
 		}
 
 		ordinal++
@@ -638,54 +848,21 @@ func (m mTable) unmarshal(in *decoder, v reflect.Value) error {
 		numKnown                         = len(m.ordinals)
 		ordinal                          = 1
 		index, fieldIndex, presenceIndex = 0, 1, 2
-		nextFieldHead                    = in.head + maxOrdinal*envelopeSize
 	)
+	in.nextObject = in.head + maxOrdinal*envelopeSize
 	for ordinal <= maxOrdinal {
 		fieldKnown := index < numKnown && ordinal == m.ordinals[index]
-
-		nbu, err := in.readUint(4)
-		if err != nil {
-			return err
-		}
-		numBytes := int(nbu)
-
-		nhu, err := in.readUint(4)
-		if err != nil {
-			return err
-		}
-		numHandles := int(nhu)
-
-		fieldPresent, err := in.readUint(8)
-		if err != nil {
-			return err
-		}
-		switch fieldPresent {
-		case allocPresent:
-			if fieldKnown {
-				savedHead := in.head
-				in.head = nextFieldHead
-				in.nextObject = in.head + m.fields[index].getSize()
-				if err := m.fields[index].unmarshal(in, v.Field(fieldIndex)); err != nil {
-					return err
-				}
-				in.head = savedHead
+		if fieldKnown {
+			if isPresent, err := unmarshalEnvelope(m.fields[index], in, v.Field(fieldIndex), knownMayBeAbsent); err != nil {
+				return err
+			} else if isPresent {
 				v.Field(presenceIndex).SetBool(true)
-			} else {
-				for i := 0; i < numHandles; i++ {
-					in.handles[0].Close() // best effort
-					in.handles = in.handles[1:]
-				}
 			}
-			nextFieldHead += numBytes
-		case noAlloc:
-			// TODO(FIDL-237): We should check that numBytes and numHandles
-			// are 0, and reject messages where this is not the case. This
-			// requires all other bindings from properly memseting to 0
-			// all bytes of the buffer.
-		default:
-			return newValueError(ErrBadRefEncoding, v)
+		} else {
+			if _, err := unmarshalEnvelope(nil, in, reflect.Value{}, unknown); err != nil {
+				return err
+			}
 		}
-
 		ordinal++
 		if fieldKnown {
 			index++
