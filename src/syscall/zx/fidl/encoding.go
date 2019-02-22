@@ -47,22 +47,23 @@ const (
 	_ structKind = iota
 	aStruct
 	aUnion
+	aXUnion
 	aTable
 )
 
 // whichStructKind returns the kind of FIDL type this golang type represents.
 func whichStructKind(t reflect.Type) structKind {
-	// This is a safe way to check if it's a union type because the generated
-	// code inserts a "dummy" field (of type struct{}) at the beginning as a
-	// marker that the struct should be treated as a FIDL union. Because all FIDL
-	// fields are exported, there's no potential for name collision either, and a
-	// struct accidentally being treated as a union.
-	if t.Kind() == reflect.Struct && t.NumField() > 1 && t.Field(0).Tag.Get("fidl") == "tag" {
-		return aUnion
+	if t.Kind() != reflect.Struct {
+		panic("can only determine struct kind")
 	}
-	// We place a marker "t,..." on tables in the first field of the struct.
-	if t.Kind() == reflect.Struct && t.NumField() > 1 && strings.HasPrefix(t.Field(0).Tag.Get("fidl2"), "t") {
-		return aTable
+	if t.NumField() > 1 {
+		if t.Field(0).Tag.Get("fidl") == "tag" {
+			return aUnion
+		} else if strings.HasPrefix(t.Field(0).Tag.Get("fidl2"), "t") {
+			return aTable
+		} else if strings.HasPrefix(t.Field(0).Tag.Get("fidl2"), "x") {
+			return aXUnion
+		}
 	}
 	return aStruct
 }
@@ -198,6 +199,12 @@ type nestedTypeData struct {
 
 	// ordinal captures the table ordinal if applicable
 	ordinal int
+
+	// tagKind: fidl2 tag
+	tagKind
+
+	// bounds: fidl2 bounds
+	bounds
 }
 
 // Unnest attempts to unnest the nestedTypeData one level. If it succeeds, it returns the type
@@ -213,8 +220,12 @@ func (n *nestedTypeData) Unnest() *int {
 
 // FromTag derives metadata from data serialized into a golang struct field
 // tag.
-func (n *nestedTypeData) FromTag(tag reflect.StructTag, isTable bool) error {
-	raw, ok := tag.Lookup("fidl")
+func (n *nestedTypeData) FromTag(field reflect.StructField, isTable bool) error {
+	tagKind, bounds := readTag(field)
+	n.tagKind = tagKind
+	n.bounds = bounds
+
+	raw, ok := field.Tag.Lookup("fidl")
 	if !ok {
 		return nil
 	}
@@ -321,8 +332,10 @@ func (e *encoder) marshalStructOrUnionInline(t reflect.Type, v reflect.Value) er
 		err = e.marshalUnion(t, v, a)
 	case aStruct:
 		err = e.marshalStructFields(t, v)
+	case aXUnion:
+		fallthrough
 	case aTable:
-		err = e.marshalTable(t, v)
+		err = e.marshalWithMarshaler(t, v)
 	}
 	if err != nil {
 		return err
@@ -355,8 +368,6 @@ func (e *encoder) marshalStructOrUnionPointer(t reflect.Type, v reflect.Value) e
 		err = e.marshalUnion(et, ev, payload.InlineAlignment())
 	case aStruct:
 		err = e.marshalStructFields(et, ev)
-	case aTable:
-		err = e.marshalTable(et, ev)
 	}
 	if err != nil {
 		return err
@@ -391,7 +402,7 @@ func (e *encoder) marshalStructFields(t reflect.Type, v reflect.Value) error {
 		exportedNumFields++
 
 		var n nestedTypeData
-		if err := n.FromTag(f.Tag, false); err != nil {
+		if err := n.FromTag(f, false); err != nil {
 			return err
 		}
 		if err := e.marshal(f.Type, v.Field(i), n); err != nil {
@@ -425,7 +436,7 @@ func (e *encoder) marshalUnion(t reflect.Type, v reflect.Value, alignment int) e
 
 	f := t.Field(fieldIndex)
 	var n nestedTypeData
-	if err := n.FromTag(f.Tag, false); err != nil {
+	if err := n.FromTag(f, false); err != nil {
 		return err
 	}
 	// Re-align to the union's alignment before writing its field.
@@ -441,8 +452,16 @@ func (e *encoder) marshalUnion(t reflect.Type, v reflect.Value, alignment int) e
 	return nil
 }
 
-func (e *encoder) marshalTable(t reflect.Type, v reflect.Value) error {
+func (e *encoder) marshalWithMarshaler(t reflect.Type, v reflect.Value) error {
 	m, err := createMarshaler(t)
+	if err != nil {
+		return err
+	}
+	return m.marshal(v, e)
+}
+
+func (e *encoder) marshalWithOptMarshaler(t reflect.Type, v reflect.Value, n nestedTypeData) error {
+	m, err := createOptMarshalerForField(t.Elem(), n.bounds)
 	if err != nil {
 		return err
 	}
@@ -592,6 +611,9 @@ func (e *encoder) marshalPointer(t reflect.Type, v reflect.Value, n nestedTypeDa
 	case reflect.String:
 		return e.marshalString(v.Elem(), n)
 	case reflect.Struct:
+		if whichStructKind(t.Elem()) == aXUnion {
+			return e.marshalWithOptMarshaler(t, v, n)
+		}
 		return e.marshalStructOrUnionPointer(t, v)
 	}
 	return newValueError(ErrInvalidPointerType, t.Name())
@@ -732,8 +754,10 @@ func (d *decoder) unmarshalStructOrUnionInline(t reflect.Type, v reflect.Value) 
 		err = d.unmarshalUnion(t, v, a)
 	case aStruct:
 		err = d.unmarshalStructFields(t, v)
+	case aXUnion:
+		fallthrough
 	case aTable:
-		err = d.unmarshalTable(t, v)
+		err = d.unmarshalWithMarshaler(t, v)
 	}
 	if err != nil {
 		return err
@@ -774,8 +798,6 @@ func (d *decoder) unmarshalStructOrUnionPointer(t reflect.Type, v reflect.Value)
 		err = d.unmarshalUnion(et, ev, payload.InlineAlignment())
 	case aStruct:
 		err = d.unmarshalStructFields(et, ev)
-	case aTable:
-		err = d.unmarshalTable(et, ev)
 	}
 	if err != nil {
 		return err
@@ -812,7 +834,7 @@ func (d *decoder) unmarshalStructFields(t reflect.Type, v reflect.Value) error {
 		exportedNumFields++
 
 		var n nestedTypeData
-		if err := n.FromTag(f.Tag, false); err != nil {
+		if err := n.FromTag(f, false); err != nil {
 			return err
 		}
 
@@ -857,7 +879,7 @@ func (d *decoder) unmarshalUnion(t reflect.Type, v reflect.Value, alignment int)
 
 	f := t.Field(fieldIndex)
 	var n nestedTypeData
-	if err := n.FromTag(f.Tag, false); err != nil {
+	if err := n.FromTag(f, false); err != nil {
 		return err
 	}
 	d.head = align(d.head, alignment)
@@ -872,8 +894,16 @@ func (d *decoder) unmarshalUnion(t reflect.Type, v reflect.Value, alignment int)
 	return nil
 }
 
-func (d *decoder) unmarshalTable(t reflect.Type, v reflect.Value) error {
+func (d *decoder) unmarshalWithMarshaler(t reflect.Type, v reflect.Value) error {
 	m, err := createMarshaler(t)
+	if err != nil {
+		return err
+	}
+	return m.unmarshal(d, v)
+}
+
+func (d *decoder) unmarshalWithOptMarshaler(t reflect.Type, v reflect.Value, n nestedTypeData) error {
+	m, err := createOptMarshalerForField(t.Elem(), n.bounds)
 	if err != nil {
 		return err
 	}
@@ -1065,6 +1095,9 @@ func (d *decoder) unmarshalPointer(t reflect.Type, v reflect.Value, n nestedType
 	case reflect.String:
 		return d.unmarshalString(t, v, n)
 	case reflect.Struct:
+		if whichStructKind(t.Elem()) == aXUnion {
+			return d.unmarshalWithOptMarshaler(t, v, n)
+		}
 		return d.unmarshalStructOrUnionPointer(t, v)
 	}
 	return newValueError(ErrInvalidPointerType, t.Name())

@@ -151,9 +151,9 @@ struct TestHandle2 {
     vector<handle<vmo>?>:1 b;
 };
 
-interface Test1 {
-    10: Echo(string? in) -> (string? out);
-    11: -> Surprise(string foo);
+protocol Test1 {
+    Echo(string? in) -> (string? out);
+    -> Surprise(string foo);
 };
 
 struct TestInterface1 {
@@ -186,10 +186,6 @@ struct TestOlderSimpleTable {
     OlderSimpleTable table;
 };
 
-struct TestOptSimpleTable {
-    SimpleTable? opt_table;
-};
-
 // A variant of SimpleTable that has some additional new fields.
 // Think of this as an newer variant of that type!
 table NewerSimpleTable {
@@ -214,6 +210,46 @@ table TableWithStringAndVector {
 
 struct TestTableWithStringAndVector {
     TableWithStringAndVector table;
+};
+
+union SimpleUnion {
+    int32 i32;
+    int64 i64;
+    Int64Struct s;
+    Int64Struct? os;
+    string str;
+};
+
+struct Int64Struct {
+    int64 x;
+};
+
+xunion SampleXUnion {
+    uint32 u;
+    SimpleUnion su;
+    SimpleTable st;
+};
+
+struct TestInlineXUnionInStruct {
+    string before;
+    SampleXUnion xu;
+    string after;
+};
+
+struct TestOptionalXUnionInStruct {
+    string before;
+    SampleXUnion? xu;
+    string after;
+};
+
+table XUnionInTable {
+    1: string before;
+    2: SampleXUnion xu;
+    3: string after;
+};
+
+struct TestXUnionInTable {
+    XUnionInTable value;
 };
 
 // examples from fuchsia world.
