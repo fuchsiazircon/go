@@ -36,6 +36,9 @@ func (d *Directory) DirectoryInterface() *io.DirectoryAdminInterface {
 
 // Close closes the Directory object.
 func (d *Directory) Close() error {
+	if d.Node.NodeInterface == nil {
+		return nil
+	}
 	defer ((*fidl.ChannelProxy)(d.Node.NodeInterface)).Close()
 	if status, err := d.Node.NodeInterface.Close(); err != nil {
 		return err
