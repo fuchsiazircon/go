@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "48b25ec1_4268acaf",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 30867
+      },
+      "writtenOn": "2019-02-26T18:52:09Z",
+      "side": 1,
+      "message": "can we fix this commit message? the double close test is fine, the issue is calling close on a namespace entry.\n\nalso can we add a TODO either here or in syscall.Stat to actually fix the root cause?",
+      "range": {
+        "startLine": 7,
+        "startChar": 7,
+        "endLine": 7,
+        "endChar": 28
+      },
+      "revId": "be38a5fea499f09ea89199af11c6441a47b7a3b5",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    }
+  ]
+}
