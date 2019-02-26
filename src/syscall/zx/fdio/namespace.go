@@ -138,6 +138,9 @@ func (d *dir) Clone() (FDIO, error) {
 
 // Close closes the dir.
 func (d *dir) Close() error {
+	if !d.vn.remote.IsValid() {
+		return nil
+	}
 	return d.vn.remote.Close()
 }
 
