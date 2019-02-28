@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "249e7fd2_e2ad5600",
+        "filename": "src/syscall/zx/fidl/encoding_new.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 669,
+      "author": {
+        "id": 5345
+      },
+      "writtenOn": "2019-02-28T19:45:29Z",
+      "side": 1,
+      "message": "this is such an obviously straight-forward way to count the bytes and handles in a sub-tree of the message :)",
+      "range": {
+        "startLine": 668,
+        "startChar": 0,
+        "endLine": 669,
+        "endChar": 38
+      },
+      "revId": "51a52d83e22fe145dffa43b8f4dd88d3b3248db0",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    }
+  ]
+}
