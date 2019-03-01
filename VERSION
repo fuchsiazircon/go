@@ -1,1 +1,5 @@
+<<<<<<< HEAD   (f0c402 [fidl][golang] Bindings support for XUnions)
 go1.11.1
+=======
+go1.12
+>>>>>>> BRANCH (05e77d [release-branch.go1.12] go1.12)
