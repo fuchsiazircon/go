@@ -22,6 +22,30 @@
       "revId": "51a52d83e22fe145dffa43b8f4dd88d3b3248db0",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "74cfffe4_bf21d7a5",
+        "filename": "src/syscall/zx/fidl/encoding_new.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 669,
+      "author": {
+        "id": 31168
+      },
+      "writtenOn": "2019-03-01T03:43:03Z",
+      "side": 1,
+      "message": "Hehe",
+      "parentUuid": "249e7fd2_e2ad5600",
+      "range": {
+        "startLine": 668,
+        "startChar": 0,
+        "endLine": 669,
+        "endChar": 38
+      },
+      "revId": "51a52d83e22fe145dffa43b8f4dd88d3b3248db0",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
     }
   ]
 }
