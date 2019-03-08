@@ -15,9 +15,19 @@ import (
 	_bindings "syscall/zx/fidl"
 )
 
+// A Buffer for data whose size is not necessarily a multiple of the page
+// size.
+//
+// VMO objects have a physical size that is always a multiple of the page
+// size. As such, VMO alone cannot serve as a buffer for arbitrarly sized
+// data. |fuchsia.mem.Buffer| is a standard struct that aggregate the VMO
+// and its size.
 type Buffer struct {
-	_    struct{} `fidl2:"s,16,8"`
-	Vmo  _zx.VMO  `fidl2:"0"`
+	_ struct{} `fidl2:"s,16,8"`
+	// The vmo.
+	Vmo _zx.VMO `fidl2:"0"`
+	// The size of the data in the vmo in bytes. This size must be smaller
+	// than the physical size of the vmo.
 	Size uint64
 }
 

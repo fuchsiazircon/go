@@ -252,7 +252,7 @@ func (u *IpAddress) SetIpv6(ipv6 IPv6Address) {
 
 const (
 	ConnectivityOnNetworkReachableOrdinal    uint32 = 1703348424
-	ConnectivityOnNetworkReachableGenOrdinal uint32 = 1
+	ConnectivityOnNetworkReachableGenOrdinal uint32 = 1703348424
 )
 
 type ConnectivityOnNetworkReachableResponse struct {
@@ -279,8 +279,8 @@ func (_ *ConnectivityOnNetworkReachableResponse) InlineSize() int {
 type ConnectivityInterface _bindings.ChannelProxy
 
 func (p *ConnectivityInterface) ExpectOnNetworkReachable() (bool, error) {
-	resp_ := ConnectivityOnNetworkReachableResponse{}
-	err := ((*_bindings.ChannelProxy)(p)).Recv(ConnectivityOnNetworkReachableOrdinal, &resp_, ConnectivityOnNetworkReachableGenOrdinal)
+	resp_ := &ConnectivityOnNetworkReachableResponse{}
+	err := ((*_bindings.ChannelProxy)(p)).Recv(ConnectivityOnNetworkReachableOrdinal, resp_)
 	return resp_.Reachable, err
 }
 
@@ -332,10 +332,10 @@ func (s *ConnectivityService) EventProxyFor(key _bindings.BindingKey) (*Connecti
 type ConnectivityEventProxy _bindings.ChannelProxy
 
 func (p *ConnectivityEventProxy) OnNetworkReachable(reachable bool) error {
-	event_ := ConnectivityOnNetworkReachableResponse{
+	event_ := &ConnectivityOnNetworkReachableResponse{
 		Reachable: reachable,
 	}
-	return ((*_bindings.ChannelProxy)(p)).Send(ConnectivityOnNetworkReachableOrdinal, &event_)
+	return ((*_bindings.ChannelProxy)(p)).Send(ConnectivityOnNetworkReachableOrdinal, event_)
 }
 
 const (
@@ -439,24 +439,24 @@ func (_ *SocketProviderGetAddrInfoResponse) InlineSize() int {
 type SocketProviderInterface _bindings.ChannelProxy
 
 func (p *SocketProviderInterface) Socket(domain int16, type_ int16, protocol int16) (int16, _zx.Socket, error) {
-	req_ := SocketProviderSocketRequest{
+	req_ := &SocketProviderSocketRequest{
 		Domain:   domain,
 		Type:     type_,
 		Protocol: protocol,
 	}
-	resp_ := SocketProviderSocketResponse{}
-	err := ((*_bindings.ChannelProxy)(p)).Call(SocketProviderSocketOrdinal, &req_, &resp_)
+	resp_ := &SocketProviderSocketResponse{}
+	err := ((*_bindings.ChannelProxy)(p)).Call(SocketProviderSocketOrdinal, req_, resp_)
 	return resp_.Code, resp_.S, err
 }
 
 func (p *SocketProviderInterface) GetAddrInfo(node *string, service *string, hints *AddrInfoHints) (AddrInfoStatus, uint32, [4]AddrInfo, error) {
-	req_ := SocketProviderGetAddrInfoRequest{
+	req_ := &SocketProviderGetAddrInfoRequest{
 		Node:    node,
 		Service: service,
 		Hints:   hints,
 	}
-	resp_ := SocketProviderGetAddrInfoResponse{}
-	err := ((*_bindings.ChannelProxy)(p)).Call(SocketProviderGetAddrInfoOrdinal, &req_, &resp_)
+	resp_ := &SocketProviderGetAddrInfoResponse{}
+	err := ((*_bindings.ChannelProxy)(p)).Call(SocketProviderGetAddrInfoOrdinal, req_, resp_)
 	return resp_.Status, resp_.Nres, resp_.Res, err
 }
 
@@ -496,8 +496,8 @@ func (s *SocketProviderStub) Dispatch(ord uint32, b_ []byte, h_ []_zx.Handle) (_
 		if err_ := _bindings.Unmarshal(b_, h_, &in_); err_ != nil {
 			return nil, err_
 		}
-		out_ := SocketProviderSocketResponse{}
 		code, s, err_ := s.Impl.Socket(in_.Domain, in_.Type, in_.Protocol)
+		out_ := SocketProviderSocketResponse{}
 		out_.Code = code
 		out_.S = s
 		return &out_, err_
@@ -506,8 +506,8 @@ func (s *SocketProviderStub) Dispatch(ord uint32, b_ []byte, h_ []_zx.Handle) (_
 		if err_ := _bindings.Unmarshal(b_, h_, &in_); err_ != nil {
 			return nil, err_
 		}
-		out_ := SocketProviderGetAddrInfoResponse{}
 		status, nres, res, err_ := s.Impl.GetAddrInfo(in_.Node, in_.Service, in_.Hints)
+		out_ := SocketProviderGetAddrInfoResponse{}
 		out_.Status = status
 		out_.Nres = nres
 		out_.Res = res
@@ -553,26 +553,6 @@ const (
 	SocketControlGetSockOptOrdinal     uint32 = 2132650507
 	SocketControlGetSockOptGenOrdinal  uint32 = 2132650507
 )
-
-type SocketControlCloseRequest struct {
-	_ struct{} `fidl2:"s,0,0"`
-}
-
-var _mSocketControlCloseRequest = _bindings.CreateLazyMarshaler(SocketControlCloseRequest{})
-
-func (msg *SocketControlCloseRequest) Marshaler() _bindings.Marshaler {
-	return _mSocketControlCloseRequest
-}
-
-// Implements Payload.
-func (_ *SocketControlCloseRequest) InlineAlignment() int {
-	return 0
-}
-
-// Implements Payload.
-func (_ *SocketControlCloseRequest) InlineSize() int {
-	return 0
-}
 
 type SocketControlCloseResponse struct {
 	_    struct{} `fidl2:"s,8,0"`
@@ -807,26 +787,6 @@ func (_ *SocketControlListenResponse) InlineSize() int {
 	return 8
 }
 
-type SocketControlGetSockNameRequest struct {
-	_ struct{} `fidl2:"s,0,0"`
-}
-
-var _mSocketControlGetSockNameRequest = _bindings.CreateLazyMarshaler(SocketControlGetSockNameRequest{})
-
-func (msg *SocketControlGetSockNameRequest) Marshaler() _bindings.Marshaler {
-	return _mSocketControlGetSockNameRequest
-}
-
-// Implements Payload.
-func (_ *SocketControlGetSockNameRequest) InlineAlignment() int {
-	return 0
-}
-
-// Implements Payload.
-func (_ *SocketControlGetSockNameRequest) InlineSize() int {
-	return 0
-}
-
 type SocketControlGetSockNameResponse struct {
 	_    struct{} `fidl2:"s,24,0"`
 	Code int16
@@ -847,26 +807,6 @@ func (_ *SocketControlGetSockNameResponse) InlineAlignment() int {
 // Implements Payload.
 func (_ *SocketControlGetSockNameResponse) InlineSize() int {
 	return 24
-}
-
-type SocketControlGetPeerNameRequest struct {
-	_ struct{} `fidl2:"s,0,0"`
-}
-
-var _mSocketControlGetPeerNameRequest = _bindings.CreateLazyMarshaler(SocketControlGetPeerNameRequest{})
-
-func (msg *SocketControlGetPeerNameRequest) Marshaler() _bindings.Marshaler {
-	return _mSocketControlGetPeerNameRequest
-}
-
-// Implements Payload.
-func (_ *SocketControlGetPeerNameRequest) InlineAlignment() int {
-	return 0
-}
-
-// Implements Payload.
-func (_ *SocketControlGetPeerNameRequest) InlineSize() int {
-	return 0
 }
 
 type SocketControlGetPeerNameResponse struct {
@@ -982,90 +922,90 @@ func (_ *SocketControlGetSockOptResponse) InlineSize() int {
 type SocketControlInterface _bindings.SocketControlProxy
 
 func (p *SocketControlInterface) Close() (int16, error) {
-	req_ := SocketControlCloseRequest{}
-	resp_ := SocketControlCloseResponse{}
-	err := ((*_bindings.SocketControlProxy)(p)).Call(SocketControlCloseOrdinal, &req_, &resp_)
+	var req_ _bindings.Payload
+	resp_ := &SocketControlCloseResponse{}
+	err := ((*_bindings.SocketControlProxy)(p)).Call(SocketControlCloseOrdinal, req_, resp_)
 	return resp_.Code, err
 }
 
 func (p *SocketControlInterface) Ioctl(req int16, in []uint8) (int16, []uint8, error) {
-	req_ := SocketControlIoctlRequest{
+	req_ := &SocketControlIoctlRequest{
 		Req: req,
 		In:  in,
 	}
-	resp_ := SocketControlIoctlResponse{}
-	err := ((*_bindings.SocketControlProxy)(p)).Call(SocketControlIoctlOrdinal, &req_, &resp_)
+	resp_ := &SocketControlIoctlResponse{}
+	err := ((*_bindings.SocketControlProxy)(p)).Call(SocketControlIoctlOrdinal, req_, resp_)
 	return resp_.Code, resp_.Out, err
 }
 
 func (p *SocketControlInterface) Connect(addr []uint8) (int16, error) {
-	req_ := SocketControlConnectRequest{
+	req_ := &SocketControlConnectRequest{
 		Addr: addr,
 	}
-	resp_ := SocketControlConnectResponse{}
-	err := ((*_bindings.SocketControlProxy)(p)).Call(SocketControlConnectOrdinal, &req_, &resp_)
+	resp_ := &SocketControlConnectResponse{}
+	err := ((*_bindings.SocketControlProxy)(p)).Call(SocketControlConnectOrdinal, req_, resp_)
 	return resp_.Code, err
 }
 
 func (p *SocketControlInterface) Accept(flags int16) (int16, error) {
-	req_ := SocketControlAcceptRequest{
+	req_ := &SocketControlAcceptRequest{
 		Flags: flags,
 	}
-	resp_ := SocketControlAcceptResponse{}
-	err := ((*_bindings.SocketControlProxy)(p)).Call(SocketControlAcceptOrdinal, &req_, &resp_)
+	resp_ := &SocketControlAcceptResponse{}
+	err := ((*_bindings.SocketControlProxy)(p)).Call(SocketControlAcceptOrdinal, req_, resp_)
 	return resp_.Code, err
 }
 
 func (p *SocketControlInterface) Bind(addr []uint8) (int16, error) {
-	req_ := SocketControlBindRequest{
+	req_ := &SocketControlBindRequest{
 		Addr: addr,
 	}
-	resp_ := SocketControlBindResponse{}
-	err := ((*_bindings.SocketControlProxy)(p)).Call(SocketControlBindOrdinal, &req_, &resp_)
+	resp_ := &SocketControlBindResponse{}
+	err := ((*_bindings.SocketControlProxy)(p)).Call(SocketControlBindOrdinal, req_, resp_)
 	return resp_.Code, err
 }
 
 func (p *SocketControlInterface) Listen(backlog int16) (int16, error) {
-	req_ := SocketControlListenRequest{
+	req_ := &SocketControlListenRequest{
 		Backlog: backlog,
 	}
-	resp_ := SocketControlListenResponse{}
-	err := ((*_bindings.SocketControlProxy)(p)).Call(SocketControlListenOrdinal, &req_, &resp_)
+	resp_ := &SocketControlListenResponse{}
+	err := ((*_bindings.SocketControlProxy)(p)).Call(SocketControlListenOrdinal, req_, resp_)
 	return resp_.Code, err
 }
 
 func (p *SocketControlInterface) GetSockName() (int16, []uint8, error) {
-	req_ := SocketControlGetSockNameRequest{}
-	resp_ := SocketControlGetSockNameResponse{}
-	err := ((*_bindings.SocketControlProxy)(p)).Call(SocketControlGetSockNameOrdinal, &req_, &resp_)
+	var req_ _bindings.Payload
+	resp_ := &SocketControlGetSockNameResponse{}
+	err := ((*_bindings.SocketControlProxy)(p)).Call(SocketControlGetSockNameOrdinal, req_, resp_)
 	return resp_.Code, resp_.Addr, err
 }
 
 func (p *SocketControlInterface) GetPeerName() (int16, []uint8, error) {
-	req_ := SocketControlGetPeerNameRequest{}
-	resp_ := SocketControlGetPeerNameResponse{}
-	err := ((*_bindings.SocketControlProxy)(p)).Call(SocketControlGetPeerNameOrdinal, &req_, &resp_)
+	var req_ _bindings.Payload
+	resp_ := &SocketControlGetPeerNameResponse{}
+	err := ((*_bindings.SocketControlProxy)(p)).Call(SocketControlGetPeerNameOrdinal, req_, resp_)
 	return resp_.Code, resp_.Addr, err
 }
 
 func (p *SocketControlInterface) SetSockOpt(level int16, optname int16, optval []uint8) (int16, error) {
-	req_ := SocketControlSetSockOptRequest{
+	req_ := &SocketControlSetSockOptRequest{
 		Level:   level,
 		Optname: optname,
 		Optval:  optval,
 	}
-	resp_ := SocketControlSetSockOptResponse{}
-	err := ((*_bindings.SocketControlProxy)(p)).Call(SocketControlSetSockOptOrdinal, &req_, &resp_)
+	resp_ := &SocketControlSetSockOptResponse{}
+	err := ((*_bindings.SocketControlProxy)(p)).Call(SocketControlSetSockOptOrdinal, req_, resp_)
 	return resp_.Code, err
 }
 
 func (p *SocketControlInterface) GetSockOpt(level int16, optname int16) (int16, []uint8, error) {
-	req_ := SocketControlGetSockOptRequest{
+	req_ := &SocketControlGetSockOptRequest{
 		Level:   level,
 		Optname: optname,
 	}
-	resp_ := SocketControlGetSockOptResponse{}
-	err := ((*_bindings.SocketControlProxy)(p)).Call(SocketControlGetSockOptOrdinal, &req_, &resp_)
+	resp_ := &SocketControlGetSockOptResponse{}
+	err := ((*_bindings.SocketControlProxy)(p)).Call(SocketControlGetSockOptOrdinal, req_, resp_)
 	return resp_.Code, resp_.Optval, err
 }
 
@@ -1091,12 +1031,8 @@ type SocketControlStub struct {
 func (s *SocketControlStub) Dispatch(ord uint32, b_ []byte, h_ []_zx.Handle) (_bindings.Payload, error) {
 	switch ord {
 	case SocketControlCloseOrdinal:
-		in_ := SocketControlCloseRequest{}
-		if err_ := _bindings.Unmarshal(b_, h_, &in_); err_ != nil {
-			return nil, err_
-		}
-		out_ := SocketControlCloseResponse{}
 		code, err_ := s.Impl.Close()
+		out_ := SocketControlCloseResponse{}
 		out_.Code = code
 		return &out_, err_
 	case SocketControlIoctlOrdinal:
@@ -1104,8 +1040,8 @@ func (s *SocketControlStub) Dispatch(ord uint32, b_ []byte, h_ []_zx.Handle) (_b
 		if err_ := _bindings.Unmarshal(b_, h_, &in_); err_ != nil {
 			return nil, err_
 		}
-		out_ := SocketControlIoctlResponse{}
 		code, out, err_ := s.Impl.Ioctl(in_.Req, in_.In)
+		out_ := SocketControlIoctlResponse{}
 		out_.Code = code
 		out_.Out = out
 		return &out_, err_
@@ -1114,8 +1050,8 @@ func (s *SocketControlStub) Dispatch(ord uint32, b_ []byte, h_ []_zx.Handle) (_b
 		if err_ := _bindings.Unmarshal(b_, h_, &in_); err_ != nil {
 			return nil, err_
 		}
-		out_ := SocketControlConnectResponse{}
 		code, err_ := s.Impl.Connect(in_.Addr)
+		out_ := SocketControlConnectResponse{}
 		out_.Code = code
 		return &out_, err_
 	case SocketControlAcceptOrdinal:
@@ -1123,8 +1059,8 @@ func (s *SocketControlStub) Dispatch(ord uint32, b_ []byte, h_ []_zx.Handle) (_b
 		if err_ := _bindings.Unmarshal(b_, h_, &in_); err_ != nil {
 			return nil, err_
 		}
-		out_ := SocketControlAcceptResponse{}
 		code, err_ := s.Impl.Accept(in_.Flags)
+		out_ := SocketControlAcceptResponse{}
 		out_.Code = code
 		return &out_, err_
 	case SocketControlBindOrdinal:
@@ -1132,8 +1068,8 @@ func (s *SocketControlStub) Dispatch(ord uint32, b_ []byte, h_ []_zx.Handle) (_b
 		if err_ := _bindings.Unmarshal(b_, h_, &in_); err_ != nil {
 			return nil, err_
 		}
-		out_ := SocketControlBindResponse{}
 		code, err_ := s.Impl.Bind(in_.Addr)
+		out_ := SocketControlBindResponse{}
 		out_.Code = code
 		return &out_, err_
 	case SocketControlListenOrdinal:
@@ -1141,27 +1077,19 @@ func (s *SocketControlStub) Dispatch(ord uint32, b_ []byte, h_ []_zx.Handle) (_b
 		if err_ := _bindings.Unmarshal(b_, h_, &in_); err_ != nil {
 			return nil, err_
 		}
-		out_ := SocketControlListenResponse{}
 		code, err_ := s.Impl.Listen(in_.Backlog)
+		out_ := SocketControlListenResponse{}
 		out_.Code = code
 		return &out_, err_
 	case SocketControlGetSockNameOrdinal:
-		in_ := SocketControlGetSockNameRequest{}
-		if err_ := _bindings.Unmarshal(b_, h_, &in_); err_ != nil {
-			return nil, err_
-		}
-		out_ := SocketControlGetSockNameResponse{}
 		code, addr, err_ := s.Impl.GetSockName()
+		out_ := SocketControlGetSockNameResponse{}
 		out_.Code = code
 		out_.Addr = addr
 		return &out_, err_
 	case SocketControlGetPeerNameOrdinal:
-		in_ := SocketControlGetPeerNameRequest{}
-		if err_ := _bindings.Unmarshal(b_, h_, &in_); err_ != nil {
-			return nil, err_
-		}
-		out_ := SocketControlGetPeerNameResponse{}
 		code, addr, err_ := s.Impl.GetPeerName()
+		out_ := SocketControlGetPeerNameResponse{}
 		out_.Code = code
 		out_.Addr = addr
 		return &out_, err_
@@ -1170,8 +1098,8 @@ func (s *SocketControlStub) Dispatch(ord uint32, b_ []byte, h_ []_zx.Handle) (_b
 		if err_ := _bindings.Unmarshal(b_, h_, &in_); err_ != nil {
 			return nil, err_
 		}
-		out_ := SocketControlSetSockOptResponse{}
 		code, err_ := s.Impl.SetSockOpt(in_.Level, in_.Optname, in_.Optval)
+		out_ := SocketControlSetSockOptResponse{}
 		out_.Code = code
 		return &out_, err_
 	case SocketControlGetSockOptOrdinal:
@@ -1179,8 +1107,8 @@ func (s *SocketControlStub) Dispatch(ord uint32, b_ []byte, h_ []_zx.Handle) (_b
 		if err_ := _bindings.Unmarshal(b_, h_, &in_); err_ != nil {
 			return nil, err_
 		}
-		out_ := SocketControlGetSockOptResponse{}
 		code, optval, err_ := s.Impl.GetSockOpt(in_.Level, in_.Optname)
+		out_ := SocketControlGetSockOptResponse{}
 		out_.Code = code
 		out_.Optval = optval
 		return &out_, err_
