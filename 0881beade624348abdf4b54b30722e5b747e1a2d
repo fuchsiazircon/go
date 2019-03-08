@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "8a81d7a5_06ef847c",
+        "filename": "src/syscall/zx/fidl/message.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 80,
+      "author": {
+        "id": 30935
+      },
+      "writtenOn": "2019-03-08T20:02:26Z",
+      "side": 1,
+      "message": "is the idea here that you\u0027re checking for a nil value within a non-nil interface? can you help me understand why that\u0027s needed? this should be a very rare thing.",
+      "range": {
+        "startLine": 80,
+        "startChar": 20,
+        "endLine": 80,
+        "endChar": 46
+      },
+      "revId": "0881beade624348abdf4b54b30722e5b747e1a2d",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    }
+  ]
+}
