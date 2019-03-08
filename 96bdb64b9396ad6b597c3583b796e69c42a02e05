@@ -22,6 +22,30 @@
       "revId": "96bdb64b9396ad6b597c3583b796e69c42a02e05",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "aa3b4c5d_f36dbbc9",
+        "filename": "src/syscall/zx/fidl/message.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 59,
+      "author": {
+        "id": 31168
+      },
+      "writtenOn": "2019-03-08T21:34:32Z",
+      "side": 1,
+      "message": "In the case below that would be nicer, but here it would be odd. This seemed like nicely symmetric, though a bit non-idiomatic.",
+      "parentUuid": "6f9e3cf5_f72b3914",
+      "range": {
+        "startLine": 57,
+        "startChar": 0,
+        "endLine": 59,
+        "endChar": 2
+      },
+      "revId": "96bdb64b9396ad6b597c3583b796e69c42a02e05",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
     }
   ]
 }
