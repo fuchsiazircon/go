@@ -7,6 +7,7 @@
 package fidl
 
 import (
+	"reflect"
 	"sync"
 
 	"syscall/zx"
@@ -54,6 +55,9 @@ type Payload interface {
 // that is, header and payload.
 func MarshalMessage(header *MessageHeader, s Payload, data []byte, handles []zx.Handle) (int, int, error) {
 	MarshalHeader(header, data[:MessageHeaderSize])
+	if isNilPayload(s) {
+		return MessageHeaderSize, 0, nil
+	}
 	// TODO(pascallouis): switch to MarshalNew when ready.
 	nb, nh, err := Marshal(s, data[MessageHeaderSize:], handles[:])
 	return nb + MessageHeaderSize, nh, err
@@ -65,6 +69,13 @@ func UnmarshalMessage(data []byte, handles []zx.Handle, header *MessageHeader, s
 	if err := UnmarshalHeader(data[:MessageHeaderSize], header); err != nil {
 		return err
 	}
+	if isNilPayload(s) {
+		return nil
+	}
 	// TODO(pascallouis): switch to MarshalNew when ready.
 	return Unmarshal(data[MessageHeaderSize:], handles[:], s)
+}
+
+func isNilPayload(s Payload) bool {
+	return s == nil || reflect.ValueOf(s).IsNil()
 }
