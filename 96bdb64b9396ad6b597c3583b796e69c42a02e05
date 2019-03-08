@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "6f9e3cf5_f72b3914",
+        "filename": "src/syscall/zx/fidl/message.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 59,
+      "author": {
+        "id": 30935
+      },
+      "writtenOn": "2019-03-08T21:25:47Z",
+      "side": 1,
+      "message": "nit: I think it\u0027s more natural to arrange in this in the do-stuff-if-payload:\n\nif s !\u003d nil {\n...\n}\n\nreturn nil\n\nditto below.\n\nI leave it up to you.",
+      "range": {
+        "startLine": 57,
+        "startChar": 0,
+        "endLine": 59,
+        "endChar": 2
+      },
+      "revId": "96bdb64b9396ad6b597c3583b796e69c42a02e05",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    }
+  ]
+}
