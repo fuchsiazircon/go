@@ -22,6 +22,30 @@
       "revId": "0881beade624348abdf4b54b30722e5b747e1a2d",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e7614aff_e01d65c9",
+        "filename": "src/syscall/zx/fidl/message.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 80,
+      "author": {
+        "id": 31168
+      },
+      "writtenOn": "2019-03-08T20:48:19Z",
+      "side": 1,
+      "message": "An earlier version of the codegen would create nil of struct types which implemented the interface, requiring this. Improved the codegen, and this is not needed anymore. Simplified.",
+      "parentUuid": "8a81d7a5_06ef847c",
+      "range": {
+        "startLine": 80,
+        "startChar": 20,
+        "endLine": 80,
+        "endChar": 46
+      },
+      "revId": "0881beade624348abdf4b54b30722e5b747e1a2d",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
     }
   ]
 }
