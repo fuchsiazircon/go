@@ -14,15 +14,12 @@ import (
 	"net/internal/socktest"
 	"os"
 	"runtime"
+	"strings"
 	"testing"
 	"time"
 )
 
 func TestCloseRead(t *testing.T) {
-	// TODO(TC-149): disabled without further triage. Needs work.
-	if runtime.GOOS == "fuchsia" {
-		t.Skip("network test disabled for GOOS=fuchsia")
-	}
 	switch runtime.GOOS {
 	case "plan9":
 		t.Skipf("not supported on %s", runtime.GOOS)
@@ -61,6 +58,12 @@ func TestCloseRead(t *testing.T) {
 			err = c.CloseRead()
 		}
 		if err != nil {
+			if runtime.GOOS == "fuchsia" {
+				if !strings.Contains(err.Error(), "closeRead not implemented on fuchsia") {
+					t.Fatal(err)
+				}
+				return
+			}
 			if perr := parseCloseError(err, true); perr != nil {
 				t.Error(perr)
 			}
@@ -75,9 +78,11 @@ func TestCloseRead(t *testing.T) {
 }
 
 func TestCloseWrite(t *testing.T) {
-	// TODO(TC-149): disabled without further triage. Needs work.
+	if runtime.GOOS == "fuchsia" {
+		t.Skip("closeWrite not supported on fuchsia; test hangs")
+	}
 	switch runtime.GOOS {
-	case "nacl", "plan9", "fuchsia":
+	case "nacl", "plan9":
 		t.Skipf("not supported on %s", runtime.GOOS)
 	}
 
@@ -264,9 +269,12 @@ func TestListenerClose(t *testing.T) {
 }
 
 func TestPacketConnClose(t *testing.T) {
-	// TODO(TC-149): disabled without further triage. Needs work.
 	if runtime.GOOS == "fuchsia" {
-		t.Skip("network test disabled for GOOS=fuchsia")
+		defer func() {
+			if r := recover(); !strings.Contains(fmt.Sprintf("%v", r), "TODO listenUDP") {
+				t.Fatal("expected UDP not implemented in fuchsia")
+			}
+		}()
 	}
 	for _, network := range []string{"udp", "unixgram"} {
 		if !testableNetwork(network) {

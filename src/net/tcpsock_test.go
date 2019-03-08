@@ -479,10 +479,6 @@ func TestTCPConcurrentAccept(t *testing.T) {
 }
 
 func TestTCPReadWriteAllocs(t *testing.T) {
-	// TODO(TC-149): disabled without further triage. Needs work.
-	if runtime.GOOS == "fuchsia" {
-		t.Skip("network test disabled for GOOS=fuchsia")
-	}
 	switch runtime.GOOS {
 	case "plan9":
 		// The implementation of asynchronous cancelable
@@ -528,8 +524,14 @@ func TestTCPReadWriteAllocs(t *testing.T) {
 			t.Fatal(err)
 		}
 	})
-	if allocs > 0 {
-		t.Fatalf("got %v; want 0", allocs)
+	if runtime.GOOS == "fuchsia" {
+		if allocs != 2 {
+			t.Fatalf("got %v; want 2", allocs)
+		}
+	} else {
+		if allocs > 0 {
+			t.Fatalf("got %v; want 0", allocs)
+		}
 	}
 
 	var bufwrt [128]byte
@@ -550,8 +552,14 @@ func TestTCPReadWriteAllocs(t *testing.T) {
 			t.Fatal(err)
 		}
 	})
-	if allocs > 0 {
-		t.Fatalf("got %v; want 0", allocs)
+	if runtime.GOOS == "fuchsia" {
+		if allocs != 2 {
+			t.Fatalf("got %v; want 2", allocs)
+		}
+	} else {
+		if allocs > 0 {
+			t.Fatalf("got %v; want 0", allocs)
+		}
 	}
 }
 
