@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "fe42c82b_7bd4108b",
+        "filename": "src/syscall/zx/io/impl.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 911,
+      "author": {
+        "id": 30935
+      },
+      "writtenOn": "2019-03-09T21:23:24Z",
+      "side": 1,
+      "message": "bindings.Unmarshal calls reflect.TypeOf on this nil interface; the crash is on the reflect.TypeOf line, but I don\u0027t know why it crashes. I can\u0027t repro on the playground https://play.golang.org/p/VRJ8bWJdsHV",
+      "range": {
+        "startLine": 910,
+        "startChar": 0,
+        "endLine": 911,
+        "endChar": 60
+      },
+      "revId": "21b9dde7d2c7588125ae165898075474b8f18a21",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    }
+  ]
+}
