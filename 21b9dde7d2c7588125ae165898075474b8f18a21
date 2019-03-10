@@ -22,6 +22,30 @@
       "revId": "21b9dde7d2c7588125ae165898075474b8f18a21",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6c193988_c0566291",
+        "filename": "src/syscall/zx/io/impl.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 911,
+      "author": {
+        "id": 31168
+      },
+      "writtenOn": "2019-03-10T15:58:24Z",
+      "side": 1,
+      "message": "The crash is a bit of a mistert, indeed... But the codegen is actually wrong: in this case, there is nothing to unmarshal, and these lines should simply not be there. It should go straight to the \"out_ :\u003d \u0026NodeSyncResponse{}\". Will fix that.",
+      "parentUuid": "fe42c82b_7bd4108b",
+      "range": {
+        "startLine": 910,
+        "startChar": 0,
+        "endLine": 911,
+        "endChar": 60
+      },
+      "revId": "21b9dde7d2c7588125ae165898075474b8f18a21",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
     }
   ]
 }
