@@ -96,6 +96,30 @@
     },
     {
       "key": {
+        "uuid": "dcde34be_821753bb",
+        "filename": "src/syscall/zx/fidl/fidl_test/encoding_new_test.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 350,
+      "author": {
+        "id": 30935
+      },
+      "writtenOn": "2019-03-11T15:35:49Z",
+      "side": 1,
+      "message": "Ah! Consider a comment.",
+      "parentUuid": "4b7b64cf_66a62819",
+      "range": {
+        "startLine": 345,
+        "startChar": 0,
+        "endLine": 350,
+        "endChar": 5
+      },
+      "revId": "ce88c99ae31bcf5ac6f1f62b139846ec6d744702",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "23c25cde_33336bd8",
         "filename": "src/syscall/zx/fidl/fidl_test/encoding_new_test.go",
         "patchSetId": 3
@@ -140,6 +164,30 @@
       "revId": "ce88c99ae31bcf5ac6f1f62b139846ec6d744702",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "0dbe17e9_571793b8",
+        "filename": "src/syscall/zx/fidl/fidl_test/encoding_new_test.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 797,
+      "author": {
+        "id": 30935
+      },
+      "writtenOn": "2019-03-11T15:35:49Z",
+      "side": 1,
+      "message": "scope it? if ... err :\u003d ...; err !\u003d nil { .. }",
+      "parentUuid": "a13a9b9a_f515593d",
+      "range": {
+        "startLine": 797,
+        "startChar": 2,
+        "endLine": 797,
+        "endChar": 14
+      },
+      "revId": "ce88c99ae31bcf5ac6f1f62b139846ec6d744702",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
     }
   ]
 }
