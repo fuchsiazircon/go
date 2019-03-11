@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "2dea8b9c_cc92e4c0",
+        "filename": "src/net/net_test.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 66,
+      "author": {
+        "id": 30935
+      },
+      "writtenOn": "2019-03-11T18:32:54Z",
+      "side": 1,
+      "message": "This will fail if/when we implement closeRead, which will loudly remind us to fully-enable the test.",
+      "parentUuid": "fbb658d2_f0f2fa43",
+      "revId": "c0ef2d52f3fcc6db7b3736d537abebd0d9509a18",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "014c7768_b5f48849",
         "filename": "src/net/net_test.go",
         "patchSetId": 1
@@ -36,6 +54,24 @@
     },
     {
       "key": {
+        "uuid": "51a53ea1_5522bd6d",
+        "filename": "src/net/net_test.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 83,
+      "author": {
+        "id": 30935
+      },
+      "writtenOn": "2019-03-11T18:32:54Z",
+      "side": 1,
+      "message": "because it reduces the diff from upstream and documents the specific reason this is disabled on fuchsia",
+      "parentUuid": "014c7768_b5f48849",
+      "revId": "c0ef2d52f3fcc6db7b3736d537abebd0d9509a18",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "bd159ae5_42e31589",
         "filename": "src/net/net_test.go",
         "patchSetId": 1
@@ -50,6 +86,24 @@
       "revId": "c0ef2d52f3fcc6db7b3736d537abebd0d9509a18",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7ed3eb11_dc5ff6e4",
+        "filename": "src/net/net_test.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 277,
+      "author": {
+        "id": 30935
+      },
+      "writtenOn": "2019-03-11T18:32:54Z",
+      "side": 1,
+      "message": "same as above; if we implement UDP, it\u0027s better that this test fail loudly as a reminder that it should be re-enabled.",
+      "parentUuid": "bd159ae5_42e31589",
+      "revId": "c0ef2d52f3fcc6db7b3736d537abebd0d9509a18",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
     }
   ]
 }
