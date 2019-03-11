@@ -1,0 +1,55 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "fbb658d2_f0f2fa43",
+        "filename": "src/net/net_test.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 66,
+      "author": {
+        "id": 5010
+      },
+      "writtenOn": "2019-03-11T18:30:27Z",
+      "side": 1,
+      "message": "I don\u0027t think it make sense to enable TestCloseRead when TestCloseRead is not implemented on fuchsia. What is the benefit to partially enable it?",
+      "revId": "c0ef2d52f3fcc6db7b3736d537abebd0d9509a18",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "014c7768_b5f48849",
+        "filename": "src/net/net_test.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 83,
+      "author": {
+        "id": 5010
+      },
+      "writtenOn": "2019-03-11T18:30:27Z",
+      "side": 1,
+      "message": "why is this better than the current code?",
+      "revId": "c0ef2d52f3fcc6db7b3736d537abebd0d9509a18",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "bd159ae5_42e31589",
+        "filename": "src/net/net_test.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 277,
+      "author": {
+        "id": 5010
+      },
+      "writtenOn": "2019-03-11T18:30:27Z",
+      "side": 1,
+      "message": "listenUDP is not implemented on fuchsia. It means nothing really works in this test.\nI think the current code, which skips the whole test, is more reasonable.",
+      "revId": "c0ef2d52f3fcc6db7b3736d537abebd0d9509a18",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    }
+  ]
+}
