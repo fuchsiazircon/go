@@ -73,6 +73,24 @@
     },
     {
       "key": {
+        "uuid": "eaee1d0d_6b7e1a07",
+        "filename": "src/net/net_test.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 66,
+      "author": {
+        "id": 5010
+      },
+      "writtenOn": "2019-03-11T22:30:32Z",
+      "side": 1,
+      "message": "I think you can just update the comment to say \"closeRead not implemented on fuchsia\". It doesn\u0027t make sense to enable TestCloseRead when fuchsia doesn\u0027t support closeRead.\nI don\u0027t think it goes stale because you will run TestCloseRead if you ever try to support closeRead on fuchsia (It is hard to believe the change would pass a code review without enabling TestCloseRead).",
+      "parentUuid": "8fc2401c_45083559",
+      "revId": "c0ef2d52f3fcc6db7b3736d537abebd0d9509a18",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "014c7768_b5f48849",
         "filename": "src/net/net_test.go",
         "patchSetId": 1
@@ -138,6 +156,24 @@
       "side": 1,
       "message": "Again, don\u0027t understand the objection. The previous comment is \"disabled without triage\".",
       "parentUuid": "6b55624b_b8ed0db4",
+      "revId": "c0ef2d52f3fcc6db7b3736d537abebd0d9509a18",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7eea9e59_6f4dcbb9",
+        "filename": "src/net/net_test.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 83,
+      "author": {
+        "id": 5010
+      },
+      "writtenOn": "2019-03-11T22:30:32Z",
+      "side": 1,
+      "message": "I think you should just update the comment. I\u0027m objecting your code change (i.e. switch \u003d\u003e if).",
+      "parentUuid": "812fba6d_f054791a",
       "revId": "c0ef2d52f3fcc6db7b3736d537abebd0d9509a18",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
       "unresolved": true
