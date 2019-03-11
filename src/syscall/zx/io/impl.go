@@ -170,8 +170,7 @@ func (x SeekOrigin) String() string {
 // The default protocol, interface information must be acquired some
 // other way.
 type Service struct {
-	_        struct{} `fidl2:"s,1,1"`
-	Reserved uint8
+	_ struct{} `fidl2:"s,1,1"`
 }
 
 var _mService = _bindings.CreateLazyMarshaler(Service{})
@@ -214,8 +213,7 @@ func (_ *FileObject) InlineSize() int {
 
 // The object may be cast to interface 'Directory'.
 type DirectoryObject struct {
-	_        struct{} `fidl2:"s,1,1"`
-	Reserved uint8
+	_ struct{} `fidl2:"s,1,1"`
 }
 
 var _mDirectoryObject = _bindings.CreateLazyMarshaler(DirectoryObject{})
@@ -880,6 +878,10 @@ type NodeStub struct {
 }
 
 func (s *NodeStub) Dispatch(ord uint32, b_ []byte, h_ []_zx.Handle) (_bindings.Payload, error) {
+	return s.DispatchNew(ord, b_, h_)
+}
+
+func (s *NodeStub) DispatchNew(ord uint32, b_ []byte, h_ []_zx.Handle) (_bindings.Message, error) {
 	switch ord {
 	case NodeCloneOrdinal:
 		in_ := NodeCloneRequest{}
@@ -1912,6 +1914,10 @@ type FileStub struct {
 }
 
 func (s *FileStub) Dispatch(ord uint32, b_ []byte, h_ []_zx.Handle) (_bindings.Payload, error) {
+	return s.DispatchNew(ord, b_, h_)
+}
+
+func (s *FileStub) DispatchNew(ord uint32, b_ []byte, h_ []_zx.Handle) (_bindings.Message, error) {
 	switch ord {
 	case FileCloneOrdinal:
 		in_ := FileCloneRequest{}
@@ -2134,6 +2140,10 @@ type DirectoryWatcherStub struct {
 }
 
 func (s *DirectoryWatcherStub) Dispatch(ord uint32, b_ []byte, h_ []_zx.Handle) (_bindings.Payload, error) {
+	return s.DispatchNew(ord, b_, h_)
+}
+
+func (s *DirectoryWatcherStub) DispatchNew(ord uint32, b_ []byte, h_ []_zx.Handle) (_bindings.Message, error) {
 	switch ord {
 	case DirectoryWatcherOnEventOrdinal:
 		in_ := DirectoryWatcherOnEventRequest{}
@@ -3037,6 +3047,10 @@ type DirectoryStub struct {
 }
 
 func (s *DirectoryStub) Dispatch(ord uint32, b_ []byte, h_ []_zx.Handle) (_bindings.Payload, error) {
+	return s.DispatchNew(ord, b_, h_)
+}
+
+func (s *DirectoryStub) DispatchNew(ord uint32, b_ []byte, h_ []_zx.Handle) (_bindings.Message, error) {
 	switch ord {
 	case DirectoryCloneOrdinal:
 		in_ := DirectoryCloneRequest{}
@@ -4317,6 +4331,10 @@ type DirectoryAdminStub struct {
 }
 
 func (s *DirectoryAdminStub) Dispatch(ord uint32, b_ []byte, h_ []_zx.Handle) (_bindings.Payload, error) {
+	return s.DispatchNew(ord, b_, h_)
+}
+
+func (s *DirectoryAdminStub) DispatchNew(ord uint32, b_ []byte, h_ []_zx.Handle) (_bindings.Message, error) {
 	switch ord {
 	case DirectoryAdminCloneOrdinal:
 		in_ := DirectoryAdminCloneRequest{}
