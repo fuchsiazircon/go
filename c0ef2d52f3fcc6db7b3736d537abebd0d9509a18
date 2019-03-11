@@ -37,6 +37,24 @@
     },
     {
       "key": {
+        "uuid": "b4f34a69_4665dc33",
+        "filename": "src/net/net_test.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 66,
+      "author": {
+        "id": 5010
+      },
+      "writtenOn": "2019-03-11T21:44:44Z",
+      "side": 1,
+      "message": "This is the test whoever implements closeRead will run (otherwise how to test the implementation?) I don\u0027t think we need the reminder.",
+      "parentUuid": "2dea8b9c_cc92e4c0",
+      "revId": "c0ef2d52f3fcc6db7b3736d537abebd0d9509a18",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "014c7768_b5f48849",
         "filename": "src/net/net_test.go",
         "patchSetId": 1
@@ -69,6 +87,24 @@
       "revId": "c0ef2d52f3fcc6db7b3736d537abebd0d9509a18",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "6b55624b_b8ed0db4",
+        "filename": "src/net/net_test.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 83,
+      "author": {
+        "id": 5010
+      },
+      "writtenOn": "2019-03-11T21:44:44Z",
+      "side": 1,
+      "message": "I think we want to send the change for fuchsia to upstream. I don\u0027t think upstream likes this change.",
+      "parentUuid": "51a53ea1_5522bd6d",
+      "revId": "c0ef2d52f3fcc6db7b3736d537abebd0d9509a18",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
     },
     {
       "key": {
