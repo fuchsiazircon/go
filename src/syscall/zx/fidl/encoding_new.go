@@ -94,7 +94,12 @@ func (m *lazyMarshaler) unmarshal(in *decoder, v reflect.Value) error {
 	return m.delegate.unmarshal(in, v)
 }
 
-// MarshalNew marshals (or encodes) a message into the data and handles slices.
+// Marshal marshals (or encodes) a message into the data and handles slices.
+func Marshal(s Payload, data []byte, handles []zx.Handle) (int, int, error) {
+	return MarshalNew(s.(Message), data, handles)
+}
+
+// TODO(pascallouis): promote to being The Marshal.
 func MarshalNew(message Message, data []byte, handles []zx.Handle) (int, int, error) {
 	// By construction, we know that message is a pointer to a struct since
 	// we only generate pointer receiver methods for top-level messages.
@@ -116,9 +121,15 @@ func MarshalNew(message Message, data []byte, handles []zx.Handle) (int, int, er
 	return len(out.buffer), len(out.handles), nil
 }
 
-// UnmarshalNew unmarshals (or decodes) into message using the data and handles
+// Unmarshal unmarshals (or decodes) into message using the data and handles
 // slices.
-func UnmarshalNew(data []byte, handles []zx.Handle, message Message) error {
+func Unmarshal(data []byte, handles []zx.Handle, s Payload) error {
+	_, _, err := UnmarshalNew(data, handles, s.(Message))
+	return err
+}
+
+// TODO(pascallouis): promote to being The Unmarshal.
+func UnmarshalNew(data []byte, handles []zx.Handle, message Message) (int, int, error) {
 	// By construction, we know that message is a pointer to a struct since
 	// we only generate pointer receiver methods for top-level messages.
 	// Should one implement the interface differently, and call into this
@@ -136,7 +147,10 @@ func UnmarshalNew(data []byte, handles []zx.Handle, message Message) error {
 		handles:    handles,
 		nextObject: nextObject,
 	}
-	return m.unmarshal(in, v)
+	if err := m.unmarshal(in, v); err != nil {
+		return 0, 0, err
+	}
+	return len(in.buffer), len(handles) - len(in.handles), nil
 }
 
 const tagKey = "fidl2"
@@ -1147,7 +1161,7 @@ func (m mInt) getSize() int {
 
 func (m mInt) marshal(v reflect.Value, out *encoder) error {
 	size := int(m)
-	out.writeInt(v.Int(), size)
+	out.writeUint(uint64(v.Int()), size)
 	return nil
 }
 
