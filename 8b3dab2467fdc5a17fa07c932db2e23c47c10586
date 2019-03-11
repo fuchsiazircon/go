@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "63e024c3_35e3c8cc",
+        "filename": "src/syscall/zx/fidl/message.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 46,
+      "author": {
+        "id": 31168
+      },
+      "writtenOn": "2019-03-11T15:23:25Z",
+      "side": 1,
+      "message": "See https://fuchsia-review.googlesource.com/c/third_party/go/+/262128/4..5/src/syscall/zx/fidl/message.go for diff",
+      "parentUuid": "2da1df13_e00f1bc7",
+      "revId": "8b3dab2467fdc5a17fa07c932db2e23c47c10586",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "eba8d8ee_c7084122",
         "filename": "src/syscall/zx/fidl/message.go",
         "patchSetId": 2
