@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "d3d4f430_4846a063",
+        "filename": "src/syscall/zx/fidl/fidl_test/encoding_new_test.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 284,
+      "author": {
+        "id": 30935
+      },
+      "writtenOn": "2019-03-11T14:50:12Z",
+      "side": 1,
+      "message": "any reason not to delete this?",
+      "range": {
+        "startLine": 284,
+        "startChar": 1,
+        "endLine": 284,
+        "endChar": 21
+      },
+      "revId": "ce88c99ae31bcf5ac6f1f62b139846ec6d744702",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6f076e46_c717f98b",
+        "filename": "src/syscall/zx/fidl/fidl_test/encoding_new_test.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 350,
+      "author": {
+        "id": 30935
+      },
+      "writtenOn": "2019-03-11T14:50:12Z",
+      "side": 1,
+      "message": "why bother with this?",
+      "range": {
+        "startLine": 345,
+        "startChar": 0,
+        "endLine": 350,
+        "endChar": 5
+      },
+      "revId": "ce88c99ae31bcf5ac6f1f62b139846ec6d744702",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "23c25cde_33336bd8",
+        "filename": "src/syscall/zx/fidl/fidl_test/encoding_new_test.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 797,
+      "author": {
+        "id": 30935
+      },
+      "writtenOn": "2019-03-11T14:50:12Z",
+      "side": 1,
+      "message": "unchecked error, ditto below",
+      "range": {
+        "startLine": 797,
+        "startChar": 2,
+        "endLine": 797,
+        "endChar": 14
+      },
+      "revId": "ce88c99ae31bcf5ac6f1f62b139846ec6d744702",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    }
+  ]
+}
