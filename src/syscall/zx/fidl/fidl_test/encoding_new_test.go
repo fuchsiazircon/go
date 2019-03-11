@@ -18,30 +18,6 @@ import (
 	. "syscall/zx/fidl/bindingstest"
 )
 
-type marshalFunc struct {
-	name string
-	fn   func(Message, []byte, []zx.Handle) (int, int, error)
-}
-
-var marshalFuncs = []marshalFunc{
-	{"Marshal", func(input Message, respb []byte, resph []zx.Handle) (int, int, error) {
-		return Marshal(input, respb, resph)
-	}},
-	{"MarshalNew", MarshalNew},
-}
-
-type unmarshalFunc struct {
-	name string
-	fn   func([]byte, []zx.Handle, Message) error
-}
-
-var unmarshalFuncs = []unmarshalFunc{
-	{"Unmarshal", func(respb []byte, resph []zx.Handle, output Message) error {
-		return Unmarshal(respb, resph, output)
-	}},
-	{"UnmarshalNew", UnmarshalNew},
-}
-
 type example struct {
 	name       string
 	input      Message
@@ -305,16 +281,13 @@ func fuchsia() []example {
 	}
 }
 
-type checker struct {
-	marshalFunc
-	unmarshalFunc
-}
+type checker struct{}
 
 func (c checker) check(t *testing.T, input Message, expectSize int) {
 	t.Helper()
 	var respb [zx.ChannelMaxMessageBytes]byte
 	var resph [zx.ChannelMaxMessageHandles]zx.Handle
-	nb, nh, err := c.marshalFunc.fn(input, respb[:], resph[:])
+	nb, nh, err := MarshalNew(input, respb[:], resph[:])
 	if err != nil {
 		t.Fatalf("marshal: failed: %s", err)
 	}
@@ -322,29 +295,32 @@ func (c checker) check(t *testing.T, input Message, expectSize int) {
 		t.Fatalf("marshal: expected size %d but got %d: %v", expectSize, nb, respb[:nb])
 	}
 	output := makeDefault(input)
-	if err := c.unmarshalFunc.fn(respb[:nb], resph[:nh], output); err != nil {
+	nbActual, nhActual, err := UnmarshalNew(respb[:nb], resph[:nh], output)
+	if err != nil {
 		t.Fatalf("unmarshal: failed: %s", err)
 	}
 	if !reflect.DeepEqual(input, output) {
 		t.Fatalf("unmarshal: expected: %v, got: %v", input, output)
 	}
+	if nb != nbActual {
+		t.Fatalf("unmarshal: num bytes, expected: %d, got: %d", nb, nbActual)
+	}
+	if nh != nhActual {
+		t.Fatalf("unmarshal: num handles, expected: %d, got: %d", nh, nhActual)
+	}
 }
 
 func TestCorrectness(t *testing.T) {
-	for _, m := range marshalFuncs {
-		for _, u := range unmarshalFuncs {
-			c := checker{m, u}
-			for _, ex := range general() {
-				t.Run(fmt.Sprintf("%s-%s-%s", m.name, u.name, ex.name), func(t *testing.T) {
-					c.check(t, ex.input, ex.expectSize)
-				})
-			}
-			for _, ex := range fuchsia() {
-				t.Run(fmt.Sprintf("%s-%s-%s", m.name, u.name, ex.name), func(t *testing.T) {
-					c.check(t, ex.input, ex.expectSize)
-				})
-			}
-		}
+	c := checker{}
+	for _, ex := range general() {
+		t.Run(ex.name, func(t *testing.T) {
+			c.check(t, ex.input, ex.expectSize)
+		})
+	}
+	for _, ex := range fuchsia() {
+		t.Run(ex.name, func(t *testing.T) {
+			c.check(t, ex.input, ex.expectSize)
+		})
 	}
 }
 
@@ -365,37 +341,40 @@ type successCase struct {
 }
 
 func (ex successCase) check(t *testing.T) {
-	for _, mFn := range marshalFuncs {
-		for _, uFn := range unmarshalFuncs {
-			t.Run(ex.name+"_"+mFn.name+"_"+uFn.name, func(t *testing.T) {
-				defer func() {
-					if r := recover(); r != nil {
-						t.Fatalf("panic: %s", r)
-						panic(r)
-					}
-				}()
-				var respb [zx.ChannelMaxMessageBytes]byte
-				var resph [zx.ChannelMaxMessageHandles]zx.Handle
-				nb, nh, err := mFn.fn(ex.input, respb[:], resph[:])
-				if err != nil {
-					t.Fatal(err)
-				}
-				if nh != 0 {
-					t.Fatalf("no handles expected, got %d", nh)
-				}
-				if !reflect.DeepEqual(ex.bytes, respb[:nb]) {
-					t.Fatalf("expected %v, got %v", ex.bytes, respb[:nb])
-				}
-				output := makeDefault(ex.input)
-				if err := uFn.fn(respb[:nb], resph[:nh], output); err != nil {
-					t.Fatalf("unmarshal: failed: %s", err)
-				}
-				if !reflect.DeepEqual(ex.input, output) {
-					t.Fatalf("unmarshal: expected: %v, got: %v", ex.input, output)
-				}
-			})
+	t.Run(ex.name, func(t *testing.T) {
+		defer func() {
+			if r := recover(); r != nil {
+				t.Fatalf("panic: %s", r)
+				panic(r)
+			}
+		}()
+		var respb [zx.ChannelMaxMessageBytes]byte
+		var resph [zx.ChannelMaxMessageHandles]zx.Handle
+		nb, nh, err := MarshalNew(ex.input, respb[:], resph[:])
+		if err != nil {
+			t.Fatal(err)
 		}
-	}
+		if nh != 0 {
+			t.Fatalf("no handles expected, got %d", nh)
+		}
+		if !reflect.DeepEqual(ex.bytes, respb[:nb]) {
+			t.Fatalf("expected %v, got %v", ex.bytes, respb[:nb])
+		}
+		output := makeDefault(ex.input)
+		nbActual, nhActual, err := UnmarshalNew(respb[:nb], resph[:nh], output)
+		if err != nil {
+			t.Fatalf("unmarshal: failed: %s", err)
+		}
+		if !reflect.DeepEqual(ex.input, output) {
+			t.Fatalf("unmarshal: expected: %v, got: %v", ex.input, output)
+		}
+		if nb != nbActual {
+			t.Fatalf("unmarshal: num bytes, expected: %d, got: %d", nb, nbActual)
+		}
+		if nh != nhActual {
+			t.Fatalf("unmarshal: num handles, expected: %d, got: %d", nh, nhActual)
+		}
+	})
 }
 
 type errorCaseUnmarshal struct {
@@ -814,12 +793,10 @@ func TestTableCompatibilityWithXY(t *testing.T) {
 		&TestNewerSimpleTable{Table: nst},
 	}
 	for _, expected := range cases {
-		for _, u := range unmarshalFuncs {
-			output := makeDefault(expected)
-			u.fn(simpleTableWithXY, nil, output)
-			if !reflect.DeepEqual(expected, output) {
-				t.Fatalf("unmarshal: expected: %v, got: %v", expected, output)
-			}
+		output := makeDefault(expected)
+		UnmarshalNew(simpleTableWithXY, nil, output)
+		if !reflect.DeepEqual(expected, output) {
+			t.Fatalf("unmarshal: expected: %v, got: %v", expected, output)
 		}
 	}
 }
@@ -836,12 +813,10 @@ func TestTableCompatibilityWithY(t *testing.T) {
 		&TestNewerSimpleTable{Table: nst},
 	}
 	for _, expected := range cases {
-		for _, u := range unmarshalFuncs {
-			output := makeDefault(expected)
-			u.fn(simpleTableWithY, nil, output)
-			if !reflect.DeepEqual(expected, output) {
-				t.Fatalf("unmarshal: expected: %v, got: %v", expected, output)
-			}
+		output := makeDefault(expected)
+		UnmarshalNew(simpleTableWithY, nil, output)
+		if !reflect.DeepEqual(expected, output) {
+			t.Fatalf("unmarshal: expected: %v, got: %v", expected, output)
 		}
 	}
 }
@@ -900,7 +875,7 @@ func TestFailuresMarshal(t *testing.T) {
 func TestFailuresUnmarshalNoHandles(t *testing.T) {
 	for _, ex := range allErrorCasesUnmarshal {
 		t.Run(ex.name, func(t *testing.T) {
-			err := UnmarshalNew(ex.input, nil, ex.message)
+			_, _, err := UnmarshalNew(ex.input, nil, ex.message)
 			validationErr, ok := err.(ValidationError)
 			if !ok {
 				t.Fatalf("expected ValidationError, was %v", err)
@@ -913,19 +888,17 @@ func TestFailuresUnmarshalNoHandles(t *testing.T) {
 }
 
 func benchmarkMarshal(b *testing.B, ex example) {
-	for _, m := range marshalFuncs {
-		b.Run(fmt.Sprintf("%s-%s", m.name, ex.name), func(b *testing.B) {
-			b.StopTimer()
-			var respb [zx.ChannelMaxMessageBytes]byte
-			var resph [zx.ChannelMaxMessageHandles]zx.Handle
-			b.StartTimer()
-			for n := 0; n < b.N; n++ {
-				if _, _, err := m.fn(ex.input, respb[:], resph[:]); err != nil {
-					b.Fail()
-				}
+	b.Run(ex.name, func(b *testing.B) {
+		b.StopTimer()
+		var respb [zx.ChannelMaxMessageBytes]byte
+		var resph [zx.ChannelMaxMessageHandles]zx.Handle
+		b.StartTimer()
+		for n := 0; n < b.N; n++ {
+			if _, _, err := MarshalNew(ex.input, respb[:], resph[:]); err != nil {
+				b.Fail()
 			}
-		})
-	}
+		}
+	})
 }
 
 func BenchmarkMarshal(b *testing.B) {
@@ -938,24 +911,22 @@ func BenchmarkMarshal(b *testing.B) {
 }
 
 func benchmarkUnmarshal(b *testing.B, ex example) {
-	for _, u := range unmarshalFuncs {
-		b.Run(fmt.Sprintf("%s-%s", u.name, ex.name), func(b *testing.B) {
-			b.StopTimer()
-			var respb [zx.ChannelMaxMessageBytes]byte
-			var resph [zx.ChannelMaxMessageHandles]zx.Handle
-			nb, nh, err := Marshal(ex.input, respb[:], resph[:])
-			if err != nil {
+	b.Run(ex.name, func(b *testing.B) {
+		b.StopTimer()
+		var respb [zx.ChannelMaxMessageBytes]byte
+		var resph [zx.ChannelMaxMessageHandles]zx.Handle
+		nb, nh, err := MarshalNew(ex.input, respb[:], resph[:])
+		if err != nil {
+			b.Fail()
+		}
+		output := makeDefault(ex.input)
+		b.StartTimer()
+		for n := 0; n < b.N; n++ {
+			if _, _, err := UnmarshalNew(respb[:nb], resph[:nh], output); err != nil {
 				b.Fail()
 			}
-			output := makeDefault(ex.input)
-			b.StartTimer()
-			for n := 0; n < b.N; n++ {
-				if err := u.fn(respb[:nb], resph[:nh], output); err != nil {
-					b.Fail()
-				}
-			}
-		})
-	}
+		}
+	})
 }
 
 func BenchmarkUnmarshal(b *testing.B) {
