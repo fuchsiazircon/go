@@ -1397,6 +1397,10 @@ type Test1Stub struct {
 }
 
 func (s *Test1Stub) Dispatch(ord uint32, b_ []byte, h_ []_zx.Handle) (_bindings.Payload, error) {
+	return s.DispatchNew(ord, b_, h_)
+}
+
+func (s *Test1Stub) DispatchNew(ord uint32, b_ []byte, h_ []_zx.Handle) (_bindings.Message, error) {
 	switch ord {
 	case Test1EchoOrdinal:
 		in_ := Test1EchoRequest{}
