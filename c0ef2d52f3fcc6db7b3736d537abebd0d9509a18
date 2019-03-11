@@ -55,6 +55,24 @@
     },
     {
       "key": {
+        "uuid": "8fc2401c_45083559",
+        "filename": "src/net/net_test.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 66,
+      "author": {
+        "id": 30935
+      },
+      "writtenOn": "2019-03-11T21:55:53Z",
+      "side": 1,
+      "message": "I\u0027m really not understanding the objections here. The previous code says \"disabled without triage\" - how is that better? This tells you exactly why the test is disabled and you can be sure that this hasn\u0027t gone stale.",
+      "parentUuid": "b4f34a69_4665dc33",
+      "revId": "c0ef2d52f3fcc6db7b3736d537abebd0d9509a18",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "014c7768_b5f48849",
         "filename": "src/net/net_test.go",
         "patchSetId": 1
@@ -102,6 +120,24 @@
       "side": 1,
       "message": "I think we want to send the change for fuchsia to upstream. I don\u0027t think upstream likes this change.",
       "parentUuid": "51a53ea1_5522bd6d",
+      "revId": "c0ef2d52f3fcc6db7b3736d537abebd0d9509a18",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "812fba6d_f054791a",
+        "filename": "src/net/net_test.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 83,
+      "author": {
+        "id": 30935
+      },
+      "writtenOn": "2019-03-11T21:55:53Z",
+      "side": 1,
+      "message": "Again, don\u0027t understand the objection. The previous comment is \"disabled without triage\".",
+      "parentUuid": "6b55624b_b8ed0db4",
       "revId": "c0ef2d52f3fcc6db7b3736d537abebd0d9509a18",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
       "unresolved": true
