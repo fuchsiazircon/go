@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "2da1df13_e00f1bc7",
+        "filename": "src/syscall/zx/fidl/message.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 46,
+      "author": {
+        "id": 31168
+      },
+      "writtenOn": "2019-03-11T15:22:39Z",
+      "side": 1,
+      "message": "This is written as you suggested, however I don\u0027t find it particularly clear. Will switch to other style, and we can compare.",
+      "revId": "8b3dab2467fdc5a17fa07c932db2e23c47c10586",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "eba8d8ee_c7084122",
+        "filename": "src/syscall/zx/fidl/message.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 60,
+      "author": {
+        "id": 31168
+      },
+      "writtenOn": "2019-03-11T15:22:39Z",
+      "side": 1,
+      "message": "Ditto.",
+      "revId": "8b3dab2467fdc5a17fa07c932db2e23c47c10586",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    }
+  ]
+}

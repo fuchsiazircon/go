@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "339f2ab4_8d60d27f",
+        "filename": "src/syscall/zx/fidl/fidl_test/encoding_new_test.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 284,
+      "author": {
+        "id": 31168
+      },
+      "writtenOn": "2019-03-11T15:22:39Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d3d4f430_4846a063",
+      "range": {
+        "startLine": 284,
+        "startChar": 1,
+        "endLine": 284,
+        "endChar": 21
+      },
+      "revId": "ce88c99ae31bcf5ac6f1f62b139846ec6d744702",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "6f076e46_c717f98b",
         "filename": "src/syscall/zx/fidl/fidl_test/encoding_new_test.go",
         "patchSetId": 3
@@ -48,6 +72,30 @@
     },
     {
       "key": {
+        "uuid": "4b7b64cf_66a62819",
+        "filename": "src/syscall/zx/fidl/fidl_test/encoding_new_test.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 350,
+      "author": {
+        "id": 31168
+      },
+      "writtenOn": "2019-03-11T15:22:39Z",
+      "side": 1,
+      "message": "It\u0027s useful when testing on device: you get the stack trace on the fucshia machine, and a visible error on the command line (different tab in terminal for instance).",
+      "parentUuid": "6f076e46_c717f98b",
+      "range": {
+        "startLine": 345,
+        "startChar": 0,
+        "endLine": 350,
+        "endChar": 5
+      },
+      "revId": "ce88c99ae31bcf5ac6f1f62b139846ec6d744702",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "23c25cde_33336bd8",
         "filename": "src/syscall/zx/fidl/fidl_test/encoding_new_test.go",
         "patchSetId": 3
@@ -68,6 +116,30 @@
       "revId": "ce88c99ae31bcf5ac6f1f62b139846ec6d744702",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a13a9b9a_f515593d",
+        "filename": "src/syscall/zx/fidl/fidl_test/encoding_new_test.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 797,
+      "author": {
+        "id": 31168
+      },
+      "writtenOn": "2019-03-11T15:22:39Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "23c25cde_33336bd8",
+      "range": {
+        "startLine": 797,
+        "startChar": 2,
+        "endLine": 797,
+        "endChar": 14
+      },
+      "revId": "ce88c99ae31bcf5ac6f1f62b139846ec6d744702",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
     }
   ]
 }
