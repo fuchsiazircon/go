@@ -265,3 +265,21 @@ struct TestFuchsiaIoWriteAtRequest {
     vector<uint8>:kMaxBuf data;
     uint64 offset;
 };
+
+protocol EthernetDevice {};
+
+struct InterfaceConfig {
+    string name;
+    IpAddressConfig ip_address_config;
+};
+
+union IpAddressConfig {
+    array<uint32>:6 padding_size_24_align_4;
+    bool dhcp;
+};
+
+struct TestAddEthernetDeviceRequest {
+    string topological_path;
+    InterfaceConfig config;
+    EthernetDevice device;
+};

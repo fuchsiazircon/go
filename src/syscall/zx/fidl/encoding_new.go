@@ -449,6 +449,7 @@ func (m mStruct) marshal(v reflect.Value, out *encoder) error {
 			return err
 		}
 	}
+	out.head = align(out.head, m.alignment)
 	return nil
 }
 
@@ -458,6 +459,7 @@ func (m mStruct) unmarshal(in *decoder, v reflect.Value) error {
 			return err
 		}
 	}
+	in.head = align(in.head, m.alignment)
 	return nil
 }
 
