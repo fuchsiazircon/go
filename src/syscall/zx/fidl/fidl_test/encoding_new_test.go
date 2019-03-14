@@ -7,6 +7,7 @@
 package fidl_test
 
 import (
+	"bytes"
 	"fmt"
 	"math/rand"
 	"reflect"
@@ -359,9 +360,10 @@ func makeDefault(msg Message) Message {
 // successCase represents a golden test for a success case, where encoding
 // and decoding should succceed.
 type successCase struct {
-	name  string
-	input Message
-	bytes []byte
+	name    string
+	input   Message
+	bytes   []byte
+	handles []zx.Handle
 }
 
 func (ex successCase) check(t *testing.T) {
@@ -380,11 +382,17 @@ func (ex successCase) check(t *testing.T) {
 				if err != nil {
 					t.Fatal(err)
 				}
-				if nh != 0 {
-					t.Fatalf("no handles expected, got %d", nh)
-				}
-				if !reflect.DeepEqual(ex.bytes, respb[:nb]) {
+				if !bytes.Equal(ex.bytes, respb[:nb]) {
 					t.Fatalf("expected %v, got %v", ex.bytes, respb[:nb])
+				}
+				if len(ex.handles) == 0 {
+					if nh != 0 {
+						t.Fatalf("no handles expected, got %d", nh)
+					}
+				} else {
+					if !reflect.DeepEqual(ex.handles, resph[:nh]) {
+						t.Fatalf("expected %v, got %v", ex.handles, resph[:nh])
+					}
 				}
 				output := makeDefault(ex.input)
 				if err := uFn.fn(respb[:nb], resph[:nh], output); err != nil {
@@ -795,6 +803,35 @@ func TestAllSuccessCases(t *testing.T) {
 
 			// secondary object 7: "before"
 			'a', 'f', 't', 'e', 'r', 0x00, 0x00, 0x00, // "after"
+		},
+	}.check(t)
+
+	successCase{
+		name: "add-ethernet-device-request",
+		input: &TestAddEthernetDeviceRequest{
+			TopologicalPath: "@/dev/sys/pci/00:03.0/e1000/ethernet",
+			Name:            "ethp0003",
+			Device:          EthernetDeviceInterface{zx.Channel(0xdeadbeef)},
+		},
+		bytes: []byte{
+			0x24, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, // topological_path
+			0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff, // topological_path
+			0x08, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, // name
+			0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff, // name
+			0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, // padding
+			0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, // padding
+			0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, // padding
+			0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, // padding
+			0xff, 0xff, 0xff, 0xff, 0x00, 0x00, 0x00, 0x00, // device (handle present)
+			0x40, 0x2f, 0x64, 0x65, 0x76, 0x2f, 0x73, 0x79, // @/dev/sy
+			0x73, 0x2f, 0x70, 0x63, 0x69, 0x2f, 0x30, 0x30, // s/pci/00
+			0x3a, 0x30, 0x33, 0x2e, 0x30, 0x2f, 0x65, 0x31, // :03.0/e1
+			0x30, 0x30, 0x30, 0x2f, 0x65, 0x74, 0x68, 0x65, // 000/ethe
+			0x72, 0x6e, 0x65, 0x74, 0x00, 0x00, 0x00, 0x00, // rnet
+			0x65, 0x74, 0x68, 0x70, 0x30, 0x30, 0x30, 0x33, // ethp0003
+		},
+		handles: []zx.Handle{
+			zx.Handle(0xdeadbeef),
 		},
 	}.check(t)
 }

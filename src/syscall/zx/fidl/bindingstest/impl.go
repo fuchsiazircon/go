@@ -839,6 +839,30 @@ func (_ *TestFuchsiaIoWriteAtRequest) InlineSize() int {
 	return 24
 }
 
+type TestAddEthernetDeviceRequest struct {
+	_               struct{} `fidl2:"s,72,8"`
+	TopologicalPath string
+	Name            string
+	Padding         [32]uint8
+	Device          EthernetDeviceInterface
+}
+
+var _mTestAddEthernetDeviceRequest = _bindings.CreateLazyMarshaler(TestAddEthernetDeviceRequest{})
+
+func (msg *TestAddEthernetDeviceRequest) Marshaler() _bindings.Marshaler {
+	return _mTestAddEthernetDeviceRequest
+}
+
+// Implements Payload.
+func (_ *TestAddEthernetDeviceRequest) InlineAlignment() int {
+	return 8
+}
+
+// Implements Payload.
+func (_ *TestAddEthernetDeviceRequest) InlineSize() int {
+	return 72
+}
+
 type Union1Tag uint32
 
 const (
@@ -1436,3 +1460,46 @@ func (p *Test1EventProxy) Surprise(foo string) error {
 	}
 	return ((*_bindings.ChannelProxy)(p)).Send(Test1SurpriseOrdinal, event_)
 }
+
+type EthernetDeviceInterface _bindings.ChannelProxy
+
+type EthernetDevice interface {
+}
+
+type EthernetDeviceTransitionalBase struct{}
+
+type EthernetDeviceInterfaceRequest _bindings.InterfaceRequest
+
+func NewEthernetDeviceInterfaceRequest() (EthernetDeviceInterfaceRequest, *EthernetDeviceInterface, error) {
+	req, cli, err := _bindings.NewInterfaceRequest()
+	return EthernetDeviceInterfaceRequest(req), (*EthernetDeviceInterface)(cli), err
+}
+
+type EthernetDeviceStub struct {
+	Impl EthernetDevice
+}
+
+func (s *EthernetDeviceStub) Dispatch(ord uint32, b_ []byte, h_ []_zx.Handle) (_bindings.Payload, error) {
+	return s.DispatchNew(ord, b_, h_)
+}
+
+func (s *EthernetDeviceStub) DispatchNew(ord uint32, b_ []byte, h_ []_zx.Handle) (_bindings.Message, error) {
+	switch ord {
+	}
+	return nil, _bindings.ErrUnknownOrdinal
+}
+
+type EthernetDeviceService struct {
+	_bindings.BindingSet
+}
+
+func (s *EthernetDeviceService) Add(impl EthernetDevice, c _zx.Channel, onError func(error)) (_bindings.BindingKey, error) {
+	return s.BindingSet.Add(&EthernetDeviceStub{Impl: impl}, c, onError)
+}
+
+func (s *EthernetDeviceService) EventProxyFor(key _bindings.BindingKey) (*EthernetDeviceEventProxy, bool) {
+	pxy, err := s.BindingSet.ProxyFor(key)
+	return (*EthernetDeviceEventProxy)(pxy), err
+}
+
+type EthernetDeviceEventProxy _bindings.ChannelProxy
