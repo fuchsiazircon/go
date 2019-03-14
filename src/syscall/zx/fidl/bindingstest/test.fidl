@@ -265,3 +265,12 @@ struct TestFuchsiaIoWriteAtRequest {
     vector<uint8>:kMaxBuf data;
     uint64 offset;
 };
+
+protocol EthernetDevice {};
+
+struct TestAddEthernetDeviceRequest {
+    string topological_path;
+    string name;
+    array<uint8>:32 padding;
+    EthernetDevice device;
+};
