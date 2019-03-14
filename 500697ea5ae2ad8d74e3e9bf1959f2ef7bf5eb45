@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "e70e5ab2_cd7be9a4",
+        "filename": "src/syscall/zx/fidl/fidl_test/encoding_new_test.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 384,
+      "author": {
+        "id": 30935
+      },
+      "writtenOn": "2019-03-14T15:56:31Z",
+      "side": 1,
+      "message": "nit: use bytes.Equal while you\u0027re here?",
+      "range": {
+        "startLine": 384,
+        "startChar": 16,
+        "endLine": 384,
+        "endChar": 25
+      },
+      "revId": "500697ea5ae2ad8d74e3e9bf1959f2ef7bf5eb45",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ec123eba_90f90d6c",
+        "filename": "src/syscall/zx/fidl/fidl_test/encoding_new_test.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 817,
+      "author": {
+        "id": 30935
+      },
+      "writtenOn": "2019-03-14T15:56:31Z",
+      "side": 1,
+      "message": "whilespace",
+      "range": {
+        "startLine": 817,
+        "startChar": 53,
+        "endLine": 817,
+        "endChar": 56
+      },
+      "revId": "500697ea5ae2ad8d74e3e9bf1959f2ef7bf5eb45",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    }
+  ]
+}
