@@ -25,18 +25,22 @@ var (
 )
 
 const (
-	FsRightReadable = 0x00000001
-	FsRightWritable = 0x00000002
-	FsRightAdmin    = 0x00000004
-	FsRightRight    = 0x0000FFFF
-	FsFlagCreate    = 0x00010000
-	FsFlagExclusive = 0x00020000
-	FsFlagTruncate  = 0x00040000
-	FsFlagDirectory = 0x00080000
-	FsFlagAppend    = 0x00100000
-	FsFlagNoRemote  = 0x00200000
-	FsFlagPath      = 0x00400000
-	FsFlagDescribe  = 0x00800000
+	FsRightReadable       = 0x00000001
+	FsRightWritable       = 0x00000002
+	FsRightAdmin          = 0x00000004
+	FsRights              = FsRightReadable | FsRightWritable | FsRightAdmin
+	FsRightSpace          = 0x0000FFFF
+	FsFlagCreate          = 0x00010000
+	FsFlagExclusive       = 0x00020000
+	FsFlagTruncate        = 0x00040000
+	FsFlagDirectory       = 0x00080000
+	FsFlagAppend          = 0x00100000
+	FsFlagNoRemote        = 0x00200000
+	FsFlagPath            = 0x00400000
+	FsFlagDescribe        = 0x00800000
+	FsFlagPosix           = 0x01000000
+	FsFlagNotDirectory    = 0x02000000
+	FsFlagCloneSameRights = 0x04000000
 )
 
 const (
