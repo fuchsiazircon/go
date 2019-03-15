@@ -43,7 +43,6 @@ const (
 	O_RDONLY   = 0x0
 	O_WRONLY   = 0x1
 	O_RDWR     = 0x2
-	O_PIPELINE = 0x80000000
 
 	// Flags which align with ZXIO_FS_*
 	O_ADMIN     = FsRightAdmin
@@ -84,10 +83,7 @@ func FdioFlagsToZxio(flags uint32) (zflags uint32) {
 		zflags |= FsRightReadable | FsRightWritable
 	}
 
-	if (flags & O_PIPELINE) == 0 {
-		zflags |= FsFlagDescribe
-	}
-
+	zflags |= FsFlagDescribe
 	zflags |= (flags & FdioAlignedFlags)
 	return zflags
 }
