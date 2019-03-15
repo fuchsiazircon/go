@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "6b3acec5_8654df41",
+        "filename": "src/syscall/zx/fidl/fidl_test/encoding_new_test.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 324,
+      "author": {
+        "id": 31168
+      },
+      "writtenOn": "2019-03-15T21:47:56Z",
+      "side": 1,
+      "message": "Didn\u0027t know about TestMain, good pointer.\n\nHere, this approach is better because you therefore get every panic, rather than just the first one.",
+      "parentUuid": "acc2963d_050af864",
+      "range": {
+        "startLine": 316,
+        "startChar": 0,
+        "endLine": 324,
+        "endChar": 4
+      },
+      "revId": "281a2e218b27990524b1330afd8fec7035d201ae",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "3b8af61b_6a52326f",
         "filename": "src/syscall/zx/fidl/fidl_test/encoding_new_test.go",
         "patchSetId": 4
@@ -45,6 +69,30 @@
       "revId": "281a2e218b27990524b1330afd8fec7035d201ae",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0aa2d73f_48e97b28",
+        "filename": "src/syscall/zx/fidl/fidl_test/encoding_new_test.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 398,
+      "author": {
+        "id": 31168
+      },
+      "writtenOn": "2019-03-15T21:47:56Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3b8af61b_6a52326f",
+      "range": {
+        "startLine": 398,
+        "startChar": 24,
+        "endLine": 398,
+        "endChar": 26
+      },
+      "revId": "281a2e218b27990524b1330afd8fec7035d201ae",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
     }
   ]
 }
