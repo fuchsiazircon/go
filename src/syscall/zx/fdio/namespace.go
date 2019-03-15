@@ -278,7 +278,10 @@ func (d *dir) Open(pathname string, flags uint32, mode uint32) (FDIO, error) {
 
 func (d *dir) openParent(pathname string) (FDIO, string, error) {
 	dirpath, name := pathSplit(pathname)
-	parent, err := d.Open(pathDir(dirpath), io.OpenRightReadable, io.OpenFlagDirectory)
+	parent, err := d.Open(
+		pathDir(dirpath),
+		io.OpenRightReadable|io.OpenFlagDirectory|io.OpenFlagPosix,
+		S_IFDIR)
 	if err != nil {
 		return nil, "", err
 	}

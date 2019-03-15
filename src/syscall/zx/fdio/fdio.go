@@ -75,3 +75,10 @@ const (
 	HandleTypeLogger         = 0x35
 	HandleTypeSocket         = 0x36
 )
+
+const (
+	S_IFMT  = 0000170000
+	S_IFDIR = 0000040000
+	S_IFREG = 0000100000
+	S_IFIFO = 0000010000
+)

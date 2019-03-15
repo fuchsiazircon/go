@@ -84,7 +84,8 @@ func (n *Node) Clone() (FDIO, error) {
 	if err != nil {
 		return nil, err
 	}
-	if err := n.NodeInterface.Clone(io.OpenFlagDescribe, req); err != nil {
+	cloneFlag := io.OpenRightReadable | io.OpenRightWritable | io.OpenFlagDescribe
+	if err := n.NodeInterface.Clone(cloneFlag, req); err != nil {
 		((*fidl.ChannelProxy)(newNode)).Close()
 		return nil, err
 	}
