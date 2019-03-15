@@ -25,18 +25,25 @@ var (
 )
 
 const (
-	FsRightReadable = 0x00000001
-	FsRightWritable = 0x00000002
-	FsRightAdmin    = 0x00000004
-	FsRightRight    = 0x0000FFFF
-	FsFlagCreate    = 0x00010000
-	FsFlagExclusive = 0x00020000
-	FsFlagTruncate  = 0x00040000
-	FsFlagDirectory = 0x00080000
-	FsFlagAppend    = 0x00100000
-	FsFlagNoRemote  = 0x00200000
-	FsFlagPath      = 0x00400000
-	FsFlagDescribe  = 0x00800000
+	FsRightReadable       = 0x00000001
+	FsRightWritable       = 0x00000002
+	FsRightAdmin          = 0x00000004
+	FsRights              = FsRightReadable | FsRightWritable | FsRightAdmin
+	FsRightSpace          = 0x0000FFFF
+	FsFlagCreate          = 0x00010000
+	FsFlagExclusive       = 0x00020000
+	FsFlagTruncate        = 0x00040000
+	FsFlagDirectory       = 0x00080000
+	FsFlagAppend          = 0x00100000
+	FsFlagNoRemote        = 0x00200000
+	FsFlagPath            = 0x00400000
+	FsFlagDescribe        = 0x00800000
+	FsFlagPosix           = 0x01000000
+	FsFlagNotDirectory    = 0x02000000
+	FsFlagCloneSameRights = 0x04000000
+
+	FsFlagsAllowedWithPath = FsFlagPath | FsFlagDirectory |
+		FsFlagNotDirectory | FsFlagDescribe
 )
 
 const (
@@ -85,6 +92,11 @@ func FdioFlagsToZxio(flags uint32) (zflags uint32) {
 
 	zflags |= FsFlagDescribe
 	zflags |= (flags & FdioAlignedFlags)
+	if (zflags & FsFlagPath) == 0 {
+		zflags |= FsFlagPosix
+	} else {
+		zflags &= FsFlagsAllowedWithPath
+	}
 	return zflags
 }
 
@@ -473,31 +485,46 @@ func fdioPath(p string) (fdio.FDIO, string) {
 	return c, p
 }
 
-func OpenPath(p string, mode int, perm uint32) (f fdio.FDIO, err error) {
+func OpenPath(p string, flags int, mode uint32) (f fdio.FDIO, err error) {
 	if strings.Contains(p, "\x00") {
 		return nil, EINVAL
 	}
 	dir, relp := fdioPath(path.Clean(p))
-	return dir.Open(relp, FdioFlagsToZxio(uint32(mode)), perm)
+	zflags := preprocessFlags(FdioFlagsToZxio(uint32(flags)), mode)
+	return dir.Open(relp, zflags, mode)
 }
 
-func Open(path string, mode int, perm uint32) (fd int, err error) {
+func preprocessFlags(flags uint32, mode uint32) uint32 {
+	flagsIncompatibleWithDirectory := (flags & FsRightWritable != 0) || (flags & FsFlagCreate != 0)
+	// Special allowance for Mkdir
+	if (flags == FsFlagCreate | FsFlagExclusive | FsRightReadable | FsRightWritable) &&
+			(mode & S_IFDIR != 0) {
+		flagsIncompatibleWithDirectory = false
+	}
+	if (flags & FsFlagDirectory) == 0 && flagsIncompatibleWithDirectory {
+		flags |= FsFlagNotDirectory
+	}
+	return flags
+}
+
+func Open(path string, flags int, mode uint32) (fd int, err error) {
 	if path == "" {
 		return -1, EINVAL
 	}
-	f, err := OpenPath(path, mode, perm)
+	f, err := OpenPath(path, flags, mode)
 	if err != nil {
 		return -1, err
 	}
 	return OpenFDIO(f), nil
 }
 
-func OpenAt(fdParent int, path string, mode int, perm uint32) (fd int, err error) {
+func OpenAt(fdParent int, path string, flags int, mode uint32) (fd int, err error) {
 	parent := FDIOForFD(fdParent)
 	if parent == nil {
 		return -1, EBADF
 	}
-	f, err := parent.Open(path, FdioFlagsToZxio(uint32(mode)), perm)
+	zflags := preprocessFlags(FdioFlagsToZxio(uint32(flags)), mode)
+	f, err := parent.Open(path, zflags, mode)
 	if err != nil {
 		return -1, err
 	}
