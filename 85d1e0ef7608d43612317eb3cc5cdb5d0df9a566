@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "01236de6_fac41f43",
+        "filename": "src/syscall/zx/fdio/node.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 87,
+      "author": {
+        "id": 31447
+      },
+      "writtenOn": "2019-03-15T18:04:10Z",
+      "side": 1,
+      "message": "Will need yet another soft-transition CL to change this to \"clone same rights\"",
+      "revId": "85d1e0ef7608d43612317eb3cc5cdb5d0df9a566",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    }
+  ]
+}
