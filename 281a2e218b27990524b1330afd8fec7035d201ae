@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "acc2963d_050af864",
+        "filename": "src/syscall/zx/fidl/fidl_test/encoding_new_test.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 324,
+      "author": {
+        "id": 30935
+      },
+      "writtenOn": "2019-03-15T21:42:21Z",
+      "side": 1,
+      "message": "How about you do this in TestMain? https://golang.org/pkg/testing/#hdr-Main\n\nThen you can do it just once.",
+      "range": {
+        "startLine": 316,
+        "startChar": 0,
+        "endLine": 324,
+        "endChar": 4
+      },
+      "revId": "281a2e218b27990524b1330afd8fec7035d201ae",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3b8af61b_6a52326f",
+        "filename": "src/syscall/zx/fidl/fidl_test/encoding_new_test.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 398,
+      "author": {
+        "id": 30935
+      },
+      "writtenOn": "2019-03-15T21:42:21Z",
+      "side": 1,
+      "message": "probably better to %x than %v",
+      "range": {
+        "startLine": 398,
+        "startChar": 24,
+        "endLine": 398,
+        "endChar": 26
+      },
+      "revId": "281a2e218b27990524b1330afd8fec7035d201ae",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    }
+  ]
+}
