@@ -97,20 +97,22 @@ func TestEcho(t *testing.T) {
 
 	t.Run("Event", func(t *testing.T) {
 		str := "Surprise!"
-		done := make(chan struct{})
+		ready := make(chan struct{})
+		done := make(chan error)
 		// Spin up goroutine with waiting client.
 		go func() {
-			s, err := client.ExpectSurprise()
-			if err != nil {
-				t.Fatal(err)
+			ready <- struct{}{}
+			if s, err := client.ExpectSurprise(); err != nil {
+				done <- fmt.Errorf("failed while expecting surprise: %s", err)
+			} else if s != str {
+				done <- fmt.Errorf("expected %s, got %s", str, s)
+			} else {
+				done <- nil
 			}
-			if s != str {
-				t.Fatalf("expected %s, got %s", str, s)
-			}
-			done <- struct{}{}
 		}()
 		// Spin up server goroutine which makes the call.
 		go func() {
+			<-ready
 			pxy, ok := server.EventProxyFor(clientKey)
 			if !ok {
 				t.Fatalf("could not create proxy for key %d", clientKey)
@@ -120,8 +122,10 @@ func TestEcho(t *testing.T) {
 			}
 		}()
 		select {
-		case <-done:
-			return
+		case err := <-done:
+			if err != nil {
+				t.Fatal(err)
+			}
 		case <-time.After(5 * time.Second):
 			t.Fatalf("test timed out")
 		}
