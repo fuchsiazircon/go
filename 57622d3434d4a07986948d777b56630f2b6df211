@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "d651d98f_047ffaac",
+        "filename": "src/syscall/zx/fidl/message.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 55,
+      "author": {
+        "id": 30935
+      },
+      "writtenOn": "2019-03-18T18:55:30Z",
+      "side": 1,
+      "message": "no need for this else",
+      "range": {
+        "startLine": 55,
+        "startChar": 1,
+        "endLine": 55,
+        "endChar": 9
+      },
+      "revId": "57622d3434d4a07986948d777b56630f2b6df211",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    }
+  ]
+}
