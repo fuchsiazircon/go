@@ -28,49 +28,42 @@ var messageHandlesPool = sync.Pool{
 	},
 }
 
-// MessageHeaderSize is the size of the encoded message header.
-const MessageHeaderSize int = 16
-
-// MessageHeader is a header information for a message. This struct
-// corresponds to the C type fidl_message_header_t.
+// MessageHeader represents a transactional message header.
 type MessageHeader struct {
+	_        struct{} `fidl2:"s,16,4"`
 	Txid     uint32
 	Reserved uint32
 	Flags    uint32
 	Ordinal  uint32
 }
 
-// Payload is an interface implemented by every FIDL structure.
-type Payload interface {
-	// InlineSize returns the inline size of the structure, without any
-	// out-of-line structures.
-	InlineSize() int
+var mMessageHeader = MustCreateMarshaler(MessageHeader{})
 
-	// InlineAlignment returns the alignment of the structure.
-	InlineAlignment() int
+func (msg *MessageHeader) Marshaler() Marshaler {
+	return mMessageHeader
 }
 
-// MarshalMessage is a convenience function for marshalling a full FIDL message,
-// that is, header and payload.
-func MarshalMessage(header *MessageHeader, s Payload, data []byte, handles []zx.Handle) (int, int, error) {
-	MarshalHeader(header, data[:MessageHeaderSize])
-	if s == nil {
+func marshalHeaderThenMessage(header *MessageHeader, msg Message, data []byte, handles []zx.Handle) (int, int, error) {
+	if _, _, err := MarshalNew(header, data[:MessageHeaderSize], nil); err != nil {
+		return 0, 0, err
+	}
+	if msg == nil {
 		return MessageHeaderSize, 0, nil
 	}
-	// TODO(pascallouis): switch to MarshalNew when ready.
-	nb, nh, err := Marshal(s, data[MessageHeaderSize:], handles[:])
-	return nb + MessageHeaderSize, nh, err
+	nb, nh, err := MarshalNew(msg, data[MessageHeaderSize:], handles[:])
+	if err != nil {
+		return 0, 0, err
+	}
+	return nb + MessageHeaderSize, nh, nil
 }
 
-// UnmarshalMessage is a convenience function for unmarshalling a full FIDL message,
-// that is, header and payload.
-func UnmarshalMessage(data []byte, handles []zx.Handle, header *MessageHeader, s Payload) error {
-	if err := UnmarshalHeader(data[:MessageHeaderSize], header); err != nil {
+func unmarshalHeaderThenMessage(data []byte, handles []zx.Handle, header *MessageHeader, msg Message) error {
+	if _, _, err := UnmarshalNew(data[:MessageHeaderSize], nil, header); err != nil {
 		return err
 	}
-	if s == nil {
+	if msg == nil {
 		return nil
 	}
-	// TODO(pascallouis): switch to MarshalNew when ready.
-	return Unmarshal(data[MessageHeaderSize:], handles[:], s)
+	_, _, err := UnmarshalNew(data[MessageHeaderSize:], handles[:], msg)
+	return err
 }
