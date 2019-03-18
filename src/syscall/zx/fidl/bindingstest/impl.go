@@ -861,70 +861,6 @@ func (_ *InterfaceConfig) InlineSize() int {
 	return 48
 }
 
-type Subnet struct {
-	_         struct{} `fidl2:"s,24,4"`
-	Addr      IpAddress
-	PrefixLen uint8
-}
-
-var _mSubnet = _bindings.CreateLazyMarshaler(Subnet{})
-
-func (msg *Subnet) Marshaler() _bindings.Marshaler {
-	return _mSubnet
-}
-
-// Implements Payload.
-func (_ *Subnet) InlineAlignment() int {
-	return 4
-}
-
-// Implements Payload.
-func (_ *Subnet) InlineSize() int {
-	return 24
-}
-
-type IPv4Address struct {
-	_    struct{} `fidl2:"s,4,1"`
-	Addr [4]uint8
-}
-
-var _mIPv4Address = _bindings.CreateLazyMarshaler(IPv4Address{})
-
-func (msg *IPv4Address) Marshaler() _bindings.Marshaler {
-	return _mIPv4Address
-}
-
-// Implements Payload.
-func (_ *IPv4Address) InlineAlignment() int {
-	return 1
-}
-
-// Implements Payload.
-func (_ *IPv4Address) InlineSize() int {
-	return 4
-}
-
-type IPv6Address struct {
-	_    struct{} `fidl2:"s,16,1"`
-	Addr [16]uint8
-}
-
-var _mIPv6Address = _bindings.CreateLazyMarshaler(IPv6Address{})
-
-func (msg *IPv6Address) Marshaler() _bindings.Marshaler {
-	return _mIPv6Address
-}
-
-// Implements Payload.
-func (_ *IPv6Address) InlineAlignment() int {
-	return 1
-}
-
-// Implements Payload.
-func (_ *IPv6Address) InlineSize() int {
-	return 16
-}
-
 type TestAddEthernetDeviceRequest struct {
 	_               struct{} `fidl2:"s,72,8"`
 	TopologicalPath string
@@ -946,6 +882,62 @@ func (_ *TestAddEthernetDeviceRequest) InlineAlignment() int {
 // Implements Payload.
 func (_ *TestAddEthernetDeviceRequest) InlineSize() int {
 	return 72
+}
+
+type NodeAttributes struct {
+	_ struct{} `fidl2:"s,56,8"`
+	// Protection bits and node type information describe in 'mode'.
+	Mode uint32
+	// A filesystem-unique ID.
+	Id uint64
+	// Node size, in bytes.
+	ContentSize uint64
+	// Space needed to store node (possibly larger than size), in bytes.
+	StorageSize uint64
+	// Hard link count.
+	LinkCount uint64
+	// Time of creation (may be updated manually after creation) in ns since Unix epoch, UTC.
+	CreationTime uint64
+	// Time of last modification in ns since Unix epoch, UTC.
+	ModificationTime uint64
+}
+
+var _mNodeAttributes = _bindings.CreateLazyMarshaler(NodeAttributes{})
+
+func (msg *NodeAttributes) Marshaler() _bindings.Marshaler {
+	return _mNodeAttributes
+}
+
+// Implements Payload.
+func (_ *NodeAttributes) InlineAlignment() int {
+	return 8
+}
+
+// Implements Payload.
+func (_ *NodeAttributes) InlineSize() int {
+	return 56
+}
+
+type TestFileGetAttrResponse struct {
+	_          struct{} `fidl2:"s,64,8"`
+	S          int32
+	Attributes NodeAttributes
+}
+
+var _mTestFileGetAttrResponse = _bindings.CreateLazyMarshaler(TestFileGetAttrResponse{})
+
+func (msg *TestFileGetAttrResponse) Marshaler() _bindings.Marshaler {
+	return _mTestFileGetAttrResponse
+}
+
+// Implements Payload.
+func (_ *TestFileGetAttrResponse) InlineAlignment() int {
+	return 8
+}
+
+// Implements Payload.
+func (_ *TestFileGetAttrResponse) InlineSize() int {
+	return 64
 }
 
 type Union1Tag uint32
@@ -1063,14 +1055,14 @@ type IpAddressConfigTag uint32
 
 const (
 	_ IpAddressConfigTag = iota
-	IpAddressConfigStaticIp
+	IpAddressConfigPaddingSize24Align4
 	IpAddressConfigDhcp
 )
 
 type IpAddressConfig struct {
-	IpAddressConfigTag `fidl:"tag" fidl2:"u,28,4"`
-	StaticIp           Subnet
-	Dhcp               bool
+	IpAddressConfigTag  `fidl:"tag" fidl2:"u,28,4"`
+	PaddingSize24Align4 [6]uint32
+	Dhcp                bool
 }
 
 // Implements Payload.
@@ -1087,52 +1079,14 @@ func (u *IpAddressConfig) Which() IpAddressConfigTag {
 	return u.IpAddressConfigTag
 }
 
-func (u *IpAddressConfig) SetStaticIp(staticIp Subnet) {
-	u.IpAddressConfigTag = IpAddressConfigStaticIp
-	u.StaticIp = staticIp
+func (u *IpAddressConfig) SetPaddingSize24Align4(paddingSize24Align4 [6]uint32) {
+	u.IpAddressConfigTag = IpAddressConfigPaddingSize24Align4
+	u.PaddingSize24Align4 = paddingSize24Align4
 }
 
 func (u *IpAddressConfig) SetDhcp(dhcp bool) {
 	u.IpAddressConfigTag = IpAddressConfigDhcp
 	u.Dhcp = dhcp
-}
-
-type IpAddressTag uint32
-
-const (
-	_ IpAddressTag = iota
-	IpAddressIpv4
-	IpAddressIpv6
-)
-
-type IpAddress struct {
-	IpAddressTag `fidl:"tag" fidl2:"u,20,4"`
-	Ipv4         IPv4Address
-	Ipv6         IPv6Address
-}
-
-// Implements Payload.
-func (_ *IpAddress) InlineAlignment() int {
-	return 4
-}
-
-// Implements Payload.
-func (_ *IpAddress) InlineSize() int {
-	return 20
-}
-
-func (u *IpAddress) Which() IpAddressTag {
-	return u.IpAddressTag
-}
-
-func (u *IpAddress) SetIpv4(ipv4 IPv4Address) {
-	u.IpAddressTag = IpAddressIpv4
-	u.Ipv4 = ipv4
-}
-
-func (u *IpAddress) SetIpv6(ipv6 IPv6Address) {
-	u.IpAddressTag = IpAddressIpv6
-	u.Ipv6 = ipv6
 }
 
 type SampleXUnionTag uint32
