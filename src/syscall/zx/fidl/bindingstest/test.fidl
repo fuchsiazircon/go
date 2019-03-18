@@ -283,3 +283,18 @@ struct TestAddEthernetDeviceRequest {
     InterfaceConfig config;
     EthernetDevice device;
 };
+
+struct NodeAttributes {
+    uint32 mode;
+    uint64 id;
+    uint64 content_size;
+    uint64 storage_size;
+    uint64 link_count;
+    uint64 creation_time;
+    uint64 modification_time;
+};
+
+struct TestFileGetAttrResponse {
+    zx.status s;
+    NodeAttributes attributes;
+};
