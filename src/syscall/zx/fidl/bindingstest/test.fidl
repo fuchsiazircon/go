@@ -283,3 +283,25 @@ struct TestAddEthernetDeviceRequest {
     InterfaceConfig config;
     EthernetDevice device;
 };
+
+struct NodeAttributes {
+    /// Protection bits and node type information describe in 'mode'.
+    uint32 mode;
+    /// A filesystem-unique ID.
+    uint64 id;
+    /// Node size, in bytes.
+    uint64 content_size;
+    /// Space needed to store node (possibly larger than size), in bytes.
+    uint64 storage_size;
+    /// Hard link count.
+    uint64 link_count;
+    /// Time of creation (may be updated manually after creation) in ns since Unix epoch, UTC.
+    uint64 creation_time;
+    /// Time of last modification in ns since Unix epoch, UTC.
+    uint64 modification_time;
+};
+
+struct TestFileGetAttrResponse {
+    zx.status s;
+    NodeAttributes attributes;
+};

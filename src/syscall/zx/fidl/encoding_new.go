@@ -444,6 +444,7 @@ func (m mStruct) getSize() int {
 }
 
 func (m mStruct) marshal(v reflect.Value, out *encoder) error {
+	out.head = align(out.head, m.alignment)
 	for _, field := range m.fields {
 		if err := field.Marshaler.marshal(v.Field(field.index), out); err != nil {
 			return err
@@ -454,6 +455,7 @@ func (m mStruct) marshal(v reflect.Value, out *encoder) error {
 }
 
 func (m mStruct) unmarshal(in *decoder, v reflect.Value) error {
+	in.head = align(in.head, m.alignment)
 	for _, field := range m.fields {
 		if err := field.Marshaler.unmarshal(in, v.Field(field.index)); err != nil {
 			return err

@@ -7,6 +7,7 @@
 package fidl
 
 import (
+	"bytes"
 	"errors"
 	"math"
 	"reflect"
@@ -663,6 +664,41 @@ func MarshalHeader(header *MessageHeader, data []byte) {
 // Marshal traverses the value s recursively, following nested type values via
 // reflection in order to encode the FIDL struct.
 func Marshal(s Payload, data []byte, handles []zx.Handle) (int, int, error) {
+	if len(handles) != 0 {
+		return marshalOld(s, data, handles)
+	} else {
+		nb, nh, err := marshalOld(s, data, nil)
+		if err != nil {
+			return 0, 0, err
+		}
+		dataNew := make([]byte, 0)
+		nbNew, _, err := MarshalNew(s.(Message), dataNew, nil)
+		if err != nil {
+			return 0, 0, err
+		}
+		if !bytes.Equal(data, dataNew) {
+			print(reflect.TypeOf(s).String(), ": nb=", nb, ", nbNew=", nbNew, "\n")
+			print("data=")
+			for i := 0; i < len(data) && i < nb; i++ {
+				if i%8 == 0 {
+					print("\n")
+				}
+				print(data[i], ", ")
+			}
+			print("dataNew=")
+			for i := 0; i < len(dataNew) && i < nb; i++ {
+				if i%8 == 0 {
+					print("\n")
+				}
+				print(dataNew[i], ", ")
+			}
+			print("\n\n")
+		}
+		return nb, nh, nil
+	}
+}
+
+func marshalOld(s Payload, data []byte, handles []zx.Handle) (int, int, error) {
 	// First, let's make sure we have the right type in s.
 	t := reflect.TypeOf(s)
 	if t.Kind() != reflect.Ptr {

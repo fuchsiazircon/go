@@ -851,6 +851,32 @@ func TestAllSuccessCases(t *testing.T) {
 			zx.Handle(0xdeadbeef),
 		},
 	}.check(t)
+
+	successCase{
+		name: "file-get-attr-response",
+		input: &TestFileGetAttrResponse{
+			S: 0x7eadbeaf,
+			Attributes: NodeAttributes{
+				Mode:             0x962381a4,
+				Id:               1,
+				ContentSize:      231,
+				StorageSize:      231,
+				LinkCount:        1,
+				CreationTime:     0x8877665544332211,
+				ModificationTime: 0x00ffeeddccbbaa99,
+			},
+		},
+		bytes: []byte{
+			0xaf, 0xbe, 0xad, 0x7e, 0x00, 0x00, 0x00, 0x00,
+			0xa4, 0x81, 0x23, 0x96, 0x00, 0x00, 0x00, 0x00,
+			1, 0, 0, 0, 0, 0, 0, 0,
+			231, 0, 0, 0, 0, 0, 0, 0,
+			231, 0, 0, 0, 0, 0, 0, 0,
+			1, 0, 0, 0, 0, 0, 0, 0,
+			0x11, 0x22, 0x33, 0x44, 0x55, 0x66, 0x77, 0x88,
+			0x99, 0xaa, 0xbb, 0xcc, 0xdd, 0xee, 0xff, 0x00,
+		},
+	}.check(t)
 }
 
 func TestTableCompatibilityWithXY(t *testing.T) {
