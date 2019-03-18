@@ -22,6 +22,30 @@
       "revId": "c2d49e1e4e6c8defad3dca0ab11443d51711081f",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "50c06e9a_f2b050eb",
+        "filename": "src/syscall/zx/fidl/fidl_test/encoding_new_test.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 386,
+      "author": {
+        "id": 31168
+      },
+      "writtenOn": "2019-03-18T21:44:29Z",
+      "side": 0,
+      "message": "Done",
+      "parentUuid": "ee5ef5b5_0215e64a",
+      "range": {
+        "startLine": 384,
+        "startChar": 0,
+        "endLine": 386,
+        "endChar": 45
+      },
+      "revId": "c2d49e1e4e6c8defad3dca0ab11443d51711081f",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
     }
   ]
 }
