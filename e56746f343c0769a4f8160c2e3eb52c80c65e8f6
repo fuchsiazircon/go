@@ -1,0 +1,96 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "84c9731d_2f9768c2",
+        "filename": "src/syscall/zx/fidl/fidl_test/bindings_test.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 101,
+      "author": {
+        "id": 30935
+      },
+      "writtenOn": "2019-03-18T15:19:47Z",
+      "side": 1,
+      "message": "make this buffered; if the test times out, the client goroutine will deadlock.",
+      "range": {
+        "startLine": 101,
+        "startChar": 3,
+        "endLine": 101,
+        "endChar": 26
+      },
+      "revId": "e56746f343c0769a4f8160c2e3eb52c80c65e8f6",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "91de89af_dd7291a4",
+        "filename": "src/syscall/zx/fidl/fidl_test/bindings_test.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 104,
+      "author": {
+        "id": 30935
+      },
+      "writtenOn": "2019-03-18T15:19:47Z",
+      "side": 1,
+      "message": "close it?",
+      "range": {
+        "startLine": 104,
+        "startChar": 3,
+        "endLine": 104,
+        "endChar": 22
+      },
+      "revId": "e56746f343c0769a4f8160c2e3eb52c80c65e8f6",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e204d1f9_2ca3da50",
+        "filename": "src/syscall/zx/fidl/fidl_test/bindings_test.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 112,
+      "author": {
+        "id": 30935
+      },
+      "writtenOn": "2019-03-18T15:19:47Z",
+      "side": 1,
+      "message": "to make this slightly more type safe:\n\ngo func() {\n  done \u003c- func() error {\n    ...\n  }()\n}()",
+      "range": {
+        "startLine": 103,
+        "startChar": 0,
+        "endLine": 112,
+        "endChar": 5
+      },
+      "revId": "e56746f343c0769a4f8160c2e3eb52c80c65e8f6",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e83206cd_4e35f74e",
+        "filename": "src/syscall/zx/fidl/fidl_test/bindings_test.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 118,
+      "author": {
+        "id": 30935
+      },
+      "writtenOn": "2019-03-18T15:19:47Z",
+      "side": 1,
+      "message": "same problem as above; shouldn\u0027t call t.Fatal* in the non-main goroutine.\n\nwhy can\u0027t all this happen on the main goroutine?",
+      "range": {
+        "startLine": 118,
+        "startChar": 4,
+        "endLine": 118,
+        "endChar": 60
+      },
+      "revId": "e56746f343c0769a4f8160c2e3eb52c80c65e8f6",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    }
+  ]
+}
