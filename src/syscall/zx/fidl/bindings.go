@@ -147,10 +147,10 @@ func (b *Binding) dispatch() (shouldWait bool, err error) {
 	msg := respb[:nb]
 	handles := resph[:nh]
 	var header MessageHeader
-	if err := UnmarshalHeader(msg, &header); err != nil {
+	if _, _, err := UnmarshalNew(msg, nil, &header); err != nil {
 		return false, err
 	}
-	p, err := b.Stub.Dispatch(header.Ordinal, msg[MessageHeaderSize:], handles)
+	p, err := b.Stub.DispatchNew(header.Ordinal, msg[MessageHeaderSize:], handles)
 	switch {
 	case err == ErrUnknownOrdinal:
 		// If we couldn't determine the ordinal, we still own the
@@ -166,7 +166,7 @@ func (b *Binding) dispatch() (shouldWait bool, err error) {
 	if p == nil {
 		return false, nil
 	}
-	cnb, cnh, err := MarshalMessage(&header, p, respb, resph)
+	cnb, cnh, err := marshalHeaderThenMessage(&header, p, respb, resph)
 	if err != nil {
 		return false, err
 	}
