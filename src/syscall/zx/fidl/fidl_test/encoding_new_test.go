@@ -831,7 +831,7 @@ func TestAllSuccessCases(t *testing.T) {
 
 	successCase{
 		name: "file-get-attr-response",
-		input: &TestFileGetAttrResponse{
+		input: &TestFileGetAttributesResponse{
 			S: 0x7eadbeaf,
 			Attributes: NodeAttributes{
 				Mode:             0x962381a4,

@@ -121,7 +121,7 @@ const (
 	DirentTypeSocket      uint8 = 12
 	DirentTypeService     uint8 = 16
 	// Nodes which do not have ino values should return this value
-	// from Readdir and GetAttr.
+	// from Readdir and GetAttributes.
 	InoUnknown uint64 = 0xFFFFFFFFFFFFFFFF
 	// Indicates the directory being watched has been deleted.
 	WatchEventDeleted uint8 = 0
@@ -487,10 +487,10 @@ const (
 	NodeOnOpenGenOrdinal   uint32 = 1191225277
 	NodeSyncOrdinal        uint32 = 1648508842
 	NodeSyncGenOrdinal     uint32 = 1648508842
-	NodeGetAttrOrdinal     uint32 = 1166403528
-	NodeGetAttrGenOrdinal  uint32 = 1166403528
-	NodeSetAttrOrdinal     uint32 = 198530458
-	NodeSetAttrGenOrdinal  uint32 = 198530458
+	NodeGetAttributesOrdinal     uint32 = 1166403528
+	NodeGetAttributesGenOrdinal  uint32 = 1166403528
+	NodeSetAttributesOrdinal     uint32 = 198530458
+	NodeSetAttributesGenOrdinal  uint32 = 198530458
 	NodeIoctlOrdinal       uint32 = 905161895
 	NodeIoctlGenOrdinal    uint32 = 905161895
 )
@@ -602,68 +602,68 @@ func (_ *NodeSyncResponse) InlineSize() int {
 	return 8
 }
 
-type NodeGetAttrResponse struct {
+type NodeGetAttributesResponse struct {
 	_          struct{} `fidl2:"s,64,0"`
 	S          int32
 	Attributes NodeAttributes
 }
 
-var _mNodeGetAttrResponse = _bindings.CreateLazyMarshaler(NodeGetAttrResponse{})
+var _mNodeGetAttributesResponse = _bindings.CreateLazyMarshaler(NodeGetAttributesResponse{})
 
-func (msg *NodeGetAttrResponse) Marshaler() _bindings.Marshaler {
-	return _mNodeGetAttrResponse
+func (msg *NodeGetAttributesResponse) Marshaler() _bindings.Marshaler {
+	return _mNodeGetAttributesResponse
 }
 
 // Implements Payload.
-func (_ *NodeGetAttrResponse) InlineAlignment() int {
+func (_ *NodeGetAttributesResponse) InlineAlignment() int {
 	return 0
 }
 
 // Implements Payload.
-func (_ *NodeGetAttrResponse) InlineSize() int {
+func (_ *NodeGetAttributesResponse) InlineSize() int {
 	return 64
 }
 
-type NodeSetAttrRequest struct {
+type NodeSetAttributesRequest struct {
 	_          struct{} `fidl2:"s,64,0"`
 	Flags      uint32
 	Attributes NodeAttributes
 }
 
-var _mNodeSetAttrRequest = _bindings.CreateLazyMarshaler(NodeSetAttrRequest{})
+var _mNodeSetAttributesRequest = _bindings.CreateLazyMarshaler(NodeSetAttributesRequest{})
 
-func (msg *NodeSetAttrRequest) Marshaler() _bindings.Marshaler {
-	return _mNodeSetAttrRequest
+func (msg *NodeSetAttributesRequest) Marshaler() _bindings.Marshaler {
+	return _mNodeSetAttributesRequest
 }
 
 // Implements Payload.
-func (_ *NodeSetAttrRequest) InlineAlignment() int {
+func (_ *NodeSetAttributesRequest) InlineAlignment() int {
 	return 0
 }
 
 // Implements Payload.
-func (_ *NodeSetAttrRequest) InlineSize() int {
+func (_ *NodeSetAttributesRequest) InlineSize() int {
 	return 64
 }
 
-type NodeSetAttrResponse struct {
+type NodeSetAttributesResponse struct {
 	_ struct{} `fidl2:"s,8,0"`
 	S int32
 }
 
-var _mNodeSetAttrResponse = _bindings.CreateLazyMarshaler(NodeSetAttrResponse{})
+var _mNodeSetAttributesResponse = _bindings.CreateLazyMarshaler(NodeSetAttributesResponse{})
 
-func (msg *NodeSetAttrResponse) Marshaler() _bindings.Marshaler {
-	return _mNodeSetAttrResponse
+func (msg *NodeSetAttributesResponse) Marshaler() _bindings.Marshaler {
+	return _mNodeSetAttributesResponse
 }
 
 // Implements Payload.
-func (_ *NodeSetAttrResponse) InlineAlignment() int {
+func (_ *NodeSetAttributesResponse) InlineAlignment() int {
 	return 0
 }
 
 // Implements Payload.
-func (_ *NodeSetAttrResponse) InlineSize() int {
+func (_ *NodeSetAttributesResponse) InlineSize() int {
 	return 8
 }
 
@@ -782,10 +782,10 @@ func (p *NodeInterface) Sync() (int32, error) {
 // Acquires information about the node.
 //
 // This method does not require any rights.
-func (p *NodeInterface) GetAttr() (int32, NodeAttributes, error) {
+func (p *NodeInterface) GetAttributes() (int32, NodeAttributes, error) {
 	var req_ _bindings.Payload
-	resp_ := &NodeGetAttrResponse{}
-	err := ((*_bindings.ChannelProxy)(p)).Call(NodeGetAttrOrdinal, req_, resp_)
+	resp_ := &NodeGetAttributesResponse{}
+	err := ((*_bindings.ChannelProxy)(p)).Call(NodeGetAttributesOrdinal, req_, resp_)
 	return resp_.S, resp_.Attributes, err
 }
 
@@ -794,13 +794,13 @@ func (p *NodeInterface) GetAttr() (int32, NodeAttributes, error) {
 //
 // This method requires following rights: OPEN_RIGHT_WRITABLE.
 // TODO(ZX-1262): This access restriction is not implemented in ulib/fs.
-func (p *NodeInterface) SetAttr(flags uint32, attributes NodeAttributes) (int32, error) {
-	req_ := &NodeSetAttrRequest{
+func (p *NodeInterface) SetAttributes(flags uint32, attributes NodeAttributes) (int32, error) {
+	req_ := &NodeSetAttributesRequest{
 		Flags:      flags,
 		Attributes: attributes,
 	}
-	resp_ := &NodeSetAttrResponse{}
-	err := ((*_bindings.ChannelProxy)(p)).Call(NodeSetAttrOrdinal, req_, resp_)
+	resp_ := &NodeSetAttributesResponse{}
+	err := ((*_bindings.ChannelProxy)(p)).Call(NodeSetAttributesOrdinal, req_, resp_)
 	return resp_.S, err
 }
 
@@ -853,13 +853,13 @@ type Node interface {
 	// Acquires information about the node.
 	//
 	// This method does not require any rights.
-	GetAttr() (int32, NodeAttributes, error)
+	GetAttributes() (int32, NodeAttributes, error)
 	// Updates information about the node.
 	// |flags| may be any of NODE_ATTRIBUTE_FLAG_*.
 	//
 	// This method requires following rights: OPEN_RIGHT_WRITABLE.
 	// TODO(ZX-1262): This access restriction is not implemented in ulib/fs.
-	SetAttr(flags uint32, attributes NodeAttributes) (int32, error)
+	SetAttributes(flags uint32, attributes NodeAttributes) (int32, error)
 	// Deprecated. Only for use with compatibility with devhost.
 	Ioctl(opcode uint32, maxOut uint64, handles []_zx.Handle, in []uint8) (int32, []_zx.Handle, []uint8, error)
 }
@@ -905,19 +905,19 @@ func (s *NodeStub) DispatchNew(ord uint32, b_ []byte, h_ []_zx.Handle) (_binding
 		out_ := NodeSyncResponse{}
 		out_.S = s
 		return &out_, err_
-	case NodeGetAttrOrdinal:
-		s, attributes, err_ := s.Impl.GetAttr()
-		out_ := NodeGetAttrResponse{}
+	case NodeGetAttributesOrdinal:
+		s, attributes, err_ := s.Impl.GetAttributes()
+		out_ := NodeGetAttributesResponse{}
 		out_.S = s
 		out_.Attributes = attributes
 		return &out_, err_
-	case NodeSetAttrOrdinal:
-		in_ := NodeSetAttrRequest{}
+	case NodeSetAttributesOrdinal:
+		in_ := NodeSetAttributesRequest{}
 		if err_ := _bindings.Unmarshal(b_, h_, &in_); err_ != nil {
 			return nil, err_
 		}
-		s, err_ := s.Impl.SetAttr(in_.Flags, in_.Attributes)
-		out_ := NodeSetAttrResponse{}
+		s, err_ := s.Impl.SetAttributes(in_.Flags, in_.Attributes)
+		out_ := NodeSetAttributesResponse{}
 		out_.S = s
 		return &out_, err_
 	case NodeIoctlOrdinal:
@@ -969,10 +969,10 @@ const (
 	FileOnOpenGenOrdinal    uint32 = 1191225277
 	FileSyncOrdinal         uint32 = 1648508842
 	FileSyncGenOrdinal      uint32 = 1648508842
-	FileGetAttrOrdinal      uint32 = 1166403528
-	FileGetAttrGenOrdinal   uint32 = 1166403528
-	FileSetAttrOrdinal      uint32 = 198530458
-	FileSetAttrGenOrdinal   uint32 = 198530458
+	FileGetAttributesOrdinal      uint32 = 1166403528
+	FileGetAttributesGenOrdinal   uint32 = 1166403528
+	FileSetAttributesOrdinal      uint32 = 198530458
+	FileSetAttributesGenOrdinal   uint32 = 198530458
 	FileIoctlOrdinal        uint32 = 905161895
 	FileIoctlGenOrdinal     uint32 = 905161895
 	FileReadOrdinal         uint32 = 636961156
@@ -1102,68 +1102,68 @@ func (_ *FileSyncResponse) InlineSize() int {
 	return 8
 }
 
-type FileGetAttrResponse struct {
+type FileGetAttributesResponse struct {
 	_          struct{} `fidl2:"s,64,0"`
 	S          int32
 	Attributes NodeAttributes
 }
 
-var _mFileGetAttrResponse = _bindings.CreateLazyMarshaler(FileGetAttrResponse{})
+var _mFileGetAttributesResponse = _bindings.CreateLazyMarshaler(FileGetAttributesResponse{})
 
-func (msg *FileGetAttrResponse) Marshaler() _bindings.Marshaler {
-	return _mFileGetAttrResponse
+func (msg *FileGetAttributesResponse) Marshaler() _bindings.Marshaler {
+	return _mFileGetAttributesResponse
 }
 
 // Implements Payload.
-func (_ *FileGetAttrResponse) InlineAlignment() int {
+func (_ *FileGetAttributesResponse) InlineAlignment() int {
 	return 0
 }
 
 // Implements Payload.
-func (_ *FileGetAttrResponse) InlineSize() int {
+func (_ *FileGetAttributesResponse) InlineSize() int {
 	return 64
 }
 
-type FileSetAttrRequest struct {
+type FileSetAttributesRequest struct {
 	_          struct{} `fidl2:"s,64,0"`
 	Flags      uint32
 	Attributes NodeAttributes
 }
 
-var _mFileSetAttrRequest = _bindings.CreateLazyMarshaler(FileSetAttrRequest{})
+var _mFileSetAttributesRequest = _bindings.CreateLazyMarshaler(FileSetAttributesRequest{})
 
-func (msg *FileSetAttrRequest) Marshaler() _bindings.Marshaler {
-	return _mFileSetAttrRequest
+func (msg *FileSetAttributesRequest) Marshaler() _bindings.Marshaler {
+	return _mFileSetAttributesRequest
 }
 
 // Implements Payload.
-func (_ *FileSetAttrRequest) InlineAlignment() int {
+func (_ *FileSetAttributesRequest) InlineAlignment() int {
 	return 0
 }
 
 // Implements Payload.
-func (_ *FileSetAttrRequest) InlineSize() int {
+func (_ *FileSetAttributesRequest) InlineSize() int {
 	return 64
 }
 
-type FileSetAttrResponse struct {
+type FileSetAttributesResponse struct {
 	_ struct{} `fidl2:"s,8,0"`
 	S int32
 }
 
-var _mFileSetAttrResponse = _bindings.CreateLazyMarshaler(FileSetAttrResponse{})
+var _mFileSetAttributesResponse = _bindings.CreateLazyMarshaler(FileSetAttributesResponse{})
 
-func (msg *FileSetAttrResponse) Marshaler() _bindings.Marshaler {
-	return _mFileSetAttrResponse
+func (msg *FileSetAttributesResponse) Marshaler() _bindings.Marshaler {
+	return _mFileSetAttributesResponse
 }
 
 // Implements Payload.
-func (_ *FileSetAttrResponse) InlineAlignment() int {
+func (_ *FileSetAttributesResponse) InlineAlignment() int {
 	return 0
 }
 
 // Implements Payload.
-func (_ *FileSetAttrResponse) InlineSize() int {
+func (_ *FileSetAttributesResponse) InlineSize() int {
 	return 8
 }
 
@@ -1649,10 +1649,10 @@ func (p *FileInterface) Sync() (int32, error) {
 // Acquires information about the node.
 //
 // This method does not require any rights.
-func (p *FileInterface) GetAttr() (int32, NodeAttributes, error) {
+func (p *FileInterface) GetAttributes() (int32, NodeAttributes, error) {
 	var req_ _bindings.Payload
-	resp_ := &FileGetAttrResponse{}
-	err := ((*_bindings.ChannelProxy)(p)).Call(FileGetAttrOrdinal, req_, resp_)
+	resp_ := &FileGetAttributesResponse{}
+	err := ((*_bindings.ChannelProxy)(p)).Call(FileGetAttributesOrdinal, req_, resp_)
 	return resp_.S, resp_.Attributes, err
 }
 
@@ -1661,13 +1661,13 @@ func (p *FileInterface) GetAttr() (int32, NodeAttributes, error) {
 //
 // This method requires following rights: OPEN_RIGHT_WRITABLE.
 // TODO(ZX-1262): This access restriction is not implemented in ulib/fs.
-func (p *FileInterface) SetAttr(flags uint32, attributes NodeAttributes) (int32, error) {
-	req_ := &FileSetAttrRequest{
+func (p *FileInterface) SetAttributes(flags uint32, attributes NodeAttributes) (int32, error) {
+	req_ := &FileSetAttributesRequest{
 		Flags:      flags,
 		Attributes: attributes,
 	}
-	resp_ := &FileSetAttrResponse{}
-	err := ((*_bindings.ChannelProxy)(p)).Call(FileSetAttrOrdinal, req_, resp_)
+	resp_ := &FileSetAttributesResponse{}
+	err := ((*_bindings.ChannelProxy)(p)).Call(FileSetAttributesOrdinal, req_, resp_)
 	return resp_.S, err
 }
 
@@ -1841,13 +1841,13 @@ type File interface {
 	// Acquires information about the node.
 	//
 	// This method does not require any rights.
-	GetAttr() (int32, NodeAttributes, error)
+	GetAttributes() (int32, NodeAttributes, error)
 	// Updates information about the node.
 	// |flags| may be any of NODE_ATTRIBUTE_FLAG_*.
 	//
 	// This method requires following rights: OPEN_RIGHT_WRITABLE.
 	// TODO(ZX-1262): This access restriction is not implemented in ulib/fs.
-	SetAttr(flags uint32, attributes NodeAttributes) (int32, error)
+	SetAttributes(flags uint32, attributes NodeAttributes) (int32, error)
 	// Deprecated. Only for use with compatibility with devhost.
 	Ioctl(opcode uint32, maxOut uint64, handles []_zx.Handle, in []uint8) (int32, []_zx.Handle, []uint8, error)
 	// Read 'count' bytes at the seek offset.
@@ -1941,19 +1941,19 @@ func (s *FileStub) DispatchNew(ord uint32, b_ []byte, h_ []_zx.Handle) (_binding
 		out_ := FileSyncResponse{}
 		out_.S = s
 		return &out_, err_
-	case FileGetAttrOrdinal:
-		s, attributes, err_ := s.Impl.GetAttr()
-		out_ := FileGetAttrResponse{}
+	case FileGetAttributesOrdinal:
+		s, attributes, err_ := s.Impl.GetAttributes()
+		out_ := FileGetAttributesResponse{}
 		out_.S = s
 		out_.Attributes = attributes
 		return &out_, err_
-	case FileSetAttrOrdinal:
-		in_ := FileSetAttrRequest{}
+	case FileSetAttributesOrdinal:
+		in_ := FileSetAttributesRequest{}
 		if err_ := _bindings.Unmarshal(b_, h_, &in_); err_ != nil {
 			return nil, err_
 		}
-		s, err_ := s.Impl.SetAttr(in_.Flags, in_.Attributes)
-		out_ := FileSetAttrResponse{}
+		s, err_ := s.Impl.SetAttributes(in_.Flags, in_.Attributes)
+		out_ := FileSetAttributesResponse{}
 		out_.S = s
 		return &out_, err_
 	case FileIoctlOrdinal:
@@ -2182,10 +2182,10 @@ const (
 	DirectoryOnOpenGenOrdinal      uint32 = 1191225277
 	DirectorySyncOrdinal           uint32 = 1648508842
 	DirectorySyncGenOrdinal        uint32 = 1648508842
-	DirectoryGetAttrOrdinal        uint32 = 1166403528
-	DirectoryGetAttrGenOrdinal     uint32 = 1166403528
-	DirectorySetAttrOrdinal        uint32 = 198530458
-	DirectorySetAttrGenOrdinal     uint32 = 198530458
+	DirectoryGetAttributesOrdinal        uint32 = 1166403528
+	DirectoryGetAttributesGenOrdinal     uint32 = 1166403528
+	DirectorySetAttributesOrdinal        uint32 = 198530458
+	DirectorySetAttributesGenOrdinal     uint32 = 198530458
 	DirectoryIoctlOrdinal          uint32 = 905161895
 	DirectoryIoctlGenOrdinal       uint32 = 905161895
 	DirectoryOpenOrdinal           uint32 = 2011483371
@@ -2313,68 +2313,68 @@ func (_ *DirectorySyncResponse) InlineSize() int {
 	return 8
 }
 
-type DirectoryGetAttrResponse struct {
+type DirectoryGetAttributesResponse struct {
 	_          struct{} `fidl2:"s,64,0"`
 	S          int32
 	Attributes NodeAttributes
 }
 
-var _mDirectoryGetAttrResponse = _bindings.CreateLazyMarshaler(DirectoryGetAttrResponse{})
+var _mDirectoryGetAttributesResponse = _bindings.CreateLazyMarshaler(DirectoryGetAttributesResponse{})
 
-func (msg *DirectoryGetAttrResponse) Marshaler() _bindings.Marshaler {
-	return _mDirectoryGetAttrResponse
+func (msg *DirectoryGetAttributesResponse) Marshaler() _bindings.Marshaler {
+	return _mDirectoryGetAttributesResponse
 }
 
 // Implements Payload.
-func (_ *DirectoryGetAttrResponse) InlineAlignment() int {
+func (_ *DirectoryGetAttributesResponse) InlineAlignment() int {
 	return 0
 }
 
 // Implements Payload.
-func (_ *DirectoryGetAttrResponse) InlineSize() int {
+func (_ *DirectoryGetAttributesResponse) InlineSize() int {
 	return 64
 }
 
-type DirectorySetAttrRequest struct {
+type DirectorySetAttributesRequest struct {
 	_          struct{} `fidl2:"s,64,0"`
 	Flags      uint32
 	Attributes NodeAttributes
 }
 
-var _mDirectorySetAttrRequest = _bindings.CreateLazyMarshaler(DirectorySetAttrRequest{})
+var _mDirectorySetAttributesRequest = _bindings.CreateLazyMarshaler(DirectorySetAttributesRequest{})
 
-func (msg *DirectorySetAttrRequest) Marshaler() _bindings.Marshaler {
-	return _mDirectorySetAttrRequest
+func (msg *DirectorySetAttributesRequest) Marshaler() _bindings.Marshaler {
+	return _mDirectorySetAttributesRequest
 }
 
 // Implements Payload.
-func (_ *DirectorySetAttrRequest) InlineAlignment() int {
+func (_ *DirectorySetAttributesRequest) InlineAlignment() int {
 	return 0
 }
 
 // Implements Payload.
-func (_ *DirectorySetAttrRequest) InlineSize() int {
+func (_ *DirectorySetAttributesRequest) InlineSize() int {
 	return 64
 }
 
-type DirectorySetAttrResponse struct {
+type DirectorySetAttributesResponse struct {
 	_ struct{} `fidl2:"s,8,0"`
 	S int32
 }
 
-var _mDirectorySetAttrResponse = _bindings.CreateLazyMarshaler(DirectorySetAttrResponse{})
+var _mDirectorySetAttributesResponse = _bindings.CreateLazyMarshaler(DirectorySetAttributesResponse{})
 
-func (msg *DirectorySetAttrResponse) Marshaler() _bindings.Marshaler {
-	return _mDirectorySetAttrResponse
+func (msg *DirectorySetAttributesResponse) Marshaler() _bindings.Marshaler {
+	return _mDirectorySetAttributesResponse
 }
 
 // Implements Payload.
-func (_ *DirectorySetAttrResponse) InlineAlignment() int {
+func (_ *DirectorySetAttributesResponse) InlineAlignment() int {
 	return 0
 }
 
 // Implements Payload.
-func (_ *DirectorySetAttrResponse) InlineSize() int {
+func (_ *DirectorySetAttributesResponse) InlineSize() int {
 	return 8
 }
 
@@ -2777,10 +2777,10 @@ func (p *DirectoryInterface) Sync() (int32, error) {
 // Acquires information about the node.
 //
 // This method does not require any rights.
-func (p *DirectoryInterface) GetAttr() (int32, NodeAttributes, error) {
+func (p *DirectoryInterface) GetAttributes() (int32, NodeAttributes, error) {
 	var req_ _bindings.Payload
-	resp_ := &DirectoryGetAttrResponse{}
-	err := ((*_bindings.ChannelProxy)(p)).Call(DirectoryGetAttrOrdinal, req_, resp_)
+	resp_ := &DirectoryGetAttributesResponse{}
+	err := ((*_bindings.ChannelProxy)(p)).Call(DirectoryGetAttributesOrdinal, req_, resp_)
 	return resp_.S, resp_.Attributes, err
 }
 
@@ -2789,13 +2789,13 @@ func (p *DirectoryInterface) GetAttr() (int32, NodeAttributes, error) {
 //
 // This method requires following rights: OPEN_RIGHT_WRITABLE.
 // TODO(ZX-1262): This access restriction is not implemented in ulib/fs.
-func (p *DirectoryInterface) SetAttr(flags uint32, attributes NodeAttributes) (int32, error) {
-	req_ := &DirectorySetAttrRequest{
+func (p *DirectoryInterface) SetAttributes(flags uint32, attributes NodeAttributes) (int32, error) {
+	req_ := &DirectorySetAttributesRequest{
 		Flags:      flags,
 		Attributes: attributes,
 	}
-	resp_ := &DirectorySetAttrResponse{}
-	err := ((*_bindings.ChannelProxy)(p)).Call(DirectorySetAttrOrdinal, req_, resp_)
+	resp_ := &DirectorySetAttributesResponse{}
+	err := ((*_bindings.ChannelProxy)(p)).Call(DirectorySetAttributesOrdinal, req_, resp_)
 	return resp_.S, err
 }
 
@@ -2969,13 +2969,13 @@ type Directory interface {
 	// Acquires information about the node.
 	//
 	// This method does not require any rights.
-	GetAttr() (int32, NodeAttributes, error)
+	GetAttributes() (int32, NodeAttributes, error)
 	// Updates information about the node.
 	// |flags| may be any of NODE_ATTRIBUTE_FLAG_*.
 	//
 	// This method requires following rights: OPEN_RIGHT_WRITABLE.
 	// TODO(ZX-1262): This access restriction is not implemented in ulib/fs.
-	SetAttr(flags uint32, attributes NodeAttributes) (int32, error)
+	SetAttributes(flags uint32, attributes NodeAttributes) (int32, error)
 	// Deprecated. Only for use with compatibility with devhost.
 	Ioctl(opcode uint32, maxOut uint64, handles []_zx.Handle, in []uint8) (int32, []_zx.Handle, []uint8, error)
 	// Open a new object relative to this directory object.
@@ -3074,19 +3074,19 @@ func (s *DirectoryStub) DispatchNew(ord uint32, b_ []byte, h_ []_zx.Handle) (_bi
 		out_ := DirectorySyncResponse{}
 		out_.S = s
 		return &out_, err_
-	case DirectoryGetAttrOrdinal:
-		s, attributes, err_ := s.Impl.GetAttr()
-		out_ := DirectoryGetAttrResponse{}
+	case DirectoryGetAttributesOrdinal:
+		s, attributes, err_ := s.Impl.GetAttributes()
+		out_ := DirectoryGetAttributesResponse{}
 		out_.S = s
 		out_.Attributes = attributes
 		return &out_, err_
-	case DirectorySetAttrOrdinal:
-		in_ := DirectorySetAttrRequest{}
+	case DirectorySetAttributesOrdinal:
+		in_ := DirectorySetAttributesRequest{}
 		if err_ := _bindings.Unmarshal(b_, h_, &in_); err_ != nil {
 			return nil, err_
 		}
-		s, err_ := s.Impl.SetAttr(in_.Flags, in_.Attributes)
-		out_ := DirectorySetAttrResponse{}
+		s, err_ := s.Impl.SetAttributes(in_.Flags, in_.Attributes)
+		out_ := DirectorySetAttributesResponse{}
 		out_.S = s
 		return &out_, err_
 	case DirectoryIoctlOrdinal:
@@ -3202,10 +3202,10 @@ const (
 	DirectoryAdminOnOpenGenOrdinal          uint32 = 1191225277
 	DirectoryAdminSyncOrdinal               uint32 = 1648508842
 	DirectoryAdminSyncGenOrdinal            uint32 = 1648508842
-	DirectoryAdminGetAttrOrdinal            uint32 = 1166403528
-	DirectoryAdminGetAttrGenOrdinal         uint32 = 1166403528
-	DirectoryAdminSetAttrOrdinal            uint32 = 198530458
-	DirectoryAdminSetAttrGenOrdinal         uint32 = 198530458
+	DirectoryAdminGetAttributesOrdinal            uint32 = 1166403528
+	DirectoryAdminGetAttributesGenOrdinal         uint32 = 1166403528
+	DirectoryAdminSetAttributesOrdinal            uint32 = 198530458
+	DirectoryAdminSetAttributesGenOrdinal         uint32 = 198530458
 	DirectoryAdminIoctlOrdinal              uint32 = 905161895
 	DirectoryAdminIoctlGenOrdinal           uint32 = 905161895
 	DirectoryAdminOpenOrdinal               uint32 = 2011483371
@@ -3345,68 +3345,68 @@ func (_ *DirectoryAdminSyncResponse) InlineSize() int {
 	return 8
 }
 
-type DirectoryAdminGetAttrResponse struct {
+type DirectoryAdminGetAttributesResponse struct {
 	_          struct{} `fidl2:"s,64,0"`
 	S          int32
 	Attributes NodeAttributes
 }
 
-var _mDirectoryAdminGetAttrResponse = _bindings.CreateLazyMarshaler(DirectoryAdminGetAttrResponse{})
+var _mDirectoryAdminGetAttributesResponse = _bindings.CreateLazyMarshaler(DirectoryAdminGetAttributesResponse{})
 
-func (msg *DirectoryAdminGetAttrResponse) Marshaler() _bindings.Marshaler {
-	return _mDirectoryAdminGetAttrResponse
+func (msg *DirectoryAdminGetAttributesResponse) Marshaler() _bindings.Marshaler {
+	return _mDirectoryAdminGetAttributesResponse
 }
 
 // Implements Payload.
-func (_ *DirectoryAdminGetAttrResponse) InlineAlignment() int {
+func (_ *DirectoryAdminGetAttributesResponse) InlineAlignment() int {
 	return 0
 }
 
 // Implements Payload.
-func (_ *DirectoryAdminGetAttrResponse) InlineSize() int {
+func (_ *DirectoryAdminGetAttributesResponse) InlineSize() int {
 	return 64
 }
 
-type DirectoryAdminSetAttrRequest struct {
+type DirectoryAdminSetAttributesRequest struct {
 	_          struct{} `fidl2:"s,64,0"`
 	Flags      uint32
 	Attributes NodeAttributes
 }
 
-var _mDirectoryAdminSetAttrRequest = _bindings.CreateLazyMarshaler(DirectoryAdminSetAttrRequest{})
+var _mDirectoryAdminSetAttributesRequest = _bindings.CreateLazyMarshaler(DirectoryAdminSetAttributesRequest{})
 
-func (msg *DirectoryAdminSetAttrRequest) Marshaler() _bindings.Marshaler {
-	return _mDirectoryAdminSetAttrRequest
+func (msg *DirectoryAdminSetAttributesRequest) Marshaler() _bindings.Marshaler {
+	return _mDirectoryAdminSetAttributesRequest
 }
 
 // Implements Payload.
-func (_ *DirectoryAdminSetAttrRequest) InlineAlignment() int {
+func (_ *DirectoryAdminSetAttributesRequest) InlineAlignment() int {
 	return 0
 }
 
 // Implements Payload.
-func (_ *DirectoryAdminSetAttrRequest) InlineSize() int {
+func (_ *DirectoryAdminSetAttributesRequest) InlineSize() int {
 	return 64
 }
 
-type DirectoryAdminSetAttrResponse struct {
+type DirectoryAdminSetAttributesResponse struct {
 	_ struct{} `fidl2:"s,8,0"`
 	S int32
 }
 
-var _mDirectoryAdminSetAttrResponse = _bindings.CreateLazyMarshaler(DirectoryAdminSetAttrResponse{})
+var _mDirectoryAdminSetAttributesResponse = _bindings.CreateLazyMarshaler(DirectoryAdminSetAttributesResponse{})
 
-func (msg *DirectoryAdminSetAttrResponse) Marshaler() _bindings.Marshaler {
-	return _mDirectoryAdminSetAttrResponse
+func (msg *DirectoryAdminSetAttributesResponse) Marshaler() _bindings.Marshaler {
+	return _mDirectoryAdminSetAttributesResponse
 }
 
 // Implements Payload.
-func (_ *DirectoryAdminSetAttrResponse) InlineAlignment() int {
+func (_ *DirectoryAdminSetAttributesResponse) InlineAlignment() int {
 	return 0
 }
 
 // Implements Payload.
-func (_ *DirectoryAdminSetAttrResponse) InlineSize() int {
+func (_ *DirectoryAdminSetAttributesResponse) InlineSize() int {
 	return 8
 }
 
@@ -3982,10 +3982,10 @@ func (p *DirectoryAdminInterface) Sync() (int32, error) {
 // Acquires information about the node.
 //
 // This method does not require any rights.
-func (p *DirectoryAdminInterface) GetAttr() (int32, NodeAttributes, error) {
+func (p *DirectoryAdminInterface) GetAttributes() (int32, NodeAttributes, error) {
 	var req_ _bindings.Payload
-	resp_ := &DirectoryAdminGetAttrResponse{}
-	err := ((*_bindings.ChannelProxy)(p)).Call(DirectoryAdminGetAttrOrdinal, req_, resp_)
+	resp_ := &DirectoryAdminGetAttributesResponse{}
+	err := ((*_bindings.ChannelProxy)(p)).Call(DirectoryAdminGetAttributesOrdinal, req_, resp_)
 	return resp_.S, resp_.Attributes, err
 }
 
@@ -3994,13 +3994,13 @@ func (p *DirectoryAdminInterface) GetAttr() (int32, NodeAttributes, error) {
 //
 // This method requires following rights: OPEN_RIGHT_WRITABLE.
 // TODO(ZX-1262): This access restriction is not implemented in ulib/fs.
-func (p *DirectoryAdminInterface) SetAttr(flags uint32, attributes NodeAttributes) (int32, error) {
-	req_ := &DirectoryAdminSetAttrRequest{
+func (p *DirectoryAdminInterface) SetAttributes(flags uint32, attributes NodeAttributes) (int32, error) {
+	req_ := &DirectoryAdminSetAttributesRequest{
 		Flags:      flags,
 		Attributes: attributes,
 	}
-	resp_ := &DirectoryAdminSetAttrResponse{}
-	err := ((*_bindings.ChannelProxy)(p)).Call(DirectoryAdminSetAttrOrdinal, req_, resp_)
+	resp_ := &DirectoryAdminSetAttributesResponse{}
+	err := ((*_bindings.ChannelProxy)(p)).Call(DirectoryAdminSetAttributesOrdinal, req_, resp_)
 	return resp_.S, err
 }
 
@@ -4235,13 +4235,13 @@ type DirectoryAdmin interface {
 	// Acquires information about the node.
 	//
 	// This method does not require any rights.
-	GetAttr() (int32, NodeAttributes, error)
+	GetAttributes() (int32, NodeAttributes, error)
 	// Updates information about the node.
 	// |flags| may be any of NODE_ATTRIBUTE_FLAG_*.
 	//
 	// This method requires following rights: OPEN_RIGHT_WRITABLE.
 	// TODO(ZX-1262): This access restriction is not implemented in ulib/fs.
-	SetAttr(flags uint32, attributes NodeAttributes) (int32, error)
+	SetAttributes(flags uint32, attributes NodeAttributes) (int32, error)
 	// Deprecated. Only for use with compatibility with devhost.
 	Ioctl(opcode uint32, maxOut uint64, handles []_zx.Handle, in []uint8) (int32, []_zx.Handle, []uint8, error)
 	// Open a new object relative to this directory object.
@@ -4358,19 +4358,19 @@ func (s *DirectoryAdminStub) DispatchNew(ord uint32, b_ []byte, h_ []_zx.Handle)
 		out_ := DirectoryAdminSyncResponse{}
 		out_.S = s
 		return &out_, err_
-	case DirectoryAdminGetAttrOrdinal:
-		s, attributes, err_ := s.Impl.GetAttr()
-		out_ := DirectoryAdminGetAttrResponse{}
+	case DirectoryAdminGetAttributesOrdinal:
+		s, attributes, err_ := s.Impl.GetAttributes()
+		out_ := DirectoryAdminGetAttributesResponse{}
 		out_.S = s
 		out_.Attributes = attributes
 		return &out_, err_
-	case DirectoryAdminSetAttrOrdinal:
-		in_ := DirectoryAdminSetAttrRequest{}
+	case DirectoryAdminSetAttributesOrdinal:
+		in_ := DirectoryAdminSetAttributesRequest{}
 		if err_ := _bindings.Unmarshal(b_, h_, &in_); err_ != nil {
 			return nil, err_
 		}
-		s, err_ := s.Impl.SetAttr(in_.Flags, in_.Attributes)
-		out_ := DirectoryAdminSetAttrResponse{}
+		s, err_ := s.Impl.SetAttributes(in_.Flags, in_.Attributes)
+		out_ := DirectoryAdminSetAttributesResponse{}
 		out_.S = s
 		return &out_, err_
 	case DirectoryAdminIoctlOrdinal:
