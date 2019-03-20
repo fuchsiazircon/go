@@ -582,7 +582,7 @@ func Fstat(fd int, stat *Stat_t) (err error) {
 	f := fds[fd-fdsOff]
 	fdsMu.Unlock()
 
-	attr, err := f.GetAttr()
+	attr, err := f.GetAttributes()
 	if err != nil {
 		return err
 	}
@@ -670,7 +670,7 @@ func UtimesNano(path string, ts []Timespec) (err error) {
 		return err
 	}
 	defer f.Close()
-	return f.SetAttr(fidlIo.NodeAttributeFlagModificationTime, fidlIo.NodeAttributes{
+	return f.SetAttributes(fidlIo.NodeAttributeFlagModificationTime, fidlIo.NodeAttributes{
 		ModificationTime: uint64(TimespecToNsec(ts[1])),
 	})
 }

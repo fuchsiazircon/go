@@ -83,7 +83,7 @@ const (
 	// definitions.
 	ModeProtectionMask uint32 = 0x00FFF
 	// Bits indicating node type. The canonical mechanism to check
-	// for a node type is to take 'mode', bitwise and it with the
+	// for a node type is to take 'mode', bitwise AND it with the
 	// MODE_TYPE_MASK, and check exact equality against a mode type.
 	ModeTypeMask        uint32 = 0xFF000
 	ModeTypeDirectory   uint32 = 0x04000
@@ -92,9 +92,13 @@ const (
 	ModeTypeSocket      uint32 = 0x0C000
 	ModeTypeService     uint32 = 0x10000
 	MaxIoctlHandles     uint64 = 2
-	MaxBuf              uint64 = 8192
-	MaxPath             uint64 = 4096
-	MaxFilename         uint64 = 255
+	// The maximal buffer size which can be transmitted for buffered operations.
+	// This capacity is currently set somewhat arbitrarily.
+	MaxBuf uint64 = 8192
+	// The maximum length, in bytes, of a filesystem string.
+	MaxPath uint64 = 4096
+	// The maximum length, in bytes, of a single filesystem component.
+	MaxFilename uint64 = 255
 	// The fields of 'attributes' which are used to update the Node are indicated
 	// by the 'flags' argument.
 	NodeAttributeFlagCreationTime     uint32 = 0x00000001
@@ -113,13 +117,18 @@ const (
 	// The request should fail if a handle to the exact VMO is not returned.
 	// May not be supplied with VMO_FLAG_PRIVATE.
 	VmoFlagExact uint32 = 0x00020000
-	// Dirent type information associated with the results of ReadDirents.
-	DirentTypeUnknown     uint8 = 0
-	DirentTypeDirectory   uint8 = 4
+	// A dirent with an unknown type.
+	DirentTypeUnknown uint8 = 0
+	// A dirent representing a directory object.
+	DirentTypeDirectory uint8 = 4
+	// A dirent representing a block device object.
 	DirentTypeBlockDevice uint8 = 6
-	DirentTypeFile        uint8 = 8
-	DirentTypeSocket      uint8 = 12
-	DirentTypeService     uint8 = 16
+	// A dirent representing a file object.
+	DirentTypeFile uint8 = 8
+	// A dirent representing a socket object.
+	DirentTypeSocket uint8 = 12
+	// A dirent representing a service object.
+	DirentTypeService uint8 = 16
 	// Nodes which do not have ino values should return this value
 	// from Readdir and GetAttr.
 	InoUnknown uint64 = 0xFFFFFFFFFFFFFFFF
@@ -133,14 +142,17 @@ const (
 	WatchEventExisting uint8 = 3
 	// Identifies that no more WATCH_EVENT_EXISTING events will be sent.
 	WatchEventIdle uint8 = 4
-	// The following are bitmasks corresponding to the "watch events".
-	// They may be used as arguments to the Directory Watch method, to
-	// specify which events should receive notifications.
-	WatchMaskDeleted       uint32 = 0x00000001
-	WatchMaskAdded         uint32 = 0x00000002
-	WatchMaskRemoved       uint32 = 0x00000004
-	WatchMaskExisting      uint32 = 0x00000008
-	WatchMaskIdle          uint32 = 0x00000010
+	// Used by Directory::Watch. Requests transmission of WATCH_EVENT_DELETED.
+	WatchMaskDeleted uint32 = 0x00000001
+	// Used by Directory::Watch. Requests transmission of WATCH_EVENT_ADDED.
+	WatchMaskAdded uint32 = 0x00000002
+	// Used by Directory::Watch. Requests transmission of WATCH_EVENT_REMOVED.
+	WatchMaskRemoved uint32 = 0x00000004
+	// Used by Directory::Watch. Requests transmission of WATCH_EVENT_EXISTING.
+	WatchMaskExisting uint32 = 0x00000008
+	// Used by Directory::Watch. Requests transmission of WATCH_EVENT_IDLE.
+	WatchMaskIdle uint32 = 0x00000010
+	// Used by Directory::Watch. Requests transmission of all watcher events.
 	WatchMaskAll           uint32 = 0x0000001F
 	MountCreateFlagReplace uint32 = 0x00000001
 	MaxFsNameBuffer        uint64 = 32
@@ -191,7 +203,15 @@ func (_ *Service) InlineSize() int {
 
 // The object may be cast to interface 'File'.
 type FileObject struct {
-	_     struct{}  `fidl2:"s,4,4"`
+	_ struct{} `fidl2:"s,4,4"`
+	// An optional event which transmits information about an object's readability
+	// or writability. This event relays information about the underlying object, not
+	// the capability granted to client: this event may be signalled "readable" on a
+	// connection that does not have the capability to read.
+	//
+	// The following signals may be utilized on the event:
+	// ZX_USER_SIGNAL_0: The object is ready for reading.
+	// ZX_USER_SIGNAL_1: The object is ready for writing.
 	Event _zx.Event `fidl:"*" fidl2:"1"`
 }
 
@@ -254,11 +274,17 @@ func (_ *Pipe) InlineSize() int {
 	return 4
 }
 
-// The object is accompanied by a VMO.
+// The object is a file which is represented as an immutable VMO.
+// Although a VMO is returned as a part of this structure, this underlying object
+// may represent multiple Vmofiles. To identify the logical portion of the VMO
+// that represents the single file, an offset and length parameter are also supplied.
 type Vmofile struct {
-	_      struct{} `fidl2:"s,24,8"`
-	Vmo    _zx.VMO  `fidl2:"0"`
+	_ struct{} `fidl2:"s,24,8"`
+	// The VMO which backs this file.
+	Vmo _zx.VMO `fidl2:"0"`
+	// The index into |vmo| which represents the first byte of the file.
 	Offset uint64
+	// The number of bytes, starting at |offset|, which may be used to represent this file.
 	Length uint64
 }
 
@@ -280,7 +306,15 @@ func (_ *Vmofile) InlineSize() int {
 
 // The object may be cast to interface 'Device'.
 type Device struct {
-	_     struct{}  `fidl2:"s,4,4"`
+	_ struct{} `fidl2:"s,4,4"`
+	// An optional event which transmits information about a device's state.
+	//
+	// The following signals may be utilized on the event:
+	// ZX_USER_SIGNAL_0: The device is ready for reading.
+	// ZX_USER_SIGNAL_1: The device is ready for writing.
+	// ZX_USER_SIGNAL_2: The device has encountered an error state.
+	// ZX_USER_SIGNAL_3: Hangup.
+	// ZX_USER_SIGNAL_4: OOB.
 	Event _zx.Event `fidl:"*" fidl2:"1"`
 }
 
@@ -297,6 +331,28 @@ func (_ *Device) InlineAlignment() int {
 
 // Implements Payload.
 func (_ *Device) InlineSize() int {
+	return 4
+}
+
+// The object may be cast to interface 'Tty'
+type Tty struct {
+	_     struct{}  `fidl2:"s,4,4"`
+	Event _zx.Event `fidl:"*" fidl2:"1"`
+}
+
+var _mTty = _bindings.CreateLazyMarshaler(Tty{})
+
+func (msg *Tty) Marshaler() _bindings.Marshaler {
+	return _mTty
+}
+
+// Implements Payload.
+func (_ *Tty) InlineAlignment() int {
+	return 4
+}
+
+// Implements Payload.
+func (_ *Tty) InlineSize() int {
 	return 4
 }
 
@@ -335,7 +391,7 @@ func (_ *NodeAttributes) InlineSize() int {
 	return 56
 }
 
-// WARNING(ZX-2645): Unused.
+// TODO(ZX-2645): Unused.
 //
 // WatchedEvent describes events returned from a DirectoryWatcher.
 type WatchedEvent struct {
@@ -416,6 +472,7 @@ const (
 	NodeInfoPipe
 	NodeInfoVmofile
 	NodeInfoDevice
+	NodeInfoTty
 )
 
 // Describes how the connection to an should be handled, as well as
@@ -430,6 +487,7 @@ type NodeInfo struct {
 	Pipe        Pipe
 	Vmofile     Vmofile
 	Device      Device
+	Tty         Tty
 }
 
 // Implements Payload.
@@ -476,23 +534,28 @@ func (u *NodeInfo) SetDevice(device Device) {
 	u.Device = device
 }
 
+func (u *NodeInfo) SetTty(tty Tty) {
+	u.NodeInfoTag = NodeInfoTty
+	u.Tty = tty
+}
+
 const (
-	NodeCloneOrdinal       uint32 = 402549324
-	NodeCloneGenOrdinal    uint32 = 402549324
-	NodeCloseOrdinal       uint32 = 1387878023
-	NodeCloseGenOrdinal    uint32 = 1387878023
-	NodeDescribeOrdinal    uint32 = 526573406
-	NodeDescribeGenOrdinal uint32 = 526573406
-	NodeOnOpenOrdinal      uint32 = 1191225277
-	NodeOnOpenGenOrdinal   uint32 = 1191225277
-	NodeSyncOrdinal        uint32 = 1648508842
-	NodeSyncGenOrdinal     uint32 = 1648508842
-	NodeGetAttrOrdinal     uint32 = 1166403528
-	NodeGetAttrGenOrdinal  uint32 = 1166403528
-	NodeSetAttrOrdinal     uint32 = 198530458
-	NodeSetAttrGenOrdinal  uint32 = 198530458
-	NodeIoctlOrdinal       uint32 = 905161895
-	NodeIoctlGenOrdinal    uint32 = 905161895
+	NodeCloneOrdinal            uint32 = 402549324
+	NodeCloneGenOrdinal         uint32 = 402549324
+	NodeCloseOrdinal            uint32 = 1387878023
+	NodeCloseGenOrdinal         uint32 = 1387878023
+	NodeDescribeOrdinal         uint32 = 526573406
+	NodeDescribeGenOrdinal      uint32 = 526573406
+	NodeOnOpenOrdinal           uint32 = 1191225277
+	NodeOnOpenGenOrdinal        uint32 = 1191225277
+	NodeSyncOrdinal             uint32 = 1648508842
+	NodeSyncGenOrdinal          uint32 = 1648508842
+	NodeGetAttributesOrdinal    uint32 = 110828483
+	NodeGetAttributesGenOrdinal uint32 = 110828483
+	NodeSetAttributesOrdinal    uint32 = 565224187
+	NodeSetAttributesGenOrdinal uint32 = 565224187
+	NodeIoctlOrdinal            uint32 = 905161895
+	NodeIoctlGenOrdinal         uint32 = 905161895
 )
 
 type NodeCloneRequest struct {
@@ -602,68 +665,68 @@ func (_ *NodeSyncResponse) InlineSize() int {
 	return 8
 }
 
-type NodeGetAttrResponse struct {
+type NodeGetAttributesResponse struct {
 	_          struct{} `fidl2:"s,64,0"`
 	S          int32
 	Attributes NodeAttributes
 }
 
-var _mNodeGetAttrResponse = _bindings.CreateLazyMarshaler(NodeGetAttrResponse{})
+var _mNodeGetAttributesResponse = _bindings.CreateLazyMarshaler(NodeGetAttributesResponse{})
 
-func (msg *NodeGetAttrResponse) Marshaler() _bindings.Marshaler {
-	return _mNodeGetAttrResponse
+func (msg *NodeGetAttributesResponse) Marshaler() _bindings.Marshaler {
+	return _mNodeGetAttributesResponse
 }
 
 // Implements Payload.
-func (_ *NodeGetAttrResponse) InlineAlignment() int {
+func (_ *NodeGetAttributesResponse) InlineAlignment() int {
 	return 0
 }
 
 // Implements Payload.
-func (_ *NodeGetAttrResponse) InlineSize() int {
+func (_ *NodeGetAttributesResponse) InlineSize() int {
 	return 64
 }
 
-type NodeSetAttrRequest struct {
+type NodeSetAttributesRequest struct {
 	_          struct{} `fidl2:"s,64,0"`
 	Flags      uint32
 	Attributes NodeAttributes
 }
 
-var _mNodeSetAttrRequest = _bindings.CreateLazyMarshaler(NodeSetAttrRequest{})
+var _mNodeSetAttributesRequest = _bindings.CreateLazyMarshaler(NodeSetAttributesRequest{})
 
-func (msg *NodeSetAttrRequest) Marshaler() _bindings.Marshaler {
-	return _mNodeSetAttrRequest
+func (msg *NodeSetAttributesRequest) Marshaler() _bindings.Marshaler {
+	return _mNodeSetAttributesRequest
 }
 
 // Implements Payload.
-func (_ *NodeSetAttrRequest) InlineAlignment() int {
+func (_ *NodeSetAttributesRequest) InlineAlignment() int {
 	return 0
 }
 
 // Implements Payload.
-func (_ *NodeSetAttrRequest) InlineSize() int {
+func (_ *NodeSetAttributesRequest) InlineSize() int {
 	return 64
 }
 
-type NodeSetAttrResponse struct {
+type NodeSetAttributesResponse struct {
 	_ struct{} `fidl2:"s,8,0"`
 	S int32
 }
 
-var _mNodeSetAttrResponse = _bindings.CreateLazyMarshaler(NodeSetAttrResponse{})
+var _mNodeSetAttributesResponse = _bindings.CreateLazyMarshaler(NodeSetAttributesResponse{})
 
-func (msg *NodeSetAttrResponse) Marshaler() _bindings.Marshaler {
-	return _mNodeSetAttrResponse
+func (msg *NodeSetAttributesResponse) Marshaler() _bindings.Marshaler {
+	return _mNodeSetAttributesResponse
 }
 
 // Implements Payload.
-func (_ *NodeSetAttrResponse) InlineAlignment() int {
+func (_ *NodeSetAttributesResponse) InlineAlignment() int {
 	return 0
 }
 
 // Implements Payload.
-func (_ *NodeSetAttrResponse) InlineSize() int {
+func (_ *NodeSetAttributesResponse) InlineSize() int {
 	return 8
 }
 
@@ -760,7 +823,7 @@ func (p *NodeInterface) Describe() (NodeInfo, error) {
 	return resp_.Info, err
 }
 
-// An event produced eagerly by a fidl server if requested by |OPEN_FLAG_DESCRIBE|.
+// An event produced eagerly by a FIDL server if requested by |OPEN_FLAG_DESCRIBE|.
 //
 // Indicates the success or failure of the open operation, and optionally describes the
 // object. If the status is |ZX_OK|, |info| contains descriptive information about the object
@@ -782,10 +845,10 @@ func (p *NodeInterface) Sync() (int32, error) {
 // Acquires information about the node.
 //
 // This method does not require any rights.
-func (p *NodeInterface) GetAttr() (int32, NodeAttributes, error) {
+func (p *NodeInterface) GetAttributes() (int32, NodeAttributes, error) {
 	var req_ _bindings.Payload
-	resp_ := &NodeGetAttrResponse{}
-	err := ((*_bindings.ChannelProxy)(p)).Call(NodeGetAttrOrdinal, req_, resp_)
+	resp_ := &NodeGetAttributesResponse{}
+	err := ((*_bindings.ChannelProxy)(p)).Call(NodeGetAttributesOrdinal, req_, resp_)
 	return resp_.S, resp_.Attributes, err
 }
 
@@ -794,13 +857,13 @@ func (p *NodeInterface) GetAttr() (int32, NodeAttributes, error) {
 //
 // This method requires following rights: OPEN_RIGHT_WRITABLE.
 // TODO(ZX-1262): This access restriction is not implemented in ulib/fs.
-func (p *NodeInterface) SetAttr(flags uint32, attributes NodeAttributes) (int32, error) {
-	req_ := &NodeSetAttrRequest{
+func (p *NodeInterface) SetAttributes(flags uint32, attributes NodeAttributes) (int32, error) {
+	req_ := &NodeSetAttributesRequest{
 		Flags:      flags,
 		Attributes: attributes,
 	}
-	resp_ := &NodeSetAttrResponse{}
-	err := ((*_bindings.ChannelProxy)(p)).Call(NodeSetAttrOrdinal, req_, resp_)
+	resp_ := &NodeSetAttributesResponse{}
+	err := ((*_bindings.ChannelProxy)(p)).Call(NodeSetAttributesOrdinal, req_, resp_)
 	return resp_.S, err
 }
 
@@ -843,7 +906,7 @@ type Node interface {
 	//
 	// This method does not require any rights.
 	Describe() (NodeInfo, error)
-	// An event produced eagerly by a fidl server if requested by |OPEN_FLAG_DESCRIBE|.
+	// An event produced eagerly by a FIDL server if requested by |OPEN_FLAG_DESCRIBE|.
 	//
 	// Indicates the success or failure of the open operation, and optionally describes the
 	// object. If the status is |ZX_OK|, |info| contains descriptive information about the object
@@ -853,13 +916,13 @@ type Node interface {
 	// Acquires information about the node.
 	//
 	// This method does not require any rights.
-	GetAttr() (int32, NodeAttributes, error)
+	GetAttributes() (int32, NodeAttributes, error)
 	// Updates information about the node.
 	// |flags| may be any of NODE_ATTRIBUTE_FLAG_*.
 	//
 	// This method requires following rights: OPEN_RIGHT_WRITABLE.
 	// TODO(ZX-1262): This access restriction is not implemented in ulib/fs.
-	SetAttr(flags uint32, attributes NodeAttributes) (int32, error)
+	SetAttributes(flags uint32, attributes NodeAttributes) (int32, error)
 	// Deprecated. Only for use with compatibility with devhost.
 	Ioctl(opcode uint32, maxOut uint64, handles []_zx.Handle, in []uint8) (int32, []_zx.Handle, []uint8, error)
 }
@@ -905,19 +968,19 @@ func (s *NodeStub) DispatchNew(ord uint32, b_ []byte, h_ []_zx.Handle) (_binding
 		out_ := NodeSyncResponse{}
 		out_.S = s
 		return &out_, err_
-	case NodeGetAttrOrdinal:
-		s, attributes, err_ := s.Impl.GetAttr()
-		out_ := NodeGetAttrResponse{}
+	case NodeGetAttributesOrdinal:
+		s, attributes, err_ := s.Impl.GetAttributes()
+		out_ := NodeGetAttributesResponse{}
 		out_.S = s
 		out_.Attributes = attributes
 		return &out_, err_
-	case NodeSetAttrOrdinal:
-		in_ := NodeSetAttrRequest{}
+	case NodeSetAttributesOrdinal:
+		in_ := NodeSetAttributesRequest{}
 		if err_ := _bindings.Unmarshal(b_, h_, &in_); err_ != nil {
 			return nil, err_
 		}
-		s, err_ := s.Impl.SetAttr(in_.Flags, in_.Attributes)
-		out_ := NodeSetAttrResponse{}
+		s, err_ := s.Impl.SetAttributes(in_.Flags, in_.Attributes)
+		out_ := NodeSetAttributesResponse{}
 		out_.S = s
 		return &out_, err_
 	case NodeIoctlOrdinal:
@@ -959,40 +1022,40 @@ func (p *NodeEventProxy) OnOpen(s int32, info *NodeInfo) error {
 }
 
 const (
-	FileCloneOrdinal        uint32 = 402549324
-	FileCloneGenOrdinal     uint32 = 402549324
-	FileCloseOrdinal        uint32 = 1387878023
-	FileCloseGenOrdinal     uint32 = 1387878023
-	FileDescribeOrdinal     uint32 = 526573406
-	FileDescribeGenOrdinal  uint32 = 526573406
-	FileOnOpenOrdinal       uint32 = 1191225277
-	FileOnOpenGenOrdinal    uint32 = 1191225277
-	FileSyncOrdinal         uint32 = 1648508842
-	FileSyncGenOrdinal      uint32 = 1648508842
-	FileGetAttrOrdinal      uint32 = 1166403528
-	FileGetAttrGenOrdinal   uint32 = 1166403528
-	FileSetAttrOrdinal      uint32 = 198530458
-	FileSetAttrGenOrdinal   uint32 = 198530458
-	FileIoctlOrdinal        uint32 = 905161895
-	FileIoctlGenOrdinal     uint32 = 905161895
-	FileReadOrdinal         uint32 = 636961156
-	FileReadGenOrdinal      uint32 = 636961156
-	FileReadAtOrdinal       uint32 = 2087865796
-	FileReadAtGenOrdinal    uint32 = 2087865796
-	FileWriteOrdinal        uint32 = 85125024
-	FileWriteGenOrdinal     uint32 = 85125024
-	FileWriteAtOrdinal      uint32 = 1045766885
-	FileWriteAtGenOrdinal   uint32 = 1045766885
-	FileSeekOrdinal         uint32 = 2016048965
-	FileSeekGenOrdinal      uint32 = 2016048965
-	FileTruncateOrdinal     uint32 = 1118517818
-	FileTruncateGenOrdinal  uint32 = 1118517818
-	FileGetFlagsOrdinal     uint32 = 1679205366
-	FileGetFlagsGenOrdinal  uint32 = 1679205366
-	FileSetFlagsOrdinal     uint32 = 1059310710
-	FileSetFlagsGenOrdinal  uint32 = 1059310710
-	FileGetBufferOrdinal    uint32 = 1958938995
-	FileGetBufferGenOrdinal uint32 = 1958938995
+	FileCloneOrdinal            uint32 = 402549324
+	FileCloneGenOrdinal         uint32 = 402549324
+	FileCloseOrdinal            uint32 = 1387878023
+	FileCloseGenOrdinal         uint32 = 1387878023
+	FileDescribeOrdinal         uint32 = 526573406
+	FileDescribeGenOrdinal      uint32 = 526573406
+	FileOnOpenOrdinal           uint32 = 1191225277
+	FileOnOpenGenOrdinal        uint32 = 1191225277
+	FileSyncOrdinal             uint32 = 1648508842
+	FileSyncGenOrdinal          uint32 = 1648508842
+	FileGetAttributesOrdinal    uint32 = 110828483
+	FileGetAttributesGenOrdinal uint32 = 110828483
+	FileSetAttributesOrdinal    uint32 = 565224187
+	FileSetAttributesGenOrdinal uint32 = 565224187
+	FileIoctlOrdinal            uint32 = 905161895
+	FileIoctlGenOrdinal         uint32 = 905161895
+	FileReadOrdinal             uint32 = 636961156
+	FileReadGenOrdinal          uint32 = 636961156
+	FileReadAtOrdinal           uint32 = 2087865796
+	FileReadAtGenOrdinal        uint32 = 2087865796
+	FileWriteOrdinal            uint32 = 85125024
+	FileWriteGenOrdinal         uint32 = 85125024
+	FileWriteAtOrdinal          uint32 = 1045766885
+	FileWriteAtGenOrdinal       uint32 = 1045766885
+	FileSeekOrdinal             uint32 = 2016048965
+	FileSeekGenOrdinal          uint32 = 2016048965
+	FileTruncateOrdinal         uint32 = 1118517818
+	FileTruncateGenOrdinal      uint32 = 1118517818
+	FileGetFlagsOrdinal         uint32 = 1679205366
+	FileGetFlagsGenOrdinal      uint32 = 1679205366
+	FileSetFlagsOrdinal         uint32 = 1059310710
+	FileSetFlagsGenOrdinal      uint32 = 1059310710
+	FileGetBufferOrdinal        uint32 = 1958938995
+	FileGetBufferGenOrdinal     uint32 = 1958938995
 )
 
 type FileCloneRequest struct {
@@ -1102,68 +1165,68 @@ func (_ *FileSyncResponse) InlineSize() int {
 	return 8
 }
 
-type FileGetAttrResponse struct {
+type FileGetAttributesResponse struct {
 	_          struct{} `fidl2:"s,64,0"`
 	S          int32
 	Attributes NodeAttributes
 }
 
-var _mFileGetAttrResponse = _bindings.CreateLazyMarshaler(FileGetAttrResponse{})
+var _mFileGetAttributesResponse = _bindings.CreateLazyMarshaler(FileGetAttributesResponse{})
 
-func (msg *FileGetAttrResponse) Marshaler() _bindings.Marshaler {
-	return _mFileGetAttrResponse
+func (msg *FileGetAttributesResponse) Marshaler() _bindings.Marshaler {
+	return _mFileGetAttributesResponse
 }
 
 // Implements Payload.
-func (_ *FileGetAttrResponse) InlineAlignment() int {
+func (_ *FileGetAttributesResponse) InlineAlignment() int {
 	return 0
 }
 
 // Implements Payload.
-func (_ *FileGetAttrResponse) InlineSize() int {
+func (_ *FileGetAttributesResponse) InlineSize() int {
 	return 64
 }
 
-type FileSetAttrRequest struct {
+type FileSetAttributesRequest struct {
 	_          struct{} `fidl2:"s,64,0"`
 	Flags      uint32
 	Attributes NodeAttributes
 }
 
-var _mFileSetAttrRequest = _bindings.CreateLazyMarshaler(FileSetAttrRequest{})
+var _mFileSetAttributesRequest = _bindings.CreateLazyMarshaler(FileSetAttributesRequest{})
 
-func (msg *FileSetAttrRequest) Marshaler() _bindings.Marshaler {
-	return _mFileSetAttrRequest
+func (msg *FileSetAttributesRequest) Marshaler() _bindings.Marshaler {
+	return _mFileSetAttributesRequest
 }
 
 // Implements Payload.
-func (_ *FileSetAttrRequest) InlineAlignment() int {
+func (_ *FileSetAttributesRequest) InlineAlignment() int {
 	return 0
 }
 
 // Implements Payload.
-func (_ *FileSetAttrRequest) InlineSize() int {
+func (_ *FileSetAttributesRequest) InlineSize() int {
 	return 64
 }
 
-type FileSetAttrResponse struct {
+type FileSetAttributesResponse struct {
 	_ struct{} `fidl2:"s,8,0"`
 	S int32
 }
 
-var _mFileSetAttrResponse = _bindings.CreateLazyMarshaler(FileSetAttrResponse{})
+var _mFileSetAttributesResponse = _bindings.CreateLazyMarshaler(FileSetAttributesResponse{})
 
-func (msg *FileSetAttrResponse) Marshaler() _bindings.Marshaler {
-	return _mFileSetAttrResponse
+func (msg *FileSetAttributesResponse) Marshaler() _bindings.Marshaler {
+	return _mFileSetAttributesResponse
 }
 
 // Implements Payload.
-func (_ *FileSetAttrResponse) InlineAlignment() int {
+func (_ *FileSetAttributesResponse) InlineAlignment() int {
 	return 0
 }
 
 // Implements Payload.
-func (_ *FileSetAttrResponse) InlineSize() int {
+func (_ *FileSetAttributesResponse) InlineSize() int {
 	return 8
 }
 
@@ -1627,7 +1690,7 @@ func (p *FileInterface) Describe() (NodeInfo, error) {
 	return resp_.Info, err
 }
 
-// An event produced eagerly by a fidl server if requested by |OPEN_FLAG_DESCRIBE|.
+// An event produced eagerly by a FIDL server if requested by |OPEN_FLAG_DESCRIBE|.
 //
 // Indicates the success or failure of the open operation, and optionally describes the
 // object. If the status is |ZX_OK|, |info| contains descriptive information about the object
@@ -1649,10 +1712,10 @@ func (p *FileInterface) Sync() (int32, error) {
 // Acquires information about the node.
 //
 // This method does not require any rights.
-func (p *FileInterface) GetAttr() (int32, NodeAttributes, error) {
+func (p *FileInterface) GetAttributes() (int32, NodeAttributes, error) {
 	var req_ _bindings.Payload
-	resp_ := &FileGetAttrResponse{}
-	err := ((*_bindings.ChannelProxy)(p)).Call(FileGetAttrOrdinal, req_, resp_)
+	resp_ := &FileGetAttributesResponse{}
+	err := ((*_bindings.ChannelProxy)(p)).Call(FileGetAttributesOrdinal, req_, resp_)
 	return resp_.S, resp_.Attributes, err
 }
 
@@ -1661,13 +1724,13 @@ func (p *FileInterface) GetAttr() (int32, NodeAttributes, error) {
 //
 // This method requires following rights: OPEN_RIGHT_WRITABLE.
 // TODO(ZX-1262): This access restriction is not implemented in ulib/fs.
-func (p *FileInterface) SetAttr(flags uint32, attributes NodeAttributes) (int32, error) {
-	req_ := &FileSetAttrRequest{
+func (p *FileInterface) SetAttributes(flags uint32, attributes NodeAttributes) (int32, error) {
+	req_ := &FileSetAttributesRequest{
 		Flags:      flags,
 		Attributes: attributes,
 	}
-	resp_ := &FileSetAttrResponse{}
-	err := ((*_bindings.ChannelProxy)(p)).Call(FileSetAttrOrdinal, req_, resp_)
+	resp_ := &FileSetAttributesResponse{}
+	err := ((*_bindings.ChannelProxy)(p)).Call(FileSetAttributesOrdinal, req_, resp_)
 	return resp_.S, err
 }
 
@@ -1684,7 +1747,7 @@ func (p *FileInterface) Ioctl(opcode uint32, maxOut uint64, handles []_zx.Handle
 	return resp_.S, resp_.Handles, resp_.Out, err
 }
 
-// Read 'count' bytes at the seek offset.
+// Reads 'count' bytes at the seek offset.
 // The seek offset is moved forward by the number of bytes read.
 //
 // This method requires following rights: OPEN_RIGHT_READABLE.
@@ -1697,7 +1760,7 @@ func (p *FileInterface) Read(count uint64) (int32, []uint8, error) {
 	return resp_.S, resp_.Data, err
 }
 
-// Read 'count' bytes at the provided offset.
+// Reads 'count' bytes at the provided offset.
 // Does not affect the seek offset.
 //
 // This method requires following rights: OPEN_RIGHT_READABLE.
@@ -1711,7 +1774,7 @@ func (p *FileInterface) ReadAt(count uint64, offset uint64) (int32, []uint8, err
 	return resp_.S, resp_.Data, err
 }
 
-// Write data at the seek offset.
+// Writes data at the seek offset.
 // The seek offset is moved forward by the number of bytes written.
 //
 // This method requires following rights: OPEN_RIGHT_WRITABLE.
@@ -1724,7 +1787,7 @@ func (p *FileInterface) Write(data []uint8) (int32, uint64, error) {
 	return resp_.S, resp_.Actual, err
 }
 
-// Write data to the provided offset.
+// Writes data to the provided offset.
 // Does not affect the seek offset.
 //
 // This method requires following rights: OPEN_RIGHT_WRITABLE.
@@ -1752,7 +1815,7 @@ func (p *FileInterface) Seek(offset int64, start SeekOrigin) (int32, uint64, err
 	return resp_.S, resp_.Offset, err
 }
 
-// Shrink the file size to 'length' bytes.
+// Shrinks the file size to 'length' bytes.
 //
 // This method requires following rights: OPEN_RIGHT_WRITABLE.
 func (p *FileInterface) Truncate(length uint64) (int32, error) {
@@ -1764,7 +1827,7 @@ func (p *FileInterface) Truncate(length uint64) (int32, error) {
 	return resp_.S, err
 }
 
-// Acquire the Directory::Open rights and flags used to access this file.
+// Acquires the Directory::Open rights and flags used to access this file.
 //
 // This method does not require any rights.
 func (p *FileInterface) GetFlags() (int32, uint32, error) {
@@ -1774,7 +1837,7 @@ func (p *FileInterface) GetFlags() (int32, uint32, error) {
 	return resp_.S, resp_.Flags, err
 }
 
-// Change the Directory::Open flags used to access the file.
+// Changes the Directory::Open flags used to access the file.
 // Supported flags which can be turned on / off:
 // - OPEN_FLAG_APPEND
 //
@@ -1788,7 +1851,7 @@ func (p *FileInterface) SetFlags(flags uint32) (int32, error) {
 	return resp_.S, err
 }
 
-// Acquire a VMO representing this file, if there is one, with the
+// Acquires a buffer representing this file, if there is one, with the
 // requested access rights.
 //
 // |flags| may be any of VMO_FLAG_*.
@@ -1831,7 +1894,7 @@ type File interface {
 	//
 	// This method does not require any rights.
 	Describe() (NodeInfo, error)
-	// An event produced eagerly by a fidl server if requested by |OPEN_FLAG_DESCRIBE|.
+	// An event produced eagerly by a FIDL server if requested by |OPEN_FLAG_DESCRIBE|.
 	//
 	// Indicates the success or failure of the open operation, and optionally describes the
 	// object. If the status is |ZX_OK|, |info| contains descriptive information about the object
@@ -1841,31 +1904,31 @@ type File interface {
 	// Acquires information about the node.
 	//
 	// This method does not require any rights.
-	GetAttr() (int32, NodeAttributes, error)
+	GetAttributes() (int32, NodeAttributes, error)
 	// Updates information about the node.
 	// |flags| may be any of NODE_ATTRIBUTE_FLAG_*.
 	//
 	// This method requires following rights: OPEN_RIGHT_WRITABLE.
 	// TODO(ZX-1262): This access restriction is not implemented in ulib/fs.
-	SetAttr(flags uint32, attributes NodeAttributes) (int32, error)
+	SetAttributes(flags uint32, attributes NodeAttributes) (int32, error)
 	// Deprecated. Only for use with compatibility with devhost.
 	Ioctl(opcode uint32, maxOut uint64, handles []_zx.Handle, in []uint8) (int32, []_zx.Handle, []uint8, error)
-	// Read 'count' bytes at the seek offset.
+	// Reads 'count' bytes at the seek offset.
 	// The seek offset is moved forward by the number of bytes read.
 	//
 	// This method requires following rights: OPEN_RIGHT_READABLE.
 	Read(count uint64) (int32, []uint8, error)
-	// Read 'count' bytes at the provided offset.
+	// Reads 'count' bytes at the provided offset.
 	// Does not affect the seek offset.
 	//
 	// This method requires following rights: OPEN_RIGHT_READABLE.
 	ReadAt(count uint64, offset uint64) (int32, []uint8, error)
-	// Write data at the seek offset.
+	// Writes data at the seek offset.
 	// The seek offset is moved forward by the number of bytes written.
 	//
 	// This method requires following rights: OPEN_RIGHT_WRITABLE.
 	Write(data []uint8) (int32, uint64, error)
-	// Write data to the provided offset.
+	// Writes data to the provided offset.
 	// Does not affect the seek offset.
 	//
 	// This method requires following rights: OPEN_RIGHT_WRITABLE.
@@ -1875,21 +1938,21 @@ type File interface {
 	//
 	// This method does not require any rights.
 	Seek(offset int64, start SeekOrigin) (int32, uint64, error)
-	// Shrink the file size to 'length' bytes.
+	// Shrinks the file size to 'length' bytes.
 	//
 	// This method requires following rights: OPEN_RIGHT_WRITABLE.
 	Truncate(length uint64) (int32, error)
-	// Acquire the Directory::Open rights and flags used to access this file.
+	// Acquires the Directory::Open rights and flags used to access this file.
 	//
 	// This method does not require any rights.
 	GetFlags() (int32, uint32, error)
-	// Change the Directory::Open flags used to access the file.
+	// Changes the Directory::Open flags used to access the file.
 	// Supported flags which can be turned on / off:
 	// - OPEN_FLAG_APPEND
 	//
 	// This method does not require any rights.
 	SetFlags(flags uint32) (int32, error)
-	// Acquire a VMO representing this file, if there is one, with the
+	// Acquires a buffer representing this file, if there is one, with the
 	// requested access rights.
 	//
 	// |flags| may be any of VMO_FLAG_*.
@@ -1941,19 +2004,19 @@ func (s *FileStub) DispatchNew(ord uint32, b_ []byte, h_ []_zx.Handle) (_binding
 		out_ := FileSyncResponse{}
 		out_.S = s
 		return &out_, err_
-	case FileGetAttrOrdinal:
-		s, attributes, err_ := s.Impl.GetAttr()
-		out_ := FileGetAttrResponse{}
+	case FileGetAttributesOrdinal:
+		s, attributes, err_ := s.Impl.GetAttributes()
+		out_ := FileGetAttributesResponse{}
 		out_.S = s
 		out_.Attributes = attributes
 		return &out_, err_
-	case FileSetAttrOrdinal:
-		in_ := FileSetAttrRequest{}
+	case FileSetAttributesOrdinal:
+		in_ := FileSetAttributesRequest{}
 		if err_ := _bindings.Unmarshal(b_, h_, &in_); err_ != nil {
 			return nil, err_
 		}
-		s, err_ := s.Impl.SetAttr(in_.Flags, in_.Attributes)
-		out_ := FileSetAttrResponse{}
+		s, err_ := s.Impl.SetAttributes(in_.Flags, in_.Attributes)
+		out_ := FileSetAttributesResponse{}
 		out_.S = s
 		return &out_, err_
 	case FileIoctlOrdinal:
@@ -2115,7 +2178,7 @@ func (p *DirectoryWatcherInterface) OnEvent(events []uint8) error {
 	return err
 }
 
-// WARNING(ZX-2645): Unused.
+// TODO(ZX-2645): Unused.
 //
 // DirectoryWatcher transmits messages from a filesystem server
 // about events happening in the filesystem. Clients can register
@@ -2172,38 +2235,38 @@ func (s *DirectoryWatcherService) EventProxyFor(key _bindings.BindingKey) (*Dire
 type DirectoryWatcherEventProxy _bindings.ChannelProxy
 
 const (
-	DirectoryCloneOrdinal          uint32 = 402549324
-	DirectoryCloneGenOrdinal       uint32 = 402549324
-	DirectoryCloseOrdinal          uint32 = 1387878023
-	DirectoryCloseGenOrdinal       uint32 = 1387878023
-	DirectoryDescribeOrdinal       uint32 = 526573406
-	DirectoryDescribeGenOrdinal    uint32 = 526573406
-	DirectoryOnOpenOrdinal         uint32 = 1191225277
-	DirectoryOnOpenGenOrdinal      uint32 = 1191225277
-	DirectorySyncOrdinal           uint32 = 1648508842
-	DirectorySyncGenOrdinal        uint32 = 1648508842
-	DirectoryGetAttrOrdinal        uint32 = 1166403528
-	DirectoryGetAttrGenOrdinal     uint32 = 1166403528
-	DirectorySetAttrOrdinal        uint32 = 198530458
-	DirectorySetAttrGenOrdinal     uint32 = 198530458
-	DirectoryIoctlOrdinal          uint32 = 905161895
-	DirectoryIoctlGenOrdinal       uint32 = 905161895
-	DirectoryOpenOrdinal           uint32 = 2011483371
-	DirectoryOpenGenOrdinal        uint32 = 2011483371
-	DirectoryUnlinkOrdinal         uint32 = 750443289
-	DirectoryUnlinkGenOrdinal      uint32 = 750443289
-	DirectoryReadDirentsOrdinal    uint32 = 782580781
-	DirectoryReadDirentsGenOrdinal uint32 = 782580781
-	DirectoryRewindOrdinal         uint32 = 1886584199
-	DirectoryRewindGenOrdinal      uint32 = 1886584199
-	DirectoryGetTokenOrdinal       uint32 = 840416493
-	DirectoryGetTokenGenOrdinal    uint32 = 840416493
-	DirectoryRenameOrdinal         uint32 = 1251258540
-	DirectoryRenameGenOrdinal      uint32 = 1251258540
-	DirectoryLinkOrdinal           uint32 = 462052964
-	DirectoryLinkGenOrdinal        uint32 = 462052964
-	DirectoryWatchOrdinal          uint32 = 1522700084
-	DirectoryWatchGenOrdinal       uint32 = 1522700084
+	DirectoryCloneOrdinal            uint32 = 402549324
+	DirectoryCloneGenOrdinal         uint32 = 402549324
+	DirectoryCloseOrdinal            uint32 = 1387878023
+	DirectoryCloseGenOrdinal         uint32 = 1387878023
+	DirectoryDescribeOrdinal         uint32 = 526573406
+	DirectoryDescribeGenOrdinal      uint32 = 526573406
+	DirectoryOnOpenOrdinal           uint32 = 1191225277
+	DirectoryOnOpenGenOrdinal        uint32 = 1191225277
+	DirectorySyncOrdinal             uint32 = 1648508842
+	DirectorySyncGenOrdinal          uint32 = 1648508842
+	DirectoryGetAttributesOrdinal    uint32 = 110828483
+	DirectoryGetAttributesGenOrdinal uint32 = 110828483
+	DirectorySetAttributesOrdinal    uint32 = 565224187
+	DirectorySetAttributesGenOrdinal uint32 = 565224187
+	DirectoryIoctlOrdinal            uint32 = 905161895
+	DirectoryIoctlGenOrdinal         uint32 = 905161895
+	DirectoryOpenOrdinal             uint32 = 2011483371
+	DirectoryOpenGenOrdinal          uint32 = 2011483371
+	DirectoryUnlinkOrdinal           uint32 = 750443289
+	DirectoryUnlinkGenOrdinal        uint32 = 750443289
+	DirectoryReadDirentsOrdinal      uint32 = 782580781
+	DirectoryReadDirentsGenOrdinal   uint32 = 782580781
+	DirectoryRewindOrdinal           uint32 = 1886584199
+	DirectoryRewindGenOrdinal        uint32 = 1886584199
+	DirectoryGetTokenOrdinal         uint32 = 840416493
+	DirectoryGetTokenGenOrdinal      uint32 = 840416493
+	DirectoryRenameOrdinal           uint32 = 1251258540
+	DirectoryRenameGenOrdinal        uint32 = 1251258540
+	DirectoryLinkOrdinal             uint32 = 462052964
+	DirectoryLinkGenOrdinal          uint32 = 462052964
+	DirectoryWatchOrdinal            uint32 = 1522700084
+	DirectoryWatchGenOrdinal         uint32 = 1522700084
 )
 
 type DirectoryCloneRequest struct {
@@ -2313,68 +2376,68 @@ func (_ *DirectorySyncResponse) InlineSize() int {
 	return 8
 }
 
-type DirectoryGetAttrResponse struct {
+type DirectoryGetAttributesResponse struct {
 	_          struct{} `fidl2:"s,64,0"`
 	S          int32
 	Attributes NodeAttributes
 }
 
-var _mDirectoryGetAttrResponse = _bindings.CreateLazyMarshaler(DirectoryGetAttrResponse{})
+var _mDirectoryGetAttributesResponse = _bindings.CreateLazyMarshaler(DirectoryGetAttributesResponse{})
 
-func (msg *DirectoryGetAttrResponse) Marshaler() _bindings.Marshaler {
-	return _mDirectoryGetAttrResponse
+func (msg *DirectoryGetAttributesResponse) Marshaler() _bindings.Marshaler {
+	return _mDirectoryGetAttributesResponse
 }
 
 // Implements Payload.
-func (_ *DirectoryGetAttrResponse) InlineAlignment() int {
+func (_ *DirectoryGetAttributesResponse) InlineAlignment() int {
 	return 0
 }
 
 // Implements Payload.
-func (_ *DirectoryGetAttrResponse) InlineSize() int {
+func (_ *DirectoryGetAttributesResponse) InlineSize() int {
 	return 64
 }
 
-type DirectorySetAttrRequest struct {
+type DirectorySetAttributesRequest struct {
 	_          struct{} `fidl2:"s,64,0"`
 	Flags      uint32
 	Attributes NodeAttributes
 }
 
-var _mDirectorySetAttrRequest = _bindings.CreateLazyMarshaler(DirectorySetAttrRequest{})
+var _mDirectorySetAttributesRequest = _bindings.CreateLazyMarshaler(DirectorySetAttributesRequest{})
 
-func (msg *DirectorySetAttrRequest) Marshaler() _bindings.Marshaler {
-	return _mDirectorySetAttrRequest
+func (msg *DirectorySetAttributesRequest) Marshaler() _bindings.Marshaler {
+	return _mDirectorySetAttributesRequest
 }
 
 // Implements Payload.
-func (_ *DirectorySetAttrRequest) InlineAlignment() int {
+func (_ *DirectorySetAttributesRequest) InlineAlignment() int {
 	return 0
 }
 
 // Implements Payload.
-func (_ *DirectorySetAttrRequest) InlineSize() int {
+func (_ *DirectorySetAttributesRequest) InlineSize() int {
 	return 64
 }
 
-type DirectorySetAttrResponse struct {
+type DirectorySetAttributesResponse struct {
 	_ struct{} `fidl2:"s,8,0"`
 	S int32
 }
 
-var _mDirectorySetAttrResponse = _bindings.CreateLazyMarshaler(DirectorySetAttrResponse{})
+var _mDirectorySetAttributesResponse = _bindings.CreateLazyMarshaler(DirectorySetAttributesResponse{})
 
-func (msg *DirectorySetAttrResponse) Marshaler() _bindings.Marshaler {
-	return _mDirectorySetAttrResponse
+func (msg *DirectorySetAttributesResponse) Marshaler() _bindings.Marshaler {
+	return _mDirectorySetAttributesResponse
 }
 
 // Implements Payload.
-func (_ *DirectorySetAttrResponse) InlineAlignment() int {
+func (_ *DirectorySetAttributesResponse) InlineAlignment() int {
 	return 0
 }
 
 // Implements Payload.
-func (_ *DirectorySetAttrResponse) InlineSize() int {
+func (_ *DirectorySetAttributesResponse) InlineSize() int {
 	return 8
 }
 
@@ -2755,7 +2818,7 @@ func (p *DirectoryInterface) Describe() (NodeInfo, error) {
 	return resp_.Info, err
 }
 
-// An event produced eagerly by a fidl server if requested by |OPEN_FLAG_DESCRIBE|.
+// An event produced eagerly by a FIDL server if requested by |OPEN_FLAG_DESCRIBE|.
 //
 // Indicates the success or failure of the open operation, and optionally describes the
 // object. If the status is |ZX_OK|, |info| contains descriptive information about the object
@@ -2777,10 +2840,10 @@ func (p *DirectoryInterface) Sync() (int32, error) {
 // Acquires information about the node.
 //
 // This method does not require any rights.
-func (p *DirectoryInterface) GetAttr() (int32, NodeAttributes, error) {
+func (p *DirectoryInterface) GetAttributes() (int32, NodeAttributes, error) {
 	var req_ _bindings.Payload
-	resp_ := &DirectoryGetAttrResponse{}
-	err := ((*_bindings.ChannelProxy)(p)).Call(DirectoryGetAttrOrdinal, req_, resp_)
+	resp_ := &DirectoryGetAttributesResponse{}
+	err := ((*_bindings.ChannelProxy)(p)).Call(DirectoryGetAttributesOrdinal, req_, resp_)
 	return resp_.S, resp_.Attributes, err
 }
 
@@ -2789,13 +2852,13 @@ func (p *DirectoryInterface) GetAttr() (int32, NodeAttributes, error) {
 //
 // This method requires following rights: OPEN_RIGHT_WRITABLE.
 // TODO(ZX-1262): This access restriction is not implemented in ulib/fs.
-func (p *DirectoryInterface) SetAttr(flags uint32, attributes NodeAttributes) (int32, error) {
-	req_ := &DirectorySetAttrRequest{
+func (p *DirectoryInterface) SetAttributes(flags uint32, attributes NodeAttributes) (int32, error) {
+	req_ := &DirectorySetAttributesRequest{
 		Flags:      flags,
 		Attributes: attributes,
 	}
-	resp_ := &DirectorySetAttrResponse{}
-	err := ((*_bindings.ChannelProxy)(p)).Call(DirectorySetAttrOrdinal, req_, resp_)
+	resp_ := &DirectorySetAttributesResponse{}
+	err := ((*_bindings.ChannelProxy)(p)).Call(DirectorySetAttributesOrdinal, req_, resp_)
 	return resp_.S, err
 }
 
@@ -2812,11 +2875,14 @@ func (p *DirectoryInterface) Ioctl(opcode uint32, maxOut uint64, handles []_zx.H
 	return resp_.S, resp_.Handles, resp_.Out, err
 }
 
-// Open a new object relative to this directory object.
+// Opens a new object relative to this directory object.
 //
 // Flags may be any of the OPEN_FLAG_* and OPEN_RIGHT_* values, bitwise ORed together.
 // The OPEN_FLAG_DESCRIBE flag may cause an |OnOpen| event to be transmitted
 // on the |object| handle, indicating the type of object opened.
+//
+// If an unknown value is sent for either flags or mode, the connection should
+// be closed.
 func (p *DirectoryInterface) Open(flags uint32, mode uint32, path string, object NodeInterfaceRequest) error {
 	req_ := &DirectoryOpenRequest{
 		Flags:  flags,
@@ -2828,7 +2894,31 @@ func (p *DirectoryInterface) Open(flags uint32, mode uint32, path string, object
 	return err
 }
 
-// Remove an object relative to this directory object.
+// Detaches an object from this directory object.
+//
+// The underlying object may or may not be deleted after this method
+// completes: although the link will be removed from the containing directory,
+// objects with multiple references (such as files which are still open)
+// will not actually be destroyed until all references are removed.
+//
+// If a directory is unlinked while it still has an open reference,
+// it must become read-only, preventing new entries from being created
+// until all references close and the directory is destroyed.
+//
+// |path| identifies the file which should be detached.
+// If |path| contains multiple segments, separated by "/" characters,
+// then the directory is traversed, one segment at a time, relative to the
+// originally accessed Directory.
+//
+// Returns:
+//   ZX_ERR_ACCESS_DENIED if the connection (or the underlying filesystem) does not
+//     allow writable access.
+//   ZX_ERR_INVALID_ARGS if |path| contains ".." segments.
+//   ZX_ERR_NOT_EMPTY if |path| refers to a non-empty directory.
+//   ZX_ERR_UNAVAILABLE if |path| refers to a mount point, containing a remote channel.
+//   ZX_ERR_UNAVAILABLE if |path| is ".".
+//
+// Other errors may be returned for filesystem-specific reasons.
 func (p *DirectoryInterface) Unlink(path string) (int32, error) {
 	req_ := &DirectoryUnlinkRequest{
 		Path: path,
@@ -2855,6 +2945,9 @@ func (p *DirectoryInterface) Unlink(path string) (int32, error) {
 //   // Unterminated name of entry.
 //   char name[0];
 // }
+//
+// TODO(smklein): Convert to a vector of variable-length objects, when
+// llcpp arrives.
 func (p *DirectoryInterface) ReadDirents(maxBytes uint64) (int32, []uint8, error) {
 	req_ := &DirectoryReadDirentsRequest{
 		MaxBytes: maxBytes,
@@ -2864,7 +2957,7 @@ func (p *DirectoryInterface) ReadDirents(maxBytes uint64) (int32, []uint8, error
 	return resp_.S, resp_.Dirents, err
 }
 
-// Reset the directory seek offset.
+// Resets the directory seek offset.
 func (p *DirectoryInterface) Rewind() (int32, error) {
 	var req_ _bindings.Payload
 	resp_ := &DirectoryRewindResponse{}
@@ -2918,7 +3011,7 @@ func (p *DirectoryInterface) Link(src string, dstParentToken _zx.Handle, dst str
 // };
 // Where names are NOT null-terminated.
 //
-// This API is unstable; in the future, watcher will be a "DirectoryWatcher" client.
+// TODO: This API is unstable; in the future, watcher will be a "DirectoryWatcher" client.
 //
 // Mask specifies a bitmask of events to observe.
 // Options must be zero; it is reserved.
@@ -2959,7 +3052,7 @@ type Directory interface {
 	//
 	// This method does not require any rights.
 	Describe() (NodeInfo, error)
-	// An event produced eagerly by a fidl server if requested by |OPEN_FLAG_DESCRIBE|.
+	// An event produced eagerly by a FIDL server if requested by |OPEN_FLAG_DESCRIBE|.
 	//
 	// Indicates the success or failure of the open operation, and optionally describes the
 	// object. If the status is |ZX_OK|, |info| contains descriptive information about the object
@@ -2969,22 +3062,49 @@ type Directory interface {
 	// Acquires information about the node.
 	//
 	// This method does not require any rights.
-	GetAttr() (int32, NodeAttributes, error)
+	GetAttributes() (int32, NodeAttributes, error)
 	// Updates information about the node.
 	// |flags| may be any of NODE_ATTRIBUTE_FLAG_*.
 	//
 	// This method requires following rights: OPEN_RIGHT_WRITABLE.
 	// TODO(ZX-1262): This access restriction is not implemented in ulib/fs.
-	SetAttr(flags uint32, attributes NodeAttributes) (int32, error)
+	SetAttributes(flags uint32, attributes NodeAttributes) (int32, error)
 	// Deprecated. Only for use with compatibility with devhost.
 	Ioctl(opcode uint32, maxOut uint64, handles []_zx.Handle, in []uint8) (int32, []_zx.Handle, []uint8, error)
-	// Open a new object relative to this directory object.
+	// Opens a new object relative to this directory object.
 	//
 	// Flags may be any of the OPEN_FLAG_* and OPEN_RIGHT_* values, bitwise ORed together.
 	// The OPEN_FLAG_DESCRIBE flag may cause an |OnOpen| event to be transmitted
 	// on the |object| handle, indicating the type of object opened.
+	//
+	// If an unknown value is sent for either flags or mode, the connection should
+	// be closed.
 	Open(flags uint32, mode uint32, path string, object NodeInterfaceRequest) error
-	// Remove an object relative to this directory object.
+	// Detaches an object from this directory object.
+	//
+	// The underlying object may or may not be deleted after this method
+	// completes: although the link will be removed from the containing directory,
+	// objects with multiple references (such as files which are still open)
+	// will not actually be destroyed until all references are removed.
+	//
+	// If a directory is unlinked while it still has an open reference,
+	// it must become read-only, preventing new entries from being created
+	// until all references close and the directory is destroyed.
+	//
+	// |path| identifies the file which should be detached.
+	// If |path| contains multiple segments, separated by "/" characters,
+	// then the directory is traversed, one segment at a time, relative to the
+	// originally accessed Directory.
+	//
+	// Returns:
+	//   ZX_ERR_ACCESS_DENIED if the connection (or the underlying filesystem) does not
+	//     allow writable access.
+	//   ZX_ERR_INVALID_ARGS if |path| contains ".." segments.
+	//   ZX_ERR_NOT_EMPTY if |path| refers to a non-empty directory.
+	//   ZX_ERR_UNAVAILABLE if |path| refers to a mount point, containing a remote channel.
+	//   ZX_ERR_UNAVAILABLE if |path| is ".".
+	//
+	// Other errors may be returned for filesystem-specific reasons.
 	Unlink(path string) (int32, error)
 	// Reads a collection of variably sized dirents into a buffer.
 	// The number of dirents in a directory may be very large: akin to
@@ -3003,8 +3123,11 @@ type Directory interface {
 	//   // Unterminated name of entry.
 	//   char name[0];
 	// }
+	//
+	// TODO(smklein): Convert to a vector of variable-length objects, when
+	// llcpp arrives.
 	ReadDirents(maxBytes uint64) (int32, []uint8, error)
-	// Reset the directory seek offset.
+	// Resets the directory seek offset.
 	Rewind() (int32, error)
 	// Acquire a token to a Directory which can be used to identify
 	// access to it at a later point in time.
@@ -3026,7 +3149,7 @@ type Directory interface {
 	// };
 	// Where names are NOT null-terminated.
 	//
-	// This API is unstable; in the future, watcher will be a "DirectoryWatcher" client.
+	// TODO: This API is unstable; in the future, watcher will be a "DirectoryWatcher" client.
 	//
 	// Mask specifies a bitmask of events to observe.
 	// Options must be zero; it is reserved.
@@ -3074,19 +3197,19 @@ func (s *DirectoryStub) DispatchNew(ord uint32, b_ []byte, h_ []_zx.Handle) (_bi
 		out_ := DirectorySyncResponse{}
 		out_.S = s
 		return &out_, err_
-	case DirectoryGetAttrOrdinal:
-		s, attributes, err_ := s.Impl.GetAttr()
-		out_ := DirectoryGetAttrResponse{}
+	case DirectoryGetAttributesOrdinal:
+		s, attributes, err_ := s.Impl.GetAttributes()
+		out_ := DirectoryGetAttributesResponse{}
 		out_.S = s
 		out_.Attributes = attributes
 		return &out_, err_
-	case DirectorySetAttrOrdinal:
-		in_ := DirectorySetAttrRequest{}
+	case DirectorySetAttributesOrdinal:
+		in_ := DirectorySetAttributesRequest{}
 		if err_ := _bindings.Unmarshal(b_, h_, &in_); err_ != nil {
 			return nil, err_
 		}
-		s, err_ := s.Impl.SetAttr(in_.Flags, in_.Attributes)
-		out_ := DirectorySetAttrResponse{}
+		s, err_ := s.Impl.SetAttributes(in_.Flags, in_.Attributes)
+		out_ := DirectorySetAttributesResponse{}
 		out_.S = s
 		return &out_, err_
 	case DirectoryIoctlOrdinal:
@@ -3202,10 +3325,10 @@ const (
 	DirectoryAdminOnOpenGenOrdinal          uint32 = 1191225277
 	DirectoryAdminSyncOrdinal               uint32 = 1648508842
 	DirectoryAdminSyncGenOrdinal            uint32 = 1648508842
-	DirectoryAdminGetAttrOrdinal            uint32 = 1166403528
-	DirectoryAdminGetAttrGenOrdinal         uint32 = 1166403528
-	DirectoryAdminSetAttrOrdinal            uint32 = 198530458
-	DirectoryAdminSetAttrGenOrdinal         uint32 = 198530458
+	DirectoryAdminGetAttributesOrdinal      uint32 = 110828483
+	DirectoryAdminGetAttributesGenOrdinal   uint32 = 110828483
+	DirectoryAdminSetAttributesOrdinal      uint32 = 565224187
+	DirectoryAdminSetAttributesGenOrdinal   uint32 = 565224187
 	DirectoryAdminIoctlOrdinal              uint32 = 905161895
 	DirectoryAdminIoctlGenOrdinal           uint32 = 905161895
 	DirectoryAdminOpenOrdinal               uint32 = 2011483371
@@ -3345,68 +3468,68 @@ func (_ *DirectoryAdminSyncResponse) InlineSize() int {
 	return 8
 }
 
-type DirectoryAdminGetAttrResponse struct {
+type DirectoryAdminGetAttributesResponse struct {
 	_          struct{} `fidl2:"s,64,0"`
 	S          int32
 	Attributes NodeAttributes
 }
 
-var _mDirectoryAdminGetAttrResponse = _bindings.CreateLazyMarshaler(DirectoryAdminGetAttrResponse{})
+var _mDirectoryAdminGetAttributesResponse = _bindings.CreateLazyMarshaler(DirectoryAdminGetAttributesResponse{})
 
-func (msg *DirectoryAdminGetAttrResponse) Marshaler() _bindings.Marshaler {
-	return _mDirectoryAdminGetAttrResponse
+func (msg *DirectoryAdminGetAttributesResponse) Marshaler() _bindings.Marshaler {
+	return _mDirectoryAdminGetAttributesResponse
 }
 
 // Implements Payload.
-func (_ *DirectoryAdminGetAttrResponse) InlineAlignment() int {
+func (_ *DirectoryAdminGetAttributesResponse) InlineAlignment() int {
 	return 0
 }
 
 // Implements Payload.
-func (_ *DirectoryAdminGetAttrResponse) InlineSize() int {
+func (_ *DirectoryAdminGetAttributesResponse) InlineSize() int {
 	return 64
 }
 
-type DirectoryAdminSetAttrRequest struct {
+type DirectoryAdminSetAttributesRequest struct {
 	_          struct{} `fidl2:"s,64,0"`
 	Flags      uint32
 	Attributes NodeAttributes
 }
 
-var _mDirectoryAdminSetAttrRequest = _bindings.CreateLazyMarshaler(DirectoryAdminSetAttrRequest{})
+var _mDirectoryAdminSetAttributesRequest = _bindings.CreateLazyMarshaler(DirectoryAdminSetAttributesRequest{})
 
-func (msg *DirectoryAdminSetAttrRequest) Marshaler() _bindings.Marshaler {
-	return _mDirectoryAdminSetAttrRequest
+func (msg *DirectoryAdminSetAttributesRequest) Marshaler() _bindings.Marshaler {
+	return _mDirectoryAdminSetAttributesRequest
 }
 
 // Implements Payload.
-func (_ *DirectoryAdminSetAttrRequest) InlineAlignment() int {
+func (_ *DirectoryAdminSetAttributesRequest) InlineAlignment() int {
 	return 0
 }
 
 // Implements Payload.
-func (_ *DirectoryAdminSetAttrRequest) InlineSize() int {
+func (_ *DirectoryAdminSetAttributesRequest) InlineSize() int {
 	return 64
 }
 
-type DirectoryAdminSetAttrResponse struct {
+type DirectoryAdminSetAttributesResponse struct {
 	_ struct{} `fidl2:"s,8,0"`
 	S int32
 }
 
-var _mDirectoryAdminSetAttrResponse = _bindings.CreateLazyMarshaler(DirectoryAdminSetAttrResponse{})
+var _mDirectoryAdminSetAttributesResponse = _bindings.CreateLazyMarshaler(DirectoryAdminSetAttributesResponse{})
 
-func (msg *DirectoryAdminSetAttrResponse) Marshaler() _bindings.Marshaler {
-	return _mDirectoryAdminSetAttrResponse
+func (msg *DirectoryAdminSetAttributesResponse) Marshaler() _bindings.Marshaler {
+	return _mDirectoryAdminSetAttributesResponse
 }
 
 // Implements Payload.
-func (_ *DirectoryAdminSetAttrResponse) InlineAlignment() int {
+func (_ *DirectoryAdminSetAttributesResponse) InlineAlignment() int {
 	return 0
 }
 
 // Implements Payload.
-func (_ *DirectoryAdminSetAttrResponse) InlineSize() int {
+func (_ *DirectoryAdminSetAttributesResponse) InlineSize() int {
 	return 8
 }
 
@@ -3960,7 +4083,7 @@ func (p *DirectoryAdminInterface) Describe() (NodeInfo, error) {
 	return resp_.Info, err
 }
 
-// An event produced eagerly by a fidl server if requested by |OPEN_FLAG_DESCRIBE|.
+// An event produced eagerly by a FIDL server if requested by |OPEN_FLAG_DESCRIBE|.
 //
 // Indicates the success or failure of the open operation, and optionally describes the
 // object. If the status is |ZX_OK|, |info| contains descriptive information about the object
@@ -3982,10 +4105,10 @@ func (p *DirectoryAdminInterface) Sync() (int32, error) {
 // Acquires information about the node.
 //
 // This method does not require any rights.
-func (p *DirectoryAdminInterface) GetAttr() (int32, NodeAttributes, error) {
+func (p *DirectoryAdminInterface) GetAttributes() (int32, NodeAttributes, error) {
 	var req_ _bindings.Payload
-	resp_ := &DirectoryAdminGetAttrResponse{}
-	err := ((*_bindings.ChannelProxy)(p)).Call(DirectoryAdminGetAttrOrdinal, req_, resp_)
+	resp_ := &DirectoryAdminGetAttributesResponse{}
+	err := ((*_bindings.ChannelProxy)(p)).Call(DirectoryAdminGetAttributesOrdinal, req_, resp_)
 	return resp_.S, resp_.Attributes, err
 }
 
@@ -3994,13 +4117,13 @@ func (p *DirectoryAdminInterface) GetAttr() (int32, NodeAttributes, error) {
 //
 // This method requires following rights: OPEN_RIGHT_WRITABLE.
 // TODO(ZX-1262): This access restriction is not implemented in ulib/fs.
-func (p *DirectoryAdminInterface) SetAttr(flags uint32, attributes NodeAttributes) (int32, error) {
-	req_ := &DirectoryAdminSetAttrRequest{
+func (p *DirectoryAdminInterface) SetAttributes(flags uint32, attributes NodeAttributes) (int32, error) {
+	req_ := &DirectoryAdminSetAttributesRequest{
 		Flags:      flags,
 		Attributes: attributes,
 	}
-	resp_ := &DirectoryAdminSetAttrResponse{}
-	err := ((*_bindings.ChannelProxy)(p)).Call(DirectoryAdminSetAttrOrdinal, req_, resp_)
+	resp_ := &DirectoryAdminSetAttributesResponse{}
+	err := ((*_bindings.ChannelProxy)(p)).Call(DirectoryAdminSetAttributesOrdinal, req_, resp_)
 	return resp_.S, err
 }
 
@@ -4017,11 +4140,14 @@ func (p *DirectoryAdminInterface) Ioctl(opcode uint32, maxOut uint64, handles []
 	return resp_.S, resp_.Handles, resp_.Out, err
 }
 
-// Open a new object relative to this directory object.
+// Opens a new object relative to this directory object.
 //
 // Flags may be any of the OPEN_FLAG_* and OPEN_RIGHT_* values, bitwise ORed together.
 // The OPEN_FLAG_DESCRIBE flag may cause an |OnOpen| event to be transmitted
 // on the |object| handle, indicating the type of object opened.
+//
+// If an unknown value is sent for either flags or mode, the connection should
+// be closed.
 func (p *DirectoryAdminInterface) Open(flags uint32, mode uint32, path string, object NodeInterfaceRequest) error {
 	req_ := &DirectoryAdminOpenRequest{
 		Flags:  flags,
@@ -4033,7 +4159,31 @@ func (p *DirectoryAdminInterface) Open(flags uint32, mode uint32, path string, o
 	return err
 }
 
-// Remove an object relative to this directory object.
+// Detaches an object from this directory object.
+//
+// The underlying object may or may not be deleted after this method
+// completes: although the link will be removed from the containing directory,
+// objects with multiple references (such as files which are still open)
+// will not actually be destroyed until all references are removed.
+//
+// If a directory is unlinked while it still has an open reference,
+// it must become read-only, preventing new entries from being created
+// until all references close and the directory is destroyed.
+//
+// |path| identifies the file which should be detached.
+// If |path| contains multiple segments, separated by "/" characters,
+// then the directory is traversed, one segment at a time, relative to the
+// originally accessed Directory.
+//
+// Returns:
+//   ZX_ERR_ACCESS_DENIED if the connection (or the underlying filesystem) does not
+//     allow writable access.
+//   ZX_ERR_INVALID_ARGS if |path| contains ".." segments.
+//   ZX_ERR_NOT_EMPTY if |path| refers to a non-empty directory.
+//   ZX_ERR_UNAVAILABLE if |path| refers to a mount point, containing a remote channel.
+//   ZX_ERR_UNAVAILABLE if |path| is ".".
+//
+// Other errors may be returned for filesystem-specific reasons.
 func (p *DirectoryAdminInterface) Unlink(path string) (int32, error) {
 	req_ := &DirectoryAdminUnlinkRequest{
 		Path: path,
@@ -4060,6 +4210,9 @@ func (p *DirectoryAdminInterface) Unlink(path string) (int32, error) {
 //   // Unterminated name of entry.
 //   char name[0];
 // }
+//
+// TODO(smklein): Convert to a vector of variable-length objects, when
+// llcpp arrives.
 func (p *DirectoryAdminInterface) ReadDirents(maxBytes uint64) (int32, []uint8, error) {
 	req_ := &DirectoryAdminReadDirentsRequest{
 		MaxBytes: maxBytes,
@@ -4069,7 +4222,7 @@ func (p *DirectoryAdminInterface) ReadDirents(maxBytes uint64) (int32, []uint8, 
 	return resp_.S, resp_.Dirents, err
 }
 
-// Reset the directory seek offset.
+// Resets the directory seek offset.
 func (p *DirectoryAdminInterface) Rewind() (int32, error) {
 	var req_ _bindings.Payload
 	resp_ := &DirectoryAdminRewindResponse{}
@@ -4123,7 +4276,7 @@ func (p *DirectoryAdminInterface) Link(src string, dstParentToken _zx.Handle, ds
 // };
 // Where names are NOT null-terminated.
 //
-// This API is unstable; in the future, watcher will be a "DirectoryWatcher" client.
+// TODO: This API is unstable; in the future, watcher will be a "DirectoryWatcher" client.
 //
 // Mask specifies a bitmask of events to observe.
 // Options must be zero; it is reserved.
@@ -4225,7 +4378,7 @@ type DirectoryAdmin interface {
 	//
 	// This method does not require any rights.
 	Describe() (NodeInfo, error)
-	// An event produced eagerly by a fidl server if requested by |OPEN_FLAG_DESCRIBE|.
+	// An event produced eagerly by a FIDL server if requested by |OPEN_FLAG_DESCRIBE|.
 	//
 	// Indicates the success or failure of the open operation, and optionally describes the
 	// object. If the status is |ZX_OK|, |info| contains descriptive information about the object
@@ -4235,22 +4388,49 @@ type DirectoryAdmin interface {
 	// Acquires information about the node.
 	//
 	// This method does not require any rights.
-	GetAttr() (int32, NodeAttributes, error)
+	GetAttributes() (int32, NodeAttributes, error)
 	// Updates information about the node.
 	// |flags| may be any of NODE_ATTRIBUTE_FLAG_*.
 	//
 	// This method requires following rights: OPEN_RIGHT_WRITABLE.
 	// TODO(ZX-1262): This access restriction is not implemented in ulib/fs.
-	SetAttr(flags uint32, attributes NodeAttributes) (int32, error)
+	SetAttributes(flags uint32, attributes NodeAttributes) (int32, error)
 	// Deprecated. Only for use with compatibility with devhost.
 	Ioctl(opcode uint32, maxOut uint64, handles []_zx.Handle, in []uint8) (int32, []_zx.Handle, []uint8, error)
-	// Open a new object relative to this directory object.
+	// Opens a new object relative to this directory object.
 	//
 	// Flags may be any of the OPEN_FLAG_* and OPEN_RIGHT_* values, bitwise ORed together.
 	// The OPEN_FLAG_DESCRIBE flag may cause an |OnOpen| event to be transmitted
 	// on the |object| handle, indicating the type of object opened.
+	//
+	// If an unknown value is sent for either flags or mode, the connection should
+	// be closed.
 	Open(flags uint32, mode uint32, path string, object NodeInterfaceRequest) error
-	// Remove an object relative to this directory object.
+	// Detaches an object from this directory object.
+	//
+	// The underlying object may or may not be deleted after this method
+	// completes: although the link will be removed from the containing directory,
+	// objects with multiple references (such as files which are still open)
+	// will not actually be destroyed until all references are removed.
+	//
+	// If a directory is unlinked while it still has an open reference,
+	// it must become read-only, preventing new entries from being created
+	// until all references close and the directory is destroyed.
+	//
+	// |path| identifies the file which should be detached.
+	// If |path| contains multiple segments, separated by "/" characters,
+	// then the directory is traversed, one segment at a time, relative to the
+	// originally accessed Directory.
+	//
+	// Returns:
+	//   ZX_ERR_ACCESS_DENIED if the connection (or the underlying filesystem) does not
+	//     allow writable access.
+	//   ZX_ERR_INVALID_ARGS if |path| contains ".." segments.
+	//   ZX_ERR_NOT_EMPTY if |path| refers to a non-empty directory.
+	//   ZX_ERR_UNAVAILABLE if |path| refers to a mount point, containing a remote channel.
+	//   ZX_ERR_UNAVAILABLE if |path| is ".".
+	//
+	// Other errors may be returned for filesystem-specific reasons.
 	Unlink(path string) (int32, error)
 	// Reads a collection of variably sized dirents into a buffer.
 	// The number of dirents in a directory may be very large: akin to
@@ -4269,8 +4449,11 @@ type DirectoryAdmin interface {
 	//   // Unterminated name of entry.
 	//   char name[0];
 	// }
+	//
+	// TODO(smklein): Convert to a vector of variable-length objects, when
+	// llcpp arrives.
 	ReadDirents(maxBytes uint64) (int32, []uint8, error)
-	// Reset the directory seek offset.
+	// Resets the directory seek offset.
 	Rewind() (int32, error)
 	// Acquire a token to a Directory which can be used to identify
 	// access to it at a later point in time.
@@ -4292,7 +4475,7 @@ type DirectoryAdmin interface {
 	// };
 	// Where names are NOT null-terminated.
 	//
-	// This API is unstable; in the future, watcher will be a "DirectoryWatcher" client.
+	// TODO: This API is unstable; in the future, watcher will be a "DirectoryWatcher" client.
 	//
 	// Mask specifies a bitmask of events to observe.
 	// Options must be zero; it is reserved.
@@ -4358,19 +4541,19 @@ func (s *DirectoryAdminStub) DispatchNew(ord uint32, b_ []byte, h_ []_zx.Handle)
 		out_ := DirectoryAdminSyncResponse{}
 		out_.S = s
 		return &out_, err_
-	case DirectoryAdminGetAttrOrdinal:
-		s, attributes, err_ := s.Impl.GetAttr()
-		out_ := DirectoryAdminGetAttrResponse{}
+	case DirectoryAdminGetAttributesOrdinal:
+		s, attributes, err_ := s.Impl.GetAttributes()
+		out_ := DirectoryAdminGetAttributesResponse{}
 		out_.S = s
 		out_.Attributes = attributes
 		return &out_, err_
-	case DirectoryAdminSetAttrOrdinal:
-		in_ := DirectoryAdminSetAttrRequest{}
+	case DirectoryAdminSetAttributesOrdinal:
+		in_ := DirectoryAdminSetAttributesRequest{}
 		if err_ := _bindings.Unmarshal(b_, h_, &in_); err_ != nil {
 			return nil, err_
 		}
-		s, err_ := s.Impl.SetAttr(in_.Flags, in_.Attributes)
-		out_ := DirectoryAdminSetAttrResponse{}
+		s, err_ := s.Impl.SetAttributes(in_.Flags, in_.Attributes)
+		out_ := DirectoryAdminSetAttributesResponse{}
 		out_.S = s
 		return &out_, err_
 	case DirectoryAdminIoctlOrdinal:

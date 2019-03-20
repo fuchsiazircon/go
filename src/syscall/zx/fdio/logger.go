@@ -49,13 +49,13 @@ func (f *Logger) Sync() error {
 	return zx.Error{Status: zx.ErrNotSupported, Text: "fdio.logger"}
 }
 
-// GetAttr implements FDIO for Logger.
-func (f *Logger) GetAttr() (io.NodeAttributes, error) {
+// GetAttributes implements FDIO for Logger.
+func (f *Logger) GetAttributes() (io.NodeAttributes, error) {
 	return io.NodeAttributes{}, zx.Error{Status: zx.ErrNotSupported, Text: "fdio.logger"}
 }
 
-// SetAttr implements FDIO for Logger.
-func (f *Logger) SetAttr(flags uint32, attr io.NodeAttributes) error {
+// SetAttributes implements FDIO for Logger.
+func (f *Logger) SetAttributes(flags uint32, attr io.NodeAttributes) error {
 	return zx.Error{Status: zx.ErrNotSupported, Text: "fdio.logger"}
 }
 

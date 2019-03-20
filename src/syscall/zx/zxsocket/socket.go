@@ -70,13 +70,13 @@ func (s *Socket) Sync() error {
 	return zx.Error{Status: zx.ErrNotSupported, Text: "zxsocket.Socket"}
 }
 
-// GetAttr implements fdio.FDIO for Socket.
-func (s *Socket) GetAttr() (fidlIo.NodeAttributes, error) {
+// GetAttributes implements fdio.FDIO for Socket.
+func (s *Socket) GetAttributes() (fidlIo.NodeAttributes, error) {
 	return fidlIo.NodeAttributes{}, zx.Error{Status: zx.ErrNotSupported, Text: "zxsocket.Socket"}
 }
 
-// SetAttr implements fdio.FDIO for Socket.
-func (s *Socket) SetAttr(flags uint32, attr fidlIo.NodeAttributes) error {
+// SetAttributes implements fdio.FDIO for Socket.
+func (s *Socket) SetAttributes(flags uint32, attr fidlIo.NodeAttributes) error {
 	return zx.Error{Status: zx.ErrNotSupported, Text: "zxsocket.Socket"}
 }
 

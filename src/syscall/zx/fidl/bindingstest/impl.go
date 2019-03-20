@@ -911,25 +911,25 @@ func (_ *NodeAttributes) InlineSize() int {
 	return 56
 }
 
-type TestFileGetAttrResponse struct {
+type TestFileGetAttributesResponse struct {
 	_          struct{} `fidl2:"s,64,8"`
 	S          int32
 	Attributes NodeAttributes
 }
 
-var _mTestFileGetAttrResponse = _bindings.CreateLazyMarshaler(TestFileGetAttrResponse{})
+var _mTestFileGetAttributesResponse = _bindings.CreateLazyMarshaler(TestFileGetAttributesResponse{})
 
-func (msg *TestFileGetAttrResponse) Marshaler() _bindings.Marshaler {
-	return _mTestFileGetAttrResponse
+func (msg *TestFileGetAttributesResponse) Marshaler() _bindings.Marshaler {
+	return _mTestFileGetAttributesResponse
 }
 
 // Implements Payload.
-func (_ *TestFileGetAttrResponse) InlineAlignment() int {
+func (_ *TestFileGetAttributesResponse) InlineAlignment() int {
 	return 8
 }
 
 // Implements Payload.
-func (_ *TestFileGetAttrResponse) InlineSize() int {
+func (_ *TestFileGetAttributesResponse) InlineSize() int {
 	return 64
 }
 

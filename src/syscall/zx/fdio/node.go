@@ -121,9 +121,9 @@ func (n *Node) Sync() error {
 	return nil
 }
 
-// GetAttr returns the attributes for the Node.
-func (n *Node) GetAttr() (io.NodeAttributes, error) {
-	status, attrs, err := n.NodeInterface.GetAttr()
+// GetAttributes returns the attributes for the Node.
+func (n *Node) GetAttributes() (io.NodeAttributes, error) {
+	status, attrs, err := n.NodeInterface.GetAttributes()
 	if err != nil {
 		return io.NodeAttributes{}, err
 	} else if zx.Status(status) != zx.ErrOk {
@@ -132,9 +132,9 @@ func (n *Node) GetAttr() (io.NodeAttributes, error) {
 	return attrs, nil
 }
 
-// SetAttr sets the attributes for Node as defined by flags.
-func (n *Node) SetAttr(flags uint32, attr io.NodeAttributes) error {
-	if status, err := n.NodeInterface.SetAttr(flags, attr); err != nil {
+// SetAttributes sets the attributes for Node as defined by flags.
+func (n *Node) SetAttributes(flags uint32, attr io.NodeAttributes) error {
+	if status, err := n.NodeInterface.SetAttributes(flags, attr); err != nil {
 		return err
 	} else if zx.Status(status) != zx.ErrOk {
 		return zx.Error{Status: zx.Status(status), Text: "io.node"}

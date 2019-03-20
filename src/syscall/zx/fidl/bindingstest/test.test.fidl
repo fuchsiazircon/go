@@ -294,7 +294,7 @@ struct NodeAttributes {
     uint64 modification_time;
 };
 
-struct TestFileGetAttrResponse {
+struct TestFileGetAttributesResponse {
     zx.status s;
     NodeAttributes attributes;
 };

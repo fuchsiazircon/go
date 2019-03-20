@@ -51,7 +51,7 @@ func (f *VMOFile) Sync() error {
 	return zx.Error{Status: zx.ErrNotSupported, Text: "fdio.VMOFile"}
 }
 
-func (f *VMOFile) GetAttr() (io.NodeAttributes, error) {
+func (f *VMOFile) GetAttributes() (io.NodeAttributes, error) {
 	return io.NodeAttributes{
 		ContentSize: uint64(f.len),
 		StorageSize: uint64(f.len),
@@ -59,7 +59,7 @@ func (f *VMOFile) GetAttr() (io.NodeAttributes, error) {
 	}, nil
 }
 
-func (f *VMOFile) SetAttr(flags uint32, attr io.NodeAttributes) error {
+func (f *VMOFile) SetAttributes(flags uint32, attr io.NodeAttributes) error {
 	return zx.Error{Status: zx.ErrNotSupported, Text: "fdio.VMOFile"}
 }
 

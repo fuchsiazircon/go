@@ -56,11 +56,11 @@ func (f *Pipe) Sync() error {
 	return zx.Error{Status: zx.ErrNotSupported, Text: "fdio.Pipe"}
 }
 
-func (f *Pipe) GetAttr() (io.NodeAttributes, error) {
+func (f *Pipe) GetAttributes() (io.NodeAttributes, error) {
 	return io.NodeAttributes{}, zx.Error{Status: zx.ErrNotSupported, Text: "fdio.Pipe"}
 }
 
-func (f *Pipe) SetAttr(flags uint32, attr io.NodeAttributes) error {
+func (f *Pipe) SetAttributes(flags uint32, attr io.NodeAttributes) error {
 	return zx.Error{Status: zx.ErrNotSupported, Text: "fdio.Pipe"}
 }
 
