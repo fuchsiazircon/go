@@ -43,7 +43,7 @@ func (p *ChannelProxy) Recv(ordinal uint32, resp Payload, gen_ordinal ...uint32)
 }
 
 func (p *ChannelProxy) Call(ordinal uint32, req Payload, resp Payload) error {
-	return p.CallNew(ordinal, toMessage(req), resp.(Message))
+	return p.CallNew(ordinal, toMessage(req), toMessage(resp))
 }
 
 func (p *SocketControlProxy) Send(ordinal uint32, req Payload) error {
