@@ -1778,8 +1778,8 @@ TEXT runtime·vdsoCall_zx_vmo_op_range(SB),NOSPLIT,$8-44
 	MOVQ $0, m_vdsoSP(R14)
 	RET
 
-// func vdsoCall_zx_vmo_clone(handle uint32, options uint32, offset uint64, size uint64, out unsafe.Pointer) int32
-TEXT runtime·vdsoCall_zx_vmo_clone(SB),NOSPLIT,$8-36
+// func vdsoCall_zx_vmo_create_child(handle uint32, options uint32, offset uint64, size uint64, out unsafe.Pointer) int32
+TEXT runtime·vdsoCall_zx_vmo_create_child(SB),NOSPLIT,$8-36
 	GO_ARGS
 	NO_LOCAL_POINTERS
 	get_tls(CX)
@@ -1795,7 +1795,7 @@ TEXT runtime·vdsoCall_zx_vmo_clone(SB),NOSPLIT,$8-36
 	MOVQ offset+8(FP), DX
 	MOVQ size+16(FP), CX
 	MOVQ out+24(FP), R8
-	MOVQ vdso_zx_vmo_clone(SB), AX
+	MOVQ vdso_zx_vmo_create_child(SB), AX
 	CALL AX
 	MOVL AX, ret+32(FP)
 	POPQ R14

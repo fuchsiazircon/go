@@ -392,9 +392,9 @@ func (vmo *VMO) Handle() *Handle {
 	return (*Handle)(vmo)
 }
 
-func (vmo *VMO) Clone(options uint32, offset, size uint64) (VMO, error) {
+func (vmo *VMO) CreateChild(options uint32, offset, size uint64) (VMO, error) {
 	var h Handle
-	if status := Sys_vmo_clone(Handle(*vmo), options, offset, size, &h); status != ErrOk {
+	if status := Sys_vmo_create_child(Handle(*vmo), options, offset, size, &h); status != ErrOk {
 		return VMO(HandleInvalid), &Error{Status: status, Text: "zx.VMO.Clone"}
 	}
 	return VMO(h), nil
