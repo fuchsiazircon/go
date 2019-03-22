@@ -95,7 +95,7 @@ var vdsoSymbolKeys = []vdsoSymbolKey{
 	{"_zx_vmo_get_size", 0x261c77c0, &vdso_zx_vmo_get_size},
 	{"_zx_vmo_set_size", 0x3932724c, &vdso_zx_vmo_set_size},
 	{"_zx_vmo_op_range", 0xa73d6b71, &vdso_zx_vmo_op_range},
-	{"_zx_vmo_clone", 0xc755ed37, &vdso_zx_vmo_clone},
+	{"_zx_vmo_create_child", 0xc755ed37, &vdso_zx_vmo_create_child},
 	{"_zx_vmo_set_cache_policy", 0xe509bad4, &vdso_zx_vmo_set_cache_policy},
 	{"_zx_vmo_replace_as_executable", 0xbd38e576, &vdso_zx_vmo_replace_as_executable},
 	{"_zx_vmar_allocate", 0x4cac85ef, &vdso_zx_vmar_allocate},
@@ -230,7 +230,7 @@ var vdsoSymbolKeys = []vdsoSymbolKey{
 //go:cgo_import_dynamic vdso_zx_vmo_get_size _zx_vmo_get_size
 //go:cgo_import_dynamic vdso_zx_vmo_set_size _zx_vmo_set_size
 //go:cgo_import_dynamic vdso_zx_vmo_op_range _zx_vmo_op_range
-//go:cgo_import_dynamic vdso_zx_vmo_clone _zx_vmo_clone
+//go:cgo_import_dynamic vdso_zx_vmo_create_child _zx_vmo_create_child
 //go:cgo_import_dynamic vdso_zx_vmo_set_cache_policy _zx_vmo_set_cache_policy
 //go:cgo_import_dynamic vdso_zx_vmo_replace_as_executable _zx_vmo_replace_as_executable
 //go:cgo_import_dynamic vdso_zx_vmar_allocate _zx_vmar_allocate
@@ -364,7 +364,7 @@ var vdsoSymbolKeys = []vdsoSymbolKey{
 //go:linkname vdso_zx_vmo_get_size vdso_zx_vmo_get_size
 //go:linkname vdso_zx_vmo_set_size vdso_zx_vmo_set_size
 //go:linkname vdso_zx_vmo_op_range vdso_zx_vmo_op_range
-//go:linkname vdso_zx_vmo_clone vdso_zx_vmo_clone
+//go:linkname vdso_zx_vmo_create_child vdso_zx_vmo_create_child
 //go:linkname vdso_zx_vmo_set_cache_policy vdso_zx_vmo_set_cache_policy
 //go:linkname vdso_zx_vmo_replace_as_executable vdso_zx_vmo_replace_as_executable
 //go:linkname vdso_zx_vmar_allocate vdso_zx_vmar_allocate
@@ -737,7 +737,7 @@ func vdsoCall_zx_vmo_op_range(handle uint32, op uint32, offset uint64, size uint
 
 //go:noescape
 //go:nosplit
-func vdsoCall_zx_vmo_clone(handle uint32, options uint32, offset uint64, size uint64, out unsafe.Pointer) int32
+func vdsoCall_zx_vmo_create_child(handle uint32, options uint32, offset uint64, size uint64, out unsafe.Pointer) int32
 
 //go:noescape
 //go:nosplit
@@ -1031,7 +1031,7 @@ var (
 	vdso_zx_vmo_get_size                        uintptr
 	vdso_zx_vmo_set_size                        uintptr
 	vdso_zx_vmo_op_range                        uintptr
-	vdso_zx_vmo_clone                           uintptr
+	vdso_zx_vmo_create_child                    uintptr
 	vdso_zx_vmo_set_cache_policy                uintptr
 	vdso_zx_vmo_replace_as_executable           uintptr
 	vdso_zx_vmar_allocate                       uintptr
