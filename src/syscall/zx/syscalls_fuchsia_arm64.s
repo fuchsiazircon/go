@@ -322,9 +322,9 @@ TEXT ·sys_vmo_set_size(SB),NOSPLIT,$0
 TEXT ·sys_vmo_op_range(SB),NOSPLIT,$0
 	JMP runtime·vdsoCall_zx_vmo_op_range(SB)
 
-// func Sys_vmo_clone(handle Handle, options uint32, offset uint64, size uint64, out *Handle) Status
-TEXT ·Sys_vmo_clone(SB),NOSPLIT,$0
-	JMP runtime·vdsoCall_zx_vmo_clone(SB)
+// func Sys_vmo_create_child(handle Handle, options uint32, offset uint64, size uint64, out *Handle) Status
+TEXT ·Sys_vmo_create_child(SB),NOSPLIT,$0
+	JMP runtime·vdsoCall_zx_vmo_create_child(SB)
 
 // func Sys_vmo_set_cache_policy(handle Handle, cache_policy uint32) Status
 TEXT ·Sys_vmo_set_cache_policy(SB),NOSPLIT,$0
