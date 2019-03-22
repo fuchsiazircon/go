@@ -339,7 +339,7 @@ func sys_vmo_op_range(handle Handle, op uint32, offset uint64, size uint64, buff
 
 //go:noescape
 //go:nosplit
-func Sys_vmo_clone(handle Handle, options uint32, offset uint64, size uint64, out *Handle) Status
+func Sys_vmo_create_child(handle Handle, options uint32, offset uint64, size uint64, out *Handle) Status
 
 //go:noescape
 //go:nosplit
