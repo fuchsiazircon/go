@@ -255,31 +255,31 @@ const (
 	ConnectivityOnNetworkReachableGenOrdinal uint32 = 1703348424
 )
 
-type ConnectivityOnNetworkReachableResponse struct {
+type connectivityOnNetworkReachableResponse struct {
 	_         struct{} `fidl2:"s,8,0"`
 	Reachable bool
 }
 
-var _mConnectivityOnNetworkReachableResponse = _bindings.CreateLazyMarshaler(ConnectivityOnNetworkReachableResponse{})
+var _mconnectivityOnNetworkReachableResponse = _bindings.CreateLazyMarshaler(connectivityOnNetworkReachableResponse{})
 
-func (msg *ConnectivityOnNetworkReachableResponse) Marshaler() _bindings.Marshaler {
-	return _mConnectivityOnNetworkReachableResponse
+func (msg *connectivityOnNetworkReachableResponse) Marshaler() _bindings.Marshaler {
+	return _mconnectivityOnNetworkReachableResponse
 }
 
 // Implements Payload.
-func (_ *ConnectivityOnNetworkReachableResponse) InlineAlignment() int {
+func (_ *connectivityOnNetworkReachableResponse) InlineAlignment() int {
 	return 0
 }
 
 // Implements Payload.
-func (_ *ConnectivityOnNetworkReachableResponse) InlineSize() int {
+func (_ *connectivityOnNetworkReachableResponse) InlineSize() int {
 	return 8
 }
 
 type ConnectivityInterface _bindings.ChannelProxy
 
 func (p *ConnectivityInterface) ExpectOnNetworkReachable() (bool, error) {
-	resp_ := &ConnectivityOnNetworkReachableResponse{}
+	resp_ := &connectivityOnNetworkReachableResponse{}
 	err := ((*_bindings.ChannelProxy)(p)).Recv(ConnectivityOnNetworkReachableOrdinal, resp_)
 	return resp_.Reachable, err
 }
@@ -336,7 +336,7 @@ func (s *ConnectivityService) EventProxyFor(key _bindings.BindingKey) (*Connecti
 type ConnectivityEventProxy _bindings.ChannelProxy
 
 func (p *ConnectivityEventProxy) OnNetworkReachable(reachable bool) error {
-	event_ := &ConnectivityOnNetworkReachableResponse{
+	event_ := &connectivityOnNetworkReachableResponse{
 		Reachable: reachable,
 	}
 	return ((*_bindings.ChannelProxy)(p)).Send(ConnectivityOnNetworkReachableOrdinal, event_)
@@ -349,117 +349,117 @@ const (
 	SocketProviderGetAddrInfoGenOrdinal uint32 = 498796293
 )
 
-type SocketProviderSocketRequest struct {
+type socketProviderSocketRequest struct {
 	_        struct{} `fidl2:"s,8,0"`
 	Domain   int16
 	Type     int16
 	Protocol int16
 }
 
-var _mSocketProviderSocketRequest = _bindings.CreateLazyMarshaler(SocketProviderSocketRequest{})
+var _msocketProviderSocketRequest = _bindings.CreateLazyMarshaler(socketProviderSocketRequest{})
 
-func (msg *SocketProviderSocketRequest) Marshaler() _bindings.Marshaler {
-	return _mSocketProviderSocketRequest
+func (msg *socketProviderSocketRequest) Marshaler() _bindings.Marshaler {
+	return _msocketProviderSocketRequest
 }
 
 // Implements Payload.
-func (_ *SocketProviderSocketRequest) InlineAlignment() int {
+func (_ *socketProviderSocketRequest) InlineAlignment() int {
 	return 0
 }
 
 // Implements Payload.
-func (_ *SocketProviderSocketRequest) InlineSize() int {
+func (_ *socketProviderSocketRequest) InlineSize() int {
 	return 8
 }
 
-type SocketProviderSocketResponse struct {
+type socketProviderSocketResponse struct {
 	_    struct{} `fidl2:"s,8,0"`
 	Code int16
 	S    _zx.Socket `fidl:"*" fidl2:"1"`
 }
 
-var _mSocketProviderSocketResponse = _bindings.CreateLazyMarshaler(SocketProviderSocketResponse{})
+var _msocketProviderSocketResponse = _bindings.CreateLazyMarshaler(socketProviderSocketResponse{})
 
-func (msg *SocketProviderSocketResponse) Marshaler() _bindings.Marshaler {
-	return _mSocketProviderSocketResponse
+func (msg *socketProviderSocketResponse) Marshaler() _bindings.Marshaler {
+	return _msocketProviderSocketResponse
 }
 
 // Implements Payload.
-func (_ *SocketProviderSocketResponse) InlineAlignment() int {
+func (_ *socketProviderSocketResponse) InlineAlignment() int {
 	return 0
 }
 
 // Implements Payload.
-func (_ *SocketProviderSocketResponse) InlineSize() int {
+func (_ *socketProviderSocketResponse) InlineSize() int {
 	return 8
 }
 
-type SocketProviderGetAddrInfoRequest struct {
+type socketProviderGetAddrInfoRequest struct {
 	_       struct{} `fidl2:"s,40,0"`
 	Node    *string  `fidl:"256" fidl2:"256"`
 	Service *string  `fidl:"256" fidl2:"256"`
 	Hints   *AddrInfoHints
 }
 
-var _mSocketProviderGetAddrInfoRequest = _bindings.CreateLazyMarshaler(SocketProviderGetAddrInfoRequest{})
+var _msocketProviderGetAddrInfoRequest = _bindings.CreateLazyMarshaler(socketProviderGetAddrInfoRequest{})
 
-func (msg *SocketProviderGetAddrInfoRequest) Marshaler() _bindings.Marshaler {
-	return _mSocketProviderGetAddrInfoRequest
+func (msg *socketProviderGetAddrInfoRequest) Marshaler() _bindings.Marshaler {
+	return _msocketProviderGetAddrInfoRequest
 }
 
 // Implements Payload.
-func (_ *SocketProviderGetAddrInfoRequest) InlineAlignment() int {
+func (_ *socketProviderGetAddrInfoRequest) InlineAlignment() int {
 	return 0
 }
 
 // Implements Payload.
-func (_ *SocketProviderGetAddrInfoRequest) InlineSize() int {
+func (_ *socketProviderGetAddrInfoRequest) InlineSize() int {
 	return 40
 }
 
-type SocketProviderGetAddrInfoResponse struct {
+type socketProviderGetAddrInfoResponse struct {
 	_      struct{} `fidl2:"s,168,0"`
 	Status AddrInfoStatus
 	Nres   uint32
 	Res    [4]AddrInfo
 }
 
-var _mSocketProviderGetAddrInfoResponse = _bindings.CreateLazyMarshaler(SocketProviderGetAddrInfoResponse{})
+var _msocketProviderGetAddrInfoResponse = _bindings.CreateLazyMarshaler(socketProviderGetAddrInfoResponse{})
 
-func (msg *SocketProviderGetAddrInfoResponse) Marshaler() _bindings.Marshaler {
-	return _mSocketProviderGetAddrInfoResponse
+func (msg *socketProviderGetAddrInfoResponse) Marshaler() _bindings.Marshaler {
+	return _msocketProviderGetAddrInfoResponse
 }
 
 // Implements Payload.
-func (_ *SocketProviderGetAddrInfoResponse) InlineAlignment() int {
+func (_ *socketProviderGetAddrInfoResponse) InlineAlignment() int {
 	return 0
 }
 
 // Implements Payload.
-func (_ *SocketProviderGetAddrInfoResponse) InlineSize() int {
+func (_ *socketProviderGetAddrInfoResponse) InlineSize() int {
 	return 168
 }
 
 type SocketProviderInterface _bindings.ChannelProxy
 
 func (p *SocketProviderInterface) Socket(domain int16, type_ int16, protocol int16) (int16, _zx.Socket, error) {
-	req_ := &SocketProviderSocketRequest{
+	req_ := &socketProviderSocketRequest{
 		Domain:   domain,
 		Type:     type_,
 		Protocol: protocol,
 	}
-	resp_ := &SocketProviderSocketResponse{}
+	resp_ := &socketProviderSocketResponse{}
 	err := ((*_bindings.ChannelProxy)(p)).Call(SocketProviderSocketOrdinal, req_, resp_)
 	return resp_.Code, resp_.S, err
 }
 
 func (p *SocketProviderInterface) GetAddrInfo(node *string, service *string, hints *AddrInfoHints) (AddrInfoStatus, uint32, [4]AddrInfo, error) {
-	req_ := &SocketProviderGetAddrInfoRequest{
+	req_ := &socketProviderGetAddrInfoRequest{
 		Node:    node,
 		Service: service,
 		Hints:   hints,
 	}
-	resp_ := &SocketProviderGetAddrInfoResponse{}
+	resp_ := &socketProviderGetAddrInfoResponse{}
 	err := ((*_bindings.ChannelProxy)(p)).Call(SocketProviderGetAddrInfoOrdinal, req_, resp_)
 	return resp_.Status, resp_.Nres, resp_.Res, err
 }
@@ -500,22 +500,22 @@ func (s *SocketProviderStub) Dispatch(ord uint32, b_ []byte, h_ []_zx.Handle) (_
 func (s *SocketProviderStub) DispatchNew(ord uint32, b_ []byte, h_ []_zx.Handle) (_bindings.Message, error) {
 	switch ord {
 	case SocketProviderSocketOrdinal:
-		in_ := SocketProviderSocketRequest{}
+		in_ := socketProviderSocketRequest{}
 		if err_ := _bindings.Unmarshal(b_, h_, &in_); err_ != nil {
 			return nil, err_
 		}
 		code, s, err_ := s.Impl.Socket(in_.Domain, in_.Type, in_.Protocol)
-		out_ := SocketProviderSocketResponse{}
+		out_ := socketProviderSocketResponse{}
 		out_.Code = code
 		out_.S = s
 		return &out_, err_
 	case SocketProviderGetAddrInfoOrdinal:
-		in_ := SocketProviderGetAddrInfoRequest{}
+		in_ := socketProviderGetAddrInfoRequest{}
 		if err_ := _bindings.Unmarshal(b_, h_, &in_); err_ != nil {
 			return nil, err_
 		}
 		status, nres, res, err_ := s.Impl.GetAddrInfo(in_.Node, in_.Service, in_.Hints)
-		out_ := SocketProviderGetAddrInfoResponse{}
+		out_ := socketProviderGetAddrInfoResponse{}
 		out_.Status = status
 		out_.Nres = nres
 		out_.Res = res
@@ -562,368 +562,368 @@ const (
 	SocketControlGetSockOptGenOrdinal  uint32 = 2132650507
 )
 
-type SocketControlCloseResponse struct {
+type socketControlCloseResponse struct {
 	_    struct{} `fidl2:"s,8,0"`
 	Code int16
 }
 
-var _mSocketControlCloseResponse = _bindings.CreateLazyMarshaler(SocketControlCloseResponse{})
+var _msocketControlCloseResponse = _bindings.CreateLazyMarshaler(socketControlCloseResponse{})
 
-func (msg *SocketControlCloseResponse) Marshaler() _bindings.Marshaler {
-	return _mSocketControlCloseResponse
+func (msg *socketControlCloseResponse) Marshaler() _bindings.Marshaler {
+	return _msocketControlCloseResponse
 }
 
 // Implements Payload.
-func (_ *SocketControlCloseResponse) InlineAlignment() int {
+func (_ *socketControlCloseResponse) InlineAlignment() int {
 	return 0
 }
 
 // Implements Payload.
-func (_ *SocketControlCloseResponse) InlineSize() int {
+func (_ *socketControlCloseResponse) InlineSize() int {
 	return 8
 }
 
-type SocketControlIoctlRequest struct {
+type socketControlIoctlRequest struct {
 	_   struct{} `fidl2:"s,24,0"`
 	Req int16
 	In  []uint8 `fidl:"900" fidl2:"900"`
 }
 
-var _mSocketControlIoctlRequest = _bindings.CreateLazyMarshaler(SocketControlIoctlRequest{})
+var _msocketControlIoctlRequest = _bindings.CreateLazyMarshaler(socketControlIoctlRequest{})
 
-func (msg *SocketControlIoctlRequest) Marshaler() _bindings.Marshaler {
-	return _mSocketControlIoctlRequest
+func (msg *socketControlIoctlRequest) Marshaler() _bindings.Marshaler {
+	return _msocketControlIoctlRequest
 }
 
 // Implements Payload.
-func (_ *SocketControlIoctlRequest) InlineAlignment() int {
+func (_ *socketControlIoctlRequest) InlineAlignment() int {
 	return 0
 }
 
 // Implements Payload.
-func (_ *SocketControlIoctlRequest) InlineSize() int {
+func (_ *socketControlIoctlRequest) InlineSize() int {
 	return 24
 }
 
-type SocketControlIoctlResponse struct {
+type socketControlIoctlResponse struct {
 	_    struct{} `fidl2:"s,24,0"`
 	Code int16
 	Out  []uint8 `fidl:"900" fidl2:"900"`
 }
 
-var _mSocketControlIoctlResponse = _bindings.CreateLazyMarshaler(SocketControlIoctlResponse{})
+var _msocketControlIoctlResponse = _bindings.CreateLazyMarshaler(socketControlIoctlResponse{})
 
-func (msg *SocketControlIoctlResponse) Marshaler() _bindings.Marshaler {
-	return _mSocketControlIoctlResponse
+func (msg *socketControlIoctlResponse) Marshaler() _bindings.Marshaler {
+	return _msocketControlIoctlResponse
 }
 
 // Implements Payload.
-func (_ *SocketControlIoctlResponse) InlineAlignment() int {
+func (_ *socketControlIoctlResponse) InlineAlignment() int {
 	return 0
 }
 
 // Implements Payload.
-func (_ *SocketControlIoctlResponse) InlineSize() int {
+func (_ *socketControlIoctlResponse) InlineSize() int {
 	return 24
 }
 
-type SocketControlConnectRequest struct {
+type socketControlConnectRequest struct {
 	_    struct{} `fidl2:"s,16,0"`
 	Addr []uint8  `fidl:"128" fidl2:"128"`
 }
 
-var _mSocketControlConnectRequest = _bindings.CreateLazyMarshaler(SocketControlConnectRequest{})
+var _msocketControlConnectRequest = _bindings.CreateLazyMarshaler(socketControlConnectRequest{})
 
-func (msg *SocketControlConnectRequest) Marshaler() _bindings.Marshaler {
-	return _mSocketControlConnectRequest
+func (msg *socketControlConnectRequest) Marshaler() _bindings.Marshaler {
+	return _msocketControlConnectRequest
 }
 
 // Implements Payload.
-func (_ *SocketControlConnectRequest) InlineAlignment() int {
+func (_ *socketControlConnectRequest) InlineAlignment() int {
 	return 0
 }
 
 // Implements Payload.
-func (_ *SocketControlConnectRequest) InlineSize() int {
+func (_ *socketControlConnectRequest) InlineSize() int {
 	return 16
 }
 
-type SocketControlConnectResponse struct {
+type socketControlConnectResponse struct {
 	_    struct{} `fidl2:"s,8,0"`
 	Code int16
 }
 
-var _mSocketControlConnectResponse = _bindings.CreateLazyMarshaler(SocketControlConnectResponse{})
+var _msocketControlConnectResponse = _bindings.CreateLazyMarshaler(socketControlConnectResponse{})
 
-func (msg *SocketControlConnectResponse) Marshaler() _bindings.Marshaler {
-	return _mSocketControlConnectResponse
+func (msg *socketControlConnectResponse) Marshaler() _bindings.Marshaler {
+	return _msocketControlConnectResponse
 }
 
 // Implements Payload.
-func (_ *SocketControlConnectResponse) InlineAlignment() int {
+func (_ *socketControlConnectResponse) InlineAlignment() int {
 	return 0
 }
 
 // Implements Payload.
-func (_ *SocketControlConnectResponse) InlineSize() int {
+func (_ *socketControlConnectResponse) InlineSize() int {
 	return 8
 }
 
-type SocketControlAcceptRequest struct {
+type socketControlAcceptRequest struct {
 	_     struct{} `fidl2:"s,8,0"`
 	Flags int16
 }
 
-var _mSocketControlAcceptRequest = _bindings.CreateLazyMarshaler(SocketControlAcceptRequest{})
+var _msocketControlAcceptRequest = _bindings.CreateLazyMarshaler(socketControlAcceptRequest{})
 
-func (msg *SocketControlAcceptRequest) Marshaler() _bindings.Marshaler {
-	return _mSocketControlAcceptRequest
+func (msg *socketControlAcceptRequest) Marshaler() _bindings.Marshaler {
+	return _msocketControlAcceptRequest
 }
 
 // Implements Payload.
-func (_ *SocketControlAcceptRequest) InlineAlignment() int {
+func (_ *socketControlAcceptRequest) InlineAlignment() int {
 	return 0
 }
 
 // Implements Payload.
-func (_ *SocketControlAcceptRequest) InlineSize() int {
+func (_ *socketControlAcceptRequest) InlineSize() int {
 	return 8
 }
 
-type SocketControlAcceptResponse struct {
+type socketControlAcceptResponse struct {
 	_    struct{} `fidl2:"s,8,0"`
 	Code int16
 }
 
-var _mSocketControlAcceptResponse = _bindings.CreateLazyMarshaler(SocketControlAcceptResponse{})
+var _msocketControlAcceptResponse = _bindings.CreateLazyMarshaler(socketControlAcceptResponse{})
 
-func (msg *SocketControlAcceptResponse) Marshaler() _bindings.Marshaler {
-	return _mSocketControlAcceptResponse
+func (msg *socketControlAcceptResponse) Marshaler() _bindings.Marshaler {
+	return _msocketControlAcceptResponse
 }
 
 // Implements Payload.
-func (_ *SocketControlAcceptResponse) InlineAlignment() int {
+func (_ *socketControlAcceptResponse) InlineAlignment() int {
 	return 0
 }
 
 // Implements Payload.
-func (_ *SocketControlAcceptResponse) InlineSize() int {
+func (_ *socketControlAcceptResponse) InlineSize() int {
 	return 8
 }
 
-type SocketControlBindRequest struct {
+type socketControlBindRequest struct {
 	_    struct{} `fidl2:"s,16,0"`
 	Addr []uint8  `fidl:"128" fidl2:"128"`
 }
 
-var _mSocketControlBindRequest = _bindings.CreateLazyMarshaler(SocketControlBindRequest{})
+var _msocketControlBindRequest = _bindings.CreateLazyMarshaler(socketControlBindRequest{})
 
-func (msg *SocketControlBindRequest) Marshaler() _bindings.Marshaler {
-	return _mSocketControlBindRequest
+func (msg *socketControlBindRequest) Marshaler() _bindings.Marshaler {
+	return _msocketControlBindRequest
 }
 
 // Implements Payload.
-func (_ *SocketControlBindRequest) InlineAlignment() int {
+func (_ *socketControlBindRequest) InlineAlignment() int {
 	return 0
 }
 
 // Implements Payload.
-func (_ *SocketControlBindRequest) InlineSize() int {
+func (_ *socketControlBindRequest) InlineSize() int {
 	return 16
 }
 
-type SocketControlBindResponse struct {
+type socketControlBindResponse struct {
 	_    struct{} `fidl2:"s,8,0"`
 	Code int16
 }
 
-var _mSocketControlBindResponse = _bindings.CreateLazyMarshaler(SocketControlBindResponse{})
+var _msocketControlBindResponse = _bindings.CreateLazyMarshaler(socketControlBindResponse{})
 
-func (msg *SocketControlBindResponse) Marshaler() _bindings.Marshaler {
-	return _mSocketControlBindResponse
+func (msg *socketControlBindResponse) Marshaler() _bindings.Marshaler {
+	return _msocketControlBindResponse
 }
 
 // Implements Payload.
-func (_ *SocketControlBindResponse) InlineAlignment() int {
+func (_ *socketControlBindResponse) InlineAlignment() int {
 	return 0
 }
 
 // Implements Payload.
-func (_ *SocketControlBindResponse) InlineSize() int {
+func (_ *socketControlBindResponse) InlineSize() int {
 	return 8
 }
 
-type SocketControlListenRequest struct {
+type socketControlListenRequest struct {
 	_       struct{} `fidl2:"s,8,0"`
 	Backlog int16
 }
 
-var _mSocketControlListenRequest = _bindings.CreateLazyMarshaler(SocketControlListenRequest{})
+var _msocketControlListenRequest = _bindings.CreateLazyMarshaler(socketControlListenRequest{})
 
-func (msg *SocketControlListenRequest) Marshaler() _bindings.Marshaler {
-	return _mSocketControlListenRequest
+func (msg *socketControlListenRequest) Marshaler() _bindings.Marshaler {
+	return _msocketControlListenRequest
 }
 
 // Implements Payload.
-func (_ *SocketControlListenRequest) InlineAlignment() int {
+func (_ *socketControlListenRequest) InlineAlignment() int {
 	return 0
 }
 
 // Implements Payload.
-func (_ *SocketControlListenRequest) InlineSize() int {
+func (_ *socketControlListenRequest) InlineSize() int {
 	return 8
 }
 
-type SocketControlListenResponse struct {
+type socketControlListenResponse struct {
 	_    struct{} `fidl2:"s,8,0"`
 	Code int16
 }
 
-var _mSocketControlListenResponse = _bindings.CreateLazyMarshaler(SocketControlListenResponse{})
+var _msocketControlListenResponse = _bindings.CreateLazyMarshaler(socketControlListenResponse{})
 
-func (msg *SocketControlListenResponse) Marshaler() _bindings.Marshaler {
-	return _mSocketControlListenResponse
+func (msg *socketControlListenResponse) Marshaler() _bindings.Marshaler {
+	return _msocketControlListenResponse
 }
 
 // Implements Payload.
-func (_ *SocketControlListenResponse) InlineAlignment() int {
+func (_ *socketControlListenResponse) InlineAlignment() int {
 	return 0
 }
 
 // Implements Payload.
-func (_ *SocketControlListenResponse) InlineSize() int {
+func (_ *socketControlListenResponse) InlineSize() int {
 	return 8
 }
 
-type SocketControlGetSockNameResponse struct {
+type socketControlGetSockNameResponse struct {
 	_    struct{} `fidl2:"s,24,0"`
 	Code int16
 	Addr []uint8 `fidl:"128" fidl2:"128"`
 }
 
-var _mSocketControlGetSockNameResponse = _bindings.CreateLazyMarshaler(SocketControlGetSockNameResponse{})
+var _msocketControlGetSockNameResponse = _bindings.CreateLazyMarshaler(socketControlGetSockNameResponse{})
 
-func (msg *SocketControlGetSockNameResponse) Marshaler() _bindings.Marshaler {
-	return _mSocketControlGetSockNameResponse
+func (msg *socketControlGetSockNameResponse) Marshaler() _bindings.Marshaler {
+	return _msocketControlGetSockNameResponse
 }
 
 // Implements Payload.
-func (_ *SocketControlGetSockNameResponse) InlineAlignment() int {
+func (_ *socketControlGetSockNameResponse) InlineAlignment() int {
 	return 0
 }
 
 // Implements Payload.
-func (_ *SocketControlGetSockNameResponse) InlineSize() int {
+func (_ *socketControlGetSockNameResponse) InlineSize() int {
 	return 24
 }
 
-type SocketControlGetPeerNameResponse struct {
+type socketControlGetPeerNameResponse struct {
 	_    struct{} `fidl2:"s,24,0"`
 	Code int16
 	Addr []uint8 `fidl:"128" fidl2:"128"`
 }
 
-var _mSocketControlGetPeerNameResponse = _bindings.CreateLazyMarshaler(SocketControlGetPeerNameResponse{})
+var _msocketControlGetPeerNameResponse = _bindings.CreateLazyMarshaler(socketControlGetPeerNameResponse{})
 
-func (msg *SocketControlGetPeerNameResponse) Marshaler() _bindings.Marshaler {
-	return _mSocketControlGetPeerNameResponse
+func (msg *socketControlGetPeerNameResponse) Marshaler() _bindings.Marshaler {
+	return _msocketControlGetPeerNameResponse
 }
 
 // Implements Payload.
-func (_ *SocketControlGetPeerNameResponse) InlineAlignment() int {
+func (_ *socketControlGetPeerNameResponse) InlineAlignment() int {
 	return 0
 }
 
 // Implements Payload.
-func (_ *SocketControlGetPeerNameResponse) InlineSize() int {
+func (_ *socketControlGetPeerNameResponse) InlineSize() int {
 	return 24
 }
 
-type SocketControlSetSockOptRequest struct {
+type socketControlSetSockOptRequest struct {
 	_       struct{} `fidl2:"s,24,0"`
 	Level   int16
 	Optname int16
 	Optval  []uint8 `fidl:"900" fidl2:"900"`
 }
 
-var _mSocketControlSetSockOptRequest = _bindings.CreateLazyMarshaler(SocketControlSetSockOptRequest{})
+var _msocketControlSetSockOptRequest = _bindings.CreateLazyMarshaler(socketControlSetSockOptRequest{})
 
-func (msg *SocketControlSetSockOptRequest) Marshaler() _bindings.Marshaler {
-	return _mSocketControlSetSockOptRequest
+func (msg *socketControlSetSockOptRequest) Marshaler() _bindings.Marshaler {
+	return _msocketControlSetSockOptRequest
 }
 
 // Implements Payload.
-func (_ *SocketControlSetSockOptRequest) InlineAlignment() int {
+func (_ *socketControlSetSockOptRequest) InlineAlignment() int {
 	return 0
 }
 
 // Implements Payload.
-func (_ *SocketControlSetSockOptRequest) InlineSize() int {
+func (_ *socketControlSetSockOptRequest) InlineSize() int {
 	return 24
 }
 
-type SocketControlSetSockOptResponse struct {
+type socketControlSetSockOptResponse struct {
 	_    struct{} `fidl2:"s,8,0"`
 	Code int16
 }
 
-var _mSocketControlSetSockOptResponse = _bindings.CreateLazyMarshaler(SocketControlSetSockOptResponse{})
+var _msocketControlSetSockOptResponse = _bindings.CreateLazyMarshaler(socketControlSetSockOptResponse{})
 
-func (msg *SocketControlSetSockOptResponse) Marshaler() _bindings.Marshaler {
-	return _mSocketControlSetSockOptResponse
+func (msg *socketControlSetSockOptResponse) Marshaler() _bindings.Marshaler {
+	return _msocketControlSetSockOptResponse
 }
 
 // Implements Payload.
-func (_ *SocketControlSetSockOptResponse) InlineAlignment() int {
+func (_ *socketControlSetSockOptResponse) InlineAlignment() int {
 	return 0
 }
 
 // Implements Payload.
-func (_ *SocketControlSetSockOptResponse) InlineSize() int {
+func (_ *socketControlSetSockOptResponse) InlineSize() int {
 	return 8
 }
 
-type SocketControlGetSockOptRequest struct {
+type socketControlGetSockOptRequest struct {
 	_       struct{} `fidl2:"s,8,0"`
 	Level   int16
 	Optname int16
 }
 
-var _mSocketControlGetSockOptRequest = _bindings.CreateLazyMarshaler(SocketControlGetSockOptRequest{})
+var _msocketControlGetSockOptRequest = _bindings.CreateLazyMarshaler(socketControlGetSockOptRequest{})
 
-func (msg *SocketControlGetSockOptRequest) Marshaler() _bindings.Marshaler {
-	return _mSocketControlGetSockOptRequest
+func (msg *socketControlGetSockOptRequest) Marshaler() _bindings.Marshaler {
+	return _msocketControlGetSockOptRequest
 }
 
 // Implements Payload.
-func (_ *SocketControlGetSockOptRequest) InlineAlignment() int {
+func (_ *socketControlGetSockOptRequest) InlineAlignment() int {
 	return 0
 }
 
 // Implements Payload.
-func (_ *SocketControlGetSockOptRequest) InlineSize() int {
+func (_ *socketControlGetSockOptRequest) InlineSize() int {
 	return 8
 }
 
-type SocketControlGetSockOptResponse struct {
+type socketControlGetSockOptResponse struct {
 	_      struct{} `fidl2:"s,24,0"`
 	Code   int16
 	Optval []uint8 `fidl:"900" fidl2:"900"`
 }
 
-var _mSocketControlGetSockOptResponse = _bindings.CreateLazyMarshaler(SocketControlGetSockOptResponse{})
+var _msocketControlGetSockOptResponse = _bindings.CreateLazyMarshaler(socketControlGetSockOptResponse{})
 
-func (msg *SocketControlGetSockOptResponse) Marshaler() _bindings.Marshaler {
-	return _mSocketControlGetSockOptResponse
+func (msg *socketControlGetSockOptResponse) Marshaler() _bindings.Marshaler {
+	return _msocketControlGetSockOptResponse
 }
 
 // Implements Payload.
-func (_ *SocketControlGetSockOptResponse) InlineAlignment() int {
+func (_ *socketControlGetSockOptResponse) InlineAlignment() int {
 	return 0
 }
 
 // Implements Payload.
-func (_ *SocketControlGetSockOptResponse) InlineSize() int {
+func (_ *socketControlGetSockOptResponse) InlineSize() int {
 	return 24
 }
 
@@ -931,88 +931,88 @@ type SocketControlInterface _bindings.SocketControlProxy
 
 func (p *SocketControlInterface) Close() (int16, error) {
 	var req_ _bindings.Payload
-	resp_ := &SocketControlCloseResponse{}
+	resp_ := &socketControlCloseResponse{}
 	err := ((*_bindings.SocketControlProxy)(p)).Call(SocketControlCloseOrdinal, req_, resp_)
 	return resp_.Code, err
 }
 
 func (p *SocketControlInterface) Ioctl(req int16, in []uint8) (int16, []uint8, error) {
-	req_ := &SocketControlIoctlRequest{
+	req_ := &socketControlIoctlRequest{
 		Req: req,
 		In:  in,
 	}
-	resp_ := &SocketControlIoctlResponse{}
+	resp_ := &socketControlIoctlResponse{}
 	err := ((*_bindings.SocketControlProxy)(p)).Call(SocketControlIoctlOrdinal, req_, resp_)
 	return resp_.Code, resp_.Out, err
 }
 
 func (p *SocketControlInterface) Connect(addr []uint8) (int16, error) {
-	req_ := &SocketControlConnectRequest{
+	req_ := &socketControlConnectRequest{
 		Addr: addr,
 	}
-	resp_ := &SocketControlConnectResponse{}
+	resp_ := &socketControlConnectResponse{}
 	err := ((*_bindings.SocketControlProxy)(p)).Call(SocketControlConnectOrdinal, req_, resp_)
 	return resp_.Code, err
 }
 
 func (p *SocketControlInterface) Accept(flags int16) (int16, error) {
-	req_ := &SocketControlAcceptRequest{
+	req_ := &socketControlAcceptRequest{
 		Flags: flags,
 	}
-	resp_ := &SocketControlAcceptResponse{}
+	resp_ := &socketControlAcceptResponse{}
 	err := ((*_bindings.SocketControlProxy)(p)).Call(SocketControlAcceptOrdinal, req_, resp_)
 	return resp_.Code, err
 }
 
 func (p *SocketControlInterface) Bind(addr []uint8) (int16, error) {
-	req_ := &SocketControlBindRequest{
+	req_ := &socketControlBindRequest{
 		Addr: addr,
 	}
-	resp_ := &SocketControlBindResponse{}
+	resp_ := &socketControlBindResponse{}
 	err := ((*_bindings.SocketControlProxy)(p)).Call(SocketControlBindOrdinal, req_, resp_)
 	return resp_.Code, err
 }
 
 func (p *SocketControlInterface) Listen(backlog int16) (int16, error) {
-	req_ := &SocketControlListenRequest{
+	req_ := &socketControlListenRequest{
 		Backlog: backlog,
 	}
-	resp_ := &SocketControlListenResponse{}
+	resp_ := &socketControlListenResponse{}
 	err := ((*_bindings.SocketControlProxy)(p)).Call(SocketControlListenOrdinal, req_, resp_)
 	return resp_.Code, err
 }
 
 func (p *SocketControlInterface) GetSockName() (int16, []uint8, error) {
 	var req_ _bindings.Payload
-	resp_ := &SocketControlGetSockNameResponse{}
+	resp_ := &socketControlGetSockNameResponse{}
 	err := ((*_bindings.SocketControlProxy)(p)).Call(SocketControlGetSockNameOrdinal, req_, resp_)
 	return resp_.Code, resp_.Addr, err
 }
 
 func (p *SocketControlInterface) GetPeerName() (int16, []uint8, error) {
 	var req_ _bindings.Payload
-	resp_ := &SocketControlGetPeerNameResponse{}
+	resp_ := &socketControlGetPeerNameResponse{}
 	err := ((*_bindings.SocketControlProxy)(p)).Call(SocketControlGetPeerNameOrdinal, req_, resp_)
 	return resp_.Code, resp_.Addr, err
 }
 
 func (p *SocketControlInterface) SetSockOpt(level int16, optname int16, optval []uint8) (int16, error) {
-	req_ := &SocketControlSetSockOptRequest{
+	req_ := &socketControlSetSockOptRequest{
 		Level:   level,
 		Optname: optname,
 		Optval:  optval,
 	}
-	resp_ := &SocketControlSetSockOptResponse{}
+	resp_ := &socketControlSetSockOptResponse{}
 	err := ((*_bindings.SocketControlProxy)(p)).Call(SocketControlSetSockOptOrdinal, req_, resp_)
 	return resp_.Code, err
 }
 
 func (p *SocketControlInterface) GetSockOpt(level int16, optname int16) (int16, []uint8, error) {
-	req_ := &SocketControlGetSockOptRequest{
+	req_ := &socketControlGetSockOptRequest{
 		Level:   level,
 		Optname: optname,
 	}
-	resp_ := &SocketControlGetSockOptResponse{}
+	resp_ := &socketControlGetSockOptResponse{}
 	err := ((*_bindings.SocketControlProxy)(p)).Call(SocketControlGetSockOptOrdinal, req_, resp_)
 	return resp_.Code, resp_.Optval, err
 }
@@ -1044,83 +1044,83 @@ func (s *SocketControlStub) DispatchNew(ord uint32, b_ []byte, h_ []_zx.Handle) 
 	switch ord {
 	case SocketControlCloseOrdinal:
 		code, err_ := s.Impl.Close()
-		out_ := SocketControlCloseResponse{}
+		out_ := socketControlCloseResponse{}
 		out_.Code = code
 		return &out_, err_
 	case SocketControlIoctlOrdinal:
-		in_ := SocketControlIoctlRequest{}
+		in_ := socketControlIoctlRequest{}
 		if err_ := _bindings.Unmarshal(b_, h_, &in_); err_ != nil {
 			return nil, err_
 		}
 		code, out, err_ := s.Impl.Ioctl(in_.Req, in_.In)
-		out_ := SocketControlIoctlResponse{}
+		out_ := socketControlIoctlResponse{}
 		out_.Code = code
 		out_.Out = out
 		return &out_, err_
 	case SocketControlConnectOrdinal:
-		in_ := SocketControlConnectRequest{}
+		in_ := socketControlConnectRequest{}
 		if err_ := _bindings.Unmarshal(b_, h_, &in_); err_ != nil {
 			return nil, err_
 		}
 		code, err_ := s.Impl.Connect(in_.Addr)
-		out_ := SocketControlConnectResponse{}
+		out_ := socketControlConnectResponse{}
 		out_.Code = code
 		return &out_, err_
 	case SocketControlAcceptOrdinal:
-		in_ := SocketControlAcceptRequest{}
+		in_ := socketControlAcceptRequest{}
 		if err_ := _bindings.Unmarshal(b_, h_, &in_); err_ != nil {
 			return nil, err_
 		}
 		code, err_ := s.Impl.Accept(in_.Flags)
-		out_ := SocketControlAcceptResponse{}
+		out_ := socketControlAcceptResponse{}
 		out_.Code = code
 		return &out_, err_
 	case SocketControlBindOrdinal:
-		in_ := SocketControlBindRequest{}
+		in_ := socketControlBindRequest{}
 		if err_ := _bindings.Unmarshal(b_, h_, &in_); err_ != nil {
 			return nil, err_
 		}
 		code, err_ := s.Impl.Bind(in_.Addr)
-		out_ := SocketControlBindResponse{}
+		out_ := socketControlBindResponse{}
 		out_.Code = code
 		return &out_, err_
 	case SocketControlListenOrdinal:
-		in_ := SocketControlListenRequest{}
+		in_ := socketControlListenRequest{}
 		if err_ := _bindings.Unmarshal(b_, h_, &in_); err_ != nil {
 			return nil, err_
 		}
 		code, err_ := s.Impl.Listen(in_.Backlog)
-		out_ := SocketControlListenResponse{}
+		out_ := socketControlListenResponse{}
 		out_.Code = code
 		return &out_, err_
 	case SocketControlGetSockNameOrdinal:
 		code, addr, err_ := s.Impl.GetSockName()
-		out_ := SocketControlGetSockNameResponse{}
+		out_ := socketControlGetSockNameResponse{}
 		out_.Code = code
 		out_.Addr = addr
 		return &out_, err_
 	case SocketControlGetPeerNameOrdinal:
 		code, addr, err_ := s.Impl.GetPeerName()
-		out_ := SocketControlGetPeerNameResponse{}
+		out_ := socketControlGetPeerNameResponse{}
 		out_.Code = code
 		out_.Addr = addr
 		return &out_, err_
 	case SocketControlSetSockOptOrdinal:
-		in_ := SocketControlSetSockOptRequest{}
+		in_ := socketControlSetSockOptRequest{}
 		if err_ := _bindings.Unmarshal(b_, h_, &in_); err_ != nil {
 			return nil, err_
 		}
 		code, err_ := s.Impl.SetSockOpt(in_.Level, in_.Optname, in_.Optval)
-		out_ := SocketControlSetSockOptResponse{}
+		out_ := socketControlSetSockOptResponse{}
 		out_.Code = code
 		return &out_, err_
 	case SocketControlGetSockOptOrdinal:
-		in_ := SocketControlGetSockOptRequest{}
+		in_ := socketControlGetSockOptRequest{}
 		if err_ := _bindings.Unmarshal(b_, h_, &in_); err_ != nil {
 			return nil, err_
 		}
 		code, optval, err_ := s.Impl.GetSockOpt(in_.Level, in_.Optname)
-		out_ := SocketControlGetSockOptResponse{}
+		out_ := socketControlGetSockOptResponse{}
 		out_.Code = code
 		out_.Optval = optval
 		return &out_, err_

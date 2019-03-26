@@ -1431,82 +1431,82 @@ const (
 	Test1SurpriseGenOrdinal uint32 = 1272344178
 )
 
-type Test1EchoRequest struct {
+type test1EchoRequest struct {
 	_  struct{} `fidl2:"s,16,0"`
 	In *string
 }
 
-var _mTest1EchoRequest = _bindings.CreateLazyMarshaler(Test1EchoRequest{})
+var _mtest1EchoRequest = _bindings.CreateLazyMarshaler(test1EchoRequest{})
 
-func (msg *Test1EchoRequest) Marshaler() _bindings.Marshaler {
-	return _mTest1EchoRequest
+func (msg *test1EchoRequest) Marshaler() _bindings.Marshaler {
+	return _mtest1EchoRequest
 }
 
 // Implements Payload.
-func (_ *Test1EchoRequest) InlineAlignment() int {
+func (_ *test1EchoRequest) InlineAlignment() int {
 	return 0
 }
 
 // Implements Payload.
-func (_ *Test1EchoRequest) InlineSize() int {
+func (_ *test1EchoRequest) InlineSize() int {
 	return 16
 }
 
-type Test1EchoResponse struct {
+type test1EchoResponse struct {
 	_   struct{} `fidl2:"s,16,0"`
 	Out *string
 }
 
-var _mTest1EchoResponse = _bindings.CreateLazyMarshaler(Test1EchoResponse{})
+var _mtest1EchoResponse = _bindings.CreateLazyMarshaler(test1EchoResponse{})
 
-func (msg *Test1EchoResponse) Marshaler() _bindings.Marshaler {
-	return _mTest1EchoResponse
+func (msg *test1EchoResponse) Marshaler() _bindings.Marshaler {
+	return _mtest1EchoResponse
 }
 
 // Implements Payload.
-func (_ *Test1EchoResponse) InlineAlignment() int {
+func (_ *test1EchoResponse) InlineAlignment() int {
 	return 0
 }
 
 // Implements Payload.
-func (_ *Test1EchoResponse) InlineSize() int {
+func (_ *test1EchoResponse) InlineSize() int {
 	return 16
 }
 
-type Test1SurpriseResponse struct {
+type test1SurpriseResponse struct {
 	_   struct{} `fidl2:"s,16,0"`
 	Foo string
 }
 
-var _mTest1SurpriseResponse = _bindings.CreateLazyMarshaler(Test1SurpriseResponse{})
+var _mtest1SurpriseResponse = _bindings.CreateLazyMarshaler(test1SurpriseResponse{})
 
-func (msg *Test1SurpriseResponse) Marshaler() _bindings.Marshaler {
-	return _mTest1SurpriseResponse
+func (msg *test1SurpriseResponse) Marshaler() _bindings.Marshaler {
+	return _mtest1SurpriseResponse
 }
 
 // Implements Payload.
-func (_ *Test1SurpriseResponse) InlineAlignment() int {
+func (_ *test1SurpriseResponse) InlineAlignment() int {
 	return 0
 }
 
 // Implements Payload.
-func (_ *Test1SurpriseResponse) InlineSize() int {
+func (_ *test1SurpriseResponse) InlineSize() int {
 	return 16
 }
 
 type Test1Interface _bindings.ChannelProxy
 
 func (p *Test1Interface) Echo(in *string) (*string, error) {
-	req_ := &Test1EchoRequest{
+	req_ := &test1EchoRequest{
 		In: in,
 	}
-	resp_ := &Test1EchoResponse{}
+	resp_ := &test1EchoResponse{}
 	err := ((*_bindings.ChannelProxy)(p)).Call(Test1EchoOrdinal, req_, resp_)
 	return resp_.Out, err
 }
 
 func (p *Test1Interface) ExpectSurprise() (string, error) {
-	resp_ := &Test1SurpriseResponse{}
+	resp_ := &test1SurpriseResponse{}
 	err := ((*_bindings.ChannelProxy)(p)).Recv(Test1SurpriseOrdinal, resp_)
 	return resp_.Foo, err
 }
@@ -1535,12 +1535,12 @@ func (s *Test1Stub) Dispatch(ord uint32, b_ []byte, h_ []_zx.Handle) (_bindings.
 func (s *Test1Stub) DispatchNew(ord uint32, b_ []byte, h_ []_zx.Handle) (_bindings.Message, error) {
 	switch ord {
 	case Test1EchoOrdinal:
-		in_ := Test1EchoRequest{}
+		in_ := test1EchoRequest{}
 		if err_ := _bindings.Unmarshal(b_, h_, &in_); err_ != nil {
 			return nil, err_
 		}
 		out, err_ := s.Impl.Echo(in_.In)
-		out_ := Test1EchoResponse{}
+		out_ := test1EchoResponse{}
 		out_.Out = out
 		return &out_, err_
 	}
@@ -1563,7 +1563,7 @@ func (s *Test1Service) EventProxyFor(key _bindings.BindingKey) (*Test1EventProxy
 type Test1EventProxy _bindings.ChannelProxy
 
 func (p *Test1EventProxy) Surprise(foo string) error {
-	event_ := &Test1SurpriseResponse{
+	event_ := &test1SurpriseResponse{
 		Foo: foo,
 	}
 	return ((*_bindings.ChannelProxy)(p)).Send(Test1SurpriseOrdinal, event_)
