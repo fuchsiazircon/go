@@ -475,6 +475,11 @@ var allErrorCasesUnmarshal = append(baseErrorCasesUnmarshal, []errorCaseUnmarsha
 		0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff, // ptr
 		// no data, unmarshal should fail before
 	}, ErrStringTooLong},
+	{"string-has-truncated-data", &TestStringWithBound{}, []byte{
+		6, 0, 0, 0, 0, 0, 0, 0, // length (too long)
+		0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff, // ptr
+		0x41, 0x72, 0x67, 0x68, 0x68, // only 5 bytes
+	}, ErrMessageTooSmall},
 
 	{"opt-string-wrong-ptr-incorrect", &TestOptStringWithBound{}, []byte{
 		3, 0, 0, 0, 0, 0, 0, 0, // length

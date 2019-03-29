@@ -1288,7 +1288,11 @@ func (m mString) unmarshalWithUncheckedSize(in *decoder, v reflect.Value, size i
 	if maxSize := int(m); size < 0 || maxSize < size {
 		return newExpectError(ErrStringTooLong, maxSize, size)
 	}
-	s := string(in.buffer[in.nextObject : in.nextObject+size])
+	start, end := in.nextObject, in.nextObject+size
+	if len(in.buffer) < end {
+		return newValueError(ErrMessageTooSmall, v)
+	}
+	s := string(in.buffer[start:end])
 	v.SetString(s)
 	in.nextObject += align(size, 8)
 	return nil
