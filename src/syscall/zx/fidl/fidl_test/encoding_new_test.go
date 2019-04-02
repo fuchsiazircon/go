@@ -7,7 +7,6 @@
 package fidl_test
 
 import (
-	"bytes"
 	"fmt"
 	"math/rand"
 	"reflect"
@@ -332,69 +331,6 @@ func TestCorrectness(t *testing.T) {
 	}
 }
 
-func makeDefault(msg Message) Message {
-	typ := reflect.TypeOf(msg)
-	if typ.Kind() != reflect.Ptr && typ.Elem().Kind() != reflect.Struct {
-		panic("expecting *struct")
-	}
-	return reflect.New(typ.Elem()).Interface().(Message)
-}
-
-// successCase represents a golden test for a success case, where encoding
-// and decoding should succceed.
-type successCase struct {
-	name    string
-	input   Message
-	bytes   []byte
-	handles []zx.Handle
-}
-
-func (ex successCase) check(t *testing.T) {
-	t.Run(ex.name, func(t *testing.T) {
-		defer func() {
-			// When running tests on device, this bubbles up the error on the
-			// console launching the tests, rather than having to look at the
-			// device's kernel logs.
-			if r := recover(); r != nil {
-				t.Fatalf("panic: %s", r)
-				panic(r)
-			}
-		}()
-		var respb [zx.ChannelMaxMessageBytes]byte
-		var resph [zx.ChannelMaxMessageHandles]zx.Handle
-		nb, nh, err := MarshalNew(ex.input, respb[:], resph[:])
-		if err != nil {
-			t.Fatal(err)
-		}
-		if !bytes.Equal(ex.bytes, respb[:nb]) {
-			t.Fatalf("expected %x, got %x", ex.bytes, respb[:nb])
-		}
-		if len(ex.handles) == 0 {
-			if nh != 0 {
-				t.Fatalf("no handles expected, got %d", nh)
-			}
-		} else {
-			if !reflect.DeepEqual(ex.handles, resph[:nh]) {
-				t.Fatalf("expected %v, got %v", ex.handles, resph[:nh])
-			}
-		}
-		output := makeDefault(ex.input)
-		nbActual, nhActual, err := UnmarshalNew(respb[:nb], resph[:nh], output)
-		if err != nil {
-			t.Fatalf("unmarshal: failed: %s", err)
-		}
-		if !reflect.DeepEqual(ex.input, output) {
-			t.Fatalf("unmarshal: expected: %v, got: %v", ex.input, output)
-		}
-		if nb != nbActual {
-			t.Fatalf("unmarshal: num bytes, expected: %d, got: %d", nb, nbActual)
-		}
-		if nh != nhActual {
-			t.Fatalf("unmarshal: num handles, expected: %d, got: %d", nh, nhActual)
-		}
-	})
-}
-
 type errorCaseUnmarshal struct {
 	name      string
 	message   Message
@@ -574,7 +510,8 @@ var emptyStructSandwichWithOneInsteadOfZero = []byte{
 	0, 0, 0, // 3 bytes of padding after "world", to align to 64 bits
 }
 
-func TestAllSuccessCases(t *testing.T) {
+// TODO(FIDL-556): Convert all these manual tests to GIDL.
+func TestAllManualSuccessCases(t *testing.T) {
 	successCase{
 		name: "empty-struct-sandwich",
 		input: &TestEmptyStructSandwich{
