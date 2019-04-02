@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "cb28459e_21d93b70",
+        "filename": "src/syscall/zx/fidl/conformance/impl.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 5,
+      "author": {
+        "id": 30935
+      },
+      "writtenOn": "2019-04-02T16:27:59Z",
+      "side": 1,
+      "message": "https://github.com/golang/go/issues/13560#issuecomment-288457920\n\nwe should probably adhere to the community standards on this",
+      "range": {
+        "startLine": 5,
+        "startChar": 0,
+        "endLine": 5,
+        "endChar": 31
+      },
+      "revId": "1cc9b3c01cb95275463eef9a067f568ea143e553",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7ed0c121_5a131c9e",
+        "filename": "src/syscall/zx/fidl/fidl_test/testutil_test.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 30935
+      },
+      "writtenOn": "2019-04-02T16:27:59Z",
+      "side": 1,
+      "message": "is this worth it? i\u0027d prefer we avoided this - it\u0027s pretty uncommon and makes the test somewhat harder to read.\n\nEDIT: I see it\u0027s done in other tests in this package. I leave this to your judgement.",
+      "range": {
+        "startLine": 15,
+        "startChar": 1,
+        "endLine": 15,
+        "endChar": 20
+      },
+      "revId": "1cc9b3c01cb95275463eef9a067f568ea143e553",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6dbfe1b2_fcc83e07",
+        "filename": "src/syscall/zx/fidl/fidl_test/testutil_test.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 30935
+      },
+      "writtenOn": "2019-04-02T16:27:59Z",
+      "side": 1,
+      "message": "should this state what was observed instead?",
+      "range": {
+        "startLine": 21,
+        "startChar": 2,
+        "endLine": 21,
+        "endChar": 28
+      },
+      "revId": "1cc9b3c01cb95275463eef9a067f568ea143e553",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    }
+  ]
+}
