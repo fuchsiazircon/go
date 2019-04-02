@@ -595,7 +595,7 @@ func Fstat(fd int, stat *Stat_t) (err error) {
 }
 
 func Stat(path string, stat *Stat_t) (err error) {
-	fd, err := Open(path, O_RDONLY, 0)
+	fd, err := Open(path, O_RDONLY | O_PATH, 0)
 	if err != nil {
 		return err
 	}
