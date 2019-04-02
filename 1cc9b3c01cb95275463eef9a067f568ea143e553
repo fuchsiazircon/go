@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "8349b0e8_098c1fea",
+        "filename": "src/syscall/zx/fidl/conformance/impl.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 5,
+      "author": {
+        "id": 31168
+      },
+      "writtenOn": "2019-04-02T17:58:19Z",
+      "side": 1,
+      "message": "Hard to argue with r@! Done",
+      "parentUuid": "cb28459e_21d93b70",
+      "range": {
+        "startLine": 5,
+        "startChar": 0,
+        "endLine": 5,
+        "endChar": 31
+      },
+      "revId": "1cc9b3c01cb95275463eef9a067f568ea143e553",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "7ed0c121_5a131c9e",
         "filename": "src/syscall/zx/fidl/fidl_test/testutil_test.go",
         "patchSetId": 1
@@ -48,6 +72,30 @@
     },
     {
       "key": {
+        "uuid": "68adeae0_09bfb4c7",
+        "filename": "src/syscall/zx/fidl/fidl_test/testutil_test.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 31168
+      },
+      "writtenOn": "2019-04-02T17:58:19Z",
+      "side": 1,
+      "message": "Done -- Fixed, it\u0027s been bothering me too, and there is no reason to continue this way. Thanks for the nudge.",
+      "parentUuid": "7ed0c121_5a131c9e",
+      "range": {
+        "startLine": 15,
+        "startChar": 1,
+        "endLine": 15,
+        "endChar": 20
+      },
+      "revId": "1cc9b3c01cb95275463eef9a067f568ea143e553",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "6dbfe1b2_fcc83e07",
         "filename": "src/syscall/zx/fidl/fidl_test/testutil_test.go",
         "patchSetId": 1
@@ -68,6 +116,30 @@
       "revId": "1cc9b3c01cb95275463eef9a067f568ea143e553",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2a34299d_c506761a",
+        "filename": "src/syscall/zx/fidl/fidl_test/testutil_test.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 31168
+      },
+      "writtenOn": "2019-04-02T17:58:19Z",
+      "side": 1,
+      "message": "Sure, done.",
+      "parentUuid": "6dbfe1b2_fcc83e07",
+      "range": {
+        "startLine": 21,
+        "startChar": 2,
+        "endLine": 21,
+        "endChar": 28
+      },
+      "revId": "1cc9b3c01cb95275463eef9a067f568ea143e553",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
     }
   ]
 }
