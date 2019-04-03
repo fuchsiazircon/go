@@ -219,7 +219,7 @@ func (fd *FD) Accept() (*zxsocket.Socket, error) {
 				return nil, err
 			}
 			if obs&zx.SignalSocketPeerClosed != 0 {
-				return nil, zx.Error{Status: zx.ErrPeerClosed, Text: "zxsocket"}
+				return nil, &zx.Error{Status: zx.ErrPeerClosed, Text: "zxsocket"}
 			}
 			if obs&mxnet.MXSIO_SIGNAL_INCOMING != 0 {
 				code, err = s.Accept(0)

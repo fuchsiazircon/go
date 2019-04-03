@@ -22,7 +22,7 @@ func (d *Directory) getToken() (zx.Handle, error) {
 	if err != nil {
 		return zx.HandleInvalid, err
 	} else if zx.Status(status) != zx.ErrOk {
-		return zx.HandleInvalid, zx.Error{Status: zx.Status(status), Text: "io.directory.getToken"}
+		return zx.HandleInvalid, &zx.Error{Status: zx.Status(status), Text: "io.directory.getToken"}
 	}
 	return token, nil
 }
@@ -40,7 +40,7 @@ func (d *Directory) Close() error {
 	if status, err := d.Node.NodeInterface.Close(); err != nil {
 		return err
 	} else if zx.Status(status) != zx.ErrOk {
-		return zx.Error{Status: zx.Status(status), Text: "io.directory.Close"}
+		return &zx.Error{Status: zx.Status(status), Text: "io.directory.Close"}
 	}
 	return nil
 }
@@ -63,7 +63,7 @@ func (d *Directory) Open(pathname string, flags uint32, mode uint32) (FDIO, erro
 		return nil, err
 	} else if zx.Status(status) != zx.ErrOk {
 		((*fidl.ChannelProxy)(obj)).Close()
-		return nil, zx.Error{Status: zx.Status(status), Text: "io.directory.Open"}
+		return nil, &zx.Error{Status: zx.Status(status), Text: "io.directory.Open"}
 	}
 	return nodeFromInfo(info, obj)
 }
@@ -94,11 +94,11 @@ func (d *Directory) Link(oldpath, newpath string) error {
 	defer newparent.Close()
 	olddir, ok := oldparent.(*Directory)
 	if !ok {
-		return zx.Error{Status: zx.ErrNotSupported, Text: "io.directory.Link"}
+		return &zx.Error{Status: zx.ErrNotSupported, Text: "io.directory.Link"}
 	}
 	newdir, ok := newparent.(*Directory)
 	if !ok {
-		return zx.Error{Status: zx.ErrNotSupported, Text: "io.directory.Link"}
+		return &zx.Error{Status: zx.ErrNotSupported, Text: "io.directory.Link"}
 	}
 	token, err := newdir.getToken()
 	if err != nil {
@@ -108,7 +108,7 @@ func (d *Directory) Link(oldpath, newpath string) error {
 	if err != nil {
 		return err
 	} else if zx.Status(status) != zx.ErrOk {
-		return zx.Error{Status: zx.Status(status), Text: "io.directory.Link"}
+		return &zx.Error{Status: zx.Status(status), Text: "io.directory.Link"}
 	}
 	return nil
 }
@@ -127,11 +127,11 @@ func (d *Directory) Rename(oldpath, newpath string) error {
 	defer newf.Close()
 	olddir, ok := oldf.(*Directory)
 	if !ok {
-		return zx.Error{Status: zx.ErrNotSupported, Text: "io.directory.Rename"}
+		return &zx.Error{Status: zx.ErrNotSupported, Text: "io.directory.Rename"}
 	}
 	newdir, ok := newf.(*Directory)
 	if !ok {
-		return zx.Error{Status: zx.ErrNotSupported, Text: "io.directory.Rename"}
+		return &zx.Error{Status: zx.ErrNotSupported, Text: "io.directory.Rename"}
 	}
 	token, err := newdir.getToken()
 	if err != nil {
@@ -141,7 +141,7 @@ func (d *Directory) Rename(oldpath, newpath string) error {
 	if err != nil {
 		return err
 	} else if zx.Status(status) != zx.ErrOk {
-		return zx.Error{Status: zx.Status(status), Text: "io.directory.Rename"}
+		return &zx.Error{Status: zx.Status(status), Text: "io.directory.Rename"}
 	}
 	return nil
 }
@@ -155,12 +155,12 @@ func (d *Directory) Unlink(pathname string) error {
 	defer parent.Close()
 	parentdir, ok := parent.(*Directory)
 	if !ok {
-		return zx.Error{Status: zx.ErrNotSupported, Text: "io.directory.Unlink"}
+		return &zx.Error{Status: zx.ErrNotSupported, Text: "io.directory.Unlink"}
 	}
 	if status, err := parentdir.DirectoryInterface().Unlink(name); err != nil {
 		return err
 	} else if zx.Status(status) != zx.ErrOk {
-		return zx.Error{Status: zx.Status(status), Text: "io.directory.Unlink"}
+		return &zx.Error{Status: zx.Status(status), Text: "io.directory.Unlink"}
 	}
 	return nil
 }
@@ -173,7 +173,7 @@ func (d *Directory) ReadDirents(max uint64) ([]byte, error) {
 	if err != nil {
 		return nil, err
 	} else if zx.Status(status) != zx.ErrOk {
-		return nil, zx.Error{Status: zx.Status(status), Text: "io.file"}
+		return nil, &zx.Error{Status: zx.Status(status), Text: "io.file"}
 	}
 	return dirents, nil
 }
@@ -183,7 +183,7 @@ func (d *Directory) Rewind() error {
 	if status, err := d.DirectoryInterface().Rewind(); err != nil {
 		return err
 	} else if zx.Status(status) != zx.ErrOk {
-		return zx.Error{Status: zx.Status(status), Text: "io.directory.Unlink"}
+		return &zx.Error{Status: zx.Status(status), Text: "io.directory.Unlink"}
 	}
 	return nil
 }

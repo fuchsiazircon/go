@@ -53,19 +53,19 @@ func (f *Pipe) Close() error {
 }
 
 func (f *Pipe) Sync() error {
-	return zx.Error{Status: zx.ErrNotSupported, Text: "fdio.Pipe"}
+	return &zx.Error{Status: zx.ErrNotSupported, Text: "fdio.Pipe"}
 }
 
 func (f *Pipe) GetAttr() (io.NodeAttributes, error) {
-	return io.NodeAttributes{}, zx.Error{Status: zx.ErrNotSupported, Text: "fdio.Pipe"}
+	return io.NodeAttributes{}, &zx.Error{Status: zx.ErrNotSupported, Text: "fdio.Pipe"}
 }
 
 func (f *Pipe) SetAttr(flags uint32, attr io.NodeAttributes) error {
-	return zx.Error{Status: zx.ErrNotSupported, Text: "fdio.Pipe"}
+	return &zx.Error{Status: zx.ErrNotSupported, Text: "fdio.Pipe"}
 }
 
 func (f *Pipe) Ioctl(op uint32, max uint64, in []byte, handles []zx.Handle) ([]byte, []zx.Handle, error) {
-	return nil, nil, zx.Error{Status: zx.ErrNotSupported, Text: "fdio.Pipe"}
+	return nil, nil, &zx.Error{Status: zx.ErrNotSupported, Text: "fdio.Pipe"}
 }
 
 func (f *Pipe) Read(data []byte) (n int, err error) {
@@ -74,7 +74,7 @@ func (f *Pipe) Read(data []byte) (n int, err error) {
 		if err == nil {
 			return n, nil
 		}
-		mxerr, ok := err.(zx.Error)
+		mxerr, ok := err.(*zx.Error)
 		if !ok {
 			return n, err
 		}
@@ -93,14 +93,14 @@ func (f *Pipe) Read(data []byte) (n int, err error) {
 				return 0, zx.EOF
 			}
 			// impossible
-			return 0, zx.Error{Status: zx.ErrInternal, Text: "fdio.Pipe"}
+			return 0, &zx.Error{Status: zx.ErrInternal, Text: "fdio.Pipe"}
 		}
 		return 0, err
 	}
 }
 
 func (f *Pipe) ReadAt(data []byte, off int64) (int, error) {
-	return 0, zx.Error{Status: zx.ErrNotSupported, Text: "fdio.Pipe"}
+	return 0, &zx.Error{Status: zx.ErrNotSupported, Text: "fdio.Pipe"}
 }
 
 func (f *Pipe) Write(data []byte) (n int, err error) {
@@ -109,7 +109,7 @@ func (f *Pipe) Write(data []byte) (n int, err error) {
 		if err == nil {
 			return n, nil
 		}
-		mxerr, ok := err.(zx.Error)
+		mxerr, ok := err.(*zx.Error)
 		if !ok {
 			return n, err
 		}
@@ -128,44 +128,44 @@ func (f *Pipe) Write(data []byte) (n int, err error) {
 				return 0, zx.EPIPE
 			}
 			// impossible
-			return 0, zx.Error{Status: zx.ErrInternal, Text: "fdio.Pipe"}
+			return 0, &zx.Error{Status: zx.ErrInternal, Text: "fdio.Pipe"}
 		}
 		return 0, err
 	}
 }
 
 func (f *Pipe) WriteAt(data []byte, off int64) (int, error) {
-	return 0, zx.Error{Status: zx.ErrNotSupported, Text: "fdio.Pipe"}
+	return 0, &zx.Error{Status: zx.ErrNotSupported, Text: "fdio.Pipe"}
 }
 
 func (f *Pipe) Seek(offset int64, whence int) (int64, error) {
-	return 0, zx.Error{Status: zx.ErrNotSupported, Text: "fdio.Pipe"}
+	return 0, &zx.Error{Status: zx.ErrNotSupported, Text: "fdio.Pipe"}
 }
 
 func (f *Pipe) Truncate(length uint64) error {
-	return zx.Error{Status: zx.ErrNotSupported, Text: "fdio.Pipe"}
+	return &zx.Error{Status: zx.ErrNotSupported, Text: "fdio.Pipe"}
 }
 
 func (f *Pipe) Open(path string, flags uint32, mode uint32) (FDIO, error) {
-	return nil, zx.Error{Status: zx.ErrNotSupported, Text: "fdio.Pipe"}
+	return nil, &zx.Error{Status: zx.ErrNotSupported, Text: "fdio.Pipe"}
 }
 
 func (f *Pipe) Link(oldpath, newpath string) error {
-	return zx.Error{Status: zx.ErrNotSupported, Text: "fdio.Pipe"}
+	return &zx.Error{Status: zx.ErrNotSupported, Text: "fdio.Pipe"}
 }
 
 func (f *Pipe) Rename(oldpath, newpath string) error {
-	return zx.Error{Status: zx.ErrNotSupported, Text: "fdio.Pipe"}
+	return &zx.Error{Status: zx.ErrNotSupported, Text: "fdio.Pipe"}
 }
 
 func (f *Pipe) Unlink(path string) error {
-	return zx.Error{Status: zx.ErrNotSupported, Text: "fdio.Pipe"}
+	return &zx.Error{Status: zx.ErrNotSupported, Text: "fdio.Pipe"}
 }
 
 func (f *Pipe) ReadDirents(max uint64) ([]byte, error) {
-	return nil, zx.Error{Status: zx.ErrNotSupported, Text: "fdio.Pipe"}
+	return nil, &zx.Error{Status: zx.ErrNotSupported, Text: "fdio.Pipe"}
 }
 
 func (f *Pipe) Rewind() error {
-	return zx.Error{Status: zx.ErrNotSupported, Text: "fdio.Pipe"}
+	return &zx.Error{Status: zx.ErrNotSupported, Text: "fdio.Pipe"}
 }

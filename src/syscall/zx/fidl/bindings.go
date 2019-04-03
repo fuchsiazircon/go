@@ -86,7 +86,7 @@ func (b *Binding) Init(errHandler func(error)) error {
 			b.state = idle
 		}()
 		if s != zx.ErrOk {
-			b.errHandler(zx.Error{Status: s})
+			b.errHandler(&zx.Error{Status: s})
 			return dispatch.WaitFinished
 		}
 		if sigs.Observed&zx.SignalChannelReadable != 0 {
@@ -102,7 +102,7 @@ func (b *Binding) Init(errHandler func(error)) error {
 			}
 			return dispatch.WaitAgain
 		}
-		b.errHandler(zx.Error{Status: zx.ErrPeerClosed})
+		b.errHandler(&zx.Error{Status: zx.ErrPeerClosed})
 		return dispatch.WaitFinished
 	}
 
@@ -138,7 +138,7 @@ func (b *Binding) dispatch() (shouldWait bool, err error) {
 
 	nb, nh, err := b.Channel.Read(respb, resph, 0)
 	if err != nil {
-		zxErr, ok := err.(zx.Error)
+		zxErr, ok := err.(*zx.Error)
 		if ok && zxErr.Status == zx.ErrShouldWait {
 			return true, nil
 		}
@@ -198,7 +198,7 @@ func (b *Binding) Close() error {
 // called with the binding's mutex set.
 func (b *Binding) close() error {
 	if err := d.CancelWait(*b.id); err != nil {
-		zxErr, ok := err.(zx.Error)
+		zxErr, ok := err.(*zx.Error)
 		// If it just says that the ID isn't found, there are cases where this is
 		// a reasonable error (particularly when we're in the middle of handling
 		// a signal from the dispatcher).

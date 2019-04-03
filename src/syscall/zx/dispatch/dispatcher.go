@@ -113,7 +113,7 @@ func (d *Dispatcher) BeginWait(h zx.Handle, t zx.Signals, f WaitFlags, c Handler
 
 	// If we've shut down, just notify that we're in a bad state.
 	if d.shutdown {
-		return 0, zx.Error{Status: zx.ErrBadState}
+		return 0, &zx.Error{Status: zx.ErrBadState}
 	}
 
 	// Register the wait.
@@ -143,14 +143,14 @@ func (d *Dispatcher) CancelWait(id WaitID) error {
 	// Look up the wait context.
 	wc := d.objects[id]
 	if wc == nil {
-		return zx.Error{Status: zx.ErrNotFound}
+		return &zx.Error{Status: zx.ErrNotFound}
 	}
 
 	// If we're currently handling it, it's not being waited on, so there's nothing
 	// to cancel.
 	_, ok := d.handling[id]
 	if ok {
-		return zx.Error{Status: zx.ErrNotFound}
+		return &zx.Error{Status: zx.ErrNotFound}
 	}
 
 	// Deregister no matter what here. Due to stack semantics of defer, this will always
@@ -181,7 +181,7 @@ func (d *Dispatcher) dispatch(id WaitID, wc *waitContext, signals *zx.PacketSign
 
 		// If we fail to re-arm, notify the handler of what happened.
 		if err != nil {
-			zxErr := err.(zx.Error)
+			zxErr := err.(*zx.Error)
 			result = wc.callback(d, zxErr.Status, nil)
 			assertWaitResult(result, zxErr.Status)
 		}

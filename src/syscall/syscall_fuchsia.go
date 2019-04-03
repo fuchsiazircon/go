@@ -47,9 +47,9 @@ const (
 )
 
 const (
-	O_RDONLY   = 0x0
-	O_WRONLY   = 0x1
-	O_RDWR     = 0x2
+	O_RDONLY = 0x0
+	O_WRONLY = 0x1
+	O_RDWR   = 0x2
 
 	// Flags which align with ZXIO_FS_*
 	O_ADMIN     = FsRightAdmin
@@ -383,7 +383,7 @@ func init() {
 		case fdio.HandleTypeRemote, fdio.HandleTypeSocket, fdio.HandleTypeLogger, fdio.HandleTypeFileDescriptor:
 			info, err := zx.StdioHandles[i].GetInfoHandleBasic()
 			if err != nil {
-				println("syscall: GetInfoHandleBasic failed", err);
+				println("syscall: GetInfoHandleBasic failed", err)
 				return nil, EINVAL
 			}
 			switch info.Type {
@@ -446,7 +446,7 @@ func Seek(fd int, offset int64, whence int) (off int64, err error) {
 	fdsMu.Unlock()
 	off, err = f.Seek(offset, whence)
 	if err != nil {
-		if status, isStatus := err.(zx.Error); isStatus {
+		if status, isStatus := err.(*zx.Error); isStatus {
 			if status.Status == zx.ErrNotSupported {
 				if _, isPipe := f.(*fdio.Pipe); isPipe {
 					return off, ESPIPE
@@ -495,13 +495,13 @@ func OpenPath(p string, flags int, mode uint32) (f fdio.FDIO, err error) {
 }
 
 func preprocessFlags(flags uint32, mode uint32) uint32 {
-	flagsIncompatibleWithDirectory := (flags & FsRightWritable != 0) || (flags & FsFlagCreate != 0)
+	flagsIncompatibleWithDirectory := (flags&FsRightWritable != 0) || (flags&FsFlagCreate != 0)
 	// Special allowance for Mkdir
-	if (flags == FsFlagCreate | FsFlagExclusive | FsRightReadable | FsRightWritable) &&
-			(mode & S_IFDIR != 0) {
+	if (flags == FsFlagCreate|FsFlagExclusive|FsRightReadable|FsRightWritable) &&
+		(mode&S_IFDIR != 0) {
 		flagsIncompatibleWithDirectory = false
 	}
-	if (flags & FsFlagDirectory) == 0 && flagsIncompatibleWithDirectory {
+	if (flags&FsFlagDirectory) == 0 && flagsIncompatibleWithDirectory {
 		flags |= FsFlagNotDirectory
 	}
 	return flags
@@ -595,7 +595,7 @@ func Fstat(fd int, stat *Stat_t) (err error) {
 }
 
 func Stat(path string, stat *Stat_t) (err error) {
-	fd, err := Open(path, O_RDONLY | O_PATH, 0)
+	fd, err := Open(path, O_RDONLY|O_PATH, 0)
 	if err != nil {
 		return err
 	}
