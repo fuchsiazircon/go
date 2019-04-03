@@ -588,7 +588,7 @@ type Error struct {
 	Text   string
 }
 
-func (e Error) Error() string {
+func (e *Error) Error() string {
 	if e.Text == "" {
 		return "zx.Status: " + e.Status.String()
 	}
