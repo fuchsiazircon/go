@@ -17,7 +17,7 @@ func nodeFromInfo(info *io.NodeInfo, node *io.NodeInterface) (result FDIO, err e
 		if err = ((*fidl.ChannelProxy)(node)).Channel.Close(); err != nil {
 			return nil, err
 		}
-		return nil, zx.Error{Status: zx.ErrNotSupported, Text: "io.node"}
+		return nil, &zx.Error{Status: zx.ErrNotSupported, Text: "io.node"}
 	}
 	switch info.NodeInfoTag {
 	case io.NodeInfoService:
@@ -52,7 +52,7 @@ func nodeFromInfo(info *io.NodeInfo, node *io.NodeInterface) (result FDIO, err e
 		if err = ((*fidl.ChannelProxy)(node)).Channel.Close(); err != nil {
 			return nil, err
 		}
-		return nil, zx.Error{Status: zx.ErrNotSupported, Text: "io.node"}
+		return nil, &zx.Error{Status: zx.ErrNotSupported, Text: "io.node"}
 	}
 	return result, nil
 }
@@ -95,7 +95,7 @@ func (n *Node) Clone() (FDIO, error) {
 		return nil, err
 	} else if zx.Status(status) != zx.ErrOk {
 		((*fidl.ChannelProxy)(newNode)).Close()
-		return nil, zx.Error{Status: zx.Status(status), Text: "io.node"}
+		return nil, &zx.Error{Status: zx.Status(status), Text: "io.node"}
 	}
 	return nodeFromInfo(info, newNode)
 }
@@ -106,7 +106,7 @@ func (n *Node) Close() error {
 	if status, err := n.NodeInterface.Close(); err != nil {
 		return err
 	} else if zx.Status(status) != zx.ErrOk {
-		return zx.Error{Status: zx.Status(status), Text: "io.node"}
+		return &zx.Error{Status: zx.Status(status), Text: "io.node"}
 	}
 	return nil
 }
@@ -116,7 +116,7 @@ func (n *Node) Sync() error {
 	if status, err := n.NodeInterface.Sync(); err != nil {
 		return err
 	} else if zx.Status(status) != zx.ErrOk {
-		return zx.Error{Status: zx.Status(status), Text: "io.node"}
+		return &zx.Error{Status: zx.Status(status), Text: "io.node"}
 	}
 	return nil
 }
@@ -127,7 +127,7 @@ func (n *Node) GetAttr() (io.NodeAttributes, error) {
 	if err != nil {
 		return io.NodeAttributes{}, err
 	} else if zx.Status(status) != zx.ErrOk {
-		return io.NodeAttributes{}, zx.Error{Status: zx.Status(status), Text: "io.node"}
+		return io.NodeAttributes{}, &zx.Error{Status: zx.Status(status), Text: "io.node"}
 	}
 	return attrs, nil
 }
@@ -137,7 +137,7 @@ func (n *Node) SetAttr(flags uint32, attr io.NodeAttributes) error {
 	if status, err := n.NodeInterface.SetAttr(flags, attr); err != nil {
 		return err
 	} else if zx.Status(status) != zx.ErrOk {
-		return zx.Error{Status: zx.Status(status), Text: "io.node"}
+		return &zx.Error{Status: zx.Status(status), Text: "io.node"}
 	}
 	return nil
 }
@@ -148,67 +148,67 @@ func (n *Node) Ioctl(op uint32, max uint64, in []byte, handles []zx.Handle) ([]b
 	if err != nil {
 		return nil, nil, err
 	} else if zx.Status(status) != zx.ErrOk {
-		return nil, nil, zx.Error{Status: zx.Status(status), Text: "io.node"}
+		return nil, nil, &zx.Error{Status: zx.Status(status), Text: "io.node"}
 	}
 	return b, h, nil
 }
 
 // Read implements FDIO for Node.
 func (n *Node) Read(data []byte) (int, error) {
-	return 0, zx.Error{Status: zx.ErrNotSupported, Text: "io.node"}
+	return 0, &zx.Error{Status: zx.ErrNotSupported, Text: "io.node"}
 }
 
 // ReadAt implements FDIO for Node.
 func (n *Node) ReadAt(data []byte, off int64) (int, error) {
-	return 0, zx.Error{Status: zx.ErrNotSupported, Text: "io.node"}
+	return 0, &zx.Error{Status: zx.ErrNotSupported, Text: "io.node"}
 }
 
 // Write implements FDIO for Node.
 func (n *Node) Write(data []byte) (int, error) {
-	return 0, zx.Error{Status: zx.ErrNotSupported, Text: "io.node"}
+	return 0, &zx.Error{Status: zx.ErrNotSupported, Text: "io.node"}
 }
 
 // WriteAt implements FDIO for Node.
 func (n *Node) WriteAt(data []byte, off int64) (int, error) {
-	return 0, zx.Error{Status: zx.ErrNotSupported, Text: "io.node"}
+	return 0, &zx.Error{Status: zx.ErrNotSupported, Text: "io.node"}
 }
 
 // Seek implements FDIO for Node.
 func (n *Node) Seek(offset int64, whence int) (int64, error) {
-	return 0, zx.Error{Status: zx.ErrNotSupported, Text: "io.node"}
+	return 0, &zx.Error{Status: zx.ErrNotSupported, Text: "io.node"}
 }
 
 // Truncate implements FDIO for Node.
 func (n *Node) Truncate(length uint64) error {
-	return zx.Error{Status: zx.ErrNotSupported, Text: "io.node"}
+	return &zx.Error{Status: zx.ErrNotSupported, Text: "io.node"}
 }
 
 // Open implements FDIO for Node.
 func (n *Node) Open(path string, flags uint32, mode uint32) (FDIO, error) {
-	return nil, zx.Error{Status: zx.ErrNotSupported, Text: "io.node"}
+	return nil, &zx.Error{Status: zx.ErrNotSupported, Text: "io.node"}
 }
 
 // Link implements FDIO for Node.
 func (n *Node) Link(oldpath, newpath string) error {
-	return zx.Error{Status: zx.ErrNotSupported, Text: "io.node"}
+	return &zx.Error{Status: zx.ErrNotSupported, Text: "io.node"}
 }
 
 // Rename implements FDIO for Node.
 func (n *Node) Rename(oldpath, newpath string) error {
-	return zx.Error{Status: zx.ErrNotSupported, Text: "io.node"}
+	return &zx.Error{Status: zx.ErrNotSupported, Text: "io.node"}
 }
 
 // Unlink implements FDIO for Node.
 func (n *Node) Unlink(path string) error {
-	return zx.Error{Status: zx.ErrNotSupported, Text: "io.node"}
+	return &zx.Error{Status: zx.ErrNotSupported, Text: "io.node"}
 }
 
 // ReadDirents implements FDIO for Node.
 func (n *Node) ReadDirents(max uint64) ([]byte, error) {
-	return nil, zx.Error{Status: zx.ErrNotSupported, Text: "io.node"}
+	return nil, &zx.Error{Status: zx.ErrNotSupported, Text: "io.node"}
 }
 
 // Rewind implements FDIO for Node.
 func (n *Node) Rewind() error {
-	return zx.Error{Status: zx.ErrNotSupported, Text: "io.node"}
+	return &zx.Error{Status: zx.ErrNotSupported, Text: "io.node"}
 }

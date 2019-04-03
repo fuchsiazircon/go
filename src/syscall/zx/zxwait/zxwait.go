@@ -30,7 +30,7 @@ func Wait(handle zx.Handle, signals zx.Signals, timeout zx.Time) (observed zx.Si
 	// TODO: support finite timeouts.
 	if timeout != zx.TimensecInfinite {
 		if status := zx.Sys_object_wait_one(handle, signals, timeout, &observed); status != zx.ErrOk {
-			return observed, zx.Error{Status: status, Text: "zxwait.Wait"}
+			return observed, &zx.Error{Status: status, Text: "zxwait.Wait"}
 		}
 		return observed, nil
 	}
