@@ -24,7 +24,7 @@ func NewNS() *NS {
 
 func NewNSFromMap(m map[string]zx.Handle) (*NS, error) {
 	if m == nil {
-		return nil, zx.Error{Status: zx.ErrInvalidArgs, Text: "namespace.NewFromNSMAP"}
+		return nil, &zx.Error{Status: zx.ErrInvalidArgs, Text: "namespace.NewFromNSMAP"}
 	}
 	ns := &NS{m: make(map[string]zx.Handle)}
 	for k, v := range m {
@@ -42,7 +42,7 @@ func (ns *NS) Bind(p string, h zx.Handle) {
 func (ns *NS) Connect(p string, h zx.Handle) error {
 	if p[0] != '/' {
 		h.Close()
-		return zx.Error{Status: zx.ErrNotFound, Text: "namespace.Connect"}
+		return &zx.Error{Status: zx.ErrNotFound, Text: "namespace.Connect"}
 	}
 	node := p
 	for {
@@ -60,7 +60,7 @@ func (ns *NS) Connect(p string, h zx.Handle) error {
 		node = pathDir(node)
 	}
 	h.Close()
-	return zx.Error{Status: zx.ErrNotFound, Text: "namespace.Connect"}
+	return &zx.Error{Status: zx.ErrNotFound, Text: "namespace.Connect"}
 }
 
 func (ns *NS) OpenRoot() (FDIO, error) {
@@ -69,7 +69,7 @@ func (ns *NS) OpenRoot() (FDIO, error) {
 	defer ns.mu.Unlock()
 	for path, h := range ns.m {
 		if path == "" || path[0] != '/' {
-			return nil, zx.Error{Status: zx.ErrBadPath, Text: "fdio.OpenRoot"}
+			return nil, &zx.Error{Status: zx.ErrBadPath, Text: "fdio.OpenRoot"}
 		}
 		vn := root
 		path = path[1:]
@@ -79,7 +79,7 @@ func (ns *NS) OpenRoot() (FDIO, error) {
 			path = remaining
 		}
 		if vn.remote.IsValid() {
-			return nil, zx.Error{Status: zx.ErrAlreadyExists, Text: "fdio.OpenRoot"}
+			return nil, &zx.Error{Status: zx.ErrAlreadyExists, Text: "fdio.OpenRoot"}
 		}
 		obj := (*io.NodeInterface)(&fidl.ChannelProxy{Channel: zx.Channel(h)})
 		vn.remote = Directory{Node: Node{obj}}
@@ -131,7 +131,7 @@ func (d *dir) Handles() []zx.Handle {
 // Clone makes a clone of the dir, if possible.
 func (d *dir) Clone() (FDIO, error) {
 	if !d.vn.remote.IsValid() {
-		return nil, zx.Error{Status: zx.ErrNotSupported, Text: "fdio.ns.dir"}
+		return nil, &zx.Error{Status: zx.ErrNotSupported, Text: "fdio.ns.dir"}
 	}
 	return d.vn.remote.Clone()
 }
@@ -146,7 +146,7 @@ func (d *dir) Close() error {
 
 // Sync implements FDIO for dir.
 func (d *dir) Sync() error {
-	return zx.Error{Status: zx.ErrNotSupported, Text: "fdio.ns.dir"}
+	return &zx.Error{Status: zx.ErrNotSupported, Text: "fdio.ns.dir"}
 }
 
 // GetAttr implements FDIO for dir.
@@ -160,37 +160,37 @@ func (d *dir) GetAttr() (io.NodeAttributes, error) {
 
 // SetAttr implements FDIO for dir.
 func (d *dir) SetAttr(flags uint32, attr io.NodeAttributes) error {
-	return zx.Error{Status: zx.ErrNotSupported, Text: "fdio.ns.dir"}
+	return &zx.Error{Status: zx.ErrNotSupported, Text: "fdio.ns.dir"}
 }
 
 // Ioctl implements FDIO for dir.
 func (d *dir) Ioctl(op uint32, max uint64, in []byte, handles []zx.Handle) ([]byte, []zx.Handle, error) {
-	return nil, nil, zx.Error{Status: zx.ErrNotSupported, Text: "fdio.ns.dir"}
+	return nil, nil, &zx.Error{Status: zx.ErrNotSupported, Text: "fdio.ns.dir"}
 }
 
 func (d *dir) Read(data []byte) (int, error) {
-	return 0, zx.Error{Status: zx.ErrNotSupported, Text: "fdio.dir"}
+	return 0, &zx.Error{Status: zx.ErrNotSupported, Text: "fdio.dir"}
 }
 
 func (d *dir) ReadAt(data []byte, off int64) (int, error) {
-	return 0, zx.Error{Status: zx.ErrNotSupported, Text: "fdio.dir"}
+	return 0, &zx.Error{Status: zx.ErrNotSupported, Text: "fdio.dir"}
 }
 
 func (d *dir) Write(data []byte) (n int, err error) {
-	return 0, zx.Error{Status: zx.ErrNotSupported, Text: "fdio.dir"}
+	return 0, &zx.Error{Status: zx.ErrNotSupported, Text: "fdio.dir"}
 }
 
 func (d *dir) WriteAt(data []byte, off int64) (int, error) {
-	return 0, zx.Error{Status: zx.ErrNotSupported, Text: "fdio.dir"}
+	return 0, &zx.Error{Status: zx.ErrNotSupported, Text: "fdio.dir"}
 }
 
 func (d *dir) Seek(offset int64, whence int) (int64, error) {
-	return 0, zx.Error{Status: zx.ErrNotSupported, Text: "fdio.dir"}
+	return 0, &zx.Error{Status: zx.ErrNotSupported, Text: "fdio.dir"}
 }
 
 // Truncate implements FDIO for dir.
 func (d *dir) Truncate(length uint64) error {
-	return zx.Error{Status: zx.ErrNotSupported, Text: "fdio.ns.dir"}
+	return &zx.Error{Status: zx.ErrNotSupported, Text: "fdio.ns.dir"}
 }
 
 func (d *dir) getVnode(path string) (vn *vnode, rpath string, isRemote bool, err error) {
@@ -212,7 +212,7 @@ func (d *dir) getVnode(path string) (vn *vnode, rpath string, isRemote bool, err
 		name, remaining := pathSplitForward(path)
 
 		if name == "" {
-			return nil, "", false, zx.Error{Status: zx.ErrBadPath, Text: path}
+			return nil, "", false, &zx.Error{Status: zx.ErrBadPath, Text: path}
 		}
 
 		child := vn.getChild(name)
@@ -260,7 +260,7 @@ func (d *dir) getVnode(path string) (vn *vnode, rpath string, isRemote bool, err
 
 		// There is no remote file system to resolve the path against,
 		// which means we failed to find what we were looking for.
-		return nil, "", false, zx.Error{Status: zx.ErrNotFound, Text: originalPath}
+		return nil, "", false, &zx.Error{Status: zx.ErrNotFound, Text: originalPath}
 	}
 }
 
@@ -302,11 +302,11 @@ func (d *dir) Link(oldpath, newpath string) error {
 	defer newparent.Close()
 	olddir, ok := oldparent.(*Directory)
 	if !ok {
-		return zx.Error{Status: zx.ErrNotSupported, Text: "fdio.ns.dir"}
+		return &zx.Error{Status: zx.ErrNotSupported, Text: "fdio.ns.dir"}
 	}
 	newdir, ok := newparent.(*Directory)
 	if !ok {
-		return zx.Error{Status: zx.ErrNotSupported, Text: "fdio.ns.dir"}
+		return &zx.Error{Status: zx.ErrNotSupported, Text: "fdio.ns.dir"}
 	}
 	token, err := newdir.getToken()
 	if err != nil {
@@ -316,7 +316,7 @@ func (d *dir) Link(oldpath, newpath string) error {
 	if err != nil {
 		return err
 	} else if zx.Status(status) != zx.ErrOk {
-		return zx.Error{Status: zx.Status(status), Text: "fdio.ns.dir"}
+		return &zx.Error{Status: zx.Status(status), Text: "fdio.ns.dir"}
 	}
 	return nil
 }
@@ -335,11 +335,11 @@ func (d *dir) Rename(oldpath, newpath string) error {
 	defer newf.Close()
 	olddir, ok := oldf.(*Directory)
 	if !ok {
-		return zx.Error{Status: zx.ErrNotSupported, Text: "fdio.ns.dir"}
+		return &zx.Error{Status: zx.ErrNotSupported, Text: "fdio.ns.dir"}
 	}
 	newdir, ok := newf.(*Directory)
 	if !ok {
-		return zx.Error{Status: zx.ErrNotSupported, Text: "fdio.ns.dir"}
+		return &zx.Error{Status: zx.ErrNotSupported, Text: "fdio.ns.dir"}
 	}
 	token, err := newdir.getToken()
 	if err != nil {
@@ -349,7 +349,7 @@ func (d *dir) Rename(oldpath, newpath string) error {
 	if err != nil {
 		return err
 	} else if zx.Status(status) != zx.ErrOk {
-		return zx.Error{Status: zx.Status(status), Text: "fdio.ns.dir"}
+		return &zx.Error{Status: zx.Status(status), Text: "fdio.ns.dir"}
 	}
 	return nil
 }
@@ -363,22 +363,22 @@ func (d *dir) Unlink(pathname string) error {
 	defer parent.Close()
 	parentdir, ok := parent.(*Directory)
 	if !ok {
-		return zx.Error{Status: zx.ErrNotSupported, Text: "fdio.ns.dir"}
+		return &zx.Error{Status: zx.ErrNotSupported, Text: "fdio.ns.dir"}
 	}
 	if status, err := parentdir.DirectoryInterface().Unlink(name); err != nil {
 		return err
 	} else if zx.Status(status) != zx.ErrOk {
-		return zx.Error{Status: zx.Status(status), Text: "fdio.ns.dir"}
+		return &zx.Error{Status: zx.Status(status), Text: "fdio.ns.dir"}
 	}
 	return nil
 }
 
 // ReadDirents implements FDIO for dir.
 func (d *dir) ReadDirents(max uint64) ([]byte, error) {
-	return nil, zx.Error{Status: zx.ErrNotSupported, Text: "fdio.ns.dir"}
+	return nil, &zx.Error{Status: zx.ErrNotSupported, Text: "fdio.ns.dir"}
 }
 
 // Rewind implements FDIO for dir.
 func (d *dir) Rewind() error {
-	return zx.Error{Status: zx.ErrNotSupported, Text: "fdio.ns.dir"}
+	return &zx.Error{Status: zx.ErrNotSupported, Text: "fdio.ns.dir"}
 }

@@ -36,7 +36,7 @@ func (f *VMOFile) Handles() []zx.Handle {
 }
 
 func (f *VMOFile) Clone() (FDIO, error) {
-	return nil, zx.Error{Status: zx.ErrNotSupported, Text: "fdio.VMOFile"}
+	return nil, &zx.Error{Status: zx.ErrNotSupported, Text: "fdio.VMOFile"}
 }
 
 func (f *VMOFile) Close() error {
@@ -48,7 +48,7 @@ func (f *VMOFile) Close() error {
 }
 
 func (f *VMOFile) Sync() error {
-	return zx.Error{Status: zx.ErrNotSupported, Text: "fdio.VMOFile"}
+	return &zx.Error{Status: zx.ErrNotSupported, Text: "fdio.VMOFile"}
 }
 
 func (f *VMOFile) GetAttr() (io.NodeAttributes, error) {
@@ -60,11 +60,11 @@ func (f *VMOFile) GetAttr() (io.NodeAttributes, error) {
 }
 
 func (f *VMOFile) SetAttr(flags uint32, attr io.NodeAttributes) error {
-	return zx.Error{Status: zx.ErrNotSupported, Text: "fdio.VMOFile"}
+	return &zx.Error{Status: zx.ErrNotSupported, Text: "fdio.VMOFile"}
 }
 
 func (f *VMOFile) Ioctl(op uint32, max uint64, in []byte, handles []zx.Handle) ([]byte, []zx.Handle, error) {
-	return nil, nil, zx.Error{Status: zx.ErrNotSupported, Text: "fdio.VMOFile"}
+	return nil, nil, &zx.Error{Status: zx.ErrNotSupported, Text: "fdio.VMOFile"}
 }
 
 func (f *VMOFile) Read(data []byte) (n int, err error) {
@@ -85,7 +85,7 @@ func (f *VMOFile) Read(data []byte) (n int, err error) {
 
 func (f *VMOFile) ReadAt(data []byte, off int64) (n int, err error) {
 	if off < 0 {
-		return 0, zx.Error{Status: zx.ErrInvalidArgs, Text: "fdio.VMOFile.ReadAt"}
+		return 0, &zx.Error{Status: zx.ErrInvalidArgs, Text: "fdio.VMOFile.ReadAt"}
 	}
 	if off >= f.end {
 		return 0, zx.EOF
@@ -107,11 +107,11 @@ func (f *VMOFile) ReadAt(data []byte, off int64) (n int, err error) {
 }
 
 func (f *VMOFile) Write(data []byte) (int, error) {
-	return 0, zx.Error{Status: zx.ErrNotSupported, Text: "fdio.VMOFile"}
+	return 0, &zx.Error{Status: zx.ErrNotSupported, Text: "fdio.VMOFile"}
 }
 
 func (f *VMOFile) WriteAt(data []byte, off int64) (int, error) {
-	return 0, zx.Error{Status: zx.ErrNotSupported, Text: "fdio.VMOFile"}
+	return 0, &zx.Error{Status: zx.ErrNotSupported, Text: "fdio.VMOFile"}
 }
 
 func (f *VMOFile) Seek(offset int64, whence int) (int64, error) {
@@ -126,36 +126,36 @@ func (f *VMOFile) Seek(offset int64, whence int) (int64, error) {
 	}
 
 	if at > f.end-f.off {
-		return 0, zx.Error{Status: zx.ErrOutOfRange, Text: "fdio.VMOFile"}
+		return 0, &zx.Error{Status: zx.ErrOutOfRange, Text: "fdio.VMOFile"}
 	}
 	f.at = f.off + at
 	return at, nil
 }
 
 func (f *VMOFile) Truncate(length uint64) error {
-	return zx.Error{Status: zx.ErrNotSupported, Text: "fdio.VMOFile"}
+	return &zx.Error{Status: zx.ErrNotSupported, Text: "fdio.VMOFile"}
 }
 
 func (f *VMOFile) Open(path string, flags uint32, mode uint32) (FDIO, error) {
-	return nil, zx.Error{Status: zx.ErrNotSupported, Text: "fdio.VMOFile"}
+	return nil, &zx.Error{Status: zx.ErrNotSupported, Text: "fdio.VMOFile"}
 }
 
 func (f *VMOFile) Link(oldpath, newpath string) error {
-	return zx.Error{Status: zx.ErrNotSupported, Text: "fdio.VMOFile"}
+	return &zx.Error{Status: zx.ErrNotSupported, Text: "fdio.VMOFile"}
 }
 
 func (f *VMOFile) Rename(oldpath, newpath string) error {
-	return zx.Error{Status: zx.ErrNotSupported, Text: "fdio.VMOFile"}
+	return &zx.Error{Status: zx.ErrNotSupported, Text: "fdio.VMOFile"}
 }
 
 func (f *VMOFile) Unlink(path string) error {
-	return zx.Error{Status: zx.ErrNotSupported, Text: "fdio.VMOFile"}
+	return &zx.Error{Status: zx.ErrNotSupported, Text: "fdio.VMOFile"}
 }
 
 func (f *VMOFile) ReadDirents(max uint64) ([]byte, error) {
-	return nil, zx.Error{Status: zx.ErrNotSupported, Text: "fdio.VMOFile"}
+	return nil, &zx.Error{Status: zx.ErrNotSupported, Text: "fdio.VMOFile"}
 }
 
 func (f *VMOFile) Rewind() error {
-	return zx.Error{Status: zx.ErrNotSupported, Text: "fdio.VMOFile"}
+	return &zx.Error{Status: zx.ErrNotSupported, Text: "fdio.VMOFile"}
 }

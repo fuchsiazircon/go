@@ -14,7 +14,7 @@ import (
 func isExist(err error) bool {
 	err = underlyingError(err)
 	switch err := err.(type) {
-	case zx.Error:
+	case *zx.Error:
 		return err.Status == zx.ErrAlreadyExists
 	}
 	return err == syscall.EEXIST || err == syscall.ENOTEMPTY || err == ErrExist
@@ -23,7 +23,7 @@ func isExist(err error) bool {
 func isNotExist(err error) bool {
 	err = underlyingError(err)
 	switch err := err.(type) {
-	case zx.Error:
+	case *zx.Error:
 		return err.Status == zx.ErrNotFound
 	}
 	return err == syscall.ENOENT || err == ErrNotExist
@@ -32,19 +32,19 @@ func isNotExist(err error) bool {
 func isPermission(err error) bool {
 	err = underlyingError(err)
 	switch err := err.(type) {
-	case zx.Error:
+	case *zx.Error:
 		return err.Status == zx.ErrAccessDenied
 	}
 	return err == syscall.EACCES || err == syscall.EPERM || err == ErrPermission
 }
 
 func wrapSyscallError(name string, err error) error {
-	if zerr, ok := err.(zx.Error); ok {
+	if err, ok := err.(*zx.Error); ok {
 		text := name
-		if zerr.Text != "" {
-			text = text + ": " + zerr.Text
+		if err.Text != "" {
+			text += ": " + err.Text
 		}
-		err = zx.Error{Status: zerr.Status, Text: zerr.Text}
+		return &zx.Error{Status: err.Status, Text: text}
 	}
 	return err
 }

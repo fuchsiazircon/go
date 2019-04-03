@@ -15,12 +15,12 @@ func ServiceConnect(svcpath string, h zx.Handle) error {
 		return ns.Connect(svcpath, h)
 	}
 	h.Close()
-	return zx.Error{Status: zx.ErrNotFound, Text: "fdio.ServiceConnect"}
+	return &zx.Error{Status: zx.ErrNotFound, Text: "fdio.ServiceConnect"}
 }
 
 func ServiceConnectAt(dir zx.Handle, path string, h zx.Handle) error {
 	if !dir.IsValid() || !h.IsValid() {
-		return zx.Error{Status: zx.ErrInvalidArgs, Text: "fdio.ServiceConnectAt"}
+		return &zx.Error{Status: zx.ErrInvalidArgs, Text: "fdio.ServiceConnectAt"}
 	}
 	// Open the path on the remote.
 	iface := (*io.DirectoryInterface)(&fidl.ChannelProxy{Channel: zx.Channel(dir)})

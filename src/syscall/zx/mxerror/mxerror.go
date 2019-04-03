@@ -15,7 +15,7 @@ func Status(err error) zx.Status {
 	if err == nil {
 		return zx.ErrOk
 	}
-	if s, hasStatus := err.(zx.Error); hasStatus {
+	if s, hasStatus := err.(*zx.Error); hasStatus {
 		return s.Status
 	}
 	return zx.ErrInternal

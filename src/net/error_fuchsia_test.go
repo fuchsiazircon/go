@@ -20,7 +20,7 @@ var (
 )
 
 func isPlatformError(err error) bool {
-	_, ok := err.(zx.Error)
+	_, ok := err.(*zx.Error)
 	return ok
 }
 

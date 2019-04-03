@@ -58,7 +58,7 @@ func (f *File) read(data []byte, off int64) (int, error) {
 		if err != nil {
 			return ptr, err
 		} else if zx.Status(status) != zx.ErrOk {
-			return ptr, zx.Error{Status: zx.Status(status), Text: "io.file"}
+			return ptr, &zx.Error{Status: zx.Status(status), Text: "io.file"}
 		}
 		if len(out) == 0 {
 			return ptr, nil
@@ -108,12 +108,12 @@ func (f *File) write(data []byte, off int64) (int, error) {
 		if err != nil {
 			return ptr, err
 		} else if zx.Status(status) != zx.ErrOk {
-			return ptr, zx.Error{Status: zx.Status(status), Text: "io.file"}
+			return ptr, &zx.Error{Status: zx.Status(status), Text: "io.file"}
 		}
 		ptr += int(written)
 		// Error on a short write.
 		if int(written) < bytesToWrite {
-			return ptr, zx.Error{Status: zx.ErrIO, Text: "io.file"}
+			return ptr, &zx.Error{Status: zx.ErrIO, Text: "io.file"}
 		}
 	}
 	return ptr, nil
@@ -135,7 +135,7 @@ func (f *File) Seek(offset int64, whence int) (int64, error) {
 	if err != nil {
 		return -1, err
 	} else if zx.Status(status) != zx.ErrOk {
-		return -1, zx.Error{Status: zx.Status(status), Text: "io.file"}
+		return -1, &zx.Error{Status: zx.Status(status), Text: "io.file"}
 	}
 	return int64(off), nil
 }
@@ -146,7 +146,7 @@ func (f *File) Truncate(length uint64) error {
 	if err != nil {
 		return err
 	} else if zx.Status(status) != zx.ErrOk {
-		return zx.Error{Status: zx.Status(status), Text: "io.file"}
+		return &zx.Error{Status: zx.Status(status), Text: "io.file"}
 	}
 	return nil
 }
