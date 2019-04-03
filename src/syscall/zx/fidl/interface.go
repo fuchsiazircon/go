@@ -127,7 +127,7 @@ func (p *ChannelProxy) RecvNew(ordinal uint32, resp Message, gen_ordinal ...uint
 	}
 	// If it is closed and not readable, let's just report that and stop here.
 	if (sigs&zx.SignalChannelPeerClosed) != 0 && (sigs&zx.SignalChannelReadable) == 0 {
-		return zx.Error{Status: zx.ErrPeerClosed}
+		return &zx.Error{Status: zx.ErrPeerClosed}
 	}
 	// Otherwise, now we can read!
 	nb, nh, err := p.Channel.Read(respb[:], resph[:], 0)
@@ -242,7 +242,7 @@ func (p *SocketControlProxy) RecvNew(ordinal uint32, resp Message, gen_ordinal .
 	}
 	// If it is closed and not readable, let's just report that and stop here.
 	if (sigs&zx.SignalSocketPeerClosed) != 0 && (sigs&zx.SignalSocketControlReadable) == 0 {
-		return zx.Error{Status: zx.ErrPeerClosed}
+		return &zx.Error{Status: zx.ErrPeerClosed}
 	}
 	// Otherwise, now we can read!
 	nb, err := p.Socket.Read(respb[:], zx.SocketControl)

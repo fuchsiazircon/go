@@ -162,7 +162,7 @@ func dialFuchsia(ctx context.Context, net string, laddr, raddr sockaddr) (fd *ne
 				return nil, err
 			}
 			if obs&zx.SignalSocketPeerClosed != 0 {
-				return nil, zx.Error{Status: zx.ErrPeerClosed, Text: "zxsocket"}
+				return nil, &zx.Error{Status: zx.ErrPeerClosed, Text: "zxsocket"}
 			}
 			if obs&mxnet.MXSIO_SIGNAL_OUTGOING != 0 {
 				// Call connect again to learn the result.

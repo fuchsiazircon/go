@@ -45,7 +45,7 @@ func (s *Socket) Handles() []zx.Handle {
 
 // Clone makes a clone of the object.
 func (s *Socket) Clone() (fdio.FDIO, error) {
-	return nil, zx.Error{Status: zx.ErrNotSupported, Text: "zxsocket.Socket.Clone"}
+	return nil, &zx.Error{Status: zx.ErrNotSupported, Text: "zxsocket.Socket.Clone"}
 }
 
 // Close closes the object.
@@ -67,17 +67,17 @@ func (s *Socket) Close() error {
 
 // Sync implements fdio.FDIO for Socket.
 func (s *Socket) Sync() error {
-	return zx.Error{Status: zx.ErrNotSupported, Text: "zxsocket.Socket"}
+	return &zx.Error{Status: zx.ErrNotSupported, Text: "zxsocket.Socket"}
 }
 
 // GetAttr implements fdio.FDIO for Socket.
 func (s *Socket) GetAttr() (fidlIo.NodeAttributes, error) {
-	return fidlIo.NodeAttributes{}, zx.Error{Status: zx.ErrNotSupported, Text: "zxsocket.Socket"}
+	return fidlIo.NodeAttributes{}, &zx.Error{Status: zx.ErrNotSupported, Text: "zxsocket.Socket"}
 }
 
 // SetAttr implements fdio.FDIO for Socket.
 func (s *Socket) SetAttr(flags uint32, attr fidlIo.NodeAttributes) error {
-	return zx.Error{Status: zx.ErrNotSupported, Text: "zxsocket.Socket"}
+	return &zx.Error{Status: zx.ErrNotSupported, Text: "zxsocket.Socket"}
 }
 
 // Ioctl implements fdio.FDIO for Socket.
@@ -130,7 +130,7 @@ func (s *Socket) Read(data []byte) (n int, err error) {
 
 // ReadAt implements fdio.FDIO for Socket.
 func (s *Socket) ReadAt(data []byte, off int64) (int, error) {
-	return 0, zx.Error{Status: zx.ErrNotSupported, Text: "zxsocket.Socket"}
+	return 0, &zx.Error{Status: zx.ErrNotSupported, Text: "zxsocket.Socket"}
 }
 
 // Write implements fdio.FDIO for Socket.
@@ -155,14 +155,14 @@ func (s *Socket) Write(data []byte) (int, error) {
 				return total, err
 			}
 			if obs&zx.SignalSocketPeerClosed != 0 || obs&zx.SignalSocketWriteDisabled != 0 {
-				return total, zx.Error{Status: zx.ErrPeerClosed, Text: "zxsocket.Socket.Write"}
+				return total, &zx.Error{Status: zx.ErrPeerClosed, Text: "zxsocket.Socket.Write"}
 			}
 			if obs&zx.SignalSocketWritable != 0 {
 				data = data[n:]
 				continue
 			}
 			// This case should be impossible:
-			return total, zx.Error{Status: zx.ErrInternal, Text: "zxsocket.Socket.Write(impossible state)"}
+			return total, &zx.Error{Status: zx.ErrInternal, Text: "zxsocket.Socket.Write(impossible state)"}
 		default:
 			return total, err
 		}
@@ -171,47 +171,47 @@ func (s *Socket) Write(data []byte) (int, error) {
 
 // WriteAt implements fdio.FDIO for Socket.
 func (s *Socket) WriteAt(data []byte, off int64) (int, error) {
-	return 0, zx.Error{Status: zx.ErrNotSupported, Text: "zxsocket.Socket"}
+	return 0, &zx.Error{Status: zx.ErrNotSupported, Text: "zxsocket.Socket"}
 }
 
 // Seek implements fdio.FDIO for Socket.
 func (s *Socket) Seek(offset int64, whence int) (int64, error) {
-	return 0, zx.Error{Status: zx.ErrNotSupported, Text: "zxsocket.Socket"}
+	return 0, &zx.Error{Status: zx.ErrNotSupported, Text: "zxsocket.Socket"}
 }
 
 // Truncate implements fdio.FDIO for Socket.
 func (s *Socket) Truncate(length uint64) error {
-	return zx.Error{Status: zx.ErrNotSupported, Text: "zxsocket.Socket"}
+	return &zx.Error{Status: zx.ErrNotSupported, Text: "zxsocket.Socket"}
 }
 
 // Open implements fdio.FDIO for Socket.
 func (s *Socket) Open(path string, flags uint32, mode uint32) (fdio.FDIO, error) {
-	return nil, zx.Error{Status: zx.ErrNotSupported, Text: "zxsocket.Socket"}
+	return nil, &zx.Error{Status: zx.ErrNotSupported, Text: "zxsocket.Socket"}
 }
 
 // Link implements fdio.FDIO for Socket.
 func (s *Socket) Link(oldpath, newpath string) error {
-	return zx.Error{Status: zx.ErrNotSupported, Text: "zxsocket.Socket"}
+	return &zx.Error{Status: zx.ErrNotSupported, Text: "zxsocket.Socket"}
 }
 
 // Rename implements fdio.FDIO for Socket.
 func (s *Socket) Rename(oldpath, newpath string) error {
-	return zx.Error{Status: zx.ErrNotSupported, Text: "zxsocket.Socket"}
+	return &zx.Error{Status: zx.ErrNotSupported, Text: "zxsocket.Socket"}
 }
 
 // Unlink implements fdio.FDIO for Socket.
 func (s *Socket) Unlink(path string) error {
-	return zx.Error{Status: zx.ErrNotSupported, Text: "zxsocket.Socket"}
+	return &zx.Error{Status: zx.ErrNotSupported, Text: "zxsocket.Socket"}
 }
 
 // ReadDirents implements fdio.FDIO for Socket.
 func (s *Socket) ReadDirents(max uint64) ([]byte, error) {
-	return nil, zx.Error{Status: zx.ErrNotSupported, Text: "zxsocket.Socket"}
+	return nil, &zx.Error{Status: zx.ErrNotSupported, Text: "zxsocket.Socket"}
 }
 
 // Rewind implements fdio.FDIO for Socket.
 func (s *Socket) Rewind() error {
-	return zx.Error{Status: zx.ErrNotSupported, Text: "zxsocket.Socket"}
+	return &zx.Error{Status: zx.ErrNotSupported, Text: "zxsocket.Socket"}
 }
 
 func (s *Socket) RecvMsg(maxLen int) (b []byte, flags int, addr string, port uint16, err error) {
@@ -237,7 +237,7 @@ func (s *Socket) recvMsg(data []byte) (int, error) {
 			return n, err
 		case zx.ErrShouldWait:
 			if n != 0 {
-				return n, zx.Error{Status: zx.ErrInternal, Text: "zsocket.Socket.recvMsg(datagram short-read)"}
+				return n, &zx.Error{Status: zx.ErrInternal, Text: "zsocket.Socket.recvMsg(datagram short-read)"}
 			}
 
 			obs, err := s.Wait(zx.SignalSocketReadable|zx.SignalSocketPeerClosed|zx.SignalSocketReadDisabled, zx.TimensecInfinite)
@@ -248,9 +248,9 @@ func (s *Socket) recvMsg(data []byte) (int, error) {
 				continue
 			}
 			if obs&zx.SignalSocketPeerClosed != 0 || obs&zx.SignalSocketReadDisabled != 0 {
-				return n, zx.Error{Status: zx.ErrPeerClosed, Text: "zxsocket.Socket.recvMsg"}
+				return n, &zx.Error{Status: zx.ErrPeerClosed, Text: "zxsocket.Socket.recvMsg"}
 			}
-			return n, zx.Error{Status: zx.ErrInternal, Text: "zxsocket.Socket.recvMsg"}
+			return n, &zx.Error{Status: zx.ErrInternal, Text: "zxsocket.Socket.recvMsg"}
 		default:
 			return n, err
 		}
@@ -272,7 +272,7 @@ func (s *Socket) SendMsg(b []byte, addr string, port uint16) (int, error) {
 			return len(b), nil
 		case zx.ErrShouldWait:
 			if n != 0 {
-				return n, zx.Error{Status: zx.ErrInternal, Text: "zxsocket.Socket.SendMsg(datagram short-write)"}
+				return n, &zx.Error{Status: zx.ErrInternal, Text: "zxsocket.Socket.SendMsg(datagram short-write)"}
 			}
 
 			obs, err := s.Wait(zx.SignalSocketWritable|zx.SignalSocketPeerClosed|zx.SignalSocketWriteDisabled, zx.TimensecInfinite)
@@ -283,12 +283,12 @@ func (s *Socket) SendMsg(b []byte, addr string, port uint16) (int, error) {
 				continue
 			}
 			if obs&zx.SignalSocketPeerClosed != 0 || obs&zx.SignalSocketWriteDisabled != 0 {
-				return 0, zx.Error{Status: zx.ErrPeerClosed, Text: "zxsocket.Socket.SendMsg"}
+				return 0, &zx.Error{Status: zx.ErrPeerClosed, Text: "zxsocket.Socket.SendMsg"}
 			}
-			return 0, zx.Error{Status: zx.ErrInternal, Text: "zxsocket.Socket.SendMsg(impossible state)"}
+			return 0, &zx.Error{Status: zx.ErrInternal, Text: "zxsocket.Socket.SendMsg(impossible state)"}
 		default:
 			if n != 0 {
-				return n, zx.Error{Status: zx.ErrInternal, Text: "zxsocket.Socket.SendMsg(datagram short-write)"}
+				return n, &zx.Error{Status: zx.ErrInternal, Text: "zxsocket.Socket.SendMsg(datagram short-write)"}
 			}
 			return 0, err
 		}

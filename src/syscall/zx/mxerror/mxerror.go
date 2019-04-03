@@ -16,8 +16,6 @@ func Status(err error) zx.Status {
 		return zx.ErrOk
 	}
 	switch err := err.(type) {
-	case zx.Error:
-		return err.Status
 	case *zx.Error:
 		return err.Status
 	}
