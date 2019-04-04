@@ -15,8 +15,11 @@ func Status(err error) zx.Status {
 	if err == nil {
 		return zx.ErrOk
 	}
-	if s, hasStatus := err.(zx.Error); hasStatus {
-		return s.Status
+	switch err := err.(type) {
+	case zx.Error:
+		return err.Status
+	case *zx.Error:
+		return err.Status
 	}
 	return zx.ErrInternal
 }
