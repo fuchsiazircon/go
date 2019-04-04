@@ -26,9 +26,10 @@ import (
 // Semantically it is equivalent to calling the WaitOne method on a zx.Handle.
 // However it is not implemented with zx_object_wait_one, instead it uses
 // zx_object_wait_async and a port to wait for signals.
-func Wait(handle zx.Handle, signals zx.Signals, timeout zx.Time) (observed zx.Signals, err error) {
+func Wait(handle zx.Handle, signals zx.Signals, timeout zx.Time) (zx.Signals, error) {
 	// TODO: support finite timeouts.
 	if timeout != zx.TimensecInfinite {
+		var observed zx.Signals
 		if status := zx.Sys_object_wait_one(handle, signals, timeout, &observed); status != zx.ErrOk {
 			return observed, &zx.Error{Status: status, Text: "zxwait.Wait"}
 		}
@@ -118,7 +119,7 @@ func (w *waiter) dequeue() {
 // Wait waits for signals on handle.
 //
 // See the package function Wait for more commentary.
-func (w *waiter) Wait(handle zx.Handle, signals zx.Signals) (observed zx.Signals, err error) {
+func (w *waiter) Wait(handle zx.Handle, signals zx.Signals) (zx.Signals, error) {
 	var waiting *waitingG
 
 	w.mu.Lock()
@@ -138,7 +139,7 @@ func (w *waiter) Wait(handle zx.Handle, signals zx.Signals) (observed zx.Signals
 	pkt.Signal().Trigger = signals
 
 	const ZX_WAIT_ASYNC_ONCE = 0
-	if err = w.port.WaitAsync(handle, pkt.Hdr.Key, signals, ZX_WAIT_ASYNC_ONCE); err != nil {
+	if err := w.port.WaitAsync(handle, pkt.Hdr.Key, signals, ZX_WAIT_ASYNC_ONCE); err != nil {
 		return 0, err
 	}
 

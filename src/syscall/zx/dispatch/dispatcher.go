@@ -181,9 +181,9 @@ func (d *Dispatcher) dispatch(id WaitID, wc *waitContext, signals *zx.PacketSign
 
 		// If we fail to re-arm, notify the handler of what happened.
 		if err != nil {
-			zxErr := err.(*zx.Error)
-			result = wc.callback(d, zxErr.Status, nil)
-			assertWaitResult(result, zxErr.Status)
+			status := err.(*zx.Error).Status
+			result = wc.callback(d, status, nil)
+			assertWaitResult(result, status)
 		}
 	case WaitFinished:
 		d.mu.Lock()

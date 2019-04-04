@@ -440,18 +440,14 @@ func Write(fd int, p []byte) (n int, err error) {
 	return 0, EINVAL
 }
 
-func Seek(fd int, offset int64, whence int) (off int64, err error) {
+func Seek(fd int, offset int64, whence int) (int64, error) {
 	fdsMu.Lock()
 	f := fds[fd-fdsOff]
 	fdsMu.Unlock()
-	off, err = f.Seek(offset, whence)
-	if err != nil {
-		if status, isStatus := err.(*zx.Error); isStatus {
-			if status.Status == zx.ErrNotSupported {
-				if _, isPipe := f.(*fdio.Pipe); isPipe {
-					return off, ESPIPE
-				}
-			}
+	off, err := f.Seek(offset, whence)
+	if err, ok := err.(*zx.Error); ok && err.Status == zx.ErrNotSupported {
+		if _, ok := f.(*fdio.Pipe); ok {
+			return off, ESPIPE
 		}
 	}
 	return off, err

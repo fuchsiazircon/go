@@ -68,34 +68,32 @@ func (f *Pipe) Ioctl(op uint32, max uint64, in []byte, handles []zx.Handle) ([]b
 	return nil, nil, &zx.Error{Status: zx.ErrNotSupported, Text: "fdio.Pipe"}
 }
 
-func (f *Pipe) Read(data []byte) (n int, err error) {
+func (f *Pipe) Read(data []byte) (int, error) {
 	for {
-		n, err = f.s.Read(data, 0)
-		if err == nil {
-			return n, nil
-		}
-		mxerr, ok := err.(*zx.Error)
-		if !ok {
-			return n, err
-		}
-		switch mxerr.Status {
-		case zx.ErrPeerClosed:
-			return 0, zx.EOF
-		case zx.ErrShouldWait:
-			pending, err := f.Wait(zx.SignalSocketReadable|zx.SignalSocketPeerClosed, zx.TimensecInfinite)
-			if err != nil {
-				return 0, err
+		n, err := f.s.Read(data, 0)
+		if err != nil {
+			if err, ok := err.(*zx.Error); ok {
+				switch err.Status {
+				case zx.ErrPeerClosed:
+					return 0, zx.EOF
+				case zx.ErrShouldWait:
+					pending, err := f.Wait(zx.SignalSocketReadable|zx.SignalSocketPeerClosed, zx.TimensecInfinite)
+					if err != nil {
+						return 0, err
+					}
+					if pending&zx.SignalSocketReadable != 0 {
+						continue
+					}
+					if pending&zx.SignalSocketPeerClosed != 0 {
+						return 0, zx.EOF
+					}
+					// impossible
+					return 0, &zx.Error{Status: zx.ErrInternal, Text: "fdio.Pipe"}
+				}
 			}
-			if pending&zx.SignalSocketReadable != 0 {
-				continue
-			}
-			if pending&zx.SignalSocketPeerClosed != 0 {
-				return 0, zx.EOF
-			}
-			// impossible
-			return 0, &zx.Error{Status: zx.ErrInternal, Text: "fdio.Pipe"}
+			return 0, err
 		}
-		return 0, err
+		return n, nil
 	}
 }
 
@@ -103,34 +101,32 @@ func (f *Pipe) ReadAt(data []byte, off int64) (int, error) {
 	return 0, &zx.Error{Status: zx.ErrNotSupported, Text: "fdio.Pipe"}
 }
 
-func (f *Pipe) Write(data []byte) (n int, err error) {
+func (f *Pipe) Write(data []byte) (int, error) {
 	for {
-		n, err = f.s.Write(data, 0)
-		if err == nil {
-			return n, nil
-		}
-		mxerr, ok := err.(*zx.Error)
-		if !ok {
-			return n, err
-		}
-		switch mxerr.Status {
-		case zx.ErrPeerClosed:
-			return 0, zx.EPIPE
-		case zx.ErrShouldWait:
-			pending, err := f.Wait(zx.SignalSocketWritable|zx.SignalSocketPeerClosed, zx.TimensecInfinite)
-			if err != nil {
-				return 0, err
+		n, err := f.s.Write(data, 0)
+		if err != nil {
+			if err, ok := err.(*zx.Error); ok {
+				switch err.Status {
+				case zx.ErrPeerClosed:
+					return 0, zx.EPIPE
+				case zx.ErrShouldWait:
+					pending, err := f.Wait(zx.SignalSocketWritable|zx.SignalSocketPeerClosed, zx.TimensecInfinite)
+					if err != nil {
+						return 0, err
+					}
+					if pending&zx.SignalSocketWritable != 0 {
+						continue
+					}
+					if pending&zx.SignalSocketPeerClosed != 0 {
+						return 0, zx.EPIPE
+					}
+					// impossible
+					return 0, &zx.Error{Status: zx.ErrInternal, Text: "fdio.Pipe"}
+				}
 			}
-			if pending&zx.SignalSocketWritable != 0 {
-				continue
-			}
-			if pending&zx.SignalSocketPeerClosed != 0 {
-				return 0, zx.EPIPE
-			}
-			// impossible
-			return 0, &zx.Error{Status: zx.ErrInternal, Text: "fdio.Pipe"}
+			return 0, err
 		}
-		return 0, err
+		return n, nil
 	}
 }
 
