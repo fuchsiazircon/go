@@ -16,6 +16,24 @@
       "revId": "f3790abc63cc66e13c8912fe6532ae0e0be5be9f",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8ec4765a_e2fbfd5c",
+        "filename": "src/syscall/zx/handle.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 590,
+      "author": {
+        "id": 30935
+      },
+      "writtenOn": "2019-04-04T18:50:10Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "68208613_39c97838",
+      "revId": "f3790abc63cc66e13c8912fe6532ae0e0be5be9f",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
     }
   ]
 }
