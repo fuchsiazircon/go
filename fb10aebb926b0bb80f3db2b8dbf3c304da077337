@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "f13cde6f_94c0fa3d",
+        "filename": "src/syscall/syscall_fuchsia.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 386,
+      "author": {
+        "id": 31168
+      },
+      "writtenOn": "2019-04-04T15:01:56Z",
+      "side": 0,
+      "message": "Didn\u0027t know this was even valid syntax!",
+      "revId": "fb10aebb926b0bb80f3db2b8dbf3c304da077337",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    }
+  ]
+}
