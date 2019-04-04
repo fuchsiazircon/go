@@ -12,7 +12,6 @@ import (
 	"syscall/zx"
 	"syscall/zx/fdio"
 	fidlIo "syscall/zx/io"
-	"syscall/zx/mxerror"
 	"syscall/zx/mxnet"
 	"syscall/zx/net"
 	"syscall/zx/zxwait"
@@ -34,7 +33,7 @@ func NewSocket(s zx.Socket) *Socket {
 	}
 }
 
-func (s *Socket) Wait(signals zx.Signals, timeout zx.Time) (observed zx.Signals, err error) {
+func (s *Socket) Wait(signals zx.Signals, timeout zx.Time) (zx.Signals, error) {
 	return zxwait.Wait(zx.Handle(s.Socket), signals, timeout)
 }
 
@@ -99,32 +98,36 @@ func (s *Socket) Read(data []byte) (n int, err error) {
 		n = copy(data, b)
 		return n, err
 	}
-	// c.f. mxsio_read_stream in zircon/system/ulib/fdio/remoteio.c
+	// c.f. zxs_recvmsg_stream in zircon/system/ulib/zxs/zxs.cpp
 	for {
-		n, err = s.Socket.Read(data, 0)
-		switch mxerror.Status(err) {
-		case zx.ErrOk:
-			return n, nil
-		case zx.ErrPeerClosed:
-			return 0, io.EOF
-		case zx.ErrShouldWait:
-			obs, err := s.Wait(zx.SignalSocketReadable|zx.SignalSocketPeerClosed, zx.TimensecInfinite)
-			switch mxerror.Status(err) {
-			case zx.ErrOk:
-				switch {
-				case obs&zx.SignalSocketReadable != 0:
-					continue
-				case obs&zx.SignalSocketPeerClosed != 0:
+		n, err := s.Socket.Read(data, 0)
+		if err != nil {
+			if err, ok := err.(*zx.Error); ok {
+				switch err.Status {
+				case zx.ErrPeerClosed:
 					return 0, io.EOF
+				case zx.ErrShouldWait:
+					obs, err := s.Wait(zx.SignalSocketReadable|zx.SignalSocketPeerClosed, zx.TimensecInfinite)
+					if err != nil {
+						if err, ok := err.(*zx.Error); ok {
+							switch err.Status {
+							case zx.ErrBadHandle, zx.ErrCanceled:
+								return 0, io.EOF
+							}
+						}
+						return 0, err
+					}
+					switch {
+					case obs&zx.SignalSocketReadable != 0:
+						continue
+					case obs&zx.SignalSocketPeerClosed != 0:
+						return 0, io.EOF
+					}
 				}
-			case zx.ErrBadHandle, zx.ErrCanceled:
-				return 0, io.EOF
-			default:
-				return 0, err
 			}
-		default:
 			return 0, err
 		}
+		return n, nil
 	}
 }
 
@@ -140,32 +143,33 @@ func (s *Socket) Write(data []byte) (int, error) {
 		return n, err
 	}
 
-	// c.f. zxsio_write_stream
+	// c.f. zxsio_sendmsg_stream
 	var total int
 	for {
 		n, err := s.Socket.Write(data, 0)
 		total += n
-
-		switch mxerror.Status(err) {
-		case zx.ErrOk:
-			return total, nil
-		case zx.ErrShouldWait:
-			obs, err := s.Wait(zx.SignalSocketWritable|zx.SignalSocketPeerClosed|zx.SignalSocketWriteDisabled, zx.TimensecInfinite)
-			if err != nil {
-				return total, err
+		if err != nil {
+			if err, ok := err.(*zx.Error); ok {
+				switch err.Status {
+				case zx.ErrShouldWait:
+					obs, err := s.Wait(zx.SignalSocketWritable|zx.SignalSocketPeerClosed|zx.SignalSocketWriteDisabled, zx.TimensecInfinite)
+					if err != nil {
+						return total, err
+					}
+					if obs&zx.SignalSocketPeerClosed != 0 || obs&zx.SignalSocketWriteDisabled != 0 {
+						return total, &zx.Error{Status: zx.ErrPeerClosed, Text: "zxsocket.Socket.Write"}
+					}
+					if obs&zx.SignalSocketWritable != 0 {
+						data = data[n:]
+						continue
+					}
+					// This case should be impossible:
+					return total, &zx.Error{Status: zx.ErrInternal, Text: "zxsocket.Socket.Write(impossible state)"}
+				}
 			}
-			if obs&zx.SignalSocketPeerClosed != 0 || obs&zx.SignalSocketWriteDisabled != 0 {
-				return total, &zx.Error{Status: zx.ErrPeerClosed, Text: "zxsocket.Socket.Write"}
-			}
-			if obs&zx.SignalSocketWritable != 0 {
-				data = data[n:]
-				continue
-			}
-			// This case should be impossible:
-			return total, &zx.Error{Status: zx.ErrInternal, Text: "zxsocket.Socket.Write(impossible state)"}
-		default:
 			return total, err
 		}
+		return total, nil
 	}
 }
 
@@ -232,28 +236,29 @@ func (s *Socket) RecvMsg(maxLen int) (b []byte, flags int, addr string, port uin
 func (s *Socket) recvMsg(data []byte) (int, error) {
 	for {
 		n, err := s.Socket.Read(data, 0)
-		switch mxerror.Status(err) {
-		case zx.ErrOk:
-			return n, err
-		case zx.ErrShouldWait:
-			if n != 0 {
-				return n, &zx.Error{Status: zx.ErrInternal, Text: "zsocket.Socket.recvMsg(datagram short-read)"}
+		if err != nil {
+			if err, ok := err.(*zx.Error); ok {
+				switch err.Status {
+				case zx.ErrShouldWait:
+					if n != 0 {
+						return n, &zx.Error{Status: zx.ErrInternal, Text: "zsocket.Socket.recvMsg(datagram short-read)"}
+					}
+					obs, err := s.Wait(zx.SignalSocketReadable|zx.SignalSocketPeerClosed|zx.SignalSocketReadDisabled, zx.TimensecInfinite)
+					if err != nil {
+						return n, err
+					}
+					if obs&zx.SignalSocketReadable != 0 {
+						continue
+					}
+					if obs&zx.SignalSocketPeerClosed != 0 || obs&zx.SignalSocketReadDisabled != 0 {
+						return n, &zx.Error{Status: zx.ErrPeerClosed, Text: "zxsocket.Socket.recvMsg"}
+					}
+					return n, &zx.Error{Status: zx.ErrInternal, Text: "zxsocket.Socket.recvMsg(impossible state))"}
+				}
 			}
-
-			obs, err := s.Wait(zx.SignalSocketReadable|zx.SignalSocketPeerClosed|zx.SignalSocketReadDisabled, zx.TimensecInfinite)
-			if err != nil {
-				return n, err
-			}
-			if obs&zx.SignalSocketReadable != 0 {
-				continue
-			}
-			if obs&zx.SignalSocketPeerClosed != 0 || obs&zx.SignalSocketReadDisabled != 0 {
-				return n, &zx.Error{Status: zx.ErrPeerClosed, Text: "zxsocket.Socket.recvMsg"}
-			}
-			return n, &zx.Error{Status: zx.ErrInternal, Text: "zxsocket.Socket.recvMsg"}
-		default:
 			return n, err
 		}
+		return n, nil
 	}
 }
 
@@ -267,31 +272,33 @@ func (s *Socket) SendMsg(b []byte, addr string, port uint16) (int, error) {
 
 	for {
 		n, err := s.Socket.Write(data, 0)
-		switch mxerror.Status(err) {
-		case zx.ErrOk:
-			return len(b), nil
-		case zx.ErrShouldWait:
-			if n != 0 {
-				return n, &zx.Error{Status: zx.ErrInternal, Text: "zxsocket.Socket.SendMsg(datagram short-write)"}
-			}
+		if err != nil {
+			if err, ok := err.(*zx.Error); ok {
+				switch err.Status {
+				case zx.ErrShouldWait:
+					if n != 0 {
+						return n, &zx.Error{Status: zx.ErrInternal, Text: "zxsocket.Socket.SendMsg(datagram short-write)"}
+					}
 
-			obs, err := s.Wait(zx.SignalSocketWritable|zx.SignalSocketPeerClosed|zx.SignalSocketWriteDisabled, zx.TimensecInfinite)
-			if err != nil {
-				return 0, err
+					obs, err := s.Wait(zx.SignalSocketWritable|zx.SignalSocketPeerClosed|zx.SignalSocketWriteDisabled, zx.TimensecInfinite)
+					if err != nil {
+						return 0, err
+					}
+					if obs&zx.SignalSocketWritable != 0 {
+						continue
+					}
+					if obs&zx.SignalSocketPeerClosed != 0 || obs&zx.SignalSocketWriteDisabled != 0 {
+						return 0, &zx.Error{Status: zx.ErrPeerClosed, Text: "zxsocket.Socket.SendMsg"}
+					}
+					return 0, &zx.Error{Status: zx.ErrInternal, Text: "zxsocket.Socket.SendMsg(impossible state)"}
+				}
 			}
-			if obs&zx.SignalSocketWritable != 0 {
-				continue
-			}
-			if obs&zx.SignalSocketPeerClosed != 0 || obs&zx.SignalSocketWriteDisabled != 0 {
-				return 0, &zx.Error{Status: zx.ErrPeerClosed, Text: "zxsocket.Socket.SendMsg"}
-			}
-			return 0, &zx.Error{Status: zx.ErrInternal, Text: "zxsocket.Socket.SendMsg(impossible state)"}
-		default:
 			if n != 0 {
 				return n, &zx.Error{Status: zx.ErrInternal, Text: "zxsocket.Socket.SendMsg(datagram short-write)"}
 			}
 			return 0, err
 		}
+		return len(b), nil
 	}
 }
 
@@ -299,55 +306,4 @@ func (s *Socket) SendMsg(b []byte, addr string, port uint16) (int, error) {
 // A different protocol is used internally.
 func (s *Socket) SetDgram() {
 	s.dgram = true
-}
-
-func ReadControl(s zx.Socket, data []byte) (n int, err error) {
-	// c.f. zxsocket._read_control in zircon/system/ulib/fdio/remoteio.c
-	for {
-		n, err = s.Read(data, zx.SocketControl)
-		switch mxerror.Status(err) {
-		case zx.ErrOk:
-			return n, nil
-		case zx.ErrPeerClosed:
-			return 0, io.EOF
-		case zx.ErrShouldWait:
-			obs, err := zxwait.Wait(
-				zx.Handle(s),
-				zx.SignalSocketControlReadable|zx.SignalSocketPeerClosed,
-				zx.TimensecInfinite,
-			)
-			switch mxerror.Status(err) {
-			case zx.ErrOk:
-				switch {
-				case obs&zx.SignalSocketControlReadable != 0:
-					continue
-				case obs&zx.SignalSocketPeerClosed != 0:
-					return 0, io.EOF
-				}
-			case zx.ErrBadHandle, zx.ErrCanceled:
-				return 0, io.EOF
-			default:
-				return 0, err
-			}
-		default:
-			return 0, err
-		}
-	}
-}
-
-func WriteControl(s zx.Socket, data []byte) (int, error) {
-	// c.f. zxsocket._write_control
-	for {
-		n, err := s.Write(data, zx.SocketControl)
-		switch mxerror.Status(err) {
-		case zx.ErrOk:
-			return n, nil
-		case zx.ErrShouldWait:
-			_, err := zxwait.Wait(zx.Handle(s), zx.SignalSocketControlWriteable, zx.TimensecInfinite)
-			if err != nil {
-				return n, err
-			}
-			continue
-		}
-	}
 }
