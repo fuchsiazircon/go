@@ -75,55 +75,57 @@ func TestEcho(t *testing.T) {
 	}
 	client := Test1Interface(ChannelProxy{Channel: ch})
 	server := Test1Service{}
-	clientKey, err := server.Add(&Test1Impl{}, sh, nil)
-	if err != nil {
-		t.Fatal(err)
-	}
-	go Serve()
-
-	t.Run("Basic", func(t *testing.T) {
-		str := "Hello World!"
-		r, err := client.Echo(&str)
+	{
+		clientKey, err := server.Add(&Test1Impl{}, sh, nil)
 		if err != nil {
 			t.Fatal(err)
 		}
-		if r == nil {
-			t.Fatal("unexpected nil result")
-		}
-		if *r != str {
-			t.Fatalf("expected %s, got %s", str, *r)
-		}
-	})
+		go Serve()
 
-	t.Run("Event", func(t *testing.T) {
-		str := "Surprise!"
-		done := make(chan struct{})
-		// Spin up goroutine with waiting client.
-		go func() {
-			s, err := client.ExpectSurprise()
+		t.Run("Basic", func(t *testing.T) {
+			str := "Hello World!"
+			r, err := client.Echo(&str)
 			if err != nil {
 				t.Fatal(err)
 			}
-			if s != str {
-				t.Fatalf("expected %s, got %s", str, s)
+			if r == nil {
+				t.Fatal("unexpected nil result")
 			}
-			done <- struct{}{}
-		}()
-		// Spin up server goroutine which makes the call.
-		go func() {
-			pxy, ok := server.EventProxyFor(clientKey)
-			if !ok {
-				t.Fatalf("could not create proxy for key %d", clientKey)
+			if *r != str {
+				t.Fatalf("expected %s, got %s", str, *r)
 			}
-			if err := pxy.Surprise(str); err != nil {
-				t.Fatal(err)
+		})
+
+		t.Run("Event", func(t *testing.T) {
+			str := "Surprise!"
+			done := make(chan struct{})
+			// Spin up goroutine with waiting client.
+			go func() {
+				s, err := client.ExpectSurprise()
+				if err != nil {
+					t.Fatal(err)
+				}
+				if s != str {
+					t.Fatalf("expected %s, got %s", str, s)
+				}
+				done <- struct{}{}
+			}()
+			// Spin up server goroutine which makes the call.
+			go func() {
+				pxy, ok := server.EventProxyFor(clientKey)
+				if !ok {
+					t.Fatalf("could not create proxy for key %d", clientKey)
+				}
+				if err := pxy.Surprise(str); err != nil {
+					t.Fatal(err)
+				}
+			}()
+			select {
+			case <-done:
+				return
+			case <-time.After(5 * time.Second):
+				t.Fatalf("test timed out")
 			}
-		}()
-		select {
-		case <-done:
-			return
-		case <-time.After(5 * time.Second):
-			t.Fatalf("test timed out")
-		}
-	})
+		})
+	}
 }

@@ -107,7 +107,7 @@ func (d *Dispatcher) getWaitID() WaitID {
 
 // BeginWait creates a new wait on the handle h for signals t. The new wait
 // will respect the flags f, and call the handler c on wait completion.
-func (d *Dispatcher) BeginWait(h zx.Handle, t zx.Signals, f WaitFlags, c Handler) (WaitID, error) {
+func (d *Dispatcher) BeginWait(h zx.Handle, t zx.Signals, f WaitFlags, c Handler) (WaitID, *zx.Error) {
 	d.mu.Lock()
 	defer d.mu.Unlock()
 
@@ -136,7 +136,7 @@ func (d *Dispatcher) BeginWait(h zx.Handle, t zx.Signals, f WaitFlags, c Handler
 }
 
 // CancelWait cancels the wait with the given WaitID.
-func (d *Dispatcher) CancelWait(id WaitID) error {
+func (d *Dispatcher) CancelWait(id WaitID) *zx.Error {
 	d.mu.Lock()
 	defer d.mu.Unlock()
 
@@ -181,9 +181,8 @@ func (d *Dispatcher) dispatch(id WaitID, wc *waitContext, signals *zx.PacketSign
 
 		// If we fail to re-arm, notify the handler of what happened.
 		if err != nil {
-			zxErr := err.(*zx.Error)
-			result = wc.callback(d, zxErr.Status, nil)
-			assertWaitResult(result, zxErr.Status)
+			result = wc.callback(d, err.Status, nil)
+			assertWaitResult(result, err.Status)
 		}
 	case WaitFinished:
 		d.mu.Lock()

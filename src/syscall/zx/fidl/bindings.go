@@ -138,8 +138,7 @@ func (b *Binding) dispatch() (shouldWait bool, err error) {
 
 	nb, nh, err := b.Channel.Read(respb, resph, 0)
 	if err != nil {
-		zxErr, ok := err.(*zx.Error)
-		if ok && zxErr.Status == zx.ErrShouldWait {
+		if err, ok := err.(*zx.Error); ok && err.Status == zx.ErrShouldWait {
 			return true, nil
 		}
 		return false, err
@@ -198,11 +197,10 @@ func (b *Binding) Close() error {
 // called with the binding's mutex set.
 func (b *Binding) close() error {
 	if err := d.CancelWait(*b.id); err != nil {
-		zxErr, ok := err.(*zx.Error)
 		// If it just says that the ID isn't found, there are cases where this is
 		// a reasonable error (particularly when we're in the middle of handling
 		// a signal from the dispatcher).
-		if !ok || zxErr.Status != zx.ErrNotFound {
+		if err.Status != zx.ErrNotFound {
 			// Attempt to close the channel if we hit a more serious error.
 			b.Channel.Close()
 			return err

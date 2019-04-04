@@ -141,9 +141,9 @@ func (*RrecMMIO) rrec()   {}
 func (*RrecIOPort) rrec() {}
 
 type ChannelCallArgs struct {
-	WriteBytes      uintptr
+	WriteBytes      unsafe.Pointer
 	WriteHandles    *Handle
-	ReadBytes       uintptr
+	ReadBytes       unsafe.Pointer
 	ReadHandles     *Handle
 	WriteNumBytes   uint32
 	WriteNumHandles uint32
