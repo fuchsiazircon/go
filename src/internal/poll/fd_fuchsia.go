@@ -214,18 +214,16 @@ func (fd *FD) Accept() (*zxsocket.Socket, error) {
 		code, err := s.Accept(0)
 		if code == syscall.EAGAIN {
 			// TODO: non-blocking support, pass this to the poller
-			obs, err := s.Wait(mxnet.MXSIO_SIGNAL_INCOMING|zx.SignalSocketPeerClosed, zx.TimensecInfinite)
-			if err != nil {
+			if obs, err := s.Wait(mxnet.MXSIO_SIGNAL_INCOMING|zx.SignalSocketPeerClosed, zx.TimensecInfinite); err != nil {
 				return nil, err
-			}
-			if obs&zx.SignalSocketPeerClosed != 0 {
+			} else if obs&zx.SignalSocketPeerClosed != 0 {
 				return nil, &zx.Error{Status: zx.ErrPeerClosed, Text: "zxsocket"}
-			}
-			if obs&mxnet.MXSIO_SIGNAL_INCOMING != 0 {
-				code, err = s.Accept(0)
+			} else if obs&mxnet.MXSIO_SIGNAL_INCOMING != 0 {
+				// fallthrough
 			} else {
 				panic("unreachable")
 			}
+			code, err = s.Accept(0)
 		}
 		if err != nil {
 			return nil, err
