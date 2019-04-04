@@ -69,10 +69,8 @@ func getSocketProvider() zx.Handle {
 	socketProvider.mu.Lock()
 	defer socketProvider.mu.Unlock()
 	if socketProvider.h == zx.HandleInvalid {
-		c0, c1, err := zx.NewChannel(0)
-		if err == nil {
-			err = fdio.ServiceConnect("/svc/"+zxnet.SocketProviderName, zx.Handle(c0))
-			if err == nil {
+		if c0, c1, err := zx.NewChannel(0); err == nil {
+			if err := fdio.ServiceConnect("/svc/"+zxnet.SocketProviderName, zx.Handle(c0)); err == nil {
 				socketProvider.h = zx.Handle(c1)
 			}
 		}
@@ -157,19 +155,17 @@ func dialFuchsia(ctx context.Context, net string, laddr, raddr sockaddr) (fd *ne
 		b = b[:addrlen]
 		code, err := fd.sock.Connect(b)
 		if code == syscall.EINPROGRESS {
-			obs, err := fd.sock.Wait(mxnet.MXSIO_SIGNAL_OUTGOING|zx.SignalSocketPeerClosed, zx.TimensecInfinite)
-			if err != nil {
+			if obs, err := fd.sock.Wait(mxnet.MXSIO_SIGNAL_OUTGOING|zx.SignalSocketPeerClosed, zx.TimensecInfinite); err != nil {
 				return nil, err
-			}
-			if obs&zx.SignalSocketPeerClosed != 0 {
+			} else if obs&zx.SignalSocketPeerClosed != 0 {
 				return nil, &zx.Error{Status: zx.ErrPeerClosed, Text: "zxsocket"}
-			}
-			if obs&mxnet.MXSIO_SIGNAL_OUTGOING != 0 {
-				// Call connect again to learn the result.
-				code, err = fd.sock.Connect(b)
+			} else if obs&mxnet.MXSIO_SIGNAL_OUTGOING != 0 {
+				// fallthrough
 			} else {
 				panic("unreachable")
 			}
+			// Call connect again to learn the result.
+			code, err = fd.sock.Connect(b)
 		}
 		if err != nil {
 			return nil, err
