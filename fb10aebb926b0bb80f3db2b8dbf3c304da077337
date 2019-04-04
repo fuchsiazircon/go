@@ -16,6 +16,24 @@
       "revId": "fb10aebb926b0bb80f3db2b8dbf3c304da077337",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7ee7b06a_2e1ea2cd",
+        "filename": "src/syscall/syscall_fuchsia.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 386,
+      "author": {
+        "id": 30867
+      },
+      "writtenOn": "2019-04-04T15:39:02Z",
+      "side": 0,
+      "message": "Go actually terminates statements with a semicolon! The compiler inserts them for you (this is how things like if err :\u003d f(); err !\u003d nil work). This happened relatively early on in the development of Go so it\u0027s uncommon to see them in this context.",
+      "parentUuid": "f13cde6f_94c0fa3d",
+      "revId": "fb10aebb926b0bb80f3db2b8dbf3c304da077337",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
     }
   ]
 }
