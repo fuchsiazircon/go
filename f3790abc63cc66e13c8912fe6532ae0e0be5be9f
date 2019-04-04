@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "68208613_39c97838",
+        "filename": "src/syscall/zx/handle.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 590,
+      "author": {
+        "id": 31168
+      },
+      "writtenOn": "2019-04-04T15:10:26Z",
+      "side": 1,
+      "message": "While at it, add:\n\nvar _ error \u003d \u0026Error{}",
+      "revId": "f3790abc63cc66e13c8912fe6532ae0e0be5be9f",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    }
+  ]
+}
