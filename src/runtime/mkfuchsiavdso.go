@@ -184,11 +184,12 @@ var amd64RegArgs = []string{"DI", "SI", "DX", "CX", "R8", "R9", "R12", "R13"}
 var arm64RegArgs = []string{"R0", "R1", "R2", "R3", "R4", "R5", "R6", "R7"}
 
 // blockingSyscalls is a map of known syscalls which may block.
-// TODO(dhobsd): Is this list accurate? Potentially add nanosleep, channel_call, and others.
+// TODO(dhobsd): Is this list accurate? Potentially add nanosleep or others.
 var blockingSyscalls = map[string]bool{
-	"port_wait":        true,
-	"object_wait_one":  true,
+	"channel_call":     true,
 	"object_wait_many": true,
+	"object_wait_one":  true,
+	"port_wait":        true,
 }
 
 func printAsm(buf *bytes.Buffer, def abigen.SysDef) {

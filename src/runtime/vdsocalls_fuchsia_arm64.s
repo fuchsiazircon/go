@@ -596,6 +596,7 @@ TEXT runtime·vdsoCall_zx_channel_call(SB),NOSPLIT,$0-44
 	MOVD LR, m_vdsoPC(R21)
 	MOVD RSP, R20
 	MOVD R20, m_vdsoSP(R21)
+	CALL runtime·entersyscall(SB)
 	MOVW handle+0(FP), R0
 	MOVW options+4(FP), R1
 	MOVD deadline+8(FP), R2
@@ -604,6 +605,7 @@ TEXT runtime·vdsoCall_zx_channel_call(SB),NOSPLIT,$0-44
 	MOVD actual_handles+32(FP), R5
 	BL vdso_zx_channel_call(SB)
 	MOVW R0, ret+40(FP)
+	BL runtime·exitsyscall(SB)
 	MOVD g_m(g), R21
 	MOVD $0, m_vdsoSP(R21)
 	RET
