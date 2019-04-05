@@ -2949,7 +2949,7 @@ TEXT runtime·vdsoCall_zx_system_powerctl(SB),NOSPLIT,$8-20
 	MOVQ $0, m_vdsoSP(R14)
 	RET
 
-// func vdsoCall_zx_pager_create(options uint32, out_pager unsafe.Pointer) int32
+// func vdsoCall_zx_pager_create(options uint32, out unsafe.Pointer) int32
 TEXT runtime·vdsoCall_zx_pager_create(SB),NOSPLIT,$8-20
 	GO_ARGS
 	NO_LOCAL_POINTERS
@@ -2962,7 +2962,7 @@ TEXT runtime·vdsoCall_zx_pager_create(SB),NOSPLIT,$8-20
 	LEAQ 24(SP), DX
 	MOVQ DX, m_vdsoSP(R14)
 	MOVL options+0(FP), DI
-	MOVQ out_pager+8(FP), SI
+	MOVQ out+8(FP), SI
 	MOVQ vdso_zx_pager_create(SB), AX
 	CALL AX
 	MOVL AX, ret+16(FP)
@@ -2970,7 +2970,7 @@ TEXT runtime·vdsoCall_zx_pager_create(SB),NOSPLIT,$8-20
 	MOVQ $0, m_vdsoSP(R14)
 	RET
 
-// func vdsoCall_zx_pager_create_vmo(pager uint32, port uint32, key uint64, size uint64, options uint32, out_pager_vmo unsafe.Pointer) int32
+// func vdsoCall_zx_pager_create_vmo(pager uint32, options uint32, port uint32, key uint64, size uint64, out unsafe.Pointer) int32
 TEXT runtime·vdsoCall_zx_pager_create_vmo(SB),NOSPLIT,$8-44
 	GO_ARGS
 	NO_LOCAL_POINTERS
@@ -2983,12 +2983,58 @@ TEXT runtime·vdsoCall_zx_pager_create_vmo(SB),NOSPLIT,$8-44
 	LEAQ 24(SP), DX
 	MOVQ DX, m_vdsoSP(R14)
 	MOVL pager+0(FP), DI
-	MOVL port+4(FP), SI
-	MOVQ key+8(FP), DX
-	MOVQ size+16(FP), CX
-	MOVL options+24(FP), R8
-	MOVQ out_pager_vmo+32(FP), R9
+	MOVL options+4(FP), SI
+	MOVL port+8(FP), DX
+	MOVQ key+16(FP), CX
+	MOVQ size+24(FP), R8
+	MOVQ out+32(FP), R9
 	MOVQ vdso_zx_pager_create_vmo(SB), AX
+	CALL AX
+	MOVL AX, ret+40(FP)
+	POPQ R14
+	MOVQ $0, m_vdsoSP(R14)
+	RET
+
+// func vdsoCall_zx_pager_detach_vmo(pager uint32, vmo uint32) int32
+TEXT runtime·vdsoCall_zx_pager_detach_vmo(SB),NOSPLIT,$8-12
+	GO_ARGS
+	NO_LOCAL_POINTERS
+	get_tls(CX)
+	MOVQ g(CX), AX
+	MOVQ g_m(AX), R14
+	PUSHQ R14
+	MOVQ 24(SP), DX
+	MOVQ DX, m_vdsoPC(R14)
+	LEAQ 24(SP), DX
+	MOVQ DX, m_vdsoSP(R14)
+	MOVL pager+0(FP), DI
+	MOVL vmo+4(FP), SI
+	MOVQ vdso_zx_pager_detach_vmo(SB), AX
+	CALL AX
+	MOVL AX, ret+8(FP)
+	POPQ R14
+	MOVQ $0, m_vdsoSP(R14)
+	RET
+
+// func vdsoCall_zx_pager_supply_pages(pager uint32, pager_vmo uint32, offset uint64, length uint64, aux_vmo uint32, aux_offset uint64) int32
+TEXT runtime·vdsoCall_zx_pager_supply_pages(SB),NOSPLIT,$8-44
+	GO_ARGS
+	NO_LOCAL_POINTERS
+	get_tls(CX)
+	MOVQ g(CX), AX
+	MOVQ g_m(AX), R14
+	PUSHQ R14
+	MOVQ 24(SP), DX
+	MOVQ DX, m_vdsoPC(R14)
+	LEAQ 24(SP), DX
+	MOVQ DX, m_vdsoSP(R14)
+	MOVL pager+0(FP), DI
+	MOVL pager_vmo+4(FP), SI
+	MOVQ offset+8(FP), DX
+	MOVQ length+16(FP), CX
+	MOVL aux_vmo+24(FP), R8
+	MOVQ aux_offset+32(FP), R9
+	MOVQ vdso_zx_pager_supply_pages(SB), AX
 	CALL AX
 	MOVL AX, ret+40(FP)
 	POPQ R14
