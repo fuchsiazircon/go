@@ -784,6 +784,7 @@ TEXT runtime·vdsoCall_zx_channel_call(SB),NOSPLIT,$8-44
 	MOVQ DX, m_vdsoPC(R14)
 	LEAQ 24(SP), DX
 	MOVQ DX, m_vdsoSP(R14)
+	CALL runtime·entersyscall(SB)
 	MOVL handle+0(FP), DI
 	MOVL options+4(FP), SI
 	MOVQ deadline+8(FP), DX
@@ -793,6 +794,7 @@ TEXT runtime·vdsoCall_zx_channel_call(SB),NOSPLIT,$8-44
 	MOVQ vdso_zx_channel_call(SB), AX
 	CALL AX
 	MOVL AX, ret+40(FP)
+	CALL runtime·exitsyscall(SB)
 	POPQ R14
 	MOVQ $0, m_vdsoSP(R14)
 	RET
