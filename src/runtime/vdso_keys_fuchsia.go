@@ -148,6 +148,8 @@ var vdsoSymbolKeys = []vdsoSymbolKey{
 	{"_zx_system_powerctl", 0x43f6ae09, &vdso_zx_system_powerctl},
 	{"_zx_pager_create", 0x8d44ed57, &vdso_zx_pager_create},
 	{"_zx_pager_create_vmo", 0x564fdd48, &vdso_zx_pager_create_vmo},
+	{"_zx_pager_detach_vmo", 0x2072c15d, &vdso_zx_pager_detach_vmo},
+	{"_zx_pager_supply_pages", 0x69d1fc7f, &vdso_zx_pager_supply_pages},
 }
 
 //go:cgo_import_dynamic vdso_zx_clock_get _zx_clock_get
@@ -282,6 +284,8 @@ var vdsoSymbolKeys = []vdsoSymbolKey{
 //go:cgo_import_dynamic vdso_zx_system_powerctl _zx_system_powerctl
 //go:cgo_import_dynamic vdso_zx_pager_create _zx_pager_create
 //go:cgo_import_dynamic vdso_zx_pager_create_vmo _zx_pager_create_vmo
+//go:cgo_import_dynamic vdso_zx_pager_detach_vmo _zx_pager_detach_vmo
+//go:cgo_import_dynamic vdso_zx_pager_supply_pages _zx_pager_supply_pages
 
 //go:linkname vdso_zx_clock_get vdso_zx_clock_get
 //go:linkname vdso_zx_clock_get_new vdso_zx_clock_get_new
@@ -415,6 +419,8 @@ var vdsoSymbolKeys = []vdsoSymbolKey{
 //go:linkname vdso_zx_system_powerctl vdso_zx_system_powerctl
 //go:linkname vdso_zx_pager_create vdso_zx_pager_create
 //go:linkname vdso_zx_pager_create_vmo vdso_zx_pager_create_vmo
+//go:linkname vdso_zx_pager_detach_vmo vdso_zx_pager_detach_vmo
+//go:linkname vdso_zx_pager_supply_pages vdso_zx_pager_supply_pages
 
 //go:noescape
 //go:nosplit
@@ -938,11 +944,19 @@ func vdsoCall_zx_system_powerctl(resource uint32, cmd uint32, arg unsafe.Pointer
 
 //go:noescape
 //go:nosplit
-func vdsoCall_zx_pager_create(options uint32, out_pager unsafe.Pointer) int32
+func vdsoCall_zx_pager_create(options uint32, out unsafe.Pointer) int32
 
 //go:noescape
 //go:nosplit
-func vdsoCall_zx_pager_create_vmo(pager uint32, port uint32, key uint64, size uint64, options uint32, out_pager_vmo unsafe.Pointer) int32
+func vdsoCall_zx_pager_create_vmo(pager uint32, options uint32, port uint32, key uint64, size uint64, out unsafe.Pointer) int32
+
+//go:noescape
+//go:nosplit
+func vdsoCall_zx_pager_detach_vmo(pager uint32, vmo uint32) int32
+
+//go:noescape
+//go:nosplit
+func vdsoCall_zx_pager_supply_pages(pager uint32, pager_vmo uint32, offset uint64, length uint64, aux_vmo uint32, aux_offset uint64) int32
 
 var (
 	vdso_zx_clock_get                           uintptr
@@ -1077,4 +1091,6 @@ var (
 	vdso_zx_system_powerctl                     uintptr
 	vdso_zx_pager_create                        uintptr
 	vdso_zx_pager_create_vmo                    uintptr
+	vdso_zx_pager_detach_vmo                    uintptr
+	vdso_zx_pager_supply_pages                  uintptr
 )

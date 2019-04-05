@@ -531,8 +531,16 @@ func Sys_system_powerctl(resource Handle, cmd uint32, arg *int) Status
 
 //go:noescape
 //go:nosplit
-func Sys_pager_create(options uint32, out_pager *Handle) Status
+func Sys_pager_create(options uint32, out *Handle) Status
 
 //go:noescape
 //go:nosplit
-func Sys_pager_create_vmo(pager Handle, port Handle, key uint64, size uint64, options uint32, out_pager_vmo *Handle) Status
+func Sys_pager_create_vmo(pager Handle, options uint32, port Handle, key uint64, size uint64, out *Handle) Status
+
+//go:noescape
+//go:nosplit
+func Sys_pager_detach_vmo(pager Handle, vmo Handle) Status
+
+//go:noescape
+//go:nosplit
+func Sys_pager_supply_pages(pager Handle, pager_vmo Handle, offset uint64, length uint64, aux_vmo Handle, aux_offset uint64) Status

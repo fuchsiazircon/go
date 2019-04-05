@@ -526,11 +526,19 @@ TEXT ·Sys_system_mexec_payload_get(SB),NOSPLIT,$0
 TEXT ·Sys_system_powerctl(SB),NOSPLIT,$0
 	JMP runtime·vdsoCall_zx_system_powerctl(SB)
 
-// func Sys_pager_create(options uint32, out_pager *Handle) Status
+// func Sys_pager_create(options uint32, out *Handle) Status
 TEXT ·Sys_pager_create(SB),NOSPLIT,$0
 	JMP runtime·vdsoCall_zx_pager_create(SB)
 
-// func Sys_pager_create_vmo(pager Handle, port Handle, key uint64, size uint64, options uint32, out_pager_vmo *Handle) Status
+// func Sys_pager_create_vmo(pager Handle, options uint32, port Handle, key uint64, size uint64, out *Handle) Status
 TEXT ·Sys_pager_create_vmo(SB),NOSPLIT,$0
 	JMP runtime·vdsoCall_zx_pager_create_vmo(SB)
+
+// func Sys_pager_detach_vmo(pager Handle, vmo Handle) Status
+TEXT ·Sys_pager_detach_vmo(SB),NOSPLIT,$0
+	JMP runtime·vdsoCall_zx_pager_detach_vmo(SB)
+
+// func Sys_pager_supply_pages(pager Handle, pager_vmo Handle, offset uint64, length uint64, aux_vmo Handle, aux_offset uint64) Status
+TEXT ·Sys_pager_supply_pages(SB),NOSPLIT,$0
+	JMP runtime·vdsoCall_zx_pager_supply_pages(SB)
 
