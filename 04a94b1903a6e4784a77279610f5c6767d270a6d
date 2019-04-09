@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "ce8c9e98_b8d4ba5a",
+        "filename": "src/net/ipsock_fuchsia.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 71,
+      "author": {
+        "id": 31168
+      },
+      "writtenOn": "2019-04-09T15:46:31Z",
+      "side": 1,
+      "message": "The three imbricated ifs are odd :/",
+      "revId": "04a94b1903a6e4784a77279610f5c6767d270a6d",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5adde66e_fb2470dd",
+        "filename": "src/syscall/zx/handle.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 211,
+      "author": {
+        "id": 31168
+      },
+      "writtenOn": "2019-04-09T15:46:31Z",
+      "side": 1,
+      "message": "Is it legal to wait on no items?",
+      "revId": "04a94b1903a6e4784a77279610f5c6767d270a6d",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    }
+  ]
+}
