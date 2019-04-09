@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "2751b653_1ca4edd2",
+        "filename": "src/net/ipsock_fuchsia.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 71,
+      "author": {
+        "id": 30935
+      },
+      "writtenOn": "2019-04-09T15:54:33Z",
+      "side": 1,
+      "message": "ah, yes, i could revert this. it was done so that the various `err`s didn\u0027t have to have the same type. What would you prefer?",
+      "parentUuid": "ce8c9e98_b8d4ba5a",
+      "revId": "04a94b1903a6e4784a77279610f5c6767d270a6d",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "5adde66e_fb2470dd",
         "filename": "src/syscall/zx/handle.go",
         "patchSetId": 4
@@ -33,6 +51,24 @@
       "revId": "04a94b1903a6e4784a77279610f5c6767d270a6d",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c2967c71_6925e760",
+        "filename": "src/syscall/zx/handle.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 211,
+      "author": {
+        "id": 30935
+      },
+      "writtenOn": "2019-04-09T15:54:33Z",
+      "side": 1,
+      "message": "I don\u0027t see anything in the docs that says it is not https://fuchsia.googlesource.com/fuchsia/+/master/zircon/docs/syscalls/object_wait_many.md",
+      "parentUuid": "5adde66e_fb2470dd",
+      "revId": "04a94b1903a6e4784a77279610f5c6767d270a6d",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
     }
   ]
 }
