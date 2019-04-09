@@ -800,21 +800,6 @@ TEXT runtime·vdsoCall_zx_thread_write_state(SB),NOSPLIT,$0-28
 	MOVD $0, m_vdsoSP(R21)
 	RET
 
-// func vdsoCall_zx_thread_set_priority(prio int32) int32
-TEXT runtime·vdsoCall_zx_thread_set_priority(SB),NOSPLIT,$0-12
-	GO_ARGS
-	NO_LOCAL_POINTERS
-	MOVD g_m(g), R21
-	MOVD LR, m_vdsoPC(R21)
-	MOVD RSP, R20
-	MOVD R20, m_vdsoSP(R21)
-	MOVW prio+0(FP), R0
-	BL vdso_zx_thread_set_priority(SB)
-	MOVW R0, ret+8(FP)
-	MOVD g_m(g), R21
-	MOVD $0, m_vdsoSP(R21)
-	RET
-
 // func vdsoCall_zx_process_exit(retcode int64)
 TEXT runtime·vdsoCall_zx_process_exit(SB),NOSPLIT,$0-8
 	GO_ARGS
