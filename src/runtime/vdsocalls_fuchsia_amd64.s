@@ -1044,26 +1044,6 @@ TEXT runtime·vdsoCall_zx_thread_write_state(SB),NOSPLIT,$8-28
 	MOVQ $0, m_vdsoSP(R14)
 	RET
 
-// func vdsoCall_zx_thread_set_priority(prio int32) int32
-TEXT runtime·vdsoCall_zx_thread_set_priority(SB),NOSPLIT,$8-12
-	GO_ARGS
-	NO_LOCAL_POINTERS
-	get_tls(CX)
-	MOVQ g(CX), AX
-	MOVQ g_m(AX), R14
-	PUSHQ R14
-	MOVQ 24(SP), DX
-	MOVQ DX, m_vdsoPC(R14)
-	LEAQ 24(SP), DX
-	MOVQ DX, m_vdsoSP(R14)
-	MOVL prio+0(FP), DI
-	MOVQ vdso_zx_thread_set_priority(SB), AX
-	CALL AX
-	MOVL AX, ret+8(FP)
-	POPQ R14
-	MOVQ $0, m_vdsoSP(R14)
-	RET
-
 // func vdsoCall_zx_process_exit(retcode int64)
 TEXT runtime·vdsoCall_zx_process_exit(SB),NOSPLIT,$8-8
 	GO_ARGS

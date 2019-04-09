@@ -62,7 +62,6 @@ var vdsoSymbolKeys = []vdsoSymbolKey{
 	{"_zx_thread_start", 0xea59505a, &vdso_zx_thread_start},
 	{"_zx_thread_read_state", 0x82fd0a88, &vdso_zx_thread_read_state},
 	{"_zx_thread_write_state", 0xb9265eb7, &vdso_zx_thread_write_state},
-	{"_zx_thread_set_priority", 0xb8704059, &vdso_zx_thread_set_priority},
 	{"_zx_process_exit", 0xc7f8a64d, &vdso_zx_process_exit},
 	{"_zx_process_create", 0xa3a21647, &vdso_zx_process_create},
 	{"_zx_process_start", 0xc80873a1, &vdso_zx_process_start},
@@ -198,7 +197,6 @@ var vdsoSymbolKeys = []vdsoSymbolKey{
 //go:cgo_import_dynamic vdso_zx_thread_start _zx_thread_start
 //go:cgo_import_dynamic vdso_zx_thread_read_state _zx_thread_read_state
 //go:cgo_import_dynamic vdso_zx_thread_write_state _zx_thread_write_state
-//go:cgo_import_dynamic vdso_zx_thread_set_priority _zx_thread_set_priority
 //go:cgo_import_dynamic vdso_zx_process_exit _zx_process_exit
 //go:cgo_import_dynamic vdso_zx_process_create _zx_process_create
 //go:cgo_import_dynamic vdso_zx_process_start _zx_process_start
@@ -333,7 +331,6 @@ var vdsoSymbolKeys = []vdsoSymbolKey{
 //go:linkname vdso_zx_thread_start vdso_zx_thread_start
 //go:linkname vdso_zx_thread_read_state vdso_zx_thread_read_state
 //go:linkname vdso_zx_thread_write_state vdso_zx_thread_write_state
-//go:linkname vdso_zx_thread_set_priority vdso_zx_thread_set_priority
 //go:linkname vdso_zx_process_exit vdso_zx_process_exit
 //go:linkname vdso_zx_process_create vdso_zx_process_create
 //go:linkname vdso_zx_process_start vdso_zx_process_start
@@ -605,10 +602,6 @@ func vdsoCall_zx_thread_read_state(handle uint32, kind uint32, buffer unsafe.Poi
 //go:noescape
 //go:nosplit
 func vdsoCall_zx_thread_write_state(handle uint32, kind uint32, buffer unsafe.Pointer, buffer_size uint) int32
-
-//go:noescape
-//go:nosplit
-func vdsoCall_zx_thread_set_priority(prio int32) int32
 
 //go:noescape
 //go:nosplit
@@ -1005,7 +998,6 @@ var (
 	vdso_zx_thread_start                        uintptr
 	vdso_zx_thread_read_state                   uintptr
 	vdso_zx_thread_write_state                  uintptr
-	vdso_zx_thread_set_priority                 uintptr
 	vdso_zx_process_exit                        uintptr
 	vdso_zx_process_create                      uintptr
 	vdso_zx_process_start                       uintptr
