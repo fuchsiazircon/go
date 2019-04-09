@@ -190,10 +190,6 @@ TEXT ·Sys_thread_read_state(SB),NOSPLIT,$0
 TEXT ·Sys_thread_write_state(SB),NOSPLIT,$0
 	JMP runtime·vdsoCall_zx_thread_write_state(SB)
 
-// func Sys_thread_set_priority(prio int32) Status
-TEXT ·Sys_thread_set_priority(SB),NOSPLIT,$0
-	JMP runtime·vdsoCall_zx_thread_set_priority(SB)
-
 // func Sys_process_exit(retcode int64)
 TEXT ·Sys_process_exit(SB),NOSPLIT,$0
 	JMP runtime·vdsoCall_zx_process_exit(SB)
