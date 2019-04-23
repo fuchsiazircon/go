@@ -163,6 +163,7 @@ var pkgDeps = map[string][]string{
 	"syscall/zx/fdio/mxc":          {"L0", "C", "syscall"},
 	"syscall/zx/fidl":              {"L0", "math", "reflect", "strconv", "strings"},
 	"syscall/zx/fidl/bindingstest": {"L0"},
+	"syscall/zx/fidl/conformance":  {"syscall/zx/fidl"},
 	"syscall/zx/io":                {"L0"},
 	"syscall/zx/mem":               {"L0"},
 	"syscall/zx/mxnet":             {"L0"},
