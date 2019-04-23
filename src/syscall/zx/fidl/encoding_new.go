@@ -867,7 +867,10 @@ func (m mTable) unmarshal(in *decoder, v reflect.Value) error {
 		ordinal                          = 1
 		index, fieldIndex, presenceIndex = 0, 1, 2
 	)
-	in.nextObject = in.head + maxOrdinal*envelopeSize
+	tableBodyHead := in.nextObject
+	in.nextObject += maxOrdinal * envelopeSize
+	oldHead := in.head
+	in.head = tableBodyHead
 	for ordinal <= maxOrdinal {
 		fieldKnown := index < numKnown && ordinal == m.ordinals[index]
 		if fieldKnown {
@@ -888,6 +891,7 @@ func (m mTable) unmarshal(in *decoder, v reflect.Value) error {
 			presenceIndex += 2 // i.e skip field
 		}
 	}
+	in.head = oldHead
 
 	return nil
 }
