@@ -1,0 +1,55 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "e74ecc10_6e4bd447",
+        "filename": "regen-fidl",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 31168
+      },
+      "writtenOn": "2019-04-23T22:11:13Z",
+      "side": 1,
+      "message": "This is the script to use to regenerate the bindings in third_party/go",
+      "revId": "e819ad509cf0a32de6ad2fcc6b63ec5449078b38",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0ccf8840_323a6332",
+        "filename": "src/syscall/zx/fidl/bindingstest/test.test.fidl",
+        "patchSetId": 1
+      },
+      "lineNbr": 214,
+      "author": {
+        "id": 31168
+      },
+      "writtenOn": "2019-04-23T22:11:13Z",
+      "side": 1,
+      "message": "You can add something like\n\nstruct TestVectorOfSimpleTable {\n  vector\u003cSimpleTable\u003e simple_tables;\n};",
+      "revId": "e819ad509cf0a32de6ad2fcc6b63ec5449078b38",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c1b28a7b_aedc1c50",
+        "filename": "src/syscall/zx/fidl/fidl_test/encoding_new_test.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 564,
+      "author": {
+        "id": 31168
+      },
+      "writtenOn": "2019-04-23T22:11:13Z",
+      "side": 1,
+      "message": "We\u0027d want to add one case here.",
+      "revId": "e819ad509cf0a32de6ad2fcc6b63ec5449078b38",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    }
+  ]
+}
