@@ -707,6 +707,28 @@ func (_ *TestTableWithStringAndVector) InlineSize() int {
 	return 16
 }
 
+type TestWithTableAndInt struct {
+	_     struct{} `fidl2:"s,24,8"`
+	Table SimpleTable
+	Foo   uint64
+}
+
+var _mTestWithTableAndInt = _bindings.CreateLazyMarshaler(TestWithTableAndInt{})
+
+func (msg *TestWithTableAndInt) Marshaler() _bindings.Marshaler {
+	return _mTestWithTableAndInt
+}
+
+// Implements Payload.
+func (_ *TestWithTableAndInt) InlineAlignment() int {
+	return 8
+}
+
+// Implements Payload.
+func (_ *TestWithTableAndInt) InlineSize() int {
+	return 24
+}
+
 type Int64Struct struct {
 	_ struct{} `fidl2:"s,8,8"`
 	X int64

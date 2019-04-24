@@ -562,6 +562,31 @@ func TestAllManualSuccessCases(t *testing.T) {
 		bytes: emptyTable,
 	}.check(t)
 
+	successCase{
+		name: "table-and-int",
+		input: &TestWithTableAndInt{
+			Table: st1,
+			Foo:   0xdeadbeefdeadbeef,
+		},
+		bytes: []byte{
+			5, 0, 0, 0, 0, 0, 0, 0, // max ordinal
+			255, 255, 255, 255, 255, 255, 255, 255, // alloc present
+			0xef, 0xbe, 0xad, 0xde, 0xef, 0xbe, 0xad, 0xde, // uint64 foo
+			8, 0, 0, 0, 0, 0, 0, 0, // envelope 1: num bytes / num handles
+			255, 255, 255, 255, 255, 255, 255, 255, // alloc present
+			0, 0, 0, 0, 0, 0, 0, 0, // envelope 2: num bytes / num handles
+			0, 0, 0, 0, 0, 0, 0, 0, // no alloc
+			0, 0, 0, 0, 0, 0, 0, 0, // envelope 3: num bytes / num handles
+			0, 0, 0, 0, 0, 0, 0, 0, // no alloc
+			0, 0, 0, 0, 0, 0, 0, 0, // envelope 4: num bytes / num handles
+			0, 0, 0, 0, 0, 0, 0, 0, // no alloc
+			8, 0, 0, 0, 0, 0, 0, 0, // envelope 5: num bytes / num handles
+			255, 255, 255, 255, 255, 255, 255, 255, // alloc present
+			42, 0, 0, 0, 0, 0, 0, 0, // field X
+			67, 0, 0, 0, 0, 0, 0, 0, // field Y
+		},
+	}.check(t)
+
 	var xu SampleXUnion
 	xu.SetU(0xdeadbeef)
 	successCase{

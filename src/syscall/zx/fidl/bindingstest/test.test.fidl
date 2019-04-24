@@ -212,6 +212,11 @@ struct TestTableWithStringAndVector {
     TableWithStringAndVector table;
 };
 
+struct TestWithTableAndInt {
+    SimpleTable table;
+    uint64 foo;
+};
+
 union SimpleUnion {
     int32 i32;
     int64 i64;
