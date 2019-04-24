@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "9120073f_ac8361b2",
+        "filename": "regen-fidl",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 33718
+      },
+      "writtenOn": "2019-04-24T00:39:52Z",
+      "side": 1,
+      "message": "Thanks for the pointer. Mailed you http://fuchsia.cl/274217 to try to keep the diffs here minimal.",
+      "parentUuid": "e74ecc10_6e4bd447",
+      "revId": "e819ad509cf0a32de6ad2fcc6b63ec5449078b38",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "0ccf8840_323a6332",
         "filename": "src/syscall/zx/fidl/bindingstest/test.test.fidl",
         "patchSetId": 1
@@ -36,6 +54,24 @@
     },
     {
       "key": {
+        "uuid": "2e5660d3_eb7e92ed",
+        "filename": "src/syscall/zx/fidl/bindingstest/test.test.fidl",
+        "patchSetId": 1
+      },
+      "lineNbr": 214,
+      "author": {
+        "id": 33718
+      },
+      "writtenOn": "2019-04-24T00:39:52Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "0ccf8840_323a6332",
+      "revId": "e819ad509cf0a32de6ad2fcc6b63ec5449078b38",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "c1b28a7b_aedc1c50",
         "filename": "src/syscall/zx/fidl/fidl_test/encoding_new_test.go",
         "patchSetId": 1
@@ -50,6 +86,24 @@
       "revId": "e819ad509cf0a32de6ad2fcc6b63ec5449078b38",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5d9cfe40_3e4fa899",
+        "filename": "src/syscall/zx/fidl/fidl_test/encoding_new_test.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 564,
+      "author": {
+        "id": 33718
+      },
+      "writtenOn": "2019-04-24T00:39:52Z",
+      "side": 1,
+      "message": "Done. Without the change to the code, this new test yields:\n\n    --- FAIL: TestAllManualSuccessCases/table-and-int (0.00s)\n        testutil_test.go:68: unmarshal: failed: bad encoding for ref: \u003cint64 Value\u003e",
+      "parentUuid": "c1b28a7b_aedc1c50",
+      "revId": "e819ad509cf0a32de6ad2fcc6b63ec5449078b38",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
     }
   ]
 }
