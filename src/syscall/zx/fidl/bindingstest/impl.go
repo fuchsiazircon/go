@@ -1153,6 +1153,13 @@ func (u *SimpleTable) GetX() int64 {
 	return u.X
 }
 
+func (u *SimpleTable) GetXWithDefault(_default int64) int64 {
+	if !u.HasX() {
+		return _default
+	}
+	return u.X
+}
+
 func (u *SimpleTable) HasX() bool {
 	return u.XPresent
 }
@@ -1167,6 +1174,13 @@ func (u *SimpleTable) SetY(y int64) {
 }
 
 func (u *SimpleTable) GetY() int64 {
+	return u.Y
+}
+
+func (u *SimpleTable) GetYWithDefault(_default int64) int64 {
+	if !u.HasY() {
+		return _default
+	}
 	return u.Y
 }
 
@@ -1200,6 +1214,13 @@ func (u *OlderSimpleTable) SetX(x int64) {
 }
 
 func (u *OlderSimpleTable) GetX() int64 {
+	return u.X
+}
+
+func (u *OlderSimpleTable) GetXWithDefault(_default int64) int64 {
+	if !u.HasX() {
+		return _default
+	}
 	return u.X
 }
 
@@ -1240,6 +1261,13 @@ func (u *NewerSimpleTable) GetX() int64 {
 	return u.X
 }
 
+func (u *NewerSimpleTable) GetXWithDefault(_default int64) int64 {
+	if !u.HasX() {
+		return _default
+	}
+	return u.X
+}
+
 func (u *NewerSimpleTable) HasX() bool {
 	return u.XPresent
 }
@@ -1257,6 +1285,13 @@ func (u *NewerSimpleTable) GetY() int64 {
 	return u.Y
 }
 
+func (u *NewerSimpleTable) GetYWithDefault(_default int64) int64 {
+	if !u.HasY() {
+		return _default
+	}
+	return u.Y
+}
+
 func (u *NewerSimpleTable) HasY() bool {
 	return u.YPresent
 }
@@ -1271,6 +1306,13 @@ func (u *NewerSimpleTable) SetZ(z int64) {
 }
 
 func (u *NewerSimpleTable) GetZ() int64 {
+	return u.Z
+}
+
+func (u *NewerSimpleTable) GetZWithDefault(_default int64) int64 {
+	if !u.HasZ() {
+		return _default
+	}
 	return u.Z
 }
 
@@ -1311,6 +1353,13 @@ func (u *TableWithStringAndVector) GetFoo() string {
 	return u.Foo
 }
 
+func (u *TableWithStringAndVector) GetFooWithDefault(_default string) string {
+	if !u.HasFoo() {
+		return _default
+	}
+	return u.Foo
+}
+
 func (u *TableWithStringAndVector) HasFoo() bool {
 	return u.FooPresent
 }
@@ -1328,6 +1377,13 @@ func (u *TableWithStringAndVector) GetBar() int32 {
 	return u.Bar
 }
 
+func (u *TableWithStringAndVector) GetBarWithDefault(_default int32) int32 {
+	if !u.HasBar() {
+		return _default
+	}
+	return u.Bar
+}
+
 func (u *TableWithStringAndVector) HasBar() bool {
 	return u.BarPresent
 }
@@ -1342,6 +1398,13 @@ func (u *TableWithStringAndVector) SetBaz(baz []uint8) {
 }
 
 func (u *TableWithStringAndVector) GetBaz() []uint8 {
+	return u.Baz
+}
+
+func (u *TableWithStringAndVector) GetBazWithDefault(_default []uint8) []uint8 {
+	if !u.HasBaz() {
+		return _default
+	}
 	return u.Baz
 }
 
@@ -1382,6 +1445,13 @@ func (u *XUnionInTable) GetBefore() string {
 	return u.Before
 }
 
+func (u *XUnionInTable) GetBeforeWithDefault(_default string) string {
+	if !u.HasBefore() {
+		return _default
+	}
+	return u.Before
+}
+
 func (u *XUnionInTable) HasBefore() bool {
 	return u.BeforePresent
 }
@@ -1399,6 +1469,13 @@ func (u *XUnionInTable) GetXu() SampleXUnion {
 	return u.Xu
 }
 
+func (u *XUnionInTable) GetXuWithDefault(_default SampleXUnion) SampleXUnion {
+	if !u.HasXu() {
+		return _default
+	}
+	return u.Xu
+}
+
 func (u *XUnionInTable) HasXu() bool {
 	return u.XuPresent
 }
@@ -1413,6 +1490,13 @@ func (u *XUnionInTable) SetAfter(after string) {
 }
 
 func (u *XUnionInTable) GetAfter() string {
+	return u.After
+}
+
+func (u *XUnionInTable) GetAfterWithDefault(_default string) string {
+	if !u.HasAfter() {
+		return _default
+	}
 	return u.After
 }
 

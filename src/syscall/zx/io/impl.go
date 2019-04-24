@@ -43,6 +43,7 @@ const (
 	OpenFlagCreateIfAbsent uint32 = 0x00020000
 	// Truncate the object before usage.
 	OpenFlagTruncate uint32 = 0x00040000
+	// Assert that the object to be opened is a directory.
 	// Return an error if the target object is not a directory.
 	OpenFlagDirectory uint32 = 0x00080000
 	// Seek to the end of the object before all writes.
@@ -50,21 +51,22 @@ const (
 	// If the object is a mount point, open the local directory.
 	OpenFlagNoRemote uint32 = 0x00200000
 	// Open a reference to the object, not the object itself.
-	//
-	// If an object is opened or cloned using this method, all other flags
-	// except for:
+	// It is ONLY valid to pass the following flags together with OPEN_FLAG_NODE_REFERENCE:
 	// - OPEN_FLAG_DIRECTORY
+	// - OPEN_FLAG_NOT_DIRECTORY
 	// - OPEN_FLAG_DESCRIBE
-	// Are ignored.
+	// otherwise an error is returned.
+	// If an object is opened or cloned using this method, the resulting connection does not carry
+	// any permission flags.
+	// The resulting node allows a limited set of operations: |GetAttr|, |Clone|, |Close|, |Describe|,
+	// and, if the node is a file, these extra operations: |GetFlags|, |SetFlags|.
 	OpenFlagNodeReference uint32 = 0x00400000
-	// TODO(ZX-1723): Unimplemented.
 	// Binary OR of OPEN_FLAG_DIRECTORY, OPEN_FLAG_NOT_DIRECTORY, OPEN_FLAG_DESCRIBE, and
 	// OPEN_FLAG_NODE_REFERENCE. Flags used when opening a node reference must fall within this mask.
 	OpenFlagsAllowedWithNodeReference uint32 = 0x02c80000
-	// Requests that an "OnOpen" event is sent, with
-	// a non-null NodeInfo (if the open is successful).
+	// Requests that an "OnOpen" event is sent to the interface request.
+	// The event will contain a non-null NodeInfo if the open/clone is successful.
 	OpenFlagDescribe uint32 = 0x00800000
-	// TODO(ZX-1723): Unimplemented.
 	// Specify this flag to request POSIX-compatibility. Currently, it affects permission handling.
 	// During Open:
 	// - If the target path is a directory, the rights on the new connection expands to include
@@ -82,11 +84,9 @@ const (
 	// necessary to enforce hierarchical permissions across mount points, and should have no effect
 	// on the expected behavior for clients.
 	OpenFlagPosix uint32 = 0x01000000
-	// TODO(ZX-1723): Unimplemented.
 	// Assert that the object to be opened is not a directory.
 	// Return an error if the target object is a directory.
 	OpenFlagNotDirectory uint32 = 0x02000000
-	// TODO(ZX-1723): Unimplemented.
 	// When used during clone, the new connection inherits the rights on the source connection,
 	// regardless if it is a file or directory. Otherwise, clone attempts to use the requested rights.
 	// It is invalid to pass any of the OPEN_RIGHT_* flags together with CLONE_FLAGS_SAME_RIGHTS.
@@ -793,13 +793,12 @@ type NodeInterface _bindings.ChannelProxy
 // - OPEN_FLAG_APPEND
 // - OPEN_FLAG_NO_REMOTE
 // - OPEN_FLAG_DESCRIBE
+// - CLONE_FLAG_SAME_RIGHTS
 //
 // All other flags are ignored.
 //
+// TODO(ZX-3676): |flags| should restrict the rights on the resulting cloned object.
 // The cloned object must have rights less than or equal to the original object.
-//
-// TODO: Currently, ulib/fs ignores OPEN_RIGHT_*, and uses the rights of the original
-// connection. This is a bug.
 func (p *NodeInterface) Clone(flags uint32, object NodeInterfaceRequest) error {
 	req_ := &nodeCloneRequest{
 		Flags:  flags,
@@ -842,6 +841,8 @@ func (p *NodeInterface) ExpectOnOpen() (int32, *NodeInfo, error) {
 }
 
 // Synchronizes updates to the node to the underlying media, if it exists.
+//
+// This method does not require any rights.
 func (p *NodeInterface) Sync() (int32, error) {
 	var req_ _bindings.Payload
 	resp_ := &nodeSyncResponse{}
@@ -863,7 +864,6 @@ func (p *NodeInterface) GetAttr() (int32, NodeAttributes, error) {
 // |flags| may be any of NODE_ATTRIBUTE_FLAG_*.
 //
 // This method requires following rights: OPEN_RIGHT_WRITABLE.
-// TODO(ZX-1262): This access restriction is not implemented in ulib/fs.
 func (p *NodeInterface) SetAttr(flags uint32, attributes NodeAttributes) (int32, error) {
 	req_ := &nodeSetAttrRequest{
 		Flags:      flags,
@@ -896,13 +896,12 @@ type Node interface {
 	// - OPEN_FLAG_APPEND
 	// - OPEN_FLAG_NO_REMOTE
 	// - OPEN_FLAG_DESCRIBE
+	// - CLONE_FLAG_SAME_RIGHTS
 	//
 	// All other flags are ignored.
 	//
+	// TODO(ZX-3676): |flags| should restrict the rights on the resulting cloned object.
 	// The cloned object must have rights less than or equal to the original object.
-	//
-	// TODO: Currently, ulib/fs ignores OPEN_RIGHT_*, and uses the rights of the original
-	// connection. This is a bug.
 	Clone(flags uint32, object NodeInterfaceRequest) error
 	// Terminates connection with object.
 	//
@@ -919,6 +918,8 @@ type Node interface {
 	// object. If the status is |ZX_OK|, |info| contains descriptive information about the object
 	// (the same as would be returned by |Describe|).
 	// Synchronizes updates to the node to the underlying media, if it exists.
+	//
+	// This method does not require any rights.
 	Sync() (int32, error)
 	// Acquires information about the node.
 	//
@@ -928,7 +929,6 @@ type Node interface {
 	// |flags| may be any of NODE_ATTRIBUTE_FLAG_*.
 	//
 	// This method requires following rights: OPEN_RIGHT_WRITABLE.
-	// TODO(ZX-1262): This access restriction is not implemented in ulib/fs.
 	SetAttr(flags uint32, attributes NodeAttributes) (int32, error)
 	// Deprecated. Only for use with compatibility with devhost.
 	Ioctl(opcode uint32, maxOut uint64, handles []_zx.Handle, in []uint8) (int32, []_zx.Handle, []uint8, error)
@@ -1660,13 +1660,12 @@ type FileInterface _bindings.ChannelProxy
 // - OPEN_FLAG_APPEND
 // - OPEN_FLAG_NO_REMOTE
 // - OPEN_FLAG_DESCRIBE
+// - CLONE_FLAG_SAME_RIGHTS
 //
 // All other flags are ignored.
 //
+// TODO(ZX-3676): |flags| should restrict the rights on the resulting cloned object.
 // The cloned object must have rights less than or equal to the original object.
-//
-// TODO: Currently, ulib/fs ignores OPEN_RIGHT_*, and uses the rights of the original
-// connection. This is a bug.
 func (p *FileInterface) Clone(flags uint32, object NodeInterfaceRequest) error {
 	req_ := &fileCloneRequest{
 		Flags:  flags,
@@ -1709,6 +1708,8 @@ func (p *FileInterface) ExpectOnOpen() (int32, *NodeInfo, error) {
 }
 
 // Synchronizes updates to the node to the underlying media, if it exists.
+//
+// This method does not require any rights.
 func (p *FileInterface) Sync() (int32, error) {
 	var req_ _bindings.Payload
 	resp_ := &fileSyncResponse{}
@@ -1730,7 +1731,6 @@ func (p *FileInterface) GetAttr() (int32, NodeAttributes, error) {
 // |flags| may be any of NODE_ATTRIBUTE_FLAG_*.
 //
 // This method requires following rights: OPEN_RIGHT_WRITABLE.
-// TODO(ZX-1262): This access restriction is not implemented in ulib/fs.
 func (p *FileInterface) SetAttr(flags uint32, attributes NodeAttributes) (int32, error) {
 	req_ := &fileSetAttrRequest{
 		Flags:      flags,
@@ -1884,13 +1884,12 @@ type File interface {
 	// - OPEN_FLAG_APPEND
 	// - OPEN_FLAG_NO_REMOTE
 	// - OPEN_FLAG_DESCRIBE
+	// - CLONE_FLAG_SAME_RIGHTS
 	//
 	// All other flags are ignored.
 	//
+	// TODO(ZX-3676): |flags| should restrict the rights on the resulting cloned object.
 	// The cloned object must have rights less than or equal to the original object.
-	//
-	// TODO: Currently, ulib/fs ignores OPEN_RIGHT_*, and uses the rights of the original
-	// connection. This is a bug.
 	Clone(flags uint32, object NodeInterfaceRequest) error
 	// Terminates connection with object.
 	//
@@ -1907,6 +1906,8 @@ type File interface {
 	// object. If the status is |ZX_OK|, |info| contains descriptive information about the object
 	// (the same as would be returned by |Describe|).
 	// Synchronizes updates to the node to the underlying media, if it exists.
+	//
+	// This method does not require any rights.
 	Sync() (int32, error)
 	// Acquires information about the node.
 	//
@@ -1916,7 +1917,6 @@ type File interface {
 	// |flags| may be any of NODE_ATTRIBUTE_FLAG_*.
 	//
 	// This method requires following rights: OPEN_RIGHT_WRITABLE.
-	// TODO(ZX-1262): This access restriction is not implemented in ulib/fs.
 	SetAttr(flags uint32, attributes NodeAttributes) (int32, error)
 	// Deprecated. Only for use with compatibility with devhost.
 	Ioctl(opcode uint32, maxOut uint64, handles []_zx.Handle, in []uint8) (int32, []_zx.Handle, []uint8, error)
@@ -2788,13 +2788,12 @@ type DirectoryInterface _bindings.ChannelProxy
 // - OPEN_FLAG_APPEND
 // - OPEN_FLAG_NO_REMOTE
 // - OPEN_FLAG_DESCRIBE
+// - CLONE_FLAG_SAME_RIGHTS
 //
 // All other flags are ignored.
 //
+// TODO(ZX-3676): |flags| should restrict the rights on the resulting cloned object.
 // The cloned object must have rights less than or equal to the original object.
-//
-// TODO: Currently, ulib/fs ignores OPEN_RIGHT_*, and uses the rights of the original
-// connection. This is a bug.
 func (p *DirectoryInterface) Clone(flags uint32, object NodeInterfaceRequest) error {
 	req_ := &directoryCloneRequest{
 		Flags:  flags,
@@ -2837,6 +2836,8 @@ func (p *DirectoryInterface) ExpectOnOpen() (int32, *NodeInfo, error) {
 }
 
 // Synchronizes updates to the node to the underlying media, if it exists.
+//
+// This method does not require any rights.
 func (p *DirectoryInterface) Sync() (int32, error) {
 	var req_ _bindings.Payload
 	resp_ := &directorySyncResponse{}
@@ -2858,7 +2859,6 @@ func (p *DirectoryInterface) GetAttr() (int32, NodeAttributes, error) {
 // |flags| may be any of NODE_ATTRIBUTE_FLAG_*.
 //
 // This method requires following rights: OPEN_RIGHT_WRITABLE.
-// TODO(ZX-1262): This access restriction is not implemented in ulib/fs.
 func (p *DirectoryInterface) SetAttr(flags uint32, attributes NodeAttributes) (int32, error) {
 	req_ := &directorySetAttrRequest{
 		Flags:      flags,
@@ -2884,12 +2884,26 @@ func (p *DirectoryInterface) Ioctl(opcode uint32, maxOut uint64, handles []_zx.H
 
 // Opens a new object relative to this directory object.
 //
-// Flags may be any of the OPEN_FLAG_* and OPEN_RIGHT_* values, bitwise ORed together.
+// |path| may contain multiple segments, separated by "/" characters,
+// and should never be empty i.e. "" is an invalid path.
+//
+// |flags| may be any of the OPEN_FLAG_* and OPEN_RIGHT_* values, bitwise ORed together.
 // The OPEN_FLAG_DESCRIBE flag may cause an |OnOpen| event to be transmitted
 // on the |object| handle, indicating the type of object opened.
 //
 // If an unknown value is sent for either flags or mode, the connection should
 // be closed.
+//
+// OPEN_RIGHTS_* flags provided in |flags| will restrict access rights on the |object| channel
+// which will be connected to the opened entity.
+//
+// Rights are never increased. When you open a nested entity within a directory, you may only
+// request the same rights as what the directory connection already has, or a subset of those.
+// Exceeding those rights causes an access denied error to be transmitted in the
+// |OnOpen| event if applicable, and the |object| connection closed.
+//
+// The caller must specify either one or more of the OPEN_RIGHT_* flags, or
+// the OPEN_FLAG_NODE_REFERENCE flag.
 func (p *DirectoryInterface) Open(flags uint32, mode uint32, path string, object NodeInterfaceRequest) error {
 	req_ := &directoryOpenRequest{
 		Flags:  flags,
@@ -2926,6 +2940,8 @@ func (p *DirectoryInterface) Open(flags uint32, mode uint32, path string, object
 //   ZX_ERR_UNAVAILABLE if |path| is ".".
 //
 // Other errors may be returned for filesystem-specific reasons.
+//
+// This method requires following rights: OPEN_RIGHT_WRITABLE.
 func (p *DirectoryInterface) Unlink(path string) (int32, error) {
 	req_ := &directoryUnlinkRequest{
 		Path: path,
@@ -2953,6 +2969,8 @@ func (p *DirectoryInterface) Unlink(path string) (int32, error) {
 //   char name[0];
 // }
 //
+// This method does not require any rights, since one could always probe for
+// directory contents by triggering name conflicts during file creation.
 func (p *DirectoryInterface) ReadDirents(maxBytes uint64) (int32, []uint8, error) {
 	req_ := &directoryReadDirentsRequest{
 		MaxBytes: maxBytes,
@@ -2963,6 +2981,8 @@ func (p *DirectoryInterface) ReadDirents(maxBytes uint64) (int32, []uint8, error
 }
 
 // Resets the directory seek offset.
+//
+// This method does not require any rights, similar to ReadDirents.
 func (p *DirectoryInterface) Rewind() (int32, error) {
 	var req_ _bindings.Payload
 	resp_ := &directoryRewindResponse{}
@@ -2972,6 +2992,8 @@ func (p *DirectoryInterface) Rewind() (int32, error) {
 
 // Acquires a token to a Directory which can be used to identify
 // access to it at a later point in time.
+//
+// This method requires following rights: OPEN_RIGHT_WRITABLE.
 func (p *DirectoryInterface) GetToken() (int32, _zx.Handle, error) {
 	var req_ _bindings.Payload
 	resp_ := &directoryGetTokenResponse{}
@@ -2980,6 +3002,13 @@ func (p *DirectoryInterface) GetToken() (int32, _zx.Handle, error) {
 }
 
 // Renames an object named src to the name dst, in a directory represented by token.
+//
+// |src/dst| must be resolved object names. Including "/" in any position
+// other than the end of the string will return ZX_ERR_INVALID_ARGS.
+// Returning "/" at the end of either string implies that it must be a
+// directory, or else ZX_ERR_NOT_DIR should be returned.
+//
+// This method requires following rights: OPEN_RIGHT_WRITABLE.
 func (p *DirectoryInterface) Rename(src string, dstParentToken _zx.Handle, dst string) (int32, error) {
 	req_ := &directoryRenameRequest{
 		Src:            src,
@@ -2993,6 +3022,14 @@ func (p *DirectoryInterface) Rename(src string, dstParentToken _zx.Handle, dst s
 
 // Creates a link to an object named src by the name dst, within a directory represented by
 // token.
+//
+// |src| must be a resolved object name. Including "/" in the string will
+// return ZX_ERR_INVALID_ARGS.
+//
+// |dst| must be a resolved object name. Including "/" in the string will
+// return ZX_ERR_INVALID_ARGS.
+//
+// This method requires following rights: OPEN_RIGHT_WRITABLE.
 func (p *DirectoryInterface) Link(src string, dstParentToken _zx.Handle, dst string) (int32, error) {
 	req_ := &directoryLinkRequest{
 		Src:            src,
@@ -3019,6 +3056,8 @@ func (p *DirectoryInterface) Link(src string, dstParentToken _zx.Handle, dst str
 //
 // Mask specifies a bitmask of events to observe.
 // Options must be zero; it is reserved.
+//
+// This method does not require any rights, similar to ReadDirents.
 func (p *DirectoryInterface) Watch(mask uint32, options uint32, watcher _zx.Channel) (int32, error) {
 	req_ := &directoryWatchRequest{
 		Mask:    mask,
@@ -3039,13 +3078,12 @@ type Directory interface {
 	// - OPEN_FLAG_APPEND
 	// - OPEN_FLAG_NO_REMOTE
 	// - OPEN_FLAG_DESCRIBE
+	// - CLONE_FLAG_SAME_RIGHTS
 	//
 	// All other flags are ignored.
 	//
+	// TODO(ZX-3676): |flags| should restrict the rights on the resulting cloned object.
 	// The cloned object must have rights less than or equal to the original object.
-	//
-	// TODO: Currently, ulib/fs ignores OPEN_RIGHT_*, and uses the rights of the original
-	// connection. This is a bug.
 	Clone(flags uint32, object NodeInterfaceRequest) error
 	// Terminates connection with object.
 	//
@@ -3062,6 +3100,8 @@ type Directory interface {
 	// object. If the status is |ZX_OK|, |info| contains descriptive information about the object
 	// (the same as would be returned by |Describe|).
 	// Synchronizes updates to the node to the underlying media, if it exists.
+	//
+	// This method does not require any rights.
 	Sync() (int32, error)
 	// Acquires information about the node.
 	//
@@ -3071,18 +3111,31 @@ type Directory interface {
 	// |flags| may be any of NODE_ATTRIBUTE_FLAG_*.
 	//
 	// This method requires following rights: OPEN_RIGHT_WRITABLE.
-	// TODO(ZX-1262): This access restriction is not implemented in ulib/fs.
 	SetAttr(flags uint32, attributes NodeAttributes) (int32, error)
 	// Deprecated. Only for use with compatibility with devhost.
 	Ioctl(opcode uint32, maxOut uint64, handles []_zx.Handle, in []uint8) (int32, []_zx.Handle, []uint8, error)
 	// Opens a new object relative to this directory object.
 	//
-	// Flags may be any of the OPEN_FLAG_* and OPEN_RIGHT_* values, bitwise ORed together.
+	// |path| may contain multiple segments, separated by "/" characters,
+	// and should never be empty i.e. "" is an invalid path.
+	//
+	// |flags| may be any of the OPEN_FLAG_* and OPEN_RIGHT_* values, bitwise ORed together.
 	// The OPEN_FLAG_DESCRIBE flag may cause an |OnOpen| event to be transmitted
 	// on the |object| handle, indicating the type of object opened.
 	//
 	// If an unknown value is sent for either flags or mode, the connection should
 	// be closed.
+	//
+	// OPEN_RIGHTS_* flags provided in |flags| will restrict access rights on the |object| channel
+	// which will be connected to the opened entity.
+	//
+	// Rights are never increased. When you open a nested entity within a directory, you may only
+	// request the same rights as what the directory connection already has, or a subset of those.
+	// Exceeding those rights causes an access denied error to be transmitted in the
+	// |OnOpen| event if applicable, and the |object| connection closed.
+	//
+	// The caller must specify either one or more of the OPEN_RIGHT_* flags, or
+	// the OPEN_FLAG_NODE_REFERENCE flag.
 	Open(flags uint32, mode uint32, path string, object NodeInterfaceRequest) error
 	// Detaches an object from this directory object.
 	//
@@ -3109,6 +3162,8 @@ type Directory interface {
 	//   ZX_ERR_UNAVAILABLE if |path| is ".".
 	//
 	// Other errors may be returned for filesystem-specific reasons.
+	//
+	// This method requires following rights: OPEN_RIGHT_WRITABLE.
 	Unlink(path string) (int32, error)
 	// Reads a collection of variably sized dirents into a buffer.
 	// The number of dirents in a directory may be very large: akin to
@@ -3128,16 +3183,37 @@ type Directory interface {
 	//   char name[0];
 	// }
 	//
+	// This method does not require any rights, since one could always probe for
+	// directory contents by triggering name conflicts during file creation.
 	ReadDirents(maxBytes uint64) (int32, []uint8, error)
 	// Resets the directory seek offset.
+	//
+	// This method does not require any rights, similar to ReadDirents.
 	Rewind() (int32, error)
 	// Acquires a token to a Directory which can be used to identify
 	// access to it at a later point in time.
+	//
+	// This method requires following rights: OPEN_RIGHT_WRITABLE.
 	GetToken() (int32, _zx.Handle, error)
 	// Renames an object named src to the name dst, in a directory represented by token.
+	//
+	// |src/dst| must be resolved object names. Including "/" in any position
+	// other than the end of the string will return ZX_ERR_INVALID_ARGS.
+	// Returning "/" at the end of either string implies that it must be a
+	// directory, or else ZX_ERR_NOT_DIR should be returned.
+	//
+	// This method requires following rights: OPEN_RIGHT_WRITABLE.
 	Rename(src string, dstParentToken _zx.Handle, dst string) (int32, error)
 	// Creates a link to an object named src by the name dst, within a directory represented by
 	// token.
+	//
+	// |src| must be a resolved object name. Including "/" in the string will
+	// return ZX_ERR_INVALID_ARGS.
+	//
+	// |dst| must be a resolved object name. Including "/" in the string will
+	// return ZX_ERR_INVALID_ARGS.
+	//
+	// This method requires following rights: OPEN_RIGHT_WRITABLE.
 	Link(src string, dstParentToken _zx.Handle, dst string) (int32, error)
 	// Watches a directory, receiving events of added messages on the
 	// watcher request channel.
@@ -3154,6 +3230,8 @@ type Directory interface {
 	//
 	// Mask specifies a bitmask of events to observe.
 	// Options must be zero; it is reserved.
+	//
+	// This method does not require any rights, similar to ReadDirents.
 	Watch(mask uint32, options uint32, watcher _zx.Channel) (int32, error)
 }
 
@@ -4047,13 +4125,12 @@ type DirectoryAdminInterface _bindings.ChannelProxy
 // - OPEN_FLAG_APPEND
 // - OPEN_FLAG_NO_REMOTE
 // - OPEN_FLAG_DESCRIBE
+// - CLONE_FLAG_SAME_RIGHTS
 //
 // All other flags are ignored.
 //
+// TODO(ZX-3676): |flags| should restrict the rights on the resulting cloned object.
 // The cloned object must have rights less than or equal to the original object.
-//
-// TODO: Currently, ulib/fs ignores OPEN_RIGHT_*, and uses the rights of the original
-// connection. This is a bug.
 func (p *DirectoryAdminInterface) Clone(flags uint32, object NodeInterfaceRequest) error {
 	req_ := &directoryAdminCloneRequest{
 		Flags:  flags,
@@ -4096,6 +4173,8 @@ func (p *DirectoryAdminInterface) ExpectOnOpen() (int32, *NodeInfo, error) {
 }
 
 // Synchronizes updates to the node to the underlying media, if it exists.
+//
+// This method does not require any rights.
 func (p *DirectoryAdminInterface) Sync() (int32, error) {
 	var req_ _bindings.Payload
 	resp_ := &directoryAdminSyncResponse{}
@@ -4117,7 +4196,6 @@ func (p *DirectoryAdminInterface) GetAttr() (int32, NodeAttributes, error) {
 // |flags| may be any of NODE_ATTRIBUTE_FLAG_*.
 //
 // This method requires following rights: OPEN_RIGHT_WRITABLE.
-// TODO(ZX-1262): This access restriction is not implemented in ulib/fs.
 func (p *DirectoryAdminInterface) SetAttr(flags uint32, attributes NodeAttributes) (int32, error) {
 	req_ := &directoryAdminSetAttrRequest{
 		Flags:      flags,
@@ -4143,12 +4221,26 @@ func (p *DirectoryAdminInterface) Ioctl(opcode uint32, maxOut uint64, handles []
 
 // Opens a new object relative to this directory object.
 //
-// Flags may be any of the OPEN_FLAG_* and OPEN_RIGHT_* values, bitwise ORed together.
+// |path| may contain multiple segments, separated by "/" characters,
+// and should never be empty i.e. "" is an invalid path.
+//
+// |flags| may be any of the OPEN_FLAG_* and OPEN_RIGHT_* values, bitwise ORed together.
 // The OPEN_FLAG_DESCRIBE flag may cause an |OnOpen| event to be transmitted
 // on the |object| handle, indicating the type of object opened.
 //
 // If an unknown value is sent for either flags or mode, the connection should
 // be closed.
+//
+// OPEN_RIGHTS_* flags provided in |flags| will restrict access rights on the |object| channel
+// which will be connected to the opened entity.
+//
+// Rights are never increased. When you open a nested entity within a directory, you may only
+// request the same rights as what the directory connection already has, or a subset of those.
+// Exceeding those rights causes an access denied error to be transmitted in the
+// |OnOpen| event if applicable, and the |object| connection closed.
+//
+// The caller must specify either one or more of the OPEN_RIGHT_* flags, or
+// the OPEN_FLAG_NODE_REFERENCE flag.
 func (p *DirectoryAdminInterface) Open(flags uint32, mode uint32, path string, object NodeInterfaceRequest) error {
 	req_ := &directoryAdminOpenRequest{
 		Flags:  flags,
@@ -4185,6 +4277,8 @@ func (p *DirectoryAdminInterface) Open(flags uint32, mode uint32, path string, o
 //   ZX_ERR_UNAVAILABLE if |path| is ".".
 //
 // Other errors may be returned for filesystem-specific reasons.
+//
+// This method requires following rights: OPEN_RIGHT_WRITABLE.
 func (p *DirectoryAdminInterface) Unlink(path string) (int32, error) {
 	req_ := &directoryAdminUnlinkRequest{
 		Path: path,
@@ -4212,6 +4306,8 @@ func (p *DirectoryAdminInterface) Unlink(path string) (int32, error) {
 //   char name[0];
 // }
 //
+// This method does not require any rights, since one could always probe for
+// directory contents by triggering name conflicts during file creation.
 func (p *DirectoryAdminInterface) ReadDirents(maxBytes uint64) (int32, []uint8, error) {
 	req_ := &directoryAdminReadDirentsRequest{
 		MaxBytes: maxBytes,
@@ -4222,6 +4318,8 @@ func (p *DirectoryAdminInterface) ReadDirents(maxBytes uint64) (int32, []uint8, 
 }
 
 // Resets the directory seek offset.
+//
+// This method does not require any rights, similar to ReadDirents.
 func (p *DirectoryAdminInterface) Rewind() (int32, error) {
 	var req_ _bindings.Payload
 	resp_ := &directoryAdminRewindResponse{}
@@ -4231,6 +4329,8 @@ func (p *DirectoryAdminInterface) Rewind() (int32, error) {
 
 // Acquires a token to a Directory which can be used to identify
 // access to it at a later point in time.
+//
+// This method requires following rights: OPEN_RIGHT_WRITABLE.
 func (p *DirectoryAdminInterface) GetToken() (int32, _zx.Handle, error) {
 	var req_ _bindings.Payload
 	resp_ := &directoryAdminGetTokenResponse{}
@@ -4239,6 +4339,13 @@ func (p *DirectoryAdminInterface) GetToken() (int32, _zx.Handle, error) {
 }
 
 // Renames an object named src to the name dst, in a directory represented by token.
+//
+// |src/dst| must be resolved object names. Including "/" in any position
+// other than the end of the string will return ZX_ERR_INVALID_ARGS.
+// Returning "/" at the end of either string implies that it must be a
+// directory, or else ZX_ERR_NOT_DIR should be returned.
+//
+// This method requires following rights: OPEN_RIGHT_WRITABLE.
 func (p *DirectoryAdminInterface) Rename(src string, dstParentToken _zx.Handle, dst string) (int32, error) {
 	req_ := &directoryAdminRenameRequest{
 		Src:            src,
@@ -4252,6 +4359,14 @@ func (p *DirectoryAdminInterface) Rename(src string, dstParentToken _zx.Handle, 
 
 // Creates a link to an object named src by the name dst, within a directory represented by
 // token.
+//
+// |src| must be a resolved object name. Including "/" in the string will
+// return ZX_ERR_INVALID_ARGS.
+//
+// |dst| must be a resolved object name. Including "/" in the string will
+// return ZX_ERR_INVALID_ARGS.
+//
+// This method requires following rights: OPEN_RIGHT_WRITABLE.
 func (p *DirectoryAdminInterface) Link(src string, dstParentToken _zx.Handle, dst string) (int32, error) {
 	req_ := &directoryAdminLinkRequest{
 		Src:            src,
@@ -4278,6 +4393,8 @@ func (p *DirectoryAdminInterface) Link(src string, dstParentToken _zx.Handle, ds
 //
 // Mask specifies a bitmask of events to observe.
 // Options must be zero; it is reserved.
+//
+// This method does not require any rights, similar to ReadDirents.
 func (p *DirectoryAdminInterface) Watch(mask uint32, options uint32, watcher _zx.Channel) (int32, error) {
 	req_ := &directoryAdminWatchRequest{
 		Mask:    mask,
@@ -4359,13 +4476,12 @@ type DirectoryAdmin interface {
 	// - OPEN_FLAG_APPEND
 	// - OPEN_FLAG_NO_REMOTE
 	// - OPEN_FLAG_DESCRIBE
+	// - CLONE_FLAG_SAME_RIGHTS
 	//
 	// All other flags are ignored.
 	//
+	// TODO(ZX-3676): |flags| should restrict the rights on the resulting cloned object.
 	// The cloned object must have rights less than or equal to the original object.
-	//
-	// TODO: Currently, ulib/fs ignores OPEN_RIGHT_*, and uses the rights of the original
-	// connection. This is a bug.
 	Clone(flags uint32, object NodeInterfaceRequest) error
 	// Terminates connection with object.
 	//
@@ -4382,6 +4498,8 @@ type DirectoryAdmin interface {
 	// object. If the status is |ZX_OK|, |info| contains descriptive information about the object
 	// (the same as would be returned by |Describe|).
 	// Synchronizes updates to the node to the underlying media, if it exists.
+	//
+	// This method does not require any rights.
 	Sync() (int32, error)
 	// Acquires information about the node.
 	//
@@ -4391,18 +4509,31 @@ type DirectoryAdmin interface {
 	// |flags| may be any of NODE_ATTRIBUTE_FLAG_*.
 	//
 	// This method requires following rights: OPEN_RIGHT_WRITABLE.
-	// TODO(ZX-1262): This access restriction is not implemented in ulib/fs.
 	SetAttr(flags uint32, attributes NodeAttributes) (int32, error)
 	// Deprecated. Only for use with compatibility with devhost.
 	Ioctl(opcode uint32, maxOut uint64, handles []_zx.Handle, in []uint8) (int32, []_zx.Handle, []uint8, error)
 	// Opens a new object relative to this directory object.
 	//
-	// Flags may be any of the OPEN_FLAG_* and OPEN_RIGHT_* values, bitwise ORed together.
+	// |path| may contain multiple segments, separated by "/" characters,
+	// and should never be empty i.e. "" is an invalid path.
+	//
+	// |flags| may be any of the OPEN_FLAG_* and OPEN_RIGHT_* values, bitwise ORed together.
 	// The OPEN_FLAG_DESCRIBE flag may cause an |OnOpen| event to be transmitted
 	// on the |object| handle, indicating the type of object opened.
 	//
 	// If an unknown value is sent for either flags or mode, the connection should
 	// be closed.
+	//
+	// OPEN_RIGHTS_* flags provided in |flags| will restrict access rights on the |object| channel
+	// which will be connected to the opened entity.
+	//
+	// Rights are never increased. When you open a nested entity within a directory, you may only
+	// request the same rights as what the directory connection already has, or a subset of those.
+	// Exceeding those rights causes an access denied error to be transmitted in the
+	// |OnOpen| event if applicable, and the |object| connection closed.
+	//
+	// The caller must specify either one or more of the OPEN_RIGHT_* flags, or
+	// the OPEN_FLAG_NODE_REFERENCE flag.
 	Open(flags uint32, mode uint32, path string, object NodeInterfaceRequest) error
 	// Detaches an object from this directory object.
 	//
@@ -4429,6 +4560,8 @@ type DirectoryAdmin interface {
 	//   ZX_ERR_UNAVAILABLE if |path| is ".".
 	//
 	// Other errors may be returned for filesystem-specific reasons.
+	//
+	// This method requires following rights: OPEN_RIGHT_WRITABLE.
 	Unlink(path string) (int32, error)
 	// Reads a collection of variably sized dirents into a buffer.
 	// The number of dirents in a directory may be very large: akin to
@@ -4448,16 +4581,37 @@ type DirectoryAdmin interface {
 	//   char name[0];
 	// }
 	//
+	// This method does not require any rights, since one could always probe for
+	// directory contents by triggering name conflicts during file creation.
 	ReadDirents(maxBytes uint64) (int32, []uint8, error)
 	// Resets the directory seek offset.
+	//
+	// This method does not require any rights, similar to ReadDirents.
 	Rewind() (int32, error)
 	// Acquires a token to a Directory which can be used to identify
 	// access to it at a later point in time.
+	//
+	// This method requires following rights: OPEN_RIGHT_WRITABLE.
 	GetToken() (int32, _zx.Handle, error)
 	// Renames an object named src to the name dst, in a directory represented by token.
+	//
+	// |src/dst| must be resolved object names. Including "/" in any position
+	// other than the end of the string will return ZX_ERR_INVALID_ARGS.
+	// Returning "/" at the end of either string implies that it must be a
+	// directory, or else ZX_ERR_NOT_DIR should be returned.
+	//
+	// This method requires following rights: OPEN_RIGHT_WRITABLE.
 	Rename(src string, dstParentToken _zx.Handle, dst string) (int32, error)
 	// Creates a link to an object named src by the name dst, within a directory represented by
 	// token.
+	//
+	// |src| must be a resolved object name. Including "/" in the string will
+	// return ZX_ERR_INVALID_ARGS.
+	//
+	// |dst| must be a resolved object name. Including "/" in the string will
+	// return ZX_ERR_INVALID_ARGS.
+	//
+	// This method requires following rights: OPEN_RIGHT_WRITABLE.
 	Link(src string, dstParentToken _zx.Handle, dst string) (int32, error)
 	// Watches a directory, receiving events of added messages on the
 	// watcher request channel.
@@ -4474,6 +4628,8 @@ type DirectoryAdmin interface {
 	//
 	// Mask specifies a bitmask of events to observe.
 	// Options must be zero; it is reserved.
+	//
+	// This method does not require any rights, similar to ReadDirents.
 	Watch(mask uint32, options uint32, watcher _zx.Channel) (int32, error)
 	// Mount a channel representing a remote filesystem onto this directory.
 	// All future requests to this node will be forwarded to the remote filesystem.
