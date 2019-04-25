@@ -1,9 +1,13 @@
 #!/bin/bash
 set -eu
 
+clangbin="clang"
+if [[ -n "${CLANG_PREFIX}" ]]; then
+	clangbin="${CLANG_PREFIX}/${clangbin}"
+fi
+
 if [[ "${GOOS}" != "fuchsia" ]]; then
-	echo >&2 "This script should not be used unless GOOS=fuchsia"
-	exit 1
+        exec "${clangbin}" "$@"
 fi
 
 case "${GOARCH}" in
@@ -22,10 +26,5 @@ extra_args+=(-Qunused-arguments)
 extra_args+=(--sysroot="${ZIRCON_SYSROOT}")
 extra_args+=(-I"${FDIO_INCLUDE}")
 extra_args+=(-L"${FUCHSIA_SHARED_LIBS}")
-
-clangbin="clang"
-if [[ -n "${CLANG_PREFIX}" ]]; then
-	clangbin="${CLANG_PREFIX}/${clangbin}"
-fi
 
 exec "${clangbin}" --target="${CLANG_TRIPLE}" "${extra_args[@]}" "$@"
