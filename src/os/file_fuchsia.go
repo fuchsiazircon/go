@@ -35,7 +35,10 @@ func syscallMode(i FileMode) (o uint32) {
 }
 
 func (f *File) chmod(mode FileMode) error {
-	return errors.New("os: Chmod unimplemented on fuchsia")
+	if err := f.checkValid("chmod"); err != nil {
+		return err
+	}
+	return chmod(f.Name(), mode)
 }
 
 func (f *File) Chown(uid, gid int) error {
@@ -43,7 +46,11 @@ func (f *File) Chown(uid, gid int) error {
 }
 
 func chmod(name string, mode FileMode) error {
-	return errors.New("os: chmod unimplemented on fuchsia")
+	if _, err := Stat(name); err != nil {
+		return err
+	}
+
+	return nil
 }
 
 func Chown(name string, uid, gid int) error {
