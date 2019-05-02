@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "6695964b_f4f60ccd",
+        "filename": "src/go/build/deps_test.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 166,
+      "author": {
+        "id": 31168
+      },
+      "writtenOn": "2019-05-02T19:08:08Z",
+      "side": 1,
+      "message": "Should we work to move testing of syscall/zx/fidl into different packages, e.g. syscalltesting/zx/fidl?",
+      "revId": "986d357010d19f8e07b0eea681a6ce7d0e18d56a",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    }
+  ]
+}
