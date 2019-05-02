@@ -34,6 +34,24 @@
       "revId": "986d357010d19f8e07b0eea681a6ce7d0e18d56a",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "33a9ef97_78bf67fd",
+        "filename": "src/go/build/deps_test.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 166,
+      "author": {
+        "id": 31168
+      },
+      "writtenOn": "2019-05-02T20:15:44Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "2e48c992_419ba80f",
+      "revId": "986d357010d19f8e07b0eea681a6ce7d0e18d56a",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
     }
   ]
 }
