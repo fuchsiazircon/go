@@ -116,12 +116,6 @@ struct TestStruct2 {
 struct EmptyStruct {
 };
 
-struct TestEmptyStructSandwich {
-  string before;
-  EmptyStruct es;
-  string after;
-};
-
 union Union1 {
     array<int8>:3 a;
     TestSimple b;
@@ -202,16 +196,6 @@ struct TestNewerSimpleTable {
     NewerSimpleTable table;
 };
 
-table TableWithStringAndVector {
-    1: string foo;
-    2: int32 bar;
-    3: vector<uint8> baz;
-};
-
-struct TestTableWithStringAndVector {
-    TableWithStringAndVector table;
-};
-
 struct TestWithTableAndInt {
     SimpleTable table;
     uint64 foo;
@@ -227,34 +211,6 @@ union SimpleUnion {
 
 struct Int64Struct {
     int64 x;
-};
-
-xunion SampleXUnion {
-    uint32 u;
-    SimpleUnion su;
-    SimpleTable st;
-};
-
-struct TestInlineXUnionInStruct {
-    string before;
-    SampleXUnion xu;
-    string after;
-};
-
-struct TestOptionalXUnionInStruct {
-    string before;
-    SampleXUnion? xu;
-    string after;
-};
-
-table XUnionInTable {
-    1: string before;
-    2: SampleXUnion xu;
-    3: string after;
-};
-
-struct TestXUnionInTable {
-    XUnionInTable value;
 };
 
 // examples from fuchsia world.
@@ -287,19 +243,4 @@ struct TestAddEthernetDeviceRequest {
     string topological_path;
     InterfaceConfig config;
     EthernetDevice device;
-};
-
-struct NodeAttributes {
-    uint32 mode;
-    uint64 id;
-    uint64 content_size;
-    uint64 storage_size;
-    uint64 link_count;
-    uint64 creation_time;
-    uint64 modification_time;
-};
-
-struct TestFileGetAttrResponse {
-    zx.status s;
-    NodeAttributes attributes;
 };
