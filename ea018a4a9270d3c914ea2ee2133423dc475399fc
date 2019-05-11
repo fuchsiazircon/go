@@ -16,6 +16,24 @@
       "revId": "ea018a4a9270d3c914ea2ee2133423dc475399fc",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "32194b72_b185acc0",
+        "filename": "src/syscall/zx/fidl/fidl_test/encoding_new_test.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 31168
+      },
+      "writtenOn": "2019-05-11T12:54:16Z",
+      "side": 1,
+      "message": "It\u0027s not generated, hand coded. The reason this copyright was wrong is that a lot of Go sources are in third_party/go, and I must have incorrectly copied one to get started, without realizing this difference.",
+      "parentUuid": "605c4c9c_827acc76",
+      "revId": "ea018a4a9270d3c914ea2ee2133423dc475399fc",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
     }
   ]
 }
