@@ -720,11 +720,6 @@ func TestDialerDualStack(t *testing.T) {
 }
 
 func TestDialerKeepAlive(t *testing.T) {
-	// TODO(TC-149): disabled without further triage. Needs work.
-	if runtime.GOOS == "fuchsia" {
-		t.Skip("network test disabled for GOOS=fuchsia")
-	}
-
 	handler := func(ls *localServer, ln Listener) {
 		for {
 			c, err := ln.Accept()
