@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "28ca0349_ec9b03c1",
+        "filename": "src/net/tcpsockopt_fuchsia.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 30935
+      },
+      "writtenOn": "2019-05-11T18:02:38Z",
+      "side": 1,
+      "message": "all the error returns should be wapped in wrapSyscallError as is done in https://github.com/golang/go/blob/9ff11b026089791c4d2bc14c17647f3cb4f4aa22/src/net/tcpsockopt_posix.go",
+      "range": {
+        "startLine": 14,
+        "startChar": 5,
+        "endLine": 14,
+        "endChar": 15
+      },
+      "revId": "ebc26c7e834ebbbcfb1494ea2bf2766338b3be35",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    }
+  ]
+}
