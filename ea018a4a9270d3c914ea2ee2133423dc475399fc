@@ -34,6 +34,24 @@
       "revId": "ea018a4a9270d3c914ea2ee2133423dc475399fc",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "04960ad6_acbe6555",
+        "filename": "src/syscall/zx/fidl/fidl_test/encoding_new_test.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 31447
+      },
+      "writtenOn": "2019-05-12T03:44:25Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "32194b72_b185acc0",
+      "revId": "ea018a4a9270d3c914ea2ee2133423dc475399fc",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
     }
   ]
 }
