@@ -51,7 +51,7 @@ func CreateLazyMarshaler(sample interface{}) Marshaler {
 }
 
 type lazyMarshaler struct {
-	sync.Mutex
+	once sync.Once
 	sample   interface{}
 	delegate Marshaler
 }
@@ -60,37 +60,22 @@ type lazyMarshaler struct {
 var _ Marshaler = &lazyMarshaler{}
 
 func (m *lazyMarshaler) init() {
-	m.Lock()
-	defer m.Unlock()
-
-	// Someone could have raced us between a call to init() and
-	// locking, avoid erroring out by referencing a nil sample.
-	if m.sample == nil {
-		return
-	}
-
 	m.delegate = MustCreateMarshaler(m.sample)
 	m.sample = nil
 }
 
 func (m *lazyMarshaler) getSize() int {
-	if m.delegate == nil {
-		m.init()
-	}
+	m.once.Do(m.init)
 	return m.delegate.getSize()
 }
 
 func (m *lazyMarshaler) marshal(v reflect.Value, out *encoder) error {
-	if m.delegate == nil {
-		m.init()
-	}
+	m.once.Do(m.init)
 	return m.delegate.marshal(v, out)
 }
 
 func (m *lazyMarshaler) unmarshal(in *decoder, v reflect.Value) error {
-	if m.delegate == nil {
-		m.init()
-	}
+	m.once.Do(m.init)
 	return m.delegate.unmarshal(in, v)
 }
 
