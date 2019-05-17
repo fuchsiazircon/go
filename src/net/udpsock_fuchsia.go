@@ -12,7 +12,7 @@ import (
 
 func (a *UDPAddr) encode() ([]byte, error) {
 	b := make([]byte, mxnet.SockaddrLen)
-	_, err := mxnet.EncodeSockaddr(b, mxnet.Addr(a.IP), uint16(a.Port))
+	_, err := mxnet.EncodeSockaddr(b, mxnet.Addr(a.IP), uint16(a.Port), uint32(zoneCache.index(a.Zone)))
 	return b, err
 }
 
@@ -26,9 +26,9 @@ func (a *UDPAddr) family() int {
 	return syscall.AF_INET6
 }
 
-func (a *UDPAddr) sockaddr(family int) (addr mxnet.Addr, port uint16, err error) {
+func (a *UDPAddr) sockaddr(family int) (addr mxnet.Addr, port uint16, zone uint32, err error) {
 	if a == nil {
-		return "", 0, nil
+		return "", 0, 0, nil
 	}
 	return ipToSockaddr(family, a.IP, a.Port, a.Zone)
 }
