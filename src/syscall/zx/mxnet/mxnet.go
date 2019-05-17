@@ -43,7 +43,7 @@ func EncodeSockmsgHdr(dst []byte, addr Addr, port uint16, flags int) (err error)
 	}
 	var n int
 	if addr != "" || port != 0 {
-		n, err = EncodeSockaddr(dst, addr, port)
+		n, err = EncodeSockaddr(dst, addr, port, 0)
 		if err != nil {
 			return err
 		}
@@ -98,7 +98,7 @@ func DecodeSockaddr(data []byte) (addr Addr, port uint16, err error) {
 	}
 }
 
-func EncodeSockaddr(dst []byte, addr Addr, port uint16) (int, error) {
+func EncodeSockaddr(dst []byte, addr Addr, port uint16, zone uint32) (int, error) {
 	switch len(addr) {
 	case 0, 4:
 		if len(dst) < c_sockaddr_in_len {
@@ -115,6 +115,7 @@ func EncodeSockaddr(dst []byte, addr Addr, port uint16) (int, error) {
 		}
 		sockaddr := c_sockaddr_in6{sin6_family: AF_INET6}
 		sockaddr.sin6_port.setPort(port)
+		sockaddr.sin6_scope_id = zone
 		copy(sockaddr.sin6_addr[:], addr)
 		srcb := (*[unsafe.Sizeof(sockaddr)]byte)(unsafe.Pointer(&sockaddr))[:]
 		return copy(dst, srcb), nil
