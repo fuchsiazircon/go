@@ -1171,6 +1171,8 @@ var cgoExclude = map[string]bool{
 }
 
 var cgoSyscallExclude = map[string]bool{
+	"internal/fuchsia/port": true,
+
 	"runtime/cgo":  true,
 	"runtime/race": true,
 	"runtime/msan": true,
