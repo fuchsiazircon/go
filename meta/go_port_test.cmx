@@ -1,0 +1,10 @@
+{
+    "program": {
+        "binary": "test/go_port_test"
+    },
+    "sandbox": {
+    	"features": [
+            "deprecated-ambient-replace-as-executable"
+        ]
+    }
+}
