@@ -74,6 +74,10 @@ group("go_runtime") {
   ]
 }
 
+go_test("go_port_test") {
+  gopackage = "internal/fuchsia/port_test"
+}
+
 go_test("go_dispatch_test") {
   gopackages = ["syscall/zx/dispatch"]
 }
@@ -120,6 +124,7 @@ test_package("go_stdlib_tests") {
     ":go_dispatch_test",
     ":go_net_test",
     ":go_os_test",
+    ":go_port_test",
     ":go_pprof_test",
     ":go_zxwait_test",
   ]
@@ -133,6 +138,9 @@ test_package("go_stdlib_tests") {
     },
     {
       name = "go_os_test"
+    },
+    {
+      name = "go_port_test"
     },
     {
       name = "go_pprof_test"
