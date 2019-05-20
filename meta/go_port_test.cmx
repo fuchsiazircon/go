@@ -1,0 +1,10 @@
+{
+    "program": {
+        "binary": "test/go_port_test"
+    },
+    "sandbox": {
+        "services": [
+            "fuchsia.process.Launcher"
+        ]
+    }
+}
