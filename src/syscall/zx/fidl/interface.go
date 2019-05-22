@@ -45,11 +45,6 @@ type Proxy interface {
 	SendNew(ordinal uint32, req Message) error
 	RecvNew(ordinal uint32, resp Message, gen_ordinal ...uint32) error
 	CallNew(ordinal uint32, req Message, resp Message) error
-
-	// TODO(pascallouis): delete when migration is over
-	Send(ordinal uint32, req Payload) error
-	Recv(ordinal uint32, resp Payload, gen_ordinal ...uint32) error
-	Call(ordinal uint32, req Payload, resp Payload) error
 }
 
 // Stub represents a generated type which wraps the server-side implementation of a
@@ -65,9 +60,6 @@ type Stub interface {
 	// the method implementation. It then optionally returns a response if the
 	// method has a response.
 	DispatchNew(ordinal uint32, bytes []byte, handles []zx.Handle) (Message, error)
-
-	// TODO(pascallouis): delete post migration.
-	Dispatch(ordinal uint32, bytes []byte, handles []zx.Handle) (Payload, error)
 }
 
 // ChannelProxy a Proxy that is backed by a channel.

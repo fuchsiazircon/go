@@ -18,38 +18,38 @@ import (
 
 const (
 	// Indicates the file is ready for reading.
-	FileSignalReadable uint32 = 0x01000000
+	FileSignalReadable uint32 = 16777216
 	// Indicates the file is ready for writing.
-	FileSignalWritable uint32 = 0x02000000
+	FileSignalWritable uint32 = 33554432
 	// Indicates the device is ready for reading.
-	DeviceSignalReadable uint32 = 0x01000000
+	DeviceSignalReadable uint32 = 16777216
 	// Indicates the device is ready for writing.
-	DeviceSignalWritable uint32 = 0x02000000
+	DeviceSignalWritable uint32 = 33554432
 	// Indicates the device has encountered an error state.
-	DeviceSignalError uint32 = 0x04000000
+	DeviceSignalError uint32 = 67108864
 	// Indicates the device has hung up on the current connection.
-	DeviceSignalHangup uint32 = 0x08000000
+	DeviceSignalHangup uint32 = 134217728
 	// Indicates an out-of-band state transition has occurred.
-	DeviceSignalOob uint32 = 0x10000000
+	DeviceSignalOob uint32 = 268435456
 	// Can read from target object.
-	OpenRightReadable uint32 = 0x00000001
+	OpenRightReadable uint32 = 1
 	// Can write to target object.
-	OpenRightWritable uint32 = 0x00000002
+	OpenRightWritable uint32 = 2
 	// Connection can mount/umount filesystem.
-	OpenRightAdmin uint32 = 0x00000004
+	OpenRightAdmin uint32 = 4
 	// Create the object if it doesn't exist.
-	OpenFlagCreate uint32 = 0x00010000
+	OpenFlagCreate uint32 = 65536
 	// (with Create) Fail if the object already exists.
-	OpenFlagCreateIfAbsent uint32 = 0x00020000
+	OpenFlagCreateIfAbsent uint32 = 131072
 	// Truncate the object before usage.
-	OpenFlagTruncate uint32 = 0x00040000
+	OpenFlagTruncate uint32 = 262144
 	// Assert that the object to be opened is a directory.
 	// Return an error if the target object is not a directory.
-	OpenFlagDirectory uint32 = 0x00080000
+	OpenFlagDirectory uint32 = 524288
 	// Seek to the end of the object before all writes.
-	OpenFlagAppend uint32 = 0x00100000
+	OpenFlagAppend uint32 = 1048576
 	// If the object is a mount point, open the local directory.
-	OpenFlagNoRemote uint32 = 0x00200000
+	OpenFlagNoRemote uint32 = 2097152
 	// Open a reference to the object, not the object itself.
 	// It is ONLY valid to pass the following flags together with OPEN_FLAG_NODE_REFERENCE:
 	// - OPEN_FLAG_DIRECTORY
@@ -60,13 +60,13 @@ const (
 	// any permission flags.
 	// The resulting node allows a limited set of operations: |GetAttr|, |Clone|, |Close|, |Describe|,
 	// and, if the node is a file, these extra operations: |GetFlags|, |SetFlags|.
-	OpenFlagNodeReference uint32 = 0x00400000
+	OpenFlagNodeReference uint32 = 4194304
 	// Binary OR of OPEN_FLAG_DIRECTORY, OPEN_FLAG_NOT_DIRECTORY, OPEN_FLAG_DESCRIBE, and
 	// OPEN_FLAG_NODE_REFERENCE. Flags used when opening a node reference must fall within this mask.
-	OpenFlagsAllowedWithNodeReference uint32 = 0x02c80000
+	OpenFlagsAllowedWithNodeReference uint32 = 46661632
 	// Requests that an "OnOpen" event is sent to the interface request.
 	// The event will contain a non-null NodeInfo if the open/clone is successful.
-	OpenFlagDescribe uint32 = 0x00800000
+	OpenFlagDescribe uint32 = 8388608
 	// Specify this flag to request POSIX-compatibility. Currently, it affects permission handling.
 	// During Open:
 	// - If the target path is a directory, the rights on the new connection expands to include
@@ -83,28 +83,28 @@ const (
 	// may be ignored by the server, and is not forwarded downstream. This is an implementation detail,
 	// necessary to enforce hierarchical permissions across mount points, and should have no effect
 	// on the expected behavior for clients.
-	OpenFlagPosix uint32 = 0x01000000
+	OpenFlagPosix uint32 = 16777216
 	// Assert that the object to be opened is not a directory.
 	// Return an error if the target object is a directory.
-	OpenFlagNotDirectory uint32 = 0x02000000
+	OpenFlagNotDirectory uint32 = 33554432
 	// When used during clone, the new connection inherits the rights on the source connection,
 	// regardless if it is a file or directory. Otherwise, clone attempts to use the requested rights.
-	// It is invalid to pass any of the OPEN_RIGHT_* flags together with CLONE_FLAGS_SAME_RIGHTS.
-	CloneFlagSameRights uint32 = 0x04000000
+	// It is invalid to pass any of the OPEN_RIGHT_* flags together with CLONE_FLAG_SAME_RIGHTS.
+	CloneFlagSameRights uint32 = 67108864
 	// Bits reserved for posix protections. Native fuchsia filesystems
 	// are not required to set bits contained within MODE_PROTECTION_MASK,
 	// but filesystems that wish to do so may refer to sys/stat.h for their
 	// definitions.
-	ModeProtectionMask uint32 = 0x00FFF
+	ModeProtectionMask uint32 = 4095
 	// Bits indicating node type. The canonical mechanism to check
 	// for a node type is to take 'mode', bitwise AND it with the
 	// MODE_TYPE_MASK, and check exact equality against a mode type.
-	ModeTypeMask        uint32 = 0xFF000
-	ModeTypeDirectory   uint32 = 0x04000
-	ModeTypeBlockDevice uint32 = 0x06000
-	ModeTypeFile        uint32 = 0x08000
-	ModeTypeSocket      uint32 = 0x0C000
-	ModeTypeService     uint32 = 0x10000
+	ModeTypeMask        uint32 = 1044480
+	ModeTypeDirectory   uint32 = 16384
+	ModeTypeBlockDevice uint32 = 24576
+	ModeTypeFile        uint32 = 32768
+	ModeTypeSocket      uint32 = 49152
+	ModeTypeService     uint32 = 65536
 	MaxIoctlHandles     uint64 = 2
 	// The maximal buffer size which can be transmitted for buffered operations.
 	// This capacity is currently set somewhat arbitrarily.
@@ -115,22 +115,22 @@ const (
 	MaxFilename uint64 = 255
 	// The fields of 'attributes' which are used to update the Node are indicated
 	// by the 'flags' argument.
-	NodeAttributeFlagCreationTime     uint32 = 0x00000001
-	NodeAttributeFlagModificationTime uint32 = 0x00000002
+	NodeAttributeFlagCreationTime     uint32 = 1
+	NodeAttributeFlagModificationTime uint32 = 2
 	// Requests that the VMO be readable.
-	VmoFlagRead uint32 = 0x00000001
+	VmoFlagRead uint32 = 1
 	// Requests that the VMO be writable.
-	VmoFlagWrite uint32 = 0x00000002
+	VmoFlagWrite uint32 = 2
 	// Requests that the VMO be executable.
-	VmoFlagExec uint32 = 0x00000004
+	VmoFlagExec uint32 = 4
 	// Require a copy-on-write clone of the underlying VMO.
 	// The request should fail if the VMO is not cloned.
 	// May not be supplied with fuchsia_io_VMO_FLAG_EXACT.
-	VmoFlagPrivate uint32 = 0x00010000
+	VmoFlagPrivate uint32 = 65536
 	// Require an exact (non-cloned) handle to the underlying VMO.
 	// The request should fail if a handle to the exact VMO is not returned.
 	// May not be supplied with VMO_FLAG_PRIVATE.
-	VmoFlagExact uint32 = 0x00020000
+	VmoFlagExact uint32 = 131072
 	// A dirent with an unknown type.
 	DirentTypeUnknown uint8 = 0
 	// A dirent representing a directory object.
@@ -145,7 +145,7 @@ const (
 	DirentTypeService uint8 = 16
 	// Nodes which do not have ino values should return this value
 	// from Readdir and GetAttr.
-	InoUnknown uint64 = 0xFFFFFFFFFFFFFFFF
+	InoUnknown uint64 = 18446744073709551615
 	// Indicates the directory being watched has been deleted.
 	WatchEventDeleted uint8 = 0
 	// Indicates a node has been created (either new or moved) into a directory.
@@ -157,18 +157,18 @@ const (
 	// Identifies that no more WATCH_EVENT_EXISTING events will be sent.
 	WatchEventIdle uint8 = 4
 	// Used by Directory::Watch. Requests transmission of WATCH_EVENT_DELETED.
-	WatchMaskDeleted uint32 = 0x00000001
+	WatchMaskDeleted uint32 = 1
 	// Used by Directory::Watch. Requests transmission of WATCH_EVENT_ADDED.
-	WatchMaskAdded uint32 = 0x00000002
+	WatchMaskAdded uint32 = 2
 	// Used by Directory::Watch. Requests transmission of WATCH_EVENT_REMOVED.
-	WatchMaskRemoved uint32 = 0x00000004
+	WatchMaskRemoved uint32 = 4
 	// Used by Directory::Watch. Requests transmission of WATCH_EVENT_EXISTING.
-	WatchMaskExisting uint32 = 0x00000008
+	WatchMaskExisting uint32 = 8
 	// Used by Directory::Watch. Requests transmission of WATCH_EVENT_IDLE.
-	WatchMaskIdle uint32 = 0x00000010
+	WatchMaskIdle uint32 = 16
 	// Used by Directory::Watch. Requests transmission of all watcher events.
-	WatchMaskAll           uint32 = 0x0000001F
-	MountCreateFlagReplace uint32 = 0x00000001
+	WatchMaskAll           uint32 = 31
+	MountCreateFlagReplace uint32 = 1
 	MaxFsNameBuffer        uint64 = 32
 )
 
@@ -205,16 +205,6 @@ func (msg *Service) Marshaler() _bindings.Marshaler {
 	return _mService
 }
 
-// Implements Payload.
-func (_ *Service) InlineAlignment() int {
-	return 1
-}
-
-// Implements Payload.
-func (_ *Service) InlineSize() int {
-	return 1
-}
-
 // The object may be cast to interface 'File'.
 type FileObject struct {
 	_ struct{} `fidl2:"s,4,4"`
@@ -233,16 +223,6 @@ func (msg *FileObject) Marshaler() _bindings.Marshaler {
 	return _mFileObject
 }
 
-// Implements Payload.
-func (_ *FileObject) InlineAlignment() int {
-	return 4
-}
-
-// Implements Payload.
-func (_ *FileObject) InlineSize() int {
-	return 4
-}
-
 // The object may be cast to interface 'Directory'.
 type DirectoryObject struct {
 	_ struct{} `fidl2:"s,1,1"`
@@ -252,16 +232,6 @@ var _mDirectoryObject = _bindings.CreateLazyMarshaler(DirectoryObject{})
 
 func (msg *DirectoryObject) Marshaler() _bindings.Marshaler {
 	return _mDirectoryObject
-}
-
-// Implements Payload.
-func (_ *DirectoryObject) InlineAlignment() int {
-	return 1
-}
-
-// Implements Payload.
-func (_ *DirectoryObject) InlineSize() int {
-	return 1
 }
 
 // The object is accompanied by a pipe.
@@ -274,16 +244,6 @@ var _mPipe = _bindings.CreateLazyMarshaler(Pipe{})
 
 func (msg *Pipe) Marshaler() _bindings.Marshaler {
 	return _mPipe
-}
-
-// Implements Payload.
-func (_ *Pipe) InlineAlignment() int {
-	return 4
-}
-
-// Implements Payload.
-func (_ *Pipe) InlineSize() int {
-	return 4
 }
 
 // The object is a file which is represented as an immutable VMO.
@@ -306,16 +266,6 @@ func (msg *Vmofile) Marshaler() _bindings.Marshaler {
 	return _mVmofile
 }
 
-// Implements Payload.
-func (_ *Vmofile) InlineAlignment() int {
-	return 8
-}
-
-// Implements Payload.
-func (_ *Vmofile) InlineSize() int {
-	return 24
-}
-
 // The object may be cast to interface 'Device'.
 type Device struct {
 	_ struct{} `fidl2:"s,4,4"`
@@ -331,16 +281,6 @@ func (msg *Device) Marshaler() _bindings.Marshaler {
 	return _mDevice
 }
 
-// Implements Payload.
-func (_ *Device) InlineAlignment() int {
-	return 4
-}
-
-// Implements Payload.
-func (_ *Device) InlineSize() int {
-	return 4
-}
-
 // The object may be cast to interface 'Tty'
 type Tty struct {
 	_     struct{}  `fidl2:"s,4,4"`
@@ -351,16 +291,6 @@ var _mTty = _bindings.CreateLazyMarshaler(Tty{})
 
 func (msg *Tty) Marshaler() _bindings.Marshaler {
 	return _mTty
-}
-
-// Implements Payload.
-func (_ *Tty) InlineAlignment() int {
-	return 4
-}
-
-// Implements Payload.
-func (_ *Tty) InlineSize() int {
-	return 4
 }
 
 // NodeAttributes defines generic information about a filesystem node.
@@ -388,16 +318,6 @@ func (msg *NodeAttributes) Marshaler() _bindings.Marshaler {
 	return _mNodeAttributes
 }
 
-// Implements Payload.
-func (_ *NodeAttributes) InlineAlignment() int {
-	return 8
-}
-
-// Implements Payload.
-func (_ *NodeAttributes) InlineSize() int {
-	return 56
-}
-
 // TODO(ZX-2645): Unused.
 //
 // WatchedEvent describes events returned from a DirectoryWatcher.
@@ -412,16 +332,6 @@ var _mWatchedEvent = _bindings.CreateLazyMarshaler(WatchedEvent{})
 
 func (msg *WatchedEvent) Marshaler() _bindings.Marshaler {
 	return _mWatchedEvent
-}
-
-// Implements Payload.
-func (_ *WatchedEvent) InlineAlignment() int {
-	return 8
-}
-
-// Implements Payload.
-func (_ *WatchedEvent) InlineSize() int {
-	return 24
 }
 
 type FilesystemInfo struct {
@@ -459,16 +369,6 @@ func (msg *FilesystemInfo) Marshaler() _bindings.Marshaler {
 	return _mFilesystemInfo
 }
 
-// Implements Payload.
-func (_ *FilesystemInfo) InlineAlignment() int {
-	return 8
-}
-
-// Implements Payload.
-func (_ *FilesystemInfo) InlineSize() int {
-	return 96
-}
-
 type NodeInfoTag uint32
 
 const (
@@ -495,16 +395,6 @@ type NodeInfo struct {
 	Vmofile     Vmofile
 	Device      Device
 	Tty         Tty
-}
-
-// Implements Payload.
-func (_ *NodeInfo) InlineAlignment() int {
-	return 8
-}
-
-// Implements Payload.
-func (_ *NodeInfo) InlineSize() int {
-	return 32
 }
 
 func (u *NodeInfo) Which() NodeInfoTag {
@@ -577,16 +467,6 @@ func (msg *nodeCloneRequest) Marshaler() _bindings.Marshaler {
 	return _mnodeCloneRequest
 }
 
-// Implements Payload.
-func (_ *nodeCloneRequest) InlineAlignment() int {
-	return 0
-}
-
-// Implements Payload.
-func (_ *nodeCloneRequest) InlineSize() int {
-	return 8
-}
-
 type nodeCloseResponse struct {
 	_ struct{} `fidl2:"s,8,0"`
 	S int32
@@ -598,16 +478,6 @@ func (msg *nodeCloseResponse) Marshaler() _bindings.Marshaler {
 	return _mnodeCloseResponse
 }
 
-// Implements Payload.
-func (_ *nodeCloseResponse) InlineAlignment() int {
-	return 0
-}
-
-// Implements Payload.
-func (_ *nodeCloseResponse) InlineSize() int {
-	return 8
-}
-
 type nodeDescribeResponse struct {
 	_    struct{} `fidl2:"s,32,0"`
 	Info NodeInfo
@@ -617,16 +487,6 @@ var _mnodeDescribeResponse = _bindings.CreateLazyMarshaler(nodeDescribeResponse{
 
 func (msg *nodeDescribeResponse) Marshaler() _bindings.Marshaler {
 	return _mnodeDescribeResponse
-}
-
-// Implements Payload.
-func (_ *nodeDescribeResponse) InlineAlignment() int {
-	return 0
-}
-
-// Implements Payload.
-func (_ *nodeDescribeResponse) InlineSize() int {
-	return 32
 }
 
 type nodeOnOpenResponse struct {
@@ -641,16 +501,6 @@ func (msg *nodeOnOpenResponse) Marshaler() _bindings.Marshaler {
 	return _mnodeOnOpenResponse
 }
 
-// Implements Payload.
-func (_ *nodeOnOpenResponse) InlineAlignment() int {
-	return 0
-}
-
-// Implements Payload.
-func (_ *nodeOnOpenResponse) InlineSize() int {
-	return 16
-}
-
 type nodeSyncResponse struct {
 	_ struct{} `fidl2:"s,8,0"`
 	S int32
@@ -660,16 +510,6 @@ var _mnodeSyncResponse = _bindings.CreateLazyMarshaler(nodeSyncResponse{})
 
 func (msg *nodeSyncResponse) Marshaler() _bindings.Marshaler {
 	return _mnodeSyncResponse
-}
-
-// Implements Payload.
-func (_ *nodeSyncResponse) InlineAlignment() int {
-	return 0
-}
-
-// Implements Payload.
-func (_ *nodeSyncResponse) InlineSize() int {
-	return 8
 }
 
 type nodeGetAttrResponse struct {
@@ -684,16 +524,6 @@ func (msg *nodeGetAttrResponse) Marshaler() _bindings.Marshaler {
 	return _mnodeGetAttrResponse
 }
 
-// Implements Payload.
-func (_ *nodeGetAttrResponse) InlineAlignment() int {
-	return 0
-}
-
-// Implements Payload.
-func (_ *nodeGetAttrResponse) InlineSize() int {
-	return 64
-}
-
 type nodeSetAttrRequest struct {
 	_          struct{} `fidl2:"s,64,0"`
 	Flags      uint32
@@ -706,16 +536,6 @@ func (msg *nodeSetAttrRequest) Marshaler() _bindings.Marshaler {
 	return _mnodeSetAttrRequest
 }
 
-// Implements Payload.
-func (_ *nodeSetAttrRequest) InlineAlignment() int {
-	return 0
-}
-
-// Implements Payload.
-func (_ *nodeSetAttrRequest) InlineSize() int {
-	return 64
-}
-
 type nodeSetAttrResponse struct {
 	_ struct{} `fidl2:"s,8,0"`
 	S int32
@@ -725,16 +545,6 @@ var _mnodeSetAttrResponse = _bindings.CreateLazyMarshaler(nodeSetAttrResponse{})
 
 func (msg *nodeSetAttrResponse) Marshaler() _bindings.Marshaler {
 	return _mnodeSetAttrResponse
-}
-
-// Implements Payload.
-func (_ *nodeSetAttrResponse) InlineAlignment() int {
-	return 0
-}
-
-// Implements Payload.
-func (_ *nodeSetAttrResponse) InlineSize() int {
-	return 8
 }
 
 type nodeIoctlRequest struct {
@@ -751,16 +561,6 @@ func (msg *nodeIoctlRequest) Marshaler() _bindings.Marshaler {
 	return _mnodeIoctlRequest
 }
 
-// Implements Payload.
-func (_ *nodeIoctlRequest) InlineAlignment() int {
-	return 0
-}
-
-// Implements Payload.
-func (_ *nodeIoctlRequest) InlineSize() int {
-	return 48
-}
-
 type nodeIoctlResponse struct {
 	_       struct{} `fidl2:"s,40,0"`
 	S       int32
@@ -772,16 +572,6 @@ var _mnodeIoctlResponse = _bindings.CreateLazyMarshaler(nodeIoctlResponse{})
 
 func (msg *nodeIoctlResponse) Marshaler() _bindings.Marshaler {
 	return _mnodeIoctlResponse
-}
-
-// Implements Payload.
-func (_ *nodeIoctlResponse) InlineAlignment() int {
-	return 0
-}
-
-// Implements Payload.
-func (_ *nodeIoctlResponse) InlineSize() int {
-	return 40
 }
 
 type NodeInterface _bindings.ChannelProxy
@@ -797,14 +587,17 @@ type NodeInterface _bindings.ChannelProxy
 //
 // All other flags are ignored.
 //
-// TODO(ZX-3676): |flags| should restrict the rights on the resulting cloned object.
+// The OPEN_RIGHT_* bits in |flags| request corresponding rights over the resulting
+// cloned object.
 // The cloned object must have rights less than or equal to the original object.
+// Alternatively, pass CLONE_FLAG_SAME_RIGHTS to inherit the rights on the source connection.
+// It is invalid to pass any of the OPEN_RIGHT_* flags together with CLONE_FLAG_SAME_RIGHTS.
 func (p *NodeInterface) Clone(flags uint32, object NodeInterfaceRequest) error {
 	req_ := &nodeCloneRequest{
 		Flags:  flags,
 		Object: object,
 	}
-	err := ((*_bindings.ChannelProxy)(p)).Send(NodeCloneOrdinal, req_)
+	err := ((*_bindings.ChannelProxy)(p)).SendNew(NodeCloneOrdinal, req_)
 	return err
 }
 
@@ -812,9 +605,9 @@ func (p *NodeInterface) Clone(flags uint32, object NodeInterfaceRequest) error {
 //
 // This method does not require any rights.
 func (p *NodeInterface) Close() (int32, error) {
-	var req_ _bindings.Payload
+	var req_ _bindings.Message
 	resp_ := &nodeCloseResponse{}
-	err := ((*_bindings.ChannelProxy)(p)).Call(NodeCloseOrdinal, req_, resp_)
+	err := ((*_bindings.ChannelProxy)(p)).CallNew(NodeCloseOrdinal, req_, resp_)
 	return resp_.S, err
 }
 
@@ -823,9 +616,9 @@ func (p *NodeInterface) Close() (int32, error) {
 //
 // This method does not require any rights.
 func (p *NodeInterface) Describe() (NodeInfo, error) {
-	var req_ _bindings.Payload
+	var req_ _bindings.Message
 	resp_ := &nodeDescribeResponse{}
-	err := ((*_bindings.ChannelProxy)(p)).Call(NodeDescribeOrdinal, req_, resp_)
+	err := ((*_bindings.ChannelProxy)(p)).CallNew(NodeDescribeOrdinal, req_, resp_)
 	return resp_.Info, err
 }
 
@@ -836,7 +629,7 @@ func (p *NodeInterface) Describe() (NodeInfo, error) {
 // (the same as would be returned by |Describe|).
 func (p *NodeInterface) ExpectOnOpen() (int32, *NodeInfo, error) {
 	resp_ := &nodeOnOpenResponse{}
-	err := ((*_bindings.ChannelProxy)(p)).Recv(NodeOnOpenOrdinal, resp_)
+	err := ((*_bindings.ChannelProxy)(p)).RecvNew(NodeOnOpenOrdinal, resp_)
 	return resp_.S, resp_.Info, err
 }
 
@@ -844,9 +637,9 @@ func (p *NodeInterface) ExpectOnOpen() (int32, *NodeInfo, error) {
 //
 // This method does not require any rights.
 func (p *NodeInterface) Sync() (int32, error) {
-	var req_ _bindings.Payload
+	var req_ _bindings.Message
 	resp_ := &nodeSyncResponse{}
-	err := ((*_bindings.ChannelProxy)(p)).Call(NodeSyncOrdinal, req_, resp_)
+	err := ((*_bindings.ChannelProxy)(p)).CallNew(NodeSyncOrdinal, req_, resp_)
 	return resp_.S, err
 }
 
@@ -854,9 +647,9 @@ func (p *NodeInterface) Sync() (int32, error) {
 //
 // This method does not require any rights.
 func (p *NodeInterface) GetAttr() (int32, NodeAttributes, error) {
-	var req_ _bindings.Payload
+	var req_ _bindings.Message
 	resp_ := &nodeGetAttrResponse{}
-	err := ((*_bindings.ChannelProxy)(p)).Call(NodeGetAttrOrdinal, req_, resp_)
+	err := ((*_bindings.ChannelProxy)(p)).CallNew(NodeGetAttrOrdinal, req_, resp_)
 	return resp_.S, resp_.Attributes, err
 }
 
@@ -870,7 +663,7 @@ func (p *NodeInterface) SetAttr(flags uint32, attributes NodeAttributes) (int32,
 		Attributes: attributes,
 	}
 	resp_ := &nodeSetAttrResponse{}
-	err := ((*_bindings.ChannelProxy)(p)).Call(NodeSetAttrOrdinal, req_, resp_)
+	err := ((*_bindings.ChannelProxy)(p)).CallNew(NodeSetAttrOrdinal, req_, resp_)
 	return resp_.S, err
 }
 
@@ -883,7 +676,7 @@ func (p *NodeInterface) Ioctl(opcode uint32, maxOut uint64, handles []_zx.Handle
 		In:      in,
 	}
 	resp_ := &nodeIoctlResponse{}
-	err := ((*_bindings.ChannelProxy)(p)).Call(NodeIoctlOrdinal, req_, resp_)
+	err := ((*_bindings.ChannelProxy)(p)).CallNew(NodeIoctlOrdinal, req_, resp_)
 	return resp_.S, resp_.Handles, resp_.Out, err
 }
 
@@ -900,8 +693,11 @@ type Node interface {
 	//
 	// All other flags are ignored.
 	//
-	// TODO(ZX-3676): |flags| should restrict the rights on the resulting cloned object.
+	// The OPEN_RIGHT_* bits in |flags| request corresponding rights over the resulting
+	// cloned object.
 	// The cloned object must have rights less than or equal to the original object.
+	// Alternatively, pass CLONE_FLAG_SAME_RIGHTS to inherit the rights on the source connection.
+	// It is invalid to pass any of the OPEN_RIGHT_* flags together with CLONE_FLAG_SAME_RIGHTS.
 	Clone(flags uint32, object NodeInterfaceRequest) error
 	// Terminates connection with object.
 	//
@@ -955,7 +751,7 @@ func (s *NodeStub) DispatchNew(ord uint32, b_ []byte, h_ []_zx.Handle) (_binding
 	switch ord {
 	case NodeCloneOrdinal:
 		in_ := nodeCloneRequest{}
-		if err_ := _bindings.Unmarshal(b_, h_, &in_); err_ != nil {
+		if _, _, err_ := _bindings.UnmarshalNew(b_, h_, &in_); err_ != nil {
 			return nil, err_
 		}
 		err_ := s.Impl.Clone(in_.Flags, in_.Object)
@@ -983,7 +779,7 @@ func (s *NodeStub) DispatchNew(ord uint32, b_ []byte, h_ []_zx.Handle) (_binding
 		return &out_, err_
 	case NodeSetAttrOrdinal:
 		in_ := nodeSetAttrRequest{}
-		if err_ := _bindings.Unmarshal(b_, h_, &in_); err_ != nil {
+		if _, _, err_ := _bindings.UnmarshalNew(b_, h_, &in_); err_ != nil {
 			return nil, err_
 		}
 		s, err_ := s.Impl.SetAttr(in_.Flags, in_.Attributes)
@@ -992,7 +788,7 @@ func (s *NodeStub) DispatchNew(ord uint32, b_ []byte, h_ []_zx.Handle) (_binding
 		return &out_, err_
 	case NodeIoctlOrdinal:
 		in_ := nodeIoctlRequest{}
-		if err_ := _bindings.Unmarshal(b_, h_, &in_); err_ != nil {
+		if _, _, err_ := _bindings.UnmarshalNew(b_, h_, &in_); err_ != nil {
 			return nil, err_
 		}
 		s, handles, out, err_ := s.Impl.Ioctl(in_.Opcode, in_.MaxOut, in_.Handles, in_.In)
@@ -1025,7 +821,7 @@ func (p *NodeEventProxy) OnOpen(s int32, info *NodeInfo) error {
 		S:    s,
 		Info: info,
 	}
-	return ((*_bindings.ChannelProxy)(p)).Send(NodeOnOpenOrdinal, event_)
+	return ((*_bindings.ChannelProxy)(p)).SendNew(NodeOnOpenOrdinal, event_)
 }
 
 const (
@@ -1077,16 +873,6 @@ func (msg *fileCloneRequest) Marshaler() _bindings.Marshaler {
 	return _mfileCloneRequest
 }
 
-// Implements Payload.
-func (_ *fileCloneRequest) InlineAlignment() int {
-	return 0
-}
-
-// Implements Payload.
-func (_ *fileCloneRequest) InlineSize() int {
-	return 8
-}
-
 type fileCloseResponse struct {
 	_ struct{} `fidl2:"s,8,0"`
 	S int32
@@ -1098,16 +884,6 @@ func (msg *fileCloseResponse) Marshaler() _bindings.Marshaler {
 	return _mfileCloseResponse
 }
 
-// Implements Payload.
-func (_ *fileCloseResponse) InlineAlignment() int {
-	return 0
-}
-
-// Implements Payload.
-func (_ *fileCloseResponse) InlineSize() int {
-	return 8
-}
-
 type fileDescribeResponse struct {
 	_    struct{} `fidl2:"s,32,0"`
 	Info NodeInfo
@@ -1117,16 +893,6 @@ var _mfileDescribeResponse = _bindings.CreateLazyMarshaler(fileDescribeResponse{
 
 func (msg *fileDescribeResponse) Marshaler() _bindings.Marshaler {
 	return _mfileDescribeResponse
-}
-
-// Implements Payload.
-func (_ *fileDescribeResponse) InlineAlignment() int {
-	return 0
-}
-
-// Implements Payload.
-func (_ *fileDescribeResponse) InlineSize() int {
-	return 32
 }
 
 type fileOnOpenResponse struct {
@@ -1141,16 +907,6 @@ func (msg *fileOnOpenResponse) Marshaler() _bindings.Marshaler {
 	return _mfileOnOpenResponse
 }
 
-// Implements Payload.
-func (_ *fileOnOpenResponse) InlineAlignment() int {
-	return 0
-}
-
-// Implements Payload.
-func (_ *fileOnOpenResponse) InlineSize() int {
-	return 16
-}
-
 type fileSyncResponse struct {
 	_ struct{} `fidl2:"s,8,0"`
 	S int32
@@ -1160,16 +916,6 @@ var _mfileSyncResponse = _bindings.CreateLazyMarshaler(fileSyncResponse{})
 
 func (msg *fileSyncResponse) Marshaler() _bindings.Marshaler {
 	return _mfileSyncResponse
-}
-
-// Implements Payload.
-func (_ *fileSyncResponse) InlineAlignment() int {
-	return 0
-}
-
-// Implements Payload.
-func (_ *fileSyncResponse) InlineSize() int {
-	return 8
 }
 
 type fileGetAttrResponse struct {
@@ -1184,16 +930,6 @@ func (msg *fileGetAttrResponse) Marshaler() _bindings.Marshaler {
 	return _mfileGetAttrResponse
 }
 
-// Implements Payload.
-func (_ *fileGetAttrResponse) InlineAlignment() int {
-	return 0
-}
-
-// Implements Payload.
-func (_ *fileGetAttrResponse) InlineSize() int {
-	return 64
-}
-
 type fileSetAttrRequest struct {
 	_          struct{} `fidl2:"s,64,0"`
 	Flags      uint32
@@ -1206,16 +942,6 @@ func (msg *fileSetAttrRequest) Marshaler() _bindings.Marshaler {
 	return _mfileSetAttrRequest
 }
 
-// Implements Payload.
-func (_ *fileSetAttrRequest) InlineAlignment() int {
-	return 0
-}
-
-// Implements Payload.
-func (_ *fileSetAttrRequest) InlineSize() int {
-	return 64
-}
-
 type fileSetAttrResponse struct {
 	_ struct{} `fidl2:"s,8,0"`
 	S int32
@@ -1225,16 +951,6 @@ var _mfileSetAttrResponse = _bindings.CreateLazyMarshaler(fileSetAttrResponse{})
 
 func (msg *fileSetAttrResponse) Marshaler() _bindings.Marshaler {
 	return _mfileSetAttrResponse
-}
-
-// Implements Payload.
-func (_ *fileSetAttrResponse) InlineAlignment() int {
-	return 0
-}
-
-// Implements Payload.
-func (_ *fileSetAttrResponse) InlineSize() int {
-	return 8
 }
 
 type fileIoctlRequest struct {
@@ -1251,16 +967,6 @@ func (msg *fileIoctlRequest) Marshaler() _bindings.Marshaler {
 	return _mfileIoctlRequest
 }
 
-// Implements Payload.
-func (_ *fileIoctlRequest) InlineAlignment() int {
-	return 0
-}
-
-// Implements Payload.
-func (_ *fileIoctlRequest) InlineSize() int {
-	return 48
-}
-
 type fileIoctlResponse struct {
 	_       struct{} `fidl2:"s,40,0"`
 	S       int32
@@ -1274,16 +980,6 @@ func (msg *fileIoctlResponse) Marshaler() _bindings.Marshaler {
 	return _mfileIoctlResponse
 }
 
-// Implements Payload.
-func (_ *fileIoctlResponse) InlineAlignment() int {
-	return 0
-}
-
-// Implements Payload.
-func (_ *fileIoctlResponse) InlineSize() int {
-	return 40
-}
-
 type fileReadRequest struct {
 	_     struct{} `fidl2:"s,8,0"`
 	Count uint64
@@ -1293,16 +989,6 @@ var _mfileReadRequest = _bindings.CreateLazyMarshaler(fileReadRequest{})
 
 func (msg *fileReadRequest) Marshaler() _bindings.Marshaler {
 	return _mfileReadRequest
-}
-
-// Implements Payload.
-func (_ *fileReadRequest) InlineAlignment() int {
-	return 0
-}
-
-// Implements Payload.
-func (_ *fileReadRequest) InlineSize() int {
-	return 8
 }
 
 type fileReadResponse struct {
@@ -1317,16 +1003,6 @@ func (msg *fileReadResponse) Marshaler() _bindings.Marshaler {
 	return _mfileReadResponse
 }
 
-// Implements Payload.
-func (_ *fileReadResponse) InlineAlignment() int {
-	return 0
-}
-
-// Implements Payload.
-func (_ *fileReadResponse) InlineSize() int {
-	return 24
-}
-
 type fileReadAtRequest struct {
 	_      struct{} `fidl2:"s,16,0"`
 	Count  uint64
@@ -1337,16 +1013,6 @@ var _mfileReadAtRequest = _bindings.CreateLazyMarshaler(fileReadAtRequest{})
 
 func (msg *fileReadAtRequest) Marshaler() _bindings.Marshaler {
 	return _mfileReadAtRequest
-}
-
-// Implements Payload.
-func (_ *fileReadAtRequest) InlineAlignment() int {
-	return 0
-}
-
-// Implements Payload.
-func (_ *fileReadAtRequest) InlineSize() int {
-	return 16
 }
 
 type fileReadAtResponse struct {
@@ -1361,16 +1027,6 @@ func (msg *fileReadAtResponse) Marshaler() _bindings.Marshaler {
 	return _mfileReadAtResponse
 }
 
-// Implements Payload.
-func (_ *fileReadAtResponse) InlineAlignment() int {
-	return 0
-}
-
-// Implements Payload.
-func (_ *fileReadAtResponse) InlineSize() int {
-	return 24
-}
-
 type fileWriteRequest struct {
 	_    struct{} `fidl2:"s,16,0"`
 	Data []uint8  `fidl:"8192" fidl2:"8192"`
@@ -1380,16 +1036,6 @@ var _mfileWriteRequest = _bindings.CreateLazyMarshaler(fileWriteRequest{})
 
 func (msg *fileWriteRequest) Marshaler() _bindings.Marshaler {
 	return _mfileWriteRequest
-}
-
-// Implements Payload.
-func (_ *fileWriteRequest) InlineAlignment() int {
-	return 0
-}
-
-// Implements Payload.
-func (_ *fileWriteRequest) InlineSize() int {
-	return 16
 }
 
 type fileWriteResponse struct {
@@ -1404,16 +1050,6 @@ func (msg *fileWriteResponse) Marshaler() _bindings.Marshaler {
 	return _mfileWriteResponse
 }
 
-// Implements Payload.
-func (_ *fileWriteResponse) InlineAlignment() int {
-	return 0
-}
-
-// Implements Payload.
-func (_ *fileWriteResponse) InlineSize() int {
-	return 16
-}
-
 type fileWriteAtRequest struct {
 	_      struct{} `fidl2:"s,24,0"`
 	Data   []uint8  `fidl:"8192" fidl2:"8192"`
@@ -1424,16 +1060,6 @@ var _mfileWriteAtRequest = _bindings.CreateLazyMarshaler(fileWriteAtRequest{})
 
 func (msg *fileWriteAtRequest) Marshaler() _bindings.Marshaler {
 	return _mfileWriteAtRequest
-}
-
-// Implements Payload.
-func (_ *fileWriteAtRequest) InlineAlignment() int {
-	return 0
-}
-
-// Implements Payload.
-func (_ *fileWriteAtRequest) InlineSize() int {
-	return 24
 }
 
 type fileWriteAtResponse struct {
@@ -1448,16 +1074,6 @@ func (msg *fileWriteAtResponse) Marshaler() _bindings.Marshaler {
 	return _mfileWriteAtResponse
 }
 
-// Implements Payload.
-func (_ *fileWriteAtResponse) InlineAlignment() int {
-	return 0
-}
-
-// Implements Payload.
-func (_ *fileWriteAtResponse) InlineSize() int {
-	return 16
-}
-
 type fileSeekRequest struct {
 	_      struct{} `fidl2:"s,16,0"`
 	Offset int64
@@ -1468,16 +1084,6 @@ var _mfileSeekRequest = _bindings.CreateLazyMarshaler(fileSeekRequest{})
 
 func (msg *fileSeekRequest) Marshaler() _bindings.Marshaler {
 	return _mfileSeekRequest
-}
-
-// Implements Payload.
-func (_ *fileSeekRequest) InlineAlignment() int {
-	return 0
-}
-
-// Implements Payload.
-func (_ *fileSeekRequest) InlineSize() int {
-	return 16
 }
 
 type fileSeekResponse struct {
@@ -1492,16 +1098,6 @@ func (msg *fileSeekResponse) Marshaler() _bindings.Marshaler {
 	return _mfileSeekResponse
 }
 
-// Implements Payload.
-func (_ *fileSeekResponse) InlineAlignment() int {
-	return 0
-}
-
-// Implements Payload.
-func (_ *fileSeekResponse) InlineSize() int {
-	return 16
-}
-
 type fileTruncateRequest struct {
 	_      struct{} `fidl2:"s,8,0"`
 	Length uint64
@@ -1513,16 +1109,6 @@ func (msg *fileTruncateRequest) Marshaler() _bindings.Marshaler {
 	return _mfileTruncateRequest
 }
 
-// Implements Payload.
-func (_ *fileTruncateRequest) InlineAlignment() int {
-	return 0
-}
-
-// Implements Payload.
-func (_ *fileTruncateRequest) InlineSize() int {
-	return 8
-}
-
 type fileTruncateResponse struct {
 	_ struct{} `fidl2:"s,8,0"`
 	S int32
@@ -1532,16 +1118,6 @@ var _mfileTruncateResponse = _bindings.CreateLazyMarshaler(fileTruncateResponse{
 
 func (msg *fileTruncateResponse) Marshaler() _bindings.Marshaler {
 	return _mfileTruncateResponse
-}
-
-// Implements Payload.
-func (_ *fileTruncateResponse) InlineAlignment() int {
-	return 0
-}
-
-// Implements Payload.
-func (_ *fileTruncateResponse) InlineSize() int {
-	return 8
 }
 
 type fileGetFlagsResponse struct {
@@ -1556,16 +1132,6 @@ func (msg *fileGetFlagsResponse) Marshaler() _bindings.Marshaler {
 	return _mfileGetFlagsResponse
 }
 
-// Implements Payload.
-func (_ *fileGetFlagsResponse) InlineAlignment() int {
-	return 0
-}
-
-// Implements Payload.
-func (_ *fileGetFlagsResponse) InlineSize() int {
-	return 8
-}
-
 type fileSetFlagsRequest struct {
 	_     struct{} `fidl2:"s,8,0"`
 	Flags uint32
@@ -1575,16 +1141,6 @@ var _mfileSetFlagsRequest = _bindings.CreateLazyMarshaler(fileSetFlagsRequest{})
 
 func (msg *fileSetFlagsRequest) Marshaler() _bindings.Marshaler {
 	return _mfileSetFlagsRequest
-}
-
-// Implements Payload.
-func (_ *fileSetFlagsRequest) InlineAlignment() int {
-	return 0
-}
-
-// Implements Payload.
-func (_ *fileSetFlagsRequest) InlineSize() int {
-	return 8
 }
 
 type fileSetFlagsResponse struct {
@@ -1598,16 +1154,6 @@ func (msg *fileSetFlagsResponse) Marshaler() _bindings.Marshaler {
 	return _mfileSetFlagsResponse
 }
 
-// Implements Payload.
-func (_ *fileSetFlagsResponse) InlineAlignment() int {
-	return 0
-}
-
-// Implements Payload.
-func (_ *fileSetFlagsResponse) InlineSize() int {
-	return 8
-}
-
 type fileGetBufferRequest struct {
 	_     struct{} `fidl2:"s,8,0"`
 	Flags uint32
@@ -1617,16 +1163,6 @@ var _mfileGetBufferRequest = _bindings.CreateLazyMarshaler(fileGetBufferRequest{
 
 func (msg *fileGetBufferRequest) Marshaler() _bindings.Marshaler {
 	return _mfileGetBufferRequest
-}
-
-// Implements Payload.
-func (_ *fileGetBufferRequest) InlineAlignment() int {
-	return 0
-}
-
-// Implements Payload.
-func (_ *fileGetBufferRequest) InlineSize() int {
-	return 8
 }
 
 type fileGetBufferResponse struct {
@@ -1639,16 +1175,6 @@ var _mfileGetBufferResponse = _bindings.CreateLazyMarshaler(fileGetBufferRespons
 
 func (msg *fileGetBufferResponse) Marshaler() _bindings.Marshaler {
 	return _mfileGetBufferResponse
-}
-
-// Implements Payload.
-func (_ *fileGetBufferResponse) InlineAlignment() int {
-	return 0
-}
-
-// Implements Payload.
-func (_ *fileGetBufferResponse) InlineSize() int {
-	return 16
 }
 
 type FileInterface _bindings.ChannelProxy
@@ -1664,14 +1190,17 @@ type FileInterface _bindings.ChannelProxy
 //
 // All other flags are ignored.
 //
-// TODO(ZX-3676): |flags| should restrict the rights on the resulting cloned object.
+// The OPEN_RIGHT_* bits in |flags| request corresponding rights over the resulting
+// cloned object.
 // The cloned object must have rights less than or equal to the original object.
+// Alternatively, pass CLONE_FLAG_SAME_RIGHTS to inherit the rights on the source connection.
+// It is invalid to pass any of the OPEN_RIGHT_* flags together with CLONE_FLAG_SAME_RIGHTS.
 func (p *FileInterface) Clone(flags uint32, object NodeInterfaceRequest) error {
 	req_ := &fileCloneRequest{
 		Flags:  flags,
 		Object: object,
 	}
-	err := ((*_bindings.ChannelProxy)(p)).Send(FileCloneOrdinal, req_)
+	err := ((*_bindings.ChannelProxy)(p)).SendNew(FileCloneOrdinal, req_)
 	return err
 }
 
@@ -1679,9 +1208,9 @@ func (p *FileInterface) Clone(flags uint32, object NodeInterfaceRequest) error {
 //
 // This method does not require any rights.
 func (p *FileInterface) Close() (int32, error) {
-	var req_ _bindings.Payload
+	var req_ _bindings.Message
 	resp_ := &fileCloseResponse{}
-	err := ((*_bindings.ChannelProxy)(p)).Call(FileCloseOrdinal, req_, resp_)
+	err := ((*_bindings.ChannelProxy)(p)).CallNew(FileCloseOrdinal, req_, resp_)
 	return resp_.S, err
 }
 
@@ -1690,9 +1219,9 @@ func (p *FileInterface) Close() (int32, error) {
 //
 // This method does not require any rights.
 func (p *FileInterface) Describe() (NodeInfo, error) {
-	var req_ _bindings.Payload
+	var req_ _bindings.Message
 	resp_ := &fileDescribeResponse{}
-	err := ((*_bindings.ChannelProxy)(p)).Call(FileDescribeOrdinal, req_, resp_)
+	err := ((*_bindings.ChannelProxy)(p)).CallNew(FileDescribeOrdinal, req_, resp_)
 	return resp_.Info, err
 }
 
@@ -1703,7 +1232,7 @@ func (p *FileInterface) Describe() (NodeInfo, error) {
 // (the same as would be returned by |Describe|).
 func (p *FileInterface) ExpectOnOpen() (int32, *NodeInfo, error) {
 	resp_ := &fileOnOpenResponse{}
-	err := ((*_bindings.ChannelProxy)(p)).Recv(FileOnOpenOrdinal, resp_)
+	err := ((*_bindings.ChannelProxy)(p)).RecvNew(FileOnOpenOrdinal, resp_)
 	return resp_.S, resp_.Info, err
 }
 
@@ -1711,9 +1240,9 @@ func (p *FileInterface) ExpectOnOpen() (int32, *NodeInfo, error) {
 //
 // This method does not require any rights.
 func (p *FileInterface) Sync() (int32, error) {
-	var req_ _bindings.Payload
+	var req_ _bindings.Message
 	resp_ := &fileSyncResponse{}
-	err := ((*_bindings.ChannelProxy)(p)).Call(FileSyncOrdinal, req_, resp_)
+	err := ((*_bindings.ChannelProxy)(p)).CallNew(FileSyncOrdinal, req_, resp_)
 	return resp_.S, err
 }
 
@@ -1721,9 +1250,9 @@ func (p *FileInterface) Sync() (int32, error) {
 //
 // This method does not require any rights.
 func (p *FileInterface) GetAttr() (int32, NodeAttributes, error) {
-	var req_ _bindings.Payload
+	var req_ _bindings.Message
 	resp_ := &fileGetAttrResponse{}
-	err := ((*_bindings.ChannelProxy)(p)).Call(FileGetAttrOrdinal, req_, resp_)
+	err := ((*_bindings.ChannelProxy)(p)).CallNew(FileGetAttrOrdinal, req_, resp_)
 	return resp_.S, resp_.Attributes, err
 }
 
@@ -1737,7 +1266,7 @@ func (p *FileInterface) SetAttr(flags uint32, attributes NodeAttributes) (int32,
 		Attributes: attributes,
 	}
 	resp_ := &fileSetAttrResponse{}
-	err := ((*_bindings.ChannelProxy)(p)).Call(FileSetAttrOrdinal, req_, resp_)
+	err := ((*_bindings.ChannelProxy)(p)).CallNew(FileSetAttrOrdinal, req_, resp_)
 	return resp_.S, err
 }
 
@@ -1750,7 +1279,7 @@ func (p *FileInterface) Ioctl(opcode uint32, maxOut uint64, handles []_zx.Handle
 		In:      in,
 	}
 	resp_ := &fileIoctlResponse{}
-	err := ((*_bindings.ChannelProxy)(p)).Call(FileIoctlOrdinal, req_, resp_)
+	err := ((*_bindings.ChannelProxy)(p)).CallNew(FileIoctlOrdinal, req_, resp_)
 	return resp_.S, resp_.Handles, resp_.Out, err
 }
 
@@ -1763,7 +1292,7 @@ func (p *FileInterface) Read(count uint64) (int32, []uint8, error) {
 		Count: count,
 	}
 	resp_ := &fileReadResponse{}
-	err := ((*_bindings.ChannelProxy)(p)).Call(FileReadOrdinal, req_, resp_)
+	err := ((*_bindings.ChannelProxy)(p)).CallNew(FileReadOrdinal, req_, resp_)
 	return resp_.S, resp_.Data, err
 }
 
@@ -1777,7 +1306,7 @@ func (p *FileInterface) ReadAt(count uint64, offset uint64) (int32, []uint8, err
 		Offset: offset,
 	}
 	resp_ := &fileReadAtResponse{}
-	err := ((*_bindings.ChannelProxy)(p)).Call(FileReadAtOrdinal, req_, resp_)
+	err := ((*_bindings.ChannelProxy)(p)).CallNew(FileReadAtOrdinal, req_, resp_)
 	return resp_.S, resp_.Data, err
 }
 
@@ -1790,7 +1319,7 @@ func (p *FileInterface) Write(data []uint8) (int32, uint64, error) {
 		Data: data,
 	}
 	resp_ := &fileWriteResponse{}
-	err := ((*_bindings.ChannelProxy)(p)).Call(FileWriteOrdinal, req_, resp_)
+	err := ((*_bindings.ChannelProxy)(p)).CallNew(FileWriteOrdinal, req_, resp_)
 	return resp_.S, resp_.Actual, err
 }
 
@@ -1804,7 +1333,7 @@ func (p *FileInterface) WriteAt(data []uint8, offset uint64) (int32, uint64, err
 		Offset: offset,
 	}
 	resp_ := &fileWriteAtResponse{}
-	err := ((*_bindings.ChannelProxy)(p)).Call(FileWriteAtOrdinal, req_, resp_)
+	err := ((*_bindings.ChannelProxy)(p)).CallNew(FileWriteAtOrdinal, req_, resp_)
 	return resp_.S, resp_.Actual, err
 }
 
@@ -1818,7 +1347,7 @@ func (p *FileInterface) Seek(offset int64, start SeekOrigin) (int32, uint64, err
 		Start:  start,
 	}
 	resp_ := &fileSeekResponse{}
-	err := ((*_bindings.ChannelProxy)(p)).Call(FileSeekOrdinal, req_, resp_)
+	err := ((*_bindings.ChannelProxy)(p)).CallNew(FileSeekOrdinal, req_, resp_)
 	return resp_.S, resp_.Offset, err
 }
 
@@ -1830,7 +1359,7 @@ func (p *FileInterface) Truncate(length uint64) (int32, error) {
 		Length: length,
 	}
 	resp_ := &fileTruncateResponse{}
-	err := ((*_bindings.ChannelProxy)(p)).Call(FileTruncateOrdinal, req_, resp_)
+	err := ((*_bindings.ChannelProxy)(p)).CallNew(FileTruncateOrdinal, req_, resp_)
 	return resp_.S, err
 }
 
@@ -1838,9 +1367,9 @@ func (p *FileInterface) Truncate(length uint64) (int32, error) {
 //
 // This method does not require any rights.
 func (p *FileInterface) GetFlags() (int32, uint32, error) {
-	var req_ _bindings.Payload
+	var req_ _bindings.Message
 	resp_ := &fileGetFlagsResponse{}
-	err := ((*_bindings.ChannelProxy)(p)).Call(FileGetFlagsOrdinal, req_, resp_)
+	err := ((*_bindings.ChannelProxy)(p)).CallNew(FileGetFlagsOrdinal, req_, resp_)
 	return resp_.S, resp_.Flags, err
 }
 
@@ -1854,7 +1383,7 @@ func (p *FileInterface) SetFlags(flags uint32) (int32, error) {
 		Flags: flags,
 	}
 	resp_ := &fileSetFlagsResponse{}
-	err := ((*_bindings.ChannelProxy)(p)).Call(FileSetFlagsOrdinal, req_, resp_)
+	err := ((*_bindings.ChannelProxy)(p)).CallNew(FileSetFlagsOrdinal, req_, resp_)
 	return resp_.S, err
 }
 
@@ -1871,7 +1400,7 @@ func (p *FileInterface) GetBuffer(flags uint32) (int32, *fuchsiamem.Buffer, erro
 		Flags: flags,
 	}
 	resp_ := &fileGetBufferResponse{}
-	err := ((*_bindings.ChannelProxy)(p)).Call(FileGetBufferOrdinal, req_, resp_)
+	err := ((*_bindings.ChannelProxy)(p)).CallNew(FileGetBufferOrdinal, req_, resp_)
 	return resp_.S, resp_.Buffer, err
 }
 
@@ -1888,8 +1417,11 @@ type File interface {
 	//
 	// All other flags are ignored.
 	//
-	// TODO(ZX-3676): |flags| should restrict the rights on the resulting cloned object.
+	// The OPEN_RIGHT_* bits in |flags| request corresponding rights over the resulting
+	// cloned object.
 	// The cloned object must have rights less than or equal to the original object.
+	// Alternatively, pass CLONE_FLAG_SAME_RIGHTS to inherit the rights on the source connection.
+	// It is invalid to pass any of the OPEN_RIGHT_* flags together with CLONE_FLAG_SAME_RIGHTS.
 	Clone(flags uint32, object NodeInterfaceRequest) error
 	// Terminates connection with object.
 	//
@@ -1991,7 +1523,7 @@ func (s *FileStub) DispatchNew(ord uint32, b_ []byte, h_ []_zx.Handle) (_binding
 	switch ord {
 	case FileCloneOrdinal:
 		in_ := fileCloneRequest{}
-		if err_ := _bindings.Unmarshal(b_, h_, &in_); err_ != nil {
+		if _, _, err_ := _bindings.UnmarshalNew(b_, h_, &in_); err_ != nil {
 			return nil, err_
 		}
 		err_ := s.Impl.Clone(in_.Flags, in_.Object)
@@ -2019,7 +1551,7 @@ func (s *FileStub) DispatchNew(ord uint32, b_ []byte, h_ []_zx.Handle) (_binding
 		return &out_, err_
 	case FileSetAttrOrdinal:
 		in_ := fileSetAttrRequest{}
-		if err_ := _bindings.Unmarshal(b_, h_, &in_); err_ != nil {
+		if _, _, err_ := _bindings.UnmarshalNew(b_, h_, &in_); err_ != nil {
 			return nil, err_
 		}
 		s, err_ := s.Impl.SetAttr(in_.Flags, in_.Attributes)
@@ -2028,7 +1560,7 @@ func (s *FileStub) DispatchNew(ord uint32, b_ []byte, h_ []_zx.Handle) (_binding
 		return &out_, err_
 	case FileIoctlOrdinal:
 		in_ := fileIoctlRequest{}
-		if err_ := _bindings.Unmarshal(b_, h_, &in_); err_ != nil {
+		if _, _, err_ := _bindings.UnmarshalNew(b_, h_, &in_); err_ != nil {
 			return nil, err_
 		}
 		s, handles, out, err_ := s.Impl.Ioctl(in_.Opcode, in_.MaxOut, in_.Handles, in_.In)
@@ -2039,7 +1571,7 @@ func (s *FileStub) DispatchNew(ord uint32, b_ []byte, h_ []_zx.Handle) (_binding
 		return &out_, err_
 	case FileReadOrdinal:
 		in_ := fileReadRequest{}
-		if err_ := _bindings.Unmarshal(b_, h_, &in_); err_ != nil {
+		if _, _, err_ := _bindings.UnmarshalNew(b_, h_, &in_); err_ != nil {
 			return nil, err_
 		}
 		s, data, err_ := s.Impl.Read(in_.Count)
@@ -2049,7 +1581,7 @@ func (s *FileStub) DispatchNew(ord uint32, b_ []byte, h_ []_zx.Handle) (_binding
 		return &out_, err_
 	case FileReadAtOrdinal:
 		in_ := fileReadAtRequest{}
-		if err_ := _bindings.Unmarshal(b_, h_, &in_); err_ != nil {
+		if _, _, err_ := _bindings.UnmarshalNew(b_, h_, &in_); err_ != nil {
 			return nil, err_
 		}
 		s, data, err_ := s.Impl.ReadAt(in_.Count, in_.Offset)
@@ -2059,7 +1591,7 @@ func (s *FileStub) DispatchNew(ord uint32, b_ []byte, h_ []_zx.Handle) (_binding
 		return &out_, err_
 	case FileWriteOrdinal:
 		in_ := fileWriteRequest{}
-		if err_ := _bindings.Unmarshal(b_, h_, &in_); err_ != nil {
+		if _, _, err_ := _bindings.UnmarshalNew(b_, h_, &in_); err_ != nil {
 			return nil, err_
 		}
 		s, actual, err_ := s.Impl.Write(in_.Data)
@@ -2069,7 +1601,7 @@ func (s *FileStub) DispatchNew(ord uint32, b_ []byte, h_ []_zx.Handle) (_binding
 		return &out_, err_
 	case FileWriteAtOrdinal:
 		in_ := fileWriteAtRequest{}
-		if err_ := _bindings.Unmarshal(b_, h_, &in_); err_ != nil {
+		if _, _, err_ := _bindings.UnmarshalNew(b_, h_, &in_); err_ != nil {
 			return nil, err_
 		}
 		s, actual, err_ := s.Impl.WriteAt(in_.Data, in_.Offset)
@@ -2079,7 +1611,7 @@ func (s *FileStub) DispatchNew(ord uint32, b_ []byte, h_ []_zx.Handle) (_binding
 		return &out_, err_
 	case FileSeekOrdinal:
 		in_ := fileSeekRequest{}
-		if err_ := _bindings.Unmarshal(b_, h_, &in_); err_ != nil {
+		if _, _, err_ := _bindings.UnmarshalNew(b_, h_, &in_); err_ != nil {
 			return nil, err_
 		}
 		s, offset, err_ := s.Impl.Seek(in_.Offset, in_.Start)
@@ -2089,7 +1621,7 @@ func (s *FileStub) DispatchNew(ord uint32, b_ []byte, h_ []_zx.Handle) (_binding
 		return &out_, err_
 	case FileTruncateOrdinal:
 		in_ := fileTruncateRequest{}
-		if err_ := _bindings.Unmarshal(b_, h_, &in_); err_ != nil {
+		if _, _, err_ := _bindings.UnmarshalNew(b_, h_, &in_); err_ != nil {
 			return nil, err_
 		}
 		s, err_ := s.Impl.Truncate(in_.Length)
@@ -2104,7 +1636,7 @@ func (s *FileStub) DispatchNew(ord uint32, b_ []byte, h_ []_zx.Handle) (_binding
 		return &out_, err_
 	case FileSetFlagsOrdinal:
 		in_ := fileSetFlagsRequest{}
-		if err_ := _bindings.Unmarshal(b_, h_, &in_); err_ != nil {
+		if _, _, err_ := _bindings.UnmarshalNew(b_, h_, &in_); err_ != nil {
 			return nil, err_
 		}
 		s, err_ := s.Impl.SetFlags(in_.Flags)
@@ -2113,7 +1645,7 @@ func (s *FileStub) DispatchNew(ord uint32, b_ []byte, h_ []_zx.Handle) (_binding
 		return &out_, err_
 	case FileGetBufferOrdinal:
 		in_ := fileGetBufferRequest{}
-		if err_ := _bindings.Unmarshal(b_, h_, &in_); err_ != nil {
+		if _, _, err_ := _bindings.UnmarshalNew(b_, h_, &in_); err_ != nil {
 			return nil, err_
 		}
 		s, buffer, err_ := s.Impl.GetBuffer(in_.Flags)
@@ -2145,7 +1677,7 @@ func (p *FileEventProxy) OnOpen(s int32, info *NodeInfo) error {
 		S:    s,
 		Info: info,
 	}
-	return ((*_bindings.ChannelProxy)(p)).Send(FileOnOpenOrdinal, event_)
+	return ((*_bindings.ChannelProxy)(p)).SendNew(FileOnOpenOrdinal, event_)
 }
 
 const (
@@ -2164,16 +1696,6 @@ func (msg *directoryWatcherOnEventRequest) Marshaler() _bindings.Marshaler {
 	return _mdirectoryWatcherOnEventRequest
 }
 
-// Implements Payload.
-func (_ *directoryWatcherOnEventRequest) InlineAlignment() int {
-	return 0
-}
-
-// Implements Payload.
-func (_ *directoryWatcherOnEventRequest) InlineSize() int {
-	return 16
-}
-
 type DirectoryWatcherInterface _bindings.ChannelProxy
 
 // TODO(smklein): Convert this to a vector of WatchedEvents, when possible.
@@ -2181,7 +1703,7 @@ func (p *DirectoryWatcherInterface) OnEvent(events []uint8) error {
 	req_ := &directoryWatcherOnEventRequest{
 		Events: events,
 	}
-	err := ((*_bindings.ChannelProxy)(p)).Send(DirectoryWatcherOnEventOrdinal, req_)
+	err := ((*_bindings.ChannelProxy)(p)).SendNew(DirectoryWatcherOnEventOrdinal, req_)
 	return err
 }
 
@@ -2217,7 +1739,7 @@ func (s *DirectoryWatcherStub) DispatchNew(ord uint32, b_ []byte, h_ []_zx.Handl
 	switch ord {
 	case DirectoryWatcherOnEventOrdinal:
 		in_ := directoryWatcherOnEventRequest{}
-		if err_ := _bindings.Unmarshal(b_, h_, &in_); err_ != nil {
+		if _, _, err_ := _bindings.UnmarshalNew(b_, h_, &in_); err_ != nil {
 			return nil, err_
 		}
 		err_ := s.Impl.OnEvent(in_.Events)
@@ -2288,16 +1810,6 @@ func (msg *directoryCloneRequest) Marshaler() _bindings.Marshaler {
 	return _mdirectoryCloneRequest
 }
 
-// Implements Payload.
-func (_ *directoryCloneRequest) InlineAlignment() int {
-	return 0
-}
-
-// Implements Payload.
-func (_ *directoryCloneRequest) InlineSize() int {
-	return 8
-}
-
 type directoryCloseResponse struct {
 	_ struct{} `fidl2:"s,8,0"`
 	S int32
@@ -2309,16 +1821,6 @@ func (msg *directoryCloseResponse) Marshaler() _bindings.Marshaler {
 	return _mdirectoryCloseResponse
 }
 
-// Implements Payload.
-func (_ *directoryCloseResponse) InlineAlignment() int {
-	return 0
-}
-
-// Implements Payload.
-func (_ *directoryCloseResponse) InlineSize() int {
-	return 8
-}
-
 type directoryDescribeResponse struct {
 	_    struct{} `fidl2:"s,32,0"`
 	Info NodeInfo
@@ -2328,16 +1830,6 @@ var _mdirectoryDescribeResponse = _bindings.CreateLazyMarshaler(directoryDescrib
 
 func (msg *directoryDescribeResponse) Marshaler() _bindings.Marshaler {
 	return _mdirectoryDescribeResponse
-}
-
-// Implements Payload.
-func (_ *directoryDescribeResponse) InlineAlignment() int {
-	return 0
-}
-
-// Implements Payload.
-func (_ *directoryDescribeResponse) InlineSize() int {
-	return 32
 }
 
 type directoryOnOpenResponse struct {
@@ -2352,16 +1844,6 @@ func (msg *directoryOnOpenResponse) Marshaler() _bindings.Marshaler {
 	return _mdirectoryOnOpenResponse
 }
 
-// Implements Payload.
-func (_ *directoryOnOpenResponse) InlineAlignment() int {
-	return 0
-}
-
-// Implements Payload.
-func (_ *directoryOnOpenResponse) InlineSize() int {
-	return 16
-}
-
 type directorySyncResponse struct {
 	_ struct{} `fidl2:"s,8,0"`
 	S int32
@@ -2371,16 +1853,6 @@ var _mdirectorySyncResponse = _bindings.CreateLazyMarshaler(directorySyncRespons
 
 func (msg *directorySyncResponse) Marshaler() _bindings.Marshaler {
 	return _mdirectorySyncResponse
-}
-
-// Implements Payload.
-func (_ *directorySyncResponse) InlineAlignment() int {
-	return 0
-}
-
-// Implements Payload.
-func (_ *directorySyncResponse) InlineSize() int {
-	return 8
 }
 
 type directoryGetAttrResponse struct {
@@ -2395,16 +1867,6 @@ func (msg *directoryGetAttrResponse) Marshaler() _bindings.Marshaler {
 	return _mdirectoryGetAttrResponse
 }
 
-// Implements Payload.
-func (_ *directoryGetAttrResponse) InlineAlignment() int {
-	return 0
-}
-
-// Implements Payload.
-func (_ *directoryGetAttrResponse) InlineSize() int {
-	return 64
-}
-
 type directorySetAttrRequest struct {
 	_          struct{} `fidl2:"s,64,0"`
 	Flags      uint32
@@ -2417,16 +1879,6 @@ func (msg *directorySetAttrRequest) Marshaler() _bindings.Marshaler {
 	return _mdirectorySetAttrRequest
 }
 
-// Implements Payload.
-func (_ *directorySetAttrRequest) InlineAlignment() int {
-	return 0
-}
-
-// Implements Payload.
-func (_ *directorySetAttrRequest) InlineSize() int {
-	return 64
-}
-
 type directorySetAttrResponse struct {
 	_ struct{} `fidl2:"s,8,0"`
 	S int32
@@ -2436,16 +1888,6 @@ var _mdirectorySetAttrResponse = _bindings.CreateLazyMarshaler(directorySetAttrR
 
 func (msg *directorySetAttrResponse) Marshaler() _bindings.Marshaler {
 	return _mdirectorySetAttrResponse
-}
-
-// Implements Payload.
-func (_ *directorySetAttrResponse) InlineAlignment() int {
-	return 0
-}
-
-// Implements Payload.
-func (_ *directorySetAttrResponse) InlineSize() int {
-	return 8
 }
 
 type directoryIoctlRequest struct {
@@ -2462,16 +1904,6 @@ func (msg *directoryIoctlRequest) Marshaler() _bindings.Marshaler {
 	return _mdirectoryIoctlRequest
 }
 
-// Implements Payload.
-func (_ *directoryIoctlRequest) InlineAlignment() int {
-	return 0
-}
-
-// Implements Payload.
-func (_ *directoryIoctlRequest) InlineSize() int {
-	return 48
-}
-
 type directoryIoctlResponse struct {
 	_       struct{} `fidl2:"s,40,0"`
 	S       int32
@@ -2483,16 +1915,6 @@ var _mdirectoryIoctlResponse = _bindings.CreateLazyMarshaler(directoryIoctlRespo
 
 func (msg *directoryIoctlResponse) Marshaler() _bindings.Marshaler {
 	return _mdirectoryIoctlResponse
-}
-
-// Implements Payload.
-func (_ *directoryIoctlResponse) InlineAlignment() int {
-	return 0
-}
-
-// Implements Payload.
-func (_ *directoryIoctlResponse) InlineSize() int {
-	return 40
 }
 
 type directoryOpenRequest struct {
@@ -2509,16 +1931,6 @@ func (msg *directoryOpenRequest) Marshaler() _bindings.Marshaler {
 	return _mdirectoryOpenRequest
 }
 
-// Implements Payload.
-func (_ *directoryOpenRequest) InlineAlignment() int {
-	return 0
-}
-
-// Implements Payload.
-func (_ *directoryOpenRequest) InlineSize() int {
-	return 32
-}
-
 type directoryUnlinkRequest struct {
 	_    struct{} `fidl2:"s,16,0"`
 	Path string   `fidl:"4096" fidl2:"4096"`
@@ -2528,16 +1940,6 @@ var _mdirectoryUnlinkRequest = _bindings.CreateLazyMarshaler(directoryUnlinkRequ
 
 func (msg *directoryUnlinkRequest) Marshaler() _bindings.Marshaler {
 	return _mdirectoryUnlinkRequest
-}
-
-// Implements Payload.
-func (_ *directoryUnlinkRequest) InlineAlignment() int {
-	return 0
-}
-
-// Implements Payload.
-func (_ *directoryUnlinkRequest) InlineSize() int {
-	return 16
 }
 
 type directoryUnlinkResponse struct {
@@ -2551,16 +1953,6 @@ func (msg *directoryUnlinkResponse) Marshaler() _bindings.Marshaler {
 	return _mdirectoryUnlinkResponse
 }
 
-// Implements Payload.
-func (_ *directoryUnlinkResponse) InlineAlignment() int {
-	return 0
-}
-
-// Implements Payload.
-func (_ *directoryUnlinkResponse) InlineSize() int {
-	return 8
-}
-
 type directoryReadDirentsRequest struct {
 	_        struct{} `fidl2:"s,8,0"`
 	MaxBytes uint64
@@ -2570,16 +1962,6 @@ var _mdirectoryReadDirentsRequest = _bindings.CreateLazyMarshaler(directoryReadD
 
 func (msg *directoryReadDirentsRequest) Marshaler() _bindings.Marshaler {
 	return _mdirectoryReadDirentsRequest
-}
-
-// Implements Payload.
-func (_ *directoryReadDirentsRequest) InlineAlignment() int {
-	return 0
-}
-
-// Implements Payload.
-func (_ *directoryReadDirentsRequest) InlineSize() int {
-	return 8
 }
 
 type directoryReadDirentsResponse struct {
@@ -2594,16 +1976,6 @@ func (msg *directoryReadDirentsResponse) Marshaler() _bindings.Marshaler {
 	return _mdirectoryReadDirentsResponse
 }
 
-// Implements Payload.
-func (_ *directoryReadDirentsResponse) InlineAlignment() int {
-	return 0
-}
-
-// Implements Payload.
-func (_ *directoryReadDirentsResponse) InlineSize() int {
-	return 24
-}
-
 type directoryRewindResponse struct {
 	_ struct{} `fidl2:"s,8,0"`
 	S int32
@@ -2613,16 +1985,6 @@ var _mdirectoryRewindResponse = _bindings.CreateLazyMarshaler(directoryRewindRes
 
 func (msg *directoryRewindResponse) Marshaler() _bindings.Marshaler {
 	return _mdirectoryRewindResponse
-}
-
-// Implements Payload.
-func (_ *directoryRewindResponse) InlineAlignment() int {
-	return 0
-}
-
-// Implements Payload.
-func (_ *directoryRewindResponse) InlineSize() int {
-	return 8
 }
 
 type directoryGetTokenResponse struct {
@@ -2635,16 +1997,6 @@ var _mdirectoryGetTokenResponse = _bindings.CreateLazyMarshaler(directoryGetToke
 
 func (msg *directoryGetTokenResponse) Marshaler() _bindings.Marshaler {
 	return _mdirectoryGetTokenResponse
-}
-
-// Implements Payload.
-func (_ *directoryGetTokenResponse) InlineAlignment() int {
-	return 0
-}
-
-// Implements Payload.
-func (_ *directoryGetTokenResponse) InlineSize() int {
-	return 8
 }
 
 type directoryRenameRequest struct {
@@ -2660,16 +2012,6 @@ func (msg *directoryRenameRequest) Marshaler() _bindings.Marshaler {
 	return _mdirectoryRenameRequest
 }
 
-// Implements Payload.
-func (_ *directoryRenameRequest) InlineAlignment() int {
-	return 0
-}
-
-// Implements Payload.
-func (_ *directoryRenameRequest) InlineSize() int {
-	return 40
-}
-
 type directoryRenameResponse struct {
 	_ struct{} `fidl2:"s,8,0"`
 	S int32
@@ -2679,16 +2021,6 @@ var _mdirectoryRenameResponse = _bindings.CreateLazyMarshaler(directoryRenameRes
 
 func (msg *directoryRenameResponse) Marshaler() _bindings.Marshaler {
 	return _mdirectoryRenameResponse
-}
-
-// Implements Payload.
-func (_ *directoryRenameResponse) InlineAlignment() int {
-	return 0
-}
-
-// Implements Payload.
-func (_ *directoryRenameResponse) InlineSize() int {
-	return 8
 }
 
 type directoryLinkRequest struct {
@@ -2704,16 +2036,6 @@ func (msg *directoryLinkRequest) Marshaler() _bindings.Marshaler {
 	return _mdirectoryLinkRequest
 }
 
-// Implements Payload.
-func (_ *directoryLinkRequest) InlineAlignment() int {
-	return 0
-}
-
-// Implements Payload.
-func (_ *directoryLinkRequest) InlineSize() int {
-	return 40
-}
-
 type directoryLinkResponse struct {
 	_ struct{} `fidl2:"s,8,0"`
 	S int32
@@ -2723,16 +2045,6 @@ var _mdirectoryLinkResponse = _bindings.CreateLazyMarshaler(directoryLinkRespons
 
 func (msg *directoryLinkResponse) Marshaler() _bindings.Marshaler {
 	return _mdirectoryLinkResponse
-}
-
-// Implements Payload.
-func (_ *directoryLinkResponse) InlineAlignment() int {
-	return 0
-}
-
-// Implements Payload.
-func (_ *directoryLinkResponse) InlineSize() int {
-	return 8
 }
 
 type directoryWatchRequest struct {
@@ -2748,16 +2060,6 @@ func (msg *directoryWatchRequest) Marshaler() _bindings.Marshaler {
 	return _mdirectoryWatchRequest
 }
 
-// Implements Payload.
-func (_ *directoryWatchRequest) InlineAlignment() int {
-	return 0
-}
-
-// Implements Payload.
-func (_ *directoryWatchRequest) InlineSize() int {
-	return 16
-}
-
 type directoryWatchResponse struct {
 	_ struct{} `fidl2:"s,8,0"`
 	S int32
@@ -2767,16 +2069,6 @@ var _mdirectoryWatchResponse = _bindings.CreateLazyMarshaler(directoryWatchRespo
 
 func (msg *directoryWatchResponse) Marshaler() _bindings.Marshaler {
 	return _mdirectoryWatchResponse
-}
-
-// Implements Payload.
-func (_ *directoryWatchResponse) InlineAlignment() int {
-	return 0
-}
-
-// Implements Payload.
-func (_ *directoryWatchResponse) InlineSize() int {
-	return 8
 }
 
 type DirectoryInterface _bindings.ChannelProxy
@@ -2792,14 +2084,17 @@ type DirectoryInterface _bindings.ChannelProxy
 //
 // All other flags are ignored.
 //
-// TODO(ZX-3676): |flags| should restrict the rights on the resulting cloned object.
+// The OPEN_RIGHT_* bits in |flags| request corresponding rights over the resulting
+// cloned object.
 // The cloned object must have rights less than or equal to the original object.
+// Alternatively, pass CLONE_FLAG_SAME_RIGHTS to inherit the rights on the source connection.
+// It is invalid to pass any of the OPEN_RIGHT_* flags together with CLONE_FLAG_SAME_RIGHTS.
 func (p *DirectoryInterface) Clone(flags uint32, object NodeInterfaceRequest) error {
 	req_ := &directoryCloneRequest{
 		Flags:  flags,
 		Object: object,
 	}
-	err := ((*_bindings.ChannelProxy)(p)).Send(DirectoryCloneOrdinal, req_)
+	err := ((*_bindings.ChannelProxy)(p)).SendNew(DirectoryCloneOrdinal, req_)
 	return err
 }
 
@@ -2807,9 +2102,9 @@ func (p *DirectoryInterface) Clone(flags uint32, object NodeInterfaceRequest) er
 //
 // This method does not require any rights.
 func (p *DirectoryInterface) Close() (int32, error) {
-	var req_ _bindings.Payload
+	var req_ _bindings.Message
 	resp_ := &directoryCloseResponse{}
-	err := ((*_bindings.ChannelProxy)(p)).Call(DirectoryCloseOrdinal, req_, resp_)
+	err := ((*_bindings.ChannelProxy)(p)).CallNew(DirectoryCloseOrdinal, req_, resp_)
 	return resp_.S, err
 }
 
@@ -2818,9 +2113,9 @@ func (p *DirectoryInterface) Close() (int32, error) {
 //
 // This method does not require any rights.
 func (p *DirectoryInterface) Describe() (NodeInfo, error) {
-	var req_ _bindings.Payload
+	var req_ _bindings.Message
 	resp_ := &directoryDescribeResponse{}
-	err := ((*_bindings.ChannelProxy)(p)).Call(DirectoryDescribeOrdinal, req_, resp_)
+	err := ((*_bindings.ChannelProxy)(p)).CallNew(DirectoryDescribeOrdinal, req_, resp_)
 	return resp_.Info, err
 }
 
@@ -2831,7 +2126,7 @@ func (p *DirectoryInterface) Describe() (NodeInfo, error) {
 // (the same as would be returned by |Describe|).
 func (p *DirectoryInterface) ExpectOnOpen() (int32, *NodeInfo, error) {
 	resp_ := &directoryOnOpenResponse{}
-	err := ((*_bindings.ChannelProxy)(p)).Recv(DirectoryOnOpenOrdinal, resp_)
+	err := ((*_bindings.ChannelProxy)(p)).RecvNew(DirectoryOnOpenOrdinal, resp_)
 	return resp_.S, resp_.Info, err
 }
 
@@ -2839,9 +2134,9 @@ func (p *DirectoryInterface) ExpectOnOpen() (int32, *NodeInfo, error) {
 //
 // This method does not require any rights.
 func (p *DirectoryInterface) Sync() (int32, error) {
-	var req_ _bindings.Payload
+	var req_ _bindings.Message
 	resp_ := &directorySyncResponse{}
-	err := ((*_bindings.ChannelProxy)(p)).Call(DirectorySyncOrdinal, req_, resp_)
+	err := ((*_bindings.ChannelProxy)(p)).CallNew(DirectorySyncOrdinal, req_, resp_)
 	return resp_.S, err
 }
 
@@ -2849,9 +2144,9 @@ func (p *DirectoryInterface) Sync() (int32, error) {
 //
 // This method does not require any rights.
 func (p *DirectoryInterface) GetAttr() (int32, NodeAttributes, error) {
-	var req_ _bindings.Payload
+	var req_ _bindings.Message
 	resp_ := &directoryGetAttrResponse{}
-	err := ((*_bindings.ChannelProxy)(p)).Call(DirectoryGetAttrOrdinal, req_, resp_)
+	err := ((*_bindings.ChannelProxy)(p)).CallNew(DirectoryGetAttrOrdinal, req_, resp_)
 	return resp_.S, resp_.Attributes, err
 }
 
@@ -2865,7 +2160,7 @@ func (p *DirectoryInterface) SetAttr(flags uint32, attributes NodeAttributes) (i
 		Attributes: attributes,
 	}
 	resp_ := &directorySetAttrResponse{}
-	err := ((*_bindings.ChannelProxy)(p)).Call(DirectorySetAttrOrdinal, req_, resp_)
+	err := ((*_bindings.ChannelProxy)(p)).CallNew(DirectorySetAttrOrdinal, req_, resp_)
 	return resp_.S, err
 }
 
@@ -2878,7 +2173,7 @@ func (p *DirectoryInterface) Ioctl(opcode uint32, maxOut uint64, handles []_zx.H
 		In:      in,
 	}
 	resp_ := &directoryIoctlResponse{}
-	err := ((*_bindings.ChannelProxy)(p)).Call(DirectoryIoctlOrdinal, req_, resp_)
+	err := ((*_bindings.ChannelProxy)(p)).CallNew(DirectoryIoctlOrdinal, req_, resp_)
 	return resp_.S, resp_.Handles, resp_.Out, err
 }
 
@@ -2911,7 +2206,7 @@ func (p *DirectoryInterface) Open(flags uint32, mode uint32, path string, object
 		Path:   path,
 		Object: object,
 	}
-	err := ((*_bindings.ChannelProxy)(p)).Send(DirectoryOpenOrdinal, req_)
+	err := ((*_bindings.ChannelProxy)(p)).SendNew(DirectoryOpenOrdinal, req_)
 	return err
 }
 
@@ -2947,7 +2242,7 @@ func (p *DirectoryInterface) Unlink(path string) (int32, error) {
 		Path: path,
 	}
 	resp_ := &directoryUnlinkResponse{}
-	err := ((*_bindings.ChannelProxy)(p)).Call(DirectoryUnlinkOrdinal, req_, resp_)
+	err := ((*_bindings.ChannelProxy)(p)).CallNew(DirectoryUnlinkOrdinal, req_, resp_)
 	return resp_.S, err
 }
 
@@ -2976,7 +2271,7 @@ func (p *DirectoryInterface) ReadDirents(maxBytes uint64) (int32, []uint8, error
 		MaxBytes: maxBytes,
 	}
 	resp_ := &directoryReadDirentsResponse{}
-	err := ((*_bindings.ChannelProxy)(p)).Call(DirectoryReadDirentsOrdinal, req_, resp_)
+	err := ((*_bindings.ChannelProxy)(p)).CallNew(DirectoryReadDirentsOrdinal, req_, resp_)
 	return resp_.S, resp_.Dirents, err
 }
 
@@ -2984,9 +2279,9 @@ func (p *DirectoryInterface) ReadDirents(maxBytes uint64) (int32, []uint8, error
 //
 // This method does not require any rights, similar to ReadDirents.
 func (p *DirectoryInterface) Rewind() (int32, error) {
-	var req_ _bindings.Payload
+	var req_ _bindings.Message
 	resp_ := &directoryRewindResponse{}
-	err := ((*_bindings.ChannelProxy)(p)).Call(DirectoryRewindOrdinal, req_, resp_)
+	err := ((*_bindings.ChannelProxy)(p)).CallNew(DirectoryRewindOrdinal, req_, resp_)
 	return resp_.S, err
 }
 
@@ -2995,9 +2290,9 @@ func (p *DirectoryInterface) Rewind() (int32, error) {
 //
 // This method requires following rights: OPEN_RIGHT_WRITABLE.
 func (p *DirectoryInterface) GetToken() (int32, _zx.Handle, error) {
-	var req_ _bindings.Payload
+	var req_ _bindings.Message
 	resp_ := &directoryGetTokenResponse{}
-	err := ((*_bindings.ChannelProxy)(p)).Call(DirectoryGetTokenOrdinal, req_, resp_)
+	err := ((*_bindings.ChannelProxy)(p)).CallNew(DirectoryGetTokenOrdinal, req_, resp_)
 	return resp_.S, resp_.Token, err
 }
 
@@ -3016,7 +2311,7 @@ func (p *DirectoryInterface) Rename(src string, dstParentToken _zx.Handle, dst s
 		Dst:            dst,
 	}
 	resp_ := &directoryRenameResponse{}
-	err := ((*_bindings.ChannelProxy)(p)).Call(DirectoryRenameOrdinal, req_, resp_)
+	err := ((*_bindings.ChannelProxy)(p)).CallNew(DirectoryRenameOrdinal, req_, resp_)
 	return resp_.S, err
 }
 
@@ -3037,7 +2332,7 @@ func (p *DirectoryInterface) Link(src string, dstParentToken _zx.Handle, dst str
 		Dst:            dst,
 	}
 	resp_ := &directoryLinkResponse{}
-	err := ((*_bindings.ChannelProxy)(p)).Call(DirectoryLinkOrdinal, req_, resp_)
+	err := ((*_bindings.ChannelProxy)(p)).CallNew(DirectoryLinkOrdinal, req_, resp_)
 	return resp_.S, err
 }
 
@@ -3065,7 +2360,7 @@ func (p *DirectoryInterface) Watch(mask uint32, options uint32, watcher _zx.Chan
 		Watcher: watcher,
 	}
 	resp_ := &directoryWatchResponse{}
-	err := ((*_bindings.ChannelProxy)(p)).Call(DirectoryWatchOrdinal, req_, resp_)
+	err := ((*_bindings.ChannelProxy)(p)).CallNew(DirectoryWatchOrdinal, req_, resp_)
 	return resp_.S, err
 }
 
@@ -3082,8 +2377,11 @@ type Directory interface {
 	//
 	// All other flags are ignored.
 	//
-	// TODO(ZX-3676): |flags| should restrict the rights on the resulting cloned object.
+	// The OPEN_RIGHT_* bits in |flags| request corresponding rights over the resulting
+	// cloned object.
 	// The cloned object must have rights less than or equal to the original object.
+	// Alternatively, pass CLONE_FLAG_SAME_RIGHTS to inherit the rights on the source connection.
+	// It is invalid to pass any of the OPEN_RIGHT_* flags together with CLONE_FLAG_SAME_RIGHTS.
 	Clone(flags uint32, object NodeInterfaceRequest) error
 	// Terminates connection with object.
 	//
@@ -3256,7 +2554,7 @@ func (s *DirectoryStub) DispatchNew(ord uint32, b_ []byte, h_ []_zx.Handle) (_bi
 	switch ord {
 	case DirectoryCloneOrdinal:
 		in_ := directoryCloneRequest{}
-		if err_ := _bindings.Unmarshal(b_, h_, &in_); err_ != nil {
+		if _, _, err_ := _bindings.UnmarshalNew(b_, h_, &in_); err_ != nil {
 			return nil, err_
 		}
 		err_ := s.Impl.Clone(in_.Flags, in_.Object)
@@ -3284,7 +2582,7 @@ func (s *DirectoryStub) DispatchNew(ord uint32, b_ []byte, h_ []_zx.Handle) (_bi
 		return &out_, err_
 	case DirectorySetAttrOrdinal:
 		in_ := directorySetAttrRequest{}
-		if err_ := _bindings.Unmarshal(b_, h_, &in_); err_ != nil {
+		if _, _, err_ := _bindings.UnmarshalNew(b_, h_, &in_); err_ != nil {
 			return nil, err_
 		}
 		s, err_ := s.Impl.SetAttr(in_.Flags, in_.Attributes)
@@ -3293,7 +2591,7 @@ func (s *DirectoryStub) DispatchNew(ord uint32, b_ []byte, h_ []_zx.Handle) (_bi
 		return &out_, err_
 	case DirectoryIoctlOrdinal:
 		in_ := directoryIoctlRequest{}
-		if err_ := _bindings.Unmarshal(b_, h_, &in_); err_ != nil {
+		if _, _, err_ := _bindings.UnmarshalNew(b_, h_, &in_); err_ != nil {
 			return nil, err_
 		}
 		s, handles, out, err_ := s.Impl.Ioctl(in_.Opcode, in_.MaxOut, in_.Handles, in_.In)
@@ -3304,14 +2602,14 @@ func (s *DirectoryStub) DispatchNew(ord uint32, b_ []byte, h_ []_zx.Handle) (_bi
 		return &out_, err_
 	case DirectoryOpenOrdinal:
 		in_ := directoryOpenRequest{}
-		if err_ := _bindings.Unmarshal(b_, h_, &in_); err_ != nil {
+		if _, _, err_ := _bindings.UnmarshalNew(b_, h_, &in_); err_ != nil {
 			return nil, err_
 		}
 		err_ := s.Impl.Open(in_.Flags, in_.Mode, in_.Path, in_.Object)
 		return nil, err_
 	case DirectoryUnlinkOrdinal:
 		in_ := directoryUnlinkRequest{}
-		if err_ := _bindings.Unmarshal(b_, h_, &in_); err_ != nil {
+		if _, _, err_ := _bindings.UnmarshalNew(b_, h_, &in_); err_ != nil {
 			return nil, err_
 		}
 		s, err_ := s.Impl.Unlink(in_.Path)
@@ -3320,7 +2618,7 @@ func (s *DirectoryStub) DispatchNew(ord uint32, b_ []byte, h_ []_zx.Handle) (_bi
 		return &out_, err_
 	case DirectoryReadDirentsOrdinal:
 		in_ := directoryReadDirentsRequest{}
-		if err_ := _bindings.Unmarshal(b_, h_, &in_); err_ != nil {
+		if _, _, err_ := _bindings.UnmarshalNew(b_, h_, &in_); err_ != nil {
 			return nil, err_
 		}
 		s, dirents, err_ := s.Impl.ReadDirents(in_.MaxBytes)
@@ -3341,7 +2639,7 @@ func (s *DirectoryStub) DispatchNew(ord uint32, b_ []byte, h_ []_zx.Handle) (_bi
 		return &out_, err_
 	case DirectoryRenameOrdinal:
 		in_ := directoryRenameRequest{}
-		if err_ := _bindings.Unmarshal(b_, h_, &in_); err_ != nil {
+		if _, _, err_ := _bindings.UnmarshalNew(b_, h_, &in_); err_ != nil {
 			return nil, err_
 		}
 		s, err_ := s.Impl.Rename(in_.Src, in_.DstParentToken, in_.Dst)
@@ -3350,7 +2648,7 @@ func (s *DirectoryStub) DispatchNew(ord uint32, b_ []byte, h_ []_zx.Handle) (_bi
 		return &out_, err_
 	case DirectoryLinkOrdinal:
 		in_ := directoryLinkRequest{}
-		if err_ := _bindings.Unmarshal(b_, h_, &in_); err_ != nil {
+		if _, _, err_ := _bindings.UnmarshalNew(b_, h_, &in_); err_ != nil {
 			return nil, err_
 		}
 		s, err_ := s.Impl.Link(in_.Src, in_.DstParentToken, in_.Dst)
@@ -3359,7 +2657,7 @@ func (s *DirectoryStub) DispatchNew(ord uint32, b_ []byte, h_ []_zx.Handle) (_bi
 		return &out_, err_
 	case DirectoryWatchOrdinal:
 		in_ := directoryWatchRequest{}
-		if err_ := _bindings.Unmarshal(b_, h_, &in_); err_ != nil {
+		if _, _, err_ := _bindings.UnmarshalNew(b_, h_, &in_); err_ != nil {
 			return nil, err_
 		}
 		s, err_ := s.Impl.Watch(in_.Mask, in_.Options, in_.Watcher)
@@ -3390,7 +2688,7 @@ func (p *DirectoryEventProxy) OnOpen(s int32, info *NodeInfo) error {
 		S:    s,
 		Info: info,
 	}
-	return ((*_bindings.ChannelProxy)(p)).Send(DirectoryOnOpenOrdinal, event_)
+	return ((*_bindings.ChannelProxy)(p)).SendNew(DirectoryOnOpenOrdinal, event_)
 }
 
 const (
@@ -3452,16 +2750,6 @@ func (msg *directoryAdminCloneRequest) Marshaler() _bindings.Marshaler {
 	return _mdirectoryAdminCloneRequest
 }
 
-// Implements Payload.
-func (_ *directoryAdminCloneRequest) InlineAlignment() int {
-	return 0
-}
-
-// Implements Payload.
-func (_ *directoryAdminCloneRequest) InlineSize() int {
-	return 8
-}
-
 type directoryAdminCloseResponse struct {
 	_ struct{} `fidl2:"s,8,0"`
 	S int32
@@ -3473,16 +2761,6 @@ func (msg *directoryAdminCloseResponse) Marshaler() _bindings.Marshaler {
 	return _mdirectoryAdminCloseResponse
 }
 
-// Implements Payload.
-func (_ *directoryAdminCloseResponse) InlineAlignment() int {
-	return 0
-}
-
-// Implements Payload.
-func (_ *directoryAdminCloseResponse) InlineSize() int {
-	return 8
-}
-
 type directoryAdminDescribeResponse struct {
 	_    struct{} `fidl2:"s,32,0"`
 	Info NodeInfo
@@ -3492,16 +2770,6 @@ var _mdirectoryAdminDescribeResponse = _bindings.CreateLazyMarshaler(directoryAd
 
 func (msg *directoryAdminDescribeResponse) Marshaler() _bindings.Marshaler {
 	return _mdirectoryAdminDescribeResponse
-}
-
-// Implements Payload.
-func (_ *directoryAdminDescribeResponse) InlineAlignment() int {
-	return 0
-}
-
-// Implements Payload.
-func (_ *directoryAdminDescribeResponse) InlineSize() int {
-	return 32
 }
 
 type directoryAdminOnOpenResponse struct {
@@ -3516,16 +2784,6 @@ func (msg *directoryAdminOnOpenResponse) Marshaler() _bindings.Marshaler {
 	return _mdirectoryAdminOnOpenResponse
 }
 
-// Implements Payload.
-func (_ *directoryAdminOnOpenResponse) InlineAlignment() int {
-	return 0
-}
-
-// Implements Payload.
-func (_ *directoryAdminOnOpenResponse) InlineSize() int {
-	return 16
-}
-
 type directoryAdminSyncResponse struct {
 	_ struct{} `fidl2:"s,8,0"`
 	S int32
@@ -3535,16 +2793,6 @@ var _mdirectoryAdminSyncResponse = _bindings.CreateLazyMarshaler(directoryAdminS
 
 func (msg *directoryAdminSyncResponse) Marshaler() _bindings.Marshaler {
 	return _mdirectoryAdminSyncResponse
-}
-
-// Implements Payload.
-func (_ *directoryAdminSyncResponse) InlineAlignment() int {
-	return 0
-}
-
-// Implements Payload.
-func (_ *directoryAdminSyncResponse) InlineSize() int {
-	return 8
 }
 
 type directoryAdminGetAttrResponse struct {
@@ -3559,16 +2807,6 @@ func (msg *directoryAdminGetAttrResponse) Marshaler() _bindings.Marshaler {
 	return _mdirectoryAdminGetAttrResponse
 }
 
-// Implements Payload.
-func (_ *directoryAdminGetAttrResponse) InlineAlignment() int {
-	return 0
-}
-
-// Implements Payload.
-func (_ *directoryAdminGetAttrResponse) InlineSize() int {
-	return 64
-}
-
 type directoryAdminSetAttrRequest struct {
 	_          struct{} `fidl2:"s,64,0"`
 	Flags      uint32
@@ -3581,16 +2819,6 @@ func (msg *directoryAdminSetAttrRequest) Marshaler() _bindings.Marshaler {
 	return _mdirectoryAdminSetAttrRequest
 }
 
-// Implements Payload.
-func (_ *directoryAdminSetAttrRequest) InlineAlignment() int {
-	return 0
-}
-
-// Implements Payload.
-func (_ *directoryAdminSetAttrRequest) InlineSize() int {
-	return 64
-}
-
 type directoryAdminSetAttrResponse struct {
 	_ struct{} `fidl2:"s,8,0"`
 	S int32
@@ -3600,16 +2828,6 @@ var _mdirectoryAdminSetAttrResponse = _bindings.CreateLazyMarshaler(directoryAdm
 
 func (msg *directoryAdminSetAttrResponse) Marshaler() _bindings.Marshaler {
 	return _mdirectoryAdminSetAttrResponse
-}
-
-// Implements Payload.
-func (_ *directoryAdminSetAttrResponse) InlineAlignment() int {
-	return 0
-}
-
-// Implements Payload.
-func (_ *directoryAdminSetAttrResponse) InlineSize() int {
-	return 8
 }
 
 type directoryAdminIoctlRequest struct {
@@ -3626,16 +2844,6 @@ func (msg *directoryAdminIoctlRequest) Marshaler() _bindings.Marshaler {
 	return _mdirectoryAdminIoctlRequest
 }
 
-// Implements Payload.
-func (_ *directoryAdminIoctlRequest) InlineAlignment() int {
-	return 0
-}
-
-// Implements Payload.
-func (_ *directoryAdminIoctlRequest) InlineSize() int {
-	return 48
-}
-
 type directoryAdminIoctlResponse struct {
 	_       struct{} `fidl2:"s,40,0"`
 	S       int32
@@ -3647,16 +2855,6 @@ var _mdirectoryAdminIoctlResponse = _bindings.CreateLazyMarshaler(directoryAdmin
 
 func (msg *directoryAdminIoctlResponse) Marshaler() _bindings.Marshaler {
 	return _mdirectoryAdminIoctlResponse
-}
-
-// Implements Payload.
-func (_ *directoryAdminIoctlResponse) InlineAlignment() int {
-	return 0
-}
-
-// Implements Payload.
-func (_ *directoryAdminIoctlResponse) InlineSize() int {
-	return 40
 }
 
 type directoryAdminOpenRequest struct {
@@ -3673,16 +2871,6 @@ func (msg *directoryAdminOpenRequest) Marshaler() _bindings.Marshaler {
 	return _mdirectoryAdminOpenRequest
 }
 
-// Implements Payload.
-func (_ *directoryAdminOpenRequest) InlineAlignment() int {
-	return 0
-}
-
-// Implements Payload.
-func (_ *directoryAdminOpenRequest) InlineSize() int {
-	return 32
-}
-
 type directoryAdminUnlinkRequest struct {
 	_    struct{} `fidl2:"s,16,0"`
 	Path string   `fidl:"4096" fidl2:"4096"`
@@ -3692,16 +2880,6 @@ var _mdirectoryAdminUnlinkRequest = _bindings.CreateLazyMarshaler(directoryAdmin
 
 func (msg *directoryAdminUnlinkRequest) Marshaler() _bindings.Marshaler {
 	return _mdirectoryAdminUnlinkRequest
-}
-
-// Implements Payload.
-func (_ *directoryAdminUnlinkRequest) InlineAlignment() int {
-	return 0
-}
-
-// Implements Payload.
-func (_ *directoryAdminUnlinkRequest) InlineSize() int {
-	return 16
 }
 
 type directoryAdminUnlinkResponse struct {
@@ -3715,16 +2893,6 @@ func (msg *directoryAdminUnlinkResponse) Marshaler() _bindings.Marshaler {
 	return _mdirectoryAdminUnlinkResponse
 }
 
-// Implements Payload.
-func (_ *directoryAdminUnlinkResponse) InlineAlignment() int {
-	return 0
-}
-
-// Implements Payload.
-func (_ *directoryAdminUnlinkResponse) InlineSize() int {
-	return 8
-}
-
 type directoryAdminReadDirentsRequest struct {
 	_        struct{} `fidl2:"s,8,0"`
 	MaxBytes uint64
@@ -3734,16 +2902,6 @@ var _mdirectoryAdminReadDirentsRequest = _bindings.CreateLazyMarshaler(directory
 
 func (msg *directoryAdminReadDirentsRequest) Marshaler() _bindings.Marshaler {
 	return _mdirectoryAdminReadDirentsRequest
-}
-
-// Implements Payload.
-func (_ *directoryAdminReadDirentsRequest) InlineAlignment() int {
-	return 0
-}
-
-// Implements Payload.
-func (_ *directoryAdminReadDirentsRequest) InlineSize() int {
-	return 8
 }
 
 type directoryAdminReadDirentsResponse struct {
@@ -3758,16 +2916,6 @@ func (msg *directoryAdminReadDirentsResponse) Marshaler() _bindings.Marshaler {
 	return _mdirectoryAdminReadDirentsResponse
 }
 
-// Implements Payload.
-func (_ *directoryAdminReadDirentsResponse) InlineAlignment() int {
-	return 0
-}
-
-// Implements Payload.
-func (_ *directoryAdminReadDirentsResponse) InlineSize() int {
-	return 24
-}
-
 type directoryAdminRewindResponse struct {
 	_ struct{} `fidl2:"s,8,0"`
 	S int32
@@ -3777,16 +2925,6 @@ var _mdirectoryAdminRewindResponse = _bindings.CreateLazyMarshaler(directoryAdmi
 
 func (msg *directoryAdminRewindResponse) Marshaler() _bindings.Marshaler {
 	return _mdirectoryAdminRewindResponse
-}
-
-// Implements Payload.
-func (_ *directoryAdminRewindResponse) InlineAlignment() int {
-	return 0
-}
-
-// Implements Payload.
-func (_ *directoryAdminRewindResponse) InlineSize() int {
-	return 8
 }
 
 type directoryAdminGetTokenResponse struct {
@@ -3799,16 +2937,6 @@ var _mdirectoryAdminGetTokenResponse = _bindings.CreateLazyMarshaler(directoryAd
 
 func (msg *directoryAdminGetTokenResponse) Marshaler() _bindings.Marshaler {
 	return _mdirectoryAdminGetTokenResponse
-}
-
-// Implements Payload.
-func (_ *directoryAdminGetTokenResponse) InlineAlignment() int {
-	return 0
-}
-
-// Implements Payload.
-func (_ *directoryAdminGetTokenResponse) InlineSize() int {
-	return 8
 }
 
 type directoryAdminRenameRequest struct {
@@ -3824,16 +2952,6 @@ func (msg *directoryAdminRenameRequest) Marshaler() _bindings.Marshaler {
 	return _mdirectoryAdminRenameRequest
 }
 
-// Implements Payload.
-func (_ *directoryAdminRenameRequest) InlineAlignment() int {
-	return 0
-}
-
-// Implements Payload.
-func (_ *directoryAdminRenameRequest) InlineSize() int {
-	return 40
-}
-
 type directoryAdminRenameResponse struct {
 	_ struct{} `fidl2:"s,8,0"`
 	S int32
@@ -3843,16 +2961,6 @@ var _mdirectoryAdminRenameResponse = _bindings.CreateLazyMarshaler(directoryAdmi
 
 func (msg *directoryAdminRenameResponse) Marshaler() _bindings.Marshaler {
 	return _mdirectoryAdminRenameResponse
-}
-
-// Implements Payload.
-func (_ *directoryAdminRenameResponse) InlineAlignment() int {
-	return 0
-}
-
-// Implements Payload.
-func (_ *directoryAdminRenameResponse) InlineSize() int {
-	return 8
 }
 
 type directoryAdminLinkRequest struct {
@@ -3868,16 +2976,6 @@ func (msg *directoryAdminLinkRequest) Marshaler() _bindings.Marshaler {
 	return _mdirectoryAdminLinkRequest
 }
 
-// Implements Payload.
-func (_ *directoryAdminLinkRequest) InlineAlignment() int {
-	return 0
-}
-
-// Implements Payload.
-func (_ *directoryAdminLinkRequest) InlineSize() int {
-	return 40
-}
-
 type directoryAdminLinkResponse struct {
 	_ struct{} `fidl2:"s,8,0"`
 	S int32
@@ -3887,16 +2985,6 @@ var _mdirectoryAdminLinkResponse = _bindings.CreateLazyMarshaler(directoryAdminL
 
 func (msg *directoryAdminLinkResponse) Marshaler() _bindings.Marshaler {
 	return _mdirectoryAdminLinkResponse
-}
-
-// Implements Payload.
-func (_ *directoryAdminLinkResponse) InlineAlignment() int {
-	return 0
-}
-
-// Implements Payload.
-func (_ *directoryAdminLinkResponse) InlineSize() int {
-	return 8
 }
 
 type directoryAdminWatchRequest struct {
@@ -3912,16 +3000,6 @@ func (msg *directoryAdminWatchRequest) Marshaler() _bindings.Marshaler {
 	return _mdirectoryAdminWatchRequest
 }
 
-// Implements Payload.
-func (_ *directoryAdminWatchRequest) InlineAlignment() int {
-	return 0
-}
-
-// Implements Payload.
-func (_ *directoryAdminWatchRequest) InlineSize() int {
-	return 16
-}
-
 type directoryAdminWatchResponse struct {
 	_ struct{} `fidl2:"s,8,0"`
 	S int32
@@ -3931,16 +3009,6 @@ var _mdirectoryAdminWatchResponse = _bindings.CreateLazyMarshaler(directoryAdmin
 
 func (msg *directoryAdminWatchResponse) Marshaler() _bindings.Marshaler {
 	return _mdirectoryAdminWatchResponse
-}
-
-// Implements Payload.
-func (_ *directoryAdminWatchResponse) InlineAlignment() int {
-	return 0
-}
-
-// Implements Payload.
-func (_ *directoryAdminWatchResponse) InlineSize() int {
-	return 8
 }
 
 type directoryAdminMountRequest struct {
@@ -3954,16 +3022,6 @@ func (msg *directoryAdminMountRequest) Marshaler() _bindings.Marshaler {
 	return _mdirectoryAdminMountRequest
 }
 
-// Implements Payload.
-func (_ *directoryAdminMountRequest) InlineAlignment() int {
-	return 0
-}
-
-// Implements Payload.
-func (_ *directoryAdminMountRequest) InlineSize() int {
-	return 8
-}
-
 type directoryAdminMountResponse struct {
 	_ struct{} `fidl2:"s,8,0"`
 	S int32
@@ -3973,16 +3031,6 @@ var _mdirectoryAdminMountResponse = _bindings.CreateLazyMarshaler(directoryAdmin
 
 func (msg *directoryAdminMountResponse) Marshaler() _bindings.Marshaler {
 	return _mdirectoryAdminMountResponse
-}
-
-// Implements Payload.
-func (_ *directoryAdminMountResponse) InlineAlignment() int {
-	return 0
-}
-
-// Implements Payload.
-func (_ *directoryAdminMountResponse) InlineSize() int {
-	return 8
 }
 
 type directoryAdminMountAndCreateRequest struct {
@@ -3998,16 +3046,6 @@ func (msg *directoryAdminMountAndCreateRequest) Marshaler() _bindings.Marshaler 
 	return _mdirectoryAdminMountAndCreateRequest
 }
 
-// Implements Payload.
-func (_ *directoryAdminMountAndCreateRequest) InlineAlignment() int {
-	return 0
-}
-
-// Implements Payload.
-func (_ *directoryAdminMountAndCreateRequest) InlineSize() int {
-	return 32
-}
-
 type directoryAdminMountAndCreateResponse struct {
 	_ struct{} `fidl2:"s,8,0"`
 	S int32
@@ -4019,16 +3057,6 @@ func (msg *directoryAdminMountAndCreateResponse) Marshaler() _bindings.Marshaler
 	return _mdirectoryAdminMountAndCreateResponse
 }
 
-// Implements Payload.
-func (_ *directoryAdminMountAndCreateResponse) InlineAlignment() int {
-	return 0
-}
-
-// Implements Payload.
-func (_ *directoryAdminMountAndCreateResponse) InlineSize() int {
-	return 8
-}
-
 type directoryAdminUnmountResponse struct {
 	_ struct{} `fidl2:"s,8,0"`
 	S int32
@@ -4038,16 +3066,6 @@ var _mdirectoryAdminUnmountResponse = _bindings.CreateLazyMarshaler(directoryAdm
 
 func (msg *directoryAdminUnmountResponse) Marshaler() _bindings.Marshaler {
 	return _mdirectoryAdminUnmountResponse
-}
-
-// Implements Payload.
-func (_ *directoryAdminUnmountResponse) InlineAlignment() int {
-	return 0
-}
-
-// Implements Payload.
-func (_ *directoryAdminUnmountResponse) InlineSize() int {
-	return 8
 }
 
 type directoryAdminUnmountNodeResponse struct {
@@ -4062,16 +3080,6 @@ func (msg *directoryAdminUnmountNodeResponse) Marshaler() _bindings.Marshaler {
 	return _mdirectoryAdminUnmountNodeResponse
 }
 
-// Implements Payload.
-func (_ *directoryAdminUnmountNodeResponse) InlineAlignment() int {
-	return 0
-}
-
-// Implements Payload.
-func (_ *directoryAdminUnmountNodeResponse) InlineSize() int {
-	return 8
-}
-
 type directoryAdminQueryFilesystemResponse struct {
 	_    struct{} `fidl2:"s,16,0"`
 	S    int32
@@ -4084,16 +3092,6 @@ func (msg *directoryAdminQueryFilesystemResponse) Marshaler() _bindings.Marshale
 	return _mdirectoryAdminQueryFilesystemResponse
 }
 
-// Implements Payload.
-func (_ *directoryAdminQueryFilesystemResponse) InlineAlignment() int {
-	return 0
-}
-
-// Implements Payload.
-func (_ *directoryAdminQueryFilesystemResponse) InlineSize() int {
-	return 16
-}
-
 type directoryAdminGetDevicePathResponse struct {
 	_    struct{} `fidl2:"s,24,0"`
 	S    int32
@@ -4104,16 +3102,6 @@ var _mdirectoryAdminGetDevicePathResponse = _bindings.CreateLazyMarshaler(direct
 
 func (msg *directoryAdminGetDevicePathResponse) Marshaler() _bindings.Marshaler {
 	return _mdirectoryAdminGetDevicePathResponse
-}
-
-// Implements Payload.
-func (_ *directoryAdminGetDevicePathResponse) InlineAlignment() int {
-	return 0
-}
-
-// Implements Payload.
-func (_ *directoryAdminGetDevicePathResponse) InlineSize() int {
-	return 24
 }
 
 type DirectoryAdminInterface _bindings.ChannelProxy
@@ -4129,14 +3117,17 @@ type DirectoryAdminInterface _bindings.ChannelProxy
 //
 // All other flags are ignored.
 //
-// TODO(ZX-3676): |flags| should restrict the rights on the resulting cloned object.
+// The OPEN_RIGHT_* bits in |flags| request corresponding rights over the resulting
+// cloned object.
 // The cloned object must have rights less than or equal to the original object.
+// Alternatively, pass CLONE_FLAG_SAME_RIGHTS to inherit the rights on the source connection.
+// It is invalid to pass any of the OPEN_RIGHT_* flags together with CLONE_FLAG_SAME_RIGHTS.
 func (p *DirectoryAdminInterface) Clone(flags uint32, object NodeInterfaceRequest) error {
 	req_ := &directoryAdminCloneRequest{
 		Flags:  flags,
 		Object: object,
 	}
-	err := ((*_bindings.ChannelProxy)(p)).Send(DirectoryAdminCloneOrdinal, req_)
+	err := ((*_bindings.ChannelProxy)(p)).SendNew(DirectoryAdminCloneOrdinal, req_)
 	return err
 }
 
@@ -4144,9 +3135,9 @@ func (p *DirectoryAdminInterface) Clone(flags uint32, object NodeInterfaceReques
 //
 // This method does not require any rights.
 func (p *DirectoryAdminInterface) Close() (int32, error) {
-	var req_ _bindings.Payload
+	var req_ _bindings.Message
 	resp_ := &directoryAdminCloseResponse{}
-	err := ((*_bindings.ChannelProxy)(p)).Call(DirectoryAdminCloseOrdinal, req_, resp_)
+	err := ((*_bindings.ChannelProxy)(p)).CallNew(DirectoryAdminCloseOrdinal, req_, resp_)
 	return resp_.S, err
 }
 
@@ -4155,9 +3146,9 @@ func (p *DirectoryAdminInterface) Close() (int32, error) {
 //
 // This method does not require any rights.
 func (p *DirectoryAdminInterface) Describe() (NodeInfo, error) {
-	var req_ _bindings.Payload
+	var req_ _bindings.Message
 	resp_ := &directoryAdminDescribeResponse{}
-	err := ((*_bindings.ChannelProxy)(p)).Call(DirectoryAdminDescribeOrdinal, req_, resp_)
+	err := ((*_bindings.ChannelProxy)(p)).CallNew(DirectoryAdminDescribeOrdinal, req_, resp_)
 	return resp_.Info, err
 }
 
@@ -4168,7 +3159,7 @@ func (p *DirectoryAdminInterface) Describe() (NodeInfo, error) {
 // (the same as would be returned by |Describe|).
 func (p *DirectoryAdminInterface) ExpectOnOpen() (int32, *NodeInfo, error) {
 	resp_ := &directoryAdminOnOpenResponse{}
-	err := ((*_bindings.ChannelProxy)(p)).Recv(DirectoryAdminOnOpenOrdinal, resp_)
+	err := ((*_bindings.ChannelProxy)(p)).RecvNew(DirectoryAdminOnOpenOrdinal, resp_)
 	return resp_.S, resp_.Info, err
 }
 
@@ -4176,9 +3167,9 @@ func (p *DirectoryAdminInterface) ExpectOnOpen() (int32, *NodeInfo, error) {
 //
 // This method does not require any rights.
 func (p *DirectoryAdminInterface) Sync() (int32, error) {
-	var req_ _bindings.Payload
+	var req_ _bindings.Message
 	resp_ := &directoryAdminSyncResponse{}
-	err := ((*_bindings.ChannelProxy)(p)).Call(DirectoryAdminSyncOrdinal, req_, resp_)
+	err := ((*_bindings.ChannelProxy)(p)).CallNew(DirectoryAdminSyncOrdinal, req_, resp_)
 	return resp_.S, err
 }
 
@@ -4186,9 +3177,9 @@ func (p *DirectoryAdminInterface) Sync() (int32, error) {
 //
 // This method does not require any rights.
 func (p *DirectoryAdminInterface) GetAttr() (int32, NodeAttributes, error) {
-	var req_ _bindings.Payload
+	var req_ _bindings.Message
 	resp_ := &directoryAdminGetAttrResponse{}
-	err := ((*_bindings.ChannelProxy)(p)).Call(DirectoryAdminGetAttrOrdinal, req_, resp_)
+	err := ((*_bindings.ChannelProxy)(p)).CallNew(DirectoryAdminGetAttrOrdinal, req_, resp_)
 	return resp_.S, resp_.Attributes, err
 }
 
@@ -4202,7 +3193,7 @@ func (p *DirectoryAdminInterface) SetAttr(flags uint32, attributes NodeAttribute
 		Attributes: attributes,
 	}
 	resp_ := &directoryAdminSetAttrResponse{}
-	err := ((*_bindings.ChannelProxy)(p)).Call(DirectoryAdminSetAttrOrdinal, req_, resp_)
+	err := ((*_bindings.ChannelProxy)(p)).CallNew(DirectoryAdminSetAttrOrdinal, req_, resp_)
 	return resp_.S, err
 }
 
@@ -4215,7 +3206,7 @@ func (p *DirectoryAdminInterface) Ioctl(opcode uint32, maxOut uint64, handles []
 		In:      in,
 	}
 	resp_ := &directoryAdminIoctlResponse{}
-	err := ((*_bindings.ChannelProxy)(p)).Call(DirectoryAdminIoctlOrdinal, req_, resp_)
+	err := ((*_bindings.ChannelProxy)(p)).CallNew(DirectoryAdminIoctlOrdinal, req_, resp_)
 	return resp_.S, resp_.Handles, resp_.Out, err
 }
 
@@ -4248,7 +3239,7 @@ func (p *DirectoryAdminInterface) Open(flags uint32, mode uint32, path string, o
 		Path:   path,
 		Object: object,
 	}
-	err := ((*_bindings.ChannelProxy)(p)).Send(DirectoryAdminOpenOrdinal, req_)
+	err := ((*_bindings.ChannelProxy)(p)).SendNew(DirectoryAdminOpenOrdinal, req_)
 	return err
 }
 
@@ -4284,7 +3275,7 @@ func (p *DirectoryAdminInterface) Unlink(path string) (int32, error) {
 		Path: path,
 	}
 	resp_ := &directoryAdminUnlinkResponse{}
-	err := ((*_bindings.ChannelProxy)(p)).Call(DirectoryAdminUnlinkOrdinal, req_, resp_)
+	err := ((*_bindings.ChannelProxy)(p)).CallNew(DirectoryAdminUnlinkOrdinal, req_, resp_)
 	return resp_.S, err
 }
 
@@ -4313,7 +3304,7 @@ func (p *DirectoryAdminInterface) ReadDirents(maxBytes uint64) (int32, []uint8, 
 		MaxBytes: maxBytes,
 	}
 	resp_ := &directoryAdminReadDirentsResponse{}
-	err := ((*_bindings.ChannelProxy)(p)).Call(DirectoryAdminReadDirentsOrdinal, req_, resp_)
+	err := ((*_bindings.ChannelProxy)(p)).CallNew(DirectoryAdminReadDirentsOrdinal, req_, resp_)
 	return resp_.S, resp_.Dirents, err
 }
 
@@ -4321,9 +3312,9 @@ func (p *DirectoryAdminInterface) ReadDirents(maxBytes uint64) (int32, []uint8, 
 //
 // This method does not require any rights, similar to ReadDirents.
 func (p *DirectoryAdminInterface) Rewind() (int32, error) {
-	var req_ _bindings.Payload
+	var req_ _bindings.Message
 	resp_ := &directoryAdminRewindResponse{}
-	err := ((*_bindings.ChannelProxy)(p)).Call(DirectoryAdminRewindOrdinal, req_, resp_)
+	err := ((*_bindings.ChannelProxy)(p)).CallNew(DirectoryAdminRewindOrdinal, req_, resp_)
 	return resp_.S, err
 }
 
@@ -4332,9 +3323,9 @@ func (p *DirectoryAdminInterface) Rewind() (int32, error) {
 //
 // This method requires following rights: OPEN_RIGHT_WRITABLE.
 func (p *DirectoryAdminInterface) GetToken() (int32, _zx.Handle, error) {
-	var req_ _bindings.Payload
+	var req_ _bindings.Message
 	resp_ := &directoryAdminGetTokenResponse{}
-	err := ((*_bindings.ChannelProxy)(p)).Call(DirectoryAdminGetTokenOrdinal, req_, resp_)
+	err := ((*_bindings.ChannelProxy)(p)).CallNew(DirectoryAdminGetTokenOrdinal, req_, resp_)
 	return resp_.S, resp_.Token, err
 }
 
@@ -4353,7 +3344,7 @@ func (p *DirectoryAdminInterface) Rename(src string, dstParentToken _zx.Handle, 
 		Dst:            dst,
 	}
 	resp_ := &directoryAdminRenameResponse{}
-	err := ((*_bindings.ChannelProxy)(p)).Call(DirectoryAdminRenameOrdinal, req_, resp_)
+	err := ((*_bindings.ChannelProxy)(p)).CallNew(DirectoryAdminRenameOrdinal, req_, resp_)
 	return resp_.S, err
 }
 
@@ -4374,7 +3365,7 @@ func (p *DirectoryAdminInterface) Link(src string, dstParentToken _zx.Handle, ds
 		Dst:            dst,
 	}
 	resp_ := &directoryAdminLinkResponse{}
-	err := ((*_bindings.ChannelProxy)(p)).Call(DirectoryAdminLinkOrdinal, req_, resp_)
+	err := ((*_bindings.ChannelProxy)(p)).CallNew(DirectoryAdminLinkOrdinal, req_, resp_)
 	return resp_.S, err
 }
 
@@ -4402,7 +3393,7 @@ func (p *DirectoryAdminInterface) Watch(mask uint32, options uint32, watcher _zx
 		Watcher: watcher,
 	}
 	resp_ := &directoryAdminWatchResponse{}
-	err := ((*_bindings.ChannelProxy)(p)).Call(DirectoryAdminWatchOrdinal, req_, resp_)
+	err := ((*_bindings.ChannelProxy)(p)).CallNew(DirectoryAdminWatchOrdinal, req_, resp_)
 	return resp_.S, err
 }
 
@@ -4415,7 +3406,7 @@ func (p *DirectoryAdminInterface) Mount(remote DirectoryInterface) (int32, error
 		Remote: remote,
 	}
 	resp_ := &directoryAdminMountResponse{}
-	err := ((*_bindings.ChannelProxy)(p)).Call(DirectoryAdminMountOrdinal, req_, resp_)
+	err := ((*_bindings.ChannelProxy)(p)).CallNew(DirectoryAdminMountOrdinal, req_, resp_)
 	return resp_.S, err
 }
 
@@ -4428,41 +3419,41 @@ func (p *DirectoryAdminInterface) MountAndCreate(remote DirectoryInterface, name
 		Flags:  flags,
 	}
 	resp_ := &directoryAdminMountAndCreateResponse{}
-	err := ((*_bindings.ChannelProxy)(p)).Call(DirectoryAdminMountAndCreateOrdinal, req_, resp_)
+	err := ((*_bindings.ChannelProxy)(p)).CallNew(DirectoryAdminMountAndCreateOrdinal, req_, resp_)
 	return resp_.S, err
 }
 
 // Unmount this filesystem. After this function returns successfully,
 // all connections to the filesystem will be terminated.
 func (p *DirectoryAdminInterface) Unmount() (int32, error) {
-	var req_ _bindings.Payload
+	var req_ _bindings.Message
 	resp_ := &directoryAdminUnmountResponse{}
-	err := ((*_bindings.ChannelProxy)(p)).Call(DirectoryAdminUnmountOrdinal, req_, resp_)
+	err := ((*_bindings.ChannelProxy)(p)).CallNew(DirectoryAdminUnmountOrdinal, req_, resp_)
 	return resp_.S, err
 }
 
 // Detach a node which was previously attached to this directory
 // with Mount.
 func (p *DirectoryAdminInterface) UnmountNode() (int32, DirectoryInterface, error) {
-	var req_ _bindings.Payload
+	var req_ _bindings.Message
 	resp_ := &directoryAdminUnmountNodeResponse{}
-	err := ((*_bindings.ChannelProxy)(p)).Call(DirectoryAdminUnmountNodeOrdinal, req_, resp_)
+	err := ((*_bindings.ChannelProxy)(p)).CallNew(DirectoryAdminUnmountNodeOrdinal, req_, resp_)
 	return resp_.S, resp_.Remote, err
 }
 
 // Query the filesystem for filesystem-specific information.
 func (p *DirectoryAdminInterface) QueryFilesystem() (int32, *FilesystemInfo, error) {
-	var req_ _bindings.Payload
+	var req_ _bindings.Message
 	resp_ := &directoryAdminQueryFilesystemResponse{}
-	err := ((*_bindings.ChannelProxy)(p)).Call(DirectoryAdminQueryFilesystemOrdinal, req_, resp_)
+	err := ((*_bindings.ChannelProxy)(p)).CallNew(DirectoryAdminQueryFilesystemOrdinal, req_, resp_)
 	return resp_.S, resp_.Info, err
 }
 
 // Acquire the path to the device backing this filesystem, if there is one.
 func (p *DirectoryAdminInterface) GetDevicePath() (int32, *string, error) {
-	var req_ _bindings.Payload
+	var req_ _bindings.Message
 	resp_ := &directoryAdminGetDevicePathResponse{}
-	err := ((*_bindings.ChannelProxy)(p)).Call(DirectoryAdminGetDevicePathOrdinal, req_, resp_)
+	err := ((*_bindings.ChannelProxy)(p)).CallNew(DirectoryAdminGetDevicePathOrdinal, req_, resp_)
 	return resp_.S, resp_.Path, err
 }
 
@@ -4480,8 +3471,11 @@ type DirectoryAdmin interface {
 	//
 	// All other flags are ignored.
 	//
-	// TODO(ZX-3676): |flags| should restrict the rights on the resulting cloned object.
+	// The OPEN_RIGHT_* bits in |flags| request corresponding rights over the resulting
+	// cloned object.
 	// The cloned object must have rights less than or equal to the original object.
+	// Alternatively, pass CLONE_FLAG_SAME_RIGHTS to inherit the rights on the source connection.
+	// It is invalid to pass any of the OPEN_RIGHT_* flags together with CLONE_FLAG_SAME_RIGHTS.
 	Clone(flags uint32, object NodeInterfaceRequest) error
 	// Terminates connection with object.
 	//
@@ -4672,7 +3666,7 @@ func (s *DirectoryAdminStub) DispatchNew(ord uint32, b_ []byte, h_ []_zx.Handle)
 	switch ord {
 	case DirectoryAdminCloneOrdinal:
 		in_ := directoryAdminCloneRequest{}
-		if err_ := _bindings.Unmarshal(b_, h_, &in_); err_ != nil {
+		if _, _, err_ := _bindings.UnmarshalNew(b_, h_, &in_); err_ != nil {
 			return nil, err_
 		}
 		err_ := s.Impl.Clone(in_.Flags, in_.Object)
@@ -4700,7 +3694,7 @@ func (s *DirectoryAdminStub) DispatchNew(ord uint32, b_ []byte, h_ []_zx.Handle)
 		return &out_, err_
 	case DirectoryAdminSetAttrOrdinal:
 		in_ := directoryAdminSetAttrRequest{}
-		if err_ := _bindings.Unmarshal(b_, h_, &in_); err_ != nil {
+		if _, _, err_ := _bindings.UnmarshalNew(b_, h_, &in_); err_ != nil {
 			return nil, err_
 		}
 		s, err_ := s.Impl.SetAttr(in_.Flags, in_.Attributes)
@@ -4709,7 +3703,7 @@ func (s *DirectoryAdminStub) DispatchNew(ord uint32, b_ []byte, h_ []_zx.Handle)
 		return &out_, err_
 	case DirectoryAdminIoctlOrdinal:
 		in_ := directoryAdminIoctlRequest{}
-		if err_ := _bindings.Unmarshal(b_, h_, &in_); err_ != nil {
+		if _, _, err_ := _bindings.UnmarshalNew(b_, h_, &in_); err_ != nil {
 			return nil, err_
 		}
 		s, handles, out, err_ := s.Impl.Ioctl(in_.Opcode, in_.MaxOut, in_.Handles, in_.In)
@@ -4720,14 +3714,14 @@ func (s *DirectoryAdminStub) DispatchNew(ord uint32, b_ []byte, h_ []_zx.Handle)
 		return &out_, err_
 	case DirectoryAdminOpenOrdinal:
 		in_ := directoryAdminOpenRequest{}
-		if err_ := _bindings.Unmarshal(b_, h_, &in_); err_ != nil {
+		if _, _, err_ := _bindings.UnmarshalNew(b_, h_, &in_); err_ != nil {
 			return nil, err_
 		}
 		err_ := s.Impl.Open(in_.Flags, in_.Mode, in_.Path, in_.Object)
 		return nil, err_
 	case DirectoryAdminUnlinkOrdinal:
 		in_ := directoryAdminUnlinkRequest{}
-		if err_ := _bindings.Unmarshal(b_, h_, &in_); err_ != nil {
+		if _, _, err_ := _bindings.UnmarshalNew(b_, h_, &in_); err_ != nil {
 			return nil, err_
 		}
 		s, err_ := s.Impl.Unlink(in_.Path)
@@ -4736,7 +3730,7 @@ func (s *DirectoryAdminStub) DispatchNew(ord uint32, b_ []byte, h_ []_zx.Handle)
 		return &out_, err_
 	case DirectoryAdminReadDirentsOrdinal:
 		in_ := directoryAdminReadDirentsRequest{}
-		if err_ := _bindings.Unmarshal(b_, h_, &in_); err_ != nil {
+		if _, _, err_ := _bindings.UnmarshalNew(b_, h_, &in_); err_ != nil {
 			return nil, err_
 		}
 		s, dirents, err_ := s.Impl.ReadDirents(in_.MaxBytes)
@@ -4757,7 +3751,7 @@ func (s *DirectoryAdminStub) DispatchNew(ord uint32, b_ []byte, h_ []_zx.Handle)
 		return &out_, err_
 	case DirectoryAdminRenameOrdinal:
 		in_ := directoryAdminRenameRequest{}
-		if err_ := _bindings.Unmarshal(b_, h_, &in_); err_ != nil {
+		if _, _, err_ := _bindings.UnmarshalNew(b_, h_, &in_); err_ != nil {
 			return nil, err_
 		}
 		s, err_ := s.Impl.Rename(in_.Src, in_.DstParentToken, in_.Dst)
@@ -4766,7 +3760,7 @@ func (s *DirectoryAdminStub) DispatchNew(ord uint32, b_ []byte, h_ []_zx.Handle)
 		return &out_, err_
 	case DirectoryAdminLinkOrdinal:
 		in_ := directoryAdminLinkRequest{}
-		if err_ := _bindings.Unmarshal(b_, h_, &in_); err_ != nil {
+		if _, _, err_ := _bindings.UnmarshalNew(b_, h_, &in_); err_ != nil {
 			return nil, err_
 		}
 		s, err_ := s.Impl.Link(in_.Src, in_.DstParentToken, in_.Dst)
@@ -4775,7 +3769,7 @@ func (s *DirectoryAdminStub) DispatchNew(ord uint32, b_ []byte, h_ []_zx.Handle)
 		return &out_, err_
 	case DirectoryAdminWatchOrdinal:
 		in_ := directoryAdminWatchRequest{}
-		if err_ := _bindings.Unmarshal(b_, h_, &in_); err_ != nil {
+		if _, _, err_ := _bindings.UnmarshalNew(b_, h_, &in_); err_ != nil {
 			return nil, err_
 		}
 		s, err_ := s.Impl.Watch(in_.Mask, in_.Options, in_.Watcher)
@@ -4784,7 +3778,7 @@ func (s *DirectoryAdminStub) DispatchNew(ord uint32, b_ []byte, h_ []_zx.Handle)
 		return &out_, err_
 	case DirectoryAdminMountOrdinal:
 		in_ := directoryAdminMountRequest{}
-		if err_ := _bindings.Unmarshal(b_, h_, &in_); err_ != nil {
+		if _, _, err_ := _bindings.UnmarshalNew(b_, h_, &in_); err_ != nil {
 			return nil, err_
 		}
 		s, err_ := s.Impl.Mount(in_.Remote)
@@ -4793,7 +3787,7 @@ func (s *DirectoryAdminStub) DispatchNew(ord uint32, b_ []byte, h_ []_zx.Handle)
 		return &out_, err_
 	case DirectoryAdminMountAndCreateOrdinal:
 		in_ := directoryAdminMountAndCreateRequest{}
-		if err_ := _bindings.Unmarshal(b_, h_, &in_); err_ != nil {
+		if _, _, err_ := _bindings.UnmarshalNew(b_, h_, &in_); err_ != nil {
 			return nil, err_
 		}
 		s, err_ := s.Impl.MountAndCreate(in_.Remote, in_.Name, in_.Flags)
@@ -4847,5 +3841,5 @@ func (p *DirectoryAdminEventProxy) OnOpen(s int32, info *NodeInfo) error {
 		S:    s,
 		Info: info,
 	}
-	return ((*_bindings.ChannelProxy)(p)).Send(DirectoryAdminOnOpenOrdinal, event_)
+	return ((*_bindings.ChannelProxy)(p)).SendNew(DirectoryAdminOnOpenOrdinal, event_)
 }

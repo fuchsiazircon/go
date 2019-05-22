@@ -89,16 +89,6 @@ func (msg *NameLookupLookupIpResponse) Marshaler() _bindings.Marshaler {
 	return _mNameLookupLookupIpResponse
 }
 
-// Implements Payload.
-func (_ *NameLookupLookupIpResponse) InlineAlignment() int {
-	return 8
-}
-
-// Implements Payload.
-func (_ *NameLookupLookupIpResponse) InlineSize() int {
-	return 48
-}
-
 type NameLookupLookupHostnameResponse struct {
 	_        struct{} `fidl2:"s,16,8"`
 	Hostname string
@@ -108,16 +98,6 @@ var _mNameLookupLookupHostnameResponse = _bindings.CreateLazyMarshaler(NameLooku
 
 func (msg *NameLookupLookupHostnameResponse) Marshaler() _bindings.Marshaler {
 	return _mNameLookupLookupHostnameResponse
-}
-
-// Implements Payload.
-func (_ *NameLookupLookupHostnameResponse) InlineAlignment() int {
-	return 8
-}
-
-// Implements Payload.
-func (_ *NameLookupLookupHostnameResponse) InlineSize() int {
-	return 16
 }
 
 type IpAddressInfo struct {
@@ -136,16 +116,6 @@ func (msg *IpAddressInfo) Marshaler() _bindings.Marshaler {
 	return _mIpAddressInfo
 }
 
-// Implements Payload.
-func (_ *IpAddressInfo) InlineAlignment() int {
-	return 8
-}
-
-// Implements Payload.
-func (_ *IpAddressInfo) InlineSize() int {
-	return 48
-}
-
 // Ipv4Address is expressed in network byte order, so the most significant byte
 // ("127" in the address "127.0.0.1") will be at index 0.
 type Ipv4Address struct {
@@ -159,16 +129,6 @@ func (msg *Ipv4Address) Marshaler() _bindings.Marshaler {
 	return _mIpv4Address
 }
 
-// Implements Payload.
-func (_ *Ipv4Address) InlineAlignment() int {
-	return 1
-}
-
-// Implements Payload.
-func (_ *Ipv4Address) InlineSize() int {
-	return 4
-}
-
 // Ipv6Address is expressed in network byte order, so the most significant byte
 // ("ff" in the address "ff02::1") will be at index 0.
 type Ipv6Address struct {
@@ -180,16 +140,6 @@ var _mIpv6Address = _bindings.CreateLazyMarshaler(Ipv6Address{})
 
 func (msg *Ipv6Address) Marshaler() _bindings.Marshaler {
 	return _mIpv6Address
-}
-
-// Implements Payload.
-func (_ *Ipv6Address) InlineAlignment() int {
-	return 1
-}
-
-// Implements Payload.
-func (_ *Ipv6Address) InlineSize() int {
-	return 16
 }
 
 // Endpoint describes an IP address and port. The network protocol associated
@@ -207,16 +157,6 @@ var _mEndpoint = _bindings.CreateLazyMarshaler(Endpoint{})
 
 func (msg *Endpoint) Marshaler() _bindings.Marshaler {
 	return _mEndpoint
-}
-
-// Implements Payload.
-func (_ *Endpoint) InlineAlignment() int {
-	return 4
-}
-
-// Implements Payload.
-func (_ *Endpoint) InlineSize() int {
-	return 24
 }
 
 // Subnet describes an IP subnetwork, where all host IP addresses share the same most significant
@@ -239,16 +179,6 @@ func (msg *Subnet) Marshaler() _bindings.Marshaler {
 	return _mSubnet
 }
 
-// Implements Payload.
-func (_ *Subnet) InlineAlignment() int {
-	return 4
-}
-
-// Implements Payload.
-func (_ *Subnet) InlineSize() int {
-	return 24
-}
-
 // A MAC address used to identify a network interface on the data link layer within the network.
 type MacAddress struct {
 	_      struct{} `fidl2:"s,6,1"`
@@ -259,16 +189,6 @@ var _mMacAddress = _bindings.CreateLazyMarshaler(MacAddress{})
 
 func (msg *MacAddress) Marshaler() _bindings.Marshaler {
 	return _mMacAddress
-}
-
-// Implements Payload.
-func (_ *MacAddress) InlineAlignment() int {
-	return 1
-}
-
-// Implements Payload.
-func (_ *MacAddress) InlineSize() int {
-	return 6
 }
 
 type AddrInfoHints struct {
@@ -285,16 +205,6 @@ func (msg *AddrInfoHints) Marshaler() _bindings.Marshaler {
 	return _mAddrInfoHints
 }
 
-// Implements Payload.
-func (_ *AddrInfoHints) InlineAlignment() int {
-	return 4
-}
-
-// Implements Payload.
-func (_ *AddrInfoHints) InlineSize() int {
-	return 16
-}
-
 type AddrStorage struct {
 	_   struct{} `fidl2:"s,20,4"`
 	Val [16]uint8
@@ -305,16 +215,6 @@ var _mAddrStorage = _bindings.CreateLazyMarshaler(AddrStorage{})
 
 func (msg *AddrStorage) Marshaler() _bindings.Marshaler {
 	return _mAddrStorage
-}
-
-// Implements Payload.
-func (_ *AddrStorage) InlineAlignment() int {
-	return 4
-}
-
-// Implements Payload.
-func (_ *AddrStorage) InlineSize() int {
-	return 20
 }
 
 type AddrInfo struct {
@@ -333,16 +233,6 @@ func (msg *AddrInfo) Marshaler() _bindings.Marshaler {
 	return _mAddrInfo
 }
 
-// Implements Payload.
-func (_ *AddrInfo) InlineAlignment() int {
-	return 4
-}
-
-// Implements Payload.
-func (_ *AddrInfo) InlineSize() int {
-	return 40
-}
-
 type NameLookupLookupIpResultTag uint32
 
 const (
@@ -355,16 +245,6 @@ type NameLookupLookupIpResult struct {
 	NameLookupLookupIpResultTag `fidl:"tag" fidl2:"u,56,8"`
 	Response                    NameLookupLookupIpResponse
 	Err                         LookupError
-}
-
-// Implements Payload.
-func (_ *NameLookupLookupIpResult) InlineAlignment() int {
-	return 8
-}
-
-// Implements Payload.
-func (_ *NameLookupLookupIpResult) InlineSize() int {
-	return 56
 }
 
 func (u *NameLookupLookupIpResult) Which() NameLookupLookupIpResultTag {
@@ -393,16 +273,6 @@ type NameLookupLookupHostnameResult struct {
 	NameLookupLookupHostnameResultTag `fidl:"tag" fidl2:"u,24,8"`
 	Response                          NameLookupLookupHostnameResponse
 	Err                               LookupError
-}
-
-// Implements Payload.
-func (_ *NameLookupLookupHostnameResult) InlineAlignment() int {
-	return 8
-}
-
-// Implements Payload.
-func (_ *NameLookupLookupHostnameResult) InlineSize() int {
-	return 24
 }
 
 func (u *NameLookupLookupHostnameResult) Which() NameLookupLookupHostnameResultTag {
@@ -434,16 +304,6 @@ type IpAddress struct {
 	Ipv6         Ipv6Address
 }
 
-// Implements Payload.
-func (_ *IpAddress) InlineAlignment() int {
-	return 4
-}
-
-// Implements Payload.
-func (_ *IpAddress) InlineSize() int {
-	return 20
-}
-
 func (u *IpAddress) Which() IpAddressTag {
 	return u.IpAddressTag
 }
@@ -472,16 +332,6 @@ type LookupIpOptions struct {
 	// Defaults to false.
 	CnameLookup        bool `fidl:"3" fidl2:"3"`
 	CnameLookupPresent bool
-}
-
-// Implements Payload.
-func (_ *LookupIpOptions) InlineAlignment() int {
-	return 8
-}
-
-// Implements Payload.
-func (_ *LookupIpOptions) InlineSize() int {
-	return 16
 }
 
 func (u *LookupIpOptions) SetV4Addrs(v4Addrs bool) {
@@ -572,16 +422,6 @@ func (msg *connectivityOnNetworkReachableResponse) Marshaler() _bindings.Marshal
 	return _mconnectivityOnNetworkReachableResponse
 }
 
-// Implements Payload.
-func (_ *connectivityOnNetworkReachableResponse) InlineAlignment() int {
-	return 0
-}
-
-// Implements Payload.
-func (_ *connectivityOnNetworkReachableResponse) InlineSize() int {
-	return 8
-}
-
 type ConnectivityInterface _bindings.ChannelProxy
 
 // This is triggered on a state change in network reachability. Clients
@@ -589,7 +429,7 @@ type ConnectivityInterface _bindings.ChannelProxy
 // true.
 func (p *ConnectivityInterface) ExpectOnNetworkReachable() (bool, error) {
 	resp_ := &connectivityOnNetworkReachableResponse{}
-	err := ((*_bindings.ChannelProxy)(p)).Recv(ConnectivityOnNetworkReachableOrdinal, resp_)
+	err := ((*_bindings.ChannelProxy)(p)).RecvNew(ConnectivityOnNetworkReachableOrdinal, resp_)
 	return resp_.Reachable, err
 }
 
@@ -651,7 +491,7 @@ func (p *ConnectivityEventProxy) OnNetworkReachable(reachable bool) error {
 	event_ := &connectivityOnNetworkReachableResponse{
 		Reachable: reachable,
 	}
-	return ((*_bindings.ChannelProxy)(p)).Send(ConnectivityOnNetworkReachableOrdinal, event_)
+	return ((*_bindings.ChannelProxy)(p)).SendNew(ConnectivityOnNetworkReachableOrdinal, event_)
 }
 
 const (
@@ -673,16 +513,6 @@ func (msg *nameLookupLookupIpRequest) Marshaler() _bindings.Marshaler {
 	return _mnameLookupLookupIpRequest
 }
 
-// Implements Payload.
-func (_ *nameLookupLookupIpRequest) InlineAlignment() int {
-	return 0
-}
-
-// Implements Payload.
-func (_ *nameLookupLookupIpRequest) InlineSize() int {
-	return 32
-}
-
 type nameLookupLookupIpResponse struct {
 	_      struct{} `fidl2:"s,56,0"`
 	Result NameLookupLookupIpResult
@@ -692,16 +522,6 @@ var _mnameLookupLookupIpResponse = _bindings.CreateLazyMarshaler(nameLookupLooku
 
 func (msg *nameLookupLookupIpResponse) Marshaler() _bindings.Marshaler {
 	return _mnameLookupLookupIpResponse
-}
-
-// Implements Payload.
-func (_ *nameLookupLookupIpResponse) InlineAlignment() int {
-	return 0
-}
-
-// Implements Payload.
-func (_ *nameLookupLookupIpResponse) InlineSize() int {
-	return 56
 }
 
 type nameLookupLookupHostnameRequest struct {
@@ -715,16 +535,6 @@ func (msg *nameLookupLookupHostnameRequest) Marshaler() _bindings.Marshaler {
 	return _mnameLookupLookupHostnameRequest
 }
 
-// Implements Payload.
-func (_ *nameLookupLookupHostnameRequest) InlineAlignment() int {
-	return 0
-}
-
-// Implements Payload.
-func (_ *nameLookupLookupHostnameRequest) InlineSize() int {
-	return 24
-}
-
 type nameLookupLookupHostnameResponse struct {
 	_      struct{} `fidl2:"s,24,0"`
 	Result NameLookupLookupHostnameResult
@@ -734,16 +544,6 @@ var _mnameLookupLookupHostnameResponse = _bindings.CreateLazyMarshaler(nameLooku
 
 func (msg *nameLookupLookupHostnameResponse) Marshaler() _bindings.Marshaler {
 	return _mnameLookupLookupHostnameResponse
-}
-
-// Implements Payload.
-func (_ *nameLookupLookupHostnameResponse) InlineAlignment() int {
-	return 0
-}
-
-// Implements Payload.
-func (_ *nameLookupLookupHostnameResponse) InlineSize() int {
-	return 24
 }
 
 type NameLookupInterface _bindings.ChannelProxy
@@ -757,7 +557,7 @@ func (p *NameLookupInterface) LookupIp(hostname string, options LookupIpOptions)
 		Options:  options,
 	}
 	resp_ := &nameLookupLookupIpResponse{}
-	err := ((*_bindings.ChannelProxy)(p)).Call(NameLookupLookupIpOrdinal, req_, resp_)
+	err := ((*_bindings.ChannelProxy)(p)).CallNew(NameLookupLookupIpOrdinal, req_, resp_)
 	return resp_.Result, err
 }
 
@@ -767,7 +567,7 @@ func (p *NameLookupInterface) LookupHostname(addr IpAddress) (NameLookupLookupHo
 		Addr: addr,
 	}
 	resp_ := &nameLookupLookupHostnameResponse{}
-	err := ((*_bindings.ChannelProxy)(p)).Call(NameLookupLookupHostnameOrdinal, req_, resp_)
+	err := ((*_bindings.ChannelProxy)(p)).CallNew(NameLookupLookupHostnameOrdinal, req_, resp_)
 	return resp_.Result, err
 }
 
@@ -811,7 +611,7 @@ func (s *NameLookupStub) DispatchNew(ord uint32, b_ []byte, h_ []_zx.Handle) (_b
 	switch ord {
 	case NameLookupLookupIpOrdinal:
 		in_ := nameLookupLookupIpRequest{}
-		if err_ := _bindings.Unmarshal(b_, h_, &in_); err_ != nil {
+		if _, _, err_ := _bindings.UnmarshalNew(b_, h_, &in_); err_ != nil {
 			return nil, err_
 		}
 		result, err_ := s.Impl.LookupIp(in_.Hostname, in_.Options)
@@ -820,7 +620,7 @@ func (s *NameLookupStub) DispatchNew(ord uint32, b_ []byte, h_ []_zx.Handle) (_b
 		return &out_, err_
 	case NameLookupLookupHostnameOrdinal:
 		in_ := nameLookupLookupHostnameRequest{}
-		if err_ := _bindings.Unmarshal(b_, h_, &in_); err_ != nil {
+		if _, _, err_ := _bindings.UnmarshalNew(b_, h_, &in_); err_ != nil {
 			return nil, err_
 		}
 		result, err_ := s.Impl.LookupHostname(in_.Addr)
@@ -866,16 +666,6 @@ func (msg *socketProviderSocketRequest) Marshaler() _bindings.Marshaler {
 	return _msocketProviderSocketRequest
 }
 
-// Implements Payload.
-func (_ *socketProviderSocketRequest) InlineAlignment() int {
-	return 0
-}
-
-// Implements Payload.
-func (_ *socketProviderSocketRequest) InlineSize() int {
-	return 8
-}
-
 type socketProviderSocketResponse struct {
 	_    struct{} `fidl2:"s,8,0"`
 	Code int16
@@ -886,16 +676,6 @@ var _msocketProviderSocketResponse = _bindings.CreateLazyMarshaler(socketProvide
 
 func (msg *socketProviderSocketResponse) Marshaler() _bindings.Marshaler {
 	return _msocketProviderSocketResponse
-}
-
-// Implements Payload.
-func (_ *socketProviderSocketResponse) InlineAlignment() int {
-	return 0
-}
-
-// Implements Payload.
-func (_ *socketProviderSocketResponse) InlineSize() int {
-	return 8
 }
 
 type socketProviderGetAddrInfoRequest struct {
@@ -911,16 +691,6 @@ func (msg *socketProviderGetAddrInfoRequest) Marshaler() _bindings.Marshaler {
 	return _msocketProviderGetAddrInfoRequest
 }
 
-// Implements Payload.
-func (_ *socketProviderGetAddrInfoRequest) InlineAlignment() int {
-	return 0
-}
-
-// Implements Payload.
-func (_ *socketProviderGetAddrInfoRequest) InlineSize() int {
-	return 40
-}
-
 type socketProviderGetAddrInfoResponse struct {
 	_      struct{} `fidl2:"s,168,0"`
 	Status AddrInfoStatus
@@ -934,16 +704,6 @@ func (msg *socketProviderGetAddrInfoResponse) Marshaler() _bindings.Marshaler {
 	return _msocketProviderGetAddrInfoResponse
 }
 
-// Implements Payload.
-func (_ *socketProviderGetAddrInfoResponse) InlineAlignment() int {
-	return 0
-}
-
-// Implements Payload.
-func (_ *socketProviderGetAddrInfoResponse) InlineSize() int {
-	return 168
-}
-
 type SocketProviderInterface _bindings.ChannelProxy
 
 // Requests a socket with the specified parameters. Values for |code| are defined in
@@ -955,7 +715,7 @@ func (p *SocketProviderInterface) Socket(domain int16, type_ int16, protocol int
 		Protocol: protocol,
 	}
 	resp_ := &socketProviderSocketResponse{}
-	err := ((*_bindings.ChannelProxy)(p)).Call(SocketProviderSocketOrdinal, req_, resp_)
+	err := ((*_bindings.ChannelProxy)(p)).CallNew(SocketProviderSocketOrdinal, req_, resp_)
 	return resp_.Code, resp_.S, err
 }
 
@@ -968,7 +728,7 @@ func (p *SocketProviderInterface) GetAddrInfo(node *string, service *string, hin
 		Hints:   hints,
 	}
 	resp_ := &socketProviderGetAddrInfoResponse{}
-	err := ((*_bindings.ChannelProxy)(p)).Call(SocketProviderGetAddrInfoOrdinal, req_, resp_)
+	err := ((*_bindings.ChannelProxy)(p)).CallNew(SocketProviderGetAddrInfoOrdinal, req_, resp_)
 	return resp_.Status, resp_.Nres, resp_.Res, err
 }
 
@@ -1013,7 +773,7 @@ func (s *SocketProviderStub) DispatchNew(ord uint32, b_ []byte, h_ []_zx.Handle)
 	switch ord {
 	case SocketProviderSocketOrdinal:
 		in_ := socketProviderSocketRequest{}
-		if err_ := _bindings.Unmarshal(b_, h_, &in_); err_ != nil {
+		if _, _, err_ := _bindings.UnmarshalNew(b_, h_, &in_); err_ != nil {
 			return nil, err_
 		}
 		code, s, err_ := s.Impl.Socket(in_.Domain, in_.Type, in_.Protocol)
@@ -1023,7 +783,7 @@ func (s *SocketProviderStub) DispatchNew(ord uint32, b_ []byte, h_ []_zx.Handle)
 		return &out_, err_
 	case SocketProviderGetAddrInfoOrdinal:
 		in_ := socketProviderGetAddrInfoRequest{}
-		if err_ := _bindings.Unmarshal(b_, h_, &in_); err_ != nil {
+		if _, _, err_ := _bindings.UnmarshalNew(b_, h_, &in_); err_ != nil {
 			return nil, err_
 		}
 		status, nres, res, err_ := s.Impl.GetAddrInfo(in_.Node, in_.Service, in_.Hints)
@@ -1085,16 +845,6 @@ func (msg *socketControlBindRequest) Marshaler() _bindings.Marshaler {
 	return _msocketControlBindRequest
 }
 
-// Implements Payload.
-func (_ *socketControlBindRequest) InlineAlignment() int {
-	return 0
-}
-
-// Implements Payload.
-func (_ *socketControlBindRequest) InlineSize() int {
-	return 16
-}
-
 type socketControlBindResponse struct {
 	_    struct{} `fidl2:"s,8,0"`
 	Code int16
@@ -1104,16 +854,6 @@ var _msocketControlBindResponse = _bindings.CreateLazyMarshaler(socketControlBin
 
 func (msg *socketControlBindResponse) Marshaler() _bindings.Marshaler {
 	return _msocketControlBindResponse
-}
-
-// Implements Payload.
-func (_ *socketControlBindResponse) InlineAlignment() int {
-	return 0
-}
-
-// Implements Payload.
-func (_ *socketControlBindResponse) InlineSize() int {
-	return 8
 }
 
 type socketControlConnectRequest struct {
@@ -1127,16 +867,6 @@ func (msg *socketControlConnectRequest) Marshaler() _bindings.Marshaler {
 	return _msocketControlConnectRequest
 }
 
-// Implements Payload.
-func (_ *socketControlConnectRequest) InlineAlignment() int {
-	return 0
-}
-
-// Implements Payload.
-func (_ *socketControlConnectRequest) InlineSize() int {
-	return 16
-}
-
 type socketControlConnectResponse struct {
 	_    struct{} `fidl2:"s,8,0"`
 	Code int16
@@ -1146,16 +876,6 @@ var _msocketControlConnectResponse = _bindings.CreateLazyMarshaler(socketControl
 
 func (msg *socketControlConnectResponse) Marshaler() _bindings.Marshaler {
 	return _msocketControlConnectResponse
-}
-
-// Implements Payload.
-func (_ *socketControlConnectResponse) InlineAlignment() int {
-	return 0
-}
-
-// Implements Payload.
-func (_ *socketControlConnectResponse) InlineSize() int {
-	return 8
 }
 
 type socketControlListenRequest struct {
@@ -1169,16 +889,6 @@ func (msg *socketControlListenRequest) Marshaler() _bindings.Marshaler {
 	return _msocketControlListenRequest
 }
 
-// Implements Payload.
-func (_ *socketControlListenRequest) InlineAlignment() int {
-	return 0
-}
-
-// Implements Payload.
-func (_ *socketControlListenRequest) InlineSize() int {
-	return 8
-}
-
 type socketControlListenResponse struct {
 	_    struct{} `fidl2:"s,8,0"`
 	Code int16
@@ -1188,16 +898,6 @@ var _msocketControlListenResponse = _bindings.CreateLazyMarshaler(socketControlL
 
 func (msg *socketControlListenResponse) Marshaler() _bindings.Marshaler {
 	return _msocketControlListenResponse
-}
-
-// Implements Payload.
-func (_ *socketControlListenResponse) InlineAlignment() int {
-	return 0
-}
-
-// Implements Payload.
-func (_ *socketControlListenResponse) InlineSize() int {
-	return 8
 }
 
 type socketControlAcceptRequest struct {
@@ -1211,16 +911,6 @@ func (msg *socketControlAcceptRequest) Marshaler() _bindings.Marshaler {
 	return _msocketControlAcceptRequest
 }
 
-// Implements Payload.
-func (_ *socketControlAcceptRequest) InlineAlignment() int {
-	return 0
-}
-
-// Implements Payload.
-func (_ *socketControlAcceptRequest) InlineSize() int {
-	return 8
-}
-
 type socketControlAcceptResponse struct {
 	_    struct{} `fidl2:"s,8,0"`
 	Code int16
@@ -1232,16 +922,6 @@ func (msg *socketControlAcceptResponse) Marshaler() _bindings.Marshaler {
 	return _msocketControlAcceptResponse
 }
 
-// Implements Payload.
-func (_ *socketControlAcceptResponse) InlineAlignment() int {
-	return 0
-}
-
-// Implements Payload.
-func (_ *socketControlAcceptResponse) InlineSize() int {
-	return 8
-}
-
 type socketControlCloseResponse struct {
 	_    struct{} `fidl2:"s,8,0"`
 	Code int16
@@ -1251,16 +931,6 @@ var _msocketControlCloseResponse = _bindings.CreateLazyMarshaler(socketControlCl
 
 func (msg *socketControlCloseResponse) Marshaler() _bindings.Marshaler {
 	return _msocketControlCloseResponse
-}
-
-// Implements Payload.
-func (_ *socketControlCloseResponse) InlineAlignment() int {
-	return 0
-}
-
-// Implements Payload.
-func (_ *socketControlCloseResponse) InlineSize() int {
-	return 8
 }
 
 type socketControlGetSockNameResponse struct {
@@ -1275,16 +945,6 @@ func (msg *socketControlGetSockNameResponse) Marshaler() _bindings.Marshaler {
 	return _msocketControlGetSockNameResponse
 }
 
-// Implements Payload.
-func (_ *socketControlGetSockNameResponse) InlineAlignment() int {
-	return 0
-}
-
-// Implements Payload.
-func (_ *socketControlGetSockNameResponse) InlineSize() int {
-	return 24
-}
-
 type socketControlGetPeerNameResponse struct {
 	_    struct{} `fidl2:"s,24,0"`
 	Code int16
@@ -1295,16 +955,6 @@ var _msocketControlGetPeerNameResponse = _bindings.CreateLazyMarshaler(socketCon
 
 func (msg *socketControlGetPeerNameResponse) Marshaler() _bindings.Marshaler {
 	return _msocketControlGetPeerNameResponse
-}
-
-// Implements Payload.
-func (_ *socketControlGetPeerNameResponse) InlineAlignment() int {
-	return 0
-}
-
-// Implements Payload.
-func (_ *socketControlGetPeerNameResponse) InlineSize() int {
-	return 24
 }
 
 type socketControlSetSockOptRequest struct {
@@ -1320,16 +970,6 @@ func (msg *socketControlSetSockOptRequest) Marshaler() _bindings.Marshaler {
 	return _msocketControlSetSockOptRequest
 }
 
-// Implements Payload.
-func (_ *socketControlSetSockOptRequest) InlineAlignment() int {
-	return 0
-}
-
-// Implements Payload.
-func (_ *socketControlSetSockOptRequest) InlineSize() int {
-	return 24
-}
-
 type socketControlSetSockOptResponse struct {
 	_    struct{} `fidl2:"s,8,0"`
 	Code int16
@@ -1339,16 +979,6 @@ var _msocketControlSetSockOptResponse = _bindings.CreateLazyMarshaler(socketCont
 
 func (msg *socketControlSetSockOptResponse) Marshaler() _bindings.Marshaler {
 	return _msocketControlSetSockOptResponse
-}
-
-// Implements Payload.
-func (_ *socketControlSetSockOptResponse) InlineAlignment() int {
-	return 0
-}
-
-// Implements Payload.
-func (_ *socketControlSetSockOptResponse) InlineSize() int {
-	return 8
 }
 
 type socketControlGetSockOptRequest struct {
@@ -1363,16 +993,6 @@ func (msg *socketControlGetSockOptRequest) Marshaler() _bindings.Marshaler {
 	return _msocketControlGetSockOptRequest
 }
 
-// Implements Payload.
-func (_ *socketControlGetSockOptRequest) InlineAlignment() int {
-	return 0
-}
-
-// Implements Payload.
-func (_ *socketControlGetSockOptRequest) InlineSize() int {
-	return 8
-}
-
 type socketControlGetSockOptResponse struct {
 	_      struct{} `fidl2:"s,24,0"`
 	Code   int16
@@ -1383,16 +1003,6 @@ var _msocketControlGetSockOptResponse = _bindings.CreateLazyMarshaler(socketCont
 
 func (msg *socketControlGetSockOptResponse) Marshaler() _bindings.Marshaler {
 	return _msocketControlGetSockOptResponse
-}
-
-// Implements Payload.
-func (_ *socketControlGetSockOptResponse) InlineAlignment() int {
-	return 0
-}
-
-// Implements Payload.
-func (_ *socketControlGetSockOptResponse) InlineSize() int {
-	return 24
 }
 
 type socketControlIoctlRequest struct {
@@ -1407,16 +1017,6 @@ func (msg *socketControlIoctlRequest) Marshaler() _bindings.Marshaler {
 	return _msocketControlIoctlRequest
 }
 
-// Implements Payload.
-func (_ *socketControlIoctlRequest) InlineAlignment() int {
-	return 0
-}
-
-// Implements Payload.
-func (_ *socketControlIoctlRequest) InlineSize() int {
-	return 24
-}
-
 type socketControlIoctlResponse struct {
 	_    struct{} `fidl2:"s,24,0"`
 	Code int16
@@ -1429,16 +1029,6 @@ func (msg *socketControlIoctlResponse) Marshaler() _bindings.Marshaler {
 	return _msocketControlIoctlResponse
 }
 
-// Implements Payload.
-func (_ *socketControlIoctlResponse) InlineAlignment() int {
-	return 0
-}
-
-// Implements Payload.
-func (_ *socketControlIoctlResponse) InlineSize() int {
-	return 24
-}
-
 type SocketControlInterface _bindings.SocketControlProxy
 
 // Sets the local address used for the socket.
@@ -1447,7 +1037,7 @@ func (p *SocketControlInterface) Bind(addr []uint8) (int16, error) {
 		Addr: addr,
 	}
 	resp_ := &socketControlBindResponse{}
-	err := ((*_bindings.SocketControlProxy)(p)).Call(SocketControlBindOrdinal, req_, resp_)
+	err := ((*_bindings.SocketControlProxy)(p)).CallNew(SocketControlBindOrdinal, req_, resp_)
 	return resp_.Code, err
 }
 
@@ -1457,7 +1047,7 @@ func (p *SocketControlInterface) Connect(addr []uint8) (int16, error) {
 		Addr: addr,
 	}
 	resp_ := &socketControlConnectResponse{}
-	err := ((*_bindings.SocketControlProxy)(p)).Call(SocketControlConnectOrdinal, req_, resp_)
+	err := ((*_bindings.SocketControlProxy)(p)).CallNew(SocketControlConnectOrdinal, req_, resp_)
 	return resp_.Code, err
 }
 
@@ -1468,7 +1058,7 @@ func (p *SocketControlInterface) Listen(backlog int16) (int16, error) {
 		Backlog: backlog,
 	}
 	resp_ := &socketControlListenResponse{}
-	err := ((*_bindings.SocketControlProxy)(p)).Call(SocketControlListenOrdinal, req_, resp_)
+	err := ((*_bindings.SocketControlProxy)(p)).CallNew(SocketControlListenOrdinal, req_, resp_)
 	return resp_.Code, err
 }
 
@@ -1478,31 +1068,31 @@ func (p *SocketControlInterface) Accept(flags int16) (int16, error) {
 		Flags: flags,
 	}
 	resp_ := &socketControlAcceptResponse{}
-	err := ((*_bindings.SocketControlProxy)(p)).Call(SocketControlAcceptOrdinal, req_, resp_)
+	err := ((*_bindings.SocketControlProxy)(p)).CallNew(SocketControlAcceptOrdinal, req_, resp_)
 	return resp_.Code, err
 }
 
 // Closes the socket.
 func (p *SocketControlInterface) Close() (int16, error) {
-	var req_ _bindings.Payload
+	var req_ _bindings.Message
 	resp_ := &socketControlCloseResponse{}
-	err := ((*_bindings.SocketControlProxy)(p)).Call(SocketControlCloseOrdinal, req_, resp_)
+	err := ((*_bindings.SocketControlProxy)(p)).CallNew(SocketControlCloseOrdinal, req_, resp_)
 	return resp_.Code, err
 }
 
 // Retrieves the local socket address.
 func (p *SocketControlInterface) GetSockName() (int16, []uint8, error) {
-	var req_ _bindings.Payload
+	var req_ _bindings.Message
 	resp_ := &socketControlGetSockNameResponse{}
-	err := ((*_bindings.SocketControlProxy)(p)).Call(SocketControlGetSockNameOrdinal, req_, resp_)
+	err := ((*_bindings.SocketControlProxy)(p)).CallNew(SocketControlGetSockNameOrdinal, req_, resp_)
 	return resp_.Code, resp_.Addr, err
 }
 
 // Retrieves the remote socket address.
 func (p *SocketControlInterface) GetPeerName() (int16, []uint8, error) {
-	var req_ _bindings.Payload
+	var req_ _bindings.Message
 	resp_ := &socketControlGetPeerNameResponse{}
-	err := ((*_bindings.SocketControlProxy)(p)).Call(SocketControlGetPeerNameOrdinal, req_, resp_)
+	err := ((*_bindings.SocketControlProxy)(p)).CallNew(SocketControlGetPeerNameOrdinal, req_, resp_)
 	return resp_.Code, resp_.Addr, err
 }
 
@@ -1514,7 +1104,7 @@ func (p *SocketControlInterface) SetSockOpt(level int16, optname int16, optval [
 		Optval:  optval,
 	}
 	resp_ := &socketControlSetSockOptResponse{}
-	err := ((*_bindings.SocketControlProxy)(p)).Call(SocketControlSetSockOptOrdinal, req_, resp_)
+	err := ((*_bindings.SocketControlProxy)(p)).CallNew(SocketControlSetSockOptOrdinal, req_, resp_)
 	return resp_.Code, err
 }
 
@@ -1526,7 +1116,7 @@ func (p *SocketControlInterface) GetSockOpt(level int16, optname int16) (int16, 
 		Optname: optname,
 	}
 	resp_ := &socketControlGetSockOptResponse{}
-	err := ((*_bindings.SocketControlProxy)(p)).Call(SocketControlGetSockOptOrdinal, req_, resp_)
+	err := ((*_bindings.SocketControlProxy)(p)).CallNew(SocketControlGetSockOptOrdinal, req_, resp_)
 	return resp_.Code, resp_.Optval, err
 }
 
@@ -1537,7 +1127,7 @@ func (p *SocketControlInterface) Ioctl(req int16, in []uint8) (int16, []uint8, e
 		In:  in,
 	}
 	resp_ := &socketControlIoctlResponse{}
-	err := ((*_bindings.SocketControlProxy)(p)).Call(SocketControlIoctlOrdinal, req_, resp_)
+	err := ((*_bindings.SocketControlProxy)(p)).CallNew(SocketControlIoctlOrdinal, req_, resp_)
 	return resp_.Code, resp_.Out, err
 }
 
@@ -1584,7 +1174,7 @@ func (s *SocketControlStub) DispatchNew(ord uint32, b_ []byte, h_ []_zx.Handle) 
 	switch ord {
 	case SocketControlBindOrdinal:
 		in_ := socketControlBindRequest{}
-		if err_ := _bindings.Unmarshal(b_, h_, &in_); err_ != nil {
+		if _, _, err_ := _bindings.UnmarshalNew(b_, h_, &in_); err_ != nil {
 			return nil, err_
 		}
 		code, err_ := s.Impl.Bind(in_.Addr)
@@ -1593,7 +1183,7 @@ func (s *SocketControlStub) DispatchNew(ord uint32, b_ []byte, h_ []_zx.Handle) 
 		return &out_, err_
 	case SocketControlConnectOrdinal:
 		in_ := socketControlConnectRequest{}
-		if err_ := _bindings.Unmarshal(b_, h_, &in_); err_ != nil {
+		if _, _, err_ := _bindings.UnmarshalNew(b_, h_, &in_); err_ != nil {
 			return nil, err_
 		}
 		code, err_ := s.Impl.Connect(in_.Addr)
@@ -1602,7 +1192,7 @@ func (s *SocketControlStub) DispatchNew(ord uint32, b_ []byte, h_ []_zx.Handle) 
 		return &out_, err_
 	case SocketControlListenOrdinal:
 		in_ := socketControlListenRequest{}
-		if err_ := _bindings.Unmarshal(b_, h_, &in_); err_ != nil {
+		if _, _, err_ := _bindings.UnmarshalNew(b_, h_, &in_); err_ != nil {
 			return nil, err_
 		}
 		code, err_ := s.Impl.Listen(in_.Backlog)
@@ -1611,7 +1201,7 @@ func (s *SocketControlStub) DispatchNew(ord uint32, b_ []byte, h_ []_zx.Handle) 
 		return &out_, err_
 	case SocketControlAcceptOrdinal:
 		in_ := socketControlAcceptRequest{}
-		if err_ := _bindings.Unmarshal(b_, h_, &in_); err_ != nil {
+		if _, _, err_ := _bindings.UnmarshalNew(b_, h_, &in_); err_ != nil {
 			return nil, err_
 		}
 		code, err_ := s.Impl.Accept(in_.Flags)
@@ -1637,7 +1227,7 @@ func (s *SocketControlStub) DispatchNew(ord uint32, b_ []byte, h_ []_zx.Handle) 
 		return &out_, err_
 	case SocketControlSetSockOptOrdinal:
 		in_ := socketControlSetSockOptRequest{}
-		if err_ := _bindings.Unmarshal(b_, h_, &in_); err_ != nil {
+		if _, _, err_ := _bindings.UnmarshalNew(b_, h_, &in_); err_ != nil {
 			return nil, err_
 		}
 		code, err_ := s.Impl.SetSockOpt(in_.Level, in_.Optname, in_.Optval)
@@ -1646,7 +1236,7 @@ func (s *SocketControlStub) DispatchNew(ord uint32, b_ []byte, h_ []_zx.Handle) 
 		return &out_, err_
 	case SocketControlGetSockOptOrdinal:
 		in_ := socketControlGetSockOptRequest{}
-		if err_ := _bindings.Unmarshal(b_, h_, &in_); err_ != nil {
+		if _, _, err_ := _bindings.UnmarshalNew(b_, h_, &in_); err_ != nil {
 			return nil, err_
 		}
 		code, optval, err_ := s.Impl.GetSockOpt(in_.Level, in_.Optname)
@@ -1656,7 +1246,7 @@ func (s *SocketControlStub) DispatchNew(ord uint32, b_ []byte, h_ []_zx.Handle) 
 		return &out_, err_
 	case SocketControlIoctlOrdinal:
 		in_ := socketControlIoctlRequest{}
-		if err_ := _bindings.Unmarshal(b_, h_, &in_); err_ != nil {
+		if _, _, err_ := _bindings.UnmarshalNew(b_, h_, &in_); err_ != nil {
 			return nil, err_
 		}
 		code, out, err_ := s.Impl.Ioctl(in_.Req, in_.In)

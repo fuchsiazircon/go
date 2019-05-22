@@ -36,13 +36,3 @@ var _mBuffer = _bindings.CreateLazyMarshaler(Buffer{})
 func (msg *Buffer) Marshaler() _bindings.Marshaler {
 	return _mBuffer
 }
-
-// Implements Payload.
-func (_ *Buffer) InlineAlignment() int {
-	return 8
-}
-
-// Implements Payload.
-func (_ *Buffer) InlineSize() int {
-	return 16
-}

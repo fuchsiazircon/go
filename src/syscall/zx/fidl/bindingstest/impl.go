@@ -30,16 +30,6 @@ func (msg *TestSimple) Marshaler() _bindings.Marshaler {
 	return _mTestSimple
 }
 
-// Implements Payload.
-func (_ *TestSimple) InlineAlignment() int {
-	return 8
-}
-
-// Implements Payload.
-func (_ *TestSimple) InlineSize() int {
-	return 8
-}
-
 type TestSimpleBool struct {
 	_ struct{} `fidl2:"s,1,1"`
 	X bool
@@ -49,16 +39,6 @@ var _mTestSimpleBool = _bindings.CreateLazyMarshaler(TestSimpleBool{})
 
 func (msg *TestSimpleBool) Marshaler() _bindings.Marshaler {
 	return _mTestSimpleBool
-}
-
-// Implements Payload.
-func (_ *TestSimpleBool) InlineAlignment() int {
-	return 1
-}
-
-// Implements Payload.
-func (_ *TestSimpleBool) InlineSize() int {
-	return 1
 }
 
 type TestAlignment1 struct {
@@ -72,16 +52,6 @@ var _mTestAlignment1 = _bindings.CreateLazyMarshaler(TestAlignment1{})
 
 func (msg *TestAlignment1) Marshaler() _bindings.Marshaler {
 	return _mTestAlignment1
-}
-
-// Implements Payload.
-func (_ *TestAlignment1) InlineAlignment() int {
-	return 4
-}
-
-// Implements Payload.
-func (_ *TestAlignment1) InlineSize() int {
-	return 8
 }
 
 type TestAlignment2 struct {
@@ -103,16 +73,6 @@ func (msg *TestAlignment2) Marshaler() _bindings.Marshaler {
 	return _mTestAlignment2
 }
 
-// Implements Payload.
-func (_ *TestAlignment2) InlineAlignment() int {
-	return 4
-}
-
-// Implements Payload.
-func (_ *TestAlignment2) InlineSize() int {
-	return 20
-}
-
 type TestFloat1 struct {
 	_ struct{} `fidl2:"s,4,4"`
 	A float32
@@ -124,16 +84,6 @@ func (msg *TestFloat1) Marshaler() _bindings.Marshaler {
 	return _mTestFloat1
 }
 
-// Implements Payload.
-func (_ *TestFloat1) InlineAlignment() int {
-	return 4
-}
-
-// Implements Payload.
-func (_ *TestFloat1) InlineSize() int {
-	return 4
-}
-
 type TestFloat2 struct {
 	_ struct{} `fidl2:"s,8,8"`
 	A float64
@@ -143,16 +93,6 @@ var _mTestFloat2 = _bindings.CreateLazyMarshaler(TestFloat2{})
 
 func (msg *TestFloat2) Marshaler() _bindings.Marshaler {
 	return _mTestFloat2
-}
-
-// Implements Payload.
-func (_ *TestFloat2) InlineAlignment() int {
-	return 8
-}
-
-// Implements Payload.
-func (_ *TestFloat2) InlineSize() int {
-	return 8
 }
 
 type TestFloat3 struct {
@@ -169,16 +109,6 @@ func (msg *TestFloat3) Marshaler() _bindings.Marshaler {
 	return _mTestFloat3
 }
 
-// Implements Payload.
-func (_ *TestFloat3) InlineAlignment() int {
-	return 8
-}
-
-// Implements Payload.
-func (_ *TestFloat3) InlineSize() int {
-	return 32
-}
-
 type TestArray1 struct {
 	_ struct{} `fidl2:"s,5,1"`
 	A [5]int8
@@ -188,16 +118,6 @@ var _mTestArray1 = _bindings.CreateLazyMarshaler(TestArray1{})
 
 func (msg *TestArray1) Marshaler() _bindings.Marshaler {
 	return _mTestArray1
-}
-
-// Implements Payload.
-func (_ *TestArray1) InlineAlignment() int {
-	return 1
-}
-
-// Implements Payload.
-func (_ *TestArray1) InlineSize() int {
-	return 5
 }
 
 type TestArray2 struct {
@@ -210,16 +130,6 @@ var _mTestArray2 = _bindings.CreateLazyMarshaler(TestArray2{})
 
 func (msg *TestArray2) Marshaler() _bindings.Marshaler {
 	return _mTestArray2
-}
-
-// Implements Payload.
-func (_ *TestArray2) InlineAlignment() int {
-	return 8
-}
-
-// Implements Payload.
-func (_ *TestArray2) InlineSize() int {
-	return 16
 }
 
 type TestArray3 struct {
@@ -235,16 +145,6 @@ func (msg *TestArray3) Marshaler() _bindings.Marshaler {
 	return _mTestArray3
 }
 
-// Implements Payload.
-func (_ *TestArray3) InlineAlignment() int {
-	return 8
-}
-
-// Implements Payload.
-func (_ *TestArray3) InlineSize() int {
-	return 24
-}
-
 type TestArray4 struct {
 	_ struct{} `fidl2:"s,9,1"`
 	A [9]bool
@@ -254,16 +154,6 @@ var _mTestArray4 = _bindings.CreateLazyMarshaler(TestArray4{})
 
 func (msg *TestArray4) Marshaler() _bindings.Marshaler {
 	return _mTestArray4
-}
-
-// Implements Payload.
-func (_ *TestArray4) InlineAlignment() int {
-	return 1
-}
-
-// Implements Payload.
-func (_ *TestArray4) InlineSize() int {
-	return 9
 }
 
 type TestString1 struct {
@@ -278,16 +168,6 @@ func (msg *TestString1) Marshaler() _bindings.Marshaler {
 	return _mTestString1
 }
 
-// Implements Payload.
-func (_ *TestString1) InlineAlignment() int {
-	return 8
-}
-
-// Implements Payload.
-func (_ *TestString1) InlineSize() int {
-	return 32
-}
-
 type TestString2 struct {
 	_ struct{} `fidl2:"s,32,8"`
 	A [2]string
@@ -297,16 +177,6 @@ var _mTestString2 = _bindings.CreateLazyMarshaler(TestString2{})
 
 func (msg *TestString2) Marshaler() _bindings.Marshaler {
 	return _mTestString2
-}
-
-// Implements Payload.
-func (_ *TestString2) InlineAlignment() int {
-	return 8
-}
-
-// Implements Payload.
-func (_ *TestString2) InlineSize() int {
-	return 32
 }
 
 type TestString3 struct {
@@ -321,16 +191,6 @@ func (msg *TestString3) Marshaler() _bindings.Marshaler {
 	return _mTestString3
 }
 
-// Implements Payload.
-func (_ *TestString3) InlineAlignment() int {
-	return 8
-}
-
-// Implements Payload.
-func (_ *TestString3) InlineSize() int {
-	return 64
-}
-
 type TestStringWithBound struct {
 	_ struct{} `fidl2:"s,16,8"`
 	A string   `fidl:"8" fidl2:"8"`
@@ -342,16 +202,6 @@ func (msg *TestStringWithBound) Marshaler() _bindings.Marshaler {
 	return _mTestStringWithBound
 }
 
-// Implements Payload.
-func (_ *TestStringWithBound) InlineAlignment() int {
-	return 8
-}
-
-// Implements Payload.
-func (_ *TestStringWithBound) InlineSize() int {
-	return 16
-}
-
 type TestOptStringWithBound struct {
 	_ struct{} `fidl2:"s,16,8"`
 	A *string  `fidl:"8" fidl2:"8"`
@@ -361,16 +211,6 @@ var _mTestOptStringWithBound = _bindings.CreateLazyMarshaler(TestOptStringWithBo
 
 func (msg *TestOptStringWithBound) Marshaler() _bindings.Marshaler {
 	return _mTestOptStringWithBound
-}
-
-// Implements Payload.
-func (_ *TestOptStringWithBound) InlineAlignment() int {
-	return 8
-}
-
-// Implements Payload.
-func (_ *TestOptStringWithBound) InlineSize() int {
-	return 16
 }
 
 type TestVector1 struct {
@@ -387,16 +227,6 @@ func (msg *TestVector1) Marshaler() _bindings.Marshaler {
 	return _mTestVector1
 }
 
-// Implements Payload.
-func (_ *TestVector1) InlineAlignment() int {
-	return 8
-}
-
-// Implements Payload.
-func (_ *TestVector1) InlineSize() int {
-	return 64
-}
-
 type TestVector2 struct {
 	_ struct{} `fidl2:"s,64,8"`
 	A [2][]int8
@@ -410,16 +240,6 @@ func (msg *TestVector2) Marshaler() _bindings.Marshaler {
 	return _mTestVector2
 }
 
-// Implements Payload.
-func (_ *TestVector2) InlineAlignment() int {
-	return 8
-}
-
-// Implements Payload.
-func (_ *TestVector2) InlineSize() int {
-	return 64
-}
-
 type TestStruct1 struct {
 	_ struct{} `fidl2:"s,16,8"`
 	A TestSimple
@@ -430,16 +250,6 @@ var _mTestStruct1 = _bindings.CreateLazyMarshaler(TestStruct1{})
 
 func (msg *TestStruct1) Marshaler() _bindings.Marshaler {
 	return _mTestStruct1
-}
-
-// Implements Payload.
-func (_ *TestStruct1) InlineAlignment() int {
-	return 8
-}
-
-// Implements Payload.
-func (_ *TestStruct1) InlineSize() int {
-	return 16
 }
 
 type TestStruct2 struct {
@@ -456,16 +266,6 @@ func (msg *TestStruct2) Marshaler() _bindings.Marshaler {
 	return _mTestStruct2
 }
 
-// Implements Payload.
-func (_ *TestStruct2) InlineAlignment() int {
-	return 8
-}
-
-// Implements Payload.
-func (_ *TestStruct2) InlineSize() int {
-	return 88
-}
-
 type EmptyStruct struct {
 	_ struct{} `fidl2:"s,1,1"`
 }
@@ -474,16 +274,6 @@ var _mEmptyStruct = _bindings.CreateLazyMarshaler(EmptyStruct{})
 
 func (msg *EmptyStruct) Marshaler() _bindings.Marshaler {
 	return _mEmptyStruct
-}
-
-// Implements Payload.
-func (_ *EmptyStruct) InlineAlignment() int {
-	return 1
-}
-
-// Implements Payload.
-func (_ *EmptyStruct) InlineSize() int {
-	return 1
 }
 
 type TestUnion1 struct {
@@ -498,16 +288,6 @@ func (msg *TestUnion1) Marshaler() _bindings.Marshaler {
 	return _mTestUnion1
 }
 
-// Implements Payload.
-func (_ *TestUnion1) InlineAlignment() int {
-	return 8
-}
-
-// Implements Payload.
-func (_ *TestUnion1) InlineSize() int {
-	return 24
-}
-
 type TestUnion2 struct {
 	_ struct{} `fidl2:"s,32,8"`
 	A []Union1
@@ -518,16 +298,6 @@ var _mTestUnion2 = _bindings.CreateLazyMarshaler(TestUnion2{})
 
 func (msg *TestUnion2) Marshaler() _bindings.Marshaler {
 	return _mTestUnion2
-}
-
-// Implements Payload.
-func (_ *TestUnion2) InlineAlignment() int {
-	return 8
-}
-
-// Implements Payload.
-func (_ *TestUnion2) InlineSize() int {
-	return 32
 }
 
 type TestHandle1 struct {
@@ -544,16 +314,6 @@ func (msg *TestHandle1) Marshaler() _bindings.Marshaler {
 	return _mTestHandle1
 }
 
-// Implements Payload.
-func (_ *TestHandle1) InlineAlignment() int {
-	return 4
-}
-
-// Implements Payload.
-func (_ *TestHandle1) InlineSize() int {
-	return 16
-}
-
 type TestHandle2 struct {
 	_ struct{}     `fidl2:"s,32,8"`
 	A []_zx.Handle `fidl:"1" fidl2:"1,0"`
@@ -564,16 +324,6 @@ var _mTestHandle2 = _bindings.CreateLazyMarshaler(TestHandle2{})
 
 func (msg *TestHandle2) Marshaler() _bindings.Marshaler {
 	return _mTestHandle2
-}
-
-// Implements Payload.
-func (_ *TestHandle2) InlineAlignment() int {
-	return 8
-}
-
-// Implements Payload.
-func (_ *TestHandle2) InlineSize() int {
-	return 32
 }
 
 type TestInterface1 struct {
@@ -590,16 +340,6 @@ func (msg *TestInterface1) Marshaler() _bindings.Marshaler {
 	return _mTestInterface1
 }
 
-// Implements Payload.
-func (_ *TestInterface1) InlineAlignment() int {
-	return 4
-}
-
-// Implements Payload.
-func (_ *TestInterface1) InlineSize() int {
-	return 16
-}
-
 type TestSimpleTable struct {
 	_     struct{} `fidl2:"s,16,8"`
 	Table SimpleTable
@@ -609,16 +349,6 @@ var _mTestSimpleTable = _bindings.CreateLazyMarshaler(TestSimpleTable{})
 
 func (msg *TestSimpleTable) Marshaler() _bindings.Marshaler {
 	return _mTestSimpleTable
-}
-
-// Implements Payload.
-func (_ *TestSimpleTable) InlineAlignment() int {
-	return 8
-}
-
-// Implements Payload.
-func (_ *TestSimpleTable) InlineSize() int {
-	return 16
 }
 
 type TestOlderSimpleTable struct {
@@ -632,16 +362,6 @@ func (msg *TestOlderSimpleTable) Marshaler() _bindings.Marshaler {
 	return _mTestOlderSimpleTable
 }
 
-// Implements Payload.
-func (_ *TestOlderSimpleTable) InlineAlignment() int {
-	return 8
-}
-
-// Implements Payload.
-func (_ *TestOlderSimpleTable) InlineSize() int {
-	return 16
-}
-
 type TestNewerSimpleTable struct {
 	_     struct{} `fidl2:"s,16,8"`
 	Table NewerSimpleTable
@@ -651,16 +371,6 @@ var _mTestNewerSimpleTable = _bindings.CreateLazyMarshaler(TestNewerSimpleTable{
 
 func (msg *TestNewerSimpleTable) Marshaler() _bindings.Marshaler {
 	return _mTestNewerSimpleTable
-}
-
-// Implements Payload.
-func (_ *TestNewerSimpleTable) InlineAlignment() int {
-	return 8
-}
-
-// Implements Payload.
-func (_ *TestNewerSimpleTable) InlineSize() int {
-	return 16
 }
 
 type TestWithTableAndInt struct {
@@ -675,16 +385,6 @@ func (msg *TestWithTableAndInt) Marshaler() _bindings.Marshaler {
 	return _mTestWithTableAndInt
 }
 
-// Implements Payload.
-func (_ *TestWithTableAndInt) InlineAlignment() int {
-	return 8
-}
-
-// Implements Payload.
-func (_ *TestWithTableAndInt) InlineSize() int {
-	return 24
-}
-
 type Int64Struct struct {
 	_ struct{} `fidl2:"s,8,8"`
 	X int64
@@ -694,16 +394,6 @@ var _mInt64Struct = _bindings.CreateLazyMarshaler(Int64Struct{})
 
 func (msg *Int64Struct) Marshaler() _bindings.Marshaler {
 	return _mInt64Struct
-}
-
-// Implements Payload.
-func (_ *Int64Struct) InlineAlignment() int {
-	return 8
-}
-
-// Implements Payload.
-func (_ *Int64Struct) InlineSize() int {
-	return 8
 }
 
 type TestFuchsiaIoReadAtResponse struct {
@@ -718,16 +408,6 @@ func (msg *TestFuchsiaIoReadAtResponse) Marshaler() _bindings.Marshaler {
 	return _mTestFuchsiaIoReadAtResponse
 }
 
-// Implements Payload.
-func (_ *TestFuchsiaIoReadAtResponse) InlineAlignment() int {
-	return 8
-}
-
-// Implements Payload.
-func (_ *TestFuchsiaIoReadAtResponse) InlineSize() int {
-	return 24
-}
-
 type TestFuchsiaIoWriteAtRequest struct {
 	_      struct{} `fidl2:"s,24,8"`
 	Data   []uint8  `fidl:"8192" fidl2:"8192"`
@@ -738,16 +418,6 @@ var _mTestFuchsiaIoWriteAtRequest = _bindings.CreateLazyMarshaler(TestFuchsiaIoW
 
 func (msg *TestFuchsiaIoWriteAtRequest) Marshaler() _bindings.Marshaler {
 	return _mTestFuchsiaIoWriteAtRequest
-}
-
-// Implements Payload.
-func (_ *TestFuchsiaIoWriteAtRequest) InlineAlignment() int {
-	return 8
-}
-
-// Implements Payload.
-func (_ *TestFuchsiaIoWriteAtRequest) InlineSize() int {
-	return 24
 }
 
 type InterfaceConfig struct {
@@ -762,16 +432,6 @@ func (msg *InterfaceConfig) Marshaler() _bindings.Marshaler {
 	return _mInterfaceConfig
 }
 
-// Implements Payload.
-func (_ *InterfaceConfig) InlineAlignment() int {
-	return 8
-}
-
-// Implements Payload.
-func (_ *InterfaceConfig) InlineSize() int {
-	return 48
-}
-
 type TestAddEthernetDeviceRequest struct {
 	_               struct{} `fidl2:"s,72,8"`
 	TopologicalPath string
@@ -783,16 +443,6 @@ var _mTestAddEthernetDeviceRequest = _bindings.CreateLazyMarshaler(TestAddEthern
 
 func (msg *TestAddEthernetDeviceRequest) Marshaler() _bindings.Marshaler {
 	return _mTestAddEthernetDeviceRequest
-}
-
-// Implements Payload.
-func (_ *TestAddEthernetDeviceRequest) InlineAlignment() int {
-	return 8
-}
-
-// Implements Payload.
-func (_ *TestAddEthernetDeviceRequest) InlineSize() int {
-	return 72
 }
 
 type Union1Tag uint32
@@ -811,16 +461,6 @@ type Union1 struct {
 	B         TestSimple
 	C         *TestSimple
 	D         float32
-}
-
-// Implements Payload.
-func (_ *Union1) InlineAlignment() int {
-	return 8
-}
-
-// Implements Payload.
-func (_ *Union1) InlineSize() int {
-	return 16
 }
 
 func (u *Union1) Which() Union1Tag {
@@ -867,16 +507,6 @@ type SimpleUnion struct {
 	Str            string
 }
 
-// Implements Payload.
-func (_ *SimpleUnion) InlineAlignment() int {
-	return 8
-}
-
-// Implements Payload.
-func (_ *SimpleUnion) InlineSize() int {
-	return 24
-}
-
 func (u *SimpleUnion) Which() SimpleUnionTag {
 	return u.SimpleUnionTag
 }
@@ -920,16 +550,6 @@ type IpAddressConfig struct {
 	Dhcp                bool
 }
 
-// Implements Payload.
-func (_ *IpAddressConfig) InlineAlignment() int {
-	return 4
-}
-
-// Implements Payload.
-func (_ *IpAddressConfig) InlineSize() int {
-	return 28
-}
-
 func (u *IpAddressConfig) Which() IpAddressConfigTag {
 	return u.IpAddressConfigTag
 }
@@ -950,16 +570,6 @@ type SimpleTable struct {
 	XPresent bool
 	Y        int64 `fidl:"5" fidl2:"5"`
 	YPresent bool
-}
-
-// Implements Payload.
-func (_ *SimpleTable) InlineAlignment() int {
-	return 8
-}
-
-// Implements Payload.
-func (_ *SimpleTable) InlineSize() int {
-	return 16
 }
 
 func (u *SimpleTable) SetX(x int64) {
@@ -1016,16 +626,6 @@ type OlderSimpleTable struct {
 	XPresent bool
 }
 
-// Implements Payload.
-func (_ *OlderSimpleTable) InlineAlignment() int {
-	return 8
-}
-
-// Implements Payload.
-func (_ *OlderSimpleTable) InlineSize() int {
-	return 16
-}
-
 func (u *OlderSimpleTable) SetX(x int64) {
 	u.X = x
 	u.XPresent = true
@@ -1058,16 +658,6 @@ type NewerSimpleTable struct {
 	YPresent bool
 	Z        int64 `fidl:"6" fidl2:"6"`
 	ZPresent bool
-}
-
-// Implements Payload.
-func (_ *NewerSimpleTable) InlineAlignment() int {
-	return 8
-}
-
-// Implements Payload.
-func (_ *NewerSimpleTable) InlineSize() int {
-	return 16
 }
 
 func (u *NewerSimpleTable) SetX(x int64) {
@@ -1160,16 +750,6 @@ func (msg *test1EchoRequest) Marshaler() _bindings.Marshaler {
 	return _mtest1EchoRequest
 }
 
-// Implements Payload.
-func (_ *test1EchoRequest) InlineAlignment() int {
-	return 0
-}
-
-// Implements Payload.
-func (_ *test1EchoRequest) InlineSize() int {
-	return 16
-}
-
 type test1EchoResponse struct {
 	_   struct{} `fidl2:"s,16,0"`
 	Out *string
@@ -1179,16 +759,6 @@ var _mtest1EchoResponse = _bindings.CreateLazyMarshaler(test1EchoResponse{})
 
 func (msg *test1EchoResponse) Marshaler() _bindings.Marshaler {
 	return _mtest1EchoResponse
-}
-
-// Implements Payload.
-func (_ *test1EchoResponse) InlineAlignment() int {
-	return 0
-}
-
-// Implements Payload.
-func (_ *test1EchoResponse) InlineSize() int {
-	return 16
 }
 
 type test1SurpriseResponse struct {
@@ -1202,16 +772,6 @@ func (msg *test1SurpriseResponse) Marshaler() _bindings.Marshaler {
 	return _mtest1SurpriseResponse
 }
 
-// Implements Payload.
-func (_ *test1SurpriseResponse) InlineAlignment() int {
-	return 0
-}
-
-// Implements Payload.
-func (_ *test1SurpriseResponse) InlineSize() int {
-	return 16
-}
-
 type Test1Interface _bindings.ChannelProxy
 
 func (p *Test1Interface) Echo(in *string) (*string, error) {
@@ -1219,13 +779,13 @@ func (p *Test1Interface) Echo(in *string) (*string, error) {
 		In: in,
 	}
 	resp_ := &test1EchoResponse{}
-	err := ((*_bindings.ChannelProxy)(p)).Call(Test1EchoOrdinal, req_, resp_)
+	err := ((*_bindings.ChannelProxy)(p)).CallNew(Test1EchoOrdinal, req_, resp_)
 	return resp_.Out, err
 }
 
 func (p *Test1Interface) ExpectSurprise() (string, error) {
 	resp_ := &test1SurpriseResponse{}
-	err := ((*_bindings.ChannelProxy)(p)).Recv(Test1SurpriseOrdinal, resp_)
+	err := ((*_bindings.ChannelProxy)(p)).RecvNew(Test1SurpriseOrdinal, resp_)
 	return resp_.Foo, err
 }
 
@@ -1254,7 +814,7 @@ func (s *Test1Stub) DispatchNew(ord uint32, b_ []byte, h_ []_zx.Handle) (_bindin
 	switch ord {
 	case Test1EchoOrdinal:
 		in_ := test1EchoRequest{}
-		if err_ := _bindings.Unmarshal(b_, h_, &in_); err_ != nil {
+		if _, _, err_ := _bindings.UnmarshalNew(b_, h_, &in_); err_ != nil {
 			return nil, err_
 		}
 		out, err_ := s.Impl.Echo(in_.In)
@@ -1284,7 +844,7 @@ func (p *Test1EventProxy) Surprise(foo string) error {
 	event_ := &test1SurpriseResponse{
 		Foo: foo,
 	}
-	return ((*_bindings.ChannelProxy)(p)).Send(Test1SurpriseOrdinal, event_)
+	return ((*_bindings.ChannelProxy)(p)).SendNew(Test1SurpriseOrdinal, event_)
 }
 
 type EthernetDeviceInterface _bindings.ChannelProxy
