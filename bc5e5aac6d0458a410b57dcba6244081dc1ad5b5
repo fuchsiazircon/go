@@ -138,6 +138,30 @@
       "revId": "bc5e5aac6d0458a410b57dcba6244081dc1ad5b5",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "fa904980_2a536e4c",
+        "filename": "src/syscall/zx/zxwait/zxwait.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 155,
+      "author": {
+        "id": 18697
+      },
+      "writtenOn": "2019-05-23T22:26:13Z",
+      "side": 1,
+      "message": "Disregard, commented on the ancestor change which introduced this.",
+      "parentUuid": "2a62d335_90db5ce1",
+      "range": {
+        "startLine": 155,
+        "startChar": 0,
+        "endLine": 155,
+        "endChar": 27
+      },
+      "revId": "bc5e5aac6d0458a410b57dcba6244081dc1ad5b5",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
     }
   ]
 }
