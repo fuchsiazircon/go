@@ -40,7 +40,7 @@ func Wait(handle zx.Handle, signals zx.Signals, timeout zx.Time) (zx.Signals, er
 }
 
 //go:linkname gopark runtime.gopark
-func gopark(unlockf func(g uintptr, waiting *waitingG) bool, waitng *waitingG, reason string, traceEv byte, traceskip int)
+func gopark(unlockf func(g uintptr, waiting *waitingG) bool, waitng *waitingG, reason uint8, traceEv byte, traceskip int)
 
 //go:linkname goready runtime.goready
 func goready(g uintptr, traceskip int)
@@ -143,8 +143,9 @@ func (w *waiter) Wait(handle zx.Handle, signals zx.Signals) (zx.Signals, error) 
 		return 0, err
 	}
 
+	const waitReasonIOWait = 2
 	const traceEv = 24
-	gopark(w.unlockf, waiting, "zxwait", traceEv, 0)
+	gopark(w.unlockf, waiting, waitReasonIOWait, traceEv, 0)
 
 	obs := atomic.LoadUint32(&waiting.obs)
 
