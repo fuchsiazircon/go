@@ -1,0 +1,5 @@
+{
+    "program": {
+        "binary": "test/go_dispatch_test"
+    }
+}
