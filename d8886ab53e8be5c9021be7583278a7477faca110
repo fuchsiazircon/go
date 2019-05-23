@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "6ea7d76c_deedf5e0",
+        "filename": "src/syscall/zx/handle.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 132,
+      "author": {
+        "id": 9195
+      },
+      "writtenOn": "2019-05-23T22:42:46Z",
+      "side": 1,
+      "message": "This var should get initialized here.\n\nIf someone one day manages to make a go binary that does not include zxwait (unlikely atm, due to dependency cycles with runtime init and fdio), then this would end up being a nil function invocation.\n\nWe should also document that this is only for use by zxwait, otherwise I would expect anyone who overrides the value to have to do:\n\nfor{\noldwaitfn \u003d atomic.load(waitfn)\nnewwaitfn \u003d func(...) {\n...\noldwaitfn(...)\n}\nif atomic.cas(waitfn, oldwaitfn, newwaitfn) {\n  break\n}\n}\n\napologies for the loosey pseudo code",
+      "range": {
+        "startLine": 132,
+        "startChar": 0,
+        "endLine": 132,
+        "endChar": 30
+      },
+      "revId": "d8886ab53e8be5c9021be7583278a7477faca110",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    }
+  ]
+}

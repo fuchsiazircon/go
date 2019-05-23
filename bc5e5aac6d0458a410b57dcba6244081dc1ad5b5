@@ -49,6 +49,30 @@
     },
     {
       "key": {
+        "uuid": "b8fbd366_5becc457",
+        "filename": "src/syscall/zx/zxwait/zxwait.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 74,
+      "author": {
+        "id": 9195
+      },
+      "writtenOn": "2019-05-23T22:42:46Z",
+      "side": 1,
+      "message": "It is a relatively common go convention that \"mu sync.Mutex\" above fields indicates that all fields below are guarded by that mutex",
+      "parentUuid": "652ae55d_3b5cc85a",
+      "range": {
+        "startLine": 74,
+        "startChar": 0,
+        "endLine": 74,
+        "endChar": 17
+      },
+      "revId": "bc5e5aac6d0458a410b57dcba6244081dc1ad5b5",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "9a32c6d0_8f685dc8",
         "filename": "src/syscall/zx/zxwait/zxwait.go",
         "patchSetId": 1
