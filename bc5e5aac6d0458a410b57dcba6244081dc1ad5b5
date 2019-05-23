@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "0b10534f_af7bf23b",
+        "filename": "src/syscall/zx/zxwait/zxwait.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 74,
+      "author": {
+        "id": 30935
+      },
+      "writtenOn": "2019-05-23T22:38:00Z",
+      "side": 1,
+      "message": "Done in a new CL.",
+      "parentUuid": "652ae55d_3b5cc85a",
+      "range": {
+        "startLine": 74,
+        "startChar": 0,
+        "endLine": 74,
+        "endChar": 17
+      },
+      "revId": "bc5e5aac6d0458a410b57dcba6244081dc1ad5b5",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "9a32c6d0_8f685dc8",
         "filename": "src/syscall/zx/zxwait/zxwait.go",
         "patchSetId": 1
@@ -48,6 +72,30 @@
     },
     {
       "key": {
+        "uuid": "c0288f28_75510022",
+        "filename": "src/syscall/zx/zxwait/zxwait.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 83,
+      "author": {
+        "id": 30935
+      },
+      "writtenOn": "2019-05-23T22:38:00Z",
+      "side": 1,
+      "message": "Seems like overengineering to do this now.",
+      "parentUuid": "9a32c6d0_8f685dc8",
+      "range": {
+        "startLine": 83,
+        "startChar": 0,
+        "endLine": 83,
+        "endChar": 35
+      },
+      "revId": "bc5e5aac6d0458a410b57dcba6244081dc1ad5b5",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "ae8ac79a_799de76d",
         "filename": "src/syscall/zx/zxwait/zxwait.go",
         "patchSetId": 1
@@ -68,6 +116,30 @@
       "revId": "bc5e5aac6d0458a410b57dcba6244081dc1ad5b5",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ed3564bd_9ba4c80c",
+        "filename": "src/syscall/zx/zxwait/zxwait.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 107,
+      "author": {
+        "id": 30935
+      },
+      "writtenOn": "2019-05-23T22:38:00Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ae8ac79a_799de76d",
+      "range": {
+        "startLine": 107,
+        "startChar": 0,
+        "endLine": 107,
+        "endChar": 33
+      },
+      "revId": "bc5e5aac6d0458a410b57dcba6244081dc1ad5b5",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
     },
     {
       "key": {
@@ -152,6 +224,30 @@
       "writtenOn": "2019-05-23T22:26:13Z",
       "side": 1,
       "message": "Disregard, commented on the ancestor change which introduced this.",
+      "parentUuid": "2a62d335_90db5ce1",
+      "range": {
+        "startLine": 155,
+        "startChar": 0,
+        "endLine": 155,
+        "endChar": 27
+      },
+      "revId": "bc5e5aac6d0458a410b57dcba6244081dc1ad5b5",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "16b0d8b7_b153b389",
+        "filename": "src/syscall/zx/zxwait/zxwait.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 155,
+      "author": {
+        "id": 30935
+      },
+      "writtenOn": "2019-05-23T22:38:00Z",
+      "side": 1,
+      "message": "Done in another CL.",
       "parentUuid": "2a62d335_90db5ce1",
       "range": {
         "startLine": 155,
