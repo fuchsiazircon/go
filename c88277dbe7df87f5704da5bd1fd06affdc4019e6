@@ -22,6 +22,30 @@
       "revId": "c88277dbe7df87f5704da5bd1fd06affdc4019e6",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e988144b_50d28122",
+        "filename": "src/syscall/zx/zxwait/zxwait.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 150,
+      "author": {
+        "id": 30935
+      },
+      "writtenOn": "2019-05-23T22:57:50Z",
+      "side": 1,
+      "message": "I can\u0027t conceive of an ordering that would cause this to do the wrong thing. waitingG.parked is only mutated elsewhere while this goroutine is in gopark. So this write could really be anywhere (as long as it\u0027s before the \"freeing\" below).",
+      "parentUuid": "74d33184_6d65d5ac",
+      "range": {
+        "startLine": 150,
+        "startChar": 0,
+        "endLine": 150,
+        "endChar": 19
+      },
+      "revId": "c88277dbe7df87f5704da5bd1fd06affdc4019e6",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
     }
   ]
 }
