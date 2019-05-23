@@ -129,11 +129,14 @@ func (e *Event) Duplicate(rights Rights) (Event, error) {
 	return Event(h), nil
 }
 
+var WaiterCloseFn func(Handle)
+
 func (h *Handle) Close() error {
 	if handle := Handle(atomic.SwapUint32((*uint32)(h), uint32(HandleInvalid))); handle != HandleInvalid {
 		if status := Sys_handle_close(handle); status != ErrOk {
 			return &Error{Status: status, Text: "zx.Handle.Close"}
 		}
+		WaiterCloseFn(handle)
 	}
 	return nil
 }

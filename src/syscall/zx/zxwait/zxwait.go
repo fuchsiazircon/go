@@ -58,7 +58,8 @@ type waitingG struct {
 	parked uintptr
 	g      uintptr
 
-	obs zx.Signals
+	handle zx.Handle
+	obs    zx.Signals
 }
 
 // A waiter is a zircon port that parks goroutines waiting on signals.
@@ -74,45 +75,59 @@ type waiter struct {
 	all  []*waitingG
 }
 
-func newWaiter() *waiter {
+func init() {
 	port, err := zx.NewPort(0)
 	if err != nil {
 		panic(err) // misuse of system call, no useful recovery
 	}
-	w := &waiter{
-		port: port,
-	}
-	go w.dequeue()
-	return w
+	sysWaiter = &waiter{port: port}
+	zx.WaiterCloseFn = sysWaiter.Close
 }
 
 var sysWaiterOnce sync.Once
 var sysWaiter *waiter
 
 func sysWaiterInit() {
-	sysWaiter = newWaiter()
+	go sysWaiter.dequeue()
 }
 
 // dequeue is a dedicated goroutine to waiting on the waiter's port.
 func (w *waiter) dequeue() {
 	var pkt zx.Packet
 	for {
-		err := w.port.Wait(&pkt, zx.TimensecInfinite)
-		if err != nil {
+		if err := w.port.Wait(&pkt, zx.TimensecInfinite); err != nil {
 			panic(err)
 		}
 
 		w.mu.Lock()
 		waiting := w.all[pkt.Hdr.Key]
+		handle := waiting.handle
+		waiting.handle = zx.HandleInvalid
 		w.mu.Unlock()
 
-		obs := pkt.Signal().Observed
-
-		atomic.StoreUint32((*uint32)(&waiting.obs), uint32(obs))
-		if running := atomic.CompareAndSwapUintptr(&waiting.parked, 0, 1); !running {
-			goready(atomic.LoadUintptr(&waiting.g), 0)
+		if handle != zx.HandleInvalid {
+			waiting.wakeup(pkt.Signal().Observed)
 		}
 	}
+}
+
+func (waiting *waitingG) wakeup(obs zx.Signals) {
+	waiting.obs = obs
+
+	if running := atomic.CompareAndSwapUintptr(&waiting.parked, 0, 1); !running {
+		goready(atomic.LoadUintptr(&waiting.g), 0)
+	}
+}
+
+func (w *waiter) Close(handle zx.Handle) {
+	w.mu.Lock()
+	for _, waiting := range w.all {
+		if waiting.handle == handle {
+			waiting.handle = zx.HandleInvalid
+			waiting.wakeup(zx.SignalHandleClosed)
+		}
+	}
+	w.mu.Unlock()
 }
 
 // Wait waits for signals on handle.
@@ -131,6 +146,7 @@ func (w *waiter) Wait(handle zx.Handle, signals zx.Signals) (zx.Signals, error) 
 		waiting = w.free[len(w.free)-1]
 		w.free = w.free[:len(w.free)-1]
 	}
+	waiting.handle = handle
 	w.mu.Unlock()
 
 	if err := w.port.WaitAsync(handle, waiting.key, signals, zx.PortWaitAsyncOnce); err != nil {
@@ -141,7 +157,7 @@ func (w *waiter) Wait(handle zx.Handle, signals zx.Signals) (zx.Signals, error) 
 	const traceEv = 24
 	gopark(w.unlockf, waiting, waitReasonIOWait, traceEv, 0)
 
-	obs := atomic.LoadUint32((*uint32)(&waiting.obs))
+	obs := waiting.obs
 
 	waiting.parked = 0
 
@@ -149,7 +165,12 @@ func (w *waiter) Wait(handle zx.Handle, signals zx.Signals) (zx.Signals, error) 
 	w.free = append(w.free, waiting)
 	w.mu.Unlock()
 
-	return zx.Signals(obs), nil
+	var err error
+	if obs == zx.SignalHandleClosed {
+		err = &zx.Error{Status: zx.ErrCanceled, Text: "zxwait.Wait"}
+	}
+
+	return obs, err
 }
 
 // unlockf is passed as a callback to gopark.
