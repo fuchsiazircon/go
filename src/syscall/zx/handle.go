@@ -83,10 +83,7 @@ func (s *Socket) Accept(h *Handle) error {
 }
 
 func (s *Socket) Close() error {
-	h := Handle(*s)
-	err := h.Close()
-	*s = Socket(HandleInvalid)
-	return err
+	return s.Handle().Close()
 }
 
 func (s *Socket) Shutdown(flags uint32) error {
@@ -120,10 +117,7 @@ func (e *Event) Handle() *Handle {
 }
 
 func (e *Event) Close() error {
-	h := Handle(*e)
-	err := h.Close()
-	*e = Event(HandleInvalid)
-	return err
+	return e.Handle().Close()
 }
 
 func (e *Event) Duplicate(rights Rights) (Event, error) {
@@ -226,10 +220,7 @@ func (c *Channel) Handle() *Handle {
 }
 
 func (c *Channel) Close() error {
-	h := Handle(*c)
-	err := h.Close()
-	*c = Channel(HandleInvalid)
-	return err
+	return c.Handle().Close()
 }
 
 func handlePtr(data []Handle) *Handle {
@@ -341,10 +332,7 @@ func (p *Port) Handle() *Handle {
 }
 
 func (p *Port) Close() error {
-	h := Handle(*p)
-	err := h.Close()
-	*p = Port(HandleInvalid)
-	return err
+	return p.Handle().Close()
 }
 
 // Queue a PortPacket, which may have a varying size.
@@ -437,10 +425,7 @@ func (vmo *VMO) OpRange(op uint32, offset, size uint64, b []byte) error {
 }
 
 func (vmo *VMO) Close() error {
-	h := Handle(*vmo)
-	err := h.Close()
-	*vmo = VMO(HandleInvalid)
-	return err
+	return vmo.Handle().Close()
 }
 
 func NewVMO(size uint64, options VMOOption) (VMO, error) {
@@ -521,10 +506,7 @@ func (l Log) Read(b []byte) (int, error) {
 }
 
 func (l *Log) Close() error {
-	h := Handle(*l)
-	err := h.Close()
-	*l = Log(HandleInvalid)
-	return err
+	return l.Handle().Close()
 }
 
 func RandRead(b []byte) {
