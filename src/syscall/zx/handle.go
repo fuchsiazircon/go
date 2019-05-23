@@ -129,11 +129,19 @@ func (e *Event) Duplicate(rights Rights) (Event, error) {
 	return Event(h), nil
 }
 
+var zxwaitCloseFn = func(Handle) {}
+
+// SetZXWaitCloseFn is used by package zxwait to avoid a circular dependency.
+func SetZXWaitCloseFn(fn func(Handle)) {
+	zxwaitCloseFn = fn
+}
+
 func (h *Handle) Close() error {
 	if handle := Handle(atomic.SwapUint32((*uint32)(h), uint32(HandleInvalid))); handle != HandleInvalid {
 		if status := Sys_handle_close(handle); status != ErrOk {
 			return &Error{Status: status, Text: "zx.Handle.Close"}
 		}
+		zxwaitCloseFn(handle)
 	}
 	return nil
 }
