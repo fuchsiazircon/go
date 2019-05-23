@@ -1,0 +1,13 @@
+{
+    "program": {
+        "binary": "test/go_pprof_test"
+    },
+    "sandbox": {
+        "features": [
+            "system-temp"
+        ],
+        "services": [
+            "fuchsia.process.Launcher"
+        ]
+    }
+}

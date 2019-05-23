@@ -1,0 +1,20 @@
+{
+    "program": {
+        "binary": "test/go_os_test"
+    },
+    "sandbox": {
+        "boot": [
+            "bin",
+            "lib"
+        ],
+        "dev": [
+            "null"
+        ],
+        "features": [
+            "system-temp"
+        ],
+        "services": [
+            "fuchsia.process.Launcher"
+        ]
+    }
+}
