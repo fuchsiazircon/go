@@ -94,6 +94,30 @@
     },
     {
       "key": {
+        "uuid": "3fb2d19e_5419d6dd",
+        "filename": "src/syscall/zx/zxwait/zxwait.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 116,
+      "author": {
+        "id": 18697
+      },
+      "writtenOn": "2019-05-23T22:11:50Z",
+      "side": 1,
+      "message": "Oops, sorry, we\u0027re racing with unlockf. Disregard this.",
+      "parentUuid": "3d368cac_815e35d9",
+      "range": {
+        "startLine": 116,
+        "startChar": 15,
+        "endLine": 116,
+        "endChar": 66
+      },
+      "revId": "bc5e5aac6d0458a410b57dcba6244081dc1ad5b5",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "2a62d335_90db5ce1",
         "filename": "src/syscall/zx/zxwait/zxwait.go",
         "patchSetId": 1
