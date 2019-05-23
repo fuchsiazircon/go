@@ -130,9 +130,10 @@ func (e *Event) Duplicate(rights Rights) (Event, error) {
 }
 
 func (h *Handle) Close() error {
-	handle := Handle(atomic.SwapUint32((*uint32)(h), uint32(HandleInvalid)))
-	if status := Sys_handle_close(handle); status != ErrOk {
-		return &Error{Status: status, Text: "zx.Handle.Close"}
+	if handle := Handle(atomic.SwapUint32((*uint32)(h), uint32(HandleInvalid))); handle != HandleInvalid {
+		if status := Sys_handle_close(handle); status != ErrOk {
+			return &Error{Status: status, Text: "zx.Handle.Close"}
+		}
 	}
 	return nil
 }
