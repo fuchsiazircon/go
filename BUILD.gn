@@ -7,6 +7,7 @@ import("//build/config/sysroot.gni")
 import("//build/go/go_test.gni")
 import("//build/host.gni")
 import("//build/package.gni")
+import("//build/test/test_package.gni")
 import("//build/fidl/fidl.gni")
 
 if (current_toolchain == target_toolchain) {
@@ -107,15 +108,13 @@ go_test("go_pprof_test") {
   skip_vet = true
 }
 
-package("go_stdlib_tests") {
-  testonly = true
-
+test_package("go_stdlib_tests") {
   deps = [
     ":go_dispatch_test",
-    ":go_os_test",
     ":go_net_test",
-    ":go_zxwait_test",
+    ":go_os_test",
     ":go_pprof_test",
+    ":go_zxwait_test",
   ]
 
   tests = [
@@ -129,17 +128,15 @@ package("go_stdlib_tests") {
       name = "go_os_test"
     },
     {
-      name = "go_zxwait_test"
+      name = "go_pprof_test"
     },
     {
-      name = "go_pprof_test"
+      name = "go_zxwait_test"
     },
   ]
 }
 
-package("go_fidl_tests") {
-  testonly = true
-
+unittest_package("go_fidl_tests") {
   deps = [
     ":go_fidl_test",
   ]
