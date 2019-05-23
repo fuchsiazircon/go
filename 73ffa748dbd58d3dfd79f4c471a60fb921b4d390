@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "9d7569a1_1d359a90",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 30935
+      },
+      "writtenOn": "2019-05-23T01:13:01Z",
+      "side": 1,
+      "message": "Promoting",
+      "range": {
+        "startLine": 11,
+        "startChar": 2,
+        "endLine": 11,
+        "endChar": 11
+      },
+      "revId": "73ffa748dbd58d3dfd79f4c471a60fb921b4d390",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "13378467_c2379dcf",
+        "filename": "src/syscall/zx/fidl/encoding_new.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 386,
+      "author": {
+        "id": 30935
+      },
+      "writtenOn": "2019-05-23T01:13:01Z",
+      "side": 1,
+      "message": "type",
+      "range": {
+        "startLine": 386,
+        "startChar": 33,
+        "endLine": 386,
+        "endChar": 38
+      },
+      "revId": "73ffa748dbd58d3dfd79f4c471a60fb921b4d390",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    }
+  ]
+}
