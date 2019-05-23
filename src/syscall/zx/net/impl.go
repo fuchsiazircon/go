@@ -462,10 +462,6 @@ type ConnectivityStub struct {
 	Impl Connectivity
 }
 
-func (s *ConnectivityStub) Dispatch(ord uint32, b_ []byte, h_ []_zx.Handle) (_bindings.Payload, error) {
-	return s.DispatchNew(ord, b_, h_)
-}
-
 func (s *ConnectivityStub) DispatchNew(ord uint32, b_ []byte, h_ []_zx.Handle) (_bindings.Message, error) {
 	switch ord {
 	}
@@ -601,10 +597,6 @@ const NameLookupName = "fuchsia.net.NameLookup"
 
 type NameLookupStub struct {
 	Impl NameLookup
-}
-
-func (s *NameLookupStub) Dispatch(ord uint32, b_ []byte, h_ []_zx.Handle) (_bindings.Payload, error) {
-	return s.DispatchNew(ord, b_, h_)
 }
 
 func (s *NameLookupStub) DispatchNew(ord uint32, b_ []byte, h_ []_zx.Handle) (_bindings.Message, error) {
@@ -763,10 +755,6 @@ const SocketProviderName = "fuchsia.net.SocketProvider"
 
 type SocketProviderStub struct {
 	Impl SocketProvider
-}
-
-func (s *SocketProviderStub) Dispatch(ord uint32, b_ []byte, h_ []_zx.Handle) (_bindings.Payload, error) {
-	return s.DispatchNew(ord, b_, h_)
 }
 
 func (s *SocketProviderStub) DispatchNew(ord uint32, b_ []byte, h_ []_zx.Handle) (_bindings.Message, error) {
@@ -1164,10 +1152,6 @@ type SocketControlTransitionalBase struct{}
 
 type SocketControlStub struct {
 	Impl SocketControl
-}
-
-func (s *SocketControlStub) Dispatch(ord uint32, b_ []byte, h_ []_zx.Handle) (_bindings.Payload, error) {
-	return s.DispatchNew(ord, b_, h_)
 }
 
 func (s *SocketControlStub) DispatchNew(ord uint32, b_ []byte, h_ []_zx.Handle) (_bindings.Message, error) {

@@ -51,7 +51,7 @@ func CreateLazyMarshaler(sample interface{}) Marshaler {
 }
 
 type lazyMarshaler struct {
-	once sync.Once
+	once     sync.Once
 	sample   interface{}
 	delegate Marshaler
 }
@@ -79,12 +79,7 @@ func (m *lazyMarshaler) unmarshal(in *decoder, v reflect.Value) error {
 }
 
 // Marshal marshals (or encodes) a message into the data and handles slices.
-func Marshal(s Payload, data []byte, handles []zx.Handle) (int, int, error) {
-	return MarshalNew(s.(Message), data, handles)
-}
-
-// TODO(pascallouis): promote to being The Marshal.
-func MarshalNew(message Message, data []byte, handles []zx.Handle) (int, int, error) {
+func Marshal(message Message, data []byte, handles []zx.Handle) (int, int, error) {
 	// By construction, we know that message is a pointer to a struct since
 	// we only generate pointer receiver methods for top-level messages.
 	// Should one implement the interface differently, and call into this
@@ -107,13 +102,7 @@ func MarshalNew(message Message, data []byte, handles []zx.Handle) (int, int, er
 
 // Unmarshal unmarshals (or decodes) into message using the data and handles
 // slices.
-func Unmarshal(data []byte, handles []zx.Handle, s Payload) error {
-	_, _, err := UnmarshalNew(data, handles, s.(Message))
-	return err
-}
-
-// TODO(pascallouis): promote to being The Unmarshal.
-func UnmarshalNew(data []byte, handles []zx.Handle, message Message) (int, int, error) {
+func Unmarshal(data []byte, handles []zx.Handle, message Message) (int, int, error) {
 	// By construction, we know that message is a pointer to a struct since
 	// we only generate pointer receiver methods for top-level messages.
 	// Should one implement the interface differently, and call into this
@@ -394,9 +383,8 @@ func createOptMarshalerForField(typ reflect.Type, bounds bounds) (Marshaler, err
 	}
 }
 
+// Message is implemented by any value that represents a FIDL message.
 type Message interface {
-	Payload // TODO(pascallouis): remove
-
 	Marshaler() Marshaler
 }
 

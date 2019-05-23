@@ -26,16 +26,6 @@ func (msg *TestXUnionInTable) Marshaler() _bindings.Marshaler {
 	return _mTestXUnionInTable
 }
 
-// Implements Payload.
-func (_ *TestXUnionInTable) InlineAlignment() int {
-	return 8
-}
-
-// Implements Payload.
-func (_ *TestXUnionInTable) InlineSize() int {
-	return 16
-}
-
 type InterfaceConfig struct {
 	_               struct{} `fidl2:"s,48,8"`
 	Name            string
@@ -46,16 +36,6 @@ var _mInterfaceConfig = _bindings.CreateLazyMarshaler(InterfaceConfig{})
 
 func (msg *InterfaceConfig) Marshaler() _bindings.Marshaler {
 	return _mInterfaceConfig
-}
-
-// Implements Payload.
-func (_ *InterfaceConfig) InlineAlignment() int {
-	return 8
-}
-
-// Implements Payload.
-func (_ *InterfaceConfig) InlineSize() int {
-	return 48
 }
 
 type TestAddEthernetDeviceRequest struct {
@@ -69,16 +49,6 @@ var _mTestAddEthernetDeviceRequest = _bindings.CreateLazyMarshaler(TestAddEthern
 
 func (msg *TestAddEthernetDeviceRequest) Marshaler() _bindings.Marshaler {
 	return _mTestAddEthernetDeviceRequest
-}
-
-// Implements Payload.
-func (_ *TestAddEthernetDeviceRequest) InlineAlignment() int {
-	return 8
-}
-
-// Implements Payload.
-func (_ *TestAddEthernetDeviceRequest) InlineSize() int {
-	return 72
 }
 
 type NodeAttributes struct {
@@ -98,16 +68,6 @@ func (msg *NodeAttributes) Marshaler() _bindings.Marshaler {
 	return _mNodeAttributes
 }
 
-// Implements Payload.
-func (_ *NodeAttributes) InlineAlignment() int {
-	return 8
-}
-
-// Implements Payload.
-func (_ *NodeAttributes) InlineSize() int {
-	return 56
-}
-
 type FileGetAttrResponse struct {
 	_          struct{} `fidl2:"s,64,8"`
 	S          int32
@@ -120,16 +80,6 @@ func (msg *FileGetAttrResponse) Marshaler() _bindings.Marshaler {
 	return _mFileGetAttrResponse
 }
 
-// Implements Payload.
-func (_ *FileGetAttrResponse) InlineAlignment() int {
-	return 8
-}
-
-// Implements Payload.
-func (_ *FileGetAttrResponse) InlineSize() int {
-	return 64
-}
-
 type StructOfSimpleTable struct {
 	_     struct{} `fidl2:"s,16,8"`
 	Table SimpleTable
@@ -139,16 +89,6 @@ var _mStructOfSimpleTable = _bindings.CreateLazyMarshaler(StructOfSimpleTable{})
 
 func (msg *StructOfSimpleTable) Marshaler() _bindings.Marshaler {
 	return _mStructOfSimpleTable
-}
-
-// Implements Payload.
-func (_ *StructOfSimpleTable) InlineAlignment() int {
-	return 8
-}
-
-// Implements Payload.
-func (_ *StructOfSimpleTable) InlineSize() int {
-	return 16
 }
 
 type SimpleTableThenUint64 struct {
@@ -163,16 +103,6 @@ func (msg *SimpleTableThenUint64) Marshaler() _bindings.Marshaler {
 	return _mSimpleTableThenUint64
 }
 
-// Implements Payload.
-func (_ *SimpleTableThenUint64) InlineAlignment() int {
-	return 8
-}
-
-// Implements Payload.
-func (_ *SimpleTableThenUint64) InlineSize() int {
-	return 24
-}
-
 type StructOfTableWithStringAndVector struct {
 	_     struct{} `fidl2:"s,16,8"`
 	Table TableWithStringAndVector
@@ -184,16 +114,6 @@ func (msg *StructOfTableWithStringAndVector) Marshaler() _bindings.Marshaler {
 	return _mStructOfTableWithStringAndVector
 }
 
-// Implements Payload.
-func (_ *StructOfTableWithStringAndVector) InlineAlignment() int {
-	return 8
-}
-
-// Implements Payload.
-func (_ *StructOfTableWithStringAndVector) InlineSize() int {
-	return 16
-}
-
 type Int64Struct struct {
 	_ struct{} `fidl2:"s,8,8"`
 	X int64
@@ -203,16 +123,6 @@ var _mInt64Struct = _bindings.CreateLazyMarshaler(Int64Struct{})
 
 func (msg *Int64Struct) Marshaler() _bindings.Marshaler {
 	return _mInt64Struct
-}
-
-// Implements Payload.
-func (_ *Int64Struct) InlineAlignment() int {
-	return 8
-}
-
-// Implements Payload.
-func (_ *Int64Struct) InlineSize() int {
-	return 8
 }
 
 type TestInlineXUnionInStruct struct {
@@ -228,16 +138,6 @@ func (msg *TestInlineXUnionInStruct) Marshaler() _bindings.Marshaler {
 	return _mTestInlineXUnionInStruct
 }
 
-// Implements Payload.
-func (_ *TestInlineXUnionInStruct) InlineAlignment() int {
-	return 8
-}
-
-// Implements Payload.
-func (_ *TestInlineXUnionInStruct) InlineSize() int {
-	return 56
-}
-
 type TestOptionalXUnionInStruct struct {
 	_      struct{} `fidl2:"s,56,8"`
 	Before string
@@ -251,16 +151,6 @@ func (msg *TestOptionalXUnionInStruct) Marshaler() _bindings.Marshaler {
 	return _mTestOptionalXUnionInStruct
 }
 
-// Implements Payload.
-func (_ *TestOptionalXUnionInStruct) InlineAlignment() int {
-	return 8
-}
-
-// Implements Payload.
-func (_ *TestOptionalXUnionInStruct) InlineSize() int {
-	return 56
-}
-
 type EmptyStruct struct {
 	_ struct{} `fidl2:"s,1,1"`
 }
@@ -269,16 +159,6 @@ var _mEmptyStruct = _bindings.CreateLazyMarshaler(EmptyStruct{})
 
 func (msg *EmptyStruct) Marshaler() _bindings.Marshaler {
 	return _mEmptyStruct
-}
-
-// Implements Payload.
-func (_ *EmptyStruct) InlineAlignment() int {
-	return 1
-}
-
-// Implements Payload.
-func (_ *EmptyStruct) InlineSize() int {
-	return 1
 }
 
 type EmptyStructSandwich struct {
@@ -292,16 +172,6 @@ var _mEmptyStructSandwich = _bindings.CreateLazyMarshaler(EmptyStructSandwich{})
 
 func (msg *EmptyStructSandwich) Marshaler() _bindings.Marshaler {
 	return _mEmptyStructSandwich
-}
-
-// Implements Payload.
-func (_ *EmptyStructSandwich) InlineAlignment() int {
-	return 8
-}
-
-// Implements Payload.
-func (_ *EmptyStructSandwich) InlineSize() int {
-	return 40
 }
 
 type Uint8Uint16Uint32Uint64 struct {
@@ -318,16 +188,6 @@ func (msg *Uint8Uint16Uint32Uint64) Marshaler() _bindings.Marshaler {
 	return _mUint8Uint16Uint32Uint64
 }
 
-// Implements Payload.
-func (_ *Uint8Uint16Uint32Uint64) InlineAlignment() int {
-	return 8
-}
-
-// Implements Payload.
-func (_ *Uint8Uint16Uint32Uint64) InlineSize() int {
-	return 16
-}
-
 type Uint64Uint32Uint16Uint8 struct {
 	_  struct{} `fidl2:"s,16,8"`
 	F1 uint64
@@ -342,16 +202,6 @@ func (msg *Uint64Uint32Uint16Uint8) Marshaler() _bindings.Marshaler {
 	return _mUint64Uint32Uint16Uint8
 }
 
-// Implements Payload.
-func (_ *Uint64Uint32Uint16Uint8) InlineAlignment() int {
-	return 8
-}
-
-// Implements Payload.
-func (_ *Uint64Uint32Uint16Uint8) InlineSize() int {
-	return 16
-}
-
 type IpAddressConfigTag uint32
 
 const (
@@ -364,16 +214,6 @@ type IpAddressConfig struct {
 	IpAddressConfigTag  `fidl:"tag" fidl2:"u,28,4"`
 	PaddingSize24Align4 [6]uint32
 	Dhcp                bool
-}
-
-// Implements Payload.
-func (_ *IpAddressConfig) InlineAlignment() int {
-	return 4
-}
-
-// Implements Payload.
-func (_ *IpAddressConfig) InlineSize() int {
-	return 28
 }
 
 func (u *IpAddressConfig) Which() IpAddressConfigTag {
@@ -408,16 +248,6 @@ type SimpleUnion struct {
 	S              Int64Struct
 	Os             *Int64Struct
 	Str            string
-}
-
-// Implements Payload.
-func (_ *SimpleUnion) InlineAlignment() int {
-	return 8
-}
-
-// Implements Payload.
-func (_ *SimpleUnion) InlineSize() int {
-	return 24
 }
 
 func (u *SimpleUnion) Which() SimpleUnionTag {
@@ -464,16 +294,6 @@ type SampleXUnion struct {
 	St              SimpleTable `fidl:"35514581" fidl2:"35514581"`
 }
 
-// Implements Payload.
-func (_ *SampleXUnion) InlineAlignment() int {
-	return 8
-}
-
-// Implements Payload.
-func (_ *SampleXUnion) InlineSize() int {
-	return 24
-}
-
 func (_m *SampleXUnion) Which() SampleXUnionTag {
 	return _m.SampleXUnionTag
 }
@@ -501,16 +321,6 @@ type XUnionInTable struct {
 	XuPresent     bool
 	After         string `fidl:",3" fidl2:"3,"`
 	AfterPresent  bool
-}
-
-// Implements Payload.
-func (_ *XUnionInTable) InlineAlignment() int {
-	return 8
-}
-
-// Implements Payload.
-func (_ *XUnionInTable) InlineSize() int {
-	return 16
 }
 
 func (u *XUnionInTable) SetBefore(before string) {
@@ -593,16 +403,6 @@ type SimpleTable struct {
 	YPresent bool
 }
 
-// Implements Payload.
-func (_ *SimpleTable) InlineAlignment() int {
-	return 8
-}
-
-// Implements Payload.
-func (_ *SimpleTable) InlineSize() int {
-	return 16
-}
-
 func (u *SimpleTable) SetX(x int64) {
 	u.X = x
 	u.XPresent = true
@@ -659,16 +459,6 @@ type TableWithStringAndVector struct {
 	BarPresent bool
 	Baz        []uint8 `fidl:",3" fidl2:"3,"`
 	BazPresent bool
-}
-
-// Implements Payload.
-func (_ *TableWithStringAndVector) InlineAlignment() int {
-	return 8
-}
-
-// Implements Payload.
-func (_ *TableWithStringAndVector) InlineSize() int {
-	return 16
 }
 
 func (u *TableWithStringAndVector) SetFoo(foo string) {
@@ -759,10 +549,6 @@ func NewEthernetDeviceInterfaceRequest() (EthernetDeviceInterfaceRequest, *Ether
 
 type EthernetDeviceStub struct {
 	Impl EthernetDevice
-}
-
-func (s *EthernetDeviceStub) Dispatch(ord uint32, b_ []byte, h_ []_zx.Handle) (_bindings.Payload, error) {
-	return s.DispatchNew(ord, b_, h_)
 }
 
 func (s *EthernetDeviceStub) DispatchNew(ord uint32, b_ []byte, h_ []_zx.Handle) (_bindings.Message, error) {
