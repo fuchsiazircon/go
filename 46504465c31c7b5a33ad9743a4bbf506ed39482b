@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "3f862989_8684b1d9",
+        "filename": "src/syscall/zx/zxwait/zxwait.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 148,
+      "author": {
+        "id": 30867
+      },
+      "writtenOn": "2019-05-23T22:37:42Z",
+      "side": 1,
+      "message": "Please use an atomic store here, it\u0027s not necessarily defined when or if waiting.parked can be observed in dequeue otherwise.",
+      "range": {
+        "startLine": 148,
+        "startChar": 1,
+        "endLine": 148,
+        "endChar": 19
+      },
+      "revId": "46504465c31c7b5a33ad9743a4bbf506ed39482b",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    }
+  ]
+}
