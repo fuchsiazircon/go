@@ -73,6 +73,30 @@
     },
     {
       "key": {
+        "uuid": "0afae2ff_2832c431",
+        "filename": "src/syscall/zx/zxwait/zxwait.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 74,
+      "author": {
+        "id": 30935
+      },
+      "writtenOn": "2019-05-23T22:49:02Z",
+      "side": 1,
+      "message": "Moot. I did this in a separate CL.",
+      "parentUuid": "b8fbd366_5becc457",
+      "range": {
+        "startLine": 74,
+        "startChar": 0,
+        "endLine": 74,
+        "endChar": 17
+      },
+      "revId": "bc5e5aac6d0458a410b57dcba6244081dc1ad5b5",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "9a32c6d0_8f685dc8",
         "filename": "src/syscall/zx/zxwait/zxwait.go",
         "patchSetId": 1

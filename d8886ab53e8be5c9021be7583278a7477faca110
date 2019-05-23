@@ -22,6 +22,30 @@
       "revId": "d8886ab53e8be5c9021be7583278a7477faca110",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f52c2fbe_ff81db71",
+        "filename": "src/syscall/zx/handle.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 132,
+      "author": {
+        "id": 30935
+      },
+      "writtenOn": "2019-05-23T22:49:02Z",
+      "side": 1,
+      "message": "Great point. Done.",
+      "parentUuid": "6ea7d76c_deedf5e0",
+      "range": {
+        "startLine": 132,
+        "startChar": 0,
+        "endLine": 132,
+        "endChar": 30
+      },
+      "revId": "d8886ab53e8be5c9021be7583278a7477faca110",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
     }
   ]
 }
