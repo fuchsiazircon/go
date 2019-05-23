@@ -165,7 +165,7 @@ func (b *Binding) dispatch() (shouldWait bool, err error) {
 	if p == nil {
 		return false, nil
 	}
-	cnb, cnh, err := marshalHeaderThenMessage(&header, p, respb, resph)
+	cnb, cnh, err := MarshalHeaderThenMessage(&header, p, respb, resph)
 	if err != nil {
 		return false, err
 	}

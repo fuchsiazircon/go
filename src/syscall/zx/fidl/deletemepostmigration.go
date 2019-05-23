@@ -27,7 +27,7 @@ func UnmarshalHeader(data []byte, header *MessageHeader) error {
 }
 
 func MarshalMessage(header *MessageHeader, s Payload, data []byte, handles []zx.Handle) (int, int, error) {
-	return marshalHeaderThenMessage(header, toMessage(s), data, handles)
+	return MarshalHeaderThenMessage(header, toMessage(s), data, handles)
 }
 
 func toMessage(s Payload) Message {

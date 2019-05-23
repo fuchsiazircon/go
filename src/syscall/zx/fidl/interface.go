@@ -91,7 +91,7 @@ func (p *ChannelProxy) SendNew(ordinal uint32, req Message) error {
 		Txid:    0, // Txid == 0 for messages without a response.
 		Ordinal: ordinal,
 	}
-	nb, nh, err := marshalHeaderThenMessage(&header, req, respb[:], resph[:])
+	nb, nh, err := MarshalHeaderThenMessage(&header, req, respb[:], resph[:])
 	if err != nil {
 		return err
 	}
@@ -129,7 +129,7 @@ func (p *ChannelProxy) RecvNew(ordinal uint32, resp Message, gen_ordinal ...uint
 
 	// Unmarshal the message.
 	var header MessageHeader
-	if err := unmarshalHeaderThenMessage(respb[:nb], resph[:nh], &header, resp); err != nil {
+	if err := UnmarshalHeaderThenMessage(respb[:nb], resph[:nh], &header, resp); err != nil {
 		return err
 	}
 	// TODO(FIDL-425): Remove temporary handling of two ordinals.
@@ -159,7 +159,7 @@ func (p *ChannelProxy) CallNew(ordinal uint32, req Message, resp Message) error 
 	header := MessageHeader{
 		Ordinal: ordinal,
 	}
-	nb, nh, err := marshalHeaderThenMessage(&header, req, respb[:], resph[:])
+	nb, nh, err := MarshalHeaderThenMessage(&header, req, respb[:], resph[:])
 	if err != nil {
 		return err
 	}
@@ -171,7 +171,7 @@ func (p *ChannelProxy) CallNew(ordinal uint32, req Message, resp Message) error 
 	}
 
 	// Unmarshal the message.
-	if err := unmarshalHeaderThenMessage(respb[:cnb], resph[:cnh], &header, resp); err != nil {
+	if err := UnmarshalHeaderThenMessage(respb[:cnb], resph[:cnh], &header, resp); err != nil {
 		return err
 	}
 	if header.Ordinal != ordinal {
@@ -207,7 +207,7 @@ func (p *SocketControlProxy) SendNew(ordinal uint32, req Message) error {
 		Txid:    0, // Txid == 0 for messages without a response.
 		Ordinal: ordinal,
 	}
-	nb, _, err := marshalHeaderThenMessage(&header, req, respb[:], nil)
+	nb, _, err := MarshalHeaderThenMessage(&header, req, respb[:], nil)
 	if err != nil {
 		return err
 	}
@@ -244,7 +244,7 @@ func (p *SocketControlProxy) RecvNew(ordinal uint32, resp Message, gen_ordinal .
 
 	// Unmarshal the message.
 	var header MessageHeader
-	if err := unmarshalHeaderThenMessage(respb[:nb], nil, &header, resp); err != nil {
+	if err := UnmarshalHeaderThenMessage(respb[:nb], nil, &header, resp); err != nil {
 		return err
 	}
 	// TODO(FIDL-425): Remove temporary handling of two ordinals.
