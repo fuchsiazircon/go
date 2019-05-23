@@ -52,10 +52,13 @@ func goready(g uintptr, traceskip int)
 // is not a GCed pointer, so it can be safely passed to the
 // kernel and returned at a later time.
 type waitingG struct {
-	key   uint64 // index into all, stable identifier passed to kernel
-	g     uintptr
-	obs   uint32  // zx.Signals
-	ready uintptr // set when g is set by unlockf or obs set by dequeue
+	// key is an index into the waiter's all slice. It is never modified.
+	key uint64
+
+	parked uintptr
+	g      uintptr
+
+	obs zx.Signals
 }
 
 // A waiter is a zircon port that parks goroutines waiting on signals.
@@ -107,14 +110,10 @@ func (w *waiter) dequeue() {
 
 		obs := pkt.Signal().Observed
 
-		atomic.StoreUint32(&waiting.obs, uint32(obs))
-		if atomic.CompareAndSwapUintptr(&waiting.ready, 0, 1) {
-			// We beat unlockf, goroutine never parked.
-			continue
+		atomic.StoreUint32((*uint32)(&waiting.obs), uint32(obs))
+		if running := atomic.CompareAndSwapUintptr(&waiting.parked, 0, 1); !running {
+			goready(atomic.SwapUintptr(&waiting.g, 0), 0)
 		}
-		// We were beaten by unlockf, so waiting.g has a real value.
-		g := atomic.LoadUintptr(&waiting.g)
-		goready(g, 0)
 	}
 }
 
@@ -133,6 +132,9 @@ func (w *waiter) Wait(handle zx.Handle, signals zx.Signals) (zx.Signals, error) 
 	} else {
 		waiting = w.mu.free[len(w.mu.free)-1]
 		w.mu.free = w.mu.free[:len(w.mu.free)-1]
+
+		// parked will have been set to 1 at the end of the previous use.
+		waiting.parked = 0
 	}
 	w.mu.Unlock()
 
@@ -144,9 +146,7 @@ func (w *waiter) Wait(handle zx.Handle, signals zx.Signals) (zx.Signals, error) 
 	const traceEvGoBlockSelect = 24
 	gopark(w.unlockf, waiting, waitReasonZXWait, traceEvGoBlockSelect, 0)
 
-	obs := atomic.LoadUint32(&waiting.obs)
-
-	*waiting = waitingG{key: waiting.key} // clear waitingG for reuse
+	obs := atomic.LoadUint32((*uint32)(&waiting.obs))
 
 	w.mu.Lock()
 	w.mu.free = append(w.mu.free, waiting)
@@ -173,5 +173,5 @@ func (w *waiter) unlockf(g uintptr, waiting *waitingG) bool {
 	//
 	// If we cannot set it, then dequeue has already run and
 	// waiting.obs is set, so do not park the goroutine.
-	return atomic.CompareAndSwapUintptr(&waiting.ready, 0, 1)
+	return atomic.CompareAndSwapUintptr(&waiting.parked, 0, 1)
 }
