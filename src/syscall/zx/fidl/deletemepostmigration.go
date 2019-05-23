@@ -8,32 +8,15 @@ package fidl
 
 import "syscall/zx"
 
-// TODO(pascallouis): Delete all of this post migration.
+// TODO(pascallouis): Delete all of this post migration, and rename all XyxNew
+// methods to Xyz.
 
 const MessageHeaderSize int = 16
 
-type Payload interface{}
-
-func MarshalHeader(header *MessageHeader, data []byte) {
-	_, _, err := MarshalNew(header, data, nil)
-	if err != nil {
-		panic(err)
-	}
+func MarshalNew(message Message, data []byte, handles []zx.Handle) (int, int, error) {
+	return Marshal(message, data, handles)
 }
 
-func UnmarshalHeader(data []byte, header *MessageHeader) error {
-	_, _, err := UnmarshalNew(data, nil, header)
-	return err
-}
-
-func MarshalMessage(header *MessageHeader, s Payload, data []byte, handles []zx.Handle) (int, int, error) {
-	return MarshalHeaderThenMessage(header, toMessage(s), data, handles)
-}
-
-func toMessage(s Payload) Message {
-	var msg Message
-	if s != nil {
-		msg = s.(Message)
-	}
-	return msg
+func UnmarshalNew(data []byte, handles []zx.Handle, message Message) (int, int, error) {
+	return Unmarshal(data, handles, message)
 }

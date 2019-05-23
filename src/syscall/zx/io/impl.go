@@ -743,10 +743,6 @@ type NodeStub struct {
 	Impl Node
 }
 
-func (s *NodeStub) Dispatch(ord uint32, b_ []byte, h_ []_zx.Handle) (_bindings.Payload, error) {
-	return s.DispatchNew(ord, b_, h_)
-}
-
 func (s *NodeStub) DispatchNew(ord uint32, b_ []byte, h_ []_zx.Handle) (_bindings.Message, error) {
 	switch ord {
 	case NodeCloneOrdinal:
@@ -1515,10 +1511,6 @@ type FileStub struct {
 	Impl File
 }
 
-func (s *FileStub) Dispatch(ord uint32, b_ []byte, h_ []_zx.Handle) (_bindings.Payload, error) {
-	return s.DispatchNew(ord, b_, h_)
-}
-
 func (s *FileStub) DispatchNew(ord uint32, b_ []byte, h_ []_zx.Handle) (_bindings.Message, error) {
 	switch ord {
 	case FileCloneOrdinal:
@@ -1729,10 +1721,6 @@ func NewDirectoryWatcherInterfaceRequest() (DirectoryWatcherInterfaceRequest, *D
 
 type DirectoryWatcherStub struct {
 	Impl DirectoryWatcher
-}
-
-func (s *DirectoryWatcherStub) Dispatch(ord uint32, b_ []byte, h_ []_zx.Handle) (_bindings.Payload, error) {
-	return s.DispatchNew(ord, b_, h_)
 }
 
 func (s *DirectoryWatcherStub) DispatchNew(ord uint32, b_ []byte, h_ []_zx.Handle) (_bindings.Message, error) {
@@ -2544,10 +2532,6 @@ func NewDirectoryInterfaceRequest() (DirectoryInterfaceRequest, *DirectoryInterf
 
 type DirectoryStub struct {
 	Impl Directory
-}
-
-func (s *DirectoryStub) Dispatch(ord uint32, b_ []byte, h_ []_zx.Handle) (_bindings.Payload, error) {
-	return s.DispatchNew(ord, b_, h_)
 }
 
 func (s *DirectoryStub) DispatchNew(ord uint32, b_ []byte, h_ []_zx.Handle) (_bindings.Message, error) {
@@ -3656,10 +3640,6 @@ func NewDirectoryAdminInterfaceRequest() (DirectoryAdminInterfaceRequest, *Direc
 
 type DirectoryAdminStub struct {
 	Impl DirectoryAdmin
-}
-
-func (s *DirectoryAdminStub) Dispatch(ord uint32, b_ []byte, h_ []_zx.Handle) (_bindings.Payload, error) {
-	return s.DispatchNew(ord, b_, h_)
 }
 
 func (s *DirectoryAdminStub) DispatchNew(ord uint32, b_ []byte, h_ []_zx.Handle) (_bindings.Message, error) {
