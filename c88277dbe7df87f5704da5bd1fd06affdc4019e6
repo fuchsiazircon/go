@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "74d33184_6d65d5ac",
+        "filename": "src/syscall/zx/zxwait/zxwait.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 150,
+      "author": {
+        "id": 9195
+      },
+      "writtenOn": "2019-05-23T22:54:07Z",
+      "side": 1,
+      "message": "I\u0027m not entirely clear of Devons concern - but if I\u0027m extrapolating correctly, it\u0027s that the go compiler may not provide any ordering guarantee that we actually want here - this write could occur after the lock (if i\u0027m reading him correctly) in which case, we might want to either do this inside the lock (my recommendation), or with an atomic. I think in the lock would be fine, and we can avoid adding more barriers.",
+      "range": {
+        "startLine": 150,
+        "startChar": 0,
+        "endLine": 150,
+        "endChar": 19
+      },
+      "revId": "c88277dbe7df87f5704da5bd1fd06affdc4019e6",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    }
+  ]
+}
