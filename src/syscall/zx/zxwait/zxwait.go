@@ -66,9 +66,11 @@ type waitingG struct {
 type waiter struct {
 	port zx.Port
 
-	mu   sync.Mutex
-	free []*waitingG
-	all  []*waitingG
+	mu struct {
+		sync.Mutex
+		free []*waitingG
+		all  []*waitingG
+	}
 }
 
 func newWaiter() *waiter {
@@ -100,7 +102,7 @@ func (w *waiter) dequeue() {
 		}
 
 		w.mu.Lock()
-		waiting := w.all[pkt.Hdr.Key]
+		waiting := w.mu.all[pkt.Hdr.Key]
 		w.mu.Unlock()
 
 		obs := pkt.Signal().Observed
@@ -123,14 +125,14 @@ func (w *waiter) Wait(handle zx.Handle, signals zx.Signals) (zx.Signals, error) 
 	var waiting *waitingG
 
 	w.mu.Lock()
-	if len(w.free) == 0 {
+	if len(w.mu.free) == 0 {
 		waiting = &waitingG{
-			key: uint64(len(w.all)),
+			key: uint64(len(w.mu.all)),
 		}
-		w.all = append(w.all, waiting)
+		w.mu.all = append(w.mu.all, waiting)
 	} else {
-		waiting = w.free[len(w.free)-1]
-		w.free = w.free[:len(w.free)-1]
+		waiting = w.mu.free[len(w.mu.free)-1]
+		w.mu.free = w.mu.free[:len(w.mu.free)-1]
 	}
 	w.mu.Unlock()
 
@@ -152,7 +154,7 @@ func (w *waiter) Wait(handle zx.Handle, signals zx.Signals) (zx.Signals, error) 
 	*waiting = waitingG{key: waiting.key} // clear waitingG for reuse
 
 	w.mu.Lock()
-	w.free = append(w.free, waiting)
+	w.mu.free = append(w.mu.free, waiting)
 	w.mu.Unlock()
 
 	return zx.Signals(obs), nil
