@@ -134,12 +134,7 @@ func (w *waiter) Wait(handle zx.Handle, signals zx.Signals) (zx.Signals, error) 
 	}
 	w.mu.Unlock()
 
-	var pkt zx.Packet
-	pkt.Hdr.Key = waiting.key
-	pkt.Signal().Trigger = signals
-
-	const ZX_WAIT_ASYNC_ONCE = 0
-	if err := w.port.WaitAsync(handle, pkt.Hdr.Key, signals, ZX_WAIT_ASYNC_ONCE); err != nil {
+	if err := w.port.WaitAsync(handle, waiting.key, signals, zx.PortWaitAsyncOnce); err != nil {
 		return 0, err
 	}
 
