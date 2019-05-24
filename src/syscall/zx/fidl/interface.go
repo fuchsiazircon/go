@@ -77,6 +77,22 @@ func (p ChannelProxy) IsValid() bool {
 	return h.IsValid()
 }
 
+func unmarshalForOrdinal(ordinal uint32, respb []byte, resph []zx.Handle, resp Message, gen_ordinal ...uint32) error {
+	var header MessageHeader
+	if err := UnmarshalHeaderThenMessage(respb, resph, &header, resp); err != nil {
+		return err
+	}
+	// TODO(FIDL-425): Remove temporary handling of two ordinals.
+	expectedOrdinal := header.Ordinal == ordinal
+	if len(gen_ordinal) != 0 {
+		expectedOrdinal = expectedOrdinal || header.Ordinal == gen_ordinal[0]
+	}
+	if !expectedOrdinal {
+		return newExpectError(ErrUnexpectedOrdinal, ordinal, header.Ordinal)
+	}
+	return nil
+}
+
 // Send sends the request over the channel with the specified ordinal
 // without a response.
 func (p *ChannelProxy) SendNew(ordinal uint32, req Message) error {
@@ -127,22 +143,7 @@ func (p *ChannelProxy) RecvNew(ordinal uint32, resp Message, gen_ordinal ...uint
 		return err
 	}
 
-	// Unmarshal the message.
-	var header MessageHeader
-	if err := UnmarshalHeaderThenMessage(respb[:nb], resph[:nh], &header, resp); err != nil {
-		return err
-	}
-	// TODO(FIDL-425): Remove temporary handling of two ordinals.
-	var expectedOrdinal bool
-	if len(gen_ordinal) == 0 {
-		expectedOrdinal = header.Ordinal == ordinal
-	} else {
-		expectedOrdinal = header.Ordinal == ordinal || header.Ordinal == gen_ordinal[0]
-	}
-	if !expectedOrdinal {
-		return newExpectError(ErrUnexpectedOrdinal, ordinal, header.Ordinal)
-	}
-	return nil
+	return unmarshalForOrdinal(ordinal, respb[:nb], resph[:nh], resp, gen_ordinal...)
 }
 
 // Call sends the request over the channel with the specified ordinal
@@ -170,14 +171,7 @@ func (p *ChannelProxy) CallNew(ordinal uint32, req Message, resp Message) error 
 		return err
 	}
 
-	// Unmarshal the message.
-	if err := UnmarshalHeaderThenMessage(respb[:cnb], resph[:cnh], &header, resp); err != nil {
-		return err
-	}
-	if header.Ordinal != ordinal {
-		return newExpectError(ErrUnexpectedOrdinal, ordinal, header.Ordinal)
-	}
-	return nil
+	return unmarshalForOrdinal(ordinal, respb[:cnb], resph[:cnh], resp)
 }
 
 // SocketControlProxy is a Proxy that is backed by the control plane of a socket.
@@ -242,22 +236,7 @@ func (p *SocketControlProxy) RecvNew(ordinal uint32, resp Message, gen_ordinal .
 		return err
 	}
 
-	// Unmarshal the message.
-	var header MessageHeader
-	if err := UnmarshalHeaderThenMessage(respb[:nb], nil, &header, resp); err != nil {
-		return err
-	}
-	// TODO(FIDL-425): Remove temporary handling of two ordinals.
-	var expectedOrdinal bool
-	if len(gen_ordinal) == 0 {
-		expectedOrdinal = header.Ordinal == ordinal
-	} else {
-		expectedOrdinal = header.Ordinal == ordinal || header.Ordinal == gen_ordinal[0]
-	}
-	if !expectedOrdinal {
-		return newExpectError(ErrUnexpectedOrdinal, ordinal, header.Ordinal)
-	}
-	return nil
+	return unmarshalForOrdinal(ordinal, respb[:nb], nil, resp, gen_ordinal...)
 }
 
 // Call sends the request over the socket control plane with the specified
