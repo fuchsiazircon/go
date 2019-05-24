@@ -22,6 +22,30 @@
       "revId": "68cd743afa488c1c12dc10ea21f0239fec8b21e5",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e8dc2a6b_4b61b6b1",
+        "filename": "src/syscall/zx/zxwait/zxwait_test.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 94,
+      "author": {
+        "id": 30935
+      },
+      "writtenOn": "2019-05-24T19:44:11Z",
+      "side": 1,
+      "message": "No - actually, I\u0027m just going to remove this. With 100 goroutines and waiting for them to scheduled, I\u0027m reasonably confident this works fine.\n\nRan it 1000 times without flakes, so seems good.",
+      "parentUuid": "d891ca5b_70d26aa3",
+      "range": {
+        "startLine": 94,
+        "startChar": 49,
+        "endLine": 94,
+        "endChar": 86
+      },
+      "revId": "68cd743afa488c1c12dc10ea21f0239fec8b21e5",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
     }
   ]
 }
