@@ -49,9 +49,6 @@ func (s *Socket) Clone() (fdio.FDIO, error) {
 
 // Close closes the object.
 func (s *Socket) Close() error {
-	if s.Socket == zx.Socket(zx.HandleInvalid) {
-		return nil
-	}
 	if code, err := s.SocketControlInterface.Close(); err != nil {
 		return err
 	} else if code != 0 {
