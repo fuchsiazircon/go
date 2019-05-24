@@ -58,10 +58,7 @@ func (s *Socket) Close() error {
 		return syscall.Errno(code)
 	}
 
-	s.Socket.Close()
-	s.Socket = zx.Socket(zx.HandleInvalid)
-
-	return nil
+	return s.Socket.Close()
 }
 
 // Sync implements fdio.FDIO for Socket.
