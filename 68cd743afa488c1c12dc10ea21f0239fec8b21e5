@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "d891ca5b_70d26aa3",
+        "filename": "src/syscall/zx/zxwait/zxwait_test.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 94,
+      "author": {
+        "id": 9195
+      },
+      "writtenOn": "2019-05-24T19:40:53Z",
+      "side": 1,
+      "message": "Is there a more specific reason we know of here?",
+      "range": {
+        "startLine": 94,
+        "startChar": 49,
+        "endLine": 94,
+        "endChar": 86
+      },
+      "revId": "68cd743afa488c1c12dc10ea21f0239fec8b21e5",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    }
+  ]
+}
