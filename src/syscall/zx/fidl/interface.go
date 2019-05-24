@@ -77,6 +77,23 @@ func (p ChannelProxy) IsValid() bool {
 	return h.IsValid()
 }
 
+func withRetry(fn func() error, handle zx.Handle, signals zx.Signals) error {
+	for {
+		err := fn()
+		if err, ok := err.(*zx.Error); ok && err.Status == zx.ErrShouldWait {
+			if _, err := zxwait.Wait(
+				handle,
+				signals,
+				zx.TimensecInfinite,
+			); err != nil {
+				return err
+			}
+			continue
+		}
+		return err
+	}
+}
+
 func unmarshalForOrdinal(ordinal uint32, respb []byte, resph []zx.Handle, resp Message, gen_ordinal ...uint32) error {
 	var header MessageHeader
 	if err := UnmarshalHeaderThenMessage(respb, resph, &header, resp); err != nil {
@@ -113,7 +130,9 @@ func (p *ChannelProxy) SendNew(ordinal uint32, req Message) error {
 	}
 
 	// Write the encoded bytes to the channel.
-	return p.Channel.Write(respb[:nb], resph[:nh], 0)
+	return withRetry(func() error {
+		return p.Channel.Write(respb[:nb], resph[:nh], 0)
+	}, *p.Channel.Handle(), zx.SignalChannelWritable|zx.SignalChannelPeerClosed)
 }
 
 // Recv waits for an event and writes the response into the response.
@@ -124,22 +143,12 @@ func (p *ChannelProxy) RecvNew(ordinal uint32, resp Message, gen_ordinal ...uint
 	defer messageBytesPool.Put(respb)
 	defer messageHandlesPool.Put(resph)
 
-	// Wait on the channel to be readable or close.
-	h := zx.Handle(p.Channel)
-	sigs, err := zxwait.Wait(h,
-		zx.SignalChannelReadable|zx.SignalChannelPeerClosed,
-		zx.TimensecInfinite,
-	)
-	if err != nil {
+	var nb, nh uint32
+	if err := withRetry(func() error {
+		var err error
+		nb, nh, err = p.Channel.Read(respb[:], resph[:], 0)
 		return err
-	}
-	// If it is closed and not readable, let's just report that and stop here.
-	if (sigs&zx.SignalChannelPeerClosed) != 0 && (sigs&zx.SignalChannelReadable) == 0 {
-		return &zx.Error{Status: zx.ErrPeerClosed}
-	}
-	// Otherwise, now we can read!
-	nb, nh, err := p.Channel.Read(respb[:], resph[:], 0)
-	if err != nil {
+	}, *p.Channel.Handle(), zx.SignalChannelReadable|zx.SignalChannelPeerClosed); err != nil {
 		return err
 	}
 
@@ -207,8 +216,10 @@ func (p *SocketControlProxy) SendNew(ordinal uint32, req Message) error {
 	}
 
 	// Write the encoded bytes to the socket control plane.
-	_, err = p.Socket.Write(respb[:nb], zx.SocketControl)
-	return err
+	return withRetry(func() error {
+		_, err := p.Socket.Write(respb[:nb], zx.SocketControl)
+		return err
+	}, *p.Socket.Handle(), zx.SignalSocketControlWriteable|zx.SignalSocketPeerClosed)
 }
 
 // Recv waits for an event and writes the response.
@@ -217,22 +228,13 @@ func (p *SocketControlProxy) RecvNew(ordinal uint32, resp Message, gen_ordinal .
 
 	defer messageBytesPool.Put(respb)
 
-	// Wait on the socket control plane to be readable or close.
-	h := zx.Handle(p.Socket)
-	sigs, err := zxwait.Wait(h,
-		zx.SignalSocketControlReadable|zx.SignalSocketPeerClosed,
-		zx.TimensecInfinite,
-	)
-	if err != nil {
+	// Read the encoded bytes from the socket control plane.
+	var nb int
+	if err := withRetry(func() error {
+		var err error
+		nb, err = p.Socket.Read(respb[:], zx.SocketControl)
 		return err
-	}
-	// If it is closed and not readable, let's just report that and stop here.
-	if (sigs&zx.SignalSocketPeerClosed) != 0 && (sigs&zx.SignalSocketControlReadable) == 0 {
-		return &zx.Error{Status: zx.ErrPeerClosed}
-	}
-	// Otherwise, now we can read!
-	nb, err := p.Socket.Read(respb[:], zx.SocketControl)
-	if err != nil {
+	}, *p.Socket.Handle(), zx.SignalSocketControlReadable|zx.SignalSocketPeerClosed); err != nil {
 		return err
 	}
 
