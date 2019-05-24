@@ -22,6 +22,30 @@
       "revId": "7cc8d2f2162cbf4ee9e1e7eedb92ca049c6b5822",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "cdfaf1a7_678630b8",
+        "filename": "src/syscall/zx/zxwait/zxwait.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 137,
+      "author": {
+        "id": 30935
+      },
+      "writtenOn": "2019-05-24T16:10:11Z",
+      "side": 1,
+      "message": "I think such a comment would be misleading; as I stated in earlier discussion, it doesn\u0027t matter where in this function this is done (so long as it happens before waiting is returned to w.mu.free) because the only other accesses to it occur while this goroutine is in gopark.",
+      "parentUuid": "cb166807_eeb2955b",
+      "range": {
+        "startLine": 137,
+        "startChar": 2,
+        "endLine": 137,
+        "endChar": 20
+      },
+      "revId": "7cc8d2f2162cbf4ee9e1e7eedb92ca049c6b5822",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
     }
   ]
 }
