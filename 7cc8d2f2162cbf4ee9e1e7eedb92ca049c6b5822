@@ -46,6 +46,30 @@
       "revId": "7cc8d2f2162cbf4ee9e1e7eedb92ca049c6b5822",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "60570b80_b9a65fe8",
+        "filename": "src/syscall/zx/zxwait/zxwait.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 137,
+      "author": {
+        "id": 30867
+      },
+      "writtenOn": "2019-05-24T16:14:51Z",
+      "side": 1,
+      "message": "Ok, thank you.",
+      "parentUuid": "cdfaf1a7_678630b8",
+      "range": {
+        "startLine": 137,
+        "startChar": 2,
+        "endLine": 137,
+        "endChar": 20
+      },
+      "revId": "7cc8d2f2162cbf4ee9e1e7eedb92ca049c6b5822",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
     }
   ]
 }
