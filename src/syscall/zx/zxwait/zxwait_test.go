@@ -19,66 +19,117 @@ func TestWaitPreexisting(t *testing.T) {
 	if err != nil {
 		t.Fatal(err)
 	}
-	defer c0.Close()
-	defer c1.Close()
+	defer func() {
+		_ = c0.Close()
+		_ = c1.Close()
+	}()
 
-	obs, err := zxwait.Wait(*c0.Handle(), zx.SignalChannelWritable, zx.TimensecInfinite)
-	if err != nil {
-		t.Fatal(err)
+	for _, ch := range [...]zx.Channel{c0, c1} {
+		obs, err := zxwait.Wait(*ch.Handle(), zx.SignalChannelWritable, zx.TimensecInfinite)
+		if err != nil {
+			t.Fatal(err)
+		}
+		if want := zx.Signals(zx.SignalChannelWritable); obs != want {
+			t.Errorf("got obs = %x, want = %x", obs, want)
+		}
 	}
-	if obs&zx.SignalChannelWritable == 0 {
-		t.Errorf("want zx.SignalChannelWritable, got obs=%x", obs)
-	}
+}
 
-	obs, err = zxwait.Wait(*c1.Handle(), zx.SignalChannelWritable, zx.TimensecInfinite)
-	if err != nil {
-		t.Fatal(err)
-	}
-	if obs&zx.SignalChannelWritable == 0 {
-		t.Errorf("want zx.SignalChannelWritable, got obs=%x", obs)
-	}
+type waitResult struct {
+	obs zx.Signals
+	err error
 }
 
 func TestWait(t *testing.T) {
 	t.Logf("GOMAXPROCS=%v", runtime.GOMAXPROCS(0))
-	c0s := make([]zx.Channel, 100)
-	c1s := make([]zx.Channel, len(c0s))
-	allObs := make([]zx.Signals, len(c0s))
+	var pairs [][2]zx.Channel
 
-	var wg sync.WaitGroup
-	for i := range c0s {
-		var err error
-		c0s[i], c1s[i], err = zx.NewChannel(0)
+	ch := make(chan waitResult, 100)
+	for i := 0; i < cap(ch); i++ {
+		ch1, ch2, err := zx.NewChannel(0)
 		if err != nil {
 			t.Fatal(err)
 		}
-		wg.Add(1)
-		go func(i int) {
-			obs, err := zxwait.Wait(*c0s[i].Handle(), zx.SignalChannelReadable, zx.TimensecInfinite)
-			if err != nil {
-				t.Fatal(err)
-			}
-			allObs[i] = obs
-			//t.Logf("signal for channel %d received", i)
-			//fmt.Printf("TEST: signal for channel %d received\n", i)
-			wg.Done()
-		}(i)
+		pair := [...]zx.Channel{ch1, ch2}
+		pairs = append(pairs, pair)
+		go func() {
+			obs, err := zxwait.Wait(*pair[0].Handle(), zx.SignalChannelReadable, zx.TimensecInfinite)
+			ch <- waitResult{obs: obs, err: err}
+		}()
 	}
 
 	b := []byte("hello")
-	for i, c1 := range c1s {
-		//t.Logf("writing on channel %d", i)
-		//fmt.Printf("TEST: writing on channel %d\n", i)
-		if err := c1.Write(b, nil, 0); err != nil {
-			t.Errorf("failed to write on channel %d: %v", i, err)
+	for i, pair := range pairs {
+		if err := pair[1].Write(b, nil, 0); err != nil {
+			t.Fatalf("%d: %s", i, err)
 		}
 	}
 
-	wg.Wait()
-
-	for i, obs := range allObs {
-		if obs&zx.SignalChannelWritable == 0 {
-			t.Errorf("channel %d: obs=%x want zx.SignalChannelReadable", i, obs)
+	for i := 0; i < cap(ch); i++ {
+		waitResult := <-ch
+		if err := waitResult.err; err != nil {
+			t.Fatal(err)
 		}
+		if obs, want := waitResult.obs, zx.Signals(zx.SignalChannelReadable|zx.SignalChannelWritable); obs != want {
+			t.Errorf("%d: got obs = %b, want = %b", i, obs, want)
+		}
+	}
+}
+
+func TestWait_LocalClose(t *testing.T) {
+	event, err := zx.NewEvent(0)
+	if err != nil {
+		t.Fatal(err)
+	}
+	ch := make(chan waitResult, 100)
+	var wg sync.WaitGroup
+	for i := 0; i < cap(ch)-1; i++ {
+		wg.Add(1)
+		go func() {
+			wg.Done()
+			obs, err := zxwait.Wait(*event.Handle(), 0, zx.TimensecInfinite)
+			ch <- waitResult{obs: obs, err: err}
+		}()
+	}
+	// Wait for all goroutines to be scheduled.
+	wg.Wait()
+	if err := event.Close(); err != nil {
+		t.Fatal(err)
+	}
+	// Guarantee at least one result happens after local close.
+	{
+		obs, err := zxwait.Wait(*event.Handle(), 0, zx.TimensecInfinite)
+		ch <- waitResult{obs: obs, err: err}
+	}
+	var badHandle, cancelled int
+	for i := 0; i < cap(ch); i++ {
+		waitResult := <-ch
+		err := waitResult.err
+		switch err := err.(type) {
+		case *zx.Error:
+			obs := waitResult.obs
+			switch err.Status {
+			case zx.ErrBadHandle:
+				// This goroutine didn't get scheduled in time.
+				if want := zx.Signals(0); obs != want {
+					t.Errorf("%d: got obs = %b, want = %b", i, obs, want)
+				}
+				badHandle++
+				continue
+			case zx.ErrCanceled:
+				if want := zx.Signals(zx.SignalHandleClosed); obs != want {
+					t.Errorf("%d: got obs = %b, want = %b", i, obs, want)
+				}
+				cancelled++
+				continue
+			}
+		}
+		t.Errorf("%d: got zxwait.Wait(<closed handle>) = (_, %s), want = (_, %s or %s)", i, err, zx.ErrBadHandle, zx.ErrCanceled)
+	}
+	if badHandle == 0 {
+		t.Errorf("failed to observe post-close condition")
+	}
+	if cancelled == 0 {
+		t.Error("failed to observe pre-close condition")
 	}
 }
