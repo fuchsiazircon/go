@@ -7,6 +7,7 @@
 package fidl
 
 import (
+	"sync"
 	"syscall/zx"
 	"syscall/zx/zxwait"
 )
@@ -187,6 +188,9 @@ func (p *ChannelProxy) CallNew(ordinal uint32, req Message, resp Message) error 
 type SocketControlProxy struct {
 	// Socket is the underlying socket transport for this interface.
 	zx.Socket
+
+	// Mutex is used to implement atomic FIDL calls.
+	sync.Mutex
 }
 
 // Assert that SocketControlProxy implements the Proxy interface.
@@ -244,6 +248,9 @@ func (p *SocketControlProxy) RecvNew(ordinal uint32, resp Message, gen_ordinal .
 // Call sends the request over the socket control plane with the specified
 // ordinal and waits for a response. It then writes the response into the response.
 func (p *SocketControlProxy) CallNew(ordinal uint32, req Message, resp Message) error {
+	p.Mutex.Lock()
+	defer p.Mutex.Unlock()
+
 	if err := p.SendNew(ordinal, req); err != nil {
 		return err
 	}
