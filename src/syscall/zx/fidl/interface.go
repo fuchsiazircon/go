@@ -97,7 +97,20 @@ func (p *ChannelProxy) SendNew(ordinal uint32, req Message) error {
 	}
 
 	// Write the encoded bytes to the channel.
-	return p.Channel.Write(respb[:nb], resph[:nh], 0)
+	for {
+		err := p.Channel.Write(respb[:nb], resph[:nh], 0)
+		if err, ok := err.(*zx.Error); ok && err.Status == zx.ErrShouldWait {
+			if _, err := zxwait.Wait(
+				*p.Channel.Handle(),
+				zx.SignalChannelWritable|zx.SignalChannelPeerClosed,
+				zx.TimensecInfinite,
+			); err != nil {
+				return err
+			}
+			continue
+		}
+		return err
+	}
 }
 
 // Recv waits for an event and writes the response into the response.
@@ -108,41 +121,40 @@ func (p *ChannelProxy) RecvNew(ordinal uint32, resp Message, gen_ordinal ...uint
 	defer messageBytesPool.Put(respb)
 	defer messageHandlesPool.Put(resph)
 
-	// Wait on the channel to be readable or close.
-	h := zx.Handle(p.Channel)
-	sigs, err := zxwait.Wait(h,
-		zx.SignalChannelReadable|zx.SignalChannelPeerClosed,
-		zx.TimensecInfinite,
-	)
-	if err != nil {
-		return err
-	}
-	// If it is closed and not readable, let's just report that and stop here.
-	if (sigs&zx.SignalChannelPeerClosed) != 0 && (sigs&zx.SignalChannelReadable) == 0 {
-		return &zx.Error{Status: zx.ErrPeerClosed}
-	}
-	// Otherwise, now we can read!
-	nb, nh, err := p.Channel.Read(respb[:], resph[:], 0)
-	if err != nil {
-		return err
-	}
+	for {
+		// Read the encoded bytes from the channel.
+		nb, nh, err := p.Channel.Read(respb[:], resph[:], 0)
+		if err, ok := err.(*zx.Error); ok && err.Status == zx.ErrShouldWait {
+			if _, err := zxwait.Wait(
+				*p.Channel.Handle(),
+				zx.SignalChannelReadable|zx.SignalChannelPeerClosed,
+				zx.TimensecInfinite,
+			); err != nil {
+				return err
+			}
+			continue
+		}
+		if err != nil {
+			return err
+		}
 
-	// Unmarshal the message.
-	var header MessageHeader
-	if err := UnmarshalHeaderThenMessage(respb[:nb], resph[:nh], &header, resp); err != nil {
-		return err
+		// Unmarshal the message.
+		var header MessageHeader
+		if err := UnmarshalHeaderThenMessage(respb[:nb], resph[:nh], &header, resp); err != nil {
+			return err
+		}
+		// TODO(FIDL-425): Remove temporary handling of two ordinals.
+		var expectedOrdinal bool
+		if len(gen_ordinal) == 0 {
+			expectedOrdinal = header.Ordinal == ordinal
+		} else {
+			expectedOrdinal = header.Ordinal == ordinal || header.Ordinal == gen_ordinal[0]
+		}
+		if !expectedOrdinal {
+			return newExpectError(ErrUnexpectedOrdinal, ordinal, header.Ordinal)
+		}
+		return nil
 	}
-	// TODO(FIDL-425): Remove temporary handling of two ordinals.
-	var expectedOrdinal bool
-	if len(gen_ordinal) == 0 {
-		expectedOrdinal = header.Ordinal == ordinal
-	} else {
-		expectedOrdinal = header.Ordinal == ordinal || header.Ordinal == gen_ordinal[0]
-	}
-	if !expectedOrdinal {
-		return newExpectError(ErrUnexpectedOrdinal, ordinal, header.Ordinal)
-	}
-	return nil
 }
 
 // Call sends the request over the channel with the specified ordinal
@@ -213,8 +225,20 @@ func (p *SocketControlProxy) SendNew(ordinal uint32, req Message) error {
 	}
 
 	// Write the encoded bytes to the socket control plane.
-	_, err = p.Socket.Write(respb[:nb], zx.SocketControl)
-	return err
+	for {
+		_, err := p.Socket.Write(respb[:nb], zx.SocketControl)
+		if err, ok := err.(*zx.Error); ok && err.Status == zx.ErrShouldWait {
+			if _, err := zxwait.Wait(
+				*p.Socket.Handle(),
+				zx.SignalSocketControlWriteable|zx.SignalSocketPeerClosed,
+				zx.TimensecInfinite,
+			); err != nil {
+				return err
+			}
+			continue
+		}
+		return err
+	}
 }
 
 // Recv waits for an event and writes the response.
@@ -223,41 +247,40 @@ func (p *SocketControlProxy) RecvNew(ordinal uint32, resp Message, gen_ordinal .
 
 	defer messageBytesPool.Put(respb)
 
-	// Wait on the socket control plane to be readable or close.
-	h := zx.Handle(p.Socket)
-	sigs, err := zxwait.Wait(h,
-		zx.SignalSocketControlReadable|zx.SignalSocketPeerClosed,
-		zx.TimensecInfinite,
-	)
-	if err != nil {
-		return err
-	}
-	// If it is closed and not readable, let's just report that and stop here.
-	if (sigs&zx.SignalSocketPeerClosed) != 0 && (sigs&zx.SignalSocketControlReadable) == 0 {
-		return &zx.Error{Status: zx.ErrPeerClosed}
-	}
-	// Otherwise, now we can read!
-	nb, err := p.Socket.Read(respb[:], zx.SocketControl)
-	if err != nil {
-		return err
-	}
+	// Read the encoded bytes from the socket control plane.
+	for {
+		nb, err := p.Socket.Read(respb[:], zx.SocketControl)
+		if err, ok := err.(*zx.Error); ok && err.Status == zx.ErrShouldWait {
+			if _, err := zxwait.Wait(
+				*p.Socket.Handle(),
+				zx.SignalSocketControlReadable|zx.SignalSocketPeerClosed,
+				zx.TimensecInfinite,
+			); err != nil {
+				return err
+			}
+			continue
+		}
+		if err != nil {
+			return err
+		}
 
-	// Unmarshal the message.
-	var header MessageHeader
-	if err := UnmarshalHeaderThenMessage(respb[:nb], nil, &header, resp); err != nil {
-		return err
+		// Unmarshal the message.
+		var header MessageHeader
+		if err := UnmarshalHeaderThenMessage(respb[:nb], nil, &header, resp); err != nil {
+			return err
+		}
+		// TODO(FIDL-425): Remove temporary handling of two ordinals.
+		var expectedOrdinal bool
+		if len(gen_ordinal) == 0 {
+			expectedOrdinal = header.Ordinal == ordinal
+		} else {
+			expectedOrdinal = header.Ordinal == ordinal || header.Ordinal == gen_ordinal[0]
+		}
+		if !expectedOrdinal {
+			return newExpectError(ErrUnexpectedOrdinal, ordinal, header.Ordinal)
+		}
+		return nil
 	}
-	// TODO(FIDL-425): Remove temporary handling of two ordinals.
-	var expectedOrdinal bool
-	if len(gen_ordinal) == 0 {
-		expectedOrdinal = header.Ordinal == ordinal
-	} else {
-		expectedOrdinal = header.Ordinal == ordinal || header.Ordinal == gen_ordinal[0]
-	}
-	if !expectedOrdinal {
-		return newExpectError(ErrUnexpectedOrdinal, ordinal, header.Ordinal)
-	}
-	return nil
 }
 
 // Call sends the request over the socket control plane with the specified
