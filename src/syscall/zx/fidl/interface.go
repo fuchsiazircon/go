@@ -44,7 +44,7 @@ func NewInterfaceRequest() (InterfaceRequest, *ChannelProxy, error) {
 type Proxy interface {
 	IsValid() bool
 	SendNew(ordinal uint32, req Message) error
-	RecvNew(ordinal uint32, resp Message, gen_ordinal ...uint32) error
+	RecvNew(ordinal uint32, resp Message) error
 	CallNew(ordinal uint32, req Message, resp Message) error
 }
 
@@ -121,7 +121,7 @@ func (p *ChannelProxy) SendNew(ordinal uint32, req Message) error {
 }
 
 // Recv waits for an event and writes the response into the response.
-func (p *ChannelProxy) RecvNew(ordinal uint32, resp Message, gen_ordinal ...uint32) error {
+func (p *ChannelProxy) RecvNew(ordinal uint32, resp Message) error {
 	respb := messageBytesPool.Get().([]byte)
 	resph := messageHandlesPool.Get().([]zx.Handle)
 
@@ -142,14 +142,7 @@ func (p *ChannelProxy) RecvNew(ordinal uint32, resp Message, gen_ordinal ...uint
 	if err := UnmarshalHeaderThenMessage(respb[:nb], resph[:nh], &header, resp); err != nil {
 		return err
 	}
-	// TODO(FIDL-425): Remove temporary handling of two ordinals.
-	var expectedOrdinal bool
-	if len(gen_ordinal) == 0 {
-		expectedOrdinal = header.Ordinal == ordinal
-	} else {
-		expectedOrdinal = header.Ordinal == ordinal || header.Ordinal == gen_ordinal[0]
-	}
-	if !expectedOrdinal {
+	if header.Ordinal != ordinal {
 		return newExpectError(ErrUnexpectedOrdinal, ordinal, header.Ordinal)
 	}
 	return nil
@@ -233,7 +226,7 @@ func (p *SocketControlProxy) SendNew(ordinal uint32, req Message) error {
 }
 
 // Recv waits for an event and writes the response.
-func (p *SocketControlProxy) RecvNew(ordinal uint32, resp Message, gen_ordinal ...uint32) error {
+func (p *SocketControlProxy) RecvNew(ordinal uint32, resp Message) error {
 	respb := messageBytesPool.Get().([]byte)
 
 	defer messageBytesPool.Put(respb)
@@ -253,14 +246,7 @@ func (p *SocketControlProxy) RecvNew(ordinal uint32, resp Message, gen_ordinal .
 	if err := UnmarshalHeaderThenMessage(respb[:nb], nil, &header, resp); err != nil {
 		return err
 	}
-	// TODO(FIDL-425): Remove temporary handling of two ordinals.
-	var expectedOrdinal bool
-	if len(gen_ordinal) == 0 {
-		expectedOrdinal = header.Ordinal == ordinal
-	} else {
-		expectedOrdinal = header.Ordinal == ordinal || header.Ordinal == gen_ordinal[0]
-	}
-	if !expectedOrdinal {
+	if header.Ordinal != ordinal {
 		return newExpectError(ErrUnexpectedOrdinal, ordinal, header.Ordinal)
 	}
 	return nil
