@@ -77,6 +77,23 @@ func (p ChannelProxy) IsValid() bool {
 	return h.IsValid()
 }
 
+func withRetry(fn func() error, handle zx.Handle, signals zx.Signals) error {
+	for {
+		err := fn()
+		if err, ok := err.(*zx.Error); ok && err.Status == zx.ErrShouldWait {
+			if _, err := zxwait.Wait(
+				handle,
+				signals,
+				zx.TimensecInfinite,
+			); err != nil {
+				return err
+			}
+			continue
+		}
+		return err
+	}
+}
+
 // Send sends the request over the channel with the specified ordinal
 // without a response.
 func (p *ChannelProxy) SendNew(ordinal uint32, req Message) error {
@@ -97,20 +114,9 @@ func (p *ChannelProxy) SendNew(ordinal uint32, req Message) error {
 	}
 
 	// Write the encoded bytes to the channel.
-	for {
-		err := p.Channel.Write(respb[:nb], resph[:nh], 0)
-		if err, ok := err.(*zx.Error); ok && err.Status == zx.ErrShouldWait {
-			if _, err := zxwait.Wait(
-				*p.Channel.Handle(),
-				zx.SignalChannelWritable|zx.SignalChannelPeerClosed,
-				zx.TimensecInfinite,
-			); err != nil {
-				return err
-			}
-			continue
-		}
-		return err
-	}
+	return withRetry(func() error {
+		return p.Channel.Write(respb[:nb], resph[:nh], 0)
+	}, *p.Channel.Handle(), zx.SignalChannelWritable|zx.SignalChannelPeerClosed)
 }
 
 // Recv waits for an event and writes the response into the response.
@@ -121,40 +127,31 @@ func (p *ChannelProxy) RecvNew(ordinal uint32, resp Message, gen_ordinal ...uint
 	defer messageBytesPool.Put(respb)
 	defer messageHandlesPool.Put(resph)
 
-	for {
-		// Read the encoded bytes from the channel.
-		nb, nh, err := p.Channel.Read(respb[:], resph[:], 0)
-		if err, ok := err.(*zx.Error); ok && err.Status == zx.ErrShouldWait {
-			if _, err := zxwait.Wait(
-				*p.Channel.Handle(),
-				zx.SignalChannelReadable|zx.SignalChannelPeerClosed,
-				zx.TimensecInfinite,
-			); err != nil {
-				return err
-			}
-			continue
-		}
-		if err != nil {
-			return err
-		}
-
-		// Unmarshal the message.
-		var header MessageHeader
-		if err := UnmarshalHeaderThenMessage(respb[:nb], resph[:nh], &header, resp); err != nil {
-			return err
-		}
-		// TODO(FIDL-425): Remove temporary handling of two ordinals.
-		var expectedOrdinal bool
-		if len(gen_ordinal) == 0 {
-			expectedOrdinal = header.Ordinal == ordinal
-		} else {
-			expectedOrdinal = header.Ordinal == ordinal || header.Ordinal == gen_ordinal[0]
-		}
-		if !expectedOrdinal {
-			return newExpectError(ErrUnexpectedOrdinal, ordinal, header.Ordinal)
-		}
-		return nil
+	var nb, nh uint32
+	if err := withRetry(func() error {
+		var err error
+		nb, nh, err = p.Channel.Read(respb[:], resph[:], 0)
+		return err
+	}, *p.Channel.Handle(), zx.SignalChannelReadable|zx.SignalChannelPeerClosed); err != nil {
+		return err
 	}
+
+	// Unmarshal the message.
+	var header MessageHeader
+	if err := UnmarshalHeaderThenMessage(respb[:nb], resph[:nh], &header, resp); err != nil {
+		return err
+	}
+	// TODO(FIDL-425): Remove temporary handling of two ordinals.
+	var expectedOrdinal bool
+	if len(gen_ordinal) == 0 {
+		expectedOrdinal = header.Ordinal == ordinal
+	} else {
+		expectedOrdinal = header.Ordinal == ordinal || header.Ordinal == gen_ordinal[0]
+	}
+	if !expectedOrdinal {
+		return newExpectError(ErrUnexpectedOrdinal, ordinal, header.Ordinal)
+	}
+	return nil
 }
 
 // Call sends the request over the channel with the specified ordinal
@@ -225,20 +222,10 @@ func (p *SocketControlProxy) SendNew(ordinal uint32, req Message) error {
 	}
 
 	// Write the encoded bytes to the socket control plane.
-	for {
-		_, err := p.Socket.Write(respb[:nb], zx.SocketControl)
-		if err, ok := err.(*zx.Error); ok && err.Status == zx.ErrShouldWait {
-			if _, err := zxwait.Wait(
-				*p.Socket.Handle(),
-				zx.SignalSocketControlWriteable|zx.SignalSocketPeerClosed,
-				zx.TimensecInfinite,
-			); err != nil {
-				return err
-			}
-			continue
-		}
+	return withRetry(func() error {
+		_, err := p.Socket.Write(respb[:nb], 0)
 		return err
-	}
+	}, *p.Socket.Handle(), zx.SignalSocketControlWriteable|zx.SignalSocketPeerClosed)
 }
 
 // Recv waits for an event and writes the response.
@@ -247,40 +234,32 @@ func (p *SocketControlProxy) RecvNew(ordinal uint32, resp Message, gen_ordinal .
 
 	defer messageBytesPool.Put(respb)
 
-	for {
-		// Read the encoded bytes from the socket control plane.
-		nb, err := p.Socket.Read(respb[:], zx.SocketControl)
-		if err, ok := err.(*zx.Error); ok && err.Status == zx.ErrShouldWait {
-			if _, err := zxwait.Wait(
-				*p.Socket.Handle(),
-				zx.SignalSocketControlReadable|zx.SignalSocketPeerClosed,
-				zx.TimensecInfinite,
-			); err != nil {
-				return err
-			}
-			continue
-		}
-		if err != nil {
-			return err
-		}
-
-		// Unmarshal the message.
-		var header MessageHeader
-		if err := UnmarshalHeaderThenMessage(respb[:nb], nil, &header, resp); err != nil {
-			return err
-		}
-		// TODO(FIDL-425): Remove temporary handling of two ordinals.
-		var expectedOrdinal bool
-		if len(gen_ordinal) == 0 {
-			expectedOrdinal = header.Ordinal == ordinal
-		} else {
-			expectedOrdinal = header.Ordinal == ordinal || header.Ordinal == gen_ordinal[0]
-		}
-		if !expectedOrdinal {
-			return newExpectError(ErrUnexpectedOrdinal, ordinal, header.Ordinal)
-		}
-		return nil
+	// Read the encoded bytes from the socket control plane.
+	var nb int
+	if err := withRetry(func() error {
+		var err error
+		nb, err = p.Socket.Read(respb[:], zx.SocketControl)
+		return err
+	}, *p.Socket.Handle(), zx.SignalSocketControlReadable|zx.SignalSocketPeerClosed); err != nil {
+		return err
 	}
+
+	// Unmarshal the message.
+	var header MessageHeader
+	if err := UnmarshalHeaderThenMessage(respb[:nb], nil, &header, resp); err != nil {
+		return err
+	}
+	// TODO(FIDL-425): Remove temporary handling of two ordinals.
+	var expectedOrdinal bool
+	if len(gen_ordinal) == 0 {
+		expectedOrdinal = header.Ordinal == ordinal
+	} else {
+		expectedOrdinal = header.Ordinal == ordinal || header.Ordinal == gen_ordinal[0]
+	}
+	if !expectedOrdinal {
+		return newExpectError(ErrUnexpectedOrdinal, ordinal, header.Ordinal)
+	}
+	return nil
 }
 
 // Call sends the request over the socket control plane with the specified
