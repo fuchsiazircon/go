@@ -16,6 +16,24 @@
       "revId": "ffda3729b2b70f7cd75649abe9f4233ca3c8ed3f",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e07051c1_49185f4a",
+        "filename": "src/syscall/zx/fidl/interface.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 137,
+      "author": {
+        "id": 30935
+      },
+      "writtenOn": "2019-05-25T20:27:31Z",
+      "side": 1,
+      "message": "that would be incorrect; if i did that in the `else if`, the value of `err` would be nil (because the type assertion in the `if` will have failed).",
+      "parentUuid": "bfcdaf6f_731b7212",
+      "revId": "ffda3729b2b70f7cd75649abe9f4233ca3c8ed3f",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
     }
   ]
 }
