@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "2b2cea92_c2de2349",
+        "filename": "src/syscall/zx/fidl/interface.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 97,
+      "author": {
+        "id": 31168
+      },
+      "writtenOn": "2019-05-25T07:41:33Z",
+      "side": 1,
+      "message": "s/unmarshal/unmarshalForOrdinal/?",
+      "revId": "4f3125ff17cfe825cd06c8948a0ed7a3490f341c",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    }
+  ]
+}
