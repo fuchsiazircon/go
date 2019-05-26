@@ -4,6 +4,10 @@
 
 package time
 
+// for testing: whatever interrupts a sleep
+func interrupt() {
+}
+
 func initLocal() {
 	localLoc.name = "UTC"
 }

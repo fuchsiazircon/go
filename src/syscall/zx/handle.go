@@ -47,7 +47,7 @@ func bytesPtr(data []byte) unsafe.Pointer {
 	if len(data) > 0 {
 		return unsafe.Pointer(&data[0])
 	}
-	return unsafe.Pointer(uintptr(0))
+	return nil
 }
 
 func (s *Socket) Read(data []byte, flags uint32) (int, error) {

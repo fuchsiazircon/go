@@ -1,3 +1,3 @@
-package net
-
 //+build !fuchsia
+
+package net
