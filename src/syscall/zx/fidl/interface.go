@@ -83,8 +83,8 @@ func unmarshalForOrdinal(ordinal uint32, respb []byte, resph []zx.Handle, resp M
 	}
 	// TODO(FIDL-425): Remove temporary handling of two ordinals.
 	expectedOrdinal := header.Ordinal == ordinal
-	if len(gen_ordinal) != 0 {
-		expectedOrdinal = expectedOrdinal || header.Ordinal == gen_ordinal[0]
+	for _, ordinal := range gen_ordinal {
+		expectedOrdinal = expectedOrdinal || header.Ordinal == ordinal
 	}
 	if !expectedOrdinal {
 		return newExpectError(ErrUnexpectedOrdinal, ordinal, header.Ordinal)
