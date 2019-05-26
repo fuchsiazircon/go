@@ -1,3 +1,3 @@
-package zx
-
 //+build !fuchsia
+
+package zx

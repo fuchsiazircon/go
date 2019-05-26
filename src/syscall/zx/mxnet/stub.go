@@ -1,3 +1,3 @@
-package mxnet
-
 //+build !fuchsia
+
+package mxnet

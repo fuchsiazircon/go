@@ -2,9 +2,9 @@
 // Use of this source code is governed by a BSD-style
 // license that can be found in the LICENSE file.
 
-package syscall
-
 // +build amd64,fuchsia
+
+package syscall
 
 type RawSockaddrInet4 struct {
 	Family uint16

@@ -72,9 +72,8 @@ type ChannelProxy struct {
 var _ Proxy = &ChannelProxy{}
 
 // IsValid returns true if the underlying channel is a valid handle.
-func (p ChannelProxy) IsValid() bool {
-	h := zx.Handle(p.Channel)
-	return h.IsValid()
+func (p *ChannelProxy) IsValid() bool {
+	return p.Channel.IsValid()
 }
 
 func unmarshalForOrdinal(ordinal uint32, respb []byte, resph []zx.Handle, resp Message, gen_ordinal ...uint32) error {
@@ -183,10 +182,9 @@ type SocketControlProxy struct {
 // Assert that SocketControlProxy implements the Proxy interface.
 var _ Proxy = &SocketControlProxy{}
 
-// IsValid returns true if the underlying channel is a valid handle.
-func (p SocketControlProxy) IsValid() bool {
-	h := zx.Handle(p.Socket)
-	return h.IsValid()
+// IsValid returns true if the underlying socket is a valid handle.
+func (p *SocketControlProxy) IsValid() bool {
+	return p.Socket.IsValid()
 }
 
 // Send sends the request over the socket control plane with the

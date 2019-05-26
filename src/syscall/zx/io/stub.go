@@ -1,3 +1,3 @@
-package io
-
 //+build !fuchsia
+
+package io
