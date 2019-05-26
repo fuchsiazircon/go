@@ -14,7 +14,6 @@ import (
 
 	"syscall/zx"
 	"syscall/zx/fdio"
-	"syscall/zx/fidl"
 	fidlIo "syscall/zx/io"
 )
 
@@ -388,8 +387,13 @@ func init() {
 			}
 			switch info.Type {
 			case zx.ObjectTypeChannel:
-				obj := (*fidlIo.NodeInterface)(&fidl.ChannelProxy{Channel: zx.Channel(zx.StdioHandles[i])})
-				return &fdio.File{Node: fdio.Node{obj}}, nil
+				return &fdio.File{
+					Node: fdio.Node{
+						NodeInterface: &fidlIo.NodeInterface{
+							Channel: zx.Channel(zx.StdioHandles[i]),
+						},
+					},
+				}, nil
 			case zx.ObjectTypeSocket:
 				return fdio.NewPipe(zx.Socket(zx.StdioHandles[i])), nil
 			case zx.ObjectTypeLog:
@@ -437,7 +441,6 @@ func Write(fd int, p []byte) (n int, err error) {
 		fdsMu.Unlock()
 		return f.Write(p)
 	}
-	return 0, EINVAL
 }
 
 func Seek(fd int, offset int64, whence int) (int64, error) {
