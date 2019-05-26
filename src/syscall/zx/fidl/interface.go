@@ -72,9 +72,8 @@ type ChannelProxy struct {
 var _ Proxy = &ChannelProxy{}
 
 // IsValid returns true if the underlying channel is a valid handle.
-func (p ChannelProxy) IsValid() bool {
-	h := zx.Handle(p.Channel)
-	return h.IsValid()
+func (p *ChannelProxy) IsValid() bool {
+	return p.Channel.Handle().IsValid()
 }
 
 func unmarshalForOrdinal(ordinal uint32, respb []byte, resph []zx.Handle, resp Message, gen_ordinal ...uint32) error {
@@ -125,8 +124,7 @@ func (p *ChannelProxy) RecvNew(ordinal uint32, resp Message, gen_ordinal ...uint
 	defer messageHandlesPool.Put(resph)
 
 	// Wait on the channel to be readable or close.
-	h := zx.Handle(p.Channel)
-	sigs, err := zxwait.Wait(h,
+	sigs, err := zxwait.Wait(*p.Channel.Handle(),
 		zx.SignalChannelReadable|zx.SignalChannelPeerClosed,
 		zx.TimensecInfinite,
 	)
@@ -183,10 +181,9 @@ type SocketControlProxy struct {
 // Assert that SocketControlProxy implements the Proxy interface.
 var _ Proxy = &SocketControlProxy{}
 
-// IsValid returns true if the underlying channel is a valid handle.
-func (p SocketControlProxy) IsValid() bool {
-	h := zx.Handle(p.Socket)
-	return h.IsValid()
+// IsValid returns true if the underlying socket is a valid handle.
+func (p *SocketControlProxy) IsValid() bool {
+	return p.Socket.Handle().IsValid()
 }
 
 // Send sends the request over the socket control plane with the
@@ -218,8 +215,7 @@ func (p *SocketControlProxy) RecvNew(ordinal uint32, resp Message, gen_ordinal .
 	defer messageBytesPool.Put(respb)
 
 	// Wait on the socket control plane to be readable or close.
-	h := zx.Handle(p.Socket)
-	sigs, err := zxwait.Wait(h,
+	sigs, err := zxwait.Wait(*p.Socket.Handle(),
 		zx.SignalSocketControlReadable|zx.SignalSocketPeerClosed,
 		zx.TimensecInfinite,
 	)

@@ -1,3 +1,3 @@
-package fidl
-
 //+build !fuchsia
+
+package fidl
