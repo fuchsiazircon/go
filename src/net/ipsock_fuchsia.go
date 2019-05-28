@@ -12,7 +12,6 @@ import (
 	"syscall"
 	"syscall/zx"
 	"syscall/zx/fdio"
-	"syscall/zx/fidl"
 	"syscall/zx/mxnet"
 	zxnet "syscall/zx/net"
 	"syscall/zx/zxsocket"
@@ -61,21 +60,8 @@ func favoriteAddrFamily(net string, laddr, raddr sockaddr, mode string) (family 
 }
 
 var socketProvider struct {
-	mu sync.Mutex
-	h  zx.Handle
-}
-
-func getSocketProvider() zx.Handle {
-	socketProvider.mu.Lock()
-	defer socketProvider.mu.Unlock()
-	if socketProvider.h == zx.HandleInvalid {
-		if c0, c1, err := zx.NewChannel(0); err == nil {
-			if err := fdio.ServiceConnect("/svc/"+zxnet.SocketProviderName, zx.Handle(c0)); err == nil {
-				socketProvider.h = zx.Handle(c1)
-			}
-		}
-	}
-	return socketProvider.h
+	once  sync.Once
+	proxy zxnet.SocketProviderInterface
 }
 
 func dialFuchsia(ctx context.Context, net string, laddr, raddr sockaddr) (fd *netFD, err error) {
@@ -86,17 +72,23 @@ func dialFuchsia(ctx context.Context, net string, laddr, raddr sockaddr) (fd *ne
 		sotype = syscall.SOCK_DGRAM
 	}
 
-	var sp zxnet.SocketProviderInterface
 	// Wait for the network stack to publish the socket device.
 	// See similar logic in zircon/system/ulib/fdio/bsdsocket.c.
-	for i := 0; i < 40; i++ {
-		if h := getSocketProvider(); h.IsValid() {
-			sp = zxnet.SocketProviderInterface(fidl.ChannelProxy{Channel: zx.Channel(h)})
-			break
+	socketProvider.once.Do(func() {
+		c0, c1, err := zx.NewChannel(0)
+		if err != nil {
+			panic(err)
 		}
-		time.Sleep(250 * time.Millisecond)
-	}
-	code, s, err := sp.Socket(int16(family), int16(sotype), syscall.IPPROTO_IP)
+		for i := 0; i < 40; i++ {
+			if err := fdio.ServiceConnect("/svc/"+zxnet.SocketProviderName, c0.Handle()); err != nil {
+				time.Sleep(250 * time.Millisecond)
+				continue
+			}
+			socketProvider.proxy = zxnet.SocketProviderInterface{Channel: c1}
+		}
+	})
+
+	code, s, err := socketProvider.proxy.Socket(int16(family), int16(sotype), syscall.IPPROTO_IP)
 	if err != nil {
 		return nil, err
 	}

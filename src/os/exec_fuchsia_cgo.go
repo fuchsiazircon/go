@@ -163,25 +163,22 @@ func charsAsString(s []C.char) string {
 }
 
 func (p *Process) kill() error {
-	procHandle := zx.Handle(p.handle)
-	status := zx.Sys_task_kill(procHandle)
-	if status != zx.ErrOk {
-		return errors.New("kill error: " + itoa(int(status)))
+	if status := zx.Sys_task_kill(zx.Handle(p.handle)); status != zx.ErrOk {
+		return &zx.Error{Status: status, Text: "Process.kill"}
 	}
 	return nil
 }
 
-func (p *Process) wait() (ps *ProcessState, err error) {
+func (p *Process) wait() (*ProcessState, error) {
 	procHandle := zx.Handle(p.handle)
-	_, err = zxwait.Wait(procHandle, zx.SignalTaskTerminated, zx.TimensecInfinite)
-	if err != nil {
+	if _, err := zxwait.Wait(procHandle, zx.SignalTaskTerminated, zx.TimensecInfinite); err != nil {
 		return nil, err
 	}
-	procInfo := C.zx_info_process_t{}
+	var procInfo C.zx_info_process_t
 	status := zx.Sys_object_get_info(procHandle, zx.ObjectInfoProcess, unsafe.Pointer(&procInfo), C.sizeof_zx_info_process_t, nil, nil)
 	if status != zx.ErrOk {
-		return nil, errors.New("error retrieving process info: " + itoa(int(status)))
+		return nil, &zx.Error{Status: status, Text: "object_get_info(OBJECT_INFO_PROCESS)"}
 	}
 	defer p.Release()
-	return &ProcessState{int(procInfo.return_code)}, nil
+	return &ProcessState{retCode: int(procInfo.return_code)}, nil
 }

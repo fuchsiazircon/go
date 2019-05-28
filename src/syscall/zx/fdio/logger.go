@@ -26,8 +26,7 @@ func NewLogger(log zx.Log) *Logger {
 
 // Clone makes a clone of the object.
 func (f *Logger) Clone() (FDIO, error) {
-	logHandle := zx.Handle(f.log)
-	h, err := logHandle.Duplicate(zx.RightSameRights)
+	h, err := f.log.Handle().Duplicate(zx.RightSameRights)
 	if err != nil {
 		return nil, err
 	}
@@ -36,7 +35,7 @@ func (f *Logger) Clone() (FDIO, error) {
 
 // Handle returns the underlying log handle as an untyped handle.
 func (f *Logger) Handles() []zx.Handle {
-	return []zx.Handle{zx.Handle(f.log)}
+	return []zx.Handle{f.log.Handle()}
 }
 
 // Close closes the object.

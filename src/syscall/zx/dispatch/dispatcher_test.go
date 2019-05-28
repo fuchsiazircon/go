@@ -45,7 +45,7 @@ func TestWait(t *testing.T) {
 			return WaitFinished
 		}
 
-		_, err = d.BeginWait(zx.Handle(h0), zx.SignalChannelPeerClosed, 0, handler)
+		_, err = d.BeginWait(h0.Handle(), zx.SignalChannelPeerClosed, 0, handler)
 		if err != nil {
 			return err
 		}
@@ -88,7 +88,7 @@ func TestWait(t *testing.T) {
 			return WaitFinished
 		}
 
-		_, err = d.BeginWait(zx.Handle(h0), zx.SignalChannelReadable, 0, handler)
+		_, err = d.BeginWait(h0.Handle(), zx.SignalChannelReadable, 0, handler)
 		if err != nil {
 			return err
 		}
@@ -124,7 +124,7 @@ func TestWait(t *testing.T) {
 			return WaitFinished
 		}
 
-		id, err := d.BeginWait(zx.Handle(h0), zx.SignalChannelPeerClosed, HandleShutdown, handler)
+		id, err := d.BeginWait(h0.Handle(), zx.SignalChannelPeerClosed, HandleShutdown, handler)
 		if err != nil {
 			return err
 		}
@@ -151,7 +151,7 @@ func TestWait(t *testing.T) {
 		}
 		d.Close()
 
-		_, err = d.BeginWait(zx.Handle(h0), zx.SignalChannelPeerClosed, 0, handler)
+		_, err = d.BeginWait(h0.Handle(), zx.SignalChannelPeerClosed, 0, handler)
 		if err == nil {
 			t.Fatal("unexpected success for BeginWait on shut down dispatcher")
 		}
@@ -173,7 +173,7 @@ func TestWait(t *testing.T) {
 			return WaitFinished
 		}
 
-		_, err = d.BeginWait(zx.Handle(h0), zx.SignalChannelPeerClosed, HandleShutdown, handler)
+		_, err = d.BeginWait(h0.Handle(), zx.SignalChannelPeerClosed, HandleShutdown, handler)
 		if err != nil {
 			return err
 		}
@@ -209,7 +209,7 @@ func TestWait(t *testing.T) {
 				return WaitFinished
 			}
 
-			_, err = d.BeginWait(zx.Handle(h0), zx.SignalChannelPeerClosed, 0, handler)
+			_, err = d.BeginWait(h0.Handle(), zx.SignalChannelPeerClosed, 0, handler)
 			if err != nil {
 				return err
 			}

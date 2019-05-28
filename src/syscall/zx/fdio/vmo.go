@@ -32,7 +32,7 @@ func NewVMOFile(handle zx.VMO, offset uint64, length uint64) (*VMOFile, error) {
 }
 
 func (f *VMOFile) Handles() []zx.Handle {
-	return []zx.Handle{zx.Handle(f.h)}
+	return []zx.Handle{f.h.Handle()}
 }
 
 func (f *VMOFile) Clone() (FDIO, error) {
@@ -40,11 +40,7 @@ func (f *VMOFile) Clone() (FDIO, error) {
 }
 
 func (f *VMOFile) Close() error {
-	if err := f.h.Close(); err != nil {
-		return err
-	}
-	f.h = 0
-	return nil
+	return f.h.Close()
 }
 
 func (f *VMOFile) Sync() error {

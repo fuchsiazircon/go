@@ -124,7 +124,7 @@ func (p *ChannelProxy) RecvNew(ordinal uint32, resp Message, gen_ordinal ...uint
 	defer messageHandlesPool.Put(resph)
 
 	// Wait on the channel to be readable or close.
-	sigs, err := zxwait.Wait(*p.Channel.Handle(),
+	sigs, err := zxwait.Wait(p.Channel.Handle(),
 		zx.SignalChannelReadable|zx.SignalChannelPeerClosed,
 		zx.TimensecInfinite,
 	)
@@ -215,7 +215,7 @@ func (p *SocketControlProxy) RecvNew(ordinal uint32, resp Message, gen_ordinal .
 	defer messageBytesPool.Put(respb)
 
 	// Wait on the socket control plane to be readable or close.
-	sigs, err := zxwait.Wait(*p.Socket.Handle(),
+	sigs, err := zxwait.Wait(p.Socket.Handle(),
 		zx.SignalSocketControlReadable|zx.SignalSocketPeerClosed,
 		zx.TimensecInfinite,
 	)
