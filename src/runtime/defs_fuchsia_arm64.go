@@ -5,11 +5,12 @@
 package runtime
 
 type generalRegs struct {
-	r    [30]uint64
-	lr   uint64
-	sp   uint64
-	pc   uint64
-	cpsr uint64
+	r     [30]uint64
+	lr    uint64
+	sp    uint64
+	pc    uint64
+	cpsr  uint64
+	tpidr uint64
 }
 
 func (r *generalRegs) rPC() uintptr { return uintptr(r.pc) }
