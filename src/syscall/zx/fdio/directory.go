@@ -8,7 +8,6 @@ package fdio
 
 import (
 	"syscall/zx"
-	"syscall/zx/fidl"
 	"syscall/zx/io"
 )
 
@@ -36,7 +35,6 @@ func (d *Directory) DirectoryInterface() *io.DirectoryAdminInterface {
 
 // Close closes the Directory object.
 func (d *Directory) Close() error {
-	defer ((*fidl.ChannelProxy)(d.Node.NodeInterface)).Close()
 	if status, err := d.Node.NodeInterface.Close(); err != nil {
 		return err
 	} else if zx.Status(status) != zx.ErrOk {
@@ -54,15 +52,15 @@ func (d *Directory) Open(pathname string, flags uint32, mode uint32) (FDIO, erro
 	}
 	err = d.DirectoryInterface().Open(flags|io.OpenFlagDescribe, mode, pathname, req)
 	if err != nil {
-		((*fidl.ChannelProxy)(obj)).Close()
+		obj.Close()
 		return nil, err
 	}
 	status, info, err := obj.ExpectOnOpen()
 	if err != nil {
-		((*fidl.ChannelProxy)(obj)).Close()
+		obj.Close()
 		return nil, err
 	} else if zx.Status(status) != zx.ErrOk {
-		((*fidl.ChannelProxy)(obj)).Close()
+		obj.Close()
 		return nil, &zx.Error{Status: zx.Status(status), Text: "io.directory.Open"}
 	}
 	return nodeFromInfo(info, obj)

@@ -1335,7 +1335,7 @@ func (m mHandle) marshal(v reflect.Value, out *encoder) error {
 	// The underlying type of all the handles is a uint32, so we're
 	// safe calling Uint(). This will panic if that is no longer true.
 	raw := zx.Handle(v.Uint())
-	if raw == zx.HandleInvalid {
+	if !raw.IsValid() {
 		if !m.isOpt() {
 			return ErrUnexpectedNullHandle
 		}
