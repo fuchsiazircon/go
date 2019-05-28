@@ -25,7 +25,7 @@ func (f *File) FileInterface() *io.FileInterface {
 // Handles returns all the underlying handles for this file,
 // which is the control channel and an event.
 func (f *File) Handles() []zx.Handle {
-	return append(f.Node.Handles(), zx.Handle(f.Event))
+	return append(f.Node.Handles(), f.Event.Handle())
 }
 
 // Close closes all the control channel and event associated with the file

@@ -170,7 +170,7 @@ func general() []example {
 			D: zx.VMO(zx.HandleInvalid),
 		}, 16},
 		{"handle2", &TestHandle2{
-			A: []zx.Handle{zx.Handle(vmo)},
+			A: []zx.Handle{vmo.Handle()},
 			B: []zx.VMO{zx.VMO(zx.HandleInvalid)},
 		}, 48},
 

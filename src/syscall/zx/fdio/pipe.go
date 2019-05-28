@@ -29,11 +29,11 @@ func NewPipe(s zx.Socket) *Pipe {
 }
 
 func (f *Pipe) Wait(signals zx.Signals, timeout zx.Time) (observed zx.Signals, err error) {
-	return zxwait.Wait(zx.Handle(f.s), signals, timeout)
+	return zxwait.Wait(f.s.Handle(), signals, timeout)
 }
 
 func (f *Pipe) Handles() []zx.Handle {
-	return []zx.Handle{zx.Handle(f.s)}
+	return []zx.Handle{f.s.Handle()}
 }
 
 func (f *Pipe) Clone() (FDIO, error) {
@@ -45,11 +45,7 @@ func (f *Pipe) Clone() (FDIO, error) {
 }
 
 func (f *Pipe) Close() error {
-	if err := f.s.Close(); err != nil {
-		return err
-	}
-	f.s = zx.Socket(zx.HandleInvalid)
-	return nil
+	return f.s.Close()
 }
 
 func (f *Pipe) Sync() error {

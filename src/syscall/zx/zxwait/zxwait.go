@@ -110,7 +110,7 @@ func (w *waiter) dequeue() {
 		waiting.handle = zx.HandleInvalid
 		w.mu.Unlock()
 
-		if handle != zx.HandleInvalid {
+		if handle.IsValid() {
 			waiting.wakeup(pkt.Signal().Observed)
 		}
 	}
