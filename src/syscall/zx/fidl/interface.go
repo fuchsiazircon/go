@@ -141,7 +141,7 @@ func (p *ChannelProxy) SendNew(ordinal uint32, req Message) error {
 	// Write the encoded bytes to the channel.
 	return withRetry(func() error {
 		return p.Channel.Write(respb[:nb], resph[:nh], 0)
-	}, *p.Channel.Handle(), zx.SignalChannelWritable, zx.SignalChannelPeerClosed)
+	}, p.Channel.Handle(), zx.SignalChannelWritable, zx.SignalChannelPeerClosed)
 }
 
 // Recv waits for an event and writes the response into the response.
@@ -157,7 +157,7 @@ func (p *ChannelProxy) RecvNew(ordinal uint32, resp Message, gen_ordinal ...uint
 		var err error
 		nb, nh, err = p.Channel.Read(respb[:], resph[:], 0)
 		return err
-	}, *p.Channel.Handle(), zx.SignalChannelReadable, zx.SignalChannelPeerClosed); err != nil {
+	}, p.Channel.Handle(), zx.SignalChannelReadable, zx.SignalChannelPeerClosed); err != nil {
 		return err
 	}
 
@@ -230,7 +230,7 @@ func (p *SocketControlProxy) SendNew(ordinal uint32, req Message) error {
 	return withRetry(func() error {
 		_, err := p.Socket.Write(respb[:nb], zx.SocketControl)
 		return err
-	}, *p.Socket.Handle(), zx.SignalSocketControlWriteable, zx.SignalSocketPeerClosed)
+	}, p.Socket.Handle(), zx.SignalSocketControlWriteable, zx.SignalSocketPeerClosed)
 }
 
 // Recv waits for an event and writes the response.
@@ -245,7 +245,7 @@ func (p *SocketControlProxy) RecvNew(ordinal uint32, resp Message, gen_ordinal .
 		var err error
 		nb, err = p.Socket.Read(respb[:], zx.SocketControl)
 		return err
-	}, *p.Socket.Handle(), zx.SignalSocketControlReadable, zx.SignalSocketPeerClosed); err != nil {
+	}, p.Socket.Handle(), zx.SignalSocketControlReadable, zx.SignalSocketPeerClosed); err != nil {
 		return err
 	}
 

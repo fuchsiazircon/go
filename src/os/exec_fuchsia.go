@@ -52,9 +52,7 @@ func (p *ProcessState) userTime() time.Duration {
 }
 
 func (p *Process) release() error {
-	h := atomic.SwapUintptr(&p.handle, uintptr(zx.HandleInvalid))
-	procHandle := zx.Handle(h)
-	if err := procHandle.Close(); err != nil {
+	if err := zx.Handle(atomic.SwapUintptr(&p.handle, uintptr(zx.HandleInvalid))).Close(); err != nil {
 		return err
 	}
 	// no need for a finalizer anymore

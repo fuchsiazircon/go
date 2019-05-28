@@ -79,7 +79,7 @@ func TestProxy(t *testing.T) {
 							msg = respb[:nb]
 						}
 						return err
-					}, *receiver.Channel.Handle(), zx.SignalChannelReadable, zx.SignalChannelPeerClosed); err != nil {
+					}, receiver.Channel.Handle(), zx.SignalChannelReadable, zx.SignalChannelPeerClosed); err != nil {
 						t.Fatal(err)
 					}
 
@@ -90,7 +90,7 @@ func TestProxy(t *testing.T) {
 							msg = respb[:nb]
 						}
 						return err
-					}, *receiver.Socket.Handle(), zx.SignalSocketControlReadable, zx.SignalSocketPeerClosed); err != nil {
+					}, receiver.Socket.Handle(), zx.SignalSocketControlReadable, zx.SignalSocketPeerClosed); err != nil {
 						t.Fatal(err)
 					}
 

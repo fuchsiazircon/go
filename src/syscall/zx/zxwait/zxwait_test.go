@@ -24,7 +24,7 @@ func TestWaitPreexisting(t *testing.T) {
 	}()
 
 	for _, ch := range [...]zx.Channel{c0, c1} {
-		obs, err := zxwait.Wait(*ch.Handle(), zx.SignalChannelWritable, zx.TimensecInfinite)
+		obs, err := zxwait.Wait(ch.Handle(), zx.SignalChannelWritable, zx.TimensecInfinite)
 		if err != nil {
 			t.Fatal(err)
 		}
@@ -51,7 +51,7 @@ func TestWait(t *testing.T) {
 		pair := [...]zx.Channel{ch1, ch2}
 		pairs = append(pairs, pair)
 		go func() {
-			obs, err := zxwait.Wait(*pair[0].Handle(), zx.SignalChannelReadable, zx.TimensecInfinite)
+			obs, err := zxwait.Wait(pair[0].Handle(), zx.SignalChannelReadable, zx.TimensecInfinite)
 			ch <- waitResult{obs: obs, err: err}
 		}()
 	}
@@ -85,7 +85,7 @@ func TestWait_LocalClose(t *testing.T) {
 		wg.Add(1)
 		go func() {
 			wg.Done()
-			obs, err := zxwait.Wait(*event.Handle(), 0, zx.TimensecInfinite)
+			obs, err := zxwait.Wait(event.Handle(), 0, zx.TimensecInfinite)
 			ch <- waitResult{obs: obs, err: err}
 		}()
 	}
@@ -96,7 +96,7 @@ func TestWait_LocalClose(t *testing.T) {
 	}
 	// Guarantee at least one result happens after local close.
 	{
-		obs, err := zxwait.Wait(*event.Handle(), 0, zx.TimensecInfinite)
+		obs, err := zxwait.Wait(event.Handle(), 0, zx.TimensecInfinite)
 		ch <- waitResult{obs: obs, err: err}
 	}
 	var badHandle, cancelled int

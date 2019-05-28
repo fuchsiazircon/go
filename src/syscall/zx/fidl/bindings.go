@@ -114,7 +114,7 @@ func (b *Binding) Init(errHandler func(error)) error {
 
 	// Start the wait on the Channel.
 	id, err := d.BeginWait(
-		zx.Handle(b.Channel),
+		b.Channel.Handle(),
 		zx.SignalChannelReadable|zx.SignalChannelPeerClosed,
 		0,
 		h,
@@ -180,7 +180,7 @@ func (b *Binding) dispatch() (shouldWait bool, err error) {
 func (b *Binding) Close() error {
 	b.stateMu.Lock()
 	defer b.stateMu.Unlock()
-	if zx.Handle(b.Channel) == zx.HandleInvalid || b.state == cleanup {
+	if !b.Channel.Handle().IsValid() || b.state == cleanup {
 		panic(prefix + "double binding close")
 	}
 	switch b.state {

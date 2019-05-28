@@ -34,12 +34,12 @@ func NewSocket(s zx.Socket) *Socket {
 }
 
 func (s *Socket) Wait(signals zx.Signals, timeout zx.Time) (zx.Signals, error) {
-	return zxwait.Wait(zx.Handle(s.Socket), signals, timeout)
+	return zxwait.Wait(s.Socket.Handle(), signals, timeout)
 }
 
 // Handles returns the underlying handles for this Socket.
 func (s *Socket) Handles() []zx.Handle {
-	return []zx.Handle{zx.Handle(s.Socket)}
+	return []zx.Handle{s.Socket.Handle()}
 }
 
 // Clone makes a clone of the object.
