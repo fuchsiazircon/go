@@ -53,7 +53,7 @@ func osinit() {
 			zx.StdioHandles[i] = fdioHandles.stdioClones[i]
 			zx.StdioHandleTypes[i] = int(fdioHandles.stdioCloneTypes[i])
 		}
-		zx.ProcHandle = zx.Handle(fdioHandles.processSelf)
+		zx.ProcHandle = fdioHandles.processSelf
 		zx.VMARRoot = zx.VMAR(fdioHandles.vmarRootSelf)
 	} else {
 		// TODO: implement cgo-less init
@@ -146,9 +146,9 @@ var gothreadname = []byte("gothread")
 //go:nowritebarrier
 func newosproc(mp *m) {
 	stk := unsafe.Pointer(mp.g0.stack.hi)
-	p := zx.Handle(0) // TODO: only works due to temporary hack in zircon
 	var h zx.Handle
-	status := zx.Sys_thread_create(p, &gothreadname[0], uint(len(gothreadname)), 0, &h)
+	// TODO: only works due to temporary hack in zircon
+	status := zx.Sys_thread_create(zx.HandleInvalid, &gothreadname[0], uint(len(gothreadname)), 0, &h)
 	if status < 0 {
 		println("runtime: newosproc zx.Sys_thread_create failed:", h)
 		exit(2)
@@ -234,21 +234,18 @@ const _NSIG = 65 // TODO
 
 const (
 	ZX_CLOCK_MONOTONIC           = 0
-	ZX_HANDLE_INVALID            = 0
 	ZX_INFO_THREAD               = uint32(10)
-	ZX_OK                        = int32(0)
 	ZX_THREAD_STATE_GENERAL_REGS = uint32(0)
 	ZX_THREAD_STATE_NEW          = uint32(0)
 	ZX_THREAD_SUSPENDED          = uint32(1 << 5)
 	ZX_THREAD_TERMINATED         = uint32(1 << 3)
-	ZX_TIME_INFINITE             = int64(^uint64(1 << 63))
 	ZX_TIMER_SIGNALED            = uint32(1 << 3)
 	ZX_TIMER_SLACK_EARLY         = 1
 )
 
 //go:nosplit
 func nanotime() int64 {
-	return int64(zx.Sys_clock_get(ZX_CLOCK_MONOTONIC))
+	return int64(zx.Sys_clock_get_monotonic())
 }
 
 //go:linkname time_now time.now
@@ -354,7 +351,7 @@ const (
 var (
 	profTimer   uint32 // timer handle
 	profThread  uint32 // thread handle
-	profHz      = ZX_TIME_INFINITE
+	profHz      = int64(zx.TimensecInfinite)
 	profName    = []byte("profiler")
 	profStk     unsafe.Pointer
 	profStkFail = []byte("runtime: failed to allocate stack for the new OS thread\n")
@@ -375,7 +372,7 @@ func profilem(mp *m, thread uint32) {
 	var info zxInfoThread
 	var actualSize uint64
 	var availSize uint64
-	if status := vdsoCall_zx_object_get_info(thread, ZX_INFO_THREAD, unsafe.Pointer(&info), uint(unsafe.Sizeof(info)), unsafe.Pointer(&actualSize), unsafe.Pointer(&availSize)); status != ZX_OK {
+	if status := vdsoCall_zx_object_get_info(thread, ZX_INFO_THREAD, unsafe.Pointer(&info), uint(unsafe.Sizeof(info)), unsafe.Pointer(&actualSize), unsafe.Pointer(&availSize)); status != int32(zx.ErrOk) {
 		return
 	}
 	if info.state == ZX_THREAD_STATE_NEW {
@@ -383,7 +380,7 @@ func profilem(mp *m, thread uint32) {
 	}
 
 	// Wait for the thread to be suspended.
-	if status := profiler_object_wait_one(thread, ZX_THREAD_SUSPENDED|ZX_THREAD_TERMINATED, ZX_TIME_INFINITE, &observed); status != ZX_OK {
+	if status := profiler_object_wait_one(thread, ZX_THREAD_SUSPENDED|ZX_THREAD_TERMINATED, int64(zx.TimensecInfinite), &observed); status != int32(zx.ErrOk) {
 		return
 	}
 
@@ -393,7 +390,7 @@ func profilem(mp *m, thread uint32) {
 	}
 
 	var r generalRegs
-	if status := vdsoCall_zx_thread_read_state(thread, ZX_THREAD_STATE_GENERAL_REGS, unsafe.Pointer(&r), uint(unsafe.Sizeof(r))); status != ZX_OK {
+	if status := vdsoCall_zx_thread_read_state(thread, ZX_THREAD_STATE_GENERAL_REGS, unsafe.Pointer(&r), uint(unsafe.Sizeof(r))); status != int32(zx.ErrOk) {
 		return
 	}
 
@@ -412,7 +409,7 @@ func profileLoop() {
 	me := getg().m
 	for {
 		var observed uint32
-		if status := profiler_object_wait_one(profTimer, ZX_TIMER_SIGNALED, ZX_TIME_INFINITE, &observed); status != ZX_OK {
+		if status := profiler_object_wait_one(profTimer, ZX_TIMER_SIGNALED, int64(zx.TimensecInfinite), &observed); status != int32(zx.ErrOk) {
 			continue
 		}
 
@@ -424,12 +421,12 @@ func profileLoop() {
 			thread := uint32(atomic.Loaduintptr(&mp.thread))
 			// Do not profile threads blocked on Notes (this includes idle worker threads, idle timer thread,
 			// idle heap scavenger, etc.). Do not profile this thread.
-			if thread == ZX_HANDLE_INVALID || mp.profilehz == 0 || mp.blocked || mp == me {
+			if !zx.Handle(thread).IsValid() || mp.profilehz == 0 || mp.blocked || mp == me {
 				continue
 			}
 
 			var token uint32
-			if status := vdsoCall_zx_task_suspend_token(thread, unsafe.Pointer(&token)); status == ZX_OK {
+			if status := vdsoCall_zx_task_suspend_token(thread, unsafe.Pointer(&token)); status == int32(zx.ErrOk) {
 				profilem(mp, thread)
 			}
 			vdsoCall_zx_handle_close(token)
@@ -437,7 +434,7 @@ func profileLoop() {
 		}
 
 		due := vdsoCall_zx_deadline_after(profHz)
-		if status := vdsoCall_zx_timer_set(profTimer, due, ZX_TIMER_SLACK_EARLY); status != ZX_OK {
+		if status := vdsoCall_zx_timer_set(profTimer, due, ZX_TIMER_SLACK_EARLY); status != int32(zx.ErrOk) {
 			// TODO: what do?
 			return
 		}
@@ -451,8 +448,8 @@ func setProcessCPUProfiler(hz int32) {
 	// This function is entered in the critical section guarded by
 	// prof.signalLock in proc.go and is thus safe to assume the profiler's
 	// timer is created atomically.
-	if profTimer == ZX_HANDLE_INVALID {
-		if status := vdsoCall_zx_timer_create(ZX_TIMER_SLACK_EARLY, ZX_CLOCK_MONOTONIC, unsafe.Pointer(&profTimer)); status != ZX_OK {
+	if !zx.Handle(profTimer).IsValid() {
+		if status := vdsoCall_zx_timer_create(ZX_TIMER_SLACK_EARLY, ZX_CLOCK_MONOTONIC, unsafe.Pointer(&profTimer)); status != int32(zx.ErrOk) {
 			// TODO: what do?
 			return
 		}
@@ -463,7 +460,7 @@ func setProcessCPUProfiler(hz int32) {
 
 func setThreadCPUProfiler(hz int32) {
 	// Don't do anything if we don't have a timer yet.
-	if profTimer == ZX_HANDLE_INVALID {
+	if !zx.Handle(profTimer).IsValid() {
 		return
 	}
 
@@ -480,12 +477,12 @@ func setThreadCPUProfiler(hz int32) {
 
 		profHz = ns
 		due := vdsoCall_zx_deadline_after(ns)
-		if status := vdsoCall_zx_timer_set(profTimer, due, ZX_TIMER_SLACK_EARLY); status != ZX_OK {
+		if status := vdsoCall_zx_timer_set(profTimer, due, ZX_TIMER_SLACK_EARLY); status != int32(zx.ErrOk) {
 			// TODO: what do?
 			return
 		}
 	} else {
-		if status := vdsoCall_zx_timer_cancel(profTimer); status != ZX_OK {
+		if status := vdsoCall_zx_timer_cancel(profTimer); status != int32(zx.ErrOk) {
 			return
 		}
 	}
