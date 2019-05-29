@@ -358,6 +358,11 @@ func createOptMarshalerForField(typ reflect.Type, bounds bounds) (Marshaler, err
 		return mOptString(m), nil
 	case mVector:
 		return mOptVector(m), nil
+	case mEmptyStruct:
+		return mOptStructUnionTable{
+			Marshaler: m,
+			elemTyp:   typ,
+		}, nil
 	case mStruct:
 		return mOptStructUnionTable{
 			Marshaler: m,
