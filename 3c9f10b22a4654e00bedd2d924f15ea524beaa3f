@@ -70,6 +70,30 @@
       "revId": "3c9f10b22a4654e00bedd2d924f15ea524beaa3f",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0b754c9d_6a871bc9",
+        "filename": "src/net/tcpsockopt_fuchsia.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 9195
+      },
+      "writtenOn": "2019-05-29T01:44:49Z",
+      "side": 1,
+      "message": "Just look for various inline shifts, it\u0027s the most common use case for shifts in network code. There are plenty of examples, but mostly they\u0027re done inline writing into buffers.\n\nAs for the deps test, it also contains this:\n\n  // pkgDeps defines the expected dependencies between packages in\n  // the Go source tree. It is a statement of policy.\n  // Changes should not be made to this map without prior discussion.\n\nI don\u0027t think this issue should be detaining this CL, do you disagree?",
+      "parentUuid": "4bcdd0bd_933f755a",
+      "range": {
+        "startLine": 28,
+        "startChar": 1,
+        "endLine": 28,
+        "endChar": 12
+      },
+      "revId": "3c9f10b22a4654e00bedd2d924f15ea524beaa3f",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
     }
   ]
 }
