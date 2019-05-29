@@ -7,7 +7,6 @@ package net
 import (
 	"context"
 	"errors"
-	"strings"
 	"sync"
 	"syscall"
 	"syscall/zx"
@@ -82,7 +81,7 @@ func dialFuchsia(ctx context.Context, net string, laddr, raddr sockaddr) (fd *ne
 	family, _ := favoriteAddrFamily(net, laddr, raddr, "dial")
 
 	sotype := syscall.SOCK_STREAM
-	if strings.HasPrefix(net, "udp") {
+	if stringsHasPrefix(net, "udp") {
 		sotype = syscall.SOCK_DGRAM
 	}
 

@@ -25,7 +25,6 @@ import "C"
 
 import (
 	"errors"
-	"strings"
 	"syscall"
 	"syscall/zx"
 	"syscall/zx/zxwait"
@@ -104,7 +103,9 @@ func fdioStartProcess(name string, argv []string, attr *ProcAttr) (zx.Handle, er
 	if attr.Dir != "" {
 		found := false
 		for i, s := range env {
-			if strings.HasPrefix(s, "PWD=") {
+			const prefix = "PWD="
+			// strings.HasPrefix
+			if len(s) >= len(prefix) && s[:len(prefix)] == prefix {
 				found = true
 				env[i] = "PWD=" + attr.Dir
 				break
