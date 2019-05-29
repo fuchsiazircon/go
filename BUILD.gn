@@ -85,6 +85,12 @@ go_test("go_dispatch_test") {
 }
 
 go_test("go_fidl_test") {
+  gopackage = "syscall/zx/fidl"
+}
+
+go_test("go_extended_fidl_test") {
+  # N.B. these tests are not in the fidl package to avoid having to rebuild the
+  # go toolchain while iterating on them.
   gopackage = "syscall/zx/fidl/fidl_test"
   # TODO(pascallouis): Currently, while we take a dependency, the output of
   # this FIDL rule is not directly used, rather the generated bindings were
@@ -145,12 +151,16 @@ test_package("go_stdlib_tests") {
 
 unittest_package("go_fidl_tests") {
   deps = [
+    ":go_extended_fidl_test",
     ":go_fidl_test",
   ]
 
   tests = [
     {
       name = "go_fidl_test"
+    },
+    {
+      name = "go_extended_fidl_test"
     },
   ]
 }
