@@ -94,6 +94,30 @@
       "revId": "3c9f10b22a4654e00bedd2d924f15ea524beaa3f",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b6f6eb9d_5b902757",
+        "filename": "src/net/tcpsockopt_fuchsia.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 30935
+      },
+      "writtenOn": "2019-05-29T15:16:04Z",
+      "side": 1,
+      "message": "Ack.",
+      "parentUuid": "0b754c9d_6a871bc9",
+      "range": {
+        "startLine": 28,
+        "startChar": 1,
+        "endLine": 28,
+        "endChar": 12
+      },
+      "revId": "3c9f10b22a4654e00bedd2d924f15ea524beaa3f",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
     }
   ]
 }
