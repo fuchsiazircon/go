@@ -4,11 +4,11 @@
 
 import("//build/config/clang/clang.gni")
 import("//build/config/sysroot.gni")
+import("//build/fidl/fidl.gni")
 import("//build/go/go_test.gni")
 import("//build/host.gni")
 import("//build/package.gni")
 import("//build/test/test_package.gni")
-import("//build/fidl/fidl.gni")
 
 if (current_toolchain == target_toolchain) {
   _go_root = "$host_tools_dir/goroot"
@@ -17,10 +17,14 @@ if (current_toolchain == target_toolchain) {
   action("makeroot") {
     visibility = [ ":makefuchsia" ]
 
-    inputs = [ "makeroot.go" ]
+    inputs = [
+      "makeroot.go",
+    ]
 
     depfile = "$target_gen_dir/$target_name.d"
-    outputs = [ "$target_gen_dir/$target_name.stamp" ]
+    outputs = [
+      "$target_gen_dir/$target_name.stamp",
+    ]
 
     script = rebase_path(_bootstrap_goroot + "/bin/go")
     args = [
@@ -36,16 +40,20 @@ if (current_toolchain == target_toolchain) {
       "-depfile-root",
       rebase_path(root_build_dir),
       "-stamp-file",
-      rebase_path(outputs[0], root_build_dir)
+      rebase_path(outputs[0], root_build_dir),
     ]
   }
 
   action("makefuchsia") {
     visibility = [ ":go_runtime" ]
-    deps = [":makeroot"]
+    deps = [
+      ":makeroot",
+    ]
 
     depfile = "$target_gen_dir/$target_name.d"
-    outputs = [ "$target_gen_dir/$target_name.stamp" ]
+    outputs = [
+      "$target_gen_dir/$target_name.stamp",
+    ]
 
     script = rebase_path(_bootstrap_goroot + "/bin/go")
     args = [
@@ -78,7 +86,6 @@ go_test("go_dispatch_test") {
 
 go_test("go_fidl_test") {
   gopackage = "syscall/zx/fidl/fidl_test"
-
   # TODO(pascallouis): Currently, while we take a dependency, the output of
   # this FIDL rule is not directly used, rather the generated bindings were
   # copied and checked in.
