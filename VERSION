@@ -1,1 +1,5 @@
+<<<<<<< HEAD   (ecdc8d [fidl][go] Support empty structs as optionals.)
 go1.11.1
+=======
+go1.12.5
+>>>>>>> BRANCH (3a1b4e [release-branch.go1.12] go1.12.5)
