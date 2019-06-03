@@ -1,0 +1,89 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "46998c79_f0a609ca",
+        "filename": "src/syscall/zx/fidl/interface_test.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 31168
+      },
+      "writtenOn": "2019-06-03T07:57:33Z",
+      "side": 1,
+      "message": "technically, no message should be 0 sized. Better to define this as\n\n_ struct{} `fidl2:\"s,1,1\"`\n\nwhich is the representation of an empty struct",
+      "revId": "122bb65f2a770c4e2af7dc1a8f86d8e56d9a2e2e",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1de2a0d2_c7b90dc3",
+        "filename": "src/syscall/zx/fidl/interface_test.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 43,
+      "author": {
+        "id": 31168
+      },
+      "writtenOn": "2019-06-03T07:57:33Z",
+      "side": 1,
+      "message": "Hoist them to top-level for clarity?",
+      "revId": "122bb65f2a770c4e2af7dc1a8f86d8e56d9a2e2e",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6b486cab_44137ebb",
+        "filename": "src/syscall/zx/fidl/interface_test.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 50,
+      "author": {
+        "id": 31168
+      },
+      "writtenOn": "2019-06-03T07:57:33Z",
+      "side": 1,
+      "message": "Add a comment\n\nCreate |concurrency| senders, each sending |numMessages|, and start them.",
+      "revId": "122bb65f2a770c4e2af7dc1a8f86d8e56d9a2e2e",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "dcebac08_8fef7ad5",
+        "filename": "src/syscall/zx/fidl/interface_test.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 68,
+      "author": {
+        "id": 31168
+      },
+      "writtenOn": "2019-06-03T07:57:33Z",
+      "side": 1,
+      "message": "Add comment\n\nConsume |concurrency*numMessages| messages.",
+      "revId": "122bb65f2a770c4e2af7dc1a8f86d8e56d9a2e2e",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "58096040_cade8e2a",
+        "filename": "src/syscall/zx/fidl/interface_test.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 129,
+      "author": {
+        "id": 31168
+      },
+      "writtenOn": "2019-06-03T07:57:33Z",
+      "side": 1,
+      "message": "t.Error(err) so we can see if there are multiple ones?",
+      "revId": "122bb65f2a770c4e2af7dc1a8f86d8e56d9a2e2e",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    }
+  ]
+}
