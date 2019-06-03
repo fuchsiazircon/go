@@ -1,1 +1,5 @@
+<<<<<<< HEAD   (ba3e88 [fidl] add test for contended function calls)
 go1.11.1
+=======
+go1.12.5
+>>>>>>> BRANCH (3a1b4e [release-branch.go1.12] go1.12.5)
