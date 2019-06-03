@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "79f1f050_675747dd",
+        "filename": "src/syscall/zx/fidl/encoding_new.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 361,
+      "author": {
+        "id": 31168
+      },
+      "writtenOn": "2019-06-03T08:43:26Z",
+      "side": 1,
+      "message": "doh!",
+      "revId": "5d8be702f472f7b0ec84be0a2e3839e8aedeffd1",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    }
+  ]
+}
