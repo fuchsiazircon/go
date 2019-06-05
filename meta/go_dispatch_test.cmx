@@ -1,5 +1,10 @@
 {
     "program": {
         "binary": "test/go_dispatch_test"
+    },
+    "sandbox": {
+        "features": [
+            "deprecated-ambient-replace-as-executable"
+        ]
     }
 }
