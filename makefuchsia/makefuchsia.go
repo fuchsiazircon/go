@@ -15,12 +15,12 @@ import (
 	"os"
 	"os/exec"
 	"path/filepath"
-	"strings"
 	"time"
 )
 
 var (
 	flagBootstrapGoroot = flag.String("bootstrap-goroot", "", "Path to go root used for bootstrap")
+	flagGocache         = flag.String("gocache", "", "Path to GOCACHE")
 	flagGoroot          = flag.String("goroot", "", "Path to the output GOROOT")
 
 	flagDepfilePath   = flag.String("depfile", "", "depfile to write into")
@@ -50,11 +50,11 @@ func main() {
 		}
 	}
 
-	env := os.Environ()
-	if *flagBootstrapGoroot == "" {
-		log.Fatal("-bootstrap-goroot is required")
-	}
-	env = append(env, "GOROOT_BOOTSTRAP="+strings.TrimSpace(*flagBootstrapGoroot))
+	env := append(
+		os.Environ(),
+		"GOROOT_BOOTSTRAP="+*flagBootstrapGoroot,
+		"GOCACHE="+*flagGocache,
+	)
 
 	abs, err := filepath.Abs(join(*flagGoroot, "src", "make.bash"))
 	if err != nil {
