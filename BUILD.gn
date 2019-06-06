@@ -5,6 +5,7 @@
 import("//build/config/clang/clang.gni")
 import("//build/config/sysroot.gni")
 import("//build/fidl/fidl.gni")
+import("//build/go/go_build.gni")
 import("//build/go/go_test.gni")
 import("//build/host.gni")
 import("//build/package.gni")
@@ -60,6 +61,8 @@ if (current_toolchain == target_toolchain) {
       "run",
       rebase_path("makefuchsia.go", root_build_dir),
       "-bootstrap-goroot",
+      "-gocache",
+      gocache_dir,
       rebase_path(_bootstrap_goroot),
       "-goroot",
       rebase_path(_go_root, root_build_dir),
