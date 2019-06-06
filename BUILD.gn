@@ -13,24 +13,17 @@ import("//build/test/test_package.gni")
 
 if (current_toolchain == target_toolchain) {
   _go_root = "$host_tools_dir/goroot"
-  _bootstrap_goroot = "//buildtools/${host_platform}/go"
 
-  action("makeroot") {
+  compiled_action("makeroot") {
     visibility = [ ":makefuchsia" ]
-
-    inputs = [
-      "makeroot.go",
-    ]
 
     depfile = "$target_gen_dir/$target_name.d"
     outputs = [
       "$target_gen_dir/$target_name.stamp",
     ]
 
-    script = rebase_path(_bootstrap_goroot + "/bin/go")
+    tool = "makeroot"
     args = [
-      "run",
-      rebase_path("makeroot.go", root_build_dir),
       "-source-goroot",
       rebase_path(".", root_build_dir),
       "-target-goroot",
@@ -45,7 +38,7 @@ if (current_toolchain == target_toolchain) {
     ]
   }
 
-  action("makefuchsia") {
+  compiled_action("makefuchsia") {
     visibility = [ ":go_runtime" ]
     deps = [
       ":makeroot",
@@ -56,12 +49,10 @@ if (current_toolchain == target_toolchain) {
       "$target_gen_dir/$target_name.stamp",
     ]
 
-    script = rebase_path(_bootstrap_goroot + "/bin/go")
+    tool = "makefuchsia"
     args = [
-      "run",
-      rebase_path("makefuchsia.go", root_build_dir),
       "-bootstrap-goroot",
-      rebase_path(_bootstrap_goroot),
+      rebase_path("//buildtools/${host_platform}/go"),
       "-gocache",
       gocache_dir,
       "-goroot",
