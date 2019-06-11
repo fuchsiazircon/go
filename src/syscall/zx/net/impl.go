@@ -407,8 +407,10 @@ func (u *LookupIpOptions) ClearCnameLookup() {
 }
 
 const (
-	ConnectivityOnNetworkReachableOrdinal    uint32 = 1703348424
-	ConnectivityOnNetworkReachableGenOrdinal uint32 = 1703348424
+	ConnectivityOnNetworkReachableOrdinal      uint32 = 1703348424
+	ConnectivityOnNetworkReachableGenOrdinal   uint32 = 1703348424
+	ConnectivityOnNetworkReachableOrdinal64    uint64 = 1703348424 << 32
+	ConnectivityOnNetworkReachableGenOrdinal64 uint64 = 1703348424 << 32
 )
 
 type connectivityOnNetworkReachableResponse struct {
@@ -462,8 +464,12 @@ type ConnectivityStub struct {
 	Impl Connectivity
 }
 
-func (s *ConnectivityStub) DispatchNew(ord uint32, b_ []byte, h_ []_zx.Handle) (_bindings.Message, error) {
-	switch ord {
+func (s_ *ConnectivityStub) DispatchNew(ord uint32, b_ []byte, h_ []_zx.Handle) (_bindings.Message, error) {
+	return s_.Dispatch(_bindings.Ordinal32To64(ord), b_, h_)
+}
+
+func (s_ *ConnectivityStub) Dispatch(ordinal_ uint64, data_ []byte, handles_ []_zx.Handle) (_bindings.Message, error) {
+	switch ordinal_ {
 	}
 	return nil, _bindings.ErrUnknownOrdinal
 }
@@ -491,10 +497,14 @@ func (p *ConnectivityEventProxy) OnNetworkReachable(reachable bool) error {
 }
 
 const (
-	NameLookupLookupIpOrdinal          uint32 = 818031436
-	NameLookupLookupIpGenOrdinal       uint32 = 818031436
-	NameLookupLookupHostnameOrdinal    uint32 = 391654548
-	NameLookupLookupHostnameGenOrdinal uint32 = 391654548
+	NameLookupLookupIpOrdinal            uint32 = 818031436
+	NameLookupLookupIpGenOrdinal         uint32 = 818031436
+	NameLookupLookupIpOrdinal64          uint64 = 818031436 << 32
+	NameLookupLookupIpGenOrdinal64       uint64 = 818031436 << 32
+	NameLookupLookupHostnameOrdinal      uint32 = 391654548
+	NameLookupLookupHostnameGenOrdinal   uint32 = 391654548
+	NameLookupLookupHostnameOrdinal64    uint64 = 391654548 << 32
+	NameLookupLookupHostnameGenOrdinal64 uint64 = 391654548 << 32
 )
 
 type nameLookupLookupIpRequest struct {
@@ -599,23 +609,27 @@ type NameLookupStub struct {
 	Impl NameLookup
 }
 
-func (s *NameLookupStub) DispatchNew(ord uint32, b_ []byte, h_ []_zx.Handle) (_bindings.Message, error) {
-	switch ord {
-	case NameLookupLookupIpOrdinal:
+func (s_ *NameLookupStub) DispatchNew(ord uint32, b_ []byte, h_ []_zx.Handle) (_bindings.Message, error) {
+	return s_.Dispatch(_bindings.Ordinal32To64(ord), b_, h_)
+}
+
+func (s_ *NameLookupStub) Dispatch(ordinal_ uint64, data_ []byte, handles_ []_zx.Handle) (_bindings.Message, error) {
+	switch ordinal_ {
+	case NameLookupLookupIpOrdinal64:
 		in_ := nameLookupLookupIpRequest{}
-		if _, _, err_ := _bindings.UnmarshalNew(b_, h_, &in_); err_ != nil {
+		if _, _, err_ := _bindings.Unmarshal(data_, handles_, &in_); err_ != nil {
 			return nil, err_
 		}
-		result, err_ := s.Impl.LookupIp(in_.Hostname, in_.Options)
+		result, err_ := s_.Impl.LookupIp(in_.Hostname, in_.Options)
 		out_ := nameLookupLookupIpResponse{}
 		out_.Result = result
 		return &out_, err_
-	case NameLookupLookupHostnameOrdinal:
+	case NameLookupLookupHostnameOrdinal64:
 		in_ := nameLookupLookupHostnameRequest{}
-		if _, _, err_ := _bindings.UnmarshalNew(b_, h_, &in_); err_ != nil {
+		if _, _, err_ := _bindings.Unmarshal(data_, handles_, &in_); err_ != nil {
 			return nil, err_
 		}
-		result, err_ := s.Impl.LookupHostname(in_.Addr)
+		result, err_ := s_.Impl.LookupHostname(in_.Addr)
 		out_ := nameLookupLookupHostnameResponse{}
 		out_.Result = result
 		return &out_, err_
@@ -639,10 +653,14 @@ func (s *NameLookupService) EventProxyFor(key _bindings.BindingKey) (*NameLookup
 type NameLookupEventProxy _bindings.ChannelProxy
 
 const (
-	SocketProviderSocketOrdinal         uint32 = 316444173
-	SocketProviderSocketGenOrdinal      uint32 = 316444173
-	SocketProviderGetAddrInfoOrdinal    uint32 = 498796293
-	SocketProviderGetAddrInfoGenOrdinal uint32 = 498796293
+	SocketProviderSocketOrdinal           uint32 = 316444173
+	SocketProviderSocketGenOrdinal        uint32 = 316444173
+	SocketProviderSocketOrdinal64         uint64 = 316444173 << 32
+	SocketProviderSocketGenOrdinal64      uint64 = 316444173 << 32
+	SocketProviderGetAddrInfoOrdinal      uint32 = 498796293
+	SocketProviderGetAddrInfoGenOrdinal   uint32 = 498796293
+	SocketProviderGetAddrInfoOrdinal64    uint64 = 498796293 << 32
+	SocketProviderGetAddrInfoGenOrdinal64 uint64 = 498796293 << 32
 )
 
 type socketProviderSocketRequest struct {
@@ -757,24 +775,28 @@ type SocketProviderStub struct {
 	Impl SocketProvider
 }
 
-func (s *SocketProviderStub) DispatchNew(ord uint32, b_ []byte, h_ []_zx.Handle) (_bindings.Message, error) {
-	switch ord {
-	case SocketProviderSocketOrdinal:
+func (s_ *SocketProviderStub) DispatchNew(ord uint32, b_ []byte, h_ []_zx.Handle) (_bindings.Message, error) {
+	return s_.Dispatch(_bindings.Ordinal32To64(ord), b_, h_)
+}
+
+func (s_ *SocketProviderStub) Dispatch(ordinal_ uint64, data_ []byte, handles_ []_zx.Handle) (_bindings.Message, error) {
+	switch ordinal_ {
+	case SocketProviderSocketOrdinal64:
 		in_ := socketProviderSocketRequest{}
-		if _, _, err_ := _bindings.UnmarshalNew(b_, h_, &in_); err_ != nil {
+		if _, _, err_ := _bindings.Unmarshal(data_, handles_, &in_); err_ != nil {
 			return nil, err_
 		}
-		code, s, err_ := s.Impl.Socket(in_.Domain, in_.Type, in_.Protocol)
+		code, s, err_ := s_.Impl.Socket(in_.Domain, in_.Type, in_.Protocol)
 		out_ := socketProviderSocketResponse{}
 		out_.Code = code
 		out_.S = s
 		return &out_, err_
-	case SocketProviderGetAddrInfoOrdinal:
+	case SocketProviderGetAddrInfoOrdinal64:
 		in_ := socketProviderGetAddrInfoRequest{}
-		if _, _, err_ := _bindings.UnmarshalNew(b_, h_, &in_); err_ != nil {
+		if _, _, err_ := _bindings.Unmarshal(data_, handles_, &in_); err_ != nil {
 			return nil, err_
 		}
-		status, nres, res, err_ := s.Impl.GetAddrInfo(in_.Node, in_.Service, in_.Hints)
+		status, nres, res, err_ := s_.Impl.GetAddrInfo(in_.Node, in_.Service, in_.Hints)
 		out_ := socketProviderGetAddrInfoResponse{}
 		out_.Status = status
 		out_.Nres = nres
@@ -800,26 +822,46 @@ func (s *SocketProviderService) EventProxyFor(key _bindings.BindingKey) (*Socket
 type SocketProviderEventProxy _bindings.ChannelProxy
 
 const (
-	SocketControlBindOrdinal           uint32 = 2092731140
-	SocketControlBindGenOrdinal        uint32 = 2092731140
-	SocketControlConnectOrdinal        uint32 = 345505709
-	SocketControlConnectGenOrdinal     uint32 = 345505709
-	SocketControlListenOrdinal         uint32 = 1117818704
-	SocketControlListenGenOrdinal      uint32 = 1117818704
-	SocketControlAcceptOrdinal         uint32 = 796734679
-	SocketControlAcceptGenOrdinal      uint32 = 796734679
-	SocketControlCloseOrdinal          uint32 = 506040350
-	SocketControlCloseGenOrdinal       uint32 = 506040350
-	SocketControlGetSockNameOrdinal    uint32 = 764939941
-	SocketControlGetSockNameGenOrdinal uint32 = 764939941
-	SocketControlGetPeerNameOrdinal    uint32 = 472396488
-	SocketControlGetPeerNameGenOrdinal uint32 = 472396488
-	SocketControlSetSockOptOrdinal     uint32 = 1365685084
-	SocketControlSetSockOptGenOrdinal  uint32 = 1365685084
-	SocketControlGetSockOptOrdinal     uint32 = 2132650507
-	SocketControlGetSockOptGenOrdinal  uint32 = 2132650507
-	SocketControlIoctlOrdinal          uint32 = 1157859964
-	SocketControlIoctlGenOrdinal       uint32 = 1157859964
+	SocketControlBindOrdinal             uint32 = 2092731140
+	SocketControlBindGenOrdinal          uint32 = 2092731140
+	SocketControlBindOrdinal64           uint64 = 2092731140 << 32
+	SocketControlBindGenOrdinal64        uint64 = 2092731140 << 32
+	SocketControlConnectOrdinal          uint32 = 345505709
+	SocketControlConnectGenOrdinal       uint32 = 345505709
+	SocketControlConnectOrdinal64        uint64 = 345505709 << 32
+	SocketControlConnectGenOrdinal64     uint64 = 345505709 << 32
+	SocketControlListenOrdinal           uint32 = 1117818704
+	SocketControlListenGenOrdinal        uint32 = 1117818704
+	SocketControlListenOrdinal64         uint64 = 1117818704 << 32
+	SocketControlListenGenOrdinal64      uint64 = 1117818704 << 32
+	SocketControlAcceptOrdinal           uint32 = 796734679
+	SocketControlAcceptGenOrdinal        uint32 = 796734679
+	SocketControlAcceptOrdinal64         uint64 = 796734679 << 32
+	SocketControlAcceptGenOrdinal64      uint64 = 796734679 << 32
+	SocketControlCloseOrdinal            uint32 = 506040350
+	SocketControlCloseGenOrdinal         uint32 = 506040350
+	SocketControlCloseOrdinal64          uint64 = 506040350 << 32
+	SocketControlCloseGenOrdinal64       uint64 = 506040350 << 32
+	SocketControlGetSockNameOrdinal      uint32 = 764939941
+	SocketControlGetSockNameGenOrdinal   uint32 = 764939941
+	SocketControlGetSockNameOrdinal64    uint64 = 764939941 << 32
+	SocketControlGetSockNameGenOrdinal64 uint64 = 764939941 << 32
+	SocketControlGetPeerNameOrdinal      uint32 = 472396488
+	SocketControlGetPeerNameGenOrdinal   uint32 = 472396488
+	SocketControlGetPeerNameOrdinal64    uint64 = 472396488 << 32
+	SocketControlGetPeerNameGenOrdinal64 uint64 = 472396488 << 32
+	SocketControlSetSockOptOrdinal       uint32 = 1365685084
+	SocketControlSetSockOptGenOrdinal    uint32 = 1365685084
+	SocketControlSetSockOptOrdinal64     uint64 = 1365685084 << 32
+	SocketControlSetSockOptGenOrdinal64  uint64 = 1365685084 << 32
+	SocketControlGetSockOptOrdinal       uint32 = 2132650507
+	SocketControlGetSockOptGenOrdinal    uint32 = 2132650507
+	SocketControlGetSockOptOrdinal64     uint64 = 2132650507 << 32
+	SocketControlGetSockOptGenOrdinal64  uint64 = 2132650507 << 32
+	SocketControlIoctlOrdinal            uint32 = 1157859964
+	SocketControlIoctlGenOrdinal         uint32 = 1157859964
+	SocketControlIoctlOrdinal64          uint64 = 1157859964 << 32
+	SocketControlIoctlGenOrdinal64       uint64 = 1157859964 << 32
 )
 
 type socketControlBindRequest struct {
@@ -1154,86 +1196,90 @@ type SocketControlStub struct {
 	Impl SocketControl
 }
 
-func (s *SocketControlStub) DispatchNew(ord uint32, b_ []byte, h_ []_zx.Handle) (_bindings.Message, error) {
-	switch ord {
-	case SocketControlBindOrdinal:
+func (s_ *SocketControlStub) DispatchNew(ord uint32, b_ []byte, h_ []_zx.Handle) (_bindings.Message, error) {
+	return s_.Dispatch(_bindings.Ordinal32To64(ord), b_, h_)
+}
+
+func (s_ *SocketControlStub) Dispatch(ordinal_ uint64, data_ []byte, handles_ []_zx.Handle) (_bindings.Message, error) {
+	switch ordinal_ {
+	case SocketControlBindOrdinal64:
 		in_ := socketControlBindRequest{}
-		if _, _, err_ := _bindings.UnmarshalNew(b_, h_, &in_); err_ != nil {
+		if _, _, err_ := _bindings.Unmarshal(data_, handles_, &in_); err_ != nil {
 			return nil, err_
 		}
-		code, err_ := s.Impl.Bind(in_.Addr)
+		code, err_ := s_.Impl.Bind(in_.Addr)
 		out_ := socketControlBindResponse{}
 		out_.Code = code
 		return &out_, err_
-	case SocketControlConnectOrdinal:
+	case SocketControlConnectOrdinal64:
 		in_ := socketControlConnectRequest{}
-		if _, _, err_ := _bindings.UnmarshalNew(b_, h_, &in_); err_ != nil {
+		if _, _, err_ := _bindings.Unmarshal(data_, handles_, &in_); err_ != nil {
 			return nil, err_
 		}
-		code, err_ := s.Impl.Connect(in_.Addr)
+		code, err_ := s_.Impl.Connect(in_.Addr)
 		out_ := socketControlConnectResponse{}
 		out_.Code = code
 		return &out_, err_
-	case SocketControlListenOrdinal:
+	case SocketControlListenOrdinal64:
 		in_ := socketControlListenRequest{}
-		if _, _, err_ := _bindings.UnmarshalNew(b_, h_, &in_); err_ != nil {
+		if _, _, err_ := _bindings.Unmarshal(data_, handles_, &in_); err_ != nil {
 			return nil, err_
 		}
-		code, err_ := s.Impl.Listen(in_.Backlog)
+		code, err_ := s_.Impl.Listen(in_.Backlog)
 		out_ := socketControlListenResponse{}
 		out_.Code = code
 		return &out_, err_
-	case SocketControlAcceptOrdinal:
+	case SocketControlAcceptOrdinal64:
 		in_ := socketControlAcceptRequest{}
-		if _, _, err_ := _bindings.UnmarshalNew(b_, h_, &in_); err_ != nil {
+		if _, _, err_ := _bindings.Unmarshal(data_, handles_, &in_); err_ != nil {
 			return nil, err_
 		}
-		code, err_ := s.Impl.Accept(in_.Flags)
+		code, err_ := s_.Impl.Accept(in_.Flags)
 		out_ := socketControlAcceptResponse{}
 		out_.Code = code
 		return &out_, err_
-	case SocketControlCloseOrdinal:
-		code, err_ := s.Impl.Close()
+	case SocketControlCloseOrdinal64:
+		code, err_ := s_.Impl.Close()
 		out_ := socketControlCloseResponse{}
 		out_.Code = code
 		return &out_, err_
-	case SocketControlGetSockNameOrdinal:
-		code, addr, err_ := s.Impl.GetSockName()
+	case SocketControlGetSockNameOrdinal64:
+		code, addr, err_ := s_.Impl.GetSockName()
 		out_ := socketControlGetSockNameResponse{}
 		out_.Code = code
 		out_.Addr = addr
 		return &out_, err_
-	case SocketControlGetPeerNameOrdinal:
-		code, addr, err_ := s.Impl.GetPeerName()
+	case SocketControlGetPeerNameOrdinal64:
+		code, addr, err_ := s_.Impl.GetPeerName()
 		out_ := socketControlGetPeerNameResponse{}
 		out_.Code = code
 		out_.Addr = addr
 		return &out_, err_
-	case SocketControlSetSockOptOrdinal:
+	case SocketControlSetSockOptOrdinal64:
 		in_ := socketControlSetSockOptRequest{}
-		if _, _, err_ := _bindings.UnmarshalNew(b_, h_, &in_); err_ != nil {
+		if _, _, err_ := _bindings.Unmarshal(data_, handles_, &in_); err_ != nil {
 			return nil, err_
 		}
-		code, err_ := s.Impl.SetSockOpt(in_.Level, in_.Optname, in_.Optval)
+		code, err_ := s_.Impl.SetSockOpt(in_.Level, in_.Optname, in_.Optval)
 		out_ := socketControlSetSockOptResponse{}
 		out_.Code = code
 		return &out_, err_
-	case SocketControlGetSockOptOrdinal:
+	case SocketControlGetSockOptOrdinal64:
 		in_ := socketControlGetSockOptRequest{}
-		if _, _, err_ := _bindings.UnmarshalNew(b_, h_, &in_); err_ != nil {
+		if _, _, err_ := _bindings.Unmarshal(data_, handles_, &in_); err_ != nil {
 			return nil, err_
 		}
-		code, optval, err_ := s.Impl.GetSockOpt(in_.Level, in_.Optname)
+		code, optval, err_ := s_.Impl.GetSockOpt(in_.Level, in_.Optname)
 		out_ := socketControlGetSockOptResponse{}
 		out_.Code = code
 		out_.Optval = optval
 		return &out_, err_
-	case SocketControlIoctlOrdinal:
+	case SocketControlIoctlOrdinal64:
 		in_ := socketControlIoctlRequest{}
-		if _, _, err_ := _bindings.UnmarshalNew(b_, h_, &in_); err_ != nil {
+		if _, _, err_ := _bindings.Unmarshal(data_, handles_, &in_); err_ != nil {
 			return nil, err_
 		}
-		code, out, err_ := s.Impl.Ioctl(in_.Req, in_.In)
+		code, out, err_ := s_.Impl.Ioctl(in_.Req, in_.In)
 		out_ := socketControlIoctlResponse{}
 		out_.Code = code
 		out_.Out = out

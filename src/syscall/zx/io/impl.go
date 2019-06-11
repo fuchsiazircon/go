@@ -437,22 +437,38 @@ func (u *NodeInfo) SetTty(tty Tty) {
 }
 
 const (
-	NodeCloneOrdinal       uint32 = 402549324
-	NodeCloneGenOrdinal    uint32 = 402549324
-	NodeCloseOrdinal       uint32 = 1387878023
-	NodeCloseGenOrdinal    uint32 = 1387878023
-	NodeDescribeOrdinal    uint32 = 526573406
-	NodeDescribeGenOrdinal uint32 = 526573406
-	NodeOnOpenOrdinal      uint32 = 1191225277
-	NodeOnOpenGenOrdinal   uint32 = 1191225277
-	NodeSyncOrdinal        uint32 = 1648508842
-	NodeSyncGenOrdinal     uint32 = 1648508842
-	NodeGetAttrOrdinal     uint32 = 1166403528
-	NodeGetAttrGenOrdinal  uint32 = 1166403528
-	NodeSetAttrOrdinal     uint32 = 198530458
-	NodeSetAttrGenOrdinal  uint32 = 198530458
-	NodeIoctlOrdinal       uint32 = 905161895
-	NodeIoctlGenOrdinal    uint32 = 905161895
+	NodeCloneOrdinal         uint32 = 402549324
+	NodeCloneGenOrdinal      uint32 = 402549324
+	NodeCloneOrdinal64       uint64 = 402549324 << 32
+	NodeCloneGenOrdinal64    uint64 = 402549324 << 32
+	NodeCloseOrdinal         uint32 = 1387878023
+	NodeCloseGenOrdinal      uint32 = 1387878023
+	NodeCloseOrdinal64       uint64 = 1387878023 << 32
+	NodeCloseGenOrdinal64    uint64 = 1387878023 << 32
+	NodeDescribeOrdinal      uint32 = 526573406
+	NodeDescribeGenOrdinal   uint32 = 526573406
+	NodeDescribeOrdinal64    uint64 = 526573406 << 32
+	NodeDescribeGenOrdinal64 uint64 = 526573406 << 32
+	NodeOnOpenOrdinal        uint32 = 1191225277
+	NodeOnOpenGenOrdinal     uint32 = 1191225277
+	NodeOnOpenOrdinal64      uint64 = 1191225277 << 32
+	NodeOnOpenGenOrdinal64   uint64 = 1191225277 << 32
+	NodeSyncOrdinal          uint32 = 1648508842
+	NodeSyncGenOrdinal       uint32 = 1648508842
+	NodeSyncOrdinal64        uint64 = 1648508842 << 32
+	NodeSyncGenOrdinal64     uint64 = 1648508842 << 32
+	NodeGetAttrOrdinal       uint32 = 1166403528
+	NodeGetAttrGenOrdinal    uint32 = 1166403528
+	NodeGetAttrOrdinal64     uint64 = 1166403528 << 32
+	NodeGetAttrGenOrdinal64  uint64 = 1166403528 << 32
+	NodeSetAttrOrdinal       uint32 = 198530458
+	NodeSetAttrGenOrdinal    uint32 = 198530458
+	NodeSetAttrOrdinal64     uint64 = 198530458 << 32
+	NodeSetAttrGenOrdinal64  uint64 = 198530458 << 32
+	NodeIoctlOrdinal         uint32 = 905161895
+	NodeIoctlGenOrdinal      uint32 = 905161895
+	NodeIoctlOrdinal64       uint64 = 905161895 << 32
+	NodeIoctlGenOrdinal64    uint64 = 905161895 << 32
 )
 
 type nodeCloneRequest struct {
@@ -743,51 +759,55 @@ type NodeStub struct {
 	Impl Node
 }
 
-func (s *NodeStub) DispatchNew(ord uint32, b_ []byte, h_ []_zx.Handle) (_bindings.Message, error) {
-	switch ord {
-	case NodeCloneOrdinal:
+func (s_ *NodeStub) DispatchNew(ord uint32, b_ []byte, h_ []_zx.Handle) (_bindings.Message, error) {
+	return s_.Dispatch(_bindings.Ordinal32To64(ord), b_, h_)
+}
+
+func (s_ *NodeStub) Dispatch(ordinal_ uint64, data_ []byte, handles_ []_zx.Handle) (_bindings.Message, error) {
+	switch ordinal_ {
+	case NodeCloneOrdinal64:
 		in_ := nodeCloneRequest{}
-		if _, _, err_ := _bindings.UnmarshalNew(b_, h_, &in_); err_ != nil {
+		if _, _, err_ := _bindings.Unmarshal(data_, handles_, &in_); err_ != nil {
 			return nil, err_
 		}
-		err_ := s.Impl.Clone(in_.Flags, in_.Object)
+		err_ := s_.Impl.Clone(in_.Flags, in_.Object)
 		return nil, err_
-	case NodeCloseOrdinal:
-		s, err_ := s.Impl.Close()
+	case NodeCloseOrdinal64:
+		s, err_ := s_.Impl.Close()
 		out_ := nodeCloseResponse{}
 		out_.S = s
 		return &out_, err_
-	case NodeDescribeOrdinal:
-		info, err_ := s.Impl.Describe()
+	case NodeDescribeOrdinal64:
+		info, err_ := s_.Impl.Describe()
 		out_ := nodeDescribeResponse{}
 		out_.Info = info
 		return &out_, err_
-	case NodeSyncOrdinal:
-		s, err_ := s.Impl.Sync()
+	case NodeSyncOrdinal64:
+		s, err_ := s_.Impl.Sync()
 		out_ := nodeSyncResponse{}
 		out_.S = s
 		return &out_, err_
-	case NodeGetAttrOrdinal:
-		s, attributes, err_ := s.Impl.GetAttr()
+	case NodeGetAttrOrdinal64:
+		s, attributes, err_ := s_.Impl.GetAttr()
 		out_ := nodeGetAttrResponse{}
 		out_.S = s
 		out_.Attributes = attributes
 		return &out_, err_
-	case NodeSetAttrOrdinal:
+	case NodeSetAttrOrdinal64:
 		in_ := nodeSetAttrRequest{}
-		if _, _, err_ := _bindings.UnmarshalNew(b_, h_, &in_); err_ != nil {
+		if _, _, err_ := _bindings.Unmarshal(data_, handles_, &in_); err_ != nil {
 			return nil, err_
 		}
-		s, err_ := s.Impl.SetAttr(in_.Flags, in_.Attributes)
+		s, err_ := s_.Impl.SetAttr(in_.Flags, in_.Attributes)
 		out_ := nodeSetAttrResponse{}
 		out_.S = s
 		return &out_, err_
-	case NodeIoctlOrdinal:
+	case NodeIoctlOrdinal64:
 		in_ := nodeIoctlRequest{}
-		if _, _, err_ := _bindings.UnmarshalNew(b_, h_, &in_); err_ != nil {
+		if _, _, err_ := _bindings.Unmarshal(data_, handles_, &in_); err_ != nil {
 			return nil, err_
 		}
-		s, handles, out, err_ := s.Impl.Ioctl(in_.Opcode, in_.MaxOut, in_.Handles, in_.In)
+		s, handles, out, err_ := s_.Impl.Ioctl(in_.Opcode, in_.MaxOut, in_.Handles, in_.In)
 		out_ := nodeIoctlResponse{}
 		out_.S = s
 		out_.Handles = handles
@@ -821,40 +841,74 @@ func (p *NodeEventProxy) OnOpen(s int32, info *NodeInfo) error {
 }
 
 const (
-	FileCloneOrdinal        uint32 = 402549324
-	FileCloneGenOrdinal     uint32 = 402549324
-	FileCloseOrdinal        uint32 = 1387878023
-	FileCloseGenOrdinal     uint32 = 1387878023
-	FileDescribeOrdinal     uint32 = 526573406
-	FileDescribeGenOrdinal  uint32 = 526573406
-	FileOnOpenOrdinal       uint32 = 1191225277
-	FileOnOpenGenOrdinal    uint32 = 1191225277
-	FileSyncOrdinal         uint32 = 1648508842
-	FileSyncGenOrdinal      uint32 = 1648508842
-	FileGetAttrOrdinal      uint32 = 1166403528
-	FileGetAttrGenOrdinal   uint32 = 1166403528
-	FileSetAttrOrdinal      uint32 = 198530458
-	FileSetAttrGenOrdinal   uint32 = 198530458
-	FileIoctlOrdinal        uint32 = 905161895
-	FileIoctlGenOrdinal     uint32 = 905161895
-	FileReadOrdinal         uint32 = 636961156
-	FileReadGenOrdinal      uint32 = 636961156
-	FileReadAtOrdinal       uint32 = 2087865796
-	FileReadAtGenOrdinal    uint32 = 2087865796
-	FileWriteOrdinal        uint32 = 85125024
-	FileWriteGenOrdinal     uint32 = 85125024
-	FileWriteAtOrdinal      uint32 = 1045766885
-	FileWriteAtGenOrdinal   uint32 = 1045766885
-	FileSeekOrdinal         uint32 = 2016048965
-	FileSeekGenOrdinal      uint32 = 2016048965
-	FileTruncateOrdinal     uint32 = 1118517818
-	FileTruncateGenOrdinal  uint32 = 1118517818
-	FileGetFlagsOrdinal     uint32 = 1679205366
-	FileGetFlagsGenOrdinal  uint32 = 1679205366
-	FileSetFlagsOrdinal     uint32 = 1059310710
-	FileSetFlagsGenOrdinal  uint32 = 1059310710
-	FileGetBufferOrdinal    uint32 = 1958938995
-	FileGetBufferGenOrdinal uint32 = 1958938995
+	FileCloneOrdinal          uint32 = 402549324
+	FileCloneGenOrdinal       uint32 = 402549324
+	FileCloneOrdinal64        uint64 = 402549324 << 32
+	FileCloneGenOrdinal64     uint64 = 402549324 << 32
+	FileCloseOrdinal          uint32 = 1387878023
+	FileCloseGenOrdinal       uint32 = 1387878023
+	FileCloseOrdinal64        uint64 = 1387878023 << 32
+	FileCloseGenOrdinal64     uint64 = 1387878023 << 32
+	FileDescribeOrdinal       uint32 = 526573406
+	FileDescribeGenOrdinal    uint32 = 526573406
+	FileDescribeOrdinal64     uint64 = 526573406 << 32
+	FileDescribeGenOrdinal64  uint64 = 526573406 << 32
+	FileOnOpenOrdinal         uint32 = 1191225277
+	FileOnOpenGenOrdinal      uint32 = 1191225277
+	FileOnOpenOrdinal64       uint64 = 1191225277 << 32
+	FileOnOpenGenOrdinal64    uint64 = 1191225277 << 32
+	FileSyncOrdinal           uint32 = 1648508842
+	FileSyncGenOrdinal        uint32 = 1648508842
+	FileSyncOrdinal64         uint64 = 1648508842 << 32
+	FileSyncGenOrdinal64      uint64 = 1648508842 << 32
+	FileGetAttrOrdinal        uint32 = 1166403528
+	FileGetAttrGenOrdinal     uint32 = 1166403528
+	FileGetAttrOrdinal64      uint64 = 1166403528 << 32
+	FileGetAttrGenOrdinal64   uint64 = 1166403528 << 32
+	FileSetAttrOrdinal        uint32 = 198530458
+	FileSetAttrGenOrdinal     uint32 = 198530458
+	FileSetAttrOrdinal64      uint64 = 198530458 << 32
+	FileSetAttrGenOrdinal64   uint64 = 198530458 << 32
+	FileIoctlOrdinal          uint32 = 905161895
+	FileIoctlGenOrdinal       uint32 = 905161895
+	FileIoctlOrdinal64        uint64 = 905161895 << 32
+	FileIoctlGenOrdinal64     uint64 = 905161895 << 32
+	FileReadOrdinal           uint32 = 636961156
+	FileReadGenOrdinal        uint32 = 636961156
+	FileReadOrdinal64         uint64 = 636961156 << 32
+	FileReadGenOrdinal64      uint64 = 636961156 << 32
+	FileReadAtOrdinal         uint32 = 2087865796
+	FileReadAtGenOrdinal      uint32 = 2087865796
+	FileReadAtOrdinal64       uint64 = 2087865796 << 32
+	FileReadAtGenOrdinal64    uint64 = 2087865796 << 32
+	FileWriteOrdinal          uint32 = 85125024
+	FileWriteGenOrdinal       uint32 = 85125024
+	FileWriteOrdinal64        uint64 = 85125024 << 32
+	FileWriteGenOrdinal64     uint64 = 85125024 << 32
+	FileWriteAtOrdinal        uint32 = 1045766885
+	FileWriteAtGenOrdinal     uint32 = 1045766885
+	FileWriteAtOrdinal64      uint64 = 1045766885 << 32
+	FileWriteAtGenOrdinal64   uint64 = 1045766885 << 32
+	FileSeekOrdinal           uint32 = 2016048965
+	FileSeekGenOrdinal        uint32 = 2016048965
+	FileSeekOrdinal64         uint64 = 2016048965 << 32
+	FileSeekGenOrdinal64      uint64 = 2016048965 << 32
+	FileTruncateOrdinal       uint32 = 1118517818
+	FileTruncateGenOrdinal    uint32 = 1118517818
+	FileTruncateOrdinal64     uint64 = 1118517818 << 32
+	FileTruncateGenOrdinal64  uint64 = 1118517818 << 32
+	FileGetFlagsOrdinal       uint32 = 1679205366
+	FileGetFlagsGenOrdinal    uint32 = 1679205366
+	FileGetFlagsOrdinal64     uint64 = 1679205366 << 32
+	FileGetFlagsGenOrdinal64  uint64 = 1679205366 << 32
+	FileSetFlagsOrdinal       uint32 = 1059310710
+	FileSetFlagsGenOrdinal    uint32 = 1059310710
+	FileSetFlagsOrdinal64     uint64 = 1059310710 << 32
+	FileSetFlagsGenOrdinal64  uint64 = 1059310710 << 32
+	FileGetBufferOrdinal      uint32 = 1958938995
+	FileGetBufferGenOrdinal   uint32 = 1958938995
+	FileGetBufferOrdinal64    uint64 = 1958938995 << 32
+	FileGetBufferGenOrdinal64 uint64 = 1958938995 << 32
 )
 
 type fileCloneRequest struct {
@@ -1511,136 +1565,140 @@ type FileStub struct {
 	Impl File
 }
 
-func (s *FileStub) DispatchNew(ord uint32, b_ []byte, h_ []_zx.Handle) (_bindings.Message, error) {
-	switch ord {
-	case FileCloneOrdinal:
+func (s_ *FileStub) DispatchNew(ord uint32, b_ []byte, h_ []_zx.Handle) (_bindings.Message, error) {
+	return s_.Dispatch(_bindings.Ordinal32To64(ord), b_, h_)
+}
+
+func (s_ *FileStub) Dispatch(ordinal_ uint64, data_ []byte, handles_ []_zx.Handle) (_bindings.Message, error) {
+	switch ordinal_ {
+	case FileCloneOrdinal64:
 		in_ := fileCloneRequest{}
-		if _, _, err_ := _bindings.UnmarshalNew(b_, h_, &in_); err_ != nil {
+		if _, _, err_ := _bindings.Unmarshal(data_, handles_, &in_); err_ != nil {
 			return nil, err_
 		}
-		err_ := s.Impl.Clone(in_.Flags, in_.Object)
+		err_ := s_.Impl.Clone(in_.Flags, in_.Object)
 		return nil, err_
-	case FileCloseOrdinal:
-		s, err_ := s.Impl.Close()
+	case FileCloseOrdinal64:
+		s, err_ := s_.Impl.Close()
 		out_ := fileCloseResponse{}
 		out_.S = s
 		return &out_, err_
-	case FileDescribeOrdinal:
-		info, err_ := s.Impl.Describe()
+	case FileDescribeOrdinal64:
+		info, err_ := s_.Impl.Describe()
 		out_ := fileDescribeResponse{}
 		out_.Info = info
 		return &out_, err_
-	case FileSyncOrdinal:
-		s, err_ := s.Impl.Sync()
+	case FileSyncOrdinal64:
+		s, err_ := s_.Impl.Sync()
 		out_ := fileSyncResponse{}
 		out_.S = s
 		return &out_, err_
-	case FileGetAttrOrdinal:
-		s, attributes, err_ := s.Impl.GetAttr()
+	case FileGetAttrOrdinal64:
+		s, attributes, err_ := s_.Impl.GetAttr()
 		out_ := fileGetAttrResponse{}
 		out_.S = s
 		out_.Attributes = attributes
 		return &out_, err_
-	case FileSetAttrOrdinal:
+	case FileSetAttrOrdinal64:
 		in_ := fileSetAttrRequest{}
-		if _, _, err_ := _bindings.UnmarshalNew(b_, h_, &in_); err_ != nil {
+		if _, _, err_ := _bindings.Unmarshal(data_, handles_, &in_); err_ != nil {
 			return nil, err_
 		}
-		s, err_ := s.Impl.SetAttr(in_.Flags, in_.Attributes)
+		s, err_ := s_.Impl.SetAttr(in_.Flags, in_.Attributes)
 		out_ := fileSetAttrResponse{}
 		out_.S = s
 		return &out_, err_
-	case FileIoctlOrdinal:
+	case FileIoctlOrdinal64:
 		in_ := fileIoctlRequest{}
-		if _, _, err_ := _bindings.UnmarshalNew(b_, h_, &in_); err_ != nil {
+		if _, _, err_ := _bindings.Unmarshal(data_, handles_, &in_); err_ != nil {
 			return nil, err_
 		}
-		s, handles, out, err_ := s.Impl.Ioctl(in_.Opcode, in_.MaxOut, in_.Handles, in_.In)
+		s, handles, out, err_ := s_.Impl.Ioctl(in_.Opcode, in_.MaxOut, in_.Handles, in_.In)
 		out_ := fileIoctlResponse{}
 		out_.S = s
 		out_.Handles = handles
 		out_.Out = out
 		return &out_, err_
-	case FileReadOrdinal:
+	case FileReadOrdinal64:
 		in_ := fileReadRequest{}
-		if _, _, err_ := _bindings.UnmarshalNew(b_, h_, &in_); err_ != nil {
+		if _, _, err_ := _bindings.Unmarshal(data_, handles_, &in_); err_ != nil {
 			return nil, err_
 		}
-		s, data, err_ := s.Impl.Read(in_.Count)
+		s, data, err_ := s_.Impl.Read(in_.Count)
 		out_ := fileReadResponse{}
 		out_.S = s
 		out_.Data = data
 		return &out_, err_
-	case FileReadAtOrdinal:
+	case FileReadAtOrdinal64:
 		in_ := fileReadAtRequest{}
-		if _, _, err_ := _bindings.UnmarshalNew(b_, h_, &in_); err_ != nil {
+		if _, _, err_ := _bindings.Unmarshal(data_, handles_, &in_); err_ != nil {
 			return nil, err_
 		}
-		s, data, err_ := s.Impl.ReadAt(in_.Count, in_.Offset)
+		s, data, err_ := s_.Impl.ReadAt(in_.Count, in_.Offset)
 		out_ := fileReadAtResponse{}
 		out_.S = s
 		out_.Data = data
 		return &out_, err_
-	case FileWriteOrdinal:
+	case FileWriteOrdinal64:
 		in_ := fileWriteRequest{}
-		if _, _, err_ := _bindings.UnmarshalNew(b_, h_, &in_); err_ != nil {
+		if _, _, err_ := _bindings.Unmarshal(data_, handles_, &in_); err_ != nil {
 			return nil, err_
 		}
-		s, actual, err_ := s.Impl.Write(in_.Data)
+		s, actual, err_ := s_.Impl.Write(in_.Data)
 		out_ := fileWriteResponse{}
 		out_.S = s
 		out_.Actual = actual
 		return &out_, err_
-	case FileWriteAtOrdinal:
+	case FileWriteAtOrdinal64:
 		in_ := fileWriteAtRequest{}
-		if _, _, err_ := _bindings.UnmarshalNew(b_, h_, &in_); err_ != nil {
+		if _, _, err_ := _bindings.Unmarshal(data_, handles_, &in_); err_ != nil {
 			return nil, err_
 		}
-		s, actual, err_ := s.Impl.WriteAt(in_.Data, in_.Offset)
+		s, actual, err_ := s_.Impl.WriteAt(in_.Data, in_.Offset)
 		out_ := fileWriteAtResponse{}
 		out_.S = s
 		out_.Actual = actual
 		return &out_, err_
-	case FileSeekOrdinal:
+	case FileSeekOrdinal64:
 		in_ := fileSeekRequest{}
-		if _, _, err_ := _bindings.UnmarshalNew(b_, h_, &in_); err_ != nil {
+		if _, _, err_ := _bindings.Unmarshal(data_, handles_, &in_); err_ != nil {
 			return nil, err_
 		}
-		s, offset, err_ := s.Impl.Seek(in_.Offset, in_.Start)
+		s, offset, err_ := s_.Impl.Seek(in_.Offset, in_.Start)
 		out_ := fileSeekResponse{}
 		out_.S = s
 		out_.Offset = offset
 		return &out_, err_
-	case FileTruncateOrdinal:
+	case FileTruncateOrdinal64:
 		in_ := fileTruncateRequest{}
-		if _, _, err_ := _bindings.UnmarshalNew(b_, h_, &in_); err_ != nil {
+		if _, _, err_ := _bindings.Unmarshal(data_, handles_, &in_); err_ != nil {
 			return nil, err_
 		}
-		s, err_ := s.Impl.Truncate(in_.Length)
+		s, err_ := s_.Impl.Truncate(in_.Length)
 		out_ := fileTruncateResponse{}
 		out_.S = s
 		return &out_, err_
-	case FileGetFlagsOrdinal:
-		s, flags, err_ := s.Impl.GetFlags()
+	case FileGetFlagsOrdinal64:
+		s, flags, err_ := s_.Impl.GetFlags()
 		out_ := fileGetFlagsResponse{}
 		out_.S = s
 		out_.Flags = flags
 		return &out_, err_
-	case FileSetFlagsOrdinal:
+	case FileSetFlagsOrdinal64:
 		in_ := fileSetFlagsRequest{}
-		if _, _, err_ := _bindings.UnmarshalNew(b_, h_, &in_); err_ != nil {
+		if _, _, err_ := _bindings.Unmarshal(data_, handles_, &in_); err_ != nil {
 			return nil, err_
 		}
-		s, err_ := s.Impl.SetFlags(in_.Flags)
+		s, err_ := s_.Impl.SetFlags(in_.Flags)
 		out_ := fileSetFlagsResponse{}
 		out_.S = s
 		return &out_, err_
-	case FileGetBufferOrdinal:
+	case FileGetBufferOrdinal64:
 		in_ := fileGetBufferRequest{}
-		if _, _, err_ := _bindings.UnmarshalNew(b_, h_, &in_); err_ != nil {
+		if _, _, err_ := _bindings.Unmarshal(data_, handles_, &in_); err_ != nil {
 			return nil, err_
 		}
-		s, buffer, err_ := s.Impl.GetBuffer(in_.Flags)
+		s, buffer, err_ := s_.Impl.GetBuffer(in_.Flags)
 		out_ := fileGetBufferResponse{}
 		out_.S = s
 		out_.Buffer = buffer
@@ -1673,8 +1731,10 @@ func (p *FileEventProxy) OnOpen(s int32, info *NodeInfo) error {
 }
 
 const (
-	DirectoryWatcherOnEventOrdinal    uint32 = 546032797
-	DirectoryWatcherOnEventGenOrdinal uint32 = 546032797
+	DirectoryWatcherOnEventOrdinal      uint32 = 546032797
+	DirectoryWatcherOnEventGenOrdinal   uint32 = 546032797
+	DirectoryWatcherOnEventOrdinal64    uint64 = 546032797 << 32
+	DirectoryWatcherOnEventGenOrdinal64 uint64 = 546032797 << 32
 )
 
 type directoryWatcherOnEventRequest struct {
@@ -1723,14 +1783,18 @@ type DirectoryWatcherStub struct {
 	Impl DirectoryWatcher
 }
 
-func (s *DirectoryWatcherStub) DispatchNew(ord uint32, b_ []byte, h_ []_zx.Handle) (_bindings.Message, error) {
-	switch ord {
-	case DirectoryWatcherOnEventOrdinal:
+func (s_ *DirectoryWatcherStub) DispatchNew(ord uint32, b_ []byte, h_ []_zx.Handle) (_bindings.Message, error) {
+	return s_.Dispatch(_bindings.Ordinal32To64(ord), b_, h_)
+}
+
+func (s_ *DirectoryWatcherStub) Dispatch(ordinal_ uint64, data_ []byte, handles_ []_zx.Handle) (_bindings.Message, error) {
+	switch ordinal_ {
+	case DirectoryWatcherOnEventOrdinal64:
 		in_ := directoryWatcherOnEventRequest{}
-		if _, _, err_ := _bindings.UnmarshalNew(b_, h_, &in_); err_ != nil {
+		if _, _, err_ := _bindings.Unmarshal(data_, handles_, &in_); err_ != nil {
 			return nil, err_
 		}
-		err_ := s.Impl.OnEvent(in_.Events)
+		err_ := s_.Impl.OnEvent(in_.Events)
 		return nil, err_
 	}
 	return nil, _bindings.ErrUnknownOrdinal
@@ -1752,38 +1816,70 @@ func (s *DirectoryWatcherService) EventProxyFor(key _bindings.BindingKey) (*Dire
 type DirectoryWatcherEventProxy _bindings.ChannelProxy
 
 const (
-	DirectoryCloneOrdinal          uint32 = 402549324
-	DirectoryCloneGenOrdinal       uint32 = 402549324
-	DirectoryCloseOrdinal          uint32 = 1387878023
-	DirectoryCloseGenOrdinal       uint32 = 1387878023
-	DirectoryDescribeOrdinal       uint32 = 526573406
-	DirectoryDescribeGenOrdinal    uint32 = 526573406
-	DirectoryOnOpenOrdinal         uint32 = 1191225277
-	DirectoryOnOpenGenOrdinal      uint32 = 1191225277
-	DirectorySyncOrdinal           uint32 = 1648508842
-	DirectorySyncGenOrdinal        uint32 = 1648508842
-	DirectoryGetAttrOrdinal        uint32 = 1166403528
-	DirectoryGetAttrGenOrdinal     uint32 = 1166403528
-	DirectorySetAttrOrdinal        uint32 = 198530458
-	DirectorySetAttrGenOrdinal     uint32 = 198530458
-	DirectoryIoctlOrdinal          uint32 = 905161895
-	DirectoryIoctlGenOrdinal       uint32 = 905161895
-	DirectoryOpenOrdinal           uint32 = 2011483371
-	DirectoryOpenGenOrdinal        uint32 = 2011483371
-	DirectoryUnlinkOrdinal         uint32 = 750443289
-	DirectoryUnlinkGenOrdinal      uint32 = 750443289
-	DirectoryReadDirentsOrdinal    uint32 = 782580781
-	DirectoryReadDirentsGenOrdinal uint32 = 782580781
-	DirectoryRewindOrdinal         uint32 = 1886584199
-	DirectoryRewindGenOrdinal      uint32 = 1886584199
-	DirectoryGetTokenOrdinal       uint32 = 840416493
-	DirectoryGetTokenGenOrdinal    uint32 = 840416493
-	DirectoryRenameOrdinal         uint32 = 1251258540
-	DirectoryRenameGenOrdinal      uint32 = 1251258540
-	DirectoryLinkOrdinal           uint32 = 462052964
-	DirectoryLinkGenOrdinal        uint32 = 462052964
-	DirectoryWatchOrdinal          uint32 = 1522700084
-	DirectoryWatchGenOrdinal       uint32 = 1522700084
+	DirectoryCloneOrdinal            uint32 = 402549324
+	DirectoryCloneGenOrdinal         uint32 = 402549324
+	DirectoryCloneOrdinal64          uint64 = 402549324 << 32
+	DirectoryCloneGenOrdinal64       uint64 = 402549324 << 32
+	DirectoryCloseOrdinal            uint32 = 1387878023
+	DirectoryCloseGenOrdinal         uint32 = 1387878023
+	DirectoryCloseOrdinal64          uint64 = 1387878023 << 32
+	DirectoryCloseGenOrdinal64       uint64 = 1387878023 << 32
+	DirectoryDescribeOrdinal         uint32 = 526573406
+	DirectoryDescribeGenOrdinal      uint32 = 526573406
+	DirectoryDescribeOrdinal64       uint64 = 526573406 << 32
+	DirectoryDescribeGenOrdinal64    uint64 = 526573406 << 32
+	DirectoryOnOpenOrdinal           uint32 = 1191225277
+	DirectoryOnOpenGenOrdinal        uint32 = 1191225277
+	DirectoryOnOpenOrdinal64         uint64 = 1191225277 << 32
+	DirectoryOnOpenGenOrdinal64      uint64 = 1191225277 << 32
+	DirectorySyncOrdinal             uint32 = 1648508842
+	DirectorySyncGenOrdinal          uint32 = 1648508842
+	DirectorySyncOrdinal64           uint64 = 1648508842 << 32
+	DirectorySyncGenOrdinal64        uint64 = 1648508842 << 32
+	DirectoryGetAttrOrdinal          uint32 = 1166403528
+	DirectoryGetAttrGenOrdinal       uint32 = 1166403528
+	DirectoryGetAttrOrdinal64        uint64 = 1166403528 << 32
+	DirectoryGetAttrGenOrdinal64     uint64 = 1166403528 << 32
+	DirectorySetAttrOrdinal          uint32 = 198530458
+	DirectorySetAttrGenOrdinal       uint32 = 198530458
+	DirectorySetAttrOrdinal64        uint64 = 198530458 << 32
+	DirectorySetAttrGenOrdinal64     uint64 = 198530458 << 32
+	DirectoryIoctlOrdinal            uint32 = 905161895
+	DirectoryIoctlGenOrdinal         uint32 = 905161895
+	DirectoryIoctlOrdinal64          uint64 = 905161895 << 32
+	DirectoryIoctlGenOrdinal64       uint64 = 905161895 << 32
+	DirectoryOpenOrdinal             uint32 = 2011483371
+	DirectoryOpenGenOrdinal          uint32 = 2011483371
+	DirectoryOpenOrdinal64           uint64 = 2011483371 << 32
+	DirectoryOpenGenOrdinal64        uint64 = 2011483371 << 32
+	DirectoryUnlinkOrdinal           uint32 = 750443289
+	DirectoryUnlinkGenOrdinal        uint32 = 750443289
+	DirectoryUnlinkOrdinal64         uint64 = 750443289 << 32
+	DirectoryUnlinkGenOrdinal64      uint64 = 750443289 << 32
+	DirectoryReadDirentsOrdinal      uint32 = 782580781
+	DirectoryReadDirentsGenOrdinal   uint32 = 782580781
+	DirectoryReadDirentsOrdinal64    uint64 = 782580781 << 32
+	DirectoryReadDirentsGenOrdinal64 uint64 = 782580781 << 32
+	DirectoryRewindOrdinal           uint32 = 1886584199
+	DirectoryRewindGenOrdinal        uint32 = 1886584199
+	DirectoryRewindOrdinal64         uint64 = 1886584199 << 32
+	DirectoryRewindGenOrdinal64      uint64 = 1886584199 << 32
+	DirectoryGetTokenOrdinal         uint32 = 840416493
+	DirectoryGetTokenGenOrdinal      uint32 = 840416493
+	DirectoryGetTokenOrdinal64       uint64 = 840416493 << 32
+	DirectoryGetTokenGenOrdinal64    uint64 = 840416493 << 32
+	DirectoryRenameOrdinal           uint32 = 1251258540
+	DirectoryRenameGenOrdinal        uint32 = 1251258540
+	DirectoryRenameOrdinal64         uint64 = 1251258540 << 32
+	DirectoryRenameGenOrdinal64      uint64 = 1251258540 << 32
+	DirectoryLinkOrdinal             uint32 = 462052964
+	DirectoryLinkGenOrdinal          uint32 = 462052964
+	DirectoryLinkOrdinal64           uint64 = 462052964 << 32
+	DirectoryLinkGenOrdinal64        uint64 = 462052964 << 32
+	DirectoryWatchOrdinal            uint32 = 1522700084
+	DirectoryWatchGenOrdinal         uint32 = 1522700084
+	DirectoryWatchOrdinal64          uint64 = 1522700084 << 32
+	DirectoryWatchGenOrdinal64       uint64 = 1522700084 << 32
 )
 
 type directoryCloneRequest struct {
@@ -2534,117 +2630,121 @@ type DirectoryStub struct {
 	Impl Directory
 }
 
-func (s *DirectoryStub) DispatchNew(ord uint32, b_ []byte, h_ []_zx.Handle) (_bindings.Message, error) {
-	switch ord {
-	case DirectoryCloneOrdinal:
+func (s_ *DirectoryStub) DispatchNew(ord uint32, b_ []byte, h_ []_zx.Handle) (_bindings.Message, error) {
+	return s_.Dispatch(_bindings.Ordinal32To64(ord), b_, h_)
+}
+
+func (s_ *DirectoryStub) Dispatch(ordinal_ uint64, data_ []byte, handles_ []_zx.Handle) (_bindings.Message, error) {
+	switch ordinal_ {
+	case DirectoryCloneOrdinal64:
 		in_ := directoryCloneRequest{}
-		if _, _, err_ := _bindings.UnmarshalNew(b_, h_, &in_); err_ != nil {
+		if _, _, err_ := _bindings.Unmarshal(data_, handles_, &in_); err_ != nil {
 			return nil, err_
 		}
-		err_ := s.Impl.Clone(in_.Flags, in_.Object)
+		err_ := s_.Impl.Clone(in_.Flags, in_.Object)
 		return nil, err_
-	case DirectoryCloseOrdinal:
-		s, err_ := s.Impl.Close()
+	case DirectoryCloseOrdinal64:
+		s, err_ := s_.Impl.Close()
 		out_ := directoryCloseResponse{}
 		out_.S = s
 		return &out_, err_
-	case DirectoryDescribeOrdinal:
-		info, err_ := s.Impl.Describe()
+	case DirectoryDescribeOrdinal64:
+		info, err_ := s_.Impl.Describe()
 		out_ := directoryDescribeResponse{}
 		out_.Info = info
 		return &out_, err_
-	case DirectorySyncOrdinal:
-		s, err_ := s.Impl.Sync()
+	case DirectorySyncOrdinal64:
+		s, err_ := s_.Impl.Sync()
 		out_ := directorySyncResponse{}
 		out_.S = s
 		return &out_, err_
-	case DirectoryGetAttrOrdinal:
-		s, attributes, err_ := s.Impl.GetAttr()
+	case DirectoryGetAttrOrdinal64:
+		s, attributes, err_ := s_.Impl.GetAttr()
 		out_ := directoryGetAttrResponse{}
 		out_.S = s
 		out_.Attributes = attributes
 		return &out_, err_
-	case DirectorySetAttrOrdinal:
+	case DirectorySetAttrOrdinal64:
 		in_ := directorySetAttrRequest{}
-		if _, _, err_ := _bindings.UnmarshalNew(b_, h_, &in_); err_ != nil {
+		if _, _, err_ := _bindings.Unmarshal(data_, handles_, &in_); err_ != nil {
 			return nil, err_
 		}
-		s, err_ := s.Impl.SetAttr(in_.Flags, in_.Attributes)
+		s, err_ := s_.Impl.SetAttr(in_.Flags, in_.Attributes)
 		out_ := directorySetAttrResponse{}
 		out_.S = s
 		return &out_, err_
-	case DirectoryIoctlOrdinal:
+	case DirectoryIoctlOrdinal64:
 		in_ := directoryIoctlRequest{}
-		if _, _, err_ := _bindings.UnmarshalNew(b_, h_, &in_); err_ != nil {
+		if _, _, err_ := _bindings.Unmarshal(data_, handles_, &in_); err_ != nil {
 			return nil, err_
 		}
-		s, handles, out, err_ := s.Impl.Ioctl(in_.Opcode, in_.MaxOut, in_.Handles, in_.In)
+		s, handles, out, err_ := s_.Impl.Ioctl(in_.Opcode, in_.MaxOut, in_.Handles, in_.In)
 		out_ := directoryIoctlResponse{}
 		out_.S = s
 		out_.Handles = handles
 		out_.Out = out
 		return &out_, err_
-	case DirectoryOpenOrdinal:
+	case DirectoryOpenOrdinal64:
 		in_ := directoryOpenRequest{}
-		if _, _, err_ := _bindings.UnmarshalNew(b_, h_, &in_); err_ != nil {
+		if _, _, err_ := _bindings.Unmarshal(data_, handles_, &in_); err_ != nil {
 			return nil, err_
 		}
-		err_ := s.Impl.Open(in_.Flags, in_.Mode, in_.Path, in_.Object)
+		err_ := s_.Impl.Open(in_.Flags, in_.Mode, in_.Path, in_.Object)
 		return nil, err_
-	case DirectoryUnlinkOrdinal:
+	case DirectoryUnlinkOrdinal64:
 		in_ := directoryUnlinkRequest{}
-		if _, _, err_ := _bindings.UnmarshalNew(b_, h_, &in_); err_ != nil {
+		if _, _, err_ := _bindings.Unmarshal(data_, handles_, &in_); err_ != nil {
 			return nil, err_
 		}
-		s, err_ := s.Impl.Unlink(in_.Path)
+		s, err_ := s_.Impl.Unlink(in_.Path)
 		out_ := directoryUnlinkResponse{}
 		out_.S = s
 		return &out_, err_
-	case DirectoryReadDirentsOrdinal:
+	case DirectoryReadDirentsOrdinal64:
 		in_ := directoryReadDirentsRequest{}
-		if _, _, err_ := _bindings.UnmarshalNew(b_, h_, &in_); err_ != nil {
+		if _, _, err_ := _bindings.Unmarshal(data_, handles_, &in_); err_ != nil {
 			return nil, err_
 		}
-		s, dirents, err_ := s.Impl.ReadDirents(in_.MaxBytes)
+		s, dirents, err_ := s_.Impl.ReadDirents(in_.MaxBytes)
 		out_ := directoryReadDirentsResponse{}
 		out_.S = s
 		out_.Dirents = dirents
 		return &out_, err_
-	case DirectoryRewindOrdinal:
-		s, err_ := s.Impl.Rewind()
+	case DirectoryRewindOrdinal64:
+		s, err_ := s_.Impl.Rewind()
 		out_ := directoryRewindResponse{}
 		out_.S = s
 		return &out_, err_
-	case DirectoryGetTokenOrdinal:
-		s, token, err_ := s.Impl.GetToken()
+	case DirectoryGetTokenOrdinal64:
+		s, token, err_ := s_.Impl.GetToken()
 		out_ := directoryGetTokenResponse{}
 		out_.S = s
 		out_.Token = token
 		return &out_, err_
-	case DirectoryRenameOrdinal:
+	case DirectoryRenameOrdinal64:
 		in_ := directoryRenameRequest{}
-		if _, _, err_ := _bindings.UnmarshalNew(b_, h_, &in_); err_ != nil {
+		if _, _, err_ := _bindings.Unmarshal(data_, handles_, &in_); err_ != nil {
 			return nil, err_
 		}
-		s, err_ := s.Impl.Rename(in_.Src, in_.DstParentToken, in_.Dst)
+		s, err_ := s_.Impl.Rename(in_.Src, in_.DstParentToken, in_.Dst)
 		out_ := directoryRenameResponse{}
 		out_.S = s
 		return &out_, err_
-	case DirectoryLinkOrdinal:
+	case DirectoryLinkOrdinal64:
 		in_ := directoryLinkRequest{}
-		if _, _, err_ := _bindings.UnmarshalNew(b_, h_, &in_); err_ != nil {
+		if _, _, err_ := _bindings.Unmarshal(data_, handles_, &in_); err_ != nil {
 			return nil, err_
 		}
-		s, err_ := s.Impl.Link(in_.Src, in_.DstParentToken, in_.Dst)
+		s, err_ := s_.Impl.Link(in_.Src, in_.DstParentToken, in_.Dst)
 		out_ := directoryLinkResponse{}
 		out_.S = s
 		return &out_, err_
-	case DirectoryWatchOrdinal:
+	case DirectoryWatchOrdinal64:
 		in_ := directoryWatchRequest{}
-		if _, _, err_ := _bindings.UnmarshalNew(b_, h_, &in_); err_ != nil {
+		if _, _, err_ := _bindings.Unmarshal(data_, handles_, &in_); err_ != nil {
 			return nil, err_
 		}
-		s, err_ := s.Impl.Watch(in_.Mask, in_.Options, in_.Watcher)
+		s, err_ := s_.Impl.Watch(in_.Mask, in_.Options, in_.Watcher)
 		out_ := directoryWatchResponse{}
 		out_.S = s
 		return &out_, err_
@@ -2676,50 +2776,94 @@ func (p *DirectoryEventProxy) OnOpen(s int32, info *NodeInfo) error {
 }
 
 const (
-	DirectoryAdminCloneOrdinal              uint32 = 402549324
-	DirectoryAdminCloneGenOrdinal           uint32 = 402549324
-	DirectoryAdminCloseOrdinal              uint32 = 1387878023
-	DirectoryAdminCloseGenOrdinal           uint32 = 1387878023
-	DirectoryAdminDescribeOrdinal           uint32 = 526573406
-	DirectoryAdminDescribeGenOrdinal        uint32 = 526573406
-	DirectoryAdminOnOpenOrdinal             uint32 = 1191225277
-	DirectoryAdminOnOpenGenOrdinal          uint32 = 1191225277
-	DirectoryAdminSyncOrdinal               uint32 = 1648508842
-	DirectoryAdminSyncGenOrdinal            uint32 = 1648508842
-	DirectoryAdminGetAttrOrdinal            uint32 = 1166403528
-	DirectoryAdminGetAttrGenOrdinal         uint32 = 1166403528
-	DirectoryAdminSetAttrOrdinal            uint32 = 198530458
-	DirectoryAdminSetAttrGenOrdinal         uint32 = 198530458
-	DirectoryAdminIoctlOrdinal              uint32 = 905161895
-	DirectoryAdminIoctlGenOrdinal           uint32 = 905161895
-	DirectoryAdminOpenOrdinal               uint32 = 2011483371
-	DirectoryAdminOpenGenOrdinal            uint32 = 2011483371
-	DirectoryAdminUnlinkOrdinal             uint32 = 750443289
-	DirectoryAdminUnlinkGenOrdinal          uint32 = 750443289
-	DirectoryAdminReadDirentsOrdinal        uint32 = 782580781
-	DirectoryAdminReadDirentsGenOrdinal     uint32 = 782580781
-	DirectoryAdminRewindOrdinal             uint32 = 1886584199
-	DirectoryAdminRewindGenOrdinal          uint32 = 1886584199
-	DirectoryAdminGetTokenOrdinal           uint32 = 840416493
-	DirectoryAdminGetTokenGenOrdinal        uint32 = 840416493
-	DirectoryAdminRenameOrdinal             uint32 = 1251258540
-	DirectoryAdminRenameGenOrdinal          uint32 = 1251258540
-	DirectoryAdminLinkOrdinal               uint32 = 462052964
-	DirectoryAdminLinkGenOrdinal            uint32 = 462052964
-	DirectoryAdminWatchOrdinal              uint32 = 1522700084
-	DirectoryAdminWatchGenOrdinal           uint32 = 1522700084
-	DirectoryAdminMountOrdinal              uint32 = 2120159974
-	DirectoryAdminMountGenOrdinal           uint32 = 2120159974
-	DirectoryAdminMountAndCreateOrdinal     uint32 = 841348753
-	DirectoryAdminMountAndCreateGenOrdinal  uint32 = 841348753
-	DirectoryAdminUnmountOrdinal            uint32 = 620898132
-	DirectoryAdminUnmountGenOrdinal         uint32 = 620898132
-	DirectoryAdminUnmountNodeOrdinal        uint32 = 383400103
-	DirectoryAdminUnmountNodeGenOrdinal     uint32 = 383400103
-	DirectoryAdminQueryFilesystemOrdinal    uint32 = 1713999250
-	DirectoryAdminQueryFilesystemGenOrdinal uint32 = 1713999250
-	DirectoryAdminGetDevicePathOrdinal      uint32 = 787943096
-	DirectoryAdminGetDevicePathGenOrdinal   uint32 = 787943096
+	DirectoryAdminCloneOrdinal                uint32 = 402549324
+	DirectoryAdminCloneGenOrdinal             uint32 = 402549324
+	DirectoryAdminCloneOrdinal64              uint64 = 402549324 << 32
+	DirectoryAdminCloneGenOrdinal64           uint64 = 402549324 << 32
+	DirectoryAdminCloseOrdinal                uint32 = 1387878023
+	DirectoryAdminCloseGenOrdinal             uint32 = 1387878023
+	DirectoryAdminCloseOrdinal64              uint64 = 1387878023 << 32
+	DirectoryAdminCloseGenOrdinal64           uint64 = 1387878023 << 32
+	DirectoryAdminDescribeOrdinal             uint32 = 526573406
+	DirectoryAdminDescribeGenOrdinal          uint32 = 526573406
+	DirectoryAdminDescribeOrdinal64           uint64 = 526573406 << 32
+	DirectoryAdminDescribeGenOrdinal64        uint64 = 526573406 << 32
+	DirectoryAdminOnOpenOrdinal               uint32 = 1191225277
+	DirectoryAdminOnOpenGenOrdinal            uint32 = 1191225277
+	DirectoryAdminOnOpenOrdinal64             uint64 = 1191225277 << 32
+	DirectoryAdminOnOpenGenOrdinal64          uint64 = 1191225277 << 32
+	DirectoryAdminSyncOrdinal                 uint32 = 1648508842
+	DirectoryAdminSyncGenOrdinal              uint32 = 1648508842
+	DirectoryAdminSyncOrdinal64               uint64 = 1648508842 << 32
+	DirectoryAdminSyncGenOrdinal64            uint64 = 1648508842 << 32
+	DirectoryAdminGetAttrOrdinal              uint32 = 1166403528
+	DirectoryAdminGetAttrGenOrdinal           uint32 = 1166403528
+	DirectoryAdminGetAttrOrdinal64            uint64 = 1166403528 << 32
+	DirectoryAdminGetAttrGenOrdinal64         uint64 = 1166403528 << 32
+	DirectoryAdminSetAttrOrdinal              uint32 = 198530458
+	DirectoryAdminSetAttrGenOrdinal           uint32 = 198530458
+	DirectoryAdminSetAttrOrdinal64            uint64 = 198530458 << 32
+	DirectoryAdminSetAttrGenOrdinal64         uint64 = 198530458 << 32
+	DirectoryAdminIoctlOrdinal                uint32 = 905161895
+	DirectoryAdminIoctlGenOrdinal             uint32 = 905161895
+	DirectoryAdminIoctlOrdinal64              uint64 = 905161895 << 32
+	DirectoryAdminIoctlGenOrdinal64           uint64 = 905161895 << 32
+	DirectoryAdminOpenOrdinal                 uint32 = 2011483371
+	DirectoryAdminOpenGenOrdinal              uint32 = 2011483371
+	DirectoryAdminOpenOrdinal64               uint64 = 2011483371 << 32
+	DirectoryAdminOpenGenOrdinal64            uint64 = 2011483371 << 32
+	DirectoryAdminUnlinkOrdinal               uint32 = 750443289
+	DirectoryAdminUnlinkGenOrdinal            uint32 = 750443289
+	DirectoryAdminUnlinkOrdinal64             uint64 = 750443289 << 32
+	DirectoryAdminUnlinkGenOrdinal64          uint64 = 750443289 << 32
+	DirectoryAdminReadDirentsOrdinal          uint32 = 782580781
+	DirectoryAdminReadDirentsGenOrdinal       uint32 = 782580781
+	DirectoryAdminReadDirentsOrdinal64        uint64 = 782580781 << 32
+	DirectoryAdminReadDirentsGenOrdinal64     uint64 = 782580781 << 32
+	DirectoryAdminRewindOrdinal               uint32 = 1886584199
+	DirectoryAdminRewindGenOrdinal            uint32 = 1886584199
+	DirectoryAdminRewindOrdinal64             uint64 = 1886584199 << 32
+	DirectoryAdminRewindGenOrdinal64          uint64 = 1886584199 << 32
+	DirectoryAdminGetTokenOrdinal             uint32 = 840416493
+	DirectoryAdminGetTokenGenOrdinal          uint32 = 840416493
+	DirectoryAdminGetTokenOrdinal64           uint64 = 840416493 << 32
+	DirectoryAdminGetTokenGenOrdinal64        uint64 = 840416493 << 32
+	DirectoryAdminRenameOrdinal               uint32 = 1251258540
+	DirectoryAdminRenameGenOrdinal            uint32 = 1251258540
+	DirectoryAdminRenameOrdinal64             uint64 = 1251258540 << 32
+	DirectoryAdminRenameGenOrdinal64          uint64 = 1251258540 << 32
+	DirectoryAdminLinkOrdinal                 uint32 = 462052964
+	DirectoryAdminLinkGenOrdinal              uint32 = 462052964
+	DirectoryAdminLinkOrdinal64               uint64 = 462052964 << 32
+	DirectoryAdminLinkGenOrdinal64            uint64 = 462052964 << 32
+	DirectoryAdminWatchOrdinal                uint32 = 1522700084
+	DirectoryAdminWatchGenOrdinal             uint32 = 1522700084
+	DirectoryAdminWatchOrdinal64              uint64 = 1522700084 << 32
+	DirectoryAdminWatchGenOrdinal64           uint64 = 1522700084 << 32
+	DirectoryAdminMountOrdinal                uint32 = 2120159974
+	DirectoryAdminMountGenOrdinal             uint32 = 2120159974
+	DirectoryAdminMountOrdinal64              uint64 = 2120159974 << 32
+	DirectoryAdminMountGenOrdinal64           uint64 = 2120159974 << 32
+	DirectoryAdminMountAndCreateOrdinal       uint32 = 841348753
+	DirectoryAdminMountAndCreateGenOrdinal    uint32 = 841348753
+	DirectoryAdminMountAndCreateOrdinal64     uint64 = 841348753 << 32
+	DirectoryAdminMountAndCreateGenOrdinal64  uint64 = 841348753 << 32
+	DirectoryAdminUnmountOrdinal              uint32 = 620898132
+	DirectoryAdminUnmountGenOrdinal           uint32 = 620898132
+	DirectoryAdminUnmountOrdinal64            uint64 = 620898132 << 32
+	DirectoryAdminUnmountGenOrdinal64         uint64 = 620898132 << 32
+	DirectoryAdminUnmountNodeOrdinal          uint32 = 383400103
+	DirectoryAdminUnmountNodeGenOrdinal       uint32 = 383400103
+	DirectoryAdminUnmountNodeOrdinal64        uint64 = 383400103 << 32
+	DirectoryAdminUnmountNodeGenOrdinal64     uint64 = 383400103 << 32
+	DirectoryAdminQueryFilesystemOrdinal      uint32 = 1713999250
+	DirectoryAdminQueryFilesystemGenOrdinal   uint32 = 1713999250
+	DirectoryAdminQueryFilesystemOrdinal64    uint64 = 1713999250 << 32
+	DirectoryAdminQueryFilesystemGenOrdinal64 uint64 = 1713999250 << 32
+	DirectoryAdminGetDevicePathOrdinal        uint32 = 787943096
+	DirectoryAdminGetDevicePathGenOrdinal     uint32 = 787943096
+	DirectoryAdminGetDevicePathOrdinal64      uint64 = 787943096 << 32
+	DirectoryAdminGetDevicePathGenOrdinal64   uint64 = 787943096 << 32
 )
 
 type directoryAdminCloneRequest struct {
@@ -3642,157 +3786,161 @@ type DirectoryAdminStub struct {
 	Impl DirectoryAdmin
 }
 
-func (s *DirectoryAdminStub) DispatchNew(ord uint32, b_ []byte, h_ []_zx.Handle) (_bindings.Message, error) {
-	switch ord {
-	case DirectoryAdminCloneOrdinal:
+func (s_ *DirectoryAdminStub) DispatchNew(ord uint32, b_ []byte, h_ []_zx.Handle) (_bindings.Message, error) {
+	return s_.Dispatch(_bindings.Ordinal32To64(ord), b_, h_)
+}
+
+func (s_ *DirectoryAdminStub) Dispatch(ordinal_ uint64, data_ []byte, handles_ []_zx.Handle) (_bindings.Message, error) {
+	switch ordinal_ {
+	case DirectoryAdminCloneOrdinal64:
 		in_ := directoryAdminCloneRequest{}
-		if _, _, err_ := _bindings.UnmarshalNew(b_, h_, &in_); err_ != nil {
+		if _, _, err_ := _bindings.Unmarshal(data_, handles_, &in_); err_ != nil {
 			return nil, err_
 		}
-		err_ := s.Impl.Clone(in_.Flags, in_.Object)
+		err_ := s_.Impl.Clone(in_.Flags, in_.Object)
 		return nil, err_
-	case DirectoryAdminCloseOrdinal:
-		s, err_ := s.Impl.Close()
+	case DirectoryAdminCloseOrdinal64:
+		s, err_ := s_.Impl.Close()
 		out_ := directoryAdminCloseResponse{}
 		out_.S = s
 		return &out_, err_
-	case DirectoryAdminDescribeOrdinal:
-		info, err_ := s.Impl.Describe()
+	case DirectoryAdminDescribeOrdinal64:
+		info, err_ := s_.Impl.Describe()
 		out_ := directoryAdminDescribeResponse{}
 		out_.Info = info
 		return &out_, err_
-	case DirectoryAdminSyncOrdinal:
-		s, err_ := s.Impl.Sync()
+	case DirectoryAdminSyncOrdinal64:
+		s, err_ := s_.Impl.Sync()
 		out_ := directoryAdminSyncResponse{}
 		out_.S = s
 		return &out_, err_
-	case DirectoryAdminGetAttrOrdinal:
-		s, attributes, err_ := s.Impl.GetAttr()
+	case DirectoryAdminGetAttrOrdinal64:
+		s, attributes, err_ := s_.Impl.GetAttr()
 		out_ := directoryAdminGetAttrResponse{}
 		out_.S = s
 		out_.Attributes = attributes
 		return &out_, err_
-	case DirectoryAdminSetAttrOrdinal:
+	case DirectoryAdminSetAttrOrdinal64:
 		in_ := directoryAdminSetAttrRequest{}
-		if _, _, err_ := _bindings.UnmarshalNew(b_, h_, &in_); err_ != nil {
+		if _, _, err_ := _bindings.Unmarshal(data_, handles_, &in_); err_ != nil {
 			return nil, err_
 		}
-		s, err_ := s.Impl.SetAttr(in_.Flags, in_.Attributes)
+		s, err_ := s_.Impl.SetAttr(in_.Flags, in_.Attributes)
 		out_ := directoryAdminSetAttrResponse{}
 		out_.S = s
 		return &out_, err_
-	case DirectoryAdminIoctlOrdinal:
+	case DirectoryAdminIoctlOrdinal64:
 		in_ := directoryAdminIoctlRequest{}
-		if _, _, err_ := _bindings.UnmarshalNew(b_, h_, &in_); err_ != nil {
+		if _, _, err_ := _bindings.Unmarshal(data_, handles_, &in_); err_ != nil {
 			return nil, err_
 		}
-		s, handles, out, err_ := s.Impl.Ioctl(in_.Opcode, in_.MaxOut, in_.Handles, in_.In)
+		s, handles, out, err_ := s_.Impl.Ioctl(in_.Opcode, in_.MaxOut, in_.Handles, in_.In)
 		out_ := directoryAdminIoctlResponse{}
 		out_.S = s
 		out_.Handles = handles
 		out_.Out = out
 		return &out_, err_
-	case DirectoryAdminOpenOrdinal:
+	case DirectoryAdminOpenOrdinal64:
 		in_ := directoryAdminOpenRequest{}
-		if _, _, err_ := _bindings.UnmarshalNew(b_, h_, &in_); err_ != nil {
+		if _, _, err_ := _bindings.Unmarshal(data_, handles_, &in_); err_ != nil {
 			return nil, err_
 		}
-		err_ := s.Impl.Open(in_.Flags, in_.Mode, in_.Path, in_.Object)
+		err_ := s_.Impl.Open(in_.Flags, in_.Mode, in_.Path, in_.Object)
 		return nil, err_
-	case DirectoryAdminUnlinkOrdinal:
+	case DirectoryAdminUnlinkOrdinal64:
 		in_ := directoryAdminUnlinkRequest{}
-		if _, _, err_ := _bindings.UnmarshalNew(b_, h_, &in_); err_ != nil {
+		if _, _, err_ := _bindings.Unmarshal(data_, handles_, &in_); err_ != nil {
 			return nil, err_
 		}
-		s, err_ := s.Impl.Unlink(in_.Path)
+		s, err_ := s_.Impl.Unlink(in_.Path)
 		out_ := directoryAdminUnlinkResponse{}
 		out_.S = s
 		return &out_, err_
-	case DirectoryAdminReadDirentsOrdinal:
+	case DirectoryAdminReadDirentsOrdinal64:
 		in_ := directoryAdminReadDirentsRequest{}
-		if _, _, err_ := _bindings.UnmarshalNew(b_, h_, &in_); err_ != nil {
+		if _, _, err_ := _bindings.Unmarshal(data_, handles_, &in_); err_ != nil {
 			return nil, err_
 		}
-		s, dirents, err_ := s.Impl.ReadDirents(in_.MaxBytes)
+		s, dirents, err_ := s_.Impl.ReadDirents(in_.MaxBytes)
 		out_ := directoryAdminReadDirentsResponse{}
 		out_.S = s
 		out_.Dirents = dirents
 		return &out_, err_
-	case DirectoryAdminRewindOrdinal:
-		s, err_ := s.Impl.Rewind()
+	case DirectoryAdminRewindOrdinal64:
+		s, err_ := s_.Impl.Rewind()
 		out_ := directoryAdminRewindResponse{}
 		out_.S = s
 		return &out_, err_
-	case DirectoryAdminGetTokenOrdinal:
-		s, token, err_ := s.Impl.GetToken()
+	case DirectoryAdminGetTokenOrdinal64:
+		s, token, err_ := s_.Impl.GetToken()
 		out_ := directoryAdminGetTokenResponse{}
 		out_.S = s
 		out_.Token = token
 		return &out_, err_
-	case DirectoryAdminRenameOrdinal:
+	case DirectoryAdminRenameOrdinal64:
 		in_ := directoryAdminRenameRequest{}
-		if _, _, err_ := _bindings.UnmarshalNew(b_, h_, &in_); err_ != nil {
+		if _, _, err_ := _bindings.Unmarshal(data_, handles_, &in_); err_ != nil {
 			return nil, err_
 		}
-		s, err_ := s.Impl.Rename(in_.Src, in_.DstParentToken, in_.Dst)
+		s, err_ := s_.Impl.Rename(in_.Src, in_.DstParentToken, in_.Dst)
 		out_ := directoryAdminRenameResponse{}
 		out_.S = s
 		return &out_, err_
-	case DirectoryAdminLinkOrdinal:
+	case DirectoryAdminLinkOrdinal64:
 		in_ := directoryAdminLinkRequest{}
-		if _, _, err_ := _bindings.UnmarshalNew(b_, h_, &in_); err_ != nil {
+		if _, _, err_ := _bindings.Unmarshal(data_, handles_, &in_); err_ != nil {
 			return nil, err_
 		}
-		s, err_ := s.Impl.Link(in_.Src, in_.DstParentToken, in_.Dst)
+		s, err_ := s_.Impl.Link(in_.Src, in_.DstParentToken, in_.Dst)
 		out_ := directoryAdminLinkResponse{}
 		out_.S = s
 		return &out_, err_
-	case DirectoryAdminWatchOrdinal:
+	case DirectoryAdminWatchOrdinal64:
 		in_ := directoryAdminWatchRequest{}
-		if _, _, err_ := _bindings.UnmarshalNew(b_, h_, &in_); err_ != nil {
+		if _, _, err_ := _bindings.Unmarshal(data_, handles_, &in_); err_ != nil {
 			return nil, err_
 		}
-		s, err_ := s.Impl.Watch(in_.Mask, in_.Options, in_.Watcher)
+		s, err_ := s_.Impl.Watch(in_.Mask, in_.Options, in_.Watcher)
 		out_ := directoryAdminWatchResponse{}
 		out_.S = s
 		return &out_, err_
-	case DirectoryAdminMountOrdinal:
+	case DirectoryAdminMountOrdinal64:
 		in_ := directoryAdminMountRequest{}
-		if _, _, err_ := _bindings.UnmarshalNew(b_, h_, &in_); err_ != nil {
+		if _, _, err_ := _bindings.Unmarshal(data_, handles_, &in_); err_ != nil {
 			return nil, err_
 		}
-		s, err_ := s.Impl.Mount(in_.Remote)
+		s, err_ := s_.Impl.Mount(in_.Remote)
 		out_ := directoryAdminMountResponse{}
 		out_.S = s
 		return &out_, err_
-	case DirectoryAdminMountAndCreateOrdinal:
+	case DirectoryAdminMountAndCreateOrdinal64:
 		in_ := directoryAdminMountAndCreateRequest{}
-		if _, _, err_ := _bindings.UnmarshalNew(b_, h_, &in_); err_ != nil {
+		if _, _, err_ := _bindings.Unmarshal(data_, handles_, &in_); err_ != nil {
 			return nil, err_
 		}
-		s, err_ := s.Impl.MountAndCreate(in_.Remote, in_.Name, in_.Flags)
+		s, err_ := s_.Impl.MountAndCreate(in_.Remote, in_.Name, in_.Flags)
 		out_ := directoryAdminMountAndCreateResponse{}
 		out_.S = s
 		return &out_, err_
-	case DirectoryAdminUnmountOrdinal:
-		s, err_ := s.Impl.Unmount()
+	case DirectoryAdminUnmountOrdinal64:
+		s, err_ := s_.Impl.Unmount()
 		out_ := directoryAdminUnmountResponse{}
 		out_.S = s
 		return &out_, err_
-	case DirectoryAdminUnmountNodeOrdinal:
-		s, remote, err_ := s.Impl.UnmountNode()
+	case DirectoryAdminUnmountNodeOrdinal64:
+		s, remote, err_ := s_.Impl.UnmountNode()
 		out_ := directoryAdminUnmountNodeResponse{}
 		out_.S = s
 		out_.Remote = remote
 		return &out_, err_
-	case DirectoryAdminQueryFilesystemOrdinal:
-		s, info, err_ := s.Impl.QueryFilesystem()
+	case DirectoryAdminQueryFilesystemOrdinal64:
+		s, info, err_ := s_.Impl.QueryFilesystem()
 		out_ := directoryAdminQueryFilesystemResponse{}
 		out_.S = s
 		out_.Info = info
 		return &out_, err_
-	case DirectoryAdminGetDevicePathOrdinal:
-		s, path, err_ := s.Impl.GetDevicePath()
+	case DirectoryAdminGetDevicePathOrdinal64:
+		s, path, err_ := s_.Impl.GetDevicePath()
 		out_ := directoryAdminGetDevicePathResponse{}
 		out_.S = s
 		out_.Path = path

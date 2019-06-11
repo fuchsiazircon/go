@@ -733,10 +733,14 @@ func (u *NewerSimpleTable) ClearZ() {
 }
 
 const (
-	Test1EchoOrdinal        uint32 = 1246312959
-	Test1EchoGenOrdinal     uint32 = 1246312959
-	Test1SurpriseOrdinal    uint32 = 1272344178
-	Test1SurpriseGenOrdinal uint32 = 1272344178
+	Test1EchoOrdinal          uint32 = 1246312959
+	Test1EchoGenOrdinal       uint32 = 1246312959
+	Test1EchoOrdinal64        uint64 = 1246312959 << 32
+	Test1EchoGenOrdinal64     uint64 = 1246312959 << 32
+	Test1SurpriseOrdinal      uint32 = 1272344178
+	Test1SurpriseGenOrdinal   uint32 = 1272344178
+	Test1SurpriseOrdinal64    uint64 = 1272344178 << 32
+	Test1SurpriseGenOrdinal64 uint64 = 1272344178 << 32
 )
 
 type test1EchoRequest struct {
@@ -806,14 +810,18 @@ type Test1Stub struct {
 	Impl Test1
 }
 
-func (s *Test1Stub) DispatchNew(ord uint32, b_ []byte, h_ []_zx.Handle) (_bindings.Message, error) {
-	switch ord {
-	case Test1EchoOrdinal:
+func (s_ *Test1Stub) DispatchNew(ord uint32, b_ []byte, h_ []_zx.Handle) (_bindings.Message, error) {
+	return s_.Dispatch(_bindings.Ordinal32To64(ord), b_, h_)
+}
+
+func (s_ *Test1Stub) Dispatch(ordinal_ uint64, data_ []byte, handles_ []_zx.Handle) (_bindings.Message, error) {
+	switch ordinal_ {
+	case Test1EchoOrdinal64:
 		in_ := test1EchoRequest{}
-		if _, _, err_ := _bindings.UnmarshalNew(b_, h_, &in_); err_ != nil {
+		if _, _, err_ := _bindings.Unmarshal(data_, handles_, &in_); err_ != nil {
 			return nil, err_
 		}
-		out, err_ := s.Impl.Echo(in_.In)
+		out, err_ := s_.Impl.Echo(in_.In)
 		out_ := test1EchoResponse{}
 		out_.Out = out
 		return &out_, err_
@@ -861,8 +869,12 @@ type EthernetDeviceStub struct {
 	Impl EthernetDevice
 }
 
-func (s *EthernetDeviceStub) DispatchNew(ord uint32, b_ []byte, h_ []_zx.Handle) (_bindings.Message, error) {
-	switch ord {
+func (s_ *EthernetDeviceStub) DispatchNew(ord uint32, b_ []byte, h_ []_zx.Handle) (_bindings.Message, error) {
+	return s_.Dispatch(_bindings.Ordinal32To64(ord), b_, h_)
+}
+
+func (s_ *EthernetDeviceStub) Dispatch(ordinal_ uint64, data_ []byte, handles_ []_zx.Handle) (_bindings.Message, error) {
+	switch ordinal_ {
 	}
 	return nil, _bindings.ErrUnknownOrdinal
 }

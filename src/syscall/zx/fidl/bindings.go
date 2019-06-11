@@ -149,7 +149,8 @@ func (b *Binding) dispatch() (shouldWait bool, err error) {
 	if _, _, err := UnmarshalNew(msg, nil, &header); err != nil {
 		return false, err
 	}
-	p, err := b.Stub.DispatchNew(header.Ordinal, msg[MessageHeaderSize:], handles)
+	// TODO(FIDL-524): Switch to Dispatch(header.Ordinal, msg[MessageHeaderSize:], handles)
+	p, err := b.Stub.DispatchNew(Ordinal64To32(header.Ordinal), msg[MessageHeaderSize:], handles)
 	switch {
 	case err == ErrUnknownOrdinal:
 		// If we couldn't determine the ordinal, we still own the
