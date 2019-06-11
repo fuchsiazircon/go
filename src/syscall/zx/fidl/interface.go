@@ -44,6 +44,12 @@ func NewInterfaceRequest() (InterfaceRequest, *ChannelProxy, error) {
 // Proxy represents the client side of a FIDL interface.
 type Proxy interface {
 	IsValid() bool
+	Send(ordinal uint64, req Message) error
+	// TODO(FIDL-524): Remove `gen_ordinal` post-ordinal migration.
+	Recv(ordinal uint64, resp Message, gen_ordinal ...uint64) error
+	Call(ordinal uint64, req Message, resp Message) error
+
+	// TODO(FIDL-524): Delete post-ordinal migration.
 	SendNew(ordinal uint32, req Message) error
 	RecvNew(ordinal uint32, resp Message, gen_ordinal ...uint32) error
 	CallNew(ordinal uint32, req Message, resp Message) error
@@ -55,6 +61,9 @@ type Proxy interface {
 // It contains logic which is able to dispatch into the correct implementation given
 // the incoming message ordinal and its data.
 type Stub interface {
+	// TODO(FIDL-524): Add once we generate this method in the bindings.
+	// Dispatch(ordinal uint64, bytes []byte, handles []zx.Handle) (Message, error)
+
 	// Dispatch dispatches into the appropriate method implementation for a FIDL
 	// interface by using the ordinal.
 	//
@@ -103,12 +112,12 @@ func withRetry(fn func() error, handle zx.Handle, ready, closed zx.Signals) erro
 	}
 }
 
-func unmarshalForOrdinal(ordinal uint32, respb []byte, resph []zx.Handle, resp Message, gen_ordinal ...uint32) error {
+func unmarshalForOrdinal(ordinal uint64, respb []byte, resph []zx.Handle, resp Message, gen_ordinal ...uint64) error {
 	var header MessageHeader
 	if err := UnmarshalHeaderThenMessage(respb, resph, &header, resp); err != nil {
 		return err
 	}
-	// TODO(FIDL-425): Remove temporary handling of two ordinals.
+	// TODO(FIDL-524): Remove temporary handling of two ordinals.
 	expectedOrdinal := header.Ordinal == ordinal
 	for _, ordinal := range gen_ordinal {
 		expectedOrdinal = expectedOrdinal || header.Ordinal == ordinal
@@ -121,7 +130,7 @@ func unmarshalForOrdinal(ordinal uint32, respb []byte, resph []zx.Handle, resp M
 
 // Send sends the request over the channel with the specified ordinal
 // without a response.
-func (p *ChannelProxy) SendNew(ordinal uint32, req Message) error {
+func (p *ChannelProxy) Send(ordinal uint64, req Message) error {
 	respb := messageBytesPool.Get().([]byte)
 	resph := messageHandlesPool.Get().([]zx.Handle)
 
@@ -145,7 +154,7 @@ func (p *ChannelProxy) SendNew(ordinal uint32, req Message) error {
 }
 
 // Recv waits for an event and writes the response into the response.
-func (p *ChannelProxy) RecvNew(ordinal uint32, resp Message, gen_ordinal ...uint32) error {
+func (p *ChannelProxy) Recv(ordinal uint64, resp Message, gen_ordinal ...uint64) error {
 	respb := messageBytesPool.Get().([]byte)
 	resph := messageHandlesPool.Get().([]zx.Handle)
 
@@ -167,7 +176,7 @@ func (p *ChannelProxy) RecvNew(ordinal uint32, resp Message, gen_ordinal ...uint
 // Call sends the request over the channel with the specified ordinal
 // and synchronously waits for a response. It then writes the response into the
 // response.
-func (p *ChannelProxy) CallNew(ordinal uint32, req Message, resp Message) error {
+func (p *ChannelProxy) Call(ordinal uint64, req Message, resp Message) error {
 	respb := messageBytesPool.Get().([]byte)
 	resph := messageHandlesPool.Get().([]zx.Handle)
 
@@ -211,7 +220,7 @@ func (p *SocketControlProxy) IsValid() bool {
 
 // Send sends the request over the socket control plane with the
 // specified ordinal without a response.
-func (p *SocketControlProxy) SendNew(ordinal uint32, req Message) error {
+func (p *SocketControlProxy) Send(ordinal uint64, req Message) error {
 	respb := messageBytesPool.Get().([]byte)
 
 	defer messageBytesPool.Put(respb)
@@ -234,7 +243,7 @@ func (p *SocketControlProxy) SendNew(ordinal uint32, req Message) error {
 }
 
 // Recv waits for an event and writes the response.
-func (p *SocketControlProxy) RecvNew(ordinal uint32, resp Message, gen_ordinal ...uint32) error {
+func (p *SocketControlProxy) Recv(ordinal uint64, resp Message, gen_ordinal ...uint64) error {
 	respb := messageBytesPool.Get().([]byte)
 
 	defer messageBytesPool.Put(respb)
@@ -254,14 +263,14 @@ func (p *SocketControlProxy) RecvNew(ordinal uint32, resp Message, gen_ordinal .
 
 // Call sends the request over the socket control plane with the specified
 // ordinal and waits for a response. It then writes the response into the response.
-func (p *SocketControlProxy) CallNew(ordinal uint32, req Message, resp Message) error {
+func (p *SocketControlProxy) Call(ordinal uint64, req Message, resp Message) error {
 	p.Mutex.Lock()
 	defer p.Mutex.Unlock()
 
-	if err := p.SendNew(ordinal, req); err != nil {
+	if err := p.Send(ordinal, req); err != nil {
 		return err
 	}
-	if err := p.RecvNew(ordinal, resp); err != nil {
+	if err := p.Recv(ordinal, resp); err != nil {
 		return err
 	}
 	return nil
