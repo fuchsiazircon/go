@@ -302,15 +302,16 @@ const (
 	SignalChannelPeerClosed = SignalObject2
 
 	// Socket
-	SignalSocketReadable         = SignalObject0
-	SignalSocketWritable         = SignalObject1
-	SignalSocketPeerClosed       = SignalObject2
-	SignalSocketReadDisabled     = SignalObject4
-	SignalSocketWriteDisabled    = SignalObject5
-	SignalSocketControlReadable  = SignalObject6
-	SignalSocketControlWriteable = SignalObject7
-	SignalSocketAccept           = SignalObject8
-	SignalSocketShare            = SignalObject9
+	SignalSocketReadable          = SignalObject0
+	SignalSocketWritable          = SignalObject1
+	SignalSocketPeerClosed        = SignalObject2
+	SignalSocketReadDisabled      = SignalObject4 // Deprecated
+	SignalSocketPeerWriteDisabled = SignalObject4
+	SignalSocketWriteDisabled     = SignalObject5
+	SignalSocketControlReadable   = SignalObject6
+	SignalSocketControlWriteable  = SignalObject7
+	SignalSocketAccept            = SignalObject8
+	SignalSocketShare             = SignalObject9
 
 	// Port
 	SignalPortReadable   = SignalObject0
