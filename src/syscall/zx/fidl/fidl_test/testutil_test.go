@@ -46,7 +46,7 @@ func (ex successCase) check(t *testing.T) {
 		}()
 		var respb [zx.ChannelMaxMessageBytes]byte
 		var resph [zx.ChannelMaxMessageHandles]zx.Handle
-		nb, nh, err := fidl.MarshalNew(ex.input, respb[:], resph[:])
+		nb, nh, err := fidl.Marshal(ex.input, respb[:], resph[:])
 		if err != nil {
 			t.Fatal(err)
 		}
@@ -63,7 +63,7 @@ func (ex successCase) check(t *testing.T) {
 			}
 		}
 		output := makeDefault(ex.input)
-		nbActual, nhActual, err := fidl.UnmarshalNew(respb[:nb], resph[:nh], output)
+		nbActual, nhActual, err := fidl.Unmarshal(respb[:nb], resph[:nh], output)
 		if err != nil {
 			t.Fatalf("unmarshal: failed: %s", err)
 		}
