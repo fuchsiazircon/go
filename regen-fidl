@@ -9,7 +9,7 @@ if [[ ! -d "${FUCHSIA_DIR}" ]]; then
   exit 1
 fi
 
-pushd $FUCHSIA_DIR
+pushd "$FUCHSIA_DIR"
 
 ./scripts/fx build garnet/go/src/fidl
 
@@ -45,7 +45,7 @@ function generate_file {
     --include-base notused \
     --output-base "${tmpout}"
 
-  tmpfile=$(mktemp ${tmpout}/tmp.XXXXXXXX)
+  tmpfile=$(mktemp "${tmpout}/tmp.XXXXXXXX")
   echo "${copyright_line}" > "${tmpfile}"
   cat << EOF >> "${tmpfile}"
 // Use of this source code is governed by a BSD-style license that can be
@@ -65,6 +65,7 @@ EOF
 }
 
 generate_file third_party/go/src/syscall/zx/fidl/bindingstest/ fidl/bindingstest
+generate_file tools/fidl/gidl-conformance-suite/ fidl/conformance
 generate_file zircon/system/fidl/fuchsia-net net
 generate_file zircon/system/fidl/fuchsia-mem mem
 generate_file zircon/system/fidl/fuchsia-io io \

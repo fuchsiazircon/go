@@ -54,10 +54,10 @@ func TestProxy(t *testing.T) {
 					defer wg.Done()
 					errs <- func() error {
 						for i := 0; i < numMessages; i++ {
-							ordinal := rand.Uint32()
+							ordinal := rand.Uint64()
 
 							var resp message
-							if err := sender.CallNew(ordinal, &message{}, &resp); err != nil {
+							if err := sender.Call(ordinal, &message{}, &resp); err != nil {
 								return err
 							}
 						}
@@ -99,7 +99,7 @@ func TestProxy(t *testing.T) {
 				}
 
 				var header fidl.MessageHeader
-				if _, _, err := fidl.UnmarshalNew(msg, nil, &header); err != nil {
+				if _, _, err := fidl.Unmarshal(msg, nil, &header); err != nil {
 					t.Fatal(err)
 				}
 				cnb, _, err := fidl.MarshalHeaderThenMessage(&header, &message{}, respb[:], nil)

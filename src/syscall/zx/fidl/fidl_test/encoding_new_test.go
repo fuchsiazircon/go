@@ -295,7 +295,7 @@ func check(t *testing.T, input Message, expectSize int) {
 	}()
 	var respb [zx.ChannelMaxMessageBytes]byte
 	var resph [zx.ChannelMaxMessageHandles]zx.Handle
-	nb, nh, err := MarshalNew(input, respb[:], resph[:])
+	nb, nh, err := Marshal(input, respb[:], resph[:])
 	if err != nil {
 		t.Fatalf("marshal: failed: %s", err)
 	}
@@ -303,7 +303,7 @@ func check(t *testing.T, input Message, expectSize int) {
 		t.Fatalf("marshal: expected size %d but got %d: %v", expectSize, nb, respb[:nb])
 	}
 	output := makeDefault(input)
-	nbActual, nhActual, err := UnmarshalNew(respb[:nb], resph[:nh], output)
+	nbActual, nhActual, err := Unmarshal(respb[:nb], resph[:nh], output)
 	if err != nil {
 		t.Fatalf("unmarshal: failed: %s", err)
 	}
@@ -520,7 +520,7 @@ func TestTableCompatibilityWithXY(t *testing.T) {
 	}
 	for _, expected := range cases {
 		output := makeDefault(expected)
-		if _, _, err := UnmarshalNew(simpleTableWithXY, nil, output); err != nil {
+		if _, _, err := Unmarshal(simpleTableWithXY, nil, output); err != nil {
 			t.Fatalf("unmarshal: failed: %s", err)
 		}
 		if !reflect.DeepEqual(expected, output) {
@@ -542,7 +542,7 @@ func TestTableCompatibilityWithY(t *testing.T) {
 	}
 	for _, expected := range cases {
 		output := makeDefault(expected)
-		_, _, err := UnmarshalNew(simpleTableWithY, nil, output)
+		_, _, err := Unmarshal(simpleTableWithY, nil, output)
 		if err != nil {
 			t.Fatalf("unmarshal: failed: %s", err)
 		}
@@ -591,7 +591,7 @@ func TestFailuresMarshal(t *testing.T) {
 		t.Run(ex.name, func(t *testing.T) {
 			var respb [zx.ChannelMaxMessageBytes]byte
 			var resph [zx.ChannelMaxMessageHandles]zx.Handle
-			_, _, err := MarshalNew(ex.input, respb[:], resph[:])
+			_, _, err := Marshal(ex.input, respb[:], resph[:])
 			validationErr, ok := err.(ValidationError)
 			if !ok {
 				t.Fatalf("expected ValidationError, was %v", err)
@@ -606,7 +606,7 @@ func TestFailuresMarshal(t *testing.T) {
 func TestFailuresUnmarshalNoHandles(t *testing.T) {
 	for _, ex := range allErrorCasesUnmarshal {
 		t.Run(ex.name, func(t *testing.T) {
-			_, _, err := UnmarshalNew(ex.input, nil, ex.message)
+			_, _, err := Unmarshal(ex.input, nil, ex.message)
 			validationErr, ok := err.(ValidationError)
 			if !ok {
 				t.Fatalf("expected ValidationError, was %v", err)
@@ -625,7 +625,7 @@ func benchmarkMarshal(b *testing.B, ex example) {
 		var resph [zx.ChannelMaxMessageHandles]zx.Handle
 		b.StartTimer()
 		for n := 0; n < b.N; n++ {
-			if _, _, err := MarshalNew(ex.input, respb[:], resph[:]); err != nil {
+			if _, _, err := Marshal(ex.input, respb[:], resph[:]); err != nil {
 				b.Fail()
 			}
 		}
@@ -646,14 +646,14 @@ func benchmarkUnmarshal(b *testing.B, ex example) {
 		b.StopTimer()
 		var respb [zx.ChannelMaxMessageBytes]byte
 		var resph [zx.ChannelMaxMessageHandles]zx.Handle
-		nb, nh, err := MarshalNew(ex.input, respb[:], resph[:])
+		nb, nh, err := Marshal(ex.input, respb[:], resph[:])
 		if err != nil {
 			b.Fail()
 		}
 		output := makeDefault(ex.input)
 		b.StartTimer()
 		for n := 0; n < b.N; n++ {
-			if _, _, err := UnmarshalNew(respb[:nb], resph[:nh], output); err != nil {
+			if _, _, err := Unmarshal(respb[:nb], resph[:nh], output); err != nil {
 				b.Fail()
 			}
 		}
