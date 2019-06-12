@@ -462,7 +462,7 @@ func (epipe) Error() string { return "errno(32)" }
 type VMOOption int
 
 const (
-	VMOOptionNonResizable VMOOption = 1 << 0 // ZX_VMO_NON_RESIZABLE
+	VMOOptionResizable VMOOption = 1 << 1 // ZX_VMO_RESIZABLE
 )
 
 type VMFlag uint32
