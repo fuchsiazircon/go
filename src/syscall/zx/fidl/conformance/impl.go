@@ -646,10 +646,6 @@ type EthernetDeviceStub struct {
 	Impl EthernetDevice
 }
 
-func (s_ *EthernetDeviceStub) DispatchNew(ord uint32, b_ []byte, h_ []_zx.Handle) (_bindings.Message, error) {
-	return s_.Dispatch(uint64(ord)<<32, b_, h_)
-}
-
 func (s_ *EthernetDeviceStub) Dispatch(ordinal_ uint64, data_ []byte, handles_ []_zx.Handle) (_bindings.Message, error) {
 	switch ordinal_ {
 	}
