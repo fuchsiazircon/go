@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "739f6b4d_5de0314a",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 31168
+      },
+      "writtenOn": "2019-06-13T13:26:20Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c3eb0f6c_f2b91075",
+      "range": {
+        "startLine": 9,
+        "startChar": 0,
+        "endLine": 9,
+        "endChar": 8
+      },
+      "revId": "93577514e6b9811cc63dca2fa8464ac33a3f2325",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "b9471eb4_efd1da0e",
         "filename": "src/syscall/zx/fidl/deletemepostmigration.go",
         "patchSetId": 3
@@ -45,6 +69,30 @@
       "revId": "93577514e6b9811cc63dca2fa8464ac33a3f2325",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ca6eb4dd_78765ecf",
+        "filename": "src/syscall/zx/fidl/deletemepostmigration.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 31168
+      },
+      "writtenOn": "2019-06-13T13:26:20Z",
+      "side": 1,
+      "message": "This is still being used by socket_server.go. Need to change this separately. Arguably, I could track this separately (i.e. a new JIRA ticket), but only the FIDL team cares about this for now ;)",
+      "parentUuid": "b9471eb4_efd1da0e",
+      "range": {
+        "startLine": 11,
+        "startChar": 6,
+        "endLine": 11,
+        "endChar": 23
+      },
+      "revId": "93577514e6b9811cc63dca2fa8464ac33a3f2325",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
     }
   ]
 }
