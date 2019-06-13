@@ -93,6 +93,30 @@
       "revId": "93577514e6b9811cc63dca2fa8464ac33a3f2325",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "6fdb3dd5_7a35f271",
+        "filename": "src/syscall/zx/fidl/deletemepostmigration.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 31168
+      },
+      "writtenOn": "2019-06-13T15:07:32Z",
+      "side": 1,
+      "message": "And there is a bug preventing removing this, filed https://fuchsia.atlassian.net/browse/FIDL-672\n\nI\u0027m going to put the constant in socket server for now, so at least this migration step can be done with.",
+      "parentUuid": "ca6eb4dd_78765ecf",
+      "range": {
+        "startLine": 11,
+        "startChar": 6,
+        "endLine": 11,
+        "endChar": 23
+      },
+      "revId": "93577514e6b9811cc63dca2fa8464ac33a3f2325",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
     }
   ]
 }
