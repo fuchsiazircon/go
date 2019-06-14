@@ -95,16 +95,16 @@ func dialFuchsia(ctx context.Context, net string, laddr, raddr sockaddr) (fd *ne
 		}
 		time.Sleep(250 * time.Millisecond)
 	}
-	code, s, err := sp.Socket(int16(family), int16(sotype), syscall.IPPROTO_IP)
+	code, control, err := sp.CreateSocket(int16(family), int16(sotype), syscall.IPPROTO_IP)
 	if err != nil {
 		return nil, err
 	}
 	if code != 0 {
 		return nil, syscall.Errno(code)
 	}
-	sock := zxsocket.NewSocket(s)
-	if sotype == syscall.SOCK_DGRAM {
-		sock.SetDgram()
+	sock, err := zxsocket.NewSocket(control)
+	if err != nil {
+		return nil, err
 	}
 
 	fd = newFD(sock, family, sotype, net)

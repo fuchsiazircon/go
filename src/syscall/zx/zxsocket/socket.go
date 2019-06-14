@@ -8,6 +8,7 @@ package zxsocket
 
 import (
 	"io"
+	"strconv"
 	"syscall"
 	"syscall/zx"
 	"syscall/zx/fdio"
@@ -15,31 +16,50 @@ import (
 	"syscall/zx/mxnet"
 	"syscall/zx/net"
 	"syscall/zx/zxwait"
+	"unsafe"
 )
 
 // Socket is an fdio.FDIO socket.
 type Socket struct {
-	net.SocketControlInterface
+	net.SocketInterface
+	socket zx.Socket
 
 	dgram bool
 	flags uint32
 }
 
-func NewSocket(s zx.Socket) *Socket {
-	return &Socket{
-		SocketControlInterface: net.SocketControlInterface{
-			Socket: s,
-		},
+func NewSocket(control net.SocketInterface) (*Socket, error) {
+	info, err := control.Describe()
+	if err != nil {
+		return nil, err
+	}
+	switch w := info.Which(); w {
+	case fidlIo.NodeInfoService, fidlIo.NodeInfoFile, fidlIo.NodeInfoDirectory, fidlIo.NodeInfoPipe, fidlIo.NodeInfoVmofile, fidlIo.NodeInfoDevice, fidlIo.NodeInfoTty:
+		return nil, &zx.Error{Status: zx.ErrInternal, Text: "zxsocket.NewSocket"}
+	case fidlIo.NodeInfoSocket:
+		socket := info.Socket.Socket
+
+		var info zx.InfoSocket
+		if err := socket.Handle().GetInfo(zx.ObjectInfoSocket, unsafe.Pointer(&info), uint(unsafe.Sizeof(info))); err != nil {
+			return nil, err
+		}
+		return &Socket{
+			SocketInterface: control,
+			socket:          socket,
+			dgram:           info.Options != 0,
+		}, nil
+	default:
+		panic("unknown node info tag " + strconv.FormatInt(int64(w), 10))
 	}
 }
 
 func (s *Socket) Wait(signals zx.Signals, timeout zx.Time) (zx.Signals, error) {
-	return zxwait.Wait(zx.Handle(s.Socket), signals, timeout)
+	return zxwait.Wait(*s.socket.Handle(), signals, timeout)
 }
 
 // Handles returns the underlying handles for this Socket.
 func (s *Socket) Handles() []zx.Handle {
-	return []zx.Handle{zx.Handle(s.Socket)}
+	return []zx.Handle{*s.SocketInterface.Handle(), *s.socket.Handle()}
 }
 
 // Clone makes a clone of the object.
@@ -49,13 +69,13 @@ func (s *Socket) Clone() (fdio.FDIO, error) {
 
 // Close closes the object.
 func (s *Socket) Close() error {
-	if code, err := s.SocketControlInterface.Close(); err != nil {
+	if code, err := s.SocketInterface.Close(); err != nil {
 		return err
 	} else if code != 0 {
 		return syscall.Errno(code)
 	}
 
-	return s.Socket.Close()
+	return s.socket.Close()
 }
 
 // Sync implements fdio.FDIO for Socket.
@@ -75,7 +95,7 @@ func (s *Socket) SetAttr(flags uint32, attr fidlIo.NodeAttributes) error {
 
 // Ioctl implements fdio.FDIO for Socket.
 func (s *Socket) Ioctl(op uint32, max uint64, in []byte, _ []zx.Handle) ([]byte, []zx.Handle, error) {
-	code, out, err := s.SocketControlInterface.Ioctl(int16(op), in)
+	code, out, err := s.IoctlPosix(int16(op), in)
 	if err != nil {
 		return nil, nil, err
 	}
@@ -94,7 +114,7 @@ func (s *Socket) Read(data []byte) (n int, err error) {
 	}
 	// c.f. zxs_recvmsg_stream in zircon/system/ulib/zxs/zxs.cpp
 	for {
-		n, err := s.Socket.Read(data, 0)
+		n, err := s.socket.Read(data, 0)
 		if err != nil {
 			if err, ok := err.(*zx.Error); ok {
 				switch err.Status {
@@ -140,7 +160,7 @@ func (s *Socket) Write(data []byte) (int, error) {
 	// c.f. zxsio_sendmsg_stream
 	var total int
 	for {
-		n, err := s.Socket.Write(data, 0)
+		n, err := s.socket.Write(data, 0)
 		total += n
 		if err != nil {
 			if err, ok := err.(*zx.Error); ok {
@@ -229,7 +249,7 @@ func (s *Socket) RecvMsg(maxLen int) (b []byte, flags int, addr string, port uin
 
 func (s *Socket) recvMsg(data []byte) (int, error) {
 	for {
-		n, err := s.Socket.Read(data, 0)
+		n, err := s.socket.Read(data, 0)
 		if err != nil {
 			if err, ok := err.(*zx.Error); ok {
 				switch err.Status {
@@ -265,7 +285,7 @@ func (s *Socket) SendMsg(b []byte, addr string, port uint16) (int, error) {
 	copy(data[mxnet.SockmsgHdrLen:], b)
 
 	for {
-		n, err := s.Socket.Write(data, 0)
+		n, err := s.socket.Write(data, 0)
 		if err != nil {
 			if err, ok := err.(*zx.Error); ok {
 				switch err.Status {
@@ -294,10 +314,4 @@ func (s *Socket) SendMsg(b []byte, addr string, port uint16) (int, error) {
 		}
 		return len(b), nil
 	}
-}
-
-// SetDgram marks a *Socket as a datagram (UDP) socket.
-// A different protocol is used internally.
-func (s *Socket) SetDgram() {
-	s.dgram = true
 }

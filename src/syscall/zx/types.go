@@ -61,6 +61,15 @@ type InfoHandleBasic struct {
 	Props       uint32
 } // zx_info_handle_basic_t
 
+type InfoSocket struct {
+	Options        uint32
+	RXBufMax       int
+	RXBufSize      int
+	RXBufAvailable int
+	TXBufMax       int
+	TXBufSize      int
+} // zx_info_socket_t
+
 type RrecSelf struct {
 	Type        uint16 // ZX_RREC_SELF
 	Subtype     uint16
@@ -368,6 +377,21 @@ const (
 	ObjectInfoResourceChildren
 	ObjectInfoResourceRecords
 	ObjectInfoVMAR
+	ObjectInfoJobChildren
+	ObjectInfoJobProcesses
+	ObjectInfoThread
+	ObjectInfoThreadExceptionReport
+	ObjectInfoTaskStats
+	ObjectInfoProcessMaps
+	ObjectInfoProcessVMOs
+	ObjectInfoThreadStats
+	ObjectInfoCpUStats
+	ObjectInfoKMemStats
+	ObjectInfoResource
+	ObjectInfoHandleCount
+	ObjectInfoBTI
+	ObjectInfoProcessHandleStats
+	ObjectInfoSocket
 )
 
 const (

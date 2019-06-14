@@ -13,6 +13,7 @@ package net
 import (
 	_zx "syscall/zx"
 	_bindings "syscall/zx/fidl"
+	fuchsiaio "syscall/zx/io"
 )
 
 const (
@@ -639,10 +640,828 @@ func (s *NameLookupService) EventProxyFor(key _bindings.BindingKey) (*NameLookup
 type NameLookupEventProxy _bindings.ChannelProxy
 
 const (
-	SocketProviderSocketOrdinal         uint64 = 316444173 << 32
-	SocketProviderSocketGenOrdinal      uint64 = 316444173 << 32
-	SocketProviderGetAddrInfoOrdinal    uint64 = 498796293 << 32
-	SocketProviderGetAddrInfoGenOrdinal uint64 = 498796293 << 32
+	SocketCloneOrdinal          uint64 = 402549324 << 32
+	SocketCloneGenOrdinal       uint64 = 402549324 << 32
+	SocketCloseOrdinal          uint64 = 1387878023 << 32
+	SocketCloseGenOrdinal       uint64 = 1387878023 << 32
+	SocketDescribeOrdinal       uint64 = 526573406 << 32
+	SocketDescribeGenOrdinal    uint64 = 526573406 << 32
+	SocketOnOpenOrdinal         uint64 = 1191225277 << 32
+	SocketOnOpenGenOrdinal      uint64 = 1191225277 << 32
+	SocketSyncOrdinal           uint64 = 1648508842 << 32
+	SocketSyncGenOrdinal        uint64 = 1648508842 << 32
+	SocketGetAttrOrdinal        uint64 = 1166403528 << 32
+	SocketGetAttrGenOrdinal     uint64 = 1166403528 << 32
+	SocketSetAttrOrdinal        uint64 = 198530458 << 32
+	SocketSetAttrGenOrdinal     uint64 = 198530458 << 32
+	SocketIoctlOrdinal          uint64 = 905161895 << 32
+	SocketIoctlGenOrdinal       uint64 = 905161895 << 32
+	SocketBindOrdinal           uint64 = 2107785807 << 32
+	SocketBindGenOrdinal        uint64 = 2107785807 << 32
+	SocketConnectOrdinal        uint64 = 1836248485 << 32
+	SocketConnectGenOrdinal     uint64 = 1836248485 << 32
+	SocketListenOrdinal         uint64 = 2002279753 << 32
+	SocketListenGenOrdinal      uint64 = 2002279753 << 32
+	SocketAcceptOrdinal         uint64 = 1248811905 << 32
+	SocketAcceptGenOrdinal      uint64 = 1248811905 << 32
+	SocketClosePosixOrdinal     uint64 = 293098429 << 32
+	SocketClosePosixGenOrdinal  uint64 = 293098429 << 32
+	SocketGetSockNameOrdinal    uint64 = 437124354 << 32
+	SocketGetSockNameGenOrdinal uint64 = 437124354 << 32
+	SocketGetPeerNameOrdinal    uint64 = 417621512 << 32
+	SocketGetPeerNameGenOrdinal uint64 = 417621512 << 32
+	SocketSetSockOptOrdinal     uint64 = 1962895592 << 32
+	SocketSetSockOptGenOrdinal  uint64 = 1962895592 << 32
+	SocketGetSockOptOrdinal     uint64 = 1669394291 << 32
+	SocketGetSockOptGenOrdinal  uint64 = 1669394291 << 32
+	SocketIoctlPosixOrdinal     uint64 = 135381039 << 32
+	SocketIoctlPosixGenOrdinal  uint64 = 135381039 << 32
+)
+
+type socketCloneRequest struct {
+	_      struct{} `fidl2:"s,8,0"`
+	Flags  uint32
+	Object fuchsiaio.NodeInterfaceRequest `fidl2:"0"`
+}
+
+var _msocketCloneRequest = _bindings.CreateLazyMarshaler(socketCloneRequest{})
+
+func (msg *socketCloneRequest) Marshaler() _bindings.Marshaler {
+	return _msocketCloneRequest
+}
+
+type socketCloseResponse struct {
+	_ struct{} `fidl2:"s,8,0"`
+	S int32
+}
+
+var _msocketCloseResponse = _bindings.CreateLazyMarshaler(socketCloseResponse{})
+
+func (msg *socketCloseResponse) Marshaler() _bindings.Marshaler {
+	return _msocketCloseResponse
+}
+
+type socketDescribeResponse struct {
+	_    struct{} `fidl2:"s,32,0"`
+	Info fuchsiaio.NodeInfo
+}
+
+var _msocketDescribeResponse = _bindings.CreateLazyMarshaler(socketDescribeResponse{})
+
+func (msg *socketDescribeResponse) Marshaler() _bindings.Marshaler {
+	return _msocketDescribeResponse
+}
+
+type socketOnOpenResponse struct {
+	_    struct{} `fidl2:"s,16,0"`
+	S    int32
+	Info *fuchsiaio.NodeInfo
+}
+
+var _msocketOnOpenResponse = _bindings.CreateLazyMarshaler(socketOnOpenResponse{})
+
+func (msg *socketOnOpenResponse) Marshaler() _bindings.Marshaler {
+	return _msocketOnOpenResponse
+}
+
+type socketSyncResponse struct {
+	_ struct{} `fidl2:"s,8,0"`
+	S int32
+}
+
+var _msocketSyncResponse = _bindings.CreateLazyMarshaler(socketSyncResponse{})
+
+func (msg *socketSyncResponse) Marshaler() _bindings.Marshaler {
+	return _msocketSyncResponse
+}
+
+type socketGetAttrResponse struct {
+	_          struct{} `fidl2:"s,64,0"`
+	S          int32
+	Attributes fuchsiaio.NodeAttributes
+}
+
+var _msocketGetAttrResponse = _bindings.CreateLazyMarshaler(socketGetAttrResponse{})
+
+func (msg *socketGetAttrResponse) Marshaler() _bindings.Marshaler {
+	return _msocketGetAttrResponse
+}
+
+type socketSetAttrRequest struct {
+	_          struct{} `fidl2:"s,64,0"`
+	Flags      uint32
+	Attributes fuchsiaio.NodeAttributes
+}
+
+var _msocketSetAttrRequest = _bindings.CreateLazyMarshaler(socketSetAttrRequest{})
+
+func (msg *socketSetAttrRequest) Marshaler() _bindings.Marshaler {
+	return _msocketSetAttrRequest
+}
+
+type socketSetAttrResponse struct {
+	_ struct{} `fidl2:"s,8,0"`
+	S int32
+}
+
+var _msocketSetAttrResponse = _bindings.CreateLazyMarshaler(socketSetAttrResponse{})
+
+func (msg *socketSetAttrResponse) Marshaler() _bindings.Marshaler {
+	return _msocketSetAttrResponse
+}
+
+type socketIoctlRequest struct {
+	_       struct{} `fidl2:"s,48,0"`
+	Opcode  uint32
+	MaxOut  uint64
+	Handles []_zx.Handle `fidl:"2" fidl2:"2,0"`
+	In      []uint8      `fidl:"8192" fidl2:"8192"`
+}
+
+var _msocketIoctlRequest = _bindings.CreateLazyMarshaler(socketIoctlRequest{})
+
+func (msg *socketIoctlRequest) Marshaler() _bindings.Marshaler {
+	return _msocketIoctlRequest
+}
+
+type socketIoctlResponse struct {
+	_       struct{} `fidl2:"s,40,0"`
+	S       int32
+	Handles []_zx.Handle `fidl:"2" fidl2:"2,0"`
+	Out     []uint8      `fidl:"8192" fidl2:"8192"`
+}
+
+var _msocketIoctlResponse = _bindings.CreateLazyMarshaler(socketIoctlResponse{})
+
+func (msg *socketIoctlResponse) Marshaler() _bindings.Marshaler {
+	return _msocketIoctlResponse
+}
+
+type socketBindRequest struct {
+	_    struct{} `fidl2:"s,16,0"`
+	Addr []uint8  `fidl:"128" fidl2:"128"`
+}
+
+var _msocketBindRequest = _bindings.CreateLazyMarshaler(socketBindRequest{})
+
+func (msg *socketBindRequest) Marshaler() _bindings.Marshaler {
+	return _msocketBindRequest
+}
+
+type socketBindResponse struct {
+	_    struct{} `fidl2:"s,8,0"`
+	Code int16
+}
+
+var _msocketBindResponse = _bindings.CreateLazyMarshaler(socketBindResponse{})
+
+func (msg *socketBindResponse) Marshaler() _bindings.Marshaler {
+	return _msocketBindResponse
+}
+
+type socketConnectRequest struct {
+	_    struct{} `fidl2:"s,16,0"`
+	Addr []uint8  `fidl:"128" fidl2:"128"`
+}
+
+var _msocketConnectRequest = _bindings.CreateLazyMarshaler(socketConnectRequest{})
+
+func (msg *socketConnectRequest) Marshaler() _bindings.Marshaler {
+	return _msocketConnectRequest
+}
+
+type socketConnectResponse struct {
+	_    struct{} `fidl2:"s,8,0"`
+	Code int16
+}
+
+var _msocketConnectResponse = _bindings.CreateLazyMarshaler(socketConnectResponse{})
+
+func (msg *socketConnectResponse) Marshaler() _bindings.Marshaler {
+	return _msocketConnectResponse
+}
+
+type socketListenRequest struct {
+	_       struct{} `fidl2:"s,8,0"`
+	Backlog int16
+}
+
+var _msocketListenRequest = _bindings.CreateLazyMarshaler(socketListenRequest{})
+
+func (msg *socketListenRequest) Marshaler() _bindings.Marshaler {
+	return _msocketListenRequest
+}
+
+type socketListenResponse struct {
+	_    struct{} `fidl2:"s,8,0"`
+	Code int16
+}
+
+var _msocketListenResponse = _bindings.CreateLazyMarshaler(socketListenResponse{})
+
+func (msg *socketListenResponse) Marshaler() _bindings.Marshaler {
+	return _msocketListenResponse
+}
+
+type socketAcceptRequest struct {
+	_     struct{} `fidl2:"s,8,0"`
+	Flags int16
+}
+
+var _msocketAcceptRequest = _bindings.CreateLazyMarshaler(socketAcceptRequest{})
+
+func (msg *socketAcceptRequest) Marshaler() _bindings.Marshaler {
+	return _msocketAcceptRequest
+}
+
+type socketAcceptResponse struct {
+	_    struct{} `fidl2:"s,8,0"`
+	Code int16
+	S    SocketInterface `fidl:"*"`
+}
+
+var _msocketAcceptResponse = _bindings.CreateLazyMarshaler(socketAcceptResponse{})
+
+func (msg *socketAcceptResponse) Marshaler() _bindings.Marshaler {
+	return _msocketAcceptResponse
+}
+
+type socketClosePosixResponse struct {
+	_    struct{} `fidl2:"s,8,0"`
+	Code int16
+}
+
+var _msocketClosePosixResponse = _bindings.CreateLazyMarshaler(socketClosePosixResponse{})
+
+func (msg *socketClosePosixResponse) Marshaler() _bindings.Marshaler {
+	return _msocketClosePosixResponse
+}
+
+type socketGetSockNameResponse struct {
+	_    struct{} `fidl2:"s,24,0"`
+	Code int16
+	Addr []uint8 `fidl:"128" fidl2:"128"`
+}
+
+var _msocketGetSockNameResponse = _bindings.CreateLazyMarshaler(socketGetSockNameResponse{})
+
+func (msg *socketGetSockNameResponse) Marshaler() _bindings.Marshaler {
+	return _msocketGetSockNameResponse
+}
+
+type socketGetPeerNameResponse struct {
+	_    struct{} `fidl2:"s,24,0"`
+	Code int16
+	Addr []uint8 `fidl:"128" fidl2:"128"`
+}
+
+var _msocketGetPeerNameResponse = _bindings.CreateLazyMarshaler(socketGetPeerNameResponse{})
+
+func (msg *socketGetPeerNameResponse) Marshaler() _bindings.Marshaler {
+	return _msocketGetPeerNameResponse
+}
+
+type socketSetSockOptRequest struct {
+	_       struct{} `fidl2:"s,24,0"`
+	Level   int16
+	Optname int16
+	Optval  []uint8 `fidl:"900" fidl2:"900"`
+}
+
+var _msocketSetSockOptRequest = _bindings.CreateLazyMarshaler(socketSetSockOptRequest{})
+
+func (msg *socketSetSockOptRequest) Marshaler() _bindings.Marshaler {
+	return _msocketSetSockOptRequest
+}
+
+type socketSetSockOptResponse struct {
+	_    struct{} `fidl2:"s,8,0"`
+	Code int16
+}
+
+var _msocketSetSockOptResponse = _bindings.CreateLazyMarshaler(socketSetSockOptResponse{})
+
+func (msg *socketSetSockOptResponse) Marshaler() _bindings.Marshaler {
+	return _msocketSetSockOptResponse
+}
+
+type socketGetSockOptRequest struct {
+	_       struct{} `fidl2:"s,8,0"`
+	Level   int16
+	Optname int16
+}
+
+var _msocketGetSockOptRequest = _bindings.CreateLazyMarshaler(socketGetSockOptRequest{})
+
+func (msg *socketGetSockOptRequest) Marshaler() _bindings.Marshaler {
+	return _msocketGetSockOptRequest
+}
+
+type socketGetSockOptResponse struct {
+	_      struct{} `fidl2:"s,24,0"`
+	Code   int16
+	Optval []uint8 `fidl:"900" fidl2:"900"`
+}
+
+var _msocketGetSockOptResponse = _bindings.CreateLazyMarshaler(socketGetSockOptResponse{})
+
+func (msg *socketGetSockOptResponse) Marshaler() _bindings.Marshaler {
+	return _msocketGetSockOptResponse
+}
+
+type socketIoctlPosixRequest struct {
+	_   struct{} `fidl2:"s,24,0"`
+	Req int16
+	In  []uint8 `fidl:"900" fidl2:"900"`
+}
+
+var _msocketIoctlPosixRequest = _bindings.CreateLazyMarshaler(socketIoctlPosixRequest{})
+
+func (msg *socketIoctlPosixRequest) Marshaler() _bindings.Marshaler {
+	return _msocketIoctlPosixRequest
+}
+
+type socketIoctlPosixResponse struct {
+	_    struct{} `fidl2:"s,24,0"`
+	Code int16
+	Out  []uint8 `fidl:"900" fidl2:"900"`
+}
+
+var _msocketIoctlPosixResponse = _bindings.CreateLazyMarshaler(socketIoctlPosixResponse{})
+
+func (msg *socketIoctlPosixResponse) Marshaler() _bindings.Marshaler {
+	return _msocketIoctlPosixResponse
+}
+
+type SocketInterface _bindings.ChannelProxy
+
+// Create another connection to the same remote object.
+//
+// |flags| may be any of:
+// - OPEN_RIGHT_*
+// - OPEN_FLAG_APPEND
+// - OPEN_FLAG_NO_REMOTE
+// - OPEN_FLAG_DESCRIBE
+// - CLONE_FLAG_SAME_RIGHTS
+//
+// All other flags are ignored.
+//
+// The OPEN_RIGHT_* bits in |flags| request corresponding rights over the resulting
+// cloned object.
+// The cloned object must have rights less than or equal to the original object.
+// Alternatively, pass CLONE_FLAG_SAME_RIGHTS to inherit the rights on the source connection.
+// It is invalid to pass any of the OPEN_RIGHT_* flags together with CLONE_FLAG_SAME_RIGHTS.
+func (p *SocketInterface) Clone(flags uint32, object fuchsiaio.NodeInterfaceRequest) error {
+	req_ := &socketCloneRequest{
+		Flags:  flags,
+		Object: object,
+	}
+	err := ((*_bindings.ChannelProxy)(p)).Send(SocketCloneOrdinal, req_)
+	return err
+}
+
+// Terminates connection with object.
+//
+// This method does not require any rights.
+func (p *SocketInterface) Close() (int32, error) {
+	var req_ _bindings.Message
+	resp_ := &socketCloseResponse{}
+	err := ((*_bindings.ChannelProxy)(p)).Call(SocketCloseOrdinal, req_, resp_)
+	return resp_.S, err
+}
+
+// Returns extra information about the type of the object.
+// If the |Describe| operation fails, the connection is closed.
+//
+// This method does not require any rights.
+func (p *SocketInterface) Describe() (fuchsiaio.NodeInfo, error) {
+	var req_ _bindings.Message
+	resp_ := &socketDescribeResponse{}
+	err := ((*_bindings.ChannelProxy)(p)).Call(SocketDescribeOrdinal, req_, resp_)
+	return resp_.Info, err
+}
+
+// An event produced eagerly by a FIDL server if requested by |OPEN_FLAG_DESCRIBE|.
+//
+// Indicates the success or failure of the open operation, and optionally describes the
+// object. If the status is |ZX_OK|, |info| contains descriptive information about the object
+// (the same as would be returned by |Describe|).
+func (p *SocketInterface) ExpectOnOpen() (int32, *fuchsiaio.NodeInfo, error) {
+	resp_ := &socketOnOpenResponse{}
+	err := ((*_bindings.ChannelProxy)(p)).Recv(SocketOnOpenOrdinal, resp_)
+	return resp_.S, resp_.Info, err
+}
+
+// Synchronizes updates to the node to the underlying media, if it exists.
+//
+// This method does not require any rights.
+func (p *SocketInterface) Sync() (int32, error) {
+	var req_ _bindings.Message
+	resp_ := &socketSyncResponse{}
+	err := ((*_bindings.ChannelProxy)(p)).Call(SocketSyncOrdinal, req_, resp_)
+	return resp_.S, err
+}
+
+// Acquires information about the node.
+//
+// This method does not require any rights.
+func (p *SocketInterface) GetAttr() (int32, fuchsiaio.NodeAttributes, error) {
+	var req_ _bindings.Message
+	resp_ := &socketGetAttrResponse{}
+	err := ((*_bindings.ChannelProxy)(p)).Call(SocketGetAttrOrdinal, req_, resp_)
+	return resp_.S, resp_.Attributes, err
+}
+
+// Updates information about the node.
+// |flags| may be any of NODE_ATTRIBUTE_FLAG_*.
+//
+// This method requires following rights: OPEN_RIGHT_WRITABLE.
+func (p *SocketInterface) SetAttr(flags uint32, attributes fuchsiaio.NodeAttributes) (int32, error) {
+	req_ := &socketSetAttrRequest{
+		Flags:      flags,
+		Attributes: attributes,
+	}
+	resp_ := &socketSetAttrResponse{}
+	err := ((*_bindings.ChannelProxy)(p)).Call(SocketSetAttrOrdinal, req_, resp_)
+	return resp_.S, err
+}
+
+// Deprecated. Only for use with compatibility with devhost.
+func (p *SocketInterface) Ioctl(opcode uint32, maxOut uint64, handles []_zx.Handle, in []uint8) (int32, []_zx.Handle, []uint8, error) {
+	req_ := &socketIoctlRequest{
+		Opcode:  opcode,
+		MaxOut:  maxOut,
+		Handles: handles,
+		In:      in,
+	}
+	resp_ := &socketIoctlResponse{}
+	err := ((*_bindings.ChannelProxy)(p)).Call(SocketIoctlOrdinal, req_, resp_)
+	return resp_.S, resp_.Handles, resp_.Out, err
+}
+
+// Sets the local address used for the socket.
+func (p *SocketInterface) Bind(addr []uint8) (int16, error) {
+	req_ := &socketBindRequest{
+		Addr: addr,
+	}
+	resp_ := &socketBindResponse{}
+	err := ((*_bindings.ChannelProxy)(p)).Call(SocketBindOrdinal, req_, resp_)
+	return resp_.Code, err
+}
+
+// Initiates a connection to a network endpoint.
+func (p *SocketInterface) Connect(addr []uint8) (int16, error) {
+	req_ := &socketConnectRequest{
+		Addr: addr,
+	}
+	resp_ := &socketConnectResponse{}
+	err := ((*_bindings.ChannelProxy)(p)).Call(SocketConnectOrdinal, req_, resp_)
+	return resp_.Code, err
+}
+
+// Begin listening for new connections from network endpoints. At most |backlog| connections
+// will be buffered.
+func (p *SocketInterface) Listen(backlog int16) (int16, error) {
+	req_ := &socketListenRequest{
+		Backlog: backlog,
+	}
+	resp_ := &socketListenResponse{}
+	err := ((*_bindings.ChannelProxy)(p)).Call(SocketListenOrdinal, req_, resp_)
+	return resp_.Code, err
+}
+
+// Accepts an incoming connection from a network endpoint.
+func (p *SocketInterface) Accept(flags int16) (int16, SocketInterface, error) {
+	req_ := &socketAcceptRequest{
+		Flags: flags,
+	}
+	resp_ := &socketAcceptResponse{}
+	err := ((*_bindings.ChannelProxy)(p)).Call(SocketAcceptOrdinal, req_, resp_)
+	return resp_.Code, resp_.S, err
+}
+
+// Closes the socket.
+//
+// Not named |Close| to avoid collision with composed protocols.
+func (p *SocketInterface) ClosePosix() (int16, error) {
+	var req_ _bindings.Message
+	resp_ := &socketClosePosixResponse{}
+	err := ((*_bindings.ChannelProxy)(p)).Call(SocketClosePosixOrdinal, req_, resp_)
+	return resp_.Code, err
+}
+
+// Retrieves the local socket address.
+func (p *SocketInterface) GetSockName() (int16, []uint8, error) {
+	var req_ _bindings.Message
+	resp_ := &socketGetSockNameResponse{}
+	err := ((*_bindings.ChannelProxy)(p)).Call(SocketGetSockNameOrdinal, req_, resp_)
+	return resp_.Code, resp_.Addr, err
+}
+
+// Retrieves the remote socket address.
+func (p *SocketInterface) GetPeerName() (int16, []uint8, error) {
+	var req_ _bindings.Message
+	resp_ := &socketGetPeerNameResponse{}
+	err := ((*_bindings.ChannelProxy)(p)).Call(SocketGetPeerNameOrdinal, req_, resp_)
+	return resp_.Code, resp_.Addr, err
+}
+
+// Sets a socket option. TODO(NET-1699): link to description of supported socket options.
+func (p *SocketInterface) SetSockOpt(level int16, optname int16, optval []uint8) (int16, error) {
+	req_ := &socketSetSockOptRequest{
+		Level:   level,
+		Optname: optname,
+		Optval:  optval,
+	}
+	resp_ := &socketSetSockOptResponse{}
+	err := ((*_bindings.ChannelProxy)(p)).Call(SocketSetSockOptOrdinal, req_, resp_)
+	return resp_.Code, err
+}
+
+// Retrieves the current value of a socket option. TODO(NET-1699): link to description of
+// supported socket options.
+func (p *SocketInterface) GetSockOpt(level int16, optname int16) (int16, []uint8, error) {
+	req_ := &socketGetSockOptRequest{
+		Level:   level,
+		Optname: optname,
+	}
+	resp_ := &socketGetSockOptResponse{}
+	err := ((*_bindings.ChannelProxy)(p)).Call(SocketGetSockOptOrdinal, req_, resp_)
+	return resp_.Code, resp_.Optval, err
+}
+
+// Runs operations (e.g., get the receive timestamp of the last packet) on the socket.
+//
+// Not named |Ioctl| to avoid collision with composed protocols.
+func (p *SocketInterface) IoctlPosix(req int16, in []uint8) (int16, []uint8, error) {
+	req_ := &socketIoctlPosixRequest{
+		Req: req,
+		In:  in,
+	}
+	resp_ := &socketIoctlPosixResponse{}
+	err := ((*_bindings.ChannelProxy)(p)).Call(SocketIoctlPosixOrdinal, req_, resp_)
+	return resp_.Code, resp_.Out, err
+}
+
+// The control plane for a network socket. Once a socket has been retrieved from a
+// |SocketProvider|, this interface is then used to further configure and use the socket.
+// This interface is essentially POSIX. Its implementation must support Linux-specific arguments
+// to {Get,Set}SockOpt.
+type Socket interface {
+	// Create another connection to the same remote object.
+	//
+	// |flags| may be any of:
+	// - OPEN_RIGHT_*
+	// - OPEN_FLAG_APPEND
+	// - OPEN_FLAG_NO_REMOTE
+	// - OPEN_FLAG_DESCRIBE
+	// - CLONE_FLAG_SAME_RIGHTS
+	//
+	// All other flags are ignored.
+	//
+	// The OPEN_RIGHT_* bits in |flags| request corresponding rights over the resulting
+	// cloned object.
+	// The cloned object must have rights less than or equal to the original object.
+	// Alternatively, pass CLONE_FLAG_SAME_RIGHTS to inherit the rights on the source connection.
+	// It is invalid to pass any of the OPEN_RIGHT_* flags together with CLONE_FLAG_SAME_RIGHTS.
+	Clone(flags uint32, object fuchsiaio.NodeInterfaceRequest) error
+	// Terminates connection with object.
+	//
+	// This method does not require any rights.
+	Close() (int32, error)
+	// Returns extra information about the type of the object.
+	// If the |Describe| operation fails, the connection is closed.
+	//
+	// This method does not require any rights.
+	Describe() (fuchsiaio.NodeInfo, error)
+	// An event produced eagerly by a FIDL server if requested by |OPEN_FLAG_DESCRIBE|.
+	//
+	// Indicates the success or failure of the open operation, and optionally describes the
+	// object. If the status is |ZX_OK|, |info| contains descriptive information about the object
+	// (the same as would be returned by |Describe|).
+	// Synchronizes updates to the node to the underlying media, if it exists.
+	//
+	// This method does not require any rights.
+	Sync() (int32, error)
+	// Acquires information about the node.
+	//
+	// This method does not require any rights.
+	GetAttr() (int32, fuchsiaio.NodeAttributes, error)
+	// Updates information about the node.
+	// |flags| may be any of NODE_ATTRIBUTE_FLAG_*.
+	//
+	// This method requires following rights: OPEN_RIGHT_WRITABLE.
+	SetAttr(flags uint32, attributes fuchsiaio.NodeAttributes) (int32, error)
+	// Deprecated. Only for use with compatibility with devhost.
+	Ioctl(opcode uint32, maxOut uint64, handles []_zx.Handle, in []uint8) (int32, []_zx.Handle, []uint8, error)
+	// Sets the local address used for the socket.
+	Bind(addr []uint8) (int16, error)
+	// Initiates a connection to a network endpoint.
+	Connect(addr []uint8) (int16, error)
+	// Begin listening for new connections from network endpoints. At most |backlog| connections
+	// will be buffered.
+	Listen(backlog int16) (int16, error)
+	// Accepts an incoming connection from a network endpoint.
+	Accept(flags int16) (int16, SocketInterface, error)
+	// Closes the socket.
+	//
+	// Not named |Close| to avoid collision with composed protocols.
+	ClosePosix() (int16, error)
+	// Retrieves the local socket address.
+	GetSockName() (int16, []uint8, error)
+	// Retrieves the remote socket address.
+	GetPeerName() (int16, []uint8, error)
+	// Sets a socket option. TODO(NET-1699): link to description of supported socket options.
+	SetSockOpt(level int16, optname int16, optval []uint8) (int16, error)
+	// Retrieves the current value of a socket option. TODO(NET-1699): link to description of
+	// supported socket options.
+	GetSockOpt(level int16, optname int16) (int16, []uint8, error)
+	// Runs operations (e.g., get the receive timestamp of the last packet) on the socket.
+	//
+	// Not named |Ioctl| to avoid collision with composed protocols.
+	IoctlPosix(req int16, in []uint8) (int16, []uint8, error)
+}
+
+type SocketTransitionalBase struct{}
+
+type SocketInterfaceRequest _bindings.InterfaceRequest
+
+func NewSocketInterfaceRequest() (SocketInterfaceRequest, *SocketInterface, error) {
+	req, cli, err := _bindings.NewInterfaceRequest()
+	return SocketInterfaceRequest(req), (*SocketInterface)(cli), err
+}
+
+type SocketStub struct {
+	Impl Socket
+}
+
+func (s_ *SocketStub) Dispatch(ordinal_ uint64, data_ []byte, handles_ []_zx.Handle) (_bindings.Message, error) {
+	switch ordinal_ {
+	case SocketCloneOrdinal:
+		in_ := socketCloneRequest{}
+		if _, _, err_ := _bindings.Unmarshal(data_, handles_, &in_); err_ != nil {
+			return nil, err_
+		}
+		err_ := s_.Impl.Clone(in_.Flags, in_.Object)
+		return nil, err_
+	case SocketCloseOrdinal:
+		s, err_ := s_.Impl.Close()
+		out_ := socketCloseResponse{}
+		out_.S = s
+		return &out_, err_
+	case SocketDescribeOrdinal:
+		info, err_ := s_.Impl.Describe()
+		out_ := socketDescribeResponse{}
+		out_.Info = info
+		return &out_, err_
+	case SocketSyncOrdinal:
+		s, err_ := s_.Impl.Sync()
+		out_ := socketSyncResponse{}
+		out_.S = s
+		return &out_, err_
+	case SocketGetAttrOrdinal:
+		s, attributes, err_ := s_.Impl.GetAttr()
+		out_ := socketGetAttrResponse{}
+		out_.S = s
+		out_.Attributes = attributes
+		return &out_, err_
+	case SocketSetAttrOrdinal:
+		in_ := socketSetAttrRequest{}
+		if _, _, err_ := _bindings.Unmarshal(data_, handles_, &in_); err_ != nil {
+			return nil, err_
+		}
+		s, err_ := s_.Impl.SetAttr(in_.Flags, in_.Attributes)
+		out_ := socketSetAttrResponse{}
+		out_.S = s
+		return &out_, err_
+	case SocketIoctlOrdinal:
+		in_ := socketIoctlRequest{}
+		if _, _, err_ := _bindings.Unmarshal(data_, handles_, &in_); err_ != nil {
+			return nil, err_
+		}
+		s, handles, out, err_ := s_.Impl.Ioctl(in_.Opcode, in_.MaxOut, in_.Handles, in_.In)
+		out_ := socketIoctlResponse{}
+		out_.S = s
+		out_.Handles = handles
+		out_.Out = out
+		return &out_, err_
+	case SocketBindOrdinal:
+		in_ := socketBindRequest{}
+		if _, _, err_ := _bindings.Unmarshal(data_, handles_, &in_); err_ != nil {
+			return nil, err_
+		}
+		code, err_ := s_.Impl.Bind(in_.Addr)
+		out_ := socketBindResponse{}
+		out_.Code = code
+		return &out_, err_
+	case SocketConnectOrdinal:
+		in_ := socketConnectRequest{}
+		if _, _, err_ := _bindings.Unmarshal(data_, handles_, &in_); err_ != nil {
+			return nil, err_
+		}
+		code, err_ := s_.Impl.Connect(in_.Addr)
+		out_ := socketConnectResponse{}
+		out_.Code = code
+		return &out_, err_
+	case SocketListenOrdinal:
+		in_ := socketListenRequest{}
+		if _, _, err_ := _bindings.Unmarshal(data_, handles_, &in_); err_ != nil {
+			return nil, err_
+		}
+		code, err_ := s_.Impl.Listen(in_.Backlog)
+		out_ := socketListenResponse{}
+		out_.Code = code
+		return &out_, err_
+	case SocketAcceptOrdinal:
+		in_ := socketAcceptRequest{}
+		if _, _, err_ := _bindings.Unmarshal(data_, handles_, &in_); err_ != nil {
+			return nil, err_
+		}
+		code, s, err_ := s_.Impl.Accept(in_.Flags)
+		out_ := socketAcceptResponse{}
+		out_.Code = code
+		out_.S = s
+		return &out_, err_
+	case SocketClosePosixOrdinal:
+		code, err_ := s_.Impl.ClosePosix()
+		out_ := socketClosePosixResponse{}
+		out_.Code = code
+		return &out_, err_
+	case SocketGetSockNameOrdinal:
+		code, addr, err_ := s_.Impl.GetSockName()
+		out_ := socketGetSockNameResponse{}
+		out_.Code = code
+		out_.Addr = addr
+		return &out_, err_
+	case SocketGetPeerNameOrdinal:
+		code, addr, err_ := s_.Impl.GetPeerName()
+		out_ := socketGetPeerNameResponse{}
+		out_.Code = code
+		out_.Addr = addr
+		return &out_, err_
+	case SocketSetSockOptOrdinal:
+		in_ := socketSetSockOptRequest{}
+		if _, _, err_ := _bindings.Unmarshal(data_, handles_, &in_); err_ != nil {
+			return nil, err_
+		}
+		code, err_ := s_.Impl.SetSockOpt(in_.Level, in_.Optname, in_.Optval)
+		out_ := socketSetSockOptResponse{}
+		out_.Code = code
+		return &out_, err_
+	case SocketGetSockOptOrdinal:
+		in_ := socketGetSockOptRequest{}
+		if _, _, err_ := _bindings.Unmarshal(data_, handles_, &in_); err_ != nil {
+			return nil, err_
+		}
+		code, optval, err_ := s_.Impl.GetSockOpt(in_.Level, in_.Optname)
+		out_ := socketGetSockOptResponse{}
+		out_.Code = code
+		out_.Optval = optval
+		return &out_, err_
+	case SocketIoctlPosixOrdinal:
+		in_ := socketIoctlPosixRequest{}
+		if _, _, err_ := _bindings.Unmarshal(data_, handles_, &in_); err_ != nil {
+			return nil, err_
+		}
+		code, out, err_ := s_.Impl.IoctlPosix(in_.Req, in_.In)
+		out_ := socketIoctlPosixResponse{}
+		out_.Code = code
+		out_.Out = out
+		return &out_, err_
+	}
+	return nil, _bindings.ErrUnknownOrdinal
+}
+
+type SocketService struct {
+	_bindings.BindingSet
+}
+
+func (s *SocketService) Add(impl Socket, c _zx.Channel, onError func(error)) (_bindings.BindingKey, error) {
+	return s.BindingSet.Add(&SocketStub{Impl: impl}, c, onError)
+}
+
+func (s *SocketService) EventProxyFor(key _bindings.BindingKey) (*SocketEventProxy, bool) {
+	pxy, err := s.BindingSet.ProxyFor(key)
+	return (*SocketEventProxy)(pxy), err
+}
+
+type SocketEventProxy _bindings.ChannelProxy
+
+func (p *SocketEventProxy) OnOpen(s int32, info *fuchsiaio.NodeInfo) error {
+	event_ := &socketOnOpenResponse{
+		S:    s,
+		Info: info,
+	}
+	return ((*_bindings.ChannelProxy)(p)).Send(SocketOnOpenOrdinal, event_)
+}
+
+const (
+	SocketProviderSocketOrdinal          uint64 = 316444173 << 32
+	SocketProviderSocketGenOrdinal       uint64 = 316444173 << 32
+	SocketProviderCreateSocketOrdinal    uint64 = 130283336 << 32
+	SocketProviderCreateSocketGenOrdinal uint64 = 130283336 << 32
+	SocketProviderGetAddrInfoOrdinal     uint64 = 498796293 << 32
+	SocketProviderGetAddrInfoGenOrdinal  uint64 = 498796293 << 32
 )
 
 type socketProviderSocketRequest struct {
@@ -668,6 +1487,31 @@ var _msocketProviderSocketResponse = _bindings.CreateLazyMarshaler(socketProvide
 
 func (msg *socketProviderSocketResponse) Marshaler() _bindings.Marshaler {
 	return _msocketProviderSocketResponse
+}
+
+type socketProviderCreateSocketRequest struct {
+	_        struct{} `fidl2:"s,8,0"`
+	Domain   int16
+	Type     int16
+	Protocol int16
+}
+
+var _msocketProviderCreateSocketRequest = _bindings.CreateLazyMarshaler(socketProviderCreateSocketRequest{})
+
+func (msg *socketProviderCreateSocketRequest) Marshaler() _bindings.Marshaler {
+	return _msocketProviderCreateSocketRequest
+}
+
+type socketProviderCreateSocketResponse struct {
+	_    struct{} `fidl2:"s,8,0"`
+	Code int16
+	S    SocketInterface `fidl:"*"`
+}
+
+var _msocketProviderCreateSocketResponse = _bindings.CreateLazyMarshaler(socketProviderCreateSocketResponse{})
+
+func (msg *socketProviderCreateSocketResponse) Marshaler() _bindings.Marshaler {
+	return _msocketProviderCreateSocketResponse
 }
 
 type socketProviderGetAddrInfoRequest struct {
@@ -711,6 +1555,19 @@ func (p *SocketProviderInterface) Socket(domain int16, type_ int16, protocol int
 	return resp_.Code, resp_.S, err
 }
 
+// Requests a socket with the specified parameters. Values for |code| are defined in
+// errno.h.
+func (p *SocketProviderInterface) CreateSocket(domain int16, type_ int16, protocol int16) (int16, SocketInterface, error) {
+	req_ := &socketProviderCreateSocketRequest{
+		Domain:   domain,
+		Type:     type_,
+		Protocol: protocol,
+	}
+	resp_ := &socketProviderCreateSocketResponse{}
+	err := ((*_bindings.ChannelProxy)(p)).Call(SocketProviderCreateSocketOrdinal, req_, resp_)
+	return resp_.Code, resp_.S, err
+}
+
 // Retrieves information about the address of a node and/or service. The number of valid
 // results in |res| is given by the |count| return value.
 func (p *SocketProviderInterface) GetAddrInfo(node *string, service *string, hints *AddrInfoHints) (AddrInfoStatus, uint32, [4]AddrInfo, error) {
@@ -729,6 +1586,9 @@ type SocketProvider interface {
 	// Requests a socket with the specified parameters. Values for |code| are defined in
 	// errno.h.
 	Socket(domain int16, type_ int16, protocol int16) (int16, _zx.Socket, error)
+	// Requests a socket with the specified parameters. Values for |code| are defined in
+	// errno.h.
+	CreateSocket(domain int16, type_ int16, protocol int16) (int16, SocketInterface, error)
 	// Retrieves information about the address of a node and/or service. The number of valid
 	// results in |res| is given by the |count| return value.
 	GetAddrInfo(node *string, service *string, hints *AddrInfoHints) (AddrInfoStatus, uint32, [4]AddrInfo, error)
@@ -766,6 +1626,16 @@ func (s_ *SocketProviderStub) Dispatch(ordinal_ uint64, data_ []byte, handles_ [
 		}
 		code, s, err_ := s_.Impl.Socket(in_.Domain, in_.Type, in_.Protocol)
 		out_ := socketProviderSocketResponse{}
+		out_.Code = code
+		out_.S = s
+		return &out_, err_
+	case SocketProviderCreateSocketOrdinal:
+		in_ := socketProviderCreateSocketRequest{}
+		if _, _, err_ := _bindings.Unmarshal(data_, handles_, &in_); err_ != nil {
+			return nil, err_
+		}
+		code, s, err_ := s_.Impl.CreateSocket(in_.Domain, in_.Type, in_.Protocol)
+		out_ := socketProviderCreateSocketResponse{}
 		out_.Code = code
 		out_.S = s
 		return &out_, err_

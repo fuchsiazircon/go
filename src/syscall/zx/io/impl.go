@@ -246,6 +246,18 @@ func (msg *Pipe) Marshaler() _bindings.Marshaler {
 	return _mPipe
 }
 
+// The object is accompanied by a socket.
+type Socket struct {
+	_      struct{}   `fidl2:"s,4,4"`
+	Socket _zx.Socket `fidl2:"0"`
+}
+
+var _mSocket = _bindings.CreateLazyMarshaler(Socket{})
+
+func (msg *Socket) Marshaler() _bindings.Marshaler {
+	return _mSocket
+}
+
 // The object is a file which is represented as an immutable VMO.
 // Although a VMO is returned as a part of this structure, this underlying object
 // may represent multiple Vmofiles. To identify the logical portion of the VMO
@@ -380,6 +392,7 @@ const (
 	NodeInfoVmofile
 	NodeInfoDevice
 	NodeInfoTty
+	NodeInfoSocket
 )
 
 // Describes how the connection to an should be handled, as well as
@@ -395,6 +408,7 @@ type NodeInfo struct {
 	Vmofile     Vmofile
 	Device      Device
 	Tty         Tty
+	Socket      Socket
 }
 
 func (u *NodeInfo) Which() NodeInfoTag {
@@ -434,6 +448,11 @@ func (u *NodeInfo) SetDevice(device Device) {
 func (u *NodeInfo) SetTty(tty Tty) {
 	u.NodeInfoTag = NodeInfoTty
 	u.Tty = tty
+}
+
+func (u *NodeInfo) SetSocket(socket Socket) {
+	u.NodeInfoTag = NodeInfoSocket
+	u.Socket = socket
 }
 
 const (
