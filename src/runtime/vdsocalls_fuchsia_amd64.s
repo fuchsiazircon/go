@@ -917,48 +917,6 @@ TEXT runtime·vdsoCall_zx_socket_read(SB),NOSPLIT,$8-36
 	MOVQ $0, m_vdsoSP(R14)
 	RET
 
-// func vdsoCall_zx_socket_share(handle uint32, socket_to_share uint32) int32
-TEXT runtime·vdsoCall_zx_socket_share(SB),NOSPLIT,$8-12
-	GO_ARGS
-	NO_LOCAL_POINTERS
-	get_tls(CX)
-	MOVQ g(CX), AX
-	MOVQ g_m(AX), R14
-	PUSHQ R14
-	MOVQ 24(SP), DX
-	MOVQ DX, m_vdsoPC(R14)
-	LEAQ 24(SP), DX
-	MOVQ DX, m_vdsoSP(R14)
-	MOVL handle+0(FP), DI
-	MOVL socket_to_share+4(FP), SI
-	MOVQ vdso_zx_socket_share(SB), AX
-	CALL AX
-	MOVL AX, ret+8(FP)
-	POPQ R14
-	MOVQ $0, m_vdsoSP(R14)
-	RET
-
-// func vdsoCall_zx_socket_accept(handle uint32, out_socket unsafe.Pointer) int32
-TEXT runtime·vdsoCall_zx_socket_accept(SB),NOSPLIT,$8-20
-	GO_ARGS
-	NO_LOCAL_POINTERS
-	get_tls(CX)
-	MOVQ g(CX), AX
-	MOVQ g_m(AX), R14
-	PUSHQ R14
-	MOVQ 24(SP), DX
-	MOVQ DX, m_vdsoPC(R14)
-	LEAQ 24(SP), DX
-	MOVQ DX, m_vdsoSP(R14)
-	MOVL handle+0(FP), DI
-	MOVQ out_socket+8(FP), SI
-	MOVQ vdso_zx_socket_accept(SB), AX
-	CALL AX
-	MOVL AX, ret+16(FP)
-	POPQ R14
-	MOVQ $0, m_vdsoSP(R14)
-	RET
-
 // func vdsoCall_zx_socket_shutdown(handle uint32, options uint32) int32
 TEXT runtime·vdsoCall_zx_socket_shutdown(SB),NOSPLIT,$8-12
 	GO_ARGS
