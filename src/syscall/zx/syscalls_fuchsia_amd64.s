@@ -166,14 +166,6 @@ TEXT ·sys_socket_write(SB),NOSPLIT,$0
 TEXT ·sys_socket_read(SB),NOSPLIT,$0
 	JMP runtime·vdsoCall_zx_socket_read(SB)
 
-// func sys_socket_share(handle Handle, socket_to_share Handle) Status
-TEXT ·sys_socket_share(SB),NOSPLIT,$0
-	JMP runtime·vdsoCall_zx_socket_share(SB)
-
-// func sys_socket_accept(handle Handle, out_socket *Handle) Status
-TEXT ·sys_socket_accept(SB),NOSPLIT,$0
-	JMP runtime·vdsoCall_zx_socket_accept(SB)
-
 // func Sys_socket_shutdown(handle Handle, options uint32) Status
 TEXT ·Sys_socket_shutdown(SB),NOSPLIT,$0
 	JMP runtime·vdsoCall_zx_socket_shutdown(SB)

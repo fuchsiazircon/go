@@ -43,8 +43,6 @@ func (d *SysDef) Exported() bool {
 		"socket_create",
 		"socket_read",
 		"socket_write",
-		"socket_accept",
-		"socket_share",
 		"system_get_dcache_line_size",
 		"system_get_features",
 		"vmar_allocate",

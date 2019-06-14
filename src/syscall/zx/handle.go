@@ -68,20 +68,6 @@ func (s *Socket) Write(data []byte, flags uint32) (int, error) {
 	return int(actual), nil
 }
 
-func (s *Socket) Share(h Handle) error {
-	if status := sys_socket_share(Handle(*s), h); status != ErrOk {
-		return &Error{Status: status, Text: "zx.Socket.Share"}
-	}
-	return nil
-}
-
-func (s *Socket) Accept(h *Handle) error {
-	if status := sys_socket_accept(Handle(*s), h); status != ErrOk {
-		return &Error{Status: status, Text: "zx.Socket.Accept"}
-	}
-	return nil
-}
-
 func (s *Socket) Close() error {
 	return s.Handle().Close()
 }

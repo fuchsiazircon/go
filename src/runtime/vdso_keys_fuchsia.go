@@ -56,8 +56,6 @@ var vdsoSymbolKeys = []vdsoSymbolKey{
 	{"_zx_socket_create", 0xf536e851, &vdso_zx_socket_create},
 	{"_zx_socket_write", 0x5e2d97e8, &vdso_zx_socket_write},
 	{"_zx_socket_read", 0xb5443cd9, &vdso_zx_socket_read},
-	{"_zx_socket_share", 0x5ddf97d0, &vdso_zx_socket_share},
-	{"_zx_socket_accept", 0xef7c1f4d, &vdso_zx_socket_accept},
 	{"_zx_socket_shutdown", 0x78afef9, &vdso_zx_socket_shutdown},
 	{"_zx_thread_exit", 0xed44fe6, &vdso_zx_thread_exit},
 	{"_zx_thread_create", 0x100e8a20, &vdso_zx_thread_create},
@@ -196,8 +194,6 @@ var vdsoSymbolKeys = []vdsoSymbolKey{
 //go:cgo_import_dynamic vdso_zx_socket_create _zx_socket_create
 //go:cgo_import_dynamic vdso_zx_socket_write _zx_socket_write
 //go:cgo_import_dynamic vdso_zx_socket_read _zx_socket_read
-//go:cgo_import_dynamic vdso_zx_socket_share _zx_socket_share
-//go:cgo_import_dynamic vdso_zx_socket_accept _zx_socket_accept
 //go:cgo_import_dynamic vdso_zx_socket_shutdown _zx_socket_shutdown
 //go:cgo_import_dynamic vdso_zx_thread_exit _zx_thread_exit
 //go:cgo_import_dynamic vdso_zx_thread_create _zx_thread_create
@@ -335,8 +331,6 @@ var vdsoSymbolKeys = []vdsoSymbolKey{
 //go:linkname vdso_zx_socket_create vdso_zx_socket_create
 //go:linkname vdso_zx_socket_write vdso_zx_socket_write
 //go:linkname vdso_zx_socket_read vdso_zx_socket_read
-//go:linkname vdso_zx_socket_share vdso_zx_socket_share
-//go:linkname vdso_zx_socket_accept vdso_zx_socket_accept
 //go:linkname vdso_zx_socket_shutdown vdso_zx_socket_shutdown
 //go:linkname vdso_zx_thread_exit vdso_zx_thread_exit
 //go:linkname vdso_zx_thread_create vdso_zx_thread_create
@@ -593,14 +587,6 @@ func vdsoCall_zx_socket_write(handle uint32, options uint32, buffer unsafe.Point
 //go:noescape
 //go:nosplit
 func vdsoCall_zx_socket_read(handle uint32, options uint32, buffer unsafe.Pointer, buffer_size uint, actual unsafe.Pointer) int32
-
-//go:noescape
-//go:nosplit
-func vdsoCall_zx_socket_share(handle uint32, socket_to_share uint32) int32
-
-//go:noescape
-//go:nosplit
-func vdsoCall_zx_socket_accept(handle uint32, out_socket unsafe.Pointer) int32
 
 //go:noescape
 //go:nosplit
@@ -1027,8 +1013,6 @@ var (
 	vdso_zx_socket_create                       uintptr
 	vdso_zx_socket_write                        uintptr
 	vdso_zx_socket_read                         uintptr
-	vdso_zx_socket_share                        uintptr
-	vdso_zx_socket_accept                       uintptr
 	vdso_zx_socket_shutdown                     uintptr
 	vdso_zx_thread_exit                         uintptr
 	vdso_zx_thread_create                       uintptr

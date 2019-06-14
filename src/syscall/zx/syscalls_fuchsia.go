@@ -171,14 +171,6 @@ func sys_socket_read(handle Handle, options uint32, buffer unsafe.Pointer, buffe
 
 //go:noescape
 //go:nosplit
-func sys_socket_share(handle Handle, socket_to_share Handle) Status
-
-//go:noescape
-//go:nosplit
-func sys_socket_accept(handle Handle, out_socket *Handle) Status
-
-//go:noescape
-//go:nosplit
 func Sys_socket_shutdown(handle Handle, options uint32) Status
 
 //go:noescape
