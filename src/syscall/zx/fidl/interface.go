@@ -8,7 +8,6 @@ package fidl
 
 import (
 	"strconv"
-	"sync"
 	"syscall/zx"
 	"syscall/zx/zxwait"
 )
@@ -191,79 +190,4 @@ func (p *ChannelProxy) Call(ordinal uint64, req Message, resp Message) error {
 	}
 
 	return unmarshalForOrdinal(ordinal, respb[:cnb], resph[:cnh], resp)
-}
-
-// SocketControlProxy is a Proxy that is backed by the control plane of a socket.
-type SocketControlProxy struct {
-	// Socket is the underlying socket transport for this interface.
-	zx.Socket
-
-	// Mutex is used to implement atomic FIDL calls.
-	sync.Mutex
-}
-
-// Assert that SocketControlProxy implements the Proxy interface.
-var _ Proxy = &SocketControlProxy{}
-
-// IsValid returns true if the underlying socket is a valid handle.
-func (p *SocketControlProxy) IsValid() bool {
-	return p.Socket.Handle().IsValid()
-}
-
-// Send sends the request over the socket control plane with the
-// specified ordinal without a response.
-func (p *SocketControlProxy) Send(ordinal uint64, req Message) error {
-	respb := messageBytesPool.Get().([]byte)
-
-	defer messageBytesPool.Put(respb)
-
-	// Marshal the message into the buffer.
-	header := MessageHeader{
-		Txid:    0, // Txid == 0 for messages without a response.
-		Ordinal: ordinal,
-	}
-	nb, _, err := MarshalHeaderThenMessage(&header, req, respb[:], nil)
-	if err != nil {
-		return err
-	}
-
-	// Write the encoded bytes to the socket control plane.
-	return withRetry(func() error {
-		_, err := p.Socket.Write(respb[:nb], zx.SocketControl)
-		return err
-	}, *p.Socket.Handle(), zx.SignalSocketControlWriteable, zx.SignalSocketPeerClosed)
-}
-
-// Recv waits for an event and writes the response.
-func (p *SocketControlProxy) Recv(ordinal uint64, resp Message, gen_ordinal ...uint64) error {
-	respb := messageBytesPool.Get().([]byte)
-
-	defer messageBytesPool.Put(respb)
-
-	// Read the encoded bytes from the socket control plane.
-	var nb int
-	if err := withRetry(func() error {
-		var err error
-		nb, err = p.Socket.Read(respb[:], zx.SocketControl)
-		return err
-	}, *p.Socket.Handle(), zx.SignalSocketControlReadable, zx.SignalSocketPeerClosed); err != nil {
-		return err
-	}
-
-	return unmarshalForOrdinal(ordinal, respb[:nb], nil, resp, gen_ordinal...)
-}
-
-// Call sends the request over the socket control plane with the specified
-// ordinal and waits for a response. It then writes the response into the response.
-func (p *SocketControlProxy) Call(ordinal uint64, req Message, resp Message) error {
-	p.Mutex.Lock()
-	defer p.Mutex.Unlock()
-
-	if err := p.Send(ordinal, req); err != nil {
-		return err
-	}
-	if err := p.Recv(ordinal, resp); err != nil {
-		return err
-	}
-	return nil
 }
