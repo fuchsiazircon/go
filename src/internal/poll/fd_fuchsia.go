@@ -211,7 +211,7 @@ func (fd *FD) Accept() (*zxsocket.Socket, error) {
 	}
 
 	if s, ok := syscall.FDIOForFD(fd.Sysfd).(*zxsocket.Socket); ok {
-		code, err := s.Accept(0)
+		code, control, err := s.Accept(0)
 		if code == syscall.EAGAIN {
 			// TODO: non-blocking support, pass this to the poller
 			if obs, err := s.Wait(mxnet.MXSIO_SIGNAL_INCOMING|zx.SignalSocketPeerClosed, zx.TimensecInfinite); err != nil {
@@ -223,7 +223,7 @@ func (fd *FD) Accept() (*zxsocket.Socket, error) {
 			} else {
 				panic("unreachable")
 			}
-			code, err = s.Accept(0)
+			code, control, err = s.Accept(0)
 		}
 		if err != nil {
 			return nil, err
@@ -231,11 +231,7 @@ func (fd *FD) Accept() (*zxsocket.Socket, error) {
 		if code != 0 {
 			return nil, syscall.Errno(code)
 		}
-		var h zx.Handle
-		if err := s.Socket.Accept(&h); err != nil {
-			return nil, err
-		}
-		return zxsocket.NewSocket(zx.Socket(h)), nil
+		return zxsocket.NewSocket(control)
 	}
 	return nil, syscall.EBADF
 }
