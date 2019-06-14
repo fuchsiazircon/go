@@ -35,13 +35,8 @@ func TestProxy(t *testing.T) {
 	if err != nil {
 		t.Fatal(err)
 	}
-	s0, s1, err := zx.NewSocket(zx.SocketHasControl)
-	if err != nil {
-		t.Fatal(err)
-	}
 	for _, proxies := range [][2]fidl.Proxy{
 		{&fidl.ChannelProxy{Channel: c0}, &fidl.ChannelProxy{Channel: c1}},
-		{&fidl.SocketControlProxy{Socket: s0}, &fidl.SocketControlProxy{Socket: s1}},
 	} {
 		sender, receiver := proxies[0], proxies[1]
 		t.Run(fmt.Sprintf("%T", sender), func(t *testing.T) {
@@ -83,17 +78,6 @@ func TestProxy(t *testing.T) {
 						t.Fatal(err)
 					}
 
-				case *fidl.SocketControlProxy:
-					if err := fidl.WithRetry(func() error {
-						nb, err := receiver.Socket.Read(respb[:], zx.SocketControl)
-						if err == nil {
-							msg = respb[:nb]
-						}
-						return err
-					}, *receiver.Socket.Handle(), zx.SignalSocketControlReadable, zx.SignalSocketPeerClosed); err != nil {
-						t.Fatal(err)
-					}
-
 				default:
 					panic(fmt.Sprintf("unknown type %T", receiver))
 				}
@@ -110,11 +94,6 @@ func TestProxy(t *testing.T) {
 				switch receiver := receiver.(type) {
 				case *fidl.ChannelProxy:
 					if err := receiver.Channel.Write(respb[:cnb], nil, 0); err != nil {
-						t.Fatal(err)
-					}
-
-				case *fidl.SocketControlProxy:
-					if _, err := receiver.Socket.Write(respb[:cnb], zx.SocketControl); err != nil {
 						t.Fatal(err)
 					}
 
