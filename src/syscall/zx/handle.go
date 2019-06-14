@@ -168,22 +168,17 @@ func (h *Handle) SignalPeer(clearMask, setMask Signals) error {
 	return nil
 }
 
-func (h *Handle) GetInfo(topic uint32, data []byte) (actual, avail uint, _ error) {
-	dataBytes := uint(len(data))
-	if status := Sys_object_get_info(*h, topic, bytesPtr(data), dataBytes, &actual, &avail); status != ErrOk {
-		return 0, 0, &Error{Status: status, Text: "zx.Handle.GetInfo"}
+func (h *Handle) GetInfo(topic uint32, buffer unsafe.Pointer, bufferSize uint) error {
+	if status := Sys_object_get_info(*h, topic, buffer, bufferSize, nil, nil); status != ErrOk {
+		return &Error{Status: status, Text: "zx.Handle.GetInfo"}
 	}
-	return actual, avail, nil
+	return nil
 }
 
 func (h *Handle) GetInfoHandleBasic() (InfoHandleBasic, error) {
 	var info InfoHandleBasic
-	dataBytes := uint(unsafe.Sizeof(info))
-	dataPtr := unsafe.Pointer(&info)
-	if status := Sys_object_get_info(*h, ObjectInfoHandleBasic, dataPtr, dataBytes, nil, nil); status != ErrOk {
-		return info, &Error{Status: status, Text: "zx.Handle.GetInfoHandleBasic"}
-	}
-	return info, nil
+	err := h.GetInfo(ObjectInfoHandleBasic, unsafe.Pointer(&info), uint(unsafe.Sizeof(info)))
+	return info, err
 }
 
 func (h *Handle) GetProperty(property uint32, data []byte) error {
