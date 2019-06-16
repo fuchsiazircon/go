@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "ab845da0_7eb94131",
+        "filename": "src/syscall/zx/fidl/deletemepostmigration.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 30935
+      },
+      "writtenOn": "2019-06-16T21:12:59Z",
+      "side": 0,
+      "message": "Turns out this is still used; I\u0027ve extracted this part of the change into https://fuchsia-review.googlesource.com/c/third_party/go/+/293308.",
+      "range": {
+        "startLine": 11,
+        "startChar": 6,
+        "endLine": 11,
+        "endChar": 23
+      },
+      "revId": "3ebf52ed44aa94b9496e54d0862d1d23eb7842b3",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    }
+  ]
+}
