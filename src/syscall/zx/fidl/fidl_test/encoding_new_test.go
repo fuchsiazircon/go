@@ -16,7 +16,31 @@ import (
 
 	. "syscall/zx/fidl"
 	. "syscall/zx/fidl/bindingstest"
+	"syscall/zx/fidl/conformance"
 )
+
+func TestCheckUnmarshalReadSize(t *testing.T) {
+	examples := [][]byte{
+		{
+			0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00,
+		},
+
+		{
+			0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00,
+			0x00, 0x00, // these will go unread
+		},
+	}
+	for _, data := range examples {
+		var message conformance.EmptyStruct
+		hnb, _, err := Unmarshal(data, nil, &message)
+		if err != nil {
+			t.Fatalf("unmarshal failed: %s", err)
+		}
+		if hnb != 8 {
+			t.Fatalf("expected 8 bytes read, was %d", hnb)
+		}
+	}
+}
 
 type example struct {
 	name       string

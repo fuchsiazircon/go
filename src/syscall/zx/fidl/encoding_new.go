@@ -123,7 +123,7 @@ func Unmarshal(data []byte, handles []zx.Handle, message Message) (int, int, err
 	if err := m.unmarshal(in, v); err != nil {
 		return 0, 0, err
 	}
-	return len(in.buffer), len(handles) - len(in.handles), nil
+	return align(in.head, 8), len(handles) - len(in.handles), nil
 }
 
 const tagKey = "fidl2"

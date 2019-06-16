@@ -46,30 +46,32 @@ func (msg *MessageHeader) Marshaler() Marshaler {
 // (see https://fuchsia.googlesource.com/fuchsia/+/master/docs/development/languages/fidl/reference/wire-format/README.md#messages-for-transactions).
 // It marshals a `MessageHeader`, optionally followed by a `Message` (body).
 func MarshalHeaderThenMessage(header *MessageHeader, body Message, data []byte, handles []zx.Handle) (int, int, error) {
-	if _, _, err := Marshal(header, data[:MessageHeaderSize], nil); err != nil {
-		return 0, 0, err
-	}
-	if body == nil {
-		return MessageHeaderSize, 0, nil
-	}
-	nb, nh, err := Marshal(body, data[MessageHeaderSize:], handles[:])
+	hnb, _, err := Marshal(header, data, nil)
 	if err != nil {
 		return 0, 0, err
 	}
-	return nb + MessageHeaderSize, nh, nil
+	if body == nil {
+		return hnb, 0, nil
+	}
+	nb, nh, err := Marshal(body, data[hnb:], handles)
+	if err != nil {
+		return 0, 0, err
+	}
+	return hnb + nb, nh, nil
 }
 
 // UnmarshalHeaderThenMessage unmarshals a transactional message
 // (see https://fuchsia.googlesource.com/fuchsia/+/master/docs/development/languages/fidl/reference/wire-format/README.md#messages-for-transactions).
 // It unmarshals a `MessageHeader`, optionally followed by a `Message` (body).
 func UnmarshalHeaderThenMessage(data []byte, handles []zx.Handle, header *MessageHeader, body Message) error {
-	if _, _, err := Unmarshal(data[:MessageHeaderSize], nil, header); err != nil {
+	hnb, _, err := Unmarshal(data, nil, header)
+	if err != nil {
 		return err
 	}
 	if body == nil {
 		return nil
 	}
-	if _, _, err := Unmarshal(data[MessageHeaderSize:], handles[:], body); err != nil {
+	if _, _, err := Unmarshal(data[hnb:], handles, body); err != nil {
 		return err
 	}
 	return nil
