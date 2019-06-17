@@ -22,6 +22,30 @@
       "revId": "646c89a4982a0fd0c963013ebf1433378cb84102",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6797fa84_086401cf",
+        "filename": "src/syscall/zx/fidl/bindings.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 149,
+      "author": {
+        "id": 31168
+      },
+      "writtenOn": "2019-06-17T14:50:07Z",
+      "side": 1,
+      "message": "Because the returned value is buggy, see FIDL-672.",
+      "parentUuid": "19700dc1_99c2ca67",
+      "range": {
+        "startLine": 149,
+        "startChar": 31,
+        "endLine": 149,
+        "endChar": 34
+      },
+      "revId": "646c89a4982a0fd0c963013ebf1433378cb84102",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
     }
   ]
 }
