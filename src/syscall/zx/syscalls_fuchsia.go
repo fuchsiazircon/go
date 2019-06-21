@@ -11,7 +11,7 @@ import "unsafe"
 
 //go:noescape
 //go:nosplit
-func Sys_clock_get(clock_id uint32) Time
+func Sys_clock_get(clock_id uint32, out *Time) Status
 
 //go:noescape
 //go:nosplit
@@ -27,11 +27,11 @@ func Sys_nanosleep(deadline Time) Status
 
 //go:noescape
 //go:nosplit
-func Sys_ticks_get() uint64
+func Sys_ticks_get() int64
 
 //go:noescape
 //go:nosplit
-func Sys_ticks_per_second() uint64
+func Sys_ticks_per_second() int64
 
 //go:noescape
 //go:nosplit
@@ -60,6 +60,10 @@ func Sys_system_get_physmem() uint64
 //go:noescape
 //go:nosplit
 func sys_system_get_features(kind uint32, features *uint32) Status
+
+//go:noescape
+//go:nosplit
+func Sys_system_get_event(root_job Handle, kind uint32, event *Handle) Status
 
 //go:noescape
 //go:nosplit
@@ -139,6 +143,10 @@ func sys_channel_write(handle Handle, options uint32, bytes unsafe.Pointer, num_
 
 //go:noescape
 //go:nosplit
+func Sys_channel_write_etc(handle Handle, options uint32, bytes unsafe.Pointer, num_bytes uint32, handles *HandleDisposition, num_handles uint32) Status
+
+//go:noescape
+//go:nosplit
 func Sys_channel_call_noretry(handle Handle, options uint32, deadline Time, args *ChannelCallArgs, actual_bytes *uint32, actual_handles *uint32) Status
 
 //go:noescape
@@ -195,10 +203,6 @@ func Sys_thread_write_state(handle Handle, kind uint32, buffer unsafe.Pointer, b
 
 //go:noescape
 //go:nosplit
-func Sys_thread_set_priority(prio int32) Status
-
-//go:noescape
-//go:nosplit
 func Sys_process_exit(retcode int64)
 
 //go:noescape
@@ -243,7 +247,19 @@ func Sys_task_resume_from_exception(handle Handle, port Handle, options uint32) 
 
 //go:noescape
 //go:nosplit
+func Sys_task_create_exception_channel(handle Handle, options uint32, out *Handle) Status
+
+//go:noescape
+//go:nosplit
 func Sys_task_kill(handle Handle) Status
+
+//go:noescape
+//go:nosplit
+func Sys_exception_get_thread(handle Handle, out *Handle) Status
+
+//go:noescape
+//go:nosplit
+func Sys_exception_get_process(handle Handle, out *Handle) Status
 
 //go:noescape
 //go:nosplit
@@ -387,7 +403,7 @@ func Sys_fifo_write(handle Handle, elem_size uint, data unsafe.Pointer, count ui
 
 //go:noescape
 //go:nosplit
-func Sys_profile_create(root_job Handle, profile *int, out *Handle) Status
+func Sys_profile_create(root_job Handle, options uint32, profile *int, out *Handle) Status
 
 //go:noescape
 //go:nosplit

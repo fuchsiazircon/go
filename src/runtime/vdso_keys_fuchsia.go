@@ -29,6 +29,7 @@ var vdsoSymbolKeys = []vdsoSymbolKey{
 	{"_zx_system_get_version", 0x206d39de, &vdso_zx_system_get_version},
 	{"_zx_system_get_physmem", 0x5a0e027b, &vdso_zx_system_get_physmem},
 	{"_zx_system_get_features", 0x42682df7, &vdso_zx_system_get_features},
+	{"_zx_system_get_event", 0x7a0b68da, &vdso_zx_system_get_event},
 	{"_zx_cache_flush", 0x319eccca, &vdso_zx_cache_flush},
 	{"_zx_handle_close", 0xe769f876, &vdso_zx_handle_close},
 	{"_zx_handle_close_many", 0x8a9a3aaa, &vdso_zx_handle_close_many},
@@ -48,6 +49,7 @@ var vdsoSymbolKeys = []vdsoSymbolKey{
 	{"_zx_channel_read", 0xe7169b09, &vdso_zx_channel_read},
 	{"_zx_channel_read_etc", 0x77c4cc84, &vdso_zx_channel_read_etc},
 	{"_zx_channel_write", 0xca4bbc18, &vdso_zx_channel_write},
+	{"_zx_channel_write_etc", 0x43b1dd13, &vdso_zx_channel_write_etc},
 	{"_zx_channel_call_noretry", 0xb5ad0b5b, &vdso_zx_channel_call_noretry},
 	{"_zx_channel_call_finish", 0x85ce3de9, &vdso_zx_channel_call_finish},
 	{"_zx_channel_call", 0xe70e51c9, &vdso_zx_channel_call},
@@ -73,7 +75,10 @@ var vdsoSymbolKeys = []vdsoSymbolKey{
 	{"_zx_task_suspend", 0xe13ad509, &vdso_zx_task_suspend},
 	{"_zx_task_suspend_token", 0x341e98a9, &vdso_zx_task_suspend_token},
 	{"_zx_task_resume_from_exception", 0x185b8e99, &vdso_zx_task_resume_from_exception},
+	{"_zx_task_create_exception_channel", 0x5318f181, &vdso_zx_task_create_exception_channel},
 	{"_zx_task_kill", 0x1ae4e313, &vdso_zx_task_kill},
+	{"_zx_exception_get_thread", 0xb1c70bba, &vdso_zx_exception_get_thread},
+	{"_zx_exception_get_process", 0xcddbd761, &vdso_zx_exception_get_process},
 	{"_zx_event_create", 0x4c39490a, &vdso_zx_event_create},
 	{"_zx_eventpair_create", 0xe3fd9c16, &vdso_zx_eventpair_create},
 	{"_zx_futex_wait", 0xb089e255, &vdso_zx_futex_wait},
@@ -95,7 +100,7 @@ var vdsoSymbolKeys = []vdsoSymbolKey{
 	{"_zx_vmo_get_size", 0x261c77c0, &vdso_zx_vmo_get_size},
 	{"_zx_vmo_set_size", 0x3932724c, &vdso_zx_vmo_set_size},
 	{"_zx_vmo_op_range", 0xa73d6b71, &vdso_zx_vmo_op_range},
-	{"_zx_vmo_create_child", 0xc755ed37, &vdso_zx_vmo_create_child},
+	{"_zx_vmo_create_child", 0x72c8b3dd, &vdso_zx_vmo_create_child},
 	{"_zx_vmo_set_cache_policy", 0xe509bad4, &vdso_zx_vmo_set_cache_policy},
 	{"_zx_vmo_replace_as_executable", 0xbd38e576, &vdso_zx_vmo_replace_as_executable},
 	{"_zx_vmar_allocate", 0x4cac85ef, &vdso_zx_vmar_allocate},
@@ -164,6 +169,7 @@ var vdsoSymbolKeys = []vdsoSymbolKey{
 //go:cgo_import_dynamic vdso_zx_system_get_version _zx_system_get_version
 //go:cgo_import_dynamic vdso_zx_system_get_physmem _zx_system_get_physmem
 //go:cgo_import_dynamic vdso_zx_system_get_features _zx_system_get_features
+//go:cgo_import_dynamic vdso_zx_system_get_event _zx_system_get_event
 //go:cgo_import_dynamic vdso_zx_cache_flush _zx_cache_flush
 //go:cgo_import_dynamic vdso_zx_handle_close _zx_handle_close
 //go:cgo_import_dynamic vdso_zx_handle_close_many _zx_handle_close_many
@@ -183,6 +189,7 @@ var vdsoSymbolKeys = []vdsoSymbolKey{
 //go:cgo_import_dynamic vdso_zx_channel_read _zx_channel_read
 //go:cgo_import_dynamic vdso_zx_channel_read_etc _zx_channel_read_etc
 //go:cgo_import_dynamic vdso_zx_channel_write _zx_channel_write
+//go:cgo_import_dynamic vdso_zx_channel_write_etc _zx_channel_write_etc
 //go:cgo_import_dynamic vdso_zx_channel_call_noretry _zx_channel_call_noretry
 //go:cgo_import_dynamic vdso_zx_channel_call_finish _zx_channel_call_finish
 //go:cgo_import_dynamic vdso_zx_channel_call _zx_channel_call
@@ -208,7 +215,10 @@ var vdsoSymbolKeys = []vdsoSymbolKey{
 //go:cgo_import_dynamic vdso_zx_task_suspend _zx_task_suspend
 //go:cgo_import_dynamic vdso_zx_task_suspend_token _zx_task_suspend_token
 //go:cgo_import_dynamic vdso_zx_task_resume_from_exception _zx_task_resume_from_exception
+//go:cgo_import_dynamic vdso_zx_task_create_exception_channel _zx_task_create_exception_channel
 //go:cgo_import_dynamic vdso_zx_task_kill _zx_task_kill
+//go:cgo_import_dynamic vdso_zx_exception_get_thread _zx_exception_get_thread
+//go:cgo_import_dynamic vdso_zx_exception_get_process _zx_exception_get_process
 //go:cgo_import_dynamic vdso_zx_event_create _zx_event_create
 //go:cgo_import_dynamic vdso_zx_eventpair_create _zx_eventpair_create
 //go:cgo_import_dynamic vdso_zx_futex_wait _zx_futex_wait
@@ -298,6 +308,7 @@ var vdsoSymbolKeys = []vdsoSymbolKey{
 //go:linkname vdso_zx_system_get_version vdso_zx_system_get_version
 //go:linkname vdso_zx_system_get_physmem vdso_zx_system_get_physmem
 //go:linkname vdso_zx_system_get_features vdso_zx_system_get_features
+//go:linkname vdso_zx_system_get_event vdso_zx_system_get_event
 //go:linkname vdso_zx_cache_flush vdso_zx_cache_flush
 //go:linkname vdso_zx_handle_close vdso_zx_handle_close
 //go:linkname vdso_zx_handle_close_many vdso_zx_handle_close_many
@@ -317,6 +328,7 @@ var vdsoSymbolKeys = []vdsoSymbolKey{
 //go:linkname vdso_zx_channel_read vdso_zx_channel_read
 //go:linkname vdso_zx_channel_read_etc vdso_zx_channel_read_etc
 //go:linkname vdso_zx_channel_write vdso_zx_channel_write
+//go:linkname vdso_zx_channel_write_etc vdso_zx_channel_write_etc
 //go:linkname vdso_zx_channel_call_noretry vdso_zx_channel_call_noretry
 //go:linkname vdso_zx_channel_call_finish vdso_zx_channel_call_finish
 //go:linkname vdso_zx_channel_call vdso_zx_channel_call
@@ -342,7 +354,10 @@ var vdsoSymbolKeys = []vdsoSymbolKey{
 //go:linkname vdso_zx_task_suspend vdso_zx_task_suspend
 //go:linkname vdso_zx_task_suspend_token vdso_zx_task_suspend_token
 //go:linkname vdso_zx_task_resume_from_exception vdso_zx_task_resume_from_exception
+//go:linkname vdso_zx_task_create_exception_channel vdso_zx_task_create_exception_channel
 //go:linkname vdso_zx_task_kill vdso_zx_task_kill
+//go:linkname vdso_zx_exception_get_thread vdso_zx_exception_get_thread
+//go:linkname vdso_zx_exception_get_process vdso_zx_exception_get_process
 //go:linkname vdso_zx_event_create vdso_zx_event_create
 //go:linkname vdso_zx_eventpair_create vdso_zx_eventpair_create
 //go:linkname vdso_zx_futex_wait vdso_zx_futex_wait
@@ -421,7 +436,7 @@ var vdsoSymbolKeys = []vdsoSymbolKey{
 
 //go:noescape
 //go:nosplit
-func vdsoCall_zx_clock_get(clock_id uint32) int64
+func vdsoCall_zx_clock_get(clock_id uint32, out unsafe.Pointer) int32
 
 //go:noescape
 //go:nosplit
@@ -437,11 +452,11 @@ func vdsoCall_zx_nanosleep(deadline int64) int32
 
 //go:noescape
 //go:nosplit
-func vdsoCall_zx_ticks_get() uint64
+func vdsoCall_zx_ticks_get() int64
 
 //go:noescape
 //go:nosplit
-func vdsoCall_zx_ticks_per_second() uint64
+func vdsoCall_zx_ticks_per_second() int64
 
 //go:noescape
 //go:nosplit
@@ -470,6 +485,10 @@ func vdsoCall_zx_system_get_physmem() uint64
 //go:noescape
 //go:nosplit
 func vdsoCall_zx_system_get_features(kind uint32, features unsafe.Pointer) int32
+
+//go:noescape
+//go:nosplit
+func vdsoCall_zx_system_get_event(root_job uint32, kind uint32, event unsafe.Pointer) int32
 
 //go:noescape
 //go:nosplit
@@ -546,6 +565,10 @@ func vdsoCall_zx_channel_read_etc(handle uint32, options uint32, bytes unsafe.Po
 //go:noescape
 //go:nosplit
 func vdsoCall_zx_channel_write(handle uint32, options uint32, bytes unsafe.Pointer, num_bytes uint32, handles unsafe.Pointer, num_handles uint32) int32
+
+//go:noescape
+//go:nosplit
+func vdsoCall_zx_channel_write_etc(handle uint32, options uint32, bytes unsafe.Pointer, num_bytes uint32, handles unsafe.Pointer, num_handles uint32) int32
 
 //go:noescape
 //go:nosplit
@@ -649,7 +672,19 @@ func vdsoCall_zx_task_resume_from_exception(handle uint32, port uint32, options 
 
 //go:noescape
 //go:nosplit
+func vdsoCall_zx_task_create_exception_channel(handle uint32, options uint32, out unsafe.Pointer) int32
+
+//go:noescape
+//go:nosplit
 func vdsoCall_zx_task_kill(handle uint32) int32
+
+//go:noescape
+//go:nosplit
+func vdsoCall_zx_exception_get_thread(handle uint32, out unsafe.Pointer) int32
+
+//go:noescape
+//go:nosplit
+func vdsoCall_zx_exception_get_process(handle uint32, out unsafe.Pointer) int32
 
 //go:noescape
 //go:nosplit
@@ -793,7 +828,7 @@ func vdsoCall_zx_fifo_write(handle uint32, elem_size uint, data unsafe.Pointer, 
 
 //go:noescape
 //go:nosplit
-func vdsoCall_zx_profile_create(root_job uint32, profile unsafe.Pointer, out unsafe.Pointer) int32
+func vdsoCall_zx_profile_create(root_job uint32, options uint32, profile unsafe.Pointer, out unsafe.Pointer) int32
 
 //go:noescape
 //go:nosplit
@@ -965,6 +1000,7 @@ var (
 	vdso_zx_system_get_version                  uintptr
 	vdso_zx_system_get_physmem                  uintptr
 	vdso_zx_system_get_features                 uintptr
+	vdso_zx_system_get_event                    uintptr
 	vdso_zx_cache_flush                         uintptr
 	vdso_zx_handle_close                        uintptr
 	vdso_zx_handle_close_many                   uintptr
@@ -984,6 +1020,7 @@ var (
 	vdso_zx_channel_read                        uintptr
 	vdso_zx_channel_read_etc                    uintptr
 	vdso_zx_channel_write                       uintptr
+	vdso_zx_channel_write_etc                   uintptr
 	vdso_zx_channel_call_noretry                uintptr
 	vdso_zx_channel_call_finish                 uintptr
 	vdso_zx_channel_call                        uintptr
@@ -1009,7 +1046,10 @@ var (
 	vdso_zx_task_suspend                        uintptr
 	vdso_zx_task_suspend_token                  uintptr
 	vdso_zx_task_resume_from_exception          uintptr
+	vdso_zx_task_create_exception_channel       uintptr
 	vdso_zx_task_kill                           uintptr
+	vdso_zx_exception_get_thread                uintptr
+	vdso_zx_exception_get_process               uintptr
 	vdso_zx_event_create                        uintptr
 	vdso_zx_eventpair_create                    uintptr
 	vdso_zx_futex_wait                          uintptr
