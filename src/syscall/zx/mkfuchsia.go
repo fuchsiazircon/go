@@ -31,22 +31,24 @@ var (
 	stubs       = flag.Bool("stubs", false, "print only Go function stubs")
 	goarch      = flag.String("goarch", "amd64", "arch to print asm for")
 	fuchsiaRoot = flag.String("fuchsia_root", filepath.Join(os.Getenv("HOME"), "fuchsia"), "path to fuchsia root")
+	outDir      = flag.String("out_dir", filepath.Join("out", "default.zircon"), "relative path to zircon output artifacts")
 )
 
 func main() {
 	flag.Parse()
-	sdkArch := ""
+
+	abigenPath := filepath.Join(*fuchsiaRoot, *outDir)
+
 	switch *goarch {
 	case "amd64":
-		sdkArch = "x86_64"
+		abigenPath = filepath.Join(abigenPath, "user-x64-gcc")
 	case "arm64":
-		sdkArch = "aarch64"
+		abigenPath = filepath.Join(abigenPath, "user-arm64-gcc")
 	default:
 		log.Fatalf("GOARCH=%s not supported", *goarch)
 	}
-	_ = sdkArch
 
-	syscallsFile := filepath.Join(*fuchsiaRoot, "/zircon/system/public/zircon/syscalls.abigen")
+	syscallsFile := filepath.Join(abigenPath, "gen", "syscalls.abigen")
 	if args := flag.Args(); len(args) != 0 {
 		syscallsFile = args[0]
 	}
