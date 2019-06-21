@@ -31,6 +31,8 @@ var (
 	calls       = flag.Bool("calls", false, "generate ASM call implementation")
 	arch        = flag.String("arch", "amd64", "architecture to generate calls for")
 	fuchsiaRoot = flag.String("fuchsia_root", filepath.Join(os.Getenv("HOME"), "fuchsia"), "path to fuchsia root")
+	outDir      = flag.String("out_dir", filepath.Join("out", "default.zircon"), "relative path to zircon output artifacts")
+	compiler    = flag.String("compiler", "clang", "compiler used to build zircon")
 )
 
 func elfHashGNU(s string) uint32 {
@@ -44,14 +46,17 @@ func elfHashGNU(s string) uint32 {
 func main() {
 	flag.Parse()
 
+	abigenPath := filepath.Join(*fuchsiaRoot, *outDir)
 	switch *arch {
 	case "amd64":
+		abigenPath := fmt.Sprintf("user-x64-%s", *compiler)
 	case "arm64":
+		abigenPath := fmt.Sprintf("user-arm64-%s", *compiler)
 	default:
 		log.Fatalf("GOARCH=%s not supported", *arch)
 	}
 
-	syscallsFile := filepath.Join(*fuchsiaRoot, "/zircon/system/public/zircon/syscalls.abigen")
+	syscallsFile := filepath.Join(abigenPath, "gen", "syscalls.abigen")
 	if args := flag.Args(); len(args) != 0 {
 		syscallsFile = args[0]
 	}

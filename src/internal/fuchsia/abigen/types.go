@@ -51,6 +51,7 @@ const (
 	zxChannelCallArgs
 	zxFIFOState
 	zxVMOption
+	zxHandleDisposition
 )
 
 var sysTypeNames = map[string]SysTypeName{
@@ -71,7 +72,7 @@ var sysTypeNames = map[string]SysTypeName{
 	"size_t":                   zxSize,
 	"zx_status_t":              zxStatus, // int32_t
 	"zx_clock_t":               zxUint32,
-	"zx_time_t":                zxTime,     // uint64_t monotonic time
+	"zx_time_t":                zxTime, // uint64_t monotonic time
 	"zx_ticks_t":               zxUint64,
 	"zx_duration_t":            zxDuration, // uint64_t nanoseconds
 	"zx_koid_t":                zxKOID,
@@ -106,6 +107,7 @@ var sysTypeNames = map[string]SysTypeName{
 	"zx_handle_info_t":         zxInt,
 	"zx_profile_info_t":        zxInt,
 	"zx_pci_bar_t":             zxInt,
+	"zx_handle_disposition_t":  zxHandleDisposition,
 }
 
 // Size returns the size (in bytes) of the type. Its argument represents the size of the register
@@ -232,6 +234,8 @@ func (t SysType) goType() string {
 		return "SMCResult"
 	case zxVMOption:
 		return "VMFlag"
+	case zxHandleDisposition:
+		return "HandleDisposition"
 	default:
 		panic(fmt.Sprintf("UNKNOWN(%s)", t.Name))
 	}
@@ -324,6 +328,8 @@ func (t SysType) NativeType() string {
 		return "uintptr"
 	case zxVMOption:
 		return "uint32"
+	case zxHandleDisposition:
+		return "uintptr"
 	default:
 		panic(fmt.Sprintf("UNKNOWN(%s)", t.Name))
 	}
