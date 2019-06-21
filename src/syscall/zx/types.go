@@ -17,7 +17,8 @@ type Signals uint32    // zx_signals_t
 type Rights uint32     // zx_rights_t
 type Paddr uintptr     // zx_paddr_t
 type Vaddr uintptr     // zx_vaddr_t
-type ObjectType uint32 //zx_obj_type_t
+type ObjectType uint32 // zx_obj_type_t
+type HandleOp uint32   // zx_handle_op_t;
 
 type WaitItem struct {
 	Handle  Handle
@@ -163,6 +164,14 @@ type SMCParameters struct {
 
 type SMCResult struct {
 	arg0, arg1, arg2, arg3 uint64
+}
+
+type HandleDisposition struct {
+	Operation HandleOp
+	Handle    Handle
+	Type      ObjectType
+	Rights    Rights
+	Result    Status
 }
 
 // Status codes. See zircon/system/public/zircon/errors.h
@@ -400,6 +409,11 @@ const (
 	ObjectTypePmt
 	ObjectTypeSuspendToken
 	ObjectTypePager
+)
+
+const (
+	HandleOpMove      = HandleOp(iota) // 0
+	HandleOpDuplicate                  // 1
 )
 
 // Options for socket_create
