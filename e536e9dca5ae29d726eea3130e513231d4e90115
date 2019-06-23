@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "41076002_c925ef2d",
+        "filename": "src/runtime/mkfuchsiavdso.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 53,
+      "author": {
+        "id": 5050
+      },
+      "writtenOn": "2019-06-23T22:33:10Z",
+      "side": 1,
+      "message": "Do we export the syscalls.abigen file to Fuchsia? This path is compiler dependent, so if people use clang instead of gcc for zircon, this will likely break. We\u0027ll also need too change this once clang becomes the default.",
+      "range": {
+        "startLine": 50,
+        "startChar": 0,
+        "endLine": 53,
+        "endChar": 58
+      },
+      "revId": "e536e9dca5ae29d726eea3130e513231d4e90115",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    }
+  ]
+}
