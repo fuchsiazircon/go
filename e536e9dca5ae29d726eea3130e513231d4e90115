@@ -22,6 +22,30 @@
       "revId": "e536e9dca5ae29d726eea3130e513231d4e90115",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2be1ada9_d161018a",
+        "filename": "src/runtime/mkfuchsiavdso.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 53,
+      "author": {
+        "id": 30867
+      },
+      "writtenOn": "2019-06-24T15:44:57Z",
+      "side": 1,
+      "message": "It was recently changed such that this file is constructed from a new syscalls.banjo, so it only exists as a build artifact. I wasn\u0027t sure what the \"best\" way to do this was. Since regenerating the syscalls here is a manual process, I think it\u0027s probably reasonable to make this another CLI argument.",
+      "parentUuid": "41076002_c925ef2d",
+      "range": {
+        "startLine": 50,
+        "startChar": 0,
+        "endLine": 53,
+        "endChar": 58
+      },
+      "revId": "e536e9dca5ae29d726eea3130e513231d4e90115",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
     }
   ]
 }
