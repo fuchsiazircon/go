@@ -152,9 +152,17 @@ unittest_package("go_fidl_tests") {
   tests = [
     {
       name = "go_fidl_test"
+      args = [
+        "--test.timeout",
+        "2m",
+      ]
     },
     {
       name = "go_extended_fidl_test"
+      args = [
+        "--test.timeout",
+        "2m",
+      ]
     },
   ]
 }
