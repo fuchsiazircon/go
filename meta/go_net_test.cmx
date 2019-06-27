@@ -3,9 +3,11 @@
         "fuchsia.test": {
             "system-services": [
                 "fuchsia.net.Connectivity",
+                "fuchsia.net.NameLookup",
                 "fuchsia.net.SocketProvider",
                 "fuchsia.net.stack.Stack",
-                "fuchsia.netstack.Netstack"
+                "fuchsia.netstack.Netstack",
+                "fuchsia.posix.socket.Provider"
             ]
         }
     },
@@ -18,7 +20,9 @@
             "deprecated-ambient-replace-as-executable"
         ],
         "services": [
-            "fuchsia.net.SocketProvider"
+            "fuchsia.net.NameLookup",
+            "fuchsia.net.SocketProvider",
+            "fuchsia.posix.socket.Provider"
         ]
     }
 }
