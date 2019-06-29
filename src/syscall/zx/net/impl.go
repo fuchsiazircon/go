@@ -16,8 +16,9 @@ import (
 )
 
 const (
-	MaxAddr   uint64 = 128
-	MaxBuffer uint64 = 900
+	MaxHostnameSize uint64 = 255
+	MaxAddr         uint64 = 128
+	MaxBuffer       uint64 = 900
 )
 
 type LookupError uint32
@@ -78,6 +79,26 @@ func (x AddrInfoStatus) String() string {
 	return "Unknown"
 }
 
+type LookupIpOptions uint8
+
+const (
+	LookupIpOptionsV4Addrs     LookupIpOptions = 1
+	LookupIpOptionsV6Addrs     LookupIpOptions = 2
+	LookupIpOptionsCnameLookup LookupIpOptions = 4
+)
+
+func (x LookupIpOptions) String() string {
+	switch x {
+	case 1:
+		return "V4Addrs"
+	case 2:
+		return "V6Addrs"
+	case 4:
+		return "CnameLookup"
+	}
+	return "Unknown"
+}
+
 type NameLookupLookupIpResponse struct {
 	_    struct{} `fidl2:"s,48,8"`
 	Addr IpAddressInfo
@@ -91,7 +112,7 @@ func (msg *NameLookupLookupIpResponse) Marshaler() _bindings.Marshaler {
 
 type NameLookupLookupHostnameResponse struct {
 	_        struct{} `fidl2:"s,16,8"`
-	Hostname string
+	Hostname string   `fidl:"255" fidl2:"255"`
 }
 
 var _mNameLookupLookupHostnameResponse = _bindings.CreateLazyMarshaler(NameLookupLookupHostnameResponse{})
@@ -163,7 +184,7 @@ func (msg *Endpoint) Marshaler() _bindings.Marshaler {
 // bits.
 type Subnet struct {
 	_ struct{} `fidl2:"s,24,4"`
-	// The Ipv4 or Ipv6 address. Only the |prefix_len| most significant bits may be set in |addr|;
+	// The Ipv4 or Ipv6 address. Only the `prefix_len` most significant bits may be set in `addr`;
 	// all bits in the host portion of the address must be zero.
 	Addr IpAddress
 	// The prefix length of the netmask. E.g. for 192.168.1.0/24, the prefix
@@ -318,94 +339,6 @@ func (u *IpAddress) SetIpv6(ipv6 Ipv6Address) {
 	u.Ipv6 = ipv6
 }
 
-type LookupIpOptions struct {
-	_ struct{} `fidl2:"t,16,8"`
-	// If the lookup should return IPv4 addresses.
-	// Defaults to true.
-	V4Addrs        bool `fidl:"1" fidl2:"1"`
-	V4AddrsPresent bool
-	// If the lookup should return IPv6 addresses.
-	// Defaults to true.
-	V6Addrs        bool `fidl:"2" fidl2:"2"`
-	V6AddrsPresent bool
-	// If the lookup should return a canonical_name, if one exists.
-	// Defaults to false.
-	CnameLookup        bool `fidl:"3" fidl2:"3"`
-	CnameLookupPresent bool
-}
-
-func (u *LookupIpOptions) SetV4Addrs(v4Addrs bool) {
-	u.V4Addrs = v4Addrs
-	u.V4AddrsPresent = true
-}
-
-func (u *LookupIpOptions) GetV4Addrs() bool {
-	return u.V4Addrs
-}
-
-func (u *LookupIpOptions) GetV4AddrsWithDefault(_default bool) bool {
-	if !u.HasV4Addrs() {
-		return _default
-	}
-	return u.V4Addrs
-}
-
-func (u *LookupIpOptions) HasV4Addrs() bool {
-	return u.V4AddrsPresent
-}
-
-func (u *LookupIpOptions) ClearV4Addrs() {
-	u.V4AddrsPresent = false
-}
-
-func (u *LookupIpOptions) SetV6Addrs(v6Addrs bool) {
-	u.V6Addrs = v6Addrs
-	u.V6AddrsPresent = true
-}
-
-func (u *LookupIpOptions) GetV6Addrs() bool {
-	return u.V6Addrs
-}
-
-func (u *LookupIpOptions) GetV6AddrsWithDefault(_default bool) bool {
-	if !u.HasV6Addrs() {
-		return _default
-	}
-	return u.V6Addrs
-}
-
-func (u *LookupIpOptions) HasV6Addrs() bool {
-	return u.V6AddrsPresent
-}
-
-func (u *LookupIpOptions) ClearV6Addrs() {
-	u.V6AddrsPresent = false
-}
-
-func (u *LookupIpOptions) SetCnameLookup(cnameLookup bool) {
-	u.CnameLookup = cnameLookup
-	u.CnameLookupPresent = true
-}
-
-func (u *LookupIpOptions) GetCnameLookup() bool {
-	return u.CnameLookup
-}
-
-func (u *LookupIpOptions) GetCnameLookupWithDefault(_default bool) bool {
-	if !u.HasCnameLookup() {
-		return _default
-	}
-	return u.CnameLookup
-}
-
-func (u *LookupIpOptions) HasCnameLookup() bool {
-	return u.CnameLookupPresent
-}
-
-func (u *LookupIpOptions) ClearCnameLookup() {
-	u.CnameLookupPresent = false
-}
-
 const (
 	ConnectivityOnNetworkReachableOrdinal    uint64 = 1703348424 << 32
 	ConnectivityOnNetworkReachableGenOrdinal uint64 = 1703348424 << 32
@@ -425,7 +358,7 @@ func (msg *connectivityOnNetworkReachableResponse) Marshaler() _bindings.Marshal
 type ConnectivityInterface _bindings.ChannelProxy
 
 // This is triggered on a state change in network reachability. Clients
-// should expect that network requests will succeed when |reachable| is
+// should expect that network requests will succeed when `reachable` is
 // true.
 func (p *ConnectivityInterface) ExpectOnNetworkReachable() (bool, error) {
 	resp_ := &connectivityOnNetworkReachableResponse{}
@@ -435,7 +368,7 @@ func (p *ConnectivityInterface) ExpectOnNetworkReachable() (bool, error) {
 
 type Connectivity interface {
 	// This is triggered on a state change in network reachability. Clients
-	// should expect that network requests will succeed when |reachable| is
+	// should expect that network requests will succeed when `reachable` is
 	// true.
 }
 
@@ -498,8 +431,8 @@ const (
 )
 
 type nameLookupLookupIpRequest struct {
-	_        struct{} `fidl2:"s,32,0"`
-	Hostname string
+	_        struct{} `fidl2:"s,24,0"`
+	Hostname string   `fidl:"255" fidl2:"255"`
 	Options  LookupIpOptions
 }
 
@@ -546,7 +479,7 @@ type NameLookupInterface _bindings.ChannelProxy
 
 // Look up a list of IP addresses by hostname.
 //
-// If |hostname| is an Internationalized Domain Name, it must be encoded as per RFC 3490.
+// If `hostname` is an Internationalized Domain Name, it must be encoded as per RFC 3490.
 func (p *NameLookupInterface) LookupIp(hostname string, options LookupIpOptions) (NameLookupLookupIpResult, error) {
 	req_ := &nameLookupLookupIpRequest{
 		Hostname: hostname,
@@ -570,7 +503,7 @@ func (p *NameLookupInterface) LookupHostname(addr IpAddress) (NameLookupLookupHo
 type NameLookup interface {
 	// Look up a list of IP addresses by hostname.
 	//
-	// If |hostname| is an Internationalized Domain Name, it must be encoded as per RFC 3490.
+	// If `hostname` is an Internationalized Domain Name, it must be encoded as per RFC 3490.
 	LookupIp(hostname string, options LookupIpOptions) (NameLookupLookupIpResult, error)
 	// Look up a hostname by IP address.
 	LookupHostname(addr IpAddress) (NameLookupLookupHostnameResult, error)
@@ -698,7 +631,7 @@ func (msg *socketProviderGetAddrInfoResponse) Marshaler() _bindings.Marshaler {
 
 type SocketProviderInterface _bindings.ChannelProxy
 
-// Requests a socket with the specified parameters. Values for |code| are defined in
+// Requests a socket with the specified parameters. Values for `code` are defined in
 // errno.h.
 func (p *SocketProviderInterface) Socket(domain int16, type_ int16, protocol int16) (int16, _zx.Socket, error) {
 	req_ := &socketProviderSocketRequest{
@@ -712,7 +645,7 @@ func (p *SocketProviderInterface) Socket(domain int16, type_ int16, protocol int
 }
 
 // Retrieves information about the address of a node and/or service. The number of valid
-// results in |res| is given by the |count| return value.
+// results in `res` is given by the `count` return value.
 func (p *SocketProviderInterface) GetAddrInfo(node *string, service *string, hints *AddrInfoHints) (AddrInfoStatus, uint32, [4]AddrInfo, error) {
 	req_ := &socketProviderGetAddrInfoRequest{
 		Node:    node,
@@ -726,11 +659,11 @@ func (p *SocketProviderInterface) GetAddrInfo(node *string, service *string, hin
 
 // SocketProvider implements the POSIX sockets API.
 type SocketProvider interface {
-	// Requests a socket with the specified parameters. Values for |code| are defined in
+	// Requests a socket with the specified parameters. Values for `code` are defined in
 	// errno.h.
 	Socket(domain int16, type_ int16, protocol int16) (int16, _zx.Socket, error)
 	// Retrieves information about the address of a node and/or service. The number of valid
-	// results in |res| is given by the |count| return value.
+	// results in `res` is given by the `count` return value.
 	GetAddrInfo(node *string, service *string, hints *AddrInfoHints) (AddrInfoStatus, uint32, [4]AddrInfo, error)
 }
 
@@ -1039,7 +972,7 @@ func (p *SocketControlInterface) Connect(addr []uint8) (int16, error) {
 	return resp_.Code, err
 }
 
-// Begin listening for new connections from network endpoints. At most |backlog| connections
+// Begin listening for new connections from network endpoints. At most `backlog` connections
 // will be buffered.
 func (p *SocketControlInterface) Listen(backlog int16) (int16, error) {
 	req_ := &socketControlListenRequest{
@@ -1120,7 +1053,7 @@ func (p *SocketControlInterface) Ioctl(req int16, in []uint8) (int16, []uint8, e
 }
 
 // The control plane for a network socket. Once a socket has been retrieved from a
-// |SocketProvider|, this interface is then used to further configure and use the socket.
+// `SocketProvider`, this interface is then used to further configure and use the socket.
 // This interface is essentially POSIX. Its implementation must support Linux-specific arguments
 // to {Get,Set}SockOpt.
 type SocketControl interface {
@@ -1128,7 +1061,7 @@ type SocketControl interface {
 	Bind(addr []uint8) (int16, error)
 	// Initiates a connection to a network endpoint.
 	Connect(addr []uint8) (int16, error)
-	// Begin listening for new connections from network endpoints. At most |backlog| connections
+	// Begin listening for new connections from network endpoints. At most `backlog` connections
 	// will be buffered.
 	Listen(backlog int16) (int16, error)
 	// Accepts an incoming connection from a network endpoint.
