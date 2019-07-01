@@ -28,8 +28,10 @@ function generate_file {
   local package_dir=$1
   shift
   local additional_files=""
+  local additional_files_prefix="--files"
   while (( "$#" )); do
-    additional_files+="--files $1"
+    additional_files+="${additional_files_prefix} $1"
+    additional_files_prefix=""
     shift
   done
   out_file=third_party/go/src/syscall/zx/"${package_dir}"/impl.go
