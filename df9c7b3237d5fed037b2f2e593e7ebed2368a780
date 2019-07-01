@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "9ff96b2e_2de204c4",
+        "filename": "src/syscall/zx/fidl/fidl_test/encoding_new_test.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 587,
+      "author": {
+        "id": 31168
+      },
+      "writtenOn": "2019-07-01T21:51:29Z",
+      "side": 1,
+      "message": "final nit, let\u0027s also add:\n\nif !strings.Contains(err.Error(), \"unable to create optional field marshaler\") {\n\njust to make sure this failed for the right reason",
+      "revId": "df9c7b3237d5fed037b2f2e593e7ebed2368a780",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    }
+  ]
+}
