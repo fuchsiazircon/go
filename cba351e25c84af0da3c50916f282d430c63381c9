@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "608a6f31_658621f5",
+        "filename": "src/syscall/zx/fidl/encoding_new.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 382,
+      "author": {
+        "id": 5100
+      },
+      "writtenOn": "2019-07-01T21:38:18Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "36d22dae_96f1dc29",
+      "revId": "cba351e25c84af0da3c50916f282d430c63381c9",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "06bec59a_1f83fc0d",
         "filename": "src/syscall/zx/fidl/encoding_new.go",
         "patchSetId": 2
@@ -53,6 +71,24 @@
     },
     {
       "key": {
+        "uuid": "a6baf396_a41aeda4",
+        "filename": "src/syscall/zx/fidl/errors.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 131,
+      "author": {
+        "id": 5100
+      },
+      "writtenOn": "2019-07-01T21:38:18Z",
+      "side": 1,
+      "message": "This change was reverted",
+      "parentUuid": "760d74ac_f08400df",
+      "revId": "cba351e25c84af0da3c50916f282d430c63381c9",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "13262966_7e4bfbae",
         "filename": "src/syscall/zx/fidl/fidl_test/encoding_new_test.go",
         "patchSetId": 2
@@ -67,6 +103,24 @@
       "revId": "cba351e25c84af0da3c50916f282d430c63381c9",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1cf23121_d6dda4d2",
+        "filename": "src/syscall/zx/fidl/fidl_test/encoding_new_test.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 582,
+      "author": {
+        "id": 5100
+      },
+      "writtenOn": "2019-07-01T21:38:18Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "13262966_7e4bfbae",
+      "revId": "cba351e25c84af0da3c50916f282d430c63381c9",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
     }
   ]
 }
