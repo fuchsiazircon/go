@@ -52,6 +52,7 @@ const (
 	ErrInvalidEmptyStruct
 	ErrUnexpectedNumBytes
 	ErrUnexpectedNumHandles
+	ErrIllegalNullableTable
 )
 
 var errorCodeNames = []string{
@@ -75,6 +76,7 @@ var errorCodeNames = []string{
 	ErrInvalidEmptyStruct:   "ErrInvalidEmptyStruct",
 	ErrUnexpectedNumBytes:   "ErrUnexpectedNumBytes",
 	ErrUnexpectedNumHandles: "ErrUnexpectedNumHandles",
+	ErrIllegalNullableTable: "ErrIllegalNullableTable",
 }
 
 func (c ErrorCode) String() string {
@@ -125,6 +127,8 @@ func (e ErrorCode) Error() string {
 		return "unexpected num bytes"
 	case ErrUnexpectedNumHandles:
 		return "unexpected num handles"
+	case ErrIllegalNullableTable:
+		return "tables must not be nullable"
 	default:
 		return e.String()
 	}
