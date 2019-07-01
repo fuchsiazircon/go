@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "92e4507e_7a8f3ad0",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 30935
+      },
+      "writtenOn": "2019-07-01T18:32:41Z",
+      "side": 1,
+      "message": "wrap at 72?",
+      "range": {
+        "startLine": 9,
+        "startChar": 0,
+        "endLine": 9,
+        "endChar": 208
+      },
+      "revId": "d72980576092869842b9d1de3f9b9f232741e397",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    }
+  ]
+}
