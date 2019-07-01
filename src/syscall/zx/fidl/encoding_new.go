@@ -359,17 +359,17 @@ func createOptMarshalerForField(typ reflect.Type, bounds bounds) (Marshaler, err
 	case mVector:
 		return mOptVector(m), nil
 	case mEmptyStruct:
-		return mOptStructUnionTable{
+		return mOptStructUnion{
 			Marshaler: m,
 			elemTyp:   typ,
 		}, nil
 	case mStruct:
-		return mOptStructUnionTable{
+		return mOptStructUnion{
 			Marshaler: m,
 			elemTyp:   typ,
 		}, nil
 	case mUnion:
-		return mOptStructUnionTable{
+		return mOptStructUnion{
 			Marshaler: m,
 			elemTyp:   typ,
 		}, nil
@@ -377,11 +377,6 @@ func createOptMarshalerForField(typ reflect.Type, bounds bounds) (Marshaler, err
 		return mOptXUnion{
 			mXUnion: m,
 			typ:     typ,
-		}, nil
-	case mTable:
-		return mOptStructUnionTable{
-			Marshaler: m,
-			elemTyp:   typ,
 		}, nil
 	default:
 		return nil, errors.New("unable to create optional field marshaler for " + nicefmt(typ))
@@ -407,7 +402,7 @@ var _ = []Marshaler{
 	mXUnion{},
 	mOptXUnion{},
 	mTable{},
-	mOptStructUnionTable{},
+	mOptStructUnion{},
 	mArray{},
 	mVector{},
 	mOptVector{},
@@ -873,16 +868,16 @@ func (m mTable) unmarshal(in *decoder, v reflect.Value) error {
 	return nil
 }
 
-type mOptStructUnionTable struct {
+type mOptStructUnion struct {
 	Marshaler
 	elemTyp reflect.Type
 }
 
-func (m mOptStructUnionTable) getSize() int {
+func (m mOptStructUnion) getSize() int {
 	return 8
 }
 
-func (m mOptStructUnionTable) marshal(v reflect.Value, out *encoder) error {
+func (m mOptStructUnion) marshal(v reflect.Value, out *encoder) error {
 	// Nil?
 	if v.IsNil() {
 		out.writeUint(noAlloc, 8)
@@ -907,7 +902,7 @@ func (m mOptStructUnionTable) marshal(v reflect.Value, out *encoder) error {
 	return nil
 }
 
-func (m mOptStructUnionTable) unmarshal(in *decoder, v reflect.Value) error {
+func (m mOptStructUnion) unmarshal(in *decoder, v reflect.Value) error {
 	// Nil?
 	ptr, err := in.readUint(8)
 	if err != nil {

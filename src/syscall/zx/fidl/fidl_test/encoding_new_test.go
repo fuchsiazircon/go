@@ -576,6 +576,17 @@ func TestTableCompatibilityWithY(t *testing.T) {
 	}
 }
 
+func TestFailureNullableTable(t *testing.T) {
+	type TestNullableTable struct {
+		_ struct{} `fidl2:"s,123,456"`
+		A *SimpleTable
+	}
+	_, err := CreateMarshaler(TestNullableTable{})
+	if err == nil {
+		t.Fatalf("expected error creating marshaler for nullable table")
+	}
+}
+
 func TestFailuresMarshal(t *testing.T) {
 	v1 := []int64{1, 2, 3}
 	cases := []struct {
