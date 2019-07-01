@@ -1,0 +1,72 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "36d22dae_96f1dc29",
+        "filename": "src/syscall/zx/fidl/encoding_new.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 382,
+      "author": {
+        "id": 31168
+      },
+      "writtenOn": "2019-07-01T21:10:20Z",
+      "side": 1,
+      "message": "A simple fallthrough would be sufficient here (can it to a default case?). We only use the ErrorCode for encoding/decoding things.",
+      "revId": "cba351e25c84af0da3c50916f282d430c63381c9",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "06bec59a_1f83fc0d",
+        "filename": "src/syscall/zx/fidl/encoding_new.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 828,
+      "author": {
+        "id": 31168
+      },
+      "writtenOn": "2019-07-01T21:10:20Z",
+      "side": 1,
+      "message": "Here, while we could return the new error you added (it would be more descriptive), I wonder if we should go through the trouble of doing that. Soon, we\u0027re going to want to standardize those error codes and failure modes across bindings -- driven by the GIDL work -- and I\u0027m not sure of the value of adding this special case, which is sort of a \u0027sub-error-code\u0027 of some sort.",
+      "revId": "cba351e25c84af0da3c50916f282d430c63381c9",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "760d74ac_f08400df",
+        "filename": "src/syscall/zx/fidl/errors.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 131,
+      "author": {
+        "id": 31168
+      },
+      "writtenOn": "2019-07-01T21:10:20Z",
+      "side": 1,
+      "message": "maybe even stronger \"tables cannot be nullable\" (the \u0027must not\u0027 feels like a runtime/context thing, whereas per-spec they cannot be)",
+      "revId": "cba351e25c84af0da3c50916f282d430c63381c9",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "13262966_7e4bfbae",
+        "filename": "src/syscall/zx/fidl/fidl_test/encoding_new_test.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 582,
+      "author": {
+        "id": 31168
+      },
+      "writtenOn": "2019-07-01T21:10:20Z",
+      "side": 1,
+      "message": "it would be \u0027s,16,8\u0027 if nullable tables were supported :)\n\nmaybe simply put non-sensical values like 123,456 to highlight that the other failure should be received first?",
+      "revId": "cba351e25c84af0da3c50916f282d430c63381c9",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    }
+  ]
+}
