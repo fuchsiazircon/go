@@ -45,6 +45,9 @@ func TestProxy(t *testing.T) {
 	} {
 		sender, receiver := proxies[0], proxies[1]
 		t.Run(fmt.Sprintf("%T", sender), func(t *testing.T) {
+			if _, ok := sender.(*fidl.SocketControlProxy); ok {
+				t.Skip("See NET-2364 & FLK-422")
+			}
 			var wg sync.WaitGroup
 			errs := make(chan error, concurrency)
 			// Spin up |concurrency| senders, each sending |numMessages|.
