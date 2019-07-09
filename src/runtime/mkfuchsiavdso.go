@@ -9,9 +9,9 @@
 //
 // Regenerate with:
 //
-//	go run mkfuchsiavdso.go -keys > vdso_keys_fuchsia.go
-//	go run mkfuchsiavdso.go -calls -arch=amd64 > vdsocalls_fuchsia_amd64.s
-//	go run mkfuchsiavdso.go -calls -arch=arm64 > vdsocalls_fuchsia_arm64.s
+//	go run mkfuchsiavdso.go -abigen_path=$FUCHSIA/out/default.zircon/gen/syscalls.abigen -keys > vdso_keys_fuchsia.go
+//	go run mkfuchsiavdso.go -abigen_path=$FUCHSIA/out/default.zircon/gen/syscalls.abigen -calls -arch=amd64 > vdsocalls_fuchsia_amd64.s
+//	go run mkfuchsiavdso.go -abigen_path=$FUCHSIA/out/default.zircon/gen/syscalls.abigen -calls -arch=arm64 > vdsocalls_fuchsia_arm64.s
 package main
 
 import (
@@ -21,18 +21,16 @@ import (
 	"io/ioutil"
 	"log"
 	"os"
-	"path/filepath"
 
 	"internal/fuchsia/abigen"
 )
 
 var (
-	keys        = flag.Bool("keys", false, "generate VDSO symbol keys and call stubs")
-	calls       = flag.Bool("calls", false, "generate ASM call implementation")
-	arch        = flag.String("arch", "amd64", "architecture to generate calls for")
-	fuchsiaRoot = flag.String("fuchsia_root", filepath.Join(os.Getenv("HOME"), "fuchsia"), "path to fuchsia root")
-	outDir      = flag.String("out_dir", filepath.Join("out", "default.zircon"), "relative path to zircon output artifacts")
-	compiler    = flag.String("compiler", "clang", "compiler used to build zircon")
+	keys       = flag.Bool("keys", false, "generate VDSO symbol keys and call stubs")
+	calls      = flag.Bool("calls", false, "generate ASM call implementation")
+	arch       = flag.String("arch", "amd64", "architecture to generate calls for")
+	abigenPath = flag.String("abigen_path", "", "path to syscalls.abigen")
+	compiler   = flag.String("compiler", "clang", "compiler used to build zircon")
 )
 
 func elfHashGNU(s string) uint32 {
@@ -46,27 +44,19 @@ func elfHashGNU(s string) uint32 {
 func main() {
 	flag.Parse()
 
-	abigenPath := filepath.Join(*fuchsiaRoot, *outDir)
 	switch *arch {
 	case "amd64":
-		abigenPath := fmt.Sprintf("user-x64-%s", *compiler)
 	case "arm64":
-		abigenPath := fmt.Sprintf("user-arm64-%s", *compiler)
 	default:
 		log.Fatalf("GOARCH=%s not supported", *arch)
 	}
 
-	syscallsFile := filepath.Join(abigenPath, "gen", "syscalls.abigen")
-	if args := flag.Args(); len(args) != 0 {
-		syscallsFile = args[0]
-	}
-
-	b, err := ioutil.ReadFile(syscallsFile)
+	b, err := ioutil.ReadFile(*abigenPath)
 	if err != nil {
 		log.Fatal(err)
 	}
 
-	p := abigen.NewParser(b, syscallsFile)
+	p := abigen.NewParser(b, *abigenPath)
 	defs, err := p.Parse()
 	if err != nil {
 		log.Fatal(err)
