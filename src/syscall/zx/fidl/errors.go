@@ -44,10 +44,12 @@ const (
 	ErrInvalidBoolValue
 	ErrNotEnoughHandles
 	ErrBadHandleEncoding
+	ErrNonZeroPadding
 	ErrBadRefEncoding
 	ErrMessageTooSmall
 	ErrStructIsNotPayload
 	ErrInvalidUnionTag
+	ErrInvalidXUnionTag
 	ErrPayloadTooSmall
 	ErrInvalidEmptyStruct
 	ErrUnexpectedNumBytes
@@ -66,11 +68,13 @@ var errorCodeNames = []string{
 	ErrUnexpectedNullRef:    "ErrUnexpectedNullRef",
 	ErrInvalidBoolValue:     "ErrInvalidBoolValue",
 	ErrNotEnoughHandles:     "ErrNotEnoughHandles",
+	ErrNonZeroPadding:       "ErrNonZeroPadding",
 	ErrBadHandleEncoding:    "ErrBadHandleEncoding",
 	ErrBadRefEncoding:       "ErrBadRefEncoding",
 	ErrMessageTooSmall:      "ErrMessageTooSmall",
 	ErrStructIsNotPayload:   "ErrStructIsNotPayload",
 	ErrInvalidUnionTag:      "ErrInvalidUnionTag",
+	ErrInvalidXUnionTag:     "ErrInvalidXUnionTag",
 	ErrPayloadTooSmall:      "ErrPayloadTooSmall",
 	ErrInvalidEmptyStruct:   "ErrInvalidEmptyStruct",
 	ErrUnexpectedNumBytes:   "ErrUnexpectedNumBytes",
@@ -109,6 +113,8 @@ func (e ErrorCode) Error() string {
 		return "not enough handles"
 	case ErrBadHandleEncoding:
 		return "bad encoding for handle"
+	case ErrNonZeroPadding:
+		return "invalid non-zero padding"
 	case ErrBadRefEncoding:
 		return "bad encoding for ref"
 	case ErrMessageTooSmall:
@@ -117,6 +123,8 @@ func (e ErrorCode) Error() string {
 		return "golang struct type must implement Payload"
 	case ErrInvalidUnionTag:
 		return "union tag out of bounds"
+	case ErrInvalidXUnionTag:
+		return "strict xunion has unknown tag"
 	case ErrPayloadTooSmall:
 		return "payload too small"
 	case ErrInvalidEmptyStruct:
