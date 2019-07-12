@@ -7,6 +7,7 @@
 package fidl_test
 
 import (
+	"bytes"
 	"fmt"
 	"math/rand"
 	"reflect"
@@ -42,6 +43,49 @@ func TestCheckUnmarshalReadSize(t *testing.T) {
 	}
 }
 
+func TestStrictXUnionWithUnknownData(t *testing.T) {
+	input := []byte {
+		0x01, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00,  // ordinal + padding
+		0x08, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00,  // byte + handle count
+		0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff,  // envelope present
+		0xef, 0xbe, 0xad, 0xde, 0x11, 0xba, 0x5e, 0xba,  // data
+	}
+
+	var message StrictXUnion1Struct
+	_, _, err := Unmarshal(input, nil, &message)
+	if err == nil {
+		t.Fatalf("Unmarshal() returned nil error")
+	}
+
+	errCode := err.(ValidationError).Code()
+	if errCode != ErrInvalidXUnionTag {
+		t.Fatalf("Unmarshal() returned %d", errCode)
+	}
+}
+
+func TestFlexibleXUnionWithUnknownData(t *testing.T) {
+	input := []byte {
+		0x05, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00,  // ordinal + padding
+		0x08, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00,  // byte + handle count
+		0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff,  // envelope present
+		0xef, 0xbe, 0xad, 0xde, 0x11, 0xba, 0x5e, 0xba,  // data
+	}
+
+	var message XUnion1Struct
+	_, _, err := Unmarshal(input, nil, &message)
+	if err != nil {
+		t.Fatalf("TestXUnionWithUnknownData failed: %s", err)
+	}
+
+	if int(message.Xu.XUnion1Tag) != int(input[0]) {
+		t.Fatalf("XUnion1Tag expected=%d actual=%d", input[0], message.Xu.XUnion1Tag)
+	}
+
+	if !bytes.Equal(message.Xu.UnknownData, input[24:32]) {
+		t.Fatalf("UnknownData expected=%v, actual=%v", input[24:32], message.Xu.UnknownData)
+	}
+}
+
 type example struct {
 	name       string
 	input      Message
@@ -63,8 +107,12 @@ func general() []example {
 		v3 = []int64{101010}
 
 		u1 = Union1{}
+		xu1 = XUnion1{}
+		sxu1 = StrictXUnion1{}
 	)
 	u1.SetB(TestSimple{X: 555})
+	xu1.SetB(TestSimple{X: 555})
+	sxu1.SetB(TestSimple{X: 555})
 
 	vmo, err := zx.NewVMO(10, 0)
 	if err != nil {
@@ -88,7 +136,7 @@ func general() []example {
 		{"simple", &TestSimple{X: 124}, 8},
 		{"simplebool", &TestSimpleBool{X: true}, 8},
 
-		// alignement
+		// alignment
 		{"align1", &TestAlignment1{X: -36, Y: -10, Z: 51}, 8},
 		{"align2", &TestAlignment2{
 			A: 1212141,
@@ -176,15 +224,43 @@ func general() []example {
 		{"union1", &TestUnion1{
 			A: u1,
 			B: nil,
-		}, 24},
+		}, 24},  // A=8(tag+padding)+8(data), B=8(ptr)
 		{"union1-bis", &TestUnion1{
 			A: u1,
 			B: &u1,
-		}, 40},
+		}, 40},  // A=8(tag+padding)+8(data), B=8(ptr), out-of-line A=16
 		{"union2", &TestUnion2{
 			A: []Union1{u1, u1, u1},
 			B: []*Union1{&u1, nil, nil},
-		}, 120},
+		}, 120},  // A=8(size)+8(ptr), B=8(size)+8(ptr), OOL A=3*16, OOL B=3*8(ptr), OOL B[0]=16
+
+		// xunions
+		{"xunion1", &TestXUnion1{
+			A: xu1,
+			B: nil,
+		}, 56},  // A=24(xunion_header), B=24(zero_xunion_header), OOL A=8(data)
+		{"xunion1-bis", &TestXUnion1{
+			A: xu1,
+			B: &xu1,
+		}, 64},  // A=24(xunion_header), B=24(xunion_header), OOL A=8(data), OOL B=8(data)
+		{"xunion2", &TestXUnion2{
+			A: []XUnion1{xu1, xu1, xu1},
+			B: []*XUnion1{&xu1, nil, nil},
+		}, 208},  // A=8(size)+8(ptr), B=8(size)+8(ptr), OOL A.vector_contents=3*24(xunion_header), OOL B.vector_contents=3*24, OOL A[0,1,2]=3*8, OOL B[0]=8
+
+		// strict xunions
+		{"strict-xunion1", &TestStrictXUnion1{
+			A: sxu1,
+			B: nil,
+		}, 56},  // A=24(xunion_header), B=24(zero_xunion_header), OOL A=8(data)
+		{"strict-xunion1-bis", &TestStrictXUnion1{
+			A: sxu1,
+			B: &sxu1,
+		}, 64},  // A=24(xunion_header), B=24(xunion_header), OOL A=8(data), OOL B=8(data)
+		{"strict-xunion2", &TestStrictXUnion2{
+			A: []StrictXUnion1{sxu1, sxu1, sxu1},
+			B: []*StrictXUnion1{&sxu1, nil, nil},
+		}, 208},  // A=8(size)+8(ptr), B=8(size)+8(ptr), OOL A.vector_contents=3*24(xunion_header), OOL B.vector_contents=3*24, OOL A[0,1,2]=3*8, OOL B[0]=8
 
 		// handles
 		{"handle1", &TestHandle1{

@@ -30,12 +30,12 @@ func TestAllSuccessCases(t *testing.T) {
 
 	{
 		var v1 conformance.EmptyStructSandwich
-		var v2 conformance.EmptyStruct
-		v1.Es = v2
-		v3 := "after"
-		v1.After = v3
-		v4 := "before"
-		v1.Before = v4
+		v2 := "before"
+		v1.Before = v2
+		var v3 conformance.EmptyStruct
+		v1.Es = v3
+		v4 := "after"
+		v1.After = v4
 
 		successCase{
 			name:  "EmptyStructSandwich",
@@ -75,14 +75,14 @@ func TestAllSuccessCases(t *testing.T) {
 
 	{
 		var v1 conformance.Uint64Uint32Uint16Uint8
-		var v2 uint64 = 579005069656919567
-		v1.F1 = v2
-		var v3 uint32 = 67438087
-		v1.F2 = v3
-		var v4 uint16 = 515
-		v1.F3 = v4
-		var v5 uint8 = 1
-		v1.F4 = v5
+		var v2 uint32 = 67438087
+		v1.F2 = v2
+		var v3 uint16 = 515
+		v1.F3 = v3
+		var v4 uint8 = 1
+		v1.F4 = v4
+		var v5 uint64 = 579005069656919567
+		v1.F1 = v5
 
 		successCase{
 			name:  "Uint64Uint32Uint16Uint8",
@@ -345,14 +345,14 @@ func TestAllSuccessCases(t *testing.T) {
 	{
 		var v1 conformance.TestXUnionInTable
 		var v2 conformance.XUnionInTable
-		var v3 conformance.SampleXUnion
-		var v4 uint32 = 3735928559
-		v3.SetU(v4)
-		v2.SetXu(v3)
-		v5 := "after"
-		v2.SetAfter(v5)
-		v6 := "before"
-		v2.SetBefore(v6)
+		v3 := "before"
+		v2.SetBefore(v3)
+		var v4 conformance.SampleXUnion
+		var v5 uint32 = 3735928559
+		v4.SetU(v5)
+		v2.SetXu(v4)
+		v6 := "after"
+		v2.SetAfter(v6)
 		v1.Value = v2
 
 		successCase{
@@ -458,30 +458,30 @@ func TestAllSuccessCases(t *testing.T) {
 
 	{
 		var v1 conformance.StructWithOptionals
-		var v2 conformance.UnionWithEmptyStruct
+		var v2 conformance.EmptyStruct
+		v1.S = v2
 		var v3 conformance.EmptyStruct
-		v2.SetS(v3)
-		v1.U = v2
-		var v4 conformance.UnionWithEmptyStruct
+		v1.S2 = &v3
+		var v4 conformance.TableWithEmptyStruct
 		var v5 conformance.EmptyStruct
 		v4.SetS(v5)
-		v1.U2 = &v4
-		var v6 conformance.EmptyStruct
-		v1.S = v6
+		v1.T = v4
+		var v6 conformance.XUnionWithEmptyStruct
 		var v7 conformance.EmptyStruct
-		v1.S2 = &v7
-		var v8 conformance.TableWithEmptyStruct
+		v6.SetS(v7)
+		v1.Xu = v6
+		var v8 conformance.XUnionWithEmptyStruct
 		var v9 conformance.EmptyStruct
 		v8.SetS(v9)
-		v1.T = v8
-		var v10 conformance.XUnionWithEmptyStruct
+		v1.Xu2 = &v8
+		var v10 conformance.UnionWithEmptyStruct
 		var v11 conformance.EmptyStruct
 		v10.SetS(v11)
-		v1.Xu = v10
-		var v12 conformance.XUnionWithEmptyStruct
+		v1.U = v10
+		var v12 conformance.UnionWithEmptyStruct
 		var v13 conformance.EmptyStruct
 		v12.SetS(v13)
-		v1.Xu2 = &v12
+		v1.U2 = &v12
 
 		successCase{
 			name:  "Optionals",
