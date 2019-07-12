@@ -327,16 +327,28 @@ func (u *SimpleUnion) SetStr(str string) {
 type XUnionWithEmptyStructTag uint32
 
 const (
-	XUnionWithEmptyStructS = 1956241662 // 0x7499e0fe
+	XUnionWithEmptyStructUnknownData = 0          // 0x00000000
+	XUnionWithEmptyStructS           = 1956241662 // 0x7499e0fe
 )
 
 type XUnionWithEmptyStruct struct {
 	XUnionWithEmptyStructTag `fidl2:"x,24,8"`
-	S                        EmptyStruct `fidl:"1956241662" fidl2:"1956241662"`
+
+	UnknownData []byte
+	S           EmptyStruct `fidl:"1956241662" fidl2:"1956241662"`
 }
 
 func (_m *XUnionWithEmptyStruct) Which() XUnionWithEmptyStructTag {
-	return _m.XUnionWithEmptyStructTag
+	switch _m.XUnionWithEmptyStructTag {
+	case 1956241662:
+		return XUnionWithEmptyStructS
+	default:
+		return XUnionWithEmptyStructUnknownData
+	}
+}
+
+func (_m *XUnionWithEmptyStruct) Ordinal() uint32 {
+	return uint32(_m.XUnionWithEmptyStructTag)
 }
 
 func (_m *XUnionWithEmptyStruct) SetS(s EmptyStruct) {
@@ -344,23 +356,44 @@ func (_m *XUnionWithEmptyStruct) SetS(s EmptyStruct) {
 	_m.S = s
 }
 
+func (_m *XUnionWithEmptyStruct) SetUnknownData(ordinal uint32, unknownData []byte) {
+	_m.XUnionWithEmptyStructTag = XUnionWithEmptyStructTag(ordinal)
+	copy(_m.UnknownData, unknownData)
+}
+
 type SampleXUnionTag uint32
 
 const (
-	SampleXUnionU  = 949769906  // 0x389c56b2
-	SampleXUnionSu = 2033143581 // 0x792f4f1d
-	SampleXUnionSt = 35514581   // 0x21de8d5
+	SampleXUnionUnknownData = 0          // 0x00000000
+	SampleXUnionU           = 949769906  // 0x389c56b2
+	SampleXUnionSu          = 2033143581 // 0x792f4f1d
+	SampleXUnionSt          = 35514581   // 0x021de8d5
 )
 
 type SampleXUnion struct {
 	SampleXUnionTag `fidl2:"x,24,8"`
-	U               uint32      `fidl:"949769906" fidl2:"949769906"`
-	Su              SimpleUnion `fidl:"2033143581" fidl2:"2033143581"`
-	St              SimpleTable `fidl:"35514581" fidl2:"35514581"`
+
+	UnknownData []byte
+	U           uint32      `fidl:"949769906" fidl2:"949769906"`
+	Su          SimpleUnion `fidl:"2033143581" fidl2:"2033143581"`
+	St          SimpleTable `fidl:"35514581" fidl2:"35514581"`
 }
 
 func (_m *SampleXUnion) Which() SampleXUnionTag {
-	return _m.SampleXUnionTag
+	switch _m.SampleXUnionTag {
+	case 949769906:
+		return SampleXUnionU
+	case 2033143581:
+		return SampleXUnionSu
+	case 35514581:
+		return SampleXUnionSt
+	default:
+		return SampleXUnionUnknownData
+	}
+}
+
+func (_m *SampleXUnion) Ordinal() uint32 {
+	return uint32(_m.SampleXUnionTag)
 }
 
 func (_m *SampleXUnion) SetU(u uint32) {
@@ -376,6 +409,11 @@ func (_m *SampleXUnion) SetSu(su SimpleUnion) {
 func (_m *SampleXUnion) SetSt(st SimpleTable) {
 	_m.SampleXUnionTag = SampleXUnionSt
 	_m.St = st
+}
+
+func (_m *SampleXUnion) SetUnknownData(ordinal uint32, unknownData []byte) {
+	_m.SampleXUnionTag = SampleXUnionTag(ordinal)
+	copy(_m.UnknownData, unknownData)
 }
 
 type XUnionInTable struct {
