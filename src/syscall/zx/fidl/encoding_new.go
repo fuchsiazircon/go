@@ -16,6 +16,13 @@ import (
 	"syscall/zx"
 )
 
+type strictness bool
+
+const (
+	isFlexible strictness = false
+	isStrict   strictness = true
+)
+
 // MustCreateMarshaler is like CreateMarshaler but panics if the sample struct
 // cannot be used to create a marshaler. It simplifies safe initialization of
 // global variables holding marshalers.
@@ -135,6 +142,7 @@ const (
 	structTag tagKind = iota
 	unionTag
 	xunionTag
+	strictXunionTag
 	tableTag
 	boundsTag
 )
@@ -172,10 +180,12 @@ func createMarshaler(typ reflect.Type) (Marshaler, error) {
 	for index := 1; index < typ.NumField(); index++ {
 		field := typ.Field(index)
 		_, fieldBounds := readTag(field)
-		if kind == xunionTag || kind == tableTag {
+		switch kind {
+		case xunionTag, strictXunionTag, tableTag:
 			ordinal, actualBounds := fieldBounds.pop()
 			ordinals = append(ordinals, ordinal)
 			fieldBounds = actualBounds
+		default:
 		}
 		fieldMarshaler, err := createMarshalerForField(field.Type, fieldBounds)
 		if err != nil {
@@ -208,14 +218,27 @@ func createMarshaler(typ reflect.Type) (Marshaler, error) {
 			alignment: alignment,
 		}, nil
 	case xunionTag:
-		ordinalTofields := make(map[int]mField)
+		ordinalToFields := make(map[int]mField)
 		for i := 0; i < len(fields); i++ {
-			ordinalTofields[ordinals[i]] = fields[i]
+			ordinalToFields[ordinals[i]] = fields[i]
 		}
 		return mXUnion{
-			fields:    ordinalTofields,
-			size:      size,
-			alignment: alignment,
+			fields:     ordinalToFields,
+			size:       size,
+			alignment:  alignment,
+			strictness: isFlexible,
+		}, nil
+	case strictXunionTag:
+		// TODO(apang): Dupe this code with 'case xunionTag' above? Or merge it?
+		ordinalToFields := make(map[int]mField)
+		for i := 0; i < len(fields); i++ {
+			ordinalToFields[ordinals[i]] = fields[i]
+		}
+		return mXUnion{
+			fields:     ordinalToFields,
+			size:       size,
+			alignment:  alignment,
+			strictness: isStrict,
 		}, nil
 	case tableTag:
 		return mTable{
@@ -233,11 +256,14 @@ func createMarshaler(typ reflect.Type) (Marshaler, error) {
 
 // readTag reads a fidl tag which can be one of
 //
-//     s,size,alignement -- marking a struct, with its size, and alignment
-//     u,size,alignement -- marking a union, with its size, and alignment
-//     x,size,alignement -- marking a xunion, with its size, and alignment
-//     t,size,alignement -- marking a table, with its size, and alignment
-//     num1, num2, ...   -- recording bounds of the types present on the field
+//     TODO(apang): Update this text.
+//     s,size,alignment   -- marking a struct, with its size, and alignment
+//     u,size,alignment   -- marking a union, with its size, and alignment
+//     x,size,alignment   -- marking a flexible xunion, with its size, and alignment
+//     x!,size,alignment  -- marking a strict xunion, with its size, and alignment
+//     t,size,alignment   -- marking a table, with its size, and alignment
+//     num1, num2, ...    -- recording bounds of the types present on the field
+//     ! num1, num2, ...  -- strict, recording bounds of the types present on the field
 //
 // When handles or interfaces are present, the bounds indicate nullability,
 // with 0 indicating false (not nullable), and any other value true (nullable).
@@ -247,15 +273,24 @@ func readTag(field reflect.StructField) (tagKind, bounds) {
 		return boundsTag, nil
 	}
 	elems := strings.Split(content, ",")
+
 	switch elems[0] {
 	case "s":
 		return structTag, toBounds(elems[1:])
 	case "u":
 		return unionTag, toBounds(elems[1:])
 	case "x":
+		if len(elems) >= 2 {
+			switch elems[1] {
+			case "!":
+				return strictXunionTag, toBounds(elems[2:])
+			}
+		}
 		return xunionTag, toBounds(elems[1:])
 	case "t":
 		return tableTag, toBounds(elems[1:])
+	case "!":
+		return boundsTag, toBounds(elems[1:])
 	default:
 		return boundsTag, toBounds(elems)
 	}
@@ -539,6 +574,7 @@ func (m mUnion) unmarshal(in *decoder, v reflect.Value) error {
 type mXUnion struct {
 	fields          map[int]mField
 	size, alignment int
+	strictness
 }
 
 func (m mXUnion) getSize() int {
@@ -550,7 +586,7 @@ func (m mXUnion) marshal(v reflect.Value, out *encoder) error {
 	ordinal := int(v.Field(0).Uint())
 	field, ok := m.fields[ordinal]
 	if !ok {
-		return newValueError(ErrInvalidUnionTag, ordinal)
+		return newValueError(ErrInvalidXUnionTag, ordinal)
 	}
 	out.writeUint(uint64(ordinal), 8)
 
@@ -587,7 +623,8 @@ func (m mXUnion) unmarshalWithOptSpecified(in *decoder, v reflect.Value, typ ref
 
 		field, ok := m.fields[int(ordinal)]
 		if !ok {
-			return newValueError(ErrInvalidUnionTag, ordinal)
+			// TODO(apang): strict/flexible here
+			return newValueError(ErrInvalidXUnionTag, ordinal)
 		}
 		if typ != nil {
 			v.Set(reflect.New(typ))
@@ -597,7 +634,7 @@ func (m mXUnion) unmarshalWithOptSpecified(in *decoder, v reflect.Value, typ ref
 		fieldMarshaler = field.Marshaler
 		fieldV = v.Field(field.index)
 	} else if !optAllowed {
-		return newValueError(ErrInvalidUnionTag, ordinal)
+		return newValueError(ErrInvalidXUnionTag, ordinal)
 	}
 
 	// Field.

@@ -69,6 +69,7 @@ func (msg *Range) Marshaler() _bindings.Marshaler {
 	return _mRange
 }
 
+// XUNION DEFINITION
 type DataTag uint32
 
 const (

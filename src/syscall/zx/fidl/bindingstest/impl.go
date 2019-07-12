@@ -300,6 +300,54 @@ func (msg *TestUnion2) Marshaler() _bindings.Marshaler {
 	return _mTestUnion2
 }
 
+type TestXUnion1 struct {
+	_ struct{} `fidl2:"s,48,8"`
+	A XUnion1
+	B *XUnion1
+}
+
+var _mTestXUnion1 = _bindings.CreateLazyMarshaler(TestXUnion1{})
+
+func (msg *TestXUnion1) Marshaler() _bindings.Marshaler {
+	return _mTestXUnion1
+}
+
+type TestXUnion2 struct {
+	_ struct{} `fidl2:"s,32,8"`
+	A []XUnion1
+	B []*XUnion1
+}
+
+var _mTestXUnion2 = _bindings.CreateLazyMarshaler(TestXUnion2{})
+
+func (msg *TestXUnion2) Marshaler() _bindings.Marshaler {
+	return _mTestXUnion2
+}
+
+type TestStrictXUnion1 struct {
+	_ struct{} `fidl2:"s,48,8"`
+	A StrictXUnion1
+	B *StrictXUnion1
+}
+
+var _mTestStrictXUnion1 = _bindings.CreateLazyMarshaler(TestStrictXUnion1{})
+
+func (msg *TestStrictXUnion1) Marshaler() _bindings.Marshaler {
+	return _mTestStrictXUnion1
+}
+
+type TestStrictXUnion2 struct {
+	_ struct{} `fidl2:"s,32,8"`
+	A []StrictXUnion1
+	B []*StrictXUnion1
+}
+
+var _mTestStrictXUnion2 = _bindings.CreateLazyMarshaler(TestStrictXUnion2{})
+
+func (msg *TestStrictXUnion2) Marshaler() _bindings.Marshaler {
+	return _mTestStrictXUnion2
+}
+
 type TestHandle1 struct {
 	_ struct{}   `fidl2:"s,16,4"`
 	A _zx.Handle `fidl2:"0"`
@@ -562,6 +610,76 @@ func (u *IpAddressConfig) SetPaddingSize24Align4(paddingSize24Align4 [6]uint32) 
 func (u *IpAddressConfig) SetDhcp(dhcp bool) {
 	u.IpAddressConfigTag = IpAddressConfigDhcp
 	u.Dhcp = dhcp
+}
+
+// XUNION DEFINITION
+type XUnion1Tag uint32
+
+const (
+	XUnion1A = 416714395  // 0x18d68e9b
+	XUnion1B = 863456686  // 0x33774dae
+	XUnion1D = 1912225229 // 0x71fa3dcd
+)
+
+type XUnion1 struct {
+	XUnion1Tag `fidl2:"x,24,8"`
+	A          [3]int8    `fidl:"416714395" fidl2:"416714395"`
+	B          TestSimple `fidl:"863456686" fidl2:"863456686"`
+	D          float32    `fidl:"1912225229" fidl2:"1912225229"`
+}
+
+func (_m *XUnion1) Which() XUnion1Tag {
+	return _m.XUnion1Tag
+}
+
+func (_m *XUnion1) SetA(a [3]int8) {
+	_m.XUnion1Tag = XUnion1A
+	_m.A = a
+}
+
+func (_m *XUnion1) SetB(b TestSimple) {
+	_m.XUnion1Tag = XUnion1B
+	_m.B = b
+}
+
+func (_m *XUnion1) SetD(d float32) {
+	_m.XUnion1Tag = XUnion1D
+	_m.D = d
+}
+
+// XUNION DEFINITION
+type StrictXUnion1Tag uint32
+
+const (
+	StrictXUnion1A = 1988029217 // 0x767eeb21
+	StrictXUnion1B = 1259078458 // 0x4b0c033a
+	StrictXUnion1D = 881204552  // 0x34861d48
+)
+
+type StrictXUnion1 struct {
+	StrictXUnion1Tag `fidl2:"x,24,8"`
+	A                [3]int8    `fidl:"1988029217" fidl2:"1988029217"`
+	B                TestSimple `fidl:"1259078458" fidl2:"1259078458"`
+	D                float32    `fidl:"881204552" fidl2:"881204552"`
+}
+
+func (_m *StrictXUnion1) Which() StrictXUnion1Tag {
+	return _m.StrictXUnion1Tag
+}
+
+func (_m *StrictXUnion1) SetA(a [3]int8) {
+	_m.StrictXUnion1Tag = StrictXUnion1A
+	_m.A = a
+}
+
+func (_m *StrictXUnion1) SetB(b TestSimple) {
+	_m.StrictXUnion1Tag = StrictXUnion1B
+	_m.B = b
+}
+
+func (_m *StrictXUnion1) SetD(d float32) {
+	_m.StrictXUnion1Tag = StrictXUnion1D
+	_m.D = d
 }
 
 type SimpleTable struct {

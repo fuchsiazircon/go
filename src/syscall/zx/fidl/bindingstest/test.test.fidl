@@ -133,6 +133,38 @@ struct TestUnion2 {
     vector<Union1?> b;
 };
 
+xunion XUnion1 {
+    array<int8>:3 a;
+    TestSimple b;
+    float32 d;
+};
+
+struct TestXUnion1 {
+    XUnion1 a;
+    XUnion1? b;
+};
+
+struct TestXUnion2 {
+    vector<XUnion1> a;
+    vector<XUnion1?> b;
+};
+
+strict xunion StrictXUnion1 {
+    array<int8>:3 a;
+    TestSimple b;
+    float32 d;
+};
+
+struct TestStrictXUnion1 {
+    StrictXUnion1 a;
+    StrictXUnion1? b;
+};
+
+struct TestStrictXUnion2 {
+    vector<StrictXUnion1> a;
+    vector<StrictXUnion1?> b;
+};
+
 struct TestHandle1 {
     handle a;
     handle? b;

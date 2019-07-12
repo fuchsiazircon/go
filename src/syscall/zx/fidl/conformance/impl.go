@@ -324,6 +324,7 @@ func (u *SimpleUnion) SetStr(str string) {
 	u.Str = str
 }
 
+// XUNION DEFINITION
 type XUnionWithEmptyStructTag uint32
 
 const (
@@ -344,6 +345,7 @@ func (_m *XUnionWithEmptyStruct) SetS(s EmptyStruct) {
 	_m.S = s
 }
 
+// XUNION DEFINITION
 type SampleXUnionTag uint32
 
 const (
