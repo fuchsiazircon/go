@@ -30,12 +30,12 @@ func TestAllSuccessCases(t *testing.T) {
 
 	{
 		var v1 conformance.EmptyStructSandwich
-		var v2 conformance.EmptyStruct
-		v1.Es = v2
-		v3 := "after"
-		v1.After = v3
-		v4 := "before"
-		v1.Before = v4
+		v2 := "after"
+		v1.After = v2
+		v3 := "before"
+		v1.Before = v3
+		var v4 conformance.EmptyStruct
+		v1.Es = v4
 
 		successCase{
 			name:  "EmptyStructSandwich",
@@ -54,14 +54,14 @@ func TestAllSuccessCases(t *testing.T) {
 
 	{
 		var v1 conformance.Uint8Uint16Uint32Uint64
-		var v2 uint64 = 579005069656919567
-		v1.F4 = v2
-		var v3 uint8 = 1
-		v1.F1 = v3
-		var v4 uint16 = 515
-		v1.F2 = v4
-		var v5 uint32 = 67438087
-		v1.F3 = v5
+		var v2 uint8 = 1
+		v1.F1 = v2
+		var v3 uint16 = 515
+		v1.F2 = v3
+		var v4 uint32 = 67438087
+		v1.F3 = v4
+		var v5 uint64 = 579005069656919567
+		v1.F4 = v5
 
 		successCase{
 			name:  "Uint8Uint16Uint32Uint64",
@@ -345,14 +345,14 @@ func TestAllSuccessCases(t *testing.T) {
 	{
 		var v1 conformance.TestXUnionInTable
 		var v2 conformance.XUnionInTable
-		var v3 conformance.SampleXUnion
-		var v4 uint32 = 3735928559
-		v3.SetU(v4)
-		v2.SetXu(v3)
-		v5 := "after"
-		v2.SetAfter(v5)
-		v6 := "before"
-		v2.SetBefore(v6)
+		v3 := "before"
+		v2.SetBefore(v3)
+		var v4 conformance.SampleXUnion
+		var v5 uint32 = 3735928559
+		v4.SetU(v5)
+		v2.SetXu(v4)
+		v6 := "after"
+		v2.SetAfter(v6)
 		v1.Value = v2
 
 		successCase{
@@ -424,20 +424,20 @@ func TestAllSuccessCases(t *testing.T) {
 		var v2 int32 = 2125315759
 		v1.S = v2
 		var v3 conformance.NodeAttributes
-		var v4 uint64 = 72038755451251353
-		v3.ModificationTime = v4
-		var v5 uint32 = 2518909348
-		v3.Mode = v5
-		var v6 uint64 = 1
-		v3.Id = v6
-		var v7 uint64 = 231
-		v3.ContentSize = v7
-		var v8 uint64 = 231
-		v3.StorageSize = v8
+		var v4 uint64 = 231
+		v3.StorageSize = v4
+		var v5 uint64 = 1
+		v3.LinkCount = v5
+		var v6 uint64 = 9833440827789222417
+		v3.CreationTime = v6
+		var v7 uint64 = 72038755451251353
+		v3.ModificationTime = v7
+		var v8 uint32 = 2518909348
+		v3.Mode = v8
 		var v9 uint64 = 1
-		v3.LinkCount = v9
-		var v10 uint64 = 9833440827789222417
-		v3.CreationTime = v10
+		v3.Id = v9
+		var v10 uint64 = 231
+		v3.ContentSize = v10
 		v1.Attributes = v3
 
 		successCase{
