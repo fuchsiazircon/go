@@ -172,6 +172,8 @@ const (
 	MaxFsNameBuffer        uint64 = 32
 )
 
+// ENUM DEFINITION
+
 // Update the Seek offset.
 type SeekOrigin uint32
 

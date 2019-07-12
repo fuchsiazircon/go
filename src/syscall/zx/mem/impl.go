@@ -69,11 +69,13 @@ func (msg *Range) Marshaler() _bindings.Marshaler {
 	return _mRange
 }
 
+// XUNION DEFINITION
 type DataTag uint32
 
 const (
-	DataBytes  = 835814982  // 0x31d18646
-	DataBuffer = 1925873109 // 0x72ca7dd5
+	DataUnknownData = 0          // 0x00000000
+	DataBytes       = 835814982  // 0x31d18646
+	DataBuffer      = 1925873109 // 0x72ca7dd5
 )
 
 // Binary data that might be stored inline or in a VMO.
@@ -83,7 +85,8 @@ const (
 // `bytes`) but also need to support arbitrary amounts of data (i.e., which
 // need to be provided out-of-line in a `Buffer`).
 type Data struct {
-	DataTag `fidl2:"x,24,8"`
+	DataTag     `fidl2:"x,24,8"`
+	UnknownData []byte
 	// The binary data provided inline in the message.
 	Bytes []uint8 `fidl:",835814982" fidl2:"835814982,"`
 	// The binary data provided out-of-line in a `Buffer`.
@@ -91,7 +94,18 @@ type Data struct {
 }
 
 func (_m *Data) Which() DataTag {
-	return _m.DataTag
+	switch _m.DataTag {
+	case 835814982:
+		return DataBytes
+	case 1925873109:
+		return DataBuffer
+	default:
+		return DataUnknownData
+	}
+}
+
+func (_m *Data) Ordinal() uint32 {
+	return uint32(_m.DataTag)
 }
 
 func (_m *Data) SetBytes(bytes []uint8) {
@@ -102,4 +116,9 @@ func (_m *Data) SetBytes(bytes []uint8) {
 func (_m *Data) SetBuffer(buffer Buffer) {
 	_m.DataTag = DataBuffer
 	_m.Buffer = buffer
+}
+
+func (_m *Data) SetUnknownData(ordinal uint32, unknownData []byte) {
+	_m.DataTag = DataTag(ordinal)
+	copy(_m.UnknownData, unknownData)
 }

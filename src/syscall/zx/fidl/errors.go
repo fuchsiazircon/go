@@ -48,6 +48,7 @@ const (
 	ErrMessageTooSmall
 	ErrStructIsNotPayload
 	ErrInvalidUnionTag
+	ErrInvalidXUnionTag
 	ErrPayloadTooSmall
 	ErrInvalidEmptyStruct
 	ErrUnexpectedNumBytes
@@ -71,6 +72,7 @@ var errorCodeNames = []string{
 	ErrMessageTooSmall:      "ErrMessageTooSmall",
 	ErrStructIsNotPayload:   "ErrStructIsNotPayload",
 	ErrInvalidUnionTag:      "ErrInvalidUnionTag",
+	ErrInvalidXUnionTag:      "ErrInvalidXUnionTag",
 	ErrPayloadTooSmall:      "ErrPayloadTooSmall",
 	ErrInvalidEmptyStruct:   "ErrInvalidEmptyStruct",
 	ErrUnexpectedNumBytes:   "ErrUnexpectedNumBytes",
@@ -117,6 +119,8 @@ func (e ErrorCode) Error() string {
 		return "golang struct type must implement Payload"
 	case ErrInvalidUnionTag:
 		return "union tag out of bounds"
+	case ErrInvalidXUnionTag:
+		return "strict xunion has unknown tag"
 	case ErrPayloadTooSmall:
 		return "payload too small"
 	case ErrInvalidEmptyStruct:
