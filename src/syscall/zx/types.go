@@ -323,7 +323,6 @@ const (
 	SignalSocketReadable          = SignalObject0
 	SignalSocketWritable          = SignalObject1
 	SignalSocketPeerClosed        = SignalObject2
-	SignalSocketReadDisabled      = SignalObject4 // Deprecated
 	SignalSocketPeerWriteDisabled = SignalObject4
 	SignalSocketWriteDisabled     = SignalObject5
 
