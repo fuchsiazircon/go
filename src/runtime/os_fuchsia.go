@@ -361,9 +361,14 @@ var (
 	profStkFail = []byte("runtime: failed to allocate stack for the new OS thread\n")
 )
 
+type zxCpuSet struct {
+	mask [16]uint32
+}
+
 type zxInfoThread struct {
 	state                 uint32
 	waitExceptionPortType uint32
+	affinityMask          zxCpuSet
 }
 
 //go:noescape
