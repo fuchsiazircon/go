@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "ff783f03_e62beba7",
+        "filename": "src/syscall/zx/fidl/encoding_new.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 221,
+      "author": {
+        "id": 23851
+      },
+      "writtenOn": "2019-07-23T19:13:23Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "399cac6d_74f45f11",
+      "revId": "b1c25faa51194e6324c88b9b399100e7318e3f6e",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "35128d26_d530b4a0",
         "filename": "src/syscall/zx/fidl/encoding_new.go",
         "patchSetId": 5
@@ -33,6 +51,24 @@
       "revId": "b1c25faa51194e6324c88b9b399100e7318e3f6e",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "67bf3af6_e9f4e1f6",
+        "filename": "src/syscall/zx/fidl/encoding_new.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 262,
+      "author": {
+        "id": 23851
+      },
+      "writtenOn": "2019-07-23T19:13:23Z",
+      "side": 1,
+      "message": "I think having a strictXunionTag conveys information better than needing to carry around a tuple of (tagKind, strictness): it forces people to think about strict vs flexible union when examining the tagKind. With a separate strictness boolean, one could forget about strict vs flexible if the strictness value isn\u0027t propagated to other functions. \n\nAnother way to think about it: this moves it up from #5 to #2/#1 in go/interface-simplicity.\n\nLMK if you disagree!",
+      "parentUuid": "35128d26_d530b4a0",
+      "revId": "b1c25faa51194e6324c88b9b399100e7318e3f6e",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
     },
     {
       "key": {
@@ -53,6 +89,24 @@
     },
     {
       "key": {
+        "uuid": "41d66616_ece1cdf4",
+        "filename": "src/syscall/zx/fidl/encoding_new.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 610,
+      "author": {
+        "id": 23851
+      },
+      "writtenOn": "2019-07-23T19:13:23Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f34dbf0a_09d4a7d0",
+      "revId": "b1c25faa51194e6324c88b9b399100e7318e3f6e",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "e5f1e578_ec81c8eb",
         "filename": "src/syscall/zx/fidl/encoding_new.go",
         "patchSetId": 5
@@ -67,6 +121,24 @@
       "revId": "b1c25faa51194e6324c88b9b399100e7318e3f6e",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d7521eac_bea30628",
+        "filename": "src/syscall/zx/fidl/encoding_new.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 630,
+      "author": {
+        "id": 23851
+      },
+      "writtenOn": "2019-07-23T19:13:23Z",
+      "side": 1,
+      "message": "I\u0027ll stick with `\u003d\u003d isStrict` since it doesn\u0027t sound like you have a strong opinion on this.",
+      "parentUuid": "e5f1e578_ec81c8eb",
+      "revId": "b1c25faa51194e6324c88b9b399100e7318e3f6e",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
     },
     {
       "key": {
@@ -87,6 +159,24 @@
     },
     {
       "key": {
+        "uuid": "622c46f8_8e14b5dc",
+        "filename": "src/syscall/zx/fidl/encoding_new.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 642,
+      "author": {
+        "id": 23851
+      },
+      "writtenOn": "2019-07-23T19:13:23Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ce0aea86_3293a265",
+      "revId": "b1c25faa51194e6324c88b9b399100e7318e3f6e",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "85c83f98_3fcdde11",
         "filename": "src/syscall/zx/fidl/encoding_new.go",
         "patchSetId": 5
@@ -101,6 +191,24 @@
       "revId": "b1c25faa51194e6324c88b9b399100e7318e3f6e",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d3e9f981_7e1b6b44",
+        "filename": "src/syscall/zx/fidl/encoding_new.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 643,
+      "author": {
+        "id": 23851
+      },
+      "writtenOn": "2019-07-23T19:13:23Z",
+      "side": 1,
+      "message": "Ah, why .CanSet() is used here is more subtle. I added a comment to the code to explain why:\n\n  // * FieldByName() returns a zero Value, which is _non-settable_ \u0026 non-addressable, if the\n  //   field isn\u0027t found.\n  // * So, we use .CanSet() below on the returned field to check whether the field exists.\n  // * This enables this code to properly work with FIDL-generated Go bindings that hasn\u0027t\n  //   been updated with the UnknownValue field yet.\n  // * This enables this code to land as a soft transition.\n\nLMK if that clarifies things.",
+      "parentUuid": "85c83f98_3fcdde11",
+      "revId": "b1c25faa51194e6324c88b9b399100e7318e3f6e",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
     },
     {
       "key": {
@@ -138,6 +246,24 @@
     },
     {
       "key": {
+        "uuid": "c2f316af_da24d679",
+        "filename": "src/syscall/zx/fidl/encoding_new.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 707,
+      "author": {
+        "id": 23851
+      },
+      "writtenOn": "2019-07-23T19:13:23Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3c7b5bf5_80283c13",
+      "revId": "b1c25faa51194e6324c88b9b399100e7318e3f6e",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "3b48a3d2_7e06123e",
         "filename": "src/syscall/zx/fidl/encoding_new.go",
         "patchSetId": 5
@@ -155,6 +281,24 @@
     },
     {
       "key": {
+        "uuid": "67668fa7_6b89c106",
+        "filename": "src/syscall/zx/fidl/encoding_new.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 708,
+      "author": {
+        "id": 23851
+      },
+      "writtenOn": "2019-07-23T19:13:23Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3b48a3d2_7e06123e",
+      "revId": "b1c25faa51194e6324c88b9b399100e7318e3f6e",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "69d7e064_ed87ef8d",
         "filename": "src/syscall/zx/fidl/encoding_new.go",
         "patchSetId": 5
@@ -169,6 +313,24 @@
       "revId": "b1c25faa51194e6324c88b9b399100e7318e3f6e",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "98748a41_13e91e82",
+        "filename": "src/syscall/zx/fidl/encoding_new.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 795,
+      "author": {
+        "id": 23851
+      },
+      "writtenOn": "2019-07-23T19:13:23Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "69d7e064_ed87ef8d",
+      "revId": "b1c25faa51194e6324c88b9b399100e7318e3f6e",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
     }
   ]
 }
