@@ -72,6 +72,24 @@
     },
     {
       "key": {
+        "uuid": "2a104dca_4a54cbef",
+        "filename": "src/syscall/zx/fidl/encoding_new.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 262,
+      "author": {
+        "id": 31168
+      },
+      "writtenOn": "2019-07-23T19:18:53Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "67bf3af6_e9f4e1f6",
+      "revId": "b1c25faa51194e6324c88b9b399100e7318e3f6e",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "f34dbf0a_09d4a7d0",
         "filename": "src/syscall/zx/fidl/encoding_new.go",
         "patchSetId": 5
@@ -206,6 +224,24 @@
       "side": 1,
       "message": "Ah, why .CanSet() is used here is more subtle. I added a comment to the code to explain why:\n\n  // * FieldByName() returns a zero Value, which is _non-settable_ \u0026 non-addressable, if the\n  //   field isn\u0027t found.\n  // * So, we use .CanSet() below on the returned field to check whether the field exists.\n  // * This enables this code to properly work with FIDL-generated Go bindings that hasn\u0027t\n  //   been updated with the UnknownValue field yet.\n  // * This enables this code to land as a soft transition.\n\nLMK if that clarifies things.",
       "parentUuid": "85c83f98_3fcdde11",
+      "revId": "b1c25faa51194e6324c88b9b399100e7318e3f6e",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "55609410_4cef431c",
+        "filename": "src/syscall/zx/fidl/encoding_new.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 643,
+      "author": {
+        "id": 31168
+      },
+      "writtenOn": "2019-07-23T19:18:53Z",
+      "side": 1,
+      "message": "Ack! thanks, I missed that subtlety.",
+      "parentUuid": "d3e9f981_7e1b6b44",
       "revId": "b1c25faa51194e6324c88b9b399100e7318e3f6e",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
       "unresolved": false
