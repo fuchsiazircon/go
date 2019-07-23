@@ -256,7 +256,7 @@ func nanotime() int64 {
 func time_now() (sec int64, nsec int32, mono int64) {
 	const ZX_CLOCK_UTC = 1
 	var x zx.Time
-	zx.Sys_clock_get_new(ZX_CLOCK_UTC, &x)
+	zx.Sys_clock_get(ZX_CLOCK_UTC, &x)
 	return int64(x / 1e9), int32(x % 1e9), nanotime()
 }
 
