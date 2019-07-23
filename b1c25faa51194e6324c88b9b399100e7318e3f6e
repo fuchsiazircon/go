@@ -1,0 +1,174 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "399cac6d_74f45f11",
+        "filename": "src/syscall/zx/fidl/encoding_new.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 221,
+      "author": {
+        "id": 31168
+      },
+      "writtenOn": "2019-07-23T01:51:24Z",
+      "side": 1,
+      "message": "strictness :\u003d strictness(kind \u003d\u003d strictXunionTag)",
+      "revId": "b1c25faa51194e6324c88b9b399100e7318e3f6e",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "35128d26_d530b4a0",
+        "filename": "src/syscall/zx/fidl/encoding_new.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 262,
+      "author": {
+        "id": 31168
+      },
+      "writtenOn": "2019-07-23T01:51:24Z",
+      "side": 1,
+      "message": "Why not modify this to return (tagKind, strictness, bounds)?",
+      "revId": "b1c25faa51194e6324c88b9b399100e7318e3f6e",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f34dbf0a_09d4a7d0",
+        "filename": "src/syscall/zx/fidl/encoding_new.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 610,
+      "author": {
+        "id": 31168
+      },
+      "writtenOn": "2019-07-23T01:51:24Z",
+      "side": 1,
+      "message": "nit: line break",
+      "revId": "b1c25faa51194e6324c88b9b399100e7318e3f6e",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e5f1e578_ec81c8eb",
+        "filename": "src/syscall/zx/fidl/encoding_new.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 630,
+      "author": {
+        "id": 31168
+      },
+      "writtenOn": "2019-07-23T01:51:24Z",
+      "side": 1,
+      "message": "nit: `if m.strictness {` should work, though maybe `\u003d\u003d isStrict` is clearer :)",
+      "revId": "b1c25faa51194e6324c88b9b399100e7318e3f6e",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ce0aea86_3293a265",
+        "filename": "src/syscall/zx/fidl/encoding_new.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 642,
+      "author": {
+        "id": 31168
+      },
+      "writtenOn": "2019-07-23T01:51:24Z",
+      "side": 1,
+      "message": "If someone defines `unknown_data`, then naming it `UnknownData` will clash. Maybe `I_unknownData` or some other weird name?",
+      "revId": "b1c25faa51194e6324c88b9b399100e7318e3f6e",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "85c83f98_3fcdde11",
+        "filename": "src/syscall/zx/fidl/encoding_new.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 643,
+      "author": {
+        "id": 31168
+      },
+      "writtenOn": "2019-07-23T01:51:24Z",
+      "side": 1,
+      "message": "We should organize the field such that it\u0027s always settable :)",
+      "revId": "b1c25faa51194e6324c88b9b399100e7318e3f6e",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "59221361_2e40e33d",
+        "filename": "src/syscall/zx/fidl/encoding_new.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 661,
+      "author": {
+        "id": 31168
+      },
+      "writtenOn": "2019-07-23T01:51:24Z",
+      "side": 1,
+      "message": "fixing all my typos too!",
+      "revId": "b1c25faa51194e6324c88b9b399100e7318e3f6e",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "3c7b5bf5_80283c13",
+        "filename": "src/syscall/zx/fidl/encoding_new.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 707,
+      "author": {
+        "id": 31168
+      },
+      "writtenOn": "2019-07-23T01:51:24Z",
+      "side": 1,
+      "message": "byteCount?",
+      "revId": "b1c25faa51194e6324c88b9b399100e7318e3f6e",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3b48a3d2_7e06123e",
+        "filename": "src/syscall/zx/fidl/encoding_new.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 708,
+      "author": {
+        "id": 31168
+      },
+      "writtenOn": "2019-07-23T01:51:24Z",
+      "side": 1,
+      "message": "we want to define these as uint32 (not int) to be clearer",
+      "revId": "b1c25faa51194e6324c88b9b399100e7318e3f6e",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "69d7e064_ed87ef8d",
+        "filename": "src/syscall/zx/fidl/encoding_new.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 795,
+      "author": {
+        "id": 31168
+      },
+      "writtenOn": "2019-07-23T01:51:24Z",
+      "side": 1,
+      "message": "we just need to check the size, the buffer could be too small",
+      "revId": "b1c25faa51194e6324c88b9b399100e7318e3f6e",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    }
+  ]
+}
