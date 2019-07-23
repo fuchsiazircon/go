@@ -25,6 +25,31 @@ func (t *Test1Impl) Echo(s *string) (*string, error) {
 	return s, nil
 }
 
+func TestBindingSize(t *testing.T) {
+	_, c, err := zx.NewChannel(0)
+	if err != nil {
+		t.Fatalf("could not create channel: %v", err)
+	}
+	server := Test1Service{}
+	if got := server.Size(); got != 0 {
+		t.Fatalf("got server.Size() = %d, want 0", got)
+	}
+  errFunc := func(error) {}
+  key, err := server.Add(&Test1Impl{}, c, errFunc)
+	if err != nil {
+		t.Fatalf("could not add to server: %v", err)
+	}
+	if got := server.Size(); got != 1 {
+		t.Fatalf("got server.Size() = %d, want 1", got)
+	}
+	if got := server.Remove(key); !got {
+		t.Fatalf("got server.Remove(%v) = %t, want %t", key, got, true)
+	}
+	if got := server.Size(); got != 0 {
+		t.Fatalf("got server.Size() = %d, want 0", got)
+	}
+}
+
 func TestEmptyWriteErrors(t *testing.T) {
 	t.Parallel()
 	chErr := make(chan error)
@@ -50,7 +75,7 @@ func TestEmptyWriteErrors(t *testing.T) {
 
 	server := Test1Service{}
 	if _, err := server.Add(&Test1Impl{}, sh, errFunc); err != nil {
-		t.Fatalf("coudl not add to server: %v", err)
+		t.Fatalf("could not add to server: %v", err)
 	}
 
 	select {
