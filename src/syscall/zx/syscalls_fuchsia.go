@@ -15,10 +15,6 @@ func Sys_clock_get(clock_id uint32, out *Time) Status
 
 //go:noescape
 //go:nosplit
-func Sys_clock_get_new(clock_id uint32, out *Time) Status
-
-//go:noescape
-//go:nosplit
 func Sys_clock_get_monotonic() Time
 
 //go:noescape

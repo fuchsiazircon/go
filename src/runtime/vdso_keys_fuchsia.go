@@ -17,7 +17,6 @@ const (
 
 var vdsoSymbolKeys = []vdsoSymbolKey{
 	{"_zx_clock_get", 0x3fb5d7c0, &vdso_zx_clock_get},
-	{"_zx_clock_get_new", 0x5291b129, &vdso_zx_clock_get_new},
 	{"_zx_clock_get_monotonic", 0xb00e6115, &vdso_zx_clock_get_monotonic},
 	{"_zx_nanosleep", 0xe9d6145a, &vdso_zx_nanosleep},
 	{"_zx_ticks_get", 0xaeb30a32, &vdso_zx_ticks_get},
@@ -155,7 +154,6 @@ var vdsoSymbolKeys = []vdsoSymbolKey{
 }
 
 //go:cgo_import_dynamic vdso_zx_clock_get _zx_clock_get
-//go:cgo_import_dynamic vdso_zx_clock_get_new _zx_clock_get_new
 //go:cgo_import_dynamic vdso_zx_clock_get_monotonic _zx_clock_get_monotonic
 //go:cgo_import_dynamic vdso_zx_nanosleep _zx_nanosleep
 //go:cgo_import_dynamic vdso_zx_ticks_get _zx_ticks_get
@@ -292,7 +290,6 @@ var vdsoSymbolKeys = []vdsoSymbolKey{
 //go:cgo_import_dynamic vdso_zx_pager_supply_pages _zx_pager_supply_pages
 
 //go:linkname vdso_zx_clock_get vdso_zx_clock_get
-//go:linkname vdso_zx_clock_get_new vdso_zx_clock_get_new
 //go:linkname vdso_zx_clock_get_monotonic vdso_zx_clock_get_monotonic
 //go:linkname vdso_zx_nanosleep vdso_zx_nanosleep
 //go:linkname vdso_zx_ticks_get vdso_zx_ticks_get
@@ -431,10 +428,6 @@ var vdsoSymbolKeys = []vdsoSymbolKey{
 //go:noescape
 //go:nosplit
 func vdsoCall_zx_clock_get(clock_id uint32, out unsafe.Pointer) int32
-
-//go:noescape
-//go:nosplit
-func vdsoCall_zx_clock_get_new(clock_id uint32, out unsafe.Pointer) int32
 
 //go:noescape
 //go:nosplit
@@ -974,7 +967,6 @@ func vdsoCall_zx_pager_supply_pages(pager uint32, pager_vmo uint32, offset uint6
 
 var (
 	vdso_zx_clock_get                           uintptr
-	vdso_zx_clock_get_new                       uintptr
 	vdso_zx_clock_get_monotonic                 uintptr
 	vdso_zx_nanosleep                           uintptr
 	vdso_zx_ticks_get                           uintptr

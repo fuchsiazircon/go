@@ -10,10 +10,6 @@
 TEXT ·Sys_clock_get(SB),NOSPLIT,$0
 	JMP runtime·vdsoCall_zx_clock_get(SB)
 
-// func Sys_clock_get_new(clock_id uint32, out *Time) Status
-TEXT ·Sys_clock_get_new(SB),NOSPLIT,$0
-	JMP runtime·vdsoCall_zx_clock_get_new(SB)
-
 // func Sys_clock_get_monotonic() Time
 TEXT ·Sys_clock_get_monotonic(SB),NOSPLIT,$0
 	JMP runtime·vdsoCall_zx_clock_get_monotonic(SB)
