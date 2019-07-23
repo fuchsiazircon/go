@@ -253,6 +253,13 @@ func (b *BindingSet) Add(s Stub, c zx.Channel, onError func(error)) (BindingKey,
 	return key, nil
 }
 
+// Size returns the number of BindingKeys in the BindingSet.
+func (b *BindingSet) Size() int {
+	b.mu.Lock()
+	defer b.mu.Unlock()
+	return len(b.bindings)
+}
+
 // BindingKeys returns a copy slice of all the BindingKeys in the BindingSet.
 func (b *BindingSet) BindingKeys() []BindingKey {
 	b.mu.Lock()
