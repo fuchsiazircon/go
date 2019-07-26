@@ -16,12 +16,34 @@ import (
 	"syscall/zx/fidl"
 )
 
-func makeDefault(msg fidl.Message) fidl.Message {
-	typ := reflect.TypeOf(msg)
-	if typ.Kind() != reflect.Ptr && typ.Elem().Kind() != reflect.Struct {
-		panic(fmt.Sprintf("expecting *struct, actual %T", msg))
+type fidlErrorCode int
+
+const (
+	fidlStringTooLong fidlErrorCode = iota
+	fidlNonNullableTypeWithNullValue
+)
+
+func makeDefault(typ reflect.Type) fidl.Message {
+	if typ.Kind() != reflect.Ptr || typ.Elem().Kind() != reflect.Struct {
+		panic(fmt.Sprintf("expecting *struct, actual %v", typ))
 	}
 	return reflect.New(typ.Elem()).Interface().(fidl.Message)
+}
+
+func encode(input fidl.Message) ([]byte, []zx.Handle, error) {
+	var respb [zx.ChannelMaxMessageBytes]byte
+	var resph [zx.ChannelMaxMessageHandles]zx.Handle
+	nb, nh, err := fidl.Marshal(input, respb[:], resph[:])
+	if err != nil {
+		return nil, nil, err
+	}
+	return respb[:nb], resph[:nh], nil
+}
+
+func decode(typ reflect.Type, b []byte, h []zx.Handle) (nb int, nh int, msg fidl.Message, err error) {
+	msg = makeDefault(typ)
+	nb, nh, err = fidl.Unmarshal(b, h, msg)
+	return
 }
 
 // successCase represents a golden test for a success case, where encoding
@@ -33,48 +55,109 @@ type successCase struct {
 	handles []zx.Handle
 }
 
-func (ex successCase) check(t *testing.T) {
-	t.Run(ex.name, func(t *testing.T) {
-		defer func() {
-			// When running tests on device, this bubbles up the error on the
-			// console launching the tests, rather than having to look at the
-			// device's kernel logs.
-			if r := recover(); r != nil {
-				t.Fatalf("panic: %s", r)
-				panic(r)
-			}
-		}()
-		var respb [zx.ChannelMaxMessageBytes]byte
-		var resph [zx.ChannelMaxMessageHandles]zx.Handle
-		nb, nh, err := fidl.Marshal(ex.input, respb[:], resph[:])
+func (ex successCase) checkEncode(t *testing.T) {
+	t.Run("encode", func(t *testing.T) {
+		defer handlePanic(t)
+		b, h, err := encode(ex.input)
 		if err != nil {
-			t.Fatal(err)
+			t.Fatalf("failed: %s", err)
 		}
-		if !bytes.Equal(ex.bytes, respb[:nb]) {
-			t.Fatalf("expected %x, got %x", ex.bytes, respb[:nb])
+		if !bytes.Equal(ex.bytes, b) {
+			t.Fatalf("expected %x, got %x", ex.bytes, b)
 		}
 		if len(ex.handles) == 0 {
-			if nh != 0 {
-				t.Fatalf("no handles expected, got %d", nh)
+			if len(h) != 0 {
+				t.Fatalf("no handles expected, got %d", len(h))
 			}
 		} else {
-			if !reflect.DeepEqual(ex.handles, resph[:nh]) {
-				t.Fatalf("expected %v, got %v", ex.handles, resph[:nh])
+			if !reflect.DeepEqual(ex.handles, h) {
+				t.Fatalf("expected %v, got %v", ex.handles, h)
 			}
 		}
-		output := makeDefault(ex.input)
-		nbActual, nhActual, err := fidl.Unmarshal(respb[:nb], resph[:nh], output)
+	})
+}
+
+func (ex successCase) checkDecode(t *testing.T) {
+	t.Run("decode", func(t *testing.T) {
+		defer handlePanic(t)
+		nbActual, nhActual, output, err := decode(reflect.TypeOf(ex.input), ex.bytes, ex.handles)
 		if err != nil {
-			t.Fatalf("unmarshal: failed: %s", err)
+			t.Fatalf("failed: %s", err)
 		}
 		if !reflect.DeepEqual(ex.input, output) {
-			t.Fatalf("unmarshal: expected: %v, got: %v", ex.input, output)
+			t.Fatalf("expected: %v, got: %v", ex.input, output)
 		}
-		if nb != nbActual {
-			t.Fatalf("unmarshal: num bytes, expected: %d, got: %d", nb, nbActual)
+		if len(ex.bytes) != nbActual {
+			t.Fatalf("num bytes, expected: %d, got: %d", len(ex.bytes), nbActual)
 		}
-		if nh != nhActual {
-			t.Fatalf("unmarshal: num handles, expected: %d, got: %d", nh, nhActual)
+		if len(ex.handles) != nhActual {
+			t.Fatalf("num handles, expected: %d, got: %d", len(ex.handles), nhActual)
 		}
 	})
+}
+
+func (ex successCase) check(t *testing.T) {
+	t.Run(ex.name, func(t *testing.T) {
+		ex.checkEncode(t)
+		ex.checkDecode(t)
+	})
+}
+
+// TODO(FIDL-625) Support handles.
+type encodeFailureCase struct {
+	name  string
+	input fidl.Message
+	code  fidl.ErrorCode
+}
+
+func (ex encodeFailureCase) check(t *testing.T) {
+	t.Run(ex.name, func(t *testing.T) {
+		defer handlePanic(t)
+		_, _, err := encode(ex.input)
+		if err == nil {
+			t.Fatalf("encoding failure expected, but no errors were found")
+		}
+		fidlError, ok := err.(fidl.ValidationError)
+		if !ok {
+			t.Fatalf("wrong error type: got %T, want fidl.ValidationError", err)
+		}
+		if fidlError.Code() != ex.code {
+			t.Fatalf("wrong error code: got %s, want %s", fidlError.Code().String(), ex.code.String())
+		}
+	})
+}
+
+// TODO(FIDL-625) Support handles.
+type decodeFailureCase struct {
+	name    string
+	valType reflect.Type
+	bytes   []byte
+	code    fidl.ErrorCode
+}
+
+func (ex decodeFailureCase) check(t *testing.T) {
+	t.Run(ex.name, func(t *testing.T) {
+		defer handlePanic(t)
+		_, _, _, err := decode(ex.valType, ex.bytes, nil)
+		if err == nil {
+			t.Fatalf("decoding failure expected, but no errors were found")
+		}
+		fidlError, ok := err.(fidl.ValidationError)
+		if !ok {
+			t.Fatalf("wrong error type: got %T, want fidl.ValidationError", err)
+		}
+		if fidlError.Code() != ex.code {
+			t.Fatalf("wrong error code: got %s, want %s", fidlError.Code().String(), ex.code.String())
+		}
+	})
+}
+
+func handlePanic(t *testing.T) {
+	// When running tests on device, this bubbles up the error on the
+	// console launching the tests, rather than having to look at the
+	// device's kernel logs.
+	if r := recover(); r != nil {
+		t.Fatalf("panic: %s", r)
+		panic(r)
+	}
 }
