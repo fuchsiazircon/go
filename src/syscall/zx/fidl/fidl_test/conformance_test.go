@@ -10,8 +10,10 @@
 package fidl_test
 
 import (
+	"reflect"
 	"testing"
 
+	"syscall/zx/fidl"
 	"syscall/zx/fidl/conformance"
 )
 
@@ -509,6 +511,32 @@ func TestAllSuccessCases(t *testing.T) {
 				0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00,
 				0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00,
 			},
+		}.check(t)
+	}
+}
+
+func TestAllEncodeFailureCases(t *testing.T) {
+	{
+		encodeFailureCase{
+			name: "StringExceedsLimit",
+			input: &conformance.Length2StringWrapper{
+				Length2String: "abc",
+			},
+			code: fidl.ErrStringTooLong,
+		}.check(t)
+	}
+}
+
+func TestAllDecodeFailureCases(t *testing.T) {
+	{
+		decodeFailureCase{
+			name:    "NonEmptyStringWithNullPtrBody",
+			valType: reflect.TypeOf((*conformance.StringWrapper)(nil)),
+			bytes: []byte{
+				0x03, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, // length of string data
+				0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, // invalid null pointer to content
+			},
+			code: fidl.ErrUnexpectedNullRef,
 		}.check(t)
 	}
 }
