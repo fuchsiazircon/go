@@ -482,7 +482,7 @@ func check(t *testing.T, input Message, expectSize int) {
 	if nb != expectSize {
 		t.Fatalf("marshal: expected size %d but got %d: %v", expectSize, nb, respb[:nb])
 	}
-	output := makeDefault(input)
+	output := makeDefault(reflect.TypeOf(input))
 	nbActual, nhActual, err := Unmarshal(respb[:nb], resph[:nh], output)
 	if err != nil {
 		t.Fatalf("unmarshal: failed: %s", err)
@@ -699,7 +699,7 @@ func TestTableCompatibilityWithXY(t *testing.T) {
 		&TestNewerSimpleTable{Table: nst},
 	}
 	for _, expected := range cases {
-		output := makeDefault(expected)
+		output := makeDefault(reflect.TypeOf(expected))
 		if _, _, err := Unmarshal(simpleTableWithXY, nil, output); err != nil {
 			t.Fatalf("unmarshal: failed: %s", err)
 		}
@@ -721,7 +721,7 @@ func TestTableCompatibilityWithY(t *testing.T) {
 		&TestNewerSimpleTable{Table: nst},
 	}
 	for _, expected := range cases {
-		output := makeDefault(expected)
+		output := makeDefault(reflect.TypeOf(expected))
 		_, _, err := Unmarshal(simpleTableWithY, nil, output)
 		if err != nil {
 			t.Fatalf("unmarshal: failed: %s", err)
@@ -844,7 +844,7 @@ func benchmarkUnmarshal(b *testing.B, ex example) {
 		if err != nil {
 			b.Fail()
 		}
-		output := makeDefault(ex.input)
+		output := makeDefault(reflect.TypeOf(ex.input))
 		b.StartTimer()
 		for n := 0; n < b.N; n++ {
 			if _, _, err := Unmarshal(respb[:nb], resph[:nh], output); err != nil {
