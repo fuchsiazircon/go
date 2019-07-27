@@ -52,7 +52,7 @@ if (current_toolchain == target_toolchain) {
     tool = "makefuchsia"
     args = [
       "-bootstrap-goroot",
-      rebase_path("//buildtools/${host_platform}/go"),
+      rebase_path("//prebuilt/third_party/go/${host_platform}"),
       "-gocache",
       gocache_dir,
       "-goroot",
