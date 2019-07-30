@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "49cd3df1_800860a8",
+        "filename": "src/syscall/zx/fidl/fidl_test/testutil_test.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 5100
+      },
+      "writtenOn": "2019-07-30T15:46:21Z",
+      "side": 1,
+      "message": "Good catch - I added this before seeing error code",
+      "parentUuid": "d721e421_7c8e3e5f",
+      "revId": "b6a19d8d6a0f0d3b76b977ae2074a196154d4527",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "2ad868ba_311af254",
         "filename": "src/syscall/zx/fidl/fidl_test/testutil_test.go",
         "patchSetId": 3
@@ -33,6 +51,24 @@
       "revId": "b6a19d8d6a0f0d3b76b977ae2074a196154d4527",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d2091a33_f1b590bd",
+        "filename": "src/syscall/zx/fidl/fidl_test/testutil_test.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 33,
+      "author": {
+        "id": 5100
+      },
+      "writtenOn": "2019-07-30T15:46:21Z",
+      "side": 1,
+      "message": "Added a comment. Also, it seems like testing correct use of the buffers could potentially be done separately from the conformance tests? It seems like it could get complicated to diagnose if there was a bug and the conformance test was the only test with coverage on it.",
+      "parentUuid": "2ad868ba_311af254",
+      "revId": "b6a19d8d6a0f0d3b76b977ae2074a196154d4527",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
     },
     {
       "key": {
@@ -53,6 +89,24 @@
     },
     {
       "key": {
+        "uuid": "7c5565bf_4da4988b",
+        "filename": "src/syscall/zx/fidl/fidl_test/testutil_test.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 43,
+      "author": {
+        "id": 5100
+      },
+      "writtenOn": "2019-07-30T15:46:21Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f0d025dd_3fce9bf3",
+      "revId": "b6a19d8d6a0f0d3b76b977ae2074a196154d4527",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "9fcccdd0_80103781",
         "filename": "src/syscall/zx/fidl/fidl_test/testutil_test.go",
         "patchSetId": 3
@@ -67,6 +121,24 @@
       "revId": "b6a19d8d6a0f0d3b76b977ae2074a196154d4527",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "81e90063_42575361",
+        "filename": "src/syscall/zx/fidl/fidl_test/testutil_test.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 118,
+      "author": {
+        "id": 5100
+      },
+      "writtenOn": "2019-07-30T15:46:21Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "9fcccdd0_80103781",
+      "revId": "b6a19d8d6a0f0d3b76b977ae2074a196154d4527",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
     },
     {
       "key": {
@@ -87,6 +159,24 @@
     },
     {
       "key": {
+        "uuid": "a5bba5fe_d2cb28d4",
+        "filename": "src/syscall/zx/fidl/fidl_test/testutil_test.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 120,
+      "author": {
+        "id": 5100
+      },
+      "writtenOn": "2019-07-30T15:46:21Z",
+      "side": 1,
+      "message": "ok started a doc to take notes",
+      "parentUuid": "1132fdbd_d5fc706f",
+      "revId": "b6a19d8d6a0f0d3b76b977ae2074a196154d4527",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "f9bea560_80358d74",
         "filename": "src/syscall/zx/fidl/fidl_test/testutil_test.go",
         "patchSetId": 3
@@ -101,6 +191,24 @@
       "revId": "b6a19d8d6a0f0d3b76b977ae2074a196154d4527",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f0091f2b_df6970df",
+        "filename": "src/syscall/zx/fidl/fidl_test/testutil_test.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 133,
+      "author": {
+        "id": 5100
+      },
+      "writtenOn": "2019-07-30T15:46:21Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f9bea560_80358d74",
+      "revId": "b6a19d8d6a0f0d3b76b977ae2074a196154d4527",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
     }
   ]
 }
