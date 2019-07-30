@@ -1,0 +1,106 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "d721e421_7c8e3e5f",
+        "filename": "src/syscall/zx/fidl/fidl_test/testutil_test.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 31168
+      },
+      "writtenOn": "2019-07-30T14:18:35Z",
+      "side": 1,
+      "message": "Where is this type used?\n\nYou refer to fidl.ErrorCode which is the right approach, since we want error codes to be exported.",
+      "revId": "b6a19d8d6a0f0d3b76b977ae2074a196154d4527",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2ad868ba_311af254",
+        "filename": "src/syscall/zx/fidl/fidl_test/testutil_test.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 33,
+      "author": {
+        "id": 31168
+      },
+      "writtenOn": "2019-07-30T14:18:35Z",
+      "side": 1,
+      "message": "This approach makes me nervous: the API of encode is subtlety different than that of fidl.Marshal.\n\nHere, the returned slices are views on the underlying buffer of exactly the encoded bytes/handles.\n\nHowever, fidl.Marshal works positionally, and uses the provided buffers to encode, and returns the sizes of bytes and handles encoded such that the caller can calculate the offset where encoding ended. This is done to allow repeated encoding in the same target buffer, similar to an io.Write style API.\n\nDescribing this difference, and explaining that we rely on the invariant that the returned slices carry the exact encoded sizes would be important.",
+      "revId": "b6a19d8d6a0f0d3b76b977ae2074a196154d4527",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f0d025dd_3fce9bf3",
+        "filename": "src/syscall/zx/fidl/fidl_test/testutil_test.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 43,
+      "author": {
+        "id": 31168
+      },
+      "writtenOn": "2019-07-30T14:18:35Z",
+      "side": 1,
+      "message": "I\u0027ve encouraged all to avoid named returns: my experience is that it\u0027s rarely worth it, because the scope of the named return variables is too large, and it leads to erroneous code easily when refactored / evolved.",
+      "revId": "b6a19d8d6a0f0d3b76b977ae2074a196154d4527",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9fcccdd0_80103781",
+        "filename": "src/syscall/zx/fidl/fidl_test/testutil_test.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 118,
+      "author": {
+        "id": 31168
+      },
+      "writtenOn": "2019-07-30T14:18:35Z",
+      "side": 1,
+      "message": "include the expected error here?",
+      "revId": "b6a19d8d6a0f0d3b76b977ae2074a196154d4527",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1132fdbd_d5fc706f",
+        "filename": "src/syscall/zx/fidl/fidl_test/testutil_test.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 120,
+      "author": {
+        "id": 31168
+      },
+      "writtenOn": "2019-07-30T14:18:35Z",
+      "side": 1,
+      "message": "Side-note: we need to consider renaming this to fidl.Error\n\nEven in systems which have myriad of errors (e.g. MySQL), drivers typically only expose a single error type (e.g. https://github.com/go-sql-driver/mysql/blob/master/errors.go#L57)\n\nCan you start an \"Intent to Implement: FIDL Errors\" doc so we can start tracking all the changes we need to make? It goes beyond what can be discussed on a CL-by-CL basis.",
+      "revId": "b6a19d8d6a0f0d3b76b977ae2074a196154d4527",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f9bea560_80358d74",
+        "filename": "src/syscall/zx/fidl/fidl_test/testutil_test.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 133,
+      "author": {
+        "id": 31168
+      },
+      "writtenOn": "2019-07-30T14:18:35Z",
+      "side": 1,
+      "message": "nit: valTyp (no e) so that lowercase places are consistent, e.g. typ",
+      "revId": "b6a19d8d6a0f0d3b76b977ae2074a196154d4527",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    }
+  ]
+}
