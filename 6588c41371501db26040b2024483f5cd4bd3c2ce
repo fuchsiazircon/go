@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "579002b0_b178dbfb",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 37,
+      "author": {
+        "id": 5100
+      },
+      "writtenOn": "2019-07-30T13:17:51Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "8f3f6bfd_2e96c4ee",
+      "revId": "6588c41371501db26040b2024483f5cd4bd3c2ce",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "63dcca34_2c4ef9a8",
         "filename": "src/syscall/zx/fidl/fidl_test/testutil_test.go",
         "patchSetId": 2
@@ -33,6 +51,24 @@
       "revId": "6588c41371501db26040b2024483f5cd4bd3c2ce",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "593c806a_f5f5b781",
+        "filename": "src/syscall/zx/fidl/fidl_test/testutil_test.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 63,
+      "author": {
+        "id": 5100
+      },
+      "writtenOn": "2019-07-30T13:17:51Z",
+      "side": 1,
+      "message": "Thanks - it did not occur to me that you could call a function defined elsewhere",
+      "parentUuid": "63dcca34_2c4ef9a8",
+      "revId": "6588c41371501db26040b2024483f5cd4bd3c2ce",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
     }
   ]
 }
