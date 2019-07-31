@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "08560a70_76eb4d8a",
+        "filename": "meta/go_port_test.cmx",
+        "patchSetId": 19
+      },
+      "lineNbr": 6,
+      "author": {
+        "id": 5050
+      },
+      "writtenOn": "2019-07-31T07:40:18Z",
+      "side": 1,
+      "message": "tab",
+      "range": {
+        "startLine": 6,
+        "startChar": 0,
+        "endLine": 6,
+        "endChar": 5
+      },
+      "revId": "5e28d2b543405d2563f03d00734b8a7966a19f52",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    }
+  ]
+}
