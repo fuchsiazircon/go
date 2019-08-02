@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "6a2aa0b6_080aae0f",
+        "filename": "src/syscall/zx/fidl/bindings.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 256,
+      "author": {
+        "id": 30935
+      },
+      "writtenOn": "2019-08-02T15:41:25Z",
+      "side": 1,
+      "message": "oh, this needs a doc comment.",
+      "range": {
+        "startLine": 256,
+        "startChar": 21,
+        "endLine": 256,
+        "endChar": 25
+      },
+      "revId": "2deb3607215fb5d21b6d1f9af3ee0173c3354433",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d729b72c_77f306c7",
+        "filename": "src/syscall/zx/fidl/fidl_test/bindings_test.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 39,
+      "author": {
+        "id": 30935
+      },
+      "writtenOn": "2019-08-02T15:41:25Z",
+      "side": 1,
+      "message": "fmt these numbers in, like you do with \"true\"? i count 3 instances",
+      "range": {
+        "startLine": 39,
+        "startChar": 41,
+        "endLine": 39,
+        "endChar": 42
+      },
+      "revId": "2deb3607215fb5d21b6d1f9af3ee0173c3354433",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a9ef07ac_ddebe98d",
+        "filename": "src/syscall/zx/fidl/fidl_test/bindings_test.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 43,
+      "author": {
+        "id": 30935
+      },
+      "writtenOn": "2019-08-02T15:41:25Z",
+      "side": 1,
+      "message": "%s",
+      "range": {
+        "startLine": 43,
+        "startChar": 38,
+        "endLine": 43,
+        "endChar": 39
+      },
+      "revId": "2deb3607215fb5d21b6d1f9af3ee0173c3354433",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    }
+  ]
+}
