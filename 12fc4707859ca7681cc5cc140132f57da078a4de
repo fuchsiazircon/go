@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "ace1b7bd_bd6c8189",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 23851
+      },
+      "writtenOn": "2019-08-06T17:37:23Z",
+      "side": 1,
+      "message": "Replace URL with https://fuchsia-review.googlesource.com/c/fuchsia/+/308485",
+      "revId": "12fc4707859ca7681cc5cc140132f57da078a4de",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    }
+  ]
+}
