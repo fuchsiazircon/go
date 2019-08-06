@@ -4,7 +4,6 @@
             "system-services": [
                 "fuchsia.net.Connectivity",
                 "fuchsia.net.NameLookup",
-                "fuchsia.net.SocketProvider",
                 "fuchsia.net.stack.Stack",
                 "fuchsia.netstack.Netstack",
                 "fuchsia.posix.socket.Provider"
@@ -21,7 +20,6 @@
         ],
         "services": [
             "fuchsia.net.NameLookup",
-            "fuchsia.net.SocketProvider",
             "fuchsia.posix.socket.Provider"
         ]
     }
