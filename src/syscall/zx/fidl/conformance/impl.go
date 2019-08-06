@@ -242,6 +242,47 @@ func (msg *StructOfTableWithStringAndVector) Marshaler() _bindings.Marshaler {
 	return _mStructOfTableWithStringAndVector
 }
 
+type StructWithInt struct {
+	_ struct{} `fidl2:"s,4,4"`
+	X int32
+}
+
+var _mStructWithInt = _bindings.CreateLazyMarshaler(StructWithInt{})
+
+func (msg *StructWithInt) Marshaler() _bindings.Marshaler {
+	return _mStructWithInt
+}
+
+type StructWithArrays struct {
+	_         struct{} `fidl2:"s,72,8"`
+	ArrEmpty  [0]int32
+	ArrInt    [2]int32
+	ArrString [2]string
+	ArrStruct [2]StructWithInt
+	ArrArrInt [2][3]int32
+}
+
+var _mStructWithArrays = _bindings.CreateLazyMarshaler(StructWithArrays{})
+
+func (msg *StructWithArrays) Marshaler() _bindings.Marshaler {
+	return _mStructWithArrays
+}
+
+type StructWithVectors struct {
+	_         struct{} `fidl2:"s,80,8"`
+	VecEmpty  []int32
+	VecInt    []int32
+	VecString []string
+	VecStruct []StructWithInt
+	VecVecInt [][]int32
+}
+
+var _mStructWithVectors = _bindings.CreateLazyMarshaler(StructWithVectors{})
+
+func (msg *StructWithVectors) Marshaler() _bindings.Marshaler {
+	return _mStructWithVectors
+}
+
 type SimpleUnionTag uint32
 
 const (
