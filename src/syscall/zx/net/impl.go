@@ -639,136 +639,136 @@ type ControlStub struct {
 	Impl Control
 }
 
-func (s_ *ControlStub) Dispatch(ordinal_ uint64, data_ []byte, handles_ []_zx.Handle) (_bindings.Message, error) {
+func (s_ *ControlStub) DispatchImpl(ordinal_ uint64, data_ []byte, handles_ []_zx.Handle) (_bindings.Message, bool, error) {
 	switch ordinal_ {
 	case ControlCloneOrdinal:
 		in_ := controlCloneRequest{}
 		if _, _, err_ := _bindings.Unmarshal(data_, handles_, &in_); err_ != nil {
-			return nil, err_
+			return nil, false, err_
 		}
 		err_ := s_.Impl.Clone(in_.Flags, in_.Object)
-		return nil, err_
+		return nil, false, err_
 	case ControlCloseOrdinal:
 		s, err_ := s_.Impl.Close()
 		out_ := controlCloseResponse{}
 		out_.S = s
-		return &out_, err_
+		return &out_, true, err_
 	case ControlDescribeOrdinal:
 		info, err_ := s_.Impl.Describe()
 		out_ := controlDescribeResponse{}
 		out_.Info = info
-		return &out_, err_
+		return &out_, true, err_
 	case ControlSyncOrdinal:
 		s, err_ := s_.Impl.Sync()
 		out_ := controlSyncResponse{}
 		out_.S = s
-		return &out_, err_
+		return &out_, true, err_
 	case ControlGetAttrOrdinal:
 		s, attributes, err_ := s_.Impl.GetAttr()
 		out_ := controlGetAttrResponse{}
 		out_.S = s
 		out_.Attributes = attributes
-		return &out_, err_
+		return &out_, true, err_
 	case ControlSetAttrOrdinal:
 		in_ := controlSetAttrRequest{}
 		if _, _, err_ := _bindings.Unmarshal(data_, handles_, &in_); err_ != nil {
-			return nil, err_
+			return nil, false, err_
 		}
 		s, err_ := s_.Impl.SetAttr(in_.Flags, in_.Attributes)
 		out_ := controlSetAttrResponse{}
 		out_.S = s
-		return &out_, err_
+		return &out_, true, err_
 	case ControlIoctlOrdinal:
 		in_ := controlIoctlRequest{}
 		if _, _, err_ := _bindings.Unmarshal(data_, handles_, &in_); err_ != nil {
-			return nil, err_
+			return nil, false, err_
 		}
 		s, handles, out, err_ := s_.Impl.Ioctl(in_.Opcode, in_.MaxOut, in_.Handles, in_.In)
 		out_ := controlIoctlResponse{}
 		out_.S = s
 		out_.Handles = handles
 		out_.Out = out
-		return &out_, err_
+		return &out_, true, err_
 	case ControlBindOrdinal:
 		in_ := controlBindRequest{}
 		if _, _, err_ := _bindings.Unmarshal(data_, handles_, &in_); err_ != nil {
-			return nil, err_
+			return nil, false, err_
 		}
 		code, err_ := s_.Impl.Bind(in_.Addr)
 		out_ := controlBindResponse{}
 		out_.Code = code
-		return &out_, err_
+		return &out_, true, err_
 	case ControlConnectOrdinal:
 		in_ := controlConnectRequest{}
 		if _, _, err_ := _bindings.Unmarshal(data_, handles_, &in_); err_ != nil {
-			return nil, err_
+			return nil, false, err_
 		}
 		code, err_ := s_.Impl.Connect(in_.Addr)
 		out_ := controlConnectResponse{}
 		out_.Code = code
-		return &out_, err_
+		return &out_, true, err_
 	case ControlListenOrdinal:
 		in_ := controlListenRequest{}
 		if _, _, err_ := _bindings.Unmarshal(data_, handles_, &in_); err_ != nil {
-			return nil, err_
+			return nil, false, err_
 		}
 		code, err_ := s_.Impl.Listen(in_.Backlog)
 		out_ := controlListenResponse{}
 		out_.Code = code
-		return &out_, err_
+		return &out_, true, err_
 	case ControlAcceptOrdinal:
 		in_ := controlAcceptRequest{}
 		if _, _, err_ := _bindings.Unmarshal(data_, handles_, &in_); err_ != nil {
-			return nil, err_
+			return nil, false, err_
 		}
 		code, s, err_ := s_.Impl.Accept(in_.Flags)
 		out_ := controlAcceptResponse{}
 		out_.Code = code
 		out_.S = s
-		return &out_, err_
+		return &out_, true, err_
 	case ControlGetSockNameOrdinal:
 		code, addr, err_ := s_.Impl.GetSockName()
 		out_ := controlGetSockNameResponse{}
 		out_.Code = code
 		out_.Addr = addr
-		return &out_, err_
+		return &out_, true, err_
 	case ControlGetPeerNameOrdinal:
 		code, addr, err_ := s_.Impl.GetPeerName()
 		out_ := controlGetPeerNameResponse{}
 		out_.Code = code
 		out_.Addr = addr
-		return &out_, err_
+		return &out_, true, err_
 	case ControlSetSockOptOrdinal:
 		in_ := controlSetSockOptRequest{}
 		if _, _, err_ := _bindings.Unmarshal(data_, handles_, &in_); err_ != nil {
-			return nil, err_
+			return nil, false, err_
 		}
 		code, err_ := s_.Impl.SetSockOpt(in_.Level, in_.Optname, in_.Optval)
 		out_ := controlSetSockOptResponse{}
 		out_.Code = code
-		return &out_, err_
+		return &out_, true, err_
 	case ControlGetSockOptOrdinal:
 		in_ := controlGetSockOptRequest{}
 		if _, _, err_ := _bindings.Unmarshal(data_, handles_, &in_); err_ != nil {
-			return nil, err_
+			return nil, false, err_
 		}
 		code, optval, err_ := s_.Impl.GetSockOpt(in_.Level, in_.Optname)
 		out_ := controlGetSockOptResponse{}
 		out_.Code = code
 		out_.Optval = optval
-		return &out_, err_
+		return &out_, true, err_
 	case ControlIoctlPosixOrdinal:
 		in_ := controlIoctlPosixRequest{}
 		if _, _, err_ := _bindings.Unmarshal(data_, handles_, &in_); err_ != nil {
-			return nil, err_
+			return nil, false, err_
 		}
 		code, out, err_ := s_.Impl.IoctlPosix(in_.Req, in_.In)
 		out_ := controlIoctlPosixResponse{}
 		out_.Code = code
 		out_.Out = out
-		return &out_, err_
+		return &out_, true, err_
 	}
-	return nil, _bindings.ErrUnknownOrdinal
+	return nil, false, _bindings.ErrUnknownOrdinal
 }
 
 type ControlService struct {
@@ -869,20 +869,20 @@ type ProviderStub struct {
 	Impl Provider
 }
 
-func (s_ *ProviderStub) Dispatch(ordinal_ uint64, data_ []byte, handles_ []_zx.Handle) (_bindings.Message, error) {
+func (s_ *ProviderStub) DispatchImpl(ordinal_ uint64, data_ []byte, handles_ []_zx.Handle) (_bindings.Message, bool, error) {
 	switch ordinal_ {
 	case ProviderSocketOrdinal:
 		in_ := providerSocketRequest{}
 		if _, _, err_ := _bindings.Unmarshal(data_, handles_, &in_); err_ != nil {
-			return nil, err_
+			return nil, false, err_
 		}
 		code, s, err_ := s_.Impl.Socket(in_.Domain, in_.Type, in_.Protocol)
 		out_ := providerSocketResponse{}
 		out_.Code = code
 		out_.S = s
-		return &out_, err_
+		return &out_, true, err_
 	}
-	return nil, _bindings.ErrUnknownOrdinal
+	return nil, false, _bindings.ErrUnknownOrdinal
 }
 
 type ProviderService struct {
