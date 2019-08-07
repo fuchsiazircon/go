@@ -412,6 +412,12 @@ type Marshaler interface {
 	unmarshal(in *decoder, v reflect.Value) error
 }
 
+type EmptyMessage struct {}
+
+func (EmptyMessage) Marshaler() Marshaler {
+	return nil
+}
+
 // Assert various encoders implement the Marshaler interface.
 var _ = []Marshaler{
 	mStruct{},
