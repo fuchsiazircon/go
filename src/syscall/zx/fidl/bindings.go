@@ -166,6 +166,10 @@ func (b *Binding) dispatch() (shouldWait bool, err error) {
 	if p == nil {
 		return false, nil
 	}
+	// We should respond without body.
+	if p == (EmptyMessage{}) {
+		p = nil
+	}
 	cnb, cnh, err := MarshalHeaderThenMessage(&header, p, respb, resph)
 	if err != nil {
 		return false, err
