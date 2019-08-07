@@ -25,6 +25,14 @@ func (t *Test1Impl) Echo(s *string) (*string, error) {
 	return s, nil
 }
 
+func (t *Test1Impl) NoResponse() error {
+	return nil
+}
+
+func (t *Test1Impl) EmptyResponse() error {
+	return nil
+}
+
 func TestBindingSize(t *testing.T) {
 	clientEnd, serverEnd, err := zx.NewChannel(0)
 	if err != nil {
@@ -120,6 +128,20 @@ func TestEcho(t *testing.T) {
 		}
 		if *r != str {
 			t.Fatalf("expected %s, got %s", str, *r)
+		}
+	})
+
+	t.Run("NoResponse", func(t *testing.T) {
+		err := client.NoResponse()
+		if err != nil {
+			t.Fatal(err)
+		}
+	})
+
+	t.Run("EmptyResponse", func(t *testing.T) {
+		err := client.EmptyResponse()
+		if err != nil {
+			t.Fatal(err)
 		}
 	})
 

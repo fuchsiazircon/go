@@ -150,7 +150,7 @@ func (b *Binding) dispatch() (shouldWait bool, err error) {
 	if err != nil {
 		return false, err
 	}
-	p, err := b.Stub.Dispatch(header.Ordinal, msg[hnb:], handles)
+	p, shouldRespond, err := b.Stub.DispatchImpl(header.Ordinal, msg[hnb:], handles)
 	switch {
 	case err == ErrUnknownOrdinal:
 		// If we couldn't determine the ordinal, we still own the
@@ -162,8 +162,8 @@ func (b *Binding) dispatch() (shouldWait bool, err error) {
 	case err != nil:
 		return false, err
 	}
-	// Message has no response.
-	if p == nil {
+	// Method has no response.
+	if !shouldRespond {
 		return false, nil
 	}
 	cnb, cnh, err := MarshalHeaderThenMessage(&header, p, respb, resph)

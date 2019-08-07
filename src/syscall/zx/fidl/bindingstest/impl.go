@@ -891,8 +891,10 @@ func (u *NewerSimpleTable) ClearZ() {
 }
 
 const (
-	Test1EchoGenOrdinal     uint64 = 0x4a4939ff00000000
-	Test1SurpriseGenOrdinal uint64 = 0x4bd66e7200000000
+	Test1EchoGenOrdinal          uint64 = 0x4a4939ff00000000
+	Test1NoResponseGenOrdinal    uint64 = 0x7e0c050500000000
+	Test1EmptyResponseGenOrdinal uint64 = 0x648de0d00000000
+	Test1SurpriseGenOrdinal      uint64 = 0x4bd66e7200000000
 )
 
 type test1EchoRequest struct {
@@ -939,6 +941,19 @@ func (p *Test1Interface) Echo(in *string) (*string, error) {
 	return resp_.Out, err
 }
 
+func (p *Test1Interface) NoResponse() error {
+	var req_ _bindings.Message
+	err := ((*_bindings.ChannelProxy)(p)).Send(Test1NoResponseGenOrdinal, req_)
+	return err
+}
+
+func (p *Test1Interface) EmptyResponse() error {
+	var req_ _bindings.Message
+	var resp_ _bindings.Message
+	err := ((*_bindings.ChannelProxy)(p)).Call(Test1EmptyResponseGenOrdinal, req_, resp_)
+	return err
+}
+
 func (p *Test1Interface) ExpectSurprise() (string, error) {
 	resp_ := &test1SurpriseResponse{}
 	err := ((*_bindings.ChannelProxy)(p)).Recv(Test1SurpriseGenOrdinal, resp_)
@@ -947,6 +962,8 @@ func (p *Test1Interface) ExpectSurprise() (string, error) {
 
 type Test1 interface {
 	Echo(in *string) (*string, error)
+	NoResponse() error
+	EmptyResponse() error
 }
 
 type Test1TransitionalBase struct{}
@@ -962,19 +979,25 @@ type Test1Stub struct {
 	Impl Test1
 }
 
-func (s_ *Test1Stub) Dispatch(ordinal_ uint64, data_ []byte, handles_ []_zx.Handle) (_bindings.Message, error) {
+func (s_ *Test1Stub) DispatchImpl(ordinal_ uint64, data_ []byte, handles_ []_zx.Handle) (_bindings.Message, bool, error) {
 	switch ordinal_ {
 	case Test1EchoGenOrdinal:
 		in_ := test1EchoRequest{}
 		if _, _, err_ := _bindings.Unmarshal(data_, handles_, &in_); err_ != nil {
-			return nil, err_
+			return nil, false, err_
 		}
 		out, err_ := s_.Impl.Echo(in_.In)
 		out_ := test1EchoResponse{}
 		out_.Out = out
-		return &out_, err_
+		return &out_, true, err_
+	case Test1NoResponseGenOrdinal:
+		err_ := s_.Impl.NoResponse()
+		return nil, false, err_
+	case Test1EmptyResponseGenOrdinal:
+		err_ := s_.Impl.EmptyResponse()
+		return nil, true, err_
 	}
-	return nil, _bindings.ErrUnknownOrdinal
+	return nil, false, _bindings.ErrUnknownOrdinal
 }
 
 type Test1Service struct {
@@ -1017,10 +1040,10 @@ type EthernetDeviceStub struct {
 	Impl EthernetDevice
 }
 
-func (s_ *EthernetDeviceStub) Dispatch(ordinal_ uint64, data_ []byte, handles_ []_zx.Handle) (_bindings.Message, error) {
+func (s_ *EthernetDeviceStub) DispatchImpl(ordinal_ uint64, data_ []byte, handles_ []_zx.Handle) (_bindings.Message, bool, error) {
 	switch ordinal_ {
 	}
-	return nil, _bindings.ErrUnknownOrdinal
+	return nil, false, _bindings.ErrUnknownOrdinal
 }
 
 type EthernetDeviceService struct {
