@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "6539177f_49291c9c",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 23851
+      },
+      "writtenOn": "2019-08-08T18:52:22Z",
+      "side": 1,
+      "message": "Did you run the new GO conformance tests too? :) If so, let\u0027s add a Test line about it.",
+      "revId": "692d5f35255ed7db4b596a7af018a58dbcf89905",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    }
+  ]
+}
