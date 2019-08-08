@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "5d026832_13ca728a",
+        "filename": "src/syscall/zx/fidl/bindings.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 170,
+      "author": {
+        "id": 5010
+      },
+      "writtenOn": "2019-08-08T22:58:00Z",
+      "side": 1,
+      "message": "According to The Go language spec (https://golang.org/ref/spec#Comparison_operators),\n\"The equality operators \u003d\u003d and !\u003d apply to operands that are comparable.\"\n\"Interface values are comparable. Two interface values are equal if they have identical dynamic types and equal dynamic values or if both have value nil.\"\n\nBut maybe type assertion is more idiomatic Go. PTAL.",
+      "parentUuid": "f8b6ff38_470f2e84",
+      "range": {
+        "startLine": 170,
+        "startChar": 4,
+        "endLine": 170,
+        "endChar": 5
+      },
+      "revId": "b6d54b45b8de40e49a8f2adfc94ca4dbc47dfe62",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "143928ab_0d84e6c6",
         "filename": "src/syscall/zx/fidl/encoding_new.go",
         "patchSetId": 2
@@ -45,6 +69,30 @@
       "revId": "b6d54b45b8de40e49a8f2adfc94ca4dbc47dfe62",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "58b7252d_70944707",
+        "filename": "src/syscall/zx/fidl/encoding_new.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 417,
+      "author": {
+        "id": 5010
+      },
+      "writtenOn": "2019-08-08T22:58:00Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "143928ab_0d84e6c6",
+      "range": {
+        "startLine": 417,
+        "startChar": 6,
+        "endLine": 417,
+        "endChar": 8
+      },
+      "revId": "b6d54b45b8de40e49a8f2adfc94ca4dbc47dfe62",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
     }
   ]
 }
