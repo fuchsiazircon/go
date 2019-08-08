@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "f8b6ff38_470f2e84",
+        "filename": "src/syscall/zx/fidl/bindings.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 170,
+      "author": {
+        "id": 30935
+      },
+      "writtenOn": "2019-08-08T14:55:21Z",
+      "side": 1,
+      "message": "isn\u0027t `p` an interface? how does this work?",
+      "range": {
+        "startLine": 170,
+        "startChar": 4,
+        "endLine": 170,
+        "endChar": 5
+      },
+      "revId": "b6d54b45b8de40e49a8f2adfc94ca4dbc47dfe62",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "143928ab_0d84e6c6",
+        "filename": "src/syscall/zx/fidl/encoding_new.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 417,
+      "author": {
+        "id": 30935
+      },
+      "writtenOn": "2019-08-08T14:55:21Z",
+      "side": 1,
+      "message": "you can just omit this:\n\nfunc (Foo) Bar() Baz\n\nis a legal way to write a function signature",
+      "range": {
+        "startLine": 417,
+        "startChar": 6,
+        "endLine": 417,
+        "endChar": 8
+      },
+      "revId": "b6d54b45b8de40e49a8f2adfc94ca4dbc47dfe62",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    }
+  ]
+}
