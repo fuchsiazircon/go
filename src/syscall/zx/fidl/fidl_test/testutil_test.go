@@ -42,16 +42,14 @@ func decode(typ reflect.Type, b []byte, h []zx.Handle) (nb int, nh int, msg fidl
 	return nb, nh, msg, err
 }
 
-// successCase represents a golden test for a success case, where encoding
-// and decoding should succceed.
-type successCase struct {
+type encodeSuccessCase struct {
 	name    string
 	input   fidl.Message
 	bytes   []byte
 	handles []zx.Handle
 }
 
-func (ex successCase) checkEncode(t *testing.T) {
+func (ex encodeSuccessCase) check(t *testing.T) {
 	t.Run("encode", func(t *testing.T) {
 		defer handlePanic(t)
 		b, h, err := encode(ex.input)
@@ -73,7 +71,14 @@ func (ex successCase) checkEncode(t *testing.T) {
 	})
 }
 
-func (ex successCase) checkDecode(t *testing.T) {
+type decodeSuccessCase struct {
+	name    string
+	input   fidl.Message
+	bytes   []byte
+	handles []zx.Handle
+}
+
+func (ex decodeSuccessCase) check(t *testing.T) {
 	t.Run("decode", func(t *testing.T) {
 		defer handlePanic(t)
 		nbActual, nhActual, output, err := decode(reflect.TypeOf(ex.input), ex.bytes, ex.handles)
@@ -92,11 +97,27 @@ func (ex successCase) checkDecode(t *testing.T) {
 	})
 }
 
+// Represents a success case where both encode and decode should succeed.
+type successCase struct {
+	name    string
+	input   fidl.Message
+	bytes   []byte
+	handles []zx.Handle
+}
+
 func (ex successCase) check(t *testing.T) {
-	t.Run(ex.name, func(t *testing.T) {
-		ex.checkEncode(t)
-		ex.checkDecode(t)
-	})
+	encodeSuccessCase{
+		name: ex.name,
+		input: ex.input,
+		bytes: ex.bytes,
+		handles: ex.handles,
+	}.check(t)
+	decodeSuccessCase{
+		name: ex.name,
+		input: ex.input,
+		bytes: ex.bytes,
+		handles: ex.handles,
+	}.check(t)
 }
 
 // TODO(FIDL-625) Support handles.
