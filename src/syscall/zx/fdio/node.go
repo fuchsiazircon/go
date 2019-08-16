@@ -29,9 +29,10 @@ func nodeFromInfo(info *io.NodeInfo, node *io.NodeInterface) (result FDIO, err e
 			Event: info.File.Event,
 		}
 	case io.NodeInfoDevice:
+		// TODO(35068): Figure out the correct representation of info.Device.Event.
 		result = &File{
 			Node:  Node{NodeInterface: node},
-			Event: info.Device.Event,
+			Event: zx.Event(info.Device.Event),
 		}
 	case io.NodeInfoDirectory:
 		result = &Directory{Node: Node{NodeInterface: node}}
