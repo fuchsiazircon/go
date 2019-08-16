@@ -31,7 +31,7 @@ func nodeFromInfo(info *io.NodeInfo, node *io.NodeInterface) (result FDIO, err e
 	case io.NodeInfoDevice:
 		result = &File{
 			Node:  Node{NodeInterface: node},
-			Event: info.Device.Event,
+			Event: zx.Event(info.Device.Event),
 		}
 	case io.NodeInfoDirectory:
 		result = &Directory{Node: Node{NodeInterface: node}}

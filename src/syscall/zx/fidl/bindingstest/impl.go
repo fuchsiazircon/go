@@ -891,10 +891,8 @@ func (u *NewerSimpleTable) ClearZ() {
 }
 
 const (
-	Test1EchoOrdinal        uint64 = 1246312959 << 32
-	Test1EchoGenOrdinal     uint64 = 1246312959 << 32
-	Test1SurpriseOrdinal    uint64 = 1272344178 << 32
-	Test1SurpriseGenOrdinal uint64 = 1272344178 << 32
+	Test1EchoGenOrdinal     uint64 = 0x4a4939ff00000000
+	Test1SurpriseGenOrdinal uint64 = 0x4bd66e7200000000
 )
 
 type test1EchoRequest struct {
@@ -937,13 +935,13 @@ func (p *Test1Interface) Echo(in *string) (*string, error) {
 		In: in,
 	}
 	resp_ := &test1EchoResponse{}
-	err := ((*_bindings.ChannelProxy)(p)).Call(Test1EchoOrdinal, req_, resp_)
+	err := ((*_bindings.ChannelProxy)(p)).Call(Test1EchoGenOrdinal, req_, resp_)
 	return resp_.Out, err
 }
 
 func (p *Test1Interface) ExpectSurprise() (string, error) {
 	resp_ := &test1SurpriseResponse{}
-	err := ((*_bindings.ChannelProxy)(p)).Recv(Test1SurpriseOrdinal, resp_)
+	err := ((*_bindings.ChannelProxy)(p)).Recv(Test1SurpriseGenOrdinal, resp_)
 	return resp_.Foo, err
 }
 
@@ -966,7 +964,7 @@ type Test1Stub struct {
 
 func (s_ *Test1Stub) Dispatch(ordinal_ uint64, data_ []byte, handles_ []_zx.Handle) (_bindings.Message, error) {
 	switch ordinal_ {
-	case Test1EchoOrdinal:
+	case Test1EchoGenOrdinal:
 		in_ := test1EchoRequest{}
 		if _, _, err_ := _bindings.Unmarshal(data_, handles_, &in_); err_ != nil {
 			return nil, err_
@@ -998,7 +996,7 @@ func (p *Test1EventProxy) Surprise(foo string) error {
 	event_ := &test1SurpriseResponse{
 		Foo: foo,
 	}
-	return ((*_bindings.ChannelProxy)(p)).Send(Test1SurpriseOrdinal, event_)
+	return ((*_bindings.ChannelProxy)(p)).Send(Test1SurpriseGenOrdinal, event_)
 }
 
 type EthernetDeviceInterface _bindings.ChannelProxy
