@@ -23,14 +23,14 @@ const (
 	FileSignalWritable uint32 = 33554432
 	// Indicates the device is ready for reading.
 	DeviceSignalReadable uint32 = 16777216
-	// Indicates the device is ready for writing.
-	DeviceSignalWritable uint32 = 33554432
-	// Indicates the device has encountered an error state.
-	DeviceSignalError uint32 = 67108864
-	// Indicates the device has hung up on the current connection.
-	DeviceSignalHangup uint32 = 134217728
 	// Indicates an out-of-band state transition has occurred.
-	DeviceSignalOob uint32 = 268435456
+	DeviceSignalOob uint32 = 33554432
+	// Indicates the device is ready for writing.
+	DeviceSignalWritable uint32 = 67108864
+	// Indicates the device has encountered an error state.
+	DeviceSignalError uint32 = 134217728
+	// Indicates the device has hung up on the current connection.
+	DeviceSignalHangup uint32 = 268435456
 	// Can read from target object.
 	OpenRightReadable uint32 = 1
 	// Can write to target object.
@@ -51,18 +51,18 @@ const (
 	// If the object is a mount point, open the local directory.
 	OpenFlagNoRemote uint32 = 2097152
 	// Open a reference to the object, not the object itself.
-	// It is ONLY valid to pass the following flags together with OPEN_FLAG_NODE_REFERENCE:
-	// - OPEN_FLAG_DIRECTORY
-	// - OPEN_FLAG_NOT_DIRECTORY
-	// - OPEN_FLAG_DESCRIBE
+	// It is ONLY valid to pass the following flags together with `OPEN_FLAG_NODE_REFERENCE`:
+	// - `OPEN_FLAG_DIRECTORY`
+	// - `OPEN_FLAG_NOT_DIRECTORY`
+	// - `OPEN_FLAG_DESCRIBE`
 	// otherwise an error is returned.
 	// If an object is opened or cloned using this method, the resulting connection does not carry
 	// any permission flags.
 	// The resulting node allows a limited set of operations: `GetAttr`, `Clone`, `Close`, `Describe`,
 	// and, if the node is a file, these extra operations: `GetFlags`, `SetFlags`.
 	OpenFlagNodeReference uint32 = 4194304
-	// Binary OR of OPEN_FLAG_DIRECTORY, OPEN_FLAG_NOT_DIRECTORY, OPEN_FLAG_DESCRIBE, and
-	// OPEN_FLAG_NODE_REFERENCE. Flags used when opening a node reference must fall within this mask.
+	// Binary OR of `OPEN_FLAG_DIRECTORY`, OPEN_FLAG_NOT_DIRECTORY, OPEN_FLAG_DESCRIBE, and
+	// `OPEN_FLAG_NODE_REFERENCE`. Flags used when opening a node reference must fall within this mask.
 	OpenFlagsAllowedWithNodeReference uint32 = 46661632
 	// Requests that an "OnOpen" event is sent to the interface request.
 	// The event will contain a non-null NodeInfo if the open/clone is successful.
@@ -70,7 +70,7 @@ const (
 	// Specify this flag to request POSIX-compatibility. Currently, it affects permission handling.
 	// During Open:
 	// - If the target path is a directory, the rights on the new connection expands to include
-	//   OPEN_RIGHT_WRITABLE if and only if the current connection and all intermediate mount points
+	//   `OPEN_RIGHT_WRITABLE` if and only if the current connection and all intermediate mount points
 	//   are writable.
 	// - Otherwise, this flag is ignored. It is an access denied error to request more rights
 	//   than those on the current connection, or any intermediate mount points.
@@ -89,16 +89,16 @@ const (
 	OpenFlagNotDirectory uint32 = 33554432
 	// When used during clone, the new connection inherits the rights on the source connection,
 	// regardless if it is a file or directory. Otherwise, clone attempts to use the requested rights.
-	// It is invalid to pass any of the OPEN_RIGHT_* flags together with CLONE_FLAG_SAME_RIGHTS.
+	// It is invalid to pass any of the `OPEN_RIGHT_*` flags together with `CLONE_FLAG_SAME_RIGHTS`.
 	CloneFlagSameRights uint32 = 67108864
 	// Bits reserved for posix protections. Native fuchsia filesystems
-	// are not required to set bits contained within MODE_PROTECTION_MASK,
+	// are not required to set bits contained within `MODE_PROTECTION_MASK`,
 	// but filesystems that wish to do so may refer to sys/stat.h for their
 	// definitions.
 	ModeProtectionMask uint32 = 4095
 	// Bits indicating node type. The canonical mechanism to check
 	// for a node type is to take 'mode', bitwise AND it with the
-	// MODE_TYPE_MASK, and check exact equality against a mode type.
+	// `MODE_TYPE_MASK`, and check exact equality against a mode type.
 	ModeTypeMask        uint32 = 1044480
 	ModeTypeDirectory   uint32 = 16384
 	ModeTypeBlockDevice uint32 = 24576
@@ -125,11 +125,11 @@ const (
 	VmoFlagExec uint32 = 4
 	// Require a copy-on-write clone of the underlying VMO.
 	// The request should fail if the VMO is not cloned.
-	// May not be supplied with fuchsia_io_VMO_FLAG_EXACT.
+	// May not be supplied with fuchsia_io_`VMO_FLAG_EXACT`.
 	VmoFlagPrivate uint32 = 65536
 	// Require an exact (non-cloned) handle to the underlying VMO.
 	// The request should fail if a handle to the exact VMO is not returned.
-	// May not be supplied with VMO_FLAG_PRIVATE.
+	// May not be supplied with `VMO_FLAG_PRIVATE`.
 	VmoFlagExact uint32 = 131072
 	// A dirent with an unknown type.
 	DirentTypeUnknown uint8 = 0
@@ -154,17 +154,17 @@ const (
 	WatchEventRemoved uint8 = 2
 	// Identifies a node already existed in the directory when watching started.
 	WatchEventExisting uint8 = 3
-	// Identifies that no more WATCH_EVENT_EXISTING events will be sent.
+	// Identifies that no more `WATCH_EVENT_EXISTING` events will be sent.
 	WatchEventIdle uint8 = 4
-	// Used by Directory::Watch. Requests transmission of WATCH_EVENT_DELETED.
+	// Used by Directory::Watch. Requests transmission of `WATCH_EVENT_DELETED`.
 	WatchMaskDeleted uint32 = 1
-	// Used by Directory::Watch. Requests transmission of WATCH_EVENT_ADDED.
+	// Used by Directory::Watch. Requests transmission of `WATCH_EVENT_ADDED`.
 	WatchMaskAdded uint32 = 2
-	// Used by Directory::Watch. Requests transmission of WATCH_EVENT_REMOVED.
+	// Used by Directory::Watch. Requests transmission of `WATCH_EVENT_REMOVED`.
 	WatchMaskRemoved uint32 = 4
-	// Used by Directory::Watch. Requests transmission of WATCH_EVENT_EXISTING.
+	// Used by Directory::Watch. Requests transmission of `WATCH_EVENT_EXISTING`.
 	WatchMaskExisting uint32 = 8
-	// Used by Directory::Watch. Requests transmission of WATCH_EVENT_IDLE.
+	// Used by Directory::Watch. Requests transmission of `WATCH_EVENT_IDLE`.
 	WatchMaskIdle uint32 = 16
 	// Used by Directory::Watch. Requests transmission of all watcher events.
 	WatchMaskAll           uint32 = 31
@@ -213,7 +213,7 @@ type FileObject struct {
 	// the capability granted to client: this event may be signalled "readable" on a
 	// connection that does not have the capability to read.
 	//
-	// The "FILE_SIGNAL_" values may be observed on this event.
+	// The "`FILE_SIGNAL_`" values may be observed on this event.
 	Event _zx.Event `fidl:"*" fidl2:"1"`
 }
 
@@ -283,8 +283,8 @@ type Device struct {
 	_ struct{} `fidl2:"s,4,4"`
 	// An optional event which transmits information about a device's state.
 	//
-	// The "DEVICE_SIGNAL_" values may be observed on this event.
-	Event _zx.Event `fidl:"*" fidl2:"1"`
+	// The "`DEVICE_SIGNAL_`" values may be observed on this event.
+	Event _zx.Handle `fidl:"*" fidl2:"1"`
 }
 
 var _mDevice = _bindings.CreateLazyMarshaler(Device{})
@@ -295,8 +295,8 @@ func (msg *Device) Marshaler() _bindings.Marshaler {
 
 // The object may be cast to interface 'Tty'
 type Tty struct {
-	_     struct{}  `fidl2:"s,4,4"`
-	Event _zx.Event `fidl:"*" fidl2:"1"`
+	_     struct{}   `fidl2:"s,4,4"`
+	Event _zx.Handle `fidl:"*" fidl2:"1"`
 }
 
 var _mTty = _bindings.CreateLazyMarshaler(Tty{})
@@ -451,22 +451,22 @@ func (u *NodeInfo) SetSocket(socket Socket) {
 }
 
 const (
-	NodeCloneOrdinal       uint64 = 402549324 << 32
-	NodeCloneGenOrdinal    uint64 = 402549324 << 32
-	NodeCloseOrdinal       uint64 = 1387878023 << 32
-	NodeCloseGenOrdinal    uint64 = 1387878023 << 32
-	NodeDescribeOrdinal    uint64 = 526573406 << 32
-	NodeDescribeGenOrdinal uint64 = 526573406 << 32
-	NodeOnOpenOrdinal      uint64 = 1191225277 << 32
-	NodeOnOpenGenOrdinal   uint64 = 1191225277 << 32
-	NodeSyncOrdinal        uint64 = 1648508842 << 32
-	NodeSyncGenOrdinal     uint64 = 1648508842 << 32
-	NodeGetAttrOrdinal     uint64 = 1166403528 << 32
-	NodeGetAttrGenOrdinal  uint64 = 1166403528 << 32
-	NodeSetAttrOrdinal     uint64 = 198530458 << 32
-	NodeSetAttrGenOrdinal  uint64 = 198530458 << 32
-	NodeIoctlOrdinal       uint64 = 905161895 << 32
-	NodeIoctlGenOrdinal    uint64 = 905161895 << 32
+	NodeCloneOrdinal       uint64 = 0x5a61678f293ce16f
+	NodeCloneGenOrdinal    uint64 = 0x17fe6a4c00000000
+	NodeCloseOrdinal       uint64 = 0x5309c5bd1c33dc44
+	NodeCloseGenOrdinal    uint64 = 0x52b9568700000000
+	NodeDescribeOrdinal    uint64 = 0xffcec215078dea0
+	NodeDescribeGenOrdinal uint64 = 0x1f62df5e00000000
+	NodeOnOpenOrdinal      uint64 = 0x7fc7bbb1dbfd1972
+	NodeOnOpenGenOrdinal   uint64 = 0x4700a7bd00000000
+	NodeSyncOrdinal        uint64 = 0x189d88326c18b519
+	NodeSyncGenOrdinal     uint64 = 0x62423faa00000000
+	NodeGetAttrOrdinal     uint64 = 0x78985e216314dafd
+	NodeGetAttrGenOrdinal  uint64 = 0x4585e7c800000000
+	NodeSetAttrOrdinal     uint64 = 0x4186c0f40d938f46
+	NodeSetAttrGenOrdinal  uint64 = 0xbd5559a00000000
+	NodeIoctlOrdinal       uint64 = 0x45afae358dcb5b88
+	NodeIoctlGenOrdinal    uint64 = 0x35f3aca700000000
 )
 
 type nodeCloneRequest struct {
@@ -593,19 +593,19 @@ type NodeInterface _bindings.ChannelProxy
 // Create another connection to the same remote object.
 //
 // `flags` may be any of:
-// - OPEN_RIGHT_*
-// - OPEN_FLAG_APPEND
-// - OPEN_FLAG_NO_REMOTE
-// - OPEN_FLAG_DESCRIBE
-// - CLONE_FLAG_SAME_RIGHTS
+// - `OPEN_RIGHT_*`
+// - `OPEN_FLAG_APPEND`
+// - `OPEN_FLAG_NO_REMOTE`
+// - `OPEN_FLAG_DESCRIBE`
+// - `CLONE_FLAG_SAME_RIGHTS`
 //
 // All other flags are ignored.
 //
-// The OPEN_RIGHT_* bits in `flags` request corresponding rights over the resulting
+// The `OPEN_RIGHT_*` bits in `flags` request corresponding rights over the resulting
 // cloned object.
 // The cloned object must have rights less than or equal to the original object.
-// Alternatively, pass CLONE_FLAG_SAME_RIGHTS to inherit the rights on the source connection.
-// It is invalid to pass any of the OPEN_RIGHT_* flags together with CLONE_FLAG_SAME_RIGHTS.
+// Alternatively, pass `CLONE_FLAG_SAME_RIGHTS` to inherit the rights on the source connection.
+// It is invalid to pass any of the `OPEN_RIGHT_*` flags together with `CLONE_FLAG_SAME_RIGHTS`.
 func (p *NodeInterface) Clone(flags uint32, object NodeInterfaceRequest) error {
 	req_ := &nodeCloneRequest{
 		Flags:  flags,
@@ -643,7 +643,7 @@ func (p *NodeInterface) Describe() (NodeInfo, error) {
 // (the same as would be returned by `Describe`).
 func (p *NodeInterface) ExpectOnOpen() (int32, *NodeInfo, error) {
 	resp_ := &nodeOnOpenResponse{}
-	err := ((*_bindings.ChannelProxy)(p)).Recv(NodeOnOpenOrdinal, resp_)
+	err := ((*_bindings.ChannelProxy)(p)).Recv(NodeOnOpenOrdinal, resp_, NodeOnOpenGenOrdinal)
 	return resp_.S, resp_.Info, err
 }
 
@@ -668,9 +668,9 @@ func (p *NodeInterface) GetAttr() (int32, NodeAttributes, error) {
 }
 
 // Updates information about the node.
-// `flags` may be any of NODE_ATTRIBUTE_FLAG_*.
+// `flags` may be any of `NODE_ATTRIBUTE_FLAG_*`.
 //
-// This method requires following rights: OPEN_RIGHT_WRITABLE.
+// This method requires following rights: `OPEN_RIGHT_WRITABLE`.
 func (p *NodeInterface) SetAttr(flags uint32, attributes NodeAttributes) (int32, error) {
 	req_ := &nodeSetAttrRequest{
 		Flags:      flags,
@@ -699,19 +699,19 @@ type Node interface {
 	// Create another connection to the same remote object.
 	//
 	// `flags` may be any of:
-	// - OPEN_RIGHT_*
-	// - OPEN_FLAG_APPEND
-	// - OPEN_FLAG_NO_REMOTE
-	// - OPEN_FLAG_DESCRIBE
-	// - CLONE_FLAG_SAME_RIGHTS
+	// - `OPEN_RIGHT_*`
+	// - `OPEN_FLAG_APPEND`
+	// - `OPEN_FLAG_NO_REMOTE`
+	// - `OPEN_FLAG_DESCRIBE`
+	// - `CLONE_FLAG_SAME_RIGHTS`
 	//
 	// All other flags are ignored.
 	//
-	// The OPEN_RIGHT_* bits in `flags` request corresponding rights over the resulting
+	// The `OPEN_RIGHT_*` bits in `flags` request corresponding rights over the resulting
 	// cloned object.
 	// The cloned object must have rights less than or equal to the original object.
-	// Alternatively, pass CLONE_FLAG_SAME_RIGHTS to inherit the rights on the source connection.
-	// It is invalid to pass any of the OPEN_RIGHT_* flags together with CLONE_FLAG_SAME_RIGHTS.
+	// Alternatively, pass `CLONE_FLAG_SAME_RIGHTS` to inherit the rights on the source connection.
+	// It is invalid to pass any of the `OPEN_RIGHT_*` flags together with `CLONE_FLAG_SAME_RIGHTS`.
 	Clone(flags uint32, object NodeInterfaceRequest) error
 	// Terminates connection with object.
 	//
@@ -736,9 +736,9 @@ type Node interface {
 	// This method does not require any rights.
 	GetAttr() (int32, NodeAttributes, error)
 	// Updates information about the node.
-	// `flags` may be any of NODE_ATTRIBUTE_FLAG_*.
+	// `flags` may be any of `NODE_ATTRIBUTE_FLAG_*`.
 	//
-	// This method requires following rights: OPEN_RIGHT_WRITABLE.
+	// This method requires following rights: `OPEN_RIGHT_WRITABLE`.
 	SetAttr(flags uint32, attributes NodeAttributes) (int32, error)
 	// Deprecated. Only for use with compatibility with devhost.
 	Ioctl(opcode uint32, maxOut uint64, handles []_zx.Handle, in []uint8) (int32, []_zx.Handle, []uint8, error)
@@ -760,6 +760,8 @@ type NodeStub struct {
 func (s_ *NodeStub) Dispatch(ordinal_ uint64, data_ []byte, handles_ []_zx.Handle) (_bindings.Message, error) {
 	switch ordinal_ {
 	case NodeCloneOrdinal:
+		fallthrough
+	case NodeCloneGenOrdinal:
 		in_ := nodeCloneRequest{}
 		if _, _, err_ := _bindings.Unmarshal(data_, handles_, &in_); err_ != nil {
 			return nil, err_
@@ -767,27 +769,37 @@ func (s_ *NodeStub) Dispatch(ordinal_ uint64, data_ []byte, handles_ []_zx.Handl
 		err_ := s_.Impl.Clone(in_.Flags, in_.Object)
 		return nil, err_
 	case NodeCloseOrdinal:
+		fallthrough
+	case NodeCloseGenOrdinal:
 		s, err_ := s_.Impl.Close()
 		out_ := nodeCloseResponse{}
 		out_.S = s
 		return &out_, err_
 	case NodeDescribeOrdinal:
+		fallthrough
+	case NodeDescribeGenOrdinal:
 		info, err_ := s_.Impl.Describe()
 		out_ := nodeDescribeResponse{}
 		out_.Info = info
 		return &out_, err_
 	case NodeSyncOrdinal:
+		fallthrough
+	case NodeSyncGenOrdinal:
 		s, err_ := s_.Impl.Sync()
 		out_ := nodeSyncResponse{}
 		out_.S = s
 		return &out_, err_
 	case NodeGetAttrOrdinal:
+		fallthrough
+	case NodeGetAttrGenOrdinal:
 		s, attributes, err_ := s_.Impl.GetAttr()
 		out_ := nodeGetAttrResponse{}
 		out_.S = s
 		out_.Attributes = attributes
 		return &out_, err_
 	case NodeSetAttrOrdinal:
+		fallthrough
+	case NodeSetAttrGenOrdinal:
 		in_ := nodeSetAttrRequest{}
 		if _, _, err_ := _bindings.Unmarshal(data_, handles_, &in_); err_ != nil {
 			return nil, err_
@@ -797,6 +809,8 @@ func (s_ *NodeStub) Dispatch(ordinal_ uint64, data_ []byte, handles_ []_zx.Handl
 		out_.S = s
 		return &out_, err_
 	case NodeIoctlOrdinal:
+		fallthrough
+	case NodeIoctlGenOrdinal:
 		in_ := nodeIoctlRequest{}
 		if _, _, err_ := _bindings.Unmarshal(data_, handles_, &in_); err_ != nil {
 			return nil, err_
@@ -835,40 +849,40 @@ func (p *NodeEventProxy) OnOpen(s int32, info *NodeInfo) error {
 }
 
 const (
-	FileCloneOrdinal        uint64 = 402549324 << 32
-	FileCloneGenOrdinal     uint64 = 402549324 << 32
-	FileCloseOrdinal        uint64 = 1387878023 << 32
-	FileCloseGenOrdinal     uint64 = 1387878023 << 32
-	FileDescribeOrdinal     uint64 = 526573406 << 32
-	FileDescribeGenOrdinal  uint64 = 526573406 << 32
-	FileOnOpenOrdinal       uint64 = 1191225277 << 32
-	FileOnOpenGenOrdinal    uint64 = 1191225277 << 32
-	FileSyncOrdinal         uint64 = 1648508842 << 32
-	FileSyncGenOrdinal      uint64 = 1648508842 << 32
-	FileGetAttrOrdinal      uint64 = 1166403528 << 32
-	FileGetAttrGenOrdinal   uint64 = 1166403528 << 32
-	FileSetAttrOrdinal      uint64 = 198530458 << 32
-	FileSetAttrGenOrdinal   uint64 = 198530458 << 32
-	FileIoctlOrdinal        uint64 = 905161895 << 32
-	FileIoctlGenOrdinal     uint64 = 905161895 << 32
-	FileReadOrdinal         uint64 = 636961156 << 32
-	FileReadGenOrdinal      uint64 = 636961156 << 32
-	FileReadAtOrdinal       uint64 = 2087865796 << 32
-	FileReadAtGenOrdinal    uint64 = 2087865796 << 32
-	FileWriteOrdinal        uint64 = 85125024 << 32
-	FileWriteGenOrdinal     uint64 = 85125024 << 32
-	FileWriteAtOrdinal      uint64 = 1045766885 << 32
-	FileWriteAtGenOrdinal   uint64 = 1045766885 << 32
-	FileSeekOrdinal         uint64 = 2016048965 << 32
-	FileSeekGenOrdinal      uint64 = 2016048965 << 32
-	FileTruncateOrdinal     uint64 = 1118517818 << 32
-	FileTruncateGenOrdinal  uint64 = 1118517818 << 32
-	FileGetFlagsOrdinal     uint64 = 1679205366 << 32
-	FileGetFlagsGenOrdinal  uint64 = 1679205366 << 32
-	FileSetFlagsOrdinal     uint64 = 1059310710 << 32
-	FileSetFlagsGenOrdinal  uint64 = 1059310710 << 32
-	FileGetBufferOrdinal    uint64 = 1958938995 << 32
-	FileGetBufferGenOrdinal uint64 = 1958938995 << 32
+	FileCloneOrdinal        uint64 = 0x5a61678f293ce16f
+	FileCloneGenOrdinal     uint64 = 0x17fe6a4c00000000
+	FileCloseOrdinal        uint64 = 0x5309c5bd1c33dc44
+	FileCloseGenOrdinal     uint64 = 0x52b9568700000000
+	FileDescribeOrdinal     uint64 = 0xffcec215078dea0
+	FileDescribeGenOrdinal  uint64 = 0x1f62df5e00000000
+	FileOnOpenOrdinal       uint64 = 0x7fc7bbb1dbfd1972
+	FileOnOpenGenOrdinal    uint64 = 0x4700a7bd00000000
+	FileSyncOrdinal         uint64 = 0x189d88326c18b519
+	FileSyncGenOrdinal      uint64 = 0x62423faa00000000
+	FileGetAttrOrdinal      uint64 = 0x78985e216314dafd
+	FileGetAttrGenOrdinal   uint64 = 0x4585e7c800000000
+	FileSetAttrOrdinal      uint64 = 0x4186c0f40d938f46
+	FileSetAttrGenOrdinal   uint64 = 0xbd5559a00000000
+	FileIoctlOrdinal        uint64 = 0x45afae358dcb5b88
+	FileIoctlGenOrdinal     uint64 = 0x35f3aca700000000
+	FileReadOrdinal         uint64 = 0x29b2b7074c95208c
+	FileReadGenOrdinal      uint64 = 0x25f7418400000000
+	FileReadAtOrdinal       uint64 = 0x6527ee3fbc9c5749
+	FileReadAtGenOrdinal    uint64 = 0x7c724dc400000000
+	FileWriteOrdinal        uint64 = 0x3b6432f57914225b
+	FileWriteGenOrdinal     uint64 = 0x512e7a000000000
+	FileWriteAtOrdinal      uint64 = 0x4b29e1582ab379e4
+	FileWriteAtGenOrdinal   uint64 = 0x3e5522e500000000
+	FileSeekOrdinal         uint64 = 0x324968e9b8a0e394
+	FileSeekGenOrdinal      uint64 = 0x782a774500000000
+	FileTruncateOrdinal     uint64 = 0x5ec8f337359a2ddb
+	FileTruncateGenOrdinal  uint64 = 0x42ab3a3a00000000
+	FileGetFlagsOrdinal     uint64 = 0x200be82ca523ab96
+	FileGetFlagsGenOrdinal  uint64 = 0x6416a3f600000000
+	FileSetFlagsOrdinal     uint64 = 0x713f375258671141
+	FileSetFlagsGenOrdinal  uint64 = 0x3f23cc7600000000
+	FileGetBufferOrdinal    uint64 = 0x4b93b8486666d951
+	FileGetBufferGenOrdinal uint64 = 0x74c3097300000000
 )
 
 type fileCloneRequest struct {
@@ -1192,19 +1206,19 @@ type FileInterface _bindings.ChannelProxy
 // Create another connection to the same remote object.
 //
 // `flags` may be any of:
-// - OPEN_RIGHT_*
-// - OPEN_FLAG_APPEND
-// - OPEN_FLAG_NO_REMOTE
-// - OPEN_FLAG_DESCRIBE
-// - CLONE_FLAG_SAME_RIGHTS
+// - `OPEN_RIGHT_*`
+// - `OPEN_FLAG_APPEND`
+// - `OPEN_FLAG_NO_REMOTE`
+// - `OPEN_FLAG_DESCRIBE`
+// - `CLONE_FLAG_SAME_RIGHTS`
 //
 // All other flags are ignored.
 //
-// The OPEN_RIGHT_* bits in `flags` request corresponding rights over the resulting
+// The `OPEN_RIGHT_*` bits in `flags` request corresponding rights over the resulting
 // cloned object.
 // The cloned object must have rights less than or equal to the original object.
-// Alternatively, pass CLONE_FLAG_SAME_RIGHTS to inherit the rights on the source connection.
-// It is invalid to pass any of the OPEN_RIGHT_* flags together with CLONE_FLAG_SAME_RIGHTS.
+// Alternatively, pass `CLONE_FLAG_SAME_RIGHTS` to inherit the rights on the source connection.
+// It is invalid to pass any of the `OPEN_RIGHT_*` flags together with `CLONE_FLAG_SAME_RIGHTS`.
 func (p *FileInterface) Clone(flags uint32, object NodeInterfaceRequest) error {
 	req_ := &fileCloneRequest{
 		Flags:  flags,
@@ -1242,7 +1256,7 @@ func (p *FileInterface) Describe() (NodeInfo, error) {
 // (the same as would be returned by `Describe`).
 func (p *FileInterface) ExpectOnOpen() (int32, *NodeInfo, error) {
 	resp_ := &fileOnOpenResponse{}
-	err := ((*_bindings.ChannelProxy)(p)).Recv(FileOnOpenOrdinal, resp_)
+	err := ((*_bindings.ChannelProxy)(p)).Recv(FileOnOpenOrdinal, resp_, FileOnOpenGenOrdinal)
 	return resp_.S, resp_.Info, err
 }
 
@@ -1267,9 +1281,9 @@ func (p *FileInterface) GetAttr() (int32, NodeAttributes, error) {
 }
 
 // Updates information about the node.
-// `flags` may be any of NODE_ATTRIBUTE_FLAG_*.
+// `flags` may be any of `NODE_ATTRIBUTE_FLAG_*`.
 //
-// This method requires following rights: OPEN_RIGHT_WRITABLE.
+// This method requires following rights: `OPEN_RIGHT_WRITABLE`.
 func (p *FileInterface) SetAttr(flags uint32, attributes NodeAttributes) (int32, error) {
 	req_ := &fileSetAttrRequest{
 		Flags:      flags,
@@ -1296,7 +1310,7 @@ func (p *FileInterface) Ioctl(opcode uint32, maxOut uint64, handles []_zx.Handle
 // Reads 'count' bytes at the seek offset.
 // The seek offset is moved forward by the number of bytes read.
 //
-// This method requires following rights: OPEN_RIGHT_READABLE.
+// This method requires following rights: `OPEN_RIGHT_READABLE`.
 func (p *FileInterface) Read(count uint64) (int32, []uint8, error) {
 	req_ := &fileReadRequest{
 		Count: count,
@@ -1309,7 +1323,7 @@ func (p *FileInterface) Read(count uint64) (int32, []uint8, error) {
 // Reads 'count' bytes at the provided offset.
 // Does not affect the seek offset.
 //
-// This method requires following rights: OPEN_RIGHT_READABLE.
+// This method requires following rights: `OPEN_RIGHT_READABLE`.
 func (p *FileInterface) ReadAt(count uint64, offset uint64) (int32, []uint8, error) {
 	req_ := &fileReadAtRequest{
 		Count:  count,
@@ -1323,7 +1337,7 @@ func (p *FileInterface) ReadAt(count uint64, offset uint64) (int32, []uint8, err
 // Writes data at the seek offset.
 // The seek offset is moved forward by the number of bytes written.
 //
-// This method requires following rights: OPEN_RIGHT_WRITABLE.
+// This method requires following rights: `OPEN_RIGHT_WRITABLE`.
 func (p *FileInterface) Write(data []uint8) (int32, uint64, error) {
 	req_ := &fileWriteRequest{
 		Data: data,
@@ -1336,7 +1350,7 @@ func (p *FileInterface) Write(data []uint8) (int32, uint64, error) {
 // Writes data to the provided offset.
 // Does not affect the seek offset.
 //
-// This method requires following rights: OPEN_RIGHT_WRITABLE.
+// This method requires following rights: `OPEN_RIGHT_WRITABLE`.
 func (p *FileInterface) WriteAt(data []uint8, offset uint64) (int32, uint64, error) {
 	req_ := &fileWriteAtRequest{
 		Data:   data,
@@ -1363,7 +1377,7 @@ func (p *FileInterface) Seek(offset int64, start SeekOrigin) (int32, uint64, err
 
 // Shrinks the file size to 'length' bytes.
 //
-// This method requires following rights: OPEN_RIGHT_WRITABLE.
+// This method requires following rights: `OPEN_RIGHT_WRITABLE`.
 func (p *FileInterface) Truncate(length uint64) (int32, error) {
 	req_ := &fileTruncateRequest{
 		Length: length,
@@ -1385,7 +1399,7 @@ func (p *FileInterface) GetFlags() (int32, uint32, error) {
 
 // Changes the Directory::Open flags used to access the file.
 // Supported flags which can be turned on / off:
-// - OPEN_FLAG_APPEND
+// - `OPEN_FLAG_APPEND`
 //
 // This method does not require any rights.
 func (p *FileInterface) SetFlags(flags uint32) (int32, error) {
@@ -1400,11 +1414,11 @@ func (p *FileInterface) SetFlags(flags uint32) (int32, error) {
 // Acquires a buffer representing this file, if there is one, with the
 // requested access rights.
 //
-// `flags` may be any of VMO_FLAG_*.
+// `flags` may be any of `VMO_FLAG_*`.
 //
 // This method requires following rights:
-// - OPEN_RIGHT_WRITABLE if `flags` includes VMO_FLAG_WRITE.
-// - OPEN_RIGHT_READABLE if `flags` includes VMO_FLAG_READ or VMO_FLAG_EXEC.
+// - `OPEN_RIGHT_WRITABLE` if `flags` includes `VMO_FLAG_WRITE`.
+// - `OPEN_RIGHT_READABLE` if `flags` includes `VMO_FLAG_READ` or `VMO_FLAG_EXEC`.
 func (p *FileInterface) GetBuffer(flags uint32) (int32, *fuchsiamem.Buffer, error) {
 	req_ := &fileGetBufferRequest{
 		Flags: flags,
@@ -1419,19 +1433,19 @@ type File interface {
 	// Create another connection to the same remote object.
 	//
 	// `flags` may be any of:
-	// - OPEN_RIGHT_*
-	// - OPEN_FLAG_APPEND
-	// - OPEN_FLAG_NO_REMOTE
-	// - OPEN_FLAG_DESCRIBE
-	// - CLONE_FLAG_SAME_RIGHTS
+	// - `OPEN_RIGHT_*`
+	// - `OPEN_FLAG_APPEND`
+	// - `OPEN_FLAG_NO_REMOTE`
+	// - `OPEN_FLAG_DESCRIBE`
+	// - `CLONE_FLAG_SAME_RIGHTS`
 	//
 	// All other flags are ignored.
 	//
-	// The OPEN_RIGHT_* bits in `flags` request corresponding rights over the resulting
+	// The `OPEN_RIGHT_*` bits in `flags` request corresponding rights over the resulting
 	// cloned object.
 	// The cloned object must have rights less than or equal to the original object.
-	// Alternatively, pass CLONE_FLAG_SAME_RIGHTS to inherit the rights on the source connection.
-	// It is invalid to pass any of the OPEN_RIGHT_* flags together with CLONE_FLAG_SAME_RIGHTS.
+	// Alternatively, pass `CLONE_FLAG_SAME_RIGHTS` to inherit the rights on the source connection.
+	// It is invalid to pass any of the `OPEN_RIGHT_*` flags together with `CLONE_FLAG_SAME_RIGHTS`.
 	Clone(flags uint32, object NodeInterfaceRequest) error
 	// Terminates connection with object.
 	//
@@ -1456,31 +1470,31 @@ type File interface {
 	// This method does not require any rights.
 	GetAttr() (int32, NodeAttributes, error)
 	// Updates information about the node.
-	// `flags` may be any of NODE_ATTRIBUTE_FLAG_*.
+	// `flags` may be any of `NODE_ATTRIBUTE_FLAG_*`.
 	//
-	// This method requires following rights: OPEN_RIGHT_WRITABLE.
+	// This method requires following rights: `OPEN_RIGHT_WRITABLE`.
 	SetAttr(flags uint32, attributes NodeAttributes) (int32, error)
 	// Deprecated. Only for use with compatibility with devhost.
 	Ioctl(opcode uint32, maxOut uint64, handles []_zx.Handle, in []uint8) (int32, []_zx.Handle, []uint8, error)
 	// Reads 'count' bytes at the seek offset.
 	// The seek offset is moved forward by the number of bytes read.
 	//
-	// This method requires following rights: OPEN_RIGHT_READABLE.
+	// This method requires following rights: `OPEN_RIGHT_READABLE`.
 	Read(count uint64) (int32, []uint8, error)
 	// Reads 'count' bytes at the provided offset.
 	// Does not affect the seek offset.
 	//
-	// This method requires following rights: OPEN_RIGHT_READABLE.
+	// This method requires following rights: `OPEN_RIGHT_READABLE`.
 	ReadAt(count uint64, offset uint64) (int32, []uint8, error)
 	// Writes data at the seek offset.
 	// The seek offset is moved forward by the number of bytes written.
 	//
-	// This method requires following rights: OPEN_RIGHT_WRITABLE.
+	// This method requires following rights: `OPEN_RIGHT_WRITABLE`.
 	Write(data []uint8) (int32, uint64, error)
 	// Writes data to the provided offset.
 	// Does not affect the seek offset.
 	//
-	// This method requires following rights: OPEN_RIGHT_WRITABLE.
+	// This method requires following rights: `OPEN_RIGHT_WRITABLE`.
 	WriteAt(data []uint8, offset uint64) (int32, uint64, error)
 	// Moves the offset at which the next invocation of `Read()` or `Write()` will
 	// occur.
@@ -1489,7 +1503,7 @@ type File interface {
 	Seek(offset int64, start SeekOrigin) (int32, uint64, error)
 	// Shrinks the file size to 'length' bytes.
 	//
-	// This method requires following rights: OPEN_RIGHT_WRITABLE.
+	// This method requires following rights: `OPEN_RIGHT_WRITABLE`.
 	Truncate(length uint64) (int32, error)
 	// Acquires the Directory::Open rights and flags used to access this file.
 	//
@@ -1497,18 +1511,18 @@ type File interface {
 	GetFlags() (int32, uint32, error)
 	// Changes the Directory::Open flags used to access the file.
 	// Supported flags which can be turned on / off:
-	// - OPEN_FLAG_APPEND
+	// - `OPEN_FLAG_APPEND`
 	//
 	// This method does not require any rights.
 	SetFlags(flags uint32) (int32, error)
 	// Acquires a buffer representing this file, if there is one, with the
 	// requested access rights.
 	//
-	// `flags` may be any of VMO_FLAG_*.
+	// `flags` may be any of `VMO_FLAG_*`.
 	//
 	// This method requires following rights:
-	// - OPEN_RIGHT_WRITABLE if `flags` includes VMO_FLAG_WRITE.
-	// - OPEN_RIGHT_READABLE if `flags` includes VMO_FLAG_READ or VMO_FLAG_EXEC.
+	// - `OPEN_RIGHT_WRITABLE` if `flags` includes `VMO_FLAG_WRITE`.
+	// - `OPEN_RIGHT_READABLE` if `flags` includes `VMO_FLAG_READ` or `VMO_FLAG_EXEC`.
 	GetBuffer(flags uint32) (int32, *fuchsiamem.Buffer, error)
 }
 
@@ -1528,6 +1542,8 @@ type FileStub struct {
 func (s_ *FileStub) Dispatch(ordinal_ uint64, data_ []byte, handles_ []_zx.Handle) (_bindings.Message, error) {
 	switch ordinal_ {
 	case FileCloneOrdinal:
+		fallthrough
+	case FileCloneGenOrdinal:
 		in_ := fileCloneRequest{}
 		if _, _, err_ := _bindings.Unmarshal(data_, handles_, &in_); err_ != nil {
 			return nil, err_
@@ -1535,27 +1551,37 @@ func (s_ *FileStub) Dispatch(ordinal_ uint64, data_ []byte, handles_ []_zx.Handl
 		err_ := s_.Impl.Clone(in_.Flags, in_.Object)
 		return nil, err_
 	case FileCloseOrdinal:
+		fallthrough
+	case FileCloseGenOrdinal:
 		s, err_ := s_.Impl.Close()
 		out_ := fileCloseResponse{}
 		out_.S = s
 		return &out_, err_
 	case FileDescribeOrdinal:
+		fallthrough
+	case FileDescribeGenOrdinal:
 		info, err_ := s_.Impl.Describe()
 		out_ := fileDescribeResponse{}
 		out_.Info = info
 		return &out_, err_
 	case FileSyncOrdinal:
+		fallthrough
+	case FileSyncGenOrdinal:
 		s, err_ := s_.Impl.Sync()
 		out_ := fileSyncResponse{}
 		out_.S = s
 		return &out_, err_
 	case FileGetAttrOrdinal:
+		fallthrough
+	case FileGetAttrGenOrdinal:
 		s, attributes, err_ := s_.Impl.GetAttr()
 		out_ := fileGetAttrResponse{}
 		out_.S = s
 		out_.Attributes = attributes
 		return &out_, err_
 	case FileSetAttrOrdinal:
+		fallthrough
+	case FileSetAttrGenOrdinal:
 		in_ := fileSetAttrRequest{}
 		if _, _, err_ := _bindings.Unmarshal(data_, handles_, &in_); err_ != nil {
 			return nil, err_
@@ -1565,6 +1591,8 @@ func (s_ *FileStub) Dispatch(ordinal_ uint64, data_ []byte, handles_ []_zx.Handl
 		out_.S = s
 		return &out_, err_
 	case FileIoctlOrdinal:
+		fallthrough
+	case FileIoctlGenOrdinal:
 		in_ := fileIoctlRequest{}
 		if _, _, err_ := _bindings.Unmarshal(data_, handles_, &in_); err_ != nil {
 			return nil, err_
@@ -1576,6 +1604,8 @@ func (s_ *FileStub) Dispatch(ordinal_ uint64, data_ []byte, handles_ []_zx.Handl
 		out_.Out = out
 		return &out_, err_
 	case FileReadOrdinal:
+		fallthrough
+	case FileReadGenOrdinal:
 		in_ := fileReadRequest{}
 		if _, _, err_ := _bindings.Unmarshal(data_, handles_, &in_); err_ != nil {
 			return nil, err_
@@ -1586,6 +1616,8 @@ func (s_ *FileStub) Dispatch(ordinal_ uint64, data_ []byte, handles_ []_zx.Handl
 		out_.Data = data
 		return &out_, err_
 	case FileReadAtOrdinal:
+		fallthrough
+	case FileReadAtGenOrdinal:
 		in_ := fileReadAtRequest{}
 		if _, _, err_ := _bindings.Unmarshal(data_, handles_, &in_); err_ != nil {
 			return nil, err_
@@ -1596,6 +1628,8 @@ func (s_ *FileStub) Dispatch(ordinal_ uint64, data_ []byte, handles_ []_zx.Handl
 		out_.Data = data
 		return &out_, err_
 	case FileWriteOrdinal:
+		fallthrough
+	case FileWriteGenOrdinal:
 		in_ := fileWriteRequest{}
 		if _, _, err_ := _bindings.Unmarshal(data_, handles_, &in_); err_ != nil {
 			return nil, err_
@@ -1606,6 +1640,8 @@ func (s_ *FileStub) Dispatch(ordinal_ uint64, data_ []byte, handles_ []_zx.Handl
 		out_.Actual = actual
 		return &out_, err_
 	case FileWriteAtOrdinal:
+		fallthrough
+	case FileWriteAtGenOrdinal:
 		in_ := fileWriteAtRequest{}
 		if _, _, err_ := _bindings.Unmarshal(data_, handles_, &in_); err_ != nil {
 			return nil, err_
@@ -1616,6 +1652,8 @@ func (s_ *FileStub) Dispatch(ordinal_ uint64, data_ []byte, handles_ []_zx.Handl
 		out_.Actual = actual
 		return &out_, err_
 	case FileSeekOrdinal:
+		fallthrough
+	case FileSeekGenOrdinal:
 		in_ := fileSeekRequest{}
 		if _, _, err_ := _bindings.Unmarshal(data_, handles_, &in_); err_ != nil {
 			return nil, err_
@@ -1626,6 +1664,8 @@ func (s_ *FileStub) Dispatch(ordinal_ uint64, data_ []byte, handles_ []_zx.Handl
 		out_.Offset = offset
 		return &out_, err_
 	case FileTruncateOrdinal:
+		fallthrough
+	case FileTruncateGenOrdinal:
 		in_ := fileTruncateRequest{}
 		if _, _, err_ := _bindings.Unmarshal(data_, handles_, &in_); err_ != nil {
 			return nil, err_
@@ -1635,12 +1675,16 @@ func (s_ *FileStub) Dispatch(ordinal_ uint64, data_ []byte, handles_ []_zx.Handl
 		out_.S = s
 		return &out_, err_
 	case FileGetFlagsOrdinal:
+		fallthrough
+	case FileGetFlagsGenOrdinal:
 		s, flags, err_ := s_.Impl.GetFlags()
 		out_ := fileGetFlagsResponse{}
 		out_.S = s
 		out_.Flags = flags
 		return &out_, err_
 	case FileSetFlagsOrdinal:
+		fallthrough
+	case FileSetFlagsGenOrdinal:
 		in_ := fileSetFlagsRequest{}
 		if _, _, err_ := _bindings.Unmarshal(data_, handles_, &in_); err_ != nil {
 			return nil, err_
@@ -1650,6 +1694,8 @@ func (s_ *FileStub) Dispatch(ordinal_ uint64, data_ []byte, handles_ []_zx.Handl
 		out_.S = s
 		return &out_, err_
 	case FileGetBufferOrdinal:
+		fallthrough
+	case FileGetBufferGenOrdinal:
 		in_ := fileGetBufferRequest{}
 		if _, _, err_ := _bindings.Unmarshal(data_, handles_, &in_); err_ != nil {
 			return nil, err_
@@ -1687,8 +1733,8 @@ func (p *FileEventProxy) OnOpen(s int32, info *NodeInfo) error {
 }
 
 const (
-	DirectoryWatcherOnEventOrdinal    uint64 = 546032797 << 32
-	DirectoryWatcherOnEventGenOrdinal uint64 = 546032797 << 32
+	DirectoryWatcherOnEventOrdinal    uint64 = 0x3937a088fe53412a
+	DirectoryWatcherOnEventGenOrdinal uint64 = 0x208bcc9d00000000
 )
 
 type directoryWatcherOnEventRequest struct {
@@ -1736,6 +1782,8 @@ type DirectoryWatcherStub struct {
 func (s_ *DirectoryWatcherStub) Dispatch(ordinal_ uint64, data_ []byte, handles_ []_zx.Handle) (_bindings.Message, error) {
 	switch ordinal_ {
 	case DirectoryWatcherOnEventOrdinal:
+		fallthrough
+	case DirectoryWatcherOnEventGenOrdinal:
 		in_ := directoryWatcherOnEventRequest{}
 		if _, _, err_ := _bindings.Unmarshal(data_, handles_, &in_); err_ != nil {
 			return nil, err_
@@ -1762,38 +1810,38 @@ func (s *DirectoryWatcherService) EventProxyFor(key _bindings.BindingKey) (*Dire
 type DirectoryWatcherEventProxy _bindings.ChannelProxy
 
 const (
-	DirectoryCloneOrdinal          uint64 = 402549324 << 32
-	DirectoryCloneGenOrdinal       uint64 = 402549324 << 32
-	DirectoryCloseOrdinal          uint64 = 1387878023 << 32
-	DirectoryCloseGenOrdinal       uint64 = 1387878023 << 32
-	DirectoryDescribeOrdinal       uint64 = 526573406 << 32
-	DirectoryDescribeGenOrdinal    uint64 = 526573406 << 32
-	DirectoryOnOpenOrdinal         uint64 = 1191225277 << 32
-	DirectoryOnOpenGenOrdinal      uint64 = 1191225277 << 32
-	DirectorySyncOrdinal           uint64 = 1648508842 << 32
-	DirectorySyncGenOrdinal        uint64 = 1648508842 << 32
-	DirectoryGetAttrOrdinal        uint64 = 1166403528 << 32
-	DirectoryGetAttrGenOrdinal     uint64 = 1166403528 << 32
-	DirectorySetAttrOrdinal        uint64 = 198530458 << 32
-	DirectorySetAttrGenOrdinal     uint64 = 198530458 << 32
-	DirectoryIoctlOrdinal          uint64 = 905161895 << 32
-	DirectoryIoctlGenOrdinal       uint64 = 905161895 << 32
-	DirectoryOpenOrdinal           uint64 = 2011483371 << 32
-	DirectoryOpenGenOrdinal        uint64 = 2011483371 << 32
-	DirectoryUnlinkOrdinal         uint64 = 750443289 << 32
-	DirectoryUnlinkGenOrdinal      uint64 = 750443289 << 32
-	DirectoryReadDirentsOrdinal    uint64 = 782580781 << 32
-	DirectoryReadDirentsGenOrdinal uint64 = 782580781 << 32
-	DirectoryRewindOrdinal         uint64 = 1886584199 << 32
-	DirectoryRewindGenOrdinal      uint64 = 1886584199 << 32
-	DirectoryGetTokenOrdinal       uint64 = 840416493 << 32
-	DirectoryGetTokenGenOrdinal    uint64 = 840416493 << 32
-	DirectoryRenameOrdinal         uint64 = 1251258540 << 32
-	DirectoryRenameGenOrdinal      uint64 = 1251258540 << 32
-	DirectoryLinkOrdinal           uint64 = 462052964 << 32
-	DirectoryLinkGenOrdinal        uint64 = 462052964 << 32
-	DirectoryWatchOrdinal          uint64 = 1522700084 << 32
-	DirectoryWatchGenOrdinal       uint64 = 1522700084 << 32
+	DirectoryCloneOrdinal          uint64 = 0x5a61678f293ce16f
+	DirectoryCloneGenOrdinal       uint64 = 0x17fe6a4c00000000
+	DirectoryCloseOrdinal          uint64 = 0x5309c5bd1c33dc44
+	DirectoryCloseGenOrdinal       uint64 = 0x52b9568700000000
+	DirectoryDescribeOrdinal       uint64 = 0xffcec215078dea0
+	DirectoryDescribeGenOrdinal    uint64 = 0x1f62df5e00000000
+	DirectoryOnOpenOrdinal         uint64 = 0x7fc7bbb1dbfd1972
+	DirectoryOnOpenGenOrdinal      uint64 = 0x4700a7bd00000000
+	DirectorySyncOrdinal           uint64 = 0x189d88326c18b519
+	DirectorySyncGenOrdinal        uint64 = 0x62423faa00000000
+	DirectoryGetAttrOrdinal        uint64 = 0x78985e216314dafd
+	DirectoryGetAttrGenOrdinal     uint64 = 0x4585e7c800000000
+	DirectorySetAttrOrdinal        uint64 = 0x4186c0f40d938f46
+	DirectorySetAttrGenOrdinal     uint64 = 0xbd5559a00000000
+	DirectoryIoctlOrdinal          uint64 = 0x45afae358dcb5b88
+	DirectoryIoctlGenOrdinal       uint64 = 0x35f3aca700000000
+	DirectoryOpenOrdinal           uint64 = 0x2c5044561d685ec0
+	DirectoryOpenGenOrdinal        uint64 = 0x77e4cceb00000000
+	DirectoryUnlinkOrdinal         uint64 = 0x5a0ff90760a8bc23
+	DirectoryUnlinkGenOrdinal      uint64 = 0x2cbadb1900000000
+	DirectoryReadDirentsOrdinal    uint64 = 0x3582806bf27faa0a
+	DirectoryReadDirentsGenOrdinal uint64 = 0x2ea53c2d00000000
+	DirectoryRewindOrdinal         uint64 = 0x16b1202af0f34c71
+	DirectoryRewindGenOrdinal      uint64 = 0x7072fd8700000000
+	DirectoryGetTokenOrdinal       uint64 = 0x26ae9d18763c8655
+	DirectoryGetTokenGenOrdinal    uint64 = 0x3217bced00000000
+	DirectoryRenameOrdinal         uint64 = 0xa8e00a247f3c905
+	DirectoryRenameGenOrdinal      uint64 = 0x4a94b0ac00000000
+	DirectoryLinkOrdinal           uint64 = 0x740604c0c7c930e7
+	DirectoryLinkGenOrdinal        uint64 = 0x1b8a5e6400000000
+	DirectoryWatchOrdinal          uint64 = 0x5717193a59d66d91
+	DirectoryWatchGenOrdinal       uint64 = 0x5ac28f3400000000
 )
 
 type directoryCloneRequest struct {
@@ -2074,19 +2122,19 @@ type DirectoryInterface _bindings.ChannelProxy
 // Create another connection to the same remote object.
 //
 // `flags` may be any of:
-// - OPEN_RIGHT_*
-// - OPEN_FLAG_APPEND
-// - OPEN_FLAG_NO_REMOTE
-// - OPEN_FLAG_DESCRIBE
-// - CLONE_FLAG_SAME_RIGHTS
+// - `OPEN_RIGHT_*`
+// - `OPEN_FLAG_APPEND`
+// - `OPEN_FLAG_NO_REMOTE`
+// - `OPEN_FLAG_DESCRIBE`
+// - `CLONE_FLAG_SAME_RIGHTS`
 //
 // All other flags are ignored.
 //
-// The OPEN_RIGHT_* bits in `flags` request corresponding rights over the resulting
+// The `OPEN_RIGHT_*` bits in `flags` request corresponding rights over the resulting
 // cloned object.
 // The cloned object must have rights less than or equal to the original object.
-// Alternatively, pass CLONE_FLAG_SAME_RIGHTS to inherit the rights on the source connection.
-// It is invalid to pass any of the OPEN_RIGHT_* flags together with CLONE_FLAG_SAME_RIGHTS.
+// Alternatively, pass `CLONE_FLAG_SAME_RIGHTS` to inherit the rights on the source connection.
+// It is invalid to pass any of the `OPEN_RIGHT_*` flags together with `CLONE_FLAG_SAME_RIGHTS`.
 func (p *DirectoryInterface) Clone(flags uint32, object NodeInterfaceRequest) error {
 	req_ := &directoryCloneRequest{
 		Flags:  flags,
@@ -2124,7 +2172,7 @@ func (p *DirectoryInterface) Describe() (NodeInfo, error) {
 // (the same as would be returned by `Describe`).
 func (p *DirectoryInterface) ExpectOnOpen() (int32, *NodeInfo, error) {
 	resp_ := &directoryOnOpenResponse{}
-	err := ((*_bindings.ChannelProxy)(p)).Recv(DirectoryOnOpenOrdinal, resp_)
+	err := ((*_bindings.ChannelProxy)(p)).Recv(DirectoryOnOpenOrdinal, resp_, DirectoryOnOpenGenOrdinal)
 	return resp_.S, resp_.Info, err
 }
 
@@ -2149,9 +2197,9 @@ func (p *DirectoryInterface) GetAttr() (int32, NodeAttributes, error) {
 }
 
 // Updates information about the node.
-// `flags` may be any of NODE_ATTRIBUTE_FLAG_*.
+// `flags` may be any of `NODE_ATTRIBUTE_FLAG_*`.
 //
-// This method requires following rights: OPEN_RIGHT_WRITABLE.
+// This method requires following rights: `OPEN_RIGHT_WRITABLE`.
 func (p *DirectoryInterface) SetAttr(flags uint32, attributes NodeAttributes) (int32, error) {
 	req_ := &directorySetAttrRequest{
 		Flags:      flags,
@@ -2180,14 +2228,14 @@ func (p *DirectoryInterface) Ioctl(opcode uint32, maxOut uint64, handles []_zx.H
 // `path` may contain multiple segments, separated by "/" characters,
 // and should never be empty i.e. "" is an invalid path.
 //
-// `flags` may be any of the OPEN_FLAG_* and OPEN_RIGHT_* values, bitwise ORed together.
-// The OPEN_FLAG_DESCRIBE flag may cause an `OnOpen` event to be transmitted
+// `flags` may be any of the `OPEN_FLAG_*` and `OPEN_RIGHT_*` values, bitwise ORed together.
+// The `OPEN_FLAG_DESCRIBE` flag may cause an `OnOpen` event to be transmitted
 // on the `object` handle, indicating the type of object opened.
 //
 // If an unknown value is sent for either flags or mode, the connection should
 // be closed.
 //
-// OPEN_RIGHTS_* flags provided in `flags` will restrict access rights on the `object` channel
+// `OPEN_RIGHTS_*` flags provided in `flags` will restrict access rights on the `object` channel
 // which will be connected to the opened entity.
 //
 // Rights are never increased. When you open a nested entity within a directory, you may only
@@ -2195,8 +2243,8 @@ func (p *DirectoryInterface) Ioctl(opcode uint32, maxOut uint64, handles []_zx.H
 // Exceeding those rights causes an access denied error to be transmitted in the
 // `OnOpen` event if applicable, and the `object` connection closed.
 //
-// The caller must specify either one or more of the OPEN_RIGHT_* flags, or
-// the OPEN_FLAG_NODE_REFERENCE flag.
+// The caller must specify either one or more of the `OPEN_RIGHT_*` flags, or
+// the `OPEN_FLAG_NODE_REFERENCE` flag.
 func (p *DirectoryInterface) Open(flags uint32, mode uint32, path string, object NodeInterfaceRequest) error {
 	req_ := &directoryOpenRequest{
 		Flags:  flags,
@@ -2225,16 +2273,16 @@ func (p *DirectoryInterface) Open(flags uint32, mode uint32, path string, object
 // originally accessed Directory.
 //
 // Returns:
-//   ZX_ERR_ACCESS_DENIED if the connection (or the underlying filesystem) does not
+//   `ZX_ERR_ACCESS_DENIED` if the connection (or the underlying filesystem) does not
 //     allow writable access.
-//   ZX_ERR_INVALID_ARGS if `path` contains ".." segments.
-//   ZX_ERR_NOT_EMPTY if `path` refers to a non-empty directory.
-//   ZX_ERR_UNAVAILABLE if `path` refers to a mount point, containing a remote channel.
-//   ZX_ERR_UNAVAILABLE if `path` is ".".
+//   `ZX_ERR_INVALID_ARGS` if `path` contains ".." segments.
+//   `ZX_ERR_NOT_EMPTY` if `path` refers to a non-empty directory.
+//   `ZX_ERR_UNAVAILABLE` if `path` refers to a mount point, containing a remote channel.
+//   `ZX_ERR_UNAVAILABLE` if `path` is ".".
 //
 // Other errors may be returned for filesystem-specific reasons.
 //
-// This method requires following rights: OPEN_RIGHT_WRITABLE.
+// This method requires following rights: `OPEN_RIGHT_WRITABLE`.
 func (p *DirectoryInterface) Unlink(path string) (int32, error) {
 	req_ := &directoryUnlinkRequest{
 		Path: path,
@@ -2256,7 +2304,7 @@ func (p *DirectoryInterface) Unlink(path string) (int32, error) {
 //   // Describes the length of the dirent name.
 //   uint8 size;
 //   // Describes the type of the entry. Aligned with the
-//   /// POSIX d_type values. Use DIRENT_TYPE_* constants.
+//   /// POSIX d_type values. Use `DIRENT_TYPE_*` constants.
 //   uint8 type;
 //   // Unterminated name of entry.
 //   char name[0];
@@ -2286,7 +2334,7 @@ func (p *DirectoryInterface) Rewind() (int32, error) {
 // Acquires a token to a Directory which can be used to identify
 // access to it at a later point in time.
 //
-// This method requires following rights: OPEN_RIGHT_WRITABLE.
+// This method requires following rights: `OPEN_RIGHT_WRITABLE`.
 func (p *DirectoryInterface) GetToken() (int32, _zx.Handle, error) {
 	var req_ _bindings.Message
 	resp_ := &directoryGetTokenResponse{}
@@ -2297,11 +2345,11 @@ func (p *DirectoryInterface) GetToken() (int32, _zx.Handle, error) {
 // Renames an object named src to the name dst, in a directory represented by token.
 //
 // `src/dst` must be resolved object names. Including "/" in any position
-// other than the end of the string will return ZX_ERR_INVALID_ARGS.
+// other than the end of the string will return `ZX_ERR_INVALID_ARGS`.
 // Returning "/" at the end of either string implies that it must be a
-// directory, or else ZX_ERR_NOT_DIR should be returned.
+// directory, or else `ZX_ERR_NOT_DIR` should be returned.
 //
-// This method requires following rights: OPEN_RIGHT_WRITABLE.
+// This method requires following rights: `OPEN_RIGHT_WRITABLE`.
 func (p *DirectoryInterface) Rename(src string, dstParentToken _zx.Handle, dst string) (int32, error) {
 	req_ := &directoryRenameRequest{
 		Src:            src,
@@ -2317,12 +2365,12 @@ func (p *DirectoryInterface) Rename(src string, dstParentToken _zx.Handle, dst s
 // token.
 //
 // `src` must be a resolved object name. Including "/" in the string will
-// return ZX_ERR_INVALID_ARGS.
+// return `ZX_ERR_INVALID_ARGS`.
 //
 // `dst` must be a resolved object name. Including "/" in the string will
-// return ZX_ERR_INVALID_ARGS.
+// return `ZX_ERR_INVALID_ARGS`.
 //
-// This method requires following rights: OPEN_RIGHT_WRITABLE.
+// This method requires following rights: `OPEN_RIGHT_WRITABLE`.
 func (p *DirectoryInterface) Link(src string, dstParentToken _zx.Handle, dst string) (int32, error) {
 	req_ := &directoryLinkRequest{
 		Src:            src,
@@ -2367,19 +2415,19 @@ type Directory interface {
 	// Create another connection to the same remote object.
 	//
 	// `flags` may be any of:
-	// - OPEN_RIGHT_*
-	// - OPEN_FLAG_APPEND
-	// - OPEN_FLAG_NO_REMOTE
-	// - OPEN_FLAG_DESCRIBE
-	// - CLONE_FLAG_SAME_RIGHTS
+	// - `OPEN_RIGHT_*`
+	// - `OPEN_FLAG_APPEND`
+	// - `OPEN_FLAG_NO_REMOTE`
+	// - `OPEN_FLAG_DESCRIBE`
+	// - `CLONE_FLAG_SAME_RIGHTS`
 	//
 	// All other flags are ignored.
 	//
-	// The OPEN_RIGHT_* bits in `flags` request corresponding rights over the resulting
+	// The `OPEN_RIGHT_*` bits in `flags` request corresponding rights over the resulting
 	// cloned object.
 	// The cloned object must have rights less than or equal to the original object.
-	// Alternatively, pass CLONE_FLAG_SAME_RIGHTS to inherit the rights on the source connection.
-	// It is invalid to pass any of the OPEN_RIGHT_* flags together with CLONE_FLAG_SAME_RIGHTS.
+	// Alternatively, pass `CLONE_FLAG_SAME_RIGHTS` to inherit the rights on the source connection.
+	// It is invalid to pass any of the `OPEN_RIGHT_*` flags together with `CLONE_FLAG_SAME_RIGHTS`.
 	Clone(flags uint32, object NodeInterfaceRequest) error
 	// Terminates connection with object.
 	//
@@ -2404,9 +2452,9 @@ type Directory interface {
 	// This method does not require any rights.
 	GetAttr() (int32, NodeAttributes, error)
 	// Updates information about the node.
-	// `flags` may be any of NODE_ATTRIBUTE_FLAG_*.
+	// `flags` may be any of `NODE_ATTRIBUTE_FLAG_*`.
 	//
-	// This method requires following rights: OPEN_RIGHT_WRITABLE.
+	// This method requires following rights: `OPEN_RIGHT_WRITABLE`.
 	SetAttr(flags uint32, attributes NodeAttributes) (int32, error)
 	// Deprecated. Only for use with compatibility with devhost.
 	Ioctl(opcode uint32, maxOut uint64, handles []_zx.Handle, in []uint8) (int32, []_zx.Handle, []uint8, error)
@@ -2415,14 +2463,14 @@ type Directory interface {
 	// `path` may contain multiple segments, separated by "/" characters,
 	// and should never be empty i.e. "" is an invalid path.
 	//
-	// `flags` may be any of the OPEN_FLAG_* and OPEN_RIGHT_* values, bitwise ORed together.
-	// The OPEN_FLAG_DESCRIBE flag may cause an `OnOpen` event to be transmitted
+	// `flags` may be any of the `OPEN_FLAG_*` and `OPEN_RIGHT_*` values, bitwise ORed together.
+	// The `OPEN_FLAG_DESCRIBE` flag may cause an `OnOpen` event to be transmitted
 	// on the `object` handle, indicating the type of object opened.
 	//
 	// If an unknown value is sent for either flags or mode, the connection should
 	// be closed.
 	//
-	// OPEN_RIGHTS_* flags provided in `flags` will restrict access rights on the `object` channel
+	// `OPEN_RIGHTS_*` flags provided in `flags` will restrict access rights on the `object` channel
 	// which will be connected to the opened entity.
 	//
 	// Rights are never increased. When you open a nested entity within a directory, you may only
@@ -2430,8 +2478,8 @@ type Directory interface {
 	// Exceeding those rights causes an access denied error to be transmitted in the
 	// `OnOpen` event if applicable, and the `object` connection closed.
 	//
-	// The caller must specify either one or more of the OPEN_RIGHT_* flags, or
-	// the OPEN_FLAG_NODE_REFERENCE flag.
+	// The caller must specify either one or more of the `OPEN_RIGHT_*` flags, or
+	// the `OPEN_FLAG_NODE_REFERENCE` flag.
 	Open(flags uint32, mode uint32, path string, object NodeInterfaceRequest) error
 	// Detaches an object from this directory object.
 	//
@@ -2450,16 +2498,16 @@ type Directory interface {
 	// originally accessed Directory.
 	//
 	// Returns:
-	//   ZX_ERR_ACCESS_DENIED if the connection (or the underlying filesystem) does not
+	//   `ZX_ERR_ACCESS_DENIED` if the connection (or the underlying filesystem) does not
 	//     allow writable access.
-	//   ZX_ERR_INVALID_ARGS if `path` contains ".." segments.
-	//   ZX_ERR_NOT_EMPTY if `path` refers to a non-empty directory.
-	//   ZX_ERR_UNAVAILABLE if `path` refers to a mount point, containing a remote channel.
-	//   ZX_ERR_UNAVAILABLE if `path` is ".".
+	//   `ZX_ERR_INVALID_ARGS` if `path` contains ".." segments.
+	//   `ZX_ERR_NOT_EMPTY` if `path` refers to a non-empty directory.
+	//   `ZX_ERR_UNAVAILABLE` if `path` refers to a mount point, containing a remote channel.
+	//   `ZX_ERR_UNAVAILABLE` if `path` is ".".
 	//
 	// Other errors may be returned for filesystem-specific reasons.
 	//
-	// This method requires following rights: OPEN_RIGHT_WRITABLE.
+	// This method requires following rights: `OPEN_RIGHT_WRITABLE`.
 	Unlink(path string) (int32, error)
 	// Reads a collection of variably sized dirents into a buffer.
 	// The number of dirents in a directory may be very large: akin to
@@ -2473,7 +2521,7 @@ type Directory interface {
 	//   // Describes the length of the dirent name.
 	//   uint8 size;
 	//   // Describes the type of the entry. Aligned with the
-	//   /// POSIX d_type values. Use DIRENT_TYPE_* constants.
+	//   /// POSIX d_type values. Use `DIRENT_TYPE_*` constants.
 	//   uint8 type;
 	//   // Unterminated name of entry.
 	//   char name[0];
@@ -2489,27 +2537,27 @@ type Directory interface {
 	// Acquires a token to a Directory which can be used to identify
 	// access to it at a later point in time.
 	//
-	// This method requires following rights: OPEN_RIGHT_WRITABLE.
+	// This method requires following rights: `OPEN_RIGHT_WRITABLE`.
 	GetToken() (int32, _zx.Handle, error)
 	// Renames an object named src to the name dst, in a directory represented by token.
 	//
 	// `src/dst` must be resolved object names. Including "/" in any position
-	// other than the end of the string will return ZX_ERR_INVALID_ARGS.
+	// other than the end of the string will return `ZX_ERR_INVALID_ARGS`.
 	// Returning "/" at the end of either string implies that it must be a
-	// directory, or else ZX_ERR_NOT_DIR should be returned.
+	// directory, or else `ZX_ERR_NOT_DIR` should be returned.
 	//
-	// This method requires following rights: OPEN_RIGHT_WRITABLE.
+	// This method requires following rights: `OPEN_RIGHT_WRITABLE`.
 	Rename(src string, dstParentToken _zx.Handle, dst string) (int32, error)
 	// Creates a link to an object named src by the name dst, within a directory represented by
 	// token.
 	//
 	// `src` must be a resolved object name. Including "/" in the string will
-	// return ZX_ERR_INVALID_ARGS.
+	// return `ZX_ERR_INVALID_ARGS`.
 	//
 	// `dst` must be a resolved object name. Including "/" in the string will
-	// return ZX_ERR_INVALID_ARGS.
+	// return `ZX_ERR_INVALID_ARGS`.
 	//
-	// This method requires following rights: OPEN_RIGHT_WRITABLE.
+	// This method requires following rights: `OPEN_RIGHT_WRITABLE`.
 	Link(src string, dstParentToken _zx.Handle, dst string) (int32, error)
 	// Watches a directory, receiving events of added messages on the
 	// watcher request channel.
@@ -2547,6 +2595,8 @@ type DirectoryStub struct {
 func (s_ *DirectoryStub) Dispatch(ordinal_ uint64, data_ []byte, handles_ []_zx.Handle) (_bindings.Message, error) {
 	switch ordinal_ {
 	case DirectoryCloneOrdinal:
+		fallthrough
+	case DirectoryCloneGenOrdinal:
 		in_ := directoryCloneRequest{}
 		if _, _, err_ := _bindings.Unmarshal(data_, handles_, &in_); err_ != nil {
 			return nil, err_
@@ -2554,27 +2604,37 @@ func (s_ *DirectoryStub) Dispatch(ordinal_ uint64, data_ []byte, handles_ []_zx.
 		err_ := s_.Impl.Clone(in_.Flags, in_.Object)
 		return nil, err_
 	case DirectoryCloseOrdinal:
+		fallthrough
+	case DirectoryCloseGenOrdinal:
 		s, err_ := s_.Impl.Close()
 		out_ := directoryCloseResponse{}
 		out_.S = s
 		return &out_, err_
 	case DirectoryDescribeOrdinal:
+		fallthrough
+	case DirectoryDescribeGenOrdinal:
 		info, err_ := s_.Impl.Describe()
 		out_ := directoryDescribeResponse{}
 		out_.Info = info
 		return &out_, err_
 	case DirectorySyncOrdinal:
+		fallthrough
+	case DirectorySyncGenOrdinal:
 		s, err_ := s_.Impl.Sync()
 		out_ := directorySyncResponse{}
 		out_.S = s
 		return &out_, err_
 	case DirectoryGetAttrOrdinal:
+		fallthrough
+	case DirectoryGetAttrGenOrdinal:
 		s, attributes, err_ := s_.Impl.GetAttr()
 		out_ := directoryGetAttrResponse{}
 		out_.S = s
 		out_.Attributes = attributes
 		return &out_, err_
 	case DirectorySetAttrOrdinal:
+		fallthrough
+	case DirectorySetAttrGenOrdinal:
 		in_ := directorySetAttrRequest{}
 		if _, _, err_ := _bindings.Unmarshal(data_, handles_, &in_); err_ != nil {
 			return nil, err_
@@ -2584,6 +2644,8 @@ func (s_ *DirectoryStub) Dispatch(ordinal_ uint64, data_ []byte, handles_ []_zx.
 		out_.S = s
 		return &out_, err_
 	case DirectoryIoctlOrdinal:
+		fallthrough
+	case DirectoryIoctlGenOrdinal:
 		in_ := directoryIoctlRequest{}
 		if _, _, err_ := _bindings.Unmarshal(data_, handles_, &in_); err_ != nil {
 			return nil, err_
@@ -2595,6 +2657,8 @@ func (s_ *DirectoryStub) Dispatch(ordinal_ uint64, data_ []byte, handles_ []_zx.
 		out_.Out = out
 		return &out_, err_
 	case DirectoryOpenOrdinal:
+		fallthrough
+	case DirectoryOpenGenOrdinal:
 		in_ := directoryOpenRequest{}
 		if _, _, err_ := _bindings.Unmarshal(data_, handles_, &in_); err_ != nil {
 			return nil, err_
@@ -2602,6 +2666,8 @@ func (s_ *DirectoryStub) Dispatch(ordinal_ uint64, data_ []byte, handles_ []_zx.
 		err_ := s_.Impl.Open(in_.Flags, in_.Mode, in_.Path, in_.Object)
 		return nil, err_
 	case DirectoryUnlinkOrdinal:
+		fallthrough
+	case DirectoryUnlinkGenOrdinal:
 		in_ := directoryUnlinkRequest{}
 		if _, _, err_ := _bindings.Unmarshal(data_, handles_, &in_); err_ != nil {
 			return nil, err_
@@ -2611,6 +2677,8 @@ func (s_ *DirectoryStub) Dispatch(ordinal_ uint64, data_ []byte, handles_ []_zx.
 		out_.S = s
 		return &out_, err_
 	case DirectoryReadDirentsOrdinal:
+		fallthrough
+	case DirectoryReadDirentsGenOrdinal:
 		in_ := directoryReadDirentsRequest{}
 		if _, _, err_ := _bindings.Unmarshal(data_, handles_, &in_); err_ != nil {
 			return nil, err_
@@ -2621,17 +2689,23 @@ func (s_ *DirectoryStub) Dispatch(ordinal_ uint64, data_ []byte, handles_ []_zx.
 		out_.Dirents = dirents
 		return &out_, err_
 	case DirectoryRewindOrdinal:
+		fallthrough
+	case DirectoryRewindGenOrdinal:
 		s, err_ := s_.Impl.Rewind()
 		out_ := directoryRewindResponse{}
 		out_.S = s
 		return &out_, err_
 	case DirectoryGetTokenOrdinal:
+		fallthrough
+	case DirectoryGetTokenGenOrdinal:
 		s, token, err_ := s_.Impl.GetToken()
 		out_ := directoryGetTokenResponse{}
 		out_.S = s
 		out_.Token = token
 		return &out_, err_
 	case DirectoryRenameOrdinal:
+		fallthrough
+	case DirectoryRenameGenOrdinal:
 		in_ := directoryRenameRequest{}
 		if _, _, err_ := _bindings.Unmarshal(data_, handles_, &in_); err_ != nil {
 			return nil, err_
@@ -2641,6 +2715,8 @@ func (s_ *DirectoryStub) Dispatch(ordinal_ uint64, data_ []byte, handles_ []_zx.
 		out_.S = s
 		return &out_, err_
 	case DirectoryLinkOrdinal:
+		fallthrough
+	case DirectoryLinkGenOrdinal:
 		in_ := directoryLinkRequest{}
 		if _, _, err_ := _bindings.Unmarshal(data_, handles_, &in_); err_ != nil {
 			return nil, err_
@@ -2650,6 +2726,8 @@ func (s_ *DirectoryStub) Dispatch(ordinal_ uint64, data_ []byte, handles_ []_zx.
 		out_.S = s
 		return &out_, err_
 	case DirectoryWatchOrdinal:
+		fallthrough
+	case DirectoryWatchGenOrdinal:
 		in_ := directoryWatchRequest{}
 		if _, _, err_ := _bindings.Unmarshal(data_, handles_, &in_); err_ != nil {
 			return nil, err_
@@ -2686,50 +2764,50 @@ func (p *DirectoryEventProxy) OnOpen(s int32, info *NodeInfo) error {
 }
 
 const (
-	DirectoryAdminCloneOrdinal              uint64 = 402549324 << 32
-	DirectoryAdminCloneGenOrdinal           uint64 = 402549324 << 32
-	DirectoryAdminCloseOrdinal              uint64 = 1387878023 << 32
-	DirectoryAdminCloseGenOrdinal           uint64 = 1387878023 << 32
-	DirectoryAdminDescribeOrdinal           uint64 = 526573406 << 32
-	DirectoryAdminDescribeGenOrdinal        uint64 = 526573406 << 32
-	DirectoryAdminOnOpenOrdinal             uint64 = 1191225277 << 32
-	DirectoryAdminOnOpenGenOrdinal          uint64 = 1191225277 << 32
-	DirectoryAdminSyncOrdinal               uint64 = 1648508842 << 32
-	DirectoryAdminSyncGenOrdinal            uint64 = 1648508842 << 32
-	DirectoryAdminGetAttrOrdinal            uint64 = 1166403528 << 32
-	DirectoryAdminGetAttrGenOrdinal         uint64 = 1166403528 << 32
-	DirectoryAdminSetAttrOrdinal            uint64 = 198530458 << 32
-	DirectoryAdminSetAttrGenOrdinal         uint64 = 198530458 << 32
-	DirectoryAdminIoctlOrdinal              uint64 = 905161895 << 32
-	DirectoryAdminIoctlGenOrdinal           uint64 = 905161895 << 32
-	DirectoryAdminOpenOrdinal               uint64 = 2011483371 << 32
-	DirectoryAdminOpenGenOrdinal            uint64 = 2011483371 << 32
-	DirectoryAdminUnlinkOrdinal             uint64 = 750443289 << 32
-	DirectoryAdminUnlinkGenOrdinal          uint64 = 750443289 << 32
-	DirectoryAdminReadDirentsOrdinal        uint64 = 782580781 << 32
-	DirectoryAdminReadDirentsGenOrdinal     uint64 = 782580781 << 32
-	DirectoryAdminRewindOrdinal             uint64 = 1886584199 << 32
-	DirectoryAdminRewindGenOrdinal          uint64 = 1886584199 << 32
-	DirectoryAdminGetTokenOrdinal           uint64 = 840416493 << 32
-	DirectoryAdminGetTokenGenOrdinal        uint64 = 840416493 << 32
-	DirectoryAdminRenameOrdinal             uint64 = 1251258540 << 32
-	DirectoryAdminRenameGenOrdinal          uint64 = 1251258540 << 32
-	DirectoryAdminLinkOrdinal               uint64 = 462052964 << 32
-	DirectoryAdminLinkGenOrdinal            uint64 = 462052964 << 32
-	DirectoryAdminWatchOrdinal              uint64 = 1522700084 << 32
-	DirectoryAdminWatchGenOrdinal           uint64 = 1522700084 << 32
-	DirectoryAdminMountOrdinal              uint64 = 2120159974 << 32
-	DirectoryAdminMountGenOrdinal           uint64 = 2120159974 << 32
-	DirectoryAdminMountAndCreateOrdinal     uint64 = 841348753 << 32
-	DirectoryAdminMountAndCreateGenOrdinal  uint64 = 841348753 << 32
-	DirectoryAdminUnmountOrdinal            uint64 = 620898132 << 32
-	DirectoryAdminUnmountGenOrdinal         uint64 = 620898132 << 32
-	DirectoryAdminUnmountNodeOrdinal        uint64 = 383400103 << 32
-	DirectoryAdminUnmountNodeGenOrdinal     uint64 = 383400103 << 32
-	DirectoryAdminQueryFilesystemOrdinal    uint64 = 1713999250 << 32
-	DirectoryAdminQueryFilesystemGenOrdinal uint64 = 1713999250 << 32
-	DirectoryAdminGetDevicePathOrdinal      uint64 = 787943096 << 32
-	DirectoryAdminGetDevicePathGenOrdinal   uint64 = 787943096 << 32
+	DirectoryAdminCloneOrdinal              uint64 = 0x5a61678f293ce16f
+	DirectoryAdminCloneGenOrdinal           uint64 = 0x17fe6a4c00000000
+	DirectoryAdminCloseOrdinal              uint64 = 0x5309c5bd1c33dc44
+	DirectoryAdminCloseGenOrdinal           uint64 = 0x52b9568700000000
+	DirectoryAdminDescribeOrdinal           uint64 = 0xffcec215078dea0
+	DirectoryAdminDescribeGenOrdinal        uint64 = 0x1f62df5e00000000
+	DirectoryAdminOnOpenOrdinal             uint64 = 0x7fc7bbb1dbfd1972
+	DirectoryAdminOnOpenGenOrdinal          uint64 = 0x4700a7bd00000000
+	DirectoryAdminSyncOrdinal               uint64 = 0x189d88326c18b519
+	DirectoryAdminSyncGenOrdinal            uint64 = 0x62423faa00000000
+	DirectoryAdminGetAttrOrdinal            uint64 = 0x78985e216314dafd
+	DirectoryAdminGetAttrGenOrdinal         uint64 = 0x4585e7c800000000
+	DirectoryAdminSetAttrOrdinal            uint64 = 0x4186c0f40d938f46
+	DirectoryAdminSetAttrGenOrdinal         uint64 = 0xbd5559a00000000
+	DirectoryAdminIoctlOrdinal              uint64 = 0x45afae358dcb5b88
+	DirectoryAdminIoctlGenOrdinal           uint64 = 0x35f3aca700000000
+	DirectoryAdminOpenOrdinal               uint64 = 0x2c5044561d685ec0
+	DirectoryAdminOpenGenOrdinal            uint64 = 0x77e4cceb00000000
+	DirectoryAdminUnlinkOrdinal             uint64 = 0x5a0ff90760a8bc23
+	DirectoryAdminUnlinkGenOrdinal          uint64 = 0x2cbadb1900000000
+	DirectoryAdminReadDirentsOrdinal        uint64 = 0x3582806bf27faa0a
+	DirectoryAdminReadDirentsGenOrdinal     uint64 = 0x2ea53c2d00000000
+	DirectoryAdminRewindOrdinal             uint64 = 0x16b1202af0f34c71
+	DirectoryAdminRewindGenOrdinal          uint64 = 0x7072fd8700000000
+	DirectoryAdminGetTokenOrdinal           uint64 = 0x26ae9d18763c8655
+	DirectoryAdminGetTokenGenOrdinal        uint64 = 0x3217bced00000000
+	DirectoryAdminRenameOrdinal             uint64 = 0xa8e00a247f3c905
+	DirectoryAdminRenameGenOrdinal          uint64 = 0x4a94b0ac00000000
+	DirectoryAdminLinkOrdinal               uint64 = 0x740604c0c7c930e7
+	DirectoryAdminLinkGenOrdinal            uint64 = 0x1b8a5e6400000000
+	DirectoryAdminWatchOrdinal              uint64 = 0x5717193a59d66d91
+	DirectoryAdminWatchGenOrdinal           uint64 = 0x5ac28f3400000000
+	DirectoryAdminMountOrdinal              uint64 = 0xfa166d1522c27d0
+	DirectoryAdminMountGenOrdinal           uint64 = 0x7e5f12e600000000
+	DirectoryAdminMountAndCreateOrdinal     uint64 = 0x7bc782242022b3b3
+	DirectoryAdminMountAndCreateGenOrdinal  uint64 = 0x3225f69100000000
+	DirectoryAdminUnmountOrdinal            uint64 = 0x7da45d654c35c9a4
+	DirectoryAdminUnmountGenOrdinal         uint64 = 0x2502275400000000
+	DirectoryAdminUnmountNodeOrdinal        uint64 = 0x26b9d90ebe5f93db
+	DirectoryAdminUnmountNodeGenOrdinal     uint64 = 0x16da38a700000000
+	DirectoryAdminQueryFilesystemOrdinal    uint64 = 0x4a879480f1d7875d
+	DirectoryAdminQueryFilesystemGenOrdinal uint64 = 0x66298d9200000000
+	DirectoryAdminGetDevicePathOrdinal      uint64 = 0x76f2e3c7331f815b
+	DirectoryAdminGetDevicePathGenOrdinal   uint64 = 0x2ef70eb800000000
 )
 
 type directoryAdminCloneRequest struct {
@@ -3103,19 +3181,19 @@ type DirectoryAdminInterface _bindings.ChannelProxy
 // Create another connection to the same remote object.
 //
 // `flags` may be any of:
-// - OPEN_RIGHT_*
-// - OPEN_FLAG_APPEND
-// - OPEN_FLAG_NO_REMOTE
-// - OPEN_FLAG_DESCRIBE
-// - CLONE_FLAG_SAME_RIGHTS
+// - `OPEN_RIGHT_*`
+// - `OPEN_FLAG_APPEND`
+// - `OPEN_FLAG_NO_REMOTE`
+// - `OPEN_FLAG_DESCRIBE`
+// - `CLONE_FLAG_SAME_RIGHTS`
 //
 // All other flags are ignored.
 //
-// The OPEN_RIGHT_* bits in `flags` request corresponding rights over the resulting
+// The `OPEN_RIGHT_*` bits in `flags` request corresponding rights over the resulting
 // cloned object.
 // The cloned object must have rights less than or equal to the original object.
-// Alternatively, pass CLONE_FLAG_SAME_RIGHTS to inherit the rights on the source connection.
-// It is invalid to pass any of the OPEN_RIGHT_* flags together with CLONE_FLAG_SAME_RIGHTS.
+// Alternatively, pass `CLONE_FLAG_SAME_RIGHTS` to inherit the rights on the source connection.
+// It is invalid to pass any of the `OPEN_RIGHT_*` flags together with `CLONE_FLAG_SAME_RIGHTS`.
 func (p *DirectoryAdminInterface) Clone(flags uint32, object NodeInterfaceRequest) error {
 	req_ := &directoryAdminCloneRequest{
 		Flags:  flags,
@@ -3153,7 +3231,7 @@ func (p *DirectoryAdminInterface) Describe() (NodeInfo, error) {
 // (the same as would be returned by `Describe`).
 func (p *DirectoryAdminInterface) ExpectOnOpen() (int32, *NodeInfo, error) {
 	resp_ := &directoryAdminOnOpenResponse{}
-	err := ((*_bindings.ChannelProxy)(p)).Recv(DirectoryAdminOnOpenOrdinal, resp_)
+	err := ((*_bindings.ChannelProxy)(p)).Recv(DirectoryAdminOnOpenOrdinal, resp_, DirectoryAdminOnOpenGenOrdinal)
 	return resp_.S, resp_.Info, err
 }
 
@@ -3178,9 +3256,9 @@ func (p *DirectoryAdminInterface) GetAttr() (int32, NodeAttributes, error) {
 }
 
 // Updates information about the node.
-// `flags` may be any of NODE_ATTRIBUTE_FLAG_*.
+// `flags` may be any of `NODE_ATTRIBUTE_FLAG_*`.
 //
-// This method requires following rights: OPEN_RIGHT_WRITABLE.
+// This method requires following rights: `OPEN_RIGHT_WRITABLE`.
 func (p *DirectoryAdminInterface) SetAttr(flags uint32, attributes NodeAttributes) (int32, error) {
 	req_ := &directoryAdminSetAttrRequest{
 		Flags:      flags,
@@ -3209,14 +3287,14 @@ func (p *DirectoryAdminInterface) Ioctl(opcode uint32, maxOut uint64, handles []
 // `path` may contain multiple segments, separated by "/" characters,
 // and should never be empty i.e. "" is an invalid path.
 //
-// `flags` may be any of the OPEN_FLAG_* and OPEN_RIGHT_* values, bitwise ORed together.
-// The OPEN_FLAG_DESCRIBE flag may cause an `OnOpen` event to be transmitted
+// `flags` may be any of the `OPEN_FLAG_*` and `OPEN_RIGHT_*` values, bitwise ORed together.
+// The `OPEN_FLAG_DESCRIBE` flag may cause an `OnOpen` event to be transmitted
 // on the `object` handle, indicating the type of object opened.
 //
 // If an unknown value is sent for either flags or mode, the connection should
 // be closed.
 //
-// OPEN_RIGHTS_* flags provided in `flags` will restrict access rights on the `object` channel
+// `OPEN_RIGHTS_*` flags provided in `flags` will restrict access rights on the `object` channel
 // which will be connected to the opened entity.
 //
 // Rights are never increased. When you open a nested entity within a directory, you may only
@@ -3224,8 +3302,8 @@ func (p *DirectoryAdminInterface) Ioctl(opcode uint32, maxOut uint64, handles []
 // Exceeding those rights causes an access denied error to be transmitted in the
 // `OnOpen` event if applicable, and the `object` connection closed.
 //
-// The caller must specify either one or more of the OPEN_RIGHT_* flags, or
-// the OPEN_FLAG_NODE_REFERENCE flag.
+// The caller must specify either one or more of the `OPEN_RIGHT_*` flags, or
+// the `OPEN_FLAG_NODE_REFERENCE` flag.
 func (p *DirectoryAdminInterface) Open(flags uint32, mode uint32, path string, object NodeInterfaceRequest) error {
 	req_ := &directoryAdminOpenRequest{
 		Flags:  flags,
@@ -3254,16 +3332,16 @@ func (p *DirectoryAdminInterface) Open(flags uint32, mode uint32, path string, o
 // originally accessed Directory.
 //
 // Returns:
-//   ZX_ERR_ACCESS_DENIED if the connection (or the underlying filesystem) does not
+//   `ZX_ERR_ACCESS_DENIED` if the connection (or the underlying filesystem) does not
 //     allow writable access.
-//   ZX_ERR_INVALID_ARGS if `path` contains ".." segments.
-//   ZX_ERR_NOT_EMPTY if `path` refers to a non-empty directory.
-//   ZX_ERR_UNAVAILABLE if `path` refers to a mount point, containing a remote channel.
-//   ZX_ERR_UNAVAILABLE if `path` is ".".
+//   `ZX_ERR_INVALID_ARGS` if `path` contains ".." segments.
+//   `ZX_ERR_NOT_EMPTY` if `path` refers to a non-empty directory.
+//   `ZX_ERR_UNAVAILABLE` if `path` refers to a mount point, containing a remote channel.
+//   `ZX_ERR_UNAVAILABLE` if `path` is ".".
 //
 // Other errors may be returned for filesystem-specific reasons.
 //
-// This method requires following rights: OPEN_RIGHT_WRITABLE.
+// This method requires following rights: `OPEN_RIGHT_WRITABLE`.
 func (p *DirectoryAdminInterface) Unlink(path string) (int32, error) {
 	req_ := &directoryAdminUnlinkRequest{
 		Path: path,
@@ -3285,7 +3363,7 @@ func (p *DirectoryAdminInterface) Unlink(path string) (int32, error) {
 //   // Describes the length of the dirent name.
 //   uint8 size;
 //   // Describes the type of the entry. Aligned with the
-//   /// POSIX d_type values. Use DIRENT_TYPE_* constants.
+//   /// POSIX d_type values. Use `DIRENT_TYPE_*` constants.
 //   uint8 type;
 //   // Unterminated name of entry.
 //   char name[0];
@@ -3315,7 +3393,7 @@ func (p *DirectoryAdminInterface) Rewind() (int32, error) {
 // Acquires a token to a Directory which can be used to identify
 // access to it at a later point in time.
 //
-// This method requires following rights: OPEN_RIGHT_WRITABLE.
+// This method requires following rights: `OPEN_RIGHT_WRITABLE`.
 func (p *DirectoryAdminInterface) GetToken() (int32, _zx.Handle, error) {
 	var req_ _bindings.Message
 	resp_ := &directoryAdminGetTokenResponse{}
@@ -3326,11 +3404,11 @@ func (p *DirectoryAdminInterface) GetToken() (int32, _zx.Handle, error) {
 // Renames an object named src to the name dst, in a directory represented by token.
 //
 // `src/dst` must be resolved object names. Including "/" in any position
-// other than the end of the string will return ZX_ERR_INVALID_ARGS.
+// other than the end of the string will return `ZX_ERR_INVALID_ARGS`.
 // Returning "/" at the end of either string implies that it must be a
-// directory, or else ZX_ERR_NOT_DIR should be returned.
+// directory, or else `ZX_ERR_NOT_DIR` should be returned.
 //
-// This method requires following rights: OPEN_RIGHT_WRITABLE.
+// This method requires following rights: `OPEN_RIGHT_WRITABLE`.
 func (p *DirectoryAdminInterface) Rename(src string, dstParentToken _zx.Handle, dst string) (int32, error) {
 	req_ := &directoryAdminRenameRequest{
 		Src:            src,
@@ -3346,12 +3424,12 @@ func (p *DirectoryAdminInterface) Rename(src string, dstParentToken _zx.Handle, 
 // token.
 //
 // `src` must be a resolved object name. Including "/" in the string will
-// return ZX_ERR_INVALID_ARGS.
+// return `ZX_ERR_INVALID_ARGS`.
 //
 // `dst` must be a resolved object name. Including "/" in the string will
-// return ZX_ERR_INVALID_ARGS.
+// return `ZX_ERR_INVALID_ARGS`.
 //
-// This method requires following rights: OPEN_RIGHT_WRITABLE.
+// This method requires following rights: `OPEN_RIGHT_WRITABLE`.
 func (p *DirectoryAdminInterface) Link(src string, dstParentToken _zx.Handle, dst string) (int32, error) {
 	req_ := &directoryAdminLinkRequest{
 		Src:            src,
@@ -3394,7 +3472,7 @@ func (p *DirectoryAdminInterface) Watch(mask uint32, options uint32, watcher _zx
 // Mount a channel representing a remote filesystem onto this directory.
 // All future requests to this node will be forwarded to the remote filesystem.
 // To re-open a node without forwarding to the remote target, the node
-// should be opened with OPEN_FLAG_NO_REMOTE.
+// should be opened with `OPEN_FLAG_NO_REMOTE`.
 func (p *DirectoryAdminInterface) Mount(remote DirectoryInterface) (int32, error) {
 	req_ := &directoryAdminMountRequest{
 		Remote: remote,
@@ -3457,19 +3535,19 @@ type DirectoryAdmin interface {
 	// Create another connection to the same remote object.
 	//
 	// `flags` may be any of:
-	// - OPEN_RIGHT_*
-	// - OPEN_FLAG_APPEND
-	// - OPEN_FLAG_NO_REMOTE
-	// - OPEN_FLAG_DESCRIBE
-	// - CLONE_FLAG_SAME_RIGHTS
+	// - `OPEN_RIGHT_*`
+	// - `OPEN_FLAG_APPEND`
+	// - `OPEN_FLAG_NO_REMOTE`
+	// - `OPEN_FLAG_DESCRIBE`
+	// - `CLONE_FLAG_SAME_RIGHTS`
 	//
 	// All other flags are ignored.
 	//
-	// The OPEN_RIGHT_* bits in `flags` request corresponding rights over the resulting
+	// The `OPEN_RIGHT_*` bits in `flags` request corresponding rights over the resulting
 	// cloned object.
 	// The cloned object must have rights less than or equal to the original object.
-	// Alternatively, pass CLONE_FLAG_SAME_RIGHTS to inherit the rights on the source connection.
-	// It is invalid to pass any of the OPEN_RIGHT_* flags together with CLONE_FLAG_SAME_RIGHTS.
+	// Alternatively, pass `CLONE_FLAG_SAME_RIGHTS` to inherit the rights on the source connection.
+	// It is invalid to pass any of the `OPEN_RIGHT_*` flags together with `CLONE_FLAG_SAME_RIGHTS`.
 	Clone(flags uint32, object NodeInterfaceRequest) error
 	// Terminates connection with object.
 	//
@@ -3494,9 +3572,9 @@ type DirectoryAdmin interface {
 	// This method does not require any rights.
 	GetAttr() (int32, NodeAttributes, error)
 	// Updates information about the node.
-	// `flags` may be any of NODE_ATTRIBUTE_FLAG_*.
+	// `flags` may be any of `NODE_ATTRIBUTE_FLAG_*`.
 	//
-	// This method requires following rights: OPEN_RIGHT_WRITABLE.
+	// This method requires following rights: `OPEN_RIGHT_WRITABLE`.
 	SetAttr(flags uint32, attributes NodeAttributes) (int32, error)
 	// Deprecated. Only for use with compatibility with devhost.
 	Ioctl(opcode uint32, maxOut uint64, handles []_zx.Handle, in []uint8) (int32, []_zx.Handle, []uint8, error)
@@ -3505,14 +3583,14 @@ type DirectoryAdmin interface {
 	// `path` may contain multiple segments, separated by "/" characters,
 	// and should never be empty i.e. "" is an invalid path.
 	//
-	// `flags` may be any of the OPEN_FLAG_* and OPEN_RIGHT_* values, bitwise ORed together.
-	// The OPEN_FLAG_DESCRIBE flag may cause an `OnOpen` event to be transmitted
+	// `flags` may be any of the `OPEN_FLAG_*` and `OPEN_RIGHT_*` values, bitwise ORed together.
+	// The `OPEN_FLAG_DESCRIBE` flag may cause an `OnOpen` event to be transmitted
 	// on the `object` handle, indicating the type of object opened.
 	//
 	// If an unknown value is sent for either flags or mode, the connection should
 	// be closed.
 	//
-	// OPEN_RIGHTS_* flags provided in `flags` will restrict access rights on the `object` channel
+	// `OPEN_RIGHTS_*` flags provided in `flags` will restrict access rights on the `object` channel
 	// which will be connected to the opened entity.
 	//
 	// Rights are never increased. When you open a nested entity within a directory, you may only
@@ -3520,8 +3598,8 @@ type DirectoryAdmin interface {
 	// Exceeding those rights causes an access denied error to be transmitted in the
 	// `OnOpen` event if applicable, and the `object` connection closed.
 	//
-	// The caller must specify either one or more of the OPEN_RIGHT_* flags, or
-	// the OPEN_FLAG_NODE_REFERENCE flag.
+	// The caller must specify either one or more of the `OPEN_RIGHT_*` flags, or
+	// the `OPEN_FLAG_NODE_REFERENCE` flag.
 	Open(flags uint32, mode uint32, path string, object NodeInterfaceRequest) error
 	// Detaches an object from this directory object.
 	//
@@ -3540,16 +3618,16 @@ type DirectoryAdmin interface {
 	// originally accessed Directory.
 	//
 	// Returns:
-	//   ZX_ERR_ACCESS_DENIED if the connection (or the underlying filesystem) does not
+	//   `ZX_ERR_ACCESS_DENIED` if the connection (or the underlying filesystem) does not
 	//     allow writable access.
-	//   ZX_ERR_INVALID_ARGS if `path` contains ".." segments.
-	//   ZX_ERR_NOT_EMPTY if `path` refers to a non-empty directory.
-	//   ZX_ERR_UNAVAILABLE if `path` refers to a mount point, containing a remote channel.
-	//   ZX_ERR_UNAVAILABLE if `path` is ".".
+	//   `ZX_ERR_INVALID_ARGS` if `path` contains ".." segments.
+	//   `ZX_ERR_NOT_EMPTY` if `path` refers to a non-empty directory.
+	//   `ZX_ERR_UNAVAILABLE` if `path` refers to a mount point, containing a remote channel.
+	//   `ZX_ERR_UNAVAILABLE` if `path` is ".".
 	//
 	// Other errors may be returned for filesystem-specific reasons.
 	//
-	// This method requires following rights: OPEN_RIGHT_WRITABLE.
+	// This method requires following rights: `OPEN_RIGHT_WRITABLE`.
 	Unlink(path string) (int32, error)
 	// Reads a collection of variably sized dirents into a buffer.
 	// The number of dirents in a directory may be very large: akin to
@@ -3563,7 +3641,7 @@ type DirectoryAdmin interface {
 	//   // Describes the length of the dirent name.
 	//   uint8 size;
 	//   // Describes the type of the entry. Aligned with the
-	//   /// POSIX d_type values. Use DIRENT_TYPE_* constants.
+	//   /// POSIX d_type values. Use `DIRENT_TYPE_*` constants.
 	//   uint8 type;
 	//   // Unterminated name of entry.
 	//   char name[0];
@@ -3579,27 +3657,27 @@ type DirectoryAdmin interface {
 	// Acquires a token to a Directory which can be used to identify
 	// access to it at a later point in time.
 	//
-	// This method requires following rights: OPEN_RIGHT_WRITABLE.
+	// This method requires following rights: `OPEN_RIGHT_WRITABLE`.
 	GetToken() (int32, _zx.Handle, error)
 	// Renames an object named src to the name dst, in a directory represented by token.
 	//
 	// `src/dst` must be resolved object names. Including "/" in any position
-	// other than the end of the string will return ZX_ERR_INVALID_ARGS.
+	// other than the end of the string will return `ZX_ERR_INVALID_ARGS`.
 	// Returning "/" at the end of either string implies that it must be a
-	// directory, or else ZX_ERR_NOT_DIR should be returned.
+	// directory, or else `ZX_ERR_NOT_DIR` should be returned.
 	//
-	// This method requires following rights: OPEN_RIGHT_WRITABLE.
+	// This method requires following rights: `OPEN_RIGHT_WRITABLE`.
 	Rename(src string, dstParentToken _zx.Handle, dst string) (int32, error)
 	// Creates a link to an object named src by the name dst, within a directory represented by
 	// token.
 	//
 	// `src` must be a resolved object name. Including "/" in the string will
-	// return ZX_ERR_INVALID_ARGS.
+	// return `ZX_ERR_INVALID_ARGS`.
 	//
 	// `dst` must be a resolved object name. Including "/" in the string will
-	// return ZX_ERR_INVALID_ARGS.
+	// return `ZX_ERR_INVALID_ARGS`.
 	//
-	// This method requires following rights: OPEN_RIGHT_WRITABLE.
+	// This method requires following rights: `OPEN_RIGHT_WRITABLE`.
 	Link(src string, dstParentToken _zx.Handle, dst string) (int32, error)
 	// Watches a directory, receiving events of added messages on the
 	// watcher request channel.
@@ -3622,7 +3700,7 @@ type DirectoryAdmin interface {
 	// Mount a channel representing a remote filesystem onto this directory.
 	// All future requests to this node will be forwarded to the remote filesystem.
 	// To re-open a node without forwarding to the remote target, the node
-	// should be opened with OPEN_FLAG_NO_REMOTE.
+	// should be opened with `OPEN_FLAG_NO_REMOTE`.
 	Mount(remote DirectoryInterface) (int32, error)
 	// Atomically create a directory with a provided path, and mount the
 	// remote handle to the newly created directory.
@@ -3655,6 +3733,8 @@ type DirectoryAdminStub struct {
 func (s_ *DirectoryAdminStub) Dispatch(ordinal_ uint64, data_ []byte, handles_ []_zx.Handle) (_bindings.Message, error) {
 	switch ordinal_ {
 	case DirectoryAdminCloneOrdinal:
+		fallthrough
+	case DirectoryAdminCloneGenOrdinal:
 		in_ := directoryAdminCloneRequest{}
 		if _, _, err_ := _bindings.Unmarshal(data_, handles_, &in_); err_ != nil {
 			return nil, err_
@@ -3662,27 +3742,37 @@ func (s_ *DirectoryAdminStub) Dispatch(ordinal_ uint64, data_ []byte, handles_ [
 		err_ := s_.Impl.Clone(in_.Flags, in_.Object)
 		return nil, err_
 	case DirectoryAdminCloseOrdinal:
+		fallthrough
+	case DirectoryAdminCloseGenOrdinal:
 		s, err_ := s_.Impl.Close()
 		out_ := directoryAdminCloseResponse{}
 		out_.S = s
 		return &out_, err_
 	case DirectoryAdminDescribeOrdinal:
+		fallthrough
+	case DirectoryAdminDescribeGenOrdinal:
 		info, err_ := s_.Impl.Describe()
 		out_ := directoryAdminDescribeResponse{}
 		out_.Info = info
 		return &out_, err_
 	case DirectoryAdminSyncOrdinal:
+		fallthrough
+	case DirectoryAdminSyncGenOrdinal:
 		s, err_ := s_.Impl.Sync()
 		out_ := directoryAdminSyncResponse{}
 		out_.S = s
 		return &out_, err_
 	case DirectoryAdminGetAttrOrdinal:
+		fallthrough
+	case DirectoryAdminGetAttrGenOrdinal:
 		s, attributes, err_ := s_.Impl.GetAttr()
 		out_ := directoryAdminGetAttrResponse{}
 		out_.S = s
 		out_.Attributes = attributes
 		return &out_, err_
 	case DirectoryAdminSetAttrOrdinal:
+		fallthrough
+	case DirectoryAdminSetAttrGenOrdinal:
 		in_ := directoryAdminSetAttrRequest{}
 		if _, _, err_ := _bindings.Unmarshal(data_, handles_, &in_); err_ != nil {
 			return nil, err_
@@ -3692,6 +3782,8 @@ func (s_ *DirectoryAdminStub) Dispatch(ordinal_ uint64, data_ []byte, handles_ [
 		out_.S = s
 		return &out_, err_
 	case DirectoryAdminIoctlOrdinal:
+		fallthrough
+	case DirectoryAdminIoctlGenOrdinal:
 		in_ := directoryAdminIoctlRequest{}
 		if _, _, err_ := _bindings.Unmarshal(data_, handles_, &in_); err_ != nil {
 			return nil, err_
@@ -3703,6 +3795,8 @@ func (s_ *DirectoryAdminStub) Dispatch(ordinal_ uint64, data_ []byte, handles_ [
 		out_.Out = out
 		return &out_, err_
 	case DirectoryAdminOpenOrdinal:
+		fallthrough
+	case DirectoryAdminOpenGenOrdinal:
 		in_ := directoryAdminOpenRequest{}
 		if _, _, err_ := _bindings.Unmarshal(data_, handles_, &in_); err_ != nil {
 			return nil, err_
@@ -3710,6 +3804,8 @@ func (s_ *DirectoryAdminStub) Dispatch(ordinal_ uint64, data_ []byte, handles_ [
 		err_ := s_.Impl.Open(in_.Flags, in_.Mode, in_.Path, in_.Object)
 		return nil, err_
 	case DirectoryAdminUnlinkOrdinal:
+		fallthrough
+	case DirectoryAdminUnlinkGenOrdinal:
 		in_ := directoryAdminUnlinkRequest{}
 		if _, _, err_ := _bindings.Unmarshal(data_, handles_, &in_); err_ != nil {
 			return nil, err_
@@ -3719,6 +3815,8 @@ func (s_ *DirectoryAdminStub) Dispatch(ordinal_ uint64, data_ []byte, handles_ [
 		out_.S = s
 		return &out_, err_
 	case DirectoryAdminReadDirentsOrdinal:
+		fallthrough
+	case DirectoryAdminReadDirentsGenOrdinal:
 		in_ := directoryAdminReadDirentsRequest{}
 		if _, _, err_ := _bindings.Unmarshal(data_, handles_, &in_); err_ != nil {
 			return nil, err_
@@ -3729,17 +3827,23 @@ func (s_ *DirectoryAdminStub) Dispatch(ordinal_ uint64, data_ []byte, handles_ [
 		out_.Dirents = dirents
 		return &out_, err_
 	case DirectoryAdminRewindOrdinal:
+		fallthrough
+	case DirectoryAdminRewindGenOrdinal:
 		s, err_ := s_.Impl.Rewind()
 		out_ := directoryAdminRewindResponse{}
 		out_.S = s
 		return &out_, err_
 	case DirectoryAdminGetTokenOrdinal:
+		fallthrough
+	case DirectoryAdminGetTokenGenOrdinal:
 		s, token, err_ := s_.Impl.GetToken()
 		out_ := directoryAdminGetTokenResponse{}
 		out_.S = s
 		out_.Token = token
 		return &out_, err_
 	case DirectoryAdminRenameOrdinal:
+		fallthrough
+	case DirectoryAdminRenameGenOrdinal:
 		in_ := directoryAdminRenameRequest{}
 		if _, _, err_ := _bindings.Unmarshal(data_, handles_, &in_); err_ != nil {
 			return nil, err_
@@ -3749,6 +3853,8 @@ func (s_ *DirectoryAdminStub) Dispatch(ordinal_ uint64, data_ []byte, handles_ [
 		out_.S = s
 		return &out_, err_
 	case DirectoryAdminLinkOrdinal:
+		fallthrough
+	case DirectoryAdminLinkGenOrdinal:
 		in_ := directoryAdminLinkRequest{}
 		if _, _, err_ := _bindings.Unmarshal(data_, handles_, &in_); err_ != nil {
 			return nil, err_
@@ -3758,6 +3864,8 @@ func (s_ *DirectoryAdminStub) Dispatch(ordinal_ uint64, data_ []byte, handles_ [
 		out_.S = s
 		return &out_, err_
 	case DirectoryAdminWatchOrdinal:
+		fallthrough
+	case DirectoryAdminWatchGenOrdinal:
 		in_ := directoryAdminWatchRequest{}
 		if _, _, err_ := _bindings.Unmarshal(data_, handles_, &in_); err_ != nil {
 			return nil, err_
@@ -3767,6 +3875,8 @@ func (s_ *DirectoryAdminStub) Dispatch(ordinal_ uint64, data_ []byte, handles_ [
 		out_.S = s
 		return &out_, err_
 	case DirectoryAdminMountOrdinal:
+		fallthrough
+	case DirectoryAdminMountGenOrdinal:
 		in_ := directoryAdminMountRequest{}
 		if _, _, err_ := _bindings.Unmarshal(data_, handles_, &in_); err_ != nil {
 			return nil, err_
@@ -3776,6 +3886,8 @@ func (s_ *DirectoryAdminStub) Dispatch(ordinal_ uint64, data_ []byte, handles_ [
 		out_.S = s
 		return &out_, err_
 	case DirectoryAdminMountAndCreateOrdinal:
+		fallthrough
+	case DirectoryAdminMountAndCreateGenOrdinal:
 		in_ := directoryAdminMountAndCreateRequest{}
 		if _, _, err_ := _bindings.Unmarshal(data_, handles_, &in_); err_ != nil {
 			return nil, err_
@@ -3785,23 +3897,31 @@ func (s_ *DirectoryAdminStub) Dispatch(ordinal_ uint64, data_ []byte, handles_ [
 		out_.S = s
 		return &out_, err_
 	case DirectoryAdminUnmountOrdinal:
+		fallthrough
+	case DirectoryAdminUnmountGenOrdinal:
 		s, err_ := s_.Impl.Unmount()
 		out_ := directoryAdminUnmountResponse{}
 		out_.S = s
 		return &out_, err_
 	case DirectoryAdminUnmountNodeOrdinal:
+		fallthrough
+	case DirectoryAdminUnmountNodeGenOrdinal:
 		s, remote, err_ := s_.Impl.UnmountNode()
 		out_ := directoryAdminUnmountNodeResponse{}
 		out_.S = s
 		out_.Remote = remote
 		return &out_, err_
 	case DirectoryAdminQueryFilesystemOrdinal:
+		fallthrough
+	case DirectoryAdminQueryFilesystemGenOrdinal:
 		s, info, err_ := s_.Impl.QueryFilesystem()
 		out_ := directoryAdminQueryFilesystemResponse{}
 		out_.S = s
 		out_.Info = info
 		return &out_, err_
 	case DirectoryAdminGetDevicePathOrdinal:
+		fallthrough
+	case DirectoryAdminGetDevicePathGenOrdinal:
 		s, path, err_ := s_.Impl.GetDevicePath()
 		out_ := directoryAdminGetDevicePathResponse{}
 		out_.S = s

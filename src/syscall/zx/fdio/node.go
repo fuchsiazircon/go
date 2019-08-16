@@ -31,7 +31,8 @@ func nodeFromInfo(info *io.NodeInfo, node *io.NodeInterface) (result FDIO, err e
 	case io.NodeInfoDevice:
 		result = &File{
 			Node:  Node{NodeInterface: node},
-			Event: info.Device.Event,
+			// This was changed to an evenpair by todd.
+			Event: zx.Event(info.Device.Event),
 		}
 	case io.NodeInfoDirectory:
 		result = &Directory{Node: Node{NodeInterface: node}}

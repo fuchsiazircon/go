@@ -17,40 +17,40 @@ import (
 )
 
 const (
-	ControlCloneOrdinal          uint64 = 402549324 << 32
-	ControlCloneGenOrdinal       uint64 = 402549324 << 32
-	ControlCloseOrdinal          uint64 = 1387878023 << 32
-	ControlCloseGenOrdinal       uint64 = 1387878023 << 32
-	ControlDescribeOrdinal       uint64 = 526573406 << 32
-	ControlDescribeGenOrdinal    uint64 = 526573406 << 32
-	ControlOnOpenOrdinal         uint64 = 1191225277 << 32
-	ControlOnOpenGenOrdinal      uint64 = 1191225277 << 32
-	ControlSyncOrdinal           uint64 = 1648508842 << 32
-	ControlSyncGenOrdinal        uint64 = 1648508842 << 32
-	ControlGetAttrOrdinal        uint64 = 1166403528 << 32
-	ControlGetAttrGenOrdinal     uint64 = 1166403528 << 32
-	ControlSetAttrOrdinal        uint64 = 198530458 << 32
-	ControlSetAttrGenOrdinal     uint64 = 198530458 << 32
-	ControlIoctlOrdinal          uint64 = 905161895 << 32
-	ControlIoctlGenOrdinal       uint64 = 905161895 << 32
-	ControlBindOrdinal           uint64 = 343163373 << 32
-	ControlBindGenOrdinal        uint64 = 343163373 << 32
-	ControlConnectOrdinal        uint64 = 595514168 << 32
-	ControlConnectGenOrdinal     uint64 = 595514168 << 32
-	ControlListenOrdinal         uint64 = 778265222 << 32
-	ControlListenGenOrdinal      uint64 = 778265222 << 32
-	ControlAcceptOrdinal         uint64 = 300755315 << 32
-	ControlAcceptGenOrdinal      uint64 = 300755315 << 32
-	ControlGetSockNameOrdinal    uint64 = 1673606786 << 32
-	ControlGetSockNameGenOrdinal uint64 = 1673606786 << 32
-	ControlGetPeerNameOrdinal    uint64 = 1484290998 << 32
-	ControlGetPeerNameGenOrdinal uint64 = 1484290998 << 32
-	ControlSetSockOptOrdinal     uint64 = 1268914087 << 32
-	ControlSetSockOptGenOrdinal  uint64 = 1268914087 << 32
-	ControlGetSockOptOrdinal     uint64 = 914699896 << 32
-	ControlGetSockOptGenOrdinal  uint64 = 914699896 << 32
-	ControlIoctlPosixOrdinal     uint64 = 1353250461 << 32
-	ControlIoctlPosixGenOrdinal  uint64 = 1353250461 << 32
+	ControlCloneOrdinal          uint64 = 0x5a61678f293ce16f
+	ControlCloneGenOrdinal       uint64 = 0x17fe6a4c00000000
+	ControlCloseOrdinal          uint64 = 0x5309c5bd1c33dc44
+	ControlCloseGenOrdinal       uint64 = 0x52b9568700000000
+	ControlDescribeOrdinal       uint64 = 0xffcec215078dea0
+	ControlDescribeGenOrdinal    uint64 = 0x1f62df5e00000000
+	ControlOnOpenOrdinal         uint64 = 0x7fc7bbb1dbfd1972
+	ControlOnOpenGenOrdinal      uint64 = 0x4700a7bd00000000
+	ControlSyncOrdinal           uint64 = 0x189d88326c18b519
+	ControlSyncGenOrdinal        uint64 = 0x62423faa00000000
+	ControlGetAttrOrdinal        uint64 = 0x78985e216314dafd
+	ControlGetAttrGenOrdinal     uint64 = 0x4585e7c800000000
+	ControlSetAttrOrdinal        uint64 = 0x4186c0f40d938f46
+	ControlSetAttrGenOrdinal     uint64 = 0xbd5559a00000000
+	ControlIoctlOrdinal          uint64 = 0x45afae358dcb5b88
+	ControlIoctlGenOrdinal       uint64 = 0x35f3aca700000000
+	ControlBindOrdinal           uint64 = 0x369838aa5347aa8f
+	ControlBindGenOrdinal        uint64 = 0x147441ed00000000
+	ControlConnectOrdinal        uint64 = 0x1138f666cb3655b1
+	ControlConnectGenOrdinal     uint64 = 0x237ed33800000000
+	ControlListenOrdinal         uint64 = 0xa860257383d5651
+	ControlListenGenOrdinal      uint64 = 0x2e63628600000000
+	ControlAcceptOrdinal         uint64 = 0x17921a9ebebb7ba0
+	ControlAcceptGenOrdinal      uint64 = 0x11ed297300000000
+	ControlGetSockNameOrdinal    uint64 = 0x6f68e0f0d72c2d1d
+	ControlGetSockNameGenOrdinal uint64 = 0x63c1368200000000
+	ControlGetPeerNameOrdinal    uint64 = 0x555a019c03d9820d
+	ControlGetPeerNameGenOrdinal uint64 = 0x58787bb600000000
+	ControlSetSockOptOrdinal     uint64 = 0x24e784a5e281b466
+	ControlSetSockOptGenOrdinal  uint64 = 0x4ba217a700000000
+	ControlGetSockOptOrdinal     uint64 = 0x66298180e94aa6b4
+	ControlGetSockOptGenOrdinal  uint64 = 0x3685367800000000
+	ControlIoctlPosixOrdinal     uint64 = 0x47466fcb0021432d
+	ControlIoctlPosixGenOrdinal  uint64 = 0x50a8f69d00000000
 )
 
 type controlCloneRequest struct {
@@ -362,19 +362,19 @@ type ControlInterface _bindings.ChannelProxy
 // Create another connection to the same remote object.
 //
 // `flags` may be any of:
-// - OPEN_RIGHT_*
-// - OPEN_FLAG_APPEND
-// - OPEN_FLAG_NO_REMOTE
-// - OPEN_FLAG_DESCRIBE
-// - CLONE_FLAG_SAME_RIGHTS
+// - `OPEN_RIGHT_*`
+// - `OPEN_FLAG_APPEND`
+// - `OPEN_FLAG_NO_REMOTE`
+// - `OPEN_FLAG_DESCRIBE`
+// - `CLONE_FLAG_SAME_RIGHTS`
 //
 // All other flags are ignored.
 //
-// The OPEN_RIGHT_* bits in `flags` request corresponding rights over the resulting
+// The `OPEN_RIGHT_*` bits in `flags` request corresponding rights over the resulting
 // cloned object.
 // The cloned object must have rights less than or equal to the original object.
-// Alternatively, pass CLONE_FLAG_SAME_RIGHTS to inherit the rights on the source connection.
-// It is invalid to pass any of the OPEN_RIGHT_* flags together with CLONE_FLAG_SAME_RIGHTS.
+// Alternatively, pass `CLONE_FLAG_SAME_RIGHTS` to inherit the rights on the source connection.
+// It is invalid to pass any of the `OPEN_RIGHT_*` flags together with `CLONE_FLAG_SAME_RIGHTS`.
 func (p *ControlInterface) Clone(flags uint32, object fuchsiaio.NodeInterfaceRequest) error {
 	req_ := &controlCloneRequest{
 		Flags:  flags,
@@ -412,7 +412,7 @@ func (p *ControlInterface) Describe() (fuchsiaio.NodeInfo, error) {
 // (the same as would be returned by `Describe`).
 func (p *ControlInterface) ExpectOnOpen() (int32, *fuchsiaio.NodeInfo, error) {
 	resp_ := &controlOnOpenResponse{}
-	err := ((*_bindings.ChannelProxy)(p)).Recv(ControlOnOpenOrdinal, resp_)
+	err := ((*_bindings.ChannelProxy)(p)).Recv(ControlOnOpenOrdinal, resp_, ControlOnOpenGenOrdinal)
 	return resp_.S, resp_.Info, err
 }
 
@@ -437,9 +437,9 @@ func (p *ControlInterface) GetAttr() (int32, fuchsiaio.NodeAttributes, error) {
 }
 
 // Updates information about the node.
-// `flags` may be any of NODE_ATTRIBUTE_FLAG_*.
+// `flags` may be any of `NODE_ATTRIBUTE_FLAG_*`.
 //
-// This method requires following rights: OPEN_RIGHT_WRITABLE.
+// This method requires following rights: `OPEN_RIGHT_WRITABLE`.
 func (p *ControlInterface) SetAttr(flags uint32, attributes fuchsiaio.NodeAttributes) (int32, error) {
 	req_ := &controlSetAttrRequest{
 		Flags:      flags,
@@ -562,19 +562,19 @@ type Control interface {
 	// Create another connection to the same remote object.
 	//
 	// `flags` may be any of:
-	// - OPEN_RIGHT_*
-	// - OPEN_FLAG_APPEND
-	// - OPEN_FLAG_NO_REMOTE
-	// - OPEN_FLAG_DESCRIBE
-	// - CLONE_FLAG_SAME_RIGHTS
+	// - `OPEN_RIGHT_*`
+	// - `OPEN_FLAG_APPEND`
+	// - `OPEN_FLAG_NO_REMOTE`
+	// - `OPEN_FLAG_DESCRIBE`
+	// - `CLONE_FLAG_SAME_RIGHTS`
 	//
 	// All other flags are ignored.
 	//
-	// The OPEN_RIGHT_* bits in `flags` request corresponding rights over the resulting
+	// The `OPEN_RIGHT_*` bits in `flags` request corresponding rights over the resulting
 	// cloned object.
 	// The cloned object must have rights less than or equal to the original object.
-	// Alternatively, pass CLONE_FLAG_SAME_RIGHTS to inherit the rights on the source connection.
-	// It is invalid to pass any of the OPEN_RIGHT_* flags together with CLONE_FLAG_SAME_RIGHTS.
+	// Alternatively, pass `CLONE_FLAG_SAME_RIGHTS` to inherit the rights on the source connection.
+	// It is invalid to pass any of the `OPEN_RIGHT_*` flags together with `CLONE_FLAG_SAME_RIGHTS`.
 	Clone(flags uint32, object fuchsiaio.NodeInterfaceRequest) error
 	// Terminates connection with object.
 	//
@@ -599,9 +599,9 @@ type Control interface {
 	// This method does not require any rights.
 	GetAttr() (int32, fuchsiaio.NodeAttributes, error)
 	// Updates information about the node.
-	// `flags` may be any of NODE_ATTRIBUTE_FLAG_*.
+	// `flags` may be any of `NODE_ATTRIBUTE_FLAG_*`.
 	//
-	// This method requires following rights: OPEN_RIGHT_WRITABLE.
+	// This method requires following rights: `OPEN_RIGHT_WRITABLE`.
 	SetAttr(flags uint32, attributes fuchsiaio.NodeAttributes) (int32, error)
 	// Deprecated. Only for use with compatibility with devhost.
 	Ioctl(opcode uint32, maxOut uint64, handles []_zx.Handle, in []uint8) (int32, []_zx.Handle, []uint8, error)
@@ -642,6 +642,8 @@ type ControlStub struct {
 func (s_ *ControlStub) Dispatch(ordinal_ uint64, data_ []byte, handles_ []_zx.Handle) (_bindings.Message, error) {
 	switch ordinal_ {
 	case ControlCloneOrdinal:
+		fallthrough
+	case ControlCloneGenOrdinal:
 		in_ := controlCloneRequest{}
 		if _, _, err_ := _bindings.Unmarshal(data_, handles_, &in_); err_ != nil {
 			return nil, err_
@@ -649,27 +651,37 @@ func (s_ *ControlStub) Dispatch(ordinal_ uint64, data_ []byte, handles_ []_zx.Ha
 		err_ := s_.Impl.Clone(in_.Flags, in_.Object)
 		return nil, err_
 	case ControlCloseOrdinal:
+		fallthrough
+	case ControlCloseGenOrdinal:
 		s, err_ := s_.Impl.Close()
 		out_ := controlCloseResponse{}
 		out_.S = s
 		return &out_, err_
 	case ControlDescribeOrdinal:
+		fallthrough
+	case ControlDescribeGenOrdinal:
 		info, err_ := s_.Impl.Describe()
 		out_ := controlDescribeResponse{}
 		out_.Info = info
 		return &out_, err_
 	case ControlSyncOrdinal:
+		fallthrough
+	case ControlSyncGenOrdinal:
 		s, err_ := s_.Impl.Sync()
 		out_ := controlSyncResponse{}
 		out_.S = s
 		return &out_, err_
 	case ControlGetAttrOrdinal:
+		fallthrough
+	case ControlGetAttrGenOrdinal:
 		s, attributes, err_ := s_.Impl.GetAttr()
 		out_ := controlGetAttrResponse{}
 		out_.S = s
 		out_.Attributes = attributes
 		return &out_, err_
 	case ControlSetAttrOrdinal:
+		fallthrough
+	case ControlSetAttrGenOrdinal:
 		in_ := controlSetAttrRequest{}
 		if _, _, err_ := _bindings.Unmarshal(data_, handles_, &in_); err_ != nil {
 			return nil, err_
@@ -679,6 +691,8 @@ func (s_ *ControlStub) Dispatch(ordinal_ uint64, data_ []byte, handles_ []_zx.Ha
 		out_.S = s
 		return &out_, err_
 	case ControlIoctlOrdinal:
+		fallthrough
+	case ControlIoctlGenOrdinal:
 		in_ := controlIoctlRequest{}
 		if _, _, err_ := _bindings.Unmarshal(data_, handles_, &in_); err_ != nil {
 			return nil, err_
@@ -690,6 +704,8 @@ func (s_ *ControlStub) Dispatch(ordinal_ uint64, data_ []byte, handles_ []_zx.Ha
 		out_.Out = out
 		return &out_, err_
 	case ControlBindOrdinal:
+		fallthrough
+	case ControlBindGenOrdinal:
 		in_ := controlBindRequest{}
 		if _, _, err_ := _bindings.Unmarshal(data_, handles_, &in_); err_ != nil {
 			return nil, err_
@@ -699,6 +715,8 @@ func (s_ *ControlStub) Dispatch(ordinal_ uint64, data_ []byte, handles_ []_zx.Ha
 		out_.Code = code
 		return &out_, err_
 	case ControlConnectOrdinal:
+		fallthrough
+	case ControlConnectGenOrdinal:
 		in_ := controlConnectRequest{}
 		if _, _, err_ := _bindings.Unmarshal(data_, handles_, &in_); err_ != nil {
 			return nil, err_
@@ -708,6 +726,8 @@ func (s_ *ControlStub) Dispatch(ordinal_ uint64, data_ []byte, handles_ []_zx.Ha
 		out_.Code = code
 		return &out_, err_
 	case ControlListenOrdinal:
+		fallthrough
+	case ControlListenGenOrdinal:
 		in_ := controlListenRequest{}
 		if _, _, err_ := _bindings.Unmarshal(data_, handles_, &in_); err_ != nil {
 			return nil, err_
@@ -717,6 +737,8 @@ func (s_ *ControlStub) Dispatch(ordinal_ uint64, data_ []byte, handles_ []_zx.Ha
 		out_.Code = code
 		return &out_, err_
 	case ControlAcceptOrdinal:
+		fallthrough
+	case ControlAcceptGenOrdinal:
 		in_ := controlAcceptRequest{}
 		if _, _, err_ := _bindings.Unmarshal(data_, handles_, &in_); err_ != nil {
 			return nil, err_
@@ -727,18 +749,24 @@ func (s_ *ControlStub) Dispatch(ordinal_ uint64, data_ []byte, handles_ []_zx.Ha
 		out_.S = s
 		return &out_, err_
 	case ControlGetSockNameOrdinal:
+		fallthrough
+	case ControlGetSockNameGenOrdinal:
 		code, addr, err_ := s_.Impl.GetSockName()
 		out_ := controlGetSockNameResponse{}
 		out_.Code = code
 		out_.Addr = addr
 		return &out_, err_
 	case ControlGetPeerNameOrdinal:
+		fallthrough
+	case ControlGetPeerNameGenOrdinal:
 		code, addr, err_ := s_.Impl.GetPeerName()
 		out_ := controlGetPeerNameResponse{}
 		out_.Code = code
 		out_.Addr = addr
 		return &out_, err_
 	case ControlSetSockOptOrdinal:
+		fallthrough
+	case ControlSetSockOptGenOrdinal:
 		in_ := controlSetSockOptRequest{}
 		if _, _, err_ := _bindings.Unmarshal(data_, handles_, &in_); err_ != nil {
 			return nil, err_
@@ -748,6 +776,8 @@ func (s_ *ControlStub) Dispatch(ordinal_ uint64, data_ []byte, handles_ []_zx.Ha
 		out_.Code = code
 		return &out_, err_
 	case ControlGetSockOptOrdinal:
+		fallthrough
+	case ControlGetSockOptGenOrdinal:
 		in_ := controlGetSockOptRequest{}
 		if _, _, err_ := _bindings.Unmarshal(data_, handles_, &in_); err_ != nil {
 			return nil, err_
@@ -758,6 +788,8 @@ func (s_ *ControlStub) Dispatch(ordinal_ uint64, data_ []byte, handles_ []_zx.Ha
 		out_.Optval = optval
 		return &out_, err_
 	case ControlIoctlPosixOrdinal:
+		fallthrough
+	case ControlIoctlPosixGenOrdinal:
 		in_ := controlIoctlPosixRequest{}
 		if _, _, err_ := _bindings.Unmarshal(data_, handles_, &in_); err_ != nil {
 			return nil, err_
@@ -795,8 +827,8 @@ func (p *ControlEventProxy) OnOpen(s int32, info *fuchsiaio.NodeInfo) error {
 }
 
 const (
-	ProviderSocketOrdinal    uint64 = 1292318594 << 32
-	ProviderSocketGenOrdinal uint64 = 1292318594 << 32
+	ProviderSocketOrdinal    uint64 = 0x3c53fd7d5afacab8
+	ProviderSocketGenOrdinal uint64 = 0x4d07378200000000
 )
 
 type providerSocketRequest struct {
@@ -872,6 +904,8 @@ type ProviderStub struct {
 func (s_ *ProviderStub) Dispatch(ordinal_ uint64, data_ []byte, handles_ []_zx.Handle) (_bindings.Message, error) {
 	switch ordinal_ {
 	case ProviderSocketOrdinal:
+		fallthrough
+	case ProviderSocketGenOrdinal:
 		in_ := providerSocketRequest{}
 		if _, _, err_ := _bindings.Unmarshal(data_, handles_, &in_); err_ != nil {
 			return nil, err_
