@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "63b384d7_5516b8f9",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 30935
+      },
+      "writtenOn": "2019-08-16T19:39:34Z",
+      "side": 1,
+      "message": "as always, i would prefer a link to the commit (since the git ref can be used to look up the change even if the location of the repository changes).",
+      "range": {
+        "startLine": 10,
+        "startChar": 0,
+        "endLine": 10,
+        "endChar": 58
+      },
+      "revId": "b692dc6595a281ee3aeb29d31c038b77fe40ff31",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0325b420_7e8d1363",
+        "filename": "src/syscall/zx/fdio/node.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 34,
+      "author": {
+        "id": 30935
+      },
+      "writtenOn": "2019-08-16T19:39:34Z",
+      "side": 1,
+      "message": "add a TODO, if it\u0027s incorrect?",
+      "range": {
+        "startLine": 34,
+        "startChar": 11,
+        "endLine": 34,
+        "endChar": 38
+      },
+      "revId": "b692dc6595a281ee3aeb29d31c038b77fe40ff31",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    }
+  ]
+}
