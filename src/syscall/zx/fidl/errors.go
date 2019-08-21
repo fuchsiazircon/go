@@ -56,6 +56,7 @@ const (
 	ErrInvalidEmptyStruct
 	ErrUnexpectedNumBytes
 	ErrUnexpectedNumHandles
+	ErrStringNotUTF8
 )
 
 var errorCodeNames = []string{
@@ -83,6 +84,7 @@ var errorCodeNames = []string{
 	ErrInvalidEmptyStruct:   "ErrInvalidEmptyStruct",
 	ErrUnexpectedNumBytes:   "ErrUnexpectedNumBytes",
 	ErrUnexpectedNumHandles: "ErrUnexpectedNumHandles",
+	ErrStringNotUTF8:        "ErrStringNotUTF8",
 }
 
 func (c ErrorCode) String() string {
@@ -141,6 +143,8 @@ func (e ErrorCode) Error() string {
 		return "unexpected num bytes"
 	case ErrUnexpectedNumHandles:
 		return "unexpected num handles"
+	case ErrStringNotUTF8:
+		return "string is not valid UTF8"
 	default:
 		return e.String()
 	}
