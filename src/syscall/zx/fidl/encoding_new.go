@@ -14,6 +14,7 @@ import (
 	"strings"
 	"sync"
 	"syscall/zx"
+	"unicode/utf8"
 )
 
 type strictness bool
@@ -1375,7 +1376,11 @@ func (m mString) unmarshalWithUncheckedSize(in *decoder, v reflect.Value, size i
 	if len(in.buffer) < end {
 		return newValueError(ErrMessageTooSmall, v)
 	}
-	s := string(in.buffer[start:end])
+	strbuf := in.buffer[start:end]
+	if !utf8.Valid(strbuf) {
+		return newValueError(ErrStringNotUTF8, "string")
+	}
+	s := string(strbuf)
 	v.SetString(s)
 	in.nextObject += align(size, 8)
 	return nil
