@@ -22,6 +22,29 @@
       "revId": "32e840bbd534b18b0575c7ff3f9e332828deccb9",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6cdaab2e_98e6a03a",
+        "filename": "src/syscall/zx/fidl/fidl_test/bindings_test.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 172,
+      "author": {
+        "id": 5100
+      },
+      "writtenOn": "2019-08-22T15:56:54Z",
+      "side": 1,
+      "message": "Also, is it even worth bothering generating these, since unions are deprecated?",
+      "range": {
+        "startLine": 172,
+        "startChar": 11,
+        "endLine": 172,
+        "endChar": 22
+      },
+      "revId": "32e840bbd534b18b0575c7ff3f9e332828deccb9",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
     }
   ]
 }
