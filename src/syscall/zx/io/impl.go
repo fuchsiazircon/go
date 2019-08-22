@@ -376,10 +376,10 @@ func (msg *FilesystemInfo) Marshaler() _bindings.Marshaler {
 	return _mFilesystemInfo
 }
 
-type NodeInfoTag uint32
+type I_nodeInfoTag uint32
 
 const (
-	_ NodeInfoTag = iota
+	_ I_nodeInfoTag = iota
 	NodeInfoService
 	NodeInfoFile
 	NodeInfoDirectory
@@ -395,59 +395,107 @@ const (
 //
 // Refer to `Node::Describe()` and `Node::OnOpen()` for usage.
 type NodeInfo struct {
-	NodeInfoTag `fidl:"tag" fidl2:"u,32,8"`
-	Service     Service
-	File        FileObject
-	Directory   DirectoryObject
-	Pipe        Pipe
-	Vmofile     Vmofile
-	Device      Device
-	Tty         Tty
-	Socket      Socket
+	I_nodeInfoTag `fidl:"tag" fidl2:"u,32,8"`
+	Service       Service
+	File          FileObject
+	Directory     DirectoryObject
+	Pipe          Pipe
+	Vmofile       Vmofile
+	Device        Device
+	Tty           Tty
+	Socket        Socket
 }
 
-func (u *NodeInfo) Which() NodeInfoTag {
-	return u.NodeInfoTag
+func (u *NodeInfo) Which() I_nodeInfoTag {
+	return u.I_nodeInfoTag
 }
 
 func (u *NodeInfo) SetService(service Service) {
-	u.NodeInfoTag = NodeInfoService
+	u.I_nodeInfoTag = NodeInfoService
 	u.Service = service
 }
 
+func NodeInfoWithService(service Service) NodeInfo {
+	var _u NodeInfo
+	_u.SetService(service)
+	return _u
+}
+
 func (u *NodeInfo) SetFile(file FileObject) {
-	u.NodeInfoTag = NodeInfoFile
+	u.I_nodeInfoTag = NodeInfoFile
 	u.File = file
 }
 
+func NodeInfoWithFile(file FileObject) NodeInfo {
+	var _u NodeInfo
+	_u.SetFile(file)
+	return _u
+}
+
 func (u *NodeInfo) SetDirectory(directory DirectoryObject) {
-	u.NodeInfoTag = NodeInfoDirectory
+	u.I_nodeInfoTag = NodeInfoDirectory
 	u.Directory = directory
 }
 
+func NodeInfoWithDirectory(directory DirectoryObject) NodeInfo {
+	var _u NodeInfo
+	_u.SetDirectory(directory)
+	return _u
+}
+
 func (u *NodeInfo) SetPipe(pipe Pipe) {
-	u.NodeInfoTag = NodeInfoPipe
+	u.I_nodeInfoTag = NodeInfoPipe
 	u.Pipe = pipe
 }
 
+func NodeInfoWithPipe(pipe Pipe) NodeInfo {
+	var _u NodeInfo
+	_u.SetPipe(pipe)
+	return _u
+}
+
 func (u *NodeInfo) SetVmofile(vmofile Vmofile) {
-	u.NodeInfoTag = NodeInfoVmofile
+	u.I_nodeInfoTag = NodeInfoVmofile
 	u.Vmofile = vmofile
 }
 
+func NodeInfoWithVmofile(vmofile Vmofile) NodeInfo {
+	var _u NodeInfo
+	_u.SetVmofile(vmofile)
+	return _u
+}
+
 func (u *NodeInfo) SetDevice(device Device) {
-	u.NodeInfoTag = NodeInfoDevice
+	u.I_nodeInfoTag = NodeInfoDevice
 	u.Device = device
 }
 
+func NodeInfoWithDevice(device Device) NodeInfo {
+	var _u NodeInfo
+	_u.SetDevice(device)
+	return _u
+}
+
 func (u *NodeInfo) SetTty(tty Tty) {
-	u.NodeInfoTag = NodeInfoTty
+	u.I_nodeInfoTag = NodeInfoTty
 	u.Tty = tty
 }
 
+func NodeInfoWithTty(tty Tty) NodeInfo {
+	var _u NodeInfo
+	_u.SetTty(tty)
+	return _u
+}
+
 func (u *NodeInfo) SetSocket(socket Socket) {
-	u.NodeInfoTag = NodeInfoSocket
+	u.I_nodeInfoTag = NodeInfoSocket
 	u.Socket = socket
+}
+
+func NodeInfoWithSocket(socket Socket) NodeInfo {
+	var _u NodeInfo
+	_u.SetSocket(socket)
+	return _u
 }
 
 const (

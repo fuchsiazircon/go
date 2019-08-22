@@ -157,8 +157,8 @@ func TestFlexibleXUnionWithUnknownData(t *testing.T) {
 		t.Fatalf("TestXUnionWithUnknownData failed: %s", err)
 	}
 
-	if int(message.Xu.XUnion1Tag) != int(input[0]) {
-		t.Fatalf("XUnion1Tag expected=%d actual=%d", input[0], message.Xu.XUnion1Tag)
+	if int(message.Xu.Ordinal()) != int(input[0]) {
+		t.Fatalf("XUnion1Tag expected=%d actual=%d", input[0], message.Xu.Ordinal())
 	}
 
 	if !bytes.Equal(message.Xu.I_unknownData, input[24:32]) {
@@ -782,7 +782,7 @@ func TestFailuresMarshal(t *testing.T) {
 			B: nil,
 		}, ErrInvalidUnionTag},
 		{"union1-A-tag-out-of-bounds", &TestUnion1{
-			A: Union1{Union1Tag: Union1D + 1},
+			A: Union1{I_union1Tag: Union1D + 1},
 			B: nil,
 		}, ErrInvalidUnionTag},
 	}

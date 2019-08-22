@@ -69,7 +69,7 @@ func (msg *Range) Marshaler() _bindings.Marshaler {
 	return _mRange
 }
 
-type DataTag uint32
+type I_dataTag uint32
 
 const (
 	Data_unknownData = 0          // 0x00000000
@@ -84,7 +84,7 @@ const (
 // `bytes`) but also need to support arbitrary amounts of data (i.e., which
 // need to be provided out-of-line in a `Buffer`).
 type Data struct {
-	DataTag       `fidl2:"x,24,8"`
+	I_dataTag     `fidl2:"x,24,8"`
 	I_unknownData []byte
 	// The binary data provided inline in the message.
 	Bytes []uint8 `fidl:",835814982" fidl2:"835814982,"`
@@ -92,8 +92,8 @@ type Data struct {
 	Buffer Buffer `fidl:"1925873109" fidl2:"1925873109"`
 }
 
-func (_m *Data) Which() DataTag {
-	switch _m.DataTag {
+func (_m *Data) Which() I_dataTag {
+	switch _m.I_dataTag {
 	case 835814982:
 		return DataBytes
 	case 1925873109:
@@ -104,15 +104,27 @@ func (_m *Data) Which() DataTag {
 }
 
 func (_m *Data) Ordinal() uint32 {
-	return uint32(_m.DataTag)
+	return uint32(_m.I_dataTag)
 }
 
 func (_m *Data) SetBytes(bytes []uint8) {
-	_m.DataTag = DataBytes
+	_m.I_dataTag = DataBytes
 	_m.Bytes = bytes
 }
 
+func DataWithBytes(bytes []uint8) Data {
+	var _u Data
+	_u.SetBytes(bytes)
+	return _u
+}
+
 func (_m *Data) SetBuffer(buffer Buffer) {
-	_m.DataTag = DataBuffer
+	_m.I_dataTag = DataBuffer
 	_m.Buffer = buffer
+}
+
+func DataWithBuffer(buffer Buffer) Data {
+	var _u Data
+	_u.SetBuffer(buffer)
+	return _u
 }
