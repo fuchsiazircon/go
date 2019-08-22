@@ -123,7 +123,6 @@ func (msg *StructWithInt) Marshaler() _bindings.Marshaler {
 
 type StructWithArrays struct {
 	_         struct{} `fidl2:"s,72,8"`
-	ArrEmpty  [0]int32
 	ArrInt    [2]int32
 	ArrString [2]string
 	ArrStruct [2]StructWithInt
@@ -231,6 +230,138 @@ var _mStructWithOptionals = _bindings.CreateLazyMarshaler(StructWithOptionals{})
 
 func (msg *StructWithOptionals) Marshaler() _bindings.Marshaler {
 	return _mStructWithOptionals
+}
+
+type MyBool struct {
+	_     struct{} `fidl2:"s,1,1"`
+	Value bool
+}
+
+var _mMyBool = _bindings.CreateLazyMarshaler(MyBool{})
+
+func (msg *MyBool) Marshaler() _bindings.Marshaler {
+	return _mMyBool
+}
+
+type MyByte struct {
+	_     struct{} `fidl2:"s,1,1"`
+	Value uint8
+}
+
+var _mMyByte = _bindings.CreateLazyMarshaler(MyByte{})
+
+func (msg *MyByte) Marshaler() _bindings.Marshaler {
+	return _mMyByte
+}
+
+type MyInt8 struct {
+	_     struct{} `fidl2:"s,1,1"`
+	Value int8
+}
+
+var _mMyInt8 = _bindings.CreateLazyMarshaler(MyInt8{})
+
+func (msg *MyInt8) Marshaler() _bindings.Marshaler {
+	return _mMyInt8
+}
+
+type MyInt16 struct {
+	_     struct{} `fidl2:"s,2,2"`
+	Value int16
+}
+
+var _mMyInt16 = _bindings.CreateLazyMarshaler(MyInt16{})
+
+func (msg *MyInt16) Marshaler() _bindings.Marshaler {
+	return _mMyInt16
+}
+
+type MyInt32 struct {
+	_     struct{} `fidl2:"s,4,4"`
+	Value int32
+}
+
+var _mMyInt32 = _bindings.CreateLazyMarshaler(MyInt32{})
+
+func (msg *MyInt32) Marshaler() _bindings.Marshaler {
+	return _mMyInt32
+}
+
+type MyInt64 struct {
+	_     struct{} `fidl2:"s,8,8"`
+	Value int64
+}
+
+var _mMyInt64 = _bindings.CreateLazyMarshaler(MyInt64{})
+
+func (msg *MyInt64) Marshaler() _bindings.Marshaler {
+	return _mMyInt64
+}
+
+type MyUint8 struct {
+	_     struct{} `fidl2:"s,1,1"`
+	Value uint8
+}
+
+var _mMyUint8 = _bindings.CreateLazyMarshaler(MyUint8{})
+
+func (msg *MyUint8) Marshaler() _bindings.Marshaler {
+	return _mMyUint8
+}
+
+type MyUint16 struct {
+	_     struct{} `fidl2:"s,2,2"`
+	Value uint16
+}
+
+var _mMyUint16 = _bindings.CreateLazyMarshaler(MyUint16{})
+
+func (msg *MyUint16) Marshaler() _bindings.Marshaler {
+	return _mMyUint16
+}
+
+type MyUint32 struct {
+	_     struct{} `fidl2:"s,4,4"`
+	Value uint32
+}
+
+var _mMyUint32 = _bindings.CreateLazyMarshaler(MyUint32{})
+
+func (msg *MyUint32) Marshaler() _bindings.Marshaler {
+	return _mMyUint32
+}
+
+type MyUint64 struct {
+	_     struct{} `fidl2:"s,8,8"`
+	Value uint64
+}
+
+var _mMyUint64 = _bindings.CreateLazyMarshaler(MyUint64{})
+
+func (msg *MyUint64) Marshaler() _bindings.Marshaler {
+	return _mMyUint64
+}
+
+type MyFloat32 struct {
+	_     struct{} `fidl2:"s,4,4"`
+	Value float32
+}
+
+var _mMyFloat32 = _bindings.CreateLazyMarshaler(MyFloat32{})
+
+func (msg *MyFloat32) Marshaler() _bindings.Marshaler {
+	return _mMyFloat32
+}
+
+type MyFloat64 struct {
+	_     struct{} `fidl2:"s,8,8"`
+	Value float64
+}
+
+var _mMyFloat64 = _bindings.CreateLazyMarshaler(MyFloat64{})
+
+func (msg *MyFloat64) Marshaler() _bindings.Marshaler {
+	return _mMyFloat64
 }
 
 type Length2StringWrapper struct {
@@ -388,66 +519,101 @@ func (msg *TestStrictXUnionInStruct) Marshaler() _bindings.Marshaler {
 	return _mTestStrictXUnionInStruct
 }
 
-type IpAddressConfigTag uint32
+type TestFlexibleXUnionInStruct struct {
+	_  struct{} `fidl2:"s,24,8"`
+	Xu SampleXUnion
+}
+
+var _mTestFlexibleXUnionInStruct = _bindings.CreateLazyMarshaler(TestFlexibleXUnionInStruct{})
+
+func (msg *TestFlexibleXUnionInStruct) Marshaler() _bindings.Marshaler {
+	return _mTestFlexibleXUnionInStruct
+}
+
+type I_ipAddressConfigTag uint32
 
 const (
-	_ IpAddressConfigTag = iota
+	_ I_ipAddressConfigTag = iota
 	IpAddressConfigPaddingSize24Align4
 	IpAddressConfigDhcp
 )
 
 type IpAddressConfig struct {
-	IpAddressConfigTag  `fidl:"tag" fidl2:"u,28,4"`
-	PaddingSize24Align4 [6]uint32
-	Dhcp                bool
+	I_ipAddressConfigTag `fidl:"tag" fidl2:"u,28,4"`
+	PaddingSize24Align4  [6]uint32
+	Dhcp                 bool
 }
 
-func (u *IpAddressConfig) Which() IpAddressConfigTag {
-	return u.IpAddressConfigTag
+func (u *IpAddressConfig) Which() I_ipAddressConfigTag {
+	return u.I_ipAddressConfigTag
 }
 
 func (u *IpAddressConfig) SetPaddingSize24Align4(paddingSize24Align4 [6]uint32) {
-	u.IpAddressConfigTag = IpAddressConfigPaddingSize24Align4
+	u.I_ipAddressConfigTag = IpAddressConfigPaddingSize24Align4
 	u.PaddingSize24Align4 = paddingSize24Align4
 }
 
+func IpAddressConfigWithPaddingSize24Align4(paddingSize24Align4 [6]uint32) IpAddressConfig {
+	var _u IpAddressConfig
+	_u.SetPaddingSize24Align4(paddingSize24Align4)
+	return _u
+}
+
 func (u *IpAddressConfig) SetDhcp(dhcp bool) {
-	u.IpAddressConfigTag = IpAddressConfigDhcp
+	u.I_ipAddressConfigTag = IpAddressConfigDhcp
 	u.Dhcp = dhcp
 }
 
-type UnionWithEmptyStructTag uint32
+func IpAddressConfigWithDhcp(dhcp bool) IpAddressConfig {
+	var _u IpAddressConfig
+	_u.SetDhcp(dhcp)
+	return _u
+}
+
+type I_unionWithEmptyStructTag uint32
 
 const (
-	_ UnionWithEmptyStructTag = iota
+	_ I_unionWithEmptyStructTag = iota
 	UnionWithEmptyStructS
 	UnionWithEmptyStructS2
 )
 
 type UnionWithEmptyStruct struct {
-	UnionWithEmptyStructTag `fidl:"tag" fidl2:"u,16,8"`
-	S                       EmptyStruct
-	S2                      *EmptyStruct
+	I_unionWithEmptyStructTag `fidl:"tag" fidl2:"u,16,8"`
+	S                         EmptyStruct
+	S2                        *EmptyStruct
 }
 
-func (u *UnionWithEmptyStruct) Which() UnionWithEmptyStructTag {
-	return u.UnionWithEmptyStructTag
+func (u *UnionWithEmptyStruct) Which() I_unionWithEmptyStructTag {
+	return u.I_unionWithEmptyStructTag
 }
 
 func (u *UnionWithEmptyStruct) SetS(s EmptyStruct) {
-	u.UnionWithEmptyStructTag = UnionWithEmptyStructS
+	u.I_unionWithEmptyStructTag = UnionWithEmptyStructS
 	u.S = s
 }
 
+func UnionWithEmptyStructWithS(s EmptyStruct) UnionWithEmptyStruct {
+	var _u UnionWithEmptyStruct
+	_u.SetS(s)
+	return _u
+}
+
 func (u *UnionWithEmptyStruct) SetS2(s2 *EmptyStruct) {
-	u.UnionWithEmptyStructTag = UnionWithEmptyStructS2
+	u.I_unionWithEmptyStructTag = UnionWithEmptyStructS2
 	u.S2 = s2
 }
 
-type SimpleUnionTag uint32
+func UnionWithEmptyStructWithS2(s2 *EmptyStruct) UnionWithEmptyStruct {
+	var _u UnionWithEmptyStruct
+	_u.SetS2(s2)
+	return _u
+}
+
+type I_simpleUnionTag uint32
 
 const (
-	_ SimpleUnionTag = iota
+	_ I_simpleUnionTag = iota
 	SimpleUnionI32
 	SimpleUnionI64
 	SimpleUnionS
@@ -456,44 +622,74 @@ const (
 )
 
 type SimpleUnion struct {
-	SimpleUnionTag `fidl:"tag" fidl2:"u,24,8"`
-	I32            int32
-	I64            int64
-	S              Int64Struct
-	Os             *Int64Struct
-	Str            string
+	I_simpleUnionTag `fidl:"tag" fidl2:"u,24,8"`
+	I32              int32
+	I64              int64
+	S                Int64Struct
+	Os               *Int64Struct
+	Str              string
 }
 
-func (u *SimpleUnion) Which() SimpleUnionTag {
-	return u.SimpleUnionTag
+func (u *SimpleUnion) Which() I_simpleUnionTag {
+	return u.I_simpleUnionTag
 }
 
 func (u *SimpleUnion) SetI32(i32 int32) {
-	u.SimpleUnionTag = SimpleUnionI32
+	u.I_simpleUnionTag = SimpleUnionI32
 	u.I32 = i32
 }
 
+func SimpleUnionWithI32(i32 int32) SimpleUnion {
+	var _u SimpleUnion
+	_u.SetI32(i32)
+	return _u
+}
+
 func (u *SimpleUnion) SetI64(i64 int64) {
-	u.SimpleUnionTag = SimpleUnionI64
+	u.I_simpleUnionTag = SimpleUnionI64
 	u.I64 = i64
 }
 
+func SimpleUnionWithI64(i64 int64) SimpleUnion {
+	var _u SimpleUnion
+	_u.SetI64(i64)
+	return _u
+}
+
 func (u *SimpleUnion) SetS(s Int64Struct) {
-	u.SimpleUnionTag = SimpleUnionS
+	u.I_simpleUnionTag = SimpleUnionS
 	u.S = s
 }
 
+func SimpleUnionWithS(s Int64Struct) SimpleUnion {
+	var _u SimpleUnion
+	_u.SetS(s)
+	return _u
+}
+
 func (u *SimpleUnion) SetOs(os *Int64Struct) {
-	u.SimpleUnionTag = SimpleUnionOs
+	u.I_simpleUnionTag = SimpleUnionOs
 	u.Os = os
 }
 
+func SimpleUnionWithOs(os *Int64Struct) SimpleUnion {
+	var _u SimpleUnion
+	_u.SetOs(os)
+	return _u
+}
+
 func (u *SimpleUnion) SetStr(str string) {
-	u.SimpleUnionTag = SimpleUnionStr
+	u.I_simpleUnionTag = SimpleUnionStr
 	u.Str = str
 }
 
-type XUnionWithEmptyStructTag uint32
+func SimpleUnionWithStr(str string) SimpleUnion {
+	var _u SimpleUnion
+	_u.SetStr(str)
+	return _u
+}
+
+type I_xUnionWithEmptyStructTag uint32
 
 const (
 	XUnionWithEmptyStruct_unknownData = 0          // 0x00000000
@@ -501,13 +697,13 @@ const (
 )
 
 type XUnionWithEmptyStruct struct {
-	XUnionWithEmptyStructTag `fidl2:"x,24,8"`
-	I_unknownData            []byte
-	S                        EmptyStruct `fidl:"1956241662" fidl2:"1956241662"`
+	I_xUnionWithEmptyStructTag `fidl2:"x,24,8"`
+	I_unknownData              []byte
+	S                          EmptyStruct `fidl:"1956241662" fidl2:"1956241662"`
 }
 
-func (_m *XUnionWithEmptyStruct) Which() XUnionWithEmptyStructTag {
-	switch _m.XUnionWithEmptyStructTag {
+func (_m *XUnionWithEmptyStruct) Which() I_xUnionWithEmptyStructTag {
+	switch _m.I_xUnionWithEmptyStructTag {
 	case 1956241662:
 		return XUnionWithEmptyStructS
 	default:
@@ -516,15 +712,21 @@ func (_m *XUnionWithEmptyStruct) Which() XUnionWithEmptyStructTag {
 }
 
 func (_m *XUnionWithEmptyStruct) Ordinal() uint32 {
-	return uint32(_m.XUnionWithEmptyStructTag)
+	return uint32(_m.I_xUnionWithEmptyStructTag)
 }
 
 func (_m *XUnionWithEmptyStruct) SetS(s EmptyStruct) {
-	_m.XUnionWithEmptyStructTag = XUnionWithEmptyStructS
+	_m.I_xUnionWithEmptyStructTag = XUnionWithEmptyStructS
 	_m.S = s
 }
 
-type SampleXUnionTag uint32
+func XUnionWithEmptyStructWithS(s EmptyStruct) XUnionWithEmptyStruct {
+	var _u XUnionWithEmptyStruct
+	_u.SetS(s)
+	return _u
+}
+
+type I_sampleXUnionTag uint32
 
 const (
 	SampleXUnion_unknownData = 0          // 0x00000000
@@ -534,15 +736,15 @@ const (
 )
 
 type SampleXUnion struct {
-	SampleXUnionTag `fidl2:"x,24,8"`
-	I_unknownData   []byte
-	U               uint32      `fidl:"949769906" fidl2:"949769906"`
-	Su              SimpleUnion `fidl:"2033143581" fidl2:"2033143581"`
-	St              SimpleTable `fidl:"35514581" fidl2:"35514581"`
+	I_sampleXUnionTag `fidl2:"x,24,8"`
+	I_unknownData     []byte
+	U                 uint32      `fidl:"949769906" fidl2:"949769906"`
+	Su                SimpleUnion `fidl:"2033143581" fidl2:"2033143581"`
+	St                SimpleTable `fidl:"35514581" fidl2:"35514581"`
 }
 
-func (_m *SampleXUnion) Which() SampleXUnionTag {
-	switch _m.SampleXUnionTag {
+func (_m *SampleXUnion) Which() I_sampleXUnionTag {
+	switch _m.I_sampleXUnionTag {
 	case 949769906:
 		return SampleXUnionU
 	case 2033143581:
@@ -555,25 +757,43 @@ func (_m *SampleXUnion) Which() SampleXUnionTag {
 }
 
 func (_m *SampleXUnion) Ordinal() uint32 {
-	return uint32(_m.SampleXUnionTag)
+	return uint32(_m.I_sampleXUnionTag)
 }
 
 func (_m *SampleXUnion) SetU(u uint32) {
-	_m.SampleXUnionTag = SampleXUnionU
+	_m.I_sampleXUnionTag = SampleXUnionU
 	_m.U = u
 }
 
+func SampleXUnionWithU(u uint32) SampleXUnion {
+	var _u SampleXUnion
+	_u.SetU(u)
+	return _u
+}
+
 func (_m *SampleXUnion) SetSu(su SimpleUnion) {
-	_m.SampleXUnionTag = SampleXUnionSu
+	_m.I_sampleXUnionTag = SampleXUnionSu
 	_m.Su = su
 }
 
+func SampleXUnionWithSu(su SimpleUnion) SampleXUnion {
+	var _u SampleXUnion
+	_u.SetSu(su)
+	return _u
+}
+
 func (_m *SampleXUnion) SetSt(st SimpleTable) {
-	_m.SampleXUnionTag = SampleXUnionSt
+	_m.I_sampleXUnionTag = SampleXUnionSt
 	_m.St = st
 }
 
-type SampleStrictXUnionTag uint32
+func SampleXUnionWithSt(st SimpleTable) SampleXUnion {
+	var _u SampleXUnion
+	_u.SetSt(st)
+	return _u
+}
+
+type I_sampleStrictXUnionTag uint32
 
 const (
 	SampleStrictXUnionU  = 149088882 // 0x08e2ea72
@@ -582,43 +802,61 @@ const (
 )
 
 type SampleStrictXUnion struct {
-	SampleStrictXUnionTag `fidl2:"x!,24,8"`
-	I_unknownData         []byte
-	U                     uint32      `fidl:"149088882" fidl2:"149088882"`
-	Su                    SimpleUnion `fidl:"670279483" fidl2:"670279483"`
-	St                    SimpleTable `fidl:"925062383" fidl2:"925062383"`
+	I_sampleStrictXUnionTag `fidl2:"x!,24,8"`
+	I_unknownData           []byte
+	U                       uint32      `fidl:"149088882" fidl2:"149088882"`
+	Su                      SimpleUnion `fidl:"670279483" fidl2:"670279483"`
+	St                      SimpleTable `fidl:"925062383" fidl2:"925062383"`
 }
 
-func (_m *SampleStrictXUnion) Which() SampleStrictXUnionTag {
-	return _m.SampleStrictXUnionTag
+func (_m *SampleStrictXUnion) Which() I_sampleStrictXUnionTag {
+	return _m.I_sampleStrictXUnionTag
 }
 
 func (_m *SampleStrictXUnion) Ordinal() uint32 {
-	return uint32(_m.SampleStrictXUnionTag)
+	return uint32(_m.I_sampleStrictXUnionTag)
 }
 
 func (_m *SampleStrictXUnion) SetU(u uint32) {
-	_m.SampleStrictXUnionTag = SampleStrictXUnionU
+	_m.I_sampleStrictXUnionTag = SampleStrictXUnionU
 	_m.U = u
 }
 
+func SampleStrictXUnionWithU(u uint32) SampleStrictXUnion {
+	var _u SampleStrictXUnion
+	_u.SetU(u)
+	return _u
+}
+
 func (_m *SampleStrictXUnion) SetSu(su SimpleUnion) {
-	_m.SampleStrictXUnionTag = SampleStrictXUnionSu
+	_m.I_sampleStrictXUnionTag = SampleStrictXUnionSu
 	_m.Su = su
 }
 
+func SampleStrictXUnionWithSu(su SimpleUnion) SampleStrictXUnion {
+	var _u SampleStrictXUnion
+	_u.SetSu(su)
+	return _u
+}
+
 func (_m *SampleStrictXUnion) SetSt(st SimpleTable) {
-	_m.SampleStrictXUnionTag = SampleStrictXUnionSt
+	_m.I_sampleStrictXUnionTag = SampleStrictXUnionSt
 	_m.St = st
+}
+
+func SampleStrictXUnionWithSt(st SimpleTable) SampleStrictXUnion {
+	var _u SampleStrictXUnion
+	_u.SetSt(st)
+	return _u
 }
 
 type XUnionInTable struct {
 	_             struct{} `fidl2:"t,16,8"`
-	Before        string   `fidl:",1" fidl2:"1,"`
+	Before        string   `fidl:"1," fidl2:"1,"`
 	BeforePresent bool
 	Xu            SampleXUnion `fidl:"2" fidl2:"2"`
 	XuPresent     bool
-	After         string `fidl:",3" fidl2:"3,"`
+	After         string `fidl:"3," fidl2:"3,"`
 	AfterPresent  bool
 }
 
@@ -782,11 +1020,11 @@ func (u *SimpleTable) ClearY() {
 
 type TableWithStringAndVector struct {
 	_          struct{} `fidl2:"t,16,8"`
-	Foo        string   `fidl:",1" fidl2:"1,"`
+	Foo        string   `fidl:"1," fidl2:"1,"`
 	FooPresent bool
 	Bar        int32 `fidl:"2" fidl2:"2"`
 	BarPresent bool
-	Baz        []uint8 `fidl:",3" fidl2:"3,"`
+	Baz        []uint8 `fidl:"3," fidl2:"3,"`
 	BazPresent bool
 }
 

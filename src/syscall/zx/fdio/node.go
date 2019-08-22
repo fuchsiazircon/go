@@ -19,7 +19,7 @@ func nodeFromInfo(info *io.NodeInfo, node *io.NodeInterface) (result FDIO, err e
 		}
 		return nil, &zx.Error{Status: zx.ErrNotSupported, Text: "io.node"}
 	}
-	switch info.NodeInfoTag {
+	switch info.Which() {
 	case io.NodeInfoService:
 		// TODO(mknyszek): Figure out the correct type to return here.
 		result = &Node{NodeInterface: node}

@@ -39,7 +39,7 @@ const (
 type controlCloneRequest struct {
 	_      struct{} `fidl2:"s,8,0"`
 	Flags  uint32
-	Object fuchsiaio.NodeInterfaceRequest `fidl2:"0"`
+	Object fuchsiaio.NodeInterfaceRequest `fidl:"0" fidl2:"0"`
 }
 
 var _mcontrolCloneRequest = _bindings.CreateLazyMarshaler(controlCloneRequest{})
@@ -132,7 +132,7 @@ type controlIoctlRequest struct {
 	_       struct{} `fidl2:"s,48,0"`
 	Opcode  uint32
 	MaxOut  uint64
-	Handles []_zx.Handle `fidl:"2" fidl2:"2,0"`
+	Handles []_zx.Handle `fidl:"2,0" fidl2:"2,0"`
 	In      []uint8      `fidl:"8192" fidl2:"8192"`
 }
 
@@ -145,7 +145,7 @@ func (msg *controlIoctlRequest) Marshaler() _bindings.Marshaler {
 type controlIoctlResponse struct {
 	_       struct{} `fidl2:"s,40,0"`
 	S       int32
-	Handles []_zx.Handle `fidl:"2" fidl2:"2,0"`
+	Handles []_zx.Handle `fidl:"2,0" fidl2:"2,0"`
 	Out     []uint8      `fidl:"8192" fidl2:"8192"`
 }
 
@@ -235,7 +235,7 @@ func (msg *controlAcceptRequest) Marshaler() _bindings.Marshaler {
 type controlAcceptResponse struct {
 	_    struct{} `fidl2:"s,8,0"`
 	Code int16
-	S    ControlInterface `fidl:"*"`
+	S    ControlInterface
 }
 
 var _mcontrolAcceptResponse = _bindings.CreateLazyMarshaler(controlAcceptResponse{})
@@ -537,10 +537,15 @@ func (p *ControlInterface) IoctlPosix(req int16, in []uint8) (int16, []uint8, er
 	return resp_.Code, resp_.Out, err
 }
 
-// The control plane for a network socket. Once a socket has been retrieved from a
-// `Provider`, this interface is then used to further configure and use the socket.
-// This interface is essentially POSIX. Its implementation must support Linux-specific arguments
-// to {Get,Set}SockOpt.
+// The control plane for a network socket.
+//
+// Once a socket has been retrieved from a `Provider`, this interface is then used to further
+// configure and use the socket. This interface is essentially POSIX. Its implementation must
+// support Linux-specific arguments to {Get,Set}SockOpt.
+//
+// *Warning:* This protocol is not yet ready for direct use by clients. Instead, clients should
+// use the BSD sockets API to interact with sockets. We plan to change this protocol substantially
+// and clients that couple directly to this protocol will make those changes more difficult.
 type Control interface {
 	// Create another connection to the same remote object.
 	//
@@ -797,7 +802,7 @@ func (msg *providerSocketRequest) Marshaler() _bindings.Marshaler {
 type providerSocketResponse struct {
 	_    struct{} `fidl2:"s,8,0"`
 	Code int16
-	S    ControlInterface `fidl:"*"`
+	S    ControlInterface
 }
 
 var _mproviderSocketResponse = _bindings.CreateLazyMarshaler(providerSocketResponse{})
