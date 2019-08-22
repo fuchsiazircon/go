@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "659a1cbc_2fab36d2",
+        "filename": "src/syscall/zx/fidl/encoding_new.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 1381,
+      "author": {
+        "id": 44750
+      },
+      "writtenOn": "2019-08-22T17:17:42Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "23d2de02_9fedc863",
+      "revId": "a595ad6132578cf3e8258d521794f34e458410f3",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "963c8c4e_51d8597b",
         "filename": "src/syscall/zx/fidl/encoding_new.go",
         "patchSetId": 1
@@ -42,6 +60,30 @@
     },
     {
       "key": {
+        "uuid": "3d984150_fec54d1c",
+        "filename": "src/syscall/zx/fidl/encoding_new.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 1383,
+      "author": {
+        "id": 44750
+      },
+      "writtenOn": "2019-08-22T17:17:42Z",
+      "side": 1,
+      "message": "cool :)",
+      "parentUuid": "963c8c4e_51d8597b",
+      "range": {
+        "startLine": 1379,
+        "startChar": 1,
+        "endLine": 1383,
+        "endChar": 20
+      },
+      "revId": "a595ad6132578cf3e8258d521794f34e458410f3",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "a3fdd84b_957ba3a3",
         "filename": "src/syscall/zx/fidl/fidl_test/encoding_new_test.go",
         "patchSetId": 1
@@ -56,6 +98,24 @@
       "revId": "a595ad6132578cf3e8258d521794f34e458410f3",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "dcdf44f4_73c2888f",
+        "filename": "src/syscall/zx/fidl/fidl_test/encoding_new_test.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 599,
+      "author": {
+        "id": 44750
+      },
+      "writtenOn": "2019-08-22T17:17:42Z",
+      "side": 1,
+      "message": "updated fxb/8077",
+      "parentUuid": "a3fdd84b_957ba3a3",
+      "revId": "a595ad6132578cf3e8258d521794f34e458410f3",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
     }
   ]
 }
