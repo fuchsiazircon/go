@@ -112,7 +112,19 @@ func (_m *Data) SetBytes(bytes []uint8) {
 	_m.Bytes = bytes
 }
 
+func DataWithBytes(bytes []uint8) *Data {
+	var _u Data
+	_u.SetBytes(bytes)
+	return &_u
+}
+
 func (_m *Data) SetBuffer(buffer Buffer) {
 	_m.DataTag = DataBuffer
 	_m.Buffer = buffer
+}
+
+func DataWithBuffer(buffer Buffer) *Data {
+	var _u Data
+	_u.SetBuffer(buffer)
+	return &_u
 }

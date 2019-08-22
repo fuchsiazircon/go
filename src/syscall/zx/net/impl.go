@@ -17,23 +17,23 @@ import (
 )
 
 const (
-	ControlCloneGenOrdinal       uint64 = 0x17fe6a4c00000000
-	ControlCloseGenOrdinal       uint64 = 0x52b9568700000000
-	ControlDescribeGenOrdinal    uint64 = 0x1f62df5e00000000
-	ControlOnOpenGenOrdinal      uint64 = 0x4700a7bd00000000
-	ControlSyncGenOrdinal        uint64 = 0x62423faa00000000
-	ControlGetAttrGenOrdinal     uint64 = 0x4585e7c800000000
-	ControlSetAttrGenOrdinal     uint64 = 0xbd5559a00000000
-	ControlIoctlGenOrdinal       uint64 = 0x35f3aca700000000
-	ControlBindGenOrdinal        uint64 = 0x147441ed00000000
-	ControlConnectGenOrdinal     uint64 = 0x237ed33800000000
-	ControlListenGenOrdinal      uint64 = 0x2e63628600000000
-	ControlAcceptGenOrdinal      uint64 = 0x11ed297300000000
-	ControlGetSockNameGenOrdinal uint64 = 0x63c1368200000000
-	ControlGetPeerNameGenOrdinal uint64 = 0x58787bb600000000
-	ControlSetSockOptGenOrdinal  uint64 = 0x4ba217a700000000
-	ControlGetSockOptGenOrdinal  uint64 = 0x3685367800000000
-	ControlIoctlPosixGenOrdinal  uint64 = 0x50a8f69d00000000
+	ControlCloneOrdinal       uint64 = 0x17fe6a4c00000000
+	ControlCloseOrdinal       uint64 = 0x52b9568700000000
+	ControlDescribeOrdinal    uint64 = 0x1f62df5e00000000
+	ControlOnOpenOrdinal      uint64 = 0x4700a7bd00000000
+	ControlSyncOrdinal        uint64 = 0x62423faa00000000
+	ControlGetAttrOrdinal     uint64 = 0x4585e7c800000000
+	ControlSetAttrOrdinal     uint64 = 0xbd5559a00000000
+	ControlIoctlOrdinal       uint64 = 0x35f3aca700000000
+	ControlBindOrdinal        uint64 = 0x147441ed00000000
+	ControlConnectOrdinal     uint64 = 0x237ed33800000000
+	ControlListenOrdinal      uint64 = 0x2e63628600000000
+	ControlAcceptOrdinal      uint64 = 0x11ed297300000000
+	ControlGetSockNameOrdinal uint64 = 0x63c1368200000000
+	ControlGetPeerNameOrdinal uint64 = 0x58787bb600000000
+	ControlSetSockOptOrdinal  uint64 = 0x4ba217a700000000
+	ControlGetSockOptOrdinal  uint64 = 0x3685367800000000
+	ControlIoctlPosixOrdinal  uint64 = 0x50a8f69d00000000
 )
 
 type controlCloneRequest struct {
@@ -363,7 +363,7 @@ func (p *ControlInterface) Clone(flags uint32, object fuchsiaio.NodeInterfaceReq
 		Flags:  flags,
 		Object: object,
 	}
-	err := ((*_bindings.ChannelProxy)(p)).Send(ControlCloneGenOrdinal, req_)
+	err := ((*_bindings.ChannelProxy)(p)).Send(ControlCloneOrdinal, req_)
 	return err
 }
 
@@ -373,7 +373,7 @@ func (p *ControlInterface) Clone(flags uint32, object fuchsiaio.NodeInterfaceReq
 func (p *ControlInterface) Close() (int32, error) {
 	var req_ _bindings.Message
 	resp_ := &controlCloseResponse{}
-	err := ((*_bindings.ChannelProxy)(p)).Call(ControlCloseGenOrdinal, req_, resp_)
+	err := ((*_bindings.ChannelProxy)(p)).Call(ControlCloseOrdinal, req_, resp_)
 	return resp_.S, err
 }
 
@@ -384,7 +384,7 @@ func (p *ControlInterface) Close() (int32, error) {
 func (p *ControlInterface) Describe() (fuchsiaio.NodeInfo, error) {
 	var req_ _bindings.Message
 	resp_ := &controlDescribeResponse{}
-	err := ((*_bindings.ChannelProxy)(p)).Call(ControlDescribeGenOrdinal, req_, resp_)
+	err := ((*_bindings.ChannelProxy)(p)).Call(ControlDescribeOrdinal, req_, resp_)
 	return resp_.Info, err
 }
 
@@ -395,7 +395,7 @@ func (p *ControlInterface) Describe() (fuchsiaio.NodeInfo, error) {
 // (the same as would be returned by `Describe`).
 func (p *ControlInterface) ExpectOnOpen() (int32, *fuchsiaio.NodeInfo, error) {
 	resp_ := &controlOnOpenResponse{}
-	err := ((*_bindings.ChannelProxy)(p)).Recv(ControlOnOpenGenOrdinal, resp_)
+	err := ((*_bindings.ChannelProxy)(p)).Recv(ControlOnOpenOrdinal, resp_)
 	return resp_.S, resp_.Info, err
 }
 
@@ -405,7 +405,7 @@ func (p *ControlInterface) ExpectOnOpen() (int32, *fuchsiaio.NodeInfo, error) {
 func (p *ControlInterface) Sync() (int32, error) {
 	var req_ _bindings.Message
 	resp_ := &controlSyncResponse{}
-	err := ((*_bindings.ChannelProxy)(p)).Call(ControlSyncGenOrdinal, req_, resp_)
+	err := ((*_bindings.ChannelProxy)(p)).Call(ControlSyncOrdinal, req_, resp_)
 	return resp_.S, err
 }
 
@@ -415,7 +415,7 @@ func (p *ControlInterface) Sync() (int32, error) {
 func (p *ControlInterface) GetAttr() (int32, fuchsiaio.NodeAttributes, error) {
 	var req_ _bindings.Message
 	resp_ := &controlGetAttrResponse{}
-	err := ((*_bindings.ChannelProxy)(p)).Call(ControlGetAttrGenOrdinal, req_, resp_)
+	err := ((*_bindings.ChannelProxy)(p)).Call(ControlGetAttrOrdinal, req_, resp_)
 	return resp_.S, resp_.Attributes, err
 }
 
@@ -429,7 +429,7 @@ func (p *ControlInterface) SetAttr(flags uint32, attributes fuchsiaio.NodeAttrib
 		Attributes: attributes,
 	}
 	resp_ := &controlSetAttrResponse{}
-	err := ((*_bindings.ChannelProxy)(p)).Call(ControlSetAttrGenOrdinal, req_, resp_)
+	err := ((*_bindings.ChannelProxy)(p)).Call(ControlSetAttrOrdinal, req_, resp_)
 	return resp_.S, err
 }
 
@@ -442,7 +442,7 @@ func (p *ControlInterface) Ioctl(opcode uint32, maxOut uint64, handles []_zx.Han
 		In:      in,
 	}
 	resp_ := &controlIoctlResponse{}
-	err := ((*_bindings.ChannelProxy)(p)).Call(ControlIoctlGenOrdinal, req_, resp_)
+	err := ((*_bindings.ChannelProxy)(p)).Call(ControlIoctlOrdinal, req_, resp_)
 	return resp_.S, resp_.Handles, resp_.Out, err
 }
 
@@ -452,7 +452,7 @@ func (p *ControlInterface) Bind(addr []uint8) (int16, error) {
 		Addr: addr,
 	}
 	resp_ := &controlBindResponse{}
-	err := ((*_bindings.ChannelProxy)(p)).Call(ControlBindGenOrdinal, req_, resp_)
+	err := ((*_bindings.ChannelProxy)(p)).Call(ControlBindOrdinal, req_, resp_)
 	return resp_.Code, err
 }
 
@@ -462,7 +462,7 @@ func (p *ControlInterface) Connect(addr []uint8) (int16, error) {
 		Addr: addr,
 	}
 	resp_ := &controlConnectResponse{}
-	err := ((*_bindings.ChannelProxy)(p)).Call(ControlConnectGenOrdinal, req_, resp_)
+	err := ((*_bindings.ChannelProxy)(p)).Call(ControlConnectOrdinal, req_, resp_)
 	return resp_.Code, err
 }
 
@@ -473,7 +473,7 @@ func (p *ControlInterface) Listen(backlog int16) (int16, error) {
 		Backlog: backlog,
 	}
 	resp_ := &controlListenResponse{}
-	err := ((*_bindings.ChannelProxy)(p)).Call(ControlListenGenOrdinal, req_, resp_)
+	err := ((*_bindings.ChannelProxy)(p)).Call(ControlListenOrdinal, req_, resp_)
 	return resp_.Code, err
 }
 
@@ -483,7 +483,7 @@ func (p *ControlInterface) Accept(flags int16) (int16, ControlInterface, error) 
 		Flags: flags,
 	}
 	resp_ := &controlAcceptResponse{}
-	err := ((*_bindings.ChannelProxy)(p)).Call(ControlAcceptGenOrdinal, req_, resp_)
+	err := ((*_bindings.ChannelProxy)(p)).Call(ControlAcceptOrdinal, req_, resp_)
 	return resp_.Code, resp_.S, err
 }
 
@@ -491,7 +491,7 @@ func (p *ControlInterface) Accept(flags int16) (int16, ControlInterface, error) 
 func (p *ControlInterface) GetSockName() (int16, []uint8, error) {
 	var req_ _bindings.Message
 	resp_ := &controlGetSockNameResponse{}
-	err := ((*_bindings.ChannelProxy)(p)).Call(ControlGetSockNameGenOrdinal, req_, resp_)
+	err := ((*_bindings.ChannelProxy)(p)).Call(ControlGetSockNameOrdinal, req_, resp_)
 	return resp_.Code, resp_.Addr, err
 }
 
@@ -499,7 +499,7 @@ func (p *ControlInterface) GetSockName() (int16, []uint8, error) {
 func (p *ControlInterface) GetPeerName() (int16, []uint8, error) {
 	var req_ _bindings.Message
 	resp_ := &controlGetPeerNameResponse{}
-	err := ((*_bindings.ChannelProxy)(p)).Call(ControlGetPeerNameGenOrdinal, req_, resp_)
+	err := ((*_bindings.ChannelProxy)(p)).Call(ControlGetPeerNameOrdinal, req_, resp_)
 	return resp_.Code, resp_.Addr, err
 }
 
@@ -511,7 +511,7 @@ func (p *ControlInterface) SetSockOpt(level int16, optname int16, optval []uint8
 		Optval:  optval,
 	}
 	resp_ := &controlSetSockOptResponse{}
-	err := ((*_bindings.ChannelProxy)(p)).Call(ControlSetSockOptGenOrdinal, req_, resp_)
+	err := ((*_bindings.ChannelProxy)(p)).Call(ControlSetSockOptOrdinal, req_, resp_)
 	return resp_.Code, err
 }
 
@@ -522,7 +522,7 @@ func (p *ControlInterface) GetSockOpt(level int16, optname int16) (int16, []uint
 		Optname: optname,
 	}
 	resp_ := &controlGetSockOptResponse{}
-	err := ((*_bindings.ChannelProxy)(p)).Call(ControlGetSockOptGenOrdinal, req_, resp_)
+	err := ((*_bindings.ChannelProxy)(p)).Call(ControlGetSockOptOrdinal, req_, resp_)
 	return resp_.Code, resp_.Optval, err
 }
 
@@ -533,7 +533,7 @@ func (p *ControlInterface) IoctlPosix(req int16, in []uint8) (int16, []uint8, er
 		In:  in,
 	}
 	resp_ := &controlIoctlPosixResponse{}
-	err := ((*_bindings.ChannelProxy)(p)).Call(ControlIoctlPosixGenOrdinal, req_, resp_)
+	err := ((*_bindings.ChannelProxy)(p)).Call(ControlIoctlPosixOrdinal, req_, resp_)
 	return resp_.Code, resp_.Out, err
 }
 
@@ -624,35 +624,35 @@ type ControlStub struct {
 
 func (s_ *ControlStub) Dispatch(ordinal_ uint64, data_ []byte, handles_ []_zx.Handle) (_bindings.Message, error) {
 	switch ordinal_ {
-	case ControlCloneGenOrdinal:
+	case ControlCloneOrdinal:
 		in_ := controlCloneRequest{}
 		if _, _, err_ := _bindings.Unmarshal(data_, handles_, &in_); err_ != nil {
 			return nil, err_
 		}
 		err_ := s_.Impl.Clone(in_.Flags, in_.Object)
 		return nil, err_
-	case ControlCloseGenOrdinal:
+	case ControlCloseOrdinal:
 		s, err_ := s_.Impl.Close()
 		out_ := controlCloseResponse{}
 		out_.S = s
 		return &out_, err_
-	case ControlDescribeGenOrdinal:
+	case ControlDescribeOrdinal:
 		info, err_ := s_.Impl.Describe()
 		out_ := controlDescribeResponse{}
 		out_.Info = info
 		return &out_, err_
-	case ControlSyncGenOrdinal:
+	case ControlSyncOrdinal:
 		s, err_ := s_.Impl.Sync()
 		out_ := controlSyncResponse{}
 		out_.S = s
 		return &out_, err_
-	case ControlGetAttrGenOrdinal:
+	case ControlGetAttrOrdinal:
 		s, attributes, err_ := s_.Impl.GetAttr()
 		out_ := controlGetAttrResponse{}
 		out_.S = s
 		out_.Attributes = attributes
 		return &out_, err_
-	case ControlSetAttrGenOrdinal:
+	case ControlSetAttrOrdinal:
 		in_ := controlSetAttrRequest{}
 		if _, _, err_ := _bindings.Unmarshal(data_, handles_, &in_); err_ != nil {
 			return nil, err_
@@ -661,7 +661,7 @@ func (s_ *ControlStub) Dispatch(ordinal_ uint64, data_ []byte, handles_ []_zx.Ha
 		out_ := controlSetAttrResponse{}
 		out_.S = s
 		return &out_, err_
-	case ControlIoctlGenOrdinal:
+	case ControlIoctlOrdinal:
 		in_ := controlIoctlRequest{}
 		if _, _, err_ := _bindings.Unmarshal(data_, handles_, &in_); err_ != nil {
 			return nil, err_
@@ -672,7 +672,7 @@ func (s_ *ControlStub) Dispatch(ordinal_ uint64, data_ []byte, handles_ []_zx.Ha
 		out_.Handles = handles
 		out_.Out = out
 		return &out_, err_
-	case ControlBindGenOrdinal:
+	case ControlBindOrdinal:
 		in_ := controlBindRequest{}
 		if _, _, err_ := _bindings.Unmarshal(data_, handles_, &in_); err_ != nil {
 			return nil, err_
@@ -681,7 +681,7 @@ func (s_ *ControlStub) Dispatch(ordinal_ uint64, data_ []byte, handles_ []_zx.Ha
 		out_ := controlBindResponse{}
 		out_.Code = code
 		return &out_, err_
-	case ControlConnectGenOrdinal:
+	case ControlConnectOrdinal:
 		in_ := controlConnectRequest{}
 		if _, _, err_ := _bindings.Unmarshal(data_, handles_, &in_); err_ != nil {
 			return nil, err_
@@ -690,7 +690,7 @@ func (s_ *ControlStub) Dispatch(ordinal_ uint64, data_ []byte, handles_ []_zx.Ha
 		out_ := controlConnectResponse{}
 		out_.Code = code
 		return &out_, err_
-	case ControlListenGenOrdinal:
+	case ControlListenOrdinal:
 		in_ := controlListenRequest{}
 		if _, _, err_ := _bindings.Unmarshal(data_, handles_, &in_); err_ != nil {
 			return nil, err_
@@ -699,7 +699,7 @@ func (s_ *ControlStub) Dispatch(ordinal_ uint64, data_ []byte, handles_ []_zx.Ha
 		out_ := controlListenResponse{}
 		out_.Code = code
 		return &out_, err_
-	case ControlAcceptGenOrdinal:
+	case ControlAcceptOrdinal:
 		in_ := controlAcceptRequest{}
 		if _, _, err_ := _bindings.Unmarshal(data_, handles_, &in_); err_ != nil {
 			return nil, err_
@@ -709,19 +709,19 @@ func (s_ *ControlStub) Dispatch(ordinal_ uint64, data_ []byte, handles_ []_zx.Ha
 		out_.Code = code
 		out_.S = s
 		return &out_, err_
-	case ControlGetSockNameGenOrdinal:
+	case ControlGetSockNameOrdinal:
 		code, addr, err_ := s_.Impl.GetSockName()
 		out_ := controlGetSockNameResponse{}
 		out_.Code = code
 		out_.Addr = addr
 		return &out_, err_
-	case ControlGetPeerNameGenOrdinal:
+	case ControlGetPeerNameOrdinal:
 		code, addr, err_ := s_.Impl.GetPeerName()
 		out_ := controlGetPeerNameResponse{}
 		out_.Code = code
 		out_.Addr = addr
 		return &out_, err_
-	case ControlSetSockOptGenOrdinal:
+	case ControlSetSockOptOrdinal:
 		in_ := controlSetSockOptRequest{}
 		if _, _, err_ := _bindings.Unmarshal(data_, handles_, &in_); err_ != nil {
 			return nil, err_
@@ -730,7 +730,7 @@ func (s_ *ControlStub) Dispatch(ordinal_ uint64, data_ []byte, handles_ []_zx.Ha
 		out_ := controlSetSockOptResponse{}
 		out_.Code = code
 		return &out_, err_
-	case ControlGetSockOptGenOrdinal:
+	case ControlGetSockOptOrdinal:
 		in_ := controlGetSockOptRequest{}
 		if _, _, err_ := _bindings.Unmarshal(data_, handles_, &in_); err_ != nil {
 			return nil, err_
@@ -740,7 +740,7 @@ func (s_ *ControlStub) Dispatch(ordinal_ uint64, data_ []byte, handles_ []_zx.Ha
 		out_.Code = code
 		out_.Optval = optval
 		return &out_, err_
-	case ControlIoctlPosixGenOrdinal:
+	case ControlIoctlPosixOrdinal:
 		in_ := controlIoctlPosixRequest{}
 		if _, _, err_ := _bindings.Unmarshal(data_, handles_, &in_); err_ != nil {
 			return nil, err_
@@ -774,11 +774,11 @@ func (p *ControlEventProxy) OnOpen(s int32, info *fuchsiaio.NodeInfo) error {
 		S:    s,
 		Info: info,
 	}
-	return ((*_bindings.ChannelProxy)(p)).Send(ControlOnOpenGenOrdinal, event_)
+	return ((*_bindings.ChannelProxy)(p)).Send(ControlOnOpenOrdinal, event_)
 }
 
 const (
-	ProviderSocketGenOrdinal uint64 = 0x4d07378200000000
+	ProviderSocketOrdinal uint64 = 0x4d07378200000000
 )
 
 type providerSocketRequest struct {
@@ -817,7 +817,7 @@ func (p *ProviderInterface) Socket(domain int16, type_ int16, protocol int16) (i
 		Protocol: protocol,
 	}
 	resp_ := &providerSocketResponse{}
-	err := ((*_bindings.ChannelProxy)(p)).Call(ProviderSocketGenOrdinal, req_, resp_)
+	err := ((*_bindings.ChannelProxy)(p)).Call(ProviderSocketOrdinal, req_, resp_)
 	return resp_.Code, resp_.S, err
 }
 
@@ -853,7 +853,7 @@ type ProviderStub struct {
 
 func (s_ *ProviderStub) Dispatch(ordinal_ uint64, data_ []byte, handles_ []_zx.Handle) (_bindings.Message, error) {
 	switch ordinal_ {
-	case ProviderSocketGenOrdinal:
+	case ProviderSocketOrdinal:
 		in_ := providerSocketRequest{}
 		if _, _, err_ := _bindings.Unmarshal(data_, handles_, &in_); err_ != nil {
 			return nil, err_
