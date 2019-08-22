@@ -134,6 +134,24 @@
       "revId": "32e840bbd534b18b0575c7ff3f9e332828deccb9",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0c2219dc_af7eec5c",
+        "filename": "src/syscall/zx/net/impl.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 36,
+      "author": {
+        "id": 44750
+      },
+      "writtenOn": "2019-08-22T19:03:12Z",
+      "side": 1,
+      "message": "I asked Pascal and he says it\u0027s OK!",
+      "parentUuid": "8b2f5781_c1ecf70b",
+      "revId": "32e840bbd534b18b0575c7ff3f9e332828deccb9",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
     }
   ]
 }
