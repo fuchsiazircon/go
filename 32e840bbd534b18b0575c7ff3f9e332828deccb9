@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "d3d5bdbe_ff9a6e3e",
+        "filename": "src/syscall/zx/fidl/fidl_test/bindings_test.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 160,
+      "author": {
+        "id": 5100
+      },
+      "writtenOn": "2019-08-22T15:54:40Z",
+      "side": 1,
+      "message": "You can just make separate test functions for each of these. t.Run() is really for when you have a list of tests and want to separate them out",
+      "range": {
+        "startLine": 158,
+        "startChar": 0,
+        "endLine": 160,
+        "endChar": 43
+      },
+      "revId": "32e840bbd534b18b0575c7ff3f9e332828deccb9",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    }
+  ]
+}
