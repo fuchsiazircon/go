@@ -451,13 +451,21 @@ func (u *NodeInfo) SetSocket(socket Socket) {
 }
 
 const (
+	NodeCloneOrdinal       uint64 = 0x5a61678f293ce16f
 	NodeCloneGenOrdinal    uint64 = 0x17fe6a4c00000000
+	NodeCloseOrdinal       uint64 = 0x5309c5bd1c33dc44
 	NodeCloseGenOrdinal    uint64 = 0x52b9568700000000
+	NodeDescribeOrdinal    uint64 = 0xffcec215078dea0
 	NodeDescribeGenOrdinal uint64 = 0x1f62df5e00000000
+	NodeOnOpenOrdinal      uint64 = 0x7fc7bbb1dbfd1972
 	NodeOnOpenGenOrdinal   uint64 = 0x4700a7bd00000000
+	NodeSyncOrdinal        uint64 = 0x189d88326c18b519
 	NodeSyncGenOrdinal     uint64 = 0x62423faa00000000
+	NodeGetAttrOrdinal     uint64 = 0x78985e216314dafd
 	NodeGetAttrGenOrdinal  uint64 = 0x4585e7c800000000
+	NodeSetAttrOrdinal     uint64 = 0x4186c0f40d938f46
 	NodeSetAttrGenOrdinal  uint64 = 0xbd5559a00000000
+	NodeIoctlOrdinal       uint64 = 0x45afae358dcb5b88
 	NodeIoctlGenOrdinal    uint64 = 0x35f3aca700000000
 )
 
@@ -613,7 +621,7 @@ func (p *NodeInterface) Clone(flags uint32, object NodeInterfaceRequest) error {
 func (p *NodeInterface) Close() (int32, error) {
 	var req_ _bindings.Message
 	resp_ := &nodeCloseResponse{}
-	err := ((*_bindings.ChannelProxy)(p)).Call(NodeCloseGenOrdinal, req_, resp_)
+	err := ((*_bindings.ChannelProxy)(p)).Call(NodeCloseGenOrdinal, req_, resp_, NodeCloseOrdinal, NodeCloseGenOrdinal)
 	return resp_.S, err
 }
 
@@ -624,7 +632,7 @@ func (p *NodeInterface) Close() (int32, error) {
 func (p *NodeInterface) Describe() (NodeInfo, error) {
 	var req_ _bindings.Message
 	resp_ := &nodeDescribeResponse{}
-	err := ((*_bindings.ChannelProxy)(p)).Call(NodeDescribeGenOrdinal, req_, resp_)
+	err := ((*_bindings.ChannelProxy)(p)).Call(NodeDescribeGenOrdinal, req_, resp_, NodeDescribeOrdinal, NodeDescribeGenOrdinal)
 	return resp_.Info, err
 }
 
@@ -635,7 +643,7 @@ func (p *NodeInterface) Describe() (NodeInfo, error) {
 // (the same as would be returned by `Describe`).
 func (p *NodeInterface) ExpectOnOpen() (int32, *NodeInfo, error) {
 	resp_ := &nodeOnOpenResponse{}
-	err := ((*_bindings.ChannelProxy)(p)).Recv(NodeOnOpenGenOrdinal, resp_)
+	err := ((*_bindings.ChannelProxy)(p)).Recv(NodeOnOpenOrdinal, resp_, NodeOnOpenGenOrdinal)
 	return resp_.S, resp_.Info, err
 }
 
@@ -645,7 +653,7 @@ func (p *NodeInterface) ExpectOnOpen() (int32, *NodeInfo, error) {
 func (p *NodeInterface) Sync() (int32, error) {
 	var req_ _bindings.Message
 	resp_ := &nodeSyncResponse{}
-	err := ((*_bindings.ChannelProxy)(p)).Call(NodeSyncGenOrdinal, req_, resp_)
+	err := ((*_bindings.ChannelProxy)(p)).Call(NodeSyncGenOrdinal, req_, resp_, NodeSyncOrdinal, NodeSyncGenOrdinal)
 	return resp_.S, err
 }
 
@@ -655,7 +663,7 @@ func (p *NodeInterface) Sync() (int32, error) {
 func (p *NodeInterface) GetAttr() (int32, NodeAttributes, error) {
 	var req_ _bindings.Message
 	resp_ := &nodeGetAttrResponse{}
-	err := ((*_bindings.ChannelProxy)(p)).Call(NodeGetAttrGenOrdinal, req_, resp_)
+	err := ((*_bindings.ChannelProxy)(p)).Call(NodeGetAttrGenOrdinal, req_, resp_, NodeGetAttrOrdinal, NodeGetAttrGenOrdinal)
 	return resp_.S, resp_.Attributes, err
 }
 
@@ -669,7 +677,7 @@ func (p *NodeInterface) SetAttr(flags uint32, attributes NodeAttributes) (int32,
 		Attributes: attributes,
 	}
 	resp_ := &nodeSetAttrResponse{}
-	err := ((*_bindings.ChannelProxy)(p)).Call(NodeSetAttrGenOrdinal, req_, resp_)
+	err := ((*_bindings.ChannelProxy)(p)).Call(NodeSetAttrGenOrdinal, req_, resp_, NodeSetAttrOrdinal, NodeSetAttrGenOrdinal)
 	return resp_.S, err
 }
 
@@ -682,7 +690,7 @@ func (p *NodeInterface) Ioctl(opcode uint32, maxOut uint64, handles []_zx.Handle
 		In:      in,
 	}
 	resp_ := &nodeIoctlResponse{}
-	err := ((*_bindings.ChannelProxy)(p)).Call(NodeIoctlGenOrdinal, req_, resp_)
+	err := ((*_bindings.ChannelProxy)(p)).Call(NodeIoctlGenOrdinal, req_, resp_, NodeIoctlOrdinal, NodeIoctlGenOrdinal)
 	return resp_.S, resp_.Handles, resp_.Out, err
 }
 
@@ -751,6 +759,8 @@ type NodeStub struct {
 
 func (s_ *NodeStub) Dispatch(ordinal_ uint64, data_ []byte, handles_ []_zx.Handle) (_bindings.Message, error) {
 	switch ordinal_ {
+	case NodeCloneOrdinal:
+		fallthrough
 	case NodeCloneGenOrdinal:
 		in_ := nodeCloneRequest{}
 		if _, _, err_ := _bindings.Unmarshal(data_, handles_, &in_); err_ != nil {
@@ -758,27 +768,37 @@ func (s_ *NodeStub) Dispatch(ordinal_ uint64, data_ []byte, handles_ []_zx.Handl
 		}
 		err_ := s_.Impl.Clone(in_.Flags, in_.Object)
 		return nil, err_
+	case NodeCloseOrdinal:
+		fallthrough
 	case NodeCloseGenOrdinal:
 		s, err_ := s_.Impl.Close()
 		out_ := nodeCloseResponse{}
 		out_.S = s
 		return &out_, err_
+	case NodeDescribeOrdinal:
+		fallthrough
 	case NodeDescribeGenOrdinal:
 		info, err_ := s_.Impl.Describe()
 		out_ := nodeDescribeResponse{}
 		out_.Info = info
 		return &out_, err_
+	case NodeSyncOrdinal:
+		fallthrough
 	case NodeSyncGenOrdinal:
 		s, err_ := s_.Impl.Sync()
 		out_ := nodeSyncResponse{}
 		out_.S = s
 		return &out_, err_
+	case NodeGetAttrOrdinal:
+		fallthrough
 	case NodeGetAttrGenOrdinal:
 		s, attributes, err_ := s_.Impl.GetAttr()
 		out_ := nodeGetAttrResponse{}
 		out_.S = s
 		out_.Attributes = attributes
 		return &out_, err_
+	case NodeSetAttrOrdinal:
+		fallthrough
 	case NodeSetAttrGenOrdinal:
 		in_ := nodeSetAttrRequest{}
 		if _, _, err_ := _bindings.Unmarshal(data_, handles_, &in_); err_ != nil {
@@ -788,6 +808,8 @@ func (s_ *NodeStub) Dispatch(ordinal_ uint64, data_ []byte, handles_ []_zx.Handl
 		out_ := nodeSetAttrResponse{}
 		out_.S = s
 		return &out_, err_
+	case NodeIoctlOrdinal:
+		fallthrough
 	case NodeIoctlGenOrdinal:
 		in_ := nodeIoctlRequest{}
 		if _, _, err_ := _bindings.Unmarshal(data_, handles_, &in_); err_ != nil {
@@ -827,22 +849,39 @@ func (p *NodeEventProxy) OnOpen(s int32, info *NodeInfo) error {
 }
 
 const (
+	FileCloneOrdinal        uint64 = 0x5a61678f293ce16f
 	FileCloneGenOrdinal     uint64 = 0x17fe6a4c00000000
+	FileCloseOrdinal        uint64 = 0x5309c5bd1c33dc44
 	FileCloseGenOrdinal     uint64 = 0x52b9568700000000
+	FileDescribeOrdinal     uint64 = 0xffcec215078dea0
 	FileDescribeGenOrdinal  uint64 = 0x1f62df5e00000000
+	FileOnOpenOrdinal       uint64 = 0x7fc7bbb1dbfd1972
 	FileOnOpenGenOrdinal    uint64 = 0x4700a7bd00000000
+	FileSyncOrdinal         uint64 = 0x189d88326c18b519
 	FileSyncGenOrdinal      uint64 = 0x62423faa00000000
+	FileGetAttrOrdinal      uint64 = 0x78985e216314dafd
 	FileGetAttrGenOrdinal   uint64 = 0x4585e7c800000000
+	FileSetAttrOrdinal      uint64 = 0x4186c0f40d938f46
 	FileSetAttrGenOrdinal   uint64 = 0xbd5559a00000000
+	FileIoctlOrdinal        uint64 = 0x45afae358dcb5b88
 	FileIoctlGenOrdinal     uint64 = 0x35f3aca700000000
+	FileReadOrdinal         uint64 = 0x29b2b7074c95208c
 	FileReadGenOrdinal      uint64 = 0x25f7418400000000
+	FileReadAtOrdinal       uint64 = 0x6527ee3fbc9c5749
 	FileReadAtGenOrdinal    uint64 = 0x7c724dc400000000
+	FileWriteOrdinal        uint64 = 0x3b6432f57914225b
 	FileWriteGenOrdinal     uint64 = 0x512e7a000000000
+	FileWriteAtOrdinal      uint64 = 0x4b29e1582ab379e4
 	FileWriteAtGenOrdinal   uint64 = 0x3e5522e500000000
+	FileSeekOrdinal         uint64 = 0x324968e9b8a0e394
 	FileSeekGenOrdinal      uint64 = 0x782a774500000000
+	FileTruncateOrdinal     uint64 = 0x5ec8f337359a2ddb
 	FileTruncateGenOrdinal  uint64 = 0x42ab3a3a00000000
+	FileGetFlagsOrdinal     uint64 = 0x200be82ca523ab96
 	FileGetFlagsGenOrdinal  uint64 = 0x6416a3f600000000
+	FileSetFlagsOrdinal     uint64 = 0x713f375258671141
 	FileSetFlagsGenOrdinal  uint64 = 0x3f23cc7600000000
+	FileGetBufferOrdinal    uint64 = 0x4b93b8486666d951
 	FileGetBufferGenOrdinal uint64 = 0x74c3097300000000
 )
 
@@ -1195,7 +1234,7 @@ func (p *FileInterface) Clone(flags uint32, object NodeInterfaceRequest) error {
 func (p *FileInterface) Close() (int32, error) {
 	var req_ _bindings.Message
 	resp_ := &fileCloseResponse{}
-	err := ((*_bindings.ChannelProxy)(p)).Call(FileCloseGenOrdinal, req_, resp_)
+	err := ((*_bindings.ChannelProxy)(p)).Call(FileCloseGenOrdinal, req_, resp_, FileCloseOrdinal, FileCloseGenOrdinal)
 	return resp_.S, err
 }
 
@@ -1206,7 +1245,7 @@ func (p *FileInterface) Close() (int32, error) {
 func (p *FileInterface) Describe() (NodeInfo, error) {
 	var req_ _bindings.Message
 	resp_ := &fileDescribeResponse{}
-	err := ((*_bindings.ChannelProxy)(p)).Call(FileDescribeGenOrdinal, req_, resp_)
+	err := ((*_bindings.ChannelProxy)(p)).Call(FileDescribeGenOrdinal, req_, resp_, FileDescribeOrdinal, FileDescribeGenOrdinal)
 	return resp_.Info, err
 }
 
@@ -1217,7 +1256,7 @@ func (p *FileInterface) Describe() (NodeInfo, error) {
 // (the same as would be returned by `Describe`).
 func (p *FileInterface) ExpectOnOpen() (int32, *NodeInfo, error) {
 	resp_ := &fileOnOpenResponse{}
-	err := ((*_bindings.ChannelProxy)(p)).Recv(FileOnOpenGenOrdinal, resp_)
+	err := ((*_bindings.ChannelProxy)(p)).Recv(FileOnOpenOrdinal, resp_, FileOnOpenGenOrdinal)
 	return resp_.S, resp_.Info, err
 }
 
@@ -1227,7 +1266,7 @@ func (p *FileInterface) ExpectOnOpen() (int32, *NodeInfo, error) {
 func (p *FileInterface) Sync() (int32, error) {
 	var req_ _bindings.Message
 	resp_ := &fileSyncResponse{}
-	err := ((*_bindings.ChannelProxy)(p)).Call(FileSyncGenOrdinal, req_, resp_)
+	err := ((*_bindings.ChannelProxy)(p)).Call(FileSyncGenOrdinal, req_, resp_, FileSyncOrdinal, FileSyncGenOrdinal)
 	return resp_.S, err
 }
 
@@ -1237,7 +1276,7 @@ func (p *FileInterface) Sync() (int32, error) {
 func (p *FileInterface) GetAttr() (int32, NodeAttributes, error) {
 	var req_ _bindings.Message
 	resp_ := &fileGetAttrResponse{}
-	err := ((*_bindings.ChannelProxy)(p)).Call(FileGetAttrGenOrdinal, req_, resp_)
+	err := ((*_bindings.ChannelProxy)(p)).Call(FileGetAttrGenOrdinal, req_, resp_, FileGetAttrOrdinal, FileGetAttrGenOrdinal)
 	return resp_.S, resp_.Attributes, err
 }
 
@@ -1251,7 +1290,7 @@ func (p *FileInterface) SetAttr(flags uint32, attributes NodeAttributes) (int32,
 		Attributes: attributes,
 	}
 	resp_ := &fileSetAttrResponse{}
-	err := ((*_bindings.ChannelProxy)(p)).Call(FileSetAttrGenOrdinal, req_, resp_)
+	err := ((*_bindings.ChannelProxy)(p)).Call(FileSetAttrGenOrdinal, req_, resp_, FileSetAttrOrdinal, FileSetAttrGenOrdinal)
 	return resp_.S, err
 }
 
@@ -1264,7 +1303,7 @@ func (p *FileInterface) Ioctl(opcode uint32, maxOut uint64, handles []_zx.Handle
 		In:      in,
 	}
 	resp_ := &fileIoctlResponse{}
-	err := ((*_bindings.ChannelProxy)(p)).Call(FileIoctlGenOrdinal, req_, resp_)
+	err := ((*_bindings.ChannelProxy)(p)).Call(FileIoctlGenOrdinal, req_, resp_, FileIoctlOrdinal, FileIoctlGenOrdinal)
 	return resp_.S, resp_.Handles, resp_.Out, err
 }
 
@@ -1277,7 +1316,7 @@ func (p *FileInterface) Read(count uint64) (int32, []uint8, error) {
 		Count: count,
 	}
 	resp_ := &fileReadResponse{}
-	err := ((*_bindings.ChannelProxy)(p)).Call(FileReadGenOrdinal, req_, resp_)
+	err := ((*_bindings.ChannelProxy)(p)).Call(FileReadGenOrdinal, req_, resp_, FileReadOrdinal, FileReadGenOrdinal)
 	return resp_.S, resp_.Data, err
 }
 
@@ -1291,7 +1330,7 @@ func (p *FileInterface) ReadAt(count uint64, offset uint64) (int32, []uint8, err
 		Offset: offset,
 	}
 	resp_ := &fileReadAtResponse{}
-	err := ((*_bindings.ChannelProxy)(p)).Call(FileReadAtGenOrdinal, req_, resp_)
+	err := ((*_bindings.ChannelProxy)(p)).Call(FileReadAtGenOrdinal, req_, resp_, FileReadAtOrdinal, FileReadAtGenOrdinal)
 	return resp_.S, resp_.Data, err
 }
 
@@ -1304,7 +1343,7 @@ func (p *FileInterface) Write(data []uint8) (int32, uint64, error) {
 		Data: data,
 	}
 	resp_ := &fileWriteResponse{}
-	err := ((*_bindings.ChannelProxy)(p)).Call(FileWriteGenOrdinal, req_, resp_)
+	err := ((*_bindings.ChannelProxy)(p)).Call(FileWriteGenOrdinal, req_, resp_, FileWriteOrdinal, FileWriteGenOrdinal)
 	return resp_.S, resp_.Actual, err
 }
 
@@ -1318,7 +1357,7 @@ func (p *FileInterface) WriteAt(data []uint8, offset uint64) (int32, uint64, err
 		Offset: offset,
 	}
 	resp_ := &fileWriteAtResponse{}
-	err := ((*_bindings.ChannelProxy)(p)).Call(FileWriteAtGenOrdinal, req_, resp_)
+	err := ((*_bindings.ChannelProxy)(p)).Call(FileWriteAtGenOrdinal, req_, resp_, FileWriteAtOrdinal, FileWriteAtGenOrdinal)
 	return resp_.S, resp_.Actual, err
 }
 
@@ -1332,7 +1371,7 @@ func (p *FileInterface) Seek(offset int64, start SeekOrigin) (int32, uint64, err
 		Start:  start,
 	}
 	resp_ := &fileSeekResponse{}
-	err := ((*_bindings.ChannelProxy)(p)).Call(FileSeekGenOrdinal, req_, resp_)
+	err := ((*_bindings.ChannelProxy)(p)).Call(FileSeekGenOrdinal, req_, resp_, FileSeekOrdinal, FileSeekGenOrdinal)
 	return resp_.S, resp_.Offset, err
 }
 
@@ -1344,7 +1383,7 @@ func (p *FileInterface) Truncate(length uint64) (int32, error) {
 		Length: length,
 	}
 	resp_ := &fileTruncateResponse{}
-	err := ((*_bindings.ChannelProxy)(p)).Call(FileTruncateGenOrdinal, req_, resp_)
+	err := ((*_bindings.ChannelProxy)(p)).Call(FileTruncateGenOrdinal, req_, resp_, FileTruncateOrdinal, FileTruncateGenOrdinal)
 	return resp_.S, err
 }
 
@@ -1354,7 +1393,7 @@ func (p *FileInterface) Truncate(length uint64) (int32, error) {
 func (p *FileInterface) GetFlags() (int32, uint32, error) {
 	var req_ _bindings.Message
 	resp_ := &fileGetFlagsResponse{}
-	err := ((*_bindings.ChannelProxy)(p)).Call(FileGetFlagsGenOrdinal, req_, resp_)
+	err := ((*_bindings.ChannelProxy)(p)).Call(FileGetFlagsGenOrdinal, req_, resp_, FileGetFlagsOrdinal, FileGetFlagsGenOrdinal)
 	return resp_.S, resp_.Flags, err
 }
 
@@ -1368,7 +1407,7 @@ func (p *FileInterface) SetFlags(flags uint32) (int32, error) {
 		Flags: flags,
 	}
 	resp_ := &fileSetFlagsResponse{}
-	err := ((*_bindings.ChannelProxy)(p)).Call(FileSetFlagsGenOrdinal, req_, resp_)
+	err := ((*_bindings.ChannelProxy)(p)).Call(FileSetFlagsGenOrdinal, req_, resp_, FileSetFlagsOrdinal, FileSetFlagsGenOrdinal)
 	return resp_.S, err
 }
 
@@ -1385,7 +1424,7 @@ func (p *FileInterface) GetBuffer(flags uint32) (int32, *fuchsiamem.Buffer, erro
 		Flags: flags,
 	}
 	resp_ := &fileGetBufferResponse{}
-	err := ((*_bindings.ChannelProxy)(p)).Call(FileGetBufferGenOrdinal, req_, resp_)
+	err := ((*_bindings.ChannelProxy)(p)).Call(FileGetBufferGenOrdinal, req_, resp_, FileGetBufferOrdinal, FileGetBufferGenOrdinal)
 	return resp_.S, resp_.Buffer, err
 }
 
@@ -1502,6 +1541,8 @@ type FileStub struct {
 
 func (s_ *FileStub) Dispatch(ordinal_ uint64, data_ []byte, handles_ []_zx.Handle) (_bindings.Message, error) {
 	switch ordinal_ {
+	case FileCloneOrdinal:
+		fallthrough
 	case FileCloneGenOrdinal:
 		in_ := fileCloneRequest{}
 		if _, _, err_ := _bindings.Unmarshal(data_, handles_, &in_); err_ != nil {
@@ -1509,27 +1550,37 @@ func (s_ *FileStub) Dispatch(ordinal_ uint64, data_ []byte, handles_ []_zx.Handl
 		}
 		err_ := s_.Impl.Clone(in_.Flags, in_.Object)
 		return nil, err_
+	case FileCloseOrdinal:
+		fallthrough
 	case FileCloseGenOrdinal:
 		s, err_ := s_.Impl.Close()
 		out_ := fileCloseResponse{}
 		out_.S = s
 		return &out_, err_
+	case FileDescribeOrdinal:
+		fallthrough
 	case FileDescribeGenOrdinal:
 		info, err_ := s_.Impl.Describe()
 		out_ := fileDescribeResponse{}
 		out_.Info = info
 		return &out_, err_
+	case FileSyncOrdinal:
+		fallthrough
 	case FileSyncGenOrdinal:
 		s, err_ := s_.Impl.Sync()
 		out_ := fileSyncResponse{}
 		out_.S = s
 		return &out_, err_
+	case FileGetAttrOrdinal:
+		fallthrough
 	case FileGetAttrGenOrdinal:
 		s, attributes, err_ := s_.Impl.GetAttr()
 		out_ := fileGetAttrResponse{}
 		out_.S = s
 		out_.Attributes = attributes
 		return &out_, err_
+	case FileSetAttrOrdinal:
+		fallthrough
 	case FileSetAttrGenOrdinal:
 		in_ := fileSetAttrRequest{}
 		if _, _, err_ := _bindings.Unmarshal(data_, handles_, &in_); err_ != nil {
@@ -1539,6 +1590,8 @@ func (s_ *FileStub) Dispatch(ordinal_ uint64, data_ []byte, handles_ []_zx.Handl
 		out_ := fileSetAttrResponse{}
 		out_.S = s
 		return &out_, err_
+	case FileIoctlOrdinal:
+		fallthrough
 	case FileIoctlGenOrdinal:
 		in_ := fileIoctlRequest{}
 		if _, _, err_ := _bindings.Unmarshal(data_, handles_, &in_); err_ != nil {
@@ -1550,6 +1603,8 @@ func (s_ *FileStub) Dispatch(ordinal_ uint64, data_ []byte, handles_ []_zx.Handl
 		out_.Handles = handles
 		out_.Out = out
 		return &out_, err_
+	case FileReadOrdinal:
+		fallthrough
 	case FileReadGenOrdinal:
 		in_ := fileReadRequest{}
 		if _, _, err_ := _bindings.Unmarshal(data_, handles_, &in_); err_ != nil {
@@ -1560,6 +1615,8 @@ func (s_ *FileStub) Dispatch(ordinal_ uint64, data_ []byte, handles_ []_zx.Handl
 		out_.S = s
 		out_.Data = data
 		return &out_, err_
+	case FileReadAtOrdinal:
+		fallthrough
 	case FileReadAtGenOrdinal:
 		in_ := fileReadAtRequest{}
 		if _, _, err_ := _bindings.Unmarshal(data_, handles_, &in_); err_ != nil {
@@ -1570,6 +1627,8 @@ func (s_ *FileStub) Dispatch(ordinal_ uint64, data_ []byte, handles_ []_zx.Handl
 		out_.S = s
 		out_.Data = data
 		return &out_, err_
+	case FileWriteOrdinal:
+		fallthrough
 	case FileWriteGenOrdinal:
 		in_ := fileWriteRequest{}
 		if _, _, err_ := _bindings.Unmarshal(data_, handles_, &in_); err_ != nil {
@@ -1580,6 +1639,8 @@ func (s_ *FileStub) Dispatch(ordinal_ uint64, data_ []byte, handles_ []_zx.Handl
 		out_.S = s
 		out_.Actual = actual
 		return &out_, err_
+	case FileWriteAtOrdinal:
+		fallthrough
 	case FileWriteAtGenOrdinal:
 		in_ := fileWriteAtRequest{}
 		if _, _, err_ := _bindings.Unmarshal(data_, handles_, &in_); err_ != nil {
@@ -1590,6 +1651,8 @@ func (s_ *FileStub) Dispatch(ordinal_ uint64, data_ []byte, handles_ []_zx.Handl
 		out_.S = s
 		out_.Actual = actual
 		return &out_, err_
+	case FileSeekOrdinal:
+		fallthrough
 	case FileSeekGenOrdinal:
 		in_ := fileSeekRequest{}
 		if _, _, err_ := _bindings.Unmarshal(data_, handles_, &in_); err_ != nil {
@@ -1600,6 +1663,8 @@ func (s_ *FileStub) Dispatch(ordinal_ uint64, data_ []byte, handles_ []_zx.Handl
 		out_.S = s
 		out_.Offset = offset
 		return &out_, err_
+	case FileTruncateOrdinal:
+		fallthrough
 	case FileTruncateGenOrdinal:
 		in_ := fileTruncateRequest{}
 		if _, _, err_ := _bindings.Unmarshal(data_, handles_, &in_); err_ != nil {
@@ -1609,12 +1674,16 @@ func (s_ *FileStub) Dispatch(ordinal_ uint64, data_ []byte, handles_ []_zx.Handl
 		out_ := fileTruncateResponse{}
 		out_.S = s
 		return &out_, err_
+	case FileGetFlagsOrdinal:
+		fallthrough
 	case FileGetFlagsGenOrdinal:
 		s, flags, err_ := s_.Impl.GetFlags()
 		out_ := fileGetFlagsResponse{}
 		out_.S = s
 		out_.Flags = flags
 		return &out_, err_
+	case FileSetFlagsOrdinal:
+		fallthrough
 	case FileSetFlagsGenOrdinal:
 		in_ := fileSetFlagsRequest{}
 		if _, _, err_ := _bindings.Unmarshal(data_, handles_, &in_); err_ != nil {
@@ -1624,6 +1693,8 @@ func (s_ *FileStub) Dispatch(ordinal_ uint64, data_ []byte, handles_ []_zx.Handl
 		out_ := fileSetFlagsResponse{}
 		out_.S = s
 		return &out_, err_
+	case FileGetBufferOrdinal:
+		fallthrough
 	case FileGetBufferGenOrdinal:
 		in_ := fileGetBufferRequest{}
 		if _, _, err_ := _bindings.Unmarshal(data_, handles_, &in_); err_ != nil {
@@ -1662,6 +1733,7 @@ func (p *FileEventProxy) OnOpen(s int32, info *NodeInfo) error {
 }
 
 const (
+	DirectoryWatcherOnEventOrdinal    uint64 = 0x3937a088fe53412a
 	DirectoryWatcherOnEventGenOrdinal uint64 = 0x208bcc9d00000000
 )
 
@@ -1709,6 +1781,8 @@ type DirectoryWatcherStub struct {
 
 func (s_ *DirectoryWatcherStub) Dispatch(ordinal_ uint64, data_ []byte, handles_ []_zx.Handle) (_bindings.Message, error) {
 	switch ordinal_ {
+	case DirectoryWatcherOnEventOrdinal:
+		fallthrough
 	case DirectoryWatcherOnEventGenOrdinal:
 		in_ := directoryWatcherOnEventRequest{}
 		if _, _, err_ := _bindings.Unmarshal(data_, handles_, &in_); err_ != nil {
@@ -1736,21 +1810,37 @@ func (s *DirectoryWatcherService) EventProxyFor(key _bindings.BindingKey) (*Dire
 type DirectoryWatcherEventProxy _bindings.ChannelProxy
 
 const (
+	DirectoryCloneOrdinal          uint64 = 0x5a61678f293ce16f
 	DirectoryCloneGenOrdinal       uint64 = 0x17fe6a4c00000000
+	DirectoryCloseOrdinal          uint64 = 0x5309c5bd1c33dc44
 	DirectoryCloseGenOrdinal       uint64 = 0x52b9568700000000
+	DirectoryDescribeOrdinal       uint64 = 0xffcec215078dea0
 	DirectoryDescribeGenOrdinal    uint64 = 0x1f62df5e00000000
+	DirectoryOnOpenOrdinal         uint64 = 0x7fc7bbb1dbfd1972
 	DirectoryOnOpenGenOrdinal      uint64 = 0x4700a7bd00000000
+	DirectorySyncOrdinal           uint64 = 0x189d88326c18b519
 	DirectorySyncGenOrdinal        uint64 = 0x62423faa00000000
+	DirectoryGetAttrOrdinal        uint64 = 0x78985e216314dafd
 	DirectoryGetAttrGenOrdinal     uint64 = 0x4585e7c800000000
+	DirectorySetAttrOrdinal        uint64 = 0x4186c0f40d938f46
 	DirectorySetAttrGenOrdinal     uint64 = 0xbd5559a00000000
+	DirectoryIoctlOrdinal          uint64 = 0x45afae358dcb5b88
 	DirectoryIoctlGenOrdinal       uint64 = 0x35f3aca700000000
+	DirectoryOpenOrdinal           uint64 = 0x2c5044561d685ec0
 	DirectoryOpenGenOrdinal        uint64 = 0x77e4cceb00000000
+	DirectoryUnlinkOrdinal         uint64 = 0x5a0ff90760a8bc23
 	DirectoryUnlinkGenOrdinal      uint64 = 0x2cbadb1900000000
+	DirectoryReadDirentsOrdinal    uint64 = 0x3582806bf27faa0a
 	DirectoryReadDirentsGenOrdinal uint64 = 0x2ea53c2d00000000
+	DirectoryRewindOrdinal         uint64 = 0x16b1202af0f34c71
 	DirectoryRewindGenOrdinal      uint64 = 0x7072fd8700000000
+	DirectoryGetTokenOrdinal       uint64 = 0x26ae9d18763c8655
 	DirectoryGetTokenGenOrdinal    uint64 = 0x3217bced00000000
+	DirectoryRenameOrdinal         uint64 = 0xa8e00a247f3c905
 	DirectoryRenameGenOrdinal      uint64 = 0x4a94b0ac00000000
+	DirectoryLinkOrdinal           uint64 = 0x740604c0c7c930e7
 	DirectoryLinkGenOrdinal        uint64 = 0x1b8a5e6400000000
+	DirectoryWatchOrdinal          uint64 = 0x5717193a59d66d91
 	DirectoryWatchGenOrdinal       uint64 = 0x5ac28f3400000000
 )
 
@@ -2060,7 +2150,7 @@ func (p *DirectoryInterface) Clone(flags uint32, object NodeInterfaceRequest) er
 func (p *DirectoryInterface) Close() (int32, error) {
 	var req_ _bindings.Message
 	resp_ := &directoryCloseResponse{}
-	err := ((*_bindings.ChannelProxy)(p)).Call(DirectoryCloseGenOrdinal, req_, resp_)
+	err := ((*_bindings.ChannelProxy)(p)).Call(DirectoryCloseGenOrdinal, req_, resp_, DirectoryCloseOrdinal, DirectoryCloseGenOrdinal)
 	return resp_.S, err
 }
 
@@ -2071,7 +2161,7 @@ func (p *DirectoryInterface) Close() (int32, error) {
 func (p *DirectoryInterface) Describe() (NodeInfo, error) {
 	var req_ _bindings.Message
 	resp_ := &directoryDescribeResponse{}
-	err := ((*_bindings.ChannelProxy)(p)).Call(DirectoryDescribeGenOrdinal, req_, resp_)
+	err := ((*_bindings.ChannelProxy)(p)).Call(DirectoryDescribeGenOrdinal, req_, resp_, DirectoryDescribeOrdinal, DirectoryDescribeGenOrdinal)
 	return resp_.Info, err
 }
 
@@ -2082,7 +2172,7 @@ func (p *DirectoryInterface) Describe() (NodeInfo, error) {
 // (the same as would be returned by `Describe`).
 func (p *DirectoryInterface) ExpectOnOpen() (int32, *NodeInfo, error) {
 	resp_ := &directoryOnOpenResponse{}
-	err := ((*_bindings.ChannelProxy)(p)).Recv(DirectoryOnOpenGenOrdinal, resp_)
+	err := ((*_bindings.ChannelProxy)(p)).Recv(DirectoryOnOpenOrdinal, resp_, DirectoryOnOpenGenOrdinal)
 	return resp_.S, resp_.Info, err
 }
 
@@ -2092,7 +2182,7 @@ func (p *DirectoryInterface) ExpectOnOpen() (int32, *NodeInfo, error) {
 func (p *DirectoryInterface) Sync() (int32, error) {
 	var req_ _bindings.Message
 	resp_ := &directorySyncResponse{}
-	err := ((*_bindings.ChannelProxy)(p)).Call(DirectorySyncGenOrdinal, req_, resp_)
+	err := ((*_bindings.ChannelProxy)(p)).Call(DirectorySyncGenOrdinal, req_, resp_, DirectorySyncOrdinal, DirectorySyncGenOrdinal)
 	return resp_.S, err
 }
 
@@ -2102,7 +2192,7 @@ func (p *DirectoryInterface) Sync() (int32, error) {
 func (p *DirectoryInterface) GetAttr() (int32, NodeAttributes, error) {
 	var req_ _bindings.Message
 	resp_ := &directoryGetAttrResponse{}
-	err := ((*_bindings.ChannelProxy)(p)).Call(DirectoryGetAttrGenOrdinal, req_, resp_)
+	err := ((*_bindings.ChannelProxy)(p)).Call(DirectoryGetAttrGenOrdinal, req_, resp_, DirectoryGetAttrOrdinal, DirectoryGetAttrGenOrdinal)
 	return resp_.S, resp_.Attributes, err
 }
 
@@ -2116,7 +2206,7 @@ func (p *DirectoryInterface) SetAttr(flags uint32, attributes NodeAttributes) (i
 		Attributes: attributes,
 	}
 	resp_ := &directorySetAttrResponse{}
-	err := ((*_bindings.ChannelProxy)(p)).Call(DirectorySetAttrGenOrdinal, req_, resp_)
+	err := ((*_bindings.ChannelProxy)(p)).Call(DirectorySetAttrGenOrdinal, req_, resp_, DirectorySetAttrOrdinal, DirectorySetAttrGenOrdinal)
 	return resp_.S, err
 }
 
@@ -2129,7 +2219,7 @@ func (p *DirectoryInterface) Ioctl(opcode uint32, maxOut uint64, handles []_zx.H
 		In:      in,
 	}
 	resp_ := &directoryIoctlResponse{}
-	err := ((*_bindings.ChannelProxy)(p)).Call(DirectoryIoctlGenOrdinal, req_, resp_)
+	err := ((*_bindings.ChannelProxy)(p)).Call(DirectoryIoctlGenOrdinal, req_, resp_, DirectoryIoctlOrdinal, DirectoryIoctlGenOrdinal)
 	return resp_.S, resp_.Handles, resp_.Out, err
 }
 
@@ -2198,7 +2288,7 @@ func (p *DirectoryInterface) Unlink(path string) (int32, error) {
 		Path: path,
 	}
 	resp_ := &directoryUnlinkResponse{}
-	err := ((*_bindings.ChannelProxy)(p)).Call(DirectoryUnlinkGenOrdinal, req_, resp_)
+	err := ((*_bindings.ChannelProxy)(p)).Call(DirectoryUnlinkGenOrdinal, req_, resp_, DirectoryUnlinkOrdinal, DirectoryUnlinkGenOrdinal)
 	return resp_.S, err
 }
 
@@ -2227,7 +2317,7 @@ func (p *DirectoryInterface) ReadDirents(maxBytes uint64) (int32, []uint8, error
 		MaxBytes: maxBytes,
 	}
 	resp_ := &directoryReadDirentsResponse{}
-	err := ((*_bindings.ChannelProxy)(p)).Call(DirectoryReadDirentsGenOrdinal, req_, resp_)
+	err := ((*_bindings.ChannelProxy)(p)).Call(DirectoryReadDirentsGenOrdinal, req_, resp_, DirectoryReadDirentsOrdinal, DirectoryReadDirentsGenOrdinal)
 	return resp_.S, resp_.Dirents, err
 }
 
@@ -2237,7 +2327,7 @@ func (p *DirectoryInterface) ReadDirents(maxBytes uint64) (int32, []uint8, error
 func (p *DirectoryInterface) Rewind() (int32, error) {
 	var req_ _bindings.Message
 	resp_ := &directoryRewindResponse{}
-	err := ((*_bindings.ChannelProxy)(p)).Call(DirectoryRewindGenOrdinal, req_, resp_)
+	err := ((*_bindings.ChannelProxy)(p)).Call(DirectoryRewindGenOrdinal, req_, resp_, DirectoryRewindOrdinal, DirectoryRewindGenOrdinal)
 	return resp_.S, err
 }
 
@@ -2248,7 +2338,7 @@ func (p *DirectoryInterface) Rewind() (int32, error) {
 func (p *DirectoryInterface) GetToken() (int32, _zx.Handle, error) {
 	var req_ _bindings.Message
 	resp_ := &directoryGetTokenResponse{}
-	err := ((*_bindings.ChannelProxy)(p)).Call(DirectoryGetTokenGenOrdinal, req_, resp_)
+	err := ((*_bindings.ChannelProxy)(p)).Call(DirectoryGetTokenGenOrdinal, req_, resp_, DirectoryGetTokenOrdinal, DirectoryGetTokenGenOrdinal)
 	return resp_.S, resp_.Token, err
 }
 
@@ -2267,7 +2357,7 @@ func (p *DirectoryInterface) Rename(src string, dstParentToken _zx.Handle, dst s
 		Dst:            dst,
 	}
 	resp_ := &directoryRenameResponse{}
-	err := ((*_bindings.ChannelProxy)(p)).Call(DirectoryRenameGenOrdinal, req_, resp_)
+	err := ((*_bindings.ChannelProxy)(p)).Call(DirectoryRenameGenOrdinal, req_, resp_, DirectoryRenameOrdinal, DirectoryRenameGenOrdinal)
 	return resp_.S, err
 }
 
@@ -2288,7 +2378,7 @@ func (p *DirectoryInterface) Link(src string, dstParentToken _zx.Handle, dst str
 		Dst:            dst,
 	}
 	resp_ := &directoryLinkResponse{}
-	err := ((*_bindings.ChannelProxy)(p)).Call(DirectoryLinkGenOrdinal, req_, resp_)
+	err := ((*_bindings.ChannelProxy)(p)).Call(DirectoryLinkGenOrdinal, req_, resp_, DirectoryLinkOrdinal, DirectoryLinkGenOrdinal)
 	return resp_.S, err
 }
 
@@ -2316,7 +2406,7 @@ func (p *DirectoryInterface) Watch(mask uint32, options uint32, watcher _zx.Chan
 		Watcher: watcher,
 	}
 	resp_ := &directoryWatchResponse{}
-	err := ((*_bindings.ChannelProxy)(p)).Call(DirectoryWatchGenOrdinal, req_, resp_)
+	err := ((*_bindings.ChannelProxy)(p)).Call(DirectoryWatchGenOrdinal, req_, resp_, DirectoryWatchOrdinal, DirectoryWatchGenOrdinal)
 	return resp_.S, err
 }
 
@@ -2504,6 +2594,8 @@ type DirectoryStub struct {
 
 func (s_ *DirectoryStub) Dispatch(ordinal_ uint64, data_ []byte, handles_ []_zx.Handle) (_bindings.Message, error) {
 	switch ordinal_ {
+	case DirectoryCloneOrdinal:
+		fallthrough
 	case DirectoryCloneGenOrdinal:
 		in_ := directoryCloneRequest{}
 		if _, _, err_ := _bindings.Unmarshal(data_, handles_, &in_); err_ != nil {
@@ -2511,27 +2603,37 @@ func (s_ *DirectoryStub) Dispatch(ordinal_ uint64, data_ []byte, handles_ []_zx.
 		}
 		err_ := s_.Impl.Clone(in_.Flags, in_.Object)
 		return nil, err_
+	case DirectoryCloseOrdinal:
+		fallthrough
 	case DirectoryCloseGenOrdinal:
 		s, err_ := s_.Impl.Close()
 		out_ := directoryCloseResponse{}
 		out_.S = s
 		return &out_, err_
+	case DirectoryDescribeOrdinal:
+		fallthrough
 	case DirectoryDescribeGenOrdinal:
 		info, err_ := s_.Impl.Describe()
 		out_ := directoryDescribeResponse{}
 		out_.Info = info
 		return &out_, err_
+	case DirectorySyncOrdinal:
+		fallthrough
 	case DirectorySyncGenOrdinal:
 		s, err_ := s_.Impl.Sync()
 		out_ := directorySyncResponse{}
 		out_.S = s
 		return &out_, err_
+	case DirectoryGetAttrOrdinal:
+		fallthrough
 	case DirectoryGetAttrGenOrdinal:
 		s, attributes, err_ := s_.Impl.GetAttr()
 		out_ := directoryGetAttrResponse{}
 		out_.S = s
 		out_.Attributes = attributes
 		return &out_, err_
+	case DirectorySetAttrOrdinal:
+		fallthrough
 	case DirectorySetAttrGenOrdinal:
 		in_ := directorySetAttrRequest{}
 		if _, _, err_ := _bindings.Unmarshal(data_, handles_, &in_); err_ != nil {
@@ -2541,6 +2643,8 @@ func (s_ *DirectoryStub) Dispatch(ordinal_ uint64, data_ []byte, handles_ []_zx.
 		out_ := directorySetAttrResponse{}
 		out_.S = s
 		return &out_, err_
+	case DirectoryIoctlOrdinal:
+		fallthrough
 	case DirectoryIoctlGenOrdinal:
 		in_ := directoryIoctlRequest{}
 		if _, _, err_ := _bindings.Unmarshal(data_, handles_, &in_); err_ != nil {
@@ -2552,6 +2656,8 @@ func (s_ *DirectoryStub) Dispatch(ordinal_ uint64, data_ []byte, handles_ []_zx.
 		out_.Handles = handles
 		out_.Out = out
 		return &out_, err_
+	case DirectoryOpenOrdinal:
+		fallthrough
 	case DirectoryOpenGenOrdinal:
 		in_ := directoryOpenRequest{}
 		if _, _, err_ := _bindings.Unmarshal(data_, handles_, &in_); err_ != nil {
@@ -2559,6 +2665,8 @@ func (s_ *DirectoryStub) Dispatch(ordinal_ uint64, data_ []byte, handles_ []_zx.
 		}
 		err_ := s_.Impl.Open(in_.Flags, in_.Mode, in_.Path, in_.Object)
 		return nil, err_
+	case DirectoryUnlinkOrdinal:
+		fallthrough
 	case DirectoryUnlinkGenOrdinal:
 		in_ := directoryUnlinkRequest{}
 		if _, _, err_ := _bindings.Unmarshal(data_, handles_, &in_); err_ != nil {
@@ -2568,6 +2676,8 @@ func (s_ *DirectoryStub) Dispatch(ordinal_ uint64, data_ []byte, handles_ []_zx.
 		out_ := directoryUnlinkResponse{}
 		out_.S = s
 		return &out_, err_
+	case DirectoryReadDirentsOrdinal:
+		fallthrough
 	case DirectoryReadDirentsGenOrdinal:
 		in_ := directoryReadDirentsRequest{}
 		if _, _, err_ := _bindings.Unmarshal(data_, handles_, &in_); err_ != nil {
@@ -2578,17 +2688,23 @@ func (s_ *DirectoryStub) Dispatch(ordinal_ uint64, data_ []byte, handles_ []_zx.
 		out_.S = s
 		out_.Dirents = dirents
 		return &out_, err_
+	case DirectoryRewindOrdinal:
+		fallthrough
 	case DirectoryRewindGenOrdinal:
 		s, err_ := s_.Impl.Rewind()
 		out_ := directoryRewindResponse{}
 		out_.S = s
 		return &out_, err_
+	case DirectoryGetTokenOrdinal:
+		fallthrough
 	case DirectoryGetTokenGenOrdinal:
 		s, token, err_ := s_.Impl.GetToken()
 		out_ := directoryGetTokenResponse{}
 		out_.S = s
 		out_.Token = token
 		return &out_, err_
+	case DirectoryRenameOrdinal:
+		fallthrough
 	case DirectoryRenameGenOrdinal:
 		in_ := directoryRenameRequest{}
 		if _, _, err_ := _bindings.Unmarshal(data_, handles_, &in_); err_ != nil {
@@ -2598,6 +2714,8 @@ func (s_ *DirectoryStub) Dispatch(ordinal_ uint64, data_ []byte, handles_ []_zx.
 		out_ := directoryRenameResponse{}
 		out_.S = s
 		return &out_, err_
+	case DirectoryLinkOrdinal:
+		fallthrough
 	case DirectoryLinkGenOrdinal:
 		in_ := directoryLinkRequest{}
 		if _, _, err_ := _bindings.Unmarshal(data_, handles_, &in_); err_ != nil {
@@ -2607,6 +2725,8 @@ func (s_ *DirectoryStub) Dispatch(ordinal_ uint64, data_ []byte, handles_ []_zx.
 		out_ := directoryLinkResponse{}
 		out_.S = s
 		return &out_, err_
+	case DirectoryWatchOrdinal:
+		fallthrough
 	case DirectoryWatchGenOrdinal:
 		in_ := directoryWatchRequest{}
 		if _, _, err_ := _bindings.Unmarshal(data_, handles_, &in_); err_ != nil {
@@ -2644,27 +2764,49 @@ func (p *DirectoryEventProxy) OnOpen(s int32, info *NodeInfo) error {
 }
 
 const (
+	DirectoryAdminCloneOrdinal              uint64 = 0x5a61678f293ce16f
 	DirectoryAdminCloneGenOrdinal           uint64 = 0x17fe6a4c00000000
+	DirectoryAdminCloseOrdinal              uint64 = 0x5309c5bd1c33dc44
 	DirectoryAdminCloseGenOrdinal           uint64 = 0x52b9568700000000
+	DirectoryAdminDescribeOrdinal           uint64 = 0xffcec215078dea0
 	DirectoryAdminDescribeGenOrdinal        uint64 = 0x1f62df5e00000000
+	DirectoryAdminOnOpenOrdinal             uint64 = 0x7fc7bbb1dbfd1972
 	DirectoryAdminOnOpenGenOrdinal          uint64 = 0x4700a7bd00000000
+	DirectoryAdminSyncOrdinal               uint64 = 0x189d88326c18b519
 	DirectoryAdminSyncGenOrdinal            uint64 = 0x62423faa00000000
+	DirectoryAdminGetAttrOrdinal            uint64 = 0x78985e216314dafd
 	DirectoryAdminGetAttrGenOrdinal         uint64 = 0x4585e7c800000000
+	DirectoryAdminSetAttrOrdinal            uint64 = 0x4186c0f40d938f46
 	DirectoryAdminSetAttrGenOrdinal         uint64 = 0xbd5559a00000000
+	DirectoryAdminIoctlOrdinal              uint64 = 0x45afae358dcb5b88
 	DirectoryAdminIoctlGenOrdinal           uint64 = 0x35f3aca700000000
+	DirectoryAdminOpenOrdinal               uint64 = 0x2c5044561d685ec0
 	DirectoryAdminOpenGenOrdinal            uint64 = 0x77e4cceb00000000
+	DirectoryAdminUnlinkOrdinal             uint64 = 0x5a0ff90760a8bc23
 	DirectoryAdminUnlinkGenOrdinal          uint64 = 0x2cbadb1900000000
+	DirectoryAdminReadDirentsOrdinal        uint64 = 0x3582806bf27faa0a
 	DirectoryAdminReadDirentsGenOrdinal     uint64 = 0x2ea53c2d00000000
+	DirectoryAdminRewindOrdinal             uint64 = 0x16b1202af0f34c71
 	DirectoryAdminRewindGenOrdinal          uint64 = 0x7072fd8700000000
+	DirectoryAdminGetTokenOrdinal           uint64 = 0x26ae9d18763c8655
 	DirectoryAdminGetTokenGenOrdinal        uint64 = 0x3217bced00000000
+	DirectoryAdminRenameOrdinal             uint64 = 0xa8e00a247f3c905
 	DirectoryAdminRenameGenOrdinal          uint64 = 0x4a94b0ac00000000
+	DirectoryAdminLinkOrdinal               uint64 = 0x740604c0c7c930e7
 	DirectoryAdminLinkGenOrdinal            uint64 = 0x1b8a5e6400000000
+	DirectoryAdminWatchOrdinal              uint64 = 0x5717193a59d66d91
 	DirectoryAdminWatchGenOrdinal           uint64 = 0x5ac28f3400000000
+	DirectoryAdminMountOrdinal              uint64 = 0xfa166d1522c27d0
 	DirectoryAdminMountGenOrdinal           uint64 = 0x7e5f12e600000000
+	DirectoryAdminMountAndCreateOrdinal     uint64 = 0x7bc782242022b3b3
 	DirectoryAdminMountAndCreateGenOrdinal  uint64 = 0x3225f69100000000
+	DirectoryAdminUnmountOrdinal            uint64 = 0x7da45d654c35c9a4
 	DirectoryAdminUnmountGenOrdinal         uint64 = 0x2502275400000000
+	DirectoryAdminUnmountNodeOrdinal        uint64 = 0x26b9d90ebe5f93db
 	DirectoryAdminUnmountNodeGenOrdinal     uint64 = 0x16da38a700000000
+	DirectoryAdminQueryFilesystemOrdinal    uint64 = 0x4a879480f1d7875d
 	DirectoryAdminQueryFilesystemGenOrdinal uint64 = 0x66298d9200000000
+	DirectoryAdminGetDevicePathOrdinal      uint64 = 0x76f2e3c7331f815b
 	DirectoryAdminGetDevicePathGenOrdinal   uint64 = 0x2ef70eb800000000
 )
 
@@ -3067,7 +3209,7 @@ func (p *DirectoryAdminInterface) Clone(flags uint32, object NodeInterfaceReques
 func (p *DirectoryAdminInterface) Close() (int32, error) {
 	var req_ _bindings.Message
 	resp_ := &directoryAdminCloseResponse{}
-	err := ((*_bindings.ChannelProxy)(p)).Call(DirectoryAdminCloseGenOrdinal, req_, resp_)
+	err := ((*_bindings.ChannelProxy)(p)).Call(DirectoryAdminCloseGenOrdinal, req_, resp_, DirectoryAdminCloseOrdinal, DirectoryAdminCloseGenOrdinal)
 	return resp_.S, err
 }
 
@@ -3078,7 +3220,7 @@ func (p *DirectoryAdminInterface) Close() (int32, error) {
 func (p *DirectoryAdminInterface) Describe() (NodeInfo, error) {
 	var req_ _bindings.Message
 	resp_ := &directoryAdminDescribeResponse{}
-	err := ((*_bindings.ChannelProxy)(p)).Call(DirectoryAdminDescribeGenOrdinal, req_, resp_)
+	err := ((*_bindings.ChannelProxy)(p)).Call(DirectoryAdminDescribeGenOrdinal, req_, resp_, DirectoryAdminDescribeOrdinal, DirectoryAdminDescribeGenOrdinal)
 	return resp_.Info, err
 }
 
@@ -3089,7 +3231,7 @@ func (p *DirectoryAdminInterface) Describe() (NodeInfo, error) {
 // (the same as would be returned by `Describe`).
 func (p *DirectoryAdminInterface) ExpectOnOpen() (int32, *NodeInfo, error) {
 	resp_ := &directoryAdminOnOpenResponse{}
-	err := ((*_bindings.ChannelProxy)(p)).Recv(DirectoryAdminOnOpenGenOrdinal, resp_)
+	err := ((*_bindings.ChannelProxy)(p)).Recv(DirectoryAdminOnOpenOrdinal, resp_, DirectoryAdminOnOpenGenOrdinal)
 	return resp_.S, resp_.Info, err
 }
 
@@ -3099,7 +3241,7 @@ func (p *DirectoryAdminInterface) ExpectOnOpen() (int32, *NodeInfo, error) {
 func (p *DirectoryAdminInterface) Sync() (int32, error) {
 	var req_ _bindings.Message
 	resp_ := &directoryAdminSyncResponse{}
-	err := ((*_bindings.ChannelProxy)(p)).Call(DirectoryAdminSyncGenOrdinal, req_, resp_)
+	err := ((*_bindings.ChannelProxy)(p)).Call(DirectoryAdminSyncGenOrdinal, req_, resp_, DirectoryAdminSyncOrdinal, DirectoryAdminSyncGenOrdinal)
 	return resp_.S, err
 }
 
@@ -3109,7 +3251,7 @@ func (p *DirectoryAdminInterface) Sync() (int32, error) {
 func (p *DirectoryAdminInterface) GetAttr() (int32, NodeAttributes, error) {
 	var req_ _bindings.Message
 	resp_ := &directoryAdminGetAttrResponse{}
-	err := ((*_bindings.ChannelProxy)(p)).Call(DirectoryAdminGetAttrGenOrdinal, req_, resp_)
+	err := ((*_bindings.ChannelProxy)(p)).Call(DirectoryAdminGetAttrGenOrdinal, req_, resp_, DirectoryAdminGetAttrOrdinal, DirectoryAdminGetAttrGenOrdinal)
 	return resp_.S, resp_.Attributes, err
 }
 
@@ -3123,7 +3265,7 @@ func (p *DirectoryAdminInterface) SetAttr(flags uint32, attributes NodeAttribute
 		Attributes: attributes,
 	}
 	resp_ := &directoryAdminSetAttrResponse{}
-	err := ((*_bindings.ChannelProxy)(p)).Call(DirectoryAdminSetAttrGenOrdinal, req_, resp_)
+	err := ((*_bindings.ChannelProxy)(p)).Call(DirectoryAdminSetAttrGenOrdinal, req_, resp_, DirectoryAdminSetAttrOrdinal, DirectoryAdminSetAttrGenOrdinal)
 	return resp_.S, err
 }
 
@@ -3136,7 +3278,7 @@ func (p *DirectoryAdminInterface) Ioctl(opcode uint32, maxOut uint64, handles []
 		In:      in,
 	}
 	resp_ := &directoryAdminIoctlResponse{}
-	err := ((*_bindings.ChannelProxy)(p)).Call(DirectoryAdminIoctlGenOrdinal, req_, resp_)
+	err := ((*_bindings.ChannelProxy)(p)).Call(DirectoryAdminIoctlGenOrdinal, req_, resp_, DirectoryAdminIoctlOrdinal, DirectoryAdminIoctlGenOrdinal)
 	return resp_.S, resp_.Handles, resp_.Out, err
 }
 
@@ -3205,7 +3347,7 @@ func (p *DirectoryAdminInterface) Unlink(path string) (int32, error) {
 		Path: path,
 	}
 	resp_ := &directoryAdminUnlinkResponse{}
-	err := ((*_bindings.ChannelProxy)(p)).Call(DirectoryAdminUnlinkGenOrdinal, req_, resp_)
+	err := ((*_bindings.ChannelProxy)(p)).Call(DirectoryAdminUnlinkGenOrdinal, req_, resp_, DirectoryAdminUnlinkOrdinal, DirectoryAdminUnlinkGenOrdinal)
 	return resp_.S, err
 }
 
@@ -3234,7 +3376,7 @@ func (p *DirectoryAdminInterface) ReadDirents(maxBytes uint64) (int32, []uint8, 
 		MaxBytes: maxBytes,
 	}
 	resp_ := &directoryAdminReadDirentsResponse{}
-	err := ((*_bindings.ChannelProxy)(p)).Call(DirectoryAdminReadDirentsGenOrdinal, req_, resp_)
+	err := ((*_bindings.ChannelProxy)(p)).Call(DirectoryAdminReadDirentsGenOrdinal, req_, resp_, DirectoryAdminReadDirentsOrdinal, DirectoryAdminReadDirentsGenOrdinal)
 	return resp_.S, resp_.Dirents, err
 }
 
@@ -3244,7 +3386,7 @@ func (p *DirectoryAdminInterface) ReadDirents(maxBytes uint64) (int32, []uint8, 
 func (p *DirectoryAdminInterface) Rewind() (int32, error) {
 	var req_ _bindings.Message
 	resp_ := &directoryAdminRewindResponse{}
-	err := ((*_bindings.ChannelProxy)(p)).Call(DirectoryAdminRewindGenOrdinal, req_, resp_)
+	err := ((*_bindings.ChannelProxy)(p)).Call(DirectoryAdminRewindGenOrdinal, req_, resp_, DirectoryAdminRewindOrdinal, DirectoryAdminRewindGenOrdinal)
 	return resp_.S, err
 }
 
@@ -3255,7 +3397,7 @@ func (p *DirectoryAdminInterface) Rewind() (int32, error) {
 func (p *DirectoryAdminInterface) GetToken() (int32, _zx.Handle, error) {
 	var req_ _bindings.Message
 	resp_ := &directoryAdminGetTokenResponse{}
-	err := ((*_bindings.ChannelProxy)(p)).Call(DirectoryAdminGetTokenGenOrdinal, req_, resp_)
+	err := ((*_bindings.ChannelProxy)(p)).Call(DirectoryAdminGetTokenGenOrdinal, req_, resp_, DirectoryAdminGetTokenOrdinal, DirectoryAdminGetTokenGenOrdinal)
 	return resp_.S, resp_.Token, err
 }
 
@@ -3274,7 +3416,7 @@ func (p *DirectoryAdminInterface) Rename(src string, dstParentToken _zx.Handle, 
 		Dst:            dst,
 	}
 	resp_ := &directoryAdminRenameResponse{}
-	err := ((*_bindings.ChannelProxy)(p)).Call(DirectoryAdminRenameGenOrdinal, req_, resp_)
+	err := ((*_bindings.ChannelProxy)(p)).Call(DirectoryAdminRenameGenOrdinal, req_, resp_, DirectoryAdminRenameOrdinal, DirectoryAdminRenameGenOrdinal)
 	return resp_.S, err
 }
 
@@ -3295,7 +3437,7 @@ func (p *DirectoryAdminInterface) Link(src string, dstParentToken _zx.Handle, ds
 		Dst:            dst,
 	}
 	resp_ := &directoryAdminLinkResponse{}
-	err := ((*_bindings.ChannelProxy)(p)).Call(DirectoryAdminLinkGenOrdinal, req_, resp_)
+	err := ((*_bindings.ChannelProxy)(p)).Call(DirectoryAdminLinkGenOrdinal, req_, resp_, DirectoryAdminLinkOrdinal, DirectoryAdminLinkGenOrdinal)
 	return resp_.S, err
 }
 
@@ -3323,7 +3465,7 @@ func (p *DirectoryAdminInterface) Watch(mask uint32, options uint32, watcher _zx
 		Watcher: watcher,
 	}
 	resp_ := &directoryAdminWatchResponse{}
-	err := ((*_bindings.ChannelProxy)(p)).Call(DirectoryAdminWatchGenOrdinal, req_, resp_)
+	err := ((*_bindings.ChannelProxy)(p)).Call(DirectoryAdminWatchGenOrdinal, req_, resp_, DirectoryAdminWatchOrdinal, DirectoryAdminWatchGenOrdinal)
 	return resp_.S, err
 }
 
@@ -3336,7 +3478,7 @@ func (p *DirectoryAdminInterface) Mount(remote DirectoryInterface) (int32, error
 		Remote: remote,
 	}
 	resp_ := &directoryAdminMountResponse{}
-	err := ((*_bindings.ChannelProxy)(p)).Call(DirectoryAdminMountGenOrdinal, req_, resp_)
+	err := ((*_bindings.ChannelProxy)(p)).Call(DirectoryAdminMountGenOrdinal, req_, resp_, DirectoryAdminMountOrdinal, DirectoryAdminMountGenOrdinal)
 	return resp_.S, err
 }
 
@@ -3349,7 +3491,7 @@ func (p *DirectoryAdminInterface) MountAndCreate(remote DirectoryInterface, name
 		Flags:  flags,
 	}
 	resp_ := &directoryAdminMountAndCreateResponse{}
-	err := ((*_bindings.ChannelProxy)(p)).Call(DirectoryAdminMountAndCreateGenOrdinal, req_, resp_)
+	err := ((*_bindings.ChannelProxy)(p)).Call(DirectoryAdminMountAndCreateGenOrdinal, req_, resp_, DirectoryAdminMountAndCreateOrdinal, DirectoryAdminMountAndCreateGenOrdinal)
 	return resp_.S, err
 }
 
@@ -3358,7 +3500,7 @@ func (p *DirectoryAdminInterface) MountAndCreate(remote DirectoryInterface, name
 func (p *DirectoryAdminInterface) Unmount() (int32, error) {
 	var req_ _bindings.Message
 	resp_ := &directoryAdminUnmountResponse{}
-	err := ((*_bindings.ChannelProxy)(p)).Call(DirectoryAdminUnmountGenOrdinal, req_, resp_)
+	err := ((*_bindings.ChannelProxy)(p)).Call(DirectoryAdminUnmountGenOrdinal, req_, resp_, DirectoryAdminUnmountOrdinal, DirectoryAdminUnmountGenOrdinal)
 	return resp_.S, err
 }
 
@@ -3367,7 +3509,7 @@ func (p *DirectoryAdminInterface) Unmount() (int32, error) {
 func (p *DirectoryAdminInterface) UnmountNode() (int32, DirectoryInterface, error) {
 	var req_ _bindings.Message
 	resp_ := &directoryAdminUnmountNodeResponse{}
-	err := ((*_bindings.ChannelProxy)(p)).Call(DirectoryAdminUnmountNodeGenOrdinal, req_, resp_)
+	err := ((*_bindings.ChannelProxy)(p)).Call(DirectoryAdminUnmountNodeGenOrdinal, req_, resp_, DirectoryAdminUnmountNodeOrdinal, DirectoryAdminUnmountNodeGenOrdinal)
 	return resp_.S, resp_.Remote, err
 }
 
@@ -3375,7 +3517,7 @@ func (p *DirectoryAdminInterface) UnmountNode() (int32, DirectoryInterface, erro
 func (p *DirectoryAdminInterface) QueryFilesystem() (int32, *FilesystemInfo, error) {
 	var req_ _bindings.Message
 	resp_ := &directoryAdminQueryFilesystemResponse{}
-	err := ((*_bindings.ChannelProxy)(p)).Call(DirectoryAdminQueryFilesystemGenOrdinal, req_, resp_)
+	err := ((*_bindings.ChannelProxy)(p)).Call(DirectoryAdminQueryFilesystemGenOrdinal, req_, resp_, DirectoryAdminQueryFilesystemOrdinal, DirectoryAdminQueryFilesystemGenOrdinal)
 	return resp_.S, resp_.Info, err
 }
 
@@ -3383,7 +3525,7 @@ func (p *DirectoryAdminInterface) QueryFilesystem() (int32, *FilesystemInfo, err
 func (p *DirectoryAdminInterface) GetDevicePath() (int32, *string, error) {
 	var req_ _bindings.Message
 	resp_ := &directoryAdminGetDevicePathResponse{}
-	err := ((*_bindings.ChannelProxy)(p)).Call(DirectoryAdminGetDevicePathGenOrdinal, req_, resp_)
+	err := ((*_bindings.ChannelProxy)(p)).Call(DirectoryAdminGetDevicePathGenOrdinal, req_, resp_, DirectoryAdminGetDevicePathOrdinal, DirectoryAdminGetDevicePathGenOrdinal)
 	return resp_.S, resp_.Path, err
 }
 
@@ -3590,6 +3732,8 @@ type DirectoryAdminStub struct {
 
 func (s_ *DirectoryAdminStub) Dispatch(ordinal_ uint64, data_ []byte, handles_ []_zx.Handle) (_bindings.Message, error) {
 	switch ordinal_ {
+	case DirectoryAdminCloneOrdinal:
+		fallthrough
 	case DirectoryAdminCloneGenOrdinal:
 		in_ := directoryAdminCloneRequest{}
 		if _, _, err_ := _bindings.Unmarshal(data_, handles_, &in_); err_ != nil {
@@ -3597,27 +3741,37 @@ func (s_ *DirectoryAdminStub) Dispatch(ordinal_ uint64, data_ []byte, handles_ [
 		}
 		err_ := s_.Impl.Clone(in_.Flags, in_.Object)
 		return nil, err_
+	case DirectoryAdminCloseOrdinal:
+		fallthrough
 	case DirectoryAdminCloseGenOrdinal:
 		s, err_ := s_.Impl.Close()
 		out_ := directoryAdminCloseResponse{}
 		out_.S = s
 		return &out_, err_
+	case DirectoryAdminDescribeOrdinal:
+		fallthrough
 	case DirectoryAdminDescribeGenOrdinal:
 		info, err_ := s_.Impl.Describe()
 		out_ := directoryAdminDescribeResponse{}
 		out_.Info = info
 		return &out_, err_
+	case DirectoryAdminSyncOrdinal:
+		fallthrough
 	case DirectoryAdminSyncGenOrdinal:
 		s, err_ := s_.Impl.Sync()
 		out_ := directoryAdminSyncResponse{}
 		out_.S = s
 		return &out_, err_
+	case DirectoryAdminGetAttrOrdinal:
+		fallthrough
 	case DirectoryAdminGetAttrGenOrdinal:
 		s, attributes, err_ := s_.Impl.GetAttr()
 		out_ := directoryAdminGetAttrResponse{}
 		out_.S = s
 		out_.Attributes = attributes
 		return &out_, err_
+	case DirectoryAdminSetAttrOrdinal:
+		fallthrough
 	case DirectoryAdminSetAttrGenOrdinal:
 		in_ := directoryAdminSetAttrRequest{}
 		if _, _, err_ := _bindings.Unmarshal(data_, handles_, &in_); err_ != nil {
@@ -3627,6 +3781,8 @@ func (s_ *DirectoryAdminStub) Dispatch(ordinal_ uint64, data_ []byte, handles_ [
 		out_ := directoryAdminSetAttrResponse{}
 		out_.S = s
 		return &out_, err_
+	case DirectoryAdminIoctlOrdinal:
+		fallthrough
 	case DirectoryAdminIoctlGenOrdinal:
 		in_ := directoryAdminIoctlRequest{}
 		if _, _, err_ := _bindings.Unmarshal(data_, handles_, &in_); err_ != nil {
@@ -3638,6 +3794,8 @@ func (s_ *DirectoryAdminStub) Dispatch(ordinal_ uint64, data_ []byte, handles_ [
 		out_.Handles = handles
 		out_.Out = out
 		return &out_, err_
+	case DirectoryAdminOpenOrdinal:
+		fallthrough
 	case DirectoryAdminOpenGenOrdinal:
 		in_ := directoryAdminOpenRequest{}
 		if _, _, err_ := _bindings.Unmarshal(data_, handles_, &in_); err_ != nil {
@@ -3645,6 +3803,8 @@ func (s_ *DirectoryAdminStub) Dispatch(ordinal_ uint64, data_ []byte, handles_ [
 		}
 		err_ := s_.Impl.Open(in_.Flags, in_.Mode, in_.Path, in_.Object)
 		return nil, err_
+	case DirectoryAdminUnlinkOrdinal:
+		fallthrough
 	case DirectoryAdminUnlinkGenOrdinal:
 		in_ := directoryAdminUnlinkRequest{}
 		if _, _, err_ := _bindings.Unmarshal(data_, handles_, &in_); err_ != nil {
@@ -3654,6 +3814,8 @@ func (s_ *DirectoryAdminStub) Dispatch(ordinal_ uint64, data_ []byte, handles_ [
 		out_ := directoryAdminUnlinkResponse{}
 		out_.S = s
 		return &out_, err_
+	case DirectoryAdminReadDirentsOrdinal:
+		fallthrough
 	case DirectoryAdminReadDirentsGenOrdinal:
 		in_ := directoryAdminReadDirentsRequest{}
 		if _, _, err_ := _bindings.Unmarshal(data_, handles_, &in_); err_ != nil {
@@ -3664,17 +3826,23 @@ func (s_ *DirectoryAdminStub) Dispatch(ordinal_ uint64, data_ []byte, handles_ [
 		out_.S = s
 		out_.Dirents = dirents
 		return &out_, err_
+	case DirectoryAdminRewindOrdinal:
+		fallthrough
 	case DirectoryAdminRewindGenOrdinal:
 		s, err_ := s_.Impl.Rewind()
 		out_ := directoryAdminRewindResponse{}
 		out_.S = s
 		return &out_, err_
+	case DirectoryAdminGetTokenOrdinal:
+		fallthrough
 	case DirectoryAdminGetTokenGenOrdinal:
 		s, token, err_ := s_.Impl.GetToken()
 		out_ := directoryAdminGetTokenResponse{}
 		out_.S = s
 		out_.Token = token
 		return &out_, err_
+	case DirectoryAdminRenameOrdinal:
+		fallthrough
 	case DirectoryAdminRenameGenOrdinal:
 		in_ := directoryAdminRenameRequest{}
 		if _, _, err_ := _bindings.Unmarshal(data_, handles_, &in_); err_ != nil {
@@ -3684,6 +3852,8 @@ func (s_ *DirectoryAdminStub) Dispatch(ordinal_ uint64, data_ []byte, handles_ [
 		out_ := directoryAdminRenameResponse{}
 		out_.S = s
 		return &out_, err_
+	case DirectoryAdminLinkOrdinal:
+		fallthrough
 	case DirectoryAdminLinkGenOrdinal:
 		in_ := directoryAdminLinkRequest{}
 		if _, _, err_ := _bindings.Unmarshal(data_, handles_, &in_); err_ != nil {
@@ -3693,6 +3863,8 @@ func (s_ *DirectoryAdminStub) Dispatch(ordinal_ uint64, data_ []byte, handles_ [
 		out_ := directoryAdminLinkResponse{}
 		out_.S = s
 		return &out_, err_
+	case DirectoryAdminWatchOrdinal:
+		fallthrough
 	case DirectoryAdminWatchGenOrdinal:
 		in_ := directoryAdminWatchRequest{}
 		if _, _, err_ := _bindings.Unmarshal(data_, handles_, &in_); err_ != nil {
@@ -3702,6 +3874,8 @@ func (s_ *DirectoryAdminStub) Dispatch(ordinal_ uint64, data_ []byte, handles_ [
 		out_ := directoryAdminWatchResponse{}
 		out_.S = s
 		return &out_, err_
+	case DirectoryAdminMountOrdinal:
+		fallthrough
 	case DirectoryAdminMountGenOrdinal:
 		in_ := directoryAdminMountRequest{}
 		if _, _, err_ := _bindings.Unmarshal(data_, handles_, &in_); err_ != nil {
@@ -3711,6 +3885,8 @@ func (s_ *DirectoryAdminStub) Dispatch(ordinal_ uint64, data_ []byte, handles_ [
 		out_ := directoryAdminMountResponse{}
 		out_.S = s
 		return &out_, err_
+	case DirectoryAdminMountAndCreateOrdinal:
+		fallthrough
 	case DirectoryAdminMountAndCreateGenOrdinal:
 		in_ := directoryAdminMountAndCreateRequest{}
 		if _, _, err_ := _bindings.Unmarshal(data_, handles_, &in_); err_ != nil {
@@ -3720,23 +3896,31 @@ func (s_ *DirectoryAdminStub) Dispatch(ordinal_ uint64, data_ []byte, handles_ [
 		out_ := directoryAdminMountAndCreateResponse{}
 		out_.S = s
 		return &out_, err_
+	case DirectoryAdminUnmountOrdinal:
+		fallthrough
 	case DirectoryAdminUnmountGenOrdinal:
 		s, err_ := s_.Impl.Unmount()
 		out_ := directoryAdminUnmountResponse{}
 		out_.S = s
 		return &out_, err_
+	case DirectoryAdminUnmountNodeOrdinal:
+		fallthrough
 	case DirectoryAdminUnmountNodeGenOrdinal:
 		s, remote, err_ := s_.Impl.UnmountNode()
 		out_ := directoryAdminUnmountNodeResponse{}
 		out_.S = s
 		out_.Remote = remote
 		return &out_, err_
+	case DirectoryAdminQueryFilesystemOrdinal:
+		fallthrough
 	case DirectoryAdminQueryFilesystemGenOrdinal:
 		s, info, err_ := s_.Impl.QueryFilesystem()
 		out_ := directoryAdminQueryFilesystemResponse{}
 		out_.S = s
 		out_.Info = info
 		return &out_, err_
+	case DirectoryAdminGetDevicePathOrdinal:
+		fallthrough
 	case DirectoryAdminGetDevicePathGenOrdinal:
 		s, path, err_ := s_.Impl.GetDevicePath()
 		out_ := directoryAdminGetDevicePathResponse{}

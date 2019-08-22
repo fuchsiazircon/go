@@ -46,7 +46,7 @@ type Proxy interface {
 	Send(ordinal uint64, req Message) error
 	// TODO(FIDL-524): Remove `gen_ordinal` post-ordinal migration.
 	Recv(ordinal uint64, resp Message, gen_ordinal ...uint64) error
-	Call(ordinal uint64, req Message, resp Message) error
+	Call(ordinal uint64, req Message, resp Message, gen_ordinal ...uint64) error
 }
 
 // Stub represents a generated type which wraps the server-side implementation of a
@@ -110,11 +110,13 @@ func unmarshalForOrdinal(ordinal uint64, respb []byte, resph []zx.Handle, resp M
 	}
 	// TODO(FIDL-524): Remove temporary handling of two ordinals.
 	expectedOrdinal := header.Ordinal == ordinal
+	expectedOrdinals := []uint64{ordinal}
 	for _, ordinal := range gen_ordinal {
 		expectedOrdinal = expectedOrdinal || header.Ordinal == ordinal
+		expectedOrdinals = append(expectedOrdinals, ordinal)
 	}
 	if !expectedOrdinal {
-		return newExpectError(ErrUnexpectedOrdinal, ordinal, header.Ordinal)
+		return newExpectError(ErrUnexpectedOrdinal, expectedOrdinals, header.Ordinal)
 	}
 	return nil
 }
@@ -167,7 +169,7 @@ func (p *ChannelProxy) Recv(ordinal uint64, resp Message, gen_ordinal ...uint64)
 // Call sends the request over the channel with the specified ordinal
 // and synchronously waits for a response. It then writes the response into the
 // response.
-func (p *ChannelProxy) Call(ordinal uint64, req Message, resp Message) error {
+func (p *ChannelProxy) Call(ordinal uint64, req Message, resp Message, gen_ordinal ...uint64) error {
 	respb := messageBytesPool.Get().([]byte)
 	resph := messageHandlesPool.Get().([]zx.Handle)
 
@@ -189,5 +191,5 @@ func (p *ChannelProxy) Call(ordinal uint64, req Message, resp Message) error {
 		return err
 	}
 
-	return unmarshalForOrdinal(ordinal, respb[:cnb], resph[:cnh], resp)
+	return unmarshalForOrdinal(ordinal, respb[:cnb], resph[:cnh], resp, gen_ordinal...)
 }

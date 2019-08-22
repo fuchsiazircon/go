@@ -165,6 +165,15 @@ func toString(value interface{}) string {
 	if s, ok := value.(stringer); ok {
 		return s.String()
 	}
+	if numbers, ok := value.([]uint64); ok {
+		s := "["
+		for _, num := range numbers {
+			s += strconv.FormatUint(num, 10)
+			s += " "
+		}
+		s += "]"
+		return s
+	}
 	t := reflect.TypeOf(value)
 	switch t.Kind() {
 	case reflect.Int, reflect.Int8, reflect.Int16, reflect.Int32, reflect.Int64:
