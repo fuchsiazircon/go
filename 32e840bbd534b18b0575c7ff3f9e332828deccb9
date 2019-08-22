@@ -93,6 +93,47 @@
       "revId": "32e840bbd534b18b0575c7ff3f9e332828deccb9",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4a01b752_65570854",
+        "filename": "src/syscall/zx/fidl/fidl_test/bindings_test.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 172,
+      "author": {
+        "id": 23851
+      },
+      "writtenOn": "2019-08-22T18:30:57Z",
+      "side": 1,
+      "message": "The code\u0027s done, so we might as well keep it for now! But that\u0027s a good point Benj, let\u0027s see whether we want to continue investing in unions since they\u0027re going away Real Soon Now™.",
+      "parentUuid": "393dd93c_78bec25a",
+      "range": {
+        "startLine": 172,
+        "startChar": 11,
+        "endLine": 172,
+        "endChar": 22
+      },
+      "revId": "32e840bbd534b18b0575c7ff3f9e332828deccb9",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "8b2f5781_c1ecf70b",
+        "filename": "src/syscall/zx/net/impl.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 36,
+      "author": {
+        "id": 23851
+      },
+      "writtenOn": "2019-08-22T18:30:57Z",
+      "side": 1,
+      "message": "the previous version of this file has GenOrdinal; this has Ordinal. I think this is OK, but can you double-check with Pascal since he knows the current state of the ordinal migration far better?",
+      "revId": "32e840bbd534b18b0575c7ff3f9e332828deccb9",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
     }
   ]
 }
