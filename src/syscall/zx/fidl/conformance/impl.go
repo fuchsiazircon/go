@@ -15,6 +15,101 @@ import (
 	_bindings "syscall/zx/fidl"
 )
 
+type ThreeByte struct {
+	_     struct{} `fidl2:"s,3,1"`
+	Elem1 uint8
+	Elem2 uint8
+	Elem3 uint8
+}
+
+var _mThreeByte = _bindings.CreateLazyMarshaler(ThreeByte{})
+
+func (msg *ThreeByte) Marshaler() _bindings.Marshaler {
+	return _mThreeByte
+}
+
+type FiveByte struct {
+	_     struct{} `fidl2:"s,8,4"`
+	Elem1 uint32
+	Elem2 uint8
+}
+
+var _mFiveByte = _bindings.CreateLazyMarshaler(FiveByte{})
+
+func (msg *FiveByte) Marshaler() _bindings.Marshaler {
+	return _mFiveByte
+}
+
+type ThreeByteInStruct struct {
+	_     struct{} `fidl2:"s,9,1"`
+	Elem1 ThreeByte
+	Elem2 ThreeByte
+	Elem3 ThreeByte
+}
+
+var _mThreeByteInStruct = _bindings.CreateLazyMarshaler(ThreeByteInStruct{})
+
+func (msg *ThreeByteInStruct) Marshaler() _bindings.Marshaler {
+	return _mThreeByteInStruct
+}
+
+type FiveByteInStruct struct {
+	_     struct{} `fidl2:"s,24,4"`
+	Elem1 FiveByte
+	Elem2 FiveByte
+	Elem3 FiveByte
+}
+
+var _mFiveByteInStruct = _bindings.CreateLazyMarshaler(FiveByteInStruct{})
+
+func (msg *FiveByteInStruct) Marshaler() _bindings.Marshaler {
+	return _mFiveByteInStruct
+}
+
+type ThreeByteInVector struct {
+	_     struct{} `fidl2:"s,16,8"`
+	Elems []ThreeByte
+}
+
+var _mThreeByteInVector = _bindings.CreateLazyMarshaler(ThreeByteInVector{})
+
+func (msg *ThreeByteInVector) Marshaler() _bindings.Marshaler {
+	return _mThreeByteInVector
+}
+
+type FiveByteInVector struct {
+	_     struct{} `fidl2:"s,16,8"`
+	Elems []FiveByte
+}
+
+var _mFiveByteInVector = _bindings.CreateLazyMarshaler(FiveByteInVector{})
+
+func (msg *FiveByteInVector) Marshaler() _bindings.Marshaler {
+	return _mFiveByteInVector
+}
+
+type ThreeByteInArray struct {
+	_     struct{} `fidl2:"s,9,1"`
+	Elems [3]ThreeByte
+}
+
+var _mThreeByteInArray = _bindings.CreateLazyMarshaler(ThreeByteInArray{})
+
+func (msg *ThreeByteInArray) Marshaler() _bindings.Marshaler {
+	return _mThreeByteInArray
+}
+
+type FiveByteInArray struct {
+	_     struct{} `fidl2:"s,24,4"`
+	Elems [3]FiveByte
+}
+
+var _mFiveByteInArray = _bindings.CreateLazyMarshaler(FiveByteInArray{})
+
+func (msg *FiveByteInArray) Marshaler() _bindings.Marshaler {
+	return _mFiveByteInArray
+}
+
 type StructWithInt struct {
 	_ struct{} `fidl2:"s,4,4"`
 	X int32
@@ -316,9 +411,21 @@ func (u *IpAddressConfig) SetPaddingSize24Align4(paddingSize24Align4 [6]uint32) 
 	u.PaddingSize24Align4 = paddingSize24Align4
 }
 
+func IpAddressConfigWithPaddingSize24Align4(paddingSize24Align4 [6]uint32) *IpAddressConfig {
+	var _u IpAddressConfig
+	_u.SetPaddingSize24Align4(paddingSize24Align4)
+	return &_u
+}
+
 func (u *IpAddressConfig) SetDhcp(dhcp bool) {
 	u.IpAddressConfigTag = IpAddressConfigDhcp
 	u.Dhcp = dhcp
+}
+
+func IpAddressConfigWithDhcp(dhcp bool) *IpAddressConfig {
+	var _u IpAddressConfig
+	_u.SetDhcp(dhcp)
+	return &_u
 }
 
 type UnionWithEmptyStructTag uint32
@@ -344,9 +451,21 @@ func (u *UnionWithEmptyStruct) SetS(s EmptyStruct) {
 	u.S = s
 }
 
+func UnionWithEmptyStructWithS(s EmptyStruct) *UnionWithEmptyStruct {
+	var _u UnionWithEmptyStruct
+	_u.SetS(s)
+	return &_u
+}
+
 func (u *UnionWithEmptyStruct) SetS2(s2 *EmptyStruct) {
 	u.UnionWithEmptyStructTag = UnionWithEmptyStructS2
 	u.S2 = s2
+}
+
+func UnionWithEmptyStructWithS2(s2 *EmptyStruct) *UnionWithEmptyStruct {
+	var _u UnionWithEmptyStruct
+	_u.SetS2(s2)
+	return &_u
 }
 
 type SimpleUnionTag uint32
@@ -378,9 +497,21 @@ func (u *SimpleUnion) SetI32(i32 int32) {
 	u.I32 = i32
 }
 
+func SimpleUnionWithI32(i32 int32) *SimpleUnion {
+	var _u SimpleUnion
+	_u.SetI32(i32)
+	return &_u
+}
+
 func (u *SimpleUnion) SetI64(i64 int64) {
 	u.SimpleUnionTag = SimpleUnionI64
 	u.I64 = i64
+}
+
+func SimpleUnionWithI64(i64 int64) *SimpleUnion {
+	var _u SimpleUnion
+	_u.SetI64(i64)
+	return &_u
 }
 
 func (u *SimpleUnion) SetS(s Int64Struct) {
@@ -388,14 +519,32 @@ func (u *SimpleUnion) SetS(s Int64Struct) {
 	u.S = s
 }
 
+func SimpleUnionWithS(s Int64Struct) *SimpleUnion {
+	var _u SimpleUnion
+	_u.SetS(s)
+	return &_u
+}
+
 func (u *SimpleUnion) SetOs(os *Int64Struct) {
 	u.SimpleUnionTag = SimpleUnionOs
 	u.Os = os
 }
 
+func SimpleUnionWithOs(os *Int64Struct) *SimpleUnion {
+	var _u SimpleUnion
+	_u.SetOs(os)
+	return &_u
+}
+
 func (u *SimpleUnion) SetStr(str string) {
 	u.SimpleUnionTag = SimpleUnionStr
 	u.Str = str
+}
+
+func SimpleUnionWithStr(str string) *SimpleUnion {
+	var _u SimpleUnion
+	_u.SetStr(str)
+	return &_u
 }
 
 type XUnionWithEmptyStructTag uint32
@@ -427,6 +576,12 @@ func (_m *XUnionWithEmptyStruct) Ordinal() uint32 {
 func (_m *XUnionWithEmptyStruct) SetS(s EmptyStruct) {
 	_m.XUnionWithEmptyStructTag = XUnionWithEmptyStructS
 	_m.S = s
+}
+
+func XUnionWithEmptyStructWithS(s EmptyStruct) *XUnionWithEmptyStruct {
+	var _u XUnionWithEmptyStruct
+	_u.SetS(s)
+	return &_u
 }
 
 type SampleXUnionTag uint32
@@ -468,14 +623,32 @@ func (_m *SampleXUnion) SetU(u uint32) {
 	_m.U = u
 }
 
+func SampleXUnionWithU(u uint32) *SampleXUnion {
+	var _u SampleXUnion
+	_u.SetU(u)
+	return &_u
+}
+
 func (_m *SampleXUnion) SetSu(su SimpleUnion) {
 	_m.SampleXUnionTag = SampleXUnionSu
 	_m.Su = su
 }
 
+func SampleXUnionWithSu(su SimpleUnion) *SampleXUnion {
+	var _u SampleXUnion
+	_u.SetSu(su)
+	return &_u
+}
+
 func (_m *SampleXUnion) SetSt(st SimpleTable) {
 	_m.SampleXUnionTag = SampleXUnionSt
 	_m.St = st
+}
+
+func SampleXUnionWithSt(st SimpleTable) *SampleXUnion {
+	var _u SampleXUnion
+	_u.SetSt(st)
+	return &_u
 }
 
 type SampleStrictXUnionTag uint32
@@ -507,14 +680,32 @@ func (_m *SampleStrictXUnion) SetU(u uint32) {
 	_m.U = u
 }
 
+func SampleStrictXUnionWithU(u uint32) *SampleStrictXUnion {
+	var _u SampleStrictXUnion
+	_u.SetU(u)
+	return &_u
+}
+
 func (_m *SampleStrictXUnion) SetSu(su SimpleUnion) {
 	_m.SampleStrictXUnionTag = SampleStrictXUnionSu
 	_m.Su = su
 }
 
+func SampleStrictXUnionWithSu(su SimpleUnion) *SampleStrictXUnion {
+	var _u SampleStrictXUnion
+	_u.SetSu(su)
+	return &_u
+}
+
 func (_m *SampleStrictXUnion) SetSt(st SimpleTable) {
 	_m.SampleStrictXUnionTag = SampleStrictXUnionSt
 	_m.St = st
+}
+
+func SampleStrictXUnionWithSt(st SimpleTable) *SampleStrictXUnion {
+	var _u SampleStrictXUnion
+	_u.SetSt(st)
+	return &_u
 }
 
 type XUnionInTable struct {

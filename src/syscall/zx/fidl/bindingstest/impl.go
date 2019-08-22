@@ -542,9 +542,21 @@ func (u *Union1) SetA(a [3]int8) {
 	u.A = a
 }
 
+func Union1WithA(a [3]int8) *Union1 {
+	var _u Union1
+	_u.SetA(a)
+	return &_u
+}
+
 func (u *Union1) SetB(b TestSimple) {
 	u.Union1Tag = Union1B
 	u.B = b
+}
+
+func Union1WithB(b TestSimple) *Union1 {
+	var _u Union1
+	_u.SetB(b)
+	return &_u
 }
 
 func (u *Union1) SetC(c *TestSimple) {
@@ -552,9 +564,21 @@ func (u *Union1) SetC(c *TestSimple) {
 	u.C = c
 }
 
+func Union1WithC(c *TestSimple) *Union1 {
+	var _u Union1
+	_u.SetC(c)
+	return &_u
+}
+
 func (u *Union1) SetD(d float32) {
 	u.Union1Tag = Union1D
 	u.D = d
+}
+
+func Union1WithD(d float32) *Union1 {
+	var _u Union1
+	_u.SetD(d)
+	return &_u
 }
 
 type SimpleUnionTag uint32
@@ -586,9 +610,21 @@ func (u *SimpleUnion) SetI32(i32 int32) {
 	u.I32 = i32
 }
 
+func SimpleUnionWithI32(i32 int32) *SimpleUnion {
+	var _u SimpleUnion
+	_u.SetI32(i32)
+	return &_u
+}
+
 func (u *SimpleUnion) SetI64(i64 int64) {
 	u.SimpleUnionTag = SimpleUnionI64
 	u.I64 = i64
+}
+
+func SimpleUnionWithI64(i64 int64) *SimpleUnion {
+	var _u SimpleUnion
+	_u.SetI64(i64)
+	return &_u
 }
 
 func (u *SimpleUnion) SetS(s Int64Struct) {
@@ -596,14 +632,32 @@ func (u *SimpleUnion) SetS(s Int64Struct) {
 	u.S = s
 }
 
+func SimpleUnionWithS(s Int64Struct) *SimpleUnion {
+	var _u SimpleUnion
+	_u.SetS(s)
+	return &_u
+}
+
 func (u *SimpleUnion) SetOs(os *Int64Struct) {
 	u.SimpleUnionTag = SimpleUnionOs
 	u.Os = os
 }
 
+func SimpleUnionWithOs(os *Int64Struct) *SimpleUnion {
+	var _u SimpleUnion
+	_u.SetOs(os)
+	return &_u
+}
+
 func (u *SimpleUnion) SetStr(str string) {
 	u.SimpleUnionTag = SimpleUnionStr
 	u.Str = str
+}
+
+func SimpleUnionWithStr(str string) *SimpleUnion {
+	var _u SimpleUnion
+	_u.SetStr(str)
+	return &_u
 }
 
 type IpAddressConfigTag uint32
@@ -629,9 +683,21 @@ func (u *IpAddressConfig) SetPaddingSize24Align4(paddingSize24Align4 [6]uint32) 
 	u.PaddingSize24Align4 = paddingSize24Align4
 }
 
+func IpAddressConfigWithPaddingSize24Align4(paddingSize24Align4 [6]uint32) *IpAddressConfig {
+	var _u IpAddressConfig
+	_u.SetPaddingSize24Align4(paddingSize24Align4)
+	return &_u
+}
+
 func (u *IpAddressConfig) SetDhcp(dhcp bool) {
 	u.IpAddressConfigTag = IpAddressConfigDhcp
 	u.Dhcp = dhcp
+}
+
+func IpAddressConfigWithDhcp(dhcp bool) *IpAddressConfig {
+	var _u IpAddressConfig
+	_u.SetDhcp(dhcp)
+	return &_u
 }
 
 type XUnion1Tag uint32
@@ -673,14 +739,32 @@ func (_m *XUnion1) SetA(a [3]int8) {
 	_m.A = a
 }
 
+func XUnion1WithA(a [3]int8) *XUnion1 {
+	var _u XUnion1
+	_u.SetA(a)
+	return &_u
+}
+
 func (_m *XUnion1) SetB(b TestSimple) {
 	_m.XUnion1Tag = XUnion1B
 	_m.B = b
 }
 
+func XUnion1WithB(b TestSimple) *XUnion1 {
+	var _u XUnion1
+	_u.SetB(b)
+	return &_u
+}
+
 func (_m *XUnion1) SetD(d float32) {
 	_m.XUnion1Tag = XUnion1D
 	_m.D = d
+}
+
+func XUnion1WithD(d float32) *XUnion1 {
+	var _u XUnion1
+	_u.SetD(d)
+	return &_u
 }
 
 type StrictXUnion1Tag uint32
@@ -712,14 +796,32 @@ func (_m *StrictXUnion1) SetA(a [3]int8) {
 	_m.A = a
 }
 
+func StrictXUnion1WithA(a [3]int8) *StrictXUnion1 {
+	var _u StrictXUnion1
+	_u.SetA(a)
+	return &_u
+}
+
 func (_m *StrictXUnion1) SetB(b TestSimple) {
 	_m.StrictXUnion1Tag = StrictXUnion1B
 	_m.B = b
 }
 
+func StrictXUnion1WithB(b TestSimple) *StrictXUnion1 {
+	var _u StrictXUnion1
+	_u.SetB(b)
+	return &_u
+}
+
 func (_m *StrictXUnion1) SetD(d float32) {
 	_m.StrictXUnion1Tag = StrictXUnion1D
 	_m.D = d
+}
+
+func StrictXUnion1WithD(d float32) *StrictXUnion1 {
+	var _u StrictXUnion1
+	_u.SetD(d)
+	return &_u
 }
 
 type SimpleTable struct {
@@ -891,8 +993,8 @@ func (u *NewerSimpleTable) ClearZ() {
 }
 
 const (
-	Test1EchoGenOrdinal     uint64 = 0x4a4939ff00000000
-	Test1SurpriseGenOrdinal uint64 = 0x4bd66e7200000000
+	Test1EchoOrdinal     uint64 = 0x4a4939ff00000000
+	Test1SurpriseOrdinal uint64 = 0x4bd66e7200000000
 )
 
 type test1EchoRequest struct {
@@ -935,13 +1037,13 @@ func (p *Test1Interface) Echo(in *string) (*string, error) {
 		In: in,
 	}
 	resp_ := &test1EchoResponse{}
-	err := ((*_bindings.ChannelProxy)(p)).Call(Test1EchoGenOrdinal, req_, resp_)
+	err := ((*_bindings.ChannelProxy)(p)).Call(Test1EchoOrdinal, req_, resp_)
 	return resp_.Out, err
 }
 
 func (p *Test1Interface) ExpectSurprise() (string, error) {
 	resp_ := &test1SurpriseResponse{}
-	err := ((*_bindings.ChannelProxy)(p)).Recv(Test1SurpriseGenOrdinal, resp_)
+	err := ((*_bindings.ChannelProxy)(p)).Recv(Test1SurpriseOrdinal, resp_)
 	return resp_.Foo, err
 }
 
@@ -964,7 +1066,7 @@ type Test1Stub struct {
 
 func (s_ *Test1Stub) Dispatch(ordinal_ uint64, data_ []byte, handles_ []_zx.Handle) (_bindings.Message, error) {
 	switch ordinal_ {
-	case Test1EchoGenOrdinal:
+	case Test1EchoOrdinal:
 		in_ := test1EchoRequest{}
 		if _, _, err_ := _bindings.Unmarshal(data_, handles_, &in_); err_ != nil {
 			return nil, err_
@@ -996,7 +1098,7 @@ func (p *Test1EventProxy) Surprise(foo string) error {
 	event_ := &test1SurpriseResponse{
 		Foo: foo,
 	}
-	return ((*_bindings.ChannelProxy)(p)).Send(Test1SurpriseGenOrdinal, event_)
+	return ((*_bindings.ChannelProxy)(p)).Send(Test1SurpriseOrdinal, event_)
 }
 
 type EthernetDeviceInterface _bindings.ChannelProxy
