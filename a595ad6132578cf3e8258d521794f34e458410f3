@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "23d2de02_9fedc863",
+        "filename": "src/syscall/zx/fidl/encoding_new.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 1381,
+      "author": {
+        "id": 31168
+      },
+      "writtenOn": "2019-08-22T14:22:51Z",
+      "side": 1,
+      "message": "nit: newValueError(..., v)",
+      "revId": "a595ad6132578cf3e8258d521794f34e458410f3",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a3fdd84b_957ba3a3",
+        "filename": "src/syscall/zx/fidl/fidl_test/encoding_new_test.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 599,
+      "author": {
+        "id": 31168
+      },
+      "writtenOn": "2019-08-22T14:22:51Z",
+      "side": 1,
+      "message": "A great follow-up would be to convert all these cases to being GIDL driven :)",
+      "revId": "a595ad6132578cf3e8258d521794f34e458410f3",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    }
+  ]
+}
