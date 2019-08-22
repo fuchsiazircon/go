@@ -19,6 +19,29 @@
     },
     {
       "key": {
+        "uuid": "963c8c4e_51d8597b",
+        "filename": "src/syscall/zx/fidl/encoding_new.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 1383,
+      "author": {
+        "id": 5100
+      },
+      "writtenOn": "2019-08-22T15:59:17Z",
+      "side": 1,
+      "message": "nit can work with just strings:\n\ns :\u003d string(in.buffer[start:end])\nif !utf8.ValidString(s) { \n  ...",
+      "range": {
+        "startLine": 1379,
+        "startChar": 1,
+        "endLine": 1383,
+        "endChar": 20
+      },
+      "revId": "a595ad6132578cf3e8258d521794f34e458410f3",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "a3fdd84b_957ba3a3",
         "filename": "src/syscall/zx/fidl/fidl_test/encoding_new_test.go",
         "patchSetId": 1
