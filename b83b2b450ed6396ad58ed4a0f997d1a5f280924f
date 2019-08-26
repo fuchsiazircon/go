@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "482bb360_d57da91d",
+        "filename": "src/syscall/zx/fidl/fidl_test/encoding_new_test.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 599,
+      "author": {
+        "id": 5100
+      },
+      "writtenOn": "2019-08-26T14:28:28Z",
+      "side": 1,
+      "message": "Maybe add a positive case, with some special characters e.g. non-latin characters?",
+      "range": {
+        "startLine": 598,
+        "startChar": 24,
+        "endLine": 599,
+        "endChar": 61
+      },
+      "revId": "b83b2b450ed6396ad58ed4a0f997d1a5f280924f",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    }
+  ]
+}
