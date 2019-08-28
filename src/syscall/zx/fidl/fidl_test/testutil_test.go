@@ -50,7 +50,7 @@ type encodeSuccessCase struct {
 }
 
 func (ex encodeSuccessCase) check(t *testing.T) {
-	t.Run("encode", func(t *testing.T) {
+	t.Run(ex.name+" encode", func(t *testing.T) {
 		defer handlePanic(t)
 		b, h, err := encode(ex.input)
 		if err != nil {
@@ -79,7 +79,7 @@ type decodeSuccessCase struct {
 }
 
 func (ex decodeSuccessCase) check(t *testing.T) {
-	t.Run("decode", func(t *testing.T) {
+	t.Run(ex.name+" decode", func(t *testing.T) {
 		defer handlePanic(t)
 		nbActual, nhActual, output, err := decode(reflect.TypeOf(ex.input), ex.bytes, ex.handles)
 		if err != nil {
@@ -107,15 +107,15 @@ type successCase struct {
 
 func (ex successCase) check(t *testing.T) {
 	encodeSuccessCase{
-		name: ex.name,
-		input: ex.input,
-		bytes: ex.bytes,
+		name:    ex.name,
+		input:   ex.input,
+		bytes:   ex.bytes,
 		handles: ex.handles,
 	}.check(t)
 	decodeSuccessCase{
-		name: ex.name,
-		input: ex.input,
-		bytes: ex.bytes,
+		name:    ex.name,
+		input:   ex.input,
+		bytes:   ex.bytes,
 		handles: ex.handles,
 	}.check(t)
 }
