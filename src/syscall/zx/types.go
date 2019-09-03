@@ -366,9 +366,30 @@ const (
 	RightRead
 	RightWrite
 	RightExecute
-	RightDebug
+	RightMap
+	RightGetProperty
+	RightSetProperty
+	RightEnumerate
+	RightDestroy
+	RightGetPolicy
+	RightSetPolicy
+	RightSignal
+	RightSignalPeer
+	RightWait
+	RightInspect
+	RightManageJob
+	RightManageProcess
+	RightManageThread
+	RightApplyPolicy
 	RightSameRights = Rights(1 << 31)
 	RightNone       = Rights(0)
+)
+
+const (
+	RightsBasic    = RightTransfer | RightDuplicate | RightWait | RightInspect
+	RightsIO       = RightRead | RightWrite
+	RightsProperty = RightGetProperty | RightSetProperty
+	RightsPolicy   = RightGetPolicy | RightSetPolicy
 )
 
 // Topics for object_get_info
