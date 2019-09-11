@@ -57,6 +57,7 @@ const (
 	ErrUnexpectedNumBytes
 	ErrUnexpectedNumHandles
 	ErrStringNotUTF8
+	ErrUnknownMagic
 )
 
 var errorCodeNames = []string{
@@ -85,6 +86,7 @@ var errorCodeNames = []string{
 	ErrUnexpectedNumBytes:   "ErrUnexpectedNumBytes",
 	ErrUnexpectedNumHandles: "ErrUnexpectedNumHandles",
 	ErrStringNotUTF8:        "ErrStringNotUTF8",
+	ErrUnknownMagic:         "ErrUnknownMagic",
 }
 
 func (c ErrorCode) String() string {
@@ -145,6 +147,8 @@ func (e ErrorCode) Error() string {
 		return "unexpected num handles"
 	case ErrStringNotUTF8:
 		return "string is not valid UTF8"
+	case ErrUnknownMagic:
+		return "header magic number is not supported"
 	default:
 		return e.String()
 	}
