@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "adb76dd3_19665d70",
+        "filename": "src/syscall/zx/types.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 501,
+      "author": {
+        "id": 30867
+      },
+      "writtenOn": "2019-09-11T19:35:15Z",
+      "side": 1,
+      "message": "Any reason in particular that this is out of order and separated from the other options?\n\nPer the VMOOption above, it would be more consistent for these to be named e.g. VMOChildOptionCopyOnWrite.",
+      "revId": "7ed0528e9c0b99857a3e788177fefb297e147a85",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    }
+  ]
+}
