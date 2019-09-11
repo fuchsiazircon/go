@@ -39,6 +39,10 @@ type MessageHeader struct {
 	Ordinal uint64
 }
 
+func (msg MessageHeader) IsSupportedVersion() bool {
+	return msg.Magic == FidlWireFormatMagicNumberInitial
+}
+
 var mMessageHeader = MustCreateMarshaler(MessageHeader{})
 
 func (msg *MessageHeader) Marshaler() Marshaler {
