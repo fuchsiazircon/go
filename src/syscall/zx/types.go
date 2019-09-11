@@ -512,6 +512,18 @@ const (
 	VMOOptionResizable VMOOption = 1 << 1 // ZX_VMO_RESIZABLE
 )
 
+type VMOChildOption uint32
+
+const (
+	// zx_vmo_create_child requires exactly 1 of the following 3 flags:
+	VMOChildOptionCopyOnWrite      VMOChildOption = 1 << 0 // ZX_VMO_CHILD_COPY_ON_WRITE
+	VMOChildOptionSlice                           = 1 << 3 // ZX_VMO_CHILD_SLICE
+	VMOChildOptionPrivatePagerCopy                = 1 << 4 // ZX_VMO_CHILD_PRIVATE_PAGER_COPY
+
+	// optional flags
+	VMOChildOptionResizable = 1 << 2 // ZX_VMO_CHILD_RESIZABLE
+)
+
 type VMFlag uint32
 
 const (
