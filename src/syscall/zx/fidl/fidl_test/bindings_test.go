@@ -271,3 +271,38 @@ func TestInitRace(t *testing.T) {
 		}
 	}
 }
+
+func TestMagicNumberCheck(t *testing.T) {
+	t.Parallel()
+
+	ch, sh, err := zx.NewChannel(0)
+	if err != nil {
+		t.Fatal(err)
+	}
+	server := Test1Service{}
+	var serverErr error
+	if _, err := server.Add(&Test1Impl{}, sh, func(e error) { serverErr = e }); err != nil {
+		t.Fatal(err)
+	}
+	go Serve()
+
+	// send a event with an unknown magic number. the method ordinal and message
+	// body can also be invalid but magic numbers are checked first
+	request := []byte{
+		0, 0, 0, 0, //txid
+		0, 0, 0, // flags
+		0,                      // magic number,
+		0, 0, 0, 0, 0, 0, 0, 1, // method ordinal
+		0, 0, 0, 0, 0, 0, 0, 0, // empty struct data
+	}
+
+	// use Call to wait for the server to receive the request - it should error
+	// since the server will close the channel
+	_, _, err = ch.Call(0, zx.TimensecInfinite, request, []zx.Handle{}, []byte{}, []zx.Handle{})
+	t.Logf("error from channel call: %s", err)
+
+	if serverErr != ErrUnknownMagic {
+		t.Logf("expected magic number check failure")
+		t.Fatal(serverErr)
+	}
+}

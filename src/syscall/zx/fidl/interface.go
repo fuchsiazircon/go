@@ -108,6 +108,9 @@ func unmarshalForOrdinal(ordinal uint64, respb []byte, resph []zx.Handle, resp M
 	if err := UnmarshalHeaderThenMessage(respb, resph, &header, resp); err != nil {
 		return err
 	}
+	if !header.IsSupportedVersion() {
+		return ErrUnknownMagic
+	}
 	// TODO(FIDL-524): Remove temporary handling of two ordinals.
 	expectedOrdinal := header.Ordinal == ordinal
 	expectedOrdinals := []uint64{ordinal}
@@ -155,6 +158,14 @@ func (p *ChannelProxy) Recv(ordinal uint64, resp Message, gen_ordinal ...uint64)
 	defer messageBytesPool.Put(respb)
 	defer messageHandlesPool.Put(resph)
 
+	// close channel on error
+	hasFailed := true
+	defer func() {
+		if hasFailed {
+			p.Channel.Close()
+		}
+	}()
+
 	var nb, nh uint32
 	if err := withRetry(func() error {
 		var err error
@@ -164,7 +175,13 @@ func (p *ChannelProxy) Recv(ordinal uint64, resp Message, gen_ordinal ...uint64)
 		return err
 	}
 
-	return unmarshalForOrdinal(ordinal, respb[:nb], resph[:nh], resp, gen_ordinal...)
+	err := unmarshalForOrdinal(ordinal, respb[:nb], resph[:nh], resp, gen_ordinal...)
+	if err != nil {
+		return err
+	}
+
+	hasFailed = false
+	return nil
 }
 
 // Call sends the request over the channel with the specified ordinal
@@ -176,6 +193,14 @@ func (p *ChannelProxy) Call(ordinal uint64, req Message, resp Message, gen_ordin
 
 	defer messageBytesPool.Put(respb)
 	defer messageHandlesPool.Put(resph)
+
+	// close channel on error
+	hasFailed := true
+	defer func() {
+		if hasFailed {
+			p.Channel.Close()
+		}
+	}()
 
 	// Marshal the message into the buffer
 	header := MessageHeader{
@@ -193,5 +218,11 @@ func (p *ChannelProxy) Call(ordinal uint64, req Message, resp Message, gen_ordin
 		return err
 	}
 
-	return unmarshalForOrdinal(ordinal, respb[:cnb], resph[:cnh], resp, gen_ordinal...)
+	err = unmarshalForOrdinal(ordinal, respb[:cnb], resph[:cnh], resp, gen_ordinal...)
+	if err != nil {
+		return err
+	}
+
+	hasFailed = false
+	return nil
 }
