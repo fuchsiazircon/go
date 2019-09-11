@@ -30,10 +30,15 @@ var messageHandlesPool = sync.Pool{
 
 // MessageHeader represents a transactional message header.
 type MessageHeader struct {
-	_        struct{} `fidl2:"s,16,8"`
-	Txid     uint32
-	Reserved uint32
-	Ordinal  uint64
+	_       struct{} `fidl2:"s,16,8"`
+	Txid    uint32
+	Flags   [3]uint8
+	Magic   uint8
+	Ordinal uint64
+}
+
+func (msg MessageHeader) IsSupported() bool {
+	return msg.Magic == 0
 }
 
 var mMessageHeader = MustCreateMarshaler(MessageHeader{})

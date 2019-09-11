@@ -150,6 +150,14 @@ func (b *Binding) dispatch() (shouldWait bool, err error) {
 	if err != nil {
 		return false, err
 	}
+
+	if !header.IsSupported() {
+		for _, h := range handles {
+			h.Close()
+		}
+		return false, ErrUnknownMagic
+	}
+
 	p, shouldRespond, err := b.Stub.DispatchImpl(header.Ordinal, msg[hnb:], handles)
 	switch {
 	case err == ErrUnknownOrdinal:
