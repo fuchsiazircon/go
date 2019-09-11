@@ -7,13 +7,17 @@
 package fidl_test
 
 import (
+	"flag"
 	"fmt"
 	"math/rand"
 	"sync"
 	"syscall/zx"
 	"syscall/zx/fidl"
+	"syscall/zx/fidl/bindingstest"
 	"testing"
 )
+
+func init() { flag.CommandLine.Set("test.v", "true") }
 
 var _ fidl.Message = (*message)(nil)
 
@@ -111,5 +115,37 @@ func TestProxy(t *testing.T) {
 				}
 			}
 		})
+	}
+}
+
+func TestMagicNumberCheck(t *testing.T) {
+	ch, sh, err := zx.NewChannel(0)
+	if err != nil {
+		t.Fatal(err)
+	}
+	client := fidl.ChannelProxy{Channel: ch}
+
+	// send an event with an unknown magic number
+	event := []byte{
+		0, 0, 0, 0, //txid
+		0, 0, 0, // flags
+		0xFF, // magic number,
+		0, 0, 0, 0, 0, 0, 0, 0, // method ordinal
+		0, 0, 0, 0, 0, 0, 0, 0, // empty struct data
+	}
+	if err := sh.Write(event, []zx.Handle{}, 0); err != nil {
+		t.Fatal(err)
+	}
+
+	var eventMsg bindingstest.EmptyStruct
+	if err := client.Recv(0, &eventMsg); err != fidl.ErrUnknownMagic {
+		t.Fatal("expected unknown magic error")
+	}
+
+	_, _, err = sh.Read([]byte{}, []zx.Handle{}, 0)
+	zerr, ok := err.(*zx.Error)
+	if err == nil || (ok && zerr.Status != zx.ErrPeerClosed) {
+		t.Logf("expected client side to be closed")
+		t.Fatal(err)
 	}
 }

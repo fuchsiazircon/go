@@ -12,6 +12,8 @@ import (
 	"syscall/zx"
 )
 
+const fidlWireFormatMagicNumberInitial = 1
+
 // messageBytesPool is a pool of buffers that can fit the data part of any
 // FIDL message.
 var messageBytesPool = sync.Pool{
@@ -30,10 +32,15 @@ var messageHandlesPool = sync.Pool{
 
 // MessageHeader represents a transactional message header.
 type MessageHeader struct {
-	_        struct{} `fidl2:"s,16,8"`
-	Txid     uint32
-	Reserved uint32
-	Ordinal  uint64
+	_       struct{} `fidl2:"s,16,8"`
+	Txid    uint32
+	Flags   [3]uint8
+	Magic   uint8
+	Ordinal uint64
+}
+
+func (msg MessageHeader) IsSupportedVersion() bool {
+	return msg.Magic == fidlWireFormatMagicNumberInitial
 }
 
 var mMessageHeader = MustCreateMarshaler(MessageHeader{})

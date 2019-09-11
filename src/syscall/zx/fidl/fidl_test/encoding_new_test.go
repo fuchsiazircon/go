@@ -20,6 +20,26 @@ import (
 	"syscall/zx/fidl/conformance"
 )
 
+func TestMarshalMessageHeader(t *testing.T) {
+	data := []byte{
+		0x12, 0x34, 0x56, 0x78, // txid
+		0xAB, 0xCD, 0xEF, // flags
+		0x01,                                           // magic number
+		0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF, // method ordinal
+	}
+	var header MessageHeader
+	hnb, _, err := Unmarshal(data, nil, &header)
+	if err != nil {
+		t.Fatalf("unmarshal failed: %s", err)
+	}
+	if hnb != 16 {
+		t.Fatalf("expected 16 bytes read, was %d", hnb)
+	}
+	if header.Magic != 0x01 {
+		t.Fatalf("expected header txid of 0x01, was %x", header.Magic)
+	}
+}
+
 func TestCheckUnmarshalReadSize(t *testing.T) {
 	examples := [][]byte{
 		{
