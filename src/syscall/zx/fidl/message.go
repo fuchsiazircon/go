@@ -41,6 +41,10 @@ type MessageHeader struct {
 	Ordinal uint64   `fidl:"8" fidl_offset_v1_no_ee:"8"`
 }
 
+func (msg MessageHeader) IsSupportedVersion() bool {
+	return msg.Magic == FidlWireFormatMagicNumberInitial
+}
+
 var mMessageHeader = MustCreateMarshaler(MessageHeader{})
 
 var MessageHeaderSize = 16

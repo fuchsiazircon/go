@@ -151,34 +151,42 @@ func (b *Binding) dispatch() (shouldWait bool, err error) {
 	}
 	msg := respb[:nb]
 	handles := resph[:nh]
+	// close handles we own on erroneous exit
+	hasFailed := true
+	defer func() {
+		if hasFailed {
+			for _, h := range handles {
+				h.Close()
+			}
+		}
+	}()
+
 	var header MessageHeader
 	hnb, _, err := Unmarshal(msg, nil, &header)
 	if err != nil {
 		return false, err
 	}
+
+	if !header.IsSupportedVersion() {
+		return false, ErrUnknownMagic
+	}
+
 	p, shouldRespond, err := b.Stub.DispatchImpl(header.Ordinal, msg[hnb:], handles)
-	switch {
-	case err == ErrUnknownOrdinal:
-		// If we couldn't determine the ordinal, we still own the
-		// handles, so we should close them all.
-		for _, h := range handles {
-			h.Close()
-		}
-		fallthrough
-	case err != nil:
-		return false, err
-	}
-	// Method has no response.
-	if !shouldRespond {
-		return false, nil
-	}
-	cnb, cnh, err := MarshalHeaderThenMessage(&header, p, respb, resph)
 	if err != nil {
 		return false, err
 	}
-	if err := b.Channel.Write(respb[:cnb], resph[:cnh], 0); err != nil {
-		return false, err
+
+	if shouldRespond {
+		cnb, cnh, err := MarshalHeaderThenMessage(&header, p, respb, resph)
+		if err != nil {
+			return false, err
+		}
+		if err := b.Channel.Write(respb[:cnb], resph[:cnh], 0); err != nil {
+			return false, err
+		}
 	}
+
+	hasFailed = false
 	return false, nil
 }
 
