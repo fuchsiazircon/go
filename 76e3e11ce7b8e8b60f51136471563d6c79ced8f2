@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "20afd4c3_e132a33f",
+        "filename": "src/syscall/zx/fidl/fidl_test/bindings_test.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 207,
+      "author": {
+        "id": 44750
+      },
+      "writtenOn": "2019-09-11T19:07:00Z",
+      "side": 1,
+      "message": "is there a better way to wait for the server to receive the request using the dispatcher or is this good enough?",
+      "revId": "76e3e11ce7b8e8b60f51136471563d6c79ced8f2",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    }
+  ]
+}
