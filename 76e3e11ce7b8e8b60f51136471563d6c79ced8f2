@@ -16,6 +16,41 @@
       "revId": "76e3e11ce7b8e8b60f51136471563d6c79ced8f2",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "85462940_26d1129e",
+        "filename": "src/syscall/zx/fidl/fidl_test/bindings_test.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 207,
+      "author": {
+        "id": 23851
+      },
+      "writtenOn": "2019-09-12T06:18:03Z",
+      "side": 1,
+      "message": "While I\u0027m not very knowledgeable about the Go bindings, I\u0027m not too concerned since this is just a test, so this is probably fine. It\u0027d be good to have Pascal take a look when he gets back!",
+      "parentUuid": "20afd4c3_e132a33f",
+      "revId": "76e3e11ce7b8e8b60f51136471563d6c79ced8f2",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "69df6268_60407a72",
+        "filename": "src/syscall/zx/fidl/message.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 40,
+      "author": {
+        "id": 23851
+      },
+      "writtenOn": "2019-09-12T06:18:03Z",
+      "side": 1,
+      "message": "rename to IsSupportedVersion",
+      "revId": "76e3e11ce7b8e8b60f51136471563d6c79ced8f2",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
     }
   ]
 }
