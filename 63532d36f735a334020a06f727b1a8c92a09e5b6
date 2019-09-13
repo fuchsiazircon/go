@@ -1,0 +1,257 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "67169ec0_98023e13",
+        "filename": "meta/go_port_test.cmx",
+        "patchSetId": 24
+      },
+      "lineNbr": 6,
+      "author": {
+        "id": 9195
+      },
+      "writtenOn": "2019-09-13T19:37:26Z",
+      "side": 1,
+      "message": "tab",
+      "range": {
+        "startLine": 6,
+        "startChar": 3,
+        "endLine": 6,
+        "endChar": 4
+      },
+      "revId": "63532d36f735a334020a06f727b1a8c92a09e5b6",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5660baee_81cd1bb1",
+        "filename": "src/internal/fuchsia/port/port.go",
+        "patchSetId": 24
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 9195
+      },
+      "writtenOn": "2019-09-13T19:37:26Z",
+      "side": 1,
+      "message": "prefer fuchsia.dev urls these days\n\ne.g. https://fuchsia.dev/fuchsia-src/zircon/syscalls/port_wait",
+      "range": {
+        "startLine": 14,
+        "startChar": 20,
+        "endLine": 14,
+        "endChar": 66
+      },
+      "revId": "63532d36f735a334020a06f727b1a8c92a09e5b6",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "44e87f5e_b2e894aa",
+        "filename": "src/internal/fuchsia/port/port_amd64.go",
+        "patchSetId": 24
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 9195
+      },
+      "writtenOn": "2019-09-13T19:37:26Z",
+      "side": 1,
+      "message": "Should we add an assertion somewhere that the dst buf is large enough?",
+      "range": {
+        "startLine": 18,
+        "startChar": 8,
+        "endLine": 18,
+        "endChar": 11
+      },
+      "revId": "63532d36f735a334020a06f727b1a8c92a09e5b6",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2006a618_e207539c",
+        "filename": "src/internal/fuchsia/port_test/port_test.go",
+        "patchSetId": 24
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 9195
+      },
+      "writtenOn": "2019-09-13T19:37:26Z",
+      "side": 1,
+      "message": "Brittle test potential, as this is using wall time rather than monotonic time. Could we use monotonic time instead?",
+      "range": {
+        "startLine": 26,
+        "startChar": 0,
+        "endLine": 26,
+        "endChar": 25
+      },
+      "revId": "63532d36f735a334020a06f727b1a8c92a09e5b6",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a9467a17_05ebd4db",
+        "filename": "src/internal/fuchsia/port_test/port_test.go",
+        "patchSetId": 24
+      },
+      "lineNbr": 33,
+      "author": {
+        "id": 9195
+      },
+      "writtenOn": "2019-09-13T19:37:26Z",
+      "side": 1,
+      "message": "p outlives this function",
+      "range": {
+        "startLine": 33,
+        "startChar": 9,
+        "endLine": 33,
+        "endChar": 10
+      },
+      "revId": "63532d36f735a334020a06f727b1a8c92a09e5b6",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1273f052_24f38fe9",
+        "filename": "src/internal/fuchsia/port_test/port_test.go",
+        "patchSetId": 24
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 9195
+      },
+      "writtenOn": "2019-09-13T19:37:26Z",
+      "side": 1,
+      "message": "This test could be written serially and avoid the goroutine. Does it really intend to test the threading behavior?",
+      "range": {
+        "startLine": 38,
+        "startChar": 0,
+        "endLine": 38,
+        "endChar": 12
+      },
+      "revId": "63532d36f735a334020a06f727b1a8c92a09e5b6",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1d2442ef_fac1cb80",
+        "filename": "src/internal/fuchsia/port_test/port_test.go",
+        "patchSetId": 24
+      },
+      "lineNbr": 47,
+      "author": {
+        "id": 9195
+      },
+      "writtenOn": "2019-09-13T19:37:26Z",
+      "side": 1,
+      "message": "Should port wait take a type that defines purpose (a zx_time_t equivalent) rather than an int64, for safety?",
+      "range": {
+        "startLine": 47,
+        "startChar": 21,
+        "endLine": 47,
+        "endChar": 32
+      },
+      "revId": "63532d36f735a334020a06f727b1a8c92a09e5b6",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ab5fe1fc_c82fcd56",
+        "filename": "src/internal/fuchsia/port_test/port_test.go",
+        "patchSetId": 24
+      },
+      "lineNbr": 49,
+      "author": {
+        "id": 9195
+      },
+      "writtenOn": "2019-09-13T19:37:26Z",
+      "side": 1,
+      "message": "for maybe another CL: should zx.TimensecInfinite and other zx types have stringer implementations?",
+      "range": {
+        "startLine": 49,
+        "startChar": 48,
+        "endLine": 49,
+        "endChar": 64
+      },
+      "revId": "63532d36f735a334020a06f727b1a8c92a09e5b6",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8a7e9298_d9fa9a13",
+        "filename": "src/internal/fuchsia/port_test/port_test.go",
+        "patchSetId": 24
+      },
+      "lineNbr": 51,
+      "author": {
+        "id": 9195
+      },
+      "writtenOn": "2019-09-13T19:37:26Z",
+      "side": 1,
+      "message": "Are users going to reliably consider error conditions if the errors are indicated by nil values? \n\nI\u0027d be worried this could lead to NPE\u0027s that may only be discovered at runtime for incorrectly handled cases.",
+      "range": {
+        "startLine": 51,
+        "startChar": 0,
+        "endLine": 51,
+        "endChar": 29
+      },
+      "revId": "63532d36f735a334020a06f727b1a8c92a09e5b6",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "dc11156a_72df90ec",
+        "filename": "src/internal/fuchsia/port_test/port_test.go",
+        "patchSetId": 24
+      },
+      "lineNbr": 68,
+      "author": {
+        "id": 9195
+      },
+      "writtenOn": "2019-09-13T19:37:26Z",
+      "side": 1,
+      "message": "p outlives this function",
+      "range": {
+        "startLine": 68,
+        "startChar": 9,
+        "endLine": 68,
+        "endChar": 10
+      },
+      "revId": "63532d36f735a334020a06f727b1a8c92a09e5b6",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b68891a4_b2d89dbe",
+        "filename": "src/internal/fuchsia/port_test/port_test.go",
+        "patchSetId": 24
+      },
+      "lineNbr": 84,
+      "author": {
+        "id": 9195
+      },
+      "writtenOn": "2019-09-13T19:37:26Z",
+      "side": 1,
+      "message": "As above, this could be serial",
+      "range": {
+        "startLine": 84,
+        "startChar": 0,
+        "endLine": 84,
+        "endChar": 24
+      },
+      "revId": "63532d36f735a334020a06f727b1a8c92a09e5b6",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    }
+  ]
+}
