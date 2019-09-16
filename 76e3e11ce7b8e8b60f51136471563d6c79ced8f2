@@ -37,6 +37,24 @@
     },
     {
       "key": {
+        "uuid": "3bef50dc_1ac28efd",
+        "filename": "src/syscall/zx/fidl/fidl_test/bindings_test.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 207,
+      "author": {
+        "id": 44750
+      },
+      "writtenOn": "2019-09-16T13:36:42Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "85462940_26d1129e",
+      "revId": "76e3e11ce7b8e8b60f51136471563d6c79ced8f2",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "69df6268_60407a72",
         "filename": "src/syscall/zx/fidl/message.go",
         "patchSetId": 1
@@ -51,6 +69,24 @@
       "revId": "76e3e11ce7b8e8b60f51136471563d6c79ced8f2",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d744c8c7_a2672879",
+        "filename": "src/syscall/zx/fidl/message.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 40,
+      "author": {
+        "id": 44750
+      },
+      "writtenOn": "2019-09-16T13:36:42Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "69df6268_60407a72",
+      "revId": "76e3e11ce7b8e8b60f51136471563d6c79ced8f2",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
     }
   ]
 }
