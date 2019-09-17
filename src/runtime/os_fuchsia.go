@@ -10,6 +10,11 @@ import (
 	"unsafe"
 )
 
+//go:nosplit
+func cputicks() int64 {
+	return int64(zx.Sys_ticks_get())
+}
+
 type mOS struct{}
 
 type sigset struct{}

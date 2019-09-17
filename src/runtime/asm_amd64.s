@@ -853,6 +853,7 @@ TEXT runtime·stackcheck(SB), NOSPLIT, $0-0
 	CALL	runtime·abort(SB)
 	RET
 
+#ifndef GOOS_fuchsia
 // func cputicks() int64
 TEXT runtime·cputicks(SB),NOSPLIT,$0-0
 	CMPB	runtime·lfenceBeforeRdtsc(SB), $1
@@ -867,6 +868,7 @@ done:
 	ADDQ	DX, AX
 	MOVQ	AX, ret+0(FP)
 	RET
+#endif
 
 // func aeshash(p unsafe.Pointer, h, s uintptr) uintptr
 // hash function using AES hardware instructions
