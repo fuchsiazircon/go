@@ -3,10 +3,3 @@
 // license that can be found in the LICENSE file.
 
 package runtime
-
-import "syscall/zx"
-
-//go:nosplit
-func cputicks() int64 {
-	return int64(zx.Sys_ticks_get())
-}
