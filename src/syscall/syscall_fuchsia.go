@@ -27,7 +27,8 @@ const (
 	FsRightReadable       = 0x00000001
 	FsRightWritable       = 0x00000002
 	FsRightAdmin          = 0x00000004
-	FsRights              = FsRightReadable | FsRightWritable | FsRightAdmin
+	FsRightExecutable     = 0x00000008
+	FsRights              = FsRightReadable | FsRightWritable | FsRightAdmin | FsRightExecutable
 	FsRightSpace          = 0x0000FFFF
 	FsFlagCreate          = 0x00010000
 	FsFlagExclusive       = 0x00020000
