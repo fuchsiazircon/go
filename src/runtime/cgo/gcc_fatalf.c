@@ -2,7 +2,7 @@
 // Use of this source code is governed by a BSD-style
 // license that can be found in the LICENSE file.
 
-// +build !android,linux freebsd fuchsia
+// +build aix !android,linux freebsd fuchsia
 
 #include <stdarg.h>
 #include <stdio.h>

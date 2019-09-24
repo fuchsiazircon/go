@@ -546,7 +546,7 @@ func TestReadWriteDeadlineRace(t *testing.T) {
 }
 
 // TestRacyRead tests that it is safe to mutate the input Read buffer
-// immediately after cancelation has occurred.
+// immediately after cancellation has occurred.
 func TestRacyRead(t *testing.T) {
 	if runtime.GOOS == "fuchsia" {
 		t.Skip("deadlines are TODO on fuchsia")
@@ -589,7 +589,7 @@ func TestRacyRead(t *testing.T) {
 }
 
 // TestRacyWrite tests that it is safe to mutate the input Write buffer
-// immediately after cancelation has occurred.
+// immediately after cancellation has occurred.
 func TestRacyWrite(t *testing.T) {
 	if runtime.GOOS == "fuchsia" {
 		t.Skip("deadlines are TODO on fuchsia")
