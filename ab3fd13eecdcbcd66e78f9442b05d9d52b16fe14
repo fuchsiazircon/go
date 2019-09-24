@@ -164,6 +164,30 @@
       "revId": "ab3fd13eecdcbcd66e78f9442b05d9d52b16fe14",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ccaa0087_7d5215a7",
+        "filename": "src/syscall/zx/fidl/bindings.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 115,
+      "author": {
+        "id": 32184
+      },
+      "writtenOn": "2019-09-24T21:49:25Z",
+      "side": 1,
+      "message": "The problem here is a bit hidden by the use of the module variable \"d\" (which is a dispatcher).\nThe dispatcher runs in its own thread.\nWhen I call d.BeginWait(channel,...,handler), handler will be scheduled to run on the dispatcher thread when the signals on channel are set. The problem is, the `id` we get back is only set in `b` after the return from BeginWait. And `handler` uses `b.id` when the channel has the closed signal asserted. So we really have to lock the mutex until `b.id` is set, otherwise we get the crash.",
+      "parentUuid": "6efdf1f3_d158c72a",
+      "range": {
+        "startLine": 114,
+        "startChar": 0,
+        "endLine": 115,
+        "endChar": 78
+      },
+      "revId": "ab3fd13eecdcbcd66e78f9442b05d9d52b16fe14",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
     }
   ]
 }
