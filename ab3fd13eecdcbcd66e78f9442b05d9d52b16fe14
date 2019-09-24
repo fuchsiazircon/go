@@ -96,6 +96,30 @@
     },
     {
       "key": {
+        "uuid": "401339d5_b460ba2b",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 30935
+      },
+      "writtenOn": "2019-09-24T18:43:23Z",
+      "side": 1,
+      "message": "How would you run it with -race? Race detector isn\u0027t implemented for Fuchsia AFAIK.\n\nBruno, I would write a test similar to this one https://fuchsia-review.googlesource.com/c/third_party/go/+/286680/3/src/syscall/zx/fidl/interface_test.go\n\nBasically race a bunch of goroutines against each other enough times that you\u0027re likely to cause a crash without the fix.",
+      "parentUuid": "188e9886_077cbb5c",
+      "range": {
+        "startLine": 16,
+        "startChar": 1,
+        "endLine": 17,
+        "endChar": 44
+      },
+      "revId": "ab3fd13eecdcbcd66e78f9442b05d9d52b16fe14",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "65f5c6b7_c1adfea6",
         "filename": "src/syscall/zx/fidl/bindings.go",
         "patchSetId": 1
