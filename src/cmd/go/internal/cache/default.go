@@ -12,6 +12,7 @@ import (
 	"sync"
 
 	"cmd/go/internal/base"
+	"cmd/go/internal/cfg"
 )
 
 // Default returns the default cache to use, or nil if no cache should be used.
@@ -73,7 +74,11 @@ func DefaultDir() string {
 	// otherwise distinguish between an explicit "off" and a UserCacheDir error.
 
 	defaultDirOnce.Do(func() {
+<<<<<<< HEAD   (941127 [gidl][go] Generate GIDL conformance tests for Go)
 		defaultDir = os.Getenv("GOCACHE")
+=======
+		defaultDir = cfg.Getenv("GOCACHE")
+>>>>>>> BRANCH (cc8838 [release-branch.go1.13] go1.13)
 		if filepath.IsAbs(defaultDir) || defaultDir == "off" {
 			return
 		}

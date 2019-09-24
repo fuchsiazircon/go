@@ -2,7 +2,11 @@
 // Use of this source code is governed by a BSD-style
 // license that can be found in the LICENSE file.
 
+<<<<<<< HEAD   (941127 [gidl][go] Generate GIDL conformance tests for Go)
 // +build aix darwin,!arm,!arm64 dragonfly freebsd fuchsia js,wasm linux nacl netbsd openbsd solaris
+=======
+// +build aix dragonfly freebsd js,wasm linux nacl netbsd openbsd solaris
+>>>>>>> BRANCH (cc8838 [release-branch.go1.13] go1.13)
 
 package os
 

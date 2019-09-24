@@ -21,7 +21,11 @@ func Init(arch *gc.Arch) {
 	arch.ZeroRange = zerorange
 	arch.ZeroAuto = zeroAuto
 	arch.Ginsnop = ginsnop
+<<<<<<< HEAD   (941127 [gidl][go] Generate GIDL conformance tests for Go)
 	arch.Ginsnopdefer = ginsnop2
+=======
+	arch.Ginsnopdefer = ginsnopdefer
+>>>>>>> BRANCH (cc8838 [release-branch.go1.13] go1.13)
 
 	arch.SSAMarkMoves = ssaMarkMoves
 	arch.SSAGenValue = ssaGenValue
