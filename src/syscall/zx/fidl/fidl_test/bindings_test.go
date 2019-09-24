@@ -240,3 +240,43 @@ func TestXUnionArrayFieldFactory(t *testing.T) {
 		t.Error("xunion has incorrect value")
 	}
 }
+
+// Tests against regression of a race condition possible in Binding.Init (see Issue 37253)
+//
+// In Binding.Init, a watcher is installed on the dispatcher for signals on the Binding's channel.
+// An identifier referencing that watcher is kept in the Binding, so that the watcher can be
+// cancelled when Binding.Close is called. The race condition stemmed from the fact that
+// Binding.Init did not hold its state mutex for long enough, making it possible that the callback
+// stored in Binding.Init could be fired immediately (if the channel has a a PEER_CLOSED signal
+// asserted already). It should be valid to call Binding.Close within the callback (it's really the
+// expected thing to do, so it disposes the zircon channel), so Binding.Init must hold its state
+// mutex for a bit longer, until the watcher identifier is safely stored within it.
+func TestInitRace(t *testing.T) {
+	go Serve()
+
+	// Create a channel to collect the results of each call to Binding.Init that will result in an immediate Close.
+	/// The callback of Binding.Init happens on another thread, so we send them all over the `errs` channel.
+	errs := make(chan error, 300)
+	for i := 0; i < cap(errs); i++ {
+		clientEnd, serverEnd, err := zx.NewChannel(0)
+		if err != nil {
+			t.Fatalf("could not create channel: %s", err)
+		}
+		if err := clientEnd.Close(); err != nil {
+			t.Fatalf("failed to close channel's client end: %s", err)
+		}
+
+		binding := Binding{
+			Channel: serverEnd,
+		}
+		if err := binding.Init(func(error) { errs <- binding.Close() }); err != nil {
+			t.Fatalf("failed to init binding: %s", err)
+		}
+	}
+	// Wait for all the created bindings to be closed.
+	for i := 0; i < cap(errs); i++ {
+		if err := <-errs; err != nil {
+			t.Fatalf("failed to close binding: %s", err)
+		}
+	}
+}
