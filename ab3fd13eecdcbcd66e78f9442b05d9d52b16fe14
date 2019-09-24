@@ -48,6 +48,30 @@
     },
     {
       "key": {
+        "uuid": "c567a11f_4e247971",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 32184
+      },
+      "writtenOn": "2019-09-24T17:31:05Z",
+      "side": 1,
+      "message": "The condition that triggers the bug is inherently racy. Do you have an idea how I could actually get a test that would break without the fix in place?",
+      "parentUuid": "1e854744_15b1a066",
+      "range": {
+        "startLine": 16,
+        "startChar": 1,
+        "endLine": 17,
+        "endChar": 44
+      },
+      "revId": "ab3fd13eecdcbcd66e78f9442b05d9d52b16fe14",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "65f5c6b7_c1adfea6",
         "filename": "src/syscall/zx/fidl/bindings.go",
         "patchSetId": 1
