@@ -188,6 +188,30 @@
       "revId": "ab3fd13eecdcbcd66e78f9442b05d9d52b16fe14",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "335df41d_61f92db4",
+        "filename": "src/syscall/zx/fidl/bindings.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 115,
+      "author": {
+        "id": 19116
+      },
+      "writtenOn": "2019-09-24T22:57:15Z",
+      "side": 1,
+      "message": "Oh.  Thanks for pointing that out.  I see now.  So the closure (\"h\" on line 71 above) has a reference to this (aka \"b\") that escapes via BeginWait.  Bit of a circular dependency here. \n Bummer.",
+      "parentUuid": "ccaa0087_7d5215a7",
+      "range": {
+        "startLine": 114,
+        "startChar": 0,
+        "endLine": 115,
+        "endChar": 78
+      },
+      "revId": "ab3fd13eecdcbcd66e78f9442b05d9d52b16fe14",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
     }
   ]
 }
