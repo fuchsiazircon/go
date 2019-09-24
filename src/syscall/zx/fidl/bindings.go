@@ -36,6 +36,7 @@ const (
 	idle bindingState = iota
 	handling
 	cleanup
+	closed
 )
 
 // Binding binds the implementation of a Stub to a Channel.
@@ -80,10 +81,13 @@ func (b *Binding) Init(errHandler func(error)) error {
 			b.stateMu.Lock()
 			defer b.stateMu.Unlock()
 			if b.state == cleanup {
+				// close will set b.state to closed.
 				b.close()
 				result = dispatch.WaitFinished
+			} else {
+				// otherwise, go to idle (out of handling state)
+				b.state = idle
 			}
-			b.state = idle
 		}()
 		if s != zx.ErrOk {
 			b.errHandler(&zx.Error{Status: s})
@@ -93,7 +97,7 @@ func (b *Binding) Init(errHandler func(error)) error {
 			for i := uint64(0); i < sigs.Count; i++ {
 				shouldWait, err := b.dispatch()
 				if err != nil {
-					errHandler(err)
+					b.errHandler(err)
 					return dispatch.WaitFinished
 				}
 				if shouldWait {
@@ -107,8 +111,10 @@ func (b *Binding) Init(errHandler func(error)) error {
 	}
 
 	b.stateMu.Lock()
+	// We defer unlocking the state here so that there's no way that the wait
+	// actually triggers and tries to cancel the wait before we've stored the id.
+	defer b.stateMu.Unlock()
 	b.state = idle
-	b.stateMu.Unlock()
 
 	b.errHandler = errHandler
 
@@ -181,7 +187,7 @@ func (b *Binding) dispatch() (shouldWait bool, err error) {
 func (b *Binding) Close() error {
 	b.stateMu.Lock()
 	defer b.stateMu.Unlock()
-	if zx.Handle(b.Channel) == zx.HandleInvalid || b.state == cleanup {
+	if zx.Handle(b.Channel) == zx.HandleInvalid || b.state == cleanup || b.state == closed {
 		panic(prefix + "double binding close")
 	}
 	switch b.state {
@@ -208,7 +214,7 @@ func (b *Binding) close() error {
 		}
 	}
 	b.id = nil
-	b.state = idle
+	b.state = closed
 	return b.Channel.Close()
 }
 
