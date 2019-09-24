@@ -240,3 +240,48 @@ func TestXUnionArrayFieldFactory(t *testing.T) {
 		t.Error("xunion has incorrect value")
 	}
 }
+
+// Tests against regression of a race condition possible in Binding.Init (see Issue 37253)
+func TestInitRace(t *testing.T) {
+	go Serve()
+	const concurrency = 300
+	c := make(chan error, concurrency)
+	for i := 0; i < concurrency; i++ {
+		go func(i int) {
+			clientEnd, serverEnd, err := zx.NewChannel(0)
+			if err != nil {
+				t.Errorf("could not create channel: %v", err)
+				c <- err
+				return
+			} else if err := clientEnd.Close(); err != nil {
+				t.Errorf("failed to close channel's client end: %v", err)
+				c <- err
+				return
+			}
+
+			binding := Binding{
+				Stub:    nil,
+				Channel: serverEnd,
+			}
+			err = binding.Init(func(error) {
+				if err := binding.Close(); err != nil {
+					panic(err)
+				}
+				c <- nil
+			})
+
+			if err != nil {
+				t.Errorf("Failed to init binding: %v", err)
+				c <- err
+				return
+			}
+
+		}(i)
+	}
+	for i:= 0; i < concurrency; i++ {
+		e := <-c
+		if e != nil {
+			t.Fatalf("Error: %v", e)
+		}
+	}
+}
