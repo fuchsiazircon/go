@@ -72,6 +72,30 @@
     },
     {
       "key": {
+        "uuid": "188e9886_077cbb5c",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 30867
+      },
+      "writtenOn": "2019-09-24T18:37:33Z",
+      "side": 1,
+      "message": "Adding a test that could exhibit this issue and running it with `go test -race` would give some confidence. I would be surprised if the race detector didn\u0027t find this. Running our tests with -race in general is a broader question.",
+      "parentUuid": "c567a11f_4e247971",
+      "range": {
+        "startLine": 16,
+        "startChar": 1,
+        "endLine": 17,
+        "endChar": 44
+      },
+      "revId": "ab3fd13eecdcbcd66e78f9442b05d9d52b16fe14",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "65f5c6b7_c1adfea6",
         "filename": "src/syscall/zx/fidl/bindings.go",
         "patchSetId": 1
