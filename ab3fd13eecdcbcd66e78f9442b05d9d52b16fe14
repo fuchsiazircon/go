@@ -68,6 +68,30 @@
       "revId": "ab3fd13eecdcbcd66e78f9442b05d9d52b16fe14",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6efdf1f3_d158c72a",
+        "filename": "src/syscall/zx/fidl/bindings.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 115,
+      "author": {
+        "id": 19116
+      },
+      "writtenOn": "2019-09-24T17:09:40Z",
+      "side": 1,
+      "message": "I guess it\u0027s not clear to me why Init would ever need to acquire b.stateMu.  Do we someitmes reinitialize an existing in-use Binding?  Do we ever let a reference to a Binding \"escape\" to another thread before Init has completed?",
+      "parentUuid": "65f5c6b7_c1adfea6",
+      "range": {
+        "startLine": 114,
+        "startChar": 0,
+        "endLine": 115,
+        "endChar": 78
+      },
+      "revId": "ab3fd13eecdcbcd66e78f9442b05d9d52b16fe14",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
     }
   ]
 }
