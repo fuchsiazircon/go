@@ -37,7 +37,7 @@ const (
 )
 
 type controlCloneRequest struct {
-	_      struct{} `fidl2:"s,8,0"`
+	_      struct{} `fidl:"s,8,0" fidl2:"s,8,0"`
 	Flags  uint32
 	Object fuchsiaio.NodeInterfaceRequest `fidl:"0" fidl2:"0"`
 }
@@ -49,7 +49,7 @@ func (msg *controlCloneRequest) Marshaler() _bindings.Marshaler {
 }
 
 type controlCloseResponse struct {
-	_ struct{} `fidl2:"s,8,0"`
+	_ struct{} `fidl:"s,8,0" fidl2:"s,8,0"`
 	S int32
 }
 
@@ -60,7 +60,7 @@ func (msg *controlCloseResponse) Marshaler() _bindings.Marshaler {
 }
 
 type controlDescribeResponse struct {
-	_    struct{} `fidl2:"s,32,0"`
+	_    struct{} `fidl:"s,32,0" fidl2:"s,32,0"`
 	Info fuchsiaio.NodeInfo
 }
 
@@ -71,7 +71,7 @@ func (msg *controlDescribeResponse) Marshaler() _bindings.Marshaler {
 }
 
 type controlOnOpenResponse struct {
-	_    struct{} `fidl2:"s,16,0"`
+	_    struct{} `fidl:"s,16,0" fidl2:"s,16,0"`
 	S    int32
 	Info *fuchsiaio.NodeInfo
 }
@@ -83,7 +83,7 @@ func (msg *controlOnOpenResponse) Marshaler() _bindings.Marshaler {
 }
 
 type controlSyncResponse struct {
-	_ struct{} `fidl2:"s,8,0"`
+	_ struct{} `fidl:"s,8,0" fidl2:"s,8,0"`
 	S int32
 }
 
@@ -94,7 +94,7 @@ func (msg *controlSyncResponse) Marshaler() _bindings.Marshaler {
 }
 
 type controlGetAttrResponse struct {
-	_          struct{} `fidl2:"s,64,0"`
+	_          struct{} `fidl:"s,64,0" fidl2:"s,64,0"`
 	S          int32
 	Attributes fuchsiaio.NodeAttributes
 }
@@ -106,7 +106,7 @@ func (msg *controlGetAttrResponse) Marshaler() _bindings.Marshaler {
 }
 
 type controlSetAttrRequest struct {
-	_          struct{} `fidl2:"s,64,0"`
+	_          struct{} `fidl:"s,64,0" fidl2:"s,64,0"`
 	Flags      uint32
 	Attributes fuchsiaio.NodeAttributes
 }
@@ -118,7 +118,7 @@ func (msg *controlSetAttrRequest) Marshaler() _bindings.Marshaler {
 }
 
 type controlSetAttrResponse struct {
-	_ struct{} `fidl2:"s,8,0"`
+	_ struct{} `fidl:"s,8,0" fidl2:"s,8,0"`
 	S int32
 }
 
@@ -129,7 +129,7 @@ func (msg *controlSetAttrResponse) Marshaler() _bindings.Marshaler {
 }
 
 type controlIoctlRequest struct {
-	_       struct{} `fidl2:"s,48,0"`
+	_       struct{} `fidl:"s,48,0" fidl2:"s,48,0"`
 	Opcode  uint32
 	MaxOut  uint64
 	Handles []_zx.Handle `fidl:"2,0" fidl2:"2,0"`
@@ -143,7 +143,7 @@ func (msg *controlIoctlRequest) Marshaler() _bindings.Marshaler {
 }
 
 type controlIoctlResponse struct {
-	_       struct{} `fidl2:"s,40,0"`
+	_       struct{} `fidl:"s,40,0" fidl2:"s,40,0"`
 	S       int32
 	Handles []_zx.Handle `fidl:"2,0" fidl2:"2,0"`
 	Out     []uint8      `fidl:"8192" fidl2:"8192"`
@@ -156,7 +156,7 @@ func (msg *controlIoctlResponse) Marshaler() _bindings.Marshaler {
 }
 
 type controlBindRequest struct {
-	_    struct{} `fidl2:"s,16,0"`
+	_    struct{} `fidl:"s,16,0" fidl2:"s,16,0"`
 	Addr []uint8
 }
 
@@ -167,7 +167,7 @@ func (msg *controlBindRequest) Marshaler() _bindings.Marshaler {
 }
 
 type controlBindResponse struct {
-	_    struct{} `fidl2:"s,8,0"`
+	_    struct{} `fidl:"s,8,0" fidl2:"s,8,0"`
 	Code int16
 }
 
@@ -178,7 +178,7 @@ func (msg *controlBindResponse) Marshaler() _bindings.Marshaler {
 }
 
 type controlConnectRequest struct {
-	_    struct{} `fidl2:"s,16,0"`
+	_    struct{} `fidl:"s,16,0" fidl2:"s,16,0"`
 	Addr []uint8
 }
 
@@ -189,7 +189,7 @@ func (msg *controlConnectRequest) Marshaler() _bindings.Marshaler {
 }
 
 type controlConnectResponse struct {
-	_    struct{} `fidl2:"s,8,0"`
+	_    struct{} `fidl:"s,8,0" fidl2:"s,8,0"`
 	Code int16
 }
 
@@ -200,7 +200,7 @@ func (msg *controlConnectResponse) Marshaler() _bindings.Marshaler {
 }
 
 type controlListenRequest struct {
-	_       struct{} `fidl2:"s,8,0"`
+	_       struct{} `fidl:"s,8,0" fidl2:"s,8,0"`
 	Backlog int16
 }
 
@@ -211,7 +211,7 @@ func (msg *controlListenRequest) Marshaler() _bindings.Marshaler {
 }
 
 type controlListenResponse struct {
-	_    struct{} `fidl2:"s,8,0"`
+	_    struct{} `fidl:"s,8,0" fidl2:"s,8,0"`
 	Code int16
 }
 
@@ -222,7 +222,7 @@ func (msg *controlListenResponse) Marshaler() _bindings.Marshaler {
 }
 
 type controlAcceptRequest struct {
-	_     struct{} `fidl2:"s,8,0"`
+	_     struct{} `fidl:"s,8,0" fidl2:"s,8,0"`
 	Flags int16
 }
 
@@ -233,7 +233,7 @@ func (msg *controlAcceptRequest) Marshaler() _bindings.Marshaler {
 }
 
 type controlAcceptResponse struct {
-	_    struct{} `fidl2:"s,8,0"`
+	_    struct{} `fidl:"s,8,0" fidl2:"s,8,0"`
 	Code int16
 	S    ControlInterface
 }
@@ -245,7 +245,7 @@ func (msg *controlAcceptResponse) Marshaler() _bindings.Marshaler {
 }
 
 type controlGetSockNameResponse struct {
-	_    struct{} `fidl2:"s,24,0"`
+	_    struct{} `fidl:"s,24,0" fidl2:"s,24,0"`
 	Code int16
 	Addr []uint8
 }
@@ -257,7 +257,7 @@ func (msg *controlGetSockNameResponse) Marshaler() _bindings.Marshaler {
 }
 
 type controlGetPeerNameResponse struct {
-	_    struct{} `fidl2:"s,24,0"`
+	_    struct{} `fidl:"s,24,0" fidl2:"s,24,0"`
 	Code int16
 	Addr []uint8
 }
@@ -269,7 +269,7 @@ func (msg *controlGetPeerNameResponse) Marshaler() _bindings.Marshaler {
 }
 
 type controlSetSockOptRequest struct {
-	_       struct{} `fidl2:"s,24,0"`
+	_       struct{} `fidl:"s,24,0" fidl2:"s,24,0"`
 	Level   int16
 	Optname int16
 	Optval  []uint8
@@ -282,7 +282,7 @@ func (msg *controlSetSockOptRequest) Marshaler() _bindings.Marshaler {
 }
 
 type controlSetSockOptResponse struct {
-	_    struct{} `fidl2:"s,8,0"`
+	_    struct{} `fidl:"s,8,0" fidl2:"s,8,0"`
 	Code int16
 }
 
@@ -293,7 +293,7 @@ func (msg *controlSetSockOptResponse) Marshaler() _bindings.Marshaler {
 }
 
 type controlGetSockOptRequest struct {
-	_       struct{} `fidl2:"s,8,0"`
+	_       struct{} `fidl:"s,8,0" fidl2:"s,8,0"`
 	Level   int16
 	Optname int16
 }
@@ -305,7 +305,7 @@ func (msg *controlGetSockOptRequest) Marshaler() _bindings.Marshaler {
 }
 
 type controlGetSockOptResponse struct {
-	_      struct{} `fidl2:"s,24,0"`
+	_      struct{} `fidl:"s,24,0" fidl2:"s,24,0"`
 	Code   int16
 	Optval []uint8
 }
@@ -317,7 +317,7 @@ func (msg *controlGetSockOptResponse) Marshaler() _bindings.Marshaler {
 }
 
 type controlIoctlPosixRequest struct {
-	_   struct{} `fidl2:"s,24,0"`
+	_   struct{} `fidl:"s,24,0" fidl2:"s,24,0"`
 	Req int16
 	In  []uint8
 }
@@ -329,7 +329,7 @@ func (msg *controlIoctlPosixRequest) Marshaler() _bindings.Marshaler {
 }
 
 type controlIoctlPosixResponse struct {
-	_    struct{} `fidl2:"s,24,0"`
+	_    struct{} `fidl:"s,24,0" fidl2:"s,24,0"`
 	Code int16
 	Out  []uint8
 }
@@ -787,7 +787,7 @@ const (
 )
 
 type providerSocketRequest struct {
-	_        struct{} `fidl2:"s,8,0"`
+	_        struct{} `fidl:"s,8,0" fidl2:"s,8,0"`
 	Domain   int16
 	Type     int16
 	Protocol int16
@@ -800,7 +800,7 @@ func (msg *providerSocketRequest) Marshaler() _bindings.Marshaler {
 }
 
 type providerSocketResponse struct {
-	_    struct{} `fidl2:"s,8,0"`
+	_    struct{} `fidl:"s,8,0" fidl2:"s,8,0"`
 	Code int16
 	S    ControlInterface
 }
