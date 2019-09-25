@@ -390,7 +390,7 @@ func (p *ControlInterface) Clone(flags uint32, object fuchsiaio.NodeInterfaceReq
 func (p *ControlInterface) Close() (int32, error) {
 	var req_ _bindings.Message
 	resp_ := &controlCloseResponse{}
-	err := ((*_bindings.ChannelProxy)(p)).Call(ControlCloseOrdinal, req_, resp_)
+	err := ((*_bindings.ChannelProxy)(p)).Call(ControlCloseOrdinal, req_, resp_, ControlCloseOrdinal, ControlCloseGenOrdinal)
 	return resp_.S, err
 }
 
@@ -401,7 +401,7 @@ func (p *ControlInterface) Close() (int32, error) {
 func (p *ControlInterface) Describe() (fuchsiaio.NodeInfo, error) {
 	var req_ _bindings.Message
 	resp_ := &controlDescribeResponse{}
-	err := ((*_bindings.ChannelProxy)(p)).Call(ControlDescribeOrdinal, req_, resp_)
+	err := ((*_bindings.ChannelProxy)(p)).Call(ControlDescribeOrdinal, req_, resp_, ControlDescribeOrdinal, ControlDescribeGenOrdinal)
 	return resp_.Info, err
 }
 
@@ -422,7 +422,7 @@ func (p *ControlInterface) ExpectOnOpen() (int32, *fuchsiaio.NodeInfo, error) {
 func (p *ControlInterface) Sync() (int32, error) {
 	var req_ _bindings.Message
 	resp_ := &controlSyncResponse{}
-	err := ((*_bindings.ChannelProxy)(p)).Call(ControlSyncOrdinal, req_, resp_)
+	err := ((*_bindings.ChannelProxy)(p)).Call(ControlSyncOrdinal, req_, resp_, ControlSyncOrdinal, ControlSyncGenOrdinal)
 	return resp_.S, err
 }
 
@@ -432,7 +432,7 @@ func (p *ControlInterface) Sync() (int32, error) {
 func (p *ControlInterface) GetAttr() (int32, fuchsiaio.NodeAttributes, error) {
 	var req_ _bindings.Message
 	resp_ := &controlGetAttrResponse{}
-	err := ((*_bindings.ChannelProxy)(p)).Call(ControlGetAttrOrdinal, req_, resp_)
+	err := ((*_bindings.ChannelProxy)(p)).Call(ControlGetAttrOrdinal, req_, resp_, ControlGetAttrOrdinal, ControlGetAttrGenOrdinal)
 	return resp_.S, resp_.Attributes, err
 }
 
@@ -446,7 +446,7 @@ func (p *ControlInterface) SetAttr(flags uint32, attributes fuchsiaio.NodeAttrib
 		Attributes: attributes,
 	}
 	resp_ := &controlSetAttrResponse{}
-	err := ((*_bindings.ChannelProxy)(p)).Call(ControlSetAttrOrdinal, req_, resp_)
+	err := ((*_bindings.ChannelProxy)(p)).Call(ControlSetAttrOrdinal, req_, resp_, ControlSetAttrOrdinal, ControlSetAttrGenOrdinal)
 	return resp_.S, err
 }
 
@@ -459,7 +459,7 @@ func (p *ControlInterface) Ioctl(opcode uint32, maxOut uint64, handles []_zx.Han
 		In:      in,
 	}
 	resp_ := &controlIoctlResponse{}
-	err := ((*_bindings.ChannelProxy)(p)).Call(ControlIoctlOrdinal, req_, resp_)
+	err := ((*_bindings.ChannelProxy)(p)).Call(ControlIoctlOrdinal, req_, resp_, ControlIoctlOrdinal, ControlIoctlGenOrdinal)
 	return resp_.S, resp_.Handles, resp_.Out, err
 }
 
@@ -469,7 +469,7 @@ func (p *ControlInterface) Bind(addr []uint8) (int16, error) {
 		Addr: addr,
 	}
 	resp_ := &controlBindResponse{}
-	err := ((*_bindings.ChannelProxy)(p)).Call(ControlBindOrdinal, req_, resp_)
+	err := ((*_bindings.ChannelProxy)(p)).Call(ControlBindOrdinal, req_, resp_, ControlBindOrdinal, ControlBindGenOrdinal)
 	return resp_.Code, err
 }
 
@@ -479,7 +479,7 @@ func (p *ControlInterface) Connect(addr []uint8) (int16, error) {
 		Addr: addr,
 	}
 	resp_ := &controlConnectResponse{}
-	err := ((*_bindings.ChannelProxy)(p)).Call(ControlConnectOrdinal, req_, resp_)
+	err := ((*_bindings.ChannelProxy)(p)).Call(ControlConnectOrdinal, req_, resp_, ControlConnectOrdinal, ControlConnectGenOrdinal)
 	return resp_.Code, err
 }
 
@@ -490,7 +490,7 @@ func (p *ControlInterface) Listen(backlog int16) (int16, error) {
 		Backlog: backlog,
 	}
 	resp_ := &controlListenResponse{}
-	err := ((*_bindings.ChannelProxy)(p)).Call(ControlListenOrdinal, req_, resp_)
+	err := ((*_bindings.ChannelProxy)(p)).Call(ControlListenOrdinal, req_, resp_, ControlListenOrdinal, ControlListenGenOrdinal)
 	return resp_.Code, err
 }
 
@@ -500,7 +500,7 @@ func (p *ControlInterface) Accept(flags int16) (int16, ControlInterface, error) 
 		Flags: flags,
 	}
 	resp_ := &controlAcceptResponse{}
-	err := ((*_bindings.ChannelProxy)(p)).Call(ControlAcceptOrdinal, req_, resp_)
+	err := ((*_bindings.ChannelProxy)(p)).Call(ControlAcceptOrdinal, req_, resp_, ControlAcceptOrdinal, ControlAcceptGenOrdinal)
 	return resp_.Code, resp_.S, err
 }
 
@@ -508,7 +508,7 @@ func (p *ControlInterface) Accept(flags int16) (int16, ControlInterface, error) 
 func (p *ControlInterface) GetSockName() (int16, []uint8, error) {
 	var req_ _bindings.Message
 	resp_ := &controlGetSockNameResponse{}
-	err := ((*_bindings.ChannelProxy)(p)).Call(ControlGetSockNameOrdinal, req_, resp_)
+	err := ((*_bindings.ChannelProxy)(p)).Call(ControlGetSockNameOrdinal, req_, resp_, ControlGetSockNameOrdinal, ControlGetSockNameGenOrdinal)
 	return resp_.Code, resp_.Addr, err
 }
 
@@ -516,7 +516,7 @@ func (p *ControlInterface) GetSockName() (int16, []uint8, error) {
 func (p *ControlInterface) GetPeerName() (int16, []uint8, error) {
 	var req_ _bindings.Message
 	resp_ := &controlGetPeerNameResponse{}
-	err := ((*_bindings.ChannelProxy)(p)).Call(ControlGetPeerNameOrdinal, req_, resp_)
+	err := ((*_bindings.ChannelProxy)(p)).Call(ControlGetPeerNameOrdinal, req_, resp_, ControlGetPeerNameOrdinal, ControlGetPeerNameGenOrdinal)
 	return resp_.Code, resp_.Addr, err
 }
 
@@ -528,7 +528,7 @@ func (p *ControlInterface) SetSockOpt(level int16, optname int16, optval []uint8
 		Optval:  optval,
 	}
 	resp_ := &controlSetSockOptResponse{}
-	err := ((*_bindings.ChannelProxy)(p)).Call(ControlSetSockOptOrdinal, req_, resp_)
+	err := ((*_bindings.ChannelProxy)(p)).Call(ControlSetSockOptOrdinal, req_, resp_, ControlSetSockOptOrdinal, ControlSetSockOptGenOrdinal)
 	return resp_.Code, err
 }
 
@@ -539,7 +539,7 @@ func (p *ControlInterface) GetSockOpt(level int16, optname int16) (int16, []uint
 		Optname: optname,
 	}
 	resp_ := &controlGetSockOptResponse{}
-	err := ((*_bindings.ChannelProxy)(p)).Call(ControlGetSockOptOrdinal, req_, resp_)
+	err := ((*_bindings.ChannelProxy)(p)).Call(ControlGetSockOptOrdinal, req_, resp_, ControlGetSockOptOrdinal, ControlGetSockOptGenOrdinal)
 	return resp_.Code, resp_.Optval, err
 }
 
@@ -550,7 +550,7 @@ func (p *ControlInterface) IoctlPosix(req int16, in []uint8) (int16, []uint8, er
 		In:  in,
 	}
 	resp_ := &controlIoctlPosixResponse{}
-	err := ((*_bindings.ChannelProxy)(p)).Call(ControlIoctlPosixOrdinal, req_, resp_)
+	err := ((*_bindings.ChannelProxy)(p)).Call(ControlIoctlPosixOrdinal, req_, resp_, ControlIoctlPosixOrdinal, ControlIoctlPosixGenOrdinal)
 	return resp_.Code, resp_.Out, err
 }
 
@@ -872,7 +872,7 @@ func (p *ProviderInterface) Socket(domain int16, type_ int16, protocol int16) (i
 		Protocol: protocol,
 	}
 	resp_ := &providerSocketResponse{}
-	err := ((*_bindings.ChannelProxy)(p)).Call(ProviderSocketOrdinal, req_, resp_)
+	err := ((*_bindings.ChannelProxy)(p)).Call(ProviderSocketOrdinal, req_, resp_, ProviderSocketOrdinal, ProviderSocketGenOrdinal)
 	return resp_.Code, resp_.S, err
 }
 

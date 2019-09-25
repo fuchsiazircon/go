@@ -72,8 +72,18 @@ func buildTypeString(rt reflect.Type) string {
 		fallthrough
 	case reflect.Struct:
 		return rt.Name()
+	case reflect.Complex64:
+		return "[complex64]"
+	case reflect.Complex128:
+		return "[complex128]"
+	case reflect.Chan:
+		return "[chan]"
+	case reflect.Func:
+		return "[func]"
+	case reflect.UnsafePointer:
+		return "[unsafeptr]"
 	default:
-		panic("unsupported type")
+		panic("unsupported type kind " + strconv.Itoa(int(rt.Kind())))
 	}
 }
 
@@ -138,7 +148,17 @@ func buildValueString(rv reflect.Value) string {
 			itemStrs = append(itemStrs, rv.Type().Field(i).Name+": "+buildValueString(rv.Field(i)))
 		}
 		return buildTypeString(rv.Type()) + "{" + strings.Join(itemStrs, ", ") + "}"
+	case reflect.Complex64:
+		return "[complex64]"
+	case reflect.Complex128:
+		return "[complex128]"
+	case reflect.Chan:
+		return "[chan]"
+	case reflect.Func:
+		return "[func]"
+	case reflect.UnsafePointer:
+		return "[unsafeptr]"
 	default:
-		panic("unsupported type")
+		panic("unsupported value kind " + strconv.Itoa(int(rv.Kind())))
 	}
 }
