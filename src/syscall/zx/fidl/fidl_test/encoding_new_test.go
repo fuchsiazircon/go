@@ -825,7 +825,7 @@ func TestUnmarshalXunionIntoUnion(t *testing.T) {
 		t.Fatalf("error unmarshaling: %v\n", err)
 	}
 	var union XUnion1AsUnion
-	_, _, err = unmarshalWithContext(respb, nil, &union)
+	_, _, err = UnmarshalWithContext(respb, nil, &union)
 	if err != nil {
 		t.Fatalf("error marshaling: %v", err)
 	}

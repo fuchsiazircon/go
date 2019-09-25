@@ -74,7 +74,7 @@ func UnmarshalHeaderThenMessage(data []byte, handles []zx.Handle, header *Messag
 	ctx := marshalerContext{
 		decodeUnionsFromXunionBytes: shouldDecodeUnionsFromXunionBytes(data[:hnb]),
 	}
-	if _, _, err := unmarshalWithContext(ctx, data[hnb:], handles, body); err != nil {
+	if _, _, err := UnmarshalWithContext(ctx, data[hnb:], handles, body); err != nil {
 		return err
 	}
 	return nil

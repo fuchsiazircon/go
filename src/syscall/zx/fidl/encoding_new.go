@@ -88,18 +88,15 @@ func (m *lazyMarshaler) unmarshal(ctx marshalerContext, in *decoder, v reflect.V
 
 // Marshal marshals (or encodes) a message into the data and handles slices.
 func Marshal(message Message, data []byte, handles []zx.Handle) (int, int, error) {
-	return marshalWithContext(marshalerContext{}, message, data, handles)
-}
-
-func marshalWithContext(ctx marshalerContext, message Message, data []byte, handles []zx.Handle) (int, int, error) {
 	// By construction, we know that message is a pointer to a struct since
 	// we only generate pointer receiver methods for top-level messages.
 	// Should one implement the interface differently, and call into this
 	// code, it would fail in an obsure way withing relfection. Just don't do
 	// that.
 	var (
-		v = reflect.ValueOf(message).Elem()
-		m = message.Marshaler()
+		v   = reflect.ValueOf(message).Elem()
+		m   = message.Marshaler()
+		ctx = marshalerContext{}
 	)
 
 	// Now, let's get the value of s, marshal the header into a starting
@@ -115,10 +112,12 @@ func marshalWithContext(ctx marshalerContext, message Message, data []byte, hand
 // Unmarshal unmarshals (or decodes) into message using the data and handles
 // slices.
 func Unmarshal(data []byte, handles []zx.Handle, message Message) (int, int, error) {
-	return unmarshalWithContext(marshalerContext{}, data, handles, message)
+	return UnmarshalWithContext(marshalerContext{}, data, handles, message)
 }
 
-func unmarshalWithContext(ctx marshalerContext, data []byte, handles []zx.Handle, message Message) (int, int, error) {
+// UnmarshalWithConext is currently used only for transitioning from union to xunion.
+// The context, however, may be useful at a later date.
+func UnmarshalWithContext(ctx marshalerContext, data []byte, handles []zx.Handle, message Message) (int, int, error) {
 	// By construction, we know that message is a pointer to a struct since
 	// we only generate pointer receiver methods for top-level messages.
 	// Should one implement the interface differently, and call into this
