@@ -143,6 +143,16 @@ struct XUnion1Struct {
     XUnion1 xu;
 };
 
+union XUnion1AsUnion {
+    array<int8>:3 a;
+    TestSimple b;
+    float32 d;
+};
+
+struct XUnion1AsUnionStruct {
+    XUnion1AsUnion xuau;
+};
+
 struct TestXUnion1 {
     XUnion1 a;
     XUnion1? b;
@@ -269,7 +279,8 @@ struct TestFuchsiaIoWriteAtRequest {
     uint64 offset;
 };
 
-protocol EthernetDevice {};
+protocol EthernetDevice {
+};
 
 struct InterfaceConfig {
     string name;
