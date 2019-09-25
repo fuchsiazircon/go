@@ -817,6 +817,23 @@ func TestFailuresUnmarshalNoHandles(t *testing.T) {
 	}
 }
 
+func TestUnmarshalXunionIntoUnion(t *testing.T) {
+	var respb [zx.ChannelMaxMessageBytes]byte
+	var resph [zx.ChannelMaxMessageHandles]zx.Handle
+	_, _, err := Marshal(XUnion1WithD(1.2), respb[:], resph[:])
+	if err != nil {
+		t.Fatalf("error unmarshaling: %v\n", err)
+	}
+	var union XUnion1AsUnion
+	_, _, err = UnmarshalWithContext(respb, nil, &union)
+	if err != nil {
+		t.Fatalf("error marshaling: %v", err)
+	}
+	if union.D != 1.2 {
+		t.Fatalf("want %v, got %v", 1.2, union.D)
+	}
+}
+
 func benchmarkMarshal(b *testing.B, ex example) {
 	b.Run(ex.name, func(b *testing.B) {
 		b.StopTimer()
