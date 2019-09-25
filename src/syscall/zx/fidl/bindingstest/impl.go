@@ -311,6 +311,17 @@ func (msg *XUnion1Struct) Marshaler() _bindings.Marshaler {
 	return _mXUnion1Struct
 }
 
+type XUnion1AsUnionStruct struct {
+	_    struct{}       `fidl:"s,16,8" fidl2:"s,16,8"`
+	Xuau XUnion1AsUnion `fidl:"0"`
+}
+
+var _mXUnion1AsUnionStruct = _bindings.CreateLazyMarshaler(XUnion1AsUnionStruct{})
+
+func (msg *XUnion1AsUnionStruct) Marshaler() _bindings.Marshaler {
+	return _mXUnion1AsUnionStruct
+}
+
 type TestXUnion1 struct {
 	_ struct{} `fidl:"s,48,8" fidl2:"s,48,8"`
 	A XUnion1  `fidl:"0"`
@@ -527,10 +538,10 @@ const (
 
 type Union1 struct {
 	I_union1Tag `fidl:"u,16,8" fidl2:"u,16,8"`
-	A           [3]int8
-	B           TestSimple
-	C           *TestSimple
-	D           float32
+	A           [3]int8     `fidl:"1140208200" fidl2:"1140208200"`
+	B           TestSimple  `fidl:"1101191659" fidl2:"1101191659"`
+	C           *TestSimple `fidl:"310804024" fidl2:"310804024"`
+	D           float32     `fidl:"1193101976" fidl2:"1193101976"`
 }
 
 func (u *Union1) Which() I_union1Tag {
@@ -581,6 +592,59 @@ func Union1WithD(d float32) Union1 {
 	return _u
 }
 
+type I_xUnion1AsUnionTag uint32
+
+const (
+	_ I_xUnion1AsUnionTag = iota
+	XUnion1AsUnionA
+	XUnion1AsUnionB
+	XUnion1AsUnionD
+)
+
+type XUnion1AsUnion struct {
+	I_xUnion1AsUnionTag `fidl:"u,16,8" fidl2:"u,16,8"`
+	A                   [3]int8    `fidl:"1815116267" fidl2:"1815116267"`
+	B                   TestSimple `fidl:"219568201" fidl2:"219568201"`
+	D                   float32    `fidl:"1047172132" fidl2:"1047172132"`
+}
+
+func (u *XUnion1AsUnion) Which() I_xUnion1AsUnionTag {
+	return u.I_xUnion1AsUnionTag
+}
+
+func (u *XUnion1AsUnion) SetA(a [3]int8) {
+	u.I_xUnion1AsUnionTag = XUnion1AsUnionA
+	u.A = a
+}
+
+func XUnion1AsUnionWithA(a [3]int8) XUnion1AsUnion {
+	var _u XUnion1AsUnion
+	_u.SetA(a)
+	return _u
+}
+
+func (u *XUnion1AsUnion) SetB(b TestSimple) {
+	u.I_xUnion1AsUnionTag = XUnion1AsUnionB
+	u.B = b
+}
+
+func XUnion1AsUnionWithB(b TestSimple) XUnion1AsUnion {
+	var _u XUnion1AsUnion
+	_u.SetB(b)
+	return _u
+}
+
+func (u *XUnion1AsUnion) SetD(d float32) {
+	u.I_xUnion1AsUnionTag = XUnion1AsUnionD
+	u.D = d
+}
+
+func XUnion1AsUnionWithD(d float32) XUnion1AsUnion {
+	var _u XUnion1AsUnion
+	_u.SetD(d)
+	return _u
+}
+
 type I_simpleUnionTag uint32
 
 const (
@@ -594,11 +658,11 @@ const (
 
 type SimpleUnion struct {
 	I_simpleUnionTag `fidl:"u,24,8" fidl2:"u,24,8"`
-	I32              int32
-	I64              int64
-	S                Int64Struct
-	Os               *Int64Struct
-	Str              string
+	I32              int32        `fidl:"2133387115" fidl2:"2133387115"`
+	I64              int64        `fidl:"809723265" fidl2:"809723265"`
+	S                Int64Struct  `fidl:"1133668882" fidl2:"1133668882"`
+	Os               *Int64Struct `fidl:"1823223580" fidl2:"1823223580"`
+	Str              string       `fidl:"1886911784," fidl2:"1886911784,"`
 }
 
 func (u *SimpleUnion) Which() I_simpleUnionTag {
@@ -670,8 +734,8 @@ const (
 
 type IpAddressConfig struct {
 	I_ipAddressConfigTag `fidl:"u,28,4" fidl2:"u,28,4"`
-	PaddingSize24Align4  [6]uint32
-	Dhcp                 bool
+	PaddingSize24Align4  [6]uint32 `fidl:"1850696643" fidl2:"1850696643"`
+	Dhcp                 bool      `fidl:"500027731" fidl2:"500027731"`
 }
 
 func (u *IpAddressConfig) Which() I_ipAddressConfigTag {
@@ -1043,7 +1107,7 @@ func (p *Test1Interface) Echo(in *string) (*string, error) {
 		In: in,
 	}
 	resp_ := &test1EchoResponse{}
-	err := ((*_bindings.ChannelProxy)(p)).Call(Test1EchoOrdinal, req_, resp_)
+	err := ((*_bindings.ChannelProxy)(p)).Call(Test1EchoOrdinal, req_, resp_, Test1EchoOrdinal, Test1EchoGenOrdinal)
 	return resp_.Out, err
 }
 
@@ -1056,7 +1120,7 @@ func (p *Test1Interface) NoResponse() error {
 func (p *Test1Interface) EmptyResponse() error {
 	var req_ _bindings.Message
 	var resp_ _bindings.Message
-	err := ((*_bindings.ChannelProxy)(p)).Call(Test1EmptyResponseOrdinal, req_, resp_)
+	err := ((*_bindings.ChannelProxy)(p)).Call(Test1EmptyResponseOrdinal, req_, resp_, Test1EmptyResponseOrdinal, Test1EmptyResponseGenOrdinal)
 	return err
 }
 
