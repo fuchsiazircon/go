@@ -399,14 +399,14 @@ const (
 // Refer to `Node::Describe()` and `Node::OnOpen()` for usage.
 type NodeInfo struct {
 	I_nodeInfoTag `fidl:"u,32,8" fidl2:"u,32,8"`
-	Service       Service
-	File          FileObject
-	Directory     DirectoryObject
-	Pipe          Pipe
-	Vmofile       Vmofile
-	Device        Device
-	Tty           Tty
-	Socket        Socket
+	Service       Service         `fidl:"1116800047" fidl2:"1116800047"`
+	File          FileObject      `fidl:"525060263" fidl2:"525060263"`
+	Directory     DirectoryObject `fidl:"1775777620" fidl2:"1775777620"`
+	Pipe          Pipe            `fidl:"1930052674" fidl2:"1930052674"`
+	Vmofile       Vmofile         `fidl:"1455689042" fidl2:"1455689042"`
+	Device        Device          `fidl:"75663405" fidl2:"75663405"`
+	Tty           Tty             `fidl:"1991666602" fidl2:"1991666602"`
+	Socket        Socket          `fidl:"1568464479" fidl2:"1568464479"`
 }
 
 func (u *NodeInfo) Which() I_nodeInfoTag {
