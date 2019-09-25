@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "351b5167_7574e5ec",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 32184
+      },
+      "writtenOn": "2019-09-25T02:06:03Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "35b6c0a8_45ec14d5",
+      "range": {
+        "startLine": 14,
+        "startChar": 0,
+        "endLine": 14,
+        "endChar": 3
+      },
+      "revId": "ab3fd13eecdcbcd66e78f9442b05d9d52b16fe14",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "1e854744_15b1a066",
         "filename": "/COMMIT_MSG",
         "patchSetId": 1
@@ -117,6 +141,30 @@
       "revId": "ab3fd13eecdcbcd66e78f9442b05d9d52b16fe14",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1c59273d_6f66e1a4",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 32184
+      },
+      "writtenOn": "2019-09-25T02:06:03Z",
+      "side": 1,
+      "message": "Added a test. Test fails without fix. Test succeeds with fix (though to catch the racy condition I had to run the test some 10s of times).",
+      "parentUuid": "401339d5_b460ba2b",
+      "range": {
+        "startLine": 16,
+        "startChar": 1,
+        "endLine": 17,
+        "endChar": 44
+      },
+      "revId": "ab3fd13eecdcbcd66e78f9442b05d9d52b16fe14",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
     },
     {
       "key": {
