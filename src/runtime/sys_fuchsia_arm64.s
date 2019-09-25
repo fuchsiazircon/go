@@ -51,3 +51,8 @@ TEXT runtime·profiler_object_wait_one(SB),NOSPLIT,$0-28
 	BL vdso_zx_object_wait_one(SB)
 	MOVW R0, ret+24(FP)
 	RET
+
+TEXT runtime·osyield(SB),NOSPLIT,$0
+	MOVD $0, R0
+	BL vdso_zx_nanosleep(SB)
+	RET
