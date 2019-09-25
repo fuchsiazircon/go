@@ -139,6 +139,12 @@ xunion XUnion1 {
     float32 d;
 };
 
+union XUnion1AsUnion {
+    array<int8>:3 a;
+    TestSimple b;
+    float32 d;
+};
+
 struct XUnion1Struct {
     XUnion1 xu;
 };
