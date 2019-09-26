@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "986b94c9_6b68ec44",
+        "filename": "src/syscall/zx/fidl/fidl_test/bindings_test.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 255,
+      "author": {
+        "id": 30935
+      },
+      "writtenOn": "2019-09-26T16:20:48Z",
+      "side": 1,
+      "message": "now that I better understand what this test is doing, i suggest avoid these extra goroutines. the race is between the dispatcher acting on the peer closed and the call to Init. therefore, you can write:\n\nclientEnd, serverEnd, err :\u003d zx.NewChannel(0)\nif err !\u003d nil {\n  t.Fatal(err)\n}\nif err :\u003d clientEnd.Close(); err !\u003d nil {\n  t.Fatal(err)\n}\ndefer func() {\n  if err :\u003d serverEnd.Close(); err !\u003d nil {\n    t.Fatal(err)\n  }\n}()\n\ngo Serve()\nfor i :\u003d 0, i \u003c 300; i++ {\n  binding :\u003d Binding{\n    Channel: serverEnd,\n  }\n  if err :\u003d binding.Init(nil); err !\u003d nil {\n    t.Error(err)\n  }\n}\n\nYou only need one channel, and you just need to trigger the inherent race over and over. What do you think?",
+      "range": {
+        "startLine": 255,
+        "startChar": 4,
+        "endLine": 255,
+        "endChar": 9
+      },
+      "revId": "74fc909283d839fd2e43ba2a4a0fb1a3c63bf99b",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a2b80ec2_bfeb9266",
+        "filename": "src/syscall/zx/fidl/fidl_test/bindings_test.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 280,
+      "author": {
+        "id": 30935
+      },
+      "writtenOn": "2019-09-26T16:20:48Z",
+      "side": 1,
+      "message": "this can just be nil, i\u0027m pretty sure",
+      "range": {
+        "startLine": 275,
+        "startChar": 22,
+        "endLine": 280,
+        "endChar": 4
+      },
+      "revId": "74fc909283d839fd2e43ba2a4a0fb1a3c63bf99b",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    }
+  ]
+}
