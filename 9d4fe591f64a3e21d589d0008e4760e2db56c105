@@ -1,0 +1,234 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "95c0ed63_20f1be03",
+        "filename": "src/syscall/zx/fidl/fidl_test/bindings_test.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 256,
+      "author": {
+        "id": 30935
+      },
+      "writtenOn": "2019-09-26T18:10:16Z",
+      "side": 1,
+      "message": "nit: you can use `cap(channel)` instead of extracting this constant",
+      "range": {
+        "startLine": 256,
+        "startChar": 1,
+        "endLine": 256,
+        "endChar": 18
+      },
+      "revId": "9d4fe591f64a3e21d589d0008e4760e2db56c105",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d5487b20_a3f63d85",
+        "filename": "src/syscall/zx/fidl/fidl_test/bindings_test.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 257,
+      "author": {
+        "id": 30935
+      },
+      "writtenOn": "2019-09-26T18:10:16Z",
+      "side": 1,
+      "message": "call this errs so it describes the purpose rather than the type",
+      "range": {
+        "startLine": 257,
+        "startChar": 1,
+        "endLine": 257,
+        "endChar": 2
+      },
+      "revId": "9d4fe591f64a3e21d589d0008e4760e2db56c105",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9addaeb0_741bb2e5",
+        "filename": "src/syscall/zx/fidl/fidl_test/bindings_test.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 257,
+      "author": {
+        "id": 30935
+      },
+      "writtenOn": "2019-09-26T18:10:16Z",
+      "side": 1,
+      "message": "can you add a comment here about why you need a channel?",
+      "range": {
+        "startLine": 257,
+        "startChar": 0,
+        "endLine": 257,
+        "endChar": 29
+      },
+      "revId": "9d4fe591f64a3e21d589d0008e4760e2db56c105",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ae1d9c11_28bb79e0",
+        "filename": "src/syscall/zx/fidl/fidl_test/bindings_test.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 261,
+      "author": {
+        "id": 30935
+      },
+      "writtenOn": "2019-09-26T18:10:16Z",
+      "side": 1,
+      "message": "throughout: use %s for non-nil errors",
+      "range": {
+        "startLine": 261,
+        "startChar": 40,
+        "endLine": 261,
+        "endChar": 41
+      },
+      "revId": "9d4fe591f64a3e21d589d0008e4760e2db56c105",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "34b9c01a_c6010ba1",
+        "filename": "src/syscall/zx/fidl/fidl_test/bindings_test.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 262,
+      "author": {
+        "id": 30935
+      },
+      "writtenOn": "2019-09-26T18:10:16Z",
+      "side": 1,
+      "message": "there\u0027s no need to \"else if\" here - just make it a separate if",
+      "range": {
+        "startLine": 262,
+        "startChar": 2,
+        "endLine": 262,
+        "endChar": 50
+      },
+      "revId": "9d4fe591f64a3e21d589d0008e4760e2db56c105",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "28585ba7_73ccd910",
+        "filename": "src/syscall/zx/fidl/fidl_test/bindings_test.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 267,
+      "author": {
+        "id": 30935
+      },
+      "writtenOn": "2019-09-26T18:10:16Z",
+      "side": 1,
+      "message": "remove?",
+      "range": {
+        "startLine": 267,
+        "startChar": 4,
+        "endLine": 267,
+        "endChar": 15
+      },
+      "revId": "9d4fe591f64a3e21d589d0008e4760e2db56c105",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "38e8d918_888f2cd9",
+        "filename": "src/syscall/zx/fidl/fidl_test/bindings_test.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 270,
+      "author": {
+        "id": 30935
+      },
+      "writtenOn": "2019-09-26T18:10:16Z",
+      "side": 1,
+      "message": "prefer not overwriting when possible, e.g.\n\nif err :\u003d binding.Init(func(error) { c\u003c-binding.Close }); err !\u003d nil {\n  t.Fatalf(...)\n}",
+      "range": {
+        "startLine": 270,
+        "startChar": 2,
+        "endLine": 270,
+        "endChar": 34
+      },
+      "revId": "9d4fe591f64a3e21d589d0008e4760e2db56c105",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f49e9a7f_8a43e0bb",
+        "filename": "src/syscall/zx/fidl/fidl_test/bindings_test.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 276,
+      "author": {
+        "id": 30935
+      },
+      "writtenOn": "2019-09-26T18:10:16Z",
+      "side": 1,
+      "message": "avoid capitalization",
+      "range": {
+        "startLine": 276,
+        "startChar": 13,
+        "endLine": 276,
+        "endChar": 19
+      },
+      "revId": "9d4fe591f64a3e21d589d0008e4760e2db56c105",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "741c5aa2_6f75b5e8",
+        "filename": "src/syscall/zx/fidl/fidl_test/bindings_test.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 279,
+      "author": {
+        "id": 30935
+      },
+      "writtenOn": "2019-09-26T18:10:16Z",
+      "side": 1,
+      "message": "full sentences with capitalization and punctuation, please.",
+      "range": {
+        "startLine": 279,
+        "startChar": 1,
+        "endLine": 279,
+        "endChar": 51
+      },
+      "revId": "9d4fe591f64a3e21d589d0008e4760e2db56c105",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "24811813_50be1d33",
+        "filename": "src/syscall/zx/fidl/fidl_test/bindings_test.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 282,
+      "author": {
+        "id": 30935
+      },
+      "writtenOn": "2019-09-26T18:10:16Z",
+      "side": 1,
+      "message": "if err :\u003d \u003c-..; err !\u003d nil {\n...\n}",
+      "range": {
+        "startLine": 281,
+        "startChar": 0,
+        "endLine": 282,
+        "endChar": 16
+      },
+      "revId": "9d4fe591f64a3e21d589d0008e4760e2db56c105",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    }
+  ]
+}
