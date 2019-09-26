@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "11e8f3de_4247cf54",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 32184
+      },
+      "writtenOn": "2019-09-26T16:10:34Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "bf4c90d3_b4380a43",
+      "range": {
+        "startLine": 9,
+        "startChar": 0,
+        "endLine": 10,
+        "endChar": 36
+      },
+      "revId": "ab3fd13eecdcbcd66e78f9442b05d9d52b16fe14",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "35b6c0a8_45ec14d5",
         "filename": "/COMMIT_MSG",
         "patchSetId": 1
@@ -227,6 +251,30 @@
       "side": 1,
       "message": "Ah, I misunderstood - this is an expected panic.\n\nThat said, I think you can simplify your test by avoiding fidl.Serve and all the rest of that machinery - just race Init against Close.",
       "parentUuid": "4c445e62_d65ea791",
+      "range": {
+        "startLine": 16,
+        "startChar": 1,
+        "endLine": 17,
+        "endChar": 44
+      },
+      "revId": "ab3fd13eecdcbcd66e78f9442b05d9d52b16fe14",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "09acebe9_69ac57fa",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 32184
+      },
+      "writtenOn": "2019-09-26T16:10:34Z",
+      "side": 1,
+      "message": "I don\u0027t think I can just race Init against Close here. Calling close before Init will always be incorrect.\nThe real root of the problem is if the dispatcher fires and calls the callback BEFORE Init has stored the watcher identifier in b.id.\nAnd to actually have the dispatcher run, I need to call fidl.Serve",
+      "parentUuid": "0a290a9b_6e0db40c",
       "range": {
         "startLine": 16,
         "startChar": 1,
