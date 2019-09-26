@@ -215,6 +215,30 @@
     },
     {
       "key": {
+        "uuid": "0a290a9b_6e0db40c",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 30935
+      },
+      "writtenOn": "2019-09-26T15:01:50Z",
+      "side": 1,
+      "message": "Ah, I misunderstood - this is an expected panic.\n\nThat said, I think you can simplify your test by avoiding fidl.Serve and all the rest of that machinery - just race Init against Close.",
+      "parentUuid": "4c445e62_d65ea791",
+      "range": {
+        "startLine": 16,
+        "startChar": 1,
+        "endLine": 17,
+        "endChar": 44
+      },
+      "revId": "ab3fd13eecdcbcd66e78f9442b05d9d52b16fe14",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "65f5c6b7_c1adfea6",
         "filename": "src/syscall/zx/fidl/bindings.go",
         "patchSetId": 1
