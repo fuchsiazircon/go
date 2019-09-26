@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "e4aa367b_64b9a88f",
+        "filename": "src/syscall/zx/fidl/fidl_test/bindings_test.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 255,
+      "author": {
+        "id": 32184
+      },
+      "writtenOn": "2019-09-26T17:13:27Z",
+      "side": 1,
+      "message": "Simplified to not using goroutines.\nI can\u0027t use the same channel, because when I call `Close()` the channel is closed locally so I can\u0027t reuse it.\nPTAL, It does look nicer now.",
+      "parentUuid": "986b94c9_6b68ec44",
+      "range": {
+        "startLine": 255,
+        "startChar": 4,
+        "endLine": 255,
+        "endChar": 9
+      },
+      "revId": "74fc909283d839fd2e43ba2a4a0fb1a3c63bf99b",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "a2b80ec2_bfeb9266",
         "filename": "src/syscall/zx/fidl/fidl_test/bindings_test.go",
         "patchSetId": 3
@@ -45,6 +69,30 @@
       "revId": "74fc909283d839fd2e43ba2a4a0fb1a3c63bf99b",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0220b996_e9727817",
+        "filename": "src/syscall/zx/fidl/fidl_test/bindings_test.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 280,
+      "author": {
+        "id": 32184
+      },
+      "writtenOn": "2019-09-26T17:13:27Z",
+      "side": 1,
+      "message": "It can\u0027t, close() is just called when Close() is called within the callback.",
+      "parentUuid": "a2b80ec2_bfeb9266",
+      "range": {
+        "startLine": 275,
+        "startChar": 22,
+        "endLine": 280,
+        "endChar": 4
+      },
+      "revId": "74fc909283d839fd2e43ba2a4a0fb1a3c63bf99b",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
     }
   ]
 }

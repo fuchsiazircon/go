@@ -287,6 +287,30 @@
     },
     {
       "key": {
+        "uuid": "ae9c426b_14dc03fc",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 32184
+      },
+      "writtenOn": "2019-09-26T17:13:27Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "09acebe9_69ac57fa",
+      "range": {
+        "startLine": 16,
+        "startChar": 1,
+        "endLine": 17,
+        "endChar": 44
+      },
+      "revId": "ab3fd13eecdcbcd66e78f9442b05d9d52b16fe14",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "65f5c6b7_c1adfea6",
         "filename": "src/syscall/zx/fidl/bindings.go",
         "patchSetId": 1
@@ -379,6 +403,30 @@
       "revId": "ab3fd13eecdcbcd66e78f9442b05d9d52b16fe14",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "08f6a742_47f21bba",
+        "filename": "src/syscall/zx/fidl/bindings.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 115,
+      "author": {
+        "id": 32184
+      },
+      "writtenOn": "2019-09-26T17:13:27Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "335df41d_61f92db4",
+      "range": {
+        "startLine": 114,
+        "startChar": 0,
+        "endLine": 115,
+        "endChar": 78
+      },
+      "revId": "ab3fd13eecdcbcd66e78f9442b05d9d52b16fe14",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
     }
   ]
 }
