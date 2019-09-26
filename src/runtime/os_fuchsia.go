@@ -13,67 +13,6 @@ const nsecInf = int64(0x7FFFFFFFFFFFFFFF)
 
 func osyield()
 
-//go:linkname cputicks syscall/zx.Sys_ticks_get
-func cputicks() int64
-
-//go:linkname sys_cprng_draw syscall/zx.Sys_cprng_draw
-//go:noescape
-func sys_cprng_draw(buffer unsafe.Pointer, size uint)
-
-//go:linkname sys_system_get_num_cpus syscall/zx.Sys_system_get_num_cpus
-func sys_system_get_num_cpus() uint32
-
-//go:linkname sys_deadline_after syscall/zx.Sys_deadline_after
-func sys_deadline_after(ns int64) int64
-
-//go:linkname sys_futex_wait syscall/zx.Sys_futex_wait
-//go:noescape
-func sys_futex_wait(v *int32, cv int32, newOwner uint32, deadline int64) int32
-
-//go:linkname sys_futex_wake syscall/zx.Sys_futex_wake
-//go:noescape
-func sys_futex_wake(v *int32, count uint32) int32
-
-//go:linkname sys_thread_create syscall/zx.Sys_thread_create
-//go:noescape
-func sys_thread_create(p uint32, name *byte, nlen uint, opts int, out *uint32) int32
-
-//go:linkname sys_thread_start syscall/zx.Sys_thread_start
-//go:noescape
-func sys_thread_start(h uint32, pc unsafe.Pointer, stk unsafe.Pointer, mp uintptr, arg2 uintptr) int32
-
-//go:linkname sys_clock_get_monotonic syscall/zx.Sys_clock_get_monotonic
-func sys_clock_get_monotonic() int64
-
-//go:linkname sys_clock_get syscall/zx.Sys_clock_get
-//go:noescape
-func sys_clock_get(clock_id uint32, out *int64) int32
-
-//go:linkname sys_debuglog_create syscall/zx.Sys_debuglog_create
-//go:noescape
-func sys_debuglog_create(resource uint32, options uint32, out *uint32) int32
-
-//go:linkname sys_debuglog_write syscall/zx.Sys_debuglog_write
-func sys_debuglog_write(handle uint32, options uint32, buffer unsafe.Pointer, buffer_size uint) int32
-
-//go:linkname sys_nanosleep syscall/zx.Sys_nanosleep
-func sys_nanosleep(deadline int64) int32
-
-//go:linkname sys_process_exit syscall/zx.Sys_process_exit
-func sys_process_exit(retcode int64)
-
-//go:linkname zx_set_stdio_handle syscall/zx.set_stdio_handle
-func zx_set_stdio_handle(n int, h uint32, t uint32)
-
-//go:linkname zx_set_proc_handle syscall/zx.set_proc_handle
-func zx_set_proc_handle(h uint32)
-
-//go:linkname zx_set_vmar_root syscall/zx.set_vmar_root
-func zx_set_vmar_root(h uint32)
-
-//go:linkname zx_set_namespace syscall/zx.set_namespace
-func zx_set_namespace(m map[string]uint32)
-
 type mOS struct{}
 
 type sigset struct{}
@@ -442,7 +381,7 @@ func profilem(mp *m, thread uint32) {
 	var info zxInfoThread
 	var actualSize uint64
 	var availSize uint64
-	if status := vdsoCall_zx_object_get_info(thread, ZX_INFO_THREAD, unsafe.Pointer(&info), uint(unsafe.Sizeof(info)), unsafe.Pointer(&actualSize), unsafe.Pointer(&availSize)); status != ZX_OK {
+	if status := sys_object_get_info(thread, ZX_INFO_THREAD, unsafe.Pointer(&info), uint(unsafe.Sizeof(info)), unsafe.Pointer(&actualSize), unsafe.Pointer(&availSize)); status != ZX_OK {
 		return
 	}
 	if info.state == ZX_THREAD_STATE_NEW {
@@ -460,7 +399,7 @@ func profilem(mp *m, thread uint32) {
 	}
 
 	var r generalRegs
-	if status := vdsoCall_zx_thread_read_state(thread, ZX_THREAD_STATE_GENERAL_REGS, unsafe.Pointer(&r), uint(unsafe.Sizeof(r))); status != ZX_OK {
+	if status := sys_thread_read_state(thread, ZX_THREAD_STATE_GENERAL_REGS, unsafe.Pointer(&r), uint(unsafe.Sizeof(r))); status != ZX_OK {
 		return
 	}
 
@@ -496,15 +435,15 @@ func profileLoop() {
 			}
 
 			var token uint32
-			if status := vdsoCall_zx_task_suspend_token(thread, unsafe.Pointer(&token)); status == ZX_OK {
+			if status := sys_task_suspend_token(thread, unsafe.Pointer(&token)); status == ZX_OK {
 				profilem(mp, thread)
 			}
-			vdsoCall_zx_handle_close(token)
+			sys_handle_close(token)
 
 		}
 
-		due := vdsoCall_zx_deadline_after(profHz)
-		if status := vdsoCall_zx_timer_set(profTimer, due, ZX_TIMER_SLACK_EARLY); status != ZX_OK {
+		due := sys_deadline_after(profHz)
+		if status := sys_timer_set(profTimer, due, ZX_TIMER_SLACK_EARLY); status != ZX_OK {
 			// TODO: what do?
 			return
 		}
@@ -519,7 +458,7 @@ func setProcessCPUProfiler(hz int32) {
 	// prof.signalLock in proc.go and is thus safe to assume the profiler's
 	// timer is created atomically.
 	if profTimer == ZX_HANDLE_INVALID {
-		if status := vdsoCall_zx_timer_create(ZX_TIMER_SLACK_EARLY, ZX_CLOCK_MONOTONIC, unsafe.Pointer(&profTimer)); status != ZX_OK {
+		if status := sys_timer_create(ZX_TIMER_SLACK_EARLY, ZX_CLOCK_MONOTONIC, unsafe.Pointer(&profTimer)); status != ZX_OK {
 			// TODO: what do?
 			return
 		}
@@ -546,13 +485,13 @@ func setThreadCPUProfiler(hz int32) {
 		}
 
 		profHz = ns
-		due := vdsoCall_zx_deadline_after(ns)
-		if status := vdsoCall_zx_timer_set(profTimer, due, ZX_TIMER_SLACK_EARLY); status != ZX_OK {
+		due := sys_deadline_after(ns)
+		if status := sys_timer_set(profTimer, due, ZX_TIMER_SLACK_EARLY); status != ZX_OK {
 			// TODO: what do?
 			return
 		}
 	} else {
-		if status := vdsoCall_zx_timer_cancel(profTimer); status != ZX_OK {
+		if status := sys_timer_cancel(profTimer); status != ZX_OK {
 			return
 		}
 	}
