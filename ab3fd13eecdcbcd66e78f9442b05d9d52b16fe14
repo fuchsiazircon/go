@@ -2,6 +2,29 @@
   "comments": [
     {
       "key": {
+        "uuid": "bf4c90d3_b4380a43",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 30935
+      },
+      "writtenOn": "2019-09-26T15:00:07Z",
+      "side": 1,
+      "message": "the race condition is really between Init and Close, right? let\u0027s be a little more rigorous in explaining what was going on here.",
+      "range": {
+        "startLine": 9,
+        "startChar": 0,
+        "endLine": 10,
+        "endChar": 36
+      },
+      "revId": "ab3fd13eecdcbcd66e78f9442b05d9d52b16fe14",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "35b6c0a8_45ec14d5",
         "filename": "/COMMIT_MSG",
         "patchSetId": 1
@@ -165,6 +188,30 @@
       "revId": "ab3fd13eecdcbcd66e78f9442b05d9d52b16fe14",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "4c445e62_d65ea791",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 30935
+      },
+      "writtenOn": "2019-09-26T15:00:07Z",
+      "side": 1,
+      "message": "here\u0027s a test that fails with and without this change:\n\nfunc TestInitRace(t *testing.T) {\n\tvar binding Binding\n\tif err :\u003d binding.Close(); err !\u003d nil {\n\t\tt.Fatal(err)\n\t}\n}\n\nwe should probably fix that too",
+      "parentUuid": "1c59273d_6f66e1a4",
+      "range": {
+        "startLine": 16,
+        "startChar": 1,
+        "endLine": 17,
+        "endChar": 44
+      },
+      "revId": "ab3fd13eecdcbcd66e78f9442b05d9d52b16fe14",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
     },
     {
       "key": {
