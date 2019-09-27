@@ -49,6 +49,30 @@
     },
     {
       "key": {
+        "uuid": "eaf77c1b_340e5c2d",
+        "filename": "src/syscall/zx/fidl/fidl_test/bindings_test.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 255,
+      "author": {
+        "id": 32184
+      },
+      "writtenOn": "2019-09-27T19:35:08Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e4aa367b_64b9a88f",
+      "range": {
+        "startLine": 255,
+        "startChar": 4,
+        "endLine": 255,
+        "endChar": 9
+      },
+      "revId": "74fc909283d839fd2e43ba2a4a0fb1a3c63bf99b",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "a2b80ec2_bfeb9266",
         "filename": "src/syscall/zx/fidl/fidl_test/bindings_test.go",
         "patchSetId": 3
