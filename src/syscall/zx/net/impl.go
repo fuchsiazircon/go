@@ -17,27 +17,44 @@ import (
 )
 
 const (
-	ControlCloneOrdinal       uint64 = 0x17fe6a4c00000000
-	ControlCloseOrdinal       uint64 = 0x52b9568700000000
-	ControlDescribeOrdinal    uint64 = 0x1f62df5e00000000
-	ControlOnOpenOrdinal      uint64 = 0x4700a7bd00000000
-	ControlSyncOrdinal        uint64 = 0x62423faa00000000
-	ControlGetAttrOrdinal     uint64 = 0x4585e7c800000000
-	ControlSetAttrOrdinal     uint64 = 0xbd5559a00000000
-	ControlIoctlOrdinal       uint64 = 0x35f3aca700000000
-	ControlBindOrdinal        uint64 = 0x147441ed00000000
-	ControlConnectOrdinal     uint64 = 0x237ed33800000000
-	ControlListenOrdinal      uint64 = 0x2e63628600000000
-	ControlAcceptOrdinal      uint64 = 0x11ed297300000000
-	ControlGetSockNameOrdinal uint64 = 0x63c1368200000000
-	ControlGetPeerNameOrdinal uint64 = 0x58787bb600000000
-	ControlSetSockOptOrdinal  uint64 = 0x4ba217a700000000
-	ControlGetSockOptOrdinal  uint64 = 0x3685367800000000
-	ControlIoctlPosixOrdinal  uint64 = 0x50a8f69d00000000
+	ControlCloneOrdinal          uint64 = 0x17fe6a4c00000000
+	ControlCloneGenOrdinal       uint64 = 0x5a61678f293ce16f
+	ControlCloseOrdinal          uint64 = 0x52b9568700000000
+	ControlCloseGenOrdinal       uint64 = 0x5309c5bd1c33dc44
+	ControlDescribeOrdinal       uint64 = 0x1f62df5e00000000
+	ControlDescribeGenOrdinal    uint64 = 0xffcec215078dea0
+	ControlOnOpenOrdinal         uint64 = 0x4700a7bd00000000
+	ControlOnOpenGenOrdinal      uint64 = 0x7fc7bbb1dbfd1972
+	ControlSyncOrdinal           uint64 = 0x62423faa00000000
+	ControlSyncGenOrdinal        uint64 = 0x189d88326c18b519
+	ControlGetAttrOrdinal        uint64 = 0x4585e7c800000000
+	ControlGetAttrGenOrdinal     uint64 = 0x78985e216314dafd
+	ControlSetAttrOrdinal        uint64 = 0xbd5559a00000000
+	ControlSetAttrGenOrdinal     uint64 = 0x4186c0f40d938f46
+	ControlIoctlOrdinal          uint64 = 0x35f3aca700000000
+	ControlIoctlGenOrdinal       uint64 = 0x45afae358dcb5b88
+	ControlBindOrdinal           uint64 = 0x147441ed00000000
+	ControlBindGenOrdinal        uint64 = 0x369838aa5347aa8f
+	ControlConnectOrdinal        uint64 = 0x237ed33800000000
+	ControlConnectGenOrdinal     uint64 = 0x1138f666cb3655b1
+	ControlListenOrdinal         uint64 = 0x2e63628600000000
+	ControlListenGenOrdinal      uint64 = 0xa860257383d5651
+	ControlAcceptOrdinal         uint64 = 0x11ed297300000000
+	ControlAcceptGenOrdinal      uint64 = 0x17921a9ebebb7ba0
+	ControlGetSockNameOrdinal    uint64 = 0x63c1368200000000
+	ControlGetSockNameGenOrdinal uint64 = 0x6f68e0f0d72c2d1d
+	ControlGetPeerNameOrdinal    uint64 = 0x58787bb600000000
+	ControlGetPeerNameGenOrdinal uint64 = 0x555a019c03d9820d
+	ControlSetSockOptOrdinal     uint64 = 0x4ba217a700000000
+	ControlSetSockOptGenOrdinal  uint64 = 0x24e784a5e281b466
+	ControlGetSockOptOrdinal     uint64 = 0x3685367800000000
+	ControlGetSockOptGenOrdinal  uint64 = 0x66298180e94aa6b4
+	ControlIoctlPosixOrdinal     uint64 = 0x50a8f69d00000000
+	ControlIoctlPosixGenOrdinal  uint64 = 0x47466fcb0021432d
 )
 
 type controlCloneRequest struct {
-	_      struct{} `fidl2:"s,8,0"`
+	_      struct{} `fidl:"s,8,0" fidl2:"s,8,0"`
 	Flags  uint32
 	Object fuchsiaio.NodeInterfaceRequest `fidl:"0" fidl2:"0"`
 }
@@ -49,7 +66,7 @@ func (msg *controlCloneRequest) Marshaler() _bindings.Marshaler {
 }
 
 type controlCloseResponse struct {
-	_ struct{} `fidl2:"s,8,0"`
+	_ struct{} `fidl:"s,8,0" fidl2:"s,8,0"`
 	S int32
 }
 
@@ -60,7 +77,7 @@ func (msg *controlCloseResponse) Marshaler() _bindings.Marshaler {
 }
 
 type controlDescribeResponse struct {
-	_    struct{} `fidl2:"s,32,0"`
+	_    struct{} `fidl:"s,32,0" fidl2:"s,32,0"`
 	Info fuchsiaio.NodeInfo
 }
 
@@ -71,7 +88,7 @@ func (msg *controlDescribeResponse) Marshaler() _bindings.Marshaler {
 }
 
 type controlOnOpenResponse struct {
-	_    struct{} `fidl2:"s,16,0"`
+	_    struct{} `fidl:"s,16,0" fidl2:"s,16,0"`
 	S    int32
 	Info *fuchsiaio.NodeInfo
 }
@@ -83,7 +100,7 @@ func (msg *controlOnOpenResponse) Marshaler() _bindings.Marshaler {
 }
 
 type controlSyncResponse struct {
-	_ struct{} `fidl2:"s,8,0"`
+	_ struct{} `fidl:"s,8,0" fidl2:"s,8,0"`
 	S int32
 }
 
@@ -94,7 +111,7 @@ func (msg *controlSyncResponse) Marshaler() _bindings.Marshaler {
 }
 
 type controlGetAttrResponse struct {
-	_          struct{} `fidl2:"s,64,0"`
+	_          struct{} `fidl:"s,64,0" fidl2:"s,64,0"`
 	S          int32
 	Attributes fuchsiaio.NodeAttributes
 }
@@ -106,7 +123,7 @@ func (msg *controlGetAttrResponse) Marshaler() _bindings.Marshaler {
 }
 
 type controlSetAttrRequest struct {
-	_          struct{} `fidl2:"s,64,0"`
+	_          struct{} `fidl:"s,64,0" fidl2:"s,64,0"`
 	Flags      uint32
 	Attributes fuchsiaio.NodeAttributes
 }
@@ -118,7 +135,7 @@ func (msg *controlSetAttrRequest) Marshaler() _bindings.Marshaler {
 }
 
 type controlSetAttrResponse struct {
-	_ struct{} `fidl2:"s,8,0"`
+	_ struct{} `fidl:"s,8,0" fidl2:"s,8,0"`
 	S int32
 }
 
@@ -129,7 +146,7 @@ func (msg *controlSetAttrResponse) Marshaler() _bindings.Marshaler {
 }
 
 type controlIoctlRequest struct {
-	_       struct{} `fidl2:"s,48,0"`
+	_       struct{} `fidl:"s,48,0" fidl2:"s,48,0"`
 	Opcode  uint32
 	MaxOut  uint64
 	Handles []_zx.Handle `fidl:"2,0" fidl2:"2,0"`
@@ -143,7 +160,7 @@ func (msg *controlIoctlRequest) Marshaler() _bindings.Marshaler {
 }
 
 type controlIoctlResponse struct {
-	_       struct{} `fidl2:"s,40,0"`
+	_       struct{} `fidl:"s,40,0" fidl2:"s,40,0"`
 	S       int32
 	Handles []_zx.Handle `fidl:"2,0" fidl2:"2,0"`
 	Out     []uint8      `fidl:"8192" fidl2:"8192"`
@@ -156,7 +173,7 @@ func (msg *controlIoctlResponse) Marshaler() _bindings.Marshaler {
 }
 
 type controlBindRequest struct {
-	_    struct{} `fidl2:"s,16,0"`
+	_    struct{} `fidl:"s,16,0" fidl2:"s,16,0"`
 	Addr []uint8
 }
 
@@ -167,7 +184,7 @@ func (msg *controlBindRequest) Marshaler() _bindings.Marshaler {
 }
 
 type controlBindResponse struct {
-	_    struct{} `fidl2:"s,8,0"`
+	_    struct{} `fidl:"s,8,0" fidl2:"s,8,0"`
 	Code int16
 }
 
@@ -178,7 +195,7 @@ func (msg *controlBindResponse) Marshaler() _bindings.Marshaler {
 }
 
 type controlConnectRequest struct {
-	_    struct{} `fidl2:"s,16,0"`
+	_    struct{} `fidl:"s,16,0" fidl2:"s,16,0"`
 	Addr []uint8
 }
 
@@ -189,7 +206,7 @@ func (msg *controlConnectRequest) Marshaler() _bindings.Marshaler {
 }
 
 type controlConnectResponse struct {
-	_    struct{} `fidl2:"s,8,0"`
+	_    struct{} `fidl:"s,8,0" fidl2:"s,8,0"`
 	Code int16
 }
 
@@ -200,7 +217,7 @@ func (msg *controlConnectResponse) Marshaler() _bindings.Marshaler {
 }
 
 type controlListenRequest struct {
-	_       struct{} `fidl2:"s,8,0"`
+	_       struct{} `fidl:"s,8,0" fidl2:"s,8,0"`
 	Backlog int16
 }
 
@@ -211,7 +228,7 @@ func (msg *controlListenRequest) Marshaler() _bindings.Marshaler {
 }
 
 type controlListenResponse struct {
-	_    struct{} `fidl2:"s,8,0"`
+	_    struct{} `fidl:"s,8,0" fidl2:"s,8,0"`
 	Code int16
 }
 
@@ -222,7 +239,7 @@ func (msg *controlListenResponse) Marshaler() _bindings.Marshaler {
 }
 
 type controlAcceptRequest struct {
-	_     struct{} `fidl2:"s,8,0"`
+	_     struct{} `fidl:"s,8,0" fidl2:"s,8,0"`
 	Flags int16
 }
 
@@ -233,7 +250,7 @@ func (msg *controlAcceptRequest) Marshaler() _bindings.Marshaler {
 }
 
 type controlAcceptResponse struct {
-	_    struct{} `fidl2:"s,8,0"`
+	_    struct{} `fidl:"s,8,0" fidl2:"s,8,0"`
 	Code int16
 	S    ControlInterface
 }
@@ -245,7 +262,7 @@ func (msg *controlAcceptResponse) Marshaler() _bindings.Marshaler {
 }
 
 type controlGetSockNameResponse struct {
-	_    struct{} `fidl2:"s,24,0"`
+	_    struct{} `fidl:"s,24,0" fidl2:"s,24,0"`
 	Code int16
 	Addr []uint8
 }
@@ -257,7 +274,7 @@ func (msg *controlGetSockNameResponse) Marshaler() _bindings.Marshaler {
 }
 
 type controlGetPeerNameResponse struct {
-	_    struct{} `fidl2:"s,24,0"`
+	_    struct{} `fidl:"s,24,0" fidl2:"s,24,0"`
 	Code int16
 	Addr []uint8
 }
@@ -269,7 +286,7 @@ func (msg *controlGetPeerNameResponse) Marshaler() _bindings.Marshaler {
 }
 
 type controlSetSockOptRequest struct {
-	_       struct{} `fidl2:"s,24,0"`
+	_       struct{} `fidl:"s,24,0" fidl2:"s,24,0"`
 	Level   int16
 	Optname int16
 	Optval  []uint8
@@ -282,7 +299,7 @@ func (msg *controlSetSockOptRequest) Marshaler() _bindings.Marshaler {
 }
 
 type controlSetSockOptResponse struct {
-	_    struct{} `fidl2:"s,8,0"`
+	_    struct{} `fidl:"s,8,0" fidl2:"s,8,0"`
 	Code int16
 }
 
@@ -293,7 +310,7 @@ func (msg *controlSetSockOptResponse) Marshaler() _bindings.Marshaler {
 }
 
 type controlGetSockOptRequest struct {
-	_       struct{} `fidl2:"s,8,0"`
+	_       struct{} `fidl:"s,8,0" fidl2:"s,8,0"`
 	Level   int16
 	Optname int16
 }
@@ -305,7 +322,7 @@ func (msg *controlGetSockOptRequest) Marshaler() _bindings.Marshaler {
 }
 
 type controlGetSockOptResponse struct {
-	_      struct{} `fidl2:"s,24,0"`
+	_      struct{} `fidl:"s,24,0" fidl2:"s,24,0"`
 	Code   int16
 	Optval []uint8
 }
@@ -317,7 +334,7 @@ func (msg *controlGetSockOptResponse) Marshaler() _bindings.Marshaler {
 }
 
 type controlIoctlPosixRequest struct {
-	_   struct{} `fidl2:"s,24,0"`
+	_   struct{} `fidl:"s,24,0" fidl2:"s,24,0"`
 	Req int16
 	In  []uint8
 }
@@ -329,7 +346,7 @@ func (msg *controlIoctlPosixRequest) Marshaler() _bindings.Marshaler {
 }
 
 type controlIoctlPosixResponse struct {
-	_    struct{} `fidl2:"s,24,0"`
+	_    struct{} `fidl:"s,24,0" fidl2:"s,24,0"`
 	Code int16
 	Out  []uint8
 }
@@ -395,7 +412,7 @@ func (p *ControlInterface) Describe() (fuchsiaio.NodeInfo, error) {
 // (the same as would be returned by `Describe`).
 func (p *ControlInterface) ExpectOnOpen() (int32, *fuchsiaio.NodeInfo, error) {
 	resp_ := &controlOnOpenResponse{}
-	err := ((*_bindings.ChannelProxy)(p)).Recv(ControlOnOpenOrdinal, resp_)
+	err := ((*_bindings.ChannelProxy)(p)).Recv(ControlOnOpenOrdinal, resp_, ControlOnOpenGenOrdinal)
 	return resp_.S, resp_.Info, err
 }
 
@@ -630,6 +647,8 @@ type ControlStub struct {
 func (s_ *ControlStub) DispatchImpl(ordinal_ uint64, data_ []byte, handles_ []_zx.Handle) (_bindings.Message, bool, error) {
 	switch ordinal_ {
 	case ControlCloneOrdinal:
+		fallthrough
+	case ControlCloneGenOrdinal:
 		in_ := controlCloneRequest{}
 		if _, _, err_ := _bindings.Unmarshal(data_, handles_, &in_); err_ != nil {
 			return nil, false, err_
@@ -637,27 +656,37 @@ func (s_ *ControlStub) DispatchImpl(ordinal_ uint64, data_ []byte, handles_ []_z
 		err_ := s_.Impl.Clone(in_.Flags, in_.Object)
 		return nil, false, err_
 	case ControlCloseOrdinal:
+		fallthrough
+	case ControlCloseGenOrdinal:
 		s, err_ := s_.Impl.Close()
 		out_ := controlCloseResponse{}
 		out_.S = s
 		return &out_, true, err_
 	case ControlDescribeOrdinal:
+		fallthrough
+	case ControlDescribeGenOrdinal:
 		info, err_ := s_.Impl.Describe()
 		out_ := controlDescribeResponse{}
 		out_.Info = info
 		return &out_, true, err_
 	case ControlSyncOrdinal:
+		fallthrough
+	case ControlSyncGenOrdinal:
 		s, err_ := s_.Impl.Sync()
 		out_ := controlSyncResponse{}
 		out_.S = s
 		return &out_, true, err_
 	case ControlGetAttrOrdinal:
+		fallthrough
+	case ControlGetAttrGenOrdinal:
 		s, attributes, err_ := s_.Impl.GetAttr()
 		out_ := controlGetAttrResponse{}
 		out_.S = s
 		out_.Attributes = attributes
 		return &out_, true, err_
 	case ControlSetAttrOrdinal:
+		fallthrough
+	case ControlSetAttrGenOrdinal:
 		in_ := controlSetAttrRequest{}
 		if _, _, err_ := _bindings.Unmarshal(data_, handles_, &in_); err_ != nil {
 			return nil, false, err_
@@ -667,6 +696,8 @@ func (s_ *ControlStub) DispatchImpl(ordinal_ uint64, data_ []byte, handles_ []_z
 		out_.S = s
 		return &out_, true, err_
 	case ControlIoctlOrdinal:
+		fallthrough
+	case ControlIoctlGenOrdinal:
 		in_ := controlIoctlRequest{}
 		if _, _, err_ := _bindings.Unmarshal(data_, handles_, &in_); err_ != nil {
 			return nil, false, err_
@@ -678,6 +709,8 @@ func (s_ *ControlStub) DispatchImpl(ordinal_ uint64, data_ []byte, handles_ []_z
 		out_.Out = out
 		return &out_, true, err_
 	case ControlBindOrdinal:
+		fallthrough
+	case ControlBindGenOrdinal:
 		in_ := controlBindRequest{}
 		if _, _, err_ := _bindings.Unmarshal(data_, handles_, &in_); err_ != nil {
 			return nil, false, err_
@@ -687,6 +720,8 @@ func (s_ *ControlStub) DispatchImpl(ordinal_ uint64, data_ []byte, handles_ []_z
 		out_.Code = code
 		return &out_, true, err_
 	case ControlConnectOrdinal:
+		fallthrough
+	case ControlConnectGenOrdinal:
 		in_ := controlConnectRequest{}
 		if _, _, err_ := _bindings.Unmarshal(data_, handles_, &in_); err_ != nil {
 			return nil, false, err_
@@ -696,6 +731,8 @@ func (s_ *ControlStub) DispatchImpl(ordinal_ uint64, data_ []byte, handles_ []_z
 		out_.Code = code
 		return &out_, true, err_
 	case ControlListenOrdinal:
+		fallthrough
+	case ControlListenGenOrdinal:
 		in_ := controlListenRequest{}
 		if _, _, err_ := _bindings.Unmarshal(data_, handles_, &in_); err_ != nil {
 			return nil, false, err_
@@ -705,6 +742,8 @@ func (s_ *ControlStub) DispatchImpl(ordinal_ uint64, data_ []byte, handles_ []_z
 		out_.Code = code
 		return &out_, true, err_
 	case ControlAcceptOrdinal:
+		fallthrough
+	case ControlAcceptGenOrdinal:
 		in_ := controlAcceptRequest{}
 		if _, _, err_ := _bindings.Unmarshal(data_, handles_, &in_); err_ != nil {
 			return nil, false, err_
@@ -715,18 +754,24 @@ func (s_ *ControlStub) DispatchImpl(ordinal_ uint64, data_ []byte, handles_ []_z
 		out_.S = s
 		return &out_, true, err_
 	case ControlGetSockNameOrdinal:
+		fallthrough
+	case ControlGetSockNameGenOrdinal:
 		code, addr, err_ := s_.Impl.GetSockName()
 		out_ := controlGetSockNameResponse{}
 		out_.Code = code
 		out_.Addr = addr
 		return &out_, true, err_
 	case ControlGetPeerNameOrdinal:
+		fallthrough
+	case ControlGetPeerNameGenOrdinal:
 		code, addr, err_ := s_.Impl.GetPeerName()
 		out_ := controlGetPeerNameResponse{}
 		out_.Code = code
 		out_.Addr = addr
 		return &out_, true, err_
 	case ControlSetSockOptOrdinal:
+		fallthrough
+	case ControlSetSockOptGenOrdinal:
 		in_ := controlSetSockOptRequest{}
 		if _, _, err_ := _bindings.Unmarshal(data_, handles_, &in_); err_ != nil {
 			return nil, false, err_
@@ -736,6 +781,8 @@ func (s_ *ControlStub) DispatchImpl(ordinal_ uint64, data_ []byte, handles_ []_z
 		out_.Code = code
 		return &out_, true, err_
 	case ControlGetSockOptOrdinal:
+		fallthrough
+	case ControlGetSockOptGenOrdinal:
 		in_ := controlGetSockOptRequest{}
 		if _, _, err_ := _bindings.Unmarshal(data_, handles_, &in_); err_ != nil {
 			return nil, false, err_
@@ -746,6 +793,8 @@ func (s_ *ControlStub) DispatchImpl(ordinal_ uint64, data_ []byte, handles_ []_z
 		out_.Optval = optval
 		return &out_, true, err_
 	case ControlIoctlPosixOrdinal:
+		fallthrough
+	case ControlIoctlPosixGenOrdinal:
 		in_ := controlIoctlPosixRequest{}
 		if _, _, err_ := _bindings.Unmarshal(data_, handles_, &in_); err_ != nil {
 			return nil, false, err_
@@ -783,11 +832,12 @@ func (p *ControlEventProxy) OnOpen(s int32, info *fuchsiaio.NodeInfo) error {
 }
 
 const (
-	ProviderSocketOrdinal uint64 = 0x4d07378200000000
+	ProviderSocketOrdinal    uint64 = 0x4d07378200000000
+	ProviderSocketGenOrdinal uint64 = 0x3c53fd7d5afacab8
 )
 
 type providerSocketRequest struct {
-	_        struct{} `fidl2:"s,8,0"`
+	_        struct{} `fidl:"s,8,0" fidl2:"s,8,0"`
 	Domain   int16
 	Type     int16
 	Protocol int16
@@ -800,7 +850,7 @@ func (msg *providerSocketRequest) Marshaler() _bindings.Marshaler {
 }
 
 type providerSocketResponse struct {
-	_    struct{} `fidl2:"s,8,0"`
+	_    struct{} `fidl:"s,8,0" fidl2:"s,8,0"`
 	Code int16
 	S    ControlInterface
 }
@@ -859,6 +909,8 @@ type ProviderStub struct {
 func (s_ *ProviderStub) DispatchImpl(ordinal_ uint64, data_ []byte, handles_ []_zx.Handle) (_bindings.Message, bool, error) {
 	switch ordinal_ {
 	case ProviderSocketOrdinal:
+		fallthrough
+	case ProviderSocketGenOrdinal:
 		in_ := providerSocketRequest{}
 		if _, _, err_ := _bindings.Unmarshal(data_, handles_, &in_); err_ != nil {
 			return nil, false, err_
