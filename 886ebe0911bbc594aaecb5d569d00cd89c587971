@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "d4725c10_c6b0ac56",
+        "filename": "src/syscall/zx/fidl/bindings.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 155,
+      "author": {
+        "id": 31168
+      },
+      "writtenOn": "2019-09-30T14:26:46Z",
+      "side": 1,
+      "message": "This code make me wonder if we\u0027re leaking handles on error today in the Go bindings... Let\u0027s keep this like the rest, and I\u0027ll file a bug to clean resources on exit globally for disptach, instead of simply placing back the buffers back into the pool (the two defers), we need to register a \u0027finalizer\u0027 of sorts. This can be done in a separate isolated CL.",
+      "revId": "886ebe0911bbc594aaecb5d569d00cd89c587971",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    }
+  ]
+}
