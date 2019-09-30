@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "f9ea9133_6cffa170",
+        "filename": "src/syscall/zx/fidl/errors.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 176,
+      "author": {
+        "id": 23851
+      },
+      "writtenOn": "2019-09-30T21:50:36Z",
+      "side": 1,
+      "message": "this will emit a trailing space at the end; i assume that\u0027s OK since it doesn\u0027t seem like this is being parsed anywhere and it\u0027s just for human consumption. just double-checking!",
+      "revId": "ac6b0b24924ccd77965bdc9173a5e32c85eee441",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    }
+  ]
+}
