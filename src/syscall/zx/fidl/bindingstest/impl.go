@@ -1043,7 +1043,7 @@ func (p *Test1Interface) Echo(in *string) (*string, error) {
 		In: in,
 	}
 	resp_ := &test1EchoResponse{}
-	err := ((*_bindings.ChannelProxy)(p)).Call(Test1EchoOrdinal, req_, resp_)
+	err := ((*_bindings.ChannelProxy)(p)).Call(Test1EchoOrdinal, req_, resp_, Test1EchoOrdinal, Test1EchoGenOrdinal)
 	return resp_.Out, err
 }
 
@@ -1056,7 +1056,7 @@ func (p *Test1Interface) NoResponse() error {
 func (p *Test1Interface) EmptyResponse() error {
 	var req_ _bindings.Message
 	var resp_ _bindings.Message
-	err := ((*_bindings.ChannelProxy)(p)).Call(Test1EmptyResponseOrdinal, req_, resp_)
+	err := ((*_bindings.ChannelProxy)(p)).Call(Test1EmptyResponseOrdinal, req_, resp_, Test1EmptyResponseOrdinal, Test1EmptyResponseGenOrdinal)
 	return err
 }
 
