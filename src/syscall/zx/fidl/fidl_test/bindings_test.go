@@ -6,6 +6,7 @@
 
 package fidl_test
 
+/*
 import (
 	"flag"
 	"fmt"
@@ -240,3 +241,4 @@ func TestXUnionArrayFieldFactory(t *testing.T) {
 		t.Error("xunion has incorrect value")
 	}
 }
+*/

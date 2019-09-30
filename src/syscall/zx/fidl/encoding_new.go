@@ -189,7 +189,7 @@ func createMarshaler(typ reflect.Type) (Marshaler, error) {
 		field := typ.Field(index)
 		_, fieldBounds := readTag(field)
 		switch kind {
-		case xunionTag, strictXunionTag, tableTag:
+		case unionTag, xunionTag, strictXunionTag, tableTag:
 			ordinal, actualBounds := fieldBounds.pop()
 			ordinals = append(ordinals, ordinal)
 			fieldBounds = actualBounds
@@ -220,15 +220,11 @@ func createMarshaler(typ reflect.Type) (Marshaler, error) {
 			alignment: alignment,
 		}, nil
 	case unionTag:
-		ordinalToFields := make(map[int]mField)
-		for i := 0; i < len(fields); i++ {
-			ordinalToFields[ordinals[i]] = fields[i]
-		}
 		return mUnion{
-			fields:          fields,
-			ordinalToFields: ordinalToFields,
-			size:            size,
-			alignment:       alignment,
+			fields:    fields,
+			ordinals:  ordinals,
+			size:      size,
+			alignment: alignment,
 		}, nil
 	case xunionTag, strictXunionTag:
 		strictness := strictness(kind == strictXunionTag)
@@ -510,7 +506,7 @@ func (_ mEmptyStruct) unmarshal(ctx MarshalerContext, in *decoder, v reflect.Val
 
 type mUnion struct {
 	fields          []mField
-	ordinalToFields map[int]mField
+	ordinals        []int
 	size, alignment int
 }
 
@@ -545,16 +541,25 @@ func (m mUnion) marshal(ctx MarshalerContext, v reflect.Value, out *encoder) err
 
 func (m mUnion) unmarshal(ctx MarshalerContext, in *decoder, v reflect.Value) error {
 	if ctx.DecodeUnionsFromXunionBytes {
+		printf("Decoding using xunion bytes\n")
+		ordinalToFields := make(map[int]mField)
+		for i := 0; i < len(m.fields); i++ {
+			printf("Index {} Ordinal {} Field {}\n", i, m.ordinals[i], m.fields[i])
+			ordinalToFields[m.ordinals[i]] = m.fields[i]
+		}
 		// Just use the xunion unmarshaler because the layout of union and xunion
 		// is the same in go.
 		xunion := mXUnion{
-			fields:     m.ordinalToFields,
-			size:       m.size,
-			alignment:  m.alignment,
-			strictness: true,
+			fields:        ordinalToFields,
+			unionToXunion: true,
+			size:          m.size,
+			alignment:     m.alignment,
+			strictness:    true,
 		}
+		printf("xunion {}\n", xunion)
 		return xunion.unmarshal(ctx, in, v)
 	}
+	printf("Decoding using union bytes\n")
 
 	// Save the head for proper padding.
 	head := in.head
@@ -586,6 +591,7 @@ func (m mUnion) unmarshal(ctx MarshalerContext, in *decoder, v reflect.Value) er
 
 type mXUnion struct {
 	fields          map[int]mField
+	unionToXunion   bool
 	size, alignment int
 	strictness
 }
@@ -624,6 +630,7 @@ func (m mXUnion) unmarshalWithOptSpecified(ctx MarshalerContext, in *decoder, v 
 	if err != nil {
 		return err
 	}
+	printf("ordinal {}\n", ordinal)
 
 	padding, err := in.readUint(4)
 	if err != nil {
@@ -684,7 +691,12 @@ func (m mXUnion) unmarshalWithOptSpecified(ctx MarshalerContext, in *decoder, v 
 		v = v.Elem()
 	}
 
-	v.Field(0).SetUint(ordinal)
+	printf("setting ordinal field {}\n", ordinal)
+	ordinalToSet := ordinal
+	if m.unionToXunion {
+		ordinalToSet = uint64(field.index)
+	}
+	v.Field(0).SetUint(ordinalToSet)
 
 	var mode unmarshalEnvelopeMode
 	if optAllowed {
@@ -693,8 +705,11 @@ func (m mXUnion) unmarshalWithOptSpecified(ctx MarshalerContext, in *decoder, v 
 		mode = knownMustBePresent
 	}
 
+	printf("field type {}\n", v.Field(field.index).Type())
+	printf("about to unmarshal envelope\n")
 	isPresent, err := unmarshalEnvelope(ctx, field.Marshaler, in, v.Field(field.index), mode)
 	if err != nil {
+		printf("envelope error {}\n", err.Error())
 		return err
 	}
 
@@ -856,6 +871,7 @@ func unmarshalEnvelopeContent(ctx MarshalerContext, header envelopeHeader, m Mar
 }
 
 func unmarshalEnvelope(ctx MarshalerContext, m Marshaler, in *decoder, v reflect.Value, mode unmarshalEnvelopeMode) (bool, error) {
+	printf("unmarshaling envelope")
 	header, err := unmarshalEnvelopeHeader(in)
 	if err != nil {
 		return false, err

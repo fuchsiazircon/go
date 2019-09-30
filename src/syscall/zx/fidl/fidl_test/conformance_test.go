@@ -9,6 +9,7 @@
 //
 package fidl_test
 
+/*
 import (
 	"reflect"
 	"testing"
@@ -2726,3 +2727,4 @@ func TestAllDecodeFailureCases(t *testing.T) {
 	}
 
 }
+*/

@@ -7,19 +7,20 @@
 package fidl_test
 
 import (
-	"bytes"
+	//	"bytes"
 	"fmt"
-	"math/rand"
-	"reflect"
-	"strings"
+	//	"math/rand"
+	//	"reflect"
+	//	"strings"
 	"syscall/zx"
 	"testing"
 
 	. "syscall/zx/fidl"
 	. "syscall/zx/fidl/bindingstest"
-	"syscall/zx/fidl/conformance"
+	//	"syscall/zx/fidl/conformance"
 )
 
+/*
 func TestCheckUnmarshalReadSize(t *testing.T) {
 	examples := [][]byte{
 		{
@@ -816,7 +817,7 @@ func TestFailuresUnmarshalNoHandles(t *testing.T) {
 		})
 	}
 }
-
+*/
 func TestUnmarshalXunionIntoUnion(t *testing.T) {
 	var respb [zx.ChannelMaxMessageBytes]byte
 	var resph [zx.ChannelMaxMessageHandles]zx.Handle
@@ -825,17 +826,28 @@ func TestUnmarshalXunionIntoUnion(t *testing.T) {
 	if err != nil {
 		t.Fatalf("error unmarshaling: %v\n", err)
 	}
+	fmt.Printf("HAX Result: %x\n", respb)
+	// Set the ordinal value to the value in XUnion1AsUnionStruct, since it is
+	// a different type.
+	respb[0] = 0x24
+	respb[1] = 0x94
+	respb[2] = 0x6a
+	respb[3] = 0x3e
 	ctx := MarshalerContext{DecodeUnionsFromXunionBytes: true}
 	var union XUnion1AsUnionStruct
 	_, _, err = UnmarshalWithContext(ctx, respb[:], nil, &union)
 	if err != nil {
 		t.Fatalf("error marshaling: %v", err)
 	}
+	if union.Xuau.I_xUnion1AsUnionTag != 3 {
+		t.Fatalf("want %v, got %v", 3, union.Xuau.I_xUnion1AsUnionTag)
+	}
 	if union.Xuau.D != 1.2 {
 		t.Fatalf("want %v, got %v", 1.2, union.Xuau.D)
 	}
 }
 
+/*
 func benchmarkMarshal(b *testing.B, ex example) {
 	b.Run(ex.name, func(b *testing.B) {
 		b.StopTimer()
@@ -886,3 +898,4 @@ func BenchmarkUnmarshal(b *testing.B) {
 		benchmarkUnmarshal(b, ex)
 	}
 }
+*/
