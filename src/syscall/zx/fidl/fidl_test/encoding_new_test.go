@@ -687,6 +687,35 @@ func TestAllManualSuccessCases(t *testing.T) {
 			zx.Handle(0xdeadbeef),
 		},
 	}.check(t)
+
+	successCase{
+		name: "package-resolver-resolve-request",
+		input: &TestPackageResolverResolveRequest{
+			PackageUrl: "a",
+			Selectors: []string{"a"},
+			UpdatePolicy: UpdatePolicy{
+				FetchIfAbsent: true,
+				AllowOldVersions: true,
+			},
+			Dir: EthernetDeviceInterfaceRequest{zx.Channel(0xdeadbeef)},
+		},
+		bytes: []byte {
+			0x01, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, // package url size
+			0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF, // package url ptr
+			0x01, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, // selectors size
+			0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF, // selectors ptr
+			0x01, 0x01, 0x00, 0x00, // policy struct + padding
+			0xFF, 0xFF, 0xFF, 0xFF, // request handle
+			// out of line data
+			0x61, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00,
+			0x01, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00,
+			0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF,
+			0x61, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00,
+		},
+		handles: []zx.Handle{
+			zx.Handle(0xdeadbeef),
+		},
+	}.check(t)
 }
 
 func TestTableCompatibilityWithXY(t *testing.T) {
@@ -739,8 +768,8 @@ func TestTableCompatibilityWithY(t *testing.T) {
 
 func TestFailureNullableTable(t *testing.T) {
 	type TestNullableTable struct {
-		_ struct{} `fidl2:"s,123,456"`
-		A *SimpleTable
+		_ struct{} `fidl:"s,123,456" fidl2:"s,123,456"`
+		A *SimpleTable `fidl:"0"`
 	}
 	_, err := CreateMarshaler(TestNullableTable{})
 	if err == nil {
