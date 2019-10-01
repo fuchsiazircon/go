@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "d58b31f1_6d3926c4",
+        "filename": "src/syscall/zx/fidl/encoding_new.go",
+        "patchSetId": 10
+      },
+      "lineNbr": 546,
+      "author": {
+        "id": 31168
+      },
+      "writtenOn": "2019-10-01T21:05:06Z",
+      "side": 1,
+      "message": "Building this map should be done when creating the mUnion marshaller rather than each time. Then it can just be passed down... You could actually simply add a `mXUnion` as a field of the `mUnion` altogether.\n\nThis code would becode\n\nif ctx.DecodeUnionsFromXunionBytes {\n  in.nextObject \u003d in.nextObject + 24 - m.getSize()\n  return m.mAsXunion.unmarshall(ctx, in, v)\n}",
+      "revId": "69d303d19d32e12d6e53d2ad61b20132a04ce587",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c0e22d93_88cafa40",
+        "filename": "src/syscall/zx/fidl/message.go",
+        "patchSetId": 10
+      },
+      "lineNbr": 83,
+      "author": {
+        "id": 31168
+      },
+      "writtenOn": "2019-10-01T21:05:06Z",
+      "side": 1,
+      "message": "Let\u0027s pass a MessageHeader here rather than raw bytes",
+      "revId": "69d303d19d32e12d6e53d2ad61b20132a04ce587",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    }
+  ]
+}
