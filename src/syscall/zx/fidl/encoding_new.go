@@ -141,7 +141,7 @@ func UnmarshalWithContext(ctx MarshalerContext, data []byte, handles []zx.Handle
 	return in.nextObject, len(handles) - len(in.handles), nil
 }
 
-const tagKey = "fidl2"
+const tagKey = "fidl"
 
 type tagKind int
 
@@ -181,6 +181,7 @@ func createMarshaler(typ reflect.Type) (Marshaler, error) {
 		alignment = marshalerBounds[1]
 		fields    []mField
 		ordinals  []int
+		offsets   []int
 	)
 	// field 1 and up are the actual data fields
 	// - structs, unions, and xunions have fields one after the other;
@@ -189,6 +190,10 @@ func createMarshaler(typ reflect.Type) (Marshaler, error) {
 		field := typ.Field(index)
 		_, fieldBounds := readTag(field)
 		switch kind {
+		case structTag:
+			offset, actualBounds := fieldBounds.pop()
+			offsets = append(offsets, offset)
+			fieldBounds = actualBounds
 		case unionTag, xunionTag, strictXunionTag, tableTag:
 			ordinal, actualBounds := fieldBounds.pop()
 			ordinals = append(ordinals, ordinal)
@@ -214,8 +219,15 @@ func createMarshaler(typ reflect.Type) (Marshaler, error) {
 			return mEmptyStruct{}, nil
 		}
 
+		var structFields []mFieldWithOffset
+		for i := 0; i < len(fields); i++ {
+			structFields = append(structFields, mFieldWithOffset{
+				mField: fields[i],
+				offset: offsets[i],
+			})
+		}
 		return mStruct{
-			fields:    fields,
+			fields:    structFields,
 			size:      size,
 			alignment: alignment,
 		}, nil
@@ -241,12 +253,10 @@ func createMarshaler(typ reflect.Type) (Marshaler, error) {
 		}, nil
 	case tableTag:
 		return mTable{
-			mStruct: mStruct{
-				fields:    fields,
-				size:      size,
-				alignment: alignment,
-			},
-			ordinals: ordinals,
+			fields:    fields,
+			size:      size,
+			alignment: alignment,
+			ordinals:  ordinals,
 		}, nil
 	default:
 		return nil, errors.New("missing kind marker on " + nicefmt(typ))
@@ -451,8 +461,13 @@ type mField struct {
 	index int
 }
 
+type mFieldWithOffset struct {
+	mField
+	offset int
+}
+
 type mStruct struct {
-	fields          []mField
+	fields          []mFieldWithOffset
 	size, alignment int
 }
 
@@ -461,8 +476,9 @@ func (m mStruct) getSize() int {
 }
 
 func (m mStruct) marshal(ctx MarshalerContext, v reflect.Value, out *encoder) error {
-	out.head = align(out.head, m.alignment)
+	structStart := align(out.head, m.alignment)
 	for _, field := range m.fields {
+		out.head = structStart + field.offset
 		if err := field.Marshaler.marshal(ctx, v.Field(field.index), out); err != nil {
 			return err
 		}
@@ -472,8 +488,9 @@ func (m mStruct) marshal(ctx MarshalerContext, v reflect.Value, out *encoder) er
 }
 
 func (m mStruct) unmarshal(ctx MarshalerContext, in *decoder, v reflect.Value) error {
-	in.head = align(in.head, m.alignment)
+	structStart := align(in.head, m.alignment)
 	for _, field := range m.fields {
+		in.head = structStart + field.offset
 		if err := field.Marshaler.unmarshal(ctx, in, v.Field(field.index)); err != nil {
 			return err
 		}
@@ -737,8 +754,13 @@ func (m mOptXUnion) unmarshal(ctx MarshalerContext, in *decoder, v reflect.Value
 }
 
 type mTable struct {
-	mStruct
-	ordinals []int
+	fields          []mField
+	size, alignment int
+	ordinals        []int
+}
+
+func (m mTable) getSize() int {
+	return m.size
 }
 
 const envelopeSize = 16
