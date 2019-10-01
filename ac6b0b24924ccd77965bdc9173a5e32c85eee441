@@ -16,6 +16,24 @@
       "revId": "ac6b0b24924ccd77965bdc9173a5e32c85eee441",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "af57bf5a_00951126",
+        "filename": "src/syscall/zx/fidl/errors.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 176,
+      "author": {
+        "id": 31168
+      },
+      "writtenOn": "2019-10-01T11:00:02Z",
+      "side": 1,
+      "message": "Yeah, maybe not the cleanest toString :/ If I hadn\u0027st CQ\u0027ed already, I would have changed this.",
+      "parentUuid": "f9ea9133_6cffa170",
+      "revId": "ac6b0b24924ccd77965bdc9173a5e32c85eee441",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
     }
   ]
 }
