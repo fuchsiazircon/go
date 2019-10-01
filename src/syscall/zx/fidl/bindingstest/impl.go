@@ -515,6 +515,32 @@ func (msg *TestAddEthernetDeviceRequest) Marshaler() _bindings.Marshaler {
 	return _mTestAddEthernetDeviceRequest
 }
 
+type TestPackageResolverResolveRequest struct {
+	_            struct{}                       `fidl:"s,40,8" fidl2:"s,40,8"`
+	PackageUrl   string                         `fidl:"0,"`
+	Selectors    []string                       `fidl:"16,,"`
+	UpdatePolicy UpdatePolicy                   `fidl:"32"`
+	Dir          EthernetDeviceInterfaceRequest `fidl:"36,0" fidl2:"0"`
+}
+
+var _mTestPackageResolverResolveRequest = _bindings.CreateLazyMarshaler(TestPackageResolverResolveRequest{})
+
+func (msg *TestPackageResolverResolveRequest) Marshaler() _bindings.Marshaler {
+	return _mTestPackageResolverResolveRequest
+}
+
+type UpdatePolicy struct {
+	_                struct{} `fidl:"s,2,1" fidl2:"s,2,1"`
+	FetchIfAbsent    bool     `fidl:"0"`
+	AllowOldVersions bool     `fidl:"1"`
+}
+
+var _mUpdatePolicy = _bindings.CreateLazyMarshaler(UpdatePolicy{})
+
+func (msg *UpdatePolicy) Marshaler() _bindings.Marshaler {
+	return _mUpdatePolicy
+}
+
 type I_union1Tag uint32
 
 const (
@@ -1005,7 +1031,7 @@ const (
 
 type test1EchoRequest struct {
 	_  struct{} `fidl:"s,16,0" fidl2:"s,16,0"`
-	In *string
+	In *string  `fidl:"0,"`
 }
 
 var _mtest1EchoRequest = _bindings.CreateLazyMarshaler(test1EchoRequest{})
@@ -1016,7 +1042,7 @@ func (msg *test1EchoRequest) Marshaler() _bindings.Marshaler {
 
 type test1EchoResponse struct {
 	_   struct{} `fidl:"s,16,0" fidl2:"s,16,0"`
-	Out *string
+	Out *string  `fidl:"0,"`
 }
 
 var _mtest1EchoResponse = _bindings.CreateLazyMarshaler(test1EchoResponse{})
@@ -1027,7 +1053,7 @@ func (msg *test1EchoResponse) Marshaler() _bindings.Marshaler {
 
 type test1SurpriseResponse struct {
 	_   struct{} `fidl:"s,16,0" fidl2:"s,16,0"`
-	Foo string
+	Foo string   `fidl:"0,"`
 }
 
 var _mtest1SurpriseResponse = _bindings.CreateLazyMarshaler(test1SurpriseResponse{})
@@ -1043,7 +1069,7 @@ func (p *Test1Interface) Echo(in *string) (*string, error) {
 		In: in,
 	}
 	resp_ := &test1EchoResponse{}
-	err := ((*_bindings.ChannelProxy)(p)).Call(Test1EchoOrdinal, req_, resp_)
+	err := ((*_bindings.ChannelProxy)(p)).Call(Test1EchoOrdinal, req_, resp_, Test1EchoOrdinal, Test1EchoGenOrdinal)
 	return resp_.Out, err
 }
 
@@ -1056,7 +1082,7 @@ func (p *Test1Interface) NoResponse() error {
 func (p *Test1Interface) EmptyResponse() error {
 	var req_ _bindings.Message
 	var resp_ _bindings.Message
-	err := ((*_bindings.ChannelProxy)(p)).Call(Test1EmptyResponseOrdinal, req_, resp_)
+	err := ((*_bindings.ChannelProxy)(p)).Call(Test1EmptyResponseOrdinal, req_, resp_, Test1EmptyResponseOrdinal, Test1EmptyResponseGenOrdinal)
 	return err
 }
 

@@ -54,9 +54,9 @@ const (
 )
 
 type controlCloneRequest struct {
-	_      struct{} `fidl:"s,8,0" fidl2:"s,8,0"`
-	Flags  uint32
-	Object fuchsiaio.NodeInterfaceRequest `fidl:"0" fidl2:"0"`
+	_      struct{}                       `fidl:"s,8,0" fidl2:"s,8,0"`
+	Flags  uint32                         `fidl:"0"`
+	Object fuchsiaio.NodeInterfaceRequest `fidl:"4,0" fidl2:"0"`
 }
 
 var _mcontrolCloneRequest = _bindings.CreateLazyMarshaler(controlCloneRequest{})
@@ -67,7 +67,7 @@ func (msg *controlCloneRequest) Marshaler() _bindings.Marshaler {
 
 type controlCloseResponse struct {
 	_ struct{} `fidl:"s,8,0" fidl2:"s,8,0"`
-	S int32
+	S int32    `fidl:"0"`
 }
 
 var _mcontrolCloseResponse = _bindings.CreateLazyMarshaler(controlCloseResponse{})
@@ -77,8 +77,8 @@ func (msg *controlCloseResponse) Marshaler() _bindings.Marshaler {
 }
 
 type controlDescribeResponse struct {
-	_    struct{} `fidl:"s,32,0" fidl2:"s,32,0"`
-	Info fuchsiaio.NodeInfo
+	_    struct{}           `fidl:"s,32,0" fidl2:"s,32,0"`
+	Info fuchsiaio.NodeInfo `fidl:"0"`
 }
 
 var _mcontrolDescribeResponse = _bindings.CreateLazyMarshaler(controlDescribeResponse{})
@@ -88,9 +88,9 @@ func (msg *controlDescribeResponse) Marshaler() _bindings.Marshaler {
 }
 
 type controlOnOpenResponse struct {
-	_    struct{} `fidl:"s,16,0" fidl2:"s,16,0"`
-	S    int32
-	Info *fuchsiaio.NodeInfo
+	_    struct{}            `fidl:"s,16,0" fidl2:"s,16,0"`
+	S    int32               `fidl:"0"`
+	Info *fuchsiaio.NodeInfo `fidl:"8"`
 }
 
 var _mcontrolOnOpenResponse = _bindings.CreateLazyMarshaler(controlOnOpenResponse{})
@@ -101,7 +101,7 @@ func (msg *controlOnOpenResponse) Marshaler() _bindings.Marshaler {
 
 type controlSyncResponse struct {
 	_ struct{} `fidl:"s,8,0" fidl2:"s,8,0"`
-	S int32
+	S int32    `fidl:"0"`
 }
 
 var _mcontrolSyncResponse = _bindings.CreateLazyMarshaler(controlSyncResponse{})
@@ -111,9 +111,9 @@ func (msg *controlSyncResponse) Marshaler() _bindings.Marshaler {
 }
 
 type controlGetAttrResponse struct {
-	_          struct{} `fidl:"s,64,0" fidl2:"s,64,0"`
-	S          int32
-	Attributes fuchsiaio.NodeAttributes
+	_          struct{}                 `fidl:"s,64,0" fidl2:"s,64,0"`
+	S          int32                    `fidl:"0"`
+	Attributes fuchsiaio.NodeAttributes `fidl:"8"`
 }
 
 var _mcontrolGetAttrResponse = _bindings.CreateLazyMarshaler(controlGetAttrResponse{})
@@ -123,9 +123,9 @@ func (msg *controlGetAttrResponse) Marshaler() _bindings.Marshaler {
 }
 
 type controlSetAttrRequest struct {
-	_          struct{} `fidl:"s,64,0" fidl2:"s,64,0"`
-	Flags      uint32
-	Attributes fuchsiaio.NodeAttributes
+	_          struct{}                 `fidl:"s,64,0" fidl2:"s,64,0"`
+	Flags      uint32                   `fidl:"0"`
+	Attributes fuchsiaio.NodeAttributes `fidl:"8"`
 }
 
 var _mcontrolSetAttrRequest = _bindings.CreateLazyMarshaler(controlSetAttrRequest{})
@@ -136,7 +136,7 @@ func (msg *controlSetAttrRequest) Marshaler() _bindings.Marshaler {
 
 type controlSetAttrResponse struct {
 	_ struct{} `fidl:"s,8,0" fidl2:"s,8,0"`
-	S int32
+	S int32    `fidl:"0"`
 }
 
 var _mcontrolSetAttrResponse = _bindings.CreateLazyMarshaler(controlSetAttrResponse{})
@@ -146,11 +146,11 @@ func (msg *controlSetAttrResponse) Marshaler() _bindings.Marshaler {
 }
 
 type controlIoctlRequest struct {
-	_       struct{} `fidl:"s,48,0" fidl2:"s,48,0"`
-	Opcode  uint32
-	MaxOut  uint64
-	Handles []_zx.Handle `fidl:"2,0" fidl2:"2,0"`
-	In      []uint8      `fidl:"8192" fidl2:"8192"`
+	_       struct{}     `fidl:"s,48,0" fidl2:"s,48,0"`
+	Opcode  uint32       `fidl:"0"`
+	MaxOut  uint64       `fidl:"8"`
+	Handles []_zx.Handle `fidl:"16,2,0" fidl2:"2,0"`
+	In      []uint8      `fidl:"32,8192" fidl2:"8192"`
 }
 
 var _mcontrolIoctlRequest = _bindings.CreateLazyMarshaler(controlIoctlRequest{})
@@ -160,10 +160,10 @@ func (msg *controlIoctlRequest) Marshaler() _bindings.Marshaler {
 }
 
 type controlIoctlResponse struct {
-	_       struct{} `fidl:"s,40,0" fidl2:"s,40,0"`
-	S       int32
-	Handles []_zx.Handle `fidl:"2,0" fidl2:"2,0"`
-	Out     []uint8      `fidl:"8192" fidl2:"8192"`
+	_       struct{}     `fidl:"s,40,0" fidl2:"s,40,0"`
+	S       int32        `fidl:"0"`
+	Handles []_zx.Handle `fidl:"8,2,0" fidl2:"2,0"`
+	Out     []uint8      `fidl:"24,8192" fidl2:"8192"`
 }
 
 var _mcontrolIoctlResponse = _bindings.CreateLazyMarshaler(controlIoctlResponse{})
@@ -174,7 +174,7 @@ func (msg *controlIoctlResponse) Marshaler() _bindings.Marshaler {
 
 type controlBindRequest struct {
 	_    struct{} `fidl:"s,16,0" fidl2:"s,16,0"`
-	Addr []uint8
+	Addr []uint8  `fidl:"0,"`
 }
 
 var _mcontrolBindRequest = _bindings.CreateLazyMarshaler(controlBindRequest{})
@@ -185,7 +185,7 @@ func (msg *controlBindRequest) Marshaler() _bindings.Marshaler {
 
 type controlBindResponse struct {
 	_    struct{} `fidl:"s,8,0" fidl2:"s,8,0"`
-	Code int16
+	Code int16    `fidl:"0"`
 }
 
 var _mcontrolBindResponse = _bindings.CreateLazyMarshaler(controlBindResponse{})
@@ -196,7 +196,7 @@ func (msg *controlBindResponse) Marshaler() _bindings.Marshaler {
 
 type controlConnectRequest struct {
 	_    struct{} `fidl:"s,16,0" fidl2:"s,16,0"`
-	Addr []uint8
+	Addr []uint8  `fidl:"0,"`
 }
 
 var _mcontrolConnectRequest = _bindings.CreateLazyMarshaler(controlConnectRequest{})
@@ -207,7 +207,7 @@ func (msg *controlConnectRequest) Marshaler() _bindings.Marshaler {
 
 type controlConnectResponse struct {
 	_    struct{} `fidl:"s,8,0" fidl2:"s,8,0"`
-	Code int16
+	Code int16    `fidl:"0"`
 }
 
 var _mcontrolConnectResponse = _bindings.CreateLazyMarshaler(controlConnectResponse{})
@@ -218,7 +218,7 @@ func (msg *controlConnectResponse) Marshaler() _bindings.Marshaler {
 
 type controlListenRequest struct {
 	_       struct{} `fidl:"s,8,0" fidl2:"s,8,0"`
-	Backlog int16
+	Backlog int16    `fidl:"0"`
 }
 
 var _mcontrolListenRequest = _bindings.CreateLazyMarshaler(controlListenRequest{})
@@ -229,7 +229,7 @@ func (msg *controlListenRequest) Marshaler() _bindings.Marshaler {
 
 type controlListenResponse struct {
 	_    struct{} `fidl:"s,8,0" fidl2:"s,8,0"`
-	Code int16
+	Code int16    `fidl:"0"`
 }
 
 var _mcontrolListenResponse = _bindings.CreateLazyMarshaler(controlListenResponse{})
@@ -240,7 +240,7 @@ func (msg *controlListenResponse) Marshaler() _bindings.Marshaler {
 
 type controlAcceptRequest struct {
 	_     struct{} `fidl:"s,8,0" fidl2:"s,8,0"`
-	Flags int16
+	Flags int16    `fidl:"0"`
 }
 
 var _mcontrolAcceptRequest = _bindings.CreateLazyMarshaler(controlAcceptRequest{})
@@ -250,9 +250,9 @@ func (msg *controlAcceptRequest) Marshaler() _bindings.Marshaler {
 }
 
 type controlAcceptResponse struct {
-	_    struct{} `fidl:"s,8,0" fidl2:"s,8,0"`
-	Code int16
-	S    ControlInterface
+	_    struct{}         `fidl:"s,8,0" fidl2:"s,8,0"`
+	Code int16            `fidl:"0"`
+	S    ControlInterface `fidl:"4"`
 }
 
 var _mcontrolAcceptResponse = _bindings.CreateLazyMarshaler(controlAcceptResponse{})
@@ -263,8 +263,8 @@ func (msg *controlAcceptResponse) Marshaler() _bindings.Marshaler {
 
 type controlGetSockNameResponse struct {
 	_    struct{} `fidl:"s,24,0" fidl2:"s,24,0"`
-	Code int16
-	Addr []uint8
+	Code int16    `fidl:"0"`
+	Addr []uint8  `fidl:"8,"`
 }
 
 var _mcontrolGetSockNameResponse = _bindings.CreateLazyMarshaler(controlGetSockNameResponse{})
@@ -275,8 +275,8 @@ func (msg *controlGetSockNameResponse) Marshaler() _bindings.Marshaler {
 
 type controlGetPeerNameResponse struct {
 	_    struct{} `fidl:"s,24,0" fidl2:"s,24,0"`
-	Code int16
-	Addr []uint8
+	Code int16    `fidl:"0"`
+	Addr []uint8  `fidl:"8,"`
 }
 
 var _mcontrolGetPeerNameResponse = _bindings.CreateLazyMarshaler(controlGetPeerNameResponse{})
@@ -287,9 +287,9 @@ func (msg *controlGetPeerNameResponse) Marshaler() _bindings.Marshaler {
 
 type controlSetSockOptRequest struct {
 	_       struct{} `fidl:"s,24,0" fidl2:"s,24,0"`
-	Level   int16
-	Optname int16
-	Optval  []uint8
+	Level   int16    `fidl:"0"`
+	Optname int16    `fidl:"2"`
+	Optval  []uint8  `fidl:"8,"`
 }
 
 var _mcontrolSetSockOptRequest = _bindings.CreateLazyMarshaler(controlSetSockOptRequest{})
@@ -300,7 +300,7 @@ func (msg *controlSetSockOptRequest) Marshaler() _bindings.Marshaler {
 
 type controlSetSockOptResponse struct {
 	_    struct{} `fidl:"s,8,0" fidl2:"s,8,0"`
-	Code int16
+	Code int16    `fidl:"0"`
 }
 
 var _mcontrolSetSockOptResponse = _bindings.CreateLazyMarshaler(controlSetSockOptResponse{})
@@ -311,8 +311,8 @@ func (msg *controlSetSockOptResponse) Marshaler() _bindings.Marshaler {
 
 type controlGetSockOptRequest struct {
 	_       struct{} `fidl:"s,8,0" fidl2:"s,8,0"`
-	Level   int16
-	Optname int16
+	Level   int16    `fidl:"0"`
+	Optname int16    `fidl:"2"`
 }
 
 var _mcontrolGetSockOptRequest = _bindings.CreateLazyMarshaler(controlGetSockOptRequest{})
@@ -323,8 +323,8 @@ func (msg *controlGetSockOptRequest) Marshaler() _bindings.Marshaler {
 
 type controlGetSockOptResponse struct {
 	_      struct{} `fidl:"s,24,0" fidl2:"s,24,0"`
-	Code   int16
-	Optval []uint8
+	Code   int16    `fidl:"0"`
+	Optval []uint8  `fidl:"8,"`
 }
 
 var _mcontrolGetSockOptResponse = _bindings.CreateLazyMarshaler(controlGetSockOptResponse{})
@@ -335,8 +335,8 @@ func (msg *controlGetSockOptResponse) Marshaler() _bindings.Marshaler {
 
 type controlIoctlPosixRequest struct {
 	_   struct{} `fidl:"s,24,0" fidl2:"s,24,0"`
-	Req int16
-	In  []uint8
+	Req int16    `fidl:"0"`
+	In  []uint8  `fidl:"8,"`
 }
 
 var _mcontrolIoctlPosixRequest = _bindings.CreateLazyMarshaler(controlIoctlPosixRequest{})
@@ -347,8 +347,8 @@ func (msg *controlIoctlPosixRequest) Marshaler() _bindings.Marshaler {
 
 type controlIoctlPosixResponse struct {
 	_    struct{} `fidl:"s,24,0" fidl2:"s,24,0"`
-	Code int16
-	Out  []uint8
+	Code int16    `fidl:"0"`
+	Out  []uint8  `fidl:"8,"`
 }
 
 var _mcontrolIoctlPosixResponse = _bindings.CreateLazyMarshaler(controlIoctlPosixResponse{})
@@ -390,7 +390,7 @@ func (p *ControlInterface) Clone(flags uint32, object fuchsiaio.NodeInterfaceReq
 func (p *ControlInterface) Close() (int32, error) {
 	var req_ _bindings.Message
 	resp_ := &controlCloseResponse{}
-	err := ((*_bindings.ChannelProxy)(p)).Call(ControlCloseOrdinal, req_, resp_)
+	err := ((*_bindings.ChannelProxy)(p)).Call(ControlCloseOrdinal, req_, resp_, ControlCloseOrdinal, ControlCloseGenOrdinal)
 	return resp_.S, err
 }
 
@@ -401,7 +401,7 @@ func (p *ControlInterface) Close() (int32, error) {
 func (p *ControlInterface) Describe() (fuchsiaio.NodeInfo, error) {
 	var req_ _bindings.Message
 	resp_ := &controlDescribeResponse{}
-	err := ((*_bindings.ChannelProxy)(p)).Call(ControlDescribeOrdinal, req_, resp_)
+	err := ((*_bindings.ChannelProxy)(p)).Call(ControlDescribeOrdinal, req_, resp_, ControlDescribeOrdinal, ControlDescribeGenOrdinal)
 	return resp_.Info, err
 }
 
@@ -422,7 +422,7 @@ func (p *ControlInterface) ExpectOnOpen() (int32, *fuchsiaio.NodeInfo, error) {
 func (p *ControlInterface) Sync() (int32, error) {
 	var req_ _bindings.Message
 	resp_ := &controlSyncResponse{}
-	err := ((*_bindings.ChannelProxy)(p)).Call(ControlSyncOrdinal, req_, resp_)
+	err := ((*_bindings.ChannelProxy)(p)).Call(ControlSyncOrdinal, req_, resp_, ControlSyncOrdinal, ControlSyncGenOrdinal)
 	return resp_.S, err
 }
 
@@ -432,7 +432,7 @@ func (p *ControlInterface) Sync() (int32, error) {
 func (p *ControlInterface) GetAttr() (int32, fuchsiaio.NodeAttributes, error) {
 	var req_ _bindings.Message
 	resp_ := &controlGetAttrResponse{}
-	err := ((*_bindings.ChannelProxy)(p)).Call(ControlGetAttrOrdinal, req_, resp_)
+	err := ((*_bindings.ChannelProxy)(p)).Call(ControlGetAttrOrdinal, req_, resp_, ControlGetAttrOrdinal, ControlGetAttrGenOrdinal)
 	return resp_.S, resp_.Attributes, err
 }
 
@@ -446,7 +446,7 @@ func (p *ControlInterface) SetAttr(flags uint32, attributes fuchsiaio.NodeAttrib
 		Attributes: attributes,
 	}
 	resp_ := &controlSetAttrResponse{}
-	err := ((*_bindings.ChannelProxy)(p)).Call(ControlSetAttrOrdinal, req_, resp_)
+	err := ((*_bindings.ChannelProxy)(p)).Call(ControlSetAttrOrdinal, req_, resp_, ControlSetAttrOrdinal, ControlSetAttrGenOrdinal)
 	return resp_.S, err
 }
 
@@ -459,7 +459,7 @@ func (p *ControlInterface) Ioctl(opcode uint32, maxOut uint64, handles []_zx.Han
 		In:      in,
 	}
 	resp_ := &controlIoctlResponse{}
-	err := ((*_bindings.ChannelProxy)(p)).Call(ControlIoctlOrdinal, req_, resp_)
+	err := ((*_bindings.ChannelProxy)(p)).Call(ControlIoctlOrdinal, req_, resp_, ControlIoctlOrdinal, ControlIoctlGenOrdinal)
 	return resp_.S, resp_.Handles, resp_.Out, err
 }
 
@@ -469,7 +469,7 @@ func (p *ControlInterface) Bind(addr []uint8) (int16, error) {
 		Addr: addr,
 	}
 	resp_ := &controlBindResponse{}
-	err := ((*_bindings.ChannelProxy)(p)).Call(ControlBindOrdinal, req_, resp_)
+	err := ((*_bindings.ChannelProxy)(p)).Call(ControlBindOrdinal, req_, resp_, ControlBindOrdinal, ControlBindGenOrdinal)
 	return resp_.Code, err
 }
 
@@ -479,7 +479,7 @@ func (p *ControlInterface) Connect(addr []uint8) (int16, error) {
 		Addr: addr,
 	}
 	resp_ := &controlConnectResponse{}
-	err := ((*_bindings.ChannelProxy)(p)).Call(ControlConnectOrdinal, req_, resp_)
+	err := ((*_bindings.ChannelProxy)(p)).Call(ControlConnectOrdinal, req_, resp_, ControlConnectOrdinal, ControlConnectGenOrdinal)
 	return resp_.Code, err
 }
 
@@ -490,7 +490,7 @@ func (p *ControlInterface) Listen(backlog int16) (int16, error) {
 		Backlog: backlog,
 	}
 	resp_ := &controlListenResponse{}
-	err := ((*_bindings.ChannelProxy)(p)).Call(ControlListenOrdinal, req_, resp_)
+	err := ((*_bindings.ChannelProxy)(p)).Call(ControlListenOrdinal, req_, resp_, ControlListenOrdinal, ControlListenGenOrdinal)
 	return resp_.Code, err
 }
 
@@ -500,7 +500,7 @@ func (p *ControlInterface) Accept(flags int16) (int16, ControlInterface, error) 
 		Flags: flags,
 	}
 	resp_ := &controlAcceptResponse{}
-	err := ((*_bindings.ChannelProxy)(p)).Call(ControlAcceptOrdinal, req_, resp_)
+	err := ((*_bindings.ChannelProxy)(p)).Call(ControlAcceptOrdinal, req_, resp_, ControlAcceptOrdinal, ControlAcceptGenOrdinal)
 	return resp_.Code, resp_.S, err
 }
 
@@ -508,7 +508,7 @@ func (p *ControlInterface) Accept(flags int16) (int16, ControlInterface, error) 
 func (p *ControlInterface) GetSockName() (int16, []uint8, error) {
 	var req_ _bindings.Message
 	resp_ := &controlGetSockNameResponse{}
-	err := ((*_bindings.ChannelProxy)(p)).Call(ControlGetSockNameOrdinal, req_, resp_)
+	err := ((*_bindings.ChannelProxy)(p)).Call(ControlGetSockNameOrdinal, req_, resp_, ControlGetSockNameOrdinal, ControlGetSockNameGenOrdinal)
 	return resp_.Code, resp_.Addr, err
 }
 
@@ -516,7 +516,7 @@ func (p *ControlInterface) GetSockName() (int16, []uint8, error) {
 func (p *ControlInterface) GetPeerName() (int16, []uint8, error) {
 	var req_ _bindings.Message
 	resp_ := &controlGetPeerNameResponse{}
-	err := ((*_bindings.ChannelProxy)(p)).Call(ControlGetPeerNameOrdinal, req_, resp_)
+	err := ((*_bindings.ChannelProxy)(p)).Call(ControlGetPeerNameOrdinal, req_, resp_, ControlGetPeerNameOrdinal, ControlGetPeerNameGenOrdinal)
 	return resp_.Code, resp_.Addr, err
 }
 
@@ -528,7 +528,7 @@ func (p *ControlInterface) SetSockOpt(level int16, optname int16, optval []uint8
 		Optval:  optval,
 	}
 	resp_ := &controlSetSockOptResponse{}
-	err := ((*_bindings.ChannelProxy)(p)).Call(ControlSetSockOptOrdinal, req_, resp_)
+	err := ((*_bindings.ChannelProxy)(p)).Call(ControlSetSockOptOrdinal, req_, resp_, ControlSetSockOptOrdinal, ControlSetSockOptGenOrdinal)
 	return resp_.Code, err
 }
 
@@ -539,7 +539,7 @@ func (p *ControlInterface) GetSockOpt(level int16, optname int16) (int16, []uint
 		Optname: optname,
 	}
 	resp_ := &controlGetSockOptResponse{}
-	err := ((*_bindings.ChannelProxy)(p)).Call(ControlGetSockOptOrdinal, req_, resp_)
+	err := ((*_bindings.ChannelProxy)(p)).Call(ControlGetSockOptOrdinal, req_, resp_, ControlGetSockOptOrdinal, ControlGetSockOptGenOrdinal)
 	return resp_.Code, resp_.Optval, err
 }
 
@@ -550,7 +550,7 @@ func (p *ControlInterface) IoctlPosix(req int16, in []uint8) (int16, []uint8, er
 		In:  in,
 	}
 	resp_ := &controlIoctlPosixResponse{}
-	err := ((*_bindings.ChannelProxy)(p)).Call(ControlIoctlPosixOrdinal, req_, resp_)
+	err := ((*_bindings.ChannelProxy)(p)).Call(ControlIoctlPosixOrdinal, req_, resp_, ControlIoctlPosixOrdinal, ControlIoctlPosixGenOrdinal)
 	return resp_.Code, resp_.Out, err
 }
 
@@ -838,9 +838,9 @@ const (
 
 type providerSocketRequest struct {
 	_        struct{} `fidl:"s,8,0" fidl2:"s,8,0"`
-	Domain   int16
-	Type     int16
-	Protocol int16
+	Domain   int16    `fidl:"0"`
+	Type     int16    `fidl:"2"`
+	Protocol int16    `fidl:"4"`
 }
 
 var _mproviderSocketRequest = _bindings.CreateLazyMarshaler(providerSocketRequest{})
@@ -850,9 +850,9 @@ func (msg *providerSocketRequest) Marshaler() _bindings.Marshaler {
 }
 
 type providerSocketResponse struct {
-	_    struct{} `fidl:"s,8,0" fidl2:"s,8,0"`
-	Code int16
-	S    ControlInterface
+	_    struct{}         `fidl:"s,8,0" fidl2:"s,8,0"`
+	Code int16            `fidl:"0"`
+	S    ControlInterface `fidl:"4"`
 }
 
 var _mproviderSocketResponse = _bindings.CreateLazyMarshaler(providerSocketResponse{})
@@ -872,7 +872,7 @@ func (p *ProviderInterface) Socket(domain int16, type_ int16, protocol int16) (i
 		Protocol: protocol,
 	}
 	resp_ := &providerSocketResponse{}
-	err := ((*_bindings.ChannelProxy)(p)).Call(ProviderSocketOrdinal, req_, resp_)
+	err := ((*_bindings.ChannelProxy)(p)).Call(ProviderSocketOrdinal, req_, resp_, ProviderSocketOrdinal, ProviderSocketGenOrdinal)
 	return resp_.Code, resp_.S, err
 }
 
