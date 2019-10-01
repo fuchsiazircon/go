@@ -18,7 +18,7 @@ import (
 var _ fidl.Message = (*message)(nil)
 
 type message struct {
-	_ struct{} `fidl2:"s,1,0"`
+	_ struct{} `fidl:"s,1,0" fidl2:"s,1,0"`
 }
 
 var _mMessage = fidl.MustCreateMarshaler(message{})
