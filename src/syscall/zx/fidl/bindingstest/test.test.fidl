@@ -269,7 +269,8 @@ struct TestFuchsiaIoWriteAtRequest {
     uint64 offset;
 };
 
-protocol EthernetDevice {};
+protocol EthernetDevice {
+};
 
 struct InterfaceConfig {
     string name;
@@ -285,4 +286,16 @@ struct TestAddEthernetDeviceRequest {
     string topological_path;
     InterfaceConfig config;
     EthernetDevice device;
+};
+
+struct TestPackageResolverResolveRequest {
+    string package_url;
+    vector<string> selectors;
+    UpdatePolicy update_policy;
+    request<EthernetDevice> dir;
+};
+
+struct UpdatePolicy {
+    bool fetch_if_absent;
+    bool allow_old_versions;
 };
