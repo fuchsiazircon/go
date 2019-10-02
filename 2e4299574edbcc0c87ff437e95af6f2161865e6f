@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "4dead7ca_3ce37521",
+        "filename": "src/syscall/zx/fidl/interface_test.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 31168
+      },
+      "writtenOn": "2019-10-02T14:21:59Z",
+      "side": 1,
+      "message": "Intentional to leave verbose on all the time?",
+      "revId": "2e4299574edbcc0c87ff437e95af6f2161865e6f",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    }
+  ]
+}
