@@ -1,0 +1,89 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "a7c89170_5d125600",
+        "filename": "src/syscall/zx/fidl/encoding_new.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 216,
+      "author": {
+        "id": 31168
+      },
+      "writtenOn": "2019-10-02T14:38:46Z",
+      "side": 1,
+      "message": "`for i, field :\u003d range fields {` should work",
+      "revId": "52bcea429a8337690e50bbaef39cbb6c869b8afd",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "fb61dbf7_e4d3ae6d",
+        "filename": "src/syscall/zx/fidl/encoding_new.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 721,
+      "author": {
+        "id": 31168
+      },
+      "writtenOn": "2019-10-02T14:38:46Z",
+      "side": 1,
+      "message": "nit: do we need the alignment for a table? I don\u0027t think it\u0027s used",
+      "revId": "52bcea429a8337690e50bbaef39cbb6c869b8afd",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "cd11dca9_7f7c14e3",
+        "filename": "src/syscall/zx/fidl/fidl_test/encoding_new_test.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 709,
+      "author": {
+        "id": 31168
+      },
+      "writtenOn": "2019-10-02T14:38:46Z",
+      "side": 1,
+      "message": "// secondary object: package_url",
+      "revId": "52bcea429a8337690e50bbaef39cbb6c869b8afd",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ac17c7c9_3fb66037",
+        "filename": "src/syscall/zx/fidl/fidl_test/encoding_new_test.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 711,
+      "author": {
+        "id": 31168
+      },
+      "writtenOn": "2019-10-02T14:38:46Z",
+      "side": 1,
+      "message": "just above this line\n\n// secondary object: selectors",
+      "revId": "52bcea429a8337690e50bbaef39cbb6c869b8afd",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f3d41376_c265a469",
+        "filename": "src/syscall/zx/fidl/fidl_test/encoding_new_test.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 713,
+      "author": {
+        "id": 31168
+      },
+      "writtenOn": "2019-10-02T14:38:46Z",
+      "side": 1,
+      "message": "// secondary object: first element of selectors",
+      "revId": "52bcea429a8337690e50bbaef39cbb6c869b8afd",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    }
+  ]
+}
