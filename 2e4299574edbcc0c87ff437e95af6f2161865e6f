@@ -16,6 +16,24 @@
       "revId": "2e4299574edbcc0c87ff437e95af6f2161865e6f",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2442acb9_bd5f0b8d",
+        "filename": "src/syscall/zx/fidl/interface_test.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 44750
+      },
+      "writtenOn": "2019-10-02T14:27:49Z",
+      "side": 1,
+      "message": "Yep, the other go test target (go_fidl_test, this is go_extended_fidl_test) is set to verbose and I think it makes it easier to see the individual test case names in case you want to specify -test.run on the ones that failed. Lmk if you are opposed",
+      "parentUuid": "4dead7ca_3ce37521",
+      "revId": "2e4299574edbcc0c87ff437e95af6f2161865e6f",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
     }
   ]
 }
