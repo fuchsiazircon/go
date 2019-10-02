@@ -132,6 +132,7 @@ func (p *ChannelProxy) Send(ordinal uint64, req Message) error {
 	header := MessageHeader{
 		Txid:    0, // Txid == 0 for messages without a response.
 		Ordinal: ordinal,
+		Magic:   FidlWireFormatMagicNumberInitial,
 	}
 	nb, nh, err := MarshalHeaderThenMessage(&header, req, respb[:], resph[:])
 	if err != nil {
@@ -177,6 +178,7 @@ func (p *ChannelProxy) Call(ordinal uint64, req Message, resp Message, gen_ordin
 	// Marshal the message into the buffer
 	header := MessageHeader{
 		Ordinal: ordinal,
+		Magic:   FidlWireFormatMagicNumberInitial,
 	}
 	nb, nh, err := MarshalHeaderThenMessage(&header, req, respb[:], resph[:])
 	if err != nil {
