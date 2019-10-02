@@ -12,6 +12,7 @@ import (
 	"sync"
 	"syscall/zx"
 	"syscall/zx/fidl"
+	"syscall/zx/bindingstest"
 	"testing"
 )
 
@@ -111,5 +112,34 @@ func TestProxy(t *testing.T) {
 				}
 			}
 		})
+	}
+}
+
+func TestMagicNumberSend(t *testing.T) {
+	ch, sh, err := zx.NewChannel(0)
+	if err != nil {
+		t.Fatal(err)
+	}
+	
+	msg = bindingstest.TestSimple{X: 3}
+	if err := client.Send(0, msg); err != nil {
+		t.Fatal(err)
+	}
+
+	var respb []byte
+	var resph []zx.Handle
+	if nb, nh, err := p.Channel.Read(respb[:], resph[:], 0)
+	if err != nil {
+		t.Fatal(err)
+	}
+
+	var header MessageHeader
+	if err = UnmarshalHeaderThenMessage(respb, resph, &header, msg); err != nil {
+		t.Fatal(err)
+	}
+
+	if header.Magic != fidl.FidlWireFormatMagicNumberInitial {
+		t.Logf("expected client side to be closed")
+		t.Fatal(err)
 	}
 }
