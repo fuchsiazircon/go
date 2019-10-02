@@ -7,13 +7,17 @@
 package fidl_test
 
 import (
+	"flag"
 	"fmt"
 	"math/rand"
 	"sync"
 	"syscall/zx"
 	"syscall/zx/fidl"
+	"syscall/zx/fidl/bindingstest"
 	"testing"
 )
+
+func init() { flag.CommandLine.Set("test.v", "true") }
 
 var _ fidl.Message = (*message)(nil)
 
@@ -111,5 +115,35 @@ func TestProxy(t *testing.T) {
 				}
 			}
 		})
+	}
+}
+
+func TestMagicNumberSend(t *testing.T) {
+	ch, sh, err := zx.NewChannel(0)
+	if err != nil {
+		t.Fatal(err)
+	}
+
+	msg := bindingstest.TestSimple{X: 3}
+	client := fidl.ChannelProxy{Channel: ch}
+	if err := client.Send(0, &msg); err != nil {
+		t.Fatal(err)
+	}
+
+	respb := make([]byte, zx.ChannelMaxMessageBytes)
+	resph := make([]zx.Handle, zx.ChannelMaxMessageHandles)
+	nb, nh, err := sh.Read(respb[:], resph[:], 0)
+	if err != nil {
+		t.Fatal(err)
+	}
+
+	var header fidl.MessageHeader
+	if err = fidl.UnmarshalHeaderThenMessage(respb[:nb], resph[:nh], &header, &msg); err != nil {
+		t.Fatal(err)
+	}
+
+	if header.Magic != fidl.FidlWireFormatMagicNumberInitial {
+		t.Logf("expected client side to be closed")
+		t.Fatal(err)
 	}
 }
