@@ -527,10 +527,10 @@ const (
 
 type Union1 struct {
 	I_union1Tag `fidl:"u,16,8" fidl2:"u,16,8"`
-	A           [3]int8
-	B           TestSimple
-	C           *TestSimple
-	D           float32
+	A           [3]int8     `fidl:"1140208200"`
+	B           TestSimple  `fidl:"1101191659"`
+	C           *TestSimple `fidl:"310804024"`
+	D           float32     `fidl:"1193101976"`
 }
 
 func (u *Union1) Which() I_union1Tag {
@@ -594,11 +594,11 @@ const (
 
 type SimpleUnion struct {
 	I_simpleUnionTag `fidl:"u,24,8" fidl2:"u,24,8"`
-	I32              int32
-	I64              int64
-	S                Int64Struct
-	Os               *Int64Struct
-	Str              string
+	I32              int32        `fidl:"2133387115"`
+	I64              int64        `fidl:"809723265"`
+	S                Int64Struct  `fidl:"1133668882"`
+	Os               *Int64Struct `fidl:"1823223580"`
+	Str              string       `fidl:"1886911784,"`
 }
 
 func (u *SimpleUnion) Which() I_simpleUnionTag {
@@ -670,8 +670,8 @@ const (
 
 type IpAddressConfig struct {
 	I_ipAddressConfigTag `fidl:"u,28,4" fidl2:"u,28,4"`
-	PaddingSize24Align4  [6]uint32
-	Dhcp                 bool
+	PaddingSize24Align4  [6]uint32 `fidl:"1850696643"`
+	Dhcp                 bool      `fidl:"500027731"`
 }
 
 func (u *IpAddressConfig) Which() I_ipAddressConfigTag {
@@ -1005,7 +1005,7 @@ const (
 
 type test1EchoRequest struct {
 	_  struct{} `fidl:"s,16,0" fidl2:"s,16,0"`
-	In *string
+	In *string  `fidl:"0,"`
 }
 
 var _mtest1EchoRequest = _bindings.CreateLazyMarshaler(test1EchoRequest{})
@@ -1016,7 +1016,7 @@ func (msg *test1EchoRequest) Marshaler() _bindings.Marshaler {
 
 type test1EchoResponse struct {
 	_   struct{} `fidl:"s,16,0" fidl2:"s,16,0"`
-	Out *string
+	Out *string  `fidl:"0,"`
 }
 
 var _mtest1EchoResponse = _bindings.CreateLazyMarshaler(test1EchoResponse{})
@@ -1027,7 +1027,7 @@ func (msg *test1EchoResponse) Marshaler() _bindings.Marshaler {
 
 type test1SurpriseResponse struct {
 	_   struct{} `fidl:"s,16,0" fidl2:"s,16,0"`
-	Foo string
+	Foo string   `fidl:"0,"`
 }
 
 var _mtest1SurpriseResponse = _bindings.CreateLazyMarshaler(test1SurpriseResponse{})
@@ -1043,20 +1043,20 @@ func (p *Test1Interface) Echo(in *string) (*string, error) {
 		In: in,
 	}
 	resp_ := &test1EchoResponse{}
-	err := ((*_bindings.ChannelProxy)(p)).Call(Test1EchoOrdinal, req_, resp_)
+	err := ((*_bindings.ChannelProxy)(p)).Call(Test1EchoGenOrdinal, req_, resp_, Test1EchoOrdinal, Test1EchoGenOrdinal)
 	return resp_.Out, err
 }
 
 func (p *Test1Interface) NoResponse() error {
 	var req_ _bindings.Message
-	err := ((*_bindings.ChannelProxy)(p)).Send(Test1NoResponseOrdinal, req_)
+	err := ((*_bindings.ChannelProxy)(p)).Send(Test1NoResponseGenOrdinal, req_)
 	return err
 }
 
 func (p *Test1Interface) EmptyResponse() error {
 	var req_ _bindings.Message
 	var resp_ _bindings.Message
-	err := ((*_bindings.ChannelProxy)(p)).Call(Test1EmptyResponseOrdinal, req_, resp_)
+	err := ((*_bindings.ChannelProxy)(p)).Call(Test1EmptyResponseGenOrdinal, req_, resp_, Test1EmptyResponseOrdinal, Test1EmptyResponseGenOrdinal)
 	return err
 }
 
@@ -1131,7 +1131,7 @@ func (p *Test1EventProxy) Surprise(foo string) error {
 	event_ := &test1SurpriseResponse{
 		Foo: foo,
 	}
-	return ((*_bindings.ChannelProxy)(p)).Send(Test1SurpriseOrdinal, event_)
+	return ((*_bindings.ChannelProxy)(p)).Send(Test1SurpriseGenOrdinal, event_)
 }
 
 type EthernetDeviceInterface _bindings.ChannelProxy
