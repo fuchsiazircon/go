@@ -475,6 +475,17 @@ func (msg *StructOfTableWithStringAndVector) Marshaler() _bindings.Marshaler {
 	return _mStructOfTableWithStringAndVector
 }
 
+type UnionWithBoundStringStruct struct {
+	_ struct{}             `fidl:"s,24,8" fidl2:"s,24,8"`
+	V UnionWithBoundString `fidl:"0"`
+}
+
+var _mUnionWithBoundStringStruct = _bindings.CreateLazyMarshaler(UnionWithBoundStringStruct{})
+
+func (msg *UnionWithBoundStringStruct) Marshaler() _bindings.Marshaler {
+	return _mUnionWithBoundStringStruct
+}
+
 type Int64Struct struct {
 	_ struct{} `fidl:"s,8,8" fidl2:"s,8,8"`
 	X int64    `fidl:"0"`
@@ -544,8 +555,8 @@ const (
 
 type IpAddressConfig struct {
 	I_ipAddressConfigTag `fidl:"u,28,4" fidl2:"u,28,4"`
-	PaddingSize24Align4  [6]uint32
-	Dhcp                 bool
+	PaddingSize24Align4  [6]uint32 `fidl:"1136452149"`
+	Dhcp                 bool      `fidl:"1619238975"`
 }
 
 func (u *IpAddressConfig) Which() I_ipAddressConfigTag {
@@ -584,8 +595,8 @@ const (
 
 type UnionWithEmptyStruct struct {
 	I_unionWithEmptyStructTag `fidl:"u,16,8" fidl2:"u,16,8"`
-	S                         EmptyStruct
-	S2                        *EmptyStruct
+	S                         EmptyStruct  `fidl:"2012545430"`
+	S2                        *EmptyStruct `fidl:"1404939714"`
 }
 
 func (u *UnionWithEmptyStruct) Which() I_unionWithEmptyStructTag {
@@ -614,6 +625,33 @@ func UnionWithEmptyStructWithS2(s2 *EmptyStruct) UnionWithEmptyStruct {
 	return _u
 }
 
+type I_unionWithBoundStringTag uint32
+
+const (
+	_ I_unionWithBoundStringTag = iota
+	UnionWithBoundStringBoundFiveStr
+)
+
+type UnionWithBoundString struct {
+	I_unionWithBoundStringTag `fidl:"u,24,8" fidl2:"u,24,8"`
+	BoundFiveStr              string `fidl:"921366385,5"`
+}
+
+func (u *UnionWithBoundString) Which() I_unionWithBoundStringTag {
+	return u.I_unionWithBoundStringTag
+}
+
+func (u *UnionWithBoundString) SetBoundFiveStr(boundFiveStr string) {
+	u.I_unionWithBoundStringTag = UnionWithBoundStringBoundFiveStr
+	u.BoundFiveStr = boundFiveStr
+}
+
+func UnionWithBoundStringWithBoundFiveStr(boundFiveStr string) UnionWithBoundString {
+	var _u UnionWithBoundString
+	_u.SetBoundFiveStr(boundFiveStr)
+	return _u
+}
+
 type I_simpleUnionTag uint32
 
 const (
@@ -627,11 +665,11 @@ const (
 
 type SimpleUnion struct {
 	I_simpleUnionTag `fidl:"u,24,8" fidl2:"u,24,8"`
-	I32              int32
-	I64              int64
-	S                Int64Struct
-	Os               *Int64Struct
-	Str              string
+	I32              int32        `fidl:"1667828146"`
+	I64              int64        `fidl:"1110539033"`
+	S                Int64Struct  `fidl:"684890561"`
+	Os               *Int64Struct `fidl:"1501363482"`
+	Str              string       `fidl:"498325473,"`
 }
 
 func (u *SimpleUnion) Which() I_simpleUnionTag {
