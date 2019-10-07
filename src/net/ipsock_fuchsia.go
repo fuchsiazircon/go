@@ -153,7 +153,7 @@ func dialFuchsia(ctx context.Context, net string, laddr, raddr sockaddr) (fd *ne
 		}
 		b = b[:addrlen]
 		code, err := fd.sock.Connect(b)
-		if code == syscall.EINPROGRESS {
+		if syscall.Errno(code) == syscall.EINPROGRESS {
 			if obs, err := fd.sock.Wait(mxnet.MXSIO_SIGNAL_OUTGOING|zx.SignalSocketPeerClosed, zx.TimensecInfinite); err != nil {
 				return nil, err
 			} else if obs&zx.SignalSocketPeerClosed != 0 {

@@ -212,7 +212,7 @@ func (fd *FD) Accept() (*zxsocket.Socket, error) {
 
 	if s, ok := syscall.FDIOForFD(fd.Sysfd).(*zxsocket.Socket); ok {
 		code, control, err := s.Accept(0)
-		if code == syscall.EAGAIN {
+		if syscall.Errno(code) == syscall.EAGAIN {
 			// TODO: non-blocking support, pass this to the poller
 			if obs, err := s.Wait(mxnet.MXSIO_SIGNAL_INCOMING|zx.SignalSocketPeerClosed, zx.TimensecInfinite); err != nil {
 				return nil, err

@@ -5,8 +5,8 @@
 package syscall
 
 const (
-	EAGAIN      = 11
-	EINPROGRESS = 115
+	EAGAIN      = Errno(11)
+	EINPROGRESS = Errno(115)
 )
 
 const (
