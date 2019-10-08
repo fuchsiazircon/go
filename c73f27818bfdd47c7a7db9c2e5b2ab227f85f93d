@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "b44170e1_50ff1b43",
+        "filename": "src/syscall/zx/fidl/message.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 43,
+      "author": {
+        "id": 5100
+      },
+      "writtenOn": "2019-10-08T20:48:54Z",
+      "side": 1,
+      "message": "Should we define a list of supported numbers somewhere so it is easy to add / remove from in the future?",
+      "range": {
+        "startLine": 42,
+        "startChar": 52,
+        "endLine": 43,
+        "endChar": 53
+      },
+      "revId": "c73f27818bfdd47c7a7db9c2e5b2ab227f85f93d",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    }
+  ]
+}
