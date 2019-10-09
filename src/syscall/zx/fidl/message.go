@@ -84,6 +84,5 @@ func UnmarshalHeaderThenMessage(data []byte, handles []zx.Handle, header *Messag
 }
 
 func shouldDecodeUnionsFromXunionBytes(header *MessageHeader) bool {
-	// TODO(fxb/37361) Implement this predicate.
-	return false
+	return (header.Flags[0] & 1) != 0
 }
