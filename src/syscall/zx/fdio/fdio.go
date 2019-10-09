@@ -22,7 +22,6 @@ type FDIO interface {
 	Sync() error
 	GetAttr() (io.NodeAttributes, error)
 	SetAttr(flags uint32, attr io.NodeAttributes) error
-	Ioctl(op uint32, max uint64, in []byte, handles []zx.Handle) ([]byte, []zx.Handle, error)
 
 	Read(data []byte) (int, error)
 	ReadAt(data []byte, off int64) (int, error)

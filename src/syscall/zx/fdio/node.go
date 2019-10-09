@@ -143,17 +143,6 @@ func (n *Node) SetAttr(flags uint32, attr io.NodeAttributes) error {
 	return nil
 }
 
-// Ioctl calls an ioctl on Node.
-func (n *Node) Ioctl(op uint32, max uint64, in []byte, handles []zx.Handle) ([]byte, []zx.Handle, error) {
-	status, h, b, err := n.NodeInterface.Ioctl(op, max, handles, in)
-	if err != nil {
-		return nil, nil, err
-	} else if zx.Status(status) != zx.ErrOk {
-		return nil, nil, &zx.Error{Status: zx.Status(status), Text: "io.node"}
-	}
-	return b, h, nil
-}
-
 // Read implements FDIO for Node.
 func (n *Node) Read(data []byte) (int, error) {
 	return 0, &zx.Error{Status: zx.ErrNotSupported, Text: "io.node"}

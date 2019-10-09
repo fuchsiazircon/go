@@ -64,10 +64,6 @@ func (f *Pipe) SetAttr(flags uint32, attr io.NodeAttributes) error {
 	return &zx.Error{Status: zx.ErrNotSupported, Text: "fdio.Pipe"}
 }
 
-func (f *Pipe) Ioctl(op uint32, max uint64, in []byte, handles []zx.Handle) ([]byte, []zx.Handle, error) {
-	return nil, nil, &zx.Error{Status: zx.ErrNotSupported, Text: "fdio.Pipe"}
-}
-
 func (f *Pipe) Read(data []byte) (int, error) {
 	for {
 		n, err := f.s.Read(data, 0)

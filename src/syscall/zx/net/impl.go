@@ -31,8 +31,6 @@ const (
 	ControlGetAttrGenOrdinal     uint64 = 0x78985e216314dafd
 	ControlSetAttrOrdinal        uint64 = 0xbd5559a00000000
 	ControlSetAttrGenOrdinal     uint64 = 0x4186c0f40d938f46
-	ControlIoctlOrdinal          uint64 = 0x35f3aca700000000
-	ControlIoctlGenOrdinal       uint64 = 0x45afae358dcb5b88
 	ControlBindOrdinal           uint64 = 0x147441ed00000000
 	ControlBindGenOrdinal        uint64 = 0x369838aa5347aa8f
 	ControlConnectOrdinal        uint64 = 0x237ed33800000000
@@ -49,8 +47,6 @@ const (
 	ControlSetSockOptGenOrdinal  uint64 = 0x24e784a5e281b466
 	ControlGetSockOptOrdinal     uint64 = 0x3685367800000000
 	ControlGetSockOptGenOrdinal  uint64 = 0x66298180e94aa6b4
-	ControlIoctlPosixOrdinal     uint64 = 0x50a8f69d00000000
-	ControlIoctlPosixGenOrdinal  uint64 = 0x47466fcb0021432d
 )
 
 type controlCloneRequest struct {
@@ -145,36 +141,9 @@ func (msg *controlSetAttrResponse) Marshaler() _bindings.Marshaler {
 	return _mcontrolSetAttrResponse
 }
 
-type controlIoctlRequest struct {
-	_       struct{}     `fidl:"s,48,0" fidl2:"s,48,0"`
-	Opcode  uint32       `fidl:"0"`
-	MaxOut  uint64       `fidl:"8"`
-	Handles []_zx.Handle `fidl:"16,2,0" fidl2:"2,0"`
-	In      []uint8      `fidl:"32,8192" fidl2:"8192"`
-}
-
-var _mcontrolIoctlRequest = _bindings.CreateLazyMarshaler(controlIoctlRequest{})
-
-func (msg *controlIoctlRequest) Marshaler() _bindings.Marshaler {
-	return _mcontrolIoctlRequest
-}
-
-type controlIoctlResponse struct {
-	_       struct{}     `fidl:"s,40,0" fidl2:"s,40,0"`
-	S       int32        `fidl:"0"`
-	Handles []_zx.Handle `fidl:"8,2,0" fidl2:"2,0"`
-	Out     []uint8      `fidl:"24,8192" fidl2:"8192"`
-}
-
-var _mcontrolIoctlResponse = _bindings.CreateLazyMarshaler(controlIoctlResponse{})
-
-func (msg *controlIoctlResponse) Marshaler() _bindings.Marshaler {
-	return _mcontrolIoctlResponse
-}
-
 type controlBindRequest struct {
 	_    struct{} `fidl:"s,16,0" fidl2:"s,16,0"`
-	Addr []uint8  `fidl:"0,"`
+	Addr []uint8  `fidl:"0,128" fidl2:"128"`
 }
 
 var _mcontrolBindRequest = _bindings.CreateLazyMarshaler(controlBindRequest{})
@@ -196,7 +165,7 @@ func (msg *controlBindResponse) Marshaler() _bindings.Marshaler {
 
 type controlConnectRequest struct {
 	_    struct{} `fidl:"s,16,0" fidl2:"s,16,0"`
-	Addr []uint8  `fidl:"0,"`
+	Addr []uint8  `fidl:"0,128" fidl2:"128"`
 }
 
 var _mcontrolConnectRequest = _bindings.CreateLazyMarshaler(controlConnectRequest{})
@@ -264,7 +233,7 @@ func (msg *controlAcceptResponse) Marshaler() _bindings.Marshaler {
 type controlGetSockNameResponse struct {
 	_    struct{} `fidl:"s,24,0" fidl2:"s,24,0"`
 	Code int16    `fidl:"0"`
-	Addr []uint8  `fidl:"8,"`
+	Addr []uint8  `fidl:"8,128" fidl2:"128"`
 }
 
 var _mcontrolGetSockNameResponse = _bindings.CreateLazyMarshaler(controlGetSockNameResponse{})
@@ -276,7 +245,7 @@ func (msg *controlGetSockNameResponse) Marshaler() _bindings.Marshaler {
 type controlGetPeerNameResponse struct {
 	_    struct{} `fidl:"s,24,0" fidl2:"s,24,0"`
 	Code int16    `fidl:"0"`
-	Addr []uint8  `fidl:"8,"`
+	Addr []uint8  `fidl:"8,128" fidl2:"128"`
 }
 
 var _mcontrolGetPeerNameResponse = _bindings.CreateLazyMarshaler(controlGetPeerNameResponse{})
@@ -289,7 +258,7 @@ type controlSetSockOptRequest struct {
 	_       struct{} `fidl:"s,24,0" fidl2:"s,24,0"`
 	Level   int16    `fidl:"0"`
 	Optname int16    `fidl:"2"`
-	Optval  []uint8  `fidl:"8,"`
+	Optval  []uint8  `fidl:"8,900" fidl2:"900"`
 }
 
 var _mcontrolSetSockOptRequest = _bindings.CreateLazyMarshaler(controlSetSockOptRequest{})
@@ -324,37 +293,13 @@ func (msg *controlGetSockOptRequest) Marshaler() _bindings.Marshaler {
 type controlGetSockOptResponse struct {
 	_      struct{} `fidl:"s,24,0" fidl2:"s,24,0"`
 	Code   int16    `fidl:"0"`
-	Optval []uint8  `fidl:"8,"`
+	Optval []uint8  `fidl:"8,900" fidl2:"900"`
 }
 
 var _mcontrolGetSockOptResponse = _bindings.CreateLazyMarshaler(controlGetSockOptResponse{})
 
 func (msg *controlGetSockOptResponse) Marshaler() _bindings.Marshaler {
 	return _mcontrolGetSockOptResponse
-}
-
-type controlIoctlPosixRequest struct {
-	_   struct{} `fidl:"s,24,0" fidl2:"s,24,0"`
-	Req int16    `fidl:"0"`
-	In  []uint8  `fidl:"8,"`
-}
-
-var _mcontrolIoctlPosixRequest = _bindings.CreateLazyMarshaler(controlIoctlPosixRequest{})
-
-func (msg *controlIoctlPosixRequest) Marshaler() _bindings.Marshaler {
-	return _mcontrolIoctlPosixRequest
-}
-
-type controlIoctlPosixResponse struct {
-	_    struct{} `fidl:"s,24,0" fidl2:"s,24,0"`
-	Code int16    `fidl:"0"`
-	Out  []uint8  `fidl:"8,"`
-}
-
-var _mcontrolIoctlPosixResponse = _bindings.CreateLazyMarshaler(controlIoctlPosixResponse{})
-
-func (msg *controlIoctlPosixResponse) Marshaler() _bindings.Marshaler {
-	return _mcontrolIoctlPosixResponse
 }
 
 type ControlInterface _bindings.ChannelProxy
@@ -452,19 +397,6 @@ func (p *ControlInterface) SetAttr(flags uint32, attributes fuchsiaio.NodeAttrib
 	return resp_.S, err
 }
 
-// Deprecated. Only for use with compatibility with devhost.
-func (p *ControlInterface) Ioctl(opcode uint32, maxOut uint64, handles []_zx.Handle, in []uint8) (int32, []_zx.Handle, []uint8, error) {
-	req_ := &controlIoctlRequest{
-		Opcode:  opcode,
-		MaxOut:  maxOut,
-		Handles: handles,
-		In:      in,
-	}
-	resp_ := &controlIoctlResponse{}
-	err := ((*_bindings.ChannelProxy)(p)).Call(ControlIoctlOrdinal, req_, resp_, ControlIoctlOrdinal, ControlIoctlGenOrdinal)
-	return resp_.S, resp_.Handles, resp_.Out, err
-}
-
 // Sets the local address used for the socket.
 func (p *ControlInterface) Bind(addr []uint8) (int16, error) {
 	req_ := &controlBindRequest{
@@ -475,7 +407,7 @@ func (p *ControlInterface) Bind(addr []uint8) (int16, error) {
 	return resp_.Code, err
 }
 
-// Initiates a connection to a network endpoint.
+// Initiates a connection to a remote address.
 func (p *ControlInterface) Connect(addr []uint8) (int16, error) {
 	req_ := &controlConnectRequest{
 		Addr: addr,
@@ -485,8 +417,8 @@ func (p *ControlInterface) Connect(addr []uint8) (int16, error) {
 	return resp_.Code, err
 }
 
-// Begin listening for new connections from network endpoints. At most `backlog` connections
-// will be buffered.
+// Begins listening for new incoming connections. At most `backlog` connections will be
+// buffered.
 func (p *ControlInterface) Listen(backlog int16) (int16, error) {
 	req_ := &controlListenRequest{
 		Backlog: backlog,
@@ -496,7 +428,7 @@ func (p *ControlInterface) Listen(backlog int16) (int16, error) {
 	return resp_.Code, err
 }
 
-// Accepts an incoming connection from a network endpoint.
+// Accepts a buffered incoming connection.
 func (p *ControlInterface) Accept(flags int16) (int16, ControlInterface, error) {
 	req_ := &controlAcceptRequest{
 		Flags: flags,
@@ -522,7 +454,7 @@ func (p *ControlInterface) GetPeerName() (int16, []uint8, error) {
 	return resp_.Code, resp_.Addr, err
 }
 
-// Sets a socket option. TODO(NET-1699): link to description of supported socket options.
+// Sets the value of a socket option.
 func (p *ControlInterface) SetSockOpt(level int16, optname int16, optval []uint8) (int16, error) {
 	req_ := &controlSetSockOptRequest{
 		Level:   level,
@@ -534,7 +466,7 @@ func (p *ControlInterface) SetSockOpt(level int16, optname int16, optval []uint8
 	return resp_.Code, err
 }
 
-// Retrieves the current value of a socket option.
+// Retrieves the value of a socket option.
 func (p *ControlInterface) GetSockOpt(level int16, optname int16) (int16, []uint8, error) {
 	req_ := &controlGetSockOptRequest{
 		Level:   level,
@@ -543,17 +475,6 @@ func (p *ControlInterface) GetSockOpt(level int16, optname int16) (int16, []uint
 	resp_ := &controlGetSockOptResponse{}
 	err := ((*_bindings.ChannelProxy)(p)).Call(ControlGetSockOptOrdinal, req_, resp_, ControlGetSockOptOrdinal, ControlGetSockOptGenOrdinal)
 	return resp_.Code, resp_.Optval, err
-}
-
-// Runs operations (e.g., get the receive timestamp of the last packet) on the socket.
-func (p *ControlInterface) IoctlPosix(req int16, in []uint8) (int16, []uint8, error) {
-	req_ := &controlIoctlPosixRequest{
-		Req: req,
-		In:  in,
-	}
-	resp_ := &controlIoctlPosixResponse{}
-	err := ((*_bindings.ChannelProxy)(p)).Call(ControlIoctlPosixOrdinal, req_, resp_, ControlIoctlPosixOrdinal, ControlIoctlPosixGenOrdinal)
-	return resp_.Code, resp_.Out, err
 }
 
 // The control plane for a network socket.
@@ -612,27 +533,23 @@ type Control interface {
 	//
 	// This method requires following rights: `OPEN_RIGHT_WRITABLE`.
 	SetAttr(flags uint32, attributes fuchsiaio.NodeAttributes) (int32, error)
-	// Deprecated. Only for use with compatibility with devhost.
-	Ioctl(opcode uint32, maxOut uint64, handles []_zx.Handle, in []uint8) (int32, []_zx.Handle, []uint8, error)
 	// Sets the local address used for the socket.
 	Bind(addr []uint8) (int16, error)
-	// Initiates a connection to a network endpoint.
+	// Initiates a connection to a remote address.
 	Connect(addr []uint8) (int16, error)
-	// Begin listening for new connections from network endpoints. At most `backlog` connections
-	// will be buffered.
+	// Begins listening for new incoming connections. At most `backlog` connections will be
+	// buffered.
 	Listen(backlog int16) (int16, error)
-	// Accepts an incoming connection from a network endpoint.
+	// Accepts a buffered incoming connection.
 	Accept(flags int16) (int16, ControlInterface, error)
 	// Retrieves the local socket address.
 	GetSockName() (int16, []uint8, error)
 	// Retrieves the remote socket address.
 	GetPeerName() (int16, []uint8, error)
-	// Sets a socket option. TODO(NET-1699): link to description of supported socket options.
+	// Sets the value of a socket option.
 	SetSockOpt(level int16, optname int16, optval []uint8) (int16, error)
-	// Retrieves the current value of a socket option.
+	// Retrieves the value of a socket option.
 	GetSockOpt(level int16, optname int16) (int16, []uint8, error)
-	// Runs operations (e.g., get the receive timestamp of the last packet) on the socket.
-	IoctlPosix(req int16, in []uint8) (int16, []uint8, error)
 }
 
 type ControlTransitionalBase struct{}
@@ -698,19 +615,6 @@ func (s_ *ControlStub) DispatchImpl(ordinal_ uint64, data_ []byte, handles_ []_z
 		s, err_ := s_.Impl.SetAttr(in_.Flags, in_.Attributes)
 		out_ := controlSetAttrResponse{}
 		out_.S = s
-		return &out_, true, err_
-	case ControlIoctlOrdinal:
-		fallthrough
-	case ControlIoctlGenOrdinal:
-		in_ := controlIoctlRequest{}
-		if _, _, err_ := _bindings.Unmarshal(data_, handles_, &in_); err_ != nil {
-			return nil, false, err_
-		}
-		s, handles, out, err_ := s_.Impl.Ioctl(in_.Opcode, in_.MaxOut, in_.Handles, in_.In)
-		out_ := controlIoctlResponse{}
-		out_.S = s
-		out_.Handles = handles
-		out_.Out = out
 		return &out_, true, err_
 	case ControlBindOrdinal:
 		fallthrough
@@ -796,18 +700,6 @@ func (s_ *ControlStub) DispatchImpl(ordinal_ uint64, data_ []byte, handles_ []_z
 		out_.Code = code
 		out_.Optval = optval
 		return &out_, true, err_
-	case ControlIoctlPosixOrdinal:
-		fallthrough
-	case ControlIoctlPosixGenOrdinal:
-		in_ := controlIoctlPosixRequest{}
-		if _, _, err_ := _bindings.Unmarshal(data_, handles_, &in_); err_ != nil {
-			return nil, false, err_
-		}
-		code, out, err_ := s_.Impl.IoctlPosix(in_.Req, in_.In)
-		out_ := controlIoctlPosixResponse{}
-		out_.Code = code
-		out_.Out = out
-		return &out_, true, err_
 	}
 	return nil, false, _bindings.ErrUnknownOrdinal
 }
@@ -867,8 +759,7 @@ func (msg *providerSocketResponse) Marshaler() _bindings.Marshaler {
 
 type ProviderInterface _bindings.ChannelProxy
 
-// Requests a socket with the specified parameters. Values for `code` are defined in
-// errno.h.
+// Requests a socket with the specified parameters. Values for `code` are defined in errno.h.
 func (p *ProviderInterface) Socket(domain int16, type_ int16, protocol int16) (int16, ControlInterface, error) {
 	req_ := &providerSocketRequest{
 		Domain:   domain,
@@ -882,8 +773,7 @@ func (p *ProviderInterface) Socket(domain int16, type_ int16, protocol int16) (i
 
 // Provider implements the POSIX sockets API.
 type Provider interface {
-	// Requests a socket with the specified parameters. Values for `code` are defined in
-	// errno.h.
+	// Requests a socket with the specified parameters. Values for `code` are defined in errno.h.
 	Socket(domain int16, type_ int16, protocol int16) (int16, ControlInterface, error)
 }
 

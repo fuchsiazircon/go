@@ -570,13 +570,6 @@ func OpenFDIO(f fdio.FDIO) (fd int) {
 	return i + fdsOff
 }
 
-func Ioctl(fd int, op uint32, max uint64, in []byte, handles []zx.Handle) ([]byte, []zx.Handle, error) {
-	fdsMu.Lock()
-	f := fds[fd-fdsOff]
-	fdsMu.Unlock()
-	return f.Ioctl(op, max, in, handles)
-}
-
 func Fstat(fd int, stat *Stat_t) (err error) {
 	fdsMu.Lock()
 	f := fds[fd-fdsOff]

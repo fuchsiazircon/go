@@ -108,7 +108,6 @@ const (
 	ModeTypeFile        uint32 = 32768
 	ModeTypeSocket      uint32 = 49152
 	ModeTypeService     uint32 = 65536
-	MaxIoctlHandles     uint64 = 2
 	// The maximal buffer size which can be transmitted for buffered operations.
 	// This capacity is currently set somewhat arbitrarily.
 	MaxBuf uint64 = 8192
@@ -516,8 +515,6 @@ const (
 	NodeGetAttrGenOrdinal  uint64 = 0x78985e216314dafd
 	NodeSetAttrOrdinal     uint64 = 0xbd5559a00000000
 	NodeSetAttrGenOrdinal  uint64 = 0x4186c0f40d938f46
-	NodeIoctlOrdinal       uint64 = 0x35f3aca700000000
-	NodeIoctlGenOrdinal    uint64 = 0x45afae358dcb5b88
 )
 
 type nodeCloneRequest struct {
@@ -610,33 +607,6 @@ var _mnodeSetAttrResponse = _bindings.CreateLazyMarshaler(nodeSetAttrResponse{})
 
 func (msg *nodeSetAttrResponse) Marshaler() _bindings.Marshaler {
 	return _mnodeSetAttrResponse
-}
-
-type nodeIoctlRequest struct {
-	_       struct{}     `fidl:"s,48,0" fidl2:"s,48,0"`
-	Opcode  uint32       `fidl:"0"`
-	MaxOut  uint64       `fidl:"8"`
-	Handles []_zx.Handle `fidl:"16,2,0" fidl2:"2,0"`
-	In      []uint8      `fidl:"32,8192" fidl2:"8192"`
-}
-
-var _mnodeIoctlRequest = _bindings.CreateLazyMarshaler(nodeIoctlRequest{})
-
-func (msg *nodeIoctlRequest) Marshaler() _bindings.Marshaler {
-	return _mnodeIoctlRequest
-}
-
-type nodeIoctlResponse struct {
-	_       struct{}     `fidl:"s,40,0" fidl2:"s,40,0"`
-	S       int32        `fidl:"0"`
-	Handles []_zx.Handle `fidl:"8,2,0" fidl2:"2,0"`
-	Out     []uint8      `fidl:"24,8192" fidl2:"8192"`
-}
-
-var _mnodeIoctlResponse = _bindings.CreateLazyMarshaler(nodeIoctlResponse{})
-
-func (msg *nodeIoctlResponse) Marshaler() _bindings.Marshaler {
-	return _mnodeIoctlResponse
 }
 
 type NodeInterface _bindings.ChannelProxy
@@ -734,19 +704,6 @@ func (p *NodeInterface) SetAttr(flags uint32, attributes NodeAttributes) (int32,
 	return resp_.S, err
 }
 
-// Deprecated. Only for use with compatibility with devhost.
-func (p *NodeInterface) Ioctl(opcode uint32, maxOut uint64, handles []_zx.Handle, in []uint8) (int32, []_zx.Handle, []uint8, error) {
-	req_ := &nodeIoctlRequest{
-		Opcode:  opcode,
-		MaxOut:  maxOut,
-		Handles: handles,
-		In:      in,
-	}
-	resp_ := &nodeIoctlResponse{}
-	err := ((*_bindings.ChannelProxy)(p)).Call(NodeIoctlOrdinal, req_, resp_, NodeIoctlOrdinal, NodeIoctlGenOrdinal)
-	return resp_.S, resp_.Handles, resp_.Out, err
-}
-
 // Node defines the minimal interface for entities which can be accessed in a filesystem.
 type Node interface {
 	// Create another connection to the same remote object.
@@ -795,8 +752,6 @@ type Node interface {
 	//
 	// This method requires following rights: `OPEN_RIGHT_WRITABLE`.
 	SetAttr(flags uint32, attributes NodeAttributes) (int32, error)
-	// Deprecated. Only for use with compatibility with devhost.
-	Ioctl(opcode uint32, maxOut uint64, handles []_zx.Handle, in []uint8) (int32, []_zx.Handle, []uint8, error)
 }
 
 type NodeTransitionalBase struct{}
@@ -863,19 +818,6 @@ func (s_ *NodeStub) DispatchImpl(ordinal_ uint64, data_ []byte, handles_ []_zx.H
 		out_ := nodeSetAttrResponse{}
 		out_.S = s
 		return &out_, true, err_
-	case NodeIoctlOrdinal:
-		fallthrough
-	case NodeIoctlGenOrdinal:
-		in_ := nodeIoctlRequest{}
-		if _, _, err_ := _bindings.Unmarshal(data_, handles_, &in_); err_ != nil {
-			return nil, false, err_
-		}
-		s, handles, out, err_ := s_.Impl.Ioctl(in_.Opcode, in_.MaxOut, in_.Handles, in_.In)
-		out_ := nodeIoctlResponse{}
-		out_.S = s
-		out_.Handles = handles
-		out_.Out = out
-		return &out_, true, err_
 	}
 	return nil, false, _bindings.ErrUnknownOrdinal
 }
@@ -918,8 +860,6 @@ const (
 	FileGetAttrGenOrdinal   uint64 = 0x78985e216314dafd
 	FileSetAttrOrdinal      uint64 = 0xbd5559a00000000
 	FileSetAttrGenOrdinal   uint64 = 0x4186c0f40d938f46
-	FileIoctlOrdinal        uint64 = 0x35f3aca700000000
-	FileIoctlGenOrdinal     uint64 = 0x45afae358dcb5b88
 	FileReadOrdinal         uint64 = 0x25f7418400000000
 	FileReadGenOrdinal      uint64 = 0x29b2b7074c95208c
 	FileReadAtOrdinal       uint64 = 0x7c724dc400000000
@@ -1030,33 +970,6 @@ var _mfileSetAttrResponse = _bindings.CreateLazyMarshaler(fileSetAttrResponse{})
 
 func (msg *fileSetAttrResponse) Marshaler() _bindings.Marshaler {
 	return _mfileSetAttrResponse
-}
-
-type fileIoctlRequest struct {
-	_       struct{}     `fidl:"s,48,0" fidl2:"s,48,0"`
-	Opcode  uint32       `fidl:"0"`
-	MaxOut  uint64       `fidl:"8"`
-	Handles []_zx.Handle `fidl:"16,2,0" fidl2:"2,0"`
-	In      []uint8      `fidl:"32,8192" fidl2:"8192"`
-}
-
-var _mfileIoctlRequest = _bindings.CreateLazyMarshaler(fileIoctlRequest{})
-
-func (msg *fileIoctlRequest) Marshaler() _bindings.Marshaler {
-	return _mfileIoctlRequest
-}
-
-type fileIoctlResponse struct {
-	_       struct{}     `fidl:"s,40,0" fidl2:"s,40,0"`
-	S       int32        `fidl:"0"`
-	Handles []_zx.Handle `fidl:"8,2,0" fidl2:"2,0"`
-	Out     []uint8      `fidl:"24,8192" fidl2:"8192"`
-}
-
-var _mfileIoctlResponse = _bindings.CreateLazyMarshaler(fileIoctlResponse{})
-
-func (msg *fileIoctlResponse) Marshaler() _bindings.Marshaler {
-	return _mfileIoctlResponse
 }
 
 type fileReadRequest struct {
@@ -1351,19 +1264,6 @@ func (p *FileInterface) SetAttr(flags uint32, attributes NodeAttributes) (int32,
 	return resp_.S, err
 }
 
-// Deprecated. Only for use with compatibility with devhost.
-func (p *FileInterface) Ioctl(opcode uint32, maxOut uint64, handles []_zx.Handle, in []uint8) (int32, []_zx.Handle, []uint8, error) {
-	req_ := &fileIoctlRequest{
-		Opcode:  opcode,
-		MaxOut:  maxOut,
-		Handles: handles,
-		In:      in,
-	}
-	resp_ := &fileIoctlResponse{}
-	err := ((*_bindings.ChannelProxy)(p)).Call(FileIoctlOrdinal, req_, resp_, FileIoctlOrdinal, FileIoctlGenOrdinal)
-	return resp_.S, resp_.Handles, resp_.Out, err
-}
-
 // Reads `count` bytes at the seek offset.
 // The seek offset is moved forward by the number of bytes read.
 //
@@ -1534,8 +1434,6 @@ type File interface {
 	//
 	// This method requires following rights: `OPEN_RIGHT_WRITABLE`.
 	SetAttr(flags uint32, attributes NodeAttributes) (int32, error)
-	// Deprecated. Only for use with compatibility with devhost.
-	Ioctl(opcode uint32, maxOut uint64, handles []_zx.Handle, in []uint8) (int32, []_zx.Handle, []uint8, error)
 	// Reads `count` bytes at the seek offset.
 	// The seek offset is moved forward by the number of bytes read.
 	//
@@ -1650,19 +1548,6 @@ func (s_ *FileStub) DispatchImpl(ordinal_ uint64, data_ []byte, handles_ []_zx.H
 		s, err_ := s_.Impl.SetAttr(in_.Flags, in_.Attributes)
 		out_ := fileSetAttrResponse{}
 		out_.S = s
-		return &out_, true, err_
-	case FileIoctlOrdinal:
-		fallthrough
-	case FileIoctlGenOrdinal:
-		in_ := fileIoctlRequest{}
-		if _, _, err_ := _bindings.Unmarshal(data_, handles_, &in_); err_ != nil {
-			return nil, false, err_
-		}
-		s, handles, out, err_ := s_.Impl.Ioctl(in_.Opcode, in_.MaxOut, in_.Handles, in_.In)
-		out_ := fileIoctlResponse{}
-		out_.S = s
-		out_.Handles = handles
-		out_.Out = out
 		return &out_, true, err_
 	case FileReadOrdinal:
 		fallthrough
@@ -1885,8 +1770,6 @@ const (
 	DirectoryGetAttrGenOrdinal     uint64 = 0x78985e216314dafd
 	DirectorySetAttrOrdinal        uint64 = 0xbd5559a00000000
 	DirectorySetAttrGenOrdinal     uint64 = 0x4186c0f40d938f46
-	DirectoryIoctlOrdinal          uint64 = 0x35f3aca700000000
-	DirectoryIoctlGenOrdinal       uint64 = 0x45afae358dcb5b88
 	DirectoryOpenOrdinal           uint64 = 0x77e4cceb00000000
 	DirectoryOpenGenOrdinal        uint64 = 0x2c5044561d685ec0
 	DirectoryUnlinkOrdinal         uint64 = 0x2cbadb1900000000
@@ -1995,33 +1878,6 @@ var _mdirectorySetAttrResponse = _bindings.CreateLazyMarshaler(directorySetAttrR
 
 func (msg *directorySetAttrResponse) Marshaler() _bindings.Marshaler {
 	return _mdirectorySetAttrResponse
-}
-
-type directoryIoctlRequest struct {
-	_       struct{}     `fidl:"s,48,0" fidl2:"s,48,0"`
-	Opcode  uint32       `fidl:"0"`
-	MaxOut  uint64       `fidl:"8"`
-	Handles []_zx.Handle `fidl:"16,2,0" fidl2:"2,0"`
-	In      []uint8      `fidl:"32,8192" fidl2:"8192"`
-}
-
-var _mdirectoryIoctlRequest = _bindings.CreateLazyMarshaler(directoryIoctlRequest{})
-
-func (msg *directoryIoctlRequest) Marshaler() _bindings.Marshaler {
-	return _mdirectoryIoctlRequest
-}
-
-type directoryIoctlResponse struct {
-	_       struct{}     `fidl:"s,40,0" fidl2:"s,40,0"`
-	S       int32        `fidl:"0"`
-	Handles []_zx.Handle `fidl:"8,2,0" fidl2:"2,0"`
-	Out     []uint8      `fidl:"24,8192" fidl2:"8192"`
-}
-
-var _mdirectoryIoctlResponse = _bindings.CreateLazyMarshaler(directoryIoctlResponse{})
-
-func (msg *directoryIoctlResponse) Marshaler() _bindings.Marshaler {
-	return _mdirectoryIoctlResponse
 }
 
 type directoryOpenRequest struct {
@@ -2273,19 +2129,6 @@ func (p *DirectoryInterface) SetAttr(flags uint32, attributes NodeAttributes) (i
 	return resp_.S, err
 }
 
-// Deprecated. Only for use with compatibility with devhost.
-func (p *DirectoryInterface) Ioctl(opcode uint32, maxOut uint64, handles []_zx.Handle, in []uint8) (int32, []_zx.Handle, []uint8, error) {
-	req_ := &directoryIoctlRequest{
-		Opcode:  opcode,
-		MaxOut:  maxOut,
-		Handles: handles,
-		In:      in,
-	}
-	resp_ := &directoryIoctlResponse{}
-	err := ((*_bindings.ChannelProxy)(p)).Call(DirectoryIoctlOrdinal, req_, resp_, DirectoryIoctlOrdinal, DirectoryIoctlGenOrdinal)
-	return resp_.S, resp_.Handles, resp_.Out, err
-}
-
 // Opens a new object relative to this directory object.
 //
 // `path` may contain multiple segments, separated by "/" characters,
@@ -2525,8 +2368,6 @@ type Directory interface {
 	//
 	// This method requires following rights: `OPEN_RIGHT_WRITABLE`.
 	SetAttr(flags uint32, attributes NodeAttributes) (int32, error)
-	// Deprecated. Only for use with compatibility with devhost.
-	Ioctl(opcode uint32, maxOut uint64, handles []_zx.Handle, in []uint8) (int32, []_zx.Handle, []uint8, error)
 	// Opens a new object relative to this directory object.
 	//
 	// `path` may contain multiple segments, separated by "/" characters,
@@ -2716,19 +2557,6 @@ func (s_ *DirectoryStub) DispatchImpl(ordinal_ uint64, data_ []byte, handles_ []
 		out_ := directorySetAttrResponse{}
 		out_.S = s
 		return &out_, true, err_
-	case DirectoryIoctlOrdinal:
-		fallthrough
-	case DirectoryIoctlGenOrdinal:
-		in_ := directoryIoctlRequest{}
-		if _, _, err_ := _bindings.Unmarshal(data_, handles_, &in_); err_ != nil {
-			return nil, false, err_
-		}
-		s, handles, out, err_ := s_.Impl.Ioctl(in_.Opcode, in_.MaxOut, in_.Handles, in_.In)
-		out_ := directoryIoctlResponse{}
-		out_.S = s
-		out_.Handles = handles
-		out_.Out = out
-		return &out_, true, err_
 	case DirectoryOpenOrdinal:
 		fallthrough
 	case DirectoryOpenGenOrdinal:
@@ -2851,8 +2679,6 @@ const (
 	DirectoryAdminGetAttrGenOrdinal         uint64 = 0x78985e216314dafd
 	DirectoryAdminSetAttrOrdinal            uint64 = 0xbd5559a00000000
 	DirectoryAdminSetAttrGenOrdinal         uint64 = 0x4186c0f40d938f46
-	DirectoryAdminIoctlOrdinal              uint64 = 0x35f3aca700000000
-	DirectoryAdminIoctlGenOrdinal           uint64 = 0x45afae358dcb5b88
 	DirectoryAdminOpenOrdinal               uint64 = 0x77e4cceb00000000
 	DirectoryAdminOpenGenOrdinal            uint64 = 0x2c5044561d685ec0
 	DirectoryAdminUnlinkOrdinal             uint64 = 0x2cbadb1900000000
@@ -2973,33 +2799,6 @@ var _mdirectoryAdminSetAttrResponse = _bindings.CreateLazyMarshaler(directoryAdm
 
 func (msg *directoryAdminSetAttrResponse) Marshaler() _bindings.Marshaler {
 	return _mdirectoryAdminSetAttrResponse
-}
-
-type directoryAdminIoctlRequest struct {
-	_       struct{}     `fidl:"s,48,0" fidl2:"s,48,0"`
-	Opcode  uint32       `fidl:"0"`
-	MaxOut  uint64       `fidl:"8"`
-	Handles []_zx.Handle `fidl:"16,2,0" fidl2:"2,0"`
-	In      []uint8      `fidl:"32,8192" fidl2:"8192"`
-}
-
-var _mdirectoryAdminIoctlRequest = _bindings.CreateLazyMarshaler(directoryAdminIoctlRequest{})
-
-func (msg *directoryAdminIoctlRequest) Marshaler() _bindings.Marshaler {
-	return _mdirectoryAdminIoctlRequest
-}
-
-type directoryAdminIoctlResponse struct {
-	_       struct{}     `fidl:"s,40,0" fidl2:"s,40,0"`
-	S       int32        `fidl:"0"`
-	Handles []_zx.Handle `fidl:"8,2,0" fidl2:"2,0"`
-	Out     []uint8      `fidl:"24,8192" fidl2:"8192"`
-}
-
-var _mdirectoryAdminIoctlResponse = _bindings.CreateLazyMarshaler(directoryAdminIoctlResponse{})
-
-func (msg *directoryAdminIoctlResponse) Marshaler() _bindings.Marshaler {
-	return _mdirectoryAdminIoctlResponse
 }
 
 type directoryAdminOpenRequest struct {
@@ -3344,19 +3143,6 @@ func (p *DirectoryAdminInterface) SetAttr(flags uint32, attributes NodeAttribute
 	return resp_.S, err
 }
 
-// Deprecated. Only for use with compatibility with devhost.
-func (p *DirectoryAdminInterface) Ioctl(opcode uint32, maxOut uint64, handles []_zx.Handle, in []uint8) (int32, []_zx.Handle, []uint8, error) {
-	req_ := &directoryAdminIoctlRequest{
-		Opcode:  opcode,
-		MaxOut:  maxOut,
-		Handles: handles,
-		In:      in,
-	}
-	resp_ := &directoryAdminIoctlResponse{}
-	err := ((*_bindings.ChannelProxy)(p)).Call(DirectoryAdminIoctlOrdinal, req_, resp_, DirectoryAdminIoctlOrdinal, DirectoryAdminIoctlGenOrdinal)
-	return resp_.S, resp_.Handles, resp_.Out, err
-}
-
 // Opens a new object relative to this directory object.
 //
 // `path` may contain multiple segments, separated by "/" characters,
@@ -3657,8 +3443,6 @@ type DirectoryAdmin interface {
 	//
 	// This method requires following rights: `OPEN_RIGHT_WRITABLE`.
 	SetAttr(flags uint32, attributes NodeAttributes) (int32, error)
-	// Deprecated. Only for use with compatibility with devhost.
-	Ioctl(opcode uint32, maxOut uint64, handles []_zx.Handle, in []uint8) (int32, []_zx.Handle, []uint8, error)
 	// Opens a new object relative to this directory object.
 	//
 	// `path` may contain multiple segments, separated by "/" characters,
@@ -3865,19 +3649,6 @@ func (s_ *DirectoryAdminStub) DispatchImpl(ordinal_ uint64, data_ []byte, handle
 		s, err_ := s_.Impl.SetAttr(in_.Flags, in_.Attributes)
 		out_ := directoryAdminSetAttrResponse{}
 		out_.S = s
-		return &out_, true, err_
-	case DirectoryAdminIoctlOrdinal:
-		fallthrough
-	case DirectoryAdminIoctlGenOrdinal:
-		in_ := directoryAdminIoctlRequest{}
-		if _, _, err_ := _bindings.Unmarshal(data_, handles_, &in_); err_ != nil {
-			return nil, false, err_
-		}
-		s, handles, out, err_ := s_.Impl.Ioctl(in_.Opcode, in_.MaxOut, in_.Handles, in_.In)
-		out_ := directoryAdminIoctlResponse{}
-		out_.S = s
-		out_.Handles = handles
-		out_.Out = out
 		return &out_, true, err_
 	case DirectoryAdminOpenOrdinal:
 		fallthrough
