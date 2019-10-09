@@ -22,8 +22,8 @@ import (
 
 func TestMarshalMessageHeader(t *testing.T) {
 	data := []byte{
-		0x12, 0x34, 0x56, 0x78,                         // txid
-		0xAB, 0xCD, 0xEF,                               // flags
+		0x12, 0x34, 0x56, 0x78, // txid
+		0xAB, 0xCD, 0xEF, // flags
 		0x01,                                           // magic number
 		0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF, // method ordinal
 	}
@@ -840,26 +840,34 @@ func TestFailuresUnmarshalNoHandles(t *testing.T) {
 func TestUnmarshalXunionIntoUnion(t *testing.T) {
 	const expectedUnionTag = 3 // float32 field
 	const expectedFieldValue = 1.2
-
+	inHeader := MessageHeader{
+		Flags: [3]byte{
+			1, // decode unions from xunion bytes flag
+			0,
+			0,
+		},
+	}
 	var respb [zx.ChannelMaxMessageBytes]byte
 	var resph [zx.ChannelMaxMessageHandles]zx.Handle
 	input := XUnion1Struct{Xu: XUnion1WithD(expectedFieldValue)}
-	_, _, err := Marshal(&input, respb[:], resph[:])
-	if err != nil {
+	if _, _, err := MarshalHeaderThenMessage(&inHeader, &input, respb[:], resph[:]); err != nil {
 		t.Fatalf("error unmarshaling: %v\n", err)
 	}
 	// Set the ordinal value to the value in XUnion1AsUnionStruct, since it is
 	// a different type.
 	// This value comes from the generated JSON for test.test.fidl.
-	respb[0] = 0x24
-	respb[1] = 0x94
-	respb[2] = 0x6a
-	respb[3] = 0x3e
-	ctx := MarshalerContext{DecodeUnionsFromXunionBytes: true}
+	const bodyStart = 16
+	respb[bodyStart+0] = 0x24
+	respb[bodyStart+1] = 0x94
+	respb[bodyStart+2] = 0x6a
+	respb[bodyStart+3] = 0x3e
 	var union XUnion1AsUnionStruct
-	_, _, err = UnmarshalWithContext(ctx, respb[:], nil, &union)
-	if err != nil {
+	var outHeader MessageHeader
+	if err := UnmarshalHeaderThenMessage(respb[:], nil, &outHeader, &union); err != nil {
 		t.Fatalf("error marshaling: %v", err)
+	}
+	if inHeader != outHeader {
+		t.Fatalf("want %v, got %v", inHeader, outHeader)
 	}
 	if union.Xuau.I_xUnion1AsUnionTag != expectedUnionTag {
 		t.Fatalf("want %v, got %v", expectedUnionTag, union.Xuau.I_xUnion1AsUnionTag)
