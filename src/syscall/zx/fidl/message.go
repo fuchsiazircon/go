@@ -12,6 +12,8 @@ import (
 	"syscall/zx"
 )
 
+const TransactionHeaderFlag_UnionFromXunionBytes = 1 << 0
+
 const FidlWireFormatMagicNumberInitial = 1
 
 // messageBytesPool is a pool of buffers that can fit the data part of any
@@ -86,6 +88,10 @@ func UnmarshalHeaderThenMessage(data []byte, handles []zx.Handle, header *Messag
 }
 
 func shouldDecodeUnionsFromXunionBytes(header *MessageHeader) bool {
-	// TODO(fxb/37361) Implement this predicate.
-	return false
+	return headerHasFlag(header, TransactionHeaderFlag_UnionFromXunionBytes)
+}
+
+func headerHasFlag(header *MessageHeader, flag int) bool {
+	headerFlags := int(header.Flags[2])<<16 + int(header.Flags[1])<<8 + int(header.Flags[0])
+	return (headerFlags & flag) != 0
 }
