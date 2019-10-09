@@ -22,6 +22,30 @@
       "revId": "19979e5f7097beae82917f8eccb2d09417d3f2f2",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2d22e0e3_8136567c",
+        "filename": "src/syscall/zx/fidl/message.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 87,
+      "author": {
+        "id": 5100
+      },
+      "writtenOn": "2019-10-09T19:39:21Z",
+      "side": 1,
+      "message": "Updated",
+      "parentUuid": "ba53ba1b_adbe0010",
+      "range": {
+        "startLine": 87,
+        "startChar": 9,
+        "endLine": 87,
+        "endChar": 28
+      },
+      "revId": "19979e5f7097beae82917f8eccb2d09417d3f2f2",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
     }
   ]
 }
