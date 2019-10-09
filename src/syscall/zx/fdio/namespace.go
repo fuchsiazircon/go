@@ -163,11 +163,6 @@ func (d *dir) SetAttr(flags uint32, attr io.NodeAttributes) error {
 	return &zx.Error{Status: zx.ErrNotSupported, Text: "fdio.ns.dir"}
 }
 
-// Ioctl implements FDIO for dir.
-func (d *dir) Ioctl(op uint32, max uint64, in []byte, handles []zx.Handle) ([]byte, []zx.Handle, error) {
-	return nil, nil, &zx.Error{Status: zx.ErrNotSupported, Text: "fdio.ns.dir"}
-}
-
 func (d *dir) Read(data []byte) (int, error) {
 	return 0, &zx.Error{Status: zx.ErrNotSupported, Text: "fdio.dir"}
 }

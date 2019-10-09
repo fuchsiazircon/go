@@ -59,11 +59,6 @@ func (f *Logger) SetAttr(flags uint32, attr io.NodeAttributes) error {
 	return &zx.Error{Status: zx.ErrNotSupported, Text: "fdio.logger"}
 }
 
-// Ioctl implements FDIO for Logger.
-func (f *Logger) Ioctl(op uint32, max uint64, in []byte, handles []zx.Handle) ([]byte, []zx.Handle, error) {
-	return nil, nil, &zx.Error{Status: zx.ErrNotSupported, Text: "fdio.logger"}
-}
-
 // Read implements FDIO for Logger.
 func (f *Logger) Read(data []byte) (int, error) {
 	return 0, &zx.Error{Status: zx.ErrNotSupported, Text: "fdio.logger"}

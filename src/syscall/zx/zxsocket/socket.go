@@ -45,8 +45,8 @@ func NewSocket(control net.ControlInterface) (*Socket, error) {
 		}
 		return &Socket{
 			ControlInterface: control,
-			socket:          socket,
-			dgram:           info.Options&zx.SocketDatagram != 0,
+			socket:           socket,
+			dgram:            info.Options&zx.SocketDatagram != 0,
 		}, nil
 	default:
 		panic("unknown node info tag " + strconv.FormatInt(int64(w), 10))
@@ -91,18 +91,6 @@ func (s *Socket) GetAttr() (fidlIo.NodeAttributes, error) {
 // SetAttr implements fdio.FDIO for Socket.
 func (s *Socket) SetAttr(flags uint32, attr fidlIo.NodeAttributes) error {
 	return &zx.Error{Status: zx.ErrNotSupported, Text: "zxsocket.Socket"}
-}
-
-// Ioctl implements fdio.FDIO for Socket.
-func (s *Socket) Ioctl(op uint32, max uint64, in []byte, _ []zx.Handle) ([]byte, []zx.Handle, error) {
-	code, out, err := s.IoctlPosix(int16(op), in)
-	if err != nil {
-		return nil, nil, err
-	}
-	if code != 0 {
-		return nil, nil, syscall.Errno(code)
-	}
-	return out, nil, nil
 }
 
 // Read implements fdio.FDIO for Socket.

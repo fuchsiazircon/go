@@ -63,10 +63,6 @@ func (f *VMOFile) SetAttr(flags uint32, attr io.NodeAttributes) error {
 	return &zx.Error{Status: zx.ErrNotSupported, Text: "fdio.VMOFile"}
 }
 
-func (f *VMOFile) Ioctl(op uint32, max uint64, in []byte, handles []zx.Handle) ([]byte, []zx.Handle, error) {
-	return nil, nil, &zx.Error{Status: zx.ErrNotSupported, Text: "fdio.VMOFile"}
-}
-
 func (f *VMOFile) Read(data []byte) (n int, err error) {
 	if int64(len(data)) > f.end-f.at {
 		data = data[:f.end-f.at]
