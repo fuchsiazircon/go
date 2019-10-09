@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "ba53ba1b_adbe0010",
+        "filename": "src/syscall/zx/fidl/message.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 87,
+      "author": {
+        "id": 23851
+      },
+      "writtenOn": "2019-10-09T18:27:06Z",
+      "side": 1,
+      "message": "in C, one usually writes \"1 \u003c\u003c 0\"; the \u003c\u003c 0 makes it very clear that bit-masking \u0026 bit flags are being used.\n\ni\u0027m not sure what the culture is for Go, but i\u0027d probably do something like this:\n\n  type TransactionHeaderFlag uint8\n\n  const (\n    TransactionHeaderFlag2019WireFormat \u003d 1 \u003c\u003c 0\n  )\n\n  …\n  return (header.Flags[0] \u0026 TransactionHeaderFlag2019WireFormat) !\u003d 0;\n  …\n\ni definitely defer to Pascal on this :). if you really want to land this CL, i think it\u0027s OK to submit this CL as-is and follow up with a patch later, since this comment is stylistic.",
+      "range": {
+        "startLine": 87,
+        "startChar": 9,
+        "endLine": 87,
+        "endChar": 28
+      },
+      "revId": "19979e5f7097beae82917f8eccb2d09417d3f2f2",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    }
+  ]
+}
