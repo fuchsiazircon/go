@@ -866,7 +866,7 @@ func TestFailuresUnmarshalNoHandles(t *testing.T) {
 	}
 }
 
-func TestUnmarshalXunionIntoUnion(t *testing.T) {
+func TestUnmarshalXUnionIntoUnion(t *testing.T) {
 	const expectedUnionTag = 3 // float32 field
 	const expectedFieldValue = 1.2
 
@@ -875,7 +875,7 @@ func TestUnmarshalXunionIntoUnion(t *testing.T) {
 	input := XUnion1Struct{Xu: XUnion1WithD(expectedFieldValue)}
 	_, _, err := Marshal(&input, respb[:], resph[:])
 	if err != nil {
-		t.Fatalf("error unmarshaling: %v\n", err)
+		t.Fatalf("error marshaling: %v\n", err)
 	}
 	// Set the ordinal value to the value in XUnion1AsUnionStruct, since it is
 	// a different type.
@@ -888,13 +888,43 @@ func TestUnmarshalXunionIntoUnion(t *testing.T) {
 	var union XUnion1AsUnionStruct
 	_, _, err = UnmarshalWithContext(ctx, respb[:], nil, &union)
 	if err != nil {
-		t.Fatalf("error marshaling: %v", err)
+		t.Fatalf("error unmarshaling: %v", err)
 	}
 	if union.Xuau.I_xUnion1AsUnionTag != expectedUnionTag {
 		t.Fatalf("want %v, got %v", expectedUnionTag, union.Xuau.I_xUnion1AsUnionTag)
 	}
 	if union.Xuau.D != expectedFieldValue {
 		t.Fatalf("want %v, got %v", expectedFieldValue, union.Xuau.D)
+	}
+}
+
+func TestMarshalUnionIntoXUnion(t *testing.T) {
+	WriteXunionBytesForUnion = true
+	const expectedUnionTag = 3 // float32 field
+	const expectedFieldValue = 1.2
+
+	var unionRespb [zx.ChannelMaxMessageBytes]byte
+	var unionResph [zx.ChannelMaxMessageHandles]zx.Handle
+	unionInput := XUnion1AsUnionStruct{Xuau: XUnion1AsUnionWithD(expectedFieldValue)}
+	un, _, err := Marshal(&unionInput, unionRespb[:], unionResph[:])
+	if err != nil {
+		t.Fatalf("error marshaling: %v\n", err)
+	}
+
+	var xunionRespb [zx.ChannelMaxMessageBytes]byte
+	var xunionResph [zx.ChannelMaxMessageHandles]zx.Handle
+	xunionInput := XUnion1Struct{Xu: XUnion1WithD(expectedFieldValue)}
+	xun, _, err := Marshal(&xunionInput, xunionRespb[:], xunionResph[:])
+	if err != nil {
+		t.Fatalf("error unmarshaling: %v\n", err)
+	}
+
+	xunionRespb[0] = 0xcd
+	xunionRespb[1] = 0x3d
+	xunionRespb[2] = 0xfa
+	xunionRespb[3] = 0x71
+	if unionRespb != xunionRespb {
+		t.Fatalf("got %v, want %v", unionRespb[:un], xunionRespb[:xun])
 	}
 }
 

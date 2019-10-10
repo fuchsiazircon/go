@@ -531,7 +531,46 @@ func (m mUnion) getSize() int {
 	return m.size
 }
 
+func (m mUnion) equivalentXUnion() mXUnion {
+	ordinalToFields := make(map[int]mField)
+	for i := 0; i < len(m.fields); i++ {
+		ordinalToFields[m.ordinals[i]] = m.fields[i]
+	}
+	return mXUnion{
+		fields:        ordinalToFields,
+		unionToXunion: true,
+		size:          m.size,
+		alignment:     m.alignment,
+		strictness:    true,
+	}
+}
+
+func (m mUnion) marshalAsXUnion(ctx MarshalerContext, v reflect.Value, out *encoder) error {
+	// Adjust head position.
+	out.head = out.head - 24 + m.getSize()
+
+	// Ordinal.
+	fieldTag := int(v.Field(0).Uint())
+	ordinal, err := strconv.ParseInt(v.Type().Field(fieldTag).Tag.Get("fidl"), 0, 64)
+	if err != nil {
+		return errors.New("error parsing ordinal from tag: " + err.Error())
+	}
+	out.writeUint(uint64(ordinal), 8)
+
+	// Field.
+	field := m.fields[fieldTag-1]
+	if err := marshalEnvelopePresent(ctx, field, v.Field(field.index), out); err != nil {
+		return err
+	}
+
+	return nil
+}
+
 func (m mUnion) marshal(ctx MarshalerContext, v reflect.Value, out *encoder) error {
+	if WriteXunionBytesForUnion {
+		return m.marshalAsXUnion(ctx, v, out)
+	}
+
 	// Kind.
 	kind := int(v.Field(0).Uint()) - 1
 	if kind < 0 || len(m.fields) <= kind {
@@ -560,19 +599,7 @@ func (m mUnion) unmarshal(ctx MarshalerContext, in *decoder, v reflect.Value) er
 	if ctx.DecodeUnionsFromXunionBytes {
 		// XUnions have 24 bytes before the first out of line element.
 		in.nextObject = in.nextObject + 24 - m.getSize()
-		ordinalToFields := make(map[int]mField)
-		for i := 0; i < len(m.fields); i++ {
-			ordinalToFields[m.ordinals[i]] = m.fields[i]
-		}
-		// Just use the xunion unmarshaler because the layout of union and xunion
-		// is the same in go.
-		xunion := mXUnion{
-			fields:        ordinalToFields,
-			unionToXunion: true,
-			size:          m.size,
-			alignment:     m.alignment,
-			strictness:    true,
-		}
+		xunion := m.equivalentXUnion()
 		return xunion.unmarshal(ctx, in, v)
 	}
 
@@ -786,6 +813,7 @@ func marshalEnvelopePresent(ctx MarshalerContext, m Marshaler, v reflect.Value, 
 	numHandles = len(out.handles) - numHandles
 	numBytes = len(out.buffer) - numBytes
 	out.head = head
+
 	out.writeUint(uint64(numBytes), 4)
 	out.writeUint(uint64(numHandles), 4)
 	out.writeUint(allocPresent, 8)
