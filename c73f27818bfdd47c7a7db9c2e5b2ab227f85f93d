@@ -2,6 +2,40 @@
   "comments": [
     {
       "key": {
+        "uuid": "738f4a10_e76bb59c",
+        "filename": "src/syscall/zx/fidl/bindings.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 161,
+      "author": {
+        "id": 31168
+      },
+      "writtenOn": "2019-10-11T15:14:46Z",
+      "side": 1,
+      "message": "Closing all handles on erroneous exit, pattern applies here too",
+      "revId": "c73f27818bfdd47c7a7db9c2e5b2ab227f85f93d",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "aa04894d_4a2ff1f2",
+        "filename": "src/syscall/zx/fidl/interface.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 171,
+      "author": {
+        "id": 31168
+      },
+      "writtenOn": "2019-10-11T15:14:46Z",
+      "side": 1,
+      "message": "Why special case for ErrUnknownMagic?\n\nI believe that all erroneous exits should close the channel. A safe pattern for this is to register a finalizer which does the cleanup action in exit. Something like\n\n\n```\nhasFailed :\u003d true\ndefer func() {\n   if !hasFailed {\n      return\n   }\n   // do the cleanup action here\n}()\n\n\n...\n\n\nhasFailed \u003d false // i.e. we set this to false in only one place, all other exit points are for error cases\nreturn nil\n```\n\nThe important aspect of this pattern is that it\u0027s safe to add more error conditions, and all will be cleaned up properly. Conversely, it takes active effort (setting `hasFailed \u003d false`) to avoid the cleanup.\n\nA good example of this pattern in use can be seen in this codebase https://github.com/helloeave/worksheets/blob/8372ad5ffc4062eb05bf55f3fb60bbd6e25d4ba7/dbstore.go#L630",
+      "revId": "c73f27818bfdd47c7a7db9c2e5b2ab227f85f93d",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "b44170e1_50ff1b43",
         "filename": "src/syscall/zx/fidl/message.go",
         "patchSetId": 7
