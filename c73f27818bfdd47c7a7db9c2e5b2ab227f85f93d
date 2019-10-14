@@ -116,6 +116,30 @@
       "revId": "c73f27818bfdd47c7a7db9c2e5b2ab227f85f93d",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "82ab7f2c_49887474",
+        "filename": "src/syscall/zx/fidl/message.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 43,
+      "author": {
+        "id": 31168
+      },
+      "writtenOn": "2019-10-14T17:43:44Z",
+      "side": 1,
+      "message": "Yes, postponing this decision seems fine. When-and-if we change to multiple numbers, likely many other things will need to change.",
+      "parentUuid": "8ae9c32a_aba917c8",
+      "range": {
+        "startLine": 42,
+        "startChar": 52,
+        "endLine": 43,
+        "endChar": 53
+      },
+      "revId": "c73f27818bfdd47c7a7db9c2e5b2ab227f85f93d",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
     }
   ]
 }
