@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "f5d9f210_ba0498d8",
+        "filename": "src/syscall/zx/fidl/bindings.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 161,
+      "author": {
+        "id": 44750
+      },
+      "writtenOn": "2019-10-14T16:25:46Z",
+      "side": 1,
+      "message": "Done. FYI it seems like previously we explicitly only closed all handles on an unknown ordinal error",
+      "parentUuid": "738f4a10_e76bb59c",
+      "revId": "c73f27818bfdd47c7a7db9c2e5b2ab227f85f93d",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "aa04894d_4a2ff1f2",
         "filename": "src/syscall/zx/fidl/interface.go",
         "patchSetId": 7
@@ -36,6 +54,24 @@
     },
     {
       "key": {
+        "uuid": "25a024a4_cbf42fc0",
+        "filename": "src/syscall/zx/fidl/interface.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 171,
+      "author": {
+        "id": 44750
+      },
+      "writtenOn": "2019-10-14T16:25:46Z",
+      "side": 1,
+      "message": "Done. Special cased originally to preserve behavior but it makes sense that all errors should close the channel.",
+      "parentUuid": "aa04894d_4a2ff1f2",
+      "revId": "c73f27818bfdd47c7a7db9c2e5b2ab227f85f93d",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "b44170e1_50ff1b43",
         "filename": "src/syscall/zx/fidl/message.go",
         "patchSetId": 7
@@ -47,6 +83,30 @@
       "writtenOn": "2019-10-08T20:48:54Z",
       "side": 1,
       "message": "Should we define a list of supported numbers somewhere so it is easy to add / remove from in the future?",
+      "range": {
+        "startLine": 42,
+        "startChar": 52,
+        "endLine": 43,
+        "endChar": 53
+      },
+      "revId": "c73f27818bfdd47c7a7db9c2e5b2ab227f85f93d",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8ae9c32a_aba917c8",
+        "filename": "src/syscall/zx/fidl/message.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 43,
+      "author": {
+        "id": 44750
+      },
+      "writtenOn": "2019-10-14T16:25:46Z",
+      "side": 1,
+      "message": "I think we should make that change when/if we actually decide to support multiple wire formats in the future. lmk if you disagree",
+      "parentUuid": "b44170e1_50ff1b43",
       "range": {
         "startLine": 42,
         "startChar": 52,
