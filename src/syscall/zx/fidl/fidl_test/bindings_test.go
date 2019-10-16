@@ -6,6 +6,7 @@
 
 package fidl_test
 
+/*
 import (
 	"flag"
 	"fmt"
@@ -281,3 +282,4 @@ func TestInitRace(t *testing.T) {
 		}
 	}
 }
+*/
