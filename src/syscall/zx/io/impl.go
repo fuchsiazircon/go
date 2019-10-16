@@ -198,7 +198,7 @@ func (x SeekOrigin) String() string {
 // The default protocol, interface information must be acquired some
 // other way.
 type Service struct {
-	_ struct{} `fidl:"s,1,1" fidl2:"s,1,1"`
+	_ struct{} `fidl:"s,1,1" fidl_size_v1_no_ee:"1" fidl_alignment_v1_no_ee:"1"`
 }
 
 var _mService = _bindings.CreateLazyMarshaler(Service{})
@@ -209,7 +209,7 @@ func (msg *Service) Marshaler() _bindings.Marshaler {
 
 // The object may be cast to interface 'File'.
 type FileObject struct {
-	_ struct{} `fidl:"s,4,4" fidl2:"s,4,4"`
+	_ struct{} `fidl:"s,4,4" fidl_size_v1_no_ee:"4" fidl_alignment_v1_no_ee:"4"`
 	// An optional event which transmits information about an object's readability
 	// or writability. This event relays information about the underlying object, not
 	// the capability granted to client: this event may be signalled "readable" on a
@@ -227,7 +227,7 @@ func (msg *FileObject) Marshaler() _bindings.Marshaler {
 
 // The object may be cast to interface 'Directory'.
 type DirectoryObject struct {
-	_ struct{} `fidl:"s,1,1" fidl2:"s,1,1"`
+	_ struct{} `fidl:"s,1,1" fidl_size_v1_no_ee:"1" fidl_alignment_v1_no_ee:"1"`
 }
 
 var _mDirectoryObject = _bindings.CreateLazyMarshaler(DirectoryObject{})
@@ -238,7 +238,7 @@ func (msg *DirectoryObject) Marshaler() _bindings.Marshaler {
 
 // The object is accompanied by a pipe.
 type Pipe struct {
-	_      struct{}   `fidl:"s,4,4" fidl2:"s,4,4"`
+	_      struct{}   `fidl:"s,4,4" fidl_size_v1_no_ee:"4" fidl_alignment_v1_no_ee:"4"`
 	Socket _zx.Socket `fidl:"0,0" fidl2:"0"`
 }
 
@@ -250,7 +250,7 @@ func (msg *Pipe) Marshaler() _bindings.Marshaler {
 
 // The object is accompanied by a socket.
 type Socket struct {
-	_      struct{}   `fidl:"s,4,4" fidl2:"s,4,4"`
+	_      struct{}   `fidl:"s,4,4" fidl_size_v1_no_ee:"4" fidl_alignment_v1_no_ee:"4"`
 	Socket _zx.Socket `fidl:"0,0" fidl2:"0"`
 }
 
@@ -265,7 +265,7 @@ func (msg *Socket) Marshaler() _bindings.Marshaler {
 // may represent multiple Vmofiles. To identify the logical portion of the VMO
 // that represents the single file, an offset and length parameter are also supplied.
 type Vmofile struct {
-	_ struct{} `fidl:"s,24,8" fidl2:"s,24,8"`
+	_ struct{} `fidl:"s,24,8" fidl_size_v1_no_ee:"24" fidl_alignment_v1_no_ee:"8"`
 	// The VMO which backs this file.
 	Vmo _zx.VMO `fidl:"0,0" fidl2:"0"`
 	// The index into `vmo` which represents the first byte of the file.
@@ -282,7 +282,7 @@ func (msg *Vmofile) Marshaler() _bindings.Marshaler {
 
 // The object may be cast to interface 'Device'.
 type Device struct {
-	_ struct{} `fidl:"s,4,4" fidl2:"s,4,4"`
+	_ struct{} `fidl:"s,4,4" fidl_size_v1_no_ee:"4" fidl_alignment_v1_no_ee:"4"`
 	// An optional event which transmits information about a device's state.
 	//
 	// The "`DEVICE_SIGNAL_`" values may be observed on this event.
@@ -297,7 +297,7 @@ func (msg *Device) Marshaler() _bindings.Marshaler {
 
 // The object may be cast to interface 'Tty'
 type Tty struct {
-	_     struct{}   `fidl:"s,4,4" fidl2:"s,4,4"`
+	_     struct{}   `fidl:"s,4,4" fidl_size_v1_no_ee:"4" fidl_alignment_v1_no_ee:"4"`
 	Event _zx.Handle `fidl:"0,1" fidl2:"1"`
 }
 
@@ -309,7 +309,7 @@ func (msg *Tty) Marshaler() _bindings.Marshaler {
 
 // NodeAttributes defines generic information about a filesystem node.
 type NodeAttributes struct {
-	_ struct{} `fidl:"s,56,8" fidl2:"s,56,8"`
+	_ struct{} `fidl:"s,56,8" fidl_size_v1_no_ee:"56" fidl_alignment_v1_no_ee:"8"`
 	// Protection bits and node type information describe in 'mode'.
 	Mode uint32 `fidl:"0"`
 	// A filesystem-unique ID.
@@ -334,7 +334,7 @@ func (msg *NodeAttributes) Marshaler() _bindings.Marshaler {
 
 // WatchedEvent describes events returned from a DirectoryWatcher.
 type WatchedEvent struct {
-	_     struct{} `fidl:"s,24,8" fidl2:"s,24,8"`
+	_     struct{} `fidl:"s,24,8" fidl_size_v1_no_ee:"24" fidl_alignment_v1_no_ee:"8"`
 	Event uint8    `fidl:"0"`
 	Len   uint8    `fidl:"1"`
 	Name  []uint8  `fidl:"8,255" fidl2:"255"`
@@ -347,7 +347,7 @@ func (msg *WatchedEvent) Marshaler() _bindings.Marshaler {
 }
 
 type FilesystemInfo struct {
-	_ struct{} `fidl:"s,96,8" fidl2:"s,96,8"`
+	_ struct{} `fidl:"s,96,8" fidl_size_v1_no_ee:"96" fidl_alignment_v1_no_ee:"8"`
 	// The number of data bytes which may be stored in a filesystem.
 	TotalBytes uint64 `fidl:"0"`
 	// The number of data bytes which are in use by the filesystem.
@@ -397,7 +397,7 @@ const (
 //
 // Refer to `Node.Describe()` and `Node.OnOpen()` for usage.
 type NodeInfo struct {
-	I_nodeInfoTag `fidl:"u,32,8" fidl2:"u,32,8"`
+	I_nodeInfoTag `fidl:"u,32,8" fidl_size_v1_no_ee:"24" fidl_alignment_v1_no_ee:"8"`
 	Service       Service         `fidl:"1116800047"`
 	File          FileObject      `fidl:"525060263"`
 	Directory     DirectoryObject `fidl:"1775777620"`
@@ -501,24 +501,28 @@ func NodeInfoWithSocket(socket Socket) NodeInfo {
 }
 
 const (
-	NodeCloneOrdinal       uint64 = 0x17fe6a4c00000000
-	NodeCloneGenOrdinal    uint64 = 0x5a61678f293ce16f
-	NodeCloseOrdinal       uint64 = 0x52b9568700000000
-	NodeCloseGenOrdinal    uint64 = 0x5309c5bd1c33dc44
-	NodeDescribeOrdinal    uint64 = 0x1f62df5e00000000
-	NodeDescribeGenOrdinal uint64 = 0xffcec215078dea0
-	NodeOnOpenOrdinal      uint64 = 0x4700a7bd00000000
-	NodeOnOpenGenOrdinal   uint64 = 0x7fc7bbb1dbfd1972
-	NodeSyncOrdinal        uint64 = 0x62423faa00000000
-	NodeSyncGenOrdinal     uint64 = 0x189d88326c18b519
-	NodeGetAttrOrdinal     uint64 = 0x4585e7c800000000
-	NodeGetAttrGenOrdinal  uint64 = 0x78985e216314dafd
-	NodeSetAttrOrdinal     uint64 = 0xbd5559a00000000
-	NodeSetAttrGenOrdinal  uint64 = 0x4186c0f40d938f46
+	NodeCloneOrdinal           uint64 = 0x17fe6a4c00000000
+	NodeCloneGenOrdinal        uint64 = 0x5a61678f293ce16f
+	NodeCloseOrdinal           uint64 = 0x52b9568700000000
+	NodeCloseGenOrdinal        uint64 = 0x5309c5bd1c33dc44
+	NodeDescribeOrdinal        uint64 = 0x1f62df5e00000000
+	NodeDescribeGenOrdinal     uint64 = 0xffcec215078dea0
+	NodeOnOpenOrdinal          uint64 = 0x4700a7bd00000000
+	NodeOnOpenGenOrdinal       uint64 = 0x7fc7bbb1dbfd1972
+	NodeSyncOrdinal            uint64 = 0x62423faa00000000
+	NodeSyncGenOrdinal         uint64 = 0x189d88326c18b519
+	NodeGetAttrOrdinal         uint64 = 0x4585e7c800000000
+	NodeGetAttrGenOrdinal      uint64 = 0x78985e216314dafd
+	NodeSetAttrOrdinal         uint64 = 0xbd5559a00000000
+	NodeSetAttrGenOrdinal      uint64 = 0x4186c0f40d938f46
+	NodeNodeGetFlagsOrdinal    uint64 = 0x3c24c22300000000
+	NodeNodeGetFlagsGenOrdinal uint64 = 0x5b88fffb8eda3aa1
+	NodeNodeSetFlagsOrdinal    uint64 = 0x46940c1600000000
+	NodeNodeSetFlagsGenOrdinal uint64 = 0x5295b76c71fde733
 )
 
 type nodeCloneRequest struct {
-	_      struct{}             `fidl:"s,8,0" fidl2:"s,8,0"`
+	_      struct{}             `fidl:"s,8,0" fidl_size_v1_no_ee:"8" fidl_alignment_v1_no_ee:"0"`
 	Flags  uint32               `fidl:"0"`
 	Object NodeInterfaceRequest `fidl:"4,0" fidl2:"0"`
 }
@@ -530,7 +534,7 @@ func (msg *nodeCloneRequest) Marshaler() _bindings.Marshaler {
 }
 
 type nodeCloseResponse struct {
-	_ struct{} `fidl:"s,8,0" fidl2:"s,8,0"`
+	_ struct{} `fidl:"s,8,0" fidl_size_v1_no_ee:"8" fidl_alignment_v1_no_ee:"0"`
 	S int32    `fidl:"0"`
 }
 
@@ -541,7 +545,7 @@ func (msg *nodeCloseResponse) Marshaler() _bindings.Marshaler {
 }
 
 type nodeDescribeResponse struct {
-	_    struct{} `fidl:"s,32,0" fidl2:"s,32,0"`
+	_    struct{} `fidl:"s,32,0" fidl_size_v1_no_ee:"24" fidl_alignment_v1_no_ee:"0"`
 	Info NodeInfo `fidl:"0"`
 }
 
@@ -552,7 +556,7 @@ func (msg *nodeDescribeResponse) Marshaler() _bindings.Marshaler {
 }
 
 type nodeOnOpenResponse struct {
-	_    struct{}  `fidl:"s,16,0" fidl2:"s,16,0"`
+	_    struct{}  `fidl:"s,16,0" fidl_size_v1_no_ee:"16" fidl_alignment_v1_no_ee:"0"`
 	S    int32     `fidl:"0"`
 	Info *NodeInfo `fidl:"8"`
 }
@@ -564,7 +568,7 @@ func (msg *nodeOnOpenResponse) Marshaler() _bindings.Marshaler {
 }
 
 type nodeSyncResponse struct {
-	_ struct{} `fidl:"s,8,0" fidl2:"s,8,0"`
+	_ struct{} `fidl:"s,8,0" fidl_size_v1_no_ee:"8" fidl_alignment_v1_no_ee:"0"`
 	S int32    `fidl:"0"`
 }
 
@@ -575,7 +579,7 @@ func (msg *nodeSyncResponse) Marshaler() _bindings.Marshaler {
 }
 
 type nodeGetAttrResponse struct {
-	_          struct{}       `fidl:"s,64,0" fidl2:"s,64,0"`
+	_          struct{}       `fidl:"s,64,0" fidl_size_v1_no_ee:"64" fidl_alignment_v1_no_ee:"0"`
 	S          int32          `fidl:"0"`
 	Attributes NodeAttributes `fidl:"8"`
 }
@@ -587,7 +591,7 @@ func (msg *nodeGetAttrResponse) Marshaler() _bindings.Marshaler {
 }
 
 type nodeSetAttrRequest struct {
-	_          struct{}       `fidl:"s,64,0" fidl2:"s,64,0"`
+	_          struct{}       `fidl:"s,64,0" fidl_size_v1_no_ee:"64" fidl_alignment_v1_no_ee:"0"`
 	Flags      uint32         `fidl:"0"`
 	Attributes NodeAttributes `fidl:"8"`
 }
@@ -599,7 +603,7 @@ func (msg *nodeSetAttrRequest) Marshaler() _bindings.Marshaler {
 }
 
 type nodeSetAttrResponse struct {
-	_ struct{} `fidl:"s,8,0" fidl2:"s,8,0"`
+	_ struct{} `fidl:"s,8,0" fidl_size_v1_no_ee:"8" fidl_alignment_v1_no_ee:"0"`
 	S int32    `fidl:"0"`
 }
 
@@ -607,6 +611,40 @@ var _mnodeSetAttrResponse = _bindings.CreateLazyMarshaler(nodeSetAttrResponse{})
 
 func (msg *nodeSetAttrResponse) Marshaler() _bindings.Marshaler {
 	return _mnodeSetAttrResponse
+}
+
+type nodeNodeGetFlagsResponse struct {
+	_     struct{} `fidl:"s,8,0" fidl_size_v1_no_ee:"8" fidl_alignment_v1_no_ee:"0"`
+	S     int32    `fidl:"0"`
+	Flags uint32   `fidl:"4"`
+}
+
+var _mnodeNodeGetFlagsResponse = _bindings.CreateLazyMarshaler(nodeNodeGetFlagsResponse{})
+
+func (msg *nodeNodeGetFlagsResponse) Marshaler() _bindings.Marshaler {
+	return _mnodeNodeGetFlagsResponse
+}
+
+type nodeNodeSetFlagsRequest struct {
+	_     struct{} `fidl:"s,8,0" fidl_size_v1_no_ee:"8" fidl_alignment_v1_no_ee:"0"`
+	Flags uint32   `fidl:"0"`
+}
+
+var _mnodeNodeSetFlagsRequest = _bindings.CreateLazyMarshaler(nodeNodeSetFlagsRequest{})
+
+func (msg *nodeNodeSetFlagsRequest) Marshaler() _bindings.Marshaler {
+	return _mnodeNodeSetFlagsRequest
+}
+
+type nodeNodeSetFlagsResponse struct {
+	_ struct{} `fidl:"s,8,0" fidl_size_v1_no_ee:"8" fidl_alignment_v1_no_ee:"0"`
+	S int32    `fidl:"0"`
+}
+
+var _mnodeNodeSetFlagsResponse = _bindings.CreateLazyMarshaler(nodeNodeSetFlagsResponse{})
+
+func (msg *nodeNodeSetFlagsResponse) Marshaler() _bindings.Marshaler {
+	return _mnodeNodeSetFlagsResponse
 }
 
 type NodeInterface _bindings.ChannelProxy
@@ -704,6 +742,34 @@ func (p *NodeInterface) SetAttr(flags uint32, attributes NodeAttributes) (int32,
 	return resp_.S, err
 }
 
+// Acquires the `Directory.Open` rights and flags used to access this file.
+//
+// This method does not require any rights.
+// This method has the same functionality as GetFlags for File and is
+// meant as an in-progress replacement.
+func (p *NodeInterface) NodeGetFlags() (int32, uint32, error) {
+	var req_ _bindings.Message
+	resp_ := &nodeNodeGetFlagsResponse{}
+	err := ((*_bindings.ChannelProxy)(p)).Call(NodeNodeGetFlagsOrdinal, req_, resp_, NodeNodeGetFlagsOrdinal, NodeNodeGetFlagsGenOrdinal)
+	return resp_.S, resp_.Flags, err
+}
+
+// Changes the `Directory.Open` flags used to access the file.
+// Supported flags which can be turned on / off:
+// - `OPEN_FLAG_APPEND`
+//
+// This method does not require any rights.
+// This method has the same functionality as SetFlags for File and is
+// meant as an in-progress replacement.
+func (p *NodeInterface) NodeSetFlags(flags uint32) (int32, error) {
+	req_ := &nodeNodeSetFlagsRequest{
+		Flags: flags,
+	}
+	resp_ := &nodeNodeSetFlagsResponse{}
+	err := ((*_bindings.ChannelProxy)(p)).Call(NodeNodeSetFlagsOrdinal, req_, resp_, NodeNodeSetFlagsOrdinal, NodeNodeSetFlagsGenOrdinal)
+	return resp_.S, err
+}
+
 // Node defines the minimal interface for entities which can be accessed in a filesystem.
 type Node interface {
 	// Create another connection to the same remote object.
@@ -752,9 +818,30 @@ type Node interface {
 	//
 	// This method requires following rights: `OPEN_RIGHT_WRITABLE`.
 	SetAttr(flags uint32, attributes NodeAttributes) (int32, error)
+	// Acquires the `Directory.Open` rights and flags used to access this file.
+	//
+	// This method does not require any rights.
+	// This method has the same functionality as GetFlags for File and is
+	// meant as an in-progress replacement.
+	NodeGetFlags() (int32, uint32, error)
+	// Changes the `Directory.Open` flags used to access the file.
+	// Supported flags which can be turned on / off:
+	// - `OPEN_FLAG_APPEND`
+	//
+	// This method does not require any rights.
+	// This method has the same functionality as SetFlags for File and is
+	// meant as an in-progress replacement.
+	NodeSetFlags(flags uint32) (int32, error)
 }
 
 type NodeTransitionalBase struct{}
+
+func (_ *NodeTransitionalBase) NodeGetFlags() (int32, uint32, error) {
+	panic("Not Implemented")
+}
+func (_ *NodeTransitionalBase) NodeSetFlags(flags uint32) (int32, error) {
+	panic("Not Implemented")
+}
 
 type NodeInterfaceRequest _bindings.InterfaceRequest
 
@@ -818,6 +905,25 @@ func (s_ *NodeStub) DispatchImpl(ordinal_ uint64, data_ []byte, handles_ []_zx.H
 		out_ := nodeSetAttrResponse{}
 		out_.S = s
 		return &out_, true, err_
+	case NodeNodeGetFlagsOrdinal:
+		fallthrough
+	case NodeNodeGetFlagsGenOrdinal:
+		s, flags, err_ := s_.Impl.NodeGetFlags()
+		out_ := nodeNodeGetFlagsResponse{}
+		out_.S = s
+		out_.Flags = flags
+		return &out_, true, err_
+	case NodeNodeSetFlagsOrdinal:
+		fallthrough
+	case NodeNodeSetFlagsGenOrdinal:
+		in_ := nodeNodeSetFlagsRequest{}
+		if _, _, err_ := _bindings.Unmarshal(data_, handles_, &in_); err_ != nil {
+			return nil, false, err_
+		}
+		s, err_ := s_.Impl.NodeSetFlags(in_.Flags)
+		out_ := nodeNodeSetFlagsResponse{}
+		out_.S = s
+		return &out_, true, err_
 	}
 	return nil, false, _bindings.ErrUnknownOrdinal
 }
@@ -846,42 +952,46 @@ func (p *NodeEventProxy) OnOpen(s int32, info *NodeInfo) error {
 }
 
 const (
-	FileCloneOrdinal        uint64 = 0x17fe6a4c00000000
-	FileCloneGenOrdinal     uint64 = 0x5a61678f293ce16f
-	FileCloseOrdinal        uint64 = 0x52b9568700000000
-	FileCloseGenOrdinal     uint64 = 0x5309c5bd1c33dc44
-	FileDescribeOrdinal     uint64 = 0x1f62df5e00000000
-	FileDescribeGenOrdinal  uint64 = 0xffcec215078dea0
-	FileOnOpenOrdinal       uint64 = 0x4700a7bd00000000
-	FileOnOpenGenOrdinal    uint64 = 0x7fc7bbb1dbfd1972
-	FileSyncOrdinal         uint64 = 0x62423faa00000000
-	FileSyncGenOrdinal      uint64 = 0x189d88326c18b519
-	FileGetAttrOrdinal      uint64 = 0x4585e7c800000000
-	FileGetAttrGenOrdinal   uint64 = 0x78985e216314dafd
-	FileSetAttrOrdinal      uint64 = 0xbd5559a00000000
-	FileSetAttrGenOrdinal   uint64 = 0x4186c0f40d938f46
-	FileReadOrdinal         uint64 = 0x25f7418400000000
-	FileReadGenOrdinal      uint64 = 0x29b2b7074c95208c
-	FileReadAtOrdinal       uint64 = 0x7c724dc400000000
-	FileReadAtGenOrdinal    uint64 = 0x6527ee3fbc9c5749
-	FileWriteOrdinal        uint64 = 0x512e7a000000000
-	FileWriteGenOrdinal     uint64 = 0x3b6432f57914225b
-	FileWriteAtOrdinal      uint64 = 0x3e5522e500000000
-	FileWriteAtGenOrdinal   uint64 = 0x4b29e1582ab379e4
-	FileSeekOrdinal         uint64 = 0x782a774500000000
-	FileSeekGenOrdinal      uint64 = 0x324968e9b8a0e394
-	FileTruncateOrdinal     uint64 = 0x42ab3a3a00000000
-	FileTruncateGenOrdinal  uint64 = 0x5ec8f337359a2ddb
-	FileGetFlagsOrdinal     uint64 = 0x6416a3f600000000
-	FileGetFlagsGenOrdinal  uint64 = 0x200be82ca523ab96
-	FileSetFlagsOrdinal     uint64 = 0x3f23cc7600000000
-	FileSetFlagsGenOrdinal  uint64 = 0x713f375258671141
-	FileGetBufferOrdinal    uint64 = 0x74c3097300000000
-	FileGetBufferGenOrdinal uint64 = 0x4b93b8486666d951
+	FileCloneOrdinal           uint64 = 0x17fe6a4c00000000
+	FileCloneGenOrdinal        uint64 = 0x5a61678f293ce16f
+	FileCloseOrdinal           uint64 = 0x52b9568700000000
+	FileCloseGenOrdinal        uint64 = 0x5309c5bd1c33dc44
+	FileDescribeOrdinal        uint64 = 0x1f62df5e00000000
+	FileDescribeGenOrdinal     uint64 = 0xffcec215078dea0
+	FileOnOpenOrdinal          uint64 = 0x4700a7bd00000000
+	FileOnOpenGenOrdinal       uint64 = 0x7fc7bbb1dbfd1972
+	FileSyncOrdinal            uint64 = 0x62423faa00000000
+	FileSyncGenOrdinal         uint64 = 0x189d88326c18b519
+	FileGetAttrOrdinal         uint64 = 0x4585e7c800000000
+	FileGetAttrGenOrdinal      uint64 = 0x78985e216314dafd
+	FileSetAttrOrdinal         uint64 = 0xbd5559a00000000
+	FileSetAttrGenOrdinal      uint64 = 0x4186c0f40d938f46
+	FileNodeGetFlagsOrdinal    uint64 = 0x3c24c22300000000
+	FileNodeGetFlagsGenOrdinal uint64 = 0x5b88fffb8eda3aa1
+	FileNodeSetFlagsOrdinal    uint64 = 0x46940c1600000000
+	FileNodeSetFlagsGenOrdinal uint64 = 0x5295b76c71fde733
+	FileReadOrdinal            uint64 = 0x25f7418400000000
+	FileReadGenOrdinal         uint64 = 0x29b2b7074c95208c
+	FileReadAtOrdinal          uint64 = 0x7c724dc400000000
+	FileReadAtGenOrdinal       uint64 = 0x6527ee3fbc9c5749
+	FileWriteOrdinal           uint64 = 0x512e7a000000000
+	FileWriteGenOrdinal        uint64 = 0x3b6432f57914225b
+	FileWriteAtOrdinal         uint64 = 0x3e5522e500000000
+	FileWriteAtGenOrdinal      uint64 = 0x4b29e1582ab379e4
+	FileSeekOrdinal            uint64 = 0x782a774500000000
+	FileSeekGenOrdinal         uint64 = 0x324968e9b8a0e394
+	FileTruncateOrdinal        uint64 = 0x42ab3a3a00000000
+	FileTruncateGenOrdinal     uint64 = 0x5ec8f337359a2ddb
+	FileGetFlagsOrdinal        uint64 = 0x6416a3f600000000
+	FileGetFlagsGenOrdinal     uint64 = 0x200be82ca523ab96
+	FileSetFlagsOrdinal        uint64 = 0x3f23cc7600000000
+	FileSetFlagsGenOrdinal     uint64 = 0x713f375258671141
+	FileGetBufferOrdinal       uint64 = 0x74c3097300000000
+	FileGetBufferGenOrdinal    uint64 = 0x4b93b8486666d951
 )
 
 type fileCloneRequest struct {
-	_      struct{}             `fidl:"s,8,0" fidl2:"s,8,0"`
+	_      struct{}             `fidl:"s,8,0" fidl_size_v1_no_ee:"8" fidl_alignment_v1_no_ee:"0"`
 	Flags  uint32               `fidl:"0"`
 	Object NodeInterfaceRequest `fidl:"4,0" fidl2:"0"`
 }
@@ -893,7 +1003,7 @@ func (msg *fileCloneRequest) Marshaler() _bindings.Marshaler {
 }
 
 type fileCloseResponse struct {
-	_ struct{} `fidl:"s,8,0" fidl2:"s,8,0"`
+	_ struct{} `fidl:"s,8,0" fidl_size_v1_no_ee:"8" fidl_alignment_v1_no_ee:"0"`
 	S int32    `fidl:"0"`
 }
 
@@ -904,7 +1014,7 @@ func (msg *fileCloseResponse) Marshaler() _bindings.Marshaler {
 }
 
 type fileDescribeResponse struct {
-	_    struct{} `fidl:"s,32,0" fidl2:"s,32,0"`
+	_    struct{} `fidl:"s,32,0" fidl_size_v1_no_ee:"24" fidl_alignment_v1_no_ee:"0"`
 	Info NodeInfo `fidl:"0"`
 }
 
@@ -915,7 +1025,7 @@ func (msg *fileDescribeResponse) Marshaler() _bindings.Marshaler {
 }
 
 type fileOnOpenResponse struct {
-	_    struct{}  `fidl:"s,16,0" fidl2:"s,16,0"`
+	_    struct{}  `fidl:"s,16,0" fidl_size_v1_no_ee:"16" fidl_alignment_v1_no_ee:"0"`
 	S    int32     `fidl:"0"`
 	Info *NodeInfo `fidl:"8"`
 }
@@ -927,7 +1037,7 @@ func (msg *fileOnOpenResponse) Marshaler() _bindings.Marshaler {
 }
 
 type fileSyncResponse struct {
-	_ struct{} `fidl:"s,8,0" fidl2:"s,8,0"`
+	_ struct{} `fidl:"s,8,0" fidl_size_v1_no_ee:"8" fidl_alignment_v1_no_ee:"0"`
 	S int32    `fidl:"0"`
 }
 
@@ -938,7 +1048,7 @@ func (msg *fileSyncResponse) Marshaler() _bindings.Marshaler {
 }
 
 type fileGetAttrResponse struct {
-	_          struct{}       `fidl:"s,64,0" fidl2:"s,64,0"`
+	_          struct{}       `fidl:"s,64,0" fidl_size_v1_no_ee:"64" fidl_alignment_v1_no_ee:"0"`
 	S          int32          `fidl:"0"`
 	Attributes NodeAttributes `fidl:"8"`
 }
@@ -950,7 +1060,7 @@ func (msg *fileGetAttrResponse) Marshaler() _bindings.Marshaler {
 }
 
 type fileSetAttrRequest struct {
-	_          struct{}       `fidl:"s,64,0" fidl2:"s,64,0"`
+	_          struct{}       `fidl:"s,64,0" fidl_size_v1_no_ee:"64" fidl_alignment_v1_no_ee:"0"`
 	Flags      uint32         `fidl:"0"`
 	Attributes NodeAttributes `fidl:"8"`
 }
@@ -962,7 +1072,7 @@ func (msg *fileSetAttrRequest) Marshaler() _bindings.Marshaler {
 }
 
 type fileSetAttrResponse struct {
-	_ struct{} `fidl:"s,8,0" fidl2:"s,8,0"`
+	_ struct{} `fidl:"s,8,0" fidl_size_v1_no_ee:"8" fidl_alignment_v1_no_ee:"0"`
 	S int32    `fidl:"0"`
 }
 
@@ -972,8 +1082,42 @@ func (msg *fileSetAttrResponse) Marshaler() _bindings.Marshaler {
 	return _mfileSetAttrResponse
 }
 
+type fileNodeGetFlagsResponse struct {
+	_     struct{} `fidl:"s,8,0" fidl_size_v1_no_ee:"8" fidl_alignment_v1_no_ee:"0"`
+	S     int32    `fidl:"0"`
+	Flags uint32   `fidl:"4"`
+}
+
+var _mfileNodeGetFlagsResponse = _bindings.CreateLazyMarshaler(fileNodeGetFlagsResponse{})
+
+func (msg *fileNodeGetFlagsResponse) Marshaler() _bindings.Marshaler {
+	return _mfileNodeGetFlagsResponse
+}
+
+type fileNodeSetFlagsRequest struct {
+	_     struct{} `fidl:"s,8,0" fidl_size_v1_no_ee:"8" fidl_alignment_v1_no_ee:"0"`
+	Flags uint32   `fidl:"0"`
+}
+
+var _mfileNodeSetFlagsRequest = _bindings.CreateLazyMarshaler(fileNodeSetFlagsRequest{})
+
+func (msg *fileNodeSetFlagsRequest) Marshaler() _bindings.Marshaler {
+	return _mfileNodeSetFlagsRequest
+}
+
+type fileNodeSetFlagsResponse struct {
+	_ struct{} `fidl:"s,8,0" fidl_size_v1_no_ee:"8" fidl_alignment_v1_no_ee:"0"`
+	S int32    `fidl:"0"`
+}
+
+var _mfileNodeSetFlagsResponse = _bindings.CreateLazyMarshaler(fileNodeSetFlagsResponse{})
+
+func (msg *fileNodeSetFlagsResponse) Marshaler() _bindings.Marshaler {
+	return _mfileNodeSetFlagsResponse
+}
+
 type fileReadRequest struct {
-	_     struct{} `fidl:"s,8,0" fidl2:"s,8,0"`
+	_     struct{} `fidl:"s,8,0" fidl_size_v1_no_ee:"8" fidl_alignment_v1_no_ee:"0"`
 	Count uint64   `fidl:"0"`
 }
 
@@ -984,7 +1128,7 @@ func (msg *fileReadRequest) Marshaler() _bindings.Marshaler {
 }
 
 type fileReadResponse struct {
-	_    struct{} `fidl:"s,24,0" fidl2:"s,24,0"`
+	_    struct{} `fidl:"s,24,0" fidl_size_v1_no_ee:"24" fidl_alignment_v1_no_ee:"0"`
 	S    int32    `fidl:"0"`
 	Data []uint8  `fidl:"8,8192" fidl2:"8192"`
 }
@@ -996,7 +1140,7 @@ func (msg *fileReadResponse) Marshaler() _bindings.Marshaler {
 }
 
 type fileReadAtRequest struct {
-	_      struct{} `fidl:"s,16,0" fidl2:"s,16,0"`
+	_      struct{} `fidl:"s,16,0" fidl_size_v1_no_ee:"16" fidl_alignment_v1_no_ee:"0"`
 	Count  uint64   `fidl:"0"`
 	Offset uint64   `fidl:"8"`
 }
@@ -1008,7 +1152,7 @@ func (msg *fileReadAtRequest) Marshaler() _bindings.Marshaler {
 }
 
 type fileReadAtResponse struct {
-	_    struct{} `fidl:"s,24,0" fidl2:"s,24,0"`
+	_    struct{} `fidl:"s,24,0" fidl_size_v1_no_ee:"24" fidl_alignment_v1_no_ee:"0"`
 	S    int32    `fidl:"0"`
 	Data []uint8  `fidl:"8,8192" fidl2:"8192"`
 }
@@ -1020,7 +1164,7 @@ func (msg *fileReadAtResponse) Marshaler() _bindings.Marshaler {
 }
 
 type fileWriteRequest struct {
-	_    struct{} `fidl:"s,16,0" fidl2:"s,16,0"`
+	_    struct{} `fidl:"s,16,0" fidl_size_v1_no_ee:"16" fidl_alignment_v1_no_ee:"0"`
 	Data []uint8  `fidl:"0,8192" fidl2:"8192"`
 }
 
@@ -1031,7 +1175,7 @@ func (msg *fileWriteRequest) Marshaler() _bindings.Marshaler {
 }
 
 type fileWriteResponse struct {
-	_      struct{} `fidl:"s,16,0" fidl2:"s,16,0"`
+	_      struct{} `fidl:"s,16,0" fidl_size_v1_no_ee:"16" fidl_alignment_v1_no_ee:"0"`
 	S      int32    `fidl:"0"`
 	Actual uint64   `fidl:"8"`
 }
@@ -1043,7 +1187,7 @@ func (msg *fileWriteResponse) Marshaler() _bindings.Marshaler {
 }
 
 type fileWriteAtRequest struct {
-	_      struct{} `fidl:"s,24,0" fidl2:"s,24,0"`
+	_      struct{} `fidl:"s,24,0" fidl_size_v1_no_ee:"24" fidl_alignment_v1_no_ee:"0"`
 	Data   []uint8  `fidl:"0,8192" fidl2:"8192"`
 	Offset uint64   `fidl:"16"`
 }
@@ -1055,7 +1199,7 @@ func (msg *fileWriteAtRequest) Marshaler() _bindings.Marshaler {
 }
 
 type fileWriteAtResponse struct {
-	_      struct{} `fidl:"s,16,0" fidl2:"s,16,0"`
+	_      struct{} `fidl:"s,16,0" fidl_size_v1_no_ee:"16" fidl_alignment_v1_no_ee:"0"`
 	S      int32    `fidl:"0"`
 	Actual uint64   `fidl:"8"`
 }
@@ -1067,7 +1211,7 @@ func (msg *fileWriteAtResponse) Marshaler() _bindings.Marshaler {
 }
 
 type fileSeekRequest struct {
-	_      struct{}   `fidl:"s,16,0" fidl2:"s,16,0"`
+	_      struct{}   `fidl:"s,16,0" fidl_size_v1_no_ee:"16" fidl_alignment_v1_no_ee:"0"`
 	Offset int64      `fidl:"0"`
 	Start  SeekOrigin `fidl:"8"`
 }
@@ -1079,7 +1223,7 @@ func (msg *fileSeekRequest) Marshaler() _bindings.Marshaler {
 }
 
 type fileSeekResponse struct {
-	_      struct{} `fidl:"s,16,0" fidl2:"s,16,0"`
+	_      struct{} `fidl:"s,16,0" fidl_size_v1_no_ee:"16" fidl_alignment_v1_no_ee:"0"`
 	S      int32    `fidl:"0"`
 	Offset uint64   `fidl:"8"`
 }
@@ -1091,7 +1235,7 @@ func (msg *fileSeekResponse) Marshaler() _bindings.Marshaler {
 }
 
 type fileTruncateRequest struct {
-	_      struct{} `fidl:"s,8,0" fidl2:"s,8,0"`
+	_      struct{} `fidl:"s,8,0" fidl_size_v1_no_ee:"8" fidl_alignment_v1_no_ee:"0"`
 	Length uint64   `fidl:"0"`
 }
 
@@ -1102,7 +1246,7 @@ func (msg *fileTruncateRequest) Marshaler() _bindings.Marshaler {
 }
 
 type fileTruncateResponse struct {
-	_ struct{} `fidl:"s,8,0" fidl2:"s,8,0"`
+	_ struct{} `fidl:"s,8,0" fidl_size_v1_no_ee:"8" fidl_alignment_v1_no_ee:"0"`
 	S int32    `fidl:"0"`
 }
 
@@ -1113,7 +1257,7 @@ func (msg *fileTruncateResponse) Marshaler() _bindings.Marshaler {
 }
 
 type fileGetFlagsResponse struct {
-	_     struct{} `fidl:"s,8,0" fidl2:"s,8,0"`
+	_     struct{} `fidl:"s,8,0" fidl_size_v1_no_ee:"8" fidl_alignment_v1_no_ee:"0"`
 	S     int32    `fidl:"0"`
 	Flags uint32   `fidl:"4"`
 }
@@ -1125,7 +1269,7 @@ func (msg *fileGetFlagsResponse) Marshaler() _bindings.Marshaler {
 }
 
 type fileSetFlagsRequest struct {
-	_     struct{} `fidl:"s,8,0" fidl2:"s,8,0"`
+	_     struct{} `fidl:"s,8,0" fidl_size_v1_no_ee:"8" fidl_alignment_v1_no_ee:"0"`
 	Flags uint32   `fidl:"0"`
 }
 
@@ -1136,7 +1280,7 @@ func (msg *fileSetFlagsRequest) Marshaler() _bindings.Marshaler {
 }
 
 type fileSetFlagsResponse struct {
-	_ struct{} `fidl:"s,8,0" fidl2:"s,8,0"`
+	_ struct{} `fidl:"s,8,0" fidl_size_v1_no_ee:"8" fidl_alignment_v1_no_ee:"0"`
 	S int32    `fidl:"0"`
 }
 
@@ -1147,7 +1291,7 @@ func (msg *fileSetFlagsResponse) Marshaler() _bindings.Marshaler {
 }
 
 type fileGetBufferRequest struct {
-	_     struct{} `fidl:"s,8,0" fidl2:"s,8,0"`
+	_     struct{} `fidl:"s,8,0" fidl_size_v1_no_ee:"8" fidl_alignment_v1_no_ee:"0"`
 	Flags uint32   `fidl:"0"`
 }
 
@@ -1158,7 +1302,7 @@ func (msg *fileGetBufferRequest) Marshaler() _bindings.Marshaler {
 }
 
 type fileGetBufferResponse struct {
-	_      struct{}           `fidl:"s,16,0" fidl2:"s,16,0"`
+	_      struct{}           `fidl:"s,16,0" fidl_size_v1_no_ee:"16" fidl_alignment_v1_no_ee:"0"`
 	S      int32              `fidl:"0"`
 	Buffer *fuchsiamem.Buffer `fidl:"8"`
 }
@@ -1261,6 +1405,34 @@ func (p *FileInterface) SetAttr(flags uint32, attributes NodeAttributes) (int32,
 	}
 	resp_ := &fileSetAttrResponse{}
 	err := ((*_bindings.ChannelProxy)(p)).Call(FileSetAttrOrdinal, req_, resp_, FileSetAttrOrdinal, FileSetAttrGenOrdinal)
+	return resp_.S, err
+}
+
+// Acquires the `Directory.Open` rights and flags used to access this file.
+//
+// This method does not require any rights.
+// This method has the same functionality as GetFlags for File and is
+// meant as an in-progress replacement.
+func (p *FileInterface) NodeGetFlags() (int32, uint32, error) {
+	var req_ _bindings.Message
+	resp_ := &fileNodeGetFlagsResponse{}
+	err := ((*_bindings.ChannelProxy)(p)).Call(FileNodeGetFlagsOrdinal, req_, resp_, FileNodeGetFlagsOrdinal, FileNodeGetFlagsGenOrdinal)
+	return resp_.S, resp_.Flags, err
+}
+
+// Changes the `Directory.Open` flags used to access the file.
+// Supported flags which can be turned on / off:
+// - `OPEN_FLAG_APPEND`
+//
+// This method does not require any rights.
+// This method has the same functionality as SetFlags for File and is
+// meant as an in-progress replacement.
+func (p *FileInterface) NodeSetFlags(flags uint32) (int32, error) {
+	req_ := &fileNodeSetFlagsRequest{
+		Flags: flags,
+	}
+	resp_ := &fileNodeSetFlagsResponse{}
+	err := ((*_bindings.ChannelProxy)(p)).Call(FileNodeSetFlagsOrdinal, req_, resp_, FileNodeSetFlagsOrdinal, FileNodeSetFlagsGenOrdinal)
 	return resp_.S, err
 }
 
@@ -1434,6 +1606,20 @@ type File interface {
 	//
 	// This method requires following rights: `OPEN_RIGHT_WRITABLE`.
 	SetAttr(flags uint32, attributes NodeAttributes) (int32, error)
+	// Acquires the `Directory.Open` rights and flags used to access this file.
+	//
+	// This method does not require any rights.
+	// This method has the same functionality as GetFlags for File and is
+	// meant as an in-progress replacement.
+	NodeGetFlags() (int32, uint32, error)
+	// Changes the `Directory.Open` flags used to access the file.
+	// Supported flags which can be turned on / off:
+	// - `OPEN_FLAG_APPEND`
+	//
+	// This method does not require any rights.
+	// This method has the same functionality as SetFlags for File and is
+	// meant as an in-progress replacement.
+	NodeSetFlags(flags uint32) (int32, error)
 	// Reads `count` bytes at the seek offset.
 	// The seek offset is moved forward by the number of bytes read.
 	//
@@ -1486,6 +1672,13 @@ type File interface {
 }
 
 type FileTransitionalBase struct{}
+
+func (_ *FileTransitionalBase) NodeGetFlags() (int32, uint32, error) {
+	panic("Not Implemented")
+}
+func (_ *FileTransitionalBase) NodeSetFlags(flags uint32) (int32, error) {
+	panic("Not Implemented")
+}
 
 type FileInterfaceRequest _bindings.InterfaceRequest
 
@@ -1547,6 +1740,25 @@ func (s_ *FileStub) DispatchImpl(ordinal_ uint64, data_ []byte, handles_ []_zx.H
 		}
 		s, err_ := s_.Impl.SetAttr(in_.Flags, in_.Attributes)
 		out_ := fileSetAttrResponse{}
+		out_.S = s
+		return &out_, true, err_
+	case FileNodeGetFlagsOrdinal:
+		fallthrough
+	case FileNodeGetFlagsGenOrdinal:
+		s, flags, err_ := s_.Impl.NodeGetFlags()
+		out_ := fileNodeGetFlagsResponse{}
+		out_.S = s
+		out_.Flags = flags
+		return &out_, true, err_
+	case FileNodeSetFlagsOrdinal:
+		fallthrough
+	case FileNodeSetFlagsGenOrdinal:
+		in_ := fileNodeSetFlagsRequest{}
+		if _, _, err_ := _bindings.Unmarshal(data_, handles_, &in_); err_ != nil {
+			return nil, false, err_
+		}
+		s, err_ := s_.Impl.NodeSetFlags(in_.Flags)
+		out_ := fileNodeSetFlagsResponse{}
 		out_.S = s
 		return &out_, true, err_
 	case FileReadOrdinal:
@@ -1684,7 +1896,7 @@ const (
 )
 
 type directoryWatcherOnEventRequest struct {
-	_      struct{} `fidl:"s,16,0" fidl2:"s,16,0"`
+	_      struct{} `fidl:"s,16,0" fidl_size_v1_no_ee:"16" fidl_alignment_v1_no_ee:"0"`
 	Events []uint8  `fidl:"0,8192" fidl2:"8192"`
 }
 
@@ -1756,40 +1968,44 @@ func (s *DirectoryWatcherService) EventProxyFor(key _bindings.BindingKey) (*Dire
 type DirectoryWatcherEventProxy _bindings.ChannelProxy
 
 const (
-	DirectoryCloneOrdinal          uint64 = 0x17fe6a4c00000000
-	DirectoryCloneGenOrdinal       uint64 = 0x5a61678f293ce16f
-	DirectoryCloseOrdinal          uint64 = 0x52b9568700000000
-	DirectoryCloseGenOrdinal       uint64 = 0x5309c5bd1c33dc44
-	DirectoryDescribeOrdinal       uint64 = 0x1f62df5e00000000
-	DirectoryDescribeGenOrdinal    uint64 = 0xffcec215078dea0
-	DirectoryOnOpenOrdinal         uint64 = 0x4700a7bd00000000
-	DirectoryOnOpenGenOrdinal      uint64 = 0x7fc7bbb1dbfd1972
-	DirectorySyncOrdinal           uint64 = 0x62423faa00000000
-	DirectorySyncGenOrdinal        uint64 = 0x189d88326c18b519
-	DirectoryGetAttrOrdinal        uint64 = 0x4585e7c800000000
-	DirectoryGetAttrGenOrdinal     uint64 = 0x78985e216314dafd
-	DirectorySetAttrOrdinal        uint64 = 0xbd5559a00000000
-	DirectorySetAttrGenOrdinal     uint64 = 0x4186c0f40d938f46
-	DirectoryOpenOrdinal           uint64 = 0x77e4cceb00000000
-	DirectoryOpenGenOrdinal        uint64 = 0x2c5044561d685ec0
-	DirectoryUnlinkOrdinal         uint64 = 0x2cbadb1900000000
-	DirectoryUnlinkGenOrdinal      uint64 = 0x5a0ff90760a8bc23
-	DirectoryReadDirentsOrdinal    uint64 = 0x2ea53c2d00000000
-	DirectoryReadDirentsGenOrdinal uint64 = 0x3582806bf27faa0a
-	DirectoryRewindOrdinal         uint64 = 0x7072fd8700000000
-	DirectoryRewindGenOrdinal      uint64 = 0x16b1202af0f34c71
-	DirectoryGetTokenOrdinal       uint64 = 0x3217bced00000000
-	DirectoryGetTokenGenOrdinal    uint64 = 0x26ae9d18763c8655
-	DirectoryRenameOrdinal         uint64 = 0x4a94b0ac00000000
-	DirectoryRenameGenOrdinal      uint64 = 0xa8e00a247f3c905
-	DirectoryLinkOrdinal           uint64 = 0x1b8a5e6400000000
-	DirectoryLinkGenOrdinal        uint64 = 0x740604c0c7c930e7
-	DirectoryWatchOrdinal          uint64 = 0x5ac28f3400000000
-	DirectoryWatchGenOrdinal       uint64 = 0x5717193a59d66d91
+	DirectoryCloneOrdinal           uint64 = 0x17fe6a4c00000000
+	DirectoryCloneGenOrdinal        uint64 = 0x5a61678f293ce16f
+	DirectoryCloseOrdinal           uint64 = 0x52b9568700000000
+	DirectoryCloseGenOrdinal        uint64 = 0x5309c5bd1c33dc44
+	DirectoryDescribeOrdinal        uint64 = 0x1f62df5e00000000
+	DirectoryDescribeGenOrdinal     uint64 = 0xffcec215078dea0
+	DirectoryOnOpenOrdinal          uint64 = 0x4700a7bd00000000
+	DirectoryOnOpenGenOrdinal       uint64 = 0x7fc7bbb1dbfd1972
+	DirectorySyncOrdinal            uint64 = 0x62423faa00000000
+	DirectorySyncGenOrdinal         uint64 = 0x189d88326c18b519
+	DirectoryGetAttrOrdinal         uint64 = 0x4585e7c800000000
+	DirectoryGetAttrGenOrdinal      uint64 = 0x78985e216314dafd
+	DirectorySetAttrOrdinal         uint64 = 0xbd5559a00000000
+	DirectorySetAttrGenOrdinal      uint64 = 0x4186c0f40d938f46
+	DirectoryNodeGetFlagsOrdinal    uint64 = 0x3c24c22300000000
+	DirectoryNodeGetFlagsGenOrdinal uint64 = 0x5b88fffb8eda3aa1
+	DirectoryNodeSetFlagsOrdinal    uint64 = 0x46940c1600000000
+	DirectoryNodeSetFlagsGenOrdinal uint64 = 0x5295b76c71fde733
+	DirectoryOpenOrdinal            uint64 = 0x77e4cceb00000000
+	DirectoryOpenGenOrdinal         uint64 = 0x2c5044561d685ec0
+	DirectoryUnlinkOrdinal          uint64 = 0x2cbadb1900000000
+	DirectoryUnlinkGenOrdinal       uint64 = 0x5a0ff90760a8bc23
+	DirectoryReadDirentsOrdinal     uint64 = 0x2ea53c2d00000000
+	DirectoryReadDirentsGenOrdinal  uint64 = 0x3582806bf27faa0a
+	DirectoryRewindOrdinal          uint64 = 0x7072fd8700000000
+	DirectoryRewindGenOrdinal       uint64 = 0x16b1202af0f34c71
+	DirectoryGetTokenOrdinal        uint64 = 0x3217bced00000000
+	DirectoryGetTokenGenOrdinal     uint64 = 0x26ae9d18763c8655
+	DirectoryRenameOrdinal          uint64 = 0x4a94b0ac00000000
+	DirectoryRenameGenOrdinal       uint64 = 0xa8e00a247f3c905
+	DirectoryLinkOrdinal            uint64 = 0x1b8a5e6400000000
+	DirectoryLinkGenOrdinal         uint64 = 0x740604c0c7c930e7
+	DirectoryWatchOrdinal           uint64 = 0x5ac28f3400000000
+	DirectoryWatchGenOrdinal        uint64 = 0x5717193a59d66d91
 )
 
 type directoryCloneRequest struct {
-	_      struct{}             `fidl:"s,8,0" fidl2:"s,8,0"`
+	_      struct{}             `fidl:"s,8,0" fidl_size_v1_no_ee:"8" fidl_alignment_v1_no_ee:"0"`
 	Flags  uint32               `fidl:"0"`
 	Object NodeInterfaceRequest `fidl:"4,0" fidl2:"0"`
 }
@@ -1801,7 +2017,7 @@ func (msg *directoryCloneRequest) Marshaler() _bindings.Marshaler {
 }
 
 type directoryCloseResponse struct {
-	_ struct{} `fidl:"s,8,0" fidl2:"s,8,0"`
+	_ struct{} `fidl:"s,8,0" fidl_size_v1_no_ee:"8" fidl_alignment_v1_no_ee:"0"`
 	S int32    `fidl:"0"`
 }
 
@@ -1812,7 +2028,7 @@ func (msg *directoryCloseResponse) Marshaler() _bindings.Marshaler {
 }
 
 type directoryDescribeResponse struct {
-	_    struct{} `fidl:"s,32,0" fidl2:"s,32,0"`
+	_    struct{} `fidl:"s,32,0" fidl_size_v1_no_ee:"24" fidl_alignment_v1_no_ee:"0"`
 	Info NodeInfo `fidl:"0"`
 }
 
@@ -1823,7 +2039,7 @@ func (msg *directoryDescribeResponse) Marshaler() _bindings.Marshaler {
 }
 
 type directoryOnOpenResponse struct {
-	_    struct{}  `fidl:"s,16,0" fidl2:"s,16,0"`
+	_    struct{}  `fidl:"s,16,0" fidl_size_v1_no_ee:"16" fidl_alignment_v1_no_ee:"0"`
 	S    int32     `fidl:"0"`
 	Info *NodeInfo `fidl:"8"`
 }
@@ -1835,7 +2051,7 @@ func (msg *directoryOnOpenResponse) Marshaler() _bindings.Marshaler {
 }
 
 type directorySyncResponse struct {
-	_ struct{} `fidl:"s,8,0" fidl2:"s,8,0"`
+	_ struct{} `fidl:"s,8,0" fidl_size_v1_no_ee:"8" fidl_alignment_v1_no_ee:"0"`
 	S int32    `fidl:"0"`
 }
 
@@ -1846,7 +2062,7 @@ func (msg *directorySyncResponse) Marshaler() _bindings.Marshaler {
 }
 
 type directoryGetAttrResponse struct {
-	_          struct{}       `fidl:"s,64,0" fidl2:"s,64,0"`
+	_          struct{}       `fidl:"s,64,0" fidl_size_v1_no_ee:"64" fidl_alignment_v1_no_ee:"0"`
 	S          int32          `fidl:"0"`
 	Attributes NodeAttributes `fidl:"8"`
 }
@@ -1858,7 +2074,7 @@ func (msg *directoryGetAttrResponse) Marshaler() _bindings.Marshaler {
 }
 
 type directorySetAttrRequest struct {
-	_          struct{}       `fidl:"s,64,0" fidl2:"s,64,0"`
+	_          struct{}       `fidl:"s,64,0" fidl_size_v1_no_ee:"64" fidl_alignment_v1_no_ee:"0"`
 	Flags      uint32         `fidl:"0"`
 	Attributes NodeAttributes `fidl:"8"`
 }
@@ -1870,7 +2086,7 @@ func (msg *directorySetAttrRequest) Marshaler() _bindings.Marshaler {
 }
 
 type directorySetAttrResponse struct {
-	_ struct{} `fidl:"s,8,0" fidl2:"s,8,0"`
+	_ struct{} `fidl:"s,8,0" fidl_size_v1_no_ee:"8" fidl_alignment_v1_no_ee:"0"`
 	S int32    `fidl:"0"`
 }
 
@@ -1880,8 +2096,42 @@ func (msg *directorySetAttrResponse) Marshaler() _bindings.Marshaler {
 	return _mdirectorySetAttrResponse
 }
 
+type directoryNodeGetFlagsResponse struct {
+	_     struct{} `fidl:"s,8,0" fidl_size_v1_no_ee:"8" fidl_alignment_v1_no_ee:"0"`
+	S     int32    `fidl:"0"`
+	Flags uint32   `fidl:"4"`
+}
+
+var _mdirectoryNodeGetFlagsResponse = _bindings.CreateLazyMarshaler(directoryNodeGetFlagsResponse{})
+
+func (msg *directoryNodeGetFlagsResponse) Marshaler() _bindings.Marshaler {
+	return _mdirectoryNodeGetFlagsResponse
+}
+
+type directoryNodeSetFlagsRequest struct {
+	_     struct{} `fidl:"s,8,0" fidl_size_v1_no_ee:"8" fidl_alignment_v1_no_ee:"0"`
+	Flags uint32   `fidl:"0"`
+}
+
+var _mdirectoryNodeSetFlagsRequest = _bindings.CreateLazyMarshaler(directoryNodeSetFlagsRequest{})
+
+func (msg *directoryNodeSetFlagsRequest) Marshaler() _bindings.Marshaler {
+	return _mdirectoryNodeSetFlagsRequest
+}
+
+type directoryNodeSetFlagsResponse struct {
+	_ struct{} `fidl:"s,8,0" fidl_size_v1_no_ee:"8" fidl_alignment_v1_no_ee:"0"`
+	S int32    `fidl:"0"`
+}
+
+var _mdirectoryNodeSetFlagsResponse = _bindings.CreateLazyMarshaler(directoryNodeSetFlagsResponse{})
+
+func (msg *directoryNodeSetFlagsResponse) Marshaler() _bindings.Marshaler {
+	return _mdirectoryNodeSetFlagsResponse
+}
+
 type directoryOpenRequest struct {
-	_      struct{}             `fidl:"s,32,0" fidl2:"s,32,0"`
+	_      struct{}             `fidl:"s,32,0" fidl_size_v1_no_ee:"32" fidl_alignment_v1_no_ee:"0"`
 	Flags  uint32               `fidl:"0"`
 	Mode   uint32               `fidl:"4"`
 	Path   string               `fidl:"8,4096" fidl2:"4096"`
@@ -1895,7 +2145,7 @@ func (msg *directoryOpenRequest) Marshaler() _bindings.Marshaler {
 }
 
 type directoryUnlinkRequest struct {
-	_    struct{} `fidl:"s,16,0" fidl2:"s,16,0"`
+	_    struct{} `fidl:"s,16,0" fidl_size_v1_no_ee:"16" fidl_alignment_v1_no_ee:"0"`
 	Path string   `fidl:"0,4096" fidl2:"4096"`
 }
 
@@ -1906,7 +2156,7 @@ func (msg *directoryUnlinkRequest) Marshaler() _bindings.Marshaler {
 }
 
 type directoryUnlinkResponse struct {
-	_ struct{} `fidl:"s,8,0" fidl2:"s,8,0"`
+	_ struct{} `fidl:"s,8,0" fidl_size_v1_no_ee:"8" fidl_alignment_v1_no_ee:"0"`
 	S int32    `fidl:"0"`
 }
 
@@ -1917,7 +2167,7 @@ func (msg *directoryUnlinkResponse) Marshaler() _bindings.Marshaler {
 }
 
 type directoryReadDirentsRequest struct {
-	_        struct{} `fidl:"s,8,0" fidl2:"s,8,0"`
+	_        struct{} `fidl:"s,8,0" fidl_size_v1_no_ee:"8" fidl_alignment_v1_no_ee:"0"`
 	MaxBytes uint64   `fidl:"0"`
 }
 
@@ -1928,7 +2178,7 @@ func (msg *directoryReadDirentsRequest) Marshaler() _bindings.Marshaler {
 }
 
 type directoryReadDirentsResponse struct {
-	_       struct{} `fidl:"s,24,0" fidl2:"s,24,0"`
+	_       struct{} `fidl:"s,24,0" fidl_size_v1_no_ee:"24" fidl_alignment_v1_no_ee:"0"`
 	S       int32    `fidl:"0"`
 	Dirents []uint8  `fidl:"8,8192" fidl2:"8192"`
 }
@@ -1940,7 +2190,7 @@ func (msg *directoryReadDirentsResponse) Marshaler() _bindings.Marshaler {
 }
 
 type directoryRewindResponse struct {
-	_ struct{} `fidl:"s,8,0" fidl2:"s,8,0"`
+	_ struct{} `fidl:"s,8,0" fidl_size_v1_no_ee:"8" fidl_alignment_v1_no_ee:"0"`
 	S int32    `fidl:"0"`
 }
 
@@ -1951,7 +2201,7 @@ func (msg *directoryRewindResponse) Marshaler() _bindings.Marshaler {
 }
 
 type directoryGetTokenResponse struct {
-	_     struct{}   `fidl:"s,8,0" fidl2:"s,8,0"`
+	_     struct{}   `fidl:"s,8,0" fidl_size_v1_no_ee:"8" fidl_alignment_v1_no_ee:"0"`
 	S     int32      `fidl:"0"`
 	Token _zx.Handle `fidl:"4,1" fidl2:"1"`
 }
@@ -1963,7 +2213,7 @@ func (msg *directoryGetTokenResponse) Marshaler() _bindings.Marshaler {
 }
 
 type directoryRenameRequest struct {
-	_              struct{}   `fidl:"s,40,0" fidl2:"s,40,0"`
+	_              struct{}   `fidl:"s,40,0" fidl_size_v1_no_ee:"40" fidl_alignment_v1_no_ee:"0"`
 	Src            string     `fidl:"0,4096" fidl2:"4096"`
 	DstParentToken _zx.Handle `fidl:"16,0" fidl2:"0"`
 	Dst            string     `fidl:"24,4096" fidl2:"4096"`
@@ -1976,7 +2226,7 @@ func (msg *directoryRenameRequest) Marshaler() _bindings.Marshaler {
 }
 
 type directoryRenameResponse struct {
-	_ struct{} `fidl:"s,8,0" fidl2:"s,8,0"`
+	_ struct{} `fidl:"s,8,0" fidl_size_v1_no_ee:"8" fidl_alignment_v1_no_ee:"0"`
 	S int32    `fidl:"0"`
 }
 
@@ -1987,7 +2237,7 @@ func (msg *directoryRenameResponse) Marshaler() _bindings.Marshaler {
 }
 
 type directoryLinkRequest struct {
-	_              struct{}   `fidl:"s,40,0" fidl2:"s,40,0"`
+	_              struct{}   `fidl:"s,40,0" fidl_size_v1_no_ee:"40" fidl_alignment_v1_no_ee:"0"`
 	Src            string     `fidl:"0,4096" fidl2:"4096"`
 	DstParentToken _zx.Handle `fidl:"16,0" fidl2:"0"`
 	Dst            string     `fidl:"24,4096" fidl2:"4096"`
@@ -2000,7 +2250,7 @@ func (msg *directoryLinkRequest) Marshaler() _bindings.Marshaler {
 }
 
 type directoryLinkResponse struct {
-	_ struct{} `fidl:"s,8,0" fidl2:"s,8,0"`
+	_ struct{} `fidl:"s,8,0" fidl_size_v1_no_ee:"8" fidl_alignment_v1_no_ee:"0"`
 	S int32    `fidl:"0"`
 }
 
@@ -2011,7 +2261,7 @@ func (msg *directoryLinkResponse) Marshaler() _bindings.Marshaler {
 }
 
 type directoryWatchRequest struct {
-	_       struct{}    `fidl:"s,16,0" fidl2:"s,16,0"`
+	_       struct{}    `fidl:"s,16,0" fidl_size_v1_no_ee:"16" fidl_alignment_v1_no_ee:"0"`
 	Mask    uint32      `fidl:"0"`
 	Options uint32      `fidl:"4"`
 	Watcher _zx.Channel `fidl:"8,0" fidl2:"0"`
@@ -2024,7 +2274,7 @@ func (msg *directoryWatchRequest) Marshaler() _bindings.Marshaler {
 }
 
 type directoryWatchResponse struct {
-	_ struct{} `fidl:"s,8,0" fidl2:"s,8,0"`
+	_ struct{} `fidl:"s,8,0" fidl_size_v1_no_ee:"8" fidl_alignment_v1_no_ee:"0"`
 	S int32    `fidl:"0"`
 }
 
@@ -2126,6 +2376,34 @@ func (p *DirectoryInterface) SetAttr(flags uint32, attributes NodeAttributes) (i
 	}
 	resp_ := &directorySetAttrResponse{}
 	err := ((*_bindings.ChannelProxy)(p)).Call(DirectorySetAttrOrdinal, req_, resp_, DirectorySetAttrOrdinal, DirectorySetAttrGenOrdinal)
+	return resp_.S, err
+}
+
+// Acquires the `Directory.Open` rights and flags used to access this file.
+//
+// This method does not require any rights.
+// This method has the same functionality as GetFlags for File and is
+// meant as an in-progress replacement.
+func (p *DirectoryInterface) NodeGetFlags() (int32, uint32, error) {
+	var req_ _bindings.Message
+	resp_ := &directoryNodeGetFlagsResponse{}
+	err := ((*_bindings.ChannelProxy)(p)).Call(DirectoryNodeGetFlagsOrdinal, req_, resp_, DirectoryNodeGetFlagsOrdinal, DirectoryNodeGetFlagsGenOrdinal)
+	return resp_.S, resp_.Flags, err
+}
+
+// Changes the `Directory.Open` flags used to access the file.
+// Supported flags which can be turned on / off:
+// - `OPEN_FLAG_APPEND`
+//
+// This method does not require any rights.
+// This method has the same functionality as SetFlags for File and is
+// meant as an in-progress replacement.
+func (p *DirectoryInterface) NodeSetFlags(flags uint32) (int32, error) {
+	req_ := &directoryNodeSetFlagsRequest{
+		Flags: flags,
+	}
+	resp_ := &directoryNodeSetFlagsResponse{}
+	err := ((*_bindings.ChannelProxy)(p)).Call(DirectoryNodeSetFlagsOrdinal, req_, resp_, DirectoryNodeSetFlagsOrdinal, DirectoryNodeSetFlagsGenOrdinal)
 	return resp_.S, err
 }
 
@@ -2368,6 +2646,20 @@ type Directory interface {
 	//
 	// This method requires following rights: `OPEN_RIGHT_WRITABLE`.
 	SetAttr(flags uint32, attributes NodeAttributes) (int32, error)
+	// Acquires the `Directory.Open` rights and flags used to access this file.
+	//
+	// This method does not require any rights.
+	// This method has the same functionality as GetFlags for File and is
+	// meant as an in-progress replacement.
+	NodeGetFlags() (int32, uint32, error)
+	// Changes the `Directory.Open` flags used to access the file.
+	// Supported flags which can be turned on / off:
+	// - `OPEN_FLAG_APPEND`
+	//
+	// This method does not require any rights.
+	// This method has the same functionality as SetFlags for File and is
+	// meant as an in-progress replacement.
+	NodeSetFlags(flags uint32) (int32, error)
 	// Opens a new object relative to this directory object.
 	//
 	// `path` may contain multiple segments, separated by "/" characters,
@@ -2495,6 +2787,13 @@ type Directory interface {
 
 type DirectoryTransitionalBase struct{}
 
+func (_ *DirectoryTransitionalBase) NodeGetFlags() (int32, uint32, error) {
+	panic("Not Implemented")
+}
+func (_ *DirectoryTransitionalBase) NodeSetFlags(flags uint32) (int32, error) {
+	panic("Not Implemented")
+}
+
 type DirectoryInterfaceRequest _bindings.InterfaceRequest
 
 func NewDirectoryInterfaceRequest() (DirectoryInterfaceRequest, *DirectoryInterface, error) {
@@ -2555,6 +2854,25 @@ func (s_ *DirectoryStub) DispatchImpl(ordinal_ uint64, data_ []byte, handles_ []
 		}
 		s, err_ := s_.Impl.SetAttr(in_.Flags, in_.Attributes)
 		out_ := directorySetAttrResponse{}
+		out_.S = s
+		return &out_, true, err_
+	case DirectoryNodeGetFlagsOrdinal:
+		fallthrough
+	case DirectoryNodeGetFlagsGenOrdinal:
+		s, flags, err_ := s_.Impl.NodeGetFlags()
+		out_ := directoryNodeGetFlagsResponse{}
+		out_.S = s
+		out_.Flags = flags
+		return &out_, true, err_
+	case DirectoryNodeSetFlagsOrdinal:
+		fallthrough
+	case DirectoryNodeSetFlagsGenOrdinal:
+		in_ := directoryNodeSetFlagsRequest{}
+		if _, _, err_ := _bindings.Unmarshal(data_, handles_, &in_); err_ != nil {
+			return nil, false, err_
+		}
+		s, err_ := s_.Impl.NodeSetFlags(in_.Flags)
+		out_ := directoryNodeSetFlagsResponse{}
 		out_.S = s
 		return &out_, true, err_
 	case DirectoryOpenOrdinal:
@@ -2679,6 +2997,10 @@ const (
 	DirectoryAdminGetAttrGenOrdinal         uint64 = 0x78985e216314dafd
 	DirectoryAdminSetAttrOrdinal            uint64 = 0xbd5559a00000000
 	DirectoryAdminSetAttrGenOrdinal         uint64 = 0x4186c0f40d938f46
+	DirectoryAdminNodeGetFlagsOrdinal       uint64 = 0x3c24c22300000000
+	DirectoryAdminNodeGetFlagsGenOrdinal    uint64 = 0x5b88fffb8eda3aa1
+	DirectoryAdminNodeSetFlagsOrdinal       uint64 = 0x46940c1600000000
+	DirectoryAdminNodeSetFlagsGenOrdinal    uint64 = 0x5295b76c71fde733
 	DirectoryAdminOpenOrdinal               uint64 = 0x77e4cceb00000000
 	DirectoryAdminOpenGenOrdinal            uint64 = 0x2c5044561d685ec0
 	DirectoryAdminUnlinkOrdinal             uint64 = 0x2cbadb1900000000
@@ -2710,7 +3032,7 @@ const (
 )
 
 type directoryAdminCloneRequest struct {
-	_      struct{}             `fidl:"s,8,0" fidl2:"s,8,0"`
+	_      struct{}             `fidl:"s,8,0" fidl_size_v1_no_ee:"8" fidl_alignment_v1_no_ee:"0"`
 	Flags  uint32               `fidl:"0"`
 	Object NodeInterfaceRequest `fidl:"4,0" fidl2:"0"`
 }
@@ -2722,7 +3044,7 @@ func (msg *directoryAdminCloneRequest) Marshaler() _bindings.Marshaler {
 }
 
 type directoryAdminCloseResponse struct {
-	_ struct{} `fidl:"s,8,0" fidl2:"s,8,0"`
+	_ struct{} `fidl:"s,8,0" fidl_size_v1_no_ee:"8" fidl_alignment_v1_no_ee:"0"`
 	S int32    `fidl:"0"`
 }
 
@@ -2733,7 +3055,7 @@ func (msg *directoryAdminCloseResponse) Marshaler() _bindings.Marshaler {
 }
 
 type directoryAdminDescribeResponse struct {
-	_    struct{} `fidl:"s,32,0" fidl2:"s,32,0"`
+	_    struct{} `fidl:"s,32,0" fidl_size_v1_no_ee:"24" fidl_alignment_v1_no_ee:"0"`
 	Info NodeInfo `fidl:"0"`
 }
 
@@ -2744,7 +3066,7 @@ func (msg *directoryAdminDescribeResponse) Marshaler() _bindings.Marshaler {
 }
 
 type directoryAdminOnOpenResponse struct {
-	_    struct{}  `fidl:"s,16,0" fidl2:"s,16,0"`
+	_    struct{}  `fidl:"s,16,0" fidl_size_v1_no_ee:"16" fidl_alignment_v1_no_ee:"0"`
 	S    int32     `fidl:"0"`
 	Info *NodeInfo `fidl:"8"`
 }
@@ -2756,7 +3078,7 @@ func (msg *directoryAdminOnOpenResponse) Marshaler() _bindings.Marshaler {
 }
 
 type directoryAdminSyncResponse struct {
-	_ struct{} `fidl:"s,8,0" fidl2:"s,8,0"`
+	_ struct{} `fidl:"s,8,0" fidl_size_v1_no_ee:"8" fidl_alignment_v1_no_ee:"0"`
 	S int32    `fidl:"0"`
 }
 
@@ -2767,7 +3089,7 @@ func (msg *directoryAdminSyncResponse) Marshaler() _bindings.Marshaler {
 }
 
 type directoryAdminGetAttrResponse struct {
-	_          struct{}       `fidl:"s,64,0" fidl2:"s,64,0"`
+	_          struct{}       `fidl:"s,64,0" fidl_size_v1_no_ee:"64" fidl_alignment_v1_no_ee:"0"`
 	S          int32          `fidl:"0"`
 	Attributes NodeAttributes `fidl:"8"`
 }
@@ -2779,7 +3101,7 @@ func (msg *directoryAdminGetAttrResponse) Marshaler() _bindings.Marshaler {
 }
 
 type directoryAdminSetAttrRequest struct {
-	_          struct{}       `fidl:"s,64,0" fidl2:"s,64,0"`
+	_          struct{}       `fidl:"s,64,0" fidl_size_v1_no_ee:"64" fidl_alignment_v1_no_ee:"0"`
 	Flags      uint32         `fidl:"0"`
 	Attributes NodeAttributes `fidl:"8"`
 }
@@ -2791,7 +3113,7 @@ func (msg *directoryAdminSetAttrRequest) Marshaler() _bindings.Marshaler {
 }
 
 type directoryAdminSetAttrResponse struct {
-	_ struct{} `fidl:"s,8,0" fidl2:"s,8,0"`
+	_ struct{} `fidl:"s,8,0" fidl_size_v1_no_ee:"8" fidl_alignment_v1_no_ee:"0"`
 	S int32    `fidl:"0"`
 }
 
@@ -2801,8 +3123,42 @@ func (msg *directoryAdminSetAttrResponse) Marshaler() _bindings.Marshaler {
 	return _mdirectoryAdminSetAttrResponse
 }
 
+type directoryAdminNodeGetFlagsResponse struct {
+	_     struct{} `fidl:"s,8,0" fidl_size_v1_no_ee:"8" fidl_alignment_v1_no_ee:"0"`
+	S     int32    `fidl:"0"`
+	Flags uint32   `fidl:"4"`
+}
+
+var _mdirectoryAdminNodeGetFlagsResponse = _bindings.CreateLazyMarshaler(directoryAdminNodeGetFlagsResponse{})
+
+func (msg *directoryAdminNodeGetFlagsResponse) Marshaler() _bindings.Marshaler {
+	return _mdirectoryAdminNodeGetFlagsResponse
+}
+
+type directoryAdminNodeSetFlagsRequest struct {
+	_     struct{} `fidl:"s,8,0" fidl_size_v1_no_ee:"8" fidl_alignment_v1_no_ee:"0"`
+	Flags uint32   `fidl:"0"`
+}
+
+var _mdirectoryAdminNodeSetFlagsRequest = _bindings.CreateLazyMarshaler(directoryAdminNodeSetFlagsRequest{})
+
+func (msg *directoryAdminNodeSetFlagsRequest) Marshaler() _bindings.Marshaler {
+	return _mdirectoryAdminNodeSetFlagsRequest
+}
+
+type directoryAdminNodeSetFlagsResponse struct {
+	_ struct{} `fidl:"s,8,0" fidl_size_v1_no_ee:"8" fidl_alignment_v1_no_ee:"0"`
+	S int32    `fidl:"0"`
+}
+
+var _mdirectoryAdminNodeSetFlagsResponse = _bindings.CreateLazyMarshaler(directoryAdminNodeSetFlagsResponse{})
+
+func (msg *directoryAdminNodeSetFlagsResponse) Marshaler() _bindings.Marshaler {
+	return _mdirectoryAdminNodeSetFlagsResponse
+}
+
 type directoryAdminOpenRequest struct {
-	_      struct{}             `fidl:"s,32,0" fidl2:"s,32,0"`
+	_      struct{}             `fidl:"s,32,0" fidl_size_v1_no_ee:"32" fidl_alignment_v1_no_ee:"0"`
 	Flags  uint32               `fidl:"0"`
 	Mode   uint32               `fidl:"4"`
 	Path   string               `fidl:"8,4096" fidl2:"4096"`
@@ -2816,7 +3172,7 @@ func (msg *directoryAdminOpenRequest) Marshaler() _bindings.Marshaler {
 }
 
 type directoryAdminUnlinkRequest struct {
-	_    struct{} `fidl:"s,16,0" fidl2:"s,16,0"`
+	_    struct{} `fidl:"s,16,0" fidl_size_v1_no_ee:"16" fidl_alignment_v1_no_ee:"0"`
 	Path string   `fidl:"0,4096" fidl2:"4096"`
 }
 
@@ -2827,7 +3183,7 @@ func (msg *directoryAdminUnlinkRequest) Marshaler() _bindings.Marshaler {
 }
 
 type directoryAdminUnlinkResponse struct {
-	_ struct{} `fidl:"s,8,0" fidl2:"s,8,0"`
+	_ struct{} `fidl:"s,8,0" fidl_size_v1_no_ee:"8" fidl_alignment_v1_no_ee:"0"`
 	S int32    `fidl:"0"`
 }
 
@@ -2838,7 +3194,7 @@ func (msg *directoryAdminUnlinkResponse) Marshaler() _bindings.Marshaler {
 }
 
 type directoryAdminReadDirentsRequest struct {
-	_        struct{} `fidl:"s,8,0" fidl2:"s,8,0"`
+	_        struct{} `fidl:"s,8,0" fidl_size_v1_no_ee:"8" fidl_alignment_v1_no_ee:"0"`
 	MaxBytes uint64   `fidl:"0"`
 }
 
@@ -2849,7 +3205,7 @@ func (msg *directoryAdminReadDirentsRequest) Marshaler() _bindings.Marshaler {
 }
 
 type directoryAdminReadDirentsResponse struct {
-	_       struct{} `fidl:"s,24,0" fidl2:"s,24,0"`
+	_       struct{} `fidl:"s,24,0" fidl_size_v1_no_ee:"24" fidl_alignment_v1_no_ee:"0"`
 	S       int32    `fidl:"0"`
 	Dirents []uint8  `fidl:"8,8192" fidl2:"8192"`
 }
@@ -2861,7 +3217,7 @@ func (msg *directoryAdminReadDirentsResponse) Marshaler() _bindings.Marshaler {
 }
 
 type directoryAdminRewindResponse struct {
-	_ struct{} `fidl:"s,8,0" fidl2:"s,8,0"`
+	_ struct{} `fidl:"s,8,0" fidl_size_v1_no_ee:"8" fidl_alignment_v1_no_ee:"0"`
 	S int32    `fidl:"0"`
 }
 
@@ -2872,7 +3228,7 @@ func (msg *directoryAdminRewindResponse) Marshaler() _bindings.Marshaler {
 }
 
 type directoryAdminGetTokenResponse struct {
-	_     struct{}   `fidl:"s,8,0" fidl2:"s,8,0"`
+	_     struct{}   `fidl:"s,8,0" fidl_size_v1_no_ee:"8" fidl_alignment_v1_no_ee:"0"`
 	S     int32      `fidl:"0"`
 	Token _zx.Handle `fidl:"4,1" fidl2:"1"`
 }
@@ -2884,7 +3240,7 @@ func (msg *directoryAdminGetTokenResponse) Marshaler() _bindings.Marshaler {
 }
 
 type directoryAdminRenameRequest struct {
-	_              struct{}   `fidl:"s,40,0" fidl2:"s,40,0"`
+	_              struct{}   `fidl:"s,40,0" fidl_size_v1_no_ee:"40" fidl_alignment_v1_no_ee:"0"`
 	Src            string     `fidl:"0,4096" fidl2:"4096"`
 	DstParentToken _zx.Handle `fidl:"16,0" fidl2:"0"`
 	Dst            string     `fidl:"24,4096" fidl2:"4096"`
@@ -2897,7 +3253,7 @@ func (msg *directoryAdminRenameRequest) Marshaler() _bindings.Marshaler {
 }
 
 type directoryAdminRenameResponse struct {
-	_ struct{} `fidl:"s,8,0" fidl2:"s,8,0"`
+	_ struct{} `fidl:"s,8,0" fidl_size_v1_no_ee:"8" fidl_alignment_v1_no_ee:"0"`
 	S int32    `fidl:"0"`
 }
 
@@ -2908,7 +3264,7 @@ func (msg *directoryAdminRenameResponse) Marshaler() _bindings.Marshaler {
 }
 
 type directoryAdminLinkRequest struct {
-	_              struct{}   `fidl:"s,40,0" fidl2:"s,40,0"`
+	_              struct{}   `fidl:"s,40,0" fidl_size_v1_no_ee:"40" fidl_alignment_v1_no_ee:"0"`
 	Src            string     `fidl:"0,4096" fidl2:"4096"`
 	DstParentToken _zx.Handle `fidl:"16,0" fidl2:"0"`
 	Dst            string     `fidl:"24,4096" fidl2:"4096"`
@@ -2921,7 +3277,7 @@ func (msg *directoryAdminLinkRequest) Marshaler() _bindings.Marshaler {
 }
 
 type directoryAdminLinkResponse struct {
-	_ struct{} `fidl:"s,8,0" fidl2:"s,8,0"`
+	_ struct{} `fidl:"s,8,0" fidl_size_v1_no_ee:"8" fidl_alignment_v1_no_ee:"0"`
 	S int32    `fidl:"0"`
 }
 
@@ -2932,7 +3288,7 @@ func (msg *directoryAdminLinkResponse) Marshaler() _bindings.Marshaler {
 }
 
 type directoryAdminWatchRequest struct {
-	_       struct{}    `fidl:"s,16,0" fidl2:"s,16,0"`
+	_       struct{}    `fidl:"s,16,0" fidl_size_v1_no_ee:"16" fidl_alignment_v1_no_ee:"0"`
 	Mask    uint32      `fidl:"0"`
 	Options uint32      `fidl:"4"`
 	Watcher _zx.Channel `fidl:"8,0" fidl2:"0"`
@@ -2945,7 +3301,7 @@ func (msg *directoryAdminWatchRequest) Marshaler() _bindings.Marshaler {
 }
 
 type directoryAdminWatchResponse struct {
-	_ struct{} `fidl:"s,8,0" fidl2:"s,8,0"`
+	_ struct{} `fidl:"s,8,0" fidl_size_v1_no_ee:"8" fidl_alignment_v1_no_ee:"0"`
 	S int32    `fidl:"0"`
 }
 
@@ -2956,7 +3312,7 @@ func (msg *directoryAdminWatchResponse) Marshaler() _bindings.Marshaler {
 }
 
 type directoryAdminMountRequest struct {
-	_      struct{}           `fidl:"s,8,0" fidl2:"s,8,0"`
+	_      struct{}           `fidl:"s,8,0" fidl_size_v1_no_ee:"8" fidl_alignment_v1_no_ee:"0"`
 	Remote DirectoryInterface `fidl:"0"`
 }
 
@@ -2967,7 +3323,7 @@ func (msg *directoryAdminMountRequest) Marshaler() _bindings.Marshaler {
 }
 
 type directoryAdminMountResponse struct {
-	_ struct{} `fidl:"s,8,0" fidl2:"s,8,0"`
+	_ struct{} `fidl:"s,8,0" fidl_size_v1_no_ee:"8" fidl_alignment_v1_no_ee:"0"`
 	S int32    `fidl:"0"`
 }
 
@@ -2978,7 +3334,7 @@ func (msg *directoryAdminMountResponse) Marshaler() _bindings.Marshaler {
 }
 
 type directoryAdminMountAndCreateRequest struct {
-	_      struct{}           `fidl:"s,32,0" fidl2:"s,32,0"`
+	_      struct{}           `fidl:"s,32,0" fidl_size_v1_no_ee:"32" fidl_alignment_v1_no_ee:"0"`
 	Remote DirectoryInterface `fidl:"0"`
 	Name   string             `fidl:"8,255" fidl2:"255"`
 	Flags  uint32             `fidl:"24"`
@@ -2991,7 +3347,7 @@ func (msg *directoryAdminMountAndCreateRequest) Marshaler() _bindings.Marshaler 
 }
 
 type directoryAdminMountAndCreateResponse struct {
-	_ struct{} `fidl:"s,8,0" fidl2:"s,8,0"`
+	_ struct{} `fidl:"s,8,0" fidl_size_v1_no_ee:"8" fidl_alignment_v1_no_ee:"0"`
 	S int32    `fidl:"0"`
 }
 
@@ -3002,7 +3358,7 @@ func (msg *directoryAdminMountAndCreateResponse) Marshaler() _bindings.Marshaler
 }
 
 type directoryAdminUnmountResponse struct {
-	_ struct{} `fidl:"s,8,0" fidl2:"s,8,0"`
+	_ struct{} `fidl:"s,8,0" fidl_size_v1_no_ee:"8" fidl_alignment_v1_no_ee:"0"`
 	S int32    `fidl:"0"`
 }
 
@@ -3013,7 +3369,7 @@ func (msg *directoryAdminUnmountResponse) Marshaler() _bindings.Marshaler {
 }
 
 type directoryAdminUnmountNodeResponse struct {
-	_      struct{}           `fidl:"s,8,0" fidl2:"s,8,0"`
+	_      struct{}           `fidl:"s,8,0" fidl_size_v1_no_ee:"8" fidl_alignment_v1_no_ee:"0"`
 	S      int32              `fidl:"0"`
 	Remote DirectoryInterface `fidl:"4"`
 }
@@ -3025,7 +3381,7 @@ func (msg *directoryAdminUnmountNodeResponse) Marshaler() _bindings.Marshaler {
 }
 
 type directoryAdminQueryFilesystemResponse struct {
-	_    struct{}        `fidl:"s,16,0" fidl2:"s,16,0"`
+	_    struct{}        `fidl:"s,16,0" fidl_size_v1_no_ee:"16" fidl_alignment_v1_no_ee:"0"`
 	S    int32           `fidl:"0"`
 	Info *FilesystemInfo `fidl:"8"`
 }
@@ -3037,7 +3393,7 @@ func (msg *directoryAdminQueryFilesystemResponse) Marshaler() _bindings.Marshale
 }
 
 type directoryAdminGetDevicePathResponse struct {
-	_    struct{} `fidl:"s,24,0" fidl2:"s,24,0"`
+	_    struct{} `fidl:"s,24,0" fidl_size_v1_no_ee:"24" fidl_alignment_v1_no_ee:"0"`
 	S    int32    `fidl:"0"`
 	Path *string  `fidl:"8,4096" fidl2:"4096"`
 }
@@ -3140,6 +3496,34 @@ func (p *DirectoryAdminInterface) SetAttr(flags uint32, attributes NodeAttribute
 	}
 	resp_ := &directoryAdminSetAttrResponse{}
 	err := ((*_bindings.ChannelProxy)(p)).Call(DirectoryAdminSetAttrOrdinal, req_, resp_, DirectoryAdminSetAttrOrdinal, DirectoryAdminSetAttrGenOrdinal)
+	return resp_.S, err
+}
+
+// Acquires the `Directory.Open` rights and flags used to access this file.
+//
+// This method does not require any rights.
+// This method has the same functionality as GetFlags for File and is
+// meant as an in-progress replacement.
+func (p *DirectoryAdminInterface) NodeGetFlags() (int32, uint32, error) {
+	var req_ _bindings.Message
+	resp_ := &directoryAdminNodeGetFlagsResponse{}
+	err := ((*_bindings.ChannelProxy)(p)).Call(DirectoryAdminNodeGetFlagsOrdinal, req_, resp_, DirectoryAdminNodeGetFlagsOrdinal, DirectoryAdminNodeGetFlagsGenOrdinal)
+	return resp_.S, resp_.Flags, err
+}
+
+// Changes the `Directory.Open` flags used to access the file.
+// Supported flags which can be turned on / off:
+// - `OPEN_FLAG_APPEND`
+//
+// This method does not require any rights.
+// This method has the same functionality as SetFlags for File and is
+// meant as an in-progress replacement.
+func (p *DirectoryAdminInterface) NodeSetFlags(flags uint32) (int32, error) {
+	req_ := &directoryAdminNodeSetFlagsRequest{
+		Flags: flags,
+	}
+	resp_ := &directoryAdminNodeSetFlagsResponse{}
+	err := ((*_bindings.ChannelProxy)(p)).Call(DirectoryAdminNodeSetFlagsOrdinal, req_, resp_, DirectoryAdminNodeSetFlagsOrdinal, DirectoryAdminNodeSetFlagsGenOrdinal)
 	return resp_.S, err
 }
 
@@ -3443,6 +3827,20 @@ type DirectoryAdmin interface {
 	//
 	// This method requires following rights: `OPEN_RIGHT_WRITABLE`.
 	SetAttr(flags uint32, attributes NodeAttributes) (int32, error)
+	// Acquires the `Directory.Open` rights and flags used to access this file.
+	//
+	// This method does not require any rights.
+	// This method has the same functionality as GetFlags for File and is
+	// meant as an in-progress replacement.
+	NodeGetFlags() (int32, uint32, error)
+	// Changes the `Directory.Open` flags used to access the file.
+	// Supported flags which can be turned on / off:
+	// - `OPEN_FLAG_APPEND`
+	//
+	// This method does not require any rights.
+	// This method has the same functionality as SetFlags for File and is
+	// meant as an in-progress replacement.
+	NodeSetFlags(flags uint32) (int32, error)
 	// Opens a new object relative to this directory object.
 	//
 	// `path` may contain multiple segments, separated by "/" characters,
@@ -3588,6 +3986,13 @@ type DirectoryAdmin interface {
 
 type DirectoryAdminTransitionalBase struct{}
 
+func (_ *DirectoryAdminTransitionalBase) NodeGetFlags() (int32, uint32, error) {
+	panic("Not Implemented")
+}
+func (_ *DirectoryAdminTransitionalBase) NodeSetFlags(flags uint32) (int32, error) {
+	panic("Not Implemented")
+}
+
 type DirectoryAdminInterfaceRequest _bindings.InterfaceRequest
 
 func NewDirectoryAdminInterfaceRequest() (DirectoryAdminInterfaceRequest, *DirectoryAdminInterface, error) {
@@ -3648,6 +4053,25 @@ func (s_ *DirectoryAdminStub) DispatchImpl(ordinal_ uint64, data_ []byte, handle
 		}
 		s, err_ := s_.Impl.SetAttr(in_.Flags, in_.Attributes)
 		out_ := directoryAdminSetAttrResponse{}
+		out_.S = s
+		return &out_, true, err_
+	case DirectoryAdminNodeGetFlagsOrdinal:
+		fallthrough
+	case DirectoryAdminNodeGetFlagsGenOrdinal:
+		s, flags, err_ := s_.Impl.NodeGetFlags()
+		out_ := directoryAdminNodeGetFlagsResponse{}
+		out_.S = s
+		out_.Flags = flags
+		return &out_, true, err_
+	case DirectoryAdminNodeSetFlagsOrdinal:
+		fallthrough
+	case DirectoryAdminNodeSetFlagsGenOrdinal:
+		in_ := directoryAdminNodeSetFlagsRequest{}
+		if _, _, err_ := _bindings.Unmarshal(data_, handles_, &in_); err_ != nil {
+			return nil, false, err_
+		}
+		s, err_ := s_.Impl.NodeSetFlags(in_.Flags)
+		out_ := directoryAdminNodeSetFlagsResponse{}
 		out_.S = s
 		return &out_, true, err_
 	case DirectoryAdminOpenOrdinal:
