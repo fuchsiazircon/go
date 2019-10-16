@@ -16,6 +16,24 @@
       "revId": "10142ac0f123276cadccb3bb96ac5f72c47dd2ad",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "977c4438_42128c2f",
+        "filename": "src/syscall/zx/fidl/conformance/impl.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 588,
+      "author": {
+        "id": 45797
+      },
+      "writtenOn": "2019-10-16T23:15:45Z",
+      "side": 0,
+      "message": "Hm, I suppose not. I wasn\u0027t aware of this issue.",
+      "parentUuid": "34fa7a4b_183f9c9f",
+      "revId": "10142ac0f123276cadccb3bb96ac5f72c47dd2ad",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
     }
   ]
 }
