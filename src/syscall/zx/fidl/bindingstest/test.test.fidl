@@ -152,6 +152,24 @@ struct XUnion1AsUnionStruct {
     XUnion1AsUnion xuau;
 };
 
+union UnionInsideUnion {
+    float32 a;
+    XUnion1AsUnion b;
+};
+
+struct UnionInsideUnionStruct {
+    UnionInsideUnion u;
+};
+
+xunion XUnionInsideXUnion {
+    float32 a;
+    XUnion1 b;
+};
+
+struct XUnionInsideXUnionStruct {
+    XUnionInsideXUnion u;
+};
+
 struct TestXUnion1 {
     XUnion1 a;
     XUnion1? b;
