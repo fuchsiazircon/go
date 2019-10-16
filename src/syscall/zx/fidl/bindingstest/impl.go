@@ -20,7 +20,7 @@ const (
 )
 
 type TestSimple struct {
-	_ struct{} `fidl:"s,8,8" fidl2:"s,8,8"`
+	_ struct{} `fidl:"s,8,8" fidl_size_v1_no_ee:"8" fidl_alignment_v1_no_ee:"8"`
 	X int64    `fidl:"0"`
 }
 
@@ -31,7 +31,7 @@ func (msg *TestSimple) Marshaler() _bindings.Marshaler {
 }
 
 type TestSimpleBool struct {
-	_ struct{} `fidl:"s,1,1" fidl2:"s,1,1"`
+	_ struct{} `fidl:"s,1,1" fidl_size_v1_no_ee:"1" fidl_alignment_v1_no_ee:"1"`
 	X bool     `fidl:"0"`
 }
 
@@ -42,7 +42,7 @@ func (msg *TestSimpleBool) Marshaler() _bindings.Marshaler {
 }
 
 type TestAlignment1 struct {
-	_ struct{} `fidl:"s,8,4" fidl2:"s,8,4"`
+	_ struct{} `fidl:"s,8,4" fidl_size_v1_no_ee:"8" fidl_alignment_v1_no_ee:"4"`
 	X int8     `fidl:"0"`
 	Y int8     `fidl:"1"`
 	Z uint32   `fidl:"4"`
@@ -55,7 +55,7 @@ func (msg *TestAlignment1) Marshaler() _bindings.Marshaler {
 }
 
 type TestAlignment2 struct {
-	_ struct{} `fidl:"s,20,4" fidl2:"s,20,4"`
+	_ struct{} `fidl:"s,20,4" fidl_size_v1_no_ee:"20" fidl_alignment_v1_no_ee:"4"`
 	A uint32   `fidl:"0"`
 	B uint32   `fidl:"4"`
 	C int8     `fidl:"8"`
@@ -74,7 +74,7 @@ func (msg *TestAlignment2) Marshaler() _bindings.Marshaler {
 }
 
 type TestFloat1 struct {
-	_ struct{} `fidl:"s,4,4" fidl2:"s,4,4"`
+	_ struct{} `fidl:"s,4,4" fidl_size_v1_no_ee:"4" fidl_alignment_v1_no_ee:"4"`
 	A float32  `fidl:"0"`
 }
 
@@ -85,7 +85,7 @@ func (msg *TestFloat1) Marshaler() _bindings.Marshaler {
 }
 
 type TestFloat2 struct {
-	_ struct{} `fidl:"s,8,8" fidl2:"s,8,8"`
+	_ struct{} `fidl:"s,8,8" fidl_size_v1_no_ee:"8" fidl_alignment_v1_no_ee:"8"`
 	A float64  `fidl:"0"`
 }
 
@@ -96,7 +96,7 @@ func (msg *TestFloat2) Marshaler() _bindings.Marshaler {
 }
 
 type TestFloat3 struct {
-	_ struct{} `fidl:"s,32,8" fidl2:"s,32,8"`
+	_ struct{} `fidl:"s,32,8" fidl_size_v1_no_ee:"32" fidl_alignment_v1_no_ee:"8"`
 	A float32  `fidl:"0"`
 	B float64  `fidl:"8"`
 	C uint64   `fidl:"16"`
@@ -110,7 +110,7 @@ func (msg *TestFloat3) Marshaler() _bindings.Marshaler {
 }
 
 type TestArray1 struct {
-	_ struct{} `fidl:"s,5,1" fidl2:"s,5,1"`
+	_ struct{} `fidl:"s,5,1" fidl_size_v1_no_ee:"5" fidl_alignment_v1_no_ee:"1"`
 	A [5]int8  `fidl:"0"`
 }
 
@@ -121,7 +121,7 @@ func (msg *TestArray1) Marshaler() _bindings.Marshaler {
 }
 
 type TestArray2 struct {
-	_ struct{}   `fidl:"s,16,8" fidl2:"s,16,8"`
+	_ struct{}   `fidl:"s,16,8" fidl_size_v1_no_ee:"16" fidl_alignment_v1_no_ee:"8"`
 	A float64    `fidl:"0"`
 	B [1]float32 `fidl:"8"`
 }
@@ -133,7 +133,7 @@ func (msg *TestArray2) Marshaler() _bindings.Marshaler {
 }
 
 type TestArray3 struct {
-	_ struct{}  `fidl:"s,24,8" fidl2:"s,24,8"`
+	_ struct{}  `fidl:"s,24,8" fidl_size_v1_no_ee:"24" fidl_alignment_v1_no_ee:"8"`
 	A int32     `fidl:"0"`
 	B [3]uint16 `fidl:"4"`
 	C uint64    `fidl:"16"`
@@ -146,7 +146,7 @@ func (msg *TestArray3) Marshaler() _bindings.Marshaler {
 }
 
 type TestArray4 struct {
-	_ struct{} `fidl:"s,9,1" fidl2:"s,9,1"`
+	_ struct{} `fidl:"s,9,1" fidl_size_v1_no_ee:"9" fidl_alignment_v1_no_ee:"1"`
 	A [9]bool  `fidl:"0"`
 }
 
@@ -157,7 +157,7 @@ func (msg *TestArray4) Marshaler() _bindings.Marshaler {
 }
 
 type TestString1 struct {
-	_ struct{} `fidl:"s,32,8" fidl2:"s,32,8"`
+	_ struct{} `fidl:"s,32,8" fidl_size_v1_no_ee:"32" fidl_alignment_v1_no_ee:"8"`
 	A string   `fidl:"0,"`
 	B *string  `fidl:"16,"`
 }
@@ -169,7 +169,7 @@ func (msg *TestString1) Marshaler() _bindings.Marshaler {
 }
 
 type TestString2 struct {
-	_ struct{}  `fidl:"s,32,8" fidl2:"s,32,8"`
+	_ struct{}  `fidl:"s,32,8" fidl_size_v1_no_ee:"32" fidl_alignment_v1_no_ee:"8"`
 	A [2]string `fidl:"0,"`
 }
 
@@ -180,7 +180,7 @@ func (msg *TestString2) Marshaler() _bindings.Marshaler {
 }
 
 type TestString3 struct {
-	_ struct{}   `fidl:"s,64,8" fidl2:"s,64,8"`
+	_ struct{}   `fidl:"s,64,8" fidl_size_v1_no_ee:"64" fidl_alignment_v1_no_ee:"8"`
 	A [2]string  `fidl:"0,4" fidl2:"4"`
 	B [2]*string `fidl:"32,4" fidl2:"4"`
 }
@@ -192,7 +192,7 @@ func (msg *TestString3) Marshaler() _bindings.Marshaler {
 }
 
 type TestStringWithBound struct {
-	_ struct{} `fidl:"s,16,8" fidl2:"s,16,8"`
+	_ struct{} `fidl:"s,16,8" fidl_size_v1_no_ee:"16" fidl_alignment_v1_no_ee:"8"`
 	A string   `fidl:"0,8" fidl2:"8"`
 }
 
@@ -203,7 +203,7 @@ func (msg *TestStringWithBound) Marshaler() _bindings.Marshaler {
 }
 
 type TestOptStringWithBound struct {
-	_ struct{} `fidl:"s,16,8" fidl2:"s,16,8"`
+	_ struct{} `fidl:"s,16,8" fidl_size_v1_no_ee:"16" fidl_alignment_v1_no_ee:"8"`
 	A *string  `fidl:"0,8" fidl2:"8"`
 }
 
@@ -214,7 +214,7 @@ func (msg *TestOptStringWithBound) Marshaler() _bindings.Marshaler {
 }
 
 type TestVector1 struct {
-	_ struct{} `fidl:"s,64,8" fidl2:"s,64,8"`
+	_ struct{} `fidl:"s,64,8" fidl_size_v1_no_ee:"64" fidl_alignment_v1_no_ee:"8"`
 	A []int8   `fidl:"0,"`
 	B *[]int16 `fidl:"16,"`
 	C []int32  `fidl:"32,2" fidl2:"2"`
@@ -228,7 +228,7 @@ func (msg *TestVector1) Marshaler() _bindings.Marshaler {
 }
 
 type TestVector2 struct {
-	_ struct{}    `fidl:"s,64,8" fidl2:"s,64,8"`
+	_ struct{}    `fidl:"s,64,8" fidl_size_v1_no_ee:"64" fidl_alignment_v1_no_ee:"8"`
 	A [2][]int8   `fidl:"0,"`
 	B [][]int8    `fidl:"32,2," fidl2:"2,"`
 	C []*[]string `fidl:"48,2,2,5" fidl2:"2,2,5"`
@@ -241,7 +241,7 @@ func (msg *TestVector2) Marshaler() _bindings.Marshaler {
 }
 
 type TestStruct1 struct {
-	_ struct{}    `fidl:"s,16,8" fidl2:"s,16,8"`
+	_ struct{}    `fidl:"s,16,8" fidl_size_v1_no_ee:"16" fidl_alignment_v1_no_ee:"8"`
 	A TestSimple  `fidl:"0"`
 	B *TestSimple `fidl:"8"`
 }
@@ -253,7 +253,7 @@ func (msg *TestStruct1) Marshaler() _bindings.Marshaler {
 }
 
 type TestStruct2 struct {
-	_ struct{}     `fidl:"s,88,8" fidl2:"s,88,8"`
+	_ struct{}     `fidl:"s,88,8" fidl_size_v1_no_ee:"88" fidl_alignment_v1_no_ee:"8"`
 	A TestArray1   `fidl:"0"`
 	B TestFloat1   `fidl:"8"`
 	C TestVector1  `fidl:"16"`
@@ -267,7 +267,7 @@ func (msg *TestStruct2) Marshaler() _bindings.Marshaler {
 }
 
 type EmptyStruct struct {
-	_ struct{} `fidl:"s,1,1" fidl2:"s,1,1"`
+	_ struct{} `fidl:"s,1,1" fidl_size_v1_no_ee:"1" fidl_alignment_v1_no_ee:"1"`
 }
 
 var _mEmptyStruct = _bindings.CreateLazyMarshaler(EmptyStruct{})
@@ -277,7 +277,7 @@ func (msg *EmptyStruct) Marshaler() _bindings.Marshaler {
 }
 
 type TestUnion1 struct {
-	_ struct{} `fidl:"s,24,8" fidl2:"s,24,8"`
+	_ struct{} `fidl:"s,24,8" fidl_size_v1_no_ee:"32" fidl_alignment_v1_no_ee:"8"`
 	A Union1   `fidl:"0"`
 	B *Union1  `fidl:"16"`
 }
@@ -289,7 +289,7 @@ func (msg *TestUnion1) Marshaler() _bindings.Marshaler {
 }
 
 type TestUnion2 struct {
-	_ struct{}  `fidl:"s,32,8" fidl2:"s,32,8"`
+	_ struct{}  `fidl:"s,32,8" fidl_size_v1_no_ee:"32" fidl_alignment_v1_no_ee:"8"`
 	A []Union1  `fidl:"0,"`
 	B []*Union1 `fidl:"16,"`
 }
@@ -301,7 +301,7 @@ func (msg *TestUnion2) Marshaler() _bindings.Marshaler {
 }
 
 type XUnion1Struct struct {
-	_  struct{} `fidl:"s,24,8" fidl2:"s,24,8"`
+	_  struct{} `fidl:"s,24,8" fidl_size_v1_no_ee:"24" fidl_alignment_v1_no_ee:"8"`
 	Xu XUnion1  `fidl:"0"`
 }
 
@@ -312,7 +312,7 @@ func (msg *XUnion1Struct) Marshaler() _bindings.Marshaler {
 }
 
 type XUnion1AsUnionStruct struct {
-	_    struct{}       `fidl:"s,16,8" fidl2:"s,16,8"`
+	_    struct{}       `fidl:"s,16,8" fidl_size_v1_no_ee:"24" fidl_alignment_v1_no_ee:"8"`
 	Xuau XUnion1AsUnion `fidl:"0"`
 }
 
@@ -322,8 +322,30 @@ func (msg *XUnion1AsUnionStruct) Marshaler() _bindings.Marshaler {
 	return _mXUnion1AsUnionStruct
 }
 
+type UnionInsideUnionStruct struct {
+	_ struct{}         `fidl:"s,24,8" fidl_size_v1_no_ee:"24" fidl_alignment_v1_no_ee:"8"`
+	U UnionInsideUnion `fidl:"0"`
+}
+
+var _mUnionInsideUnionStruct = _bindings.CreateLazyMarshaler(UnionInsideUnionStruct{})
+
+func (msg *UnionInsideUnionStruct) Marshaler() _bindings.Marshaler {
+	return _mUnionInsideUnionStruct
+}
+
+type XUnionInsideXUnionStruct struct {
+	_ struct{}           `fidl:"s,24,8" fidl_size_v1_no_ee:"24" fidl_alignment_v1_no_ee:"8"`
+	U XUnionInsideXUnion `fidl:"0"`
+}
+
+var _mXUnionInsideXUnionStruct = _bindings.CreateLazyMarshaler(XUnionInsideXUnionStruct{})
+
+func (msg *XUnionInsideXUnionStruct) Marshaler() _bindings.Marshaler {
+	return _mXUnionInsideXUnionStruct
+}
+
 type TestXUnion1 struct {
-	_ struct{} `fidl:"s,48,8" fidl2:"s,48,8"`
+	_ struct{} `fidl:"s,48,8" fidl_size_v1_no_ee:"48" fidl_alignment_v1_no_ee:"8"`
 	A XUnion1  `fidl:"0"`
 	B *XUnion1 `fidl:"24"`
 }
@@ -335,7 +357,7 @@ func (msg *TestXUnion1) Marshaler() _bindings.Marshaler {
 }
 
 type TestXUnion2 struct {
-	_ struct{}   `fidl:"s,32,8" fidl2:"s,32,8"`
+	_ struct{}   `fidl:"s,32,8" fidl_size_v1_no_ee:"32" fidl_alignment_v1_no_ee:"8"`
 	A []XUnion1  `fidl:"0,"`
 	B []*XUnion1 `fidl:"16,"`
 }
@@ -347,7 +369,7 @@ func (msg *TestXUnion2) Marshaler() _bindings.Marshaler {
 }
 
 type StrictXUnion1Struct struct {
-	_  struct{}      `fidl:"s,24,8" fidl2:"s,24,8"`
+	_  struct{}      `fidl:"s,24,8" fidl_size_v1_no_ee:"24" fidl_alignment_v1_no_ee:"8"`
 	Xu StrictXUnion1 `fidl:"0"`
 }
 
@@ -358,7 +380,7 @@ func (msg *StrictXUnion1Struct) Marshaler() _bindings.Marshaler {
 }
 
 type TestStrictXUnion1 struct {
-	_ struct{}       `fidl:"s,48,8" fidl2:"s,48,8"`
+	_ struct{}       `fidl:"s,48,8" fidl_size_v1_no_ee:"48" fidl_alignment_v1_no_ee:"8"`
 	A StrictXUnion1  `fidl:"0"`
 	B *StrictXUnion1 `fidl:"24"`
 }
@@ -370,7 +392,7 @@ func (msg *TestStrictXUnion1) Marshaler() _bindings.Marshaler {
 }
 
 type TestStrictXUnion2 struct {
-	_ struct{}         `fidl:"s,32,8" fidl2:"s,32,8"`
+	_ struct{}         `fidl:"s,32,8" fidl_size_v1_no_ee:"32" fidl_alignment_v1_no_ee:"8"`
 	A []StrictXUnion1  `fidl:"0,"`
 	B []*StrictXUnion1 `fidl:"16,"`
 }
@@ -382,7 +404,7 @@ func (msg *TestStrictXUnion2) Marshaler() _bindings.Marshaler {
 }
 
 type TestHandle1 struct {
-	_ struct{}   `fidl:"s,16,4" fidl2:"s,16,4"`
+	_ struct{}   `fidl:"s,16,4" fidl_size_v1_no_ee:"16" fidl_alignment_v1_no_ee:"4"`
 	A _zx.Handle `fidl:"0,0" fidl2:"0"`
 	B _zx.Handle `fidl:"4,1" fidl2:"1"`
 	C _zx.VMO    `fidl:"8,0" fidl2:"0"`
@@ -396,7 +418,7 @@ func (msg *TestHandle1) Marshaler() _bindings.Marshaler {
 }
 
 type TestHandle2 struct {
-	_ struct{}     `fidl:"s,32,8" fidl2:"s,32,8"`
+	_ struct{}     `fidl:"s,32,8" fidl_size_v1_no_ee:"32" fidl_alignment_v1_no_ee:"8"`
 	A []_zx.Handle `fidl:"0,1,0" fidl2:"1,0"`
 	B []_zx.VMO    `fidl:"16,1,1" fidl2:"1,1"`
 }
@@ -408,7 +430,7 @@ func (msg *TestHandle2) Marshaler() _bindings.Marshaler {
 }
 
 type TestInterface1 struct {
-	_ struct{}              `fidl:"s,16,4" fidl2:"s,16,4"`
+	_ struct{}              `fidl:"s,16,4" fidl_size_v1_no_ee:"16" fidl_alignment_v1_no_ee:"4"`
 	A Test1Interface        `fidl:"0"`
 	B Test1Interface        `fidl:"4"`
 	C Test1InterfaceRequest `fidl:"8,0" fidl2:"0"`
@@ -422,7 +444,7 @@ func (msg *TestInterface1) Marshaler() _bindings.Marshaler {
 }
 
 type TestSimpleTable struct {
-	_     struct{}    `fidl:"s,16,8" fidl2:"s,16,8"`
+	_     struct{}    `fidl:"s,16,8" fidl_size_v1_no_ee:"16" fidl_alignment_v1_no_ee:"8"`
 	Table SimpleTable `fidl:"0"`
 }
 
@@ -433,7 +455,7 @@ func (msg *TestSimpleTable) Marshaler() _bindings.Marshaler {
 }
 
 type TestOlderSimpleTable struct {
-	_     struct{}         `fidl:"s,16,8" fidl2:"s,16,8"`
+	_     struct{}         `fidl:"s,16,8" fidl_size_v1_no_ee:"16" fidl_alignment_v1_no_ee:"8"`
 	Table OlderSimpleTable `fidl:"0"`
 }
 
@@ -444,7 +466,7 @@ func (msg *TestOlderSimpleTable) Marshaler() _bindings.Marshaler {
 }
 
 type TestNewerSimpleTable struct {
-	_     struct{}         `fidl:"s,16,8" fidl2:"s,16,8"`
+	_     struct{}         `fidl:"s,16,8" fidl_size_v1_no_ee:"16" fidl_alignment_v1_no_ee:"8"`
 	Table NewerSimpleTable `fidl:"0"`
 }
 
@@ -455,7 +477,7 @@ func (msg *TestNewerSimpleTable) Marshaler() _bindings.Marshaler {
 }
 
 type TestWithTableAndInt struct {
-	_     struct{}    `fidl:"s,24,8" fidl2:"s,24,8"`
+	_     struct{}    `fidl:"s,24,8" fidl_size_v1_no_ee:"24" fidl_alignment_v1_no_ee:"8"`
 	Table SimpleTable `fidl:"0"`
 	Foo   uint64      `fidl:"16"`
 }
@@ -467,7 +489,7 @@ func (msg *TestWithTableAndInt) Marshaler() _bindings.Marshaler {
 }
 
 type Int64Struct struct {
-	_ struct{} `fidl:"s,8,8" fidl2:"s,8,8"`
+	_ struct{} `fidl:"s,8,8" fidl_size_v1_no_ee:"8" fidl_alignment_v1_no_ee:"8"`
 	X int64    `fidl:"0"`
 }
 
@@ -478,7 +500,7 @@ func (msg *Int64Struct) Marshaler() _bindings.Marshaler {
 }
 
 type TestFuchsiaIoReadAtResponse struct {
-	_    struct{} `fidl:"s,24,8" fidl2:"s,24,8"`
+	_    struct{} `fidl:"s,24,8" fidl_size_v1_no_ee:"24" fidl_alignment_v1_no_ee:"8"`
 	S    int32    `fidl:"0"`
 	Data []uint8  `fidl:"8,8192" fidl2:"8192"`
 }
@@ -490,7 +512,7 @@ func (msg *TestFuchsiaIoReadAtResponse) Marshaler() _bindings.Marshaler {
 }
 
 type TestFuchsiaIoWriteAtRequest struct {
-	_      struct{} `fidl:"s,24,8" fidl2:"s,24,8"`
+	_      struct{} `fidl:"s,24,8" fidl_size_v1_no_ee:"24" fidl_alignment_v1_no_ee:"8"`
 	Data   []uint8  `fidl:"0,8192" fidl2:"8192"`
 	Offset uint64   `fidl:"16"`
 }
@@ -502,7 +524,7 @@ func (msg *TestFuchsiaIoWriteAtRequest) Marshaler() _bindings.Marshaler {
 }
 
 type InterfaceConfig struct {
-	_               struct{}        `fidl:"s,48,8" fidl2:"s,48,8"`
+	_               struct{}        `fidl:"s,48,8" fidl_size_v1_no_ee:"40" fidl_alignment_v1_no_ee:"8"`
 	Name            string          `fidl:"0,"`
 	IpAddressConfig IpAddressConfig `fidl:"16"`
 }
@@ -514,7 +536,7 @@ func (msg *InterfaceConfig) Marshaler() _bindings.Marshaler {
 }
 
 type TestAddEthernetDeviceRequest struct {
-	_               struct{}                `fidl:"s,72,8" fidl2:"s,72,8"`
+	_               struct{}                `fidl:"s,72,8" fidl_size_v1_no_ee:"64" fidl_alignment_v1_no_ee:"8"`
 	TopologicalPath string                  `fidl:"0,"`
 	Config          InterfaceConfig         `fidl:"16"`
 	Device          EthernetDeviceInterface `fidl:"64"`
@@ -527,7 +549,7 @@ func (msg *TestAddEthernetDeviceRequest) Marshaler() _bindings.Marshaler {
 }
 
 type TestPackageResolverResolveRequest struct {
-	_            struct{}                       `fidl:"s,40,8" fidl2:"s,40,8"`
+	_            struct{}                       `fidl:"s,40,8" fidl_size_v1_no_ee:"40" fidl_alignment_v1_no_ee:"8"`
 	PackageUrl   string                         `fidl:"0,"`
 	Selectors    []string                       `fidl:"16,,"`
 	UpdatePolicy UpdatePolicy                   `fidl:"32"`
@@ -541,7 +563,7 @@ func (msg *TestPackageResolverResolveRequest) Marshaler() _bindings.Marshaler {
 }
 
 type UpdatePolicy struct {
-	_                struct{} `fidl:"s,2,1" fidl2:"s,2,1"`
+	_                struct{} `fidl:"s,2,1" fidl_size_v1_no_ee:"2" fidl_alignment_v1_no_ee:"1"`
 	FetchIfAbsent    bool     `fidl:"0"`
 	AllowOldVersions bool     `fidl:"1"`
 }
@@ -563,7 +585,7 @@ const (
 )
 
 type Union1 struct {
-	I_union1Tag `fidl:"u,16,8" fidl2:"u,16,8"`
+	I_union1Tag `fidl:"u,16,8" fidl_size_v1_no_ee:"24" fidl_alignment_v1_no_ee:"8"`
 	A           [3]int8     `fidl:"1140208200"`
 	B           TestSimple  `fidl:"1101191659"`
 	C           *TestSimple `fidl:"310804024"`
@@ -628,7 +650,7 @@ const (
 )
 
 type XUnion1AsUnion struct {
-	I_xUnion1AsUnionTag `fidl:"u,16,8" fidl2:"u,16,8"`
+	I_xUnion1AsUnionTag `fidl:"u,16,8" fidl_size_v1_no_ee:"24" fidl_alignment_v1_no_ee:"8"`
 	A                   [3]int8    `fidl:"1815116267"`
 	B                   TestSimple `fidl:"219568201"`
 	D                   float32    `fidl:"1047172132"`
@@ -671,6 +693,46 @@ func XUnion1AsUnionWithD(d float32) XUnion1AsUnion {
 	return _u
 }
 
+type I_unionInsideUnionTag uint32
+
+const (
+	_ I_unionInsideUnionTag = iota
+	UnionInsideUnionA
+	UnionInsideUnionB
+)
+
+type UnionInsideUnion struct {
+	I_unionInsideUnionTag `fidl:"u,24,8" fidl_size_v1_no_ee:"24" fidl_alignment_v1_no_ee:"8"`
+	A                     float32        `fidl:"1274799307"`
+	B                     XUnion1AsUnion `fidl:"340650192"`
+}
+
+func (u *UnionInsideUnion) Which() I_unionInsideUnionTag {
+	return u.I_unionInsideUnionTag
+}
+
+func (u *UnionInsideUnion) SetA(a float32) {
+	u.I_unionInsideUnionTag = UnionInsideUnionA
+	u.A = a
+}
+
+func UnionInsideUnionWithA(a float32) UnionInsideUnion {
+	var _u UnionInsideUnion
+	_u.SetA(a)
+	return _u
+}
+
+func (u *UnionInsideUnion) SetB(b XUnion1AsUnion) {
+	u.I_unionInsideUnionTag = UnionInsideUnionB
+	u.B = b
+}
+
+func UnionInsideUnionWithB(b XUnion1AsUnion) UnionInsideUnion {
+	var _u UnionInsideUnion
+	_u.SetB(b)
+	return _u
+}
+
 type I_simpleUnionTag uint32
 
 const (
@@ -683,7 +745,7 @@ const (
 )
 
 type SimpleUnion struct {
-	I_simpleUnionTag `fidl:"u,24,8" fidl2:"u,24,8"`
+	I_simpleUnionTag `fidl:"u,24,8" fidl_size_v1_no_ee:"24" fidl_alignment_v1_no_ee:"8"`
 	I32              int32        `fidl:"2133387115"`
 	I64              int64        `fidl:"809723265"`
 	S                Int64Struct  `fidl:"1133668882"`
@@ -759,7 +821,7 @@ const (
 )
 
 type IpAddressConfig struct {
-	I_ipAddressConfigTag `fidl:"u,28,4" fidl2:"u,28,4"`
+	I_ipAddressConfigTag `fidl:"u,28,4" fidl_size_v1_no_ee:"24" fidl_alignment_v1_no_ee:"8"`
 	PaddingSize24Align4  [6]uint32 `fidl:"1850696643"`
 	Dhcp                 bool      `fidl:"500027731"`
 }
@@ -800,7 +862,7 @@ const (
 )
 
 type XUnion1 struct {
-	I_xUnion1Tag  `fidl:"x,24,8" fidl2:"x,24,8"`
+	I_xUnion1Tag  `fidl:"x,24,8" fidl_size_v1_no_ee:"24" fidl_alignment_v1_no_ee:"8"`
 	I_unknownData []byte
 	A             [3]int8    `fidl:"416714395" fidl2:"416714395"`
 	B             TestSimple `fidl:"863456686" fidl2:"863456686"`
@@ -857,6 +919,58 @@ func XUnion1WithD(d float32) XUnion1 {
 	return _u
 }
 
+type I_xUnionInsideXUnionTag uint32
+
+const (
+	XUnionInsideXUnion_unknownData = 0          // 0x00000000
+	XUnionInsideXUnionA            = 1100463121 // 0x4197bc11
+	XUnionInsideXUnionB            = 796211677  // 0x2f7539dd
+)
+
+type XUnionInsideXUnion struct {
+	I_xUnionInsideXUnionTag `fidl:"x,24,8" fidl_size_v1_no_ee:"24" fidl_alignment_v1_no_ee:"8"`
+	I_unknownData           []byte
+	A                       float32 `fidl:"1100463121" fidl2:"1100463121"`
+	B                       XUnion1 `fidl:"796211677" fidl2:"796211677"`
+}
+
+func (_m *XUnionInsideXUnion) Which() I_xUnionInsideXUnionTag {
+	switch _m.I_xUnionInsideXUnionTag {
+	case 1100463121:
+		return XUnionInsideXUnionA
+	case 796211677:
+		return XUnionInsideXUnionB
+	default:
+		return XUnionInsideXUnion_unknownData
+	}
+}
+
+func (_m *XUnionInsideXUnion) Ordinal() uint32 {
+	return uint32(_m.I_xUnionInsideXUnionTag)
+}
+
+func (_m *XUnionInsideXUnion) SetA(a float32) {
+	_m.I_xUnionInsideXUnionTag = XUnionInsideXUnionA
+	_m.A = a
+}
+
+func XUnionInsideXUnionWithA(a float32) XUnionInsideXUnion {
+	var _u XUnionInsideXUnion
+	_u.SetA(a)
+	return _u
+}
+
+func (_m *XUnionInsideXUnion) SetB(b XUnion1) {
+	_m.I_xUnionInsideXUnionTag = XUnionInsideXUnionB
+	_m.B = b
+}
+
+func XUnionInsideXUnionWithB(b XUnion1) XUnionInsideXUnion {
+	var _u XUnionInsideXUnion
+	_u.SetB(b)
+	return _u
+}
+
 type I_strictXUnion1Tag uint32
 
 const (
@@ -866,8 +980,7 @@ const (
 )
 
 type StrictXUnion1 struct {
-	I_strictXUnion1Tag `fidl:"x!,24,8" fidl2:"x!,24,8"`
-	I_unknownData      []byte
+	I_strictXUnion1Tag `fidl:"x!,24,8" fidl_size_v1_no_ee:"24" fidl_alignment_v1_no_ee:"8"`
 	A                  [3]int8    `fidl:"1988029217" fidl2:"1988029217"`
 	B                  TestSimple `fidl:"1259078458" fidl2:"1259078458"`
 	D                  float32    `fidl:"881204552" fidl2:"881204552"`
@@ -915,7 +1028,7 @@ func StrictXUnion1WithD(d float32) StrictXUnion1 {
 }
 
 type SimpleTable struct {
-	_        struct{} `fidl:"t,16,8" fidl2:"t,16,8"`
+	_        struct{} `fidl:"t,16,8" fidl_size_v1_no_ee:"16" fidl_alignment_v1_no_ee:"8"`
 	X        int64    `fidl:"1" fidl2:"1"`
 	XPresent bool
 	Y        int64 `fidl:"5" fidl2:"5"`
@@ -971,7 +1084,7 @@ func (u *SimpleTable) ClearY() {
 }
 
 type OlderSimpleTable struct {
-	_        struct{} `fidl:"t,16,8" fidl2:"t,16,8"`
+	_        struct{} `fidl:"t,16,8" fidl_size_v1_no_ee:"16" fidl_alignment_v1_no_ee:"8"`
 	X        int64    `fidl:"1" fidl2:"1"`
 	XPresent bool
 }
@@ -1001,7 +1114,7 @@ func (u *OlderSimpleTable) ClearX() {
 }
 
 type NewerSimpleTable struct {
-	_        struct{} `fidl:"t,16,8" fidl2:"t,16,8"`
+	_        struct{} `fidl:"t,16,8" fidl_size_v1_no_ee:"16" fidl_alignment_v1_no_ee:"8"`
 	X        int64    `fidl:"1" fidl2:"1"`
 	XPresent bool
 	Y        int64 `fidl:"5" fidl2:"5"`
@@ -1094,7 +1207,7 @@ const (
 )
 
 type test1EchoRequest struct {
-	_  struct{} `fidl:"s,16,0" fidl2:"s,16,0"`
+	_  struct{} `fidl:"s,16,0" fidl_size_v1_no_ee:"16" fidl_alignment_v1_no_ee:"0"`
 	In *string  `fidl:"0,"`
 }
 
@@ -1105,7 +1218,7 @@ func (msg *test1EchoRequest) Marshaler() _bindings.Marshaler {
 }
 
 type test1EchoResponse struct {
-	_   struct{} `fidl:"s,16,0" fidl2:"s,16,0"`
+	_   struct{} `fidl:"s,16,0" fidl_size_v1_no_ee:"16" fidl_alignment_v1_no_ee:"0"`
 	Out *string  `fidl:"0,"`
 }
 
@@ -1116,7 +1229,7 @@ func (msg *test1EchoResponse) Marshaler() _bindings.Marshaler {
 }
 
 type test1SurpriseResponse struct {
-	_   struct{} `fidl:"s,16,0" fidl2:"s,16,0"`
+	_   struct{} `fidl:"s,16,0" fidl_size_v1_no_ee:"16" fidl_alignment_v1_no_ee:"0"`
 	Foo string   `fidl:"0,"`
 }
 
