@@ -119,7 +119,6 @@ struct EmptyStruct {
 union Union1 {
     array<int8>:3 a;
     TestSimple b;
-    TestSimple? c;
     float32 d;
 };
 
@@ -257,7 +256,6 @@ union SimpleUnion {
     int32 i32;
     int64 i64;
     Int64Struct s;
-    Int64Struct? os;
     string str;
 };
 
