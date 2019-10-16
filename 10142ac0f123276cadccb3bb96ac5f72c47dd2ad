@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "34fa7a4b_183f9c9f",
+        "filename": "src/syscall/zx/fidl/conformance/impl.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 588,
+      "author": {
+        "id": 31168
+      },
+      "writtenOn": "2019-10-16T22:11:06Z",
+      "side": 0,
+      "message": "Does this moving mean we haven\u0027t completely resolved the non-determinism in GIDL?",
+      "revId": "10142ac0f123276cadccb3bb96ac5f72c47dd2ad",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    }
+  ]
+}
