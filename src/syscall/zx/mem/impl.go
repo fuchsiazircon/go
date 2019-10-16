@@ -23,7 +23,7 @@ import (
 // data. `fuchsia.mem.Buffer` is a standard struct that aggregate the VMO
 // and its size.
 type Buffer struct {
-	_ struct{} `fidl:"s,16,8" fidl2:"s,16,8"`
+	_ struct{} `fidl:"s,16,8" fidl_size_v1_no_ee:"16" fidl_alignment_v1_no_ee:"8"`
 	// The vmo that contains the buffer.
 	Vmo _zx.VMO `fidl:"0,0" fidl2:"0"`
 	// The number of bytes in the buffer.
@@ -44,7 +44,7 @@ func (msg *Buffer) Marshaler() _bindings.Marshaler {
 
 // A range of bytes within a VMO.
 type Range struct {
-	_ struct{} `fidl:"s,24,8" fidl2:"s,24,8"`
+	_ struct{} `fidl:"s,24,8" fidl_size_v1_no_ee:"24" fidl_alignment_v1_no_ee:"8"`
 	// The vmo that contains the bytes.
 	Vmo _zx.VMO `fidl:"0,0" fidl2:"0"`
 	// The offset of the first byte within the range relative to the start of
@@ -84,7 +84,7 @@ const (
 // `bytes`) but also need to support arbitrary amounts of data (i.e., which
 // need to be provided out-of-line in a `Buffer`).
 type Data struct {
-	I_dataTag     `fidl:"x,24,8" fidl2:"x,24,8"`
+	I_dataTag     `fidl:"x,24,8" fidl_size_v1_no_ee:"24" fidl_alignment_v1_no_ee:"8"`
 	I_unknownData []byte
 	// The binary data provided inline in the message.
 	Bytes []uint8 `fidl:"835814982," fidl2:"835814982,"`
