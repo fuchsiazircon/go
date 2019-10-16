@@ -1341,6 +1341,25 @@ func TestAllEncodeSuccessCases(t *testing.T) {
 		}.check(t)
 	}
 
+	{
+		v1 := conformance.UnionWithBoundStringStruct{}
+		v2 := conformance.UnionWithBoundString{}
+		v3 := "abcd"
+		v2.SetBoundFiveStr(v3)
+		v1.V = v2
+
+		encodeSuccessCase{
+			name:  "UnionWithBoundString",
+			input: &v1,
+			bytes: []byte{
+				0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00,
+				0x04, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00,
+				0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff,
+				0x61, 0x62, 0x63, 0x64, 0x00, 0x00, 0x00, 0x00,
+			},
+		}.check(t)
+	}
+
 }
 
 func TestAllDecodeSuccessCases(t *testing.T) {
@@ -2667,6 +2686,25 @@ func TestAllDecodeSuccessCases(t *testing.T) {
 		}.check(t)
 	}
 
+	{
+		v1 := conformance.UnionWithBoundStringStruct{}
+		v2 := conformance.UnionWithBoundString{}
+		v3 := "abcd"
+		v2.SetBoundFiveStr(v3)
+		v1.V = v2
+
+		decodeSuccessCase{
+			name:  "UnionWithBoundString",
+			input: &v1,
+			bytes: []byte{
+				0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00,
+				0x04, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00,
+				0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff,
+				0x61, 0x62, 0x63, 0x64, 0x00, 0x00, 0x00, 0x00,
+			},
+		}.check(t)
+	}
+
 }
 
 func TestAllEncodeFailureCases(t *testing.T) {
@@ -2690,6 +2728,20 @@ func TestAllEncodeFailureCases(t *testing.T) {
 
 		encodeFailureCase{
 			name:  "StringExceedsLimit",
+			input: &v1,
+			code:  fidl.ErrStringTooLong,
+		}.check(t)
+	}
+
+	{
+		v1 := conformance.UnionWithBoundStringStruct{}
+		v2 := conformance.UnionWithBoundString{}
+		v3 := "abcdef"
+		v2.SetBoundFiveStr(v3)
+		v1.V = v2
+
+		encodeFailureCase{
+			name:  "UnionWithBoundString_ExceedsBounds",
 			input: &v1,
 			code:  fidl.ErrStringTooLong,
 		}.check(t)
