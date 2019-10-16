@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "408c75a4_e2079e8c",
+        "filename": "src/syscall/zx/fidl/encoding_new.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 562,
+      "author": {
+        "id": 5100
+      },
+      "writtenOn": "2019-10-16T21:07:47Z",
+      "side": 0,
+      "message": "This is why the previous version worked -- the match comes out the same for single unions not embedded in anything.",
+      "range": {
+        "startLine": 562,
+        "startChar": 2,
+        "endLine": 562,
+        "endChar": 50
+      },
+      "revId": "de64aa70432ef3f700c10cfd024bf89096d473ca",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    }
+  ]
+}

@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "b153cf0b_1ee25ed2",
+        "filename": "src/syscall/zx/fidl/fidl_test/conformance_test.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 1344,
+      "author": {
+        "id": 5100
+      },
+      "writtenOn": "2019-10-16T21:07:47Z",
+      "side": 1,
+      "message": "Due to out of date conformance test",
+      "range": {
+        "startLine": 1344,
+        "startChar": 1,
+        "endLine": 1344,
+        "endChar": 2
+      },
+      "revId": "87dd53b989b0b5963de7c4bbe96ea85f60d9bd0d",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    }
+  ]
+}
