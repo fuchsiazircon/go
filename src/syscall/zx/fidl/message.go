@@ -32,7 +32,7 @@ var messageHandlesPool = sync.Pool{
 
 // MessageHeader represents a transactional message header.
 type MessageHeader struct {
-	_       struct{} `fidl:"s,16,8" fidl2:"s,16,8"`
+	_       struct{} `fidl:"s,16,8" fidl2:"s,16,8" fidl_size_v1_no_ee:"16" fidl_alignment_v1_no_ee:"0"`
 	Txid    uint32   `fidl:"0"`
 	Flags   [3]uint8 `fidl:"4"`
 	Magic   uint8    `fidl:"7"`
@@ -41,7 +41,7 @@ type MessageHeader struct {
 
 var mMessageHeader = MustCreateMarshaler(MessageHeader{})
 
-var MessageHeaderSize = mMessageHeader.getSize()
+var MessageHeaderSize = 16
 
 func (msg *MessageHeader) Marshaler() Marshaler {
 	return mMessageHeader
@@ -77,7 +77,7 @@ func UnmarshalHeaderThenMessage(data []byte, handles []zx.Handle, header *Messag
 		return nil
 	}
 	ctx := MarshalerContext{
-		DecodeUnionsFromXunionBytes: shouldDecodeUnionsFromXunionBytes(header),
+		DecodeUnionsFromXUnionBytes: shouldDecodeUnionsFromXUnionBytes(header),
 	}
 	if _, _, err := UnmarshalWithContext(ctx, data[hnb:], handles, body); err != nil {
 		return err
@@ -85,7 +85,7 @@ func UnmarshalHeaderThenMessage(data []byte, handles []zx.Handle, header *Messag
 	return nil
 }
 
-func shouldDecodeUnionsFromXunionBytes(header *MessageHeader) bool {
+func shouldDecodeUnionsFromXUnionBytes(header *MessageHeader) bool {
 	// TODO(fxb/37361) Implement this predicate.
 	return false
 }

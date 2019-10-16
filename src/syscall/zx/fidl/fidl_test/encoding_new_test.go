@@ -866,7 +866,7 @@ func TestFailuresUnmarshalNoHandles(t *testing.T) {
 	}
 }
 
-func TestUnmarshalXunionIntoUnion(t *testing.T) {
+func TestUnmarshalXUnionIntoUnion(t *testing.T) {
 	const expectedUnionTag = 3 // float32 field
 	const expectedFieldValue = 1.2
 
@@ -884,7 +884,7 @@ func TestUnmarshalXunionIntoUnion(t *testing.T) {
 	respb[1] = 0x94
 	respb[2] = 0x6a
 	respb[3] = 0x3e
-	ctx := MarshalerContext{DecodeUnionsFromXunionBytes: true}
+	ctx := MarshalerContext{DecodeUnionsFromXUnionBytes: true}
 	var union XUnion1AsUnionStruct
 	_, _, err = UnmarshalWithContext(ctx, respb[:], nil, &union)
 	if err != nil {
@@ -895,6 +895,36 @@ func TestUnmarshalXunionIntoUnion(t *testing.T) {
 	}
 	if union.Xuau.D != expectedFieldValue {
 		t.Fatalf("want %v, got %v", expectedFieldValue, union.Xuau.D)
+	}
+}
+
+func TestMarshalUnionIntoXUnion(t *testing.T) {
+	const expectedUnionTag = 3 // float32 field
+	const expectedFieldValue = 1.2
+	var unionRespb [zx.ChannelMaxMessageBytes]byte
+	var unionResph [zx.ChannelMaxMessageHandles]zx.Handle
+	unionInput := XUnion1AsUnionStruct{Xuau: XUnion1AsUnionWithD(expectedFieldValue)}
+	ctx := MarshalerContext{EncodeUnionsAsXUnionBytes: true}
+	un, _, err := MarshalWithContext(ctx, &unionInput, unionRespb[:], unionResph[:])
+	if err != nil {
+		t.Fatalf("error marshaling: %v\n", err)
+	}
+	var xunionRespb [zx.ChannelMaxMessageBytes]byte
+	var xunionResph [zx.ChannelMaxMessageHandles]zx.Handle
+	xunionInput := XUnion1Struct{Xu: XUnion1WithD(expectedFieldValue)}
+	xun, _, err := Marshal(&xunionInput, xunionRespb[:], xunionResph[:])
+	if err != nil {
+		t.Fatalf("error unmarshaling: %v\n", err)
+	}
+	// Set the ordinal value to the value in XUnion1AsUnionStruct, since it is
+	// a different type.
+	// This value comes from the generated JSON for test.test.fidl.
+	xunionRespb[0] = 0x24
+	xunionRespb[1] = 0x94
+	xunionRespb[2] = 0x6a
+	xunionRespb[3] = 0x3e
+	if unionRespb != xunionRespb {
+		t.Fatalf("got %v, want %v", unionRespb[:un], xunionRespb[:xun])
 	}
 }
 
