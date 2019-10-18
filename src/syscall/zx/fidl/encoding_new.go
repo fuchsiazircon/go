@@ -694,14 +694,15 @@ func (m mUnion) marshal(ctx MarshalerContext, v reflect.Value, out *encoder) err
 
 func (m mUnion) marshalAsXUnion(ctx MarshalerContext, v reflect.Value, out *encoder) error {
 	// Ordinal.
-	fieldTag := int(v.Field(0).Uint())
-	ordinal, err := strconv.ParseInt(v.Type().Field(fieldTag).Tag.Get("fidl"), 0, 64)
+	fieldIndex := int(v.Field(0).Uint())
+	tag := v.Type().Field(fieldIndex).Tag.Get("fidl")
+	ordinal, err := strconv.ParseInt(strings.SplitN(tag, ",", 2)[0], 0, 64)
 	if err != nil {
 		return errors.New("error parsing ordinal from tag: " + err.Error())
 	}
 	out.writeUint(uint64(ordinal), 8)
 	// Field.
-	field := m.fields[fieldTag-1]
+	field := m.fields[fieldIndex-1]
 	if err := marshalEnvelopePresent(ctx, field, v.Field(field.index), out); err != nil {
 		return err
 	}
