@@ -1,0 +1,55 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "078c948d_88a6ff44",
+        "filename": "src/syscall/zx/fidl/encoding_new.go",
+        "patchSetId": 8
+      },
+      "lineNbr": 285,
+      "author": {
+        "id": 23851
+      },
+      "writtenOn": "2019-10-18T09:23:02Z",
+      "side": 1,
+      "message": "just checking: do you need tables to have the old + v1 size? (not sure if \"size\" here means inline size, out-of-line size, or both.) tables shouldn\u0027t change their _inline_ size or alignment based on the old/v1 wire format.",
+      "revId": "3c3f1d166c4551be0c458bf62247d37a1af597c0",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2ed8b072_fc6eacf8",
+        "filename": "src/syscall/zx/fidl/fidl_test/encoding_new_test.go",
+        "patchSetId": 8
+      },
+      "lineNbr": 929,
+      "author": {
+        "id": 23851
+      },
+      "writtenOn": "2019-10-18T09:23:02Z",
+      "side": 1,
+      "message": "could you add these ordinals as comments on the union \u0026 xunion fields in the .fidl file? it\u0027d make it a lot easier to correlate :). thanks!\n\n(ditto for lines 934, 978 \u0026 1008.)",
+      "revId": "3c3f1d166c4551be0c458bf62247d37a1af597c0",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f081ee1d_d5fb07ba",
+        "filename": "src/syscall/zx/fidl/fidl_test/encoding_new_test.go",
+        "patchSetId": 8
+      },
+      "lineNbr": 1019,
+      "author": {
+        "id": 23851
+      },
+      "writtenOn": "2019-10-18T09:23:02Z",
+      "side": 1,
+      "message": "head is very dizzy after reading this 8)",
+      "revId": "3c3f1d166c4551be0c458bf62247d37a1af597c0",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    }
+  ]
+}
