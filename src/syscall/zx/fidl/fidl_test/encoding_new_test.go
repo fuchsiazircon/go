@@ -8,6 +8,7 @@ package fidl_test
 
 import (
 	"bytes"
+	"encoding/binary"
 	"fmt"
 	"math/rand"
 	"reflect"
@@ -866,7 +867,7 @@ func TestFailuresUnmarshalNoHandles(t *testing.T) {
 	}
 }
 
-func TestUnmarshalXunionIntoUnion(t *testing.T) {
+func TestMarshalUnionToXUnionUsingHeaderFlag(t *testing.T) {
 	const expectedUnionTag = XUnion1AsUnionD
 	const expectedFieldValue = 1.2
 	inHeader := MessageHeader{
@@ -906,116 +907,278 @@ func TestUnmarshalXunionIntoUnion(t *testing.T) {
 	}
 }
 
-func TestUnmarshalXUnionInsideXUnionIntoUnionInsideUnion(t *testing.T) {
-	const expectedOuterUnionTag = UnionInsideUnionB
-	const expectedInnerUnionTag = XUnion1AsUnionD
-	const expectedFieldValue = 1.2
-	inHeader := MessageHeader{
-		Flags: [3]byte{
-			1, // decode unions from xunion bytes flag
-			0,
-			0,
+type ordinalSubstitution struct {
+	unionOrdinal uint32 // Find this value in impl.go.
+	position     int    // Byte offset to write the ordinal.
+}
+type unionXUnionMigrationTestCase struct {
+	name                 string
+	xunionInput          Message
+	unionInput           Message
+	ordinalSubstitutions []ordinalSubstitution
+}
+
+var unionXUnionMigrationTestCases = []unionXUnionMigrationTestCase{
+	{
+		name:        "XUnion1AsUnion",
+		xunionInput: &XUnion1Struct{Xu: XUnion1WithD(2)},
+		unionInput:  &XUnion1AsUnionStruct{Xuau: XUnion1AsUnionWithD(2)},
+		ordinalSubstitutions: []ordinalSubstitution{
+			{
+				position:     0,
+				unionOrdinal: 1047172132,
+			},
 		},
-	}
-	var respb [zx.ChannelMaxMessageBytes]byte
-	var resph [zx.ChannelMaxMessageHandles]zx.Handle
-	input := XUnionInsideXUnionStruct{U: XUnionInsideXUnionWithB(XUnion1WithD(expectedFieldValue))}
-	if _, _, err := MarshalHeaderThenMessage(&inHeader, &input, respb[:], resph[:]); err != nil {
-		t.Fatalf("error unmarshaling: %v\n", err)
-	}
-	// Set the ordinal values since they come from a different type.
-	// This value comes from bindingstest/impl.go
-	const outerUnionStart = 16
-	respb[outerUnionStart+0] = 0xd0
-	respb[outerUnionStart+1] = 0xe8
-	respb[outerUnionStart+2] = 0x4d
-	respb[outerUnionStart+3] = 0x14
-	const innerUnionStart = outerUnionStart + 24
-	respb[innerUnionStart+0] = 0x24
-	respb[innerUnionStart+1] = 0x94
-	respb[innerUnionStart+2] = 0x6a
-	respb[innerUnionStart+3] = 0x3e
-	var union UnionInsideUnionStruct
-	var outHeader MessageHeader
-	if err := UnmarshalHeaderThenMessage(respb[:], nil, &outHeader, &union); err != nil {
-		t.Fatalf("error marshaling: %v", err)
-	}
-	if inHeader != outHeader {
-		t.Fatalf("want %v, got %v", inHeader, outHeader)
-	}
-	if union.U.I_unionInsideUnionTag != expectedOuterUnionTag {
-		t.Fatalf("want %v, got %v", expectedOuterUnionTag, union.U.I_unionInsideUnionTag)
-	}
-	if union.U.B.I_xUnion1AsUnionTag != expectedInnerUnionTag {
-		t.Fatalf("want %v, got %v", expectedInnerUnionTag, union.U.B.I_xUnion1AsUnionTag)
-	}
-	if union.U.B.D != expectedFieldValue {
-		t.Fatalf("want %v, got %v", expectedFieldValue, union.U.B.D)
+	},
+	{
+		name:        "UnionInsideUnion",
+		xunionInput: &XUnionInsideXUnionStruct{U: XUnionInsideXUnionWithB(XUnion1WithD(2))},
+		unionInput:  &UnionInsideUnionStruct{U: UnionInsideUnionWithB(XUnion1AsUnionWithD(2))},
+		ordinalSubstitutions: []ordinalSubstitution{
+			{
+				position:     0,
+				unionOrdinal: 340650192,
+			},
+			{
+				position:     24,
+				unionOrdinal: 1047172132,
+			},
+		},
+	},
+	{
+		name: "SandwichUnionSize8Alignment4",
+		xunionInput: &SandwichXUnionSize8Alignment4{
+			Union: XUnionSize8Alignment4WithVariant(1),
+		},
+		unionInput: &SandwichUnionSize8Alignment4{
+			Union: UnionSize8Alignment4WithVariant(1),
+		},
+		ordinalSubstitutions: []ordinalSubstitution{
+			{
+				position:     8,
+				unionOrdinal: 407785263,
+			},
+		},
+	},
+	{
+		name: "SandwichUnionSize12Alignment4",
+		xunionInput: &SandwichXUnionSize12Alignment4{
+			Union: XUnionSize12Alignment4WithVariant([6]uint8{1, 2, 3}),
+		},
+		unionInput: &SandwichUnionSize12Alignment4{
+			Union: UnionSize12Alignment4WithVariant([6]uint8{1, 2, 3}),
+		},
+		ordinalSubstitutions: []ordinalSubstitution{
+			{
+				position:     8,
+				unionOrdinal: 282085619,
+			},
+		},
+	},
+	{
+		name: "SandwichUnionSize16Alignment8",
+		xunionInput: &SandwichXUnionSize16Alignment8{
+			Union: XUnionSize24Alignment8WithVariant(StructSize16Alignment8{F1: 1, F2: 2}),
+		},
+		unionInput: &SandwichUnionSize16Alignment8{
+			Union: UnionSize24Alignment8WithVariant(StructSize16Alignment8{F1: 1, F2: 2}),
+		},
+		ordinalSubstitutions: []ordinalSubstitution{
+			{
+				position:     8,
+				unionOrdinal: 661802501,
+			},
+		},
+	},
+	{
+		name: "SandwichUnionSize36Alignment4",
+		xunionInput: &SandwichXUnionSize36Alignment4{
+			Union: XUnionSize36Alignment4WithVariant([32]uint8{1, 2, 3}),
+		},
+		unionInput: &SandwichUnionSize36Alignment4{
+			Union: UnionSize36Alignment4WithVariant([32]uint8{1, 2, 3}),
+		},
+		ordinalSubstitutions: []ordinalSubstitution{
+			{
+				position:     8,
+				unionOrdinal: 2059039987,
+			},
+		},
+	},
+	{
+		name: "SandwichXUnionWithVector VectorOfUint8",
+		xunionInput: &SandwichXUnionWithVector{
+			Union: XUnionWithVectorWithVectorOfUint8([]byte{1, 2, 3}),
+		},
+		unionInput: &SandwichUnionWithVector{
+			Union: UnionWithVectorWithVectorOfUint8([]byte{1, 2, 3}),
+		},
+		ordinalSubstitutions: []ordinalSubstitution{
+			{
+				position:     8,
+				unionOrdinal: 1362689596,
+			},
+		},
+	},
+	{
+		name: "SandwichXUnionWithVector VectorS3A1",
+		xunionInput: &SandwichXUnionWithVector{
+			Union: XUnionWithVectorWithVectorS3A1([]StructSize3Alignment1{{ThreeBytes: [3]uint8{1, 2, 3}}}),
+		},
+		unionInput: &SandwichUnionWithVector{
+			Union: UnionWithVectorWithVectorS3A1([]StructSize3Alignment1{{ThreeBytes: [3]uint8{1, 2, 3}}}),
+		},
+		ordinalSubstitutions: []ordinalSubstitution{
+			{
+				position:     8,
+				unionOrdinal: 1386840231,
+			},
+		},
+	},
+	{
+		name: "SandwichXUnionWithVector VectorS3A2",
+		xunionInput: &SandwichXUnionWithVector{
+			Union: XUnionWithVectorWithVectorS3A2([]StructSize3Alignment2{{F1: 1, F2: 2}}),
+		},
+		unionInput: &SandwichUnionWithVector{
+			Union: UnionWithVectorWithVectorS3A2([]StructSize3Alignment2{{F1: 1, F2: 2}}),
+		},
+		ordinalSubstitutions: []ordinalSubstitution{
+			{
+				position:     8,
+				unionOrdinal: 70239403,
+			},
+		},
+	},
+	{
+		name: "SandwichXUnionWithVector ArrayS3A1",
+		xunionInput: &SandwichXUnionWithVector{
+			Union: XUnionWithVectorWithArrayS3A1([2]StructSize3Alignment1{{ThreeBytes: [3]uint8{1, 2, 3}}}),
+		},
+		unionInput: &SandwichUnionWithVector{
+			Union: UnionWithVectorWithArrayS3A1([2]StructSize3Alignment1{{ThreeBytes: [3]uint8{1, 2, 3}}}),
+		},
+		ordinalSubstitutions: []ordinalSubstitution{
+			{
+				position:     8,
+				unionOrdinal: 2088399536,
+			},
+		},
+	},
+	{
+		name: "SandwichXUnionWithVector ArrayS3A2",
+		xunionInput: &SandwichXUnionWithVector{
+			Union: XUnionWithVectorWithArrayS3A2([2]StructSize3Alignment2{{F1: 1, F2: 2}}),
+		},
+		unionInput: &SandwichUnionWithVector{
+			Union: UnionWithVectorWithArrayS3A2([2]StructSize3Alignment2{{F1: 1, F2: 2}}),
+		},
+		ordinalSubstitutions: []ordinalSubstitution{
+			{
+				position:     8,
+				unionOrdinal: 1086877014,
+			},
+		},
+	},
+	{
+		name: "SandwichXUnionWithVector VectorUnion",
+		xunionInput: &SandwichXUnionWithVector{
+			Union: XUnionWithVectorWithVectorUnion([]XUnionSize8Alignment4{
+				XUnionSize8Alignment4WithVariant(1),
+			}),
+		},
+		unionInput: &SandwichUnionWithVector{
+			Union: UnionWithVectorWithVectorUnion([]UnionSize8Alignment4{
+				UnionSize8Alignment4WithVariant(1),
+			}),
+		},
+		ordinalSubstitutions: []ordinalSubstitution{
+			{
+				position:     8,
+				unionOrdinal: 654427713,
+			},
+			{
+				position:     56,
+				unionOrdinal: 407785263,
+			},
+		},
+	},
+	{
+		name:                 "SandwichOptionalUnion Empty",
+		xunionInput:          &SandwichOptionalXUnion{},
+		unionInput:           &SandwichOptionalUnion{},
+		ordinalSubstitutions: []ordinalSubstitution{},
+	},
+	{
+		name: "SandwichOptionalUnion Non-empty",
+		xunionInput: &SandwichOptionalXUnion{
+			OptUnion: &XUnionSize8Alignment4{
+				I_xUnionSize8Alignment4Tag: XUnionSize8Alignment4Variant,
+				Variant:                    10,
+			},
+		},
+		unionInput: &SandwichOptionalUnion{
+			OptUnion: &UnionSize8Alignment4{
+				I_unionSize8Alignment4Tag: UnionSize8Alignment4Variant,
+				Variant:                   10,
+			},
+		},
+		ordinalSubstitutions: []ordinalSubstitution{},
+	},
+}
+
+func TestMarshalUnionAsXUnion(t *testing.T) {
+	for _, tc := range unionXUnionMigrationTestCases {
+		t.Run(tc.name, func(t *testing.T) {
+			var xunionRespb [zx.ChannelMaxMessageBytes]byte
+			var xunionResph [zx.ChannelMaxMessageHandles]zx.Handle
+			xun, _, err := Marshal(tc.xunionInput, xunionRespb[:], xunionResph[:])
+			if err != nil {
+				t.Fatalf("error marshaling xunion: %v\n", err)
+			}
+			for _, sub := range tc.ordinalSubstitutions {
+				binary.LittleEndian.PutUint32(xunionRespb[sub.position:sub.position+4], sub.unionOrdinal)
+			}
+
+			var unionRespb [zx.ChannelMaxMessageBytes]byte
+			var unionResph [zx.ChannelMaxMessageHandles]zx.Handle
+			ctx := MarshalerContext{EncodeUnionsAsXUnionBytes: true}
+			un, _, err := MarshalWithContext(ctx, tc.unionInput, unionRespb[:], unionResph[:])
+			if err != nil {
+				t.Fatalf("error marshaling union: %v\n", err)
+			}
+
+			if unionRespb != xunionRespb {
+				t.Fatalf("got %v, want %v", unionRespb[:un], xunionRespb[:xun])
+			}
+		})
 	}
 }
 
-func TestMarshalUnionIntoXUnion(t *testing.T) {
-	const expectedUnionTag = XUnion1AsUnionD
-	const expectedFieldValue = 1.2
-	var unionRespb [zx.ChannelMaxMessageBytes]byte
-	var unionResph [zx.ChannelMaxMessageHandles]zx.Handle
-	unionInput := XUnion1AsUnionStruct{Xuau: XUnion1AsUnionWithD(expectedFieldValue)}
-	ctx := MarshalerContext{EncodeUnionsAsXUnionBytes: true}
-	un, _, err := MarshalWithContext(ctx, &unionInput, unionRespb[:], unionResph[:])
-	if err != nil {
-		t.Fatalf("error marshaling: %v\n", err)
-	}
-	var xunionRespb [zx.ChannelMaxMessageBytes]byte
-	var xunionResph [zx.ChannelMaxMessageHandles]zx.Handle
-	xunionInput := XUnion1Struct{Xu: XUnion1WithD(expectedFieldValue)}
-	xun, _, err := Marshal(&xunionInput, xunionRespb[:], xunionResph[:])
-	if err != nil {
-		t.Fatalf("error unmarshaling: %v\n", err)
-	}
-	// Set the ordinal value to the value in XUnion1AsUnionStruct, since it is
-	// a different type.
-	// This value comes from bindingstest/impl.go
-	xunionRespb[0] = 0x24
-	xunionRespb[1] = 0x94
-	xunionRespb[2] = 0x6a
-	xunionRespb[3] = 0x3e
-	if unionRespb != xunionRespb {
-		t.Fatalf("got %v, want %v", unionRespb[:un], xunionRespb[:xun])
-	}
-}
+func TestUnmarshalUnionFromXUnion(t *testing.T) {
+	for _, tc := range unionXUnionMigrationTestCases {
+		t.Run(tc.name, func(t *testing.T) {
+			var respb [zx.ChannelMaxMessageBytes]byte
+			var resph [zx.ChannelMaxMessageHandles]zx.Handle
+			_, _, err := Marshal(tc.xunionInput, respb[:], resph[:])
+			if err != nil {
+				t.Fatalf("error marshaling xunion: %v\n", err)
+			}
+			for _, sub := range tc.ordinalSubstitutions {
+				binary.LittleEndian.PutUint32(respb[sub.position:sub.position+4], sub.unionOrdinal)
+			}
 
-func TestMarshalUnionInsideUnionIntoXUnionInsideXUnion(t *testing.T) {
-	const expectedOuterUnionTag = XUnionInsideXUnionB
-	const expectedInnerUnionTag = XUnion1AsUnionD
-	const expectedFieldValue = 1.2
-	var unionRespb [zx.ChannelMaxMessageBytes]byte
-	var unionResph [zx.ChannelMaxMessageHandles]zx.Handle
-	unionInput := UnionInsideUnionStruct{U: UnionInsideUnionWithB(XUnion1AsUnionWithD(expectedFieldValue))}
-	ctx := MarshalerContext{EncodeUnionsAsXUnionBytes: true}
-	un, _, err := MarshalWithContext(ctx, &unionInput, unionRespb[:], unionResph[:])
-	if err != nil {
-		t.Fatalf("error marshaling: %v\n", err)
-	}
-	var xunionRespb [zx.ChannelMaxMessageBytes]byte
-	var xunionResph [zx.ChannelMaxMessageHandles]zx.Handle
-	xunionInput := XUnionInsideXUnionStruct{U: XUnionInsideXUnionWithB(XUnion1WithD(expectedFieldValue))}
-	xun, _, err := Marshal(&xunionInput, xunionRespb[:], xunionResph[:])
-	if err != nil {
-		t.Fatalf("error unmarshaling: %v\n", err)
-	}
-	// The ordinals of the union and equivalent xunion differ.
-	// Set the inner and outer ordinals on the xunion object.
-	// These values comes from bindingstest/impl.go
-	xunionRespb[0] = 0xd0
-	xunionRespb[1] = 0xe8
-	xunionRespb[2] = 0x4d
-	xunionRespb[3] = 0x14
-	xunionRespb[24] = 0x24
-	xunionRespb[25] = 0x94
-	xunionRespb[26] = 0x6a
-	xunionRespb[27] = 0x3e
-	if unionRespb != xunionRespb {
-		t.Fatalf("got %v, want %v", unionRespb[:un], xunionRespb[:xun])
+			ctx := MarshalerContext{DecodeUnionsFromXUnionBytes: true}
+			result := reflect.New(reflect.TypeOf(tc.unionInput).Elem()).Interface().(Message)
+			_, _, err = UnmarshalWithContext(ctx, respb[:], nil, result)
+			if err != nil {
+				t.Fatalf("error unmarshaling into union: %v", err)
+			}
+
+			if !reflect.DeepEqual(tc.unionInput, result) {
+				t.Errorf("unexpected difference. got: %#v, want %#v", result, tc.unionInput)
+			}
+		})
 	}
 }
 
