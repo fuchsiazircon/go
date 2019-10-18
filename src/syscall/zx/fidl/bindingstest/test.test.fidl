@@ -170,6 +170,170 @@ struct XUnionInsideXUnionStruct {
     XUnionInsideXUnion u;
 };
 
+union UnionSize8Alignment4 {
+    uint8 unused1;
+    uint8 unused2;
+    uint32 variant;
+};
+
+struct SandwichUnionSize8Alignment4 {
+    uint32 before;
+    UnionSize8Alignment4 union;
+    uint32 after;
+};
+
+union UnionSize12Alignment4 {
+    uint8 unused1;
+    uint8 unused2;
+    uint8 unused3;
+    array<uint8>:6 variant;
+};
+
+struct SandwichUnionSize12Alignment4 {
+    uint32 before;
+    UnionSize12Alignment4 union;
+    uint32 after;
+};
+
+struct StructSize16Alignment8 {
+    uint64 f1;
+    uint64 f2;
+};
+
+union UnionSize24Alignment8 {
+    uint8 unused1;
+    uint8 unused2;
+    uint8 unused3;
+    StructSize16Alignment8 variant;
+};
+
+struct SandwichUnionSize16Alignment8 {
+    uint32 before;
+    UnionSize24Alignment8 union;
+    uint32 after;
+};
+
+union UnionSize36Alignment4 {
+    uint8 unused1;
+    uint8 unused2;
+    uint8 unused3;
+    array<uint8>:32 variant;
+};
+
+struct SandwichUnionSize36Alignment4 {
+    uint32 before;
+    UnionSize36Alignment4 union;
+    uint32 after;
+};
+
+xunion XUnionSize8Alignment4 {
+    uint8 unused1;
+    uint8 unused2;
+    uint32 variant;
+};
+
+struct SandwichXUnionSize8Alignment4 {
+    uint32 before;
+    XUnionSize8Alignment4 union;
+    uint32 after;
+};
+
+xunion XUnionSize12Alignment4 {
+    uint8 unused1;
+    uint8 unused2;
+    uint8 unused3;
+    array<uint8>:6 variant;
+};
+
+struct SandwichXUnionSize12Alignment4 {
+    uint32 before;
+    XUnionSize12Alignment4 union;
+    uint32 after;
+};
+
+xunion XUnionSize24Alignment8 {
+    uint8 unused1;
+    uint8 unused2;
+    uint8 unused3;
+    StructSize16Alignment8 variant;
+};
+
+struct SandwichXUnionSize16Alignment8 {
+    uint32 before;
+    XUnionSize24Alignment8 union;
+    uint32 after;
+};
+
+xunion XUnionSize36Alignment4 {
+    uint8 unused1;
+    uint8 unused2;
+    uint8 unused3;
+    array<uint8>:32 variant;
+};
+
+struct SandwichXUnionSize36Alignment4 {
+    uint32 before;
+    XUnionSize36Alignment4 union;
+    uint32 after;
+};
+
+struct StructSize3Alignment1 {
+    array<uint8>:3 three_bytes;
+};
+
+struct StructSize3Alignment2 {
+    uint16 f1;
+    uint8 f2;
+};
+
+union UnionWithVector {
+    uint8 unused;
+    vector<uint8> vector_of_uint8;
+    string string;
+    vector<StructSize3Alignment1> vector_s3_a1;
+    vector<StructSize3Alignment2> vector_s3_a2;
+    vector<handle> handles;
+    array<StructSize3Alignment1>:2 array_s3_a1;
+    array<StructSize3Alignment2>:2 array_s3_a2;
+    vector<UnionSize8Alignment4> vector_union;
+};
+
+struct SandwichUnionWithVector {
+    uint32 before;
+    UnionWithVector union;
+    uint32 after;
+};
+
+xunion XUnionWithVector {
+    uint8 unused;
+    vector<uint8> vector_of_uint8;
+    string string;
+    vector<StructSize3Alignment1> vector_s3_a1;
+    vector<StructSize3Alignment2> vector_s3_a2;
+    vector<handle> handles;
+    array<StructSize3Alignment1>:2 array_s3_a1;
+    array<StructSize3Alignment2>:2 array_s3_a2;
+    vector<XUnionSize8Alignment4> vector_union;
+};
+
+struct SandwichXUnionWithVector {
+    uint32 before;
+    XUnionWithVector union;
+    uint32 after;
+};
+
+struct SandwichOptionalUnion {
+    uint32 before;
+    UnionSize8Alignment4? opt_union;
+    uint32 after;
+};
+
+struct SandwichOptionalXUnion {
+    uint32 before;
+    XUnionSize8Alignment4? opt_union;
+    uint32 after;
+};
+
 struct TestXUnion1 {
     XUnion1 a;
     XUnion1? b;

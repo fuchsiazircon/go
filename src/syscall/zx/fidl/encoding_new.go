@@ -465,9 +465,9 @@ func createOptMarshalerForField(typ reflect.Type, bounds bounds) (Marshaler, err
 			elemTyp:   typ,
 		}, nil
 	case mUnion:
-		return mOptStructUnion{
-			Marshaler: m,
-			elemTyp:   typ,
+		return mOptUnion{
+			mUnion:  m,
+			elemTyp: typ,
 		}, nil
 	case mXUnion:
 		return mOptXUnion{
@@ -506,6 +506,7 @@ var _ = []Marshaler{
 	mXUnion{},
 	mOptXUnion{},
 	mTable{},
+	mOptUnion{},
 	mOptStructUnion{},
 	mArray{},
 	mVector{},
@@ -694,14 +695,15 @@ func (m mUnion) marshal(ctx MarshalerContext, v reflect.Value, out *encoder) err
 
 func (m mUnion) marshalAsXUnion(ctx MarshalerContext, v reflect.Value, out *encoder) error {
 	// Ordinal.
-	fieldTag := int(v.Field(0).Uint())
-	ordinal, err := strconv.ParseInt(v.Type().Field(fieldTag).Tag.Get("fidl"), 0, 64)
+	fieldIndex := int(v.Field(0).Uint())
+	tag := v.Type().Field(fieldIndex).Tag.Get("fidl")
+	ordinal, err := strconv.ParseInt(strings.SplitN(tag, ",", 2)[0], 0, 64)
 	if err != nil {
 		return errors.New("error parsing ordinal from tag: " + err.Error())
 	}
 	out.writeUint(uint64(ordinal), 8)
 	// Field.
-	field := m.fields[fieldTag-1]
+	field := m.fields[fieldIndex-1]
 	if err := marshalEnvelopePresent(ctx, field, v.Field(field.index), out); err != nil {
 		return err
 	}
@@ -709,6 +711,10 @@ func (m mUnion) marshalAsXUnion(ctx MarshalerContext, v reflect.Value, out *enco
 }
 
 func (m mUnion) unmarshal(ctx MarshalerContext, in *decoder, v reflect.Value) error {
+	return m.unmarshalWithOptSpecified(ctx, in, v, nil)
+}
+
+func (m mUnion) unmarshalWithOptSpecified(ctx MarshalerContext, in *decoder, v reflect.Value, typ reflect.Type) error {
 	if ctx.DecodeUnionsFromXUnionBytes {
 		ordinalToFields := make(map[int]mField)
 		for i := 0; i < len(m.fields); i++ {
@@ -723,7 +729,7 @@ func (m mUnion) unmarshal(ctx MarshalerContext, in *decoder, v reflect.Value) er
 			alignmentV1NoEE: m.alignmentV1NoEE,
 			strictness:      true,
 		}
-		return xunion.unmarshal(ctx, in, v)
+		return xunion.unmarshalWithOptSpecified(ctx, in, v, typ)
 	}
 
 	// Save the head for proper padding.
@@ -1211,6 +1217,54 @@ func (m mTable) unmarshal(ctx MarshalerContext, in *decoder, v reflect.Value) er
 	return nil
 }
 
+// Handle optional unions.
+// Part of the xunion to union migration. Delegates to other marshalers.
+type mOptUnion struct {
+	mUnion
+	elemTyp reflect.Type
+}
+
+func (m mOptUnion) mOptStructUnion() mOptStructUnion {
+	return mOptStructUnion{Marshaler: m.mUnion, elemTyp: m.elemTyp}
+}
+
+func (m mOptUnion) getMarshalSize(ctx MarshalerContext) int {
+	if ctx.EncodeUnionsAsXUnionBytes {
+		return m.mUnion.getMarshalSize(ctx)
+	}
+	return m.mOptStructUnion().getMarshalSize(ctx)
+}
+
+func (m mOptUnion) getUnmarshalSize(ctx MarshalerContext) int {
+	if ctx.DecodeUnionsFromXUnionBytes {
+		return m.mUnion.getUnmarshalSize(ctx)
+	}
+	return m.mOptStructUnion().getUnmarshalSize(ctx)
+}
+
+func (m mOptUnion) marshal(ctx MarshalerContext, v reflect.Value, out *encoder) error {
+	if ctx.EncodeUnionsAsXUnionBytes {
+		if v.IsNil() {
+			out.writeUint(0, 8) // ordinal + padding
+			marshalEnvelopeAbsent(out)
+			return nil
+		} else {
+			return m.mUnion.marshal(ctx, v.Elem(), out)
+		}
+	}
+	return m.mOptStructUnion().marshal(ctx, v, out)
+}
+
+func (m mOptUnion) unmarshal(ctx MarshalerContext, in *decoder, v reflect.Value) error {
+	if ctx.DecodeUnionsFromXUnionBytes {
+		return m.unmarshalWithOptSpecified(ctx, in, v, m.elemTyp)
+	}
+	return m.mOptStructUnion().unmarshal(ctx, in, v)
+}
+
+// Marshals optional structs and legacy-unions.
+// Use mOptUnion to handle delegating to this or mXUnion, depending on whether
+// the type is a legacy union.
 type mOptStructUnion struct {
 	Marshaler
 	elemTyp reflect.Type
