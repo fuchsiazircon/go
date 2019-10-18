@@ -739,7 +739,7 @@ func (m mUnion) unmarshal(ctx MarshalerContext, in *decoder, v reflect.Value) er
 	}
 	v.Field(0).SetUint(kind + 1)
 
-	// Re-align to the union's alignement before writing its field.
+	// Re-align to the union's alignment before writing its field.
 	in.head = align(in.head, m.getUnmarshalAlignment(ctx))
 
 	// Unmarshal field.
