@@ -8,6 +8,7 @@ package fidl_test
 
 import (
 	"bytes"
+	"encoding/binary"
 	"fmt"
 	"math/rand"
 	"reflect"
@@ -866,7 +867,7 @@ func TestFailuresUnmarshalNoHandles(t *testing.T) {
 	}
 }
 
-func TestUnmarshalXunionIntoUnion(t *testing.T) {
+func TestMarshalUnionToXUnionUsingHeaderFlag(t *testing.T) {
 	const expectedUnionTag = XUnion1AsUnionD
 	const expectedFieldValue = 1.2
 	inHeader := MessageHeader{
@@ -906,115 +907,96 @@ func TestUnmarshalXunionIntoUnion(t *testing.T) {
 	}
 }
 
-func TestUnmarshalXUnionInsideXUnionIntoUnionInsideUnion(t *testing.T) {
-	const expectedOuterUnionTag = UnionInsideUnionB
-	const expectedInnerUnionTag = XUnion1AsUnionD
-	const expectedFieldValue = 1.2
-	inHeader := MessageHeader{
-		Flags: [3]byte{
-			1, // decode unions from xunion bytes flag
-			0,
-			0,
+type ordinalSubstitution struct {
+	unionOrdinal uint32
+	position     int
+}
+type unionXUnionMigrationTestCase struct {
+	name                 string
+	xunionInput          Message
+	unionInput           Message
+	ordinalSubstitutions []ordinalSubstitution
+}
+
+var unionXUnionMigrationTestCases = []unionXUnionMigrationTestCase{
+	{
+		name:        "XUnion1AsUnion",
+		xunionInput: &XUnion1Struct{Xu: XUnion1WithD(2)},
+		unionInput:  &XUnion1AsUnionStruct{Xuau: XUnion1AsUnionWithD(2)},
+		ordinalSubstitutions: []ordinalSubstitution{
+			{
+				position:     0,
+				unionOrdinal: 1047172132,
+			},
 		},
-	}
-	var respb [zx.ChannelMaxMessageBytes]byte
-	var resph [zx.ChannelMaxMessageHandles]zx.Handle
-	input := XUnionInsideXUnionStruct{U: XUnionInsideXUnionWithB(XUnion1WithD(expectedFieldValue))}
-	if _, _, err := MarshalHeaderThenMessage(&inHeader, &input, respb[:], resph[:]); err != nil {
-		t.Fatalf("error unmarshaling: %v\n", err)
-	}
-	// Set the ordinal values since they come from a different type.
-	// These ordinals come from the generated json/go types.
-	const outerUnionStart = 16
-	respb[outerUnionStart+0] = 0xd0
-	respb[outerUnionStart+1] = 0xe8
-	respb[outerUnionStart+2] = 0x4d
-	respb[outerUnionStart+3] = 0x14
-	const innerUnionStart = outerUnionStart + 24
-	respb[innerUnionStart+0] = 0x24
-	respb[innerUnionStart+1] = 0x94
-	respb[innerUnionStart+2] = 0x6a
-	respb[innerUnionStart+3] = 0x3e
-	var union UnionInsideUnionStruct
-	var outHeader MessageHeader
-	if err := UnmarshalHeaderThenMessage(respb[:], nil, &outHeader, &union); err != nil {
-		t.Fatalf("error marshaling: %v", err)
-	}
-	if inHeader != outHeader {
-		t.Fatalf("want %v, got %v", inHeader, outHeader)
-	}
-	if union.U.I_unionInsideUnionTag != expectedOuterUnionTag {
-		t.Fatalf("want %v, got %v", expectedOuterUnionTag, union.U.I_unionInsideUnionTag)
-	}
-	if union.U.B.I_xUnion1AsUnionTag != expectedInnerUnionTag {
-		t.Fatalf("want %v, got %v", expectedInnerUnionTag, union.U.B.I_xUnion1AsUnionTag)
-	}
-	if union.U.B.D != expectedFieldValue {
-		t.Fatalf("want %v, got %v", expectedFieldValue, union.U.B.D)
+	},
+	{
+		name:        "UnionInsideUnion",
+		xunionInput: &XUnionInsideXUnionStruct{U: XUnionInsideXUnionWithB(XUnion1WithD(2))},
+		unionInput:  &UnionInsideUnionStruct{U: UnionInsideUnionWithB(XUnion1AsUnionWithD(2))},
+		ordinalSubstitutions: []ordinalSubstitution{
+			{
+				position:     0,
+				unionOrdinal: 340650192,
+			},
+			{
+				position:     24,
+				unionOrdinal: 1047172132,
+			},
+		},
+	},
+}
+
+func TestMarshalUnionAsXUnion(t *testing.T) {
+	for _, tc := range unionXUnionMigrationTestCases {
+		t.Run(tc.name, func(t *testing.T) {
+			var xunionRespb [zx.ChannelMaxMessageBytes]byte
+			var xunionResph [zx.ChannelMaxMessageHandles]zx.Handle
+			xun, _, err := Marshal(tc.xunionInput, xunionRespb[:], xunionResph[:])
+			if err != nil {
+				t.Fatalf("error marshaling: %v\n", err)
+			}
+			for _, sub := range tc.ordinalSubstitutions {
+				binary.LittleEndian.PutUint32(xunionRespb[sub.position:sub.position+4], sub.unionOrdinal)
+			}
+
+			var unionRespb [zx.ChannelMaxMessageBytes]byte
+			var unionResph [zx.ChannelMaxMessageHandles]zx.Handle
+			ctx := MarshalerContext{EncodeUnionsAsXUnionBytes: true}
+			un, _, err := MarshalWithContext(ctx, tc.unionInput, unionRespb[:], unionResph[:])
+			if err != nil {
+				t.Fatalf("error marshaling: %v\n", err)
+			}
+
+			if unionRespb != xunionRespb {
+				t.Fatalf("got %v, want %v", unionRespb[:un], xunionRespb[:xun])
+			}
+		})
 	}
 }
 
-func TestMarshalUnionIntoXUnion(t *testing.T) {
-	const expectedUnionTag = XUnion1AsUnionD
-	const expectedFieldValue = 1.2
-	var unionRespb [zx.ChannelMaxMessageBytes]byte
-	var unionResph [zx.ChannelMaxMessageHandles]zx.Handle
-	unionInput := XUnion1AsUnionStruct{Xuau: XUnion1AsUnionWithD(expectedFieldValue)}
-	ctx := MarshalerContext{EncodeUnionsAsXUnionBytes: true}
-	un, _, err := MarshalWithContext(ctx, &unionInput, unionRespb[:], unionResph[:])
-	if err != nil {
-		t.Fatalf("error marshaling: %v\n", err)
-	}
-	var xunionRespb [zx.ChannelMaxMessageBytes]byte
-	var xunionResph [zx.ChannelMaxMessageHandles]zx.Handle
-	xunionInput := XUnion1Struct{Xu: XUnion1WithD(expectedFieldValue)}
-	xun, _, err := Marshal(&xunionInput, xunionRespb[:], xunionResph[:])
-	if err != nil {
-		t.Fatalf("error unmarshaling: %v\n", err)
-	}
-	// Set the ordinal value to the value in XUnion1AsUnionStruct, since it is
-	// a different type.
-	// This value comes from the generated JSON for test.test.fidl.
-	xunionRespb[0] = 0x24
-	xunionRespb[1] = 0x94
-	xunionRespb[2] = 0x6a
-	xunionRespb[3] = 0x3e
-	if unionRespb != xunionRespb {
-		t.Fatalf("got %v, want %v", unionRespb[:un], xunionRespb[:xun])
-	}
-}
+func TestUnmarshalUnionFromXUnion(t *testing.T) {
+	for _, tc := range unionXUnionMigrationTestCases {
+		t.Run(tc.name, func(t *testing.T) {
+			ctx := MarshalerContext{DecodeUnionsFromXUnionBytes: true, EncodeUnionsAsXUnionBytes: true}
 
-func TestMarshalUnionInsideUnionIntoXUnionInsideXUnion(t *testing.T) {
-	const expectedOuterUnionTag = XUnionInsideXUnionB
-	const expectedInnerUnionTag = XUnion1AsUnionD
-	const expectedFieldValue = 1.2
-	var unionRespb [zx.ChannelMaxMessageBytes]byte
-	var unionResph [zx.ChannelMaxMessageHandles]zx.Handle
-	unionInput := UnionInsideUnionStruct{U: UnionInsideUnionWithB(XUnion1AsUnionWithD(expectedFieldValue))}
-	ctx := MarshalerContext{EncodeUnionsAsXUnionBytes: true}
-	un, _, err := MarshalWithContext(ctx, &unionInput, unionRespb[:], unionResph[:])
-	if err != nil {
-		t.Fatalf("error marshaling: %v\n", err)
-	}
-	var xunionRespb [zx.ChannelMaxMessageBytes]byte
-	var xunionResph [zx.ChannelMaxMessageHandles]zx.Handle
-	xunionInput := XUnionInsideXUnionStruct{U: XUnionInsideXUnionWithB(XUnion1WithD(expectedFieldValue))}
-	xun, _, err := Marshal(&xunionInput, xunionRespb[:], xunionResph[:])
-	if err != nil {
-		t.Fatalf("error unmarshaling: %v\n", err)
-	}
-	// The ordinals of the union and equivalent xunion differ.
-	// Set the inner and outer ordinals on the xunion object.
-	xunionRespb[0] = 0xd0
-	xunionRespb[1] = 0xe8
-	xunionRespb[2] = 0x4d
-	xunionRespb[3] = 0x14
-	xunionRespb[24] = 0x24
-	xunionRespb[25] = 0x94
-	xunionRespb[26] = 0x6a
-	xunionRespb[27] = 0x3e
-	if unionRespb != xunionRespb {
-		t.Fatalf("got %v, want %v", unionRespb[:un], xunionRespb[:xun])
+			var respb [zx.ChannelMaxMessageBytes]byte
+			var resph [zx.ChannelMaxMessageHandles]zx.Handle
+			_, _, err := MarshalWithContext(ctx, tc.unionInput, respb[:], resph[:])
+			if err != nil {
+				t.Fatalf("error unmarshaling: %v\n", err)
+			}
+
+			result := reflect.New(reflect.TypeOf(tc.unionInput).Elem()).Interface().(Message)
+			_, _, err = UnmarshalWithContext(ctx, respb[:], nil, result)
+			if err != nil {
+				t.Fatalf("error marshaling: %v", err)
+			}
+
+			if !reflect.DeepEqual(tc.unionInput, result) {
+				t.Errorf("unexpected difference. got: %#v, want %#v", result, tc.unionInput)
+			}
+		})
 	}
 }
 
