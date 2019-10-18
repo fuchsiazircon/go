@@ -344,6 +344,122 @@ func (msg *XUnionInsideXUnionStruct) Marshaler() _bindings.Marshaler {
 	return _mXUnionInsideXUnionStruct
 }
 
+type SandwichUnionSize8Alignment4 struct {
+	_      struct{}             `fidl:"s,16,4" fidl_size_v1_no_ee:"40" fidl_alignment_v1_no_ee:"8"`
+	Before uint32               `fidl:"0"`
+	Union  UnionSize8Alignment4 `fidl:"4"`
+	After  uint32               `fidl:"12"`
+}
+
+var _mSandwichUnionSize8Alignment4 = _bindings.CreateLazyMarshaler(SandwichUnionSize8Alignment4{})
+
+func (msg *SandwichUnionSize8Alignment4) Marshaler() _bindings.Marshaler {
+	return _mSandwichUnionSize8Alignment4
+}
+
+type SandwichUnionSize12Alignment4 struct {
+	_      struct{}              `fidl:"s,20,4" fidl_size_v1_no_ee:"40" fidl_alignment_v1_no_ee:"8"`
+	Before uint32                `fidl:"0"`
+	Union  UnionSize12Alignment4 `fidl:"4"`
+	After  uint32                `fidl:"16"`
+}
+
+var _mSandwichUnionSize12Alignment4 = _bindings.CreateLazyMarshaler(SandwichUnionSize12Alignment4{})
+
+func (msg *SandwichUnionSize12Alignment4) Marshaler() _bindings.Marshaler {
+	return _mSandwichUnionSize12Alignment4
+}
+
+type StructSize16Alignment8 struct {
+	_  struct{} `fidl:"s,16,8" fidl_size_v1_no_ee:"16" fidl_alignment_v1_no_ee:"8"`
+	F1 uint64   `fidl:"0"`
+	F2 uint64   `fidl:"8"`
+}
+
+var _mStructSize16Alignment8 = _bindings.CreateLazyMarshaler(StructSize16Alignment8{})
+
+func (msg *StructSize16Alignment8) Marshaler() _bindings.Marshaler {
+	return _mStructSize16Alignment8
+}
+
+type SandwichUnionSize16Alignment8 struct {
+	_      struct{}              `fidl:"s,40,8" fidl_size_v1_no_ee:"40" fidl_alignment_v1_no_ee:"8"`
+	Before uint32                `fidl:"0"`
+	Union  UnionSize24Alignment8 `fidl:"8"`
+	After  uint32                `fidl:"32"`
+}
+
+var _mSandwichUnionSize16Alignment8 = _bindings.CreateLazyMarshaler(SandwichUnionSize16Alignment8{})
+
+func (msg *SandwichUnionSize16Alignment8) Marshaler() _bindings.Marshaler {
+	return _mSandwichUnionSize16Alignment8
+}
+
+type SandwichUnionSize36Alignment4 struct {
+	_      struct{}              `fidl:"s,44,4" fidl_size_v1_no_ee:"40" fidl_alignment_v1_no_ee:"8"`
+	Before uint32                `fidl:"0"`
+	Union  UnionSize36Alignment4 `fidl:"4"`
+	After  uint32                `fidl:"40"`
+}
+
+var _mSandwichUnionSize36Alignment4 = _bindings.CreateLazyMarshaler(SandwichUnionSize36Alignment4{})
+
+func (msg *SandwichUnionSize36Alignment4) Marshaler() _bindings.Marshaler {
+	return _mSandwichUnionSize36Alignment4
+}
+
+type SandwichXUnionSize8Alignment4 struct {
+	_      struct{}              `fidl:"s,40,8" fidl_size_v1_no_ee:"40" fidl_alignment_v1_no_ee:"8"`
+	Before uint32                `fidl:"0"`
+	Union  XUnionSize8Alignment4 `fidl:"8"`
+	After  uint32                `fidl:"32"`
+}
+
+var _mSandwichXUnionSize8Alignment4 = _bindings.CreateLazyMarshaler(SandwichXUnionSize8Alignment4{})
+
+func (msg *SandwichXUnionSize8Alignment4) Marshaler() _bindings.Marshaler {
+	return _mSandwichXUnionSize8Alignment4
+}
+
+type SandwichXUnionSize12Alignment4 struct {
+	_      struct{}               `fidl:"s,40,8" fidl_size_v1_no_ee:"40" fidl_alignment_v1_no_ee:"8"`
+	Before uint32                 `fidl:"0"`
+	Union  XUnionSize12Alignment4 `fidl:"8"`
+	After  uint32                 `fidl:"32"`
+}
+
+var _mSandwichXUnionSize12Alignment4 = _bindings.CreateLazyMarshaler(SandwichXUnionSize12Alignment4{})
+
+func (msg *SandwichXUnionSize12Alignment4) Marshaler() _bindings.Marshaler {
+	return _mSandwichXUnionSize12Alignment4
+}
+
+type SandwichXUnionSize16Alignment8 struct {
+	_      struct{}               `fidl:"s,40,8" fidl_size_v1_no_ee:"40" fidl_alignment_v1_no_ee:"8"`
+	Before uint32                 `fidl:"0"`
+	Union  XUnionSize24Alignment8 `fidl:"8"`
+	After  uint32                 `fidl:"32"`
+}
+
+var _mSandwichXUnionSize16Alignment8 = _bindings.CreateLazyMarshaler(SandwichXUnionSize16Alignment8{})
+
+func (msg *SandwichXUnionSize16Alignment8) Marshaler() _bindings.Marshaler {
+	return _mSandwichXUnionSize16Alignment8
+}
+
+type SandwichXUnionSize36Alignment4 struct {
+	_      struct{}               `fidl:"s,40,8" fidl_size_v1_no_ee:"40" fidl_alignment_v1_no_ee:"8"`
+	Before uint32                 `fidl:"0"`
+	Union  XUnionSize36Alignment4 `fidl:"8"`
+	After  uint32                 `fidl:"32"`
+}
+
+var _mSandwichXUnionSize36Alignment4 = _bindings.CreateLazyMarshaler(SandwichXUnionSize36Alignment4{})
+
+func (msg *SandwichXUnionSize36Alignment4) Marshaler() _bindings.Marshaler {
+	return _mSandwichXUnionSize36Alignment4
+}
+
 type TestXUnion1 struct {
 	_ struct{} `fidl:"s,48,8" fidl_size_v1_no_ee:"48" fidl_alignment_v1_no_ee:"8"`
 	A XUnion1  `fidl:"0"`
@@ -580,16 +696,14 @@ const (
 	_ I_union1Tag = iota
 	Union1A
 	Union1B
-	Union1C
 	Union1D
 )
 
 type Union1 struct {
 	I_union1Tag `fidl:"u,16,8" fidl_size_v1_no_ee:"24" fidl_alignment_v1_no_ee:"8"`
-	A           [3]int8     `fidl:"1140208200"`
-	B           TestSimple  `fidl:"1101191659"`
-	C           *TestSimple `fidl:"310804024"`
-	D           float32     `fidl:"1193101976"`
+	A           [3]int8    `fidl:"1140208200"`
+	B           TestSimple `fidl:"1101191659"`
+	D           float32    `fidl:"1193101976"`
 }
 
 func (u *Union1) Which() I_union1Tag {
@@ -615,17 +729,6 @@ func (u *Union1) SetB(b TestSimple) {
 func Union1WithB(b TestSimple) Union1 {
 	var _u Union1
 	_u.SetB(b)
-	return _u
-}
-
-func (u *Union1) SetC(c *TestSimple) {
-	u.I_union1Tag = Union1C
-	u.C = c
-}
-
-func Union1WithC(c *TestSimple) Union1 {
-	var _u Union1
-	_u.SetC(c)
 	return _u
 }
 
@@ -733,6 +836,141 @@ func UnionInsideUnionWithB(b XUnion1AsUnion) UnionInsideUnion {
 	return _u
 }
 
+type I_unionSize8Alignment4Tag uint32
+
+const (
+	_ I_unionSize8Alignment4Tag = iota
+	UnionSize8Alignment4Variant
+)
+
+type UnionSize8Alignment4 struct {
+	I_unionSize8Alignment4Tag `fidl:"u,8,4" fidl_size_v1_no_ee:"24" fidl_alignment_v1_no_ee:"8"`
+	Variant                   uint32 `fidl:"407785263"`
+}
+
+func (u *UnionSize8Alignment4) Which() I_unionSize8Alignment4Tag {
+	return u.I_unionSize8Alignment4Tag
+}
+
+func (u *UnionSize8Alignment4) SetVariant(variant uint32) {
+	u.I_unionSize8Alignment4Tag = UnionSize8Alignment4Variant
+	u.Variant = variant
+}
+
+func UnionSize8Alignment4WithVariant(variant uint32) UnionSize8Alignment4 {
+	var _u UnionSize8Alignment4
+	_u.SetVariant(variant)
+	return _u
+}
+
+type I_unionSize12Alignment4Tag uint32
+
+const (
+	_ I_unionSize12Alignment4Tag = iota
+	UnionSize12Alignment4Variant
+)
+
+type UnionSize12Alignment4 struct {
+	I_unionSize12Alignment4Tag `fidl:"u,12,4" fidl_size_v1_no_ee:"24" fidl_alignment_v1_no_ee:"8"`
+	Variant                    [6]uint8 `fidl:"282085619"`
+}
+
+func (u *UnionSize12Alignment4) Which() I_unionSize12Alignment4Tag {
+	return u.I_unionSize12Alignment4Tag
+}
+
+func (u *UnionSize12Alignment4) SetVariant(variant [6]uint8) {
+	u.I_unionSize12Alignment4Tag = UnionSize12Alignment4Variant
+	u.Variant = variant
+}
+
+func UnionSize12Alignment4WithVariant(variant [6]uint8) UnionSize12Alignment4 {
+	var _u UnionSize12Alignment4
+	_u.SetVariant(variant)
+	return _u
+}
+
+type I_unionSize24Alignment8Tag uint32
+
+const (
+	_ I_unionSize24Alignment8Tag = iota
+	UnionSize24Alignment8Variant
+)
+
+type UnionSize24Alignment8 struct {
+	I_unionSize24Alignment8Tag `fidl:"u,24,8" fidl_size_v1_no_ee:"24" fidl_alignment_v1_no_ee:"8"`
+	Variant                    StructSize16Alignment8 `fidl:"661802501"`
+}
+
+func (u *UnionSize24Alignment8) Which() I_unionSize24Alignment8Tag {
+	return u.I_unionSize24Alignment8Tag
+}
+
+func (u *UnionSize24Alignment8) SetVariant(variant StructSize16Alignment8) {
+	u.I_unionSize24Alignment8Tag = UnionSize24Alignment8Variant
+	u.Variant = variant
+}
+
+func UnionSize24Alignment8WithVariant(variant StructSize16Alignment8) UnionSize24Alignment8 {
+	var _u UnionSize24Alignment8
+	_u.SetVariant(variant)
+	return _u
+}
+
+type I_unionSize36Alignment4Tag uint32
+
+const (
+	_ I_unionSize36Alignment4Tag = iota
+	UnionSize36Alignment4Variant
+)
+
+type UnionSize36Alignment4 struct {
+	I_unionSize36Alignment4Tag `fidl:"u,36,4" fidl_size_v1_no_ee:"24" fidl_alignment_v1_no_ee:"8"`
+	Variant                    [32]uint8 `fidl:"2059039987"`
+}
+
+func (u *UnionSize36Alignment4) Which() I_unionSize36Alignment4Tag {
+	return u.I_unionSize36Alignment4Tag
+}
+
+func (u *UnionSize36Alignment4) SetVariant(variant [32]uint8) {
+	u.I_unionSize36Alignment4Tag = UnionSize36Alignment4Variant
+	u.Variant = variant
+}
+
+func UnionSize36Alignment4WithVariant(variant [32]uint8) UnionSize36Alignment4 {
+	var _u UnionSize36Alignment4
+	_u.SetVariant(variant)
+	return _u
+}
+
+type I_xUnionSize24Alignment8Tag uint32
+
+const (
+	_ I_xUnionSize24Alignment8Tag = iota
+	XUnionSize24Alignment8Variant
+)
+
+type XUnionSize24Alignment8 struct {
+	I_xUnionSize24Alignment8Tag `fidl:"u,24,8" fidl_size_v1_no_ee:"24" fidl_alignment_v1_no_ee:"8"`
+	Variant                     StructSize16Alignment8 `fidl:"523910628"`
+}
+
+func (u *XUnionSize24Alignment8) Which() I_xUnionSize24Alignment8Tag {
+	return u.I_xUnionSize24Alignment8Tag
+}
+
+func (u *XUnionSize24Alignment8) SetVariant(variant StructSize16Alignment8) {
+	u.I_xUnionSize24Alignment8Tag = XUnionSize24Alignment8Variant
+	u.Variant = variant
+}
+
+func XUnionSize24Alignment8WithVariant(variant StructSize16Alignment8) XUnionSize24Alignment8 {
+	var _u XUnionSize24Alignment8
+	_u.SetVariant(variant)
+	return _u
+}
+
 type I_simpleUnionTag uint32
 
 const (
@@ -740,17 +978,15 @@ const (
 	SimpleUnionI32
 	SimpleUnionI64
 	SimpleUnionS
-	SimpleUnionOs
 	SimpleUnionStr
 )
 
 type SimpleUnion struct {
 	I_simpleUnionTag `fidl:"u,24,8" fidl_size_v1_no_ee:"24" fidl_alignment_v1_no_ee:"8"`
-	I32              int32        `fidl:"2133387115"`
-	I64              int64        `fidl:"809723265"`
-	S                Int64Struct  `fidl:"1133668882"`
-	Os               *Int64Struct `fidl:"1823223580"`
-	Str              string       `fidl:"1886911784,"`
+	I32              int32       `fidl:"2133387115"`
+	I64              int64       `fidl:"809723265"`
+	S                Int64Struct `fidl:"1133668882"`
+	Str              string      `fidl:"1886911784,"`
 }
 
 func (u *SimpleUnion) Which() I_simpleUnionTag {
@@ -787,17 +1023,6 @@ func (u *SimpleUnion) SetS(s Int64Struct) {
 func SimpleUnionWithS(s Int64Struct) SimpleUnion {
 	var _u SimpleUnion
 	_u.SetS(s)
-	return _u
-}
-
-func (u *SimpleUnion) SetOs(os *Int64Struct) {
-	u.I_simpleUnionTag = SimpleUnionOs
-	u.Os = os
-}
-
-func SimpleUnionWithOs(os *Int64Struct) SimpleUnion {
-	var _u SimpleUnion
-	_u.SetOs(os)
 	return _u
 }
 
@@ -968,6 +1193,117 @@ func (_m *XUnionInsideXUnion) SetB(b XUnion1) {
 func XUnionInsideXUnionWithB(b XUnion1) XUnionInsideXUnion {
 	var _u XUnionInsideXUnion
 	_u.SetB(b)
+	return _u
+}
+
+type I_xUnionSize8Alignment4Tag uint32
+
+const (
+	XUnionSize8Alignment4_unknownData = 0         // 0x00000000
+	XUnionSize8Alignment4Variant      = 207854090 // 0x0c639a0a
+)
+
+type XUnionSize8Alignment4 struct {
+	I_xUnionSize8Alignment4Tag `fidl:"x,24,8" fidl_size_v1_no_ee:"24" fidl_alignment_v1_no_ee:"8"`
+	I_unknownData              []byte
+	Variant                    uint32 `fidl:"207854090" fidl2:"207854090"`
+}
+
+func (_m *XUnionSize8Alignment4) Which() I_xUnionSize8Alignment4Tag {
+	switch _m.I_xUnionSize8Alignment4Tag {
+	case 207854090:
+		return XUnionSize8Alignment4Variant
+	default:
+		return XUnionSize8Alignment4_unknownData
+	}
+}
+
+func (_m *XUnionSize8Alignment4) Ordinal() uint32 {
+	return uint32(_m.I_xUnionSize8Alignment4Tag)
+}
+
+func (_m *XUnionSize8Alignment4) SetVariant(variant uint32) {
+	_m.I_xUnionSize8Alignment4Tag = XUnionSize8Alignment4Variant
+	_m.Variant = variant
+}
+
+func XUnionSize8Alignment4WithVariant(variant uint32) XUnionSize8Alignment4 {
+	var _u XUnionSize8Alignment4
+	_u.SetVariant(variant)
+	return _u
+}
+
+type I_xUnionSize12Alignment4Tag uint32
+
+const (
+	XUnionSize12Alignment4_unknownData = 0          // 0x00000000
+	XUnionSize12Alignment4Variant      = 1675150935 // 0x63d8c657
+)
+
+type XUnionSize12Alignment4 struct {
+	I_xUnionSize12Alignment4Tag `fidl:"x,24,8" fidl_size_v1_no_ee:"24" fidl_alignment_v1_no_ee:"8"`
+	I_unknownData               []byte
+	Variant                     [6]uint8 `fidl:"1675150935" fidl2:"1675150935"`
+}
+
+func (_m *XUnionSize12Alignment4) Which() I_xUnionSize12Alignment4Tag {
+	switch _m.I_xUnionSize12Alignment4Tag {
+	case 1675150935:
+		return XUnionSize12Alignment4Variant
+	default:
+		return XUnionSize12Alignment4_unknownData
+	}
+}
+
+func (_m *XUnionSize12Alignment4) Ordinal() uint32 {
+	return uint32(_m.I_xUnionSize12Alignment4Tag)
+}
+
+func (_m *XUnionSize12Alignment4) SetVariant(variant [6]uint8) {
+	_m.I_xUnionSize12Alignment4Tag = XUnionSize12Alignment4Variant
+	_m.Variant = variant
+}
+
+func XUnionSize12Alignment4WithVariant(variant [6]uint8) XUnionSize12Alignment4 {
+	var _u XUnionSize12Alignment4
+	_u.SetVariant(variant)
+	return _u
+}
+
+type I_xUnionSize36Alignment4Tag uint32
+
+const (
+	XUnionSize36Alignment4_unknownData = 0         // 0x00000000
+	XUnionSize36Alignment4Variant      = 338186484 // 0x142850f4
+)
+
+type XUnionSize36Alignment4 struct {
+	I_xUnionSize36Alignment4Tag `fidl:"x,24,8" fidl_size_v1_no_ee:"24" fidl_alignment_v1_no_ee:"8"`
+	I_unknownData               []byte
+	Variant                     [32]uint8 `fidl:"338186484" fidl2:"338186484"`
+}
+
+func (_m *XUnionSize36Alignment4) Which() I_xUnionSize36Alignment4Tag {
+	switch _m.I_xUnionSize36Alignment4Tag {
+	case 338186484:
+		return XUnionSize36Alignment4Variant
+	default:
+		return XUnionSize36Alignment4_unknownData
+	}
+}
+
+func (_m *XUnionSize36Alignment4) Ordinal() uint32 {
+	return uint32(_m.I_xUnionSize36Alignment4Tag)
+}
+
+func (_m *XUnionSize36Alignment4) SetVariant(variant [32]uint8) {
+	_m.I_xUnionSize36Alignment4Tag = XUnionSize36Alignment4Variant
+	_m.Variant = variant
+}
+
+func XUnionSize36Alignment4WithVariant(variant [32]uint8) XUnionSize36Alignment4 {
+	var _u XUnionSize36Alignment4
+	_u.SetVariant(variant)
 	return _u
 }
 

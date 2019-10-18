@@ -945,6 +945,66 @@ var unionXUnionMigrationTestCases = []unionXUnionMigrationTestCase{
 			},
 		},
 	},
+	{
+		name: "SandwichUnionSize8Alignment4",
+		xunionInput: &SandwichXUnionSize8Alignment4{
+			Union: XUnionSize8Alignment4WithVariant(1),
+		},
+		unionInput: &SandwichUnionSize8Alignment4{
+			Union: UnionSize8Alignment4WithVariant(1),
+		},
+		ordinalSubstitutions: []ordinalSubstitution{
+			{
+				position:     8,
+				unionOrdinal: 407785263,
+			},
+		},
+	},
+	{
+		name: "SandwichUnionSize12Alignment4",
+		xunionInput: &SandwichXUnionSize12Alignment4{
+			Union: XUnionSize12Alignment4WithVariant([6]uint8{1, 2, 3}),
+		},
+		unionInput: &SandwichUnionSize12Alignment4{
+			Union: UnionSize12Alignment4WithVariant([6]uint8{1, 2, 3}),
+		},
+		ordinalSubstitutions: []ordinalSubstitution{
+			{
+				position:     8,
+				unionOrdinal: 282085619,
+			},
+		},
+	},
+	{
+		name: "SandwichUnionSize16Alignment8",
+		xunionInput: &SandwichXUnionSize16Alignment8{
+			Union: XUnionSize24Alignment8WithVariant(StructSize16Alignment8{F1: 1, F2: 2}),
+		},
+		unionInput: &SandwichUnionSize16Alignment8{
+			Union: UnionSize24Alignment8WithVariant(StructSize16Alignment8{F1: 1, F2: 2}),
+		},
+		ordinalSubstitutions: []ordinalSubstitution{
+			{
+				position:     8,
+				unionOrdinal: 661802501,
+			},
+		},
+	},
+	{
+		name: "SandwichUnionSize36Alignment4",
+		xunionInput: &SandwichXUnionSize36Alignment4{
+			Union: XUnionSize36Alignment4WithVariant([32]uint8{1, 2, 3}),
+		},
+		unionInput: &SandwichUnionSize36Alignment4{
+			Union: UnionSize36Alignment4WithVariant([32]uint8{1, 2, 3}),
+		},
+		ordinalSubstitutions: []ordinalSubstitution{
+			{
+				position:     8,
+				unionOrdinal: 2059039987,
+			},
+		},
+	},
 }
 
 func TestMarshalUnionAsXUnion(t *testing.T) {
