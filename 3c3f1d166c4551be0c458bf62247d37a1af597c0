@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "c582e906_0dcf4d04",
+        "filename": "src/syscall/zx/fidl/encoding_new.go",
+        "patchSetId": 8
+      },
+      "lineNbr": 285,
+      "author": {
+        "id": 5100
+      },
+      "writtenOn": "2019-10-18T17:06:45Z",
+      "side": 1,
+      "message": "This may be true, but I would prefer to match the JSON output to keep things simpler and have a separate size and alignment for each",
+      "parentUuid": "078c948d_88a6ff44",
+      "revId": "3c3f1d166c4551be0c458bf62247d37a1af597c0",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "2ed8b072_fc6eacf8",
         "filename": "src/syscall/zx/fidl/fidl_test/encoding_new_test.go",
         "patchSetId": 8
@@ -36,6 +54,24 @@
     },
     {
       "key": {
+        "uuid": "c9bbe7ef_71d543c9",
+        "filename": "src/syscall/zx/fidl/fidl_test/encoding_new_test.go",
+        "patchSetId": 8
+      },
+      "lineNbr": 929,
+      "author": {
+        "id": 5100
+      },
+      "writtenOn": "2019-10-18T17:06:45Z",
+      "side": 1,
+      "message": "These already exist in a checked in file next to the fidl file and are easy to find through CTRL-F. I updated the comment to be clearer where I got this information.",
+      "parentUuid": "2ed8b072_fc6eacf8",
+      "revId": "3c3f1d166c4551be0c458bf62247d37a1af597c0",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "f081ee1d_d5fb07ba",
         "filename": "src/syscall/zx/fidl/fidl_test/encoding_new_test.go",
         "patchSetId": 8
@@ -47,6 +83,24 @@
       "writtenOn": "2019-10-18T09:23:02Z",
       "side": 1,
       "message": "head is very dizzy after reading this 8)",
+      "revId": "3c3f1d166c4551be0c458bf62247d37a1af597c0",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "fd78d59e_2547679c",
+        "filename": "src/syscall/zx/fidl/fidl_test/encoding_new_test.go",
+        "patchSetId": 8
+      },
+      "lineNbr": 1019,
+      "author": {
+        "id": 5100
+      },
+      "writtenOn": "2019-10-18T17:06:45Z",
+      "side": 1,
+      "message": "Felix is working on simplifying this by allowing us to specify ordinals explictly and not have to overwrite parts of the objects.",
+      "parentUuid": "f081ee1d_d5fb07ba",
       "revId": "3c3f1d166c4551be0c458bf62247d37a1af597c0",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
       "unresolved": false
