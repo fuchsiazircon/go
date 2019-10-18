@@ -884,7 +884,7 @@ func TestUnmarshalXunionIntoUnion(t *testing.T) {
 	}
 	// Set the ordinal value to the value in XUnion1AsUnionStruct, since it is
 	// a different type.
-	// This value comes from the generated JSON for test.test.fidl.
+	// This value comes from bindingstest/impl.go
 	const bodyStart = 16
 	respb[bodyStart+0] = 0x24
 	respb[bodyStart+1] = 0x94
@@ -924,7 +924,7 @@ func TestUnmarshalXUnionInsideXUnionIntoUnionInsideUnion(t *testing.T) {
 		t.Fatalf("error unmarshaling: %v\n", err)
 	}
 	// Set the ordinal values since they come from a different type.
-	// These ordinals come from the generated json/go types.
+	// This value comes from bindingstest/impl.go
 	const outerUnionStart = 16
 	respb[outerUnionStart+0] = 0xd0
 	respb[outerUnionStart+1] = 0xe8
@@ -974,7 +974,7 @@ func TestMarshalUnionIntoXUnion(t *testing.T) {
 	}
 	// Set the ordinal value to the value in XUnion1AsUnionStruct, since it is
 	// a different type.
-	// This value comes from the generated JSON for test.test.fidl.
+	// This value comes from bindingstest/impl.go
 	xunionRespb[0] = 0x24
 	xunionRespb[1] = 0x94
 	xunionRespb[2] = 0x6a
@@ -1005,6 +1005,7 @@ func TestMarshalUnionInsideUnionIntoXUnionInsideXUnion(t *testing.T) {
 	}
 	// The ordinals of the union and equivalent xunion differ.
 	// Set the inner and outer ordinals on the xunion object.
+	// These values comes from bindingstest/impl.go
 	xunionRespb[0] = 0xd0
 	xunionRespb[1] = 0xe8
 	xunionRespb[2] = 0x4d
