@@ -194,6 +194,15 @@ func racewriterange(addr, size uintptr)
 func msanread(addr, size uintptr)
 func msanwrite(addr, size uintptr)
 
+func libfuzzertracecmp1(uint8, uint8)
+func libfuzzertracecmp2(uint16, uint16)
+func libfuzzertracecmp4(uint32, uint32)
+func libfuzzertracecmp8(uint64, uint64)
+func libfuzzertraceconstcmp1(uint8, uint8)
+func libfuzzertraceconstcmp2(uint16, uint16)
+func libfuzzertraceconstcmp4(uint32, uint32)
+func libfuzzertraceconstcmp8(uint64, uint64)
+
 // architecture variants
 var x86HasPOPCNT bool
 var x86HasSSE41 bool
