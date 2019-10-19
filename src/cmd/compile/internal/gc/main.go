@@ -42,6 +42,7 @@ var (
 	Debug_closure      int
 	Debug_compilelater int
 	debug_dclstack     int
+	Debug_libfuzzer    int
 	Debug_panic        int
 	Debug_slice        int
 	Debug_vlog         bool
@@ -69,6 +70,7 @@ var debugtab = []struct {
 	{"disablenil", "disable nil checks", &disable_checknil},
 	{"dclstack", "run internal dclstack check", &debug_dclstack},
 	{"gcprog", "print dump of GC programs", &Debug_gcprog},
+	{"libfuzzer", "coverage instrumentation for libfuzzer", &Debug_libfuzzer},
 	{"nil", "print information about nil checks", &Debug_checknil},
 	{"panic", "do not hide any compiler panic", &Debug_panic},
 	{"slice", "print information about slice compilation", &Debug_slice},
@@ -416,6 +418,11 @@ func Main(archInit func(*Arch)) {
 			}
 			log.Fatalf("unknown debug key -d %s\n", name)
 		}
+	}
+
+	if compiling_runtime {
+		// Fuzzing the runtime isn't interesting.
+		Debug_libfuzzer = 0
 	}
 
 	// set via a -d flag

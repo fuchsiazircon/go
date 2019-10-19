@@ -144,13 +144,21 @@ var runtimeDecls = [...]struct {
 	{"racewriterange", funcTag, 113},
 	{"msanread", funcTag, 113},
 	{"msanwrite", funcTag, 113},
+	{"libfuzzertracecmp1", funcTag, 115},
+	{"libfuzzertracecmp2", funcTag, 117},
+	{"libfuzzertracecmp4", funcTag, 118},
+	{"libfuzzertracecmp8", funcTag, 119},
+	{"libfuzzertraceconstcmp1", funcTag, 115},
+	{"libfuzzertraceconstcmp2", funcTag, 117},
+	{"libfuzzertraceconstcmp4", funcTag, 118},
+	{"libfuzzertraceconstcmp8", funcTag, 119},
 	{"x86HasPOPCNT", varTag, 11},
 	{"x86HasSSE41", varTag, 11},
 	{"arm64HasATOMICS", varTag, 11},
 }
 
 func runtimeTypes() []*types.Type {
-	var typs [114]*types.Type
+	var typs [120]*types.Type
 	typs[0] = types.Bytetype
 	typs[1] = types.NewPtr(typs[0])
 	typs[2] = types.Types[TANY]
@@ -265,5 +273,11 @@ func runtimeTypes() []*types.Type {
 	typs[111] = functype(nil, []*Node{anonfield(typs[19]), anonfield(typs[19])}, []*Node{anonfield(typs[19])})
 	typs[112] = functype(nil, []*Node{anonfield(typs[47])}, nil)
 	typs[113] = functype(nil, []*Node{anonfield(typs[47]), anonfield(typs[47])}, nil)
+	typs[114] = types.Types[TUINT8]
+	typs[115] = functype(nil, []*Node{anonfield(typs[114]), anonfield(typs[114])}, nil)
+	typs[116] = types.Types[TUINT16]
+	typs[117] = functype(nil, []*Node{anonfield(typs[116]), anonfield(typs[116])}, nil)
+	typs[118] = functype(nil, []*Node{anonfield(typs[61]), anonfield(typs[61])}, nil)
+	typs[119] = functype(nil, []*Node{anonfield(typs[17]), anonfield(typs[17])}, nil)
 	return typs[:]
 }
