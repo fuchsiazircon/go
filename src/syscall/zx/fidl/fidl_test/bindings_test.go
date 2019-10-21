@@ -199,16 +199,6 @@ func TestUnionPrimitiveFieldFactory(t *testing.T) {
 	}
 }
 
-func TestUnionOptionalFieldFactory(t *testing.T) {
-	union := Union1WithC(nil)
-	if union.Which() != Union1C {
-		t.Error("expected union with tag Union1C")
-	}
-	if union.C != nil {
-		t.Error("union has incorrect value")
-	}
-}
-
 func TestXUnionStructFieldFactory(t *testing.T) {
 	b := TestSimple{X: 13}
 	xunion := XUnion1WithB(b)

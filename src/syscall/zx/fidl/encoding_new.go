@@ -151,6 +151,7 @@ func UnmarshalWithContext(ctx MarshalerContext, data []byte, handles []zx.Handle
 const tagKey = "fidl"
 const tagSizeV1NoEE = "fidl_size_v1_no_ee"
 const tagAlignmentV1NoEE = "fidl_alignment_v1_no_ee"
+const tagOffsetV1NoEE = "fidl_offset_v1_no_ee"
 
 type tagKind int
 
@@ -186,12 +187,13 @@ func createMarshaler(typ reflect.Type) (Marshaler, error) {
 	tagField := typ.Field(0)
 	marshalerKind, marshalerBounds := readTag(tagField)
 	var (
-		kind         = marshalerKind
-		sizeOld      = marshalerBounds[0]
-		alignmentOld = marshalerBounds[1]
-		fields       []mField
-		ordinals     []int
-		offsets      []int
+		kind          = marshalerKind
+		sizeOld       = marshalerBounds[0]
+		alignmentOld  = marshalerBounds[1]
+		fields        []mField
+		ordinals      []int
+		offsetsOld    []int
+		offsetsV1NoEE []int
 	)
 	// field 1 and up are the actual data fields
 	// - structs, unions, and xunions have fields one after the other;
@@ -201,8 +203,13 @@ func createMarshaler(typ reflect.Type) (Marshaler, error) {
 		_, fieldBounds := readTag(field)
 		switch kind {
 		case structTag:
-			offset, actualBounds := fieldBounds.pop()
-			offsets = append(offsets, offset)
+			offsetOld, actualBounds := fieldBounds.pop()
+			offsetsOld = append(offsetsOld, offsetOld)
+			offsetV1NoEE, err := readOffsetV1NoEE(field)
+			if err != nil {
+				return nil, err
+			}
+			offsetsV1NoEE = append(offsetsV1NoEE, offsetV1NoEE)
 			fieldBounds = actualBounds
 		case unionTag, xunionTag, strictXunionTag, tableTag:
 			ordinal, actualBounds := fieldBounds.pop()
@@ -241,8 +248,9 @@ func createMarshaler(typ reflect.Type) (Marshaler, error) {
 		var structFields []mFieldWithOffset
 		for i := 0; i < len(fields); i++ {
 			structFields = append(structFields, mFieldWithOffset{
-				mField: fields[i],
-				offset: offsets[i],
+				mField:       fields[i],
+				offsetOld:    offsetsOld[i],
+				offsetV1NoEE: offsetsV1NoEE[i],
 			})
 		}
 		return mStruct{
@@ -335,6 +343,18 @@ func readTag(field reflect.StructField) (tagKind, bounds) {
 	default:
 		return boundsTag, toBounds(elems)
 	}
+}
+
+func readOffsetV1NoEE(field reflect.StructField) (int, error) {
+	val, ok := field.Tag.Lookup(tagOffsetV1NoEE)
+	if !ok {
+		return 0, errors.New(tagOffsetV1NoEE + " not found on field " + field.Name)
+	}
+	offset, err := strconv.ParseInt(val, 0, 64)
+	if err != nil {
+		return 0, err
+	}
+	return int(offset), nil
 }
 
 func toBounds(elems []string) bounds {
@@ -506,7 +526,22 @@ type mField struct {
 
 type mFieldWithOffset struct {
 	mField
-	offset int
+	offsetOld    int
+	offsetV1NoEE int
+}
+
+func (m mFieldWithOffset) getMarshalOffset(ctx MarshalerContext) int {
+	if ctx.EncodeUnionsAsXUnionBytes {
+		return m.offsetV1NoEE
+	}
+	return m.offsetOld
+}
+
+func (m mFieldWithOffset) getUnmarshalOffset(ctx MarshalerContext) int {
+	if ctx.DecodeUnionsFromXUnionBytes {
+		return m.offsetV1NoEE
+	}
+	return m.offsetOld
 }
 
 type mStruct struct {
@@ -546,7 +581,7 @@ func (m mStruct) getUnmarshalAlignment(ctx MarshalerContext) int {
 func (m mStruct) marshal(ctx MarshalerContext, v reflect.Value, out *encoder) error {
 	structStart := align(out.head, m.getMarshalAlignment(ctx))
 	for _, field := range m.fields {
-		out.head = structStart + field.offset
+		out.head = structStart + field.getMarshalOffset(ctx)
 		if err := field.Marshaler.marshal(ctx, v.Field(field.index), out); err != nil {
 			return err
 		}
@@ -558,7 +593,7 @@ func (m mStruct) marshal(ctx MarshalerContext, v reflect.Value, out *encoder) er
 func (m mStruct) unmarshal(ctx MarshalerContext, in *decoder, v reflect.Value) error {
 	structStart := align(in.head, m.getUnmarshalAlignment(ctx))
 	for _, field := range m.fields {
-		in.head = structStart + field.offset
+		in.head = structStart + field.getUnmarshalOffset(ctx)
 		if err := field.Marshaler.unmarshal(ctx, in, v.Field(field.index)); err != nil {
 			return err
 		}
