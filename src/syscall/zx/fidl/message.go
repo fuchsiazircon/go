@@ -35,10 +35,10 @@ var messageHandlesPool = sync.Pool{
 // MessageHeader represents a transactional message header.
 type MessageHeader struct {
 	_       struct{} `fidl:"s,16,8" fidl_size_v1_no_ee:"16" fidl_alignment_v1_no_ee:"8"`
-	Txid    uint32   `fidl:"0"`
-	Flags   [3]uint8 `fidl:"4"`
-	Magic   uint8    `fidl:"7"`
-	Ordinal uint64   `fidl:"8"`
+	Txid    uint32   `fidl:"0" fidl_offset_v1_no_ee:"0"`
+	Flags   [3]uint8 `fidl:"4" fidl_offset_v1_no_ee:"4"`
+	Magic   uint8    `fidl:"7" fidl_offset_v1_no_ee:"7"`
+	Ordinal uint64   `fidl:"8" fidl_offset_v1_no_ee:"8"`
 }
 
 var mMessageHeader = MustCreateMarshaler(MessageHeader{})
