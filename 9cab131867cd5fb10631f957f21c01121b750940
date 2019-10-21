@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "3329565f_35ad1a3d",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 23851
+      },
+      "writtenOn": "2019-10-21T22:32:37Z",
+      "side": 1,
+      "message": "Can you add a comment saying \"Do not submit until \u003chttps://fuchsia-review.googlesource.com/c/fuchsia/+/331849\u003e is submitted\"? (Since I\u0027m guessing that\u0027s the intention :)",
+      "revId": "9cab131867cd5fb10631f957f21c01121b750940",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "46076b32_7044596b",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 8,
+      "author": {
+        "id": 23851
+      },
+      "writtenOn": "2019-10-21T22:32:37Z",
+      "side": 1,
+      "message": "Bug: 37331",
+      "revId": "9cab131867cd5fb10631f957f21c01121b750940",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    }
+  ]
+}
