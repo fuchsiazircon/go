@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "859241f6_eff394ba",
+        "filename": "src/syscall/zx/fidl/fidl_test/encoding_new_test.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 884,
+      "author": {
+        "id": 45797
+      },
+      "writtenOn": "2019-10-21T19:09:18Z",
+      "side": 1,
+      "message": "error marshaling?",
+      "revId": "49c81751ad63ae830af1b8f841d51e29653b6b42",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6ff3d9ec_d6af23ef",
+        "filename": "src/syscall/zx/fidl/fidl_test/encoding_new_test.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 897,
+      "author": {
+        "id": 45797
+      },
+      "writtenOn": "2019-10-21T19:09:18Z",
+      "side": 1,
+      "message": "error unmarshaling?",
+      "revId": "49c81751ad63ae830af1b8f841d51e29653b6b42",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    }
+  ]
+}
