@@ -789,8 +789,8 @@ func TestTableCompatibilityWithY(t *testing.T) {
 
 func TestFailureNullableTable(t *testing.T) {
 	type TestNullableTable struct {
-		_ struct{}     `fidl:"s,123,456" fidl2:"s,123,456"`
-		A *SimpleTable `fidl:"0"`
+		_ struct{}     `fidl:"s,123,456"`
+		A *SimpleTable `fidl:"0" fidl_offset_v1_no_ee:"0"`
 	}
 	_, err := CreateMarshaler(TestNullableTable{})
 	if err == nil {
