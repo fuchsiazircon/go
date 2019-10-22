@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "008b7144_f909b699",
+        "filename": "src/syscall/zx/fidl/bindingstest/test.test.fidl",
+        "patchSetId": 6
+      },
+      "lineNbr": 261,
+      "author": {
+        "id": 5345
+      },
+      "writtenOn": "2019-10-22T22:22:16Z",
+      "side": 1,
+      "message": "24?",
+      "range": {
+        "startLine": 261,
+        "startChar": 25,
+        "endLine": 261,
+        "endChar": 27
+      },
+      "revId": "52ca9994bfa48d317b26577932a12c977c5aff62",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    }
+  ]
+}
