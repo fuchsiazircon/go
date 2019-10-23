@@ -149,8 +149,8 @@ func UnmarshalWithContext(ctx MarshalerContext, data []byte, handles []zx.Handle
 }
 
 const tagKey = "fidl"
-const tagSizeV1NoEE = "fidl_size_v1_no_ee"
-const tagAlignmentV1NoEE = "fidl_alignment_v1_no_ee"
+const tagSizeV1 = "fidl_size_v1"
+const tagAlignmentV1 = "fidl_alignment_v1"
 
 type tagKind int
 
@@ -223,11 +223,11 @@ func createMarshaler(typ reflect.Type) (Marshaler, error) {
 		}
 	}
 
-	sizeV1NoEE, err := readIntTag(tagField, tagSizeV1NoEE)
+	sizeV1, err := readIntTag(tagField, tagSizeV1)
 	if err != nil {
 		return nil, errors.New("error creating marshaller for " + typ.String() + ": " + err.Error())
 	}
-	alignmentV1NoEE, err := readIntTag(tagField, tagAlignmentV1NoEE)
+	alignmentV1, err := readIntTag(tagField, tagAlignmentV1)
 	if err != nil {
 		return nil, errors.New("error creating marshaller for " + typ.String() + ": " + err.Error())
 	}
@@ -246,20 +246,20 @@ func createMarshaler(typ reflect.Type) (Marshaler, error) {
 			})
 		}
 		return mStruct{
-			fields:          structFields,
-			sizeOld:         sizeOld,
-			alignmentOld:    alignmentOld,
-			sizeV1NoEE:      sizeV1NoEE,
-			alignmentV1NoEE: alignmentV1NoEE,
+			fields:       structFields,
+			sizeOld:      sizeOld,
+			alignmentOld: alignmentOld,
+			sizeV1:       sizeV1,
+			alignmentV1:  alignmentV1,
 		}, nil
 	case unionTag:
 		return mUnion{
-			fields:          fields,
-			ordinals:        ordinals,
-			sizeOld:         sizeOld,
-			alignmentOld:    alignmentOld,
-			sizeV1NoEE:      sizeV1NoEE,
-			alignmentV1NoEE: alignmentV1NoEE,
+			fields:       fields,
+			ordinals:     ordinals,
+			sizeOld:      sizeOld,
+			alignmentOld: alignmentOld,
+			sizeV1:       sizeV1,
+			alignmentV1:  alignmentV1,
 		}, nil
 	case xunionTag, strictXunionTag:
 		strictness := strictness(kind == strictXunionTag)
@@ -269,21 +269,21 @@ func createMarshaler(typ reflect.Type) (Marshaler, error) {
 			ordinalToFields[ordinals[i]] = fields[i]
 		}
 		return mXUnion{
-			fields:          ordinalToFields,
-			sizeOld:         sizeOld,
-			alignmentOld:    alignmentOld,
-			sizeV1NoEE:      sizeV1NoEE,
-			alignmentV1NoEE: alignmentV1NoEE,
-			strictness:      strictness,
+			fields:       ordinalToFields,
+			sizeOld:      sizeOld,
+			alignmentOld: alignmentOld,
+			sizeV1:       sizeV1,
+			alignmentV1:  alignmentV1,
+			strictness:   strictness,
 		}, nil
 	case tableTag:
 		return mTable{
-			fields:          fields,
-			sizeOld:         sizeOld,
-			alignmentOld:    alignmentOld,
-			sizeV1NoEE:      sizeV1NoEE,
-			alignmentV1NoEE: alignmentV1NoEE,
-			ordinals:        ordinals,
+			fields:       fields,
+			sizeOld:      sizeOld,
+			alignmentOld: alignmentOld,
+			sizeV1:       sizeV1,
+			alignmentV1:  alignmentV1,
+			ordinals:     ordinals,
 		}, nil
 	default:
 		return nil, errors.New("missing kind marker on " + nicefmt(typ))
@@ -510,35 +510,35 @@ type mFieldWithOffset struct {
 }
 
 type mStruct struct {
-	fields                      []mFieldWithOffset
-	sizeOld, alignmentOld       int
-	sizeV1NoEE, alignmentV1NoEE int
+	fields                []mFieldWithOffset
+	sizeOld, alignmentOld int
+	sizeV1, alignmentV1   int
 }
 
 func (m mStruct) getMarshalSize(ctx MarshalerContext) int {
 	if ctx.EncodeUnionsAsXUnionBytes {
-		return m.sizeV1NoEE
+		return m.sizeV1
 	}
 	return m.sizeOld
 }
 
 func (m mStruct) getUnmarshalSize(ctx MarshalerContext) int {
 	if ctx.DecodeUnionsFromXUnionBytes {
-		return m.sizeV1NoEE
+		return m.sizeV1
 	}
 	return m.sizeOld
 }
 
 func (m mStruct) getMarshalAlignment(ctx MarshalerContext) int {
 	if ctx.EncodeUnionsAsXUnionBytes {
-		return m.alignmentV1NoEE
+		return m.alignmentV1
 	}
 	return m.alignmentOld
 }
 
 func (m mStruct) getUnmarshalAlignment(ctx MarshalerContext) int {
 	if ctx.DecodeUnionsFromXUnionBytes {
-		return m.alignmentV1NoEE
+		return m.alignmentV1
 	}
 	return m.alignmentOld
 }
@@ -594,36 +594,36 @@ func (_ mEmptyStruct) unmarshal(ctx MarshalerContext, in *decoder, v reflect.Val
 }
 
 type mUnion struct {
-	fields                      []mField
-	ordinals                    []int
-	sizeOld, alignmentOld       int
-	sizeV1NoEE, alignmentV1NoEE int
+	fields                []mField
+	ordinals              []int
+	sizeOld, alignmentOld int
+	sizeV1, alignmentV1   int
 }
 
 func (m mUnion) getMarshalSize(ctx MarshalerContext) int {
 	if ctx.EncodeUnionsAsXUnionBytes {
-		return m.sizeV1NoEE
+		return m.sizeV1
 	}
 	return m.sizeOld
 }
 
 func (m mUnion) getUnmarshalSize(ctx MarshalerContext) int {
 	if ctx.DecodeUnionsFromXUnionBytes {
-		return m.sizeV1NoEE
+		return m.sizeV1
 	}
 	return m.sizeOld
 }
 
 func (m mUnion) getMarshalAlignment(ctx MarshalerContext) int {
 	if ctx.EncodeUnionsAsXUnionBytes {
-		return m.alignmentV1NoEE
+		return m.alignmentV1
 	}
 	return m.alignmentOld
 }
 
 func (m mUnion) getUnmarshalAlignment(ctx MarshalerContext) int {
 	if ctx.DecodeUnionsFromXUnionBytes {
-		return m.alignmentV1NoEE
+		return m.alignmentV1
 	}
 	return m.alignmentOld
 }
@@ -682,11 +682,11 @@ func (m mUnion) unmarshal(ctx MarshalerContext, in *decoder, v reflect.Value) er
 		// Just use the xunion unmarshaler because the layout of union and xunion
 		// is the same in go.
 		xunion := mXUnion{
-			fields:          ordinalToFields,
-			unionToXunion:   true,
-			sizeV1NoEE:      m.sizeV1NoEE,
-			alignmentV1NoEE: m.alignmentV1NoEE,
-			strictness:      true,
+			fields:        ordinalToFields,
+			unionToXunion: true,
+			sizeV1:        m.sizeV1,
+			alignmentV1:   m.alignmentV1,
+			strictness:    true,
 		}
 		return xunion.unmarshal(ctx, in, v)
 	}
@@ -720,23 +720,23 @@ func (m mUnion) unmarshal(ctx MarshalerContext, in *decoder, v reflect.Value) er
 }
 
 type mXUnion struct {
-	fields                      map[int]mField
-	unionToXunion               bool
-	sizeOld, alignmentOld       int
-	sizeV1NoEE, alignmentV1NoEE int
+	fields                map[int]mField
+	unionToXunion         bool
+	sizeOld, alignmentOld int
+	sizeV1, alignmentV1   int
 	strictness
 }
 
 func (m mXUnion) getMarshalSize(ctx MarshalerContext) int {
 	if ctx.EncodeUnionsAsXUnionBytes {
-		return m.sizeV1NoEE
+		return m.sizeV1
 	}
 	return m.sizeOld
 }
 
 func (m mXUnion) getUnmarshalSize(ctx MarshalerContext) int {
 	if ctx.DecodeUnionsFromXUnionBytes {
-		return m.sizeV1NoEE
+		return m.sizeV1
 	}
 	return m.sizeOld
 }
@@ -884,22 +884,22 @@ func (m mOptXUnion) unmarshal(ctx MarshalerContext, in *decoder, v reflect.Value
 }
 
 type mTable struct {
-	fields                      []mField
-	ordinals                    []int
-	sizeOld, alignmentOld       int
-	sizeV1NoEE, alignmentV1NoEE int
+	fields                []mField
+	ordinals              []int
+	sizeOld, alignmentOld int
+	sizeV1, alignmentV1   int
 }
 
 func (m mTable) getMarshalSize(ctx MarshalerContext) int {
 	if ctx.EncodeUnionsAsXUnionBytes {
-		return m.sizeV1NoEE
+		return m.sizeV1
 	}
 	return m.sizeOld
 }
 
 func (m mTable) getUnmarshalSize(ctx MarshalerContext) int {
 	if ctx.DecodeUnionsFromXUnionBytes {
-		return m.sizeV1NoEE
+		return m.sizeV1
 	}
 	return m.sizeOld
 }
