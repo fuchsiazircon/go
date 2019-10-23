@@ -54,9 +54,9 @@ const (
 )
 
 type controlCloneRequest struct {
-	_      struct{}                       `fidl:"s,8,0" fidl_size_v1_no_ee:"8" fidl_alignment_v1_no_ee:"0"`
-	Flags  uint32                         `fidl:"0"`
-	Object fuchsiaio.NodeInterfaceRequest `fidl:"4,0" fidl2:"0"`
+	_      struct{}                       `fidl:"s,8,0" fidl_size_v1:"8" fidl_alignment_v1:"0" fidl_size_v1_no_ee:"8" fidl_alignment_v1_no_ee:"0"`
+	Flags  uint32                         `fidl:"0" fidl_offset_v1:"16" fidl_offset_v1_no_ee:"16"`
+	Object fuchsiaio.NodeInterfaceRequest `fidl:"4,0" fidl_offset_v1:"20" fidl_offset_v1_no_ee:"20"`
 }
 
 var _mcontrolCloneRequest = _bindings.CreateLazyMarshaler(controlCloneRequest{})
@@ -66,8 +66,8 @@ func (msg *controlCloneRequest) Marshaler() _bindings.Marshaler {
 }
 
 type controlCloseResponse struct {
-	_ struct{} `fidl:"s,8,0" fidl_size_v1_no_ee:"8" fidl_alignment_v1_no_ee:"0"`
-	S int32    `fidl:"0"`
+	_ struct{} `fidl:"s,8,0" fidl_size_v1:"8" fidl_alignment_v1:"0" fidl_size_v1_no_ee:"8" fidl_alignment_v1_no_ee:"0"`
+	S int32    `fidl:"0" fidl_offset_v1:"16" fidl_offset_v1_no_ee:"16"`
 }
 
 var _mcontrolCloseResponse = _bindings.CreateLazyMarshaler(controlCloseResponse{})
@@ -77,8 +77,8 @@ func (msg *controlCloseResponse) Marshaler() _bindings.Marshaler {
 }
 
 type controlDescribeResponse struct {
-	_    struct{}           `fidl:"s,32,0" fidl_size_v1_no_ee:"24" fidl_alignment_v1_no_ee:"0"`
-	Info fuchsiaio.NodeInfo `fidl:"0"`
+	_    struct{}           `fidl:"s,32,0" fidl_size_v1:"24" fidl_alignment_v1:"0" fidl_size_v1_no_ee:"24" fidl_alignment_v1_no_ee:"0"`
+	Info fuchsiaio.NodeInfo `fidl:"0" fidl_offset_v1:"16" fidl_offset_v1_no_ee:"16"`
 }
 
 var _mcontrolDescribeResponse = _bindings.CreateLazyMarshaler(controlDescribeResponse{})
@@ -88,9 +88,9 @@ func (msg *controlDescribeResponse) Marshaler() _bindings.Marshaler {
 }
 
 type controlOnOpenResponse struct {
-	_    struct{}            `fidl:"s,16,0" fidl_size_v1_no_ee:"16" fidl_alignment_v1_no_ee:"0"`
-	S    int32               `fidl:"0"`
-	Info *fuchsiaio.NodeInfo `fidl:"8"`
+	_    struct{}            `fidl:"s,16,0" fidl_size_v1:"16" fidl_alignment_v1:"0" fidl_size_v1_no_ee:"16" fidl_alignment_v1_no_ee:"0"`
+	S    int32               `fidl:"0" fidl_offset_v1:"16" fidl_offset_v1_no_ee:"16"`
+	Info *fuchsiaio.NodeInfo `fidl:"8" fidl_offset_v1:"24" fidl_offset_v1_no_ee:"24"`
 }
 
 var _mcontrolOnOpenResponse = _bindings.CreateLazyMarshaler(controlOnOpenResponse{})
@@ -100,8 +100,8 @@ func (msg *controlOnOpenResponse) Marshaler() _bindings.Marshaler {
 }
 
 type controlSyncResponse struct {
-	_ struct{} `fidl:"s,8,0" fidl_size_v1_no_ee:"8" fidl_alignment_v1_no_ee:"0"`
-	S int32    `fidl:"0"`
+	_ struct{} `fidl:"s,8,0" fidl_size_v1:"8" fidl_alignment_v1:"0" fidl_size_v1_no_ee:"8" fidl_alignment_v1_no_ee:"0"`
+	S int32    `fidl:"0" fidl_offset_v1:"16" fidl_offset_v1_no_ee:"16"`
 }
 
 var _mcontrolSyncResponse = _bindings.CreateLazyMarshaler(controlSyncResponse{})
@@ -111,9 +111,9 @@ func (msg *controlSyncResponse) Marshaler() _bindings.Marshaler {
 }
 
 type controlGetAttrResponse struct {
-	_          struct{}                 `fidl:"s,64,0" fidl_size_v1_no_ee:"64" fidl_alignment_v1_no_ee:"0"`
-	S          int32                    `fidl:"0"`
-	Attributes fuchsiaio.NodeAttributes `fidl:"8"`
+	_          struct{}                 `fidl:"s,64,0" fidl_size_v1:"64" fidl_alignment_v1:"0" fidl_size_v1_no_ee:"64" fidl_alignment_v1_no_ee:"0"`
+	S          int32                    `fidl:"0" fidl_offset_v1:"16" fidl_offset_v1_no_ee:"16"`
+	Attributes fuchsiaio.NodeAttributes `fidl:"8" fidl_offset_v1:"24" fidl_offset_v1_no_ee:"24"`
 }
 
 var _mcontrolGetAttrResponse = _bindings.CreateLazyMarshaler(controlGetAttrResponse{})
@@ -123,9 +123,9 @@ func (msg *controlGetAttrResponse) Marshaler() _bindings.Marshaler {
 }
 
 type controlSetAttrRequest struct {
-	_          struct{}                 `fidl:"s,64,0" fidl_size_v1_no_ee:"64" fidl_alignment_v1_no_ee:"0"`
-	Flags      uint32                   `fidl:"0"`
-	Attributes fuchsiaio.NodeAttributes `fidl:"8"`
+	_          struct{}                 `fidl:"s,64,0" fidl_size_v1:"64" fidl_alignment_v1:"0" fidl_size_v1_no_ee:"64" fidl_alignment_v1_no_ee:"0"`
+	Flags      uint32                   `fidl:"0" fidl_offset_v1:"16" fidl_offset_v1_no_ee:"16"`
+	Attributes fuchsiaio.NodeAttributes `fidl:"8" fidl_offset_v1:"24" fidl_offset_v1_no_ee:"24"`
 }
 
 var _mcontrolSetAttrRequest = _bindings.CreateLazyMarshaler(controlSetAttrRequest{})
@@ -135,8 +135,8 @@ func (msg *controlSetAttrRequest) Marshaler() _bindings.Marshaler {
 }
 
 type controlSetAttrResponse struct {
-	_ struct{} `fidl:"s,8,0" fidl_size_v1_no_ee:"8" fidl_alignment_v1_no_ee:"0"`
-	S int32    `fidl:"0"`
+	_ struct{} `fidl:"s,8,0" fidl_size_v1:"8" fidl_alignment_v1:"0" fidl_size_v1_no_ee:"8" fidl_alignment_v1_no_ee:"0"`
+	S int32    `fidl:"0" fidl_offset_v1:"16" fidl_offset_v1_no_ee:"16"`
 }
 
 var _mcontrolSetAttrResponse = _bindings.CreateLazyMarshaler(controlSetAttrResponse{})
@@ -146,9 +146,9 @@ func (msg *controlSetAttrResponse) Marshaler() _bindings.Marshaler {
 }
 
 type controlNodeGetFlagsResponse struct {
-	_     struct{} `fidl:"s,8,0" fidl_size_v1_no_ee:"8" fidl_alignment_v1_no_ee:"0"`
-	S     int32    `fidl:"0"`
-	Flags uint32   `fidl:"4"`
+	_     struct{} `fidl:"s,8,0" fidl_size_v1:"8" fidl_alignment_v1:"0" fidl_size_v1_no_ee:"8" fidl_alignment_v1_no_ee:"0"`
+	S     int32    `fidl:"0" fidl_offset_v1:"16" fidl_offset_v1_no_ee:"16"`
+	Flags uint32   `fidl:"4" fidl_offset_v1:"20" fidl_offset_v1_no_ee:"20"`
 }
 
 var _mcontrolNodeGetFlagsResponse = _bindings.CreateLazyMarshaler(controlNodeGetFlagsResponse{})
@@ -158,8 +158,8 @@ func (msg *controlNodeGetFlagsResponse) Marshaler() _bindings.Marshaler {
 }
 
 type controlNodeSetFlagsRequest struct {
-	_     struct{} `fidl:"s,8,0" fidl_size_v1_no_ee:"8" fidl_alignment_v1_no_ee:"0"`
-	Flags uint32   `fidl:"0"`
+	_     struct{} `fidl:"s,8,0" fidl_size_v1:"8" fidl_alignment_v1:"0" fidl_size_v1_no_ee:"8" fidl_alignment_v1_no_ee:"0"`
+	Flags uint32   `fidl:"0" fidl_offset_v1:"16" fidl_offset_v1_no_ee:"16"`
 }
 
 var _mcontrolNodeSetFlagsRequest = _bindings.CreateLazyMarshaler(controlNodeSetFlagsRequest{})
@@ -169,8 +169,8 @@ func (msg *controlNodeSetFlagsRequest) Marshaler() _bindings.Marshaler {
 }
 
 type controlNodeSetFlagsResponse struct {
-	_ struct{} `fidl:"s,8,0" fidl_size_v1_no_ee:"8" fidl_alignment_v1_no_ee:"0"`
-	S int32    `fidl:"0"`
+	_ struct{} `fidl:"s,8,0" fidl_size_v1:"8" fidl_alignment_v1:"0" fidl_size_v1_no_ee:"8" fidl_alignment_v1_no_ee:"0"`
+	S int32    `fidl:"0" fidl_offset_v1:"16" fidl_offset_v1_no_ee:"16"`
 }
 
 var _mcontrolNodeSetFlagsResponse = _bindings.CreateLazyMarshaler(controlNodeSetFlagsResponse{})
@@ -180,8 +180,8 @@ func (msg *controlNodeSetFlagsResponse) Marshaler() _bindings.Marshaler {
 }
 
 type controlBindRequest struct {
-	_    struct{} `fidl:"s,16,0" fidl_size_v1_no_ee:"16" fidl_alignment_v1_no_ee:"0"`
-	Addr []uint8  `fidl:"0,128" fidl2:"128"`
+	_    struct{} `fidl:"s,16,0" fidl_size_v1:"16" fidl_alignment_v1:"0" fidl_size_v1_no_ee:"16" fidl_alignment_v1_no_ee:"0"`
+	Addr []uint8  `fidl:"0,128" fidl_offset_v1:"16" fidl_offset_v1_no_ee:"16"`
 }
 
 var _mcontrolBindRequest = _bindings.CreateLazyMarshaler(controlBindRequest{})
@@ -191,8 +191,8 @@ func (msg *controlBindRequest) Marshaler() _bindings.Marshaler {
 }
 
 type controlBindResponse struct {
-	_    struct{} `fidl:"s,8,0" fidl_size_v1_no_ee:"8" fidl_alignment_v1_no_ee:"0"`
-	Code int16    `fidl:"0"`
+	_    struct{} `fidl:"s,8,0" fidl_size_v1:"8" fidl_alignment_v1:"0" fidl_size_v1_no_ee:"8" fidl_alignment_v1_no_ee:"0"`
+	Code int16    `fidl:"0" fidl_offset_v1:"16" fidl_offset_v1_no_ee:"16"`
 }
 
 var _mcontrolBindResponse = _bindings.CreateLazyMarshaler(controlBindResponse{})
@@ -202,8 +202,8 @@ func (msg *controlBindResponse) Marshaler() _bindings.Marshaler {
 }
 
 type controlConnectRequest struct {
-	_    struct{} `fidl:"s,16,0" fidl_size_v1_no_ee:"16" fidl_alignment_v1_no_ee:"0"`
-	Addr []uint8  `fidl:"0,128" fidl2:"128"`
+	_    struct{} `fidl:"s,16,0" fidl_size_v1:"16" fidl_alignment_v1:"0" fidl_size_v1_no_ee:"16" fidl_alignment_v1_no_ee:"0"`
+	Addr []uint8  `fidl:"0,128" fidl_offset_v1:"16" fidl_offset_v1_no_ee:"16"`
 }
 
 var _mcontrolConnectRequest = _bindings.CreateLazyMarshaler(controlConnectRequest{})
@@ -213,8 +213,8 @@ func (msg *controlConnectRequest) Marshaler() _bindings.Marshaler {
 }
 
 type controlConnectResponse struct {
-	_    struct{} `fidl:"s,8,0" fidl_size_v1_no_ee:"8" fidl_alignment_v1_no_ee:"0"`
-	Code int16    `fidl:"0"`
+	_    struct{} `fidl:"s,8,0" fidl_size_v1:"8" fidl_alignment_v1:"0" fidl_size_v1_no_ee:"8" fidl_alignment_v1_no_ee:"0"`
+	Code int16    `fidl:"0" fidl_offset_v1:"16" fidl_offset_v1_no_ee:"16"`
 }
 
 var _mcontrolConnectResponse = _bindings.CreateLazyMarshaler(controlConnectResponse{})
@@ -224,8 +224,8 @@ func (msg *controlConnectResponse) Marshaler() _bindings.Marshaler {
 }
 
 type controlListenRequest struct {
-	_       struct{} `fidl:"s,8,0" fidl_size_v1_no_ee:"8" fidl_alignment_v1_no_ee:"0"`
-	Backlog int16    `fidl:"0"`
+	_       struct{} `fidl:"s,8,0" fidl_size_v1:"8" fidl_alignment_v1:"0" fidl_size_v1_no_ee:"8" fidl_alignment_v1_no_ee:"0"`
+	Backlog int16    `fidl:"0" fidl_offset_v1:"16" fidl_offset_v1_no_ee:"16"`
 }
 
 var _mcontrolListenRequest = _bindings.CreateLazyMarshaler(controlListenRequest{})
@@ -235,8 +235,8 @@ func (msg *controlListenRequest) Marshaler() _bindings.Marshaler {
 }
 
 type controlListenResponse struct {
-	_    struct{} `fidl:"s,8,0" fidl_size_v1_no_ee:"8" fidl_alignment_v1_no_ee:"0"`
-	Code int16    `fidl:"0"`
+	_    struct{} `fidl:"s,8,0" fidl_size_v1:"8" fidl_alignment_v1:"0" fidl_size_v1_no_ee:"8" fidl_alignment_v1_no_ee:"0"`
+	Code int16    `fidl:"0" fidl_offset_v1:"16" fidl_offset_v1_no_ee:"16"`
 }
 
 var _mcontrolListenResponse = _bindings.CreateLazyMarshaler(controlListenResponse{})
@@ -246,8 +246,8 @@ func (msg *controlListenResponse) Marshaler() _bindings.Marshaler {
 }
 
 type controlAcceptRequest struct {
-	_     struct{} `fidl:"s,8,0" fidl_size_v1_no_ee:"8" fidl_alignment_v1_no_ee:"0"`
-	Flags int16    `fidl:"0"`
+	_     struct{} `fidl:"s,8,0" fidl_size_v1:"8" fidl_alignment_v1:"0" fidl_size_v1_no_ee:"8" fidl_alignment_v1_no_ee:"0"`
+	Flags int16    `fidl:"0" fidl_offset_v1:"16" fidl_offset_v1_no_ee:"16"`
 }
 
 var _mcontrolAcceptRequest = _bindings.CreateLazyMarshaler(controlAcceptRequest{})
@@ -257,9 +257,9 @@ func (msg *controlAcceptRequest) Marshaler() _bindings.Marshaler {
 }
 
 type controlAcceptResponse struct {
-	_    struct{}         `fidl:"s,8,0" fidl_size_v1_no_ee:"8" fidl_alignment_v1_no_ee:"0"`
-	Code int16            `fidl:"0"`
-	S    ControlInterface `fidl:"4"`
+	_    struct{}         `fidl:"s,8,0" fidl_size_v1:"8" fidl_alignment_v1:"0" fidl_size_v1_no_ee:"8" fidl_alignment_v1_no_ee:"0"`
+	Code int16            `fidl:"0" fidl_offset_v1:"16" fidl_offset_v1_no_ee:"16"`
+	S    ControlInterface `fidl:"4" fidl_offset_v1:"20" fidl_offset_v1_no_ee:"20"`
 }
 
 var _mcontrolAcceptResponse = _bindings.CreateLazyMarshaler(controlAcceptResponse{})
@@ -269,9 +269,9 @@ func (msg *controlAcceptResponse) Marshaler() _bindings.Marshaler {
 }
 
 type controlGetSockNameResponse struct {
-	_    struct{} `fidl:"s,24,0" fidl_size_v1_no_ee:"24" fidl_alignment_v1_no_ee:"0"`
-	Code int16    `fidl:"0"`
-	Addr []uint8  `fidl:"8,128" fidl2:"128"`
+	_    struct{} `fidl:"s,24,0" fidl_size_v1:"24" fidl_alignment_v1:"0" fidl_size_v1_no_ee:"24" fidl_alignment_v1_no_ee:"0"`
+	Code int16    `fidl:"0" fidl_offset_v1:"16" fidl_offset_v1_no_ee:"16"`
+	Addr []uint8  `fidl:"8,128" fidl_offset_v1:"24" fidl_offset_v1_no_ee:"24"`
 }
 
 var _mcontrolGetSockNameResponse = _bindings.CreateLazyMarshaler(controlGetSockNameResponse{})
@@ -281,9 +281,9 @@ func (msg *controlGetSockNameResponse) Marshaler() _bindings.Marshaler {
 }
 
 type controlGetPeerNameResponse struct {
-	_    struct{} `fidl:"s,24,0" fidl_size_v1_no_ee:"24" fidl_alignment_v1_no_ee:"0"`
-	Code int16    `fidl:"0"`
-	Addr []uint8  `fidl:"8,128" fidl2:"128"`
+	_    struct{} `fidl:"s,24,0" fidl_size_v1:"24" fidl_alignment_v1:"0" fidl_size_v1_no_ee:"24" fidl_alignment_v1_no_ee:"0"`
+	Code int16    `fidl:"0" fidl_offset_v1:"16" fidl_offset_v1_no_ee:"16"`
+	Addr []uint8  `fidl:"8,128" fidl_offset_v1:"24" fidl_offset_v1_no_ee:"24"`
 }
 
 var _mcontrolGetPeerNameResponse = _bindings.CreateLazyMarshaler(controlGetPeerNameResponse{})
@@ -293,10 +293,10 @@ func (msg *controlGetPeerNameResponse) Marshaler() _bindings.Marshaler {
 }
 
 type controlSetSockOptRequest struct {
-	_       struct{} `fidl:"s,24,0" fidl_size_v1_no_ee:"24" fidl_alignment_v1_no_ee:"0"`
-	Level   int16    `fidl:"0"`
-	Optname int16    `fidl:"2"`
-	Optval  []uint8  `fidl:"8,900" fidl2:"900"`
+	_       struct{} `fidl:"s,24,0" fidl_size_v1:"24" fidl_alignment_v1:"0" fidl_size_v1_no_ee:"24" fidl_alignment_v1_no_ee:"0"`
+	Level   int16    `fidl:"0" fidl_offset_v1:"16" fidl_offset_v1_no_ee:"16"`
+	Optname int16    `fidl:"2" fidl_offset_v1:"18" fidl_offset_v1_no_ee:"18"`
+	Optval  []uint8  `fidl:"8,900" fidl_offset_v1:"24" fidl_offset_v1_no_ee:"24"`
 }
 
 var _mcontrolSetSockOptRequest = _bindings.CreateLazyMarshaler(controlSetSockOptRequest{})
@@ -306,8 +306,8 @@ func (msg *controlSetSockOptRequest) Marshaler() _bindings.Marshaler {
 }
 
 type controlSetSockOptResponse struct {
-	_    struct{} `fidl:"s,8,0" fidl_size_v1_no_ee:"8" fidl_alignment_v1_no_ee:"0"`
-	Code int16    `fidl:"0"`
+	_    struct{} `fidl:"s,8,0" fidl_size_v1:"8" fidl_alignment_v1:"0" fidl_size_v1_no_ee:"8" fidl_alignment_v1_no_ee:"0"`
+	Code int16    `fidl:"0" fidl_offset_v1:"16" fidl_offset_v1_no_ee:"16"`
 }
 
 var _mcontrolSetSockOptResponse = _bindings.CreateLazyMarshaler(controlSetSockOptResponse{})
@@ -317,9 +317,9 @@ func (msg *controlSetSockOptResponse) Marshaler() _bindings.Marshaler {
 }
 
 type controlGetSockOptRequest struct {
-	_       struct{} `fidl:"s,8,0" fidl_size_v1_no_ee:"8" fidl_alignment_v1_no_ee:"0"`
-	Level   int16    `fidl:"0"`
-	Optname int16    `fidl:"2"`
+	_       struct{} `fidl:"s,8,0" fidl_size_v1:"8" fidl_alignment_v1:"0" fidl_size_v1_no_ee:"8" fidl_alignment_v1_no_ee:"0"`
+	Level   int16    `fidl:"0" fidl_offset_v1:"16" fidl_offset_v1_no_ee:"16"`
+	Optname int16    `fidl:"2" fidl_offset_v1:"18" fidl_offset_v1_no_ee:"18"`
 }
 
 var _mcontrolGetSockOptRequest = _bindings.CreateLazyMarshaler(controlGetSockOptRequest{})
@@ -329,9 +329,9 @@ func (msg *controlGetSockOptRequest) Marshaler() _bindings.Marshaler {
 }
 
 type controlGetSockOptResponse struct {
-	_      struct{} `fidl:"s,24,0" fidl_size_v1_no_ee:"24" fidl_alignment_v1_no_ee:"0"`
-	Code   int16    `fidl:"0"`
-	Optval []uint8  `fidl:"8,900" fidl2:"900"`
+	_      struct{} `fidl:"s,24,0" fidl_size_v1:"24" fidl_alignment_v1:"0" fidl_size_v1_no_ee:"24" fidl_alignment_v1_no_ee:"0"`
+	Code   int16    `fidl:"0" fidl_offset_v1:"16" fidl_offset_v1_no_ee:"16"`
+	Optval []uint8  `fidl:"8,900" fidl_offset_v1:"24" fidl_offset_v1_no_ee:"24"`
 }
 
 var _mcontrolGetSockOptResponse = _bindings.CreateLazyMarshaler(controlGetSockOptResponse{})
@@ -839,10 +839,10 @@ const (
 )
 
 type providerSocketRequest struct {
-	_        struct{} `fidl:"s,8,0" fidl_size_v1_no_ee:"8" fidl_alignment_v1_no_ee:"0"`
-	Domain   int16    `fidl:"0"`
-	Type     int16    `fidl:"2"`
-	Protocol int16    `fidl:"4"`
+	_        struct{} `fidl:"s,8,0" fidl_size_v1:"8" fidl_alignment_v1:"0" fidl_size_v1_no_ee:"8" fidl_alignment_v1_no_ee:"0"`
+	Domain   int16    `fidl:"0" fidl_offset_v1:"16" fidl_offset_v1_no_ee:"16"`
+	Type     int16    `fidl:"2" fidl_offset_v1:"18" fidl_offset_v1_no_ee:"18"`
+	Protocol int16    `fidl:"4" fidl_offset_v1:"20" fidl_offset_v1_no_ee:"20"`
 }
 
 var _mproviderSocketRequest = _bindings.CreateLazyMarshaler(providerSocketRequest{})
@@ -852,9 +852,9 @@ func (msg *providerSocketRequest) Marshaler() _bindings.Marshaler {
 }
 
 type providerSocketResponse struct {
-	_    struct{}         `fidl:"s,8,0" fidl_size_v1_no_ee:"8" fidl_alignment_v1_no_ee:"0"`
-	Code int16            `fidl:"0"`
-	S    ControlInterface `fidl:"4"`
+	_    struct{}         `fidl:"s,8,0" fidl_size_v1:"8" fidl_alignment_v1:"0" fidl_size_v1_no_ee:"8" fidl_alignment_v1_no_ee:"0"`
+	Code int16            `fidl:"0" fidl_offset_v1:"16" fidl_offset_v1_no_ee:"16"`
+	S    ControlInterface `fidl:"4" fidl_offset_v1:"20" fidl_offset_v1_no_ee:"20"`
 }
 
 var _mproviderSocketResponse = _bindings.CreateLazyMarshaler(providerSocketResponse{})
