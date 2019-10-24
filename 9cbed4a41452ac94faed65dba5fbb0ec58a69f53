@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "a4fcb46f_8e9a9176",
+        "filename": "src/syscall/zx/fidl/fidl_test/conformance_test.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 51,
+      "author": {
+        "id": 45797
+      },
+      "writtenOn": "2019-10-24T05:53:40Z",
+      "side": 1,
+      "message": "See my response on the other comment.",
+      "parentUuid": "bd740cae_3f37fdfa",
+      "range": {
+        "startLine": 51,
+        "startChar": 15,
+        "endLine": 51,
+        "endChar": 21
+      },
+      "revId": "9cbed4a41452ac94faed65dba5fbb0ec58a69f53",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "8ba75a6e_3a19fc00",
         "filename": "src/syscall/zx/fidl/fidl_test/testutil_test.go",
         "patchSetId": 2
@@ -54,6 +78,24 @@
       "side": 1,
       "message": "I originally pictured this being separate functions for each wire format e.g. encodeV1() and just generating a separate list of tests which is similar to your suggestion with the distinction of switch vs separate function",
       "parentUuid": "8ba75a6e_3a19fc00",
+      "revId": "9cbed4a41452ac94faed65dba5fbb0ec58a69f53",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ce7941f5_f1046837",
+        "filename": "src/syscall/zx/fidl/fidl_test/testutil_test.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 33,
+      "author": {
+        "id": 45797
+      },
+      "writtenOn": "2019-10-24T05:53:40Z",
+      "side": 1,
+      "message": "Sure Andre, I can make it a separate function with a switch.\n\nUsing an enum (iota constants) is pretty difficult here. The templates in GIDL\u0027s golang.go would need to assume the existence of same-named constants here in testutil_test.go. Which I guess isn\u0027t that bad given that it already does so for the structs encodeSuccessCase etc. But since the wire format enum in test_case.go is just a set of constants, I would have to define another string conversion function that returns \"OldWireFormat\" instead of \"old\". And that looks like it matches the test_case.go constant, but it\u0027s actually matching the testutil_test.go constant in a different repo. I think just using a string is less confusing :)",
+      "parentUuid": "de4a6ca0_aeda5177",
       "revId": "9cbed4a41452ac94faed65dba5fbb0ec58a69f53",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
       "unresolved": true
