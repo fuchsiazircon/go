@@ -22,6 +22,30 @@
       "revId": "bc2b843682d13e0bf632456e8bd311c5860fcffb",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "df05cccd_88ad74bd",
+        "filename": "src/syscall/syscall_fuchsia.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 480,
+      "author": {
+        "id": 31447
+      },
+      "writtenOn": "2019-10-24T22:38:30Z",
+      "side": 1,
+      "message": "d\u0027oh! I shall re-take Discrete Maths 101\nthanks for catching",
+      "parentUuid": "9d6eee18_9afc5bf6",
+      "range": {
+        "startLine": 480,
+        "startChar": 57,
+        "endLine": 480,
+        "endChar": 63
+      },
+      "revId": "bc2b843682d13e0bf632456e8bd311c5860fcffb",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
     }
   ]
 }
