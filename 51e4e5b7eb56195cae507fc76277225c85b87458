@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "cf08fcfa_02aba1bf",
+        "filename": "src/syscall/syscall_fuchsia.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 479,
+      "author": {
+        "id": 31447
+      },
+      "writtenOn": "2019-10-24T21:31:11Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3a1daf6a_902e399b",
+      "range": {
+        "startLine": 479,
+        "startChar": 43,
+        "endLine": 479,
+        "endChar": 52
+      },
+      "revId": "51e4e5b7eb56195cae507fc76277225c85b87458",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "78345cb9_7d743a40",
         "filename": "src/syscall/syscall_fuchsia.go",
         "patchSetId": 1
@@ -45,6 +69,30 @@
       "revId": "51e4e5b7eb56195cae507fc76277225c85b87458",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a16fa9ac_a53d4330",
+        "filename": "src/syscall/syscall_fuchsia.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 480,
+      "author": {
+        "id": 31447
+      },
+      "writtenOn": "2019-10-24T21:31:11Z",
+      "side": 1,
+      "message": "Changed to\n\n    if flags\u0026FsFlagDirectory \u003d\u003d 0 \u0026\u0026 flags\u0026(FsRightWritable|flags\u0026FsFlagCreate) !\u003d 0 {\n\nsince\n\n    flags\u0026(^FsFlagDirectory|blablabla)\n\nwill only be equal to 0 when flags is exactly FsFlagDirectory",
+      "parentUuid": "78345cb9_7d743a40",
+      "range": {
+        "startLine": 480,
+        "startChar": 36,
+        "endLine": 480,
+        "endChar": 57
+      },
+      "revId": "51e4e5b7eb56195cae507fc76277225c85b87458",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
     },
     {
       "key": {
@@ -71,6 +119,30 @@
     },
     {
       "key": {
+        "uuid": "30f54727_658be4b0",
+        "filename": "src/syscall/syscall_fuchsia.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 498,
+      "author": {
+        "id": 31447
+      },
+      "writtenOn": "2019-10-24T21:31:11Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "eb5a9690_1da07143",
+      "range": {
+        "startLine": 498,
+        "startChar": 37,
+        "endLine": 498,
+        "endChar": 50
+      },
+      "revId": "51e4e5b7eb56195cae507fc76277225c85b87458",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "0d841929_aaefc86c",
         "filename": "src/syscall/syscall_fuchsia.go",
         "patchSetId": 1
@@ -91,6 +163,30 @@
       "revId": "51e4e5b7eb56195cae507fc76277225c85b87458",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "333d240d_9b6bf6c2",
+        "filename": "src/syscall/syscall_fuchsia.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 500,
+      "author": {
+        "id": 31447
+      },
+      "writtenOn": "2019-10-24T21:31:11Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "0d841929_aaefc86c",
+      "range": {
+        "startLine": 499,
+        "startChar": 3,
+        "endLine": 500,
+        "endChar": 13
+      },
+      "revId": "51e4e5b7eb56195cae507fc76277225c85b87458",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
     }
   ]
 }
