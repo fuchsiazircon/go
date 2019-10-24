@@ -678,7 +678,8 @@ func TestAllManualSuccessCases(t *testing.T) {
 	var ipAddressConfig IpAddressConfig
 	ipAddressConfig.SetDhcp(true)
 	successCase{
-		name: "add-ethernet-device-request",
+		name:       "add-ethernet-device-request",
+		wireFormat: "old",
 		input: &TestAddEthernetDeviceRequest{
 			TopologicalPath: "@/dev/sys/pci/00:03.0/e1000/ethernet",
 			Config: InterfaceConfig{
@@ -710,7 +711,8 @@ func TestAllManualSuccessCases(t *testing.T) {
 	}.check(t)
 
 	successCase{
-		name: "package-resolver-resolve-request",
+		name:       "package-resolver-resolve-request",
+		wireFormat: "old",
 		input: &TestPackageResolverResolveRequest{
 			PackageUrl: "a",
 			Selectors:  []string{"a"},
