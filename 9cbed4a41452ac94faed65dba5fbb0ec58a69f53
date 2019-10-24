@@ -99,6 +99,24 @@
       "revId": "9cbed4a41452ac94faed65dba5fbb0ec58a69f53",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "613b961c_4e31fc42",
+        "filename": "src/syscall/zx/fidl/fidl_test/testutil_test.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 33,
+      "author": {
+        "id": 31168
+      },
+      "writtenOn": "2019-10-24T07:17:07Z",
+      "side": 1,
+      "message": "If I were to summarize the issue at hand, we\u0027re discussing how best to map the GIDL level concept of wire format [1] with how individual implementations (here Go) manifest this wire format. Like other such mapping, this belongs in the Go backend of GIDL, it is concerned with doing the translation.\n\nThis leads me to support Benj\u0027s approach: generate multiple named tests, and in those tests concert the GIDL wire format concept to its embodiment in Go, i.e. MarshalerContext with a bool set to true or false.\n\n\n[1] https://fuchsia-review.googlesource.com/c/fuchsia/+/333008/3/tools/fidl/gidl/ir/test_case.go#55",
+      "parentUuid": "ce7941f5_f1046837",
+      "revId": "9cbed4a41452ac94faed65dba5fbb0ec58a69f53",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
     }
   ]
 }
