@@ -117,6 +117,24 @@
       "revId": "9cbed4a41452ac94faed65dba5fbb0ec58a69f53",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0890dde9_d97b9199",
+        "filename": "src/syscall/zx/fidl/fidl_test/testutil_test.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 33,
+      "author": {
+        "id": 45797
+      },
+      "writtenOn": "2019-10-24T16:47:44Z",
+      "side": 1,
+      "message": "I agree with your summary.\n\nI think we\u0027re interpreting Benj\u0027s approach differently. I thought he meant having separate lists of tests like EncodeSuccessOld and EncodeSuccessV1 (so 8 lists total instead of 4), and similarly multiple structs like encodeSuccessCaseOld/decodeSuccessCaseV1, and in their .check() methods calling encodeOld/encodeV1 appropriately. Whereas you are suggesting eliminating the old/v1 concept from this file and instead having the GIDL Go backend pass the MarshalerContext?\n\nIf I\u0027ve interpreted you correctly, that sounds fine to me. My only concern is this won\u0027t work so neatly for the other backends -- e.g. with Rust we\u0027re going to mutate a global variable to control whether unions are encoded as xunions (Ian wanted it this way for the compatibility tests), so the Rust GIDL backend would have to pass down some flag. Are you more concerned with the naming -- i.e. if a Rust backend translated the WireFormat enum to an EncodeUnionsAsXunions flag, would you consider that separating the concerns?",
+      "parentUuid": "613b961c_4e31fc42",
+      "revId": "9cbed4a41452ac94faed65dba5fbb0ec58a69f53",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
     }
   ]
 }
