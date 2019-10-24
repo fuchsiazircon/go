@@ -217,15 +217,6 @@ func Chdir(dir string) (err error) {
 	return nil
 }
 
-func Mkdir(path string, mode uint32) (err error) {
-	f, err := OpenPath(path, O_CREAT|O_EXCL|O_RDWR, mode&0777|S_IFDIR)
-	if err != nil {
-		return err
-	}
-	f.Close()
-	return nil
-}
-
 func Rmdir(path string) error {
 	return Unlink(path)
 }
@@ -485,26 +476,37 @@ func fdioPath(p string) (fdio.FDIO, string) {
 	return c, p
 }
 
+func injectNotDirectoryFlag(flags uint32, mode uint32) uint32 {
+	flagsIncompatibleWithDirectory := (flags&FsRightWritable != 0) || (flags&FsFlagCreate != 0)
+	if (flags&FsFlagDirectory) == 0 && flagsIncompatibleWithDirectory {
+		flags |= FsFlagNotDirectory
+	}
+	return flags
+}
+
 func OpenPath(p string, flags int, mode uint32) (f fdio.FDIO, err error) {
 	if strings.Contains(p, "\x00") {
 		return nil, EINVAL
 	}
 	dir, relp := fdioPath(path.Clean(p))
-	zflags := preprocessFlags(FdioFlagsToZxio(uint32(flags)), mode)
+	zflags := injectNotDirectoryFlag(FdioFlagsToZxio(uint32(flags)), mode)
 	return dir.Open(relp, zflags, mode)
 }
 
-func preprocessFlags(flags uint32, mode uint32) uint32 {
-	flagsIncompatibleWithDirectory := (flags&FsRightWritable != 0) || (flags&FsFlagCreate != 0)
-	// Special allowance for Mkdir
-	if (flags == FsFlagCreate|FsFlagExclusive|FsRightReadable|FsRightWritable) &&
-		(mode&S_IFDIR != 0) {
-		flagsIncompatibleWithDirectory = false
+// Mkdir is implemented as an Open call on Fuchsia. The difference from the regular OpenPath call
+// is that Mkdir does not add the FsFlagNotDirectory flag, and uses O_RDWR as the access mode.
+func Mkdir(path string, mode uint32) (err error) {
+    if strings.Contains(path, "\x00") {
+		return nil, EINVAL
 	}
-	if (flags&FsFlagDirectory) == 0 && flagsIncompatibleWithDirectory {
-		flags |= FsFlagNotDirectory
+	dir, relp := fdioPath(path.Clean(p))
+	zflags := FdioFlagsToZxio(uint32(O_CREAT|O_EXCL|O_RDWR))
+	f, err := dir.Open(relp, zflags, mode&0777|S_IFDIR)
+	if err != nil {
+		return err
 	}
-	return flags
+	f.Close()
+	return nil
 }
 
 func Open(path string, flags int, mode uint32) (fd int, err error) {
