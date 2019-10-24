@@ -135,6 +135,24 @@
       "revId": "9cbed4a41452ac94faed65dba5fbb0ec58a69f53",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c0612dbb_f54a438a",
+        "filename": "src/syscall/zx/fidl/fidl_test/testutil_test.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 33,
+      "author": {
+        "id": 31168
+      },
+      "writtenOn": "2019-10-24T16:51:27Z",
+      "side": 1,
+      "message": "\u003e you are suggesting eliminating the old/v1 concept from this file and instead having the GIDL Go backend pass the MarshalerContext\n\ncorrect\n\n\u003e Rust we\u0027re going to mutate a global variable to control whether unions are encoded as xunions\n\nWe should not do that. Global mutable state is never a good idea. Let\u0027s discuss, but that is too risky of an approach to be worth the trouble.",
+      "parentUuid": "0890dde9_d97b9199",
+      "revId": "9cbed4a41452ac94faed65dba5fbb0ec58a69f53",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
     }
   ]
 }
