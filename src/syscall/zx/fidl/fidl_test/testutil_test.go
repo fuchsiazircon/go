@@ -23,36 +23,56 @@ func makeDefault(typ reflect.Type) fidl.Message {
 	return reflect.New(typ.Elem()).Interface().(fidl.Message)
 }
 
+func marshalerContext(wireFormat string) fidl.MarshalerContext {
+	switch wireFormat {
+	case "old":
+		return fidl.MarshalerContext {
+			EncodeUnionsAsXUnionBytes: false,
+			DecodeUnionsFromXUnionBytes: false,
+		}
+	case "v1":
+		return fidl.MarshalerContext {
+			EncodeUnionsAsXUnionBytes: true,
+			DecodeUnionsFromXUnionBytes: true,
+		}
+	default:
+		panic(fmt.Sprintf("unexpected wire format %q", wireFormat))
+	}
+}
+
 // Note: fidl.Marshal uses the provided buffers to encode and works positionally to allow
 // repeated encoding in the same buffer. This function doesn't do that and always starts
 // with an empty buffer so tests do not cover the repeated encoding cases.
-func encode(input fidl.Message) ([]byte, []zx.Handle, error) {
+func encode(input fidl.Message, wireFormat string) ([]byte, []zx.Handle, error) {
 	var respb [zx.ChannelMaxMessageBytes]byte
 	var resph [zx.ChannelMaxMessageHandles]zx.Handle
-	nb, nh, err := fidl.Marshal(input, respb[:], resph[:])
+	context := marshalerContext(wireFormat)
+	nb, nh, err := fidl.MarshalWithContext(context, input, respb[:], resph[:])
 	if err != nil {
 		return nil, nil, err
 	}
 	return respb[:nb], resph[:nh], nil
 }
 
-func decode(typ reflect.Type, b []byte, h []zx.Handle) (nb int, nh int, msg fidl.Message, err error) {
+func decode(typ reflect.Type, wireFormat string, b []byte, h []zx.Handle) (nb int, nh int, msg fidl.Message, err error) {
 	msg = makeDefault(typ)
-	nb, nh, err = fidl.Unmarshal(b, h, msg)
+	context := marshalerContext(wireFormat)
+	nb, nh, err = fidl.UnmarshalWithContext(context, b, h, msg)
 	return nb, nh, msg, err
 }
 
 type encodeSuccessCase struct {
-	name    string
-	input   fidl.Message
-	bytes   []byte
-	handles []zx.Handle
+	name       string
+	wireFormat string
+	input      fidl.Message
+	bytes      []byte
+	handles    []zx.Handle
 }
 
 func (ex encodeSuccessCase) check(t *testing.T) {
 	t.Run(ex.name+" encode", func(t *testing.T) {
 		defer handlePanic(t)
-		b, h, err := encode(ex.input)
+		b, h, err := encode(ex.input, ex.wireFormat)
 		if err != nil {
 			t.Fatalf("failed: %s", err)
 		}
@@ -72,16 +92,17 @@ func (ex encodeSuccessCase) check(t *testing.T) {
 }
 
 type decodeSuccessCase struct {
-	name    string
-	input   fidl.Message
-	bytes   []byte
-	handles []zx.Handle
+	name       string
+	wireFormat string
+	input      fidl.Message
+	bytes      []byte
+	handles    []zx.Handle
 }
 
 func (ex decodeSuccessCase) check(t *testing.T) {
 	t.Run(ex.name+" decode", func(t *testing.T) {
 		defer handlePanic(t)
-		nbActual, nhActual, output, err := decode(reflect.TypeOf(ex.input), ex.bytes, ex.handles)
+		nbActual, nhActual, output, err := decode(reflect.TypeOf(ex.input), ex.wireFormat, ex.bytes, ex.handles)
 		if err != nil {
 			t.Fatalf("failed: %s", err)
 		}
@@ -99,10 +120,11 @@ func (ex decodeSuccessCase) check(t *testing.T) {
 
 // Represents a success case where both encode and decode should succeed.
 type successCase struct {
-	name    string
-	input   fidl.Message
-	bytes   []byte
-	handles []zx.Handle
+	name       string
+	wireFormat string
+	input      fidl.Message
+	bytes      []byte
+	handles    []zx.Handle
 }
 
 func (ex successCase) check(t *testing.T) {
@@ -122,15 +144,16 @@ func (ex successCase) check(t *testing.T) {
 
 // TODO(FIDL-625) Support handles.
 type encodeFailureCase struct {
-	name  string
-	input fidl.Message
-	code  fidl.ErrorCode
+	name       string
+	wireFormat string
+	input      fidl.Message
+	code       fidl.ErrorCode
 }
 
 func (ex encodeFailureCase) check(t *testing.T) {
 	t.Run(ex.name, func(t *testing.T) {
 		defer handlePanic(t)
-		_, _, err := encode(ex.input)
+		_, _, err := encode(ex.input, ex.wireFormat)
 		if err == nil {
 			t.Fatalf("encoding failure %s expected, but no errors were found", ex.code.String())
 		}
@@ -146,16 +169,17 @@ func (ex encodeFailureCase) check(t *testing.T) {
 
 // TODO(FIDL-625) Support handles.
 type decodeFailureCase struct {
-	name   string
-	valTyp reflect.Type
-	bytes  []byte
-	code   fidl.ErrorCode
+	name       string
+	wireFormat string
+	valTyp     reflect.Type
+	bytes      []byte
+	code       fidl.ErrorCode
 }
 
 func (ex decodeFailureCase) check(t *testing.T) {
 	t.Run(ex.name, func(t *testing.T) {
 		defer handlePanic(t)
-		_, _, _, err := decode(ex.valTyp, ex.bytes, nil)
+		_, _, _, err := decode(ex.valTyp, ex.wireFormat, ex.bytes, nil)
 		if err == nil {
 			t.Fatalf("decoding failure %s expected, but no errors were found", ex.code.String())
 		}
