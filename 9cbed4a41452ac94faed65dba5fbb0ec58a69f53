@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "8ba75a6e_3a19fc00",
+        "filename": "src/syscall/zx/fidl/fidl_test/testutil_test.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 33,
+      "author": {
+        "id": 23851
+      },
+      "writtenOn": "2019-10-24T01:58:43Z",
+      "side": 1,
+      "message": "we should be less laissez faire about this and have an explicit switch() on the wire format, and assert if it\u0027s not \"old\" or \"v1\". that alleviates some of my anxiety about using a string for this information :)\n\nditto for line 45, so you may want to pull this out into a common function that creates a MarshalerContext based on the wireFormat string.",
+      "revId": "9cbed4a41452ac94faed65dba5fbb0ec58a69f53",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    }
+  ]
+}
