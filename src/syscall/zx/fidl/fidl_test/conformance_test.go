@@ -47,9 +47,12 @@ func TestAllEncodeSuccessCases(t *testing.T) {
 		v1.Elem3 = v10
 
 		encodeSuccessCase{
-			name:       "3ByteObjectAlignmentInStruct",
-			wireFormat: "old",
-			input:      &v1,
+			name: "3ByteObjectAlignmentInStruct",
+			context: fidl.MarshalerContext{
+				EncodeUnionsAsXUnionBytes:   false,
+				DecodeUnionsFromXUnionBytes: false,
+			},
+			input: &v1,
 			bytes: []byte{
 				0x01, 0x02, 0x03, 0x04, 0x05, 0x06, 0x07, 0x08,
 				0x09, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00,
@@ -79,9 +82,12 @@ func TestAllEncodeSuccessCases(t *testing.T) {
 		v1.Elem3 = v8
 
 		encodeSuccessCase{
-			name:       "5ByteObjectAlignmentInStruct",
-			wireFormat: "old",
-			input:      &v1,
+			name: "5ByteObjectAlignmentInStruct",
+			context: fidl.MarshalerContext{
+				EncodeUnionsAsXUnionBytes:   false,
+				DecodeUnionsFromXUnionBytes: false,
+			},
+			input: &v1,
 			bytes: []byte{
 				0x04, 0x03, 0x02, 0x01, 0x05, 0x00, 0x00, 0x00,
 				0x09, 0x08, 0x07, 0x06, 0x0a, 0x00, 0x00, 0x00,
@@ -117,9 +123,12 @@ func TestAllEncodeSuccessCases(t *testing.T) {
 		v1.Elems = v14
 
 		encodeSuccessCase{
-			name:       "3ByteObjectAlignmentInVector",
-			wireFormat: "old",
-			input:      &v1,
+			name: "3ByteObjectAlignmentInVector",
+			context: fidl.MarshalerContext{
+				EncodeUnionsAsXUnionBytes:   false,
+				DecodeUnionsFromXUnionBytes: false,
+			},
+			input: &v1,
 			bytes: []byte{
 				0x03, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00,
 				0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff,
@@ -150,9 +159,12 @@ func TestAllEncodeSuccessCases(t *testing.T) {
 		v1.Elems = v11
 
 		encodeSuccessCase{
-			name:       "5ByteObjectAlignmentInVector",
-			wireFormat: "old",
-			input:      &v1,
+			name: "5ByteObjectAlignmentInVector",
+			context: fidl.MarshalerContext{
+				EncodeUnionsAsXUnionBytes:   false,
+				DecodeUnionsFromXUnionBytes: false,
+			},
+			input: &v1,
 			bytes: []byte{
 				0x03, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00,
 				0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff,
@@ -190,9 +202,12 @@ func TestAllEncodeSuccessCases(t *testing.T) {
 		v1.Elems = v14
 
 		encodeSuccessCase{
-			name:       "3ByteObjectAlignmentInArray",
-			wireFormat: "old",
-			input:      &v1,
+			name: "3ByteObjectAlignmentInArray",
+			context: fidl.MarshalerContext{
+				EncodeUnionsAsXUnionBytes:   false,
+				DecodeUnionsFromXUnionBytes: false,
+			},
+			input: &v1,
 			bytes: []byte{
 				0x01, 0x02, 0x03, 0x04, 0x05, 0x06, 0x07, 0x08,
 				0x09, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00,
@@ -221,9 +236,12 @@ func TestAllEncodeSuccessCases(t *testing.T) {
 		v1.Elems = v11
 
 		encodeSuccessCase{
-			name:       "5ByteObjectAlignmentInArray",
-			wireFormat: "old",
-			input:      &v1,
+			name: "5ByteObjectAlignmentInArray",
+			context: fidl.MarshalerContext{
+				EncodeUnionsAsXUnionBytes:   false,
+				DecodeUnionsFromXUnionBytes: false,
+			},
+			input: &v1,
 			bytes: []byte{
 				0x04, 0x03, 0x02, 0x01, 0x05, 0x00, 0x00, 0x00,
 				0x09, 0x08, 0x07, 0x06, 0x0a, 0x00, 0x00, 0x00,
@@ -236,9 +254,12 @@ func TestAllEncodeSuccessCases(t *testing.T) {
 		v1 := conformance.EmptyStruct{}
 
 		encodeSuccessCase{
-			name:       "EmptyStruct",
-			wireFormat: "old",
-			input:      &v1,
+			name: "EmptyStruct",
+			context: fidl.MarshalerContext{
+				EncodeUnionsAsXUnionBytes:   false,
+				DecodeUnionsFromXUnionBytes: false,
+			},
+			input: &v1,
 			bytes: []byte{
 				0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00,
 			},
@@ -255,9 +276,12 @@ func TestAllEncodeSuccessCases(t *testing.T) {
 		v1.After = v4
 
 		encodeSuccessCase{
-			name:       "EmptyStructSandwich",
-			wireFormat: "old",
-			input:      &v1,
+			name: "EmptyStructSandwich",
+			context: fidl.MarshalerContext{
+				EncodeUnionsAsXUnionBytes:   false,
+				DecodeUnionsFromXUnionBytes: false,
+			},
+			input: &v1,
 			bytes: []byte{
 				0x06, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00,
 				0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff,
@@ -282,9 +306,12 @@ func TestAllEncodeSuccessCases(t *testing.T) {
 		v1.F4 = v5
 
 		encodeSuccessCase{
-			name:       "Uint8Uint16Uint32Uint64",
-			wireFormat: "old",
-			input:      &v1,
+			name: "Uint8Uint16Uint32Uint64",
+			context: fidl.MarshalerContext{
+				EncodeUnionsAsXUnionBytes:   false,
+				DecodeUnionsFromXUnionBytes: false,
+			},
+			input: &v1,
 			bytes: []byte{
 				0x01, 0x00, 0x03, 0x02, 0x07, 0x06, 0x05, 0x04,
 				0x0f, 0x0e, 0x0d, 0x0c, 0x0b, 0x0a, 0x09, 0x08,
@@ -304,9 +331,12 @@ func TestAllEncodeSuccessCases(t *testing.T) {
 		v1.F4 = v5
 
 		encodeSuccessCase{
-			name:       "Uint64Uint32Uint16Uint8",
-			wireFormat: "old",
-			input:      &v1,
+			name: "Uint64Uint32Uint16Uint8",
+			context: fidl.MarshalerContext{
+				EncodeUnionsAsXUnionBytes:   false,
+				DecodeUnionsFromXUnionBytes: false,
+			},
+			input: &v1,
 			bytes: []byte{
 				0x0f, 0x0e, 0x0d, 0x0c, 0x0b, 0x0a, 0x09, 0x08,
 				0x07, 0x06, 0x05, 0x04, 0x03, 0x02, 0x01, 0x00,
@@ -320,9 +350,12 @@ func TestAllEncodeSuccessCases(t *testing.T) {
 		v1.Table = v2
 
 		encodeSuccessCase{
-			name:       "SimpleTableEmpty",
-			wireFormat: "old",
-			input:      &v1,
+			name: "SimpleTableEmpty",
+			context: fidl.MarshalerContext{
+				EncodeUnionsAsXUnionBytes:   false,
+				DecodeUnionsFromXUnionBytes: false,
+			},
+			input: &v1,
 			bytes: []byte{
 				0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00,
 				0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff,
@@ -340,9 +373,12 @@ func TestAllEncodeSuccessCases(t *testing.T) {
 		v1.Table = v2
 
 		encodeSuccessCase{
-			name:       "SimpleTableXAndY",
-			wireFormat: "old",
-			input:      &v1,
+			name: "SimpleTableXAndY",
+			context: fidl.MarshalerContext{
+				EncodeUnionsAsXUnionBytes:   false,
+				DecodeUnionsFromXUnionBytes: false,
+			},
+			input: &v1,
 			bytes: []byte{
 				0x05, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00,
 				0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff,
@@ -370,9 +406,12 @@ func TestAllEncodeSuccessCases(t *testing.T) {
 		v1.Table = v2
 
 		encodeSuccessCase{
-			name:       "SimpleTableJustY",
-			wireFormat: "old",
-			input:      &v1,
+			name: "SimpleTableJustY",
+			context: fidl.MarshalerContext{
+				EncodeUnionsAsXUnionBytes:   false,
+				DecodeUnionsFromXUnionBytes: false,
+			},
+			input: &v1,
 			bytes: []byte{
 				0x05, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00,
 				0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff,
@@ -401,9 +440,12 @@ func TestAllEncodeSuccessCases(t *testing.T) {
 		v1.Table = v2
 
 		encodeSuccessCase{
-			name:       "TableWithStringAndVectorNoVectorContent",
-			wireFormat: "old",
-			input:      &v1,
+			name: "TableWithStringAndVectorNoVectorContent",
+			context: fidl.MarshalerContext{
+				EncodeUnionsAsXUnionBytes:   false,
+				DecodeUnionsFromXUnionBytes: false,
+			},
+			input: &v1,
 			bytes: []byte{
 				0x02, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00,
 				0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff,
@@ -431,9 +473,12 @@ func TestAllEncodeSuccessCases(t *testing.T) {
 		v1.Number = v5
 
 		encodeSuccessCase{
-			name:       "SimpleTableThenUint64",
-			wireFormat: "old",
-			input:      &v1,
+			name: "SimpleTableThenUint64",
+			context: fidl.MarshalerContext{
+				EncodeUnionsAsXUnionBytes:   false,
+				DecodeUnionsFromXUnionBytes: false,
+			},
+			input: &v1,
 			bytes: []byte{
 				0x05, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00,
 				0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff,
@@ -466,9 +511,12 @@ func TestAllEncodeSuccessCases(t *testing.T) {
 		v1.After = v5
 
 		encodeSuccessCase{
-			name:       "InlineXUnionInStruct",
-			wireFormat: "old",
-			input:      &v1,
+			name: "InlineXUnionInStruct",
+			context: fidl.MarshalerContext{
+				EncodeUnionsAsXUnionBytes:   false,
+				DecodeUnionsFromXUnionBytes: false,
+			},
+			input: &v1,
 			bytes: []byte{
 				0x06, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00,
 				0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff,
@@ -492,9 +540,12 @@ func TestAllEncodeSuccessCases(t *testing.T) {
 		v1.After = v3
 
 		encodeSuccessCase{
-			name:       "OptionalXUnionInStructAbsent",
-			wireFormat: "old",
-			input:      &v1,
+			name: "OptionalXUnionInStructAbsent",
+			context: fidl.MarshalerContext{
+				EncodeUnionsAsXUnionBytes:   false,
+				DecodeUnionsFromXUnionBytes: false,
+			},
+			input: &v1,
 			bytes: []byte{
 				0x06, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00,
 				0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff,
@@ -521,9 +572,12 @@ func TestAllEncodeSuccessCases(t *testing.T) {
 		v1.After = v5
 
 		encodeSuccessCase{
-			name:       "OptionalXUnionInStructPresent",
-			wireFormat: "old",
-			input:      &v1,
+			name: "OptionalXUnionInStructPresent",
+			context: fidl.MarshalerContext{
+				EncodeUnionsAsXUnionBytes:   false,
+				DecodeUnionsFromXUnionBytes: false,
+			},
+			input: &v1,
 			bytes: []byte{
 				0x06, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00,
 				0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff,
@@ -549,9 +603,12 @@ func TestAllEncodeSuccessCases(t *testing.T) {
 		v1.Value = v2
 
 		encodeSuccessCase{
-			name:       "XUnionInTableXUnionAbsent",
-			wireFormat: "old",
-			input:      &v1,
+			name: "XUnionInTableXUnionAbsent",
+			context: fidl.MarshalerContext{
+				EncodeUnionsAsXUnionBytes:   false,
+				DecodeUnionsFromXUnionBytes: false,
+			},
+			input: &v1,
 			bytes: []byte{
 				0x03, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00,
 				0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff,
@@ -585,9 +642,12 @@ func TestAllEncodeSuccessCases(t *testing.T) {
 		v1.Value = v2
 
 		encodeSuccessCase{
-			name:       "XUnionInTableXUnionPresent",
-			wireFormat: "old",
-			input:      &v1,
+			name: "XUnionInTableXUnionPresent",
+			context: fidl.MarshalerContext{
+				EncodeUnionsAsXUnionBytes:   false,
+				DecodeUnionsFromXUnionBytes: false,
+			},
+			input: &v1,
 			bytes: []byte{
 				0x03, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00,
 				0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff,
@@ -619,9 +679,12 @@ func TestAllEncodeSuccessCases(t *testing.T) {
 		v1.Xu = v2
 
 		encodeSuccessCase{
-			name:       "StrictXUnion",
-			wireFormat: "old",
-			input:      &v1,
+			name: "StrictXUnion",
+			context: fidl.MarshalerContext{
+				EncodeUnionsAsXUnionBytes:   false,
+				DecodeUnionsFromXUnionBytes: false,
+			},
+			input: &v1,
 			bytes: []byte{
 				0x72, 0xea, 0xe2, 0x08, 0x00, 0x00, 0x00, 0x00,
 				0x08, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00,
@@ -647,9 +710,12 @@ func TestAllEncodeSuccessCases(t *testing.T) {
 		v1.ThisShouldBeAHandle = v7
 
 		encodeSuccessCase{
-			name:       "AddEthernetDeviceRequest",
-			wireFormat: "old",
-			input:      &v1,
+			name: "AddEthernetDeviceRequest",
+			context: fidl.MarshalerContext{
+				EncodeUnionsAsXUnionBytes:   false,
+				DecodeUnionsFromXUnionBytes: false,
+			},
+			input: &v1,
 			bytes: []byte{
 				0x24, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00,
 				0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff,
@@ -692,9 +758,12 @@ func TestAllEncodeSuccessCases(t *testing.T) {
 		v1.Attributes = v3
 
 		encodeSuccessCase{
-			name:       "FileGetAttrResponse",
-			wireFormat: "old",
-			input:      &v1,
+			name: "FileGetAttrResponse",
+			context: fidl.MarshalerContext{
+				EncodeUnionsAsXUnionBytes:   false,
+				DecodeUnionsFromXUnionBytes: false,
+			},
+			input: &v1,
 			bytes: []byte{
 				0xaf, 0xbe, 0xad, 0x7e, 0x00, 0x00, 0x00, 0x00,
 				0xa4, 0x81, 0x23, 0x96, 0x00, 0x00, 0x00, 0x00,
@@ -736,9 +805,12 @@ func TestAllEncodeSuccessCases(t *testing.T) {
 		v1.U2 = v12
 
 		encodeSuccessCase{
-			name:       "Optionals",
-			wireFormat: "old",
-			input:      &v1,
+			name: "Optionals",
+			context: fidl.MarshalerContext{
+				EncodeUnionsAsXUnionBytes:   false,
+				DecodeUnionsFromXUnionBytes: false,
+			},
+			input: &v1,
 			bytes: []byte{
 				0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00,
 				0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff,
@@ -806,9 +878,12 @@ func TestAllEncodeSuccessCases(t *testing.T) {
 		v1.ArrArrInt = v29
 
 		encodeSuccessCase{
-			name:       "Arrays",
-			wireFormat: "old",
-			input:      &v1,
+			name: "Arrays",
+			context: fidl.MarshalerContext{
+				EncodeUnionsAsXUnionBytes:   false,
+				DecodeUnionsFromXUnionBytes: false,
+			},
+			input: &v1,
 			bytes: []byte{
 				0x01, 0x00, 0x00, 0x00, 0x02, 0x00, 0x00, 0x00,
 				0x01, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00,
@@ -872,9 +947,12 @@ func TestAllEncodeSuccessCases(t *testing.T) {
 		v1.VecVecInt = v27
 
 		encodeSuccessCase{
-			name:       "Vectors",
-			wireFormat: "old",
-			input:      &v1,
+			name: "Vectors",
+			context: fidl.MarshalerContext{
+				EncodeUnionsAsXUnionBytes:   false,
+				DecodeUnionsFromXUnionBytes: false,
+			},
+			input: &v1,
 			bytes: []byte{
 				0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00,
 				0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff,
@@ -925,9 +1003,12 @@ func TestAllEncodeSuccessCases(t *testing.T) {
 		v1.Value = v2
 
 		encodeSuccessCase{
-			name:       "BoolTrue",
-			wireFormat: "old",
-			input:      &v1,
+			name: "BoolTrue",
+			context: fidl.MarshalerContext{
+				EncodeUnionsAsXUnionBytes:   false,
+				DecodeUnionsFromXUnionBytes: false,
+			},
+			input: &v1,
 			bytes: []byte{
 				0x01, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00,
 			},
@@ -940,9 +1021,12 @@ func TestAllEncodeSuccessCases(t *testing.T) {
 		v1.Value = v2
 
 		encodeSuccessCase{
-			name:       "BoolFalse",
-			wireFormat: "old",
-			input:      &v1,
+			name: "BoolFalse",
+			context: fidl.MarshalerContext{
+				EncodeUnionsAsXUnionBytes:   false,
+				DecodeUnionsFromXUnionBytes: false,
+			},
+			input: &v1,
 			bytes: []byte{
 				0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00,
 			},
@@ -955,9 +1039,12 @@ func TestAllEncodeSuccessCases(t *testing.T) {
 		v1.Value = v2
 
 		encodeSuccessCase{
-			name:       "ByteZero",
-			wireFormat: "old",
-			input:      &v1,
+			name: "ByteZero",
+			context: fidl.MarshalerContext{
+				EncodeUnionsAsXUnionBytes:   false,
+				DecodeUnionsFromXUnionBytes: false,
+			},
+			input: &v1,
 			bytes: []byte{
 				0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00,
 			},
@@ -970,9 +1057,12 @@ func TestAllEncodeSuccessCases(t *testing.T) {
 		v1.Value = v2
 
 		encodeSuccessCase{
-			name:       "Byte255",
-			wireFormat: "old",
-			input:      &v1,
+			name: "Byte255",
+			context: fidl.MarshalerContext{
+				EncodeUnionsAsXUnionBytes:   false,
+				DecodeUnionsFromXUnionBytes: false,
+			},
+			input: &v1,
 			bytes: []byte{
 				0xff, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00,
 			},
@@ -985,9 +1075,12 @@ func TestAllEncodeSuccessCases(t *testing.T) {
 		v1.Value = v2
 
 		encodeSuccessCase{
-			name:       "Int8Min",
-			wireFormat: "old",
-			input:      &v1,
+			name: "Int8Min",
+			context: fidl.MarshalerContext{
+				EncodeUnionsAsXUnionBytes:   false,
+				DecodeUnionsFromXUnionBytes: false,
+			},
+			input: &v1,
 			bytes: []byte{
 				0x80, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00,
 			},
@@ -1000,9 +1093,12 @@ func TestAllEncodeSuccessCases(t *testing.T) {
 		v1.Value = v2
 
 		encodeSuccessCase{
-			name:       "Int8Zero",
-			wireFormat: "old",
-			input:      &v1,
+			name: "Int8Zero",
+			context: fidl.MarshalerContext{
+				EncodeUnionsAsXUnionBytes:   false,
+				DecodeUnionsFromXUnionBytes: false,
+			},
+			input: &v1,
 			bytes: []byte{
 				0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00,
 			},
@@ -1015,9 +1111,12 @@ func TestAllEncodeSuccessCases(t *testing.T) {
 		v1.Value = v2
 
 		encodeSuccessCase{
-			name:       "Int8Max",
-			wireFormat: "old",
-			input:      &v1,
+			name: "Int8Max",
+			context: fidl.MarshalerContext{
+				EncodeUnionsAsXUnionBytes:   false,
+				DecodeUnionsFromXUnionBytes: false,
+			},
+			input: &v1,
 			bytes: []byte{
 				0x7f, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00,
 			},
@@ -1030,9 +1129,12 @@ func TestAllEncodeSuccessCases(t *testing.T) {
 		v1.Value = v2
 
 		encodeSuccessCase{
-			name:       "Int16Min",
-			wireFormat: "old",
-			input:      &v1,
+			name: "Int16Min",
+			context: fidl.MarshalerContext{
+				EncodeUnionsAsXUnionBytes:   false,
+				DecodeUnionsFromXUnionBytes: false,
+			},
+			input: &v1,
 			bytes: []byte{
 				0x00, 0x80, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00,
 			},
@@ -1045,9 +1147,12 @@ func TestAllEncodeSuccessCases(t *testing.T) {
 		v1.Value = v2
 
 		encodeSuccessCase{
-			name:       "Int16Zero",
-			wireFormat: "old",
-			input:      &v1,
+			name: "Int16Zero",
+			context: fidl.MarshalerContext{
+				EncodeUnionsAsXUnionBytes:   false,
+				DecodeUnionsFromXUnionBytes: false,
+			},
+			input: &v1,
 			bytes: []byte{
 				0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00,
 			},
@@ -1060,9 +1165,12 @@ func TestAllEncodeSuccessCases(t *testing.T) {
 		v1.Value = v2
 
 		encodeSuccessCase{
-			name:       "Int16Max",
-			wireFormat: "old",
-			input:      &v1,
+			name: "Int16Max",
+			context: fidl.MarshalerContext{
+				EncodeUnionsAsXUnionBytes:   false,
+				DecodeUnionsFromXUnionBytes: false,
+			},
+			input: &v1,
 			bytes: []byte{
 				0xff, 0x7f, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00,
 			},
@@ -1075,9 +1183,12 @@ func TestAllEncodeSuccessCases(t *testing.T) {
 		v1.Value = v2
 
 		encodeSuccessCase{
-			name:       "Int32Min",
-			wireFormat: "old",
-			input:      &v1,
+			name: "Int32Min",
+			context: fidl.MarshalerContext{
+				EncodeUnionsAsXUnionBytes:   false,
+				DecodeUnionsFromXUnionBytes: false,
+			},
+			input: &v1,
 			bytes: []byte{
 				0x00, 0x00, 0x00, 0x80, 0x00, 0x00, 0x00, 0x00,
 			},
@@ -1090,9 +1201,12 @@ func TestAllEncodeSuccessCases(t *testing.T) {
 		v1.Value = v2
 
 		encodeSuccessCase{
-			name:       "Int32Zero",
-			wireFormat: "old",
-			input:      &v1,
+			name: "Int32Zero",
+			context: fidl.MarshalerContext{
+				EncodeUnionsAsXUnionBytes:   false,
+				DecodeUnionsFromXUnionBytes: false,
+			},
+			input: &v1,
 			bytes: []byte{
 				0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00,
 			},
@@ -1105,9 +1219,12 @@ func TestAllEncodeSuccessCases(t *testing.T) {
 		v1.Value = v2
 
 		encodeSuccessCase{
-			name:       "Int32Max",
-			wireFormat: "old",
-			input:      &v1,
+			name: "Int32Max",
+			context: fidl.MarshalerContext{
+				EncodeUnionsAsXUnionBytes:   false,
+				DecodeUnionsFromXUnionBytes: false,
+			},
+			input: &v1,
 			bytes: []byte{
 				0xff, 0xff, 0xff, 0x7f, 0x00, 0x00, 0x00, 0x00,
 			},
@@ -1120,9 +1237,12 @@ func TestAllEncodeSuccessCases(t *testing.T) {
 		v1.Value = v2
 
 		encodeSuccessCase{
-			name:       "Int64Min",
-			wireFormat: "old",
-			input:      &v1,
+			name: "Int64Min",
+			context: fidl.MarshalerContext{
+				EncodeUnionsAsXUnionBytes:   false,
+				DecodeUnionsFromXUnionBytes: false,
+			},
+			input: &v1,
 			bytes: []byte{
 				0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x80,
 			},
@@ -1135,9 +1255,12 @@ func TestAllEncodeSuccessCases(t *testing.T) {
 		v1.Value = v2
 
 		encodeSuccessCase{
-			name:       "Int64Zero",
-			wireFormat: "old",
-			input:      &v1,
+			name: "Int64Zero",
+			context: fidl.MarshalerContext{
+				EncodeUnionsAsXUnionBytes:   false,
+				DecodeUnionsFromXUnionBytes: false,
+			},
+			input: &v1,
 			bytes: []byte{
 				0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00,
 			},
@@ -1150,9 +1273,12 @@ func TestAllEncodeSuccessCases(t *testing.T) {
 		v1.Value = v2
 
 		encodeSuccessCase{
-			name:       "Int64Max",
-			wireFormat: "old",
-			input:      &v1,
+			name: "Int64Max",
+			context: fidl.MarshalerContext{
+				EncodeUnionsAsXUnionBytes:   false,
+				DecodeUnionsFromXUnionBytes: false,
+			},
+			input: &v1,
 			bytes: []byte{
 				0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0x7f,
 			},
@@ -1165,9 +1291,12 @@ func TestAllEncodeSuccessCases(t *testing.T) {
 		v1.Value = v2
 
 		encodeSuccessCase{
-			name:       "Uint8Zero",
-			wireFormat: "old",
-			input:      &v1,
+			name: "Uint8Zero",
+			context: fidl.MarshalerContext{
+				EncodeUnionsAsXUnionBytes:   false,
+				DecodeUnionsFromXUnionBytes: false,
+			},
+			input: &v1,
 			bytes: []byte{
 				0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00,
 			},
@@ -1180,9 +1309,12 @@ func TestAllEncodeSuccessCases(t *testing.T) {
 		v1.Value = v2
 
 		encodeSuccessCase{
-			name:       "Uint8Max",
-			wireFormat: "old",
-			input:      &v1,
+			name: "Uint8Max",
+			context: fidl.MarshalerContext{
+				EncodeUnionsAsXUnionBytes:   false,
+				DecodeUnionsFromXUnionBytes: false,
+			},
+			input: &v1,
 			bytes: []byte{
 				0xff, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00,
 			},
@@ -1195,9 +1327,12 @@ func TestAllEncodeSuccessCases(t *testing.T) {
 		v1.Value = v2
 
 		encodeSuccessCase{
-			name:       "Uint16Zero",
-			wireFormat: "old",
-			input:      &v1,
+			name: "Uint16Zero",
+			context: fidl.MarshalerContext{
+				EncodeUnionsAsXUnionBytes:   false,
+				DecodeUnionsFromXUnionBytes: false,
+			},
+			input: &v1,
 			bytes: []byte{
 				0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00,
 			},
@@ -1210,9 +1345,12 @@ func TestAllEncodeSuccessCases(t *testing.T) {
 		v1.Value = v2
 
 		encodeSuccessCase{
-			name:       "Uint16Max",
-			wireFormat: "old",
-			input:      &v1,
+			name: "Uint16Max",
+			context: fidl.MarshalerContext{
+				EncodeUnionsAsXUnionBytes:   false,
+				DecodeUnionsFromXUnionBytes: false,
+			},
+			input: &v1,
 			bytes: []byte{
 				0xff, 0xff, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00,
 			},
@@ -1225,9 +1363,12 @@ func TestAllEncodeSuccessCases(t *testing.T) {
 		v1.Value = v2
 
 		encodeSuccessCase{
-			name:       "Uint32Zero",
-			wireFormat: "old",
-			input:      &v1,
+			name: "Uint32Zero",
+			context: fidl.MarshalerContext{
+				EncodeUnionsAsXUnionBytes:   false,
+				DecodeUnionsFromXUnionBytes: false,
+			},
+			input: &v1,
 			bytes: []byte{
 				0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00,
 			},
@@ -1240,9 +1381,12 @@ func TestAllEncodeSuccessCases(t *testing.T) {
 		v1.Value = v2
 
 		encodeSuccessCase{
-			name:       "Uint32Max",
-			wireFormat: "old",
-			input:      &v1,
+			name: "Uint32Max",
+			context: fidl.MarshalerContext{
+				EncodeUnionsAsXUnionBytes:   false,
+				DecodeUnionsFromXUnionBytes: false,
+			},
+			input: &v1,
 			bytes: []byte{
 				0xff, 0xff, 0xff, 0xff, 0x00, 0x00, 0x00, 0x00,
 			},
@@ -1255,9 +1399,12 @@ func TestAllEncodeSuccessCases(t *testing.T) {
 		v1.Value = v2
 
 		encodeSuccessCase{
-			name:       "Uint64Zero",
-			wireFormat: "old",
-			input:      &v1,
+			name: "Uint64Zero",
+			context: fidl.MarshalerContext{
+				EncodeUnionsAsXUnionBytes:   false,
+				DecodeUnionsFromXUnionBytes: false,
+			},
+			input: &v1,
 			bytes: []byte{
 				0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00,
 			},
@@ -1270,9 +1417,12 @@ func TestAllEncodeSuccessCases(t *testing.T) {
 		v1.Value = v2
 
 		encodeSuccessCase{
-			name:       "Uint64Max",
-			wireFormat: "old",
-			input:      &v1,
+			name: "Uint64Max",
+			context: fidl.MarshalerContext{
+				EncodeUnionsAsXUnionBytes:   false,
+				DecodeUnionsFromXUnionBytes: false,
+			},
+			input: &v1,
 			bytes: []byte{
 				0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff,
 			},
@@ -1285,9 +1435,12 @@ func TestAllEncodeSuccessCases(t *testing.T) {
 		v1.Value = v2
 
 		encodeSuccessCase{
-			name:       "Float32Zero",
-			wireFormat: "old",
-			input:      &v1,
+			name: "Float32Zero",
+			context: fidl.MarshalerContext{
+				EncodeUnionsAsXUnionBytes:   false,
+				DecodeUnionsFromXUnionBytes: false,
+			},
+			input: &v1,
 			bytes: []byte{
 				0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00,
 			},
@@ -1300,9 +1453,12 @@ func TestAllEncodeSuccessCases(t *testing.T) {
 		v1.Value = v2
 
 		encodeSuccessCase{
-			name:       "Float32One",
-			wireFormat: "old",
-			input:      &v1,
+			name: "Float32One",
+			context: fidl.MarshalerContext{
+				EncodeUnionsAsXUnionBytes:   false,
+				DecodeUnionsFromXUnionBytes: false,
+			},
+			input: &v1,
 			bytes: []byte{
 				0x00, 0x00, 0x80, 0x3f, 0x00, 0x00, 0x00, 0x00,
 			},
@@ -1315,9 +1471,12 @@ func TestAllEncodeSuccessCases(t *testing.T) {
 		v1.Value = v2
 
 		encodeSuccessCase{
-			name:       "Float32MinusOne",
-			wireFormat: "old",
-			input:      &v1,
+			name: "Float32MinusOne",
+			context: fidl.MarshalerContext{
+				EncodeUnionsAsXUnionBytes:   false,
+				DecodeUnionsFromXUnionBytes: false,
+			},
+			input: &v1,
 			bytes: []byte{
 				0x00, 0x00, 0x80, 0xbf, 0x00, 0x00, 0x00, 0x00,
 			},
@@ -1330,9 +1489,12 @@ func TestAllEncodeSuccessCases(t *testing.T) {
 		v1.Value = v2
 
 		encodeSuccessCase{
-			name:       "Float32Max",
-			wireFormat: "old",
-			input:      &v1,
+			name: "Float32Max",
+			context: fidl.MarshalerContext{
+				EncodeUnionsAsXUnionBytes:   false,
+				DecodeUnionsFromXUnionBytes: false,
+			},
+			input: &v1,
 			bytes: []byte{
 				0xff, 0xff, 0x7f, 0x7f, 0x00, 0x00, 0x00, 0x00,
 			},
@@ -1345,9 +1507,12 @@ func TestAllEncodeSuccessCases(t *testing.T) {
 		v1.Value = v2
 
 		encodeSuccessCase{
-			name:       "Float64Zero",
-			wireFormat: "old",
-			input:      &v1,
+			name: "Float64Zero",
+			context: fidl.MarshalerContext{
+				EncodeUnionsAsXUnionBytes:   false,
+				DecodeUnionsFromXUnionBytes: false,
+			},
+			input: &v1,
 			bytes: []byte{
 				0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00,
 			},
@@ -1360,9 +1525,12 @@ func TestAllEncodeSuccessCases(t *testing.T) {
 		v1.Value = v2
 
 		encodeSuccessCase{
-			name:       "Float64One",
-			wireFormat: "old",
-			input:      &v1,
+			name: "Float64One",
+			context: fidl.MarshalerContext{
+				EncodeUnionsAsXUnionBytes:   false,
+				DecodeUnionsFromXUnionBytes: false,
+			},
+			input: &v1,
 			bytes: []byte{
 				0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0xf0, 0x3f,
 			},
@@ -1375,9 +1543,12 @@ func TestAllEncodeSuccessCases(t *testing.T) {
 		v1.Value = v2
 
 		encodeSuccessCase{
-			name:       "Float64MinusOne",
-			wireFormat: "old",
-			input:      &v1,
+			name: "Float64MinusOne",
+			context: fidl.MarshalerContext{
+				EncodeUnionsAsXUnionBytes:   false,
+				DecodeUnionsFromXUnionBytes: false,
+			},
+			input: &v1,
 			bytes: []byte{
 				0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0xf0, 0xbf,
 			},
@@ -1390,9 +1561,12 @@ func TestAllEncodeSuccessCases(t *testing.T) {
 		v1.Value = v2
 
 		encodeSuccessCase{
-			name:       "Float64Max",
-			wireFormat: "old",
-			input:      &v1,
+			name: "Float64Max",
+			context: fidl.MarshalerContext{
+				EncodeUnionsAsXUnionBytes:   false,
+				DecodeUnionsFromXUnionBytes: false,
+			},
+			input: &v1,
 			bytes: []byte{
 				0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xef, 0x7f,
 			},
@@ -1407,9 +1581,12 @@ func TestAllEncodeSuccessCases(t *testing.T) {
 		v1.V = v2
 
 		encodeSuccessCase{
-			name:       "UnionWithBoundString",
-			wireFormat: "old",
-			input:      &v1,
+			name: "UnionWithBoundString",
+			context: fidl.MarshalerContext{
+				EncodeUnionsAsXUnionBytes:   false,
+				DecodeUnionsFromXUnionBytes: false,
+			},
+			input: &v1,
 			bytes: []byte{
 				0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00,
 				0x04, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00,
@@ -1427,14 +1604,14 @@ func TestAllEncodeSuccessCases(t *testing.T) {
 		v1.U = v2
 
 		encodeSuccessCase{
-			name:       "UnionMigration_SingleVariant_v1",
-			wireFormat: "v1",
-			input:      &v1,
+			name: "UnionMigration_SingleVariant",
+			context: fidl.MarshalerContext{
+				EncodeUnionsAsXUnionBytes:   false,
+				DecodeUnionsFromXUnionBytes: false,
+			},
+			input: &v1,
 			bytes: []byte{
-				0x01, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00,
-				0x08, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00,
-				0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff,
-				0x2a, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00,
+				0x00, 0x00, 0x00, 0x00, 0x2a, 0x00, 0x00, 0x00,
 			},
 		}.check(t)
 	}
@@ -1447,11 +1624,17 @@ func TestAllEncodeSuccessCases(t *testing.T) {
 		v1.U = v2
 
 		encodeSuccessCase{
-			name:       "UnionMigration_SingleVariant",
-			wireFormat: "old",
-			input:      &v1,
+			name: "UnionMigration_SingleVariant_v1",
+			context: fidl.MarshalerContext{
+				EncodeUnionsAsXUnionBytes:   true,
+				DecodeUnionsFromXUnionBytes: true,
+			},
+			input: &v1,
 			bytes: []byte{
-				0x00, 0x00, 0x00, 0x00, 0x2a, 0x00, 0x00, 0x00,
+				0x01, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00,
+				0x08, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00,
+				0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff,
+				0x2a, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00,
 			},
 		}.check(t)
 	}
@@ -1488,9 +1671,12 @@ func TestAllDecodeSuccessCases(t *testing.T) {
 		v1.Elem3 = v10
 
 		decodeSuccessCase{
-			name:       "3ByteObjectAlignmentInStruct",
-			wireFormat: "old",
-			input:      &v1,
+			name: "3ByteObjectAlignmentInStruct",
+			context: fidl.MarshalerContext{
+				EncodeUnionsAsXUnionBytes:   false,
+				DecodeUnionsFromXUnionBytes: false,
+			},
+			input: &v1,
 			bytes: []byte{
 				0x01, 0x02, 0x03, 0x04, 0x05, 0x06, 0x07, 0x08,
 				0x09, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00,
@@ -1520,9 +1706,12 @@ func TestAllDecodeSuccessCases(t *testing.T) {
 		v1.Elem3 = v8
 
 		decodeSuccessCase{
-			name:       "5ByteObjectAlignmentInStruct",
-			wireFormat: "old",
-			input:      &v1,
+			name: "5ByteObjectAlignmentInStruct",
+			context: fidl.MarshalerContext{
+				EncodeUnionsAsXUnionBytes:   false,
+				DecodeUnionsFromXUnionBytes: false,
+			},
+			input: &v1,
 			bytes: []byte{
 				0x04, 0x03, 0x02, 0x01, 0x05, 0x00, 0x00, 0x00,
 				0x09, 0x08, 0x07, 0x06, 0x0a, 0x00, 0x00, 0x00,
@@ -1558,9 +1747,12 @@ func TestAllDecodeSuccessCases(t *testing.T) {
 		v1.Elems = v14
 
 		decodeSuccessCase{
-			name:       "3ByteObjectAlignmentInVector",
-			wireFormat: "old",
-			input:      &v1,
+			name: "3ByteObjectAlignmentInVector",
+			context: fidl.MarshalerContext{
+				EncodeUnionsAsXUnionBytes:   false,
+				DecodeUnionsFromXUnionBytes: false,
+			},
+			input: &v1,
 			bytes: []byte{
 				0x03, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00,
 				0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff,
@@ -1591,9 +1783,12 @@ func TestAllDecodeSuccessCases(t *testing.T) {
 		v1.Elems = v11
 
 		decodeSuccessCase{
-			name:       "5ByteObjectAlignmentInVector",
-			wireFormat: "old",
-			input:      &v1,
+			name: "5ByteObjectAlignmentInVector",
+			context: fidl.MarshalerContext{
+				EncodeUnionsAsXUnionBytes:   false,
+				DecodeUnionsFromXUnionBytes: false,
+			},
+			input: &v1,
 			bytes: []byte{
 				0x03, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00,
 				0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff,
@@ -1631,9 +1826,12 @@ func TestAllDecodeSuccessCases(t *testing.T) {
 		v1.Elems = v14
 
 		decodeSuccessCase{
-			name:       "3ByteObjectAlignmentInArray",
-			wireFormat: "old",
-			input:      &v1,
+			name: "3ByteObjectAlignmentInArray",
+			context: fidl.MarshalerContext{
+				EncodeUnionsAsXUnionBytes:   false,
+				DecodeUnionsFromXUnionBytes: false,
+			},
+			input: &v1,
 			bytes: []byte{
 				0x01, 0x02, 0x03, 0x04, 0x05, 0x06, 0x07, 0x08,
 				0x09, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00,
@@ -1662,9 +1860,12 @@ func TestAllDecodeSuccessCases(t *testing.T) {
 		v1.Elems = v11
 
 		decodeSuccessCase{
-			name:       "5ByteObjectAlignmentInArray",
-			wireFormat: "old",
-			input:      &v1,
+			name: "5ByteObjectAlignmentInArray",
+			context: fidl.MarshalerContext{
+				EncodeUnionsAsXUnionBytes:   false,
+				DecodeUnionsFromXUnionBytes: false,
+			},
+			input: &v1,
 			bytes: []byte{
 				0x04, 0x03, 0x02, 0x01, 0x05, 0x00, 0x00, 0x00,
 				0x09, 0x08, 0x07, 0x06, 0x0a, 0x00, 0x00, 0x00,
@@ -1677,9 +1878,12 @@ func TestAllDecodeSuccessCases(t *testing.T) {
 		v1 := conformance.EmptyStruct{}
 
 		decodeSuccessCase{
-			name:       "EmptyStruct",
-			wireFormat: "old",
-			input:      &v1,
+			name: "EmptyStruct",
+			context: fidl.MarshalerContext{
+				EncodeUnionsAsXUnionBytes:   false,
+				DecodeUnionsFromXUnionBytes: false,
+			},
+			input: &v1,
 			bytes: []byte{
 				0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00,
 			},
@@ -1696,9 +1900,12 @@ func TestAllDecodeSuccessCases(t *testing.T) {
 		v1.After = v4
 
 		decodeSuccessCase{
-			name:       "EmptyStructSandwich",
-			wireFormat: "old",
-			input:      &v1,
+			name: "EmptyStructSandwich",
+			context: fidl.MarshalerContext{
+				EncodeUnionsAsXUnionBytes:   false,
+				DecodeUnionsFromXUnionBytes: false,
+			},
+			input: &v1,
 			bytes: []byte{
 				0x06, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00,
 				0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff,
@@ -1723,9 +1930,12 @@ func TestAllDecodeSuccessCases(t *testing.T) {
 		v1.F4 = v5
 
 		decodeSuccessCase{
-			name:       "Uint8Uint16Uint32Uint64",
-			wireFormat: "old",
-			input:      &v1,
+			name: "Uint8Uint16Uint32Uint64",
+			context: fidl.MarshalerContext{
+				EncodeUnionsAsXUnionBytes:   false,
+				DecodeUnionsFromXUnionBytes: false,
+			},
+			input: &v1,
 			bytes: []byte{
 				0x01, 0x00, 0x03, 0x02, 0x07, 0x06, 0x05, 0x04,
 				0x0f, 0x0e, 0x0d, 0x0c, 0x0b, 0x0a, 0x09, 0x08,
@@ -1745,9 +1955,12 @@ func TestAllDecodeSuccessCases(t *testing.T) {
 		v1.F4 = v5
 
 		decodeSuccessCase{
-			name:       "Uint64Uint32Uint16Uint8",
-			wireFormat: "old",
-			input:      &v1,
+			name: "Uint64Uint32Uint16Uint8",
+			context: fidl.MarshalerContext{
+				EncodeUnionsAsXUnionBytes:   false,
+				DecodeUnionsFromXUnionBytes: false,
+			},
+			input: &v1,
 			bytes: []byte{
 				0x0f, 0x0e, 0x0d, 0x0c, 0x0b, 0x0a, 0x09, 0x08,
 				0x07, 0x06, 0x05, 0x04, 0x03, 0x02, 0x01, 0x00,
@@ -1761,9 +1974,12 @@ func TestAllDecodeSuccessCases(t *testing.T) {
 		v1.Table = v2
 
 		decodeSuccessCase{
-			name:       "SimpleTableEmpty",
-			wireFormat: "old",
-			input:      &v1,
+			name: "SimpleTableEmpty",
+			context: fidl.MarshalerContext{
+				EncodeUnionsAsXUnionBytes:   false,
+				DecodeUnionsFromXUnionBytes: false,
+			},
+			input: &v1,
 			bytes: []byte{
 				0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00,
 				0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff,
@@ -1781,9 +1997,12 @@ func TestAllDecodeSuccessCases(t *testing.T) {
 		v1.Table = v2
 
 		decodeSuccessCase{
-			name:       "SimpleTableXAndY",
-			wireFormat: "old",
-			input:      &v1,
+			name: "SimpleTableXAndY",
+			context: fidl.MarshalerContext{
+				EncodeUnionsAsXUnionBytes:   false,
+				DecodeUnionsFromXUnionBytes: false,
+			},
+			input: &v1,
 			bytes: []byte{
 				0x05, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00,
 				0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff,
@@ -1811,9 +2030,12 @@ func TestAllDecodeSuccessCases(t *testing.T) {
 		v1.Table = v2
 
 		decodeSuccessCase{
-			name:       "SimpleTableJustY",
-			wireFormat: "old",
-			input:      &v1,
+			name: "SimpleTableJustY",
+			context: fidl.MarshalerContext{
+				EncodeUnionsAsXUnionBytes:   false,
+				DecodeUnionsFromXUnionBytes: false,
+			},
+			input: &v1,
 			bytes: []byte{
 				0x05, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00,
 				0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff,
@@ -1842,9 +2064,12 @@ func TestAllDecodeSuccessCases(t *testing.T) {
 		v1.Table = v2
 
 		decodeSuccessCase{
-			name:       "TableWithStringAndVectorNoVectorContent",
-			wireFormat: "old",
-			input:      &v1,
+			name: "TableWithStringAndVectorNoVectorContent",
+			context: fidl.MarshalerContext{
+				EncodeUnionsAsXUnionBytes:   false,
+				DecodeUnionsFromXUnionBytes: false,
+			},
+			input: &v1,
 			bytes: []byte{
 				0x02, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00,
 				0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff,
@@ -1872,9 +2097,12 @@ func TestAllDecodeSuccessCases(t *testing.T) {
 		v1.Number = v5
 
 		decodeSuccessCase{
-			name:       "SimpleTableThenUint64",
-			wireFormat: "old",
-			input:      &v1,
+			name: "SimpleTableThenUint64",
+			context: fidl.MarshalerContext{
+				EncodeUnionsAsXUnionBytes:   false,
+				DecodeUnionsFromXUnionBytes: false,
+			},
+			input: &v1,
 			bytes: []byte{
 				0x05, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00,
 				0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff,
@@ -1907,9 +2135,12 @@ func TestAllDecodeSuccessCases(t *testing.T) {
 		v1.After = v5
 
 		decodeSuccessCase{
-			name:       "InlineXUnionInStruct",
-			wireFormat: "old",
-			input:      &v1,
+			name: "InlineXUnionInStruct",
+			context: fidl.MarshalerContext{
+				EncodeUnionsAsXUnionBytes:   false,
+				DecodeUnionsFromXUnionBytes: false,
+			},
+			input: &v1,
 			bytes: []byte{
 				0x06, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00,
 				0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff,
@@ -1933,9 +2164,12 @@ func TestAllDecodeSuccessCases(t *testing.T) {
 		v1.After = v3
 
 		decodeSuccessCase{
-			name:       "OptionalXUnionInStructAbsent",
-			wireFormat: "old",
-			input:      &v1,
+			name: "OptionalXUnionInStructAbsent",
+			context: fidl.MarshalerContext{
+				EncodeUnionsAsXUnionBytes:   false,
+				DecodeUnionsFromXUnionBytes: false,
+			},
+			input: &v1,
 			bytes: []byte{
 				0x06, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00,
 				0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff,
@@ -1962,9 +2196,12 @@ func TestAllDecodeSuccessCases(t *testing.T) {
 		v1.After = v5
 
 		decodeSuccessCase{
-			name:       "OptionalXUnionInStructPresent",
-			wireFormat: "old",
-			input:      &v1,
+			name: "OptionalXUnionInStructPresent",
+			context: fidl.MarshalerContext{
+				EncodeUnionsAsXUnionBytes:   false,
+				DecodeUnionsFromXUnionBytes: false,
+			},
+			input: &v1,
 			bytes: []byte{
 				0x06, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00,
 				0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff,
@@ -1990,9 +2227,12 @@ func TestAllDecodeSuccessCases(t *testing.T) {
 		v1.Value = v2
 
 		decodeSuccessCase{
-			name:       "XUnionInTableXUnionAbsent",
-			wireFormat: "old",
-			input:      &v1,
+			name: "XUnionInTableXUnionAbsent",
+			context: fidl.MarshalerContext{
+				EncodeUnionsAsXUnionBytes:   false,
+				DecodeUnionsFromXUnionBytes: false,
+			},
+			input: &v1,
 			bytes: []byte{
 				0x03, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00,
 				0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff,
@@ -2026,9 +2266,12 @@ func TestAllDecodeSuccessCases(t *testing.T) {
 		v1.Value = v2
 
 		decodeSuccessCase{
-			name:       "XUnionInTableXUnionPresent",
-			wireFormat: "old",
-			input:      &v1,
+			name: "XUnionInTableXUnionPresent",
+			context: fidl.MarshalerContext{
+				EncodeUnionsAsXUnionBytes:   false,
+				DecodeUnionsFromXUnionBytes: false,
+			},
+			input: &v1,
 			bytes: []byte{
 				0x03, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00,
 				0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff,
@@ -2060,9 +2303,12 @@ func TestAllDecodeSuccessCases(t *testing.T) {
 		v1.Xu = v2
 
 		decodeSuccessCase{
-			name:       "StrictXUnion",
-			wireFormat: "old",
-			input:      &v1,
+			name: "StrictXUnion",
+			context: fidl.MarshalerContext{
+				EncodeUnionsAsXUnionBytes:   false,
+				DecodeUnionsFromXUnionBytes: false,
+			},
+			input: &v1,
 			bytes: []byte{
 				0x72, 0xea, 0xe2, 0x08, 0x00, 0x00, 0x00, 0x00,
 				0x08, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00,
@@ -2088,9 +2334,12 @@ func TestAllDecodeSuccessCases(t *testing.T) {
 		v1.ThisShouldBeAHandle = v7
 
 		decodeSuccessCase{
-			name:       "AddEthernetDeviceRequest",
-			wireFormat: "old",
-			input:      &v1,
+			name: "AddEthernetDeviceRequest",
+			context: fidl.MarshalerContext{
+				EncodeUnionsAsXUnionBytes:   false,
+				DecodeUnionsFromXUnionBytes: false,
+			},
+			input: &v1,
 			bytes: []byte{
 				0x24, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00,
 				0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff,
@@ -2133,9 +2382,12 @@ func TestAllDecodeSuccessCases(t *testing.T) {
 		v1.Attributes = v3
 
 		decodeSuccessCase{
-			name:       "FileGetAttrResponse",
-			wireFormat: "old",
-			input:      &v1,
+			name: "FileGetAttrResponse",
+			context: fidl.MarshalerContext{
+				EncodeUnionsAsXUnionBytes:   false,
+				DecodeUnionsFromXUnionBytes: false,
+			},
+			input: &v1,
 			bytes: []byte{
 				0xaf, 0xbe, 0xad, 0x7e, 0x00, 0x00, 0x00, 0x00,
 				0xa4, 0x81, 0x23, 0x96, 0x00, 0x00, 0x00, 0x00,
@@ -2177,9 +2429,12 @@ func TestAllDecodeSuccessCases(t *testing.T) {
 		v1.U2 = v12
 
 		decodeSuccessCase{
-			name:       "Optionals",
-			wireFormat: "old",
-			input:      &v1,
+			name: "Optionals",
+			context: fidl.MarshalerContext{
+				EncodeUnionsAsXUnionBytes:   false,
+				DecodeUnionsFromXUnionBytes: false,
+			},
+			input: &v1,
 			bytes: []byte{
 				0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00,
 				0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff,
@@ -2247,9 +2502,12 @@ func TestAllDecodeSuccessCases(t *testing.T) {
 		v1.ArrArrInt = v29
 
 		decodeSuccessCase{
-			name:       "Arrays",
-			wireFormat: "old",
-			input:      &v1,
+			name: "Arrays",
+			context: fidl.MarshalerContext{
+				EncodeUnionsAsXUnionBytes:   false,
+				DecodeUnionsFromXUnionBytes: false,
+			},
+			input: &v1,
 			bytes: []byte{
 				0x01, 0x00, 0x00, 0x00, 0x02, 0x00, 0x00, 0x00,
 				0x01, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00,
@@ -2313,9 +2571,12 @@ func TestAllDecodeSuccessCases(t *testing.T) {
 		v1.VecVecInt = v27
 
 		decodeSuccessCase{
-			name:       "Vectors",
-			wireFormat: "old",
-			input:      &v1,
+			name: "Vectors",
+			context: fidl.MarshalerContext{
+				EncodeUnionsAsXUnionBytes:   false,
+				DecodeUnionsFromXUnionBytes: false,
+			},
+			input: &v1,
 			bytes: []byte{
 				0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00,
 				0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff,
@@ -2366,9 +2627,12 @@ func TestAllDecodeSuccessCases(t *testing.T) {
 		v1.Value = v2
 
 		decodeSuccessCase{
-			name:       "BoolTrue",
-			wireFormat: "old",
-			input:      &v1,
+			name: "BoolTrue",
+			context: fidl.MarshalerContext{
+				EncodeUnionsAsXUnionBytes:   false,
+				DecodeUnionsFromXUnionBytes: false,
+			},
+			input: &v1,
 			bytes: []byte{
 				0x01, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00,
 			},
@@ -2381,9 +2645,12 @@ func TestAllDecodeSuccessCases(t *testing.T) {
 		v1.Value = v2
 
 		decodeSuccessCase{
-			name:       "BoolFalse",
-			wireFormat: "old",
-			input:      &v1,
+			name: "BoolFalse",
+			context: fidl.MarshalerContext{
+				EncodeUnionsAsXUnionBytes:   false,
+				DecodeUnionsFromXUnionBytes: false,
+			},
+			input: &v1,
 			bytes: []byte{
 				0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00,
 			},
@@ -2396,9 +2663,12 @@ func TestAllDecodeSuccessCases(t *testing.T) {
 		v1.Value = v2
 
 		decodeSuccessCase{
-			name:       "ByteZero",
-			wireFormat: "old",
-			input:      &v1,
+			name: "ByteZero",
+			context: fidl.MarshalerContext{
+				EncodeUnionsAsXUnionBytes:   false,
+				DecodeUnionsFromXUnionBytes: false,
+			},
+			input: &v1,
 			bytes: []byte{
 				0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00,
 			},
@@ -2411,9 +2681,12 @@ func TestAllDecodeSuccessCases(t *testing.T) {
 		v1.Value = v2
 
 		decodeSuccessCase{
-			name:       "Byte255",
-			wireFormat: "old",
-			input:      &v1,
+			name: "Byte255",
+			context: fidl.MarshalerContext{
+				EncodeUnionsAsXUnionBytes:   false,
+				DecodeUnionsFromXUnionBytes: false,
+			},
+			input: &v1,
 			bytes: []byte{
 				0xff, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00,
 			},
@@ -2426,9 +2699,12 @@ func TestAllDecodeSuccessCases(t *testing.T) {
 		v1.Value = v2
 
 		decodeSuccessCase{
-			name:       "Int8Min",
-			wireFormat: "old",
-			input:      &v1,
+			name: "Int8Min",
+			context: fidl.MarshalerContext{
+				EncodeUnionsAsXUnionBytes:   false,
+				DecodeUnionsFromXUnionBytes: false,
+			},
+			input: &v1,
 			bytes: []byte{
 				0x80, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00,
 			},
@@ -2441,9 +2717,12 @@ func TestAllDecodeSuccessCases(t *testing.T) {
 		v1.Value = v2
 
 		decodeSuccessCase{
-			name:       "Int8Zero",
-			wireFormat: "old",
-			input:      &v1,
+			name: "Int8Zero",
+			context: fidl.MarshalerContext{
+				EncodeUnionsAsXUnionBytes:   false,
+				DecodeUnionsFromXUnionBytes: false,
+			},
+			input: &v1,
 			bytes: []byte{
 				0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00,
 			},
@@ -2456,9 +2735,12 @@ func TestAllDecodeSuccessCases(t *testing.T) {
 		v1.Value = v2
 
 		decodeSuccessCase{
-			name:       "Int8Max",
-			wireFormat: "old",
-			input:      &v1,
+			name: "Int8Max",
+			context: fidl.MarshalerContext{
+				EncodeUnionsAsXUnionBytes:   false,
+				DecodeUnionsFromXUnionBytes: false,
+			},
+			input: &v1,
 			bytes: []byte{
 				0x7f, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00,
 			},
@@ -2471,9 +2753,12 @@ func TestAllDecodeSuccessCases(t *testing.T) {
 		v1.Value = v2
 
 		decodeSuccessCase{
-			name:       "Int16Min",
-			wireFormat: "old",
-			input:      &v1,
+			name: "Int16Min",
+			context: fidl.MarshalerContext{
+				EncodeUnionsAsXUnionBytes:   false,
+				DecodeUnionsFromXUnionBytes: false,
+			},
+			input: &v1,
 			bytes: []byte{
 				0x00, 0x80, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00,
 			},
@@ -2486,9 +2771,12 @@ func TestAllDecodeSuccessCases(t *testing.T) {
 		v1.Value = v2
 
 		decodeSuccessCase{
-			name:       "Int16Zero",
-			wireFormat: "old",
-			input:      &v1,
+			name: "Int16Zero",
+			context: fidl.MarshalerContext{
+				EncodeUnionsAsXUnionBytes:   false,
+				DecodeUnionsFromXUnionBytes: false,
+			},
+			input: &v1,
 			bytes: []byte{
 				0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00,
 			},
@@ -2501,9 +2789,12 @@ func TestAllDecodeSuccessCases(t *testing.T) {
 		v1.Value = v2
 
 		decodeSuccessCase{
-			name:       "Int16Max",
-			wireFormat: "old",
-			input:      &v1,
+			name: "Int16Max",
+			context: fidl.MarshalerContext{
+				EncodeUnionsAsXUnionBytes:   false,
+				DecodeUnionsFromXUnionBytes: false,
+			},
+			input: &v1,
 			bytes: []byte{
 				0xff, 0x7f, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00,
 			},
@@ -2516,9 +2807,12 @@ func TestAllDecodeSuccessCases(t *testing.T) {
 		v1.Value = v2
 
 		decodeSuccessCase{
-			name:       "Int32Min",
-			wireFormat: "old",
-			input:      &v1,
+			name: "Int32Min",
+			context: fidl.MarshalerContext{
+				EncodeUnionsAsXUnionBytes:   false,
+				DecodeUnionsFromXUnionBytes: false,
+			},
+			input: &v1,
 			bytes: []byte{
 				0x00, 0x00, 0x00, 0x80, 0x00, 0x00, 0x00, 0x00,
 			},
@@ -2531,9 +2825,12 @@ func TestAllDecodeSuccessCases(t *testing.T) {
 		v1.Value = v2
 
 		decodeSuccessCase{
-			name:       "Int32Zero",
-			wireFormat: "old",
-			input:      &v1,
+			name: "Int32Zero",
+			context: fidl.MarshalerContext{
+				EncodeUnionsAsXUnionBytes:   false,
+				DecodeUnionsFromXUnionBytes: false,
+			},
+			input: &v1,
 			bytes: []byte{
 				0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00,
 			},
@@ -2546,9 +2843,12 @@ func TestAllDecodeSuccessCases(t *testing.T) {
 		v1.Value = v2
 
 		decodeSuccessCase{
-			name:       "Int32Max",
-			wireFormat: "old",
-			input:      &v1,
+			name: "Int32Max",
+			context: fidl.MarshalerContext{
+				EncodeUnionsAsXUnionBytes:   false,
+				DecodeUnionsFromXUnionBytes: false,
+			},
+			input: &v1,
 			bytes: []byte{
 				0xff, 0xff, 0xff, 0x7f, 0x00, 0x00, 0x00, 0x00,
 			},
@@ -2561,9 +2861,12 @@ func TestAllDecodeSuccessCases(t *testing.T) {
 		v1.Value = v2
 
 		decodeSuccessCase{
-			name:       "Int64Min",
-			wireFormat: "old",
-			input:      &v1,
+			name: "Int64Min",
+			context: fidl.MarshalerContext{
+				EncodeUnionsAsXUnionBytes:   false,
+				DecodeUnionsFromXUnionBytes: false,
+			},
+			input: &v1,
 			bytes: []byte{
 				0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x80,
 			},
@@ -2576,9 +2879,12 @@ func TestAllDecodeSuccessCases(t *testing.T) {
 		v1.Value = v2
 
 		decodeSuccessCase{
-			name:       "Int64Zero",
-			wireFormat: "old",
-			input:      &v1,
+			name: "Int64Zero",
+			context: fidl.MarshalerContext{
+				EncodeUnionsAsXUnionBytes:   false,
+				DecodeUnionsFromXUnionBytes: false,
+			},
+			input: &v1,
 			bytes: []byte{
 				0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00,
 			},
@@ -2591,9 +2897,12 @@ func TestAllDecodeSuccessCases(t *testing.T) {
 		v1.Value = v2
 
 		decodeSuccessCase{
-			name:       "Int64Max",
-			wireFormat: "old",
-			input:      &v1,
+			name: "Int64Max",
+			context: fidl.MarshalerContext{
+				EncodeUnionsAsXUnionBytes:   false,
+				DecodeUnionsFromXUnionBytes: false,
+			},
+			input: &v1,
 			bytes: []byte{
 				0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0x7f,
 			},
@@ -2606,9 +2915,12 @@ func TestAllDecodeSuccessCases(t *testing.T) {
 		v1.Value = v2
 
 		decodeSuccessCase{
-			name:       "Uint8Zero",
-			wireFormat: "old",
-			input:      &v1,
+			name: "Uint8Zero",
+			context: fidl.MarshalerContext{
+				EncodeUnionsAsXUnionBytes:   false,
+				DecodeUnionsFromXUnionBytes: false,
+			},
+			input: &v1,
 			bytes: []byte{
 				0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00,
 			},
@@ -2621,9 +2933,12 @@ func TestAllDecodeSuccessCases(t *testing.T) {
 		v1.Value = v2
 
 		decodeSuccessCase{
-			name:       "Uint8Max",
-			wireFormat: "old",
-			input:      &v1,
+			name: "Uint8Max",
+			context: fidl.MarshalerContext{
+				EncodeUnionsAsXUnionBytes:   false,
+				DecodeUnionsFromXUnionBytes: false,
+			},
+			input: &v1,
 			bytes: []byte{
 				0xff, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00,
 			},
@@ -2636,9 +2951,12 @@ func TestAllDecodeSuccessCases(t *testing.T) {
 		v1.Value = v2
 
 		decodeSuccessCase{
-			name:       "Uint16Zero",
-			wireFormat: "old",
-			input:      &v1,
+			name: "Uint16Zero",
+			context: fidl.MarshalerContext{
+				EncodeUnionsAsXUnionBytes:   false,
+				DecodeUnionsFromXUnionBytes: false,
+			},
+			input: &v1,
 			bytes: []byte{
 				0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00,
 			},
@@ -2651,9 +2969,12 @@ func TestAllDecodeSuccessCases(t *testing.T) {
 		v1.Value = v2
 
 		decodeSuccessCase{
-			name:       "Uint16Max",
-			wireFormat: "old",
-			input:      &v1,
+			name: "Uint16Max",
+			context: fidl.MarshalerContext{
+				EncodeUnionsAsXUnionBytes:   false,
+				DecodeUnionsFromXUnionBytes: false,
+			},
+			input: &v1,
 			bytes: []byte{
 				0xff, 0xff, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00,
 			},
@@ -2666,9 +2987,12 @@ func TestAllDecodeSuccessCases(t *testing.T) {
 		v1.Value = v2
 
 		decodeSuccessCase{
-			name:       "Uint32Zero",
-			wireFormat: "old",
-			input:      &v1,
+			name: "Uint32Zero",
+			context: fidl.MarshalerContext{
+				EncodeUnionsAsXUnionBytes:   false,
+				DecodeUnionsFromXUnionBytes: false,
+			},
+			input: &v1,
 			bytes: []byte{
 				0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00,
 			},
@@ -2681,9 +3005,12 @@ func TestAllDecodeSuccessCases(t *testing.T) {
 		v1.Value = v2
 
 		decodeSuccessCase{
-			name:       "Uint32Max",
-			wireFormat: "old",
-			input:      &v1,
+			name: "Uint32Max",
+			context: fidl.MarshalerContext{
+				EncodeUnionsAsXUnionBytes:   false,
+				DecodeUnionsFromXUnionBytes: false,
+			},
+			input: &v1,
 			bytes: []byte{
 				0xff, 0xff, 0xff, 0xff, 0x00, 0x00, 0x00, 0x00,
 			},
@@ -2696,9 +3023,12 @@ func TestAllDecodeSuccessCases(t *testing.T) {
 		v1.Value = v2
 
 		decodeSuccessCase{
-			name:       "Uint64Zero",
-			wireFormat: "old",
-			input:      &v1,
+			name: "Uint64Zero",
+			context: fidl.MarshalerContext{
+				EncodeUnionsAsXUnionBytes:   false,
+				DecodeUnionsFromXUnionBytes: false,
+			},
+			input: &v1,
 			bytes: []byte{
 				0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00,
 			},
@@ -2711,9 +3041,12 @@ func TestAllDecodeSuccessCases(t *testing.T) {
 		v1.Value = v2
 
 		decodeSuccessCase{
-			name:       "Uint64Max",
-			wireFormat: "old",
-			input:      &v1,
+			name: "Uint64Max",
+			context: fidl.MarshalerContext{
+				EncodeUnionsAsXUnionBytes:   false,
+				DecodeUnionsFromXUnionBytes: false,
+			},
+			input: &v1,
 			bytes: []byte{
 				0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff,
 			},
@@ -2726,9 +3059,12 @@ func TestAllDecodeSuccessCases(t *testing.T) {
 		v1.Value = v2
 
 		decodeSuccessCase{
-			name:       "Float32Zero",
-			wireFormat: "old",
-			input:      &v1,
+			name: "Float32Zero",
+			context: fidl.MarshalerContext{
+				EncodeUnionsAsXUnionBytes:   false,
+				DecodeUnionsFromXUnionBytes: false,
+			},
+			input: &v1,
 			bytes: []byte{
 				0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00,
 			},
@@ -2741,9 +3077,12 @@ func TestAllDecodeSuccessCases(t *testing.T) {
 		v1.Value = v2
 
 		decodeSuccessCase{
-			name:       "Float32One",
-			wireFormat: "old",
-			input:      &v1,
+			name: "Float32One",
+			context: fidl.MarshalerContext{
+				EncodeUnionsAsXUnionBytes:   false,
+				DecodeUnionsFromXUnionBytes: false,
+			},
+			input: &v1,
 			bytes: []byte{
 				0x00, 0x00, 0x80, 0x3f, 0x00, 0x00, 0x00, 0x00,
 			},
@@ -2756,9 +3095,12 @@ func TestAllDecodeSuccessCases(t *testing.T) {
 		v1.Value = v2
 
 		decodeSuccessCase{
-			name:       "Float32MinusOne",
-			wireFormat: "old",
-			input:      &v1,
+			name: "Float32MinusOne",
+			context: fidl.MarshalerContext{
+				EncodeUnionsAsXUnionBytes:   false,
+				DecodeUnionsFromXUnionBytes: false,
+			},
+			input: &v1,
 			bytes: []byte{
 				0x00, 0x00, 0x80, 0xbf, 0x00, 0x00, 0x00, 0x00,
 			},
@@ -2771,9 +3113,12 @@ func TestAllDecodeSuccessCases(t *testing.T) {
 		v1.Value = v2
 
 		decodeSuccessCase{
-			name:       "Float32Max",
-			wireFormat: "old",
-			input:      &v1,
+			name: "Float32Max",
+			context: fidl.MarshalerContext{
+				EncodeUnionsAsXUnionBytes:   false,
+				DecodeUnionsFromXUnionBytes: false,
+			},
+			input: &v1,
 			bytes: []byte{
 				0xff, 0xff, 0x7f, 0x7f, 0x00, 0x00, 0x00, 0x00,
 			},
@@ -2786,9 +3131,12 @@ func TestAllDecodeSuccessCases(t *testing.T) {
 		v1.Value = v2
 
 		decodeSuccessCase{
-			name:       "Float64Zero",
-			wireFormat: "old",
-			input:      &v1,
+			name: "Float64Zero",
+			context: fidl.MarshalerContext{
+				EncodeUnionsAsXUnionBytes:   false,
+				DecodeUnionsFromXUnionBytes: false,
+			},
+			input: &v1,
 			bytes: []byte{
 				0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00,
 			},
@@ -2801,9 +3149,12 @@ func TestAllDecodeSuccessCases(t *testing.T) {
 		v1.Value = v2
 
 		decodeSuccessCase{
-			name:       "Float64One",
-			wireFormat: "old",
-			input:      &v1,
+			name: "Float64One",
+			context: fidl.MarshalerContext{
+				EncodeUnionsAsXUnionBytes:   false,
+				DecodeUnionsFromXUnionBytes: false,
+			},
+			input: &v1,
 			bytes: []byte{
 				0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0xf0, 0x3f,
 			},
@@ -2816,9 +3167,12 @@ func TestAllDecodeSuccessCases(t *testing.T) {
 		v1.Value = v2
 
 		decodeSuccessCase{
-			name:       "Float64MinusOne",
-			wireFormat: "old",
-			input:      &v1,
+			name: "Float64MinusOne",
+			context: fidl.MarshalerContext{
+				EncodeUnionsAsXUnionBytes:   false,
+				DecodeUnionsFromXUnionBytes: false,
+			},
+			input: &v1,
 			bytes: []byte{
 				0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0xf0, 0xbf,
 			},
@@ -2831,9 +3185,12 @@ func TestAllDecodeSuccessCases(t *testing.T) {
 		v1.Value = v2
 
 		decodeSuccessCase{
-			name:       "Float64Max",
-			wireFormat: "old",
-			input:      &v1,
+			name: "Float64Max",
+			context: fidl.MarshalerContext{
+				EncodeUnionsAsXUnionBytes:   false,
+				DecodeUnionsFromXUnionBytes: false,
+			},
+			input: &v1,
 			bytes: []byte{
 				0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xef, 0x7f,
 			},
@@ -2848,9 +3205,12 @@ func TestAllDecodeSuccessCases(t *testing.T) {
 		v1.V = v2
 
 		decodeSuccessCase{
-			name:       "UnionWithBoundString",
-			wireFormat: "old",
-			input:      &v1,
+			name: "UnionWithBoundString",
+			context: fidl.MarshalerContext{
+				EncodeUnionsAsXUnionBytes:   false,
+				DecodeUnionsFromXUnionBytes: false,
+			},
+			input: &v1,
 			bytes: []byte{
 				0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00,
 				0x04, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00,
@@ -2868,14 +3228,14 @@ func TestAllDecodeSuccessCases(t *testing.T) {
 		v1.U = v2
 
 		decodeSuccessCase{
-			name:       "UnionMigration_SingleVariant_v1",
-			wireFormat: "v1",
-			input:      &v1,
+			name: "UnionMigration_SingleVariant",
+			context: fidl.MarshalerContext{
+				EncodeUnionsAsXUnionBytes:   false,
+				DecodeUnionsFromXUnionBytes: false,
+			},
+			input: &v1,
 			bytes: []byte{
-				0x01, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00,
-				0x08, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00,
-				0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff,
-				0x2a, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00,
+				0x00, 0x00, 0x00, 0x00, 0x2a, 0x00, 0x00, 0x00,
 			},
 		}.check(t)
 	}
@@ -2888,11 +3248,17 @@ func TestAllDecodeSuccessCases(t *testing.T) {
 		v1.U = v2
 
 		decodeSuccessCase{
-			name:       "UnionMigration_SingleVariant",
-			wireFormat: "old",
-			input:      &v1,
+			name: "UnionMigration_SingleVariant_v1",
+			context: fidl.MarshalerContext{
+				EncodeUnionsAsXUnionBytes:   true,
+				DecodeUnionsFromXUnionBytes: true,
+			},
+			input: &v1,
 			bytes: []byte{
-				0x00, 0x00, 0x00, 0x00, 0x2a, 0x00, 0x00, 0x00,
+				0x01, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00,
+				0x08, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00,
+				0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff,
+				0x2a, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00,
 			},
 		}.check(t)
 	}
@@ -2907,10 +3273,13 @@ func TestAllEncodeFailureCases(t *testing.T) {
 		v1.Xu = v2
 
 		encodeFailureCase{
-			name:       "StrictXUnion Field Not Set",
-			wireFormat: "old",
-			input:      &v1,
-			code:       fidl.ErrInvalidXUnionTag,
+			name: "StrictXUnion Field Not Set",
+			context: fidl.MarshalerContext{
+				EncodeUnionsAsXUnionBytes:   false,
+				DecodeUnionsFromXUnionBytes: false,
+			},
+			input: &v1,
+			code:  fidl.ErrInvalidXUnionTag,
 		}.check(t)
 	}
 
@@ -2920,10 +3289,13 @@ func TestAllEncodeFailureCases(t *testing.T) {
 		v1.Length2String = v2
 
 		encodeFailureCase{
-			name:       "StringExceedsLimit",
-			wireFormat: "old",
-			input:      &v1,
-			code:       fidl.ErrStringTooLong,
+			name: "StringExceedsLimit",
+			context: fidl.MarshalerContext{
+				EncodeUnionsAsXUnionBytes:   false,
+				DecodeUnionsFromXUnionBytes: false,
+			},
+			input: &v1,
+			code:  fidl.ErrStringTooLong,
 		}.check(t)
 	}
 
@@ -2935,10 +3307,13 @@ func TestAllEncodeFailureCases(t *testing.T) {
 		v1.V = v2
 
 		encodeFailureCase{
-			name:       "UnionWithBoundString_ExceedsBounds",
-			wireFormat: "old",
-			input:      &v1,
-			code:       fidl.ErrStringTooLong,
+			name: "UnionWithBoundString_ExceedsBounds",
+			context: fidl.MarshalerContext{
+				EncodeUnionsAsXUnionBytes:   false,
+				DecodeUnionsFromXUnionBytes: false,
+			},
+			input: &v1,
+			code:  fidl.ErrStringTooLong,
 		}.check(t)
 	}
 
@@ -2948,9 +3323,12 @@ func TestAllDecodeFailureCases(t *testing.T) {
 
 	{
 		decodeFailureCase{
-			name:       "StrictXUnion Field Unknown",
-			wireFormat: "old",
-			valTyp:     reflect.TypeOf((*conformance.TestStrictXUnionInStruct)(nil)),
+			name: "StrictXUnion Field Unknown",
+			context: fidl.MarshalerContext{
+				EncodeUnionsAsXUnionBytes:   false,
+				DecodeUnionsFromXUnionBytes: false,
+			},
+			valTyp: reflect.TypeOf((*conformance.TestStrictXUnionInStruct)(nil)),
 			bytes: []byte{
 				0x11, 0xba, 0x5e, 0xba, 0x00, 0x00, 0x00, 0x00,
 				0x08, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00,
@@ -2963,9 +3341,12 @@ func TestAllDecodeFailureCases(t *testing.T) {
 
 	{
 		decodeFailureCase{
-			name:       "NonEmptyStringWithNullPtrBody",
-			wireFormat: "old",
-			valTyp:     reflect.TypeOf((*conformance.StringWrapper)(nil)),
+			name: "NonEmptyStringWithNullPtrBody",
+			context: fidl.MarshalerContext{
+				EncodeUnionsAsXUnionBytes:   false,
+				DecodeUnionsFromXUnionBytes: false,
+			},
+			valTyp: reflect.TypeOf((*conformance.StringWrapper)(nil)),
 			bytes: []byte{
 				0x03, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00,
 				0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00,

@@ -679,7 +679,10 @@ func TestAllManualSuccessCases(t *testing.T) {
 	ipAddressConfig.SetDhcp(true)
 	successCase{
 		name:       "add-ethernet-device-request",
-		wireFormat: "old",
+		context: MarshalerContext {
+			DecodeUnionsFromXUnionBytes: false,
+			EncodeUnionsAsXUnionBytes: false,
+		},
 		input: &TestAddEthernetDeviceRequest{
 			TopologicalPath: "@/dev/sys/pci/00:03.0/e1000/ethernet",
 			Config: InterfaceConfig{
@@ -712,7 +715,10 @@ func TestAllManualSuccessCases(t *testing.T) {
 
 	successCase{
 		name:       "package-resolver-resolve-request",
-		wireFormat: "old",
+		context: MarshalerContext {
+			DecodeUnionsFromXUnionBytes: false,
+			EncodeUnionsAsXUnionBytes: false,
+		},
 		input: &TestPackageResolverResolveRequest{
 			PackageUrl: "a",
 			Selectors:  []string{"a"},
