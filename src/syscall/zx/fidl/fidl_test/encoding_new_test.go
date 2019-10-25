@@ -678,10 +678,10 @@ func TestAllManualSuccessCases(t *testing.T) {
 	var ipAddressConfig IpAddressConfig
 	ipAddressConfig.SetDhcp(true)
 	successCase{
-		name:       "add-ethernet-device-request",
-		context: MarshalerContext {
+		name: "add-ethernet-device-request",
+		context: MarshalerContext{
 			DecodeUnionsFromXUnionBytes: false,
-			EncodeUnionsAsXUnionBytes: false,
+			EncodeUnionsAsXUnionBytes:   false,
 		},
 		input: &TestAddEthernetDeviceRequest{
 			TopologicalPath: "@/dev/sys/pci/00:03.0/e1000/ethernet",
@@ -714,10 +714,10 @@ func TestAllManualSuccessCases(t *testing.T) {
 	}.check(t)
 
 	successCase{
-		name:       "package-resolver-resolve-request",
-		context: MarshalerContext {
+		name: "package-resolver-resolve-request",
+		context: MarshalerContext{
 			DecodeUnionsFromXUnionBytes: false,
-			EncodeUnionsAsXUnionBytes: false,
+			EncodeUnionsAsXUnionBytes:   false,
 		},
 		input: &TestPackageResolverResolveRequest{
 			PackageUrl: "a",
@@ -798,7 +798,7 @@ func TestTableCompatibilityWithY(t *testing.T) {
 func TestFailureNullableTable(t *testing.T) {
 	type TestNullableTable struct {
 		_ struct{}     `fidl:"s,123,456"`
-		A *SimpleTable `fidl:"0" fidl_offset_v1_no_ee:"0"`
+		A *SimpleTable `fidl:"0" fidl_offset_v1:"0"`
 	}
 	_, err := CreateMarshaler(TestNullableTable{})
 	if err == nil {
