@@ -149,9 +149,9 @@ func UnmarshalWithContext(ctx MarshalerContext, data []byte, handles []zx.Handle
 }
 
 const tagKey = "fidl"
-const tagSizeV1 = "fidl_size_v1_no_ee"
-const tagAlignmentV1 = "fidl_alignment_v1_no_ee"
-const tagOffsetV1 = "fidl_offset_v1_no_ee"
+const tagSizeV1 = "fidl_size_v1"
+const tagAlignmentV1 = "fidl_alignment_v1"
+const tagOffsetV1 = "fidl_offset_v1"
 
 type tagKind int
 
