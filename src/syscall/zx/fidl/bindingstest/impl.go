@@ -1249,6 +1249,12 @@ type Test1 interface {
 	EmptyResponse() error
 }
 
+type Test1WithBindingKey interface {
+	Echo(in *string, key_ _bindings.BindingKey) (*string, error)
+	NoResponse(key_ _bindings.BindingKey) error
+	EmptyResponse(key_ _bindings.BindingKey) error
+}
+
 type Test1TransitionalBase struct{}
 
 type Test1InterfaceRequest _bindings.InterfaceRequest
@@ -1262,7 +1268,7 @@ type Test1Stub struct {
 	Impl Test1
 }
 
-func (s_ *Test1Stub) DispatchImpl(ordinal_ uint64, data_ []byte, handles_ []_zx.Handle) (_bindings.Message, bool, error) {
+func (s_ *Test1Stub) DispatchImpl(key_ _bindings.BindingKey, ordinal_ uint64, data_ []byte, handles_ []_zx.Handle) (_bindings.Message, bool, error) {
 	switch ordinal_ {
 	case Test1EchoOrdinal:
 		fallthrough
@@ -1284,6 +1290,37 @@ func (s_ *Test1Stub) DispatchImpl(ordinal_ uint64, data_ []byte, handles_ []_zx.
 		fallthrough
 	case Test1EmptyResponseGenOrdinal:
 		err_ := s_.Impl.EmptyResponse()
+		return nil, true, err_
+	}
+	return nil, false, _bindings.ErrUnknownOrdinal
+}
+
+type Test1WithBindingKeyStub struct {
+	Impl Test1WithBindingKey
+}
+
+func (s_ *Test1WithBindingKeyStub) DispatchImpl(key_ _bindings.BindingKey, ordinal_ uint64, data_ []byte, handles_ []_zx.Handle) (_bindings.Message, bool, error) {
+	switch ordinal_ {
+	case Test1EchoOrdinal:
+		fallthrough
+	case Test1EchoGenOrdinal:
+		in_ := test1EchoRequest{}
+		if _, _, err_ := _bindings.Unmarshal(data_, handles_, &in_); err_ != nil {
+			return nil, false, err_
+		}
+		out, err_ := s_.Impl.Echo(in_.In, key_)
+		out_ := test1EchoResponse{}
+		out_.Out = out
+		return &out_, true, err_
+	case Test1NoResponseOrdinal:
+		fallthrough
+	case Test1NoResponseGenOrdinal:
+		err_ := s_.Impl.NoResponse(key_)
+		return nil, false, err_
+	case Test1EmptyResponseOrdinal:
+		fallthrough
+	case Test1EmptyResponseGenOrdinal:
+		err_ := s_.Impl.EmptyResponse(key_)
 		return nil, true, err_
 	}
 	return nil, false, _bindings.ErrUnknownOrdinal
@@ -1316,6 +1353,9 @@ type EthernetDeviceInterface _bindings.ChannelProxy
 type EthernetDevice interface {
 }
 
+type EthernetDeviceWithBindingKey interface {
+}
+
 type EthernetDeviceTransitionalBase struct{}
 
 type EthernetDeviceInterfaceRequest _bindings.InterfaceRequest
@@ -1329,7 +1369,17 @@ type EthernetDeviceStub struct {
 	Impl EthernetDevice
 }
 
-func (s_ *EthernetDeviceStub) DispatchImpl(ordinal_ uint64, data_ []byte, handles_ []_zx.Handle) (_bindings.Message, bool, error) {
+func (s_ *EthernetDeviceStub) DispatchImpl(key_ _bindings.BindingKey, ordinal_ uint64, data_ []byte, handles_ []_zx.Handle) (_bindings.Message, bool, error) {
+	switch ordinal_ {
+	}
+	return nil, false, _bindings.ErrUnknownOrdinal
+}
+
+type EthernetDeviceWithBindingKeyStub struct {
+	Impl EthernetDeviceWithBindingKey
+}
+
+func (s_ *EthernetDeviceWithBindingKeyStub) DispatchImpl(key_ _bindings.BindingKey, ordinal_ uint64, data_ []byte, handles_ []_zx.Handle) (_bindings.Message, bool, error) {
 	switch ordinal_ {
 	}
 	return nil, false, _bindings.ErrUnknownOrdinal
