@@ -70,9 +70,9 @@ func (msg *Range) Marshaler() _bindings.Marshaler {
 type I_dataTag uint64
 
 const (
-	Data_unknownData = 0          // 0x00000000
-	DataBytes        = 835814982  // 0x31d18646
-	DataBuffer       = 1925873109 // 0x72ca7dd5
+	Data_unknownData = 0 // 0x00000000
+	DataBytes        = 1 // 0x00000001
+	DataBuffer       = 2 // 0x00000002
 )
 
 // Binary data that might be stored inline or in a VMO.
@@ -85,16 +85,16 @@ type Data struct {
 	I_dataTag     `fidl:"x" fidl_size_v1:"24" fidl_alignment_v1:"8"`
 	I_unknownData []byte
 	// The binary data provided inline in the message.
-	Bytes []uint8 `fidl:"835814982," fidl_hashed_ord:"835814982" fidl_explicit_ord:"1"`
+	Bytes []uint8 `fidl:"1," fidl_hashed_ord:"835814982" fidl_explicit_ord:"1"`
 	// The binary data provided out-of-line in a `Buffer`.
-	Buffer Buffer `fidl:"1925873109" fidl_hashed_ord:"1925873109" fidl_explicit_ord:"2"`
+	Buffer Buffer `fidl:"2" fidl_hashed_ord:"1925873109" fidl_explicit_ord:"2"`
 }
 
 func (_m *Data) Which() I_dataTag {
 	switch _m.I_dataTag {
-	case 835814982:
+	case 1:
 		return DataBytes
-	case 1925873109:
+	case 2:
 		return DataBuffer
 	default:
 		return Data_unknownData

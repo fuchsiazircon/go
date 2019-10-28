@@ -600,6 +600,39 @@ func (msg *TestUcharEnumVec) Marshaler() _bindings.Marshaler {
 	return _mTestUcharEnumVec
 }
 
+type test1EchoRequest struct {
+	_  struct{} `fidl:"s" fidl_size_v1:"16" fidl_alignment_v1:"8"`
+	In *string  `fidl:"0," fidl_offset_v1:"0"`
+}
+
+var _mtest1EchoRequest = _bindings.CreateLazyMarshaler(test1EchoRequest{})
+
+func (msg *test1EchoRequest) Marshaler() _bindings.Marshaler {
+	return _mtest1EchoRequest
+}
+
+type test1EchoResponse struct {
+	_   struct{} `fidl:"s" fidl_size_v1:"16" fidl_alignment_v1:"8"`
+	Out *string  `fidl:"0," fidl_offset_v1:"0"`
+}
+
+var _mtest1EchoResponse = _bindings.CreateLazyMarshaler(test1EchoResponse{})
+
+func (msg *test1EchoResponse) Marshaler() _bindings.Marshaler {
+	return _mtest1EchoResponse
+}
+
+type test1SurpriseResponse struct {
+	_   struct{} `fidl:"s" fidl_size_v1:"16" fidl_alignment_v1:"8"`
+	Foo string   `fidl:"0," fidl_offset_v1:"0"`
+}
+
+var _mtest1SurpriseResponse = _bindings.CreateLazyMarshaler(test1SurpriseResponse{})
+
+func (msg *test1SurpriseResponse) Marshaler() _bindings.Marshaler {
+	return _mtest1SurpriseResponse
+}
+
 type I_union1Tag uint64
 
 const (
@@ -870,27 +903,27 @@ func IpAddressConfigWithDhcp(dhcp bool) IpAddressConfig {
 type I_xUnion1Tag uint64
 
 const (
-	XUnion1_unknownData = 0          // 0x00000000
-	XUnion1A            = 416714395  // 0x18d68e9b
-	XUnion1B            = 863456686  // 0x33774dae
-	XUnion1D            = 1912225229 // 0x71fa3dcd
+	XUnion1_unknownData = 0 // 0x00000000
+	XUnion1A            = 1 // 0x00000001
+	XUnion1B            = 2 // 0x00000002
+	XUnion1D            = 3 // 0x00000003
 )
 
 type XUnion1 struct {
 	I_xUnion1Tag  `fidl:"x" fidl_size_v1:"24" fidl_alignment_v1:"8"`
 	I_unknownData []byte
-	A             [3]int8    `fidl:"416714395" fidl_hashed_ord:"416714395" fidl_explicit_ord:"1"`
-	B             TestSimple `fidl:"863456686" fidl_hashed_ord:"863456686" fidl_explicit_ord:"2"`
-	D             float32    `fidl:"1912225229" fidl_hashed_ord:"1912225229" fidl_explicit_ord:"3"`
+	A             [3]int8    `fidl:"1" fidl_hashed_ord:"416714395" fidl_explicit_ord:"1"`
+	B             TestSimple `fidl:"2" fidl_hashed_ord:"863456686" fidl_explicit_ord:"2"`
+	D             float32    `fidl:"3" fidl_hashed_ord:"1912225229" fidl_explicit_ord:"3"`
 }
 
 func (_m *XUnion1) Which() I_xUnion1Tag {
 	switch _m.I_xUnion1Tag {
-	case 416714395:
+	case 1:
 		return XUnion1A
-	case 863456686:
+	case 2:
 		return XUnion1B
-	case 1912225229:
+	case 3:
 		return XUnion1D
 	default:
 		return XUnion1_unknownData
@@ -937,23 +970,23 @@ func XUnion1WithD(d float32) XUnion1 {
 type I_xUnionInsideXUnionTag uint64
 
 const (
-	XUnionInsideXUnion_unknownData = 0          // 0x00000000
-	XUnionInsideXUnionA            = 1100463121 // 0x4197bc11
-	XUnionInsideXUnionB            = 796211677  // 0x2f7539dd
+	XUnionInsideXUnion_unknownData = 0 // 0x00000000
+	XUnionInsideXUnionA            = 1 // 0x00000001
+	XUnionInsideXUnionB            = 2 // 0x00000002
 )
 
 type XUnionInsideXUnion struct {
 	I_xUnionInsideXUnionTag `fidl:"x" fidl_size_v1:"24" fidl_alignment_v1:"8"`
 	I_unknownData           []byte
-	A                       float32 `fidl:"1100463121" fidl_hashed_ord:"1100463121" fidl_explicit_ord:"1"`
-	B                       XUnion1 `fidl:"796211677" fidl_hashed_ord:"796211677" fidl_explicit_ord:"2"`
+	A                       float32 `fidl:"1" fidl_hashed_ord:"1100463121" fidl_explicit_ord:"1"`
+	B                       XUnion1 `fidl:"2" fidl_hashed_ord:"796211677" fidl_explicit_ord:"2"`
 }
 
 func (_m *XUnionInsideXUnion) Which() I_xUnionInsideXUnionTag {
 	switch _m.I_xUnionInsideXUnionTag {
-	case 1100463121:
+	case 1:
 		return XUnionInsideXUnionA
-	case 796211677:
+	case 2:
 		return XUnionInsideXUnionB
 	default:
 		return XUnionInsideXUnion_unknownData
@@ -989,16 +1022,16 @@ func XUnionInsideXUnionWithB(b XUnion1) XUnionInsideXUnion {
 type I_strictXUnion1Tag uint64
 
 const (
-	StrictXUnion1A = 1988029217 // 0x767eeb21
-	StrictXUnion1B = 1259078458 // 0x4b0c033a
-	StrictXUnion1D = 881204552  // 0x34861d48
+	StrictXUnion1A = 1 // 0x00000001
+	StrictXUnion1B = 2 // 0x00000002
+	StrictXUnion1D = 3 // 0x00000003
 )
 
 type StrictXUnion1 struct {
 	I_strictXUnion1Tag `fidl:"x!" fidl_size_v1:"24" fidl_alignment_v1:"8"`
-	A                  [3]int8    `fidl:"1988029217" fidl_hashed_ord:"1988029217" fidl_explicit_ord:"1"`
-	B                  TestSimple `fidl:"1259078458" fidl_hashed_ord:"1259078458" fidl_explicit_ord:"2"`
-	D                  float32    `fidl:"881204552" fidl_hashed_ord:"881204552" fidl_explicit_ord:"3"`
+	A                  [3]int8    `fidl:"1" fidl_hashed_ord:"1988029217" fidl_explicit_ord:"1"`
+	B                  TestSimple `fidl:"2" fidl_hashed_ord:"1259078458" fidl_explicit_ord:"2"`
+	D                  float32    `fidl:"3" fidl_hashed_ord:"881204552" fidl_explicit_ord:"3"`
 }
 
 func (_m *StrictXUnion1) Which() I_strictXUnion1Tag {
@@ -1221,39 +1254,6 @@ const (
 	Test1SurpriseGenOrdinal      uint64 = 0xf93fd4731796fd9
 )
 
-type test1EchoRequest struct {
-	_  struct{} `fidl:"s" fidl_size_v1:"16" fidl_alignment_v1:"0"`
-	In *string  `fidl:"16," fidl_offset_v1:"0"`
-}
-
-var _mtest1EchoRequest = _bindings.CreateLazyMarshaler(test1EchoRequest{})
-
-func (msg *test1EchoRequest) Marshaler() _bindings.Marshaler {
-	return _mtest1EchoRequest
-}
-
-type test1EchoResponse struct {
-	_   struct{} `fidl:"s" fidl_size_v1:"16" fidl_alignment_v1:"0"`
-	Out *string  `fidl:"16," fidl_offset_v1:"0"`
-}
-
-var _mtest1EchoResponse = _bindings.CreateLazyMarshaler(test1EchoResponse{})
-
-func (msg *test1EchoResponse) Marshaler() _bindings.Marshaler {
-	return _mtest1EchoResponse
-}
-
-type test1SurpriseResponse struct {
-	_   struct{} `fidl:"s" fidl_size_v1:"16" fidl_alignment_v1:"0"`
-	Foo string   `fidl:"16," fidl_offset_v1:"0"`
-}
-
-var _mtest1SurpriseResponse = _bindings.CreateLazyMarshaler(test1SurpriseResponse{})
-
-func (msg *test1SurpriseResponse) Marshaler() _bindings.Marshaler {
-	return _mtest1SurpriseResponse
-}
-
 type Test1Interface _bindings.ChannelProxy
 
 func (p *Test1Interface) Echo(in *string) (*string, error) {
@@ -1312,30 +1312,7 @@ type Test1Stub struct {
 }
 
 func (s_ *Test1Stub) DispatchImpl(ctx_ _bindings.Context, ordinal_ uint64, data_ []byte, handles_ []_zx.Handle) (_bindings.Message, bool, error) {
-	switch ordinal_ {
-	case Test1EchoOrdinal:
-		fallthrough
-	case Test1EchoGenOrdinal:
-		in_ := test1EchoRequest{}
-		if _, _, err_ := _bindings.UnmarshalWithContext(ctx_.GetMarshalerContext(), data_, handles_, &in_); err_ != nil {
-			return nil, false, err_
-		}
-		out, err_ := s_.Impl.Echo(in_.In)
-		out_ := test1EchoResponse{}
-		out_.Out = out
-		return &out_, true, err_
-	case Test1NoResponseOrdinal:
-		fallthrough
-	case Test1NoResponseGenOrdinal:
-		err_ := s_.Impl.NoResponse()
-		return nil, false, err_
-	case Test1EmptyResponseOrdinal:
-		fallthrough
-	case Test1EmptyResponseGenOrdinal:
-		err_ := s_.Impl.EmptyResponse()
-		return nil, true, err_
-	}
-	return nil, false, _bindings.ErrUnknownOrdinal
+	return s_.DispatchImplWithCtx(ordinal_, ctx_.GetMarshalerContext(), data_, handles_)
 }
 
 func (s_ *Test1Stub) DispatchImplWithCtx(ordinal_ uint64, ctx_ _bindings.MarshalerContext, data_ []byte, handles_ []_zx.Handle) (_bindings.Message, bool, error) {
@@ -1360,6 +1337,37 @@ func (s_ *Test1Stub) DispatchImplWithCtx(ordinal_ uint64, ctx_ _bindings.Marshal
 		fallthrough
 	case Test1EmptyResponseGenOrdinal:
 		err_ := s_.Impl.EmptyResponse()
+		return nil, true, err_
+	}
+	return nil, false, _bindings.ErrUnknownOrdinal
+}
+
+type Test1WithCtxStub struct {
+	Impl Test1WithCtx
+}
+
+func (s_ *Test1WithCtxStub) DispatchImpl(ctx_ _bindings.Context, ordinal_ uint64, data_ []byte, handles_ []_zx.Handle) (_bindings.Message, bool, error) {
+	switch ordinal_ {
+	case Test1EchoOrdinal:
+		fallthrough
+	case Test1EchoGenOrdinal:
+		in_ := test1EchoRequest{}
+		if _, _, err_ := _bindings.UnmarshalWithContext(ctx_.GetMarshalerContext(), data_, handles_, &in_); err_ != nil {
+			return nil, false, err_
+		}
+		out, err_ := s_.Impl.Echo(ctx_, in_.In)
+		out_ := test1EchoResponse{}
+		out_.Out = out
+		return &out_, true, err_
+	case Test1NoResponseOrdinal:
+		fallthrough
+	case Test1NoResponseGenOrdinal:
+		err_ := s_.Impl.NoResponse(ctx_)
+		return nil, false, err_
+	case Test1EmptyResponseOrdinal:
+		fallthrough
+	case Test1EmptyResponseGenOrdinal:
+		err_ := s_.Impl.EmptyResponse(ctx_)
 		return nil, true, err_
 	}
 	return nil, false, _bindings.ErrUnknownOrdinal
@@ -1411,12 +1419,20 @@ type EthernetDeviceStub struct {
 }
 
 func (s_ *EthernetDeviceStub) DispatchImpl(ctx_ _bindings.Context, ordinal_ uint64, data_ []byte, handles_ []_zx.Handle) (_bindings.Message, bool, error) {
+	return s_.DispatchImplWithCtx(ordinal_, ctx_.GetMarshalerContext(), data_, handles_)
+}
+
+func (s_ *EthernetDeviceStub) DispatchImplWithCtx(ordinal_ uint64, ctx_ _bindings.MarshalerContext, data_ []byte, handles_ []_zx.Handle) (_bindings.Message, bool, error) {
 	switch ordinal_ {
 	}
 	return nil, false, _bindings.ErrUnknownOrdinal
 }
 
-func (s_ *EthernetDeviceStub) DispatchImplWithCtx(ordinal_ uint64, ctx_ _bindings.MarshalerContext, data_ []byte, handles_ []_zx.Handle) (_bindings.Message, bool, error) {
+type EthernetDeviceWithCtxStub struct {
+	Impl EthernetDeviceWithCtx
+}
+
+func (s_ *EthernetDeviceWithCtxStub) DispatchImpl(ctx_ _bindings.Context, ordinal_ uint64, data_ []byte, handles_ []_zx.Handle) (_bindings.Message, bool, error) {
 	switch ordinal_ {
 	}
 	return nil, false, _bindings.ErrUnknownOrdinal
