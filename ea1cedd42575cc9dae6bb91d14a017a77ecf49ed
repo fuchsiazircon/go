@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "29496f49_024279d3",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 8,
+      "author": {
+        "id": 45797
+      },
+      "writtenOn": "2019-10-28T16:28:44Z",
+      "side": 1,
+      "message": "Maybe reference the Change-Id  I7ded080338f97e69219fbb8bbcc2e58e74e1b69f to be clear where this is coming from?",
+      "revId": "ea1cedd42575cc9dae6bb91d14a017a77ecf49ed",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    }
+  ]
+}
