@@ -1312,30 +1312,7 @@ type Test1Stub struct {
 }
 
 func (s_ *Test1Stub) DispatchImpl(ctx_ _bindings.Context, ordinal_ uint64, data_ []byte, handles_ []_zx.Handle) (_bindings.Message, bool, error) {
-	switch ordinal_ {
-	case Test1EchoOrdinal:
-		fallthrough
-	case Test1EchoGenOrdinal:
-		in_ := test1EchoRequest{}
-		if _, _, err_ := _bindings.UnmarshalWithContext(ctx_.GetMarshalerContext(), data_, handles_, &in_); err_ != nil {
-			return nil, false, err_
-		}
-		out, err_ := s_.Impl.Echo(in_.In)
-		out_ := test1EchoResponse{}
-		out_.Out = out
-		return &out_, true, err_
-	case Test1NoResponseOrdinal:
-		fallthrough
-	case Test1NoResponseGenOrdinal:
-		err_ := s_.Impl.NoResponse()
-		return nil, false, err_
-	case Test1EmptyResponseOrdinal:
-		fallthrough
-	case Test1EmptyResponseGenOrdinal:
-		err_ := s_.Impl.EmptyResponse()
-		return nil, true, err_
-	}
-	return nil, false, _bindings.ErrUnknownOrdinal
+	return s_.DispatchImplWithCtx(ordinal_, ctx_.GetMarshalerContext(), data_, handles_)
 }
 
 func (s_ *Test1Stub) DispatchImplWithCtx(ordinal_ uint64, ctx_ _bindings.MarshalerContext, data_ []byte, handles_ []_zx.Handle) (_bindings.Message, bool, error) {
@@ -1360,6 +1337,37 @@ func (s_ *Test1Stub) DispatchImplWithCtx(ordinal_ uint64, ctx_ _bindings.Marshal
 		fallthrough
 	case Test1EmptyResponseGenOrdinal:
 		err_ := s_.Impl.EmptyResponse()
+		return nil, true, err_
+	}
+	return nil, false, _bindings.ErrUnknownOrdinal
+}
+
+type Test1WithCtxStub struct {
+	Impl Test1WithCtx
+}
+
+func (s_ *Test1WithCtxStub) DispatchImpl(ctx_ _bindings.Context, ordinal_ uint64, data_ []byte, handles_ []_zx.Handle) (_bindings.Message, bool, error) {
+	switch ordinal_ {
+	case Test1EchoOrdinal:
+		fallthrough
+	case Test1EchoGenOrdinal:
+		in_ := test1EchoRequest{}
+		if _, _, err_ := _bindings.UnmarshalWithContext(ctx_.GetMarshalerContext(), data_, handles_, &in_); err_ != nil {
+			return nil, false, err_
+		}
+		out, err_ := s_.Impl.Echo(ctx_, in_.In)
+		out_ := test1EchoResponse{}
+		out_.Out = out
+		return &out_, true, err_
+	case Test1NoResponseOrdinal:
+		fallthrough
+	case Test1NoResponseGenOrdinal:
+		err_ := s_.Impl.NoResponse(ctx_)
+		return nil, false, err_
+	case Test1EmptyResponseOrdinal:
+		fallthrough
+	case Test1EmptyResponseGenOrdinal:
+		err_ := s_.Impl.EmptyResponse(ctx_)
 		return nil, true, err_
 	}
 	return nil, false, _bindings.ErrUnknownOrdinal
@@ -1411,12 +1419,20 @@ type EthernetDeviceStub struct {
 }
 
 func (s_ *EthernetDeviceStub) DispatchImpl(ctx_ _bindings.Context, ordinal_ uint64, data_ []byte, handles_ []_zx.Handle) (_bindings.Message, bool, error) {
+	return s_.DispatchImplWithCtx(ordinal_, ctx_.GetMarshalerContext(), data_, handles_)
+}
+
+func (s_ *EthernetDeviceStub) DispatchImplWithCtx(ordinal_ uint64, ctx_ _bindings.MarshalerContext, data_ []byte, handles_ []_zx.Handle) (_bindings.Message, bool, error) {
 	switch ordinal_ {
 	}
 	return nil, false, _bindings.ErrUnknownOrdinal
 }
 
-func (s_ *EthernetDeviceStub) DispatchImplWithCtx(ordinal_ uint64, ctx_ _bindings.MarshalerContext, data_ []byte, handles_ []_zx.Handle) (_bindings.Message, bool, error) {
+type EthernetDeviceWithCtxStub struct {
+	Impl EthernetDeviceWithCtx
+}
+
+func (s_ *EthernetDeviceWithCtxStub) DispatchImpl(ctx_ _bindings.Context, ordinal_ uint64, data_ []byte, handles_ []_zx.Handle) (_bindings.Message, bool, error) {
 	switch ordinal_ {
 	}
 	return nil, false, _bindings.ErrUnknownOrdinal

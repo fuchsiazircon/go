@@ -980,77 +980,7 @@ type NodeStub struct {
 }
 
 func (s_ *NodeStub) DispatchImpl(ctx_ _bindings.Context, ordinal_ uint64, data_ []byte, handles_ []_zx.Handle) (_bindings.Message, bool, error) {
-	switch ordinal_ {
-	case NodeCloneOrdinal:
-		fallthrough
-	case NodeCloneGenOrdinal:
-		in_ := nodeCloneRequest{}
-		if _, _, err_ := _bindings.UnmarshalWithContext(ctx_.GetMarshalerContext(), data_, handles_, &in_); err_ != nil {
-			return nil, false, err_
-		}
-		err_ := s_.Impl.Clone(in_.Flags, in_.Object)
-		return nil, false, err_
-	case NodeCloseOrdinal:
-		fallthrough
-	case NodeCloseGenOrdinal:
-		s, err_ := s_.Impl.Close()
-		out_ := nodeCloseResponse{}
-		out_.S = s
-		return &out_, true, err_
-	case NodeDescribeOrdinal:
-		fallthrough
-	case NodeDescribeGenOrdinal:
-		info, err_ := s_.Impl.Describe()
-		out_ := nodeDescribeResponse{}
-		out_.Info = info
-		return &out_, true, err_
-	case NodeSyncOrdinal:
-		fallthrough
-	case NodeSyncGenOrdinal:
-		s, err_ := s_.Impl.Sync()
-		out_ := nodeSyncResponse{}
-		out_.S = s
-		return &out_, true, err_
-	case NodeGetAttrOrdinal:
-		fallthrough
-	case NodeGetAttrGenOrdinal:
-		s, attributes, err_ := s_.Impl.GetAttr()
-		out_ := nodeGetAttrResponse{}
-		out_.S = s
-		out_.Attributes = attributes
-		return &out_, true, err_
-	case NodeSetAttrOrdinal:
-		fallthrough
-	case NodeSetAttrGenOrdinal:
-		in_ := nodeSetAttrRequest{}
-		if _, _, err_ := _bindings.UnmarshalWithContext(ctx_.GetMarshalerContext(), data_, handles_, &in_); err_ != nil {
-			return nil, false, err_
-		}
-		s, err_ := s_.Impl.SetAttr(in_.Flags, in_.Attributes)
-		out_ := nodeSetAttrResponse{}
-		out_.S = s
-		return &out_, true, err_
-	case NodeNodeGetFlagsOrdinal:
-		fallthrough
-	case NodeNodeGetFlagsGenOrdinal:
-		s, flags, err_ := s_.Impl.NodeGetFlags()
-		out_ := nodeNodeGetFlagsResponse{}
-		out_.S = s
-		out_.Flags = flags
-		return &out_, true, err_
-	case NodeNodeSetFlagsOrdinal:
-		fallthrough
-	case NodeNodeSetFlagsGenOrdinal:
-		in_ := nodeNodeSetFlagsRequest{}
-		if _, _, err_ := _bindings.UnmarshalWithContext(ctx_.GetMarshalerContext(), data_, handles_, &in_); err_ != nil {
-			return nil, false, err_
-		}
-		s, err_ := s_.Impl.NodeSetFlags(in_.Flags)
-		out_ := nodeNodeSetFlagsResponse{}
-		out_.S = s
-		return &out_, true, err_
-	}
-	return nil, false, _bindings.ErrUnknownOrdinal
+	return s_.DispatchImplWithCtx(ordinal_, ctx_.GetMarshalerContext(), data_, handles_)
 }
 
 func (s_ *NodeStub) DispatchImplWithCtx(ordinal_ uint64, ctx_ _bindings.MarshalerContext, data_ []byte, handles_ []_zx.Handle) (_bindings.Message, bool, error) {
@@ -1120,6 +1050,84 @@ func (s_ *NodeStub) DispatchImplWithCtx(ordinal_ uint64, ctx_ _bindings.Marshale
 			return nil, false, err_
 		}
 		s, err_ := s_.Impl.NodeSetFlags(in_.Flags)
+		out_ := nodeNodeSetFlagsResponse{}
+		out_.S = s
+		return &out_, true, err_
+	}
+	return nil, false, _bindings.ErrUnknownOrdinal
+}
+
+type NodeWithCtxStub struct {
+	Impl NodeWithCtx
+}
+
+func (s_ *NodeWithCtxStub) DispatchImpl(ctx_ _bindings.Context, ordinal_ uint64, data_ []byte, handles_ []_zx.Handle) (_bindings.Message, bool, error) {
+	switch ordinal_ {
+	case NodeCloneOrdinal:
+		fallthrough
+	case NodeCloneGenOrdinal:
+		in_ := nodeCloneRequest{}
+		if _, _, err_ := _bindings.UnmarshalWithContext(ctx_.GetMarshalerContext(), data_, handles_, &in_); err_ != nil {
+			return nil, false, err_
+		}
+		err_ := s_.Impl.Clone(ctx_, in_.Flags, in_.Object)
+		return nil, false, err_
+	case NodeCloseOrdinal:
+		fallthrough
+	case NodeCloseGenOrdinal:
+		s, err_ := s_.Impl.Close(ctx_)
+		out_ := nodeCloseResponse{}
+		out_.S = s
+		return &out_, true, err_
+	case NodeDescribeOrdinal:
+		fallthrough
+	case NodeDescribeGenOrdinal:
+		info, err_ := s_.Impl.Describe(ctx_)
+		out_ := nodeDescribeResponse{}
+		out_.Info = info
+		return &out_, true, err_
+	case NodeSyncOrdinal:
+		fallthrough
+	case NodeSyncGenOrdinal:
+		s, err_ := s_.Impl.Sync(ctx_)
+		out_ := nodeSyncResponse{}
+		out_.S = s
+		return &out_, true, err_
+	case NodeGetAttrOrdinal:
+		fallthrough
+	case NodeGetAttrGenOrdinal:
+		s, attributes, err_ := s_.Impl.GetAttr(ctx_)
+		out_ := nodeGetAttrResponse{}
+		out_.S = s
+		out_.Attributes = attributes
+		return &out_, true, err_
+	case NodeSetAttrOrdinal:
+		fallthrough
+	case NodeSetAttrGenOrdinal:
+		in_ := nodeSetAttrRequest{}
+		if _, _, err_ := _bindings.UnmarshalWithContext(ctx_.GetMarshalerContext(), data_, handles_, &in_); err_ != nil {
+			return nil, false, err_
+		}
+		s, err_ := s_.Impl.SetAttr(ctx_, in_.Flags, in_.Attributes)
+		out_ := nodeSetAttrResponse{}
+		out_.S = s
+		return &out_, true, err_
+	case NodeNodeGetFlagsOrdinal:
+		fallthrough
+	case NodeNodeGetFlagsGenOrdinal:
+		s, flags, err_ := s_.Impl.NodeGetFlags(ctx_)
+		out_ := nodeNodeGetFlagsResponse{}
+		out_.S = s
+		out_.Flags = flags
+		return &out_, true, err_
+	case NodeNodeSetFlagsOrdinal:
+		fallthrough
+	case NodeNodeSetFlagsGenOrdinal:
+		in_ := nodeNodeSetFlagsRequest{}
+		if _, _, err_ := _bindings.UnmarshalWithContext(ctx_.GetMarshalerContext(), data_, handles_, &in_); err_ != nil {
+			return nil, false, err_
+		}
+		s, err_ := s_.Impl.NodeSetFlags(ctx_, in_.Flags)
 		out_ := nodeNodeSetFlagsResponse{}
 		out_.S = s
 		return &out_, true, err_
@@ -2013,179 +2021,7 @@ type FileStub struct {
 }
 
 func (s_ *FileStub) DispatchImpl(ctx_ _bindings.Context, ordinal_ uint64, data_ []byte, handles_ []_zx.Handle) (_bindings.Message, bool, error) {
-	switch ordinal_ {
-	case FileCloneOrdinal:
-		fallthrough
-	case FileCloneGenOrdinal:
-		in_ := fileCloneRequest{}
-		if _, _, err_ := _bindings.UnmarshalWithContext(ctx_.GetMarshalerContext(), data_, handles_, &in_); err_ != nil {
-			return nil, false, err_
-		}
-		err_ := s_.Impl.Clone(in_.Flags, in_.Object)
-		return nil, false, err_
-	case FileCloseOrdinal:
-		fallthrough
-	case FileCloseGenOrdinal:
-		s, err_ := s_.Impl.Close()
-		out_ := fileCloseResponse{}
-		out_.S = s
-		return &out_, true, err_
-	case FileDescribeOrdinal:
-		fallthrough
-	case FileDescribeGenOrdinal:
-		info, err_ := s_.Impl.Describe()
-		out_ := fileDescribeResponse{}
-		out_.Info = info
-		return &out_, true, err_
-	case FileSyncOrdinal:
-		fallthrough
-	case FileSyncGenOrdinal:
-		s, err_ := s_.Impl.Sync()
-		out_ := fileSyncResponse{}
-		out_.S = s
-		return &out_, true, err_
-	case FileGetAttrOrdinal:
-		fallthrough
-	case FileGetAttrGenOrdinal:
-		s, attributes, err_ := s_.Impl.GetAttr()
-		out_ := fileGetAttrResponse{}
-		out_.S = s
-		out_.Attributes = attributes
-		return &out_, true, err_
-	case FileSetAttrOrdinal:
-		fallthrough
-	case FileSetAttrGenOrdinal:
-		in_ := fileSetAttrRequest{}
-		if _, _, err_ := _bindings.UnmarshalWithContext(ctx_.GetMarshalerContext(), data_, handles_, &in_); err_ != nil {
-			return nil, false, err_
-		}
-		s, err_ := s_.Impl.SetAttr(in_.Flags, in_.Attributes)
-		out_ := fileSetAttrResponse{}
-		out_.S = s
-		return &out_, true, err_
-	case FileNodeGetFlagsOrdinal:
-		fallthrough
-	case FileNodeGetFlagsGenOrdinal:
-		s, flags, err_ := s_.Impl.NodeGetFlags()
-		out_ := fileNodeGetFlagsResponse{}
-		out_.S = s
-		out_.Flags = flags
-		return &out_, true, err_
-	case FileNodeSetFlagsOrdinal:
-		fallthrough
-	case FileNodeSetFlagsGenOrdinal:
-		in_ := fileNodeSetFlagsRequest{}
-		if _, _, err_ := _bindings.UnmarshalWithContext(ctx_.GetMarshalerContext(), data_, handles_, &in_); err_ != nil {
-			return nil, false, err_
-		}
-		s, err_ := s_.Impl.NodeSetFlags(in_.Flags)
-		out_ := fileNodeSetFlagsResponse{}
-		out_.S = s
-		return &out_, true, err_
-	case FileReadOrdinal:
-		fallthrough
-	case FileReadGenOrdinal:
-		in_ := fileReadRequest{}
-		if _, _, err_ := _bindings.UnmarshalWithContext(ctx_.GetMarshalerContext(), data_, handles_, &in_); err_ != nil {
-			return nil, false, err_
-		}
-		s, data, err_ := s_.Impl.Read(in_.Count)
-		out_ := fileReadResponse{}
-		out_.S = s
-		out_.Data = data
-		return &out_, true, err_
-	case FileReadAtOrdinal:
-		fallthrough
-	case FileReadAtGenOrdinal:
-		in_ := fileReadAtRequest{}
-		if _, _, err_ := _bindings.UnmarshalWithContext(ctx_.GetMarshalerContext(), data_, handles_, &in_); err_ != nil {
-			return nil, false, err_
-		}
-		s, data, err_ := s_.Impl.ReadAt(in_.Count, in_.Offset)
-		out_ := fileReadAtResponse{}
-		out_.S = s
-		out_.Data = data
-		return &out_, true, err_
-	case FileWriteOrdinal:
-		fallthrough
-	case FileWriteGenOrdinal:
-		in_ := fileWriteRequest{}
-		if _, _, err_ := _bindings.UnmarshalWithContext(ctx_.GetMarshalerContext(), data_, handles_, &in_); err_ != nil {
-			return nil, false, err_
-		}
-		s, actual, err_ := s_.Impl.Write(in_.Data)
-		out_ := fileWriteResponse{}
-		out_.S = s
-		out_.Actual = actual
-		return &out_, true, err_
-	case FileWriteAtOrdinal:
-		fallthrough
-	case FileWriteAtGenOrdinal:
-		in_ := fileWriteAtRequest{}
-		if _, _, err_ := _bindings.UnmarshalWithContext(ctx_.GetMarshalerContext(), data_, handles_, &in_); err_ != nil {
-			return nil, false, err_
-		}
-		s, actual, err_ := s_.Impl.WriteAt(in_.Data, in_.Offset)
-		out_ := fileWriteAtResponse{}
-		out_.S = s
-		out_.Actual = actual
-		return &out_, true, err_
-	case FileSeekOrdinal:
-		fallthrough
-	case FileSeekGenOrdinal:
-		in_ := fileSeekRequest{}
-		if _, _, err_ := _bindings.UnmarshalWithContext(ctx_.GetMarshalerContext(), data_, handles_, &in_); err_ != nil {
-			return nil, false, err_
-		}
-		s, offset, err_ := s_.Impl.Seek(in_.Offset, in_.Start)
-		out_ := fileSeekResponse{}
-		out_.S = s
-		out_.Offset = offset
-		return &out_, true, err_
-	case FileTruncateOrdinal:
-		fallthrough
-	case FileTruncateGenOrdinal:
-		in_ := fileTruncateRequest{}
-		if _, _, err_ := _bindings.UnmarshalWithContext(ctx_.GetMarshalerContext(), data_, handles_, &in_); err_ != nil {
-			return nil, false, err_
-		}
-		s, err_ := s_.Impl.Truncate(in_.Length)
-		out_ := fileTruncateResponse{}
-		out_.S = s
-		return &out_, true, err_
-	case FileGetFlagsOrdinal:
-		fallthrough
-	case FileGetFlagsGenOrdinal:
-		s, flags, err_ := s_.Impl.GetFlags()
-		out_ := fileGetFlagsResponse{}
-		out_.S = s
-		out_.Flags = flags
-		return &out_, true, err_
-	case FileSetFlagsOrdinal:
-		fallthrough
-	case FileSetFlagsGenOrdinal:
-		in_ := fileSetFlagsRequest{}
-		if _, _, err_ := _bindings.UnmarshalWithContext(ctx_.GetMarshalerContext(), data_, handles_, &in_); err_ != nil {
-			return nil, false, err_
-		}
-		s, err_ := s_.Impl.SetFlags(in_.Flags)
-		out_ := fileSetFlagsResponse{}
-		out_.S = s
-		return &out_, true, err_
-	case FileGetBufferOrdinal:
-		fallthrough
-	case FileGetBufferGenOrdinal:
-		in_ := fileGetBufferRequest{}
-		if _, _, err_ := _bindings.UnmarshalWithContext(ctx_.GetMarshalerContext(), data_, handles_, &in_); err_ != nil {
-			return nil, false, err_
-		}
-		s, buffer, err_ := s_.Impl.GetBuffer(in_.Flags)
-		out_ := fileGetBufferResponse{}
-		out_.S = s
-		out_.Buffer = buffer
-		return &out_, true, err_
-	}
-	return nil, false, _bindings.ErrUnknownOrdinal
+	return s_.DispatchImplWithCtx(ordinal_, ctx_.GetMarshalerContext(), data_, handles_)
 }
 
 func (s_ *FileStub) DispatchImplWithCtx(ordinal_ uint64, ctx_ _bindings.MarshalerContext, data_ []byte, handles_ []_zx.Handle) (_bindings.Message, bool, error) {
@@ -2364,6 +2200,186 @@ func (s_ *FileStub) DispatchImplWithCtx(ordinal_ uint64, ctx_ _bindings.Marshale
 	return nil, false, _bindings.ErrUnknownOrdinal
 }
 
+type FileWithCtxStub struct {
+	Impl FileWithCtx
+}
+
+func (s_ *FileWithCtxStub) DispatchImpl(ctx_ _bindings.Context, ordinal_ uint64, data_ []byte, handles_ []_zx.Handle) (_bindings.Message, bool, error) {
+	switch ordinal_ {
+	case FileCloneOrdinal:
+		fallthrough
+	case FileCloneGenOrdinal:
+		in_ := fileCloneRequest{}
+		if _, _, err_ := _bindings.UnmarshalWithContext(ctx_.GetMarshalerContext(), data_, handles_, &in_); err_ != nil {
+			return nil, false, err_
+		}
+		err_ := s_.Impl.Clone(ctx_, in_.Flags, in_.Object)
+		return nil, false, err_
+	case FileCloseOrdinal:
+		fallthrough
+	case FileCloseGenOrdinal:
+		s, err_ := s_.Impl.Close(ctx_)
+		out_ := fileCloseResponse{}
+		out_.S = s
+		return &out_, true, err_
+	case FileDescribeOrdinal:
+		fallthrough
+	case FileDescribeGenOrdinal:
+		info, err_ := s_.Impl.Describe(ctx_)
+		out_ := fileDescribeResponse{}
+		out_.Info = info
+		return &out_, true, err_
+	case FileSyncOrdinal:
+		fallthrough
+	case FileSyncGenOrdinal:
+		s, err_ := s_.Impl.Sync(ctx_)
+		out_ := fileSyncResponse{}
+		out_.S = s
+		return &out_, true, err_
+	case FileGetAttrOrdinal:
+		fallthrough
+	case FileGetAttrGenOrdinal:
+		s, attributes, err_ := s_.Impl.GetAttr(ctx_)
+		out_ := fileGetAttrResponse{}
+		out_.S = s
+		out_.Attributes = attributes
+		return &out_, true, err_
+	case FileSetAttrOrdinal:
+		fallthrough
+	case FileSetAttrGenOrdinal:
+		in_ := fileSetAttrRequest{}
+		if _, _, err_ := _bindings.UnmarshalWithContext(ctx_.GetMarshalerContext(), data_, handles_, &in_); err_ != nil {
+			return nil, false, err_
+		}
+		s, err_ := s_.Impl.SetAttr(ctx_, in_.Flags, in_.Attributes)
+		out_ := fileSetAttrResponse{}
+		out_.S = s
+		return &out_, true, err_
+	case FileNodeGetFlagsOrdinal:
+		fallthrough
+	case FileNodeGetFlagsGenOrdinal:
+		s, flags, err_ := s_.Impl.NodeGetFlags(ctx_)
+		out_ := fileNodeGetFlagsResponse{}
+		out_.S = s
+		out_.Flags = flags
+		return &out_, true, err_
+	case FileNodeSetFlagsOrdinal:
+		fallthrough
+	case FileNodeSetFlagsGenOrdinal:
+		in_ := fileNodeSetFlagsRequest{}
+		if _, _, err_ := _bindings.UnmarshalWithContext(ctx_.GetMarshalerContext(), data_, handles_, &in_); err_ != nil {
+			return nil, false, err_
+		}
+		s, err_ := s_.Impl.NodeSetFlags(ctx_, in_.Flags)
+		out_ := fileNodeSetFlagsResponse{}
+		out_.S = s
+		return &out_, true, err_
+	case FileReadOrdinal:
+		fallthrough
+	case FileReadGenOrdinal:
+		in_ := fileReadRequest{}
+		if _, _, err_ := _bindings.UnmarshalWithContext(ctx_.GetMarshalerContext(), data_, handles_, &in_); err_ != nil {
+			return nil, false, err_
+		}
+		s, data, err_ := s_.Impl.Read(ctx_, in_.Count)
+		out_ := fileReadResponse{}
+		out_.S = s
+		out_.Data = data
+		return &out_, true, err_
+	case FileReadAtOrdinal:
+		fallthrough
+	case FileReadAtGenOrdinal:
+		in_ := fileReadAtRequest{}
+		if _, _, err_ := _bindings.UnmarshalWithContext(ctx_.GetMarshalerContext(), data_, handles_, &in_); err_ != nil {
+			return nil, false, err_
+		}
+		s, data, err_ := s_.Impl.ReadAt(ctx_, in_.Count, in_.Offset)
+		out_ := fileReadAtResponse{}
+		out_.S = s
+		out_.Data = data
+		return &out_, true, err_
+	case FileWriteOrdinal:
+		fallthrough
+	case FileWriteGenOrdinal:
+		in_ := fileWriteRequest{}
+		if _, _, err_ := _bindings.UnmarshalWithContext(ctx_.GetMarshalerContext(), data_, handles_, &in_); err_ != nil {
+			return nil, false, err_
+		}
+		s, actual, err_ := s_.Impl.Write(ctx_, in_.Data)
+		out_ := fileWriteResponse{}
+		out_.S = s
+		out_.Actual = actual
+		return &out_, true, err_
+	case FileWriteAtOrdinal:
+		fallthrough
+	case FileWriteAtGenOrdinal:
+		in_ := fileWriteAtRequest{}
+		if _, _, err_ := _bindings.UnmarshalWithContext(ctx_.GetMarshalerContext(), data_, handles_, &in_); err_ != nil {
+			return nil, false, err_
+		}
+		s, actual, err_ := s_.Impl.WriteAt(ctx_, in_.Data, in_.Offset)
+		out_ := fileWriteAtResponse{}
+		out_.S = s
+		out_.Actual = actual
+		return &out_, true, err_
+	case FileSeekOrdinal:
+		fallthrough
+	case FileSeekGenOrdinal:
+		in_ := fileSeekRequest{}
+		if _, _, err_ := _bindings.UnmarshalWithContext(ctx_.GetMarshalerContext(), data_, handles_, &in_); err_ != nil {
+			return nil, false, err_
+		}
+		s, offset, err_ := s_.Impl.Seek(ctx_, in_.Offset, in_.Start)
+		out_ := fileSeekResponse{}
+		out_.S = s
+		out_.Offset = offset
+		return &out_, true, err_
+	case FileTruncateOrdinal:
+		fallthrough
+	case FileTruncateGenOrdinal:
+		in_ := fileTruncateRequest{}
+		if _, _, err_ := _bindings.UnmarshalWithContext(ctx_.GetMarshalerContext(), data_, handles_, &in_); err_ != nil {
+			return nil, false, err_
+		}
+		s, err_ := s_.Impl.Truncate(ctx_, in_.Length)
+		out_ := fileTruncateResponse{}
+		out_.S = s
+		return &out_, true, err_
+	case FileGetFlagsOrdinal:
+		fallthrough
+	case FileGetFlagsGenOrdinal:
+		s, flags, err_ := s_.Impl.GetFlags(ctx_)
+		out_ := fileGetFlagsResponse{}
+		out_.S = s
+		out_.Flags = flags
+		return &out_, true, err_
+	case FileSetFlagsOrdinal:
+		fallthrough
+	case FileSetFlagsGenOrdinal:
+		in_ := fileSetFlagsRequest{}
+		if _, _, err_ := _bindings.UnmarshalWithContext(ctx_.GetMarshalerContext(), data_, handles_, &in_); err_ != nil {
+			return nil, false, err_
+		}
+		s, err_ := s_.Impl.SetFlags(ctx_, in_.Flags)
+		out_ := fileSetFlagsResponse{}
+		out_.S = s
+		return &out_, true, err_
+	case FileGetBufferOrdinal:
+		fallthrough
+	case FileGetBufferGenOrdinal:
+		in_ := fileGetBufferRequest{}
+		if _, _, err_ := _bindings.UnmarshalWithContext(ctx_.GetMarshalerContext(), data_, handles_, &in_); err_ != nil {
+			return nil, false, err_
+		}
+		s, buffer, err_ := s_.Impl.GetBuffer(ctx_, in_.Flags)
+		out_ := fileGetBufferResponse{}
+		out_.S = s
+		out_.Buffer = buffer
+		return &out_, true, err_
+	}
+	return nil, false, _bindings.ErrUnknownOrdinal
+}
+
 type FileService struct {
 	_bindings.BindingSet
 }
@@ -2445,18 +2461,7 @@ type DirectoryWatcherStub struct {
 }
 
 func (s_ *DirectoryWatcherStub) DispatchImpl(ctx_ _bindings.Context, ordinal_ uint64, data_ []byte, handles_ []_zx.Handle) (_bindings.Message, bool, error) {
-	switch ordinal_ {
-	case DirectoryWatcherOnEventOrdinal:
-		fallthrough
-	case DirectoryWatcherOnEventGenOrdinal:
-		in_ := directoryWatcherOnEventRequest{}
-		if _, _, err_ := _bindings.UnmarshalWithContext(ctx_.GetMarshalerContext(), data_, handles_, &in_); err_ != nil {
-			return nil, false, err_
-		}
-		err_ := s_.Impl.OnEvent(in_.Events)
-		return nil, false, err_
-	}
-	return nil, false, _bindings.ErrUnknownOrdinal
+	return s_.DispatchImplWithCtx(ordinal_, ctx_.GetMarshalerContext(), data_, handles_)
 }
 
 func (s_ *DirectoryWatcherStub) DispatchImplWithCtx(ordinal_ uint64, ctx_ _bindings.MarshalerContext, data_ []byte, handles_ []_zx.Handle) (_bindings.Message, bool, error) {
@@ -2469,6 +2474,25 @@ func (s_ *DirectoryWatcherStub) DispatchImplWithCtx(ordinal_ uint64, ctx_ _bindi
 			return nil, false, err_
 		}
 		err_ := s_.Impl.OnEvent(in_.Events)
+		return nil, false, err_
+	}
+	return nil, false, _bindings.ErrUnknownOrdinal
+}
+
+type DirectoryWatcherWithCtxStub struct {
+	Impl DirectoryWatcherWithCtx
+}
+
+func (s_ *DirectoryWatcherWithCtxStub) DispatchImpl(ctx_ _bindings.Context, ordinal_ uint64, data_ []byte, handles_ []_zx.Handle) (_bindings.Message, bool, error) {
+	switch ordinal_ {
+	case DirectoryWatcherOnEventOrdinal:
+		fallthrough
+	case DirectoryWatcherOnEventGenOrdinal:
+		in_ := directoryWatcherOnEventRequest{}
+		if _, _, err_ := _bindings.UnmarshalWithContext(ctx_.GetMarshalerContext(), data_, handles_, &in_); err_ != nil {
+			return nil, false, err_
+		}
+		err_ := s_.Impl.OnEvent(ctx_, in_.Events)
 		return nil, false, err_
 	}
 	return nil, false, _bindings.ErrUnknownOrdinal
@@ -3524,157 +3548,7 @@ type DirectoryStub struct {
 }
 
 func (s_ *DirectoryStub) DispatchImpl(ctx_ _bindings.Context, ordinal_ uint64, data_ []byte, handles_ []_zx.Handle) (_bindings.Message, bool, error) {
-	switch ordinal_ {
-	case DirectoryCloneOrdinal:
-		fallthrough
-	case DirectoryCloneGenOrdinal:
-		in_ := directoryCloneRequest{}
-		if _, _, err_ := _bindings.UnmarshalWithContext(ctx_.GetMarshalerContext(), data_, handles_, &in_); err_ != nil {
-			return nil, false, err_
-		}
-		err_ := s_.Impl.Clone(in_.Flags, in_.Object)
-		return nil, false, err_
-	case DirectoryCloseOrdinal:
-		fallthrough
-	case DirectoryCloseGenOrdinal:
-		s, err_ := s_.Impl.Close()
-		out_ := directoryCloseResponse{}
-		out_.S = s
-		return &out_, true, err_
-	case DirectoryDescribeOrdinal:
-		fallthrough
-	case DirectoryDescribeGenOrdinal:
-		info, err_ := s_.Impl.Describe()
-		out_ := directoryDescribeResponse{}
-		out_.Info = info
-		return &out_, true, err_
-	case DirectorySyncOrdinal:
-		fallthrough
-	case DirectorySyncGenOrdinal:
-		s, err_ := s_.Impl.Sync()
-		out_ := directorySyncResponse{}
-		out_.S = s
-		return &out_, true, err_
-	case DirectoryGetAttrOrdinal:
-		fallthrough
-	case DirectoryGetAttrGenOrdinal:
-		s, attributes, err_ := s_.Impl.GetAttr()
-		out_ := directoryGetAttrResponse{}
-		out_.S = s
-		out_.Attributes = attributes
-		return &out_, true, err_
-	case DirectorySetAttrOrdinal:
-		fallthrough
-	case DirectorySetAttrGenOrdinal:
-		in_ := directorySetAttrRequest{}
-		if _, _, err_ := _bindings.UnmarshalWithContext(ctx_.GetMarshalerContext(), data_, handles_, &in_); err_ != nil {
-			return nil, false, err_
-		}
-		s, err_ := s_.Impl.SetAttr(in_.Flags, in_.Attributes)
-		out_ := directorySetAttrResponse{}
-		out_.S = s
-		return &out_, true, err_
-	case DirectoryNodeGetFlagsOrdinal:
-		fallthrough
-	case DirectoryNodeGetFlagsGenOrdinal:
-		s, flags, err_ := s_.Impl.NodeGetFlags()
-		out_ := directoryNodeGetFlagsResponse{}
-		out_.S = s
-		out_.Flags = flags
-		return &out_, true, err_
-	case DirectoryNodeSetFlagsOrdinal:
-		fallthrough
-	case DirectoryNodeSetFlagsGenOrdinal:
-		in_ := directoryNodeSetFlagsRequest{}
-		if _, _, err_ := _bindings.UnmarshalWithContext(ctx_.GetMarshalerContext(), data_, handles_, &in_); err_ != nil {
-			return nil, false, err_
-		}
-		s, err_ := s_.Impl.NodeSetFlags(in_.Flags)
-		out_ := directoryNodeSetFlagsResponse{}
-		out_.S = s
-		return &out_, true, err_
-	case DirectoryOpenOrdinal:
-		fallthrough
-	case DirectoryOpenGenOrdinal:
-		in_ := directoryOpenRequest{}
-		if _, _, err_ := _bindings.UnmarshalWithContext(ctx_.GetMarshalerContext(), data_, handles_, &in_); err_ != nil {
-			return nil, false, err_
-		}
-		err_ := s_.Impl.Open(in_.Flags, in_.Mode, in_.Path, in_.Object)
-		return nil, false, err_
-	case DirectoryUnlinkOrdinal:
-		fallthrough
-	case DirectoryUnlinkGenOrdinal:
-		in_ := directoryUnlinkRequest{}
-		if _, _, err_ := _bindings.UnmarshalWithContext(ctx_.GetMarshalerContext(), data_, handles_, &in_); err_ != nil {
-			return nil, false, err_
-		}
-		s, err_ := s_.Impl.Unlink(in_.Path)
-		out_ := directoryUnlinkResponse{}
-		out_.S = s
-		return &out_, true, err_
-	case DirectoryReadDirentsOrdinal:
-		fallthrough
-	case DirectoryReadDirentsGenOrdinal:
-		in_ := directoryReadDirentsRequest{}
-		if _, _, err_ := _bindings.UnmarshalWithContext(ctx_.GetMarshalerContext(), data_, handles_, &in_); err_ != nil {
-			return nil, false, err_
-		}
-		s, dirents, err_ := s_.Impl.ReadDirents(in_.MaxBytes)
-		out_ := directoryReadDirentsResponse{}
-		out_.S = s
-		out_.Dirents = dirents
-		return &out_, true, err_
-	case DirectoryRewindOrdinal:
-		fallthrough
-	case DirectoryRewindGenOrdinal:
-		s, err_ := s_.Impl.Rewind()
-		out_ := directoryRewindResponse{}
-		out_.S = s
-		return &out_, true, err_
-	case DirectoryGetTokenOrdinal:
-		fallthrough
-	case DirectoryGetTokenGenOrdinal:
-		s, token, err_ := s_.Impl.GetToken()
-		out_ := directoryGetTokenResponse{}
-		out_.S = s
-		out_.Token = token
-		return &out_, true, err_
-	case DirectoryRenameOrdinal:
-		fallthrough
-	case DirectoryRenameGenOrdinal:
-		in_ := directoryRenameRequest{}
-		if _, _, err_ := _bindings.UnmarshalWithContext(ctx_.GetMarshalerContext(), data_, handles_, &in_); err_ != nil {
-			return nil, false, err_
-		}
-		s, err_ := s_.Impl.Rename(in_.Src, in_.DstParentToken, in_.Dst)
-		out_ := directoryRenameResponse{}
-		out_.S = s
-		return &out_, true, err_
-	case DirectoryLinkOrdinal:
-		fallthrough
-	case DirectoryLinkGenOrdinal:
-		in_ := directoryLinkRequest{}
-		if _, _, err_ := _bindings.UnmarshalWithContext(ctx_.GetMarshalerContext(), data_, handles_, &in_); err_ != nil {
-			return nil, false, err_
-		}
-		s, err_ := s_.Impl.Link(in_.Src, in_.DstParentToken, in_.Dst)
-		out_ := directoryLinkResponse{}
-		out_.S = s
-		return &out_, true, err_
-	case DirectoryWatchOrdinal:
-		fallthrough
-	case DirectoryWatchGenOrdinal:
-		in_ := directoryWatchRequest{}
-		if _, _, err_ := _bindings.UnmarshalWithContext(ctx_.GetMarshalerContext(), data_, handles_, &in_); err_ != nil {
-			return nil, false, err_
-		}
-		s, err_ := s_.Impl.Watch(in_.Mask, in_.Options, in_.Watcher)
-		out_ := directoryWatchResponse{}
-		out_.S = s
-		return &out_, true, err_
-	}
-	return nil, false, _bindings.ErrUnknownOrdinal
+	return s_.DispatchImplWithCtx(ordinal_, ctx_.GetMarshalerContext(), data_, handles_)
 }
 
 func (s_ *DirectoryStub) DispatchImplWithCtx(ordinal_ uint64, ctx_ _bindings.MarshalerContext, data_ []byte, handles_ []_zx.Handle) (_bindings.Message, bool, error) {
@@ -3824,6 +3698,164 @@ func (s_ *DirectoryStub) DispatchImplWithCtx(ordinal_ uint64, ctx_ _bindings.Mar
 			return nil, false, err_
 		}
 		s, err_ := s_.Impl.Watch(in_.Mask, in_.Options, in_.Watcher)
+		out_ := directoryWatchResponse{}
+		out_.S = s
+		return &out_, true, err_
+	}
+	return nil, false, _bindings.ErrUnknownOrdinal
+}
+
+type DirectoryWithCtxStub struct {
+	Impl DirectoryWithCtx
+}
+
+func (s_ *DirectoryWithCtxStub) DispatchImpl(ctx_ _bindings.Context, ordinal_ uint64, data_ []byte, handles_ []_zx.Handle) (_bindings.Message, bool, error) {
+	switch ordinal_ {
+	case DirectoryCloneOrdinal:
+		fallthrough
+	case DirectoryCloneGenOrdinal:
+		in_ := directoryCloneRequest{}
+		if _, _, err_ := _bindings.UnmarshalWithContext(ctx_.GetMarshalerContext(), data_, handles_, &in_); err_ != nil {
+			return nil, false, err_
+		}
+		err_ := s_.Impl.Clone(ctx_, in_.Flags, in_.Object)
+		return nil, false, err_
+	case DirectoryCloseOrdinal:
+		fallthrough
+	case DirectoryCloseGenOrdinal:
+		s, err_ := s_.Impl.Close(ctx_)
+		out_ := directoryCloseResponse{}
+		out_.S = s
+		return &out_, true, err_
+	case DirectoryDescribeOrdinal:
+		fallthrough
+	case DirectoryDescribeGenOrdinal:
+		info, err_ := s_.Impl.Describe(ctx_)
+		out_ := directoryDescribeResponse{}
+		out_.Info = info
+		return &out_, true, err_
+	case DirectorySyncOrdinal:
+		fallthrough
+	case DirectorySyncGenOrdinal:
+		s, err_ := s_.Impl.Sync(ctx_)
+		out_ := directorySyncResponse{}
+		out_.S = s
+		return &out_, true, err_
+	case DirectoryGetAttrOrdinal:
+		fallthrough
+	case DirectoryGetAttrGenOrdinal:
+		s, attributes, err_ := s_.Impl.GetAttr(ctx_)
+		out_ := directoryGetAttrResponse{}
+		out_.S = s
+		out_.Attributes = attributes
+		return &out_, true, err_
+	case DirectorySetAttrOrdinal:
+		fallthrough
+	case DirectorySetAttrGenOrdinal:
+		in_ := directorySetAttrRequest{}
+		if _, _, err_ := _bindings.UnmarshalWithContext(ctx_.GetMarshalerContext(), data_, handles_, &in_); err_ != nil {
+			return nil, false, err_
+		}
+		s, err_ := s_.Impl.SetAttr(ctx_, in_.Flags, in_.Attributes)
+		out_ := directorySetAttrResponse{}
+		out_.S = s
+		return &out_, true, err_
+	case DirectoryNodeGetFlagsOrdinal:
+		fallthrough
+	case DirectoryNodeGetFlagsGenOrdinal:
+		s, flags, err_ := s_.Impl.NodeGetFlags(ctx_)
+		out_ := directoryNodeGetFlagsResponse{}
+		out_.S = s
+		out_.Flags = flags
+		return &out_, true, err_
+	case DirectoryNodeSetFlagsOrdinal:
+		fallthrough
+	case DirectoryNodeSetFlagsGenOrdinal:
+		in_ := directoryNodeSetFlagsRequest{}
+		if _, _, err_ := _bindings.UnmarshalWithContext(ctx_.GetMarshalerContext(), data_, handles_, &in_); err_ != nil {
+			return nil, false, err_
+		}
+		s, err_ := s_.Impl.NodeSetFlags(ctx_, in_.Flags)
+		out_ := directoryNodeSetFlagsResponse{}
+		out_.S = s
+		return &out_, true, err_
+	case DirectoryOpenOrdinal:
+		fallthrough
+	case DirectoryOpenGenOrdinal:
+		in_ := directoryOpenRequest{}
+		if _, _, err_ := _bindings.UnmarshalWithContext(ctx_.GetMarshalerContext(), data_, handles_, &in_); err_ != nil {
+			return nil, false, err_
+		}
+		err_ := s_.Impl.Open(ctx_, in_.Flags, in_.Mode, in_.Path, in_.Object)
+		return nil, false, err_
+	case DirectoryUnlinkOrdinal:
+		fallthrough
+	case DirectoryUnlinkGenOrdinal:
+		in_ := directoryUnlinkRequest{}
+		if _, _, err_ := _bindings.UnmarshalWithContext(ctx_.GetMarshalerContext(), data_, handles_, &in_); err_ != nil {
+			return nil, false, err_
+		}
+		s, err_ := s_.Impl.Unlink(ctx_, in_.Path)
+		out_ := directoryUnlinkResponse{}
+		out_.S = s
+		return &out_, true, err_
+	case DirectoryReadDirentsOrdinal:
+		fallthrough
+	case DirectoryReadDirentsGenOrdinal:
+		in_ := directoryReadDirentsRequest{}
+		if _, _, err_ := _bindings.UnmarshalWithContext(ctx_.GetMarshalerContext(), data_, handles_, &in_); err_ != nil {
+			return nil, false, err_
+		}
+		s, dirents, err_ := s_.Impl.ReadDirents(ctx_, in_.MaxBytes)
+		out_ := directoryReadDirentsResponse{}
+		out_.S = s
+		out_.Dirents = dirents
+		return &out_, true, err_
+	case DirectoryRewindOrdinal:
+		fallthrough
+	case DirectoryRewindGenOrdinal:
+		s, err_ := s_.Impl.Rewind(ctx_)
+		out_ := directoryRewindResponse{}
+		out_.S = s
+		return &out_, true, err_
+	case DirectoryGetTokenOrdinal:
+		fallthrough
+	case DirectoryGetTokenGenOrdinal:
+		s, token, err_ := s_.Impl.GetToken(ctx_)
+		out_ := directoryGetTokenResponse{}
+		out_.S = s
+		out_.Token = token
+		return &out_, true, err_
+	case DirectoryRenameOrdinal:
+		fallthrough
+	case DirectoryRenameGenOrdinal:
+		in_ := directoryRenameRequest{}
+		if _, _, err_ := _bindings.UnmarshalWithContext(ctx_.GetMarshalerContext(), data_, handles_, &in_); err_ != nil {
+			return nil, false, err_
+		}
+		s, err_ := s_.Impl.Rename(ctx_, in_.Src, in_.DstParentToken, in_.Dst)
+		out_ := directoryRenameResponse{}
+		out_.S = s
+		return &out_, true, err_
+	case DirectoryLinkOrdinal:
+		fallthrough
+	case DirectoryLinkGenOrdinal:
+		in_ := directoryLinkRequest{}
+		if _, _, err_ := _bindings.UnmarshalWithContext(ctx_.GetMarshalerContext(), data_, handles_, &in_); err_ != nil {
+			return nil, false, err_
+		}
+		s, err_ := s_.Impl.Link(ctx_, in_.Src, in_.DstParentToken, in_.Dst)
+		out_ := directoryLinkResponse{}
+		out_.S = s
+		return &out_, true, err_
+	case DirectoryWatchOrdinal:
+		fallthrough
+	case DirectoryWatchGenOrdinal:
+		in_ := directoryWatchRequest{}
+		if _, _, err_ := _bindings.UnmarshalWithContext(ctx_.GetMarshalerContext(), data_, handles_, &in_); err_ != nil {
+			return nil, false, err_
+		}
+		s, err_ := s_.Impl.Watch(ctx_, in_.Mask, in_.Options, in_.Watcher)
 		out_ := directoryWatchResponse{}
 		out_.S = s
 		return &out_, true, err_
@@ -5092,210 +5124,7 @@ type DirectoryAdminStub struct {
 }
 
 func (s_ *DirectoryAdminStub) DispatchImpl(ctx_ _bindings.Context, ordinal_ uint64, data_ []byte, handles_ []_zx.Handle) (_bindings.Message, bool, error) {
-	switch ordinal_ {
-	case DirectoryAdminCloneOrdinal:
-		fallthrough
-	case DirectoryAdminCloneGenOrdinal:
-		in_ := directoryAdminCloneRequest{}
-		if _, _, err_ := _bindings.UnmarshalWithContext(ctx_.GetMarshalerContext(), data_, handles_, &in_); err_ != nil {
-			return nil, false, err_
-		}
-		err_ := s_.Impl.Clone(in_.Flags, in_.Object)
-		return nil, false, err_
-	case DirectoryAdminCloseOrdinal:
-		fallthrough
-	case DirectoryAdminCloseGenOrdinal:
-		s, err_ := s_.Impl.Close()
-		out_ := directoryAdminCloseResponse{}
-		out_.S = s
-		return &out_, true, err_
-	case DirectoryAdminDescribeOrdinal:
-		fallthrough
-	case DirectoryAdminDescribeGenOrdinal:
-		info, err_ := s_.Impl.Describe()
-		out_ := directoryAdminDescribeResponse{}
-		out_.Info = info
-		return &out_, true, err_
-	case DirectoryAdminSyncOrdinal:
-		fallthrough
-	case DirectoryAdminSyncGenOrdinal:
-		s, err_ := s_.Impl.Sync()
-		out_ := directoryAdminSyncResponse{}
-		out_.S = s
-		return &out_, true, err_
-	case DirectoryAdminGetAttrOrdinal:
-		fallthrough
-	case DirectoryAdminGetAttrGenOrdinal:
-		s, attributes, err_ := s_.Impl.GetAttr()
-		out_ := directoryAdminGetAttrResponse{}
-		out_.S = s
-		out_.Attributes = attributes
-		return &out_, true, err_
-	case DirectoryAdminSetAttrOrdinal:
-		fallthrough
-	case DirectoryAdminSetAttrGenOrdinal:
-		in_ := directoryAdminSetAttrRequest{}
-		if _, _, err_ := _bindings.UnmarshalWithContext(ctx_.GetMarshalerContext(), data_, handles_, &in_); err_ != nil {
-			return nil, false, err_
-		}
-		s, err_ := s_.Impl.SetAttr(in_.Flags, in_.Attributes)
-		out_ := directoryAdminSetAttrResponse{}
-		out_.S = s
-		return &out_, true, err_
-	case DirectoryAdminNodeGetFlagsOrdinal:
-		fallthrough
-	case DirectoryAdminNodeGetFlagsGenOrdinal:
-		s, flags, err_ := s_.Impl.NodeGetFlags()
-		out_ := directoryAdminNodeGetFlagsResponse{}
-		out_.S = s
-		out_.Flags = flags
-		return &out_, true, err_
-	case DirectoryAdminNodeSetFlagsOrdinal:
-		fallthrough
-	case DirectoryAdminNodeSetFlagsGenOrdinal:
-		in_ := directoryAdminNodeSetFlagsRequest{}
-		if _, _, err_ := _bindings.UnmarshalWithContext(ctx_.GetMarshalerContext(), data_, handles_, &in_); err_ != nil {
-			return nil, false, err_
-		}
-		s, err_ := s_.Impl.NodeSetFlags(in_.Flags)
-		out_ := directoryAdminNodeSetFlagsResponse{}
-		out_.S = s
-		return &out_, true, err_
-	case DirectoryAdminOpenOrdinal:
-		fallthrough
-	case DirectoryAdminOpenGenOrdinal:
-		in_ := directoryAdminOpenRequest{}
-		if _, _, err_ := _bindings.UnmarshalWithContext(ctx_.GetMarshalerContext(), data_, handles_, &in_); err_ != nil {
-			return nil, false, err_
-		}
-		err_ := s_.Impl.Open(in_.Flags, in_.Mode, in_.Path, in_.Object)
-		return nil, false, err_
-	case DirectoryAdminUnlinkOrdinal:
-		fallthrough
-	case DirectoryAdminUnlinkGenOrdinal:
-		in_ := directoryAdminUnlinkRequest{}
-		if _, _, err_ := _bindings.UnmarshalWithContext(ctx_.GetMarshalerContext(), data_, handles_, &in_); err_ != nil {
-			return nil, false, err_
-		}
-		s, err_ := s_.Impl.Unlink(in_.Path)
-		out_ := directoryAdminUnlinkResponse{}
-		out_.S = s
-		return &out_, true, err_
-	case DirectoryAdminReadDirentsOrdinal:
-		fallthrough
-	case DirectoryAdminReadDirentsGenOrdinal:
-		in_ := directoryAdminReadDirentsRequest{}
-		if _, _, err_ := _bindings.UnmarshalWithContext(ctx_.GetMarshalerContext(), data_, handles_, &in_); err_ != nil {
-			return nil, false, err_
-		}
-		s, dirents, err_ := s_.Impl.ReadDirents(in_.MaxBytes)
-		out_ := directoryAdminReadDirentsResponse{}
-		out_.S = s
-		out_.Dirents = dirents
-		return &out_, true, err_
-	case DirectoryAdminRewindOrdinal:
-		fallthrough
-	case DirectoryAdminRewindGenOrdinal:
-		s, err_ := s_.Impl.Rewind()
-		out_ := directoryAdminRewindResponse{}
-		out_.S = s
-		return &out_, true, err_
-	case DirectoryAdminGetTokenOrdinal:
-		fallthrough
-	case DirectoryAdminGetTokenGenOrdinal:
-		s, token, err_ := s_.Impl.GetToken()
-		out_ := directoryAdminGetTokenResponse{}
-		out_.S = s
-		out_.Token = token
-		return &out_, true, err_
-	case DirectoryAdminRenameOrdinal:
-		fallthrough
-	case DirectoryAdminRenameGenOrdinal:
-		in_ := directoryAdminRenameRequest{}
-		if _, _, err_ := _bindings.UnmarshalWithContext(ctx_.GetMarshalerContext(), data_, handles_, &in_); err_ != nil {
-			return nil, false, err_
-		}
-		s, err_ := s_.Impl.Rename(in_.Src, in_.DstParentToken, in_.Dst)
-		out_ := directoryAdminRenameResponse{}
-		out_.S = s
-		return &out_, true, err_
-	case DirectoryAdminLinkOrdinal:
-		fallthrough
-	case DirectoryAdminLinkGenOrdinal:
-		in_ := directoryAdminLinkRequest{}
-		if _, _, err_ := _bindings.UnmarshalWithContext(ctx_.GetMarshalerContext(), data_, handles_, &in_); err_ != nil {
-			return nil, false, err_
-		}
-		s, err_ := s_.Impl.Link(in_.Src, in_.DstParentToken, in_.Dst)
-		out_ := directoryAdminLinkResponse{}
-		out_.S = s
-		return &out_, true, err_
-	case DirectoryAdminWatchOrdinal:
-		fallthrough
-	case DirectoryAdminWatchGenOrdinal:
-		in_ := directoryAdminWatchRequest{}
-		if _, _, err_ := _bindings.UnmarshalWithContext(ctx_.GetMarshalerContext(), data_, handles_, &in_); err_ != nil {
-			return nil, false, err_
-		}
-		s, err_ := s_.Impl.Watch(in_.Mask, in_.Options, in_.Watcher)
-		out_ := directoryAdminWatchResponse{}
-		out_.S = s
-		return &out_, true, err_
-	case DirectoryAdminMountOrdinal:
-		fallthrough
-	case DirectoryAdminMountGenOrdinal:
-		in_ := directoryAdminMountRequest{}
-		if _, _, err_ := _bindings.UnmarshalWithContext(ctx_.GetMarshalerContext(), data_, handles_, &in_); err_ != nil {
-			return nil, false, err_
-		}
-		s, err_ := s_.Impl.Mount(in_.Remote)
-		out_ := directoryAdminMountResponse{}
-		out_.S = s
-		return &out_, true, err_
-	case DirectoryAdminMountAndCreateOrdinal:
-		fallthrough
-	case DirectoryAdminMountAndCreateGenOrdinal:
-		in_ := directoryAdminMountAndCreateRequest{}
-		if _, _, err_ := _bindings.UnmarshalWithContext(ctx_.GetMarshalerContext(), data_, handles_, &in_); err_ != nil {
-			return nil, false, err_
-		}
-		s, err_ := s_.Impl.MountAndCreate(in_.Remote, in_.Name, in_.Flags)
-		out_ := directoryAdminMountAndCreateResponse{}
-		out_.S = s
-		return &out_, true, err_
-	case DirectoryAdminUnmountOrdinal:
-		fallthrough
-	case DirectoryAdminUnmountGenOrdinal:
-		s, err_ := s_.Impl.Unmount()
-		out_ := directoryAdminUnmountResponse{}
-		out_.S = s
-		return &out_, true, err_
-	case DirectoryAdminUnmountNodeOrdinal:
-		fallthrough
-	case DirectoryAdminUnmountNodeGenOrdinal:
-		s, remote, err_ := s_.Impl.UnmountNode()
-		out_ := directoryAdminUnmountNodeResponse{}
-		out_.S = s
-		out_.Remote = remote
-		return &out_, true, err_
-	case DirectoryAdminQueryFilesystemOrdinal:
-		fallthrough
-	case DirectoryAdminQueryFilesystemGenOrdinal:
-		s, info, err_ := s_.Impl.QueryFilesystem()
-		out_ := directoryAdminQueryFilesystemResponse{}
-		out_.S = s
-		out_.Info = info
-		return &out_, true, err_
-	case DirectoryAdminGetDevicePathOrdinal:
-		fallthrough
-	case DirectoryAdminGetDevicePathGenOrdinal:
-		s, path, err_ := s_.Impl.GetDevicePath()
-		out_ := directoryAdminGetDevicePathResponse{}
-		out_.S = s
-		out_.Path = path
-		return &out_, true, err_
-	}
-	return nil, false, _bindings.ErrUnknownOrdinal
+	return s_.DispatchImplWithCtx(ordinal_, ctx_.GetMarshalerContext(), data_, handles_)
 }
 
 func (s_ *DirectoryAdminStub) DispatchImplWithCtx(ordinal_ uint64, ctx_ _bindings.MarshalerContext, data_ []byte, handles_ []_zx.Handle) (_bindings.Message, bool, error) {
@@ -5497,6 +5326,217 @@ func (s_ *DirectoryAdminStub) DispatchImplWithCtx(ordinal_ uint64, ctx_ _binding
 		fallthrough
 	case DirectoryAdminGetDevicePathGenOrdinal:
 		s, path, err_ := s_.Impl.GetDevicePath()
+		out_ := directoryAdminGetDevicePathResponse{}
+		out_.S = s
+		out_.Path = path
+		return &out_, true, err_
+	}
+	return nil, false, _bindings.ErrUnknownOrdinal
+}
+
+type DirectoryAdminWithCtxStub struct {
+	Impl DirectoryAdminWithCtx
+}
+
+func (s_ *DirectoryAdminWithCtxStub) DispatchImpl(ctx_ _bindings.Context, ordinal_ uint64, data_ []byte, handles_ []_zx.Handle) (_bindings.Message, bool, error) {
+	switch ordinal_ {
+	case DirectoryAdminCloneOrdinal:
+		fallthrough
+	case DirectoryAdminCloneGenOrdinal:
+		in_ := directoryAdminCloneRequest{}
+		if _, _, err_ := _bindings.UnmarshalWithContext(ctx_.GetMarshalerContext(), data_, handles_, &in_); err_ != nil {
+			return nil, false, err_
+		}
+		err_ := s_.Impl.Clone(ctx_, in_.Flags, in_.Object)
+		return nil, false, err_
+	case DirectoryAdminCloseOrdinal:
+		fallthrough
+	case DirectoryAdminCloseGenOrdinal:
+		s, err_ := s_.Impl.Close(ctx_)
+		out_ := directoryAdminCloseResponse{}
+		out_.S = s
+		return &out_, true, err_
+	case DirectoryAdminDescribeOrdinal:
+		fallthrough
+	case DirectoryAdminDescribeGenOrdinal:
+		info, err_ := s_.Impl.Describe(ctx_)
+		out_ := directoryAdminDescribeResponse{}
+		out_.Info = info
+		return &out_, true, err_
+	case DirectoryAdminSyncOrdinal:
+		fallthrough
+	case DirectoryAdminSyncGenOrdinal:
+		s, err_ := s_.Impl.Sync(ctx_)
+		out_ := directoryAdminSyncResponse{}
+		out_.S = s
+		return &out_, true, err_
+	case DirectoryAdminGetAttrOrdinal:
+		fallthrough
+	case DirectoryAdminGetAttrGenOrdinal:
+		s, attributes, err_ := s_.Impl.GetAttr(ctx_)
+		out_ := directoryAdminGetAttrResponse{}
+		out_.S = s
+		out_.Attributes = attributes
+		return &out_, true, err_
+	case DirectoryAdminSetAttrOrdinal:
+		fallthrough
+	case DirectoryAdminSetAttrGenOrdinal:
+		in_ := directoryAdminSetAttrRequest{}
+		if _, _, err_ := _bindings.UnmarshalWithContext(ctx_.GetMarshalerContext(), data_, handles_, &in_); err_ != nil {
+			return nil, false, err_
+		}
+		s, err_ := s_.Impl.SetAttr(ctx_, in_.Flags, in_.Attributes)
+		out_ := directoryAdminSetAttrResponse{}
+		out_.S = s
+		return &out_, true, err_
+	case DirectoryAdminNodeGetFlagsOrdinal:
+		fallthrough
+	case DirectoryAdminNodeGetFlagsGenOrdinal:
+		s, flags, err_ := s_.Impl.NodeGetFlags(ctx_)
+		out_ := directoryAdminNodeGetFlagsResponse{}
+		out_.S = s
+		out_.Flags = flags
+		return &out_, true, err_
+	case DirectoryAdminNodeSetFlagsOrdinal:
+		fallthrough
+	case DirectoryAdminNodeSetFlagsGenOrdinal:
+		in_ := directoryAdminNodeSetFlagsRequest{}
+		if _, _, err_ := _bindings.UnmarshalWithContext(ctx_.GetMarshalerContext(), data_, handles_, &in_); err_ != nil {
+			return nil, false, err_
+		}
+		s, err_ := s_.Impl.NodeSetFlags(ctx_, in_.Flags)
+		out_ := directoryAdminNodeSetFlagsResponse{}
+		out_.S = s
+		return &out_, true, err_
+	case DirectoryAdminOpenOrdinal:
+		fallthrough
+	case DirectoryAdminOpenGenOrdinal:
+		in_ := directoryAdminOpenRequest{}
+		if _, _, err_ := _bindings.UnmarshalWithContext(ctx_.GetMarshalerContext(), data_, handles_, &in_); err_ != nil {
+			return nil, false, err_
+		}
+		err_ := s_.Impl.Open(ctx_, in_.Flags, in_.Mode, in_.Path, in_.Object)
+		return nil, false, err_
+	case DirectoryAdminUnlinkOrdinal:
+		fallthrough
+	case DirectoryAdminUnlinkGenOrdinal:
+		in_ := directoryAdminUnlinkRequest{}
+		if _, _, err_ := _bindings.UnmarshalWithContext(ctx_.GetMarshalerContext(), data_, handles_, &in_); err_ != nil {
+			return nil, false, err_
+		}
+		s, err_ := s_.Impl.Unlink(ctx_, in_.Path)
+		out_ := directoryAdminUnlinkResponse{}
+		out_.S = s
+		return &out_, true, err_
+	case DirectoryAdminReadDirentsOrdinal:
+		fallthrough
+	case DirectoryAdminReadDirentsGenOrdinal:
+		in_ := directoryAdminReadDirentsRequest{}
+		if _, _, err_ := _bindings.UnmarshalWithContext(ctx_.GetMarshalerContext(), data_, handles_, &in_); err_ != nil {
+			return nil, false, err_
+		}
+		s, dirents, err_ := s_.Impl.ReadDirents(ctx_, in_.MaxBytes)
+		out_ := directoryAdminReadDirentsResponse{}
+		out_.S = s
+		out_.Dirents = dirents
+		return &out_, true, err_
+	case DirectoryAdminRewindOrdinal:
+		fallthrough
+	case DirectoryAdminRewindGenOrdinal:
+		s, err_ := s_.Impl.Rewind(ctx_)
+		out_ := directoryAdminRewindResponse{}
+		out_.S = s
+		return &out_, true, err_
+	case DirectoryAdminGetTokenOrdinal:
+		fallthrough
+	case DirectoryAdminGetTokenGenOrdinal:
+		s, token, err_ := s_.Impl.GetToken(ctx_)
+		out_ := directoryAdminGetTokenResponse{}
+		out_.S = s
+		out_.Token = token
+		return &out_, true, err_
+	case DirectoryAdminRenameOrdinal:
+		fallthrough
+	case DirectoryAdminRenameGenOrdinal:
+		in_ := directoryAdminRenameRequest{}
+		if _, _, err_ := _bindings.UnmarshalWithContext(ctx_.GetMarshalerContext(), data_, handles_, &in_); err_ != nil {
+			return nil, false, err_
+		}
+		s, err_ := s_.Impl.Rename(ctx_, in_.Src, in_.DstParentToken, in_.Dst)
+		out_ := directoryAdminRenameResponse{}
+		out_.S = s
+		return &out_, true, err_
+	case DirectoryAdminLinkOrdinal:
+		fallthrough
+	case DirectoryAdminLinkGenOrdinal:
+		in_ := directoryAdminLinkRequest{}
+		if _, _, err_ := _bindings.UnmarshalWithContext(ctx_.GetMarshalerContext(), data_, handles_, &in_); err_ != nil {
+			return nil, false, err_
+		}
+		s, err_ := s_.Impl.Link(ctx_, in_.Src, in_.DstParentToken, in_.Dst)
+		out_ := directoryAdminLinkResponse{}
+		out_.S = s
+		return &out_, true, err_
+	case DirectoryAdminWatchOrdinal:
+		fallthrough
+	case DirectoryAdminWatchGenOrdinal:
+		in_ := directoryAdminWatchRequest{}
+		if _, _, err_ := _bindings.UnmarshalWithContext(ctx_.GetMarshalerContext(), data_, handles_, &in_); err_ != nil {
+			return nil, false, err_
+		}
+		s, err_ := s_.Impl.Watch(ctx_, in_.Mask, in_.Options, in_.Watcher)
+		out_ := directoryAdminWatchResponse{}
+		out_.S = s
+		return &out_, true, err_
+	case DirectoryAdminMountOrdinal:
+		fallthrough
+	case DirectoryAdminMountGenOrdinal:
+		in_ := directoryAdminMountRequest{}
+		if _, _, err_ := _bindings.UnmarshalWithContext(ctx_.GetMarshalerContext(), data_, handles_, &in_); err_ != nil {
+			return nil, false, err_
+		}
+		s, err_ := s_.Impl.Mount(ctx_, in_.Remote)
+		out_ := directoryAdminMountResponse{}
+		out_.S = s
+		return &out_, true, err_
+	case DirectoryAdminMountAndCreateOrdinal:
+		fallthrough
+	case DirectoryAdminMountAndCreateGenOrdinal:
+		in_ := directoryAdminMountAndCreateRequest{}
+		if _, _, err_ := _bindings.UnmarshalWithContext(ctx_.GetMarshalerContext(), data_, handles_, &in_); err_ != nil {
+			return nil, false, err_
+		}
+		s, err_ := s_.Impl.MountAndCreate(ctx_, in_.Remote, in_.Name, in_.Flags)
+		out_ := directoryAdminMountAndCreateResponse{}
+		out_.S = s
+		return &out_, true, err_
+	case DirectoryAdminUnmountOrdinal:
+		fallthrough
+	case DirectoryAdminUnmountGenOrdinal:
+		s, err_ := s_.Impl.Unmount(ctx_)
+		out_ := directoryAdminUnmountResponse{}
+		out_.S = s
+		return &out_, true, err_
+	case DirectoryAdminUnmountNodeOrdinal:
+		fallthrough
+	case DirectoryAdminUnmountNodeGenOrdinal:
+		s, remote, err_ := s_.Impl.UnmountNode(ctx_)
+		out_ := directoryAdminUnmountNodeResponse{}
+		out_.S = s
+		out_.Remote = remote
+		return &out_, true, err_
+	case DirectoryAdminQueryFilesystemOrdinal:
+		fallthrough
+	case DirectoryAdminQueryFilesystemGenOrdinal:
+		s, info, err_ := s_.Impl.QueryFilesystem(ctx_)
+		out_ := directoryAdminQueryFilesystemResponse{}
+		out_.S = s
+		out_.Info = info
+		return &out_, true, err_
+	case DirectoryAdminGetDevicePathOrdinal:
+		fallthrough
+	case DirectoryAdminGetDevicePathGenOrdinal:
+		s, path, err_ := s_.Impl.GetDevicePath(ctx_)
 		out_ := directoryAdminGetDevicePathResponse{}
 		out_.S = s
 		out_.Path = path

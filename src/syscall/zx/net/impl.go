@@ -1395,161 +1395,7 @@ type ControlStub struct {
 }
 
 func (s_ *ControlStub) DispatchImpl(ctx_ _bindings.Context, ordinal_ uint64, data_ []byte, handles_ []_zx.Handle) (_bindings.Message, bool, error) {
-	switch ordinal_ {
-	case ControlCloneOrdinal:
-		fallthrough
-	case ControlCloneGenOrdinal:
-		in_ := controlCloneRequest{}
-		if _, _, err_ := _bindings.UnmarshalWithContext(ctx_.GetMarshalerContext(), data_, handles_, &in_); err_ != nil {
-			return nil, false, err_
-		}
-		err_ := s_.Impl.Clone(in_.Flags, in_.Object)
-		return nil, false, err_
-	case ControlCloseOrdinal:
-		fallthrough
-	case ControlCloseGenOrdinal:
-		s, err_ := s_.Impl.Close()
-		out_ := controlCloseResponse{}
-		out_.S = s
-		return &out_, true, err_
-	case ControlDescribeOrdinal:
-		fallthrough
-	case ControlDescribeGenOrdinal:
-		info, err_ := s_.Impl.Describe()
-		out_ := controlDescribeResponse{}
-		out_.Info = info
-		return &out_, true, err_
-	case ControlSyncOrdinal:
-		fallthrough
-	case ControlSyncGenOrdinal:
-		s, err_ := s_.Impl.Sync()
-		out_ := controlSyncResponse{}
-		out_.S = s
-		return &out_, true, err_
-	case ControlGetAttrOrdinal:
-		fallthrough
-	case ControlGetAttrGenOrdinal:
-		s, attributes, err_ := s_.Impl.GetAttr()
-		out_ := controlGetAttrResponse{}
-		out_.S = s
-		out_.Attributes = attributes
-		return &out_, true, err_
-	case ControlSetAttrOrdinal:
-		fallthrough
-	case ControlSetAttrGenOrdinal:
-		in_ := controlSetAttrRequest{}
-		if _, _, err_ := _bindings.UnmarshalWithContext(ctx_.GetMarshalerContext(), data_, handles_, &in_); err_ != nil {
-			return nil, false, err_
-		}
-		s, err_ := s_.Impl.SetAttr(in_.Flags, in_.Attributes)
-		out_ := controlSetAttrResponse{}
-		out_.S = s
-		return &out_, true, err_
-	case ControlNodeGetFlagsOrdinal:
-		fallthrough
-	case ControlNodeGetFlagsGenOrdinal:
-		s, flags, err_ := s_.Impl.NodeGetFlags()
-		out_ := controlNodeGetFlagsResponse{}
-		out_.S = s
-		out_.Flags = flags
-		return &out_, true, err_
-	case ControlNodeSetFlagsOrdinal:
-		fallthrough
-	case ControlNodeSetFlagsGenOrdinal:
-		in_ := controlNodeSetFlagsRequest{}
-		if _, _, err_ := _bindings.UnmarshalWithContext(ctx_.GetMarshalerContext(), data_, handles_, &in_); err_ != nil {
-			return nil, false, err_
-		}
-		s, err_ := s_.Impl.NodeSetFlags(in_.Flags)
-		out_ := controlNodeSetFlagsResponse{}
-		out_.S = s
-		return &out_, true, err_
-	case ControlBindOrdinal:
-		fallthrough
-	case ControlBindGenOrdinal:
-		in_ := controlBindRequest{}
-		if _, _, err_ := _bindings.UnmarshalWithContext(ctx_.GetMarshalerContext(), data_, handles_, &in_); err_ != nil {
-			return nil, false, err_
-		}
-		code, err_ := s_.Impl.Bind(in_.Addr)
-		out_ := controlBindResponse{}
-		out_.Code = code
-		return &out_, true, err_
-	case ControlConnectOrdinal:
-		fallthrough
-	case ControlConnectGenOrdinal:
-		in_ := controlConnectRequest{}
-		if _, _, err_ := _bindings.UnmarshalWithContext(ctx_.GetMarshalerContext(), data_, handles_, &in_); err_ != nil {
-			return nil, false, err_
-		}
-		code, err_ := s_.Impl.Connect(in_.Addr)
-		out_ := controlConnectResponse{}
-		out_.Code = code
-		return &out_, true, err_
-	case ControlListenOrdinal:
-		fallthrough
-	case ControlListenGenOrdinal:
-		in_ := controlListenRequest{}
-		if _, _, err_ := _bindings.UnmarshalWithContext(ctx_.GetMarshalerContext(), data_, handles_, &in_); err_ != nil {
-			return nil, false, err_
-		}
-		code, err_ := s_.Impl.Listen(in_.Backlog)
-		out_ := controlListenResponse{}
-		out_.Code = code
-		return &out_, true, err_
-	case ControlAcceptOrdinal:
-		fallthrough
-	case ControlAcceptGenOrdinal:
-		in_ := controlAcceptRequest{}
-		if _, _, err_ := _bindings.UnmarshalWithContext(ctx_.GetMarshalerContext(), data_, handles_, &in_); err_ != nil {
-			return nil, false, err_
-		}
-		code, s, err_ := s_.Impl.Accept(in_.Flags)
-		out_ := controlAcceptResponse{}
-		out_.Code = code
-		out_.S = s
-		return &out_, true, err_
-	case ControlGetSockNameOrdinal:
-		fallthrough
-	case ControlGetSockNameGenOrdinal:
-		code, addr, err_ := s_.Impl.GetSockName()
-		out_ := controlGetSockNameResponse{}
-		out_.Code = code
-		out_.Addr = addr
-		return &out_, true, err_
-	case ControlGetPeerNameOrdinal:
-		fallthrough
-	case ControlGetPeerNameGenOrdinal:
-		code, addr, err_ := s_.Impl.GetPeerName()
-		out_ := controlGetPeerNameResponse{}
-		out_.Code = code
-		out_.Addr = addr
-		return &out_, true, err_
-	case ControlSetSockOptOrdinal:
-		fallthrough
-	case ControlSetSockOptGenOrdinal:
-		in_ := controlSetSockOptRequest{}
-		if _, _, err_ := _bindings.UnmarshalWithContext(ctx_.GetMarshalerContext(), data_, handles_, &in_); err_ != nil {
-			return nil, false, err_
-		}
-		code, err_ := s_.Impl.SetSockOpt(in_.Level, in_.Optname, in_.Optval)
-		out_ := controlSetSockOptResponse{}
-		out_.Code = code
-		return &out_, true, err_
-	case ControlGetSockOptOrdinal:
-		fallthrough
-	case ControlGetSockOptGenOrdinal:
-		in_ := controlGetSockOptRequest{}
-		if _, _, err_ := _bindings.UnmarshalWithContext(ctx_.GetMarshalerContext(), data_, handles_, &in_); err_ != nil {
-			return nil, false, err_
-		}
-		code, optval, err_ := s_.Impl.GetSockOpt(in_.Level, in_.Optname)
-		out_ := controlGetSockOptResponse{}
-		out_.Code = code
-		out_.Optval = optval
-		return &out_, true, err_
-	}
-	return nil, false, _bindings.ErrUnknownOrdinal
+	return s_.DispatchImplWithCtx(ordinal_, ctx_.GetMarshalerContext(), data_, handles_)
 }
 
 func (s_ *ControlStub) DispatchImplWithCtx(ordinal_ uint64, ctx_ _bindings.MarshalerContext, data_ []byte, handles_ []_zx.Handle) (_bindings.Message, bool, error) {
@@ -1702,6 +1548,168 @@ func (s_ *ControlStub) DispatchImplWithCtx(ordinal_ uint64, ctx_ _bindings.Marsh
 			return nil, false, err_
 		}
 		code, optval, err_ := s_.Impl.GetSockOpt(in_.Level, in_.Optname)
+		out_ := controlGetSockOptResponse{}
+		out_.Code = code
+		out_.Optval = optval
+		return &out_, true, err_
+	}
+	return nil, false, _bindings.ErrUnknownOrdinal
+}
+
+type ControlWithCtxStub struct {
+	Impl ControlWithCtx
+}
+
+func (s_ *ControlWithCtxStub) DispatchImpl(ctx_ _bindings.Context, ordinal_ uint64, data_ []byte, handles_ []_zx.Handle) (_bindings.Message, bool, error) {
+	switch ordinal_ {
+	case ControlCloneOrdinal:
+		fallthrough
+	case ControlCloneGenOrdinal:
+		in_ := controlCloneRequest{}
+		if _, _, err_ := _bindings.UnmarshalWithContext(ctx_.GetMarshalerContext(), data_, handles_, &in_); err_ != nil {
+			return nil, false, err_
+		}
+		err_ := s_.Impl.Clone(ctx_, in_.Flags, in_.Object)
+		return nil, false, err_
+	case ControlCloseOrdinal:
+		fallthrough
+	case ControlCloseGenOrdinal:
+		s, err_ := s_.Impl.Close(ctx_)
+		out_ := controlCloseResponse{}
+		out_.S = s
+		return &out_, true, err_
+	case ControlDescribeOrdinal:
+		fallthrough
+	case ControlDescribeGenOrdinal:
+		info, err_ := s_.Impl.Describe(ctx_)
+		out_ := controlDescribeResponse{}
+		out_.Info = info
+		return &out_, true, err_
+	case ControlSyncOrdinal:
+		fallthrough
+	case ControlSyncGenOrdinal:
+		s, err_ := s_.Impl.Sync(ctx_)
+		out_ := controlSyncResponse{}
+		out_.S = s
+		return &out_, true, err_
+	case ControlGetAttrOrdinal:
+		fallthrough
+	case ControlGetAttrGenOrdinal:
+		s, attributes, err_ := s_.Impl.GetAttr(ctx_)
+		out_ := controlGetAttrResponse{}
+		out_.S = s
+		out_.Attributes = attributes
+		return &out_, true, err_
+	case ControlSetAttrOrdinal:
+		fallthrough
+	case ControlSetAttrGenOrdinal:
+		in_ := controlSetAttrRequest{}
+		if _, _, err_ := _bindings.UnmarshalWithContext(ctx_.GetMarshalerContext(), data_, handles_, &in_); err_ != nil {
+			return nil, false, err_
+		}
+		s, err_ := s_.Impl.SetAttr(ctx_, in_.Flags, in_.Attributes)
+		out_ := controlSetAttrResponse{}
+		out_.S = s
+		return &out_, true, err_
+	case ControlNodeGetFlagsOrdinal:
+		fallthrough
+	case ControlNodeGetFlagsGenOrdinal:
+		s, flags, err_ := s_.Impl.NodeGetFlags(ctx_)
+		out_ := controlNodeGetFlagsResponse{}
+		out_.S = s
+		out_.Flags = flags
+		return &out_, true, err_
+	case ControlNodeSetFlagsOrdinal:
+		fallthrough
+	case ControlNodeSetFlagsGenOrdinal:
+		in_ := controlNodeSetFlagsRequest{}
+		if _, _, err_ := _bindings.UnmarshalWithContext(ctx_.GetMarshalerContext(), data_, handles_, &in_); err_ != nil {
+			return nil, false, err_
+		}
+		s, err_ := s_.Impl.NodeSetFlags(ctx_, in_.Flags)
+		out_ := controlNodeSetFlagsResponse{}
+		out_.S = s
+		return &out_, true, err_
+	case ControlBindOrdinal:
+		fallthrough
+	case ControlBindGenOrdinal:
+		in_ := controlBindRequest{}
+		if _, _, err_ := _bindings.UnmarshalWithContext(ctx_.GetMarshalerContext(), data_, handles_, &in_); err_ != nil {
+			return nil, false, err_
+		}
+		code, err_ := s_.Impl.Bind(ctx_, in_.Addr)
+		out_ := controlBindResponse{}
+		out_.Code = code
+		return &out_, true, err_
+	case ControlConnectOrdinal:
+		fallthrough
+	case ControlConnectGenOrdinal:
+		in_ := controlConnectRequest{}
+		if _, _, err_ := _bindings.UnmarshalWithContext(ctx_.GetMarshalerContext(), data_, handles_, &in_); err_ != nil {
+			return nil, false, err_
+		}
+		code, err_ := s_.Impl.Connect(ctx_, in_.Addr)
+		out_ := controlConnectResponse{}
+		out_.Code = code
+		return &out_, true, err_
+	case ControlListenOrdinal:
+		fallthrough
+	case ControlListenGenOrdinal:
+		in_ := controlListenRequest{}
+		if _, _, err_ := _bindings.UnmarshalWithContext(ctx_.GetMarshalerContext(), data_, handles_, &in_); err_ != nil {
+			return nil, false, err_
+		}
+		code, err_ := s_.Impl.Listen(ctx_, in_.Backlog)
+		out_ := controlListenResponse{}
+		out_.Code = code
+		return &out_, true, err_
+	case ControlAcceptOrdinal:
+		fallthrough
+	case ControlAcceptGenOrdinal:
+		in_ := controlAcceptRequest{}
+		if _, _, err_ := _bindings.UnmarshalWithContext(ctx_.GetMarshalerContext(), data_, handles_, &in_); err_ != nil {
+			return nil, false, err_
+		}
+		code, s, err_ := s_.Impl.Accept(ctx_, in_.Flags)
+		out_ := controlAcceptResponse{}
+		out_.Code = code
+		out_.S = s
+		return &out_, true, err_
+	case ControlGetSockNameOrdinal:
+		fallthrough
+	case ControlGetSockNameGenOrdinal:
+		code, addr, err_ := s_.Impl.GetSockName(ctx_)
+		out_ := controlGetSockNameResponse{}
+		out_.Code = code
+		out_.Addr = addr
+		return &out_, true, err_
+	case ControlGetPeerNameOrdinal:
+		fallthrough
+	case ControlGetPeerNameGenOrdinal:
+		code, addr, err_ := s_.Impl.GetPeerName(ctx_)
+		out_ := controlGetPeerNameResponse{}
+		out_.Code = code
+		out_.Addr = addr
+		return &out_, true, err_
+	case ControlSetSockOptOrdinal:
+		fallthrough
+	case ControlSetSockOptGenOrdinal:
+		in_ := controlSetSockOptRequest{}
+		if _, _, err_ := _bindings.UnmarshalWithContext(ctx_.GetMarshalerContext(), data_, handles_, &in_); err_ != nil {
+			return nil, false, err_
+		}
+		code, err_ := s_.Impl.SetSockOpt(ctx_, in_.Level, in_.Optname, in_.Optval)
+		out_ := controlSetSockOptResponse{}
+		out_.Code = code
+		return &out_, true, err_
+	case ControlGetSockOptOrdinal:
+		fallthrough
+	case ControlGetSockOptGenOrdinal:
+		in_ := controlGetSockOptRequest{}
+		if _, _, err_ := _bindings.UnmarshalWithContext(ctx_.GetMarshalerContext(), data_, handles_, &in_); err_ != nil {
+			return nil, false, err_
+		}
+		code, optval, err_ := s_.Impl.GetSockOpt(ctx_, in_.Level, in_.Optname)
 		out_ := controlGetSockOptResponse{}
 		out_.Code = code
 		out_.Optval = optval
@@ -2389,135 +2397,7 @@ type BaseSocketStub struct {
 }
 
 func (s_ *BaseSocketStub) DispatchImpl(ctx_ _bindings.Context, ordinal_ uint64, data_ []byte, handles_ []_zx.Handle) (_bindings.Message, bool, error) {
-	switch ordinal_ {
-	case BaseSocketCloneOrdinal:
-		fallthrough
-	case BaseSocketCloneGenOrdinal:
-		in_ := baseSocketCloneRequest{}
-		if _, _, err_ := _bindings.UnmarshalWithContext(ctx_.GetMarshalerContext(), data_, handles_, &in_); err_ != nil {
-			return nil, false, err_
-		}
-		err_ := s_.Impl.Clone(in_.Flags, in_.Object)
-		return nil, false, err_
-	case BaseSocketCloseOrdinal:
-		fallthrough
-	case BaseSocketCloseGenOrdinal:
-		s, err_ := s_.Impl.Close()
-		out_ := baseSocketCloseResponse{}
-		out_.S = s
-		return &out_, true, err_
-	case BaseSocketDescribeOrdinal:
-		fallthrough
-	case BaseSocketDescribeGenOrdinal:
-		info, err_ := s_.Impl.Describe()
-		out_ := baseSocketDescribeResponse{}
-		out_.Info = info
-		return &out_, true, err_
-	case BaseSocketSyncOrdinal:
-		fallthrough
-	case BaseSocketSyncGenOrdinal:
-		s, err_ := s_.Impl.Sync()
-		out_ := baseSocketSyncResponse{}
-		out_.S = s
-		return &out_, true, err_
-	case BaseSocketGetAttrOrdinal:
-		fallthrough
-	case BaseSocketGetAttrGenOrdinal:
-		s, attributes, err_ := s_.Impl.GetAttr()
-		out_ := baseSocketGetAttrResponse{}
-		out_.S = s
-		out_.Attributes = attributes
-		return &out_, true, err_
-	case BaseSocketSetAttrOrdinal:
-		fallthrough
-	case BaseSocketSetAttrGenOrdinal:
-		in_ := baseSocketSetAttrRequest{}
-		if _, _, err_ := _bindings.UnmarshalWithContext(ctx_.GetMarshalerContext(), data_, handles_, &in_); err_ != nil {
-			return nil, false, err_
-		}
-		s, err_ := s_.Impl.SetAttr(in_.Flags, in_.Attributes)
-		out_ := baseSocketSetAttrResponse{}
-		out_.S = s
-		return &out_, true, err_
-	case BaseSocketNodeGetFlagsOrdinal:
-		fallthrough
-	case BaseSocketNodeGetFlagsGenOrdinal:
-		s, flags, err_ := s_.Impl.NodeGetFlags()
-		out_ := baseSocketNodeGetFlagsResponse{}
-		out_.S = s
-		out_.Flags = flags
-		return &out_, true, err_
-	case BaseSocketNodeSetFlagsOrdinal:
-		fallthrough
-	case BaseSocketNodeSetFlagsGenOrdinal:
-		in_ := baseSocketNodeSetFlagsRequest{}
-		if _, _, err_ := _bindings.UnmarshalWithContext(ctx_.GetMarshalerContext(), data_, handles_, &in_); err_ != nil {
-			return nil, false, err_
-		}
-		s, err_ := s_.Impl.NodeSetFlags(in_.Flags)
-		out_ := baseSocketNodeSetFlagsResponse{}
-		out_.S = s
-		return &out_, true, err_
-	case BaseSocketBindOrdinal:
-		fallthrough
-	case BaseSocketBindGenOrdinal:
-		in_ := baseSocketBindRequest{}
-		if _, _, err_ := _bindings.UnmarshalWithContext(ctx_.GetMarshalerContext(), data_, handles_, &in_); err_ != nil {
-			return nil, false, err_
-		}
-		result, err_ := s_.Impl.Bind(in_.Addr)
-		out_ := baseSocketBindResponse{}
-		out_.Result = result
-		return &out_, true, err_
-	case BaseSocketConnectOrdinal:
-		fallthrough
-	case BaseSocketConnectGenOrdinal:
-		in_ := baseSocketConnectRequest{}
-		if _, _, err_ := _bindings.UnmarshalWithContext(ctx_.GetMarshalerContext(), data_, handles_, &in_); err_ != nil {
-			return nil, false, err_
-		}
-		result, err_ := s_.Impl.Connect(in_.Addr)
-		out_ := baseSocketConnectResponse{}
-		out_.Result = result
-		return &out_, true, err_
-	case BaseSocketGetSockNameOrdinal:
-		fallthrough
-	case BaseSocketGetSockNameGenOrdinal:
-		result, err_ := s_.Impl.GetSockName()
-		out_ := baseSocketGetSockNameResponse{}
-		out_.Result = result
-		return &out_, true, err_
-	case BaseSocketGetPeerNameOrdinal:
-		fallthrough
-	case BaseSocketGetPeerNameGenOrdinal:
-		result, err_ := s_.Impl.GetPeerName()
-		out_ := baseSocketGetPeerNameResponse{}
-		out_.Result = result
-		return &out_, true, err_
-	case BaseSocketSetSockOptOrdinal:
-		fallthrough
-	case BaseSocketSetSockOptGenOrdinal:
-		in_ := baseSocketSetSockOptRequest{}
-		if _, _, err_ := _bindings.UnmarshalWithContext(ctx_.GetMarshalerContext(), data_, handles_, &in_); err_ != nil {
-			return nil, false, err_
-		}
-		result, err_ := s_.Impl.SetSockOpt(in_.Level, in_.Optname, in_.Optval)
-		out_ := baseSocketSetSockOptResponse{}
-		out_.Result = result
-		return &out_, true, err_
-	case BaseSocketGetSockOptOrdinal:
-		fallthrough
-	case BaseSocketGetSockOptGenOrdinal:
-		in_ := baseSocketGetSockOptRequest{}
-		if _, _, err_ := _bindings.UnmarshalWithContext(ctx_.GetMarshalerContext(), data_, handles_, &in_); err_ != nil {
-			return nil, false, err_
-		}
-		result, err_ := s_.Impl.GetSockOpt(in_.Level, in_.Optname)
-		out_ := baseSocketGetSockOptResponse{}
-		out_.Result = result
-		return &out_, true, err_
-	}
-	return nil, false, _bindings.ErrUnknownOrdinal
+	return s_.DispatchImplWithCtx(ordinal_, ctx_.GetMarshalerContext(), data_, handles_)
 }
 
 func (s_ *BaseSocketStub) DispatchImplWithCtx(ordinal_ uint64, ctx_ _bindings.MarshalerContext, data_ []byte, handles_ []_zx.Handle) (_bindings.Message, bool, error) {
@@ -2645,6 +2525,142 @@ func (s_ *BaseSocketStub) DispatchImplWithCtx(ordinal_ uint64, ctx_ _bindings.Ma
 			return nil, false, err_
 		}
 		result, err_ := s_.Impl.GetSockOpt(in_.Level, in_.Optname)
+		out_ := baseSocketGetSockOptResponse{}
+		out_.Result = result
+		return &out_, true, err_
+	}
+	return nil, false, _bindings.ErrUnknownOrdinal
+}
+
+type BaseSocketWithCtxStub struct {
+	Impl BaseSocketWithCtx
+}
+
+func (s_ *BaseSocketWithCtxStub) DispatchImpl(ctx_ _bindings.Context, ordinal_ uint64, data_ []byte, handles_ []_zx.Handle) (_bindings.Message, bool, error) {
+	switch ordinal_ {
+	case BaseSocketCloneOrdinal:
+		fallthrough
+	case BaseSocketCloneGenOrdinal:
+		in_ := baseSocketCloneRequest{}
+		if _, _, err_ := _bindings.UnmarshalWithContext(ctx_.GetMarshalerContext(), data_, handles_, &in_); err_ != nil {
+			return nil, false, err_
+		}
+		err_ := s_.Impl.Clone(ctx_, in_.Flags, in_.Object)
+		return nil, false, err_
+	case BaseSocketCloseOrdinal:
+		fallthrough
+	case BaseSocketCloseGenOrdinal:
+		s, err_ := s_.Impl.Close(ctx_)
+		out_ := baseSocketCloseResponse{}
+		out_.S = s
+		return &out_, true, err_
+	case BaseSocketDescribeOrdinal:
+		fallthrough
+	case BaseSocketDescribeGenOrdinal:
+		info, err_ := s_.Impl.Describe(ctx_)
+		out_ := baseSocketDescribeResponse{}
+		out_.Info = info
+		return &out_, true, err_
+	case BaseSocketSyncOrdinal:
+		fallthrough
+	case BaseSocketSyncGenOrdinal:
+		s, err_ := s_.Impl.Sync(ctx_)
+		out_ := baseSocketSyncResponse{}
+		out_.S = s
+		return &out_, true, err_
+	case BaseSocketGetAttrOrdinal:
+		fallthrough
+	case BaseSocketGetAttrGenOrdinal:
+		s, attributes, err_ := s_.Impl.GetAttr(ctx_)
+		out_ := baseSocketGetAttrResponse{}
+		out_.S = s
+		out_.Attributes = attributes
+		return &out_, true, err_
+	case BaseSocketSetAttrOrdinal:
+		fallthrough
+	case BaseSocketSetAttrGenOrdinal:
+		in_ := baseSocketSetAttrRequest{}
+		if _, _, err_ := _bindings.UnmarshalWithContext(ctx_.GetMarshalerContext(), data_, handles_, &in_); err_ != nil {
+			return nil, false, err_
+		}
+		s, err_ := s_.Impl.SetAttr(ctx_, in_.Flags, in_.Attributes)
+		out_ := baseSocketSetAttrResponse{}
+		out_.S = s
+		return &out_, true, err_
+	case BaseSocketNodeGetFlagsOrdinal:
+		fallthrough
+	case BaseSocketNodeGetFlagsGenOrdinal:
+		s, flags, err_ := s_.Impl.NodeGetFlags(ctx_)
+		out_ := baseSocketNodeGetFlagsResponse{}
+		out_.S = s
+		out_.Flags = flags
+		return &out_, true, err_
+	case BaseSocketNodeSetFlagsOrdinal:
+		fallthrough
+	case BaseSocketNodeSetFlagsGenOrdinal:
+		in_ := baseSocketNodeSetFlagsRequest{}
+		if _, _, err_ := _bindings.UnmarshalWithContext(ctx_.GetMarshalerContext(), data_, handles_, &in_); err_ != nil {
+			return nil, false, err_
+		}
+		s, err_ := s_.Impl.NodeSetFlags(ctx_, in_.Flags)
+		out_ := baseSocketNodeSetFlagsResponse{}
+		out_.S = s
+		return &out_, true, err_
+	case BaseSocketBindOrdinal:
+		fallthrough
+	case BaseSocketBindGenOrdinal:
+		in_ := baseSocketBindRequest{}
+		if _, _, err_ := _bindings.UnmarshalWithContext(ctx_.GetMarshalerContext(), data_, handles_, &in_); err_ != nil {
+			return nil, false, err_
+		}
+		result, err_ := s_.Impl.Bind(ctx_, in_.Addr)
+		out_ := baseSocketBindResponse{}
+		out_.Result = result
+		return &out_, true, err_
+	case BaseSocketConnectOrdinal:
+		fallthrough
+	case BaseSocketConnectGenOrdinal:
+		in_ := baseSocketConnectRequest{}
+		if _, _, err_ := _bindings.UnmarshalWithContext(ctx_.GetMarshalerContext(), data_, handles_, &in_); err_ != nil {
+			return nil, false, err_
+		}
+		result, err_ := s_.Impl.Connect(ctx_, in_.Addr)
+		out_ := baseSocketConnectResponse{}
+		out_.Result = result
+		return &out_, true, err_
+	case BaseSocketGetSockNameOrdinal:
+		fallthrough
+	case BaseSocketGetSockNameGenOrdinal:
+		result, err_ := s_.Impl.GetSockName(ctx_)
+		out_ := baseSocketGetSockNameResponse{}
+		out_.Result = result
+		return &out_, true, err_
+	case BaseSocketGetPeerNameOrdinal:
+		fallthrough
+	case BaseSocketGetPeerNameGenOrdinal:
+		result, err_ := s_.Impl.GetPeerName(ctx_)
+		out_ := baseSocketGetPeerNameResponse{}
+		out_.Result = result
+		return &out_, true, err_
+	case BaseSocketSetSockOptOrdinal:
+		fallthrough
+	case BaseSocketSetSockOptGenOrdinal:
+		in_ := baseSocketSetSockOptRequest{}
+		if _, _, err_ := _bindings.UnmarshalWithContext(ctx_.GetMarshalerContext(), data_, handles_, &in_); err_ != nil {
+			return nil, false, err_
+		}
+		result, err_ := s_.Impl.SetSockOpt(ctx_, in_.Level, in_.Optname, in_.Optval)
+		out_ := baseSocketSetSockOptResponse{}
+		out_.Result = result
+		return &out_, true, err_
+	case BaseSocketGetSockOptOrdinal:
+		fallthrough
+	case BaseSocketGetSockOptGenOrdinal:
+		in_ := baseSocketGetSockOptRequest{}
+		if _, _, err_ := _bindings.UnmarshalWithContext(ctx_.GetMarshalerContext(), data_, handles_, &in_); err_ != nil {
+			return nil, false, err_
+		}
+		result, err_ := s_.Impl.GetSockOpt(ctx_, in_.Level, in_.Optname)
 		out_ := baseSocketGetSockOptResponse{}
 		out_.Result = result
 		return &out_, true, err_
@@ -3447,168 +3463,7 @@ type DatagramSocketStub struct {
 }
 
 func (s_ *DatagramSocketStub) DispatchImpl(ctx_ _bindings.Context, ordinal_ uint64, data_ []byte, handles_ []_zx.Handle) (_bindings.Message, bool, error) {
-	switch ordinal_ {
-	case DatagramSocketCloneOrdinal:
-		fallthrough
-	case DatagramSocketCloneGenOrdinal:
-		in_ := datagramSocketCloneRequest{}
-		if _, _, err_ := _bindings.UnmarshalWithContext(ctx_.GetMarshalerContext(), data_, handles_, &in_); err_ != nil {
-			return nil, false, err_
-		}
-		err_ := s_.Impl.Clone(in_.Flags, in_.Object)
-		return nil, false, err_
-	case DatagramSocketCloseOrdinal:
-		fallthrough
-	case DatagramSocketCloseGenOrdinal:
-		s, err_ := s_.Impl.Close()
-		out_ := datagramSocketCloseResponse{}
-		out_.S = s
-		return &out_, true, err_
-	case DatagramSocketDescribeOrdinal:
-		fallthrough
-	case DatagramSocketDescribeGenOrdinal:
-		info, err_ := s_.Impl.Describe()
-		out_ := datagramSocketDescribeResponse{}
-		out_.Info = info
-		return &out_, true, err_
-	case DatagramSocketSyncOrdinal:
-		fallthrough
-	case DatagramSocketSyncGenOrdinal:
-		s, err_ := s_.Impl.Sync()
-		out_ := datagramSocketSyncResponse{}
-		out_.S = s
-		return &out_, true, err_
-	case DatagramSocketGetAttrOrdinal:
-		fallthrough
-	case DatagramSocketGetAttrGenOrdinal:
-		s, attributes, err_ := s_.Impl.GetAttr()
-		out_ := datagramSocketGetAttrResponse{}
-		out_.S = s
-		out_.Attributes = attributes
-		return &out_, true, err_
-	case DatagramSocketSetAttrOrdinal:
-		fallthrough
-	case DatagramSocketSetAttrGenOrdinal:
-		in_ := datagramSocketSetAttrRequest{}
-		if _, _, err_ := _bindings.UnmarshalWithContext(ctx_.GetMarshalerContext(), data_, handles_, &in_); err_ != nil {
-			return nil, false, err_
-		}
-		s, err_ := s_.Impl.SetAttr(in_.Flags, in_.Attributes)
-		out_ := datagramSocketSetAttrResponse{}
-		out_.S = s
-		return &out_, true, err_
-	case DatagramSocketNodeGetFlagsOrdinal:
-		fallthrough
-	case DatagramSocketNodeGetFlagsGenOrdinal:
-		s, flags, err_ := s_.Impl.NodeGetFlags()
-		out_ := datagramSocketNodeGetFlagsResponse{}
-		out_.S = s
-		out_.Flags = flags
-		return &out_, true, err_
-	case DatagramSocketNodeSetFlagsOrdinal:
-		fallthrough
-	case DatagramSocketNodeSetFlagsGenOrdinal:
-		in_ := datagramSocketNodeSetFlagsRequest{}
-		if _, _, err_ := _bindings.UnmarshalWithContext(ctx_.GetMarshalerContext(), data_, handles_, &in_); err_ != nil {
-			return nil, false, err_
-		}
-		s, err_ := s_.Impl.NodeSetFlags(in_.Flags)
-		out_ := datagramSocketNodeSetFlagsResponse{}
-		out_.S = s
-		return &out_, true, err_
-	case DatagramSocketBindOrdinal:
-		fallthrough
-	case DatagramSocketBindGenOrdinal:
-		in_ := datagramSocketBindRequest{}
-		if _, _, err_ := _bindings.UnmarshalWithContext(ctx_.GetMarshalerContext(), data_, handles_, &in_); err_ != nil {
-			return nil, false, err_
-		}
-		result, err_ := s_.Impl.Bind(in_.Addr)
-		out_ := datagramSocketBindResponse{}
-		out_.Result = result
-		return &out_, true, err_
-	case DatagramSocketConnectOrdinal:
-		fallthrough
-	case DatagramSocketConnectGenOrdinal:
-		in_ := datagramSocketConnectRequest{}
-		if _, _, err_ := _bindings.UnmarshalWithContext(ctx_.GetMarshalerContext(), data_, handles_, &in_); err_ != nil {
-			return nil, false, err_
-		}
-		result, err_ := s_.Impl.Connect(in_.Addr)
-		out_ := datagramSocketConnectResponse{}
-		out_.Result = result
-		return &out_, true, err_
-	case DatagramSocketGetSockNameOrdinal:
-		fallthrough
-	case DatagramSocketGetSockNameGenOrdinal:
-		result, err_ := s_.Impl.GetSockName()
-		out_ := datagramSocketGetSockNameResponse{}
-		out_.Result = result
-		return &out_, true, err_
-	case DatagramSocketGetPeerNameOrdinal:
-		fallthrough
-	case DatagramSocketGetPeerNameGenOrdinal:
-		result, err_ := s_.Impl.GetPeerName()
-		out_ := datagramSocketGetPeerNameResponse{}
-		out_.Result = result
-		return &out_, true, err_
-	case DatagramSocketSetSockOptOrdinal:
-		fallthrough
-	case DatagramSocketSetSockOptGenOrdinal:
-		in_ := datagramSocketSetSockOptRequest{}
-		if _, _, err_ := _bindings.UnmarshalWithContext(ctx_.GetMarshalerContext(), data_, handles_, &in_); err_ != nil {
-			return nil, false, err_
-		}
-		result, err_ := s_.Impl.SetSockOpt(in_.Level, in_.Optname, in_.Optval)
-		out_ := datagramSocketSetSockOptResponse{}
-		out_.Result = result
-		return &out_, true, err_
-	case DatagramSocketGetSockOptOrdinal:
-		fallthrough
-	case DatagramSocketGetSockOptGenOrdinal:
-		in_ := datagramSocketGetSockOptRequest{}
-		if _, _, err_ := _bindings.UnmarshalWithContext(ctx_.GetMarshalerContext(), data_, handles_, &in_); err_ != nil {
-			return nil, false, err_
-		}
-		result, err_ := s_.Impl.GetSockOpt(in_.Level, in_.Optname)
-		out_ := datagramSocketGetSockOptResponse{}
-		out_.Result = result
-		return &out_, true, err_
-	case DatagramSocketShutdownOrdinal:
-		fallthrough
-	case DatagramSocketShutdownGenOrdinal:
-		in_ := datagramSocketShutdownRequest{}
-		if _, _, err_ := _bindings.UnmarshalWithContext(ctx_.GetMarshalerContext(), data_, handles_, &in_); err_ != nil {
-			return nil, false, err_
-		}
-		result, err_ := s_.Impl.Shutdown(in_.How)
-		out_ := datagramSocketShutdownResponse{}
-		out_.Result = result
-		return &out_, true, err_
-	case DatagramSocketRecvMsgOrdinal:
-		fallthrough
-	case DatagramSocketRecvMsgGenOrdinal:
-		in_ := datagramSocketRecvMsgRequest{}
-		if _, _, err_ := _bindings.UnmarshalWithContext(ctx_.GetMarshalerContext(), data_, handles_, &in_); err_ != nil {
-			return nil, false, err_
-		}
-		result, err_ := s_.Impl.RecvMsg(in_.AddrLen, in_.DataLen, in_.ControlLen, in_.Flags)
-		out_ := datagramSocketRecvMsgResponse{}
-		out_.Result = result
-		return &out_, true, err_
-	case DatagramSocketSendMsgOrdinal:
-		fallthrough
-	case DatagramSocketSendMsgGenOrdinal:
-		in_ := datagramSocketSendMsgRequest{}
-		if _, _, err_ := _bindings.UnmarshalWithContext(ctx_.GetMarshalerContext(), data_, handles_, &in_); err_ != nil {
-			return nil, false, err_
-		}
-		result, err_ := s_.Impl.SendMsg(in_.Addr, in_.Data, in_.Control, in_.Flags)
-		out_ := datagramSocketSendMsgResponse{}
-		out_.Result = result
-		return &out_, true, err_
-	}
-	return nil, false, _bindings.ErrUnknownOrdinal
+	return s_.DispatchImplWithCtx(ordinal_, ctx_.GetMarshalerContext(), data_, handles_)
 }
 
 func (s_ *DatagramSocketStub) DispatchImplWithCtx(ordinal_ uint64, ctx_ _bindings.MarshalerContext, data_ []byte, handles_ []_zx.Handle) (_bindings.Message, bool, error) {
@@ -3769,6 +3624,175 @@ func (s_ *DatagramSocketStub) DispatchImplWithCtx(ordinal_ uint64, ctx_ _binding
 			return nil, false, err_
 		}
 		result, err_ := s_.Impl.SendMsg(in_.Addr, in_.Data, in_.Control, in_.Flags)
+		out_ := datagramSocketSendMsgResponse{}
+		out_.Result = result
+		return &out_, true, err_
+	}
+	return nil, false, _bindings.ErrUnknownOrdinal
+}
+
+type DatagramSocketWithCtxStub struct {
+	Impl DatagramSocketWithCtx
+}
+
+func (s_ *DatagramSocketWithCtxStub) DispatchImpl(ctx_ _bindings.Context, ordinal_ uint64, data_ []byte, handles_ []_zx.Handle) (_bindings.Message, bool, error) {
+	switch ordinal_ {
+	case DatagramSocketCloneOrdinal:
+		fallthrough
+	case DatagramSocketCloneGenOrdinal:
+		in_ := datagramSocketCloneRequest{}
+		if _, _, err_ := _bindings.UnmarshalWithContext(ctx_.GetMarshalerContext(), data_, handles_, &in_); err_ != nil {
+			return nil, false, err_
+		}
+		err_ := s_.Impl.Clone(ctx_, in_.Flags, in_.Object)
+		return nil, false, err_
+	case DatagramSocketCloseOrdinal:
+		fallthrough
+	case DatagramSocketCloseGenOrdinal:
+		s, err_ := s_.Impl.Close(ctx_)
+		out_ := datagramSocketCloseResponse{}
+		out_.S = s
+		return &out_, true, err_
+	case DatagramSocketDescribeOrdinal:
+		fallthrough
+	case DatagramSocketDescribeGenOrdinal:
+		info, err_ := s_.Impl.Describe(ctx_)
+		out_ := datagramSocketDescribeResponse{}
+		out_.Info = info
+		return &out_, true, err_
+	case DatagramSocketSyncOrdinal:
+		fallthrough
+	case DatagramSocketSyncGenOrdinal:
+		s, err_ := s_.Impl.Sync(ctx_)
+		out_ := datagramSocketSyncResponse{}
+		out_.S = s
+		return &out_, true, err_
+	case DatagramSocketGetAttrOrdinal:
+		fallthrough
+	case DatagramSocketGetAttrGenOrdinal:
+		s, attributes, err_ := s_.Impl.GetAttr(ctx_)
+		out_ := datagramSocketGetAttrResponse{}
+		out_.S = s
+		out_.Attributes = attributes
+		return &out_, true, err_
+	case DatagramSocketSetAttrOrdinal:
+		fallthrough
+	case DatagramSocketSetAttrGenOrdinal:
+		in_ := datagramSocketSetAttrRequest{}
+		if _, _, err_ := _bindings.UnmarshalWithContext(ctx_.GetMarshalerContext(), data_, handles_, &in_); err_ != nil {
+			return nil, false, err_
+		}
+		s, err_ := s_.Impl.SetAttr(ctx_, in_.Flags, in_.Attributes)
+		out_ := datagramSocketSetAttrResponse{}
+		out_.S = s
+		return &out_, true, err_
+	case DatagramSocketNodeGetFlagsOrdinal:
+		fallthrough
+	case DatagramSocketNodeGetFlagsGenOrdinal:
+		s, flags, err_ := s_.Impl.NodeGetFlags(ctx_)
+		out_ := datagramSocketNodeGetFlagsResponse{}
+		out_.S = s
+		out_.Flags = flags
+		return &out_, true, err_
+	case DatagramSocketNodeSetFlagsOrdinal:
+		fallthrough
+	case DatagramSocketNodeSetFlagsGenOrdinal:
+		in_ := datagramSocketNodeSetFlagsRequest{}
+		if _, _, err_ := _bindings.UnmarshalWithContext(ctx_.GetMarshalerContext(), data_, handles_, &in_); err_ != nil {
+			return nil, false, err_
+		}
+		s, err_ := s_.Impl.NodeSetFlags(ctx_, in_.Flags)
+		out_ := datagramSocketNodeSetFlagsResponse{}
+		out_.S = s
+		return &out_, true, err_
+	case DatagramSocketBindOrdinal:
+		fallthrough
+	case DatagramSocketBindGenOrdinal:
+		in_ := datagramSocketBindRequest{}
+		if _, _, err_ := _bindings.UnmarshalWithContext(ctx_.GetMarshalerContext(), data_, handles_, &in_); err_ != nil {
+			return nil, false, err_
+		}
+		result, err_ := s_.Impl.Bind(ctx_, in_.Addr)
+		out_ := datagramSocketBindResponse{}
+		out_.Result = result
+		return &out_, true, err_
+	case DatagramSocketConnectOrdinal:
+		fallthrough
+	case DatagramSocketConnectGenOrdinal:
+		in_ := datagramSocketConnectRequest{}
+		if _, _, err_ := _bindings.UnmarshalWithContext(ctx_.GetMarshalerContext(), data_, handles_, &in_); err_ != nil {
+			return nil, false, err_
+		}
+		result, err_ := s_.Impl.Connect(ctx_, in_.Addr)
+		out_ := datagramSocketConnectResponse{}
+		out_.Result = result
+		return &out_, true, err_
+	case DatagramSocketGetSockNameOrdinal:
+		fallthrough
+	case DatagramSocketGetSockNameGenOrdinal:
+		result, err_ := s_.Impl.GetSockName(ctx_)
+		out_ := datagramSocketGetSockNameResponse{}
+		out_.Result = result
+		return &out_, true, err_
+	case DatagramSocketGetPeerNameOrdinal:
+		fallthrough
+	case DatagramSocketGetPeerNameGenOrdinal:
+		result, err_ := s_.Impl.GetPeerName(ctx_)
+		out_ := datagramSocketGetPeerNameResponse{}
+		out_.Result = result
+		return &out_, true, err_
+	case DatagramSocketSetSockOptOrdinal:
+		fallthrough
+	case DatagramSocketSetSockOptGenOrdinal:
+		in_ := datagramSocketSetSockOptRequest{}
+		if _, _, err_ := _bindings.UnmarshalWithContext(ctx_.GetMarshalerContext(), data_, handles_, &in_); err_ != nil {
+			return nil, false, err_
+		}
+		result, err_ := s_.Impl.SetSockOpt(ctx_, in_.Level, in_.Optname, in_.Optval)
+		out_ := datagramSocketSetSockOptResponse{}
+		out_.Result = result
+		return &out_, true, err_
+	case DatagramSocketGetSockOptOrdinal:
+		fallthrough
+	case DatagramSocketGetSockOptGenOrdinal:
+		in_ := datagramSocketGetSockOptRequest{}
+		if _, _, err_ := _bindings.UnmarshalWithContext(ctx_.GetMarshalerContext(), data_, handles_, &in_); err_ != nil {
+			return nil, false, err_
+		}
+		result, err_ := s_.Impl.GetSockOpt(ctx_, in_.Level, in_.Optname)
+		out_ := datagramSocketGetSockOptResponse{}
+		out_.Result = result
+		return &out_, true, err_
+	case DatagramSocketShutdownOrdinal:
+		fallthrough
+	case DatagramSocketShutdownGenOrdinal:
+		in_ := datagramSocketShutdownRequest{}
+		if _, _, err_ := _bindings.UnmarshalWithContext(ctx_.GetMarshalerContext(), data_, handles_, &in_); err_ != nil {
+			return nil, false, err_
+		}
+		result, err_ := s_.Impl.Shutdown(ctx_, in_.How)
+		out_ := datagramSocketShutdownResponse{}
+		out_.Result = result
+		return &out_, true, err_
+	case DatagramSocketRecvMsgOrdinal:
+		fallthrough
+	case DatagramSocketRecvMsgGenOrdinal:
+		in_ := datagramSocketRecvMsgRequest{}
+		if _, _, err_ := _bindings.UnmarshalWithContext(ctx_.GetMarshalerContext(), data_, handles_, &in_); err_ != nil {
+			return nil, false, err_
+		}
+		result, err_ := s_.Impl.RecvMsg(ctx_, in_.AddrLen, in_.DataLen, in_.ControlLen, in_.Flags)
+		out_ := datagramSocketRecvMsgResponse{}
+		out_.Result = result
+		return &out_, true, err_
+	case DatagramSocketSendMsgOrdinal:
+		fallthrough
+	case DatagramSocketSendMsgGenOrdinal:
+		in_ := datagramSocketSendMsgRequest{}
+		if _, _, err_ := _bindings.UnmarshalWithContext(ctx_.GetMarshalerContext(), data_, handles_, &in_); err_ != nil {
+			return nil, false, err_
+		}
+		result, err_ := s_.Impl.SendMsg(ctx_, in_.Addr, in_.Data, in_.Control, in_.Flags)
 		out_ := datagramSocketSendMsgResponse{}
 		out_.Result = result
 		return &out_, true, err_
@@ -4528,157 +4552,7 @@ type StreamSocketStub struct {
 }
 
 func (s_ *StreamSocketStub) DispatchImpl(ctx_ _bindings.Context, ordinal_ uint64, data_ []byte, handles_ []_zx.Handle) (_bindings.Message, bool, error) {
-	switch ordinal_ {
-	case StreamSocketCloneOrdinal:
-		fallthrough
-	case StreamSocketCloneGenOrdinal:
-		in_ := streamSocketCloneRequest{}
-		if _, _, err_ := _bindings.UnmarshalWithContext(ctx_.GetMarshalerContext(), data_, handles_, &in_); err_ != nil {
-			return nil, false, err_
-		}
-		err_ := s_.Impl.Clone(in_.Flags, in_.Object)
-		return nil, false, err_
-	case StreamSocketCloseOrdinal:
-		fallthrough
-	case StreamSocketCloseGenOrdinal:
-		s, err_ := s_.Impl.Close()
-		out_ := streamSocketCloseResponse{}
-		out_.S = s
-		return &out_, true, err_
-	case StreamSocketDescribeOrdinal:
-		fallthrough
-	case StreamSocketDescribeGenOrdinal:
-		info, err_ := s_.Impl.Describe()
-		out_ := streamSocketDescribeResponse{}
-		out_.Info = info
-		return &out_, true, err_
-	case StreamSocketSyncOrdinal:
-		fallthrough
-	case StreamSocketSyncGenOrdinal:
-		s, err_ := s_.Impl.Sync()
-		out_ := streamSocketSyncResponse{}
-		out_.S = s
-		return &out_, true, err_
-	case StreamSocketGetAttrOrdinal:
-		fallthrough
-	case StreamSocketGetAttrGenOrdinal:
-		s, attributes, err_ := s_.Impl.GetAttr()
-		out_ := streamSocketGetAttrResponse{}
-		out_.S = s
-		out_.Attributes = attributes
-		return &out_, true, err_
-	case StreamSocketSetAttrOrdinal:
-		fallthrough
-	case StreamSocketSetAttrGenOrdinal:
-		in_ := streamSocketSetAttrRequest{}
-		if _, _, err_ := _bindings.UnmarshalWithContext(ctx_.GetMarshalerContext(), data_, handles_, &in_); err_ != nil {
-			return nil, false, err_
-		}
-		s, err_ := s_.Impl.SetAttr(in_.Flags, in_.Attributes)
-		out_ := streamSocketSetAttrResponse{}
-		out_.S = s
-		return &out_, true, err_
-	case StreamSocketNodeGetFlagsOrdinal:
-		fallthrough
-	case StreamSocketNodeGetFlagsGenOrdinal:
-		s, flags, err_ := s_.Impl.NodeGetFlags()
-		out_ := streamSocketNodeGetFlagsResponse{}
-		out_.S = s
-		out_.Flags = flags
-		return &out_, true, err_
-	case StreamSocketNodeSetFlagsOrdinal:
-		fallthrough
-	case StreamSocketNodeSetFlagsGenOrdinal:
-		in_ := streamSocketNodeSetFlagsRequest{}
-		if _, _, err_ := _bindings.UnmarshalWithContext(ctx_.GetMarshalerContext(), data_, handles_, &in_); err_ != nil {
-			return nil, false, err_
-		}
-		s, err_ := s_.Impl.NodeSetFlags(in_.Flags)
-		out_ := streamSocketNodeSetFlagsResponse{}
-		out_.S = s
-		return &out_, true, err_
-	case StreamSocketBindOrdinal:
-		fallthrough
-	case StreamSocketBindGenOrdinal:
-		in_ := streamSocketBindRequest{}
-		if _, _, err_ := _bindings.UnmarshalWithContext(ctx_.GetMarshalerContext(), data_, handles_, &in_); err_ != nil {
-			return nil, false, err_
-		}
-		result, err_ := s_.Impl.Bind(in_.Addr)
-		out_ := streamSocketBindResponse{}
-		out_.Result = result
-		return &out_, true, err_
-	case StreamSocketConnectOrdinal:
-		fallthrough
-	case StreamSocketConnectGenOrdinal:
-		in_ := streamSocketConnectRequest{}
-		if _, _, err_ := _bindings.UnmarshalWithContext(ctx_.GetMarshalerContext(), data_, handles_, &in_); err_ != nil {
-			return nil, false, err_
-		}
-		result, err_ := s_.Impl.Connect(in_.Addr)
-		out_ := streamSocketConnectResponse{}
-		out_.Result = result
-		return &out_, true, err_
-	case StreamSocketGetSockNameOrdinal:
-		fallthrough
-	case StreamSocketGetSockNameGenOrdinal:
-		result, err_ := s_.Impl.GetSockName()
-		out_ := streamSocketGetSockNameResponse{}
-		out_.Result = result
-		return &out_, true, err_
-	case StreamSocketGetPeerNameOrdinal:
-		fallthrough
-	case StreamSocketGetPeerNameGenOrdinal:
-		result, err_ := s_.Impl.GetPeerName()
-		out_ := streamSocketGetPeerNameResponse{}
-		out_.Result = result
-		return &out_, true, err_
-	case StreamSocketSetSockOptOrdinal:
-		fallthrough
-	case StreamSocketSetSockOptGenOrdinal:
-		in_ := streamSocketSetSockOptRequest{}
-		if _, _, err_ := _bindings.UnmarshalWithContext(ctx_.GetMarshalerContext(), data_, handles_, &in_); err_ != nil {
-			return nil, false, err_
-		}
-		result, err_ := s_.Impl.SetSockOpt(in_.Level, in_.Optname, in_.Optval)
-		out_ := streamSocketSetSockOptResponse{}
-		out_.Result = result
-		return &out_, true, err_
-	case StreamSocketGetSockOptOrdinal:
-		fallthrough
-	case StreamSocketGetSockOptGenOrdinal:
-		in_ := streamSocketGetSockOptRequest{}
-		if _, _, err_ := _bindings.UnmarshalWithContext(ctx_.GetMarshalerContext(), data_, handles_, &in_); err_ != nil {
-			return nil, false, err_
-		}
-		result, err_ := s_.Impl.GetSockOpt(in_.Level, in_.Optname)
-		out_ := streamSocketGetSockOptResponse{}
-		out_.Result = result
-		return &out_, true, err_
-	case StreamSocketListenOrdinal:
-		fallthrough
-	case StreamSocketListenGenOrdinal:
-		in_ := streamSocketListenRequest{}
-		if _, _, err_ := _bindings.UnmarshalWithContext(ctx_.GetMarshalerContext(), data_, handles_, &in_); err_ != nil {
-			return nil, false, err_
-		}
-		result, err_ := s_.Impl.Listen(in_.Backlog)
-		out_ := streamSocketListenResponse{}
-		out_.Result = result
-		return &out_, true, err_
-	case StreamSocketAcceptOrdinal:
-		fallthrough
-	case StreamSocketAcceptGenOrdinal:
-		in_ := streamSocketAcceptRequest{}
-		if _, _, err_ := _bindings.UnmarshalWithContext(ctx_.GetMarshalerContext(), data_, handles_, &in_); err_ != nil {
-			return nil, false, err_
-		}
-		result, err_ := s_.Impl.Accept(in_.Flags)
-		out_ := streamSocketAcceptResponse{}
-		out_.Result = result
-		return &out_, true, err_
-	}
-	return nil, false, _bindings.ErrUnknownOrdinal
+	return s_.DispatchImplWithCtx(ordinal_, ctx_.GetMarshalerContext(), data_, handles_)
 }
 
 func (s_ *StreamSocketStub) DispatchImplWithCtx(ordinal_ uint64, ctx_ _bindings.MarshalerContext, data_ []byte, handles_ []_zx.Handle) (_bindings.Message, bool, error) {
@@ -4835,6 +4709,164 @@ func (s_ *StreamSocketStub) DispatchImplWithCtx(ordinal_ uint64, ctx_ _bindings.
 	return nil, false, _bindings.ErrUnknownOrdinal
 }
 
+type StreamSocketWithCtxStub struct {
+	Impl StreamSocketWithCtx
+}
+
+func (s_ *StreamSocketWithCtxStub) DispatchImpl(ctx_ _bindings.Context, ordinal_ uint64, data_ []byte, handles_ []_zx.Handle) (_bindings.Message, bool, error) {
+	switch ordinal_ {
+	case StreamSocketCloneOrdinal:
+		fallthrough
+	case StreamSocketCloneGenOrdinal:
+		in_ := streamSocketCloneRequest{}
+		if _, _, err_ := _bindings.UnmarshalWithContext(ctx_.GetMarshalerContext(), data_, handles_, &in_); err_ != nil {
+			return nil, false, err_
+		}
+		err_ := s_.Impl.Clone(ctx_, in_.Flags, in_.Object)
+		return nil, false, err_
+	case StreamSocketCloseOrdinal:
+		fallthrough
+	case StreamSocketCloseGenOrdinal:
+		s, err_ := s_.Impl.Close(ctx_)
+		out_ := streamSocketCloseResponse{}
+		out_.S = s
+		return &out_, true, err_
+	case StreamSocketDescribeOrdinal:
+		fallthrough
+	case StreamSocketDescribeGenOrdinal:
+		info, err_ := s_.Impl.Describe(ctx_)
+		out_ := streamSocketDescribeResponse{}
+		out_.Info = info
+		return &out_, true, err_
+	case StreamSocketSyncOrdinal:
+		fallthrough
+	case StreamSocketSyncGenOrdinal:
+		s, err_ := s_.Impl.Sync(ctx_)
+		out_ := streamSocketSyncResponse{}
+		out_.S = s
+		return &out_, true, err_
+	case StreamSocketGetAttrOrdinal:
+		fallthrough
+	case StreamSocketGetAttrGenOrdinal:
+		s, attributes, err_ := s_.Impl.GetAttr(ctx_)
+		out_ := streamSocketGetAttrResponse{}
+		out_.S = s
+		out_.Attributes = attributes
+		return &out_, true, err_
+	case StreamSocketSetAttrOrdinal:
+		fallthrough
+	case StreamSocketSetAttrGenOrdinal:
+		in_ := streamSocketSetAttrRequest{}
+		if _, _, err_ := _bindings.UnmarshalWithContext(ctx_.GetMarshalerContext(), data_, handles_, &in_); err_ != nil {
+			return nil, false, err_
+		}
+		s, err_ := s_.Impl.SetAttr(ctx_, in_.Flags, in_.Attributes)
+		out_ := streamSocketSetAttrResponse{}
+		out_.S = s
+		return &out_, true, err_
+	case StreamSocketNodeGetFlagsOrdinal:
+		fallthrough
+	case StreamSocketNodeGetFlagsGenOrdinal:
+		s, flags, err_ := s_.Impl.NodeGetFlags(ctx_)
+		out_ := streamSocketNodeGetFlagsResponse{}
+		out_.S = s
+		out_.Flags = flags
+		return &out_, true, err_
+	case StreamSocketNodeSetFlagsOrdinal:
+		fallthrough
+	case StreamSocketNodeSetFlagsGenOrdinal:
+		in_ := streamSocketNodeSetFlagsRequest{}
+		if _, _, err_ := _bindings.UnmarshalWithContext(ctx_.GetMarshalerContext(), data_, handles_, &in_); err_ != nil {
+			return nil, false, err_
+		}
+		s, err_ := s_.Impl.NodeSetFlags(ctx_, in_.Flags)
+		out_ := streamSocketNodeSetFlagsResponse{}
+		out_.S = s
+		return &out_, true, err_
+	case StreamSocketBindOrdinal:
+		fallthrough
+	case StreamSocketBindGenOrdinal:
+		in_ := streamSocketBindRequest{}
+		if _, _, err_ := _bindings.UnmarshalWithContext(ctx_.GetMarshalerContext(), data_, handles_, &in_); err_ != nil {
+			return nil, false, err_
+		}
+		result, err_ := s_.Impl.Bind(ctx_, in_.Addr)
+		out_ := streamSocketBindResponse{}
+		out_.Result = result
+		return &out_, true, err_
+	case StreamSocketConnectOrdinal:
+		fallthrough
+	case StreamSocketConnectGenOrdinal:
+		in_ := streamSocketConnectRequest{}
+		if _, _, err_ := _bindings.UnmarshalWithContext(ctx_.GetMarshalerContext(), data_, handles_, &in_); err_ != nil {
+			return nil, false, err_
+		}
+		result, err_ := s_.Impl.Connect(ctx_, in_.Addr)
+		out_ := streamSocketConnectResponse{}
+		out_.Result = result
+		return &out_, true, err_
+	case StreamSocketGetSockNameOrdinal:
+		fallthrough
+	case StreamSocketGetSockNameGenOrdinal:
+		result, err_ := s_.Impl.GetSockName(ctx_)
+		out_ := streamSocketGetSockNameResponse{}
+		out_.Result = result
+		return &out_, true, err_
+	case StreamSocketGetPeerNameOrdinal:
+		fallthrough
+	case StreamSocketGetPeerNameGenOrdinal:
+		result, err_ := s_.Impl.GetPeerName(ctx_)
+		out_ := streamSocketGetPeerNameResponse{}
+		out_.Result = result
+		return &out_, true, err_
+	case StreamSocketSetSockOptOrdinal:
+		fallthrough
+	case StreamSocketSetSockOptGenOrdinal:
+		in_ := streamSocketSetSockOptRequest{}
+		if _, _, err_ := _bindings.UnmarshalWithContext(ctx_.GetMarshalerContext(), data_, handles_, &in_); err_ != nil {
+			return nil, false, err_
+		}
+		result, err_ := s_.Impl.SetSockOpt(ctx_, in_.Level, in_.Optname, in_.Optval)
+		out_ := streamSocketSetSockOptResponse{}
+		out_.Result = result
+		return &out_, true, err_
+	case StreamSocketGetSockOptOrdinal:
+		fallthrough
+	case StreamSocketGetSockOptGenOrdinal:
+		in_ := streamSocketGetSockOptRequest{}
+		if _, _, err_ := _bindings.UnmarshalWithContext(ctx_.GetMarshalerContext(), data_, handles_, &in_); err_ != nil {
+			return nil, false, err_
+		}
+		result, err_ := s_.Impl.GetSockOpt(ctx_, in_.Level, in_.Optname)
+		out_ := streamSocketGetSockOptResponse{}
+		out_.Result = result
+		return &out_, true, err_
+	case StreamSocketListenOrdinal:
+		fallthrough
+	case StreamSocketListenGenOrdinal:
+		in_ := streamSocketListenRequest{}
+		if _, _, err_ := _bindings.UnmarshalWithContext(ctx_.GetMarshalerContext(), data_, handles_, &in_); err_ != nil {
+			return nil, false, err_
+		}
+		result, err_ := s_.Impl.Listen(ctx_, in_.Backlog)
+		out_ := streamSocketListenResponse{}
+		out_.Result = result
+		return &out_, true, err_
+	case StreamSocketAcceptOrdinal:
+		fallthrough
+	case StreamSocketAcceptGenOrdinal:
+		in_ := streamSocketAcceptRequest{}
+		if _, _, err_ := _bindings.UnmarshalWithContext(ctx_.GetMarshalerContext(), data_, handles_, &in_); err_ != nil {
+			return nil, false, err_
+		}
+		result, err_ := s_.Impl.Accept(ctx_, in_.Flags)
+		out_ := streamSocketAcceptResponse{}
+		out_.Result = result
+		return &out_, true, err_
+	}
+	return nil, false, _bindings.ErrUnknownOrdinal
+}
+
 type StreamSocketService struct {
 	_bindings.BindingSet
 }
@@ -4982,32 +5014,7 @@ type ProviderStub struct {
 }
 
 func (s_ *ProviderStub) DispatchImpl(ctx_ _bindings.Context, ordinal_ uint64, data_ []byte, handles_ []_zx.Handle) (_bindings.Message, bool, error) {
-	switch ordinal_ {
-	case ProviderSocketOrdinal:
-		fallthrough
-	case ProviderSocketGenOrdinal:
-		in_ := providerSocketRequest{}
-		if _, _, err_ := _bindings.UnmarshalWithContext(ctx_.GetMarshalerContext(), data_, handles_, &in_); err_ != nil {
-			return nil, false, err_
-		}
-		code, s, err_ := s_.Impl.Socket(in_.Domain, in_.Type, in_.Protocol)
-		out_ := providerSocketResponse{}
-		out_.Code = code
-		out_.S = s
-		return &out_, true, err_
-	case ProviderSocket2Ordinal:
-		fallthrough
-	case ProviderSocket2GenOrdinal:
-		in_ := providerSocket2Request{}
-		if _, _, err_ := _bindings.UnmarshalWithContext(ctx_.GetMarshalerContext(), data_, handles_, &in_); err_ != nil {
-			return nil, false, err_
-		}
-		result, err_ := s_.Impl.Socket2(in_.Domain, in_.Type, in_.Protocol)
-		out_ := providerSocket2Response{}
-		out_.Result = result
-		return &out_, true, err_
-	}
-	return nil, false, _bindings.ErrUnknownOrdinal
+	return s_.DispatchImplWithCtx(ordinal_, ctx_.GetMarshalerContext(), data_, handles_)
 }
 
 func (s_ *ProviderStub) DispatchImplWithCtx(ordinal_ uint64, ctx_ _bindings.MarshalerContext, data_ []byte, handles_ []_zx.Handle) (_bindings.Message, bool, error) {
@@ -5032,6 +5039,39 @@ func (s_ *ProviderStub) DispatchImplWithCtx(ordinal_ uint64, ctx_ _bindings.Mars
 			return nil, false, err_
 		}
 		result, err_ := s_.Impl.Socket2(in_.Domain, in_.Type, in_.Protocol)
+		out_ := providerSocket2Response{}
+		out_.Result = result
+		return &out_, true, err_
+	}
+	return nil, false, _bindings.ErrUnknownOrdinal
+}
+
+type ProviderWithCtxStub struct {
+	Impl ProviderWithCtx
+}
+
+func (s_ *ProviderWithCtxStub) DispatchImpl(ctx_ _bindings.Context, ordinal_ uint64, data_ []byte, handles_ []_zx.Handle) (_bindings.Message, bool, error) {
+	switch ordinal_ {
+	case ProviderSocketOrdinal:
+		fallthrough
+	case ProviderSocketGenOrdinal:
+		in_ := providerSocketRequest{}
+		if _, _, err_ := _bindings.UnmarshalWithContext(ctx_.GetMarshalerContext(), data_, handles_, &in_); err_ != nil {
+			return nil, false, err_
+		}
+		code, s, err_ := s_.Impl.Socket(ctx_, in_.Domain, in_.Type, in_.Protocol)
+		out_ := providerSocketResponse{}
+		out_.Code = code
+		out_.S = s
+		return &out_, true, err_
+	case ProviderSocket2Ordinal:
+		fallthrough
+	case ProviderSocket2GenOrdinal:
+		in_ := providerSocket2Request{}
+		if _, _, err_ := _bindings.UnmarshalWithContext(ctx_.GetMarshalerContext(), data_, handles_, &in_); err_ != nil {
+			return nil, false, err_
+		}
+		result, err_ := s_.Impl.Socket2(ctx_, in_.Domain, in_.Type, in_.Protocol)
 		out_ := providerSocket2Response{}
 		out_.Result = result
 		return &out_, true, err_
