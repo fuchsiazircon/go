@@ -413,12 +413,20 @@ type ConnectivityStub struct {
 }
 
 func (s_ *ConnectivityStub) DispatchImpl(ctx_ _bindings.Context, ordinal_ uint64, data_ []byte, handles_ []_zx.Handle) (_bindings.Message, bool, error) {
+	return s_.DispatchImplWithCtx(ordinal_, ctx_.GetMarshalerContext(), data_, handles_)
+}
+
+func (s_ *ConnectivityStub) DispatchImplWithCtx(ordinal_ uint64, ctx_ _bindings.MarshalerContext, data_ []byte, handles_ []_zx.Handle) (_bindings.Message, bool, error) {
 	switch ordinal_ {
 	}
 	return nil, false, _bindings.ErrUnknownOrdinal
 }
 
-func (s_ *ConnectivityStub) DispatchImplWithCtx(ordinal_ uint64, ctx_ _bindings.MarshalerContext, data_ []byte, handles_ []_zx.Handle) (_bindings.Message, bool, error) {
+type ConnectivityWithCtxStub struct {
+	Impl ConnectivityWithCtx
+}
+
+func (s_ *ConnectivityWithCtxStub) DispatchImpl(ctx_ _bindings.Context, ordinal_ uint64, data_ []byte, handles_ []_zx.Handle) (_bindings.Message, bool, error) {
 	switch ordinal_ {
 	}
 	return nil, false, _bindings.ErrUnknownOrdinal
@@ -522,31 +530,7 @@ type NameLookupStub struct {
 }
 
 func (s_ *NameLookupStub) DispatchImpl(ctx_ _bindings.Context, ordinal_ uint64, data_ []byte, handles_ []_zx.Handle) (_bindings.Message, bool, error) {
-	switch ordinal_ {
-	case NameLookupLookupIpOrdinal:
-		fallthrough
-	case NameLookupLookupIpGenOrdinal:
-		in_ := nameLookupLookupIpRequest{}
-		if _, _, err_ := _bindings.UnmarshalWithContext(ctx_.GetMarshalerContext(), data_, handles_, &in_); err_ != nil {
-			return nil, false, err_
-		}
-		result, err_ := s_.Impl.LookupIp(in_.Hostname, in_.Options)
-		out_ := nameLookupLookupIpResponse{}
-		out_.Result = result
-		return &out_, true, err_
-	case NameLookupLookupHostnameOrdinal:
-		fallthrough
-	case NameLookupLookupHostnameGenOrdinal:
-		in_ := nameLookupLookupHostnameRequest{}
-		if _, _, err_ := _bindings.UnmarshalWithContext(ctx_.GetMarshalerContext(), data_, handles_, &in_); err_ != nil {
-			return nil, false, err_
-		}
-		result, err_ := s_.Impl.LookupHostname(in_.Addr)
-		out_ := nameLookupLookupHostnameResponse{}
-		out_.Result = result
-		return &out_, true, err_
-	}
-	return nil, false, _bindings.ErrUnknownOrdinal
+	return s_.DispatchImplWithCtx(ordinal_, ctx_.GetMarshalerContext(), data_, handles_)
 }
 
 func (s_ *NameLookupStub) DispatchImplWithCtx(ordinal_ uint64, ctx_ _bindings.MarshalerContext, data_ []byte, handles_ []_zx.Handle) (_bindings.Message, bool, error) {
@@ -570,6 +554,38 @@ func (s_ *NameLookupStub) DispatchImplWithCtx(ordinal_ uint64, ctx_ _bindings.Ma
 			return nil, false, err_
 		}
 		result, err_ := s_.Impl.LookupHostname(in_.Addr)
+		out_ := nameLookupLookupHostnameResponse{}
+		out_.Result = result
+		return &out_, true, err_
+	}
+	return nil, false, _bindings.ErrUnknownOrdinal
+}
+
+type NameLookupWithCtxStub struct {
+	Impl NameLookupWithCtx
+}
+
+func (s_ *NameLookupWithCtxStub) DispatchImpl(ctx_ _bindings.Context, ordinal_ uint64, data_ []byte, handles_ []_zx.Handle) (_bindings.Message, bool, error) {
+	switch ordinal_ {
+	case NameLookupLookupIpOrdinal:
+		fallthrough
+	case NameLookupLookupIpGenOrdinal:
+		in_ := nameLookupLookupIpRequest{}
+		if _, _, err_ := _bindings.UnmarshalWithContext(ctx_.GetMarshalerContext(), data_, handles_, &in_); err_ != nil {
+			return nil, false, err_
+		}
+		result, err_ := s_.Impl.LookupIp(ctx_, in_.Hostname, in_.Options)
+		out_ := nameLookupLookupIpResponse{}
+		out_.Result = result
+		return &out_, true, err_
+	case NameLookupLookupHostnameOrdinal:
+		fallthrough
+	case NameLookupLookupHostnameGenOrdinal:
+		in_ := nameLookupLookupHostnameRequest{}
+		if _, _, err_ := _bindings.UnmarshalWithContext(ctx_.GetMarshalerContext(), data_, handles_, &in_); err_ != nil {
+			return nil, false, err_
+		}
+		result, err_ := s_.Impl.LookupHostname(ctx_, in_.Addr)
 		out_ := nameLookupLookupHostnameResponse{}
 		out_.Result = result
 		return &out_, true, err_
