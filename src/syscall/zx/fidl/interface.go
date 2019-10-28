@@ -61,7 +61,7 @@ type Stub interface {
 	// It also takes the data as bytes and transforms it into arguments usable by
 	// the method implementation. It then optionally returns a response if the
 	// method has a response, in which case, the boolean return value is true.
-	DispatchImplWithCtx(ordinal uint64, ctx MarshalerContext, bytes []byte, handles []zx.Handle) (Message, bool, error)
+	DispatchImpl(ctx Context, ordinal uint64, bytes []byte, handles []zx.Handle) (Message, bool, error)
 }
 
 // ChannelProxy a Proxy that is backed by a channel.
