@@ -4168,6 +4168,11 @@ func (u *TableWithXUnion) ClearMember() {
 
 type EthernetDeviceInterface _bindings.ChannelProxy
 
+type EthernetDeviceWithCtx interface {
+}
+
+type EthernetDeviceWithCtxTransitionalBase struct{}
+
 type EthernetDevice interface {
 }
 
@@ -4182,6 +4187,12 @@ func NewEthernetDeviceInterfaceRequest() (EthernetDeviceInterfaceRequest, *Ether
 
 type EthernetDeviceStub struct {
 	Impl EthernetDevice
+}
+
+func (s_ *EthernetDeviceStub) DispatchImpl(ctx_ _bindings.Context, ordinal_ uint64, data_ []byte, handles_ []_zx.Handle) (_bindings.Message, bool, error) {
+	switch ordinal_ {
+	}
+	return nil, false, _bindings.ErrUnknownOrdinal
 }
 
 func (s_ *EthernetDeviceStub) DispatchImplWithCtx(ordinal_ uint64, ctx_ _bindings.MarshalerContext, data_ []byte, handles_ []_zx.Handle) (_bindings.Message, bool, error) {

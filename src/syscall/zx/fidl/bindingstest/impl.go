@@ -1284,6 +1284,14 @@ func (p *Test1Interface) ExpectSurprise() (string, error) {
 	return resp_.Foo, err_
 }
 
+type Test1WithCtx interface {
+	Echo(ctx_ _bindings.Context, in *string) (*string, error)
+	NoResponse(ctx_ _bindings.Context) error
+	EmptyResponse(ctx_ _bindings.Context) error
+}
+
+type Test1WithCtxTransitionalBase struct{}
+
 type Test1 interface {
 	Echo(in *string) (*string, error)
 	NoResponse() error
@@ -1301,6 +1309,33 @@ func NewTest1InterfaceRequest() (Test1InterfaceRequest, *Test1Interface, error) 
 
 type Test1Stub struct {
 	Impl Test1
+}
+
+func (s_ *Test1Stub) DispatchImpl(ctx_ _bindings.Context, ordinal_ uint64, data_ []byte, handles_ []_zx.Handle) (_bindings.Message, bool, error) {
+	switch ordinal_ {
+	case Test1EchoOrdinal:
+		fallthrough
+	case Test1EchoGenOrdinal:
+		in_ := test1EchoRequest{}
+		if _, _, err_ := _bindings.UnmarshalWithContext(ctx_.GetMarshalerContext(), data_, handles_, &in_); err_ != nil {
+			return nil, false, err_
+		}
+		out, err_ := s_.Impl.Echo(in_.In)
+		out_ := test1EchoResponse{}
+		out_.Out = out
+		return &out_, true, err_
+	case Test1NoResponseOrdinal:
+		fallthrough
+	case Test1NoResponseGenOrdinal:
+		err_ := s_.Impl.NoResponse()
+		return nil, false, err_
+	case Test1EmptyResponseOrdinal:
+		fallthrough
+	case Test1EmptyResponseGenOrdinal:
+		err_ := s_.Impl.EmptyResponse()
+		return nil, true, err_
+	}
+	return nil, false, _bindings.ErrUnknownOrdinal
 }
 
 func (s_ *Test1Stub) DispatchImplWithCtx(ordinal_ uint64, ctx_ _bindings.MarshalerContext, data_ []byte, handles_ []_zx.Handle) (_bindings.Message, bool, error) {
@@ -1354,6 +1389,11 @@ func (p *Test1EventProxy) Surprise(foo string) error {
 
 type EthernetDeviceInterface _bindings.ChannelProxy
 
+type EthernetDeviceWithCtx interface {
+}
+
+type EthernetDeviceWithCtxTransitionalBase struct{}
+
 type EthernetDevice interface {
 }
 
@@ -1368,6 +1408,12 @@ func NewEthernetDeviceInterfaceRequest() (EthernetDeviceInterfaceRequest, *Ether
 
 type EthernetDeviceStub struct {
 	Impl EthernetDevice
+}
+
+func (s_ *EthernetDeviceStub) DispatchImpl(ctx_ _bindings.Context, ordinal_ uint64, data_ []byte, handles_ []_zx.Handle) (_bindings.Message, bool, error) {
+	switch ordinal_ {
+	}
+	return nil, false, _bindings.ErrUnknownOrdinal
 }
 
 func (s_ *EthernetDeviceStub) DispatchImplWithCtx(ordinal_ uint64, ctx_ _bindings.MarshalerContext, data_ []byte, handles_ []_zx.Handle) (_bindings.Message, bool, error) {
