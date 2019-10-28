@@ -774,6 +774,79 @@ func (p *NodeInterface) NodeSetFlags(flags uint32) (int32, error) {
 }
 
 // Node defines the minimal interface for entities which can be accessed in a filesystem.
+type NodeWithCtx interface {
+	// Create another connection to the same remote object.
+	//
+	// `flags` may be any of:
+	//
+	// - `OPEN_RIGHT_*`
+	// - `OPEN_FLAG_APPEND`
+	// - `OPEN_FLAG_NO_REMOTE`
+	// - `OPEN_FLAG_DESCRIBE`
+	// - `CLONE_FLAG_SAME_RIGHTS`
+	//
+	// All other flags are ignored.
+	//
+	// The `OPEN_RIGHT_*` bits in `flags` request corresponding rights over the resulting
+	// cloned object.
+	// The cloned object must have rights less than or equal to the original object.
+	// Alternatively, pass `CLONE_FLAG_SAME_RIGHTS` to inherit the rights on the source connection.
+	// It is invalid to pass any of the `OPEN_RIGHT_*` flags together with
+	// `CLONE_FLAG_SAME_RIGHTS`.
+	Clone(ctx_ _bindings.Context, flags uint32, object NodeInterfaceRequest) error
+	// Terminates connection with object.
+	//
+	// This method does not require any rights.
+	Close(ctx_ _bindings.Context) (int32, error)
+	// Returns extra information about the type of the object.
+	// If the `Describe` operation fails, the connection is closed.
+	//
+	// This method does not require any rights.
+	Describe(ctx_ _bindings.Context) (NodeInfo, error)
+	// An event produced eagerly by a FIDL server if requested by `OPEN_FLAG_DESCRIBE`.
+	//
+	// Indicates the success or failure of the open operation, and optionally describes the
+	// object. If the status is `ZX_OK`, `info` contains descriptive information about the object
+	// (the same as would be returned by `Describe`).
+	// Synchronizes updates to the node to the underlying media, if it exists.
+	//
+	// This method does not require any rights.
+	Sync(ctx_ _bindings.Context) (int32, error)
+	// Acquires information about the node.
+	//
+	// This method does not require any rights.
+	GetAttr(ctx_ _bindings.Context) (int32, NodeAttributes, error)
+	// Updates information about the node.
+	// `flags` may be any of `NODE_ATTRIBUTE_FLAG_*`.
+	//
+	// This method requires following rights: `OPEN_RIGHT_WRITABLE`.
+	SetAttr(ctx_ _bindings.Context, flags uint32, attributes NodeAttributes) (int32, error)
+	// Acquires the `Directory.Open` rights and flags used to access this file.
+	//
+	// This method does not require any rights.
+	// This method has the same functionality as GetFlags for File and is
+	// meant as an in-progress replacement.
+	NodeGetFlags(ctx_ _bindings.Context) (int32, uint32, error)
+	// Changes the `Directory.Open` flags used to access the file.
+	// Supported flags which can be turned on / off:
+	// - `OPEN_FLAG_APPEND`
+	//
+	// This method does not require any rights.
+	// This method has the same functionality as SetFlags for File and is
+	// meant as an in-progress replacement.
+	NodeSetFlags(ctx_ _bindings.Context, flags uint32) (int32, error)
+}
+
+type NodeWithCtxTransitionalBase struct{}
+
+func (_ *NodeWithCtxTransitionalBase) NodeGetFlags(ctx_ _bindings.Context) (int32, uint32, error) {
+	panic("Not Implemented")
+}
+func (_ *NodeWithCtxTransitionalBase) NodeSetFlags(ctx_ _bindings.Context, flags uint32) (int32, error) {
+	panic("Not Implemented")
+}
+
+// Node defines the minimal interface for entities which can be accessed in a filesystem.
 type Node interface {
 	// Create another connection to the same remote object.
 	//
@@ -855,6 +928,80 @@ func NewNodeInterfaceRequest() (NodeInterfaceRequest, *NodeInterface, error) {
 
 type NodeStub struct {
 	Impl Node
+}
+
+func (s_ *NodeStub) DispatchImpl(ctx_ _bindings.Context, ordinal_ uint64, data_ []byte, handles_ []_zx.Handle) (_bindings.Message, bool, error) {
+	switch ordinal_ {
+	case NodeCloneOrdinal:
+		fallthrough
+	case NodeCloneGenOrdinal:
+		in_ := nodeCloneRequest{}
+		if _, _, err_ := _bindings.UnmarshalWithContext(ctx_.GetMarshalerContext(), data_, handles_, &in_); err_ != nil {
+			return nil, false, err_
+		}
+		err_ := s_.Impl.Clone(in_.Flags, in_.Object)
+		return nil, false, err_
+	case NodeCloseOrdinal:
+		fallthrough
+	case NodeCloseGenOrdinal:
+		s, err_ := s_.Impl.Close()
+		out_ := nodeCloseResponse{}
+		out_.S = s
+		return &out_, true, err_
+	case NodeDescribeOrdinal:
+		fallthrough
+	case NodeDescribeGenOrdinal:
+		info, err_ := s_.Impl.Describe()
+		out_ := nodeDescribeResponse{}
+		out_.Info = info
+		return &out_, true, err_
+	case NodeSyncOrdinal:
+		fallthrough
+	case NodeSyncGenOrdinal:
+		s, err_ := s_.Impl.Sync()
+		out_ := nodeSyncResponse{}
+		out_.S = s
+		return &out_, true, err_
+	case NodeGetAttrOrdinal:
+		fallthrough
+	case NodeGetAttrGenOrdinal:
+		s, attributes, err_ := s_.Impl.GetAttr()
+		out_ := nodeGetAttrResponse{}
+		out_.S = s
+		out_.Attributes = attributes
+		return &out_, true, err_
+	case NodeSetAttrOrdinal:
+		fallthrough
+	case NodeSetAttrGenOrdinal:
+		in_ := nodeSetAttrRequest{}
+		if _, _, err_ := _bindings.UnmarshalWithContext(ctx_.GetMarshalerContext(), data_, handles_, &in_); err_ != nil {
+			return nil, false, err_
+		}
+		s, err_ := s_.Impl.SetAttr(in_.Flags, in_.Attributes)
+		out_ := nodeSetAttrResponse{}
+		out_.S = s
+		return &out_, true, err_
+	case NodeNodeGetFlagsOrdinal:
+		fallthrough
+	case NodeNodeGetFlagsGenOrdinal:
+		s, flags, err_ := s_.Impl.NodeGetFlags()
+		out_ := nodeNodeGetFlagsResponse{}
+		out_.S = s
+		out_.Flags = flags
+		return &out_, true, err_
+	case NodeNodeSetFlagsOrdinal:
+		fallthrough
+	case NodeNodeSetFlagsGenOrdinal:
+		in_ := nodeNodeSetFlagsRequest{}
+		if _, _, err_ := _bindings.UnmarshalWithContext(ctx_.GetMarshalerContext(), data_, handles_, &in_); err_ != nil {
+			return nil, false, err_
+		}
+		s, err_ := s_.Impl.NodeSetFlags(in_.Flags)
+		out_ := nodeNodeSetFlagsResponse{}
+		out_.S = s
+		return &out_, true, err_
+	}
+	return nil, false, _bindings.ErrUnknownOrdinal
 }
 
 func (s_ *NodeStub) DispatchImplWithCtx(ordinal_ uint64, ctx_ _bindings.MarshalerContext, data_ []byte, handles_ []_zx.Handle) (_bindings.Message, bool, error) {
@@ -1562,6 +1709,128 @@ func (p *FileInterface) GetBuffer(flags uint32) (int32, *fuchsiamem.Buffer, erro
 }
 
 // File defines the interface of a node which contains a flat layout of data.
+type FileWithCtx interface {
+	// Create another connection to the same remote object.
+	//
+	// `flags` may be any of:
+	//
+	// - `OPEN_RIGHT_*`
+	// - `OPEN_FLAG_APPEND`
+	// - `OPEN_FLAG_NO_REMOTE`
+	// - `OPEN_FLAG_DESCRIBE`
+	// - `CLONE_FLAG_SAME_RIGHTS`
+	//
+	// All other flags are ignored.
+	//
+	// The `OPEN_RIGHT_*` bits in `flags` request corresponding rights over the resulting
+	// cloned object.
+	// The cloned object must have rights less than or equal to the original object.
+	// Alternatively, pass `CLONE_FLAG_SAME_RIGHTS` to inherit the rights on the source connection.
+	// It is invalid to pass any of the `OPEN_RIGHT_*` flags together with
+	// `CLONE_FLAG_SAME_RIGHTS`.
+	Clone(ctx_ _bindings.Context, flags uint32, object NodeInterfaceRequest) error
+	// Terminates connection with object.
+	//
+	// This method does not require any rights.
+	Close(ctx_ _bindings.Context) (int32, error)
+	// Returns extra information about the type of the object.
+	// If the `Describe` operation fails, the connection is closed.
+	//
+	// This method does not require any rights.
+	Describe(ctx_ _bindings.Context) (NodeInfo, error)
+	// An event produced eagerly by a FIDL server if requested by `OPEN_FLAG_DESCRIBE`.
+	//
+	// Indicates the success or failure of the open operation, and optionally describes the
+	// object. If the status is `ZX_OK`, `info` contains descriptive information about the object
+	// (the same as would be returned by `Describe`).
+	// Synchronizes updates to the node to the underlying media, if it exists.
+	//
+	// This method does not require any rights.
+	Sync(ctx_ _bindings.Context) (int32, error)
+	// Acquires information about the node.
+	//
+	// This method does not require any rights.
+	GetAttr(ctx_ _bindings.Context) (int32, NodeAttributes, error)
+	// Updates information about the node.
+	// `flags` may be any of `NODE_ATTRIBUTE_FLAG_*`.
+	//
+	// This method requires following rights: `OPEN_RIGHT_WRITABLE`.
+	SetAttr(ctx_ _bindings.Context, flags uint32, attributes NodeAttributes) (int32, error)
+	// Acquires the `Directory.Open` rights and flags used to access this file.
+	//
+	// This method does not require any rights.
+	// This method has the same functionality as GetFlags for File and is
+	// meant as an in-progress replacement.
+	NodeGetFlags(ctx_ _bindings.Context) (int32, uint32, error)
+	// Changes the `Directory.Open` flags used to access the file.
+	// Supported flags which can be turned on / off:
+	// - `OPEN_FLAG_APPEND`
+	//
+	// This method does not require any rights.
+	// This method has the same functionality as SetFlags for File and is
+	// meant as an in-progress replacement.
+	NodeSetFlags(ctx_ _bindings.Context, flags uint32) (int32, error)
+	// Reads `count` bytes at the seek offset.
+	// The seek offset is moved forward by the number of bytes read.
+	//
+	// This method requires following rights: `OPEN_RIGHT_READABLE`.
+	Read(ctx_ _bindings.Context, count uint64) (int32, []uint8, error)
+	// Reads `count` bytes at the provided offset.
+	// Does not affect the seek offset.
+	//
+	// This method requires following rights: `OPEN_RIGHT_READABLE`.
+	ReadAt(ctx_ _bindings.Context, count uint64, offset uint64) (int32, []uint8, error)
+	// Writes data at the seek offset.
+	// The seek offset is moved forward by the number of bytes written.
+	//
+	// This method requires following rights: `OPEN_RIGHT_WRITABLE`.
+	Write(ctx_ _bindings.Context, data []uint8) (int32, uint64, error)
+	// Writes data to the provided offset.
+	// Does not affect the seek offset.
+	//
+	// This method requires following rights: `OPEN_RIGHT_WRITABLE`.
+	WriteAt(ctx_ _bindings.Context, data []uint8, offset uint64) (int32, uint64, error)
+	// Moves the offset at which the next invocation of `Read()` or `Write()` will
+	// occur.
+	//
+	// This method does not require any rights.
+	Seek(ctx_ _bindings.Context, offset int64, start SeekOrigin) (int32, uint64, error)
+	// Shrinks the file size to 'length' bytes.
+	//
+	// This method requires following rights: `OPEN_RIGHT_WRITABLE`.
+	Truncate(ctx_ _bindings.Context, length uint64) (int32, error)
+	// Acquires the `Directory.Open` rights and flags used to access this file.
+	//
+	// This method does not require any rights.
+	GetFlags(ctx_ _bindings.Context) (int32, uint32, error)
+	// Changes the `Directory.Open` flags used to access the file.
+	// Supported flags which can be turned on / off:
+	// - `OPEN_FLAG_APPEND`
+	//
+	// This method does not require any rights.
+	SetFlags(ctx_ _bindings.Context, flags uint32) (int32, error)
+	// Acquires a buffer representing this file, if there is one, with the
+	// requested access rights.
+	//
+	// `flags` may be any of `VMO_FLAG_*`.
+	//
+	// This method requires following rights:
+	//
+	// - `OPEN_RIGHT_WRITABLE` if `flags` includes `VMO_FLAG_WRITE`.
+	// - `OPEN_RIGHT_READABLE` if `flags` includes `VMO_FLAG_READ` or `VMO_FLAG_EXEC`.
+	GetBuffer(ctx_ _bindings.Context, flags uint32) (int32, *fuchsiamem.Buffer, error)
+}
+
+type FileWithCtxTransitionalBase struct{}
+
+func (_ *FileWithCtxTransitionalBase) NodeGetFlags(ctx_ _bindings.Context) (int32, uint32, error) {
+	panic("Not Implemented")
+}
+func (_ *FileWithCtxTransitionalBase) NodeSetFlags(ctx_ _bindings.Context, flags uint32) (int32, error) {
+	panic("Not Implemented")
+}
+
+// File defines the interface of a node which contains a flat layout of data.
 type File interface {
 	// Create another connection to the same remote object.
 	//
@@ -1692,6 +1961,182 @@ func NewFileInterfaceRequest() (FileInterfaceRequest, *FileInterface, error) {
 
 type FileStub struct {
 	Impl File
+}
+
+func (s_ *FileStub) DispatchImpl(ctx_ _bindings.Context, ordinal_ uint64, data_ []byte, handles_ []_zx.Handle) (_bindings.Message, bool, error) {
+	switch ordinal_ {
+	case FileCloneOrdinal:
+		fallthrough
+	case FileCloneGenOrdinal:
+		in_ := fileCloneRequest{}
+		if _, _, err_ := _bindings.UnmarshalWithContext(ctx_.GetMarshalerContext(), data_, handles_, &in_); err_ != nil {
+			return nil, false, err_
+		}
+		err_ := s_.Impl.Clone(in_.Flags, in_.Object)
+		return nil, false, err_
+	case FileCloseOrdinal:
+		fallthrough
+	case FileCloseGenOrdinal:
+		s, err_ := s_.Impl.Close()
+		out_ := fileCloseResponse{}
+		out_.S = s
+		return &out_, true, err_
+	case FileDescribeOrdinal:
+		fallthrough
+	case FileDescribeGenOrdinal:
+		info, err_ := s_.Impl.Describe()
+		out_ := fileDescribeResponse{}
+		out_.Info = info
+		return &out_, true, err_
+	case FileSyncOrdinal:
+		fallthrough
+	case FileSyncGenOrdinal:
+		s, err_ := s_.Impl.Sync()
+		out_ := fileSyncResponse{}
+		out_.S = s
+		return &out_, true, err_
+	case FileGetAttrOrdinal:
+		fallthrough
+	case FileGetAttrGenOrdinal:
+		s, attributes, err_ := s_.Impl.GetAttr()
+		out_ := fileGetAttrResponse{}
+		out_.S = s
+		out_.Attributes = attributes
+		return &out_, true, err_
+	case FileSetAttrOrdinal:
+		fallthrough
+	case FileSetAttrGenOrdinal:
+		in_ := fileSetAttrRequest{}
+		if _, _, err_ := _bindings.UnmarshalWithContext(ctx_.GetMarshalerContext(), data_, handles_, &in_); err_ != nil {
+			return nil, false, err_
+		}
+		s, err_ := s_.Impl.SetAttr(in_.Flags, in_.Attributes)
+		out_ := fileSetAttrResponse{}
+		out_.S = s
+		return &out_, true, err_
+	case FileNodeGetFlagsOrdinal:
+		fallthrough
+	case FileNodeGetFlagsGenOrdinal:
+		s, flags, err_ := s_.Impl.NodeGetFlags()
+		out_ := fileNodeGetFlagsResponse{}
+		out_.S = s
+		out_.Flags = flags
+		return &out_, true, err_
+	case FileNodeSetFlagsOrdinal:
+		fallthrough
+	case FileNodeSetFlagsGenOrdinal:
+		in_ := fileNodeSetFlagsRequest{}
+		if _, _, err_ := _bindings.UnmarshalWithContext(ctx_.GetMarshalerContext(), data_, handles_, &in_); err_ != nil {
+			return nil, false, err_
+		}
+		s, err_ := s_.Impl.NodeSetFlags(in_.Flags)
+		out_ := fileNodeSetFlagsResponse{}
+		out_.S = s
+		return &out_, true, err_
+	case FileReadOrdinal:
+		fallthrough
+	case FileReadGenOrdinal:
+		in_ := fileReadRequest{}
+		if _, _, err_ := _bindings.UnmarshalWithContext(ctx_.GetMarshalerContext(), data_, handles_, &in_); err_ != nil {
+			return nil, false, err_
+		}
+		s, data, err_ := s_.Impl.Read(in_.Count)
+		out_ := fileReadResponse{}
+		out_.S = s
+		out_.Data = data
+		return &out_, true, err_
+	case FileReadAtOrdinal:
+		fallthrough
+	case FileReadAtGenOrdinal:
+		in_ := fileReadAtRequest{}
+		if _, _, err_ := _bindings.UnmarshalWithContext(ctx_.GetMarshalerContext(), data_, handles_, &in_); err_ != nil {
+			return nil, false, err_
+		}
+		s, data, err_ := s_.Impl.ReadAt(in_.Count, in_.Offset)
+		out_ := fileReadAtResponse{}
+		out_.S = s
+		out_.Data = data
+		return &out_, true, err_
+	case FileWriteOrdinal:
+		fallthrough
+	case FileWriteGenOrdinal:
+		in_ := fileWriteRequest{}
+		if _, _, err_ := _bindings.UnmarshalWithContext(ctx_.GetMarshalerContext(), data_, handles_, &in_); err_ != nil {
+			return nil, false, err_
+		}
+		s, actual, err_ := s_.Impl.Write(in_.Data)
+		out_ := fileWriteResponse{}
+		out_.S = s
+		out_.Actual = actual
+		return &out_, true, err_
+	case FileWriteAtOrdinal:
+		fallthrough
+	case FileWriteAtGenOrdinal:
+		in_ := fileWriteAtRequest{}
+		if _, _, err_ := _bindings.UnmarshalWithContext(ctx_.GetMarshalerContext(), data_, handles_, &in_); err_ != nil {
+			return nil, false, err_
+		}
+		s, actual, err_ := s_.Impl.WriteAt(in_.Data, in_.Offset)
+		out_ := fileWriteAtResponse{}
+		out_.S = s
+		out_.Actual = actual
+		return &out_, true, err_
+	case FileSeekOrdinal:
+		fallthrough
+	case FileSeekGenOrdinal:
+		in_ := fileSeekRequest{}
+		if _, _, err_ := _bindings.UnmarshalWithContext(ctx_.GetMarshalerContext(), data_, handles_, &in_); err_ != nil {
+			return nil, false, err_
+		}
+		s, offset, err_ := s_.Impl.Seek(in_.Offset, in_.Start)
+		out_ := fileSeekResponse{}
+		out_.S = s
+		out_.Offset = offset
+		return &out_, true, err_
+	case FileTruncateOrdinal:
+		fallthrough
+	case FileTruncateGenOrdinal:
+		in_ := fileTruncateRequest{}
+		if _, _, err_ := _bindings.UnmarshalWithContext(ctx_.GetMarshalerContext(), data_, handles_, &in_); err_ != nil {
+			return nil, false, err_
+		}
+		s, err_ := s_.Impl.Truncate(in_.Length)
+		out_ := fileTruncateResponse{}
+		out_.S = s
+		return &out_, true, err_
+	case FileGetFlagsOrdinal:
+		fallthrough
+	case FileGetFlagsGenOrdinal:
+		s, flags, err_ := s_.Impl.GetFlags()
+		out_ := fileGetFlagsResponse{}
+		out_.S = s
+		out_.Flags = flags
+		return &out_, true, err_
+	case FileSetFlagsOrdinal:
+		fallthrough
+	case FileSetFlagsGenOrdinal:
+		in_ := fileSetFlagsRequest{}
+		if _, _, err_ := _bindings.UnmarshalWithContext(ctx_.GetMarshalerContext(), data_, handles_, &in_); err_ != nil {
+			return nil, false, err_
+		}
+		s, err_ := s_.Impl.SetFlags(in_.Flags)
+		out_ := fileSetFlagsResponse{}
+		out_.S = s
+		return &out_, true, err_
+	case FileGetBufferOrdinal:
+		fallthrough
+	case FileGetBufferGenOrdinal:
+		in_ := fileGetBufferRequest{}
+		if _, _, err_ := _bindings.UnmarshalWithContext(ctx_.GetMarshalerContext(), data_, handles_, &in_); err_ != nil {
+			return nil, false, err_
+		}
+		s, buffer, err_ := s_.Impl.GetBuffer(in_.Flags)
+		out_ := fileGetBufferResponse{}
+		out_.S = s
+		out_.Buffer = buffer
+		return &out_, true, err_
+	}
+	return nil, false, _bindings.ErrUnknownOrdinal
 }
 
 func (s_ *FileStub) DispatchImplWithCtx(ordinal_ uint64, ctx_ _bindings.MarshalerContext, data_ []byte, handles_ []_zx.Handle) (_bindings.Message, bool, error) {
@@ -1923,6 +2368,16 @@ func (p *DirectoryWatcherInterface) OnEvent(events []uint8) error {
 // about events happening in the filesystem. Clients can register
 // new watchers using the `Directory.Watch` method, where they can
 // filter which events they want to receive notifications for.
+type DirectoryWatcherWithCtx interface {
+	OnEvent(ctx_ _bindings.Context, events []uint8) error
+}
+
+type DirectoryWatcherWithCtxTransitionalBase struct{}
+
+// DirectoryWatcher transmits messages from a filesystem server
+// about events happening in the filesystem. Clients can register
+// new watchers using the `Directory.Watch` method, where they can
+// filter which events they want to receive notifications for.
 type DirectoryWatcher interface {
 	OnEvent(events []uint8) error
 }
@@ -1938,6 +2393,21 @@ func NewDirectoryWatcherInterfaceRequest() (DirectoryWatcherInterfaceRequest, *D
 
 type DirectoryWatcherStub struct {
 	Impl DirectoryWatcher
+}
+
+func (s_ *DirectoryWatcherStub) DispatchImpl(ctx_ _bindings.Context, ordinal_ uint64, data_ []byte, handles_ []_zx.Handle) (_bindings.Message, bool, error) {
+	switch ordinal_ {
+	case DirectoryWatcherOnEventOrdinal:
+		fallthrough
+	case DirectoryWatcherOnEventGenOrdinal:
+		in_ := directoryWatcherOnEventRequest{}
+		if _, _, err_ := _bindings.UnmarshalWithContext(ctx_.GetMarshalerContext(), data_, handles_, &in_); err_ != nil {
+			return nil, false, err_
+		}
+		err_ := s_.Impl.OnEvent(in_.Events)
+		return nil, false, err_
+	}
+	return nil, false, _bindings.ErrUnknownOrdinal
 }
 
 func (s_ *DirectoryWatcherStub) DispatchImplWithCtx(ordinal_ uint64, ctx_ _bindings.MarshalerContext, data_ []byte, handles_ []_zx.Handle) (_bindings.Message, bool, error) {
@@ -2602,6 +3072,202 @@ func (p *DirectoryInterface) Watch(mask uint32, options uint32, watcher _zx.Chan
 }
 
 // Directory defines a node which is capable of containing other Objects.
+type DirectoryWithCtx interface {
+	// Create another connection to the same remote object.
+	//
+	// `flags` may be any of:
+	//
+	// - `OPEN_RIGHT_*`
+	// - `OPEN_FLAG_APPEND`
+	// - `OPEN_FLAG_NO_REMOTE`
+	// - `OPEN_FLAG_DESCRIBE`
+	// - `CLONE_FLAG_SAME_RIGHTS`
+	//
+	// All other flags are ignored.
+	//
+	// The `OPEN_RIGHT_*` bits in `flags` request corresponding rights over the resulting
+	// cloned object.
+	// The cloned object must have rights less than or equal to the original object.
+	// Alternatively, pass `CLONE_FLAG_SAME_RIGHTS` to inherit the rights on the source connection.
+	// It is invalid to pass any of the `OPEN_RIGHT_*` flags together with
+	// `CLONE_FLAG_SAME_RIGHTS`.
+	Clone(ctx_ _bindings.Context, flags uint32, object NodeInterfaceRequest) error
+	// Terminates connection with object.
+	//
+	// This method does not require any rights.
+	Close(ctx_ _bindings.Context) (int32, error)
+	// Returns extra information about the type of the object.
+	// If the `Describe` operation fails, the connection is closed.
+	//
+	// This method does not require any rights.
+	Describe(ctx_ _bindings.Context) (NodeInfo, error)
+	// An event produced eagerly by a FIDL server if requested by `OPEN_FLAG_DESCRIBE`.
+	//
+	// Indicates the success or failure of the open operation, and optionally describes the
+	// object. If the status is `ZX_OK`, `info` contains descriptive information about the object
+	// (the same as would be returned by `Describe`).
+	// Synchronizes updates to the node to the underlying media, if it exists.
+	//
+	// This method does not require any rights.
+	Sync(ctx_ _bindings.Context) (int32, error)
+	// Acquires information about the node.
+	//
+	// This method does not require any rights.
+	GetAttr(ctx_ _bindings.Context) (int32, NodeAttributes, error)
+	// Updates information about the node.
+	// `flags` may be any of `NODE_ATTRIBUTE_FLAG_*`.
+	//
+	// This method requires following rights: `OPEN_RIGHT_WRITABLE`.
+	SetAttr(ctx_ _bindings.Context, flags uint32, attributes NodeAttributes) (int32, error)
+	// Acquires the `Directory.Open` rights and flags used to access this file.
+	//
+	// This method does not require any rights.
+	// This method has the same functionality as GetFlags for File and is
+	// meant as an in-progress replacement.
+	NodeGetFlags(ctx_ _bindings.Context) (int32, uint32, error)
+	// Changes the `Directory.Open` flags used to access the file.
+	// Supported flags which can be turned on / off:
+	// - `OPEN_FLAG_APPEND`
+	//
+	// This method does not require any rights.
+	// This method has the same functionality as SetFlags for File and is
+	// meant as an in-progress replacement.
+	NodeSetFlags(ctx_ _bindings.Context, flags uint32) (int32, error)
+	// Opens a new object relative to this directory object.
+	//
+	// `path` may contain multiple segments, separated by "/" characters,
+	// and should never be empty; i.e., "" is an invalid path.
+	//
+	// `flags` may be any of the `OPEN_FLAG_*` and `OPEN_RIGHT_*` values, bitwise ORed together.
+	// The `OPEN_FLAG_DESCRIBE` flag may cause an `OnOpen` event to be transmitted
+	// on the `object` handle, indicating the type of object opened.
+	//
+	// If an unknown value is sent for either flags or mode, the connection should
+	// be closed.
+	//
+	// `OPEN_RIGHT_*` flags provided in `flags` will restrict access rights on
+	// the `object` channel which will be connected to the opened entity.
+	//
+	// Rights are never increased. When you open a nested entity within a directory, you may only
+	// request the same rights as what the directory connection already has, or a subset of those.
+	// Exceeding those rights causes an access denied error to be transmitted in the
+	// `OnOpen` event if applicable, and the `object` connection closed.
+	//
+	// The caller must specify either one or more of the `OPEN_RIGHT_*` flags, or
+	// the `OPEN_FLAG_NODE_REFERENCE` flag.
+	Open(ctx_ _bindings.Context, flags uint32, mode uint32, path string, object NodeInterfaceRequest) error
+	// Detaches an object from this directory object.
+	//
+	// The underlying object may or may not be deleted after this method
+	// completes: although the link will be removed from the containing directory,
+	// objects with multiple references (such as files which are still open)
+	// will not actually be destroyed until all references are removed.
+	//
+	// If a directory is unlinked while it still has an open reference,
+	// it must become read-only, preventing new entries from being created
+	// until all references close and the directory is destroyed.
+	//
+	// `path` identifies the file which should be detached.
+	// If `path` contains multiple segments, separated by "/" characters,
+	// then the directory is traversed, one segment at a time, relative to the
+	// originally accessed Directory.
+	//
+	// Returns:
+	//   `ZX_ERR_ACCESS_DENIED` if the connection (or the underlying filesystem) does not
+	//     allow writable access.
+	//   `ZX_ERR_INVALID_ARGS` if `path` contains ".." segments.
+	//   `ZX_ERR_NOT_EMPTY` if `path` refers to a non-empty directory.
+	//   `ZX_ERR_UNAVAILABLE` if `path` refers to a mount point, containing a remote channel.
+	//   `ZX_ERR_UNAVAILABLE` if `path` is ".".
+	//
+	// Other errors may be returned for filesystem-specific reasons.
+	//
+	// This method requires following rights: `OPEN_RIGHT_WRITABLE`.
+	Unlink(ctx_ _bindings.Context, path string) (int32, error)
+	// Reads a collection of variably sized dirents into a buffer.
+	// The number of dirents in a directory may be very large: akin to
+	// calling read multiple times on a file, directories have a seek
+	// offset which is updated on subsequent calls to ReadDirents.
+	//
+	// These dirents are of the form:
+	// ```
+	// struct dirent {
+	//   // Describes the inode of the entry.
+	//   uint64 ino;
+	//   // Describes the length of the dirent name in bytes.
+	//   uint8 size;
+	//   // Describes the type of the entry. Aligned with the
+	//   // POSIX d_type values. Use `DIRENT_TYPE_*` constants.
+	//   uint8 type;
+	//   // Unterminated name of entry.
+	//   char name[0];
+	// }
+	// ```
+	//
+	// This method does not require any rights, since one could always probe for
+	// directory contents by triggering name conflicts during file creation.
+	ReadDirents(ctx_ _bindings.Context, maxBytes uint64) (int32, []uint8, error)
+	// Resets the directory seek offset.
+	//
+	// This method does not require any rights, similar to ReadDirents.
+	Rewind(ctx_ _bindings.Context) (int32, error)
+	// Acquires a token to a Directory which can be used to identify
+	// access to it at a later point in time.
+	//
+	// This method requires following rights: `OPEN_RIGHT_WRITABLE`.
+	GetToken(ctx_ _bindings.Context) (int32, _zx.Handle, error)
+	// Renames an object named src to the name dst, in a directory represented by token.
+	//
+	// `src/dst` must be resolved object names. Including "/" in any position
+	// other than the end of the string will return `ZX_ERR_INVALID_ARGS`.
+	// Returning "/" at the end of either string implies that it must be a
+	// directory, or else `ZX_ERR_NOT_DIR` should be returned.
+	//
+	// This method requires following rights: `OPEN_RIGHT_WRITABLE`.
+	Rename(ctx_ _bindings.Context, src string, dstParentToken _zx.Handle, dst string) (int32, error)
+	// Creates a link to an object named src by the name dst, within a directory represented by
+	// token.
+	//
+	// `src` must be a resolved object name. Including "/" in the string will
+	// return `ZX_ERR_INVALID_ARGS`.
+	//
+	// `dst` must be a resolved object name. Including "/" in the string will
+	// return `ZX_ERR_INVALID_ARGS`.
+	//
+	// This method requires following rights: `OPEN_RIGHT_WRITABLE`.
+	Link(ctx_ _bindings.Context, src string, dstParentToken _zx.Handle, dst string) (int32, error)
+	// Watches a directory, receiving events of added messages on the
+	// watcher request channel.
+	//
+	// The `watcher` handle will send messages of the form:
+	// ```
+	// struct {
+	//   uint8 event;
+	//   uint8 len;
+	//   char name[];
+	// };
+	// ```
+	// Where names are NOT null-terminated.
+	//
+	// This API is unstable; in the future, watcher will be a `DirectoryWatcher` client.
+	//
+	// Mask specifies a bitmask of events to observe.
+	// Options must be zero; it is reserved.
+	//
+	// This method does not require any rights, similar to ReadDirents.
+	Watch(ctx_ _bindings.Context, mask uint32, options uint32, watcher _zx.Channel) (int32, error)
+}
+
+type DirectoryWithCtxTransitionalBase struct{}
+
+func (_ *DirectoryWithCtxTransitionalBase) NodeGetFlags(ctx_ _bindings.Context) (int32, uint32, error) {
+	panic("Not Implemented")
+}
+func (_ *DirectoryWithCtxTransitionalBase) NodeSetFlags(ctx_ _bindings.Context, flags uint32) (int32, error) {
+	panic("Not Implemented")
+}
+
+// Directory defines a node which is capable of containing other Objects.
 type Directory interface {
 	// Create another connection to the same remote object.
 	//
@@ -2806,6 +3472,160 @@ func NewDirectoryInterfaceRequest() (DirectoryInterfaceRequest, *DirectoryInterf
 
 type DirectoryStub struct {
 	Impl Directory
+}
+
+func (s_ *DirectoryStub) DispatchImpl(ctx_ _bindings.Context, ordinal_ uint64, data_ []byte, handles_ []_zx.Handle) (_bindings.Message, bool, error) {
+	switch ordinal_ {
+	case DirectoryCloneOrdinal:
+		fallthrough
+	case DirectoryCloneGenOrdinal:
+		in_ := directoryCloneRequest{}
+		if _, _, err_ := _bindings.UnmarshalWithContext(ctx_.GetMarshalerContext(), data_, handles_, &in_); err_ != nil {
+			return nil, false, err_
+		}
+		err_ := s_.Impl.Clone(in_.Flags, in_.Object)
+		return nil, false, err_
+	case DirectoryCloseOrdinal:
+		fallthrough
+	case DirectoryCloseGenOrdinal:
+		s, err_ := s_.Impl.Close()
+		out_ := directoryCloseResponse{}
+		out_.S = s
+		return &out_, true, err_
+	case DirectoryDescribeOrdinal:
+		fallthrough
+	case DirectoryDescribeGenOrdinal:
+		info, err_ := s_.Impl.Describe()
+		out_ := directoryDescribeResponse{}
+		out_.Info = info
+		return &out_, true, err_
+	case DirectorySyncOrdinal:
+		fallthrough
+	case DirectorySyncGenOrdinal:
+		s, err_ := s_.Impl.Sync()
+		out_ := directorySyncResponse{}
+		out_.S = s
+		return &out_, true, err_
+	case DirectoryGetAttrOrdinal:
+		fallthrough
+	case DirectoryGetAttrGenOrdinal:
+		s, attributes, err_ := s_.Impl.GetAttr()
+		out_ := directoryGetAttrResponse{}
+		out_.S = s
+		out_.Attributes = attributes
+		return &out_, true, err_
+	case DirectorySetAttrOrdinal:
+		fallthrough
+	case DirectorySetAttrGenOrdinal:
+		in_ := directorySetAttrRequest{}
+		if _, _, err_ := _bindings.UnmarshalWithContext(ctx_.GetMarshalerContext(), data_, handles_, &in_); err_ != nil {
+			return nil, false, err_
+		}
+		s, err_ := s_.Impl.SetAttr(in_.Flags, in_.Attributes)
+		out_ := directorySetAttrResponse{}
+		out_.S = s
+		return &out_, true, err_
+	case DirectoryNodeGetFlagsOrdinal:
+		fallthrough
+	case DirectoryNodeGetFlagsGenOrdinal:
+		s, flags, err_ := s_.Impl.NodeGetFlags()
+		out_ := directoryNodeGetFlagsResponse{}
+		out_.S = s
+		out_.Flags = flags
+		return &out_, true, err_
+	case DirectoryNodeSetFlagsOrdinal:
+		fallthrough
+	case DirectoryNodeSetFlagsGenOrdinal:
+		in_ := directoryNodeSetFlagsRequest{}
+		if _, _, err_ := _bindings.UnmarshalWithContext(ctx_.GetMarshalerContext(), data_, handles_, &in_); err_ != nil {
+			return nil, false, err_
+		}
+		s, err_ := s_.Impl.NodeSetFlags(in_.Flags)
+		out_ := directoryNodeSetFlagsResponse{}
+		out_.S = s
+		return &out_, true, err_
+	case DirectoryOpenOrdinal:
+		fallthrough
+	case DirectoryOpenGenOrdinal:
+		in_ := directoryOpenRequest{}
+		if _, _, err_ := _bindings.UnmarshalWithContext(ctx_.GetMarshalerContext(), data_, handles_, &in_); err_ != nil {
+			return nil, false, err_
+		}
+		err_ := s_.Impl.Open(in_.Flags, in_.Mode, in_.Path, in_.Object)
+		return nil, false, err_
+	case DirectoryUnlinkOrdinal:
+		fallthrough
+	case DirectoryUnlinkGenOrdinal:
+		in_ := directoryUnlinkRequest{}
+		if _, _, err_ := _bindings.UnmarshalWithContext(ctx_.GetMarshalerContext(), data_, handles_, &in_); err_ != nil {
+			return nil, false, err_
+		}
+		s, err_ := s_.Impl.Unlink(in_.Path)
+		out_ := directoryUnlinkResponse{}
+		out_.S = s
+		return &out_, true, err_
+	case DirectoryReadDirentsOrdinal:
+		fallthrough
+	case DirectoryReadDirentsGenOrdinal:
+		in_ := directoryReadDirentsRequest{}
+		if _, _, err_ := _bindings.UnmarshalWithContext(ctx_.GetMarshalerContext(), data_, handles_, &in_); err_ != nil {
+			return nil, false, err_
+		}
+		s, dirents, err_ := s_.Impl.ReadDirents(in_.MaxBytes)
+		out_ := directoryReadDirentsResponse{}
+		out_.S = s
+		out_.Dirents = dirents
+		return &out_, true, err_
+	case DirectoryRewindOrdinal:
+		fallthrough
+	case DirectoryRewindGenOrdinal:
+		s, err_ := s_.Impl.Rewind()
+		out_ := directoryRewindResponse{}
+		out_.S = s
+		return &out_, true, err_
+	case DirectoryGetTokenOrdinal:
+		fallthrough
+	case DirectoryGetTokenGenOrdinal:
+		s, token, err_ := s_.Impl.GetToken()
+		out_ := directoryGetTokenResponse{}
+		out_.S = s
+		out_.Token = token
+		return &out_, true, err_
+	case DirectoryRenameOrdinal:
+		fallthrough
+	case DirectoryRenameGenOrdinal:
+		in_ := directoryRenameRequest{}
+		if _, _, err_ := _bindings.UnmarshalWithContext(ctx_.GetMarshalerContext(), data_, handles_, &in_); err_ != nil {
+			return nil, false, err_
+		}
+		s, err_ := s_.Impl.Rename(in_.Src, in_.DstParentToken, in_.Dst)
+		out_ := directoryRenameResponse{}
+		out_.S = s
+		return &out_, true, err_
+	case DirectoryLinkOrdinal:
+		fallthrough
+	case DirectoryLinkGenOrdinal:
+		in_ := directoryLinkRequest{}
+		if _, _, err_ := _bindings.UnmarshalWithContext(ctx_.GetMarshalerContext(), data_, handles_, &in_); err_ != nil {
+			return nil, false, err_
+		}
+		s, err_ := s_.Impl.Link(in_.Src, in_.DstParentToken, in_.Dst)
+		out_ := directoryLinkResponse{}
+		out_.S = s
+		return &out_, true, err_
+	case DirectoryWatchOrdinal:
+		fallthrough
+	case DirectoryWatchGenOrdinal:
+		in_ := directoryWatchRequest{}
+		if _, _, err_ := _bindings.UnmarshalWithContext(ctx_.GetMarshalerContext(), data_, handles_, &in_); err_ != nil {
+			return nil, false, err_
+		}
+		s, err_ := s_.Impl.Watch(in_.Mask, in_.Options, in_.Watcher)
+		out_ := directoryWatchResponse{}
+		out_.S = s
+		return &out_, true, err_
+	}
+	return nil, false, _bindings.ErrUnknownOrdinal
 }
 
 func (s_ *DirectoryStub) DispatchImplWithCtx(ordinal_ uint64, ctx_ _bindings.MarshalerContext, data_ []byte, handles_ []_zx.Handle) (_bindings.Message, bool, error) {
@@ -3783,6 +4603,221 @@ func (p *DirectoryAdminInterface) GetDevicePath() (int32, *string, error) {
 
 // DirectoryAdmin defines a directory which is capable of handling
 // administrator tasks within the filesystem.
+type DirectoryAdminWithCtx interface {
+	// Create another connection to the same remote object.
+	//
+	// `flags` may be any of:
+	//
+	// - `OPEN_RIGHT_*`
+	// - `OPEN_FLAG_APPEND`
+	// - `OPEN_FLAG_NO_REMOTE`
+	// - `OPEN_FLAG_DESCRIBE`
+	// - `CLONE_FLAG_SAME_RIGHTS`
+	//
+	// All other flags are ignored.
+	//
+	// The `OPEN_RIGHT_*` bits in `flags` request corresponding rights over the resulting
+	// cloned object.
+	// The cloned object must have rights less than or equal to the original object.
+	// Alternatively, pass `CLONE_FLAG_SAME_RIGHTS` to inherit the rights on the source connection.
+	// It is invalid to pass any of the `OPEN_RIGHT_*` flags together with
+	// `CLONE_FLAG_SAME_RIGHTS`.
+	Clone(ctx_ _bindings.Context, flags uint32, object NodeInterfaceRequest) error
+	// Terminates connection with object.
+	//
+	// This method does not require any rights.
+	Close(ctx_ _bindings.Context) (int32, error)
+	// Returns extra information about the type of the object.
+	// If the `Describe` operation fails, the connection is closed.
+	//
+	// This method does not require any rights.
+	Describe(ctx_ _bindings.Context) (NodeInfo, error)
+	// An event produced eagerly by a FIDL server if requested by `OPEN_FLAG_DESCRIBE`.
+	//
+	// Indicates the success or failure of the open operation, and optionally describes the
+	// object. If the status is `ZX_OK`, `info` contains descriptive information about the object
+	// (the same as would be returned by `Describe`).
+	// Synchronizes updates to the node to the underlying media, if it exists.
+	//
+	// This method does not require any rights.
+	Sync(ctx_ _bindings.Context) (int32, error)
+	// Acquires information about the node.
+	//
+	// This method does not require any rights.
+	GetAttr(ctx_ _bindings.Context) (int32, NodeAttributes, error)
+	// Updates information about the node.
+	// `flags` may be any of `NODE_ATTRIBUTE_FLAG_*`.
+	//
+	// This method requires following rights: `OPEN_RIGHT_WRITABLE`.
+	SetAttr(ctx_ _bindings.Context, flags uint32, attributes NodeAttributes) (int32, error)
+	// Acquires the `Directory.Open` rights and flags used to access this file.
+	//
+	// This method does not require any rights.
+	// This method has the same functionality as GetFlags for File and is
+	// meant as an in-progress replacement.
+	NodeGetFlags(ctx_ _bindings.Context) (int32, uint32, error)
+	// Changes the `Directory.Open` flags used to access the file.
+	// Supported flags which can be turned on / off:
+	// - `OPEN_FLAG_APPEND`
+	//
+	// This method does not require any rights.
+	// This method has the same functionality as SetFlags for File and is
+	// meant as an in-progress replacement.
+	NodeSetFlags(ctx_ _bindings.Context, flags uint32) (int32, error)
+	// Opens a new object relative to this directory object.
+	//
+	// `path` may contain multiple segments, separated by "/" characters,
+	// and should never be empty; i.e., "" is an invalid path.
+	//
+	// `flags` may be any of the `OPEN_FLAG_*` and `OPEN_RIGHT_*` values, bitwise ORed together.
+	// The `OPEN_FLAG_DESCRIBE` flag may cause an `OnOpen` event to be transmitted
+	// on the `object` handle, indicating the type of object opened.
+	//
+	// If an unknown value is sent for either flags or mode, the connection should
+	// be closed.
+	//
+	// `OPEN_RIGHT_*` flags provided in `flags` will restrict access rights on
+	// the `object` channel which will be connected to the opened entity.
+	//
+	// Rights are never increased. When you open a nested entity within a directory, you may only
+	// request the same rights as what the directory connection already has, or a subset of those.
+	// Exceeding those rights causes an access denied error to be transmitted in the
+	// `OnOpen` event if applicable, and the `object` connection closed.
+	//
+	// The caller must specify either one or more of the `OPEN_RIGHT_*` flags, or
+	// the `OPEN_FLAG_NODE_REFERENCE` flag.
+	Open(ctx_ _bindings.Context, flags uint32, mode uint32, path string, object NodeInterfaceRequest) error
+	// Detaches an object from this directory object.
+	//
+	// The underlying object may or may not be deleted after this method
+	// completes: although the link will be removed from the containing directory,
+	// objects with multiple references (such as files which are still open)
+	// will not actually be destroyed until all references are removed.
+	//
+	// If a directory is unlinked while it still has an open reference,
+	// it must become read-only, preventing new entries from being created
+	// until all references close and the directory is destroyed.
+	//
+	// `path` identifies the file which should be detached.
+	// If `path` contains multiple segments, separated by "/" characters,
+	// then the directory is traversed, one segment at a time, relative to the
+	// originally accessed Directory.
+	//
+	// Returns:
+	//   `ZX_ERR_ACCESS_DENIED` if the connection (or the underlying filesystem) does not
+	//     allow writable access.
+	//   `ZX_ERR_INVALID_ARGS` if `path` contains ".." segments.
+	//   `ZX_ERR_NOT_EMPTY` if `path` refers to a non-empty directory.
+	//   `ZX_ERR_UNAVAILABLE` if `path` refers to a mount point, containing a remote channel.
+	//   `ZX_ERR_UNAVAILABLE` if `path` is ".".
+	//
+	// Other errors may be returned for filesystem-specific reasons.
+	//
+	// This method requires following rights: `OPEN_RIGHT_WRITABLE`.
+	Unlink(ctx_ _bindings.Context, path string) (int32, error)
+	// Reads a collection of variably sized dirents into a buffer.
+	// The number of dirents in a directory may be very large: akin to
+	// calling read multiple times on a file, directories have a seek
+	// offset which is updated on subsequent calls to ReadDirents.
+	//
+	// These dirents are of the form:
+	// ```
+	// struct dirent {
+	//   // Describes the inode of the entry.
+	//   uint64 ino;
+	//   // Describes the length of the dirent name in bytes.
+	//   uint8 size;
+	//   // Describes the type of the entry. Aligned with the
+	//   // POSIX d_type values. Use `DIRENT_TYPE_*` constants.
+	//   uint8 type;
+	//   // Unterminated name of entry.
+	//   char name[0];
+	// }
+	// ```
+	//
+	// This method does not require any rights, since one could always probe for
+	// directory contents by triggering name conflicts during file creation.
+	ReadDirents(ctx_ _bindings.Context, maxBytes uint64) (int32, []uint8, error)
+	// Resets the directory seek offset.
+	//
+	// This method does not require any rights, similar to ReadDirents.
+	Rewind(ctx_ _bindings.Context) (int32, error)
+	// Acquires a token to a Directory which can be used to identify
+	// access to it at a later point in time.
+	//
+	// This method requires following rights: `OPEN_RIGHT_WRITABLE`.
+	GetToken(ctx_ _bindings.Context) (int32, _zx.Handle, error)
+	// Renames an object named src to the name dst, in a directory represented by token.
+	//
+	// `src/dst` must be resolved object names. Including "/" in any position
+	// other than the end of the string will return `ZX_ERR_INVALID_ARGS`.
+	// Returning "/" at the end of either string implies that it must be a
+	// directory, or else `ZX_ERR_NOT_DIR` should be returned.
+	//
+	// This method requires following rights: `OPEN_RIGHT_WRITABLE`.
+	Rename(ctx_ _bindings.Context, src string, dstParentToken _zx.Handle, dst string) (int32, error)
+	// Creates a link to an object named src by the name dst, within a directory represented by
+	// token.
+	//
+	// `src` must be a resolved object name. Including "/" in the string will
+	// return `ZX_ERR_INVALID_ARGS`.
+	//
+	// `dst` must be a resolved object name. Including "/" in the string will
+	// return `ZX_ERR_INVALID_ARGS`.
+	//
+	// This method requires following rights: `OPEN_RIGHT_WRITABLE`.
+	Link(ctx_ _bindings.Context, src string, dstParentToken _zx.Handle, dst string) (int32, error)
+	// Watches a directory, receiving events of added messages on the
+	// watcher request channel.
+	//
+	// The `watcher` handle will send messages of the form:
+	// ```
+	// struct {
+	//   uint8 event;
+	//   uint8 len;
+	//   char name[];
+	// };
+	// ```
+	// Where names are NOT null-terminated.
+	//
+	// This API is unstable; in the future, watcher will be a `DirectoryWatcher` client.
+	//
+	// Mask specifies a bitmask of events to observe.
+	// Options must be zero; it is reserved.
+	//
+	// This method does not require any rights, similar to ReadDirents.
+	Watch(ctx_ _bindings.Context, mask uint32, options uint32, watcher _zx.Channel) (int32, error)
+	// Mount a channel representing a remote filesystem onto this directory.
+	// All future requests to this node will be forwarded to the remote filesystem.
+	// To re-open a node without forwarding to the remote target, the node
+	// should be opened with `OPEN_FLAG_NO_REMOTE`.
+	Mount(ctx_ _bindings.Context, remote DirectoryInterface) (int32, error)
+	// Atomically create a directory with a provided path, and mount the
+	// remote handle to the newly created directory.
+	MountAndCreate(ctx_ _bindings.Context, remote DirectoryInterface, name string, flags uint32) (int32, error)
+	// Unmount this filesystem. After this function returns successfully,
+	// all connections to the filesystem will be terminated.
+	Unmount(ctx_ _bindings.Context) (int32, error)
+	// Detach a node which was previously attached to this directory
+	// with Mount.
+	UnmountNode(ctx_ _bindings.Context) (int32, DirectoryInterface, error)
+	// Query the filesystem for filesystem-specific information.
+	QueryFilesystem(ctx_ _bindings.Context) (int32, *FilesystemInfo, error)
+	// Acquire the path to the device backing this filesystem, if there is one.
+	GetDevicePath(ctx_ _bindings.Context) (int32, *string, error)
+}
+
+type DirectoryAdminWithCtxTransitionalBase struct{}
+
+func (_ *DirectoryAdminWithCtxTransitionalBase) NodeGetFlags(ctx_ _bindings.Context) (int32, uint32, error) {
+	panic("Not Implemented")
+}
+func (_ *DirectoryAdminWithCtxTransitionalBase) NodeSetFlags(ctx_ _bindings.Context, flags uint32) (int32, error) {
+	panic("Not Implemented")
+}
+
+// DirectoryAdmin defines a directory which is capable of handling
+// administrator tasks within the filesystem.
 type DirectoryAdmin interface {
 	// Create another connection to the same remote object.
 	//
@@ -4005,6 +5040,213 @@ func NewDirectoryAdminInterfaceRequest() (DirectoryAdminInterfaceRequest, *Direc
 
 type DirectoryAdminStub struct {
 	Impl DirectoryAdmin
+}
+
+func (s_ *DirectoryAdminStub) DispatchImpl(ctx_ _bindings.Context, ordinal_ uint64, data_ []byte, handles_ []_zx.Handle) (_bindings.Message, bool, error) {
+	switch ordinal_ {
+	case DirectoryAdminCloneOrdinal:
+		fallthrough
+	case DirectoryAdminCloneGenOrdinal:
+		in_ := directoryAdminCloneRequest{}
+		if _, _, err_ := _bindings.UnmarshalWithContext(ctx_.GetMarshalerContext(), data_, handles_, &in_); err_ != nil {
+			return nil, false, err_
+		}
+		err_ := s_.Impl.Clone(in_.Flags, in_.Object)
+		return nil, false, err_
+	case DirectoryAdminCloseOrdinal:
+		fallthrough
+	case DirectoryAdminCloseGenOrdinal:
+		s, err_ := s_.Impl.Close()
+		out_ := directoryAdminCloseResponse{}
+		out_.S = s
+		return &out_, true, err_
+	case DirectoryAdminDescribeOrdinal:
+		fallthrough
+	case DirectoryAdminDescribeGenOrdinal:
+		info, err_ := s_.Impl.Describe()
+		out_ := directoryAdminDescribeResponse{}
+		out_.Info = info
+		return &out_, true, err_
+	case DirectoryAdminSyncOrdinal:
+		fallthrough
+	case DirectoryAdminSyncGenOrdinal:
+		s, err_ := s_.Impl.Sync()
+		out_ := directoryAdminSyncResponse{}
+		out_.S = s
+		return &out_, true, err_
+	case DirectoryAdminGetAttrOrdinal:
+		fallthrough
+	case DirectoryAdminGetAttrGenOrdinal:
+		s, attributes, err_ := s_.Impl.GetAttr()
+		out_ := directoryAdminGetAttrResponse{}
+		out_.S = s
+		out_.Attributes = attributes
+		return &out_, true, err_
+	case DirectoryAdminSetAttrOrdinal:
+		fallthrough
+	case DirectoryAdminSetAttrGenOrdinal:
+		in_ := directoryAdminSetAttrRequest{}
+		if _, _, err_ := _bindings.UnmarshalWithContext(ctx_.GetMarshalerContext(), data_, handles_, &in_); err_ != nil {
+			return nil, false, err_
+		}
+		s, err_ := s_.Impl.SetAttr(in_.Flags, in_.Attributes)
+		out_ := directoryAdminSetAttrResponse{}
+		out_.S = s
+		return &out_, true, err_
+	case DirectoryAdminNodeGetFlagsOrdinal:
+		fallthrough
+	case DirectoryAdminNodeGetFlagsGenOrdinal:
+		s, flags, err_ := s_.Impl.NodeGetFlags()
+		out_ := directoryAdminNodeGetFlagsResponse{}
+		out_.S = s
+		out_.Flags = flags
+		return &out_, true, err_
+	case DirectoryAdminNodeSetFlagsOrdinal:
+		fallthrough
+	case DirectoryAdminNodeSetFlagsGenOrdinal:
+		in_ := directoryAdminNodeSetFlagsRequest{}
+		if _, _, err_ := _bindings.UnmarshalWithContext(ctx_.GetMarshalerContext(), data_, handles_, &in_); err_ != nil {
+			return nil, false, err_
+		}
+		s, err_ := s_.Impl.NodeSetFlags(in_.Flags)
+		out_ := directoryAdminNodeSetFlagsResponse{}
+		out_.S = s
+		return &out_, true, err_
+	case DirectoryAdminOpenOrdinal:
+		fallthrough
+	case DirectoryAdminOpenGenOrdinal:
+		in_ := directoryAdminOpenRequest{}
+		if _, _, err_ := _bindings.UnmarshalWithContext(ctx_.GetMarshalerContext(), data_, handles_, &in_); err_ != nil {
+			return nil, false, err_
+		}
+		err_ := s_.Impl.Open(in_.Flags, in_.Mode, in_.Path, in_.Object)
+		return nil, false, err_
+	case DirectoryAdminUnlinkOrdinal:
+		fallthrough
+	case DirectoryAdminUnlinkGenOrdinal:
+		in_ := directoryAdminUnlinkRequest{}
+		if _, _, err_ := _bindings.UnmarshalWithContext(ctx_.GetMarshalerContext(), data_, handles_, &in_); err_ != nil {
+			return nil, false, err_
+		}
+		s, err_ := s_.Impl.Unlink(in_.Path)
+		out_ := directoryAdminUnlinkResponse{}
+		out_.S = s
+		return &out_, true, err_
+	case DirectoryAdminReadDirentsOrdinal:
+		fallthrough
+	case DirectoryAdminReadDirentsGenOrdinal:
+		in_ := directoryAdminReadDirentsRequest{}
+		if _, _, err_ := _bindings.UnmarshalWithContext(ctx_.GetMarshalerContext(), data_, handles_, &in_); err_ != nil {
+			return nil, false, err_
+		}
+		s, dirents, err_ := s_.Impl.ReadDirents(in_.MaxBytes)
+		out_ := directoryAdminReadDirentsResponse{}
+		out_.S = s
+		out_.Dirents = dirents
+		return &out_, true, err_
+	case DirectoryAdminRewindOrdinal:
+		fallthrough
+	case DirectoryAdminRewindGenOrdinal:
+		s, err_ := s_.Impl.Rewind()
+		out_ := directoryAdminRewindResponse{}
+		out_.S = s
+		return &out_, true, err_
+	case DirectoryAdminGetTokenOrdinal:
+		fallthrough
+	case DirectoryAdminGetTokenGenOrdinal:
+		s, token, err_ := s_.Impl.GetToken()
+		out_ := directoryAdminGetTokenResponse{}
+		out_.S = s
+		out_.Token = token
+		return &out_, true, err_
+	case DirectoryAdminRenameOrdinal:
+		fallthrough
+	case DirectoryAdminRenameGenOrdinal:
+		in_ := directoryAdminRenameRequest{}
+		if _, _, err_ := _bindings.UnmarshalWithContext(ctx_.GetMarshalerContext(), data_, handles_, &in_); err_ != nil {
+			return nil, false, err_
+		}
+		s, err_ := s_.Impl.Rename(in_.Src, in_.DstParentToken, in_.Dst)
+		out_ := directoryAdminRenameResponse{}
+		out_.S = s
+		return &out_, true, err_
+	case DirectoryAdminLinkOrdinal:
+		fallthrough
+	case DirectoryAdminLinkGenOrdinal:
+		in_ := directoryAdminLinkRequest{}
+		if _, _, err_ := _bindings.UnmarshalWithContext(ctx_.GetMarshalerContext(), data_, handles_, &in_); err_ != nil {
+			return nil, false, err_
+		}
+		s, err_ := s_.Impl.Link(in_.Src, in_.DstParentToken, in_.Dst)
+		out_ := directoryAdminLinkResponse{}
+		out_.S = s
+		return &out_, true, err_
+	case DirectoryAdminWatchOrdinal:
+		fallthrough
+	case DirectoryAdminWatchGenOrdinal:
+		in_ := directoryAdminWatchRequest{}
+		if _, _, err_ := _bindings.UnmarshalWithContext(ctx_.GetMarshalerContext(), data_, handles_, &in_); err_ != nil {
+			return nil, false, err_
+		}
+		s, err_ := s_.Impl.Watch(in_.Mask, in_.Options, in_.Watcher)
+		out_ := directoryAdminWatchResponse{}
+		out_.S = s
+		return &out_, true, err_
+	case DirectoryAdminMountOrdinal:
+		fallthrough
+	case DirectoryAdminMountGenOrdinal:
+		in_ := directoryAdminMountRequest{}
+		if _, _, err_ := _bindings.UnmarshalWithContext(ctx_.GetMarshalerContext(), data_, handles_, &in_); err_ != nil {
+			return nil, false, err_
+		}
+		s, err_ := s_.Impl.Mount(in_.Remote)
+		out_ := directoryAdminMountResponse{}
+		out_.S = s
+		return &out_, true, err_
+	case DirectoryAdminMountAndCreateOrdinal:
+		fallthrough
+	case DirectoryAdminMountAndCreateGenOrdinal:
+		in_ := directoryAdminMountAndCreateRequest{}
+		if _, _, err_ := _bindings.UnmarshalWithContext(ctx_.GetMarshalerContext(), data_, handles_, &in_); err_ != nil {
+			return nil, false, err_
+		}
+		s, err_ := s_.Impl.MountAndCreate(in_.Remote, in_.Name, in_.Flags)
+		out_ := directoryAdminMountAndCreateResponse{}
+		out_.S = s
+		return &out_, true, err_
+	case DirectoryAdminUnmountOrdinal:
+		fallthrough
+	case DirectoryAdminUnmountGenOrdinal:
+		s, err_ := s_.Impl.Unmount()
+		out_ := directoryAdminUnmountResponse{}
+		out_.S = s
+		return &out_, true, err_
+	case DirectoryAdminUnmountNodeOrdinal:
+		fallthrough
+	case DirectoryAdminUnmountNodeGenOrdinal:
+		s, remote, err_ := s_.Impl.UnmountNode()
+		out_ := directoryAdminUnmountNodeResponse{}
+		out_.S = s
+		out_.Remote = remote
+		return &out_, true, err_
+	case DirectoryAdminQueryFilesystemOrdinal:
+		fallthrough
+	case DirectoryAdminQueryFilesystemGenOrdinal:
+		s, info, err_ := s_.Impl.QueryFilesystem()
+		out_ := directoryAdminQueryFilesystemResponse{}
+		out_.S = s
+		out_.Info = info
+		return &out_, true, err_
+	case DirectoryAdminGetDevicePathOrdinal:
+		fallthrough
+	case DirectoryAdminGetDevicePathGenOrdinal:
+		s, path, err_ := s_.Impl.GetDevicePath()
+		out_ := directoryAdminGetDevicePathResponse{}
+		out_.S = s
+		out_.Path = path
+		return &out_, true, err_
+	}
+	return nil, false, _bindings.ErrUnknownOrdinal
 }
 
 func (s_ *DirectoryAdminStub) DispatchImplWithCtx(ordinal_ uint64, ctx_ _bindings.MarshalerContext, data_ []byte, handles_ []_zx.Handle) (_bindings.Message, bool, error) {
