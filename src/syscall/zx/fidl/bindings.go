@@ -63,6 +63,9 @@ type Binding struct {
 	// binding.
 	stateMu sync.Mutex
 	state   bindingState
+
+	// key is this Binding's BindingKey
+	key BindingKey
 }
 
 // Init initializes a Binding.
@@ -132,6 +135,28 @@ func (b *Binding) Init(errHandler func(error)) error {
 	return nil
 }
 
+// The type of Context key that maps to a BindingKey.
+type bindingKeyKeyType int
+
+// The value which maps to the BindingKey.
+var bindingKeyKey bindingKeyKeyType
+
+// The type of Context key that maps to a MarshalerContext.
+type marshalerContextKeyType int
+
+// The value which maps to the MarshalerContext.
+var marshalerContextKey marshalerContextKeyType
+
+func GetMarshalerContext(ctx Context) (MarshalerContext, bool) {
+	marshalerCtx, ok := ctx.Value(marshalerContextKey).(MarshalerContext)
+	return marshalerCtx, ok
+}
+
+func GetBindingKey(ctx Context) (BindingKey, bool) {
+	key, ok := ctx.Value(bindingKeyKey).(BindingKey)
+	return key, ok
+}
+
 // dispatch reads from the underlying Channel and dispatches into the Stub.
 //
 // Returns true if the channel should be waited, or false if there is more data to be read.
@@ -171,14 +196,15 @@ func (b *Binding) dispatch() (shouldWait bool, err error) {
 		return false, ErrUnknownMagic
 	}
 
-	ctx := reqHeader.NewCtx()
-	p, shouldRespond, err := b.Stub.DispatchImplWithCtx(reqHeader.Ordinal, ctx, msg[hnb:], handles)
+	marshalerCtx := reqHeader.NewCtx();
+	ctx := WithValue(WithValue(Background(), bindingKeyKey, b.key), marshalerContextKey, marshalerCtx);
+	p, shouldRespond, err := b.Stub.DispatchImpl(ctx, reqHeader.Ordinal, msg[hnb:], handles)
 	if err != nil {
 		return false, err
 	}
 
 	if shouldRespond {
-		respHeader := ctx.NewHeader()
+		respHeader := marshalerCtx.NewHeader()
 		respHeader.Ordinal = reqHeader.Ordinal
 		respHeader.Txid = reqHeader.Txid
 		cnb, cnh, err := MarshalHeaderThenMessage(&respHeader, p, respb, resph)
@@ -250,14 +276,15 @@ type BindingSet struct {
 func (b *BindingSet) Add(s Stub, c zx.Channel, onError func(error)) (BindingKey, error) {
 	b.mu.Lock()
 	defer b.mu.Unlock()
+	key := b.nextKey
 	binding := &Binding{
 		Stub:    s,
 		Channel: c,
+		key:     key,
 	}
 	if b.bindings == nil {
 		b.bindings = make(map[BindingKey]*Binding)
 	}
-	key := b.nextKey
 	err := binding.Init(func(err error) {
 		if b.Remove(key) && onError != nil {
 			onError(err)
