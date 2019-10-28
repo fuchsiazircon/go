@@ -1101,27 +1101,30 @@ func (msg *TestFlexibleXUnionInStruct) Marshaler() _bindings.Marshaler {
 	return _mTestFlexibleXUnionInStruct
 }
 
-type I_ipAddressConfigTag uint32
+type I_ipAddressConfigTag uint64
 
 const (
-	_ I_ipAddressConfigTag = iota
-	IpAddressConfigPaddingSize24Align4
-	IpAddressConfigDhcp
+	IpAddressConfigPaddingSize24Align4 = 1 // 0x00000001
+	IpAddressConfigDhcp                = 2 // 0x00000002
 )
 
 type IpAddressConfig struct {
-	I_ipAddressConfigTag `fidl:"u,28,4" fidl_size_v1:"24" fidl_alignment_v1:"8" fidl_size_v1_no_ee:"24" fidl_alignment_v1_no_ee:"8"`
+	I_ipAddressConfigTag `fidl:"x!,24,8" fidl_size_v1:"24" fidl_alignment_v1:"8" fidl_size_v1_no_ee:"24" fidl_alignment_v1_no_ee:"8"`
 	PaddingSize24Align4  [6]uint32 `fidl:"1"`
 	Dhcp                 bool      `fidl:"2"`
 }
 
-func (u *IpAddressConfig) Which() I_ipAddressConfigTag {
-	return u.I_ipAddressConfigTag
+func (_m *IpAddressConfig) Which() I_ipAddressConfigTag {
+	return _m.I_ipAddressConfigTag
 }
 
-func (u *IpAddressConfig) SetPaddingSize24Align4(paddingSize24Align4 [6]uint32) {
-	u.I_ipAddressConfigTag = IpAddressConfigPaddingSize24Align4
-	u.PaddingSize24Align4 = paddingSize24Align4
+func (_m *IpAddressConfig) Ordinal() uint64 {
+	return uint64(_m.I_ipAddressConfigTag)
+}
+
+func (_m *IpAddressConfig) SetPaddingSize24Align4(paddingSize24Align4 [6]uint32) {
+	_m.I_ipAddressConfigTag = IpAddressConfigPaddingSize24Align4
+	_m.PaddingSize24Align4 = paddingSize24Align4
 }
 
 func IpAddressConfigWithPaddingSize24Align4(paddingSize24Align4 [6]uint32) IpAddressConfig {
@@ -1130,9 +1133,9 @@ func IpAddressConfigWithPaddingSize24Align4(paddingSize24Align4 [6]uint32) IpAdd
 	return _u
 }
 
-func (u *IpAddressConfig) SetDhcp(dhcp bool) {
-	u.I_ipAddressConfigTag = IpAddressConfigDhcp
-	u.Dhcp = dhcp
+func (_m *IpAddressConfig) SetDhcp(dhcp bool) {
+	_m.I_ipAddressConfigTag = IpAddressConfigDhcp
+	_m.Dhcp = dhcp
 }
 
 func IpAddressConfigWithDhcp(dhcp bool) IpAddressConfig {
@@ -1141,27 +1144,30 @@ func IpAddressConfigWithDhcp(dhcp bool) IpAddressConfig {
 	return _u
 }
 
-type I_unionWithEmptyStructTag uint32
+type I_unionWithEmptyStructTag uint64
 
 const (
-	_ I_unionWithEmptyStructTag = iota
-	UnionWithEmptyStructS
-	UnionWithEmptyStructForceAlignmentOf8
+	UnionWithEmptyStructS                 = 1 // 0x00000001
+	UnionWithEmptyStructForceAlignmentOf8 = 2 // 0x00000002
 )
 
 type UnionWithEmptyStruct struct {
-	I_unionWithEmptyStructTag `fidl:"u,16,8" fidl_size_v1:"24" fidl_alignment_v1:"8" fidl_size_v1_no_ee:"24" fidl_alignment_v1_no_ee:"8"`
+	I_unionWithEmptyStructTag `fidl:"x!,24,8" fidl_size_v1:"24" fidl_alignment_v1:"8" fidl_size_v1_no_ee:"24" fidl_alignment_v1_no_ee:"8"`
 	S                         EmptyStruct `fidl:"1"`
 	ForceAlignmentOf8         uint64      `fidl:"2"`
 }
 
-func (u *UnionWithEmptyStruct) Which() I_unionWithEmptyStructTag {
-	return u.I_unionWithEmptyStructTag
+func (_m *UnionWithEmptyStruct) Which() I_unionWithEmptyStructTag {
+	return _m.I_unionWithEmptyStructTag
 }
 
-func (u *UnionWithEmptyStruct) SetS(s EmptyStruct) {
-	u.I_unionWithEmptyStructTag = UnionWithEmptyStructS
-	u.S = s
+func (_m *UnionWithEmptyStruct) Ordinal() uint64 {
+	return uint64(_m.I_unionWithEmptyStructTag)
+}
+
+func (_m *UnionWithEmptyStruct) SetS(s EmptyStruct) {
+	_m.I_unionWithEmptyStructTag = UnionWithEmptyStructS
+	_m.S = s
 }
 
 func UnionWithEmptyStructWithS(s EmptyStruct) UnionWithEmptyStruct {
@@ -1170,9 +1176,9 @@ func UnionWithEmptyStructWithS(s EmptyStruct) UnionWithEmptyStruct {
 	return _u
 }
 
-func (u *UnionWithEmptyStruct) SetForceAlignmentOf8(forceAlignmentOf8 uint64) {
-	u.I_unionWithEmptyStructTag = UnionWithEmptyStructForceAlignmentOf8
-	u.ForceAlignmentOf8 = forceAlignmentOf8
+func (_m *UnionWithEmptyStruct) SetForceAlignmentOf8(forceAlignmentOf8 uint64) {
+	_m.I_unionWithEmptyStructTag = UnionWithEmptyStructForceAlignmentOf8
+	_m.ForceAlignmentOf8 = forceAlignmentOf8
 }
 
 func UnionWithEmptyStructWithForceAlignmentOf8(forceAlignmentOf8 uint64) UnionWithEmptyStruct {
@@ -1181,29 +1187,32 @@ func UnionWithEmptyStructWithForceAlignmentOf8(forceAlignmentOf8 uint64) UnionWi
 	return _u
 }
 
-type I_unionSize8Align4Tag uint32
+type I_unionSize8Align4Tag uint64
 
 const (
-	_ I_unionSize8Align4Tag = iota
-	UnionSize8Align4Unused1
-	UnionSize8Align4Unused2
-	UnionSize8Align4Variant
+	UnionSize8Align4Unused1 = 1 // 0x00000001
+	UnionSize8Align4Unused2 = 2 // 0x00000002
+	UnionSize8Align4Variant = 3 // 0x00000003
 )
 
 type UnionSize8Align4 struct {
-	I_unionSize8Align4Tag `fidl:"u,8,4" fidl_size_v1:"24" fidl_alignment_v1:"8" fidl_size_v1_no_ee:"24" fidl_alignment_v1_no_ee:"8"`
+	I_unionSize8Align4Tag `fidl:"x!,24,8" fidl_size_v1:"24" fidl_alignment_v1:"8" fidl_size_v1_no_ee:"24" fidl_alignment_v1_no_ee:"8"`
 	Unused1               uint8  `fidl:"1"`
 	Unused2               uint8  `fidl:"2"`
 	Variant               uint32 `fidl:"3"`
 }
 
-func (u *UnionSize8Align4) Which() I_unionSize8Align4Tag {
-	return u.I_unionSize8Align4Tag
+func (_m *UnionSize8Align4) Which() I_unionSize8Align4Tag {
+	return _m.I_unionSize8Align4Tag
 }
 
-func (u *UnionSize8Align4) SetUnused1(unused1 uint8) {
-	u.I_unionSize8Align4Tag = UnionSize8Align4Unused1
-	u.Unused1 = unused1
+func (_m *UnionSize8Align4) Ordinal() uint64 {
+	return uint64(_m.I_unionSize8Align4Tag)
+}
+
+func (_m *UnionSize8Align4) SetUnused1(unused1 uint8) {
+	_m.I_unionSize8Align4Tag = UnionSize8Align4Unused1
+	_m.Unused1 = unused1
 }
 
 func UnionSize8Align4WithUnused1(unused1 uint8) UnionSize8Align4 {
@@ -1212,9 +1221,9 @@ func UnionSize8Align4WithUnused1(unused1 uint8) UnionSize8Align4 {
 	return _u
 }
 
-func (u *UnionSize8Align4) SetUnused2(unused2 uint8) {
-	u.I_unionSize8Align4Tag = UnionSize8Align4Unused2
-	u.Unused2 = unused2
+func (_m *UnionSize8Align4) SetUnused2(unused2 uint8) {
+	_m.I_unionSize8Align4Tag = UnionSize8Align4Unused2
+	_m.Unused2 = unused2
 }
 
 func UnionSize8Align4WithUnused2(unused2 uint8) UnionSize8Align4 {
@@ -1223,9 +1232,9 @@ func UnionSize8Align4WithUnused2(unused2 uint8) UnionSize8Align4 {
 	return _u
 }
 
-func (u *UnionSize8Align4) SetVariant(variant uint32) {
-	u.I_unionSize8Align4Tag = UnionSize8Align4Variant
-	u.Variant = variant
+func (_m *UnionSize8Align4) SetVariant(variant uint32) {
+	_m.I_unionSize8Align4Tag = UnionSize8Align4Variant
+	_m.Variant = variant
 }
 
 func UnionSize8Align4WithVariant(variant uint32) UnionSize8Align4 {
@@ -1234,31 +1243,34 @@ func UnionSize8Align4WithVariant(variant uint32) UnionSize8Align4 {
 	return _u
 }
 
-type I_unionSize12Align4Tag uint32
+type I_unionSize12Align4Tag uint64
 
 const (
-	_ I_unionSize12Align4Tag = iota
-	UnionSize12Align4Unused1
-	UnionSize12Align4Unused2
-	UnionSize12Align4Unused3
-	UnionSize12Align4Variant
+	UnionSize12Align4Unused1 = 1 // 0x00000001
+	UnionSize12Align4Unused2 = 2 // 0x00000002
+	UnionSize12Align4Unused3 = 3 // 0x00000003
+	UnionSize12Align4Variant = 4 // 0x00000004
 )
 
 type UnionSize12Align4 struct {
-	I_unionSize12Align4Tag `fidl:"u,12,4" fidl_size_v1:"24" fidl_alignment_v1:"8" fidl_size_v1_no_ee:"24" fidl_alignment_v1_no_ee:"8"`
+	I_unionSize12Align4Tag `fidl:"x!,24,8" fidl_size_v1:"24" fidl_alignment_v1:"8" fidl_size_v1_no_ee:"24" fidl_alignment_v1_no_ee:"8"`
 	Unused1                uint8    `fidl:"1"`
 	Unused2                uint8    `fidl:"2"`
 	Unused3                uint8    `fidl:"3"`
 	Variant                [6]uint8 `fidl:"4"`
 }
 
-func (u *UnionSize12Align4) Which() I_unionSize12Align4Tag {
-	return u.I_unionSize12Align4Tag
+func (_m *UnionSize12Align4) Which() I_unionSize12Align4Tag {
+	return _m.I_unionSize12Align4Tag
 }
 
-func (u *UnionSize12Align4) SetUnused1(unused1 uint8) {
-	u.I_unionSize12Align4Tag = UnionSize12Align4Unused1
-	u.Unused1 = unused1
+func (_m *UnionSize12Align4) Ordinal() uint64 {
+	return uint64(_m.I_unionSize12Align4Tag)
+}
+
+func (_m *UnionSize12Align4) SetUnused1(unused1 uint8) {
+	_m.I_unionSize12Align4Tag = UnionSize12Align4Unused1
+	_m.Unused1 = unused1
 }
 
 func UnionSize12Align4WithUnused1(unused1 uint8) UnionSize12Align4 {
@@ -1267,9 +1279,9 @@ func UnionSize12Align4WithUnused1(unused1 uint8) UnionSize12Align4 {
 	return _u
 }
 
-func (u *UnionSize12Align4) SetUnused2(unused2 uint8) {
-	u.I_unionSize12Align4Tag = UnionSize12Align4Unused2
-	u.Unused2 = unused2
+func (_m *UnionSize12Align4) SetUnused2(unused2 uint8) {
+	_m.I_unionSize12Align4Tag = UnionSize12Align4Unused2
+	_m.Unused2 = unused2
 }
 
 func UnionSize12Align4WithUnused2(unused2 uint8) UnionSize12Align4 {
@@ -1278,9 +1290,9 @@ func UnionSize12Align4WithUnused2(unused2 uint8) UnionSize12Align4 {
 	return _u
 }
 
-func (u *UnionSize12Align4) SetUnused3(unused3 uint8) {
-	u.I_unionSize12Align4Tag = UnionSize12Align4Unused3
-	u.Unused3 = unused3
+func (_m *UnionSize12Align4) SetUnused3(unused3 uint8) {
+	_m.I_unionSize12Align4Tag = UnionSize12Align4Unused3
+	_m.Unused3 = unused3
 }
 
 func UnionSize12Align4WithUnused3(unused3 uint8) UnionSize12Align4 {
@@ -1289,9 +1301,9 @@ func UnionSize12Align4WithUnused3(unused3 uint8) UnionSize12Align4 {
 	return _u
 }
 
-func (u *UnionSize12Align4) SetVariant(variant [6]uint8) {
-	u.I_unionSize12Align4Tag = UnionSize12Align4Variant
-	u.Variant = variant
+func (_m *UnionSize12Align4) SetVariant(variant [6]uint8) {
+	_m.I_unionSize12Align4Tag = UnionSize12Align4Variant
+	_m.Variant = variant
 }
 
 func UnionSize12Align4WithVariant(variant [6]uint8) UnionSize12Align4 {
@@ -1300,31 +1312,34 @@ func UnionSize12Align4WithVariant(variant [6]uint8) UnionSize12Align4 {
 	return _u
 }
 
-type I_unionSize24Align8Tag uint32
+type I_unionSize24Align8Tag uint64
 
 const (
-	_ I_unionSize24Align8Tag = iota
-	UnionSize24Align8Unused1
-	UnionSize24Align8Unused2
-	UnionSize24Align8Unused3
-	UnionSize24Align8Variant
+	UnionSize24Align8Unused1 = 1 // 0x00000001
+	UnionSize24Align8Unused2 = 2 // 0x00000002
+	UnionSize24Align8Unused3 = 3 // 0x00000003
+	UnionSize24Align8Variant = 4 // 0x00000004
 )
 
 type UnionSize24Align8 struct {
-	I_unionSize24Align8Tag `fidl:"u,24,8" fidl_size_v1:"24" fidl_alignment_v1:"8" fidl_size_v1_no_ee:"24" fidl_alignment_v1_no_ee:"8"`
+	I_unionSize24Align8Tag `fidl:"x!,24,8" fidl_size_v1:"24" fidl_alignment_v1:"8" fidl_size_v1_no_ee:"24" fidl_alignment_v1_no_ee:"8"`
 	Unused1                uint8              `fidl:"1"`
 	Unused2                uint8              `fidl:"2"`
 	Unused3                uint8              `fidl:"3"`
 	Variant                StructSize16Align8 `fidl:"4"`
 }
 
-func (u *UnionSize24Align8) Which() I_unionSize24Align8Tag {
-	return u.I_unionSize24Align8Tag
+func (_m *UnionSize24Align8) Which() I_unionSize24Align8Tag {
+	return _m.I_unionSize24Align8Tag
 }
 
-func (u *UnionSize24Align8) SetUnused1(unused1 uint8) {
-	u.I_unionSize24Align8Tag = UnionSize24Align8Unused1
-	u.Unused1 = unused1
+func (_m *UnionSize24Align8) Ordinal() uint64 {
+	return uint64(_m.I_unionSize24Align8Tag)
+}
+
+func (_m *UnionSize24Align8) SetUnused1(unused1 uint8) {
+	_m.I_unionSize24Align8Tag = UnionSize24Align8Unused1
+	_m.Unused1 = unused1
 }
 
 func UnionSize24Align8WithUnused1(unused1 uint8) UnionSize24Align8 {
@@ -1333,9 +1348,9 @@ func UnionSize24Align8WithUnused1(unused1 uint8) UnionSize24Align8 {
 	return _u
 }
 
-func (u *UnionSize24Align8) SetUnused2(unused2 uint8) {
-	u.I_unionSize24Align8Tag = UnionSize24Align8Unused2
-	u.Unused2 = unused2
+func (_m *UnionSize24Align8) SetUnused2(unused2 uint8) {
+	_m.I_unionSize24Align8Tag = UnionSize24Align8Unused2
+	_m.Unused2 = unused2
 }
 
 func UnionSize24Align8WithUnused2(unused2 uint8) UnionSize24Align8 {
@@ -1344,9 +1359,9 @@ func UnionSize24Align8WithUnused2(unused2 uint8) UnionSize24Align8 {
 	return _u
 }
 
-func (u *UnionSize24Align8) SetUnused3(unused3 uint8) {
-	u.I_unionSize24Align8Tag = UnionSize24Align8Unused3
-	u.Unused3 = unused3
+func (_m *UnionSize24Align8) SetUnused3(unused3 uint8) {
+	_m.I_unionSize24Align8Tag = UnionSize24Align8Unused3
+	_m.Unused3 = unused3
 }
 
 func UnionSize24Align8WithUnused3(unused3 uint8) UnionSize24Align8 {
@@ -1355,9 +1370,9 @@ func UnionSize24Align8WithUnused3(unused3 uint8) UnionSize24Align8 {
 	return _u
 }
 
-func (u *UnionSize24Align8) SetVariant(variant StructSize16Align8) {
-	u.I_unionSize24Align8Tag = UnionSize24Align8Variant
-	u.Variant = variant
+func (_m *UnionSize24Align8) SetVariant(variant StructSize16Align8) {
+	_m.I_unionSize24Align8Tag = UnionSize24Align8Variant
+	_m.Variant = variant
 }
 
 func UnionSize24Align8WithVariant(variant StructSize16Align8) UnionSize24Align8 {
@@ -1366,31 +1381,34 @@ func UnionSize24Align8WithVariant(variant StructSize16Align8) UnionSize24Align8 
 	return _u
 }
 
-type I_unionSize36Align4Tag uint32
+type I_unionSize36Align4Tag uint64
 
 const (
-	_ I_unionSize36Align4Tag = iota
-	UnionSize36Align4Unused1
-	UnionSize36Align4Unused2
-	UnionSize36Align4Unused3
-	UnionSize36Align4Variant
+	UnionSize36Align4Unused1 = 1 // 0x00000001
+	UnionSize36Align4Unused2 = 2 // 0x00000002
+	UnionSize36Align4Unused3 = 3 // 0x00000003
+	UnionSize36Align4Variant = 4 // 0x00000004
 )
 
 type UnionSize36Align4 struct {
-	I_unionSize36Align4Tag `fidl:"u,36,4" fidl_size_v1:"24" fidl_alignment_v1:"8" fidl_size_v1_no_ee:"24" fidl_alignment_v1_no_ee:"8"`
+	I_unionSize36Align4Tag `fidl:"x!,24,8" fidl_size_v1:"24" fidl_alignment_v1:"8" fidl_size_v1_no_ee:"24" fidl_alignment_v1_no_ee:"8"`
 	Unused1                uint8     `fidl:"1"`
 	Unused2                uint8     `fidl:"2"`
 	Unused3                uint8     `fidl:"3"`
 	Variant                [32]uint8 `fidl:"4"`
 }
 
-func (u *UnionSize36Align4) Which() I_unionSize36Align4Tag {
-	return u.I_unionSize36Align4Tag
+func (_m *UnionSize36Align4) Which() I_unionSize36Align4Tag {
+	return _m.I_unionSize36Align4Tag
 }
 
-func (u *UnionSize36Align4) SetUnused1(unused1 uint8) {
-	u.I_unionSize36Align4Tag = UnionSize36Align4Unused1
-	u.Unused1 = unused1
+func (_m *UnionSize36Align4) Ordinal() uint64 {
+	return uint64(_m.I_unionSize36Align4Tag)
+}
+
+func (_m *UnionSize36Align4) SetUnused1(unused1 uint8) {
+	_m.I_unionSize36Align4Tag = UnionSize36Align4Unused1
+	_m.Unused1 = unused1
 }
 
 func UnionSize36Align4WithUnused1(unused1 uint8) UnionSize36Align4 {
@@ -1399,9 +1417,9 @@ func UnionSize36Align4WithUnused1(unused1 uint8) UnionSize36Align4 {
 	return _u
 }
 
-func (u *UnionSize36Align4) SetUnused2(unused2 uint8) {
-	u.I_unionSize36Align4Tag = UnionSize36Align4Unused2
-	u.Unused2 = unused2
+func (_m *UnionSize36Align4) SetUnused2(unused2 uint8) {
+	_m.I_unionSize36Align4Tag = UnionSize36Align4Unused2
+	_m.Unused2 = unused2
 }
 
 func UnionSize36Align4WithUnused2(unused2 uint8) UnionSize36Align4 {
@@ -1410,9 +1428,9 @@ func UnionSize36Align4WithUnused2(unused2 uint8) UnionSize36Align4 {
 	return _u
 }
 
-func (u *UnionSize36Align4) SetUnused3(unused3 uint8) {
-	u.I_unionSize36Align4Tag = UnionSize36Align4Unused3
-	u.Unused3 = unused3
+func (_m *UnionSize36Align4) SetUnused3(unused3 uint8) {
+	_m.I_unionSize36Align4Tag = UnionSize36Align4Unused3
+	_m.Unused3 = unused3
 }
 
 func UnionSize36Align4WithUnused3(unused3 uint8) UnionSize36Align4 {
@@ -1421,9 +1439,9 @@ func UnionSize36Align4WithUnused3(unused3 uint8) UnionSize36Align4 {
 	return _u
 }
 
-func (u *UnionSize36Align4) SetVariant(variant [32]uint8) {
-	u.I_unionSize36Align4Tag = UnionSize36Align4Variant
-	u.Variant = variant
+func (_m *UnionSize36Align4) SetVariant(variant [32]uint8) {
+	_m.I_unionSize36Align4Tag = UnionSize36Align4Variant
+	_m.Variant = variant
 }
 
 func UnionSize36Align4WithVariant(variant [32]uint8) UnionSize36Align4 {
@@ -1432,19 +1450,18 @@ func UnionSize36Align4WithVariant(variant [32]uint8) UnionSize36Align4 {
 	return _u
 }
 
-type I_unionOfUnionTag uint32
+type I_unionOfUnionTag uint64
 
 const (
-	_ I_unionOfUnionTag = iota
-	UnionOfUnionUnused1
-	UnionOfUnionSize8align4
-	UnionOfUnionSize12align4
-	UnionOfUnionUnused2
-	UnionOfUnionSize24align8
+	UnionOfUnionUnused1      = 1 // 0x00000001
+	UnionOfUnionSize8align4  = 2 // 0x00000002
+	UnionOfUnionSize12align4 = 3 // 0x00000003
+	UnionOfUnionUnused2      = 4 // 0x00000004
+	UnionOfUnionSize24align8 = 5 // 0x00000005
 )
 
 type UnionOfUnion struct {
-	I_unionOfUnionTag `fidl:"u,32,8" fidl_size_v1:"24" fidl_alignment_v1:"8" fidl_size_v1_no_ee:"24" fidl_alignment_v1_no_ee:"8"`
+	I_unionOfUnionTag `fidl:"x!,24,8" fidl_size_v1:"24" fidl_alignment_v1:"8" fidl_size_v1_no_ee:"24" fidl_alignment_v1_no_ee:"8"`
 	Unused1           uint8             `fidl:"1"`
 	Size8align4       UnionSize8Align4  `fidl:"2"`
 	Size12align4      UnionSize12Align4 `fidl:"3"`
@@ -1452,13 +1469,17 @@ type UnionOfUnion struct {
 	Size24align8      UnionSize24Align8 `fidl:"5"`
 }
 
-func (u *UnionOfUnion) Which() I_unionOfUnionTag {
-	return u.I_unionOfUnionTag
+func (_m *UnionOfUnion) Which() I_unionOfUnionTag {
+	return _m.I_unionOfUnionTag
 }
 
-func (u *UnionOfUnion) SetUnused1(unused1 uint8) {
-	u.I_unionOfUnionTag = UnionOfUnionUnused1
-	u.Unused1 = unused1
+func (_m *UnionOfUnion) Ordinal() uint64 {
+	return uint64(_m.I_unionOfUnionTag)
+}
+
+func (_m *UnionOfUnion) SetUnused1(unused1 uint8) {
+	_m.I_unionOfUnionTag = UnionOfUnionUnused1
+	_m.Unused1 = unused1
 }
 
 func UnionOfUnionWithUnused1(unused1 uint8) UnionOfUnion {
@@ -1467,9 +1488,9 @@ func UnionOfUnionWithUnused1(unused1 uint8) UnionOfUnion {
 	return _u
 }
 
-func (u *UnionOfUnion) SetSize8align4(size8align4 UnionSize8Align4) {
-	u.I_unionOfUnionTag = UnionOfUnionSize8align4
-	u.Size8align4 = size8align4
+func (_m *UnionOfUnion) SetSize8align4(size8align4 UnionSize8Align4) {
+	_m.I_unionOfUnionTag = UnionOfUnionSize8align4
+	_m.Size8align4 = size8align4
 }
 
 func UnionOfUnionWithSize8align4(size8align4 UnionSize8Align4) UnionOfUnion {
@@ -1478,9 +1499,9 @@ func UnionOfUnionWithSize8align4(size8align4 UnionSize8Align4) UnionOfUnion {
 	return _u
 }
 
-func (u *UnionOfUnion) SetSize12align4(size12align4 UnionSize12Align4) {
-	u.I_unionOfUnionTag = UnionOfUnionSize12align4
-	u.Size12align4 = size12align4
+func (_m *UnionOfUnion) SetSize12align4(size12align4 UnionSize12Align4) {
+	_m.I_unionOfUnionTag = UnionOfUnionSize12align4
+	_m.Size12align4 = size12align4
 }
 
 func UnionOfUnionWithSize12align4(size12align4 UnionSize12Align4) UnionOfUnion {
@@ -1489,9 +1510,9 @@ func UnionOfUnionWithSize12align4(size12align4 UnionSize12Align4) UnionOfUnion {
 	return _u
 }
 
-func (u *UnionOfUnion) SetUnused2(unused2 uint8) {
-	u.I_unionOfUnionTag = UnionOfUnionUnused2
-	u.Unused2 = unused2
+func (_m *UnionOfUnion) SetUnused2(unused2 uint8) {
+	_m.I_unionOfUnionTag = UnionOfUnionUnused2
+	_m.Unused2 = unused2
 }
 
 func UnionOfUnionWithUnused2(unused2 uint8) UnionOfUnion {
@@ -1500,9 +1521,9 @@ func UnionOfUnionWithUnused2(unused2 uint8) UnionOfUnion {
 	return _u
 }
 
-func (u *UnionOfUnion) SetSize24align8(size24align8 UnionSize24Align8) {
-	u.I_unionOfUnionTag = UnionOfUnionSize24align8
-	u.Size24align8 = size24align8
+func (_m *UnionOfUnion) SetSize24align8(size24align8 UnionSize24Align8) {
+	_m.I_unionOfUnionTag = UnionOfUnionSize24align8
+	_m.Size24align8 = size24align8
 }
 
 func UnionOfUnionWithSize24align8(size24align8 UnionSize24Align8) UnionOfUnion {
@@ -1511,23 +1532,22 @@ func UnionOfUnionWithSize24align8(size24align8 UnionSize24Align8) UnionOfUnion {
 	return _u
 }
 
-type I_unionWithVectorTag uint32
+type I_unionWithVectorTag uint64
 
 const (
-	_ I_unionWithVectorTag = iota
-	UnionWithVectorUnused
-	UnionWithVectorVectorOfUint8
-	UnionWithVectorS
-	UnionWithVectorVectorS3A1
-	UnionWithVectorVectorS3A2
-	UnionWithVectorHandles
-	UnionWithVectorArrayS3A1
-	UnionWithVectorArrayS3A2
-	UnionWithVectorVectorUnion
+	UnionWithVectorUnused        = 1 // 0x00000001
+	UnionWithVectorVectorOfUint8 = 2 // 0x00000002
+	UnionWithVectorS             = 3 // 0x00000003
+	UnionWithVectorVectorS3A1    = 4 // 0x00000004
+	UnionWithVectorVectorS3A2    = 5 // 0x00000005
+	UnionWithVectorHandles       = 6 // 0x00000006
+	UnionWithVectorArrayS3A1     = 7 // 0x00000007
+	UnionWithVectorArrayS3A2     = 8 // 0x00000008
+	UnionWithVectorVectorUnion   = 9 // 0x00000009
 )
 
 type UnionWithVector struct {
-	I_unionWithVectorTag `fidl:"u,24,8" fidl_size_v1:"24" fidl_alignment_v1:"8" fidl_size_v1_no_ee:"24" fidl_alignment_v1_no_ee:"8"`
+	I_unionWithVectorTag `fidl:"x!,24,8" fidl_size_v1:"24" fidl_alignment_v1:"8" fidl_size_v1_no_ee:"24" fidl_alignment_v1_no_ee:"8"`
 	Unused               uint8                `fidl:"1"`
 	VectorOfUint8        []uint8              `fidl:"2,"`
 	S                    string               `fidl:"3,"`
@@ -1539,13 +1559,17 @@ type UnionWithVector struct {
 	VectorUnion          []UnionSize8Align4   `fidl:"9,"`
 }
 
-func (u *UnionWithVector) Which() I_unionWithVectorTag {
-	return u.I_unionWithVectorTag
+func (_m *UnionWithVector) Which() I_unionWithVectorTag {
+	return _m.I_unionWithVectorTag
 }
 
-func (u *UnionWithVector) SetUnused(unused uint8) {
-	u.I_unionWithVectorTag = UnionWithVectorUnused
-	u.Unused = unused
+func (_m *UnionWithVector) Ordinal() uint64 {
+	return uint64(_m.I_unionWithVectorTag)
+}
+
+func (_m *UnionWithVector) SetUnused(unused uint8) {
+	_m.I_unionWithVectorTag = UnionWithVectorUnused
+	_m.Unused = unused
 }
 
 func UnionWithVectorWithUnused(unused uint8) UnionWithVector {
@@ -1554,9 +1578,9 @@ func UnionWithVectorWithUnused(unused uint8) UnionWithVector {
 	return _u
 }
 
-func (u *UnionWithVector) SetVectorOfUint8(vectorOfUint8 []uint8) {
-	u.I_unionWithVectorTag = UnionWithVectorVectorOfUint8
-	u.VectorOfUint8 = vectorOfUint8
+func (_m *UnionWithVector) SetVectorOfUint8(vectorOfUint8 []uint8) {
+	_m.I_unionWithVectorTag = UnionWithVectorVectorOfUint8
+	_m.VectorOfUint8 = vectorOfUint8
 }
 
 func UnionWithVectorWithVectorOfUint8(vectorOfUint8 []uint8) UnionWithVector {
@@ -1565,9 +1589,9 @@ func UnionWithVectorWithVectorOfUint8(vectorOfUint8 []uint8) UnionWithVector {
 	return _u
 }
 
-func (u *UnionWithVector) SetS(s string) {
-	u.I_unionWithVectorTag = UnionWithVectorS
-	u.S = s
+func (_m *UnionWithVector) SetS(s string) {
+	_m.I_unionWithVectorTag = UnionWithVectorS
+	_m.S = s
 }
 
 func UnionWithVectorWithS(s string) UnionWithVector {
@@ -1576,9 +1600,9 @@ func UnionWithVectorWithS(s string) UnionWithVector {
 	return _u
 }
 
-func (u *UnionWithVector) SetVectorS3A1(vectorS3A1 []StructSize3Align1) {
-	u.I_unionWithVectorTag = UnionWithVectorVectorS3A1
-	u.VectorS3A1 = vectorS3A1
+func (_m *UnionWithVector) SetVectorS3A1(vectorS3A1 []StructSize3Align1) {
+	_m.I_unionWithVectorTag = UnionWithVectorVectorS3A1
+	_m.VectorS3A1 = vectorS3A1
 }
 
 func UnionWithVectorWithVectorS3A1(vectorS3A1 []StructSize3Align1) UnionWithVector {
@@ -1587,9 +1611,9 @@ func UnionWithVectorWithVectorS3A1(vectorS3A1 []StructSize3Align1) UnionWithVect
 	return _u
 }
 
-func (u *UnionWithVector) SetVectorS3A2(vectorS3A2 []StructSize3Align2) {
-	u.I_unionWithVectorTag = UnionWithVectorVectorS3A2
-	u.VectorS3A2 = vectorS3A2
+func (_m *UnionWithVector) SetVectorS3A2(vectorS3A2 []StructSize3Align2) {
+	_m.I_unionWithVectorTag = UnionWithVectorVectorS3A2
+	_m.VectorS3A2 = vectorS3A2
 }
 
 func UnionWithVectorWithVectorS3A2(vectorS3A2 []StructSize3Align2) UnionWithVector {
@@ -1598,9 +1622,9 @@ func UnionWithVectorWithVectorS3A2(vectorS3A2 []StructSize3Align2) UnionWithVect
 	return _u
 }
 
-func (u *UnionWithVector) SetHandles(handles []uint32) {
-	u.I_unionWithVectorTag = UnionWithVectorHandles
-	u.Handles = handles
+func (_m *UnionWithVector) SetHandles(handles []uint32) {
+	_m.I_unionWithVectorTag = UnionWithVectorHandles
+	_m.Handles = handles
 }
 
 func UnionWithVectorWithHandles(handles []uint32) UnionWithVector {
@@ -1609,9 +1633,9 @@ func UnionWithVectorWithHandles(handles []uint32) UnionWithVector {
 	return _u
 }
 
-func (u *UnionWithVector) SetArrayS3A1(arrayS3A1 [2]StructSize3Align1) {
-	u.I_unionWithVectorTag = UnionWithVectorArrayS3A1
-	u.ArrayS3A1 = arrayS3A1
+func (_m *UnionWithVector) SetArrayS3A1(arrayS3A1 [2]StructSize3Align1) {
+	_m.I_unionWithVectorTag = UnionWithVectorArrayS3A1
+	_m.ArrayS3A1 = arrayS3A1
 }
 
 func UnionWithVectorWithArrayS3A1(arrayS3A1 [2]StructSize3Align1) UnionWithVector {
@@ -1620,9 +1644,9 @@ func UnionWithVectorWithArrayS3A1(arrayS3A1 [2]StructSize3Align1) UnionWithVecto
 	return _u
 }
 
-func (u *UnionWithVector) SetArrayS3A2(arrayS3A2 [2]StructSize3Align2) {
-	u.I_unionWithVectorTag = UnionWithVectorArrayS3A2
-	u.ArrayS3A2 = arrayS3A2
+func (_m *UnionWithVector) SetArrayS3A2(arrayS3A2 [2]StructSize3Align2) {
+	_m.I_unionWithVectorTag = UnionWithVectorArrayS3A2
+	_m.ArrayS3A2 = arrayS3A2
 }
 
 func UnionWithVectorWithArrayS3A2(arrayS3A2 [2]StructSize3Align2) UnionWithVector {
@@ -1631,9 +1655,9 @@ func UnionWithVectorWithArrayS3A2(arrayS3A2 [2]StructSize3Align2) UnionWithVecto
 	return _u
 }
 
-func (u *UnionWithVector) SetVectorUnion(vectorUnion []UnionSize8Align4) {
-	u.I_unionWithVectorTag = UnionWithVectorVectorUnion
-	u.VectorUnion = vectorUnion
+func (_m *UnionWithVector) SetVectorUnion(vectorUnion []UnionSize8Align4) {
+	_m.I_unionWithVectorTag = UnionWithVectorVectorUnion
+	_m.VectorUnion = vectorUnion
 }
 
 func UnionWithVectorWithVectorUnion(vectorUnion []UnionSize8Align4) UnionWithVector {
@@ -1642,29 +1666,32 @@ func UnionWithVectorWithVectorUnion(vectorUnion []UnionSize8Align4) UnionWithVec
 	return _u
 }
 
-type I_stringUnionTag uint32
+type I_stringUnionTag uint64
 
 const (
-	_ I_stringUnionTag = iota
-	StringUnionUnused
-	StringUnionS
-	StringUnionU8
+	StringUnionUnused = 1 // 0x00000001
+	StringUnionS      = 2 // 0x00000002
+	StringUnionU8     = 3 // 0x00000003
 )
 
 type StringUnion struct {
-	I_stringUnionTag `fidl:"u,24,8" fidl_size_v1:"24" fidl_alignment_v1:"8" fidl_size_v1_no_ee:"24" fidl_alignment_v1_no_ee:"8"`
+	I_stringUnionTag `fidl:"x!,24,8" fidl_size_v1:"24" fidl_alignment_v1:"8" fidl_size_v1_no_ee:"24" fidl_alignment_v1_no_ee:"8"`
 	Unused           uint8  `fidl:"1"`
 	S                string `fidl:"2,"`
 	U8               uint8  `fidl:"3"`
 }
 
-func (u *StringUnion) Which() I_stringUnionTag {
-	return u.I_stringUnionTag
+func (_m *StringUnion) Which() I_stringUnionTag {
+	return _m.I_stringUnionTag
 }
 
-func (u *StringUnion) SetUnused(unused uint8) {
-	u.I_stringUnionTag = StringUnionUnused
-	u.Unused = unused
+func (_m *StringUnion) Ordinal() uint64 {
+	return uint64(_m.I_stringUnionTag)
+}
+
+func (_m *StringUnion) SetUnused(unused uint8) {
+	_m.I_stringUnionTag = StringUnionUnused
+	_m.Unused = unused
 }
 
 func StringUnionWithUnused(unused uint8) StringUnion {
@@ -1673,9 +1700,9 @@ func StringUnionWithUnused(unused uint8) StringUnion {
 	return _u
 }
 
-func (u *StringUnion) SetS(s string) {
-	u.I_stringUnionTag = StringUnionS
-	u.S = s
+func (_m *StringUnion) SetS(s string) {
+	_m.I_stringUnionTag = StringUnionS
+	_m.S = s
 }
 
 func StringUnionWithS(s string) StringUnion {
@@ -1684,9 +1711,9 @@ func StringUnionWithS(s string) StringUnion {
 	return _u
 }
 
-func (u *StringUnion) SetU8(u8 uint8) {
-	u.I_stringUnionTag = StringUnionU8
-	u.U8 = u8
+func (_m *StringUnion) SetU8(u8 uint8) {
+	_m.I_stringUnionTag = StringUnionU8
+	_m.U8 = u8
 }
 
 func StringUnionWithU8(u8 uint8) StringUnion {
@@ -1695,27 +1722,30 @@ func StringUnionWithU8(u8 uint8) StringUnion {
 	return _u
 }
 
-type I_emptyStructUnionTag uint32
+type I_emptyStructUnionTag uint64
 
 const (
-	_ I_emptyStructUnionTag = iota
-	EmptyStructUnionUnused
-	EmptyStructUnionEs
+	EmptyStructUnionUnused = 1 // 0x00000001
+	EmptyStructUnionEs     = 2 // 0x00000002
 )
 
 type EmptyStructUnion struct {
-	I_emptyStructUnionTag `fidl:"u,8,4" fidl_size_v1:"24" fidl_alignment_v1:"8" fidl_size_v1_no_ee:"24" fidl_alignment_v1_no_ee:"8"`
+	I_emptyStructUnionTag `fidl:"x!,24,8" fidl_size_v1:"24" fidl_alignment_v1:"8" fidl_size_v1_no_ee:"24" fidl_alignment_v1_no_ee:"8"`
 	Unused                uint8                  `fidl:"1"`
 	Es                    TransformerEmptyStruct `fidl:"2"`
 }
 
-func (u *EmptyStructUnion) Which() I_emptyStructUnionTag {
-	return u.I_emptyStructUnionTag
+func (_m *EmptyStructUnion) Which() I_emptyStructUnionTag {
+	return _m.I_emptyStructUnionTag
 }
 
-func (u *EmptyStructUnion) SetUnused(unused uint8) {
-	u.I_emptyStructUnionTag = EmptyStructUnionUnused
-	u.Unused = unused
+func (_m *EmptyStructUnion) Ordinal() uint64 {
+	return uint64(_m.I_emptyStructUnionTag)
+}
+
+func (_m *EmptyStructUnion) SetUnused(unused uint8) {
+	_m.I_emptyStructUnionTag = EmptyStructUnionUnused
+	_m.Unused = unused
 }
 
 func EmptyStructUnionWithUnused(unused uint8) EmptyStructUnion {
@@ -1724,9 +1754,9 @@ func EmptyStructUnionWithUnused(unused uint8) EmptyStructUnion {
 	return _u
 }
 
-func (u *EmptyStructUnion) SetEs(es TransformerEmptyStruct) {
-	u.I_emptyStructUnionTag = EmptyStructUnionEs
-	u.Es = es
+func (_m *EmptyStructUnion) SetEs(es TransformerEmptyStruct) {
+	_m.I_emptyStructUnionTag = EmptyStructUnionEs
+	_m.Es = es
 }
 
 func EmptyStructUnionWithEs(es TransformerEmptyStruct) EmptyStructUnion {
@@ -1735,25 +1765,28 @@ func EmptyStructUnionWithEs(es TransformerEmptyStruct) EmptyStructUnion {
 	return _u
 }
 
-type I_unionWithVectorOfVectorsTag uint32
+type I_unionWithVectorOfVectorsTag uint64
 
 const (
-	_ I_unionWithVectorOfVectorsTag = iota
-	UnionWithVectorOfVectorsV
+	UnionWithVectorOfVectorsV = 1 // 0x00000001
 )
 
 type UnionWithVectorOfVectors struct {
-	I_unionWithVectorOfVectorsTag `fidl:"u,24,8" fidl_size_v1:"24" fidl_alignment_v1:"8" fidl_size_v1_no_ee:"24" fidl_alignment_v1_no_ee:"8"`
+	I_unionWithVectorOfVectorsTag `fidl:"x!,24,8" fidl_size_v1:"24" fidl_alignment_v1:"8" fidl_size_v1_no_ee:"24" fidl_alignment_v1_no_ee:"8"`
 	V                             [][]*StructSize3Align1 `fidl:"1,,"`
 }
 
-func (u *UnionWithVectorOfVectors) Which() I_unionWithVectorOfVectorsTag {
-	return u.I_unionWithVectorOfVectorsTag
+func (_m *UnionWithVectorOfVectors) Which() I_unionWithVectorOfVectorsTag {
+	return _m.I_unionWithVectorOfVectorsTag
 }
 
-func (u *UnionWithVectorOfVectors) SetV(v [][]*StructSize3Align1) {
-	u.I_unionWithVectorOfVectorsTag = UnionWithVectorOfVectorsV
-	u.V = v
+func (_m *UnionWithVectorOfVectors) Ordinal() uint64 {
+	return uint64(_m.I_unionWithVectorOfVectorsTag)
+}
+
+func (_m *UnionWithVectorOfVectors) SetV(v [][]*StructSize3Align1) {
+	_m.I_unionWithVectorOfVectorsTag = UnionWithVectorOfVectorsV
+	_m.V = v
 }
 
 func UnionWithVectorOfVectorsWithV(v [][]*StructSize3Align1) UnionWithVectorOfVectors {
@@ -1762,25 +1795,28 @@ func UnionWithVectorOfVectorsWithV(v [][]*StructSize3Align1) UnionWithVectorOfVe
 	return _u
 }
 
-type I_unionWithBoundStringTag uint32
+type I_unionWithBoundStringTag uint64
 
 const (
-	_ I_unionWithBoundStringTag = iota
-	UnionWithBoundStringBoundFiveStr
+	UnionWithBoundStringBoundFiveStr = 1 // 0x00000001
 )
 
 type UnionWithBoundString struct {
-	I_unionWithBoundStringTag `fidl:"u,24,8" fidl_size_v1:"24" fidl_alignment_v1:"8" fidl_size_v1_no_ee:"24" fidl_alignment_v1_no_ee:"8"`
+	I_unionWithBoundStringTag `fidl:"x!,24,8" fidl_size_v1:"24" fidl_alignment_v1:"8" fidl_size_v1_no_ee:"24" fidl_alignment_v1_no_ee:"8"`
 	BoundFiveStr              string `fidl:"1,5"`
 }
 
-func (u *UnionWithBoundString) Which() I_unionWithBoundStringTag {
-	return u.I_unionWithBoundStringTag
+func (_m *UnionWithBoundString) Which() I_unionWithBoundStringTag {
+	return _m.I_unionWithBoundStringTag
 }
 
-func (u *UnionWithBoundString) SetBoundFiveStr(boundFiveStr string) {
-	u.I_unionWithBoundStringTag = UnionWithBoundStringBoundFiveStr
-	u.BoundFiveStr = boundFiveStr
+func (_m *UnionWithBoundString) Ordinal() uint64 {
+	return uint64(_m.I_unionWithBoundStringTag)
+}
+
+func (_m *UnionWithBoundString) SetBoundFiveStr(boundFiveStr string) {
+	_m.I_unionWithBoundStringTag = UnionWithBoundStringBoundFiveStr
+	_m.BoundFiveStr = boundFiveStr
 }
 
 func UnionWithBoundStringWithBoundFiveStr(boundFiveStr string) UnionWithBoundString {
@@ -1789,25 +1825,28 @@ func UnionWithBoundStringWithBoundFiveStr(boundFiveStr string) UnionWithBoundStr
 	return _u
 }
 
-type I_singleVariantUnionTag uint32
+type I_singleVariantUnionTag uint64
 
 const (
-	_ I_singleVariantUnionTag = iota
-	SingleVariantUnionX
+	SingleVariantUnionX = 1 // 0x00000001
 )
 
 type SingleVariantUnion struct {
-	I_singleVariantUnionTag `fidl:"u,8,4" fidl_size_v1:"24" fidl_alignment_v1:"8" fidl_size_v1_no_ee:"24" fidl_alignment_v1_no_ee:"8"`
+	I_singleVariantUnionTag `fidl:"x!,24,8" fidl_size_v1:"24" fidl_alignment_v1:"8" fidl_size_v1_no_ee:"24" fidl_alignment_v1_no_ee:"8"`
 	X                       uint32 `fidl:"1"`
 }
 
-func (u *SingleVariantUnion) Which() I_singleVariantUnionTag {
-	return u.I_singleVariantUnionTag
+func (_m *SingleVariantUnion) Which() I_singleVariantUnionTag {
+	return _m.I_singleVariantUnionTag
 }
 
-func (u *SingleVariantUnion) SetX(x uint32) {
-	u.I_singleVariantUnionTag = SingleVariantUnionX
-	u.X = x
+func (_m *SingleVariantUnion) Ordinal() uint64 {
+	return uint64(_m.I_singleVariantUnionTag)
+}
+
+func (_m *SingleVariantUnion) SetX(x uint32) {
+	_m.I_singleVariantUnionTag = SingleVariantUnionX
+	_m.X = x
 }
 
 func SingleVariantUnionWithX(x uint32) SingleVariantUnion {
@@ -1816,29 +1855,32 @@ func SingleVariantUnionWithX(x uint32) SingleVariantUnion {
 	return _u
 }
 
-type I_reverseOrdinalUnionTag uint32
+type I_reverseOrdinalUnionTag uint64
 
 const (
-	_ I_reverseOrdinalUnionTag = iota
-	ReverseOrdinalUnionZ
-	ReverseOrdinalUnionY
-	ReverseOrdinalUnionX
+	ReverseOrdinalUnionZ = 1 // 0x00000001
+	ReverseOrdinalUnionY = 2 // 0x00000002
+	ReverseOrdinalUnionX = 4 // 0x00000004
 )
 
 type ReverseOrdinalUnion struct {
-	I_reverseOrdinalUnionTag `fidl:"u,16,8" fidl_size_v1:"24" fidl_alignment_v1:"8" fidl_size_v1_no_ee:"24" fidl_alignment_v1_no_ee:"8"`
+	I_reverseOrdinalUnionTag `fidl:"x!,24,8" fidl_size_v1:"24" fidl_alignment_v1:"8" fidl_size_v1_no_ee:"24" fidl_alignment_v1_no_ee:"8"`
 	Z                        uint32 `fidl:"1"`
 	Y                        bool   `fidl:"2"`
 	X                        int64  `fidl:"4"`
 }
 
-func (u *ReverseOrdinalUnion) Which() I_reverseOrdinalUnionTag {
-	return u.I_reverseOrdinalUnionTag
+func (_m *ReverseOrdinalUnion) Which() I_reverseOrdinalUnionTag {
+	return _m.I_reverseOrdinalUnionTag
 }
 
-func (u *ReverseOrdinalUnion) SetZ(z uint32) {
-	u.I_reverseOrdinalUnionTag = ReverseOrdinalUnionZ
-	u.Z = z
+func (_m *ReverseOrdinalUnion) Ordinal() uint64 {
+	return uint64(_m.I_reverseOrdinalUnionTag)
+}
+
+func (_m *ReverseOrdinalUnion) SetZ(z uint32) {
+	_m.I_reverseOrdinalUnionTag = ReverseOrdinalUnionZ
+	_m.Z = z
 }
 
 func ReverseOrdinalUnionWithZ(z uint32) ReverseOrdinalUnion {
@@ -1847,9 +1889,9 @@ func ReverseOrdinalUnionWithZ(z uint32) ReverseOrdinalUnion {
 	return _u
 }
 
-func (u *ReverseOrdinalUnion) SetY(y bool) {
-	u.I_reverseOrdinalUnionTag = ReverseOrdinalUnionY
-	u.Y = y
+func (_m *ReverseOrdinalUnion) SetY(y bool) {
+	_m.I_reverseOrdinalUnionTag = ReverseOrdinalUnionY
+	_m.Y = y
 }
 
 func ReverseOrdinalUnionWithY(y bool) ReverseOrdinalUnion {
@@ -1858,9 +1900,9 @@ func ReverseOrdinalUnionWithY(y bool) ReverseOrdinalUnion {
 	return _u
 }
 
-func (u *ReverseOrdinalUnion) SetX(x int64) {
-	u.I_reverseOrdinalUnionTag = ReverseOrdinalUnionX
-	u.X = x
+func (_m *ReverseOrdinalUnion) SetX(x int64) {
+	_m.I_reverseOrdinalUnionTag = ReverseOrdinalUnionX
+	_m.X = x
 }
 
 func ReverseOrdinalUnionWithX(x int64) ReverseOrdinalUnion {
@@ -1869,31 +1911,34 @@ func ReverseOrdinalUnionWithX(x int64) ReverseOrdinalUnion {
 	return _u
 }
 
-type I_simpleUnionTag uint32
+type I_simpleUnionTag uint64
 
 const (
-	_ I_simpleUnionTag = iota
-	SimpleUnionI32
-	SimpleUnionI64
-	SimpleUnionS
-	SimpleUnionStr
+	SimpleUnionI32 = 1 // 0x00000001
+	SimpleUnionI64 = 2 // 0x00000002
+	SimpleUnionS   = 3 // 0x00000003
+	SimpleUnionStr = 4 // 0x00000004
 )
 
 type SimpleUnion struct {
-	I_simpleUnionTag `fidl:"u,24,8" fidl_size_v1:"24" fidl_alignment_v1:"8" fidl_size_v1_no_ee:"24" fidl_alignment_v1_no_ee:"8"`
+	I_simpleUnionTag `fidl:"x!,24,8" fidl_size_v1:"24" fidl_alignment_v1:"8" fidl_size_v1_no_ee:"24" fidl_alignment_v1_no_ee:"8"`
 	I32              int32       `fidl:"1"`
 	I64              int64       `fidl:"2"`
 	S                Int64Struct `fidl:"3"`
 	Str              string      `fidl:"4,"`
 }
 
-func (u *SimpleUnion) Which() I_simpleUnionTag {
-	return u.I_simpleUnionTag
+func (_m *SimpleUnion) Which() I_simpleUnionTag {
+	return _m.I_simpleUnionTag
 }
 
-func (u *SimpleUnion) SetI32(i32 int32) {
-	u.I_simpleUnionTag = SimpleUnionI32
-	u.I32 = i32
+func (_m *SimpleUnion) Ordinal() uint64 {
+	return uint64(_m.I_simpleUnionTag)
+}
+
+func (_m *SimpleUnion) SetI32(i32 int32) {
+	_m.I_simpleUnionTag = SimpleUnionI32
+	_m.I32 = i32
 }
 
 func SimpleUnionWithI32(i32 int32) SimpleUnion {
@@ -1902,9 +1947,9 @@ func SimpleUnionWithI32(i32 int32) SimpleUnion {
 	return _u
 }
 
-func (u *SimpleUnion) SetI64(i64 int64) {
-	u.I_simpleUnionTag = SimpleUnionI64
-	u.I64 = i64
+func (_m *SimpleUnion) SetI64(i64 int64) {
+	_m.I_simpleUnionTag = SimpleUnionI64
+	_m.I64 = i64
 }
 
 func SimpleUnionWithI64(i64 int64) SimpleUnion {
@@ -1913,9 +1958,9 @@ func SimpleUnionWithI64(i64 int64) SimpleUnion {
 	return _u
 }
 
-func (u *SimpleUnion) SetS(s Int64Struct) {
-	u.I_simpleUnionTag = SimpleUnionS
-	u.S = s
+func (_m *SimpleUnion) SetS(s Int64Struct) {
+	_m.I_simpleUnionTag = SimpleUnionS
+	_m.S = s
 }
 
 func SimpleUnionWithS(s Int64Struct) SimpleUnion {
@@ -1924,9 +1969,9 @@ func SimpleUnionWithS(s Int64Struct) SimpleUnion {
 	return _u
 }
 
-func (u *SimpleUnion) SetStr(str string) {
-	u.I_simpleUnionTag = SimpleUnionStr
-	u.Str = str
+func (_m *SimpleUnion) SetStr(str string) {
+	_m.I_simpleUnionTag = SimpleUnionStr
+	_m.Str = str
 }
 
 func SimpleUnionWithStr(str string) SimpleUnion {
@@ -2875,6 +2920,12 @@ func NewEthernetDeviceInterfaceRequest() (EthernetDeviceInterfaceRequest, *Ether
 
 type EthernetDeviceStub struct {
 	Impl EthernetDevice
+}
+
+func (s_ *EthernetDeviceStub) DispatchImpl(ordinal_ uint64, ctx_ _bindings.MarshalerContext, key_ _bindings.BindingKey, data_ []byte, handles_ []_zx.Handle) (_bindings.Message, bool, error) {
+	switch ordinal_ {
+	}
+	return nil, false, _bindings.ErrUnknownOrdinal
 }
 
 func (s_ *EthernetDeviceStub) DispatchImplWithCtx(ordinal_ uint64, ctx_ _bindings.MarshalerContext, data_ []byte, handles_ []_zx.Handle) (_bindings.Message, bool, error) {

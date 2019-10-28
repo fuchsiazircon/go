@@ -46,6 +46,9 @@ const (
 // If the message expects a reply, the Binding will also encode the reply and
 // send it back over the Channel.
 type Binding struct {
+	// key is the binding key associated with this binding.
+	key BindingKey
+
 	// Stub is a wrapper around an implementation of a FIDL interface which
 	// knows how to dispatch to a method by ordinal.
 	Stub Stub
@@ -172,7 +175,7 @@ func (b *Binding) dispatch() (shouldWait bool, err error) {
 	}
 
 	ctx := reqHeader.NewCtx()
-	p, shouldRespond, err := b.Stub.DispatchImplWithCtx(reqHeader.Ordinal, ctx, msg[hnb:], handles)
+	p, shouldRespond, err := b.Stub.DispatchImpl(reqHeader.Ordinal, ctx, b.key, msg[hnb:], handles)
 	if err != nil {
 		return false, err
 	}
@@ -250,14 +253,15 @@ type BindingSet struct {
 func (b *BindingSet) Add(s Stub, c zx.Channel, onError func(error)) (BindingKey, error) {
 	b.mu.Lock()
 	defer b.mu.Unlock()
+	key := b.nextKey
 	binding := &Binding{
+		key:     key,
 		Stub:    s,
 		Channel: c,
 	}
 	if b.bindings == nil {
 		b.bindings = make(map[BindingKey]*Binding)
 	}
-	key := b.nextKey
 	err := binding.Init(func(err error) {
 		if b.Remove(key) && onError != nil {
 			onError(err)
