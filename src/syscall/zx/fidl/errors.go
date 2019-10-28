@@ -58,6 +58,7 @@ const (
 	ErrUnexpectedNumHandles
 	ErrStringNotUTF8
 	ErrUnknownMagic
+	ErrNoMarshalerCtx
 )
 
 var errorCodeNames = []string{
@@ -87,6 +88,7 @@ var errorCodeNames = []string{
 	ErrUnexpectedNumHandles: "ErrUnexpectedNumHandles",
 	ErrStringNotUTF8:        "ErrStringNotUTF8",
 	ErrUnknownMagic:         "ErrUnknownMagic",
+	ErrNoMarshalerCtx:       "ErrNoMarshalerCtx",
 }
 
 func (c ErrorCode) String() string {
@@ -149,6 +151,8 @@ func (e ErrorCode) Error() string {
 		return "string is not valid UTF8"
 	case ErrUnknownMagic:
 		return "header magic number is not supported"
+	case ErrNoMarshalerCtx:
+		return "no marshaler context in handler context's key-value map"
 	default:
 		return e.String()
 	}

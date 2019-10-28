@@ -552,6 +552,104 @@ func (p *ControlInterface) GetSockOpt(level int16, optname int16) (int16, []uint
 // *Warning:* This protocol is not yet ready for direct use by clients. Instead, clients should
 // use the BSD sockets API to interact with sockets. We plan to change this protocol substantially
 // and clients that couple directly to this protocol will make those changes more difficult.
+type ControlWithCtx interface {
+	// Create another connection to the same remote object.
+	//
+	// `flags` may be any of:
+	//
+	// - `OPEN_RIGHT_*`
+	// - `OPEN_FLAG_APPEND`
+	// - `OPEN_FLAG_NO_REMOTE`
+	// - `OPEN_FLAG_DESCRIBE`
+	// - `CLONE_FLAG_SAME_RIGHTS`
+	//
+	// All other flags are ignored.
+	//
+	// The `OPEN_RIGHT_*` bits in `flags` request corresponding rights over the resulting
+	// cloned object.
+	// The cloned object must have rights less than or equal to the original object.
+	// Alternatively, pass `CLONE_FLAG_SAME_RIGHTS` to inherit the rights on the source connection.
+	// It is invalid to pass any of the `OPEN_RIGHT_*` flags together with
+	// `CLONE_FLAG_SAME_RIGHTS`.
+	Clone(ctx_ _bindings.Context, flags uint32, object fuchsiaio.NodeInterfaceRequest) error
+	// Terminates connection with object.
+	//
+	// This method does not require any rights.
+	Close(ctx_ _bindings.Context) (int32, error)
+	// Returns extra information about the type of the object.
+	// If the `Describe` operation fails, the connection is closed.
+	//
+	// This method does not require any rights.
+	Describe(ctx_ _bindings.Context) (fuchsiaio.NodeInfo, error)
+	// An event produced eagerly by a FIDL server if requested by `OPEN_FLAG_DESCRIBE`.
+	//
+	// Indicates the success or failure of the open operation, and optionally describes the
+	// object. If the status is `ZX_OK`, `info` contains descriptive information about the object
+	// (the same as would be returned by `Describe`).
+	// Synchronizes updates to the node to the underlying media, if it exists.
+	//
+	// This method does not require any rights.
+	Sync(ctx_ _bindings.Context) (int32, error)
+	// Acquires information about the node.
+	//
+	// This method does not require any rights.
+	GetAttr(ctx_ _bindings.Context) (int32, fuchsiaio.NodeAttributes, error)
+	// Updates information about the node.
+	// `flags` may be any of `NODE_ATTRIBUTE_FLAG_*`.
+	//
+	// This method requires following rights: `OPEN_RIGHT_WRITABLE`.
+	SetAttr(ctx_ _bindings.Context, flags uint32, attributes fuchsiaio.NodeAttributes) (int32, error)
+	// Acquires the `Directory.Open` rights and flags used to access this file.
+	//
+	// This method does not require any rights.
+	// This method has the same functionality as GetFlags for File and is
+	// meant as an in-progress replacement.
+	NodeGetFlags(ctx_ _bindings.Context) (int32, uint32, error)
+	// Changes the `Directory.Open` flags used to access the file.
+	// Supported flags which can be turned on / off:
+	// - `OPEN_FLAG_APPEND`
+	//
+	// This method does not require any rights.
+	// This method has the same functionality as SetFlags for File and is
+	// meant as an in-progress replacement.
+	NodeSetFlags(ctx_ _bindings.Context, flags uint32) (int32, error)
+	// Sets the local address used for the socket.
+	Bind(ctx_ _bindings.Context, addr []uint8) (int16, error)
+	// Initiates a connection to a remote address.
+	Connect(ctx_ _bindings.Context, addr []uint8) (int16, error)
+	// Begins listening for new incoming connections. At most `backlog` connections will be
+	// buffered.
+	Listen(ctx_ _bindings.Context, backlog int16) (int16, error)
+	// Accepts a buffered incoming connection.
+	Accept(ctx_ _bindings.Context, flags int16) (int16, ControlInterface, error)
+	// Retrieves the local socket address.
+	GetSockName(ctx_ _bindings.Context) (int16, []uint8, error)
+	// Retrieves the remote socket address.
+	GetPeerName(ctx_ _bindings.Context) (int16, []uint8, error)
+	// Sets the value of a socket option.
+	SetSockOpt(ctx_ _bindings.Context, level int16, optname int16, optval []uint8) (int16, error)
+	// Retrieves the value of a socket option.
+	GetSockOpt(ctx_ _bindings.Context, level int16, optname int16) (int16, []uint8, error)
+}
+
+type ControlWithCtxTransitionalBase struct{}
+
+func (_ *ControlWithCtxTransitionalBase) NodeGetFlags(ctx_ _bindings.Context) (int32, uint32, error) {
+	panic("Not Implemented")
+}
+func (_ *ControlWithCtxTransitionalBase) NodeSetFlags(ctx_ _bindings.Context, flags uint32) (int32, error) {
+	panic("Not Implemented")
+}
+
+// The control plane for a network socket.
+//
+// Once a socket has been retrieved from a `Provider`, this interface is then used to further
+// configure and use the socket. This interface is essentially POSIX. Its implementation must
+// support Linux-specific arguments to {Get,Set}SockOpt.
+//
+// *Warning:* This protocol is not yet ready for direct use by clients. Instead, clients should
+// use the BSD sockets API to interact with sockets. We plan to change this protocol substantially
+// and clients that couple directly to this protocol will make those changes more difficult.
 type Control interface {
 	// Create another connection to the same remote object.
 	//
@@ -650,6 +748,164 @@ func NewControlInterfaceRequest() (ControlInterfaceRequest, *ControlInterface, e
 
 type ControlStub struct {
 	Impl Control
+}
+
+func (s_ *ControlStub) DispatchImpl(ctx_ _bindings.Context, ordinal_ uint64, data_ []byte, handles_ []_zx.Handle) (_bindings.Message, bool, error) {
+	switch ordinal_ {
+	case ControlCloneOrdinal:
+		fallthrough
+	case ControlCloneGenOrdinal:
+		in_ := controlCloneRequest{}
+		if _, _, err_ := _bindings.UnmarshalWithContext(ctx_.GetMarshalerContext(), data_, handles_, &in_); err_ != nil {
+			return nil, false, err_
+		}
+		err_ := s_.Impl.Clone(in_.Flags, in_.Object)
+		return nil, false, err_
+	case ControlCloseOrdinal:
+		fallthrough
+	case ControlCloseGenOrdinal:
+		s, err_ := s_.Impl.Close()
+		out_ := controlCloseResponse{}
+		out_.S = s
+		return &out_, true, err_
+	case ControlDescribeOrdinal:
+		fallthrough
+	case ControlDescribeGenOrdinal:
+		info, err_ := s_.Impl.Describe()
+		out_ := controlDescribeResponse{}
+		out_.Info = info
+		return &out_, true, err_
+	case ControlSyncOrdinal:
+		fallthrough
+	case ControlSyncGenOrdinal:
+		s, err_ := s_.Impl.Sync()
+		out_ := controlSyncResponse{}
+		out_.S = s
+		return &out_, true, err_
+	case ControlGetAttrOrdinal:
+		fallthrough
+	case ControlGetAttrGenOrdinal:
+		s, attributes, err_ := s_.Impl.GetAttr()
+		out_ := controlGetAttrResponse{}
+		out_.S = s
+		out_.Attributes = attributes
+		return &out_, true, err_
+	case ControlSetAttrOrdinal:
+		fallthrough
+	case ControlSetAttrGenOrdinal:
+		in_ := controlSetAttrRequest{}
+		if _, _, err_ := _bindings.UnmarshalWithContext(ctx_.GetMarshalerContext(), data_, handles_, &in_); err_ != nil {
+			return nil, false, err_
+		}
+		s, err_ := s_.Impl.SetAttr(in_.Flags, in_.Attributes)
+		out_ := controlSetAttrResponse{}
+		out_.S = s
+		return &out_, true, err_
+	case ControlNodeGetFlagsOrdinal:
+		fallthrough
+	case ControlNodeGetFlagsGenOrdinal:
+		s, flags, err_ := s_.Impl.NodeGetFlags()
+		out_ := controlNodeGetFlagsResponse{}
+		out_.S = s
+		out_.Flags = flags
+		return &out_, true, err_
+	case ControlNodeSetFlagsOrdinal:
+		fallthrough
+	case ControlNodeSetFlagsGenOrdinal:
+		in_ := controlNodeSetFlagsRequest{}
+		if _, _, err_ := _bindings.UnmarshalWithContext(ctx_.GetMarshalerContext(), data_, handles_, &in_); err_ != nil {
+			return nil, false, err_
+		}
+		s, err_ := s_.Impl.NodeSetFlags(in_.Flags)
+		out_ := controlNodeSetFlagsResponse{}
+		out_.S = s
+		return &out_, true, err_
+	case ControlBindOrdinal:
+		fallthrough
+	case ControlBindGenOrdinal:
+		in_ := controlBindRequest{}
+		if _, _, err_ := _bindings.UnmarshalWithContext(ctx_.GetMarshalerContext(), data_, handles_, &in_); err_ != nil {
+			return nil, false, err_
+		}
+		code, err_ := s_.Impl.Bind(in_.Addr)
+		out_ := controlBindResponse{}
+		out_.Code = code
+		return &out_, true, err_
+	case ControlConnectOrdinal:
+		fallthrough
+	case ControlConnectGenOrdinal:
+		in_ := controlConnectRequest{}
+		if _, _, err_ := _bindings.UnmarshalWithContext(ctx_.GetMarshalerContext(), data_, handles_, &in_); err_ != nil {
+			return nil, false, err_
+		}
+		code, err_ := s_.Impl.Connect(in_.Addr)
+		out_ := controlConnectResponse{}
+		out_.Code = code
+		return &out_, true, err_
+	case ControlListenOrdinal:
+		fallthrough
+	case ControlListenGenOrdinal:
+		in_ := controlListenRequest{}
+		if _, _, err_ := _bindings.UnmarshalWithContext(ctx_.GetMarshalerContext(), data_, handles_, &in_); err_ != nil {
+			return nil, false, err_
+		}
+		code, err_ := s_.Impl.Listen(in_.Backlog)
+		out_ := controlListenResponse{}
+		out_.Code = code
+		return &out_, true, err_
+	case ControlAcceptOrdinal:
+		fallthrough
+	case ControlAcceptGenOrdinal:
+		in_ := controlAcceptRequest{}
+		if _, _, err_ := _bindings.UnmarshalWithContext(ctx_.GetMarshalerContext(), data_, handles_, &in_); err_ != nil {
+			return nil, false, err_
+		}
+		code, s, err_ := s_.Impl.Accept(in_.Flags)
+		out_ := controlAcceptResponse{}
+		out_.Code = code
+		out_.S = s
+		return &out_, true, err_
+	case ControlGetSockNameOrdinal:
+		fallthrough
+	case ControlGetSockNameGenOrdinal:
+		code, addr, err_ := s_.Impl.GetSockName()
+		out_ := controlGetSockNameResponse{}
+		out_.Code = code
+		out_.Addr = addr
+		return &out_, true, err_
+	case ControlGetPeerNameOrdinal:
+		fallthrough
+	case ControlGetPeerNameGenOrdinal:
+		code, addr, err_ := s_.Impl.GetPeerName()
+		out_ := controlGetPeerNameResponse{}
+		out_.Code = code
+		out_.Addr = addr
+		return &out_, true, err_
+	case ControlSetSockOptOrdinal:
+		fallthrough
+	case ControlSetSockOptGenOrdinal:
+		in_ := controlSetSockOptRequest{}
+		if _, _, err_ := _bindings.UnmarshalWithContext(ctx_.GetMarshalerContext(), data_, handles_, &in_); err_ != nil {
+			return nil, false, err_
+		}
+		code, err_ := s_.Impl.SetSockOpt(in_.Level, in_.Optname, in_.Optval)
+		out_ := controlSetSockOptResponse{}
+		out_.Code = code
+		return &out_, true, err_
+	case ControlGetSockOptOrdinal:
+		fallthrough
+	case ControlGetSockOptGenOrdinal:
+		in_ := controlGetSockOptRequest{}
+		if _, _, err_ := _bindings.UnmarshalWithContext(ctx_.GetMarshalerContext(), data_, handles_, &in_); err_ != nil {
+			return nil, false, err_
+		}
+		code, optval, err_ := s_.Impl.GetSockOpt(in_.Level, in_.Optname)
+		out_ := controlGetSockOptResponse{}
+		out_.Code = code
+		out_.Optval = optval
+		return &out_, true, err_
+	}
+	return nil, false, _bindings.ErrUnknownOrdinal
 }
 
 func (s_ *ControlStub) DispatchImplWithCtx(ordinal_ uint64, ctx_ _bindings.MarshalerContext, data_ []byte, handles_ []_zx.Handle) (_bindings.Message, bool, error) {
@@ -878,6 +1134,14 @@ func (p *ProviderInterface) Socket(domain int16, type_ int16, protocol int16) (i
 }
 
 // Provider implements the POSIX sockets API.
+type ProviderWithCtx interface {
+	// Requests a socket with the specified parameters. Values for `code` are defined in errno.h.
+	Socket(ctx_ _bindings.Context, domain int16, type_ int16, protocol int16) (int16, ControlInterface, error)
+}
+
+type ProviderWithCtxTransitionalBase struct{}
+
+// Provider implements the POSIX sockets API.
 type Provider interface {
 	// Requests a socket with the specified parameters. Values for `code` are defined in errno.h.
 	Socket(domain int16, type_ int16, protocol int16) (int16, ControlInterface, error)
@@ -904,6 +1168,24 @@ const ProviderName = "fuchsia.posix.socket.Provider"
 
 type ProviderStub struct {
 	Impl Provider
+}
+
+func (s_ *ProviderStub) DispatchImpl(ctx_ _bindings.Context, ordinal_ uint64, data_ []byte, handles_ []_zx.Handle) (_bindings.Message, bool, error) {
+	switch ordinal_ {
+	case ProviderSocketOrdinal:
+		fallthrough
+	case ProviderSocketGenOrdinal:
+		in_ := providerSocketRequest{}
+		if _, _, err_ := _bindings.UnmarshalWithContext(ctx_.GetMarshalerContext(), data_, handles_, &in_); err_ != nil {
+			return nil, false, err_
+		}
+		code, s, err_ := s_.Impl.Socket(in_.Domain, in_.Type, in_.Protocol)
+		out_ := providerSocketResponse{}
+		out_.Code = code
+		out_.S = s
+		return &out_, true, err_
+	}
+	return nil, false, _bindings.ErrUnknownOrdinal
 }
 
 func (s_ *ProviderStub) DispatchImplWithCtx(ordinal_ uint64, ctx_ _bindings.MarshalerContext, data_ []byte, handles_ []_zx.Handle) (_bindings.Message, bool, error) {
