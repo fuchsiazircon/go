@@ -12,8 +12,6 @@ import (
 	"syscall/zx"
 )
 
-const TransactionHeaderFlag_UnionFromXunionBytes = 1 << 0
-
 const FidlWireFormatMagicNumberInitial = 1
 
 // messageBytesPool is a pool of buffers that can fit the data part of any
@@ -41,8 +39,16 @@ type MessageHeader struct {
 	Ordinal uint64   `fidl:"8" fidl_offset_v1:"8"`
 }
 
-func (msg MessageHeader) IsSupportedVersion() bool {
+func (msg *MessageHeader) IsSupportedVersion() bool {
 	return msg.Magic == FidlWireFormatMagicNumberInitial
+}
+
+func (msg *MessageHeader) HasUnionFromXunionBytes() bool {
+	return msg.Flags[0] & 0x01 != 0
+}
+
+func (msg *MessageHeader) SetUnionFromXunionBytes() {
+	msg.Flags[0] |= 0x01
 }
 
 var mMessageHeader = MustCreateMarshaler(MessageHeader{})
@@ -83,18 +89,9 @@ func UnmarshalHeaderThenMessage(data []byte, handles []zx.Handle, header *Messag
 		return nil
 	}
 	ctx := newCtx()
-	ctx.DecodeUnionsFromXUnionBytes = shouldDecodeUnionsFromXUnionBytes(header)
+	ctx.DecodeUnionsFromXUnionBytes = header.HasUnionFromXunionBytes()
 	if _, _, err := UnmarshalWithContext(ctx, data[hnb:], handles, body); err != nil {
 		return err
 	}
 	return nil
-}
-
-func shouldDecodeUnionsFromXUnionBytes(header *MessageHeader) bool {
-	return headerHasFlag(header, TransactionHeaderFlag_UnionFromXunionBytes)
-}
-
-func headerHasFlag(header *MessageHeader, flag int) bool {
-	headerFlags := int(header.Flags[2])<<16 + int(header.Flags[1])<<8 + int(header.Flags[0])
-	return (headerFlags & flag) != 0
 }
