@@ -1646,7 +1646,7 @@ func TestAllEncodeSuccessCases(t *testing.T) {
 		v3 := conformance.UnionSize8Alignment4{}
 		var v4 uint32 = 4
 		v3.SetVariant(v4)
-		v1.Union = v3
+		v1.Value = v3
 		var v5 uint32 = 20
 		v1.After = v5
 
@@ -1671,7 +1671,7 @@ func TestAllEncodeSuccessCases(t *testing.T) {
 		v3 := conformance.UnionSize8Alignment4{}
 		var v4 uint32 = 4
 		v3.SetVariant(v4)
-		v1.Union = v3
+		v1.Value = v3
 		var v5 uint32 = 20
 		v1.After = v5
 
@@ -1706,7 +1706,7 @@ func TestAllEncodeSuccessCases(t *testing.T) {
 		var v9 uint8 = 6
 		v10 := [6]uint8{v4, v5, v6, v7, v8, v9}
 		v3.SetVariant(v10)
-		v1.Union = v3
+		v1.Value = v3
 		var v11 uint32 = 20
 		v1.After = v11
 
@@ -1738,7 +1738,7 @@ func TestAllEncodeSuccessCases(t *testing.T) {
 		var v9 uint8 = 6
 		v10 := [6]uint8{v4, v5, v6, v7, v8, v9}
 		v3.SetVariant(v10)
-		v1.Union = v3
+		v1.Value = v3
 		var v11 uint32 = 20
 		v1.After = v11
 
@@ -1771,7 +1771,7 @@ func TestAllEncodeSuccessCases(t *testing.T) {
 		var v6 uint64 = 2
 		v4.F2 = v6
 		v3.SetVariant(v4)
-		v1.Union = v3
+		v1.Value = v3
 		var v7 uint32 = 20
 		v1.After = v7
 
@@ -1803,7 +1803,7 @@ func TestAllEncodeSuccessCases(t *testing.T) {
 		var v6 uint64 = 2
 		v4.F2 = v6
 		v3.SetVariant(v4)
-		v1.Union = v3
+		v1.Value = v3
 		var v7 uint32 = 20
 		v1.After = v7
 
@@ -1865,7 +1865,7 @@ func TestAllEncodeSuccessCases(t *testing.T) {
 		var v35 uint8 = 32
 		v36 := [32]uint8{v4, v5, v6, v7, v8, v9, v10, v11, v12, v13, v14, v15, v16, v17, v18, v19, v20, v21, v22, v23, v24, v25, v26, v27, v28, v29, v30, v31, v32, v33, v34, v35}
 		v3.SetVariant(v36)
-		v1.Union = v3
+		v1.Value = v3
 		var v37 uint32 = 20
 		v1.After = v37
 
@@ -1926,7 +1926,7 @@ func TestAllEncodeSuccessCases(t *testing.T) {
 		var v35 uint8 = 32
 		v36 := [32]uint8{v4, v5, v6, v7, v8, v9, v10, v11, v12, v13, v14, v15, v16, v17, v18, v19, v20, v21, v22, v23, v24, v25, v26, v27, v28, v29, v30, v31, v32, v33, v34, v35}
 		v3.SetVariant(v36)
-		v1.Union = v3
+		v1.Value = v3
 		var v37 uint32 = 20
 		v1.After = v37
 
@@ -3582,7 +3582,7 @@ func TestAllDecodeSuccessCases(t *testing.T) {
 		v3 := conformance.UnionSize8Alignment4{}
 		var v4 uint32 = 4
 		v3.SetVariant(v4)
-		v1.Union = v3
+		v1.Value = v3
 		var v5 uint32 = 20
 		v1.After = v5
 
@@ -3607,7 +3607,7 @@ func TestAllDecodeSuccessCases(t *testing.T) {
 		v3 := conformance.UnionSize8Alignment4{}
 		var v4 uint32 = 4
 		v3.SetVariant(v4)
-		v1.Union = v3
+		v1.Value = v3
 		var v5 uint32 = 20
 		v1.After = v5
 
@@ -3642,7 +3642,7 @@ func TestAllDecodeSuccessCases(t *testing.T) {
 		var v9 uint8 = 6
 		v10 := [6]uint8{v4, v5, v6, v7, v8, v9}
 		v3.SetVariant(v10)
-		v1.Union = v3
+		v1.Value = v3
 		var v11 uint32 = 20
 		v1.After = v11
 
@@ -3674,7 +3674,7 @@ func TestAllDecodeSuccessCases(t *testing.T) {
 		var v9 uint8 = 6
 		v10 := [6]uint8{v4, v5, v6, v7, v8, v9}
 		v3.SetVariant(v10)
-		v1.Union = v3
+		v1.Value = v3
 		var v11 uint32 = 20
 		v1.After = v11
 
@@ -3707,7 +3707,7 @@ func TestAllDecodeSuccessCases(t *testing.T) {
 		var v6 uint64 = 2
 		v4.F2 = v6
 		v3.SetVariant(v4)
-		v1.Union = v3
+		v1.Value = v3
 		var v7 uint32 = 20
 		v1.After = v7
 
@@ -3739,7 +3739,7 @@ func TestAllDecodeSuccessCases(t *testing.T) {
 		var v6 uint64 = 2
 		v4.F2 = v6
 		v3.SetVariant(v4)
-		v1.Union = v3
+		v1.Value = v3
 		var v7 uint32 = 20
 		v1.After = v7
 
@@ -3801,7 +3801,7 @@ func TestAllDecodeSuccessCases(t *testing.T) {
 		var v35 uint8 = 32
 		v36 := [32]uint8{v4, v5, v6, v7, v8, v9, v10, v11, v12, v13, v14, v15, v16, v17, v18, v19, v20, v21, v22, v23, v24, v25, v26, v27, v28, v29, v30, v31, v32, v33, v34, v35}
 		v3.SetVariant(v36)
-		v1.Union = v3
+		v1.Value = v3
 		var v37 uint32 = 20
 		v1.After = v37
 
@@ -3862,7 +3862,7 @@ func TestAllDecodeSuccessCases(t *testing.T) {
 		var v35 uint8 = 32
 		v36 := [32]uint8{v4, v5, v6, v7, v8, v9, v10, v11, v12, v13, v14, v15, v16, v17, v18, v19, v20, v21, v22, v23, v24, v25, v26, v27, v28, v29, v30, v31, v32, v33, v34, v35}
 		v3.SetVariant(v36)
-		v1.Union = v3
+		v1.Value = v3
 		var v37 uint32 = 20
 		v1.After = v37
 

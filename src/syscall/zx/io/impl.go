@@ -398,14 +398,14 @@ const (
 // Refer to `Node.Describe()` and `Node.OnOpen()` for usage.
 type NodeInfo struct {
 	I_nodeInfoTag `fidl:"u,32,8" fidl_size_v1:"24" fidl_alignment_v1:"8" fidl_size_v1_no_ee:"24" fidl_alignment_v1_no_ee:"8"`
-	Service       Service         `fidl:"1116800047"`
-	File          FileObject      `fidl:"525060263"`
-	Directory     DirectoryObject `fidl:"1775777620"`
-	Pipe          Pipe            `fidl:"1930052674"`
-	Vmofile       Vmofile         `fidl:"1455689042"`
-	Device        Device          `fidl:"75663405"`
-	Tty           Tty             `fidl:"1991666602"`
-	Socket        Socket          `fidl:"1568464479"`
+	Service       Service         `fidl:"1"`
+	File          FileObject      `fidl:"2"`
+	Directory     DirectoryObject `fidl:"3"`
+	Pipe          Pipe            `fidl:"4"`
+	Vmofile       Vmofile         `fidl:"5"`
+	Device        Device          `fidl:"6"`
+	Tty           Tty             `fidl:"7"`
+	Socket        Socket          `fidl:"8"`
 }
 
 func (u *NodeInfo) Which() I_nodeInfoTag {
@@ -556,7 +556,7 @@ func (msg *nodeDescribeResponse) Marshaler() _bindings.Marshaler {
 }
 
 type nodeOnOpenResponse struct {
-	_    struct{}  `fidl:"s,16,0" fidl_size_v1:"16" fidl_alignment_v1:"0" fidl_size_v1_no_ee:"16" fidl_alignment_v1_no_ee:"0"`
+	_    struct{}  `fidl:"s,16,0" fidl_size_v1:"32" fidl_alignment_v1:"0" fidl_size_v1_no_ee:"32" fidl_alignment_v1_no_ee:"0"`
 	S    int32     `fidl:"0" fidl_offset_v1:"16" fidl_offset_v1_no_ee:"16"`
 	Info *NodeInfo `fidl:"8" fidl_offset_v1:"24" fidl_offset_v1_no_ee:"24"`
 }
@@ -1025,7 +1025,7 @@ func (msg *fileDescribeResponse) Marshaler() _bindings.Marshaler {
 }
 
 type fileOnOpenResponse struct {
-	_    struct{}  `fidl:"s,16,0" fidl_size_v1:"16" fidl_alignment_v1:"0" fidl_size_v1_no_ee:"16" fidl_alignment_v1_no_ee:"0"`
+	_    struct{}  `fidl:"s,16,0" fidl_size_v1:"32" fidl_alignment_v1:"0" fidl_size_v1_no_ee:"32" fidl_alignment_v1_no_ee:"0"`
 	S    int32     `fidl:"0" fidl_offset_v1:"16" fidl_offset_v1_no_ee:"16"`
 	Info *NodeInfo `fidl:"8" fidl_offset_v1:"24" fidl_offset_v1_no_ee:"24"`
 }
@@ -2039,7 +2039,7 @@ func (msg *directoryDescribeResponse) Marshaler() _bindings.Marshaler {
 }
 
 type directoryOnOpenResponse struct {
-	_    struct{}  `fidl:"s,16,0" fidl_size_v1:"16" fidl_alignment_v1:"0" fidl_size_v1_no_ee:"16" fidl_alignment_v1_no_ee:"0"`
+	_    struct{}  `fidl:"s,16,0" fidl_size_v1:"32" fidl_alignment_v1:"0" fidl_size_v1_no_ee:"32" fidl_alignment_v1_no_ee:"0"`
 	S    int32     `fidl:"0" fidl_offset_v1:"16" fidl_offset_v1_no_ee:"16"`
 	Info *NodeInfo `fidl:"8" fidl_offset_v1:"24" fidl_offset_v1_no_ee:"24"`
 }
@@ -3066,7 +3066,7 @@ func (msg *directoryAdminDescribeResponse) Marshaler() _bindings.Marshaler {
 }
 
 type directoryAdminOnOpenResponse struct {
-	_    struct{}  `fidl:"s,16,0" fidl_size_v1:"16" fidl_alignment_v1:"0" fidl_size_v1_no_ee:"16" fidl_alignment_v1_no_ee:"0"`
+	_    struct{}  `fidl:"s,16,0" fidl_size_v1:"32" fidl_alignment_v1:"0" fidl_size_v1_no_ee:"32" fidl_alignment_v1_no_ee:"0"`
 	S    int32     `fidl:"0" fidl_offset_v1:"16" fidl_offset_v1_no_ee:"16"`
 	Info *NodeInfo `fidl:"8" fidl_offset_v1:"24" fidl_offset_v1_no_ee:"24"`
 }
