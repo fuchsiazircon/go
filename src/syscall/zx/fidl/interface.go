@@ -139,6 +139,9 @@ func (p *ChannelProxy) Send(ordinal uint64, req Message) error {
 		Ordinal: ordinal,
 		Magic:   FidlWireFormatMagicNumberInitial,
 	}
+	if newCtx().EncodeUnionsAsXUnionBytes {
+		header.SetUnionFromXunionBytes()
+	}
 	nb, nh, err := MarshalHeaderThenMessage(&header, req, respb[:], resph[:])
 	if err != nil {
 		return err
@@ -206,6 +209,9 @@ func (p *ChannelProxy) Call(ordinal uint64, req Message, resp Message, gen_ordin
 	header := MessageHeader{
 		Ordinal: ordinal,
 		Magic:   FidlWireFormatMagicNumberInitial,
+	}
+	if newCtx().EncodeUnionsAsXUnionBytes {
+		header.SetUnionFromXunionBytes()
 	}
 	nb, nh, err := MarshalHeaderThenMessage(&header, req, respb[:], resph[:])
 	if err != nil {
