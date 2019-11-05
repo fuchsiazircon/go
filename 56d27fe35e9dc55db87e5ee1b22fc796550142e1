@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "ba8078b0_a19b7abf",
+        "filename": "src/syscall/zx/fidl/ctx_old.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 5,
+      "author": {
+        "id": 23851
+      },
+      "writtenOn": "2019-11-05T22:42:52Z",
+      "side": 1,
+      "message": "neato!",
+      "revId": "56d27fe35e9dc55db87e5ee1b22fc796550142e1",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    }
+  ]
+}
