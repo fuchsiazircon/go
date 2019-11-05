@@ -877,13 +877,8 @@ func TestFailuresUnmarshalNoHandles(t *testing.T) {
 func TestMarshalUnionToXUnionUsingHeaderFlag(t *testing.T) {
 	const expectedUnionTag = XUnion1AsUnionD
 	const expectedFieldValue = 1.2
-	inHeader := MessageHeader{
-		Flags: [3]byte{
-			1, // decode unions from xunion bytes flag
-			0,
-			0,
-		},
-	}
+	var inHeader MessageHeader
+	inHeader.SetUnionFromXunionBytes()
 	var respb [zx.ChannelMaxMessageBytes]byte
 	var resph [zx.ChannelMaxMessageHandles]zx.Handle
 	input := XUnion1Struct{Xu: XUnion1WithD(expectedFieldValue)}
