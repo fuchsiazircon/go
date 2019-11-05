@@ -556,7 +556,7 @@ func (msg *nodeDescribeResponse) Marshaler() _bindings.Marshaler {
 }
 
 type nodeOnOpenResponse struct {
-	_    struct{}  `fidl:"s,16,0" fidl_size_v1:"16" fidl_alignment_v1:"0" fidl_size_v1_no_ee:"16" fidl_alignment_v1_no_ee:"0"`
+	_    struct{}  `fidl:"s,16,0" fidl_size_v1:"32" fidl_alignment_v1:"0" fidl_size_v1_no_ee:"32" fidl_alignment_v1_no_ee:"0"`
 	S    int32     `fidl:"0" fidl_offset_v1:"16" fidl_offset_v1_no_ee:"16"`
 	Info *NodeInfo `fidl:"8" fidl_offset_v1:"24" fidl_offset_v1_no_ee:"24"`
 }
@@ -1025,7 +1025,7 @@ func (msg *fileDescribeResponse) Marshaler() _bindings.Marshaler {
 }
 
 type fileOnOpenResponse struct {
-	_    struct{}  `fidl:"s,16,0" fidl_size_v1:"16" fidl_alignment_v1:"0" fidl_size_v1_no_ee:"16" fidl_alignment_v1_no_ee:"0"`
+	_    struct{}  `fidl:"s,16,0" fidl_size_v1:"32" fidl_alignment_v1:"0" fidl_size_v1_no_ee:"32" fidl_alignment_v1_no_ee:"0"`
 	S    int32     `fidl:"0" fidl_offset_v1:"16" fidl_offset_v1_no_ee:"16"`
 	Info *NodeInfo `fidl:"8" fidl_offset_v1:"24" fidl_offset_v1_no_ee:"24"`
 }
@@ -2039,7 +2039,7 @@ func (msg *directoryDescribeResponse) Marshaler() _bindings.Marshaler {
 }
 
 type directoryOnOpenResponse struct {
-	_    struct{}  `fidl:"s,16,0" fidl_size_v1:"16" fidl_alignment_v1:"0" fidl_size_v1_no_ee:"16" fidl_alignment_v1_no_ee:"0"`
+	_    struct{}  `fidl:"s,16,0" fidl_size_v1:"32" fidl_alignment_v1:"0" fidl_size_v1_no_ee:"32" fidl_alignment_v1_no_ee:"0"`
 	S    int32     `fidl:"0" fidl_offset_v1:"16" fidl_offset_v1_no_ee:"16"`
 	Info *NodeInfo `fidl:"8" fidl_offset_v1:"24" fidl_offset_v1_no_ee:"24"`
 }
@@ -3066,7 +3066,7 @@ func (msg *directoryAdminDescribeResponse) Marshaler() _bindings.Marshaler {
 }
 
 type directoryAdminOnOpenResponse struct {
-	_    struct{}  `fidl:"s,16,0" fidl_size_v1:"16" fidl_alignment_v1:"0" fidl_size_v1_no_ee:"16" fidl_alignment_v1_no_ee:"0"`
+	_    struct{}  `fidl:"s,16,0" fidl_size_v1:"32" fidl_alignment_v1:"0" fidl_size_v1_no_ee:"32" fidl_alignment_v1_no_ee:"0"`
 	S    int32     `fidl:"0" fidl_offset_v1:"16" fidl_offset_v1_no_ee:"16"`
 	Info *NodeInfo `fidl:"8" fidl_offset_v1:"24" fidl_offset_v1_no_ee:"24"`
 }

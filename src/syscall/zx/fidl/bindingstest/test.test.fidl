@@ -117,9 +117,9 @@ struct EmptyStruct {
 };
 
 union Union1 {
-    array<int8>:3 a;
-    TestSimple b;
-    float32 d;
+    1: array<int8>:3 a;
+    2: TestSimple b;
+    3: float32 d;
 };
 
 struct TestUnion1 {
@@ -133,9 +133,9 @@ struct TestUnion2 {
 };
 
 xunion XUnion1 {
-    array<int8>:3 a;
-    TestSimple b;
-    float32 d;
+    1: array<int8>:3 a;
+    2: TestSimple b;
+    3: float32 d;
 };
 
 struct XUnion1Struct {
@@ -143,9 +143,9 @@ struct XUnion1Struct {
 };
 
 union XUnion1AsUnion {
-    array<int8>:3 a;
-    TestSimple b;
-    float32 d;
+    1: array<int8>:3 a;
+    2: TestSimple b;
+    3: float32 d;
 };
 
 struct XUnion1AsUnionStruct {
@@ -153,8 +153,8 @@ struct XUnion1AsUnionStruct {
 };
 
 union UnionInsideUnion {
-    float32 a;
-    XUnion1AsUnion b;
+    1: float32 a;
+    2: XUnion1AsUnion b;
 };
 
 struct UnionInsideUnionStruct {
@@ -162,8 +162,8 @@ struct UnionInsideUnionStruct {
 };
 
 xunion XUnionInsideXUnion {
-    float32 a;
-    XUnion1 b;
+    1: float32 a;
+    2: XUnion1 b;
 };
 
 struct XUnionInsideXUnionStruct {
@@ -271,10 +271,10 @@ struct TestWithTableAndInt {
 };
 
 union SimpleUnion {
-    int32 i32;
-    int64 i64;
-    Int64Struct s;
-    string str;
+    1: int32 i32;
+    2: int64 i64;
+    3: Int64Struct s;
+    4: string str;
 };
 
 struct Int64Struct {
@@ -304,8 +304,8 @@ struct InterfaceConfig {
 };
 
 union IpAddressConfig {
-    array<uint32>:6 padding_size_24_align_4;
-    bool dhcp;
+    1: array<uint32>:6 padding_size_24_align_4;
+    2: bool dhcp;
 };
 
 struct TestAddEthernetDeviceRequest {

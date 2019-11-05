@@ -277,7 +277,7 @@ func (msg *EmptyStruct) Marshaler() _bindings.Marshaler {
 }
 
 type TestUnion1 struct {
-	_ struct{} `fidl:"s,24,8" fidl_size_v1:"32" fidl_alignment_v1:"8" fidl_size_v1_no_ee:"32" fidl_alignment_v1_no_ee:"8"`
+	_ struct{} `fidl:"s,24,8" fidl_size_v1:"48" fidl_alignment_v1:"8" fidl_size_v1_no_ee:"48" fidl_alignment_v1_no_ee:"8"`
 	A Union1   `fidl:"0" fidl_offset_v1:"0" fidl_offset_v1_no_ee:"0"`
 	B *Union1  `fidl:"16" fidl_offset_v1:"24" fidl_offset_v1_no_ee:"24"`
 }
@@ -585,9 +585,9 @@ const (
 
 type Union1 struct {
 	I_union1Tag `fidl:"u,16,8" fidl_size_v1:"24" fidl_alignment_v1:"8" fidl_size_v1_no_ee:"24" fidl_alignment_v1_no_ee:"8"`
-	A           [3]int8    `fidl:"1140208200"`
-	B           TestSimple `fidl:"1101191659"`
-	D           float32    `fidl:"1193101976"`
+	A           [3]int8    `fidl:"1"`
+	B           TestSimple `fidl:"2"`
+	D           float32    `fidl:"3"`
 }
 
 func (u *Union1) Which() I_union1Tag {
@@ -638,9 +638,9 @@ const (
 
 type XUnion1AsUnion struct {
 	I_xUnion1AsUnionTag `fidl:"u,16,8" fidl_size_v1:"24" fidl_alignment_v1:"8" fidl_size_v1_no_ee:"24" fidl_alignment_v1_no_ee:"8"`
-	A                   [3]int8    `fidl:"1815116267"`
-	B                   TestSimple `fidl:"219568201"`
-	D                   float32    `fidl:"1047172132"`
+	A                   [3]int8    `fidl:"1"`
+	B                   TestSimple `fidl:"2"`
+	D                   float32    `fidl:"3"`
 }
 
 func (u *XUnion1AsUnion) Which() I_xUnion1AsUnionTag {
@@ -690,8 +690,8 @@ const (
 
 type UnionInsideUnion struct {
 	I_unionInsideUnionTag `fidl:"u,24,8" fidl_size_v1:"24" fidl_alignment_v1:"8" fidl_size_v1_no_ee:"24" fidl_alignment_v1_no_ee:"8"`
-	A                     float32        `fidl:"1274799307"`
-	B                     XUnion1AsUnion `fidl:"340650192"`
+	A                     float32        `fidl:"1"`
+	B                     XUnion1AsUnion `fidl:"2"`
 }
 
 func (u *UnionInsideUnion) Which() I_unionInsideUnionTag {
@@ -732,10 +732,10 @@ const (
 
 type SimpleUnion struct {
 	I_simpleUnionTag `fidl:"u,24,8" fidl_size_v1:"24" fidl_alignment_v1:"8" fidl_size_v1_no_ee:"24" fidl_alignment_v1_no_ee:"8"`
-	I32              int32       `fidl:"2133387115"`
-	I64              int64       `fidl:"809723265"`
-	S                Int64Struct `fidl:"1133668882"`
-	Str              string      `fidl:"1886911784,"`
+	I32              int32       `fidl:"1"`
+	I64              int64       `fidl:"2"`
+	S                Int64Struct `fidl:"3"`
+	Str              string      `fidl:"4,"`
 }
 
 func (u *SimpleUnion) Which() I_simpleUnionTag {
@@ -796,8 +796,8 @@ const (
 
 type IpAddressConfig struct {
 	I_ipAddressConfigTag `fidl:"u,28,4" fidl_size_v1:"24" fidl_alignment_v1:"8" fidl_size_v1_no_ee:"24" fidl_alignment_v1_no_ee:"8"`
-	PaddingSize24Align4  [6]uint32 `fidl:"1850696643"`
-	Dhcp                 bool      `fidl:"500027731"`
+	PaddingSize24Align4  [6]uint32 `fidl:"1"`
+	Dhcp                 bool      `fidl:"2"`
 }
 
 func (u *IpAddressConfig) Which() I_ipAddressConfigTag {
@@ -829,27 +829,27 @@ func IpAddressConfigWithDhcp(dhcp bool) IpAddressConfig {
 type I_xUnion1Tag uint32
 
 const (
-	XUnion1_unknownData = 0          // 0x00000000
-	XUnion1A            = 416714395  // 0x18d68e9b
-	XUnion1B            = 863456686  // 0x33774dae
-	XUnion1D            = 1912225229 // 0x71fa3dcd
+	XUnion1_unknownData = 0 // 0x00000000
+	XUnion1A            = 1 // 0x00000001
+	XUnion1B            = 2 // 0x00000002
+	XUnion1D            = 3 // 0x00000003
 )
 
 type XUnion1 struct {
 	I_xUnion1Tag  `fidl:"x,24,8" fidl_size_v1:"24" fidl_alignment_v1:"8" fidl_size_v1_no_ee:"24" fidl_alignment_v1_no_ee:"8"`
 	I_unknownData []byte
-	A             [3]int8    `fidl:"416714395"`
-	B             TestSimple `fidl:"863456686"`
-	D             float32    `fidl:"1912225229"`
+	A             [3]int8    `fidl:"1"`
+	B             TestSimple `fidl:"2"`
+	D             float32    `fidl:"3"`
 }
 
 func (_m *XUnion1) Which() I_xUnion1Tag {
 	switch _m.I_xUnion1Tag {
-	case 416714395:
+	case 1:
 		return XUnion1A
-	case 863456686:
+	case 2:
 		return XUnion1B
-	case 1912225229:
+	case 3:
 		return XUnion1D
 	default:
 		return XUnion1_unknownData
@@ -896,23 +896,23 @@ func XUnion1WithD(d float32) XUnion1 {
 type I_xUnionInsideXUnionTag uint32
 
 const (
-	XUnionInsideXUnion_unknownData = 0          // 0x00000000
-	XUnionInsideXUnionA            = 1100463121 // 0x4197bc11
-	XUnionInsideXUnionB            = 796211677  // 0x2f7539dd
+	XUnionInsideXUnion_unknownData = 0 // 0x00000000
+	XUnionInsideXUnionA            = 1 // 0x00000001
+	XUnionInsideXUnionB            = 2 // 0x00000002
 )
 
 type XUnionInsideXUnion struct {
 	I_xUnionInsideXUnionTag `fidl:"x,24,8" fidl_size_v1:"24" fidl_alignment_v1:"8" fidl_size_v1_no_ee:"24" fidl_alignment_v1_no_ee:"8"`
 	I_unknownData           []byte
-	A                       float32 `fidl:"1100463121"`
-	B                       XUnion1 `fidl:"796211677"`
+	A                       float32 `fidl:"1"`
+	B                       XUnion1 `fidl:"2"`
 }
 
 func (_m *XUnionInsideXUnion) Which() I_xUnionInsideXUnionTag {
 	switch _m.I_xUnionInsideXUnionTag {
-	case 1100463121:
+	case 1:
 		return XUnionInsideXUnionA
-	case 796211677:
+	case 2:
 		return XUnionInsideXUnionB
 	default:
 		return XUnionInsideXUnion_unknownData

@@ -8,7 +8,6 @@ package fidl_test
 
 import (
 	"bytes"
-	"encoding/binary"
 	"fmt"
 	"math/rand"
 	"reflect"
@@ -891,14 +890,6 @@ func TestMarshalUnionToXUnionUsingHeaderFlag(t *testing.T) {
 	if _, _, err := MarshalHeaderThenMessage(&inHeader, &input, respb[:], resph[:]); err != nil {
 		t.Fatalf("error marshaling: %v\n", err)
 	}
-	// Set the ordinal value to the value in XUnion1AsUnionStruct, since it is
-	// a different type.
-	// This value comes from bindingstest/impl.go
-	const bodyStart = 16
-	respb[bodyStart+0] = 0x24
-	respb[bodyStart+1] = 0x94
-	respb[bodyStart+2] = 0x6a
-	respb[bodyStart+3] = 0x3e
 	var union XUnion1AsUnionStruct
 	var outHeader MessageHeader
 	if err := UnmarshalHeaderThenMessage(respb[:], nil, &outHeader, &union); err != nil {
@@ -931,27 +922,11 @@ var unionXUnionMigrationTestCases = []unionXUnionMigrationTestCase{
 		name:        "XUnion1AsUnion",
 		xunionInput: &XUnion1Struct{Xu: XUnion1WithD(2)},
 		unionInput:  &XUnion1AsUnionStruct{Xuau: XUnion1AsUnionWithD(2)},
-		ordinalSubstitutions: []ordinalSubstitution{
-			{
-				position:     0,
-				unionOrdinal: 1047172132,
-			},
-		},
 	},
 	{
 		name:        "UnionInsideUnion",
 		xunionInput: &XUnionInsideXUnionStruct{U: XUnionInsideXUnionWithB(XUnion1WithD(2))},
 		unionInput:  &UnionInsideUnionStruct{U: UnionInsideUnionWithB(XUnion1AsUnionWithD(2))},
-		ordinalSubstitutions: []ordinalSubstitution{
-			{
-				position:     0,
-				unionOrdinal: 340650192,
-			},
-			{
-				position:     24,
-				unionOrdinal: 1047172132,
-			},
-		},
 	},
 }
 
@@ -963,9 +938,6 @@ func TestMarshalUnionAsXUnion(t *testing.T) {
 			xun, _, err := Marshal(tc.xunionInput, xunionRespb[:], xunionResph[:])
 			if err != nil {
 				t.Fatalf("error marshaling: %v\n", err)
-			}
-			for _, sub := range tc.ordinalSubstitutions {
-				binary.LittleEndian.PutUint32(xunionRespb[sub.position:sub.position+4], sub.unionOrdinal)
 			}
 
 			var unionRespb [zx.ChannelMaxMessageBytes]byte
@@ -991,9 +963,6 @@ func TestUnmarshalUnionFromXUnion(t *testing.T) {
 			_, _, err := Marshal(tc.xunionInput, respb[:], resph[:])
 			if err != nil {
 				t.Fatalf("error marshaling: %v\n", err)
-			}
-			for _, sub := range tc.ordinalSubstitutions {
-				binary.LittleEndian.PutUint32(respb[sub.position:sub.position+4], sub.unionOrdinal)
 			}
 
 			ctx := MarshalerContext{DecodeUnionsFromXUnionBytes: true}
