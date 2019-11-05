@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "34c1ec8b_133ed080",
+        "filename": "src/syscall/zx/fidl/bindingstest/impl.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 280,
+      "author": {
+        "id": 31168
+      },
+      "writtenOn": "2019-11-05T14:11:50Z",
+      "side": 1,
+      "message": "That\u0027s a side effect of https://fuchsia-review.googlesource.com/c/fuchsia/+/336208",
+      "revId": "5a65f8f5ec48cc100e6c8eb13931da748046296e",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    }
+  ]
+}
