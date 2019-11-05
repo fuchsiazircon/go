@@ -277,7 +277,7 @@ func (msg *EmptyStruct) Marshaler() _bindings.Marshaler {
 }
 
 type TestUnion1 struct {
-	_ struct{} `fidl:"s,24,8" fidl_size_v1:"32" fidl_alignment_v1:"8" fidl_size_v1_no_ee:"32" fidl_alignment_v1_no_ee:"8"`
+	_ struct{} `fidl:"s,24,8" fidl_size_v1:"48" fidl_alignment_v1:"8" fidl_size_v1_no_ee:"48" fidl_alignment_v1_no_ee:"8"`
 	A Union1   `fidl:"0" fidl_offset_v1:"0" fidl_offset_v1_no_ee:"0"`
 	B *Union1  `fidl:"16" fidl_offset_v1:"24" fidl_offset_v1_no_ee:"24"`
 }
@@ -1182,7 +1182,7 @@ const (
 
 type test1EchoRequest struct {
 	_  struct{} `fidl:"s,16,0" fidl_size_v1:"16" fidl_alignment_v1:"0" fidl_size_v1_no_ee:"16" fidl_alignment_v1_no_ee:"0"`
-	In *string  `fidl:"0," fidl_offset_v1:"16" fidl_offset_v1_no_ee:"16"`
+	In *string  `fidl:"0," fidl_offset_v1:"0" fidl_offset_v1_no_ee:"0"`
 }
 
 var _mtest1EchoRequest = _bindings.CreateLazyMarshaler(test1EchoRequest{})
@@ -1193,7 +1193,7 @@ func (msg *test1EchoRequest) Marshaler() _bindings.Marshaler {
 
 type test1EchoResponse struct {
 	_   struct{} `fidl:"s,16,0" fidl_size_v1:"16" fidl_alignment_v1:"0" fidl_size_v1_no_ee:"16" fidl_alignment_v1_no_ee:"0"`
-	Out *string  `fidl:"0," fidl_offset_v1:"16" fidl_offset_v1_no_ee:"16"`
+	Out *string  `fidl:"0," fidl_offset_v1:"0" fidl_offset_v1_no_ee:"0"`
 }
 
 var _mtest1EchoResponse = _bindings.CreateLazyMarshaler(test1EchoResponse{})
@@ -1204,7 +1204,7 @@ func (msg *test1EchoResponse) Marshaler() _bindings.Marshaler {
 
 type test1SurpriseResponse struct {
 	_   struct{} `fidl:"s,16,0" fidl_size_v1:"16" fidl_alignment_v1:"0" fidl_size_v1_no_ee:"16" fidl_alignment_v1_no_ee:"0"`
-	Foo string   `fidl:"0," fidl_offset_v1:"16" fidl_offset_v1_no_ee:"16"`
+	Foo string   `fidl:"0," fidl_offset_v1:"0" fidl_offset_v1_no_ee:"0"`
 }
 
 var _mtest1SurpriseResponse = _bindings.CreateLazyMarshaler(test1SurpriseResponse{})

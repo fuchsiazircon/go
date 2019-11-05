@@ -93,7 +93,7 @@ func (m *lazyMarshaler) unmarshal(ctx MarshalerContext, in *decoder, v reflect.V
 
 // Marshal marshals (or encodes) a message into the data and handles slices.
 func Marshal(message Message, data []byte, handles []zx.Handle) (int, int, error) {
-	return MarshalWithContext(MarshalerContext{}, message, data, handles)
+	return MarshalWithContext(newCtx(), message, data, handles)
 }
 
 // Marshal marshals (or encodes) a message into the data and handles slices.
@@ -121,7 +121,7 @@ func MarshalWithContext(ctx MarshalerContext, message Message, data []byte, hand
 // Unmarshal unmarshals (or decodes) into message using the data and handles
 // slices.
 func Unmarshal(data []byte, handles []zx.Handle, message Message) (int, int, error) {
-	return UnmarshalWithContext(MarshalerContext{}, data, handles, message)
+	return UnmarshalWithContext(newCtx(), data, handles, message)
 }
 
 func UnmarshalWithContext(ctx MarshalerContext, data []byte, handles []zx.Handle, message Message) (int, int, error) {
