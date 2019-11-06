@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "d0ab9430_922fcd82",
+        "filename": "src/syscall/zx/fidl/message.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 42,
+      "author": {
+        "id": 44750
+      },
+      "writtenOn": "2019-11-06T12:48:58Z",
+      "side": 1,
+      "message": "I thought the rule of thumb was: for mutating methods use pointer receiver, for non mutating use value. I guess being consistent takes precedence here?",
+      "revId": "8a0086214311202da2d503d999b95c5570530cab",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    }
+  ]
+}
