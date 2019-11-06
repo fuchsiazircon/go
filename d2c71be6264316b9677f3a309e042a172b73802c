@@ -33,6 +33,24 @@
       "revId": "d2c71be6264316b9677f3a309e042a172b73802c",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "3f5e580f_f58f98b6",
+        "filename": "src/syscall/zx/fidl/encoding_new.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 303,
+      "author": {
+        "id": 23851
+      },
+      "writtenOn": "2019-11-06T22:07:23Z",
+      "side": 1,
+      "message": "ah i wish gerrit had moved-hunk detection…",
+      "parentUuid": "b6effe9e_be5c7220",
+      "revId": "d2c71be6264316b9677f3a309e042a172b73802c",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
     }
   ]
 }
