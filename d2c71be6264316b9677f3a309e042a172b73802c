@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "3431201a_2d2a3b1b",
+        "filename": "src/syscall/zx/fidl/encoding_new.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 31168
+      },
+      "writtenOn": "2019-11-06T21:59:11Z",
+      "side": 1,
+      "message": "This is the main file to review. The others are automatically generated via GIDL workflow.",
+      "revId": "d2c71be6264316b9677f3a309e042a172b73802c",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "b6effe9e_be5c7220",
+        "filename": "src/syscall/zx/fidl/encoding_new.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 303,
+      "author": {
+        "id": 31168
+      },
+      "writtenOn": "2019-11-06T21:59:11Z",
+      "side": 1,
+      "message": "This was moved from line 713.",
+      "revId": "d2c71be6264316b9677f3a309e042a172b73802c",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    }
+  ]
+}
