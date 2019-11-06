@@ -261,14 +261,16 @@ func createMarshaler(typ reflect.Type) (Marshaler, error) {
 			alignmentV1:  alignmentV1,
 		}, nil
 	case unionTag:
-		return mUnion{
+		m := mUnion{
 			fields:       fields,
 			ordinals:     ordinals,
 			sizeOld:      sizeOld,
 			alignmentOld: alignmentOld,
 			sizeV1:       sizeV1,
 			alignmentV1:  alignmentV1,
-		}, nil
+		}
+		m.mXUnion = mUnionToMXUnion(m)
+		return m, nil
 	case xunionTag, strictXunionTag:
 		strictness := strictness(kind == strictXunionTag)
 
@@ -295,6 +297,20 @@ func createMarshaler(typ reflect.Type) (Marshaler, error) {
 		}, nil
 	default:
 		return nil, errors.New("missing kind marker on " + nicefmt(typ))
+	}
+}
+
+func mUnionToMXUnion(m mUnion) mXUnion {
+	ordinalToFields := make(map[int]mField)
+	for i := 0; i < len(m.fields); i++ {
+		ordinalToFields[m.ordinals[i]] = m.fields[i]
+	}
+	return mXUnion{
+		fields:        ordinalToFields,
+		unionToXunion: true,
+		sizeV1:        m.sizeV1,
+		alignmentV1:   m.alignmentV1,
+		strictness:    true,
 	}
 }
 
@@ -455,19 +471,25 @@ func createOptMarshalerForField(typ reflect.Type, bounds bounds) (Marshaler, err
 	case mVector:
 		return mOptVector(m), nil
 	case mEmptyStruct:
-		return mOptStructUnion{
+		return mPointer{
 			Marshaler: m,
 			elemTyp:   typ,
 		}, nil
 	case mStruct:
-		return mOptStructUnion{
+		return mPointer{
 			Marshaler: m,
 			elemTyp:   typ,
 		}, nil
 	case mUnion:
-		return mOptStructUnion{
-			Marshaler: m,
-			elemTyp:   typ,
+		return mOptUnion{
+			mPointer: mPointer{
+				Marshaler: m,
+				elemTyp:   typ,
+			},
+			mOptXUnion: mOptXUnion{
+				mXUnion: m.mXUnion,
+				typ:     typ,
+			},
 		}, nil
 	case mXUnion:
 		return mOptXUnion{
@@ -506,7 +528,8 @@ var _ = []Marshaler{
 	mXUnion{},
 	mOptXUnion{},
 	mTable{},
-	mOptStructUnion{},
+	mPointer{},
+	mOptUnion{},
 	mArray{},
 	mVector{},
 	mOptVector{},
@@ -633,6 +656,8 @@ type mUnion struct {
 	ordinals              []int
 	sizeOld, alignmentOld int
 	sizeV1, alignmentV1   int
+
+	mXUnion
 }
 
 func (m mUnion) getMarshalSize(ctx MarshalerContext) int {
@@ -665,7 +690,7 @@ func (m mUnion) getUnmarshalAlignment(ctx MarshalerContext) int {
 
 func (m mUnion) marshal(ctx MarshalerContext, v reflect.Value, out *encoder) error {
 	if ctx.EncodeUnionsAsXUnionBytes {
-		return m.marshalAsXUnion(ctx, v, out)
+		return m.mXUnion.marshal(ctx, v, out)
 	}
 
 	// Kind.
@@ -692,38 +717,9 @@ func (m mUnion) marshal(ctx MarshalerContext, v reflect.Value, out *encoder) err
 	return nil
 }
 
-func (m mUnion) marshalAsXUnion(ctx MarshalerContext, v reflect.Value, out *encoder) error {
-	// Ordinal.
-	fieldTag := int(v.Field(0).Uint())
-	ordinal, err := strconv.ParseInt(v.Type().Field(fieldTag).Tag.Get("fidl"), 0, 64)
-	if err != nil {
-		return errors.New("error parsing ordinal from tag: " + err.Error())
-	}
-	out.writeUint(uint64(ordinal), 8)
-	// Field.
-	field := m.fields[fieldTag-1]
-	if err := marshalEnvelopePresent(ctx, field, v.Field(field.index), out); err != nil {
-		return err
-	}
-	return nil
-}
-
 func (m mUnion) unmarshal(ctx MarshalerContext, in *decoder, v reflect.Value) error {
 	if ctx.DecodeUnionsFromXUnionBytes {
-		ordinalToFields := make(map[int]mField)
-		for i := 0; i < len(m.fields); i++ {
-			ordinalToFields[m.ordinals[i]] = m.fields[i]
-		}
-		// Just use the xunion unmarshaler because the layout of union and xunion
-		// is the same in go.
-		xunion := mXUnion{
-			fields:        ordinalToFields,
-			unionToXunion: true,
-			sizeV1:        m.sizeV1,
-			alignmentV1:   m.alignmentV1,
-			strictness:    true,
-		}
-		return xunion.unmarshal(ctx, in, v)
+		return m.mXUnion.unmarshal(ctx, in, v)
 	}
 
 	// Save the head for proper padding.
@@ -1211,20 +1207,20 @@ func (m mTable) unmarshal(ctx MarshalerContext, in *decoder, v reflect.Value) er
 	return nil
 }
 
-type mOptStructUnion struct {
+type mPointer struct {
 	Marshaler
 	elemTyp reflect.Type
 }
 
-func (m mOptStructUnion) getMarshalSize(ctx MarshalerContext) int {
+func (m mPointer) getMarshalSize(ctx MarshalerContext) int {
 	return 8
 }
 
-func (m mOptStructUnion) getUnmarshalSize(ctx MarshalerContext) int {
+func (m mPointer) getUnmarshalSize(ctx MarshalerContext) int {
 	return 8
 }
 
-func (m mOptStructUnion) marshal(ctx MarshalerContext, v reflect.Value, out *encoder) error {
+func (m mPointer) marshal(ctx MarshalerContext, v reflect.Value, out *encoder) error {
 	// Nil?
 	if v.IsNil() {
 		out.writeUint(noAlloc, 8)
@@ -1249,7 +1245,7 @@ func (m mOptStructUnion) marshal(ctx MarshalerContext, v reflect.Value, out *enc
 	return nil
 }
 
-func (m mOptStructUnion) unmarshal(ctx MarshalerContext, in *decoder, v reflect.Value) error {
+func (m mPointer) unmarshal(ctx MarshalerContext, in *decoder, v reflect.Value) error {
 	// Nil?
 	ptr, err := in.readUint(8)
 	if err != nil {
@@ -1282,6 +1278,41 @@ func (m mOptStructUnion) unmarshal(ctx MarshalerContext, in *decoder, v reflect.
 	in.head = oldHead
 
 	return nil
+}
+
+type mOptUnion struct {
+	mPointer
+	mOptXUnion
+}
+
+func (m mOptUnion) getMarshalSize(ctx MarshalerContext) int {
+	if ctx.EncodeUnionsAsXUnionBytes {
+		return 24
+	}
+	return 8
+}
+
+func (m mOptUnion) getUnmarshalSize(ctx MarshalerContext) int {
+	if ctx.DecodeUnionsFromXUnionBytes {
+		return 24
+	}
+	return 8
+}
+
+func (m mOptUnion) marshal(ctx MarshalerContext, v reflect.Value, out *encoder) error {
+	if ctx.EncodeUnionsAsXUnionBytes {
+		return m.mOptXUnion.marshal(ctx, v, out)
+	} else {
+		return m.mPointer.marshal(ctx, v, out)
+	}
+}
+
+func (m mOptUnion) unmarshal(ctx MarshalerContext, in *decoder, v reflect.Value) error {
+	if ctx.DecodeUnionsFromXUnionBytes {
+		return m.mOptXUnion.unmarshal(ctx, in, v)
+	} else {
+		return m.mPointer.unmarshal(ctx, in, v)
+	}
 }
 
 type mArray struct {
