@@ -38,70 +38,6 @@ func (msg *SingleVariantUnionStruct) Marshaler() _bindings.Marshaler {
 	return _mSingleVariantUnionStruct
 }
 
-type SandwichUnionSize8Alignment4 struct {
-	_      struct{}             `fidl:"s,16,4" fidl_size_v1:"40" fidl_alignment_v1:"8" fidl_size_v1_no_ee:"40" fidl_alignment_v1_no_ee:"8"`
-	Before uint32               `fidl:"0" fidl_offset_v1:"0" fidl_offset_v1_no_ee:"0"`
-	Value  UnionSize8Alignment4 `fidl:"4" fidl_offset_v1:"8" fidl_offset_v1_no_ee:"8"`
-	After  uint32               `fidl:"12" fidl_offset_v1:"32" fidl_offset_v1_no_ee:"32"`
-}
-
-var _mSandwichUnionSize8Alignment4 = _bindings.CreateLazyMarshaler(SandwichUnionSize8Alignment4{})
-
-func (msg *SandwichUnionSize8Alignment4) Marshaler() _bindings.Marshaler {
-	return _mSandwichUnionSize8Alignment4
-}
-
-type SandwichUnionSize12Alignment4 struct {
-	_      struct{}              `fidl:"s,20,4" fidl_size_v1:"40" fidl_alignment_v1:"8" fidl_size_v1_no_ee:"40" fidl_alignment_v1_no_ee:"8"`
-	Before uint32                `fidl:"0" fidl_offset_v1:"0" fidl_offset_v1_no_ee:"0"`
-	Value  UnionSize12Alignment4 `fidl:"4" fidl_offset_v1:"8" fidl_offset_v1_no_ee:"8"`
-	After  uint32                `fidl:"16" fidl_offset_v1:"32" fidl_offset_v1_no_ee:"32"`
-}
-
-var _mSandwichUnionSize12Alignment4 = _bindings.CreateLazyMarshaler(SandwichUnionSize12Alignment4{})
-
-func (msg *SandwichUnionSize12Alignment4) Marshaler() _bindings.Marshaler {
-	return _mSandwichUnionSize12Alignment4
-}
-
-type StructSize16Alignment8 struct {
-	_  struct{} `fidl:"s,16,8" fidl_size_v1:"16" fidl_alignment_v1:"8" fidl_size_v1_no_ee:"16" fidl_alignment_v1_no_ee:"8"`
-	F1 uint64   `fidl:"0" fidl_offset_v1:"0" fidl_offset_v1_no_ee:"0"`
-	F2 uint64   `fidl:"8" fidl_offset_v1:"8" fidl_offset_v1_no_ee:"8"`
-}
-
-var _mStructSize16Alignment8 = _bindings.CreateLazyMarshaler(StructSize16Alignment8{})
-
-func (msg *StructSize16Alignment8) Marshaler() _bindings.Marshaler {
-	return _mStructSize16Alignment8
-}
-
-type SandwichUnionSize24Alignment8 struct {
-	_      struct{}              `fidl:"s,40,8" fidl_size_v1:"40" fidl_alignment_v1:"8" fidl_size_v1_no_ee:"40" fidl_alignment_v1_no_ee:"8"`
-	Before uint32                `fidl:"0" fidl_offset_v1:"0" fidl_offset_v1_no_ee:"0"`
-	Value  UnionSize24Alignment8 `fidl:"8" fidl_offset_v1:"8" fidl_offset_v1_no_ee:"8"`
-	After  uint32                `fidl:"32" fidl_offset_v1:"32" fidl_offset_v1_no_ee:"32"`
-}
-
-var _mSandwichUnionSize24Alignment8 = _bindings.CreateLazyMarshaler(SandwichUnionSize24Alignment8{})
-
-func (msg *SandwichUnionSize24Alignment8) Marshaler() _bindings.Marshaler {
-	return _mSandwichUnionSize24Alignment8
-}
-
-type SandwichUnionSize36Alignment4 struct {
-	_      struct{}              `fidl:"s,44,4" fidl_size_v1:"40" fidl_alignment_v1:"8" fidl_size_v1_no_ee:"40" fidl_alignment_v1_no_ee:"8"`
-	Before uint32                `fidl:"0" fidl_offset_v1:"0" fidl_offset_v1_no_ee:"0"`
-	Value  UnionSize36Alignment4 `fidl:"4" fidl_offset_v1:"8" fidl_offset_v1_no_ee:"8"`
-	After  uint32                `fidl:"40" fidl_offset_v1:"32" fidl_offset_v1_no_ee:"32"`
-}
-
-var _mSandwichUnionSize36Alignment4 = _bindings.CreateLazyMarshaler(SandwichUnionSize36Alignment4{})
-
-func (msg *SandwichUnionSize36Alignment4) Marshaler() _bindings.Marshaler {
-	return _mSandwichUnionSize36Alignment4
-}
-
 type Length2StringWrapper struct {
 	_             struct{} `fidl:"s,16,8" fidl_size_v1:"16" fidl_alignment_v1:"8" fidl_size_v1_no_ee:"16" fidl_alignment_v1_no_ee:"8"`
 	Length2String string   `fidl:"0,2" fidl_offset_v1:"0" fidl_offset_v1_no_ee:"0"`
@@ -646,6 +582,19 @@ func (msg *Sandwich1) Marshaler() _bindings.Marshaler {
 	return _mSandwich1
 }
 
+type Sandwich1WithOptUnion struct {
+	_        struct{}          `fidl:"s,24,8" fidl_size_v1:"40" fidl_alignment_v1:"8" fidl_size_v1_no_ee:"40" fidl_alignment_v1_no_ee:"8"`
+	Before   uint32            `fidl:"0" fidl_offset_v1:"0" fidl_offset_v1_no_ee:"0"`
+	OptUnion *UnionSize8Align4 `fidl:"8" fidl_offset_v1:"8" fidl_offset_v1_no_ee:"8"`
+	After    uint32            `fidl:"16" fidl_offset_v1:"32" fidl_offset_v1_no_ee:"32"`
+}
+
+var _mSandwich1WithOptUnion = _bindings.CreateLazyMarshaler(Sandwich1WithOptUnion{})
+
+func (msg *Sandwich1WithOptUnion) Marshaler() _bindings.Marshaler {
+	return _mSandwich1WithOptUnion
+}
+
 type Sandwich2 struct {
 	_        struct{}          `fidl:"s,20,4" fidl_size_v1:"40" fidl_alignment_v1:"8" fidl_size_v1_no_ee:"40" fidl_alignment_v1_no_ee:"8"`
 	Before   uint32            `fidl:"0" fidl_offset_v1:"0" fidl_offset_v1_no_ee:"0"`
@@ -865,71 +814,71 @@ func (msg *XUnionWithXUnionStruct) Marshaler() _bindings.Marshaler {
 	return _mXUnionWithXUnionStruct
 }
 
-type StructSize5Align1 struct {
+type Size5Alignment1 struct {
 	_    struct{} `fidl:"s,5,1" fidl_size_v1:"5" fidl_alignment_v1:"1" fidl_size_v1_no_ee:"5" fidl_alignment_v1_no_ee:"1"`
 	Data [5]uint8 `fidl:"0" fidl_offset_v1:"0" fidl_offset_v1_no_ee:"0"`
 }
 
-var _mStructSize5Align1 = _bindings.CreateLazyMarshaler(StructSize5Align1{})
+var _mSize5Alignment1 = _bindings.CreateLazyMarshaler(Size5Alignment1{})
 
-func (msg *StructSize5Align1) Marshaler() _bindings.Marshaler {
-	return _mStructSize5Align1
+func (msg *Size5Alignment1) Marshaler() _bindings.Marshaler {
+	return _mSize5Alignment1
 }
 
-type StructSize5Align4 struct {
+type Size5Alignment4 struct {
 	_    struct{} `fidl:"s,8,4" fidl_size_v1:"8" fidl_alignment_v1:"4" fidl_size_v1_no_ee:"8" fidl_alignment_v1_no_ee:"4"`
 	Four uint32   `fidl:"0" fidl_offset_v1:"0" fidl_offset_v1_no_ee:"0"`
 	One  uint8    `fidl:"4" fidl_offset_v1:"4" fidl_offset_v1_no_ee:"4"`
 }
 
-var _mStructSize5Align4 = _bindings.CreateLazyMarshaler(StructSize5Align4{})
+var _mSize5Alignment4 = _bindings.CreateLazyMarshaler(Size5Alignment4{})
 
-func (msg *StructSize5Align4) Marshaler() _bindings.Marshaler {
-	return _mStructSize5Align4
+func (msg *Size5Alignment4) Marshaler() _bindings.Marshaler {
+	return _mSize5Alignment4
 }
 
-type StructSize5Align1Vector struct {
-	_ struct{}            `fidl:"s,16,8" fidl_size_v1:"16" fidl_alignment_v1:"8" fidl_size_v1_no_ee:"16" fidl_alignment_v1_no_ee:"8"`
-	V []StructSize5Align1 `fidl:"0," fidl_offset_v1:"0" fidl_offset_v1_no_ee:"0"`
+type Size5Alignment1Vector struct {
+	_ struct{}          `fidl:"s,16,8" fidl_size_v1:"16" fidl_alignment_v1:"8" fidl_size_v1_no_ee:"16" fidl_alignment_v1_no_ee:"8"`
+	V []Size5Alignment1 `fidl:"0," fidl_offset_v1:"0" fidl_offset_v1_no_ee:"0"`
 }
 
-var _mStructSize5Align1Vector = _bindings.CreateLazyMarshaler(StructSize5Align1Vector{})
+var _mSize5Alignment1Vector = _bindings.CreateLazyMarshaler(Size5Alignment1Vector{})
 
-func (msg *StructSize5Align1Vector) Marshaler() _bindings.Marshaler {
-	return _mStructSize5Align1Vector
+func (msg *Size5Alignment1Vector) Marshaler() _bindings.Marshaler {
+	return _mSize5Alignment1Vector
 }
 
-type StructSize5Align4Vector struct {
-	_ struct{}            `fidl:"s,16,8" fidl_size_v1:"16" fidl_alignment_v1:"8" fidl_size_v1_no_ee:"16" fidl_alignment_v1_no_ee:"8"`
-	V []StructSize5Align4 `fidl:"0," fidl_offset_v1:"0" fidl_offset_v1_no_ee:"0"`
+type Size5Alignment4Vector struct {
+	_ struct{}          `fidl:"s,16,8" fidl_size_v1:"16" fidl_alignment_v1:"8" fidl_size_v1_no_ee:"16" fidl_alignment_v1_no_ee:"8"`
+	V []Size5Alignment4 `fidl:"0," fidl_offset_v1:"0" fidl_offset_v1_no_ee:"0"`
 }
 
-var _mStructSize5Align4Vector = _bindings.CreateLazyMarshaler(StructSize5Align4Vector{})
+var _mSize5Alignment4Vector = _bindings.CreateLazyMarshaler(Size5Alignment4Vector{})
 
-func (msg *StructSize5Align4Vector) Marshaler() _bindings.Marshaler {
-	return _mStructSize5Align4Vector
+func (msg *Size5Alignment4Vector) Marshaler() _bindings.Marshaler {
+	return _mSize5Alignment4Vector
 }
 
-type StructSize5Align1Array struct {
-	_ struct{}             `fidl:"s,15,1" fidl_size_v1:"15" fidl_alignment_v1:"1" fidl_size_v1_no_ee:"15" fidl_alignment_v1_no_ee:"1"`
-	A [3]StructSize5Align1 `fidl:"0" fidl_offset_v1:"0" fidl_offset_v1_no_ee:"0"`
+type Size5Alignment1Array struct {
+	_ struct{}           `fidl:"s,15,1" fidl_size_v1:"15" fidl_alignment_v1:"1" fidl_size_v1_no_ee:"15" fidl_alignment_v1_no_ee:"1"`
+	A [3]Size5Alignment1 `fidl:"0" fidl_offset_v1:"0" fidl_offset_v1_no_ee:"0"`
 }
 
-var _mStructSize5Align1Array = _bindings.CreateLazyMarshaler(StructSize5Align1Array{})
+var _mSize5Alignment1Array = _bindings.CreateLazyMarshaler(Size5Alignment1Array{})
 
-func (msg *StructSize5Align1Array) Marshaler() _bindings.Marshaler {
-	return _mStructSize5Align1Array
+func (msg *Size5Alignment1Array) Marshaler() _bindings.Marshaler {
+	return _mSize5Alignment1Array
 }
 
-type StructSize5Align4Array struct {
-	_ struct{}             `fidl:"s,24,4" fidl_size_v1:"24" fidl_alignment_v1:"4" fidl_size_v1_no_ee:"24" fidl_alignment_v1_no_ee:"4"`
-	A [3]StructSize5Align4 `fidl:"0" fidl_offset_v1:"0" fidl_offset_v1_no_ee:"0"`
+type Size5Alignment4Array struct {
+	_ struct{}           `fidl:"s,24,4" fidl_size_v1:"24" fidl_alignment_v1:"4" fidl_size_v1_no_ee:"24" fidl_alignment_v1_no_ee:"4"`
+	A [3]Size5Alignment4 `fidl:"0" fidl_offset_v1:"0" fidl_offset_v1_no_ee:"0"`
 }
 
-var _mStructSize5Align4Array = _bindings.CreateLazyMarshaler(StructSize5Align4Array{})
+var _mSize5Alignment4Array = _bindings.CreateLazyMarshaler(Size5Alignment4Array{})
 
-func (msg *StructSize5Align4Array) Marshaler() _bindings.Marshaler {
-	return _mStructSize5Align4Array
+func (msg *Size5Alignment4Array) Marshaler() _bindings.Marshaler {
+	return _mSize5Alignment4Array
 }
 
 type ArrayStruct struct {
@@ -942,6 +891,164 @@ var _mArrayStruct = _bindings.CreateLazyMarshaler(ArrayStruct{})
 
 func (msg *ArrayStruct) Marshaler() _bindings.Marshaler {
 	return _mArrayStruct
+}
+
+type TransformerEmptyStruct struct {
+	_ struct{} `fidl:"s,1,1" fidl_size_v1:"1" fidl_alignment_v1:"1" fidl_size_v1_no_ee:"1" fidl_alignment_v1_no_ee:"1"`
+}
+
+var _mTransformerEmptyStruct = _bindings.CreateLazyMarshaler(TransformerEmptyStruct{})
+
+func (msg *TransformerEmptyStruct) Marshaler() _bindings.Marshaler {
+	return _mTransformerEmptyStruct
+}
+
+type EmptyStructUnionStruct struct {
+	_ struct{}         `fidl:"s,8,4" fidl_size_v1:"24" fidl_alignment_v1:"8" fidl_size_v1_no_ee:"24" fidl_alignment_v1_no_ee:"8"`
+	U EmptyStructUnion `fidl:"0" fidl_offset_v1:"0" fidl_offset_v1_no_ee:"0"`
+}
+
+var _mEmptyStructUnionStruct = _bindings.CreateLazyMarshaler(EmptyStructUnionStruct{})
+
+func (msg *EmptyStructUnionStruct) Marshaler() _bindings.Marshaler {
+	return _mEmptyStructUnionStruct
+}
+
+type Size8Align8 struct {
+	_    struct{} `fidl:"s,8,8" fidl_size_v1:"8" fidl_alignment_v1:"8" fidl_size_v1_no_ee:"8" fidl_alignment_v1_no_ee:"8"`
+	Data uint64   `fidl:"0" fidl_offset_v1:"0" fidl_offset_v1_no_ee:"0"`
+}
+
+var _mSize8Align8 = _bindings.CreateLazyMarshaler(Size8Align8{})
+
+func (msg *Size8Align8) Marshaler() _bindings.Marshaler {
+	return _mSize8Align8
+}
+
+type NoCodingTablesStressor struct {
+	_  struct{}          `fidl:"s,208,8" fidl_size_v1:"160" fidl_alignment_v1:"8" fidl_size_v1_no_ee:"160" fidl_alignment_v1_no_ee:"8"`
+	F1 uint64            `fidl:"0" fidl_offset_v1:"0" fidl_offset_v1_no_ee:"0"`
+	F2 uint64            `fidl:"8" fidl_offset_v1:"8" fidl_offset_v1_no_ee:"8"`
+	U1 UnionSize36Align4 `fidl:"16" fidl_offset_v1:"16" fidl_offset_v1_no_ee:"16"`
+	F3 uint64            `fidl:"56" fidl_offset_v1:"40" fidl_offset_v1_no_ee:"40"`
+	F4 uint64            `fidl:"64" fidl_offset_v1:"48" fidl_offset_v1_no_ee:"48"`
+	U2 UnionSize36Align4 `fidl:"72" fidl_offset_v1:"56" fidl_offset_v1_no_ee:"56"`
+	F5 uint64            `fidl:"112" fidl_offset_v1:"80" fidl_offset_v1_no_ee:"80"`
+	F6 uint64            `fidl:"120" fidl_offset_v1:"88" fidl_offset_v1_no_ee:"88"`
+	U3 UnionSize36Align4 `fidl:"128" fidl_offset_v1:"96" fidl_offset_v1_no_ee:"96"`
+	F7 uint64            `fidl:"168" fidl_offset_v1:"120" fidl_offset_v1_no_ee:"120"`
+	P1 *Size8Align8      `fidl:"176" fidl_offset_v1:"128" fidl_offset_v1_no_ee:"128"`
+	F8 uint64            `fidl:"184" fidl_offset_v1:"136" fidl_offset_v1_no_ee:"136"`
+	P2 *Size8Align8      `fidl:"192" fidl_offset_v1:"144" fidl_offset_v1_no_ee:"144"`
+	F9 uint64            `fidl:"200" fidl_offset_v1:"152" fidl_offset_v1_no_ee:"152"`
+}
+
+var _mNoCodingTablesStressor = _bindings.CreateLazyMarshaler(NoCodingTablesStressor{})
+
+func (msg *NoCodingTablesStressor) Marshaler() _bindings.Marshaler {
+	return _mNoCodingTablesStressor
+}
+
+type OutOfLineSandwich1 struct {
+	_      struct{}    `fidl:"s,48,8" fidl_size_v1:"48" fidl_alignment_v1:"8" fidl_size_v1_no_ee:"48" fidl_alignment_v1_no_ee:"8"`
+	Before string      `fidl:"0," fidl_offset_v1:"0" fidl_offset_v1_no_ee:"0"`
+	V      []Sandwich1 `fidl:"16,1" fidl_offset_v1:"16" fidl_offset_v1_no_ee:"16"`
+	After  string      `fidl:"32," fidl_offset_v1:"32" fidl_offset_v1_no_ee:"32"`
+}
+
+var _mOutOfLineSandwich1 = _bindings.CreateLazyMarshaler(OutOfLineSandwich1{})
+
+func (msg *OutOfLineSandwich1) Marshaler() _bindings.Marshaler {
+	return _mOutOfLineSandwich1
+}
+
+type OutOfLineSandwich1WithOptUnion struct {
+	_      struct{}                `fidl:"s,48,8" fidl_size_v1:"48" fidl_alignment_v1:"8" fidl_size_v1_no_ee:"48" fidl_alignment_v1_no_ee:"8"`
+	Before string                  `fidl:"0," fidl_offset_v1:"0" fidl_offset_v1_no_ee:"0"`
+	V      []Sandwich1WithOptUnion `fidl:"16,1" fidl_offset_v1:"16" fidl_offset_v1_no_ee:"16"`
+	After  string                  `fidl:"32," fidl_offset_v1:"32" fidl_offset_v1_no_ee:"32"`
+}
+
+var _mOutOfLineSandwich1WithOptUnion = _bindings.CreateLazyMarshaler(OutOfLineSandwich1WithOptUnion{})
+
+func (msg *OutOfLineSandwich1WithOptUnion) Marshaler() _bindings.Marshaler {
+	return _mOutOfLineSandwich1WithOptUnion
+}
+
+type Regression4 struct {
+	_  struct{}          `fidl:"s,32,8" fidl_size_v1:"32" fidl_alignment_v1:"8" fidl_size_v1_no_ee:"32" fidl_alignment_v1_no_ee:"8"`
+	F1 uint8             `fidl:"0" fidl_offset_v1:"0" fidl_offset_v1_no_ee:"0"`
+	F2 uint32            `fidl:"4" fidl_offset_v1:"4" fidl_offset_v1_no_ee:"4"`
+	S1 StructSize3Align1 `fidl:"8" fidl_offset_v1:"8" fidl_offset_v1_no_ee:"8"`
+	F3 uint8             `fidl:"11" fidl_offset_v1:"11" fidl_offset_v1_no_ee:"11"`
+	F4 uint16            `fidl:"12" fidl_offset_v1:"12" fidl_offset_v1_no_ee:"12"`
+	F5 uint64            `fidl:"16" fidl_offset_v1:"16" fidl_offset_v1_no_ee:"16"`
+	F6 uint8             `fidl:"24" fidl_offset_v1:"24" fidl_offset_v1_no_ee:"24"`
+}
+
+var _mRegression4 = _bindings.CreateLazyMarshaler(Regression4{})
+
+func (msg *Regression4) Marshaler() _bindings.Marshaler {
+	return _mRegression4
+}
+
+type Sandwich4Align8 struct {
+	_                     struct{}  `fidl:"s,56,8" fidl_size_v1:"48" fidl_alignment_v1:"8" fidl_size_v1_no_ee:"48" fidl_alignment_v1_no_ee:"8"`
+	Sandwich4             Sandwich4 `fidl:"0" fidl_offset_v1:"0" fidl_offset_v1_no_ee:"0"`
+	Alignment8Enforcement uint64    `fidl:"48" fidl_offset_v1:"40" fidl_offset_v1_no_ee:"40"`
+}
+
+var _mSandwich4Align8 = _bindings.CreateLazyMarshaler(Sandwich4Align8{})
+
+func (msg *Sandwich4Align8) Marshaler() _bindings.Marshaler {
+	return _mSandwich4Align8
+}
+
+type Sandwich4Align8WithPointer struct {
+	_                     struct{}     `fidl:"s,56,8" fidl_size_v1:"48" fidl_alignment_v1:"8" fidl_size_v1_no_ee:"48" fidl_alignment_v1_no_ee:"8"`
+	Sandwich4             Sandwich4    `fidl:"0" fidl_offset_v1:"0" fidl_offset_v1_no_ee:"0"`
+	Alignment8Enforcement *Size8Align8 `fidl:"48" fidl_offset_v1:"40" fidl_offset_v1_no_ee:"40"`
+}
+
+var _mSandwich4Align8WithPointer = _bindings.CreateLazyMarshaler(Sandwich4Align8WithPointer{})
+
+func (msg *Sandwich4Align8WithPointer) Marshaler() _bindings.Marshaler {
+	return _mSandwich4Align8WithPointer
+}
+
+type Sandwich9 struct {
+	_        struct{}                 `fidl:"s,40,8" fidl_size_v1:"40" fidl_alignment_v1:"8" fidl_size_v1_no_ee:"40" fidl_alignment_v1_no_ee:"8"`
+	Before   uint16                   `fidl:"0" fidl_offset_v1:"0" fidl_offset_v1_no_ee:"0"`
+	TheUnion UnionWithVectorOfVectors `fidl:"8" fidl_offset_v1:"8" fidl_offset_v1_no_ee:"8"`
+	After    uint16                   `fidl:"32" fidl_offset_v1:"32" fidl_offset_v1_no_ee:"32"`
+}
+
+var _mSandwich9 = _bindings.CreateLazyMarshaler(Sandwich9{})
+
+func (msg *Sandwich9) Marshaler() _bindings.Marshaler {
+	return _mSandwich9
+}
+
+type SimpleTableArrayStruct struct {
+	_        struct{}                  `fidl:"s,32,8" fidl_size_v1:"32" fidl_alignment_v1:"8" fidl_size_v1_no_ee:"32" fidl_alignment_v1_no_ee:"8"`
+	TheArray [2]TransformerSimpleTable `fidl:"0" fidl_offset_v1:"0" fidl_offset_v1_no_ee:"0"`
+}
+
+var _mSimpleTableArrayStruct = _bindings.CreateLazyMarshaler(SimpleTableArrayStruct{})
+
+func (msg *SimpleTableArrayStruct) Marshaler() _bindings.Marshaler {
+	return _mSimpleTableArrayStruct
+}
+
+type StringUnionVector struct {
+	_         struct{}       `fidl:"s,16,8" fidl_size_v1:"16" fidl_alignment_v1:"8" fidl_size_v1_no_ee:"16" fidl_alignment_v1_no_ee:"8"`
+	TheVector []*StringUnion `fidl:"0,3" fidl_offset_v1:"0" fidl_offset_v1_no_ee:"0"`
+}
+
+var _mStringUnionVector = _bindings.CreateLazyMarshaler(StringUnionVector{})
+
+func (msg *StringUnionVector) Marshaler() _bindings.Marshaler {
+	return _mStringUnionVector
 }
 
 type I_unionWithBoundStringTag uint32
@@ -995,257 +1102,6 @@ func (u *SingleVariantUnion) SetX(x uint32) {
 func SingleVariantUnionWithX(x uint32) SingleVariantUnion {
 	var _u SingleVariantUnion
 	_u.SetX(x)
-	return _u
-}
-
-type I_unionSize8Alignment4Tag uint32
-
-const (
-	_ I_unionSize8Alignment4Tag = iota
-	UnionSize8Alignment4Unused1
-	UnionSize8Alignment4Unused2
-	UnionSize8Alignment4Variant
-)
-
-type UnionSize8Alignment4 struct {
-	I_unionSize8Alignment4Tag `fidl:"u,8,4" fidl_size_v1:"24" fidl_alignment_v1:"8" fidl_size_v1_no_ee:"24" fidl_alignment_v1_no_ee:"8"`
-	Unused1                   uint8  `fidl:"1"`
-	Unused2                   uint8  `fidl:"2"`
-	Variant                   uint32 `fidl:"3"`
-}
-
-func (u *UnionSize8Alignment4) Which() I_unionSize8Alignment4Tag {
-	return u.I_unionSize8Alignment4Tag
-}
-
-func (u *UnionSize8Alignment4) SetUnused1(unused1 uint8) {
-	u.I_unionSize8Alignment4Tag = UnionSize8Alignment4Unused1
-	u.Unused1 = unused1
-}
-
-func UnionSize8Alignment4WithUnused1(unused1 uint8) UnionSize8Alignment4 {
-	var _u UnionSize8Alignment4
-	_u.SetUnused1(unused1)
-	return _u
-}
-
-func (u *UnionSize8Alignment4) SetUnused2(unused2 uint8) {
-	u.I_unionSize8Alignment4Tag = UnionSize8Alignment4Unused2
-	u.Unused2 = unused2
-}
-
-func UnionSize8Alignment4WithUnused2(unused2 uint8) UnionSize8Alignment4 {
-	var _u UnionSize8Alignment4
-	_u.SetUnused2(unused2)
-	return _u
-}
-
-func (u *UnionSize8Alignment4) SetVariant(variant uint32) {
-	u.I_unionSize8Alignment4Tag = UnionSize8Alignment4Variant
-	u.Variant = variant
-}
-
-func UnionSize8Alignment4WithVariant(variant uint32) UnionSize8Alignment4 {
-	var _u UnionSize8Alignment4
-	_u.SetVariant(variant)
-	return _u
-}
-
-type I_unionSize12Alignment4Tag uint32
-
-const (
-	_ I_unionSize12Alignment4Tag = iota
-	UnionSize12Alignment4Unused1
-	UnionSize12Alignment4Unused2
-	UnionSize12Alignment4Unused3
-	UnionSize12Alignment4Variant
-)
-
-type UnionSize12Alignment4 struct {
-	I_unionSize12Alignment4Tag `fidl:"u,12,4" fidl_size_v1:"24" fidl_alignment_v1:"8" fidl_size_v1_no_ee:"24" fidl_alignment_v1_no_ee:"8"`
-	Unused1                    uint8    `fidl:"1"`
-	Unused2                    uint8    `fidl:"2"`
-	Unused3                    uint8    `fidl:"3"`
-	Variant                    [6]uint8 `fidl:"4"`
-}
-
-func (u *UnionSize12Alignment4) Which() I_unionSize12Alignment4Tag {
-	return u.I_unionSize12Alignment4Tag
-}
-
-func (u *UnionSize12Alignment4) SetUnused1(unused1 uint8) {
-	u.I_unionSize12Alignment4Tag = UnionSize12Alignment4Unused1
-	u.Unused1 = unused1
-}
-
-func UnionSize12Alignment4WithUnused1(unused1 uint8) UnionSize12Alignment4 {
-	var _u UnionSize12Alignment4
-	_u.SetUnused1(unused1)
-	return _u
-}
-
-func (u *UnionSize12Alignment4) SetUnused2(unused2 uint8) {
-	u.I_unionSize12Alignment4Tag = UnionSize12Alignment4Unused2
-	u.Unused2 = unused2
-}
-
-func UnionSize12Alignment4WithUnused2(unused2 uint8) UnionSize12Alignment4 {
-	var _u UnionSize12Alignment4
-	_u.SetUnused2(unused2)
-	return _u
-}
-
-func (u *UnionSize12Alignment4) SetUnused3(unused3 uint8) {
-	u.I_unionSize12Alignment4Tag = UnionSize12Alignment4Unused3
-	u.Unused3 = unused3
-}
-
-func UnionSize12Alignment4WithUnused3(unused3 uint8) UnionSize12Alignment4 {
-	var _u UnionSize12Alignment4
-	_u.SetUnused3(unused3)
-	return _u
-}
-
-func (u *UnionSize12Alignment4) SetVariant(variant [6]uint8) {
-	u.I_unionSize12Alignment4Tag = UnionSize12Alignment4Variant
-	u.Variant = variant
-}
-
-func UnionSize12Alignment4WithVariant(variant [6]uint8) UnionSize12Alignment4 {
-	var _u UnionSize12Alignment4
-	_u.SetVariant(variant)
-	return _u
-}
-
-type I_unionSize24Alignment8Tag uint32
-
-const (
-	_ I_unionSize24Alignment8Tag = iota
-	UnionSize24Alignment8Unused1
-	UnionSize24Alignment8Unused2
-	UnionSize24Alignment8Unused3
-	UnionSize24Alignment8Variant
-)
-
-type UnionSize24Alignment8 struct {
-	I_unionSize24Alignment8Tag `fidl:"u,24,8" fidl_size_v1:"24" fidl_alignment_v1:"8" fidl_size_v1_no_ee:"24" fidl_alignment_v1_no_ee:"8"`
-	Unused1                    uint8                  `fidl:"1"`
-	Unused2                    uint8                  `fidl:"2"`
-	Unused3                    uint8                  `fidl:"3"`
-	Variant                    StructSize16Alignment8 `fidl:"4"`
-}
-
-func (u *UnionSize24Alignment8) Which() I_unionSize24Alignment8Tag {
-	return u.I_unionSize24Alignment8Tag
-}
-
-func (u *UnionSize24Alignment8) SetUnused1(unused1 uint8) {
-	u.I_unionSize24Alignment8Tag = UnionSize24Alignment8Unused1
-	u.Unused1 = unused1
-}
-
-func UnionSize24Alignment8WithUnused1(unused1 uint8) UnionSize24Alignment8 {
-	var _u UnionSize24Alignment8
-	_u.SetUnused1(unused1)
-	return _u
-}
-
-func (u *UnionSize24Alignment8) SetUnused2(unused2 uint8) {
-	u.I_unionSize24Alignment8Tag = UnionSize24Alignment8Unused2
-	u.Unused2 = unused2
-}
-
-func UnionSize24Alignment8WithUnused2(unused2 uint8) UnionSize24Alignment8 {
-	var _u UnionSize24Alignment8
-	_u.SetUnused2(unused2)
-	return _u
-}
-
-func (u *UnionSize24Alignment8) SetUnused3(unused3 uint8) {
-	u.I_unionSize24Alignment8Tag = UnionSize24Alignment8Unused3
-	u.Unused3 = unused3
-}
-
-func UnionSize24Alignment8WithUnused3(unused3 uint8) UnionSize24Alignment8 {
-	var _u UnionSize24Alignment8
-	_u.SetUnused3(unused3)
-	return _u
-}
-
-func (u *UnionSize24Alignment8) SetVariant(variant StructSize16Alignment8) {
-	u.I_unionSize24Alignment8Tag = UnionSize24Alignment8Variant
-	u.Variant = variant
-}
-
-func UnionSize24Alignment8WithVariant(variant StructSize16Alignment8) UnionSize24Alignment8 {
-	var _u UnionSize24Alignment8
-	_u.SetVariant(variant)
-	return _u
-}
-
-type I_unionSize36Alignment4Tag uint32
-
-const (
-	_ I_unionSize36Alignment4Tag = iota
-	UnionSize36Alignment4Unused1
-	UnionSize36Alignment4Unused2
-	UnionSize36Alignment4Unused3
-	UnionSize36Alignment4Variant
-)
-
-type UnionSize36Alignment4 struct {
-	I_unionSize36Alignment4Tag `fidl:"u,36,4" fidl_size_v1:"24" fidl_alignment_v1:"8" fidl_size_v1_no_ee:"24" fidl_alignment_v1_no_ee:"8"`
-	Unused1                    uint8     `fidl:"1"`
-	Unused2                    uint8     `fidl:"2"`
-	Unused3                    uint8     `fidl:"3"`
-	Variant                    [32]uint8 `fidl:"4"`
-}
-
-func (u *UnionSize36Alignment4) Which() I_unionSize36Alignment4Tag {
-	return u.I_unionSize36Alignment4Tag
-}
-
-func (u *UnionSize36Alignment4) SetUnused1(unused1 uint8) {
-	u.I_unionSize36Alignment4Tag = UnionSize36Alignment4Unused1
-	u.Unused1 = unused1
-}
-
-func UnionSize36Alignment4WithUnused1(unused1 uint8) UnionSize36Alignment4 {
-	var _u UnionSize36Alignment4
-	_u.SetUnused1(unused1)
-	return _u
-}
-
-func (u *UnionSize36Alignment4) SetUnused2(unused2 uint8) {
-	u.I_unionSize36Alignment4Tag = UnionSize36Alignment4Unused2
-	u.Unused2 = unused2
-}
-
-func UnionSize36Alignment4WithUnused2(unused2 uint8) UnionSize36Alignment4 {
-	var _u UnionSize36Alignment4
-	_u.SetUnused2(unused2)
-	return _u
-}
-
-func (u *UnionSize36Alignment4) SetUnused3(unused3 uint8) {
-	u.I_unionSize36Alignment4Tag = UnionSize36Alignment4Unused3
-	u.Unused3 = unused3
-}
-
-func UnionSize36Alignment4WithUnused3(unused3 uint8) UnionSize36Alignment4 {
-	var _u UnionSize36Alignment4
-	_u.SetUnused3(unused3)
-	return _u
-}
-
-func (u *UnionSize36Alignment4) SetVariant(variant [32]uint8) {
-	u.I_unionSize36Alignment4Tag = UnionSize36Alignment4Variant
-	u.Variant = variant
-}
-
-func UnionSize36Alignment4WithVariant(variant [32]uint8) UnionSize36Alignment4 {
-	var _u UnionSize36Alignment4
-	_u.SetVariant(variant)
 	return _u
 }
 
@@ -1731,7 +1587,7 @@ const (
 	_ I_unionWithVectorTag = iota
 	UnionWithVectorUnused
 	UnionWithVectorVectorOfUint8
-	UnionWithVectorString
+	UnionWithVectorS
 	UnionWithVectorVectorS3A1
 	UnionWithVectorVectorS3A2
 	UnionWithVectorHandles
@@ -1744,7 +1600,7 @@ type UnionWithVector struct {
 	I_unionWithVectorTag `fidl:"u,24,8" fidl_size_v1:"24" fidl_alignment_v1:"8" fidl_size_v1_no_ee:"24" fidl_alignment_v1_no_ee:"8"`
 	Unused               uint8                `fidl:"1"`
 	VectorOfUint8        []uint8              `fidl:"2,"`
-	String               string               `fidl:"3,"`
+	S                    string               `fidl:"3,"`
 	VectorS3A1           []StructSize3Align1  `fidl:"4,"`
 	VectorS3A2           []StructSize3Align2  `fidl:"5,"`
 	Handles              []uint32             `fidl:"6,"`
@@ -1779,14 +1635,14 @@ func UnionWithVectorWithVectorOfUint8(vectorOfUint8 []uint8) UnionWithVector {
 	return _u
 }
 
-func (u *UnionWithVector) SetString(string_ string) {
-	u.I_unionWithVectorTag = UnionWithVectorString
-	u.String = string_
+func (u *UnionWithVector) SetS(s string) {
+	u.I_unionWithVectorTag = UnionWithVectorS
+	u.S = s
 }
 
-func UnionWithVectorWithString(string_ string) UnionWithVector {
+func UnionWithVectorWithS(s string) UnionWithVector {
 	var _u UnionWithVector
-	_u.SetString(string_)
+	_u.SetS(s)
 	return _u
 }
 
@@ -1862,12 +1718,14 @@ const (
 	_ I_stringUnionTag = iota
 	StringUnionUnused
 	StringUnionS
+	StringUnionU8
 )
 
 type StringUnion struct {
 	I_stringUnionTag `fidl:"u,24,8" fidl_size_v1:"24" fidl_alignment_v1:"8" fidl_size_v1_no_ee:"24" fidl_alignment_v1_no_ee:"8"`
 	Unused           uint8  `fidl:"1"`
 	S                string `fidl:"2,"`
+	U8               uint8  `fidl:"3"`
 }
 
 func (u *StringUnion) Which() I_stringUnionTag {
@@ -1893,6 +1751,84 @@ func (u *StringUnion) SetS(s string) {
 func StringUnionWithS(s string) StringUnion {
 	var _u StringUnion
 	_u.SetS(s)
+	return _u
+}
+
+func (u *StringUnion) SetU8(u8 uint8) {
+	u.I_stringUnionTag = StringUnionU8
+	u.U8 = u8
+}
+
+func StringUnionWithU8(u8 uint8) StringUnion {
+	var _u StringUnion
+	_u.SetU8(u8)
+	return _u
+}
+
+type I_emptyStructUnionTag uint32
+
+const (
+	_ I_emptyStructUnionTag = iota
+	EmptyStructUnionUnused
+	EmptyStructUnionEs
+)
+
+type EmptyStructUnion struct {
+	I_emptyStructUnionTag `fidl:"u,8,4" fidl_size_v1:"24" fidl_alignment_v1:"8" fidl_size_v1_no_ee:"24" fidl_alignment_v1_no_ee:"8"`
+	Unused                uint8                  `fidl:"1"`
+	Es                    TransformerEmptyStruct `fidl:"2"`
+}
+
+func (u *EmptyStructUnion) Which() I_emptyStructUnionTag {
+	return u.I_emptyStructUnionTag
+}
+
+func (u *EmptyStructUnion) SetUnused(unused uint8) {
+	u.I_emptyStructUnionTag = EmptyStructUnionUnused
+	u.Unused = unused
+}
+
+func EmptyStructUnionWithUnused(unused uint8) EmptyStructUnion {
+	var _u EmptyStructUnion
+	_u.SetUnused(unused)
+	return _u
+}
+
+func (u *EmptyStructUnion) SetEs(es TransformerEmptyStruct) {
+	u.I_emptyStructUnionTag = EmptyStructUnionEs
+	u.Es = es
+}
+
+func EmptyStructUnionWithEs(es TransformerEmptyStruct) EmptyStructUnion {
+	var _u EmptyStructUnion
+	_u.SetEs(es)
+	return _u
+}
+
+type I_unionWithVectorOfVectorsTag uint32
+
+const (
+	_ I_unionWithVectorOfVectorsTag = iota
+	UnionWithVectorOfVectorsV
+)
+
+type UnionWithVectorOfVectors struct {
+	I_unionWithVectorOfVectorsTag `fidl:"u,24,8" fidl_size_v1:"24" fidl_alignment_v1:"8" fidl_size_v1_no_ee:"24" fidl_alignment_v1_no_ee:"8"`
+	V                             [][]*StructSize3Align1 `fidl:"1,,"`
+}
+
+func (u *UnionWithVectorOfVectors) Which() I_unionWithVectorOfVectorsTag {
+	return u.I_unionWithVectorOfVectorsTag
+}
+
+func (u *UnionWithVectorOfVectors) SetV(v [][]*StructSize3Align1) {
+	u.I_unionWithVectorOfVectorsTag = UnionWithVectorOfVectorsV
+	u.V = v
+}
+
+func UnionWithVectorOfVectorsWithV(v [][]*StructSize3Align1) UnionWithVectorOfVectors {
+	var _u UnionWithVectorOfVectors
+	_u.SetV(v)
 	return _u
 }
 
@@ -2706,6 +2642,36 @@ func (u *TableUnionWithVectorStructSandwich) HasS2() bool {
 
 func (u *TableUnionWithVectorStructSandwich) ClearS2() {
 	u.S2Present = false
+}
+
+type TransformerSimpleTable struct {
+	_            struct{} `fidl:"t,16,8" fidl_size_v1:"16" fidl_alignment_v1:"8" fidl_size_v1_no_ee:"16" fidl_alignment_v1_no_ee:"8"`
+	Value        uint32   `fidl:"1"`
+	ValuePresent bool
+}
+
+func (u *TransformerSimpleTable) SetValue(value uint32) {
+	u.Value = value
+	u.ValuePresent = true
+}
+
+func (u *TransformerSimpleTable) GetValue() uint32 {
+	return u.Value
+}
+
+func (u *TransformerSimpleTable) GetValueWithDefault(_default uint32) uint32 {
+	if !u.HasValue() {
+		return _default
+	}
+	return u.Value
+}
+
+func (u *TransformerSimpleTable) HasValue() bool {
+	return u.ValuePresent
+}
+
+func (u *TransformerSimpleTable) ClearValue() {
+	u.ValuePresent = false
 }
 
 type EthernetDeviceInterface _bindings.ChannelProxy
