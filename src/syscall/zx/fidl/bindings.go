@@ -171,7 +171,9 @@ func (b *Binding) dispatch() (shouldWait bool, err error) {
 		return false, ErrUnknownMagic
 	}
 
-	p, shouldRespond, err := b.Stub.DispatchImpl(header.Ordinal, msg[hnb:], handles)
+	ctx := newCtx()
+	ctx.DecodeUnionsFromXUnionBytes = header.HasUnionFromXunionBytes()
+	p, shouldRespond, err := b.Stub.DispatchImpl(header.Ordinal, ctx, msg[hnb:], handles)
 	if err != nil {
 		return false, err
 	}
