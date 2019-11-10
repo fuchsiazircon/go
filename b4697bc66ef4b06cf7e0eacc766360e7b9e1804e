@@ -1,0 +1,89 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "cc87a3b8_bbf23636",
+        "filename": "src/syscall/zx/fidl/bindings.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 174,
+      "author": {
+        "id": 31168
+      },
+      "writtenOn": "2019-11-10T21:31:46Z",
+      "side": 1,
+      "message": "nit:\n```\nctx :\u003d GetUnmarshalCtx...\netc.\n```\nto have shorter lines",
+      "revId": "b4697bc66ef4b06cf7e0eacc766360e7b9e1804e",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "aa16c533_32f78c45",
+        "filename": "src/syscall/zx/fidl/bindings.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 180,
+      "author": {
+        "id": 31168
+      },
+      "writtenOn": "2019-11-10T21:31:46Z",
+      "side": 1,
+      "message": "```\nrespHeader :\u003d ctx.Newheader()\nrespHeader.Ordinal \u003d ...\nrespHeader.Txid \u003d ...\n```",
+      "revId": "b4697bc66ef4b06cf7e0eacc766360e7b9e1804e",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5c92b764_7ae1ed4f",
+        "filename": "src/syscall/zx/fidl/ctx_and_header.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 31168
+      },
+      "writtenOn": "2019-11-10T21:31:46Z",
+      "side": 1,
+      "message": "Better as a method on the header\n```\nfunc (hdr MessageHeader) NewCtx() MarshalerContext {\n```",
+      "revId": "b4697bc66ef4b06cf7e0eacc766360e7b9e1804e",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "68ef2cad_7188e468",
+        "filename": "src/syscall/zx/fidl/ctx_and_header.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 31168
+      },
+      "writtenOn": "2019-11-10T21:31:46Z",
+      "side": 1,
+      "message": "We should have the contra method\n```\nfunc (ctx MarshalerContex) NewHeader() MessageHeader {\n```\nthis function can delegate to a `func NewHeader()` which for instance sets the magic number\nthis way, we centralize all creation of headers and their settings (flags + magic number)\nthe rest (ordinal + transaction id) is dependent on the request/response flow",
+      "revId": "b4697bc66ef4b06cf7e0eacc766360e7b9e1804e",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "db91d64e_7426c43a",
+        "filename": "src/syscall/zx/fidl/interface.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 142,
+      "author": {
+        "id": 31168
+      },
+      "writtenOn": "2019-11-10T21:31:46Z",
+      "side": 1,
+      "message": "This would become\n```\nreqHeader :\u003d ctx.NewHeader()\nreqHeader.Txid \u003d 0 // ...\nreqHader.Ordinal \u003d ordinal\n```\nthe magic number can be set in the function `ctx.NewHeader()`",
+      "revId": "b4697bc66ef4b06cf7e0eacc766360e7b9e1804e",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    }
+  ]
+}
