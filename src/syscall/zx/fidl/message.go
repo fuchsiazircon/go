@@ -12,8 +12,6 @@ import (
 	"syscall/zx"
 )
 
-const FidlWireFormatMagicNumberInitial = 1
-
 // messageBytesPool is a pool of buffers that can fit the data part of any
 // FIDL message.
 var messageBytesPool = sync.Pool{
@@ -28,35 +26,6 @@ var messageHandlesPool = sync.Pool{
 	New: func() interface{} {
 		return make([]zx.Handle, zx.ChannelMaxMessageHandles)
 	},
-}
-
-// MessageHeader represents a transactional message header.
-type MessageHeader struct {
-	_       struct{} `fidl:"s,16,8" fidl_size_v1:"16" fidl_alignment_v1:"8"`
-	Txid    uint32   `fidl:"0" fidl_offset_v1:"0"`
-	Flags   [3]uint8 `fidl:"4" fidl_offset_v1:"4"`
-	Magic   uint8    `fidl:"7" fidl_offset_v1:"7"`
-	Ordinal uint64   `fidl:"8" fidl_offset_v1:"8"`
-}
-
-func (msg *MessageHeader) IsSupportedVersion() bool {
-	return msg.Magic == FidlWireFormatMagicNumberInitial
-}
-
-func (msg *MessageHeader) HasUnionFromXunionBytes() bool {
-	return msg.Flags[0] & 0x01 != 0
-}
-
-func (msg *MessageHeader) SetUnionFromXunionBytes() {
-	msg.Flags[0] |= 0x01
-}
-
-var mMessageHeader = MustCreateMarshaler(MessageHeader{})
-
-var MessageHeaderSize = 16
-
-func (msg *MessageHeader) Marshaler() Marshaler {
-	return mMessageHeader
 }
 
 // MarshalHeaderThenMessage marshals a transactional message
@@ -88,9 +57,7 @@ func UnmarshalHeaderThenMessage(data []byte, handles []zx.Handle, header *Messag
 	if body == nil {
 		return nil
 	}
-	ctx := newCtx()
-	ctx.DecodeUnionsFromXUnionBytes = header.HasUnionFromXunionBytes()
-	if _, _, err := UnmarshalWithContext(ctx, data[hnb:], handles, body); err != nil {
+	if _, _, err := UnmarshalWithContext(header.NewCtx(), data[hnb:], handles, body); err != nil {
 		return err
 	}
 	return nil

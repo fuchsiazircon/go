@@ -506,11 +506,6 @@ type Message interface {
 	Marshaler() Marshaler
 }
 
-type MarshalerContext struct {
-	DecodeUnionsFromXUnionBytes bool
-	EncodeUnionsAsXUnionBytes   bool
-}
-
 type Marshaler interface {
 	// Marshal and unmarshal sizes can be different because they can be context dependent.
 	// e.g. it is possible to write a new format but still read the old format

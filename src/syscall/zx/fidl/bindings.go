@@ -161,23 +161,27 @@ func (b *Binding) dispatch() (shouldWait bool, err error) {
 		}
 	}()
 
-	var header MessageHeader
-	hnb, _, err := Unmarshal(msg, nil, &header)
+	var reqHeader MessageHeader
+	hnb, _, err := Unmarshal(msg, nil, &reqHeader)
 	if err != nil {
 		return false, err
 	}
 
-	if !header.IsSupportedVersion() {
+	if !reqHeader.IsSupportedVersion() {
 		return false, ErrUnknownMagic
 	}
 
-	p, shouldRespond, err := b.Stub.DispatchImpl(header.Ordinal, msg[hnb:], handles)
+	ctx := reqHeader.NewCtx()
+	p, shouldRespond, err := b.Stub.DispatchImplWithCtx(reqHeader.Ordinal, ctx, msg[hnb:], handles)
 	if err != nil {
 		return false, err
 	}
 
 	if shouldRespond {
-		cnb, cnh, err := MarshalHeaderThenMessage(&header, p, respb, resph)
+		respHeader := ctx.NewHeader()
+		respHeader.Ordinal = reqHeader.Ordinal
+		respHeader.Txid = reqHeader.Txid
+		cnb, cnh, err := MarshalHeaderThenMessage(&respHeader, p, respb, resph)
 		if err != nil {
 			return false, err
 		}
