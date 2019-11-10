@@ -171,12 +171,13 @@ func (b *Binding) dispatch() (shouldWait bool, err error) {
 		return false, ErrUnknownMagic
 	}
 
-	p, shouldRespond, err := b.Stub.DispatchImpl(header.Ordinal, msg[hnb:], handles)
+	p, shouldRespond, err := b.Stub.DispatchImplWithCtx(header.Ordinal, GetUnmarshalCtxFromHeader(header), msg[hnb:], handles)
 	if err != nil {
 		return false, err
 	}
 
 	if shouldRespond {
+		InitHeaderFromCtx(&header)
 		cnb, cnh, err := MarshalHeaderThenMessage(&header, p, respb, resph)
 		if err != nil {
 			return false, err

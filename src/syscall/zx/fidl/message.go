@@ -51,6 +51,10 @@ func (msg *MessageHeader) SetUnionFromXunionBytes() {
 	msg.Flags[0] |= 0x01
 }
 
+func (msg *MessageHeader) UnsetUnionFromXunionBytes() {
+	msg.Flags[0] &= ^(uint8(0x01))
+}
+
 var mMessageHeader = MustCreateMarshaler(MessageHeader{})
 
 var MessageHeaderSize = 16
@@ -88,9 +92,7 @@ func UnmarshalHeaderThenMessage(data []byte, handles []zx.Handle, header *Messag
 	if body == nil {
 		return nil
 	}
-	ctx := newCtx()
-	ctx.DecodeUnionsFromXUnionBytes = header.HasUnionFromXunionBytes()
-	if _, _, err := UnmarshalWithContext(ctx, data[hnb:], handles, body); err != nil {
+	if _, _, err := UnmarshalWithContext(GetUnmarshalCtxFromHeader(*header), data[hnb:], handles, body); err != nil {
 		return err
 	}
 	return nil
