@@ -55,13 +55,13 @@ type Proxy interface {
 // It contains logic which is able to dispatch into the correct implementation given
 // the incoming message ordinal and its data.
 type Stub interface {
-	// DispatchImpl dispatches into the appropriate method implementation for a FIDL
+	// DispatchImplWithCtx dispatches into the appropriate method implementation for a FIDL
 	// interface by using the ordinal.
 	//
 	// It also takes the data as bytes and transforms it into arguments usable by
 	// the method implementation. It then optionally returns a response if the
 	// method has a response, in which case, the boolean return value is true.
-	DispatchImpl(ordinal uint64, bytes []byte, handles []zx.Handle) (Message, bool, error)
+	DispatchImplWithCtx(ordinal uint64, ctx MarshalerContext, bytes []byte, handles []zx.Handle) (Message, bool, error)
 }
 
 // ChannelProxy a Proxy that is backed by a channel.
@@ -139,9 +139,7 @@ func (p *ChannelProxy) Send(ordinal uint64, req Message) error {
 		Ordinal: ordinal,
 		Magic:   FidlWireFormatMagicNumberInitial,
 	}
-	if newCtx().EncodeUnionsAsXUnionBytes {
-		header.SetUnionFromXunionBytes()
-	}
+	InitHeaderFromCtx(&header)
 	nb, nh, err := MarshalHeaderThenMessage(&header, req, respb[:], resph[:])
 	if err != nil {
 		return err
@@ -210,9 +208,7 @@ func (p *ChannelProxy) Call(ordinal uint64, req Message, resp Message, gen_ordin
 		Ordinal: ordinal,
 		Magic:   FidlWireFormatMagicNumberInitial,
 	}
-	if newCtx().EncodeUnionsAsXUnionBytes {
-		header.SetUnionFromXunionBytes()
-	}
+	InitHeaderFromCtx(&header)
 	nb, nh, err := MarshalHeaderThenMessage(&header, req, respb[:], resph[:])
 	if err != nil {
 		return err
