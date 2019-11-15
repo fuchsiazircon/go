@@ -1262,11 +1262,6 @@ type Test1Stub struct {
 	Impl Test1
 }
 
-func (s_ *Test1Stub) DispatchImpl(ordinal_ uint64, data_ []byte, handles_ []_zx.Handle) (_bindings.Message, bool, error) {
-	var ctx_ _bindings.MarshalerContext
-	return s_.DispatchImplWithCtx(ordinal_, ctx_, data_, handles_)
-}
-
 func (s_ *Test1Stub) DispatchImplWithCtx(ordinal_ uint64, ctx_ _bindings.MarshalerContext, data_ []byte, handles_ []_zx.Handle) (_bindings.Message, bool, error) {
 	switch ordinal_ {
 	case Test1EchoOrdinal:
@@ -1332,11 +1327,6 @@ func NewEthernetDeviceInterfaceRequest() (EthernetDeviceInterfaceRequest, *Ether
 
 type EthernetDeviceStub struct {
 	Impl EthernetDevice
-}
-
-func (s_ *EthernetDeviceStub) DispatchImpl(ordinal_ uint64, data_ []byte, handles_ []_zx.Handle) (_bindings.Message, bool, error) {
-	var ctx_ _bindings.MarshalerContext
-	return s_.DispatchImplWithCtx(ordinal_, ctx_, data_, handles_)
 }
 
 func (s_ *EthernetDeviceStub) DispatchImplWithCtx(ordinal_ uint64, ctx_ _bindings.MarshalerContext, data_ []byte, handles_ []_zx.Handle) (_bindings.Message, bool, error) {
