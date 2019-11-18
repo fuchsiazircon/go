@@ -20,6 +20,21 @@ import (
 	"syscall/zx/fidl/conformance"
 )
 
+var isV1 = IsV1()
+
+var v1TestDenyList = map[string]bool {
+	"union1": true,
+	"union1-bis": true,
+	"union2": true,
+	"union1-A-uninitialized": true,
+	"union1-A-tag-out-of-bounds": true,
+}
+
+func shouldSkipTestIfV1(testName string) bool {
+	_, ok := v1TestDenyList[testName]
+	return ok
+}
+
 func TestMarshalMessageHeader(t *testing.T) {
 	data := []byte{
 		0x12, 0x34, 0x56, 0x78, // txid
@@ -520,6 +535,9 @@ func check(t *testing.T, input Message, expectSize int) {
 
 func TestCorrectness(t *testing.T) {
 	for _, ex := range general() {
+		if shouldSkipTestIfV1(ex.name) && isV1 {
+			continue
+		}
 		t.Run(ex.name, func(t *testing.T) {
 			check(t, ex.input, ex.expectSize)
 		})
@@ -844,6 +862,9 @@ func TestFailuresMarshal(t *testing.T) {
 		}, ErrInvalidUnionTag},
 	}
 	for _, ex := range cases {
+		if shouldSkipTestIfV1(ex.name) && isV1 {
+			continue
+		}
 		t.Run(ex.name, func(t *testing.T) {
 			var respb [zx.ChannelMaxMessageBytes]byte
 			var resph [zx.ChannelMaxMessageHandles]zx.Handle

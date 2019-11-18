@@ -69,3 +69,7 @@ func (ctx MarshalerContext) NewHeader() MessageHeader {
 	}
 	return header
 }
+
+func IsV1() bool {
+	return newCtx().EncodeUnionsAsXUnionBytes
+}
