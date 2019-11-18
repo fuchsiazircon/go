@@ -20,6 +20,30 @@ import (
 	"syscall/zx/fidl/conformance"
 )
 
+var testCtx = func() MarshalerContext {
+	var hdr MessageHeader
+	ctx := hdr.NewCtx()
+	// The write wire format and read wire format will be the same within all
+	// tests, so set the decode field based on the encode field instead of the
+	// MessageHeader
+	ctx.DecodeUnionsFromXUnionBytes = ctx.EncodeUnionsAsXUnionBytes
+	return ctx
+}()
+var isV1 = testCtx.EncodeUnionsAsXUnionBytes
+
+var v1OnlyList = map[string]bool{
+	"union1":                     true,
+	"union1-bis":                 true,
+	"union2":                     true,
+	"union1-A-uninitialized":     true,
+	"union1-A-tag-out-of-bounds": true,
+}
+
+func shouldSkipTestUntilV1(testName string) bool {
+	_, ok := v1OnlyList[testName]
+	return ok
+}
+
 func TestMarshalMessageHeader(t *testing.T) {
 	data := []byte{
 		0x12, 0x34, 0x56, 0x78, // txid
@@ -324,15 +348,15 @@ func general() []example {
 		{"union1", &TestUnion1{
 			A: u1,
 			B: nil,
-		}, 24}, // A=8(tag+padding)+8(data), B=8(ptr)
+		}, 56}, // A=24(xunion header), B=8(ptr), out-of-line A=24
 		{"union1-bis", &TestUnion1{
 			A: u1,
 			B: &u1,
-		}, 40}, // A=8(tag+padding)+8(data), B=8(ptr), out-of-line A=16
+		}, 64}, // A=24(xunion header), B=24(xunion header), out-of-line A=8, out-of-line B=8
 		{"union2", &TestUnion2{
 			A: []Union1{u1, u1, u1},
 			B: []*Union1{&u1, nil, nil},
-		}, 120}, // A=8(size)+8(ptr), B=8(size)+8(ptr), OOL A=3*16, OOL B=3*8(ptr), OOL B[0]=16
+		}, 208}, // A=8(size)+8(ptr), B=8(size)+8(ptr), OOL A=3*(24+8), OOL B=3*24+8
 
 		// xunions
 		{"xunion1", &TestXUnion1{
@@ -495,7 +519,7 @@ func check(t *testing.T, input Message, expectSize int) {
 	}()
 	var respb [zx.ChannelMaxMessageBytes]byte
 	var resph [zx.ChannelMaxMessageHandles]zx.Handle
-	nb, nh, err := Marshal(input, respb[:], resph[:])
+	nb, nh, err := MarshalWithContext(testCtx, input, respb[:], resph[:])
 	if err != nil {
 		t.Fatalf("marshal: failed: %s", err)
 	}
@@ -503,7 +527,7 @@ func check(t *testing.T, input Message, expectSize int) {
 		t.Fatalf("marshal: expected size %d but got %d: %v", expectSize, nb, respb[:nb])
 	}
 	output := makeDefault(reflect.TypeOf(input))
-	nbActual, nhActual, err := Unmarshal(respb[:nb], resph[:nh], output)
+	nbActual, nhActual, err := UnmarshalWithContext(testCtx, respb[:nb], resph[:nh], output)
 	if err != nil {
 		t.Fatalf("unmarshal: failed: %s", err)
 	}
@@ -520,6 +544,9 @@ func check(t *testing.T, input Message, expectSize int) {
 
 func TestCorrectness(t *testing.T) {
 	for _, ex := range general() {
+		if shouldSkipTestUntilV1(ex.name) && !isV1 {
+			continue
+		}
 		t.Run(ex.name, func(t *testing.T) {
 			check(t, ex.input, ex.expectSize)
 		})
@@ -837,17 +864,20 @@ func TestFailuresMarshal(t *testing.T) {
 		{"union1-A-uninitialized", &TestUnion1{
 			A: Union1{}, // Intentionally don't set any members of the union.
 			B: nil,
-		}, ErrInvalidUnionTag},
+		}, ErrInvalidXUnionTag},
 		{"union1-A-tag-out-of-bounds", &TestUnion1{
 			A: Union1{I_union1Tag: Union1D + 1},
 			B: nil,
-		}, ErrInvalidUnionTag},
+		}, ErrInvalidXUnionTag},
 	}
 	for _, ex := range cases {
+		if shouldSkipTestUntilV1(ex.name) && !isV1 {
+			continue
+		}
 		t.Run(ex.name, func(t *testing.T) {
 			var respb [zx.ChannelMaxMessageBytes]byte
 			var resph [zx.ChannelMaxMessageHandles]zx.Handle
-			_, _, err := Marshal(ex.input, respb[:], resph[:])
+			_, _, err := MarshalWithContext(testCtx, ex.input, respb[:], resph[:])
 			validationErr, ok := err.(ValidationError)
 			if !ok {
 				t.Fatalf("expected ValidationError, was %v", err)
