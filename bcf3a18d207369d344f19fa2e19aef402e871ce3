@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "380ae191_01bed83d",
+        "filename": "src/syscall/zx/fidl/fidl_test/encoding_new_test.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 23,
+      "author": {
+        "id": 44750
+      },
+      "writtenOn": "2019-11-18T19:22:56Z",
+      "side": 1,
+      "message": "Is that possible if this test is in a different package?",
+      "parentUuid": "7a04bd43_1aea0e8b",
+      "revId": "bcf3a18d207369d344f19fa2e19aef402e871ce3",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "7359e5a0_849eddd8",
         "filename": "src/syscall/zx/fidl/fidl_test/encoding_new_test.go",
         "patchSetId": 1
