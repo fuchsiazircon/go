@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "417f194a_cfcfb12d",
+        "filename": "src/syscall/zx/fidl/ctx_and_header.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 76,
+      "author": {
+        "id": 31168
+      },
+      "writtenOn": "2019-11-18T21:20:27Z",
+      "side": 1,
+      "message": "I\u0027ll be insistent here: please do not add exported symbols to a public API if we have no plans to use it. We have to be extremely cautious of our API surface, in all changes we do.",
+      "revId": "64914bb48cf57838e0f4385f3d75dc94c1f74e1d",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    }
+  ]
+}
