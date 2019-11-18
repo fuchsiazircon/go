@@ -69,3 +69,12 @@ func (ctx MarshalerContext) NewHeader() MessageHeader {
 	}
 	return header
 }
+
+// The fidl_test package calls MarshalWithCtx and UnmarshalWithCtx directly, and
+// does not use a MessageHeader to drive the DecodeUnionsFromXUnionBytes field
+// of its MarshalerContext
+func GetTestCtx() MarshalerContext {
+	ctx := newCtx()
+	ctx.DecodeUnionsFromXUnionBytes = ctx.EncodeUnionsAsXUnionBytes
+	return ctx
+}
