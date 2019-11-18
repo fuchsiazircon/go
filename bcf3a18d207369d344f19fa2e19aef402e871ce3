@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "7a04bd43_1aea0e8b",
+        "filename": "src/syscall/zx/fidl/fidl_test/encoding_new_test.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 23,
+      "author": {
+        "id": 31168
+      },
+      "writtenOn": "2019-11-18T18:30:34Z",
+      "side": 1,
+      "message": "You should be able to directly write `newCtx().EncodeUnionsAsXUnionBytes` or\n```\nfunc() bool {\n    return newCtx().EncodeUnionsAsXUnionBytes\n}()\n```\nhere.\n\nWe should be careful about growing the API surface of public things, i.e. here `IsV1` becomes exported, and all could depend on it, it ties our hand long term.",
+      "revId": "bcf3a18d207369d344f19fa2e19aef402e871ce3",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7359e5a0_849eddd8",
+        "filename": "src/syscall/zx/fidl/fidl_test/encoding_new_test.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 207,
+      "author": {
+        "id": 31168
+      },
+      "writtenOn": "2019-11-18T18:30:34Z",
+      "side": 1,
+      "message": "We instead need to record the `expectedSizeOld`, and `expectedSizeV1` and choose it conditionally, rather than disable tests",
+      "revId": "bcf3a18d207369d344f19fa2e19aef402e871ce3",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    }
+  ]
+}
