@@ -16,6 +16,24 @@
       "revId": "64914bb48cf57838e0f4385f3d75dc94c1f74e1d",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "93a570a1_50986a6e",
+        "filename": "src/syscall/zx/fidl/ctx_and_header.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 76,
+      "author": {
+        "id": 44750
+      },
+      "writtenOn": "2019-11-18T21:35:09Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "417f194a_cfcfb12d",
+      "revId": "64914bb48cf57838e0f4385f3d75dc94c1f74e1d",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
     }
   ]
 }
