@@ -280,6 +280,7 @@ func createMarshaler(typ reflect.Type) (Marshaler, error) {
 		}
 		return mXUnion{
 			fields:       ordinalToFields,
+			ordinals:     ordinals,
 			sizeOld:      sizeOld,
 			alignmentOld: alignmentOld,
 			sizeV1:       sizeV1,
@@ -307,6 +308,7 @@ func mUnionToMXUnion(m mUnion) mXUnion {
 	}
 	return mXUnion{
 		fields:        ordinalToFields,
+		ordinals:      m.ordinals,
 		unionToXunion: true,
 		sizeV1:        m.sizeV1,
 		alignmentV1:   m.alignmentV1,
@@ -747,6 +749,7 @@ func (m mUnion) unmarshal(ctx MarshalerContext, in *decoder, v reflect.Value) er
 
 type mXUnion struct {
 	fields                map[int]mField
+	ordinals              []int
 	unionToXunion         bool
 	sizeOld, alignmentOld int
 	sizeV1, alignmentV1   int
@@ -768,8 +771,18 @@ func (m mXUnion) getUnmarshalSize(ctx MarshalerContext) int {
 }
 
 func (m mXUnion) marshal(ctx MarshalerContext, v reflect.Value, out *encoder) error {
-	// Ordinal.
-	ordinal := int(v.Field(0).Uint())
+	var ordinal int
+	if m.unionToXunion {
+		// Unions store the active field index in Field(0), which could be
+		// different from the xunion ordinal if there are reserved variants.
+		fieldIndex := int(v.Field(0).Uint())
+		if !(fieldIndex >= 1 && fieldIndex <= len(m.ordinals)) {
+			return newValueError(ErrInvalidUnionTag, fieldIndex)
+		}
+		ordinal = m.ordinals[fieldIndex-1]
+	} else {
+		ordinal = int(v.Field(0).Uint())
+	}
 	field, ok := m.fields[ordinal]
 	if !ok {
 		return newValueError(ErrInvalidXUnionTag, ordinal)
@@ -857,11 +870,13 @@ func (m mXUnion) unmarshalWithOptSpecified(ctx MarshalerContext, in *decoder, v 
 		v = v.Elem()
 	}
 
-	ordinalToSet := ordinal
+	ordinalOrFieldIndex := ordinal
 	if m.unionToXunion {
-		ordinalToSet = uint64(field.index)
+		// Unions store the active field index in Field(0), which could be
+		// different from the xunion ordinal if there are reserved variants.
+		ordinalOrFieldIndex = uint64(field.index)
 	}
-	v.Field(0).SetUint(ordinalToSet)
+	v.Field(0).SetUint(ordinalOrFieldIndex)
 
 	var mode unmarshalEnvelopeMode
 	if optAllowed {
