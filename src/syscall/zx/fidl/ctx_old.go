@@ -8,6 +8,6 @@ package fidl
 
 func newCtx() MarshalerContext {
 	return MarshalerContext{
-		EncodeUnionsAsXUnionBytes: false,
+		EncodeUnionsAsXUnionBytes: true,
 	}
 }
