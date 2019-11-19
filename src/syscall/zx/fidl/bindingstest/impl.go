@@ -1220,20 +1220,20 @@ func (p *Test1Interface) Echo(in *string) (*string, error) {
 		In: in,
 	}
 	resp_ := &test1EchoResponse{}
-	err := ((*_bindings.ChannelProxy)(p)).Call(Test1EchoOrdinal, req_, resp_, Test1EchoOrdinal, Test1EchoGenOrdinal)
+	err := ((*_bindings.ChannelProxy)(p)).Call(Test1EchoGenOrdinal, req_, resp_, Test1EchoOrdinal, Test1EchoGenOrdinal)
 	return resp_.Out, err
 }
 
 func (p *Test1Interface) NoResponse() error {
 	var req_ _bindings.Message
-	err := ((*_bindings.ChannelProxy)(p)).Send(Test1NoResponseOrdinal, req_)
+	err := ((*_bindings.ChannelProxy)(p)).Send(Test1NoResponseGenOrdinal, req_)
 	return err
 }
 
 func (p *Test1Interface) EmptyResponse() error {
 	var req_ _bindings.Message
 	var resp_ _bindings.Message
-	err := ((*_bindings.ChannelProxy)(p)).Call(Test1EmptyResponseOrdinal, req_, resp_, Test1EmptyResponseOrdinal, Test1EmptyResponseGenOrdinal)
+	err := ((*_bindings.ChannelProxy)(p)).Call(Test1EmptyResponseGenOrdinal, req_, resp_, Test1EmptyResponseOrdinal, Test1EmptyResponseGenOrdinal)
 	return err
 }
 
@@ -1313,7 +1313,7 @@ func (p *Test1EventProxy) Surprise(foo string) error {
 	event_ := &test1SurpriseResponse{
 		Foo: foo,
 	}
-	return ((*_bindings.ChannelProxy)(p)).Send(Test1SurpriseOrdinal, event_)
+	return ((*_bindings.ChannelProxy)(p)).Send(Test1SurpriseGenOrdinal, event_)
 }
 
 type EthernetDeviceInterface _bindings.ChannelProxy
