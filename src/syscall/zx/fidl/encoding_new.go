@@ -777,7 +777,7 @@ func (m mXUnion) marshal(ctx MarshalerContext, v reflect.Value, out *encoder) er
 		// different from the xunion ordinal if there are reserved variants.
 		fieldIndex := int(v.Field(0).Uint())
 		if !(fieldIndex >= 1 && fieldIndex <= len(m.ordinals)) {
-			return newValueError(ErrInvalidUnionTag, fieldIndex)
+			return newValueError(ErrInvalidXUnionTag, fieldIndex)
 		}
 		ordinal = m.ordinals[fieldIndex-1]
 	} else {
