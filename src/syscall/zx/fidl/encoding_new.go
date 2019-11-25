@@ -191,7 +191,7 @@ func createMarshaler(typ reflect.Type) (Marshaler, error) {
 		sizeOld      = marshalerBounds[0]
 		alignmentOld = marshalerBounds[1]
 		fields       []mField
-		ordinals     []int
+		ordinals     []uint64
 		offsetsOld   []int
 		offsetsV1    []int
 	)
@@ -213,7 +213,7 @@ func createMarshaler(typ reflect.Type) (Marshaler, error) {
 			fieldBounds = actualBounds
 		case unionTag, xunionTag, strictXunionTag, tableTag:
 			ordinal, actualBounds := fieldBounds.pop()
-			ordinals = append(ordinals, ordinal)
+			ordinals = append(ordinals, uint64(ordinal))
 			fieldBounds = actualBounds
 		default:
 		}
@@ -274,7 +274,7 @@ func createMarshaler(typ reflect.Type) (Marshaler, error) {
 	case xunionTag, strictXunionTag:
 		strictness := strictness(kind == strictXunionTag)
 
-		ordinalToFields := make(map[int]mField)
+		ordinalToFields := make(map[uint64]mField)
 		for i := 0; i < len(fields); i++ {
 			ordinalToFields[ordinals[i]] = fields[i]
 		}
@@ -302,7 +302,7 @@ func createMarshaler(typ reflect.Type) (Marshaler, error) {
 }
 
 func mUnionToMXUnion(m mUnion) mXUnion {
-	ordinalToFields := make(map[int]mField)
+	ordinalToFields := make(map[uint64]mField)
 	for i := 0; i < len(m.fields); i++ {
 		ordinalToFields[m.ordinals[i]] = m.fields[i]
 	}
@@ -650,7 +650,7 @@ func (_ mEmptyStruct) unmarshal(ctx MarshalerContext, in *decoder, v reflect.Val
 
 type mUnion struct {
 	fields                []mField
-	ordinals              []int
+	ordinals              []uint64
 	sizeOld, alignmentOld int
 	sizeV1, alignmentV1   int
 
@@ -748,8 +748,8 @@ func (m mUnion) unmarshal(ctx MarshalerContext, in *decoder, v reflect.Value) er
 }
 
 type mXUnion struct {
-	fields                map[int]mField
-	ordinals              []int
+	fields                map[uint64]mField
+	ordinals              []uint64
 	unionToXunion         bool
 	sizeOld, alignmentOld int
 	sizeV1, alignmentV1   int
@@ -771,7 +771,7 @@ func (m mXUnion) getUnmarshalSize(ctx MarshalerContext) int {
 }
 
 func (m mXUnion) marshal(ctx MarshalerContext, v reflect.Value, out *encoder) error {
-	var ordinal int
+	var ordinal uint64
 	if m.unionToXunion {
 		// Unions store the active field index in Field(0), which could be
 		// different from the xunion ordinal if there are reserved variants.
@@ -781,13 +781,13 @@ func (m mXUnion) marshal(ctx MarshalerContext, v reflect.Value, out *encoder) er
 		}
 		ordinal = m.ordinals[fieldIndex-1]
 	} else {
-		ordinal = int(v.Field(0).Uint())
+		ordinal = v.Field(0).Uint()
 	}
 	field, ok := m.fields[ordinal]
 	if !ok {
 		return newValueError(ErrInvalidXUnionTag, ordinal)
 	}
-	out.writeUint(uint64(ordinal), 8)
+	out.writeUint(ordinal, 8)
 
 	// Field.
 	if err := marshalEnvelopePresent(ctx, field, v.Field(field.index), out); err != nil {
@@ -806,17 +806,9 @@ func (m mXUnion) unmarshalWithOptSpecified(ctx MarshalerContext, in *decoder, v 
 	// in order to reflectively create a pointer container.
 	optAllowed := typ != nil
 
-	ordinal, err := in.readUint(4)
+	ordinal, err := in.readUint(8)
 	if err != nil {
 		return err
-	}
-
-	padding, err := in.readUint(4)
-	if err != nil {
-		return err
-	}
-	if padding != 0 {
-		return newValueError(ErrNonZeroPadding, padding)
 	}
 
 	// ordinal=0 indicates that there MUST be no envelope.
@@ -837,7 +829,7 @@ func (m mXUnion) unmarshalWithOptSpecified(ctx MarshalerContext, in *decoder, v 
 
 	// If we reach here, ordinal != 0.
 
-	field, ok := m.fields[int(ordinal)]
+	field, ok := m.fields[ordinal]
 	if !ok {
 		if m.strictness == isStrict {
 			return newValueError(ErrInvalidXUnionTag, ordinal)
@@ -926,7 +918,7 @@ func (m mOptXUnion) unmarshal(ctx MarshalerContext, in *decoder, v reflect.Value
 
 type mTable struct {
 	fields                []mField
-	ordinals              []int
+	ordinals              []uint64
 	sizeOld, alignmentOld int
 	sizeV1, alignmentV1   int
 }
@@ -1095,7 +1087,7 @@ func unmarshalEnvelope(ctx MarshalerContext, m Marshaler, in *decoder, v reflect
 func (m mTable) marshal(ctx MarshalerContext, v reflect.Value, out *encoder) error {
 	// Determining max ordinal.
 	var (
-		maxOrdinal   int
+		maxOrdinal   uint64
 		numKnown     = len(m.ordinals)
 		fieldPresent = make([]bool, numKnown)
 	)
@@ -1110,7 +1102,7 @@ func (m mTable) marshal(ctx MarshalerContext, v reflect.Value, out *encoder) err
 	}
 
 	// Vector of envelopes header.
-	out.writeUint(uint64(maxOrdinal), 8)
+	out.writeUint(maxOrdinal, 8)
 	out.writeUint(allocPresent, 8)
 
 	// Early exit on empty table.
@@ -1120,12 +1112,12 @@ func (m mTable) marshal(ctx MarshalerContext, v reflect.Value, out *encoder) err
 
 	// Encode in the out-of-line object.
 	oldHead := out.head
-	out.head = out.newObject(maxOrdinal * envelopeSize)
+	out.head = out.newObject(int(maxOrdinal) * envelopeSize)
 
 	// Envelopes.
 	var (
-		ordinal                          = 1
-		index, fieldIndex, presenceIndex = 0, 1, 2
+		ordinal                          uint64 = 1
+		index, fieldIndex, presenceIndex        = 0, 1, 2
 	)
 	for ordinal <= maxOrdinal {
 		fieldKnown := index < numKnown && ordinal == m.ordinals[index]
@@ -1162,7 +1154,7 @@ func (m mTable) unmarshal(ctx MarshalerContext, in *decoder, v reflect.Value) er
 	if mou > uint64(^uint(0)) {
 		return newValueError(ErrUnexpectedOrdinal, v)
 	}
-	maxOrdinal := int(mou)
+	maxOrdinal := mou
 
 	allocPtr, err := in.readUint(8)
 	if err != nil {
@@ -1184,12 +1176,12 @@ func (m mTable) unmarshal(ctx MarshalerContext, in *decoder, v reflect.Value) er
 
 	// Envelopes.
 	var (
-		numKnown                         = len(m.ordinals)
-		ordinal                          = 1
-		index, fieldIndex, presenceIndex = 0, 1, 2
+		numKnown                                = len(m.ordinals)
+		ordinal                          uint64 = 1
+		index, fieldIndex, presenceIndex        = 0, 1, 2
 	)
 	tableBodyHead := in.nextObject
-	in.nextObject += maxOrdinal * envelopeSize
+	in.nextObject += int(maxOrdinal) * envelopeSize
 	oldHead := in.head
 	in.head = tableBodyHead
 	for ordinal <= maxOrdinal {

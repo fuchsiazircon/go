@@ -87,9 +87,9 @@ func TestCheckUnmarshalReadSize(t *testing.T) {
 	}
 }
 
-func TestEnvelopeBadPadding(t *testing.T) {
+func Test64bitOrdinal(t *testing.T) {
 	input := []byte{
-		0x21, 0xEB, 0x7E, 0x76, 0x55, 0x55, 0x55, 0x55, // ordinal + invalid padding
+		0x21, 0xEB, 0x7E, 0x76, 0x55, 0x55, 0x55, 0x55, // 64bit ordinal
 		0x08, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, // byte + handle count
 		0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff, // envelope present
 		0xef, 0xbe, 0xad, 0xde, 0x11, 0xba, 0x5e, 0xba, // data
@@ -97,13 +97,8 @@ func TestEnvelopeBadPadding(t *testing.T) {
 
 	var message XUnion1Struct
 	_, _, err := Unmarshal(input, nil, &message)
-	if err == nil {
-		t.Fatalf("Unmarshal() returned nil error")
-	}
-
-	errCode := err.(ValidationError).Code()
-	if errCode != ErrNonZeroPadding {
-		t.Fatalf("Unmarshal() returned %d", errCode)
+	if err != nil {
+		t.Fatalf("Unmarshal() failed: %s", err)
 	}
 }
 
