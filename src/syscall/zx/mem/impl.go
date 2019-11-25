@@ -69,7 +69,7 @@ func (msg *Range) Marshaler() _bindings.Marshaler {
 	return _mRange
 }
 
-type I_dataTag uint32
+type I_dataTag uint64
 
 const (
 	Data_unknownData = 0          // 0x00000000
@@ -103,8 +103,8 @@ func (_m *Data) Which() I_dataTag {
 	}
 }
 
-func (_m *Data) Ordinal() uint32 {
-	return uint32(_m.I_dataTag)
+func (_m *Data) Ordinal() uint64 {
+	return uint64(_m.I_dataTag)
 }
 
 func (_m *Data) SetBytes(bytes []uint8) {

@@ -826,7 +826,7 @@ func IpAddressConfigWithDhcp(dhcp bool) IpAddressConfig {
 	return _u
 }
 
-type I_xUnion1Tag uint32
+type I_xUnion1Tag uint64
 
 const (
 	XUnion1_unknownData = 0 // 0x00000000
@@ -856,8 +856,8 @@ func (_m *XUnion1) Which() I_xUnion1Tag {
 	}
 }
 
-func (_m *XUnion1) Ordinal() uint32 {
-	return uint32(_m.I_xUnion1Tag)
+func (_m *XUnion1) Ordinal() uint64 {
+	return uint64(_m.I_xUnion1Tag)
 }
 
 func (_m *XUnion1) SetA(a [3]int8) {
@@ -893,7 +893,7 @@ func XUnion1WithD(d float32) XUnion1 {
 	return _u
 }
 
-type I_xUnionInsideXUnionTag uint32
+type I_xUnionInsideXUnionTag uint64
 
 const (
 	XUnionInsideXUnion_unknownData = 0 // 0x00000000
@@ -919,8 +919,8 @@ func (_m *XUnionInsideXUnion) Which() I_xUnionInsideXUnionTag {
 	}
 }
 
-func (_m *XUnionInsideXUnion) Ordinal() uint32 {
-	return uint32(_m.I_xUnionInsideXUnionTag)
+func (_m *XUnionInsideXUnion) Ordinal() uint64 {
+	return uint64(_m.I_xUnionInsideXUnionTag)
 }
 
 func (_m *XUnionInsideXUnion) SetA(a float32) {
@@ -945,7 +945,7 @@ func XUnionInsideXUnionWithB(b XUnion1) XUnionInsideXUnion {
 	return _u
 }
 
-type I_strictXUnion1Tag uint32
+type I_strictXUnion1Tag uint64
 
 const (
 	StrictXUnion1A = 1988029217 // 0x767eeb21
@@ -964,8 +964,8 @@ func (_m *StrictXUnion1) Which() I_strictXUnion1Tag {
 	return _m.I_strictXUnion1Tag
 }
 
-func (_m *StrictXUnion1) Ordinal() uint32 {
-	return uint32(_m.I_strictXUnion1Tag)
+func (_m *StrictXUnion1) Ordinal() uint64 {
+	return uint64(_m.I_strictXUnion1Tag)
 }
 
 func (_m *StrictXUnion1) SetA(a [3]int8) {
@@ -1262,11 +1262,6 @@ type Test1Stub struct {
 	Impl Test1
 }
 
-func (s_ *Test1Stub) DispatchImpl(ordinal_ uint64, data_ []byte, handles_ []_zx.Handle) (_bindings.Message, bool, error) {
-	var ctx_ _bindings.MarshalerContext
-	return s_.DispatchImplWithCtx(ordinal_, ctx_, data_, handles_)
-}
-
 func (s_ *Test1Stub) DispatchImplWithCtx(ordinal_ uint64, ctx_ _bindings.MarshalerContext, data_ []byte, handles_ []_zx.Handle) (_bindings.Message, bool, error) {
 	switch ordinal_ {
 	case Test1EchoOrdinal:
@@ -1332,11 +1327,6 @@ func NewEthernetDeviceInterfaceRequest() (EthernetDeviceInterfaceRequest, *Ether
 
 type EthernetDeviceStub struct {
 	Impl EthernetDevice
-}
-
-func (s_ *EthernetDeviceStub) DispatchImpl(ordinal_ uint64, data_ []byte, handles_ []_zx.Handle) (_bindings.Message, bool, error) {
-	var ctx_ _bindings.MarshalerContext
-	return s_.DispatchImplWithCtx(ordinal_, ctx_, data_, handles_)
 }
 
 func (s_ *EthernetDeviceStub) DispatchImplWithCtx(ordinal_ uint64, ctx_ _bindings.MarshalerContext, data_ []byte, handles_ []_zx.Handle) (_bindings.Message, bool, error) {
