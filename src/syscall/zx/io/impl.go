@@ -672,8 +672,8 @@ func (p *NodeInterface) Clone(flags uint32, object NodeInterfaceRequest) error {
 		Flags:  flags,
 		Object: object,
 	}
-	err := ((*_bindings.ChannelProxy)(p)).Send(NodeCloneGenOrdinal, req_)
-	return err
+	err_ := ((*_bindings.ChannelProxy)(p)).Send(NodeCloneGenOrdinal, req_)
+	return err_
 }
 
 // Terminates connection with object.
@@ -682,8 +682,8 @@ func (p *NodeInterface) Clone(flags uint32, object NodeInterfaceRequest) error {
 func (p *NodeInterface) Close() (int32, error) {
 	var req_ _bindings.Message
 	resp_ := &nodeCloseResponse{}
-	err := ((*_bindings.ChannelProxy)(p)).Call(NodeCloseGenOrdinal, req_, resp_, NodeCloseOrdinal, NodeCloseGenOrdinal)
-	return resp_.S, err
+	err_ := ((*_bindings.ChannelProxy)(p)).Call(NodeCloseGenOrdinal, req_, resp_, NodeCloseOrdinal, NodeCloseGenOrdinal)
+	return resp_.S, err_
 }
 
 // Returns extra information about the type of the object.
@@ -693,8 +693,8 @@ func (p *NodeInterface) Close() (int32, error) {
 func (p *NodeInterface) Describe() (NodeInfo, error) {
 	var req_ _bindings.Message
 	resp_ := &nodeDescribeResponse{}
-	err := ((*_bindings.ChannelProxy)(p)).Call(NodeDescribeGenOrdinal, req_, resp_, NodeDescribeOrdinal, NodeDescribeGenOrdinal)
-	return resp_.Info, err
+	err_ := ((*_bindings.ChannelProxy)(p)).Call(NodeDescribeGenOrdinal, req_, resp_, NodeDescribeOrdinal, NodeDescribeGenOrdinal)
+	return resp_.Info, err_
 }
 
 // An event produced eagerly by a FIDL server if requested by `OPEN_FLAG_DESCRIBE`.
@@ -704,8 +704,8 @@ func (p *NodeInterface) Describe() (NodeInfo, error) {
 // (the same as would be returned by `Describe`).
 func (p *NodeInterface) ExpectOnOpen() (int32, *NodeInfo, error) {
 	resp_ := &nodeOnOpenResponse{}
-	err := ((*_bindings.ChannelProxy)(p)).Recv(NodeOnOpenOrdinal, resp_, NodeOnOpenGenOrdinal)
-	return resp_.S, resp_.Info, err
+	err_ := ((*_bindings.ChannelProxy)(p)).Recv(NodeOnOpenOrdinal, resp_, NodeOnOpenGenOrdinal)
+	return resp_.S, resp_.Info, err_
 }
 
 // Synchronizes updates to the node to the underlying media, if it exists.
@@ -714,8 +714,8 @@ func (p *NodeInterface) ExpectOnOpen() (int32, *NodeInfo, error) {
 func (p *NodeInterface) Sync() (int32, error) {
 	var req_ _bindings.Message
 	resp_ := &nodeSyncResponse{}
-	err := ((*_bindings.ChannelProxy)(p)).Call(NodeSyncGenOrdinal, req_, resp_, NodeSyncOrdinal, NodeSyncGenOrdinal)
-	return resp_.S, err
+	err_ := ((*_bindings.ChannelProxy)(p)).Call(NodeSyncGenOrdinal, req_, resp_, NodeSyncOrdinal, NodeSyncGenOrdinal)
+	return resp_.S, err_
 }
 
 // Acquires information about the node.
@@ -724,8 +724,8 @@ func (p *NodeInterface) Sync() (int32, error) {
 func (p *NodeInterface) GetAttr() (int32, NodeAttributes, error) {
 	var req_ _bindings.Message
 	resp_ := &nodeGetAttrResponse{}
-	err := ((*_bindings.ChannelProxy)(p)).Call(NodeGetAttrGenOrdinal, req_, resp_, NodeGetAttrOrdinal, NodeGetAttrGenOrdinal)
-	return resp_.S, resp_.Attributes, err
+	err_ := ((*_bindings.ChannelProxy)(p)).Call(NodeGetAttrGenOrdinal, req_, resp_, NodeGetAttrOrdinal, NodeGetAttrGenOrdinal)
+	return resp_.S, resp_.Attributes, err_
 }
 
 // Updates information about the node.
@@ -738,8 +738,8 @@ func (p *NodeInterface) SetAttr(flags uint32, attributes NodeAttributes) (int32,
 		Attributes: attributes,
 	}
 	resp_ := &nodeSetAttrResponse{}
-	err := ((*_bindings.ChannelProxy)(p)).Call(NodeSetAttrGenOrdinal, req_, resp_, NodeSetAttrOrdinal, NodeSetAttrGenOrdinal)
-	return resp_.S, err
+	err_ := ((*_bindings.ChannelProxy)(p)).Call(NodeSetAttrGenOrdinal, req_, resp_, NodeSetAttrOrdinal, NodeSetAttrGenOrdinal)
+	return resp_.S, err_
 }
 
 // Acquires the `Directory.Open` rights and flags used to access this file.
@@ -750,8 +750,8 @@ func (p *NodeInterface) SetAttr(flags uint32, attributes NodeAttributes) (int32,
 func (p *NodeInterface) NodeGetFlags() (int32, uint32, error) {
 	var req_ _bindings.Message
 	resp_ := &nodeNodeGetFlagsResponse{}
-	err := ((*_bindings.ChannelProxy)(p)).Call(NodeNodeGetFlagsGenOrdinal, req_, resp_, NodeNodeGetFlagsOrdinal, NodeNodeGetFlagsGenOrdinal)
-	return resp_.S, resp_.Flags, err
+	err_ := ((*_bindings.ChannelProxy)(p)).Call(NodeNodeGetFlagsGenOrdinal, req_, resp_, NodeNodeGetFlagsOrdinal, NodeNodeGetFlagsGenOrdinal)
+	return resp_.S, resp_.Flags, err_
 }
 
 // Changes the `Directory.Open` flags used to access the file.
@@ -766,8 +766,8 @@ func (p *NodeInterface) NodeSetFlags(flags uint32) (int32, error) {
 		Flags: flags,
 	}
 	resp_ := &nodeNodeSetFlagsResponse{}
-	err := ((*_bindings.ChannelProxy)(p)).Call(NodeNodeSetFlagsGenOrdinal, req_, resp_, NodeNodeSetFlagsOrdinal, NodeNodeSetFlagsGenOrdinal)
-	return resp_.S, err
+	err_ := ((*_bindings.ChannelProxy)(p)).Call(NodeNodeSetFlagsGenOrdinal, req_, resp_, NodeNodeSetFlagsOrdinal, NodeNodeSetFlagsGenOrdinal)
+	return resp_.S, err_
 }
 
 // Node defines the minimal interface for entities which can be accessed in a filesystem.
@@ -1338,8 +1338,8 @@ func (p *FileInterface) Clone(flags uint32, object NodeInterfaceRequest) error {
 		Flags:  flags,
 		Object: object,
 	}
-	err := ((*_bindings.ChannelProxy)(p)).Send(FileCloneGenOrdinal, req_)
-	return err
+	err_ := ((*_bindings.ChannelProxy)(p)).Send(FileCloneGenOrdinal, req_)
+	return err_
 }
 
 // Terminates connection with object.
@@ -1348,8 +1348,8 @@ func (p *FileInterface) Clone(flags uint32, object NodeInterfaceRequest) error {
 func (p *FileInterface) Close() (int32, error) {
 	var req_ _bindings.Message
 	resp_ := &fileCloseResponse{}
-	err := ((*_bindings.ChannelProxy)(p)).Call(FileCloseGenOrdinal, req_, resp_, FileCloseOrdinal, FileCloseGenOrdinal)
-	return resp_.S, err
+	err_ := ((*_bindings.ChannelProxy)(p)).Call(FileCloseGenOrdinal, req_, resp_, FileCloseOrdinal, FileCloseGenOrdinal)
+	return resp_.S, err_
 }
 
 // Returns extra information about the type of the object.
@@ -1359,8 +1359,8 @@ func (p *FileInterface) Close() (int32, error) {
 func (p *FileInterface) Describe() (NodeInfo, error) {
 	var req_ _bindings.Message
 	resp_ := &fileDescribeResponse{}
-	err := ((*_bindings.ChannelProxy)(p)).Call(FileDescribeGenOrdinal, req_, resp_, FileDescribeOrdinal, FileDescribeGenOrdinal)
-	return resp_.Info, err
+	err_ := ((*_bindings.ChannelProxy)(p)).Call(FileDescribeGenOrdinal, req_, resp_, FileDescribeOrdinal, FileDescribeGenOrdinal)
+	return resp_.Info, err_
 }
 
 // An event produced eagerly by a FIDL server if requested by `OPEN_FLAG_DESCRIBE`.
@@ -1370,8 +1370,8 @@ func (p *FileInterface) Describe() (NodeInfo, error) {
 // (the same as would be returned by `Describe`).
 func (p *FileInterface) ExpectOnOpen() (int32, *NodeInfo, error) {
 	resp_ := &fileOnOpenResponse{}
-	err := ((*_bindings.ChannelProxy)(p)).Recv(FileOnOpenOrdinal, resp_, FileOnOpenGenOrdinal)
-	return resp_.S, resp_.Info, err
+	err_ := ((*_bindings.ChannelProxy)(p)).Recv(FileOnOpenOrdinal, resp_, FileOnOpenGenOrdinal)
+	return resp_.S, resp_.Info, err_
 }
 
 // Synchronizes updates to the node to the underlying media, if it exists.
@@ -1380,8 +1380,8 @@ func (p *FileInterface) ExpectOnOpen() (int32, *NodeInfo, error) {
 func (p *FileInterface) Sync() (int32, error) {
 	var req_ _bindings.Message
 	resp_ := &fileSyncResponse{}
-	err := ((*_bindings.ChannelProxy)(p)).Call(FileSyncGenOrdinal, req_, resp_, FileSyncOrdinal, FileSyncGenOrdinal)
-	return resp_.S, err
+	err_ := ((*_bindings.ChannelProxy)(p)).Call(FileSyncGenOrdinal, req_, resp_, FileSyncOrdinal, FileSyncGenOrdinal)
+	return resp_.S, err_
 }
 
 // Acquires information about the node.
@@ -1390,8 +1390,8 @@ func (p *FileInterface) Sync() (int32, error) {
 func (p *FileInterface) GetAttr() (int32, NodeAttributes, error) {
 	var req_ _bindings.Message
 	resp_ := &fileGetAttrResponse{}
-	err := ((*_bindings.ChannelProxy)(p)).Call(FileGetAttrGenOrdinal, req_, resp_, FileGetAttrOrdinal, FileGetAttrGenOrdinal)
-	return resp_.S, resp_.Attributes, err
+	err_ := ((*_bindings.ChannelProxy)(p)).Call(FileGetAttrGenOrdinal, req_, resp_, FileGetAttrOrdinal, FileGetAttrGenOrdinal)
+	return resp_.S, resp_.Attributes, err_
 }
 
 // Updates information about the node.
@@ -1404,8 +1404,8 @@ func (p *FileInterface) SetAttr(flags uint32, attributes NodeAttributes) (int32,
 		Attributes: attributes,
 	}
 	resp_ := &fileSetAttrResponse{}
-	err := ((*_bindings.ChannelProxy)(p)).Call(FileSetAttrGenOrdinal, req_, resp_, FileSetAttrOrdinal, FileSetAttrGenOrdinal)
-	return resp_.S, err
+	err_ := ((*_bindings.ChannelProxy)(p)).Call(FileSetAttrGenOrdinal, req_, resp_, FileSetAttrOrdinal, FileSetAttrGenOrdinal)
+	return resp_.S, err_
 }
 
 // Acquires the `Directory.Open` rights and flags used to access this file.
@@ -1416,8 +1416,8 @@ func (p *FileInterface) SetAttr(flags uint32, attributes NodeAttributes) (int32,
 func (p *FileInterface) NodeGetFlags() (int32, uint32, error) {
 	var req_ _bindings.Message
 	resp_ := &fileNodeGetFlagsResponse{}
-	err := ((*_bindings.ChannelProxy)(p)).Call(FileNodeGetFlagsGenOrdinal, req_, resp_, FileNodeGetFlagsOrdinal, FileNodeGetFlagsGenOrdinal)
-	return resp_.S, resp_.Flags, err
+	err_ := ((*_bindings.ChannelProxy)(p)).Call(FileNodeGetFlagsGenOrdinal, req_, resp_, FileNodeGetFlagsOrdinal, FileNodeGetFlagsGenOrdinal)
+	return resp_.S, resp_.Flags, err_
 }
 
 // Changes the `Directory.Open` flags used to access the file.
@@ -1432,8 +1432,8 @@ func (p *FileInterface) NodeSetFlags(flags uint32) (int32, error) {
 		Flags: flags,
 	}
 	resp_ := &fileNodeSetFlagsResponse{}
-	err := ((*_bindings.ChannelProxy)(p)).Call(FileNodeSetFlagsGenOrdinal, req_, resp_, FileNodeSetFlagsOrdinal, FileNodeSetFlagsGenOrdinal)
-	return resp_.S, err
+	err_ := ((*_bindings.ChannelProxy)(p)).Call(FileNodeSetFlagsGenOrdinal, req_, resp_, FileNodeSetFlagsOrdinal, FileNodeSetFlagsGenOrdinal)
+	return resp_.S, err_
 }
 
 // Reads `count` bytes at the seek offset.
@@ -1445,8 +1445,8 @@ func (p *FileInterface) Read(count uint64) (int32, []uint8, error) {
 		Count: count,
 	}
 	resp_ := &fileReadResponse{}
-	err := ((*_bindings.ChannelProxy)(p)).Call(FileReadGenOrdinal, req_, resp_, FileReadOrdinal, FileReadGenOrdinal)
-	return resp_.S, resp_.Data, err
+	err_ := ((*_bindings.ChannelProxy)(p)).Call(FileReadGenOrdinal, req_, resp_, FileReadOrdinal, FileReadGenOrdinal)
+	return resp_.S, resp_.Data, err_
 }
 
 // Reads `count` bytes at the provided offset.
@@ -1459,8 +1459,8 @@ func (p *FileInterface) ReadAt(count uint64, offset uint64) (int32, []uint8, err
 		Offset: offset,
 	}
 	resp_ := &fileReadAtResponse{}
-	err := ((*_bindings.ChannelProxy)(p)).Call(FileReadAtGenOrdinal, req_, resp_, FileReadAtOrdinal, FileReadAtGenOrdinal)
-	return resp_.S, resp_.Data, err
+	err_ := ((*_bindings.ChannelProxy)(p)).Call(FileReadAtGenOrdinal, req_, resp_, FileReadAtOrdinal, FileReadAtGenOrdinal)
+	return resp_.S, resp_.Data, err_
 }
 
 // Writes data at the seek offset.
@@ -1472,8 +1472,8 @@ func (p *FileInterface) Write(data []uint8) (int32, uint64, error) {
 		Data: data,
 	}
 	resp_ := &fileWriteResponse{}
-	err := ((*_bindings.ChannelProxy)(p)).Call(FileWriteGenOrdinal, req_, resp_, FileWriteOrdinal, FileWriteGenOrdinal)
-	return resp_.S, resp_.Actual, err
+	err_ := ((*_bindings.ChannelProxy)(p)).Call(FileWriteGenOrdinal, req_, resp_, FileWriteOrdinal, FileWriteGenOrdinal)
+	return resp_.S, resp_.Actual, err_
 }
 
 // Writes data to the provided offset.
@@ -1486,8 +1486,8 @@ func (p *FileInterface) WriteAt(data []uint8, offset uint64) (int32, uint64, err
 		Offset: offset,
 	}
 	resp_ := &fileWriteAtResponse{}
-	err := ((*_bindings.ChannelProxy)(p)).Call(FileWriteAtGenOrdinal, req_, resp_, FileWriteAtOrdinal, FileWriteAtGenOrdinal)
-	return resp_.S, resp_.Actual, err
+	err_ := ((*_bindings.ChannelProxy)(p)).Call(FileWriteAtGenOrdinal, req_, resp_, FileWriteAtOrdinal, FileWriteAtGenOrdinal)
+	return resp_.S, resp_.Actual, err_
 }
 
 // Moves the offset at which the next invocation of `Read()` or `Write()` will
@@ -1500,8 +1500,8 @@ func (p *FileInterface) Seek(offset int64, start SeekOrigin) (int32, uint64, err
 		Start:  start,
 	}
 	resp_ := &fileSeekResponse{}
-	err := ((*_bindings.ChannelProxy)(p)).Call(FileSeekGenOrdinal, req_, resp_, FileSeekOrdinal, FileSeekGenOrdinal)
-	return resp_.S, resp_.Offset, err
+	err_ := ((*_bindings.ChannelProxy)(p)).Call(FileSeekGenOrdinal, req_, resp_, FileSeekOrdinal, FileSeekGenOrdinal)
+	return resp_.S, resp_.Offset, err_
 }
 
 // Shrinks the file size to 'length' bytes.
@@ -1512,8 +1512,8 @@ func (p *FileInterface) Truncate(length uint64) (int32, error) {
 		Length: length,
 	}
 	resp_ := &fileTruncateResponse{}
-	err := ((*_bindings.ChannelProxy)(p)).Call(FileTruncateGenOrdinal, req_, resp_, FileTruncateOrdinal, FileTruncateGenOrdinal)
-	return resp_.S, err
+	err_ := ((*_bindings.ChannelProxy)(p)).Call(FileTruncateGenOrdinal, req_, resp_, FileTruncateOrdinal, FileTruncateGenOrdinal)
+	return resp_.S, err_
 }
 
 // Acquires the `Directory.Open` rights and flags used to access this file.
@@ -1522,8 +1522,8 @@ func (p *FileInterface) Truncate(length uint64) (int32, error) {
 func (p *FileInterface) GetFlags() (int32, uint32, error) {
 	var req_ _bindings.Message
 	resp_ := &fileGetFlagsResponse{}
-	err := ((*_bindings.ChannelProxy)(p)).Call(FileGetFlagsGenOrdinal, req_, resp_, FileGetFlagsOrdinal, FileGetFlagsGenOrdinal)
-	return resp_.S, resp_.Flags, err
+	err_ := ((*_bindings.ChannelProxy)(p)).Call(FileGetFlagsGenOrdinal, req_, resp_, FileGetFlagsOrdinal, FileGetFlagsGenOrdinal)
+	return resp_.S, resp_.Flags, err_
 }
 
 // Changes the `Directory.Open` flags used to access the file.
@@ -1536,8 +1536,8 @@ func (p *FileInterface) SetFlags(flags uint32) (int32, error) {
 		Flags: flags,
 	}
 	resp_ := &fileSetFlagsResponse{}
-	err := ((*_bindings.ChannelProxy)(p)).Call(FileSetFlagsGenOrdinal, req_, resp_, FileSetFlagsOrdinal, FileSetFlagsGenOrdinal)
-	return resp_.S, err
+	err_ := ((*_bindings.ChannelProxy)(p)).Call(FileSetFlagsGenOrdinal, req_, resp_, FileSetFlagsOrdinal, FileSetFlagsGenOrdinal)
+	return resp_.S, err_
 }
 
 // Acquires a buffer representing this file, if there is one, with the
@@ -1554,8 +1554,8 @@ func (p *FileInterface) GetBuffer(flags uint32) (int32, *fuchsiamem.Buffer, erro
 		Flags: flags,
 	}
 	resp_ := &fileGetBufferResponse{}
-	err := ((*_bindings.ChannelProxy)(p)).Call(FileGetBufferGenOrdinal, req_, resp_, FileGetBufferOrdinal, FileGetBufferGenOrdinal)
-	return resp_.S, resp_.Buffer, err
+	err_ := ((*_bindings.ChannelProxy)(p)).Call(FileGetBufferGenOrdinal, req_, resp_, FileGetBufferOrdinal, FileGetBufferGenOrdinal)
+	return resp_.S, resp_.Buffer, err_
 }
 
 // File defines the interface of a node which contains a flat layout of data.
@@ -1912,8 +1912,8 @@ func (p *DirectoryWatcherInterface) OnEvent(events []uint8) error {
 	req_ := &directoryWatcherOnEventRequest{
 		Events: events,
 	}
-	err := ((*_bindings.ChannelProxy)(p)).Send(DirectoryWatcherOnEventGenOrdinal, req_)
-	return err
+	err_ := ((*_bindings.ChannelProxy)(p)).Send(DirectoryWatcherOnEventGenOrdinal, req_)
+	return err_
 }
 
 // DirectoryWatcher transmits messages from a filesystem server
@@ -2309,8 +2309,8 @@ func (p *DirectoryInterface) Clone(flags uint32, object NodeInterfaceRequest) er
 		Flags:  flags,
 		Object: object,
 	}
-	err := ((*_bindings.ChannelProxy)(p)).Send(DirectoryCloneGenOrdinal, req_)
-	return err
+	err_ := ((*_bindings.ChannelProxy)(p)).Send(DirectoryCloneGenOrdinal, req_)
+	return err_
 }
 
 // Terminates connection with object.
@@ -2319,8 +2319,8 @@ func (p *DirectoryInterface) Clone(flags uint32, object NodeInterfaceRequest) er
 func (p *DirectoryInterface) Close() (int32, error) {
 	var req_ _bindings.Message
 	resp_ := &directoryCloseResponse{}
-	err := ((*_bindings.ChannelProxy)(p)).Call(DirectoryCloseGenOrdinal, req_, resp_, DirectoryCloseOrdinal, DirectoryCloseGenOrdinal)
-	return resp_.S, err
+	err_ := ((*_bindings.ChannelProxy)(p)).Call(DirectoryCloseGenOrdinal, req_, resp_, DirectoryCloseOrdinal, DirectoryCloseGenOrdinal)
+	return resp_.S, err_
 }
 
 // Returns extra information about the type of the object.
@@ -2330,8 +2330,8 @@ func (p *DirectoryInterface) Close() (int32, error) {
 func (p *DirectoryInterface) Describe() (NodeInfo, error) {
 	var req_ _bindings.Message
 	resp_ := &directoryDescribeResponse{}
-	err := ((*_bindings.ChannelProxy)(p)).Call(DirectoryDescribeGenOrdinal, req_, resp_, DirectoryDescribeOrdinal, DirectoryDescribeGenOrdinal)
-	return resp_.Info, err
+	err_ := ((*_bindings.ChannelProxy)(p)).Call(DirectoryDescribeGenOrdinal, req_, resp_, DirectoryDescribeOrdinal, DirectoryDescribeGenOrdinal)
+	return resp_.Info, err_
 }
 
 // An event produced eagerly by a FIDL server if requested by `OPEN_FLAG_DESCRIBE`.
@@ -2341,8 +2341,8 @@ func (p *DirectoryInterface) Describe() (NodeInfo, error) {
 // (the same as would be returned by `Describe`).
 func (p *DirectoryInterface) ExpectOnOpen() (int32, *NodeInfo, error) {
 	resp_ := &directoryOnOpenResponse{}
-	err := ((*_bindings.ChannelProxy)(p)).Recv(DirectoryOnOpenOrdinal, resp_, DirectoryOnOpenGenOrdinal)
-	return resp_.S, resp_.Info, err
+	err_ := ((*_bindings.ChannelProxy)(p)).Recv(DirectoryOnOpenOrdinal, resp_, DirectoryOnOpenGenOrdinal)
+	return resp_.S, resp_.Info, err_
 }
 
 // Synchronizes updates to the node to the underlying media, if it exists.
@@ -2351,8 +2351,8 @@ func (p *DirectoryInterface) ExpectOnOpen() (int32, *NodeInfo, error) {
 func (p *DirectoryInterface) Sync() (int32, error) {
 	var req_ _bindings.Message
 	resp_ := &directorySyncResponse{}
-	err := ((*_bindings.ChannelProxy)(p)).Call(DirectorySyncGenOrdinal, req_, resp_, DirectorySyncOrdinal, DirectorySyncGenOrdinal)
-	return resp_.S, err
+	err_ := ((*_bindings.ChannelProxy)(p)).Call(DirectorySyncGenOrdinal, req_, resp_, DirectorySyncOrdinal, DirectorySyncGenOrdinal)
+	return resp_.S, err_
 }
 
 // Acquires information about the node.
@@ -2361,8 +2361,8 @@ func (p *DirectoryInterface) Sync() (int32, error) {
 func (p *DirectoryInterface) GetAttr() (int32, NodeAttributes, error) {
 	var req_ _bindings.Message
 	resp_ := &directoryGetAttrResponse{}
-	err := ((*_bindings.ChannelProxy)(p)).Call(DirectoryGetAttrGenOrdinal, req_, resp_, DirectoryGetAttrOrdinal, DirectoryGetAttrGenOrdinal)
-	return resp_.S, resp_.Attributes, err
+	err_ := ((*_bindings.ChannelProxy)(p)).Call(DirectoryGetAttrGenOrdinal, req_, resp_, DirectoryGetAttrOrdinal, DirectoryGetAttrGenOrdinal)
+	return resp_.S, resp_.Attributes, err_
 }
 
 // Updates information about the node.
@@ -2375,8 +2375,8 @@ func (p *DirectoryInterface) SetAttr(flags uint32, attributes NodeAttributes) (i
 		Attributes: attributes,
 	}
 	resp_ := &directorySetAttrResponse{}
-	err := ((*_bindings.ChannelProxy)(p)).Call(DirectorySetAttrGenOrdinal, req_, resp_, DirectorySetAttrOrdinal, DirectorySetAttrGenOrdinal)
-	return resp_.S, err
+	err_ := ((*_bindings.ChannelProxy)(p)).Call(DirectorySetAttrGenOrdinal, req_, resp_, DirectorySetAttrOrdinal, DirectorySetAttrGenOrdinal)
+	return resp_.S, err_
 }
 
 // Acquires the `Directory.Open` rights and flags used to access this file.
@@ -2387,8 +2387,8 @@ func (p *DirectoryInterface) SetAttr(flags uint32, attributes NodeAttributes) (i
 func (p *DirectoryInterface) NodeGetFlags() (int32, uint32, error) {
 	var req_ _bindings.Message
 	resp_ := &directoryNodeGetFlagsResponse{}
-	err := ((*_bindings.ChannelProxy)(p)).Call(DirectoryNodeGetFlagsGenOrdinal, req_, resp_, DirectoryNodeGetFlagsOrdinal, DirectoryNodeGetFlagsGenOrdinal)
-	return resp_.S, resp_.Flags, err
+	err_ := ((*_bindings.ChannelProxy)(p)).Call(DirectoryNodeGetFlagsGenOrdinal, req_, resp_, DirectoryNodeGetFlagsOrdinal, DirectoryNodeGetFlagsGenOrdinal)
+	return resp_.S, resp_.Flags, err_
 }
 
 // Changes the `Directory.Open` flags used to access the file.
@@ -2403,8 +2403,8 @@ func (p *DirectoryInterface) NodeSetFlags(flags uint32) (int32, error) {
 		Flags: flags,
 	}
 	resp_ := &directoryNodeSetFlagsResponse{}
-	err := ((*_bindings.ChannelProxy)(p)).Call(DirectoryNodeSetFlagsGenOrdinal, req_, resp_, DirectoryNodeSetFlagsOrdinal, DirectoryNodeSetFlagsGenOrdinal)
-	return resp_.S, err
+	err_ := ((*_bindings.ChannelProxy)(p)).Call(DirectoryNodeSetFlagsGenOrdinal, req_, resp_, DirectoryNodeSetFlagsOrdinal, DirectoryNodeSetFlagsGenOrdinal)
+	return resp_.S, err_
 }
 
 // Opens a new object relative to this directory object.
@@ -2436,8 +2436,8 @@ func (p *DirectoryInterface) Open(flags uint32, mode uint32, path string, object
 		Path:   path,
 		Object: object,
 	}
-	err := ((*_bindings.ChannelProxy)(p)).Send(DirectoryOpenGenOrdinal, req_)
-	return err
+	err_ := ((*_bindings.ChannelProxy)(p)).Send(DirectoryOpenGenOrdinal, req_)
+	return err_
 }
 
 // Detaches an object from this directory object.
@@ -2472,8 +2472,8 @@ func (p *DirectoryInterface) Unlink(path string) (int32, error) {
 		Path: path,
 	}
 	resp_ := &directoryUnlinkResponse{}
-	err := ((*_bindings.ChannelProxy)(p)).Call(DirectoryUnlinkGenOrdinal, req_, resp_, DirectoryUnlinkOrdinal, DirectoryUnlinkGenOrdinal)
-	return resp_.S, err
+	err_ := ((*_bindings.ChannelProxy)(p)).Call(DirectoryUnlinkGenOrdinal, req_, resp_, DirectoryUnlinkOrdinal, DirectoryUnlinkGenOrdinal)
+	return resp_.S, err_
 }
 
 // Reads a collection of variably sized dirents into a buffer.
@@ -2503,8 +2503,8 @@ func (p *DirectoryInterface) ReadDirents(maxBytes uint64) (int32, []uint8, error
 		MaxBytes: maxBytes,
 	}
 	resp_ := &directoryReadDirentsResponse{}
-	err := ((*_bindings.ChannelProxy)(p)).Call(DirectoryReadDirentsGenOrdinal, req_, resp_, DirectoryReadDirentsOrdinal, DirectoryReadDirentsGenOrdinal)
-	return resp_.S, resp_.Dirents, err
+	err_ := ((*_bindings.ChannelProxy)(p)).Call(DirectoryReadDirentsGenOrdinal, req_, resp_, DirectoryReadDirentsOrdinal, DirectoryReadDirentsGenOrdinal)
+	return resp_.S, resp_.Dirents, err_
 }
 
 // Resets the directory seek offset.
@@ -2513,8 +2513,8 @@ func (p *DirectoryInterface) ReadDirents(maxBytes uint64) (int32, []uint8, error
 func (p *DirectoryInterface) Rewind() (int32, error) {
 	var req_ _bindings.Message
 	resp_ := &directoryRewindResponse{}
-	err := ((*_bindings.ChannelProxy)(p)).Call(DirectoryRewindGenOrdinal, req_, resp_, DirectoryRewindOrdinal, DirectoryRewindGenOrdinal)
-	return resp_.S, err
+	err_ := ((*_bindings.ChannelProxy)(p)).Call(DirectoryRewindGenOrdinal, req_, resp_, DirectoryRewindOrdinal, DirectoryRewindGenOrdinal)
+	return resp_.S, err_
 }
 
 // Acquires a token to a Directory which can be used to identify
@@ -2524,8 +2524,8 @@ func (p *DirectoryInterface) Rewind() (int32, error) {
 func (p *DirectoryInterface) GetToken() (int32, _zx.Handle, error) {
 	var req_ _bindings.Message
 	resp_ := &directoryGetTokenResponse{}
-	err := ((*_bindings.ChannelProxy)(p)).Call(DirectoryGetTokenGenOrdinal, req_, resp_, DirectoryGetTokenOrdinal, DirectoryGetTokenGenOrdinal)
-	return resp_.S, resp_.Token, err
+	err_ := ((*_bindings.ChannelProxy)(p)).Call(DirectoryGetTokenGenOrdinal, req_, resp_, DirectoryGetTokenOrdinal, DirectoryGetTokenGenOrdinal)
+	return resp_.S, resp_.Token, err_
 }
 
 // Renames an object named src to the name dst, in a directory represented by token.
@@ -2543,8 +2543,8 @@ func (p *DirectoryInterface) Rename(src string, dstParentToken _zx.Handle, dst s
 		Dst:            dst,
 	}
 	resp_ := &directoryRenameResponse{}
-	err := ((*_bindings.ChannelProxy)(p)).Call(DirectoryRenameGenOrdinal, req_, resp_, DirectoryRenameOrdinal, DirectoryRenameGenOrdinal)
-	return resp_.S, err
+	err_ := ((*_bindings.ChannelProxy)(p)).Call(DirectoryRenameGenOrdinal, req_, resp_, DirectoryRenameOrdinal, DirectoryRenameGenOrdinal)
+	return resp_.S, err_
 }
 
 // Creates a link to an object named src by the name dst, within a directory represented by
@@ -2564,8 +2564,8 @@ func (p *DirectoryInterface) Link(src string, dstParentToken _zx.Handle, dst str
 		Dst:            dst,
 	}
 	resp_ := &directoryLinkResponse{}
-	err := ((*_bindings.ChannelProxy)(p)).Call(DirectoryLinkGenOrdinal, req_, resp_, DirectoryLinkOrdinal, DirectoryLinkGenOrdinal)
-	return resp_.S, err
+	err_ := ((*_bindings.ChannelProxy)(p)).Call(DirectoryLinkGenOrdinal, req_, resp_, DirectoryLinkOrdinal, DirectoryLinkGenOrdinal)
+	return resp_.S, err_
 }
 
 // Watches a directory, receiving events of added messages on the
@@ -2594,8 +2594,8 @@ func (p *DirectoryInterface) Watch(mask uint32, options uint32, watcher _zx.Chan
 		Watcher: watcher,
 	}
 	resp_ := &directoryWatchResponse{}
-	err := ((*_bindings.ChannelProxy)(p)).Call(DirectoryWatchGenOrdinal, req_, resp_, DirectoryWatchOrdinal, DirectoryWatchGenOrdinal)
-	return resp_.S, err
+	err_ := ((*_bindings.ChannelProxy)(p)).Call(DirectoryWatchGenOrdinal, req_, resp_, DirectoryWatchOrdinal, DirectoryWatchGenOrdinal)
+	return resp_.S, err_
 }
 
 // Directory defines a node which is capable of containing other Objects.
@@ -3429,8 +3429,8 @@ func (p *DirectoryAdminInterface) Clone(flags uint32, object NodeInterfaceReques
 		Flags:  flags,
 		Object: object,
 	}
-	err := ((*_bindings.ChannelProxy)(p)).Send(DirectoryAdminCloneGenOrdinal, req_)
-	return err
+	err_ := ((*_bindings.ChannelProxy)(p)).Send(DirectoryAdminCloneGenOrdinal, req_)
+	return err_
 }
 
 // Terminates connection with object.
@@ -3439,8 +3439,8 @@ func (p *DirectoryAdminInterface) Clone(flags uint32, object NodeInterfaceReques
 func (p *DirectoryAdminInterface) Close() (int32, error) {
 	var req_ _bindings.Message
 	resp_ := &directoryAdminCloseResponse{}
-	err := ((*_bindings.ChannelProxy)(p)).Call(DirectoryAdminCloseGenOrdinal, req_, resp_, DirectoryAdminCloseOrdinal, DirectoryAdminCloseGenOrdinal)
-	return resp_.S, err
+	err_ := ((*_bindings.ChannelProxy)(p)).Call(DirectoryAdminCloseGenOrdinal, req_, resp_, DirectoryAdminCloseOrdinal, DirectoryAdminCloseGenOrdinal)
+	return resp_.S, err_
 }
 
 // Returns extra information about the type of the object.
@@ -3450,8 +3450,8 @@ func (p *DirectoryAdminInterface) Close() (int32, error) {
 func (p *DirectoryAdminInterface) Describe() (NodeInfo, error) {
 	var req_ _bindings.Message
 	resp_ := &directoryAdminDescribeResponse{}
-	err := ((*_bindings.ChannelProxy)(p)).Call(DirectoryAdminDescribeGenOrdinal, req_, resp_, DirectoryAdminDescribeOrdinal, DirectoryAdminDescribeGenOrdinal)
-	return resp_.Info, err
+	err_ := ((*_bindings.ChannelProxy)(p)).Call(DirectoryAdminDescribeGenOrdinal, req_, resp_, DirectoryAdminDescribeOrdinal, DirectoryAdminDescribeGenOrdinal)
+	return resp_.Info, err_
 }
 
 // An event produced eagerly by a FIDL server if requested by `OPEN_FLAG_DESCRIBE`.
@@ -3461,8 +3461,8 @@ func (p *DirectoryAdminInterface) Describe() (NodeInfo, error) {
 // (the same as would be returned by `Describe`).
 func (p *DirectoryAdminInterface) ExpectOnOpen() (int32, *NodeInfo, error) {
 	resp_ := &directoryAdminOnOpenResponse{}
-	err := ((*_bindings.ChannelProxy)(p)).Recv(DirectoryAdminOnOpenOrdinal, resp_, DirectoryAdminOnOpenGenOrdinal)
-	return resp_.S, resp_.Info, err
+	err_ := ((*_bindings.ChannelProxy)(p)).Recv(DirectoryAdminOnOpenOrdinal, resp_, DirectoryAdminOnOpenGenOrdinal)
+	return resp_.S, resp_.Info, err_
 }
 
 // Synchronizes updates to the node to the underlying media, if it exists.
@@ -3471,8 +3471,8 @@ func (p *DirectoryAdminInterface) ExpectOnOpen() (int32, *NodeInfo, error) {
 func (p *DirectoryAdminInterface) Sync() (int32, error) {
 	var req_ _bindings.Message
 	resp_ := &directoryAdminSyncResponse{}
-	err := ((*_bindings.ChannelProxy)(p)).Call(DirectoryAdminSyncGenOrdinal, req_, resp_, DirectoryAdminSyncOrdinal, DirectoryAdminSyncGenOrdinal)
-	return resp_.S, err
+	err_ := ((*_bindings.ChannelProxy)(p)).Call(DirectoryAdminSyncGenOrdinal, req_, resp_, DirectoryAdminSyncOrdinal, DirectoryAdminSyncGenOrdinal)
+	return resp_.S, err_
 }
 
 // Acquires information about the node.
@@ -3481,8 +3481,8 @@ func (p *DirectoryAdminInterface) Sync() (int32, error) {
 func (p *DirectoryAdminInterface) GetAttr() (int32, NodeAttributes, error) {
 	var req_ _bindings.Message
 	resp_ := &directoryAdminGetAttrResponse{}
-	err := ((*_bindings.ChannelProxy)(p)).Call(DirectoryAdminGetAttrGenOrdinal, req_, resp_, DirectoryAdminGetAttrOrdinal, DirectoryAdminGetAttrGenOrdinal)
-	return resp_.S, resp_.Attributes, err
+	err_ := ((*_bindings.ChannelProxy)(p)).Call(DirectoryAdminGetAttrGenOrdinal, req_, resp_, DirectoryAdminGetAttrOrdinal, DirectoryAdminGetAttrGenOrdinal)
+	return resp_.S, resp_.Attributes, err_
 }
 
 // Updates information about the node.
@@ -3495,8 +3495,8 @@ func (p *DirectoryAdminInterface) SetAttr(flags uint32, attributes NodeAttribute
 		Attributes: attributes,
 	}
 	resp_ := &directoryAdminSetAttrResponse{}
-	err := ((*_bindings.ChannelProxy)(p)).Call(DirectoryAdminSetAttrGenOrdinal, req_, resp_, DirectoryAdminSetAttrOrdinal, DirectoryAdminSetAttrGenOrdinal)
-	return resp_.S, err
+	err_ := ((*_bindings.ChannelProxy)(p)).Call(DirectoryAdminSetAttrGenOrdinal, req_, resp_, DirectoryAdminSetAttrOrdinal, DirectoryAdminSetAttrGenOrdinal)
+	return resp_.S, err_
 }
 
 // Acquires the `Directory.Open` rights and flags used to access this file.
@@ -3507,8 +3507,8 @@ func (p *DirectoryAdminInterface) SetAttr(flags uint32, attributes NodeAttribute
 func (p *DirectoryAdminInterface) NodeGetFlags() (int32, uint32, error) {
 	var req_ _bindings.Message
 	resp_ := &directoryAdminNodeGetFlagsResponse{}
-	err := ((*_bindings.ChannelProxy)(p)).Call(DirectoryAdminNodeGetFlagsGenOrdinal, req_, resp_, DirectoryAdminNodeGetFlagsOrdinal, DirectoryAdminNodeGetFlagsGenOrdinal)
-	return resp_.S, resp_.Flags, err
+	err_ := ((*_bindings.ChannelProxy)(p)).Call(DirectoryAdminNodeGetFlagsGenOrdinal, req_, resp_, DirectoryAdminNodeGetFlagsOrdinal, DirectoryAdminNodeGetFlagsGenOrdinal)
+	return resp_.S, resp_.Flags, err_
 }
 
 // Changes the `Directory.Open` flags used to access the file.
@@ -3523,8 +3523,8 @@ func (p *DirectoryAdminInterface) NodeSetFlags(flags uint32) (int32, error) {
 		Flags: flags,
 	}
 	resp_ := &directoryAdminNodeSetFlagsResponse{}
-	err := ((*_bindings.ChannelProxy)(p)).Call(DirectoryAdminNodeSetFlagsGenOrdinal, req_, resp_, DirectoryAdminNodeSetFlagsOrdinal, DirectoryAdminNodeSetFlagsGenOrdinal)
-	return resp_.S, err
+	err_ := ((*_bindings.ChannelProxy)(p)).Call(DirectoryAdminNodeSetFlagsGenOrdinal, req_, resp_, DirectoryAdminNodeSetFlagsOrdinal, DirectoryAdminNodeSetFlagsGenOrdinal)
+	return resp_.S, err_
 }
 
 // Opens a new object relative to this directory object.
@@ -3556,8 +3556,8 @@ func (p *DirectoryAdminInterface) Open(flags uint32, mode uint32, path string, o
 		Path:   path,
 		Object: object,
 	}
-	err := ((*_bindings.ChannelProxy)(p)).Send(DirectoryAdminOpenGenOrdinal, req_)
-	return err
+	err_ := ((*_bindings.ChannelProxy)(p)).Send(DirectoryAdminOpenGenOrdinal, req_)
+	return err_
 }
 
 // Detaches an object from this directory object.
@@ -3592,8 +3592,8 @@ func (p *DirectoryAdminInterface) Unlink(path string) (int32, error) {
 		Path: path,
 	}
 	resp_ := &directoryAdminUnlinkResponse{}
-	err := ((*_bindings.ChannelProxy)(p)).Call(DirectoryAdminUnlinkGenOrdinal, req_, resp_, DirectoryAdminUnlinkOrdinal, DirectoryAdminUnlinkGenOrdinal)
-	return resp_.S, err
+	err_ := ((*_bindings.ChannelProxy)(p)).Call(DirectoryAdminUnlinkGenOrdinal, req_, resp_, DirectoryAdminUnlinkOrdinal, DirectoryAdminUnlinkGenOrdinal)
+	return resp_.S, err_
 }
 
 // Reads a collection of variably sized dirents into a buffer.
@@ -3623,8 +3623,8 @@ func (p *DirectoryAdminInterface) ReadDirents(maxBytes uint64) (int32, []uint8, 
 		MaxBytes: maxBytes,
 	}
 	resp_ := &directoryAdminReadDirentsResponse{}
-	err := ((*_bindings.ChannelProxy)(p)).Call(DirectoryAdminReadDirentsGenOrdinal, req_, resp_, DirectoryAdminReadDirentsOrdinal, DirectoryAdminReadDirentsGenOrdinal)
-	return resp_.S, resp_.Dirents, err
+	err_ := ((*_bindings.ChannelProxy)(p)).Call(DirectoryAdminReadDirentsGenOrdinal, req_, resp_, DirectoryAdminReadDirentsOrdinal, DirectoryAdminReadDirentsGenOrdinal)
+	return resp_.S, resp_.Dirents, err_
 }
 
 // Resets the directory seek offset.
@@ -3633,8 +3633,8 @@ func (p *DirectoryAdminInterface) ReadDirents(maxBytes uint64) (int32, []uint8, 
 func (p *DirectoryAdminInterface) Rewind() (int32, error) {
 	var req_ _bindings.Message
 	resp_ := &directoryAdminRewindResponse{}
-	err := ((*_bindings.ChannelProxy)(p)).Call(DirectoryAdminRewindGenOrdinal, req_, resp_, DirectoryAdminRewindOrdinal, DirectoryAdminRewindGenOrdinal)
-	return resp_.S, err
+	err_ := ((*_bindings.ChannelProxy)(p)).Call(DirectoryAdminRewindGenOrdinal, req_, resp_, DirectoryAdminRewindOrdinal, DirectoryAdminRewindGenOrdinal)
+	return resp_.S, err_
 }
 
 // Acquires a token to a Directory which can be used to identify
@@ -3644,8 +3644,8 @@ func (p *DirectoryAdminInterface) Rewind() (int32, error) {
 func (p *DirectoryAdminInterface) GetToken() (int32, _zx.Handle, error) {
 	var req_ _bindings.Message
 	resp_ := &directoryAdminGetTokenResponse{}
-	err := ((*_bindings.ChannelProxy)(p)).Call(DirectoryAdminGetTokenGenOrdinal, req_, resp_, DirectoryAdminGetTokenOrdinal, DirectoryAdminGetTokenGenOrdinal)
-	return resp_.S, resp_.Token, err
+	err_ := ((*_bindings.ChannelProxy)(p)).Call(DirectoryAdminGetTokenGenOrdinal, req_, resp_, DirectoryAdminGetTokenOrdinal, DirectoryAdminGetTokenGenOrdinal)
+	return resp_.S, resp_.Token, err_
 }
 
 // Renames an object named src to the name dst, in a directory represented by token.
@@ -3663,8 +3663,8 @@ func (p *DirectoryAdminInterface) Rename(src string, dstParentToken _zx.Handle, 
 		Dst:            dst,
 	}
 	resp_ := &directoryAdminRenameResponse{}
-	err := ((*_bindings.ChannelProxy)(p)).Call(DirectoryAdminRenameGenOrdinal, req_, resp_, DirectoryAdminRenameOrdinal, DirectoryAdminRenameGenOrdinal)
-	return resp_.S, err
+	err_ := ((*_bindings.ChannelProxy)(p)).Call(DirectoryAdminRenameGenOrdinal, req_, resp_, DirectoryAdminRenameOrdinal, DirectoryAdminRenameGenOrdinal)
+	return resp_.S, err_
 }
 
 // Creates a link to an object named src by the name dst, within a directory represented by
@@ -3684,8 +3684,8 @@ func (p *DirectoryAdminInterface) Link(src string, dstParentToken _zx.Handle, ds
 		Dst:            dst,
 	}
 	resp_ := &directoryAdminLinkResponse{}
-	err := ((*_bindings.ChannelProxy)(p)).Call(DirectoryAdminLinkGenOrdinal, req_, resp_, DirectoryAdminLinkOrdinal, DirectoryAdminLinkGenOrdinal)
-	return resp_.S, err
+	err_ := ((*_bindings.ChannelProxy)(p)).Call(DirectoryAdminLinkGenOrdinal, req_, resp_, DirectoryAdminLinkOrdinal, DirectoryAdminLinkGenOrdinal)
+	return resp_.S, err_
 }
 
 // Watches a directory, receiving events of added messages on the
@@ -3714,8 +3714,8 @@ func (p *DirectoryAdminInterface) Watch(mask uint32, options uint32, watcher _zx
 		Watcher: watcher,
 	}
 	resp_ := &directoryAdminWatchResponse{}
-	err := ((*_bindings.ChannelProxy)(p)).Call(DirectoryAdminWatchGenOrdinal, req_, resp_, DirectoryAdminWatchOrdinal, DirectoryAdminWatchGenOrdinal)
-	return resp_.S, err
+	err_ := ((*_bindings.ChannelProxy)(p)).Call(DirectoryAdminWatchGenOrdinal, req_, resp_, DirectoryAdminWatchOrdinal, DirectoryAdminWatchGenOrdinal)
+	return resp_.S, err_
 }
 
 // Mount a channel representing a remote filesystem onto this directory.
@@ -3727,8 +3727,8 @@ func (p *DirectoryAdminInterface) Mount(remote DirectoryInterface) (int32, error
 		Remote: remote,
 	}
 	resp_ := &directoryAdminMountResponse{}
-	err := ((*_bindings.ChannelProxy)(p)).Call(DirectoryAdminMountGenOrdinal, req_, resp_, DirectoryAdminMountOrdinal, DirectoryAdminMountGenOrdinal)
-	return resp_.S, err
+	err_ := ((*_bindings.ChannelProxy)(p)).Call(DirectoryAdminMountGenOrdinal, req_, resp_, DirectoryAdminMountOrdinal, DirectoryAdminMountGenOrdinal)
+	return resp_.S, err_
 }
 
 // Atomically create a directory with a provided path, and mount the
@@ -3740,8 +3740,8 @@ func (p *DirectoryAdminInterface) MountAndCreate(remote DirectoryInterface, name
 		Flags:  flags,
 	}
 	resp_ := &directoryAdminMountAndCreateResponse{}
-	err := ((*_bindings.ChannelProxy)(p)).Call(DirectoryAdminMountAndCreateGenOrdinal, req_, resp_, DirectoryAdminMountAndCreateOrdinal, DirectoryAdminMountAndCreateGenOrdinal)
-	return resp_.S, err
+	err_ := ((*_bindings.ChannelProxy)(p)).Call(DirectoryAdminMountAndCreateGenOrdinal, req_, resp_, DirectoryAdminMountAndCreateOrdinal, DirectoryAdminMountAndCreateGenOrdinal)
+	return resp_.S, err_
 }
 
 // Unmount this filesystem. After this function returns successfully,
@@ -3749,8 +3749,8 @@ func (p *DirectoryAdminInterface) MountAndCreate(remote DirectoryInterface, name
 func (p *DirectoryAdminInterface) Unmount() (int32, error) {
 	var req_ _bindings.Message
 	resp_ := &directoryAdminUnmountResponse{}
-	err := ((*_bindings.ChannelProxy)(p)).Call(DirectoryAdminUnmountGenOrdinal, req_, resp_, DirectoryAdminUnmountOrdinal, DirectoryAdminUnmountGenOrdinal)
-	return resp_.S, err
+	err_ := ((*_bindings.ChannelProxy)(p)).Call(DirectoryAdminUnmountGenOrdinal, req_, resp_, DirectoryAdminUnmountOrdinal, DirectoryAdminUnmountGenOrdinal)
+	return resp_.S, err_
 }
 
 // Detach a node which was previously attached to this directory
@@ -3758,24 +3758,24 @@ func (p *DirectoryAdminInterface) Unmount() (int32, error) {
 func (p *DirectoryAdminInterface) UnmountNode() (int32, DirectoryInterface, error) {
 	var req_ _bindings.Message
 	resp_ := &directoryAdminUnmountNodeResponse{}
-	err := ((*_bindings.ChannelProxy)(p)).Call(DirectoryAdminUnmountNodeGenOrdinal, req_, resp_, DirectoryAdminUnmountNodeOrdinal, DirectoryAdminUnmountNodeGenOrdinal)
-	return resp_.S, resp_.Remote, err
+	err_ := ((*_bindings.ChannelProxy)(p)).Call(DirectoryAdminUnmountNodeGenOrdinal, req_, resp_, DirectoryAdminUnmountNodeOrdinal, DirectoryAdminUnmountNodeGenOrdinal)
+	return resp_.S, resp_.Remote, err_
 }
 
 // Query the filesystem for filesystem-specific information.
 func (p *DirectoryAdminInterface) QueryFilesystem() (int32, *FilesystemInfo, error) {
 	var req_ _bindings.Message
 	resp_ := &directoryAdminQueryFilesystemResponse{}
-	err := ((*_bindings.ChannelProxy)(p)).Call(DirectoryAdminQueryFilesystemGenOrdinal, req_, resp_, DirectoryAdminQueryFilesystemOrdinal, DirectoryAdminQueryFilesystemGenOrdinal)
-	return resp_.S, resp_.Info, err
+	err_ := ((*_bindings.ChannelProxy)(p)).Call(DirectoryAdminQueryFilesystemGenOrdinal, req_, resp_, DirectoryAdminQueryFilesystemOrdinal, DirectoryAdminQueryFilesystemGenOrdinal)
+	return resp_.S, resp_.Info, err_
 }
 
 // Acquire the path to the device backing this filesystem, if there is one.
 func (p *DirectoryAdminInterface) GetDevicePath() (int32, *string, error) {
 	var req_ _bindings.Message
 	resp_ := &directoryAdminGetDevicePathResponse{}
-	err := ((*_bindings.ChannelProxy)(p)).Call(DirectoryAdminGetDevicePathGenOrdinal, req_, resp_, DirectoryAdminGetDevicePathOrdinal, DirectoryAdminGetDevicePathGenOrdinal)
-	return resp_.S, resp_.Path, err
+	err_ := ((*_bindings.ChannelProxy)(p)).Call(DirectoryAdminGetDevicePathGenOrdinal, req_, resp_, DirectoryAdminGetDevicePathOrdinal, DirectoryAdminGetDevicePathGenOrdinal)
+	return resp_.S, resp_.Path, err_
 }
 
 // DirectoryAdmin defines a directory which is capable of handling
