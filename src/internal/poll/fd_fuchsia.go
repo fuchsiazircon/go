@@ -211,27 +211,28 @@ func (fd *FD) Accept() (*zxsocket.Socket, error) {
 	}
 
 	if s, ok := syscall.FDIOForFD(fd.Sysfd).(*zxsocket.Socket); ok {
-		code, control, err := s.Accept(0)
-		if syscall.Errno(code) == syscall.EAGAIN {
-			// TODO: non-blocking support, pass this to the poller
-			if obs, err := s.Wait(mxnet.MXSIO_SIGNAL_INCOMING|zx.SignalSocketPeerClosed, zx.TimensecInfinite); err != nil {
+		for {
+			code, control, err := s.Accept(0)
+			if err != nil {
 				return nil, err
-			} else if obs&zx.SignalSocketPeerClosed != 0 {
-				return nil, &zx.Error{Status: zx.ErrPeerClosed, Text: "zxsocket"}
-			} else if obs&mxnet.MXSIO_SIGNAL_INCOMING != 0 {
-				// fallthrough
-			} else {
-				panic("unreachable")
 			}
-			code, control, err = s.Accept(0)
+			if syscall.Errno(code) == syscall.EAGAIN {
+				// TODO: non-blocking support, pass this to the poller
+				if obs, err := s.Wait(mxnet.MXSIO_SIGNAL_INCOMING|zx.SignalSocketPeerClosed, zx.TimensecInfinite); err != nil {
+					return nil, err
+				} else if obs&zx.SignalSocketPeerClosed != 0 {
+					return nil, &zx.Error{Status: zx.ErrPeerClosed, Text: "zxsocket"}
+				} else if obs&mxnet.MXSIO_SIGNAL_INCOMING != 0 {
+					continue
+				} else {
+					panic("unreachable")
+				}
+			}
+			if code != 0 {
+				return nil, syscall.Errno(code)
+			}
+			return zxsocket.NewSocket(control)
 		}
-		if err != nil {
-			return nil, err
-		}
-		if code != 0 {
-			return nil, syscall.Errno(code)
-		}
-		return zxsocket.NewSocket(control)
 	}
 	return nil, syscall.EBADF
 }
