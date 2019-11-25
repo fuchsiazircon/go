@@ -1935,7 +1935,7 @@ func SimpleUnionWithStr(str string) SimpleUnion {
 	return _u
 }
 
-type I_xUnionWithEmptyStructTag uint32
+type I_xUnionWithEmptyStructTag uint64
 
 const (
 	XUnionWithEmptyStruct_unknownData = 0          // 0x00000000
@@ -1957,8 +1957,8 @@ func (_m *XUnionWithEmptyStruct) Which() I_xUnionWithEmptyStructTag {
 	}
 }
 
-func (_m *XUnionWithEmptyStruct) Ordinal() uint32 {
-	return uint32(_m.I_xUnionWithEmptyStructTag)
+func (_m *XUnionWithEmptyStruct) Ordinal() uint64 {
+	return uint64(_m.I_xUnionWithEmptyStructTag)
 }
 
 func (_m *XUnionWithEmptyStruct) SetS(s EmptyStruct) {
@@ -1972,7 +1972,7 @@ func XUnionWithEmptyStructWithS(s EmptyStruct) XUnionWithEmptyStruct {
 	return _u
 }
 
-type I_xUnionWithStructTag uint32
+type I_xUnionWithStructTag uint64
 
 const (
 	XUnionWithStruct_unknownData = 0         // 0x00000000
@@ -1994,8 +1994,8 @@ func (_m *XUnionWithStruct) Which() I_xUnionWithStructTag {
 	}
 }
 
-func (_m *XUnionWithStruct) Ordinal() uint32 {
-	return uint32(_m.I_xUnionWithStructTag)
+func (_m *XUnionWithStruct) Ordinal() uint64 {
+	return uint64(_m.I_xUnionWithStructTag)
 }
 
 func (_m *XUnionWithStruct) SetS(s StructSize3Align1) {
@@ -2009,7 +2009,7 @@ func XUnionWithStructWithS(s StructSize3Align1) XUnionWithStruct {
 	return _u
 }
 
-type I_xUnionWithXUnionTag uint32
+type I_xUnionWithXUnionTag uint64
 
 const (
 	XUnionWithXUnion_unknownData = 0          // 0x00000000
@@ -2031,8 +2031,8 @@ func (_m *XUnionWithXUnion) Which() I_xUnionWithXUnionTag {
 	}
 }
 
-func (_m *XUnionWithXUnion) Ordinal() uint32 {
-	return uint32(_m.I_xUnionWithXUnionTag)
+func (_m *XUnionWithXUnion) Ordinal() uint64 {
+	return uint64(_m.I_xUnionWithXUnionTag)
 }
 
 func (_m *XUnionWithXUnion) SetXu(xu XUnionWithStruct) {
@@ -2046,7 +2046,7 @@ func XUnionWithXUnionWithXu(xu XUnionWithStruct) XUnionWithXUnion {
 	return _u
 }
 
-type I_xUnionWithUnionsTag uint32
+type I_xUnionWithUnionsTag uint64
 
 const (
 	XUnionWithUnions_unknownData = 0          // 0x00000000
@@ -2072,8 +2072,8 @@ func (_m *XUnionWithUnions) Which() I_xUnionWithUnionsTag {
 	}
 }
 
-func (_m *XUnionWithUnions) Ordinal() uint32 {
-	return uint32(_m.I_xUnionWithUnionsTag)
+func (_m *XUnionWithUnions) Ordinal() uint64 {
+	return uint64(_m.I_xUnionWithUnionsTag)
 }
 
 func (_m *XUnionWithUnions) SetU1(u1 UnionSize8Align4) {
@@ -2098,7 +2098,7 @@ func XUnionWithUnionsWithU2(u2 UnionSize12Align4) XUnionWithUnions {
 	return _u
 }
 
-type I_sampleXUnionTag uint32
+type I_sampleXUnionTag uint64
 
 const (
 	SampleXUnion_unknownData = 0          // 0x00000000
@@ -2128,8 +2128,8 @@ func (_m *SampleXUnion) Which() I_sampleXUnionTag {
 	}
 }
 
-func (_m *SampleXUnion) Ordinal() uint32 {
-	return uint32(_m.I_sampleXUnionTag)
+func (_m *SampleXUnion) Ordinal() uint64 {
+	return uint64(_m.I_sampleXUnionTag)
 }
 
 func (_m *SampleXUnion) SetU(u uint32) {
@@ -2165,7 +2165,7 @@ func SampleXUnionWithSt(st SimpleTable) SampleXUnion {
 	return _u
 }
 
-type I_sampleStrictXUnionTag uint32
+type I_sampleStrictXUnionTag uint64
 
 const (
 	SampleStrictXUnionU  = 149088882 // 0x08e2ea72
@@ -2184,8 +2184,8 @@ func (_m *SampleStrictXUnion) Which() I_sampleStrictXUnionTag {
 	return _m.I_sampleStrictXUnionTag
 }
 
-func (_m *SampleStrictXUnion) Ordinal() uint32 {
-	return uint32(_m.I_sampleStrictXUnionTag)
+func (_m *SampleStrictXUnion) Ordinal() uint64 {
+	return uint64(_m.I_sampleStrictXUnionTag)
 }
 
 func (_m *SampleStrictXUnion) SetU(u uint32) {
