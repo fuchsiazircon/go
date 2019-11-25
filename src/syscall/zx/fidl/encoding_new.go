@@ -806,15 +806,11 @@ func (m mXUnion) unmarshalWithOptSpecified(ctx MarshalerContext, in *decoder, v 
 	// in order to reflectively create a pointer container.
 	optAllowed := typ != nil
 
-	ordinal, err := in.readUint(4)
+	ordinal, err := in.readUint(8)
 	if err != nil {
 		return err
 	}
 
-	padding, err := in.readUint(4)
-	if err != nil {
-		return err
-	}
 	if padding != 0 {
 		return newValueError(ErrNonZeroPadding, padding)
 	}
