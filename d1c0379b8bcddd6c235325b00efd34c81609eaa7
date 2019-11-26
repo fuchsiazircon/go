@@ -1,0 +1,72 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "ce04166c_66bd547b",
+        "filename": "src/syscall/zx/fidl/encoding_new.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 194,
+      "author": {
+        "id": 31168
+      },
+      "writtenOn": "2019-11-26T16:11:39Z",
+      "side": 1,
+      "message": "This can now become `[]uint64` and will be more correct. This will lead changing `mUnion` and `mTable` too.",
+      "revId": "d1c0379b8bcddd6c235325b00efd34c81609eaa7",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d884303f_507431af",
+        "filename": "src/syscall/zx/fidl/encoding_new.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 751,
+      "author": {
+        "id": 31168
+      },
+      "writtenOn": "2019-11-26T16:11:39Z",
+      "side": 1,
+      "message": "Needs to be `map[uint64]mField`",
+      "revId": "d1c0379b8bcddd6c235325b00efd34c81609eaa7",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6a8378f4_f16c857f",
+        "filename": "src/syscall/zx/fidl/encoding_new.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 814,
+      "author": {
+        "id": 31168
+      },
+      "writtenOn": "2019-11-26T16:11:39Z",
+      "side": 1,
+      "message": "This should also be removed. I don\u0027t think it\u0027ll compile :/",
+      "revId": "d1c0379b8bcddd6c235325b00efd34c81609eaa7",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a34581fb_5cee111e",
+        "filename": "src/syscall/zx/fidl/encoding_new.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 836,
+      "author": {
+        "id": 31168
+      },
+      "writtenOn": "2019-11-26T16:11:39Z",
+      "side": 1,
+      "message": "That seems incorrect now, we should have fields be a `map[uint64]T`",
+      "revId": "d1c0379b8bcddd6c235325b00efd34c81609eaa7",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    }
+  ]
+}
