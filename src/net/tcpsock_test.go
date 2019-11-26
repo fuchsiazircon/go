@@ -8,6 +8,7 @@ package net
 
 import (
 	"fmt"
+	"internal/poll"
 	"internal/testenv"
 	"io"
 	"os"
@@ -443,11 +444,21 @@ func TestTCPConcurrentAccept(t *testing.T) {
 	for i := 0; i < N; i++ {
 		go func() {
 			for {
-				c, err := ln.Accept()
-				if err != nil {
+				if t.Failed() {
 					break
 				}
-				c.Close()
+				c, err := ln.Accept()
+				if err != nil {
+					if err, ok := err.(*OpError); ok {
+						if err.Err != poll.ErrNetClosing {
+							t.Error(err)
+						}
+					}
+					break
+				}
+				if err := c.Close(); err != nil {
+					t.Error(err)
+				}
 			}
 			wg.Done()
 		}()
@@ -460,16 +471,20 @@ func TestTCPConcurrentAccept(t *testing.T) {
 		if err != nil {
 			fails++
 		} else {
-			c.Close()
+			if err := c.Close(); err != nil {
+				t.Error(err)
+			}
 		}
 	}
-	ln.Close()
+	if err := ln.Close(); err != nil {
+		t.Error(err)
+	}
 	wg.Wait()
 	if fails > attempts/9 { // see issues 7400 and 7541
-		t.Fatalf("too many Dial failed: %v", fails)
+		t.Fatalf("too many Dial failed: %d", fails)
 	}
 	if fails > 0 {
-		t.Logf("# of failed Dials: %v", fails)
+		t.Logf("# of failed Dials: %d", fails)
 	}
 }
 
