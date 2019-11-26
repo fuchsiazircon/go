@@ -9,6 +9,7 @@ package zxsocket
 import (
 	"io"
 	"strconv"
+	"sync/atomic"
 	"syscall"
 	"syscall/zx"
 	"syscall/zx/fdio"
@@ -54,7 +55,10 @@ func NewSocket(control net.ControlInterface) (*Socket, error) {
 }
 
 func (s *Socket) Wait(signals zx.Signals, timeout zx.Time) (zx.Signals, error) {
-	return zxwait.Wait(*s.socket.Handle(), signals, timeout)
+	if handle := zx.Handle(atomic.LoadUint32((*uint32)(s.socket.Handle()))); handle != zx.HandleInvalid {
+		return zxwait.Wait(handle, signals, timeout)
+	}
+	return 0, &zx.Error{Status: zx.ErrCanceled, Text: "zxsocket.Wait"}
 }
 
 // Handles returns the underlying handles for this Socket.
