@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "21dcff6a_e48e75cf",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 18697
+      },
+      "writtenOn": "2019-11-26T23:28:11Z",
+      "side": 1,
+      "message": "\"use netemul\" is an inaccurate description of this commit - netemul\u0027s not the runner in the cmx file.\n\nA better description would be \"launch a new netstack instead of using the system\u0027s\" or \"don\u0027t use system services\"",
+      "range": {
+        "startLine": 7,
+        "startChar": 14,
+        "endLine": 7,
+        "endChar": 25
+      },
+      "revId": "a184cad646c0fe8f23ab19db212e8da16c9bee7b",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    }
+  ]
+}
