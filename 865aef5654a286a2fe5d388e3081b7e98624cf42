@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "7652d5c4_6dab9e7b",
+        "filename": "src/internal/poll/fd_fuchsia.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 226,
+      "author": {
+        "id": 29645
+      },
+      "writtenOn": "2019-11-26T01:08:57Z",
+      "side": 1,
+      "message": "I\u0027m piecing together logic from many unfamiliar areas here, so it is very likely I\u0027m misunderstanding something.\n\nIf MXSIO_SIGNAL_INCOMING is intended to be the signal that indicates that a call to s.Accept(0) should now succeed, I\u0027m a bit confused as to why this wasn\u0027t working as intended before.  Assuming s.Wait(signals) is ultimately calling zx_object_wait_one, calling Wait again should return immediately as the signal is already asserted; so isn\u0027t this just a spin loop waiting for the condition that  MXSIO_SIGNAL_INCOMING was intended to signal?\n\nI\u0027m not saying this wouldn\u0027t fix the issue I am seeing, but I\u0027m wondering if the underlying issue is that MXSIO_SIGNAL_INCOMING is being asserted too early.",
+      "range": {
+        "startLine": 226,
+        "startChar": 5,
+        "endLine": 226,
+        "endChar": 13
+      },
+      "revId": "865aef5654a286a2fe5d388e3081b7e98624cf42",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    }
+  ]
+}
