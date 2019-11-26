@@ -22,6 +22,30 @@
       "revId": "865aef5654a286a2fe5d388e3081b7e98624cf42",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "36b64ffd_77663b3d",
+        "filename": "src/internal/poll/fd_fuchsia.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 226,
+      "author": {
+        "id": 30935
+      },
+      "writtenOn": "2019-11-26T17:53:44Z",
+      "side": 1,
+      "message": "The reason is concurrency. In a case where a single listener has multiple goroutines waiting in Accept, they\u0027ll all be woken up at the same time but only one will observe a successful Accept call.\n\nThe netstack de-asserts MXSIO_SIGNAL_INCOMING when Accept consumes the last pending connection, which prevents this from hot-looping.",
+      "parentUuid": "7652d5c4_6dab9e7b",
+      "range": {
+        "startLine": 226,
+        "startChar": 5,
+        "endLine": 226,
+        "endChar": 13
+      },
+      "revId": "865aef5654a286a2fe5d388e3081b7e98624cf42",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
     }
   ]
 }
