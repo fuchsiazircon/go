@@ -75,6 +75,10 @@ func (s *Socket) Close() error {
 		return syscall.Errno(code)
 	}
 
+	if err := s.ControlInterface.Channel.Close(); err != nil {
+		return err
+	}
+
 	return s.socket.Close()
 }
 
