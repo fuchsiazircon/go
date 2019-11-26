@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "f0f2bcc9_161e05ee",
+        "filename": "src/internal/poll/fd_fuchsia.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 246,
+      "author": {
+        "id": 18697
+      },
+      "writtenOn": "2019-11-26T23:37:51Z",
+      "side": 0,
+      "message": "Why this change?",
+      "range": {
+        "startLine": 246,
+        "startChar": 13,
+        "endLine": 246,
+        "endChar": 26
+      },
+      "revId": "c67bedf2a80ff3f46b6bfc6dd9ba58aab7551370",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    }
+  ]
+}
