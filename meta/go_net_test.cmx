@@ -1,13 +1,10 @@
 {
     "facets": {
         "fuchsia.test": {
-            "system-services": [
-                "fuchsia.net.Connectivity",
-                "fuchsia.net.NameLookup",
-                "fuchsia.net.stack.Stack",
-                "fuchsia.netstack.Netstack",
-                "fuchsia.posix.socket.Provider"
-            ]
+            "injected-services": {
+                "fuchsia.net.NameLookup": "fuchsia-pkg://fuchsia.com/netstack#meta/netstack.cmx",
+                "fuchsia.posix.socket.Provider": "fuchsia-pkg://fuchsia.com/netstack#meta/netstack.cmx"
+            }
         }
     },
     "program": {
