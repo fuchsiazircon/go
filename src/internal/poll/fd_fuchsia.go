@@ -201,16 +201,16 @@ func (fd *FD) Pwrite(p []byte, off int64) (int, error) {
 
 // Accept wraps the accept network call.
 func (fd *FD) Accept() (*zxsocket.Socket, error) {
-	if err := fd.readLock(); err != nil {
-		return nil, err
-	}
-	defer fd.readUnlock()
-
-	if err := fd.pd.prepareRead(fd.isFile); err != nil {
-		return nil, err
-	}
-
 	if s, ok := syscall.FDIOForFD(fd.Sysfd).(*zxsocket.Socket); ok {
+		if err := fd.readLock(); err != nil {
+			return nil, err
+		}
+		defer fd.readUnlock()
+
+		if err := fd.pd.prepareRead(fd.isFile); err != nil {
+			return nil, err
+		}
+
 		code, control, err := s.Accept(0)
 		if syscall.Errno(code) == syscall.EAGAIN {
 			// TODO: non-blocking support, pass this to the poller
