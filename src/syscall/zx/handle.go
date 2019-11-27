@@ -75,7 +75,7 @@ func bytesPtr(data []byte) unsafe.Pointer {
 
 func (s *Socket) Read(data []byte, flags uint32) (int, error) {
 	var actual uint
-	status := sys_socket_read(Handle(*s), flags, bytesPtr(data), uint(len(data)), &actual)
+	status := Sys_socket_read(Handle(*s), flags, bytesPtr(data), uint(len(data)), &actual)
 	if status != ErrOk {
 		return int(actual), &Error{Status: status, Text: "zx.Socket.Read"}
 	}
@@ -84,7 +84,7 @@ func (s *Socket) Read(data []byte, flags uint32) (int, error) {
 
 func (s *Socket) Write(data []byte, flags uint32) (int, error) {
 	var actual uint
-	status := sys_socket_write(Handle(*s), flags, bytesPtr(data), uint(len(data)), &actual)
+	status := Sys_socket_write(Handle(*s), flags, bytesPtr(data), uint(len(data)), &actual)
 	if status != ErrOk {
 		return int(actual), &Error{Status: status, Text: "zx.Socket.Write"}
 	}
@@ -105,7 +105,7 @@ func (s *Socket) Shutdown(flags uint32) error {
 
 func NewSocket(flags uint32) (Socket, Socket, error) {
 	var h0, h1 Handle
-	if status := sys_socket_create(flags, &h0, &h1); status != ErrOk {
+	if status := Sys_socket_create(flags, &h0, &h1); status != ErrOk {
 		return Socket(HandleInvalid), Socket(HandleInvalid), &Error{Status: status, Text: "zx.Socket"}
 	}
 	return Socket(h0), Socket(h1), nil
@@ -157,7 +157,7 @@ func (h *Handle) Close() error {
 
 func (h *Handle) Duplicate(rights Rights) (Handle, error) {
 	var dup Handle
-	if status := sys_handle_duplicate(*h, rights, &dup); status != ErrOk {
+	if status := Sys_handle_duplicate(*h, rights, &dup); status != ErrOk {
 		return HandleInvalid, &Error{Status: status, Text: "zx.Handle.Duplicate"}
 	}
 	return dup, nil
@@ -215,7 +215,7 @@ func WaitMany(items []WaitItem, timeout Time) error {
 	if len(items) > 0 {
 		ptr = &items[0]
 	}
-	if status := sys_object_wait_many(ptr, uint(len(items)), timeout); status != ErrOk {
+	if status := Sys_object_wait_many(ptr, uint(len(items)), timeout); status != ErrOk {
 		return &Error{Status: status, Text: "zx.Handle.WaitMany"}
 	}
 	return nil
@@ -246,14 +246,14 @@ func handlePtr(data []Handle) *Handle {
 func (c *Channel) Read(data []byte, handles []Handle, flags uint32) (numBytes, numHandles uint32, _ error) {
 	numBytes = uint32(len(data))
 	numHandles = uint32(len(handles))
-	if status := sys_channel_read(Handle(*c), flags, bytesPtr(data), handlePtr(handles), numBytes, numHandles, &numBytes, &numHandles); status != ErrOk {
+	if status := Sys_channel_read(Handle(*c), flags, bytesPtr(data), handlePtr(handles), numBytes, numHandles, &numBytes, &numHandles); status != ErrOk {
 		return 0, 0, &Error{Status: status, Text: "zx.Channel.Read"}
 	}
 	return numBytes, numHandles, nil
 }
 
 func (c *Channel) Write(data []byte, handles []Handle, flags uint32) error {
-	if status := sys_channel_write(Handle(*c), flags, bytesPtr(data), uint32(len(data)), handlePtr(handles), uint32(len(handles))); status != ErrOk {
+	if status := Sys_channel_write(Handle(*c), flags, bytesPtr(data), uint32(len(data)), handlePtr(handles), uint32(len(handles))); status != ErrOk {
 		return &Error{Status: status, Text: "zx.Channel.Write"}
 	}
 	return nil
