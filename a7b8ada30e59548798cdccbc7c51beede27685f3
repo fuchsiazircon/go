@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "11e03cb9_8cce6c3c",
+        "filename": "src/internal/poll/fd_fuchsia.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 219,
+      "author": {
+        "id": 31362
+      },
+      "writtenOn": "2019-11-27T16:42:45Z",
+      "side": 1,
+      "message": "Could this be on the previous line, too?\n\n`err, ok :\u003d err.(*zx.Error); ok \u0026\u0026 err.Status \u003d\u003d zx.ErrCanceled {`\n\nWhat is the preferred go style?",
+      "range": {
+        "startLine": 219,
+        "startChar": 8,
+        "endLine": 219,
+        "endChar": 36
+      },
+      "revId": "a7b8ada30e59548798cdccbc7c51beede27685f3",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    }
+  ]
+}
