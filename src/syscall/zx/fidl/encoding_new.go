@@ -448,10 +448,12 @@ func createMarshalerForField(typ reflect.Type, bounds bounds) (Marshaler, error)
 			return nil, err
 		}
 		return mVector{
-			Marshaler:     elemMarshaler,
-			maxSize:       maxSize,
-			sliceTyp:      reflect.SliceOf(elemTyp),
-			isVectorUint8: elemTyp.Kind() == reflect.Uint8,
+			Marshaler: elemMarshaler,
+			maxSize:   maxSize,
+			sliceTyp:  reflect.SliceOf(elemTyp),
+			// The fast path only supports `[]uint8`. A slice of aliased types must be handled via the slow path.
+			// We therefore prefer a monomorphic check.
+			isVectorUint8: elemTyp == reflect.TypeOf(uint8(0)),
 		}, nil
 	case reflect.Struct:
 		return createMarshaler(typ)

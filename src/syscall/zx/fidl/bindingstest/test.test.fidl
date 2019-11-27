@@ -325,3 +325,13 @@ struct UpdatePolicy {
     bool fetch_if_absent;
     bool allow_old_versions;
 };
+
+enum TestUcharEnum : uint8 {
+    UcharEnum1 = 1;
+    UcharEnum2 = 2;
+};
+
+// TODO(pascallouis): Move to GIDL
+struct TestUcharEnumVec {
+    vector<TestUcharEnum:10> values;
+};
