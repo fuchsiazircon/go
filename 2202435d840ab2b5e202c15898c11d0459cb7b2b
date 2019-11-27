@@ -93,6 +93,30 @@
       "revId": "2202435d840ab2b5e202c15898c11d0459cb7b2b",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "cc18a48b_169d330a",
+        "filename": "src/net/tcpsock_test.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 460,
+      "author": {
+        "id": 30935
+      },
+      "writtenOn": "2019-11-27T16:57:54Z",
+      "side": 1,
+      "message": "d\u0027oh - that failed check should have been in the Dial loop below. fixed.",
+      "parentUuid": "491a9855_51d4c3fc",
+      "range": {
+        "startLine": 460,
+        "startChar": 7,
+        "endLine": 460,
+        "endChar": 12
+      },
+      "revId": "2202435d840ab2b5e202c15898c11d0459cb7b2b",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
     }
   ]
 }
