@@ -19,6 +19,23 @@ const (
 	KMaxBuf uint64 = 8192
 )
 
+type TestUcharEnum uint8
+
+const (
+	TestUcharEnumUcharEnum1 TestUcharEnum = 1
+	TestUcharEnumUcharEnum2 TestUcharEnum = 2
+)
+
+func (x TestUcharEnum) String() string {
+	switch x {
+	case 1:
+		return "UcharEnum1"
+	case 2:
+		return "UcharEnum2"
+	}
+	return "Unknown"
+}
+
 type TestSimple struct {
 	_ struct{} `fidl:"s,8,8" fidl_size_v1:"8" fidl_alignment_v1:"8" fidl_size_v1_no_ee:"8" fidl_alignment_v1_no_ee:"8"`
 	X int64    `fidl:"0" fidl_offset_v1:"0" fidl_offset_v1_no_ee:"0"`
@@ -574,6 +591,17 @@ func (msg *UpdatePolicy) Marshaler() _bindings.Marshaler {
 	return _mUpdatePolicy
 }
 
+type TestUcharEnumVec struct {
+	_      struct{}        `fidl:"s,16,8" fidl_size_v1:"16" fidl_alignment_v1:"8" fidl_size_v1_no_ee:"16" fidl_alignment_v1_no_ee:"8"`
+	Values []TestUcharEnum `fidl:"0," fidl_offset_v1:"0" fidl_offset_v1_no_ee:"0"`
+}
+
+var _mTestUcharEnumVec = _bindings.CreateLazyMarshaler(TestUcharEnumVec{})
+
+func (msg *TestUcharEnumVec) Marshaler() _bindings.Marshaler {
+	return _mTestUcharEnumVec
+}
+
 type I_union1Tag uint32
 
 const (
@@ -826,7 +854,7 @@ func IpAddressConfigWithDhcp(dhcp bool) IpAddressConfig {
 	return _u
 }
 
-type I_xUnion1Tag uint32
+type I_xUnion1Tag uint64
 
 const (
 	XUnion1_unknownData = 0 // 0x00000000
@@ -856,8 +884,8 @@ func (_m *XUnion1) Which() I_xUnion1Tag {
 	}
 }
 
-func (_m *XUnion1) Ordinal() uint32 {
-	return uint32(_m.I_xUnion1Tag)
+func (_m *XUnion1) Ordinal() uint64 {
+	return uint64(_m.I_xUnion1Tag)
 }
 
 func (_m *XUnion1) SetA(a [3]int8) {
@@ -893,7 +921,7 @@ func XUnion1WithD(d float32) XUnion1 {
 	return _u
 }
 
-type I_xUnionInsideXUnionTag uint32
+type I_xUnionInsideXUnionTag uint64
 
 const (
 	XUnionInsideXUnion_unknownData = 0 // 0x00000000
@@ -919,8 +947,8 @@ func (_m *XUnionInsideXUnion) Which() I_xUnionInsideXUnionTag {
 	}
 }
 
-func (_m *XUnionInsideXUnion) Ordinal() uint32 {
-	return uint32(_m.I_xUnionInsideXUnionTag)
+func (_m *XUnionInsideXUnion) Ordinal() uint64 {
+	return uint64(_m.I_xUnionInsideXUnionTag)
 }
 
 func (_m *XUnionInsideXUnion) SetA(a float32) {
@@ -945,7 +973,7 @@ func XUnionInsideXUnionWithB(b XUnion1) XUnionInsideXUnion {
 	return _u
 }
 
-type I_strictXUnion1Tag uint32
+type I_strictXUnion1Tag uint64
 
 const (
 	StrictXUnion1A = 1988029217 // 0x767eeb21
@@ -964,8 +992,8 @@ func (_m *StrictXUnion1) Which() I_strictXUnion1Tag {
 	return _m.I_strictXUnion1Tag
 }
 
-func (_m *StrictXUnion1) Ordinal() uint32 {
-	return uint32(_m.I_strictXUnion1Tag)
+func (_m *StrictXUnion1) Ordinal() uint64 {
+	return uint64(_m.I_strictXUnion1Tag)
 }
 
 func (_m *StrictXUnion1) SetA(a [3]int8) {

@@ -451,7 +451,7 @@ func createMarshalerForField(typ reflect.Type, bounds bounds) (Marshaler, error)
 			Marshaler:     elemMarshaler,
 			maxSize:       maxSize,
 			sliceTyp:      reflect.SliceOf(elemTyp),
-			isVectorUint8: elemTyp.Kind() == reflect.Uint8,
+			isVectorUint8: reflect.TypeOf(uint8(0)).AssignableTo(elemTyp),
 		}, nil
 	case reflect.Struct:
 		return createMarshaler(typ)
