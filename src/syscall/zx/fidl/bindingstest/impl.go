@@ -19,6 +19,23 @@ const (
 	KMaxBuf uint64 = 8192
 )
 
+type TestUcharEnum uint8
+
+const (
+	TestUcharEnumUcharEnum1 TestUcharEnum = 1
+	TestUcharEnumUcharEnum2 TestUcharEnum = 2
+)
+
+func (x TestUcharEnum) String() string {
+	switch x {
+	case 1:
+		return "UcharEnum1"
+	case 2:
+		return "UcharEnum2"
+	}
+	return "Unknown"
+}
+
 type TestSimple struct {
 	_ struct{} `fidl:"s,8,8" fidl_size_v1:"8" fidl_alignment_v1:"8" fidl_size_v1_no_ee:"8" fidl_alignment_v1_no_ee:"8"`
 	X int64    `fidl:"0" fidl_offset_v1:"0" fidl_offset_v1_no_ee:"0"`
@@ -572,6 +589,17 @@ var _mUpdatePolicy = _bindings.CreateLazyMarshaler(UpdatePolicy{})
 
 func (msg *UpdatePolicy) Marshaler() _bindings.Marshaler {
 	return _mUpdatePolicy
+}
+
+type TestUcharEnumVec struct {
+	_      struct{}        `fidl:"s,16,8" fidl_size_v1:"16" fidl_alignment_v1:"8" fidl_size_v1_no_ee:"16" fidl_alignment_v1_no_ee:"8"`
+	Values []TestUcharEnum `fidl:"0," fidl_offset_v1:"0" fidl_offset_v1_no_ee:"0"`
+}
+
+var _mTestUcharEnumVec = _bindings.CreateLazyMarshaler(TestUcharEnumVec{})
+
+func (msg *TestUcharEnumVec) Marshaler() _bindings.Marshaler {
+	return _mTestUcharEnumVec
 }
 
 type I_union1Tag uint32

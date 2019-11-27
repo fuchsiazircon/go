@@ -999,6 +999,30 @@ func TestUnmarshalUnionFromXUnion(t *testing.T) {
 	}
 }
 
+// TODO(pascallouis): Move to GIDL
+func TestMarshalUnmarshalUcharEnumVec(t *testing.T) {
+	m := TestUcharEnumVec{Values: []TestUcharEnum{TestUcharEnumUcharEnum1, TestUcharEnumUcharEnum2}}
+	var mbytes [zx.ChannelMaxMessageBytes]byte
+	nb, _, err := MarshalWithContext(testCtx, &m, mbytes[:], nil)
+	if err != nil {
+		t.Fatalf("Marshal vec failed: %v", err)
+	}
+	m = TestUcharEnumVec{}
+	_, _, err = UnmarshalWithContext(testCtx, mbytes[:nb], nil, &m)
+	if err != nil {
+		t.Fatalf("Unmarshal vec failed: %v", err)
+	}
+	if len(m.Values) != 2 {
+		t.Fatalf("Unmarshalled values do not match")
+	}
+	if m.Values[0] != TestUcharEnumUcharEnum1 {
+		t.Errorf("First unmarshalled value doesn't match")
+	}
+	if m.Values[1] != TestUcharEnumUcharEnum2 {
+		t.Errorf("Second unmarshalled value doesn't match")
+	}
+}
+
 func benchmarkMarshal(b *testing.B, ex example) {
 	b.Run(ex.name, func(b *testing.B) {
 		b.StopTimer()
