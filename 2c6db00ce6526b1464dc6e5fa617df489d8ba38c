@@ -1,0 +1,72 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "add16499_af6c0221",
+        "filename": "src/syscall/zx/fidl/bindingstest/test.test.fidl",
+        "patchSetId": 2
+      },
+      "lineNbr": 334,
+      "author": {
+        "id": 31168
+      },
+      "writtenOn": "2019-11-30T09:02:11Z",
+      "side": 1,
+      "message": "Let\u0027s put a `TODO(pascallouis): Move to GIDL.`",
+      "revId": "2c6db00ce6526b1464dc6e5fa617df489d8ba38c",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "10dc8a82_6b5e18e4",
+        "filename": "src/syscall/zx/fidl/encoding_new.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 454,
+      "author": {
+        "id": 31168
+      },
+      "writtenOn": "2019-11-30T09:02:11Z",
+      "side": 1,
+      "message": "Here, we can be even more direct. Let\u0027s also add a comment:\n```\n// The fast path only supports `[]uint8`. A slice of aliased types must be handled via the slow path. We therefore prefer a monomorphic check.\nisVectorUint8: elemType \u003d\u003d reflect.TypeOf(uint8(0))\n```",
+      "revId": "2c6db00ce6526b1464dc6e5fa617df489d8ba38c",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ed387233_8ffe9f18",
+        "filename": "src/syscall/zx/fidl/encoding_new.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 1441,
+      "author": {
+        "id": 31168
+      },
+      "writtenOn": "2019-11-30T09:02:11Z",
+      "side": 1,
+      "message": "The original intent was for this to be generic of `uint8` or alias thereof, and should have been instead something like\n```\ndata :\u003d reflect.MakeSlice(m.sliceTyp.Elem(), size, size)\n...\n```\n\nHowever, this defies the purpose of the faster path since bytes vectors are common, but vectors of aliases of `uint8` are rare, and do not need to be optimized.",
+      "revId": "2c6db00ce6526b1464dc6e5fa617df489d8ba38c",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "33571d7d_557b11eb",
+        "filename": "src/syscall/zx/fidl/fidl_test/encoding_new_test.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 1007,
+      "author": {
+        "id": 31168
+      },
+      "writtenOn": "2019-11-30T09:02:11Z",
+      "side": 1,
+      "message": "Testing wise, we\u0027d ideally drive this via GIDL e.g. https://fuchsia.googlesource.com/fuchsia/+/master/tools/fidl/gidl-conformance-suite/conformance.gidl\n\nWe can take that on if you just want to submit this patch but please add a `TODO(pascallouis): Move to GIDL.`",
+      "revId": "2c6db00ce6526b1464dc6e5fa617df489d8ba38c",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    }
+  ]
+}
