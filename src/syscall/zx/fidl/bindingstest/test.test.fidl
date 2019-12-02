@@ -181,9 +181,9 @@ struct TestXUnion2 {
 };
 
 strict xunion StrictXUnion1 {
-    array<int8>:3 a;
-    TestSimple b;
-    float32 d;
+    1: array<int8>:3 a;
+    2: TestSimple b;
+    3: float32 d;
 };
 
 struct StrictXUnion1Struct {
