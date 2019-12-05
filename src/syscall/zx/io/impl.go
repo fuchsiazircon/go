@@ -378,18 +378,17 @@ func (msg *FilesystemInfo) Marshaler() _bindings.Marshaler {
 	return _mFilesystemInfo
 }
 
-type I_nodeInfoTag uint32
+type I_nodeInfoTag uint64
 
 const (
-	_ I_nodeInfoTag = iota
-	NodeInfoService
-	NodeInfoFile
-	NodeInfoDirectory
-	NodeInfoPipe
-	NodeInfoVmofile
-	NodeInfoDevice
-	NodeInfoTty
-	NodeInfoSocket
+	NodeInfoService   = 1 // 0x00000001
+	NodeInfoFile      = 2 // 0x00000002
+	NodeInfoDirectory = 3 // 0x00000003
+	NodeInfoPipe      = 4 // 0x00000004
+	NodeInfoVmofile   = 5 // 0x00000005
+	NodeInfoDevice    = 6 // 0x00000006
+	NodeInfoTty       = 7 // 0x00000007
+	NodeInfoSocket    = 8 // 0x00000008
 )
 
 // Describes how the connection to an should be handled, as well as
@@ -397,7 +396,7 @@ const (
 //
 // Refer to `Node.Describe()` and `Node.OnOpen()` for usage.
 type NodeInfo struct {
-	I_nodeInfoTag `fidl:"u,32,8" fidl_size_v1:"24" fidl_alignment_v1:"8" fidl_size_v1_no_ee:"24" fidl_alignment_v1_no_ee:"8"`
+	I_nodeInfoTag `fidl:"x!,24,8" fidl_size_v1:"24" fidl_alignment_v1:"8" fidl_size_v1_no_ee:"24" fidl_alignment_v1_no_ee:"8"`
 	Service       Service         `fidl:"1"`
 	File          FileObject      `fidl:"2"`
 	Directory     DirectoryObject `fidl:"3"`
@@ -408,13 +407,17 @@ type NodeInfo struct {
 	Socket        Socket          `fidl:"8"`
 }
 
-func (u *NodeInfo) Which() I_nodeInfoTag {
-	return u.I_nodeInfoTag
+func (_m *NodeInfo) Which() I_nodeInfoTag {
+	return _m.I_nodeInfoTag
 }
 
-func (u *NodeInfo) SetService(service Service) {
-	u.I_nodeInfoTag = NodeInfoService
-	u.Service = service
+func (_m *NodeInfo) Ordinal() uint64 {
+	return uint64(_m.I_nodeInfoTag)
+}
+
+func (_m *NodeInfo) SetService(service Service) {
+	_m.I_nodeInfoTag = NodeInfoService
+	_m.Service = service
 }
 
 func NodeInfoWithService(service Service) NodeInfo {
@@ -423,9 +426,9 @@ func NodeInfoWithService(service Service) NodeInfo {
 	return _u
 }
 
-func (u *NodeInfo) SetFile(file FileObject) {
-	u.I_nodeInfoTag = NodeInfoFile
-	u.File = file
+func (_m *NodeInfo) SetFile(file FileObject) {
+	_m.I_nodeInfoTag = NodeInfoFile
+	_m.File = file
 }
 
 func NodeInfoWithFile(file FileObject) NodeInfo {
@@ -434,9 +437,9 @@ func NodeInfoWithFile(file FileObject) NodeInfo {
 	return _u
 }
 
-func (u *NodeInfo) SetDirectory(directory DirectoryObject) {
-	u.I_nodeInfoTag = NodeInfoDirectory
-	u.Directory = directory
+func (_m *NodeInfo) SetDirectory(directory DirectoryObject) {
+	_m.I_nodeInfoTag = NodeInfoDirectory
+	_m.Directory = directory
 }
 
 func NodeInfoWithDirectory(directory DirectoryObject) NodeInfo {
@@ -445,9 +448,9 @@ func NodeInfoWithDirectory(directory DirectoryObject) NodeInfo {
 	return _u
 }
 
-func (u *NodeInfo) SetPipe(pipe Pipe) {
-	u.I_nodeInfoTag = NodeInfoPipe
-	u.Pipe = pipe
+func (_m *NodeInfo) SetPipe(pipe Pipe) {
+	_m.I_nodeInfoTag = NodeInfoPipe
+	_m.Pipe = pipe
 }
 
 func NodeInfoWithPipe(pipe Pipe) NodeInfo {
@@ -456,9 +459,9 @@ func NodeInfoWithPipe(pipe Pipe) NodeInfo {
 	return _u
 }
 
-func (u *NodeInfo) SetVmofile(vmofile Vmofile) {
-	u.I_nodeInfoTag = NodeInfoVmofile
-	u.Vmofile = vmofile
+func (_m *NodeInfo) SetVmofile(vmofile Vmofile) {
+	_m.I_nodeInfoTag = NodeInfoVmofile
+	_m.Vmofile = vmofile
 }
 
 func NodeInfoWithVmofile(vmofile Vmofile) NodeInfo {
@@ -467,9 +470,9 @@ func NodeInfoWithVmofile(vmofile Vmofile) NodeInfo {
 	return _u
 }
 
-func (u *NodeInfo) SetDevice(device Device) {
-	u.I_nodeInfoTag = NodeInfoDevice
-	u.Device = device
+func (_m *NodeInfo) SetDevice(device Device) {
+	_m.I_nodeInfoTag = NodeInfoDevice
+	_m.Device = device
 }
 
 func NodeInfoWithDevice(device Device) NodeInfo {
@@ -478,9 +481,9 @@ func NodeInfoWithDevice(device Device) NodeInfo {
 	return _u
 }
 
-func (u *NodeInfo) SetTty(tty Tty) {
-	u.I_nodeInfoTag = NodeInfoTty
-	u.Tty = tty
+func (_m *NodeInfo) SetTty(tty Tty) {
+	_m.I_nodeInfoTag = NodeInfoTty
+	_m.Tty = tty
 }
 
 func NodeInfoWithTty(tty Tty) NodeInfo {
@@ -489,9 +492,9 @@ func NodeInfoWithTty(tty Tty) NodeInfo {
 	return _u
 }
 
-func (u *NodeInfo) SetSocket(socket Socket) {
-	u.I_nodeInfoTag = NodeInfoSocket
-	u.Socket = socket
+func (_m *NodeInfo) SetSocket(socket Socket) {
+	_m.I_nodeInfoTag = NodeInfoSocket
+	_m.Socket = socket
 }
 
 func NodeInfoWithSocket(socket Socket) NodeInfo {
