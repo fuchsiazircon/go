@@ -42,7 +42,7 @@ func (msg *MessageHeader) UnsetUnionFromXunionBytes() {
 // the MessageHeader
 func (msg *MessageHeader) NewCtx() MarshalerContext {
 	ctx := newCtx()
-	ctx.DecodeUnionsFromXUnionBytes = msg.HasUnionFromXunionBytes()
+	ctx.DecodeUnionsFromXUnionBytes = true
 	return ctx
 }
 
