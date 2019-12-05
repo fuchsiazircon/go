@@ -602,29 +602,32 @@ func (msg *TestUcharEnumVec) Marshaler() _bindings.Marshaler {
 	return _mTestUcharEnumVec
 }
 
-type I_union1Tag uint32
+type I_union1Tag uint64
 
 const (
-	_ I_union1Tag = iota
-	Union1A
-	Union1B
-	Union1D
+	Union1A = 1 // 0x00000001
+	Union1B = 2 // 0x00000002
+	Union1D = 3 // 0x00000003
 )
 
 type Union1 struct {
-	I_union1Tag `fidl:"u,16,8" fidl_size_v1:"24" fidl_alignment_v1:"8" fidl_size_v1_no_ee:"24" fidl_alignment_v1_no_ee:"8"`
+	I_union1Tag `fidl:"x!,24,8" fidl_size_v1:"24" fidl_alignment_v1:"8" fidl_size_v1_no_ee:"24" fidl_alignment_v1_no_ee:"8"`
 	A           [3]int8    `fidl:"1"`
 	B           TestSimple `fidl:"2"`
 	D           float32    `fidl:"3"`
 }
 
-func (u *Union1) Which() I_union1Tag {
-	return u.I_union1Tag
+func (_m *Union1) Which() I_union1Tag {
+	return _m.I_union1Tag
 }
 
-func (u *Union1) SetA(a [3]int8) {
-	u.I_union1Tag = Union1A
-	u.A = a
+func (_m *Union1) Ordinal() uint64 {
+	return uint64(_m.I_union1Tag)
+}
+
+func (_m *Union1) SetA(a [3]int8) {
+	_m.I_union1Tag = Union1A
+	_m.A = a
 }
 
 func Union1WithA(a [3]int8) Union1 {
@@ -633,9 +636,9 @@ func Union1WithA(a [3]int8) Union1 {
 	return _u
 }
 
-func (u *Union1) SetB(b TestSimple) {
-	u.I_union1Tag = Union1B
-	u.B = b
+func (_m *Union1) SetB(b TestSimple) {
+	_m.I_union1Tag = Union1B
+	_m.B = b
 }
 
 func Union1WithB(b TestSimple) Union1 {
@@ -644,9 +647,9 @@ func Union1WithB(b TestSimple) Union1 {
 	return _u
 }
 
-func (u *Union1) SetD(d float32) {
-	u.I_union1Tag = Union1D
-	u.D = d
+func (_m *Union1) SetD(d float32) {
+	_m.I_union1Tag = Union1D
+	_m.D = d
 }
 
 func Union1WithD(d float32) Union1 {
@@ -655,29 +658,32 @@ func Union1WithD(d float32) Union1 {
 	return _u
 }
 
-type I_xUnion1AsUnionTag uint32
+type I_xUnion1AsUnionTag uint64
 
 const (
-	_ I_xUnion1AsUnionTag = iota
-	XUnion1AsUnionA
-	XUnion1AsUnionB
-	XUnion1AsUnionD
+	XUnion1AsUnionA = 1 // 0x00000001
+	XUnion1AsUnionB = 2 // 0x00000002
+	XUnion1AsUnionD = 3 // 0x00000003
 )
 
 type XUnion1AsUnion struct {
-	I_xUnion1AsUnionTag `fidl:"u,16,8" fidl_size_v1:"24" fidl_alignment_v1:"8" fidl_size_v1_no_ee:"24" fidl_alignment_v1_no_ee:"8"`
+	I_xUnion1AsUnionTag `fidl:"x!,24,8" fidl_size_v1:"24" fidl_alignment_v1:"8" fidl_size_v1_no_ee:"24" fidl_alignment_v1_no_ee:"8"`
 	A                   [3]int8    `fidl:"1"`
 	B                   TestSimple `fidl:"2"`
 	D                   float32    `fidl:"3"`
 }
 
-func (u *XUnion1AsUnion) Which() I_xUnion1AsUnionTag {
-	return u.I_xUnion1AsUnionTag
+func (_m *XUnion1AsUnion) Which() I_xUnion1AsUnionTag {
+	return _m.I_xUnion1AsUnionTag
 }
 
-func (u *XUnion1AsUnion) SetA(a [3]int8) {
-	u.I_xUnion1AsUnionTag = XUnion1AsUnionA
-	u.A = a
+func (_m *XUnion1AsUnion) Ordinal() uint64 {
+	return uint64(_m.I_xUnion1AsUnionTag)
+}
+
+func (_m *XUnion1AsUnion) SetA(a [3]int8) {
+	_m.I_xUnion1AsUnionTag = XUnion1AsUnionA
+	_m.A = a
 }
 
 func XUnion1AsUnionWithA(a [3]int8) XUnion1AsUnion {
@@ -686,9 +692,9 @@ func XUnion1AsUnionWithA(a [3]int8) XUnion1AsUnion {
 	return _u
 }
 
-func (u *XUnion1AsUnion) SetB(b TestSimple) {
-	u.I_xUnion1AsUnionTag = XUnion1AsUnionB
-	u.B = b
+func (_m *XUnion1AsUnion) SetB(b TestSimple) {
+	_m.I_xUnion1AsUnionTag = XUnion1AsUnionB
+	_m.B = b
 }
 
 func XUnion1AsUnionWithB(b TestSimple) XUnion1AsUnion {
@@ -697,9 +703,9 @@ func XUnion1AsUnionWithB(b TestSimple) XUnion1AsUnion {
 	return _u
 }
 
-func (u *XUnion1AsUnion) SetD(d float32) {
-	u.I_xUnion1AsUnionTag = XUnion1AsUnionD
-	u.D = d
+func (_m *XUnion1AsUnion) SetD(d float32) {
+	_m.I_xUnion1AsUnionTag = XUnion1AsUnionD
+	_m.D = d
 }
 
 func XUnion1AsUnionWithD(d float32) XUnion1AsUnion {
@@ -708,27 +714,30 @@ func XUnion1AsUnionWithD(d float32) XUnion1AsUnion {
 	return _u
 }
 
-type I_unionInsideUnionTag uint32
+type I_unionInsideUnionTag uint64
 
 const (
-	_ I_unionInsideUnionTag = iota
-	UnionInsideUnionA
-	UnionInsideUnionB
+	UnionInsideUnionA = 1 // 0x00000001
+	UnionInsideUnionB = 2 // 0x00000002
 )
 
 type UnionInsideUnion struct {
-	I_unionInsideUnionTag `fidl:"u,24,8" fidl_size_v1:"24" fidl_alignment_v1:"8" fidl_size_v1_no_ee:"24" fidl_alignment_v1_no_ee:"8"`
+	I_unionInsideUnionTag `fidl:"x!,24,8" fidl_size_v1:"24" fidl_alignment_v1:"8" fidl_size_v1_no_ee:"24" fidl_alignment_v1_no_ee:"8"`
 	A                     float32        `fidl:"1"`
 	B                     XUnion1AsUnion `fidl:"2"`
 }
 
-func (u *UnionInsideUnion) Which() I_unionInsideUnionTag {
-	return u.I_unionInsideUnionTag
+func (_m *UnionInsideUnion) Which() I_unionInsideUnionTag {
+	return _m.I_unionInsideUnionTag
 }
 
-func (u *UnionInsideUnion) SetA(a float32) {
-	u.I_unionInsideUnionTag = UnionInsideUnionA
-	u.A = a
+func (_m *UnionInsideUnion) Ordinal() uint64 {
+	return uint64(_m.I_unionInsideUnionTag)
+}
+
+func (_m *UnionInsideUnion) SetA(a float32) {
+	_m.I_unionInsideUnionTag = UnionInsideUnionA
+	_m.A = a
 }
 
 func UnionInsideUnionWithA(a float32) UnionInsideUnion {
@@ -737,9 +746,9 @@ func UnionInsideUnionWithA(a float32) UnionInsideUnion {
 	return _u
 }
 
-func (u *UnionInsideUnion) SetB(b XUnion1AsUnion) {
-	u.I_unionInsideUnionTag = UnionInsideUnionB
-	u.B = b
+func (_m *UnionInsideUnion) SetB(b XUnion1AsUnion) {
+	_m.I_unionInsideUnionTag = UnionInsideUnionB
+	_m.B = b
 }
 
 func UnionInsideUnionWithB(b XUnion1AsUnion) UnionInsideUnion {
@@ -748,31 +757,34 @@ func UnionInsideUnionWithB(b XUnion1AsUnion) UnionInsideUnion {
 	return _u
 }
 
-type I_simpleUnionTag uint32
+type I_simpleUnionTag uint64
 
 const (
-	_ I_simpleUnionTag = iota
-	SimpleUnionI32
-	SimpleUnionI64
-	SimpleUnionS
-	SimpleUnionStr
+	SimpleUnionI32 = 1 // 0x00000001
+	SimpleUnionI64 = 2 // 0x00000002
+	SimpleUnionS   = 3 // 0x00000003
+	SimpleUnionStr = 4 // 0x00000004
 )
 
 type SimpleUnion struct {
-	I_simpleUnionTag `fidl:"u,24,8" fidl_size_v1:"24" fidl_alignment_v1:"8" fidl_size_v1_no_ee:"24" fidl_alignment_v1_no_ee:"8"`
+	I_simpleUnionTag `fidl:"x!,24,8" fidl_size_v1:"24" fidl_alignment_v1:"8" fidl_size_v1_no_ee:"24" fidl_alignment_v1_no_ee:"8"`
 	I32              int32       `fidl:"1"`
 	I64              int64       `fidl:"2"`
 	S                Int64Struct `fidl:"3"`
 	Str              string      `fidl:"4,"`
 }
 
-func (u *SimpleUnion) Which() I_simpleUnionTag {
-	return u.I_simpleUnionTag
+func (_m *SimpleUnion) Which() I_simpleUnionTag {
+	return _m.I_simpleUnionTag
 }
 
-func (u *SimpleUnion) SetI32(i32 int32) {
-	u.I_simpleUnionTag = SimpleUnionI32
-	u.I32 = i32
+func (_m *SimpleUnion) Ordinal() uint64 {
+	return uint64(_m.I_simpleUnionTag)
+}
+
+func (_m *SimpleUnion) SetI32(i32 int32) {
+	_m.I_simpleUnionTag = SimpleUnionI32
+	_m.I32 = i32
 }
 
 func SimpleUnionWithI32(i32 int32) SimpleUnion {
@@ -781,9 +793,9 @@ func SimpleUnionWithI32(i32 int32) SimpleUnion {
 	return _u
 }
 
-func (u *SimpleUnion) SetI64(i64 int64) {
-	u.I_simpleUnionTag = SimpleUnionI64
-	u.I64 = i64
+func (_m *SimpleUnion) SetI64(i64 int64) {
+	_m.I_simpleUnionTag = SimpleUnionI64
+	_m.I64 = i64
 }
 
 func SimpleUnionWithI64(i64 int64) SimpleUnion {
@@ -792,9 +804,9 @@ func SimpleUnionWithI64(i64 int64) SimpleUnion {
 	return _u
 }
 
-func (u *SimpleUnion) SetS(s Int64Struct) {
-	u.I_simpleUnionTag = SimpleUnionS
-	u.S = s
+func (_m *SimpleUnion) SetS(s Int64Struct) {
+	_m.I_simpleUnionTag = SimpleUnionS
+	_m.S = s
 }
 
 func SimpleUnionWithS(s Int64Struct) SimpleUnion {
@@ -803,9 +815,9 @@ func SimpleUnionWithS(s Int64Struct) SimpleUnion {
 	return _u
 }
 
-func (u *SimpleUnion) SetStr(str string) {
-	u.I_simpleUnionTag = SimpleUnionStr
-	u.Str = str
+func (_m *SimpleUnion) SetStr(str string) {
+	_m.I_simpleUnionTag = SimpleUnionStr
+	_m.Str = str
 }
 
 func SimpleUnionWithStr(str string) SimpleUnion {
@@ -814,27 +826,30 @@ func SimpleUnionWithStr(str string) SimpleUnion {
 	return _u
 }
 
-type I_ipAddressConfigTag uint32
+type I_ipAddressConfigTag uint64
 
 const (
-	_ I_ipAddressConfigTag = iota
-	IpAddressConfigPaddingSize24Align4
-	IpAddressConfigDhcp
+	IpAddressConfigPaddingSize24Align4 = 1 // 0x00000001
+	IpAddressConfigDhcp                = 2 // 0x00000002
 )
 
 type IpAddressConfig struct {
-	I_ipAddressConfigTag `fidl:"u,28,4" fidl_size_v1:"24" fidl_alignment_v1:"8" fidl_size_v1_no_ee:"24" fidl_alignment_v1_no_ee:"8"`
+	I_ipAddressConfigTag `fidl:"x!,24,8" fidl_size_v1:"24" fidl_alignment_v1:"8" fidl_size_v1_no_ee:"24" fidl_alignment_v1_no_ee:"8"`
 	PaddingSize24Align4  [6]uint32 `fidl:"1"`
 	Dhcp                 bool      `fidl:"2"`
 }
 
-func (u *IpAddressConfig) Which() I_ipAddressConfigTag {
-	return u.I_ipAddressConfigTag
+func (_m *IpAddressConfig) Which() I_ipAddressConfigTag {
+	return _m.I_ipAddressConfigTag
 }
 
-func (u *IpAddressConfig) SetPaddingSize24Align4(paddingSize24Align4 [6]uint32) {
-	u.I_ipAddressConfigTag = IpAddressConfigPaddingSize24Align4
-	u.PaddingSize24Align4 = paddingSize24Align4
+func (_m *IpAddressConfig) Ordinal() uint64 {
+	return uint64(_m.I_ipAddressConfigTag)
+}
+
+func (_m *IpAddressConfig) SetPaddingSize24Align4(paddingSize24Align4 [6]uint32) {
+	_m.I_ipAddressConfigTag = IpAddressConfigPaddingSize24Align4
+	_m.PaddingSize24Align4 = paddingSize24Align4
 }
 
 func IpAddressConfigWithPaddingSize24Align4(paddingSize24Align4 [6]uint32) IpAddressConfig {
@@ -843,9 +858,9 @@ func IpAddressConfigWithPaddingSize24Align4(paddingSize24Align4 [6]uint32) IpAdd
 	return _u
 }
 
-func (u *IpAddressConfig) SetDhcp(dhcp bool) {
-	u.I_ipAddressConfigTag = IpAddressConfigDhcp
-	u.Dhcp = dhcp
+func (_m *IpAddressConfig) SetDhcp(dhcp bool) {
+	_m.I_ipAddressConfigTag = IpAddressConfigDhcp
+	_m.Dhcp = dhcp
 }
 
 func IpAddressConfigWithDhcp(dhcp bool) IpAddressConfig {
