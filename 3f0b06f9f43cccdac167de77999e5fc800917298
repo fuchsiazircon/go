@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "3a3b71c8_b92af81f",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 44750
+      },
+      "writtenOn": "2019-12-05T22:41:47Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d756de57_ed79795c",
+      "revId": "3f0b06f9f43cccdac167de77999e5fc800917298",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "ed0f5900_50fb510a",
         "filename": "/COMMIT_MSG",
         "patchSetId": 1
@@ -33,6 +51,24 @@
       "revId": "3f0b06f9f43cccdac167de77999e5fc800917298",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f9c99ae6_db7b7290",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 44750
+      },
+      "writtenOn": "2019-12-05T22:41:47Z",
+      "side": 1,
+      "message": "Good to know! Going to leave this since I find it equally readable but lmk if you feel it should be the Change-Id instead",
+      "parentUuid": "ed0f5900_50fb510a",
+      "revId": "3f0b06f9f43cccdac167de77999e5fc800917298",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
     }
   ]
 }
