@@ -1111,8 +1111,8 @@ const (
 
 type IpAddressConfig struct {
 	I_ipAddressConfigTag `fidl:"x!,24,8" fidl_size_v1:"24" fidl_alignment_v1:"8" fidl_size_v1_no_ee:"24" fidl_alignment_v1_no_ee:"8"`
-	PaddingSize24Align4  [6]uint32 `fidl:"1"`
-	Dhcp                 bool      `fidl:"2"`
+	PaddingSize24Align4  [6]uint32 `fidl:"1" fidl_hashed_ord:"1" fidl_explicit_ord:"1"`
+	Dhcp                 bool      `fidl:"2" fidl_hashed_ord:"2" fidl_explicit_ord:"2"`
 }
 
 func (_m *IpAddressConfig) Which() I_ipAddressConfigTag {
@@ -1156,10 +1156,10 @@ const (
 
 type SimpleUnion struct {
 	I_simpleUnionTag `fidl:"x!,24,8" fidl_size_v1:"24" fidl_alignment_v1:"8" fidl_size_v1_no_ee:"24" fidl_alignment_v1_no_ee:"8"`
-	I32              int32       `fidl:"1"`
-	I64              int64       `fidl:"2"`
-	S                Int64Struct `fidl:"3"`
-	Str              string      `fidl:"4,"`
+	I32              int32       `fidl:"1" fidl_hashed_ord:"1" fidl_explicit_ord:"1"`
+	I64              int64       `fidl:"2" fidl_hashed_ord:"2" fidl_explicit_ord:"2"`
+	S                Int64Struct `fidl:"3" fidl_hashed_ord:"3" fidl_explicit_ord:"3"`
+	Str              string      `fidl:"4," fidl_hashed_ord:"4" fidl_explicit_ord:"4"`
 }
 
 func (_m *SimpleUnion) Which() I_simpleUnionTag {
@@ -1222,7 +1222,7 @@ const (
 
 type UnionWithBoundString struct {
 	I_unionWithBoundStringTag `fidl:"x!,24,8" fidl_size_v1:"24" fidl_alignment_v1:"8" fidl_size_v1_no_ee:"24" fidl_alignment_v1_no_ee:"8"`
-	BoundFiveStr              string `fidl:"1,5"`
+	BoundFiveStr              string `fidl:"1,5" fidl_hashed_ord:"1" fidl_explicit_ord:"1"`
 }
 
 func (_m *UnionWithBoundString) Which() I_unionWithBoundStringTag {
@@ -1252,7 +1252,7 @@ const (
 
 type SingleVariantUnion struct {
 	I_singleVariantUnionTag `fidl:"x!,24,8" fidl_size_v1:"24" fidl_alignment_v1:"8" fidl_size_v1_no_ee:"24" fidl_alignment_v1_no_ee:"8"`
-	X                       uint32 `fidl:"1"`
+	X                       uint32 `fidl:"1" fidl_hashed_ord:"1" fidl_explicit_ord:"1"`
 }
 
 func (_m *SingleVariantUnion) Which() I_singleVariantUnionTag {
@@ -1284,9 +1284,9 @@ const (
 
 type ReverseOrdinalUnion struct {
 	I_reverseOrdinalUnionTag `fidl:"x!,24,8" fidl_size_v1:"24" fidl_alignment_v1:"8" fidl_size_v1_no_ee:"24" fidl_alignment_v1_no_ee:"8"`
-	Z                        uint32 `fidl:"1"`
-	Y                        bool   `fidl:"2"`
-	X                        int64  `fidl:"4"`
+	Z                        uint32 `fidl:"1" fidl_hashed_ord:"1" fidl_explicit_ord:"1"`
+	Y                        bool   `fidl:"2" fidl_hashed_ord:"2" fidl_explicit_ord:"2"`
+	X                        int64  `fidl:"4" fidl_hashed_ord:"4" fidl_explicit_ord:"4"`
 }
 
 func (_m *ReverseOrdinalUnion) Which() I_reverseOrdinalUnionTag {
@@ -1339,8 +1339,8 @@ const (
 
 type UnionWithEmptyStruct struct {
 	I_unionWithEmptyStructTag `fidl:"x!,24,8" fidl_size_v1:"24" fidl_alignment_v1:"8" fidl_size_v1_no_ee:"24" fidl_alignment_v1_no_ee:"8"`
-	S                         EmptyStruct `fidl:"1"`
-	ForceAlignmentOf8         uint64      `fidl:"2"`
+	S                         EmptyStruct `fidl:"1" fidl_hashed_ord:"1" fidl_explicit_ord:"1"`
+	ForceAlignmentOf8         uint64      `fidl:"2" fidl_hashed_ord:"2" fidl_explicit_ord:"2"`
 }
 
 func (_m *UnionWithEmptyStruct) Which() I_unionWithEmptyStructTag {
@@ -1383,9 +1383,9 @@ const (
 
 type UnionSize8Align4 struct {
 	I_unionSize8Align4Tag `fidl:"x!,24,8" fidl_size_v1:"24" fidl_alignment_v1:"8" fidl_size_v1_no_ee:"24" fidl_alignment_v1_no_ee:"8"`
-	Unused1               uint8  `fidl:"1"`
-	Unused2               uint8  `fidl:"2"`
-	Variant               uint32 `fidl:"3"`
+	Unused1               uint8  `fidl:"1" fidl_hashed_ord:"1" fidl_explicit_ord:"1"`
+	Unused2               uint8  `fidl:"2" fidl_hashed_ord:"2" fidl_explicit_ord:"2"`
+	Variant               uint32 `fidl:"3" fidl_hashed_ord:"3" fidl_explicit_ord:"3"`
 }
 
 func (_m *UnionSize8Align4) Which() I_unionSize8Align4Tag {
@@ -1440,10 +1440,10 @@ const (
 
 type UnionSize12Align4 struct {
 	I_unionSize12Align4Tag `fidl:"x!,24,8" fidl_size_v1:"24" fidl_alignment_v1:"8" fidl_size_v1_no_ee:"24" fidl_alignment_v1_no_ee:"8"`
-	Unused1                uint8    `fidl:"1"`
-	Unused2                uint8    `fidl:"2"`
-	Unused3                uint8    `fidl:"3"`
-	Variant                [6]uint8 `fidl:"4"`
+	Unused1                uint8    `fidl:"1" fidl_hashed_ord:"1" fidl_explicit_ord:"1"`
+	Unused2                uint8    `fidl:"2" fidl_hashed_ord:"2" fidl_explicit_ord:"2"`
+	Unused3                uint8    `fidl:"3" fidl_hashed_ord:"3" fidl_explicit_ord:"3"`
+	Variant                [6]uint8 `fidl:"4" fidl_hashed_ord:"4" fidl_explicit_ord:"4"`
 }
 
 func (_m *UnionSize12Align4) Which() I_unionSize12Align4Tag {
@@ -1509,10 +1509,10 @@ const (
 
 type UnionSize24Align8 struct {
 	I_unionSize24Align8Tag `fidl:"x!,24,8" fidl_size_v1:"24" fidl_alignment_v1:"8" fidl_size_v1_no_ee:"24" fidl_alignment_v1_no_ee:"8"`
-	Unused1                uint8              `fidl:"1"`
-	Unused2                uint8              `fidl:"2"`
-	Unused3                uint8              `fidl:"3"`
-	Variant                StructSize16Align8 `fidl:"4"`
+	Unused1                uint8              `fidl:"1" fidl_hashed_ord:"1" fidl_explicit_ord:"1"`
+	Unused2                uint8              `fidl:"2" fidl_hashed_ord:"2" fidl_explicit_ord:"2"`
+	Unused3                uint8              `fidl:"3" fidl_hashed_ord:"3" fidl_explicit_ord:"3"`
+	Variant                StructSize16Align8 `fidl:"4" fidl_hashed_ord:"4" fidl_explicit_ord:"4"`
 }
 
 func (_m *UnionSize24Align8) Which() I_unionSize24Align8Tag {
@@ -1578,10 +1578,10 @@ const (
 
 type UnionSize36Align4 struct {
 	I_unionSize36Align4Tag `fidl:"x!,24,8" fidl_size_v1:"24" fidl_alignment_v1:"8" fidl_size_v1_no_ee:"24" fidl_alignment_v1_no_ee:"8"`
-	Unused1                uint8     `fidl:"1"`
-	Unused2                uint8     `fidl:"2"`
-	Unused3                uint8     `fidl:"3"`
-	Variant                [32]uint8 `fidl:"4"`
+	Unused1                uint8     `fidl:"1" fidl_hashed_ord:"1" fidl_explicit_ord:"1"`
+	Unused2                uint8     `fidl:"2" fidl_hashed_ord:"2" fidl_explicit_ord:"2"`
+	Unused3                uint8     `fidl:"3" fidl_hashed_ord:"3" fidl_explicit_ord:"3"`
+	Variant                [32]uint8 `fidl:"4" fidl_hashed_ord:"4" fidl_explicit_ord:"4"`
 }
 
 func (_m *UnionSize36Align4) Which() I_unionSize36Align4Tag {
@@ -1648,11 +1648,11 @@ const (
 
 type UnionOfUnion struct {
 	I_unionOfUnionTag `fidl:"x!,24,8" fidl_size_v1:"24" fidl_alignment_v1:"8" fidl_size_v1_no_ee:"24" fidl_alignment_v1_no_ee:"8"`
-	Unused1           uint8             `fidl:"1"`
-	Size8align4       UnionSize8Align4  `fidl:"2"`
-	Size12align4      UnionSize12Align4 `fidl:"3"`
-	Unused2           uint8             `fidl:"4"`
-	Size24align8      UnionSize24Align8 `fidl:"5"`
+	Unused1           uint8             `fidl:"1" fidl_hashed_ord:"1" fidl_explicit_ord:"1"`
+	Size8align4       UnionSize8Align4  `fidl:"2" fidl_hashed_ord:"2" fidl_explicit_ord:"2"`
+	Size12align4      UnionSize12Align4 `fidl:"3" fidl_hashed_ord:"3" fidl_explicit_ord:"3"`
+	Unused2           uint8             `fidl:"4" fidl_hashed_ord:"4" fidl_explicit_ord:"4"`
+	Size24align8      UnionSize24Align8 `fidl:"5" fidl_hashed_ord:"5" fidl_explicit_ord:"5"`
 }
 
 func (_m *UnionOfUnion) Which() I_unionOfUnionTag {
@@ -1734,15 +1734,15 @@ const (
 
 type UnionWithVector struct {
 	I_unionWithVectorTag `fidl:"x!,24,8" fidl_size_v1:"24" fidl_alignment_v1:"8" fidl_size_v1_no_ee:"24" fidl_alignment_v1_no_ee:"8"`
-	Unused               uint8                `fidl:"1"`
-	VectorOfUint8        []uint8              `fidl:"2,"`
-	S                    string               `fidl:"3,"`
-	VectorS3A1           []StructSize3Align1  `fidl:"4,"`
-	VectorS3A2           []StructSize3Align2  `fidl:"5,"`
-	Handles              []uint32             `fidl:"6,"`
-	ArrayS3A1            [2]StructSize3Align1 `fidl:"7"`
-	ArrayS3A2            [2]StructSize3Align2 `fidl:"8"`
-	VectorUnion          []UnionSize8Align4   `fidl:"9,"`
+	Unused               uint8                `fidl:"1" fidl_hashed_ord:"1" fidl_explicit_ord:"1"`
+	VectorOfUint8        []uint8              `fidl:"2," fidl_hashed_ord:"2" fidl_explicit_ord:"2"`
+	S                    string               `fidl:"3," fidl_hashed_ord:"3" fidl_explicit_ord:"3"`
+	VectorS3A1           []StructSize3Align1  `fidl:"4," fidl_hashed_ord:"4" fidl_explicit_ord:"4"`
+	VectorS3A2           []StructSize3Align2  `fidl:"5," fidl_hashed_ord:"5" fidl_explicit_ord:"5"`
+	Handles              []uint32             `fidl:"6," fidl_hashed_ord:"6" fidl_explicit_ord:"6"`
+	ArrayS3A1            [2]StructSize3Align1 `fidl:"7" fidl_hashed_ord:"7" fidl_explicit_ord:"7"`
+	ArrayS3A2            [2]StructSize3Align2 `fidl:"8" fidl_hashed_ord:"8" fidl_explicit_ord:"8"`
+	VectorUnion          []UnionSize8Align4   `fidl:"9," fidl_hashed_ord:"9" fidl_explicit_ord:"9"`
 }
 
 func (_m *UnionWithVector) Which() I_unionWithVectorTag {
@@ -1862,9 +1862,9 @@ const (
 
 type StringUnion struct {
 	I_stringUnionTag `fidl:"x!,24,8" fidl_size_v1:"24" fidl_alignment_v1:"8" fidl_size_v1_no_ee:"24" fidl_alignment_v1_no_ee:"8"`
-	Unused           uint8  `fidl:"1"`
-	S                string `fidl:"2,"`
-	U8               uint8  `fidl:"3"`
+	Unused           uint8  `fidl:"1" fidl_hashed_ord:"1" fidl_explicit_ord:"1"`
+	S                string `fidl:"2," fidl_hashed_ord:"2" fidl_explicit_ord:"2"`
+	U8               uint8  `fidl:"3" fidl_hashed_ord:"3" fidl_explicit_ord:"3"`
 }
 
 func (_m *StringUnion) Which() I_stringUnionTag {
@@ -1917,8 +1917,8 @@ const (
 
 type EmptyStructUnion struct {
 	I_emptyStructUnionTag `fidl:"x!,24,8" fidl_size_v1:"24" fidl_alignment_v1:"8" fidl_size_v1_no_ee:"24" fidl_alignment_v1_no_ee:"8"`
-	Unused                uint8                  `fidl:"1"`
-	Es                    TransformerEmptyStruct `fidl:"2"`
+	Unused                uint8                  `fidl:"1" fidl_hashed_ord:"1" fidl_explicit_ord:"1"`
+	Es                    TransformerEmptyStruct `fidl:"2" fidl_hashed_ord:"2" fidl_explicit_ord:"2"`
 }
 
 func (_m *EmptyStructUnion) Which() I_emptyStructUnionTag {
@@ -1959,7 +1959,7 @@ const (
 
 type UnionWithVectorOfVectors struct {
 	I_unionWithVectorOfVectorsTag `fidl:"x!,24,8" fidl_size_v1:"24" fidl_alignment_v1:"8" fidl_size_v1_no_ee:"24" fidl_alignment_v1_no_ee:"8"`
-	V                             [][]*StructSize3Align1 `fidl:"1,,"`
+	V                             [][]*StructSize3Align1 `fidl:"1,," fidl_hashed_ord:"1" fidl_explicit_ord:"1"`
 }
 
 func (_m *UnionWithVectorOfVectors) Which() I_unionWithVectorOfVectorsTag {
@@ -1993,9 +1993,9 @@ const (
 type SampleXUnion struct {
 	I_sampleXUnionTag `fidl:"x,24,8" fidl_size_v1:"24" fidl_alignment_v1:"8" fidl_size_v1_no_ee:"24" fidl_alignment_v1_no_ee:"8"`
 	I_unknownData     []byte
-	U                 uint32      `fidl:"949769906"`
-	Su                SimpleUnion `fidl:"2033143581"`
-	St                SimpleTable `fidl:"35514581"`
+	U                 uint32      `fidl:"949769906" fidl_hashed_ord:"949769906" fidl_explicit_ord:"1"`
+	Su                SimpleUnion `fidl:"2033143581" fidl_hashed_ord:"2033143581" fidl_explicit_ord:"2"`
+	St                SimpleTable `fidl:"35514581" fidl_hashed_ord:"35514581" fidl_explicit_ord:"3"`
 }
 
 func (_m *SampleXUnion) Which() I_sampleXUnionTag {
@@ -2058,9 +2058,9 @@ const (
 
 type SampleStrictXUnion struct {
 	I_sampleStrictXUnionTag `fidl:"x!,24,8" fidl_size_v1:"24" fidl_alignment_v1:"8" fidl_size_v1_no_ee:"24" fidl_alignment_v1_no_ee:"8"`
-	U                       uint32      `fidl:"149088882"`
-	Su                      SimpleUnion `fidl:"670279483"`
-	St                      SimpleTable `fidl:"925062383"`
+	U                       uint32      `fidl:"149088882" fidl_hashed_ord:"149088882" fidl_explicit_ord:"1"`
+	Su                      SimpleUnion `fidl:"670279483" fidl_hashed_ord:"670279483" fidl_explicit_ord:"2"`
+	St                      SimpleTable `fidl:"925062383" fidl_hashed_ord:"925062383" fidl_explicit_ord:"3"`
 }
 
 func (_m *SampleStrictXUnion) Which() I_sampleStrictXUnionTag {
@@ -2114,7 +2114,7 @@ const (
 type XUnionWithEmptyStruct struct {
 	I_xUnionWithEmptyStructTag `fidl:"x,24,8" fidl_size_v1:"24" fidl_alignment_v1:"8" fidl_size_v1_no_ee:"24" fidl_alignment_v1_no_ee:"8"`
 	I_unknownData              []byte
-	S                          EmptyStruct `fidl:"1956241662"`
+	S                          EmptyStruct `fidl:"1956241662" fidl_hashed_ord:"1956241662" fidl_explicit_ord:"1"`
 }
 
 func (_m *XUnionWithEmptyStruct) Which() I_xUnionWithEmptyStructTag {
@@ -2151,7 +2151,7 @@ const (
 type XUnionWithStruct struct {
 	I_xUnionWithStructTag `fidl:"x,24,8" fidl_size_v1:"24" fidl_alignment_v1:"8" fidl_size_v1_no_ee:"24" fidl_alignment_v1_no_ee:"8"`
 	I_unknownData         []byte
-	S                     StructSize3Align1 `fidl:"423517204"`
+	S                     StructSize3Align1 `fidl:"423517204" fidl_hashed_ord:"423517204" fidl_explicit_ord:"1"`
 }
 
 func (_m *XUnionWithStruct) Which() I_xUnionWithStructTag {
@@ -2188,7 +2188,7 @@ const (
 type XUnionWithXUnion struct {
 	I_xUnionWithXUnionTag `fidl:"x,24,8" fidl_size_v1:"24" fidl_alignment_v1:"8" fidl_size_v1_no_ee:"24" fidl_alignment_v1_no_ee:"8"`
 	I_unknownData         []byte
-	Xu                    XUnionWithStruct `fidl:"1812359455"`
+	Xu                    XUnionWithStruct `fidl:"1812359455" fidl_hashed_ord:"1812359455" fidl_explicit_ord:"1"`
 }
 
 func (_m *XUnionWithXUnion) Which() I_xUnionWithXUnionTag {
@@ -2226,8 +2226,8 @@ const (
 type XUnionWithUnions struct {
 	I_xUnionWithUnionsTag `fidl:"x,24,8" fidl_size_v1:"24" fidl_alignment_v1:"8" fidl_size_v1_no_ee:"24" fidl_alignment_v1_no_ee:"8"`
 	I_unknownData         []byte
-	U1                    UnionSize8Align4  `fidl:"684009751"`
-	U2                    UnionSize12Align4 `fidl:"1971727256"`
+	U1                    UnionSize8Align4  `fidl:"684009751" fidl_hashed_ord:"684009751" fidl_explicit_ord:"1"`
+	U2                    UnionSize12Align4 `fidl:"1971727256" fidl_hashed_ord:"1971727256" fidl_explicit_ord:"2"`
 }
 
 func (_m *XUnionWithUnions) Which() I_xUnionWithUnionsTag {
