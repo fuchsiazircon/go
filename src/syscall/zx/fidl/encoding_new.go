@@ -152,6 +152,8 @@ const tagKey = "fidl"
 const tagSizeV1 = "fidl_size_v1"
 const tagAlignmentV1 = "fidl_alignment_v1"
 const tagOffsetV1 = "fidl_offset_v1"
+const tagHashedOrdinal = "fidl_hashed_ord"
+const tagExplicitOrdinal = "fidl_explicit_ord"
 
 type tagKind int
 
@@ -187,14 +189,17 @@ func createMarshaler(typ reflect.Type) (Marshaler, error) {
 	tagField := typ.Field(0)
 	marshalerKind, marshalerBounds := readTag(tagField)
 	var (
-		kind         = marshalerKind
-		sizeOld      = marshalerBounds[0]
-		alignmentOld = marshalerBounds[1]
-		fields       []mField
-		ordinals     []uint64
-		offsetsOld   []int
-		offsetsV1    []int
+		kind             = marshalerKind
+		sizeOld          = marshalerBounds[0]
+		alignmentOld     = marshalerBounds[1]
+		fields           []mField
+		ordinals         []uint64
+		hashedOrdinals   []uint64
+		explicitOrdinals []uint64
+		offsetsOld       []int
+		offsetsV1        []int
 	)
+
 	// field 1 and up are the actual data fields
 	// - structs, unions, and xunions have fields one after the other;
 	// - tables have a field, followed by a bool presence indicator, etc.
@@ -214,6 +219,18 @@ func createMarshaler(typ reflect.Type) (Marshaler, error) {
 		case unionTag, xunionTag, strictXunionTag, tableTag:
 			ordinal, actualBounds := fieldBounds.pop()
 			ordinals = append(ordinals, uint64(ordinal))
+			hashedOrdinal, err := readIntTag(field, tagHashedOrdinal)
+			if err != nil {
+				return nil, errors.New("error creating marshaller for " + typ.String() + ": " + err.Error())
+			}
+			hashedOrdinals = append(hashedOrdinals, uint64(hashedOrdinal))
+
+			explicitOrdinal, err := readIntTag(field, tagExplicitOrdinal)
+			if err != nil {
+				return nil, errors.New("error creating marshaller for " + typ.String() + ": " + err.Error())
+			}
+			explicitOrdinals = append(explicitOrdinals, uint64(explicitOrdinal))
+
 			fieldBounds = actualBounds
 		default:
 		}
@@ -275,17 +292,23 @@ func createMarshaler(typ reflect.Type) (Marshaler, error) {
 		strictness := strictness(kind == strictXunionTag)
 
 		ordinalToFields := make(map[uint64]mField)
+		readToWriteOrdinals := make(map[uint64]uint64)
 		for i := 0; i < len(fields); i++ {
-			ordinalToFields[ordinals[i]] = fields[i]
+			ordinalToFields[hashedOrdinals[i]] = fields[i]
+			ordinalToFields[explicitOrdinals[i]] = fields[i]
+
+			readToWriteOrdinals[hashedOrdinals[i]] = ordinals[i]
+			readToWriteOrdinals[explicitOrdinals[i]] = ordinals[i]
 		}
 		return mXUnion{
-			fields:       ordinalToFields,
-			ordinals:     ordinals,
-			sizeOld:      sizeOld,
-			alignmentOld: alignmentOld,
-			sizeV1:       sizeV1,
-			alignmentV1:  alignmentV1,
-			strictness:   strictness,
+			fields:              ordinalToFields,
+			ordinals:            ordinals,
+			readToWriteOrdinals: readToWriteOrdinals,
+			sizeOld:             sizeOld,
+			alignmentOld:        alignmentOld,
+			sizeV1:              sizeV1,
+			alignmentV1:         alignmentV1,
+			strictness:          strictness,
 		}, nil
 	case tableTag:
 		return mTable{
@@ -752,6 +775,7 @@ func (m mUnion) unmarshal(ctx MarshalerContext, in *decoder, v reflect.Value) er
 type mXUnion struct {
 	fields                map[uint64]mField
 	ordinals              []uint64
+	readToWriteOrdinals   map[uint64]uint64
 	unionToXunion         bool
 	sizeOld, alignmentOld int
 	sizeV1, alignmentV1   int
@@ -864,11 +888,13 @@ func (m mXUnion) unmarshalWithOptSpecified(ctx MarshalerContext, in *decoder, v 
 		v = v.Elem()
 	}
 
-	ordinalOrFieldIndex := ordinal
+	var ordinalOrFieldIndex uint64
 	if m.unionToXunion {
 		// Unions store the active field index in Field(0), which could be
 		// different from the xunion ordinal if there are reserved variants.
 		ordinalOrFieldIndex = uint64(field.index)
+	} else {
+		ordinalOrFieldIndex = m.readToWriteOrdinals[ordinal]
 	}
 	v.Field(0).SetUint(ordinalOrFieldIndex)
 
