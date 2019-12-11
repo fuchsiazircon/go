@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "93ce4d93_64fc3f30",
+        "filename": "src/syscall/zx/fidl/ctx_old.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 31168
+      },
+      "writtenOn": "2019-12-11T20:54:37Z",
+      "side": 1,
+      "message": "Should we remove this file too?",
+      "revId": "3bec2691c2130cb78bcb6bf4c219730119642c4d",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0e1de198_14a20f6c",
+        "filename": "src/syscall/zx/fidl/ctx_v1.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 31168
+      },
+      "writtenOn": "2019-12-11T20:54:37Z",
+      "side": 1,
+      "message": "This can move to `ctx_and_header.go`, right? Then we can remove this file.",
+      "revId": "3bec2691c2130cb78bcb6bf4c219730119642c4d",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    }
+  ]
+}
