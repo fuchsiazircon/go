@@ -158,7 +158,6 @@ type tagKind int
 const (
 	_                 = iota
 	structTag tagKind = iota
-	unionTag
 	xunionTag
 	strictXunionTag
 	tableTag
@@ -211,7 +210,7 @@ func createMarshaler(typ reflect.Type) (Marshaler, error) {
 			}
 			offsetsV1 = append(offsetsV1, offsetV1)
 			fieldBounds = actualBounds
-		case unionTag, xunionTag, strictXunionTag, tableTag:
+		case xunionTag, strictXunionTag, tableTag:
 			ordinal, actualBounds := fieldBounds.pop()
 			ordinals = append(ordinals, uint64(ordinal))
 			fieldBounds = actualBounds
@@ -260,17 +259,6 @@ func createMarshaler(typ reflect.Type) (Marshaler, error) {
 			sizeV1:       sizeV1,
 			alignmentV1:  alignmentV1,
 		}, nil
-	case unionTag:
-		m := mUnion{
-			fields:       fields,
-			ordinals:     ordinals,
-			sizeOld:      sizeOld,
-			alignmentOld: alignmentOld,
-			sizeV1:       sizeV1,
-			alignmentV1:  alignmentV1,
-		}
-		m.mXUnion = mUnionToMXUnion(m)
-		return m, nil
 	case xunionTag, strictXunionTag:
 		strictness := strictness(kind == strictXunionTag)
 
@@ -301,21 +289,6 @@ func createMarshaler(typ reflect.Type) (Marshaler, error) {
 	}
 }
 
-func mUnionToMXUnion(m mUnion) mXUnion {
-	ordinalToFields := make(map[uint64]mField)
-	for i := 0; i < len(m.fields); i++ {
-		ordinalToFields[m.ordinals[i]] = m.fields[i]
-	}
-	return mXUnion{
-		fields:        ordinalToFields,
-		ordinals:      m.ordinals,
-		unionToXunion: true,
-		sizeV1:        m.sizeV1,
-		alignmentV1:   m.alignmentV1,
-		strictness:    true,
-	}
-}
-
 func readIntTag(field reflect.StructField, tagKey string) (int, error) {
 	content, ok := field.Tag.Lookup(tagKey)
 	if !ok {
@@ -331,7 +304,7 @@ func readIntTag(field reflect.StructField, tagKey string) (int, error) {
 // readTag reads a fidl tag which can be one of
 //
 //     s,size,alignment   -- marking a struct, with its size, and alignment
-//     u,size,alignment   -- marking a union, with its size, and alignment
+//     u,size,alignment   -- [DEPRECATED] marking a union, with its size, and alignment
 //     x,size,alignment   -- marking a flexible xunion, with its size, and alignment
 //     x!,size,alignment  -- marking a strict xunion, with its size, and alignment
 //     t,size,alignment   -- marking a table, with its size, and alignment
@@ -351,7 +324,7 @@ func readTag(field reflect.StructField) (tagKind, bounds) {
 	case "s":
 		return structTag, toBounds(elems[1:])
 	case "u":
-		return unionTag, toBounds(elems[1:])
+		panic("encountered deprecated u tag")
 	case "x":
 		return xunionTag, toBounds(elems[1:])
 	case "x!":
@@ -484,17 +457,6 @@ func createOptMarshalerForField(typ reflect.Type, bounds bounds) (Marshaler, err
 			Marshaler: m,
 			elemTyp:   typ,
 		}, nil
-	case mUnion:
-		return mOptUnion{
-			mPointer: mPointer{
-				Marshaler: m,
-				elemTyp:   typ,
-			},
-			mOptXUnion: mOptXUnion{
-				mXUnion: m.mXUnion,
-				typ:     typ,
-			},
-		}, nil
 	case mXUnion:
 		return mOptXUnion{
 			mXUnion: m,
@@ -523,12 +485,10 @@ type Marshaler interface {
 var _ = []Marshaler{
 	mStruct{},
 	mEmptyStruct{},
-	mUnion{},
 	mXUnion{},
 	mOptXUnion{},
 	mTable{},
 	mPointer{},
-	mOptUnion{},
 	mArray{},
 	mVector{},
 	mOptVector{},
@@ -646,105 +606,6 @@ func (_ mEmptyStruct) unmarshal(ctx MarshalerContext, in *decoder, v reflect.Val
 	} else if zero != 0 {
 		return newValueError(ErrInvalidEmptyStruct, zero)
 	}
-
-	return nil
-}
-
-type mUnion struct {
-	fields                []mField
-	ordinals              []uint64
-	sizeOld, alignmentOld int
-	sizeV1, alignmentV1   int
-
-	mXUnion
-}
-
-func (m mUnion) getMarshalSize(ctx MarshalerContext) int {
-	if ctx.EncodeUnionsAsXUnionBytes {
-		return m.sizeV1
-	}
-	return m.sizeOld
-}
-
-func (m mUnion) getUnmarshalSize(ctx MarshalerContext) int {
-	if ctx.DecodeUnionsFromXUnionBytes {
-		return m.sizeV1
-	}
-	return m.sizeOld
-}
-
-func (m mUnion) getMarshalAlignment(ctx MarshalerContext) int {
-	if ctx.EncodeUnionsAsXUnionBytes {
-		return m.alignmentV1
-	}
-	return m.alignmentOld
-}
-
-func (m mUnion) getUnmarshalAlignment(ctx MarshalerContext) int {
-	if ctx.DecodeUnionsFromXUnionBytes {
-		return m.alignmentV1
-	}
-	return m.alignmentOld
-}
-
-func (m mUnion) marshal(ctx MarshalerContext, v reflect.Value, out *encoder) error {
-	if ctx.EncodeUnionsAsXUnionBytes {
-		return m.mXUnion.marshal(ctx, v, out)
-	}
-
-	// Kind.
-	kind := int(v.Field(0).Uint()) - 1
-	if kind < 0 || len(m.fields) <= kind {
-		return newValueError(ErrInvalidUnionTag, kind)
-	}
-
-	// Save the head for proper padding.
-	head := out.head
-	out.writeUint(uint64(kind), 4)
-
-	// Re-align to the union's alignment before writing its field.
-	out.head = align(out.head, m.getMarshalAlignment(ctx))
-
-	// Marshal field.
-	if err := m.fields[kind].Marshaler.marshal(ctx, v.Field(kind+1), out); err != nil {
-		return err
-	}
-
-	// Re-position head.
-	out.head = head + m.getMarshalSize(ctx)
-
-	return nil
-}
-
-func (m mUnion) unmarshal(ctx MarshalerContext, in *decoder, v reflect.Value) error {
-	if ctx.DecodeUnionsFromXUnionBytes {
-		return m.mXUnion.unmarshal(ctx, in, v)
-	}
-
-	// Save the head for proper padding.
-	head := in.head
-
-	// Kind.
-	kind, err := in.readUint(4)
-	if err != nil {
-		return err
-	}
-	if uint64(len(m.fields)) <= kind {
-		return newValueError(ErrInvalidUnionTag, kind)
-	}
-	v.Field(0).SetUint(kind + 1)
-
-	// Re-align to the union's alignment before writing its field.
-	in.head = align(in.head, m.getUnmarshalAlignment(ctx))
-
-	// Unmarshal field.
-	ikind := int(kind)
-	if err := m.fields[ikind].Marshaler.unmarshal(ctx, in, v.Field(ikind+1)); err != nil {
-		return err
-	}
-
-	// Re-position head.
-	in.head = head + m.getUnmarshalSize(ctx)
 
 	return nil
 }
