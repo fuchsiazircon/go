@@ -13,6 +13,12 @@ type MarshalerContext struct {
 	EncodeUnionsAsXUnionBytes   bool
 }
 
+func newCtx() MarshalerContext {
+	return MarshalerContext{
+		EncodeUnionsAsXUnionBytes: true,
+	}
+}
+
 // MessageHeader represents a transactional message header.
 type MessageHeader struct {
 	_       struct{} `fidl:"s,16,8" fidl_size_v1:"16" fidl_alignment_v1:"8"`
