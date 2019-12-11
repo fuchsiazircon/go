@@ -31,19 +31,6 @@ var testCtx = func() MarshalerContext {
 }()
 var isV1 = testCtx.EncodeUnionsAsXUnionBytes
 
-var v1OnlyList = map[string]bool{
-	"union1":                     true,
-	"union1-bis":                 true,
-	"union2":                     true,
-	"union1-A-uninitialized":     true,
-	"union1-A-tag-out-of-bounds": true,
-}
-
-func shouldSkipTestUntilV1(testName string) bool {
-	_, ok := v1OnlyList[testName]
-	return ok
-}
-
 func TestMarshalMessageHeader(t *testing.T) {
 	data := []byte{
 		0x12, 0x34, 0x56, 0x78, // txid
@@ -225,11 +212,9 @@ func general() []example {
 		v2 = []string{"x", "hello"}
 		v3 = []int64{101010}
 
-		u1   = Union1{}
 		xu1  = XUnion1{}
 		sxu1 = StrictXUnion1{}
 	)
-	u1.SetB(TestSimple{X: 555})
 	xu1.SetB(TestSimple{X: 555})
 	sxu1.SetB(TestSimple{X: 555})
 
@@ -338,20 +323,6 @@ func general() []example {
 				B: nil,
 			},
 		}, 152},
-
-		// unions
-		{"union1", &TestUnion1{
-			A: u1,
-			B: nil,
-		}, 56}, // A=24(xunion header), B=8(ptr), out-of-line A=24
-		{"union1-bis", &TestUnion1{
-			A: u1,
-			B: &u1,
-		}, 64}, // A=24(xunion header), B=24(xunion header), out-of-line A=8, out-of-line B=8
-		{"union2", &TestUnion2{
-			A: []Union1{u1, u1, u1},
-			B: []*Union1{&u1, nil, nil},
-		}, 208}, // A=8(size)+8(ptr), B=8(size)+8(ptr), OOL A=3*(24+8), OOL B=3*24+8
 
 		// xunions
 		{"xunion1", &TestXUnion1{
@@ -539,9 +510,6 @@ func check(t *testing.T, input Message, expectSize int) {
 
 func TestCorrectness(t *testing.T) {
 	for _, ex := range general() {
-		if shouldSkipTestUntilV1(ex.name) && !isV1 {
-			continue
-		}
 		t.Run(ex.name, func(t *testing.T) {
 			check(t, ex.input, ex.expectSize)
 		})
@@ -609,11 +577,7 @@ var baseErrorCasesUnmarshal = []errorCaseUnmarshal{
 	{"two-bytes-array-TestStruct2", &TestStruct2{}, []byte{0x00, 0x0}, ErrPayloadTooSmall},
 	{"six-bytes-array-TestStruct2", &TestStruct2{}, make([]byte, 6), ErrPayloadTooSmall},
 	{"thirteen-bytes-array-TestStruct2", &TestStruct2{}, make([]byte, 13), ErrPayloadTooSmall},
-	{"empty-array-TestUnion1", &TestUnion1{}, []byte{}, ErrPayloadTooSmall},
-	{"nil-array-TestUnion1", &TestUnion1{}, nil, ErrPayloadTooSmall},
-	{"small-array-TestUnion1", &TestUnion1{}, []byte{0x00, 0x0}, ErrPayloadTooSmall},
 	{"non-zero-or-one-bool", &TestSimpleBool{}, []byte{2}, ErrInvalidBoolValue},
-	{"wrong-tag", &TestUnion1{}, []byte{0, 0, 0, 4, 0, 0, 0, 0}, ErrInvalidXUnionTag},
 	{"empty-struct-non-zero", &EmptyStruct{}, emptyStructWithOneInsteadOfZero, ErrInvalidEmptyStruct},
 }
 
@@ -857,19 +821,8 @@ func TestFailuresMarshal(t *testing.T) {
 			C: []int32{99},
 			D: &v1, // limit is 2, provided is 3
 		}, ErrVectorTooLong},
-		{"union1-A-uninitialized", &TestUnion1{
-			A: Union1{}, // Intentionally don't set any members of the union.
-			B: nil,
-		}, ErrInvalidXUnionTag},
-		{"union1-A-tag-out-of-bounds", &TestUnion1{
-			A: Union1{I_union1Tag: Union1D + 1},
-			B: nil,
-		}, ErrInvalidXUnionTag},
 	}
 	for _, ex := range cases {
-		if shouldSkipTestUntilV1(ex.name) && !isV1 {
-			continue
-		}
 		t.Run(ex.name, func(t *testing.T) {
 			var respb [zx.ChannelMaxMessageBytes]byte
 			var resph [zx.ChannelMaxMessageHandles]zx.Handle
@@ -895,106 +848,6 @@ func TestFailuresUnmarshalNoHandles(t *testing.T) {
 			}
 			if validationErr.Code() != ex.errorCode {
 				t.Fatalf("expected %s, was %s", ex.errorCode, validationErr.Code())
-			}
-		})
-	}
-}
-
-func TestMarshalUnionToXUnionUsingHeaderFlag(t *testing.T) {
-	const expectedUnionTag = XUnion1AsUnionD
-	const expectedFieldValue = 1.2
-	var inHeader MessageHeader
-	inHeader.SetUnionFromXunionBytes()
-	var respb [zx.ChannelMaxMessageBytes]byte
-	var resph [zx.ChannelMaxMessageHandles]zx.Handle
-	input := XUnion1Struct{Xu: XUnion1WithD(expectedFieldValue)}
-	if _, _, err := MarshalHeaderThenMessage(&inHeader, &input, respb[:], resph[:]); err != nil {
-		t.Fatalf("error marshaling: %v\n", err)
-	}
-	var union XUnion1AsUnionStruct
-	var outHeader MessageHeader
-	if err := UnmarshalHeaderThenMessage(respb[:], nil, &outHeader, &union); err != nil {
-		t.Fatalf("error unmarshaling: %v", err)
-	}
-	if inHeader != outHeader {
-		t.Fatalf("want %v, got %v", inHeader, outHeader)
-	}
-	if union.Xuau.I_xUnion1AsUnionTag != expectedUnionTag {
-		t.Fatalf("want %v, got %v", expectedUnionTag, union.Xuau.I_xUnion1AsUnionTag)
-	}
-	if union.Xuau.D != expectedFieldValue {
-		t.Fatalf("want %v, got %v", expectedFieldValue, union.Xuau.D)
-	}
-}
-
-type ordinalSubstitution struct {
-	unionOrdinal uint32
-	position     int
-}
-type unionXUnionMigrationTestCase struct {
-	name                 string
-	xunionInput          Message
-	unionInput           Message
-	ordinalSubstitutions []ordinalSubstitution
-}
-
-var unionXUnionMigrationTestCases = []unionXUnionMigrationTestCase{
-	{
-		name:        "XUnion1AsUnion",
-		xunionInput: &XUnion1Struct{Xu: XUnion1WithD(2)},
-		unionInput:  &XUnion1AsUnionStruct{Xuau: XUnion1AsUnionWithD(2)},
-	},
-	{
-		name:        "UnionInsideUnion",
-		xunionInput: &XUnionInsideXUnionStruct{U: XUnionInsideXUnionWithB(XUnion1WithD(2))},
-		unionInput:  &UnionInsideUnionStruct{U: UnionInsideUnionWithB(XUnion1AsUnionWithD(2))},
-	},
-}
-
-func TestMarshalUnionAsXUnion(t *testing.T) {
-	for _, tc := range unionXUnionMigrationTestCases {
-		t.Run(tc.name, func(t *testing.T) {
-			var xunionRespb [zx.ChannelMaxMessageBytes]byte
-			var xunionResph [zx.ChannelMaxMessageHandles]zx.Handle
-			xun, _, err := Marshal(tc.xunionInput, xunionRespb[:], xunionResph[:])
-			if err != nil {
-				t.Fatalf("error marshaling: %v\n", err)
-			}
-
-			var unionRespb [zx.ChannelMaxMessageBytes]byte
-			var unionResph [zx.ChannelMaxMessageHandles]zx.Handle
-			ctx := MarshalerContext{EncodeUnionsAsXUnionBytes: true}
-			un, _, err := MarshalWithContext(ctx, tc.unionInput, unionRespb[:], unionResph[:])
-			if err != nil {
-				t.Fatalf("error marshaling: %v\n", err)
-			}
-
-			if unionRespb != xunionRespb {
-				t.Fatalf("got %v, want %v", unionRespb[:un], xunionRespb[:xun])
-			}
-		})
-	}
-}
-
-func TestUnmarshalUnionFromXUnion(t *testing.T) {
-	for _, tc := range unionXUnionMigrationTestCases {
-		t.Run(tc.name, func(t *testing.T) {
-			var respb [zx.ChannelMaxMessageBytes]byte
-			var resph [zx.ChannelMaxMessageHandles]zx.Handle
-			_, _, err := Marshal(tc.xunionInput, respb[:], resph[:])
-			if err != nil {
-				t.Fatalf("error marshaling: %v\n", err)
-			}
-
-			ctx := MarshalerContext{DecodeUnionsFromXUnionBytes: true}
-			result := reflect.New(reflect.TypeOf(tc.unionInput).Elem()).Interface().(Message)
-			_, _, err = UnmarshalWithContext(ctx, respb[:], nil, result)
-			if err != nil {
-				t.Fatalf("error unmarshaling: %v", err)
-			}
-
-			if !reflect.DeepEqual(tc.unionInput, result) {
-				t.Errorf("unexpected difference. got: %#v, want %#v", result, tc.unionInput)
 			}
 		})
 	}
