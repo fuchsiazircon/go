@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "fa26b46c_f2319143",
+        "filename": "src/syscall/zx/fidl/encoding_new.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 330,
+      "author": {
+        "id": 31168
+      },
+      "writtenOn": "2019-12-12T15:36:38Z",
+      "side": 1,
+      "message": "We can instead panic. This has two benefits:\n- it avoids changing the signature (less code churn)\n- we ignore the error in various places... that\u0027s generally error-prone 😄",
+      "revId": "e37667ed5b01521999694425254c08007edba38a",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    }
+  ]
+}
