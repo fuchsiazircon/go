@@ -1,0 +1,165 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "b6fac865_58a270bf",
+        "filename": "src/syscall/zx/fidl/bindings.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 67,
+      "author": {
+        "id": 30935
+      },
+      "writtenOn": "2019-12-17T18:16:08Z",
+      "side": 1,
+      "message": "full sentences, please. add a period.",
+      "range": {
+        "startLine": 67,
+        "startChar": 26,
+        "endLine": 67,
+        "endChar": 36
+      },
+      "revId": "c93e8f6167423536fb1398eec52b8a6737d49713",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2bf8b449_32da8a4d",
+        "filename": "src/syscall/zx/fidl/bindings.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 142,
+      "author": {
+        "id": 30935
+      },
+      "writtenOn": "2019-12-17T18:16:08Z",
+      "side": 1,
+      "message": "i think you can just remove these values and inline them into the methods you have below",
+      "range": {
+        "startLine": 142,
+        "startChar": 4,
+        "endLine": 142,
+        "endChar": 17
+      },
+      "revId": "c93e8f6167423536fb1398eec52b8a6737d49713",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "04d40df3_2387879c",
+        "filename": "src/syscall/zx/fidl/bindings.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 158,
+      "author": {
+        "id": 30935
+      },
+      "writtenOn": "2019-12-17T18:16:08Z",
+      "side": 1,
+      "message": "nit: these are in reverse order from the above and don\u0027t have doc comments",
+      "range": {
+        "startLine": 150,
+        "startChar": 0,
+        "endLine": 158,
+        "endChar": 1
+      },
+      "revId": "c93e8f6167423536fb1398eec52b8a6737d49713",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c029ac5c_4a4d9dd5",
+        "filename": "src/syscall/zx/fidl/bindings.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 199,
+      "author": {
+        "id": 30935
+      },
+      "writtenOn": "2019-12-17T18:16:08Z",
+      "side": 1,
+      "message": "what\u0027s with these semicolons?",
+      "range": {
+        "startLine": 199,
+        "startChar": 35,
+        "endLine": 199,
+        "endChar": 36
+      },
+      "revId": "c93e8f6167423536fb1398eec52b8a6737d49713",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f0a516bb_4299a0db",
+        "filename": "src/syscall/zx/fidl/context.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 30935
+      },
+      "writtenOn": "2019-12-17T18:16:08Z",
+      "side": 1,
+      "message": "2019",
+      "range": {
+        "startLine": 1,
+        "startChar": 13,
+        "endLine": 1,
+        "endChar": 17
+      },
+      "revId": "c93e8f6167423536fb1398eec52b8a6737d49713",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a0f3f7d5_b360cb73",
+        "filename": "src/syscall/zx/fidl/context.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 30935
+      },
+      "writtenOn": "2019-12-17T18:16:08Z",
+      "side": 1,
+      "message": "pleae don\u0027t duplicate the comments from the context package. the relevant comment here is that this is context.Context minus a method that references the time package which would cause a dependency cycle.\n\nin a test, you could add an assertion that context.Context implements this interface (your test should be in package fidl_test to avoid the aforementioned dependency cycle)",
+      "range": {
+        "startLine": 17,
+        "startChar": 13,
+        "endLine": 17,
+        "endChar": 22
+      },
+      "revId": "c93e8f6167423536fb1398eec52b8a6737d49713",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "33494c96_e13e686c",
+        "filename": "src/syscall/zx/fidl/context.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 101,
+      "author": {
+        "id": 30935
+      },
+      "writtenOn": "2019-12-17T18:16:08Z",
+      "side": 1,
+      "message": "do we really need to duplicate everything here?",
+      "range": {
+        "startLine": 101,
+        "startChar": 11,
+        "endLine": 101,
+        "endChar": 12
+      },
+      "revId": "c93e8f6167423536fb1398eec52b8a6737d49713",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    }
+  ]
+}
