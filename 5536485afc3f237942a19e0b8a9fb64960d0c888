@@ -1,0 +1,72 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "79326a6a_445b3c66",
+        "filename": "src/syscall/zx/fidl/bindings.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 139,
+      "author": {
+        "id": 31168
+      },
+      "writtenOn": "2019-12-17T02:11:55Z",
+      "side": 1,
+      "message": "nit: instead of int, we can use `struct{}` which in many cases as 0 bytes payload",
+      "revId": "5536485afc3f237942a19e0b8a9fb64960d0c888",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6654f56e_1a7b785f",
+        "filename": "src/syscall/zx/fidl/bindings.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 145,
+      "author": {
+        "id": 31168
+      },
+      "writtenOn": "2019-12-17T02:11:55Z",
+      "side": 1,
+      "message": "Same comment.",
+      "revId": "5536485afc3f237942a19e0b8a9fb64960d0c888",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "14446fcf_0d15bd81",
+        "filename": "src/syscall/zx/fidl/bindings.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 150,
+      "author": {
+        "id": 31168
+      },
+      "writtenOn": "2019-12-17T02:11:55Z",
+      "side": 1,
+      "message": "Since we\u0027re defining out own context, why not define this directly on the Context as so\n```\nfunc (ctx Context) GetMarshalerContext() (MarshalerContext, bool) {\n    ... rest unchanged\n}\n```",
+      "revId": "5536485afc3f237942a19e0b8a9fb64960d0c888",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b7be366f_8e1775e7",
+        "filename": "src/syscall/zx/fidl/bindings.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 155,
+      "author": {
+        "id": 31168
+      },
+      "writtenOn": "2019-12-17T02:11:55Z",
+      "side": 1,
+      "message": "Same comment.",
+      "revId": "5536485afc3f237942a19e0b8a9fb64960d0c888",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    }
+  ]
+}
