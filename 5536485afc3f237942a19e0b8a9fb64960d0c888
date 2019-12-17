@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "29ecfbe7_109fd1ac",
+        "filename": "src/syscall/zx/fidl/bindings.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 139,
+      "author": {
+        "id": 44071
+      },
+      "writtenOn": "2019-12-17T18:01:54Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "79326a6a_445b3c66",
+      "revId": "5536485afc3f237942a19e0b8a9fb64960d0c888",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "6654f56e_1a7b785f",
         "filename": "src/syscall/zx/fidl/bindings.go",
         "patchSetId": 4
@@ -33,6 +51,24 @@
       "revId": "5536485afc3f237942a19e0b8a9fb64960d0c888",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "bed9c953_5581cc26",
+        "filename": "src/syscall/zx/fidl/bindings.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 145,
+      "author": {
+        "id": 44071
+      },
+      "writtenOn": "2019-12-17T18:01:54Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "6654f56e_1a7b785f",
+      "revId": "5536485afc3f237942a19e0b8a9fb64960d0c888",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
     },
     {
       "key": {
@@ -53,6 +89,24 @@
     },
     {
       "key": {
+        "uuid": "3550e073_96049b0a",
+        "filename": "src/syscall/zx/fidl/bindings.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 150,
+      "author": {
+        "id": 44071
+      },
+      "writtenOn": "2019-12-17T18:01:54Z",
+      "side": 1,
+      "message": "AFAIK as `Context` is an interface, we can\u0027t define methods like this on interfaces. \n\nWe could instead embed `MarshalerContext` (or possibly even better, its constituents) and the binding key into the base type yielded by `Background()`, but we would probably still want to keep the key-value association mechanism which seems a bit awkward to me because then there are two ways of doing the same thing.",
+      "parentUuid": "14446fcf_0d15bd81",
+      "revId": "5536485afc3f237942a19e0b8a9fb64960d0c888",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "b7be366f_8e1775e7",
         "filename": "src/syscall/zx/fidl/bindings.go",
         "patchSetId": 4
@@ -64,6 +118,24 @@
       "writtenOn": "2019-12-17T02:11:55Z",
       "side": 1,
       "message": "Same comment.",
+      "revId": "5536485afc3f237942a19e0b8a9fb64960d0c888",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e6e9f3b9_c52971df",
+        "filename": "src/syscall/zx/fidl/bindings.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 155,
+      "author": {
+        "id": 44071
+      },
+      "writtenOn": "2019-12-17T18:01:54Z",
+      "side": 1,
+      "message": "See reply above.",
+      "parentUuid": "b7be366f_8e1775e7",
       "revId": "5536485afc3f237942a19e0b8a9fb64960d0c888",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
       "unresolved": true
