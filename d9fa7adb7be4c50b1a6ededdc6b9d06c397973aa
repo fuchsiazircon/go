@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "92091980_692fa1cb",
+        "filename": "src/syscall/zx/fidl/bindings.go",
+        "patchSetId": 8
+      },
+      "lineNbr": 145,
+      "author": {
+        "id": 31168
+      },
+      "writtenOn": "2019-12-19T17:37:13Z",
+      "side": 1,
+      "message": "I still think this ought to be a method on `Context` directly, and it can return only `MarshalerContext` because it should always be there. Can you make these two changes before landing?\n\n(Also, arguably, we should fuse the two down the line, fine landing with Context and MarshalerContext being separate, and deferring that.)",
+      "revId": "d9fa7adb7be4c50b1a6ededdc6b9d06c397973aa",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0311986f_c5f50ccf",
+        "filename": "src/syscall/zx/fidl/bindings.go",
+        "patchSetId": 8
+      },
+      "lineNbr": 151,
+      "author": {
+        "id": 31168
+      },
+      "writtenOn": "2019-12-19T17:37:13Z",
+      "side": 1,
+      "message": "Same comment here. The binding key should always be present imo. And this would be better as a method.",
+      "revId": "d9fa7adb7be4c50b1a6ededdc6b9d06c397973aa",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    }
+  ]
+}
