@@ -422,16 +422,16 @@ const (
 // Refer to `Node.Describe()` and `Node.OnOpen()` for usage.
 type NodeInfo struct {
 	I_nodeInfoTag  `fidl:"x!,24,8" fidl_size_v1:"24" fidl_alignment_v1:"8" fidl_size_v1_no_ee:"24" fidl_alignment_v1_no_ee:"8"`
-	Service        Service         `fidl:"1"`
-	File           FileObject      `fidl:"2"`
-	Directory      DirectoryObject `fidl:"3"`
-	Pipe           Pipe            `fidl:"4"`
-	Vmofile        Vmofile         `fidl:"5"`
-	Device         Device          `fidl:"6"`
-	Tty            Tty             `fidl:"7"`
-	Socket         Socket          `fidl:"8"`
-	DatagramSocket DatagramSocket  `fidl:"9"`
-	StreamSocket   StreamSocket    `fidl:"10"`
+	Service        Service         `fidl:"1" fidl_hashed_ord:"1" fidl_explicit_ord:"1"`
+	File           FileObject      `fidl:"2" fidl_hashed_ord:"2" fidl_explicit_ord:"2"`
+	Directory      DirectoryObject `fidl:"3" fidl_hashed_ord:"3" fidl_explicit_ord:"3"`
+	Pipe           Pipe            `fidl:"4" fidl_hashed_ord:"4" fidl_explicit_ord:"4"`
+	Vmofile        Vmofile         `fidl:"5" fidl_hashed_ord:"5" fidl_explicit_ord:"5"`
+	Device         Device          `fidl:"6" fidl_hashed_ord:"6" fidl_explicit_ord:"6"`
+	Tty            Tty             `fidl:"7" fidl_hashed_ord:"7" fidl_explicit_ord:"7"`
+	Socket         Socket          `fidl:"8" fidl_hashed_ord:"8" fidl_explicit_ord:"8"`
+	DatagramSocket DatagramSocket  `fidl:"9" fidl_hashed_ord:"9" fidl_explicit_ord:"9"`
+	StreamSocket   StreamSocket    `fidl:"10" fidl_hashed_ord:"10" fidl_explicit_ord:"10"`
 }
 
 func (_m *NodeInfo) Which() I_nodeInfoTag {
