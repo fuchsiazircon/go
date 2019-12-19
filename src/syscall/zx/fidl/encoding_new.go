@@ -154,6 +154,8 @@ const tagKey = "fidl"
 const tagSizeV1 = "fidl_size_v1"
 const tagAlignmentV1 = "fidl_alignment_v1"
 const tagOffsetV1 = "fidl_offset_v1"
+const tagHashedOrdinal = "fidl_hashed_ord"
+const tagExplicitOrdinal = "fidl_explicit_ord"
 
 type tagKind int
 
@@ -189,11 +191,14 @@ func createMarshaler(typ reflect.Type) (Marshaler, error) {
 	// the rest of the tag contains old wire format data which is no longer used
 	marshalerKind, _ := readTag(tagField)
 	var (
-		kind     = marshalerKind
-		fields   []mField
-		ordinals []uint64
-		offsets  []int
+		kind             = marshalerKind
+		fields           []mField
+		ordinals         []uint64
+		hashedOrdinals   []uint64
+		explicitOrdinals []uint64
+		offsets          []int
 	)
+
 	// field 1 and up are the actual data fields
 	// - structs, unions, and xunions have fields one after the other;
 	// - tables have a field, followed by a bool presence indicator, etc.
@@ -211,7 +216,31 @@ func createMarshaler(typ reflect.Type) (Marshaler, error) {
 			}
 			offsets = append(offsets, offset)
 			fieldBounds = actualBounds
-		case xunionTag, strictXunionTag, tableTag:
+		case xunionTag, strictXunionTag:
+			ordinal, actualBounds := fieldBounds.pop()
+			ordinals = append(ordinals, uint64(ordinal))
+			fieldBounds = actualBounds
+
+			if index == 0 && field.Name == "I_unknownData" {
+				// for the unknown data field for flexible xunions, follow the same convention that
+				// bounds.pop() does for the write ordinal
+				hashedOrdinals = append(hashedOrdinals, uint64(ordinal))
+				explicitOrdinals = append(explicitOrdinals, uint64(ordinal))
+				break
+			}
+
+			hashedOrdinal, err := readIntTag(field, tagHashedOrdinal)
+			if err != nil {
+				return nil, errors.New("error creating marshaller for " + typ.String() + ": " + err.Error())
+			}
+			hashedOrdinals = append(hashedOrdinals, uint64(hashedOrdinal))
+
+			explicitOrdinal, err := readIntTag(field, tagExplicitOrdinal)
+			if err != nil {
+				return nil, errors.New("error creating marshaller for " + typ.String() + ": " + err.Error())
+			}
+			explicitOrdinals = append(explicitOrdinals, uint64(explicitOrdinal))
+		case tableTag:
 			ordinal, actualBounds := fieldBounds.pop()
 			ordinals = append(ordinals, uint64(ordinal))
 			fieldBounds = actualBounds
@@ -261,15 +290,20 @@ func createMarshaler(typ reflect.Type) (Marshaler, error) {
 		strictness := strictness(kind == strictXunionTag)
 
 		ordinalToFields := make(map[uint64]mField)
+		readToWriteOrdinals := make(map[uint64]uint64)
 		for i := 0; i < len(fields); i++ {
 			ordinalToFields[ordinals[i]] = fields[i]
+
+			readToWriteOrdinals[hashedOrdinals[i]] = ordinals[i]
+			readToWriteOrdinals[explicitOrdinals[i]] = ordinals[i]
 		}
 		return mXUnion{
-			fields:     ordinalToFields,
-			ordinals:   ordinals,
-			size:       size,
-			alignment:  alignment,
-			strictness: strictness,
+			fields:              ordinalToFields,
+			ordinals:            ordinals,
+			readToWriteOrdinals: readToWriteOrdinals,
+			size:                size,
+			alignment:           alignment,
+			strictness:          strictness,
 		}, nil
 	case tableTag:
 		return mTable{
@@ -585,9 +619,10 @@ func (_ mEmptyStruct) unmarshal(ctx MarshalerContext, in *decoder, v reflect.Val
 }
 
 type mXUnion struct {
-	fields          map[uint64]mField
-	ordinals        []uint64
-	size, alignment int
+	fields              map[uint64]mField
+	ordinals            []uint64
+	readToWriteOrdinals map[uint64]uint64
+	size, alignment     int
 	strictness
 }
 
@@ -647,8 +682,8 @@ func (m mXUnion) unmarshalWithOptSpecified(ctx MarshalerContext, in *decoder, v 
 	}
 
 	// If we reach here, ordinal != 0.
-
-	field, ok := m.fields[ordinal]
+	writeOrdinal, ok := m.readToWriteOrdinals[ordinal]
+	field, ok := m.fields[writeOrdinal]
 	if !ok {
 		if m.strictness == isStrict {
 			return newValueError(ErrInvalidXUnionTag, ordinal)
@@ -681,7 +716,7 @@ func (m mXUnion) unmarshalWithOptSpecified(ctx MarshalerContext, in *decoder, v 
 		v = v.Elem()
 	}
 
-	ordinalOrFieldIndex := ordinal
+	ordinalOrFieldIndex := writeOrdinal
 	v.Field(0).SetUint(ordinalOrFieldIndex)
 
 	var mode unmarshalEnvelopeMode
