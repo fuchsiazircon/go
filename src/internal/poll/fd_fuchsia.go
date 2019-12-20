@@ -200,7 +200,7 @@ func (fd *FD) Pwrite(p []byte, off int64) (int, error) {
 }
 
 // Accept wraps the accept network call.
-func (fd *FD) Accept() (*zxsocket.Socket, error) {
+func (fd *FD) Accept() (zxsocket.Socket, error) {
 	if err := fd.readLock(); err != nil {
 		return nil, err
 	}
@@ -210,32 +210,28 @@ func (fd *FD) Accept() (*zxsocket.Socket, error) {
 		return nil, err
 	}
 
-	if s, ok := syscall.FDIOForFD(fd.Sysfd).(*zxsocket.Socket); ok {
+	if s, ok := syscall.FDIOForFD(fd.Sysfd).(zxsocket.StreamSocket); ok {
 		for {
-			code, control, err := s.Accept(0)
-			if err != nil {
-				return nil, err
-			}
-			switch errno := syscall.Errno(code); errno {
-			case 0:
-				return zxsocket.NewSocket(control)
-			case syscall.EAGAIN:
+			newS, err := s.Accept(0)
+			if err == syscall.EAGAIN {
 				// TODO: non-blocking support, pass this to the poller
-				if obs, err := s.Wait(mxnet.MXSIO_SIGNAL_INCOMING|zx.SignalSocketPeerClosed, zx.TimensecInfinite); err != nil {
+				if obs, err := s.Wait(mxnet.SignalIncoming|zx.SignalSocketPeerClosed, zx.TimensecInfinite); err != nil {
 					if err, ok := err.(*zx.Error); ok && err.Status == zx.ErrCanceled {
 						return nil, errClosing(fd.isFile)
 					}
 					return nil, err
 				} else if obs&zx.SignalSocketPeerClosed != 0 {
 					return nil, errClosing(fd.isFile)
-				} else if obs&mxnet.MXSIO_SIGNAL_INCOMING != 0 {
+				} else if obs&mxnet.SignalIncoming != 0 {
 					continue
 				} else {
 					panic("unreachable")
 				}
-			default:
-				return nil, errno
 			}
+			if err != nil {
+				return nil, err
+			}
+			return newS, nil
 		}
 	}
 	return nil, syscall.EBADF
