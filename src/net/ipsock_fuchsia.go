@@ -102,7 +102,7 @@ func dialFuchsia(ctx context.Context, net string, laddr, raddr sockaddr) (fd *ne
 	if code != 0 {
 		return nil, syscall.Errno(code)
 	}
-	sock, err := zxsocket.NewSocket(control)
+	sock, err := zxsocket.NewSocket(&control, control.Channel)
 	if err != nil {
 		return nil, err
 	}
@@ -120,21 +120,15 @@ func dialFuchsia(ctx context.Context, net string, laddr, raddr sockaddr) (fd *ne
 				return nil, err
 			}
 			b = b[:addrlen]
-			if code, err := fd.sock.Bind(b); err != nil {
+			if err := fd.sock.Bind(b); err != nil {
 				return nil, err
-			} else if code != 0 {
-				return nil, syscall.Errno(code)
 			}
 		}
 		if raddr == nil {
 			switch sotype {
 			case syscall.SOCK_STREAM:
-				code, err := fd.sock.Listen(int16(listenerBacklog()))
-				if err != nil {
+				if err := fd.sock.(zxsocket.StreamSocket).Listen(int16(listenerBacklog())); err != nil {
 					return nil, err
-				}
-				if code != 0 {
-					return nil, syscall.Errno(code)
 				}
 			case syscall.SOCK_DGRAM:
 				return nil, errors.New("net: TODO listen datagram")
@@ -152,25 +146,22 @@ func dialFuchsia(ctx context.Context, net string, laddr, raddr sockaddr) (fd *ne
 			return nil, err
 		}
 		b = b[:addrlen]
-		code, err := fd.sock.Connect(b)
-		if syscall.Errno(code) == syscall.EINPROGRESS {
-			if obs, err := fd.sock.Wait(mxnet.MXSIO_SIGNAL_OUTGOING|zx.SignalSocketPeerClosed, zx.TimensecInfinite); err != nil {
+		err = fd.sock.Connect(b)
+		if sock, ok := fd.sock.(zxsocket.StreamSocket); ok && err == syscall.EINPROGRESS {
+			if obs, err := sock.Wait(mxnet.SignalOutgoing|zx.SignalSocketPeerClosed, zx.TimensecInfinite); err != nil {
 				return nil, err
 			} else if obs&zx.SignalSocketPeerClosed != 0 {
 				return nil, &zx.Error{Status: zx.ErrPeerClosed, Text: "zxsocket"}
-			} else if obs&mxnet.MXSIO_SIGNAL_OUTGOING != 0 {
+			} else if obs&mxnet.SignalOutgoing != 0 {
 				// fallthrough
 			} else {
 				panic("unreachable")
 			}
 			// Call connect again to learn the result.
-			code, err = fd.sock.Connect(b)
+			err = sock.Connect(b)
 		}
 		if err != nil {
 			return nil, err
-		}
-		if code != 0 {
-			return nil, syscall.Errno(code)
 		}
 		fd.isConnected = true
 	}
