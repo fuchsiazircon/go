@@ -12,14 +12,18 @@ import (
 	"unsafe"
 )
 
-const ZX_SOCKET_HALF_CLOSE = 1
-const ZX_SOCKET_READABLE = zx.SignalObject0
-const ZX_SOCKET_WRITABLE = zx.SignalObject1
-const ZX_SOCKET_PEER_CLOSED = zx.SignalObject2
-const MXSIO_SIGNAL_INCOMING = zx.SignalUser0
-const MXSIO_SIGNAL_OUTGOING = zx.SignalUser1
-const MXSIO_SIGNAL_CONNECTED = zx.SignalUser3
-const MXSIO_SIGNAL_HALFCLOSED = zx.SignalUser4
+const (
+	SignalIncoming      = zx.SignalUser0
+	SignalOutgoing      = zx.SignalUser1
+	SignalConnected     = zx.SignalUser3
+	SignalShutdownRead  = zx.SignalUser4
+	SignalShutdownWrite = zx.SignalUser5
+
+	// TODO(tamird): remove these deprecated names.
+	MXSIO_SIGNAL_INCOMING  = SignalIncoming
+	MXSIO_SIGNAL_OUTGOING  = SignalOutgoing
+	MXSIO_SIGNAL_CONNECTED = SignalConnected
+)
 
 // Addr is an IP address.
 // It has either len == 4 (if it is IPv4) or len == 16 (IPv6).
