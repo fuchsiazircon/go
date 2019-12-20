@@ -22,27 +22,23 @@ type netFD struct {
 	pfd poll.FD
 
 	// immutable until Close
-	sock        *zxsocket.Socket
+	sock        zxsocket.Socket
 	net         string
 	family      int
-	sotype      int
-	isStream    bool
 	isConnected bool
 	laddr       Addr
 	raddr       Addr
 }
 
-func newFD(sock *zxsocket.Socket, family, sotype int, net string) *netFD {
-	netfd := &netFD{
+func newFD(sock zxsocket.Socket, family int, net string) *netFD {
+	return &netFD{
 		pfd: poll.FD{
 			Sysfd: syscall.OpenFDIO(sock),
 		},
 		sock:   sock,
 		family: family,
-		sotype: sotype,
 		net:    net,
 	}
-	return netfd
 }
 
 func (fd *netFD) init() error {
@@ -68,7 +64,7 @@ func (fd *netFD) Write(b []byte) (n int, err error) {
 
 func (fd *netFD) readMsg(b []byte) (n, flags int, addr string, port uint16, err error) {
 	// TODO: move call to pfd
-	data, flags, addr, port, err := fd.sock.RecvMsg(len(b))
+	data, flags, addr, port, err := fd.sock.(*zxsocket.DatagramSocket).RecvMsg(len(b))
 	runtime.KeepAlive(fd)
 	n = copy(b, data)
 	return n, flags, addr, port, err
@@ -76,7 +72,7 @@ func (fd *netFD) readMsg(b []byte) (n, flags int, addr string, port uint16, err 
 
 func (fd *netFD) sendMsg(b []byte, addr string, port uint16) (n int, err error) {
 	// TODO: move call to pfd
-	n, err = fd.sock.SendMsg(b, addr, port)
+	n, err = fd.sock.(*zxsocket.DatagramSocket).SendMsg(b, addr, port)
 	runtime.KeepAlive(fd)
 	return n, err
 }
@@ -104,7 +100,7 @@ func (fd *netFD) accept() (*netFD, error) {
 	if err != nil {
 		return nil, err
 	}
-	netfd := newFD(newm, fd.family, fd.sotype, fd.net)
+	netfd := newFD(newm, fd.family, fd.net)
 	if err := netfd.init(); err != nil {
 		fd.Close()
 		return nil, err
@@ -113,14 +109,7 @@ func (fd *netFD) accept() (*netFD, error) {
 	return netfd, nil
 }
 
-func (fd *netFD) asAddr(code int16, b []byte, err error) sockaddr {
-	if err != nil {
-		return nil
-	}
-	if code != 0 {
-		return nil
-	}
-	addr, port, err := mxnet.DecodeSockaddr(b)
+func (fd *netFD) asAddr(addr mxnet.Addr, port uint16, err error) sockaddr {
 	if err != nil {
 		return nil
 	}
@@ -128,13 +117,14 @@ func (fd *netFD) asAddr(code int16, b []byte, err error) sockaddr {
 	if isZeros(ip) && port == 0 {
 		return nil
 	}
-	switch fd.sotype {
-	case syscall.SOCK_STREAM:
-		return &TCPAddr{IP: ip, Port: int(port)}
-	case syscall.SOCK_DGRAM:
+	switch fd.sock.(type) {
+	case *zxsocket.DatagramSocket:
 		return &UDPAddr{IP: ip, Port: int(port)}
+	case *zxsocket.StreamSocket:
+		return &TCPAddr{IP: ip, Port: int(port)}
+	default:
+		panic("unreachable")
 	}
-	return nil
 }
 
 func (fd *netFD) setAddr() {

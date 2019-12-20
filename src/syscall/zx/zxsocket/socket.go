@@ -16,95 +16,442 @@ import (
 	"syscall/zx/mxnet"
 	"syscall/zx/net"
 	"syscall/zx/zxwait"
-	"unsafe"
 )
 
-// Socket is an fdio.FDIO socket.
-type Socket struct {
-	net.ControlInterface
-	socket zx.Socket
+// These constants mirror those defined in fdio/private-socket.h.
+const (
+	SignalIncoming      = zx.SignalUser0
+	SignalOutgoing      = zx.SignalUser1
+	SignalConnected     = zx.SignalUser3
+	SignalShutdownRead  = zx.SignalUser4
+	SignalShutdownWrite = zx.SignalUser5
+)
 
-	dgram bool
-	flags uint32
+var _ Socket = (*DatagramSocket)(nil)
+var _ Socket = (*StreamSocket)(nil)
+
+// Socket is the common subset of datagram and stream sockets.
+type Socket interface {
+	fdio.FDIO
+	Bind([]byte) error
+	Connect([]byte) error
+	GetPeerName() (mxnet.Addr, uint16, error)
+	GetSockName() (mxnet.Addr, uint16, error)
+	SetSockOpt(level int16, optname int16, optval []uint8) error
 }
 
-func NewSocket(control net.ControlInterface) (*Socket, error) {
-	info, err := control.Describe()
+// NewSocket creates a new Socket.
+func NewSocket(base net.BaseSocketInterface) (Socket, error) {
+	info, err := base.Describe()
 	if err != nil {
 		return nil, err
 	}
 	switch w := info.Which(); w {
 	case fidlIo.NodeInfoService, fidlIo.NodeInfoFile, fidlIo.NodeInfoDirectory, fidlIo.NodeInfoPipe, fidlIo.NodeInfoVmofile, fidlIo.NodeInfoDevice, fidlIo.NodeInfoTty:
 		return nil, &zx.Error{Status: zx.ErrInternal, Text: "zxsocket.NewSocket"}
-	case fidlIo.NodeInfoSocket:
-		socket := info.Socket.Socket
-
-		var info zx.InfoSocket
-		if err := socket.Handle().GetInfo(zx.ObjectInfoSocket, unsafe.Pointer(&info), uint(unsafe.Sizeof(info))); err != nil {
-			return nil, err
-		}
-		return &Socket{
-			ControlInterface: control,
-			socket:           socket,
-			dgram:            info.Options&zx.SocketDatagram != 0,
+	case fidlIo.NodeInfoDatagramSocket:
+		return &DatagramSocket{
+			client: net.DatagramSocketInterface{Channel: base.Channel},
+			event:  info.DatagramSocket.Event,
+		}, nil
+	case fidlIo.NodeInfoStreamSocket:
+		return &StreamSocket{
+			client: net.StreamSocketInterface{Channel: base.Channel},
+			socket: info.StreamSocket.Socket,
 		}, nil
 	default:
 		panic("unknown node info tag " + strconv.FormatInt(int64(w), 10))
 	}
 }
 
-func (s *Socket) Wait(signals zx.Signals, timeout zx.Time) (zx.Signals, error) {
-	return zxwait.Wait(*s.socket.Handle(), signals, timeout)
-}
+type stub struct{}
 
-// Handles returns the underlying handles for this Socket.
-func (s *Socket) Handles() []zx.Handle {
-	return []zx.Handle{*s.ControlInterface.Handle(), *s.socket.Handle()}
-}
-
-// Clone makes a clone of the object.
-func (s *Socket) Clone() (fdio.FDIO, error) {
+func (*stub) Clone() (fdio.FDIO, error) {
 	return nil, &zx.Error{Status: zx.ErrNotSupported, Text: "zxsocket.Socket.Clone"}
 }
 
-// Close closes the object.
-func (s *Socket) Close() error {
-	if code, err := s.ControlInterface.Close(); err != nil {
+func (*stub) Sync() error {
+	return &zx.Error{Status: zx.ErrNotSupported, Text: "zxsocket.Socket.Sync"}
+}
+
+func (*stub) GetAttr() (fidlIo.NodeAttributes, error) {
+	return fidlIo.NodeAttributes{}, &zx.Error{Status: zx.ErrNotSupported, Text: "zxsocket.Socket.GetAttr"}
+}
+
+func (*stub) SetAttr(uint32, fidlIo.NodeAttributes) error {
+	return &zx.Error{Status: zx.ErrNotSupported, Text: "zxsocket.Socket.SetAttr"}
+}
+
+func (*stub) ReadAt([]byte, int64) (int, error) {
+	return 0, &zx.Error{Status: zx.ErrNotSupported, Text: "zxsocket.Socket.ReadAt"}
+}
+
+func (*stub) WriteAt([]byte, int64) (int, error) {
+	return 0, &zx.Error{Status: zx.ErrNotSupported, Text: "zxsocket.Socket.WriteAt"}
+}
+
+func (*stub) Seek(int64, int) (int64, error) {
+	return 0, &zx.Error{Status: zx.ErrNotSupported, Text: "zxsocket.Socket.Seek"}
+}
+
+func (*stub) Truncate(uint64) error {
+	return &zx.Error{Status: zx.ErrNotSupported, Text: "zxsocket.Socket.Truncate"}
+}
+
+func (*stub) Open(string, uint32, uint32) (fdio.FDIO, error) {
+	return nil, &zx.Error{Status: zx.ErrNotSupported, Text: "zxsocket.Socket.Open"}
+}
+
+func (*stub) Link(string, string) error {
+	return &zx.Error{Status: zx.ErrNotSupported, Text: "zxsocket.Socket.Link"}
+}
+
+func (*stub) Rename(string, string) error {
+	return &zx.Error{Status: zx.ErrNotSupported, Text: "zxsocket.Socket.Rename"}
+}
+
+func (*stub) Unlink(string) error {
+	return &zx.Error{Status: zx.ErrNotSupported, Text: "zxsocket.Socket.Unlink"}
+}
+
+func (*stub) ReadDirents(uint64) ([]byte, error) {
+	return nil, &zx.Error{Status: zx.ErrNotSupported, Text: "zxsocket.Socket.ReadDirents"}
+}
+
+func (*stub) Rewind() error {
+	return &zx.Error{Status: zx.ErrNotSupported, Text: "zxsocket.Socket.Rewind"}
+}
+
+func bind(client net.BaseSocket, addr []byte) error {
+	result, err := client.Bind(addr)
+	if err != nil {
 		return err
-	} else if code != 0 {
-		return syscall.Errno(code)
 	}
+	switch result.Which() {
+	case net.BaseSocketBindResultErr:
+		return syscall.Errno(result.Err)
+	case net.BaseSocketBindResultResponse:
+		return nil
+	default:
+		panic("unreachable")
+	}
+}
 
-	if err := s.ControlInterface.Channel.Close(); err != nil {
+func connect(client net.BaseSocket, addr []byte) error {
+	result, err := client.Connect(addr)
+	if err != nil {
 		return err
 	}
-
-	return s.socket.Close()
-}
-
-// Sync implements fdio.FDIO for Socket.
-func (s *Socket) Sync() error {
-	return &zx.Error{Status: zx.ErrNotSupported, Text: "zxsocket.Socket"}
-}
-
-// GetAttr implements fdio.FDIO for Socket.
-func (s *Socket) GetAttr() (fidlIo.NodeAttributes, error) {
-	return fidlIo.NodeAttributes{}, &zx.Error{Status: zx.ErrNotSupported, Text: "zxsocket.Socket"}
-}
-
-// SetAttr implements fdio.FDIO for Socket.
-func (s *Socket) SetAttr(flags uint32, attr fidlIo.NodeAttributes) error {
-	return &zx.Error{Status: zx.ErrNotSupported, Text: "zxsocket.Socket"}
-}
-
-// Read implements fdio.FDIO for Socket.
-func (s *Socket) Read(data []byte) (n int, err error) {
-	if s.dgram {
-		b, _, _, _, err := s.RecvMsg(len(data))
-		n = copy(data, b)
-		return n, err
+	switch result.Which() {
+	case net.BaseSocketConnectResultErr:
+		return syscall.Errno(result.Err)
+	case net.BaseSocketConnectResultResponse:
+		return nil
+	default:
+		panic("unreachable")
 	}
-	// c.f. zxs_recvmsg_stream in zircon/system/ulib/zxs/zxs.cpp
+}
+
+func getPeerName(client net.BaseSocket) (mxnet.Addr, uint16, error) {
+	result, err := client.GetPeerName()
+	if err != nil {
+		return "", 0, err
+	}
+	switch result.Which() {
+	case net.BaseSocketGetPeerNameResultErr:
+		return "", 0, syscall.Errno(result.Err)
+	case net.BaseSocketGetPeerNameResultResponse:
+		return mxnet.DecodeSockaddr(result.Response.Addr)
+	default:
+		panic("unreachable")
+	}
+}
+
+func getSockName(client net.BaseSocket) (mxnet.Addr, uint16, error) {
+	result, err := client.GetSockName()
+	if err != nil {
+		return "", 0, err
+	}
+	switch result.Which() {
+	case net.BaseSocketGetSockNameResultErr:
+		return "", 0, syscall.Errno(result.Err)
+	case net.BaseSocketGetSockNameResultResponse:
+		return mxnet.DecodeSockaddr(result.Response.Addr)
+	default:
+		panic("unreachable")
+	}
+}
+
+func setSockOpt(client net.BaseSocket, level int16, optname int16, optval []uint8) error {
+	result, err := client.SetSockOpt(level, optname, optval)
+	if err != nil {
+		return err
+	}
+	switch result.Which() {
+	case net.BaseSocketSetSockOptResultErr:
+		return syscall.Errno(result.Err)
+	case net.BaseSocketSetSockOptResultResponse:
+		return nil
+	default:
+		panic("unreachable")
+	}
+}
+
+type closeError struct {
+	fidlErr    error
+	channelErr error
+	handleErr  error
+}
+
+func newCloseError(fidl, channel, handle error) error {
+	if fidl == nil && channel == nil && handle == nil {
+		return nil
+	}
+	return &closeError{
+		fidlErr:    fidl,
+		channelErr: channel,
+		handleErr:  handle,
+	}
+}
+
+func (err *closeError) Error() string {
+	var errStr string
+	if e := err.fidlErr; e != nil {
+		errStr += "fidlErr=" + e.Error()
+	}
+	if e := err.channelErr; e != nil {
+		errStr += "channelErr=" + e.Error()
+	}
+	if e := err.handleErr; e != nil {
+		errStr += "handleErr=" + e.Error()
+	}
+	return errStr
+}
+
+func closeBase(client net.BaseSocket) error {
+	status, err := client.Close()
+	if err != nil {
+		return err
+	}
+	if status := zx.Status(status); status != zx.ErrOk {
+		return &zx.Error{Status: status, Text: "zxsocket.Socket.Close"}
+	}
+	return nil
+}
+
+// DatagramSocket is a datagram socket.
+type DatagramSocket struct {
+	stub
+
+	client net.DatagramSocketInterface
+	event  zx.Handle
+}
+
+// Bind implements Socket.
+func (s *DatagramSocket) Bind(addr []byte) error {
+	return bind(&s.client, addr)
+}
+
+// Connect implements Socket.
+func (s *DatagramSocket) Connect(addr []byte) error {
+	return connect(&s.client, addr)
+}
+
+// GetPeerName implements Socket.
+func (s *DatagramSocket) GetPeerName() (mxnet.Addr, uint16, error) {
+	return getPeerName(&s.client)
+}
+
+// GetSockName implements Socket.
+func (s *DatagramSocket) GetSockName() (mxnet.Addr, uint16, error) {
+	return getSockName(&s.client)
+}
+
+// SetSockOpt implements Socket.
+func (s *DatagramSocket) SetSockOpt(level int16, optname int16, optval []uint8) error {
+	return setSockOpt(&s.client, level, optname, optval)
+}
+
+func (s *DatagramSocket) recvMsg(addrLen, dataLen uint32) (addr, data []byte, err error) {
+	for {
+		result, err := s.client.RecvMsg(addrLen, dataLen, 0, 0)
+		if err != nil {
+			return nil, nil, err
+		}
+		switch result.Which() {
+		case net.DatagramSocketRecvMsgResultErr:
+			if err := syscall.Errno(result.Err); err != syscall.EAGAIN {
+				return nil, nil, err
+			}
+
+			obs, err := zxwait.Wait(s.event, SignalIncoming|SignalShutdownRead|zx.SignalEpairPeerClosed, zx.TimensecInfinite)
+			if err != nil {
+				return nil, nil, err
+			}
+			if obs&SignalIncoming != 0 {
+				continue
+			}
+			if obs&(SignalShutdownRead|zx.SignalEpairPeerClosed) != 0 {
+				return nil, nil, &zx.Error{Status: zx.ErrPeerClosed, Text: "zxsocket.DatagramSocket.SendMsg"}
+			}
+			panic("unreachable")
+
+		case net.DatagramSocketRecvMsgResultResponse:
+			return result.Response.Addr, result.Response.Data, nil
+		default:
+			panic("unreachable")
+		}
+	}
+}
+
+// RecvMsg implements roughly the recvmsg "system call". Its signature resembles
+// that of syscall.Revcvmsg on other platforms.
+func (s *DatagramSocket) RecvMsg(maxLen int) (b []byte, flags int, address string, port uint16, err error) {
+	addrBuf, data, err := s.recvMsg(uint32(mxnet.SockaddrLen), uint32(maxLen))
+	if err != nil {
+		return nil, 0, "", 0, err
+	}
+	addr, port, err := mxnet.DecodeSockaddr(addrBuf)
+	if err != nil {
+		return nil, 0, "", 0, err
+	}
+	return data, 0, string(addr), port, nil
+}
+
+func (s *DatagramSocket) sendMsg(addr, data []byte) (int, error) {
+	result, err := s.client.SendMsg(addr, [][]byte{data}, nil, 0)
+	if err != nil {
+		return 0, err
+	}
+	switch result.Which() {
+	case net.DatagramSocketSendMsgResultErr:
+		return 0, syscall.Errno(result.Err)
+	case net.DatagramSocketShutdownResultResponse:
+		return int(result.Response.Len), nil
+	default:
+		panic("unreachable")
+	}
+}
+
+// SendMsg implements roughly the sendmsg "system call". Its signature resembles
+// that of syscall.Sendmsg on other platforms.
+func (s *DatagramSocket) SendMsg(b []byte, addr string, port uint16) (int, error) {
+	var addrBuf [mxnet.SockaddrLen]byte
+	n, err := mxnet.EncodeSockaddr(addrBuf[:], mxnet.Addr(addr), port, 0)
+	if err != nil {
+		return 0, err
+	}
+	return s.sendMsg(addrBuf[:n], b)
+}
+
+// Close implements fdio.FDIO.
+func (s *DatagramSocket) Close() error {
+	return newCloseError(closeBase(&s.client), s.client.Channel.Close(), s.event.Close())
+}
+
+// Handles implements fdio.FDIO.
+func (s *DatagramSocket) Handles() []zx.Handle {
+	return []zx.Handle{*s.client.Handle(), s.event}
+}
+
+// Read implements fdio.FDIO.
+func (s *DatagramSocket) Read(data []byte) (int, error) {
+	b, _, err := s.recvMsg(0, uint32(len(data)))
+	return copy(data, b), err
+}
+
+// Write implements fdio.FDIO.
+func (s *DatagramSocket) Write(data []byte) (int, error) {
+	return s.sendMsg(nil, data)
+}
+
+// StreamSocket is a stream socket.
+type StreamSocket struct {
+	stub
+
+	client net.StreamSocketInterface
+	socket zx.Socket
+}
+
+// Bind implements Socket.
+func (s *StreamSocket) Bind(addr []byte) error {
+	return bind(&s.client, addr)
+}
+
+// Connect implements Socket.
+func (s *StreamSocket) Connect(addr []byte) error {
+	return connect(&s.client, addr)
+}
+
+// GetPeerName implements Socket.
+func (s *StreamSocket) GetPeerName() (mxnet.Addr, uint16, error) {
+	return getPeerName(&s.client)
+}
+
+// GetSockName implements Socket.
+func (s *StreamSocket) GetSockName() (mxnet.Addr, uint16, error) {
+	return getSockName(&s.client)
+}
+
+// SetSockOpt implements Socket.
+func (s *StreamSocket) SetSockOpt(level int16, optname int16, optval []uint8) error {
+	return setSockOpt(&s.client, level, optname, optval)
+}
+
+// Accept accepts an incoming connection.
+func (s *StreamSocket) Accept(flags int16) (*StreamSocket, error) {
+	result, err := s.client.Accept(flags)
+	if err != nil {
+		return nil, err
+	}
+	switch result.Which() {
+	case net.StreamSocketAcceptResultErr:
+		return nil, syscall.Errno(result.Err)
+	case net.StreamSocketAcceptResultResponse:
+		newS, err := NewSocket(net.BaseSocketInterface{Channel: result.Response.S.Channel})
+		if err != nil {
+			return nil, err
+		}
+		return newS.(*StreamSocket), nil
+	default:
+		panic("unreachable")
+	}
+}
+
+// Listen begins listening for incoming connections.
+func (s *StreamSocket) Listen(backlog int16) error {
+	result, err := s.client.Listen(backlog)
+	if err != nil {
+		return err
+	}
+	switch result.Which() {
+	case net.StreamSocketListenResultErr:
+		return syscall.Errno(result.Err)
+	case net.StreamSocketListenResultResponse:
+		return nil
+	default:
+		panic("unreachable")
+	}
+}
+
+// Wait waits on the receiver's socket handle until any of the provided signals
+// are asserted, or until the timeout elapses.
+func (s *StreamSocket) Wait(signals zx.Signals, timeout zx.Time) (zx.Signals, error) {
+	return zxwait.Wait(*s.socket.Handle(), signals, timeout)
+}
+
+// Close implements fdio.FDIO.
+func (s *StreamSocket) Close() error {
+	return newCloseError(closeBase(&s.client), s.client.Channel.Close(), s.socket.Close())
+}
+
+// Handles implements fdio.FDIO.
+func (s *StreamSocket) Handles() []zx.Handle {
+	return []zx.Handle{*s.client.Handle(), *s.socket.Handle()}
+}
+
+// Read implements fdio.FDIO.
+func (s *StreamSocket) Read(data []byte) (int, error) {
 	for {
 		n, err := s.socket.Read(data, 0)
 		if err != nil {
@@ -137,19 +484,8 @@ func (s *Socket) Read(data []byte) (n int, err error) {
 	}
 }
 
-// ReadAt implements fdio.FDIO for Socket.
-func (s *Socket) ReadAt(data []byte, off int64) (int, error) {
-	return 0, &zx.Error{Status: zx.ErrNotSupported, Text: "zxsocket.Socket"}
-}
-
-// Write implements fdio.FDIO for Socket.
-func (s *Socket) Write(data []byte) (int, error) {
-	if s.dgram {
-		n, err := s.SendMsg(data, "", 0)
-		return n, err
-	}
-
-	// c.f. zxsio_sendmsg_stream
+// Write implements fdio.FDIO.
+func (s *StreamSocket) Write(data []byte) (int, error) {
 	var total int
 	for {
 		n, err := s.socket.Write(data, 0)
@@ -176,134 +512,5 @@ func (s *Socket) Write(data []byte) (int, error) {
 			return total, err
 		}
 		return total, nil
-	}
-}
-
-// WriteAt implements fdio.FDIO for Socket.
-func (s *Socket) WriteAt(data []byte, off int64) (int, error) {
-	return 0, &zx.Error{Status: zx.ErrNotSupported, Text: "zxsocket.Socket"}
-}
-
-// Seek implements fdio.FDIO for Socket.
-func (s *Socket) Seek(offset int64, whence int) (int64, error) {
-	return 0, &zx.Error{Status: zx.ErrNotSupported, Text: "zxsocket.Socket"}
-}
-
-// Truncate implements fdio.FDIO for Socket.
-func (s *Socket) Truncate(length uint64) error {
-	return &zx.Error{Status: zx.ErrNotSupported, Text: "zxsocket.Socket"}
-}
-
-// Open implements fdio.FDIO for Socket.
-func (s *Socket) Open(path string, flags uint32, mode uint32) (fdio.FDIO, error) {
-	return nil, &zx.Error{Status: zx.ErrNotSupported, Text: "zxsocket.Socket"}
-}
-
-// Link implements fdio.FDIO for Socket.
-func (s *Socket) Link(oldpath, newpath string) error {
-	return &zx.Error{Status: zx.ErrNotSupported, Text: "zxsocket.Socket"}
-}
-
-// Rename implements fdio.FDIO for Socket.
-func (s *Socket) Rename(oldpath, newpath string) error {
-	return &zx.Error{Status: zx.ErrNotSupported, Text: "zxsocket.Socket"}
-}
-
-// Unlink implements fdio.FDIO for Socket.
-func (s *Socket) Unlink(path string) error {
-	return &zx.Error{Status: zx.ErrNotSupported, Text: "zxsocket.Socket"}
-}
-
-// ReadDirents implements fdio.FDIO for Socket.
-func (s *Socket) ReadDirents(max uint64) ([]byte, error) {
-	return nil, &zx.Error{Status: zx.ErrNotSupported, Text: "zxsocket.Socket"}
-}
-
-// Rewind implements fdio.FDIO for Socket.
-func (s *Socket) Rewind() error {
-	return &zx.Error{Status: zx.ErrNotSupported, Text: "zxsocket.Socket"}
-}
-
-func (s *Socket) RecvMsg(maxLen int) (b []byte, flags int, addr string, port uint16, err error) {
-	mlen := maxLen + mxnet.SockmsgHdrLen
-	msgdata := make([]byte, mlen)
-	n, err := s.recvMsg(msgdata)
-	if err != nil {
-		return nil, 0, "", 0, err
-	}
-	msgdata = msgdata[:n]
-	addrstr, port, flags, err := mxnet.DecodeSockmsgHdr(msgdata)
-	if err != nil {
-		return nil, 0, "", 0, err
-	}
-	return msgdata[mxnet.SockmsgHdrLen:], flags, string(addrstr), port, nil
-}
-
-func (s *Socket) recvMsg(data []byte) (int, error) {
-	for {
-		n, err := s.socket.Read(data, 0)
-		if err != nil {
-			if err, ok := err.(*zx.Error); ok {
-				switch err.Status {
-				case zx.ErrShouldWait:
-					if n != 0 {
-						return n, &zx.Error{Status: zx.ErrInternal, Text: "zsocket.Socket.recvMsg(datagram short-read)"}
-					}
-					obs, err := s.Wait(zx.SignalSocketReadable|zx.SignalSocketPeerClosed|zx.SignalSocketPeerWriteDisabled, zx.TimensecInfinite)
-					if err != nil {
-						return n, err
-					}
-					if obs&zx.SignalSocketReadable != 0 {
-						continue
-					}
-					if obs&zx.SignalSocketPeerClosed != 0 || obs&zx.SignalSocketPeerWriteDisabled != 0 {
-						return n, &zx.Error{Status: zx.ErrPeerClosed, Text: "zxsocket.Socket.recvMsg"}
-					}
-					return n, &zx.Error{Status: zx.ErrInternal, Text: "zxsocket.Socket.recvMsg(impossible state))"}
-				}
-			}
-			return n, err
-		}
-		return n, nil
-	}
-}
-
-func (s *Socket) SendMsg(b []byte, addr string, port uint16) (int, error) {
-	data := make([]byte, len(b)+mxnet.SockmsgHdrLen)
-	err := mxnet.EncodeSockmsgHdr(data, mxnet.Addr(addr), port, 0)
-	if err != nil {
-		return 0, err
-	}
-	copy(data[mxnet.SockmsgHdrLen:], b)
-
-	for {
-		n, err := s.socket.Write(data, 0)
-		if err != nil {
-			if err, ok := err.(*zx.Error); ok {
-				switch err.Status {
-				case zx.ErrShouldWait:
-					if n != 0 {
-						return n, &zx.Error{Status: zx.ErrInternal, Text: "zxsocket.Socket.SendMsg(datagram short-write)"}
-					}
-
-					obs, err := s.Wait(zx.SignalSocketWritable|zx.SignalSocketPeerClosed|zx.SignalSocketWriteDisabled, zx.TimensecInfinite)
-					if err != nil {
-						return 0, err
-					}
-					if obs&zx.SignalSocketWritable != 0 {
-						continue
-					}
-					if obs&zx.SignalSocketPeerClosed != 0 || obs&zx.SignalSocketWriteDisabled != 0 {
-						return 0, &zx.Error{Status: zx.ErrPeerClosed, Text: "zxsocket.Socket.SendMsg"}
-					}
-					return 0, &zx.Error{Status: zx.ErrInternal, Text: "zxsocket.Socket.SendMsg(impossible state)"}
-				}
-			}
-			if n != 0 {
-				return n, &zx.Error{Status: zx.ErrInternal, Text: "zxsocket.Socket.SendMsg(datagram short-write)"}
-			}
-			return 0, err
-		}
-		return len(b), nil
 	}
 }
