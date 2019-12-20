@@ -15,7 +15,7 @@ func setNoDelay(fd *netFD, noDelay bool) error {
 	if noDelay {
 		b[0] = 1
 	}
-	_, err := fd.sock.SetSockOpt(syscall.SOL_TCP, syscall.TCP_NODELAY, b)
+	err := fd.sock.SetSockOpt(syscall.SOL_TCP, syscall.TCP_NODELAY, b)
 	runtime.KeepAlive(fd)
 	return err
 }
@@ -27,10 +27,10 @@ func setKeepAlivePeriod(fd *netFD, d time.Duration) error {
 	b := make([]byte, 4)
 	putUint32(b, secs)
 
-	if _, err := fd.sock.SetSockOpt(syscall.SOL_TCP, syscall.TCP_KEEPINTVL, b); err != nil {
+	if err := fd.sock.SetSockOpt(syscall.SOL_TCP, syscall.TCP_KEEPINTVL, b); err != nil {
 		return wrapSyscallError("setsockopt", err)
 	}
-	_, err := fd.sock.SetSockOpt(syscall.SOL_TCP, syscall.TCP_KEEPIDLE, b)
+	err := fd.sock.SetSockOpt(syscall.SOL_TCP, syscall.TCP_KEEPIDLE, b)
 	runtime.KeepAlive(fd)
 	return wrapSyscallError("setsockopt", err)
 }
