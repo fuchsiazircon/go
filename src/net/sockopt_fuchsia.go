@@ -35,7 +35,7 @@ func setKeepAlive(fd *netFD, keepalive bool) error {
 	if keepalive {
 		b[0] = 1
 	}
-	_, err := fd.sock.SetSockOpt(syscall.SOL_SOCKET, syscall.SO_KEEPALIVE, b)
+	err := fd.sock.SetSockOpt(syscall.SOL_SOCKET, syscall.SO_KEEPALIVE, b)
 	runtime.KeepAlive(fd)
 	return os.NewSyscallError("setsockopt", err)
 }
