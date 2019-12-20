@@ -872,27 +872,27 @@ func IpAddressConfigWithDhcp(dhcp bool) IpAddressConfig {
 type I_xUnion1Tag uint64
 
 const (
-	XUnion1_unknownData = 0 // 0x00000000
-	XUnion1A            = 1 // 0x00000001
-	XUnion1B            = 2 // 0x00000002
-	XUnion1D            = 3 // 0x00000003
+	XUnion1_unknownData = 0          // 0x00000000
+	XUnion1A            = 416714395  // 0x18d68e9b
+	XUnion1B            = 863456686  // 0x33774dae
+	XUnion1D            = 1912225229 // 0x71fa3dcd
 )
 
 type XUnion1 struct {
 	I_xUnion1Tag  `fidl:"x,24,8" fidl_size_v1:"24" fidl_alignment_v1:"8" fidl_size_v1_no_ee:"24" fidl_alignment_v1_no_ee:"8"`
 	I_unknownData []byte
-	A             [3]int8    `fidl:"1"`
-	B             TestSimple `fidl:"2"`
-	D             float32    `fidl:"3"`
+	A             [3]int8    `fidl:"416714395"`
+	B             TestSimple `fidl:"863456686"`
+	D             float32    `fidl:"1912225229"`
 }
 
 func (_m *XUnion1) Which() I_xUnion1Tag {
 	switch _m.I_xUnion1Tag {
-	case 1:
+	case 416714395:
 		return XUnion1A
-	case 2:
+	case 863456686:
 		return XUnion1B
-	case 3:
+	case 1912225229:
 		return XUnion1D
 	default:
 		return XUnion1_unknownData
@@ -939,23 +939,23 @@ func XUnion1WithD(d float32) XUnion1 {
 type I_xUnionInsideXUnionTag uint64
 
 const (
-	XUnionInsideXUnion_unknownData = 0 // 0x00000000
-	XUnionInsideXUnionA            = 1 // 0x00000001
-	XUnionInsideXUnionB            = 2 // 0x00000002
+	XUnionInsideXUnion_unknownData = 0          // 0x00000000
+	XUnionInsideXUnionA            = 1100463121 // 0x4197bc11
+	XUnionInsideXUnionB            = 796211677  // 0x2f7539dd
 )
 
 type XUnionInsideXUnion struct {
 	I_xUnionInsideXUnionTag `fidl:"x,24,8" fidl_size_v1:"24" fidl_alignment_v1:"8" fidl_size_v1_no_ee:"24" fidl_alignment_v1_no_ee:"8"`
 	I_unknownData           []byte
-	A                       float32 `fidl:"1"`
-	B                       XUnion1 `fidl:"2"`
+	A                       float32 `fidl:"1100463121"`
+	B                       XUnion1 `fidl:"796211677"`
 }
 
 func (_m *XUnionInsideXUnion) Which() I_xUnionInsideXUnionTag {
 	switch _m.I_xUnionInsideXUnionTag {
-	case 1:
+	case 1100463121:
 		return XUnionInsideXUnionA
-	case 2:
+	case 796211677:
 		return XUnionInsideXUnionB
 	default:
 		return XUnionInsideXUnion_unknownData
