@@ -102,15 +102,3 @@ type c_sockaddr_storage struct {
 	__ss_align   c_ulong
 	__ss_padding [112]uint8
 }
-
-type c_fdio_socket_msg_hdr struct {
-	addr    c_sockaddr_storage
-	addrlen c_socklen
-	flags   int32
-}
-
-type c_fdio_socket_msg struct {
-	hdr  c_fdio_socket_msg_hdr
-	data [1]uint8
-	_    [7]byte
-}
