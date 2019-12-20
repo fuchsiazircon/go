@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "32ef5c7d_3336cba6",
+        "filename": "src/syscall/zx/fidl/bindings.go",
+        "patchSetId": 8
+      },
+      "lineNbr": 145,
+      "author": {
+        "id": 44071
+      },
+      "writtenOn": "2019-12-20T04:25:44Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "92091980_692fa1cb",
+      "revId": "d9fa7adb7be4c50b1a6ededdc6b9d06c397973aa",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "0311986f_c5f50ccf",
         "filename": "src/syscall/zx/fidl/bindings.go",
         "patchSetId": 8
@@ -33,6 +51,24 @@
       "revId": "d9fa7adb7be4c50b1a6ededdc6b9d06c397973aa",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "fcd6495c_7284c6c4",
+        "filename": "src/syscall/zx/fidl/bindings.go",
+        "patchSetId": 8
+      },
+      "lineNbr": 151,
+      "author": {
+        "id": 44071
+      },
+      "writtenOn": "2019-12-20T04:25:44Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "0311986f_c5f50ccf",
+      "revId": "d9fa7adb7be4c50b1a6ededdc6b9d06c397973aa",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
     }
   ]
 }

@@ -16,6 +16,24 @@
       "revId": "66b09bde69132732044323f1d927e88d672ff84a",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "346d895c_2c63d749",
+        "filename": "src/syscall/zx/fidl/interface.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 64,
+      "author": {
+        "id": 44071
+      },
+      "writtenOn": "2019-12-20T04:25:44Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "440e64e2_d1eefb22",
+      "revId": "66b09bde69132732044323f1d927e88d672ff84a",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
     }
   ]
 }
