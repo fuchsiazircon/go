@@ -95,88 +95,84 @@ func dialFuchsia(ctx context.Context, net string, laddr, raddr sockaddr) (fd *ne
 		}
 		time.Sleep(250 * time.Millisecond)
 	}
-	code, control, err := sp.Socket(int16(family), int16(sotype), syscall.IPPROTO_IP)
+	result, err := sp.NewSocket(int16(family), int16(sotype), syscall.IPPROTO_IP)
 	if err != nil {
 		return nil, err
 	}
-	if code != 0 {
-		return nil, syscall.Errno(code)
-	}
-	sock, err := zxsocket.NewSocket(control)
-	if err != nil {
-		return nil, err
-	}
-
-	fd = newFD(sock, family, sotype, net)
-	if laddr != nil {
-		addr, port, zone, err := laddr.sockaddr(family)
+	switch result.Which() {
+	case zxnet.ProviderNewSocketResultErr:
+		return nil, syscall.Errno(result.Err)
+	case zxnet.ProviderNewSocketResultResponse:
+		sock, err := zxsocket.NewSocket(result.Response.S)
 		if err != nil {
 			return nil, err
 		}
-		if addr != "" || port != 0 {
+
+		fd = newFD(sock, family, net)
+		if laddr != nil {
+			addr, port, zone, err := laddr.sockaddr(family)
+			if err != nil {
+				return nil, err
+			}
+			if addr != "" || port != 0 {
+				b := make([]byte, mxnet.SockaddrLen)
+				addrlen, err := mxnet.EncodeSockaddr(b, addr, port, zone)
+				if err != nil {
+					return nil, err
+				}
+				if err := fd.sock.Bind(b[:addrlen]); err != nil {
+					return nil, err
+				}
+			}
+			if raddr == nil {
+				switch s := fd.sock.(type) {
+				case *zxsocket.DatagramSocket:
+					return nil, errors.New("net: TODO listen datagram")
+				case *zxsocket.StreamSocket:
+					return nil, s.Listen(int16(listenerBacklog()))
+				default:
+					panic("unreachable")
+				}
+			}
+		}
+		if raddr != nil {
+			addr, port, zone, err := raddr.sockaddr(family)
+			if err != nil {
+				return nil, err
+			}
 			b := make([]byte, mxnet.SockaddrLen)
 			addrlen, err := mxnet.EncodeSockaddr(b, addr, port, zone)
 			if err != nil {
 				return nil, err
 			}
 			b = b[:addrlen]
-			if code, err := fd.sock.Bind(b); err != nil {
-				return nil, err
-			} else if code != 0 {
-				return nil, syscall.Errno(code)
-			}
-		}
-		if raddr == nil {
-			switch sotype {
-			case syscall.SOCK_STREAM:
-				code, err := fd.sock.Listen(int16(listenerBacklog()))
+			err = fd.sock.Connect(b)
+			if sock, ok := fd.sock.(*zxsocket.StreamSocket); ok && err == syscall.EINPROGRESS {
+				obs, err := sock.Wait(zxsocket.SignalOutgoing|zx.SignalSocketPeerClosed, zx.TimensecInfinite)
 				if err != nil {
 					return nil, err
 				}
-				if code != 0 {
-					return nil, syscall.Errno(code)
+				switch {
+				case obs&zx.SignalSocketPeerClosed != 0:
+					return nil, &zx.Error{Status: zx.ErrPeerClosed, Text: "zxsocket"}
+				case obs&zxsocket.SignalOutgoing != 0:
+					// Call connect again to learn the result.
+					err = sock.Connect(b)
+				default:
+					panic("unreachable")
 				}
-			case syscall.SOCK_DGRAM:
-				return nil, errors.New("net: TODO listen datagram")
 			}
-		}
-	}
-	if raddr != nil {
-		addr, port, zone, err := raddr.sockaddr(family)
-		if err != nil {
-			return nil, err
-		}
-		b := make([]byte, mxnet.SockaddrLen)
-		addrlen, err := mxnet.EncodeSockaddr(b, addr, port, zone)
-		if err != nil {
-			return nil, err
-		}
-		b = b[:addrlen]
-		code, err := fd.sock.Connect(b)
-		if syscall.Errno(code) == syscall.EINPROGRESS {
-			if obs, err := fd.sock.Wait(mxnet.MXSIO_SIGNAL_OUTGOING|zx.SignalSocketPeerClosed, zx.TimensecInfinite); err != nil {
+			if err != nil {
 				return nil, err
-			} else if obs&zx.SignalSocketPeerClosed != 0 {
-				return nil, &zx.Error{Status: zx.ErrPeerClosed, Text: "zxsocket"}
-			} else if obs&mxnet.MXSIO_SIGNAL_OUTGOING != 0 {
-				// fallthrough
-			} else {
-				panic("unreachable")
 			}
-			// Call connect again to learn the result.
-			code, err = fd.sock.Connect(b)
+			fd.isConnected = true
 		}
-		if err != nil {
-			return nil, err
-		}
-		if code != 0 {
-			return nil, syscall.Errno(code)
-		}
-		fd.isConnected = true
-	}
-	fd.setAddr()
+		fd.setAddr()
 
-	return fd, nil
+		return fd, nil
+	default:
+		panic("unreachable")
+	}
 }
 
 func ipToSockaddr(family int, ip IP, port int, zone_str string) (addr mxnet.Addr, portres uint16, zone uint32, err error) {

@@ -246,18 +246,6 @@ func (msg *Pipe) Marshaler() _bindings.Marshaler {
 	return _mPipe
 }
 
-// The object is accompanied by a socket.
-type Socket struct {
-	_      struct{}   `fidl:"s,4,4" fidl_size_v1:"4" fidl_alignment_v1:"4" fidl_size_v1_no_ee:"4" fidl_alignment_v1_no_ee:"4"`
-	Socket _zx.Socket `fidl:"0,0" fidl_offset_v1:"0" fidl_offset_v1_no_ee:"0"`
-}
-
-var _mSocket = _bindings.CreateLazyMarshaler(Socket{})
-
-func (msg *Socket) Marshaler() _bindings.Marshaler {
-	return _mSocket
-}
-
 // The object is a file which is represented as an immutable VMO.
 // Although a VMO is returned as a part of this structure, this underlying object
 // may represent multiple Vmofiles. To identify the logical portion of the VMO
@@ -303,6 +291,42 @@ var _mTty = _bindings.CreateLazyMarshaler(Tty{})
 
 func (msg *Tty) Marshaler() _bindings.Marshaler {
 	return _mTty
+}
+
+// The object may be cast to interface [`fuchsia.posix.socket.Control`].
+type Socket struct {
+	_      struct{}   `fidl:"s,4,4" fidl_size_v1:"4" fidl_alignment_v1:"4" fidl_size_v1_no_ee:"4" fidl_alignment_v1_no_ee:"4"`
+	Socket _zx.Socket `fidl:"0,0" fidl_offset_v1:"0" fidl_offset_v1_no_ee:"0"`
+}
+
+var _mSocket = _bindings.CreateLazyMarshaler(Socket{})
+
+func (msg *Socket) Marshaler() _bindings.Marshaler {
+	return _mSocket
+}
+
+// The object may be cast to interface [`fuchsia.posix.socket.DatagramSocket`].
+type DatagramSocket struct {
+	_     struct{}   `fidl:"s,4,4" fidl_size_v1:"4" fidl_alignment_v1:"4" fidl_size_v1_no_ee:"4" fidl_alignment_v1_no_ee:"4"`
+	Event _zx.Handle `fidl:"0,0" fidl_offset_v1:"0" fidl_offset_v1_no_ee:"0"`
+}
+
+var _mDatagramSocket = _bindings.CreateLazyMarshaler(DatagramSocket{})
+
+func (msg *DatagramSocket) Marshaler() _bindings.Marshaler {
+	return _mDatagramSocket
+}
+
+// The object may be cast to interface [`fuchsia.posix.socket.StreamSocket`].
+type StreamSocket struct {
+	_      struct{}   `fidl:"s,4,4" fidl_size_v1:"4" fidl_alignment_v1:"4" fidl_size_v1_no_ee:"4" fidl_alignment_v1_no_ee:"4"`
+	Socket _zx.Socket `fidl:"0,0" fidl_offset_v1:"0" fidl_offset_v1_no_ee:"0"`
+}
+
+var _mStreamSocket = _bindings.CreateLazyMarshaler(StreamSocket{})
+
+func (msg *StreamSocket) Marshaler() _bindings.Marshaler {
+	return _mStreamSocket
 }
 
 // NodeAttributes defines generic information about a filesystem node.
@@ -379,14 +403,16 @@ func (msg *FilesystemInfo) Marshaler() _bindings.Marshaler {
 type I_nodeInfoTag uint64
 
 const (
-	NodeInfoService   = 1 // 0x00000001
-	NodeInfoFile      = 2 // 0x00000002
-	NodeInfoDirectory = 3 // 0x00000003
-	NodeInfoPipe      = 4 // 0x00000004
-	NodeInfoVmofile   = 5 // 0x00000005
-	NodeInfoDevice    = 6 // 0x00000006
-	NodeInfoTty       = 7 // 0x00000007
-	NodeInfoSocket    = 8 // 0x00000008
+	NodeInfoService        = 1  // 0x00000001
+	NodeInfoFile           = 2  // 0x00000002
+	NodeInfoDirectory      = 3  // 0x00000003
+	NodeInfoPipe           = 4  // 0x00000004
+	NodeInfoVmofile        = 5  // 0x00000005
+	NodeInfoDevice         = 6  // 0x00000006
+	NodeInfoTty            = 7  // 0x00000007
+	NodeInfoSocket         = 8  // 0x00000008
+	NodeInfoDatagramSocket = 9  // 0x00000009
+	NodeInfoStreamSocket   = 10 // 0x0000000a
 )
 
 // Describes how the connection to an should be handled, as well as
@@ -394,15 +420,17 @@ const (
 //
 // Refer to `Node.Describe()` and `Node.OnOpen()` for usage.
 type NodeInfo struct {
-	I_nodeInfoTag `fidl:"x!,24,8" fidl_size_v1:"24" fidl_alignment_v1:"8" fidl_size_v1_no_ee:"24" fidl_alignment_v1_no_ee:"8"`
-	Service       Service         `fidl:"1"`
-	File          FileObject      `fidl:"2"`
-	Directory     DirectoryObject `fidl:"3"`
-	Pipe          Pipe            `fidl:"4"`
-	Vmofile       Vmofile         `fidl:"5"`
-	Device        Device          `fidl:"6"`
-	Tty           Tty             `fidl:"7"`
-	Socket        Socket          `fidl:"8"`
+	I_nodeInfoTag  `fidl:"x!,24,8" fidl_size_v1:"24" fidl_alignment_v1:"8" fidl_size_v1_no_ee:"24" fidl_alignment_v1_no_ee:"8"`
+	Service        Service         `fidl:"1"`
+	File           FileObject      `fidl:"2"`
+	Directory      DirectoryObject `fidl:"3"`
+	Pipe           Pipe            `fidl:"4"`
+	Vmofile        Vmofile         `fidl:"5"`
+	Device         Device          `fidl:"6"`
+	Tty            Tty             `fidl:"7"`
+	Socket         Socket          `fidl:"8"`
+	DatagramSocket DatagramSocket  `fidl:"9"`
+	StreamSocket   StreamSocket    `fidl:"10"`
 }
 
 func (_m *NodeInfo) Which() I_nodeInfoTag {
@@ -498,6 +526,28 @@ func (_m *NodeInfo) SetSocket(socket Socket) {
 func NodeInfoWithSocket(socket Socket) NodeInfo {
 	var _u NodeInfo
 	_u.SetSocket(socket)
+	return _u
+}
+
+func (_m *NodeInfo) SetDatagramSocket(datagramSocket DatagramSocket) {
+	_m.I_nodeInfoTag = NodeInfoDatagramSocket
+	_m.DatagramSocket = datagramSocket
+}
+
+func NodeInfoWithDatagramSocket(datagramSocket DatagramSocket) NodeInfo {
+	var _u NodeInfo
+	_u.SetDatagramSocket(datagramSocket)
+	return _u
+}
+
+func (_m *NodeInfo) SetStreamSocket(streamSocket StreamSocket) {
+	_m.I_nodeInfoTag = NodeInfoStreamSocket
+	_m.StreamSocket = streamSocket
+}
+
+func NodeInfoWithStreamSocket(streamSocket StreamSocket) NodeInfo {
+	var _u NodeInfo
+	_u.SetStreamSocket(streamSocket)
 	return _u
 }
 
