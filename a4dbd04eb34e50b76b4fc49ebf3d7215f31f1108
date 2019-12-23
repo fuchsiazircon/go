@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "a9211828_89c85166",
+        "filename": "src/syscall/zx/fidl/context.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 72,
+      "author": {
+        "id": 30935
+      },
+      "writtenOn": "2019-12-23T21:06:15Z",
+      "side": 1,
+      "message": "won\u0027t this make it harder to return to using context.Context when the dependency cycle is broken? is that worth it?",
+      "range": {
+        "startLine": 70,
+        "startChar": 1,
+        "endLine": 72,
+        "endChar": 1
+      },
+      "revId": "a4dbd04eb34e50b76b4fc49ebf3d7215f31f1108",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    }
+  ]
+}
