@@ -149,6 +149,8 @@ func UnmarshalWithContext(ctx MarshalerContext, data []byte, handles []zx.Handle
 }
 
 const tagKey = "fidl"
+
+// TODO(fxb/42311) move away from _v1 suffix
 const tagSizeV1 = "fidl_size_v1"
 const tagAlignmentV1 = "fidl_alignment_v1"
 const tagOffsetV1 = "fidl_offset_v1"
@@ -184,15 +186,13 @@ func nicefmt(typ reflect.Type) string {
 func createMarshaler(typ reflect.Type) (Marshaler, error) {
 	// field 0 holds the tag
 	tagField := typ.Field(0)
-	marshalerKind, marshalerBounds := readTag(tagField)
+	// the rest of the tag contains old wire format data which is no longer used
+	marshalerKind, _ := readTag(tagField)
 	var (
-		kind         = marshalerKind
-		sizeOld      = marshalerBounds[0]
-		alignmentOld = marshalerBounds[1]
-		fields       []mField
-		ordinals     []uint64
-		offsetsOld   []int
-		offsetsV1    []int
+		kind     = marshalerKind
+		fields   []mField
+		ordinals []uint64
+		offsets  []int
 	)
 	// field 1 and up are the actual data fields
 	// - structs, unions, and xunions have fields one after the other;
@@ -202,13 +202,14 @@ func createMarshaler(typ reflect.Type) (Marshaler, error) {
 		_, fieldBounds := readTag(field)
 		switch kind {
 		case structTag:
-			offsetOld, actualBounds := fieldBounds.pop()
-			offsetsOld = append(offsetsOld, offsetOld)
-			offsetV1, err := readOffsetV1(field)
+			// the first element is the offset in the old wire format and is
+			// no longer used
+			_, actualBounds := fieldBounds.pop()
+			offset, err := readOffset(field)
 			if err != nil {
 				return nil, err
 			}
-			offsetsV1 = append(offsetsV1, offsetV1)
+			offsets = append(offsets, offset)
 			fieldBounds = actualBounds
 		case xunionTag, strictXunionTag, tableTag:
 			ordinal, actualBounds := fieldBounds.pop()
@@ -229,11 +230,11 @@ func createMarshaler(typ reflect.Type) (Marshaler, error) {
 		}
 	}
 
-	sizeV1, err := readIntTag(tagField, tagSizeV1)
+	size, err := readIntTag(tagField, tagSizeV1)
 	if err != nil {
 		return nil, errors.New("error creating marshaller for " + typ.String() + ": " + err.Error())
 	}
-	alignmentV1, err := readIntTag(tagField, tagAlignmentV1)
+	alignment, err := readIntTag(tagField, tagAlignmentV1)
 	if err != nil {
 		return nil, errors.New("error creating marshaller for " + typ.String() + ": " + err.Error())
 	}
@@ -247,17 +248,14 @@ func createMarshaler(typ reflect.Type) (Marshaler, error) {
 		var structFields []mFieldWithOffset
 		for i := 0; i < len(fields); i++ {
 			structFields = append(structFields, mFieldWithOffset{
-				mField:    fields[i],
-				offsetOld: offsetsOld[i],
-				offsetV1:  offsetsV1[i],
+				mField: fields[i],
+				offset: offsets[i],
 			})
 		}
 		return mStruct{
-			fields:       structFields,
-			sizeOld:      sizeOld,
-			alignmentOld: alignmentOld,
-			sizeV1:       sizeV1,
-			alignmentV1:  alignmentV1,
+			fields:    structFields,
+			size:      size,
+			alignment: alignment,
 		}, nil
 	case xunionTag, strictXunionTag:
 		strictness := strictness(kind == strictXunionTag)
@@ -267,22 +265,18 @@ func createMarshaler(typ reflect.Type) (Marshaler, error) {
 			ordinalToFields[ordinals[i]] = fields[i]
 		}
 		return mXUnion{
-			fields:       ordinalToFields,
-			ordinals:     ordinals,
-			sizeOld:      sizeOld,
-			alignmentOld: alignmentOld,
-			sizeV1:       sizeV1,
-			alignmentV1:  alignmentV1,
-			strictness:   strictness,
+			fields:     ordinalToFields,
+			ordinals:   ordinals,
+			size:       size,
+			alignment:  alignment,
+			strictness: strictness,
 		}, nil
 	case tableTag:
 		return mTable{
-			fields:       fields,
-			sizeOld:      sizeOld,
-			alignmentOld: alignmentOld,
-			sizeV1:       sizeV1,
-			alignmentV1:  alignmentV1,
-			ordinals:     ordinals,
+			fields:    fields,
+			size:      size,
+			alignment: alignment,
+			ordinals:  ordinals,
 		}, nil
 	default:
 		return nil, errors.New("missing kind marker on " + nicefmt(typ))
@@ -336,7 +330,7 @@ func readTag(field reflect.StructField) (tagKind, bounds) {
 	}
 }
 
-func readOffsetV1(field reflect.StructField) (int, error) {
+func readOffset(field reflect.StructField) (int, error) {
 	val, ok := field.Tag.Lookup(tagOffsetV1)
 	if !ok {
 		return 0, errors.New(tagOffsetV1 + " not found on field " + field.Name)
@@ -508,56 +502,36 @@ type mField struct {
 
 type mFieldWithOffset struct {
 	mField
-	offsetOld int
-	offsetV1  int
+	offset int
 }
 
 func (m mFieldWithOffset) getMarshalOffset(ctx MarshalerContext) int {
-	if ctx.EncodeUnionsAsXUnionBytes {
-		return m.offsetV1
-	}
-	return m.offsetOld
+	return m.offset
 }
 
 func (m mFieldWithOffset) getUnmarshalOffset(ctx MarshalerContext) int {
-	if ctx.DecodeUnionsFromXUnionBytes {
-		return m.offsetV1
-	}
-	return m.offsetOld
+	return m.offset
 }
 
 type mStruct struct {
-	fields                []mFieldWithOffset
-	sizeOld, alignmentOld int
-	sizeV1, alignmentV1   int
+	fields          []mFieldWithOffset
+	size, alignment int
 }
 
 func (m mStruct) getMarshalSize(ctx MarshalerContext) int {
-	if ctx.EncodeUnionsAsXUnionBytes {
-		return m.sizeV1
-	}
-	return m.sizeOld
+	return m.size
 }
 
 func (m mStruct) getUnmarshalSize(ctx MarshalerContext) int {
-	if ctx.DecodeUnionsFromXUnionBytes {
-		return m.sizeV1
-	}
-	return m.sizeOld
+	return m.size
 }
 
 func (m mStruct) getMarshalAlignment(ctx MarshalerContext) int {
-	if ctx.EncodeUnionsAsXUnionBytes {
-		return m.alignmentV1
-	}
-	return m.alignmentOld
+	return m.alignment
 }
 
 func (m mStruct) getUnmarshalAlignment(ctx MarshalerContext) int {
-	if ctx.DecodeUnionsFromXUnionBytes {
-		return m.alignmentV1
-	}
-	return m.alignmentOld
+	return m.alignment
 }
 
 func (m mStruct) marshal(ctx MarshalerContext, v reflect.Value, out *encoder) error {
@@ -611,41 +585,23 @@ func (_ mEmptyStruct) unmarshal(ctx MarshalerContext, in *decoder, v reflect.Val
 }
 
 type mXUnion struct {
-	fields                map[uint64]mField
-	ordinals              []uint64
-	unionToXunion         bool
-	sizeOld, alignmentOld int
-	sizeV1, alignmentV1   int
+	fields          map[uint64]mField
+	ordinals        []uint64
+	size, alignment int
 	strictness
 }
 
 func (m mXUnion) getMarshalSize(ctx MarshalerContext) int {
-	if ctx.EncodeUnionsAsXUnionBytes {
-		return m.sizeV1
-	}
-	return m.sizeOld
+	return m.size
 }
 
 func (m mXUnion) getUnmarshalSize(ctx MarshalerContext) int {
-	if ctx.DecodeUnionsFromXUnionBytes {
-		return m.sizeV1
-	}
-	return m.sizeOld
+	return m.size
 }
 
 func (m mXUnion) marshal(ctx MarshalerContext, v reflect.Value, out *encoder) error {
 	var ordinal uint64
-	if m.unionToXunion {
-		// Unions store the active field index in Field(0), which could be
-		// different from the xunion ordinal if there are reserved variants.
-		fieldIndex := int(v.Field(0).Uint())
-		if !(fieldIndex >= 1 && fieldIndex <= len(m.ordinals)) {
-			return newValueError(ErrInvalidXUnionTag, fieldIndex)
-		}
-		ordinal = m.ordinals[fieldIndex-1]
-	} else {
-		ordinal = v.Field(0).Uint()
-	}
+	ordinal = v.Field(0).Uint()
 	field, ok := m.fields[ordinal]
 	if !ok {
 		return newValueError(ErrInvalidXUnionTag, ordinal)
@@ -726,11 +682,6 @@ func (m mXUnion) unmarshalWithOptSpecified(ctx MarshalerContext, in *decoder, v 
 	}
 
 	ordinalOrFieldIndex := ordinal
-	if m.unionToXunion {
-		// Unions store the active field index in Field(0), which could be
-		// different from the xunion ordinal if there are reserved variants.
-		ordinalOrFieldIndex = uint64(field.index)
-	}
 	v.Field(0).SetUint(ordinalOrFieldIndex)
 
 	var mode unmarshalEnvelopeMode
@@ -780,24 +731,17 @@ func (m mOptXUnion) unmarshal(ctx MarshalerContext, in *decoder, v reflect.Value
 }
 
 type mTable struct {
-	fields                []mField
-	ordinals              []uint64
-	sizeOld, alignmentOld int
-	sizeV1, alignmentV1   int
+	fields          []mField
+	ordinals        []uint64
+	size, alignment int
 }
 
 func (m mTable) getMarshalSize(ctx MarshalerContext) int {
-	if ctx.EncodeUnionsAsXUnionBytes {
-		return m.sizeV1
-	}
-	return m.sizeOld
+	return m.size
 }
 
 func (m mTable) getUnmarshalSize(ctx MarshalerContext) int {
-	if ctx.DecodeUnionsFromXUnionBytes {
-		return m.sizeV1
-	}
-	return m.sizeOld
+	return m.size
 }
 
 const envelopeSize = 16
