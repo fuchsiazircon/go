@@ -1,0 +1,274 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "873c3671_2b1d54c2",
+        "filename": "src/internal/poll/fd_fuchsia.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 213,
+      "author": {
+        "id": 46390
+      },
+      "writtenOn": "2020-01-03T22:56:54Z",
+      "side": 1,
+      "message": "flip the condition to minimize nesting:\n\ns, ok :\u003d ...\nif !ok {\n  return nil, syscall.EBADF\n}\nfor {\n  ...\n}\n\nthe idea is similar to the recommended indent error flow: https://github.com/golang/go/wiki/CodeReviewComments#indent-error-flow",
+      "range": {
+        "startLine": 213,
+        "startChar": 66,
+        "endLine": 213,
+        "endChar": 68
+      },
+      "revId": "0a97e8fbcb08acde0545440f977c228c392b4539",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "83cbee98_6eb5fb56",
+        "filename": "src/internal/poll/fd_fuchsia.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 225,
+      "author": {
+        "id": 46390
+      },
+      "writtenOn": "2020-01-03T22:56:54Z",
+      "side": 1,
+      "message": "consider dropping the `else`s here, consecutive if guards are usually easier to follow than if-else-if chain\n\nalso if-else-if is not idiomatic go, switch is preferred https://golang.org/doc/effective_go.html#switch",
+      "range": {
+        "startLine": 225,
+        "startChar": 6,
+        "endLine": 225,
+        "endChar": 10
+      },
+      "revId": "0a97e8fbcb08acde0545440f977c228c392b4539",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "65e08cb2_10ee0f34",
+        "filename": "src/syscall/zx/zxsocket/socket.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 46390
+      },
+      "writtenOn": "2020-01-03T22:56:54Z",
+      "side": 1,
+      "message": "is added code tested? do we have unit test coverage for this file?",
+      "revId": "0a97e8fbcb08acde0545440f977c228c392b4539",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f6d572a9_d1ca5a14",
+        "filename": "src/syscall/zx/zxsocket/socket.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 34,
+      "author": {
+        "id": 46390
+      },
+      "writtenOn": "2020-01-03T22:56:54Z",
+      "side": 1,
+      "message": "add doc comments for all exported names https://github.com/golang/go/wiki/CodeReviewComments#doc-comments",
+      "range": {
+        "startLine": 34,
+        "startChar": 0,
+        "endLine": 34,
+        "endChar": 23
+      },
+      "revId": "0a97e8fbcb08acde0545440f977c228c392b4539",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6c0aa0e7_09d1c72b",
+        "filename": "src/syscall/zx/zxsocket/socket.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 43,
+      "author": {
+        "id": 46390
+      },
+      "writtenOn": "2020-01-03T22:56:54Z",
+      "side": 1,
+      "message": "it\u0027s unclear to me how `DatagramSocket` and `StreamSocket` are going to be used, can you explain? \n\nthis also looks like defining interface on the implementation side, which is generally recommended against\n\nsee https://github.com/golang/go/wiki/CodeReviewComments#interfaces",
+      "range": {
+        "startLine": 43,
+        "startChar": 0,
+        "endLine": 43,
+        "endChar": 31
+      },
+      "revId": "0a97e8fbcb08acde0545440f977c228c392b4539",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4817a4d9_a7c97bdb",
+        "filename": "src/syscall/zx/zxsocket/socket.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 45,
+      "author": {
+        "id": 46390
+      },
+      "writtenOn": "2020-01-03T22:56:54Z",
+      "side": 1,
+      "message": "that\u0027s quite a lot of return values, thoughts on packing it in a struct?",
+      "range": {
+        "startLine": 45,
+        "startChar": 15,
+        "endLine": 45,
+        "endChar": 43
+      },
+      "revId": "0a97e8fbcb08acde0545440f977c228c392b4539",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "812cb748_a1cfc687",
+        "filename": "src/syscall/zx/zxsocket/socket.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 101,
+      "author": {
+        "id": 46390
+      },
+      "writtenOn": "2020-01-03T22:56:54Z",
+      "side": 1,
+      "message": "names should be mixedCaps, so `getPeerName`, same everywhere else",
+      "range": {
+        "startLine": 101,
+        "startChar": 5,
+        "endLine": 101,
+        "endChar": 16
+      },
+      "revId": "0a97e8fbcb08acde0545440f977c228c392b4539",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "692f208b_9b6104db",
+        "filename": "src/syscall/zx/zxsocket/socket.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 167,
+      "author": {
+        "id": 46390
+      },
+      "writtenOn": "2020-01-03T22:56:54Z",
+      "side": 1,
+      "message": "code, err :\u003d ...\nif err !\u003d nil {\n  ...\n}\nif code !\u003d 0 {\n  ...\n}\n\nhttps://github.com/golang/go/wiki/CodeReviewComments#indent-error-flow",
+      "range": {
+        "startLine": 162,
+        "startChar": 1,
+        "endLine": 167,
+        "endChar": 0
+      },
+      "revId": "0a97e8fbcb08acde0545440f977c228c392b4539",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1f264eff_a078d0dc",
+        "filename": "src/syscall/zx/zxsocket/socket.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 213,
+      "author": {
+        "id": 46390
+      },
+      "writtenOn": "2020-01-03T22:56:54Z",
+      "side": 1,
+      "message": "does it make sense to include value of `obs` in this panic message for debugging? if this ever actually happens?",
+      "range": {
+        "startLine": 213,
+        "startChar": 0,
+        "endLine": 213,
+        "endChar": 23
+      },
+      "revId": "0a97e8fbcb08acde0545440f977c228c392b4539",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "dabb373f_823084cf",
+        "filename": "src/syscall/zx/zxsocket/socket.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 281,
+      "author": {
+        "id": 46390
+      },
+      "writtenOn": "2020-01-03T22:56:54Z",
+      "side": 1,
+      "message": "code, err :\u003d ...\nif err !\u003d nil {\n  ...\n}\nif code !\u003d 0 {\n  ...\n}\nhttps://github.com/golang/go/wiki/CodeReviewComments#indent-error-flow",
+      "range": {
+        "startLine": 276,
+        "startChar": 1,
+        "endLine": 281,
+        "endChar": 0
+      },
+      "revId": "0a97e8fbcb08acde0545440f977c228c392b4539",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e704da22_f153e316",
+        "filename": "src/syscall/zx/zxsocket/socket.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 438,
+      "author": {
+        "id": 46390
+      },
+      "writtenOn": "2020-01-03T22:56:54Z",
+      "side": 1,
+      "message": "this should be lowercase `s` now, here and below",
+      "range": {
+        "startLine": 438,
+        "startChar": 51,
+        "endLine": 438,
+        "endChar": 52
+      },
+      "revId": "0a97e8fbcb08acde0545440f977c228c392b4539",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e8cbc15a_0107b2ff",
+        "filename": "src/syscall/zx/zxsocket/socket.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 468,
+      "author": {
+        "id": 46390
+      },
+      "writtenOn": "2020-01-03T22:56:54Z",
+      "side": 1,
+      "message": "should this be lowercase s as well? since this is embedded in `socket`",
+      "range": {
+        "startLine": 468,
+        "startChar": 33,
+        "endLine": 468,
+        "endChar": 34
+      },
+      "revId": "0a97e8fbcb08acde0545440f977c228c392b4539",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    }
+  ]
+}
