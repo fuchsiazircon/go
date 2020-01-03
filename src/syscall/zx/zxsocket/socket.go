@@ -16,20 +16,10 @@ import (
 	"syscall/zx/mxnet"
 	"syscall/zx/net"
 	"syscall/zx/zxwait"
-	"unsafe"
 )
 
-const ZXSIO_SIGNAL_INCOMING = zx.SignalUser0
-const ZXSIO_SIGNAL_OUTGOING = zx.SignalUser1
-const ZXSIO_SIGNAL_CONNECTED = zx.SignalUser3
-const ZXSIO_SIGNAL_SHUTDOWN_READ = zx.SignalUser4
-const ZXSIO_SIGNAL_SHUTDOWN_WRITE = zx.SignalUser4
-
-var _ DatagramSocket = (*socket)(nil)
-var _ StreamSocket = (*socket)(nil)
-
-var _ DatagramSocket = (*datagramSocket)(nil)
-var _ StreamSocket = (*streamSocket)(nil)
+var _ Socket = (*DatagramSocket)(nil)
+var _ Socket = (*StreamSocket)(nil)
 
 type Socket interface {
 	fdio.FDIO
@@ -40,33 +30,7 @@ type Socket interface {
 	SetSockOpt(level int16, optname int16, optval []uint8) error
 }
 
-type DatagramSocket interface {
-	Socket
-	RecvMsg(int) ([]byte, int, string, uint16, error)
-	SendMsg([]byte, string, uint16) (int, error)
-}
-
-type StreamSocket interface {
-	Socket
-	Wait(zx.Signals, zx.Time) (zx.Signals, error)
-	Accept(flags int16) (StreamSocket, error)
-	Listen(backlog int16) error
-}
-
 type stub struct{}
-
-type socketWithSocket struct {
-	socket zx.Socket
-}
-
-type socket struct {
-	stub
-
-	client net.ControlInterface
-	socketWithSocket
-
-	dgram bool
-}
 
 func bind(client net.BaseSocket, addr []byte) error {
 	result, err := client.Bind(addr)
@@ -143,22 +107,22 @@ func setsockopt(client net.BaseSocket, level int16, optname int16, optval []uint
 	}
 }
 
-type datagramSocket struct {
+type DatagramSocket struct {
 	stub
 
 	client net.DatagramSocketInterface
 	event  zx.Handle
 }
 
-func (s *datagramSocket) Bind(addr []byte) error {
+func (s *DatagramSocket) Bind(addr []byte) error {
 	return bind(&s.client, addr)
 }
 
-func (s *datagramSocket) Connect(addr []byte) error {
+func (s *DatagramSocket) Connect(addr []byte) error {
 	return connect(&s.client, addr)
 }
 
-func (s *datagramSocket) Close() error {
+func (s *DatagramSocket) Close() error {
 	if code, err := s.client.Close(); err != nil {
 		return err
 	} else if code != 0 {
@@ -172,23 +136,23 @@ func (s *datagramSocket) Close() error {
 	return s.event.Close()
 }
 
-func (s *datagramSocket) GetPeerName() (mxnet.Addr, uint16, error) {
+func (s *DatagramSocket) GetPeerName() (mxnet.Addr, uint16, error) {
 	return getpeername(&s.client)
 }
 
-func (s *datagramSocket) GetSockName() (mxnet.Addr, uint16, error) {
+func (s *DatagramSocket) GetSockName() (mxnet.Addr, uint16, error) {
 	return getsockname(&s.client)
 }
 
-func (s *datagramSocket) SetSockOpt(level int16, optname int16, optval []uint8) error {
+func (s *DatagramSocket) SetSockOpt(level int16, optname int16, optval []uint8) error {
 	return setsockopt(&s.client, level, optname, optval)
 }
 
-func (s *datagramSocket) Handles() []zx.Handle {
+func (s *DatagramSocket) Handles() []zx.Handle {
 	return []zx.Handle{*s.client.Handle(), s.event}
 }
 
-func (s *datagramSocket) recvMsg(addrLen, dataLen uint32) (addr, data []byte, err error) {
+func (s *DatagramSocket) recvMsg(addrLen, dataLen uint32) (addr, data []byte, err error) {
 	for {
 		result, err := s.client.RecvMsg(addrLen, dataLen, 0, 0)
 		if err != nil {
@@ -220,7 +184,7 @@ func (s *datagramSocket) recvMsg(addrLen, dataLen uint32) (addr, data []byte, er
 	}
 }
 
-func (s *datagramSocket) RecvMsg(maxLen int) ([]byte, int, string, uint16, error) {
+func (s *DatagramSocket) RecvMsg(maxLen int) ([]byte, int, string, uint16, error) {
 	addrBuf, data, err := s.recvMsg(uint32(mxnet.SockaddrLen), uint32(maxLen))
 	if err != nil {
 		return nil, 0, "", 0, err
@@ -232,12 +196,12 @@ func (s *datagramSocket) RecvMsg(maxLen int) ([]byte, int, string, uint16, error
 	return data, 0, string(addr), port, nil
 }
 
-func (s *datagramSocket) Read(data []byte) (int, error) {
+func (s *DatagramSocket) Read(data []byte) (int, error) {
 	b, _, err := s.recvMsg(0, uint32(len(data)))
 	return copy(data, b), err
 }
 
-func (s *datagramSocket) sendMsg(addr, data []byte) (int, error) {
+func (s *DatagramSocket) sendMsg(addr, data []byte) (int, error) {
 	result, err := s.client.SendMsg(addr, data, nil, 0)
 	if err != nil {
 		return 0, err
@@ -252,7 +216,7 @@ func (s *datagramSocket) sendMsg(addr, data []byte) (int, error) {
 	}
 }
 
-func (s *datagramSocket) SendMsg(b []byte, addr string, port uint16) (int, error) {
+func (s *DatagramSocket) SendMsg(b []byte, addr string, port uint16) (int, error) {
 	var addrBuf [mxnet.SockaddrLen]byte
 	n, err := mxnet.EncodeSockaddr(addrBuf[:], mxnet.Addr(addr), port, 0)
 	if err != nil {
@@ -261,18 +225,18 @@ func (s *datagramSocket) SendMsg(b []byte, addr string, port uint16) (int, error
 	return s.sendMsg(addrBuf[:n], b)
 }
 
-func (s *datagramSocket) Write(data []byte) (int, error) {
+func (s *DatagramSocket) Write(data []byte) (int, error) {
 	return s.sendMsg(nil, data)
 }
 
-type streamSocket struct {
+type StreamSocket struct {
 	stub
 
 	client net.StreamSocketInterface
-	socketWithSocket
+	socket zx.Socket
 }
 
-func (s *streamSocket) Close() error {
+func (s *StreamSocket) Close() error {
 	if code, err := s.client.Close(); err != nil {
 		return err
 	} else if code != 0 {
@@ -286,11 +250,11 @@ func (s *streamSocket) Close() error {
 	return s.socket.Close()
 }
 
-func (s *streamSocket) Handles() []zx.Handle {
+func (s *StreamSocket) Handles() []zx.Handle {
 	return []zx.Handle{*s.client.Handle(), *s.socket.Handle()}
 }
 
-func (s *streamSocket) Accept(flags int16) (StreamSocket, error) {
+func (s *StreamSocket) Accept(flags int16) (*StreamSocket, error) {
 	result, err := s.client.Accept(flags)
 	if err != nil {
 		return nil, err
@@ -299,37 +263,37 @@ func (s *streamSocket) Accept(flags int16) (StreamSocket, error) {
 	case net.StreamSocketAcceptResultErr:
 		return nil, syscall.Errno(result.Err)
 	case net.StreamSocketAcceptResultResponse:
-		newS, err := NewSocket(&fidlIo.NodeInterface{Channel: result.Response.S.Channel}, result.Response.S.Channel)
+		newS, err := NewSocket(net.BaseSocketInterface{Channel: result.Response.S.Channel})
 		if err != nil {
 			return nil, err
 		}
-		return newS.(StreamSocket), nil
+		return newS.(*StreamSocket), nil
 	default:
 		panic("unreachable")
 	}
 }
 
-func (s *streamSocket) Bind(addr []byte) error {
+func (s *StreamSocket) Bind(addr []byte) error {
 	return bind(&s.client, addr)
 }
 
-func (s *streamSocket) Connect(addr []byte) error {
+func (s *StreamSocket) Connect(addr []byte) error {
 	return connect(&s.client, addr)
 }
 
-func (s *streamSocket) GetPeerName() (mxnet.Addr, uint16, error) {
+func (s *StreamSocket) GetPeerName() (mxnet.Addr, uint16, error) {
 	return getpeername(&s.client)
 }
 
-func (s *streamSocket) GetSockName() (mxnet.Addr, uint16, error) {
+func (s *StreamSocket) GetSockName() (mxnet.Addr, uint16, error) {
 	return getsockname(&s.client)
 }
 
-func (s *streamSocket) SetSockOpt(level int16, optname int16, optval []uint8) error {
+func (s *StreamSocket) SetSockOpt(level int16, optname int16, optval []uint8) error {
 	return setsockopt(&s.client, level, optname, optval)
 }
 
-func (s *streamSocket) Listen(backlog int16) error {
+func (s *StreamSocket) Listen(backlog int16) error {
 	result, err := s.client.Listen(backlog)
 	if err != nil {
 		return err
@@ -344,125 +308,36 @@ func (s *streamSocket) Listen(backlog int16) error {
 	}
 }
 
-// TODO(21123): make node a concrete type when NodeInfoSocket is no longer a thing.
-func NewSocket(node fidlIo.Node, channel zx.Channel) (Socket, error) {
-	info, err := node.Describe()
+func NewSocket(base net.BaseSocketInterface) (Socket, error) {
+	info, err := base.Describe()
 	if err != nil {
 		return nil, err
 	}
 	switch w := info.Which(); w {
 	case fidlIo.NodeInfoService, fidlIo.NodeInfoFile, fidlIo.NodeInfoDirectory, fidlIo.NodeInfoPipe, fidlIo.NodeInfoVmofile, fidlIo.NodeInfoDevice, fidlIo.NodeInfoTty:
 		return nil, &zx.Error{Status: zx.ErrInternal, Text: "zxsocket.NewSocket"}
-	case fidlIo.NodeInfoSocket:
-		var infoSocket zx.InfoSocket
-		if err := info.Socket.Socket.Handle().GetInfo(zx.ObjectInfoSocket, unsafe.Pointer(&infoSocket), uint(unsafe.Sizeof(infoSocket))); err != nil {
-			return nil, err
-		}
-		return &socket{
-			client:           net.ControlInterface{Channel: channel},
-			socketWithSocket: socketWithSocket{socket: info.Socket.Socket},
-			dgram:            infoSocket.Options&zx.SocketDatagram != 0,
-		}, nil
 	case fidlIo.NodeInfoDatagramSocket:
-		return &datagramSocket{
-			client: net.DatagramSocketInterface{Channel: channel},
+		return &DatagramSocket{
+			client: net.DatagramSocketInterface{Channel: base.Channel},
 			event:  info.DatagramSocket.Event,
 		}, nil
 	case fidlIo.NodeInfoStreamSocket:
-		return &streamSocket{
-			client:           net.StreamSocketInterface{Channel: channel},
-			socketWithSocket: socketWithSocket{socket: info.StreamSocket.Socket},
+		return &StreamSocket{
+			client: net.StreamSocketInterface{Channel: base.Channel},
+			socket: info.StreamSocket.Socket,
 		}, nil
 	default:
 		panic("unknown node info tag " + strconv.FormatInt(int64(w), 10))
 	}
 }
 
-func (s *socketWithSocket) Wait(signals zx.Signals, timeout zx.Time) (zx.Signals, error) {
+func (s *StreamSocket) Wait(signals zx.Signals, timeout zx.Time) (zx.Signals, error) {
 	return zxwait.Wait(*s.socket.Handle(), signals, timeout)
-}
-
-func collapseError(code int16, err error) error {
-	if err != nil {
-		return err
-	}
-	if code != 0 {
-		return syscall.Errno(code)
-	}
-	return nil
-}
-
-func (s *socket) Accept(flags int16) (StreamSocket, error) {
-	code, client, err := s.client.Accept(flags)
-	if err := collapseError(code, err); err != nil {
-		return nil, err
-	}
-	newS, err := NewSocket(&fidlIo.NodeInterface{Channel: client.Channel}, client.Channel)
-	if err != nil {
-		return nil, err
-	}
-	return newS.(StreamSocket), nil
-}
-
-func (s *socket) Bind(addr []byte) error {
-	return collapseError(s.client.Bind(addr))
-}
-
-func (s *socket) Connect(addr []byte) error {
-	return collapseError(s.client.Connect(addr))
-}
-
-func (s *socket) Listen(backlog int16) error {
-	return collapseError(s.client.Listen(backlog))
-}
-
-func decodeAddr(code int16, b []byte, err error) (mxnet.Addr, uint16, error) {
-	if err := collapseError(code, err); err != nil {
-		return "", 0, err
-	}
-	return mxnet.DecodeSockaddr(b)
-}
-
-func (s *socket) GetPeerName() (mxnet.Addr, uint16, error) {
-	return decodeAddr(s.client.GetPeerName())
-}
-
-func (s *socket) GetSockName() (mxnet.Addr, uint16, error) {
-	return decodeAddr(s.client.GetSockName())
-}
-
-func (s *socket) SetSockOpt(level int16, optname int16, optval []uint8) error {
-	return collapseError(s.client.SetSockOpt(level, optname, optval))
-}
-
-// Handles returns the underlying handles for this Socket.
-func (s *socket) Handles() []zx.Handle {
-	return []zx.Handle{*s.client.Handle(), *s.socket.Handle()}
 }
 
 // Clone makes a clone of the object.
 func (*stub) Clone() (fdio.FDIO, error) {
 	return nil, &zx.Error{Status: zx.ErrNotSupported, Text: "zxsocket.Socket.Clone"}
-}
-
-// Close closes the object.
-func (s *socket) Close() error {
-	status, err := s.client.Close()
-	if err != nil {
-		return err
-	}
-	if status := zx.Status(status); status != zx.ErrOk {
-		return &zx.Error{
-			Status: status,
-			Text:   "zxsocket.Socket.Close",
-		}
-	}
-
-	if err := s.client.Channel.Close(); err != nil {
-		return err
-	}
-
-	return s.socket.Close()
 }
 
 // Sync implements fdio.FDIO for Socket.
@@ -480,17 +355,7 @@ func (*stub) SetAttr(flags uint32, attr fidlIo.NodeAttributes) error {
 	return &zx.Error{Status: zx.ErrNotSupported, Text: "zxsocket.Socket"}
 }
 
-// Read implements fdio.FDIO for Socket.
-func (s *socket) Read(data []byte) (n int, err error) {
-	if s.dgram {
-		b, _, _, _, err := s.RecvMsg(len(data))
-		n = copy(data, b)
-		return n, err
-	}
-	return s.socketWithSocket.Read(data)
-}
-
-func (s *socketWithSocket) Read(data []byte) (int, error) {
+func (s *StreamSocket) Read(data []byte) (int, error) {
 	for {
 		n, err := s.socket.Read(data, 0)
 		if err != nil {
@@ -528,16 +393,7 @@ func (*stub) ReadAt(data []byte, off int64) (int, error) {
 	return 0, &zx.Error{Status: zx.ErrNotSupported, Text: "zxsocket.Socket"}
 }
 
-// Write implements fdio.FDIO for Socket.
-func (s *socket) Write(data []byte) (int, error) {
-	if s.dgram {
-		n, err := s.SendMsg(data, "", 0)
-		return n, err
-	}
-	return s.socketWithSocket.Write(data)
-}
-
-func (s *socketWithSocket) Write(data []byte) (int, error) {
+func (s *StreamSocket) Write(data []byte) (int, error) {
 	var total int
 	for {
 		n, err := s.socket.Write(data, 0)
@@ -610,88 +466,4 @@ func (*stub) ReadDirents(max uint64) ([]byte, error) {
 // Rewind implements fdio.FDIO for Socket.
 func (*stub) Rewind() error {
 	return &zx.Error{Status: zx.ErrNotSupported, Text: "zxsocket.Socket"}
-}
-
-func (s *socket) RecvMsg(maxLen int) (b []byte, flags int, addr string, port uint16, err error) {
-	mlen := maxLen + mxnet.SockmsgHdrLen
-	msgdata := make([]byte, mlen)
-	n, err := s.recvMsg(msgdata)
-	if err != nil {
-		return nil, 0, "", 0, err
-	}
-	msgdata = msgdata[:n]
-	addrstr, port, flags, err := mxnet.DecodeSockmsgHdr(msgdata)
-	if err != nil {
-		return nil, 0, "", 0, err
-	}
-	return msgdata[mxnet.SockmsgHdrLen:], flags, string(addrstr), port, nil
-}
-
-func (s *socket) recvMsg(data []byte) (int, error) {
-	for {
-		n, err := s.socket.Read(data, 0)
-		if err != nil {
-			if err, ok := err.(*zx.Error); ok {
-				switch err.Status {
-				case zx.ErrShouldWait:
-					if n != 0 {
-						return n, &zx.Error{Status: zx.ErrInternal, Text: "zsocket.Socket.recvMsg(datagram short-read)"}
-					}
-					obs, err := s.Wait(zx.SignalSocketReadable|zx.SignalSocketPeerClosed|zx.SignalSocketPeerWriteDisabled, zx.TimensecInfinite)
-					if err != nil {
-						return n, err
-					}
-					if obs&zx.SignalSocketReadable != 0 {
-						continue
-					}
-					if obs&zx.SignalSocketPeerClosed != 0 || obs&zx.SignalSocketPeerWriteDisabled != 0 {
-						return n, &zx.Error{Status: zx.ErrPeerClosed, Text: "zxsocket.Socket.recvMsg"}
-					}
-					return n, &zx.Error{Status: zx.ErrInternal, Text: "zxsocket.Socket.recvMsg(impossible state))"}
-				}
-			}
-			return n, err
-		}
-		return n, nil
-	}
-}
-
-func (s *socket) SendMsg(b []byte, addr string, port uint16) (int, error) {
-	data := make([]byte, len(b)+mxnet.SockmsgHdrLen)
-	err := mxnet.EncodeSockmsgHdr(data, mxnet.Addr(addr), port, 0)
-	if err != nil {
-		return 0, err
-	}
-	copy(data[mxnet.SockmsgHdrLen:], b)
-
-	for {
-		n, err := s.socket.Write(data, 0)
-		if err != nil {
-			if err, ok := err.(*zx.Error); ok {
-				switch err.Status {
-				case zx.ErrShouldWait:
-					if n != 0 {
-						return n, &zx.Error{Status: zx.ErrInternal, Text: "zxsocket.Socket.SendMsg(datagram short-write)"}
-					}
-
-					obs, err := s.Wait(zx.SignalSocketWritable|zx.SignalSocketPeerClosed|zx.SignalSocketWriteDisabled, zx.TimensecInfinite)
-					if err != nil {
-						return 0, err
-					}
-					if obs&zx.SignalSocketWritable != 0 {
-						continue
-					}
-					if obs&zx.SignalSocketPeerClosed != 0 || obs&zx.SignalSocketWriteDisabled != 0 {
-						return 0, &zx.Error{Status: zx.ErrPeerClosed, Text: "zxsocket.Socket.SendMsg"}
-					}
-					return 0, &zx.Error{Status: zx.ErrInternal, Text: "zxsocket.Socket.SendMsg(impossible state)"}
-				}
-			}
-			if n != 0 {
-				return n, &zx.Error{Status: zx.ErrInternal, Text: "zxsocket.Socket.SendMsg(datagram short-write)"}
-			}
-			return 0, err
-		}
-		return len(b), nil
-	}
 }
