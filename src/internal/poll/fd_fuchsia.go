@@ -210,7 +210,7 @@ func (fd *FD) Accept() (zxsocket.Socket, error) {
 		return nil, err
 	}
 
-	if s, ok := syscall.FDIOForFD(fd.Sysfd).(zxsocket.StreamSocket); ok {
+	if s, ok := syscall.FDIOForFD(fd.Sysfd).(*zxsocket.StreamSocket); ok {
 		for {
 			newS, err := s.Accept(0)
 			if err == syscall.EAGAIN {
