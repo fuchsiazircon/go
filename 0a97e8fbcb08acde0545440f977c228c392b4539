@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "93933942_41529b93",
+        "filename": "src/internal/poll/fd_fuchsia.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 213,
+      "author": {
+        "id": 30935
+      },
+      "writtenOn": "2020-01-03T23:55:20Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "873c3671_2b1d54c2",
+      "range": {
+        "startLine": 213,
+        "startChar": 66,
+        "endLine": 213,
+        "endChar": 68
+      },
+      "revId": "0a97e8fbcb08acde0545440f977c228c392b4539",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "83cbee98_6eb5fb56",
         "filename": "src/internal/poll/fd_fuchsia.go",
         "patchSetId": 3
@@ -48,6 +72,30 @@
     },
     {
       "key": {
+        "uuid": "48f4468e_0c63c121",
+        "filename": "src/internal/poll/fd_fuchsia.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 225,
+      "author": {
+        "id": 30935
+      },
+      "writtenOn": "2020-01-03T23:55:20Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "83cbee98_6eb5fb56",
+      "range": {
+        "startLine": 225,
+        "startChar": 6,
+        "endLine": 225,
+        "endChar": 10
+      },
+      "revId": "0a97e8fbcb08acde0545440f977c228c392b4539",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "65e08cb2_10ee0f34",
         "filename": "src/syscall/zx/zxsocket/socket.go",
         "patchSetId": 3
@@ -62,6 +110,24 @@
       "revId": "0a97e8fbcb08acde0545440f977c228c392b4539",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "be5d9621_5a2652d6",
+        "filename": "src/syscall/zx/zxsocket/socket.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 30935
+      },
+      "writtenOn": "2020-01-03T23:55:20Z",
+      "side": 1,
+      "message": "I\u0027ve collapsed the child CL into this one - when this is CQ\u0027d, the standard library tests will exercise this code.",
+      "parentUuid": "65e08cb2_10ee0f34",
+      "revId": "0a97e8fbcb08acde0545440f977c228c392b4539",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
     },
     {
       "key": {
@@ -88,6 +154,30 @@
     },
     {
       "key": {
+        "uuid": "c4ca1c40_f8cae377",
+        "filename": "src/syscall/zx/zxsocket/socket.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 34,
+      "author": {
+        "id": 30935
+      },
+      "writtenOn": "2020-01-03T23:55:20Z",
+      "side": 1,
+      "message": "Obsolete.",
+      "parentUuid": "f6d572a9_d1ca5a14",
+      "range": {
+        "startLine": 34,
+        "startChar": 0,
+        "endLine": 34,
+        "endChar": 23
+      },
+      "revId": "0a97e8fbcb08acde0545440f977c228c392b4539",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "6c0aa0e7_09d1c72b",
         "filename": "src/syscall/zx/zxsocket/socket.go",
         "patchSetId": 3
@@ -108,6 +198,30 @@
       "revId": "0a97e8fbcb08acde0545440f977c228c392b4539",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "eb447218_f225eb5d",
+        "filename": "src/syscall/zx/zxsocket/socket.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 43,
+      "author": {
+        "id": 30935
+      },
+      "writtenOn": "2020-01-03T23:55:20Z",
+      "side": 1,
+      "message": "Obsolete.",
+      "parentUuid": "6c0aa0e7_09d1c72b",
+      "range": {
+        "startLine": 43,
+        "startChar": 0,
+        "endLine": 43,
+        "endChar": 31
+      },
+      "revId": "0a97e8fbcb08acde0545440f977c228c392b4539",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
     },
     {
       "key": {
@@ -134,6 +248,30 @@
     },
     {
       "key": {
+        "uuid": "6cc43366_a9e9bda3",
+        "filename": "src/syscall/zx/zxsocket/socket.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 45,
+      "author": {
+        "id": 30935
+      },
+      "writtenOn": "2020-01-03T23:55:20Z",
+      "side": 1,
+      "message": "Obsolete, though we still have a concrete type with this signature. However, the signature is not changing in this CL, so I\u0027m going to leave it as-is. Let me know if you have ideas, but this is also the signature of `syscall.RecvMsg` on other platforms.",
+      "parentUuid": "4817a4d9_a7c97bdb",
+      "range": {
+        "startLine": 45,
+        "startChar": 15,
+        "endLine": 45,
+        "endChar": 43
+      },
+      "revId": "0a97e8fbcb08acde0545440f977c228c392b4539",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "812cb748_a1cfc687",
         "filename": "src/syscall/zx/zxsocket/socket.go",
         "patchSetId": 3
@@ -154,6 +292,30 @@
       "revId": "0a97e8fbcb08acde0545440f977c228c392b4539",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2ff8258d_521a5e6a",
+        "filename": "src/syscall/zx/zxsocket/socket.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 101,
+      "author": {
+        "id": 30935
+      },
+      "writtenOn": "2020-01-03T23:55:20Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "812cb748_a1cfc687",
+      "range": {
+        "startLine": 101,
+        "startChar": 5,
+        "endLine": 101,
+        "endChar": 16
+      },
+      "revId": "0a97e8fbcb08acde0545440f977c228c392b4539",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
     },
     {
       "key": {
@@ -180,6 +342,30 @@
     },
     {
       "key": {
+        "uuid": "5b9d7087_46bd5d35",
+        "filename": "src/syscall/zx/zxsocket/socket.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 167,
+      "author": {
+        "id": 30935
+      },
+      "writtenOn": "2020-01-03T23:55:20Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "692f208b_9b6104db",
+      "range": {
+        "startLine": 162,
+        "startChar": 1,
+        "endLine": 167,
+        "endChar": 0
+      },
+      "revId": "0a97e8fbcb08acde0545440f977c228c392b4539",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "1f264eff_a078d0dc",
         "filename": "src/syscall/zx/zxsocket/socket.go",
         "patchSetId": 3
@@ -200,6 +386,30 @@
       "revId": "0a97e8fbcb08acde0545440f977c228c392b4539",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9c443c69_b24bdfd3",
+        "filename": "src/syscall/zx/zxsocket/socket.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 213,
+      "author": {
+        "id": 30935
+      },
+      "writtenOn": "2020-01-03T23:55:20Z",
+      "side": 1,
+      "message": "It\u0027s statically impossible - also note that this code isn\u0027t new.",
+      "parentUuid": "1f264eff_a078d0dc",
+      "range": {
+        "startLine": 213,
+        "startChar": 0,
+        "endLine": 213,
+        "endChar": 23
+      },
+      "revId": "0a97e8fbcb08acde0545440f977c228c392b4539",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
     },
     {
       "key": {
@@ -226,6 +436,30 @@
     },
     {
       "key": {
+        "uuid": "31ef3eb7_81c876f0",
+        "filename": "src/syscall/zx/zxsocket/socket.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 281,
+      "author": {
+        "id": 30935
+      },
+      "writtenOn": "2020-01-03T23:55:20Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "dabb373f_823084cf",
+      "range": {
+        "startLine": 276,
+        "startChar": 1,
+        "endLine": 281,
+        "endChar": 0
+      },
+      "revId": "0a97e8fbcb08acde0545440f977c228c392b4539",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "e704da22_f153e316",
         "filename": "src/syscall/zx/zxsocket/socket.go",
         "patchSetId": 3
@@ -249,6 +483,30 @@
     },
     {
       "key": {
+        "uuid": "da36aa68_dc0bf085",
+        "filename": "src/syscall/zx/zxsocket/socket.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 438,
+      "author": {
+        "id": 30935
+      },
+      "writtenOn": "2020-01-03T23:55:20Z",
+      "side": 1,
+      "message": "Obsolete.",
+      "parentUuid": "e704da22_f153e316",
+      "range": {
+        "startLine": 438,
+        "startChar": 51,
+        "endLine": 438,
+        "endChar": 52
+      },
+      "revId": "0a97e8fbcb08acde0545440f977c228c392b4539",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "e8cbc15a_0107b2ff",
         "filename": "src/syscall/zx/zxsocket/socket.go",
         "patchSetId": 3
@@ -269,6 +527,30 @@
       "revId": "0a97e8fbcb08acde0545440f977c228c392b4539",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2cb920ec_36ccae3b",
+        "filename": "src/syscall/zx/zxsocket/socket.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 468,
+      "author": {
+        "id": 30935
+      },
+      "writtenOn": "2020-01-03T23:55:20Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e8cbc15a_0107b2ff",
+      "range": {
+        "startLine": 468,
+        "startChar": 33,
+        "endLine": 468,
+        "endChar": 34
+      },
+      "revId": "0a97e8fbcb08acde0545440f977c228c392b4539",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
     }
   ]
 }
