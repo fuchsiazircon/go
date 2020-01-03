@@ -49,8 +49,8 @@ func (msg *Info) Marshaler() _bindings.Marshaler {
 
 type Fifos struct {
 	_       struct{}   `fidl:"s" fidl_size_v1:"16" fidl_alignment_v1:"4"`
-	Rx      _zx.Handle `fidl:"0,0" fidl_offset_v1:"0"`
-	Tx      _zx.Handle `fidl:"4,0" fidl_offset_v1:"4"`
+	Rx      _zx.Handle `fidl:"0,0" fidl_offset_v1:"0" fidl_handle_rights:"2147483648"`
+	Tx      _zx.Handle `fidl:"4,0" fidl_offset_v1:"4" fidl_handle_rights:"2147483648"`
 	RxDepth uint32     `fidl:"8" fidl_offset_v1:"8"`
 	TxDepth uint32     `fidl:"12" fidl_offset_v1:"12"`
 }
@@ -86,7 +86,7 @@ func (msg *deviceGetFifosResponse) Marshaler() _bindings.Marshaler {
 
 type deviceSetIoBufferRequest struct {
 	_ struct{} `fidl:"s" fidl_size_v1:"8" fidl_alignment_v1:"8"`
-	H _zx.VMO  `fidl:"0,0" fidl_offset_v1:"0"`
+	H _zx.VMO  `fidl:"0,0" fidl_offset_v1:"0" fidl_handle_rights:"2147483648"`
 }
 
 var _mdeviceSetIoBufferRequest = _bindings.CreateLazyMarshaler(deviceSetIoBufferRequest{})

@@ -214,7 +214,7 @@ type FileObject struct {
 	// connection that does not have the capability to read.
 	//
 	// The "`FILE_SIGNAL_`" values may be observed on this event.
-	Event _zx.Event `fidl:"0,1" fidl_offset_v1:"0"`
+	Event _zx.Event `fidl:"0,1" fidl_offset_v1:"0" fidl_handle_rights:"2147483648"`
 }
 
 var _mFileObject = _bindings.CreateLazyMarshaler(FileObject{})
@@ -237,7 +237,7 @@ func (msg *DirectoryObject) Marshaler() _bindings.Marshaler {
 // The object is accompanied by a pipe.
 type Pipe struct {
 	_      struct{}   `fidl:"s" fidl_size_v1:"4" fidl_alignment_v1:"4"`
-	Socket _zx.Socket `fidl:"0,0" fidl_offset_v1:"0"`
+	Socket _zx.Socket `fidl:"0,0" fidl_offset_v1:"0" fidl_handle_rights:"2147483648"`
 }
 
 var _mPipe = _bindings.CreateLazyMarshaler(Pipe{})
@@ -253,7 +253,7 @@ func (msg *Pipe) Marshaler() _bindings.Marshaler {
 type Vmofile struct {
 	_ struct{} `fidl:"s" fidl_size_v1:"24" fidl_alignment_v1:"8"`
 	// The VMO which backs this file.
-	Vmo _zx.VMO `fidl:"0,0" fidl_offset_v1:"0"`
+	Vmo _zx.VMO `fidl:"0,0" fidl_offset_v1:"0" fidl_handle_rights:"2147483648"`
 	// The index into `vmo` which represents the first byte of the file.
 	Offset uint64 `fidl:"8" fidl_offset_v1:"8"`
 	// The number of bytes, starting at `offset`, which may be used to represent this file.
@@ -272,7 +272,7 @@ type Device struct {
 	// An optional event which transmits information about a device's state.
 	//
 	// The "`DEVICE_SIGNAL_`" values may be observed on this event.
-	Event _zx.Handle `fidl:"0,1" fidl_offset_v1:"0"`
+	Event _zx.Handle `fidl:"0,1" fidl_offset_v1:"0" fidl_handle_rights:"2147483648"`
 }
 
 var _mDevice = _bindings.CreateLazyMarshaler(Device{})
@@ -284,7 +284,7 @@ func (msg *Device) Marshaler() _bindings.Marshaler {
 // The object may be cast to interface 'Tty'
 type Tty struct {
 	_     struct{}   `fidl:"s" fidl_size_v1:"4" fidl_alignment_v1:"4"`
-	Event _zx.Handle `fidl:"0,1" fidl_offset_v1:"0"`
+	Event _zx.Handle `fidl:"0,1" fidl_offset_v1:"0" fidl_handle_rights:"2147483648"`
 }
 
 var _mTty = _bindings.CreateLazyMarshaler(Tty{})
@@ -293,23 +293,11 @@ func (msg *Tty) Marshaler() _bindings.Marshaler {
 	return _mTty
 }
 
-// The object may be cast to interface [`fuchsia.posix.socket.Control`].
-type Socket struct {
-	_      struct{}   `fidl:"s" fidl_size_v1:"4" fidl_alignment_v1:"4"`
-	Socket _zx.Socket `fidl:"0,0" fidl_offset_v1:"0"`
-}
-
-var _mSocket = _bindings.CreateLazyMarshaler(Socket{})
-
-func (msg *Socket) Marshaler() _bindings.Marshaler {
-	return _mSocket
-}
-
 // The object may be cast to interface [`fuchsia.posix.socket.DatagramSocket`].
 type DatagramSocket struct {
 	_ struct{} `fidl:"s" fidl_size_v1:"4" fidl_alignment_v1:"4"`
 	// See [`fuchsia.posix.socket.DatagramSocket`] for details.
-	Event _zx.Handle `fidl:"0,0" fidl_offset_v1:"0"`
+	Event _zx.Handle `fidl:"0,0" fidl_offset_v1:"0" fidl_handle_rights:"2147483648"`
 }
 
 var _mDatagramSocket = _bindings.CreateLazyMarshaler(DatagramSocket{})
@@ -321,7 +309,7 @@ func (msg *DatagramSocket) Marshaler() _bindings.Marshaler {
 // The object may be cast to interface [`fuchsia.posix.socket.StreamSocket`].
 type StreamSocket struct {
 	_      struct{}   `fidl:"s" fidl_size_v1:"4" fidl_alignment_v1:"4"`
-	Socket _zx.Socket `fidl:"0,0" fidl_offset_v1:"0"`
+	Socket _zx.Socket `fidl:"0,0" fidl_offset_v1:"0" fidl_handle_rights:"2147483648"`
 }
 
 var _mStreamSocket = _bindings.CreateLazyMarshaler(StreamSocket{})
@@ -1060,7 +1048,7 @@ func (msg *directoryRewindResponse) Marshaler() _bindings.Marshaler {
 type directoryGetTokenResponse struct {
 	_     struct{}   `fidl:"s" fidl_size_v1:"8" fidl_alignment_v1:"8"`
 	S     int32      `fidl:"0" fidl_offset_v1:"0"`
-	Token _zx.Handle `fidl:"4,1" fidl_offset_v1:"4"`
+	Token _zx.Handle `fidl:"4,1" fidl_offset_v1:"4" fidl_handle_rights:"2147483648"`
 }
 
 var _mdirectoryGetTokenResponse = _bindings.CreateLazyMarshaler(directoryGetTokenResponse{})
@@ -1072,7 +1060,7 @@ func (msg *directoryGetTokenResponse) Marshaler() _bindings.Marshaler {
 type directoryRenameRequest struct {
 	_              struct{}   `fidl:"s" fidl_size_v1:"40" fidl_alignment_v1:"8"`
 	Src            string     `fidl:"0,4096" fidl_offset_v1:"0"`
-	DstParentToken _zx.Handle `fidl:"16,0" fidl_offset_v1:"16"`
+	DstParentToken _zx.Handle `fidl:"16,0" fidl_offset_v1:"16" fidl_handle_rights:"2147483648"`
 	Dst            string     `fidl:"24,4096" fidl_offset_v1:"24"`
 }
 
@@ -1096,7 +1084,7 @@ func (msg *directoryRenameResponse) Marshaler() _bindings.Marshaler {
 type directoryLinkRequest struct {
 	_              struct{}   `fidl:"s" fidl_size_v1:"40" fidl_alignment_v1:"8"`
 	Src            string     `fidl:"0,4096" fidl_offset_v1:"0"`
-	DstParentToken _zx.Handle `fidl:"16,0" fidl_offset_v1:"16"`
+	DstParentToken _zx.Handle `fidl:"16,0" fidl_offset_v1:"16" fidl_handle_rights:"2147483648"`
 	Dst            string     `fidl:"24,4096" fidl_offset_v1:"24"`
 }
 
@@ -1121,7 +1109,7 @@ type directoryWatchRequest struct {
 	_       struct{}    `fidl:"s" fidl_size_v1:"16" fidl_alignment_v1:"8"`
 	Mask    uint32      `fidl:"0" fidl_offset_v1:"0"`
 	Options uint32      `fidl:"4" fidl_offset_v1:"4"`
-	Watcher _zx.Channel `fidl:"8,0" fidl_offset_v1:"8"`
+	Watcher _zx.Channel `fidl:"8,0" fidl_offset_v1:"8" fidl_handle_rights:"2147483648"`
 }
 
 var _mdirectoryWatchRequest = _bindings.CreateLazyMarshaler(directoryWatchRequest{})
@@ -1340,7 +1328,7 @@ func (msg *directoryAdminRewindResponse) Marshaler() _bindings.Marshaler {
 type directoryAdminGetTokenResponse struct {
 	_     struct{}   `fidl:"s" fidl_size_v1:"8" fidl_alignment_v1:"8"`
 	S     int32      `fidl:"0" fidl_offset_v1:"0"`
-	Token _zx.Handle `fidl:"4,1" fidl_offset_v1:"4"`
+	Token _zx.Handle `fidl:"4,1" fidl_offset_v1:"4" fidl_handle_rights:"2147483648"`
 }
 
 var _mdirectoryAdminGetTokenResponse = _bindings.CreateLazyMarshaler(directoryAdminGetTokenResponse{})
@@ -1352,7 +1340,7 @@ func (msg *directoryAdminGetTokenResponse) Marshaler() _bindings.Marshaler {
 type directoryAdminRenameRequest struct {
 	_              struct{}   `fidl:"s" fidl_size_v1:"40" fidl_alignment_v1:"8"`
 	Src            string     `fidl:"0,4096" fidl_offset_v1:"0"`
-	DstParentToken _zx.Handle `fidl:"16,0" fidl_offset_v1:"16"`
+	DstParentToken _zx.Handle `fidl:"16,0" fidl_offset_v1:"16" fidl_handle_rights:"2147483648"`
 	Dst            string     `fidl:"24,4096" fidl_offset_v1:"24"`
 }
 
@@ -1376,7 +1364,7 @@ func (msg *directoryAdminRenameResponse) Marshaler() _bindings.Marshaler {
 type directoryAdminLinkRequest struct {
 	_              struct{}   `fidl:"s" fidl_size_v1:"40" fidl_alignment_v1:"8"`
 	Src            string     `fidl:"0,4096" fidl_offset_v1:"0"`
-	DstParentToken _zx.Handle `fidl:"16,0" fidl_offset_v1:"16"`
+	DstParentToken _zx.Handle `fidl:"16,0" fidl_offset_v1:"16" fidl_handle_rights:"2147483648"`
 	Dst            string     `fidl:"24,4096" fidl_offset_v1:"24"`
 }
 
@@ -1401,7 +1389,7 @@ type directoryAdminWatchRequest struct {
 	_       struct{}    `fidl:"s" fidl_size_v1:"16" fidl_alignment_v1:"8"`
 	Mask    uint32      `fidl:"0" fidl_offset_v1:"0"`
 	Options uint32      `fidl:"4" fidl_offset_v1:"4"`
-	Watcher _zx.Channel `fidl:"8,0" fidl_offset_v1:"8"`
+	Watcher _zx.Channel `fidl:"8,0" fidl_offset_v1:"8" fidl_handle_rights:"2147483648"`
 }
 
 var _mdirectoryAdminWatchRequest = _bindings.CreateLazyMarshaler(directoryAdminWatchRequest{})
@@ -1524,7 +1512,6 @@ const (
 	NodeInfoVmofile        = 5  // 0x00000005
 	NodeInfoDevice         = 6  // 0x00000006
 	NodeInfoTty            = 7  // 0x00000007
-	NodeInfoSocket         = 8  // 0x00000008
 	NodeInfoDatagramSocket = 9  // 0x00000009
 	NodeInfoStreamSocket   = 10 // 0x0000000a
 )
@@ -1542,7 +1529,6 @@ type NodeInfo struct {
 	Vmofile        Vmofile         `fidl:"5" fidl_hashed_ord:"5" fidl_explicit_ord:"5"`
 	Device         Device          `fidl:"6" fidl_hashed_ord:"6" fidl_explicit_ord:"6"`
 	Tty            Tty             `fidl:"7" fidl_hashed_ord:"7" fidl_explicit_ord:"7"`
-	Socket         Socket          `fidl:"8" fidl_hashed_ord:"8" fidl_explicit_ord:"8"`
 	DatagramSocket DatagramSocket  `fidl:"9" fidl_hashed_ord:"9" fidl_explicit_ord:"9"`
 	StreamSocket   StreamSocket    `fidl:"10" fidl_hashed_ord:"10" fidl_explicit_ord:"10"`
 }
@@ -1629,17 +1615,6 @@ func (_m *NodeInfo) SetTty(tty Tty) {
 func NodeInfoWithTty(tty Tty) NodeInfo {
 	var _u NodeInfo
 	_u.SetTty(tty)
-	return _u
-}
-
-func (_m *NodeInfo) SetSocket(socket Socket) {
-	_m.I_nodeInfoTag = NodeInfoSocket
-	_m.Socket = socket
-}
-
-func NodeInfoWithSocket(socket Socket) NodeInfo {
-	var _u NodeInfo
-	_u.SetSocket(socket)
 	return _u
 }
 

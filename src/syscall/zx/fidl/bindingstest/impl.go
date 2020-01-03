@@ -420,10 +420,10 @@ func (msg *TestStrictXUnion2) Marshaler() _bindings.Marshaler {
 
 type TestHandle1 struct {
 	_ struct{}   `fidl:"s" fidl_size_v1:"16" fidl_alignment_v1:"4"`
-	A _zx.Handle `fidl:"0,0" fidl_offset_v1:"0"`
-	B _zx.Handle `fidl:"4,1" fidl_offset_v1:"4"`
-	C _zx.VMO    `fidl:"8,0" fidl_offset_v1:"8"`
-	D _zx.VMO    `fidl:"12,1" fidl_offset_v1:"12"`
+	A _zx.Handle `fidl:"0,0" fidl_offset_v1:"0" fidl_handle_rights:"2147483648"`
+	B _zx.Handle `fidl:"4,1" fidl_offset_v1:"4" fidl_handle_rights:"2147483648"`
+	C _zx.VMO    `fidl:"8,0" fidl_offset_v1:"8" fidl_handle_rights:"2147483648"`
+	D _zx.VMO    `fidl:"12,1" fidl_offset_v1:"12" fidl_handle_rights:"2147483648"`
 }
 
 var _mTestHandle1 = _bindings.CreateLazyMarshaler(TestHandle1{})
@@ -434,8 +434,8 @@ func (msg *TestHandle1) Marshaler() _bindings.Marshaler {
 
 type TestHandle2 struct {
 	_ struct{}     `fidl:"s" fidl_size_v1:"32" fidl_alignment_v1:"8"`
-	A []_zx.Handle `fidl:"0,1,0" fidl_offset_v1:"0"`
-	B []_zx.VMO    `fidl:"16,1,1" fidl_offset_v1:"16"`
+	A []_zx.Handle `fidl:"0,1,0" fidl_offset_v1:"0" fidl_handle_rights:"2147483648"`
+	B []_zx.VMO    `fidl:"16,1,1" fidl_offset_v1:"16" fidl_handle_rights:"2147483648"`
 }
 
 var _mTestHandle2 = _bindings.CreateLazyMarshaler(TestHandle2{})
