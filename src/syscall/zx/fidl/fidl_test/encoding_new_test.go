@@ -17,7 +17,6 @@ import (
 
 	. "syscall/zx/fidl"
 	. "syscall/zx/fidl/bindingstest"
-	"syscall/zx/fidl/conformance"
 )
 
 var testCtx = func() MarshalerContext {
@@ -63,7 +62,7 @@ func TestCheckUnmarshalReadSize(t *testing.T) {
 		},
 	}
 	for _, data := range examples {
-		var message conformance.EmptyStruct
+		var message EmptyStruct
 		hnb, _, err := Unmarshal(data, nil, &message)
 		if err != nil {
 			t.Fatalf("unmarshal failed: %s", err)
