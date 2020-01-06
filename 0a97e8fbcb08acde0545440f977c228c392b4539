@@ -131,6 +131,24 @@
     },
     {
       "key": {
+        "uuid": "b4f5103c_3957cba0",
+        "filename": "src/syscall/zx/zxsocket/socket.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 46390
+      },
+      "writtenOn": "2020-01-06T16:16:27Z",
+      "side": 1,
+      "message": "can you point me to the tests you are referring to so I can take a look? ideally with test results",
+      "parentUuid": "be5d9621_5a2652d6",
+      "revId": "0a97e8fbcb08acde0545440f977c228c392b4539",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "f6d572a9_d1ca5a14",
         "filename": "src/syscall/zx/zxsocket/socket.go",
         "patchSetId": 3
@@ -260,6 +278,30 @@
       "side": 1,
       "message": "Obsolete, though we still have a concrete type with this signature. However, the signature is not changing in this CL, so I\u0027m going to leave it as-is. Let me know if you have ideas, but this is also the signature of `syscall.RecvMsg` on other platforms.",
       "parentUuid": "4817a4d9_a7c97bdb",
+      "range": {
+        "startLine": 45,
+        "startChar": 15,
+        "endLine": 45,
+        "endChar": 43
+      },
+      "revId": "0a97e8fbcb08acde0545440f977c228c392b4539",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "e2631329_3303ac28",
+        "filename": "src/syscall/zx/zxsocket/socket.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 45,
+      "author": {
+        "id": 46390
+      },
+      "writtenOn": "2020-01-06T16:16:27Z",
+      "side": 1,
+      "message": "I was unfamiliar with this function so idk what the return values are only by looking at their types, naming them would be helpful, but that would make this signature quite long. Alternatively you can group such them in a struct:\n\nstruct Msg {\n  Data []byte\n  Flags int\n  Addr string\n  Port uint16\n}\n\nI don\u0027t have a strong preference either way, probably naming the return values since that\u0027s easier",
+      "parentUuid": "6cc43366_a9e9bda3",
       "range": {
         "startLine": 45,
         "startChar": 15,

@@ -1,0 +1,211 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "fc67a4e5_9de84253",
+        "filename": "src/net/fd_fuchsia.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 42,
+      "author": {
+        "id": 46390
+      },
+      "writtenOn": "2020-01-06T16:16:27Z",
+      "side": 1,
+      "message": "out of scope:\n\nreturn \u0026netFD{\n  ...\n}",
+      "range": {
+        "startLine": 34,
+        "startChar": 0,
+        "endLine": 42,
+        "endChar": 13
+      },
+      "revId": "6bf02e099a6bb380275ea4ac44b655e8a806f36c",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "0a43412e_91d23f91",
+        "filename": "src/net/fd_fuchsia.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 68,
+      "author": {
+        "id": 46390
+      },
+      "writtenOn": "2020-01-06T16:16:27Z",
+      "side": 1,
+      "message": "type assertion panics if it fails, does it make sense to return an error instead when `fd.sock` is of incorrect type? or is this something that\u0027s not possible?",
+      "range": {
+        "startLine": 68,
+        "startChar": 36,
+        "endLine": 68,
+        "endChar": 67
+      },
+      "revId": "6bf02e099a6bb380275ea4ac44b655e8a806f36c",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "eabd3b2b_533020cd",
+        "filename": "src/net/ipsock_fuchsia.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 124,
+      "author": {
+        "id": 46390
+      },
+      "writtenOn": "2020-01-06T16:16:27Z",
+      "side": 1,
+      "message": "nit: s/b/b[:addrlen] and drop the line above",
+      "range": {
+        "startLine": 124,
+        "startChar": 27,
+        "endLine": 124,
+        "endChar": 28
+      },
+      "revId": "6bf02e099a6bb380275ea4ac44b655e8a806f36c",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "77c2f61f_2fa6b6b1",
+        "filename": "src/net/ipsock_fuchsia.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 135,
+      "author": {
+        "id": 46390
+      },
+      "writtenOn": "2020-01-06T16:16:27Z",
+      "side": 1,
+      "message": "return nil, s.Listen(int16(listenerBacklog()))\n\nalthough it would be more helpful to wrap the error message so it\u0027s easier to understand error propagation without stacktrace:\n\nif err :\u003d ...; err !\u003d nil {\n  return nil, fmt.Errorf(\"dialFuchsia fail to listen TCP socket: %v\", err)\n}",
+      "range": {
+        "startLine": 133,
+        "startChar": 5,
+        "endLine": 135,
+        "endChar": 6
+      },
+      "revId": "6bf02e099a6bb380275ea4ac44b655e8a806f36c",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "099a8db1_800fd20b",
+        "filename": "src/net/ipsock_fuchsia.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 164,
+      "author": {
+        "id": 46390
+      },
+      "writtenOn": "2020-01-06T16:16:27Z",
+      "side": 1,
+      "message": "out of scope: prefer if guards and switch\n\nobs, err :\u003d ...\nif err !\u003d nil {\n  return ...\n}\nswitch {\ncase obs\u0026Closed !\u003d 0:\n  return nil, ...\ncase obs\u0026Outgoing !\u003d 0:\n  err \u003d sock.Connect(b)\ndefault:\n  panic\n}",
+      "range": {
+        "startLine": 153,
+        "startChar": 86,
+        "endLine": 164,
+        "endChar": 25
+      },
+      "revId": "6bf02e099a6bb380275ea4ac44b655e8a806f36c",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "5ac71cad_2d29eda0",
+        "filename": "src/syscall/zx/zxsocket/socket.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 205,
+      "author": {
+        "id": 46390
+      },
+      "writtenOn": "2020-01-06T16:16:27Z",
+      "side": 1,
+      "message": "thoughts on naming this `zs` to distinguish from `status` from above? shadowing `status` is not helpful here since line 207 below would fail type check if the wrong `status` is given",
+      "range": {
+        "startLine": 205,
+        "startChar": 4,
+        "endLine": 205,
+        "endChar": 10
+      },
+      "revId": "6bf02e099a6bb380275ea4ac44b655e8a806f36c",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7e014d04_a0d99b86",
+        "filename": "src/syscall/zx/zxsocket/socket.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 209,
+      "author": {
+        "id": 46390
+      },
+      "writtenOn": "2020-01-06T16:16:27Z",
+      "side": 1,
+      "message": "super nit: maybe oneline this? it\u0027s onelined in most other places",
+      "range": {
+        "startLine": 206,
+        "startChar": 9,
+        "endLine": 209,
+        "endChar": 3
+      },
+      "revId": "6bf02e099a6bb380275ea4ac44b655e8a806f36c",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "57012444_28104c72",
+        "filename": "src/syscall/zx/zxsocket/socket.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 379,
+      "author": {
+        "id": 46390
+      },
+      "writtenOn": "2020-01-06T16:16:27Z",
+      "side": 1,
+      "message": "can you add more information in docstring explain why `roughly`? here and for Listen below",
+      "range": {
+        "startLine": 379,
+        "startChar": 21,
+        "endLine": 379,
+        "endChar": 28
+      },
+      "revId": "6bf02e099a6bb380275ea4ac44b655e8a806f36c",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0594831d_db916f38",
+        "filename": "src/syscall/zx/zxsocket/socket.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 428,
+      "author": {
+        "id": 46390
+      },
+      "writtenOn": "2020-01-06T16:16:27Z",
+      "side": 1,
+      "message": "does it make sense to attempt to run all three closes regardless if earlier ones error out? e.g. should we attempt to close s.socket if s.client.Channel fails to close?",
+      "range": {
+        "startLine": 423,
+        "startChar": 1,
+        "endLine": 428,
+        "endChar": 2
+      },
+      "revId": "6bf02e099a6bb380275ea4ac44b655e8a806f36c",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    }
+  ]
+}
