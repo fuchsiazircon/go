@@ -284,6 +284,30 @@
     },
     {
       "key": {
+        "uuid": "46eb753e_0998a33e",
+        "filename": "src/syscall/zx/zxsocket/socket.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 205,
+      "author": {
+        "id": 46390
+      },
+      "writtenOn": "2020-01-06T18:33:53Z",
+      "side": 1,
+      "message": "because they are different variables, and after reading `status, ... :\u003d client.Close()`, it\u0027slightly harder for me to rebind this name in my brain to something else",
+      "parentUuid": "426de78c_246a5830",
+      "range": {
+        "startLine": 205,
+        "startChar": 4,
+        "endLine": 205,
+        "endChar": 10
+      },
+      "revId": "6bf02e099a6bb380275ea4ac44b655e8a806f36c",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "7e014d04_a0d99b86",
         "filename": "src/syscall/zx/zxsocket/socket.go",
         "patchSetId": 5
