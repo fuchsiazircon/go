@@ -380,6 +380,30 @@
     },
     {
       "key": {
+        "uuid": "b016af2e_bf77dab7",
+        "filename": "src/syscall/zx/zxsocket/socket.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 45,
+      "author": {
+        "id": 30935
+      },
+      "writtenOn": "2020-01-06T18:36:00Z",
+      "side": 1,
+      "message": "I don\u0027t understand what you\u0027re talking about. Can you please reanchor this commit on the latest patchset?",
+      "parentUuid": "5b015d92_c42de2b4",
+      "range": {
+        "startLine": 45,
+        "startChar": 15,
+        "endLine": 45,
+        "endChar": 43
+      },
+      "revId": "0a97e8fbcb08acde0545440f977c228c392b4539",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "812cb748_a1cfc687",
         "filename": "src/syscall/zx/zxsocket/socket.go",
         "patchSetId": 3
