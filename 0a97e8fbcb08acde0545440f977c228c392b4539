@@ -149,6 +149,24 @@
     },
     {
       "key": {
+        "uuid": "1e1d6aad_5ce54bca",
+        "filename": "src/syscall/zx/zxsocket/socket.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 30935
+      },
+      "writtenOn": "2020-01-06T16:49:44Z",
+      "side": 1,
+      "message": "the test run is in the integration repo (which i can\u0027t link to here) because it depends on the changes in fuchsia.git.\n\nthe tests themselves are in net_test.go",
+      "parentUuid": "b4f5103c_3957cba0",
+      "revId": "0a97e8fbcb08acde0545440f977c228c392b4539",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "f6d572a9_d1ca5a14",
         "filename": "src/syscall/zx/zxsocket/socket.go",
         "patchSetId": 3
@@ -302,6 +320,30 @@
       "side": 1,
       "message": "I was unfamiliar with this function so idk what the return values are only by looking at their types, naming them would be helpful, but that would make this signature quite long. Alternatively you can group such them in a struct:\n\nstruct Msg {\n  Data []byte\n  Flags int\n  Addr string\n  Port uint16\n}\n\nI don\u0027t have a strong preference either way, probably naming the return values since that\u0027s easier",
       "parentUuid": "6cc43366_a9e9bda3",
+      "range": {
+        "startLine": 45,
+        "startChar": 15,
+        "endLine": 45,
+        "endChar": 43
+      },
+      "revId": "0a97e8fbcb08acde0545440f977c228c392b4539",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "9f7cdbfb_7f15fd14",
+        "filename": "src/syscall/zx/zxsocket/socket.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 45,
+      "author": {
+        "id": 30935
+      },
+      "writtenOn": "2020-01-06T16:49:44Z",
+      "side": 1,
+      "message": "They are named in the implementation - and that\u0027s all there is now that this interface is gone.",
+      "parentUuid": "e2631329_3303ac28",
       "range": {
         "startLine": 45,
         "startChar": 15,

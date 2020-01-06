@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "feaa27c6_dd7aa1dc",
+        "filename": "src/net/fd_fuchsia.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 42,
+      "author": {
+        "id": 30935
+      },
+      "writtenOn": "2020-01-06T16:49:44Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "fc67a4e5_9de84253",
+      "range": {
+        "startLine": 34,
+        "startChar": 0,
+        "endLine": 42,
+        "endChar": 13
+      },
+      "revId": "6bf02e099a6bb380275ea4ac44b655e8a806f36c",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "0a43412e_91d23f91",
         "filename": "src/net/fd_fuchsia.go",
         "patchSetId": 5
@@ -45,6 +69,30 @@
       "revId": "6bf02e099a6bb380275ea4ac44b655e8a806f36c",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "130b0857_f0167d8c",
+        "filename": "src/net/fd_fuchsia.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 68,
+      "author": {
+        "id": 30935
+      },
+      "writtenOn": "2020-01-06T16:49:44Z",
+      "side": 1,
+      "message": "Shouldn\u0027t be possible - {read,send}Msg is only called for datagram sockets.",
+      "parentUuid": "0a43412e_91d23f91",
+      "range": {
+        "startLine": 68,
+        "startChar": 36,
+        "endLine": 68,
+        "endChar": 67
+      },
+      "revId": "6bf02e099a6bb380275ea4ac44b655e8a806f36c",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
     },
     {
       "key": {
@@ -71,6 +119,30 @@
     },
     {
       "key": {
+        "uuid": "6668415d_1f4aa14c",
+        "filename": "src/net/ipsock_fuchsia.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 124,
+      "author": {
+        "id": 30935
+      },
+      "writtenOn": "2020-01-06T16:49:44Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "eabd3b2b_533020cd",
+      "range": {
+        "startLine": 124,
+        "startChar": 27,
+        "endLine": 124,
+        "endChar": 28
+      },
+      "revId": "6bf02e099a6bb380275ea4ac44b655e8a806f36c",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "77c2f61f_2fa6b6b1",
         "filename": "src/net/ipsock_fuchsia.go",
         "patchSetId": 5
@@ -94,6 +166,30 @@
     },
     {
       "key": {
+        "uuid": "c5d80ffa_9d3dadbb",
+        "filename": "src/net/ipsock_fuchsia.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 135,
+      "author": {
+        "id": 30935
+      },
+      "writtenOn": "2020-01-06T16:49:44Z",
+      "side": 1,
+      "message": "Done. This error is expected to roughly never happen. I\u0027m also concerned with custom error strings here since the equivalent code in sock_posix.go does not decorate the error.",
+      "parentUuid": "77c2f61f_2fa6b6b1",
+      "range": {
+        "startLine": 133,
+        "startChar": 5,
+        "endLine": 135,
+        "endChar": 6
+      },
+      "revId": "6bf02e099a6bb380275ea4ac44b655e8a806f36c",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "099a8db1_800fd20b",
         "filename": "src/net/ipsock_fuchsia.go",
         "patchSetId": 5
@@ -105,6 +201,30 @@
       "writtenOn": "2020-01-06T16:16:27Z",
       "side": 1,
       "message": "out of scope: prefer if guards and switch\n\nobs, err :\u003d ...\nif err !\u003d nil {\n  return ...\n}\nswitch {\ncase obs\u0026Closed !\u003d 0:\n  return nil, ...\ncase obs\u0026Outgoing !\u003d 0:\n  err \u003d sock.Connect(b)\ndefault:\n  panic\n}",
+      "range": {
+        "startLine": 153,
+        "startChar": 86,
+        "endLine": 164,
+        "endChar": 25
+      },
+      "revId": "6bf02e099a6bb380275ea4ac44b655e8a806f36c",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "22ea5046_d134fd67",
+        "filename": "src/net/ipsock_fuchsia.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 164,
+      "author": {
+        "id": 30935
+      },
+      "writtenOn": "2020-01-06T16:49:44Z",
+      "side": 1,
+      "message": "Sure, done.",
+      "parentUuid": "099a8db1_800fd20b",
       "range": {
         "startLine": 153,
         "startChar": 86,
@@ -140,6 +260,30 @@
     },
     {
       "key": {
+        "uuid": "426de78c_246a5830",
+        "filename": "src/syscall/zx/zxsocket/socket.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 205,
+      "author": {
+        "id": 30935
+      },
+      "writtenOn": "2020-01-06T16:49:44Z",
+      "side": 1,
+      "message": "why do you want to distinguish it? Why do I want both things in scope?",
+      "parentUuid": "5ac71cad_2d29eda0",
+      "range": {
+        "startLine": 205,
+        "startChar": 4,
+        "endLine": 205,
+        "endChar": 10
+      },
+      "revId": "6bf02e099a6bb380275ea4ac44b655e8a806f36c",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "7e014d04_a0d99b86",
         "filename": "src/syscall/zx/zxsocket/socket.go",
         "patchSetId": 5
@@ -160,6 +304,30 @@
       "revId": "6bf02e099a6bb380275ea4ac44b655e8a806f36c",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e269d6d3_00e8fb99",
+        "filename": "src/syscall/zx/zxsocket/socket.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 209,
+      "author": {
+        "id": 30935
+      },
+      "writtenOn": "2020-01-06T16:49:44Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "7e014d04_a0d99b86",
+      "range": {
+        "startLine": 206,
+        "startChar": 9,
+        "endLine": 209,
+        "endChar": 3
+      },
+      "revId": "6bf02e099a6bb380275ea4ac44b655e8a806f36c",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
     },
     {
       "key": {
@@ -186,6 +354,30 @@
     },
     {
       "key": {
+        "uuid": "0a4d7464_79458989",
+        "filename": "src/syscall/zx/zxsocket/socket.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 379,
+      "author": {
+        "id": 30935
+      },
+      "writtenOn": "2020-01-06T16:49:44Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "57012444_28104c72",
+      "range": {
+        "startLine": 379,
+        "startChar": 21,
+        "endLine": 379,
+        "endChar": 28
+      },
+      "revId": "6bf02e099a6bb380275ea4ac44b655e8a806f36c",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "0594831d_db916f38",
         "filename": "src/syscall/zx/zxsocket/socket.go",
         "patchSetId": 5
@@ -206,6 +398,30 @@
       "revId": "6bf02e099a6bb380275ea4ac44b655e8a806f36c",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "279b77d0_f4b54bb6",
+        "filename": "src/syscall/zx/zxsocket/socket.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 428,
+      "author": {
+        "id": 30935
+      },
+      "writtenOn": "2020-01-06T16:49:44Z",
+      "side": 1,
+      "message": "Yeah. Done.",
+      "parentUuid": "0594831d_db916f38",
+      "range": {
+        "startLine": 423,
+        "startChar": 1,
+        "endLine": 428,
+        "endChar": 2
+      },
+      "revId": "6bf02e099a6bb380275ea4ac44b655e8a806f36c",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
     }
   ]
 }
