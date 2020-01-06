@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "fede3e19_27d8cb6a",
+        "filename": "src/internal/poll/fd_fuchsia.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 233,
+      "author": {
+        "id": 30935
+      },
+      "writtenOn": "2020-01-06T18:04:55Z",
+      "side": 1,
+      "message": "How would you avoid the panic? The point is to assert that an unreachable condition is never reached.",
+      "parentUuid": "3d658fb5_11c2b739",
+      "range": {
+        "startLine": 233,
+        "startChar": 3,
+        "endLine": 233,
+        "endChar": 11
+      },
+      "revId": "7e376054071845fcce4567155dcdc1164b09b6ec",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "65e723d5_776ab1c8",
         "filename": "src/net/fd_fuchsia.go",
         "patchSetId": 6
@@ -48,6 +72,30 @@
     },
     {
       "key": {
+        "uuid": "0a485538_1927e97d",
+        "filename": "src/net/fd_fuchsia.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 67,
+      "author": {
+        "id": 30935
+      },
+      "writtenOn": "2020-01-06T18:04:55Z",
+      "side": 1,
+      "message": "The man page is documenting the function from libc, which has only its name in common with this function.\n\nThis is never called on anything other than a datagram socket in the Go runtime (just take my word for it, it\u0027s not something I can prove without rewriting the fuchsia port of the runtime).",
+      "parentUuid": "65e723d5_776ab1c8",
+      "range": {
+        "startLine": 67,
+        "startChar": 41,
+        "endLine": 67,
+        "endChar": 68
+      },
+      "revId": "7e376054071845fcce4567155dcdc1164b09b6ec",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "e114229f_14ed774b",
         "filename": "src/net/ipsock_fuchsia.go",
         "patchSetId": 6
@@ -68,6 +116,30 @@
       "revId": "7e376054071845fcce4567155dcdc1164b09b6ec",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "861af8b4_b74cf735",
+        "filename": "src/net/ipsock_fuchsia.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 149,
+      "author": {
+        "id": 30935
+      },
+      "writtenOn": "2020-01-06T18:04:55Z",
+      "side": 1,
+      "message": "No, because I\u0027d have to do that slice both here and below.",
+      "parentUuid": "e114229f_14ed774b",
+      "range": {
+        "startLine": 148,
+        "startChar": 3,
+        "endLine": 149,
+        "endChar": 27
+      },
+      "revId": "7e376054071845fcce4567155dcdc1164b09b6ec",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
     }
   ]
 }
