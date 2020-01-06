@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "3d658fb5_11c2b739",
+        "filename": "src/internal/poll/fd_fuchsia.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 233,
+      "author": {
+        "id": 31362
+      },
+      "writtenOn": "2020-01-06T17:35:07Z",
+      "side": 1,
+      "message": "If we invert the logic and make this a break, can we remove the panic?  Which is nicer?",
+      "range": {
+        "startLine": 233,
+        "startChar": 3,
+        "endLine": 233,
+        "endChar": 11
+      },
+      "revId": "7e376054071845fcce4567155dcdc1164b09b6ec",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "65e723d5_776ab1c8",
+        "filename": "src/net/fd_fuchsia.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 67,
+      "author": {
+        "id": 31362
+      },
+      "writtenOn": "2020-01-06T17:35:07Z",
+      "side": 1,
+      "message": "How do we know that this is a valid cast?  recvmsg can be called on any kind of socket, right?\n\nFrom `man recvmsg`\n\nThe  recv(), recvfrom(), and recvmsg() calls are used to receive messages from a socket.  They may be used to receive data on both connectionless and connection-oriented sockets",
+      "range": {
+        "startLine": 67,
+        "startChar": 41,
+        "endLine": 67,
+        "endChar": 68
+      },
+      "revId": "7e376054071845fcce4567155dcdc1164b09b6ec",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e114229f_14ed774b",
+        "filename": "src/net/ipsock_fuchsia.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 149,
+      "author": {
+        "id": 31362
+      },
+      "writtenOn": "2020-01-06T17:35:07Z",
+      "side": 1,
+      "message": "Could you just put `b[:addrlen]` in the call to Connect?  That\u0027s the change that you made above in the call to Bind.\n\nChange both or neither.",
+      "range": {
+        "startLine": 148,
+        "startChar": 3,
+        "endLine": 149,
+        "endChar": 27
+      },
+      "revId": "7e376054071845fcce4567155dcdc1164b09b6ec",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    }
+  ]
+}
