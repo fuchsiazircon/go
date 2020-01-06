@@ -22,6 +22,30 @@
       "revId": "a4dbd04eb34e50b76b4fc49ebf3d7215f31f1108",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c427c011_76d7ecd7",
+        "filename": "src/syscall/zx/fidl/context.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 72,
+      "author": {
+        "id": 44071
+      },
+      "writtenOn": "2020-01-06T18:06:49Z",
+      "side": 1,
+      "message": "You\u0027re right that this deviation from context.Context means that going back requires more changes than a straight rename. Having done it the other way (where I\u0027ve stored the MarshalerContext and BindingKey in the key-value map of context.Context), I don\u0027t think this is too difficult to change later and as Pascal argued, this is certainly nicer in the meantime.",
+      "parentUuid": "a9211828_89c85166",
+      "range": {
+        "startLine": 70,
+        "startChar": 1,
+        "endLine": 72,
+        "endChar": 1
+      },
+      "revId": "a4dbd04eb34e50b76b4fc49ebf3d7215f31f1108",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
     }
   ]
 }
