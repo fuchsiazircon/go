@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "046d8d34_af09b07a",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 7
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 30935
+      },
+      "writtenOn": "2020-01-06T22:06:48Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "0e0e987b_7c61900e",
+      "range": {
+        "startLine": 7,
+        "startChar": 0,
+        "endLine": 7,
+        "endChar": 55
+      },
+      "revId": "75359eb50715343483345216f0eff1b4d66b6c12",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "64a15dfe_a0e4c2f3",
         "filename": "src/syscall/zx/zxsocket/socket.go",
         "patchSetId": 7
@@ -45,6 +69,30 @@
       "revId": "75359eb50715343483345216f0eff1b4d66b6c12",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5b592c46_bbb1ad73",
+        "filename": "src/syscall/zx/zxsocket/socket.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 226,
+      "author": {
+        "id": 30935
+      },
+      "writtenOn": "2020-01-06T22:06:48Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "64a15dfe_a0e4c2f3",
+      "range": {
+        "startLine": 226,
+        "startChar": 13,
+        "endLine": 226,
+        "endChar": 21
+      },
+      "revId": "75359eb50715343483345216f0eff1b4d66b6c12",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
     }
   ]
 }
