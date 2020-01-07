@@ -190,6 +190,30 @@
     },
     {
       "key": {
+        "uuid": "f8080010_5368e031",
+        "filename": "src/net/ipsock_fuchsia.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 135,
+      "author": {
+        "id": 30935
+      },
+      "writtenOn": "2020-01-07T00:45:44Z",
+      "side": 1,
+      "message": "this was wrong - like way wrong; we need to call setAddr at the bottom and return the fd.",
+      "parentUuid": "c5d80ffa_9d3dadbb",
+      "range": {
+        "startLine": 133,
+        "startChar": 5,
+        "endLine": 135,
+        "endChar": 6
+      },
+      "revId": "6bf02e099a6bb380275ea4ac44b655e8a806f36c",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "099a8db1_800fd20b",
         "filename": "src/net/ipsock_fuchsia.go",
         "patchSetId": 5
