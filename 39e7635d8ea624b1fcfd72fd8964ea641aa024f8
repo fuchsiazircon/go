@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "02a119db_bb184746",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 8,
+      "author": {
+        "id": 7766
+      },
+      "writtenOn": "2020-01-07T22:37:49Z",
+      "side": 1,
+      "message": "Maybe mention third_party/go/regen-syscalls here for future-you, future-me, future-whomever.",
+      "revId": "39e7635d8ea624b1fcfd72fd8964ea641aa024f8",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    }
+  ]
+}
