@@ -46,7 +46,6 @@ var pkgDeps = map[string][]string{
 	"unsafe":                  {},
 	"internal/cpu":            {},
 	"internal/bytealg":        {"unsafe", "internal/cpu"},
-	"internal/fuchsia/abigen": {"fmt", "strings", "unicode/utf8"},
 
 	"L0": {
 		"errors",
