@@ -216,13 +216,22 @@ func (fd *FD) Accept() (zxsocket.Socket, error) {
 	for {
 		newS, err := s.Accept(0)
 		if err != syscall.EAGAIN {
+			if err, ok := err.(*zx.Error); ok {
+				switch err.Status {
+				case zx.ErrPeerClosed, zx.ErrBadHandle:
+					return nil, errClosing(fd.isFile)
+				}
+			}
 			return newS, err
 		}
 		// TODO: non-blocking support, pass this to the poller
 		obs, err := s.Wait(zxsocket.SignalIncoming|zx.SignalSocketPeerClosed, zx.TimensecInfinite)
 		if err != nil {
-			if err, ok := err.(*zx.Error); ok && err.Status == zx.ErrCanceled {
-				return nil, errClosing(fd.isFile)
+			if err, ok := err.(*zx.Error); ok {
+				switch err.Status {
+				case zx.ErrCanceled, zx.ErrBadHandle:
+					return nil, errClosing(fd.isFile)
+				}
 			}
 			return nil, err
 		}
