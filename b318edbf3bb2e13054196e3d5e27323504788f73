@@ -16,6 +16,24 @@
       "revId": "b318edbf3bb2e13054196e3d5e27323504788f73",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "aada8a99_9e4af74e",
+        "filename": "src/syscall/zx/fidl/encoding_new.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 224,
+      "author": {
+        "id": 44750
+      },
+      "writtenOn": "2020-01-09T14:15:31Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "666f61c0_c990a75c",
+      "revId": "b318edbf3bb2e13054196e3d5e27323504788f73",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
     }
   ]
 }
