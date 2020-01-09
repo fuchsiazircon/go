@@ -213,8 +213,10 @@ func (fd *FD) Accept() (zxsocket.Socket, error) {
 	if !ok {
 		return nil, syscall.EBADF
 	}
-	for {
-		newS, err := s.Accept(0)
+	var newS zxsocket.Socket
+	var err error
+	for i := 0; i < 2; i++ {
+		newS, err = s.Accept(0)
 		if err != syscall.EAGAIN {
 			if err, ok := err.(*zx.Error); ok {
 				switch err.Status {
@@ -222,7 +224,7 @@ func (fd *FD) Accept() (zxsocket.Socket, error) {
 					return nil, errClosing(fd.isFile)
 				}
 			}
-			return newS, err
+			break
 		}
 		// TODO: non-blocking support, pass this to the poller
 		obs, err := s.Wait(zxsocket.SignalIncoming|zx.SignalSocketPeerClosed, zx.TimensecInfinite)
@@ -243,6 +245,7 @@ func (fd *FD) Accept() (zxsocket.Socket, error) {
 		}
 		panic("unreachable")
 	}
+	return newS, err
 }
 
 // Seek wraps syscall.Seek.
