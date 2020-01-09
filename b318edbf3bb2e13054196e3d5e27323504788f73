@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "666f61c0_c990a75c",
+        "filename": "src/syscall/zx/fidl/encoding_new.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 224,
+      "author": {
+        "id": 23851
+      },
+      "writtenOn": "2020-01-09T04:43:58Z",
+      "side": 1,
+      "message": "nit: could reverse the if() conditional here to save one indent level:\n\nif index \u003d\u003d 0 || field.Name \u003d\u003d \"I_unknownData\" {\n  hashedOrdinals \u003d append(hashedOrdinals, uint64(ordinal))\n  explicitOrdinals \u003d append(explicitOrdinals, uint64(ordinal)\n  break;\n}\n\n\u003crest of code\u003e",
+      "revId": "b318edbf3bb2e13054196e3d5e27323504788f73",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    }
+  ]
+}
