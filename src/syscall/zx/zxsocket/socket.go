@@ -356,7 +356,7 @@ func (s *DatagramSocket) Handles() []zx.Handle {
 
 // Read implements fdio.FDIO.
 func (s *DatagramSocket) Read(data []byte) (int, error) {
-	b, _, err := s.recvMsg(0, uint32(len(data)))
+	_, b, err := s.recvMsg(0, uint32(len(data)))
 	return copy(data, b), err
 }
 

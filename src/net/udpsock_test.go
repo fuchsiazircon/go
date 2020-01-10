@@ -15,10 +15,6 @@ import (
 )
 
 func BenchmarkUDP6LinkLocalUnicast(b *testing.B) {
-	if runtime.GOOS == "fuchsia" {
-		b.Skip("Fuchsia doesn't implement UDP")
-	}
-
 	testHookUninstaller.Do(uninstallTestHooks)
 
 	if !supportsIPv6() {
@@ -92,9 +88,8 @@ var resolveUDPAddrTests = []resolveUDPAddrTest{
 }
 
 func TestResolveUDPAddr(t *testing.T) {
-	// TODO(TC-149): disabled without further triage. Needs work.
 	if runtime.GOOS == "fuchsia" {
-		t.Skip("network test disabled for GOOS=fuchsia")
+		t.Skip("TODO(26919): not implemented; see port_fuchsia.go")
 	}
 	origTestHookLookupIP := testHookLookupIP
 	defer func() { testHookLookupIP = origTestHookLookupIP }()
@@ -116,10 +111,6 @@ func TestResolveUDPAddr(t *testing.T) {
 }
 
 func TestWriteToUDP(t *testing.T) {
-	// TODO(TC-149): disabled without further triage. Needs work.
-	if runtime.GOOS == "fuchsia" {
-		t.Skip("network test disabled for GOOS=fuchsia")
-	}
 	switch runtime.GOOS {
 	case "plan9":
 		t.Skipf("not supported on %s", runtime.GOOS)
@@ -136,10 +127,6 @@ func TestWriteToUDP(t *testing.T) {
 }
 
 func testWriteToConn(t *testing.T, raddr string) {
-	if runtime.GOOS == "fuchsia" {
-		t.Skip("Fuchsia doesn't implement UDP")
-	}
-
 	c, err := Dial("udp", raddr)
 	if err != nil {
 		t.Fatal(err)
@@ -189,10 +176,6 @@ func testWriteToConn(t *testing.T, raddr string) {
 }
 
 func testWriteToPacketConn(t *testing.T, raddr string) {
-	if runtime.GOOS == "fuchsia" {
-		t.Skip("Fuchsia doesn't implement UDP")
-	}
-
 	c, err := ListenPacket("udp", "127.0.0.1:0")
 	if err != nil {
 		t.Fatal(err)
@@ -261,10 +244,6 @@ func TestUDPConnLocalName(t *testing.T) {
 }
 
 func TestUDPConnLocalAndRemoteNames(t *testing.T) {
-	// TODO(TC-149): disabled without further triage. Needs work.
-	if runtime.GOOS == "fuchsia" {
-		t.Skip("network test disabled for GOOS=fuchsia")
-	}
 	for _, laddr := range []string{"", "127.0.0.1:0"} {
 		c1, err := ListenPacket("udp", "127.0.0.1:0")
 		if err != nil {
@@ -358,10 +337,6 @@ func TestIPv6LinkLocalUnicastUDP(t *testing.T) {
 }
 
 func TestUDPZeroBytePayload(t *testing.T) {
-	// TODO(TC-149): disabled without further triage. Needs work.
-	if runtime.GOOS == "fuchsia" {
-		t.Skip("network test disabled for GOOS=fuchsia")
-	}
 	switch runtime.GOOS {
 	case "nacl", "plan9":
 		t.Skipf("not supported on %s", runtime.GOOS)
@@ -400,10 +375,6 @@ func TestUDPZeroBytePayload(t *testing.T) {
 }
 
 func TestUDPZeroByteBuffer(t *testing.T) {
-	// TODO(TC-149): disabled without further triage. Needs work.
-	if runtime.GOOS == "fuchsia" {
-		t.Skip("network test disabled for GOOS=fuchsia")
-	}
 	switch runtime.GOOS {
 	case "nacl", "plan9":
 		t.Skipf("not supported on %s", runtime.GOOS)
@@ -442,7 +413,7 @@ func TestUDPZeroByteBuffer(t *testing.T) {
 
 func TestUDPReadSizeError(t *testing.T) {
 	switch runtime.GOOS {
-	case "fuchsia", "nacl", "plan9":
+	case "nacl", "plan9":
 		t.Skipf("not supported on %s", runtime.GOOS)
 	}
 

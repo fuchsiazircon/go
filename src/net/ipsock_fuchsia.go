@@ -6,7 +6,6 @@ package net
 
 import (
 	"context"
-	"errors"
 	"sync"
 	"syscall"
 	"syscall/zx"
@@ -127,7 +126,6 @@ func dialFuchsia(ctx context.Context, net string, laddr, raddr sockaddr) (fd *ne
 			if raddr == nil {
 				switch s := fd.sock.(type) {
 				case *zxsocket.DatagramSocket:
-					return nil, errors.New("net: TODO listen datagram")
 				case *zxsocket.StreamSocket:
 					if err := s.Listen(int16(listenerBacklog())); err != nil {
 						return nil, err

@@ -34,7 +34,8 @@ func (a *UDPAddr) sockaddr(family int) (addr mxnet.Addr, port uint16, zone uint3
 }
 
 func (c *UDPConn) readFrom(b []byte) (n int, addr *UDPAddr, err error) {
-	panic("TODO readFrom")
+	n, _, _, addr, err = c.readMsg(b, nil)
+	return n, addr, err
 }
 
 func (c *UDPConn) readMsg(b, oob []byte) (n, oobn, flags int, addr *UDPAddr, err error) {
@@ -50,11 +51,25 @@ func (c *UDPConn) readMsg(b, oob []byte) (n, oobn, flags int, addr *UDPAddr, err
 }
 
 func (c *UDPConn) writeTo(b []byte, addr *UDPAddr) (int, error) {
-	panic("TODO writeTo")
+	n, _, err := c.writeMsg(b, nil, addr)
+	return n, err
 }
 
 func (c *UDPConn) writeMsg(b, oob []byte, addr *UDPAddr) (n, oobn int, err error) {
+	if c.fd.isConnected && addr != nil {
+		return 0, 0, ErrWriteToConnected
+	}
+	if !c.fd.isConnected && addr == nil {
+		return 0, 0, errMissingAddress
+	}
 	if len(oob) > 0 {
+		return 0, 0, syscall.EFUCHSIA
+	}
+	if addr == nil {
+		n, err = c.fd.Write(b)
+		return n, 0, err
+	}
+	if len(addr.Zone) != 0 {
 		return 0, 0, syscall.EFUCHSIA
 	}
 	n, err = c.fd.sendMsg(b, string(addr.IP), uint16(addr.Port))
@@ -81,10 +96,16 @@ func (sd *sysDialer) dialUDP(ctx context.Context, laddr, raddr *UDPAddr) (*UDPCo
 	return newUDPConn(fd), nil
 }
 
-const udpHeaderSize = 16*3 + 2*2
-
 func (sl *sysListener) listenUDP(ctx context.Context, laddr *UDPAddr) (*UDPConn, error) {
-	panic("TODO listenUDP")
+	var laddrif sockaddr
+	if laddr != nil {
+		laddrif = laddr
+	}
+	fd, err := dialFuchsia(ctx, sl.network, laddrif, nil)
+	if err != nil {
+		return nil, err
+	}
+	return newUDPConn(fd), nil
 }
 
 func (sl *sysListener) listenMulticastUDP(ctx context.Context, ifi *Interface, gaddr *UDPAddr) (*UDPConn, error) {
