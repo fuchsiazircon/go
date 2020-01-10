@@ -15,7 +15,7 @@ import (
 )
 
 type BaseSocketBindResponse struct {
-	_ struct{} `fidl:"s,1,1" fidl_size_v1:"1" fidl_alignment_v1:"1" fidl_size_v1_no_ee:"1" fidl_alignment_v1_no_ee:"1"`
+	_ struct{} `fidl:"s" fidl_size_v1:"1" fidl_alignment_v1:"1"`
 }
 
 var _mBaseSocketBindResponse = _bindings.CreateLazyMarshaler(BaseSocketBindResponse{})
@@ -25,7 +25,7 @@ func (msg *BaseSocketBindResponse) Marshaler() _bindings.Marshaler {
 }
 
 type BaseSocketConnectResponse struct {
-	_ struct{} `fidl:"s,1,1" fidl_size_v1:"1" fidl_alignment_v1:"1" fidl_size_v1_no_ee:"1" fidl_alignment_v1_no_ee:"1"`
+	_ struct{} `fidl:"s" fidl_size_v1:"1" fidl_alignment_v1:"1"`
 }
 
 var _mBaseSocketConnectResponse = _bindings.CreateLazyMarshaler(BaseSocketConnectResponse{})
@@ -35,8 +35,8 @@ func (msg *BaseSocketConnectResponse) Marshaler() _bindings.Marshaler {
 }
 
 type BaseSocketGetSockNameResponse struct {
-	_    struct{} `fidl:"s,16,8" fidl_size_v1:"16" fidl_alignment_v1:"8" fidl_size_v1_no_ee:"16" fidl_alignment_v1_no_ee:"8"`
-	Addr []uint8  `fidl:"0,128" fidl_offset_v1:"0" fidl_offset_v1_no_ee:"0"`
+	_    struct{} `fidl:"s" fidl_size_v1:"16" fidl_alignment_v1:"8"`
+	Addr []uint8  `fidl:"0,128" fidl_offset_v1:"0"`
 }
 
 var _mBaseSocketGetSockNameResponse = _bindings.CreateLazyMarshaler(BaseSocketGetSockNameResponse{})
@@ -46,8 +46,8 @@ func (msg *BaseSocketGetSockNameResponse) Marshaler() _bindings.Marshaler {
 }
 
 type BaseSocketGetPeerNameResponse struct {
-	_    struct{} `fidl:"s,16,8" fidl_size_v1:"16" fidl_alignment_v1:"8" fidl_size_v1_no_ee:"16" fidl_alignment_v1_no_ee:"8"`
-	Addr []uint8  `fidl:"0,128" fidl_offset_v1:"0" fidl_offset_v1_no_ee:"0"`
+	_    struct{} `fidl:"s" fidl_size_v1:"16" fidl_alignment_v1:"8"`
+	Addr []uint8  `fidl:"0,128" fidl_offset_v1:"0"`
 }
 
 var _mBaseSocketGetPeerNameResponse = _bindings.CreateLazyMarshaler(BaseSocketGetPeerNameResponse{})
@@ -57,7 +57,7 @@ func (msg *BaseSocketGetPeerNameResponse) Marshaler() _bindings.Marshaler {
 }
 
 type BaseSocketSetSockOptResponse struct {
-	_ struct{} `fidl:"s,1,1" fidl_size_v1:"1" fidl_alignment_v1:"1" fidl_size_v1_no_ee:"1" fidl_alignment_v1_no_ee:"1"`
+	_ struct{} `fidl:"s" fidl_size_v1:"1" fidl_alignment_v1:"1"`
 }
 
 var _mBaseSocketSetSockOptResponse = _bindings.CreateLazyMarshaler(BaseSocketSetSockOptResponse{})
@@ -67,8 +67,8 @@ func (msg *BaseSocketSetSockOptResponse) Marshaler() _bindings.Marshaler {
 }
 
 type BaseSocketGetSockOptResponse struct {
-	_      struct{} `fidl:"s,16,8" fidl_size_v1:"16" fidl_alignment_v1:"8" fidl_size_v1_no_ee:"16" fidl_alignment_v1_no_ee:"8"`
-	Optval []uint8  `fidl:"0,900" fidl_offset_v1:"0" fidl_offset_v1_no_ee:"0"`
+	_      struct{} `fidl:"s" fidl_size_v1:"16" fidl_alignment_v1:"8"`
+	Optval []uint8  `fidl:"0,900" fidl_offset_v1:"0"`
 }
 
 var _mBaseSocketGetSockOptResponse = _bindings.CreateLazyMarshaler(BaseSocketGetSockOptResponse{})
@@ -78,7 +78,7 @@ func (msg *BaseSocketGetSockOptResponse) Marshaler() _bindings.Marshaler {
 }
 
 type DatagramSocketShutdownResponse struct {
-	_ struct{} `fidl:"s,1,1" fidl_size_v1:"1" fidl_alignment_v1:"1" fidl_size_v1_no_ee:"1" fidl_alignment_v1_no_ee:"1"`
+	_ struct{} `fidl:"s" fidl_size_v1:"1" fidl_alignment_v1:"1"`
 }
 
 var _mDatagramSocketShutdownResponse = _bindings.CreateLazyMarshaler(DatagramSocketShutdownResponse{})
@@ -88,11 +88,11 @@ func (msg *DatagramSocketShutdownResponse) Marshaler() _bindings.Marshaler {
 }
 
 type DatagramSocketRecvMsgResponse struct {
-	_         struct{} `fidl:"s,56,8" fidl_size_v1:"56" fidl_alignment_v1:"8" fidl_size_v1_no_ee:"56" fidl_alignment_v1_no_ee:"8"`
-	Addr      []uint8  `fidl:"0,128" fidl_offset_v1:"0" fidl_offset_v1_no_ee:"0"`
-	Data      []uint8  `fidl:"16," fidl_offset_v1:"16" fidl_offset_v1_no_ee:"16"`
-	Control   []uint8  `fidl:"32," fidl_offset_v1:"32" fidl_offset_v1_no_ee:"32"`
-	Truncated uint32   `fidl:"48" fidl_offset_v1:"48" fidl_offset_v1_no_ee:"48"`
+	_         struct{} `fidl:"s" fidl_size_v1:"56" fidl_alignment_v1:"8"`
+	Addr      []uint8  `fidl:"0,128" fidl_offset_v1:"0"`
+	Data      []uint8  `fidl:"16," fidl_offset_v1:"16"`
+	Control   []uint8  `fidl:"32," fidl_offset_v1:"32"`
+	Truncated uint32   `fidl:"48" fidl_offset_v1:"48"`
 }
 
 var _mDatagramSocketRecvMsgResponse = _bindings.CreateLazyMarshaler(DatagramSocketRecvMsgResponse{})
@@ -102,8 +102,8 @@ func (msg *DatagramSocketRecvMsgResponse) Marshaler() _bindings.Marshaler {
 }
 
 type DatagramSocketSendMsgResponse struct {
-	_   struct{} `fidl:"s,8,8" fidl_size_v1:"8" fidl_alignment_v1:"8" fidl_size_v1_no_ee:"8" fidl_alignment_v1_no_ee:"8"`
-	Len int64    `fidl:"0" fidl_offset_v1:"0" fidl_offset_v1_no_ee:"0"`
+	_   struct{} `fidl:"s" fidl_size_v1:"8" fidl_alignment_v1:"8"`
+	Len int64    `fidl:"0" fidl_offset_v1:"0"`
 }
 
 var _mDatagramSocketSendMsgResponse = _bindings.CreateLazyMarshaler(DatagramSocketSendMsgResponse{})
@@ -113,7 +113,7 @@ func (msg *DatagramSocketSendMsgResponse) Marshaler() _bindings.Marshaler {
 }
 
 type StreamSocketListenResponse struct {
-	_ struct{} `fidl:"s,1,1" fidl_size_v1:"1" fidl_alignment_v1:"1" fidl_size_v1_no_ee:"1" fidl_alignment_v1_no_ee:"1"`
+	_ struct{} `fidl:"s" fidl_size_v1:"1" fidl_alignment_v1:"1"`
 }
 
 var _mStreamSocketListenResponse = _bindings.CreateLazyMarshaler(StreamSocketListenResponse{})
@@ -123,8 +123,8 @@ func (msg *StreamSocketListenResponse) Marshaler() _bindings.Marshaler {
 }
 
 type StreamSocketAcceptResponse struct {
-	_ struct{}              `fidl:"s,4,4" fidl_size_v1:"4" fidl_alignment_v1:"4" fidl_size_v1_no_ee:"4" fidl_alignment_v1_no_ee:"4"`
-	S StreamSocketInterface `fidl:"0" fidl_offset_v1:"0" fidl_offset_v1_no_ee:"0"`
+	_ struct{}              `fidl:"s" fidl_size_v1:"4" fidl_alignment_v1:"4"`
+	S StreamSocketInterface `fidl:"0" fidl_offset_v1:"0"`
 }
 
 var _mStreamSocketAcceptResponse = _bindings.CreateLazyMarshaler(StreamSocketAcceptResponse{})
@@ -134,8 +134,8 @@ func (msg *StreamSocketAcceptResponse) Marshaler() _bindings.Marshaler {
 }
 
 type ProviderSocket2Response struct {
-	_ struct{}            `fidl:"s,4,4" fidl_size_v1:"4" fidl_alignment_v1:"4" fidl_size_v1_no_ee:"4" fidl_alignment_v1_no_ee:"4"`
-	S BaseSocketInterface `fidl:"0" fidl_offset_v1:"0" fidl_offset_v1_no_ee:"0"`
+	_ struct{}            `fidl:"s" fidl_size_v1:"4" fidl_alignment_v1:"4"`
+	S BaseSocketInterface `fidl:"0" fidl_offset_v1:"0"`
 }
 
 var _mProviderSocket2Response = _bindings.CreateLazyMarshaler(ProviderSocket2Response{})
@@ -152,7 +152,7 @@ const (
 )
 
 type BaseSocketBindResult struct {
-	I_baseSocketBindResultTag `fidl:"x!,24,8" fidl_size_v1:"24" fidl_alignment_v1:"8" fidl_size_v1_no_ee:"24" fidl_alignment_v1_no_ee:"8"`
+	I_baseSocketBindResultTag `fidl:"x!" fidl_size_v1:"24" fidl_alignment_v1:"8"`
 	Response                  BaseSocketBindResponse `fidl:"1" fidl_hashed_ord:"1" fidl_explicit_ord:"1"`
 	Err                       int32                  `fidl:"2" fidl_hashed_ord:"2" fidl_explicit_ord:"2"`
 }
@@ -195,7 +195,7 @@ const (
 )
 
 type BaseSocketConnectResult struct {
-	I_baseSocketConnectResultTag `fidl:"x!,24,8" fidl_size_v1:"24" fidl_alignment_v1:"8" fidl_size_v1_no_ee:"24" fidl_alignment_v1_no_ee:"8"`
+	I_baseSocketConnectResultTag `fidl:"x!" fidl_size_v1:"24" fidl_alignment_v1:"8"`
 	Response                     BaseSocketConnectResponse `fidl:"1" fidl_hashed_ord:"1" fidl_explicit_ord:"1"`
 	Err                          int32                     `fidl:"2" fidl_hashed_ord:"2" fidl_explicit_ord:"2"`
 }
@@ -238,7 +238,7 @@ const (
 )
 
 type BaseSocketGetSockNameResult struct {
-	I_baseSocketGetSockNameResultTag `fidl:"x!,24,8" fidl_size_v1:"24" fidl_alignment_v1:"8" fidl_size_v1_no_ee:"24" fidl_alignment_v1_no_ee:"8"`
+	I_baseSocketGetSockNameResultTag `fidl:"x!" fidl_size_v1:"24" fidl_alignment_v1:"8"`
 	Response                         BaseSocketGetSockNameResponse `fidl:"1" fidl_hashed_ord:"1" fidl_explicit_ord:"1"`
 	Err                              int32                         `fidl:"2" fidl_hashed_ord:"2" fidl_explicit_ord:"2"`
 }
@@ -281,7 +281,7 @@ const (
 )
 
 type BaseSocketGetPeerNameResult struct {
-	I_baseSocketGetPeerNameResultTag `fidl:"x!,24,8" fidl_size_v1:"24" fidl_alignment_v1:"8" fidl_size_v1_no_ee:"24" fidl_alignment_v1_no_ee:"8"`
+	I_baseSocketGetPeerNameResultTag `fidl:"x!" fidl_size_v1:"24" fidl_alignment_v1:"8"`
 	Response                         BaseSocketGetPeerNameResponse `fidl:"1" fidl_hashed_ord:"1" fidl_explicit_ord:"1"`
 	Err                              int32                         `fidl:"2" fidl_hashed_ord:"2" fidl_explicit_ord:"2"`
 }
@@ -324,7 +324,7 @@ const (
 )
 
 type BaseSocketSetSockOptResult struct {
-	I_baseSocketSetSockOptResultTag `fidl:"x!,24,8" fidl_size_v1:"24" fidl_alignment_v1:"8" fidl_size_v1_no_ee:"24" fidl_alignment_v1_no_ee:"8"`
+	I_baseSocketSetSockOptResultTag `fidl:"x!" fidl_size_v1:"24" fidl_alignment_v1:"8"`
 	Response                        BaseSocketSetSockOptResponse `fidl:"1" fidl_hashed_ord:"1" fidl_explicit_ord:"1"`
 	Err                             int32                        `fidl:"2" fidl_hashed_ord:"2" fidl_explicit_ord:"2"`
 }
@@ -367,7 +367,7 @@ const (
 )
 
 type BaseSocketGetSockOptResult struct {
-	I_baseSocketGetSockOptResultTag `fidl:"x!,24,8" fidl_size_v1:"24" fidl_alignment_v1:"8" fidl_size_v1_no_ee:"24" fidl_alignment_v1_no_ee:"8"`
+	I_baseSocketGetSockOptResultTag `fidl:"x!" fidl_size_v1:"24" fidl_alignment_v1:"8"`
 	Response                        BaseSocketGetSockOptResponse `fidl:"1" fidl_hashed_ord:"1" fidl_explicit_ord:"1"`
 	Err                             int32                        `fidl:"2" fidl_hashed_ord:"2" fidl_explicit_ord:"2"`
 }
@@ -410,7 +410,7 @@ const (
 )
 
 type DatagramSocketShutdownResult struct {
-	I_datagramSocketShutdownResultTag `fidl:"x!,24,8" fidl_size_v1:"24" fidl_alignment_v1:"8" fidl_size_v1_no_ee:"24" fidl_alignment_v1_no_ee:"8"`
+	I_datagramSocketShutdownResultTag `fidl:"x!" fidl_size_v1:"24" fidl_alignment_v1:"8"`
 	Response                          DatagramSocketShutdownResponse `fidl:"1" fidl_hashed_ord:"1" fidl_explicit_ord:"1"`
 	Err                               int32                          `fidl:"2" fidl_hashed_ord:"2" fidl_explicit_ord:"2"`
 }
@@ -453,7 +453,7 @@ const (
 )
 
 type DatagramSocketRecvMsgResult struct {
-	I_datagramSocketRecvMsgResultTag `fidl:"x!,24,8" fidl_size_v1:"24" fidl_alignment_v1:"8" fidl_size_v1_no_ee:"24" fidl_alignment_v1_no_ee:"8"`
+	I_datagramSocketRecvMsgResultTag `fidl:"x!" fidl_size_v1:"24" fidl_alignment_v1:"8"`
 	Response                         DatagramSocketRecvMsgResponse `fidl:"1" fidl_hashed_ord:"1" fidl_explicit_ord:"1"`
 	Err                              int32                         `fidl:"2" fidl_hashed_ord:"2" fidl_explicit_ord:"2"`
 }
@@ -496,7 +496,7 @@ const (
 )
 
 type DatagramSocketSendMsgResult struct {
-	I_datagramSocketSendMsgResultTag `fidl:"x!,24,8" fidl_size_v1:"24" fidl_alignment_v1:"8" fidl_size_v1_no_ee:"24" fidl_alignment_v1_no_ee:"8"`
+	I_datagramSocketSendMsgResultTag `fidl:"x!" fidl_size_v1:"24" fidl_alignment_v1:"8"`
 	Response                         DatagramSocketSendMsgResponse `fidl:"1" fidl_hashed_ord:"1" fidl_explicit_ord:"1"`
 	Err                              int32                         `fidl:"2" fidl_hashed_ord:"2" fidl_explicit_ord:"2"`
 }
@@ -539,7 +539,7 @@ const (
 )
 
 type StreamSocketListenResult struct {
-	I_streamSocketListenResultTag `fidl:"x!,24,8" fidl_size_v1:"24" fidl_alignment_v1:"8" fidl_size_v1_no_ee:"24" fidl_alignment_v1_no_ee:"8"`
+	I_streamSocketListenResultTag `fidl:"x!" fidl_size_v1:"24" fidl_alignment_v1:"8"`
 	Response                      StreamSocketListenResponse `fidl:"1" fidl_hashed_ord:"1" fidl_explicit_ord:"1"`
 	Err                           int32                      `fidl:"2" fidl_hashed_ord:"2" fidl_explicit_ord:"2"`
 }
@@ -582,7 +582,7 @@ const (
 )
 
 type StreamSocketAcceptResult struct {
-	I_streamSocketAcceptResultTag `fidl:"x!,24,8" fidl_size_v1:"24" fidl_alignment_v1:"8" fidl_size_v1_no_ee:"24" fidl_alignment_v1_no_ee:"8"`
+	I_streamSocketAcceptResultTag `fidl:"x!" fidl_size_v1:"24" fidl_alignment_v1:"8"`
 	Response                      StreamSocketAcceptResponse `fidl:"1" fidl_hashed_ord:"1" fidl_explicit_ord:"1"`
 	Err                           int32                      `fidl:"2" fidl_hashed_ord:"2" fidl_explicit_ord:"2"`
 }
@@ -625,7 +625,7 @@ const (
 )
 
 type ProviderSocket2Result struct {
-	I_providerSocket2ResultTag `fidl:"x!,24,8" fidl_size_v1:"24" fidl_alignment_v1:"8" fidl_size_v1_no_ee:"24" fidl_alignment_v1_no_ee:"8"`
+	I_providerSocket2ResultTag `fidl:"x!" fidl_size_v1:"24" fidl_alignment_v1:"8"`
 	Response                   ProviderSocket2Response `fidl:"1" fidl_hashed_ord:"1" fidl_explicit_ord:"1"`
 	Err                        int32                   `fidl:"2" fidl_hashed_ord:"2" fidl_explicit_ord:"2"`
 }
@@ -698,9 +698,9 @@ const (
 )
 
 type controlCloneRequest struct {
-	_      struct{}                       `fidl:"s,8,0" fidl_size_v1:"8" fidl_alignment_v1:"0" fidl_size_v1_no_ee:"8" fidl_alignment_v1_no_ee:"0"`
-	Flags  uint32                         `fidl:"0" fidl_offset_v1:"0" fidl_offset_v1_no_ee:"0"`
-	Object fuchsiaio.NodeInterfaceRequest `fidl:"4,0" fidl_offset_v1:"4" fidl_offset_v1_no_ee:"4"`
+	_      struct{}                       `fidl:"s" fidl_size_v1:"8" fidl_alignment_v1:"0"`
+	Flags  uint32                         `fidl:"16" fidl_offset_v1:"0"`
+	Object fuchsiaio.NodeInterfaceRequest `fidl:"20,0" fidl_offset_v1:"4"`
 }
 
 var _mcontrolCloneRequest = _bindings.CreateLazyMarshaler(controlCloneRequest{})
@@ -710,8 +710,8 @@ func (msg *controlCloneRequest) Marshaler() _bindings.Marshaler {
 }
 
 type controlCloseResponse struct {
-	_ struct{} `fidl:"s,8,0" fidl_size_v1:"8" fidl_alignment_v1:"0" fidl_size_v1_no_ee:"8" fidl_alignment_v1_no_ee:"0"`
-	S int32    `fidl:"0" fidl_offset_v1:"0" fidl_offset_v1_no_ee:"0"`
+	_ struct{} `fidl:"s" fidl_size_v1:"8" fidl_alignment_v1:"0"`
+	S int32    `fidl:"16" fidl_offset_v1:"0"`
 }
 
 var _mcontrolCloseResponse = _bindings.CreateLazyMarshaler(controlCloseResponse{})
@@ -721,8 +721,8 @@ func (msg *controlCloseResponse) Marshaler() _bindings.Marshaler {
 }
 
 type controlDescribeResponse struct {
-	_    struct{}           `fidl:"s,32,0" fidl_size_v1:"24" fidl_alignment_v1:"0" fidl_size_v1_no_ee:"24" fidl_alignment_v1_no_ee:"0"`
-	Info fuchsiaio.NodeInfo `fidl:"0" fidl_offset_v1:"0" fidl_offset_v1_no_ee:"0"`
+	_    struct{}           `fidl:"s" fidl_size_v1:"24" fidl_alignment_v1:"0"`
+	Info fuchsiaio.NodeInfo `fidl:"16" fidl_offset_v1:"0"`
 }
 
 var _mcontrolDescribeResponse = _bindings.CreateLazyMarshaler(controlDescribeResponse{})
@@ -732,9 +732,9 @@ func (msg *controlDescribeResponse) Marshaler() _bindings.Marshaler {
 }
 
 type controlOnOpenResponse struct {
-	_    struct{}            `fidl:"s,16,0" fidl_size_v1:"32" fidl_alignment_v1:"0" fidl_size_v1_no_ee:"32" fidl_alignment_v1_no_ee:"0"`
-	S    int32               `fidl:"0" fidl_offset_v1:"0" fidl_offset_v1_no_ee:"0"`
-	Info *fuchsiaio.NodeInfo `fidl:"8" fidl_offset_v1:"8" fidl_offset_v1_no_ee:"8"`
+	_    struct{}            `fidl:"s" fidl_size_v1:"32" fidl_alignment_v1:"0"`
+	S    int32               `fidl:"16" fidl_offset_v1:"0"`
+	Info *fuchsiaio.NodeInfo `fidl:"24" fidl_offset_v1:"8"`
 }
 
 var _mcontrolOnOpenResponse = _bindings.CreateLazyMarshaler(controlOnOpenResponse{})
@@ -744,8 +744,8 @@ func (msg *controlOnOpenResponse) Marshaler() _bindings.Marshaler {
 }
 
 type controlSyncResponse struct {
-	_ struct{} `fidl:"s,8,0" fidl_size_v1:"8" fidl_alignment_v1:"0" fidl_size_v1_no_ee:"8" fidl_alignment_v1_no_ee:"0"`
-	S int32    `fidl:"0" fidl_offset_v1:"0" fidl_offset_v1_no_ee:"0"`
+	_ struct{} `fidl:"s" fidl_size_v1:"8" fidl_alignment_v1:"0"`
+	S int32    `fidl:"16" fidl_offset_v1:"0"`
 }
 
 var _mcontrolSyncResponse = _bindings.CreateLazyMarshaler(controlSyncResponse{})
@@ -755,9 +755,9 @@ func (msg *controlSyncResponse) Marshaler() _bindings.Marshaler {
 }
 
 type controlGetAttrResponse struct {
-	_          struct{}                 `fidl:"s,64,0" fidl_size_v1:"64" fidl_alignment_v1:"0" fidl_size_v1_no_ee:"64" fidl_alignment_v1_no_ee:"0"`
-	S          int32                    `fidl:"0" fidl_offset_v1:"0" fidl_offset_v1_no_ee:"0"`
-	Attributes fuchsiaio.NodeAttributes `fidl:"8" fidl_offset_v1:"8" fidl_offset_v1_no_ee:"8"`
+	_          struct{}                 `fidl:"s" fidl_size_v1:"64" fidl_alignment_v1:"0"`
+	S          int32                    `fidl:"16" fidl_offset_v1:"0"`
+	Attributes fuchsiaio.NodeAttributes `fidl:"24" fidl_offset_v1:"8"`
 }
 
 var _mcontrolGetAttrResponse = _bindings.CreateLazyMarshaler(controlGetAttrResponse{})
@@ -767,9 +767,9 @@ func (msg *controlGetAttrResponse) Marshaler() _bindings.Marshaler {
 }
 
 type controlSetAttrRequest struct {
-	_          struct{}                 `fidl:"s,64,0" fidl_size_v1:"64" fidl_alignment_v1:"0" fidl_size_v1_no_ee:"64" fidl_alignment_v1_no_ee:"0"`
-	Flags      uint32                   `fidl:"0" fidl_offset_v1:"0" fidl_offset_v1_no_ee:"0"`
-	Attributes fuchsiaio.NodeAttributes `fidl:"8" fidl_offset_v1:"8" fidl_offset_v1_no_ee:"8"`
+	_          struct{}                 `fidl:"s" fidl_size_v1:"64" fidl_alignment_v1:"0"`
+	Flags      uint32                   `fidl:"16" fidl_offset_v1:"0"`
+	Attributes fuchsiaio.NodeAttributes `fidl:"24" fidl_offset_v1:"8"`
 }
 
 var _mcontrolSetAttrRequest = _bindings.CreateLazyMarshaler(controlSetAttrRequest{})
@@ -779,8 +779,8 @@ func (msg *controlSetAttrRequest) Marshaler() _bindings.Marshaler {
 }
 
 type controlSetAttrResponse struct {
-	_ struct{} `fidl:"s,8,0" fidl_size_v1:"8" fidl_alignment_v1:"0" fidl_size_v1_no_ee:"8" fidl_alignment_v1_no_ee:"0"`
-	S int32    `fidl:"0" fidl_offset_v1:"0" fidl_offset_v1_no_ee:"0"`
+	_ struct{} `fidl:"s" fidl_size_v1:"8" fidl_alignment_v1:"0"`
+	S int32    `fidl:"16" fidl_offset_v1:"0"`
 }
 
 var _mcontrolSetAttrResponse = _bindings.CreateLazyMarshaler(controlSetAttrResponse{})
@@ -790,9 +790,9 @@ func (msg *controlSetAttrResponse) Marshaler() _bindings.Marshaler {
 }
 
 type controlNodeGetFlagsResponse struct {
-	_     struct{} `fidl:"s,8,0" fidl_size_v1:"8" fidl_alignment_v1:"0" fidl_size_v1_no_ee:"8" fidl_alignment_v1_no_ee:"0"`
-	S     int32    `fidl:"0" fidl_offset_v1:"0" fidl_offset_v1_no_ee:"0"`
-	Flags uint32   `fidl:"4" fidl_offset_v1:"4" fidl_offset_v1_no_ee:"4"`
+	_     struct{} `fidl:"s" fidl_size_v1:"8" fidl_alignment_v1:"0"`
+	S     int32    `fidl:"16" fidl_offset_v1:"0"`
+	Flags uint32   `fidl:"20" fidl_offset_v1:"4"`
 }
 
 var _mcontrolNodeGetFlagsResponse = _bindings.CreateLazyMarshaler(controlNodeGetFlagsResponse{})
@@ -802,8 +802,8 @@ func (msg *controlNodeGetFlagsResponse) Marshaler() _bindings.Marshaler {
 }
 
 type controlNodeSetFlagsRequest struct {
-	_     struct{} `fidl:"s,8,0" fidl_size_v1:"8" fidl_alignment_v1:"0" fidl_size_v1_no_ee:"8" fidl_alignment_v1_no_ee:"0"`
-	Flags uint32   `fidl:"0" fidl_offset_v1:"0" fidl_offset_v1_no_ee:"0"`
+	_     struct{} `fidl:"s" fidl_size_v1:"8" fidl_alignment_v1:"0"`
+	Flags uint32   `fidl:"16" fidl_offset_v1:"0"`
 }
 
 var _mcontrolNodeSetFlagsRequest = _bindings.CreateLazyMarshaler(controlNodeSetFlagsRequest{})
@@ -813,8 +813,8 @@ func (msg *controlNodeSetFlagsRequest) Marshaler() _bindings.Marshaler {
 }
 
 type controlNodeSetFlagsResponse struct {
-	_ struct{} `fidl:"s,8,0" fidl_size_v1:"8" fidl_alignment_v1:"0" fidl_size_v1_no_ee:"8" fidl_alignment_v1_no_ee:"0"`
-	S int32    `fidl:"0" fidl_offset_v1:"0" fidl_offset_v1_no_ee:"0"`
+	_ struct{} `fidl:"s" fidl_size_v1:"8" fidl_alignment_v1:"0"`
+	S int32    `fidl:"16" fidl_offset_v1:"0"`
 }
 
 var _mcontrolNodeSetFlagsResponse = _bindings.CreateLazyMarshaler(controlNodeSetFlagsResponse{})
@@ -824,8 +824,8 @@ func (msg *controlNodeSetFlagsResponse) Marshaler() _bindings.Marshaler {
 }
 
 type controlBindRequest struct {
-	_    struct{} `fidl:"s,16,0" fidl_size_v1:"16" fidl_alignment_v1:"0" fidl_size_v1_no_ee:"16" fidl_alignment_v1_no_ee:"0"`
-	Addr []uint8  `fidl:"0,128" fidl_offset_v1:"0" fidl_offset_v1_no_ee:"0"`
+	_    struct{} `fidl:"s" fidl_size_v1:"16" fidl_alignment_v1:"0"`
+	Addr []uint8  `fidl:"16,128" fidl_offset_v1:"0"`
 }
 
 var _mcontrolBindRequest = _bindings.CreateLazyMarshaler(controlBindRequest{})
@@ -835,8 +835,8 @@ func (msg *controlBindRequest) Marshaler() _bindings.Marshaler {
 }
 
 type controlBindResponse struct {
-	_    struct{} `fidl:"s,8,0" fidl_size_v1:"8" fidl_alignment_v1:"0" fidl_size_v1_no_ee:"8" fidl_alignment_v1_no_ee:"0"`
-	Code int16    `fidl:"0" fidl_offset_v1:"0" fidl_offset_v1_no_ee:"0"`
+	_    struct{} `fidl:"s" fidl_size_v1:"8" fidl_alignment_v1:"0"`
+	Code int16    `fidl:"16" fidl_offset_v1:"0"`
 }
 
 var _mcontrolBindResponse = _bindings.CreateLazyMarshaler(controlBindResponse{})
@@ -846,8 +846,8 @@ func (msg *controlBindResponse) Marshaler() _bindings.Marshaler {
 }
 
 type controlConnectRequest struct {
-	_    struct{} `fidl:"s,16,0" fidl_size_v1:"16" fidl_alignment_v1:"0" fidl_size_v1_no_ee:"16" fidl_alignment_v1_no_ee:"0"`
-	Addr []uint8  `fidl:"0,128" fidl_offset_v1:"0" fidl_offset_v1_no_ee:"0"`
+	_    struct{} `fidl:"s" fidl_size_v1:"16" fidl_alignment_v1:"0"`
+	Addr []uint8  `fidl:"16,128" fidl_offset_v1:"0"`
 }
 
 var _mcontrolConnectRequest = _bindings.CreateLazyMarshaler(controlConnectRequest{})
@@ -857,8 +857,8 @@ func (msg *controlConnectRequest) Marshaler() _bindings.Marshaler {
 }
 
 type controlConnectResponse struct {
-	_    struct{} `fidl:"s,8,0" fidl_size_v1:"8" fidl_alignment_v1:"0" fidl_size_v1_no_ee:"8" fidl_alignment_v1_no_ee:"0"`
-	Code int16    `fidl:"0" fidl_offset_v1:"0" fidl_offset_v1_no_ee:"0"`
+	_    struct{} `fidl:"s" fidl_size_v1:"8" fidl_alignment_v1:"0"`
+	Code int16    `fidl:"16" fidl_offset_v1:"0"`
 }
 
 var _mcontrolConnectResponse = _bindings.CreateLazyMarshaler(controlConnectResponse{})
@@ -868,8 +868,8 @@ func (msg *controlConnectResponse) Marshaler() _bindings.Marshaler {
 }
 
 type controlListenRequest struct {
-	_       struct{} `fidl:"s,8,0" fidl_size_v1:"8" fidl_alignment_v1:"0" fidl_size_v1_no_ee:"8" fidl_alignment_v1_no_ee:"0"`
-	Backlog int16    `fidl:"0" fidl_offset_v1:"0" fidl_offset_v1_no_ee:"0"`
+	_       struct{} `fidl:"s" fidl_size_v1:"8" fidl_alignment_v1:"0"`
+	Backlog int16    `fidl:"16" fidl_offset_v1:"0"`
 }
 
 var _mcontrolListenRequest = _bindings.CreateLazyMarshaler(controlListenRequest{})
@@ -879,8 +879,8 @@ func (msg *controlListenRequest) Marshaler() _bindings.Marshaler {
 }
 
 type controlListenResponse struct {
-	_    struct{} `fidl:"s,8,0" fidl_size_v1:"8" fidl_alignment_v1:"0" fidl_size_v1_no_ee:"8" fidl_alignment_v1_no_ee:"0"`
-	Code int16    `fidl:"0" fidl_offset_v1:"0" fidl_offset_v1_no_ee:"0"`
+	_    struct{} `fidl:"s" fidl_size_v1:"8" fidl_alignment_v1:"0"`
+	Code int16    `fidl:"16" fidl_offset_v1:"0"`
 }
 
 var _mcontrolListenResponse = _bindings.CreateLazyMarshaler(controlListenResponse{})
@@ -890,8 +890,8 @@ func (msg *controlListenResponse) Marshaler() _bindings.Marshaler {
 }
 
 type controlAcceptRequest struct {
-	_     struct{} `fidl:"s,8,0" fidl_size_v1:"8" fidl_alignment_v1:"0" fidl_size_v1_no_ee:"8" fidl_alignment_v1_no_ee:"0"`
-	Flags int16    `fidl:"0" fidl_offset_v1:"0" fidl_offset_v1_no_ee:"0"`
+	_     struct{} `fidl:"s" fidl_size_v1:"8" fidl_alignment_v1:"0"`
+	Flags int16    `fidl:"16" fidl_offset_v1:"0"`
 }
 
 var _mcontrolAcceptRequest = _bindings.CreateLazyMarshaler(controlAcceptRequest{})
@@ -901,9 +901,9 @@ func (msg *controlAcceptRequest) Marshaler() _bindings.Marshaler {
 }
 
 type controlAcceptResponse struct {
-	_    struct{}         `fidl:"s,8,0" fidl_size_v1:"8" fidl_alignment_v1:"0" fidl_size_v1_no_ee:"8" fidl_alignment_v1_no_ee:"0"`
-	Code int16            `fidl:"0" fidl_offset_v1:"0" fidl_offset_v1_no_ee:"0"`
-	S    ControlInterface `fidl:"4" fidl_offset_v1:"4" fidl_offset_v1_no_ee:"4"`
+	_    struct{}         `fidl:"s" fidl_size_v1:"8" fidl_alignment_v1:"0"`
+	Code int16            `fidl:"16" fidl_offset_v1:"0"`
+	S    ControlInterface `fidl:"20" fidl_offset_v1:"4"`
 }
 
 var _mcontrolAcceptResponse = _bindings.CreateLazyMarshaler(controlAcceptResponse{})
@@ -913,9 +913,9 @@ func (msg *controlAcceptResponse) Marshaler() _bindings.Marshaler {
 }
 
 type controlGetSockNameResponse struct {
-	_    struct{} `fidl:"s,24,0" fidl_size_v1:"24" fidl_alignment_v1:"0" fidl_size_v1_no_ee:"24" fidl_alignment_v1_no_ee:"0"`
-	Code int16    `fidl:"0" fidl_offset_v1:"0" fidl_offset_v1_no_ee:"0"`
-	Addr []uint8  `fidl:"8,128" fidl_offset_v1:"8" fidl_offset_v1_no_ee:"8"`
+	_    struct{} `fidl:"s" fidl_size_v1:"24" fidl_alignment_v1:"0"`
+	Code int16    `fidl:"16" fidl_offset_v1:"0"`
+	Addr []uint8  `fidl:"24,128" fidl_offset_v1:"8"`
 }
 
 var _mcontrolGetSockNameResponse = _bindings.CreateLazyMarshaler(controlGetSockNameResponse{})
@@ -925,9 +925,9 @@ func (msg *controlGetSockNameResponse) Marshaler() _bindings.Marshaler {
 }
 
 type controlGetPeerNameResponse struct {
-	_    struct{} `fidl:"s,24,0" fidl_size_v1:"24" fidl_alignment_v1:"0" fidl_size_v1_no_ee:"24" fidl_alignment_v1_no_ee:"0"`
-	Code int16    `fidl:"0" fidl_offset_v1:"0" fidl_offset_v1_no_ee:"0"`
-	Addr []uint8  `fidl:"8,128" fidl_offset_v1:"8" fidl_offset_v1_no_ee:"8"`
+	_    struct{} `fidl:"s" fidl_size_v1:"24" fidl_alignment_v1:"0"`
+	Code int16    `fidl:"16" fidl_offset_v1:"0"`
+	Addr []uint8  `fidl:"24,128" fidl_offset_v1:"8"`
 }
 
 var _mcontrolGetPeerNameResponse = _bindings.CreateLazyMarshaler(controlGetPeerNameResponse{})
@@ -937,10 +937,10 @@ func (msg *controlGetPeerNameResponse) Marshaler() _bindings.Marshaler {
 }
 
 type controlSetSockOptRequest struct {
-	_       struct{} `fidl:"s,24,0" fidl_size_v1:"24" fidl_alignment_v1:"0" fidl_size_v1_no_ee:"24" fidl_alignment_v1_no_ee:"0"`
-	Level   int16    `fidl:"0" fidl_offset_v1:"0" fidl_offset_v1_no_ee:"0"`
-	Optname int16    `fidl:"2" fidl_offset_v1:"2" fidl_offset_v1_no_ee:"2"`
-	Optval  []uint8  `fidl:"8,900" fidl_offset_v1:"8" fidl_offset_v1_no_ee:"8"`
+	_       struct{} `fidl:"s" fidl_size_v1:"24" fidl_alignment_v1:"0"`
+	Level   int16    `fidl:"16" fidl_offset_v1:"0"`
+	Optname int16    `fidl:"18" fidl_offset_v1:"2"`
+	Optval  []uint8  `fidl:"24,900" fidl_offset_v1:"8"`
 }
 
 var _mcontrolSetSockOptRequest = _bindings.CreateLazyMarshaler(controlSetSockOptRequest{})
@@ -950,8 +950,8 @@ func (msg *controlSetSockOptRequest) Marshaler() _bindings.Marshaler {
 }
 
 type controlSetSockOptResponse struct {
-	_    struct{} `fidl:"s,8,0" fidl_size_v1:"8" fidl_alignment_v1:"0" fidl_size_v1_no_ee:"8" fidl_alignment_v1_no_ee:"0"`
-	Code int16    `fidl:"0" fidl_offset_v1:"0" fidl_offset_v1_no_ee:"0"`
+	_    struct{} `fidl:"s" fidl_size_v1:"8" fidl_alignment_v1:"0"`
+	Code int16    `fidl:"16" fidl_offset_v1:"0"`
 }
 
 var _mcontrolSetSockOptResponse = _bindings.CreateLazyMarshaler(controlSetSockOptResponse{})
@@ -961,9 +961,9 @@ func (msg *controlSetSockOptResponse) Marshaler() _bindings.Marshaler {
 }
 
 type controlGetSockOptRequest struct {
-	_       struct{} `fidl:"s,8,0" fidl_size_v1:"8" fidl_alignment_v1:"0" fidl_size_v1_no_ee:"8" fidl_alignment_v1_no_ee:"0"`
-	Level   int16    `fidl:"0" fidl_offset_v1:"0" fidl_offset_v1_no_ee:"0"`
-	Optname int16    `fidl:"2" fidl_offset_v1:"2" fidl_offset_v1_no_ee:"2"`
+	_       struct{} `fidl:"s" fidl_size_v1:"8" fidl_alignment_v1:"0"`
+	Level   int16    `fidl:"16" fidl_offset_v1:"0"`
+	Optname int16    `fidl:"18" fidl_offset_v1:"2"`
 }
 
 var _mcontrolGetSockOptRequest = _bindings.CreateLazyMarshaler(controlGetSockOptRequest{})
@@ -973,9 +973,9 @@ func (msg *controlGetSockOptRequest) Marshaler() _bindings.Marshaler {
 }
 
 type controlGetSockOptResponse struct {
-	_      struct{} `fidl:"s,24,0" fidl_size_v1:"24" fidl_alignment_v1:"0" fidl_size_v1_no_ee:"24" fidl_alignment_v1_no_ee:"0"`
-	Code   int16    `fidl:"0" fidl_offset_v1:"0" fidl_offset_v1_no_ee:"0"`
-	Optval []uint8  `fidl:"8,900" fidl_offset_v1:"8" fidl_offset_v1_no_ee:"8"`
+	_      struct{} `fidl:"s" fidl_size_v1:"24" fidl_alignment_v1:"0"`
+	Code   int16    `fidl:"16" fidl_offset_v1:"0"`
+	Optval []uint8  `fidl:"24,900" fidl_offset_v1:"8"`
 }
 
 var _mcontrolGetSockOptResponse = _bindings.CreateLazyMarshaler(controlGetSockOptResponse{})
@@ -1196,6 +1196,104 @@ func (p *ControlInterface) GetSockOpt(level int16, optname int16) (int16, []uint
 // *Warning:* This protocol is not yet ready for direct use by clients. Instead, clients should
 // use the BSD sockets API to interact with sockets. We plan to change this protocol substantially
 // and clients that couple directly to this protocol will make those changes more difficult.
+type ControlWithCtx interface {
+	// Create another connection to the same remote object.
+	//
+	// `flags` may be any of:
+	//
+	// - `OPEN_RIGHT_*`
+	// - `OPEN_FLAG_APPEND`
+	// - `OPEN_FLAG_NO_REMOTE`
+	// - `OPEN_FLAG_DESCRIBE`
+	// - `CLONE_FLAG_SAME_RIGHTS`
+	//
+	// All other flags are ignored.
+	//
+	// The `OPEN_RIGHT_*` bits in `flags` request corresponding rights over the resulting
+	// cloned object.
+	// The cloned object must have rights less than or equal to the original object.
+	// Alternatively, pass `CLONE_FLAG_SAME_RIGHTS` to inherit the rights on the source connection.
+	// It is invalid to pass any of the `OPEN_RIGHT_*` flags together with
+	// `CLONE_FLAG_SAME_RIGHTS`.
+	Clone(ctx_ _bindings.Context, flags uint32, object fuchsiaio.NodeInterfaceRequest) error
+	// Terminates connection with object.
+	//
+	// This method does not require any rights.
+	Close(ctx_ _bindings.Context) (int32, error)
+	// Returns extra information about the type of the object.
+	// If the `Describe` operation fails, the connection is closed.
+	//
+	// This method does not require any rights.
+	Describe(ctx_ _bindings.Context) (fuchsiaio.NodeInfo, error)
+	// An event produced eagerly by a FIDL server if requested by `OPEN_FLAG_DESCRIBE`.
+	//
+	// Indicates the success or failure of the open operation, and optionally describes the
+	// object. If the status is `ZX_OK`, `info` contains descriptive information about the object
+	// (the same as would be returned by `Describe`).
+	// Synchronizes updates to the node to the underlying media, if it exists.
+	//
+	// This method does not require any rights.
+	Sync(ctx_ _bindings.Context) (int32, error)
+	// Acquires information about the node.
+	//
+	// This method does not require any rights.
+	GetAttr(ctx_ _bindings.Context) (int32, fuchsiaio.NodeAttributes, error)
+	// Updates information about the node.
+	// `flags` may be any of `NODE_ATTRIBUTE_FLAG_*`.
+	//
+	// This method requires following rights: `OPEN_RIGHT_WRITABLE`.
+	SetAttr(ctx_ _bindings.Context, flags uint32, attributes fuchsiaio.NodeAttributes) (int32, error)
+	// Acquires the `Directory.Open` rights and flags used to access this file.
+	//
+	// This method does not require any rights.
+	// This method has the same functionality as GetFlags for File and is
+	// meant as an in-progress replacement.
+	NodeGetFlags(ctx_ _bindings.Context) (int32, uint32, error)
+	// Changes the `Directory.Open` flags used to access the file.
+	// Supported flags which can be turned on / off:
+	// - `OPEN_FLAG_APPEND`
+	//
+	// This method does not require any rights.
+	// This method has the same functionality as SetFlags for File and is
+	// meant as an in-progress replacement.
+	NodeSetFlags(ctx_ _bindings.Context, flags uint32) (int32, error)
+	// Sets the local address used for the socket.
+	Bind(ctx_ _bindings.Context, addr []uint8) (int16, error)
+	// Initiates a connection to a remote address.
+	Connect(ctx_ _bindings.Context, addr []uint8) (int16, error)
+	// Begins listening for new incoming connections. At most `backlog` connections will be
+	// buffered.
+	Listen(ctx_ _bindings.Context, backlog int16) (int16, error)
+	// Accepts a buffered incoming connection.
+	Accept(ctx_ _bindings.Context, flags int16) (int16, ControlInterface, error)
+	// Retrieves the local socket address.
+	GetSockName(ctx_ _bindings.Context) (int16, []uint8, error)
+	// Retrieves the remote socket address.
+	GetPeerName(ctx_ _bindings.Context) (int16, []uint8, error)
+	// Sets the value of a socket option.
+	SetSockOpt(ctx_ _bindings.Context, level int16, optname int16, optval []uint8) (int16, error)
+	// Retrieves the value of a socket option.
+	GetSockOpt(ctx_ _bindings.Context, level int16, optname int16) (int16, []uint8, error)
+}
+
+type ControlWithCtxTransitionalBase struct{}
+
+func (_ *ControlWithCtxTransitionalBase) NodeGetFlags(ctx_ _bindings.Context) (int32, uint32, error) {
+	panic("Not Implemented")
+}
+func (_ *ControlWithCtxTransitionalBase) NodeSetFlags(ctx_ _bindings.Context, flags uint32) (int32, error) {
+	panic("Not Implemented")
+}
+
+// The control plane for a network socket.
+//
+// Once a socket has been retrieved from a `Provider`, this interface is then used to further
+// configure and use the socket. This interface is essentially POSIX. Its implementation must
+// support Linux-specific arguments to {Get,Set}SockOpt.
+//
+// *Warning:* This protocol is not yet ready for direct use by clients. Instead, clients should
+// use the BSD sockets API to interact with sockets. We plan to change this protocol substantially
+// and clients that couple directly to this protocol will make those changes more difficult.
 type Control interface {
 	// Create another connection to the same remote object.
 	//
@@ -1294,6 +1392,164 @@ func NewControlInterfaceRequest() (ControlInterfaceRequest, *ControlInterface, e
 
 type ControlStub struct {
 	Impl Control
+}
+
+func (s_ *ControlStub) DispatchImpl(ctx_ _bindings.Context, ordinal_ uint64, data_ []byte, handles_ []_zx.Handle) (_bindings.Message, bool, error) {
+	switch ordinal_ {
+	case ControlCloneOrdinal:
+		fallthrough
+	case ControlCloneGenOrdinal:
+		in_ := controlCloneRequest{}
+		if _, _, err_ := _bindings.UnmarshalWithContext(ctx_.GetMarshalerContext(), data_, handles_, &in_); err_ != nil {
+			return nil, false, err_
+		}
+		err_ := s_.Impl.Clone(in_.Flags, in_.Object)
+		return nil, false, err_
+	case ControlCloseOrdinal:
+		fallthrough
+	case ControlCloseGenOrdinal:
+		s, err_ := s_.Impl.Close()
+		out_ := controlCloseResponse{}
+		out_.S = s
+		return &out_, true, err_
+	case ControlDescribeOrdinal:
+		fallthrough
+	case ControlDescribeGenOrdinal:
+		info, err_ := s_.Impl.Describe()
+		out_ := controlDescribeResponse{}
+		out_.Info = info
+		return &out_, true, err_
+	case ControlSyncOrdinal:
+		fallthrough
+	case ControlSyncGenOrdinal:
+		s, err_ := s_.Impl.Sync()
+		out_ := controlSyncResponse{}
+		out_.S = s
+		return &out_, true, err_
+	case ControlGetAttrOrdinal:
+		fallthrough
+	case ControlGetAttrGenOrdinal:
+		s, attributes, err_ := s_.Impl.GetAttr()
+		out_ := controlGetAttrResponse{}
+		out_.S = s
+		out_.Attributes = attributes
+		return &out_, true, err_
+	case ControlSetAttrOrdinal:
+		fallthrough
+	case ControlSetAttrGenOrdinal:
+		in_ := controlSetAttrRequest{}
+		if _, _, err_ := _bindings.UnmarshalWithContext(ctx_.GetMarshalerContext(), data_, handles_, &in_); err_ != nil {
+			return nil, false, err_
+		}
+		s, err_ := s_.Impl.SetAttr(in_.Flags, in_.Attributes)
+		out_ := controlSetAttrResponse{}
+		out_.S = s
+		return &out_, true, err_
+	case ControlNodeGetFlagsOrdinal:
+		fallthrough
+	case ControlNodeGetFlagsGenOrdinal:
+		s, flags, err_ := s_.Impl.NodeGetFlags()
+		out_ := controlNodeGetFlagsResponse{}
+		out_.S = s
+		out_.Flags = flags
+		return &out_, true, err_
+	case ControlNodeSetFlagsOrdinal:
+		fallthrough
+	case ControlNodeSetFlagsGenOrdinal:
+		in_ := controlNodeSetFlagsRequest{}
+		if _, _, err_ := _bindings.UnmarshalWithContext(ctx_.GetMarshalerContext(), data_, handles_, &in_); err_ != nil {
+			return nil, false, err_
+		}
+		s, err_ := s_.Impl.NodeSetFlags(in_.Flags)
+		out_ := controlNodeSetFlagsResponse{}
+		out_.S = s
+		return &out_, true, err_
+	case ControlBindOrdinal:
+		fallthrough
+	case ControlBindGenOrdinal:
+		in_ := controlBindRequest{}
+		if _, _, err_ := _bindings.UnmarshalWithContext(ctx_.GetMarshalerContext(), data_, handles_, &in_); err_ != nil {
+			return nil, false, err_
+		}
+		code, err_ := s_.Impl.Bind(in_.Addr)
+		out_ := controlBindResponse{}
+		out_.Code = code
+		return &out_, true, err_
+	case ControlConnectOrdinal:
+		fallthrough
+	case ControlConnectGenOrdinal:
+		in_ := controlConnectRequest{}
+		if _, _, err_ := _bindings.UnmarshalWithContext(ctx_.GetMarshalerContext(), data_, handles_, &in_); err_ != nil {
+			return nil, false, err_
+		}
+		code, err_ := s_.Impl.Connect(in_.Addr)
+		out_ := controlConnectResponse{}
+		out_.Code = code
+		return &out_, true, err_
+	case ControlListenOrdinal:
+		fallthrough
+	case ControlListenGenOrdinal:
+		in_ := controlListenRequest{}
+		if _, _, err_ := _bindings.UnmarshalWithContext(ctx_.GetMarshalerContext(), data_, handles_, &in_); err_ != nil {
+			return nil, false, err_
+		}
+		code, err_ := s_.Impl.Listen(in_.Backlog)
+		out_ := controlListenResponse{}
+		out_.Code = code
+		return &out_, true, err_
+	case ControlAcceptOrdinal:
+		fallthrough
+	case ControlAcceptGenOrdinal:
+		in_ := controlAcceptRequest{}
+		if _, _, err_ := _bindings.UnmarshalWithContext(ctx_.GetMarshalerContext(), data_, handles_, &in_); err_ != nil {
+			return nil, false, err_
+		}
+		code, s, err_ := s_.Impl.Accept(in_.Flags)
+		out_ := controlAcceptResponse{}
+		out_.Code = code
+		out_.S = s
+		return &out_, true, err_
+	case ControlGetSockNameOrdinal:
+		fallthrough
+	case ControlGetSockNameGenOrdinal:
+		code, addr, err_ := s_.Impl.GetSockName()
+		out_ := controlGetSockNameResponse{}
+		out_.Code = code
+		out_.Addr = addr
+		return &out_, true, err_
+	case ControlGetPeerNameOrdinal:
+		fallthrough
+	case ControlGetPeerNameGenOrdinal:
+		code, addr, err_ := s_.Impl.GetPeerName()
+		out_ := controlGetPeerNameResponse{}
+		out_.Code = code
+		out_.Addr = addr
+		return &out_, true, err_
+	case ControlSetSockOptOrdinal:
+		fallthrough
+	case ControlSetSockOptGenOrdinal:
+		in_ := controlSetSockOptRequest{}
+		if _, _, err_ := _bindings.UnmarshalWithContext(ctx_.GetMarshalerContext(), data_, handles_, &in_); err_ != nil {
+			return nil, false, err_
+		}
+		code, err_ := s_.Impl.SetSockOpt(in_.Level, in_.Optname, in_.Optval)
+		out_ := controlSetSockOptResponse{}
+		out_.Code = code
+		return &out_, true, err_
+	case ControlGetSockOptOrdinal:
+		fallthrough
+	case ControlGetSockOptGenOrdinal:
+		in_ := controlGetSockOptRequest{}
+		if _, _, err_ := _bindings.UnmarshalWithContext(ctx_.GetMarshalerContext(), data_, handles_, &in_); err_ != nil {
+			return nil, false, err_
+		}
+		code, optval, err_ := s_.Impl.GetSockOpt(in_.Level, in_.Optname)
+		out_ := controlGetSockOptResponse{}
+		out_.Code = code
+		out_.Optval = optval
+		return &out_, true, err_
+	}
+	return nil, false, _bindings.ErrUnknownOrdinal
 }
 
 func (s_ *ControlStub) DispatchImplWithCtx(ordinal_ uint64, ctx_ _bindings.MarshalerContext, data_ []byte, handles_ []_zx.Handle) (_bindings.Message, bool, error) {
@@ -1511,9 +1767,9 @@ const (
 )
 
 type baseSocketCloneRequest struct {
-	_      struct{}                       `fidl:"s,8,0" fidl_size_v1:"8" fidl_alignment_v1:"0" fidl_size_v1_no_ee:"8" fidl_alignment_v1_no_ee:"0"`
-	Flags  uint32                         `fidl:"0" fidl_offset_v1:"0" fidl_offset_v1_no_ee:"0"`
-	Object fuchsiaio.NodeInterfaceRequest `fidl:"4,0" fidl_offset_v1:"4" fidl_offset_v1_no_ee:"4"`
+	_      struct{}                       `fidl:"s" fidl_size_v1:"8" fidl_alignment_v1:"0"`
+	Flags  uint32                         `fidl:"16" fidl_offset_v1:"0"`
+	Object fuchsiaio.NodeInterfaceRequest `fidl:"20,0" fidl_offset_v1:"4"`
 }
 
 var _mbaseSocketCloneRequest = _bindings.CreateLazyMarshaler(baseSocketCloneRequest{})
@@ -1523,8 +1779,8 @@ func (msg *baseSocketCloneRequest) Marshaler() _bindings.Marshaler {
 }
 
 type baseSocketCloseResponse struct {
-	_ struct{} `fidl:"s,8,0" fidl_size_v1:"8" fidl_alignment_v1:"0" fidl_size_v1_no_ee:"8" fidl_alignment_v1_no_ee:"0"`
-	S int32    `fidl:"0" fidl_offset_v1:"0" fidl_offset_v1_no_ee:"0"`
+	_ struct{} `fidl:"s" fidl_size_v1:"8" fidl_alignment_v1:"0"`
+	S int32    `fidl:"16" fidl_offset_v1:"0"`
 }
 
 var _mbaseSocketCloseResponse = _bindings.CreateLazyMarshaler(baseSocketCloseResponse{})
@@ -1534,8 +1790,8 @@ func (msg *baseSocketCloseResponse) Marshaler() _bindings.Marshaler {
 }
 
 type baseSocketDescribeResponse struct {
-	_    struct{}           `fidl:"s,32,0" fidl_size_v1:"24" fidl_alignment_v1:"0" fidl_size_v1_no_ee:"24" fidl_alignment_v1_no_ee:"0"`
-	Info fuchsiaio.NodeInfo `fidl:"0" fidl_offset_v1:"0" fidl_offset_v1_no_ee:"0"`
+	_    struct{}           `fidl:"s" fidl_size_v1:"24" fidl_alignment_v1:"0"`
+	Info fuchsiaio.NodeInfo `fidl:"16" fidl_offset_v1:"0"`
 }
 
 var _mbaseSocketDescribeResponse = _bindings.CreateLazyMarshaler(baseSocketDescribeResponse{})
@@ -1545,9 +1801,9 @@ func (msg *baseSocketDescribeResponse) Marshaler() _bindings.Marshaler {
 }
 
 type baseSocketOnOpenResponse struct {
-	_    struct{}            `fidl:"s,16,0" fidl_size_v1:"32" fidl_alignment_v1:"0" fidl_size_v1_no_ee:"32" fidl_alignment_v1_no_ee:"0"`
-	S    int32               `fidl:"0" fidl_offset_v1:"0" fidl_offset_v1_no_ee:"0"`
-	Info *fuchsiaio.NodeInfo `fidl:"8" fidl_offset_v1:"8" fidl_offset_v1_no_ee:"8"`
+	_    struct{}            `fidl:"s" fidl_size_v1:"32" fidl_alignment_v1:"0"`
+	S    int32               `fidl:"16" fidl_offset_v1:"0"`
+	Info *fuchsiaio.NodeInfo `fidl:"24" fidl_offset_v1:"8"`
 }
 
 var _mbaseSocketOnOpenResponse = _bindings.CreateLazyMarshaler(baseSocketOnOpenResponse{})
@@ -1557,8 +1813,8 @@ func (msg *baseSocketOnOpenResponse) Marshaler() _bindings.Marshaler {
 }
 
 type baseSocketSyncResponse struct {
-	_ struct{} `fidl:"s,8,0" fidl_size_v1:"8" fidl_alignment_v1:"0" fidl_size_v1_no_ee:"8" fidl_alignment_v1_no_ee:"0"`
-	S int32    `fidl:"0" fidl_offset_v1:"0" fidl_offset_v1_no_ee:"0"`
+	_ struct{} `fidl:"s" fidl_size_v1:"8" fidl_alignment_v1:"0"`
+	S int32    `fidl:"16" fidl_offset_v1:"0"`
 }
 
 var _mbaseSocketSyncResponse = _bindings.CreateLazyMarshaler(baseSocketSyncResponse{})
@@ -1568,9 +1824,9 @@ func (msg *baseSocketSyncResponse) Marshaler() _bindings.Marshaler {
 }
 
 type baseSocketGetAttrResponse struct {
-	_          struct{}                 `fidl:"s,64,0" fidl_size_v1:"64" fidl_alignment_v1:"0" fidl_size_v1_no_ee:"64" fidl_alignment_v1_no_ee:"0"`
-	S          int32                    `fidl:"0" fidl_offset_v1:"0" fidl_offset_v1_no_ee:"0"`
-	Attributes fuchsiaio.NodeAttributes `fidl:"8" fidl_offset_v1:"8" fidl_offset_v1_no_ee:"8"`
+	_          struct{}                 `fidl:"s" fidl_size_v1:"64" fidl_alignment_v1:"0"`
+	S          int32                    `fidl:"16" fidl_offset_v1:"0"`
+	Attributes fuchsiaio.NodeAttributes `fidl:"24" fidl_offset_v1:"8"`
 }
 
 var _mbaseSocketGetAttrResponse = _bindings.CreateLazyMarshaler(baseSocketGetAttrResponse{})
@@ -1580,9 +1836,9 @@ func (msg *baseSocketGetAttrResponse) Marshaler() _bindings.Marshaler {
 }
 
 type baseSocketSetAttrRequest struct {
-	_          struct{}                 `fidl:"s,64,0" fidl_size_v1:"64" fidl_alignment_v1:"0" fidl_size_v1_no_ee:"64" fidl_alignment_v1_no_ee:"0"`
-	Flags      uint32                   `fidl:"0" fidl_offset_v1:"0" fidl_offset_v1_no_ee:"0"`
-	Attributes fuchsiaio.NodeAttributes `fidl:"8" fidl_offset_v1:"8" fidl_offset_v1_no_ee:"8"`
+	_          struct{}                 `fidl:"s" fidl_size_v1:"64" fidl_alignment_v1:"0"`
+	Flags      uint32                   `fidl:"16" fidl_offset_v1:"0"`
+	Attributes fuchsiaio.NodeAttributes `fidl:"24" fidl_offset_v1:"8"`
 }
 
 var _mbaseSocketSetAttrRequest = _bindings.CreateLazyMarshaler(baseSocketSetAttrRequest{})
@@ -1592,8 +1848,8 @@ func (msg *baseSocketSetAttrRequest) Marshaler() _bindings.Marshaler {
 }
 
 type baseSocketSetAttrResponse struct {
-	_ struct{} `fidl:"s,8,0" fidl_size_v1:"8" fidl_alignment_v1:"0" fidl_size_v1_no_ee:"8" fidl_alignment_v1_no_ee:"0"`
-	S int32    `fidl:"0" fidl_offset_v1:"0" fidl_offset_v1_no_ee:"0"`
+	_ struct{} `fidl:"s" fidl_size_v1:"8" fidl_alignment_v1:"0"`
+	S int32    `fidl:"16" fidl_offset_v1:"0"`
 }
 
 var _mbaseSocketSetAttrResponse = _bindings.CreateLazyMarshaler(baseSocketSetAttrResponse{})
@@ -1603,9 +1859,9 @@ func (msg *baseSocketSetAttrResponse) Marshaler() _bindings.Marshaler {
 }
 
 type baseSocketNodeGetFlagsResponse struct {
-	_     struct{} `fidl:"s,8,0" fidl_size_v1:"8" fidl_alignment_v1:"0" fidl_size_v1_no_ee:"8" fidl_alignment_v1_no_ee:"0"`
-	S     int32    `fidl:"0" fidl_offset_v1:"0" fidl_offset_v1_no_ee:"0"`
-	Flags uint32   `fidl:"4" fidl_offset_v1:"4" fidl_offset_v1_no_ee:"4"`
+	_     struct{} `fidl:"s" fidl_size_v1:"8" fidl_alignment_v1:"0"`
+	S     int32    `fidl:"16" fidl_offset_v1:"0"`
+	Flags uint32   `fidl:"20" fidl_offset_v1:"4"`
 }
 
 var _mbaseSocketNodeGetFlagsResponse = _bindings.CreateLazyMarshaler(baseSocketNodeGetFlagsResponse{})
@@ -1615,8 +1871,8 @@ func (msg *baseSocketNodeGetFlagsResponse) Marshaler() _bindings.Marshaler {
 }
 
 type baseSocketNodeSetFlagsRequest struct {
-	_     struct{} `fidl:"s,8,0" fidl_size_v1:"8" fidl_alignment_v1:"0" fidl_size_v1_no_ee:"8" fidl_alignment_v1_no_ee:"0"`
-	Flags uint32   `fidl:"0" fidl_offset_v1:"0" fidl_offset_v1_no_ee:"0"`
+	_     struct{} `fidl:"s" fidl_size_v1:"8" fidl_alignment_v1:"0"`
+	Flags uint32   `fidl:"16" fidl_offset_v1:"0"`
 }
 
 var _mbaseSocketNodeSetFlagsRequest = _bindings.CreateLazyMarshaler(baseSocketNodeSetFlagsRequest{})
@@ -1626,8 +1882,8 @@ func (msg *baseSocketNodeSetFlagsRequest) Marshaler() _bindings.Marshaler {
 }
 
 type baseSocketNodeSetFlagsResponse struct {
-	_ struct{} `fidl:"s,8,0" fidl_size_v1:"8" fidl_alignment_v1:"0" fidl_size_v1_no_ee:"8" fidl_alignment_v1_no_ee:"0"`
-	S int32    `fidl:"0" fidl_offset_v1:"0" fidl_offset_v1_no_ee:"0"`
+	_ struct{} `fidl:"s" fidl_size_v1:"8" fidl_alignment_v1:"0"`
+	S int32    `fidl:"16" fidl_offset_v1:"0"`
 }
 
 var _mbaseSocketNodeSetFlagsResponse = _bindings.CreateLazyMarshaler(baseSocketNodeSetFlagsResponse{})
@@ -1637,8 +1893,8 @@ func (msg *baseSocketNodeSetFlagsResponse) Marshaler() _bindings.Marshaler {
 }
 
 type baseSocketBindRequest struct {
-	_    struct{} `fidl:"s,16,0" fidl_size_v1:"16" fidl_alignment_v1:"0" fidl_size_v1_no_ee:"16" fidl_alignment_v1_no_ee:"0"`
-	Addr []uint8  `fidl:"0,128" fidl_offset_v1:"0" fidl_offset_v1_no_ee:"0"`
+	_    struct{} `fidl:"s" fidl_size_v1:"16" fidl_alignment_v1:"0"`
+	Addr []uint8  `fidl:"16,128" fidl_offset_v1:"0"`
 }
 
 var _mbaseSocketBindRequest = _bindings.CreateLazyMarshaler(baseSocketBindRequest{})
@@ -1648,8 +1904,8 @@ func (msg *baseSocketBindRequest) Marshaler() _bindings.Marshaler {
 }
 
 type baseSocketBindResponse struct {
-	_      struct{}             `fidl:"s,8,0" fidl_size_v1:"24" fidl_alignment_v1:"0" fidl_size_v1_no_ee:"24" fidl_alignment_v1_no_ee:"0"`
-	Result BaseSocketBindResult `fidl:"0" fidl_offset_v1:"0" fidl_offset_v1_no_ee:"0"`
+	_      struct{}             `fidl:"s" fidl_size_v1:"24" fidl_alignment_v1:"0"`
+	Result BaseSocketBindResult `fidl:"16" fidl_offset_v1:"0"`
 }
 
 var _mbaseSocketBindResponse = _bindings.CreateLazyMarshaler(baseSocketBindResponse{})
@@ -1659,8 +1915,8 @@ func (msg *baseSocketBindResponse) Marshaler() _bindings.Marshaler {
 }
 
 type baseSocketConnectRequest struct {
-	_    struct{} `fidl:"s,16,0" fidl_size_v1:"16" fidl_alignment_v1:"0" fidl_size_v1_no_ee:"16" fidl_alignment_v1_no_ee:"0"`
-	Addr []uint8  `fidl:"0,128" fidl_offset_v1:"0" fidl_offset_v1_no_ee:"0"`
+	_    struct{} `fidl:"s" fidl_size_v1:"16" fidl_alignment_v1:"0"`
+	Addr []uint8  `fidl:"16,128" fidl_offset_v1:"0"`
 }
 
 var _mbaseSocketConnectRequest = _bindings.CreateLazyMarshaler(baseSocketConnectRequest{})
@@ -1670,8 +1926,8 @@ func (msg *baseSocketConnectRequest) Marshaler() _bindings.Marshaler {
 }
 
 type baseSocketConnectResponse struct {
-	_      struct{}                `fidl:"s,8,0" fidl_size_v1:"24" fidl_alignment_v1:"0" fidl_size_v1_no_ee:"24" fidl_alignment_v1_no_ee:"0"`
-	Result BaseSocketConnectResult `fidl:"0" fidl_offset_v1:"0" fidl_offset_v1_no_ee:"0"`
+	_      struct{}                `fidl:"s" fidl_size_v1:"24" fidl_alignment_v1:"0"`
+	Result BaseSocketConnectResult `fidl:"16" fidl_offset_v1:"0"`
 }
 
 var _mbaseSocketConnectResponse = _bindings.CreateLazyMarshaler(baseSocketConnectResponse{})
@@ -1681,8 +1937,8 @@ func (msg *baseSocketConnectResponse) Marshaler() _bindings.Marshaler {
 }
 
 type baseSocketGetSockNameResponse struct {
-	_      struct{}                    `fidl:"s,24,0" fidl_size_v1:"24" fidl_alignment_v1:"0" fidl_size_v1_no_ee:"24" fidl_alignment_v1_no_ee:"0"`
-	Result BaseSocketGetSockNameResult `fidl:"0" fidl_offset_v1:"0" fidl_offset_v1_no_ee:"0"`
+	_      struct{}                    `fidl:"s" fidl_size_v1:"24" fidl_alignment_v1:"0"`
+	Result BaseSocketGetSockNameResult `fidl:"16" fidl_offset_v1:"0"`
 }
 
 var _mbaseSocketGetSockNameResponse = _bindings.CreateLazyMarshaler(baseSocketGetSockNameResponse{})
@@ -1692,8 +1948,8 @@ func (msg *baseSocketGetSockNameResponse) Marshaler() _bindings.Marshaler {
 }
 
 type baseSocketGetPeerNameResponse struct {
-	_      struct{}                    `fidl:"s,24,0" fidl_size_v1:"24" fidl_alignment_v1:"0" fidl_size_v1_no_ee:"24" fidl_alignment_v1_no_ee:"0"`
-	Result BaseSocketGetPeerNameResult `fidl:"0" fidl_offset_v1:"0" fidl_offset_v1_no_ee:"0"`
+	_      struct{}                    `fidl:"s" fidl_size_v1:"24" fidl_alignment_v1:"0"`
+	Result BaseSocketGetPeerNameResult `fidl:"16" fidl_offset_v1:"0"`
 }
 
 var _mbaseSocketGetPeerNameResponse = _bindings.CreateLazyMarshaler(baseSocketGetPeerNameResponse{})
@@ -1703,10 +1959,10 @@ func (msg *baseSocketGetPeerNameResponse) Marshaler() _bindings.Marshaler {
 }
 
 type baseSocketSetSockOptRequest struct {
-	_       struct{} `fidl:"s,24,0" fidl_size_v1:"24" fidl_alignment_v1:"0" fidl_size_v1_no_ee:"24" fidl_alignment_v1_no_ee:"0"`
-	Level   int16    `fidl:"0" fidl_offset_v1:"0" fidl_offset_v1_no_ee:"0"`
-	Optname int16    `fidl:"2" fidl_offset_v1:"2" fidl_offset_v1_no_ee:"2"`
-	Optval  []uint8  `fidl:"8,900" fidl_offset_v1:"8" fidl_offset_v1_no_ee:"8"`
+	_       struct{} `fidl:"s" fidl_size_v1:"24" fidl_alignment_v1:"0"`
+	Level   int16    `fidl:"16" fidl_offset_v1:"0"`
+	Optname int16    `fidl:"18" fidl_offset_v1:"2"`
+	Optval  []uint8  `fidl:"24,900" fidl_offset_v1:"8"`
 }
 
 var _mbaseSocketSetSockOptRequest = _bindings.CreateLazyMarshaler(baseSocketSetSockOptRequest{})
@@ -1716,8 +1972,8 @@ func (msg *baseSocketSetSockOptRequest) Marshaler() _bindings.Marshaler {
 }
 
 type baseSocketSetSockOptResponse struct {
-	_      struct{}                   `fidl:"s,8,0" fidl_size_v1:"24" fidl_alignment_v1:"0" fidl_size_v1_no_ee:"24" fidl_alignment_v1_no_ee:"0"`
-	Result BaseSocketSetSockOptResult `fidl:"0" fidl_offset_v1:"0" fidl_offset_v1_no_ee:"0"`
+	_      struct{}                   `fidl:"s" fidl_size_v1:"24" fidl_alignment_v1:"0"`
+	Result BaseSocketSetSockOptResult `fidl:"16" fidl_offset_v1:"0"`
 }
 
 var _mbaseSocketSetSockOptResponse = _bindings.CreateLazyMarshaler(baseSocketSetSockOptResponse{})
@@ -1727,9 +1983,9 @@ func (msg *baseSocketSetSockOptResponse) Marshaler() _bindings.Marshaler {
 }
 
 type baseSocketGetSockOptRequest struct {
-	_       struct{} `fidl:"s,8,0" fidl_size_v1:"8" fidl_alignment_v1:"0" fidl_size_v1_no_ee:"8" fidl_alignment_v1_no_ee:"0"`
-	Level   int16    `fidl:"0" fidl_offset_v1:"0" fidl_offset_v1_no_ee:"0"`
-	Optname int16    `fidl:"2" fidl_offset_v1:"2" fidl_offset_v1_no_ee:"2"`
+	_       struct{} `fidl:"s" fidl_size_v1:"8" fidl_alignment_v1:"0"`
+	Level   int16    `fidl:"16" fidl_offset_v1:"0"`
+	Optname int16    `fidl:"18" fidl_offset_v1:"2"`
 }
 
 var _mbaseSocketGetSockOptRequest = _bindings.CreateLazyMarshaler(baseSocketGetSockOptRequest{})
@@ -1739,8 +1995,8 @@ func (msg *baseSocketGetSockOptRequest) Marshaler() _bindings.Marshaler {
 }
 
 type baseSocketGetSockOptResponse struct {
-	_      struct{}                   `fidl:"s,24,0" fidl_size_v1:"24" fidl_alignment_v1:"0" fidl_size_v1_no_ee:"24" fidl_alignment_v1_no_ee:"0"`
-	Result BaseSocketGetSockOptResult `fidl:"0" fidl_offset_v1:"0" fidl_offset_v1_no_ee:"0"`
+	_      struct{}                   `fidl:"s" fidl_size_v1:"24" fidl_alignment_v1:"0"`
+	Result BaseSocketGetSockOptResult `fidl:"16" fidl_offset_v1:"0"`
 }
 
 var _mbaseSocketGetSockOptResponse = _bindings.CreateLazyMarshaler(baseSocketGetSockOptResponse{})
@@ -1942,6 +2198,101 @@ func (p *BaseSocketInterface) GetSockOpt(level int16, optname int16) (BaseSocket
 // *Warning:* This protocol is not yet ready for direct use by clients. Instead, clients should
 // use the BSD sockets API to interact with sockets. We plan to change this protocol substantially
 // and clients that couple directly to this protocol will make those changes more difficult.
+type BaseSocketWithCtx interface {
+	// Create another connection to the same remote object.
+	//
+	// `flags` may be any of:
+	//
+	// - `OPEN_RIGHT_*`
+	// - `OPEN_FLAG_APPEND`
+	// - `OPEN_FLAG_NO_REMOTE`
+	// - `OPEN_FLAG_DESCRIBE`
+	// - `CLONE_FLAG_SAME_RIGHTS`
+	//
+	// All other flags are ignored.
+	//
+	// The `OPEN_RIGHT_*` bits in `flags` request corresponding rights over the resulting
+	// cloned object.
+	// The cloned object must have rights less than or equal to the original object.
+	// Alternatively, pass `CLONE_FLAG_SAME_RIGHTS` to inherit the rights on the source connection.
+	// It is invalid to pass any of the `OPEN_RIGHT_*` flags together with
+	// `CLONE_FLAG_SAME_RIGHTS`.
+	Clone(ctx_ _bindings.Context, flags uint32, object fuchsiaio.NodeInterfaceRequest) error
+	// Terminates connection with object.
+	//
+	// This method does not require any rights.
+	Close(ctx_ _bindings.Context) (int32, error)
+	// Returns extra information about the type of the object.
+	// If the `Describe` operation fails, the connection is closed.
+	//
+	// This method does not require any rights.
+	Describe(ctx_ _bindings.Context) (fuchsiaio.NodeInfo, error)
+	// An event produced eagerly by a FIDL server if requested by `OPEN_FLAG_DESCRIBE`.
+	//
+	// Indicates the success or failure of the open operation, and optionally describes the
+	// object. If the status is `ZX_OK`, `info` contains descriptive information about the object
+	// (the same as would be returned by `Describe`).
+	// Synchronizes updates to the node to the underlying media, if it exists.
+	//
+	// This method does not require any rights.
+	Sync(ctx_ _bindings.Context) (int32, error)
+	// Acquires information about the node.
+	//
+	// This method does not require any rights.
+	GetAttr(ctx_ _bindings.Context) (int32, fuchsiaio.NodeAttributes, error)
+	// Updates information about the node.
+	// `flags` may be any of `NODE_ATTRIBUTE_FLAG_*`.
+	//
+	// This method requires following rights: `OPEN_RIGHT_WRITABLE`.
+	SetAttr(ctx_ _bindings.Context, flags uint32, attributes fuchsiaio.NodeAttributes) (int32, error)
+	// Acquires the `Directory.Open` rights and flags used to access this file.
+	//
+	// This method does not require any rights.
+	// This method has the same functionality as GetFlags for File and is
+	// meant as an in-progress replacement.
+	NodeGetFlags(ctx_ _bindings.Context) (int32, uint32, error)
+	// Changes the `Directory.Open` flags used to access the file.
+	// Supported flags which can be turned on / off:
+	// - `OPEN_FLAG_APPEND`
+	//
+	// This method does not require any rights.
+	// This method has the same functionality as SetFlags for File and is
+	// meant as an in-progress replacement.
+	NodeSetFlags(ctx_ _bindings.Context, flags uint32) (int32, error)
+	// Sets the local address used for the socket.
+	Bind(ctx_ _bindings.Context, addr []uint8) (BaseSocketBindResult, error)
+	// Initiates a connection to a remote address.
+	Connect(ctx_ _bindings.Context, addr []uint8) (BaseSocketConnectResult, error)
+	// Retrieves the local socket address.
+	GetSockName(ctx_ _bindings.Context) (BaseSocketGetSockNameResult, error)
+	// Retrieves the remote socket address.
+	GetPeerName(ctx_ _bindings.Context) (BaseSocketGetPeerNameResult, error)
+	// Sets the value of a socket option.
+	SetSockOpt(ctx_ _bindings.Context, level int16, optname int16, optval []uint8) (BaseSocketSetSockOptResult, error)
+	// Retrieves the value of a socket option.
+	GetSockOpt(ctx_ _bindings.Context, level int16, optname int16) (BaseSocketGetSockOptResult, error)
+}
+
+type BaseSocketWithCtxTransitionalBase struct{}
+
+func (_ *BaseSocketWithCtxTransitionalBase) NodeGetFlags(ctx_ _bindings.Context) (int32, uint32, error) {
+	panic("Not Implemented")
+}
+func (_ *BaseSocketWithCtxTransitionalBase) NodeSetFlags(ctx_ _bindings.Context, flags uint32) (int32, error) {
+	panic("Not Implemented")
+}
+
+// A network socket.
+//
+// Once a socket has been retrieved from a `Provider`, this interface is then used to further
+// configure and use the socket. This interface is essentially POSIX. Its implementation must
+// support Linux-specific arguments to {Get,Set}SockOpt.
+//
+// All methods on this type are nonblocking; their exact behaviors match their Linux counterparts.
+//
+// *Warning:* This protocol is not yet ready for direct use by clients. Instead, clients should
+// use the BSD sockets API to interact with sockets. We plan to change this protocol substantially
+// and clients that couple directly to this protocol will make those changes more difficult.
 type BaseSocket interface {
 	// Create another connection to the same remote object.
 	//
@@ -2035,6 +2386,138 @@ func NewBaseSocketInterfaceRequest() (BaseSocketInterfaceRequest, *BaseSocketInt
 
 type BaseSocketStub struct {
 	Impl BaseSocket
+}
+
+func (s_ *BaseSocketStub) DispatchImpl(ctx_ _bindings.Context, ordinal_ uint64, data_ []byte, handles_ []_zx.Handle) (_bindings.Message, bool, error) {
+	switch ordinal_ {
+	case BaseSocketCloneOrdinal:
+		fallthrough
+	case BaseSocketCloneGenOrdinal:
+		in_ := baseSocketCloneRequest{}
+		if _, _, err_ := _bindings.UnmarshalWithContext(ctx_.GetMarshalerContext(), data_, handles_, &in_); err_ != nil {
+			return nil, false, err_
+		}
+		err_ := s_.Impl.Clone(in_.Flags, in_.Object)
+		return nil, false, err_
+	case BaseSocketCloseOrdinal:
+		fallthrough
+	case BaseSocketCloseGenOrdinal:
+		s, err_ := s_.Impl.Close()
+		out_ := baseSocketCloseResponse{}
+		out_.S = s
+		return &out_, true, err_
+	case BaseSocketDescribeOrdinal:
+		fallthrough
+	case BaseSocketDescribeGenOrdinal:
+		info, err_ := s_.Impl.Describe()
+		out_ := baseSocketDescribeResponse{}
+		out_.Info = info
+		return &out_, true, err_
+	case BaseSocketSyncOrdinal:
+		fallthrough
+	case BaseSocketSyncGenOrdinal:
+		s, err_ := s_.Impl.Sync()
+		out_ := baseSocketSyncResponse{}
+		out_.S = s
+		return &out_, true, err_
+	case BaseSocketGetAttrOrdinal:
+		fallthrough
+	case BaseSocketGetAttrGenOrdinal:
+		s, attributes, err_ := s_.Impl.GetAttr()
+		out_ := baseSocketGetAttrResponse{}
+		out_.S = s
+		out_.Attributes = attributes
+		return &out_, true, err_
+	case BaseSocketSetAttrOrdinal:
+		fallthrough
+	case BaseSocketSetAttrGenOrdinal:
+		in_ := baseSocketSetAttrRequest{}
+		if _, _, err_ := _bindings.UnmarshalWithContext(ctx_.GetMarshalerContext(), data_, handles_, &in_); err_ != nil {
+			return nil, false, err_
+		}
+		s, err_ := s_.Impl.SetAttr(in_.Flags, in_.Attributes)
+		out_ := baseSocketSetAttrResponse{}
+		out_.S = s
+		return &out_, true, err_
+	case BaseSocketNodeGetFlagsOrdinal:
+		fallthrough
+	case BaseSocketNodeGetFlagsGenOrdinal:
+		s, flags, err_ := s_.Impl.NodeGetFlags()
+		out_ := baseSocketNodeGetFlagsResponse{}
+		out_.S = s
+		out_.Flags = flags
+		return &out_, true, err_
+	case BaseSocketNodeSetFlagsOrdinal:
+		fallthrough
+	case BaseSocketNodeSetFlagsGenOrdinal:
+		in_ := baseSocketNodeSetFlagsRequest{}
+		if _, _, err_ := _bindings.UnmarshalWithContext(ctx_.GetMarshalerContext(), data_, handles_, &in_); err_ != nil {
+			return nil, false, err_
+		}
+		s, err_ := s_.Impl.NodeSetFlags(in_.Flags)
+		out_ := baseSocketNodeSetFlagsResponse{}
+		out_.S = s
+		return &out_, true, err_
+	case BaseSocketBindOrdinal:
+		fallthrough
+	case BaseSocketBindGenOrdinal:
+		in_ := baseSocketBindRequest{}
+		if _, _, err_ := _bindings.UnmarshalWithContext(ctx_.GetMarshalerContext(), data_, handles_, &in_); err_ != nil {
+			return nil, false, err_
+		}
+		result, err_ := s_.Impl.Bind(in_.Addr)
+		out_ := baseSocketBindResponse{}
+		out_.Result = result
+		return &out_, true, err_
+	case BaseSocketConnectOrdinal:
+		fallthrough
+	case BaseSocketConnectGenOrdinal:
+		in_ := baseSocketConnectRequest{}
+		if _, _, err_ := _bindings.UnmarshalWithContext(ctx_.GetMarshalerContext(), data_, handles_, &in_); err_ != nil {
+			return nil, false, err_
+		}
+		result, err_ := s_.Impl.Connect(in_.Addr)
+		out_ := baseSocketConnectResponse{}
+		out_.Result = result
+		return &out_, true, err_
+	case BaseSocketGetSockNameOrdinal:
+		fallthrough
+	case BaseSocketGetSockNameGenOrdinal:
+		result, err_ := s_.Impl.GetSockName()
+		out_ := baseSocketGetSockNameResponse{}
+		out_.Result = result
+		return &out_, true, err_
+	case BaseSocketGetPeerNameOrdinal:
+		fallthrough
+	case BaseSocketGetPeerNameGenOrdinal:
+		result, err_ := s_.Impl.GetPeerName()
+		out_ := baseSocketGetPeerNameResponse{}
+		out_.Result = result
+		return &out_, true, err_
+	case BaseSocketSetSockOptOrdinal:
+		fallthrough
+	case BaseSocketSetSockOptGenOrdinal:
+		in_ := baseSocketSetSockOptRequest{}
+		if _, _, err_ := _bindings.UnmarshalWithContext(ctx_.GetMarshalerContext(), data_, handles_, &in_); err_ != nil {
+			return nil, false, err_
+		}
+		result, err_ := s_.Impl.SetSockOpt(in_.Level, in_.Optname, in_.Optval)
+		out_ := baseSocketSetSockOptResponse{}
+		out_.Result = result
+		return &out_, true, err_
+	case BaseSocketGetSockOptOrdinal:
+		fallthrough
+	case BaseSocketGetSockOptGenOrdinal:
+		in_ := baseSocketGetSockOptRequest{}
+		if _, _, err_ := _bindings.UnmarshalWithContext(ctx_.GetMarshalerContext(), data_, handles_, &in_); err_ != nil {
+			return nil, false, err_
+		}
+		result, err_ := s_.Impl.GetSockOpt(in_.Level, in_.Optname)
+		out_ := baseSocketGetSockOptResponse{}
+		out_.Result = result
+		return &out_, true, err_
+	}
+	return nil, false, _bindings.ErrUnknownOrdinal
 }
 
 func (s_ *BaseSocketStub) DispatchImplWithCtx(ordinal_ uint64, ctx_ _bindings.MarshalerContext, data_ []byte, handles_ []_zx.Handle) (_bindings.Message, bool, error) {
@@ -2232,9 +2715,9 @@ const (
 )
 
 type datagramSocketCloneRequest struct {
-	_      struct{}                       `fidl:"s,8,0" fidl_size_v1:"8" fidl_alignment_v1:"0" fidl_size_v1_no_ee:"8" fidl_alignment_v1_no_ee:"0"`
-	Flags  uint32                         `fidl:"0" fidl_offset_v1:"0" fidl_offset_v1_no_ee:"0"`
-	Object fuchsiaio.NodeInterfaceRequest `fidl:"4,0" fidl_offset_v1:"4" fidl_offset_v1_no_ee:"4"`
+	_      struct{}                       `fidl:"s" fidl_size_v1:"8" fidl_alignment_v1:"0"`
+	Flags  uint32                         `fidl:"16" fidl_offset_v1:"0"`
+	Object fuchsiaio.NodeInterfaceRequest `fidl:"20,0" fidl_offset_v1:"4"`
 }
 
 var _mdatagramSocketCloneRequest = _bindings.CreateLazyMarshaler(datagramSocketCloneRequest{})
@@ -2244,8 +2727,8 @@ func (msg *datagramSocketCloneRequest) Marshaler() _bindings.Marshaler {
 }
 
 type datagramSocketCloseResponse struct {
-	_ struct{} `fidl:"s,8,0" fidl_size_v1:"8" fidl_alignment_v1:"0" fidl_size_v1_no_ee:"8" fidl_alignment_v1_no_ee:"0"`
-	S int32    `fidl:"0" fidl_offset_v1:"0" fidl_offset_v1_no_ee:"0"`
+	_ struct{} `fidl:"s" fidl_size_v1:"8" fidl_alignment_v1:"0"`
+	S int32    `fidl:"16" fidl_offset_v1:"0"`
 }
 
 var _mdatagramSocketCloseResponse = _bindings.CreateLazyMarshaler(datagramSocketCloseResponse{})
@@ -2255,8 +2738,8 @@ func (msg *datagramSocketCloseResponse) Marshaler() _bindings.Marshaler {
 }
 
 type datagramSocketDescribeResponse struct {
-	_    struct{}           `fidl:"s,32,0" fidl_size_v1:"24" fidl_alignment_v1:"0" fidl_size_v1_no_ee:"24" fidl_alignment_v1_no_ee:"0"`
-	Info fuchsiaio.NodeInfo `fidl:"0" fidl_offset_v1:"0" fidl_offset_v1_no_ee:"0"`
+	_    struct{}           `fidl:"s" fidl_size_v1:"24" fidl_alignment_v1:"0"`
+	Info fuchsiaio.NodeInfo `fidl:"16" fidl_offset_v1:"0"`
 }
 
 var _mdatagramSocketDescribeResponse = _bindings.CreateLazyMarshaler(datagramSocketDescribeResponse{})
@@ -2266,9 +2749,9 @@ func (msg *datagramSocketDescribeResponse) Marshaler() _bindings.Marshaler {
 }
 
 type datagramSocketOnOpenResponse struct {
-	_    struct{}            `fidl:"s,16,0" fidl_size_v1:"32" fidl_alignment_v1:"0" fidl_size_v1_no_ee:"32" fidl_alignment_v1_no_ee:"0"`
-	S    int32               `fidl:"0" fidl_offset_v1:"0" fidl_offset_v1_no_ee:"0"`
-	Info *fuchsiaio.NodeInfo `fidl:"8" fidl_offset_v1:"8" fidl_offset_v1_no_ee:"8"`
+	_    struct{}            `fidl:"s" fidl_size_v1:"32" fidl_alignment_v1:"0"`
+	S    int32               `fidl:"16" fidl_offset_v1:"0"`
+	Info *fuchsiaio.NodeInfo `fidl:"24" fidl_offset_v1:"8"`
 }
 
 var _mdatagramSocketOnOpenResponse = _bindings.CreateLazyMarshaler(datagramSocketOnOpenResponse{})
@@ -2278,8 +2761,8 @@ func (msg *datagramSocketOnOpenResponse) Marshaler() _bindings.Marshaler {
 }
 
 type datagramSocketSyncResponse struct {
-	_ struct{} `fidl:"s,8,0" fidl_size_v1:"8" fidl_alignment_v1:"0" fidl_size_v1_no_ee:"8" fidl_alignment_v1_no_ee:"0"`
-	S int32    `fidl:"0" fidl_offset_v1:"0" fidl_offset_v1_no_ee:"0"`
+	_ struct{} `fidl:"s" fidl_size_v1:"8" fidl_alignment_v1:"0"`
+	S int32    `fidl:"16" fidl_offset_v1:"0"`
 }
 
 var _mdatagramSocketSyncResponse = _bindings.CreateLazyMarshaler(datagramSocketSyncResponse{})
@@ -2289,9 +2772,9 @@ func (msg *datagramSocketSyncResponse) Marshaler() _bindings.Marshaler {
 }
 
 type datagramSocketGetAttrResponse struct {
-	_          struct{}                 `fidl:"s,64,0" fidl_size_v1:"64" fidl_alignment_v1:"0" fidl_size_v1_no_ee:"64" fidl_alignment_v1_no_ee:"0"`
-	S          int32                    `fidl:"0" fidl_offset_v1:"0" fidl_offset_v1_no_ee:"0"`
-	Attributes fuchsiaio.NodeAttributes `fidl:"8" fidl_offset_v1:"8" fidl_offset_v1_no_ee:"8"`
+	_          struct{}                 `fidl:"s" fidl_size_v1:"64" fidl_alignment_v1:"0"`
+	S          int32                    `fidl:"16" fidl_offset_v1:"0"`
+	Attributes fuchsiaio.NodeAttributes `fidl:"24" fidl_offset_v1:"8"`
 }
 
 var _mdatagramSocketGetAttrResponse = _bindings.CreateLazyMarshaler(datagramSocketGetAttrResponse{})
@@ -2301,9 +2784,9 @@ func (msg *datagramSocketGetAttrResponse) Marshaler() _bindings.Marshaler {
 }
 
 type datagramSocketSetAttrRequest struct {
-	_          struct{}                 `fidl:"s,64,0" fidl_size_v1:"64" fidl_alignment_v1:"0" fidl_size_v1_no_ee:"64" fidl_alignment_v1_no_ee:"0"`
-	Flags      uint32                   `fidl:"0" fidl_offset_v1:"0" fidl_offset_v1_no_ee:"0"`
-	Attributes fuchsiaio.NodeAttributes `fidl:"8" fidl_offset_v1:"8" fidl_offset_v1_no_ee:"8"`
+	_          struct{}                 `fidl:"s" fidl_size_v1:"64" fidl_alignment_v1:"0"`
+	Flags      uint32                   `fidl:"16" fidl_offset_v1:"0"`
+	Attributes fuchsiaio.NodeAttributes `fidl:"24" fidl_offset_v1:"8"`
 }
 
 var _mdatagramSocketSetAttrRequest = _bindings.CreateLazyMarshaler(datagramSocketSetAttrRequest{})
@@ -2313,8 +2796,8 @@ func (msg *datagramSocketSetAttrRequest) Marshaler() _bindings.Marshaler {
 }
 
 type datagramSocketSetAttrResponse struct {
-	_ struct{} `fidl:"s,8,0" fidl_size_v1:"8" fidl_alignment_v1:"0" fidl_size_v1_no_ee:"8" fidl_alignment_v1_no_ee:"0"`
-	S int32    `fidl:"0" fidl_offset_v1:"0" fidl_offset_v1_no_ee:"0"`
+	_ struct{} `fidl:"s" fidl_size_v1:"8" fidl_alignment_v1:"0"`
+	S int32    `fidl:"16" fidl_offset_v1:"0"`
 }
 
 var _mdatagramSocketSetAttrResponse = _bindings.CreateLazyMarshaler(datagramSocketSetAttrResponse{})
@@ -2324,9 +2807,9 @@ func (msg *datagramSocketSetAttrResponse) Marshaler() _bindings.Marshaler {
 }
 
 type datagramSocketNodeGetFlagsResponse struct {
-	_     struct{} `fidl:"s,8,0" fidl_size_v1:"8" fidl_alignment_v1:"0" fidl_size_v1_no_ee:"8" fidl_alignment_v1_no_ee:"0"`
-	S     int32    `fidl:"0" fidl_offset_v1:"0" fidl_offset_v1_no_ee:"0"`
-	Flags uint32   `fidl:"4" fidl_offset_v1:"4" fidl_offset_v1_no_ee:"4"`
+	_     struct{} `fidl:"s" fidl_size_v1:"8" fidl_alignment_v1:"0"`
+	S     int32    `fidl:"16" fidl_offset_v1:"0"`
+	Flags uint32   `fidl:"20" fidl_offset_v1:"4"`
 }
 
 var _mdatagramSocketNodeGetFlagsResponse = _bindings.CreateLazyMarshaler(datagramSocketNodeGetFlagsResponse{})
@@ -2336,8 +2819,8 @@ func (msg *datagramSocketNodeGetFlagsResponse) Marshaler() _bindings.Marshaler {
 }
 
 type datagramSocketNodeSetFlagsRequest struct {
-	_     struct{} `fidl:"s,8,0" fidl_size_v1:"8" fidl_alignment_v1:"0" fidl_size_v1_no_ee:"8" fidl_alignment_v1_no_ee:"0"`
-	Flags uint32   `fidl:"0" fidl_offset_v1:"0" fidl_offset_v1_no_ee:"0"`
+	_     struct{} `fidl:"s" fidl_size_v1:"8" fidl_alignment_v1:"0"`
+	Flags uint32   `fidl:"16" fidl_offset_v1:"0"`
 }
 
 var _mdatagramSocketNodeSetFlagsRequest = _bindings.CreateLazyMarshaler(datagramSocketNodeSetFlagsRequest{})
@@ -2347,8 +2830,8 @@ func (msg *datagramSocketNodeSetFlagsRequest) Marshaler() _bindings.Marshaler {
 }
 
 type datagramSocketNodeSetFlagsResponse struct {
-	_ struct{} `fidl:"s,8,0" fidl_size_v1:"8" fidl_alignment_v1:"0" fidl_size_v1_no_ee:"8" fidl_alignment_v1_no_ee:"0"`
-	S int32    `fidl:"0" fidl_offset_v1:"0" fidl_offset_v1_no_ee:"0"`
+	_ struct{} `fidl:"s" fidl_size_v1:"8" fidl_alignment_v1:"0"`
+	S int32    `fidl:"16" fidl_offset_v1:"0"`
 }
 
 var _mdatagramSocketNodeSetFlagsResponse = _bindings.CreateLazyMarshaler(datagramSocketNodeSetFlagsResponse{})
@@ -2358,8 +2841,8 @@ func (msg *datagramSocketNodeSetFlagsResponse) Marshaler() _bindings.Marshaler {
 }
 
 type datagramSocketBindRequest struct {
-	_    struct{} `fidl:"s,16,0" fidl_size_v1:"16" fidl_alignment_v1:"0" fidl_size_v1_no_ee:"16" fidl_alignment_v1_no_ee:"0"`
-	Addr []uint8  `fidl:"0,128" fidl_offset_v1:"0" fidl_offset_v1_no_ee:"0"`
+	_    struct{} `fidl:"s" fidl_size_v1:"16" fidl_alignment_v1:"0"`
+	Addr []uint8  `fidl:"16,128" fidl_offset_v1:"0"`
 }
 
 var _mdatagramSocketBindRequest = _bindings.CreateLazyMarshaler(datagramSocketBindRequest{})
@@ -2369,8 +2852,8 @@ func (msg *datagramSocketBindRequest) Marshaler() _bindings.Marshaler {
 }
 
 type datagramSocketBindResponse struct {
-	_      struct{}             `fidl:"s,8,0" fidl_size_v1:"24" fidl_alignment_v1:"0" fidl_size_v1_no_ee:"24" fidl_alignment_v1_no_ee:"0"`
-	Result BaseSocketBindResult `fidl:"0" fidl_offset_v1:"0" fidl_offset_v1_no_ee:"0"`
+	_      struct{}             `fidl:"s" fidl_size_v1:"24" fidl_alignment_v1:"0"`
+	Result BaseSocketBindResult `fidl:"16" fidl_offset_v1:"0"`
 }
 
 var _mdatagramSocketBindResponse = _bindings.CreateLazyMarshaler(datagramSocketBindResponse{})
@@ -2380,8 +2863,8 @@ func (msg *datagramSocketBindResponse) Marshaler() _bindings.Marshaler {
 }
 
 type datagramSocketConnectRequest struct {
-	_    struct{} `fidl:"s,16,0" fidl_size_v1:"16" fidl_alignment_v1:"0" fidl_size_v1_no_ee:"16" fidl_alignment_v1_no_ee:"0"`
-	Addr []uint8  `fidl:"0,128" fidl_offset_v1:"0" fidl_offset_v1_no_ee:"0"`
+	_    struct{} `fidl:"s" fidl_size_v1:"16" fidl_alignment_v1:"0"`
+	Addr []uint8  `fidl:"16,128" fidl_offset_v1:"0"`
 }
 
 var _mdatagramSocketConnectRequest = _bindings.CreateLazyMarshaler(datagramSocketConnectRequest{})
@@ -2391,8 +2874,8 @@ func (msg *datagramSocketConnectRequest) Marshaler() _bindings.Marshaler {
 }
 
 type datagramSocketConnectResponse struct {
-	_      struct{}                `fidl:"s,8,0" fidl_size_v1:"24" fidl_alignment_v1:"0" fidl_size_v1_no_ee:"24" fidl_alignment_v1_no_ee:"0"`
-	Result BaseSocketConnectResult `fidl:"0" fidl_offset_v1:"0" fidl_offset_v1_no_ee:"0"`
+	_      struct{}                `fidl:"s" fidl_size_v1:"24" fidl_alignment_v1:"0"`
+	Result BaseSocketConnectResult `fidl:"16" fidl_offset_v1:"0"`
 }
 
 var _mdatagramSocketConnectResponse = _bindings.CreateLazyMarshaler(datagramSocketConnectResponse{})
@@ -2402,8 +2885,8 @@ func (msg *datagramSocketConnectResponse) Marshaler() _bindings.Marshaler {
 }
 
 type datagramSocketGetSockNameResponse struct {
-	_      struct{}                    `fidl:"s,24,0" fidl_size_v1:"24" fidl_alignment_v1:"0" fidl_size_v1_no_ee:"24" fidl_alignment_v1_no_ee:"0"`
-	Result BaseSocketGetSockNameResult `fidl:"0" fidl_offset_v1:"0" fidl_offset_v1_no_ee:"0"`
+	_      struct{}                    `fidl:"s" fidl_size_v1:"24" fidl_alignment_v1:"0"`
+	Result BaseSocketGetSockNameResult `fidl:"16" fidl_offset_v1:"0"`
 }
 
 var _mdatagramSocketGetSockNameResponse = _bindings.CreateLazyMarshaler(datagramSocketGetSockNameResponse{})
@@ -2413,8 +2896,8 @@ func (msg *datagramSocketGetSockNameResponse) Marshaler() _bindings.Marshaler {
 }
 
 type datagramSocketGetPeerNameResponse struct {
-	_      struct{}                    `fidl:"s,24,0" fidl_size_v1:"24" fidl_alignment_v1:"0" fidl_size_v1_no_ee:"24" fidl_alignment_v1_no_ee:"0"`
-	Result BaseSocketGetPeerNameResult `fidl:"0" fidl_offset_v1:"0" fidl_offset_v1_no_ee:"0"`
+	_      struct{}                    `fidl:"s" fidl_size_v1:"24" fidl_alignment_v1:"0"`
+	Result BaseSocketGetPeerNameResult `fidl:"16" fidl_offset_v1:"0"`
 }
 
 var _mdatagramSocketGetPeerNameResponse = _bindings.CreateLazyMarshaler(datagramSocketGetPeerNameResponse{})
@@ -2424,10 +2907,10 @@ func (msg *datagramSocketGetPeerNameResponse) Marshaler() _bindings.Marshaler {
 }
 
 type datagramSocketSetSockOptRequest struct {
-	_       struct{} `fidl:"s,24,0" fidl_size_v1:"24" fidl_alignment_v1:"0" fidl_size_v1_no_ee:"24" fidl_alignment_v1_no_ee:"0"`
-	Level   int16    `fidl:"0" fidl_offset_v1:"0" fidl_offset_v1_no_ee:"0"`
-	Optname int16    `fidl:"2" fidl_offset_v1:"2" fidl_offset_v1_no_ee:"2"`
-	Optval  []uint8  `fidl:"8,900" fidl_offset_v1:"8" fidl_offset_v1_no_ee:"8"`
+	_       struct{} `fidl:"s" fidl_size_v1:"24" fidl_alignment_v1:"0"`
+	Level   int16    `fidl:"16" fidl_offset_v1:"0"`
+	Optname int16    `fidl:"18" fidl_offset_v1:"2"`
+	Optval  []uint8  `fidl:"24,900" fidl_offset_v1:"8"`
 }
 
 var _mdatagramSocketSetSockOptRequest = _bindings.CreateLazyMarshaler(datagramSocketSetSockOptRequest{})
@@ -2437,8 +2920,8 @@ func (msg *datagramSocketSetSockOptRequest) Marshaler() _bindings.Marshaler {
 }
 
 type datagramSocketSetSockOptResponse struct {
-	_      struct{}                   `fidl:"s,8,0" fidl_size_v1:"24" fidl_alignment_v1:"0" fidl_size_v1_no_ee:"24" fidl_alignment_v1_no_ee:"0"`
-	Result BaseSocketSetSockOptResult `fidl:"0" fidl_offset_v1:"0" fidl_offset_v1_no_ee:"0"`
+	_      struct{}                   `fidl:"s" fidl_size_v1:"24" fidl_alignment_v1:"0"`
+	Result BaseSocketSetSockOptResult `fidl:"16" fidl_offset_v1:"0"`
 }
 
 var _mdatagramSocketSetSockOptResponse = _bindings.CreateLazyMarshaler(datagramSocketSetSockOptResponse{})
@@ -2448,9 +2931,9 @@ func (msg *datagramSocketSetSockOptResponse) Marshaler() _bindings.Marshaler {
 }
 
 type datagramSocketGetSockOptRequest struct {
-	_       struct{} `fidl:"s,8,0" fidl_size_v1:"8" fidl_alignment_v1:"0" fidl_size_v1_no_ee:"8" fidl_alignment_v1_no_ee:"0"`
-	Level   int16    `fidl:"0" fidl_offset_v1:"0" fidl_offset_v1_no_ee:"0"`
-	Optname int16    `fidl:"2" fidl_offset_v1:"2" fidl_offset_v1_no_ee:"2"`
+	_       struct{} `fidl:"s" fidl_size_v1:"8" fidl_alignment_v1:"0"`
+	Level   int16    `fidl:"16" fidl_offset_v1:"0"`
+	Optname int16    `fidl:"18" fidl_offset_v1:"2"`
 }
 
 var _mdatagramSocketGetSockOptRequest = _bindings.CreateLazyMarshaler(datagramSocketGetSockOptRequest{})
@@ -2460,8 +2943,8 @@ func (msg *datagramSocketGetSockOptRequest) Marshaler() _bindings.Marshaler {
 }
 
 type datagramSocketGetSockOptResponse struct {
-	_      struct{}                   `fidl:"s,24,0" fidl_size_v1:"24" fidl_alignment_v1:"0" fidl_size_v1_no_ee:"24" fidl_alignment_v1_no_ee:"0"`
-	Result BaseSocketGetSockOptResult `fidl:"0" fidl_offset_v1:"0" fidl_offset_v1_no_ee:"0"`
+	_      struct{}                   `fidl:"s" fidl_size_v1:"24" fidl_alignment_v1:"0"`
+	Result BaseSocketGetSockOptResult `fidl:"16" fidl_offset_v1:"0"`
 }
 
 var _mdatagramSocketGetSockOptResponse = _bindings.CreateLazyMarshaler(datagramSocketGetSockOptResponse{})
@@ -2471,8 +2954,8 @@ func (msg *datagramSocketGetSockOptResponse) Marshaler() _bindings.Marshaler {
 }
 
 type datagramSocketShutdownRequest struct {
-	_   struct{} `fidl:"s,8,0" fidl_size_v1:"8" fidl_alignment_v1:"0" fidl_size_v1_no_ee:"8" fidl_alignment_v1_no_ee:"0"`
-	How int16    `fidl:"0" fidl_offset_v1:"0" fidl_offset_v1_no_ee:"0"`
+	_   struct{} `fidl:"s" fidl_size_v1:"8" fidl_alignment_v1:"0"`
+	How int16    `fidl:"16" fidl_offset_v1:"0"`
 }
 
 var _mdatagramSocketShutdownRequest = _bindings.CreateLazyMarshaler(datagramSocketShutdownRequest{})
@@ -2482,8 +2965,8 @@ func (msg *datagramSocketShutdownRequest) Marshaler() _bindings.Marshaler {
 }
 
 type datagramSocketShutdownResponse struct {
-	_      struct{}                     `fidl:"s,8,0" fidl_size_v1:"24" fidl_alignment_v1:"0" fidl_size_v1_no_ee:"24" fidl_alignment_v1_no_ee:"0"`
-	Result DatagramSocketShutdownResult `fidl:"0" fidl_offset_v1:"0" fidl_offset_v1_no_ee:"0"`
+	_      struct{}                     `fidl:"s" fidl_size_v1:"24" fidl_alignment_v1:"0"`
+	Result DatagramSocketShutdownResult `fidl:"16" fidl_offset_v1:"0"`
 }
 
 var _mdatagramSocketShutdownResponse = _bindings.CreateLazyMarshaler(datagramSocketShutdownResponse{})
@@ -2493,11 +2976,11 @@ func (msg *datagramSocketShutdownResponse) Marshaler() _bindings.Marshaler {
 }
 
 type datagramSocketRecvMsgRequest struct {
-	_          struct{} `fidl:"s,16,0" fidl_size_v1:"16" fidl_alignment_v1:"0" fidl_size_v1_no_ee:"16" fidl_alignment_v1_no_ee:"0"`
-	AddrLen    uint32   `fidl:"0" fidl_offset_v1:"0" fidl_offset_v1_no_ee:"0"`
-	DataLen    uint32   `fidl:"4" fidl_offset_v1:"4" fidl_offset_v1_no_ee:"4"`
-	ControlLen uint32   `fidl:"8" fidl_offset_v1:"8" fidl_offset_v1_no_ee:"8"`
-	Flags      int16    `fidl:"12" fidl_offset_v1:"12" fidl_offset_v1_no_ee:"12"`
+	_          struct{} `fidl:"s" fidl_size_v1:"16" fidl_alignment_v1:"0"`
+	AddrLen    uint32   `fidl:"16" fidl_offset_v1:"0"`
+	DataLen    uint32   `fidl:"20" fidl_offset_v1:"4"`
+	ControlLen uint32   `fidl:"24" fidl_offset_v1:"8"`
+	Flags      int16    `fidl:"28" fidl_offset_v1:"12"`
 }
 
 var _mdatagramSocketRecvMsgRequest = _bindings.CreateLazyMarshaler(datagramSocketRecvMsgRequest{})
@@ -2507,8 +2990,8 @@ func (msg *datagramSocketRecvMsgRequest) Marshaler() _bindings.Marshaler {
 }
 
 type datagramSocketRecvMsgResponse struct {
-	_      struct{}                    `fidl:"s,64,0" fidl_size_v1:"24" fidl_alignment_v1:"0" fidl_size_v1_no_ee:"24" fidl_alignment_v1_no_ee:"0"`
-	Result DatagramSocketRecvMsgResult `fidl:"0" fidl_offset_v1:"0" fidl_offset_v1_no_ee:"0"`
+	_      struct{}                    `fidl:"s" fidl_size_v1:"24" fidl_alignment_v1:"0"`
+	Result DatagramSocketRecvMsgResult `fidl:"16" fidl_offset_v1:"0"`
 }
 
 var _mdatagramSocketRecvMsgResponse = _bindings.CreateLazyMarshaler(datagramSocketRecvMsgResponse{})
@@ -2518,11 +3001,11 @@ func (msg *datagramSocketRecvMsgResponse) Marshaler() _bindings.Marshaler {
 }
 
 type datagramSocketSendMsgRequest struct {
-	_       struct{}  `fidl:"s,56,0" fidl_size_v1:"56" fidl_alignment_v1:"0" fidl_size_v1_no_ee:"56" fidl_alignment_v1_no_ee:"0"`
-	Addr    []uint8   `fidl:"0,128" fidl_offset_v1:"0" fidl_offset_v1_no_ee:"0"`
-	Data    [][]uint8 `fidl:"16,," fidl_offset_v1:"16" fidl_offset_v1_no_ee:"16"`
-	Control []uint8   `fidl:"32," fidl_offset_v1:"32" fidl_offset_v1_no_ee:"32"`
-	Flags   int16     `fidl:"48" fidl_offset_v1:"48" fidl_offset_v1_no_ee:"48"`
+	_       struct{}  `fidl:"s" fidl_size_v1:"56" fidl_alignment_v1:"0"`
+	Addr    []uint8   `fidl:"16,128" fidl_offset_v1:"0"`
+	Data    [][]uint8 `fidl:"32,," fidl_offset_v1:"16"`
+	Control []uint8   `fidl:"48," fidl_offset_v1:"32"`
+	Flags   int16     `fidl:"64" fidl_offset_v1:"48"`
 }
 
 var _mdatagramSocketSendMsgRequest = _bindings.CreateLazyMarshaler(datagramSocketSendMsgRequest{})
@@ -2532,8 +3015,8 @@ func (msg *datagramSocketSendMsgRequest) Marshaler() _bindings.Marshaler {
 }
 
 type datagramSocketSendMsgResponse struct {
-	_      struct{}                    `fidl:"s,16,0" fidl_size_v1:"24" fidl_alignment_v1:"0" fidl_size_v1_no_ee:"24" fidl_alignment_v1_no_ee:"0"`
-	Result DatagramSocketSendMsgResult `fidl:"0" fidl_offset_v1:"0" fidl_offset_v1_no_ee:"0"`
+	_      struct{}                    `fidl:"s" fidl_size_v1:"24" fidl_alignment_v1:"0"`
+	Result DatagramSocketSendMsgResult `fidl:"16" fidl_offset_v1:"0"`
 }
 
 var _mdatagramSocketSendMsgResponse = _bindings.CreateLazyMarshaler(datagramSocketSendMsgResponse{})
@@ -2766,6 +3249,102 @@ func (p *DatagramSocketInterface) SendMsg(addr []uint8, data [][]uint8, control 
 // additional information about the state of the socket such as readiness or shutdown-ness.
 //
 // All methods on this type are nonblocking; their exact behaviors match their Linux counterparts.
+type DatagramSocketWithCtx interface {
+	// Create another connection to the same remote object.
+	//
+	// `flags` may be any of:
+	//
+	// - `OPEN_RIGHT_*`
+	// - `OPEN_FLAG_APPEND`
+	// - `OPEN_FLAG_NO_REMOTE`
+	// - `OPEN_FLAG_DESCRIBE`
+	// - `CLONE_FLAG_SAME_RIGHTS`
+	//
+	// All other flags are ignored.
+	//
+	// The `OPEN_RIGHT_*` bits in `flags` request corresponding rights over the resulting
+	// cloned object.
+	// The cloned object must have rights less than or equal to the original object.
+	// Alternatively, pass `CLONE_FLAG_SAME_RIGHTS` to inherit the rights on the source connection.
+	// It is invalid to pass any of the `OPEN_RIGHT_*` flags together with
+	// `CLONE_FLAG_SAME_RIGHTS`.
+	Clone(ctx_ _bindings.Context, flags uint32, object fuchsiaio.NodeInterfaceRequest) error
+	// Terminates connection with object.
+	//
+	// This method does not require any rights.
+	Close(ctx_ _bindings.Context) (int32, error)
+	// Returns extra information about the type of the object.
+	// If the `Describe` operation fails, the connection is closed.
+	//
+	// This method does not require any rights.
+	Describe(ctx_ _bindings.Context) (fuchsiaio.NodeInfo, error)
+	// An event produced eagerly by a FIDL server if requested by `OPEN_FLAG_DESCRIBE`.
+	//
+	// Indicates the success or failure of the open operation, and optionally describes the
+	// object. If the status is `ZX_OK`, `info` contains descriptive information about the object
+	// (the same as would be returned by `Describe`).
+	// Synchronizes updates to the node to the underlying media, if it exists.
+	//
+	// This method does not require any rights.
+	Sync(ctx_ _bindings.Context) (int32, error)
+	// Acquires information about the node.
+	//
+	// This method does not require any rights.
+	GetAttr(ctx_ _bindings.Context) (int32, fuchsiaio.NodeAttributes, error)
+	// Updates information about the node.
+	// `flags` may be any of `NODE_ATTRIBUTE_FLAG_*`.
+	//
+	// This method requires following rights: `OPEN_RIGHT_WRITABLE`.
+	SetAttr(ctx_ _bindings.Context, flags uint32, attributes fuchsiaio.NodeAttributes) (int32, error)
+	// Acquires the `Directory.Open` rights and flags used to access this file.
+	//
+	// This method does not require any rights.
+	// This method has the same functionality as GetFlags for File and is
+	// meant as an in-progress replacement.
+	NodeGetFlags(ctx_ _bindings.Context) (int32, uint32, error)
+	// Changes the `Directory.Open` flags used to access the file.
+	// Supported flags which can be turned on / off:
+	// - `OPEN_FLAG_APPEND`
+	//
+	// This method does not require any rights.
+	// This method has the same functionality as SetFlags for File and is
+	// meant as an in-progress replacement.
+	NodeSetFlags(ctx_ _bindings.Context, flags uint32) (int32, error)
+	// Sets the local address used for the socket.
+	Bind(ctx_ _bindings.Context, addr []uint8) (BaseSocketBindResult, error)
+	// Initiates a connection to a remote address.
+	Connect(ctx_ _bindings.Context, addr []uint8) (BaseSocketConnectResult, error)
+	// Retrieves the local socket address.
+	GetSockName(ctx_ _bindings.Context) (BaseSocketGetSockNameResult, error)
+	// Retrieves the remote socket address.
+	GetPeerName(ctx_ _bindings.Context) (BaseSocketGetPeerNameResult, error)
+	// Sets the value of a socket option.
+	SetSockOpt(ctx_ _bindings.Context, level int16, optname int16, optval []uint8) (BaseSocketSetSockOptResult, error)
+	// Retrieves the value of a socket option.
+	GetSockOpt(ctx_ _bindings.Context, level int16, optname int16) (BaseSocketGetSockOptResult, error)
+	// Shuts down part of the socket.
+	Shutdown(ctx_ _bindings.Context, how int16) (DatagramSocketShutdownResult, error)
+	// Receives a message from the socket.
+	RecvMsg(ctx_ _bindings.Context, addrLen uint32, dataLen uint32, controlLen uint32, flags int16) (DatagramSocketRecvMsgResult, error)
+	// Sends a message on the socket.
+	SendMsg(ctx_ _bindings.Context, addr []uint8, data [][]uint8, control []uint8, flags int16) (DatagramSocketSendMsgResult, error)
+}
+
+type DatagramSocketWithCtxTransitionalBase struct{}
+
+func (_ *DatagramSocketWithCtxTransitionalBase) NodeGetFlags(ctx_ _bindings.Context) (int32, uint32, error) {
+	panic("Not Implemented")
+}
+func (_ *DatagramSocketWithCtxTransitionalBase) NodeSetFlags(ctx_ _bindings.Context, flags uint32) (int32, error) {
+	panic("Not Implemented")
+}
+
+// A datagram socket.
+//
+// This type's [`fuchsia.io.Node/Describe`] method returns an eventpair which is used to signal
+// additional information about the state of the socket such as readiness or shutdown-ness.
+//
+// All methods on this type are nonblocking; their exact behaviors match their Linux counterparts.
 type DatagramSocket interface {
 	// Create another connection to the same remote object.
 	//
@@ -2865,6 +3444,171 @@ func NewDatagramSocketInterfaceRequest() (DatagramSocketInterfaceRequest, *Datag
 
 type DatagramSocketStub struct {
 	Impl DatagramSocket
+}
+
+func (s_ *DatagramSocketStub) DispatchImpl(ctx_ _bindings.Context, ordinal_ uint64, data_ []byte, handles_ []_zx.Handle) (_bindings.Message, bool, error) {
+	switch ordinal_ {
+	case DatagramSocketCloneOrdinal:
+		fallthrough
+	case DatagramSocketCloneGenOrdinal:
+		in_ := datagramSocketCloneRequest{}
+		if _, _, err_ := _bindings.UnmarshalWithContext(ctx_.GetMarshalerContext(), data_, handles_, &in_); err_ != nil {
+			return nil, false, err_
+		}
+		err_ := s_.Impl.Clone(in_.Flags, in_.Object)
+		return nil, false, err_
+	case DatagramSocketCloseOrdinal:
+		fallthrough
+	case DatagramSocketCloseGenOrdinal:
+		s, err_ := s_.Impl.Close()
+		out_ := datagramSocketCloseResponse{}
+		out_.S = s
+		return &out_, true, err_
+	case DatagramSocketDescribeOrdinal:
+		fallthrough
+	case DatagramSocketDescribeGenOrdinal:
+		info, err_ := s_.Impl.Describe()
+		out_ := datagramSocketDescribeResponse{}
+		out_.Info = info
+		return &out_, true, err_
+	case DatagramSocketSyncOrdinal:
+		fallthrough
+	case DatagramSocketSyncGenOrdinal:
+		s, err_ := s_.Impl.Sync()
+		out_ := datagramSocketSyncResponse{}
+		out_.S = s
+		return &out_, true, err_
+	case DatagramSocketGetAttrOrdinal:
+		fallthrough
+	case DatagramSocketGetAttrGenOrdinal:
+		s, attributes, err_ := s_.Impl.GetAttr()
+		out_ := datagramSocketGetAttrResponse{}
+		out_.S = s
+		out_.Attributes = attributes
+		return &out_, true, err_
+	case DatagramSocketSetAttrOrdinal:
+		fallthrough
+	case DatagramSocketSetAttrGenOrdinal:
+		in_ := datagramSocketSetAttrRequest{}
+		if _, _, err_ := _bindings.UnmarshalWithContext(ctx_.GetMarshalerContext(), data_, handles_, &in_); err_ != nil {
+			return nil, false, err_
+		}
+		s, err_ := s_.Impl.SetAttr(in_.Flags, in_.Attributes)
+		out_ := datagramSocketSetAttrResponse{}
+		out_.S = s
+		return &out_, true, err_
+	case DatagramSocketNodeGetFlagsOrdinal:
+		fallthrough
+	case DatagramSocketNodeGetFlagsGenOrdinal:
+		s, flags, err_ := s_.Impl.NodeGetFlags()
+		out_ := datagramSocketNodeGetFlagsResponse{}
+		out_.S = s
+		out_.Flags = flags
+		return &out_, true, err_
+	case DatagramSocketNodeSetFlagsOrdinal:
+		fallthrough
+	case DatagramSocketNodeSetFlagsGenOrdinal:
+		in_ := datagramSocketNodeSetFlagsRequest{}
+		if _, _, err_ := _bindings.UnmarshalWithContext(ctx_.GetMarshalerContext(), data_, handles_, &in_); err_ != nil {
+			return nil, false, err_
+		}
+		s, err_ := s_.Impl.NodeSetFlags(in_.Flags)
+		out_ := datagramSocketNodeSetFlagsResponse{}
+		out_.S = s
+		return &out_, true, err_
+	case DatagramSocketBindOrdinal:
+		fallthrough
+	case DatagramSocketBindGenOrdinal:
+		in_ := datagramSocketBindRequest{}
+		if _, _, err_ := _bindings.UnmarshalWithContext(ctx_.GetMarshalerContext(), data_, handles_, &in_); err_ != nil {
+			return nil, false, err_
+		}
+		result, err_ := s_.Impl.Bind(in_.Addr)
+		out_ := datagramSocketBindResponse{}
+		out_.Result = result
+		return &out_, true, err_
+	case DatagramSocketConnectOrdinal:
+		fallthrough
+	case DatagramSocketConnectGenOrdinal:
+		in_ := datagramSocketConnectRequest{}
+		if _, _, err_ := _bindings.UnmarshalWithContext(ctx_.GetMarshalerContext(), data_, handles_, &in_); err_ != nil {
+			return nil, false, err_
+		}
+		result, err_ := s_.Impl.Connect(in_.Addr)
+		out_ := datagramSocketConnectResponse{}
+		out_.Result = result
+		return &out_, true, err_
+	case DatagramSocketGetSockNameOrdinal:
+		fallthrough
+	case DatagramSocketGetSockNameGenOrdinal:
+		result, err_ := s_.Impl.GetSockName()
+		out_ := datagramSocketGetSockNameResponse{}
+		out_.Result = result
+		return &out_, true, err_
+	case DatagramSocketGetPeerNameOrdinal:
+		fallthrough
+	case DatagramSocketGetPeerNameGenOrdinal:
+		result, err_ := s_.Impl.GetPeerName()
+		out_ := datagramSocketGetPeerNameResponse{}
+		out_.Result = result
+		return &out_, true, err_
+	case DatagramSocketSetSockOptOrdinal:
+		fallthrough
+	case DatagramSocketSetSockOptGenOrdinal:
+		in_ := datagramSocketSetSockOptRequest{}
+		if _, _, err_ := _bindings.UnmarshalWithContext(ctx_.GetMarshalerContext(), data_, handles_, &in_); err_ != nil {
+			return nil, false, err_
+		}
+		result, err_ := s_.Impl.SetSockOpt(in_.Level, in_.Optname, in_.Optval)
+		out_ := datagramSocketSetSockOptResponse{}
+		out_.Result = result
+		return &out_, true, err_
+	case DatagramSocketGetSockOptOrdinal:
+		fallthrough
+	case DatagramSocketGetSockOptGenOrdinal:
+		in_ := datagramSocketGetSockOptRequest{}
+		if _, _, err_ := _bindings.UnmarshalWithContext(ctx_.GetMarshalerContext(), data_, handles_, &in_); err_ != nil {
+			return nil, false, err_
+		}
+		result, err_ := s_.Impl.GetSockOpt(in_.Level, in_.Optname)
+		out_ := datagramSocketGetSockOptResponse{}
+		out_.Result = result
+		return &out_, true, err_
+	case DatagramSocketShutdownOrdinal:
+		fallthrough
+	case DatagramSocketShutdownGenOrdinal:
+		in_ := datagramSocketShutdownRequest{}
+		if _, _, err_ := _bindings.UnmarshalWithContext(ctx_.GetMarshalerContext(), data_, handles_, &in_); err_ != nil {
+			return nil, false, err_
+		}
+		result, err_ := s_.Impl.Shutdown(in_.How)
+		out_ := datagramSocketShutdownResponse{}
+		out_.Result = result
+		return &out_, true, err_
+	case DatagramSocketRecvMsgOrdinal:
+		fallthrough
+	case DatagramSocketRecvMsgGenOrdinal:
+		in_ := datagramSocketRecvMsgRequest{}
+		if _, _, err_ := _bindings.UnmarshalWithContext(ctx_.GetMarshalerContext(), data_, handles_, &in_); err_ != nil {
+			return nil, false, err_
+		}
+		result, err_ := s_.Impl.RecvMsg(in_.AddrLen, in_.DataLen, in_.ControlLen, in_.Flags)
+		out_ := datagramSocketRecvMsgResponse{}
+		out_.Result = result
+		return &out_, true, err_
+	case DatagramSocketSendMsgOrdinal:
+		fallthrough
+	case DatagramSocketSendMsgGenOrdinal:
+		in_ := datagramSocketSendMsgRequest{}
+		if _, _, err_ := _bindings.UnmarshalWithContext(ctx_.GetMarshalerContext(), data_, handles_, &in_); err_ != nil {
+			return nil, false, err_
+		}
+		result, err_ := s_.Impl.SendMsg(in_.Addr, in_.Data, in_.Control, in_.Flags)
+		out_ := datagramSocketSendMsgResponse{}
+		out_.Result = result
+		return &out_, true, err_
+	}
+	return nil, false, _bindings.ErrUnknownOrdinal
 }
 
 func (s_ *DatagramSocketStub) DispatchImplWithCtx(ordinal_ uint64, ctx_ _bindings.MarshalerContext, data_ []byte, handles_ []_zx.Handle) (_bindings.Message, bool, error) {
@@ -3093,9 +3837,9 @@ const (
 )
 
 type streamSocketCloneRequest struct {
-	_      struct{}                       `fidl:"s,8,0" fidl_size_v1:"8" fidl_alignment_v1:"0" fidl_size_v1_no_ee:"8" fidl_alignment_v1_no_ee:"0"`
-	Flags  uint32                         `fidl:"0" fidl_offset_v1:"0" fidl_offset_v1_no_ee:"0"`
-	Object fuchsiaio.NodeInterfaceRequest `fidl:"4,0" fidl_offset_v1:"4" fidl_offset_v1_no_ee:"4"`
+	_      struct{}                       `fidl:"s" fidl_size_v1:"8" fidl_alignment_v1:"0"`
+	Flags  uint32                         `fidl:"16" fidl_offset_v1:"0"`
+	Object fuchsiaio.NodeInterfaceRequest `fidl:"20,0" fidl_offset_v1:"4"`
 }
 
 var _mstreamSocketCloneRequest = _bindings.CreateLazyMarshaler(streamSocketCloneRequest{})
@@ -3105,8 +3849,8 @@ func (msg *streamSocketCloneRequest) Marshaler() _bindings.Marshaler {
 }
 
 type streamSocketCloseResponse struct {
-	_ struct{} `fidl:"s,8,0" fidl_size_v1:"8" fidl_alignment_v1:"0" fidl_size_v1_no_ee:"8" fidl_alignment_v1_no_ee:"0"`
-	S int32    `fidl:"0" fidl_offset_v1:"0" fidl_offset_v1_no_ee:"0"`
+	_ struct{} `fidl:"s" fidl_size_v1:"8" fidl_alignment_v1:"0"`
+	S int32    `fidl:"16" fidl_offset_v1:"0"`
 }
 
 var _mstreamSocketCloseResponse = _bindings.CreateLazyMarshaler(streamSocketCloseResponse{})
@@ -3116,8 +3860,8 @@ func (msg *streamSocketCloseResponse) Marshaler() _bindings.Marshaler {
 }
 
 type streamSocketDescribeResponse struct {
-	_    struct{}           `fidl:"s,32,0" fidl_size_v1:"24" fidl_alignment_v1:"0" fidl_size_v1_no_ee:"24" fidl_alignment_v1_no_ee:"0"`
-	Info fuchsiaio.NodeInfo `fidl:"0" fidl_offset_v1:"0" fidl_offset_v1_no_ee:"0"`
+	_    struct{}           `fidl:"s" fidl_size_v1:"24" fidl_alignment_v1:"0"`
+	Info fuchsiaio.NodeInfo `fidl:"16" fidl_offset_v1:"0"`
 }
 
 var _mstreamSocketDescribeResponse = _bindings.CreateLazyMarshaler(streamSocketDescribeResponse{})
@@ -3127,9 +3871,9 @@ func (msg *streamSocketDescribeResponse) Marshaler() _bindings.Marshaler {
 }
 
 type streamSocketOnOpenResponse struct {
-	_    struct{}            `fidl:"s,16,0" fidl_size_v1:"32" fidl_alignment_v1:"0" fidl_size_v1_no_ee:"32" fidl_alignment_v1_no_ee:"0"`
-	S    int32               `fidl:"0" fidl_offset_v1:"0" fidl_offset_v1_no_ee:"0"`
-	Info *fuchsiaio.NodeInfo `fidl:"8" fidl_offset_v1:"8" fidl_offset_v1_no_ee:"8"`
+	_    struct{}            `fidl:"s" fidl_size_v1:"32" fidl_alignment_v1:"0"`
+	S    int32               `fidl:"16" fidl_offset_v1:"0"`
+	Info *fuchsiaio.NodeInfo `fidl:"24" fidl_offset_v1:"8"`
 }
 
 var _mstreamSocketOnOpenResponse = _bindings.CreateLazyMarshaler(streamSocketOnOpenResponse{})
@@ -3139,8 +3883,8 @@ func (msg *streamSocketOnOpenResponse) Marshaler() _bindings.Marshaler {
 }
 
 type streamSocketSyncResponse struct {
-	_ struct{} `fidl:"s,8,0" fidl_size_v1:"8" fidl_alignment_v1:"0" fidl_size_v1_no_ee:"8" fidl_alignment_v1_no_ee:"0"`
-	S int32    `fidl:"0" fidl_offset_v1:"0" fidl_offset_v1_no_ee:"0"`
+	_ struct{} `fidl:"s" fidl_size_v1:"8" fidl_alignment_v1:"0"`
+	S int32    `fidl:"16" fidl_offset_v1:"0"`
 }
 
 var _mstreamSocketSyncResponse = _bindings.CreateLazyMarshaler(streamSocketSyncResponse{})
@@ -3150,9 +3894,9 @@ func (msg *streamSocketSyncResponse) Marshaler() _bindings.Marshaler {
 }
 
 type streamSocketGetAttrResponse struct {
-	_          struct{}                 `fidl:"s,64,0" fidl_size_v1:"64" fidl_alignment_v1:"0" fidl_size_v1_no_ee:"64" fidl_alignment_v1_no_ee:"0"`
-	S          int32                    `fidl:"0" fidl_offset_v1:"0" fidl_offset_v1_no_ee:"0"`
-	Attributes fuchsiaio.NodeAttributes `fidl:"8" fidl_offset_v1:"8" fidl_offset_v1_no_ee:"8"`
+	_          struct{}                 `fidl:"s" fidl_size_v1:"64" fidl_alignment_v1:"0"`
+	S          int32                    `fidl:"16" fidl_offset_v1:"0"`
+	Attributes fuchsiaio.NodeAttributes `fidl:"24" fidl_offset_v1:"8"`
 }
 
 var _mstreamSocketGetAttrResponse = _bindings.CreateLazyMarshaler(streamSocketGetAttrResponse{})
@@ -3162,9 +3906,9 @@ func (msg *streamSocketGetAttrResponse) Marshaler() _bindings.Marshaler {
 }
 
 type streamSocketSetAttrRequest struct {
-	_          struct{}                 `fidl:"s,64,0" fidl_size_v1:"64" fidl_alignment_v1:"0" fidl_size_v1_no_ee:"64" fidl_alignment_v1_no_ee:"0"`
-	Flags      uint32                   `fidl:"0" fidl_offset_v1:"0" fidl_offset_v1_no_ee:"0"`
-	Attributes fuchsiaio.NodeAttributes `fidl:"8" fidl_offset_v1:"8" fidl_offset_v1_no_ee:"8"`
+	_          struct{}                 `fidl:"s" fidl_size_v1:"64" fidl_alignment_v1:"0"`
+	Flags      uint32                   `fidl:"16" fidl_offset_v1:"0"`
+	Attributes fuchsiaio.NodeAttributes `fidl:"24" fidl_offset_v1:"8"`
 }
 
 var _mstreamSocketSetAttrRequest = _bindings.CreateLazyMarshaler(streamSocketSetAttrRequest{})
@@ -3174,8 +3918,8 @@ func (msg *streamSocketSetAttrRequest) Marshaler() _bindings.Marshaler {
 }
 
 type streamSocketSetAttrResponse struct {
-	_ struct{} `fidl:"s,8,0" fidl_size_v1:"8" fidl_alignment_v1:"0" fidl_size_v1_no_ee:"8" fidl_alignment_v1_no_ee:"0"`
-	S int32    `fidl:"0" fidl_offset_v1:"0" fidl_offset_v1_no_ee:"0"`
+	_ struct{} `fidl:"s" fidl_size_v1:"8" fidl_alignment_v1:"0"`
+	S int32    `fidl:"16" fidl_offset_v1:"0"`
 }
 
 var _mstreamSocketSetAttrResponse = _bindings.CreateLazyMarshaler(streamSocketSetAttrResponse{})
@@ -3185,9 +3929,9 @@ func (msg *streamSocketSetAttrResponse) Marshaler() _bindings.Marshaler {
 }
 
 type streamSocketNodeGetFlagsResponse struct {
-	_     struct{} `fidl:"s,8,0" fidl_size_v1:"8" fidl_alignment_v1:"0" fidl_size_v1_no_ee:"8" fidl_alignment_v1_no_ee:"0"`
-	S     int32    `fidl:"0" fidl_offset_v1:"0" fidl_offset_v1_no_ee:"0"`
-	Flags uint32   `fidl:"4" fidl_offset_v1:"4" fidl_offset_v1_no_ee:"4"`
+	_     struct{} `fidl:"s" fidl_size_v1:"8" fidl_alignment_v1:"0"`
+	S     int32    `fidl:"16" fidl_offset_v1:"0"`
+	Flags uint32   `fidl:"20" fidl_offset_v1:"4"`
 }
 
 var _mstreamSocketNodeGetFlagsResponse = _bindings.CreateLazyMarshaler(streamSocketNodeGetFlagsResponse{})
@@ -3197,8 +3941,8 @@ func (msg *streamSocketNodeGetFlagsResponse) Marshaler() _bindings.Marshaler {
 }
 
 type streamSocketNodeSetFlagsRequest struct {
-	_     struct{} `fidl:"s,8,0" fidl_size_v1:"8" fidl_alignment_v1:"0" fidl_size_v1_no_ee:"8" fidl_alignment_v1_no_ee:"0"`
-	Flags uint32   `fidl:"0" fidl_offset_v1:"0" fidl_offset_v1_no_ee:"0"`
+	_     struct{} `fidl:"s" fidl_size_v1:"8" fidl_alignment_v1:"0"`
+	Flags uint32   `fidl:"16" fidl_offset_v1:"0"`
 }
 
 var _mstreamSocketNodeSetFlagsRequest = _bindings.CreateLazyMarshaler(streamSocketNodeSetFlagsRequest{})
@@ -3208,8 +3952,8 @@ func (msg *streamSocketNodeSetFlagsRequest) Marshaler() _bindings.Marshaler {
 }
 
 type streamSocketNodeSetFlagsResponse struct {
-	_ struct{} `fidl:"s,8,0" fidl_size_v1:"8" fidl_alignment_v1:"0" fidl_size_v1_no_ee:"8" fidl_alignment_v1_no_ee:"0"`
-	S int32    `fidl:"0" fidl_offset_v1:"0" fidl_offset_v1_no_ee:"0"`
+	_ struct{} `fidl:"s" fidl_size_v1:"8" fidl_alignment_v1:"0"`
+	S int32    `fidl:"16" fidl_offset_v1:"0"`
 }
 
 var _mstreamSocketNodeSetFlagsResponse = _bindings.CreateLazyMarshaler(streamSocketNodeSetFlagsResponse{})
@@ -3219,8 +3963,8 @@ func (msg *streamSocketNodeSetFlagsResponse) Marshaler() _bindings.Marshaler {
 }
 
 type streamSocketBindRequest struct {
-	_    struct{} `fidl:"s,16,0" fidl_size_v1:"16" fidl_alignment_v1:"0" fidl_size_v1_no_ee:"16" fidl_alignment_v1_no_ee:"0"`
-	Addr []uint8  `fidl:"0,128" fidl_offset_v1:"0" fidl_offset_v1_no_ee:"0"`
+	_    struct{} `fidl:"s" fidl_size_v1:"16" fidl_alignment_v1:"0"`
+	Addr []uint8  `fidl:"16,128" fidl_offset_v1:"0"`
 }
 
 var _mstreamSocketBindRequest = _bindings.CreateLazyMarshaler(streamSocketBindRequest{})
@@ -3230,8 +3974,8 @@ func (msg *streamSocketBindRequest) Marshaler() _bindings.Marshaler {
 }
 
 type streamSocketBindResponse struct {
-	_      struct{}             `fidl:"s,8,0" fidl_size_v1:"24" fidl_alignment_v1:"0" fidl_size_v1_no_ee:"24" fidl_alignment_v1_no_ee:"0"`
-	Result BaseSocketBindResult `fidl:"0" fidl_offset_v1:"0" fidl_offset_v1_no_ee:"0"`
+	_      struct{}             `fidl:"s" fidl_size_v1:"24" fidl_alignment_v1:"0"`
+	Result BaseSocketBindResult `fidl:"16" fidl_offset_v1:"0"`
 }
 
 var _mstreamSocketBindResponse = _bindings.CreateLazyMarshaler(streamSocketBindResponse{})
@@ -3241,8 +3985,8 @@ func (msg *streamSocketBindResponse) Marshaler() _bindings.Marshaler {
 }
 
 type streamSocketConnectRequest struct {
-	_    struct{} `fidl:"s,16,0" fidl_size_v1:"16" fidl_alignment_v1:"0" fidl_size_v1_no_ee:"16" fidl_alignment_v1_no_ee:"0"`
-	Addr []uint8  `fidl:"0,128" fidl_offset_v1:"0" fidl_offset_v1_no_ee:"0"`
+	_    struct{} `fidl:"s" fidl_size_v1:"16" fidl_alignment_v1:"0"`
+	Addr []uint8  `fidl:"16,128" fidl_offset_v1:"0"`
 }
 
 var _mstreamSocketConnectRequest = _bindings.CreateLazyMarshaler(streamSocketConnectRequest{})
@@ -3252,8 +3996,8 @@ func (msg *streamSocketConnectRequest) Marshaler() _bindings.Marshaler {
 }
 
 type streamSocketConnectResponse struct {
-	_      struct{}                `fidl:"s,8,0" fidl_size_v1:"24" fidl_alignment_v1:"0" fidl_size_v1_no_ee:"24" fidl_alignment_v1_no_ee:"0"`
-	Result BaseSocketConnectResult `fidl:"0" fidl_offset_v1:"0" fidl_offset_v1_no_ee:"0"`
+	_      struct{}                `fidl:"s" fidl_size_v1:"24" fidl_alignment_v1:"0"`
+	Result BaseSocketConnectResult `fidl:"16" fidl_offset_v1:"0"`
 }
 
 var _mstreamSocketConnectResponse = _bindings.CreateLazyMarshaler(streamSocketConnectResponse{})
@@ -3263,8 +4007,8 @@ func (msg *streamSocketConnectResponse) Marshaler() _bindings.Marshaler {
 }
 
 type streamSocketGetSockNameResponse struct {
-	_      struct{}                    `fidl:"s,24,0" fidl_size_v1:"24" fidl_alignment_v1:"0" fidl_size_v1_no_ee:"24" fidl_alignment_v1_no_ee:"0"`
-	Result BaseSocketGetSockNameResult `fidl:"0" fidl_offset_v1:"0" fidl_offset_v1_no_ee:"0"`
+	_      struct{}                    `fidl:"s" fidl_size_v1:"24" fidl_alignment_v1:"0"`
+	Result BaseSocketGetSockNameResult `fidl:"16" fidl_offset_v1:"0"`
 }
 
 var _mstreamSocketGetSockNameResponse = _bindings.CreateLazyMarshaler(streamSocketGetSockNameResponse{})
@@ -3274,8 +4018,8 @@ func (msg *streamSocketGetSockNameResponse) Marshaler() _bindings.Marshaler {
 }
 
 type streamSocketGetPeerNameResponse struct {
-	_      struct{}                    `fidl:"s,24,0" fidl_size_v1:"24" fidl_alignment_v1:"0" fidl_size_v1_no_ee:"24" fidl_alignment_v1_no_ee:"0"`
-	Result BaseSocketGetPeerNameResult `fidl:"0" fidl_offset_v1:"0" fidl_offset_v1_no_ee:"0"`
+	_      struct{}                    `fidl:"s" fidl_size_v1:"24" fidl_alignment_v1:"0"`
+	Result BaseSocketGetPeerNameResult `fidl:"16" fidl_offset_v1:"0"`
 }
 
 var _mstreamSocketGetPeerNameResponse = _bindings.CreateLazyMarshaler(streamSocketGetPeerNameResponse{})
@@ -3285,10 +4029,10 @@ func (msg *streamSocketGetPeerNameResponse) Marshaler() _bindings.Marshaler {
 }
 
 type streamSocketSetSockOptRequest struct {
-	_       struct{} `fidl:"s,24,0" fidl_size_v1:"24" fidl_alignment_v1:"0" fidl_size_v1_no_ee:"24" fidl_alignment_v1_no_ee:"0"`
-	Level   int16    `fidl:"0" fidl_offset_v1:"0" fidl_offset_v1_no_ee:"0"`
-	Optname int16    `fidl:"2" fidl_offset_v1:"2" fidl_offset_v1_no_ee:"2"`
-	Optval  []uint8  `fidl:"8,900" fidl_offset_v1:"8" fidl_offset_v1_no_ee:"8"`
+	_       struct{} `fidl:"s" fidl_size_v1:"24" fidl_alignment_v1:"0"`
+	Level   int16    `fidl:"16" fidl_offset_v1:"0"`
+	Optname int16    `fidl:"18" fidl_offset_v1:"2"`
+	Optval  []uint8  `fidl:"24,900" fidl_offset_v1:"8"`
 }
 
 var _mstreamSocketSetSockOptRequest = _bindings.CreateLazyMarshaler(streamSocketSetSockOptRequest{})
@@ -3298,8 +4042,8 @@ func (msg *streamSocketSetSockOptRequest) Marshaler() _bindings.Marshaler {
 }
 
 type streamSocketSetSockOptResponse struct {
-	_      struct{}                   `fidl:"s,8,0" fidl_size_v1:"24" fidl_alignment_v1:"0" fidl_size_v1_no_ee:"24" fidl_alignment_v1_no_ee:"0"`
-	Result BaseSocketSetSockOptResult `fidl:"0" fidl_offset_v1:"0" fidl_offset_v1_no_ee:"0"`
+	_      struct{}                   `fidl:"s" fidl_size_v1:"24" fidl_alignment_v1:"0"`
+	Result BaseSocketSetSockOptResult `fidl:"16" fidl_offset_v1:"0"`
 }
 
 var _mstreamSocketSetSockOptResponse = _bindings.CreateLazyMarshaler(streamSocketSetSockOptResponse{})
@@ -3309,9 +4053,9 @@ func (msg *streamSocketSetSockOptResponse) Marshaler() _bindings.Marshaler {
 }
 
 type streamSocketGetSockOptRequest struct {
-	_       struct{} `fidl:"s,8,0" fidl_size_v1:"8" fidl_alignment_v1:"0" fidl_size_v1_no_ee:"8" fidl_alignment_v1_no_ee:"0"`
-	Level   int16    `fidl:"0" fidl_offset_v1:"0" fidl_offset_v1_no_ee:"0"`
-	Optname int16    `fidl:"2" fidl_offset_v1:"2" fidl_offset_v1_no_ee:"2"`
+	_       struct{} `fidl:"s" fidl_size_v1:"8" fidl_alignment_v1:"0"`
+	Level   int16    `fidl:"16" fidl_offset_v1:"0"`
+	Optname int16    `fidl:"18" fidl_offset_v1:"2"`
 }
 
 var _mstreamSocketGetSockOptRequest = _bindings.CreateLazyMarshaler(streamSocketGetSockOptRequest{})
@@ -3321,8 +4065,8 @@ func (msg *streamSocketGetSockOptRequest) Marshaler() _bindings.Marshaler {
 }
 
 type streamSocketGetSockOptResponse struct {
-	_      struct{}                   `fidl:"s,24,0" fidl_size_v1:"24" fidl_alignment_v1:"0" fidl_size_v1_no_ee:"24" fidl_alignment_v1_no_ee:"0"`
-	Result BaseSocketGetSockOptResult `fidl:"0" fidl_offset_v1:"0" fidl_offset_v1_no_ee:"0"`
+	_      struct{}                   `fidl:"s" fidl_size_v1:"24" fidl_alignment_v1:"0"`
+	Result BaseSocketGetSockOptResult `fidl:"16" fidl_offset_v1:"0"`
 }
 
 var _mstreamSocketGetSockOptResponse = _bindings.CreateLazyMarshaler(streamSocketGetSockOptResponse{})
@@ -3332,8 +4076,8 @@ func (msg *streamSocketGetSockOptResponse) Marshaler() _bindings.Marshaler {
 }
 
 type streamSocketListenRequest struct {
-	_       struct{} `fidl:"s,8,0" fidl_size_v1:"8" fidl_alignment_v1:"0" fidl_size_v1_no_ee:"8" fidl_alignment_v1_no_ee:"0"`
-	Backlog int16    `fidl:"0" fidl_offset_v1:"0" fidl_offset_v1_no_ee:"0"`
+	_       struct{} `fidl:"s" fidl_size_v1:"8" fidl_alignment_v1:"0"`
+	Backlog int16    `fidl:"16" fidl_offset_v1:"0"`
 }
 
 var _mstreamSocketListenRequest = _bindings.CreateLazyMarshaler(streamSocketListenRequest{})
@@ -3343,8 +4087,8 @@ func (msg *streamSocketListenRequest) Marshaler() _bindings.Marshaler {
 }
 
 type streamSocketListenResponse struct {
-	_      struct{}                 `fidl:"s,8,0" fidl_size_v1:"24" fidl_alignment_v1:"0" fidl_size_v1_no_ee:"24" fidl_alignment_v1_no_ee:"0"`
-	Result StreamSocketListenResult `fidl:"0" fidl_offset_v1:"0" fidl_offset_v1_no_ee:"0"`
+	_      struct{}                 `fidl:"s" fidl_size_v1:"24" fidl_alignment_v1:"0"`
+	Result StreamSocketListenResult `fidl:"16" fidl_offset_v1:"0"`
 }
 
 var _mstreamSocketListenResponse = _bindings.CreateLazyMarshaler(streamSocketListenResponse{})
@@ -3354,8 +4098,8 @@ func (msg *streamSocketListenResponse) Marshaler() _bindings.Marshaler {
 }
 
 type streamSocketAcceptRequest struct {
-	_     struct{} `fidl:"s,8,0" fidl_size_v1:"8" fidl_alignment_v1:"0" fidl_size_v1_no_ee:"8" fidl_alignment_v1_no_ee:"0"`
-	Flags int16    `fidl:"0" fidl_offset_v1:"0" fidl_offset_v1_no_ee:"0"`
+	_     struct{} `fidl:"s" fidl_size_v1:"8" fidl_alignment_v1:"0"`
+	Flags int16    `fidl:"16" fidl_offset_v1:"0"`
 }
 
 var _mstreamSocketAcceptRequest = _bindings.CreateLazyMarshaler(streamSocketAcceptRequest{})
@@ -3365,8 +4109,8 @@ func (msg *streamSocketAcceptRequest) Marshaler() _bindings.Marshaler {
 }
 
 type streamSocketAcceptResponse struct {
-	_      struct{}                 `fidl:"s,8,0" fidl_size_v1:"24" fidl_alignment_v1:"0" fidl_size_v1_no_ee:"24" fidl_alignment_v1_no_ee:"0"`
-	Result StreamSocketAcceptResult `fidl:"0" fidl_offset_v1:"0" fidl_offset_v1_no_ee:"0"`
+	_      struct{}                 `fidl:"s" fidl_size_v1:"24" fidl_alignment_v1:"0"`
+	Result StreamSocketAcceptResult `fidl:"16" fidl_offset_v1:"0"`
 }
 
 var _mstreamSocketAcceptResponse = _bindings.CreateLazyMarshaler(streamSocketAcceptResponse{})
@@ -3586,6 +4330,103 @@ func (p *StreamSocketInterface) Accept(flags int16) (StreamSocketAcceptResult, e
 // listening socket.
 //
 // All methods on this type are nonblocking; their exact behaviors match their Linux counterparts.
+type StreamSocketWithCtx interface {
+	// Create another connection to the same remote object.
+	//
+	// `flags` may be any of:
+	//
+	// - `OPEN_RIGHT_*`
+	// - `OPEN_FLAG_APPEND`
+	// - `OPEN_FLAG_NO_REMOTE`
+	// - `OPEN_FLAG_DESCRIBE`
+	// - `CLONE_FLAG_SAME_RIGHTS`
+	//
+	// All other flags are ignored.
+	//
+	// The `OPEN_RIGHT_*` bits in `flags` request corresponding rights over the resulting
+	// cloned object.
+	// The cloned object must have rights less than or equal to the original object.
+	// Alternatively, pass `CLONE_FLAG_SAME_RIGHTS` to inherit the rights on the source connection.
+	// It is invalid to pass any of the `OPEN_RIGHT_*` flags together with
+	// `CLONE_FLAG_SAME_RIGHTS`.
+	Clone(ctx_ _bindings.Context, flags uint32, object fuchsiaio.NodeInterfaceRequest) error
+	// Terminates connection with object.
+	//
+	// This method does not require any rights.
+	Close(ctx_ _bindings.Context) (int32, error)
+	// Returns extra information about the type of the object.
+	// If the `Describe` operation fails, the connection is closed.
+	//
+	// This method does not require any rights.
+	Describe(ctx_ _bindings.Context) (fuchsiaio.NodeInfo, error)
+	// An event produced eagerly by a FIDL server if requested by `OPEN_FLAG_DESCRIBE`.
+	//
+	// Indicates the success or failure of the open operation, and optionally describes the
+	// object. If the status is `ZX_OK`, `info` contains descriptive information about the object
+	// (the same as would be returned by `Describe`).
+	// Synchronizes updates to the node to the underlying media, if it exists.
+	//
+	// This method does not require any rights.
+	Sync(ctx_ _bindings.Context) (int32, error)
+	// Acquires information about the node.
+	//
+	// This method does not require any rights.
+	GetAttr(ctx_ _bindings.Context) (int32, fuchsiaio.NodeAttributes, error)
+	// Updates information about the node.
+	// `flags` may be any of `NODE_ATTRIBUTE_FLAG_*`.
+	//
+	// This method requires following rights: `OPEN_RIGHT_WRITABLE`.
+	SetAttr(ctx_ _bindings.Context, flags uint32, attributes fuchsiaio.NodeAttributes) (int32, error)
+	// Acquires the `Directory.Open` rights and flags used to access this file.
+	//
+	// This method does not require any rights.
+	// This method has the same functionality as GetFlags for File and is
+	// meant as an in-progress replacement.
+	NodeGetFlags(ctx_ _bindings.Context) (int32, uint32, error)
+	// Changes the `Directory.Open` flags used to access the file.
+	// Supported flags which can be turned on / off:
+	// - `OPEN_FLAG_APPEND`
+	//
+	// This method does not require any rights.
+	// This method has the same functionality as SetFlags for File and is
+	// meant as an in-progress replacement.
+	NodeSetFlags(ctx_ _bindings.Context, flags uint32) (int32, error)
+	// Sets the local address used for the socket.
+	Bind(ctx_ _bindings.Context, addr []uint8) (BaseSocketBindResult, error)
+	// Initiates a connection to a remote address.
+	Connect(ctx_ _bindings.Context, addr []uint8) (BaseSocketConnectResult, error)
+	// Retrieves the local socket address.
+	GetSockName(ctx_ _bindings.Context) (BaseSocketGetSockNameResult, error)
+	// Retrieves the remote socket address.
+	GetPeerName(ctx_ _bindings.Context) (BaseSocketGetPeerNameResult, error)
+	// Sets the value of a socket option.
+	SetSockOpt(ctx_ _bindings.Context, level int16, optname int16, optval []uint8) (BaseSocketSetSockOptResult, error)
+	// Retrieves the value of a socket option.
+	GetSockOpt(ctx_ _bindings.Context, level int16, optname int16) (BaseSocketGetSockOptResult, error)
+	// Begins listening for new incoming connections. At most `backlog` connections will be
+	// buffered.
+	Listen(ctx_ _bindings.Context, backlog int16) (StreamSocketListenResult, error)
+	// Accepts a buffered incoming connection.
+	Accept(ctx_ _bindings.Context, flags int16) (StreamSocketAcceptResult, error)
+}
+
+type StreamSocketWithCtxTransitionalBase struct{}
+
+func (_ *StreamSocketWithCtxTransitionalBase) NodeGetFlags(ctx_ _bindings.Context) (int32, uint32, error) {
+	panic("Not Implemented")
+}
+func (_ *StreamSocketWithCtxTransitionalBase) NodeSetFlags(ctx_ _bindings.Context, flags uint32) (int32, error) {
+	panic("Not Implemented")
+}
+
+// A stream socket.
+//
+// This type's [`fuchsia.io.Node/Describe`] method returns a socket which is used to transfer data
+// to and from the caller. Signals are used to communicate additional information about the state
+// of the socket such as connectedness and the presence of incoming connections in the case of a
+// listening socket.
+//
+// All methods on this type are nonblocking; their exact behaviors match their Linux counterparts.
 type StreamSocket interface {
 	// Create another connection to the same remote object.
 	//
@@ -3684,6 +4525,160 @@ func NewStreamSocketInterfaceRequest() (StreamSocketInterfaceRequest, *StreamSoc
 
 type StreamSocketStub struct {
 	Impl StreamSocket
+}
+
+func (s_ *StreamSocketStub) DispatchImpl(ctx_ _bindings.Context, ordinal_ uint64, data_ []byte, handles_ []_zx.Handle) (_bindings.Message, bool, error) {
+	switch ordinal_ {
+	case StreamSocketCloneOrdinal:
+		fallthrough
+	case StreamSocketCloneGenOrdinal:
+		in_ := streamSocketCloneRequest{}
+		if _, _, err_ := _bindings.UnmarshalWithContext(ctx_.GetMarshalerContext(), data_, handles_, &in_); err_ != nil {
+			return nil, false, err_
+		}
+		err_ := s_.Impl.Clone(in_.Flags, in_.Object)
+		return nil, false, err_
+	case StreamSocketCloseOrdinal:
+		fallthrough
+	case StreamSocketCloseGenOrdinal:
+		s, err_ := s_.Impl.Close()
+		out_ := streamSocketCloseResponse{}
+		out_.S = s
+		return &out_, true, err_
+	case StreamSocketDescribeOrdinal:
+		fallthrough
+	case StreamSocketDescribeGenOrdinal:
+		info, err_ := s_.Impl.Describe()
+		out_ := streamSocketDescribeResponse{}
+		out_.Info = info
+		return &out_, true, err_
+	case StreamSocketSyncOrdinal:
+		fallthrough
+	case StreamSocketSyncGenOrdinal:
+		s, err_ := s_.Impl.Sync()
+		out_ := streamSocketSyncResponse{}
+		out_.S = s
+		return &out_, true, err_
+	case StreamSocketGetAttrOrdinal:
+		fallthrough
+	case StreamSocketGetAttrGenOrdinal:
+		s, attributes, err_ := s_.Impl.GetAttr()
+		out_ := streamSocketGetAttrResponse{}
+		out_.S = s
+		out_.Attributes = attributes
+		return &out_, true, err_
+	case StreamSocketSetAttrOrdinal:
+		fallthrough
+	case StreamSocketSetAttrGenOrdinal:
+		in_ := streamSocketSetAttrRequest{}
+		if _, _, err_ := _bindings.UnmarshalWithContext(ctx_.GetMarshalerContext(), data_, handles_, &in_); err_ != nil {
+			return nil, false, err_
+		}
+		s, err_ := s_.Impl.SetAttr(in_.Flags, in_.Attributes)
+		out_ := streamSocketSetAttrResponse{}
+		out_.S = s
+		return &out_, true, err_
+	case StreamSocketNodeGetFlagsOrdinal:
+		fallthrough
+	case StreamSocketNodeGetFlagsGenOrdinal:
+		s, flags, err_ := s_.Impl.NodeGetFlags()
+		out_ := streamSocketNodeGetFlagsResponse{}
+		out_.S = s
+		out_.Flags = flags
+		return &out_, true, err_
+	case StreamSocketNodeSetFlagsOrdinal:
+		fallthrough
+	case StreamSocketNodeSetFlagsGenOrdinal:
+		in_ := streamSocketNodeSetFlagsRequest{}
+		if _, _, err_ := _bindings.UnmarshalWithContext(ctx_.GetMarshalerContext(), data_, handles_, &in_); err_ != nil {
+			return nil, false, err_
+		}
+		s, err_ := s_.Impl.NodeSetFlags(in_.Flags)
+		out_ := streamSocketNodeSetFlagsResponse{}
+		out_.S = s
+		return &out_, true, err_
+	case StreamSocketBindOrdinal:
+		fallthrough
+	case StreamSocketBindGenOrdinal:
+		in_ := streamSocketBindRequest{}
+		if _, _, err_ := _bindings.UnmarshalWithContext(ctx_.GetMarshalerContext(), data_, handles_, &in_); err_ != nil {
+			return nil, false, err_
+		}
+		result, err_ := s_.Impl.Bind(in_.Addr)
+		out_ := streamSocketBindResponse{}
+		out_.Result = result
+		return &out_, true, err_
+	case StreamSocketConnectOrdinal:
+		fallthrough
+	case StreamSocketConnectGenOrdinal:
+		in_ := streamSocketConnectRequest{}
+		if _, _, err_ := _bindings.UnmarshalWithContext(ctx_.GetMarshalerContext(), data_, handles_, &in_); err_ != nil {
+			return nil, false, err_
+		}
+		result, err_ := s_.Impl.Connect(in_.Addr)
+		out_ := streamSocketConnectResponse{}
+		out_.Result = result
+		return &out_, true, err_
+	case StreamSocketGetSockNameOrdinal:
+		fallthrough
+	case StreamSocketGetSockNameGenOrdinal:
+		result, err_ := s_.Impl.GetSockName()
+		out_ := streamSocketGetSockNameResponse{}
+		out_.Result = result
+		return &out_, true, err_
+	case StreamSocketGetPeerNameOrdinal:
+		fallthrough
+	case StreamSocketGetPeerNameGenOrdinal:
+		result, err_ := s_.Impl.GetPeerName()
+		out_ := streamSocketGetPeerNameResponse{}
+		out_.Result = result
+		return &out_, true, err_
+	case StreamSocketSetSockOptOrdinal:
+		fallthrough
+	case StreamSocketSetSockOptGenOrdinal:
+		in_ := streamSocketSetSockOptRequest{}
+		if _, _, err_ := _bindings.UnmarshalWithContext(ctx_.GetMarshalerContext(), data_, handles_, &in_); err_ != nil {
+			return nil, false, err_
+		}
+		result, err_ := s_.Impl.SetSockOpt(in_.Level, in_.Optname, in_.Optval)
+		out_ := streamSocketSetSockOptResponse{}
+		out_.Result = result
+		return &out_, true, err_
+	case StreamSocketGetSockOptOrdinal:
+		fallthrough
+	case StreamSocketGetSockOptGenOrdinal:
+		in_ := streamSocketGetSockOptRequest{}
+		if _, _, err_ := _bindings.UnmarshalWithContext(ctx_.GetMarshalerContext(), data_, handles_, &in_); err_ != nil {
+			return nil, false, err_
+		}
+		result, err_ := s_.Impl.GetSockOpt(in_.Level, in_.Optname)
+		out_ := streamSocketGetSockOptResponse{}
+		out_.Result = result
+		return &out_, true, err_
+	case StreamSocketListenOrdinal:
+		fallthrough
+	case StreamSocketListenGenOrdinal:
+		in_ := streamSocketListenRequest{}
+		if _, _, err_ := _bindings.UnmarshalWithContext(ctx_.GetMarshalerContext(), data_, handles_, &in_); err_ != nil {
+			return nil, false, err_
+		}
+		result, err_ := s_.Impl.Listen(in_.Backlog)
+		out_ := streamSocketListenResponse{}
+		out_.Result = result
+		return &out_, true, err_
+	case StreamSocketAcceptOrdinal:
+		fallthrough
+	case StreamSocketAcceptGenOrdinal:
+		in_ := streamSocketAcceptRequest{}
+		if _, _, err_ := _bindings.UnmarshalWithContext(ctx_.GetMarshalerContext(), data_, handles_, &in_); err_ != nil {
+			return nil, false, err_
+		}
+		result, err_ := s_.Impl.Accept(in_.Flags)
+		out_ := streamSocketAcceptResponse{}
+		out_.Result = result
+		return &out_, true, err_
+	}
+	return nil, false, _bindings.ErrUnknownOrdinal
 }
 
 func (s_ *StreamSocketStub) DispatchImplWithCtx(ordinal_ uint64, ctx_ _bindings.MarshalerContext, data_ []byte, handles_ []_zx.Handle) (_bindings.Message, bool, error) {
@@ -3871,10 +4866,10 @@ const (
 )
 
 type providerSocketRequest struct {
-	_        struct{} `fidl:"s,8,0" fidl_size_v1:"8" fidl_alignment_v1:"0" fidl_size_v1_no_ee:"8" fidl_alignment_v1_no_ee:"0"`
-	Domain   int16    `fidl:"0" fidl_offset_v1:"0" fidl_offset_v1_no_ee:"0"`
-	Type     int16    `fidl:"2" fidl_offset_v1:"2" fidl_offset_v1_no_ee:"2"`
-	Protocol int16    `fidl:"4" fidl_offset_v1:"4" fidl_offset_v1_no_ee:"4"`
+	_        struct{} `fidl:"s" fidl_size_v1:"8" fidl_alignment_v1:"0"`
+	Domain   int16    `fidl:"16" fidl_offset_v1:"0"`
+	Type     int16    `fidl:"18" fidl_offset_v1:"2"`
+	Protocol int16    `fidl:"20" fidl_offset_v1:"4"`
 }
 
 var _mproviderSocketRequest = _bindings.CreateLazyMarshaler(providerSocketRequest{})
@@ -3884,9 +4879,9 @@ func (msg *providerSocketRequest) Marshaler() _bindings.Marshaler {
 }
 
 type providerSocketResponse struct {
-	_    struct{}         `fidl:"s,8,0" fidl_size_v1:"8" fidl_alignment_v1:"0" fidl_size_v1_no_ee:"8" fidl_alignment_v1_no_ee:"0"`
-	Code int16            `fidl:"0" fidl_offset_v1:"0" fidl_offset_v1_no_ee:"0"`
-	S    ControlInterface `fidl:"4" fidl_offset_v1:"4" fidl_offset_v1_no_ee:"4"`
+	_    struct{}         `fidl:"s" fidl_size_v1:"8" fidl_alignment_v1:"0"`
+	Code int16            `fidl:"16" fidl_offset_v1:"0"`
+	S    ControlInterface `fidl:"20" fidl_offset_v1:"4"`
 }
 
 var _mproviderSocketResponse = _bindings.CreateLazyMarshaler(providerSocketResponse{})
@@ -3896,10 +4891,10 @@ func (msg *providerSocketResponse) Marshaler() _bindings.Marshaler {
 }
 
 type providerSocket2Request struct {
-	_        struct{} `fidl:"s,8,0" fidl_size_v1:"8" fidl_alignment_v1:"0" fidl_size_v1_no_ee:"8" fidl_alignment_v1_no_ee:"0"`
-	Domain   int16    `fidl:"0" fidl_offset_v1:"0" fidl_offset_v1_no_ee:"0"`
-	Type     int16    `fidl:"2" fidl_offset_v1:"2" fidl_offset_v1_no_ee:"2"`
-	Protocol int16    `fidl:"4" fidl_offset_v1:"4" fidl_offset_v1_no_ee:"4"`
+	_        struct{} `fidl:"s" fidl_size_v1:"8" fidl_alignment_v1:"0"`
+	Domain   int16    `fidl:"16" fidl_offset_v1:"0"`
+	Type     int16    `fidl:"18" fidl_offset_v1:"2"`
+	Protocol int16    `fidl:"20" fidl_offset_v1:"4"`
 }
 
 var _mproviderSocket2Request = _bindings.CreateLazyMarshaler(providerSocket2Request{})
@@ -3909,8 +4904,8 @@ func (msg *providerSocket2Request) Marshaler() _bindings.Marshaler {
 }
 
 type providerSocket2Response struct {
-	_      struct{}              `fidl:"s,8,0" fidl_size_v1:"24" fidl_alignment_v1:"0" fidl_size_v1_no_ee:"24" fidl_alignment_v1_no_ee:"0"`
-	Result ProviderSocket2Result `fidl:"0" fidl_offset_v1:"0" fidl_offset_v1_no_ee:"0"`
+	_      struct{}              `fidl:"s" fidl_size_v1:"24" fidl_alignment_v1:"0"`
+	Result ProviderSocket2Result `fidl:"16" fidl_offset_v1:"0"`
 }
 
 var _mproviderSocket2Response = _bindings.CreateLazyMarshaler(providerSocket2Response{})
@@ -3946,6 +4941,16 @@ func (p *ProviderInterface) Socket2(domain int16, type_ int16, protocol int16) (
 }
 
 // Provider implements the POSIX sockets API.
+type ProviderWithCtx interface {
+	// Requests a socket with the specified parameters. Values for `code` are defined in errno.h.
+	Socket(ctx_ _bindings.Context, domain int16, type_ int16, protocol int16) (int16, ControlInterface, error)
+	// Requests a socket with the specified parameters. Error values are defined in errno.h.
+	Socket2(ctx_ _bindings.Context, domain int16, type_ int16, protocol int16) (ProviderSocket2Result, error)
+}
+
+type ProviderWithCtxTransitionalBase struct{}
+
+// Provider implements the POSIX sockets API.
 type Provider interface {
 	// Requests a socket with the specified parameters. Values for `code` are defined in errno.h.
 	Socket(domain int16, type_ int16, protocol int16) (int16, ControlInterface, error)
@@ -3974,6 +4979,35 @@ const ProviderName = "fuchsia.posix.socket.Provider"
 
 type ProviderStub struct {
 	Impl Provider
+}
+
+func (s_ *ProviderStub) DispatchImpl(ctx_ _bindings.Context, ordinal_ uint64, data_ []byte, handles_ []_zx.Handle) (_bindings.Message, bool, error) {
+	switch ordinal_ {
+	case ProviderSocketOrdinal:
+		fallthrough
+	case ProviderSocketGenOrdinal:
+		in_ := providerSocketRequest{}
+		if _, _, err_ := _bindings.UnmarshalWithContext(ctx_.GetMarshalerContext(), data_, handles_, &in_); err_ != nil {
+			return nil, false, err_
+		}
+		code, s, err_ := s_.Impl.Socket(in_.Domain, in_.Type, in_.Protocol)
+		out_ := providerSocketResponse{}
+		out_.Code = code
+		out_.S = s
+		return &out_, true, err_
+	case ProviderSocket2Ordinal:
+		fallthrough
+	case ProviderSocket2GenOrdinal:
+		in_ := providerSocket2Request{}
+		if _, _, err_ := _bindings.UnmarshalWithContext(ctx_.GetMarshalerContext(), data_, handles_, &in_); err_ != nil {
+			return nil, false, err_
+		}
+		result, err_ := s_.Impl.Socket2(in_.Domain, in_.Type, in_.Protocol)
+		out_ := providerSocket2Response{}
+		out_.Result = result
+		return &out_, true, err_
+	}
+	return nil, false, _bindings.ErrUnknownOrdinal
 }
 
 func (s_ *ProviderStub) DispatchImplWithCtx(ordinal_ uint64, ctx_ _bindings.MarshalerContext, data_ []byte, handles_ []_zx.Handle) (_bindings.Message, bool, error) {
