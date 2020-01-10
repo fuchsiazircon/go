@@ -205,16 +205,16 @@ func TestReadBothXUnionOrdinals(t *testing.T) {
 	if err != nil {
 		t.Fatalf("Marshal() on explicit ordinal xunion failed : %s", err)
 	}
-	if bytes.Equal(encodedBytes, hashedOrdinalBytes) {
-		t.Fatalf("encode explicit expected=%v actual=%v", hashedOrdinalBytes, encodedBytes)
+	if bytes.Equal(encodedBytes, explicitOrdinalBytes) {
+		t.Fatalf("encode explicit expected=%v actual=%v", explicitOrdinalBytes, encodedBytes)
 	}
 
 	encodedBytes, _, err = encode(testCtx, &hashedXu)
 	if err != nil {
 		t.Fatalf("Marshal() on explicit ordinal xunion failed : %s", err)
 	}
-	if bytes.Equal(encodedBytes, hashedOrdinalBytes) {
-		t.Fatalf("encode explicit expected=%v actual=%v", hashedOrdinalBytes, encodedBytes)
+	if bytes.Equal(encodedBytes, explicitOrdinalBytes) {
+		t.Fatalf("encode explicit expected=%v actual=%v", explicitOrdinalBytes, encodedBytes)
 	}
 }
 
