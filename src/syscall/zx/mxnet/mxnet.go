@@ -9,15 +9,7 @@ package mxnet
 
 import (
 	"errors"
-	"syscall/zx"
 	"unsafe"
-)
-
-const (
-	// TODO(tamird): remove these deprecated names.
-	MXSIO_SIGNAL_INCOMING  = zx.SignalUser0
-	MXSIO_SIGNAL_OUTGOING  = zx.SignalUser1
-	MXSIO_SIGNAL_CONNECTED = zx.SignalUser3
 )
 
 // Addr is an IP address.
