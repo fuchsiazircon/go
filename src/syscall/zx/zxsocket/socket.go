@@ -292,7 +292,7 @@ func (s *DatagramSocket) recvMsg(addrLen, dataLen uint32) (addr, data []byte, er
 				continue
 			}
 			if obs&(SignalShutdownRead|zx.SignalEpairPeerClosed) != 0 {
-				return nil, nil, &zx.Error{Status: zx.ErrPeerClosed, Text: "zxsocket.DatagramSocket.SendMsg"}
+				return nil, nil, &zx.Error{Status: zx.ErrPeerClosed, Text: "zxsocket.DatagramSocket.RendMsg"}
 			}
 			panic("unreachable")
 
