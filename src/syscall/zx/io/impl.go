@@ -1143,6 +1143,10 @@ func (s *NodeService) Add(impl Node, c _zx.Channel, onError func(error)) (_bindi
 	return s.BindingSet.Add(&NodeStub{Impl: impl}, c, onError)
 }
 
+func (s *NodeService) AddWithCtx(impl NodeWithCtx, c _zx.Channel, onError func(error)) (_bindings.BindingKey, error) {
+	return s.BindingSet.Add(&NodeWithCtxStub{Impl: impl}, c, onError)
+}
+
 func (s *NodeService) EventProxyFor(key _bindings.BindingKey) (*NodeEventProxy, bool) {
 	pxy, err := s.BindingSet.ProxyFor(key)
 	return (*NodeEventProxy)(pxy), err
@@ -2388,6 +2392,10 @@ func (s *FileService) Add(impl File, c _zx.Channel, onError func(error)) (_bindi
 	return s.BindingSet.Add(&FileStub{Impl: impl}, c, onError)
 }
 
+func (s *FileService) AddWithCtx(impl FileWithCtx, c _zx.Channel, onError func(error)) (_bindings.BindingKey, error) {
+	return s.BindingSet.Add(&FileWithCtxStub{Impl: impl}, c, onError)
+}
+
 func (s *FileService) EventProxyFor(key _bindings.BindingKey) (*FileEventProxy, bool) {
 	pxy, err := s.BindingSet.ProxyFor(key)
 	return (*FileEventProxy)(pxy), err
@@ -2504,6 +2512,10 @@ type DirectoryWatcherService struct {
 
 func (s *DirectoryWatcherService) Add(impl DirectoryWatcher, c _zx.Channel, onError func(error)) (_bindings.BindingKey, error) {
 	return s.BindingSet.Add(&DirectoryWatcherStub{Impl: impl}, c, onError)
+}
+
+func (s *DirectoryWatcherService) AddWithCtx(impl DirectoryWatcherWithCtx, c _zx.Channel, onError func(error)) (_bindings.BindingKey, error) {
+	return s.BindingSet.Add(&DirectoryWatcherWithCtxStub{Impl: impl}, c, onError)
 }
 
 func (s *DirectoryWatcherService) EventProxyFor(key _bindings.BindingKey) (*DirectoryWatcherEventProxy, bool) {
@@ -3869,6 +3881,10 @@ type DirectoryService struct {
 
 func (s *DirectoryService) Add(impl Directory, c _zx.Channel, onError func(error)) (_bindings.BindingKey, error) {
 	return s.BindingSet.Add(&DirectoryStub{Impl: impl}, c, onError)
+}
+
+func (s *DirectoryService) AddWithCtx(impl DirectoryWithCtx, c _zx.Channel, onError func(error)) (_bindings.BindingKey, error) {
+	return s.BindingSet.Add(&DirectoryWithCtxStub{Impl: impl}, c, onError)
 }
 
 func (s *DirectoryService) EventProxyFor(key _bindings.BindingKey) (*DirectoryEventProxy, bool) {
@@ -5551,6 +5567,10 @@ type DirectoryAdminService struct {
 
 func (s *DirectoryAdminService) Add(impl DirectoryAdmin, c _zx.Channel, onError func(error)) (_bindings.BindingKey, error) {
 	return s.BindingSet.Add(&DirectoryAdminStub{Impl: impl}, c, onError)
+}
+
+func (s *DirectoryAdminService) AddWithCtx(impl DirectoryAdminWithCtx, c _zx.Channel, onError func(error)) (_bindings.BindingKey, error) {
+	return s.BindingSet.Add(&DirectoryAdminWithCtxStub{Impl: impl}, c, onError)
 }
 
 func (s *DirectoryAdminService) EventProxyFor(key _bindings.BindingKey) (*DirectoryAdminEventProxy, bool) {
