@@ -1381,6 +1381,10 @@ func (s *Test1Service) Add(impl Test1, c _zx.Channel, onError func(error)) (_bin
 	return s.BindingSet.Add(&Test1Stub{Impl: impl}, c, onError)
 }
 
+func (s *Test1Service) AddWithCtx(impl Test1WithCtx, c _zx.Channel, onError func(error)) (_bindings.BindingKey, error) {
+	return s.BindingSet.Add(&Test1WithCtxStub{Impl: impl}, c, onError)
+}
+
 func (s *Test1Service) EventProxyFor(key _bindings.BindingKey) (*Test1EventProxy, bool) {
 	pxy, err := s.BindingSet.ProxyFor(key)
 	return (*Test1EventProxy)(pxy), err
@@ -1444,6 +1448,10 @@ type EthernetDeviceService struct {
 
 func (s *EthernetDeviceService) Add(impl EthernetDevice, c _zx.Channel, onError func(error)) (_bindings.BindingKey, error) {
 	return s.BindingSet.Add(&EthernetDeviceStub{Impl: impl}, c, onError)
+}
+
+func (s *EthernetDeviceService) AddWithCtx(impl EthernetDeviceWithCtx, c _zx.Channel, onError func(error)) (_bindings.BindingKey, error) {
+	return s.BindingSet.Add(&EthernetDeviceWithCtxStub{Impl: impl}, c, onError)
 }
 
 func (s *EthernetDeviceService) EventProxyFor(key _bindings.BindingKey) (*EthernetDeviceEventProxy, bool) {
