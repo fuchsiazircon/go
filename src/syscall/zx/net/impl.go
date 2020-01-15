@@ -440,6 +440,10 @@ func (s *ConnectivityService) Add(impl Connectivity, c _zx.Channel, onError func
 	return s.BindingSet.Add(&ConnectivityStub{Impl: impl}, c, onError)
 }
 
+func (s *ConnectivityService) AddWithCtx(impl ConnectivityWithCtx, c _zx.Channel, onError func(error)) (_bindings.BindingKey, error) {
+	return s.BindingSet.Add(&ConnectivityWithCtxStub{Impl: impl}, c, onError)
+}
+
 func (s *ConnectivityService) EventProxyFor(key _bindings.BindingKey) (*ConnectivityEventProxy, bool) {
 	pxy, err := s.BindingSet.ProxyFor(key)
 	return (*ConnectivityEventProxy)(pxy), err
@@ -599,6 +603,10 @@ type NameLookupService struct {
 
 func (s *NameLookupService) Add(impl NameLookup, c _zx.Channel, onError func(error)) (_bindings.BindingKey, error) {
 	return s.BindingSet.Add(&NameLookupStub{Impl: impl}, c, onError)
+}
+
+func (s *NameLookupService) AddWithCtx(impl NameLookupWithCtx, c _zx.Channel, onError func(error)) (_bindings.BindingKey, error) {
+	return s.BindingSet.Add(&NameLookupWithCtxStub{Impl: impl}, c, onError)
 }
 
 func (s *NameLookupService) EventProxyFor(key _bindings.BindingKey) (*NameLookupEventProxy, bool) {
