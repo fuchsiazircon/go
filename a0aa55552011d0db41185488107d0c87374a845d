@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "43fc7522_73b814f5",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 8,
+      "author": {
+        "id": 23851
+      },
+      "writtenOn": "2020-01-15T21:07:56Z",
+      "side": 1,
+      "message": "can you add a comment here saying that this is a dependency for \u003chttps://fuchsia-review.googlesource.com/c/fuchsia/+/353650\u003e, which is a fuchsia.git change?\n\nI was confused about why this only updated a single test (and regen\u0027ed some .impl.go files), but it makes sense if you look at the fuchsia.git CL for the whole context.\n\nthanks!",
+      "revId": "a0aa55552011d0db41185488107d0c87374a845d",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    }
+  ]
+}
