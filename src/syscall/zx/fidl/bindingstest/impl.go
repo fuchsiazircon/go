@@ -1297,49 +1297,11 @@ type Test1 interface {
 	NoResponse() error
 	EmptyResponse() error
 }
-
-type Test1TransitionalBase struct{}
-
 type Test1InterfaceRequest _bindings.InterfaceRequest
 
 func NewTest1InterfaceRequest() (Test1InterfaceRequest, *Test1Interface, error) {
 	req, cli, err := _bindings.NewInterfaceRequest()
 	return Test1InterfaceRequest(req), (*Test1Interface)(cli), err
-}
-
-type Test1Stub struct {
-	Impl Test1
-}
-
-func (s_ *Test1Stub) DispatchImpl(ctx_ _bindings.Context, ordinal_ uint64, data_ []byte, handles_ []_zx.Handle) (_bindings.Message, bool, error) {
-	return s_.DispatchImplWithCtx(ordinal_, ctx_.GetMarshalerContext(), data_, handles_)
-}
-
-func (s_ *Test1Stub) DispatchImplWithCtx(ordinal_ uint64, ctx_ _bindings.MarshalerContext, data_ []byte, handles_ []_zx.Handle) (_bindings.Message, bool, error) {
-	switch ordinal_ {
-	case Test1EchoOrdinal:
-		fallthrough
-	case Test1EchoGenOrdinal:
-		in_ := test1EchoRequest{}
-		if _, _, err_ := _bindings.UnmarshalWithContext(ctx_, data_, handles_, &in_); err_ != nil {
-			return nil, false, err_
-		}
-		out, err_ := s_.Impl.Echo(in_.In)
-		out_ := test1EchoResponse{}
-		out_.Out = out
-		return &out_, true, err_
-	case Test1NoResponseOrdinal:
-		fallthrough
-	case Test1NoResponseGenOrdinal:
-		err_ := s_.Impl.NoResponse()
-		return nil, false, err_
-	case Test1EmptyResponseOrdinal:
-		fallthrough
-	case Test1EmptyResponseGenOrdinal:
-		err_ := s_.Impl.EmptyResponse()
-		return nil, true, err_
-	}
-	return nil, false, _bindings.ErrUnknownOrdinal
 }
 
 type Test1WithCtxStub struct {
@@ -1377,10 +1339,6 @@ type Test1Service struct {
 	_bindings.BindingSet
 }
 
-func (s *Test1Service) Add(impl Test1, c _zx.Channel, onError func(error)) (_bindings.BindingKey, error) {
-	return s.BindingSet.Add(&Test1Stub{Impl: impl}, c, onError)
-}
-
 func (s *Test1Service) AddWithCtx(impl Test1WithCtx, c _zx.Channel, onError func(error)) (_bindings.BindingKey, error) {
 	return s.BindingSet.Add(&Test1WithCtxStub{Impl: impl}, c, onError)
 }
@@ -1408,28 +1366,11 @@ type EthernetDeviceWithCtxTransitionalBase struct{}
 
 type EthernetDevice interface {
 }
-
-type EthernetDeviceTransitionalBase struct{}
-
 type EthernetDeviceInterfaceRequest _bindings.InterfaceRequest
 
 func NewEthernetDeviceInterfaceRequest() (EthernetDeviceInterfaceRequest, *EthernetDeviceInterface, error) {
 	req, cli, err := _bindings.NewInterfaceRequest()
 	return EthernetDeviceInterfaceRequest(req), (*EthernetDeviceInterface)(cli), err
-}
-
-type EthernetDeviceStub struct {
-	Impl EthernetDevice
-}
-
-func (s_ *EthernetDeviceStub) DispatchImpl(ctx_ _bindings.Context, ordinal_ uint64, data_ []byte, handles_ []_zx.Handle) (_bindings.Message, bool, error) {
-	return s_.DispatchImplWithCtx(ordinal_, ctx_.GetMarshalerContext(), data_, handles_)
-}
-
-func (s_ *EthernetDeviceStub) DispatchImplWithCtx(ordinal_ uint64, ctx_ _bindings.MarshalerContext, data_ []byte, handles_ []_zx.Handle) (_bindings.Message, bool, error) {
-	switch ordinal_ {
-	}
-	return nil, false, _bindings.ErrUnknownOrdinal
 }
 
 type EthernetDeviceWithCtxStub struct {
@@ -1444,10 +1385,6 @@ func (s_ *EthernetDeviceWithCtxStub) DispatchImpl(ctx_ _bindings.Context, ordina
 
 type EthernetDeviceService struct {
 	_bindings.BindingSet
-}
-
-func (s *EthernetDeviceService) Add(impl EthernetDevice, c _zx.Channel, onError func(error)) (_bindings.BindingKey, error) {
-	return s.BindingSet.Add(&EthernetDeviceStub{Impl: impl}, c, onError)
 }
 
 func (s *EthernetDeviceService) AddWithCtx(impl EthernetDeviceWithCtx, c _zx.Channel, onError func(error)) (_bindings.BindingKey, error) {
