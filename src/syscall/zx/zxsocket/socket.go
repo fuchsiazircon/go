@@ -122,8 +122,7 @@ func (*stub) Rewind() error {
 	return &zx.Error{Status: zx.ErrNotSupported, Text: "zxsocket.Socket.Rewind"}
 }
 
-func bind(client net.BaseSocket, addr []byte) error {
-	result, err := client.Bind(addr)
+func processBindResult(result net.BaseSocketBindResult, err error) error {
 	if err != nil {
 		return err
 	}
@@ -137,8 +136,7 @@ func bind(client net.BaseSocket, addr []byte) error {
 	}
 }
 
-func connect(client net.BaseSocket, addr []byte) error {
-	result, err := client.Connect(addr)
+func processConnectResult(result net.BaseSocketConnectResult, err error) error {
 	if err != nil {
 		return err
 	}
@@ -152,8 +150,7 @@ func connect(client net.BaseSocket, addr []byte) error {
 	}
 }
 
-func getPeerName(client net.BaseSocket) (mxnet.Addr, uint16, error) {
-	result, err := client.GetPeerName()
+func processGetPeerNameResult(result net.BaseSocketGetPeerNameResult, err error) (mxnet.Addr, uint16, error) {
 	if err != nil {
 		return "", 0, err
 	}
@@ -167,8 +164,7 @@ func getPeerName(client net.BaseSocket) (mxnet.Addr, uint16, error) {
 	}
 }
 
-func getSockName(client net.BaseSocket) (mxnet.Addr, uint16, error) {
-	result, err := client.GetSockName()
+func processGetSockNameResult(result net.BaseSocketGetSockNameResult, err error) (mxnet.Addr, uint16, error) {
 	if err != nil {
 		return "", 0, err
 	}
@@ -182,8 +178,7 @@ func getSockName(client net.BaseSocket) (mxnet.Addr, uint16, error) {
 	}
 }
 
-func setSockOpt(client net.BaseSocket, level int16, optname int16, optval []uint8) error {
-	result, err := client.SetSockOpt(level, optname, optval)
+func processSetSockOptResult(result net.BaseSocketSetSockOptResult, err error) error {
 	if err != nil {
 		return err
 	}
@@ -228,8 +223,7 @@ func (err *closeError) Error() string {
 	return errStr
 }
 
-func closeBase(client net.BaseSocket) error {
-	status, err := client.Close()
+func processCloseResult(status int32, err error) error {
 	if err != nil {
 		return err
 	}
@@ -249,27 +243,27 @@ type DatagramSocket struct {
 
 // Bind implements Socket.
 func (s *DatagramSocket) Bind(addr []byte) error {
-	return bind(&s.client, addr)
+	return processBindResult(s.client.Bind(addr))
 }
 
 // Connect implements Socket.
 func (s *DatagramSocket) Connect(addr []byte) error {
-	return connect(&s.client, addr)
+	return processConnectResult(s.client.Connect(addr))
 }
 
 // GetPeerName implements Socket.
 func (s *DatagramSocket) GetPeerName() (mxnet.Addr, uint16, error) {
-	return getPeerName(&s.client)
+	return processGetPeerNameResult(s.client.GetPeerName())
 }
 
 // GetSockName implements Socket.
 func (s *DatagramSocket) GetSockName() (mxnet.Addr, uint16, error) {
-	return getSockName(&s.client)
+	return processGetSockNameResult(s.client.GetSockName())
 }
 
 // SetSockOpt implements Socket.
 func (s *DatagramSocket) SetSockOpt(level int16, optname int16, optval []uint8) error {
-	return setSockOpt(&s.client, level, optname, optval)
+	return processSetSockOptResult(s.client.SetSockOpt(level, optname, optval))
 }
 
 func (s *DatagramSocket) recvMsg(addrLen, dataLen uint32) (addr, data []byte, err error) {
@@ -346,7 +340,7 @@ func (s *DatagramSocket) SendMsg(b []byte, addr string, port uint16) (int, error
 
 // Close implements fdio.FDIO.
 func (s *DatagramSocket) Close() error {
-	return newCloseError(closeBase(&s.client), s.client.Channel.Close(), s.event.Close())
+	return newCloseError(processCloseResult(s.client.Close()), s.client.Channel.Close(), s.event.Close())
 }
 
 // Handles implements fdio.FDIO.
@@ -375,27 +369,27 @@ type StreamSocket struct {
 
 // Bind implements Socket.
 func (s *StreamSocket) Bind(addr []byte) error {
-	return bind(&s.client, addr)
+	return processBindResult(s.client.Bind(addr))
 }
 
 // Connect implements Socket.
 func (s *StreamSocket) Connect(addr []byte) error {
-	return connect(&s.client, addr)
+	return processConnectResult(s.client.Connect(addr))
 }
 
 // GetPeerName implements Socket.
 func (s *StreamSocket) GetPeerName() (mxnet.Addr, uint16, error) {
-	return getPeerName(&s.client)
+	return processGetPeerNameResult(s.client.GetPeerName())
 }
 
 // GetSockName implements Socket.
 func (s *StreamSocket) GetSockName() (mxnet.Addr, uint16, error) {
-	return getSockName(&s.client)
+	return processGetSockNameResult(s.client.GetSockName())
 }
 
 // SetSockOpt implements Socket.
 func (s *StreamSocket) SetSockOpt(level int16, optname int16, optval []uint8) error {
-	return setSockOpt(&s.client, level, optname, optval)
+	return processSetSockOptResult(s.client.SetSockOpt(level, optname, optval))
 }
 
 // Accept accepts an incoming connection.
@@ -442,7 +436,7 @@ func (s *StreamSocket) Wait(signals zx.Signals, timeout zx.Time) (zx.Signals, er
 
 // Close implements fdio.FDIO.
 func (s *StreamSocket) Close() error {
-	return newCloseError(closeBase(&s.client), s.client.Channel.Close(), s.socket.Close())
+	return newCloseError(processCloseResult(s.client.Close()), s.client.Channel.Close(), s.socket.Close())
 }
 
 // Handles implements fdio.FDIO.

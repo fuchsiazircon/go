@@ -21,15 +21,15 @@ func init() { flag.CommandLine.Set("test.v", "true") }
 
 type Test1Impl struct{}
 
-func (t *Test1Impl) Echo(s *string) (*string, error) {
+func (t *Test1Impl) Echo(_ Context, s *string) (*string, error) {
 	return s, nil
 }
 
-func (t *Test1Impl) NoResponse() error {
+func (t *Test1Impl) NoResponse(_ Context) error {
 	return nil
 }
 
-func (t *Test1Impl) EmptyResponse() error {
+func (t *Test1Impl) EmptyResponse(_ Context) error {
 	return nil
 }
 
@@ -46,7 +46,7 @@ func TestBindingSize(t *testing.T) {
 	if got, want := server.Size(), 0; got != want {
 		t.Fatalf("got server.Size() = %d, want %d", got, want)
 	}
-	key, err := server.Add(&Test1Impl{}, serverEnd, nil)
+	key, err := server.AddWithCtx(&Test1Impl{}, serverEnd, nil)
 	if err != nil {
 		t.Fatalf("could not add to server: %v", err)
 	}
@@ -85,7 +85,7 @@ func TestEmptyWriteErrors(t *testing.T) {
 	}
 
 	server := Test1Service{}
-	if _, err := server.Add(&Test1Impl{}, sh, errFunc); err != nil {
+	if _, err := server.AddWithCtx(&Test1Impl{}, sh, errFunc); err != nil {
 		t.Fatalf("could not add to server: %v", err)
 	}
 
@@ -111,7 +111,7 @@ func TestEcho(t *testing.T) {
 	}
 	client := Test1Interface(ChannelProxy{Channel: ch})
 	server := Test1Service{}
-	clientKey, err := server.Add(&Test1Impl{}, sh, nil)
+	clientKey, err := server.AddWithCtx(&Test1Impl{}, sh, nil)
 	if err != nil {
 		t.Fatal(err)
 	}
@@ -281,7 +281,7 @@ func TestMagicNumberCheck(t *testing.T) {
 	}
 	server := Test1Service{}
 	var serverErr error
-	if _, err := server.Add(&Test1Impl{}, sh, func(e error) { serverErr = e }); err != nil {
+	if _, err := server.AddWithCtx(&Test1Impl{}, sh, func(e error) { serverErr = e }); err != nil {
 		t.Fatal(err)
 	}
 	go Serve()
