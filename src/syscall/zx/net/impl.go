@@ -383,14 +383,6 @@ type ConnectivityWithCtx interface {
 
 type ConnectivityWithCtxTransitionalBase struct{}
 
-type Connectivity interface {
-	// This is triggered on a state change in network reachability. Clients
-	// should expect that network requests will succeed when `reachable` is
-	// true.
-}
-
-type ConnectivityTransitionalBase struct{}
-
 type ConnectivityInterfaceRequest _bindings.InterfaceRequest
 
 func NewConnectivityInterfaceRequest() (ConnectivityInterfaceRequest, *ConnectivityInterface, error) {
@@ -408,20 +400,6 @@ func (c ConnectivityInterfaceRequest) ToChannel() _zx.Channel {
 
 const ConnectivityName = "fuchsia.net.Connectivity"
 
-type ConnectivityStub struct {
-	Impl Connectivity
-}
-
-func (s_ *ConnectivityStub) DispatchImpl(ctx_ _bindings.Context, ordinal_ uint64, data_ []byte, handles_ []_zx.Handle) (_bindings.Message, bool, error) {
-	return s_.DispatchImplWithCtx(ordinal_, ctx_.GetMarshalerContext(), data_, handles_)
-}
-
-func (s_ *ConnectivityStub) DispatchImplWithCtx(ordinal_ uint64, ctx_ _bindings.MarshalerContext, data_ []byte, handles_ []_zx.Handle) (_bindings.Message, bool, error) {
-	switch ordinal_ {
-	}
-	return nil, false, _bindings.ErrUnknownOrdinal
-}
-
 type ConnectivityWithCtxStub struct {
 	Impl ConnectivityWithCtx
 }
@@ -434,10 +412,6 @@ func (s_ *ConnectivityWithCtxStub) DispatchImpl(ctx_ _bindings.Context, ordinal_
 
 type ConnectivityService struct {
 	_bindings.BindingSet
-}
-
-func (s *ConnectivityService) Add(impl Connectivity, c _zx.Channel, onError func(error)) (_bindings.BindingKey, error) {
-	return s.BindingSet.Add(&ConnectivityStub{Impl: impl}, c, onError)
 }
 
 func (s *ConnectivityService) AddWithCtx(impl ConnectivityWithCtx, c _zx.Channel, onError func(error)) (_bindings.BindingKey, error) {
@@ -501,17 +475,6 @@ type NameLookupWithCtx interface {
 
 type NameLookupWithCtxTransitionalBase struct{}
 
-type NameLookup interface {
-	// Look up a list of IP addresses by hostname.
-	//
-	// If `hostname` is an Internationalized Domain Name, it must be encoded as per RFC 3490.
-	LookupIp(hostname string, options LookupIpOptions) (NameLookupLookupIpResult, error)
-	// Look up a hostname by IP address.
-	LookupHostname(addr IpAddress) (NameLookupLookupHostnameResult, error)
-}
-
-type NameLookupTransitionalBase struct{}
-
 type NameLookupInterfaceRequest _bindings.InterfaceRequest
 
 func NewNameLookupInterfaceRequest() (NameLookupInterfaceRequest, *NameLookupInterface, error) {
@@ -528,42 +491,6 @@ func (c NameLookupInterfaceRequest) ToChannel() _zx.Channel {
 }
 
 const NameLookupName = "fuchsia.net.NameLookup"
-
-type NameLookupStub struct {
-	Impl NameLookup
-}
-
-func (s_ *NameLookupStub) DispatchImpl(ctx_ _bindings.Context, ordinal_ uint64, data_ []byte, handles_ []_zx.Handle) (_bindings.Message, bool, error) {
-	return s_.DispatchImplWithCtx(ordinal_, ctx_.GetMarshalerContext(), data_, handles_)
-}
-
-func (s_ *NameLookupStub) DispatchImplWithCtx(ordinal_ uint64, ctx_ _bindings.MarshalerContext, data_ []byte, handles_ []_zx.Handle) (_bindings.Message, bool, error) {
-	switch ordinal_ {
-	case NameLookupLookupIpOrdinal:
-		fallthrough
-	case NameLookupLookupIpGenOrdinal:
-		in_ := nameLookupLookupIpRequest{}
-		if _, _, err_ := _bindings.UnmarshalWithContext(ctx_, data_, handles_, &in_); err_ != nil {
-			return nil, false, err_
-		}
-		result, err_ := s_.Impl.LookupIp(in_.Hostname, in_.Options)
-		out_ := nameLookupLookupIpResponse{}
-		out_.Result = result
-		return &out_, true, err_
-	case NameLookupLookupHostnameOrdinal:
-		fallthrough
-	case NameLookupLookupHostnameGenOrdinal:
-		in_ := nameLookupLookupHostnameRequest{}
-		if _, _, err_ := _bindings.UnmarshalWithContext(ctx_, data_, handles_, &in_); err_ != nil {
-			return nil, false, err_
-		}
-		result, err_ := s_.Impl.LookupHostname(in_.Addr)
-		out_ := nameLookupLookupHostnameResponse{}
-		out_.Result = result
-		return &out_, true, err_
-	}
-	return nil, false, _bindings.ErrUnknownOrdinal
-}
 
 type NameLookupWithCtxStub struct {
 	Impl NameLookupWithCtx
@@ -599,10 +526,6 @@ func (s_ *NameLookupWithCtxStub) DispatchImpl(ctx_ _bindings.Context, ordinal_ u
 
 type NameLookupService struct {
 	_bindings.BindingSet
-}
-
-func (s *NameLookupService) Add(impl NameLookup, c _zx.Channel, onError func(error)) (_bindings.BindingKey, error) {
-	return s.BindingSet.Add(&NameLookupStub{Impl: impl}, c, onError)
 }
 
 func (s *NameLookupService) AddWithCtx(impl NameLookupWithCtx, c _zx.Channel, onError func(error)) (_bindings.BindingKey, error) {
