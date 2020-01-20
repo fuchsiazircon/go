@@ -7,7 +7,6 @@
 package fidl_test
 
 import (
-	"flag"
 	"fmt"
 	"math/rand"
 	"sync"
@@ -16,8 +15,6 @@ import (
 	"syscall/zx/fidl/bindingstest"
 	"testing"
 )
-
-func init() { flag.CommandLine.Set("test.v", "true") }
 
 var _ fidl.Message = (*message)(nil)
 
@@ -159,7 +156,7 @@ func TestMagicNumberCheck(t *testing.T) {
 	event := []byte{
 		0, 0, 0, 0, //txid
 		0, 0, 0, // flags
-		0, // magic number,
+		0,                      // magic number,
 		0, 0, 0, 0, 0, 0, 0, 0, // method ordinal
 		0, 0, 0, 0, 0, 0, 0, 0, // empty struct data
 	}

@@ -121,6 +121,7 @@ const (
 	EINVAL        = Errno(0x16)
 	EMFILE        = Errno(0x18)
 	ESPIPE        = Errno(0x1d)
+	ERANGE        = Errno(0x22)
 	ENAMETOOLONG  = Errno(0x24)
 	ENOTEMPTY     = Errno(0x27)
 	ENOPROTOOPT   = Errno(0x5c)
@@ -652,6 +653,10 @@ func Truncate(path string, length int64) (err error) {
 		err = err2
 	}
 	return err
+}
+
+func Readlink(path string, buf []byte) (n int, err error) {
+	return 0, EOPNOTSUPP // no fuchsia support yet
 }
 
 func Symlink(oldpath string, newpath string) (err error) {

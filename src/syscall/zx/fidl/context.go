@@ -44,7 +44,7 @@ func (deadlineExceededError) Temporary() bool { return true }
 
 type baseCtx struct {
 	marshalerCtx MarshalerContext
-	bindingKey BindingKey
+	bindingKey   BindingKey
 }
 
 func (b *baseCtx) GetMarshalerContext() MarshalerContext {

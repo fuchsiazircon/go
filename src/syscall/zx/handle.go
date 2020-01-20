@@ -7,6 +7,7 @@
 package zx
 
 import (
+	"internal/oserror"
 	"sync/atomic"
 	"unsafe"
 )
@@ -458,32 +459,32 @@ func (v VMAR) Destroy() error {
 	return nil
 }
 
-func (v VMAR) Map(vmarOffset uint64, vmo VMO, vmoOffset, len uint64, flags VMFlag) (Vaddr, error) {
+func (v VMAR) Map(vmarOffset uint, vmo VMO, vmoOffset uint64, len uint, flags VMFlag) (Vaddr, error) {
 	var addr Vaddr
-	if status := Sys_vmar_map(Handle(v), flags, uint64(vmarOffset), Handle(vmo), vmoOffset, uint64(len), &addr); status != ErrOk {
+	if status := Sys_vmar_map(Handle(v), flags, vmarOffset, Handle(vmo), vmoOffset, len, &addr); status != ErrOk {
 		return 0, &Error{Status: status, Text: "zx.VMAR.Map"}
 	}
 	return addr, nil
 }
 
-func (v VMAR) Unmap(addr Vaddr, len uint64) error {
-	if status := Sys_vmar_unmap(Handle(v), addr, uint64(len)); status != ErrOk {
+func (v VMAR) Unmap(addr Vaddr, len uint) error {
+	if status := Sys_vmar_unmap(Handle(v), addr, len); status != ErrOk {
 		return &Error{Status: status, Text: "zx.VMAR.Unmap"}
 	}
 	return nil
 }
 
-func (v VMAR) Protect(addr Vaddr, len uint64, flags VMFlag) error {
-	if status := Sys_vmar_protect(Handle(v), flags, addr, uint64(len)); status != ErrOk {
+func (v VMAR) Protect(addr Vaddr, len uint, flags VMFlag) error {
+	if status := Sys_vmar_protect(Handle(v), flags, addr, len); status != ErrOk {
 		return &Error{Status: status, Text: "zx.VMAR.Protect"}
 	}
 	return nil
 }
 
-func NewVMAR(parent VMAR, offset, size uint64, flags VMFlag) (VMAR, Vaddr, error) {
+func NewVMAR(parent VMAR, offset, size uint, flags VMFlag) (VMAR, Vaddr, error) {
 	var childHandle Handle
 	var addr Vaddr
-	if status := Sys_vmar_allocate(Handle(parent), flags, uint64(offset), uint64(size), &childHandle, &addr); status != ErrOk {
+	if status := Sys_vmar_allocate(Handle(parent), flags, offset, size, &childHandle, &addr); status != ErrOk {
 		return 0, 0, &Error{Status: status, Text: "zx.NewVMAR"}
 	}
 	return VMAR(childHandle), addr, nil
@@ -540,4 +541,16 @@ func (e *Error) Error() string {
 		return "zx.Status: " + e.Status.String()
 	}
 	return e.Status.String() + ": " + e.Text
+}
+
+func (e *Error) Is(target error) bool {
+	switch target {
+	case oserror.ErrPermission:
+		return e.Status == ErrAccessDenied
+	case oserror.ErrExist:
+		return e.Status == ErrAlreadyExists
+	case oserror.ErrNotExist:
+		return e.Status == ErrNotFound
+	}
+	return false
 }

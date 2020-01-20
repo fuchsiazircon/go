@@ -258,6 +258,10 @@ func Sys_job_set_policy(handle Handle, options uint32, topic uint32, policy unsa
 
 //go:noescape
 //go:nosplit
+func Sys_job_set_critical(job Handle, options uint32, process Handle) Status
+
+//go:noescape
+//go:nosplit
 func Sys_ktrace_read(handle Handle, data unsafe.Pointer, offset uint32, data_size uint, actual *uint) Status
 
 //go:noescape
@@ -626,7 +630,7 @@ func Sys_vcpu_write_state(handle Handle, kind uint32, buffer unsafe.Pointer, buf
 
 //go:noescape
 //go:nosplit
-func Sys_vmar_allocate(parent_vmar Handle, options VMFlag, offset uint64, size uint64, child_vmar *Handle, child_addr *Vaddr) Status
+func Sys_vmar_allocate(parent_vmar Handle, options VMFlag, offset uint, size uint, child_vmar *Handle, child_addr *Vaddr) Status
 
 //go:noescape
 //go:nosplit
@@ -634,19 +638,19 @@ func Sys_vmar_destroy(handle Handle) Status
 
 //go:noescape
 //go:nosplit
-func Sys_vmar_map(handle Handle, options VMFlag, vmar_offset uint64, vmo Handle, vmo_offset uint64, len uint64, mapped_addr *Vaddr) Status
+func Sys_vmar_map(handle Handle, options VMFlag, vmar_offset uint, vmo Handle, vmo_offset uint64, len uint, mapped_addr *Vaddr) Status
 
 //go:noescape
 //go:nosplit
-func Sys_vmar_unmap(handle Handle, addr Vaddr, len uint64) Status
+func Sys_vmar_unmap(handle Handle, addr Vaddr, len uint) Status
 
 //go:noescape
 //go:nosplit
-func Sys_vmar_protect(handle Handle, options VMFlag, addr Vaddr, len uint64) Status
+func Sys_vmar_protect(handle Handle, options VMFlag, addr Vaddr, len uint) Status
 
 //go:noescape
 //go:nosplit
-func Sys_vmar_op_range(handle Handle, op uint32, address uint64, size uint64, buffer unsafe.Pointer, buffer_size uint) Status
+func Sys_vmar_op_range(handle Handle, op uint32, address Vaddr, size uint, buffer unsafe.Pointer, buffer_size uint) Status
 
 //go:noescape
 //go:nosplit
@@ -691,4 +695,3 @@ func Sys_vmo_create_contiguous(bti Handle, size uint, alignment_log2 uint32, out
 //go:noescape
 //go:nosplit
 func Sys_vmo_create_physical(resource Handle, paddr Paddr, size uint, out *Handle) Status
-

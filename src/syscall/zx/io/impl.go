@@ -293,18 +293,6 @@ func (msg *Tty) Marshaler() _bindings.Marshaler {
 	return _mTty
 }
 
-// The object may be cast to interface [`fuchsia.posix.socket.Control`].
-type Socket struct {
-	_      struct{}   `fidl:"s" fidl_size_v1:"4" fidl_alignment_v1:"4"`
-	Socket _zx.Socket `fidl:"0,0" fidl_offset_v1:"0"`
-}
-
-var _mSocket = _bindings.CreateLazyMarshaler(Socket{})
-
-func (msg *Socket) Marshaler() _bindings.Marshaler {
-	return _mSocket
-}
-
 // The object may be cast to interface [`fuchsia.posix.socket.DatagramSocket`].
 type DatagramSocket struct {
 	_ struct{} `fidl:"s" fidl_size_v1:"4" fidl_alignment_v1:"4"`
@@ -411,7 +399,6 @@ const (
 	NodeInfoVmofile        = 5  // 0x00000005
 	NodeInfoDevice         = 6  // 0x00000006
 	NodeInfoTty            = 7  // 0x00000007
-	NodeInfoSocket         = 8  // 0x00000008
 	NodeInfoDatagramSocket = 9  // 0x00000009
 	NodeInfoStreamSocket   = 10 // 0x0000000a
 )
@@ -429,7 +416,6 @@ type NodeInfo struct {
 	Vmofile        Vmofile         `fidl:"5" fidl_hashed_ord:"5" fidl_explicit_ord:"5"`
 	Device         Device          `fidl:"6" fidl_hashed_ord:"6" fidl_explicit_ord:"6"`
 	Tty            Tty             `fidl:"7" fidl_hashed_ord:"7" fidl_explicit_ord:"7"`
-	Socket         Socket          `fidl:"8" fidl_hashed_ord:"8" fidl_explicit_ord:"8"`
 	DatagramSocket DatagramSocket  `fidl:"9" fidl_hashed_ord:"9" fidl_explicit_ord:"9"`
 	StreamSocket   StreamSocket    `fidl:"10" fidl_hashed_ord:"10" fidl_explicit_ord:"10"`
 }
@@ -516,17 +502,6 @@ func (_m *NodeInfo) SetTty(tty Tty) {
 func NodeInfoWithTty(tty Tty) NodeInfo {
 	var _u NodeInfo
 	_u.SetTty(tty)
-	return _u
-}
-
-func (_m *NodeInfo) SetSocket(socket Socket) {
-	_m.I_nodeInfoTag = NodeInfoSocket
-	_m.Socket = socket
-}
-
-func NodeInfoWithSocket(socket Socket) NodeInfo {
-	var _u NodeInfo
-	_u.SetSocket(socket)
 	return _u
 }
 
