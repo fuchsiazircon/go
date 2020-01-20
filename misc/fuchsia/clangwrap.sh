@@ -7,7 +7,7 @@ if [[ -n "${CLANG_PREFIX}" ]]; then
 fi
 
 if [[ "${GOOS}" != "fuchsia" ]]; then
-        exec "${clangbin}" "$@"
+  exec "${clangbin}" "$@"
 fi
 
 case "${GOARCH}" in

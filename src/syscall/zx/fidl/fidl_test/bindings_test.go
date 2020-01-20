@@ -7,7 +7,6 @@
 package fidl_test
 
 import (
-	"flag"
 	"fmt"
 	"syscall/zx"
 	"testing"
@@ -16,8 +15,6 @@ import (
 	. "syscall/zx/fidl"
 	. "syscall/zx/fidl/bindingstest"
 )
-
-func init() { flag.CommandLine.Set("test.v", "true") }
 
 type Test1Impl struct{}
 

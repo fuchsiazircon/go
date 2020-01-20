@@ -46,10 +46,6 @@ var (
 )
 
 func TestMain(m *testing.M) {
-	if runtime.GOOS == "fuchsia" {
-		flag.CommandLine.Set("test.v", "true")
-	}
-
 	setupTestData()
 	installTestHooks()
 

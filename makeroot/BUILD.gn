@@ -12,7 +12,5 @@ go_library("makeroot_lib") {
 go_binary("makeroot") {
   gopackage = "makeroot"
 
-  deps = [
-    ":makeroot_lib",
-  ]
+  deps = [ ":makeroot_lib" ]
 }
