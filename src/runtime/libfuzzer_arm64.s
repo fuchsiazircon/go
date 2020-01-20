@@ -2,6 +2,7 @@
 // Use of this source code is governed by a BSD-style
 // license that can be found in the LICENSE file.
 
+<<<<<<< HEAD   (69dc6e [fidl] Write explicit ordinals for xunions)
 #include "go_asm.h"
 #include "textflag.h"
 
@@ -10,6 +11,18 @@
 // func runtime·libfuzzercall(fn, arg0, arg1 uintptr)
 // Calls C function fn from libFuzzer and passes 2 arguments to it.
 TEXT	runtime·libfuzzercall(SB), NOSPLIT, $0-24
+=======
+// +build libfuzzer
+
+#include "go_asm.h"
+#include "textflag.h"
+
+// Based on race_arm64.s; see commentary there.
+
+// func runtime·libfuzzerCall(fn, arg0, arg1 uintptr)
+// Calls C function fn from libFuzzer and passes 2 arguments to it.
+TEXT	runtime·libfuzzerCall(SB), NOSPLIT, $0-24
+>>>>>>> BRANCH (a5bfd9 go/build: rename WorkingDir to Dir)
 	MOVD	fn+0(FP), R9
 	MOVD	arg0+8(FP), R0
 	MOVD	arg1+16(FP), R1

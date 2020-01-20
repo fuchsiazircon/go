@@ -1,3 +1,4 @@
+<<<<<<< HEAD   (69dc6e [fidl] Write explicit ordinals for xunions)
 // Copyright 2009 The Go Authors. All rights reserved.
 // Use of this source code is governed by a BSD-style
 // license that can be found in the LICENSE file.
@@ -427,3 +428,5 @@ func (root *mTreap) rotateRight(y *treapNode) {
 		p.right = x
 	}
 }
+=======
+>>>>>>> BRANCH (a5bfd9 go/build: rename WorkingDir to Dir)

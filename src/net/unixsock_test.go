@@ -2,7 +2,11 @@
 // Use of this source code is governed by a BSD-style
 // license that can be found in the LICENSE file.
 
+<<<<<<< HEAD   (69dc6e [fidl] Write explicit ordinals for xunions)
 // +build !js,!nacl,!plan9,!windows,!fuchsia
+=======
+// +build !js,!plan9,!windows
+>>>>>>> BRANCH (a5bfd9 go/build: rename WorkingDir to Dir)
 
 package net
 

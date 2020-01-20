@@ -3,17 +3,8 @@
 
 package ssa
 
-import "fmt"
-import "math"
-import "cmd/internal/obj"
 import "cmd/internal/objabi"
 import "cmd/compile/internal/types"
-
-var _ = fmt.Println   // in case not otherwise used
-var _ = math.MinInt8  // in case not otherwise used
-var _ = obj.ANOP      // in case not otherwise used
-var _ = objabi.GOROOT // in case not otherwise used
-var _ = types.TypeMem // in case not otherwise used
 
 func rewriteValueARM(v *Value) bool {
 	switch v.Op {
@@ -429,6 +420,8 @@ func rewriteValueARM(v *Value) bool {
 		return rewriteValueARM_OpARMXORshiftRLreg_0(v)
 	case OpARMXORshiftRR:
 		return rewriteValueARM_OpARMXORshiftRR_0(v)
+	case OpAbs:
+		return rewriteValueARM_OpAbs_0(v)
 	case OpAdd16:
 		return rewriteValueARM_OpAdd16_0(v)
 	case OpAdd32:
@@ -483,10 +476,18 @@ func rewriteValueARM(v *Value) bool {
 		return rewriteValueARM_OpConstBool_0(v)
 	case OpConstNil:
 		return rewriteValueARM_OpConstNil_0(v)
+	case OpCtz16:
+		return rewriteValueARM_OpCtz16_0(v)
+	case OpCtz16NonZero:
+		return rewriteValueARM_OpCtz16NonZero_0(v)
 	case OpCtz32:
 		return rewriteValueARM_OpCtz32_0(v)
 	case OpCtz32NonZero:
 		return rewriteValueARM_OpCtz32NonZero_0(v)
+	case OpCtz8:
+		return rewriteValueARM_OpCtz8_0(v)
+	case OpCtz8NonZero:
+		return rewriteValueARM_OpCtz8NonZero_0(v)
 	case OpCvt32Fto32:
 		return rewriteValueARM_OpCvt32Fto32_0(v)
 	case OpCvt32Fto32U:
@@ -537,6 +538,8 @@ func rewriteValueARM(v *Value) bool {
 		return rewriteValueARM_OpEqB_0(v)
 	case OpEqPtr:
 		return rewriteValueARM_OpEqPtr_0(v)
+	case OpFMA:
+		return rewriteValueARM_OpFMA_0(v)
 	case OpGeq16:
 		return rewriteValueARM_OpGeq16_0(v)
 	case OpGeq16U:
@@ -711,6 +714,16 @@ func rewriteValueARM(v *Value) bool {
 		return rewriteValueARM_OpOr8_0(v)
 	case OpOrB:
 		return rewriteValueARM_OpOrB_0(v)
+	case OpPanicBounds:
+		return rewriteValueARM_OpPanicBounds_0(v)
+	case OpPanicExtend:
+		return rewriteValueARM_OpPanicExtend_0(v)
+	case OpRotateLeft16:
+		return rewriteValueARM_OpRotateLeft16_0(v)
+	case OpRotateLeft32:
+		return rewriteValueARM_OpRotateLeft32_0(v)
+	case OpRotateLeft8:
+		return rewriteValueARM_OpRotateLeft8_0(v)
 	case OpRound32F:
 		return rewriteValueARM_OpRound32F_0(v)
 	case OpRound64F:
@@ -828,17 +841,15 @@ func rewriteValueARM(v *Value) bool {
 }
 func rewriteValueARM_OpARMADC_0(v *Value) bool {
 	// match: (ADC (MOVWconst [c]) x flags)
-	// cond:
 	// result: (ADCconst [c] x flags)
 	for {
-		_ = v.Args[2]
+		flags := v.Args[2]
 		v_0 := v.Args[0]
 		if v_0.Op != OpARMMOVWconst {
 			break
 		}
 		c := v_0.AuxInt
 		x := v.Args[1]
-		flags := v.Args[2]
 		v.reset(OpARMADCconst)
 		v.AuxInt = c
 		v.AddArg(x)
@@ -846,17 +857,15 @@ func rewriteValueARM_OpARMADC_0(v *Value) bool {
 		return true
 	}
 	// match: (ADC x (MOVWconst [c]) flags)
-	// cond:
 	// result: (ADCconst [c] x flags)
 	for {
-		_ = v.Args[2]
+		flags := v.Args[2]
 		x := v.Args[0]
 		v_1 := v.Args[1]
 		if v_1.Op != OpARMMOVWconst {
 			break
 		}
 		c := v_1.AuxInt
-		flags := v.Args[2]
 		v.reset(OpARMADCconst)
 		v.AuxInt = c
 		v.AddArg(x)
@@ -864,17 +873,15 @@ func rewriteValueARM_OpARMADC_0(v *Value) bool {
 		return true
 	}
 	// match: (ADC x (MOVWconst [c]) flags)
-	// cond:
 	// result: (ADCconst [c] x flags)
 	for {
-		_ = v.Args[2]
+		flags := v.Args[2]
 		x := v.Args[0]
 		v_1 := v.Args[1]
 		if v_1.Op != OpARMMOVWconst {
 			break
 		}
 		c := v_1.AuxInt
-		flags := v.Args[2]
 		v.reset(OpARMADCconst)
 		v.AuxInt = c
 		v.AddArg(x)
@@ -882,17 +889,15 @@ func rewriteValueARM_OpARMADC_0(v *Value) bool {
 		return true
 	}
 	// match: (ADC (MOVWconst [c]) x flags)
-	// cond:
 	// result: (ADCconst [c] x flags)
 	for {
-		_ = v.Args[2]
+		flags := v.Args[2]
 		v_0 := v.Args[0]
 		if v_0.Op != OpARMMOVWconst {
 			break
 		}
 		c := v_0.AuxInt
 		x := v.Args[1]
-		flags := v.Args[2]
 		v.reset(OpARMADCconst)
 		v.AuxInt = c
 		v.AddArg(x)
@@ -900,10 +905,9 @@ func rewriteValueARM_OpARMADC_0(v *Value) bool {
 		return true
 	}
 	// match: (ADC x (SLLconst [c] y) flags)
-	// cond:
 	// result: (ADCshiftLL x y [c] flags)
 	for {
-		_ = v.Args[2]
+		flags := v.Args[2]
 		x := v.Args[0]
 		v_1 := v.Args[1]
 		if v_1.Op != OpARMSLLconst {
@@ -911,7 +915,6 @@ func rewriteValueARM_OpARMADC_0(v *Value) bool {
 		}
 		c := v_1.AuxInt
 		y := v_1.Args[0]
-		flags := v.Args[2]
 		v.reset(OpARMADCshiftLL)
 		v.AuxInt = c
 		v.AddArg(x)
@@ -920,10 +923,9 @@ func rewriteValueARM_OpARMADC_0(v *Value) bool {
 		return true
 	}
 	// match: (ADC (SLLconst [c] y) x flags)
-	// cond:
 	// result: (ADCshiftLL x y [c] flags)
 	for {
-		_ = v.Args[2]
+		flags := v.Args[2]
 		v_0 := v.Args[0]
 		if v_0.Op != OpARMSLLconst {
 			break
@@ -931,7 +933,6 @@ func rewriteValueARM_OpARMADC_0(v *Value) bool {
 		c := v_0.AuxInt
 		y := v_0.Args[0]
 		x := v.Args[1]
-		flags := v.Args[2]
 		v.reset(OpARMADCshiftLL)
 		v.AuxInt = c
 		v.AddArg(x)
@@ -940,10 +941,9 @@ func rewriteValueARM_OpARMADC_0(v *Value) bool {
 		return true
 	}
 	// match: (ADC (SLLconst [c] y) x flags)
-	// cond:
 	// result: (ADCshiftLL x y [c] flags)
 	for {
-		_ = v.Args[2]
+		flags := v.Args[2]
 		v_0 := v.Args[0]
 		if v_0.Op != OpARMSLLconst {
 			break
@@ -951,7 +951,6 @@ func rewriteValueARM_OpARMADC_0(v *Value) bool {
 		c := v_0.AuxInt
 		y := v_0.Args[0]
 		x := v.Args[1]
-		flags := v.Args[2]
 		v.reset(OpARMADCshiftLL)
 		v.AuxInt = c
 		v.AddArg(x)
@@ -960,10 +959,9 @@ func rewriteValueARM_OpARMADC_0(v *Value) bool {
 		return true
 	}
 	// match: (ADC x (SLLconst [c] y) flags)
-	// cond:
 	// result: (ADCshiftLL x y [c] flags)
 	for {
-		_ = v.Args[2]
+		flags := v.Args[2]
 		x := v.Args[0]
 		v_1 := v.Args[1]
 		if v_1.Op != OpARMSLLconst {
@@ -971,7 +969,6 @@ func rewriteValueARM_OpARMADC_0(v *Value) bool {
 		}
 		c := v_1.AuxInt
 		y := v_1.Args[0]
-		flags := v.Args[2]
 		v.reset(OpARMADCshiftLL)
 		v.AuxInt = c
 		v.AddArg(x)
@@ -980,10 +977,9 @@ func rewriteValueARM_OpARMADC_0(v *Value) bool {
 		return true
 	}
 	// match: (ADC x (SRLconst [c] y) flags)
-	// cond:
 	// result: (ADCshiftRL x y [c] flags)
 	for {
-		_ = v.Args[2]
+		flags := v.Args[2]
 		x := v.Args[0]
 		v_1 := v.Args[1]
 		if v_1.Op != OpARMSRLconst {
@@ -991,7 +987,6 @@ func rewriteValueARM_OpARMADC_0(v *Value) bool {
 		}
 		c := v_1.AuxInt
 		y := v_1.Args[0]
-		flags := v.Args[2]
 		v.reset(OpARMADCshiftRL)
 		v.AuxInt = c
 		v.AddArg(x)
@@ -1000,10 +995,9 @@ func rewriteValueARM_OpARMADC_0(v *Value) bool {
 		return true
 	}
 	// match: (ADC (SRLconst [c] y) x flags)
-	// cond:
 	// result: (ADCshiftRL x y [c] flags)
 	for {
-		_ = v.Args[2]
+		flags := v.Args[2]
 		v_0 := v.Args[0]
 		if v_0.Op != OpARMSRLconst {
 			break
@@ -1011,7 +1005,6 @@ func rewriteValueARM_OpARMADC_0(v *Value) bool {
 		c := v_0.AuxInt
 		y := v_0.Args[0]
 		x := v.Args[1]
-		flags := v.Args[2]
 		v.reset(OpARMADCshiftRL)
 		v.AuxInt = c
 		v.AddArg(x)
@@ -1023,10 +1016,9 @@ func rewriteValueARM_OpARMADC_0(v *Value) bool {
 }
 func rewriteValueARM_OpARMADC_10(v *Value) bool {
 	// match: (ADC (SRLconst [c] y) x flags)
-	// cond:
 	// result: (ADCshiftRL x y [c] flags)
 	for {
-		_ = v.Args[2]
+		flags := v.Args[2]
 		v_0 := v.Args[0]
 		if v_0.Op != OpARMSRLconst {
 			break
@@ -1034,7 +1026,6 @@ func rewriteValueARM_OpARMADC_10(v *Value) bool {
 		c := v_0.AuxInt
 		y := v_0.Args[0]
 		x := v.Args[1]
-		flags := v.Args[2]
 		v.reset(OpARMADCshiftRL)
 		v.AuxInt = c
 		v.AddArg(x)
@@ -1043,10 +1034,9 @@ func rewriteValueARM_OpARMADC_10(v *Value) bool {
 		return true
 	}
 	// match: (ADC x (SRLconst [c] y) flags)
-	// cond:
 	// result: (ADCshiftRL x y [c] flags)
 	for {
-		_ = v.Args[2]
+		flags := v.Args[2]
 		x := v.Args[0]
 		v_1 := v.Args[1]
 		if v_1.Op != OpARMSRLconst {
@@ -1054,7 +1044,6 @@ func rewriteValueARM_OpARMADC_10(v *Value) bool {
 		}
 		c := v_1.AuxInt
 		y := v_1.Args[0]
-		flags := v.Args[2]
 		v.reset(OpARMADCshiftRL)
 		v.AuxInt = c
 		v.AddArg(x)
@@ -1063,10 +1052,9 @@ func rewriteValueARM_OpARMADC_10(v *Value) bool {
 		return true
 	}
 	// match: (ADC x (SRAconst [c] y) flags)
-	// cond:
 	// result: (ADCshiftRA x y [c] flags)
 	for {
-		_ = v.Args[2]
+		flags := v.Args[2]
 		x := v.Args[0]
 		v_1 := v.Args[1]
 		if v_1.Op != OpARMSRAconst {
@@ -1074,7 +1062,6 @@ func rewriteValueARM_OpARMADC_10(v *Value) bool {
 		}
 		c := v_1.AuxInt
 		y := v_1.Args[0]
-		flags := v.Args[2]
 		v.reset(OpARMADCshiftRA)
 		v.AuxInt = c
 		v.AddArg(x)
@@ -1083,10 +1070,9 @@ func rewriteValueARM_OpARMADC_10(v *Value) bool {
 		return true
 	}
 	// match: (ADC (SRAconst [c] y) x flags)
-	// cond:
 	// result: (ADCshiftRA x y [c] flags)
 	for {
-		_ = v.Args[2]
+		flags := v.Args[2]
 		v_0 := v.Args[0]
 		if v_0.Op != OpARMSRAconst {
 			break
@@ -1094,7 +1080,6 @@ func rewriteValueARM_OpARMADC_10(v *Value) bool {
 		c := v_0.AuxInt
 		y := v_0.Args[0]
 		x := v.Args[1]
-		flags := v.Args[2]
 		v.reset(OpARMADCshiftRA)
 		v.AuxInt = c
 		v.AddArg(x)
@@ -1103,10 +1088,9 @@ func rewriteValueARM_OpARMADC_10(v *Value) bool {
 		return true
 	}
 	// match: (ADC (SRAconst [c] y) x flags)
-	// cond:
 	// result: (ADCshiftRA x y [c] flags)
 	for {
-		_ = v.Args[2]
+		flags := v.Args[2]
 		v_0 := v.Args[0]
 		if v_0.Op != OpARMSRAconst {
 			break
@@ -1114,7 +1098,6 @@ func rewriteValueARM_OpARMADC_10(v *Value) bool {
 		c := v_0.AuxInt
 		y := v_0.Args[0]
 		x := v.Args[1]
-		flags := v.Args[2]
 		v.reset(OpARMADCshiftRA)
 		v.AuxInt = c
 		v.AddArg(x)
@@ -1123,10 +1106,9 @@ func rewriteValueARM_OpARMADC_10(v *Value) bool {
 		return true
 	}
 	// match: (ADC x (SRAconst [c] y) flags)
-	// cond:
 	// result: (ADCshiftRA x y [c] flags)
 	for {
-		_ = v.Args[2]
+		flags := v.Args[2]
 		x := v.Args[0]
 		v_1 := v.Args[1]
 		if v_1.Op != OpARMSRAconst {
@@ -1134,7 +1116,6 @@ func rewriteValueARM_OpARMADC_10(v *Value) bool {
 		}
 		c := v_1.AuxInt
 		y := v_1.Args[0]
-		flags := v.Args[2]
 		v.reset(OpARMADCshiftRA)
 		v.AuxInt = c
 		v.AddArg(x)
@@ -1143,19 +1124,16 @@ func rewriteValueARM_OpARMADC_10(v *Value) bool {
 		return true
 	}
 	// match: (ADC x (SLL y z) flags)
-	// cond:
 	// result: (ADCshiftLLreg x y z flags)
 	for {
-		_ = v.Args[2]
+		flags := v.Args[2]
 		x := v.Args[0]
 		v_1 := v.Args[1]
 		if v_1.Op != OpARMSLL {
 			break
 		}
-		_ = v_1.Args[1]
-		y := v_1.Args[0]
 		z := v_1.Args[1]
-		flags := v.Args[2]
+		y := v_1.Args[0]
 		v.reset(OpARMADCshiftLLreg)
 		v.AddArg(x)
 		v.AddArg(y)
@@ -1164,19 +1142,16 @@ func rewriteValueARM_OpARMADC_10(v *Value) bool {
 		return true
 	}
 	// match: (ADC (SLL y z) x flags)
-	// cond:
 	// result: (ADCshiftLLreg x y z flags)
 	for {
-		_ = v.Args[2]
+		flags := v.Args[2]
 		v_0 := v.Args[0]
 		if v_0.Op != OpARMSLL {
 			break
 		}
-		_ = v_0.Args[1]
-		y := v_0.Args[0]
 		z := v_0.Args[1]
+		y := v_0.Args[0]
 		x := v.Args[1]
-		flags := v.Args[2]
 		v.reset(OpARMADCshiftLLreg)
 		v.AddArg(x)
 		v.AddArg(y)
@@ -1185,19 +1160,16 @@ func rewriteValueARM_OpARMADC_10(v *Value) bool {
 		return true
 	}
 	// match: (ADC (SLL y z) x flags)
-	// cond:
 	// result: (ADCshiftLLreg x y z flags)
 	for {
-		_ = v.Args[2]
+		flags := v.Args[2]
 		v_0 := v.Args[0]
 		if v_0.Op != OpARMSLL {
 			break
 		}
-		_ = v_0.Args[1]
-		y := v_0.Args[0]
 		z := v_0.Args[1]
+		y := v_0.Args[0]
 		x := v.Args[1]
-		flags := v.Args[2]
 		v.reset(OpARMADCshiftLLreg)
 		v.AddArg(x)
 		v.AddArg(y)
@@ -1206,19 +1178,16 @@ func rewriteValueARM_OpARMADC_10(v *Value) bool {
 		return true
 	}
 	// match: (ADC x (SLL y z) flags)
-	// cond:
 	// result: (ADCshiftLLreg x y z flags)
 	for {
-		_ = v.Args[2]
+		flags := v.Args[2]
 		x := v.Args[0]
 		v_1 := v.Args[1]
 		if v_1.Op != OpARMSLL {
 			break
 		}
-		_ = v_1.Args[1]
-		y := v_1.Args[0]
 		z := v_1.Args[1]
-		flags := v.Args[2]
+		y := v_1.Args[0]
 		v.reset(OpARMADCshiftLLreg)
 		v.AddArg(x)
 		v.AddArg(y)
@@ -1230,19 +1199,16 @@ func rewriteValueARM_OpARMADC_10(v *Value) bool {
 }
 func rewriteValueARM_OpARMADC_20(v *Value) bool {
 	// match: (ADC x (SRL y z) flags)
-	// cond:
 	// result: (ADCshiftRLreg x y z flags)
 	for {
-		_ = v.Args[2]
+		flags := v.Args[2]
 		x := v.Args[0]
 		v_1 := v.Args[1]
 		if v_1.Op != OpARMSRL {
 			break
 		}
-		_ = v_1.Args[1]
-		y := v_1.Args[0]
 		z := v_1.Args[1]
-		flags := v.Args[2]
+		y := v_1.Args[0]
 		v.reset(OpARMADCshiftRLreg)
 		v.AddArg(x)
 		v.AddArg(y)
@@ -1251,19 +1217,16 @@ func rewriteValueARM_OpARMADC_20(v *Value) bool {
 		return true
 	}
 	// match: (ADC (SRL y z) x flags)
-	// cond:
 	// result: (ADCshiftRLreg x y z flags)
 	for {
-		_ = v.Args[2]
+		flags := v.Args[2]
 		v_0 := v.Args[0]
 		if v_0.Op != OpARMSRL {
 			break
 		}
-		_ = v_0.Args[1]
-		y := v_0.Args[0]
 		z := v_0.Args[1]
+		y := v_0.Args[0]
 		x := v.Args[1]
-		flags := v.Args[2]
 		v.reset(OpARMADCshiftRLreg)
 		v.AddArg(x)
 		v.AddArg(y)
@@ -1272,19 +1235,16 @@ func rewriteValueARM_OpARMADC_20(v *Value) bool {
 		return true
 	}
 	// match: (ADC (SRL y z) x flags)
-	// cond:
 	// result: (ADCshiftRLreg x y z flags)
 	for {
-		_ = v.Args[2]
+		flags := v.Args[2]
 		v_0 := v.Args[0]
 		if v_0.Op != OpARMSRL {
 			break
 		}
-		_ = v_0.Args[1]
-		y := v_0.Args[0]
 		z := v_0.Args[1]
+		y := v_0.Args[0]
 		x := v.Args[1]
-		flags := v.Args[2]
 		v.reset(OpARMADCshiftRLreg)
 		v.AddArg(x)
 		v.AddArg(y)
@@ -1293,19 +1253,16 @@ func rewriteValueARM_OpARMADC_20(v *Value) bool {
 		return true
 	}
 	// match: (ADC x (SRL y z) flags)
-	// cond:
 	// result: (ADCshiftRLreg x y z flags)
 	for {
-		_ = v.Args[2]
+		flags := v.Args[2]
 		x := v.Args[0]
 		v_1 := v.Args[1]
 		if v_1.Op != OpARMSRL {
 			break
 		}
-		_ = v_1.Args[1]
-		y := v_1.Args[0]
 		z := v_1.Args[1]
-		flags := v.Args[2]
+		y := v_1.Args[0]
 		v.reset(OpARMADCshiftRLreg)
 		v.AddArg(x)
 		v.AddArg(y)
@@ -1314,19 +1271,16 @@ func rewriteValueARM_OpARMADC_20(v *Value) bool {
 		return true
 	}
 	// match: (ADC x (SRA y z) flags)
-	// cond:
 	// result: (ADCshiftRAreg x y z flags)
 	for {
-		_ = v.Args[2]
+		flags := v.Args[2]
 		x := v.Args[0]
 		v_1 := v.Args[1]
 		if v_1.Op != OpARMSRA {
 			break
 		}
-		_ = v_1.Args[1]
-		y := v_1.Args[0]
 		z := v_1.Args[1]
-		flags := v.Args[2]
+		y := v_1.Args[0]
 		v.reset(OpARMADCshiftRAreg)
 		v.AddArg(x)
 		v.AddArg(y)
@@ -1335,19 +1289,16 @@ func rewriteValueARM_OpARMADC_20(v *Value) bool {
 		return true
 	}
 	// match: (ADC (SRA y z) x flags)
-	// cond:
 	// result: (ADCshiftRAreg x y z flags)
 	for {
-		_ = v.Args[2]
+		flags := v.Args[2]
 		v_0 := v.Args[0]
 		if v_0.Op != OpARMSRA {
 			break
 		}
-		_ = v_0.Args[1]
-		y := v_0.Args[0]
 		z := v_0.Args[1]
+		y := v_0.Args[0]
 		x := v.Args[1]
-		flags := v.Args[2]
 		v.reset(OpARMADCshiftRAreg)
 		v.AddArg(x)
 		v.AddArg(y)
@@ -1356,19 +1307,16 @@ func rewriteValueARM_OpARMADC_20(v *Value) bool {
 		return true
 	}
 	// match: (ADC (SRA y z) x flags)
-	// cond:
 	// result: (ADCshiftRAreg x y z flags)
 	for {
-		_ = v.Args[2]
+		flags := v.Args[2]
 		v_0 := v.Args[0]
 		if v_0.Op != OpARMSRA {
 			break
 		}
-		_ = v_0.Args[1]
-		y := v_0.Args[0]
 		z := v_0.Args[1]
+		y := v_0.Args[0]
 		x := v.Args[1]
-		flags := v.Args[2]
 		v.reset(OpARMADCshiftRAreg)
 		v.AddArg(x)
 		v.AddArg(y)
@@ -1377,19 +1325,16 @@ func rewriteValueARM_OpARMADC_20(v *Value) bool {
 		return true
 	}
 	// match: (ADC x (SRA y z) flags)
-	// cond:
 	// result: (ADCshiftRAreg x y z flags)
 	for {
-		_ = v.Args[2]
+		flags := v.Args[2]
 		x := v.Args[0]
 		v_1 := v.Args[1]
 		if v_1.Op != OpARMSRA {
 			break
 		}
-		_ = v_1.Args[1]
-		y := v_1.Args[0]
 		z := v_1.Args[1]
-		flags := v.Args[2]
+		y := v_1.Args[0]
 		v.reset(OpARMADCshiftRAreg)
 		v.AddArg(x)
 		v.AddArg(y)
@@ -1401,18 +1346,16 @@ func rewriteValueARM_OpARMADC_20(v *Value) bool {
 }
 func rewriteValueARM_OpARMADCconst_0(v *Value) bool {
 	// match: (ADCconst [c] (ADDconst [d] x) flags)
-	// cond:
 	// result: (ADCconst [int64(int32(c+d))] x flags)
 	for {
 		c := v.AuxInt
-		_ = v.Args[1]
+		flags := v.Args[1]
 		v_0 := v.Args[0]
 		if v_0.Op != OpARMADDconst {
 			break
 		}
 		d := v_0.AuxInt
 		x := v_0.Args[0]
-		flags := v.Args[1]
 		v.reset(OpARMADCconst)
 		v.AuxInt = int64(int32(c + d))
 		v.AddArg(x)
@@ -1420,18 +1363,16 @@ func rewriteValueARM_OpARMADCconst_0(v *Value) bool {
 		return true
 	}
 	// match: (ADCconst [c] (SUBconst [d] x) flags)
-	// cond:
 	// result: (ADCconst [int64(int32(c-d))] x flags)
 	for {
 		c := v.AuxInt
-		_ = v.Args[1]
+		flags := v.Args[1]
 		v_0 := v.Args[0]
 		if v_0.Op != OpARMSUBconst {
 			break
 		}
 		d := v_0.AuxInt
 		x := v_0.Args[0]
-		flags := v.Args[1]
 		v.reset(OpARMADCconst)
 		v.AuxInt = int64(int32(c - d))
 		v.AddArg(x)
@@ -1442,20 +1383,17 @@ func rewriteValueARM_OpARMADCconst_0(v *Value) bool {
 }
 func rewriteValueARM_OpARMADCshiftLL_0(v *Value) bool {
 	b := v.Block
-	_ = b
 	// match: (ADCshiftLL (MOVWconst [c]) x [d] flags)
-	// cond:
 	// result: (ADCconst [c] (SLLconst <x.Type> x [d]) flags)
 	for {
 		d := v.AuxInt
-		_ = v.Args[2]
+		flags := v.Args[2]
 		v_0 := v.Args[0]
 		if v_0.Op != OpARMMOVWconst {
 			break
 		}
 		c := v_0.AuxInt
 		x := v.Args[1]
-		flags := v.Args[2]
 		v.reset(OpARMADCconst)
 		v.AuxInt = c
 		v0 := b.NewValue0(v.Pos, OpARMSLLconst, x.Type)
@@ -1466,18 +1404,16 @@ func rewriteValueARM_OpARMADCshiftLL_0(v *Value) bool {
 		return true
 	}
 	// match: (ADCshiftLL x (MOVWconst [c]) [d] flags)
-	// cond:
 	// result: (ADCconst x [int64(int32(uint32(c)<<uint64(d)))] flags)
 	for {
 		d := v.AuxInt
-		_ = v.Args[2]
+		flags := v.Args[2]
 		x := v.Args[0]
 		v_1 := v.Args[1]
 		if v_1.Op != OpARMMOVWconst {
 			break
 		}
 		c := v_1.AuxInt
-		flags := v.Args[2]
 		v.reset(OpARMADCconst)
 		v.AuxInt = int64(int32(uint32(c) << uint64(d)))
 		v.AddArg(x)
@@ -1488,12 +1424,10 @@ func rewriteValueARM_OpARMADCshiftLL_0(v *Value) bool {
 }
 func rewriteValueARM_OpARMADCshiftLLreg_0(v *Value) bool {
 	b := v.Block
-	_ = b
 	// match: (ADCshiftLLreg (MOVWconst [c]) x y flags)
-	// cond:
 	// result: (ADCconst [c] (SLL <x.Type> x y) flags)
 	for {
-		_ = v.Args[3]
+		flags := v.Args[3]
 		v_0 := v.Args[0]
 		if v_0.Op != OpARMMOVWconst {
 			break
@@ -1501,7 +1435,6 @@ func rewriteValueARM_OpARMADCshiftLLreg_0(v *Value) bool {
 		c := v_0.AuxInt
 		x := v.Args[1]
 		y := v.Args[2]
-		flags := v.Args[3]
 		v.reset(OpARMADCconst)
 		v.AuxInt = c
 		v0 := b.NewValue0(v.Pos, OpARMSLL, x.Type)
@@ -1512,10 +1445,9 @@ func rewriteValueARM_OpARMADCshiftLLreg_0(v *Value) bool {
 		return true
 	}
 	// match: (ADCshiftLLreg x y (MOVWconst [c]) flags)
-	// cond:
 	// result: (ADCshiftLL x y [c] flags)
 	for {
-		_ = v.Args[3]
+		flags := v.Args[3]
 		x := v.Args[0]
 		y := v.Args[1]
 		v_2 := v.Args[2]
@@ -1523,7 +1455,6 @@ func rewriteValueARM_OpARMADCshiftLLreg_0(v *Value) bool {
 			break
 		}
 		c := v_2.AuxInt
-		flags := v.Args[3]
 		v.reset(OpARMADCshiftLL)
 		v.AuxInt = c
 		v.AddArg(x)
@@ -1535,20 +1466,17 @@ func rewriteValueARM_OpARMADCshiftLLreg_0(v *Value) bool {
 }
 func rewriteValueARM_OpARMADCshiftRA_0(v *Value) bool {
 	b := v.Block
-	_ = b
 	// match: (ADCshiftRA (MOVWconst [c]) x [d] flags)
-	// cond:
 	// result: (ADCconst [c] (SRAconst <x.Type> x [d]) flags)
 	for {
 		d := v.AuxInt
-		_ = v.Args[2]
+		flags := v.Args[2]
 		v_0 := v.Args[0]
 		if v_0.Op != OpARMMOVWconst {
 			break
 		}
 		c := v_0.AuxInt
 		x := v.Args[1]
-		flags := v.Args[2]
 		v.reset(OpARMADCconst)
 		v.AuxInt = c
 		v0 := b.NewValue0(v.Pos, OpARMSRAconst, x.Type)
@@ -1559,18 +1487,16 @@ func rewriteValueARM_OpARMADCshiftRA_0(v *Value) bool {
 		return true
 	}
 	// match: (ADCshiftRA x (MOVWconst [c]) [d] flags)
-	// cond:
 	// result: (ADCconst x [int64(int32(c)>>uint64(d))] flags)
 	for {
 		d := v.AuxInt
-		_ = v.Args[2]
+		flags := v.Args[2]
 		x := v.Args[0]
 		v_1 := v.Args[1]
 		if v_1.Op != OpARMMOVWconst {
 			break
 		}
 		c := v_1.AuxInt
-		flags := v.Args[2]
 		v.reset(OpARMADCconst)
 		v.AuxInt = int64(int32(c) >> uint64(d))
 		v.AddArg(x)
@@ -1581,12 +1507,10 @@ func rewriteValueARM_OpARMADCshiftRA_0(v *Value) bool {
 }
 func rewriteValueARM_OpARMADCshiftRAreg_0(v *Value) bool {
 	b := v.Block
-	_ = b
 	// match: (ADCshiftRAreg (MOVWconst [c]) x y flags)
-	// cond:
 	// result: (ADCconst [c] (SRA <x.Type> x y) flags)
 	for {
-		_ = v.Args[3]
+		flags := v.Args[3]
 		v_0 := v.Args[0]
 		if v_0.Op != OpARMMOVWconst {
 			break
@@ -1594,7 +1518,6 @@ func rewriteValueARM_OpARMADCshiftRAreg_0(v *Value) bool {
 		c := v_0.AuxInt
 		x := v.Args[1]
 		y := v.Args[2]
-		flags := v.Args[3]
 		v.reset(OpARMADCconst)
 		v.AuxInt = c
 		v0 := b.NewValue0(v.Pos, OpARMSRA, x.Type)
@@ -1605,10 +1528,9 @@ func rewriteValueARM_OpARMADCshiftRAreg_0(v *Value) bool {
 		return true
 	}
 	// match: (ADCshiftRAreg x y (MOVWconst [c]) flags)
-	// cond:
 	// result: (ADCshiftRA x y [c] flags)
 	for {
-		_ = v.Args[3]
+		flags := v.Args[3]
 		x := v.Args[0]
 		y := v.Args[1]
 		v_2 := v.Args[2]
@@ -1616,7 +1538,6 @@ func rewriteValueARM_OpARMADCshiftRAreg_0(v *Value) bool {
 			break
 		}
 		c := v_2.AuxInt
-		flags := v.Args[3]
 		v.reset(OpARMADCshiftRA)
 		v.AuxInt = c
 		v.AddArg(x)
@@ -1628,20 +1549,17 @@ func rewriteValueARM_OpARMADCshiftRAreg_0(v *Value) bool {
 }
 func rewriteValueARM_OpARMADCshiftRL_0(v *Value) bool {
 	b := v.Block
-	_ = b
 	// match: (ADCshiftRL (MOVWconst [c]) x [d] flags)
-	// cond:
 	// result: (ADCconst [c] (SRLconst <x.Type> x [d]) flags)
 	for {
 		d := v.AuxInt
-		_ = v.Args[2]
+		flags := v.Args[2]
 		v_0 := v.Args[0]
 		if v_0.Op != OpARMMOVWconst {
 			break
 		}
 		c := v_0.AuxInt
 		x := v.Args[1]
-		flags := v.Args[2]
 		v.reset(OpARMADCconst)
 		v.AuxInt = c
 		v0 := b.NewValue0(v.Pos, OpARMSRLconst, x.Type)
@@ -1652,18 +1570,16 @@ func rewriteValueARM_OpARMADCshiftRL_0(v *Value) bool {
 		return true
 	}
 	// match: (ADCshiftRL x (MOVWconst [c]) [d] flags)
-	// cond:
 	// result: (ADCconst x [int64(int32(uint32(c)>>uint64(d)))] flags)
 	for {
 		d := v.AuxInt
-		_ = v.Args[2]
+		flags := v.Args[2]
 		x := v.Args[0]
 		v_1 := v.Args[1]
 		if v_1.Op != OpARMMOVWconst {
 			break
 		}
 		c := v_1.AuxInt
-		flags := v.Args[2]
 		v.reset(OpARMADCconst)
 		v.AuxInt = int64(int32(uint32(c) >> uint64(d)))
 		v.AddArg(x)
@@ -1674,12 +1590,10 @@ func rewriteValueARM_OpARMADCshiftRL_0(v *Value) bool {
 }
 func rewriteValueARM_OpARMADCshiftRLreg_0(v *Value) bool {
 	b := v.Block
-	_ = b
 	// match: (ADCshiftRLreg (MOVWconst [c]) x y flags)
-	// cond:
 	// result: (ADCconst [c] (SRL <x.Type> x y) flags)
 	for {
-		_ = v.Args[3]
+		flags := v.Args[3]
 		v_0 := v.Args[0]
 		if v_0.Op != OpARMMOVWconst {
 			break
@@ -1687,7 +1601,6 @@ func rewriteValueARM_OpARMADCshiftRLreg_0(v *Value) bool {
 		c := v_0.AuxInt
 		x := v.Args[1]
 		y := v.Args[2]
-		flags := v.Args[3]
 		v.reset(OpARMADCconst)
 		v.AuxInt = c
 		v0 := b.NewValue0(v.Pos, OpARMSRL, x.Type)
@@ -1698,10 +1611,9 @@ func rewriteValueARM_OpARMADCshiftRLreg_0(v *Value) bool {
 		return true
 	}
 	// match: (ADCshiftRLreg x y (MOVWconst [c]) flags)
-	// cond:
 	// result: (ADCshiftRL x y [c] flags)
 	for {
-		_ = v.Args[3]
+		flags := v.Args[3]
 		x := v.Args[0]
 		y := v.Args[1]
 		v_2 := v.Args[2]
@@ -1709,7 +1621,6 @@ func rewriteValueARM_OpARMADCshiftRLreg_0(v *Value) bool {
 			break
 		}
 		c := v_2.AuxInt
-		flags := v.Args[3]
 		v.reset(OpARMADCshiftRL)
 		v.AuxInt = c
 		v.AddArg(x)
@@ -1721,7 +1632,6 @@ func rewriteValueARM_OpARMADCshiftRLreg_0(v *Value) bool {
 }
 func rewriteValueARM_OpARMADD_0(v *Value) bool {
 	// match: (ADD x (MOVWconst [c]))
-	// cond:
 	// result: (ADDconst [c] x)
 	for {
 		_ = v.Args[1]
@@ -1737,23 +1647,20 @@ func rewriteValueARM_OpARMADD_0(v *Value) bool {
 		return true
 	}
 	// match: (ADD (MOVWconst [c]) x)
-	// cond:
 	// result: (ADDconst [c] x)
 	for {
-		_ = v.Args[1]
+		x := v.Args[1]
 		v_0 := v.Args[0]
 		if v_0.Op != OpARMMOVWconst {
 			break
 		}
 		c := v_0.AuxInt
-		x := v.Args[1]
 		v.reset(OpARMADDconst)
 		v.AuxInt = c
 		v.AddArg(x)
 		return true
 	}
 	// match: (ADD x (SLLconst [c] y))
-	// cond:
 	// result: (ADDshiftLL x y [c])
 	for {
 		_ = v.Args[1]
@@ -1771,17 +1678,15 @@ func rewriteValueARM_OpARMADD_0(v *Value) bool {
 		return true
 	}
 	// match: (ADD (SLLconst [c] y) x)
-	// cond:
 	// result: (ADDshiftLL x y [c])
 	for {
-		_ = v.Args[1]
+		x := v.Args[1]
 		v_0 := v.Args[0]
 		if v_0.Op != OpARMSLLconst {
 			break
 		}
 		c := v_0.AuxInt
 		y := v_0.Args[0]
-		x := v.Args[1]
 		v.reset(OpARMADDshiftLL)
 		v.AuxInt = c
 		v.AddArg(x)
@@ -1789,7 +1694,6 @@ func rewriteValueARM_OpARMADD_0(v *Value) bool {
 		return true
 	}
 	// match: (ADD x (SRLconst [c] y))
-	// cond:
 	// result: (ADDshiftRL x y [c])
 	for {
 		_ = v.Args[1]
@@ -1807,17 +1711,15 @@ func rewriteValueARM_OpARMADD_0(v *Value) bool {
 		return true
 	}
 	// match: (ADD (SRLconst [c] y) x)
-	// cond:
 	// result: (ADDshiftRL x y [c])
 	for {
-		_ = v.Args[1]
+		x := v.Args[1]
 		v_0 := v.Args[0]
 		if v_0.Op != OpARMSRLconst {
 			break
 		}
 		c := v_0.AuxInt
 		y := v_0.Args[0]
-		x := v.Args[1]
 		v.reset(OpARMADDshiftRL)
 		v.AuxInt = c
 		v.AddArg(x)
@@ -1825,7 +1727,6 @@ func rewriteValueARM_OpARMADD_0(v *Value) bool {
 		return true
 	}
 	// match: (ADD x (SRAconst [c] y))
-	// cond:
 	// result: (ADDshiftRA x y [c])
 	for {
 		_ = v.Args[1]
@@ -1843,17 +1744,15 @@ func rewriteValueARM_OpARMADD_0(v *Value) bool {
 		return true
 	}
 	// match: (ADD (SRAconst [c] y) x)
-	// cond:
 	// result: (ADDshiftRA x y [c])
 	for {
-		_ = v.Args[1]
+		x := v.Args[1]
 		v_0 := v.Args[0]
 		if v_0.Op != OpARMSRAconst {
 			break
 		}
 		c := v_0.AuxInt
 		y := v_0.Args[0]
-		x := v.Args[1]
 		v.reset(OpARMADDshiftRA)
 		v.AuxInt = c
 		v.AddArg(x)
@@ -1861,7 +1760,6 @@ func rewriteValueARM_OpARMADD_0(v *Value) bool {
 		return true
 	}
 	// match: (ADD x (SLL y z))
-	// cond:
 	// result: (ADDshiftLLreg x y z)
 	for {
 		_ = v.Args[1]
@@ -1870,9 +1768,8 @@ func rewriteValueARM_OpARMADD_0(v *Value) bool {
 		if v_1.Op != OpARMSLL {
 			break
 		}
-		_ = v_1.Args[1]
-		y := v_1.Args[0]
 		z := v_1.Args[1]
+		y := v_1.Args[0]
 		v.reset(OpARMADDshiftLLreg)
 		v.AddArg(x)
 		v.AddArg(y)
@@ -1880,18 +1777,15 @@ func rewriteValueARM_OpARMADD_0(v *Value) bool {
 		return true
 	}
 	// match: (ADD (SLL y z) x)
-	// cond:
 	// result: (ADDshiftLLreg x y z)
 	for {
-		_ = v.Args[1]
+		x := v.Args[1]
 		v_0 := v.Args[0]
 		if v_0.Op != OpARMSLL {
 			break
 		}
-		_ = v_0.Args[1]
-		y := v_0.Args[0]
 		z := v_0.Args[1]
-		x := v.Args[1]
+		y := v_0.Args[0]
 		v.reset(OpARMADDshiftLLreg)
 		v.AddArg(x)
 		v.AddArg(y)
@@ -1902,9 +1796,7 @@ func rewriteValueARM_OpARMADD_0(v *Value) bool {
 }
 func rewriteValueARM_OpARMADD_10(v *Value) bool {
 	b := v.Block
-	_ = b
 	// match: (ADD x (SRL y z))
-	// cond:
 	// result: (ADDshiftRLreg x y z)
 	for {
 		_ = v.Args[1]
@@ -1913,9 +1805,8 @@ func rewriteValueARM_OpARMADD_10(v *Value) bool {
 		if v_1.Op != OpARMSRL {
 			break
 		}
-		_ = v_1.Args[1]
-		y := v_1.Args[0]
 		z := v_1.Args[1]
+		y := v_1.Args[0]
 		v.reset(OpARMADDshiftRLreg)
 		v.AddArg(x)
 		v.AddArg(y)
@@ -1923,18 +1814,15 @@ func rewriteValueARM_OpARMADD_10(v *Value) bool {
 		return true
 	}
 	// match: (ADD (SRL y z) x)
-	// cond:
 	// result: (ADDshiftRLreg x y z)
 	for {
-		_ = v.Args[1]
+		x := v.Args[1]
 		v_0 := v.Args[0]
 		if v_0.Op != OpARMSRL {
 			break
 		}
-		_ = v_0.Args[1]
-		y := v_0.Args[0]
 		z := v_0.Args[1]
-		x := v.Args[1]
+		y := v_0.Args[0]
 		v.reset(OpARMADDshiftRLreg)
 		v.AddArg(x)
 		v.AddArg(y)
@@ -1942,7 +1830,6 @@ func rewriteValueARM_OpARMADD_10(v *Value) bool {
 		return true
 	}
 	// match: (ADD x (SRA y z))
-	// cond:
 	// result: (ADDshiftRAreg x y z)
 	for {
 		_ = v.Args[1]
@@ -1951,9 +1838,8 @@ func rewriteValueARM_OpARMADD_10(v *Value) bool {
 		if v_1.Op != OpARMSRA {
 			break
 		}
-		_ = v_1.Args[1]
-		y := v_1.Args[0]
 		z := v_1.Args[1]
+		y := v_1.Args[0]
 		v.reset(OpARMADDshiftRAreg)
 		v.AddArg(x)
 		v.AddArg(y)
@@ -1961,18 +1847,15 @@ func rewriteValueARM_OpARMADD_10(v *Value) bool {
 		return true
 	}
 	// match: (ADD (SRA y z) x)
-	// cond:
 	// result: (ADDshiftRAreg x y z)
 	for {
-		_ = v.Args[1]
+		x := v.Args[1]
 		v_0 := v.Args[0]
 		if v_0.Op != OpARMSRA {
 			break
 		}
-		_ = v_0.Args[1]
-		y := v_0.Args[0]
 		z := v_0.Args[1]
-		x := v.Args[1]
+		y := v_0.Args[0]
 		v.reset(OpARMADDshiftRAreg)
 		v.AddArg(x)
 		v.AddArg(y)
@@ -1980,16 +1863,12 @@ func rewriteValueARM_OpARMADD_10(v *Value) bool {
 		return true
 	}
 	// match: (ADD x (RSBconst [0] y))
-	// cond:
 	// result: (SUB x y)
 	for {
 		_ = v.Args[1]
 		x := v.Args[0]
 		v_1 := v.Args[1]
-		if v_1.Op != OpARMRSBconst {
-			break
-		}
-		if v_1.AuxInt != 0 {
+		if v_1.Op != OpARMRSBconst || v_1.AuxInt != 0 {
 			break
 		}
 		y := v_1.Args[0]
@@ -1999,26 +1878,20 @@ func rewriteValueARM_OpARMADD_10(v *Value) bool {
 		return true
 	}
 	// match: (ADD (RSBconst [0] y) x)
-	// cond:
 	// result: (SUB x y)
 	for {
-		_ = v.Args[1]
+		x := v.Args[1]
 		v_0 := v.Args[0]
-		if v_0.Op != OpARMRSBconst {
-			break
-		}
-		if v_0.AuxInt != 0 {
+		if v_0.Op != OpARMRSBconst || v_0.AuxInt != 0 {
 			break
 		}
 		y := v_0.Args[0]
-		x := v.Args[1]
 		v.reset(OpARMSUB)
 		v.AddArg(x)
 		v.AddArg(y)
 		return true
 	}
 	// match: (ADD <t> (RSBconst [c] x) (RSBconst [d] y))
-	// cond:
 	// result: (RSBconst [c+d] (ADD <t> x y))
 	for {
 		t := v.Type
@@ -2044,7 +1917,6 @@ func rewriteValueARM_OpARMADD_10(v *Value) bool {
 		return true
 	}
 	// match: (ADD <t> (RSBconst [d] y) (RSBconst [c] x))
-	// cond:
 	// result: (RSBconst [c+d] (ADD <t> x y))
 	for {
 		t := v.Type
@@ -2070,18 +1942,15 @@ func rewriteValueARM_OpARMADD_10(v *Value) bool {
 		return true
 	}
 	// match: (ADD (MUL x y) a)
-	// cond:
 	// result: (MULA x y a)
 	for {
-		_ = v.Args[1]
+		a := v.Args[1]
 		v_0 := v.Args[0]
 		if v_0.Op != OpARMMUL {
 			break
 		}
-		_ = v_0.Args[1]
-		x := v_0.Args[0]
 		y := v_0.Args[1]
-		a := v.Args[1]
+		x := v_0.Args[0]
 		v.reset(OpARMMULA)
 		v.AddArg(x)
 		v.AddArg(y)
@@ -2089,7 +1958,6 @@ func rewriteValueARM_OpARMADD_10(v *Value) bool {
 		return true
 	}
 	// match: (ADD a (MUL x y))
-	// cond:
 	// result: (MULA x y a)
 	for {
 		_ = v.Args[1]
@@ -2098,9 +1966,8 @@ func rewriteValueARM_OpARMADD_10(v *Value) bool {
 		if v_1.Op != OpARMMUL {
 			break
 		}
-		_ = v_1.Args[1]
-		x := v_1.Args[0]
 		y := v_1.Args[1]
+		x := v_1.Args[0]
 		v.reset(OpARMMULA)
 		v.AddArg(x)
 		v.AddArg(y)
@@ -2120,9 +1987,8 @@ func rewriteValueARM_OpARMADDD_0(v *Value) bool {
 		if v_1.Op != OpARMMULD {
 			break
 		}
-		_ = v_1.Args[1]
-		x := v_1.Args[0]
 		y := v_1.Args[1]
+		x := v_1.Args[0]
 		if !(a.Uses == 1 && objabi.GOARM >= 6) {
 			break
 		}
@@ -2136,15 +2002,13 @@ func rewriteValueARM_OpARMADDD_0(v *Value) bool {
 	// cond: a.Uses == 1 && objabi.GOARM >= 6
 	// result: (MULAD a x y)
 	for {
-		_ = v.Args[1]
+		a := v.Args[1]
 		v_0 := v.Args[0]
 		if v_0.Op != OpARMMULD {
 			break
 		}
-		_ = v_0.Args[1]
-		x := v_0.Args[0]
 		y := v_0.Args[1]
-		a := v.Args[1]
+		x := v_0.Args[0]
 		if !(a.Uses == 1 && objabi.GOARM >= 6) {
 			break
 		}
@@ -2164,9 +2028,8 @@ func rewriteValueARM_OpARMADDD_0(v *Value) bool {
 		if v_1.Op != OpARMNMULD {
 			break
 		}
-		_ = v_1.Args[1]
-		x := v_1.Args[0]
 		y := v_1.Args[1]
+		x := v_1.Args[0]
 		if !(a.Uses == 1 && objabi.GOARM >= 6) {
 			break
 		}
@@ -2180,15 +2043,13 @@ func rewriteValueARM_OpARMADDD_0(v *Value) bool {
 	// cond: a.Uses == 1 && objabi.GOARM >= 6
 	// result: (MULSD a x y)
 	for {
-		_ = v.Args[1]
+		a := v.Args[1]
 		v_0 := v.Args[0]
 		if v_0.Op != OpARMNMULD {
 			break
 		}
-		_ = v_0.Args[1]
-		x := v_0.Args[0]
 		y := v_0.Args[1]
-		a := v.Args[1]
+		x := v_0.Args[0]
 		if !(a.Uses == 1 && objabi.GOARM >= 6) {
 			break
 		}
@@ -2211,9 +2072,8 @@ func rewriteValueARM_OpARMADDF_0(v *Value) bool {
 		if v_1.Op != OpARMMULF {
 			break
 		}
-		_ = v_1.Args[1]
-		x := v_1.Args[0]
 		y := v_1.Args[1]
+		x := v_1.Args[0]
 		if !(a.Uses == 1 && objabi.GOARM >= 6) {
 			break
 		}
@@ -2227,15 +2087,13 @@ func rewriteValueARM_OpARMADDF_0(v *Value) bool {
 	// cond: a.Uses == 1 && objabi.GOARM >= 6
 	// result: (MULAF a x y)
 	for {
-		_ = v.Args[1]
+		a := v.Args[1]
 		v_0 := v.Args[0]
 		if v_0.Op != OpARMMULF {
 			break
 		}
-		_ = v_0.Args[1]
-		x := v_0.Args[0]
 		y := v_0.Args[1]
-		a := v.Args[1]
+		x := v_0.Args[0]
 		if !(a.Uses == 1 && objabi.GOARM >= 6) {
 			break
 		}
@@ -2255,9 +2113,8 @@ func rewriteValueARM_OpARMADDF_0(v *Value) bool {
 		if v_1.Op != OpARMNMULF {
 			break
 		}
-		_ = v_1.Args[1]
-		x := v_1.Args[0]
 		y := v_1.Args[1]
+		x := v_1.Args[0]
 		if !(a.Uses == 1 && objabi.GOARM >= 6) {
 			break
 		}
@@ -2271,15 +2128,13 @@ func rewriteValueARM_OpARMADDF_0(v *Value) bool {
 	// cond: a.Uses == 1 && objabi.GOARM >= 6
 	// result: (MULSF a x y)
 	for {
-		_ = v.Args[1]
+		a := v.Args[1]
 		v_0 := v.Args[0]
 		if v_0.Op != OpARMNMULF {
 			break
 		}
-		_ = v_0.Args[1]
-		x := v_0.Args[0]
 		y := v_0.Args[1]
-		a := v.Args[1]
+		x := v_0.Args[0]
 		if !(a.Uses == 1 && objabi.GOARM >= 6) {
 			break
 		}
@@ -2293,7 +2148,6 @@ func rewriteValueARM_OpARMADDF_0(v *Value) bool {
 }
 func rewriteValueARM_OpARMADDS_0(v *Value) bool {
 	// match: (ADDS x (MOVWconst [c]))
-	// cond:
 	// result: (ADDSconst [c] x)
 	for {
 		_ = v.Args[1]
@@ -2309,23 +2163,20 @@ func rewriteValueARM_OpARMADDS_0(v *Value) bool {
 		return true
 	}
 	// match: (ADDS (MOVWconst [c]) x)
-	// cond:
 	// result: (ADDSconst [c] x)
 	for {
-		_ = v.Args[1]
+		x := v.Args[1]
 		v_0 := v.Args[0]
 		if v_0.Op != OpARMMOVWconst {
 			break
 		}
 		c := v_0.AuxInt
-		x := v.Args[1]
 		v.reset(OpARMADDSconst)
 		v.AuxInt = c
 		v.AddArg(x)
 		return true
 	}
 	// match: (ADDS x (SLLconst [c] y))
-	// cond:
 	// result: (ADDSshiftLL x y [c])
 	for {
 		_ = v.Args[1]
@@ -2343,17 +2194,15 @@ func rewriteValueARM_OpARMADDS_0(v *Value) bool {
 		return true
 	}
 	// match: (ADDS (SLLconst [c] y) x)
-	// cond:
 	// result: (ADDSshiftLL x y [c])
 	for {
-		_ = v.Args[1]
+		x := v.Args[1]
 		v_0 := v.Args[0]
 		if v_0.Op != OpARMSLLconst {
 			break
 		}
 		c := v_0.AuxInt
 		y := v_0.Args[0]
-		x := v.Args[1]
 		v.reset(OpARMADDSshiftLL)
 		v.AuxInt = c
 		v.AddArg(x)
@@ -2361,7 +2210,6 @@ func rewriteValueARM_OpARMADDS_0(v *Value) bool {
 		return true
 	}
 	// match: (ADDS x (SRLconst [c] y))
-	// cond:
 	// result: (ADDSshiftRL x y [c])
 	for {
 		_ = v.Args[1]
@@ -2379,17 +2227,15 @@ func rewriteValueARM_OpARMADDS_0(v *Value) bool {
 		return true
 	}
 	// match: (ADDS (SRLconst [c] y) x)
-	// cond:
 	// result: (ADDSshiftRL x y [c])
 	for {
-		_ = v.Args[1]
+		x := v.Args[1]
 		v_0 := v.Args[0]
 		if v_0.Op != OpARMSRLconst {
 			break
 		}
 		c := v_0.AuxInt
 		y := v_0.Args[0]
-		x := v.Args[1]
 		v.reset(OpARMADDSshiftRL)
 		v.AuxInt = c
 		v.AddArg(x)
@@ -2397,7 +2243,6 @@ func rewriteValueARM_OpARMADDS_0(v *Value) bool {
 		return true
 	}
 	// match: (ADDS x (SRAconst [c] y))
-	// cond:
 	// result: (ADDSshiftRA x y [c])
 	for {
 		_ = v.Args[1]
@@ -2415,17 +2260,15 @@ func rewriteValueARM_OpARMADDS_0(v *Value) bool {
 		return true
 	}
 	// match: (ADDS (SRAconst [c] y) x)
-	// cond:
 	// result: (ADDSshiftRA x y [c])
 	for {
-		_ = v.Args[1]
+		x := v.Args[1]
 		v_0 := v.Args[0]
 		if v_0.Op != OpARMSRAconst {
 			break
 		}
 		c := v_0.AuxInt
 		y := v_0.Args[0]
-		x := v.Args[1]
 		v.reset(OpARMADDSshiftRA)
 		v.AuxInt = c
 		v.AddArg(x)
@@ -2433,7 +2276,6 @@ func rewriteValueARM_OpARMADDS_0(v *Value) bool {
 		return true
 	}
 	// match: (ADDS x (SLL y z))
-	// cond:
 	// result: (ADDSshiftLLreg x y z)
 	for {
 		_ = v.Args[1]
@@ -2442,9 +2284,8 @@ func rewriteValueARM_OpARMADDS_0(v *Value) bool {
 		if v_1.Op != OpARMSLL {
 			break
 		}
-		_ = v_1.Args[1]
-		y := v_1.Args[0]
 		z := v_1.Args[1]
+		y := v_1.Args[0]
 		v.reset(OpARMADDSshiftLLreg)
 		v.AddArg(x)
 		v.AddArg(y)
@@ -2452,18 +2293,15 @@ func rewriteValueARM_OpARMADDS_0(v *Value) bool {
 		return true
 	}
 	// match: (ADDS (SLL y z) x)
-	// cond:
 	// result: (ADDSshiftLLreg x y z)
 	for {
-		_ = v.Args[1]
+		x := v.Args[1]
 		v_0 := v.Args[0]
 		if v_0.Op != OpARMSLL {
 			break
 		}
-		_ = v_0.Args[1]
-		y := v_0.Args[0]
 		z := v_0.Args[1]
-		x := v.Args[1]
+		y := v_0.Args[0]
 		v.reset(OpARMADDSshiftLLreg)
 		v.AddArg(x)
 		v.AddArg(y)
@@ -2474,7 +2312,6 @@ func rewriteValueARM_OpARMADDS_0(v *Value) bool {
 }
 func rewriteValueARM_OpARMADDS_10(v *Value) bool {
 	// match: (ADDS x (SRL y z))
-	// cond:
 	// result: (ADDSshiftRLreg x y z)
 	for {
 		_ = v.Args[1]
@@ -2483,9 +2320,8 @@ func rewriteValueARM_OpARMADDS_10(v *Value) bool {
 		if v_1.Op != OpARMSRL {
 			break
 		}
-		_ = v_1.Args[1]
-		y := v_1.Args[0]
 		z := v_1.Args[1]
+		y := v_1.Args[0]
 		v.reset(OpARMADDSshiftRLreg)
 		v.AddArg(x)
 		v.AddArg(y)
@@ -2493,18 +2329,15 @@ func rewriteValueARM_OpARMADDS_10(v *Value) bool {
 		return true
 	}
 	// match: (ADDS (SRL y z) x)
-	// cond:
 	// result: (ADDSshiftRLreg x y z)
 	for {
-		_ = v.Args[1]
+		x := v.Args[1]
 		v_0 := v.Args[0]
 		if v_0.Op != OpARMSRL {
 			break
 		}
-		_ = v_0.Args[1]
-		y := v_0.Args[0]
 		z := v_0.Args[1]
-		x := v.Args[1]
+		y := v_0.Args[0]
 		v.reset(OpARMADDSshiftRLreg)
 		v.AddArg(x)
 		v.AddArg(y)
@@ -2512,7 +2345,6 @@ func rewriteValueARM_OpARMADDS_10(v *Value) bool {
 		return true
 	}
 	// match: (ADDS x (SRA y z))
-	// cond:
 	// result: (ADDSshiftRAreg x y z)
 	for {
 		_ = v.Args[1]
@@ -2521,9 +2353,8 @@ func rewriteValueARM_OpARMADDS_10(v *Value) bool {
 		if v_1.Op != OpARMSRA {
 			break
 		}
-		_ = v_1.Args[1]
-		y := v_1.Args[0]
 		z := v_1.Args[1]
+		y := v_1.Args[0]
 		v.reset(OpARMADDSshiftRAreg)
 		v.AddArg(x)
 		v.AddArg(y)
@@ -2531,18 +2362,15 @@ func rewriteValueARM_OpARMADDS_10(v *Value) bool {
 		return true
 	}
 	// match: (ADDS (SRA y z) x)
-	// cond:
 	// result: (ADDSshiftRAreg x y z)
 	for {
-		_ = v.Args[1]
+		x := v.Args[1]
 		v_0 := v.Args[0]
 		if v_0.Op != OpARMSRA {
 			break
 		}
-		_ = v_0.Args[1]
-		y := v_0.Args[0]
 		z := v_0.Args[1]
-		x := v.Args[1]
+		y := v_0.Args[0]
 		v.reset(OpARMADDSshiftRAreg)
 		v.AddArg(x)
 		v.AddArg(y)
@@ -2553,19 +2381,16 @@ func rewriteValueARM_OpARMADDS_10(v *Value) bool {
 }
 func rewriteValueARM_OpARMADDSshiftLL_0(v *Value) bool {
 	b := v.Block
-	_ = b
 	// match: (ADDSshiftLL (MOVWconst [c]) x [d])
-	// cond:
 	// result: (ADDSconst [c] (SLLconst <x.Type> x [d]))
 	for {
 		d := v.AuxInt
-		_ = v.Args[1]
+		x := v.Args[1]
 		v_0 := v.Args[0]
 		if v_0.Op != OpARMMOVWconst {
 			break
 		}
 		c := v_0.AuxInt
-		x := v.Args[1]
 		v.reset(OpARMADDSconst)
 		v.AuxInt = c
 		v0 := b.NewValue0(v.Pos, OpARMSLLconst, x.Type)
@@ -2575,7 +2400,6 @@ func rewriteValueARM_OpARMADDSshiftLL_0(v *Value) bool {
 		return true
 	}
 	// match: (ADDSshiftLL x (MOVWconst [c]) [d])
-	// cond:
 	// result: (ADDSconst x [int64(int32(uint32(c)<<uint64(d)))])
 	for {
 		d := v.AuxInt
@@ -2595,19 +2419,16 @@ func rewriteValueARM_OpARMADDSshiftLL_0(v *Value) bool {
 }
 func rewriteValueARM_OpARMADDSshiftLLreg_0(v *Value) bool {
 	b := v.Block
-	_ = b
 	// match: (ADDSshiftLLreg (MOVWconst [c]) x y)
-	// cond:
 	// result: (ADDSconst [c] (SLL <x.Type> x y))
 	for {
-		_ = v.Args[2]
+		y := v.Args[2]
 		v_0 := v.Args[0]
 		if v_0.Op != OpARMMOVWconst {
 			break
 		}
 		c := v_0.AuxInt
 		x := v.Args[1]
-		y := v.Args[2]
 		v.reset(OpARMADDSconst)
 		v.AuxInt = c
 		v0 := b.NewValue0(v.Pos, OpARMSLL, x.Type)
@@ -2617,7 +2438,6 @@ func rewriteValueARM_OpARMADDSshiftLLreg_0(v *Value) bool {
 		return true
 	}
 	// match: (ADDSshiftLLreg x y (MOVWconst [c]))
-	// cond:
 	// result: (ADDSshiftLL x y [c])
 	for {
 		_ = v.Args[2]
@@ -2638,19 +2458,16 @@ func rewriteValueARM_OpARMADDSshiftLLreg_0(v *Value) bool {
 }
 func rewriteValueARM_OpARMADDSshiftRA_0(v *Value) bool {
 	b := v.Block
-	_ = b
 	// match: (ADDSshiftRA (MOVWconst [c]) x [d])
-	// cond:
 	// result: (ADDSconst [c] (SRAconst <x.Type> x [d]))
 	for {
 		d := v.AuxInt
-		_ = v.Args[1]
+		x := v.Args[1]
 		v_0 := v.Args[0]
 		if v_0.Op != OpARMMOVWconst {
 			break
 		}
 		c := v_0.AuxInt
-		x := v.Args[1]
 		v.reset(OpARMADDSconst)
 		v.AuxInt = c
 		v0 := b.NewValue0(v.Pos, OpARMSRAconst, x.Type)
@@ -2660,7 +2477,6 @@ func rewriteValueARM_OpARMADDSshiftRA_0(v *Value) bool {
 		return true
 	}
 	// match: (ADDSshiftRA x (MOVWconst [c]) [d])
-	// cond:
 	// result: (ADDSconst x [int64(int32(c)>>uint64(d))])
 	for {
 		d := v.AuxInt
@@ -2680,19 +2496,16 @@ func rewriteValueARM_OpARMADDSshiftRA_0(v *Value) bool {
 }
 func rewriteValueARM_OpARMADDSshiftRAreg_0(v *Value) bool {
 	b := v.Block
-	_ = b
 	// match: (ADDSshiftRAreg (MOVWconst [c]) x y)
-	// cond:
 	// result: (ADDSconst [c] (SRA <x.Type> x y))
 	for {
-		_ = v.Args[2]
+		y := v.Args[2]
 		v_0 := v.Args[0]
 		if v_0.Op != OpARMMOVWconst {
 			break
 		}
 		c := v_0.AuxInt
 		x := v.Args[1]
-		y := v.Args[2]
 		v.reset(OpARMADDSconst)
 		v.AuxInt = c
 		v0 := b.NewValue0(v.Pos, OpARMSRA, x.Type)
@@ -2702,7 +2515,6 @@ func rewriteValueARM_OpARMADDSshiftRAreg_0(v *Value) bool {
 		return true
 	}
 	// match: (ADDSshiftRAreg x y (MOVWconst [c]))
-	// cond:
 	// result: (ADDSshiftRA x y [c])
 	for {
 		_ = v.Args[2]
@@ -2723,19 +2535,16 @@ func rewriteValueARM_OpARMADDSshiftRAreg_0(v *Value) bool {
 }
 func rewriteValueARM_OpARMADDSshiftRL_0(v *Value) bool {
 	b := v.Block
-	_ = b
 	// match: (ADDSshiftRL (MOVWconst [c]) x [d])
-	// cond:
 	// result: (ADDSconst [c] (SRLconst <x.Type> x [d]))
 	for {
 		d := v.AuxInt
-		_ = v.Args[1]
+		x := v.Args[1]
 		v_0 := v.Args[0]
 		if v_0.Op != OpARMMOVWconst {
 			break
 		}
 		c := v_0.AuxInt
-		x := v.Args[1]
 		v.reset(OpARMADDSconst)
 		v.AuxInt = c
 		v0 := b.NewValue0(v.Pos, OpARMSRLconst, x.Type)
@@ -2745,7 +2554,6 @@ func rewriteValueARM_OpARMADDSshiftRL_0(v *Value) bool {
 		return true
 	}
 	// match: (ADDSshiftRL x (MOVWconst [c]) [d])
-	// cond:
 	// result: (ADDSconst x [int64(int32(uint32(c)>>uint64(d)))])
 	for {
 		d := v.AuxInt
@@ -2765,19 +2573,16 @@ func rewriteValueARM_OpARMADDSshiftRL_0(v *Value) bool {
 }
 func rewriteValueARM_OpARMADDSshiftRLreg_0(v *Value) bool {
 	b := v.Block
-	_ = b
 	// match: (ADDSshiftRLreg (MOVWconst [c]) x y)
-	// cond:
 	// result: (ADDSconst [c] (SRL <x.Type> x y))
 	for {
-		_ = v.Args[2]
+		y := v.Args[2]
 		v_0 := v.Args[0]
 		if v_0.Op != OpARMMOVWconst {
 			break
 		}
 		c := v_0.AuxInt
 		x := v.Args[1]
-		y := v.Args[2]
 		v.reset(OpARMADDSconst)
 		v.AuxInt = c
 		v0 := b.NewValue0(v.Pos, OpARMSRL, x.Type)
@@ -2787,7 +2592,6 @@ func rewriteValueARM_OpARMADDSshiftRLreg_0(v *Value) bool {
 		return true
 	}
 	// match: (ADDSshiftRLreg x y (MOVWconst [c]))
-	// cond:
 	// result: (ADDSshiftRL x y [c])
 	for {
 		_ = v.Args[2]
@@ -2808,7 +2612,6 @@ func rewriteValueARM_OpARMADDSshiftRLreg_0(v *Value) bool {
 }
 func rewriteValueARM_OpARMADDconst_0(v *Value) bool {
 	// match: (ADDconst [off1] (MOVWaddr [off2] {sym} ptr))
-	// cond:
 	// result: (MOVWaddr [off1+off2] {sym} ptr)
 	for {
 		off1 := v.AuxInt
@@ -2826,7 +2629,6 @@ func rewriteValueARM_OpARMADDconst_0(v *Value) bool {
 		return true
 	}
 	// match: (ADDconst [0] x)
-	// cond:
 	// result: x
 	for {
 		if v.AuxInt != 0 {
@@ -2867,7 +2669,6 @@ func rewriteValueARM_OpARMADDconst_0(v *Value) bool {
 		return true
 	}
 	// match: (ADDconst [c] (MOVWconst [d]))
-	// cond:
 	// result: (MOVWconst [int64(int32(c+d))])
 	for {
 		c := v.AuxInt
@@ -2881,7 +2682,6 @@ func rewriteValueARM_OpARMADDconst_0(v *Value) bool {
 		return true
 	}
 	// match: (ADDconst [c] (ADDconst [d] x))
-	// cond:
 	// result: (ADDconst [int64(int32(c+d))] x)
 	for {
 		c := v.AuxInt
@@ -2897,7 +2697,6 @@ func rewriteValueARM_OpARMADDconst_0(v *Value) bool {
 		return true
 	}
 	// match: (ADDconst [c] (SUBconst [d] x))
-	// cond:
 	// result: (ADDconst [int64(int32(c-d))] x)
 	for {
 		c := v.AuxInt
@@ -2913,7 +2712,6 @@ func rewriteValueARM_OpARMADDconst_0(v *Value) bool {
 		return true
 	}
 	// match: (ADDconst [c] (RSBconst [d] x))
-	// cond:
 	// result: (RSBconst [int64(int32(c+d))] x)
 	for {
 		c := v.AuxInt
@@ -2932,19 +2730,17 @@ func rewriteValueARM_OpARMADDconst_0(v *Value) bool {
 }
 func rewriteValueARM_OpARMADDshiftLL_0(v *Value) bool {
 	b := v.Block
-	_ = b
+	typ := &b.Func.Config.Types
 	// match: (ADDshiftLL (MOVWconst [c]) x [d])
-	// cond:
 	// result: (ADDconst [c] (SLLconst <x.Type> x [d]))
 	for {
 		d := v.AuxInt
-		_ = v.Args[1]
+		x := v.Args[1]
 		v_0 := v.Args[0]
 		if v_0.Op != OpARMMOVWconst {
 			break
 		}
 		c := v_0.AuxInt
-		x := v.Args[1]
 		v.reset(OpARMADDconst)
 		v.AuxInt = c
 		v0 := b.NewValue0(v.Pos, OpARMSLLconst, x.Type)
@@ -2954,7 +2750,6 @@ func rewriteValueARM_OpARMADDshiftLL_0(v *Value) bool {
 		return true
 	}
 	// match: (ADDshiftLL x (MOVWconst [c]) [d])
-	// cond:
 	// result: (ADDconst x [int64(int32(uint32(c)<<uint64(d)))])
 	for {
 		d := v.AuxInt
@@ -2971,20 +2766,12 @@ func rewriteValueARM_OpARMADDshiftLL_0(v *Value) bool {
 		return true
 	}
 	// match: (ADDshiftLL [c] (SRLconst x [32-c]) x)
-	// cond:
 	// result: (SRRconst [32-c] x)
 	for {
 		c := v.AuxInt
-		_ = v.Args[1]
+		x := v.Args[1]
 		v_0 := v.Args[0]
-		if v_0.Op != OpARMSRLconst {
-			break
-		}
-		if v_0.AuxInt != 32-c {
-			break
-		}
-		x := v_0.Args[0]
-		if x != v.Args[1] {
+		if v_0.Op != OpARMSRLconst || v_0.AuxInt != 32-c || x != v_0.Args[0] {
 			break
 		}
 		v.reset(OpARMSRRconst)
@@ -2992,23 +2779,55 @@ func rewriteValueARM_OpARMADDshiftLL_0(v *Value) bool {
 		v.AddArg(x)
 		return true
 	}
+	// match: (ADDshiftLL <typ.UInt16> [8] (BFXU <typ.UInt16> [armBFAuxInt(8, 8)] x) x)
+	// result: (REV16 x)
+	for {
+		if v.Type != typ.UInt16 || v.AuxInt != 8 {
+			break
+		}
+		x := v.Args[1]
+		v_0 := v.Args[0]
+		if v_0.Op != OpARMBFXU || v_0.Type != typ.UInt16 || v_0.AuxInt != armBFAuxInt(8, 8) || x != v_0.Args[0] {
+			break
+		}
+		v.reset(OpARMREV16)
+		v.AddArg(x)
+		return true
+	}
+	// match: (ADDshiftLL <typ.UInt16> [8] (SRLconst <typ.UInt16> [24] (SLLconst [16] x)) x)
+	// cond: objabi.GOARM>=6
+	// result: (REV16 x)
+	for {
+		if v.Type != typ.UInt16 || v.AuxInt != 8 {
+			break
+		}
+		x := v.Args[1]
+		v_0 := v.Args[0]
+		if v_0.Op != OpARMSRLconst || v_0.Type != typ.UInt16 || v_0.AuxInt != 24 {
+			break
+		}
+		v_0_0 := v_0.Args[0]
+		if v_0_0.Op != OpARMSLLconst || v_0_0.AuxInt != 16 || x != v_0_0.Args[0] || !(objabi.GOARM >= 6) {
+			break
+		}
+		v.reset(OpARMREV16)
+		v.AddArg(x)
+		return true
+	}
 	return false
 }
 func rewriteValueARM_OpARMADDshiftLLreg_0(v *Value) bool {
 	b := v.Block
-	_ = b
 	// match: (ADDshiftLLreg (MOVWconst [c]) x y)
-	// cond:
 	// result: (ADDconst [c] (SLL <x.Type> x y))
 	for {
-		_ = v.Args[2]
+		y := v.Args[2]
 		v_0 := v.Args[0]
 		if v_0.Op != OpARMMOVWconst {
 			break
 		}
 		c := v_0.AuxInt
 		x := v.Args[1]
-		y := v.Args[2]
 		v.reset(OpARMADDconst)
 		v.AuxInt = c
 		v0 := b.NewValue0(v.Pos, OpARMSLL, x.Type)
@@ -3018,7 +2837,6 @@ func rewriteValueARM_OpARMADDshiftLLreg_0(v *Value) bool {
 		return true
 	}
 	// match: (ADDshiftLLreg x y (MOVWconst [c]))
-	// cond:
 	// result: (ADDshiftLL x y [c])
 	for {
 		_ = v.Args[2]
@@ -3039,19 +2857,16 @@ func rewriteValueARM_OpARMADDshiftLLreg_0(v *Value) bool {
 }
 func rewriteValueARM_OpARMADDshiftRA_0(v *Value) bool {
 	b := v.Block
-	_ = b
 	// match: (ADDshiftRA (MOVWconst [c]) x [d])
-	// cond:
 	// result: (ADDconst [c] (SRAconst <x.Type> x [d]))
 	for {
 		d := v.AuxInt
-		_ = v.Args[1]
+		x := v.Args[1]
 		v_0 := v.Args[0]
 		if v_0.Op != OpARMMOVWconst {
 			break
 		}
 		c := v_0.AuxInt
-		x := v.Args[1]
 		v.reset(OpARMADDconst)
 		v.AuxInt = c
 		v0 := b.NewValue0(v.Pos, OpARMSRAconst, x.Type)
@@ -3061,7 +2876,6 @@ func rewriteValueARM_OpARMADDshiftRA_0(v *Value) bool {
 		return true
 	}
 	// match: (ADDshiftRA x (MOVWconst [c]) [d])
-	// cond:
 	// result: (ADDconst x [int64(int32(c)>>uint64(d))])
 	for {
 		d := v.AuxInt
@@ -3081,19 +2895,16 @@ func rewriteValueARM_OpARMADDshiftRA_0(v *Value) bool {
 }
 func rewriteValueARM_OpARMADDshiftRAreg_0(v *Value) bool {
 	b := v.Block
-	_ = b
 	// match: (ADDshiftRAreg (MOVWconst [c]) x y)
-	// cond:
 	// result: (ADDconst [c] (SRA <x.Type> x y))
 	for {
-		_ = v.Args[2]
+		y := v.Args[2]
 		v_0 := v.Args[0]
 		if v_0.Op != OpARMMOVWconst {
 			break
 		}
 		c := v_0.AuxInt
 		x := v.Args[1]
-		y := v.Args[2]
 		v.reset(OpARMADDconst)
 		v.AuxInt = c
 		v0 := b.NewValue0(v.Pos, OpARMSRA, x.Type)
@@ -3103,7 +2914,6 @@ func rewriteValueARM_OpARMADDshiftRAreg_0(v *Value) bool {
 		return true
 	}
 	// match: (ADDshiftRAreg x y (MOVWconst [c]))
-	// cond:
 	// result: (ADDshiftRA x y [c])
 	for {
 		_ = v.Args[2]
@@ -3124,19 +2934,16 @@ func rewriteValueARM_OpARMADDshiftRAreg_0(v *Value) bool {
 }
 func rewriteValueARM_OpARMADDshiftRL_0(v *Value) bool {
 	b := v.Block
-	_ = b
 	// match: (ADDshiftRL (MOVWconst [c]) x [d])
-	// cond:
 	// result: (ADDconst [c] (SRLconst <x.Type> x [d]))
 	for {
 		d := v.AuxInt
-		_ = v.Args[1]
+		x := v.Args[1]
 		v_0 := v.Args[0]
 		if v_0.Op != OpARMMOVWconst {
 			break
 		}
 		c := v_0.AuxInt
-		x := v.Args[1]
 		v.reset(OpARMADDconst)
 		v.AuxInt = c
 		v0 := b.NewValue0(v.Pos, OpARMSRLconst, x.Type)
@@ -3146,7 +2953,6 @@ func rewriteValueARM_OpARMADDshiftRL_0(v *Value) bool {
 		return true
 	}
 	// match: (ADDshiftRL x (MOVWconst [c]) [d])
-	// cond:
 	// result: (ADDconst x [int64(int32(uint32(c)>>uint64(d)))])
 	for {
 		d := v.AuxInt
@@ -3163,20 +2969,12 @@ func rewriteValueARM_OpARMADDshiftRL_0(v *Value) bool {
 		return true
 	}
 	// match: (ADDshiftRL [c] (SLLconst x [32-c]) x)
-	// cond:
 	// result: (SRRconst [ c] x)
 	for {
 		c := v.AuxInt
-		_ = v.Args[1]
+		x := v.Args[1]
 		v_0 := v.Args[0]
-		if v_0.Op != OpARMSLLconst {
-			break
-		}
-		if v_0.AuxInt != 32-c {
-			break
-		}
-		x := v_0.Args[0]
-		if x != v.Args[1] {
+		if v_0.Op != OpARMSLLconst || v_0.AuxInt != 32-c || x != v_0.Args[0] {
 			break
 		}
 		v.reset(OpARMSRRconst)
@@ -3188,19 +2986,16 @@ func rewriteValueARM_OpARMADDshiftRL_0(v *Value) bool {
 }
 func rewriteValueARM_OpARMADDshiftRLreg_0(v *Value) bool {
 	b := v.Block
-	_ = b
 	// match: (ADDshiftRLreg (MOVWconst [c]) x y)
-	// cond:
 	// result: (ADDconst [c] (SRL <x.Type> x y))
 	for {
-		_ = v.Args[2]
+		y := v.Args[2]
 		v_0 := v.Args[0]
 		if v_0.Op != OpARMMOVWconst {
 			break
 		}
 		c := v_0.AuxInt
 		x := v.Args[1]
-		y := v.Args[2]
 		v.reset(OpARMADDconst)
 		v.AuxInt = c
 		v0 := b.NewValue0(v.Pos, OpARMSRL, x.Type)
@@ -3210,7 +3005,6 @@ func rewriteValueARM_OpARMADDshiftRLreg_0(v *Value) bool {
 		return true
 	}
 	// match: (ADDshiftRLreg x y (MOVWconst [c]))
-	// cond:
 	// result: (ADDshiftRL x y [c])
 	for {
 		_ = v.Args[2]
@@ -3231,7 +3025,6 @@ func rewriteValueARM_OpARMADDshiftRLreg_0(v *Value) bool {
 }
 func rewriteValueARM_OpARMAND_0(v *Value) bool {
 	// match: (AND x (MOVWconst [c]))
-	// cond:
 	// result: (ANDconst [c] x)
 	for {
 		_ = v.Args[1]
@@ -3247,23 +3040,20 @@ func rewriteValueARM_OpARMAND_0(v *Value) bool {
 		return true
 	}
 	// match: (AND (MOVWconst [c]) x)
-	// cond:
 	// result: (ANDconst [c] x)
 	for {
-		_ = v.Args[1]
+		x := v.Args[1]
 		v_0 := v.Args[0]
 		if v_0.Op != OpARMMOVWconst {
 			break
 		}
 		c := v_0.AuxInt
-		x := v.Args[1]
 		v.reset(OpARMANDconst)
 		v.AuxInt = c
 		v.AddArg(x)
 		return true
 	}
 	// match: (AND x (SLLconst [c] y))
-	// cond:
 	// result: (ANDshiftLL x y [c])
 	for {
 		_ = v.Args[1]
@@ -3281,17 +3071,15 @@ func rewriteValueARM_OpARMAND_0(v *Value) bool {
 		return true
 	}
 	// match: (AND (SLLconst [c] y) x)
-	// cond:
 	// result: (ANDshiftLL x y [c])
 	for {
-		_ = v.Args[1]
+		x := v.Args[1]
 		v_0 := v.Args[0]
 		if v_0.Op != OpARMSLLconst {
 			break
 		}
 		c := v_0.AuxInt
 		y := v_0.Args[0]
-		x := v.Args[1]
 		v.reset(OpARMANDshiftLL)
 		v.AuxInt = c
 		v.AddArg(x)
@@ -3299,7 +3087,6 @@ func rewriteValueARM_OpARMAND_0(v *Value) bool {
 		return true
 	}
 	// match: (AND x (SRLconst [c] y))
-	// cond:
 	// result: (ANDshiftRL x y [c])
 	for {
 		_ = v.Args[1]
@@ -3317,17 +3104,15 @@ func rewriteValueARM_OpARMAND_0(v *Value) bool {
 		return true
 	}
 	// match: (AND (SRLconst [c] y) x)
-	// cond:
 	// result: (ANDshiftRL x y [c])
 	for {
-		_ = v.Args[1]
+		x := v.Args[1]
 		v_0 := v.Args[0]
 		if v_0.Op != OpARMSRLconst {
 			break
 		}
 		c := v_0.AuxInt
 		y := v_0.Args[0]
-		x := v.Args[1]
 		v.reset(OpARMANDshiftRL)
 		v.AuxInt = c
 		v.AddArg(x)
@@ -3335,7 +3120,6 @@ func rewriteValueARM_OpARMAND_0(v *Value) bool {
 		return true
 	}
 	// match: (AND x (SRAconst [c] y))
-	// cond:
 	// result: (ANDshiftRA x y [c])
 	for {
 		_ = v.Args[1]
@@ -3353,17 +3137,15 @@ func rewriteValueARM_OpARMAND_0(v *Value) bool {
 		return true
 	}
 	// match: (AND (SRAconst [c] y) x)
-	// cond:
 	// result: (ANDshiftRA x y [c])
 	for {
-		_ = v.Args[1]
+		x := v.Args[1]
 		v_0 := v.Args[0]
 		if v_0.Op != OpARMSRAconst {
 			break
 		}
 		c := v_0.AuxInt
 		y := v_0.Args[0]
-		x := v.Args[1]
 		v.reset(OpARMANDshiftRA)
 		v.AuxInt = c
 		v.AddArg(x)
@@ -3371,7 +3153,6 @@ func rewriteValueARM_OpARMAND_0(v *Value) bool {
 		return true
 	}
 	// match: (AND x (SLL y z))
-	// cond:
 	// result: (ANDshiftLLreg x y z)
 	for {
 		_ = v.Args[1]
@@ -3380,9 +3161,8 @@ func rewriteValueARM_OpARMAND_0(v *Value) bool {
 		if v_1.Op != OpARMSLL {
 			break
 		}
-		_ = v_1.Args[1]
-		y := v_1.Args[0]
 		z := v_1.Args[1]
+		y := v_1.Args[0]
 		v.reset(OpARMANDshiftLLreg)
 		v.AddArg(x)
 		v.AddArg(y)
@@ -3390,18 +3170,15 @@ func rewriteValueARM_OpARMAND_0(v *Value) bool {
 		return true
 	}
 	// match: (AND (SLL y z) x)
-	// cond:
 	// result: (ANDshiftLLreg x y z)
 	for {
-		_ = v.Args[1]
+		x := v.Args[1]
 		v_0 := v.Args[0]
 		if v_0.Op != OpARMSLL {
 			break
 		}
-		_ = v_0.Args[1]
-		y := v_0.Args[0]
 		z := v_0.Args[1]
-		x := v.Args[1]
+		y := v_0.Args[0]
 		v.reset(OpARMANDshiftLLreg)
 		v.AddArg(x)
 		v.AddArg(y)
@@ -3412,7 +3189,6 @@ func rewriteValueARM_OpARMAND_0(v *Value) bool {
 }
 func rewriteValueARM_OpARMAND_10(v *Value) bool {
 	// match: (AND x (SRL y z))
-	// cond:
 	// result: (ANDshiftRLreg x y z)
 	for {
 		_ = v.Args[1]
@@ -3421,9 +3197,8 @@ func rewriteValueARM_OpARMAND_10(v *Value) bool {
 		if v_1.Op != OpARMSRL {
 			break
 		}
-		_ = v_1.Args[1]
-		y := v_1.Args[0]
 		z := v_1.Args[1]
+		y := v_1.Args[0]
 		v.reset(OpARMANDshiftRLreg)
 		v.AddArg(x)
 		v.AddArg(y)
@@ -3431,18 +3206,15 @@ func rewriteValueARM_OpARMAND_10(v *Value) bool {
 		return true
 	}
 	// match: (AND (SRL y z) x)
-	// cond:
 	// result: (ANDshiftRLreg x y z)
 	for {
-		_ = v.Args[1]
+		x := v.Args[1]
 		v_0 := v.Args[0]
 		if v_0.Op != OpARMSRL {
 			break
 		}
-		_ = v_0.Args[1]
-		y := v_0.Args[0]
 		z := v_0.Args[1]
-		x := v.Args[1]
+		y := v_0.Args[0]
 		v.reset(OpARMANDshiftRLreg)
 		v.AddArg(x)
 		v.AddArg(y)
@@ -3450,7 +3222,6 @@ func rewriteValueARM_OpARMAND_10(v *Value) bool {
 		return true
 	}
 	// match: (AND x (SRA y z))
-	// cond:
 	// result: (ANDshiftRAreg x y z)
 	for {
 		_ = v.Args[1]
@@ -3459,9 +3230,8 @@ func rewriteValueARM_OpARMAND_10(v *Value) bool {
 		if v_1.Op != OpARMSRA {
 			break
 		}
-		_ = v_1.Args[1]
-		y := v_1.Args[0]
 		z := v_1.Args[1]
+		y := v_1.Args[0]
 		v.reset(OpARMANDshiftRAreg)
 		v.AddArg(x)
 		v.AddArg(y)
@@ -3469,18 +3239,15 @@ func rewriteValueARM_OpARMAND_10(v *Value) bool {
 		return true
 	}
 	// match: (AND (SRA y z) x)
-	// cond:
 	// result: (ANDshiftRAreg x y z)
 	for {
-		_ = v.Args[1]
+		x := v.Args[1]
 		v_0 := v.Args[0]
 		if v_0.Op != OpARMSRA {
 			break
 		}
-		_ = v_0.Args[1]
-		y := v_0.Args[0]
 		z := v_0.Args[1]
-		x := v.Args[1]
+		y := v_0.Args[0]
 		v.reset(OpARMANDshiftRAreg)
 		v.AddArg(x)
 		v.AddArg(y)
@@ -3488,12 +3255,10 @@ func rewriteValueARM_OpARMAND_10(v *Value) bool {
 		return true
 	}
 	// match: (AND x x)
-	// cond:
 	// result: x
 	for {
-		_ = v.Args[1]
-		x := v.Args[0]
-		if x != v.Args[1] {
+		x := v.Args[1]
+		if x != v.Args[0] {
 			break
 		}
 		v.reset(OpCopy)
@@ -3502,7 +3267,6 @@ func rewriteValueARM_OpARMAND_10(v *Value) bool {
 		return true
 	}
 	// match: (AND x (MVN y))
-	// cond:
 	// result: (BIC x y)
 	for {
 		_ = v.Args[1]
@@ -3518,23 +3282,20 @@ func rewriteValueARM_OpARMAND_10(v *Value) bool {
 		return true
 	}
 	// match: (AND (MVN y) x)
-	// cond:
 	// result: (BIC x y)
 	for {
-		_ = v.Args[1]
+		x := v.Args[1]
 		v_0 := v.Args[0]
 		if v_0.Op != OpARMMVN {
 			break
 		}
 		y := v_0.Args[0]
-		x := v.Args[1]
 		v.reset(OpARMBIC)
 		v.AddArg(x)
 		v.AddArg(y)
 		return true
 	}
 	// match: (AND x (MVNshiftLL y [c]))
-	// cond:
 	// result: (BICshiftLL x y [c])
 	for {
 		_ = v.Args[1]
@@ -3552,17 +3313,15 @@ func rewriteValueARM_OpARMAND_10(v *Value) bool {
 		return true
 	}
 	// match: (AND (MVNshiftLL y [c]) x)
-	// cond:
 	// result: (BICshiftLL x y [c])
 	for {
-		_ = v.Args[1]
+		x := v.Args[1]
 		v_0 := v.Args[0]
 		if v_0.Op != OpARMMVNshiftLL {
 			break
 		}
 		c := v_0.AuxInt
 		y := v_0.Args[0]
-		x := v.Args[1]
 		v.reset(OpARMBICshiftLL)
 		v.AuxInt = c
 		v.AddArg(x)
@@ -3570,7 +3329,6 @@ func rewriteValueARM_OpARMAND_10(v *Value) bool {
 		return true
 	}
 	// match: (AND x (MVNshiftRL y [c]))
-	// cond:
 	// result: (BICshiftRL x y [c])
 	for {
 		_ = v.Args[1]
@@ -3591,17 +3349,15 @@ func rewriteValueARM_OpARMAND_10(v *Value) bool {
 }
 func rewriteValueARM_OpARMAND_20(v *Value) bool {
 	// match: (AND (MVNshiftRL y [c]) x)
-	// cond:
 	// result: (BICshiftRL x y [c])
 	for {
-		_ = v.Args[1]
+		x := v.Args[1]
 		v_0 := v.Args[0]
 		if v_0.Op != OpARMMVNshiftRL {
 			break
 		}
 		c := v_0.AuxInt
 		y := v_0.Args[0]
-		x := v.Args[1]
 		v.reset(OpARMBICshiftRL)
 		v.AuxInt = c
 		v.AddArg(x)
@@ -3609,7 +3365,6 @@ func rewriteValueARM_OpARMAND_20(v *Value) bool {
 		return true
 	}
 	// match: (AND x (MVNshiftRA y [c]))
-	// cond:
 	// result: (BICshiftRA x y [c])
 	for {
 		_ = v.Args[1]
@@ -3627,17 +3382,15 @@ func rewriteValueARM_OpARMAND_20(v *Value) bool {
 		return true
 	}
 	// match: (AND (MVNshiftRA y [c]) x)
-	// cond:
 	// result: (BICshiftRA x y [c])
 	for {
-		_ = v.Args[1]
+		x := v.Args[1]
 		v_0 := v.Args[0]
 		if v_0.Op != OpARMMVNshiftRA {
 			break
 		}
 		c := v_0.AuxInt
 		y := v_0.Args[0]
-		x := v.Args[1]
 		v.reset(OpARMBICshiftRA)
 		v.AuxInt = c
 		v.AddArg(x)
@@ -3648,7 +3401,6 @@ func rewriteValueARM_OpARMAND_20(v *Value) bool {
 }
 func rewriteValueARM_OpARMANDconst_0(v *Value) bool {
 	// match: (ANDconst [0] _)
-	// cond:
 	// result: (MOVWconst [0])
 	for {
 		if v.AuxInt != 0 {
@@ -3701,7 +3453,6 @@ func rewriteValueARM_OpARMANDconst_0(v *Value) bool {
 		return true
 	}
 	// match: (ANDconst [c] (MOVWconst [d]))
-	// cond:
 	// result: (MOVWconst [c&d])
 	for {
 		c := v.AuxInt
@@ -3715,7 +3466,6 @@ func rewriteValueARM_OpARMANDconst_0(v *Value) bool {
 		return true
 	}
 	// match: (ANDconst [c] (ANDconst [d] x))
-	// cond:
 	// result: (ANDconst [c&d] x)
 	for {
 		c := v.AuxInt
@@ -3734,19 +3484,16 @@ func rewriteValueARM_OpARMANDconst_0(v *Value) bool {
 }
 func rewriteValueARM_OpARMANDshiftLL_0(v *Value) bool {
 	b := v.Block
-	_ = b
 	// match: (ANDshiftLL (MOVWconst [c]) x [d])
-	// cond:
 	// result: (ANDconst [c] (SLLconst <x.Type> x [d]))
 	for {
 		d := v.AuxInt
-		_ = v.Args[1]
+		x := v.Args[1]
 		v_0 := v.Args[0]
 		if v_0.Op != OpARMMOVWconst {
 			break
 		}
 		c := v_0.AuxInt
-		x := v.Args[1]
 		v.reset(OpARMANDconst)
 		v.AuxInt = c
 		v0 := b.NewValue0(v.Pos, OpARMSLLconst, x.Type)
@@ -3756,7 +3503,6 @@ func rewriteValueARM_OpARMANDshiftLL_0(v *Value) bool {
 		return true
 	}
 	// match: (ANDshiftLL x (MOVWconst [c]) [d])
-	// cond:
 	// result: (ANDconst x [int64(int32(uint32(c)<<uint64(d)))])
 	for {
 		d := v.AuxInt
@@ -3784,10 +3530,7 @@ func rewriteValueARM_OpARMANDshiftLL_0(v *Value) bool {
 			break
 		}
 		c := y.AuxInt
-		if x != y.Args[0] {
-			break
-		}
-		if !(c == d) {
+		if x != y.Args[0] || !(c == d) {
 			break
 		}
 		v.reset(OpCopy)
@@ -3799,19 +3542,16 @@ func rewriteValueARM_OpARMANDshiftLL_0(v *Value) bool {
 }
 func rewriteValueARM_OpARMANDshiftLLreg_0(v *Value) bool {
 	b := v.Block
-	_ = b
 	// match: (ANDshiftLLreg (MOVWconst [c]) x y)
-	// cond:
 	// result: (ANDconst [c] (SLL <x.Type> x y))
 	for {
-		_ = v.Args[2]
+		y := v.Args[2]
 		v_0 := v.Args[0]
 		if v_0.Op != OpARMMOVWconst {
 			break
 		}
 		c := v_0.AuxInt
 		x := v.Args[1]
-		y := v.Args[2]
 		v.reset(OpARMANDconst)
 		v.AuxInt = c
 		v0 := b.NewValue0(v.Pos, OpARMSLL, x.Type)
@@ -3821,7 +3561,6 @@ func rewriteValueARM_OpARMANDshiftLLreg_0(v *Value) bool {
 		return true
 	}
 	// match: (ANDshiftLLreg x y (MOVWconst [c]))
-	// cond:
 	// result: (ANDshiftLL x y [c])
 	for {
 		_ = v.Args[2]
@@ -3842,19 +3581,16 @@ func rewriteValueARM_OpARMANDshiftLLreg_0(v *Value) bool {
 }
 func rewriteValueARM_OpARMANDshiftRA_0(v *Value) bool {
 	b := v.Block
-	_ = b
 	// match: (ANDshiftRA (MOVWconst [c]) x [d])
-	// cond:
 	// result: (ANDconst [c] (SRAconst <x.Type> x [d]))
 	for {
 		d := v.AuxInt
-		_ = v.Args[1]
+		x := v.Args[1]
 		v_0 := v.Args[0]
 		if v_0.Op != OpARMMOVWconst {
 			break
 		}
 		c := v_0.AuxInt
-		x := v.Args[1]
 		v.reset(OpARMANDconst)
 		v.AuxInt = c
 		v0 := b.NewValue0(v.Pos, OpARMSRAconst, x.Type)
@@ -3864,7 +3600,6 @@ func rewriteValueARM_OpARMANDshiftRA_0(v *Value) bool {
 		return true
 	}
 	// match: (ANDshiftRA x (MOVWconst [c]) [d])
-	// cond:
 	// result: (ANDconst x [int64(int32(c)>>uint64(d))])
 	for {
 		d := v.AuxInt
@@ -3892,10 +3627,7 @@ func rewriteValueARM_OpARMANDshiftRA_0(v *Value) bool {
 			break
 		}
 		c := y.AuxInt
-		if x != y.Args[0] {
-			break
-		}
-		if !(c == d) {
+		if x != y.Args[0] || !(c == d) {
 			break
 		}
 		v.reset(OpCopy)
@@ -3907,19 +3639,16 @@ func rewriteValueARM_OpARMANDshiftRA_0(v *Value) bool {
 }
 func rewriteValueARM_OpARMANDshiftRAreg_0(v *Value) bool {
 	b := v.Block
-	_ = b
 	// match: (ANDshiftRAreg (MOVWconst [c]) x y)
-	// cond:
 	// result: (ANDconst [c] (SRA <x.Type> x y))
 	for {
-		_ = v.Args[2]
+		y := v.Args[2]
 		v_0 := v.Args[0]
 		if v_0.Op != OpARMMOVWconst {
 			break
 		}
 		c := v_0.AuxInt
 		x := v.Args[1]
-		y := v.Args[2]
 		v.reset(OpARMANDconst)
 		v.AuxInt = c
 		v0 := b.NewValue0(v.Pos, OpARMSRA, x.Type)
@@ -3929,7 +3658,6 @@ func rewriteValueARM_OpARMANDshiftRAreg_0(v *Value) bool {
 		return true
 	}
 	// match: (ANDshiftRAreg x y (MOVWconst [c]))
-	// cond:
 	// result: (ANDshiftRA x y [c])
 	for {
 		_ = v.Args[2]
@@ -3950,19 +3678,16 @@ func rewriteValueARM_OpARMANDshiftRAreg_0(v *Value) bool {
 }
 func rewriteValueARM_OpARMANDshiftRL_0(v *Value) bool {
 	b := v.Block
-	_ = b
 	// match: (ANDshiftRL (MOVWconst [c]) x [d])
-	// cond:
 	// result: (ANDconst [c] (SRLconst <x.Type> x [d]))
 	for {
 		d := v.AuxInt
-		_ = v.Args[1]
+		x := v.Args[1]
 		v_0 := v.Args[0]
 		if v_0.Op != OpARMMOVWconst {
 			break
 		}
 		c := v_0.AuxInt
-		x := v.Args[1]
 		v.reset(OpARMANDconst)
 		v.AuxInt = c
 		v0 := b.NewValue0(v.Pos, OpARMSRLconst, x.Type)
@@ -3972,7 +3697,6 @@ func rewriteValueARM_OpARMANDshiftRL_0(v *Value) bool {
 		return true
 	}
 	// match: (ANDshiftRL x (MOVWconst [c]) [d])
-	// cond:
 	// result: (ANDconst x [int64(int32(uint32(c)>>uint64(d)))])
 	for {
 		d := v.AuxInt
@@ -4000,10 +3724,7 @@ func rewriteValueARM_OpARMANDshiftRL_0(v *Value) bool {
 			break
 		}
 		c := y.AuxInt
-		if x != y.Args[0] {
-			break
-		}
-		if !(c == d) {
+		if x != y.Args[0] || !(c == d) {
 			break
 		}
 		v.reset(OpCopy)
@@ -4015,19 +3736,16 @@ func rewriteValueARM_OpARMANDshiftRL_0(v *Value) bool {
 }
 func rewriteValueARM_OpARMANDshiftRLreg_0(v *Value) bool {
 	b := v.Block
-	_ = b
 	// match: (ANDshiftRLreg (MOVWconst [c]) x y)
-	// cond:
 	// result: (ANDconst [c] (SRL <x.Type> x y))
 	for {
-		_ = v.Args[2]
+		y := v.Args[2]
 		v_0 := v.Args[0]
 		if v_0.Op != OpARMMOVWconst {
 			break
 		}
 		c := v_0.AuxInt
 		x := v.Args[1]
-		y := v.Args[2]
 		v.reset(OpARMANDconst)
 		v.AuxInt = c
 		v0 := b.NewValue0(v.Pos, OpARMSRL, x.Type)
@@ -4037,7 +3755,6 @@ func rewriteValueARM_OpARMANDshiftRLreg_0(v *Value) bool {
 		return true
 	}
 	// match: (ANDshiftRLreg x y (MOVWconst [c]))
-	// cond:
 	// result: (ANDshiftRL x y [c])
 	for {
 		_ = v.Args[2]
@@ -4058,7 +3775,6 @@ func rewriteValueARM_OpARMANDshiftRLreg_0(v *Value) bool {
 }
 func rewriteValueARM_OpARMBFX_0(v *Value) bool {
 	// match: (BFX [c] (MOVWconst [d]))
-	// cond:
 	// result: (MOVWconst [int64(int32(d)<<(32-uint32(c&0xff)-uint32(c>>8))>>(32-uint32(c>>8)))])
 	for {
 		c := v.AuxInt
@@ -4075,7 +3791,6 @@ func rewriteValueARM_OpARMBFX_0(v *Value) bool {
 }
 func rewriteValueARM_OpARMBFXU_0(v *Value) bool {
 	// match: (BFXU [c] (MOVWconst [d]))
-	// cond:
 	// result: (MOVWconst [int64(int32(uint32(d)<<(32-uint32(c&0xff)-uint32(c>>8))>>(32-uint32(c>>8))))])
 	for {
 		c := v.AuxInt
@@ -4092,7 +3807,6 @@ func rewriteValueARM_OpARMBFXU_0(v *Value) bool {
 }
 func rewriteValueARM_OpARMBIC_0(v *Value) bool {
 	// match: (BIC x (MOVWconst [c]))
-	// cond:
 	// result: (BICconst [c] x)
 	for {
 		_ = v.Args[1]
@@ -4108,7 +3822,6 @@ func rewriteValueARM_OpARMBIC_0(v *Value) bool {
 		return true
 	}
 	// match: (BIC x (SLLconst [c] y))
-	// cond:
 	// result: (BICshiftLL x y [c])
 	for {
 		_ = v.Args[1]
@@ -4126,7 +3839,6 @@ func rewriteValueARM_OpARMBIC_0(v *Value) bool {
 		return true
 	}
 	// match: (BIC x (SRLconst [c] y))
-	// cond:
 	// result: (BICshiftRL x y [c])
 	for {
 		_ = v.Args[1]
@@ -4144,7 +3856,6 @@ func rewriteValueARM_OpARMBIC_0(v *Value) bool {
 		return true
 	}
 	// match: (BIC x (SRAconst [c] y))
-	// cond:
 	// result: (BICshiftRA x y [c])
 	for {
 		_ = v.Args[1]
@@ -4162,7 +3873,6 @@ func rewriteValueARM_OpARMBIC_0(v *Value) bool {
 		return true
 	}
 	// match: (BIC x (SLL y z))
-	// cond:
 	// result: (BICshiftLLreg x y z)
 	for {
 		_ = v.Args[1]
@@ -4171,9 +3881,8 @@ func rewriteValueARM_OpARMBIC_0(v *Value) bool {
 		if v_1.Op != OpARMSLL {
 			break
 		}
-		_ = v_1.Args[1]
-		y := v_1.Args[0]
 		z := v_1.Args[1]
+		y := v_1.Args[0]
 		v.reset(OpARMBICshiftLLreg)
 		v.AddArg(x)
 		v.AddArg(y)
@@ -4181,7 +3890,6 @@ func rewriteValueARM_OpARMBIC_0(v *Value) bool {
 		return true
 	}
 	// match: (BIC x (SRL y z))
-	// cond:
 	// result: (BICshiftRLreg x y z)
 	for {
 		_ = v.Args[1]
@@ -4190,9 +3898,8 @@ func rewriteValueARM_OpARMBIC_0(v *Value) bool {
 		if v_1.Op != OpARMSRL {
 			break
 		}
-		_ = v_1.Args[1]
-		y := v_1.Args[0]
 		z := v_1.Args[1]
+		y := v_1.Args[0]
 		v.reset(OpARMBICshiftRLreg)
 		v.AddArg(x)
 		v.AddArg(y)
@@ -4200,7 +3907,6 @@ func rewriteValueARM_OpARMBIC_0(v *Value) bool {
 		return true
 	}
 	// match: (BIC x (SRA y z))
-	// cond:
 	// result: (BICshiftRAreg x y z)
 	for {
 		_ = v.Args[1]
@@ -4209,9 +3915,8 @@ func rewriteValueARM_OpARMBIC_0(v *Value) bool {
 		if v_1.Op != OpARMSRA {
 			break
 		}
-		_ = v_1.Args[1]
-		y := v_1.Args[0]
 		z := v_1.Args[1]
+		y := v_1.Args[0]
 		v.reset(OpARMBICshiftRAreg)
 		v.AddArg(x)
 		v.AddArg(y)
@@ -4219,12 +3924,10 @@ func rewriteValueARM_OpARMBIC_0(v *Value) bool {
 		return true
 	}
 	// match: (BIC x x)
-	// cond:
 	// result: (MOVWconst [0])
 	for {
-		_ = v.Args[1]
-		x := v.Args[0]
-		if x != v.Args[1] {
+		x := v.Args[1]
+		if x != v.Args[0] {
 			break
 		}
 		v.reset(OpARMMOVWconst)
@@ -4235,7 +3938,6 @@ func rewriteValueARM_OpARMBIC_0(v *Value) bool {
 }
 func rewriteValueARM_OpARMBICconst_0(v *Value) bool {
 	// match: (BICconst [0] x)
-	// cond:
 	// result: x
 	for {
 		if v.AuxInt != 0 {
@@ -4288,7 +3990,6 @@ func rewriteValueARM_OpARMBICconst_0(v *Value) bool {
 		return true
 	}
 	// match: (BICconst [c] (MOVWconst [d]))
-	// cond:
 	// result: (MOVWconst [d&^c])
 	for {
 		c := v.AuxInt
@@ -4302,7 +4003,6 @@ func rewriteValueARM_OpARMBICconst_0(v *Value) bool {
 		return true
 	}
 	// match: (BICconst [c] (BICconst [d] x))
-	// cond:
 	// result: (BICconst [int64(int32(c|d))] x)
 	for {
 		c := v.AuxInt
@@ -4321,7 +4021,6 @@ func rewriteValueARM_OpARMBICconst_0(v *Value) bool {
 }
 func rewriteValueARM_OpARMBICshiftLL_0(v *Value) bool {
 	// match: (BICshiftLL x (MOVWconst [c]) [d])
-	// cond:
 	// result: (BICconst x [int64(int32(uint32(c)<<uint64(d)))])
 	for {
 		d := v.AuxInt
@@ -4349,10 +4048,7 @@ func rewriteValueARM_OpARMBICshiftLL_0(v *Value) bool {
 			break
 		}
 		c := v_1.AuxInt
-		if x != v_1.Args[0] {
-			break
-		}
-		if !(c == d) {
+		if x != v_1.Args[0] || !(c == d) {
 			break
 		}
 		v.reset(OpARMMOVWconst)
@@ -4363,7 +4059,6 @@ func rewriteValueARM_OpARMBICshiftLL_0(v *Value) bool {
 }
 func rewriteValueARM_OpARMBICshiftLLreg_0(v *Value) bool {
 	// match: (BICshiftLLreg x y (MOVWconst [c]))
-	// cond:
 	// result: (BICshiftLL x y [c])
 	for {
 		_ = v.Args[2]
@@ -4384,7 +4079,6 @@ func rewriteValueARM_OpARMBICshiftLLreg_0(v *Value) bool {
 }
 func rewriteValueARM_OpARMBICshiftRA_0(v *Value) bool {
 	// match: (BICshiftRA x (MOVWconst [c]) [d])
-	// cond:
 	// result: (BICconst x [int64(int32(c)>>uint64(d))])
 	for {
 		d := v.AuxInt
@@ -4412,10 +4106,7 @@ func rewriteValueARM_OpARMBICshiftRA_0(v *Value) bool {
 			break
 		}
 		c := v_1.AuxInt
-		if x != v_1.Args[0] {
-			break
-		}
-		if !(c == d) {
+		if x != v_1.Args[0] || !(c == d) {
 			break
 		}
 		v.reset(OpARMMOVWconst)
@@ -4426,7 +4117,6 @@ func rewriteValueARM_OpARMBICshiftRA_0(v *Value) bool {
 }
 func rewriteValueARM_OpARMBICshiftRAreg_0(v *Value) bool {
 	// match: (BICshiftRAreg x y (MOVWconst [c]))
-	// cond:
 	// result: (BICshiftRA x y [c])
 	for {
 		_ = v.Args[2]
@@ -4447,7 +4137,6 @@ func rewriteValueARM_OpARMBICshiftRAreg_0(v *Value) bool {
 }
 func rewriteValueARM_OpARMBICshiftRL_0(v *Value) bool {
 	// match: (BICshiftRL x (MOVWconst [c]) [d])
-	// cond:
 	// result: (BICconst x [int64(int32(uint32(c)>>uint64(d)))])
 	for {
 		d := v.AuxInt
@@ -4475,10 +4164,7 @@ func rewriteValueARM_OpARMBICshiftRL_0(v *Value) bool {
 			break
 		}
 		c := v_1.AuxInt
-		if x != v_1.Args[0] {
-			break
-		}
-		if !(c == d) {
+		if x != v_1.Args[0] || !(c == d) {
 			break
 		}
 		v.reset(OpARMMOVWconst)
@@ -4489,7 +4175,6 @@ func rewriteValueARM_OpARMBICshiftRL_0(v *Value) bool {
 }
 func rewriteValueARM_OpARMBICshiftRLreg_0(v *Value) bool {
 	// match: (BICshiftRLreg x y (MOVWconst [c]))
-	// cond:
 	// result: (BICshiftRL x y [c])
 	for {
 		_ = v.Args[2]
@@ -4510,7 +4195,6 @@ func rewriteValueARM_OpARMBICshiftRLreg_0(v *Value) bool {
 }
 func rewriteValueARM_OpARMCMN_0(v *Value) bool {
 	// match: (CMN x (MOVWconst [c]))
-	// cond:
 	// result: (CMNconst [c] x)
 	for {
 		_ = v.Args[1]
@@ -4526,23 +4210,20 @@ func rewriteValueARM_OpARMCMN_0(v *Value) bool {
 		return true
 	}
 	// match: (CMN (MOVWconst [c]) x)
-	// cond:
 	// result: (CMNconst [c] x)
 	for {
-		_ = v.Args[1]
+		x := v.Args[1]
 		v_0 := v.Args[0]
 		if v_0.Op != OpARMMOVWconst {
 			break
 		}
 		c := v_0.AuxInt
-		x := v.Args[1]
 		v.reset(OpARMCMNconst)
 		v.AuxInt = c
 		v.AddArg(x)
 		return true
 	}
 	// match: (CMN x (SLLconst [c] y))
-	// cond:
 	// result: (CMNshiftLL x y [c])
 	for {
 		_ = v.Args[1]
@@ -4560,17 +4241,15 @@ func rewriteValueARM_OpARMCMN_0(v *Value) bool {
 		return true
 	}
 	// match: (CMN (SLLconst [c] y) x)
-	// cond:
 	// result: (CMNshiftLL x y [c])
 	for {
-		_ = v.Args[1]
+		x := v.Args[1]
 		v_0 := v.Args[0]
 		if v_0.Op != OpARMSLLconst {
 			break
 		}
 		c := v_0.AuxInt
 		y := v_0.Args[0]
-		x := v.Args[1]
 		v.reset(OpARMCMNshiftLL)
 		v.AuxInt = c
 		v.AddArg(x)
@@ -4578,7 +4257,6 @@ func rewriteValueARM_OpARMCMN_0(v *Value) bool {
 		return true
 	}
 	// match: (CMN x (SRLconst [c] y))
-	// cond:
 	// result: (CMNshiftRL x y [c])
 	for {
 		_ = v.Args[1]
@@ -4596,17 +4274,15 @@ func rewriteValueARM_OpARMCMN_0(v *Value) bool {
 		return true
 	}
 	// match: (CMN (SRLconst [c] y) x)
-	// cond:
 	// result: (CMNshiftRL x y [c])
 	for {
-		_ = v.Args[1]
+		x := v.Args[1]
 		v_0 := v.Args[0]
 		if v_0.Op != OpARMSRLconst {
 			break
 		}
 		c := v_0.AuxInt
 		y := v_0.Args[0]
-		x := v.Args[1]
 		v.reset(OpARMCMNshiftRL)
 		v.AuxInt = c
 		v.AddArg(x)
@@ -4614,7 +4290,6 @@ func rewriteValueARM_OpARMCMN_0(v *Value) bool {
 		return true
 	}
 	// match: (CMN x (SRAconst [c] y))
-	// cond:
 	// result: (CMNshiftRA x y [c])
 	for {
 		_ = v.Args[1]
@@ -4632,17 +4307,15 @@ func rewriteValueARM_OpARMCMN_0(v *Value) bool {
 		return true
 	}
 	// match: (CMN (SRAconst [c] y) x)
-	// cond:
 	// result: (CMNshiftRA x y [c])
 	for {
-		_ = v.Args[1]
+		x := v.Args[1]
 		v_0 := v.Args[0]
 		if v_0.Op != OpARMSRAconst {
 			break
 		}
 		c := v_0.AuxInt
 		y := v_0.Args[0]
-		x := v.Args[1]
 		v.reset(OpARMCMNshiftRA)
 		v.AuxInt = c
 		v.AddArg(x)
@@ -4650,7 +4323,6 @@ func rewriteValueARM_OpARMCMN_0(v *Value) bool {
 		return true
 	}
 	// match: (CMN x (SLL y z))
-	// cond:
 	// result: (CMNshiftLLreg x y z)
 	for {
 		_ = v.Args[1]
@@ -4659,9 +4331,8 @@ func rewriteValueARM_OpARMCMN_0(v *Value) bool {
 		if v_1.Op != OpARMSLL {
 			break
 		}
-		_ = v_1.Args[1]
-		y := v_1.Args[0]
 		z := v_1.Args[1]
+		y := v_1.Args[0]
 		v.reset(OpARMCMNshiftLLreg)
 		v.AddArg(x)
 		v.AddArg(y)
@@ -4669,18 +4340,15 @@ func rewriteValueARM_OpARMCMN_0(v *Value) bool {
 		return true
 	}
 	// match: (CMN (SLL y z) x)
-	// cond:
 	// result: (CMNshiftLLreg x y z)
 	for {
-		_ = v.Args[1]
+		x := v.Args[1]
 		v_0 := v.Args[0]
 		if v_0.Op != OpARMSLL {
 			break
 		}
-		_ = v_0.Args[1]
-		y := v_0.Args[0]
 		z := v_0.Args[1]
-		x := v.Args[1]
+		y := v_0.Args[0]
 		v.reset(OpARMCMNshiftLLreg)
 		v.AddArg(x)
 		v.AddArg(y)
@@ -4691,7 +4359,6 @@ func rewriteValueARM_OpARMCMN_0(v *Value) bool {
 }
 func rewriteValueARM_OpARMCMN_10(v *Value) bool {
 	// match: (CMN x (SRL y z))
-	// cond:
 	// result: (CMNshiftRLreg x y z)
 	for {
 		_ = v.Args[1]
@@ -4700,9 +4367,8 @@ func rewriteValueARM_OpARMCMN_10(v *Value) bool {
 		if v_1.Op != OpARMSRL {
 			break
 		}
-		_ = v_1.Args[1]
-		y := v_1.Args[0]
 		z := v_1.Args[1]
+		y := v_1.Args[0]
 		v.reset(OpARMCMNshiftRLreg)
 		v.AddArg(x)
 		v.AddArg(y)
@@ -4710,18 +4376,15 @@ func rewriteValueARM_OpARMCMN_10(v *Value) bool {
 		return true
 	}
 	// match: (CMN (SRL y z) x)
-	// cond:
 	// result: (CMNshiftRLreg x y z)
 	for {
-		_ = v.Args[1]
+		x := v.Args[1]
 		v_0 := v.Args[0]
 		if v_0.Op != OpARMSRL {
 			break
 		}
-		_ = v_0.Args[1]
-		y := v_0.Args[0]
 		z := v_0.Args[1]
-		x := v.Args[1]
+		y := v_0.Args[0]
 		v.reset(OpARMCMNshiftRLreg)
 		v.AddArg(x)
 		v.AddArg(y)
@@ -4729,7 +4392,6 @@ func rewriteValueARM_OpARMCMN_10(v *Value) bool {
 		return true
 	}
 	// match: (CMN x (SRA y z))
-	// cond:
 	// result: (CMNshiftRAreg x y z)
 	for {
 		_ = v.Args[1]
@@ -4738,9 +4400,8 @@ func rewriteValueARM_OpARMCMN_10(v *Value) bool {
 		if v_1.Op != OpARMSRA {
 			break
 		}
-		_ = v_1.Args[1]
-		y := v_1.Args[0]
 		z := v_1.Args[1]
+		y := v_1.Args[0]
 		v.reset(OpARMCMNshiftRAreg)
 		v.AddArg(x)
 		v.AddArg(y)
@@ -4748,18 +4409,15 @@ func rewriteValueARM_OpARMCMN_10(v *Value) bool {
 		return true
 	}
 	// match: (CMN (SRA y z) x)
-	// cond:
 	// result: (CMNshiftRAreg x y z)
 	for {
-		_ = v.Args[1]
+		x := v.Args[1]
 		v_0 := v.Args[0]
 		if v_0.Op != OpARMSRA {
 			break
 		}
-		_ = v_0.Args[1]
-		y := v_0.Args[0]
 		z := v_0.Args[1]
-		x := v.Args[1]
+		y := v_0.Args[0]
 		v.reset(OpARMCMNshiftRAreg)
 		v.AddArg(x)
 		v.AddArg(y)
@@ -4767,16 +4425,12 @@ func rewriteValueARM_OpARMCMN_10(v *Value) bool {
 		return true
 	}
 	// match: (CMN x (RSBconst [0] y))
-	// cond:
 	// result: (CMP x y)
 	for {
 		_ = v.Args[1]
 		x := v.Args[0]
 		v_1 := v.Args[1]
-		if v_1.Op != OpARMRSBconst {
-			break
-		}
-		if v_1.AuxInt != 0 {
+		if v_1.Op != OpARMRSBconst || v_1.AuxInt != 0 {
 			break
 		}
 		y := v_1.Args[0]
@@ -4786,19 +4440,14 @@ func rewriteValueARM_OpARMCMN_10(v *Value) bool {
 		return true
 	}
 	// match: (CMN (RSBconst [0] y) x)
-	// cond:
 	// result: (CMP x y)
 	for {
-		_ = v.Args[1]
+		x := v.Args[1]
 		v_0 := v.Args[0]
-		if v_0.Op != OpARMRSBconst {
-			break
-		}
-		if v_0.AuxInt != 0 {
+		if v_0.Op != OpARMRSBconst || v_0.AuxInt != 0 {
 			break
 		}
 		y := v_0.Args[0]
-		x := v.Args[1]
 		v.reset(OpARMCMP)
 		v.AddArg(x)
 		v.AddArg(y)
@@ -4891,19 +4540,16 @@ func rewriteValueARM_OpARMCMNconst_0(v *Value) bool {
 }
 func rewriteValueARM_OpARMCMNshiftLL_0(v *Value) bool {
 	b := v.Block
-	_ = b
 	// match: (CMNshiftLL (MOVWconst [c]) x [d])
-	// cond:
 	// result: (CMNconst [c] (SLLconst <x.Type> x [d]))
 	for {
 		d := v.AuxInt
-		_ = v.Args[1]
+		x := v.Args[1]
 		v_0 := v.Args[0]
 		if v_0.Op != OpARMMOVWconst {
 			break
 		}
 		c := v_0.AuxInt
-		x := v.Args[1]
 		v.reset(OpARMCMNconst)
 		v.AuxInt = c
 		v0 := b.NewValue0(v.Pos, OpARMSLLconst, x.Type)
@@ -4913,7 +4559,6 @@ func rewriteValueARM_OpARMCMNshiftLL_0(v *Value) bool {
 		return true
 	}
 	// match: (CMNshiftLL x (MOVWconst [c]) [d])
-	// cond:
 	// result: (CMNconst x [int64(int32(uint32(c)<<uint64(d)))])
 	for {
 		d := v.AuxInt
@@ -4933,19 +4578,16 @@ func rewriteValueARM_OpARMCMNshiftLL_0(v *Value) bool {
 }
 func rewriteValueARM_OpARMCMNshiftLLreg_0(v *Value) bool {
 	b := v.Block
-	_ = b
 	// match: (CMNshiftLLreg (MOVWconst [c]) x y)
-	// cond:
 	// result: (CMNconst [c] (SLL <x.Type> x y))
 	for {
-		_ = v.Args[2]
+		y := v.Args[2]
 		v_0 := v.Args[0]
 		if v_0.Op != OpARMMOVWconst {
 			break
 		}
 		c := v_0.AuxInt
 		x := v.Args[1]
-		y := v.Args[2]
 		v.reset(OpARMCMNconst)
 		v.AuxInt = c
 		v0 := b.NewValue0(v.Pos, OpARMSLL, x.Type)
@@ -4955,7 +4597,6 @@ func rewriteValueARM_OpARMCMNshiftLLreg_0(v *Value) bool {
 		return true
 	}
 	// match: (CMNshiftLLreg x y (MOVWconst [c]))
-	// cond:
 	// result: (CMNshiftLL x y [c])
 	for {
 		_ = v.Args[2]
@@ -4976,19 +4617,16 @@ func rewriteValueARM_OpARMCMNshiftLLreg_0(v *Value) bool {
 }
 func rewriteValueARM_OpARMCMNshiftRA_0(v *Value) bool {
 	b := v.Block
-	_ = b
 	// match: (CMNshiftRA (MOVWconst [c]) x [d])
-	// cond:
 	// result: (CMNconst [c] (SRAconst <x.Type> x [d]))
 	for {
 		d := v.AuxInt
-		_ = v.Args[1]
+		x := v.Args[1]
 		v_0 := v.Args[0]
 		if v_0.Op != OpARMMOVWconst {
 			break
 		}
 		c := v_0.AuxInt
-		x := v.Args[1]
 		v.reset(OpARMCMNconst)
 		v.AuxInt = c
 		v0 := b.NewValue0(v.Pos, OpARMSRAconst, x.Type)
@@ -4998,7 +4636,6 @@ func rewriteValueARM_OpARMCMNshiftRA_0(v *Value) bool {
 		return true
 	}
 	// match: (CMNshiftRA x (MOVWconst [c]) [d])
-	// cond:
 	// result: (CMNconst x [int64(int32(c)>>uint64(d))])
 	for {
 		d := v.AuxInt
@@ -5018,19 +4655,16 @@ func rewriteValueARM_OpARMCMNshiftRA_0(v *Value) bool {
 }
 func rewriteValueARM_OpARMCMNshiftRAreg_0(v *Value) bool {
 	b := v.Block
-	_ = b
 	// match: (CMNshiftRAreg (MOVWconst [c]) x y)
-	// cond:
 	// result: (CMNconst [c] (SRA <x.Type> x y))
 	for {
-		_ = v.Args[2]
+		y := v.Args[2]
 		v_0 := v.Args[0]
 		if v_0.Op != OpARMMOVWconst {
 			break
 		}
 		c := v_0.AuxInt
 		x := v.Args[1]
-		y := v.Args[2]
 		v.reset(OpARMCMNconst)
 		v.AuxInt = c
 		v0 := b.NewValue0(v.Pos, OpARMSRA, x.Type)
@@ -5040,7 +4674,6 @@ func rewriteValueARM_OpARMCMNshiftRAreg_0(v *Value) bool {
 		return true
 	}
 	// match: (CMNshiftRAreg x y (MOVWconst [c]))
-	// cond:
 	// result: (CMNshiftRA x y [c])
 	for {
 		_ = v.Args[2]
@@ -5061,19 +4694,16 @@ func rewriteValueARM_OpARMCMNshiftRAreg_0(v *Value) bool {
 }
 func rewriteValueARM_OpARMCMNshiftRL_0(v *Value) bool {
 	b := v.Block
-	_ = b
 	// match: (CMNshiftRL (MOVWconst [c]) x [d])
-	// cond:
 	// result: (CMNconst [c] (SRLconst <x.Type> x [d]))
 	for {
 		d := v.AuxInt
-		_ = v.Args[1]
+		x := v.Args[1]
 		v_0 := v.Args[0]
 		if v_0.Op != OpARMMOVWconst {
 			break
 		}
 		c := v_0.AuxInt
-		x := v.Args[1]
 		v.reset(OpARMCMNconst)
 		v.AuxInt = c
 		v0 := b.NewValue0(v.Pos, OpARMSRLconst, x.Type)
@@ -5083,7 +4713,6 @@ func rewriteValueARM_OpARMCMNshiftRL_0(v *Value) bool {
 		return true
 	}
 	// match: (CMNshiftRL x (MOVWconst [c]) [d])
-	// cond:
 	// result: (CMNconst x [int64(int32(uint32(c)>>uint64(d)))])
 	for {
 		d := v.AuxInt
@@ -5103,19 +4732,16 @@ func rewriteValueARM_OpARMCMNshiftRL_0(v *Value) bool {
 }
 func rewriteValueARM_OpARMCMNshiftRLreg_0(v *Value) bool {
 	b := v.Block
-	_ = b
 	// match: (CMNshiftRLreg (MOVWconst [c]) x y)
-	// cond:
 	// result: (CMNconst [c] (SRL <x.Type> x y))
 	for {
-		_ = v.Args[2]
+		y := v.Args[2]
 		v_0 := v.Args[0]
 		if v_0.Op != OpARMMOVWconst {
 			break
 		}
 		c := v_0.AuxInt
 		x := v.Args[1]
-		y := v.Args[2]
 		v.reset(OpARMCMNconst)
 		v.AuxInt = c
 		v0 := b.NewValue0(v.Pos, OpARMSRL, x.Type)
@@ -5125,7 +4751,6 @@ func rewriteValueARM_OpARMCMNshiftRLreg_0(v *Value) bool {
 		return true
 	}
 	// match: (CMNshiftRLreg x y (MOVWconst [c]))
-	// cond:
 	// result: (CMNshiftRL x y [c])
 	for {
 		_ = v.Args[2]
@@ -5146,7 +4771,6 @@ func rewriteValueARM_OpARMCMNshiftRLreg_0(v *Value) bool {
 }
 func rewriteValueARM_OpARMCMOVWHSconst_0(v *Value) bool {
 	// match: (CMOVWHSconst _ (FlagEQ) [c])
-	// cond:
 	// result: (MOVWconst [c])
 	for {
 		c := v.AuxInt
@@ -5160,7 +4784,6 @@ func rewriteValueARM_OpARMCMOVWHSconst_0(v *Value) bool {
 		return true
 	}
 	// match: (CMOVWHSconst x (FlagLT_ULT))
-	// cond:
 	// result: x
 	for {
 		_ = v.Args[1]
@@ -5175,7 +4798,6 @@ func rewriteValueARM_OpARMCMOVWHSconst_0(v *Value) bool {
 		return true
 	}
 	// match: (CMOVWHSconst _ (FlagLT_UGT) [c])
-	// cond:
 	// result: (MOVWconst [c])
 	for {
 		c := v.AuxInt
@@ -5189,7 +4811,6 @@ func rewriteValueARM_OpARMCMOVWHSconst_0(v *Value) bool {
 		return true
 	}
 	// match: (CMOVWHSconst x (FlagGT_ULT))
-	// cond:
 	// result: x
 	for {
 		_ = v.Args[1]
@@ -5204,7 +4825,6 @@ func rewriteValueARM_OpARMCMOVWHSconst_0(v *Value) bool {
 		return true
 	}
 	// match: (CMOVWHSconst _ (FlagGT_UGT) [c])
-	// cond:
 	// result: (MOVWconst [c])
 	for {
 		c := v.AuxInt
@@ -5218,7 +4838,6 @@ func rewriteValueARM_OpARMCMOVWHSconst_0(v *Value) bool {
 		return true
 	}
 	// match: (CMOVWHSconst x (InvertFlags flags) [c])
-	// cond:
 	// result: (CMOVWLSconst x flags [c])
 	for {
 		c := v.AuxInt
@@ -5239,7 +4858,6 @@ func rewriteValueARM_OpARMCMOVWHSconst_0(v *Value) bool {
 }
 func rewriteValueARM_OpARMCMOVWLSconst_0(v *Value) bool {
 	// match: (CMOVWLSconst _ (FlagEQ) [c])
-	// cond:
 	// result: (MOVWconst [c])
 	for {
 		c := v.AuxInt
@@ -5253,7 +4871,6 @@ func rewriteValueARM_OpARMCMOVWLSconst_0(v *Value) bool {
 		return true
 	}
 	// match: (CMOVWLSconst _ (FlagLT_ULT) [c])
-	// cond:
 	// result: (MOVWconst [c])
 	for {
 		c := v.AuxInt
@@ -5267,7 +4884,6 @@ func rewriteValueARM_OpARMCMOVWLSconst_0(v *Value) bool {
 		return true
 	}
 	// match: (CMOVWLSconst x (FlagLT_UGT))
-	// cond:
 	// result: x
 	for {
 		_ = v.Args[1]
@@ -5282,7 +4898,6 @@ func rewriteValueARM_OpARMCMOVWLSconst_0(v *Value) bool {
 		return true
 	}
 	// match: (CMOVWLSconst _ (FlagGT_ULT) [c])
-	// cond:
 	// result: (MOVWconst [c])
 	for {
 		c := v.AuxInt
@@ -5296,7 +4911,6 @@ func rewriteValueARM_OpARMCMOVWLSconst_0(v *Value) bool {
 		return true
 	}
 	// match: (CMOVWLSconst x (FlagGT_UGT))
-	// cond:
 	// result: x
 	for {
 		_ = v.Args[1]
@@ -5311,7 +4925,6 @@ func rewriteValueARM_OpARMCMOVWLSconst_0(v *Value) bool {
 		return true
 	}
 	// match: (CMOVWLSconst x (InvertFlags flags) [c])
-	// cond:
 	// result: (CMOVWHSconst x flags [c])
 	for {
 		c := v.AuxInt
@@ -5332,9 +4945,7 @@ func rewriteValueARM_OpARMCMOVWLSconst_0(v *Value) bool {
 }
 func rewriteValueARM_OpARMCMP_0(v *Value) bool {
 	b := v.Block
-	_ = b
 	// match: (CMP x (MOVWconst [c]))
-	// cond:
 	// result: (CMPconst [c] x)
 	for {
 		_ = v.Args[1]
@@ -5350,16 +4961,14 @@ func rewriteValueARM_OpARMCMP_0(v *Value) bool {
 		return true
 	}
 	// match: (CMP (MOVWconst [c]) x)
-	// cond:
 	// result: (InvertFlags (CMPconst [c] x))
 	for {
-		_ = v.Args[1]
+		x := v.Args[1]
 		v_0 := v.Args[0]
 		if v_0.Op != OpARMMOVWconst {
 			break
 		}
 		c := v_0.AuxInt
-		x := v.Args[1]
 		v.reset(OpARMInvertFlags)
 		v0 := b.NewValue0(v.Pos, OpARMCMPconst, types.TypeFlags)
 		v0.AuxInt = c
@@ -5368,7 +4977,6 @@ func rewriteValueARM_OpARMCMP_0(v *Value) bool {
 		return true
 	}
 	// match: (CMP x (SLLconst [c] y))
-	// cond:
 	// result: (CMPshiftLL x y [c])
 	for {
 		_ = v.Args[1]
@@ -5386,17 +4994,15 @@ func rewriteValueARM_OpARMCMP_0(v *Value) bool {
 		return true
 	}
 	// match: (CMP (SLLconst [c] y) x)
-	// cond:
 	// result: (InvertFlags (CMPshiftLL x y [c]))
 	for {
-		_ = v.Args[1]
+		x := v.Args[1]
 		v_0 := v.Args[0]
 		if v_0.Op != OpARMSLLconst {
 			break
 		}
 		c := v_0.AuxInt
 		y := v_0.Args[0]
-		x := v.Args[1]
 		v.reset(OpARMInvertFlags)
 		v0 := b.NewValue0(v.Pos, OpARMCMPshiftLL, types.TypeFlags)
 		v0.AuxInt = c
@@ -5406,7 +5012,6 @@ func rewriteValueARM_OpARMCMP_0(v *Value) bool {
 		return true
 	}
 	// match: (CMP x (SRLconst [c] y))
-	// cond:
 	// result: (CMPshiftRL x y [c])
 	for {
 		_ = v.Args[1]
@@ -5424,17 +5029,15 @@ func rewriteValueARM_OpARMCMP_0(v *Value) bool {
 		return true
 	}
 	// match: (CMP (SRLconst [c] y) x)
-	// cond:
 	// result: (InvertFlags (CMPshiftRL x y [c]))
 	for {
-		_ = v.Args[1]
+		x := v.Args[1]
 		v_0 := v.Args[0]
 		if v_0.Op != OpARMSRLconst {
 			break
 		}
 		c := v_0.AuxInt
 		y := v_0.Args[0]
-		x := v.Args[1]
 		v.reset(OpARMInvertFlags)
 		v0 := b.NewValue0(v.Pos, OpARMCMPshiftRL, types.TypeFlags)
 		v0.AuxInt = c
@@ -5444,7 +5047,6 @@ func rewriteValueARM_OpARMCMP_0(v *Value) bool {
 		return true
 	}
 	// match: (CMP x (SRAconst [c] y))
-	// cond:
 	// result: (CMPshiftRA x y [c])
 	for {
 		_ = v.Args[1]
@@ -5462,17 +5064,15 @@ func rewriteValueARM_OpARMCMP_0(v *Value) bool {
 		return true
 	}
 	// match: (CMP (SRAconst [c] y) x)
-	// cond:
 	// result: (InvertFlags (CMPshiftRA x y [c]))
 	for {
-		_ = v.Args[1]
+		x := v.Args[1]
 		v_0 := v.Args[0]
 		if v_0.Op != OpARMSRAconst {
 			break
 		}
 		c := v_0.AuxInt
 		y := v_0.Args[0]
-		x := v.Args[1]
 		v.reset(OpARMInvertFlags)
 		v0 := b.NewValue0(v.Pos, OpARMCMPshiftRA, types.TypeFlags)
 		v0.AuxInt = c
@@ -5482,7 +5082,6 @@ func rewriteValueARM_OpARMCMP_0(v *Value) bool {
 		return true
 	}
 	// match: (CMP x (SLL y z))
-	// cond:
 	// result: (CMPshiftLLreg x y z)
 	for {
 		_ = v.Args[1]
@@ -5491,9 +5090,8 @@ func rewriteValueARM_OpARMCMP_0(v *Value) bool {
 		if v_1.Op != OpARMSLL {
 			break
 		}
-		_ = v_1.Args[1]
-		y := v_1.Args[0]
 		z := v_1.Args[1]
+		y := v_1.Args[0]
 		v.reset(OpARMCMPshiftLLreg)
 		v.AddArg(x)
 		v.AddArg(y)
@@ -5501,18 +5099,15 @@ func rewriteValueARM_OpARMCMP_0(v *Value) bool {
 		return true
 	}
 	// match: (CMP (SLL y z) x)
-	// cond:
 	// result: (InvertFlags (CMPshiftLLreg x y z))
 	for {
-		_ = v.Args[1]
+		x := v.Args[1]
 		v_0 := v.Args[0]
 		if v_0.Op != OpARMSLL {
 			break
 		}
-		_ = v_0.Args[1]
-		y := v_0.Args[0]
 		z := v_0.Args[1]
-		x := v.Args[1]
+		y := v_0.Args[0]
 		v.reset(OpARMInvertFlags)
 		v0 := b.NewValue0(v.Pos, OpARMCMPshiftLLreg, types.TypeFlags)
 		v0.AddArg(x)
@@ -5525,9 +5120,7 @@ func rewriteValueARM_OpARMCMP_0(v *Value) bool {
 }
 func rewriteValueARM_OpARMCMP_10(v *Value) bool {
 	b := v.Block
-	_ = b
 	// match: (CMP x (SRL y z))
-	// cond:
 	// result: (CMPshiftRLreg x y z)
 	for {
 		_ = v.Args[1]
@@ -5536,9 +5129,8 @@ func rewriteValueARM_OpARMCMP_10(v *Value) bool {
 		if v_1.Op != OpARMSRL {
 			break
 		}
-		_ = v_1.Args[1]
-		y := v_1.Args[0]
 		z := v_1.Args[1]
+		y := v_1.Args[0]
 		v.reset(OpARMCMPshiftRLreg)
 		v.AddArg(x)
 		v.AddArg(y)
@@ -5546,18 +5138,15 @@ func rewriteValueARM_OpARMCMP_10(v *Value) bool {
 		return true
 	}
 	// match: (CMP (SRL y z) x)
-	// cond:
 	// result: (InvertFlags (CMPshiftRLreg x y z))
 	for {
-		_ = v.Args[1]
+		x := v.Args[1]
 		v_0 := v.Args[0]
 		if v_0.Op != OpARMSRL {
 			break
 		}
-		_ = v_0.Args[1]
-		y := v_0.Args[0]
 		z := v_0.Args[1]
-		x := v.Args[1]
+		y := v_0.Args[0]
 		v.reset(OpARMInvertFlags)
 		v0 := b.NewValue0(v.Pos, OpARMCMPshiftRLreg, types.TypeFlags)
 		v0.AddArg(x)
@@ -5567,7 +5156,6 @@ func rewriteValueARM_OpARMCMP_10(v *Value) bool {
 		return true
 	}
 	// match: (CMP x (SRA y z))
-	// cond:
 	// result: (CMPshiftRAreg x y z)
 	for {
 		_ = v.Args[1]
@@ -5576,9 +5164,8 @@ func rewriteValueARM_OpARMCMP_10(v *Value) bool {
 		if v_1.Op != OpARMSRA {
 			break
 		}
-		_ = v_1.Args[1]
-		y := v_1.Args[0]
 		z := v_1.Args[1]
+		y := v_1.Args[0]
 		v.reset(OpARMCMPshiftRAreg)
 		v.AddArg(x)
 		v.AddArg(y)
@@ -5586,18 +5173,15 @@ func rewriteValueARM_OpARMCMP_10(v *Value) bool {
 		return true
 	}
 	// match: (CMP (SRA y z) x)
-	// cond:
 	// result: (InvertFlags (CMPshiftRAreg x y z))
 	for {
-		_ = v.Args[1]
+		x := v.Args[1]
 		v_0 := v.Args[0]
 		if v_0.Op != OpARMSRA {
 			break
 		}
-		_ = v_0.Args[1]
-		y := v_0.Args[0]
 		z := v_0.Args[1]
-		x := v.Args[1]
+		y := v_0.Args[0]
 		v.reset(OpARMInvertFlags)
 		v0 := b.NewValue0(v.Pos, OpARMCMPshiftRAreg, types.TypeFlags)
 		v0.AddArg(x)
@@ -5607,16 +5191,12 @@ func rewriteValueARM_OpARMCMP_10(v *Value) bool {
 		return true
 	}
 	// match: (CMP x (RSBconst [0] y))
-	// cond:
 	// result: (CMN x y)
 	for {
 		_ = v.Args[1]
 		x := v.Args[0]
 		v_1 := v.Args[1]
-		if v_1.Op != OpARMRSBconst {
-			break
-		}
-		if v_1.AuxInt != 0 {
+		if v_1.Op != OpARMRSBconst || v_1.AuxInt != 0 {
 			break
 		}
 		y := v_1.Args[0]
@@ -5629,16 +5209,12 @@ func rewriteValueARM_OpARMCMP_10(v *Value) bool {
 }
 func rewriteValueARM_OpARMCMPD_0(v *Value) bool {
 	// match: (CMPD x (MOVDconst [0]))
-	// cond:
 	// result: (CMPD0 x)
 	for {
 		_ = v.Args[1]
 		x := v.Args[0]
 		v_1 := v.Args[1]
-		if v_1.Op != OpARMMOVDconst {
-			break
-		}
-		if v_1.AuxInt != 0 {
+		if v_1.Op != OpARMMOVDconst || v_1.AuxInt != 0 {
 			break
 		}
 		v.reset(OpARMCMPD0)
@@ -5649,16 +5225,12 @@ func rewriteValueARM_OpARMCMPD_0(v *Value) bool {
 }
 func rewriteValueARM_OpARMCMPF_0(v *Value) bool {
 	// match: (CMPF x (MOVFconst [0]))
-	// cond:
 	// result: (CMPF0 x)
 	for {
 		_ = v.Args[1]
 		x := v.Args[0]
 		v_1 := v.Args[1]
-		if v_1.Op != OpARMMOVFconst {
-			break
-		}
-		if v_1.AuxInt != 0 {
+		if v_1.Op != OpARMMOVFconst || v_1.AuxInt != 0 {
 			break
 		}
 		v.reset(OpARMCMPF0)
@@ -5754,10 +5326,7 @@ func rewriteValueARM_OpARMCMPconst_0(v *Value) bool {
 	for {
 		c := v.AuxInt
 		v_0 := v.Args[0]
-		if v_0.Op != OpARMMOVBUreg {
-			break
-		}
-		if !(0xff < c) {
+		if v_0.Op != OpARMMOVBUreg || !(0xff < c) {
 			break
 		}
 		v.reset(OpARMFlagLT_ULT)
@@ -5769,10 +5338,7 @@ func rewriteValueARM_OpARMCMPconst_0(v *Value) bool {
 	for {
 		c := v.AuxInt
 		v_0 := v.Args[0]
-		if v_0.Op != OpARMMOVHUreg {
-			break
-		}
-		if !(0xffff < c) {
+		if v_0.Op != OpARMMOVHUreg || !(0xffff < c) {
 			break
 		}
 		v.reset(OpARMFlagLT_ULT)
@@ -5814,19 +5380,16 @@ func rewriteValueARM_OpARMCMPconst_0(v *Value) bool {
 }
 func rewriteValueARM_OpARMCMPshiftLL_0(v *Value) bool {
 	b := v.Block
-	_ = b
 	// match: (CMPshiftLL (MOVWconst [c]) x [d])
-	// cond:
 	// result: (InvertFlags (CMPconst [c] (SLLconst <x.Type> x [d])))
 	for {
 		d := v.AuxInt
-		_ = v.Args[1]
+		x := v.Args[1]
 		v_0 := v.Args[0]
 		if v_0.Op != OpARMMOVWconst {
 			break
 		}
 		c := v_0.AuxInt
-		x := v.Args[1]
 		v.reset(OpARMInvertFlags)
 		v0 := b.NewValue0(v.Pos, OpARMCMPconst, types.TypeFlags)
 		v0.AuxInt = c
@@ -5838,7 +5401,6 @@ func rewriteValueARM_OpARMCMPshiftLL_0(v *Value) bool {
 		return true
 	}
 	// match: (CMPshiftLL x (MOVWconst [c]) [d])
-	// cond:
 	// result: (CMPconst x [int64(int32(uint32(c)<<uint64(d)))])
 	for {
 		d := v.AuxInt
@@ -5858,19 +5420,16 @@ func rewriteValueARM_OpARMCMPshiftLL_0(v *Value) bool {
 }
 func rewriteValueARM_OpARMCMPshiftLLreg_0(v *Value) bool {
 	b := v.Block
-	_ = b
 	// match: (CMPshiftLLreg (MOVWconst [c]) x y)
-	// cond:
 	// result: (InvertFlags (CMPconst [c] (SLL <x.Type> x y)))
 	for {
-		_ = v.Args[2]
+		y := v.Args[2]
 		v_0 := v.Args[0]
 		if v_0.Op != OpARMMOVWconst {
 			break
 		}
 		c := v_0.AuxInt
 		x := v.Args[1]
-		y := v.Args[2]
 		v.reset(OpARMInvertFlags)
 		v0 := b.NewValue0(v.Pos, OpARMCMPconst, types.TypeFlags)
 		v0.AuxInt = c
@@ -5882,7 +5441,6 @@ func rewriteValueARM_OpARMCMPshiftLLreg_0(v *Value) bool {
 		return true
 	}
 	// match: (CMPshiftLLreg x y (MOVWconst [c]))
-	// cond:
 	// result: (CMPshiftLL x y [c])
 	for {
 		_ = v.Args[2]
@@ -5903,19 +5461,16 @@ func rewriteValueARM_OpARMCMPshiftLLreg_0(v *Value) bool {
 }
 func rewriteValueARM_OpARMCMPshiftRA_0(v *Value) bool {
 	b := v.Block
-	_ = b
 	// match: (CMPshiftRA (MOVWconst [c]) x [d])
-	// cond:
 	// result: (InvertFlags (CMPconst [c] (SRAconst <x.Type> x [d])))
 	for {
 		d := v.AuxInt
-		_ = v.Args[1]
+		x := v.Args[1]
 		v_0 := v.Args[0]
 		if v_0.Op != OpARMMOVWconst {
 			break
 		}
 		c := v_0.AuxInt
-		x := v.Args[1]
 		v.reset(OpARMInvertFlags)
 		v0 := b.NewValue0(v.Pos, OpARMCMPconst, types.TypeFlags)
 		v0.AuxInt = c
@@ -5927,7 +5482,6 @@ func rewriteValueARM_OpARMCMPshiftRA_0(v *Value) bool {
 		return true
 	}
 	// match: (CMPshiftRA x (MOVWconst [c]) [d])
-	// cond:
 	// result: (CMPconst x [int64(int32(c)>>uint64(d))])
 	for {
 		d := v.AuxInt
@@ -5947,19 +5501,16 @@ func rewriteValueARM_OpARMCMPshiftRA_0(v *Value) bool {
 }
 func rewriteValueARM_OpARMCMPshiftRAreg_0(v *Value) bool {
 	b := v.Block
-	_ = b
 	// match: (CMPshiftRAreg (MOVWconst [c]) x y)
-	// cond:
 	// result: (InvertFlags (CMPconst [c] (SRA <x.Type> x y)))
 	for {
-		_ = v.Args[2]
+		y := v.Args[2]
 		v_0 := v.Args[0]
 		if v_0.Op != OpARMMOVWconst {
 			break
 		}
 		c := v_0.AuxInt
 		x := v.Args[1]
-		y := v.Args[2]
 		v.reset(OpARMInvertFlags)
 		v0 := b.NewValue0(v.Pos, OpARMCMPconst, types.TypeFlags)
 		v0.AuxInt = c
@@ -5971,7 +5522,6 @@ func rewriteValueARM_OpARMCMPshiftRAreg_0(v *Value) bool {
 		return true
 	}
 	// match: (CMPshiftRAreg x y (MOVWconst [c]))
-	// cond:
 	// result: (CMPshiftRA x y [c])
 	for {
 		_ = v.Args[2]
@@ -5992,19 +5542,16 @@ func rewriteValueARM_OpARMCMPshiftRAreg_0(v *Value) bool {
 }
 func rewriteValueARM_OpARMCMPshiftRL_0(v *Value) bool {
 	b := v.Block
-	_ = b
 	// match: (CMPshiftRL (MOVWconst [c]) x [d])
-	// cond:
 	// result: (InvertFlags (CMPconst [c] (SRLconst <x.Type> x [d])))
 	for {
 		d := v.AuxInt
-		_ = v.Args[1]
+		x := v.Args[1]
 		v_0 := v.Args[0]
 		if v_0.Op != OpARMMOVWconst {
 			break
 		}
 		c := v_0.AuxInt
-		x := v.Args[1]
 		v.reset(OpARMInvertFlags)
 		v0 := b.NewValue0(v.Pos, OpARMCMPconst, types.TypeFlags)
 		v0.AuxInt = c
@@ -6016,7 +5563,6 @@ func rewriteValueARM_OpARMCMPshiftRL_0(v *Value) bool {
 		return true
 	}
 	// match: (CMPshiftRL x (MOVWconst [c]) [d])
-	// cond:
 	// result: (CMPconst x [int64(int32(uint32(c)>>uint64(d)))])
 	for {
 		d := v.AuxInt
@@ -6036,19 +5582,16 @@ func rewriteValueARM_OpARMCMPshiftRL_0(v *Value) bool {
 }
 func rewriteValueARM_OpARMCMPshiftRLreg_0(v *Value) bool {
 	b := v.Block
-	_ = b
 	// match: (CMPshiftRLreg (MOVWconst [c]) x y)
-	// cond:
 	// result: (InvertFlags (CMPconst [c] (SRL <x.Type> x y)))
 	for {
-		_ = v.Args[2]
+		y := v.Args[2]
 		v_0 := v.Args[0]
 		if v_0.Op != OpARMMOVWconst {
 			break
 		}
 		c := v_0.AuxInt
 		x := v.Args[1]
-		y := v.Args[2]
 		v.reset(OpARMInvertFlags)
 		v0 := b.NewValue0(v.Pos, OpARMCMPconst, types.TypeFlags)
 		v0.AuxInt = c
@@ -6060,7 +5603,6 @@ func rewriteValueARM_OpARMCMPshiftRLreg_0(v *Value) bool {
 		return true
 	}
 	// match: (CMPshiftRLreg x y (MOVWconst [c]))
-	// cond:
 	// result: (CMPshiftRL x y [c])
 	for {
 		_ = v.Args[2]
@@ -6081,7 +5623,6 @@ func rewriteValueARM_OpARMCMPshiftRLreg_0(v *Value) bool {
 }
 func rewriteValueARM_OpARMEqual_0(v *Value) bool {
 	// match: (Equal (FlagEQ))
-	// cond:
 	// result: (MOVWconst [1])
 	for {
 		v_0 := v.Args[0]
@@ -6093,7 +5634,6 @@ func rewriteValueARM_OpARMEqual_0(v *Value) bool {
 		return true
 	}
 	// match: (Equal (FlagLT_ULT))
-	// cond:
 	// result: (MOVWconst [0])
 	for {
 		v_0 := v.Args[0]
@@ -6105,7 +5645,6 @@ func rewriteValueARM_OpARMEqual_0(v *Value) bool {
 		return true
 	}
 	// match: (Equal (FlagLT_UGT))
-	// cond:
 	// result: (MOVWconst [0])
 	for {
 		v_0 := v.Args[0]
@@ -6117,7 +5656,6 @@ func rewriteValueARM_OpARMEqual_0(v *Value) bool {
 		return true
 	}
 	// match: (Equal (FlagGT_ULT))
-	// cond:
 	// result: (MOVWconst [0])
 	for {
 		v_0 := v.Args[0]
@@ -6129,7 +5667,6 @@ func rewriteValueARM_OpARMEqual_0(v *Value) bool {
 		return true
 	}
 	// match: (Equal (FlagGT_UGT))
-	// cond:
 	// result: (MOVWconst [0])
 	for {
 		v_0 := v.Args[0]
@@ -6141,7 +5678,6 @@ func rewriteValueARM_OpARMEqual_0(v *Value) bool {
 		return true
 	}
 	// match: (Equal (InvertFlags x))
-	// cond:
 	// result: (Equal x)
 	for {
 		v_0 := v.Args[0]
@@ -6157,7 +5693,6 @@ func rewriteValueARM_OpARMEqual_0(v *Value) bool {
 }
 func rewriteValueARM_OpARMGreaterEqual_0(v *Value) bool {
 	// match: (GreaterEqual (FlagEQ))
-	// cond:
 	// result: (MOVWconst [1])
 	for {
 		v_0 := v.Args[0]
@@ -6169,7 +5704,6 @@ func rewriteValueARM_OpARMGreaterEqual_0(v *Value) bool {
 		return true
 	}
 	// match: (GreaterEqual (FlagLT_ULT))
-	// cond:
 	// result: (MOVWconst [0])
 	for {
 		v_0 := v.Args[0]
@@ -6181,7 +5715,6 @@ func rewriteValueARM_OpARMGreaterEqual_0(v *Value) bool {
 		return true
 	}
 	// match: (GreaterEqual (FlagLT_UGT))
-	// cond:
 	// result: (MOVWconst [0])
 	for {
 		v_0 := v.Args[0]
@@ -6193,7 +5726,6 @@ func rewriteValueARM_OpARMGreaterEqual_0(v *Value) bool {
 		return true
 	}
 	// match: (GreaterEqual (FlagGT_ULT))
-	// cond:
 	// result: (MOVWconst [1])
 	for {
 		v_0 := v.Args[0]
@@ -6205,7 +5737,6 @@ func rewriteValueARM_OpARMGreaterEqual_0(v *Value) bool {
 		return true
 	}
 	// match: (GreaterEqual (FlagGT_UGT))
-	// cond:
 	// result: (MOVWconst [1])
 	for {
 		v_0 := v.Args[0]
@@ -6217,7 +5748,6 @@ func rewriteValueARM_OpARMGreaterEqual_0(v *Value) bool {
 		return true
 	}
 	// match: (GreaterEqual (InvertFlags x))
-	// cond:
 	// result: (LessEqual x)
 	for {
 		v_0 := v.Args[0]
@@ -6233,7 +5763,6 @@ func rewriteValueARM_OpARMGreaterEqual_0(v *Value) bool {
 }
 func rewriteValueARM_OpARMGreaterEqualU_0(v *Value) bool {
 	// match: (GreaterEqualU (FlagEQ))
-	// cond:
 	// result: (MOVWconst [1])
 	for {
 		v_0 := v.Args[0]
@@ -6245,7 +5774,6 @@ func rewriteValueARM_OpARMGreaterEqualU_0(v *Value) bool {
 		return true
 	}
 	// match: (GreaterEqualU (FlagLT_ULT))
-	// cond:
 	// result: (MOVWconst [0])
 	for {
 		v_0 := v.Args[0]
@@ -6257,7 +5785,6 @@ func rewriteValueARM_OpARMGreaterEqualU_0(v *Value) bool {
 		return true
 	}
 	// match: (GreaterEqualU (FlagLT_UGT))
-	// cond:
 	// result: (MOVWconst [1])
 	for {
 		v_0 := v.Args[0]
@@ -6269,7 +5796,6 @@ func rewriteValueARM_OpARMGreaterEqualU_0(v *Value) bool {
 		return true
 	}
 	// match: (GreaterEqualU (FlagGT_ULT))
-	// cond:
 	// result: (MOVWconst [0])
 	for {
 		v_0 := v.Args[0]
@@ -6281,7 +5807,6 @@ func rewriteValueARM_OpARMGreaterEqualU_0(v *Value) bool {
 		return true
 	}
 	// match: (GreaterEqualU (FlagGT_UGT))
-	// cond:
 	// result: (MOVWconst [1])
 	for {
 		v_0 := v.Args[0]
@@ -6293,7 +5818,6 @@ func rewriteValueARM_OpARMGreaterEqualU_0(v *Value) bool {
 		return true
 	}
 	// match: (GreaterEqualU (InvertFlags x))
-	// cond:
 	// result: (LessEqualU x)
 	for {
 		v_0 := v.Args[0]
@@ -6309,7 +5833,6 @@ func rewriteValueARM_OpARMGreaterEqualU_0(v *Value) bool {
 }
 func rewriteValueARM_OpARMGreaterThan_0(v *Value) bool {
 	// match: (GreaterThan (FlagEQ))
-	// cond:
 	// result: (MOVWconst [0])
 	for {
 		v_0 := v.Args[0]
@@ -6321,7 +5844,6 @@ func rewriteValueARM_OpARMGreaterThan_0(v *Value) bool {
 		return true
 	}
 	// match: (GreaterThan (FlagLT_ULT))
-	// cond:
 	// result: (MOVWconst [0])
 	for {
 		v_0 := v.Args[0]
@@ -6333,7 +5855,6 @@ func rewriteValueARM_OpARMGreaterThan_0(v *Value) bool {
 		return true
 	}
 	// match: (GreaterThan (FlagLT_UGT))
-	// cond:
 	// result: (MOVWconst [0])
 	for {
 		v_0 := v.Args[0]
@@ -6345,7 +5866,6 @@ func rewriteValueARM_OpARMGreaterThan_0(v *Value) bool {
 		return true
 	}
 	// match: (GreaterThan (FlagGT_ULT))
-	// cond:
 	// result: (MOVWconst [1])
 	for {
 		v_0 := v.Args[0]
@@ -6357,7 +5877,6 @@ func rewriteValueARM_OpARMGreaterThan_0(v *Value) bool {
 		return true
 	}
 	// match: (GreaterThan (FlagGT_UGT))
-	// cond:
 	// result: (MOVWconst [1])
 	for {
 		v_0 := v.Args[0]
@@ -6369,7 +5888,6 @@ func rewriteValueARM_OpARMGreaterThan_0(v *Value) bool {
 		return true
 	}
 	// match: (GreaterThan (InvertFlags x))
-	// cond:
 	// result: (LessThan x)
 	for {
 		v_0 := v.Args[0]
@@ -6385,7 +5903,6 @@ func rewriteValueARM_OpARMGreaterThan_0(v *Value) bool {
 }
 func rewriteValueARM_OpARMGreaterThanU_0(v *Value) bool {
 	// match: (GreaterThanU (FlagEQ))
-	// cond:
 	// result: (MOVWconst [0])
 	for {
 		v_0 := v.Args[0]
@@ -6397,7 +5914,6 @@ func rewriteValueARM_OpARMGreaterThanU_0(v *Value) bool {
 		return true
 	}
 	// match: (GreaterThanU (FlagLT_ULT))
-	// cond:
 	// result: (MOVWconst [0])
 	for {
 		v_0 := v.Args[0]
@@ -6409,7 +5925,6 @@ func rewriteValueARM_OpARMGreaterThanU_0(v *Value) bool {
 		return true
 	}
 	// match: (GreaterThanU (FlagLT_UGT))
-	// cond:
 	// result: (MOVWconst [1])
 	for {
 		v_0 := v.Args[0]
@@ -6421,7 +5936,6 @@ func rewriteValueARM_OpARMGreaterThanU_0(v *Value) bool {
 		return true
 	}
 	// match: (GreaterThanU (FlagGT_ULT))
-	// cond:
 	// result: (MOVWconst [0])
 	for {
 		v_0 := v.Args[0]
@@ -6433,7 +5947,6 @@ func rewriteValueARM_OpARMGreaterThanU_0(v *Value) bool {
 		return true
 	}
 	// match: (GreaterThanU (FlagGT_UGT))
-	// cond:
 	// result: (MOVWconst [1])
 	for {
 		v_0 := v.Args[0]
@@ -6445,7 +5958,6 @@ func rewriteValueARM_OpARMGreaterThanU_0(v *Value) bool {
 		return true
 	}
 	// match: (GreaterThanU (InvertFlags x))
-	// cond:
 	// result: (LessThanU x)
 	for {
 		v_0 := v.Args[0]
@@ -6461,7 +5973,6 @@ func rewriteValueARM_OpARMGreaterThanU_0(v *Value) bool {
 }
 func rewriteValueARM_OpARMLessEqual_0(v *Value) bool {
 	// match: (LessEqual (FlagEQ))
-	// cond:
 	// result: (MOVWconst [1])
 	for {
 		v_0 := v.Args[0]
@@ -6473,7 +5984,6 @@ func rewriteValueARM_OpARMLessEqual_0(v *Value) bool {
 		return true
 	}
 	// match: (LessEqual (FlagLT_ULT))
-	// cond:
 	// result: (MOVWconst [1])
 	for {
 		v_0 := v.Args[0]
@@ -6485,7 +5995,6 @@ func rewriteValueARM_OpARMLessEqual_0(v *Value) bool {
 		return true
 	}
 	// match: (LessEqual (FlagLT_UGT))
-	// cond:
 	// result: (MOVWconst [1])
 	for {
 		v_0 := v.Args[0]
@@ -6497,7 +6006,6 @@ func rewriteValueARM_OpARMLessEqual_0(v *Value) bool {
 		return true
 	}
 	// match: (LessEqual (FlagGT_ULT))
-	// cond:
 	// result: (MOVWconst [0])
 	for {
 		v_0 := v.Args[0]
@@ -6509,7 +6017,6 @@ func rewriteValueARM_OpARMLessEqual_0(v *Value) bool {
 		return true
 	}
 	// match: (LessEqual (FlagGT_UGT))
-	// cond:
 	// result: (MOVWconst [0])
 	for {
 		v_0 := v.Args[0]
@@ -6521,7 +6028,6 @@ func rewriteValueARM_OpARMLessEqual_0(v *Value) bool {
 		return true
 	}
 	// match: (LessEqual (InvertFlags x))
-	// cond:
 	// result: (GreaterEqual x)
 	for {
 		v_0 := v.Args[0]
@@ -6537,7 +6043,6 @@ func rewriteValueARM_OpARMLessEqual_0(v *Value) bool {
 }
 func rewriteValueARM_OpARMLessEqualU_0(v *Value) bool {
 	// match: (LessEqualU (FlagEQ))
-	// cond:
 	// result: (MOVWconst [1])
 	for {
 		v_0 := v.Args[0]
@@ -6549,7 +6054,6 @@ func rewriteValueARM_OpARMLessEqualU_0(v *Value) bool {
 		return true
 	}
 	// match: (LessEqualU (FlagLT_ULT))
-	// cond:
 	// result: (MOVWconst [1])
 	for {
 		v_0 := v.Args[0]
@@ -6561,7 +6065,6 @@ func rewriteValueARM_OpARMLessEqualU_0(v *Value) bool {
 		return true
 	}
 	// match: (LessEqualU (FlagLT_UGT))
-	// cond:
 	// result: (MOVWconst [0])
 	for {
 		v_0 := v.Args[0]
@@ -6573,7 +6076,6 @@ func rewriteValueARM_OpARMLessEqualU_0(v *Value) bool {
 		return true
 	}
 	// match: (LessEqualU (FlagGT_ULT))
-	// cond:
 	// result: (MOVWconst [1])
 	for {
 		v_0 := v.Args[0]
@@ -6585,7 +6087,6 @@ func rewriteValueARM_OpARMLessEqualU_0(v *Value) bool {
 		return true
 	}
 	// match: (LessEqualU (FlagGT_UGT))
-	// cond:
 	// result: (MOVWconst [0])
 	for {
 		v_0 := v.Args[0]
@@ -6597,7 +6098,6 @@ func rewriteValueARM_OpARMLessEqualU_0(v *Value) bool {
 		return true
 	}
 	// match: (LessEqualU (InvertFlags x))
-	// cond:
 	// result: (GreaterEqualU x)
 	for {
 		v_0 := v.Args[0]
@@ -6613,7 +6113,6 @@ func rewriteValueARM_OpARMLessEqualU_0(v *Value) bool {
 }
 func rewriteValueARM_OpARMLessThan_0(v *Value) bool {
 	// match: (LessThan (FlagEQ))
-	// cond:
 	// result: (MOVWconst [0])
 	for {
 		v_0 := v.Args[0]
@@ -6625,7 +6124,6 @@ func rewriteValueARM_OpARMLessThan_0(v *Value) bool {
 		return true
 	}
 	// match: (LessThan (FlagLT_ULT))
-	// cond:
 	// result: (MOVWconst [1])
 	for {
 		v_0 := v.Args[0]
@@ -6637,7 +6135,6 @@ func rewriteValueARM_OpARMLessThan_0(v *Value) bool {
 		return true
 	}
 	// match: (LessThan (FlagLT_UGT))
-	// cond:
 	// result: (MOVWconst [1])
 	for {
 		v_0 := v.Args[0]
@@ -6649,7 +6146,6 @@ func rewriteValueARM_OpARMLessThan_0(v *Value) bool {
 		return true
 	}
 	// match: (LessThan (FlagGT_ULT))
-	// cond:
 	// result: (MOVWconst [0])
 	for {
 		v_0 := v.Args[0]
@@ -6661,7 +6157,6 @@ func rewriteValueARM_OpARMLessThan_0(v *Value) bool {
 		return true
 	}
 	// match: (LessThan (FlagGT_UGT))
-	// cond:
 	// result: (MOVWconst [0])
 	for {
 		v_0 := v.Args[0]
@@ -6673,7 +6168,6 @@ func rewriteValueARM_OpARMLessThan_0(v *Value) bool {
 		return true
 	}
 	// match: (LessThan (InvertFlags x))
-	// cond:
 	// result: (GreaterThan x)
 	for {
 		v_0 := v.Args[0]
@@ -6689,7 +6183,6 @@ func rewriteValueARM_OpARMLessThan_0(v *Value) bool {
 }
 func rewriteValueARM_OpARMLessThanU_0(v *Value) bool {
 	// match: (LessThanU (FlagEQ))
-	// cond:
 	// result: (MOVWconst [0])
 	for {
 		v_0 := v.Args[0]
@@ -6701,7 +6194,6 @@ func rewriteValueARM_OpARMLessThanU_0(v *Value) bool {
 		return true
 	}
 	// match: (LessThanU (FlagLT_ULT))
-	// cond:
 	// result: (MOVWconst [1])
 	for {
 		v_0 := v.Args[0]
@@ -6713,7 +6205,6 @@ func rewriteValueARM_OpARMLessThanU_0(v *Value) bool {
 		return true
 	}
 	// match: (LessThanU (FlagLT_UGT))
-	// cond:
 	// result: (MOVWconst [0])
 	for {
 		v_0 := v.Args[0]
@@ -6725,7 +6216,6 @@ func rewriteValueARM_OpARMLessThanU_0(v *Value) bool {
 		return true
 	}
 	// match: (LessThanU (FlagGT_ULT))
-	// cond:
 	// result: (MOVWconst [1])
 	for {
 		v_0 := v.Args[0]
@@ -6737,7 +6227,6 @@ func rewriteValueARM_OpARMLessThanU_0(v *Value) bool {
 		return true
 	}
 	// match: (LessThanU (FlagGT_UGT))
-	// cond:
 	// result: (MOVWconst [0])
 	for {
 		v_0 := v.Args[0]
@@ -6749,7 +6238,6 @@ func rewriteValueARM_OpARMLessThanU_0(v *Value) bool {
 		return true
 	}
 	// match: (LessThanU (InvertFlags x))
-	// cond:
 	// result: (GreaterThanU x)
 	for {
 		v_0 := v.Args[0]
@@ -6764,24 +6252,18 @@ func rewriteValueARM_OpARMLessThanU_0(v *Value) bool {
 	return false
 }
 func rewriteValueARM_OpARMMOVBUload_0(v *Value) bool {
-	b := v.Block
-	_ = b
-	config := b.Func.Config
-	_ = config
 	// match: (MOVBUload [off1] {sym} (ADDconst [off2] ptr) mem)
-	// cond:
 	// result: (MOVBUload [off1+off2] {sym} ptr mem)
 	for {
 		off1 := v.AuxInt
 		sym := v.Aux
-		_ = v.Args[1]
+		mem := v.Args[1]
 		v_0 := v.Args[0]
 		if v_0.Op != OpARMADDconst {
 			break
 		}
 		off2 := v_0.AuxInt
 		ptr := v_0.Args[0]
-		mem := v.Args[1]
 		v.reset(OpARMMOVBUload)
 		v.AuxInt = off1 + off2
 		v.Aux = sym
@@ -6790,19 +6272,17 @@ func rewriteValueARM_OpARMMOVBUload_0(v *Value) bool {
 		return true
 	}
 	// match: (MOVBUload [off1] {sym} (SUBconst [off2] ptr) mem)
-	// cond:
 	// result: (MOVBUload [off1-off2] {sym} ptr mem)
 	for {
 		off1 := v.AuxInt
 		sym := v.Aux
-		_ = v.Args[1]
+		mem := v.Args[1]
 		v_0 := v.Args[0]
 		if v_0.Op != OpARMSUBconst {
 			break
 		}
 		off2 := v_0.AuxInt
 		ptr := v_0.Args[0]
-		mem := v.Args[1]
 		v.reset(OpARMMOVBUload)
 		v.AuxInt = off1 - off2
 		v.Aux = sym
@@ -6816,7 +6296,7 @@ func rewriteValueARM_OpARMMOVBUload_0(v *Value) bool {
 	for {
 		off1 := v.AuxInt
 		sym1 := v.Aux
-		_ = v.Args[1]
+		mem := v.Args[1]
 		v_0 := v.Args[0]
 		if v_0.Op != OpARMMOVWaddr {
 			break
@@ -6824,7 +6304,6 @@ func rewriteValueARM_OpARMMOVBUload_0(v *Value) bool {
 		off2 := v_0.AuxInt
 		sym2 := v_0.Aux
 		ptr := v_0.Args[0]
-		mem := v.Args[1]
 		if !(canMergeSym(sym1, sym2)) {
 			break
 		}
@@ -6860,23 +6339,21 @@ func rewriteValueARM_OpARMMOVBUload_0(v *Value) bool {
 		return true
 	}
 	// match: (MOVBUload [0] {sym} (ADD ptr idx) mem)
-	// cond: sym == nil && !config.nacl
+	// cond: sym == nil
 	// result: (MOVBUloadidx ptr idx mem)
 	for {
 		if v.AuxInt != 0 {
 			break
 		}
 		sym := v.Aux
-		_ = v.Args[1]
+		mem := v.Args[1]
 		v_0 := v.Args[0]
 		if v_0.Op != OpARMADD {
 			break
 		}
-		_ = v_0.Args[1]
-		ptr := v_0.Args[0]
 		idx := v_0.Args[1]
-		mem := v.Args[1]
-		if !(sym == nil && !config.nacl) {
+		ptr := v_0.Args[0]
+		if !(sym == nil) {
 			break
 		}
 		v.reset(OpARMMOVBUloadidx)
@@ -6893,10 +6370,7 @@ func rewriteValueARM_OpARMMOVBUload_0(v *Value) bool {
 		sym := v.Aux
 		_ = v.Args[1]
 		v_0 := v.Args[0]
-		if v_0.Op != OpSB {
-			break
-		}
-		if !(symIsRO(sym)) {
+		if v_0.Op != OpSB || !(symIsRO(sym)) {
 			break
 		}
 		v.reset(OpARMMOVWconst)
@@ -6931,17 +6405,15 @@ func rewriteValueARM_OpARMMOVBUloadidx_0(v *Value) bool {
 		return true
 	}
 	// match: (MOVBUloadidx ptr (MOVWconst [c]) mem)
-	// cond:
 	// result: (MOVBUload [c] ptr mem)
 	for {
-		_ = v.Args[2]
+		mem := v.Args[2]
 		ptr := v.Args[0]
 		v_1 := v.Args[1]
 		if v_1.Op != OpARMMOVWconst {
 			break
 		}
 		c := v_1.AuxInt
-		mem := v.Args[2]
 		v.reset(OpARMMOVBUload)
 		v.AuxInt = c
 		v.AddArg(ptr)
@@ -6949,17 +6421,15 @@ func rewriteValueARM_OpARMMOVBUloadidx_0(v *Value) bool {
 		return true
 	}
 	// match: (MOVBUloadidx (MOVWconst [c]) ptr mem)
-	// cond:
 	// result: (MOVBUload [c] ptr mem)
 	for {
-		_ = v.Args[2]
+		mem := v.Args[2]
 		v_0 := v.Args[0]
 		if v_0.Op != OpARMMOVWconst {
 			break
 		}
 		c := v_0.AuxInt
 		ptr := v.Args[1]
-		mem := v.Args[2]
 		v.reset(OpARMMOVBUload)
 		v.AuxInt = c
 		v.AddArg(ptr)
@@ -6970,7 +6440,6 @@ func rewriteValueARM_OpARMMOVBUloadidx_0(v *Value) bool {
 }
 func rewriteValueARM_OpARMMOVBUreg_0(v *Value) bool {
 	// match: (MOVBUreg x:(MOVBUload _ _))
-	// cond:
 	// result: (MOVWreg x)
 	for {
 		x := v.Args[0]
@@ -6983,7 +6452,6 @@ func rewriteValueARM_OpARMMOVBUreg_0(v *Value) bool {
 		return true
 	}
 	// match: (MOVBUreg (ANDconst [c] x))
-	// cond:
 	// result: (ANDconst [c&0xff] x)
 	for {
 		v_0 := v.Args[0]
@@ -6998,7 +6466,6 @@ func rewriteValueARM_OpARMMOVBUreg_0(v *Value) bool {
 		return true
 	}
 	// match: (MOVBUreg x:(MOVBUreg _))
-	// cond:
 	// result: (MOVWreg x)
 	for {
 		x := v.Args[0]
@@ -7010,7 +6477,6 @@ func rewriteValueARM_OpARMMOVBUreg_0(v *Value) bool {
 		return true
 	}
 	// match: (MOVBUreg (MOVWconst [c]))
-	// cond:
 	// result: (MOVWconst [int64(uint8(c))])
 	for {
 		v_0 := v.Args[0]
@@ -7025,24 +6491,18 @@ func rewriteValueARM_OpARMMOVBUreg_0(v *Value) bool {
 	return false
 }
 func rewriteValueARM_OpARMMOVBload_0(v *Value) bool {
-	b := v.Block
-	_ = b
-	config := b.Func.Config
-	_ = config
 	// match: (MOVBload [off1] {sym} (ADDconst [off2] ptr) mem)
-	// cond:
 	// result: (MOVBload [off1+off2] {sym} ptr mem)
 	for {
 		off1 := v.AuxInt
 		sym := v.Aux
-		_ = v.Args[1]
+		mem := v.Args[1]
 		v_0 := v.Args[0]
 		if v_0.Op != OpARMADDconst {
 			break
 		}
 		off2 := v_0.AuxInt
 		ptr := v_0.Args[0]
-		mem := v.Args[1]
 		v.reset(OpARMMOVBload)
 		v.AuxInt = off1 + off2
 		v.Aux = sym
@@ -7051,19 +6511,17 @@ func rewriteValueARM_OpARMMOVBload_0(v *Value) bool {
 		return true
 	}
 	// match: (MOVBload [off1] {sym} (SUBconst [off2] ptr) mem)
-	// cond:
 	// result: (MOVBload [off1-off2] {sym} ptr mem)
 	for {
 		off1 := v.AuxInt
 		sym := v.Aux
-		_ = v.Args[1]
+		mem := v.Args[1]
 		v_0 := v.Args[0]
 		if v_0.Op != OpARMSUBconst {
 			break
 		}
 		off2 := v_0.AuxInt
 		ptr := v_0.Args[0]
-		mem := v.Args[1]
 		v.reset(OpARMMOVBload)
 		v.AuxInt = off1 - off2
 		v.Aux = sym
@@ -7077,7 +6535,7 @@ func rewriteValueARM_OpARMMOVBload_0(v *Value) bool {
 	for {
 		off1 := v.AuxInt
 		sym1 := v.Aux
-		_ = v.Args[1]
+		mem := v.Args[1]
 		v_0 := v.Args[0]
 		if v_0.Op != OpARMMOVWaddr {
 			break
@@ -7085,7 +6543,6 @@ func rewriteValueARM_OpARMMOVBload_0(v *Value) bool {
 		off2 := v_0.AuxInt
 		sym2 := v_0.Aux
 		ptr := v_0.Args[0]
-		mem := v.Args[1]
 		if !(canMergeSym(sym1, sym2)) {
 			break
 		}
@@ -7121,23 +6578,21 @@ func rewriteValueARM_OpARMMOVBload_0(v *Value) bool {
 		return true
 	}
 	// match: (MOVBload [0] {sym} (ADD ptr idx) mem)
-	// cond: sym == nil && !config.nacl
+	// cond: sym == nil
 	// result: (MOVBloadidx ptr idx mem)
 	for {
 		if v.AuxInt != 0 {
 			break
 		}
 		sym := v.Aux
-		_ = v.Args[1]
+		mem := v.Args[1]
 		v_0 := v.Args[0]
 		if v_0.Op != OpARMADD {
 			break
 		}
-		_ = v_0.Args[1]
-		ptr := v_0.Args[0]
 		idx := v_0.Args[1]
-		mem := v.Args[1]
-		if !(sym == nil && !config.nacl) {
+		ptr := v_0.Args[0]
+		if !(sym == nil) {
 			break
 		}
 		v.reset(OpARMMOVBloadidx)
@@ -7174,17 +6629,15 @@ func rewriteValueARM_OpARMMOVBloadidx_0(v *Value) bool {
 		return true
 	}
 	// match: (MOVBloadidx ptr (MOVWconst [c]) mem)
-	// cond:
 	// result: (MOVBload [c] ptr mem)
 	for {
-		_ = v.Args[2]
+		mem := v.Args[2]
 		ptr := v.Args[0]
 		v_1 := v.Args[1]
 		if v_1.Op != OpARMMOVWconst {
 			break
 		}
 		c := v_1.AuxInt
-		mem := v.Args[2]
 		v.reset(OpARMMOVBload)
 		v.AuxInt = c
 		v.AddArg(ptr)
@@ -7192,17 +6645,15 @@ func rewriteValueARM_OpARMMOVBloadidx_0(v *Value) bool {
 		return true
 	}
 	// match: (MOVBloadidx (MOVWconst [c]) ptr mem)
-	// cond:
 	// result: (MOVBload [c] ptr mem)
 	for {
-		_ = v.Args[2]
+		mem := v.Args[2]
 		v_0 := v.Args[0]
 		if v_0.Op != OpARMMOVWconst {
 			break
 		}
 		c := v_0.AuxInt
 		ptr := v.Args[1]
-		mem := v.Args[2]
 		v.reset(OpARMMOVBload)
 		v.AuxInt = c
 		v.AddArg(ptr)
@@ -7213,7 +6664,6 @@ func rewriteValueARM_OpARMMOVBloadidx_0(v *Value) bool {
 }
 func rewriteValueARM_OpARMMOVBreg_0(v *Value) bool {
 	// match: (MOVBreg x:(MOVBload _ _))
-	// cond:
 	// result: (MOVWreg x)
 	for {
 		x := v.Args[0]
@@ -7244,7 +6694,6 @@ func rewriteValueARM_OpARMMOVBreg_0(v *Value) bool {
 		return true
 	}
 	// match: (MOVBreg x:(MOVBreg _))
-	// cond:
 	// result: (MOVWreg x)
 	for {
 		x := v.Args[0]
@@ -7256,7 +6705,6 @@ func rewriteValueARM_OpARMMOVBreg_0(v *Value) bool {
 		return true
 	}
 	// match: (MOVBreg (MOVWconst [c]))
-	// cond:
 	// result: (MOVWconst [int64(int8(c))])
 	for {
 		v_0 := v.Args[0]
@@ -7271,17 +6719,12 @@ func rewriteValueARM_OpARMMOVBreg_0(v *Value) bool {
 	return false
 }
 func rewriteValueARM_OpARMMOVBstore_0(v *Value) bool {
-	b := v.Block
-	_ = b
-	config := b.Func.Config
-	_ = config
 	// match: (MOVBstore [off1] {sym} (ADDconst [off2] ptr) val mem)
-	// cond:
 	// result: (MOVBstore [off1+off2] {sym} ptr val mem)
 	for {
 		off1 := v.AuxInt
 		sym := v.Aux
-		_ = v.Args[2]
+		mem := v.Args[2]
 		v_0 := v.Args[0]
 		if v_0.Op != OpARMADDconst {
 			break
@@ -7289,7 +6732,6 @@ func rewriteValueARM_OpARMMOVBstore_0(v *Value) bool {
 		off2 := v_0.AuxInt
 		ptr := v_0.Args[0]
 		val := v.Args[1]
-		mem := v.Args[2]
 		v.reset(OpARMMOVBstore)
 		v.AuxInt = off1 + off2
 		v.Aux = sym
@@ -7299,12 +6741,11 @@ func rewriteValueARM_OpARMMOVBstore_0(v *Value) bool {
 		return true
 	}
 	// match: (MOVBstore [off1] {sym} (SUBconst [off2] ptr) val mem)
-	// cond:
 	// result: (MOVBstore [off1-off2] {sym} ptr val mem)
 	for {
 		off1 := v.AuxInt
 		sym := v.Aux
-		_ = v.Args[2]
+		mem := v.Args[2]
 		v_0 := v.Args[0]
 		if v_0.Op != OpARMSUBconst {
 			break
@@ -7312,7 +6753,6 @@ func rewriteValueARM_OpARMMOVBstore_0(v *Value) bool {
 		off2 := v_0.AuxInt
 		ptr := v_0.Args[0]
 		val := v.Args[1]
-		mem := v.Args[2]
 		v.reset(OpARMMOVBstore)
 		v.AuxInt = off1 - off2
 		v.Aux = sym
@@ -7327,7 +6767,7 @@ func rewriteValueARM_OpARMMOVBstore_0(v *Value) bool {
 	for {
 		off1 := v.AuxInt
 		sym1 := v.Aux
-		_ = v.Args[2]
+		mem := v.Args[2]
 		v_0 := v.Args[0]
 		if v_0.Op != OpARMMOVWaddr {
 			break
@@ -7336,7 +6776,6 @@ func rewriteValueARM_OpARMMOVBstore_0(v *Value) bool {
 		sym2 := v_0.Aux
 		ptr := v_0.Args[0]
 		val := v.Args[1]
-		mem := v.Args[2]
 		if !(canMergeSym(sym1, sym2)) {
 			break
 		}
@@ -7349,19 +6788,17 @@ func rewriteValueARM_OpARMMOVBstore_0(v *Value) bool {
 		return true
 	}
 	// match: (MOVBstore [off] {sym} ptr (MOVBreg x) mem)
-	// cond:
 	// result: (MOVBstore [off] {sym} ptr x mem)
 	for {
 		off := v.AuxInt
 		sym := v.Aux
-		_ = v.Args[2]
+		mem := v.Args[2]
 		ptr := v.Args[0]
 		v_1 := v.Args[1]
 		if v_1.Op != OpARMMOVBreg {
 			break
 		}
 		x := v_1.Args[0]
-		mem := v.Args[2]
 		v.reset(OpARMMOVBstore)
 		v.AuxInt = off
 		v.Aux = sym
@@ -7371,19 +6808,17 @@ func rewriteValueARM_OpARMMOVBstore_0(v *Value) bool {
 		return true
 	}
 	// match: (MOVBstore [off] {sym} ptr (MOVBUreg x) mem)
-	// cond:
 	// result: (MOVBstore [off] {sym} ptr x mem)
 	for {
 		off := v.AuxInt
 		sym := v.Aux
-		_ = v.Args[2]
+		mem := v.Args[2]
 		ptr := v.Args[0]
 		v_1 := v.Args[1]
 		if v_1.Op != OpARMMOVBUreg {
 			break
 		}
 		x := v_1.Args[0]
-		mem := v.Args[2]
 		v.reset(OpARMMOVBstore)
 		v.AuxInt = off
 		v.Aux = sym
@@ -7393,19 +6828,17 @@ func rewriteValueARM_OpARMMOVBstore_0(v *Value) bool {
 		return true
 	}
 	// match: (MOVBstore [off] {sym} ptr (MOVHreg x) mem)
-	// cond:
 	// result: (MOVBstore [off] {sym} ptr x mem)
 	for {
 		off := v.AuxInt
 		sym := v.Aux
-		_ = v.Args[2]
+		mem := v.Args[2]
 		ptr := v.Args[0]
 		v_1 := v.Args[1]
 		if v_1.Op != OpARMMOVHreg {
 			break
 		}
 		x := v_1.Args[0]
-		mem := v.Args[2]
 		v.reset(OpARMMOVBstore)
 		v.AuxInt = off
 		v.Aux = sym
@@ -7415,19 +6848,17 @@ func rewriteValueARM_OpARMMOVBstore_0(v *Value) bool {
 		return true
 	}
 	// match: (MOVBstore [off] {sym} ptr (MOVHUreg x) mem)
-	// cond:
 	// result: (MOVBstore [off] {sym} ptr x mem)
 	for {
 		off := v.AuxInt
 		sym := v.Aux
-		_ = v.Args[2]
+		mem := v.Args[2]
 		ptr := v.Args[0]
 		v_1 := v.Args[1]
 		if v_1.Op != OpARMMOVHUreg {
 			break
 		}
 		x := v_1.Args[0]
-		mem := v.Args[2]
 		v.reset(OpARMMOVBstore)
 		v.AuxInt = off
 		v.Aux = sym
@@ -7437,24 +6868,22 @@ func rewriteValueARM_OpARMMOVBstore_0(v *Value) bool {
 		return true
 	}
 	// match: (MOVBstore [0] {sym} (ADD ptr idx) val mem)
-	// cond: sym == nil && !config.nacl
+	// cond: sym == nil
 	// result: (MOVBstoreidx ptr idx val mem)
 	for {
 		if v.AuxInt != 0 {
 			break
 		}
 		sym := v.Aux
-		_ = v.Args[2]
+		mem := v.Args[2]
 		v_0 := v.Args[0]
 		if v_0.Op != OpARMADD {
 			break
 		}
-		_ = v_0.Args[1]
-		ptr := v_0.Args[0]
 		idx := v_0.Args[1]
+		ptr := v_0.Args[0]
 		val := v.Args[1]
-		mem := v.Args[2]
-		if !(sym == nil && !config.nacl) {
+		if !(sym == nil) {
 			break
 		}
 		v.reset(OpARMMOVBstoreidx)
@@ -7468,10 +6897,9 @@ func rewriteValueARM_OpARMMOVBstore_0(v *Value) bool {
 }
 func rewriteValueARM_OpARMMOVBstoreidx_0(v *Value) bool {
 	// match: (MOVBstoreidx ptr (MOVWconst [c]) val mem)
-	// cond:
 	// result: (MOVBstore [c] ptr val mem)
 	for {
-		_ = v.Args[3]
+		mem := v.Args[3]
 		ptr := v.Args[0]
 		v_1 := v.Args[1]
 		if v_1.Op != OpARMMOVWconst {
@@ -7479,7 +6907,6 @@ func rewriteValueARM_OpARMMOVBstoreidx_0(v *Value) bool {
 		}
 		c := v_1.AuxInt
 		val := v.Args[2]
-		mem := v.Args[3]
 		v.reset(OpARMMOVBstore)
 		v.AuxInt = c
 		v.AddArg(ptr)
@@ -7488,10 +6915,9 @@ func rewriteValueARM_OpARMMOVBstoreidx_0(v *Value) bool {
 		return true
 	}
 	// match: (MOVBstoreidx (MOVWconst [c]) ptr val mem)
-	// cond:
 	// result: (MOVBstore [c] ptr val mem)
 	for {
-		_ = v.Args[3]
+		mem := v.Args[3]
 		v_0 := v.Args[0]
 		if v_0.Op != OpARMMOVWconst {
 			break
@@ -7499,7 +6925,6 @@ func rewriteValueARM_OpARMMOVBstoreidx_0(v *Value) bool {
 		c := v_0.AuxInt
 		ptr := v.Args[1]
 		val := v.Args[2]
-		mem := v.Args[3]
 		v.reset(OpARMMOVBstore)
 		v.AuxInt = c
 		v.AddArg(ptr)
@@ -7511,19 +6936,17 @@ func rewriteValueARM_OpARMMOVBstoreidx_0(v *Value) bool {
 }
 func rewriteValueARM_OpARMMOVDload_0(v *Value) bool {
 	// match: (MOVDload [off1] {sym} (ADDconst [off2] ptr) mem)
-	// cond:
 	// result: (MOVDload [off1+off2] {sym} ptr mem)
 	for {
 		off1 := v.AuxInt
 		sym := v.Aux
-		_ = v.Args[1]
+		mem := v.Args[1]
 		v_0 := v.Args[0]
 		if v_0.Op != OpARMADDconst {
 			break
 		}
 		off2 := v_0.AuxInt
 		ptr := v_0.Args[0]
-		mem := v.Args[1]
 		v.reset(OpARMMOVDload)
 		v.AuxInt = off1 + off2
 		v.Aux = sym
@@ -7532,19 +6955,17 @@ func rewriteValueARM_OpARMMOVDload_0(v *Value) bool {
 		return true
 	}
 	// match: (MOVDload [off1] {sym} (SUBconst [off2] ptr) mem)
-	// cond:
 	// result: (MOVDload [off1-off2] {sym} ptr mem)
 	for {
 		off1 := v.AuxInt
 		sym := v.Aux
-		_ = v.Args[1]
+		mem := v.Args[1]
 		v_0 := v.Args[0]
 		if v_0.Op != OpARMSUBconst {
 			break
 		}
 		off2 := v_0.AuxInt
 		ptr := v_0.Args[0]
-		mem := v.Args[1]
 		v.reset(OpARMMOVDload)
 		v.AuxInt = off1 - off2
 		v.Aux = sym
@@ -7558,7 +6979,7 @@ func rewriteValueARM_OpARMMOVDload_0(v *Value) bool {
 	for {
 		off1 := v.AuxInt
 		sym1 := v.Aux
-		_ = v.Args[1]
+		mem := v.Args[1]
 		v_0 := v.Args[0]
 		if v_0.Op != OpARMMOVWaddr {
 			break
@@ -7566,7 +6987,6 @@ func rewriteValueARM_OpARMMOVDload_0(v *Value) bool {
 		off2 := v_0.AuxInt
 		sym2 := v_0.Aux
 		ptr := v_0.Args[0]
-		mem := v.Args[1]
 		if !(canMergeSym(sym1, sym2)) {
 			break
 		}
@@ -7606,12 +7026,11 @@ func rewriteValueARM_OpARMMOVDload_0(v *Value) bool {
 }
 func rewriteValueARM_OpARMMOVDstore_0(v *Value) bool {
 	// match: (MOVDstore [off1] {sym} (ADDconst [off2] ptr) val mem)
-	// cond:
 	// result: (MOVDstore [off1+off2] {sym} ptr val mem)
 	for {
 		off1 := v.AuxInt
 		sym := v.Aux
-		_ = v.Args[2]
+		mem := v.Args[2]
 		v_0 := v.Args[0]
 		if v_0.Op != OpARMADDconst {
 			break
@@ -7619,7 +7038,6 @@ func rewriteValueARM_OpARMMOVDstore_0(v *Value) bool {
 		off2 := v_0.AuxInt
 		ptr := v_0.Args[0]
 		val := v.Args[1]
-		mem := v.Args[2]
 		v.reset(OpARMMOVDstore)
 		v.AuxInt = off1 + off2
 		v.Aux = sym
@@ -7629,12 +7047,11 @@ func rewriteValueARM_OpARMMOVDstore_0(v *Value) bool {
 		return true
 	}
 	// match: (MOVDstore [off1] {sym} (SUBconst [off2] ptr) val mem)
-	// cond:
 	// result: (MOVDstore [off1-off2] {sym} ptr val mem)
 	for {
 		off1 := v.AuxInt
 		sym := v.Aux
-		_ = v.Args[2]
+		mem := v.Args[2]
 		v_0 := v.Args[0]
 		if v_0.Op != OpARMSUBconst {
 			break
@@ -7642,7 +7059,6 @@ func rewriteValueARM_OpARMMOVDstore_0(v *Value) bool {
 		off2 := v_0.AuxInt
 		ptr := v_0.Args[0]
 		val := v.Args[1]
-		mem := v.Args[2]
 		v.reset(OpARMMOVDstore)
 		v.AuxInt = off1 - off2
 		v.Aux = sym
@@ -7657,7 +7073,7 @@ func rewriteValueARM_OpARMMOVDstore_0(v *Value) bool {
 	for {
 		off1 := v.AuxInt
 		sym1 := v.Aux
-		_ = v.Args[2]
+		mem := v.Args[2]
 		v_0 := v.Args[0]
 		if v_0.Op != OpARMMOVWaddr {
 			break
@@ -7666,7 +7082,6 @@ func rewriteValueARM_OpARMMOVDstore_0(v *Value) bool {
 		sym2 := v_0.Aux
 		ptr := v_0.Args[0]
 		val := v.Args[1]
-		mem := v.Args[2]
 		if !(canMergeSym(sym1, sym2)) {
 			break
 		}
@@ -7682,19 +7097,17 @@ func rewriteValueARM_OpARMMOVDstore_0(v *Value) bool {
 }
 func rewriteValueARM_OpARMMOVFload_0(v *Value) bool {
 	// match: (MOVFload [off1] {sym} (ADDconst [off2] ptr) mem)
-	// cond:
 	// result: (MOVFload [off1+off2] {sym} ptr mem)
 	for {
 		off1 := v.AuxInt
 		sym := v.Aux
-		_ = v.Args[1]
+		mem := v.Args[1]
 		v_0 := v.Args[0]
 		if v_0.Op != OpARMADDconst {
 			break
 		}
 		off2 := v_0.AuxInt
 		ptr := v_0.Args[0]
-		mem := v.Args[1]
 		v.reset(OpARMMOVFload)
 		v.AuxInt = off1 + off2
 		v.Aux = sym
@@ -7703,19 +7116,17 @@ func rewriteValueARM_OpARMMOVFload_0(v *Value) bool {
 		return true
 	}
 	// match: (MOVFload [off1] {sym} (SUBconst [off2] ptr) mem)
-	// cond:
 	// result: (MOVFload [off1-off2] {sym} ptr mem)
 	for {
 		off1 := v.AuxInt
 		sym := v.Aux
-		_ = v.Args[1]
+		mem := v.Args[1]
 		v_0 := v.Args[0]
 		if v_0.Op != OpARMSUBconst {
 			break
 		}
 		off2 := v_0.AuxInt
 		ptr := v_0.Args[0]
-		mem := v.Args[1]
 		v.reset(OpARMMOVFload)
 		v.AuxInt = off1 - off2
 		v.Aux = sym
@@ -7729,7 +7140,7 @@ func rewriteValueARM_OpARMMOVFload_0(v *Value) bool {
 	for {
 		off1 := v.AuxInt
 		sym1 := v.Aux
-		_ = v.Args[1]
+		mem := v.Args[1]
 		v_0 := v.Args[0]
 		if v_0.Op != OpARMMOVWaddr {
 			break
@@ -7737,7 +7148,6 @@ func rewriteValueARM_OpARMMOVFload_0(v *Value) bool {
 		off2 := v_0.AuxInt
 		sym2 := v_0.Aux
 		ptr := v_0.Args[0]
-		mem := v.Args[1]
 		if !(canMergeSym(sym1, sym2)) {
 			break
 		}
@@ -7777,12 +7187,11 @@ func rewriteValueARM_OpARMMOVFload_0(v *Value) bool {
 }
 func rewriteValueARM_OpARMMOVFstore_0(v *Value) bool {
 	// match: (MOVFstore [off1] {sym} (ADDconst [off2] ptr) val mem)
-	// cond:
 	// result: (MOVFstore [off1+off2] {sym} ptr val mem)
 	for {
 		off1 := v.AuxInt
 		sym := v.Aux
-		_ = v.Args[2]
+		mem := v.Args[2]
 		v_0 := v.Args[0]
 		if v_0.Op != OpARMADDconst {
 			break
@@ -7790,7 +7199,6 @@ func rewriteValueARM_OpARMMOVFstore_0(v *Value) bool {
 		off2 := v_0.AuxInt
 		ptr := v_0.Args[0]
 		val := v.Args[1]
-		mem := v.Args[2]
 		v.reset(OpARMMOVFstore)
 		v.AuxInt = off1 + off2
 		v.Aux = sym
@@ -7800,12 +7208,11 @@ func rewriteValueARM_OpARMMOVFstore_0(v *Value) bool {
 		return true
 	}
 	// match: (MOVFstore [off1] {sym} (SUBconst [off2] ptr) val mem)
-	// cond:
 	// result: (MOVFstore [off1-off2] {sym} ptr val mem)
 	for {
 		off1 := v.AuxInt
 		sym := v.Aux
-		_ = v.Args[2]
+		mem := v.Args[2]
 		v_0 := v.Args[0]
 		if v_0.Op != OpARMSUBconst {
 			break
@@ -7813,7 +7220,6 @@ func rewriteValueARM_OpARMMOVFstore_0(v *Value) bool {
 		off2 := v_0.AuxInt
 		ptr := v_0.Args[0]
 		val := v.Args[1]
-		mem := v.Args[2]
 		v.reset(OpARMMOVFstore)
 		v.AuxInt = off1 - off2
 		v.Aux = sym
@@ -7828,7 +7234,7 @@ func rewriteValueARM_OpARMMOVFstore_0(v *Value) bool {
 	for {
 		off1 := v.AuxInt
 		sym1 := v.Aux
-		_ = v.Args[2]
+		mem := v.Args[2]
 		v_0 := v.Args[0]
 		if v_0.Op != OpARMMOVWaddr {
 			break
@@ -7837,7 +7243,6 @@ func rewriteValueARM_OpARMMOVFstore_0(v *Value) bool {
 		sym2 := v_0.Aux
 		ptr := v_0.Args[0]
 		val := v.Args[1]
-		mem := v.Args[2]
 		if !(canMergeSym(sym1, sym2)) {
 			break
 		}
@@ -7853,23 +7258,19 @@ func rewriteValueARM_OpARMMOVFstore_0(v *Value) bool {
 }
 func rewriteValueARM_OpARMMOVHUload_0(v *Value) bool {
 	b := v.Block
-	_ = b
 	config := b.Func.Config
-	_ = config
 	// match: (MOVHUload [off1] {sym} (ADDconst [off2] ptr) mem)
-	// cond:
 	// result: (MOVHUload [off1+off2] {sym} ptr mem)
 	for {
 		off1 := v.AuxInt
 		sym := v.Aux
-		_ = v.Args[1]
+		mem := v.Args[1]
 		v_0 := v.Args[0]
 		if v_0.Op != OpARMADDconst {
 			break
 		}
 		off2 := v_0.AuxInt
 		ptr := v_0.Args[0]
-		mem := v.Args[1]
 		v.reset(OpARMMOVHUload)
 		v.AuxInt = off1 + off2
 		v.Aux = sym
@@ -7878,19 +7279,17 @@ func rewriteValueARM_OpARMMOVHUload_0(v *Value) bool {
 		return true
 	}
 	// match: (MOVHUload [off1] {sym} (SUBconst [off2] ptr) mem)
-	// cond:
 	// result: (MOVHUload [off1-off2] {sym} ptr mem)
 	for {
 		off1 := v.AuxInt
 		sym := v.Aux
-		_ = v.Args[1]
+		mem := v.Args[1]
 		v_0 := v.Args[0]
 		if v_0.Op != OpARMSUBconst {
 			break
 		}
 		off2 := v_0.AuxInt
 		ptr := v_0.Args[0]
-		mem := v.Args[1]
 		v.reset(OpARMMOVHUload)
 		v.AuxInt = off1 - off2
 		v.Aux = sym
@@ -7904,7 +7303,7 @@ func rewriteValueARM_OpARMMOVHUload_0(v *Value) bool {
 	for {
 		off1 := v.AuxInt
 		sym1 := v.Aux
-		_ = v.Args[1]
+		mem := v.Args[1]
 		v_0 := v.Args[0]
 		if v_0.Op != OpARMMOVWaddr {
 			break
@@ -7912,7 +7311,6 @@ func rewriteValueARM_OpARMMOVHUload_0(v *Value) bool {
 		off2 := v_0.AuxInt
 		sym2 := v_0.Aux
 		ptr := v_0.Args[0]
-		mem := v.Args[1]
 		if !(canMergeSym(sym1, sym2)) {
 			break
 		}
@@ -7948,23 +7346,21 @@ func rewriteValueARM_OpARMMOVHUload_0(v *Value) bool {
 		return true
 	}
 	// match: (MOVHUload [0] {sym} (ADD ptr idx) mem)
-	// cond: sym == nil && !config.nacl
+	// cond: sym == nil
 	// result: (MOVHUloadidx ptr idx mem)
 	for {
 		if v.AuxInt != 0 {
 			break
 		}
 		sym := v.Aux
-		_ = v.Args[1]
+		mem := v.Args[1]
 		v_0 := v.Args[0]
 		if v_0.Op != OpARMADD {
 			break
 		}
-		_ = v_0.Args[1]
-		ptr := v_0.Args[0]
 		idx := v_0.Args[1]
-		mem := v.Args[1]
-		if !(sym == nil && !config.nacl) {
+		ptr := v_0.Args[0]
+		if !(sym == nil) {
 			break
 		}
 		v.reset(OpARMMOVHUloadidx)
@@ -7981,10 +7377,7 @@ func rewriteValueARM_OpARMMOVHUload_0(v *Value) bool {
 		sym := v.Aux
 		_ = v.Args[1]
 		v_0 := v.Args[0]
-		if v_0.Op != OpSB {
-			break
-		}
-		if !(symIsRO(sym)) {
+		if v_0.Op != OpSB || !(symIsRO(sym)) {
 			break
 		}
 		v.reset(OpARMMOVWconst)
@@ -8019,17 +7412,15 @@ func rewriteValueARM_OpARMMOVHUloadidx_0(v *Value) bool {
 		return true
 	}
 	// match: (MOVHUloadidx ptr (MOVWconst [c]) mem)
-	// cond:
 	// result: (MOVHUload [c] ptr mem)
 	for {
-		_ = v.Args[2]
+		mem := v.Args[2]
 		ptr := v.Args[0]
 		v_1 := v.Args[1]
 		if v_1.Op != OpARMMOVWconst {
 			break
 		}
 		c := v_1.AuxInt
-		mem := v.Args[2]
 		v.reset(OpARMMOVHUload)
 		v.AuxInt = c
 		v.AddArg(ptr)
@@ -8037,17 +7428,15 @@ func rewriteValueARM_OpARMMOVHUloadidx_0(v *Value) bool {
 		return true
 	}
 	// match: (MOVHUloadidx (MOVWconst [c]) ptr mem)
-	// cond:
 	// result: (MOVHUload [c] ptr mem)
 	for {
-		_ = v.Args[2]
+		mem := v.Args[2]
 		v_0 := v.Args[0]
 		if v_0.Op != OpARMMOVWconst {
 			break
 		}
 		c := v_0.AuxInt
 		ptr := v.Args[1]
-		mem := v.Args[2]
 		v.reset(OpARMMOVHUload)
 		v.AuxInt = c
 		v.AddArg(ptr)
@@ -8058,7 +7447,6 @@ func rewriteValueARM_OpARMMOVHUloadidx_0(v *Value) bool {
 }
 func rewriteValueARM_OpARMMOVHUreg_0(v *Value) bool {
 	// match: (MOVHUreg x:(MOVBUload _ _))
-	// cond:
 	// result: (MOVWreg x)
 	for {
 		x := v.Args[0]
@@ -8071,7 +7459,6 @@ func rewriteValueARM_OpARMMOVHUreg_0(v *Value) bool {
 		return true
 	}
 	// match: (MOVHUreg x:(MOVHUload _ _))
-	// cond:
 	// result: (MOVWreg x)
 	for {
 		x := v.Args[0]
@@ -8084,7 +7471,6 @@ func rewriteValueARM_OpARMMOVHUreg_0(v *Value) bool {
 		return true
 	}
 	// match: (MOVHUreg (ANDconst [c] x))
-	// cond:
 	// result: (ANDconst [c&0xffff] x)
 	for {
 		v_0 := v.Args[0]
@@ -8099,7 +7485,6 @@ func rewriteValueARM_OpARMMOVHUreg_0(v *Value) bool {
 		return true
 	}
 	// match: (MOVHUreg x:(MOVBUreg _))
-	// cond:
 	// result: (MOVWreg x)
 	for {
 		x := v.Args[0]
@@ -8111,7 +7496,6 @@ func rewriteValueARM_OpARMMOVHUreg_0(v *Value) bool {
 		return true
 	}
 	// match: (MOVHUreg x:(MOVHUreg _))
-	// cond:
 	// result: (MOVWreg x)
 	for {
 		x := v.Args[0]
@@ -8123,7 +7507,6 @@ func rewriteValueARM_OpARMMOVHUreg_0(v *Value) bool {
 		return true
 	}
 	// match: (MOVHUreg (MOVWconst [c]))
-	// cond:
 	// result: (MOVWconst [int64(uint16(c))])
 	for {
 		v_0 := v.Args[0]
@@ -8138,24 +7521,18 @@ func rewriteValueARM_OpARMMOVHUreg_0(v *Value) bool {
 	return false
 }
 func rewriteValueARM_OpARMMOVHload_0(v *Value) bool {
-	b := v.Block
-	_ = b
-	config := b.Func.Config
-	_ = config
 	// match: (MOVHload [off1] {sym} (ADDconst [off2] ptr) mem)
-	// cond:
 	// result: (MOVHload [off1+off2] {sym} ptr mem)
 	for {
 		off1 := v.AuxInt
 		sym := v.Aux
-		_ = v.Args[1]
+		mem := v.Args[1]
 		v_0 := v.Args[0]
 		if v_0.Op != OpARMADDconst {
 			break
 		}
 		off2 := v_0.AuxInt
 		ptr := v_0.Args[0]
-		mem := v.Args[1]
 		v.reset(OpARMMOVHload)
 		v.AuxInt = off1 + off2
 		v.Aux = sym
@@ -8164,19 +7541,17 @@ func rewriteValueARM_OpARMMOVHload_0(v *Value) bool {
 		return true
 	}
 	// match: (MOVHload [off1] {sym} (SUBconst [off2] ptr) mem)
-	// cond:
 	// result: (MOVHload [off1-off2] {sym} ptr mem)
 	for {
 		off1 := v.AuxInt
 		sym := v.Aux
-		_ = v.Args[1]
+		mem := v.Args[1]
 		v_0 := v.Args[0]
 		if v_0.Op != OpARMSUBconst {
 			break
 		}
 		off2 := v_0.AuxInt
 		ptr := v_0.Args[0]
-		mem := v.Args[1]
 		v.reset(OpARMMOVHload)
 		v.AuxInt = off1 - off2
 		v.Aux = sym
@@ -8190,7 +7565,7 @@ func rewriteValueARM_OpARMMOVHload_0(v *Value) bool {
 	for {
 		off1 := v.AuxInt
 		sym1 := v.Aux
-		_ = v.Args[1]
+		mem := v.Args[1]
 		v_0 := v.Args[0]
 		if v_0.Op != OpARMMOVWaddr {
 			break
@@ -8198,7 +7573,6 @@ func rewriteValueARM_OpARMMOVHload_0(v *Value) bool {
 		off2 := v_0.AuxInt
 		sym2 := v_0.Aux
 		ptr := v_0.Args[0]
-		mem := v.Args[1]
 		if !(canMergeSym(sym1, sym2)) {
 			break
 		}
@@ -8234,23 +7608,21 @@ func rewriteValueARM_OpARMMOVHload_0(v *Value) bool {
 		return true
 	}
 	// match: (MOVHload [0] {sym} (ADD ptr idx) mem)
-	// cond: sym == nil && !config.nacl
+	// cond: sym == nil
 	// result: (MOVHloadidx ptr idx mem)
 	for {
 		if v.AuxInt != 0 {
 			break
 		}
 		sym := v.Aux
-		_ = v.Args[1]
+		mem := v.Args[1]
 		v_0 := v.Args[0]
 		if v_0.Op != OpARMADD {
 			break
 		}
-		_ = v_0.Args[1]
-		ptr := v_0.Args[0]
 		idx := v_0.Args[1]
-		mem := v.Args[1]
-		if !(sym == nil && !config.nacl) {
+		ptr := v_0.Args[0]
+		if !(sym == nil) {
 			break
 		}
 		v.reset(OpARMMOVHloadidx)
@@ -8287,17 +7659,15 @@ func rewriteValueARM_OpARMMOVHloadidx_0(v *Value) bool {
 		return true
 	}
 	// match: (MOVHloadidx ptr (MOVWconst [c]) mem)
-	// cond:
 	// result: (MOVHload [c] ptr mem)
 	for {
-		_ = v.Args[2]
+		mem := v.Args[2]
 		ptr := v.Args[0]
 		v_1 := v.Args[1]
 		if v_1.Op != OpARMMOVWconst {
 			break
 		}
 		c := v_1.AuxInt
-		mem := v.Args[2]
 		v.reset(OpARMMOVHload)
 		v.AuxInt = c
 		v.AddArg(ptr)
@@ -8305,17 +7675,15 @@ func rewriteValueARM_OpARMMOVHloadidx_0(v *Value) bool {
 		return true
 	}
 	// match: (MOVHloadidx (MOVWconst [c]) ptr mem)
-	// cond:
 	// result: (MOVHload [c] ptr mem)
 	for {
-		_ = v.Args[2]
+		mem := v.Args[2]
 		v_0 := v.Args[0]
 		if v_0.Op != OpARMMOVWconst {
 			break
 		}
 		c := v_0.AuxInt
 		ptr := v.Args[1]
-		mem := v.Args[2]
 		v.reset(OpARMMOVHload)
 		v.AuxInt = c
 		v.AddArg(ptr)
@@ -8326,7 +7694,6 @@ func rewriteValueARM_OpARMMOVHloadidx_0(v *Value) bool {
 }
 func rewriteValueARM_OpARMMOVHreg_0(v *Value) bool {
 	// match: (MOVHreg x:(MOVBload _ _))
-	// cond:
 	// result: (MOVWreg x)
 	for {
 		x := v.Args[0]
@@ -8339,7 +7706,6 @@ func rewriteValueARM_OpARMMOVHreg_0(v *Value) bool {
 		return true
 	}
 	// match: (MOVHreg x:(MOVBUload _ _))
-	// cond:
 	// result: (MOVWreg x)
 	for {
 		x := v.Args[0]
@@ -8352,7 +7718,6 @@ func rewriteValueARM_OpARMMOVHreg_0(v *Value) bool {
 		return true
 	}
 	// match: (MOVHreg x:(MOVHload _ _))
-	// cond:
 	// result: (MOVWreg x)
 	for {
 		x := v.Args[0]
@@ -8383,7 +7748,6 @@ func rewriteValueARM_OpARMMOVHreg_0(v *Value) bool {
 		return true
 	}
 	// match: (MOVHreg x:(MOVBreg _))
-	// cond:
 	// result: (MOVWreg x)
 	for {
 		x := v.Args[0]
@@ -8395,7 +7759,6 @@ func rewriteValueARM_OpARMMOVHreg_0(v *Value) bool {
 		return true
 	}
 	// match: (MOVHreg x:(MOVBUreg _))
-	// cond:
 	// result: (MOVWreg x)
 	for {
 		x := v.Args[0]
@@ -8407,7 +7770,6 @@ func rewriteValueARM_OpARMMOVHreg_0(v *Value) bool {
 		return true
 	}
 	// match: (MOVHreg x:(MOVHreg _))
-	// cond:
 	// result: (MOVWreg x)
 	for {
 		x := v.Args[0]
@@ -8419,7 +7781,6 @@ func rewriteValueARM_OpARMMOVHreg_0(v *Value) bool {
 		return true
 	}
 	// match: (MOVHreg (MOVWconst [c]))
-	// cond:
 	// result: (MOVWconst [int64(int16(c))])
 	for {
 		v_0 := v.Args[0]
@@ -8434,17 +7795,12 @@ func rewriteValueARM_OpARMMOVHreg_0(v *Value) bool {
 	return false
 }
 func rewriteValueARM_OpARMMOVHstore_0(v *Value) bool {
-	b := v.Block
-	_ = b
-	config := b.Func.Config
-	_ = config
 	// match: (MOVHstore [off1] {sym} (ADDconst [off2] ptr) val mem)
-	// cond:
 	// result: (MOVHstore [off1+off2] {sym} ptr val mem)
 	for {
 		off1 := v.AuxInt
 		sym := v.Aux
-		_ = v.Args[2]
+		mem := v.Args[2]
 		v_0 := v.Args[0]
 		if v_0.Op != OpARMADDconst {
 			break
@@ -8452,7 +7808,6 @@ func rewriteValueARM_OpARMMOVHstore_0(v *Value) bool {
 		off2 := v_0.AuxInt
 		ptr := v_0.Args[0]
 		val := v.Args[1]
-		mem := v.Args[2]
 		v.reset(OpARMMOVHstore)
 		v.AuxInt = off1 + off2
 		v.Aux = sym
@@ -8462,12 +7817,11 @@ func rewriteValueARM_OpARMMOVHstore_0(v *Value) bool {
 		return true
 	}
 	// match: (MOVHstore [off1] {sym} (SUBconst [off2] ptr) val mem)
-	// cond:
 	// result: (MOVHstore [off1-off2] {sym} ptr val mem)
 	for {
 		off1 := v.AuxInt
 		sym := v.Aux
-		_ = v.Args[2]
+		mem := v.Args[2]
 		v_0 := v.Args[0]
 		if v_0.Op != OpARMSUBconst {
 			break
@@ -8475,7 +7829,6 @@ func rewriteValueARM_OpARMMOVHstore_0(v *Value) bool {
 		off2 := v_0.AuxInt
 		ptr := v_0.Args[0]
 		val := v.Args[1]
-		mem := v.Args[2]
 		v.reset(OpARMMOVHstore)
 		v.AuxInt = off1 - off2
 		v.Aux = sym
@@ -8490,7 +7843,7 @@ func rewriteValueARM_OpARMMOVHstore_0(v *Value) bool {
 	for {
 		off1 := v.AuxInt
 		sym1 := v.Aux
-		_ = v.Args[2]
+		mem := v.Args[2]
 		v_0 := v.Args[0]
 		if v_0.Op != OpARMMOVWaddr {
 			break
@@ -8499,7 +7852,6 @@ func rewriteValueARM_OpARMMOVHstore_0(v *Value) bool {
 		sym2 := v_0.Aux
 		ptr := v_0.Args[0]
 		val := v.Args[1]
-		mem := v.Args[2]
 		if !(canMergeSym(sym1, sym2)) {
 			break
 		}
@@ -8512,19 +7864,17 @@ func rewriteValueARM_OpARMMOVHstore_0(v *Value) bool {
 		return true
 	}
 	// match: (MOVHstore [off] {sym} ptr (MOVHreg x) mem)
-	// cond:
 	// result: (MOVHstore [off] {sym} ptr x mem)
 	for {
 		off := v.AuxInt
 		sym := v.Aux
-		_ = v.Args[2]
+		mem := v.Args[2]
 		ptr := v.Args[0]
 		v_1 := v.Args[1]
 		if v_1.Op != OpARMMOVHreg {
 			break
 		}
 		x := v_1.Args[0]
-		mem := v.Args[2]
 		v.reset(OpARMMOVHstore)
 		v.AuxInt = off
 		v.Aux = sym
@@ -8534,19 +7884,17 @@ func rewriteValueARM_OpARMMOVHstore_0(v *Value) bool {
 		return true
 	}
 	// match: (MOVHstore [off] {sym} ptr (MOVHUreg x) mem)
-	// cond:
 	// result: (MOVHstore [off] {sym} ptr x mem)
 	for {
 		off := v.AuxInt
 		sym := v.Aux
-		_ = v.Args[2]
+		mem := v.Args[2]
 		ptr := v.Args[0]
 		v_1 := v.Args[1]
 		if v_1.Op != OpARMMOVHUreg {
 			break
 		}
 		x := v_1.Args[0]
-		mem := v.Args[2]
 		v.reset(OpARMMOVHstore)
 		v.AuxInt = off
 		v.Aux = sym
@@ -8556,24 +7904,22 @@ func rewriteValueARM_OpARMMOVHstore_0(v *Value) bool {
 		return true
 	}
 	// match: (MOVHstore [0] {sym} (ADD ptr idx) val mem)
-	// cond: sym == nil && !config.nacl
+	// cond: sym == nil
 	// result: (MOVHstoreidx ptr idx val mem)
 	for {
 		if v.AuxInt != 0 {
 			break
 		}
 		sym := v.Aux
-		_ = v.Args[2]
+		mem := v.Args[2]
 		v_0 := v.Args[0]
 		if v_0.Op != OpARMADD {
 			break
 		}
-		_ = v_0.Args[1]
-		ptr := v_0.Args[0]
 		idx := v_0.Args[1]
+		ptr := v_0.Args[0]
 		val := v.Args[1]
-		mem := v.Args[2]
-		if !(sym == nil && !config.nacl) {
+		if !(sym == nil) {
 			break
 		}
 		v.reset(OpARMMOVHstoreidx)
@@ -8587,10 +7933,9 @@ func rewriteValueARM_OpARMMOVHstore_0(v *Value) bool {
 }
 func rewriteValueARM_OpARMMOVHstoreidx_0(v *Value) bool {
 	// match: (MOVHstoreidx ptr (MOVWconst [c]) val mem)
-	// cond:
 	// result: (MOVHstore [c] ptr val mem)
 	for {
-		_ = v.Args[3]
+		mem := v.Args[3]
 		ptr := v.Args[0]
 		v_1 := v.Args[1]
 		if v_1.Op != OpARMMOVWconst {
@@ -8598,7 +7943,6 @@ func rewriteValueARM_OpARMMOVHstoreidx_0(v *Value) bool {
 		}
 		c := v_1.AuxInt
 		val := v.Args[2]
-		mem := v.Args[3]
 		v.reset(OpARMMOVHstore)
 		v.AuxInt = c
 		v.AddArg(ptr)
@@ -8607,10 +7951,9 @@ func rewriteValueARM_OpARMMOVHstoreidx_0(v *Value) bool {
 		return true
 	}
 	// match: (MOVHstoreidx (MOVWconst [c]) ptr val mem)
-	// cond:
 	// result: (MOVHstore [c] ptr val mem)
 	for {
-		_ = v.Args[3]
+		mem := v.Args[3]
 		v_0 := v.Args[0]
 		if v_0.Op != OpARMMOVWconst {
 			break
@@ -8618,7 +7961,6 @@ func rewriteValueARM_OpARMMOVHstoreidx_0(v *Value) bool {
 		c := v_0.AuxInt
 		ptr := v.Args[1]
 		val := v.Args[2]
-		mem := v.Args[3]
 		v.reset(OpARMMOVHstore)
 		v.AuxInt = c
 		v.AddArg(ptr)
@@ -8630,23 +7972,19 @@ func rewriteValueARM_OpARMMOVHstoreidx_0(v *Value) bool {
 }
 func rewriteValueARM_OpARMMOVWload_0(v *Value) bool {
 	b := v.Block
-	_ = b
 	config := b.Func.Config
-	_ = config
 	// match: (MOVWload [off1] {sym} (ADDconst [off2] ptr) mem)
-	// cond:
 	// result: (MOVWload [off1+off2] {sym} ptr mem)
 	for {
 		off1 := v.AuxInt
 		sym := v.Aux
-		_ = v.Args[1]
+		mem := v.Args[1]
 		v_0 := v.Args[0]
 		if v_0.Op != OpARMADDconst {
 			break
 		}
 		off2 := v_0.AuxInt
 		ptr := v_0.Args[0]
-		mem := v.Args[1]
 		v.reset(OpARMMOVWload)
 		v.AuxInt = off1 + off2
 		v.Aux = sym
@@ -8655,19 +7993,17 @@ func rewriteValueARM_OpARMMOVWload_0(v *Value) bool {
 		return true
 	}
 	// match: (MOVWload [off1] {sym} (SUBconst [off2] ptr) mem)
-	// cond:
 	// result: (MOVWload [off1-off2] {sym} ptr mem)
 	for {
 		off1 := v.AuxInt
 		sym := v.Aux
-		_ = v.Args[1]
+		mem := v.Args[1]
 		v_0 := v.Args[0]
 		if v_0.Op != OpARMSUBconst {
 			break
 		}
 		off2 := v_0.AuxInt
 		ptr := v_0.Args[0]
-		mem := v.Args[1]
 		v.reset(OpARMMOVWload)
 		v.AuxInt = off1 - off2
 		v.Aux = sym
@@ -8681,7 +8017,7 @@ func rewriteValueARM_OpARMMOVWload_0(v *Value) bool {
 	for {
 		off1 := v.AuxInt
 		sym1 := v.Aux
-		_ = v.Args[1]
+		mem := v.Args[1]
 		v_0 := v.Args[0]
 		if v_0.Op != OpARMMOVWaddr {
 			break
@@ -8689,7 +8025,6 @@ func rewriteValueARM_OpARMMOVWload_0(v *Value) bool {
 		off2 := v_0.AuxInt
 		sym2 := v_0.Aux
 		ptr := v_0.Args[0]
-		mem := v.Args[1]
 		if !(canMergeSym(sym1, sym2)) {
 			break
 		}
@@ -8726,23 +8061,21 @@ func rewriteValueARM_OpARMMOVWload_0(v *Value) bool {
 		return true
 	}
 	// match: (MOVWload [0] {sym} (ADD ptr idx) mem)
-	// cond: sym == nil && !config.nacl
+	// cond: sym == nil
 	// result: (MOVWloadidx ptr idx mem)
 	for {
 		if v.AuxInt != 0 {
 			break
 		}
 		sym := v.Aux
-		_ = v.Args[1]
+		mem := v.Args[1]
 		v_0 := v.Args[0]
 		if v_0.Op != OpARMADD {
 			break
 		}
-		_ = v_0.Args[1]
-		ptr := v_0.Args[0]
 		idx := v_0.Args[1]
-		mem := v.Args[1]
-		if !(sym == nil && !config.nacl) {
+		ptr := v_0.Args[0]
+		if !(sym == nil) {
 			break
 		}
 		v.reset(OpARMMOVWloadidx)
@@ -8752,24 +8085,22 @@ func rewriteValueARM_OpARMMOVWload_0(v *Value) bool {
 		return true
 	}
 	// match: (MOVWload [0] {sym} (ADDshiftLL ptr idx [c]) mem)
-	// cond: sym == nil && !config.nacl
+	// cond: sym == nil
 	// result: (MOVWloadshiftLL ptr idx [c] mem)
 	for {
 		if v.AuxInt != 0 {
 			break
 		}
 		sym := v.Aux
-		_ = v.Args[1]
+		mem := v.Args[1]
 		v_0 := v.Args[0]
 		if v_0.Op != OpARMADDshiftLL {
 			break
 		}
 		c := v_0.AuxInt
-		_ = v_0.Args[1]
-		ptr := v_0.Args[0]
 		idx := v_0.Args[1]
-		mem := v.Args[1]
-		if !(sym == nil && !config.nacl) {
+		ptr := v_0.Args[0]
+		if !(sym == nil) {
 			break
 		}
 		v.reset(OpARMMOVWloadshiftLL)
@@ -8780,24 +8111,22 @@ func rewriteValueARM_OpARMMOVWload_0(v *Value) bool {
 		return true
 	}
 	// match: (MOVWload [0] {sym} (ADDshiftRL ptr idx [c]) mem)
-	// cond: sym == nil && !config.nacl
+	// cond: sym == nil
 	// result: (MOVWloadshiftRL ptr idx [c] mem)
 	for {
 		if v.AuxInt != 0 {
 			break
 		}
 		sym := v.Aux
-		_ = v.Args[1]
+		mem := v.Args[1]
 		v_0 := v.Args[0]
 		if v_0.Op != OpARMADDshiftRL {
 			break
 		}
 		c := v_0.AuxInt
-		_ = v_0.Args[1]
-		ptr := v_0.Args[0]
 		idx := v_0.Args[1]
-		mem := v.Args[1]
-		if !(sym == nil && !config.nacl) {
+		ptr := v_0.Args[0]
+		if !(sym == nil) {
 			break
 		}
 		v.reset(OpARMMOVWloadshiftRL)
@@ -8808,24 +8137,22 @@ func rewriteValueARM_OpARMMOVWload_0(v *Value) bool {
 		return true
 	}
 	// match: (MOVWload [0] {sym} (ADDshiftRA ptr idx [c]) mem)
-	// cond: sym == nil && !config.nacl
+	// cond: sym == nil
 	// result: (MOVWloadshiftRA ptr idx [c] mem)
 	for {
 		if v.AuxInt != 0 {
 			break
 		}
 		sym := v.Aux
-		_ = v.Args[1]
+		mem := v.Args[1]
 		v_0 := v.Args[0]
 		if v_0.Op != OpARMADDshiftRA {
 			break
 		}
 		c := v_0.AuxInt
-		_ = v_0.Args[1]
-		ptr := v_0.Args[0]
 		idx := v_0.Args[1]
-		mem := v.Args[1]
-		if !(sym == nil && !config.nacl) {
+		ptr := v_0.Args[0]
+		if !(sym == nil) {
 			break
 		}
 		v.reset(OpARMMOVWloadshiftRA)
@@ -8843,10 +8170,7 @@ func rewriteValueARM_OpARMMOVWload_0(v *Value) bool {
 		sym := v.Aux
 		_ = v.Args[1]
 		v_0 := v.Args[0]
-		if v_0.Op != OpSB {
-			break
-		}
-		if !(symIsRO(sym)) {
+		if v_0.Op != OpSB || !(symIsRO(sym)) {
 			break
 		}
 		v.reset(OpARMMOVWconst)
@@ -8882,17 +8206,15 @@ func rewriteValueARM_OpARMMOVWloadidx_0(v *Value) bool {
 		return true
 	}
 	// match: (MOVWloadidx ptr (MOVWconst [c]) mem)
-	// cond:
 	// result: (MOVWload [c] ptr mem)
 	for {
-		_ = v.Args[2]
+		mem := v.Args[2]
 		ptr := v.Args[0]
 		v_1 := v.Args[1]
 		if v_1.Op != OpARMMOVWconst {
 			break
 		}
 		c := v_1.AuxInt
-		mem := v.Args[2]
 		v.reset(OpARMMOVWload)
 		v.AuxInt = c
 		v.AddArg(ptr)
@@ -8900,17 +8222,15 @@ func rewriteValueARM_OpARMMOVWloadidx_0(v *Value) bool {
 		return true
 	}
 	// match: (MOVWloadidx (MOVWconst [c]) ptr mem)
-	// cond:
 	// result: (MOVWload [c] ptr mem)
 	for {
-		_ = v.Args[2]
+		mem := v.Args[2]
 		v_0 := v.Args[0]
 		if v_0.Op != OpARMMOVWconst {
 			break
 		}
 		c := v_0.AuxInt
 		ptr := v.Args[1]
-		mem := v.Args[2]
 		v.reset(OpARMMOVWload)
 		v.AuxInt = c
 		v.AddArg(ptr)
@@ -8918,10 +8238,9 @@ func rewriteValueARM_OpARMMOVWloadidx_0(v *Value) bool {
 		return true
 	}
 	// match: (MOVWloadidx ptr (SLLconst idx [c]) mem)
-	// cond:
 	// result: (MOVWloadshiftLL ptr idx [c] mem)
 	for {
-		_ = v.Args[2]
+		mem := v.Args[2]
 		ptr := v.Args[0]
 		v_1 := v.Args[1]
 		if v_1.Op != OpARMSLLconst {
@@ -8929,7 +8248,6 @@ func rewriteValueARM_OpARMMOVWloadidx_0(v *Value) bool {
 		}
 		c := v_1.AuxInt
 		idx := v_1.Args[0]
-		mem := v.Args[2]
 		v.reset(OpARMMOVWloadshiftLL)
 		v.AuxInt = c
 		v.AddArg(ptr)
@@ -8938,10 +8256,9 @@ func rewriteValueARM_OpARMMOVWloadidx_0(v *Value) bool {
 		return true
 	}
 	// match: (MOVWloadidx (SLLconst idx [c]) ptr mem)
-	// cond:
 	// result: (MOVWloadshiftLL ptr idx [c] mem)
 	for {
-		_ = v.Args[2]
+		mem := v.Args[2]
 		v_0 := v.Args[0]
 		if v_0.Op != OpARMSLLconst {
 			break
@@ -8949,7 +8266,6 @@ func rewriteValueARM_OpARMMOVWloadidx_0(v *Value) bool {
 		c := v_0.AuxInt
 		idx := v_0.Args[0]
 		ptr := v.Args[1]
-		mem := v.Args[2]
 		v.reset(OpARMMOVWloadshiftLL)
 		v.AuxInt = c
 		v.AddArg(ptr)
@@ -8958,10 +8274,9 @@ func rewriteValueARM_OpARMMOVWloadidx_0(v *Value) bool {
 		return true
 	}
 	// match: (MOVWloadidx ptr (SRLconst idx [c]) mem)
-	// cond:
 	// result: (MOVWloadshiftRL ptr idx [c] mem)
 	for {
-		_ = v.Args[2]
+		mem := v.Args[2]
 		ptr := v.Args[0]
 		v_1 := v.Args[1]
 		if v_1.Op != OpARMSRLconst {
@@ -8969,7 +8284,6 @@ func rewriteValueARM_OpARMMOVWloadidx_0(v *Value) bool {
 		}
 		c := v_1.AuxInt
 		idx := v_1.Args[0]
-		mem := v.Args[2]
 		v.reset(OpARMMOVWloadshiftRL)
 		v.AuxInt = c
 		v.AddArg(ptr)
@@ -8978,10 +8292,9 @@ func rewriteValueARM_OpARMMOVWloadidx_0(v *Value) bool {
 		return true
 	}
 	// match: (MOVWloadidx (SRLconst idx [c]) ptr mem)
-	// cond:
 	// result: (MOVWloadshiftRL ptr idx [c] mem)
 	for {
-		_ = v.Args[2]
+		mem := v.Args[2]
 		v_0 := v.Args[0]
 		if v_0.Op != OpARMSRLconst {
 			break
@@ -8989,7 +8302,6 @@ func rewriteValueARM_OpARMMOVWloadidx_0(v *Value) bool {
 		c := v_0.AuxInt
 		idx := v_0.Args[0]
 		ptr := v.Args[1]
-		mem := v.Args[2]
 		v.reset(OpARMMOVWloadshiftRL)
 		v.AuxInt = c
 		v.AddArg(ptr)
@@ -8998,10 +8310,9 @@ func rewriteValueARM_OpARMMOVWloadidx_0(v *Value) bool {
 		return true
 	}
 	// match: (MOVWloadidx ptr (SRAconst idx [c]) mem)
-	// cond:
 	// result: (MOVWloadshiftRA ptr idx [c] mem)
 	for {
-		_ = v.Args[2]
+		mem := v.Args[2]
 		ptr := v.Args[0]
 		v_1 := v.Args[1]
 		if v_1.Op != OpARMSRAconst {
@@ -9009,7 +8320,6 @@ func rewriteValueARM_OpARMMOVWloadidx_0(v *Value) bool {
 		}
 		c := v_1.AuxInt
 		idx := v_1.Args[0]
-		mem := v.Args[2]
 		v.reset(OpARMMOVWloadshiftRA)
 		v.AuxInt = c
 		v.AddArg(ptr)
@@ -9018,10 +8328,9 @@ func rewriteValueARM_OpARMMOVWloadidx_0(v *Value) bool {
 		return true
 	}
 	// match: (MOVWloadidx (SRAconst idx [c]) ptr mem)
-	// cond:
 	// result: (MOVWloadshiftRA ptr idx [c] mem)
 	for {
-		_ = v.Args[2]
+		mem := v.Args[2]
 		v_0 := v.Args[0]
 		if v_0.Op != OpARMSRAconst {
 			break
@@ -9029,7 +8338,6 @@ func rewriteValueARM_OpARMMOVWloadidx_0(v *Value) bool {
 		c := v_0.AuxInt
 		idx := v_0.Args[0]
 		ptr := v.Args[1]
-		mem := v.Args[2]
 		v.reset(OpARMMOVWloadshiftRA)
 		v.AuxInt = c
 		v.AddArg(ptr)
@@ -9068,18 +8376,16 @@ func rewriteValueARM_OpARMMOVWloadshiftLL_0(v *Value) bool {
 		return true
 	}
 	// match: (MOVWloadshiftLL ptr (MOVWconst [c]) [d] mem)
-	// cond:
 	// result: (MOVWload [int64(uint32(c)<<uint64(d))] ptr mem)
 	for {
 		d := v.AuxInt
-		_ = v.Args[2]
+		mem := v.Args[2]
 		ptr := v.Args[0]
 		v_1 := v.Args[1]
 		if v_1.Op != OpARMMOVWconst {
 			break
 		}
 		c := v_1.AuxInt
-		mem := v.Args[2]
 		v.reset(OpARMMOVWload)
 		v.AuxInt = int64(uint32(c) << uint64(d))
 		v.AddArg(ptr)
@@ -9117,18 +8423,16 @@ func rewriteValueARM_OpARMMOVWloadshiftRA_0(v *Value) bool {
 		return true
 	}
 	// match: (MOVWloadshiftRA ptr (MOVWconst [c]) [d] mem)
-	// cond:
 	// result: (MOVWload [int64(int32(c)>>uint64(d))] ptr mem)
 	for {
 		d := v.AuxInt
-		_ = v.Args[2]
+		mem := v.Args[2]
 		ptr := v.Args[0]
 		v_1 := v.Args[1]
 		if v_1.Op != OpARMMOVWconst {
 			break
 		}
 		c := v_1.AuxInt
-		mem := v.Args[2]
 		v.reset(OpARMMOVWload)
 		v.AuxInt = int64(int32(c) >> uint64(d))
 		v.AddArg(ptr)
@@ -9166,18 +8470,16 @@ func rewriteValueARM_OpARMMOVWloadshiftRL_0(v *Value) bool {
 		return true
 	}
 	// match: (MOVWloadshiftRL ptr (MOVWconst [c]) [d] mem)
-	// cond:
 	// result: (MOVWload [int64(uint32(c)>>uint64(d))] ptr mem)
 	for {
 		d := v.AuxInt
-		_ = v.Args[2]
+		mem := v.Args[2]
 		ptr := v.Args[0]
 		v_1 := v.Args[1]
 		if v_1.Op != OpARMMOVWconst {
 			break
 		}
 		c := v_1.AuxInt
-		mem := v.Args[2]
 		v.reset(OpARMMOVWload)
 		v.AuxInt = int64(uint32(c) >> uint64(d))
 		v.AddArg(ptr)
@@ -9200,7 +8502,6 @@ func rewriteValueARM_OpARMMOVWreg_0(v *Value) bool {
 		return true
 	}
 	// match: (MOVWreg (MOVWconst [c]))
-	// cond:
 	// result: (MOVWconst [c])
 	for {
 		v_0 := v.Args[0]
@@ -9215,17 +8516,12 @@ func rewriteValueARM_OpARMMOVWreg_0(v *Value) bool {
 	return false
 }
 func rewriteValueARM_OpARMMOVWstore_0(v *Value) bool {
-	b := v.Block
-	_ = b
-	config := b.Func.Config
-	_ = config
 	// match: (MOVWstore [off1] {sym} (ADDconst [off2] ptr) val mem)
-	// cond:
 	// result: (MOVWstore [off1+off2] {sym} ptr val mem)
 	for {
 		off1 := v.AuxInt
 		sym := v.Aux
-		_ = v.Args[2]
+		mem := v.Args[2]
 		v_0 := v.Args[0]
 		if v_0.Op != OpARMADDconst {
 			break
@@ -9233,7 +8529,6 @@ func rewriteValueARM_OpARMMOVWstore_0(v *Value) bool {
 		off2 := v_0.AuxInt
 		ptr := v_0.Args[0]
 		val := v.Args[1]
-		mem := v.Args[2]
 		v.reset(OpARMMOVWstore)
 		v.AuxInt = off1 + off2
 		v.Aux = sym
@@ -9243,12 +8538,11 @@ func rewriteValueARM_OpARMMOVWstore_0(v *Value) bool {
 		return true
 	}
 	// match: (MOVWstore [off1] {sym} (SUBconst [off2] ptr) val mem)
-	// cond:
 	// result: (MOVWstore [off1-off2] {sym} ptr val mem)
 	for {
 		off1 := v.AuxInt
 		sym := v.Aux
-		_ = v.Args[2]
+		mem := v.Args[2]
 		v_0 := v.Args[0]
 		if v_0.Op != OpARMSUBconst {
 			break
@@ -9256,7 +8550,6 @@ func rewriteValueARM_OpARMMOVWstore_0(v *Value) bool {
 		off2 := v_0.AuxInt
 		ptr := v_0.Args[0]
 		val := v.Args[1]
-		mem := v.Args[2]
 		v.reset(OpARMMOVWstore)
 		v.AuxInt = off1 - off2
 		v.Aux = sym
@@ -9271,7 +8564,7 @@ func rewriteValueARM_OpARMMOVWstore_0(v *Value) bool {
 	for {
 		off1 := v.AuxInt
 		sym1 := v.Aux
-		_ = v.Args[2]
+		mem := v.Args[2]
 		v_0 := v.Args[0]
 		if v_0.Op != OpARMMOVWaddr {
 			break
@@ -9280,7 +8573,6 @@ func rewriteValueARM_OpARMMOVWstore_0(v *Value) bool {
 		sym2 := v_0.Aux
 		ptr := v_0.Args[0]
 		val := v.Args[1]
-		mem := v.Args[2]
 		if !(canMergeSym(sym1, sym2)) {
 			break
 		}
@@ -9293,24 +8585,22 @@ func rewriteValueARM_OpARMMOVWstore_0(v *Value) bool {
 		return true
 	}
 	// match: (MOVWstore [0] {sym} (ADD ptr idx) val mem)
-	// cond: sym == nil && !config.nacl
+	// cond: sym == nil
 	// result: (MOVWstoreidx ptr idx val mem)
 	for {
 		if v.AuxInt != 0 {
 			break
 		}
 		sym := v.Aux
-		_ = v.Args[2]
+		mem := v.Args[2]
 		v_0 := v.Args[0]
 		if v_0.Op != OpARMADD {
 			break
 		}
-		_ = v_0.Args[1]
-		ptr := v_0.Args[0]
 		idx := v_0.Args[1]
+		ptr := v_0.Args[0]
 		val := v.Args[1]
-		mem := v.Args[2]
-		if !(sym == nil && !config.nacl) {
+		if !(sym == nil) {
 			break
 		}
 		v.reset(OpARMMOVWstoreidx)
@@ -9321,25 +8611,23 @@ func rewriteValueARM_OpARMMOVWstore_0(v *Value) bool {
 		return true
 	}
 	// match: (MOVWstore [0] {sym} (ADDshiftLL ptr idx [c]) val mem)
-	// cond: sym == nil && !config.nacl
+	// cond: sym == nil
 	// result: (MOVWstoreshiftLL ptr idx [c] val mem)
 	for {
 		if v.AuxInt != 0 {
 			break
 		}
 		sym := v.Aux
-		_ = v.Args[2]
+		mem := v.Args[2]
 		v_0 := v.Args[0]
 		if v_0.Op != OpARMADDshiftLL {
 			break
 		}
 		c := v_0.AuxInt
-		_ = v_0.Args[1]
-		ptr := v_0.Args[0]
 		idx := v_0.Args[1]
+		ptr := v_0.Args[0]
 		val := v.Args[1]
-		mem := v.Args[2]
-		if !(sym == nil && !config.nacl) {
+		if !(sym == nil) {
 			break
 		}
 		v.reset(OpARMMOVWstoreshiftLL)
@@ -9351,25 +8639,23 @@ func rewriteValueARM_OpARMMOVWstore_0(v *Value) bool {
 		return true
 	}
 	// match: (MOVWstore [0] {sym} (ADDshiftRL ptr idx [c]) val mem)
-	// cond: sym == nil && !config.nacl
+	// cond: sym == nil
 	// result: (MOVWstoreshiftRL ptr idx [c] val mem)
 	for {
 		if v.AuxInt != 0 {
 			break
 		}
 		sym := v.Aux
-		_ = v.Args[2]
+		mem := v.Args[2]
 		v_0 := v.Args[0]
 		if v_0.Op != OpARMADDshiftRL {
 			break
 		}
 		c := v_0.AuxInt
-		_ = v_0.Args[1]
-		ptr := v_0.Args[0]
 		idx := v_0.Args[1]
+		ptr := v_0.Args[0]
 		val := v.Args[1]
-		mem := v.Args[2]
-		if !(sym == nil && !config.nacl) {
+		if !(sym == nil) {
 			break
 		}
 		v.reset(OpARMMOVWstoreshiftRL)
@@ -9381,25 +8667,23 @@ func rewriteValueARM_OpARMMOVWstore_0(v *Value) bool {
 		return true
 	}
 	// match: (MOVWstore [0] {sym} (ADDshiftRA ptr idx [c]) val mem)
-	// cond: sym == nil && !config.nacl
+	// cond: sym == nil
 	// result: (MOVWstoreshiftRA ptr idx [c] val mem)
 	for {
 		if v.AuxInt != 0 {
 			break
 		}
 		sym := v.Aux
-		_ = v.Args[2]
+		mem := v.Args[2]
 		v_0 := v.Args[0]
 		if v_0.Op != OpARMADDshiftRA {
 			break
 		}
 		c := v_0.AuxInt
-		_ = v_0.Args[1]
-		ptr := v_0.Args[0]
 		idx := v_0.Args[1]
+		ptr := v_0.Args[0]
 		val := v.Args[1]
-		mem := v.Args[2]
-		if !(sym == nil && !config.nacl) {
+		if !(sym == nil) {
 			break
 		}
 		v.reset(OpARMMOVWstoreshiftRA)
@@ -9414,10 +8698,9 @@ func rewriteValueARM_OpARMMOVWstore_0(v *Value) bool {
 }
 func rewriteValueARM_OpARMMOVWstoreidx_0(v *Value) bool {
 	// match: (MOVWstoreidx ptr (MOVWconst [c]) val mem)
-	// cond:
 	// result: (MOVWstore [c] ptr val mem)
 	for {
-		_ = v.Args[3]
+		mem := v.Args[3]
 		ptr := v.Args[0]
 		v_1 := v.Args[1]
 		if v_1.Op != OpARMMOVWconst {
@@ -9425,7 +8708,6 @@ func rewriteValueARM_OpARMMOVWstoreidx_0(v *Value) bool {
 		}
 		c := v_1.AuxInt
 		val := v.Args[2]
-		mem := v.Args[3]
 		v.reset(OpARMMOVWstore)
 		v.AuxInt = c
 		v.AddArg(ptr)
@@ -9434,10 +8716,9 @@ func rewriteValueARM_OpARMMOVWstoreidx_0(v *Value) bool {
 		return true
 	}
 	// match: (MOVWstoreidx (MOVWconst [c]) ptr val mem)
-	// cond:
 	// result: (MOVWstore [c] ptr val mem)
 	for {
-		_ = v.Args[3]
+		mem := v.Args[3]
 		v_0 := v.Args[0]
 		if v_0.Op != OpARMMOVWconst {
 			break
@@ -9445,7 +8726,6 @@ func rewriteValueARM_OpARMMOVWstoreidx_0(v *Value) bool {
 		c := v_0.AuxInt
 		ptr := v.Args[1]
 		val := v.Args[2]
-		mem := v.Args[3]
 		v.reset(OpARMMOVWstore)
 		v.AuxInt = c
 		v.AddArg(ptr)
@@ -9454,10 +8734,9 @@ func rewriteValueARM_OpARMMOVWstoreidx_0(v *Value) bool {
 		return true
 	}
 	// match: (MOVWstoreidx ptr (SLLconst idx [c]) val mem)
-	// cond:
 	// result: (MOVWstoreshiftLL ptr idx [c] val mem)
 	for {
-		_ = v.Args[3]
+		mem := v.Args[3]
 		ptr := v.Args[0]
 		v_1 := v.Args[1]
 		if v_1.Op != OpARMSLLconst {
@@ -9466,7 +8745,6 @@ func rewriteValueARM_OpARMMOVWstoreidx_0(v *Value) bool {
 		c := v_1.AuxInt
 		idx := v_1.Args[0]
 		val := v.Args[2]
-		mem := v.Args[3]
 		v.reset(OpARMMOVWstoreshiftLL)
 		v.AuxInt = c
 		v.AddArg(ptr)
@@ -9476,10 +8754,9 @@ func rewriteValueARM_OpARMMOVWstoreidx_0(v *Value) bool {
 		return true
 	}
 	// match: (MOVWstoreidx (SLLconst idx [c]) ptr val mem)
-	// cond:
 	// result: (MOVWstoreshiftLL ptr idx [c] val mem)
 	for {
-		_ = v.Args[3]
+		mem := v.Args[3]
 		v_0 := v.Args[0]
 		if v_0.Op != OpARMSLLconst {
 			break
@@ -9488,7 +8765,6 @@ func rewriteValueARM_OpARMMOVWstoreidx_0(v *Value) bool {
 		idx := v_0.Args[0]
 		ptr := v.Args[1]
 		val := v.Args[2]
-		mem := v.Args[3]
 		v.reset(OpARMMOVWstoreshiftLL)
 		v.AuxInt = c
 		v.AddArg(ptr)
@@ -9498,10 +8774,9 @@ func rewriteValueARM_OpARMMOVWstoreidx_0(v *Value) bool {
 		return true
 	}
 	// match: (MOVWstoreidx ptr (SRLconst idx [c]) val mem)
-	// cond:
 	// result: (MOVWstoreshiftRL ptr idx [c] val mem)
 	for {
-		_ = v.Args[3]
+		mem := v.Args[3]
 		ptr := v.Args[0]
 		v_1 := v.Args[1]
 		if v_1.Op != OpARMSRLconst {
@@ -9510,7 +8785,6 @@ func rewriteValueARM_OpARMMOVWstoreidx_0(v *Value) bool {
 		c := v_1.AuxInt
 		idx := v_1.Args[0]
 		val := v.Args[2]
-		mem := v.Args[3]
 		v.reset(OpARMMOVWstoreshiftRL)
 		v.AuxInt = c
 		v.AddArg(ptr)
@@ -9520,10 +8794,9 @@ func rewriteValueARM_OpARMMOVWstoreidx_0(v *Value) bool {
 		return true
 	}
 	// match: (MOVWstoreidx (SRLconst idx [c]) ptr val mem)
-	// cond:
 	// result: (MOVWstoreshiftRL ptr idx [c] val mem)
 	for {
-		_ = v.Args[3]
+		mem := v.Args[3]
 		v_0 := v.Args[0]
 		if v_0.Op != OpARMSRLconst {
 			break
@@ -9532,7 +8805,6 @@ func rewriteValueARM_OpARMMOVWstoreidx_0(v *Value) bool {
 		idx := v_0.Args[0]
 		ptr := v.Args[1]
 		val := v.Args[2]
-		mem := v.Args[3]
 		v.reset(OpARMMOVWstoreshiftRL)
 		v.AuxInt = c
 		v.AddArg(ptr)
@@ -9542,10 +8814,9 @@ func rewriteValueARM_OpARMMOVWstoreidx_0(v *Value) bool {
 		return true
 	}
 	// match: (MOVWstoreidx ptr (SRAconst idx [c]) val mem)
-	// cond:
 	// result: (MOVWstoreshiftRA ptr idx [c] val mem)
 	for {
-		_ = v.Args[3]
+		mem := v.Args[3]
 		ptr := v.Args[0]
 		v_1 := v.Args[1]
 		if v_1.Op != OpARMSRAconst {
@@ -9554,7 +8825,6 @@ func rewriteValueARM_OpARMMOVWstoreidx_0(v *Value) bool {
 		c := v_1.AuxInt
 		idx := v_1.Args[0]
 		val := v.Args[2]
-		mem := v.Args[3]
 		v.reset(OpARMMOVWstoreshiftRA)
 		v.AuxInt = c
 		v.AddArg(ptr)
@@ -9564,10 +8834,9 @@ func rewriteValueARM_OpARMMOVWstoreidx_0(v *Value) bool {
 		return true
 	}
 	// match: (MOVWstoreidx (SRAconst idx [c]) ptr val mem)
-	// cond:
 	// result: (MOVWstoreshiftRA ptr idx [c] val mem)
 	for {
-		_ = v.Args[3]
+		mem := v.Args[3]
 		v_0 := v.Args[0]
 		if v_0.Op != OpARMSRAconst {
 			break
@@ -9576,7 +8845,6 @@ func rewriteValueARM_OpARMMOVWstoreidx_0(v *Value) bool {
 		idx := v_0.Args[0]
 		ptr := v.Args[1]
 		val := v.Args[2]
-		mem := v.Args[3]
 		v.reset(OpARMMOVWstoreshiftRA)
 		v.AuxInt = c
 		v.AddArg(ptr)
@@ -9589,11 +8857,10 @@ func rewriteValueARM_OpARMMOVWstoreidx_0(v *Value) bool {
 }
 func rewriteValueARM_OpARMMOVWstoreshiftLL_0(v *Value) bool {
 	// match: (MOVWstoreshiftLL ptr (MOVWconst [c]) [d] val mem)
-	// cond:
 	// result: (MOVWstore [int64(uint32(c)<<uint64(d))] ptr val mem)
 	for {
 		d := v.AuxInt
-		_ = v.Args[3]
+		mem := v.Args[3]
 		ptr := v.Args[0]
 		v_1 := v.Args[1]
 		if v_1.Op != OpARMMOVWconst {
@@ -9601,7 +8868,6 @@ func rewriteValueARM_OpARMMOVWstoreshiftLL_0(v *Value) bool {
 		}
 		c := v_1.AuxInt
 		val := v.Args[2]
-		mem := v.Args[3]
 		v.reset(OpARMMOVWstore)
 		v.AuxInt = int64(uint32(c) << uint64(d))
 		v.AddArg(ptr)
@@ -9613,11 +8879,10 @@ func rewriteValueARM_OpARMMOVWstoreshiftLL_0(v *Value) bool {
 }
 func rewriteValueARM_OpARMMOVWstoreshiftRA_0(v *Value) bool {
 	// match: (MOVWstoreshiftRA ptr (MOVWconst [c]) [d] val mem)
-	// cond:
 	// result: (MOVWstore [int64(int32(c)>>uint64(d))] ptr val mem)
 	for {
 		d := v.AuxInt
-		_ = v.Args[3]
+		mem := v.Args[3]
 		ptr := v.Args[0]
 		v_1 := v.Args[1]
 		if v_1.Op != OpARMMOVWconst {
@@ -9625,7 +8890,6 @@ func rewriteValueARM_OpARMMOVWstoreshiftRA_0(v *Value) bool {
 		}
 		c := v_1.AuxInt
 		val := v.Args[2]
-		mem := v.Args[3]
 		v.reset(OpARMMOVWstore)
 		v.AuxInt = int64(int32(c) >> uint64(d))
 		v.AddArg(ptr)
@@ -9637,11 +8901,10 @@ func rewriteValueARM_OpARMMOVWstoreshiftRA_0(v *Value) bool {
 }
 func rewriteValueARM_OpARMMOVWstoreshiftRL_0(v *Value) bool {
 	// match: (MOVWstoreshiftRL ptr (MOVWconst [c]) [d] val mem)
-	// cond:
 	// result: (MOVWstore [int64(uint32(c)>>uint64(d))] ptr val mem)
 	for {
 		d := v.AuxInt
-		_ = v.Args[3]
+		mem := v.Args[3]
 		ptr := v.Args[0]
 		v_1 := v.Args[1]
 		if v_1.Op != OpARMMOVWconst {
@@ -9649,7 +8912,6 @@ func rewriteValueARM_OpARMMOVWstoreshiftRL_0(v *Value) bool {
 		}
 		c := v_1.AuxInt
 		val := v.Args[2]
-		mem := v.Args[3]
 		v.reset(OpARMMOVWstore)
 		v.AuxInt = int64(uint32(c) >> uint64(d))
 		v.AddArg(ptr)
@@ -9683,13 +8945,12 @@ func rewriteValueARM_OpARMMUL_0(v *Value) bool {
 	// cond: int32(c) == -1
 	// result: (RSBconst [0] x)
 	for {
-		_ = v.Args[1]
+		x := v.Args[1]
 		v_0 := v.Args[0]
 		if v_0.Op != OpARMMOVWconst {
 			break
 		}
 		c := v_0.AuxInt
-		x := v.Args[1]
 		if !(int32(c) == -1) {
 			break
 		}
@@ -9699,15 +8960,11 @@ func rewriteValueARM_OpARMMUL_0(v *Value) bool {
 		return true
 	}
 	// match: (MUL _ (MOVWconst [0]))
-	// cond:
 	// result: (MOVWconst [0])
 	for {
 		_ = v.Args[1]
 		v_1 := v.Args[1]
-		if v_1.Op != OpARMMOVWconst {
-			break
-		}
-		if v_1.AuxInt != 0 {
+		if v_1.Op != OpARMMOVWconst || v_1.AuxInt != 0 {
 			break
 		}
 		v.reset(OpARMMOVWconst)
@@ -9715,15 +8972,11 @@ func rewriteValueARM_OpARMMUL_0(v *Value) bool {
 		return true
 	}
 	// match: (MUL (MOVWconst [0]) _)
-	// cond:
 	// result: (MOVWconst [0])
 	for {
 		_ = v.Args[1]
 		v_0 := v.Args[0]
-		if v_0.Op != OpARMMOVWconst {
-			break
-		}
-		if v_0.AuxInt != 0 {
+		if v_0.Op != OpARMMOVWconst || v_0.AuxInt != 0 {
 			break
 		}
 		v.reset(OpARMMOVWconst)
@@ -9731,16 +8984,12 @@ func rewriteValueARM_OpARMMUL_0(v *Value) bool {
 		return true
 	}
 	// match: (MUL x (MOVWconst [1]))
-	// cond:
 	// result: x
 	for {
 		_ = v.Args[1]
 		x := v.Args[0]
 		v_1 := v.Args[1]
-		if v_1.Op != OpARMMOVWconst {
-			break
-		}
-		if v_1.AuxInt != 1 {
+		if v_1.Op != OpARMMOVWconst || v_1.AuxInt != 1 {
 			break
 		}
 		v.reset(OpCopy)
@@ -9749,18 +8998,13 @@ func rewriteValueARM_OpARMMUL_0(v *Value) bool {
 		return true
 	}
 	// match: (MUL (MOVWconst [1]) x)
-	// cond:
 	// result: x
 	for {
-		_ = v.Args[1]
-		v_0 := v.Args[0]
-		if v_0.Op != OpARMMOVWconst {
-			break
-		}
-		if v_0.AuxInt != 1 {
-			break
-		}
 		x := v.Args[1]
+		v_0 := v.Args[0]
+		if v_0.Op != OpARMMOVWconst || v_0.AuxInt != 1 {
+			break
+		}
 		v.reset(OpCopy)
 		v.Type = x.Type
 		v.AddArg(x)
@@ -9789,13 +9033,12 @@ func rewriteValueARM_OpARMMUL_0(v *Value) bool {
 	// cond: isPowerOfTwo(c)
 	// result: (SLLconst [log2(c)] x)
 	for {
-		_ = v.Args[1]
+		x := v.Args[1]
 		v_0 := v.Args[0]
 		if v_0.Op != OpARMMOVWconst {
 			break
 		}
 		c := v_0.AuxInt
-		x := v.Args[1]
 		if !(isPowerOfTwo(c)) {
 			break
 		}
@@ -9828,13 +9071,12 @@ func rewriteValueARM_OpARMMUL_0(v *Value) bool {
 	// cond: isPowerOfTwo(c-1) && int32(c) >= 3
 	// result: (ADDshiftLL x x [log2(c-1)])
 	for {
-		_ = v.Args[1]
+		x := v.Args[1]
 		v_0 := v.Args[0]
 		if v_0.Op != OpARMMOVWconst {
 			break
 		}
 		c := v_0.AuxInt
-		x := v.Args[1]
 		if !(isPowerOfTwo(c-1) && int32(c) >= 3) {
 			break
 		}
@@ -9848,7 +9090,6 @@ func rewriteValueARM_OpARMMUL_0(v *Value) bool {
 }
 func rewriteValueARM_OpARMMUL_10(v *Value) bool {
 	b := v.Block
-	_ = b
 	// match: (MUL x (MOVWconst [c]))
 	// cond: isPowerOfTwo(c+1) && int32(c) >= 7
 	// result: (RSBshiftLL x x [log2(c+1)])
@@ -9873,13 +9114,12 @@ func rewriteValueARM_OpARMMUL_10(v *Value) bool {
 	// cond: isPowerOfTwo(c+1) && int32(c) >= 7
 	// result: (RSBshiftLL x x [log2(c+1)])
 	for {
-		_ = v.Args[1]
+		x := v.Args[1]
 		v_0 := v.Args[0]
 		if v_0.Op != OpARMMOVWconst {
 			break
 		}
 		c := v_0.AuxInt
-		x := v.Args[1]
 		if !(isPowerOfTwo(c+1) && int32(c) >= 7) {
 			break
 		}
@@ -9916,13 +9156,12 @@ func rewriteValueARM_OpARMMUL_10(v *Value) bool {
 	// cond: c%3 == 0 && isPowerOfTwo(c/3) && is32Bit(c)
 	// result: (SLLconst [log2(c/3)] (ADDshiftLL <x.Type> x x [1]))
 	for {
-		_ = v.Args[1]
+		x := v.Args[1]
 		v_0 := v.Args[0]
 		if v_0.Op != OpARMMOVWconst {
 			break
 		}
 		c := v_0.AuxInt
-		x := v.Args[1]
 		if !(c%3 == 0 && isPowerOfTwo(c/3) && is32Bit(c)) {
 			break
 		}
@@ -9962,13 +9201,12 @@ func rewriteValueARM_OpARMMUL_10(v *Value) bool {
 	// cond: c%5 == 0 && isPowerOfTwo(c/5) && is32Bit(c)
 	// result: (SLLconst [log2(c/5)] (ADDshiftLL <x.Type> x x [2]))
 	for {
-		_ = v.Args[1]
+		x := v.Args[1]
 		v_0 := v.Args[0]
 		if v_0.Op != OpARMMOVWconst {
 			break
 		}
 		c := v_0.AuxInt
-		x := v.Args[1]
 		if !(c%5 == 0 && isPowerOfTwo(c/5) && is32Bit(c)) {
 			break
 		}
@@ -10008,13 +9246,12 @@ func rewriteValueARM_OpARMMUL_10(v *Value) bool {
 	// cond: c%7 == 0 && isPowerOfTwo(c/7) && is32Bit(c)
 	// result: (SLLconst [log2(c/7)] (RSBshiftLL <x.Type> x x [3]))
 	for {
-		_ = v.Args[1]
+		x := v.Args[1]
 		v_0 := v.Args[0]
 		if v_0.Op != OpARMMOVWconst {
 			break
 		}
 		c := v_0.AuxInt
-		x := v.Args[1]
 		if !(c%7 == 0 && isPowerOfTwo(c/7) && is32Bit(c)) {
 			break
 		}
@@ -10054,13 +9291,12 @@ func rewriteValueARM_OpARMMUL_10(v *Value) bool {
 	// cond: c%9 == 0 && isPowerOfTwo(c/9) && is32Bit(c)
 	// result: (SLLconst [log2(c/9)] (ADDshiftLL <x.Type> x x [3]))
 	for {
-		_ = v.Args[1]
+		x := v.Args[1]
 		v_0 := v.Args[0]
 		if v_0.Op != OpARMMOVWconst {
 			break
 		}
 		c := v_0.AuxInt
-		x := v.Args[1]
 		if !(c%9 == 0 && isPowerOfTwo(c/9) && is32Bit(c)) {
 			break
 		}
@@ -10077,7 +9313,6 @@ func rewriteValueARM_OpARMMUL_10(v *Value) bool {
 }
 func rewriteValueARM_OpARMMUL_20(v *Value) bool {
 	// match: (MUL (MOVWconst [c]) (MOVWconst [d]))
-	// cond:
 	// result: (MOVWconst [int64(int32(c*d))])
 	for {
 		_ = v.Args[1]
@@ -10096,7 +9331,6 @@ func rewriteValueARM_OpARMMUL_20(v *Value) bool {
 		return true
 	}
 	// match: (MUL (MOVWconst [d]) (MOVWconst [c]))
-	// cond:
 	// result: (MOVWconst [int64(int32(c*d))])
 	for {
 		_ = v.Args[1]
@@ -10118,19 +9352,17 @@ func rewriteValueARM_OpARMMUL_20(v *Value) bool {
 }
 func rewriteValueARM_OpARMMULA_0(v *Value) bool {
 	b := v.Block
-	_ = b
 	// match: (MULA x (MOVWconst [c]) a)
 	// cond: int32(c) == -1
 	// result: (SUB a x)
 	for {
-		_ = v.Args[2]
+		a := v.Args[2]
 		x := v.Args[0]
 		v_1 := v.Args[1]
 		if v_1.Op != OpARMMOVWconst {
 			break
 		}
 		c := v_1.AuxInt
-		a := v.Args[2]
 		if !(int32(c) == -1) {
 			break
 		}
@@ -10140,37 +9372,27 @@ func rewriteValueARM_OpARMMULA_0(v *Value) bool {
 		return true
 	}
 	// match: (MULA _ (MOVWconst [0]) a)
-	// cond:
 	// result: a
 	for {
-		_ = v.Args[2]
-		v_1 := v.Args[1]
-		if v_1.Op != OpARMMOVWconst {
-			break
-		}
-		if v_1.AuxInt != 0 {
-			break
-		}
 		a := v.Args[2]
+		v_1 := v.Args[1]
+		if v_1.Op != OpARMMOVWconst || v_1.AuxInt != 0 {
+			break
+		}
 		v.reset(OpCopy)
 		v.Type = a.Type
 		v.AddArg(a)
 		return true
 	}
 	// match: (MULA x (MOVWconst [1]) a)
-	// cond:
 	// result: (ADD x a)
 	for {
-		_ = v.Args[2]
+		a := v.Args[2]
 		x := v.Args[0]
 		v_1 := v.Args[1]
-		if v_1.Op != OpARMMOVWconst {
+		if v_1.Op != OpARMMOVWconst || v_1.AuxInt != 1 {
 			break
 		}
-		if v_1.AuxInt != 1 {
-			break
-		}
-		a := v.Args[2]
 		v.reset(OpARMADD)
 		v.AddArg(x)
 		v.AddArg(a)
@@ -10180,14 +9402,13 @@ func rewriteValueARM_OpARMMULA_0(v *Value) bool {
 	// cond: isPowerOfTwo(c)
 	// result: (ADD (SLLconst <x.Type> [log2(c)] x) a)
 	for {
-		_ = v.Args[2]
+		a := v.Args[2]
 		x := v.Args[0]
 		v_1 := v.Args[1]
 		if v_1.Op != OpARMMOVWconst {
 			break
 		}
 		c := v_1.AuxInt
-		a := v.Args[2]
 		if !(isPowerOfTwo(c)) {
 			break
 		}
@@ -10203,14 +9424,13 @@ func rewriteValueARM_OpARMMULA_0(v *Value) bool {
 	// cond: isPowerOfTwo(c-1) && int32(c) >= 3
 	// result: (ADD (ADDshiftLL <x.Type> x x [log2(c-1)]) a)
 	for {
-		_ = v.Args[2]
+		a := v.Args[2]
 		x := v.Args[0]
 		v_1 := v.Args[1]
 		if v_1.Op != OpARMMOVWconst {
 			break
 		}
 		c := v_1.AuxInt
-		a := v.Args[2]
 		if !(isPowerOfTwo(c-1) && int32(c) >= 3) {
 			break
 		}
@@ -10227,14 +9447,13 @@ func rewriteValueARM_OpARMMULA_0(v *Value) bool {
 	// cond: isPowerOfTwo(c+1) && int32(c) >= 7
 	// result: (ADD (RSBshiftLL <x.Type> x x [log2(c+1)]) a)
 	for {
-		_ = v.Args[2]
+		a := v.Args[2]
 		x := v.Args[0]
 		v_1 := v.Args[1]
 		if v_1.Op != OpARMMOVWconst {
 			break
 		}
 		c := v_1.AuxInt
-		a := v.Args[2]
 		if !(isPowerOfTwo(c+1) && int32(c) >= 7) {
 			break
 		}
@@ -10251,14 +9470,13 @@ func rewriteValueARM_OpARMMULA_0(v *Value) bool {
 	// cond: c%3 == 0 && isPowerOfTwo(c/3) && is32Bit(c)
 	// result: (ADD (SLLconst <x.Type> [log2(c/3)] (ADDshiftLL <x.Type> x x [1])) a)
 	for {
-		_ = v.Args[2]
+		a := v.Args[2]
 		x := v.Args[0]
 		v_1 := v.Args[1]
 		if v_1.Op != OpARMMOVWconst {
 			break
 		}
 		c := v_1.AuxInt
-		a := v.Args[2]
 		if !(c%3 == 0 && isPowerOfTwo(c/3) && is32Bit(c)) {
 			break
 		}
@@ -10278,14 +9496,13 @@ func rewriteValueARM_OpARMMULA_0(v *Value) bool {
 	// cond: c%5 == 0 && isPowerOfTwo(c/5) && is32Bit(c)
 	// result: (ADD (SLLconst <x.Type> [log2(c/5)] (ADDshiftLL <x.Type> x x [2])) a)
 	for {
-		_ = v.Args[2]
+		a := v.Args[2]
 		x := v.Args[0]
 		v_1 := v.Args[1]
 		if v_1.Op != OpARMMOVWconst {
 			break
 		}
 		c := v_1.AuxInt
-		a := v.Args[2]
 		if !(c%5 == 0 && isPowerOfTwo(c/5) && is32Bit(c)) {
 			break
 		}
@@ -10305,14 +9522,13 @@ func rewriteValueARM_OpARMMULA_0(v *Value) bool {
 	// cond: c%7 == 0 && isPowerOfTwo(c/7) && is32Bit(c)
 	// result: (ADD (SLLconst <x.Type> [log2(c/7)] (RSBshiftLL <x.Type> x x [3])) a)
 	for {
-		_ = v.Args[2]
+		a := v.Args[2]
 		x := v.Args[0]
 		v_1 := v.Args[1]
 		if v_1.Op != OpARMMOVWconst {
 			break
 		}
 		c := v_1.AuxInt
-		a := v.Args[2]
 		if !(c%7 == 0 && isPowerOfTwo(c/7) && is32Bit(c)) {
 			break
 		}
@@ -10332,14 +9548,13 @@ func rewriteValueARM_OpARMMULA_0(v *Value) bool {
 	// cond: c%9 == 0 && isPowerOfTwo(c/9) && is32Bit(c)
 	// result: (ADD (SLLconst <x.Type> [log2(c/9)] (ADDshiftLL <x.Type> x x [3])) a)
 	for {
-		_ = v.Args[2]
+		a := v.Args[2]
 		x := v.Args[0]
 		v_1 := v.Args[1]
 		if v_1.Op != OpARMMOVWconst {
 			break
 		}
 		c := v_1.AuxInt
-		a := v.Args[2]
 		if !(c%9 == 0 && isPowerOfTwo(c/9) && is32Bit(c)) {
 			break
 		}
@@ -10359,19 +9574,17 @@ func rewriteValueARM_OpARMMULA_0(v *Value) bool {
 }
 func rewriteValueARM_OpARMMULA_10(v *Value) bool {
 	b := v.Block
-	_ = b
 	// match: (MULA (MOVWconst [c]) x a)
 	// cond: int32(c) == -1
 	// result: (SUB a x)
 	for {
-		_ = v.Args[2]
+		a := v.Args[2]
 		v_0 := v.Args[0]
 		if v_0.Op != OpARMMOVWconst {
 			break
 		}
 		c := v_0.AuxInt
 		x := v.Args[1]
-		a := v.Args[2]
 		if !(int32(c) == -1) {
 			break
 		}
@@ -10381,37 +9594,27 @@ func rewriteValueARM_OpARMMULA_10(v *Value) bool {
 		return true
 	}
 	// match: (MULA (MOVWconst [0]) _ a)
-	// cond:
 	// result: a
 	for {
-		_ = v.Args[2]
-		v_0 := v.Args[0]
-		if v_0.Op != OpARMMOVWconst {
-			break
-		}
-		if v_0.AuxInt != 0 {
-			break
-		}
 		a := v.Args[2]
+		v_0 := v.Args[0]
+		if v_0.Op != OpARMMOVWconst || v_0.AuxInt != 0 {
+			break
+		}
 		v.reset(OpCopy)
 		v.Type = a.Type
 		v.AddArg(a)
 		return true
 	}
 	// match: (MULA (MOVWconst [1]) x a)
-	// cond:
 	// result: (ADD x a)
 	for {
-		_ = v.Args[2]
+		a := v.Args[2]
 		v_0 := v.Args[0]
-		if v_0.Op != OpARMMOVWconst {
-			break
-		}
-		if v_0.AuxInt != 1 {
+		if v_0.Op != OpARMMOVWconst || v_0.AuxInt != 1 {
 			break
 		}
 		x := v.Args[1]
-		a := v.Args[2]
 		v.reset(OpARMADD)
 		v.AddArg(x)
 		v.AddArg(a)
@@ -10421,14 +9624,13 @@ func rewriteValueARM_OpARMMULA_10(v *Value) bool {
 	// cond: isPowerOfTwo(c)
 	// result: (ADD (SLLconst <x.Type> [log2(c)] x) a)
 	for {
-		_ = v.Args[2]
+		a := v.Args[2]
 		v_0 := v.Args[0]
 		if v_0.Op != OpARMMOVWconst {
 			break
 		}
 		c := v_0.AuxInt
 		x := v.Args[1]
-		a := v.Args[2]
 		if !(isPowerOfTwo(c)) {
 			break
 		}
@@ -10444,14 +9646,13 @@ func rewriteValueARM_OpARMMULA_10(v *Value) bool {
 	// cond: isPowerOfTwo(c-1) && int32(c) >= 3
 	// result: (ADD (ADDshiftLL <x.Type> x x [log2(c-1)]) a)
 	for {
-		_ = v.Args[2]
+		a := v.Args[2]
 		v_0 := v.Args[0]
 		if v_0.Op != OpARMMOVWconst {
 			break
 		}
 		c := v_0.AuxInt
 		x := v.Args[1]
-		a := v.Args[2]
 		if !(isPowerOfTwo(c-1) && int32(c) >= 3) {
 			break
 		}
@@ -10468,14 +9669,13 @@ func rewriteValueARM_OpARMMULA_10(v *Value) bool {
 	// cond: isPowerOfTwo(c+1) && int32(c) >= 7
 	// result: (ADD (RSBshiftLL <x.Type> x x [log2(c+1)]) a)
 	for {
-		_ = v.Args[2]
+		a := v.Args[2]
 		v_0 := v.Args[0]
 		if v_0.Op != OpARMMOVWconst {
 			break
 		}
 		c := v_0.AuxInt
 		x := v.Args[1]
-		a := v.Args[2]
 		if !(isPowerOfTwo(c+1) && int32(c) >= 7) {
 			break
 		}
@@ -10492,14 +9692,13 @@ func rewriteValueARM_OpARMMULA_10(v *Value) bool {
 	// cond: c%3 == 0 && isPowerOfTwo(c/3) && is32Bit(c)
 	// result: (ADD (SLLconst <x.Type> [log2(c/3)] (ADDshiftLL <x.Type> x x [1])) a)
 	for {
-		_ = v.Args[2]
+		a := v.Args[2]
 		v_0 := v.Args[0]
 		if v_0.Op != OpARMMOVWconst {
 			break
 		}
 		c := v_0.AuxInt
 		x := v.Args[1]
-		a := v.Args[2]
 		if !(c%3 == 0 && isPowerOfTwo(c/3) && is32Bit(c)) {
 			break
 		}
@@ -10519,14 +9718,13 @@ func rewriteValueARM_OpARMMULA_10(v *Value) bool {
 	// cond: c%5 == 0 && isPowerOfTwo(c/5) && is32Bit(c)
 	// result: (ADD (SLLconst <x.Type> [log2(c/5)] (ADDshiftLL <x.Type> x x [2])) a)
 	for {
-		_ = v.Args[2]
+		a := v.Args[2]
 		v_0 := v.Args[0]
 		if v_0.Op != OpARMMOVWconst {
 			break
 		}
 		c := v_0.AuxInt
 		x := v.Args[1]
-		a := v.Args[2]
 		if !(c%5 == 0 && isPowerOfTwo(c/5) && is32Bit(c)) {
 			break
 		}
@@ -10546,14 +9744,13 @@ func rewriteValueARM_OpARMMULA_10(v *Value) bool {
 	// cond: c%7 == 0 && isPowerOfTwo(c/7) && is32Bit(c)
 	// result: (ADD (SLLconst <x.Type> [log2(c/7)] (RSBshiftLL <x.Type> x x [3])) a)
 	for {
-		_ = v.Args[2]
+		a := v.Args[2]
 		v_0 := v.Args[0]
 		if v_0.Op != OpARMMOVWconst {
 			break
 		}
 		c := v_0.AuxInt
 		x := v.Args[1]
-		a := v.Args[2]
 		if !(c%7 == 0 && isPowerOfTwo(c/7) && is32Bit(c)) {
 			break
 		}
@@ -10573,14 +9770,13 @@ func rewriteValueARM_OpARMMULA_10(v *Value) bool {
 	// cond: c%9 == 0 && isPowerOfTwo(c/9) && is32Bit(c)
 	// result: (ADD (SLLconst <x.Type> [log2(c/9)] (ADDshiftLL <x.Type> x x [3])) a)
 	for {
-		_ = v.Args[2]
+		a := v.Args[2]
 		v_0 := v.Args[0]
 		if v_0.Op != OpARMMOVWconst {
 			break
 		}
 		c := v_0.AuxInt
 		x := v.Args[1]
-		a := v.Args[2]
 		if !(c%9 == 0 && isPowerOfTwo(c/9) && is32Bit(c)) {
 			break
 		}
@@ -10600,10 +9796,9 @@ func rewriteValueARM_OpARMMULA_10(v *Value) bool {
 }
 func rewriteValueARM_OpARMMULA_20(v *Value) bool {
 	// match: (MULA (MOVWconst [c]) (MOVWconst [d]) a)
-	// cond:
 	// result: (ADDconst [int64(int32(c*d))] a)
 	for {
-		_ = v.Args[2]
+		a := v.Args[2]
 		v_0 := v.Args[0]
 		if v_0.Op != OpARMMOVWconst {
 			break
@@ -10614,7 +9809,6 @@ func rewriteValueARM_OpARMMULA_20(v *Value) bool {
 			break
 		}
 		d := v_1.AuxInt
-		a := v.Args[2]
 		v.reset(OpARMADDconst)
 		v.AuxInt = int64(int32(c * d))
 		v.AddArg(a)
@@ -10627,13 +9821,12 @@ func rewriteValueARM_OpARMMULD_0(v *Value) bool {
 	// cond: objabi.GOARM >= 6
 	// result: (NMULD x y)
 	for {
-		_ = v.Args[1]
+		y := v.Args[1]
 		v_0 := v.Args[0]
 		if v_0.Op != OpARMNEGD {
 			break
 		}
 		x := v_0.Args[0]
-		y := v.Args[1]
 		if !(objabi.GOARM >= 6) {
 			break
 		}
@@ -10668,13 +9861,12 @@ func rewriteValueARM_OpARMMULF_0(v *Value) bool {
 	// cond: objabi.GOARM >= 6
 	// result: (NMULF x y)
 	for {
-		_ = v.Args[1]
+		y := v.Args[1]
 		v_0 := v.Args[0]
 		if v_0.Op != OpARMNEGF {
 			break
 		}
 		x := v_0.Args[0]
-		y := v.Args[1]
 		if !(objabi.GOARM >= 6) {
 			break
 		}
@@ -10706,19 +9898,17 @@ func rewriteValueARM_OpARMMULF_0(v *Value) bool {
 }
 func rewriteValueARM_OpARMMULS_0(v *Value) bool {
 	b := v.Block
-	_ = b
 	// match: (MULS x (MOVWconst [c]) a)
 	// cond: int32(c) == -1
 	// result: (ADD a x)
 	for {
-		_ = v.Args[2]
+		a := v.Args[2]
 		x := v.Args[0]
 		v_1 := v.Args[1]
 		if v_1.Op != OpARMMOVWconst {
 			break
 		}
 		c := v_1.AuxInt
-		a := v.Args[2]
 		if !(int32(c) == -1) {
 			break
 		}
@@ -10728,37 +9918,27 @@ func rewriteValueARM_OpARMMULS_0(v *Value) bool {
 		return true
 	}
 	// match: (MULS _ (MOVWconst [0]) a)
-	// cond:
 	// result: a
 	for {
-		_ = v.Args[2]
-		v_1 := v.Args[1]
-		if v_1.Op != OpARMMOVWconst {
-			break
-		}
-		if v_1.AuxInt != 0 {
-			break
-		}
 		a := v.Args[2]
+		v_1 := v.Args[1]
+		if v_1.Op != OpARMMOVWconst || v_1.AuxInt != 0 {
+			break
+		}
 		v.reset(OpCopy)
 		v.Type = a.Type
 		v.AddArg(a)
 		return true
 	}
 	// match: (MULS x (MOVWconst [1]) a)
-	// cond:
 	// result: (RSB x a)
 	for {
-		_ = v.Args[2]
+		a := v.Args[2]
 		x := v.Args[0]
 		v_1 := v.Args[1]
-		if v_1.Op != OpARMMOVWconst {
+		if v_1.Op != OpARMMOVWconst || v_1.AuxInt != 1 {
 			break
 		}
-		if v_1.AuxInt != 1 {
-			break
-		}
-		a := v.Args[2]
 		v.reset(OpARMRSB)
 		v.AddArg(x)
 		v.AddArg(a)
@@ -10768,14 +9948,13 @@ func rewriteValueARM_OpARMMULS_0(v *Value) bool {
 	// cond: isPowerOfTwo(c)
 	// result: (RSB (SLLconst <x.Type> [log2(c)] x) a)
 	for {
-		_ = v.Args[2]
+		a := v.Args[2]
 		x := v.Args[0]
 		v_1 := v.Args[1]
 		if v_1.Op != OpARMMOVWconst {
 			break
 		}
 		c := v_1.AuxInt
-		a := v.Args[2]
 		if !(isPowerOfTwo(c)) {
 			break
 		}
@@ -10791,14 +9970,13 @@ func rewriteValueARM_OpARMMULS_0(v *Value) bool {
 	// cond: isPowerOfTwo(c-1) && int32(c) >= 3
 	// result: (RSB (ADDshiftLL <x.Type> x x [log2(c-1)]) a)
 	for {
-		_ = v.Args[2]
+		a := v.Args[2]
 		x := v.Args[0]
 		v_1 := v.Args[1]
 		if v_1.Op != OpARMMOVWconst {
 			break
 		}
 		c := v_1.AuxInt
-		a := v.Args[2]
 		if !(isPowerOfTwo(c-1) && int32(c) >= 3) {
 			break
 		}
@@ -10815,14 +9993,13 @@ func rewriteValueARM_OpARMMULS_0(v *Value) bool {
 	// cond: isPowerOfTwo(c+1) && int32(c) >= 7
 	// result: (RSB (RSBshiftLL <x.Type> x x [log2(c+1)]) a)
 	for {
-		_ = v.Args[2]
+		a := v.Args[2]
 		x := v.Args[0]
 		v_1 := v.Args[1]
 		if v_1.Op != OpARMMOVWconst {
 			break
 		}
 		c := v_1.AuxInt
-		a := v.Args[2]
 		if !(isPowerOfTwo(c+1) && int32(c) >= 7) {
 			break
 		}
@@ -10839,14 +10016,13 @@ func rewriteValueARM_OpARMMULS_0(v *Value) bool {
 	// cond: c%3 == 0 && isPowerOfTwo(c/3) && is32Bit(c)
 	// result: (RSB (SLLconst <x.Type> [log2(c/3)] (ADDshiftLL <x.Type> x x [1])) a)
 	for {
-		_ = v.Args[2]
+		a := v.Args[2]
 		x := v.Args[0]
 		v_1 := v.Args[1]
 		if v_1.Op != OpARMMOVWconst {
 			break
 		}
 		c := v_1.AuxInt
-		a := v.Args[2]
 		if !(c%3 == 0 && isPowerOfTwo(c/3) && is32Bit(c)) {
 			break
 		}
@@ -10866,14 +10042,13 @@ func rewriteValueARM_OpARMMULS_0(v *Value) bool {
 	// cond: c%5 == 0 && isPowerOfTwo(c/5) && is32Bit(c)
 	// result: (RSB (SLLconst <x.Type> [log2(c/5)] (ADDshiftLL <x.Type> x x [2])) a)
 	for {
-		_ = v.Args[2]
+		a := v.Args[2]
 		x := v.Args[0]
 		v_1 := v.Args[1]
 		if v_1.Op != OpARMMOVWconst {
 			break
 		}
 		c := v_1.AuxInt
-		a := v.Args[2]
 		if !(c%5 == 0 && isPowerOfTwo(c/5) && is32Bit(c)) {
 			break
 		}
@@ -10893,14 +10068,13 @@ func rewriteValueARM_OpARMMULS_0(v *Value) bool {
 	// cond: c%7 == 0 && isPowerOfTwo(c/7) && is32Bit(c)
 	// result: (RSB (SLLconst <x.Type> [log2(c/7)] (RSBshiftLL <x.Type> x x [3])) a)
 	for {
-		_ = v.Args[2]
+		a := v.Args[2]
 		x := v.Args[0]
 		v_1 := v.Args[1]
 		if v_1.Op != OpARMMOVWconst {
 			break
 		}
 		c := v_1.AuxInt
-		a := v.Args[2]
 		if !(c%7 == 0 && isPowerOfTwo(c/7) && is32Bit(c)) {
 			break
 		}
@@ -10920,14 +10094,13 @@ func rewriteValueARM_OpARMMULS_0(v *Value) bool {
 	// cond: c%9 == 0 && isPowerOfTwo(c/9) && is32Bit(c)
 	// result: (RSB (SLLconst <x.Type> [log2(c/9)] (ADDshiftLL <x.Type> x x [3])) a)
 	for {
-		_ = v.Args[2]
+		a := v.Args[2]
 		x := v.Args[0]
 		v_1 := v.Args[1]
 		if v_1.Op != OpARMMOVWconst {
 			break
 		}
 		c := v_1.AuxInt
-		a := v.Args[2]
 		if !(c%9 == 0 && isPowerOfTwo(c/9) && is32Bit(c)) {
 			break
 		}
@@ -10947,19 +10120,17 @@ func rewriteValueARM_OpARMMULS_0(v *Value) bool {
 }
 func rewriteValueARM_OpARMMULS_10(v *Value) bool {
 	b := v.Block
-	_ = b
 	// match: (MULS (MOVWconst [c]) x a)
 	// cond: int32(c) == -1
 	// result: (ADD a x)
 	for {
-		_ = v.Args[2]
+		a := v.Args[2]
 		v_0 := v.Args[0]
 		if v_0.Op != OpARMMOVWconst {
 			break
 		}
 		c := v_0.AuxInt
 		x := v.Args[1]
-		a := v.Args[2]
 		if !(int32(c) == -1) {
 			break
 		}
@@ -10969,37 +10140,27 @@ func rewriteValueARM_OpARMMULS_10(v *Value) bool {
 		return true
 	}
 	// match: (MULS (MOVWconst [0]) _ a)
-	// cond:
 	// result: a
 	for {
-		_ = v.Args[2]
-		v_0 := v.Args[0]
-		if v_0.Op != OpARMMOVWconst {
-			break
-		}
-		if v_0.AuxInt != 0 {
-			break
-		}
 		a := v.Args[2]
+		v_0 := v.Args[0]
+		if v_0.Op != OpARMMOVWconst || v_0.AuxInt != 0 {
+			break
+		}
 		v.reset(OpCopy)
 		v.Type = a.Type
 		v.AddArg(a)
 		return true
 	}
 	// match: (MULS (MOVWconst [1]) x a)
-	// cond:
 	// result: (RSB x a)
 	for {
-		_ = v.Args[2]
+		a := v.Args[2]
 		v_0 := v.Args[0]
-		if v_0.Op != OpARMMOVWconst {
-			break
-		}
-		if v_0.AuxInt != 1 {
+		if v_0.Op != OpARMMOVWconst || v_0.AuxInt != 1 {
 			break
 		}
 		x := v.Args[1]
-		a := v.Args[2]
 		v.reset(OpARMRSB)
 		v.AddArg(x)
 		v.AddArg(a)
@@ -11009,14 +10170,13 @@ func rewriteValueARM_OpARMMULS_10(v *Value) bool {
 	// cond: isPowerOfTwo(c)
 	// result: (RSB (SLLconst <x.Type> [log2(c)] x) a)
 	for {
-		_ = v.Args[2]
+		a := v.Args[2]
 		v_0 := v.Args[0]
 		if v_0.Op != OpARMMOVWconst {
 			break
 		}
 		c := v_0.AuxInt
 		x := v.Args[1]
-		a := v.Args[2]
 		if !(isPowerOfTwo(c)) {
 			break
 		}
@@ -11032,14 +10192,13 @@ func rewriteValueARM_OpARMMULS_10(v *Value) bool {
 	// cond: isPowerOfTwo(c-1) && int32(c) >= 3
 	// result: (RSB (ADDshiftLL <x.Type> x x [log2(c-1)]) a)
 	for {
-		_ = v.Args[2]
+		a := v.Args[2]
 		v_0 := v.Args[0]
 		if v_0.Op != OpARMMOVWconst {
 			break
 		}
 		c := v_0.AuxInt
 		x := v.Args[1]
-		a := v.Args[2]
 		if !(isPowerOfTwo(c-1) && int32(c) >= 3) {
 			break
 		}
@@ -11056,14 +10215,13 @@ func rewriteValueARM_OpARMMULS_10(v *Value) bool {
 	// cond: isPowerOfTwo(c+1) && int32(c) >= 7
 	// result: (RSB (RSBshiftLL <x.Type> x x [log2(c+1)]) a)
 	for {
-		_ = v.Args[2]
+		a := v.Args[2]
 		v_0 := v.Args[0]
 		if v_0.Op != OpARMMOVWconst {
 			break
 		}
 		c := v_0.AuxInt
 		x := v.Args[1]
-		a := v.Args[2]
 		if !(isPowerOfTwo(c+1) && int32(c) >= 7) {
 			break
 		}
@@ -11080,14 +10238,13 @@ func rewriteValueARM_OpARMMULS_10(v *Value) bool {
 	// cond: c%3 == 0 && isPowerOfTwo(c/3) && is32Bit(c)
 	// result: (RSB (SLLconst <x.Type> [log2(c/3)] (ADDshiftLL <x.Type> x x [1])) a)
 	for {
-		_ = v.Args[2]
+		a := v.Args[2]
 		v_0 := v.Args[0]
 		if v_0.Op != OpARMMOVWconst {
 			break
 		}
 		c := v_0.AuxInt
 		x := v.Args[1]
-		a := v.Args[2]
 		if !(c%3 == 0 && isPowerOfTwo(c/3) && is32Bit(c)) {
 			break
 		}
@@ -11107,14 +10264,13 @@ func rewriteValueARM_OpARMMULS_10(v *Value) bool {
 	// cond: c%5 == 0 && isPowerOfTwo(c/5) && is32Bit(c)
 	// result: (RSB (SLLconst <x.Type> [log2(c/5)] (ADDshiftLL <x.Type> x x [2])) a)
 	for {
-		_ = v.Args[2]
+		a := v.Args[2]
 		v_0 := v.Args[0]
 		if v_0.Op != OpARMMOVWconst {
 			break
 		}
 		c := v_0.AuxInt
 		x := v.Args[1]
-		a := v.Args[2]
 		if !(c%5 == 0 && isPowerOfTwo(c/5) && is32Bit(c)) {
 			break
 		}
@@ -11134,14 +10290,13 @@ func rewriteValueARM_OpARMMULS_10(v *Value) bool {
 	// cond: c%7 == 0 && isPowerOfTwo(c/7) && is32Bit(c)
 	// result: (RSB (SLLconst <x.Type> [log2(c/7)] (RSBshiftLL <x.Type> x x [3])) a)
 	for {
-		_ = v.Args[2]
+		a := v.Args[2]
 		v_0 := v.Args[0]
 		if v_0.Op != OpARMMOVWconst {
 			break
 		}
 		c := v_0.AuxInt
 		x := v.Args[1]
-		a := v.Args[2]
 		if !(c%7 == 0 && isPowerOfTwo(c/7) && is32Bit(c)) {
 			break
 		}
@@ -11161,14 +10316,13 @@ func rewriteValueARM_OpARMMULS_10(v *Value) bool {
 	// cond: c%9 == 0 && isPowerOfTwo(c/9) && is32Bit(c)
 	// result: (RSB (SLLconst <x.Type> [log2(c/9)] (ADDshiftLL <x.Type> x x [3])) a)
 	for {
-		_ = v.Args[2]
+		a := v.Args[2]
 		v_0 := v.Args[0]
 		if v_0.Op != OpARMMOVWconst {
 			break
 		}
 		c := v_0.AuxInt
 		x := v.Args[1]
-		a := v.Args[2]
 		if !(c%9 == 0 && isPowerOfTwo(c/9) && is32Bit(c)) {
 			break
 		}
@@ -11188,10 +10342,9 @@ func rewriteValueARM_OpARMMULS_10(v *Value) bool {
 }
 func rewriteValueARM_OpARMMULS_20(v *Value) bool {
 	// match: (MULS (MOVWconst [c]) (MOVWconst [d]) a)
-	// cond:
 	// result: (SUBconst [int64(int32(c*d))] a)
 	for {
-		_ = v.Args[2]
+		a := v.Args[2]
 		v_0 := v.Args[0]
 		if v_0.Op != OpARMMOVWconst {
 			break
@@ -11202,7 +10355,6 @@ func rewriteValueARM_OpARMMULS_20(v *Value) bool {
 			break
 		}
 		d := v_1.AuxInt
-		a := v.Args[2]
 		v.reset(OpARMSUBconst)
 		v.AuxInt = int64(int32(c * d))
 		v.AddArg(a)
@@ -11212,7 +10364,6 @@ func rewriteValueARM_OpARMMULS_20(v *Value) bool {
 }
 func rewriteValueARM_OpARMMVN_0(v *Value) bool {
 	// match: (MVN (MOVWconst [c]))
-	// cond:
 	// result: (MOVWconst [^c])
 	for {
 		v_0 := v.Args[0]
@@ -11225,7 +10376,6 @@ func rewriteValueARM_OpARMMVN_0(v *Value) bool {
 		return true
 	}
 	// match: (MVN (SLLconst [c] x))
-	// cond:
 	// result: (MVNshiftLL x [c])
 	for {
 		v_0 := v.Args[0]
@@ -11240,7 +10390,6 @@ func rewriteValueARM_OpARMMVN_0(v *Value) bool {
 		return true
 	}
 	// match: (MVN (SRLconst [c] x))
-	// cond:
 	// result: (MVNshiftRL x [c])
 	for {
 		v_0 := v.Args[0]
@@ -11255,7 +10404,6 @@ func rewriteValueARM_OpARMMVN_0(v *Value) bool {
 		return true
 	}
 	// match: (MVN (SRAconst [c] x))
-	// cond:
 	// result: (MVNshiftRA x [c])
 	for {
 		v_0 := v.Args[0]
@@ -11270,48 +10418,42 @@ func rewriteValueARM_OpARMMVN_0(v *Value) bool {
 		return true
 	}
 	// match: (MVN (SLL x y))
-	// cond:
 	// result: (MVNshiftLLreg x y)
 	for {
 		v_0 := v.Args[0]
 		if v_0.Op != OpARMSLL {
 			break
 		}
-		_ = v_0.Args[1]
-		x := v_0.Args[0]
 		y := v_0.Args[1]
+		x := v_0.Args[0]
 		v.reset(OpARMMVNshiftLLreg)
 		v.AddArg(x)
 		v.AddArg(y)
 		return true
 	}
 	// match: (MVN (SRL x y))
-	// cond:
 	// result: (MVNshiftRLreg x y)
 	for {
 		v_0 := v.Args[0]
 		if v_0.Op != OpARMSRL {
 			break
 		}
-		_ = v_0.Args[1]
-		x := v_0.Args[0]
 		y := v_0.Args[1]
+		x := v_0.Args[0]
 		v.reset(OpARMMVNshiftRLreg)
 		v.AddArg(x)
 		v.AddArg(y)
 		return true
 	}
 	// match: (MVN (SRA x y))
-	// cond:
 	// result: (MVNshiftRAreg x y)
 	for {
 		v_0 := v.Args[0]
 		if v_0.Op != OpARMSRA {
 			break
 		}
-		_ = v_0.Args[1]
-		x := v_0.Args[0]
 		y := v_0.Args[1]
+		x := v_0.Args[0]
 		v.reset(OpARMMVNshiftRAreg)
 		v.AddArg(x)
 		v.AddArg(y)
@@ -11321,7 +10463,6 @@ func rewriteValueARM_OpARMMVN_0(v *Value) bool {
 }
 func rewriteValueARM_OpARMMVNshiftLL_0(v *Value) bool {
 	// match: (MVNshiftLL (MOVWconst [c]) [d])
-	// cond:
 	// result: (MOVWconst [^int64(uint32(c)<<uint64(d))])
 	for {
 		d := v.AuxInt
@@ -11338,7 +10479,6 @@ func rewriteValueARM_OpARMMVNshiftLL_0(v *Value) bool {
 }
 func rewriteValueARM_OpARMMVNshiftLLreg_0(v *Value) bool {
 	// match: (MVNshiftLLreg x (MOVWconst [c]))
-	// cond:
 	// result: (MVNshiftLL x [c])
 	for {
 		_ = v.Args[1]
@@ -11357,7 +10497,6 @@ func rewriteValueARM_OpARMMVNshiftLLreg_0(v *Value) bool {
 }
 func rewriteValueARM_OpARMMVNshiftRA_0(v *Value) bool {
 	// match: (MVNshiftRA (MOVWconst [c]) [d])
-	// cond:
 	// result: (MOVWconst [^int64(int32(c)>>uint64(d))])
 	for {
 		d := v.AuxInt
@@ -11374,7 +10513,6 @@ func rewriteValueARM_OpARMMVNshiftRA_0(v *Value) bool {
 }
 func rewriteValueARM_OpARMMVNshiftRAreg_0(v *Value) bool {
 	// match: (MVNshiftRAreg x (MOVWconst [c]))
-	// cond:
 	// result: (MVNshiftRA x [c])
 	for {
 		_ = v.Args[1]
@@ -11393,7 +10531,6 @@ func rewriteValueARM_OpARMMVNshiftRAreg_0(v *Value) bool {
 }
 func rewriteValueARM_OpARMMVNshiftRL_0(v *Value) bool {
 	// match: (MVNshiftRL (MOVWconst [c]) [d])
-	// cond:
 	// result: (MOVWconst [^int64(uint32(c)>>uint64(d))])
 	for {
 		d := v.AuxInt
@@ -11410,7 +10547,6 @@ func rewriteValueARM_OpARMMVNshiftRL_0(v *Value) bool {
 }
 func rewriteValueARM_OpARMMVNshiftRLreg_0(v *Value) bool {
 	// match: (MVNshiftRLreg x (MOVWconst [c]))
-	// cond:
 	// result: (MVNshiftRL x [c])
 	for {
 		_ = v.Args[1]
@@ -11436,9 +10572,8 @@ func rewriteValueARM_OpARMNEGD_0(v *Value) bool {
 		if v_0.Op != OpARMMULD {
 			break
 		}
-		_ = v_0.Args[1]
-		x := v_0.Args[0]
 		y := v_0.Args[1]
+		x := v_0.Args[0]
 		if !(objabi.GOARM >= 6) {
 			break
 		}
@@ -11458,9 +10593,8 @@ func rewriteValueARM_OpARMNEGF_0(v *Value) bool {
 		if v_0.Op != OpARMMULF {
 			break
 		}
-		_ = v_0.Args[1]
-		x := v_0.Args[0]
 		y := v_0.Args[1]
+		x := v_0.Args[0]
 		if !(objabi.GOARM >= 6) {
 			break
 		}
@@ -11473,23 +10607,20 @@ func rewriteValueARM_OpARMNEGF_0(v *Value) bool {
 }
 func rewriteValueARM_OpARMNMULD_0(v *Value) bool {
 	// match: (NMULD (NEGD x) y)
-	// cond:
 	// result: (MULD x y)
 	for {
-		_ = v.Args[1]
+		y := v.Args[1]
 		v_0 := v.Args[0]
 		if v_0.Op != OpARMNEGD {
 			break
 		}
 		x := v_0.Args[0]
-		y := v.Args[1]
 		v.reset(OpARMMULD)
 		v.AddArg(x)
 		v.AddArg(y)
 		return true
 	}
 	// match: (NMULD y (NEGD x))
-	// cond:
 	// result: (MULD x y)
 	for {
 		_ = v.Args[1]
@@ -11508,23 +10639,20 @@ func rewriteValueARM_OpARMNMULD_0(v *Value) bool {
 }
 func rewriteValueARM_OpARMNMULF_0(v *Value) bool {
 	// match: (NMULF (NEGF x) y)
-	// cond:
 	// result: (MULF x y)
 	for {
-		_ = v.Args[1]
+		y := v.Args[1]
 		v_0 := v.Args[0]
 		if v_0.Op != OpARMNEGF {
 			break
 		}
 		x := v_0.Args[0]
-		y := v.Args[1]
 		v.reset(OpARMMULF)
 		v.AddArg(x)
 		v.AddArg(y)
 		return true
 	}
 	// match: (NMULF y (NEGF x))
-	// cond:
 	// result: (MULF x y)
 	for {
 		_ = v.Args[1]
@@ -11543,7 +10671,6 @@ func rewriteValueARM_OpARMNMULF_0(v *Value) bool {
 }
 func rewriteValueARM_OpARMNotEqual_0(v *Value) bool {
 	// match: (NotEqual (FlagEQ))
-	// cond:
 	// result: (MOVWconst [0])
 	for {
 		v_0 := v.Args[0]
@@ -11555,7 +10682,6 @@ func rewriteValueARM_OpARMNotEqual_0(v *Value) bool {
 		return true
 	}
 	// match: (NotEqual (FlagLT_ULT))
-	// cond:
 	// result: (MOVWconst [1])
 	for {
 		v_0 := v.Args[0]
@@ -11567,7 +10693,6 @@ func rewriteValueARM_OpARMNotEqual_0(v *Value) bool {
 		return true
 	}
 	// match: (NotEqual (FlagLT_UGT))
-	// cond:
 	// result: (MOVWconst [1])
 	for {
 		v_0 := v.Args[0]
@@ -11579,7 +10704,6 @@ func rewriteValueARM_OpARMNotEqual_0(v *Value) bool {
 		return true
 	}
 	// match: (NotEqual (FlagGT_ULT))
-	// cond:
 	// result: (MOVWconst [1])
 	for {
 		v_0 := v.Args[0]
@@ -11591,7 +10715,6 @@ func rewriteValueARM_OpARMNotEqual_0(v *Value) bool {
 		return true
 	}
 	// match: (NotEqual (FlagGT_UGT))
-	// cond:
 	// result: (MOVWconst [1])
 	for {
 		v_0 := v.Args[0]
@@ -11603,7 +10726,6 @@ func rewriteValueARM_OpARMNotEqual_0(v *Value) bool {
 		return true
 	}
 	// match: (NotEqual (InvertFlags x))
-	// cond:
 	// result: (NotEqual x)
 	for {
 		v_0 := v.Args[0]
@@ -11619,7 +10741,6 @@ func rewriteValueARM_OpARMNotEqual_0(v *Value) bool {
 }
 func rewriteValueARM_OpARMOR_0(v *Value) bool {
 	// match: (OR x (MOVWconst [c]))
-	// cond:
 	// result: (ORconst [c] x)
 	for {
 		_ = v.Args[1]
@@ -11635,23 +10756,20 @@ func rewriteValueARM_OpARMOR_0(v *Value) bool {
 		return true
 	}
 	// match: (OR (MOVWconst [c]) x)
-	// cond:
 	// result: (ORconst [c] x)
 	for {
-		_ = v.Args[1]
+		x := v.Args[1]
 		v_0 := v.Args[0]
 		if v_0.Op != OpARMMOVWconst {
 			break
 		}
 		c := v_0.AuxInt
-		x := v.Args[1]
 		v.reset(OpARMORconst)
 		v.AuxInt = c
 		v.AddArg(x)
 		return true
 	}
 	// match: (OR x (SLLconst [c] y))
-	// cond:
 	// result: (ORshiftLL x y [c])
 	for {
 		_ = v.Args[1]
@@ -11669,17 +10787,15 @@ func rewriteValueARM_OpARMOR_0(v *Value) bool {
 		return true
 	}
 	// match: (OR (SLLconst [c] y) x)
-	// cond:
 	// result: (ORshiftLL x y [c])
 	for {
-		_ = v.Args[1]
+		x := v.Args[1]
 		v_0 := v.Args[0]
 		if v_0.Op != OpARMSLLconst {
 			break
 		}
 		c := v_0.AuxInt
 		y := v_0.Args[0]
-		x := v.Args[1]
 		v.reset(OpARMORshiftLL)
 		v.AuxInt = c
 		v.AddArg(x)
@@ -11687,7 +10803,6 @@ func rewriteValueARM_OpARMOR_0(v *Value) bool {
 		return true
 	}
 	// match: (OR x (SRLconst [c] y))
-	// cond:
 	// result: (ORshiftRL x y [c])
 	for {
 		_ = v.Args[1]
@@ -11705,17 +10820,15 @@ func rewriteValueARM_OpARMOR_0(v *Value) bool {
 		return true
 	}
 	// match: (OR (SRLconst [c] y) x)
-	// cond:
 	// result: (ORshiftRL x y [c])
 	for {
-		_ = v.Args[1]
+		x := v.Args[1]
 		v_0 := v.Args[0]
 		if v_0.Op != OpARMSRLconst {
 			break
 		}
 		c := v_0.AuxInt
 		y := v_0.Args[0]
-		x := v.Args[1]
 		v.reset(OpARMORshiftRL)
 		v.AuxInt = c
 		v.AddArg(x)
@@ -11723,7 +10836,6 @@ func rewriteValueARM_OpARMOR_0(v *Value) bool {
 		return true
 	}
 	// match: (OR x (SRAconst [c] y))
-	// cond:
 	// result: (ORshiftRA x y [c])
 	for {
 		_ = v.Args[1]
@@ -11741,17 +10853,15 @@ func rewriteValueARM_OpARMOR_0(v *Value) bool {
 		return true
 	}
 	// match: (OR (SRAconst [c] y) x)
-	// cond:
 	// result: (ORshiftRA x y [c])
 	for {
-		_ = v.Args[1]
+		x := v.Args[1]
 		v_0 := v.Args[0]
 		if v_0.Op != OpARMSRAconst {
 			break
 		}
 		c := v_0.AuxInt
 		y := v_0.Args[0]
-		x := v.Args[1]
 		v.reset(OpARMORshiftRA)
 		v.AuxInt = c
 		v.AddArg(x)
@@ -11759,7 +10869,6 @@ func rewriteValueARM_OpARMOR_0(v *Value) bool {
 		return true
 	}
 	// match: (OR x (SLL y z))
-	// cond:
 	// result: (ORshiftLLreg x y z)
 	for {
 		_ = v.Args[1]
@@ -11768,9 +10877,8 @@ func rewriteValueARM_OpARMOR_0(v *Value) bool {
 		if v_1.Op != OpARMSLL {
 			break
 		}
-		_ = v_1.Args[1]
-		y := v_1.Args[0]
 		z := v_1.Args[1]
+		y := v_1.Args[0]
 		v.reset(OpARMORshiftLLreg)
 		v.AddArg(x)
 		v.AddArg(y)
@@ -11778,18 +10886,15 @@ func rewriteValueARM_OpARMOR_0(v *Value) bool {
 		return true
 	}
 	// match: (OR (SLL y z) x)
-	// cond:
 	// result: (ORshiftLLreg x y z)
 	for {
-		_ = v.Args[1]
+		x := v.Args[1]
 		v_0 := v.Args[0]
 		if v_0.Op != OpARMSLL {
 			break
 		}
-		_ = v_0.Args[1]
-		y := v_0.Args[0]
 		z := v_0.Args[1]
-		x := v.Args[1]
+		y := v_0.Args[0]
 		v.reset(OpARMORshiftLLreg)
 		v.AddArg(x)
 		v.AddArg(y)
@@ -11800,7 +10905,6 @@ func rewriteValueARM_OpARMOR_0(v *Value) bool {
 }
 func rewriteValueARM_OpARMOR_10(v *Value) bool {
 	// match: (OR x (SRL y z))
-	// cond:
 	// result: (ORshiftRLreg x y z)
 	for {
 		_ = v.Args[1]
@@ -11809,9 +10913,8 @@ func rewriteValueARM_OpARMOR_10(v *Value) bool {
 		if v_1.Op != OpARMSRL {
 			break
 		}
-		_ = v_1.Args[1]
-		y := v_1.Args[0]
 		z := v_1.Args[1]
+		y := v_1.Args[0]
 		v.reset(OpARMORshiftRLreg)
 		v.AddArg(x)
 		v.AddArg(y)
@@ -11819,18 +10922,15 @@ func rewriteValueARM_OpARMOR_10(v *Value) bool {
 		return true
 	}
 	// match: (OR (SRL y z) x)
-	// cond:
 	// result: (ORshiftRLreg x y z)
 	for {
-		_ = v.Args[1]
+		x := v.Args[1]
 		v_0 := v.Args[0]
 		if v_0.Op != OpARMSRL {
 			break
 		}
-		_ = v_0.Args[1]
-		y := v_0.Args[0]
 		z := v_0.Args[1]
-		x := v.Args[1]
+		y := v_0.Args[0]
 		v.reset(OpARMORshiftRLreg)
 		v.AddArg(x)
 		v.AddArg(y)
@@ -11838,7 +10938,6 @@ func rewriteValueARM_OpARMOR_10(v *Value) bool {
 		return true
 	}
 	// match: (OR x (SRA y z))
-	// cond:
 	// result: (ORshiftRAreg x y z)
 	for {
 		_ = v.Args[1]
@@ -11847,9 +10946,8 @@ func rewriteValueARM_OpARMOR_10(v *Value) bool {
 		if v_1.Op != OpARMSRA {
 			break
 		}
-		_ = v_1.Args[1]
-		y := v_1.Args[0]
 		z := v_1.Args[1]
+		y := v_1.Args[0]
 		v.reset(OpARMORshiftRAreg)
 		v.AddArg(x)
 		v.AddArg(y)
@@ -11857,18 +10955,15 @@ func rewriteValueARM_OpARMOR_10(v *Value) bool {
 		return true
 	}
 	// match: (OR (SRA y z) x)
-	// cond:
 	// result: (ORshiftRAreg x y z)
 	for {
-		_ = v.Args[1]
+		x := v.Args[1]
 		v_0 := v.Args[0]
 		if v_0.Op != OpARMSRA {
 			break
 		}
-		_ = v_0.Args[1]
-		y := v_0.Args[0]
 		z := v_0.Args[1]
-		x := v.Args[1]
+		y := v_0.Args[0]
 		v.reset(OpARMORshiftRAreg)
 		v.AddArg(x)
 		v.AddArg(y)
@@ -11876,12 +10971,10 @@ func rewriteValueARM_OpARMOR_10(v *Value) bool {
 		return true
 	}
 	// match: (OR x x)
-	// cond:
 	// result: x
 	for {
-		_ = v.Args[1]
-		x := v.Args[0]
-		if x != v.Args[1] {
+		x := v.Args[1]
+		if x != v.Args[0] {
 			break
 		}
 		v.reset(OpCopy)
@@ -11893,7 +10986,6 @@ func rewriteValueARM_OpARMOR_10(v *Value) bool {
 }
 func rewriteValueARM_OpARMORconst_0(v *Value) bool {
 	// match: (ORconst [0] x)
-	// cond:
 	// result: x
 	for {
 		if v.AuxInt != 0 {
@@ -11918,7 +11010,6 @@ func rewriteValueARM_OpARMORconst_0(v *Value) bool {
 		return true
 	}
 	// match: (ORconst [c] (MOVWconst [d]))
-	// cond:
 	// result: (MOVWconst [c|d])
 	for {
 		c := v.AuxInt
@@ -11932,7 +11023,6 @@ func rewriteValueARM_OpARMORconst_0(v *Value) bool {
 		return true
 	}
 	// match: (ORconst [c] (ORconst [d] x))
-	// cond:
 	// result: (ORconst [c|d] x)
 	for {
 		c := v.AuxInt
@@ -11951,19 +11041,17 @@ func rewriteValueARM_OpARMORconst_0(v *Value) bool {
 }
 func rewriteValueARM_OpARMORshiftLL_0(v *Value) bool {
 	b := v.Block
-	_ = b
+	typ := &b.Func.Config.Types
 	// match: (ORshiftLL (MOVWconst [c]) x [d])
-	// cond:
 	// result: (ORconst [c] (SLLconst <x.Type> x [d]))
 	for {
 		d := v.AuxInt
-		_ = v.Args[1]
+		x := v.Args[1]
 		v_0 := v.Args[0]
 		if v_0.Op != OpARMMOVWconst {
 			break
 		}
 		c := v_0.AuxInt
-		x := v.Args[1]
 		v.reset(OpARMORconst)
 		v.AuxInt = c
 		v0 := b.NewValue0(v.Pos, OpARMSLLconst, x.Type)
@@ -11973,7 +11061,6 @@ func rewriteValueARM_OpARMORshiftLL_0(v *Value) bool {
 		return true
 	}
 	// match: (ORshiftLL x (MOVWconst [c]) [d])
-	// cond:
 	// result: (ORconst x [int64(int32(uint32(c)<<uint64(d)))])
 	for {
 		d := v.AuxInt
@@ -11990,24 +11077,51 @@ func rewriteValueARM_OpARMORshiftLL_0(v *Value) bool {
 		return true
 	}
 	// match: (ORshiftLL [c] (SRLconst x [32-c]) x)
-	// cond:
 	// result: (SRRconst [32-c] x)
 	for {
 		c := v.AuxInt
-		_ = v.Args[1]
+		x := v.Args[1]
 		v_0 := v.Args[0]
-		if v_0.Op != OpARMSRLconst {
-			break
-		}
-		if v_0.AuxInt != 32-c {
-			break
-		}
-		x := v_0.Args[0]
-		if x != v.Args[1] {
+		if v_0.Op != OpARMSRLconst || v_0.AuxInt != 32-c || x != v_0.Args[0] {
 			break
 		}
 		v.reset(OpARMSRRconst)
 		v.AuxInt = 32 - c
+		v.AddArg(x)
+		return true
+	}
+	// match: (ORshiftLL <typ.UInt16> [8] (BFXU <typ.UInt16> [armBFAuxInt(8, 8)] x) x)
+	// result: (REV16 x)
+	for {
+		if v.Type != typ.UInt16 || v.AuxInt != 8 {
+			break
+		}
+		x := v.Args[1]
+		v_0 := v.Args[0]
+		if v_0.Op != OpARMBFXU || v_0.Type != typ.UInt16 || v_0.AuxInt != armBFAuxInt(8, 8) || x != v_0.Args[0] {
+			break
+		}
+		v.reset(OpARMREV16)
+		v.AddArg(x)
+		return true
+	}
+	// match: (ORshiftLL <typ.UInt16> [8] (SRLconst <typ.UInt16> [24] (SLLconst [16] x)) x)
+	// cond: objabi.GOARM>=6
+	// result: (REV16 x)
+	for {
+		if v.Type != typ.UInt16 || v.AuxInt != 8 {
+			break
+		}
+		x := v.Args[1]
+		v_0 := v.Args[0]
+		if v_0.Op != OpARMSRLconst || v_0.Type != typ.UInt16 || v_0.AuxInt != 24 {
+			break
+		}
+		v_0_0 := v_0.Args[0]
+		if v_0_0.Op != OpARMSLLconst || v_0_0.AuxInt != 16 || x != v_0_0.Args[0] || !(objabi.GOARM >= 6) {
+			break
+		}
+		v.reset(OpARMREV16)
 		v.AddArg(x)
 		return true
 	}
@@ -12023,10 +11137,7 @@ func rewriteValueARM_OpARMORshiftLL_0(v *Value) bool {
 			break
 		}
 		c := y.AuxInt
-		if x != y.Args[0] {
-			break
-		}
-		if !(c == d) {
+		if x != y.Args[0] || !(c == d) {
 			break
 		}
 		v.reset(OpCopy)
@@ -12038,19 +11149,16 @@ func rewriteValueARM_OpARMORshiftLL_0(v *Value) bool {
 }
 func rewriteValueARM_OpARMORshiftLLreg_0(v *Value) bool {
 	b := v.Block
-	_ = b
 	// match: (ORshiftLLreg (MOVWconst [c]) x y)
-	// cond:
 	// result: (ORconst [c] (SLL <x.Type> x y))
 	for {
-		_ = v.Args[2]
+		y := v.Args[2]
 		v_0 := v.Args[0]
 		if v_0.Op != OpARMMOVWconst {
 			break
 		}
 		c := v_0.AuxInt
 		x := v.Args[1]
-		y := v.Args[2]
 		v.reset(OpARMORconst)
 		v.AuxInt = c
 		v0 := b.NewValue0(v.Pos, OpARMSLL, x.Type)
@@ -12060,7 +11168,6 @@ func rewriteValueARM_OpARMORshiftLLreg_0(v *Value) bool {
 		return true
 	}
 	// match: (ORshiftLLreg x y (MOVWconst [c]))
-	// cond:
 	// result: (ORshiftLL x y [c])
 	for {
 		_ = v.Args[2]
@@ -12081,19 +11188,16 @@ func rewriteValueARM_OpARMORshiftLLreg_0(v *Value) bool {
 }
 func rewriteValueARM_OpARMORshiftRA_0(v *Value) bool {
 	b := v.Block
-	_ = b
 	// match: (ORshiftRA (MOVWconst [c]) x [d])
-	// cond:
 	// result: (ORconst [c] (SRAconst <x.Type> x [d]))
 	for {
 		d := v.AuxInt
-		_ = v.Args[1]
+		x := v.Args[1]
 		v_0 := v.Args[0]
 		if v_0.Op != OpARMMOVWconst {
 			break
 		}
 		c := v_0.AuxInt
-		x := v.Args[1]
 		v.reset(OpARMORconst)
 		v.AuxInt = c
 		v0 := b.NewValue0(v.Pos, OpARMSRAconst, x.Type)
@@ -12103,7 +11207,6 @@ func rewriteValueARM_OpARMORshiftRA_0(v *Value) bool {
 		return true
 	}
 	// match: (ORshiftRA x (MOVWconst [c]) [d])
-	// cond:
 	// result: (ORconst x [int64(int32(c)>>uint64(d))])
 	for {
 		d := v.AuxInt
@@ -12131,10 +11234,7 @@ func rewriteValueARM_OpARMORshiftRA_0(v *Value) bool {
 			break
 		}
 		c := y.AuxInt
-		if x != y.Args[0] {
-			break
-		}
-		if !(c == d) {
+		if x != y.Args[0] || !(c == d) {
 			break
 		}
 		v.reset(OpCopy)
@@ -12146,19 +11246,16 @@ func rewriteValueARM_OpARMORshiftRA_0(v *Value) bool {
 }
 func rewriteValueARM_OpARMORshiftRAreg_0(v *Value) bool {
 	b := v.Block
-	_ = b
 	// match: (ORshiftRAreg (MOVWconst [c]) x y)
-	// cond:
 	// result: (ORconst [c] (SRA <x.Type> x y))
 	for {
-		_ = v.Args[2]
+		y := v.Args[2]
 		v_0 := v.Args[0]
 		if v_0.Op != OpARMMOVWconst {
 			break
 		}
 		c := v_0.AuxInt
 		x := v.Args[1]
-		y := v.Args[2]
 		v.reset(OpARMORconst)
 		v.AuxInt = c
 		v0 := b.NewValue0(v.Pos, OpARMSRA, x.Type)
@@ -12168,7 +11265,6 @@ func rewriteValueARM_OpARMORshiftRAreg_0(v *Value) bool {
 		return true
 	}
 	// match: (ORshiftRAreg x y (MOVWconst [c]))
-	// cond:
 	// result: (ORshiftRA x y [c])
 	for {
 		_ = v.Args[2]
@@ -12189,19 +11285,16 @@ func rewriteValueARM_OpARMORshiftRAreg_0(v *Value) bool {
 }
 func rewriteValueARM_OpARMORshiftRL_0(v *Value) bool {
 	b := v.Block
-	_ = b
 	// match: (ORshiftRL (MOVWconst [c]) x [d])
-	// cond:
 	// result: (ORconst [c] (SRLconst <x.Type> x [d]))
 	for {
 		d := v.AuxInt
-		_ = v.Args[1]
+		x := v.Args[1]
 		v_0 := v.Args[0]
 		if v_0.Op != OpARMMOVWconst {
 			break
 		}
 		c := v_0.AuxInt
-		x := v.Args[1]
 		v.reset(OpARMORconst)
 		v.AuxInt = c
 		v0 := b.NewValue0(v.Pos, OpARMSRLconst, x.Type)
@@ -12211,7 +11304,6 @@ func rewriteValueARM_OpARMORshiftRL_0(v *Value) bool {
 		return true
 	}
 	// match: (ORshiftRL x (MOVWconst [c]) [d])
-	// cond:
 	// result: (ORconst x [int64(int32(uint32(c)>>uint64(d)))])
 	for {
 		d := v.AuxInt
@@ -12228,20 +11320,12 @@ func rewriteValueARM_OpARMORshiftRL_0(v *Value) bool {
 		return true
 	}
 	// match: (ORshiftRL [c] (SLLconst x [32-c]) x)
-	// cond:
 	// result: (SRRconst [ c] x)
 	for {
 		c := v.AuxInt
-		_ = v.Args[1]
+		x := v.Args[1]
 		v_0 := v.Args[0]
-		if v_0.Op != OpARMSLLconst {
-			break
-		}
-		if v_0.AuxInt != 32-c {
-			break
-		}
-		x := v_0.Args[0]
-		if x != v.Args[1] {
+		if v_0.Op != OpARMSLLconst || v_0.AuxInt != 32-c || x != v_0.Args[0] {
 			break
 		}
 		v.reset(OpARMSRRconst)
@@ -12261,10 +11345,7 @@ func rewriteValueARM_OpARMORshiftRL_0(v *Value) bool {
 			break
 		}
 		c := y.AuxInt
-		if x != y.Args[0] {
-			break
-		}
-		if !(c == d) {
+		if x != y.Args[0] || !(c == d) {
 			break
 		}
 		v.reset(OpCopy)
@@ -12276,19 +11357,16 @@ func rewriteValueARM_OpARMORshiftRL_0(v *Value) bool {
 }
 func rewriteValueARM_OpARMORshiftRLreg_0(v *Value) bool {
 	b := v.Block
-	_ = b
 	// match: (ORshiftRLreg (MOVWconst [c]) x y)
-	// cond:
 	// result: (ORconst [c] (SRL <x.Type> x y))
 	for {
-		_ = v.Args[2]
+		y := v.Args[2]
 		v_0 := v.Args[0]
 		if v_0.Op != OpARMMOVWconst {
 			break
 		}
 		c := v_0.AuxInt
 		x := v.Args[1]
-		y := v.Args[2]
 		v.reset(OpARMORconst)
 		v.AuxInt = c
 		v0 := b.NewValue0(v.Pos, OpARMSRL, x.Type)
@@ -12298,7 +11376,6 @@ func rewriteValueARM_OpARMORshiftRLreg_0(v *Value) bool {
 		return true
 	}
 	// match: (ORshiftRLreg x y (MOVWconst [c]))
-	// cond:
 	// result: (ORshiftRL x y [c])
 	for {
 		_ = v.Args[2]
@@ -12319,23 +11396,20 @@ func rewriteValueARM_OpARMORshiftRLreg_0(v *Value) bool {
 }
 func rewriteValueARM_OpARMRSB_0(v *Value) bool {
 	// match: (RSB (MOVWconst [c]) x)
-	// cond:
 	// result: (SUBconst [c] x)
 	for {
-		_ = v.Args[1]
+		x := v.Args[1]
 		v_0 := v.Args[0]
 		if v_0.Op != OpARMMOVWconst {
 			break
 		}
 		c := v_0.AuxInt
-		x := v.Args[1]
 		v.reset(OpARMSUBconst)
 		v.AuxInt = c
 		v.AddArg(x)
 		return true
 	}
 	// match: (RSB x (MOVWconst [c]))
-	// cond:
 	// result: (RSBconst [c] x)
 	for {
 		_ = v.Args[1]
@@ -12351,7 +11425,6 @@ func rewriteValueARM_OpARMRSB_0(v *Value) bool {
 		return true
 	}
 	// match: (RSB x (SLLconst [c] y))
-	// cond:
 	// result: (RSBshiftLL x y [c])
 	for {
 		_ = v.Args[1]
@@ -12369,17 +11442,15 @@ func rewriteValueARM_OpARMRSB_0(v *Value) bool {
 		return true
 	}
 	// match: (RSB (SLLconst [c] y) x)
-	// cond:
 	// result: (SUBshiftLL x y [c])
 	for {
-		_ = v.Args[1]
+		x := v.Args[1]
 		v_0 := v.Args[0]
 		if v_0.Op != OpARMSLLconst {
 			break
 		}
 		c := v_0.AuxInt
 		y := v_0.Args[0]
-		x := v.Args[1]
 		v.reset(OpARMSUBshiftLL)
 		v.AuxInt = c
 		v.AddArg(x)
@@ -12387,7 +11458,6 @@ func rewriteValueARM_OpARMRSB_0(v *Value) bool {
 		return true
 	}
 	// match: (RSB x (SRLconst [c] y))
-	// cond:
 	// result: (RSBshiftRL x y [c])
 	for {
 		_ = v.Args[1]
@@ -12405,17 +11475,15 @@ func rewriteValueARM_OpARMRSB_0(v *Value) bool {
 		return true
 	}
 	// match: (RSB (SRLconst [c] y) x)
-	// cond:
 	// result: (SUBshiftRL x y [c])
 	for {
-		_ = v.Args[1]
+		x := v.Args[1]
 		v_0 := v.Args[0]
 		if v_0.Op != OpARMSRLconst {
 			break
 		}
 		c := v_0.AuxInt
 		y := v_0.Args[0]
-		x := v.Args[1]
 		v.reset(OpARMSUBshiftRL)
 		v.AuxInt = c
 		v.AddArg(x)
@@ -12423,7 +11491,6 @@ func rewriteValueARM_OpARMRSB_0(v *Value) bool {
 		return true
 	}
 	// match: (RSB x (SRAconst [c] y))
-	// cond:
 	// result: (RSBshiftRA x y [c])
 	for {
 		_ = v.Args[1]
@@ -12441,17 +11508,15 @@ func rewriteValueARM_OpARMRSB_0(v *Value) bool {
 		return true
 	}
 	// match: (RSB (SRAconst [c] y) x)
-	// cond:
 	// result: (SUBshiftRA x y [c])
 	for {
-		_ = v.Args[1]
+		x := v.Args[1]
 		v_0 := v.Args[0]
 		if v_0.Op != OpARMSRAconst {
 			break
 		}
 		c := v_0.AuxInt
 		y := v_0.Args[0]
-		x := v.Args[1]
 		v.reset(OpARMSUBshiftRA)
 		v.AuxInt = c
 		v.AddArg(x)
@@ -12459,7 +11524,6 @@ func rewriteValueARM_OpARMRSB_0(v *Value) bool {
 		return true
 	}
 	// match: (RSB x (SLL y z))
-	// cond:
 	// result: (RSBshiftLLreg x y z)
 	for {
 		_ = v.Args[1]
@@ -12468,9 +11532,8 @@ func rewriteValueARM_OpARMRSB_0(v *Value) bool {
 		if v_1.Op != OpARMSLL {
 			break
 		}
-		_ = v_1.Args[1]
-		y := v_1.Args[0]
 		z := v_1.Args[1]
+		y := v_1.Args[0]
 		v.reset(OpARMRSBshiftLLreg)
 		v.AddArg(x)
 		v.AddArg(y)
@@ -12478,18 +11541,15 @@ func rewriteValueARM_OpARMRSB_0(v *Value) bool {
 		return true
 	}
 	// match: (RSB (SLL y z) x)
-	// cond:
 	// result: (SUBshiftLLreg x y z)
 	for {
-		_ = v.Args[1]
+		x := v.Args[1]
 		v_0 := v.Args[0]
 		if v_0.Op != OpARMSLL {
 			break
 		}
-		_ = v_0.Args[1]
-		y := v_0.Args[0]
 		z := v_0.Args[1]
-		x := v.Args[1]
+		y := v_0.Args[0]
 		v.reset(OpARMSUBshiftLLreg)
 		v.AddArg(x)
 		v.AddArg(y)
@@ -12500,7 +11560,6 @@ func rewriteValueARM_OpARMRSB_0(v *Value) bool {
 }
 func rewriteValueARM_OpARMRSB_10(v *Value) bool {
 	// match: (RSB x (SRL y z))
-	// cond:
 	// result: (RSBshiftRLreg x y z)
 	for {
 		_ = v.Args[1]
@@ -12509,9 +11568,8 @@ func rewriteValueARM_OpARMRSB_10(v *Value) bool {
 		if v_1.Op != OpARMSRL {
 			break
 		}
-		_ = v_1.Args[1]
-		y := v_1.Args[0]
 		z := v_1.Args[1]
+		y := v_1.Args[0]
 		v.reset(OpARMRSBshiftRLreg)
 		v.AddArg(x)
 		v.AddArg(y)
@@ -12519,18 +11577,15 @@ func rewriteValueARM_OpARMRSB_10(v *Value) bool {
 		return true
 	}
 	// match: (RSB (SRL y z) x)
-	// cond:
 	// result: (SUBshiftRLreg x y z)
 	for {
-		_ = v.Args[1]
+		x := v.Args[1]
 		v_0 := v.Args[0]
 		if v_0.Op != OpARMSRL {
 			break
 		}
-		_ = v_0.Args[1]
-		y := v_0.Args[0]
 		z := v_0.Args[1]
-		x := v.Args[1]
+		y := v_0.Args[0]
 		v.reset(OpARMSUBshiftRLreg)
 		v.AddArg(x)
 		v.AddArg(y)
@@ -12538,7 +11593,6 @@ func rewriteValueARM_OpARMRSB_10(v *Value) bool {
 		return true
 	}
 	// match: (RSB x (SRA y z))
-	// cond:
 	// result: (RSBshiftRAreg x y z)
 	for {
 		_ = v.Args[1]
@@ -12547,9 +11601,8 @@ func rewriteValueARM_OpARMRSB_10(v *Value) bool {
 		if v_1.Op != OpARMSRA {
 			break
 		}
-		_ = v_1.Args[1]
-		y := v_1.Args[0]
 		z := v_1.Args[1]
+		y := v_1.Args[0]
 		v.reset(OpARMRSBshiftRAreg)
 		v.AddArg(x)
 		v.AddArg(y)
@@ -12557,18 +11610,15 @@ func rewriteValueARM_OpARMRSB_10(v *Value) bool {
 		return true
 	}
 	// match: (RSB (SRA y z) x)
-	// cond:
 	// result: (SUBshiftRAreg x y z)
 	for {
-		_ = v.Args[1]
+		x := v.Args[1]
 		v_0 := v.Args[0]
 		if v_0.Op != OpARMSRA {
 			break
 		}
-		_ = v_0.Args[1]
-		y := v_0.Args[0]
 		z := v_0.Args[1]
-		x := v.Args[1]
+		y := v_0.Args[0]
 		v.reset(OpARMSUBshiftRAreg)
 		v.AddArg(x)
 		v.AddArg(y)
@@ -12576,12 +11626,10 @@ func rewriteValueARM_OpARMRSB_10(v *Value) bool {
 		return true
 	}
 	// match: (RSB x x)
-	// cond:
 	// result: (MOVWconst [0])
 	for {
-		_ = v.Args[1]
-		x := v.Args[0]
-		if x != v.Args[1] {
+		x := v.Args[1]
+		if x != v.Args[0] {
 			break
 		}
 		v.reset(OpARMMOVWconst)
@@ -12592,15 +11640,13 @@ func rewriteValueARM_OpARMRSB_10(v *Value) bool {
 	// cond: objabi.GOARM == 7
 	// result: (MULS x y a)
 	for {
-		_ = v.Args[1]
+		a := v.Args[1]
 		v_0 := v.Args[0]
 		if v_0.Op != OpARMMUL {
 			break
 		}
-		_ = v_0.Args[1]
-		x := v_0.Args[0]
 		y := v_0.Args[1]
-		a := v.Args[1]
+		x := v_0.Args[0]
 		if !(objabi.GOARM == 7) {
 			break
 		}
@@ -12614,19 +11660,16 @@ func rewriteValueARM_OpARMRSB_10(v *Value) bool {
 }
 func rewriteValueARM_OpARMRSBSshiftLL_0(v *Value) bool {
 	b := v.Block
-	_ = b
 	// match: (RSBSshiftLL (MOVWconst [c]) x [d])
-	// cond:
 	// result: (SUBSconst [c] (SLLconst <x.Type> x [d]))
 	for {
 		d := v.AuxInt
-		_ = v.Args[1]
+		x := v.Args[1]
 		v_0 := v.Args[0]
 		if v_0.Op != OpARMMOVWconst {
 			break
 		}
 		c := v_0.AuxInt
-		x := v.Args[1]
 		v.reset(OpARMSUBSconst)
 		v.AuxInt = c
 		v0 := b.NewValue0(v.Pos, OpARMSLLconst, x.Type)
@@ -12636,7 +11679,6 @@ func rewriteValueARM_OpARMRSBSshiftLL_0(v *Value) bool {
 		return true
 	}
 	// match: (RSBSshiftLL x (MOVWconst [c]) [d])
-	// cond:
 	// result: (RSBSconst x [int64(int32(uint32(c)<<uint64(d)))])
 	for {
 		d := v.AuxInt
@@ -12656,19 +11698,16 @@ func rewriteValueARM_OpARMRSBSshiftLL_0(v *Value) bool {
 }
 func rewriteValueARM_OpARMRSBSshiftLLreg_0(v *Value) bool {
 	b := v.Block
-	_ = b
 	// match: (RSBSshiftLLreg (MOVWconst [c]) x y)
-	// cond:
 	// result: (SUBSconst [c] (SLL <x.Type> x y))
 	for {
-		_ = v.Args[2]
+		y := v.Args[2]
 		v_0 := v.Args[0]
 		if v_0.Op != OpARMMOVWconst {
 			break
 		}
 		c := v_0.AuxInt
 		x := v.Args[1]
-		y := v.Args[2]
 		v.reset(OpARMSUBSconst)
 		v.AuxInt = c
 		v0 := b.NewValue0(v.Pos, OpARMSLL, x.Type)
@@ -12678,7 +11717,6 @@ func rewriteValueARM_OpARMRSBSshiftLLreg_0(v *Value) bool {
 		return true
 	}
 	// match: (RSBSshiftLLreg x y (MOVWconst [c]))
-	// cond:
 	// result: (RSBSshiftLL x y [c])
 	for {
 		_ = v.Args[2]
@@ -12699,19 +11737,16 @@ func rewriteValueARM_OpARMRSBSshiftLLreg_0(v *Value) bool {
 }
 func rewriteValueARM_OpARMRSBSshiftRA_0(v *Value) bool {
 	b := v.Block
-	_ = b
 	// match: (RSBSshiftRA (MOVWconst [c]) x [d])
-	// cond:
 	// result: (SUBSconst [c] (SRAconst <x.Type> x [d]))
 	for {
 		d := v.AuxInt
-		_ = v.Args[1]
+		x := v.Args[1]
 		v_0 := v.Args[0]
 		if v_0.Op != OpARMMOVWconst {
 			break
 		}
 		c := v_0.AuxInt
-		x := v.Args[1]
 		v.reset(OpARMSUBSconst)
 		v.AuxInt = c
 		v0 := b.NewValue0(v.Pos, OpARMSRAconst, x.Type)
@@ -12721,7 +11756,6 @@ func rewriteValueARM_OpARMRSBSshiftRA_0(v *Value) bool {
 		return true
 	}
 	// match: (RSBSshiftRA x (MOVWconst [c]) [d])
-	// cond:
 	// result: (RSBSconst x [int64(int32(c)>>uint64(d))])
 	for {
 		d := v.AuxInt
@@ -12741,19 +11775,16 @@ func rewriteValueARM_OpARMRSBSshiftRA_0(v *Value) bool {
 }
 func rewriteValueARM_OpARMRSBSshiftRAreg_0(v *Value) bool {
 	b := v.Block
-	_ = b
 	// match: (RSBSshiftRAreg (MOVWconst [c]) x y)
-	// cond:
 	// result: (SUBSconst [c] (SRA <x.Type> x y))
 	for {
-		_ = v.Args[2]
+		y := v.Args[2]
 		v_0 := v.Args[0]
 		if v_0.Op != OpARMMOVWconst {
 			break
 		}
 		c := v_0.AuxInt
 		x := v.Args[1]
-		y := v.Args[2]
 		v.reset(OpARMSUBSconst)
 		v.AuxInt = c
 		v0 := b.NewValue0(v.Pos, OpARMSRA, x.Type)
@@ -12763,7 +11794,6 @@ func rewriteValueARM_OpARMRSBSshiftRAreg_0(v *Value) bool {
 		return true
 	}
 	// match: (RSBSshiftRAreg x y (MOVWconst [c]))
-	// cond:
 	// result: (RSBSshiftRA x y [c])
 	for {
 		_ = v.Args[2]
@@ -12784,19 +11814,16 @@ func rewriteValueARM_OpARMRSBSshiftRAreg_0(v *Value) bool {
 }
 func rewriteValueARM_OpARMRSBSshiftRL_0(v *Value) bool {
 	b := v.Block
-	_ = b
 	// match: (RSBSshiftRL (MOVWconst [c]) x [d])
-	// cond:
 	// result: (SUBSconst [c] (SRLconst <x.Type> x [d]))
 	for {
 		d := v.AuxInt
-		_ = v.Args[1]
+		x := v.Args[1]
 		v_0 := v.Args[0]
 		if v_0.Op != OpARMMOVWconst {
 			break
 		}
 		c := v_0.AuxInt
-		x := v.Args[1]
 		v.reset(OpARMSUBSconst)
 		v.AuxInt = c
 		v0 := b.NewValue0(v.Pos, OpARMSRLconst, x.Type)
@@ -12806,7 +11833,6 @@ func rewriteValueARM_OpARMRSBSshiftRL_0(v *Value) bool {
 		return true
 	}
 	// match: (RSBSshiftRL x (MOVWconst [c]) [d])
-	// cond:
 	// result: (RSBSconst x [int64(int32(uint32(c)>>uint64(d)))])
 	for {
 		d := v.AuxInt
@@ -12826,19 +11852,16 @@ func rewriteValueARM_OpARMRSBSshiftRL_0(v *Value) bool {
 }
 func rewriteValueARM_OpARMRSBSshiftRLreg_0(v *Value) bool {
 	b := v.Block
-	_ = b
 	// match: (RSBSshiftRLreg (MOVWconst [c]) x y)
-	// cond:
 	// result: (SUBSconst [c] (SRL <x.Type> x y))
 	for {
-		_ = v.Args[2]
+		y := v.Args[2]
 		v_0 := v.Args[0]
 		if v_0.Op != OpARMMOVWconst {
 			break
 		}
 		c := v_0.AuxInt
 		x := v.Args[1]
-		y := v.Args[2]
 		v.reset(OpARMSUBSconst)
 		v.AuxInt = c
 		v0 := b.NewValue0(v.Pos, OpARMSRL, x.Type)
@@ -12848,7 +11871,6 @@ func rewriteValueARM_OpARMRSBSshiftRLreg_0(v *Value) bool {
 		return true
 	}
 	// match: (RSBSshiftRLreg x y (MOVWconst [c]))
-	// cond:
 	// result: (RSBSshiftRL x y [c])
 	for {
 		_ = v.Args[2]
@@ -12869,7 +11891,6 @@ func rewriteValueARM_OpARMRSBSshiftRLreg_0(v *Value) bool {
 }
 func rewriteValueARM_OpARMRSBconst_0(v *Value) bool {
 	// match: (RSBconst [c] (MOVWconst [d]))
-	// cond:
 	// result: (MOVWconst [int64(int32(c-d))])
 	for {
 		c := v.AuxInt
@@ -12883,7 +11904,6 @@ func rewriteValueARM_OpARMRSBconst_0(v *Value) bool {
 		return true
 	}
 	// match: (RSBconst [c] (RSBconst [d] x))
-	// cond:
 	// result: (ADDconst [int64(int32(c-d))] x)
 	for {
 		c := v.AuxInt
@@ -12899,7 +11919,6 @@ func rewriteValueARM_OpARMRSBconst_0(v *Value) bool {
 		return true
 	}
 	// match: (RSBconst [c] (ADDconst [d] x))
-	// cond:
 	// result: (RSBconst [int64(int32(c-d))] x)
 	for {
 		c := v.AuxInt
@@ -12915,7 +11934,6 @@ func rewriteValueARM_OpARMRSBconst_0(v *Value) bool {
 		return true
 	}
 	// match: (RSBconst [c] (SUBconst [d] x))
-	// cond:
 	// result: (RSBconst [int64(int32(c+d))] x)
 	for {
 		c := v.AuxInt
@@ -12934,19 +11952,16 @@ func rewriteValueARM_OpARMRSBconst_0(v *Value) bool {
 }
 func rewriteValueARM_OpARMRSBshiftLL_0(v *Value) bool {
 	b := v.Block
-	_ = b
 	// match: (RSBshiftLL (MOVWconst [c]) x [d])
-	// cond:
 	// result: (SUBconst [c] (SLLconst <x.Type> x [d]))
 	for {
 		d := v.AuxInt
-		_ = v.Args[1]
+		x := v.Args[1]
 		v_0 := v.Args[0]
 		if v_0.Op != OpARMMOVWconst {
 			break
 		}
 		c := v_0.AuxInt
-		x := v.Args[1]
 		v.reset(OpARMSUBconst)
 		v.AuxInt = c
 		v0 := b.NewValue0(v.Pos, OpARMSLLconst, x.Type)
@@ -12956,7 +11971,6 @@ func rewriteValueARM_OpARMRSBshiftLL_0(v *Value) bool {
 		return true
 	}
 	// match: (RSBshiftLL x (MOVWconst [c]) [d])
-	// cond:
 	// result: (RSBconst x [int64(int32(uint32(c)<<uint64(d)))])
 	for {
 		d := v.AuxInt
@@ -12984,10 +11998,7 @@ func rewriteValueARM_OpARMRSBshiftLL_0(v *Value) bool {
 			break
 		}
 		c := v_1.AuxInt
-		if x != v_1.Args[0] {
-			break
-		}
-		if !(c == d) {
+		if x != v_1.Args[0] || !(c == d) {
 			break
 		}
 		v.reset(OpARMMOVWconst)
@@ -12998,19 +12009,16 @@ func rewriteValueARM_OpARMRSBshiftLL_0(v *Value) bool {
 }
 func rewriteValueARM_OpARMRSBshiftLLreg_0(v *Value) bool {
 	b := v.Block
-	_ = b
 	// match: (RSBshiftLLreg (MOVWconst [c]) x y)
-	// cond:
 	// result: (SUBconst [c] (SLL <x.Type> x y))
 	for {
-		_ = v.Args[2]
+		y := v.Args[2]
 		v_0 := v.Args[0]
 		if v_0.Op != OpARMMOVWconst {
 			break
 		}
 		c := v_0.AuxInt
 		x := v.Args[1]
-		y := v.Args[2]
 		v.reset(OpARMSUBconst)
 		v.AuxInt = c
 		v0 := b.NewValue0(v.Pos, OpARMSLL, x.Type)
@@ -13020,7 +12028,6 @@ func rewriteValueARM_OpARMRSBshiftLLreg_0(v *Value) bool {
 		return true
 	}
 	// match: (RSBshiftLLreg x y (MOVWconst [c]))
-	// cond:
 	// result: (RSBshiftLL x y [c])
 	for {
 		_ = v.Args[2]
@@ -13041,19 +12048,16 @@ func rewriteValueARM_OpARMRSBshiftLLreg_0(v *Value) bool {
 }
 func rewriteValueARM_OpARMRSBshiftRA_0(v *Value) bool {
 	b := v.Block
-	_ = b
 	// match: (RSBshiftRA (MOVWconst [c]) x [d])
-	// cond:
 	// result: (SUBconst [c] (SRAconst <x.Type> x [d]))
 	for {
 		d := v.AuxInt
-		_ = v.Args[1]
+		x := v.Args[1]
 		v_0 := v.Args[0]
 		if v_0.Op != OpARMMOVWconst {
 			break
 		}
 		c := v_0.AuxInt
-		x := v.Args[1]
 		v.reset(OpARMSUBconst)
 		v.AuxInt = c
 		v0 := b.NewValue0(v.Pos, OpARMSRAconst, x.Type)
@@ -13063,7 +12067,6 @@ func rewriteValueARM_OpARMRSBshiftRA_0(v *Value) bool {
 		return true
 	}
 	// match: (RSBshiftRA x (MOVWconst [c]) [d])
-	// cond:
 	// result: (RSBconst x [int64(int32(c)>>uint64(d))])
 	for {
 		d := v.AuxInt
@@ -13091,10 +12094,7 @@ func rewriteValueARM_OpARMRSBshiftRA_0(v *Value) bool {
 			break
 		}
 		c := v_1.AuxInt
-		if x != v_1.Args[0] {
-			break
-		}
-		if !(c == d) {
+		if x != v_1.Args[0] || !(c == d) {
 			break
 		}
 		v.reset(OpARMMOVWconst)
@@ -13105,19 +12105,16 @@ func rewriteValueARM_OpARMRSBshiftRA_0(v *Value) bool {
 }
 func rewriteValueARM_OpARMRSBshiftRAreg_0(v *Value) bool {
 	b := v.Block
-	_ = b
 	// match: (RSBshiftRAreg (MOVWconst [c]) x y)
-	// cond:
 	// result: (SUBconst [c] (SRA <x.Type> x y))
 	for {
-		_ = v.Args[2]
+		y := v.Args[2]
 		v_0 := v.Args[0]
 		if v_0.Op != OpARMMOVWconst {
 			break
 		}
 		c := v_0.AuxInt
 		x := v.Args[1]
-		y := v.Args[2]
 		v.reset(OpARMSUBconst)
 		v.AuxInt = c
 		v0 := b.NewValue0(v.Pos, OpARMSRA, x.Type)
@@ -13127,7 +12124,6 @@ func rewriteValueARM_OpARMRSBshiftRAreg_0(v *Value) bool {
 		return true
 	}
 	// match: (RSBshiftRAreg x y (MOVWconst [c]))
-	// cond:
 	// result: (RSBshiftRA x y [c])
 	for {
 		_ = v.Args[2]
@@ -13148,19 +12144,16 @@ func rewriteValueARM_OpARMRSBshiftRAreg_0(v *Value) bool {
 }
 func rewriteValueARM_OpARMRSBshiftRL_0(v *Value) bool {
 	b := v.Block
-	_ = b
 	// match: (RSBshiftRL (MOVWconst [c]) x [d])
-	// cond:
 	// result: (SUBconst [c] (SRLconst <x.Type> x [d]))
 	for {
 		d := v.AuxInt
-		_ = v.Args[1]
+		x := v.Args[1]
 		v_0 := v.Args[0]
 		if v_0.Op != OpARMMOVWconst {
 			break
 		}
 		c := v_0.AuxInt
-		x := v.Args[1]
 		v.reset(OpARMSUBconst)
 		v.AuxInt = c
 		v0 := b.NewValue0(v.Pos, OpARMSRLconst, x.Type)
@@ -13170,7 +12163,6 @@ func rewriteValueARM_OpARMRSBshiftRL_0(v *Value) bool {
 		return true
 	}
 	// match: (RSBshiftRL x (MOVWconst [c]) [d])
-	// cond:
 	// result: (RSBconst x [int64(int32(uint32(c)>>uint64(d)))])
 	for {
 		d := v.AuxInt
@@ -13198,10 +12190,7 @@ func rewriteValueARM_OpARMRSBshiftRL_0(v *Value) bool {
 			break
 		}
 		c := v_1.AuxInt
-		if x != v_1.Args[0] {
-			break
-		}
-		if !(c == d) {
+		if x != v_1.Args[0] || !(c == d) {
 			break
 		}
 		v.reset(OpARMMOVWconst)
@@ -13212,19 +12201,16 @@ func rewriteValueARM_OpARMRSBshiftRL_0(v *Value) bool {
 }
 func rewriteValueARM_OpARMRSBshiftRLreg_0(v *Value) bool {
 	b := v.Block
-	_ = b
 	// match: (RSBshiftRLreg (MOVWconst [c]) x y)
-	// cond:
 	// result: (SUBconst [c] (SRL <x.Type> x y))
 	for {
-		_ = v.Args[2]
+		y := v.Args[2]
 		v_0 := v.Args[0]
 		if v_0.Op != OpARMMOVWconst {
 			break
 		}
 		c := v_0.AuxInt
 		x := v.Args[1]
-		y := v.Args[2]
 		v.reset(OpARMSUBconst)
 		v.AuxInt = c
 		v0 := b.NewValue0(v.Pos, OpARMSRL, x.Type)
@@ -13234,7 +12220,6 @@ func rewriteValueARM_OpARMRSBshiftRLreg_0(v *Value) bool {
 		return true
 	}
 	// match: (RSBshiftRLreg x y (MOVWconst [c]))
-	// cond:
 	// result: (RSBshiftRL x y [c])
 	for {
 		_ = v.Args[2]
@@ -13255,18 +12240,16 @@ func rewriteValueARM_OpARMRSBshiftRLreg_0(v *Value) bool {
 }
 func rewriteValueARM_OpARMRSCconst_0(v *Value) bool {
 	// match: (RSCconst [c] (ADDconst [d] x) flags)
-	// cond:
 	// result: (RSCconst [int64(int32(c-d))] x flags)
 	for {
 		c := v.AuxInt
-		_ = v.Args[1]
+		flags := v.Args[1]
 		v_0 := v.Args[0]
 		if v_0.Op != OpARMADDconst {
 			break
 		}
 		d := v_0.AuxInt
 		x := v_0.Args[0]
-		flags := v.Args[1]
 		v.reset(OpARMRSCconst)
 		v.AuxInt = int64(int32(c - d))
 		v.AddArg(x)
@@ -13274,18 +12257,16 @@ func rewriteValueARM_OpARMRSCconst_0(v *Value) bool {
 		return true
 	}
 	// match: (RSCconst [c] (SUBconst [d] x) flags)
-	// cond:
 	// result: (RSCconst [int64(int32(c+d))] x flags)
 	for {
 		c := v.AuxInt
-		_ = v.Args[1]
+		flags := v.Args[1]
 		v_0 := v.Args[0]
 		if v_0.Op != OpARMSUBconst {
 			break
 		}
 		d := v_0.AuxInt
 		x := v_0.Args[0]
-		flags := v.Args[1]
 		v.reset(OpARMRSCconst)
 		v.AuxInt = int64(int32(c + d))
 		v.AddArg(x)
@@ -13296,20 +12277,17 @@ func rewriteValueARM_OpARMRSCconst_0(v *Value) bool {
 }
 func rewriteValueARM_OpARMRSCshiftLL_0(v *Value) bool {
 	b := v.Block
-	_ = b
 	// match: (RSCshiftLL (MOVWconst [c]) x [d] flags)
-	// cond:
 	// result: (SBCconst [c] (SLLconst <x.Type> x [d]) flags)
 	for {
 		d := v.AuxInt
-		_ = v.Args[2]
+		flags := v.Args[2]
 		v_0 := v.Args[0]
 		if v_0.Op != OpARMMOVWconst {
 			break
 		}
 		c := v_0.AuxInt
 		x := v.Args[1]
-		flags := v.Args[2]
 		v.reset(OpARMSBCconst)
 		v.AuxInt = c
 		v0 := b.NewValue0(v.Pos, OpARMSLLconst, x.Type)
@@ -13320,18 +12298,16 @@ func rewriteValueARM_OpARMRSCshiftLL_0(v *Value) bool {
 		return true
 	}
 	// match: (RSCshiftLL x (MOVWconst [c]) [d] flags)
-	// cond:
 	// result: (RSCconst x [int64(int32(uint32(c)<<uint64(d)))] flags)
 	for {
 		d := v.AuxInt
-		_ = v.Args[2]
+		flags := v.Args[2]
 		x := v.Args[0]
 		v_1 := v.Args[1]
 		if v_1.Op != OpARMMOVWconst {
 			break
 		}
 		c := v_1.AuxInt
-		flags := v.Args[2]
 		v.reset(OpARMRSCconst)
 		v.AuxInt = int64(int32(uint32(c) << uint64(d)))
 		v.AddArg(x)
@@ -13342,12 +12318,10 @@ func rewriteValueARM_OpARMRSCshiftLL_0(v *Value) bool {
 }
 func rewriteValueARM_OpARMRSCshiftLLreg_0(v *Value) bool {
 	b := v.Block
-	_ = b
 	// match: (RSCshiftLLreg (MOVWconst [c]) x y flags)
-	// cond:
 	// result: (SBCconst [c] (SLL <x.Type> x y) flags)
 	for {
-		_ = v.Args[3]
+		flags := v.Args[3]
 		v_0 := v.Args[0]
 		if v_0.Op != OpARMMOVWconst {
 			break
@@ -13355,7 +12329,6 @@ func rewriteValueARM_OpARMRSCshiftLLreg_0(v *Value) bool {
 		c := v_0.AuxInt
 		x := v.Args[1]
 		y := v.Args[2]
-		flags := v.Args[3]
 		v.reset(OpARMSBCconst)
 		v.AuxInt = c
 		v0 := b.NewValue0(v.Pos, OpARMSLL, x.Type)
@@ -13366,10 +12339,9 @@ func rewriteValueARM_OpARMRSCshiftLLreg_0(v *Value) bool {
 		return true
 	}
 	// match: (RSCshiftLLreg x y (MOVWconst [c]) flags)
-	// cond:
 	// result: (RSCshiftLL x y [c] flags)
 	for {
-		_ = v.Args[3]
+		flags := v.Args[3]
 		x := v.Args[0]
 		y := v.Args[1]
 		v_2 := v.Args[2]
@@ -13377,7 +12349,6 @@ func rewriteValueARM_OpARMRSCshiftLLreg_0(v *Value) bool {
 			break
 		}
 		c := v_2.AuxInt
-		flags := v.Args[3]
 		v.reset(OpARMRSCshiftLL)
 		v.AuxInt = c
 		v.AddArg(x)
@@ -13389,20 +12360,17 @@ func rewriteValueARM_OpARMRSCshiftLLreg_0(v *Value) bool {
 }
 func rewriteValueARM_OpARMRSCshiftRA_0(v *Value) bool {
 	b := v.Block
-	_ = b
 	// match: (RSCshiftRA (MOVWconst [c]) x [d] flags)
-	// cond:
 	// result: (SBCconst [c] (SRAconst <x.Type> x [d]) flags)
 	for {
 		d := v.AuxInt
-		_ = v.Args[2]
+		flags := v.Args[2]
 		v_0 := v.Args[0]
 		if v_0.Op != OpARMMOVWconst {
 			break
 		}
 		c := v_0.AuxInt
 		x := v.Args[1]
-		flags := v.Args[2]
 		v.reset(OpARMSBCconst)
 		v.AuxInt = c
 		v0 := b.NewValue0(v.Pos, OpARMSRAconst, x.Type)
@@ -13413,18 +12381,16 @@ func rewriteValueARM_OpARMRSCshiftRA_0(v *Value) bool {
 		return true
 	}
 	// match: (RSCshiftRA x (MOVWconst [c]) [d] flags)
-	// cond:
 	// result: (RSCconst x [int64(int32(c)>>uint64(d))] flags)
 	for {
 		d := v.AuxInt
-		_ = v.Args[2]
+		flags := v.Args[2]
 		x := v.Args[0]
 		v_1 := v.Args[1]
 		if v_1.Op != OpARMMOVWconst {
 			break
 		}
 		c := v_1.AuxInt
-		flags := v.Args[2]
 		v.reset(OpARMRSCconst)
 		v.AuxInt = int64(int32(c) >> uint64(d))
 		v.AddArg(x)
@@ -13435,12 +12401,10 @@ func rewriteValueARM_OpARMRSCshiftRA_0(v *Value) bool {
 }
 func rewriteValueARM_OpARMRSCshiftRAreg_0(v *Value) bool {
 	b := v.Block
-	_ = b
 	// match: (RSCshiftRAreg (MOVWconst [c]) x y flags)
-	// cond:
 	// result: (SBCconst [c] (SRA <x.Type> x y) flags)
 	for {
-		_ = v.Args[3]
+		flags := v.Args[3]
 		v_0 := v.Args[0]
 		if v_0.Op != OpARMMOVWconst {
 			break
@@ -13448,7 +12412,6 @@ func rewriteValueARM_OpARMRSCshiftRAreg_0(v *Value) bool {
 		c := v_0.AuxInt
 		x := v.Args[1]
 		y := v.Args[2]
-		flags := v.Args[3]
 		v.reset(OpARMSBCconst)
 		v.AuxInt = c
 		v0 := b.NewValue0(v.Pos, OpARMSRA, x.Type)
@@ -13459,10 +12422,9 @@ func rewriteValueARM_OpARMRSCshiftRAreg_0(v *Value) bool {
 		return true
 	}
 	// match: (RSCshiftRAreg x y (MOVWconst [c]) flags)
-	// cond:
 	// result: (RSCshiftRA x y [c] flags)
 	for {
-		_ = v.Args[3]
+		flags := v.Args[3]
 		x := v.Args[0]
 		y := v.Args[1]
 		v_2 := v.Args[2]
@@ -13470,7 +12432,6 @@ func rewriteValueARM_OpARMRSCshiftRAreg_0(v *Value) bool {
 			break
 		}
 		c := v_2.AuxInt
-		flags := v.Args[3]
 		v.reset(OpARMRSCshiftRA)
 		v.AuxInt = c
 		v.AddArg(x)
@@ -13482,20 +12443,17 @@ func rewriteValueARM_OpARMRSCshiftRAreg_0(v *Value) bool {
 }
 func rewriteValueARM_OpARMRSCshiftRL_0(v *Value) bool {
 	b := v.Block
-	_ = b
 	// match: (RSCshiftRL (MOVWconst [c]) x [d] flags)
-	// cond:
 	// result: (SBCconst [c] (SRLconst <x.Type> x [d]) flags)
 	for {
 		d := v.AuxInt
-		_ = v.Args[2]
+		flags := v.Args[2]
 		v_0 := v.Args[0]
 		if v_0.Op != OpARMMOVWconst {
 			break
 		}
 		c := v_0.AuxInt
 		x := v.Args[1]
-		flags := v.Args[2]
 		v.reset(OpARMSBCconst)
 		v.AuxInt = c
 		v0 := b.NewValue0(v.Pos, OpARMSRLconst, x.Type)
@@ -13506,18 +12464,16 @@ func rewriteValueARM_OpARMRSCshiftRL_0(v *Value) bool {
 		return true
 	}
 	// match: (RSCshiftRL x (MOVWconst [c]) [d] flags)
-	// cond:
 	// result: (RSCconst x [int64(int32(uint32(c)>>uint64(d)))] flags)
 	for {
 		d := v.AuxInt
-		_ = v.Args[2]
+		flags := v.Args[2]
 		x := v.Args[0]
 		v_1 := v.Args[1]
 		if v_1.Op != OpARMMOVWconst {
 			break
 		}
 		c := v_1.AuxInt
-		flags := v.Args[2]
 		v.reset(OpARMRSCconst)
 		v.AuxInt = int64(int32(uint32(c) >> uint64(d)))
 		v.AddArg(x)
@@ -13528,12 +12484,10 @@ func rewriteValueARM_OpARMRSCshiftRL_0(v *Value) bool {
 }
 func rewriteValueARM_OpARMRSCshiftRLreg_0(v *Value) bool {
 	b := v.Block
-	_ = b
 	// match: (RSCshiftRLreg (MOVWconst [c]) x y flags)
-	// cond:
 	// result: (SBCconst [c] (SRL <x.Type> x y) flags)
 	for {
-		_ = v.Args[3]
+		flags := v.Args[3]
 		v_0 := v.Args[0]
 		if v_0.Op != OpARMMOVWconst {
 			break
@@ -13541,7 +12495,6 @@ func rewriteValueARM_OpARMRSCshiftRLreg_0(v *Value) bool {
 		c := v_0.AuxInt
 		x := v.Args[1]
 		y := v.Args[2]
-		flags := v.Args[3]
 		v.reset(OpARMSBCconst)
 		v.AuxInt = c
 		v0 := b.NewValue0(v.Pos, OpARMSRL, x.Type)
@@ -13552,10 +12505,9 @@ func rewriteValueARM_OpARMRSCshiftRLreg_0(v *Value) bool {
 		return true
 	}
 	// match: (RSCshiftRLreg x y (MOVWconst [c]) flags)
-	// cond:
 	// result: (RSCshiftRL x y [c] flags)
 	for {
-		_ = v.Args[3]
+		flags := v.Args[3]
 		x := v.Args[0]
 		y := v.Args[1]
 		v_2 := v.Args[2]
@@ -13563,7 +12515,6 @@ func rewriteValueARM_OpARMRSCshiftRLreg_0(v *Value) bool {
 			break
 		}
 		c := v_2.AuxInt
-		flags := v.Args[3]
 		v.reset(OpARMRSCshiftRL)
 		v.AuxInt = c
 		v.AddArg(x)
@@ -13575,17 +12526,15 @@ func rewriteValueARM_OpARMRSCshiftRLreg_0(v *Value) bool {
 }
 func rewriteValueARM_OpARMSBC_0(v *Value) bool {
 	// match: (SBC (MOVWconst [c]) x flags)
-	// cond:
 	// result: (RSCconst [c] x flags)
 	for {
-		_ = v.Args[2]
+		flags := v.Args[2]
 		v_0 := v.Args[0]
 		if v_0.Op != OpARMMOVWconst {
 			break
 		}
 		c := v_0.AuxInt
 		x := v.Args[1]
-		flags := v.Args[2]
 		v.reset(OpARMRSCconst)
 		v.AuxInt = c
 		v.AddArg(x)
@@ -13593,17 +12542,15 @@ func rewriteValueARM_OpARMSBC_0(v *Value) bool {
 		return true
 	}
 	// match: (SBC x (MOVWconst [c]) flags)
-	// cond:
 	// result: (SBCconst [c] x flags)
 	for {
-		_ = v.Args[2]
+		flags := v.Args[2]
 		x := v.Args[0]
 		v_1 := v.Args[1]
 		if v_1.Op != OpARMMOVWconst {
 			break
 		}
 		c := v_1.AuxInt
-		flags := v.Args[2]
 		v.reset(OpARMSBCconst)
 		v.AuxInt = c
 		v.AddArg(x)
@@ -13611,10 +12558,9 @@ func rewriteValueARM_OpARMSBC_0(v *Value) bool {
 		return true
 	}
 	// match: (SBC x (SLLconst [c] y) flags)
-	// cond:
 	// result: (SBCshiftLL x y [c] flags)
 	for {
-		_ = v.Args[2]
+		flags := v.Args[2]
 		x := v.Args[0]
 		v_1 := v.Args[1]
 		if v_1.Op != OpARMSLLconst {
@@ -13622,7 +12568,6 @@ func rewriteValueARM_OpARMSBC_0(v *Value) bool {
 		}
 		c := v_1.AuxInt
 		y := v_1.Args[0]
-		flags := v.Args[2]
 		v.reset(OpARMSBCshiftLL)
 		v.AuxInt = c
 		v.AddArg(x)
@@ -13631,10 +12576,9 @@ func rewriteValueARM_OpARMSBC_0(v *Value) bool {
 		return true
 	}
 	// match: (SBC (SLLconst [c] y) x flags)
-	// cond:
 	// result: (RSCshiftLL x y [c] flags)
 	for {
-		_ = v.Args[2]
+		flags := v.Args[2]
 		v_0 := v.Args[0]
 		if v_0.Op != OpARMSLLconst {
 			break
@@ -13642,7 +12586,6 @@ func rewriteValueARM_OpARMSBC_0(v *Value) bool {
 		c := v_0.AuxInt
 		y := v_0.Args[0]
 		x := v.Args[1]
-		flags := v.Args[2]
 		v.reset(OpARMRSCshiftLL)
 		v.AuxInt = c
 		v.AddArg(x)
@@ -13651,10 +12594,9 @@ func rewriteValueARM_OpARMSBC_0(v *Value) bool {
 		return true
 	}
 	// match: (SBC x (SRLconst [c] y) flags)
-	// cond:
 	// result: (SBCshiftRL x y [c] flags)
 	for {
-		_ = v.Args[2]
+		flags := v.Args[2]
 		x := v.Args[0]
 		v_1 := v.Args[1]
 		if v_1.Op != OpARMSRLconst {
@@ -13662,7 +12604,6 @@ func rewriteValueARM_OpARMSBC_0(v *Value) bool {
 		}
 		c := v_1.AuxInt
 		y := v_1.Args[0]
-		flags := v.Args[2]
 		v.reset(OpARMSBCshiftRL)
 		v.AuxInt = c
 		v.AddArg(x)
@@ -13671,10 +12612,9 @@ func rewriteValueARM_OpARMSBC_0(v *Value) bool {
 		return true
 	}
 	// match: (SBC (SRLconst [c] y) x flags)
-	// cond:
 	// result: (RSCshiftRL x y [c] flags)
 	for {
-		_ = v.Args[2]
+		flags := v.Args[2]
 		v_0 := v.Args[0]
 		if v_0.Op != OpARMSRLconst {
 			break
@@ -13682,7 +12622,6 @@ func rewriteValueARM_OpARMSBC_0(v *Value) bool {
 		c := v_0.AuxInt
 		y := v_0.Args[0]
 		x := v.Args[1]
-		flags := v.Args[2]
 		v.reset(OpARMRSCshiftRL)
 		v.AuxInt = c
 		v.AddArg(x)
@@ -13691,10 +12630,9 @@ func rewriteValueARM_OpARMSBC_0(v *Value) bool {
 		return true
 	}
 	// match: (SBC x (SRAconst [c] y) flags)
-	// cond:
 	// result: (SBCshiftRA x y [c] flags)
 	for {
-		_ = v.Args[2]
+		flags := v.Args[2]
 		x := v.Args[0]
 		v_1 := v.Args[1]
 		if v_1.Op != OpARMSRAconst {
@@ -13702,7 +12640,6 @@ func rewriteValueARM_OpARMSBC_0(v *Value) bool {
 		}
 		c := v_1.AuxInt
 		y := v_1.Args[0]
-		flags := v.Args[2]
 		v.reset(OpARMSBCshiftRA)
 		v.AuxInt = c
 		v.AddArg(x)
@@ -13711,10 +12648,9 @@ func rewriteValueARM_OpARMSBC_0(v *Value) bool {
 		return true
 	}
 	// match: (SBC (SRAconst [c] y) x flags)
-	// cond:
 	// result: (RSCshiftRA x y [c] flags)
 	for {
-		_ = v.Args[2]
+		flags := v.Args[2]
 		v_0 := v.Args[0]
 		if v_0.Op != OpARMSRAconst {
 			break
@@ -13722,7 +12658,6 @@ func rewriteValueARM_OpARMSBC_0(v *Value) bool {
 		c := v_0.AuxInt
 		y := v_0.Args[0]
 		x := v.Args[1]
-		flags := v.Args[2]
 		v.reset(OpARMRSCshiftRA)
 		v.AuxInt = c
 		v.AddArg(x)
@@ -13731,19 +12666,16 @@ func rewriteValueARM_OpARMSBC_0(v *Value) bool {
 		return true
 	}
 	// match: (SBC x (SLL y z) flags)
-	// cond:
 	// result: (SBCshiftLLreg x y z flags)
 	for {
-		_ = v.Args[2]
+		flags := v.Args[2]
 		x := v.Args[0]
 		v_1 := v.Args[1]
 		if v_1.Op != OpARMSLL {
 			break
 		}
-		_ = v_1.Args[1]
-		y := v_1.Args[0]
 		z := v_1.Args[1]
-		flags := v.Args[2]
+		y := v_1.Args[0]
 		v.reset(OpARMSBCshiftLLreg)
 		v.AddArg(x)
 		v.AddArg(y)
@@ -13752,19 +12684,16 @@ func rewriteValueARM_OpARMSBC_0(v *Value) bool {
 		return true
 	}
 	// match: (SBC (SLL y z) x flags)
-	// cond:
 	// result: (RSCshiftLLreg x y z flags)
 	for {
-		_ = v.Args[2]
+		flags := v.Args[2]
 		v_0 := v.Args[0]
 		if v_0.Op != OpARMSLL {
 			break
 		}
-		_ = v_0.Args[1]
-		y := v_0.Args[0]
 		z := v_0.Args[1]
+		y := v_0.Args[0]
 		x := v.Args[1]
-		flags := v.Args[2]
 		v.reset(OpARMRSCshiftLLreg)
 		v.AddArg(x)
 		v.AddArg(y)
@@ -13776,19 +12705,16 @@ func rewriteValueARM_OpARMSBC_0(v *Value) bool {
 }
 func rewriteValueARM_OpARMSBC_10(v *Value) bool {
 	// match: (SBC x (SRL y z) flags)
-	// cond:
 	// result: (SBCshiftRLreg x y z flags)
 	for {
-		_ = v.Args[2]
+		flags := v.Args[2]
 		x := v.Args[0]
 		v_1 := v.Args[1]
 		if v_1.Op != OpARMSRL {
 			break
 		}
-		_ = v_1.Args[1]
-		y := v_1.Args[0]
 		z := v_1.Args[1]
-		flags := v.Args[2]
+		y := v_1.Args[0]
 		v.reset(OpARMSBCshiftRLreg)
 		v.AddArg(x)
 		v.AddArg(y)
@@ -13797,19 +12723,16 @@ func rewriteValueARM_OpARMSBC_10(v *Value) bool {
 		return true
 	}
 	// match: (SBC (SRL y z) x flags)
-	// cond:
 	// result: (RSCshiftRLreg x y z flags)
 	for {
-		_ = v.Args[2]
+		flags := v.Args[2]
 		v_0 := v.Args[0]
 		if v_0.Op != OpARMSRL {
 			break
 		}
-		_ = v_0.Args[1]
-		y := v_0.Args[0]
 		z := v_0.Args[1]
+		y := v_0.Args[0]
 		x := v.Args[1]
-		flags := v.Args[2]
 		v.reset(OpARMRSCshiftRLreg)
 		v.AddArg(x)
 		v.AddArg(y)
@@ -13818,19 +12741,16 @@ func rewriteValueARM_OpARMSBC_10(v *Value) bool {
 		return true
 	}
 	// match: (SBC x (SRA y z) flags)
-	// cond:
 	// result: (SBCshiftRAreg x y z flags)
 	for {
-		_ = v.Args[2]
+		flags := v.Args[2]
 		x := v.Args[0]
 		v_1 := v.Args[1]
 		if v_1.Op != OpARMSRA {
 			break
 		}
-		_ = v_1.Args[1]
-		y := v_1.Args[0]
 		z := v_1.Args[1]
-		flags := v.Args[2]
+		y := v_1.Args[0]
 		v.reset(OpARMSBCshiftRAreg)
 		v.AddArg(x)
 		v.AddArg(y)
@@ -13839,19 +12759,16 @@ func rewriteValueARM_OpARMSBC_10(v *Value) bool {
 		return true
 	}
 	// match: (SBC (SRA y z) x flags)
-	// cond:
 	// result: (RSCshiftRAreg x y z flags)
 	for {
-		_ = v.Args[2]
+		flags := v.Args[2]
 		v_0 := v.Args[0]
 		if v_0.Op != OpARMSRA {
 			break
 		}
-		_ = v_0.Args[1]
-		y := v_0.Args[0]
 		z := v_0.Args[1]
+		y := v_0.Args[0]
 		x := v.Args[1]
-		flags := v.Args[2]
 		v.reset(OpARMRSCshiftRAreg)
 		v.AddArg(x)
 		v.AddArg(y)
@@ -13863,18 +12780,16 @@ func rewriteValueARM_OpARMSBC_10(v *Value) bool {
 }
 func rewriteValueARM_OpARMSBCconst_0(v *Value) bool {
 	// match: (SBCconst [c] (ADDconst [d] x) flags)
-	// cond:
 	// result: (SBCconst [int64(int32(c-d))] x flags)
 	for {
 		c := v.AuxInt
-		_ = v.Args[1]
+		flags := v.Args[1]
 		v_0 := v.Args[0]
 		if v_0.Op != OpARMADDconst {
 			break
 		}
 		d := v_0.AuxInt
 		x := v_0.Args[0]
-		flags := v.Args[1]
 		v.reset(OpARMSBCconst)
 		v.AuxInt = int64(int32(c - d))
 		v.AddArg(x)
@@ -13882,18 +12797,16 @@ func rewriteValueARM_OpARMSBCconst_0(v *Value) bool {
 		return true
 	}
 	// match: (SBCconst [c] (SUBconst [d] x) flags)
-	// cond:
 	// result: (SBCconst [int64(int32(c+d))] x flags)
 	for {
 		c := v.AuxInt
-		_ = v.Args[1]
+		flags := v.Args[1]
 		v_0 := v.Args[0]
 		if v_0.Op != OpARMSUBconst {
 			break
 		}
 		d := v_0.AuxInt
 		x := v_0.Args[0]
-		flags := v.Args[1]
 		v.reset(OpARMSBCconst)
 		v.AuxInt = int64(int32(c + d))
 		v.AddArg(x)
@@ -13904,20 +12817,17 @@ func rewriteValueARM_OpARMSBCconst_0(v *Value) bool {
 }
 func rewriteValueARM_OpARMSBCshiftLL_0(v *Value) bool {
 	b := v.Block
-	_ = b
 	// match: (SBCshiftLL (MOVWconst [c]) x [d] flags)
-	// cond:
 	// result: (RSCconst [c] (SLLconst <x.Type> x [d]) flags)
 	for {
 		d := v.AuxInt
-		_ = v.Args[2]
+		flags := v.Args[2]
 		v_0 := v.Args[0]
 		if v_0.Op != OpARMMOVWconst {
 			break
 		}
 		c := v_0.AuxInt
 		x := v.Args[1]
-		flags := v.Args[2]
 		v.reset(OpARMRSCconst)
 		v.AuxInt = c
 		v0 := b.NewValue0(v.Pos, OpARMSLLconst, x.Type)
@@ -13928,18 +12838,16 @@ func rewriteValueARM_OpARMSBCshiftLL_0(v *Value) bool {
 		return true
 	}
 	// match: (SBCshiftLL x (MOVWconst [c]) [d] flags)
-	// cond:
 	// result: (SBCconst x [int64(int32(uint32(c)<<uint64(d)))] flags)
 	for {
 		d := v.AuxInt
-		_ = v.Args[2]
+		flags := v.Args[2]
 		x := v.Args[0]
 		v_1 := v.Args[1]
 		if v_1.Op != OpARMMOVWconst {
 			break
 		}
 		c := v_1.AuxInt
-		flags := v.Args[2]
 		v.reset(OpARMSBCconst)
 		v.AuxInt = int64(int32(uint32(c) << uint64(d)))
 		v.AddArg(x)
@@ -13950,12 +12858,10 @@ func rewriteValueARM_OpARMSBCshiftLL_0(v *Value) bool {
 }
 func rewriteValueARM_OpARMSBCshiftLLreg_0(v *Value) bool {
 	b := v.Block
-	_ = b
 	// match: (SBCshiftLLreg (MOVWconst [c]) x y flags)
-	// cond:
 	// result: (RSCconst [c] (SLL <x.Type> x y) flags)
 	for {
-		_ = v.Args[3]
+		flags := v.Args[3]
 		v_0 := v.Args[0]
 		if v_0.Op != OpARMMOVWconst {
 			break
@@ -13963,7 +12869,6 @@ func rewriteValueARM_OpARMSBCshiftLLreg_0(v *Value) bool {
 		c := v_0.AuxInt
 		x := v.Args[1]
 		y := v.Args[2]
-		flags := v.Args[3]
 		v.reset(OpARMRSCconst)
 		v.AuxInt = c
 		v0 := b.NewValue0(v.Pos, OpARMSLL, x.Type)
@@ -13974,10 +12879,9 @@ func rewriteValueARM_OpARMSBCshiftLLreg_0(v *Value) bool {
 		return true
 	}
 	// match: (SBCshiftLLreg x y (MOVWconst [c]) flags)
-	// cond:
 	// result: (SBCshiftLL x y [c] flags)
 	for {
-		_ = v.Args[3]
+		flags := v.Args[3]
 		x := v.Args[0]
 		y := v.Args[1]
 		v_2 := v.Args[2]
@@ -13985,7 +12889,6 @@ func rewriteValueARM_OpARMSBCshiftLLreg_0(v *Value) bool {
 			break
 		}
 		c := v_2.AuxInt
-		flags := v.Args[3]
 		v.reset(OpARMSBCshiftLL)
 		v.AuxInt = c
 		v.AddArg(x)
@@ -13997,20 +12900,17 @@ func rewriteValueARM_OpARMSBCshiftLLreg_0(v *Value) bool {
 }
 func rewriteValueARM_OpARMSBCshiftRA_0(v *Value) bool {
 	b := v.Block
-	_ = b
 	// match: (SBCshiftRA (MOVWconst [c]) x [d] flags)
-	// cond:
 	// result: (RSCconst [c] (SRAconst <x.Type> x [d]) flags)
 	for {
 		d := v.AuxInt
-		_ = v.Args[2]
+		flags := v.Args[2]
 		v_0 := v.Args[0]
 		if v_0.Op != OpARMMOVWconst {
 			break
 		}
 		c := v_0.AuxInt
 		x := v.Args[1]
-		flags := v.Args[2]
 		v.reset(OpARMRSCconst)
 		v.AuxInt = c
 		v0 := b.NewValue0(v.Pos, OpARMSRAconst, x.Type)
@@ -14021,18 +12921,16 @@ func rewriteValueARM_OpARMSBCshiftRA_0(v *Value) bool {
 		return true
 	}
 	// match: (SBCshiftRA x (MOVWconst [c]) [d] flags)
-	// cond:
 	// result: (SBCconst x [int64(int32(c)>>uint64(d))] flags)
 	for {
 		d := v.AuxInt
-		_ = v.Args[2]
+		flags := v.Args[2]
 		x := v.Args[0]
 		v_1 := v.Args[1]
 		if v_1.Op != OpARMMOVWconst {
 			break
 		}
 		c := v_1.AuxInt
-		flags := v.Args[2]
 		v.reset(OpARMSBCconst)
 		v.AuxInt = int64(int32(c) >> uint64(d))
 		v.AddArg(x)
@@ -14043,12 +12941,10 @@ func rewriteValueARM_OpARMSBCshiftRA_0(v *Value) bool {
 }
 func rewriteValueARM_OpARMSBCshiftRAreg_0(v *Value) bool {
 	b := v.Block
-	_ = b
 	// match: (SBCshiftRAreg (MOVWconst [c]) x y flags)
-	// cond:
 	// result: (RSCconst [c] (SRA <x.Type> x y) flags)
 	for {
-		_ = v.Args[3]
+		flags := v.Args[3]
 		v_0 := v.Args[0]
 		if v_0.Op != OpARMMOVWconst {
 			break
@@ -14056,7 +12952,6 @@ func rewriteValueARM_OpARMSBCshiftRAreg_0(v *Value) bool {
 		c := v_0.AuxInt
 		x := v.Args[1]
 		y := v.Args[2]
-		flags := v.Args[3]
 		v.reset(OpARMRSCconst)
 		v.AuxInt = c
 		v0 := b.NewValue0(v.Pos, OpARMSRA, x.Type)
@@ -14067,10 +12962,9 @@ func rewriteValueARM_OpARMSBCshiftRAreg_0(v *Value) bool {
 		return true
 	}
 	// match: (SBCshiftRAreg x y (MOVWconst [c]) flags)
-	// cond:
 	// result: (SBCshiftRA x y [c] flags)
 	for {
-		_ = v.Args[3]
+		flags := v.Args[3]
 		x := v.Args[0]
 		y := v.Args[1]
 		v_2 := v.Args[2]
@@ -14078,7 +12972,6 @@ func rewriteValueARM_OpARMSBCshiftRAreg_0(v *Value) bool {
 			break
 		}
 		c := v_2.AuxInt
-		flags := v.Args[3]
 		v.reset(OpARMSBCshiftRA)
 		v.AuxInt = c
 		v.AddArg(x)
@@ -14090,20 +12983,17 @@ func rewriteValueARM_OpARMSBCshiftRAreg_0(v *Value) bool {
 }
 func rewriteValueARM_OpARMSBCshiftRL_0(v *Value) bool {
 	b := v.Block
-	_ = b
 	// match: (SBCshiftRL (MOVWconst [c]) x [d] flags)
-	// cond:
 	// result: (RSCconst [c] (SRLconst <x.Type> x [d]) flags)
 	for {
 		d := v.AuxInt
-		_ = v.Args[2]
+		flags := v.Args[2]
 		v_0 := v.Args[0]
 		if v_0.Op != OpARMMOVWconst {
 			break
 		}
 		c := v_0.AuxInt
 		x := v.Args[1]
-		flags := v.Args[2]
 		v.reset(OpARMRSCconst)
 		v.AuxInt = c
 		v0 := b.NewValue0(v.Pos, OpARMSRLconst, x.Type)
@@ -14114,18 +13004,16 @@ func rewriteValueARM_OpARMSBCshiftRL_0(v *Value) bool {
 		return true
 	}
 	// match: (SBCshiftRL x (MOVWconst [c]) [d] flags)
-	// cond:
 	// result: (SBCconst x [int64(int32(uint32(c)>>uint64(d)))] flags)
 	for {
 		d := v.AuxInt
-		_ = v.Args[2]
+		flags := v.Args[2]
 		x := v.Args[0]
 		v_1 := v.Args[1]
 		if v_1.Op != OpARMMOVWconst {
 			break
 		}
 		c := v_1.AuxInt
-		flags := v.Args[2]
 		v.reset(OpARMSBCconst)
 		v.AuxInt = int64(int32(uint32(c) >> uint64(d)))
 		v.AddArg(x)
@@ -14136,12 +13024,10 @@ func rewriteValueARM_OpARMSBCshiftRL_0(v *Value) bool {
 }
 func rewriteValueARM_OpARMSBCshiftRLreg_0(v *Value) bool {
 	b := v.Block
-	_ = b
 	// match: (SBCshiftRLreg (MOVWconst [c]) x y flags)
-	// cond:
 	// result: (RSCconst [c] (SRL <x.Type> x y) flags)
 	for {
-		_ = v.Args[3]
+		flags := v.Args[3]
 		v_0 := v.Args[0]
 		if v_0.Op != OpARMMOVWconst {
 			break
@@ -14149,7 +13035,6 @@ func rewriteValueARM_OpARMSBCshiftRLreg_0(v *Value) bool {
 		c := v_0.AuxInt
 		x := v.Args[1]
 		y := v.Args[2]
-		flags := v.Args[3]
 		v.reset(OpARMRSCconst)
 		v.AuxInt = c
 		v0 := b.NewValue0(v.Pos, OpARMSRL, x.Type)
@@ -14160,10 +13045,9 @@ func rewriteValueARM_OpARMSBCshiftRLreg_0(v *Value) bool {
 		return true
 	}
 	// match: (SBCshiftRLreg x y (MOVWconst [c]) flags)
-	// cond:
 	// result: (SBCshiftRL x y [c] flags)
 	for {
-		_ = v.Args[3]
+		flags := v.Args[3]
 		x := v.Args[0]
 		y := v.Args[1]
 		v_2 := v.Args[2]
@@ -14171,7 +13055,6 @@ func rewriteValueARM_OpARMSBCshiftRLreg_0(v *Value) bool {
 			break
 		}
 		c := v_2.AuxInt
-		flags := v.Args[3]
 		v.reset(OpARMSBCshiftRL)
 		v.AuxInt = c
 		v.AddArg(x)
@@ -14183,7 +13066,6 @@ func rewriteValueARM_OpARMSBCshiftRLreg_0(v *Value) bool {
 }
 func rewriteValueARM_OpARMSLL_0(v *Value) bool {
 	// match: (SLL x (MOVWconst [c]))
-	// cond:
 	// result: (SLLconst x [c&31])
 	for {
 		_ = v.Args[1]
@@ -14202,7 +13084,6 @@ func rewriteValueARM_OpARMSLL_0(v *Value) bool {
 }
 func rewriteValueARM_OpARMSLLconst_0(v *Value) bool {
 	// match: (SLLconst [c] (MOVWconst [d]))
-	// cond:
 	// result: (MOVWconst [int64(int32(uint32(d)<<uint64(c)))])
 	for {
 		c := v.AuxInt
@@ -14219,7 +13100,6 @@ func rewriteValueARM_OpARMSLLconst_0(v *Value) bool {
 }
 func rewriteValueARM_OpARMSRA_0(v *Value) bool {
 	// match: (SRA x (MOVWconst [c]))
-	// cond:
 	// result: (SRAconst x [c&31])
 	for {
 		_ = v.Args[1]
@@ -14238,7 +13118,6 @@ func rewriteValueARM_OpARMSRA_0(v *Value) bool {
 }
 func rewriteValueARM_OpARMSRAcond_0(v *Value) bool {
 	// match: (SRAcond x _ (FlagEQ))
-	// cond:
 	// result: (SRAconst x [31])
 	for {
 		_ = v.Args[2]
@@ -14253,7 +13132,6 @@ func rewriteValueARM_OpARMSRAcond_0(v *Value) bool {
 		return true
 	}
 	// match: (SRAcond x y (FlagLT_ULT))
-	// cond:
 	// result: (SRA x y)
 	for {
 		_ = v.Args[2]
@@ -14269,7 +13147,6 @@ func rewriteValueARM_OpARMSRAcond_0(v *Value) bool {
 		return true
 	}
 	// match: (SRAcond x _ (FlagLT_UGT))
-	// cond:
 	// result: (SRAconst x [31])
 	for {
 		_ = v.Args[2]
@@ -14284,7 +13161,6 @@ func rewriteValueARM_OpARMSRAcond_0(v *Value) bool {
 		return true
 	}
 	// match: (SRAcond x y (FlagGT_ULT))
-	// cond:
 	// result: (SRA x y)
 	for {
 		_ = v.Args[2]
@@ -14300,7 +13176,6 @@ func rewriteValueARM_OpARMSRAcond_0(v *Value) bool {
 		return true
 	}
 	// match: (SRAcond x _ (FlagGT_UGT))
-	// cond:
 	// result: (SRAconst x [31])
 	for {
 		_ = v.Args[2]
@@ -14318,7 +13193,6 @@ func rewriteValueARM_OpARMSRAcond_0(v *Value) bool {
 }
 func rewriteValueARM_OpARMSRAconst_0(v *Value) bool {
 	// match: (SRAconst [c] (MOVWconst [d]))
-	// cond:
 	// result: (MOVWconst [int64(int32(d)>>uint64(c))])
 	for {
 		c := v.AuxInt
@@ -14354,7 +13228,6 @@ func rewriteValueARM_OpARMSRAconst_0(v *Value) bool {
 }
 func rewriteValueARM_OpARMSRL_0(v *Value) bool {
 	// match: (SRL x (MOVWconst [c]))
-	// cond:
 	// result: (SRLconst x [c&31])
 	for {
 		_ = v.Args[1]
@@ -14373,7 +13246,6 @@ func rewriteValueARM_OpARMSRL_0(v *Value) bool {
 }
 func rewriteValueARM_OpARMSRLconst_0(v *Value) bool {
 	// match: (SRLconst [c] (MOVWconst [d]))
-	// cond:
 	// result: (MOVWconst [int64(int32(uint32(d)>>uint64(c)))])
 	for {
 		c := v.AuxInt
@@ -14409,23 +13281,20 @@ func rewriteValueARM_OpARMSRLconst_0(v *Value) bool {
 }
 func rewriteValueARM_OpARMSUB_0(v *Value) bool {
 	// match: (SUB (MOVWconst [c]) x)
-	// cond:
 	// result: (RSBconst [c] x)
 	for {
-		_ = v.Args[1]
+		x := v.Args[1]
 		v_0 := v.Args[0]
 		if v_0.Op != OpARMMOVWconst {
 			break
 		}
 		c := v_0.AuxInt
-		x := v.Args[1]
 		v.reset(OpARMRSBconst)
 		v.AuxInt = c
 		v.AddArg(x)
 		return true
 	}
 	// match: (SUB x (MOVWconst [c]))
-	// cond:
 	// result: (SUBconst [c] x)
 	for {
 		_ = v.Args[1]
@@ -14441,7 +13310,6 @@ func rewriteValueARM_OpARMSUB_0(v *Value) bool {
 		return true
 	}
 	// match: (SUB x (SLLconst [c] y))
-	// cond:
 	// result: (SUBshiftLL x y [c])
 	for {
 		_ = v.Args[1]
@@ -14459,17 +13327,15 @@ func rewriteValueARM_OpARMSUB_0(v *Value) bool {
 		return true
 	}
 	// match: (SUB (SLLconst [c] y) x)
-	// cond:
 	// result: (RSBshiftLL x y [c])
 	for {
-		_ = v.Args[1]
+		x := v.Args[1]
 		v_0 := v.Args[0]
 		if v_0.Op != OpARMSLLconst {
 			break
 		}
 		c := v_0.AuxInt
 		y := v_0.Args[0]
-		x := v.Args[1]
 		v.reset(OpARMRSBshiftLL)
 		v.AuxInt = c
 		v.AddArg(x)
@@ -14477,7 +13343,6 @@ func rewriteValueARM_OpARMSUB_0(v *Value) bool {
 		return true
 	}
 	// match: (SUB x (SRLconst [c] y))
-	// cond:
 	// result: (SUBshiftRL x y [c])
 	for {
 		_ = v.Args[1]
@@ -14495,17 +13360,15 @@ func rewriteValueARM_OpARMSUB_0(v *Value) bool {
 		return true
 	}
 	// match: (SUB (SRLconst [c] y) x)
-	// cond:
 	// result: (RSBshiftRL x y [c])
 	for {
-		_ = v.Args[1]
+		x := v.Args[1]
 		v_0 := v.Args[0]
 		if v_0.Op != OpARMSRLconst {
 			break
 		}
 		c := v_0.AuxInt
 		y := v_0.Args[0]
-		x := v.Args[1]
 		v.reset(OpARMRSBshiftRL)
 		v.AuxInt = c
 		v.AddArg(x)
@@ -14513,7 +13376,6 @@ func rewriteValueARM_OpARMSUB_0(v *Value) bool {
 		return true
 	}
 	// match: (SUB x (SRAconst [c] y))
-	// cond:
 	// result: (SUBshiftRA x y [c])
 	for {
 		_ = v.Args[1]
@@ -14531,17 +13393,15 @@ func rewriteValueARM_OpARMSUB_0(v *Value) bool {
 		return true
 	}
 	// match: (SUB (SRAconst [c] y) x)
-	// cond:
 	// result: (RSBshiftRA x y [c])
 	for {
-		_ = v.Args[1]
+		x := v.Args[1]
 		v_0 := v.Args[0]
 		if v_0.Op != OpARMSRAconst {
 			break
 		}
 		c := v_0.AuxInt
 		y := v_0.Args[0]
-		x := v.Args[1]
 		v.reset(OpARMRSBshiftRA)
 		v.AuxInt = c
 		v.AddArg(x)
@@ -14549,7 +13409,6 @@ func rewriteValueARM_OpARMSUB_0(v *Value) bool {
 		return true
 	}
 	// match: (SUB x (SLL y z))
-	// cond:
 	// result: (SUBshiftLLreg x y z)
 	for {
 		_ = v.Args[1]
@@ -14558,9 +13417,8 @@ func rewriteValueARM_OpARMSUB_0(v *Value) bool {
 		if v_1.Op != OpARMSLL {
 			break
 		}
-		_ = v_1.Args[1]
-		y := v_1.Args[0]
 		z := v_1.Args[1]
+		y := v_1.Args[0]
 		v.reset(OpARMSUBshiftLLreg)
 		v.AddArg(x)
 		v.AddArg(y)
@@ -14568,18 +13426,15 @@ func rewriteValueARM_OpARMSUB_0(v *Value) bool {
 		return true
 	}
 	// match: (SUB (SLL y z) x)
-	// cond:
 	// result: (RSBshiftLLreg x y z)
 	for {
-		_ = v.Args[1]
+		x := v.Args[1]
 		v_0 := v.Args[0]
 		if v_0.Op != OpARMSLL {
 			break
 		}
-		_ = v_0.Args[1]
-		y := v_0.Args[0]
 		z := v_0.Args[1]
-		x := v.Args[1]
+		y := v_0.Args[0]
 		v.reset(OpARMRSBshiftLLreg)
 		v.AddArg(x)
 		v.AddArg(y)
@@ -14590,7 +13445,6 @@ func rewriteValueARM_OpARMSUB_0(v *Value) bool {
 }
 func rewriteValueARM_OpARMSUB_10(v *Value) bool {
 	// match: (SUB x (SRL y z))
-	// cond:
 	// result: (SUBshiftRLreg x y z)
 	for {
 		_ = v.Args[1]
@@ -14599,9 +13453,8 @@ func rewriteValueARM_OpARMSUB_10(v *Value) bool {
 		if v_1.Op != OpARMSRL {
 			break
 		}
-		_ = v_1.Args[1]
-		y := v_1.Args[0]
 		z := v_1.Args[1]
+		y := v_1.Args[0]
 		v.reset(OpARMSUBshiftRLreg)
 		v.AddArg(x)
 		v.AddArg(y)
@@ -14609,18 +13462,15 @@ func rewriteValueARM_OpARMSUB_10(v *Value) bool {
 		return true
 	}
 	// match: (SUB (SRL y z) x)
-	// cond:
 	// result: (RSBshiftRLreg x y z)
 	for {
-		_ = v.Args[1]
+		x := v.Args[1]
 		v_0 := v.Args[0]
 		if v_0.Op != OpARMSRL {
 			break
 		}
-		_ = v_0.Args[1]
-		y := v_0.Args[0]
 		z := v_0.Args[1]
-		x := v.Args[1]
+		y := v_0.Args[0]
 		v.reset(OpARMRSBshiftRLreg)
 		v.AddArg(x)
 		v.AddArg(y)
@@ -14628,7 +13478,6 @@ func rewriteValueARM_OpARMSUB_10(v *Value) bool {
 		return true
 	}
 	// match: (SUB x (SRA y z))
-	// cond:
 	// result: (SUBshiftRAreg x y z)
 	for {
 		_ = v.Args[1]
@@ -14637,9 +13486,8 @@ func rewriteValueARM_OpARMSUB_10(v *Value) bool {
 		if v_1.Op != OpARMSRA {
 			break
 		}
-		_ = v_1.Args[1]
-		y := v_1.Args[0]
 		z := v_1.Args[1]
+		y := v_1.Args[0]
 		v.reset(OpARMSUBshiftRAreg)
 		v.AddArg(x)
 		v.AddArg(y)
@@ -14647,18 +13495,15 @@ func rewriteValueARM_OpARMSUB_10(v *Value) bool {
 		return true
 	}
 	// match: (SUB (SRA y z) x)
-	// cond:
 	// result: (RSBshiftRAreg x y z)
 	for {
-		_ = v.Args[1]
+		x := v.Args[1]
 		v_0 := v.Args[0]
 		if v_0.Op != OpARMSRA {
 			break
 		}
-		_ = v_0.Args[1]
-		y := v_0.Args[0]
 		z := v_0.Args[1]
-		x := v.Args[1]
+		y := v_0.Args[0]
 		v.reset(OpARMRSBshiftRAreg)
 		v.AddArg(x)
 		v.AddArg(y)
@@ -14666,12 +13511,10 @@ func rewriteValueARM_OpARMSUB_10(v *Value) bool {
 		return true
 	}
 	// match: (SUB x x)
-	// cond:
 	// result: (MOVWconst [0])
 	for {
-		_ = v.Args[1]
-		x := v.Args[0]
-		if x != v.Args[1] {
+		x := v.Args[1]
+		if x != v.Args[0] {
 			break
 		}
 		v.reset(OpARMMOVWconst)
@@ -14688,9 +13531,8 @@ func rewriteValueARM_OpARMSUB_10(v *Value) bool {
 		if v_1.Op != OpARMMUL {
 			break
 		}
-		_ = v_1.Args[1]
-		x := v_1.Args[0]
 		y := v_1.Args[1]
+		x := v_1.Args[0]
 		if !(objabi.GOARM == 7) {
 			break
 		}
@@ -14713,9 +13555,8 @@ func rewriteValueARM_OpARMSUBD_0(v *Value) bool {
 		if v_1.Op != OpARMMULD {
 			break
 		}
-		_ = v_1.Args[1]
-		x := v_1.Args[0]
 		y := v_1.Args[1]
+		x := v_1.Args[0]
 		if !(a.Uses == 1 && objabi.GOARM >= 6) {
 			break
 		}
@@ -14735,9 +13576,8 @@ func rewriteValueARM_OpARMSUBD_0(v *Value) bool {
 		if v_1.Op != OpARMNMULD {
 			break
 		}
-		_ = v_1.Args[1]
-		x := v_1.Args[0]
 		y := v_1.Args[1]
+		x := v_1.Args[0]
 		if !(a.Uses == 1 && objabi.GOARM >= 6) {
 			break
 		}
@@ -14760,9 +13600,8 @@ func rewriteValueARM_OpARMSUBF_0(v *Value) bool {
 		if v_1.Op != OpARMMULF {
 			break
 		}
-		_ = v_1.Args[1]
-		x := v_1.Args[0]
 		y := v_1.Args[1]
+		x := v_1.Args[0]
 		if !(a.Uses == 1 && objabi.GOARM >= 6) {
 			break
 		}
@@ -14782,9 +13621,8 @@ func rewriteValueARM_OpARMSUBF_0(v *Value) bool {
 		if v_1.Op != OpARMNMULF {
 			break
 		}
-		_ = v_1.Args[1]
-		x := v_1.Args[0]
 		y := v_1.Args[1]
+		x := v_1.Args[0]
 		if !(a.Uses == 1 && objabi.GOARM >= 6) {
 			break
 		}
@@ -14798,7 +13636,6 @@ func rewriteValueARM_OpARMSUBF_0(v *Value) bool {
 }
 func rewriteValueARM_OpARMSUBS_0(v *Value) bool {
 	// match: (SUBS x (MOVWconst [c]))
-	// cond:
 	// result: (SUBSconst [c] x)
 	for {
 		_ = v.Args[1]
@@ -14814,7 +13651,6 @@ func rewriteValueARM_OpARMSUBS_0(v *Value) bool {
 		return true
 	}
 	// match: (SUBS x (SLLconst [c] y))
-	// cond:
 	// result: (SUBSshiftLL x y [c])
 	for {
 		_ = v.Args[1]
@@ -14832,17 +13668,15 @@ func rewriteValueARM_OpARMSUBS_0(v *Value) bool {
 		return true
 	}
 	// match: (SUBS (SLLconst [c] y) x)
-	// cond:
 	// result: (RSBSshiftLL x y [c])
 	for {
-		_ = v.Args[1]
+		x := v.Args[1]
 		v_0 := v.Args[0]
 		if v_0.Op != OpARMSLLconst {
 			break
 		}
 		c := v_0.AuxInt
 		y := v_0.Args[0]
-		x := v.Args[1]
 		v.reset(OpARMRSBSshiftLL)
 		v.AuxInt = c
 		v.AddArg(x)
@@ -14850,7 +13684,6 @@ func rewriteValueARM_OpARMSUBS_0(v *Value) bool {
 		return true
 	}
 	// match: (SUBS x (SRLconst [c] y))
-	// cond:
 	// result: (SUBSshiftRL x y [c])
 	for {
 		_ = v.Args[1]
@@ -14868,17 +13701,15 @@ func rewriteValueARM_OpARMSUBS_0(v *Value) bool {
 		return true
 	}
 	// match: (SUBS (SRLconst [c] y) x)
-	// cond:
 	// result: (RSBSshiftRL x y [c])
 	for {
-		_ = v.Args[1]
+		x := v.Args[1]
 		v_0 := v.Args[0]
 		if v_0.Op != OpARMSRLconst {
 			break
 		}
 		c := v_0.AuxInt
 		y := v_0.Args[0]
-		x := v.Args[1]
 		v.reset(OpARMRSBSshiftRL)
 		v.AuxInt = c
 		v.AddArg(x)
@@ -14886,7 +13717,6 @@ func rewriteValueARM_OpARMSUBS_0(v *Value) bool {
 		return true
 	}
 	// match: (SUBS x (SRAconst [c] y))
-	// cond:
 	// result: (SUBSshiftRA x y [c])
 	for {
 		_ = v.Args[1]
@@ -14904,17 +13734,15 @@ func rewriteValueARM_OpARMSUBS_0(v *Value) bool {
 		return true
 	}
 	// match: (SUBS (SRAconst [c] y) x)
-	// cond:
 	// result: (RSBSshiftRA x y [c])
 	for {
-		_ = v.Args[1]
+		x := v.Args[1]
 		v_0 := v.Args[0]
 		if v_0.Op != OpARMSRAconst {
 			break
 		}
 		c := v_0.AuxInt
 		y := v_0.Args[0]
-		x := v.Args[1]
 		v.reset(OpARMRSBSshiftRA)
 		v.AuxInt = c
 		v.AddArg(x)
@@ -14922,7 +13750,6 @@ func rewriteValueARM_OpARMSUBS_0(v *Value) bool {
 		return true
 	}
 	// match: (SUBS x (SLL y z))
-	// cond:
 	// result: (SUBSshiftLLreg x y z)
 	for {
 		_ = v.Args[1]
@@ -14931,9 +13758,8 @@ func rewriteValueARM_OpARMSUBS_0(v *Value) bool {
 		if v_1.Op != OpARMSLL {
 			break
 		}
-		_ = v_1.Args[1]
-		y := v_1.Args[0]
 		z := v_1.Args[1]
+		y := v_1.Args[0]
 		v.reset(OpARMSUBSshiftLLreg)
 		v.AddArg(x)
 		v.AddArg(y)
@@ -14941,18 +13767,15 @@ func rewriteValueARM_OpARMSUBS_0(v *Value) bool {
 		return true
 	}
 	// match: (SUBS (SLL y z) x)
-	// cond:
 	// result: (RSBSshiftLLreg x y z)
 	for {
-		_ = v.Args[1]
+		x := v.Args[1]
 		v_0 := v.Args[0]
 		if v_0.Op != OpARMSLL {
 			break
 		}
-		_ = v_0.Args[1]
-		y := v_0.Args[0]
 		z := v_0.Args[1]
-		x := v.Args[1]
+		y := v_0.Args[0]
 		v.reset(OpARMRSBSshiftLLreg)
 		v.AddArg(x)
 		v.AddArg(y)
@@ -14960,7 +13783,6 @@ func rewriteValueARM_OpARMSUBS_0(v *Value) bool {
 		return true
 	}
 	// match: (SUBS x (SRL y z))
-	// cond:
 	// result: (SUBSshiftRLreg x y z)
 	for {
 		_ = v.Args[1]
@@ -14969,9 +13791,8 @@ func rewriteValueARM_OpARMSUBS_0(v *Value) bool {
 		if v_1.Op != OpARMSRL {
 			break
 		}
-		_ = v_1.Args[1]
-		y := v_1.Args[0]
 		z := v_1.Args[1]
+		y := v_1.Args[0]
 		v.reset(OpARMSUBSshiftRLreg)
 		v.AddArg(x)
 		v.AddArg(y)
@@ -14982,18 +13803,15 @@ func rewriteValueARM_OpARMSUBS_0(v *Value) bool {
 }
 func rewriteValueARM_OpARMSUBS_10(v *Value) bool {
 	// match: (SUBS (SRL y z) x)
-	// cond:
 	// result: (RSBSshiftRLreg x y z)
 	for {
-		_ = v.Args[1]
+		x := v.Args[1]
 		v_0 := v.Args[0]
 		if v_0.Op != OpARMSRL {
 			break
 		}
-		_ = v_0.Args[1]
-		y := v_0.Args[0]
 		z := v_0.Args[1]
-		x := v.Args[1]
+		y := v_0.Args[0]
 		v.reset(OpARMRSBSshiftRLreg)
 		v.AddArg(x)
 		v.AddArg(y)
@@ -15001,7 +13819,6 @@ func rewriteValueARM_OpARMSUBS_10(v *Value) bool {
 		return true
 	}
 	// match: (SUBS x (SRA y z))
-	// cond:
 	// result: (SUBSshiftRAreg x y z)
 	for {
 		_ = v.Args[1]
@@ -15010,9 +13827,8 @@ func rewriteValueARM_OpARMSUBS_10(v *Value) bool {
 		if v_1.Op != OpARMSRA {
 			break
 		}
-		_ = v_1.Args[1]
-		y := v_1.Args[0]
 		z := v_1.Args[1]
+		y := v_1.Args[0]
 		v.reset(OpARMSUBSshiftRAreg)
 		v.AddArg(x)
 		v.AddArg(y)
@@ -15020,18 +13836,15 @@ func rewriteValueARM_OpARMSUBS_10(v *Value) bool {
 		return true
 	}
 	// match: (SUBS (SRA y z) x)
-	// cond:
 	// result: (RSBSshiftRAreg x y z)
 	for {
-		_ = v.Args[1]
+		x := v.Args[1]
 		v_0 := v.Args[0]
 		if v_0.Op != OpARMSRA {
 			break
 		}
-		_ = v_0.Args[1]
-		y := v_0.Args[0]
 		z := v_0.Args[1]
-		x := v.Args[1]
+		y := v_0.Args[0]
 		v.reset(OpARMRSBSshiftRAreg)
 		v.AddArg(x)
 		v.AddArg(y)
@@ -15042,19 +13855,16 @@ func rewriteValueARM_OpARMSUBS_10(v *Value) bool {
 }
 func rewriteValueARM_OpARMSUBSshiftLL_0(v *Value) bool {
 	b := v.Block
-	_ = b
 	// match: (SUBSshiftLL (MOVWconst [c]) x [d])
-	// cond:
 	// result: (RSBSconst [c] (SLLconst <x.Type> x [d]))
 	for {
 		d := v.AuxInt
-		_ = v.Args[1]
+		x := v.Args[1]
 		v_0 := v.Args[0]
 		if v_0.Op != OpARMMOVWconst {
 			break
 		}
 		c := v_0.AuxInt
-		x := v.Args[1]
 		v.reset(OpARMRSBSconst)
 		v.AuxInt = c
 		v0 := b.NewValue0(v.Pos, OpARMSLLconst, x.Type)
@@ -15064,7 +13874,6 @@ func rewriteValueARM_OpARMSUBSshiftLL_0(v *Value) bool {
 		return true
 	}
 	// match: (SUBSshiftLL x (MOVWconst [c]) [d])
-	// cond:
 	// result: (SUBSconst x [int64(int32(uint32(c)<<uint64(d)))])
 	for {
 		d := v.AuxInt
@@ -15084,19 +13893,16 @@ func rewriteValueARM_OpARMSUBSshiftLL_0(v *Value) bool {
 }
 func rewriteValueARM_OpARMSUBSshiftLLreg_0(v *Value) bool {
 	b := v.Block
-	_ = b
 	// match: (SUBSshiftLLreg (MOVWconst [c]) x y)
-	// cond:
 	// result: (RSBSconst [c] (SLL <x.Type> x y))
 	for {
-		_ = v.Args[2]
+		y := v.Args[2]
 		v_0 := v.Args[0]
 		if v_0.Op != OpARMMOVWconst {
 			break
 		}
 		c := v_0.AuxInt
 		x := v.Args[1]
-		y := v.Args[2]
 		v.reset(OpARMRSBSconst)
 		v.AuxInt = c
 		v0 := b.NewValue0(v.Pos, OpARMSLL, x.Type)
@@ -15106,7 +13912,6 @@ func rewriteValueARM_OpARMSUBSshiftLLreg_0(v *Value) bool {
 		return true
 	}
 	// match: (SUBSshiftLLreg x y (MOVWconst [c]))
-	// cond:
 	// result: (SUBSshiftLL x y [c])
 	for {
 		_ = v.Args[2]
@@ -15127,19 +13932,16 @@ func rewriteValueARM_OpARMSUBSshiftLLreg_0(v *Value) bool {
 }
 func rewriteValueARM_OpARMSUBSshiftRA_0(v *Value) bool {
 	b := v.Block
-	_ = b
 	// match: (SUBSshiftRA (MOVWconst [c]) x [d])
-	// cond:
 	// result: (RSBSconst [c] (SRAconst <x.Type> x [d]))
 	for {
 		d := v.AuxInt
-		_ = v.Args[1]
+		x := v.Args[1]
 		v_0 := v.Args[0]
 		if v_0.Op != OpARMMOVWconst {
 			break
 		}
 		c := v_0.AuxInt
-		x := v.Args[1]
 		v.reset(OpARMRSBSconst)
 		v.AuxInt = c
 		v0 := b.NewValue0(v.Pos, OpARMSRAconst, x.Type)
@@ -15149,7 +13951,6 @@ func rewriteValueARM_OpARMSUBSshiftRA_0(v *Value) bool {
 		return true
 	}
 	// match: (SUBSshiftRA x (MOVWconst [c]) [d])
-	// cond:
 	// result: (SUBSconst x [int64(int32(c)>>uint64(d))])
 	for {
 		d := v.AuxInt
@@ -15169,19 +13970,16 @@ func rewriteValueARM_OpARMSUBSshiftRA_0(v *Value) bool {
 }
 func rewriteValueARM_OpARMSUBSshiftRAreg_0(v *Value) bool {
 	b := v.Block
-	_ = b
 	// match: (SUBSshiftRAreg (MOVWconst [c]) x y)
-	// cond:
 	// result: (RSBSconst [c] (SRA <x.Type> x y))
 	for {
-		_ = v.Args[2]
+		y := v.Args[2]
 		v_0 := v.Args[0]
 		if v_0.Op != OpARMMOVWconst {
 			break
 		}
 		c := v_0.AuxInt
 		x := v.Args[1]
-		y := v.Args[2]
 		v.reset(OpARMRSBSconst)
 		v.AuxInt = c
 		v0 := b.NewValue0(v.Pos, OpARMSRA, x.Type)
@@ -15191,7 +13989,6 @@ func rewriteValueARM_OpARMSUBSshiftRAreg_0(v *Value) bool {
 		return true
 	}
 	// match: (SUBSshiftRAreg x y (MOVWconst [c]))
-	// cond:
 	// result: (SUBSshiftRA x y [c])
 	for {
 		_ = v.Args[2]
@@ -15212,19 +14009,16 @@ func rewriteValueARM_OpARMSUBSshiftRAreg_0(v *Value) bool {
 }
 func rewriteValueARM_OpARMSUBSshiftRL_0(v *Value) bool {
 	b := v.Block
-	_ = b
 	// match: (SUBSshiftRL (MOVWconst [c]) x [d])
-	// cond:
 	// result: (RSBSconst [c] (SRLconst <x.Type> x [d]))
 	for {
 		d := v.AuxInt
-		_ = v.Args[1]
+		x := v.Args[1]
 		v_0 := v.Args[0]
 		if v_0.Op != OpARMMOVWconst {
 			break
 		}
 		c := v_0.AuxInt
-		x := v.Args[1]
 		v.reset(OpARMRSBSconst)
 		v.AuxInt = c
 		v0 := b.NewValue0(v.Pos, OpARMSRLconst, x.Type)
@@ -15234,7 +14028,6 @@ func rewriteValueARM_OpARMSUBSshiftRL_0(v *Value) bool {
 		return true
 	}
 	// match: (SUBSshiftRL x (MOVWconst [c]) [d])
-	// cond:
 	// result: (SUBSconst x [int64(int32(uint32(c)>>uint64(d)))])
 	for {
 		d := v.AuxInt
@@ -15254,19 +14047,16 @@ func rewriteValueARM_OpARMSUBSshiftRL_0(v *Value) bool {
 }
 func rewriteValueARM_OpARMSUBSshiftRLreg_0(v *Value) bool {
 	b := v.Block
-	_ = b
 	// match: (SUBSshiftRLreg (MOVWconst [c]) x y)
-	// cond:
 	// result: (RSBSconst [c] (SRL <x.Type> x y))
 	for {
-		_ = v.Args[2]
+		y := v.Args[2]
 		v_0 := v.Args[0]
 		if v_0.Op != OpARMMOVWconst {
 			break
 		}
 		c := v_0.AuxInt
 		x := v.Args[1]
-		y := v.Args[2]
 		v.reset(OpARMRSBSconst)
 		v.AuxInt = c
 		v0 := b.NewValue0(v.Pos, OpARMSRL, x.Type)
@@ -15276,7 +14066,6 @@ func rewriteValueARM_OpARMSUBSshiftRLreg_0(v *Value) bool {
 		return true
 	}
 	// match: (SUBSshiftRLreg x y (MOVWconst [c]))
-	// cond:
 	// result: (SUBSshiftRL x y [c])
 	for {
 		_ = v.Args[2]
@@ -15297,7 +14086,6 @@ func rewriteValueARM_OpARMSUBSshiftRLreg_0(v *Value) bool {
 }
 func rewriteValueARM_OpARMSUBconst_0(v *Value) bool {
 	// match: (SUBconst [off1] (MOVWaddr [off2] {sym} ptr))
-	// cond:
 	// result: (MOVWaddr [off2-off1] {sym} ptr)
 	for {
 		off1 := v.AuxInt
@@ -15315,7 +14103,6 @@ func rewriteValueARM_OpARMSUBconst_0(v *Value) bool {
 		return true
 	}
 	// match: (SUBconst [0] x)
-	// cond:
 	// result: x
 	for {
 		if v.AuxInt != 0 {
@@ -15356,7 +14143,6 @@ func rewriteValueARM_OpARMSUBconst_0(v *Value) bool {
 		return true
 	}
 	// match: (SUBconst [c] (MOVWconst [d]))
-	// cond:
 	// result: (MOVWconst [int64(int32(d-c))])
 	for {
 		c := v.AuxInt
@@ -15370,7 +14156,6 @@ func rewriteValueARM_OpARMSUBconst_0(v *Value) bool {
 		return true
 	}
 	// match: (SUBconst [c] (SUBconst [d] x))
-	// cond:
 	// result: (ADDconst [int64(int32(-c-d))] x)
 	for {
 		c := v.AuxInt
@@ -15386,7 +14171,6 @@ func rewriteValueARM_OpARMSUBconst_0(v *Value) bool {
 		return true
 	}
 	// match: (SUBconst [c] (ADDconst [d] x))
-	// cond:
 	// result: (ADDconst [int64(int32(-c+d))] x)
 	for {
 		c := v.AuxInt
@@ -15402,7 +14186,6 @@ func rewriteValueARM_OpARMSUBconst_0(v *Value) bool {
 		return true
 	}
 	// match: (SUBconst [c] (RSBconst [d] x))
-	// cond:
 	// result: (RSBconst [int64(int32(-c+d))] x)
 	for {
 		c := v.AuxInt
@@ -15421,19 +14204,16 @@ func rewriteValueARM_OpARMSUBconst_0(v *Value) bool {
 }
 func rewriteValueARM_OpARMSUBshiftLL_0(v *Value) bool {
 	b := v.Block
-	_ = b
 	// match: (SUBshiftLL (MOVWconst [c]) x [d])
-	// cond:
 	// result: (RSBconst [c] (SLLconst <x.Type> x [d]))
 	for {
 		d := v.AuxInt
-		_ = v.Args[1]
+		x := v.Args[1]
 		v_0 := v.Args[0]
 		if v_0.Op != OpARMMOVWconst {
 			break
 		}
 		c := v_0.AuxInt
-		x := v.Args[1]
 		v.reset(OpARMRSBconst)
 		v.AuxInt = c
 		v0 := b.NewValue0(v.Pos, OpARMSLLconst, x.Type)
@@ -15443,7 +14223,6 @@ func rewriteValueARM_OpARMSUBshiftLL_0(v *Value) bool {
 		return true
 	}
 	// match: (SUBshiftLL x (MOVWconst [c]) [d])
-	// cond:
 	// result: (SUBconst x [int64(int32(uint32(c)<<uint64(d)))])
 	for {
 		d := v.AuxInt
@@ -15471,10 +14250,7 @@ func rewriteValueARM_OpARMSUBshiftLL_0(v *Value) bool {
 			break
 		}
 		c := v_1.AuxInt
-		if x != v_1.Args[0] {
-			break
-		}
-		if !(c == d) {
+		if x != v_1.Args[0] || !(c == d) {
 			break
 		}
 		v.reset(OpARMMOVWconst)
@@ -15485,19 +14261,16 @@ func rewriteValueARM_OpARMSUBshiftLL_0(v *Value) bool {
 }
 func rewriteValueARM_OpARMSUBshiftLLreg_0(v *Value) bool {
 	b := v.Block
-	_ = b
 	// match: (SUBshiftLLreg (MOVWconst [c]) x y)
-	// cond:
 	// result: (RSBconst [c] (SLL <x.Type> x y))
 	for {
-		_ = v.Args[2]
+		y := v.Args[2]
 		v_0 := v.Args[0]
 		if v_0.Op != OpARMMOVWconst {
 			break
 		}
 		c := v_0.AuxInt
 		x := v.Args[1]
-		y := v.Args[2]
 		v.reset(OpARMRSBconst)
 		v.AuxInt = c
 		v0 := b.NewValue0(v.Pos, OpARMSLL, x.Type)
@@ -15507,7 +14280,6 @@ func rewriteValueARM_OpARMSUBshiftLLreg_0(v *Value) bool {
 		return true
 	}
 	// match: (SUBshiftLLreg x y (MOVWconst [c]))
-	// cond:
 	// result: (SUBshiftLL x y [c])
 	for {
 		_ = v.Args[2]
@@ -15528,19 +14300,16 @@ func rewriteValueARM_OpARMSUBshiftLLreg_0(v *Value) bool {
 }
 func rewriteValueARM_OpARMSUBshiftRA_0(v *Value) bool {
 	b := v.Block
-	_ = b
 	// match: (SUBshiftRA (MOVWconst [c]) x [d])
-	// cond:
 	// result: (RSBconst [c] (SRAconst <x.Type> x [d]))
 	for {
 		d := v.AuxInt
-		_ = v.Args[1]
+		x := v.Args[1]
 		v_0 := v.Args[0]
 		if v_0.Op != OpARMMOVWconst {
 			break
 		}
 		c := v_0.AuxInt
-		x := v.Args[1]
 		v.reset(OpARMRSBconst)
 		v.AuxInt = c
 		v0 := b.NewValue0(v.Pos, OpARMSRAconst, x.Type)
@@ -15550,7 +14319,6 @@ func rewriteValueARM_OpARMSUBshiftRA_0(v *Value) bool {
 		return true
 	}
 	// match: (SUBshiftRA x (MOVWconst [c]) [d])
-	// cond:
 	// result: (SUBconst x [int64(int32(c)>>uint64(d))])
 	for {
 		d := v.AuxInt
@@ -15578,10 +14346,7 @@ func rewriteValueARM_OpARMSUBshiftRA_0(v *Value) bool {
 			break
 		}
 		c := v_1.AuxInt
-		if x != v_1.Args[0] {
-			break
-		}
-		if !(c == d) {
+		if x != v_1.Args[0] || !(c == d) {
 			break
 		}
 		v.reset(OpARMMOVWconst)
@@ -15592,19 +14357,16 @@ func rewriteValueARM_OpARMSUBshiftRA_0(v *Value) bool {
 }
 func rewriteValueARM_OpARMSUBshiftRAreg_0(v *Value) bool {
 	b := v.Block
-	_ = b
 	// match: (SUBshiftRAreg (MOVWconst [c]) x y)
-	// cond:
 	// result: (RSBconst [c] (SRA <x.Type> x y))
 	for {
-		_ = v.Args[2]
+		y := v.Args[2]
 		v_0 := v.Args[0]
 		if v_0.Op != OpARMMOVWconst {
 			break
 		}
 		c := v_0.AuxInt
 		x := v.Args[1]
-		y := v.Args[2]
 		v.reset(OpARMRSBconst)
 		v.AuxInt = c
 		v0 := b.NewValue0(v.Pos, OpARMSRA, x.Type)
@@ -15614,7 +14376,6 @@ func rewriteValueARM_OpARMSUBshiftRAreg_0(v *Value) bool {
 		return true
 	}
 	// match: (SUBshiftRAreg x y (MOVWconst [c]))
-	// cond:
 	// result: (SUBshiftRA x y [c])
 	for {
 		_ = v.Args[2]
@@ -15635,19 +14396,16 @@ func rewriteValueARM_OpARMSUBshiftRAreg_0(v *Value) bool {
 }
 func rewriteValueARM_OpARMSUBshiftRL_0(v *Value) bool {
 	b := v.Block
-	_ = b
 	// match: (SUBshiftRL (MOVWconst [c]) x [d])
-	// cond:
 	// result: (RSBconst [c] (SRLconst <x.Type> x [d]))
 	for {
 		d := v.AuxInt
-		_ = v.Args[1]
+		x := v.Args[1]
 		v_0 := v.Args[0]
 		if v_0.Op != OpARMMOVWconst {
 			break
 		}
 		c := v_0.AuxInt
-		x := v.Args[1]
 		v.reset(OpARMRSBconst)
 		v.AuxInt = c
 		v0 := b.NewValue0(v.Pos, OpARMSRLconst, x.Type)
@@ -15657,7 +14415,6 @@ func rewriteValueARM_OpARMSUBshiftRL_0(v *Value) bool {
 		return true
 	}
 	// match: (SUBshiftRL x (MOVWconst [c]) [d])
-	// cond:
 	// result: (SUBconst x [int64(int32(uint32(c)>>uint64(d)))])
 	for {
 		d := v.AuxInt
@@ -15685,10 +14442,7 @@ func rewriteValueARM_OpARMSUBshiftRL_0(v *Value) bool {
 			break
 		}
 		c := v_1.AuxInt
-		if x != v_1.Args[0] {
-			break
-		}
-		if !(c == d) {
+		if x != v_1.Args[0] || !(c == d) {
 			break
 		}
 		v.reset(OpARMMOVWconst)
@@ -15699,19 +14453,16 @@ func rewriteValueARM_OpARMSUBshiftRL_0(v *Value) bool {
 }
 func rewriteValueARM_OpARMSUBshiftRLreg_0(v *Value) bool {
 	b := v.Block
-	_ = b
 	// match: (SUBshiftRLreg (MOVWconst [c]) x y)
-	// cond:
 	// result: (RSBconst [c] (SRL <x.Type> x y))
 	for {
-		_ = v.Args[2]
+		y := v.Args[2]
 		v_0 := v.Args[0]
 		if v_0.Op != OpARMMOVWconst {
 			break
 		}
 		c := v_0.AuxInt
 		x := v.Args[1]
-		y := v.Args[2]
 		v.reset(OpARMRSBconst)
 		v.AuxInt = c
 		v0 := b.NewValue0(v.Pos, OpARMSRL, x.Type)
@@ -15721,7 +14472,6 @@ func rewriteValueARM_OpARMSUBshiftRLreg_0(v *Value) bool {
 		return true
 	}
 	// match: (SUBshiftRLreg x y (MOVWconst [c]))
-	// cond:
 	// result: (SUBshiftRL x y [c])
 	for {
 		_ = v.Args[2]
@@ -15742,7 +14492,6 @@ func rewriteValueARM_OpARMSUBshiftRLreg_0(v *Value) bool {
 }
 func rewriteValueARM_OpARMTEQ_0(v *Value) bool {
 	// match: (TEQ x (MOVWconst [c]))
-	// cond:
 	// result: (TEQconst [c] x)
 	for {
 		_ = v.Args[1]
@@ -15758,23 +14507,20 @@ func rewriteValueARM_OpARMTEQ_0(v *Value) bool {
 		return true
 	}
 	// match: (TEQ (MOVWconst [c]) x)
-	// cond:
 	// result: (TEQconst [c] x)
 	for {
-		_ = v.Args[1]
+		x := v.Args[1]
 		v_0 := v.Args[0]
 		if v_0.Op != OpARMMOVWconst {
 			break
 		}
 		c := v_0.AuxInt
-		x := v.Args[1]
 		v.reset(OpARMTEQconst)
 		v.AuxInt = c
 		v.AddArg(x)
 		return true
 	}
 	// match: (TEQ x (SLLconst [c] y))
-	// cond:
 	// result: (TEQshiftLL x y [c])
 	for {
 		_ = v.Args[1]
@@ -15792,17 +14538,15 @@ func rewriteValueARM_OpARMTEQ_0(v *Value) bool {
 		return true
 	}
 	// match: (TEQ (SLLconst [c] y) x)
-	// cond:
 	// result: (TEQshiftLL x y [c])
 	for {
-		_ = v.Args[1]
+		x := v.Args[1]
 		v_0 := v.Args[0]
 		if v_0.Op != OpARMSLLconst {
 			break
 		}
 		c := v_0.AuxInt
 		y := v_0.Args[0]
-		x := v.Args[1]
 		v.reset(OpARMTEQshiftLL)
 		v.AuxInt = c
 		v.AddArg(x)
@@ -15810,7 +14554,6 @@ func rewriteValueARM_OpARMTEQ_0(v *Value) bool {
 		return true
 	}
 	// match: (TEQ x (SRLconst [c] y))
-	// cond:
 	// result: (TEQshiftRL x y [c])
 	for {
 		_ = v.Args[1]
@@ -15828,17 +14571,15 @@ func rewriteValueARM_OpARMTEQ_0(v *Value) bool {
 		return true
 	}
 	// match: (TEQ (SRLconst [c] y) x)
-	// cond:
 	// result: (TEQshiftRL x y [c])
 	for {
-		_ = v.Args[1]
+		x := v.Args[1]
 		v_0 := v.Args[0]
 		if v_0.Op != OpARMSRLconst {
 			break
 		}
 		c := v_0.AuxInt
 		y := v_0.Args[0]
-		x := v.Args[1]
 		v.reset(OpARMTEQshiftRL)
 		v.AuxInt = c
 		v.AddArg(x)
@@ -15846,7 +14587,6 @@ func rewriteValueARM_OpARMTEQ_0(v *Value) bool {
 		return true
 	}
 	// match: (TEQ x (SRAconst [c] y))
-	// cond:
 	// result: (TEQshiftRA x y [c])
 	for {
 		_ = v.Args[1]
@@ -15864,17 +14604,15 @@ func rewriteValueARM_OpARMTEQ_0(v *Value) bool {
 		return true
 	}
 	// match: (TEQ (SRAconst [c] y) x)
-	// cond:
 	// result: (TEQshiftRA x y [c])
 	for {
-		_ = v.Args[1]
+		x := v.Args[1]
 		v_0 := v.Args[0]
 		if v_0.Op != OpARMSRAconst {
 			break
 		}
 		c := v_0.AuxInt
 		y := v_0.Args[0]
-		x := v.Args[1]
 		v.reset(OpARMTEQshiftRA)
 		v.AuxInt = c
 		v.AddArg(x)
@@ -15882,7 +14620,6 @@ func rewriteValueARM_OpARMTEQ_0(v *Value) bool {
 		return true
 	}
 	// match: (TEQ x (SLL y z))
-	// cond:
 	// result: (TEQshiftLLreg x y z)
 	for {
 		_ = v.Args[1]
@@ -15891,9 +14628,8 @@ func rewriteValueARM_OpARMTEQ_0(v *Value) bool {
 		if v_1.Op != OpARMSLL {
 			break
 		}
-		_ = v_1.Args[1]
-		y := v_1.Args[0]
 		z := v_1.Args[1]
+		y := v_1.Args[0]
 		v.reset(OpARMTEQshiftLLreg)
 		v.AddArg(x)
 		v.AddArg(y)
@@ -15901,18 +14637,15 @@ func rewriteValueARM_OpARMTEQ_0(v *Value) bool {
 		return true
 	}
 	// match: (TEQ (SLL y z) x)
-	// cond:
 	// result: (TEQshiftLLreg x y z)
 	for {
-		_ = v.Args[1]
+		x := v.Args[1]
 		v_0 := v.Args[0]
 		if v_0.Op != OpARMSLL {
 			break
 		}
-		_ = v_0.Args[1]
-		y := v_0.Args[0]
 		z := v_0.Args[1]
-		x := v.Args[1]
+		y := v_0.Args[0]
 		v.reset(OpARMTEQshiftLLreg)
 		v.AddArg(x)
 		v.AddArg(y)
@@ -15923,7 +14656,6 @@ func rewriteValueARM_OpARMTEQ_0(v *Value) bool {
 }
 func rewriteValueARM_OpARMTEQ_10(v *Value) bool {
 	// match: (TEQ x (SRL y z))
-	// cond:
 	// result: (TEQshiftRLreg x y z)
 	for {
 		_ = v.Args[1]
@@ -15932,9 +14664,8 @@ func rewriteValueARM_OpARMTEQ_10(v *Value) bool {
 		if v_1.Op != OpARMSRL {
 			break
 		}
-		_ = v_1.Args[1]
-		y := v_1.Args[0]
 		z := v_1.Args[1]
+		y := v_1.Args[0]
 		v.reset(OpARMTEQshiftRLreg)
 		v.AddArg(x)
 		v.AddArg(y)
@@ -15942,18 +14673,15 @@ func rewriteValueARM_OpARMTEQ_10(v *Value) bool {
 		return true
 	}
 	// match: (TEQ (SRL y z) x)
-	// cond:
 	// result: (TEQshiftRLreg x y z)
 	for {
-		_ = v.Args[1]
+		x := v.Args[1]
 		v_0 := v.Args[0]
 		if v_0.Op != OpARMSRL {
 			break
 		}
-		_ = v_0.Args[1]
-		y := v_0.Args[0]
 		z := v_0.Args[1]
-		x := v.Args[1]
+		y := v_0.Args[0]
 		v.reset(OpARMTEQshiftRLreg)
 		v.AddArg(x)
 		v.AddArg(y)
@@ -15961,7 +14689,6 @@ func rewriteValueARM_OpARMTEQ_10(v *Value) bool {
 		return true
 	}
 	// match: (TEQ x (SRA y z))
-	// cond:
 	// result: (TEQshiftRAreg x y z)
 	for {
 		_ = v.Args[1]
@@ -15970,9 +14697,8 @@ func rewriteValueARM_OpARMTEQ_10(v *Value) bool {
 		if v_1.Op != OpARMSRA {
 			break
 		}
-		_ = v_1.Args[1]
-		y := v_1.Args[0]
 		z := v_1.Args[1]
+		y := v_1.Args[0]
 		v.reset(OpARMTEQshiftRAreg)
 		v.AddArg(x)
 		v.AddArg(y)
@@ -15980,18 +14706,15 @@ func rewriteValueARM_OpARMTEQ_10(v *Value) bool {
 		return true
 	}
 	// match: (TEQ (SRA y z) x)
-	// cond:
 	// result: (TEQshiftRAreg x y z)
 	for {
-		_ = v.Args[1]
+		x := v.Args[1]
 		v_0 := v.Args[0]
 		if v_0.Op != OpARMSRA {
 			break
 		}
-		_ = v_0.Args[1]
-		y := v_0.Args[0]
 		z := v_0.Args[1]
-		x := v.Args[1]
+		y := v_0.Args[0]
 		v.reset(OpARMTEQshiftRAreg)
 		v.AddArg(x)
 		v.AddArg(y)
@@ -16053,19 +14776,16 @@ func rewriteValueARM_OpARMTEQconst_0(v *Value) bool {
 }
 func rewriteValueARM_OpARMTEQshiftLL_0(v *Value) bool {
 	b := v.Block
-	_ = b
 	// match: (TEQshiftLL (MOVWconst [c]) x [d])
-	// cond:
 	// result: (TEQconst [c] (SLLconst <x.Type> x [d]))
 	for {
 		d := v.AuxInt
-		_ = v.Args[1]
+		x := v.Args[1]
 		v_0 := v.Args[0]
 		if v_0.Op != OpARMMOVWconst {
 			break
 		}
 		c := v_0.AuxInt
-		x := v.Args[1]
 		v.reset(OpARMTEQconst)
 		v.AuxInt = c
 		v0 := b.NewValue0(v.Pos, OpARMSLLconst, x.Type)
@@ -16075,7 +14795,6 @@ func rewriteValueARM_OpARMTEQshiftLL_0(v *Value) bool {
 		return true
 	}
 	// match: (TEQshiftLL x (MOVWconst [c]) [d])
-	// cond:
 	// result: (TEQconst x [int64(int32(uint32(c)<<uint64(d)))])
 	for {
 		d := v.AuxInt
@@ -16095,19 +14814,16 @@ func rewriteValueARM_OpARMTEQshiftLL_0(v *Value) bool {
 }
 func rewriteValueARM_OpARMTEQshiftLLreg_0(v *Value) bool {
 	b := v.Block
-	_ = b
 	// match: (TEQshiftLLreg (MOVWconst [c]) x y)
-	// cond:
 	// result: (TEQconst [c] (SLL <x.Type> x y))
 	for {
-		_ = v.Args[2]
+		y := v.Args[2]
 		v_0 := v.Args[0]
 		if v_0.Op != OpARMMOVWconst {
 			break
 		}
 		c := v_0.AuxInt
 		x := v.Args[1]
-		y := v.Args[2]
 		v.reset(OpARMTEQconst)
 		v.AuxInt = c
 		v0 := b.NewValue0(v.Pos, OpARMSLL, x.Type)
@@ -16117,7 +14833,6 @@ func rewriteValueARM_OpARMTEQshiftLLreg_0(v *Value) bool {
 		return true
 	}
 	// match: (TEQshiftLLreg x y (MOVWconst [c]))
-	// cond:
 	// result: (TEQshiftLL x y [c])
 	for {
 		_ = v.Args[2]
@@ -16138,19 +14853,16 @@ func rewriteValueARM_OpARMTEQshiftLLreg_0(v *Value) bool {
 }
 func rewriteValueARM_OpARMTEQshiftRA_0(v *Value) bool {
 	b := v.Block
-	_ = b
 	// match: (TEQshiftRA (MOVWconst [c]) x [d])
-	// cond:
 	// result: (TEQconst [c] (SRAconst <x.Type> x [d]))
 	for {
 		d := v.AuxInt
-		_ = v.Args[1]
+		x := v.Args[1]
 		v_0 := v.Args[0]
 		if v_0.Op != OpARMMOVWconst {
 			break
 		}
 		c := v_0.AuxInt
-		x := v.Args[1]
 		v.reset(OpARMTEQconst)
 		v.AuxInt = c
 		v0 := b.NewValue0(v.Pos, OpARMSRAconst, x.Type)
@@ -16160,7 +14872,6 @@ func rewriteValueARM_OpARMTEQshiftRA_0(v *Value) bool {
 		return true
 	}
 	// match: (TEQshiftRA x (MOVWconst [c]) [d])
-	// cond:
 	// result: (TEQconst x [int64(int32(c)>>uint64(d))])
 	for {
 		d := v.AuxInt
@@ -16180,19 +14891,16 @@ func rewriteValueARM_OpARMTEQshiftRA_0(v *Value) bool {
 }
 func rewriteValueARM_OpARMTEQshiftRAreg_0(v *Value) bool {
 	b := v.Block
-	_ = b
 	// match: (TEQshiftRAreg (MOVWconst [c]) x y)
-	// cond:
 	// result: (TEQconst [c] (SRA <x.Type> x y))
 	for {
-		_ = v.Args[2]
+		y := v.Args[2]
 		v_0 := v.Args[0]
 		if v_0.Op != OpARMMOVWconst {
 			break
 		}
 		c := v_0.AuxInt
 		x := v.Args[1]
-		y := v.Args[2]
 		v.reset(OpARMTEQconst)
 		v.AuxInt = c
 		v0 := b.NewValue0(v.Pos, OpARMSRA, x.Type)
@@ -16202,7 +14910,6 @@ func rewriteValueARM_OpARMTEQshiftRAreg_0(v *Value) bool {
 		return true
 	}
 	// match: (TEQshiftRAreg x y (MOVWconst [c]))
-	// cond:
 	// result: (TEQshiftRA x y [c])
 	for {
 		_ = v.Args[2]
@@ -16223,19 +14930,16 @@ func rewriteValueARM_OpARMTEQshiftRAreg_0(v *Value) bool {
 }
 func rewriteValueARM_OpARMTEQshiftRL_0(v *Value) bool {
 	b := v.Block
-	_ = b
 	// match: (TEQshiftRL (MOVWconst [c]) x [d])
-	// cond:
 	// result: (TEQconst [c] (SRLconst <x.Type> x [d]))
 	for {
 		d := v.AuxInt
-		_ = v.Args[1]
+		x := v.Args[1]
 		v_0 := v.Args[0]
 		if v_0.Op != OpARMMOVWconst {
 			break
 		}
 		c := v_0.AuxInt
-		x := v.Args[1]
 		v.reset(OpARMTEQconst)
 		v.AuxInt = c
 		v0 := b.NewValue0(v.Pos, OpARMSRLconst, x.Type)
@@ -16245,7 +14949,6 @@ func rewriteValueARM_OpARMTEQshiftRL_0(v *Value) bool {
 		return true
 	}
 	// match: (TEQshiftRL x (MOVWconst [c]) [d])
-	// cond:
 	// result: (TEQconst x [int64(int32(uint32(c)>>uint64(d)))])
 	for {
 		d := v.AuxInt
@@ -16265,19 +14968,16 @@ func rewriteValueARM_OpARMTEQshiftRL_0(v *Value) bool {
 }
 func rewriteValueARM_OpARMTEQshiftRLreg_0(v *Value) bool {
 	b := v.Block
-	_ = b
 	// match: (TEQshiftRLreg (MOVWconst [c]) x y)
-	// cond:
 	// result: (TEQconst [c] (SRL <x.Type> x y))
 	for {
-		_ = v.Args[2]
+		y := v.Args[2]
 		v_0 := v.Args[0]
 		if v_0.Op != OpARMMOVWconst {
 			break
 		}
 		c := v_0.AuxInt
 		x := v.Args[1]
-		y := v.Args[2]
 		v.reset(OpARMTEQconst)
 		v.AuxInt = c
 		v0 := b.NewValue0(v.Pos, OpARMSRL, x.Type)
@@ -16287,7 +14987,6 @@ func rewriteValueARM_OpARMTEQshiftRLreg_0(v *Value) bool {
 		return true
 	}
 	// match: (TEQshiftRLreg x y (MOVWconst [c]))
-	// cond:
 	// result: (TEQshiftRL x y [c])
 	for {
 		_ = v.Args[2]
@@ -16308,7 +15007,6 @@ func rewriteValueARM_OpARMTEQshiftRLreg_0(v *Value) bool {
 }
 func rewriteValueARM_OpARMTST_0(v *Value) bool {
 	// match: (TST x (MOVWconst [c]))
-	// cond:
 	// result: (TSTconst [c] x)
 	for {
 		_ = v.Args[1]
@@ -16324,23 +15022,20 @@ func rewriteValueARM_OpARMTST_0(v *Value) bool {
 		return true
 	}
 	// match: (TST (MOVWconst [c]) x)
-	// cond:
 	// result: (TSTconst [c] x)
 	for {
-		_ = v.Args[1]
+		x := v.Args[1]
 		v_0 := v.Args[0]
 		if v_0.Op != OpARMMOVWconst {
 			break
 		}
 		c := v_0.AuxInt
-		x := v.Args[1]
 		v.reset(OpARMTSTconst)
 		v.AuxInt = c
 		v.AddArg(x)
 		return true
 	}
 	// match: (TST x (SLLconst [c] y))
-	// cond:
 	// result: (TSTshiftLL x y [c])
 	for {
 		_ = v.Args[1]
@@ -16358,17 +15053,15 @@ func rewriteValueARM_OpARMTST_0(v *Value) bool {
 		return true
 	}
 	// match: (TST (SLLconst [c] y) x)
-	// cond:
 	// result: (TSTshiftLL x y [c])
 	for {
-		_ = v.Args[1]
+		x := v.Args[1]
 		v_0 := v.Args[0]
 		if v_0.Op != OpARMSLLconst {
 			break
 		}
 		c := v_0.AuxInt
 		y := v_0.Args[0]
-		x := v.Args[1]
 		v.reset(OpARMTSTshiftLL)
 		v.AuxInt = c
 		v.AddArg(x)
@@ -16376,7 +15069,6 @@ func rewriteValueARM_OpARMTST_0(v *Value) bool {
 		return true
 	}
 	// match: (TST x (SRLconst [c] y))
-	// cond:
 	// result: (TSTshiftRL x y [c])
 	for {
 		_ = v.Args[1]
@@ -16394,17 +15086,15 @@ func rewriteValueARM_OpARMTST_0(v *Value) bool {
 		return true
 	}
 	// match: (TST (SRLconst [c] y) x)
-	// cond:
 	// result: (TSTshiftRL x y [c])
 	for {
-		_ = v.Args[1]
+		x := v.Args[1]
 		v_0 := v.Args[0]
 		if v_0.Op != OpARMSRLconst {
 			break
 		}
 		c := v_0.AuxInt
 		y := v_0.Args[0]
-		x := v.Args[1]
 		v.reset(OpARMTSTshiftRL)
 		v.AuxInt = c
 		v.AddArg(x)
@@ -16412,7 +15102,6 @@ func rewriteValueARM_OpARMTST_0(v *Value) bool {
 		return true
 	}
 	// match: (TST x (SRAconst [c] y))
-	// cond:
 	// result: (TSTshiftRA x y [c])
 	for {
 		_ = v.Args[1]
@@ -16430,17 +15119,15 @@ func rewriteValueARM_OpARMTST_0(v *Value) bool {
 		return true
 	}
 	// match: (TST (SRAconst [c] y) x)
-	// cond:
 	// result: (TSTshiftRA x y [c])
 	for {
-		_ = v.Args[1]
+		x := v.Args[1]
 		v_0 := v.Args[0]
 		if v_0.Op != OpARMSRAconst {
 			break
 		}
 		c := v_0.AuxInt
 		y := v_0.Args[0]
-		x := v.Args[1]
 		v.reset(OpARMTSTshiftRA)
 		v.AuxInt = c
 		v.AddArg(x)
@@ -16448,7 +15135,6 @@ func rewriteValueARM_OpARMTST_0(v *Value) bool {
 		return true
 	}
 	// match: (TST x (SLL y z))
-	// cond:
 	// result: (TSTshiftLLreg x y z)
 	for {
 		_ = v.Args[1]
@@ -16457,9 +15143,8 @@ func rewriteValueARM_OpARMTST_0(v *Value) bool {
 		if v_1.Op != OpARMSLL {
 			break
 		}
-		_ = v_1.Args[1]
-		y := v_1.Args[0]
 		z := v_1.Args[1]
+		y := v_1.Args[0]
 		v.reset(OpARMTSTshiftLLreg)
 		v.AddArg(x)
 		v.AddArg(y)
@@ -16467,18 +15152,15 @@ func rewriteValueARM_OpARMTST_0(v *Value) bool {
 		return true
 	}
 	// match: (TST (SLL y z) x)
-	// cond:
 	// result: (TSTshiftLLreg x y z)
 	for {
-		_ = v.Args[1]
+		x := v.Args[1]
 		v_0 := v.Args[0]
 		if v_0.Op != OpARMSLL {
 			break
 		}
-		_ = v_0.Args[1]
-		y := v_0.Args[0]
 		z := v_0.Args[1]
-		x := v.Args[1]
+		y := v_0.Args[0]
 		v.reset(OpARMTSTshiftLLreg)
 		v.AddArg(x)
 		v.AddArg(y)
@@ -16489,7 +15171,6 @@ func rewriteValueARM_OpARMTST_0(v *Value) bool {
 }
 func rewriteValueARM_OpARMTST_10(v *Value) bool {
 	// match: (TST x (SRL y z))
-	// cond:
 	// result: (TSTshiftRLreg x y z)
 	for {
 		_ = v.Args[1]
@@ -16498,9 +15179,8 @@ func rewriteValueARM_OpARMTST_10(v *Value) bool {
 		if v_1.Op != OpARMSRL {
 			break
 		}
-		_ = v_1.Args[1]
-		y := v_1.Args[0]
 		z := v_1.Args[1]
+		y := v_1.Args[0]
 		v.reset(OpARMTSTshiftRLreg)
 		v.AddArg(x)
 		v.AddArg(y)
@@ -16508,18 +15188,15 @@ func rewriteValueARM_OpARMTST_10(v *Value) bool {
 		return true
 	}
 	// match: (TST (SRL y z) x)
-	// cond:
 	// result: (TSTshiftRLreg x y z)
 	for {
-		_ = v.Args[1]
+		x := v.Args[1]
 		v_0 := v.Args[0]
 		if v_0.Op != OpARMSRL {
 			break
 		}
-		_ = v_0.Args[1]
-		y := v_0.Args[0]
 		z := v_0.Args[1]
-		x := v.Args[1]
+		y := v_0.Args[0]
 		v.reset(OpARMTSTshiftRLreg)
 		v.AddArg(x)
 		v.AddArg(y)
@@ -16527,7 +15204,6 @@ func rewriteValueARM_OpARMTST_10(v *Value) bool {
 		return true
 	}
 	// match: (TST x (SRA y z))
-	// cond:
 	// result: (TSTshiftRAreg x y z)
 	for {
 		_ = v.Args[1]
@@ -16536,9 +15212,8 @@ func rewriteValueARM_OpARMTST_10(v *Value) bool {
 		if v_1.Op != OpARMSRA {
 			break
 		}
-		_ = v_1.Args[1]
-		y := v_1.Args[0]
 		z := v_1.Args[1]
+		y := v_1.Args[0]
 		v.reset(OpARMTSTshiftRAreg)
 		v.AddArg(x)
 		v.AddArg(y)
@@ -16546,18 +15221,15 @@ func rewriteValueARM_OpARMTST_10(v *Value) bool {
 		return true
 	}
 	// match: (TST (SRA y z) x)
-	// cond:
 	// result: (TSTshiftRAreg x y z)
 	for {
-		_ = v.Args[1]
+		x := v.Args[1]
 		v_0 := v.Args[0]
 		if v_0.Op != OpARMSRA {
 			break
 		}
-		_ = v_0.Args[1]
-		y := v_0.Args[0]
 		z := v_0.Args[1]
-		x := v.Args[1]
+		y := v_0.Args[0]
 		v.reset(OpARMTSTshiftRAreg)
 		v.AddArg(x)
 		v.AddArg(y)
@@ -16619,19 +15291,16 @@ func rewriteValueARM_OpARMTSTconst_0(v *Value) bool {
 }
 func rewriteValueARM_OpARMTSTshiftLL_0(v *Value) bool {
 	b := v.Block
-	_ = b
 	// match: (TSTshiftLL (MOVWconst [c]) x [d])
-	// cond:
 	// result: (TSTconst [c] (SLLconst <x.Type> x [d]))
 	for {
 		d := v.AuxInt
-		_ = v.Args[1]
+		x := v.Args[1]
 		v_0 := v.Args[0]
 		if v_0.Op != OpARMMOVWconst {
 			break
 		}
 		c := v_0.AuxInt
-		x := v.Args[1]
 		v.reset(OpARMTSTconst)
 		v.AuxInt = c
 		v0 := b.NewValue0(v.Pos, OpARMSLLconst, x.Type)
@@ -16641,7 +15310,6 @@ func rewriteValueARM_OpARMTSTshiftLL_0(v *Value) bool {
 		return true
 	}
 	// match: (TSTshiftLL x (MOVWconst [c]) [d])
-	// cond:
 	// result: (TSTconst x [int64(int32(uint32(c)<<uint64(d)))])
 	for {
 		d := v.AuxInt
@@ -16661,19 +15329,16 @@ func rewriteValueARM_OpARMTSTshiftLL_0(v *Value) bool {
 }
 func rewriteValueARM_OpARMTSTshiftLLreg_0(v *Value) bool {
 	b := v.Block
-	_ = b
 	// match: (TSTshiftLLreg (MOVWconst [c]) x y)
-	// cond:
 	// result: (TSTconst [c] (SLL <x.Type> x y))
 	for {
-		_ = v.Args[2]
+		y := v.Args[2]
 		v_0 := v.Args[0]
 		if v_0.Op != OpARMMOVWconst {
 			break
 		}
 		c := v_0.AuxInt
 		x := v.Args[1]
-		y := v.Args[2]
 		v.reset(OpARMTSTconst)
 		v.AuxInt = c
 		v0 := b.NewValue0(v.Pos, OpARMSLL, x.Type)
@@ -16683,7 +15348,6 @@ func rewriteValueARM_OpARMTSTshiftLLreg_0(v *Value) bool {
 		return true
 	}
 	// match: (TSTshiftLLreg x y (MOVWconst [c]))
-	// cond:
 	// result: (TSTshiftLL x y [c])
 	for {
 		_ = v.Args[2]
@@ -16704,19 +15368,16 @@ func rewriteValueARM_OpARMTSTshiftLLreg_0(v *Value) bool {
 }
 func rewriteValueARM_OpARMTSTshiftRA_0(v *Value) bool {
 	b := v.Block
-	_ = b
 	// match: (TSTshiftRA (MOVWconst [c]) x [d])
-	// cond:
 	// result: (TSTconst [c] (SRAconst <x.Type> x [d]))
 	for {
 		d := v.AuxInt
-		_ = v.Args[1]
+		x := v.Args[1]
 		v_0 := v.Args[0]
 		if v_0.Op != OpARMMOVWconst {
 			break
 		}
 		c := v_0.AuxInt
-		x := v.Args[1]
 		v.reset(OpARMTSTconst)
 		v.AuxInt = c
 		v0 := b.NewValue0(v.Pos, OpARMSRAconst, x.Type)
@@ -16726,7 +15387,6 @@ func rewriteValueARM_OpARMTSTshiftRA_0(v *Value) bool {
 		return true
 	}
 	// match: (TSTshiftRA x (MOVWconst [c]) [d])
-	// cond:
 	// result: (TSTconst x [int64(int32(c)>>uint64(d))])
 	for {
 		d := v.AuxInt
@@ -16746,19 +15406,16 @@ func rewriteValueARM_OpARMTSTshiftRA_0(v *Value) bool {
 }
 func rewriteValueARM_OpARMTSTshiftRAreg_0(v *Value) bool {
 	b := v.Block
-	_ = b
 	// match: (TSTshiftRAreg (MOVWconst [c]) x y)
-	// cond:
 	// result: (TSTconst [c] (SRA <x.Type> x y))
 	for {
-		_ = v.Args[2]
+		y := v.Args[2]
 		v_0 := v.Args[0]
 		if v_0.Op != OpARMMOVWconst {
 			break
 		}
 		c := v_0.AuxInt
 		x := v.Args[1]
-		y := v.Args[2]
 		v.reset(OpARMTSTconst)
 		v.AuxInt = c
 		v0 := b.NewValue0(v.Pos, OpARMSRA, x.Type)
@@ -16768,7 +15425,6 @@ func rewriteValueARM_OpARMTSTshiftRAreg_0(v *Value) bool {
 		return true
 	}
 	// match: (TSTshiftRAreg x y (MOVWconst [c]))
-	// cond:
 	// result: (TSTshiftRA x y [c])
 	for {
 		_ = v.Args[2]
@@ -16789,19 +15445,16 @@ func rewriteValueARM_OpARMTSTshiftRAreg_0(v *Value) bool {
 }
 func rewriteValueARM_OpARMTSTshiftRL_0(v *Value) bool {
 	b := v.Block
-	_ = b
 	// match: (TSTshiftRL (MOVWconst [c]) x [d])
-	// cond:
 	// result: (TSTconst [c] (SRLconst <x.Type> x [d]))
 	for {
 		d := v.AuxInt
-		_ = v.Args[1]
+		x := v.Args[1]
 		v_0 := v.Args[0]
 		if v_0.Op != OpARMMOVWconst {
 			break
 		}
 		c := v_0.AuxInt
-		x := v.Args[1]
 		v.reset(OpARMTSTconst)
 		v.AuxInt = c
 		v0 := b.NewValue0(v.Pos, OpARMSRLconst, x.Type)
@@ -16811,7 +15464,6 @@ func rewriteValueARM_OpARMTSTshiftRL_0(v *Value) bool {
 		return true
 	}
 	// match: (TSTshiftRL x (MOVWconst [c]) [d])
-	// cond:
 	// result: (TSTconst x [int64(int32(uint32(c)>>uint64(d)))])
 	for {
 		d := v.AuxInt
@@ -16831,19 +15483,16 @@ func rewriteValueARM_OpARMTSTshiftRL_0(v *Value) bool {
 }
 func rewriteValueARM_OpARMTSTshiftRLreg_0(v *Value) bool {
 	b := v.Block
-	_ = b
 	// match: (TSTshiftRLreg (MOVWconst [c]) x y)
-	// cond:
 	// result: (TSTconst [c] (SRL <x.Type> x y))
 	for {
-		_ = v.Args[2]
+		y := v.Args[2]
 		v_0 := v.Args[0]
 		if v_0.Op != OpARMMOVWconst {
 			break
 		}
 		c := v_0.AuxInt
 		x := v.Args[1]
-		y := v.Args[2]
 		v.reset(OpARMTSTconst)
 		v.AuxInt = c
 		v0 := b.NewValue0(v.Pos, OpARMSRL, x.Type)
@@ -16853,7 +15502,6 @@ func rewriteValueARM_OpARMTSTshiftRLreg_0(v *Value) bool {
 		return true
 	}
 	// match: (TSTshiftRLreg x y (MOVWconst [c]))
-	// cond:
 	// result: (TSTshiftRL x y [c])
 	for {
 		_ = v.Args[2]
@@ -16874,7 +15522,6 @@ func rewriteValueARM_OpARMTSTshiftRLreg_0(v *Value) bool {
 }
 func rewriteValueARM_OpARMXOR_0(v *Value) bool {
 	// match: (XOR x (MOVWconst [c]))
-	// cond:
 	// result: (XORconst [c] x)
 	for {
 		_ = v.Args[1]
@@ -16890,23 +15537,20 @@ func rewriteValueARM_OpARMXOR_0(v *Value) bool {
 		return true
 	}
 	// match: (XOR (MOVWconst [c]) x)
-	// cond:
 	// result: (XORconst [c] x)
 	for {
-		_ = v.Args[1]
+		x := v.Args[1]
 		v_0 := v.Args[0]
 		if v_0.Op != OpARMMOVWconst {
 			break
 		}
 		c := v_0.AuxInt
-		x := v.Args[1]
 		v.reset(OpARMXORconst)
 		v.AuxInt = c
 		v.AddArg(x)
 		return true
 	}
 	// match: (XOR x (SLLconst [c] y))
-	// cond:
 	// result: (XORshiftLL x y [c])
 	for {
 		_ = v.Args[1]
@@ -16924,17 +15568,15 @@ func rewriteValueARM_OpARMXOR_0(v *Value) bool {
 		return true
 	}
 	// match: (XOR (SLLconst [c] y) x)
-	// cond:
 	// result: (XORshiftLL x y [c])
 	for {
-		_ = v.Args[1]
+		x := v.Args[1]
 		v_0 := v.Args[0]
 		if v_0.Op != OpARMSLLconst {
 			break
 		}
 		c := v_0.AuxInt
 		y := v_0.Args[0]
-		x := v.Args[1]
 		v.reset(OpARMXORshiftLL)
 		v.AuxInt = c
 		v.AddArg(x)
@@ -16942,7 +15584,6 @@ func rewriteValueARM_OpARMXOR_0(v *Value) bool {
 		return true
 	}
 	// match: (XOR x (SRLconst [c] y))
-	// cond:
 	// result: (XORshiftRL x y [c])
 	for {
 		_ = v.Args[1]
@@ -16960,17 +15601,15 @@ func rewriteValueARM_OpARMXOR_0(v *Value) bool {
 		return true
 	}
 	// match: (XOR (SRLconst [c] y) x)
-	// cond:
 	// result: (XORshiftRL x y [c])
 	for {
-		_ = v.Args[1]
+		x := v.Args[1]
 		v_0 := v.Args[0]
 		if v_0.Op != OpARMSRLconst {
 			break
 		}
 		c := v_0.AuxInt
 		y := v_0.Args[0]
-		x := v.Args[1]
 		v.reset(OpARMXORshiftRL)
 		v.AuxInt = c
 		v.AddArg(x)
@@ -16978,7 +15617,6 @@ func rewriteValueARM_OpARMXOR_0(v *Value) bool {
 		return true
 	}
 	// match: (XOR x (SRAconst [c] y))
-	// cond:
 	// result: (XORshiftRA x y [c])
 	for {
 		_ = v.Args[1]
@@ -16996,17 +15634,15 @@ func rewriteValueARM_OpARMXOR_0(v *Value) bool {
 		return true
 	}
 	// match: (XOR (SRAconst [c] y) x)
-	// cond:
 	// result: (XORshiftRA x y [c])
 	for {
-		_ = v.Args[1]
+		x := v.Args[1]
 		v_0 := v.Args[0]
 		if v_0.Op != OpARMSRAconst {
 			break
 		}
 		c := v_0.AuxInt
 		y := v_0.Args[0]
-		x := v.Args[1]
 		v.reset(OpARMXORshiftRA)
 		v.AuxInt = c
 		v.AddArg(x)
@@ -17014,7 +15650,6 @@ func rewriteValueARM_OpARMXOR_0(v *Value) bool {
 		return true
 	}
 	// match: (XOR x (SRRconst [c] y))
-	// cond:
 	// result: (XORshiftRR x y [c])
 	for {
 		_ = v.Args[1]
@@ -17032,17 +15667,15 @@ func rewriteValueARM_OpARMXOR_0(v *Value) bool {
 		return true
 	}
 	// match: (XOR (SRRconst [c] y) x)
-	// cond:
 	// result: (XORshiftRR x y [c])
 	for {
-		_ = v.Args[1]
+		x := v.Args[1]
 		v_0 := v.Args[0]
 		if v_0.Op != OpARMSRRconst {
 			break
 		}
 		c := v_0.AuxInt
 		y := v_0.Args[0]
-		x := v.Args[1]
 		v.reset(OpARMXORshiftRR)
 		v.AuxInt = c
 		v.AddArg(x)
@@ -17053,7 +15686,6 @@ func rewriteValueARM_OpARMXOR_0(v *Value) bool {
 }
 func rewriteValueARM_OpARMXOR_10(v *Value) bool {
 	// match: (XOR x (SLL y z))
-	// cond:
 	// result: (XORshiftLLreg x y z)
 	for {
 		_ = v.Args[1]
@@ -17062,9 +15694,8 @@ func rewriteValueARM_OpARMXOR_10(v *Value) bool {
 		if v_1.Op != OpARMSLL {
 			break
 		}
-		_ = v_1.Args[1]
-		y := v_1.Args[0]
 		z := v_1.Args[1]
+		y := v_1.Args[0]
 		v.reset(OpARMXORshiftLLreg)
 		v.AddArg(x)
 		v.AddArg(y)
@@ -17072,18 +15703,15 @@ func rewriteValueARM_OpARMXOR_10(v *Value) bool {
 		return true
 	}
 	// match: (XOR (SLL y z) x)
-	// cond:
 	// result: (XORshiftLLreg x y z)
 	for {
-		_ = v.Args[1]
+		x := v.Args[1]
 		v_0 := v.Args[0]
 		if v_0.Op != OpARMSLL {
 			break
 		}
-		_ = v_0.Args[1]
-		y := v_0.Args[0]
 		z := v_0.Args[1]
-		x := v.Args[1]
+		y := v_0.Args[0]
 		v.reset(OpARMXORshiftLLreg)
 		v.AddArg(x)
 		v.AddArg(y)
@@ -17091,7 +15719,6 @@ func rewriteValueARM_OpARMXOR_10(v *Value) bool {
 		return true
 	}
 	// match: (XOR x (SRL y z))
-	// cond:
 	// result: (XORshiftRLreg x y z)
 	for {
 		_ = v.Args[1]
@@ -17100,9 +15727,8 @@ func rewriteValueARM_OpARMXOR_10(v *Value) bool {
 		if v_1.Op != OpARMSRL {
 			break
 		}
-		_ = v_1.Args[1]
-		y := v_1.Args[0]
 		z := v_1.Args[1]
+		y := v_1.Args[0]
 		v.reset(OpARMXORshiftRLreg)
 		v.AddArg(x)
 		v.AddArg(y)
@@ -17110,18 +15736,15 @@ func rewriteValueARM_OpARMXOR_10(v *Value) bool {
 		return true
 	}
 	// match: (XOR (SRL y z) x)
-	// cond:
 	// result: (XORshiftRLreg x y z)
 	for {
-		_ = v.Args[1]
+		x := v.Args[1]
 		v_0 := v.Args[0]
 		if v_0.Op != OpARMSRL {
 			break
 		}
-		_ = v_0.Args[1]
-		y := v_0.Args[0]
 		z := v_0.Args[1]
-		x := v.Args[1]
+		y := v_0.Args[0]
 		v.reset(OpARMXORshiftRLreg)
 		v.AddArg(x)
 		v.AddArg(y)
@@ -17129,7 +15752,6 @@ func rewriteValueARM_OpARMXOR_10(v *Value) bool {
 		return true
 	}
 	// match: (XOR x (SRA y z))
-	// cond:
 	// result: (XORshiftRAreg x y z)
 	for {
 		_ = v.Args[1]
@@ -17138,9 +15760,8 @@ func rewriteValueARM_OpARMXOR_10(v *Value) bool {
 		if v_1.Op != OpARMSRA {
 			break
 		}
-		_ = v_1.Args[1]
-		y := v_1.Args[0]
 		z := v_1.Args[1]
+		y := v_1.Args[0]
 		v.reset(OpARMXORshiftRAreg)
 		v.AddArg(x)
 		v.AddArg(y)
@@ -17148,18 +15769,15 @@ func rewriteValueARM_OpARMXOR_10(v *Value) bool {
 		return true
 	}
 	// match: (XOR (SRA y z) x)
-	// cond:
 	// result: (XORshiftRAreg x y z)
 	for {
-		_ = v.Args[1]
+		x := v.Args[1]
 		v_0 := v.Args[0]
 		if v_0.Op != OpARMSRA {
 			break
 		}
-		_ = v_0.Args[1]
-		y := v_0.Args[0]
 		z := v_0.Args[1]
-		x := v.Args[1]
+		y := v_0.Args[0]
 		v.reset(OpARMXORshiftRAreg)
 		v.AddArg(x)
 		v.AddArg(y)
@@ -17167,12 +15785,10 @@ func rewriteValueARM_OpARMXOR_10(v *Value) bool {
 		return true
 	}
 	// match: (XOR x x)
-	// cond:
 	// result: (MOVWconst [0])
 	for {
-		_ = v.Args[1]
-		x := v.Args[0]
-		if x != v.Args[1] {
+		x := v.Args[1]
+		if x != v.Args[0] {
 			break
 		}
 		v.reset(OpARMMOVWconst)
@@ -17183,7 +15799,6 @@ func rewriteValueARM_OpARMXOR_10(v *Value) bool {
 }
 func rewriteValueARM_OpARMXORconst_0(v *Value) bool {
 	// match: (XORconst [0] x)
-	// cond:
 	// result: x
 	for {
 		if v.AuxInt != 0 {
@@ -17196,7 +15811,6 @@ func rewriteValueARM_OpARMXORconst_0(v *Value) bool {
 		return true
 	}
 	// match: (XORconst [c] (MOVWconst [d]))
-	// cond:
 	// result: (MOVWconst [c^d])
 	for {
 		c := v.AuxInt
@@ -17210,7 +15824,6 @@ func rewriteValueARM_OpARMXORconst_0(v *Value) bool {
 		return true
 	}
 	// match: (XORconst [c] (XORconst [d] x))
-	// cond:
 	// result: (XORconst [c^d] x)
 	for {
 		c := v.AuxInt
@@ -17229,19 +15842,17 @@ func rewriteValueARM_OpARMXORconst_0(v *Value) bool {
 }
 func rewriteValueARM_OpARMXORshiftLL_0(v *Value) bool {
 	b := v.Block
-	_ = b
+	typ := &b.Func.Config.Types
 	// match: (XORshiftLL (MOVWconst [c]) x [d])
-	// cond:
 	// result: (XORconst [c] (SLLconst <x.Type> x [d]))
 	for {
 		d := v.AuxInt
-		_ = v.Args[1]
+		x := v.Args[1]
 		v_0 := v.Args[0]
 		if v_0.Op != OpARMMOVWconst {
 			break
 		}
 		c := v_0.AuxInt
-		x := v.Args[1]
 		v.reset(OpARMXORconst)
 		v.AuxInt = c
 		v0 := b.NewValue0(v.Pos, OpARMSLLconst, x.Type)
@@ -17251,7 +15862,6 @@ func rewriteValueARM_OpARMXORshiftLL_0(v *Value) bool {
 		return true
 	}
 	// match: (XORshiftLL x (MOVWconst [c]) [d])
-	// cond:
 	// result: (XORconst x [int64(int32(uint32(c)<<uint64(d)))])
 	for {
 		d := v.AuxInt
@@ -17268,24 +15878,51 @@ func rewriteValueARM_OpARMXORshiftLL_0(v *Value) bool {
 		return true
 	}
 	// match: (XORshiftLL [c] (SRLconst x [32-c]) x)
-	// cond:
 	// result: (SRRconst [32-c] x)
 	for {
 		c := v.AuxInt
-		_ = v.Args[1]
+		x := v.Args[1]
 		v_0 := v.Args[0]
-		if v_0.Op != OpARMSRLconst {
-			break
-		}
-		if v_0.AuxInt != 32-c {
-			break
-		}
-		x := v_0.Args[0]
-		if x != v.Args[1] {
+		if v_0.Op != OpARMSRLconst || v_0.AuxInt != 32-c || x != v_0.Args[0] {
 			break
 		}
 		v.reset(OpARMSRRconst)
 		v.AuxInt = 32 - c
+		v.AddArg(x)
+		return true
+	}
+	// match: (XORshiftLL <typ.UInt16> [8] (BFXU <typ.UInt16> [armBFAuxInt(8, 8)] x) x)
+	// result: (REV16 x)
+	for {
+		if v.Type != typ.UInt16 || v.AuxInt != 8 {
+			break
+		}
+		x := v.Args[1]
+		v_0 := v.Args[0]
+		if v_0.Op != OpARMBFXU || v_0.Type != typ.UInt16 || v_0.AuxInt != armBFAuxInt(8, 8) || x != v_0.Args[0] {
+			break
+		}
+		v.reset(OpARMREV16)
+		v.AddArg(x)
+		return true
+	}
+	// match: (XORshiftLL <typ.UInt16> [8] (SRLconst <typ.UInt16> [24] (SLLconst [16] x)) x)
+	// cond: objabi.GOARM>=6
+	// result: (REV16 x)
+	for {
+		if v.Type != typ.UInt16 || v.AuxInt != 8 {
+			break
+		}
+		x := v.Args[1]
+		v_0 := v.Args[0]
+		if v_0.Op != OpARMSRLconst || v_0.Type != typ.UInt16 || v_0.AuxInt != 24 {
+			break
+		}
+		v_0_0 := v_0.Args[0]
+		if v_0_0.Op != OpARMSLLconst || v_0_0.AuxInt != 16 || x != v_0_0.Args[0] || !(objabi.GOARM >= 6) {
+			break
+		}
+		v.reset(OpARMREV16)
 		v.AddArg(x)
 		return true
 	}
@@ -17301,10 +15938,7 @@ func rewriteValueARM_OpARMXORshiftLL_0(v *Value) bool {
 			break
 		}
 		c := v_1.AuxInt
-		if x != v_1.Args[0] {
-			break
-		}
-		if !(c == d) {
+		if x != v_1.Args[0] || !(c == d) {
 			break
 		}
 		v.reset(OpARMMOVWconst)
@@ -17315,19 +15949,16 @@ func rewriteValueARM_OpARMXORshiftLL_0(v *Value) bool {
 }
 func rewriteValueARM_OpARMXORshiftLLreg_0(v *Value) bool {
 	b := v.Block
-	_ = b
 	// match: (XORshiftLLreg (MOVWconst [c]) x y)
-	// cond:
 	// result: (XORconst [c] (SLL <x.Type> x y))
 	for {
-		_ = v.Args[2]
+		y := v.Args[2]
 		v_0 := v.Args[0]
 		if v_0.Op != OpARMMOVWconst {
 			break
 		}
 		c := v_0.AuxInt
 		x := v.Args[1]
-		y := v.Args[2]
 		v.reset(OpARMXORconst)
 		v.AuxInt = c
 		v0 := b.NewValue0(v.Pos, OpARMSLL, x.Type)
@@ -17337,7 +15968,6 @@ func rewriteValueARM_OpARMXORshiftLLreg_0(v *Value) bool {
 		return true
 	}
 	// match: (XORshiftLLreg x y (MOVWconst [c]))
-	// cond:
 	// result: (XORshiftLL x y [c])
 	for {
 		_ = v.Args[2]
@@ -17358,19 +15988,16 @@ func rewriteValueARM_OpARMXORshiftLLreg_0(v *Value) bool {
 }
 func rewriteValueARM_OpARMXORshiftRA_0(v *Value) bool {
 	b := v.Block
-	_ = b
 	// match: (XORshiftRA (MOVWconst [c]) x [d])
-	// cond:
 	// result: (XORconst [c] (SRAconst <x.Type> x [d]))
 	for {
 		d := v.AuxInt
-		_ = v.Args[1]
+		x := v.Args[1]
 		v_0 := v.Args[0]
 		if v_0.Op != OpARMMOVWconst {
 			break
 		}
 		c := v_0.AuxInt
-		x := v.Args[1]
 		v.reset(OpARMXORconst)
 		v.AuxInt = c
 		v0 := b.NewValue0(v.Pos, OpARMSRAconst, x.Type)
@@ -17380,7 +16007,6 @@ func rewriteValueARM_OpARMXORshiftRA_0(v *Value) bool {
 		return true
 	}
 	// match: (XORshiftRA x (MOVWconst [c]) [d])
-	// cond:
 	// result: (XORconst x [int64(int32(c)>>uint64(d))])
 	for {
 		d := v.AuxInt
@@ -17408,10 +16034,7 @@ func rewriteValueARM_OpARMXORshiftRA_0(v *Value) bool {
 			break
 		}
 		c := v_1.AuxInt
-		if x != v_1.Args[0] {
-			break
-		}
-		if !(c == d) {
+		if x != v_1.Args[0] || !(c == d) {
 			break
 		}
 		v.reset(OpARMMOVWconst)
@@ -17422,19 +16045,16 @@ func rewriteValueARM_OpARMXORshiftRA_0(v *Value) bool {
 }
 func rewriteValueARM_OpARMXORshiftRAreg_0(v *Value) bool {
 	b := v.Block
-	_ = b
 	// match: (XORshiftRAreg (MOVWconst [c]) x y)
-	// cond:
 	// result: (XORconst [c] (SRA <x.Type> x y))
 	for {
-		_ = v.Args[2]
+		y := v.Args[2]
 		v_0 := v.Args[0]
 		if v_0.Op != OpARMMOVWconst {
 			break
 		}
 		c := v_0.AuxInt
 		x := v.Args[1]
-		y := v.Args[2]
 		v.reset(OpARMXORconst)
 		v.AuxInt = c
 		v0 := b.NewValue0(v.Pos, OpARMSRA, x.Type)
@@ -17444,7 +16064,6 @@ func rewriteValueARM_OpARMXORshiftRAreg_0(v *Value) bool {
 		return true
 	}
 	// match: (XORshiftRAreg x y (MOVWconst [c]))
-	// cond:
 	// result: (XORshiftRA x y [c])
 	for {
 		_ = v.Args[2]
@@ -17465,19 +16084,16 @@ func rewriteValueARM_OpARMXORshiftRAreg_0(v *Value) bool {
 }
 func rewriteValueARM_OpARMXORshiftRL_0(v *Value) bool {
 	b := v.Block
-	_ = b
 	// match: (XORshiftRL (MOVWconst [c]) x [d])
-	// cond:
 	// result: (XORconst [c] (SRLconst <x.Type> x [d]))
 	for {
 		d := v.AuxInt
-		_ = v.Args[1]
+		x := v.Args[1]
 		v_0 := v.Args[0]
 		if v_0.Op != OpARMMOVWconst {
 			break
 		}
 		c := v_0.AuxInt
-		x := v.Args[1]
 		v.reset(OpARMXORconst)
 		v.AuxInt = c
 		v0 := b.NewValue0(v.Pos, OpARMSRLconst, x.Type)
@@ -17487,7 +16103,6 @@ func rewriteValueARM_OpARMXORshiftRL_0(v *Value) bool {
 		return true
 	}
 	// match: (XORshiftRL x (MOVWconst [c]) [d])
-	// cond:
 	// result: (XORconst x [int64(int32(uint32(c)>>uint64(d)))])
 	for {
 		d := v.AuxInt
@@ -17504,20 +16119,12 @@ func rewriteValueARM_OpARMXORshiftRL_0(v *Value) bool {
 		return true
 	}
 	// match: (XORshiftRL [c] (SLLconst x [32-c]) x)
-	// cond:
 	// result: (SRRconst [ c] x)
 	for {
 		c := v.AuxInt
-		_ = v.Args[1]
+		x := v.Args[1]
 		v_0 := v.Args[0]
-		if v_0.Op != OpARMSLLconst {
-			break
-		}
-		if v_0.AuxInt != 32-c {
-			break
-		}
-		x := v_0.Args[0]
-		if x != v.Args[1] {
+		if v_0.Op != OpARMSLLconst || v_0.AuxInt != 32-c || x != v_0.Args[0] {
 			break
 		}
 		v.reset(OpARMSRRconst)
@@ -17537,10 +16144,7 @@ func rewriteValueARM_OpARMXORshiftRL_0(v *Value) bool {
 			break
 		}
 		c := v_1.AuxInt
-		if x != v_1.Args[0] {
-			break
-		}
-		if !(c == d) {
+		if x != v_1.Args[0] || !(c == d) {
 			break
 		}
 		v.reset(OpARMMOVWconst)
@@ -17551,19 +16155,16 @@ func rewriteValueARM_OpARMXORshiftRL_0(v *Value) bool {
 }
 func rewriteValueARM_OpARMXORshiftRLreg_0(v *Value) bool {
 	b := v.Block
-	_ = b
 	// match: (XORshiftRLreg (MOVWconst [c]) x y)
-	// cond:
 	// result: (XORconst [c] (SRL <x.Type> x y))
 	for {
-		_ = v.Args[2]
+		y := v.Args[2]
 		v_0 := v.Args[0]
 		if v_0.Op != OpARMMOVWconst {
 			break
 		}
 		c := v_0.AuxInt
 		x := v.Args[1]
-		y := v.Args[2]
 		v.reset(OpARMXORconst)
 		v.AuxInt = c
 		v0 := b.NewValue0(v.Pos, OpARMSRL, x.Type)
@@ -17573,7 +16174,6 @@ func rewriteValueARM_OpARMXORshiftRLreg_0(v *Value) bool {
 		return true
 	}
 	// match: (XORshiftRLreg x y (MOVWconst [c]))
-	// cond:
 	// result: (XORshiftRL x y [c])
 	for {
 		_ = v.Args[2]
@@ -17594,19 +16194,16 @@ func rewriteValueARM_OpARMXORshiftRLreg_0(v *Value) bool {
 }
 func rewriteValueARM_OpARMXORshiftRR_0(v *Value) bool {
 	b := v.Block
-	_ = b
 	// match: (XORshiftRR (MOVWconst [c]) x [d])
-	// cond:
 	// result: (XORconst [c] (SRRconst <x.Type> x [d]))
 	for {
 		d := v.AuxInt
-		_ = v.Args[1]
+		x := v.Args[1]
 		v_0 := v.Args[0]
 		if v_0.Op != OpARMMOVWconst {
 			break
 		}
 		c := v_0.AuxInt
-		x := v.Args[1]
 		v.reset(OpARMXORconst)
 		v.AuxInt = c
 		v0 := b.NewValue0(v.Pos, OpARMSRRconst, x.Type)
@@ -17616,7 +16213,6 @@ func rewriteValueARM_OpARMXORshiftRR_0(v *Value) bool {
 		return true
 	}
 	// match: (XORshiftRR x (MOVWconst [c]) [d])
-	// cond:
 	// result: (XORconst x [int64(int32(uint32(c)>>uint64(d)|uint32(c)<<uint64(32-d)))])
 	for {
 		d := v.AuxInt
@@ -17634,14 +16230,22 @@ func rewriteValueARM_OpARMXORshiftRR_0(v *Value) bool {
 	}
 	return false
 }
+func rewriteValueARM_OpAbs_0(v *Value) bool {
+	// match: (Abs x)
+	// result: (ABSD x)
+	for {
+		x := v.Args[0]
+		v.reset(OpARMABSD)
+		v.AddArg(x)
+		return true
+	}
+}
 func rewriteValueARM_OpAdd16_0(v *Value) bool {
 	// match: (Add16 x y)
-	// cond:
 	// result: (ADD x y)
 	for {
-		_ = v.Args[1]
-		x := v.Args[0]
 		y := v.Args[1]
+		x := v.Args[0]
 		v.reset(OpARMADD)
 		v.AddArg(x)
 		v.AddArg(y)
@@ -17650,12 +16254,10 @@ func rewriteValueARM_OpAdd16_0(v *Value) bool {
 }
 func rewriteValueARM_OpAdd32_0(v *Value) bool {
 	// match: (Add32 x y)
-	// cond:
 	// result: (ADD x y)
 	for {
-		_ = v.Args[1]
-		x := v.Args[0]
 		y := v.Args[1]
+		x := v.Args[0]
 		v.reset(OpARMADD)
 		v.AddArg(x)
 		v.AddArg(y)
@@ -17664,12 +16266,10 @@ func rewriteValueARM_OpAdd32_0(v *Value) bool {
 }
 func rewriteValueARM_OpAdd32F_0(v *Value) bool {
 	// match: (Add32F x y)
-	// cond:
 	// result: (ADDF x y)
 	for {
-		_ = v.Args[1]
-		x := v.Args[0]
 		y := v.Args[1]
+		x := v.Args[0]
 		v.reset(OpARMADDF)
 		v.AddArg(x)
 		v.AddArg(y)
@@ -17678,12 +16278,10 @@ func rewriteValueARM_OpAdd32F_0(v *Value) bool {
 }
 func rewriteValueARM_OpAdd32carry_0(v *Value) bool {
 	// match: (Add32carry x y)
-	// cond:
 	// result: (ADDS x y)
 	for {
-		_ = v.Args[1]
-		x := v.Args[0]
 		y := v.Args[1]
+		x := v.Args[0]
 		v.reset(OpARMADDS)
 		v.AddArg(x)
 		v.AddArg(y)
@@ -17692,13 +16290,11 @@ func rewriteValueARM_OpAdd32carry_0(v *Value) bool {
 }
 func rewriteValueARM_OpAdd32withcarry_0(v *Value) bool {
 	// match: (Add32withcarry x y c)
-	// cond:
 	// result: (ADC x y c)
 	for {
-		_ = v.Args[2]
+		c := v.Args[2]
 		x := v.Args[0]
 		y := v.Args[1]
-		c := v.Args[2]
 		v.reset(OpARMADC)
 		v.AddArg(x)
 		v.AddArg(y)
@@ -17708,12 +16304,10 @@ func rewriteValueARM_OpAdd32withcarry_0(v *Value) bool {
 }
 func rewriteValueARM_OpAdd64F_0(v *Value) bool {
 	// match: (Add64F x y)
-	// cond:
 	// result: (ADDD x y)
 	for {
-		_ = v.Args[1]
-		x := v.Args[0]
 		y := v.Args[1]
+		x := v.Args[0]
 		v.reset(OpARMADDD)
 		v.AddArg(x)
 		v.AddArg(y)
@@ -17722,12 +16316,10 @@ func rewriteValueARM_OpAdd64F_0(v *Value) bool {
 }
 func rewriteValueARM_OpAdd8_0(v *Value) bool {
 	// match: (Add8 x y)
-	// cond:
 	// result: (ADD x y)
 	for {
-		_ = v.Args[1]
-		x := v.Args[0]
 		y := v.Args[1]
+		x := v.Args[0]
 		v.reset(OpARMADD)
 		v.AddArg(x)
 		v.AddArg(y)
@@ -17736,12 +16328,10 @@ func rewriteValueARM_OpAdd8_0(v *Value) bool {
 }
 func rewriteValueARM_OpAddPtr_0(v *Value) bool {
 	// match: (AddPtr x y)
-	// cond:
 	// result: (ADD x y)
 	for {
-		_ = v.Args[1]
-		x := v.Args[0]
 		y := v.Args[1]
+		x := v.Args[0]
 		v.reset(OpARMADD)
 		v.AddArg(x)
 		v.AddArg(y)
@@ -17750,7 +16340,6 @@ func rewriteValueARM_OpAddPtr_0(v *Value) bool {
 }
 func rewriteValueARM_OpAddr_0(v *Value) bool {
 	// match: (Addr {sym} base)
-	// cond:
 	// result: (MOVWaddr {sym} base)
 	for {
 		sym := v.Aux
@@ -17763,12 +16352,10 @@ func rewriteValueARM_OpAddr_0(v *Value) bool {
 }
 func rewriteValueARM_OpAnd16_0(v *Value) bool {
 	// match: (And16 x y)
-	// cond:
 	// result: (AND x y)
 	for {
-		_ = v.Args[1]
-		x := v.Args[0]
 		y := v.Args[1]
+		x := v.Args[0]
 		v.reset(OpARMAND)
 		v.AddArg(x)
 		v.AddArg(y)
@@ -17777,12 +16364,10 @@ func rewriteValueARM_OpAnd16_0(v *Value) bool {
 }
 func rewriteValueARM_OpAnd32_0(v *Value) bool {
 	// match: (And32 x y)
-	// cond:
 	// result: (AND x y)
 	for {
-		_ = v.Args[1]
-		x := v.Args[0]
 		y := v.Args[1]
+		x := v.Args[0]
 		v.reset(OpARMAND)
 		v.AddArg(x)
 		v.AddArg(y)
@@ -17791,12 +16376,10 @@ func rewriteValueARM_OpAnd32_0(v *Value) bool {
 }
 func rewriteValueARM_OpAnd8_0(v *Value) bool {
 	// match: (And8 x y)
-	// cond:
 	// result: (AND x y)
 	for {
-		_ = v.Args[1]
-		x := v.Args[0]
 		y := v.Args[1]
+		x := v.Args[0]
 		v.reset(OpARMAND)
 		v.AddArg(x)
 		v.AddArg(y)
@@ -17805,12 +16388,10 @@ func rewriteValueARM_OpAnd8_0(v *Value) bool {
 }
 func rewriteValueARM_OpAndB_0(v *Value) bool {
 	// match: (AndB x y)
-	// cond:
 	// result: (AND x y)
 	for {
-		_ = v.Args[1]
-		x := v.Args[0]
 		y := v.Args[1]
+		x := v.Args[0]
 		v.reset(OpARMAND)
 		v.AddArg(x)
 		v.AddArg(y)
@@ -17819,15 +16400,12 @@ func rewriteValueARM_OpAndB_0(v *Value) bool {
 }
 func rewriteValueARM_OpAvg32u_0(v *Value) bool {
 	b := v.Block
-	_ = b
 	// match: (Avg32u <t> x y)
-	// cond:
 	// result: (ADD (SRLconst <t> (SUB <t> x y) [1]) y)
 	for {
 		t := v.Type
-		_ = v.Args[1]
-		x := v.Args[0]
 		y := v.Args[1]
+		x := v.Args[0]
 		v.reset(OpARMADD)
 		v0 := b.NewValue0(v.Pos, OpARMSRLconst, t)
 		v0.AuxInt = 1
@@ -17842,9 +16420,7 @@ func rewriteValueARM_OpAvg32u_0(v *Value) bool {
 }
 func rewriteValueARM_OpBitLen32_0(v *Value) bool {
 	b := v.Block
-	_ = b
 	// match: (BitLen32 <t> x)
-	// cond:
 	// result: (RSBconst [32] (CLZ <t> x))
 	for {
 		t := v.Type
@@ -17859,7 +16435,6 @@ func rewriteValueARM_OpBitLen32_0(v *Value) bool {
 }
 func rewriteValueARM_OpBswap32_0(v *Value) bool {
 	b := v.Block
-	_ = b
 	// match: (Bswap32 <t> x)
 	// cond: objabi.GOARM==5
 	// result: (XOR <t> (SRLconst <t> (BICconst <t> (XOR <t> x (SRRconst <t> [16] x)) [0xff0000]) [8]) (SRRconst <t> x [8]))
@@ -17906,14 +16481,12 @@ func rewriteValueARM_OpBswap32_0(v *Value) bool {
 }
 func rewriteValueARM_OpClosureCall_0(v *Value) bool {
 	// match: (ClosureCall [argwid] entry closure mem)
-	// cond:
 	// result: (CALLclosure [argwid] entry closure mem)
 	for {
 		argwid := v.AuxInt
-		_ = v.Args[2]
+		mem := v.Args[2]
 		entry := v.Args[0]
 		closure := v.Args[1]
-		mem := v.Args[2]
 		v.reset(OpARMCALLclosure)
 		v.AuxInt = argwid
 		v.AddArg(entry)
@@ -17924,7 +16497,6 @@ func rewriteValueARM_OpClosureCall_0(v *Value) bool {
 }
 func rewriteValueARM_OpCom16_0(v *Value) bool {
 	// match: (Com16 x)
-	// cond:
 	// result: (MVN x)
 	for {
 		x := v.Args[0]
@@ -17935,7 +16507,6 @@ func rewriteValueARM_OpCom16_0(v *Value) bool {
 }
 func rewriteValueARM_OpCom32_0(v *Value) bool {
 	// match: (Com32 x)
-	// cond:
 	// result: (MVN x)
 	for {
 		x := v.Args[0]
@@ -17946,7 +16517,6 @@ func rewriteValueARM_OpCom32_0(v *Value) bool {
 }
 func rewriteValueARM_OpCom8_0(v *Value) bool {
 	// match: (Com8 x)
-	// cond:
 	// result: (MVN x)
 	for {
 		x := v.Args[0]
@@ -17957,7 +16527,6 @@ func rewriteValueARM_OpCom8_0(v *Value) bool {
 }
 func rewriteValueARM_OpConst16_0(v *Value) bool {
 	// match: (Const16 [val])
-	// cond:
 	// result: (MOVWconst [val])
 	for {
 		val := v.AuxInt
@@ -17968,7 +16537,6 @@ func rewriteValueARM_OpConst16_0(v *Value) bool {
 }
 func rewriteValueARM_OpConst32_0(v *Value) bool {
 	// match: (Const32 [val])
-	// cond:
 	// result: (MOVWconst [val])
 	for {
 		val := v.AuxInt
@@ -17979,7 +16547,6 @@ func rewriteValueARM_OpConst32_0(v *Value) bool {
 }
 func rewriteValueARM_OpConst32F_0(v *Value) bool {
 	// match: (Const32F [val])
-	// cond:
 	// result: (MOVFconst [val])
 	for {
 		val := v.AuxInt
@@ -17990,7 +16557,6 @@ func rewriteValueARM_OpConst32F_0(v *Value) bool {
 }
 func rewriteValueARM_OpConst64F_0(v *Value) bool {
 	// match: (Const64F [val])
-	// cond:
 	// result: (MOVDconst [val])
 	for {
 		val := v.AuxInt
@@ -18001,7 +16567,6 @@ func rewriteValueARM_OpConst64F_0(v *Value) bool {
 }
 func rewriteValueARM_OpConst8_0(v *Value) bool {
 	// match: (Const8 [val])
-	// cond:
 	// result: (MOVWconst [val])
 	for {
 		val := v.AuxInt
@@ -18012,7 +16577,6 @@ func rewriteValueARM_OpConst8_0(v *Value) bool {
 }
 func rewriteValueARM_OpConstBool_0(v *Value) bool {
 	// match: (ConstBool [b])
-	// cond:
 	// result: (MOVWconst [b])
 	for {
 		b := v.AuxInt
@@ -18023,7 +16587,6 @@ func rewriteValueARM_OpConstBool_0(v *Value) bool {
 }
 func rewriteValueARM_OpConstNil_0(v *Value) bool {
 	// match: (ConstNil)
-	// cond:
 	// result: (MOVWconst [0])
 	for {
 		v.reset(OpARMMOVWconst)
@@ -18031,9 +16594,73 @@ func rewriteValueARM_OpConstNil_0(v *Value) bool {
 		return true
 	}
 }
+func rewriteValueARM_OpCtz16_0(v *Value) bool {
+	b := v.Block
+	typ := &b.Func.Config.Types
+	// match: (Ctz16 <t> x)
+	// cond: objabi.GOARM<=6
+	// result: (RSBconst [32] (CLZ <t> (SUBconst <typ.UInt32> (AND <typ.UInt32> (ORconst <typ.UInt32> [0x10000] x) (RSBconst <typ.UInt32> [0] (ORconst <typ.UInt32> [0x10000] x))) [1])))
+	for {
+		t := v.Type
+		x := v.Args[0]
+		if !(objabi.GOARM <= 6) {
+			break
+		}
+		v.reset(OpARMRSBconst)
+		v.AuxInt = 32
+		v0 := b.NewValue0(v.Pos, OpARMCLZ, t)
+		v1 := b.NewValue0(v.Pos, OpARMSUBconst, typ.UInt32)
+		v1.AuxInt = 1
+		v2 := b.NewValue0(v.Pos, OpARMAND, typ.UInt32)
+		v3 := b.NewValue0(v.Pos, OpARMORconst, typ.UInt32)
+		v3.AuxInt = 0x10000
+		v3.AddArg(x)
+		v2.AddArg(v3)
+		v4 := b.NewValue0(v.Pos, OpARMRSBconst, typ.UInt32)
+		v4.AuxInt = 0
+		v5 := b.NewValue0(v.Pos, OpARMORconst, typ.UInt32)
+		v5.AuxInt = 0x10000
+		v5.AddArg(x)
+		v4.AddArg(v5)
+		v2.AddArg(v4)
+		v1.AddArg(v2)
+		v0.AddArg(v1)
+		v.AddArg(v0)
+		return true
+	}
+	// match: (Ctz16 <t> x)
+	// cond: objabi.GOARM==7
+	// result: (CLZ <t> (RBIT <typ.UInt32> (ORconst <typ.UInt32> [0x10000] x)))
+	for {
+		t := v.Type
+		x := v.Args[0]
+		if !(objabi.GOARM == 7) {
+			break
+		}
+		v.reset(OpARMCLZ)
+		v.Type = t
+		v0 := b.NewValue0(v.Pos, OpARMRBIT, typ.UInt32)
+		v1 := b.NewValue0(v.Pos, OpARMORconst, typ.UInt32)
+		v1.AuxInt = 0x10000
+		v1.AddArg(x)
+		v0.AddArg(v1)
+		v.AddArg(v0)
+		return true
+	}
+	return false
+}
+func rewriteValueARM_OpCtz16NonZero_0(v *Value) bool {
+	// match: (Ctz16NonZero x)
+	// result: (Ctz32 x)
+	for {
+		x := v.Args[0]
+		v.reset(OpCtz32)
+		v.AddArg(x)
+		return true
+	}
+}
 func rewriteValueARM_OpCtz32_0(v *Value) bool {
 	b := v.Block
-	_ = b
 	// match: (Ctz32 <t> x)
 	// cond: objabi.GOARM<=6
 	// result: (RSBconst [32] (CLZ <t> (SUBconst <t> (AND <t> x (RSBconst <t> [0] x)) [1])))
@@ -18079,7 +16706,71 @@ func rewriteValueARM_OpCtz32_0(v *Value) bool {
 }
 func rewriteValueARM_OpCtz32NonZero_0(v *Value) bool {
 	// match: (Ctz32NonZero x)
-	// cond:
+	// result: (Ctz32 x)
+	for {
+		x := v.Args[0]
+		v.reset(OpCtz32)
+		v.AddArg(x)
+		return true
+	}
+}
+func rewriteValueARM_OpCtz8_0(v *Value) bool {
+	b := v.Block
+	typ := &b.Func.Config.Types
+	// match: (Ctz8 <t> x)
+	// cond: objabi.GOARM<=6
+	// result: (RSBconst [32] (CLZ <t> (SUBconst <typ.UInt32> (AND <typ.UInt32> (ORconst <typ.UInt32> [0x100] x) (RSBconst <typ.UInt32> [0] (ORconst <typ.UInt32> [0x100] x))) [1])))
+	for {
+		t := v.Type
+		x := v.Args[0]
+		if !(objabi.GOARM <= 6) {
+			break
+		}
+		v.reset(OpARMRSBconst)
+		v.AuxInt = 32
+		v0 := b.NewValue0(v.Pos, OpARMCLZ, t)
+		v1 := b.NewValue0(v.Pos, OpARMSUBconst, typ.UInt32)
+		v1.AuxInt = 1
+		v2 := b.NewValue0(v.Pos, OpARMAND, typ.UInt32)
+		v3 := b.NewValue0(v.Pos, OpARMORconst, typ.UInt32)
+		v3.AuxInt = 0x100
+		v3.AddArg(x)
+		v2.AddArg(v3)
+		v4 := b.NewValue0(v.Pos, OpARMRSBconst, typ.UInt32)
+		v4.AuxInt = 0
+		v5 := b.NewValue0(v.Pos, OpARMORconst, typ.UInt32)
+		v5.AuxInt = 0x100
+		v5.AddArg(x)
+		v4.AddArg(v5)
+		v2.AddArg(v4)
+		v1.AddArg(v2)
+		v0.AddArg(v1)
+		v.AddArg(v0)
+		return true
+	}
+	// match: (Ctz8 <t> x)
+	// cond: objabi.GOARM==7
+	// result: (CLZ <t> (RBIT <typ.UInt32> (ORconst <typ.UInt32> [0x100] x)))
+	for {
+		t := v.Type
+		x := v.Args[0]
+		if !(objabi.GOARM == 7) {
+			break
+		}
+		v.reset(OpARMCLZ)
+		v.Type = t
+		v0 := b.NewValue0(v.Pos, OpARMRBIT, typ.UInt32)
+		v1 := b.NewValue0(v.Pos, OpARMORconst, typ.UInt32)
+		v1.AuxInt = 0x100
+		v1.AddArg(x)
+		v0.AddArg(v1)
+		v.AddArg(v0)
+		return true
+	}
+	return false
+}
+func rewriteValueARM_OpCtz8NonZero_0(v *Value) bool {
+	// match: (Ctz8NonZero x)
 	// result: (Ctz32 x)
 	for {
 		x := v.Args[0]
@@ -18090,7 +16781,6 @@ func rewriteValueARM_OpCtz32NonZero_0(v *Value) bool {
 }
 func rewriteValueARM_OpCvt32Fto32_0(v *Value) bool {
 	// match: (Cvt32Fto32 x)
-	// cond:
 	// result: (MOVFW x)
 	for {
 		x := v.Args[0]
@@ -18101,7 +16791,6 @@ func rewriteValueARM_OpCvt32Fto32_0(v *Value) bool {
 }
 func rewriteValueARM_OpCvt32Fto32U_0(v *Value) bool {
 	// match: (Cvt32Fto32U x)
-	// cond:
 	// result: (MOVFWU x)
 	for {
 		x := v.Args[0]
@@ -18112,7 +16801,6 @@ func rewriteValueARM_OpCvt32Fto32U_0(v *Value) bool {
 }
 func rewriteValueARM_OpCvt32Fto64F_0(v *Value) bool {
 	// match: (Cvt32Fto64F x)
-	// cond:
 	// result: (MOVFD x)
 	for {
 		x := v.Args[0]
@@ -18123,7 +16811,6 @@ func rewriteValueARM_OpCvt32Fto64F_0(v *Value) bool {
 }
 func rewriteValueARM_OpCvt32Uto32F_0(v *Value) bool {
 	// match: (Cvt32Uto32F x)
-	// cond:
 	// result: (MOVWUF x)
 	for {
 		x := v.Args[0]
@@ -18134,7 +16821,6 @@ func rewriteValueARM_OpCvt32Uto32F_0(v *Value) bool {
 }
 func rewriteValueARM_OpCvt32Uto64F_0(v *Value) bool {
 	// match: (Cvt32Uto64F x)
-	// cond:
 	// result: (MOVWUD x)
 	for {
 		x := v.Args[0]
@@ -18145,7 +16831,6 @@ func rewriteValueARM_OpCvt32Uto64F_0(v *Value) bool {
 }
 func rewriteValueARM_OpCvt32to32F_0(v *Value) bool {
 	// match: (Cvt32to32F x)
-	// cond:
 	// result: (MOVWF x)
 	for {
 		x := v.Args[0]
@@ -18156,7 +16841,6 @@ func rewriteValueARM_OpCvt32to32F_0(v *Value) bool {
 }
 func rewriteValueARM_OpCvt32to64F_0(v *Value) bool {
 	// match: (Cvt32to64F x)
-	// cond:
 	// result: (MOVWD x)
 	for {
 		x := v.Args[0]
@@ -18167,7 +16851,6 @@ func rewriteValueARM_OpCvt32to64F_0(v *Value) bool {
 }
 func rewriteValueARM_OpCvt64Fto32_0(v *Value) bool {
 	// match: (Cvt64Fto32 x)
-	// cond:
 	// result: (MOVDW x)
 	for {
 		x := v.Args[0]
@@ -18178,7 +16861,6 @@ func rewriteValueARM_OpCvt64Fto32_0(v *Value) bool {
 }
 func rewriteValueARM_OpCvt64Fto32F_0(v *Value) bool {
 	// match: (Cvt64Fto32F x)
-	// cond:
 	// result: (MOVDF x)
 	for {
 		x := v.Args[0]
@@ -18189,7 +16871,6 @@ func rewriteValueARM_OpCvt64Fto32F_0(v *Value) bool {
 }
 func rewriteValueARM_OpCvt64Fto32U_0(v *Value) bool {
 	// match: (Cvt64Fto32U x)
-	// cond:
 	// result: (MOVDWU x)
 	for {
 		x := v.Args[0]
@@ -18200,16 +16881,12 @@ func rewriteValueARM_OpCvt64Fto32U_0(v *Value) bool {
 }
 func rewriteValueARM_OpDiv16_0(v *Value) bool {
 	b := v.Block
-	_ = b
 	typ := &b.Func.Config.Types
-	_ = typ
 	// match: (Div16 x y)
-	// cond:
 	// result: (Div32 (SignExt16to32 x) (SignExt16to32 y))
 	for {
-		_ = v.Args[1]
-		x := v.Args[0]
 		y := v.Args[1]
+		x := v.Args[0]
 		v.reset(OpDiv32)
 		v0 := b.NewValue0(v.Pos, OpSignExt16to32, typ.Int32)
 		v0.AddArg(x)
@@ -18222,16 +16899,12 @@ func rewriteValueARM_OpDiv16_0(v *Value) bool {
 }
 func rewriteValueARM_OpDiv16u_0(v *Value) bool {
 	b := v.Block
-	_ = b
 	typ := &b.Func.Config.Types
-	_ = typ
 	// match: (Div16u x y)
-	// cond:
 	// result: (Div32u (ZeroExt16to32 x) (ZeroExt16to32 y))
 	for {
-		_ = v.Args[1]
-		x := v.Args[0]
 		y := v.Args[1]
+		x := v.Args[0]
 		v.reset(OpDiv32u)
 		v0 := b.NewValue0(v.Pos, OpZeroExt16to32, typ.UInt32)
 		v0.AddArg(x)
@@ -18244,16 +16917,12 @@ func rewriteValueARM_OpDiv16u_0(v *Value) bool {
 }
 func rewriteValueARM_OpDiv32_0(v *Value) bool {
 	b := v.Block
-	_ = b
 	typ := &b.Func.Config.Types
-	_ = typ
 	// match: (Div32 x y)
-	// cond:
 	// result: (SUB (XOR <typ.UInt32> (Select0 <typ.UInt32> (CALLudiv (SUB <typ.UInt32> (XOR x <typ.UInt32> (Signmask x)) (Signmask x)) (SUB <typ.UInt32> (XOR y <typ.UInt32> (Signmask y)) (Signmask y)))) (Signmask (XOR <typ.UInt32> x y))) (Signmask (XOR <typ.UInt32> x y)))
 	for {
-		_ = v.Args[1]
-		x := v.Args[0]
 		y := v.Args[1]
+		x := v.Args[0]
 		v.reset(OpARMSUB)
 		v0 := b.NewValue0(v.Pos, OpARMXOR, typ.UInt32)
 		v1 := b.NewValue0(v.Pos, OpSelect0, typ.UInt32)
@@ -18300,12 +16969,10 @@ func rewriteValueARM_OpDiv32_0(v *Value) bool {
 }
 func rewriteValueARM_OpDiv32F_0(v *Value) bool {
 	// match: (Div32F x y)
-	// cond:
 	// result: (DIVF x y)
 	for {
-		_ = v.Args[1]
-		x := v.Args[0]
 		y := v.Args[1]
+		x := v.Args[0]
 		v.reset(OpARMDIVF)
 		v.AddArg(x)
 		v.AddArg(y)
@@ -18314,16 +16981,12 @@ func rewriteValueARM_OpDiv32F_0(v *Value) bool {
 }
 func rewriteValueARM_OpDiv32u_0(v *Value) bool {
 	b := v.Block
-	_ = b
 	typ := &b.Func.Config.Types
-	_ = typ
 	// match: (Div32u x y)
-	// cond:
 	// result: (Select0 <typ.UInt32> (CALLudiv x y))
 	for {
-		_ = v.Args[1]
-		x := v.Args[0]
 		y := v.Args[1]
+		x := v.Args[0]
 		v.reset(OpSelect0)
 		v.Type = typ.UInt32
 		v0 := b.NewValue0(v.Pos, OpARMCALLudiv, types.NewTuple(typ.UInt32, typ.UInt32))
@@ -18335,12 +16998,10 @@ func rewriteValueARM_OpDiv32u_0(v *Value) bool {
 }
 func rewriteValueARM_OpDiv64F_0(v *Value) bool {
 	// match: (Div64F x y)
-	// cond:
 	// result: (DIVD x y)
 	for {
-		_ = v.Args[1]
-		x := v.Args[0]
 		y := v.Args[1]
+		x := v.Args[0]
 		v.reset(OpARMDIVD)
 		v.AddArg(x)
 		v.AddArg(y)
@@ -18349,16 +17010,12 @@ func rewriteValueARM_OpDiv64F_0(v *Value) bool {
 }
 func rewriteValueARM_OpDiv8_0(v *Value) bool {
 	b := v.Block
-	_ = b
 	typ := &b.Func.Config.Types
-	_ = typ
 	// match: (Div8 x y)
-	// cond:
 	// result: (Div32 (SignExt8to32 x) (SignExt8to32 y))
 	for {
-		_ = v.Args[1]
-		x := v.Args[0]
 		y := v.Args[1]
+		x := v.Args[0]
 		v.reset(OpDiv32)
 		v0 := b.NewValue0(v.Pos, OpSignExt8to32, typ.Int32)
 		v0.AddArg(x)
@@ -18371,16 +17028,12 @@ func rewriteValueARM_OpDiv8_0(v *Value) bool {
 }
 func rewriteValueARM_OpDiv8u_0(v *Value) bool {
 	b := v.Block
-	_ = b
 	typ := &b.Func.Config.Types
-	_ = typ
 	// match: (Div8u x y)
-	// cond:
 	// result: (Div32u (ZeroExt8to32 x) (ZeroExt8to32 y))
 	for {
-		_ = v.Args[1]
-		x := v.Args[0]
 		y := v.Args[1]
+		x := v.Args[0]
 		v.reset(OpDiv32u)
 		v0 := b.NewValue0(v.Pos, OpZeroExt8to32, typ.UInt32)
 		v0.AddArg(x)
@@ -18393,16 +17046,12 @@ func rewriteValueARM_OpDiv8u_0(v *Value) bool {
 }
 func rewriteValueARM_OpEq16_0(v *Value) bool {
 	b := v.Block
-	_ = b
 	typ := &b.Func.Config.Types
-	_ = typ
 	// match: (Eq16 x y)
-	// cond:
 	// result: (Equal (CMP (ZeroExt16to32 x) (ZeroExt16to32 y)))
 	for {
-		_ = v.Args[1]
-		x := v.Args[0]
 		y := v.Args[1]
+		x := v.Args[0]
 		v.reset(OpARMEqual)
 		v0 := b.NewValue0(v.Pos, OpARMCMP, types.TypeFlags)
 		v1 := b.NewValue0(v.Pos, OpZeroExt16to32, typ.UInt32)
@@ -18417,14 +17066,11 @@ func rewriteValueARM_OpEq16_0(v *Value) bool {
 }
 func rewriteValueARM_OpEq32_0(v *Value) bool {
 	b := v.Block
-	_ = b
 	// match: (Eq32 x y)
-	// cond:
 	// result: (Equal (CMP x y))
 	for {
-		_ = v.Args[1]
-		x := v.Args[0]
 		y := v.Args[1]
+		x := v.Args[0]
 		v.reset(OpARMEqual)
 		v0 := b.NewValue0(v.Pos, OpARMCMP, types.TypeFlags)
 		v0.AddArg(x)
@@ -18435,14 +17081,11 @@ func rewriteValueARM_OpEq32_0(v *Value) bool {
 }
 func rewriteValueARM_OpEq32F_0(v *Value) bool {
 	b := v.Block
-	_ = b
 	// match: (Eq32F x y)
-	// cond:
 	// result: (Equal (CMPF x y))
 	for {
-		_ = v.Args[1]
-		x := v.Args[0]
 		y := v.Args[1]
+		x := v.Args[0]
 		v.reset(OpARMEqual)
 		v0 := b.NewValue0(v.Pos, OpARMCMPF, types.TypeFlags)
 		v0.AddArg(x)
@@ -18453,14 +17096,11 @@ func rewriteValueARM_OpEq32F_0(v *Value) bool {
 }
 func rewriteValueARM_OpEq64F_0(v *Value) bool {
 	b := v.Block
-	_ = b
 	// match: (Eq64F x y)
-	// cond:
 	// result: (Equal (CMPD x y))
 	for {
-		_ = v.Args[1]
-		x := v.Args[0]
 		y := v.Args[1]
+		x := v.Args[0]
 		v.reset(OpARMEqual)
 		v0 := b.NewValue0(v.Pos, OpARMCMPD, types.TypeFlags)
 		v0.AddArg(x)
@@ -18471,16 +17111,12 @@ func rewriteValueARM_OpEq64F_0(v *Value) bool {
 }
 func rewriteValueARM_OpEq8_0(v *Value) bool {
 	b := v.Block
-	_ = b
 	typ := &b.Func.Config.Types
-	_ = typ
 	// match: (Eq8 x y)
-	// cond:
 	// result: (Equal (CMP (ZeroExt8to32 x) (ZeroExt8to32 y)))
 	for {
-		_ = v.Args[1]
-		x := v.Args[0]
 		y := v.Args[1]
+		x := v.Args[0]
 		v.reset(OpARMEqual)
 		v0 := b.NewValue0(v.Pos, OpARMCMP, types.TypeFlags)
 		v1 := b.NewValue0(v.Pos, OpZeroExt8to32, typ.UInt32)
@@ -18495,16 +17131,12 @@ func rewriteValueARM_OpEq8_0(v *Value) bool {
 }
 func rewriteValueARM_OpEqB_0(v *Value) bool {
 	b := v.Block
-	_ = b
 	typ := &b.Func.Config.Types
-	_ = typ
 	// match: (EqB x y)
-	// cond:
 	// result: (XORconst [1] (XOR <typ.Bool> x y))
 	for {
-		_ = v.Args[1]
-		x := v.Args[0]
 		y := v.Args[1]
+		x := v.Args[0]
 		v.reset(OpARMXORconst)
 		v.AuxInt = 1
 		v0 := b.NewValue0(v.Pos, OpARMXOR, typ.Bool)
@@ -18516,14 +17148,11 @@ func rewriteValueARM_OpEqB_0(v *Value) bool {
 }
 func rewriteValueARM_OpEqPtr_0(v *Value) bool {
 	b := v.Block
-	_ = b
 	// match: (EqPtr x y)
-	// cond:
 	// result: (Equal (CMP x y))
 	for {
-		_ = v.Args[1]
-		x := v.Args[0]
 		y := v.Args[1]
+		x := v.Args[0]
 		v.reset(OpARMEqual)
 		v0 := b.NewValue0(v.Pos, OpARMCMP, types.TypeFlags)
 		v0.AddArg(x)
@@ -18532,18 +17161,28 @@ func rewriteValueARM_OpEqPtr_0(v *Value) bool {
 		return true
 	}
 }
-func rewriteValueARM_OpGeq16_0(v *Value) bool {
-	b := v.Block
-	_ = b
-	typ := &b.Func.Config.Types
-	_ = typ
-	// match: (Geq16 x y)
-	// cond:
-	// result: (GreaterEqual (CMP (SignExt16to32 x) (SignExt16to32 y)))
+func rewriteValueARM_OpFMA_0(v *Value) bool {
+	// match: (FMA x y z)
+	// result: (FMULAD z x y)
 	for {
-		_ = v.Args[1]
+		z := v.Args[2]
 		x := v.Args[0]
 		y := v.Args[1]
+		v.reset(OpARMFMULAD)
+		v.AddArg(z)
+		v.AddArg(x)
+		v.AddArg(y)
+		return true
+	}
+}
+func rewriteValueARM_OpGeq16_0(v *Value) bool {
+	b := v.Block
+	typ := &b.Func.Config.Types
+	// match: (Geq16 x y)
+	// result: (GreaterEqual (CMP (SignExt16to32 x) (SignExt16to32 y)))
+	for {
+		y := v.Args[1]
+		x := v.Args[0]
 		v.reset(OpARMGreaterEqual)
 		v0 := b.NewValue0(v.Pos, OpARMCMP, types.TypeFlags)
 		v1 := b.NewValue0(v.Pos, OpSignExt16to32, typ.Int32)
@@ -18558,16 +17197,12 @@ func rewriteValueARM_OpGeq16_0(v *Value) bool {
 }
 func rewriteValueARM_OpGeq16U_0(v *Value) bool {
 	b := v.Block
-	_ = b
 	typ := &b.Func.Config.Types
-	_ = typ
 	// match: (Geq16U x y)
-	// cond:
 	// result: (GreaterEqualU (CMP (ZeroExt16to32 x) (ZeroExt16to32 y)))
 	for {
-		_ = v.Args[1]
-		x := v.Args[0]
 		y := v.Args[1]
+		x := v.Args[0]
 		v.reset(OpARMGreaterEqualU)
 		v0 := b.NewValue0(v.Pos, OpARMCMP, types.TypeFlags)
 		v1 := b.NewValue0(v.Pos, OpZeroExt16to32, typ.UInt32)
@@ -18582,14 +17217,11 @@ func rewriteValueARM_OpGeq16U_0(v *Value) bool {
 }
 func rewriteValueARM_OpGeq32_0(v *Value) bool {
 	b := v.Block
-	_ = b
 	// match: (Geq32 x y)
-	// cond:
 	// result: (GreaterEqual (CMP x y))
 	for {
-		_ = v.Args[1]
-		x := v.Args[0]
 		y := v.Args[1]
+		x := v.Args[0]
 		v.reset(OpARMGreaterEqual)
 		v0 := b.NewValue0(v.Pos, OpARMCMP, types.TypeFlags)
 		v0.AddArg(x)
@@ -18600,14 +17232,11 @@ func rewriteValueARM_OpGeq32_0(v *Value) bool {
 }
 func rewriteValueARM_OpGeq32F_0(v *Value) bool {
 	b := v.Block
-	_ = b
 	// match: (Geq32F x y)
-	// cond:
 	// result: (GreaterEqual (CMPF x y))
 	for {
-		_ = v.Args[1]
-		x := v.Args[0]
 		y := v.Args[1]
+		x := v.Args[0]
 		v.reset(OpARMGreaterEqual)
 		v0 := b.NewValue0(v.Pos, OpARMCMPF, types.TypeFlags)
 		v0.AddArg(x)
@@ -18618,14 +17247,11 @@ func rewriteValueARM_OpGeq32F_0(v *Value) bool {
 }
 func rewriteValueARM_OpGeq32U_0(v *Value) bool {
 	b := v.Block
-	_ = b
 	// match: (Geq32U x y)
-	// cond:
 	// result: (GreaterEqualU (CMP x y))
 	for {
-		_ = v.Args[1]
-		x := v.Args[0]
 		y := v.Args[1]
+		x := v.Args[0]
 		v.reset(OpARMGreaterEqualU)
 		v0 := b.NewValue0(v.Pos, OpARMCMP, types.TypeFlags)
 		v0.AddArg(x)
@@ -18636,14 +17262,11 @@ func rewriteValueARM_OpGeq32U_0(v *Value) bool {
 }
 func rewriteValueARM_OpGeq64F_0(v *Value) bool {
 	b := v.Block
-	_ = b
 	// match: (Geq64F x y)
-	// cond:
 	// result: (GreaterEqual (CMPD x y))
 	for {
-		_ = v.Args[1]
-		x := v.Args[0]
 		y := v.Args[1]
+		x := v.Args[0]
 		v.reset(OpARMGreaterEqual)
 		v0 := b.NewValue0(v.Pos, OpARMCMPD, types.TypeFlags)
 		v0.AddArg(x)
@@ -18654,16 +17277,12 @@ func rewriteValueARM_OpGeq64F_0(v *Value) bool {
 }
 func rewriteValueARM_OpGeq8_0(v *Value) bool {
 	b := v.Block
-	_ = b
 	typ := &b.Func.Config.Types
-	_ = typ
 	// match: (Geq8 x y)
-	// cond:
 	// result: (GreaterEqual (CMP (SignExt8to32 x) (SignExt8to32 y)))
 	for {
-		_ = v.Args[1]
-		x := v.Args[0]
 		y := v.Args[1]
+		x := v.Args[0]
 		v.reset(OpARMGreaterEqual)
 		v0 := b.NewValue0(v.Pos, OpARMCMP, types.TypeFlags)
 		v1 := b.NewValue0(v.Pos, OpSignExt8to32, typ.Int32)
@@ -18678,16 +17297,12 @@ func rewriteValueARM_OpGeq8_0(v *Value) bool {
 }
 func rewriteValueARM_OpGeq8U_0(v *Value) bool {
 	b := v.Block
-	_ = b
 	typ := &b.Func.Config.Types
-	_ = typ
 	// match: (Geq8U x y)
-	// cond:
 	// result: (GreaterEqualU (CMP (ZeroExt8to32 x) (ZeroExt8to32 y)))
 	for {
-		_ = v.Args[1]
-		x := v.Args[0]
 		y := v.Args[1]
+		x := v.Args[0]
 		v.reset(OpARMGreaterEqualU)
 		v0 := b.NewValue0(v.Pos, OpARMCMP, types.TypeFlags)
 		v1 := b.NewValue0(v.Pos, OpZeroExt8to32, typ.UInt32)
@@ -18702,7 +17317,6 @@ func rewriteValueARM_OpGeq8U_0(v *Value) bool {
 }
 func rewriteValueARM_OpGetCallerPC_0(v *Value) bool {
 	// match: (GetCallerPC)
-	// cond:
 	// result: (LoweredGetCallerPC)
 	for {
 		v.reset(OpARMLoweredGetCallerPC)
@@ -18711,7 +17325,6 @@ func rewriteValueARM_OpGetCallerPC_0(v *Value) bool {
 }
 func rewriteValueARM_OpGetCallerSP_0(v *Value) bool {
 	// match: (GetCallerSP)
-	// cond:
 	// result: (LoweredGetCallerSP)
 	for {
 		v.reset(OpARMLoweredGetCallerSP)
@@ -18720,7 +17333,6 @@ func rewriteValueARM_OpGetCallerSP_0(v *Value) bool {
 }
 func rewriteValueARM_OpGetClosurePtr_0(v *Value) bool {
 	// match: (GetClosurePtr)
-	// cond:
 	// result: (LoweredGetClosurePtr)
 	for {
 		v.reset(OpARMLoweredGetClosurePtr)
@@ -18729,16 +17341,12 @@ func rewriteValueARM_OpGetClosurePtr_0(v *Value) bool {
 }
 func rewriteValueARM_OpGreater16_0(v *Value) bool {
 	b := v.Block
-	_ = b
 	typ := &b.Func.Config.Types
-	_ = typ
 	// match: (Greater16 x y)
-	// cond:
 	// result: (GreaterThan (CMP (SignExt16to32 x) (SignExt16to32 y)))
 	for {
-		_ = v.Args[1]
-		x := v.Args[0]
 		y := v.Args[1]
+		x := v.Args[0]
 		v.reset(OpARMGreaterThan)
 		v0 := b.NewValue0(v.Pos, OpARMCMP, types.TypeFlags)
 		v1 := b.NewValue0(v.Pos, OpSignExt16to32, typ.Int32)
@@ -18753,16 +17361,12 @@ func rewriteValueARM_OpGreater16_0(v *Value) bool {
 }
 func rewriteValueARM_OpGreater16U_0(v *Value) bool {
 	b := v.Block
-	_ = b
 	typ := &b.Func.Config.Types
-	_ = typ
 	// match: (Greater16U x y)
-	// cond:
 	// result: (GreaterThanU (CMP (ZeroExt16to32 x) (ZeroExt16to32 y)))
 	for {
-		_ = v.Args[1]
-		x := v.Args[0]
 		y := v.Args[1]
+		x := v.Args[0]
 		v.reset(OpARMGreaterThanU)
 		v0 := b.NewValue0(v.Pos, OpARMCMP, types.TypeFlags)
 		v1 := b.NewValue0(v.Pos, OpZeroExt16to32, typ.UInt32)
@@ -18777,14 +17381,11 @@ func rewriteValueARM_OpGreater16U_0(v *Value) bool {
 }
 func rewriteValueARM_OpGreater32_0(v *Value) bool {
 	b := v.Block
-	_ = b
 	// match: (Greater32 x y)
-	// cond:
 	// result: (GreaterThan (CMP x y))
 	for {
-		_ = v.Args[1]
-		x := v.Args[0]
 		y := v.Args[1]
+		x := v.Args[0]
 		v.reset(OpARMGreaterThan)
 		v0 := b.NewValue0(v.Pos, OpARMCMP, types.TypeFlags)
 		v0.AddArg(x)
@@ -18795,14 +17396,11 @@ func rewriteValueARM_OpGreater32_0(v *Value) bool {
 }
 func rewriteValueARM_OpGreater32F_0(v *Value) bool {
 	b := v.Block
-	_ = b
 	// match: (Greater32F x y)
-	// cond:
 	// result: (GreaterThan (CMPF x y))
 	for {
-		_ = v.Args[1]
-		x := v.Args[0]
 		y := v.Args[1]
+		x := v.Args[0]
 		v.reset(OpARMGreaterThan)
 		v0 := b.NewValue0(v.Pos, OpARMCMPF, types.TypeFlags)
 		v0.AddArg(x)
@@ -18813,14 +17411,11 @@ func rewriteValueARM_OpGreater32F_0(v *Value) bool {
 }
 func rewriteValueARM_OpGreater32U_0(v *Value) bool {
 	b := v.Block
-	_ = b
 	// match: (Greater32U x y)
-	// cond:
 	// result: (GreaterThanU (CMP x y))
 	for {
-		_ = v.Args[1]
-		x := v.Args[0]
 		y := v.Args[1]
+		x := v.Args[0]
 		v.reset(OpARMGreaterThanU)
 		v0 := b.NewValue0(v.Pos, OpARMCMP, types.TypeFlags)
 		v0.AddArg(x)
@@ -18831,14 +17426,11 @@ func rewriteValueARM_OpGreater32U_0(v *Value) bool {
 }
 func rewriteValueARM_OpGreater64F_0(v *Value) bool {
 	b := v.Block
-	_ = b
 	// match: (Greater64F x y)
-	// cond:
 	// result: (GreaterThan (CMPD x y))
 	for {
-		_ = v.Args[1]
-		x := v.Args[0]
 		y := v.Args[1]
+		x := v.Args[0]
 		v.reset(OpARMGreaterThan)
 		v0 := b.NewValue0(v.Pos, OpARMCMPD, types.TypeFlags)
 		v0.AddArg(x)
@@ -18849,16 +17441,12 @@ func rewriteValueARM_OpGreater64F_0(v *Value) bool {
 }
 func rewriteValueARM_OpGreater8_0(v *Value) bool {
 	b := v.Block
-	_ = b
 	typ := &b.Func.Config.Types
-	_ = typ
 	// match: (Greater8 x y)
-	// cond:
 	// result: (GreaterThan (CMP (SignExt8to32 x) (SignExt8to32 y)))
 	for {
-		_ = v.Args[1]
-		x := v.Args[0]
 		y := v.Args[1]
+		x := v.Args[0]
 		v.reset(OpARMGreaterThan)
 		v0 := b.NewValue0(v.Pos, OpARMCMP, types.TypeFlags)
 		v1 := b.NewValue0(v.Pos, OpSignExt8to32, typ.Int32)
@@ -18873,16 +17461,12 @@ func rewriteValueARM_OpGreater8_0(v *Value) bool {
 }
 func rewriteValueARM_OpGreater8U_0(v *Value) bool {
 	b := v.Block
-	_ = b
 	typ := &b.Func.Config.Types
-	_ = typ
 	// match: (Greater8U x y)
-	// cond:
 	// result: (GreaterThanU (CMP (ZeroExt8to32 x) (ZeroExt8to32 y)))
 	for {
-		_ = v.Args[1]
-		x := v.Args[0]
 		y := v.Args[1]
+		x := v.Args[0]
 		v.reset(OpARMGreaterThanU)
 		v0 := b.NewValue0(v.Pos, OpARMCMP, types.TypeFlags)
 		v1 := b.NewValue0(v.Pos, OpZeroExt8to32, typ.UInt32)
@@ -18897,12 +17481,10 @@ func rewriteValueARM_OpGreater8U_0(v *Value) bool {
 }
 func rewriteValueARM_OpHmul32_0(v *Value) bool {
 	// match: (Hmul32 x y)
-	// cond:
 	// result: (HMUL x y)
 	for {
-		_ = v.Args[1]
-		x := v.Args[0]
 		y := v.Args[1]
+		x := v.Args[0]
 		v.reset(OpARMHMUL)
 		v.AddArg(x)
 		v.AddArg(y)
@@ -18911,12 +17493,10 @@ func rewriteValueARM_OpHmul32_0(v *Value) bool {
 }
 func rewriteValueARM_OpHmul32u_0(v *Value) bool {
 	// match: (Hmul32u x y)
-	// cond:
 	// result: (HMULU x y)
 	for {
-		_ = v.Args[1]
-		x := v.Args[0]
 		y := v.Args[1]
+		x := v.Args[0]
 		v.reset(OpARMHMULU)
 		v.AddArg(x)
 		v.AddArg(y)
@@ -18925,13 +17505,11 @@ func rewriteValueARM_OpHmul32u_0(v *Value) bool {
 }
 func rewriteValueARM_OpInterCall_0(v *Value) bool {
 	// match: (InterCall [argwid] entry mem)
-	// cond:
 	// result: (CALLinter [argwid] entry mem)
 	for {
 		argwid := v.AuxInt
-		_ = v.Args[1]
-		entry := v.Args[0]
 		mem := v.Args[1]
+		entry := v.Args[0]
 		v.reset(OpARMCALLinter)
 		v.AuxInt = argwid
 		v.AddArg(entry)
@@ -18941,14 +17519,11 @@ func rewriteValueARM_OpInterCall_0(v *Value) bool {
 }
 func rewriteValueARM_OpIsInBounds_0(v *Value) bool {
 	b := v.Block
-	_ = b
 	// match: (IsInBounds idx len)
-	// cond:
 	// result: (LessThanU (CMP idx len))
 	for {
-		_ = v.Args[1]
-		idx := v.Args[0]
 		len := v.Args[1]
+		idx := v.Args[0]
 		v.reset(OpARMLessThanU)
 		v0 := b.NewValue0(v.Pos, OpARMCMP, types.TypeFlags)
 		v0.AddArg(idx)
@@ -18959,9 +17534,7 @@ func rewriteValueARM_OpIsInBounds_0(v *Value) bool {
 }
 func rewriteValueARM_OpIsNonNil_0(v *Value) bool {
 	b := v.Block
-	_ = b
 	// match: (IsNonNil ptr)
-	// cond:
 	// result: (NotEqual (CMPconst [0] ptr))
 	for {
 		ptr := v.Args[0]
@@ -18975,14 +17548,11 @@ func rewriteValueARM_OpIsNonNil_0(v *Value) bool {
 }
 func rewriteValueARM_OpIsSliceInBounds_0(v *Value) bool {
 	b := v.Block
-	_ = b
 	// match: (IsSliceInBounds idx len)
-	// cond:
 	// result: (LessEqualU (CMP idx len))
 	for {
-		_ = v.Args[1]
-		idx := v.Args[0]
 		len := v.Args[1]
+		idx := v.Args[0]
 		v.reset(OpARMLessEqualU)
 		v0 := b.NewValue0(v.Pos, OpARMCMP, types.TypeFlags)
 		v0.AddArg(idx)
@@ -18993,16 +17563,12 @@ func rewriteValueARM_OpIsSliceInBounds_0(v *Value) bool {
 }
 func rewriteValueARM_OpLeq16_0(v *Value) bool {
 	b := v.Block
-	_ = b
 	typ := &b.Func.Config.Types
-	_ = typ
 	// match: (Leq16 x y)
-	// cond:
 	// result: (LessEqual (CMP (SignExt16to32 x) (SignExt16to32 y)))
 	for {
-		_ = v.Args[1]
-		x := v.Args[0]
 		y := v.Args[1]
+		x := v.Args[0]
 		v.reset(OpARMLessEqual)
 		v0 := b.NewValue0(v.Pos, OpARMCMP, types.TypeFlags)
 		v1 := b.NewValue0(v.Pos, OpSignExt16to32, typ.Int32)
@@ -19017,16 +17583,12 @@ func rewriteValueARM_OpLeq16_0(v *Value) bool {
 }
 func rewriteValueARM_OpLeq16U_0(v *Value) bool {
 	b := v.Block
-	_ = b
 	typ := &b.Func.Config.Types
-	_ = typ
 	// match: (Leq16U x y)
-	// cond:
 	// result: (LessEqualU (CMP (ZeroExt16to32 x) (ZeroExt16to32 y)))
 	for {
-		_ = v.Args[1]
-		x := v.Args[0]
 		y := v.Args[1]
+		x := v.Args[0]
 		v.reset(OpARMLessEqualU)
 		v0 := b.NewValue0(v.Pos, OpARMCMP, types.TypeFlags)
 		v1 := b.NewValue0(v.Pos, OpZeroExt16to32, typ.UInt32)
@@ -19041,14 +17603,11 @@ func rewriteValueARM_OpLeq16U_0(v *Value) bool {
 }
 func rewriteValueARM_OpLeq32_0(v *Value) bool {
 	b := v.Block
-	_ = b
 	// match: (Leq32 x y)
-	// cond:
 	// result: (LessEqual (CMP x y))
 	for {
-		_ = v.Args[1]
-		x := v.Args[0]
 		y := v.Args[1]
+		x := v.Args[0]
 		v.reset(OpARMLessEqual)
 		v0 := b.NewValue0(v.Pos, OpARMCMP, types.TypeFlags)
 		v0.AddArg(x)
@@ -19059,14 +17618,11 @@ func rewriteValueARM_OpLeq32_0(v *Value) bool {
 }
 func rewriteValueARM_OpLeq32F_0(v *Value) bool {
 	b := v.Block
-	_ = b
 	// match: (Leq32F x y)
-	// cond:
 	// result: (GreaterEqual (CMPF y x))
 	for {
-		_ = v.Args[1]
-		x := v.Args[0]
 		y := v.Args[1]
+		x := v.Args[0]
 		v.reset(OpARMGreaterEqual)
 		v0 := b.NewValue0(v.Pos, OpARMCMPF, types.TypeFlags)
 		v0.AddArg(y)
@@ -19077,14 +17633,11 @@ func rewriteValueARM_OpLeq32F_0(v *Value) bool {
 }
 func rewriteValueARM_OpLeq32U_0(v *Value) bool {
 	b := v.Block
-	_ = b
 	// match: (Leq32U x y)
-	// cond:
 	// result: (LessEqualU (CMP x y))
 	for {
-		_ = v.Args[1]
-		x := v.Args[0]
 		y := v.Args[1]
+		x := v.Args[0]
 		v.reset(OpARMLessEqualU)
 		v0 := b.NewValue0(v.Pos, OpARMCMP, types.TypeFlags)
 		v0.AddArg(x)
@@ -19095,14 +17648,11 @@ func rewriteValueARM_OpLeq32U_0(v *Value) bool {
 }
 func rewriteValueARM_OpLeq64F_0(v *Value) bool {
 	b := v.Block
-	_ = b
 	// match: (Leq64F x y)
-	// cond:
 	// result: (GreaterEqual (CMPD y x))
 	for {
-		_ = v.Args[1]
-		x := v.Args[0]
 		y := v.Args[1]
+		x := v.Args[0]
 		v.reset(OpARMGreaterEqual)
 		v0 := b.NewValue0(v.Pos, OpARMCMPD, types.TypeFlags)
 		v0.AddArg(y)
@@ -19113,16 +17663,12 @@ func rewriteValueARM_OpLeq64F_0(v *Value) bool {
 }
 func rewriteValueARM_OpLeq8_0(v *Value) bool {
 	b := v.Block
-	_ = b
 	typ := &b.Func.Config.Types
-	_ = typ
 	// match: (Leq8 x y)
-	// cond:
 	// result: (LessEqual (CMP (SignExt8to32 x) (SignExt8to32 y)))
 	for {
-		_ = v.Args[1]
-		x := v.Args[0]
 		y := v.Args[1]
+		x := v.Args[0]
 		v.reset(OpARMLessEqual)
 		v0 := b.NewValue0(v.Pos, OpARMCMP, types.TypeFlags)
 		v1 := b.NewValue0(v.Pos, OpSignExt8to32, typ.Int32)
@@ -19137,16 +17683,12 @@ func rewriteValueARM_OpLeq8_0(v *Value) bool {
 }
 func rewriteValueARM_OpLeq8U_0(v *Value) bool {
 	b := v.Block
-	_ = b
 	typ := &b.Func.Config.Types
-	_ = typ
 	// match: (Leq8U x y)
-	// cond:
 	// result: (LessEqualU (CMP (ZeroExt8to32 x) (ZeroExt8to32 y)))
 	for {
-		_ = v.Args[1]
-		x := v.Args[0]
 		y := v.Args[1]
+		x := v.Args[0]
 		v.reset(OpARMLessEqualU)
 		v0 := b.NewValue0(v.Pos, OpARMCMP, types.TypeFlags)
 		v1 := b.NewValue0(v.Pos, OpZeroExt8to32, typ.UInt32)
@@ -19161,16 +17703,12 @@ func rewriteValueARM_OpLeq8U_0(v *Value) bool {
 }
 func rewriteValueARM_OpLess16_0(v *Value) bool {
 	b := v.Block
-	_ = b
 	typ := &b.Func.Config.Types
-	_ = typ
 	// match: (Less16 x y)
-	// cond:
 	// result: (LessThan (CMP (SignExt16to32 x) (SignExt16to32 y)))
 	for {
-		_ = v.Args[1]
-		x := v.Args[0]
 		y := v.Args[1]
+		x := v.Args[0]
 		v.reset(OpARMLessThan)
 		v0 := b.NewValue0(v.Pos, OpARMCMP, types.TypeFlags)
 		v1 := b.NewValue0(v.Pos, OpSignExt16to32, typ.Int32)
@@ -19185,16 +17723,12 @@ func rewriteValueARM_OpLess16_0(v *Value) bool {
 }
 func rewriteValueARM_OpLess16U_0(v *Value) bool {
 	b := v.Block
-	_ = b
 	typ := &b.Func.Config.Types
-	_ = typ
 	// match: (Less16U x y)
-	// cond:
 	// result: (LessThanU (CMP (ZeroExt16to32 x) (ZeroExt16to32 y)))
 	for {
-		_ = v.Args[1]
-		x := v.Args[0]
 		y := v.Args[1]
+		x := v.Args[0]
 		v.reset(OpARMLessThanU)
 		v0 := b.NewValue0(v.Pos, OpARMCMP, types.TypeFlags)
 		v1 := b.NewValue0(v.Pos, OpZeroExt16to32, typ.UInt32)
@@ -19209,14 +17743,11 @@ func rewriteValueARM_OpLess16U_0(v *Value) bool {
 }
 func rewriteValueARM_OpLess32_0(v *Value) bool {
 	b := v.Block
-	_ = b
 	// match: (Less32 x y)
-	// cond:
 	// result: (LessThan (CMP x y))
 	for {
-		_ = v.Args[1]
-		x := v.Args[0]
 		y := v.Args[1]
+		x := v.Args[0]
 		v.reset(OpARMLessThan)
 		v0 := b.NewValue0(v.Pos, OpARMCMP, types.TypeFlags)
 		v0.AddArg(x)
@@ -19227,14 +17758,11 @@ func rewriteValueARM_OpLess32_0(v *Value) bool {
 }
 func rewriteValueARM_OpLess32F_0(v *Value) bool {
 	b := v.Block
-	_ = b
 	// match: (Less32F x y)
-	// cond:
 	// result: (GreaterThan (CMPF y x))
 	for {
-		_ = v.Args[1]
-		x := v.Args[0]
 		y := v.Args[1]
+		x := v.Args[0]
 		v.reset(OpARMGreaterThan)
 		v0 := b.NewValue0(v.Pos, OpARMCMPF, types.TypeFlags)
 		v0.AddArg(y)
@@ -19245,14 +17773,11 @@ func rewriteValueARM_OpLess32F_0(v *Value) bool {
 }
 func rewriteValueARM_OpLess32U_0(v *Value) bool {
 	b := v.Block
-	_ = b
 	// match: (Less32U x y)
-	// cond:
 	// result: (LessThanU (CMP x y))
 	for {
-		_ = v.Args[1]
-		x := v.Args[0]
 		y := v.Args[1]
+		x := v.Args[0]
 		v.reset(OpARMLessThanU)
 		v0 := b.NewValue0(v.Pos, OpARMCMP, types.TypeFlags)
 		v0.AddArg(x)
@@ -19263,14 +17788,11 @@ func rewriteValueARM_OpLess32U_0(v *Value) bool {
 }
 func rewriteValueARM_OpLess64F_0(v *Value) bool {
 	b := v.Block
-	_ = b
 	// match: (Less64F x y)
-	// cond:
 	// result: (GreaterThan (CMPD y x))
 	for {
-		_ = v.Args[1]
-		x := v.Args[0]
 		y := v.Args[1]
+		x := v.Args[0]
 		v.reset(OpARMGreaterThan)
 		v0 := b.NewValue0(v.Pos, OpARMCMPD, types.TypeFlags)
 		v0.AddArg(y)
@@ -19281,16 +17803,12 @@ func rewriteValueARM_OpLess64F_0(v *Value) bool {
 }
 func rewriteValueARM_OpLess8_0(v *Value) bool {
 	b := v.Block
-	_ = b
 	typ := &b.Func.Config.Types
-	_ = typ
 	// match: (Less8 x y)
-	// cond:
 	// result: (LessThan (CMP (SignExt8to32 x) (SignExt8to32 y)))
 	for {
-		_ = v.Args[1]
-		x := v.Args[0]
 		y := v.Args[1]
+		x := v.Args[0]
 		v.reset(OpARMLessThan)
 		v0 := b.NewValue0(v.Pos, OpARMCMP, types.TypeFlags)
 		v1 := b.NewValue0(v.Pos, OpSignExt8to32, typ.Int32)
@@ -19305,16 +17823,12 @@ func rewriteValueARM_OpLess8_0(v *Value) bool {
 }
 func rewriteValueARM_OpLess8U_0(v *Value) bool {
 	b := v.Block
-	_ = b
 	typ := &b.Func.Config.Types
-	_ = typ
 	// match: (Less8U x y)
-	// cond:
 	// result: (LessThanU (CMP (ZeroExt8to32 x) (ZeroExt8to32 y)))
 	for {
-		_ = v.Args[1]
-		x := v.Args[0]
 		y := v.Args[1]
+		x := v.Args[0]
 		v.reset(OpARMLessThanU)
 		v0 := b.NewValue0(v.Pos, OpARMCMP, types.TypeFlags)
 		v1 := b.NewValue0(v.Pos, OpZeroExt8to32, typ.UInt32)
@@ -19333,9 +17847,8 @@ func rewriteValueARM_OpLoad_0(v *Value) bool {
 	// result: (MOVBUload ptr mem)
 	for {
 		t := v.Type
-		_ = v.Args[1]
-		ptr := v.Args[0]
 		mem := v.Args[1]
+		ptr := v.Args[0]
 		if !(t.IsBoolean()) {
 			break
 		}
@@ -19349,9 +17862,8 @@ func rewriteValueARM_OpLoad_0(v *Value) bool {
 	// result: (MOVBload ptr mem)
 	for {
 		t := v.Type
-		_ = v.Args[1]
-		ptr := v.Args[0]
 		mem := v.Args[1]
+		ptr := v.Args[0]
 		if !(is8BitInt(t) && isSigned(t)) {
 			break
 		}
@@ -19365,9 +17877,8 @@ func rewriteValueARM_OpLoad_0(v *Value) bool {
 	// result: (MOVBUload ptr mem)
 	for {
 		t := v.Type
-		_ = v.Args[1]
-		ptr := v.Args[0]
 		mem := v.Args[1]
+		ptr := v.Args[0]
 		if !(is8BitInt(t) && !isSigned(t)) {
 			break
 		}
@@ -19381,9 +17892,8 @@ func rewriteValueARM_OpLoad_0(v *Value) bool {
 	// result: (MOVHload ptr mem)
 	for {
 		t := v.Type
-		_ = v.Args[1]
-		ptr := v.Args[0]
 		mem := v.Args[1]
+		ptr := v.Args[0]
 		if !(is16BitInt(t) && isSigned(t)) {
 			break
 		}
@@ -19397,9 +17907,8 @@ func rewriteValueARM_OpLoad_0(v *Value) bool {
 	// result: (MOVHUload ptr mem)
 	for {
 		t := v.Type
-		_ = v.Args[1]
-		ptr := v.Args[0]
 		mem := v.Args[1]
+		ptr := v.Args[0]
 		if !(is16BitInt(t) && !isSigned(t)) {
 			break
 		}
@@ -19413,9 +17922,8 @@ func rewriteValueARM_OpLoad_0(v *Value) bool {
 	// result: (MOVWload ptr mem)
 	for {
 		t := v.Type
-		_ = v.Args[1]
-		ptr := v.Args[0]
 		mem := v.Args[1]
+		ptr := v.Args[0]
 		if !(is32BitInt(t) || isPtr(t)) {
 			break
 		}
@@ -19429,9 +17937,8 @@ func rewriteValueARM_OpLoad_0(v *Value) bool {
 	// result: (MOVFload ptr mem)
 	for {
 		t := v.Type
-		_ = v.Args[1]
-		ptr := v.Args[0]
 		mem := v.Args[1]
+		ptr := v.Args[0]
 		if !(is32BitFloat(t)) {
 			break
 		}
@@ -19445,9 +17952,8 @@ func rewriteValueARM_OpLoad_0(v *Value) bool {
 	// result: (MOVDload ptr mem)
 	for {
 		t := v.Type
-		_ = v.Args[1]
-		ptr := v.Args[0]
 		mem := v.Args[1]
+		ptr := v.Args[0]
 		if !(is64BitFloat(t)) {
 			break
 		}
@@ -19460,7 +17966,6 @@ func rewriteValueARM_OpLoad_0(v *Value) bool {
 }
 func rewriteValueARM_OpLocalAddr_0(v *Value) bool {
 	// match: (LocalAddr {sym} base _)
-	// cond:
 	// result: (MOVWaddr {sym} base)
 	for {
 		sym := v.Aux
@@ -19474,16 +17979,12 @@ func rewriteValueARM_OpLocalAddr_0(v *Value) bool {
 }
 func rewriteValueARM_OpLsh16x16_0(v *Value) bool {
 	b := v.Block
-	_ = b
 	typ := &b.Func.Config.Types
-	_ = typ
 	// match: (Lsh16x16 x y)
-	// cond:
 	// result: (CMOVWHSconst (SLL <x.Type> x (ZeroExt16to32 y)) (CMPconst [256] (ZeroExt16to32 y)) [0])
 	for {
-		_ = v.Args[1]
-		x := v.Args[0]
 		y := v.Args[1]
+		x := v.Args[0]
 		v.reset(OpARMCMOVWHSconst)
 		v.AuxInt = 0
 		v0 := b.NewValue0(v.Pos, OpARMSLL, x.Type)
@@ -19503,14 +18004,11 @@ func rewriteValueARM_OpLsh16x16_0(v *Value) bool {
 }
 func rewriteValueARM_OpLsh16x32_0(v *Value) bool {
 	b := v.Block
-	_ = b
 	// match: (Lsh16x32 x y)
-	// cond:
 	// result: (CMOVWHSconst (SLL <x.Type> x y) (CMPconst [256] y) [0])
 	for {
-		_ = v.Args[1]
-		x := v.Args[0]
 		y := v.Args[1]
+		x := v.Args[0]
 		v.reset(OpARMCMOVWHSconst)
 		v.AuxInt = 0
 		v0 := b.NewValue0(v.Pos, OpARMSLL, x.Type)
@@ -19565,16 +18063,12 @@ func rewriteValueARM_OpLsh16x64_0(v *Value) bool {
 }
 func rewriteValueARM_OpLsh16x8_0(v *Value) bool {
 	b := v.Block
-	_ = b
 	typ := &b.Func.Config.Types
-	_ = typ
 	// match: (Lsh16x8 x y)
-	// cond:
 	// result: (SLL x (ZeroExt8to32 y))
 	for {
-		_ = v.Args[1]
-		x := v.Args[0]
 		y := v.Args[1]
+		x := v.Args[0]
 		v.reset(OpARMSLL)
 		v.AddArg(x)
 		v0 := b.NewValue0(v.Pos, OpZeroExt8to32, typ.UInt32)
@@ -19585,16 +18079,12 @@ func rewriteValueARM_OpLsh16x8_0(v *Value) bool {
 }
 func rewriteValueARM_OpLsh32x16_0(v *Value) bool {
 	b := v.Block
-	_ = b
 	typ := &b.Func.Config.Types
-	_ = typ
 	// match: (Lsh32x16 x y)
-	// cond:
 	// result: (CMOVWHSconst (SLL <x.Type> x (ZeroExt16to32 y)) (CMPconst [256] (ZeroExt16to32 y)) [0])
 	for {
-		_ = v.Args[1]
-		x := v.Args[0]
 		y := v.Args[1]
+		x := v.Args[0]
 		v.reset(OpARMCMOVWHSconst)
 		v.AuxInt = 0
 		v0 := b.NewValue0(v.Pos, OpARMSLL, x.Type)
@@ -19614,14 +18104,11 @@ func rewriteValueARM_OpLsh32x16_0(v *Value) bool {
 }
 func rewriteValueARM_OpLsh32x32_0(v *Value) bool {
 	b := v.Block
-	_ = b
 	// match: (Lsh32x32 x y)
-	// cond:
 	// result: (CMOVWHSconst (SLL <x.Type> x y) (CMPconst [256] y) [0])
 	for {
-		_ = v.Args[1]
-		x := v.Args[0]
 		y := v.Args[1]
+		x := v.Args[0]
 		v.reset(OpARMCMOVWHSconst)
 		v.AuxInt = 0
 		v0 := b.NewValue0(v.Pos, OpARMSLL, x.Type)
@@ -19676,16 +18163,12 @@ func rewriteValueARM_OpLsh32x64_0(v *Value) bool {
 }
 func rewriteValueARM_OpLsh32x8_0(v *Value) bool {
 	b := v.Block
-	_ = b
 	typ := &b.Func.Config.Types
-	_ = typ
 	// match: (Lsh32x8 x y)
-	// cond:
 	// result: (SLL x (ZeroExt8to32 y))
 	for {
-		_ = v.Args[1]
-		x := v.Args[0]
 		y := v.Args[1]
+		x := v.Args[0]
 		v.reset(OpARMSLL)
 		v.AddArg(x)
 		v0 := b.NewValue0(v.Pos, OpZeroExt8to32, typ.UInt32)
@@ -19696,16 +18179,12 @@ func rewriteValueARM_OpLsh32x8_0(v *Value) bool {
 }
 func rewriteValueARM_OpLsh8x16_0(v *Value) bool {
 	b := v.Block
-	_ = b
 	typ := &b.Func.Config.Types
-	_ = typ
 	// match: (Lsh8x16 x y)
-	// cond:
 	// result: (CMOVWHSconst (SLL <x.Type> x (ZeroExt16to32 y)) (CMPconst [256] (ZeroExt16to32 y)) [0])
 	for {
-		_ = v.Args[1]
-		x := v.Args[0]
 		y := v.Args[1]
+		x := v.Args[0]
 		v.reset(OpARMCMOVWHSconst)
 		v.AuxInt = 0
 		v0 := b.NewValue0(v.Pos, OpARMSLL, x.Type)
@@ -19725,14 +18204,11 @@ func rewriteValueARM_OpLsh8x16_0(v *Value) bool {
 }
 func rewriteValueARM_OpLsh8x32_0(v *Value) bool {
 	b := v.Block
-	_ = b
 	// match: (Lsh8x32 x y)
-	// cond:
 	// result: (CMOVWHSconst (SLL <x.Type> x y) (CMPconst [256] y) [0])
 	for {
-		_ = v.Args[1]
-		x := v.Args[0]
 		y := v.Args[1]
+		x := v.Args[0]
 		v.reset(OpARMCMOVWHSconst)
 		v.AuxInt = 0
 		v0 := b.NewValue0(v.Pos, OpARMSLL, x.Type)
@@ -19787,16 +18263,12 @@ func rewriteValueARM_OpLsh8x64_0(v *Value) bool {
 }
 func rewriteValueARM_OpLsh8x8_0(v *Value) bool {
 	b := v.Block
-	_ = b
 	typ := &b.Func.Config.Types
-	_ = typ
 	// match: (Lsh8x8 x y)
-	// cond:
 	// result: (SLL x (ZeroExt8to32 y))
 	for {
-		_ = v.Args[1]
-		x := v.Args[0]
 		y := v.Args[1]
+		x := v.Args[0]
 		v.reset(OpARMSLL)
 		v.AddArg(x)
 		v0 := b.NewValue0(v.Pos, OpZeroExt8to32, typ.UInt32)
@@ -19807,16 +18279,12 @@ func rewriteValueARM_OpLsh8x8_0(v *Value) bool {
 }
 func rewriteValueARM_OpMod16_0(v *Value) bool {
 	b := v.Block
-	_ = b
 	typ := &b.Func.Config.Types
-	_ = typ
 	// match: (Mod16 x y)
-	// cond:
 	// result: (Mod32 (SignExt16to32 x) (SignExt16to32 y))
 	for {
-		_ = v.Args[1]
-		x := v.Args[0]
 		y := v.Args[1]
+		x := v.Args[0]
 		v.reset(OpMod32)
 		v0 := b.NewValue0(v.Pos, OpSignExt16to32, typ.Int32)
 		v0.AddArg(x)
@@ -19829,16 +18297,12 @@ func rewriteValueARM_OpMod16_0(v *Value) bool {
 }
 func rewriteValueARM_OpMod16u_0(v *Value) bool {
 	b := v.Block
-	_ = b
 	typ := &b.Func.Config.Types
-	_ = typ
 	// match: (Mod16u x y)
-	// cond:
 	// result: (Mod32u (ZeroExt16to32 x) (ZeroExt16to32 y))
 	for {
-		_ = v.Args[1]
-		x := v.Args[0]
 		y := v.Args[1]
+		x := v.Args[0]
 		v.reset(OpMod32u)
 		v0 := b.NewValue0(v.Pos, OpZeroExt16to32, typ.UInt32)
 		v0.AddArg(x)
@@ -19851,16 +18315,12 @@ func rewriteValueARM_OpMod16u_0(v *Value) bool {
 }
 func rewriteValueARM_OpMod32_0(v *Value) bool {
 	b := v.Block
-	_ = b
 	typ := &b.Func.Config.Types
-	_ = typ
 	// match: (Mod32 x y)
-	// cond:
 	// result: (SUB (XOR <typ.UInt32> (Select1 <typ.UInt32> (CALLudiv (SUB <typ.UInt32> (XOR <typ.UInt32> x (Signmask x)) (Signmask x)) (SUB <typ.UInt32> (XOR <typ.UInt32> y (Signmask y)) (Signmask y)))) (Signmask x)) (Signmask x))
 	for {
-		_ = v.Args[1]
-		x := v.Args[0]
 		y := v.Args[1]
+		x := v.Args[0]
 		v.reset(OpARMSUB)
 		v0 := b.NewValue0(v.Pos, OpARMXOR, typ.UInt32)
 		v1 := b.NewValue0(v.Pos, OpSelect1, typ.UInt32)
@@ -19901,16 +18361,12 @@ func rewriteValueARM_OpMod32_0(v *Value) bool {
 }
 func rewriteValueARM_OpMod32u_0(v *Value) bool {
 	b := v.Block
-	_ = b
 	typ := &b.Func.Config.Types
-	_ = typ
 	// match: (Mod32u x y)
-	// cond:
 	// result: (Select1 <typ.UInt32> (CALLudiv x y))
 	for {
-		_ = v.Args[1]
-		x := v.Args[0]
 		y := v.Args[1]
+		x := v.Args[0]
 		v.reset(OpSelect1)
 		v.Type = typ.UInt32
 		v0 := b.NewValue0(v.Pos, OpARMCALLudiv, types.NewTuple(typ.UInt32, typ.UInt32))
@@ -19922,16 +18378,12 @@ func rewriteValueARM_OpMod32u_0(v *Value) bool {
 }
 func rewriteValueARM_OpMod8_0(v *Value) bool {
 	b := v.Block
-	_ = b
 	typ := &b.Func.Config.Types
-	_ = typ
 	// match: (Mod8 x y)
-	// cond:
 	// result: (Mod32 (SignExt8to32 x) (SignExt8to32 y))
 	for {
-		_ = v.Args[1]
-		x := v.Args[0]
 		y := v.Args[1]
+		x := v.Args[0]
 		v.reset(OpMod32)
 		v0 := b.NewValue0(v.Pos, OpSignExt8to32, typ.Int32)
 		v0.AddArg(x)
@@ -19944,16 +18396,12 @@ func rewriteValueARM_OpMod8_0(v *Value) bool {
 }
 func rewriteValueARM_OpMod8u_0(v *Value) bool {
 	b := v.Block
-	_ = b
 	typ := &b.Func.Config.Types
-	_ = typ
 	// match: (Mod8u x y)
-	// cond:
 	// result: (Mod32u (ZeroExt8to32 x) (ZeroExt8to32 y))
 	for {
-		_ = v.Args[1]
-		x := v.Args[0]
 		y := v.Args[1]
+		x := v.Args[0]
 		v.reset(OpMod32u)
 		v0 := b.NewValue0(v.Pos, OpZeroExt8to32, typ.UInt32)
 		v0.AddArg(x)
@@ -19966,19 +18414,14 @@ func rewriteValueARM_OpMod8u_0(v *Value) bool {
 }
 func rewriteValueARM_OpMove_0(v *Value) bool {
 	b := v.Block
-	_ = b
 	config := b.Func.Config
-	_ = config
 	typ := &b.Func.Config.Types
-	_ = typ
 	// match: (Move [0] _ _ mem)
-	// cond:
 	// result: mem
 	for {
 		if v.AuxInt != 0 {
 			break
 		}
-		_ = v.Args[2]
 		mem := v.Args[2]
 		v.reset(OpCopy)
 		v.Type = mem.Type
@@ -19986,16 +18429,14 @@ func rewriteValueARM_OpMove_0(v *Value) bool {
 		return true
 	}
 	// match: (Move [1] dst src mem)
-	// cond:
 	// result: (MOVBstore dst (MOVBUload src mem) mem)
 	for {
 		if v.AuxInt != 1 {
 			break
 		}
-		_ = v.Args[2]
+		mem := v.Args[2]
 		dst := v.Args[0]
 		src := v.Args[1]
-		mem := v.Args[2]
 		v.reset(OpARMMOVBstore)
 		v.AddArg(dst)
 		v0 := b.NewValue0(v.Pos, OpARMMOVBUload, typ.UInt8)
@@ -20013,10 +18454,9 @@ func rewriteValueARM_OpMove_0(v *Value) bool {
 			break
 		}
 		t := v.Aux
-		_ = v.Args[2]
+		mem := v.Args[2]
 		dst := v.Args[0]
 		src := v.Args[1]
-		mem := v.Args[2]
 		if !(t.(*types.Type).Alignment()%2 == 0) {
 			break
 		}
@@ -20030,16 +18470,14 @@ func rewriteValueARM_OpMove_0(v *Value) bool {
 		return true
 	}
 	// match: (Move [2] dst src mem)
-	// cond:
 	// result: (MOVBstore [1] dst (MOVBUload [1] src mem) (MOVBstore dst (MOVBUload src mem) mem))
 	for {
 		if v.AuxInt != 2 {
 			break
 		}
-		_ = v.Args[2]
+		mem := v.Args[2]
 		dst := v.Args[0]
 		src := v.Args[1]
-		mem := v.Args[2]
 		v.reset(OpARMMOVBstore)
 		v.AuxInt = 1
 		v.AddArg(dst)
@@ -20066,10 +18504,9 @@ func rewriteValueARM_OpMove_0(v *Value) bool {
 			break
 		}
 		t := v.Aux
-		_ = v.Args[2]
+		mem := v.Args[2]
 		dst := v.Args[0]
 		src := v.Args[1]
-		mem := v.Args[2]
 		if !(t.(*types.Type).Alignment()%4 == 0) {
 			break
 		}
@@ -20090,10 +18527,9 @@ func rewriteValueARM_OpMove_0(v *Value) bool {
 			break
 		}
 		t := v.Aux
-		_ = v.Args[2]
+		mem := v.Args[2]
 		dst := v.Args[0]
 		src := v.Args[1]
-		mem := v.Args[2]
 		if !(t.(*types.Type).Alignment()%2 == 0) {
 			break
 		}
@@ -20116,16 +18552,14 @@ func rewriteValueARM_OpMove_0(v *Value) bool {
 		return true
 	}
 	// match: (Move [4] dst src mem)
-	// cond:
 	// result: (MOVBstore [3] dst (MOVBUload [3] src mem) (MOVBstore [2] dst (MOVBUload [2] src mem) (MOVBstore [1] dst (MOVBUload [1] src mem) (MOVBstore dst (MOVBUload src mem) mem))))
 	for {
 		if v.AuxInt != 4 {
 			break
 		}
-		_ = v.Args[2]
+		mem := v.Args[2]
 		dst := v.Args[0]
 		src := v.Args[1]
-		mem := v.Args[2]
 		v.reset(OpARMMOVBstore)
 		v.AuxInt = 3
 		v.AddArg(dst)
@@ -20163,16 +18597,14 @@ func rewriteValueARM_OpMove_0(v *Value) bool {
 		return true
 	}
 	// match: (Move [3] dst src mem)
-	// cond:
 	// result: (MOVBstore [2] dst (MOVBUload [2] src mem) (MOVBstore [1] dst (MOVBUload [1] src mem) (MOVBstore dst (MOVBUload src mem) mem)))
 	for {
 		if v.AuxInt != 3 {
 			break
 		}
-		_ = v.Args[2]
+		mem := v.Args[2]
 		dst := v.Args[0]
 		src := v.Args[1]
-		mem := v.Args[2]
 		v.reset(OpARMMOVBstore)
 		v.AuxInt = 2
 		v.AddArg(dst)
@@ -20206,10 +18638,9 @@ func rewriteValueARM_OpMove_0(v *Value) bool {
 	for {
 		s := v.AuxInt
 		t := v.Aux
-		_ = v.Args[2]
+		mem := v.Args[2]
 		dst := v.Args[0]
 		src := v.Args[1]
-		mem := v.Args[2]
 		if !(s%4 == 0 && s > 4 && s <= 512 && t.(*types.Type).Alignment()%4 == 0 && !config.noDuffDevice) {
 			break
 		}
@@ -20226,10 +18657,9 @@ func rewriteValueARM_OpMove_0(v *Value) bool {
 	for {
 		s := v.AuxInt
 		t := v.Aux
-		_ = v.Args[2]
+		mem := v.Args[2]
 		dst := v.Args[0]
 		src := v.Args[1]
-		mem := v.Args[2]
 		if !((s > 512 || config.noDuffDevice) || t.(*types.Type).Alignment()%4 != 0) {
 			break
 		}
@@ -20248,12 +18678,10 @@ func rewriteValueARM_OpMove_0(v *Value) bool {
 }
 func rewriteValueARM_OpMul16_0(v *Value) bool {
 	// match: (Mul16 x y)
-	// cond:
 	// result: (MUL x y)
 	for {
-		_ = v.Args[1]
-		x := v.Args[0]
 		y := v.Args[1]
+		x := v.Args[0]
 		v.reset(OpARMMUL)
 		v.AddArg(x)
 		v.AddArg(y)
@@ -20262,12 +18690,10 @@ func rewriteValueARM_OpMul16_0(v *Value) bool {
 }
 func rewriteValueARM_OpMul32_0(v *Value) bool {
 	// match: (Mul32 x y)
-	// cond:
 	// result: (MUL x y)
 	for {
-		_ = v.Args[1]
-		x := v.Args[0]
 		y := v.Args[1]
+		x := v.Args[0]
 		v.reset(OpARMMUL)
 		v.AddArg(x)
 		v.AddArg(y)
@@ -20276,12 +18702,10 @@ func rewriteValueARM_OpMul32_0(v *Value) bool {
 }
 func rewriteValueARM_OpMul32F_0(v *Value) bool {
 	// match: (Mul32F x y)
-	// cond:
 	// result: (MULF x y)
 	for {
-		_ = v.Args[1]
-		x := v.Args[0]
 		y := v.Args[1]
+		x := v.Args[0]
 		v.reset(OpARMMULF)
 		v.AddArg(x)
 		v.AddArg(y)
@@ -20290,12 +18714,10 @@ func rewriteValueARM_OpMul32F_0(v *Value) bool {
 }
 func rewriteValueARM_OpMul32uhilo_0(v *Value) bool {
 	// match: (Mul32uhilo x y)
-	// cond:
 	// result: (MULLU x y)
 	for {
-		_ = v.Args[1]
-		x := v.Args[0]
 		y := v.Args[1]
+		x := v.Args[0]
 		v.reset(OpARMMULLU)
 		v.AddArg(x)
 		v.AddArg(y)
@@ -20304,12 +18726,10 @@ func rewriteValueARM_OpMul32uhilo_0(v *Value) bool {
 }
 func rewriteValueARM_OpMul64F_0(v *Value) bool {
 	// match: (Mul64F x y)
-	// cond:
 	// result: (MULD x y)
 	for {
-		_ = v.Args[1]
-		x := v.Args[0]
 		y := v.Args[1]
+		x := v.Args[0]
 		v.reset(OpARMMULD)
 		v.AddArg(x)
 		v.AddArg(y)
@@ -20318,12 +18738,10 @@ func rewriteValueARM_OpMul64F_0(v *Value) bool {
 }
 func rewriteValueARM_OpMul8_0(v *Value) bool {
 	// match: (Mul8 x y)
-	// cond:
 	// result: (MUL x y)
 	for {
-		_ = v.Args[1]
-		x := v.Args[0]
 		y := v.Args[1]
+		x := v.Args[0]
 		v.reset(OpARMMUL)
 		v.AddArg(x)
 		v.AddArg(y)
@@ -20332,7 +18750,6 @@ func rewriteValueARM_OpMul8_0(v *Value) bool {
 }
 func rewriteValueARM_OpNeg16_0(v *Value) bool {
 	// match: (Neg16 x)
-	// cond:
 	// result: (RSBconst [0] x)
 	for {
 		x := v.Args[0]
@@ -20344,7 +18761,6 @@ func rewriteValueARM_OpNeg16_0(v *Value) bool {
 }
 func rewriteValueARM_OpNeg32_0(v *Value) bool {
 	// match: (Neg32 x)
-	// cond:
 	// result: (RSBconst [0] x)
 	for {
 		x := v.Args[0]
@@ -20356,7 +18772,6 @@ func rewriteValueARM_OpNeg32_0(v *Value) bool {
 }
 func rewriteValueARM_OpNeg32F_0(v *Value) bool {
 	// match: (Neg32F x)
-	// cond:
 	// result: (NEGF x)
 	for {
 		x := v.Args[0]
@@ -20367,7 +18782,6 @@ func rewriteValueARM_OpNeg32F_0(v *Value) bool {
 }
 func rewriteValueARM_OpNeg64F_0(v *Value) bool {
 	// match: (Neg64F x)
-	// cond:
 	// result: (NEGD x)
 	for {
 		x := v.Args[0]
@@ -20378,7 +18792,6 @@ func rewriteValueARM_OpNeg64F_0(v *Value) bool {
 }
 func rewriteValueARM_OpNeg8_0(v *Value) bool {
 	// match: (Neg8 x)
-	// cond:
 	// result: (RSBconst [0] x)
 	for {
 		x := v.Args[0]
@@ -20390,16 +18803,12 @@ func rewriteValueARM_OpNeg8_0(v *Value) bool {
 }
 func rewriteValueARM_OpNeq16_0(v *Value) bool {
 	b := v.Block
-	_ = b
 	typ := &b.Func.Config.Types
-	_ = typ
 	// match: (Neq16 x y)
-	// cond:
 	// result: (NotEqual (CMP (ZeroExt16to32 x) (ZeroExt16to32 y)))
 	for {
-		_ = v.Args[1]
-		x := v.Args[0]
 		y := v.Args[1]
+		x := v.Args[0]
 		v.reset(OpARMNotEqual)
 		v0 := b.NewValue0(v.Pos, OpARMCMP, types.TypeFlags)
 		v1 := b.NewValue0(v.Pos, OpZeroExt16to32, typ.UInt32)
@@ -20414,14 +18823,11 @@ func rewriteValueARM_OpNeq16_0(v *Value) bool {
 }
 func rewriteValueARM_OpNeq32_0(v *Value) bool {
 	b := v.Block
-	_ = b
 	// match: (Neq32 x y)
-	// cond:
 	// result: (NotEqual (CMP x y))
 	for {
-		_ = v.Args[1]
-		x := v.Args[0]
 		y := v.Args[1]
+		x := v.Args[0]
 		v.reset(OpARMNotEqual)
 		v0 := b.NewValue0(v.Pos, OpARMCMP, types.TypeFlags)
 		v0.AddArg(x)
@@ -20432,14 +18838,11 @@ func rewriteValueARM_OpNeq32_0(v *Value) bool {
 }
 func rewriteValueARM_OpNeq32F_0(v *Value) bool {
 	b := v.Block
-	_ = b
 	// match: (Neq32F x y)
-	// cond:
 	// result: (NotEqual (CMPF x y))
 	for {
-		_ = v.Args[1]
-		x := v.Args[0]
 		y := v.Args[1]
+		x := v.Args[0]
 		v.reset(OpARMNotEqual)
 		v0 := b.NewValue0(v.Pos, OpARMCMPF, types.TypeFlags)
 		v0.AddArg(x)
@@ -20450,14 +18853,11 @@ func rewriteValueARM_OpNeq32F_0(v *Value) bool {
 }
 func rewriteValueARM_OpNeq64F_0(v *Value) bool {
 	b := v.Block
-	_ = b
 	// match: (Neq64F x y)
-	// cond:
 	// result: (NotEqual (CMPD x y))
 	for {
-		_ = v.Args[1]
-		x := v.Args[0]
 		y := v.Args[1]
+		x := v.Args[0]
 		v.reset(OpARMNotEqual)
 		v0 := b.NewValue0(v.Pos, OpARMCMPD, types.TypeFlags)
 		v0.AddArg(x)
@@ -20468,16 +18868,12 @@ func rewriteValueARM_OpNeq64F_0(v *Value) bool {
 }
 func rewriteValueARM_OpNeq8_0(v *Value) bool {
 	b := v.Block
-	_ = b
 	typ := &b.Func.Config.Types
-	_ = typ
 	// match: (Neq8 x y)
-	// cond:
 	// result: (NotEqual (CMP (ZeroExt8to32 x) (ZeroExt8to32 y)))
 	for {
-		_ = v.Args[1]
-		x := v.Args[0]
 		y := v.Args[1]
+		x := v.Args[0]
 		v.reset(OpARMNotEqual)
 		v0 := b.NewValue0(v.Pos, OpARMCMP, types.TypeFlags)
 		v1 := b.NewValue0(v.Pos, OpZeroExt8to32, typ.UInt32)
@@ -20492,12 +18888,10 @@ func rewriteValueARM_OpNeq8_0(v *Value) bool {
 }
 func rewriteValueARM_OpNeqB_0(v *Value) bool {
 	// match: (NeqB x y)
-	// cond:
 	// result: (XOR x y)
 	for {
-		_ = v.Args[1]
-		x := v.Args[0]
 		y := v.Args[1]
+		x := v.Args[0]
 		v.reset(OpARMXOR)
 		v.AddArg(x)
 		v.AddArg(y)
@@ -20506,14 +18900,11 @@ func rewriteValueARM_OpNeqB_0(v *Value) bool {
 }
 func rewriteValueARM_OpNeqPtr_0(v *Value) bool {
 	b := v.Block
-	_ = b
 	// match: (NeqPtr x y)
-	// cond:
 	// result: (NotEqual (CMP x y))
 	for {
-		_ = v.Args[1]
-		x := v.Args[0]
 		y := v.Args[1]
+		x := v.Args[0]
 		v.reset(OpARMNotEqual)
 		v0 := b.NewValue0(v.Pos, OpARMCMP, types.TypeFlags)
 		v0.AddArg(x)
@@ -20524,12 +18915,10 @@ func rewriteValueARM_OpNeqPtr_0(v *Value) bool {
 }
 func rewriteValueARM_OpNilCheck_0(v *Value) bool {
 	// match: (NilCheck ptr mem)
-	// cond:
 	// result: (LoweredNilCheck ptr mem)
 	for {
-		_ = v.Args[1]
-		ptr := v.Args[0]
 		mem := v.Args[1]
+		ptr := v.Args[0]
 		v.reset(OpARMLoweredNilCheck)
 		v.AddArg(ptr)
 		v.AddArg(mem)
@@ -20538,7 +18927,6 @@ func rewriteValueARM_OpNilCheck_0(v *Value) bool {
 }
 func rewriteValueARM_OpNot_0(v *Value) bool {
 	// match: (Not x)
-	// cond:
 	// result: (XORconst [1] x)
 	for {
 		x := v.Args[0]
@@ -20550,7 +18938,6 @@ func rewriteValueARM_OpNot_0(v *Value) bool {
 }
 func rewriteValueARM_OpOffPtr_0(v *Value) bool {
 	// match: (OffPtr [off] ptr:(SP))
-	// cond:
 	// result: (MOVWaddr [off] ptr)
 	for {
 		off := v.AuxInt
@@ -20564,7 +18951,6 @@ func rewriteValueARM_OpOffPtr_0(v *Value) bool {
 		return true
 	}
 	// match: (OffPtr [off] ptr)
-	// cond:
 	// result: (ADDconst [off] ptr)
 	for {
 		off := v.AuxInt
@@ -20577,12 +18963,10 @@ func rewriteValueARM_OpOffPtr_0(v *Value) bool {
 }
 func rewriteValueARM_OpOr16_0(v *Value) bool {
 	// match: (Or16 x y)
-	// cond:
 	// result: (OR x y)
 	for {
-		_ = v.Args[1]
-		x := v.Args[0]
 		y := v.Args[1]
+		x := v.Args[0]
 		v.reset(OpARMOR)
 		v.AddArg(x)
 		v.AddArg(y)
@@ -20591,12 +18975,10 @@ func rewriteValueARM_OpOr16_0(v *Value) bool {
 }
 func rewriteValueARM_OpOr32_0(v *Value) bool {
 	// match: (Or32 x y)
-	// cond:
 	// result: (OR x y)
 	for {
-		_ = v.Args[1]
-		x := v.Args[0]
 		y := v.Args[1]
+		x := v.Args[0]
 		v.reset(OpARMOR)
 		v.AddArg(x)
 		v.AddArg(y)
@@ -20605,12 +18987,10 @@ func rewriteValueARM_OpOr32_0(v *Value) bool {
 }
 func rewriteValueARM_OpOr8_0(v *Value) bool {
 	// match: (Or8 x y)
-	// cond:
 	// result: (OR x y)
 	for {
-		_ = v.Args[1]
-		x := v.Args[0]
 		y := v.Args[1]
+		x := v.Args[0]
 		v.reset(OpARMOR)
 		v.AddArg(x)
 		v.AddArg(y)
@@ -20619,21 +18999,231 @@ func rewriteValueARM_OpOr8_0(v *Value) bool {
 }
 func rewriteValueARM_OpOrB_0(v *Value) bool {
 	// match: (OrB x y)
-	// cond:
 	// result: (OR x y)
 	for {
-		_ = v.Args[1]
-		x := v.Args[0]
 		y := v.Args[1]
+		x := v.Args[0]
 		v.reset(OpARMOR)
 		v.AddArg(x)
 		v.AddArg(y)
 		return true
 	}
 }
+func rewriteValueARM_OpPanicBounds_0(v *Value) bool {
+	// match: (PanicBounds [kind] x y mem)
+	// cond: boundsABI(kind) == 0
+	// result: (LoweredPanicBoundsA [kind] x y mem)
+	for {
+		kind := v.AuxInt
+		mem := v.Args[2]
+		x := v.Args[0]
+		y := v.Args[1]
+		if !(boundsABI(kind) == 0) {
+			break
+		}
+		v.reset(OpARMLoweredPanicBoundsA)
+		v.AuxInt = kind
+		v.AddArg(x)
+		v.AddArg(y)
+		v.AddArg(mem)
+		return true
+	}
+	// match: (PanicBounds [kind] x y mem)
+	// cond: boundsABI(kind) == 1
+	// result: (LoweredPanicBoundsB [kind] x y mem)
+	for {
+		kind := v.AuxInt
+		mem := v.Args[2]
+		x := v.Args[0]
+		y := v.Args[1]
+		if !(boundsABI(kind) == 1) {
+			break
+		}
+		v.reset(OpARMLoweredPanicBoundsB)
+		v.AuxInt = kind
+		v.AddArg(x)
+		v.AddArg(y)
+		v.AddArg(mem)
+		return true
+	}
+	// match: (PanicBounds [kind] x y mem)
+	// cond: boundsABI(kind) == 2
+	// result: (LoweredPanicBoundsC [kind] x y mem)
+	for {
+		kind := v.AuxInt
+		mem := v.Args[2]
+		x := v.Args[0]
+		y := v.Args[1]
+		if !(boundsABI(kind) == 2) {
+			break
+		}
+		v.reset(OpARMLoweredPanicBoundsC)
+		v.AuxInt = kind
+		v.AddArg(x)
+		v.AddArg(y)
+		v.AddArg(mem)
+		return true
+	}
+	return false
+}
+func rewriteValueARM_OpPanicExtend_0(v *Value) bool {
+	// match: (PanicExtend [kind] hi lo y mem)
+	// cond: boundsABI(kind) == 0
+	// result: (LoweredPanicExtendA [kind] hi lo y mem)
+	for {
+		kind := v.AuxInt
+		mem := v.Args[3]
+		hi := v.Args[0]
+		lo := v.Args[1]
+		y := v.Args[2]
+		if !(boundsABI(kind) == 0) {
+			break
+		}
+		v.reset(OpARMLoweredPanicExtendA)
+		v.AuxInt = kind
+		v.AddArg(hi)
+		v.AddArg(lo)
+		v.AddArg(y)
+		v.AddArg(mem)
+		return true
+	}
+	// match: (PanicExtend [kind] hi lo y mem)
+	// cond: boundsABI(kind) == 1
+	// result: (LoweredPanicExtendB [kind] hi lo y mem)
+	for {
+		kind := v.AuxInt
+		mem := v.Args[3]
+		hi := v.Args[0]
+		lo := v.Args[1]
+		y := v.Args[2]
+		if !(boundsABI(kind) == 1) {
+			break
+		}
+		v.reset(OpARMLoweredPanicExtendB)
+		v.AuxInt = kind
+		v.AddArg(hi)
+		v.AddArg(lo)
+		v.AddArg(y)
+		v.AddArg(mem)
+		return true
+	}
+	// match: (PanicExtend [kind] hi lo y mem)
+	// cond: boundsABI(kind) == 2
+	// result: (LoweredPanicExtendC [kind] hi lo y mem)
+	for {
+		kind := v.AuxInt
+		mem := v.Args[3]
+		hi := v.Args[0]
+		lo := v.Args[1]
+		y := v.Args[2]
+		if !(boundsABI(kind) == 2) {
+			break
+		}
+		v.reset(OpARMLoweredPanicExtendC)
+		v.AuxInt = kind
+		v.AddArg(hi)
+		v.AddArg(lo)
+		v.AddArg(y)
+		v.AddArg(mem)
+		return true
+	}
+	return false
+}
+func rewriteValueARM_OpRotateLeft16_0(v *Value) bool {
+	b := v.Block
+	typ := &b.Func.Config.Types
+	// match: (RotateLeft16 <t> x (MOVWconst [c]))
+	// result: (Or16 (Lsh16x32 <t> x (MOVWconst [c&15])) (Rsh16Ux32 <t> x (MOVWconst [-c&15])))
+	for {
+		t := v.Type
+		_ = v.Args[1]
+		x := v.Args[0]
+		v_1 := v.Args[1]
+		if v_1.Op != OpARMMOVWconst {
+			break
+		}
+		c := v_1.AuxInt
+		v.reset(OpOr16)
+		v0 := b.NewValue0(v.Pos, OpLsh16x32, t)
+		v0.AddArg(x)
+		v1 := b.NewValue0(v.Pos, OpARMMOVWconst, typ.UInt32)
+		v1.AuxInt = c & 15
+		v0.AddArg(v1)
+		v.AddArg(v0)
+		v2 := b.NewValue0(v.Pos, OpRsh16Ux32, t)
+		v2.AddArg(x)
+		v3 := b.NewValue0(v.Pos, OpARMMOVWconst, typ.UInt32)
+		v3.AuxInt = -c & 15
+		v2.AddArg(v3)
+		v.AddArg(v2)
+		return true
+	}
+	return false
+}
+func rewriteValueARM_OpRotateLeft32_0(v *Value) bool {
+	b := v.Block
+	// match: (RotateLeft32 x (MOVWconst [c]))
+	// result: (SRRconst [-c&31] x)
+	for {
+		_ = v.Args[1]
+		x := v.Args[0]
+		v_1 := v.Args[1]
+		if v_1.Op != OpARMMOVWconst {
+			break
+		}
+		c := v_1.AuxInt
+		v.reset(OpARMSRRconst)
+		v.AuxInt = -c & 31
+		v.AddArg(x)
+		return true
+	}
+	// match: (RotateLeft32 x y)
+	// result: (SRR x (RSBconst [0] <y.Type> y))
+	for {
+		y := v.Args[1]
+		x := v.Args[0]
+		v.reset(OpARMSRR)
+		v.AddArg(x)
+		v0 := b.NewValue0(v.Pos, OpARMRSBconst, y.Type)
+		v0.AuxInt = 0
+		v0.AddArg(y)
+		v.AddArg(v0)
+		return true
+	}
+}
+func rewriteValueARM_OpRotateLeft8_0(v *Value) bool {
+	b := v.Block
+	typ := &b.Func.Config.Types
+	// match: (RotateLeft8 <t> x (MOVWconst [c]))
+	// result: (Or8 (Lsh8x32 <t> x (MOVWconst [c&7])) (Rsh8Ux32 <t> x (MOVWconst [-c&7])))
+	for {
+		t := v.Type
+		_ = v.Args[1]
+		x := v.Args[0]
+		v_1 := v.Args[1]
+		if v_1.Op != OpARMMOVWconst {
+			break
+		}
+		c := v_1.AuxInt
+		v.reset(OpOr8)
+		v0 := b.NewValue0(v.Pos, OpLsh8x32, t)
+		v0.AddArg(x)
+		v1 := b.NewValue0(v.Pos, OpARMMOVWconst, typ.UInt32)
+		v1.AuxInt = c & 7
+		v0.AddArg(v1)
+		v.AddArg(v0)
+		v2 := b.NewValue0(v.Pos, OpRsh8Ux32, t)
+		v2.AddArg(x)
+		v3 := b.NewValue0(v.Pos, OpARMMOVWconst, typ.UInt32)
+		v3.AuxInt = -c & 7
+		v2.AddArg(v3)
+		v.AddArg(v2)
+		return true
+	}
+	return false
+}
 func rewriteValueARM_OpRound32F_0(v *Value) bool {
 	// match: (Round32F x)
-	// cond:
 	// result: x
 	for {
 		x := v.Args[0]
@@ -20645,7 +19235,6 @@ func rewriteValueARM_OpRound32F_0(v *Value) bool {
 }
 func rewriteValueARM_OpRound64F_0(v *Value) bool {
 	// match: (Round64F x)
-	// cond:
 	// result: x
 	for {
 		x := v.Args[0]
@@ -20657,16 +19246,12 @@ func rewriteValueARM_OpRound64F_0(v *Value) bool {
 }
 func rewriteValueARM_OpRsh16Ux16_0(v *Value) bool {
 	b := v.Block
-	_ = b
 	typ := &b.Func.Config.Types
-	_ = typ
 	// match: (Rsh16Ux16 x y)
-	// cond:
 	// result: (CMOVWHSconst (SRL <x.Type> (ZeroExt16to32 x) (ZeroExt16to32 y)) (CMPconst [256] (ZeroExt16to32 y)) [0])
 	for {
-		_ = v.Args[1]
-		x := v.Args[0]
 		y := v.Args[1]
+		x := v.Args[0]
 		v.reset(OpARMCMOVWHSconst)
 		v.AuxInt = 0
 		v0 := b.NewValue0(v.Pos, OpARMSRL, x.Type)
@@ -20688,16 +19273,12 @@ func rewriteValueARM_OpRsh16Ux16_0(v *Value) bool {
 }
 func rewriteValueARM_OpRsh16Ux32_0(v *Value) bool {
 	b := v.Block
-	_ = b
 	typ := &b.Func.Config.Types
-	_ = typ
 	// match: (Rsh16Ux32 x y)
-	// cond:
 	// result: (CMOVWHSconst (SRL <x.Type> (ZeroExt16to32 x) y) (CMPconst [256] y) [0])
 	for {
-		_ = v.Args[1]
-		x := v.Args[0]
 		y := v.Args[1]
+		x := v.Args[0]
 		v.reset(OpARMCMOVWHSconst)
 		v.AuxInt = 0
 		v0 := b.NewValue0(v.Pos, OpARMSRL, x.Type)
@@ -20715,9 +19296,7 @@ func rewriteValueARM_OpRsh16Ux32_0(v *Value) bool {
 }
 func rewriteValueARM_OpRsh16Ux64_0(v *Value) bool {
 	b := v.Block
-	_ = b
 	typ := &b.Func.Config.Types
-	_ = typ
 	// match: (Rsh16Ux64 x (Const64 [c]))
 	// cond: uint64(c) < 16
 	// result: (SRLconst (SLLconst <typ.UInt32> x [16]) [c+16])
@@ -20761,16 +19340,12 @@ func rewriteValueARM_OpRsh16Ux64_0(v *Value) bool {
 }
 func rewriteValueARM_OpRsh16Ux8_0(v *Value) bool {
 	b := v.Block
-	_ = b
 	typ := &b.Func.Config.Types
-	_ = typ
 	// match: (Rsh16Ux8 x y)
-	// cond:
 	// result: (SRL (ZeroExt16to32 x) (ZeroExt8to32 y))
 	for {
-		_ = v.Args[1]
-		x := v.Args[0]
 		y := v.Args[1]
+		x := v.Args[0]
 		v.reset(OpARMSRL)
 		v0 := b.NewValue0(v.Pos, OpZeroExt16to32, typ.UInt32)
 		v0.AddArg(x)
@@ -20783,16 +19358,12 @@ func rewriteValueARM_OpRsh16Ux8_0(v *Value) bool {
 }
 func rewriteValueARM_OpRsh16x16_0(v *Value) bool {
 	b := v.Block
-	_ = b
 	typ := &b.Func.Config.Types
-	_ = typ
 	// match: (Rsh16x16 x y)
-	// cond:
 	// result: (SRAcond (SignExt16to32 x) (ZeroExt16to32 y) (CMPconst [256] (ZeroExt16to32 y)))
 	for {
-		_ = v.Args[1]
-		x := v.Args[0]
 		y := v.Args[1]
+		x := v.Args[0]
 		v.reset(OpARMSRAcond)
 		v0 := b.NewValue0(v.Pos, OpSignExt16to32, typ.Int32)
 		v0.AddArg(x)
@@ -20811,16 +19382,12 @@ func rewriteValueARM_OpRsh16x16_0(v *Value) bool {
 }
 func rewriteValueARM_OpRsh16x32_0(v *Value) bool {
 	b := v.Block
-	_ = b
 	typ := &b.Func.Config.Types
-	_ = typ
 	// match: (Rsh16x32 x y)
-	// cond:
 	// result: (SRAcond (SignExt16to32 x) y (CMPconst [256] y))
 	for {
-		_ = v.Args[1]
-		x := v.Args[0]
 		y := v.Args[1]
+		x := v.Args[0]
 		v.reset(OpARMSRAcond)
 		v0 := b.NewValue0(v.Pos, OpSignExt16to32, typ.Int32)
 		v0.AddArg(x)
@@ -20835,9 +19402,7 @@ func rewriteValueARM_OpRsh16x32_0(v *Value) bool {
 }
 func rewriteValueARM_OpRsh16x64_0(v *Value) bool {
 	b := v.Block
-	_ = b
 	typ := &b.Func.Config.Types
-	_ = typ
 	// match: (Rsh16x64 x (Const64 [c]))
 	// cond: uint64(c) < 16
 	// result: (SRAconst (SLLconst <typ.UInt32> x [16]) [c+16])
@@ -20886,16 +19451,12 @@ func rewriteValueARM_OpRsh16x64_0(v *Value) bool {
 }
 func rewriteValueARM_OpRsh16x8_0(v *Value) bool {
 	b := v.Block
-	_ = b
 	typ := &b.Func.Config.Types
-	_ = typ
 	// match: (Rsh16x8 x y)
-	// cond:
 	// result: (SRA (SignExt16to32 x) (ZeroExt8to32 y))
 	for {
-		_ = v.Args[1]
-		x := v.Args[0]
 		y := v.Args[1]
+		x := v.Args[0]
 		v.reset(OpARMSRA)
 		v0 := b.NewValue0(v.Pos, OpSignExt16to32, typ.Int32)
 		v0.AddArg(x)
@@ -20908,16 +19469,12 @@ func rewriteValueARM_OpRsh16x8_0(v *Value) bool {
 }
 func rewriteValueARM_OpRsh32Ux16_0(v *Value) bool {
 	b := v.Block
-	_ = b
 	typ := &b.Func.Config.Types
-	_ = typ
 	// match: (Rsh32Ux16 x y)
-	// cond:
 	// result: (CMOVWHSconst (SRL <x.Type> x (ZeroExt16to32 y)) (CMPconst [256] (ZeroExt16to32 y)) [0])
 	for {
-		_ = v.Args[1]
-		x := v.Args[0]
 		y := v.Args[1]
+		x := v.Args[0]
 		v.reset(OpARMCMOVWHSconst)
 		v.AuxInt = 0
 		v0 := b.NewValue0(v.Pos, OpARMSRL, x.Type)
@@ -20937,14 +19494,11 @@ func rewriteValueARM_OpRsh32Ux16_0(v *Value) bool {
 }
 func rewriteValueARM_OpRsh32Ux32_0(v *Value) bool {
 	b := v.Block
-	_ = b
 	// match: (Rsh32Ux32 x y)
-	// cond:
 	// result: (CMOVWHSconst (SRL <x.Type> x y) (CMPconst [256] y) [0])
 	for {
-		_ = v.Args[1]
-		x := v.Args[0]
 		y := v.Args[1]
+		x := v.Args[0]
 		v.reset(OpARMCMOVWHSconst)
 		v.AuxInt = 0
 		v0 := b.NewValue0(v.Pos, OpARMSRL, x.Type)
@@ -20999,16 +19553,12 @@ func rewriteValueARM_OpRsh32Ux64_0(v *Value) bool {
 }
 func rewriteValueARM_OpRsh32Ux8_0(v *Value) bool {
 	b := v.Block
-	_ = b
 	typ := &b.Func.Config.Types
-	_ = typ
 	// match: (Rsh32Ux8 x y)
-	// cond:
 	// result: (SRL x (ZeroExt8to32 y))
 	for {
-		_ = v.Args[1]
-		x := v.Args[0]
 		y := v.Args[1]
+		x := v.Args[0]
 		v.reset(OpARMSRL)
 		v.AddArg(x)
 		v0 := b.NewValue0(v.Pos, OpZeroExt8to32, typ.UInt32)
@@ -21019,16 +19569,12 @@ func rewriteValueARM_OpRsh32Ux8_0(v *Value) bool {
 }
 func rewriteValueARM_OpRsh32x16_0(v *Value) bool {
 	b := v.Block
-	_ = b
 	typ := &b.Func.Config.Types
-	_ = typ
 	// match: (Rsh32x16 x y)
-	// cond:
 	// result: (SRAcond x (ZeroExt16to32 y) (CMPconst [256] (ZeroExt16to32 y)))
 	for {
-		_ = v.Args[1]
-		x := v.Args[0]
 		y := v.Args[1]
+		x := v.Args[0]
 		v.reset(OpARMSRAcond)
 		v.AddArg(x)
 		v0 := b.NewValue0(v.Pos, OpZeroExt16to32, typ.UInt32)
@@ -21045,14 +19591,11 @@ func rewriteValueARM_OpRsh32x16_0(v *Value) bool {
 }
 func rewriteValueARM_OpRsh32x32_0(v *Value) bool {
 	b := v.Block
-	_ = b
 	// match: (Rsh32x32 x y)
-	// cond:
 	// result: (SRAcond x y (CMPconst [256] y))
 	for {
-		_ = v.Args[1]
-		x := v.Args[0]
 		y := v.Args[1]
+		x := v.Args[0]
 		v.reset(OpARMSRAcond)
 		v.AddArg(x)
 		v.AddArg(y)
@@ -21106,16 +19649,12 @@ func rewriteValueARM_OpRsh32x64_0(v *Value) bool {
 }
 func rewriteValueARM_OpRsh32x8_0(v *Value) bool {
 	b := v.Block
-	_ = b
 	typ := &b.Func.Config.Types
-	_ = typ
 	// match: (Rsh32x8 x y)
-	// cond:
 	// result: (SRA x (ZeroExt8to32 y))
 	for {
-		_ = v.Args[1]
-		x := v.Args[0]
 		y := v.Args[1]
+		x := v.Args[0]
 		v.reset(OpARMSRA)
 		v.AddArg(x)
 		v0 := b.NewValue0(v.Pos, OpZeroExt8to32, typ.UInt32)
@@ -21126,16 +19665,12 @@ func rewriteValueARM_OpRsh32x8_0(v *Value) bool {
 }
 func rewriteValueARM_OpRsh8Ux16_0(v *Value) bool {
 	b := v.Block
-	_ = b
 	typ := &b.Func.Config.Types
-	_ = typ
 	// match: (Rsh8Ux16 x y)
-	// cond:
 	// result: (CMOVWHSconst (SRL <x.Type> (ZeroExt8to32 x) (ZeroExt16to32 y)) (CMPconst [256] (ZeroExt16to32 y)) [0])
 	for {
-		_ = v.Args[1]
-		x := v.Args[0]
 		y := v.Args[1]
+		x := v.Args[0]
 		v.reset(OpARMCMOVWHSconst)
 		v.AuxInt = 0
 		v0 := b.NewValue0(v.Pos, OpARMSRL, x.Type)
@@ -21157,16 +19692,12 @@ func rewriteValueARM_OpRsh8Ux16_0(v *Value) bool {
 }
 func rewriteValueARM_OpRsh8Ux32_0(v *Value) bool {
 	b := v.Block
-	_ = b
 	typ := &b.Func.Config.Types
-	_ = typ
 	// match: (Rsh8Ux32 x y)
-	// cond:
 	// result: (CMOVWHSconst (SRL <x.Type> (ZeroExt8to32 x) y) (CMPconst [256] y) [0])
 	for {
-		_ = v.Args[1]
-		x := v.Args[0]
 		y := v.Args[1]
+		x := v.Args[0]
 		v.reset(OpARMCMOVWHSconst)
 		v.AuxInt = 0
 		v0 := b.NewValue0(v.Pos, OpARMSRL, x.Type)
@@ -21184,9 +19715,7 @@ func rewriteValueARM_OpRsh8Ux32_0(v *Value) bool {
 }
 func rewriteValueARM_OpRsh8Ux64_0(v *Value) bool {
 	b := v.Block
-	_ = b
 	typ := &b.Func.Config.Types
-	_ = typ
 	// match: (Rsh8Ux64 x (Const64 [c]))
 	// cond: uint64(c) < 8
 	// result: (SRLconst (SLLconst <typ.UInt32> x [24]) [c+24])
@@ -21230,16 +19759,12 @@ func rewriteValueARM_OpRsh8Ux64_0(v *Value) bool {
 }
 func rewriteValueARM_OpRsh8Ux8_0(v *Value) bool {
 	b := v.Block
-	_ = b
 	typ := &b.Func.Config.Types
-	_ = typ
 	// match: (Rsh8Ux8 x y)
-	// cond:
 	// result: (SRL (ZeroExt8to32 x) (ZeroExt8to32 y))
 	for {
-		_ = v.Args[1]
-		x := v.Args[0]
 		y := v.Args[1]
+		x := v.Args[0]
 		v.reset(OpARMSRL)
 		v0 := b.NewValue0(v.Pos, OpZeroExt8to32, typ.UInt32)
 		v0.AddArg(x)
@@ -21252,16 +19777,12 @@ func rewriteValueARM_OpRsh8Ux8_0(v *Value) bool {
 }
 func rewriteValueARM_OpRsh8x16_0(v *Value) bool {
 	b := v.Block
-	_ = b
 	typ := &b.Func.Config.Types
-	_ = typ
 	// match: (Rsh8x16 x y)
-	// cond:
 	// result: (SRAcond (SignExt8to32 x) (ZeroExt16to32 y) (CMPconst [256] (ZeroExt16to32 y)))
 	for {
-		_ = v.Args[1]
-		x := v.Args[0]
 		y := v.Args[1]
+		x := v.Args[0]
 		v.reset(OpARMSRAcond)
 		v0 := b.NewValue0(v.Pos, OpSignExt8to32, typ.Int32)
 		v0.AddArg(x)
@@ -21280,16 +19801,12 @@ func rewriteValueARM_OpRsh8x16_0(v *Value) bool {
 }
 func rewriteValueARM_OpRsh8x32_0(v *Value) bool {
 	b := v.Block
-	_ = b
 	typ := &b.Func.Config.Types
-	_ = typ
 	// match: (Rsh8x32 x y)
-	// cond:
 	// result: (SRAcond (SignExt8to32 x) y (CMPconst [256] y))
 	for {
-		_ = v.Args[1]
-		x := v.Args[0]
 		y := v.Args[1]
+		x := v.Args[0]
 		v.reset(OpARMSRAcond)
 		v0 := b.NewValue0(v.Pos, OpSignExt8to32, typ.Int32)
 		v0.AddArg(x)
@@ -21304,9 +19821,7 @@ func rewriteValueARM_OpRsh8x32_0(v *Value) bool {
 }
 func rewriteValueARM_OpRsh8x64_0(v *Value) bool {
 	b := v.Block
-	_ = b
 	typ := &b.Func.Config.Types
-	_ = typ
 	// match: (Rsh8x64 x (Const64 [c]))
 	// cond: uint64(c) < 8
 	// result: (SRAconst (SLLconst <typ.UInt32> x [24]) [c+24])
@@ -21355,16 +19870,12 @@ func rewriteValueARM_OpRsh8x64_0(v *Value) bool {
 }
 func rewriteValueARM_OpRsh8x8_0(v *Value) bool {
 	b := v.Block
-	_ = b
 	typ := &b.Func.Config.Types
-	_ = typ
 	// match: (Rsh8x8 x y)
-	// cond:
 	// result: (SRA (SignExt8to32 x) (ZeroExt8to32 y))
 	for {
-		_ = v.Args[1]
-		x := v.Args[0]
 		y := v.Args[1]
+		x := v.Args[0]
 		v.reset(OpARMSRA)
 		v0 := b.NewValue0(v.Pos, OpSignExt8to32, typ.Int32)
 		v0.AddArg(x)
@@ -21377,7 +19888,6 @@ func rewriteValueARM_OpRsh8x8_0(v *Value) bool {
 }
 func rewriteValueARM_OpSelect0_0(v *Value) bool {
 	// match: (Select0 (CALLudiv x (MOVWconst [1])))
-	// cond:
 	// result: x
 	for {
 		v_0 := v.Args[0]
@@ -21387,10 +19897,7 @@ func rewriteValueARM_OpSelect0_0(v *Value) bool {
 		_ = v_0.Args[1]
 		x := v_0.Args[0]
 		v_0_1 := v_0.Args[1]
-		if v_0_1.Op != OpARMMOVWconst {
-			break
-		}
-		if v_0_1.AuxInt != 1 {
+		if v_0_1.Op != OpARMMOVWconst || v_0_1.AuxInt != 1 {
 			break
 		}
 		v.reset(OpCopy)
@@ -21422,7 +19929,6 @@ func rewriteValueARM_OpSelect0_0(v *Value) bool {
 		return true
 	}
 	// match: (Select0 (CALLudiv (MOVWconst [c]) (MOVWconst [d])))
-	// cond:
 	// result: (MOVWconst [int64(int32(uint32(c)/uint32(d)))])
 	for {
 		v_0 := v.Args[0]
@@ -21448,7 +19954,6 @@ func rewriteValueARM_OpSelect0_0(v *Value) bool {
 }
 func rewriteValueARM_OpSelect1_0(v *Value) bool {
 	// match: (Select1 (CALLudiv _ (MOVWconst [1])))
-	// cond:
 	// result: (MOVWconst [0])
 	for {
 		v_0 := v.Args[0]
@@ -21457,10 +19962,7 @@ func rewriteValueARM_OpSelect1_0(v *Value) bool {
 		}
 		_ = v_0.Args[1]
 		v_0_1 := v_0.Args[1]
-		if v_0_1.Op != OpARMMOVWconst {
-			break
-		}
-		if v_0_1.AuxInt != 1 {
+		if v_0_1.Op != OpARMMOVWconst || v_0_1.AuxInt != 1 {
 			break
 		}
 		v.reset(OpARMMOVWconst)
@@ -21491,7 +19993,6 @@ func rewriteValueARM_OpSelect1_0(v *Value) bool {
 		return true
 	}
 	// match: (Select1 (CALLudiv (MOVWconst [c]) (MOVWconst [d])))
-	// cond:
 	// result: (MOVWconst [int64(int32(uint32(c)%uint32(d)))])
 	for {
 		v_0 := v.Args[0]
@@ -21517,7 +20018,6 @@ func rewriteValueARM_OpSelect1_0(v *Value) bool {
 }
 func rewriteValueARM_OpSignExt16to32_0(v *Value) bool {
 	// match: (SignExt16to32 x)
-	// cond:
 	// result: (MOVHreg x)
 	for {
 		x := v.Args[0]
@@ -21528,7 +20028,6 @@ func rewriteValueARM_OpSignExt16to32_0(v *Value) bool {
 }
 func rewriteValueARM_OpSignExt8to16_0(v *Value) bool {
 	// match: (SignExt8to16 x)
-	// cond:
 	// result: (MOVBreg x)
 	for {
 		x := v.Args[0]
@@ -21539,7 +20038,6 @@ func rewriteValueARM_OpSignExt8to16_0(v *Value) bool {
 }
 func rewriteValueARM_OpSignExt8to32_0(v *Value) bool {
 	// match: (SignExt8to32 x)
-	// cond:
 	// result: (MOVBreg x)
 	for {
 		x := v.Args[0]
@@ -21550,7 +20048,6 @@ func rewriteValueARM_OpSignExt8to32_0(v *Value) bool {
 }
 func rewriteValueARM_OpSignmask_0(v *Value) bool {
 	// match: (Signmask x)
-	// cond:
 	// result: (SRAconst x [31])
 	for {
 		x := v.Args[0]
@@ -21562,9 +20059,7 @@ func rewriteValueARM_OpSignmask_0(v *Value) bool {
 }
 func rewriteValueARM_OpSlicemask_0(v *Value) bool {
 	b := v.Block
-	_ = b
 	// match: (Slicemask <t> x)
-	// cond:
 	// result: (SRAconst (RSBconst <t> [0] x) [31])
 	for {
 		t := v.Type
@@ -21580,7 +20075,6 @@ func rewriteValueARM_OpSlicemask_0(v *Value) bool {
 }
 func rewriteValueARM_OpSqrt_0(v *Value) bool {
 	// match: (Sqrt x)
-	// cond:
 	// result: (SQRTD x)
 	for {
 		x := v.Args[0]
@@ -21591,7 +20085,6 @@ func rewriteValueARM_OpSqrt_0(v *Value) bool {
 }
 func rewriteValueARM_OpStaticCall_0(v *Value) bool {
 	// match: (StaticCall [argwid] {target} mem)
-	// cond:
 	// result: (CALLstatic [argwid] {target} mem)
 	for {
 		argwid := v.AuxInt
@@ -21610,10 +20103,9 @@ func rewriteValueARM_OpStore_0(v *Value) bool {
 	// result: (MOVBstore ptr val mem)
 	for {
 		t := v.Aux
-		_ = v.Args[2]
+		mem := v.Args[2]
 		ptr := v.Args[0]
 		val := v.Args[1]
-		mem := v.Args[2]
 		if !(t.(*types.Type).Size() == 1) {
 			break
 		}
@@ -21628,10 +20120,9 @@ func rewriteValueARM_OpStore_0(v *Value) bool {
 	// result: (MOVHstore ptr val mem)
 	for {
 		t := v.Aux
-		_ = v.Args[2]
+		mem := v.Args[2]
 		ptr := v.Args[0]
 		val := v.Args[1]
-		mem := v.Args[2]
 		if !(t.(*types.Type).Size() == 2) {
 			break
 		}
@@ -21646,10 +20137,9 @@ func rewriteValueARM_OpStore_0(v *Value) bool {
 	// result: (MOVWstore ptr val mem)
 	for {
 		t := v.Aux
-		_ = v.Args[2]
+		mem := v.Args[2]
 		ptr := v.Args[0]
 		val := v.Args[1]
-		mem := v.Args[2]
 		if !(t.(*types.Type).Size() == 4 && !is32BitFloat(val.Type)) {
 			break
 		}
@@ -21664,10 +20154,9 @@ func rewriteValueARM_OpStore_0(v *Value) bool {
 	// result: (MOVFstore ptr val mem)
 	for {
 		t := v.Aux
-		_ = v.Args[2]
+		mem := v.Args[2]
 		ptr := v.Args[0]
 		val := v.Args[1]
-		mem := v.Args[2]
 		if !(t.(*types.Type).Size() == 4 && is32BitFloat(val.Type)) {
 			break
 		}
@@ -21682,10 +20171,9 @@ func rewriteValueARM_OpStore_0(v *Value) bool {
 	// result: (MOVDstore ptr val mem)
 	for {
 		t := v.Aux
-		_ = v.Args[2]
+		mem := v.Args[2]
 		ptr := v.Args[0]
 		val := v.Args[1]
-		mem := v.Args[2]
 		if !(t.(*types.Type).Size() == 8 && is64BitFloat(val.Type)) {
 			break
 		}
@@ -21699,12 +20187,10 @@ func rewriteValueARM_OpStore_0(v *Value) bool {
 }
 func rewriteValueARM_OpSub16_0(v *Value) bool {
 	// match: (Sub16 x y)
-	// cond:
 	// result: (SUB x y)
 	for {
-		_ = v.Args[1]
-		x := v.Args[0]
 		y := v.Args[1]
+		x := v.Args[0]
 		v.reset(OpARMSUB)
 		v.AddArg(x)
 		v.AddArg(y)
@@ -21713,12 +20199,10 @@ func rewriteValueARM_OpSub16_0(v *Value) bool {
 }
 func rewriteValueARM_OpSub32_0(v *Value) bool {
 	// match: (Sub32 x y)
-	// cond:
 	// result: (SUB x y)
 	for {
-		_ = v.Args[1]
-		x := v.Args[0]
 		y := v.Args[1]
+		x := v.Args[0]
 		v.reset(OpARMSUB)
 		v.AddArg(x)
 		v.AddArg(y)
@@ -21727,12 +20211,10 @@ func rewriteValueARM_OpSub32_0(v *Value) bool {
 }
 func rewriteValueARM_OpSub32F_0(v *Value) bool {
 	// match: (Sub32F x y)
-	// cond:
 	// result: (SUBF x y)
 	for {
-		_ = v.Args[1]
-		x := v.Args[0]
 		y := v.Args[1]
+		x := v.Args[0]
 		v.reset(OpARMSUBF)
 		v.AddArg(x)
 		v.AddArg(y)
@@ -21741,12 +20223,10 @@ func rewriteValueARM_OpSub32F_0(v *Value) bool {
 }
 func rewriteValueARM_OpSub32carry_0(v *Value) bool {
 	// match: (Sub32carry x y)
-	// cond:
 	// result: (SUBS x y)
 	for {
-		_ = v.Args[1]
-		x := v.Args[0]
 		y := v.Args[1]
+		x := v.Args[0]
 		v.reset(OpARMSUBS)
 		v.AddArg(x)
 		v.AddArg(y)
@@ -21755,13 +20235,11 @@ func rewriteValueARM_OpSub32carry_0(v *Value) bool {
 }
 func rewriteValueARM_OpSub32withcarry_0(v *Value) bool {
 	// match: (Sub32withcarry x y c)
-	// cond:
 	// result: (SBC x y c)
 	for {
-		_ = v.Args[2]
+		c := v.Args[2]
 		x := v.Args[0]
 		y := v.Args[1]
-		c := v.Args[2]
 		v.reset(OpARMSBC)
 		v.AddArg(x)
 		v.AddArg(y)
@@ -21771,12 +20249,10 @@ func rewriteValueARM_OpSub32withcarry_0(v *Value) bool {
 }
 func rewriteValueARM_OpSub64F_0(v *Value) bool {
 	// match: (Sub64F x y)
-	// cond:
 	// result: (SUBD x y)
 	for {
-		_ = v.Args[1]
-		x := v.Args[0]
 		y := v.Args[1]
+		x := v.Args[0]
 		v.reset(OpARMSUBD)
 		v.AddArg(x)
 		v.AddArg(y)
@@ -21785,12 +20261,10 @@ func rewriteValueARM_OpSub64F_0(v *Value) bool {
 }
 func rewriteValueARM_OpSub8_0(v *Value) bool {
 	// match: (Sub8 x y)
-	// cond:
 	// result: (SUB x y)
 	for {
-		_ = v.Args[1]
-		x := v.Args[0]
 		y := v.Args[1]
+		x := v.Args[0]
 		v.reset(OpARMSUB)
 		v.AddArg(x)
 		v.AddArg(y)
@@ -21799,12 +20273,10 @@ func rewriteValueARM_OpSub8_0(v *Value) bool {
 }
 func rewriteValueARM_OpSubPtr_0(v *Value) bool {
 	// match: (SubPtr x y)
-	// cond:
 	// result: (SUB x y)
 	for {
-		_ = v.Args[1]
-		x := v.Args[0]
 		y := v.Args[1]
+		x := v.Args[0]
 		v.reset(OpARMSUB)
 		v.AddArg(x)
 		v.AddArg(y)
@@ -21813,7 +20285,6 @@ func rewriteValueARM_OpSubPtr_0(v *Value) bool {
 }
 func rewriteValueARM_OpTrunc16to8_0(v *Value) bool {
 	// match: (Trunc16to8 x)
-	// cond:
 	// result: x
 	for {
 		x := v.Args[0]
@@ -21825,7 +20296,6 @@ func rewriteValueARM_OpTrunc16to8_0(v *Value) bool {
 }
 func rewriteValueARM_OpTrunc32to16_0(v *Value) bool {
 	// match: (Trunc32to16 x)
-	// cond:
 	// result: x
 	for {
 		x := v.Args[0]
@@ -21837,7 +20307,6 @@ func rewriteValueARM_OpTrunc32to16_0(v *Value) bool {
 }
 func rewriteValueARM_OpTrunc32to8_0(v *Value) bool {
 	// match: (Trunc32to8 x)
-	// cond:
 	// result: x
 	for {
 		x := v.Args[0]
@@ -21849,14 +20318,12 @@ func rewriteValueARM_OpTrunc32to8_0(v *Value) bool {
 }
 func rewriteValueARM_OpWB_0(v *Value) bool {
 	// match: (WB {fn} destptr srcptr mem)
-	// cond:
 	// result: (LoweredWB {fn} destptr srcptr mem)
 	for {
 		fn := v.Aux
-		_ = v.Args[2]
+		mem := v.Args[2]
 		destptr := v.Args[0]
 		srcptr := v.Args[1]
-		mem := v.Args[2]
 		v.reset(OpARMLoweredWB)
 		v.Aux = fn
 		v.AddArg(destptr)
@@ -21867,12 +20334,10 @@ func rewriteValueARM_OpWB_0(v *Value) bool {
 }
 func rewriteValueARM_OpXor16_0(v *Value) bool {
 	// match: (Xor16 x y)
-	// cond:
 	// result: (XOR x y)
 	for {
-		_ = v.Args[1]
-		x := v.Args[0]
 		y := v.Args[1]
+		x := v.Args[0]
 		v.reset(OpARMXOR)
 		v.AddArg(x)
 		v.AddArg(y)
@@ -21881,12 +20346,10 @@ func rewriteValueARM_OpXor16_0(v *Value) bool {
 }
 func rewriteValueARM_OpXor32_0(v *Value) bool {
 	// match: (Xor32 x y)
-	// cond:
 	// result: (XOR x y)
 	for {
-		_ = v.Args[1]
-		x := v.Args[0]
 		y := v.Args[1]
+		x := v.Args[0]
 		v.reset(OpARMXOR)
 		v.AddArg(x)
 		v.AddArg(y)
@@ -21895,12 +20358,10 @@ func rewriteValueARM_OpXor32_0(v *Value) bool {
 }
 func rewriteValueARM_OpXor8_0(v *Value) bool {
 	// match: (Xor8 x y)
-	// cond:
 	// result: (XOR x y)
 	for {
-		_ = v.Args[1]
-		x := v.Args[0]
 		y := v.Args[1]
+		x := v.Args[0]
 		v.reset(OpARMXOR)
 		v.AddArg(x)
 		v.AddArg(y)
@@ -21909,19 +20370,14 @@ func rewriteValueARM_OpXor8_0(v *Value) bool {
 }
 func rewriteValueARM_OpZero_0(v *Value) bool {
 	b := v.Block
-	_ = b
 	config := b.Func.Config
-	_ = config
 	typ := &b.Func.Config.Types
-	_ = typ
 	// match: (Zero [0] _ mem)
-	// cond:
 	// result: mem
 	for {
 		if v.AuxInt != 0 {
 			break
 		}
-		_ = v.Args[1]
 		mem := v.Args[1]
 		v.reset(OpCopy)
 		v.Type = mem.Type
@@ -21929,15 +20385,13 @@ func rewriteValueARM_OpZero_0(v *Value) bool {
 		return true
 	}
 	// match: (Zero [1] ptr mem)
-	// cond:
 	// result: (MOVBstore ptr (MOVWconst [0]) mem)
 	for {
 		if v.AuxInt != 1 {
 			break
 		}
-		_ = v.Args[1]
-		ptr := v.Args[0]
 		mem := v.Args[1]
+		ptr := v.Args[0]
 		v.reset(OpARMMOVBstore)
 		v.AddArg(ptr)
 		v0 := b.NewValue0(v.Pos, OpARMMOVWconst, typ.UInt32)
@@ -21954,9 +20408,8 @@ func rewriteValueARM_OpZero_0(v *Value) bool {
 			break
 		}
 		t := v.Aux
-		_ = v.Args[1]
-		ptr := v.Args[0]
 		mem := v.Args[1]
+		ptr := v.Args[0]
 		if !(t.(*types.Type).Alignment()%2 == 0) {
 			break
 		}
@@ -21969,15 +20422,13 @@ func rewriteValueARM_OpZero_0(v *Value) bool {
 		return true
 	}
 	// match: (Zero [2] ptr mem)
-	// cond:
 	// result: (MOVBstore [1] ptr (MOVWconst [0]) (MOVBstore [0] ptr (MOVWconst [0]) mem))
 	for {
 		if v.AuxInt != 2 {
 			break
 		}
-		_ = v.Args[1]
-		ptr := v.Args[0]
 		mem := v.Args[1]
+		ptr := v.Args[0]
 		v.reset(OpARMMOVBstore)
 		v.AuxInt = 1
 		v.AddArg(ptr)
@@ -22002,9 +20453,8 @@ func rewriteValueARM_OpZero_0(v *Value) bool {
 			break
 		}
 		t := v.Aux
-		_ = v.Args[1]
-		ptr := v.Args[0]
 		mem := v.Args[1]
+		ptr := v.Args[0]
 		if !(t.(*types.Type).Alignment()%4 == 0) {
 			break
 		}
@@ -22024,9 +20474,8 @@ func rewriteValueARM_OpZero_0(v *Value) bool {
 			break
 		}
 		t := v.Aux
-		_ = v.Args[1]
-		ptr := v.Args[0]
 		mem := v.Args[1]
+		ptr := v.Args[0]
 		if !(t.(*types.Type).Alignment()%2 == 0) {
 			break
 		}
@@ -22047,15 +20496,13 @@ func rewriteValueARM_OpZero_0(v *Value) bool {
 		return true
 	}
 	// match: (Zero [4] ptr mem)
-	// cond:
 	// result: (MOVBstore [3] ptr (MOVWconst [0]) (MOVBstore [2] ptr (MOVWconst [0]) (MOVBstore [1] ptr (MOVWconst [0]) (MOVBstore [0] ptr (MOVWconst [0]) mem))))
 	for {
 		if v.AuxInt != 4 {
 			break
 		}
-		_ = v.Args[1]
-		ptr := v.Args[0]
 		mem := v.Args[1]
+		ptr := v.Args[0]
 		v.reset(OpARMMOVBstore)
 		v.AuxInt = 3
 		v.AddArg(ptr)
@@ -22087,15 +20534,13 @@ func rewriteValueARM_OpZero_0(v *Value) bool {
 		return true
 	}
 	// match: (Zero [3] ptr mem)
-	// cond:
 	// result: (MOVBstore [2] ptr (MOVWconst [0]) (MOVBstore [1] ptr (MOVWconst [0]) (MOVBstore [0] ptr (MOVWconst [0]) mem)))
 	for {
 		if v.AuxInt != 3 {
 			break
 		}
-		_ = v.Args[1]
-		ptr := v.Args[0]
 		mem := v.Args[1]
+		ptr := v.Args[0]
 		v.reset(OpARMMOVBstore)
 		v.AuxInt = 2
 		v.AddArg(ptr)
@@ -22125,9 +20570,8 @@ func rewriteValueARM_OpZero_0(v *Value) bool {
 	for {
 		s := v.AuxInt
 		t := v.Aux
-		_ = v.Args[1]
-		ptr := v.Args[0]
 		mem := v.Args[1]
+		ptr := v.Args[0]
 		if !(s%4 == 0 && s > 4 && s <= 512 && t.(*types.Type).Alignment()%4 == 0 && !config.noDuffDevice) {
 			break
 		}
@@ -22146,9 +20590,8 @@ func rewriteValueARM_OpZero_0(v *Value) bool {
 	for {
 		s := v.AuxInt
 		t := v.Aux
-		_ = v.Args[1]
-		ptr := v.Args[0]
 		mem := v.Args[1]
+		ptr := v.Args[0]
 		if !((s > 512 || config.noDuffDevice) || t.(*types.Type).Alignment()%4 != 0) {
 			break
 		}
@@ -22169,7 +20612,6 @@ func rewriteValueARM_OpZero_0(v *Value) bool {
 }
 func rewriteValueARM_OpZeroExt16to32_0(v *Value) bool {
 	// match: (ZeroExt16to32 x)
-	// cond:
 	// result: (MOVHUreg x)
 	for {
 		x := v.Args[0]
@@ -22180,7 +20622,6 @@ func rewriteValueARM_OpZeroExt16to32_0(v *Value) bool {
 }
 func rewriteValueARM_OpZeroExt8to16_0(v *Value) bool {
 	// match: (ZeroExt8to16 x)
-	// cond:
 	// result: (MOVBUreg x)
 	for {
 		x := v.Args[0]
@@ -22191,7 +20632,6 @@ func rewriteValueARM_OpZeroExt8to16_0(v *Value) bool {
 }
 func rewriteValueARM_OpZeroExt8to32_0(v *Value) bool {
 	// match: (ZeroExt8to32 x)
-	// cond:
 	// result: (MOVBUreg x)
 	for {
 		x := v.Args[0]
@@ -22202,11 +20642,8 @@ func rewriteValueARM_OpZeroExt8to32_0(v *Value) bool {
 }
 func rewriteValueARM_OpZeromask_0(v *Value) bool {
 	b := v.Block
-	_ = b
 	typ := &b.Func.Config.Types
-	_ = typ
 	// match: (Zeromask x)
-	// cond:
 	// result: (SRAconst (RSBshiftRL <typ.Int32> x x [1]) [31])
 	for {
 		x := v.Args[0]
@@ -22221,171 +20658,112 @@ func rewriteValueARM_OpZeromask_0(v *Value) bool {
 	}
 }
 func rewriteBlockARM(b *Block) bool {
-	config := b.Func.Config
-	_ = config
-	fe := b.Func.fe
-	_ = fe
-	typ := &config.Types
-	_ = typ
 	switch b.Kind {
 	case BlockARMEQ:
 		// match: (EQ (FlagEQ) yes no)
-		// cond:
-		// result: (First nil yes no)
-		for {
-			v := b.Control
-			if v.Op != OpARMFlagEQ {
-				break
-			}
-			b.Kind = BlockFirst
-			b.SetControl(nil)
-			b.Aux = nil
+		// result: (First yes no)
+		for b.Controls[0].Op == OpARMFlagEQ {
+			b.Reset(BlockFirst)
 			return true
 		}
 		// match: (EQ (FlagLT_ULT) yes no)
-		// cond:
-		// result: (First nil no yes)
-		for {
-			v := b.Control
-			if v.Op != OpARMFlagLT_ULT {
-				break
-			}
-			b.Kind = BlockFirst
-			b.SetControl(nil)
-			b.Aux = nil
+		// result: (First no yes)
+		for b.Controls[0].Op == OpARMFlagLT_ULT {
+			b.Reset(BlockFirst)
 			b.swapSuccessors()
 			return true
 		}
 		// match: (EQ (FlagLT_UGT) yes no)
-		// cond:
-		// result: (First nil no yes)
-		for {
-			v := b.Control
-			if v.Op != OpARMFlagLT_UGT {
-				break
-			}
-			b.Kind = BlockFirst
-			b.SetControl(nil)
-			b.Aux = nil
+		// result: (First no yes)
+		for b.Controls[0].Op == OpARMFlagLT_UGT {
+			b.Reset(BlockFirst)
 			b.swapSuccessors()
 			return true
 		}
 		// match: (EQ (FlagGT_ULT) yes no)
-		// cond:
-		// result: (First nil no yes)
-		for {
-			v := b.Control
-			if v.Op != OpARMFlagGT_ULT {
-				break
-			}
-			b.Kind = BlockFirst
-			b.SetControl(nil)
-			b.Aux = nil
+		// result: (First no yes)
+		for b.Controls[0].Op == OpARMFlagGT_ULT {
+			b.Reset(BlockFirst)
 			b.swapSuccessors()
 			return true
 		}
 		// match: (EQ (FlagGT_UGT) yes no)
-		// cond:
-		// result: (First nil no yes)
-		for {
-			v := b.Control
-			if v.Op != OpARMFlagGT_UGT {
-				break
-			}
-			b.Kind = BlockFirst
-			b.SetControl(nil)
-			b.Aux = nil
+		// result: (First no yes)
+		for b.Controls[0].Op == OpARMFlagGT_UGT {
+			b.Reset(BlockFirst)
 			b.swapSuccessors()
 			return true
 		}
 		// match: (EQ (InvertFlags cmp) yes no)
-		// cond:
 		// result: (EQ cmp yes no)
-		for {
-			v := b.Control
-			if v.Op != OpARMInvertFlags {
-				break
-			}
-			cmp := v.Args[0]
-			b.Kind = BlockARMEQ
-			b.SetControl(cmp)
-			b.Aux = nil
+		for b.Controls[0].Op == OpARMInvertFlags {
+			v_0 := b.Controls[0]
+			cmp := v_0.Args[0]
+			b.Reset(BlockARMEQ)
+			b.AddControl(cmp)
 			return true
 		}
 		// match: (EQ (CMPconst [0] l:(SUB x y)) yes no)
 		// cond: l.Uses==1
 		// result: (EQ (CMP x y) yes no)
-		for {
-			v := b.Control
-			if v.Op != OpARMCMPconst {
+		for b.Controls[0].Op == OpARMCMPconst {
+			v_0 := b.Controls[0]
+			if v_0.AuxInt != 0 {
 				break
 			}
-			if v.AuxInt != 0 {
-				break
-			}
-			l := v.Args[0]
+			l := v_0.Args[0]
 			if l.Op != OpARMSUB {
 				break
 			}
-			_ = l.Args[1]
-			x := l.Args[0]
 			y := l.Args[1]
+			x := l.Args[0]
 			if !(l.Uses == 1) {
 				break
 			}
-			b.Kind = BlockARMEQ
-			v0 := b.NewValue0(v.Pos, OpARMCMP, types.TypeFlags)
+			b.Reset(BlockARMEQ)
+			v0 := b.NewValue0(v_0.Pos, OpARMCMP, types.TypeFlags)
 			v0.AddArg(x)
 			v0.AddArg(y)
-			b.SetControl(v0)
-			b.Aux = nil
+			b.AddControl(v0)
 			return true
 		}
 		// match: (EQ (CMPconst [0] l:(MULS x y a)) yes no)
 		// cond: l.Uses==1
 		// result: (EQ (CMP a (MUL <x.Type> x y)) yes no)
-		for {
-			v := b.Control
-			if v.Op != OpARMCMPconst {
+		for b.Controls[0].Op == OpARMCMPconst {
+			v_0 := b.Controls[0]
+			if v_0.AuxInt != 0 {
 				break
 			}
-			if v.AuxInt != 0 {
-				break
-			}
-			l := v.Args[0]
+			l := v_0.Args[0]
 			if l.Op != OpARMMULS {
 				break
 			}
-			_ = l.Args[2]
+			a := l.Args[2]
 			x := l.Args[0]
 			y := l.Args[1]
-			a := l.Args[2]
 			if !(l.Uses == 1) {
 				break
 			}
-			b.Kind = BlockARMEQ
-			v0 := b.NewValue0(v.Pos, OpARMCMP, types.TypeFlags)
+			b.Reset(BlockARMEQ)
+			v0 := b.NewValue0(v_0.Pos, OpARMCMP, types.TypeFlags)
 			v0.AddArg(a)
-			v1 := b.NewValue0(v.Pos, OpARMMUL, x.Type)
+			v1 := b.NewValue0(v_0.Pos, OpARMMUL, x.Type)
 			v1.AddArg(x)
 			v1.AddArg(y)
 			v0.AddArg(v1)
-			b.SetControl(v0)
-			b.Aux = nil
+			b.AddControl(v0)
 			return true
 		}
 		// match: (EQ (CMPconst [0] l:(SUBconst [c] x)) yes no)
 		// cond: l.Uses==1
 		// result: (EQ (CMPconst [c] x) yes no)
-		for {
-			v := b.Control
-			if v.Op != OpARMCMPconst {
+		for b.Controls[0].Op == OpARMCMPconst {
+			v_0 := b.Controls[0]
+			if v_0.AuxInt != 0 {
 				break
 			}
-			if v.AuxInt != 0 {
-				break
-			}
-			l := v.Args[0]
+			l := v_0.Args[0]
 			if l.Op != OpARMSUBconst {
 				break
 			}
@@ -22394,274 +20772,230 @@ func rewriteBlockARM(b *Block) bool {
 			if !(l.Uses == 1) {
 				break
 			}
-			b.Kind = BlockARMEQ
-			v0 := b.NewValue0(v.Pos, OpARMCMPconst, types.TypeFlags)
+			b.Reset(BlockARMEQ)
+			v0 := b.NewValue0(v_0.Pos, OpARMCMPconst, types.TypeFlags)
 			v0.AuxInt = c
 			v0.AddArg(x)
-			b.SetControl(v0)
-			b.Aux = nil
+			b.AddControl(v0)
 			return true
 		}
 		// match: (EQ (CMPconst [0] l:(SUBshiftLL x y [c])) yes no)
 		// cond: l.Uses==1
 		// result: (EQ (CMPshiftLL x y [c]) yes no)
-		for {
-			v := b.Control
-			if v.Op != OpARMCMPconst {
+		for b.Controls[0].Op == OpARMCMPconst {
+			v_0 := b.Controls[0]
+			if v_0.AuxInt != 0 {
 				break
 			}
-			if v.AuxInt != 0 {
-				break
-			}
-			l := v.Args[0]
+			l := v_0.Args[0]
 			if l.Op != OpARMSUBshiftLL {
 				break
 			}
 			c := l.AuxInt
-			_ = l.Args[1]
-			x := l.Args[0]
 			y := l.Args[1]
+			x := l.Args[0]
 			if !(l.Uses == 1) {
 				break
 			}
-			b.Kind = BlockARMEQ
-			v0 := b.NewValue0(v.Pos, OpARMCMPshiftLL, types.TypeFlags)
+			b.Reset(BlockARMEQ)
+			v0 := b.NewValue0(v_0.Pos, OpARMCMPshiftLL, types.TypeFlags)
 			v0.AuxInt = c
 			v0.AddArg(x)
 			v0.AddArg(y)
-			b.SetControl(v0)
-			b.Aux = nil
+			b.AddControl(v0)
 			return true
 		}
 		// match: (EQ (CMPconst [0] l:(SUBshiftRL x y [c])) yes no)
 		// cond: l.Uses==1
 		// result: (EQ (CMPshiftRL x y [c]) yes no)
-		for {
-			v := b.Control
-			if v.Op != OpARMCMPconst {
+		for b.Controls[0].Op == OpARMCMPconst {
+			v_0 := b.Controls[0]
+			if v_0.AuxInt != 0 {
 				break
 			}
-			if v.AuxInt != 0 {
-				break
-			}
-			l := v.Args[0]
+			l := v_0.Args[0]
 			if l.Op != OpARMSUBshiftRL {
 				break
 			}
 			c := l.AuxInt
-			_ = l.Args[1]
-			x := l.Args[0]
 			y := l.Args[1]
+			x := l.Args[0]
 			if !(l.Uses == 1) {
 				break
 			}
-			b.Kind = BlockARMEQ
-			v0 := b.NewValue0(v.Pos, OpARMCMPshiftRL, types.TypeFlags)
+			b.Reset(BlockARMEQ)
+			v0 := b.NewValue0(v_0.Pos, OpARMCMPshiftRL, types.TypeFlags)
 			v0.AuxInt = c
 			v0.AddArg(x)
 			v0.AddArg(y)
-			b.SetControl(v0)
-			b.Aux = nil
+			b.AddControl(v0)
 			return true
 		}
 		// match: (EQ (CMPconst [0] l:(SUBshiftRA x y [c])) yes no)
 		// cond: l.Uses==1
 		// result: (EQ (CMPshiftRA x y [c]) yes no)
-		for {
-			v := b.Control
-			if v.Op != OpARMCMPconst {
+		for b.Controls[0].Op == OpARMCMPconst {
+			v_0 := b.Controls[0]
+			if v_0.AuxInt != 0 {
 				break
 			}
-			if v.AuxInt != 0 {
-				break
-			}
-			l := v.Args[0]
+			l := v_0.Args[0]
 			if l.Op != OpARMSUBshiftRA {
 				break
 			}
 			c := l.AuxInt
-			_ = l.Args[1]
-			x := l.Args[0]
 			y := l.Args[1]
+			x := l.Args[0]
 			if !(l.Uses == 1) {
 				break
 			}
-			b.Kind = BlockARMEQ
-			v0 := b.NewValue0(v.Pos, OpARMCMPshiftRA, types.TypeFlags)
+			b.Reset(BlockARMEQ)
+			v0 := b.NewValue0(v_0.Pos, OpARMCMPshiftRA, types.TypeFlags)
 			v0.AuxInt = c
 			v0.AddArg(x)
 			v0.AddArg(y)
-			b.SetControl(v0)
-			b.Aux = nil
+			b.AddControl(v0)
 			return true
 		}
 		// match: (EQ (CMPconst [0] l:(SUBshiftLLreg x y z)) yes no)
 		// cond: l.Uses==1
 		// result: (EQ (CMPshiftLLreg x y z) yes no)
-		for {
-			v := b.Control
-			if v.Op != OpARMCMPconst {
+		for b.Controls[0].Op == OpARMCMPconst {
+			v_0 := b.Controls[0]
+			if v_0.AuxInt != 0 {
 				break
 			}
-			if v.AuxInt != 0 {
-				break
-			}
-			l := v.Args[0]
+			l := v_0.Args[0]
 			if l.Op != OpARMSUBshiftLLreg {
 				break
 			}
-			_ = l.Args[2]
+			z := l.Args[2]
 			x := l.Args[0]
 			y := l.Args[1]
-			z := l.Args[2]
 			if !(l.Uses == 1) {
 				break
 			}
-			b.Kind = BlockARMEQ
-			v0 := b.NewValue0(v.Pos, OpARMCMPshiftLLreg, types.TypeFlags)
+			b.Reset(BlockARMEQ)
+			v0 := b.NewValue0(v_0.Pos, OpARMCMPshiftLLreg, types.TypeFlags)
 			v0.AddArg(x)
 			v0.AddArg(y)
 			v0.AddArg(z)
-			b.SetControl(v0)
-			b.Aux = nil
+			b.AddControl(v0)
 			return true
 		}
 		// match: (EQ (CMPconst [0] l:(SUBshiftRLreg x y z)) yes no)
 		// cond: l.Uses==1
 		// result: (EQ (CMPshiftRLreg x y z) yes no)
-		for {
-			v := b.Control
-			if v.Op != OpARMCMPconst {
+		for b.Controls[0].Op == OpARMCMPconst {
+			v_0 := b.Controls[0]
+			if v_0.AuxInt != 0 {
 				break
 			}
-			if v.AuxInt != 0 {
-				break
-			}
-			l := v.Args[0]
+			l := v_0.Args[0]
 			if l.Op != OpARMSUBshiftRLreg {
 				break
 			}
-			_ = l.Args[2]
+			z := l.Args[2]
 			x := l.Args[0]
 			y := l.Args[1]
-			z := l.Args[2]
 			if !(l.Uses == 1) {
 				break
 			}
-			b.Kind = BlockARMEQ
-			v0 := b.NewValue0(v.Pos, OpARMCMPshiftRLreg, types.TypeFlags)
+			b.Reset(BlockARMEQ)
+			v0 := b.NewValue0(v_0.Pos, OpARMCMPshiftRLreg, types.TypeFlags)
 			v0.AddArg(x)
 			v0.AddArg(y)
 			v0.AddArg(z)
-			b.SetControl(v0)
-			b.Aux = nil
+			b.AddControl(v0)
 			return true
 		}
 		// match: (EQ (CMPconst [0] l:(SUBshiftRAreg x y z)) yes no)
 		// cond: l.Uses==1
 		// result: (EQ (CMPshiftRAreg x y z) yes no)
-		for {
-			v := b.Control
-			if v.Op != OpARMCMPconst {
+		for b.Controls[0].Op == OpARMCMPconst {
+			v_0 := b.Controls[0]
+			if v_0.AuxInt != 0 {
 				break
 			}
-			if v.AuxInt != 0 {
-				break
-			}
-			l := v.Args[0]
+			l := v_0.Args[0]
 			if l.Op != OpARMSUBshiftRAreg {
 				break
 			}
-			_ = l.Args[2]
+			z := l.Args[2]
 			x := l.Args[0]
 			y := l.Args[1]
-			z := l.Args[2]
 			if !(l.Uses == 1) {
 				break
 			}
-			b.Kind = BlockARMEQ
-			v0 := b.NewValue0(v.Pos, OpARMCMPshiftRAreg, types.TypeFlags)
+			b.Reset(BlockARMEQ)
+			v0 := b.NewValue0(v_0.Pos, OpARMCMPshiftRAreg, types.TypeFlags)
 			v0.AddArg(x)
 			v0.AddArg(y)
 			v0.AddArg(z)
-			b.SetControl(v0)
-			b.Aux = nil
+			b.AddControl(v0)
 			return true
 		}
 		// match: (EQ (CMPconst [0] l:(ADD x y)) yes no)
 		// cond: l.Uses==1
 		// result: (EQ (CMN x y) yes no)
-		for {
-			v := b.Control
-			if v.Op != OpARMCMPconst {
+		for b.Controls[0].Op == OpARMCMPconst {
+			v_0 := b.Controls[0]
+			if v_0.AuxInt != 0 {
 				break
 			}
-			if v.AuxInt != 0 {
-				break
-			}
-			l := v.Args[0]
+			l := v_0.Args[0]
 			if l.Op != OpARMADD {
 				break
 			}
-			_ = l.Args[1]
-			x := l.Args[0]
 			y := l.Args[1]
+			x := l.Args[0]
 			if !(l.Uses == 1) {
 				break
 			}
-			b.Kind = BlockARMEQ
-			v0 := b.NewValue0(v.Pos, OpARMCMN, types.TypeFlags)
+			b.Reset(BlockARMEQ)
+			v0 := b.NewValue0(v_0.Pos, OpARMCMN, types.TypeFlags)
 			v0.AddArg(x)
 			v0.AddArg(y)
-			b.SetControl(v0)
-			b.Aux = nil
+			b.AddControl(v0)
 			return true
 		}
 		// match: (EQ (CMPconst [0] l:(MULA x y a)) yes no)
 		// cond: l.Uses==1
 		// result: (EQ (CMN a (MUL <x.Type> x y)) yes no)
-		for {
-			v := b.Control
-			if v.Op != OpARMCMPconst {
+		for b.Controls[0].Op == OpARMCMPconst {
+			v_0 := b.Controls[0]
+			if v_0.AuxInt != 0 {
 				break
 			}
-			if v.AuxInt != 0 {
-				break
-			}
-			l := v.Args[0]
+			l := v_0.Args[0]
 			if l.Op != OpARMMULA {
 				break
 			}
-			_ = l.Args[2]
+			a := l.Args[2]
 			x := l.Args[0]
 			y := l.Args[1]
-			a := l.Args[2]
 			if !(l.Uses == 1) {
 				break
 			}
-			b.Kind = BlockARMEQ
-			v0 := b.NewValue0(v.Pos, OpARMCMN, types.TypeFlags)
+			b.Reset(BlockARMEQ)
+			v0 := b.NewValue0(v_0.Pos, OpARMCMN, types.TypeFlags)
 			v0.AddArg(a)
-			v1 := b.NewValue0(v.Pos, OpARMMUL, x.Type)
+			v1 := b.NewValue0(v_0.Pos, OpARMMUL, x.Type)
 			v1.AddArg(x)
 			v1.AddArg(y)
 			v0.AddArg(v1)
-			b.SetControl(v0)
-			b.Aux = nil
+			b.AddControl(v0)
 			return true
 		}
 		// match: (EQ (CMPconst [0] l:(ADDconst [c] x)) yes no)
 		// cond: l.Uses==1
 		// result: (EQ (CMNconst [c] x) yes no)
-		for {
-			v := b.Control
-			if v.Op != OpARMCMPconst {
+		for b.Controls[0].Op == OpARMCMPconst {
+			v_0 := b.Controls[0]
+			if v_0.AuxInt != 0 {
 				break
 			}
-			if v.AuxInt != 0 {
-				break
-			}
-			l := v.Args[0]
+			l := v_0.Args[0]
 			if l.Op != OpARMADDconst {
 				break
 			}
@@ -22670,241 +21004,202 @@ func rewriteBlockARM(b *Block) bool {
 			if !(l.Uses == 1) {
 				break
 			}
-			b.Kind = BlockARMEQ
-			v0 := b.NewValue0(v.Pos, OpARMCMNconst, types.TypeFlags)
+			b.Reset(BlockARMEQ)
+			v0 := b.NewValue0(v_0.Pos, OpARMCMNconst, types.TypeFlags)
 			v0.AuxInt = c
 			v0.AddArg(x)
-			b.SetControl(v0)
-			b.Aux = nil
+			b.AddControl(v0)
 			return true
 		}
 		// match: (EQ (CMPconst [0] l:(ADDshiftLL x y [c])) yes no)
 		// cond: l.Uses==1
 		// result: (EQ (CMNshiftLL x y [c]) yes no)
-		for {
-			v := b.Control
-			if v.Op != OpARMCMPconst {
+		for b.Controls[0].Op == OpARMCMPconst {
+			v_0 := b.Controls[0]
+			if v_0.AuxInt != 0 {
 				break
 			}
-			if v.AuxInt != 0 {
-				break
-			}
-			l := v.Args[0]
+			l := v_0.Args[0]
 			if l.Op != OpARMADDshiftLL {
 				break
 			}
 			c := l.AuxInt
-			_ = l.Args[1]
-			x := l.Args[0]
 			y := l.Args[1]
+			x := l.Args[0]
 			if !(l.Uses == 1) {
 				break
 			}
-			b.Kind = BlockARMEQ
-			v0 := b.NewValue0(v.Pos, OpARMCMNshiftLL, types.TypeFlags)
+			b.Reset(BlockARMEQ)
+			v0 := b.NewValue0(v_0.Pos, OpARMCMNshiftLL, types.TypeFlags)
 			v0.AuxInt = c
 			v0.AddArg(x)
 			v0.AddArg(y)
-			b.SetControl(v0)
-			b.Aux = nil
+			b.AddControl(v0)
 			return true
 		}
 		// match: (EQ (CMPconst [0] l:(ADDshiftRL x y [c])) yes no)
 		// cond: l.Uses==1
 		// result: (EQ (CMNshiftRL x y [c]) yes no)
-		for {
-			v := b.Control
-			if v.Op != OpARMCMPconst {
+		for b.Controls[0].Op == OpARMCMPconst {
+			v_0 := b.Controls[0]
+			if v_0.AuxInt != 0 {
 				break
 			}
-			if v.AuxInt != 0 {
-				break
-			}
-			l := v.Args[0]
+			l := v_0.Args[0]
 			if l.Op != OpARMADDshiftRL {
 				break
 			}
 			c := l.AuxInt
-			_ = l.Args[1]
-			x := l.Args[0]
 			y := l.Args[1]
+			x := l.Args[0]
 			if !(l.Uses == 1) {
 				break
 			}
-			b.Kind = BlockARMEQ
-			v0 := b.NewValue0(v.Pos, OpARMCMNshiftRL, types.TypeFlags)
+			b.Reset(BlockARMEQ)
+			v0 := b.NewValue0(v_0.Pos, OpARMCMNshiftRL, types.TypeFlags)
 			v0.AuxInt = c
 			v0.AddArg(x)
 			v0.AddArg(y)
-			b.SetControl(v0)
-			b.Aux = nil
+			b.AddControl(v0)
 			return true
 		}
 		// match: (EQ (CMPconst [0] l:(ADDshiftRA x y [c])) yes no)
 		// cond: l.Uses==1
 		// result: (EQ (CMNshiftRA x y [c]) yes no)
-		for {
-			v := b.Control
-			if v.Op != OpARMCMPconst {
+		for b.Controls[0].Op == OpARMCMPconst {
+			v_0 := b.Controls[0]
+			if v_0.AuxInt != 0 {
 				break
 			}
-			if v.AuxInt != 0 {
-				break
-			}
-			l := v.Args[0]
+			l := v_0.Args[0]
 			if l.Op != OpARMADDshiftRA {
 				break
 			}
 			c := l.AuxInt
-			_ = l.Args[1]
-			x := l.Args[0]
 			y := l.Args[1]
+			x := l.Args[0]
 			if !(l.Uses == 1) {
 				break
 			}
-			b.Kind = BlockARMEQ
-			v0 := b.NewValue0(v.Pos, OpARMCMNshiftRA, types.TypeFlags)
+			b.Reset(BlockARMEQ)
+			v0 := b.NewValue0(v_0.Pos, OpARMCMNshiftRA, types.TypeFlags)
 			v0.AuxInt = c
 			v0.AddArg(x)
 			v0.AddArg(y)
-			b.SetControl(v0)
-			b.Aux = nil
+			b.AddControl(v0)
 			return true
 		}
 		// match: (EQ (CMPconst [0] l:(ADDshiftLLreg x y z)) yes no)
 		// cond: l.Uses==1
 		// result: (EQ (CMNshiftLLreg x y z) yes no)
-		for {
-			v := b.Control
-			if v.Op != OpARMCMPconst {
+		for b.Controls[0].Op == OpARMCMPconst {
+			v_0 := b.Controls[0]
+			if v_0.AuxInt != 0 {
 				break
 			}
-			if v.AuxInt != 0 {
-				break
-			}
-			l := v.Args[0]
+			l := v_0.Args[0]
 			if l.Op != OpARMADDshiftLLreg {
 				break
 			}
-			_ = l.Args[2]
+			z := l.Args[2]
 			x := l.Args[0]
 			y := l.Args[1]
-			z := l.Args[2]
 			if !(l.Uses == 1) {
 				break
 			}
-			b.Kind = BlockARMEQ
-			v0 := b.NewValue0(v.Pos, OpARMCMNshiftLLreg, types.TypeFlags)
+			b.Reset(BlockARMEQ)
+			v0 := b.NewValue0(v_0.Pos, OpARMCMNshiftLLreg, types.TypeFlags)
 			v0.AddArg(x)
 			v0.AddArg(y)
 			v0.AddArg(z)
-			b.SetControl(v0)
-			b.Aux = nil
+			b.AddControl(v0)
 			return true
 		}
 		// match: (EQ (CMPconst [0] l:(ADDshiftRLreg x y z)) yes no)
 		// cond: l.Uses==1
 		// result: (EQ (CMNshiftRLreg x y z) yes no)
-		for {
-			v := b.Control
-			if v.Op != OpARMCMPconst {
+		for b.Controls[0].Op == OpARMCMPconst {
+			v_0 := b.Controls[0]
+			if v_0.AuxInt != 0 {
 				break
 			}
-			if v.AuxInt != 0 {
-				break
-			}
-			l := v.Args[0]
+			l := v_0.Args[0]
 			if l.Op != OpARMADDshiftRLreg {
 				break
 			}
-			_ = l.Args[2]
+			z := l.Args[2]
 			x := l.Args[0]
 			y := l.Args[1]
-			z := l.Args[2]
 			if !(l.Uses == 1) {
 				break
 			}
-			b.Kind = BlockARMEQ
-			v0 := b.NewValue0(v.Pos, OpARMCMNshiftRLreg, types.TypeFlags)
+			b.Reset(BlockARMEQ)
+			v0 := b.NewValue0(v_0.Pos, OpARMCMNshiftRLreg, types.TypeFlags)
 			v0.AddArg(x)
 			v0.AddArg(y)
 			v0.AddArg(z)
-			b.SetControl(v0)
-			b.Aux = nil
+			b.AddControl(v0)
 			return true
 		}
 		// match: (EQ (CMPconst [0] l:(ADDshiftRAreg x y z)) yes no)
 		// cond: l.Uses==1
 		// result: (EQ (CMNshiftRAreg x y z) yes no)
-		for {
-			v := b.Control
-			if v.Op != OpARMCMPconst {
+		for b.Controls[0].Op == OpARMCMPconst {
+			v_0 := b.Controls[0]
+			if v_0.AuxInt != 0 {
 				break
 			}
-			if v.AuxInt != 0 {
-				break
-			}
-			l := v.Args[0]
+			l := v_0.Args[0]
 			if l.Op != OpARMADDshiftRAreg {
 				break
 			}
-			_ = l.Args[2]
+			z := l.Args[2]
 			x := l.Args[0]
 			y := l.Args[1]
-			z := l.Args[2]
 			if !(l.Uses == 1) {
 				break
 			}
-			b.Kind = BlockARMEQ
-			v0 := b.NewValue0(v.Pos, OpARMCMNshiftRAreg, types.TypeFlags)
+			b.Reset(BlockARMEQ)
+			v0 := b.NewValue0(v_0.Pos, OpARMCMNshiftRAreg, types.TypeFlags)
 			v0.AddArg(x)
 			v0.AddArg(y)
 			v0.AddArg(z)
-			b.SetControl(v0)
-			b.Aux = nil
+			b.AddControl(v0)
 			return true
 		}
 		// match: (EQ (CMPconst [0] l:(AND x y)) yes no)
 		// cond: l.Uses==1
 		// result: (EQ (TST x y) yes no)
-		for {
-			v := b.Control
-			if v.Op != OpARMCMPconst {
+		for b.Controls[0].Op == OpARMCMPconst {
+			v_0 := b.Controls[0]
+			if v_0.AuxInt != 0 {
 				break
 			}
-			if v.AuxInt != 0 {
-				break
-			}
-			l := v.Args[0]
+			l := v_0.Args[0]
 			if l.Op != OpARMAND {
 				break
 			}
-			_ = l.Args[1]
-			x := l.Args[0]
 			y := l.Args[1]
+			x := l.Args[0]
 			if !(l.Uses == 1) {
 				break
 			}
-			b.Kind = BlockARMEQ
-			v0 := b.NewValue0(v.Pos, OpARMTST, types.TypeFlags)
+			b.Reset(BlockARMEQ)
+			v0 := b.NewValue0(v_0.Pos, OpARMTST, types.TypeFlags)
 			v0.AddArg(x)
 			v0.AddArg(y)
-			b.SetControl(v0)
-			b.Aux = nil
+			b.AddControl(v0)
 			return true
 		}
 		// match: (EQ (CMPconst [0] l:(ANDconst [c] x)) yes no)
 		// cond: l.Uses==1
 		// result: (EQ (TSTconst [c] x) yes no)
-		for {
-			v := b.Control
-			if v.Op != OpARMCMPconst {
+		for b.Controls[0].Op == OpARMCMPconst {
+			v_0 := b.Controls[0]
+			if v_0.AuxInt != 0 {
 				break
 			}
-			if v.AuxInt != 0 {
-				break
-			}
-			l := v.Args[0]
+			l := v_0.Args[0]
 			if l.Op != OpARMANDconst {
 				break
 			}
@@ -22913,241 +21208,202 @@ func rewriteBlockARM(b *Block) bool {
 			if !(l.Uses == 1) {
 				break
 			}
-			b.Kind = BlockARMEQ
-			v0 := b.NewValue0(v.Pos, OpARMTSTconst, types.TypeFlags)
+			b.Reset(BlockARMEQ)
+			v0 := b.NewValue0(v_0.Pos, OpARMTSTconst, types.TypeFlags)
 			v0.AuxInt = c
 			v0.AddArg(x)
-			b.SetControl(v0)
-			b.Aux = nil
+			b.AddControl(v0)
 			return true
 		}
 		// match: (EQ (CMPconst [0] l:(ANDshiftLL x y [c])) yes no)
 		// cond: l.Uses==1
 		// result: (EQ (TSTshiftLL x y [c]) yes no)
-		for {
-			v := b.Control
-			if v.Op != OpARMCMPconst {
+		for b.Controls[0].Op == OpARMCMPconst {
+			v_0 := b.Controls[0]
+			if v_0.AuxInt != 0 {
 				break
 			}
-			if v.AuxInt != 0 {
-				break
-			}
-			l := v.Args[0]
+			l := v_0.Args[0]
 			if l.Op != OpARMANDshiftLL {
 				break
 			}
 			c := l.AuxInt
-			_ = l.Args[1]
-			x := l.Args[0]
 			y := l.Args[1]
+			x := l.Args[0]
 			if !(l.Uses == 1) {
 				break
 			}
-			b.Kind = BlockARMEQ
-			v0 := b.NewValue0(v.Pos, OpARMTSTshiftLL, types.TypeFlags)
+			b.Reset(BlockARMEQ)
+			v0 := b.NewValue0(v_0.Pos, OpARMTSTshiftLL, types.TypeFlags)
 			v0.AuxInt = c
 			v0.AddArg(x)
 			v0.AddArg(y)
-			b.SetControl(v0)
-			b.Aux = nil
+			b.AddControl(v0)
 			return true
 		}
 		// match: (EQ (CMPconst [0] l:(ANDshiftRL x y [c])) yes no)
 		// cond: l.Uses==1
 		// result: (EQ (TSTshiftRL x y [c]) yes no)
-		for {
-			v := b.Control
-			if v.Op != OpARMCMPconst {
+		for b.Controls[0].Op == OpARMCMPconst {
+			v_0 := b.Controls[0]
+			if v_0.AuxInt != 0 {
 				break
 			}
-			if v.AuxInt != 0 {
-				break
-			}
-			l := v.Args[0]
+			l := v_0.Args[0]
 			if l.Op != OpARMANDshiftRL {
 				break
 			}
 			c := l.AuxInt
-			_ = l.Args[1]
-			x := l.Args[0]
 			y := l.Args[1]
+			x := l.Args[0]
 			if !(l.Uses == 1) {
 				break
 			}
-			b.Kind = BlockARMEQ
-			v0 := b.NewValue0(v.Pos, OpARMTSTshiftRL, types.TypeFlags)
+			b.Reset(BlockARMEQ)
+			v0 := b.NewValue0(v_0.Pos, OpARMTSTshiftRL, types.TypeFlags)
 			v0.AuxInt = c
 			v0.AddArg(x)
 			v0.AddArg(y)
-			b.SetControl(v0)
-			b.Aux = nil
+			b.AddControl(v0)
 			return true
 		}
 		// match: (EQ (CMPconst [0] l:(ANDshiftRA x y [c])) yes no)
 		// cond: l.Uses==1
 		// result: (EQ (TSTshiftRA x y [c]) yes no)
-		for {
-			v := b.Control
-			if v.Op != OpARMCMPconst {
+		for b.Controls[0].Op == OpARMCMPconst {
+			v_0 := b.Controls[0]
+			if v_0.AuxInt != 0 {
 				break
 			}
-			if v.AuxInt != 0 {
-				break
-			}
-			l := v.Args[0]
+			l := v_0.Args[0]
 			if l.Op != OpARMANDshiftRA {
 				break
 			}
 			c := l.AuxInt
-			_ = l.Args[1]
-			x := l.Args[0]
 			y := l.Args[1]
+			x := l.Args[0]
 			if !(l.Uses == 1) {
 				break
 			}
-			b.Kind = BlockARMEQ
-			v0 := b.NewValue0(v.Pos, OpARMTSTshiftRA, types.TypeFlags)
+			b.Reset(BlockARMEQ)
+			v0 := b.NewValue0(v_0.Pos, OpARMTSTshiftRA, types.TypeFlags)
 			v0.AuxInt = c
 			v0.AddArg(x)
 			v0.AddArg(y)
-			b.SetControl(v0)
-			b.Aux = nil
+			b.AddControl(v0)
 			return true
 		}
 		// match: (EQ (CMPconst [0] l:(ANDshiftLLreg x y z)) yes no)
 		// cond: l.Uses==1
 		// result: (EQ (TSTshiftLLreg x y z) yes no)
-		for {
-			v := b.Control
-			if v.Op != OpARMCMPconst {
+		for b.Controls[0].Op == OpARMCMPconst {
+			v_0 := b.Controls[0]
+			if v_0.AuxInt != 0 {
 				break
 			}
-			if v.AuxInt != 0 {
-				break
-			}
-			l := v.Args[0]
+			l := v_0.Args[0]
 			if l.Op != OpARMANDshiftLLreg {
 				break
 			}
-			_ = l.Args[2]
+			z := l.Args[2]
 			x := l.Args[0]
 			y := l.Args[1]
-			z := l.Args[2]
 			if !(l.Uses == 1) {
 				break
 			}
-			b.Kind = BlockARMEQ
-			v0 := b.NewValue0(v.Pos, OpARMTSTshiftLLreg, types.TypeFlags)
+			b.Reset(BlockARMEQ)
+			v0 := b.NewValue0(v_0.Pos, OpARMTSTshiftLLreg, types.TypeFlags)
 			v0.AddArg(x)
 			v0.AddArg(y)
 			v0.AddArg(z)
-			b.SetControl(v0)
-			b.Aux = nil
+			b.AddControl(v0)
 			return true
 		}
 		// match: (EQ (CMPconst [0] l:(ANDshiftRLreg x y z)) yes no)
 		// cond: l.Uses==1
 		// result: (EQ (TSTshiftRLreg x y z) yes no)
-		for {
-			v := b.Control
-			if v.Op != OpARMCMPconst {
+		for b.Controls[0].Op == OpARMCMPconst {
+			v_0 := b.Controls[0]
+			if v_0.AuxInt != 0 {
 				break
 			}
-			if v.AuxInt != 0 {
-				break
-			}
-			l := v.Args[0]
+			l := v_0.Args[0]
 			if l.Op != OpARMANDshiftRLreg {
 				break
 			}
-			_ = l.Args[2]
+			z := l.Args[2]
 			x := l.Args[0]
 			y := l.Args[1]
-			z := l.Args[2]
 			if !(l.Uses == 1) {
 				break
 			}
-			b.Kind = BlockARMEQ
-			v0 := b.NewValue0(v.Pos, OpARMTSTshiftRLreg, types.TypeFlags)
+			b.Reset(BlockARMEQ)
+			v0 := b.NewValue0(v_0.Pos, OpARMTSTshiftRLreg, types.TypeFlags)
 			v0.AddArg(x)
 			v0.AddArg(y)
 			v0.AddArg(z)
-			b.SetControl(v0)
-			b.Aux = nil
+			b.AddControl(v0)
 			return true
 		}
 		// match: (EQ (CMPconst [0] l:(ANDshiftRAreg x y z)) yes no)
 		// cond: l.Uses==1
 		// result: (EQ (TSTshiftRAreg x y z) yes no)
-		for {
-			v := b.Control
-			if v.Op != OpARMCMPconst {
+		for b.Controls[0].Op == OpARMCMPconst {
+			v_0 := b.Controls[0]
+			if v_0.AuxInt != 0 {
 				break
 			}
-			if v.AuxInt != 0 {
-				break
-			}
-			l := v.Args[0]
+			l := v_0.Args[0]
 			if l.Op != OpARMANDshiftRAreg {
 				break
 			}
-			_ = l.Args[2]
+			z := l.Args[2]
 			x := l.Args[0]
 			y := l.Args[1]
-			z := l.Args[2]
 			if !(l.Uses == 1) {
 				break
 			}
-			b.Kind = BlockARMEQ
-			v0 := b.NewValue0(v.Pos, OpARMTSTshiftRAreg, types.TypeFlags)
+			b.Reset(BlockARMEQ)
+			v0 := b.NewValue0(v_0.Pos, OpARMTSTshiftRAreg, types.TypeFlags)
 			v0.AddArg(x)
 			v0.AddArg(y)
 			v0.AddArg(z)
-			b.SetControl(v0)
-			b.Aux = nil
+			b.AddControl(v0)
 			return true
 		}
 		// match: (EQ (CMPconst [0] l:(XOR x y)) yes no)
 		// cond: l.Uses==1
 		// result: (EQ (TEQ x y) yes no)
-		for {
-			v := b.Control
-			if v.Op != OpARMCMPconst {
+		for b.Controls[0].Op == OpARMCMPconst {
+			v_0 := b.Controls[0]
+			if v_0.AuxInt != 0 {
 				break
 			}
-			if v.AuxInt != 0 {
-				break
-			}
-			l := v.Args[0]
+			l := v_0.Args[0]
 			if l.Op != OpARMXOR {
 				break
 			}
-			_ = l.Args[1]
-			x := l.Args[0]
 			y := l.Args[1]
+			x := l.Args[0]
 			if !(l.Uses == 1) {
 				break
 			}
-			b.Kind = BlockARMEQ
-			v0 := b.NewValue0(v.Pos, OpARMTEQ, types.TypeFlags)
+			b.Reset(BlockARMEQ)
+			v0 := b.NewValue0(v_0.Pos, OpARMTEQ, types.TypeFlags)
 			v0.AddArg(x)
 			v0.AddArg(y)
-			b.SetControl(v0)
-			b.Aux = nil
+			b.AddControl(v0)
 			return true
 		}
 		// match: (EQ (CMPconst [0] l:(XORconst [c] x)) yes no)
 		// cond: l.Uses==1
 		// result: (EQ (TEQconst [c] x) yes no)
-		for {
-			v := b.Control
-			if v.Op != OpARMCMPconst {
+		for b.Controls[0].Op == OpARMCMPconst {
+			v_0 := b.Controls[0]
+			if v_0.AuxInt != 0 {
 				break
 			}
-			if v.AuxInt != 0 {
-				break
-			}
-			l := v.Args[0]
+			l := v_0.Args[0]
 			if l.Op != OpARMXORconst {
 				break
 			}
@@ -23156,356 +21412,272 @@ func rewriteBlockARM(b *Block) bool {
 			if !(l.Uses == 1) {
 				break
 			}
-			b.Kind = BlockARMEQ
-			v0 := b.NewValue0(v.Pos, OpARMTEQconst, types.TypeFlags)
+			b.Reset(BlockARMEQ)
+			v0 := b.NewValue0(v_0.Pos, OpARMTEQconst, types.TypeFlags)
 			v0.AuxInt = c
 			v0.AddArg(x)
-			b.SetControl(v0)
-			b.Aux = nil
+			b.AddControl(v0)
 			return true
 		}
 		// match: (EQ (CMPconst [0] l:(XORshiftLL x y [c])) yes no)
 		// cond: l.Uses==1
 		// result: (EQ (TEQshiftLL x y [c]) yes no)
-		for {
-			v := b.Control
-			if v.Op != OpARMCMPconst {
+		for b.Controls[0].Op == OpARMCMPconst {
+			v_0 := b.Controls[0]
+			if v_0.AuxInt != 0 {
 				break
 			}
-			if v.AuxInt != 0 {
-				break
-			}
-			l := v.Args[0]
+			l := v_0.Args[0]
 			if l.Op != OpARMXORshiftLL {
 				break
 			}
 			c := l.AuxInt
-			_ = l.Args[1]
-			x := l.Args[0]
 			y := l.Args[1]
+			x := l.Args[0]
 			if !(l.Uses == 1) {
 				break
 			}
-			b.Kind = BlockARMEQ
-			v0 := b.NewValue0(v.Pos, OpARMTEQshiftLL, types.TypeFlags)
+			b.Reset(BlockARMEQ)
+			v0 := b.NewValue0(v_0.Pos, OpARMTEQshiftLL, types.TypeFlags)
 			v0.AuxInt = c
 			v0.AddArg(x)
 			v0.AddArg(y)
-			b.SetControl(v0)
-			b.Aux = nil
+			b.AddControl(v0)
 			return true
 		}
 		// match: (EQ (CMPconst [0] l:(XORshiftRL x y [c])) yes no)
 		// cond: l.Uses==1
 		// result: (EQ (TEQshiftRL x y [c]) yes no)
-		for {
-			v := b.Control
-			if v.Op != OpARMCMPconst {
+		for b.Controls[0].Op == OpARMCMPconst {
+			v_0 := b.Controls[0]
+			if v_0.AuxInt != 0 {
 				break
 			}
-			if v.AuxInt != 0 {
-				break
-			}
-			l := v.Args[0]
+			l := v_0.Args[0]
 			if l.Op != OpARMXORshiftRL {
 				break
 			}
 			c := l.AuxInt
-			_ = l.Args[1]
-			x := l.Args[0]
 			y := l.Args[1]
+			x := l.Args[0]
 			if !(l.Uses == 1) {
 				break
 			}
-			b.Kind = BlockARMEQ
-			v0 := b.NewValue0(v.Pos, OpARMTEQshiftRL, types.TypeFlags)
+			b.Reset(BlockARMEQ)
+			v0 := b.NewValue0(v_0.Pos, OpARMTEQshiftRL, types.TypeFlags)
 			v0.AuxInt = c
 			v0.AddArg(x)
 			v0.AddArg(y)
-			b.SetControl(v0)
-			b.Aux = nil
+			b.AddControl(v0)
 			return true
 		}
 		// match: (EQ (CMPconst [0] l:(XORshiftRA x y [c])) yes no)
 		// cond: l.Uses==1
 		// result: (EQ (TEQshiftRA x y [c]) yes no)
-		for {
-			v := b.Control
-			if v.Op != OpARMCMPconst {
+		for b.Controls[0].Op == OpARMCMPconst {
+			v_0 := b.Controls[0]
+			if v_0.AuxInt != 0 {
 				break
 			}
-			if v.AuxInt != 0 {
-				break
-			}
-			l := v.Args[0]
+			l := v_0.Args[0]
 			if l.Op != OpARMXORshiftRA {
 				break
 			}
 			c := l.AuxInt
-			_ = l.Args[1]
-			x := l.Args[0]
 			y := l.Args[1]
+			x := l.Args[0]
 			if !(l.Uses == 1) {
 				break
 			}
-			b.Kind = BlockARMEQ
-			v0 := b.NewValue0(v.Pos, OpARMTEQshiftRA, types.TypeFlags)
+			b.Reset(BlockARMEQ)
+			v0 := b.NewValue0(v_0.Pos, OpARMTEQshiftRA, types.TypeFlags)
 			v0.AuxInt = c
 			v0.AddArg(x)
 			v0.AddArg(y)
-			b.SetControl(v0)
-			b.Aux = nil
+			b.AddControl(v0)
 			return true
 		}
 		// match: (EQ (CMPconst [0] l:(XORshiftLLreg x y z)) yes no)
 		// cond: l.Uses==1
 		// result: (EQ (TEQshiftLLreg x y z) yes no)
-		for {
-			v := b.Control
-			if v.Op != OpARMCMPconst {
+		for b.Controls[0].Op == OpARMCMPconst {
+			v_0 := b.Controls[0]
+			if v_0.AuxInt != 0 {
 				break
 			}
-			if v.AuxInt != 0 {
-				break
-			}
-			l := v.Args[0]
+			l := v_0.Args[0]
 			if l.Op != OpARMXORshiftLLreg {
 				break
 			}
-			_ = l.Args[2]
+			z := l.Args[2]
 			x := l.Args[0]
 			y := l.Args[1]
-			z := l.Args[2]
 			if !(l.Uses == 1) {
 				break
 			}
-			b.Kind = BlockARMEQ
-			v0 := b.NewValue0(v.Pos, OpARMTEQshiftLLreg, types.TypeFlags)
+			b.Reset(BlockARMEQ)
+			v0 := b.NewValue0(v_0.Pos, OpARMTEQshiftLLreg, types.TypeFlags)
 			v0.AddArg(x)
 			v0.AddArg(y)
 			v0.AddArg(z)
-			b.SetControl(v0)
-			b.Aux = nil
+			b.AddControl(v0)
 			return true
 		}
 		// match: (EQ (CMPconst [0] l:(XORshiftRLreg x y z)) yes no)
 		// cond: l.Uses==1
 		// result: (EQ (TEQshiftRLreg x y z) yes no)
-		for {
-			v := b.Control
-			if v.Op != OpARMCMPconst {
+		for b.Controls[0].Op == OpARMCMPconst {
+			v_0 := b.Controls[0]
+			if v_0.AuxInt != 0 {
 				break
 			}
-			if v.AuxInt != 0 {
-				break
-			}
-			l := v.Args[0]
+			l := v_0.Args[0]
 			if l.Op != OpARMXORshiftRLreg {
 				break
 			}
-			_ = l.Args[2]
+			z := l.Args[2]
 			x := l.Args[0]
 			y := l.Args[1]
-			z := l.Args[2]
 			if !(l.Uses == 1) {
 				break
 			}
-			b.Kind = BlockARMEQ
-			v0 := b.NewValue0(v.Pos, OpARMTEQshiftRLreg, types.TypeFlags)
+			b.Reset(BlockARMEQ)
+			v0 := b.NewValue0(v_0.Pos, OpARMTEQshiftRLreg, types.TypeFlags)
 			v0.AddArg(x)
 			v0.AddArg(y)
 			v0.AddArg(z)
-			b.SetControl(v0)
-			b.Aux = nil
+			b.AddControl(v0)
 			return true
 		}
 		// match: (EQ (CMPconst [0] l:(XORshiftRAreg x y z)) yes no)
 		// cond: l.Uses==1
 		// result: (EQ (TEQshiftRAreg x y z) yes no)
-		for {
-			v := b.Control
-			if v.Op != OpARMCMPconst {
+		for b.Controls[0].Op == OpARMCMPconst {
+			v_0 := b.Controls[0]
+			if v_0.AuxInt != 0 {
 				break
 			}
-			if v.AuxInt != 0 {
-				break
-			}
-			l := v.Args[0]
+			l := v_0.Args[0]
 			if l.Op != OpARMXORshiftRAreg {
 				break
 			}
-			_ = l.Args[2]
+			z := l.Args[2]
 			x := l.Args[0]
 			y := l.Args[1]
-			z := l.Args[2]
 			if !(l.Uses == 1) {
 				break
 			}
-			b.Kind = BlockARMEQ
-			v0 := b.NewValue0(v.Pos, OpARMTEQshiftRAreg, types.TypeFlags)
+			b.Reset(BlockARMEQ)
+			v0 := b.NewValue0(v_0.Pos, OpARMTEQshiftRAreg, types.TypeFlags)
 			v0.AddArg(x)
 			v0.AddArg(y)
 			v0.AddArg(z)
-			b.SetControl(v0)
-			b.Aux = nil
+			b.AddControl(v0)
 			return true
 		}
 	case BlockARMGE:
 		// match: (GE (FlagEQ) yes no)
-		// cond:
-		// result: (First nil yes no)
-		for {
-			v := b.Control
-			if v.Op != OpARMFlagEQ {
-				break
-			}
-			b.Kind = BlockFirst
-			b.SetControl(nil)
-			b.Aux = nil
+		// result: (First yes no)
+		for b.Controls[0].Op == OpARMFlagEQ {
+			b.Reset(BlockFirst)
 			return true
 		}
 		// match: (GE (FlagLT_ULT) yes no)
-		// cond:
-		// result: (First nil no yes)
-		for {
-			v := b.Control
-			if v.Op != OpARMFlagLT_ULT {
-				break
-			}
-			b.Kind = BlockFirst
-			b.SetControl(nil)
-			b.Aux = nil
+		// result: (First no yes)
+		for b.Controls[0].Op == OpARMFlagLT_ULT {
+			b.Reset(BlockFirst)
 			b.swapSuccessors()
 			return true
 		}
 		// match: (GE (FlagLT_UGT) yes no)
-		// cond:
-		// result: (First nil no yes)
-		for {
-			v := b.Control
-			if v.Op != OpARMFlagLT_UGT {
-				break
-			}
-			b.Kind = BlockFirst
-			b.SetControl(nil)
-			b.Aux = nil
+		// result: (First no yes)
+		for b.Controls[0].Op == OpARMFlagLT_UGT {
+			b.Reset(BlockFirst)
 			b.swapSuccessors()
 			return true
 		}
 		// match: (GE (FlagGT_ULT) yes no)
-		// cond:
-		// result: (First nil yes no)
-		for {
-			v := b.Control
-			if v.Op != OpARMFlagGT_ULT {
-				break
-			}
-			b.Kind = BlockFirst
-			b.SetControl(nil)
-			b.Aux = nil
+		// result: (First yes no)
+		for b.Controls[0].Op == OpARMFlagGT_ULT {
+			b.Reset(BlockFirst)
 			return true
 		}
 		// match: (GE (FlagGT_UGT) yes no)
-		// cond:
-		// result: (First nil yes no)
-		for {
-			v := b.Control
-			if v.Op != OpARMFlagGT_UGT {
-				break
-			}
-			b.Kind = BlockFirst
-			b.SetControl(nil)
-			b.Aux = nil
+		// result: (First yes no)
+		for b.Controls[0].Op == OpARMFlagGT_UGT {
+			b.Reset(BlockFirst)
 			return true
 		}
 		// match: (GE (InvertFlags cmp) yes no)
-		// cond:
 		// result: (LE cmp yes no)
-		for {
-			v := b.Control
-			if v.Op != OpARMInvertFlags {
-				break
-			}
-			cmp := v.Args[0]
-			b.Kind = BlockARMLE
-			b.SetControl(cmp)
-			b.Aux = nil
+		for b.Controls[0].Op == OpARMInvertFlags {
+			v_0 := b.Controls[0]
+			cmp := v_0.Args[0]
+			b.Reset(BlockARMLE)
+			b.AddControl(cmp)
 			return true
 		}
 		// match: (GE (CMPconst [0] l:(SUB x y)) yes no)
 		// cond: l.Uses==1
 		// result: (GE (CMP x y) yes no)
-		for {
-			v := b.Control
-			if v.Op != OpARMCMPconst {
+		for b.Controls[0].Op == OpARMCMPconst {
+			v_0 := b.Controls[0]
+			if v_0.AuxInt != 0 {
 				break
 			}
-			if v.AuxInt != 0 {
-				break
-			}
-			l := v.Args[0]
+			l := v_0.Args[0]
 			if l.Op != OpARMSUB {
 				break
 			}
-			_ = l.Args[1]
-			x := l.Args[0]
 			y := l.Args[1]
+			x := l.Args[0]
 			if !(l.Uses == 1) {
 				break
 			}
-			b.Kind = BlockARMGE
-			v0 := b.NewValue0(v.Pos, OpARMCMP, types.TypeFlags)
+			b.Reset(BlockARMGE)
+			v0 := b.NewValue0(v_0.Pos, OpARMCMP, types.TypeFlags)
 			v0.AddArg(x)
 			v0.AddArg(y)
-			b.SetControl(v0)
-			b.Aux = nil
+			b.AddControl(v0)
 			return true
 		}
 		// match: (GE (CMPconst [0] l:(MULS x y a)) yes no)
 		// cond: l.Uses==1
 		// result: (GE (CMP a (MUL <x.Type> x y)) yes no)
-		for {
-			v := b.Control
-			if v.Op != OpARMCMPconst {
+		for b.Controls[0].Op == OpARMCMPconst {
+			v_0 := b.Controls[0]
+			if v_0.AuxInt != 0 {
 				break
 			}
-			if v.AuxInt != 0 {
-				break
-			}
-			l := v.Args[0]
+			l := v_0.Args[0]
 			if l.Op != OpARMMULS {
 				break
 			}
-			_ = l.Args[2]
+			a := l.Args[2]
 			x := l.Args[0]
 			y := l.Args[1]
-			a := l.Args[2]
 			if !(l.Uses == 1) {
 				break
 			}
-			b.Kind = BlockARMGE
-			v0 := b.NewValue0(v.Pos, OpARMCMP, types.TypeFlags)
+			b.Reset(BlockARMGE)
+			v0 := b.NewValue0(v_0.Pos, OpARMCMP, types.TypeFlags)
 			v0.AddArg(a)
-			v1 := b.NewValue0(v.Pos, OpARMMUL, x.Type)
+			v1 := b.NewValue0(v_0.Pos, OpARMMUL, x.Type)
 			v1.AddArg(x)
 			v1.AddArg(y)
 			v0.AddArg(v1)
-			b.SetControl(v0)
-			b.Aux = nil
+			b.AddControl(v0)
 			return true
 		}
 		// match: (GE (CMPconst [0] l:(SUBconst [c] x)) yes no)
 		// cond: l.Uses==1
 		// result: (GE (CMPconst [c] x) yes no)
-		for {
-			v := b.Control
-			if v.Op != OpARMCMPconst {
+		for b.Controls[0].Op == OpARMCMPconst {
+			v_0 := b.Controls[0]
+			if v_0.AuxInt != 0 {
 				break
 			}
-			if v.AuxInt != 0 {
-				break
-			}
-			l := v.Args[0]
+			l := v_0.Args[0]
 			if l.Op != OpARMSUBconst {
 				break
 			}
@@ -23514,274 +21686,230 @@ func rewriteBlockARM(b *Block) bool {
 			if !(l.Uses == 1) {
 				break
 			}
-			b.Kind = BlockARMGE
-			v0 := b.NewValue0(v.Pos, OpARMCMPconst, types.TypeFlags)
+			b.Reset(BlockARMGE)
+			v0 := b.NewValue0(v_0.Pos, OpARMCMPconst, types.TypeFlags)
 			v0.AuxInt = c
 			v0.AddArg(x)
-			b.SetControl(v0)
-			b.Aux = nil
+			b.AddControl(v0)
 			return true
 		}
 		// match: (GE (CMPconst [0] l:(SUBshiftLL x y [c])) yes no)
 		// cond: l.Uses==1
 		// result: (GE (CMPshiftLL x y [c]) yes no)
-		for {
-			v := b.Control
-			if v.Op != OpARMCMPconst {
+		for b.Controls[0].Op == OpARMCMPconst {
+			v_0 := b.Controls[0]
+			if v_0.AuxInt != 0 {
 				break
 			}
-			if v.AuxInt != 0 {
-				break
-			}
-			l := v.Args[0]
+			l := v_0.Args[0]
 			if l.Op != OpARMSUBshiftLL {
 				break
 			}
 			c := l.AuxInt
-			_ = l.Args[1]
-			x := l.Args[0]
 			y := l.Args[1]
+			x := l.Args[0]
 			if !(l.Uses == 1) {
 				break
 			}
-			b.Kind = BlockARMGE
-			v0 := b.NewValue0(v.Pos, OpARMCMPshiftLL, types.TypeFlags)
+			b.Reset(BlockARMGE)
+			v0 := b.NewValue0(v_0.Pos, OpARMCMPshiftLL, types.TypeFlags)
 			v0.AuxInt = c
 			v0.AddArg(x)
 			v0.AddArg(y)
-			b.SetControl(v0)
-			b.Aux = nil
+			b.AddControl(v0)
 			return true
 		}
 		// match: (GE (CMPconst [0] l:(SUBshiftRL x y [c])) yes no)
 		// cond: l.Uses==1
 		// result: (GE (CMPshiftRL x y [c]) yes no)
-		for {
-			v := b.Control
-			if v.Op != OpARMCMPconst {
+		for b.Controls[0].Op == OpARMCMPconst {
+			v_0 := b.Controls[0]
+			if v_0.AuxInt != 0 {
 				break
 			}
-			if v.AuxInt != 0 {
-				break
-			}
-			l := v.Args[0]
+			l := v_0.Args[0]
 			if l.Op != OpARMSUBshiftRL {
 				break
 			}
 			c := l.AuxInt
-			_ = l.Args[1]
-			x := l.Args[0]
 			y := l.Args[1]
+			x := l.Args[0]
 			if !(l.Uses == 1) {
 				break
 			}
-			b.Kind = BlockARMGE
-			v0 := b.NewValue0(v.Pos, OpARMCMPshiftRL, types.TypeFlags)
+			b.Reset(BlockARMGE)
+			v0 := b.NewValue0(v_0.Pos, OpARMCMPshiftRL, types.TypeFlags)
 			v0.AuxInt = c
 			v0.AddArg(x)
 			v0.AddArg(y)
-			b.SetControl(v0)
-			b.Aux = nil
+			b.AddControl(v0)
 			return true
 		}
 		// match: (GE (CMPconst [0] l:(SUBshiftRA x y [c])) yes no)
 		// cond: l.Uses==1
 		// result: (GE (CMPshiftRA x y [c]) yes no)
-		for {
-			v := b.Control
-			if v.Op != OpARMCMPconst {
+		for b.Controls[0].Op == OpARMCMPconst {
+			v_0 := b.Controls[0]
+			if v_0.AuxInt != 0 {
 				break
 			}
-			if v.AuxInt != 0 {
-				break
-			}
-			l := v.Args[0]
+			l := v_0.Args[0]
 			if l.Op != OpARMSUBshiftRA {
 				break
 			}
 			c := l.AuxInt
-			_ = l.Args[1]
-			x := l.Args[0]
 			y := l.Args[1]
+			x := l.Args[0]
 			if !(l.Uses == 1) {
 				break
 			}
-			b.Kind = BlockARMGE
-			v0 := b.NewValue0(v.Pos, OpARMCMPshiftRA, types.TypeFlags)
+			b.Reset(BlockARMGE)
+			v0 := b.NewValue0(v_0.Pos, OpARMCMPshiftRA, types.TypeFlags)
 			v0.AuxInt = c
 			v0.AddArg(x)
 			v0.AddArg(y)
-			b.SetControl(v0)
-			b.Aux = nil
+			b.AddControl(v0)
 			return true
 		}
 		// match: (GE (CMPconst [0] l:(SUBshiftLLreg x y z)) yes no)
 		// cond: l.Uses==1
 		// result: (GE (CMPshiftLLreg x y z) yes no)
-		for {
-			v := b.Control
-			if v.Op != OpARMCMPconst {
+		for b.Controls[0].Op == OpARMCMPconst {
+			v_0 := b.Controls[0]
+			if v_0.AuxInt != 0 {
 				break
 			}
-			if v.AuxInt != 0 {
-				break
-			}
-			l := v.Args[0]
+			l := v_0.Args[0]
 			if l.Op != OpARMSUBshiftLLreg {
 				break
 			}
-			_ = l.Args[2]
+			z := l.Args[2]
 			x := l.Args[0]
 			y := l.Args[1]
-			z := l.Args[2]
 			if !(l.Uses == 1) {
 				break
 			}
-			b.Kind = BlockARMGE
-			v0 := b.NewValue0(v.Pos, OpARMCMPshiftLLreg, types.TypeFlags)
+			b.Reset(BlockARMGE)
+			v0 := b.NewValue0(v_0.Pos, OpARMCMPshiftLLreg, types.TypeFlags)
 			v0.AddArg(x)
 			v0.AddArg(y)
 			v0.AddArg(z)
-			b.SetControl(v0)
-			b.Aux = nil
+			b.AddControl(v0)
 			return true
 		}
 		// match: (GE (CMPconst [0] l:(SUBshiftRLreg x y z)) yes no)
 		// cond: l.Uses==1
 		// result: (GE (CMPshiftRLreg x y z) yes no)
-		for {
-			v := b.Control
-			if v.Op != OpARMCMPconst {
+		for b.Controls[0].Op == OpARMCMPconst {
+			v_0 := b.Controls[0]
+			if v_0.AuxInt != 0 {
 				break
 			}
-			if v.AuxInt != 0 {
-				break
-			}
-			l := v.Args[0]
+			l := v_0.Args[0]
 			if l.Op != OpARMSUBshiftRLreg {
 				break
 			}
-			_ = l.Args[2]
+			z := l.Args[2]
 			x := l.Args[0]
 			y := l.Args[1]
-			z := l.Args[2]
 			if !(l.Uses == 1) {
 				break
 			}
-			b.Kind = BlockARMGE
-			v0 := b.NewValue0(v.Pos, OpARMCMPshiftRLreg, types.TypeFlags)
+			b.Reset(BlockARMGE)
+			v0 := b.NewValue0(v_0.Pos, OpARMCMPshiftRLreg, types.TypeFlags)
 			v0.AddArg(x)
 			v0.AddArg(y)
 			v0.AddArg(z)
-			b.SetControl(v0)
-			b.Aux = nil
+			b.AddControl(v0)
 			return true
 		}
 		// match: (GE (CMPconst [0] l:(SUBshiftRAreg x y z)) yes no)
 		// cond: l.Uses==1
 		// result: (GE (CMPshiftRAreg x y z) yes no)
-		for {
-			v := b.Control
-			if v.Op != OpARMCMPconst {
+		for b.Controls[0].Op == OpARMCMPconst {
+			v_0 := b.Controls[0]
+			if v_0.AuxInt != 0 {
 				break
 			}
-			if v.AuxInt != 0 {
-				break
-			}
-			l := v.Args[0]
+			l := v_0.Args[0]
 			if l.Op != OpARMSUBshiftRAreg {
 				break
 			}
-			_ = l.Args[2]
+			z := l.Args[2]
 			x := l.Args[0]
 			y := l.Args[1]
-			z := l.Args[2]
 			if !(l.Uses == 1) {
 				break
 			}
-			b.Kind = BlockARMGE
-			v0 := b.NewValue0(v.Pos, OpARMCMPshiftRAreg, types.TypeFlags)
+			b.Reset(BlockARMGE)
+			v0 := b.NewValue0(v_0.Pos, OpARMCMPshiftRAreg, types.TypeFlags)
 			v0.AddArg(x)
 			v0.AddArg(y)
 			v0.AddArg(z)
-			b.SetControl(v0)
-			b.Aux = nil
+			b.AddControl(v0)
 			return true
 		}
 		// match: (GE (CMPconst [0] l:(ADD x y)) yes no)
 		// cond: l.Uses==1
 		// result: (GE (CMN x y) yes no)
-		for {
-			v := b.Control
-			if v.Op != OpARMCMPconst {
+		for b.Controls[0].Op == OpARMCMPconst {
+			v_0 := b.Controls[0]
+			if v_0.AuxInt != 0 {
 				break
 			}
-			if v.AuxInt != 0 {
-				break
-			}
-			l := v.Args[0]
+			l := v_0.Args[0]
 			if l.Op != OpARMADD {
 				break
 			}
-			_ = l.Args[1]
-			x := l.Args[0]
 			y := l.Args[1]
+			x := l.Args[0]
 			if !(l.Uses == 1) {
 				break
 			}
-			b.Kind = BlockARMGE
-			v0 := b.NewValue0(v.Pos, OpARMCMN, types.TypeFlags)
+			b.Reset(BlockARMGE)
+			v0 := b.NewValue0(v_0.Pos, OpARMCMN, types.TypeFlags)
 			v0.AddArg(x)
 			v0.AddArg(y)
-			b.SetControl(v0)
-			b.Aux = nil
+			b.AddControl(v0)
 			return true
 		}
 		// match: (GE (CMPconst [0] l:(MULA x y a)) yes no)
 		// cond: l.Uses==1
 		// result: (GE (CMN a (MUL <x.Type> x y)) yes no)
-		for {
-			v := b.Control
-			if v.Op != OpARMCMPconst {
+		for b.Controls[0].Op == OpARMCMPconst {
+			v_0 := b.Controls[0]
+			if v_0.AuxInt != 0 {
 				break
 			}
-			if v.AuxInt != 0 {
-				break
-			}
-			l := v.Args[0]
+			l := v_0.Args[0]
 			if l.Op != OpARMMULA {
 				break
 			}
-			_ = l.Args[2]
+			a := l.Args[2]
 			x := l.Args[0]
 			y := l.Args[1]
-			a := l.Args[2]
 			if !(l.Uses == 1) {
 				break
 			}
-			b.Kind = BlockARMGE
-			v0 := b.NewValue0(v.Pos, OpARMCMN, types.TypeFlags)
+			b.Reset(BlockARMGE)
+			v0 := b.NewValue0(v_0.Pos, OpARMCMN, types.TypeFlags)
 			v0.AddArg(a)
-			v1 := b.NewValue0(v.Pos, OpARMMUL, x.Type)
+			v1 := b.NewValue0(v_0.Pos, OpARMMUL, x.Type)
 			v1.AddArg(x)
 			v1.AddArg(y)
 			v0.AddArg(v1)
-			b.SetControl(v0)
-			b.Aux = nil
+			b.AddControl(v0)
 			return true
 		}
 		// match: (GE (CMPconst [0] l:(ADDconst [c] x)) yes no)
 		// cond: l.Uses==1
 		// result: (GE (CMNconst [c] x) yes no)
-		for {
-			v := b.Control
-			if v.Op != OpARMCMPconst {
+		for b.Controls[0].Op == OpARMCMPconst {
+			v_0 := b.Controls[0]
+			if v_0.AuxInt != 0 {
 				break
 			}
-			if v.AuxInt != 0 {
-				break
-			}
-			l := v.Args[0]
+			l := v_0.Args[0]
 			if l.Op != OpARMADDconst {
 				break
 			}
@@ -23790,241 +21918,202 @@ func rewriteBlockARM(b *Block) bool {
 			if !(l.Uses == 1) {
 				break
 			}
-			b.Kind = BlockARMGE
-			v0 := b.NewValue0(v.Pos, OpARMCMNconst, types.TypeFlags)
+			b.Reset(BlockARMGE)
+			v0 := b.NewValue0(v_0.Pos, OpARMCMNconst, types.TypeFlags)
 			v0.AuxInt = c
 			v0.AddArg(x)
-			b.SetControl(v0)
-			b.Aux = nil
+			b.AddControl(v0)
 			return true
 		}
 		// match: (GE (CMPconst [0] l:(ADDshiftLL x y [c])) yes no)
 		// cond: l.Uses==1
 		// result: (GE (CMNshiftLL x y [c]) yes no)
-		for {
-			v := b.Control
-			if v.Op != OpARMCMPconst {
+		for b.Controls[0].Op == OpARMCMPconst {
+			v_0 := b.Controls[0]
+			if v_0.AuxInt != 0 {
 				break
 			}
-			if v.AuxInt != 0 {
-				break
-			}
-			l := v.Args[0]
+			l := v_0.Args[0]
 			if l.Op != OpARMADDshiftLL {
 				break
 			}
 			c := l.AuxInt
-			_ = l.Args[1]
-			x := l.Args[0]
 			y := l.Args[1]
+			x := l.Args[0]
 			if !(l.Uses == 1) {
 				break
 			}
-			b.Kind = BlockARMGE
-			v0 := b.NewValue0(v.Pos, OpARMCMNshiftLL, types.TypeFlags)
+			b.Reset(BlockARMGE)
+			v0 := b.NewValue0(v_0.Pos, OpARMCMNshiftLL, types.TypeFlags)
 			v0.AuxInt = c
 			v0.AddArg(x)
 			v0.AddArg(y)
-			b.SetControl(v0)
-			b.Aux = nil
+			b.AddControl(v0)
 			return true
 		}
 		// match: (GE (CMPconst [0] l:(ADDshiftRL x y [c])) yes no)
 		// cond: l.Uses==1
 		// result: (GE (CMNshiftRL x y [c]) yes no)
-		for {
-			v := b.Control
-			if v.Op != OpARMCMPconst {
+		for b.Controls[0].Op == OpARMCMPconst {
+			v_0 := b.Controls[0]
+			if v_0.AuxInt != 0 {
 				break
 			}
-			if v.AuxInt != 0 {
-				break
-			}
-			l := v.Args[0]
+			l := v_0.Args[0]
 			if l.Op != OpARMADDshiftRL {
 				break
 			}
 			c := l.AuxInt
-			_ = l.Args[1]
-			x := l.Args[0]
 			y := l.Args[1]
+			x := l.Args[0]
 			if !(l.Uses == 1) {
 				break
 			}
-			b.Kind = BlockARMGE
-			v0 := b.NewValue0(v.Pos, OpARMCMNshiftRL, types.TypeFlags)
+			b.Reset(BlockARMGE)
+			v0 := b.NewValue0(v_0.Pos, OpARMCMNshiftRL, types.TypeFlags)
 			v0.AuxInt = c
 			v0.AddArg(x)
 			v0.AddArg(y)
-			b.SetControl(v0)
-			b.Aux = nil
+			b.AddControl(v0)
 			return true
 		}
 		// match: (GE (CMPconst [0] l:(ADDshiftRA x y [c])) yes no)
 		// cond: l.Uses==1
 		// result: (GE (CMNshiftRA x y [c]) yes no)
-		for {
-			v := b.Control
-			if v.Op != OpARMCMPconst {
+		for b.Controls[0].Op == OpARMCMPconst {
+			v_0 := b.Controls[0]
+			if v_0.AuxInt != 0 {
 				break
 			}
-			if v.AuxInt != 0 {
-				break
-			}
-			l := v.Args[0]
+			l := v_0.Args[0]
 			if l.Op != OpARMADDshiftRA {
 				break
 			}
 			c := l.AuxInt
-			_ = l.Args[1]
-			x := l.Args[0]
 			y := l.Args[1]
+			x := l.Args[0]
 			if !(l.Uses == 1) {
 				break
 			}
-			b.Kind = BlockARMGE
-			v0 := b.NewValue0(v.Pos, OpARMCMNshiftRA, types.TypeFlags)
+			b.Reset(BlockARMGE)
+			v0 := b.NewValue0(v_0.Pos, OpARMCMNshiftRA, types.TypeFlags)
 			v0.AuxInt = c
 			v0.AddArg(x)
 			v0.AddArg(y)
-			b.SetControl(v0)
-			b.Aux = nil
+			b.AddControl(v0)
 			return true
 		}
 		// match: (GE (CMPconst [0] l:(ADDshiftLLreg x y z)) yes no)
 		// cond: l.Uses==1
 		// result: (GE (CMNshiftLLreg x y z) yes no)
-		for {
-			v := b.Control
-			if v.Op != OpARMCMPconst {
+		for b.Controls[0].Op == OpARMCMPconst {
+			v_0 := b.Controls[0]
+			if v_0.AuxInt != 0 {
 				break
 			}
-			if v.AuxInt != 0 {
-				break
-			}
-			l := v.Args[0]
+			l := v_0.Args[0]
 			if l.Op != OpARMADDshiftLLreg {
 				break
 			}
-			_ = l.Args[2]
+			z := l.Args[2]
 			x := l.Args[0]
 			y := l.Args[1]
-			z := l.Args[2]
 			if !(l.Uses == 1) {
 				break
 			}
-			b.Kind = BlockARMGE
-			v0 := b.NewValue0(v.Pos, OpARMCMNshiftLLreg, types.TypeFlags)
+			b.Reset(BlockARMGE)
+			v0 := b.NewValue0(v_0.Pos, OpARMCMNshiftLLreg, types.TypeFlags)
 			v0.AddArg(x)
 			v0.AddArg(y)
 			v0.AddArg(z)
-			b.SetControl(v0)
-			b.Aux = nil
+			b.AddControl(v0)
 			return true
 		}
 		// match: (GE (CMPconst [0] l:(ADDshiftRLreg x y z)) yes no)
 		// cond: l.Uses==1
 		// result: (GE (CMNshiftRLreg x y z) yes no)
-		for {
-			v := b.Control
-			if v.Op != OpARMCMPconst {
+		for b.Controls[0].Op == OpARMCMPconst {
+			v_0 := b.Controls[0]
+			if v_0.AuxInt != 0 {
 				break
 			}
-			if v.AuxInt != 0 {
-				break
-			}
-			l := v.Args[0]
+			l := v_0.Args[0]
 			if l.Op != OpARMADDshiftRLreg {
 				break
 			}
-			_ = l.Args[2]
+			z := l.Args[2]
 			x := l.Args[0]
 			y := l.Args[1]
-			z := l.Args[2]
 			if !(l.Uses == 1) {
 				break
 			}
-			b.Kind = BlockARMGE
-			v0 := b.NewValue0(v.Pos, OpARMCMNshiftRLreg, types.TypeFlags)
+			b.Reset(BlockARMGE)
+			v0 := b.NewValue0(v_0.Pos, OpARMCMNshiftRLreg, types.TypeFlags)
 			v0.AddArg(x)
 			v0.AddArg(y)
 			v0.AddArg(z)
-			b.SetControl(v0)
-			b.Aux = nil
+			b.AddControl(v0)
 			return true
 		}
 		// match: (GE (CMPconst [0] l:(ADDshiftRAreg x y z)) yes no)
 		// cond: l.Uses==1
 		// result: (GE (CMNshiftRAreg x y z) yes no)
-		for {
-			v := b.Control
-			if v.Op != OpARMCMPconst {
+		for b.Controls[0].Op == OpARMCMPconst {
+			v_0 := b.Controls[0]
+			if v_0.AuxInt != 0 {
 				break
 			}
-			if v.AuxInt != 0 {
-				break
-			}
-			l := v.Args[0]
+			l := v_0.Args[0]
 			if l.Op != OpARMADDshiftRAreg {
 				break
 			}
-			_ = l.Args[2]
+			z := l.Args[2]
 			x := l.Args[0]
 			y := l.Args[1]
-			z := l.Args[2]
 			if !(l.Uses == 1) {
 				break
 			}
-			b.Kind = BlockARMGE
-			v0 := b.NewValue0(v.Pos, OpARMCMNshiftRAreg, types.TypeFlags)
+			b.Reset(BlockARMGE)
+			v0 := b.NewValue0(v_0.Pos, OpARMCMNshiftRAreg, types.TypeFlags)
 			v0.AddArg(x)
 			v0.AddArg(y)
 			v0.AddArg(z)
-			b.SetControl(v0)
-			b.Aux = nil
+			b.AddControl(v0)
 			return true
 		}
 		// match: (GE (CMPconst [0] l:(AND x y)) yes no)
 		// cond: l.Uses==1
 		// result: (GE (TST x y) yes no)
-		for {
-			v := b.Control
-			if v.Op != OpARMCMPconst {
+		for b.Controls[0].Op == OpARMCMPconst {
+			v_0 := b.Controls[0]
+			if v_0.AuxInt != 0 {
 				break
 			}
-			if v.AuxInt != 0 {
-				break
-			}
-			l := v.Args[0]
+			l := v_0.Args[0]
 			if l.Op != OpARMAND {
 				break
 			}
-			_ = l.Args[1]
-			x := l.Args[0]
 			y := l.Args[1]
+			x := l.Args[0]
 			if !(l.Uses == 1) {
 				break
 			}
-			b.Kind = BlockARMGE
-			v0 := b.NewValue0(v.Pos, OpARMTST, types.TypeFlags)
+			b.Reset(BlockARMGE)
+			v0 := b.NewValue0(v_0.Pos, OpARMTST, types.TypeFlags)
 			v0.AddArg(x)
 			v0.AddArg(y)
-			b.SetControl(v0)
-			b.Aux = nil
+			b.AddControl(v0)
 			return true
 		}
 		// match: (GE (CMPconst [0] l:(ANDconst [c] x)) yes no)
 		// cond: l.Uses==1
 		// result: (GE (TSTconst [c] x) yes no)
-		for {
-			v := b.Control
-			if v.Op != OpARMCMPconst {
+		for b.Controls[0].Op == OpARMCMPconst {
+			v_0 := b.Controls[0]
+			if v_0.AuxInt != 0 {
 				break
 			}
-			if v.AuxInt != 0 {
-				break
-			}
-			l := v.Args[0]
+			l := v_0.Args[0]
 			if l.Op != OpARMANDconst {
 				break
 			}
@@ -24033,241 +22122,202 @@ func rewriteBlockARM(b *Block) bool {
 			if !(l.Uses == 1) {
 				break
 			}
-			b.Kind = BlockARMGE
-			v0 := b.NewValue0(v.Pos, OpARMTSTconst, types.TypeFlags)
+			b.Reset(BlockARMGE)
+			v0 := b.NewValue0(v_0.Pos, OpARMTSTconst, types.TypeFlags)
 			v0.AuxInt = c
 			v0.AddArg(x)
-			b.SetControl(v0)
-			b.Aux = nil
+			b.AddControl(v0)
 			return true
 		}
 		// match: (GE (CMPconst [0] l:(ANDshiftLL x y [c])) yes no)
 		// cond: l.Uses==1
 		// result: (GE (TSTshiftLL x y [c]) yes no)
-		for {
-			v := b.Control
-			if v.Op != OpARMCMPconst {
+		for b.Controls[0].Op == OpARMCMPconst {
+			v_0 := b.Controls[0]
+			if v_0.AuxInt != 0 {
 				break
 			}
-			if v.AuxInt != 0 {
-				break
-			}
-			l := v.Args[0]
+			l := v_0.Args[0]
 			if l.Op != OpARMANDshiftLL {
 				break
 			}
 			c := l.AuxInt
-			_ = l.Args[1]
-			x := l.Args[0]
 			y := l.Args[1]
+			x := l.Args[0]
 			if !(l.Uses == 1) {
 				break
 			}
-			b.Kind = BlockARMGE
-			v0 := b.NewValue0(v.Pos, OpARMTSTshiftLL, types.TypeFlags)
+			b.Reset(BlockARMGE)
+			v0 := b.NewValue0(v_0.Pos, OpARMTSTshiftLL, types.TypeFlags)
 			v0.AuxInt = c
 			v0.AddArg(x)
 			v0.AddArg(y)
-			b.SetControl(v0)
-			b.Aux = nil
+			b.AddControl(v0)
 			return true
 		}
 		// match: (GE (CMPconst [0] l:(ANDshiftRL x y [c])) yes no)
 		// cond: l.Uses==1
 		// result: (GE (TSTshiftRL x y [c]) yes no)
-		for {
-			v := b.Control
-			if v.Op != OpARMCMPconst {
+		for b.Controls[0].Op == OpARMCMPconst {
+			v_0 := b.Controls[0]
+			if v_0.AuxInt != 0 {
 				break
 			}
-			if v.AuxInt != 0 {
-				break
-			}
-			l := v.Args[0]
+			l := v_0.Args[0]
 			if l.Op != OpARMANDshiftRL {
 				break
 			}
 			c := l.AuxInt
-			_ = l.Args[1]
-			x := l.Args[0]
 			y := l.Args[1]
+			x := l.Args[0]
 			if !(l.Uses == 1) {
 				break
 			}
-			b.Kind = BlockARMGE
-			v0 := b.NewValue0(v.Pos, OpARMTSTshiftRL, types.TypeFlags)
+			b.Reset(BlockARMGE)
+			v0 := b.NewValue0(v_0.Pos, OpARMTSTshiftRL, types.TypeFlags)
 			v0.AuxInt = c
 			v0.AddArg(x)
 			v0.AddArg(y)
-			b.SetControl(v0)
-			b.Aux = nil
+			b.AddControl(v0)
 			return true
 		}
 		// match: (GE (CMPconst [0] l:(ANDshiftRA x y [c])) yes no)
 		// cond: l.Uses==1
 		// result: (GE (TSTshiftRA x y [c]) yes no)
-		for {
-			v := b.Control
-			if v.Op != OpARMCMPconst {
+		for b.Controls[0].Op == OpARMCMPconst {
+			v_0 := b.Controls[0]
+			if v_0.AuxInt != 0 {
 				break
 			}
-			if v.AuxInt != 0 {
-				break
-			}
-			l := v.Args[0]
+			l := v_0.Args[0]
 			if l.Op != OpARMANDshiftRA {
 				break
 			}
 			c := l.AuxInt
-			_ = l.Args[1]
-			x := l.Args[0]
 			y := l.Args[1]
+			x := l.Args[0]
 			if !(l.Uses == 1) {
 				break
 			}
-			b.Kind = BlockARMGE
-			v0 := b.NewValue0(v.Pos, OpARMTSTshiftRA, types.TypeFlags)
+			b.Reset(BlockARMGE)
+			v0 := b.NewValue0(v_0.Pos, OpARMTSTshiftRA, types.TypeFlags)
 			v0.AuxInt = c
 			v0.AddArg(x)
 			v0.AddArg(y)
-			b.SetControl(v0)
-			b.Aux = nil
+			b.AddControl(v0)
 			return true
 		}
 		// match: (GE (CMPconst [0] l:(ANDshiftLLreg x y z)) yes no)
 		// cond: l.Uses==1
 		// result: (GE (TSTshiftLLreg x y z) yes no)
-		for {
-			v := b.Control
-			if v.Op != OpARMCMPconst {
+		for b.Controls[0].Op == OpARMCMPconst {
+			v_0 := b.Controls[0]
+			if v_0.AuxInt != 0 {
 				break
 			}
-			if v.AuxInt != 0 {
-				break
-			}
-			l := v.Args[0]
+			l := v_0.Args[0]
 			if l.Op != OpARMANDshiftLLreg {
 				break
 			}
-			_ = l.Args[2]
+			z := l.Args[2]
 			x := l.Args[0]
 			y := l.Args[1]
-			z := l.Args[2]
 			if !(l.Uses == 1) {
 				break
 			}
-			b.Kind = BlockARMGE
-			v0 := b.NewValue0(v.Pos, OpARMTSTshiftLLreg, types.TypeFlags)
+			b.Reset(BlockARMGE)
+			v0 := b.NewValue0(v_0.Pos, OpARMTSTshiftLLreg, types.TypeFlags)
 			v0.AddArg(x)
 			v0.AddArg(y)
 			v0.AddArg(z)
-			b.SetControl(v0)
-			b.Aux = nil
+			b.AddControl(v0)
 			return true
 		}
 		// match: (GE (CMPconst [0] l:(ANDshiftRLreg x y z)) yes no)
 		// cond: l.Uses==1
 		// result: (GE (TSTshiftRLreg x y z) yes no)
-		for {
-			v := b.Control
-			if v.Op != OpARMCMPconst {
+		for b.Controls[0].Op == OpARMCMPconst {
+			v_0 := b.Controls[0]
+			if v_0.AuxInt != 0 {
 				break
 			}
-			if v.AuxInt != 0 {
-				break
-			}
-			l := v.Args[0]
+			l := v_0.Args[0]
 			if l.Op != OpARMANDshiftRLreg {
 				break
 			}
-			_ = l.Args[2]
+			z := l.Args[2]
 			x := l.Args[0]
 			y := l.Args[1]
-			z := l.Args[2]
 			if !(l.Uses == 1) {
 				break
 			}
-			b.Kind = BlockARMGE
-			v0 := b.NewValue0(v.Pos, OpARMTSTshiftRLreg, types.TypeFlags)
+			b.Reset(BlockARMGE)
+			v0 := b.NewValue0(v_0.Pos, OpARMTSTshiftRLreg, types.TypeFlags)
 			v0.AddArg(x)
 			v0.AddArg(y)
 			v0.AddArg(z)
-			b.SetControl(v0)
-			b.Aux = nil
+			b.AddControl(v0)
 			return true
 		}
 		// match: (GE (CMPconst [0] l:(ANDshiftRAreg x y z)) yes no)
 		// cond: l.Uses==1
 		// result: (GE (TSTshiftRAreg x y z) yes no)
-		for {
-			v := b.Control
-			if v.Op != OpARMCMPconst {
+		for b.Controls[0].Op == OpARMCMPconst {
+			v_0 := b.Controls[0]
+			if v_0.AuxInt != 0 {
 				break
 			}
-			if v.AuxInt != 0 {
-				break
-			}
-			l := v.Args[0]
+			l := v_0.Args[0]
 			if l.Op != OpARMANDshiftRAreg {
 				break
 			}
-			_ = l.Args[2]
+			z := l.Args[2]
 			x := l.Args[0]
 			y := l.Args[1]
-			z := l.Args[2]
 			if !(l.Uses == 1) {
 				break
 			}
-			b.Kind = BlockARMGE
-			v0 := b.NewValue0(v.Pos, OpARMTSTshiftRAreg, types.TypeFlags)
+			b.Reset(BlockARMGE)
+			v0 := b.NewValue0(v_0.Pos, OpARMTSTshiftRAreg, types.TypeFlags)
 			v0.AddArg(x)
 			v0.AddArg(y)
 			v0.AddArg(z)
-			b.SetControl(v0)
-			b.Aux = nil
+			b.AddControl(v0)
 			return true
 		}
 		// match: (GE (CMPconst [0] l:(XOR x y)) yes no)
 		// cond: l.Uses==1
 		// result: (GE (TEQ x y) yes no)
-		for {
-			v := b.Control
-			if v.Op != OpARMCMPconst {
+		for b.Controls[0].Op == OpARMCMPconst {
+			v_0 := b.Controls[0]
+			if v_0.AuxInt != 0 {
 				break
 			}
-			if v.AuxInt != 0 {
-				break
-			}
-			l := v.Args[0]
+			l := v_0.Args[0]
 			if l.Op != OpARMXOR {
 				break
 			}
-			_ = l.Args[1]
-			x := l.Args[0]
 			y := l.Args[1]
+			x := l.Args[0]
 			if !(l.Uses == 1) {
 				break
 			}
-			b.Kind = BlockARMGE
-			v0 := b.NewValue0(v.Pos, OpARMTEQ, types.TypeFlags)
+			b.Reset(BlockARMGE)
+			v0 := b.NewValue0(v_0.Pos, OpARMTEQ, types.TypeFlags)
 			v0.AddArg(x)
 			v0.AddArg(y)
-			b.SetControl(v0)
-			b.Aux = nil
+			b.AddControl(v0)
 			return true
 		}
 		// match: (GE (CMPconst [0] l:(XORconst [c] x)) yes no)
 		// cond: l.Uses==1
 		// result: (GE (TEQconst [c] x) yes no)
-		for {
-			v := b.Control
-			if v.Op != OpARMCMPconst {
+		for b.Controls[0].Op == OpARMCMPconst {
+			v_0 := b.Controls[0]
+			if v_0.AuxInt != 0 {
 				break
 			}
-			if v.AuxInt != 0 {
-				break
-			}
-			l := v.Args[0]
+			l := v_0.Args[0]
 			if l.Op != OpARMXORconst {
 				break
 			}
@@ -24276,357 +22326,273 @@ func rewriteBlockARM(b *Block) bool {
 			if !(l.Uses == 1) {
 				break
 			}
-			b.Kind = BlockARMGE
-			v0 := b.NewValue0(v.Pos, OpARMTEQconst, types.TypeFlags)
+			b.Reset(BlockARMGE)
+			v0 := b.NewValue0(v_0.Pos, OpARMTEQconst, types.TypeFlags)
 			v0.AuxInt = c
 			v0.AddArg(x)
-			b.SetControl(v0)
-			b.Aux = nil
+			b.AddControl(v0)
 			return true
 		}
 		// match: (GE (CMPconst [0] l:(XORshiftLL x y [c])) yes no)
 		// cond: l.Uses==1
 		// result: (GE (TEQshiftLL x y [c]) yes no)
-		for {
-			v := b.Control
-			if v.Op != OpARMCMPconst {
+		for b.Controls[0].Op == OpARMCMPconst {
+			v_0 := b.Controls[0]
+			if v_0.AuxInt != 0 {
 				break
 			}
-			if v.AuxInt != 0 {
-				break
-			}
-			l := v.Args[0]
+			l := v_0.Args[0]
 			if l.Op != OpARMXORshiftLL {
 				break
 			}
 			c := l.AuxInt
-			_ = l.Args[1]
-			x := l.Args[0]
 			y := l.Args[1]
+			x := l.Args[0]
 			if !(l.Uses == 1) {
 				break
 			}
-			b.Kind = BlockARMGE
-			v0 := b.NewValue0(v.Pos, OpARMTEQshiftLL, types.TypeFlags)
+			b.Reset(BlockARMGE)
+			v0 := b.NewValue0(v_0.Pos, OpARMTEQshiftLL, types.TypeFlags)
 			v0.AuxInt = c
 			v0.AddArg(x)
 			v0.AddArg(y)
-			b.SetControl(v0)
-			b.Aux = nil
+			b.AddControl(v0)
 			return true
 		}
 		// match: (GE (CMPconst [0] l:(XORshiftRL x y [c])) yes no)
 		// cond: l.Uses==1
 		// result: (GE (TEQshiftRL x y [c]) yes no)
-		for {
-			v := b.Control
-			if v.Op != OpARMCMPconst {
+		for b.Controls[0].Op == OpARMCMPconst {
+			v_0 := b.Controls[0]
+			if v_0.AuxInt != 0 {
 				break
 			}
-			if v.AuxInt != 0 {
-				break
-			}
-			l := v.Args[0]
+			l := v_0.Args[0]
 			if l.Op != OpARMXORshiftRL {
 				break
 			}
 			c := l.AuxInt
-			_ = l.Args[1]
-			x := l.Args[0]
 			y := l.Args[1]
+			x := l.Args[0]
 			if !(l.Uses == 1) {
 				break
 			}
-			b.Kind = BlockARMGE
-			v0 := b.NewValue0(v.Pos, OpARMTEQshiftRL, types.TypeFlags)
+			b.Reset(BlockARMGE)
+			v0 := b.NewValue0(v_0.Pos, OpARMTEQshiftRL, types.TypeFlags)
 			v0.AuxInt = c
 			v0.AddArg(x)
 			v0.AddArg(y)
-			b.SetControl(v0)
-			b.Aux = nil
+			b.AddControl(v0)
 			return true
 		}
 		// match: (GE (CMPconst [0] l:(XORshiftRA x y [c])) yes no)
 		// cond: l.Uses==1
 		// result: (GE (TEQshiftRA x y [c]) yes no)
-		for {
-			v := b.Control
-			if v.Op != OpARMCMPconst {
+		for b.Controls[0].Op == OpARMCMPconst {
+			v_0 := b.Controls[0]
+			if v_0.AuxInt != 0 {
 				break
 			}
-			if v.AuxInt != 0 {
-				break
-			}
-			l := v.Args[0]
+			l := v_0.Args[0]
 			if l.Op != OpARMXORshiftRA {
 				break
 			}
 			c := l.AuxInt
-			_ = l.Args[1]
-			x := l.Args[0]
 			y := l.Args[1]
+			x := l.Args[0]
 			if !(l.Uses == 1) {
 				break
 			}
-			b.Kind = BlockARMGE
-			v0 := b.NewValue0(v.Pos, OpARMTEQshiftRA, types.TypeFlags)
+			b.Reset(BlockARMGE)
+			v0 := b.NewValue0(v_0.Pos, OpARMTEQshiftRA, types.TypeFlags)
 			v0.AuxInt = c
 			v0.AddArg(x)
 			v0.AddArg(y)
-			b.SetControl(v0)
-			b.Aux = nil
+			b.AddControl(v0)
 			return true
 		}
 		// match: (GE (CMPconst [0] l:(XORshiftLLreg x y z)) yes no)
 		// cond: l.Uses==1
 		// result: (GE (TEQshiftLLreg x y z) yes no)
-		for {
-			v := b.Control
-			if v.Op != OpARMCMPconst {
+		for b.Controls[0].Op == OpARMCMPconst {
+			v_0 := b.Controls[0]
+			if v_0.AuxInt != 0 {
 				break
 			}
-			if v.AuxInt != 0 {
-				break
-			}
-			l := v.Args[0]
+			l := v_0.Args[0]
 			if l.Op != OpARMXORshiftLLreg {
 				break
 			}
-			_ = l.Args[2]
+			z := l.Args[2]
 			x := l.Args[0]
 			y := l.Args[1]
-			z := l.Args[2]
 			if !(l.Uses == 1) {
 				break
 			}
-			b.Kind = BlockARMGE
-			v0 := b.NewValue0(v.Pos, OpARMTEQshiftLLreg, types.TypeFlags)
+			b.Reset(BlockARMGE)
+			v0 := b.NewValue0(v_0.Pos, OpARMTEQshiftLLreg, types.TypeFlags)
 			v0.AddArg(x)
 			v0.AddArg(y)
 			v0.AddArg(z)
-			b.SetControl(v0)
-			b.Aux = nil
+			b.AddControl(v0)
 			return true
 		}
 		// match: (GE (CMPconst [0] l:(XORshiftRLreg x y z)) yes no)
 		// cond: l.Uses==1
 		// result: (GE (TEQshiftRLreg x y z) yes no)
-		for {
-			v := b.Control
-			if v.Op != OpARMCMPconst {
+		for b.Controls[0].Op == OpARMCMPconst {
+			v_0 := b.Controls[0]
+			if v_0.AuxInt != 0 {
 				break
 			}
-			if v.AuxInt != 0 {
-				break
-			}
-			l := v.Args[0]
+			l := v_0.Args[0]
 			if l.Op != OpARMXORshiftRLreg {
 				break
 			}
-			_ = l.Args[2]
+			z := l.Args[2]
 			x := l.Args[0]
 			y := l.Args[1]
-			z := l.Args[2]
 			if !(l.Uses == 1) {
 				break
 			}
-			b.Kind = BlockARMGE
-			v0 := b.NewValue0(v.Pos, OpARMTEQshiftRLreg, types.TypeFlags)
+			b.Reset(BlockARMGE)
+			v0 := b.NewValue0(v_0.Pos, OpARMTEQshiftRLreg, types.TypeFlags)
 			v0.AddArg(x)
 			v0.AddArg(y)
 			v0.AddArg(z)
-			b.SetControl(v0)
-			b.Aux = nil
+			b.AddControl(v0)
 			return true
 		}
 		// match: (GE (CMPconst [0] l:(XORshiftRAreg x y z)) yes no)
 		// cond: l.Uses==1
 		// result: (GE (TEQshiftRAreg x y z) yes no)
-		for {
-			v := b.Control
-			if v.Op != OpARMCMPconst {
+		for b.Controls[0].Op == OpARMCMPconst {
+			v_0 := b.Controls[0]
+			if v_0.AuxInt != 0 {
 				break
 			}
-			if v.AuxInt != 0 {
-				break
-			}
-			l := v.Args[0]
+			l := v_0.Args[0]
 			if l.Op != OpARMXORshiftRAreg {
 				break
 			}
-			_ = l.Args[2]
+			z := l.Args[2]
 			x := l.Args[0]
 			y := l.Args[1]
-			z := l.Args[2]
 			if !(l.Uses == 1) {
 				break
 			}
-			b.Kind = BlockARMGE
-			v0 := b.NewValue0(v.Pos, OpARMTEQshiftRAreg, types.TypeFlags)
+			b.Reset(BlockARMGE)
+			v0 := b.NewValue0(v_0.Pos, OpARMTEQshiftRAreg, types.TypeFlags)
 			v0.AddArg(x)
 			v0.AddArg(y)
 			v0.AddArg(z)
-			b.SetControl(v0)
-			b.Aux = nil
+			b.AddControl(v0)
 			return true
 		}
 	case BlockARMGT:
 		// match: (GT (FlagEQ) yes no)
-		// cond:
-		// result: (First nil no yes)
-		for {
-			v := b.Control
-			if v.Op != OpARMFlagEQ {
-				break
-			}
-			b.Kind = BlockFirst
-			b.SetControl(nil)
-			b.Aux = nil
+		// result: (First no yes)
+		for b.Controls[0].Op == OpARMFlagEQ {
+			b.Reset(BlockFirst)
 			b.swapSuccessors()
 			return true
 		}
 		// match: (GT (FlagLT_ULT) yes no)
-		// cond:
-		// result: (First nil no yes)
-		for {
-			v := b.Control
-			if v.Op != OpARMFlagLT_ULT {
-				break
-			}
-			b.Kind = BlockFirst
-			b.SetControl(nil)
-			b.Aux = nil
+		// result: (First no yes)
+		for b.Controls[0].Op == OpARMFlagLT_ULT {
+			b.Reset(BlockFirst)
 			b.swapSuccessors()
 			return true
 		}
 		// match: (GT (FlagLT_UGT) yes no)
-		// cond:
-		// result: (First nil no yes)
-		for {
-			v := b.Control
-			if v.Op != OpARMFlagLT_UGT {
-				break
-			}
-			b.Kind = BlockFirst
-			b.SetControl(nil)
-			b.Aux = nil
+		// result: (First no yes)
+		for b.Controls[0].Op == OpARMFlagLT_UGT {
+			b.Reset(BlockFirst)
 			b.swapSuccessors()
 			return true
 		}
 		// match: (GT (FlagGT_ULT) yes no)
-		// cond:
-		// result: (First nil yes no)
-		for {
-			v := b.Control
-			if v.Op != OpARMFlagGT_ULT {
-				break
-			}
-			b.Kind = BlockFirst
-			b.SetControl(nil)
-			b.Aux = nil
+		// result: (First yes no)
+		for b.Controls[0].Op == OpARMFlagGT_ULT {
+			b.Reset(BlockFirst)
 			return true
 		}
 		// match: (GT (FlagGT_UGT) yes no)
-		// cond:
-		// result: (First nil yes no)
-		for {
-			v := b.Control
-			if v.Op != OpARMFlagGT_UGT {
-				break
-			}
-			b.Kind = BlockFirst
-			b.SetControl(nil)
-			b.Aux = nil
+		// result: (First yes no)
+		for b.Controls[0].Op == OpARMFlagGT_UGT {
+			b.Reset(BlockFirst)
 			return true
 		}
 		// match: (GT (InvertFlags cmp) yes no)
-		// cond:
 		// result: (LT cmp yes no)
-		for {
-			v := b.Control
-			if v.Op != OpARMInvertFlags {
-				break
-			}
-			cmp := v.Args[0]
-			b.Kind = BlockARMLT
-			b.SetControl(cmp)
-			b.Aux = nil
+		for b.Controls[0].Op == OpARMInvertFlags {
+			v_0 := b.Controls[0]
+			cmp := v_0.Args[0]
+			b.Reset(BlockARMLT)
+			b.AddControl(cmp)
 			return true
 		}
 		// match: (GT (CMPconst [0] l:(SUB x y)) yes no)
 		// cond: l.Uses==1
 		// result: (GT (CMP x y) yes no)
-		for {
-			v := b.Control
-			if v.Op != OpARMCMPconst {
+		for b.Controls[0].Op == OpARMCMPconst {
+			v_0 := b.Controls[0]
+			if v_0.AuxInt != 0 {
 				break
 			}
-			if v.AuxInt != 0 {
-				break
-			}
-			l := v.Args[0]
+			l := v_0.Args[0]
 			if l.Op != OpARMSUB {
 				break
 			}
-			_ = l.Args[1]
-			x := l.Args[0]
 			y := l.Args[1]
+			x := l.Args[0]
 			if !(l.Uses == 1) {
 				break
 			}
-			b.Kind = BlockARMGT
-			v0 := b.NewValue0(v.Pos, OpARMCMP, types.TypeFlags)
+			b.Reset(BlockARMGT)
+			v0 := b.NewValue0(v_0.Pos, OpARMCMP, types.TypeFlags)
 			v0.AddArg(x)
 			v0.AddArg(y)
-			b.SetControl(v0)
-			b.Aux = nil
+			b.AddControl(v0)
 			return true
 		}
 		// match: (GT (CMPconst [0] l:(MULS x y a)) yes no)
 		// cond: l.Uses==1
 		// result: (GT (CMP a (MUL <x.Type> x y)) yes no)
-		for {
-			v := b.Control
-			if v.Op != OpARMCMPconst {
+		for b.Controls[0].Op == OpARMCMPconst {
+			v_0 := b.Controls[0]
+			if v_0.AuxInt != 0 {
 				break
 			}
-			if v.AuxInt != 0 {
-				break
-			}
-			l := v.Args[0]
+			l := v_0.Args[0]
 			if l.Op != OpARMMULS {
 				break
 			}
-			_ = l.Args[2]
+			a := l.Args[2]
 			x := l.Args[0]
 			y := l.Args[1]
-			a := l.Args[2]
 			if !(l.Uses == 1) {
 				break
 			}
-			b.Kind = BlockARMGT
-			v0 := b.NewValue0(v.Pos, OpARMCMP, types.TypeFlags)
+			b.Reset(BlockARMGT)
+			v0 := b.NewValue0(v_0.Pos, OpARMCMP, types.TypeFlags)
 			v0.AddArg(a)
-			v1 := b.NewValue0(v.Pos, OpARMMUL, x.Type)
+			v1 := b.NewValue0(v_0.Pos, OpARMMUL, x.Type)
 			v1.AddArg(x)
 			v1.AddArg(y)
 			v0.AddArg(v1)
-			b.SetControl(v0)
-			b.Aux = nil
+			b.AddControl(v0)
 			return true
 		}
 		// match: (GT (CMPconst [0] l:(SUBconst [c] x)) yes no)
 		// cond: l.Uses==1
 		// result: (GT (CMPconst [c] x) yes no)
-		for {
-			v := b.Control
-			if v.Op != OpARMCMPconst {
+		for b.Controls[0].Op == OpARMCMPconst {
+			v_0 := b.Controls[0]
+			if v_0.AuxInt != 0 {
 				break
 			}
-			if v.AuxInt != 0 {
-				break
-			}
-			l := v.Args[0]
+			l := v_0.Args[0]
 			if l.Op != OpARMSUBconst {
 				break
 			}
@@ -24635,241 +22601,202 @@ func rewriteBlockARM(b *Block) bool {
 			if !(l.Uses == 1) {
 				break
 			}
-			b.Kind = BlockARMGT
-			v0 := b.NewValue0(v.Pos, OpARMCMPconst, types.TypeFlags)
+			b.Reset(BlockARMGT)
+			v0 := b.NewValue0(v_0.Pos, OpARMCMPconst, types.TypeFlags)
 			v0.AuxInt = c
 			v0.AddArg(x)
-			b.SetControl(v0)
-			b.Aux = nil
+			b.AddControl(v0)
 			return true
 		}
 		// match: (GT (CMPconst [0] l:(SUBshiftLL x y [c])) yes no)
 		// cond: l.Uses==1
 		// result: (GT (CMPshiftLL x y [c]) yes no)
-		for {
-			v := b.Control
-			if v.Op != OpARMCMPconst {
+		for b.Controls[0].Op == OpARMCMPconst {
+			v_0 := b.Controls[0]
+			if v_0.AuxInt != 0 {
 				break
 			}
-			if v.AuxInt != 0 {
-				break
-			}
-			l := v.Args[0]
+			l := v_0.Args[0]
 			if l.Op != OpARMSUBshiftLL {
 				break
 			}
 			c := l.AuxInt
-			_ = l.Args[1]
-			x := l.Args[0]
 			y := l.Args[1]
+			x := l.Args[0]
 			if !(l.Uses == 1) {
 				break
 			}
-			b.Kind = BlockARMGT
-			v0 := b.NewValue0(v.Pos, OpARMCMPshiftLL, types.TypeFlags)
+			b.Reset(BlockARMGT)
+			v0 := b.NewValue0(v_0.Pos, OpARMCMPshiftLL, types.TypeFlags)
 			v0.AuxInt = c
 			v0.AddArg(x)
 			v0.AddArg(y)
-			b.SetControl(v0)
-			b.Aux = nil
+			b.AddControl(v0)
 			return true
 		}
 		// match: (GT (CMPconst [0] l:(SUBshiftRL x y [c])) yes no)
 		// cond: l.Uses==1
 		// result: (GT (CMPshiftRL x y [c]) yes no)
-		for {
-			v := b.Control
-			if v.Op != OpARMCMPconst {
+		for b.Controls[0].Op == OpARMCMPconst {
+			v_0 := b.Controls[0]
+			if v_0.AuxInt != 0 {
 				break
 			}
-			if v.AuxInt != 0 {
-				break
-			}
-			l := v.Args[0]
+			l := v_0.Args[0]
 			if l.Op != OpARMSUBshiftRL {
 				break
 			}
 			c := l.AuxInt
-			_ = l.Args[1]
-			x := l.Args[0]
 			y := l.Args[1]
+			x := l.Args[0]
 			if !(l.Uses == 1) {
 				break
 			}
-			b.Kind = BlockARMGT
-			v0 := b.NewValue0(v.Pos, OpARMCMPshiftRL, types.TypeFlags)
+			b.Reset(BlockARMGT)
+			v0 := b.NewValue0(v_0.Pos, OpARMCMPshiftRL, types.TypeFlags)
 			v0.AuxInt = c
 			v0.AddArg(x)
 			v0.AddArg(y)
-			b.SetControl(v0)
-			b.Aux = nil
+			b.AddControl(v0)
 			return true
 		}
 		// match: (GT (CMPconst [0] l:(SUBshiftRA x y [c])) yes no)
 		// cond: l.Uses==1
 		// result: (GT (CMPshiftRA x y [c]) yes no)
-		for {
-			v := b.Control
-			if v.Op != OpARMCMPconst {
+		for b.Controls[0].Op == OpARMCMPconst {
+			v_0 := b.Controls[0]
+			if v_0.AuxInt != 0 {
 				break
 			}
-			if v.AuxInt != 0 {
-				break
-			}
-			l := v.Args[0]
+			l := v_0.Args[0]
 			if l.Op != OpARMSUBshiftRA {
 				break
 			}
 			c := l.AuxInt
-			_ = l.Args[1]
-			x := l.Args[0]
 			y := l.Args[1]
+			x := l.Args[0]
 			if !(l.Uses == 1) {
 				break
 			}
-			b.Kind = BlockARMGT
-			v0 := b.NewValue0(v.Pos, OpARMCMPshiftRA, types.TypeFlags)
+			b.Reset(BlockARMGT)
+			v0 := b.NewValue0(v_0.Pos, OpARMCMPshiftRA, types.TypeFlags)
 			v0.AuxInt = c
 			v0.AddArg(x)
 			v0.AddArg(y)
-			b.SetControl(v0)
-			b.Aux = nil
+			b.AddControl(v0)
 			return true
 		}
 		// match: (GT (CMPconst [0] l:(SUBshiftLLreg x y z)) yes no)
 		// cond: l.Uses==1
 		// result: (GT (CMPshiftLLreg x y z) yes no)
-		for {
-			v := b.Control
-			if v.Op != OpARMCMPconst {
+		for b.Controls[0].Op == OpARMCMPconst {
+			v_0 := b.Controls[0]
+			if v_0.AuxInt != 0 {
 				break
 			}
-			if v.AuxInt != 0 {
-				break
-			}
-			l := v.Args[0]
+			l := v_0.Args[0]
 			if l.Op != OpARMSUBshiftLLreg {
 				break
 			}
-			_ = l.Args[2]
+			z := l.Args[2]
 			x := l.Args[0]
 			y := l.Args[1]
-			z := l.Args[2]
 			if !(l.Uses == 1) {
 				break
 			}
-			b.Kind = BlockARMGT
-			v0 := b.NewValue0(v.Pos, OpARMCMPshiftLLreg, types.TypeFlags)
+			b.Reset(BlockARMGT)
+			v0 := b.NewValue0(v_0.Pos, OpARMCMPshiftLLreg, types.TypeFlags)
 			v0.AddArg(x)
 			v0.AddArg(y)
 			v0.AddArg(z)
-			b.SetControl(v0)
-			b.Aux = nil
+			b.AddControl(v0)
 			return true
 		}
 		// match: (GT (CMPconst [0] l:(SUBshiftRLreg x y z)) yes no)
 		// cond: l.Uses==1
 		// result: (GT (CMPshiftRLreg x y z) yes no)
-		for {
-			v := b.Control
-			if v.Op != OpARMCMPconst {
+		for b.Controls[0].Op == OpARMCMPconst {
+			v_0 := b.Controls[0]
+			if v_0.AuxInt != 0 {
 				break
 			}
-			if v.AuxInt != 0 {
-				break
-			}
-			l := v.Args[0]
+			l := v_0.Args[0]
 			if l.Op != OpARMSUBshiftRLreg {
 				break
 			}
-			_ = l.Args[2]
+			z := l.Args[2]
 			x := l.Args[0]
 			y := l.Args[1]
-			z := l.Args[2]
 			if !(l.Uses == 1) {
 				break
 			}
-			b.Kind = BlockARMGT
-			v0 := b.NewValue0(v.Pos, OpARMCMPshiftRLreg, types.TypeFlags)
+			b.Reset(BlockARMGT)
+			v0 := b.NewValue0(v_0.Pos, OpARMCMPshiftRLreg, types.TypeFlags)
 			v0.AddArg(x)
 			v0.AddArg(y)
 			v0.AddArg(z)
-			b.SetControl(v0)
-			b.Aux = nil
+			b.AddControl(v0)
 			return true
 		}
 		// match: (GT (CMPconst [0] l:(SUBshiftRAreg x y z)) yes no)
 		// cond: l.Uses==1
 		// result: (GT (CMPshiftRAreg x y z) yes no)
-		for {
-			v := b.Control
-			if v.Op != OpARMCMPconst {
+		for b.Controls[0].Op == OpARMCMPconst {
+			v_0 := b.Controls[0]
+			if v_0.AuxInt != 0 {
 				break
 			}
-			if v.AuxInt != 0 {
-				break
-			}
-			l := v.Args[0]
+			l := v_0.Args[0]
 			if l.Op != OpARMSUBshiftRAreg {
 				break
 			}
-			_ = l.Args[2]
+			z := l.Args[2]
 			x := l.Args[0]
 			y := l.Args[1]
-			z := l.Args[2]
 			if !(l.Uses == 1) {
 				break
 			}
-			b.Kind = BlockARMGT
-			v0 := b.NewValue0(v.Pos, OpARMCMPshiftRAreg, types.TypeFlags)
+			b.Reset(BlockARMGT)
+			v0 := b.NewValue0(v_0.Pos, OpARMCMPshiftRAreg, types.TypeFlags)
 			v0.AddArg(x)
 			v0.AddArg(y)
 			v0.AddArg(z)
-			b.SetControl(v0)
-			b.Aux = nil
+			b.AddControl(v0)
 			return true
 		}
 		// match: (GT (CMPconst [0] l:(ADD x y)) yes no)
 		// cond: l.Uses==1
 		// result: (GT (CMN x y) yes no)
-		for {
-			v := b.Control
-			if v.Op != OpARMCMPconst {
+		for b.Controls[0].Op == OpARMCMPconst {
+			v_0 := b.Controls[0]
+			if v_0.AuxInt != 0 {
 				break
 			}
-			if v.AuxInt != 0 {
-				break
-			}
-			l := v.Args[0]
+			l := v_0.Args[0]
 			if l.Op != OpARMADD {
 				break
 			}
-			_ = l.Args[1]
-			x := l.Args[0]
 			y := l.Args[1]
+			x := l.Args[0]
 			if !(l.Uses == 1) {
 				break
 			}
-			b.Kind = BlockARMGT
-			v0 := b.NewValue0(v.Pos, OpARMCMN, types.TypeFlags)
+			b.Reset(BlockARMGT)
+			v0 := b.NewValue0(v_0.Pos, OpARMCMN, types.TypeFlags)
 			v0.AddArg(x)
 			v0.AddArg(y)
-			b.SetControl(v0)
-			b.Aux = nil
+			b.AddControl(v0)
 			return true
 		}
 		// match: (GT (CMPconst [0] l:(ADDconst [c] x)) yes no)
 		// cond: l.Uses==1
 		// result: (GT (CMNconst [c] x) yes no)
-		for {
-			v := b.Control
-			if v.Op != OpARMCMPconst {
+		for b.Controls[0].Op == OpARMCMPconst {
+			v_0 := b.Controls[0]
+			if v_0.AuxInt != 0 {
 				break
 			}
-			if v.AuxInt != 0 {
-				break
-			}
-			l := v.Args[0]
+			l := v_0.Args[0]
 			if l.Op != OpARMADDconst {
 				break
 			}
@@ -24878,274 +22805,230 @@ func rewriteBlockARM(b *Block) bool {
 			if !(l.Uses == 1) {
 				break
 			}
-			b.Kind = BlockARMGT
-			v0 := b.NewValue0(v.Pos, OpARMCMNconst, types.TypeFlags)
+			b.Reset(BlockARMGT)
+			v0 := b.NewValue0(v_0.Pos, OpARMCMNconst, types.TypeFlags)
 			v0.AuxInt = c
 			v0.AddArg(x)
-			b.SetControl(v0)
-			b.Aux = nil
+			b.AddControl(v0)
 			return true
 		}
 		// match: (GT (CMPconst [0] l:(ADDshiftLL x y [c])) yes no)
 		// cond: l.Uses==1
 		// result: (GT (CMNshiftLL x y [c]) yes no)
-		for {
-			v := b.Control
-			if v.Op != OpARMCMPconst {
+		for b.Controls[0].Op == OpARMCMPconst {
+			v_0 := b.Controls[0]
+			if v_0.AuxInt != 0 {
 				break
 			}
-			if v.AuxInt != 0 {
-				break
-			}
-			l := v.Args[0]
+			l := v_0.Args[0]
 			if l.Op != OpARMADDshiftLL {
 				break
 			}
 			c := l.AuxInt
-			_ = l.Args[1]
-			x := l.Args[0]
 			y := l.Args[1]
+			x := l.Args[0]
 			if !(l.Uses == 1) {
 				break
 			}
-			b.Kind = BlockARMGT
-			v0 := b.NewValue0(v.Pos, OpARMCMNshiftLL, types.TypeFlags)
+			b.Reset(BlockARMGT)
+			v0 := b.NewValue0(v_0.Pos, OpARMCMNshiftLL, types.TypeFlags)
 			v0.AuxInt = c
 			v0.AddArg(x)
 			v0.AddArg(y)
-			b.SetControl(v0)
-			b.Aux = nil
+			b.AddControl(v0)
 			return true
 		}
 		// match: (GT (CMPconst [0] l:(ADDshiftRL x y [c])) yes no)
 		// cond: l.Uses==1
 		// result: (GT (CMNshiftRL x y [c]) yes no)
-		for {
-			v := b.Control
-			if v.Op != OpARMCMPconst {
+		for b.Controls[0].Op == OpARMCMPconst {
+			v_0 := b.Controls[0]
+			if v_0.AuxInt != 0 {
 				break
 			}
-			if v.AuxInt != 0 {
-				break
-			}
-			l := v.Args[0]
+			l := v_0.Args[0]
 			if l.Op != OpARMADDshiftRL {
 				break
 			}
 			c := l.AuxInt
-			_ = l.Args[1]
-			x := l.Args[0]
 			y := l.Args[1]
+			x := l.Args[0]
 			if !(l.Uses == 1) {
 				break
 			}
-			b.Kind = BlockARMGT
-			v0 := b.NewValue0(v.Pos, OpARMCMNshiftRL, types.TypeFlags)
+			b.Reset(BlockARMGT)
+			v0 := b.NewValue0(v_0.Pos, OpARMCMNshiftRL, types.TypeFlags)
 			v0.AuxInt = c
 			v0.AddArg(x)
 			v0.AddArg(y)
-			b.SetControl(v0)
-			b.Aux = nil
+			b.AddControl(v0)
 			return true
 		}
 		// match: (GT (CMPconst [0] l:(ADDshiftRA x y [c])) yes no)
 		// cond: l.Uses==1
 		// result: (GT (CMNshiftRA x y [c]) yes no)
-		for {
-			v := b.Control
-			if v.Op != OpARMCMPconst {
+		for b.Controls[0].Op == OpARMCMPconst {
+			v_0 := b.Controls[0]
+			if v_0.AuxInt != 0 {
 				break
 			}
-			if v.AuxInt != 0 {
-				break
-			}
-			l := v.Args[0]
+			l := v_0.Args[0]
 			if l.Op != OpARMADDshiftRA {
 				break
 			}
 			c := l.AuxInt
-			_ = l.Args[1]
-			x := l.Args[0]
 			y := l.Args[1]
+			x := l.Args[0]
 			if !(l.Uses == 1) {
 				break
 			}
-			b.Kind = BlockARMGT
-			v0 := b.NewValue0(v.Pos, OpARMCMNshiftRA, types.TypeFlags)
+			b.Reset(BlockARMGT)
+			v0 := b.NewValue0(v_0.Pos, OpARMCMNshiftRA, types.TypeFlags)
 			v0.AuxInt = c
 			v0.AddArg(x)
 			v0.AddArg(y)
-			b.SetControl(v0)
-			b.Aux = nil
+			b.AddControl(v0)
 			return true
 		}
 		// match: (GT (CMPconst [0] l:(ADDshiftLLreg x y z)) yes no)
 		// cond: l.Uses==1
 		// result: (GT (CMNshiftLLreg x y z) yes no)
-		for {
-			v := b.Control
-			if v.Op != OpARMCMPconst {
+		for b.Controls[0].Op == OpARMCMPconst {
+			v_0 := b.Controls[0]
+			if v_0.AuxInt != 0 {
 				break
 			}
-			if v.AuxInt != 0 {
-				break
-			}
-			l := v.Args[0]
+			l := v_0.Args[0]
 			if l.Op != OpARMADDshiftLLreg {
 				break
 			}
-			_ = l.Args[2]
+			z := l.Args[2]
 			x := l.Args[0]
 			y := l.Args[1]
-			z := l.Args[2]
 			if !(l.Uses == 1) {
 				break
 			}
-			b.Kind = BlockARMGT
-			v0 := b.NewValue0(v.Pos, OpARMCMNshiftLLreg, types.TypeFlags)
+			b.Reset(BlockARMGT)
+			v0 := b.NewValue0(v_0.Pos, OpARMCMNshiftLLreg, types.TypeFlags)
 			v0.AddArg(x)
 			v0.AddArg(y)
 			v0.AddArg(z)
-			b.SetControl(v0)
-			b.Aux = nil
+			b.AddControl(v0)
 			return true
 		}
 		// match: (GT (CMPconst [0] l:(ADDshiftRLreg x y z)) yes no)
 		// cond: l.Uses==1
 		// result: (GT (CMNshiftRLreg x y z) yes no)
-		for {
-			v := b.Control
-			if v.Op != OpARMCMPconst {
+		for b.Controls[0].Op == OpARMCMPconst {
+			v_0 := b.Controls[0]
+			if v_0.AuxInt != 0 {
 				break
 			}
-			if v.AuxInt != 0 {
-				break
-			}
-			l := v.Args[0]
+			l := v_0.Args[0]
 			if l.Op != OpARMADDshiftRLreg {
 				break
 			}
-			_ = l.Args[2]
+			z := l.Args[2]
 			x := l.Args[0]
 			y := l.Args[1]
-			z := l.Args[2]
 			if !(l.Uses == 1) {
 				break
 			}
-			b.Kind = BlockARMGT
-			v0 := b.NewValue0(v.Pos, OpARMCMNshiftRLreg, types.TypeFlags)
+			b.Reset(BlockARMGT)
+			v0 := b.NewValue0(v_0.Pos, OpARMCMNshiftRLreg, types.TypeFlags)
 			v0.AddArg(x)
 			v0.AddArg(y)
 			v0.AddArg(z)
-			b.SetControl(v0)
-			b.Aux = nil
+			b.AddControl(v0)
 			return true
 		}
 		// match: (GT (CMPconst [0] l:(ADDshiftRAreg x y z)) yes no)
 		// cond: l.Uses==1
 		// result: (GT (CMNshiftRAreg x y z) yes no)
-		for {
-			v := b.Control
-			if v.Op != OpARMCMPconst {
+		for b.Controls[0].Op == OpARMCMPconst {
+			v_0 := b.Controls[0]
+			if v_0.AuxInt != 0 {
 				break
 			}
-			if v.AuxInt != 0 {
-				break
-			}
-			l := v.Args[0]
+			l := v_0.Args[0]
 			if l.Op != OpARMADDshiftRAreg {
 				break
 			}
-			_ = l.Args[2]
+			z := l.Args[2]
 			x := l.Args[0]
 			y := l.Args[1]
-			z := l.Args[2]
 			if !(l.Uses == 1) {
 				break
 			}
-			b.Kind = BlockARMGT
-			v0 := b.NewValue0(v.Pos, OpARMCMNshiftRAreg, types.TypeFlags)
+			b.Reset(BlockARMGT)
+			v0 := b.NewValue0(v_0.Pos, OpARMCMNshiftRAreg, types.TypeFlags)
 			v0.AddArg(x)
 			v0.AddArg(y)
 			v0.AddArg(z)
-			b.SetControl(v0)
-			b.Aux = nil
+			b.AddControl(v0)
 			return true
 		}
 		// match: (GT (CMPconst [0] l:(AND x y)) yes no)
 		// cond: l.Uses==1
 		// result: (GT (TST x y) yes no)
-		for {
-			v := b.Control
-			if v.Op != OpARMCMPconst {
+		for b.Controls[0].Op == OpARMCMPconst {
+			v_0 := b.Controls[0]
+			if v_0.AuxInt != 0 {
 				break
 			}
-			if v.AuxInt != 0 {
-				break
-			}
-			l := v.Args[0]
+			l := v_0.Args[0]
 			if l.Op != OpARMAND {
 				break
 			}
-			_ = l.Args[1]
-			x := l.Args[0]
 			y := l.Args[1]
+			x := l.Args[0]
 			if !(l.Uses == 1) {
 				break
 			}
-			b.Kind = BlockARMGT
-			v0 := b.NewValue0(v.Pos, OpARMTST, types.TypeFlags)
+			b.Reset(BlockARMGT)
+			v0 := b.NewValue0(v_0.Pos, OpARMTST, types.TypeFlags)
 			v0.AddArg(x)
 			v0.AddArg(y)
-			b.SetControl(v0)
-			b.Aux = nil
+			b.AddControl(v0)
 			return true
 		}
 		// match: (GT (CMPconst [0] l:(MULA x y a)) yes no)
 		// cond: l.Uses==1
 		// result: (GT (CMN a (MUL <x.Type> x y)) yes no)
-		for {
-			v := b.Control
-			if v.Op != OpARMCMPconst {
+		for b.Controls[0].Op == OpARMCMPconst {
+			v_0 := b.Controls[0]
+			if v_0.AuxInt != 0 {
 				break
 			}
-			if v.AuxInt != 0 {
-				break
-			}
-			l := v.Args[0]
+			l := v_0.Args[0]
 			if l.Op != OpARMMULA {
 				break
 			}
-			_ = l.Args[2]
+			a := l.Args[2]
 			x := l.Args[0]
 			y := l.Args[1]
-			a := l.Args[2]
 			if !(l.Uses == 1) {
 				break
 			}
-			b.Kind = BlockARMGT
-			v0 := b.NewValue0(v.Pos, OpARMCMN, types.TypeFlags)
+			b.Reset(BlockARMGT)
+			v0 := b.NewValue0(v_0.Pos, OpARMCMN, types.TypeFlags)
 			v0.AddArg(a)
-			v1 := b.NewValue0(v.Pos, OpARMMUL, x.Type)
+			v1 := b.NewValue0(v_0.Pos, OpARMMUL, x.Type)
 			v1.AddArg(x)
 			v1.AddArg(y)
 			v0.AddArg(v1)
-			b.SetControl(v0)
-			b.Aux = nil
+			b.AddControl(v0)
 			return true
 		}
 		// match: (GT (CMPconst [0] l:(ANDconst [c] x)) yes no)
 		// cond: l.Uses==1
 		// result: (GT (TSTconst [c] x) yes no)
-		for {
-			v := b.Control
-			if v.Op != OpARMCMPconst {
+		for b.Controls[0].Op == OpARMCMPconst {
+			v_0 := b.Controls[0]
+			if v_0.AuxInt != 0 {
 				break
 			}
-			if v.AuxInt != 0 {
-				break
-			}
-			l := v.Args[0]
+			l := v_0.Args[0]
 			if l.Op != OpARMANDconst {
 				break
 			}
@@ -25154,241 +23037,202 @@ func rewriteBlockARM(b *Block) bool {
 			if !(l.Uses == 1) {
 				break
 			}
-			b.Kind = BlockARMGT
-			v0 := b.NewValue0(v.Pos, OpARMTSTconst, types.TypeFlags)
+			b.Reset(BlockARMGT)
+			v0 := b.NewValue0(v_0.Pos, OpARMTSTconst, types.TypeFlags)
 			v0.AuxInt = c
 			v0.AddArg(x)
-			b.SetControl(v0)
-			b.Aux = nil
+			b.AddControl(v0)
 			return true
 		}
 		// match: (GT (CMPconst [0] l:(ANDshiftLL x y [c])) yes no)
 		// cond: l.Uses==1
 		// result: (GT (TSTshiftLL x y [c]) yes no)
-		for {
-			v := b.Control
-			if v.Op != OpARMCMPconst {
+		for b.Controls[0].Op == OpARMCMPconst {
+			v_0 := b.Controls[0]
+			if v_0.AuxInt != 0 {
 				break
 			}
-			if v.AuxInt != 0 {
-				break
-			}
-			l := v.Args[0]
+			l := v_0.Args[0]
 			if l.Op != OpARMANDshiftLL {
 				break
 			}
 			c := l.AuxInt
-			_ = l.Args[1]
-			x := l.Args[0]
 			y := l.Args[1]
+			x := l.Args[0]
 			if !(l.Uses == 1) {
 				break
 			}
-			b.Kind = BlockARMGT
-			v0 := b.NewValue0(v.Pos, OpARMTSTshiftLL, types.TypeFlags)
+			b.Reset(BlockARMGT)
+			v0 := b.NewValue0(v_0.Pos, OpARMTSTshiftLL, types.TypeFlags)
 			v0.AuxInt = c
 			v0.AddArg(x)
 			v0.AddArg(y)
-			b.SetControl(v0)
-			b.Aux = nil
+			b.AddControl(v0)
 			return true
 		}
 		// match: (GT (CMPconst [0] l:(ANDshiftRL x y [c])) yes no)
 		// cond: l.Uses==1
 		// result: (GT (TSTshiftRL x y [c]) yes no)
-		for {
-			v := b.Control
-			if v.Op != OpARMCMPconst {
+		for b.Controls[0].Op == OpARMCMPconst {
+			v_0 := b.Controls[0]
+			if v_0.AuxInt != 0 {
 				break
 			}
-			if v.AuxInt != 0 {
-				break
-			}
-			l := v.Args[0]
+			l := v_0.Args[0]
 			if l.Op != OpARMANDshiftRL {
 				break
 			}
 			c := l.AuxInt
-			_ = l.Args[1]
-			x := l.Args[0]
 			y := l.Args[1]
+			x := l.Args[0]
 			if !(l.Uses == 1) {
 				break
 			}
-			b.Kind = BlockARMGT
-			v0 := b.NewValue0(v.Pos, OpARMTSTshiftRL, types.TypeFlags)
+			b.Reset(BlockARMGT)
+			v0 := b.NewValue0(v_0.Pos, OpARMTSTshiftRL, types.TypeFlags)
 			v0.AuxInt = c
 			v0.AddArg(x)
 			v0.AddArg(y)
-			b.SetControl(v0)
-			b.Aux = nil
+			b.AddControl(v0)
 			return true
 		}
 		// match: (GT (CMPconst [0] l:(ANDshiftRA x y [c])) yes no)
 		// cond: l.Uses==1
 		// result: (GT (TSTshiftRA x y [c]) yes no)
-		for {
-			v := b.Control
-			if v.Op != OpARMCMPconst {
+		for b.Controls[0].Op == OpARMCMPconst {
+			v_0 := b.Controls[0]
+			if v_0.AuxInt != 0 {
 				break
 			}
-			if v.AuxInt != 0 {
-				break
-			}
-			l := v.Args[0]
+			l := v_0.Args[0]
 			if l.Op != OpARMANDshiftRA {
 				break
 			}
 			c := l.AuxInt
-			_ = l.Args[1]
-			x := l.Args[0]
 			y := l.Args[1]
+			x := l.Args[0]
 			if !(l.Uses == 1) {
 				break
 			}
-			b.Kind = BlockARMGT
-			v0 := b.NewValue0(v.Pos, OpARMTSTshiftRA, types.TypeFlags)
+			b.Reset(BlockARMGT)
+			v0 := b.NewValue0(v_0.Pos, OpARMTSTshiftRA, types.TypeFlags)
 			v0.AuxInt = c
 			v0.AddArg(x)
 			v0.AddArg(y)
-			b.SetControl(v0)
-			b.Aux = nil
+			b.AddControl(v0)
 			return true
 		}
 		// match: (GT (CMPconst [0] l:(ANDshiftLLreg x y z)) yes no)
 		// cond: l.Uses==1
 		// result: (GT (TSTshiftLLreg x y z) yes no)
-		for {
-			v := b.Control
-			if v.Op != OpARMCMPconst {
+		for b.Controls[0].Op == OpARMCMPconst {
+			v_0 := b.Controls[0]
+			if v_0.AuxInt != 0 {
 				break
 			}
-			if v.AuxInt != 0 {
-				break
-			}
-			l := v.Args[0]
+			l := v_0.Args[0]
 			if l.Op != OpARMANDshiftLLreg {
 				break
 			}
-			_ = l.Args[2]
+			z := l.Args[2]
 			x := l.Args[0]
 			y := l.Args[1]
-			z := l.Args[2]
 			if !(l.Uses == 1) {
 				break
 			}
-			b.Kind = BlockARMGT
-			v0 := b.NewValue0(v.Pos, OpARMTSTshiftLLreg, types.TypeFlags)
+			b.Reset(BlockARMGT)
+			v0 := b.NewValue0(v_0.Pos, OpARMTSTshiftLLreg, types.TypeFlags)
 			v0.AddArg(x)
 			v0.AddArg(y)
 			v0.AddArg(z)
-			b.SetControl(v0)
-			b.Aux = nil
+			b.AddControl(v0)
 			return true
 		}
 		// match: (GT (CMPconst [0] l:(ANDshiftRLreg x y z)) yes no)
 		// cond: l.Uses==1
 		// result: (GT (TSTshiftRLreg x y z) yes no)
-		for {
-			v := b.Control
-			if v.Op != OpARMCMPconst {
+		for b.Controls[0].Op == OpARMCMPconst {
+			v_0 := b.Controls[0]
+			if v_0.AuxInt != 0 {
 				break
 			}
-			if v.AuxInt != 0 {
-				break
-			}
-			l := v.Args[0]
+			l := v_0.Args[0]
 			if l.Op != OpARMANDshiftRLreg {
 				break
 			}
-			_ = l.Args[2]
+			z := l.Args[2]
 			x := l.Args[0]
 			y := l.Args[1]
-			z := l.Args[2]
 			if !(l.Uses == 1) {
 				break
 			}
-			b.Kind = BlockARMGT
-			v0 := b.NewValue0(v.Pos, OpARMTSTshiftRLreg, types.TypeFlags)
+			b.Reset(BlockARMGT)
+			v0 := b.NewValue0(v_0.Pos, OpARMTSTshiftRLreg, types.TypeFlags)
 			v0.AddArg(x)
 			v0.AddArg(y)
 			v0.AddArg(z)
-			b.SetControl(v0)
-			b.Aux = nil
+			b.AddControl(v0)
 			return true
 		}
 		// match: (GT (CMPconst [0] l:(ANDshiftRAreg x y z)) yes no)
 		// cond: l.Uses==1
 		// result: (GT (TSTshiftRAreg x y z) yes no)
-		for {
-			v := b.Control
-			if v.Op != OpARMCMPconst {
+		for b.Controls[0].Op == OpARMCMPconst {
+			v_0 := b.Controls[0]
+			if v_0.AuxInt != 0 {
 				break
 			}
-			if v.AuxInt != 0 {
-				break
-			}
-			l := v.Args[0]
+			l := v_0.Args[0]
 			if l.Op != OpARMANDshiftRAreg {
 				break
 			}
-			_ = l.Args[2]
+			z := l.Args[2]
 			x := l.Args[0]
 			y := l.Args[1]
-			z := l.Args[2]
 			if !(l.Uses == 1) {
 				break
 			}
-			b.Kind = BlockARMGT
-			v0 := b.NewValue0(v.Pos, OpARMTSTshiftRAreg, types.TypeFlags)
+			b.Reset(BlockARMGT)
+			v0 := b.NewValue0(v_0.Pos, OpARMTSTshiftRAreg, types.TypeFlags)
 			v0.AddArg(x)
 			v0.AddArg(y)
 			v0.AddArg(z)
-			b.SetControl(v0)
-			b.Aux = nil
+			b.AddControl(v0)
 			return true
 		}
 		// match: (GT (CMPconst [0] l:(XOR x y)) yes no)
 		// cond: l.Uses==1
 		// result: (GT (TEQ x y) yes no)
-		for {
-			v := b.Control
-			if v.Op != OpARMCMPconst {
+		for b.Controls[0].Op == OpARMCMPconst {
+			v_0 := b.Controls[0]
+			if v_0.AuxInt != 0 {
 				break
 			}
-			if v.AuxInt != 0 {
-				break
-			}
-			l := v.Args[0]
+			l := v_0.Args[0]
 			if l.Op != OpARMXOR {
 				break
 			}
-			_ = l.Args[1]
-			x := l.Args[0]
 			y := l.Args[1]
+			x := l.Args[0]
 			if !(l.Uses == 1) {
 				break
 			}
-			b.Kind = BlockARMGT
-			v0 := b.NewValue0(v.Pos, OpARMTEQ, types.TypeFlags)
+			b.Reset(BlockARMGT)
+			v0 := b.NewValue0(v_0.Pos, OpARMTEQ, types.TypeFlags)
 			v0.AddArg(x)
 			v0.AddArg(y)
-			b.SetControl(v0)
-			b.Aux = nil
+			b.AddControl(v0)
 			return true
 		}
 		// match: (GT (CMPconst [0] l:(XORconst [c] x)) yes no)
 		// cond: l.Uses==1
 		// result: (GT (TEQconst [c] x) yes no)
-		for {
-			v := b.Control
-			if v.Op != OpARMCMPconst {
+		for b.Controls[0].Op == OpARMCMPconst {
+			v_0 := b.Controls[0]
+			if v_0.AuxInt != 0 {
 				break
 			}
-			if v.AuxInt != 0 {
-				break
-			}
-			l := v.Args[0]
+			l := v_0.Args[0]
 			if l.Op != OpARMXORconst {
 				break
 			}
@@ -25397,512 +23241,374 @@ func rewriteBlockARM(b *Block) bool {
 			if !(l.Uses == 1) {
 				break
 			}
-			b.Kind = BlockARMGT
-			v0 := b.NewValue0(v.Pos, OpARMTEQconst, types.TypeFlags)
+			b.Reset(BlockARMGT)
+			v0 := b.NewValue0(v_0.Pos, OpARMTEQconst, types.TypeFlags)
 			v0.AuxInt = c
 			v0.AddArg(x)
-			b.SetControl(v0)
-			b.Aux = nil
+			b.AddControl(v0)
 			return true
 		}
 		// match: (GT (CMPconst [0] l:(XORshiftLL x y [c])) yes no)
 		// cond: l.Uses==1
 		// result: (GT (TEQshiftLL x y [c]) yes no)
-		for {
-			v := b.Control
-			if v.Op != OpARMCMPconst {
+		for b.Controls[0].Op == OpARMCMPconst {
+			v_0 := b.Controls[0]
+			if v_0.AuxInt != 0 {
 				break
 			}
-			if v.AuxInt != 0 {
-				break
-			}
-			l := v.Args[0]
+			l := v_0.Args[0]
 			if l.Op != OpARMXORshiftLL {
 				break
 			}
 			c := l.AuxInt
-			_ = l.Args[1]
-			x := l.Args[0]
 			y := l.Args[1]
+			x := l.Args[0]
 			if !(l.Uses == 1) {
 				break
 			}
-			b.Kind = BlockARMGT
-			v0 := b.NewValue0(v.Pos, OpARMTEQshiftLL, types.TypeFlags)
+			b.Reset(BlockARMGT)
+			v0 := b.NewValue0(v_0.Pos, OpARMTEQshiftLL, types.TypeFlags)
 			v0.AuxInt = c
 			v0.AddArg(x)
 			v0.AddArg(y)
-			b.SetControl(v0)
-			b.Aux = nil
+			b.AddControl(v0)
 			return true
 		}
 		// match: (GT (CMPconst [0] l:(XORshiftRL x y [c])) yes no)
 		// cond: l.Uses==1
 		// result: (GT (TEQshiftRL x y [c]) yes no)
-		for {
-			v := b.Control
-			if v.Op != OpARMCMPconst {
+		for b.Controls[0].Op == OpARMCMPconst {
+			v_0 := b.Controls[0]
+			if v_0.AuxInt != 0 {
 				break
 			}
-			if v.AuxInt != 0 {
-				break
-			}
-			l := v.Args[0]
+			l := v_0.Args[0]
 			if l.Op != OpARMXORshiftRL {
 				break
 			}
 			c := l.AuxInt
-			_ = l.Args[1]
-			x := l.Args[0]
 			y := l.Args[1]
+			x := l.Args[0]
 			if !(l.Uses == 1) {
 				break
 			}
-			b.Kind = BlockARMGT
-			v0 := b.NewValue0(v.Pos, OpARMTEQshiftRL, types.TypeFlags)
+			b.Reset(BlockARMGT)
+			v0 := b.NewValue0(v_0.Pos, OpARMTEQshiftRL, types.TypeFlags)
 			v0.AuxInt = c
 			v0.AddArg(x)
 			v0.AddArg(y)
-			b.SetControl(v0)
-			b.Aux = nil
+			b.AddControl(v0)
 			return true
 		}
 		// match: (GT (CMPconst [0] l:(XORshiftRA x y [c])) yes no)
 		// cond: l.Uses==1
 		// result: (GT (TEQshiftRA x y [c]) yes no)
-		for {
-			v := b.Control
-			if v.Op != OpARMCMPconst {
+		for b.Controls[0].Op == OpARMCMPconst {
+			v_0 := b.Controls[0]
+			if v_0.AuxInt != 0 {
 				break
 			}
-			if v.AuxInt != 0 {
-				break
-			}
-			l := v.Args[0]
+			l := v_0.Args[0]
 			if l.Op != OpARMXORshiftRA {
 				break
 			}
 			c := l.AuxInt
-			_ = l.Args[1]
-			x := l.Args[0]
 			y := l.Args[1]
+			x := l.Args[0]
 			if !(l.Uses == 1) {
 				break
 			}
-			b.Kind = BlockARMGT
-			v0 := b.NewValue0(v.Pos, OpARMTEQshiftRA, types.TypeFlags)
+			b.Reset(BlockARMGT)
+			v0 := b.NewValue0(v_0.Pos, OpARMTEQshiftRA, types.TypeFlags)
 			v0.AuxInt = c
 			v0.AddArg(x)
 			v0.AddArg(y)
-			b.SetControl(v0)
-			b.Aux = nil
+			b.AddControl(v0)
 			return true
 		}
 		// match: (GT (CMPconst [0] l:(XORshiftLLreg x y z)) yes no)
 		// cond: l.Uses==1
 		// result: (GT (TEQshiftLLreg x y z) yes no)
-		for {
-			v := b.Control
-			if v.Op != OpARMCMPconst {
+		for b.Controls[0].Op == OpARMCMPconst {
+			v_0 := b.Controls[0]
+			if v_0.AuxInt != 0 {
 				break
 			}
-			if v.AuxInt != 0 {
-				break
-			}
-			l := v.Args[0]
+			l := v_0.Args[0]
 			if l.Op != OpARMXORshiftLLreg {
 				break
 			}
-			_ = l.Args[2]
+			z := l.Args[2]
 			x := l.Args[0]
 			y := l.Args[1]
-			z := l.Args[2]
 			if !(l.Uses == 1) {
 				break
 			}
-			b.Kind = BlockARMGT
-			v0 := b.NewValue0(v.Pos, OpARMTEQshiftLLreg, types.TypeFlags)
+			b.Reset(BlockARMGT)
+			v0 := b.NewValue0(v_0.Pos, OpARMTEQshiftLLreg, types.TypeFlags)
 			v0.AddArg(x)
 			v0.AddArg(y)
 			v0.AddArg(z)
-			b.SetControl(v0)
-			b.Aux = nil
+			b.AddControl(v0)
 			return true
 		}
 		// match: (GT (CMPconst [0] l:(XORshiftRLreg x y z)) yes no)
 		// cond: l.Uses==1
 		// result: (GT (TEQshiftRLreg x y z) yes no)
-		for {
-			v := b.Control
-			if v.Op != OpARMCMPconst {
+		for b.Controls[0].Op == OpARMCMPconst {
+			v_0 := b.Controls[0]
+			if v_0.AuxInt != 0 {
 				break
 			}
-			if v.AuxInt != 0 {
-				break
-			}
-			l := v.Args[0]
+			l := v_0.Args[0]
 			if l.Op != OpARMXORshiftRLreg {
 				break
 			}
-			_ = l.Args[2]
+			z := l.Args[2]
 			x := l.Args[0]
 			y := l.Args[1]
-			z := l.Args[2]
 			if !(l.Uses == 1) {
 				break
 			}
-			b.Kind = BlockARMGT
-			v0 := b.NewValue0(v.Pos, OpARMTEQshiftRLreg, types.TypeFlags)
+			b.Reset(BlockARMGT)
+			v0 := b.NewValue0(v_0.Pos, OpARMTEQshiftRLreg, types.TypeFlags)
 			v0.AddArg(x)
 			v0.AddArg(y)
 			v0.AddArg(z)
-			b.SetControl(v0)
-			b.Aux = nil
+			b.AddControl(v0)
 			return true
 		}
 		// match: (GT (CMPconst [0] l:(XORshiftRAreg x y z)) yes no)
 		// cond: l.Uses==1
 		// result: (GT (TEQshiftRAreg x y z) yes no)
-		for {
-			v := b.Control
-			if v.Op != OpARMCMPconst {
+		for b.Controls[0].Op == OpARMCMPconst {
+			v_0 := b.Controls[0]
+			if v_0.AuxInt != 0 {
 				break
 			}
-			if v.AuxInt != 0 {
-				break
-			}
-			l := v.Args[0]
+			l := v_0.Args[0]
 			if l.Op != OpARMXORshiftRAreg {
 				break
 			}
-			_ = l.Args[2]
+			z := l.Args[2]
 			x := l.Args[0]
 			y := l.Args[1]
-			z := l.Args[2]
 			if !(l.Uses == 1) {
 				break
 			}
-			b.Kind = BlockARMGT
-			v0 := b.NewValue0(v.Pos, OpARMTEQshiftRAreg, types.TypeFlags)
+			b.Reset(BlockARMGT)
+			v0 := b.NewValue0(v_0.Pos, OpARMTEQshiftRAreg, types.TypeFlags)
 			v0.AddArg(x)
 			v0.AddArg(y)
 			v0.AddArg(z)
-			b.SetControl(v0)
-			b.Aux = nil
+			b.AddControl(v0)
 			return true
 		}
 	case BlockIf:
 		// match: (If (Equal cc) yes no)
-		// cond:
 		// result: (EQ cc yes no)
-		for {
-			v := b.Control
-			if v.Op != OpARMEqual {
-				break
-			}
-			cc := v.Args[0]
-			b.Kind = BlockARMEQ
-			b.SetControl(cc)
-			b.Aux = nil
+		for b.Controls[0].Op == OpARMEqual {
+			v_0 := b.Controls[0]
+			cc := v_0.Args[0]
+			b.Reset(BlockARMEQ)
+			b.AddControl(cc)
 			return true
 		}
 		// match: (If (NotEqual cc) yes no)
-		// cond:
 		// result: (NE cc yes no)
-		for {
-			v := b.Control
-			if v.Op != OpARMNotEqual {
-				break
-			}
-			cc := v.Args[0]
-			b.Kind = BlockARMNE
-			b.SetControl(cc)
-			b.Aux = nil
+		for b.Controls[0].Op == OpARMNotEqual {
+			v_0 := b.Controls[0]
+			cc := v_0.Args[0]
+			b.Reset(BlockARMNE)
+			b.AddControl(cc)
 			return true
 		}
 		// match: (If (LessThan cc) yes no)
-		// cond:
 		// result: (LT cc yes no)
-		for {
-			v := b.Control
-			if v.Op != OpARMLessThan {
-				break
-			}
-			cc := v.Args[0]
-			b.Kind = BlockARMLT
-			b.SetControl(cc)
-			b.Aux = nil
+		for b.Controls[0].Op == OpARMLessThan {
+			v_0 := b.Controls[0]
+			cc := v_0.Args[0]
+			b.Reset(BlockARMLT)
+			b.AddControl(cc)
 			return true
 		}
 		// match: (If (LessThanU cc) yes no)
-		// cond:
 		// result: (ULT cc yes no)
-		for {
-			v := b.Control
-			if v.Op != OpARMLessThanU {
-				break
-			}
-			cc := v.Args[0]
-			b.Kind = BlockARMULT
-			b.SetControl(cc)
-			b.Aux = nil
+		for b.Controls[0].Op == OpARMLessThanU {
+			v_0 := b.Controls[0]
+			cc := v_0.Args[0]
+			b.Reset(BlockARMULT)
+			b.AddControl(cc)
 			return true
 		}
 		// match: (If (LessEqual cc) yes no)
-		// cond:
 		// result: (LE cc yes no)
-		for {
-			v := b.Control
-			if v.Op != OpARMLessEqual {
-				break
-			}
-			cc := v.Args[0]
-			b.Kind = BlockARMLE
-			b.SetControl(cc)
-			b.Aux = nil
+		for b.Controls[0].Op == OpARMLessEqual {
+			v_0 := b.Controls[0]
+			cc := v_0.Args[0]
+			b.Reset(BlockARMLE)
+			b.AddControl(cc)
 			return true
 		}
 		// match: (If (LessEqualU cc) yes no)
-		// cond:
 		// result: (ULE cc yes no)
-		for {
-			v := b.Control
-			if v.Op != OpARMLessEqualU {
-				break
-			}
-			cc := v.Args[0]
-			b.Kind = BlockARMULE
-			b.SetControl(cc)
-			b.Aux = nil
+		for b.Controls[0].Op == OpARMLessEqualU {
+			v_0 := b.Controls[0]
+			cc := v_0.Args[0]
+			b.Reset(BlockARMULE)
+			b.AddControl(cc)
 			return true
 		}
 		// match: (If (GreaterThan cc) yes no)
-		// cond:
 		// result: (GT cc yes no)
-		for {
-			v := b.Control
-			if v.Op != OpARMGreaterThan {
-				break
-			}
-			cc := v.Args[0]
-			b.Kind = BlockARMGT
-			b.SetControl(cc)
-			b.Aux = nil
+		for b.Controls[0].Op == OpARMGreaterThan {
+			v_0 := b.Controls[0]
+			cc := v_0.Args[0]
+			b.Reset(BlockARMGT)
+			b.AddControl(cc)
 			return true
 		}
 		// match: (If (GreaterThanU cc) yes no)
-		// cond:
 		// result: (UGT cc yes no)
-		for {
-			v := b.Control
-			if v.Op != OpARMGreaterThanU {
-				break
-			}
-			cc := v.Args[0]
-			b.Kind = BlockARMUGT
-			b.SetControl(cc)
-			b.Aux = nil
+		for b.Controls[0].Op == OpARMGreaterThanU {
+			v_0 := b.Controls[0]
+			cc := v_0.Args[0]
+			b.Reset(BlockARMUGT)
+			b.AddControl(cc)
 			return true
 		}
 		// match: (If (GreaterEqual cc) yes no)
-		// cond:
 		// result: (GE cc yes no)
-		for {
-			v := b.Control
-			if v.Op != OpARMGreaterEqual {
-				break
-			}
-			cc := v.Args[0]
-			b.Kind = BlockARMGE
-			b.SetControl(cc)
-			b.Aux = nil
+		for b.Controls[0].Op == OpARMGreaterEqual {
+			v_0 := b.Controls[0]
+			cc := v_0.Args[0]
+			b.Reset(BlockARMGE)
+			b.AddControl(cc)
 			return true
 		}
 		// match: (If (GreaterEqualU cc) yes no)
-		// cond:
 		// result: (UGE cc yes no)
-		for {
-			v := b.Control
-			if v.Op != OpARMGreaterEqualU {
-				break
-			}
-			cc := v.Args[0]
-			b.Kind = BlockARMUGE
-			b.SetControl(cc)
-			b.Aux = nil
+		for b.Controls[0].Op == OpARMGreaterEqualU {
+			v_0 := b.Controls[0]
+			cc := v_0.Args[0]
+			b.Reset(BlockARMUGE)
+			b.AddControl(cc)
 			return true
 		}
 		// match: (If cond yes no)
-		// cond:
 		// result: (NE (CMPconst [0] cond) yes no)
 		for {
-			v := b.Control
-			_ = v
-			cond := b.Control
-			b.Kind = BlockARMNE
-			v0 := b.NewValue0(v.Pos, OpARMCMPconst, types.TypeFlags)
+			cond := b.Controls[0]
+			b.Reset(BlockARMNE)
+			v0 := b.NewValue0(cond.Pos, OpARMCMPconst, types.TypeFlags)
 			v0.AuxInt = 0
 			v0.AddArg(cond)
-			b.SetControl(v0)
-			b.Aux = nil
+			b.AddControl(v0)
 			return true
 		}
 	case BlockARMLE:
 		// match: (LE (FlagEQ) yes no)
-		// cond:
-		// result: (First nil yes no)
-		for {
-			v := b.Control
-			if v.Op != OpARMFlagEQ {
-				break
-			}
-			b.Kind = BlockFirst
-			b.SetControl(nil)
-			b.Aux = nil
+		// result: (First yes no)
+		for b.Controls[0].Op == OpARMFlagEQ {
+			b.Reset(BlockFirst)
 			return true
 		}
 		// match: (LE (FlagLT_ULT) yes no)
-		// cond:
-		// result: (First nil yes no)
-		for {
-			v := b.Control
-			if v.Op != OpARMFlagLT_ULT {
-				break
-			}
-			b.Kind = BlockFirst
-			b.SetControl(nil)
-			b.Aux = nil
+		// result: (First yes no)
+		for b.Controls[0].Op == OpARMFlagLT_ULT {
+			b.Reset(BlockFirst)
 			return true
 		}
 		// match: (LE (FlagLT_UGT) yes no)
-		// cond:
-		// result: (First nil yes no)
-		for {
-			v := b.Control
-			if v.Op != OpARMFlagLT_UGT {
-				break
-			}
-			b.Kind = BlockFirst
-			b.SetControl(nil)
-			b.Aux = nil
+		// result: (First yes no)
+		for b.Controls[0].Op == OpARMFlagLT_UGT {
+			b.Reset(BlockFirst)
 			return true
 		}
 		// match: (LE (FlagGT_ULT) yes no)
-		// cond:
-		// result: (First nil no yes)
-		for {
-			v := b.Control
-			if v.Op != OpARMFlagGT_ULT {
-				break
-			}
-			b.Kind = BlockFirst
-			b.SetControl(nil)
-			b.Aux = nil
+		// result: (First no yes)
+		for b.Controls[0].Op == OpARMFlagGT_ULT {
+			b.Reset(BlockFirst)
 			b.swapSuccessors()
 			return true
 		}
 		// match: (LE (FlagGT_UGT) yes no)
-		// cond:
-		// result: (First nil no yes)
-		for {
-			v := b.Control
-			if v.Op != OpARMFlagGT_UGT {
-				break
-			}
-			b.Kind = BlockFirst
-			b.SetControl(nil)
-			b.Aux = nil
+		// result: (First no yes)
+		for b.Controls[0].Op == OpARMFlagGT_UGT {
+			b.Reset(BlockFirst)
 			b.swapSuccessors()
 			return true
 		}
 		// match: (LE (InvertFlags cmp) yes no)
-		// cond:
 		// result: (GE cmp yes no)
-		for {
-			v := b.Control
-			if v.Op != OpARMInvertFlags {
-				break
-			}
-			cmp := v.Args[0]
-			b.Kind = BlockARMGE
-			b.SetControl(cmp)
-			b.Aux = nil
+		for b.Controls[0].Op == OpARMInvertFlags {
+			v_0 := b.Controls[0]
+			cmp := v_0.Args[0]
+			b.Reset(BlockARMGE)
+			b.AddControl(cmp)
 			return true
 		}
 		// match: (LE (CMPconst [0] l:(SUB x y)) yes no)
 		// cond: l.Uses==1
 		// result: (LE (CMP x y) yes no)
-		for {
-			v := b.Control
-			if v.Op != OpARMCMPconst {
+		for b.Controls[0].Op == OpARMCMPconst {
+			v_0 := b.Controls[0]
+			if v_0.AuxInt != 0 {
 				break
 			}
-			if v.AuxInt != 0 {
-				break
-			}
-			l := v.Args[0]
+			l := v_0.Args[0]
 			if l.Op != OpARMSUB {
 				break
 			}
-			_ = l.Args[1]
-			x := l.Args[0]
 			y := l.Args[1]
+			x := l.Args[0]
 			if !(l.Uses == 1) {
 				break
 			}
-			b.Kind = BlockARMLE
-			v0 := b.NewValue0(v.Pos, OpARMCMP, types.TypeFlags)
+			b.Reset(BlockARMLE)
+			v0 := b.NewValue0(v_0.Pos, OpARMCMP, types.TypeFlags)
 			v0.AddArg(x)
 			v0.AddArg(y)
-			b.SetControl(v0)
-			b.Aux = nil
+			b.AddControl(v0)
 			return true
 		}
 		// match: (LE (CMPconst [0] l:(MULS x y a)) yes no)
 		// cond: l.Uses==1
 		// result: (LE (CMP a (MUL <x.Type> x y)) yes no)
-		for {
-			v := b.Control
-			if v.Op != OpARMCMPconst {
+		for b.Controls[0].Op == OpARMCMPconst {
+			v_0 := b.Controls[0]
+			if v_0.AuxInt != 0 {
 				break
 			}
-			if v.AuxInt != 0 {
-				break
-			}
-			l := v.Args[0]
+			l := v_0.Args[0]
 			if l.Op != OpARMMULS {
 				break
 			}
-			_ = l.Args[2]
+			a := l.Args[2]
 			x := l.Args[0]
 			y := l.Args[1]
-			a := l.Args[2]
 			if !(l.Uses == 1) {
 				break
 			}
-			b.Kind = BlockARMLE
-			v0 := b.NewValue0(v.Pos, OpARMCMP, types.TypeFlags)
+			b.Reset(BlockARMLE)
+			v0 := b.NewValue0(v_0.Pos, OpARMCMP, types.TypeFlags)
 			v0.AddArg(a)
-			v1 := b.NewValue0(v.Pos, OpARMMUL, x.Type)
+			v1 := b.NewValue0(v_0.Pos, OpARMMUL, x.Type)
 			v1.AddArg(x)
 			v1.AddArg(y)
 			v0.AddArg(v1)
-			b.SetControl(v0)
-			b.Aux = nil
+			b.AddControl(v0)
 			return true
 		}
 		// match: (LE (CMPconst [0] l:(SUBconst [c] x)) yes no)
 		// cond: l.Uses==1
 		// result: (LE (CMPconst [c] x) yes no)
-		for {
-			v := b.Control
-			if v.Op != OpARMCMPconst {
+		for b.Controls[0].Op == OpARMCMPconst {
+			v_0 := b.Controls[0]
+			if v_0.AuxInt != 0 {
 				break
 			}
-			if v.AuxInt != 0 {
-				break
-			}
-			l := v.Args[0]
+			l := v_0.Args[0]
 			if l.Op != OpARMSUBconst {
 				break
 			}
@@ -25911,274 +23617,230 @@ func rewriteBlockARM(b *Block) bool {
 			if !(l.Uses == 1) {
 				break
 			}
-			b.Kind = BlockARMLE
-			v0 := b.NewValue0(v.Pos, OpARMCMPconst, types.TypeFlags)
+			b.Reset(BlockARMLE)
+			v0 := b.NewValue0(v_0.Pos, OpARMCMPconst, types.TypeFlags)
 			v0.AuxInt = c
 			v0.AddArg(x)
-			b.SetControl(v0)
-			b.Aux = nil
+			b.AddControl(v0)
 			return true
 		}
 		// match: (LE (CMPconst [0] l:(SUBshiftLL x y [c])) yes no)
 		// cond: l.Uses==1
 		// result: (LE (CMPshiftLL x y [c]) yes no)
-		for {
-			v := b.Control
-			if v.Op != OpARMCMPconst {
+		for b.Controls[0].Op == OpARMCMPconst {
+			v_0 := b.Controls[0]
+			if v_0.AuxInt != 0 {
 				break
 			}
-			if v.AuxInt != 0 {
-				break
-			}
-			l := v.Args[0]
+			l := v_0.Args[0]
 			if l.Op != OpARMSUBshiftLL {
 				break
 			}
 			c := l.AuxInt
-			_ = l.Args[1]
-			x := l.Args[0]
 			y := l.Args[1]
+			x := l.Args[0]
 			if !(l.Uses == 1) {
 				break
 			}
-			b.Kind = BlockARMLE
-			v0 := b.NewValue0(v.Pos, OpARMCMPshiftLL, types.TypeFlags)
+			b.Reset(BlockARMLE)
+			v0 := b.NewValue0(v_0.Pos, OpARMCMPshiftLL, types.TypeFlags)
 			v0.AuxInt = c
 			v0.AddArg(x)
 			v0.AddArg(y)
-			b.SetControl(v0)
-			b.Aux = nil
+			b.AddControl(v0)
 			return true
 		}
 		// match: (LE (CMPconst [0] l:(SUBshiftRL x y [c])) yes no)
 		// cond: l.Uses==1
 		// result: (LE (CMPshiftRL x y [c]) yes no)
-		for {
-			v := b.Control
-			if v.Op != OpARMCMPconst {
+		for b.Controls[0].Op == OpARMCMPconst {
+			v_0 := b.Controls[0]
+			if v_0.AuxInt != 0 {
 				break
 			}
-			if v.AuxInt != 0 {
-				break
-			}
-			l := v.Args[0]
+			l := v_0.Args[0]
 			if l.Op != OpARMSUBshiftRL {
 				break
 			}
 			c := l.AuxInt
-			_ = l.Args[1]
-			x := l.Args[0]
 			y := l.Args[1]
+			x := l.Args[0]
 			if !(l.Uses == 1) {
 				break
 			}
-			b.Kind = BlockARMLE
-			v0 := b.NewValue0(v.Pos, OpARMCMPshiftRL, types.TypeFlags)
+			b.Reset(BlockARMLE)
+			v0 := b.NewValue0(v_0.Pos, OpARMCMPshiftRL, types.TypeFlags)
 			v0.AuxInt = c
 			v0.AddArg(x)
 			v0.AddArg(y)
-			b.SetControl(v0)
-			b.Aux = nil
+			b.AddControl(v0)
 			return true
 		}
 		// match: (LE (CMPconst [0] l:(SUBshiftRA x y [c])) yes no)
 		// cond: l.Uses==1
 		// result: (LE (CMPshiftRA x y [c]) yes no)
-		for {
-			v := b.Control
-			if v.Op != OpARMCMPconst {
+		for b.Controls[0].Op == OpARMCMPconst {
+			v_0 := b.Controls[0]
+			if v_0.AuxInt != 0 {
 				break
 			}
-			if v.AuxInt != 0 {
-				break
-			}
-			l := v.Args[0]
+			l := v_0.Args[0]
 			if l.Op != OpARMSUBshiftRA {
 				break
 			}
 			c := l.AuxInt
-			_ = l.Args[1]
-			x := l.Args[0]
 			y := l.Args[1]
+			x := l.Args[0]
 			if !(l.Uses == 1) {
 				break
 			}
-			b.Kind = BlockARMLE
-			v0 := b.NewValue0(v.Pos, OpARMCMPshiftRA, types.TypeFlags)
+			b.Reset(BlockARMLE)
+			v0 := b.NewValue0(v_0.Pos, OpARMCMPshiftRA, types.TypeFlags)
 			v0.AuxInt = c
 			v0.AddArg(x)
 			v0.AddArg(y)
-			b.SetControl(v0)
-			b.Aux = nil
+			b.AddControl(v0)
 			return true
 		}
 		// match: (LE (CMPconst [0] l:(SUBshiftLLreg x y z)) yes no)
 		// cond: l.Uses==1
 		// result: (LE (CMPshiftLLreg x y z) yes no)
-		for {
-			v := b.Control
-			if v.Op != OpARMCMPconst {
+		for b.Controls[0].Op == OpARMCMPconst {
+			v_0 := b.Controls[0]
+			if v_0.AuxInt != 0 {
 				break
 			}
-			if v.AuxInt != 0 {
-				break
-			}
-			l := v.Args[0]
+			l := v_0.Args[0]
 			if l.Op != OpARMSUBshiftLLreg {
 				break
 			}
-			_ = l.Args[2]
+			z := l.Args[2]
 			x := l.Args[0]
 			y := l.Args[1]
-			z := l.Args[2]
 			if !(l.Uses == 1) {
 				break
 			}
-			b.Kind = BlockARMLE
-			v0 := b.NewValue0(v.Pos, OpARMCMPshiftLLreg, types.TypeFlags)
+			b.Reset(BlockARMLE)
+			v0 := b.NewValue0(v_0.Pos, OpARMCMPshiftLLreg, types.TypeFlags)
 			v0.AddArg(x)
 			v0.AddArg(y)
 			v0.AddArg(z)
-			b.SetControl(v0)
-			b.Aux = nil
+			b.AddControl(v0)
 			return true
 		}
 		// match: (LE (CMPconst [0] l:(SUBshiftRLreg x y z)) yes no)
 		// cond: l.Uses==1
 		// result: (LE (CMPshiftRLreg x y z) yes no)
-		for {
-			v := b.Control
-			if v.Op != OpARMCMPconst {
+		for b.Controls[0].Op == OpARMCMPconst {
+			v_0 := b.Controls[0]
+			if v_0.AuxInt != 0 {
 				break
 			}
-			if v.AuxInt != 0 {
-				break
-			}
-			l := v.Args[0]
+			l := v_0.Args[0]
 			if l.Op != OpARMSUBshiftRLreg {
 				break
 			}
-			_ = l.Args[2]
+			z := l.Args[2]
 			x := l.Args[0]
 			y := l.Args[1]
-			z := l.Args[2]
 			if !(l.Uses == 1) {
 				break
 			}
-			b.Kind = BlockARMLE
-			v0 := b.NewValue0(v.Pos, OpARMCMPshiftRLreg, types.TypeFlags)
+			b.Reset(BlockARMLE)
+			v0 := b.NewValue0(v_0.Pos, OpARMCMPshiftRLreg, types.TypeFlags)
 			v0.AddArg(x)
 			v0.AddArg(y)
 			v0.AddArg(z)
-			b.SetControl(v0)
-			b.Aux = nil
+			b.AddControl(v0)
 			return true
 		}
 		// match: (LE (CMPconst [0] l:(SUBshiftRAreg x y z)) yes no)
 		// cond: l.Uses==1
 		// result: (LE (CMPshiftRAreg x y z) yes no)
-		for {
-			v := b.Control
-			if v.Op != OpARMCMPconst {
+		for b.Controls[0].Op == OpARMCMPconst {
+			v_0 := b.Controls[0]
+			if v_0.AuxInt != 0 {
 				break
 			}
-			if v.AuxInt != 0 {
-				break
-			}
-			l := v.Args[0]
+			l := v_0.Args[0]
 			if l.Op != OpARMSUBshiftRAreg {
 				break
 			}
-			_ = l.Args[2]
+			z := l.Args[2]
 			x := l.Args[0]
 			y := l.Args[1]
-			z := l.Args[2]
 			if !(l.Uses == 1) {
 				break
 			}
-			b.Kind = BlockARMLE
-			v0 := b.NewValue0(v.Pos, OpARMCMPshiftRAreg, types.TypeFlags)
+			b.Reset(BlockARMLE)
+			v0 := b.NewValue0(v_0.Pos, OpARMCMPshiftRAreg, types.TypeFlags)
 			v0.AddArg(x)
 			v0.AddArg(y)
 			v0.AddArg(z)
-			b.SetControl(v0)
-			b.Aux = nil
+			b.AddControl(v0)
 			return true
 		}
 		// match: (LE (CMPconst [0] l:(ADD x y)) yes no)
 		// cond: l.Uses==1
 		// result: (LE (CMN x y) yes no)
-		for {
-			v := b.Control
-			if v.Op != OpARMCMPconst {
+		for b.Controls[0].Op == OpARMCMPconst {
+			v_0 := b.Controls[0]
+			if v_0.AuxInt != 0 {
 				break
 			}
-			if v.AuxInt != 0 {
-				break
-			}
-			l := v.Args[0]
+			l := v_0.Args[0]
 			if l.Op != OpARMADD {
 				break
 			}
-			_ = l.Args[1]
-			x := l.Args[0]
 			y := l.Args[1]
+			x := l.Args[0]
 			if !(l.Uses == 1) {
 				break
 			}
-			b.Kind = BlockARMLE
-			v0 := b.NewValue0(v.Pos, OpARMCMN, types.TypeFlags)
+			b.Reset(BlockARMLE)
+			v0 := b.NewValue0(v_0.Pos, OpARMCMN, types.TypeFlags)
 			v0.AddArg(x)
 			v0.AddArg(y)
-			b.SetControl(v0)
-			b.Aux = nil
+			b.AddControl(v0)
 			return true
 		}
 		// match: (LE (CMPconst [0] l:(MULA x y a)) yes no)
 		// cond: l.Uses==1
 		// result: (LE (CMN a (MUL <x.Type> x y)) yes no)
-		for {
-			v := b.Control
-			if v.Op != OpARMCMPconst {
+		for b.Controls[0].Op == OpARMCMPconst {
+			v_0 := b.Controls[0]
+			if v_0.AuxInt != 0 {
 				break
 			}
-			if v.AuxInt != 0 {
-				break
-			}
-			l := v.Args[0]
+			l := v_0.Args[0]
 			if l.Op != OpARMMULA {
 				break
 			}
-			_ = l.Args[2]
+			a := l.Args[2]
 			x := l.Args[0]
 			y := l.Args[1]
-			a := l.Args[2]
 			if !(l.Uses == 1) {
 				break
 			}
-			b.Kind = BlockARMLE
-			v0 := b.NewValue0(v.Pos, OpARMCMN, types.TypeFlags)
+			b.Reset(BlockARMLE)
+			v0 := b.NewValue0(v_0.Pos, OpARMCMN, types.TypeFlags)
 			v0.AddArg(a)
-			v1 := b.NewValue0(v.Pos, OpARMMUL, x.Type)
+			v1 := b.NewValue0(v_0.Pos, OpARMMUL, x.Type)
 			v1.AddArg(x)
 			v1.AddArg(y)
 			v0.AddArg(v1)
-			b.SetControl(v0)
-			b.Aux = nil
+			b.AddControl(v0)
 			return true
 		}
 		// match: (LE (CMPconst [0] l:(ADDconst [c] x)) yes no)
 		// cond: l.Uses==1
 		// result: (LE (CMNconst [c] x) yes no)
-		for {
-			v := b.Control
-			if v.Op != OpARMCMPconst {
+		for b.Controls[0].Op == OpARMCMPconst {
+			v_0 := b.Controls[0]
+			if v_0.AuxInt != 0 {
 				break
 			}
-			if v.AuxInt != 0 {
-				break
-			}
-			l := v.Args[0]
+			l := v_0.Args[0]
 			if l.Op != OpARMADDconst {
 				break
 			}
@@ -26187,241 +23849,202 @@ func rewriteBlockARM(b *Block) bool {
 			if !(l.Uses == 1) {
 				break
 			}
-			b.Kind = BlockARMLE
-			v0 := b.NewValue0(v.Pos, OpARMCMNconst, types.TypeFlags)
+			b.Reset(BlockARMLE)
+			v0 := b.NewValue0(v_0.Pos, OpARMCMNconst, types.TypeFlags)
 			v0.AuxInt = c
 			v0.AddArg(x)
-			b.SetControl(v0)
-			b.Aux = nil
+			b.AddControl(v0)
 			return true
 		}
 		// match: (LE (CMPconst [0] l:(ADDshiftLL x y [c])) yes no)
 		// cond: l.Uses==1
 		// result: (LE (CMNshiftLL x y [c]) yes no)
-		for {
-			v := b.Control
-			if v.Op != OpARMCMPconst {
+		for b.Controls[0].Op == OpARMCMPconst {
+			v_0 := b.Controls[0]
+			if v_0.AuxInt != 0 {
 				break
 			}
-			if v.AuxInt != 0 {
-				break
-			}
-			l := v.Args[0]
+			l := v_0.Args[0]
 			if l.Op != OpARMADDshiftLL {
 				break
 			}
 			c := l.AuxInt
-			_ = l.Args[1]
-			x := l.Args[0]
 			y := l.Args[1]
+			x := l.Args[0]
 			if !(l.Uses == 1) {
 				break
 			}
-			b.Kind = BlockARMLE
-			v0 := b.NewValue0(v.Pos, OpARMCMNshiftLL, types.TypeFlags)
+			b.Reset(BlockARMLE)
+			v0 := b.NewValue0(v_0.Pos, OpARMCMNshiftLL, types.TypeFlags)
 			v0.AuxInt = c
 			v0.AddArg(x)
 			v0.AddArg(y)
-			b.SetControl(v0)
-			b.Aux = nil
+			b.AddControl(v0)
 			return true
 		}
 		// match: (LE (CMPconst [0] l:(ADDshiftRL x y [c])) yes no)
 		// cond: l.Uses==1
 		// result: (LE (CMNshiftRL x y [c]) yes no)
-		for {
-			v := b.Control
-			if v.Op != OpARMCMPconst {
+		for b.Controls[0].Op == OpARMCMPconst {
+			v_0 := b.Controls[0]
+			if v_0.AuxInt != 0 {
 				break
 			}
-			if v.AuxInt != 0 {
-				break
-			}
-			l := v.Args[0]
+			l := v_0.Args[0]
 			if l.Op != OpARMADDshiftRL {
 				break
 			}
 			c := l.AuxInt
-			_ = l.Args[1]
-			x := l.Args[0]
 			y := l.Args[1]
+			x := l.Args[0]
 			if !(l.Uses == 1) {
 				break
 			}
-			b.Kind = BlockARMLE
-			v0 := b.NewValue0(v.Pos, OpARMCMNshiftRL, types.TypeFlags)
+			b.Reset(BlockARMLE)
+			v0 := b.NewValue0(v_0.Pos, OpARMCMNshiftRL, types.TypeFlags)
 			v0.AuxInt = c
 			v0.AddArg(x)
 			v0.AddArg(y)
-			b.SetControl(v0)
-			b.Aux = nil
+			b.AddControl(v0)
 			return true
 		}
 		// match: (LE (CMPconst [0] l:(ADDshiftRA x y [c])) yes no)
 		// cond: l.Uses==1
 		// result: (LE (CMNshiftRA x y [c]) yes no)
-		for {
-			v := b.Control
-			if v.Op != OpARMCMPconst {
+		for b.Controls[0].Op == OpARMCMPconst {
+			v_0 := b.Controls[0]
+			if v_0.AuxInt != 0 {
 				break
 			}
-			if v.AuxInt != 0 {
-				break
-			}
-			l := v.Args[0]
+			l := v_0.Args[0]
 			if l.Op != OpARMADDshiftRA {
 				break
 			}
 			c := l.AuxInt
-			_ = l.Args[1]
-			x := l.Args[0]
 			y := l.Args[1]
+			x := l.Args[0]
 			if !(l.Uses == 1) {
 				break
 			}
-			b.Kind = BlockARMLE
-			v0 := b.NewValue0(v.Pos, OpARMCMNshiftRA, types.TypeFlags)
+			b.Reset(BlockARMLE)
+			v0 := b.NewValue0(v_0.Pos, OpARMCMNshiftRA, types.TypeFlags)
 			v0.AuxInt = c
 			v0.AddArg(x)
 			v0.AddArg(y)
-			b.SetControl(v0)
-			b.Aux = nil
+			b.AddControl(v0)
 			return true
 		}
 		// match: (LE (CMPconst [0] l:(ADDshiftLLreg x y z)) yes no)
 		// cond: l.Uses==1
 		// result: (LE (CMNshiftLLreg x y z) yes no)
-		for {
-			v := b.Control
-			if v.Op != OpARMCMPconst {
+		for b.Controls[0].Op == OpARMCMPconst {
+			v_0 := b.Controls[0]
+			if v_0.AuxInt != 0 {
 				break
 			}
-			if v.AuxInt != 0 {
-				break
-			}
-			l := v.Args[0]
+			l := v_0.Args[0]
 			if l.Op != OpARMADDshiftLLreg {
 				break
 			}
-			_ = l.Args[2]
+			z := l.Args[2]
 			x := l.Args[0]
 			y := l.Args[1]
-			z := l.Args[2]
 			if !(l.Uses == 1) {
 				break
 			}
-			b.Kind = BlockARMLE
-			v0 := b.NewValue0(v.Pos, OpARMCMNshiftLLreg, types.TypeFlags)
+			b.Reset(BlockARMLE)
+			v0 := b.NewValue0(v_0.Pos, OpARMCMNshiftLLreg, types.TypeFlags)
 			v0.AddArg(x)
 			v0.AddArg(y)
 			v0.AddArg(z)
-			b.SetControl(v0)
-			b.Aux = nil
+			b.AddControl(v0)
 			return true
 		}
 		// match: (LE (CMPconst [0] l:(ADDshiftRLreg x y z)) yes no)
 		// cond: l.Uses==1
 		// result: (LE (CMNshiftRLreg x y z) yes no)
-		for {
-			v := b.Control
-			if v.Op != OpARMCMPconst {
+		for b.Controls[0].Op == OpARMCMPconst {
+			v_0 := b.Controls[0]
+			if v_0.AuxInt != 0 {
 				break
 			}
-			if v.AuxInt != 0 {
-				break
-			}
-			l := v.Args[0]
+			l := v_0.Args[0]
 			if l.Op != OpARMADDshiftRLreg {
 				break
 			}
-			_ = l.Args[2]
+			z := l.Args[2]
 			x := l.Args[0]
 			y := l.Args[1]
-			z := l.Args[2]
 			if !(l.Uses == 1) {
 				break
 			}
-			b.Kind = BlockARMLE
-			v0 := b.NewValue0(v.Pos, OpARMCMNshiftRLreg, types.TypeFlags)
+			b.Reset(BlockARMLE)
+			v0 := b.NewValue0(v_0.Pos, OpARMCMNshiftRLreg, types.TypeFlags)
 			v0.AddArg(x)
 			v0.AddArg(y)
 			v0.AddArg(z)
-			b.SetControl(v0)
-			b.Aux = nil
+			b.AddControl(v0)
 			return true
 		}
 		// match: (LE (CMPconst [0] l:(ADDshiftRAreg x y z)) yes no)
 		// cond: l.Uses==1
 		// result: (LE (CMNshiftRAreg x y z) yes no)
-		for {
-			v := b.Control
-			if v.Op != OpARMCMPconst {
+		for b.Controls[0].Op == OpARMCMPconst {
+			v_0 := b.Controls[0]
+			if v_0.AuxInt != 0 {
 				break
 			}
-			if v.AuxInt != 0 {
-				break
-			}
-			l := v.Args[0]
+			l := v_0.Args[0]
 			if l.Op != OpARMADDshiftRAreg {
 				break
 			}
-			_ = l.Args[2]
+			z := l.Args[2]
 			x := l.Args[0]
 			y := l.Args[1]
-			z := l.Args[2]
 			if !(l.Uses == 1) {
 				break
 			}
-			b.Kind = BlockARMLE
-			v0 := b.NewValue0(v.Pos, OpARMCMNshiftRAreg, types.TypeFlags)
+			b.Reset(BlockARMLE)
+			v0 := b.NewValue0(v_0.Pos, OpARMCMNshiftRAreg, types.TypeFlags)
 			v0.AddArg(x)
 			v0.AddArg(y)
 			v0.AddArg(z)
-			b.SetControl(v0)
-			b.Aux = nil
+			b.AddControl(v0)
 			return true
 		}
 		// match: (LE (CMPconst [0] l:(AND x y)) yes no)
 		// cond: l.Uses==1
 		// result: (LE (TST x y) yes no)
-		for {
-			v := b.Control
-			if v.Op != OpARMCMPconst {
+		for b.Controls[0].Op == OpARMCMPconst {
+			v_0 := b.Controls[0]
+			if v_0.AuxInt != 0 {
 				break
 			}
-			if v.AuxInt != 0 {
-				break
-			}
-			l := v.Args[0]
+			l := v_0.Args[0]
 			if l.Op != OpARMAND {
 				break
 			}
-			_ = l.Args[1]
-			x := l.Args[0]
 			y := l.Args[1]
+			x := l.Args[0]
 			if !(l.Uses == 1) {
 				break
 			}
-			b.Kind = BlockARMLE
-			v0 := b.NewValue0(v.Pos, OpARMTST, types.TypeFlags)
+			b.Reset(BlockARMLE)
+			v0 := b.NewValue0(v_0.Pos, OpARMTST, types.TypeFlags)
 			v0.AddArg(x)
 			v0.AddArg(y)
-			b.SetControl(v0)
-			b.Aux = nil
+			b.AddControl(v0)
 			return true
 		}
 		// match: (LE (CMPconst [0] l:(ANDconst [c] x)) yes no)
 		// cond: l.Uses==1
 		// result: (LE (TSTconst [c] x) yes no)
-		for {
-			v := b.Control
-			if v.Op != OpARMCMPconst {
+		for b.Controls[0].Op == OpARMCMPconst {
+			v_0 := b.Controls[0]
+			if v_0.AuxInt != 0 {
 				break
 			}
-			if v.AuxInt != 0 {
-				break
-			}
-			l := v.Args[0]
+			l := v_0.Args[0]
 			if l.Op != OpARMANDconst {
 				break
 			}
@@ -26430,241 +24053,202 @@ func rewriteBlockARM(b *Block) bool {
 			if !(l.Uses == 1) {
 				break
 			}
-			b.Kind = BlockARMLE
-			v0 := b.NewValue0(v.Pos, OpARMTSTconst, types.TypeFlags)
+			b.Reset(BlockARMLE)
+			v0 := b.NewValue0(v_0.Pos, OpARMTSTconst, types.TypeFlags)
 			v0.AuxInt = c
 			v0.AddArg(x)
-			b.SetControl(v0)
-			b.Aux = nil
+			b.AddControl(v0)
 			return true
 		}
 		// match: (LE (CMPconst [0] l:(ANDshiftLL x y [c])) yes no)
 		// cond: l.Uses==1
 		// result: (LE (TSTshiftLL x y [c]) yes no)
-		for {
-			v := b.Control
-			if v.Op != OpARMCMPconst {
+		for b.Controls[0].Op == OpARMCMPconst {
+			v_0 := b.Controls[0]
+			if v_0.AuxInt != 0 {
 				break
 			}
-			if v.AuxInt != 0 {
-				break
-			}
-			l := v.Args[0]
+			l := v_0.Args[0]
 			if l.Op != OpARMANDshiftLL {
 				break
 			}
 			c := l.AuxInt
-			_ = l.Args[1]
-			x := l.Args[0]
 			y := l.Args[1]
+			x := l.Args[0]
 			if !(l.Uses == 1) {
 				break
 			}
-			b.Kind = BlockARMLE
-			v0 := b.NewValue0(v.Pos, OpARMTSTshiftLL, types.TypeFlags)
+			b.Reset(BlockARMLE)
+			v0 := b.NewValue0(v_0.Pos, OpARMTSTshiftLL, types.TypeFlags)
 			v0.AuxInt = c
 			v0.AddArg(x)
 			v0.AddArg(y)
-			b.SetControl(v0)
-			b.Aux = nil
+			b.AddControl(v0)
 			return true
 		}
 		// match: (LE (CMPconst [0] l:(ANDshiftRL x y [c])) yes no)
 		// cond: l.Uses==1
 		// result: (LE (TSTshiftRL x y [c]) yes no)
-		for {
-			v := b.Control
-			if v.Op != OpARMCMPconst {
+		for b.Controls[0].Op == OpARMCMPconst {
+			v_0 := b.Controls[0]
+			if v_0.AuxInt != 0 {
 				break
 			}
-			if v.AuxInt != 0 {
-				break
-			}
-			l := v.Args[0]
+			l := v_0.Args[0]
 			if l.Op != OpARMANDshiftRL {
 				break
 			}
 			c := l.AuxInt
-			_ = l.Args[1]
-			x := l.Args[0]
 			y := l.Args[1]
+			x := l.Args[0]
 			if !(l.Uses == 1) {
 				break
 			}
-			b.Kind = BlockARMLE
-			v0 := b.NewValue0(v.Pos, OpARMTSTshiftRL, types.TypeFlags)
+			b.Reset(BlockARMLE)
+			v0 := b.NewValue0(v_0.Pos, OpARMTSTshiftRL, types.TypeFlags)
 			v0.AuxInt = c
 			v0.AddArg(x)
 			v0.AddArg(y)
-			b.SetControl(v0)
-			b.Aux = nil
+			b.AddControl(v0)
 			return true
 		}
 		// match: (LE (CMPconst [0] l:(ANDshiftRA x y [c])) yes no)
 		// cond: l.Uses==1
 		// result: (LE (TSTshiftRA x y [c]) yes no)
-		for {
-			v := b.Control
-			if v.Op != OpARMCMPconst {
+		for b.Controls[0].Op == OpARMCMPconst {
+			v_0 := b.Controls[0]
+			if v_0.AuxInt != 0 {
 				break
 			}
-			if v.AuxInt != 0 {
-				break
-			}
-			l := v.Args[0]
+			l := v_0.Args[0]
 			if l.Op != OpARMANDshiftRA {
 				break
 			}
 			c := l.AuxInt
-			_ = l.Args[1]
-			x := l.Args[0]
 			y := l.Args[1]
+			x := l.Args[0]
 			if !(l.Uses == 1) {
 				break
 			}
-			b.Kind = BlockARMLE
-			v0 := b.NewValue0(v.Pos, OpARMTSTshiftRA, types.TypeFlags)
+			b.Reset(BlockARMLE)
+			v0 := b.NewValue0(v_0.Pos, OpARMTSTshiftRA, types.TypeFlags)
 			v0.AuxInt = c
 			v0.AddArg(x)
 			v0.AddArg(y)
-			b.SetControl(v0)
-			b.Aux = nil
+			b.AddControl(v0)
 			return true
 		}
 		// match: (LE (CMPconst [0] l:(ANDshiftLLreg x y z)) yes no)
 		// cond: l.Uses==1
 		// result: (LE (TSTshiftLLreg x y z) yes no)
-		for {
-			v := b.Control
-			if v.Op != OpARMCMPconst {
+		for b.Controls[0].Op == OpARMCMPconst {
+			v_0 := b.Controls[0]
+			if v_0.AuxInt != 0 {
 				break
 			}
-			if v.AuxInt != 0 {
-				break
-			}
-			l := v.Args[0]
+			l := v_0.Args[0]
 			if l.Op != OpARMANDshiftLLreg {
 				break
 			}
-			_ = l.Args[2]
+			z := l.Args[2]
 			x := l.Args[0]
 			y := l.Args[1]
-			z := l.Args[2]
 			if !(l.Uses == 1) {
 				break
 			}
-			b.Kind = BlockARMLE
-			v0 := b.NewValue0(v.Pos, OpARMTSTshiftLLreg, types.TypeFlags)
+			b.Reset(BlockARMLE)
+			v0 := b.NewValue0(v_0.Pos, OpARMTSTshiftLLreg, types.TypeFlags)
 			v0.AddArg(x)
 			v0.AddArg(y)
 			v0.AddArg(z)
-			b.SetControl(v0)
-			b.Aux = nil
+			b.AddControl(v0)
 			return true
 		}
 		// match: (LE (CMPconst [0] l:(ANDshiftRLreg x y z)) yes no)
 		// cond: l.Uses==1
 		// result: (LE (TSTshiftRLreg x y z) yes no)
-		for {
-			v := b.Control
-			if v.Op != OpARMCMPconst {
+		for b.Controls[0].Op == OpARMCMPconst {
+			v_0 := b.Controls[0]
+			if v_0.AuxInt != 0 {
 				break
 			}
-			if v.AuxInt != 0 {
-				break
-			}
-			l := v.Args[0]
+			l := v_0.Args[0]
 			if l.Op != OpARMANDshiftRLreg {
 				break
 			}
-			_ = l.Args[2]
+			z := l.Args[2]
 			x := l.Args[0]
 			y := l.Args[1]
-			z := l.Args[2]
 			if !(l.Uses == 1) {
 				break
 			}
-			b.Kind = BlockARMLE
-			v0 := b.NewValue0(v.Pos, OpARMTSTshiftRLreg, types.TypeFlags)
+			b.Reset(BlockARMLE)
+			v0 := b.NewValue0(v_0.Pos, OpARMTSTshiftRLreg, types.TypeFlags)
 			v0.AddArg(x)
 			v0.AddArg(y)
 			v0.AddArg(z)
-			b.SetControl(v0)
-			b.Aux = nil
+			b.AddControl(v0)
 			return true
 		}
 		// match: (LE (CMPconst [0] l:(ANDshiftRAreg x y z)) yes no)
 		// cond: l.Uses==1
 		// result: (LE (TSTshiftRAreg x y z) yes no)
-		for {
-			v := b.Control
-			if v.Op != OpARMCMPconst {
+		for b.Controls[0].Op == OpARMCMPconst {
+			v_0 := b.Controls[0]
+			if v_0.AuxInt != 0 {
 				break
 			}
-			if v.AuxInt != 0 {
-				break
-			}
-			l := v.Args[0]
+			l := v_0.Args[0]
 			if l.Op != OpARMANDshiftRAreg {
 				break
 			}
-			_ = l.Args[2]
+			z := l.Args[2]
 			x := l.Args[0]
 			y := l.Args[1]
-			z := l.Args[2]
 			if !(l.Uses == 1) {
 				break
 			}
-			b.Kind = BlockARMLE
-			v0 := b.NewValue0(v.Pos, OpARMTSTshiftRAreg, types.TypeFlags)
+			b.Reset(BlockARMLE)
+			v0 := b.NewValue0(v_0.Pos, OpARMTSTshiftRAreg, types.TypeFlags)
 			v0.AddArg(x)
 			v0.AddArg(y)
 			v0.AddArg(z)
-			b.SetControl(v0)
-			b.Aux = nil
+			b.AddControl(v0)
 			return true
 		}
 		// match: (LE (CMPconst [0] l:(XOR x y)) yes no)
 		// cond: l.Uses==1
 		// result: (LE (TEQ x y) yes no)
-		for {
-			v := b.Control
-			if v.Op != OpARMCMPconst {
+		for b.Controls[0].Op == OpARMCMPconst {
+			v_0 := b.Controls[0]
+			if v_0.AuxInt != 0 {
 				break
 			}
-			if v.AuxInt != 0 {
-				break
-			}
-			l := v.Args[0]
+			l := v_0.Args[0]
 			if l.Op != OpARMXOR {
 				break
 			}
-			_ = l.Args[1]
-			x := l.Args[0]
 			y := l.Args[1]
+			x := l.Args[0]
 			if !(l.Uses == 1) {
 				break
 			}
-			b.Kind = BlockARMLE
-			v0 := b.NewValue0(v.Pos, OpARMTEQ, types.TypeFlags)
+			b.Reset(BlockARMLE)
+			v0 := b.NewValue0(v_0.Pos, OpARMTEQ, types.TypeFlags)
 			v0.AddArg(x)
 			v0.AddArg(y)
-			b.SetControl(v0)
-			b.Aux = nil
+			b.AddControl(v0)
 			return true
 		}
 		// match: (LE (CMPconst [0] l:(XORconst [c] x)) yes no)
 		// cond: l.Uses==1
 		// result: (LE (TEQconst [c] x) yes no)
-		for {
-			v := b.Control
-			if v.Op != OpARMCMPconst {
+		for b.Controls[0].Op == OpARMCMPconst {
+			v_0 := b.Controls[0]
+			if v_0.AuxInt != 0 {
 				break
 			}
-			if v.AuxInt != 0 {
-				break
-			}
-			l := v.Args[0]
+			l := v_0.Args[0]
 			if l.Op != OpARMXORconst {
 				break
 			}
@@ -26673,357 +24257,273 @@ func rewriteBlockARM(b *Block) bool {
 			if !(l.Uses == 1) {
 				break
 			}
-			b.Kind = BlockARMLE
-			v0 := b.NewValue0(v.Pos, OpARMTEQconst, types.TypeFlags)
+			b.Reset(BlockARMLE)
+			v0 := b.NewValue0(v_0.Pos, OpARMTEQconst, types.TypeFlags)
 			v0.AuxInt = c
 			v0.AddArg(x)
-			b.SetControl(v0)
-			b.Aux = nil
+			b.AddControl(v0)
 			return true
 		}
 		// match: (LE (CMPconst [0] l:(XORshiftLL x y [c])) yes no)
 		// cond: l.Uses==1
 		// result: (LE (TEQshiftLL x y [c]) yes no)
-		for {
-			v := b.Control
-			if v.Op != OpARMCMPconst {
+		for b.Controls[0].Op == OpARMCMPconst {
+			v_0 := b.Controls[0]
+			if v_0.AuxInt != 0 {
 				break
 			}
-			if v.AuxInt != 0 {
-				break
-			}
-			l := v.Args[0]
+			l := v_0.Args[0]
 			if l.Op != OpARMXORshiftLL {
 				break
 			}
 			c := l.AuxInt
-			_ = l.Args[1]
-			x := l.Args[0]
 			y := l.Args[1]
+			x := l.Args[0]
 			if !(l.Uses == 1) {
 				break
 			}
-			b.Kind = BlockARMLE
-			v0 := b.NewValue0(v.Pos, OpARMTEQshiftLL, types.TypeFlags)
+			b.Reset(BlockARMLE)
+			v0 := b.NewValue0(v_0.Pos, OpARMTEQshiftLL, types.TypeFlags)
 			v0.AuxInt = c
 			v0.AddArg(x)
 			v0.AddArg(y)
-			b.SetControl(v0)
-			b.Aux = nil
+			b.AddControl(v0)
 			return true
 		}
 		// match: (LE (CMPconst [0] l:(XORshiftRL x y [c])) yes no)
 		// cond: l.Uses==1
 		// result: (LE (TEQshiftRL x y [c]) yes no)
-		for {
-			v := b.Control
-			if v.Op != OpARMCMPconst {
+		for b.Controls[0].Op == OpARMCMPconst {
+			v_0 := b.Controls[0]
+			if v_0.AuxInt != 0 {
 				break
 			}
-			if v.AuxInt != 0 {
-				break
-			}
-			l := v.Args[0]
+			l := v_0.Args[0]
 			if l.Op != OpARMXORshiftRL {
 				break
 			}
 			c := l.AuxInt
-			_ = l.Args[1]
-			x := l.Args[0]
 			y := l.Args[1]
+			x := l.Args[0]
 			if !(l.Uses == 1) {
 				break
 			}
-			b.Kind = BlockARMLE
-			v0 := b.NewValue0(v.Pos, OpARMTEQshiftRL, types.TypeFlags)
+			b.Reset(BlockARMLE)
+			v0 := b.NewValue0(v_0.Pos, OpARMTEQshiftRL, types.TypeFlags)
 			v0.AuxInt = c
 			v0.AddArg(x)
 			v0.AddArg(y)
-			b.SetControl(v0)
-			b.Aux = nil
+			b.AddControl(v0)
 			return true
 		}
 		// match: (LE (CMPconst [0] l:(XORshiftRA x y [c])) yes no)
 		// cond: l.Uses==1
 		// result: (LE (TEQshiftRA x y [c]) yes no)
-		for {
-			v := b.Control
-			if v.Op != OpARMCMPconst {
+		for b.Controls[0].Op == OpARMCMPconst {
+			v_0 := b.Controls[0]
+			if v_0.AuxInt != 0 {
 				break
 			}
-			if v.AuxInt != 0 {
-				break
-			}
-			l := v.Args[0]
+			l := v_0.Args[0]
 			if l.Op != OpARMXORshiftRA {
 				break
 			}
 			c := l.AuxInt
-			_ = l.Args[1]
-			x := l.Args[0]
 			y := l.Args[1]
+			x := l.Args[0]
 			if !(l.Uses == 1) {
 				break
 			}
-			b.Kind = BlockARMLE
-			v0 := b.NewValue0(v.Pos, OpARMTEQshiftRA, types.TypeFlags)
+			b.Reset(BlockARMLE)
+			v0 := b.NewValue0(v_0.Pos, OpARMTEQshiftRA, types.TypeFlags)
 			v0.AuxInt = c
 			v0.AddArg(x)
 			v0.AddArg(y)
-			b.SetControl(v0)
-			b.Aux = nil
+			b.AddControl(v0)
 			return true
 		}
 		// match: (LE (CMPconst [0] l:(XORshiftLLreg x y z)) yes no)
 		// cond: l.Uses==1
 		// result: (LE (TEQshiftLLreg x y z) yes no)
-		for {
-			v := b.Control
-			if v.Op != OpARMCMPconst {
+		for b.Controls[0].Op == OpARMCMPconst {
+			v_0 := b.Controls[0]
+			if v_0.AuxInt != 0 {
 				break
 			}
-			if v.AuxInt != 0 {
-				break
-			}
-			l := v.Args[0]
+			l := v_0.Args[0]
 			if l.Op != OpARMXORshiftLLreg {
 				break
 			}
-			_ = l.Args[2]
+			z := l.Args[2]
 			x := l.Args[0]
 			y := l.Args[1]
-			z := l.Args[2]
 			if !(l.Uses == 1) {
 				break
 			}
-			b.Kind = BlockARMLE
-			v0 := b.NewValue0(v.Pos, OpARMTEQshiftLLreg, types.TypeFlags)
+			b.Reset(BlockARMLE)
+			v0 := b.NewValue0(v_0.Pos, OpARMTEQshiftLLreg, types.TypeFlags)
 			v0.AddArg(x)
 			v0.AddArg(y)
 			v0.AddArg(z)
-			b.SetControl(v0)
-			b.Aux = nil
+			b.AddControl(v0)
 			return true
 		}
 		// match: (LE (CMPconst [0] l:(XORshiftRLreg x y z)) yes no)
 		// cond: l.Uses==1
 		// result: (LE (TEQshiftRLreg x y z) yes no)
-		for {
-			v := b.Control
-			if v.Op != OpARMCMPconst {
+		for b.Controls[0].Op == OpARMCMPconst {
+			v_0 := b.Controls[0]
+			if v_0.AuxInt != 0 {
 				break
 			}
-			if v.AuxInt != 0 {
-				break
-			}
-			l := v.Args[0]
+			l := v_0.Args[0]
 			if l.Op != OpARMXORshiftRLreg {
 				break
 			}
-			_ = l.Args[2]
+			z := l.Args[2]
 			x := l.Args[0]
 			y := l.Args[1]
-			z := l.Args[2]
 			if !(l.Uses == 1) {
 				break
 			}
-			b.Kind = BlockARMLE
-			v0 := b.NewValue0(v.Pos, OpARMTEQshiftRLreg, types.TypeFlags)
+			b.Reset(BlockARMLE)
+			v0 := b.NewValue0(v_0.Pos, OpARMTEQshiftRLreg, types.TypeFlags)
 			v0.AddArg(x)
 			v0.AddArg(y)
 			v0.AddArg(z)
-			b.SetControl(v0)
-			b.Aux = nil
+			b.AddControl(v0)
 			return true
 		}
 		// match: (LE (CMPconst [0] l:(XORshiftRAreg x y z)) yes no)
 		// cond: l.Uses==1
 		// result: (LE (TEQshiftRAreg x y z) yes no)
-		for {
-			v := b.Control
-			if v.Op != OpARMCMPconst {
+		for b.Controls[0].Op == OpARMCMPconst {
+			v_0 := b.Controls[0]
+			if v_0.AuxInt != 0 {
 				break
 			}
-			if v.AuxInt != 0 {
-				break
-			}
-			l := v.Args[0]
+			l := v_0.Args[0]
 			if l.Op != OpARMXORshiftRAreg {
 				break
 			}
-			_ = l.Args[2]
+			z := l.Args[2]
 			x := l.Args[0]
 			y := l.Args[1]
-			z := l.Args[2]
 			if !(l.Uses == 1) {
 				break
 			}
-			b.Kind = BlockARMLE
-			v0 := b.NewValue0(v.Pos, OpARMTEQshiftRAreg, types.TypeFlags)
+			b.Reset(BlockARMLE)
+			v0 := b.NewValue0(v_0.Pos, OpARMTEQshiftRAreg, types.TypeFlags)
 			v0.AddArg(x)
 			v0.AddArg(y)
 			v0.AddArg(z)
-			b.SetControl(v0)
-			b.Aux = nil
+			b.AddControl(v0)
 			return true
 		}
 	case BlockARMLT:
 		// match: (LT (FlagEQ) yes no)
-		// cond:
-		// result: (First nil no yes)
-		for {
-			v := b.Control
-			if v.Op != OpARMFlagEQ {
-				break
-			}
-			b.Kind = BlockFirst
-			b.SetControl(nil)
-			b.Aux = nil
+		// result: (First no yes)
+		for b.Controls[0].Op == OpARMFlagEQ {
+			b.Reset(BlockFirst)
 			b.swapSuccessors()
 			return true
 		}
 		// match: (LT (FlagLT_ULT) yes no)
-		// cond:
-		// result: (First nil yes no)
-		for {
-			v := b.Control
-			if v.Op != OpARMFlagLT_ULT {
-				break
-			}
-			b.Kind = BlockFirst
-			b.SetControl(nil)
-			b.Aux = nil
+		// result: (First yes no)
+		for b.Controls[0].Op == OpARMFlagLT_ULT {
+			b.Reset(BlockFirst)
 			return true
 		}
 		// match: (LT (FlagLT_UGT) yes no)
-		// cond:
-		// result: (First nil yes no)
-		for {
-			v := b.Control
-			if v.Op != OpARMFlagLT_UGT {
-				break
-			}
-			b.Kind = BlockFirst
-			b.SetControl(nil)
-			b.Aux = nil
+		// result: (First yes no)
+		for b.Controls[0].Op == OpARMFlagLT_UGT {
+			b.Reset(BlockFirst)
 			return true
 		}
 		// match: (LT (FlagGT_ULT) yes no)
-		// cond:
-		// result: (First nil no yes)
-		for {
-			v := b.Control
-			if v.Op != OpARMFlagGT_ULT {
-				break
-			}
-			b.Kind = BlockFirst
-			b.SetControl(nil)
-			b.Aux = nil
+		// result: (First no yes)
+		for b.Controls[0].Op == OpARMFlagGT_ULT {
+			b.Reset(BlockFirst)
 			b.swapSuccessors()
 			return true
 		}
 		// match: (LT (FlagGT_UGT) yes no)
-		// cond:
-		// result: (First nil no yes)
-		for {
-			v := b.Control
-			if v.Op != OpARMFlagGT_UGT {
-				break
-			}
-			b.Kind = BlockFirst
-			b.SetControl(nil)
-			b.Aux = nil
+		// result: (First no yes)
+		for b.Controls[0].Op == OpARMFlagGT_UGT {
+			b.Reset(BlockFirst)
 			b.swapSuccessors()
 			return true
 		}
 		// match: (LT (InvertFlags cmp) yes no)
-		// cond:
 		// result: (GT cmp yes no)
-		for {
-			v := b.Control
-			if v.Op != OpARMInvertFlags {
-				break
-			}
-			cmp := v.Args[0]
-			b.Kind = BlockARMGT
-			b.SetControl(cmp)
-			b.Aux = nil
+		for b.Controls[0].Op == OpARMInvertFlags {
+			v_0 := b.Controls[0]
+			cmp := v_0.Args[0]
+			b.Reset(BlockARMGT)
+			b.AddControl(cmp)
 			return true
 		}
 		// match: (LT (CMPconst [0] l:(SUB x y)) yes no)
 		// cond: l.Uses==1
 		// result: (LT (CMP x y) yes no)
-		for {
-			v := b.Control
-			if v.Op != OpARMCMPconst {
+		for b.Controls[0].Op == OpARMCMPconst {
+			v_0 := b.Controls[0]
+			if v_0.AuxInt != 0 {
 				break
 			}
-			if v.AuxInt != 0 {
-				break
-			}
-			l := v.Args[0]
+			l := v_0.Args[0]
 			if l.Op != OpARMSUB {
 				break
 			}
-			_ = l.Args[1]
-			x := l.Args[0]
 			y := l.Args[1]
+			x := l.Args[0]
 			if !(l.Uses == 1) {
 				break
 			}
-			b.Kind = BlockARMLT
-			v0 := b.NewValue0(v.Pos, OpARMCMP, types.TypeFlags)
+			b.Reset(BlockARMLT)
+			v0 := b.NewValue0(v_0.Pos, OpARMCMP, types.TypeFlags)
 			v0.AddArg(x)
 			v0.AddArg(y)
-			b.SetControl(v0)
-			b.Aux = nil
+			b.AddControl(v0)
 			return true
 		}
 		// match: (LT (CMPconst [0] l:(MULS x y a)) yes no)
 		// cond: l.Uses==1
 		// result: (LT (CMP a (MUL <x.Type> x y)) yes no)
-		for {
-			v := b.Control
-			if v.Op != OpARMCMPconst {
+		for b.Controls[0].Op == OpARMCMPconst {
+			v_0 := b.Controls[0]
+			if v_0.AuxInt != 0 {
 				break
 			}
-			if v.AuxInt != 0 {
-				break
-			}
-			l := v.Args[0]
+			l := v_0.Args[0]
 			if l.Op != OpARMMULS {
 				break
 			}
-			_ = l.Args[2]
+			a := l.Args[2]
 			x := l.Args[0]
 			y := l.Args[1]
-			a := l.Args[2]
 			if !(l.Uses == 1) {
 				break
 			}
-			b.Kind = BlockARMLT
-			v0 := b.NewValue0(v.Pos, OpARMCMP, types.TypeFlags)
+			b.Reset(BlockARMLT)
+			v0 := b.NewValue0(v_0.Pos, OpARMCMP, types.TypeFlags)
 			v0.AddArg(a)
-			v1 := b.NewValue0(v.Pos, OpARMMUL, x.Type)
+			v1 := b.NewValue0(v_0.Pos, OpARMMUL, x.Type)
 			v1.AddArg(x)
 			v1.AddArg(y)
 			v0.AddArg(v1)
-			b.SetControl(v0)
-			b.Aux = nil
+			b.AddControl(v0)
 			return true
 		}
 		// match: (LT (CMPconst [0] l:(SUBconst [c] x)) yes no)
 		// cond: l.Uses==1
 		// result: (LT (CMPconst [c] x) yes no)
-		for {
-			v := b.Control
-			if v.Op != OpARMCMPconst {
+		for b.Controls[0].Op == OpARMCMPconst {
+			v_0 := b.Controls[0]
+			if v_0.AuxInt != 0 {
 				break
 			}
-			if v.AuxInt != 0 {
-				break
-			}
-			l := v.Args[0]
+			l := v_0.Args[0]
 			if l.Op != OpARMSUBconst {
 				break
 			}
@@ -27032,274 +24532,230 @@ func rewriteBlockARM(b *Block) bool {
 			if !(l.Uses == 1) {
 				break
 			}
-			b.Kind = BlockARMLT
-			v0 := b.NewValue0(v.Pos, OpARMCMPconst, types.TypeFlags)
+			b.Reset(BlockARMLT)
+			v0 := b.NewValue0(v_0.Pos, OpARMCMPconst, types.TypeFlags)
 			v0.AuxInt = c
 			v0.AddArg(x)
-			b.SetControl(v0)
-			b.Aux = nil
+			b.AddControl(v0)
 			return true
 		}
 		// match: (LT (CMPconst [0] l:(SUBshiftLL x y [c])) yes no)
 		// cond: l.Uses==1
 		// result: (LT (CMPshiftLL x y [c]) yes no)
-		for {
-			v := b.Control
-			if v.Op != OpARMCMPconst {
+		for b.Controls[0].Op == OpARMCMPconst {
+			v_0 := b.Controls[0]
+			if v_0.AuxInt != 0 {
 				break
 			}
-			if v.AuxInt != 0 {
-				break
-			}
-			l := v.Args[0]
+			l := v_0.Args[0]
 			if l.Op != OpARMSUBshiftLL {
 				break
 			}
 			c := l.AuxInt
-			_ = l.Args[1]
-			x := l.Args[0]
 			y := l.Args[1]
+			x := l.Args[0]
 			if !(l.Uses == 1) {
 				break
 			}
-			b.Kind = BlockARMLT
-			v0 := b.NewValue0(v.Pos, OpARMCMPshiftLL, types.TypeFlags)
+			b.Reset(BlockARMLT)
+			v0 := b.NewValue0(v_0.Pos, OpARMCMPshiftLL, types.TypeFlags)
 			v0.AuxInt = c
 			v0.AddArg(x)
 			v0.AddArg(y)
-			b.SetControl(v0)
-			b.Aux = nil
+			b.AddControl(v0)
 			return true
 		}
 		// match: (LT (CMPconst [0] l:(SUBshiftRL x y [c])) yes no)
 		// cond: l.Uses==1
 		// result: (LT (CMPshiftRL x y [c]) yes no)
-		for {
-			v := b.Control
-			if v.Op != OpARMCMPconst {
+		for b.Controls[0].Op == OpARMCMPconst {
+			v_0 := b.Controls[0]
+			if v_0.AuxInt != 0 {
 				break
 			}
-			if v.AuxInt != 0 {
-				break
-			}
-			l := v.Args[0]
+			l := v_0.Args[0]
 			if l.Op != OpARMSUBshiftRL {
 				break
 			}
 			c := l.AuxInt
-			_ = l.Args[1]
-			x := l.Args[0]
 			y := l.Args[1]
+			x := l.Args[0]
 			if !(l.Uses == 1) {
 				break
 			}
-			b.Kind = BlockARMLT
-			v0 := b.NewValue0(v.Pos, OpARMCMPshiftRL, types.TypeFlags)
+			b.Reset(BlockARMLT)
+			v0 := b.NewValue0(v_0.Pos, OpARMCMPshiftRL, types.TypeFlags)
 			v0.AuxInt = c
 			v0.AddArg(x)
 			v0.AddArg(y)
-			b.SetControl(v0)
-			b.Aux = nil
+			b.AddControl(v0)
 			return true
 		}
 		// match: (LT (CMPconst [0] l:(SUBshiftRA x y [c])) yes no)
 		// cond: l.Uses==1
 		// result: (LT (CMPshiftRA x y [c]) yes no)
-		for {
-			v := b.Control
-			if v.Op != OpARMCMPconst {
+		for b.Controls[0].Op == OpARMCMPconst {
+			v_0 := b.Controls[0]
+			if v_0.AuxInt != 0 {
 				break
 			}
-			if v.AuxInt != 0 {
-				break
-			}
-			l := v.Args[0]
+			l := v_0.Args[0]
 			if l.Op != OpARMSUBshiftRA {
 				break
 			}
 			c := l.AuxInt
-			_ = l.Args[1]
-			x := l.Args[0]
 			y := l.Args[1]
+			x := l.Args[0]
 			if !(l.Uses == 1) {
 				break
 			}
-			b.Kind = BlockARMLT
-			v0 := b.NewValue0(v.Pos, OpARMCMPshiftRA, types.TypeFlags)
+			b.Reset(BlockARMLT)
+			v0 := b.NewValue0(v_0.Pos, OpARMCMPshiftRA, types.TypeFlags)
 			v0.AuxInt = c
 			v0.AddArg(x)
 			v0.AddArg(y)
-			b.SetControl(v0)
-			b.Aux = nil
+			b.AddControl(v0)
 			return true
 		}
 		// match: (LT (CMPconst [0] l:(SUBshiftLLreg x y z)) yes no)
 		// cond: l.Uses==1
 		// result: (LT (CMPshiftLLreg x y z) yes no)
-		for {
-			v := b.Control
-			if v.Op != OpARMCMPconst {
+		for b.Controls[0].Op == OpARMCMPconst {
+			v_0 := b.Controls[0]
+			if v_0.AuxInt != 0 {
 				break
 			}
-			if v.AuxInt != 0 {
-				break
-			}
-			l := v.Args[0]
+			l := v_0.Args[0]
 			if l.Op != OpARMSUBshiftLLreg {
 				break
 			}
-			_ = l.Args[2]
+			z := l.Args[2]
 			x := l.Args[0]
 			y := l.Args[1]
-			z := l.Args[2]
 			if !(l.Uses == 1) {
 				break
 			}
-			b.Kind = BlockARMLT
-			v0 := b.NewValue0(v.Pos, OpARMCMPshiftLLreg, types.TypeFlags)
+			b.Reset(BlockARMLT)
+			v0 := b.NewValue0(v_0.Pos, OpARMCMPshiftLLreg, types.TypeFlags)
 			v0.AddArg(x)
 			v0.AddArg(y)
 			v0.AddArg(z)
-			b.SetControl(v0)
-			b.Aux = nil
+			b.AddControl(v0)
 			return true
 		}
 		// match: (LT (CMPconst [0] l:(SUBshiftRLreg x y z)) yes no)
 		// cond: l.Uses==1
 		// result: (LT (CMPshiftRLreg x y z) yes no)
-		for {
-			v := b.Control
-			if v.Op != OpARMCMPconst {
+		for b.Controls[0].Op == OpARMCMPconst {
+			v_0 := b.Controls[0]
+			if v_0.AuxInt != 0 {
 				break
 			}
-			if v.AuxInt != 0 {
-				break
-			}
-			l := v.Args[0]
+			l := v_0.Args[0]
 			if l.Op != OpARMSUBshiftRLreg {
 				break
 			}
-			_ = l.Args[2]
+			z := l.Args[2]
 			x := l.Args[0]
 			y := l.Args[1]
-			z := l.Args[2]
 			if !(l.Uses == 1) {
 				break
 			}
-			b.Kind = BlockARMLT
-			v0 := b.NewValue0(v.Pos, OpARMCMPshiftRLreg, types.TypeFlags)
+			b.Reset(BlockARMLT)
+			v0 := b.NewValue0(v_0.Pos, OpARMCMPshiftRLreg, types.TypeFlags)
 			v0.AddArg(x)
 			v0.AddArg(y)
 			v0.AddArg(z)
-			b.SetControl(v0)
-			b.Aux = nil
+			b.AddControl(v0)
 			return true
 		}
 		// match: (LT (CMPconst [0] l:(SUBshiftRAreg x y z)) yes no)
 		// cond: l.Uses==1
 		// result: (LT (CMPshiftRAreg x y z) yes no)
-		for {
-			v := b.Control
-			if v.Op != OpARMCMPconst {
+		for b.Controls[0].Op == OpARMCMPconst {
+			v_0 := b.Controls[0]
+			if v_0.AuxInt != 0 {
 				break
 			}
-			if v.AuxInt != 0 {
-				break
-			}
-			l := v.Args[0]
+			l := v_0.Args[0]
 			if l.Op != OpARMSUBshiftRAreg {
 				break
 			}
-			_ = l.Args[2]
+			z := l.Args[2]
 			x := l.Args[0]
 			y := l.Args[1]
-			z := l.Args[2]
 			if !(l.Uses == 1) {
 				break
 			}
-			b.Kind = BlockARMLT
-			v0 := b.NewValue0(v.Pos, OpARMCMPshiftRAreg, types.TypeFlags)
+			b.Reset(BlockARMLT)
+			v0 := b.NewValue0(v_0.Pos, OpARMCMPshiftRAreg, types.TypeFlags)
 			v0.AddArg(x)
 			v0.AddArg(y)
 			v0.AddArg(z)
-			b.SetControl(v0)
-			b.Aux = nil
+			b.AddControl(v0)
 			return true
 		}
 		// match: (LT (CMPconst [0] l:(ADD x y)) yes no)
 		// cond: l.Uses==1
 		// result: (LT (CMN x y) yes no)
-		for {
-			v := b.Control
-			if v.Op != OpARMCMPconst {
+		for b.Controls[0].Op == OpARMCMPconst {
+			v_0 := b.Controls[0]
+			if v_0.AuxInt != 0 {
 				break
 			}
-			if v.AuxInt != 0 {
-				break
-			}
-			l := v.Args[0]
+			l := v_0.Args[0]
 			if l.Op != OpARMADD {
 				break
 			}
-			_ = l.Args[1]
-			x := l.Args[0]
 			y := l.Args[1]
+			x := l.Args[0]
 			if !(l.Uses == 1) {
 				break
 			}
-			b.Kind = BlockARMLT
-			v0 := b.NewValue0(v.Pos, OpARMCMN, types.TypeFlags)
+			b.Reset(BlockARMLT)
+			v0 := b.NewValue0(v_0.Pos, OpARMCMN, types.TypeFlags)
 			v0.AddArg(x)
 			v0.AddArg(y)
-			b.SetControl(v0)
-			b.Aux = nil
+			b.AddControl(v0)
 			return true
 		}
 		// match: (LT (CMPconst [0] l:(MULA x y a)) yes no)
 		// cond: l.Uses==1
 		// result: (LT (CMN a (MUL <x.Type> x y)) yes no)
-		for {
-			v := b.Control
-			if v.Op != OpARMCMPconst {
+		for b.Controls[0].Op == OpARMCMPconst {
+			v_0 := b.Controls[0]
+			if v_0.AuxInt != 0 {
 				break
 			}
-			if v.AuxInt != 0 {
-				break
-			}
-			l := v.Args[0]
+			l := v_0.Args[0]
 			if l.Op != OpARMMULA {
 				break
 			}
-			_ = l.Args[2]
+			a := l.Args[2]
 			x := l.Args[0]
 			y := l.Args[1]
-			a := l.Args[2]
 			if !(l.Uses == 1) {
 				break
 			}
-			b.Kind = BlockARMLT
-			v0 := b.NewValue0(v.Pos, OpARMCMN, types.TypeFlags)
+			b.Reset(BlockARMLT)
+			v0 := b.NewValue0(v_0.Pos, OpARMCMN, types.TypeFlags)
 			v0.AddArg(a)
-			v1 := b.NewValue0(v.Pos, OpARMMUL, x.Type)
+			v1 := b.NewValue0(v_0.Pos, OpARMMUL, x.Type)
 			v1.AddArg(x)
 			v1.AddArg(y)
 			v0.AddArg(v1)
-			b.SetControl(v0)
-			b.Aux = nil
+			b.AddControl(v0)
 			return true
 		}
 		// match: (LT (CMPconst [0] l:(ADDconst [c] x)) yes no)
 		// cond: l.Uses==1
 		// result: (LT (CMNconst [c] x) yes no)
-		for {
-			v := b.Control
-			if v.Op != OpARMCMPconst {
+		for b.Controls[0].Op == OpARMCMPconst {
+			v_0 := b.Controls[0]
+			if v_0.AuxInt != 0 {
 				break
 			}
-			if v.AuxInt != 0 {
-				break
-			}
-			l := v.Args[0]
+			l := v_0.Args[0]
 			if l.Op != OpARMADDconst {
 				break
 			}
@@ -27308,241 +24764,202 @@ func rewriteBlockARM(b *Block) bool {
 			if !(l.Uses == 1) {
 				break
 			}
-			b.Kind = BlockARMLT
-			v0 := b.NewValue0(v.Pos, OpARMCMNconst, types.TypeFlags)
+			b.Reset(BlockARMLT)
+			v0 := b.NewValue0(v_0.Pos, OpARMCMNconst, types.TypeFlags)
 			v0.AuxInt = c
 			v0.AddArg(x)
-			b.SetControl(v0)
-			b.Aux = nil
+			b.AddControl(v0)
 			return true
 		}
 		// match: (LT (CMPconst [0] l:(ADDshiftLL x y [c])) yes no)
 		// cond: l.Uses==1
 		// result: (LT (CMNshiftLL x y [c]) yes no)
-		for {
-			v := b.Control
-			if v.Op != OpARMCMPconst {
+		for b.Controls[0].Op == OpARMCMPconst {
+			v_0 := b.Controls[0]
+			if v_0.AuxInt != 0 {
 				break
 			}
-			if v.AuxInt != 0 {
-				break
-			}
-			l := v.Args[0]
+			l := v_0.Args[0]
 			if l.Op != OpARMADDshiftLL {
 				break
 			}
 			c := l.AuxInt
-			_ = l.Args[1]
-			x := l.Args[0]
 			y := l.Args[1]
+			x := l.Args[0]
 			if !(l.Uses == 1) {
 				break
 			}
-			b.Kind = BlockARMLT
-			v0 := b.NewValue0(v.Pos, OpARMCMNshiftLL, types.TypeFlags)
+			b.Reset(BlockARMLT)
+			v0 := b.NewValue0(v_0.Pos, OpARMCMNshiftLL, types.TypeFlags)
 			v0.AuxInt = c
 			v0.AddArg(x)
 			v0.AddArg(y)
-			b.SetControl(v0)
-			b.Aux = nil
+			b.AddControl(v0)
 			return true
 		}
 		// match: (LT (CMPconst [0] l:(ADDshiftRL x y [c])) yes no)
 		// cond: l.Uses==1
 		// result: (LT (CMNshiftRL x y [c]) yes no)
-		for {
-			v := b.Control
-			if v.Op != OpARMCMPconst {
+		for b.Controls[0].Op == OpARMCMPconst {
+			v_0 := b.Controls[0]
+			if v_0.AuxInt != 0 {
 				break
 			}
-			if v.AuxInt != 0 {
-				break
-			}
-			l := v.Args[0]
+			l := v_0.Args[0]
 			if l.Op != OpARMADDshiftRL {
 				break
 			}
 			c := l.AuxInt
-			_ = l.Args[1]
-			x := l.Args[0]
 			y := l.Args[1]
+			x := l.Args[0]
 			if !(l.Uses == 1) {
 				break
 			}
-			b.Kind = BlockARMLT
-			v0 := b.NewValue0(v.Pos, OpARMCMNshiftRL, types.TypeFlags)
+			b.Reset(BlockARMLT)
+			v0 := b.NewValue0(v_0.Pos, OpARMCMNshiftRL, types.TypeFlags)
 			v0.AuxInt = c
 			v0.AddArg(x)
 			v0.AddArg(y)
-			b.SetControl(v0)
-			b.Aux = nil
+			b.AddControl(v0)
 			return true
 		}
 		// match: (LT (CMPconst [0] l:(ADDshiftRA x y [c])) yes no)
 		// cond: l.Uses==1
 		// result: (LT (CMNshiftRA x y [c]) yes no)
-		for {
-			v := b.Control
-			if v.Op != OpARMCMPconst {
+		for b.Controls[0].Op == OpARMCMPconst {
+			v_0 := b.Controls[0]
+			if v_0.AuxInt != 0 {
 				break
 			}
-			if v.AuxInt != 0 {
-				break
-			}
-			l := v.Args[0]
+			l := v_0.Args[0]
 			if l.Op != OpARMADDshiftRA {
 				break
 			}
 			c := l.AuxInt
-			_ = l.Args[1]
-			x := l.Args[0]
 			y := l.Args[1]
+			x := l.Args[0]
 			if !(l.Uses == 1) {
 				break
 			}
-			b.Kind = BlockARMLT
-			v0 := b.NewValue0(v.Pos, OpARMCMNshiftRA, types.TypeFlags)
+			b.Reset(BlockARMLT)
+			v0 := b.NewValue0(v_0.Pos, OpARMCMNshiftRA, types.TypeFlags)
 			v0.AuxInt = c
 			v0.AddArg(x)
 			v0.AddArg(y)
-			b.SetControl(v0)
-			b.Aux = nil
+			b.AddControl(v0)
 			return true
 		}
 		// match: (LT (CMPconst [0] l:(ADDshiftLLreg x y z)) yes no)
 		// cond: l.Uses==1
 		// result: (LT (CMNshiftLLreg x y z) yes no)
-		for {
-			v := b.Control
-			if v.Op != OpARMCMPconst {
+		for b.Controls[0].Op == OpARMCMPconst {
+			v_0 := b.Controls[0]
+			if v_0.AuxInt != 0 {
 				break
 			}
-			if v.AuxInt != 0 {
-				break
-			}
-			l := v.Args[0]
+			l := v_0.Args[0]
 			if l.Op != OpARMADDshiftLLreg {
 				break
 			}
-			_ = l.Args[2]
+			z := l.Args[2]
 			x := l.Args[0]
 			y := l.Args[1]
-			z := l.Args[2]
 			if !(l.Uses == 1) {
 				break
 			}
-			b.Kind = BlockARMLT
-			v0 := b.NewValue0(v.Pos, OpARMCMNshiftLLreg, types.TypeFlags)
+			b.Reset(BlockARMLT)
+			v0 := b.NewValue0(v_0.Pos, OpARMCMNshiftLLreg, types.TypeFlags)
 			v0.AddArg(x)
 			v0.AddArg(y)
 			v0.AddArg(z)
-			b.SetControl(v0)
-			b.Aux = nil
+			b.AddControl(v0)
 			return true
 		}
 		// match: (LT (CMPconst [0] l:(ADDshiftRLreg x y z)) yes no)
 		// cond: l.Uses==1
 		// result: (LT (CMNshiftRLreg x y z) yes no)
-		for {
-			v := b.Control
-			if v.Op != OpARMCMPconst {
+		for b.Controls[0].Op == OpARMCMPconst {
+			v_0 := b.Controls[0]
+			if v_0.AuxInt != 0 {
 				break
 			}
-			if v.AuxInt != 0 {
-				break
-			}
-			l := v.Args[0]
+			l := v_0.Args[0]
 			if l.Op != OpARMADDshiftRLreg {
 				break
 			}
-			_ = l.Args[2]
+			z := l.Args[2]
 			x := l.Args[0]
 			y := l.Args[1]
-			z := l.Args[2]
 			if !(l.Uses == 1) {
 				break
 			}
-			b.Kind = BlockARMLT
-			v0 := b.NewValue0(v.Pos, OpARMCMNshiftRLreg, types.TypeFlags)
+			b.Reset(BlockARMLT)
+			v0 := b.NewValue0(v_0.Pos, OpARMCMNshiftRLreg, types.TypeFlags)
 			v0.AddArg(x)
 			v0.AddArg(y)
 			v0.AddArg(z)
-			b.SetControl(v0)
-			b.Aux = nil
+			b.AddControl(v0)
 			return true
 		}
 		// match: (LT (CMPconst [0] l:(ADDshiftRAreg x y z)) yes no)
 		// cond: l.Uses==1
 		// result: (LT (CMNshiftRAreg x y z) yes no)
-		for {
-			v := b.Control
-			if v.Op != OpARMCMPconst {
+		for b.Controls[0].Op == OpARMCMPconst {
+			v_0 := b.Controls[0]
+			if v_0.AuxInt != 0 {
 				break
 			}
-			if v.AuxInt != 0 {
-				break
-			}
-			l := v.Args[0]
+			l := v_0.Args[0]
 			if l.Op != OpARMADDshiftRAreg {
 				break
 			}
-			_ = l.Args[2]
+			z := l.Args[2]
 			x := l.Args[0]
 			y := l.Args[1]
-			z := l.Args[2]
 			if !(l.Uses == 1) {
 				break
 			}
-			b.Kind = BlockARMLT
-			v0 := b.NewValue0(v.Pos, OpARMCMNshiftRAreg, types.TypeFlags)
+			b.Reset(BlockARMLT)
+			v0 := b.NewValue0(v_0.Pos, OpARMCMNshiftRAreg, types.TypeFlags)
 			v0.AddArg(x)
 			v0.AddArg(y)
 			v0.AddArg(z)
-			b.SetControl(v0)
-			b.Aux = nil
+			b.AddControl(v0)
 			return true
 		}
 		// match: (LT (CMPconst [0] l:(AND x y)) yes no)
 		// cond: l.Uses==1
 		// result: (LT (TST x y) yes no)
-		for {
-			v := b.Control
-			if v.Op != OpARMCMPconst {
+		for b.Controls[0].Op == OpARMCMPconst {
+			v_0 := b.Controls[0]
+			if v_0.AuxInt != 0 {
 				break
 			}
-			if v.AuxInt != 0 {
-				break
-			}
-			l := v.Args[0]
+			l := v_0.Args[0]
 			if l.Op != OpARMAND {
 				break
 			}
-			_ = l.Args[1]
-			x := l.Args[0]
 			y := l.Args[1]
+			x := l.Args[0]
 			if !(l.Uses == 1) {
 				break
 			}
-			b.Kind = BlockARMLT
-			v0 := b.NewValue0(v.Pos, OpARMTST, types.TypeFlags)
+			b.Reset(BlockARMLT)
+			v0 := b.NewValue0(v_0.Pos, OpARMTST, types.TypeFlags)
 			v0.AddArg(x)
 			v0.AddArg(y)
-			b.SetControl(v0)
-			b.Aux = nil
+			b.AddControl(v0)
 			return true
 		}
 		// match: (LT (CMPconst [0] l:(ANDconst [c] x)) yes no)
 		// cond: l.Uses==1
 		// result: (LT (TSTconst [c] x) yes no)
-		for {
-			v := b.Control
-			if v.Op != OpARMCMPconst {
+		for b.Controls[0].Op == OpARMCMPconst {
+			v_0 := b.Controls[0]
+			if v_0.AuxInt != 0 {
 				break
 			}
-			if v.AuxInt != 0 {
-				break
-			}
-			l := v.Args[0]
+			l := v_0.Args[0]
 			if l.Op != OpARMANDconst {
 				break
 			}
@@ -27551,241 +24968,202 @@ func rewriteBlockARM(b *Block) bool {
 			if !(l.Uses == 1) {
 				break
 			}
-			b.Kind = BlockARMLT
-			v0 := b.NewValue0(v.Pos, OpARMTSTconst, types.TypeFlags)
+			b.Reset(BlockARMLT)
+			v0 := b.NewValue0(v_0.Pos, OpARMTSTconst, types.TypeFlags)
 			v0.AuxInt = c
 			v0.AddArg(x)
-			b.SetControl(v0)
-			b.Aux = nil
+			b.AddControl(v0)
 			return true
 		}
 		// match: (LT (CMPconst [0] l:(ANDshiftLL x y [c])) yes no)
 		// cond: l.Uses==1
 		// result: (LT (TSTshiftLL x y [c]) yes no)
-		for {
-			v := b.Control
-			if v.Op != OpARMCMPconst {
+		for b.Controls[0].Op == OpARMCMPconst {
+			v_0 := b.Controls[0]
+			if v_0.AuxInt != 0 {
 				break
 			}
-			if v.AuxInt != 0 {
-				break
-			}
-			l := v.Args[0]
+			l := v_0.Args[0]
 			if l.Op != OpARMANDshiftLL {
 				break
 			}
 			c := l.AuxInt
-			_ = l.Args[1]
-			x := l.Args[0]
 			y := l.Args[1]
+			x := l.Args[0]
 			if !(l.Uses == 1) {
 				break
 			}
-			b.Kind = BlockARMLT
-			v0 := b.NewValue0(v.Pos, OpARMTSTshiftLL, types.TypeFlags)
+			b.Reset(BlockARMLT)
+			v0 := b.NewValue0(v_0.Pos, OpARMTSTshiftLL, types.TypeFlags)
 			v0.AuxInt = c
 			v0.AddArg(x)
 			v0.AddArg(y)
-			b.SetControl(v0)
-			b.Aux = nil
+			b.AddControl(v0)
 			return true
 		}
 		// match: (LT (CMPconst [0] l:(ANDshiftRL x y [c])) yes no)
 		// cond: l.Uses==1
 		// result: (LT (TSTshiftRL x y [c]) yes no)
-		for {
-			v := b.Control
-			if v.Op != OpARMCMPconst {
+		for b.Controls[0].Op == OpARMCMPconst {
+			v_0 := b.Controls[0]
+			if v_0.AuxInt != 0 {
 				break
 			}
-			if v.AuxInt != 0 {
-				break
-			}
-			l := v.Args[0]
+			l := v_0.Args[0]
 			if l.Op != OpARMANDshiftRL {
 				break
 			}
 			c := l.AuxInt
-			_ = l.Args[1]
-			x := l.Args[0]
 			y := l.Args[1]
+			x := l.Args[0]
 			if !(l.Uses == 1) {
 				break
 			}
-			b.Kind = BlockARMLT
-			v0 := b.NewValue0(v.Pos, OpARMTSTshiftRL, types.TypeFlags)
+			b.Reset(BlockARMLT)
+			v0 := b.NewValue0(v_0.Pos, OpARMTSTshiftRL, types.TypeFlags)
 			v0.AuxInt = c
 			v0.AddArg(x)
 			v0.AddArg(y)
-			b.SetControl(v0)
-			b.Aux = nil
+			b.AddControl(v0)
 			return true
 		}
 		// match: (LT (CMPconst [0] l:(ANDshiftRA x y [c])) yes no)
 		// cond: l.Uses==1
 		// result: (LT (TSTshiftRA x y [c]) yes no)
-		for {
-			v := b.Control
-			if v.Op != OpARMCMPconst {
+		for b.Controls[0].Op == OpARMCMPconst {
+			v_0 := b.Controls[0]
+			if v_0.AuxInt != 0 {
 				break
 			}
-			if v.AuxInt != 0 {
-				break
-			}
-			l := v.Args[0]
+			l := v_0.Args[0]
 			if l.Op != OpARMANDshiftRA {
 				break
 			}
 			c := l.AuxInt
-			_ = l.Args[1]
-			x := l.Args[0]
 			y := l.Args[1]
+			x := l.Args[0]
 			if !(l.Uses == 1) {
 				break
 			}
-			b.Kind = BlockARMLT
-			v0 := b.NewValue0(v.Pos, OpARMTSTshiftRA, types.TypeFlags)
+			b.Reset(BlockARMLT)
+			v0 := b.NewValue0(v_0.Pos, OpARMTSTshiftRA, types.TypeFlags)
 			v0.AuxInt = c
 			v0.AddArg(x)
 			v0.AddArg(y)
-			b.SetControl(v0)
-			b.Aux = nil
+			b.AddControl(v0)
 			return true
 		}
 		// match: (LT (CMPconst [0] l:(ANDshiftLLreg x y z)) yes no)
 		// cond: l.Uses==1
 		// result: (LT (TSTshiftLLreg x y z) yes no)
-		for {
-			v := b.Control
-			if v.Op != OpARMCMPconst {
+		for b.Controls[0].Op == OpARMCMPconst {
+			v_0 := b.Controls[0]
+			if v_0.AuxInt != 0 {
 				break
 			}
-			if v.AuxInt != 0 {
-				break
-			}
-			l := v.Args[0]
+			l := v_0.Args[0]
 			if l.Op != OpARMANDshiftLLreg {
 				break
 			}
-			_ = l.Args[2]
+			z := l.Args[2]
 			x := l.Args[0]
 			y := l.Args[1]
-			z := l.Args[2]
 			if !(l.Uses == 1) {
 				break
 			}
-			b.Kind = BlockARMLT
-			v0 := b.NewValue0(v.Pos, OpARMTSTshiftLLreg, types.TypeFlags)
+			b.Reset(BlockARMLT)
+			v0 := b.NewValue0(v_0.Pos, OpARMTSTshiftLLreg, types.TypeFlags)
 			v0.AddArg(x)
 			v0.AddArg(y)
 			v0.AddArg(z)
-			b.SetControl(v0)
-			b.Aux = nil
+			b.AddControl(v0)
 			return true
 		}
 		// match: (LT (CMPconst [0] l:(ANDshiftRLreg x y z)) yes no)
 		// cond: l.Uses==1
 		// result: (LT (TSTshiftRLreg x y z) yes no)
-		for {
-			v := b.Control
-			if v.Op != OpARMCMPconst {
+		for b.Controls[0].Op == OpARMCMPconst {
+			v_0 := b.Controls[0]
+			if v_0.AuxInt != 0 {
 				break
 			}
-			if v.AuxInt != 0 {
-				break
-			}
-			l := v.Args[0]
+			l := v_0.Args[0]
 			if l.Op != OpARMANDshiftRLreg {
 				break
 			}
-			_ = l.Args[2]
+			z := l.Args[2]
 			x := l.Args[0]
 			y := l.Args[1]
-			z := l.Args[2]
 			if !(l.Uses == 1) {
 				break
 			}
-			b.Kind = BlockARMLT
-			v0 := b.NewValue0(v.Pos, OpARMTSTshiftRLreg, types.TypeFlags)
+			b.Reset(BlockARMLT)
+			v0 := b.NewValue0(v_0.Pos, OpARMTSTshiftRLreg, types.TypeFlags)
 			v0.AddArg(x)
 			v0.AddArg(y)
 			v0.AddArg(z)
-			b.SetControl(v0)
-			b.Aux = nil
+			b.AddControl(v0)
 			return true
 		}
 		// match: (LT (CMPconst [0] l:(ANDshiftRAreg x y z)) yes no)
 		// cond: l.Uses==1
 		// result: (LT (TSTshiftRAreg x y z) yes no)
-		for {
-			v := b.Control
-			if v.Op != OpARMCMPconst {
+		for b.Controls[0].Op == OpARMCMPconst {
+			v_0 := b.Controls[0]
+			if v_0.AuxInt != 0 {
 				break
 			}
-			if v.AuxInt != 0 {
-				break
-			}
-			l := v.Args[0]
+			l := v_0.Args[0]
 			if l.Op != OpARMANDshiftRAreg {
 				break
 			}
-			_ = l.Args[2]
+			z := l.Args[2]
 			x := l.Args[0]
 			y := l.Args[1]
-			z := l.Args[2]
 			if !(l.Uses == 1) {
 				break
 			}
-			b.Kind = BlockARMLT
-			v0 := b.NewValue0(v.Pos, OpARMTSTshiftRAreg, types.TypeFlags)
+			b.Reset(BlockARMLT)
+			v0 := b.NewValue0(v_0.Pos, OpARMTSTshiftRAreg, types.TypeFlags)
 			v0.AddArg(x)
 			v0.AddArg(y)
 			v0.AddArg(z)
-			b.SetControl(v0)
-			b.Aux = nil
+			b.AddControl(v0)
 			return true
 		}
 		// match: (LT (CMPconst [0] l:(XOR x y)) yes no)
 		// cond: l.Uses==1
 		// result: (LT (TEQ x y) yes no)
-		for {
-			v := b.Control
-			if v.Op != OpARMCMPconst {
+		for b.Controls[0].Op == OpARMCMPconst {
+			v_0 := b.Controls[0]
+			if v_0.AuxInt != 0 {
 				break
 			}
-			if v.AuxInt != 0 {
-				break
-			}
-			l := v.Args[0]
+			l := v_0.Args[0]
 			if l.Op != OpARMXOR {
 				break
 			}
-			_ = l.Args[1]
-			x := l.Args[0]
 			y := l.Args[1]
+			x := l.Args[0]
 			if !(l.Uses == 1) {
 				break
 			}
-			b.Kind = BlockARMLT
-			v0 := b.NewValue0(v.Pos, OpARMTEQ, types.TypeFlags)
+			b.Reset(BlockARMLT)
+			v0 := b.NewValue0(v_0.Pos, OpARMTEQ, types.TypeFlags)
 			v0.AddArg(x)
 			v0.AddArg(y)
-			b.SetControl(v0)
-			b.Aux = nil
+			b.AddControl(v0)
 			return true
 		}
 		// match: (LT (CMPconst [0] l:(XORconst [c] x)) yes no)
 		// cond: l.Uses==1
 		// result: (LT (TEQconst [c] x) yes no)
-		for {
-			v := b.Control
-			if v.Op != OpARMCMPconst {
+		for b.Controls[0].Op == OpARMCMPconst {
+			v_0 := b.Controls[0]
+			if v_0.AuxInt != 0 {
 				break
 			}
-			if v.AuxInt != 0 {
-				break
-			}
-			l := v.Args[0]
+			l := v_0.Args[0]
 			if l.Op != OpARMXORconst {
 				break
 			}
@@ -27794,565 +25172,431 @@ func rewriteBlockARM(b *Block) bool {
 			if !(l.Uses == 1) {
 				break
 			}
-			b.Kind = BlockARMLT
-			v0 := b.NewValue0(v.Pos, OpARMTEQconst, types.TypeFlags)
+			b.Reset(BlockARMLT)
+			v0 := b.NewValue0(v_0.Pos, OpARMTEQconst, types.TypeFlags)
 			v0.AuxInt = c
 			v0.AddArg(x)
-			b.SetControl(v0)
-			b.Aux = nil
+			b.AddControl(v0)
 			return true
 		}
 		// match: (LT (CMPconst [0] l:(XORshiftLL x y [c])) yes no)
 		// cond: l.Uses==1
 		// result: (LT (TEQshiftLL x y [c]) yes no)
-		for {
-			v := b.Control
-			if v.Op != OpARMCMPconst {
+		for b.Controls[0].Op == OpARMCMPconst {
+			v_0 := b.Controls[0]
+			if v_0.AuxInt != 0 {
 				break
 			}
-			if v.AuxInt != 0 {
-				break
-			}
-			l := v.Args[0]
+			l := v_0.Args[0]
 			if l.Op != OpARMXORshiftLL {
 				break
 			}
 			c := l.AuxInt
-			_ = l.Args[1]
-			x := l.Args[0]
 			y := l.Args[1]
+			x := l.Args[0]
 			if !(l.Uses == 1) {
 				break
 			}
-			b.Kind = BlockARMLT
-			v0 := b.NewValue0(v.Pos, OpARMTEQshiftLL, types.TypeFlags)
+			b.Reset(BlockARMLT)
+			v0 := b.NewValue0(v_0.Pos, OpARMTEQshiftLL, types.TypeFlags)
 			v0.AuxInt = c
 			v0.AddArg(x)
 			v0.AddArg(y)
-			b.SetControl(v0)
-			b.Aux = nil
+			b.AddControl(v0)
 			return true
 		}
 		// match: (LT (CMPconst [0] l:(XORshiftRL x y [c])) yes no)
 		// cond: l.Uses==1
 		// result: (LT (TEQshiftRL x y [c]) yes no)
-		for {
-			v := b.Control
-			if v.Op != OpARMCMPconst {
+		for b.Controls[0].Op == OpARMCMPconst {
+			v_0 := b.Controls[0]
+			if v_0.AuxInt != 0 {
 				break
 			}
-			if v.AuxInt != 0 {
-				break
-			}
-			l := v.Args[0]
+			l := v_0.Args[0]
 			if l.Op != OpARMXORshiftRL {
 				break
 			}
 			c := l.AuxInt
-			_ = l.Args[1]
-			x := l.Args[0]
 			y := l.Args[1]
+			x := l.Args[0]
 			if !(l.Uses == 1) {
 				break
 			}
-			b.Kind = BlockARMLT
-			v0 := b.NewValue0(v.Pos, OpARMTEQshiftRL, types.TypeFlags)
+			b.Reset(BlockARMLT)
+			v0 := b.NewValue0(v_0.Pos, OpARMTEQshiftRL, types.TypeFlags)
 			v0.AuxInt = c
 			v0.AddArg(x)
 			v0.AddArg(y)
-			b.SetControl(v0)
-			b.Aux = nil
+			b.AddControl(v0)
 			return true
 		}
 		// match: (LT (CMPconst [0] l:(XORshiftRA x y [c])) yes no)
 		// cond: l.Uses==1
 		// result: (LT (TEQshiftRA x y [c]) yes no)
-		for {
-			v := b.Control
-			if v.Op != OpARMCMPconst {
+		for b.Controls[0].Op == OpARMCMPconst {
+			v_0 := b.Controls[0]
+			if v_0.AuxInt != 0 {
 				break
 			}
-			if v.AuxInt != 0 {
-				break
-			}
-			l := v.Args[0]
+			l := v_0.Args[0]
 			if l.Op != OpARMXORshiftRA {
 				break
 			}
 			c := l.AuxInt
-			_ = l.Args[1]
-			x := l.Args[0]
 			y := l.Args[1]
+			x := l.Args[0]
 			if !(l.Uses == 1) {
 				break
 			}
-			b.Kind = BlockARMLT
-			v0 := b.NewValue0(v.Pos, OpARMTEQshiftRA, types.TypeFlags)
+			b.Reset(BlockARMLT)
+			v0 := b.NewValue0(v_0.Pos, OpARMTEQshiftRA, types.TypeFlags)
 			v0.AuxInt = c
 			v0.AddArg(x)
 			v0.AddArg(y)
-			b.SetControl(v0)
-			b.Aux = nil
+			b.AddControl(v0)
 			return true
 		}
 		// match: (LT (CMPconst [0] l:(XORshiftLLreg x y z)) yes no)
 		// cond: l.Uses==1
 		// result: (LT (TEQshiftLLreg x y z) yes no)
-		for {
-			v := b.Control
-			if v.Op != OpARMCMPconst {
+		for b.Controls[0].Op == OpARMCMPconst {
+			v_0 := b.Controls[0]
+			if v_0.AuxInt != 0 {
 				break
 			}
-			if v.AuxInt != 0 {
-				break
-			}
-			l := v.Args[0]
+			l := v_0.Args[0]
 			if l.Op != OpARMXORshiftLLreg {
 				break
 			}
-			_ = l.Args[2]
+			z := l.Args[2]
 			x := l.Args[0]
 			y := l.Args[1]
-			z := l.Args[2]
 			if !(l.Uses == 1) {
 				break
 			}
-			b.Kind = BlockARMLT
-			v0 := b.NewValue0(v.Pos, OpARMTEQshiftLLreg, types.TypeFlags)
+			b.Reset(BlockARMLT)
+			v0 := b.NewValue0(v_0.Pos, OpARMTEQshiftLLreg, types.TypeFlags)
 			v0.AddArg(x)
 			v0.AddArg(y)
 			v0.AddArg(z)
-			b.SetControl(v0)
-			b.Aux = nil
+			b.AddControl(v0)
 			return true
 		}
 		// match: (LT (CMPconst [0] l:(XORshiftRLreg x y z)) yes no)
 		// cond: l.Uses==1
 		// result: (LT (TEQshiftRLreg x y z) yes no)
-		for {
-			v := b.Control
-			if v.Op != OpARMCMPconst {
+		for b.Controls[0].Op == OpARMCMPconst {
+			v_0 := b.Controls[0]
+			if v_0.AuxInt != 0 {
 				break
 			}
-			if v.AuxInt != 0 {
-				break
-			}
-			l := v.Args[0]
+			l := v_0.Args[0]
 			if l.Op != OpARMXORshiftRLreg {
 				break
 			}
-			_ = l.Args[2]
+			z := l.Args[2]
 			x := l.Args[0]
 			y := l.Args[1]
-			z := l.Args[2]
 			if !(l.Uses == 1) {
 				break
 			}
-			b.Kind = BlockARMLT
-			v0 := b.NewValue0(v.Pos, OpARMTEQshiftRLreg, types.TypeFlags)
+			b.Reset(BlockARMLT)
+			v0 := b.NewValue0(v_0.Pos, OpARMTEQshiftRLreg, types.TypeFlags)
 			v0.AddArg(x)
 			v0.AddArg(y)
 			v0.AddArg(z)
-			b.SetControl(v0)
-			b.Aux = nil
+			b.AddControl(v0)
 			return true
 		}
 		// match: (LT (CMPconst [0] l:(XORshiftRAreg x y z)) yes no)
 		// cond: l.Uses==1
 		// result: (LT (TEQshiftRAreg x y z) yes no)
-		for {
-			v := b.Control
-			if v.Op != OpARMCMPconst {
+		for b.Controls[0].Op == OpARMCMPconst {
+			v_0 := b.Controls[0]
+			if v_0.AuxInt != 0 {
 				break
 			}
-			if v.AuxInt != 0 {
-				break
-			}
-			l := v.Args[0]
+			l := v_0.Args[0]
 			if l.Op != OpARMXORshiftRAreg {
 				break
 			}
-			_ = l.Args[2]
+			z := l.Args[2]
 			x := l.Args[0]
 			y := l.Args[1]
-			z := l.Args[2]
 			if !(l.Uses == 1) {
 				break
 			}
-			b.Kind = BlockARMLT
-			v0 := b.NewValue0(v.Pos, OpARMTEQshiftRAreg, types.TypeFlags)
+			b.Reset(BlockARMLT)
+			v0 := b.NewValue0(v_0.Pos, OpARMTEQshiftRAreg, types.TypeFlags)
 			v0.AddArg(x)
 			v0.AddArg(y)
 			v0.AddArg(z)
-			b.SetControl(v0)
-			b.Aux = nil
+			b.AddControl(v0)
 			return true
 		}
 	case BlockARMNE:
 		// match: (NE (CMPconst [0] (Equal cc)) yes no)
-		// cond:
 		// result: (EQ cc yes no)
-		for {
-			v := b.Control
-			if v.Op != OpARMCMPconst {
+		for b.Controls[0].Op == OpARMCMPconst {
+			v_0 := b.Controls[0]
+			if v_0.AuxInt != 0 {
 				break
 			}
-			if v.AuxInt != 0 {
+			v_0_0 := v_0.Args[0]
+			if v_0_0.Op != OpARMEqual {
 				break
 			}
-			v_0 := v.Args[0]
-			if v_0.Op != OpARMEqual {
-				break
-			}
-			cc := v_0.Args[0]
-			b.Kind = BlockARMEQ
-			b.SetControl(cc)
-			b.Aux = nil
+			cc := v_0_0.Args[0]
+			b.Reset(BlockARMEQ)
+			b.AddControl(cc)
 			return true
 		}
 		// match: (NE (CMPconst [0] (NotEqual cc)) yes no)
-		// cond:
 		// result: (NE cc yes no)
-		for {
-			v := b.Control
-			if v.Op != OpARMCMPconst {
+		for b.Controls[0].Op == OpARMCMPconst {
+			v_0 := b.Controls[0]
+			if v_0.AuxInt != 0 {
 				break
 			}
-			if v.AuxInt != 0 {
+			v_0_0 := v_0.Args[0]
+			if v_0_0.Op != OpARMNotEqual {
 				break
 			}
-			v_0 := v.Args[0]
-			if v_0.Op != OpARMNotEqual {
-				break
-			}
-			cc := v_0.Args[0]
-			b.Kind = BlockARMNE
-			b.SetControl(cc)
-			b.Aux = nil
+			cc := v_0_0.Args[0]
+			b.Reset(BlockARMNE)
+			b.AddControl(cc)
 			return true
 		}
 		// match: (NE (CMPconst [0] (LessThan cc)) yes no)
-		// cond:
 		// result: (LT cc yes no)
-		for {
-			v := b.Control
-			if v.Op != OpARMCMPconst {
+		for b.Controls[0].Op == OpARMCMPconst {
+			v_0 := b.Controls[0]
+			if v_0.AuxInt != 0 {
 				break
 			}
-			if v.AuxInt != 0 {
+			v_0_0 := v_0.Args[0]
+			if v_0_0.Op != OpARMLessThan {
 				break
 			}
-			v_0 := v.Args[0]
-			if v_0.Op != OpARMLessThan {
-				break
-			}
-			cc := v_0.Args[0]
-			b.Kind = BlockARMLT
-			b.SetControl(cc)
-			b.Aux = nil
+			cc := v_0_0.Args[0]
+			b.Reset(BlockARMLT)
+			b.AddControl(cc)
 			return true
 		}
 		// match: (NE (CMPconst [0] (LessThanU cc)) yes no)
-		// cond:
 		// result: (ULT cc yes no)
-		for {
-			v := b.Control
-			if v.Op != OpARMCMPconst {
+		for b.Controls[0].Op == OpARMCMPconst {
+			v_0 := b.Controls[0]
+			if v_0.AuxInt != 0 {
 				break
 			}
-			if v.AuxInt != 0 {
+			v_0_0 := v_0.Args[0]
+			if v_0_0.Op != OpARMLessThanU {
 				break
 			}
-			v_0 := v.Args[0]
-			if v_0.Op != OpARMLessThanU {
-				break
-			}
-			cc := v_0.Args[0]
-			b.Kind = BlockARMULT
-			b.SetControl(cc)
-			b.Aux = nil
+			cc := v_0_0.Args[0]
+			b.Reset(BlockARMULT)
+			b.AddControl(cc)
 			return true
 		}
 		// match: (NE (CMPconst [0] (LessEqual cc)) yes no)
-		// cond:
 		// result: (LE cc yes no)
-		for {
-			v := b.Control
-			if v.Op != OpARMCMPconst {
+		for b.Controls[0].Op == OpARMCMPconst {
+			v_0 := b.Controls[0]
+			if v_0.AuxInt != 0 {
 				break
 			}
-			if v.AuxInt != 0 {
+			v_0_0 := v_0.Args[0]
+			if v_0_0.Op != OpARMLessEqual {
 				break
 			}
-			v_0 := v.Args[0]
-			if v_0.Op != OpARMLessEqual {
-				break
-			}
-			cc := v_0.Args[0]
-			b.Kind = BlockARMLE
-			b.SetControl(cc)
-			b.Aux = nil
+			cc := v_0_0.Args[0]
+			b.Reset(BlockARMLE)
+			b.AddControl(cc)
 			return true
 		}
 		// match: (NE (CMPconst [0] (LessEqualU cc)) yes no)
-		// cond:
 		// result: (ULE cc yes no)
-		for {
-			v := b.Control
-			if v.Op != OpARMCMPconst {
+		for b.Controls[0].Op == OpARMCMPconst {
+			v_0 := b.Controls[0]
+			if v_0.AuxInt != 0 {
 				break
 			}
-			if v.AuxInt != 0 {
+			v_0_0 := v_0.Args[0]
+			if v_0_0.Op != OpARMLessEqualU {
 				break
 			}
-			v_0 := v.Args[0]
-			if v_0.Op != OpARMLessEqualU {
-				break
-			}
-			cc := v_0.Args[0]
-			b.Kind = BlockARMULE
-			b.SetControl(cc)
-			b.Aux = nil
+			cc := v_0_0.Args[0]
+			b.Reset(BlockARMULE)
+			b.AddControl(cc)
 			return true
 		}
 		// match: (NE (CMPconst [0] (GreaterThan cc)) yes no)
-		// cond:
 		// result: (GT cc yes no)
-		for {
-			v := b.Control
-			if v.Op != OpARMCMPconst {
+		for b.Controls[0].Op == OpARMCMPconst {
+			v_0 := b.Controls[0]
+			if v_0.AuxInt != 0 {
 				break
 			}
-			if v.AuxInt != 0 {
+			v_0_0 := v_0.Args[0]
+			if v_0_0.Op != OpARMGreaterThan {
 				break
 			}
-			v_0 := v.Args[0]
-			if v_0.Op != OpARMGreaterThan {
-				break
-			}
-			cc := v_0.Args[0]
-			b.Kind = BlockARMGT
-			b.SetControl(cc)
-			b.Aux = nil
+			cc := v_0_0.Args[0]
+			b.Reset(BlockARMGT)
+			b.AddControl(cc)
 			return true
 		}
 		// match: (NE (CMPconst [0] (GreaterThanU cc)) yes no)
-		// cond:
 		// result: (UGT cc yes no)
-		for {
-			v := b.Control
-			if v.Op != OpARMCMPconst {
+		for b.Controls[0].Op == OpARMCMPconst {
+			v_0 := b.Controls[0]
+			if v_0.AuxInt != 0 {
 				break
 			}
-			if v.AuxInt != 0 {
+			v_0_0 := v_0.Args[0]
+			if v_0_0.Op != OpARMGreaterThanU {
 				break
 			}
-			v_0 := v.Args[0]
-			if v_0.Op != OpARMGreaterThanU {
-				break
-			}
-			cc := v_0.Args[0]
-			b.Kind = BlockARMUGT
-			b.SetControl(cc)
-			b.Aux = nil
+			cc := v_0_0.Args[0]
+			b.Reset(BlockARMUGT)
+			b.AddControl(cc)
 			return true
 		}
 		// match: (NE (CMPconst [0] (GreaterEqual cc)) yes no)
-		// cond:
 		// result: (GE cc yes no)
-		for {
-			v := b.Control
-			if v.Op != OpARMCMPconst {
+		for b.Controls[0].Op == OpARMCMPconst {
+			v_0 := b.Controls[0]
+			if v_0.AuxInt != 0 {
 				break
 			}
-			if v.AuxInt != 0 {
+			v_0_0 := v_0.Args[0]
+			if v_0_0.Op != OpARMGreaterEqual {
 				break
 			}
-			v_0 := v.Args[0]
-			if v_0.Op != OpARMGreaterEqual {
-				break
-			}
-			cc := v_0.Args[0]
-			b.Kind = BlockARMGE
-			b.SetControl(cc)
-			b.Aux = nil
+			cc := v_0_0.Args[0]
+			b.Reset(BlockARMGE)
+			b.AddControl(cc)
 			return true
 		}
 		// match: (NE (CMPconst [0] (GreaterEqualU cc)) yes no)
-		// cond:
 		// result: (UGE cc yes no)
-		for {
-			v := b.Control
-			if v.Op != OpARMCMPconst {
+		for b.Controls[0].Op == OpARMCMPconst {
+			v_0 := b.Controls[0]
+			if v_0.AuxInt != 0 {
 				break
 			}
-			if v.AuxInt != 0 {
+			v_0_0 := v_0.Args[0]
+			if v_0_0.Op != OpARMGreaterEqualU {
 				break
 			}
-			v_0 := v.Args[0]
-			if v_0.Op != OpARMGreaterEqualU {
-				break
-			}
-			cc := v_0.Args[0]
-			b.Kind = BlockARMUGE
-			b.SetControl(cc)
-			b.Aux = nil
+			cc := v_0_0.Args[0]
+			b.Reset(BlockARMUGE)
+			b.AddControl(cc)
 			return true
 		}
 		// match: (NE (FlagEQ) yes no)
-		// cond:
-		// result: (First nil no yes)
-		for {
-			v := b.Control
-			if v.Op != OpARMFlagEQ {
-				break
-			}
-			b.Kind = BlockFirst
-			b.SetControl(nil)
-			b.Aux = nil
+		// result: (First no yes)
+		for b.Controls[0].Op == OpARMFlagEQ {
+			b.Reset(BlockFirst)
 			b.swapSuccessors()
 			return true
 		}
 		// match: (NE (FlagLT_ULT) yes no)
-		// cond:
-		// result: (First nil yes no)
-		for {
-			v := b.Control
-			if v.Op != OpARMFlagLT_ULT {
-				break
-			}
-			b.Kind = BlockFirst
-			b.SetControl(nil)
-			b.Aux = nil
+		// result: (First yes no)
+		for b.Controls[0].Op == OpARMFlagLT_ULT {
+			b.Reset(BlockFirst)
 			return true
 		}
 		// match: (NE (FlagLT_UGT) yes no)
-		// cond:
-		// result: (First nil yes no)
-		for {
-			v := b.Control
-			if v.Op != OpARMFlagLT_UGT {
-				break
-			}
-			b.Kind = BlockFirst
-			b.SetControl(nil)
-			b.Aux = nil
+		// result: (First yes no)
+		for b.Controls[0].Op == OpARMFlagLT_UGT {
+			b.Reset(BlockFirst)
 			return true
 		}
 		// match: (NE (FlagGT_ULT) yes no)
-		// cond:
-		// result: (First nil yes no)
-		for {
-			v := b.Control
-			if v.Op != OpARMFlagGT_ULT {
-				break
-			}
-			b.Kind = BlockFirst
-			b.SetControl(nil)
-			b.Aux = nil
+		// result: (First yes no)
+		for b.Controls[0].Op == OpARMFlagGT_ULT {
+			b.Reset(BlockFirst)
 			return true
 		}
 		// match: (NE (FlagGT_UGT) yes no)
-		// cond:
-		// result: (First nil yes no)
-		for {
-			v := b.Control
-			if v.Op != OpARMFlagGT_UGT {
-				break
-			}
-			b.Kind = BlockFirst
-			b.SetControl(nil)
-			b.Aux = nil
+		// result: (First yes no)
+		for b.Controls[0].Op == OpARMFlagGT_UGT {
+			b.Reset(BlockFirst)
 			return true
 		}
 		// match: (NE (InvertFlags cmp) yes no)
-		// cond:
 		// result: (NE cmp yes no)
-		for {
-			v := b.Control
-			if v.Op != OpARMInvertFlags {
-				break
-			}
-			cmp := v.Args[0]
-			b.Kind = BlockARMNE
-			b.SetControl(cmp)
-			b.Aux = nil
+		for b.Controls[0].Op == OpARMInvertFlags {
+			v_0 := b.Controls[0]
+			cmp := v_0.Args[0]
+			b.Reset(BlockARMNE)
+			b.AddControl(cmp)
 			return true
 		}
 		// match: (NE (CMPconst [0] l:(SUB x y)) yes no)
 		// cond: l.Uses==1
 		// result: (NE (CMP x y) yes no)
-		for {
-			v := b.Control
-			if v.Op != OpARMCMPconst {
+		for b.Controls[0].Op == OpARMCMPconst {
+			v_0 := b.Controls[0]
+			if v_0.AuxInt != 0 {
 				break
 			}
-			if v.AuxInt != 0 {
-				break
-			}
-			l := v.Args[0]
+			l := v_0.Args[0]
 			if l.Op != OpARMSUB {
 				break
 			}
-			_ = l.Args[1]
-			x := l.Args[0]
 			y := l.Args[1]
+			x := l.Args[0]
 			if !(l.Uses == 1) {
 				break
 			}
-			b.Kind = BlockARMNE
-			v0 := b.NewValue0(v.Pos, OpARMCMP, types.TypeFlags)
+			b.Reset(BlockARMNE)
+			v0 := b.NewValue0(v_0.Pos, OpARMCMP, types.TypeFlags)
 			v0.AddArg(x)
 			v0.AddArg(y)
-			b.SetControl(v0)
-			b.Aux = nil
+			b.AddControl(v0)
 			return true
 		}
 		// match: (NE (CMPconst [0] l:(MULS x y a)) yes no)
 		// cond: l.Uses==1
 		// result: (NE (CMP a (MUL <x.Type> x y)) yes no)
-		for {
-			v := b.Control
-			if v.Op != OpARMCMPconst {
+		for b.Controls[0].Op == OpARMCMPconst {
+			v_0 := b.Controls[0]
+			if v_0.AuxInt != 0 {
 				break
 			}
-			if v.AuxInt != 0 {
-				break
-			}
-			l := v.Args[0]
+			l := v_0.Args[0]
 			if l.Op != OpARMMULS {
 				break
 			}
-			_ = l.Args[2]
+			a := l.Args[2]
 			x := l.Args[0]
 			y := l.Args[1]
-			a := l.Args[2]
 			if !(l.Uses == 1) {
 				break
 			}
-			b.Kind = BlockARMNE
-			v0 := b.NewValue0(v.Pos, OpARMCMP, types.TypeFlags)
+			b.Reset(BlockARMNE)
+			v0 := b.NewValue0(v_0.Pos, OpARMCMP, types.TypeFlags)
 			v0.AddArg(a)
-			v1 := b.NewValue0(v.Pos, OpARMMUL, x.Type)
+			v1 := b.NewValue0(v_0.Pos, OpARMMUL, x.Type)
 			v1.AddArg(x)
 			v1.AddArg(y)
 			v0.AddArg(v1)
-			b.SetControl(v0)
-			b.Aux = nil
+			b.AddControl(v0)
 			return true
 		}
 		// match: (NE (CMPconst [0] l:(SUBconst [c] x)) yes no)
 		// cond: l.Uses==1
 		// result: (NE (CMPconst [c] x) yes no)
-		for {
-			v := b.Control
-			if v.Op != OpARMCMPconst {
+		for b.Controls[0].Op == OpARMCMPconst {
+			v_0 := b.Controls[0]
+			if v_0.AuxInt != 0 {
 				break
 			}
-			if v.AuxInt != 0 {
-				break
-			}
-			l := v.Args[0]
+			l := v_0.Args[0]
 			if l.Op != OpARMSUBconst {
 				break
 			}
@@ -28361,274 +25605,230 @@ func rewriteBlockARM(b *Block) bool {
 			if !(l.Uses == 1) {
 				break
 			}
-			b.Kind = BlockARMNE
-			v0 := b.NewValue0(v.Pos, OpARMCMPconst, types.TypeFlags)
+			b.Reset(BlockARMNE)
+			v0 := b.NewValue0(v_0.Pos, OpARMCMPconst, types.TypeFlags)
 			v0.AuxInt = c
 			v0.AddArg(x)
-			b.SetControl(v0)
-			b.Aux = nil
+			b.AddControl(v0)
 			return true
 		}
 		// match: (NE (CMPconst [0] l:(SUBshiftLL x y [c])) yes no)
 		// cond: l.Uses==1
 		// result: (NE (CMPshiftLL x y [c]) yes no)
-		for {
-			v := b.Control
-			if v.Op != OpARMCMPconst {
+		for b.Controls[0].Op == OpARMCMPconst {
+			v_0 := b.Controls[0]
+			if v_0.AuxInt != 0 {
 				break
 			}
-			if v.AuxInt != 0 {
-				break
-			}
-			l := v.Args[0]
+			l := v_0.Args[0]
 			if l.Op != OpARMSUBshiftLL {
 				break
 			}
 			c := l.AuxInt
-			_ = l.Args[1]
-			x := l.Args[0]
 			y := l.Args[1]
+			x := l.Args[0]
 			if !(l.Uses == 1) {
 				break
 			}
-			b.Kind = BlockARMNE
-			v0 := b.NewValue0(v.Pos, OpARMCMPshiftLL, types.TypeFlags)
+			b.Reset(BlockARMNE)
+			v0 := b.NewValue0(v_0.Pos, OpARMCMPshiftLL, types.TypeFlags)
 			v0.AuxInt = c
 			v0.AddArg(x)
 			v0.AddArg(y)
-			b.SetControl(v0)
-			b.Aux = nil
+			b.AddControl(v0)
 			return true
 		}
 		// match: (NE (CMPconst [0] l:(SUBshiftRL x y [c])) yes no)
 		// cond: l.Uses==1
 		// result: (NE (CMPshiftRL x y [c]) yes no)
-		for {
-			v := b.Control
-			if v.Op != OpARMCMPconst {
+		for b.Controls[0].Op == OpARMCMPconst {
+			v_0 := b.Controls[0]
+			if v_0.AuxInt != 0 {
 				break
 			}
-			if v.AuxInt != 0 {
-				break
-			}
-			l := v.Args[0]
+			l := v_0.Args[0]
 			if l.Op != OpARMSUBshiftRL {
 				break
 			}
 			c := l.AuxInt
-			_ = l.Args[1]
-			x := l.Args[0]
 			y := l.Args[1]
+			x := l.Args[0]
 			if !(l.Uses == 1) {
 				break
 			}
-			b.Kind = BlockARMNE
-			v0 := b.NewValue0(v.Pos, OpARMCMPshiftRL, types.TypeFlags)
+			b.Reset(BlockARMNE)
+			v0 := b.NewValue0(v_0.Pos, OpARMCMPshiftRL, types.TypeFlags)
 			v0.AuxInt = c
 			v0.AddArg(x)
 			v0.AddArg(y)
-			b.SetControl(v0)
-			b.Aux = nil
+			b.AddControl(v0)
 			return true
 		}
 		// match: (NE (CMPconst [0] l:(SUBshiftRA x y [c])) yes no)
 		// cond: l.Uses==1
 		// result: (NE (CMPshiftRA x y [c]) yes no)
-		for {
-			v := b.Control
-			if v.Op != OpARMCMPconst {
+		for b.Controls[0].Op == OpARMCMPconst {
+			v_0 := b.Controls[0]
+			if v_0.AuxInt != 0 {
 				break
 			}
-			if v.AuxInt != 0 {
-				break
-			}
-			l := v.Args[0]
+			l := v_0.Args[0]
 			if l.Op != OpARMSUBshiftRA {
 				break
 			}
 			c := l.AuxInt
-			_ = l.Args[1]
-			x := l.Args[0]
 			y := l.Args[1]
+			x := l.Args[0]
 			if !(l.Uses == 1) {
 				break
 			}
-			b.Kind = BlockARMNE
-			v0 := b.NewValue0(v.Pos, OpARMCMPshiftRA, types.TypeFlags)
+			b.Reset(BlockARMNE)
+			v0 := b.NewValue0(v_0.Pos, OpARMCMPshiftRA, types.TypeFlags)
 			v0.AuxInt = c
 			v0.AddArg(x)
 			v0.AddArg(y)
-			b.SetControl(v0)
-			b.Aux = nil
+			b.AddControl(v0)
 			return true
 		}
 		// match: (NE (CMPconst [0] l:(SUBshiftLLreg x y z)) yes no)
 		// cond: l.Uses==1
 		// result: (NE (CMPshiftLLreg x y z) yes no)
-		for {
-			v := b.Control
-			if v.Op != OpARMCMPconst {
+		for b.Controls[0].Op == OpARMCMPconst {
+			v_0 := b.Controls[0]
+			if v_0.AuxInt != 0 {
 				break
 			}
-			if v.AuxInt != 0 {
-				break
-			}
-			l := v.Args[0]
+			l := v_0.Args[0]
 			if l.Op != OpARMSUBshiftLLreg {
 				break
 			}
-			_ = l.Args[2]
+			z := l.Args[2]
 			x := l.Args[0]
 			y := l.Args[1]
-			z := l.Args[2]
 			if !(l.Uses == 1) {
 				break
 			}
-			b.Kind = BlockARMNE
-			v0 := b.NewValue0(v.Pos, OpARMCMPshiftLLreg, types.TypeFlags)
+			b.Reset(BlockARMNE)
+			v0 := b.NewValue0(v_0.Pos, OpARMCMPshiftLLreg, types.TypeFlags)
 			v0.AddArg(x)
 			v0.AddArg(y)
 			v0.AddArg(z)
-			b.SetControl(v0)
-			b.Aux = nil
+			b.AddControl(v0)
 			return true
 		}
 		// match: (NE (CMPconst [0] l:(SUBshiftRLreg x y z)) yes no)
 		// cond: l.Uses==1
 		// result: (NE (CMPshiftRLreg x y z) yes no)
-		for {
-			v := b.Control
-			if v.Op != OpARMCMPconst {
+		for b.Controls[0].Op == OpARMCMPconst {
+			v_0 := b.Controls[0]
+			if v_0.AuxInt != 0 {
 				break
 			}
-			if v.AuxInt != 0 {
-				break
-			}
-			l := v.Args[0]
+			l := v_0.Args[0]
 			if l.Op != OpARMSUBshiftRLreg {
 				break
 			}
-			_ = l.Args[2]
+			z := l.Args[2]
 			x := l.Args[0]
 			y := l.Args[1]
-			z := l.Args[2]
 			if !(l.Uses == 1) {
 				break
 			}
-			b.Kind = BlockARMNE
-			v0 := b.NewValue0(v.Pos, OpARMCMPshiftRLreg, types.TypeFlags)
+			b.Reset(BlockARMNE)
+			v0 := b.NewValue0(v_0.Pos, OpARMCMPshiftRLreg, types.TypeFlags)
 			v0.AddArg(x)
 			v0.AddArg(y)
 			v0.AddArg(z)
-			b.SetControl(v0)
-			b.Aux = nil
+			b.AddControl(v0)
 			return true
 		}
 		// match: (NE (CMPconst [0] l:(SUBshiftRAreg x y z)) yes no)
 		// cond: l.Uses==1
 		// result: (NE (CMPshiftRAreg x y z) yes no)
-		for {
-			v := b.Control
-			if v.Op != OpARMCMPconst {
+		for b.Controls[0].Op == OpARMCMPconst {
+			v_0 := b.Controls[0]
+			if v_0.AuxInt != 0 {
 				break
 			}
-			if v.AuxInt != 0 {
-				break
-			}
-			l := v.Args[0]
+			l := v_0.Args[0]
 			if l.Op != OpARMSUBshiftRAreg {
 				break
 			}
-			_ = l.Args[2]
+			z := l.Args[2]
 			x := l.Args[0]
 			y := l.Args[1]
-			z := l.Args[2]
 			if !(l.Uses == 1) {
 				break
 			}
-			b.Kind = BlockARMNE
-			v0 := b.NewValue0(v.Pos, OpARMCMPshiftRAreg, types.TypeFlags)
+			b.Reset(BlockARMNE)
+			v0 := b.NewValue0(v_0.Pos, OpARMCMPshiftRAreg, types.TypeFlags)
 			v0.AddArg(x)
 			v0.AddArg(y)
 			v0.AddArg(z)
-			b.SetControl(v0)
-			b.Aux = nil
+			b.AddControl(v0)
 			return true
 		}
 		// match: (NE (CMPconst [0] l:(ADD x y)) yes no)
 		// cond: l.Uses==1
 		// result: (NE (CMN x y) yes no)
-		for {
-			v := b.Control
-			if v.Op != OpARMCMPconst {
+		for b.Controls[0].Op == OpARMCMPconst {
+			v_0 := b.Controls[0]
+			if v_0.AuxInt != 0 {
 				break
 			}
-			if v.AuxInt != 0 {
-				break
-			}
-			l := v.Args[0]
+			l := v_0.Args[0]
 			if l.Op != OpARMADD {
 				break
 			}
-			_ = l.Args[1]
-			x := l.Args[0]
 			y := l.Args[1]
+			x := l.Args[0]
 			if !(l.Uses == 1) {
 				break
 			}
-			b.Kind = BlockARMNE
-			v0 := b.NewValue0(v.Pos, OpARMCMN, types.TypeFlags)
+			b.Reset(BlockARMNE)
+			v0 := b.NewValue0(v_0.Pos, OpARMCMN, types.TypeFlags)
 			v0.AddArg(x)
 			v0.AddArg(y)
-			b.SetControl(v0)
-			b.Aux = nil
+			b.AddControl(v0)
 			return true
 		}
 		// match: (NE (CMPconst [0] l:(MULA x y a)) yes no)
 		// cond: l.Uses==1
 		// result: (NE (CMN a (MUL <x.Type> x y)) yes no)
-		for {
-			v := b.Control
-			if v.Op != OpARMCMPconst {
+		for b.Controls[0].Op == OpARMCMPconst {
+			v_0 := b.Controls[0]
+			if v_0.AuxInt != 0 {
 				break
 			}
-			if v.AuxInt != 0 {
-				break
-			}
-			l := v.Args[0]
+			l := v_0.Args[0]
 			if l.Op != OpARMMULA {
 				break
 			}
-			_ = l.Args[2]
+			a := l.Args[2]
 			x := l.Args[0]
 			y := l.Args[1]
-			a := l.Args[2]
 			if !(l.Uses == 1) {
 				break
 			}
-			b.Kind = BlockARMNE
-			v0 := b.NewValue0(v.Pos, OpARMCMN, types.TypeFlags)
+			b.Reset(BlockARMNE)
+			v0 := b.NewValue0(v_0.Pos, OpARMCMN, types.TypeFlags)
 			v0.AddArg(a)
-			v1 := b.NewValue0(v.Pos, OpARMMUL, x.Type)
+			v1 := b.NewValue0(v_0.Pos, OpARMMUL, x.Type)
 			v1.AddArg(x)
 			v1.AddArg(y)
 			v0.AddArg(v1)
-			b.SetControl(v0)
-			b.Aux = nil
+			b.AddControl(v0)
 			return true
 		}
 		// match: (NE (CMPconst [0] l:(ADDconst [c] x)) yes no)
 		// cond: l.Uses==1
 		// result: (NE (CMNconst [c] x) yes no)
-		for {
-			v := b.Control
-			if v.Op != OpARMCMPconst {
+		for b.Controls[0].Op == OpARMCMPconst {
+			v_0 := b.Controls[0]
+			if v_0.AuxInt != 0 {
 				break
 			}
-			if v.AuxInt != 0 {
-				break
-			}
-			l := v.Args[0]
+			l := v_0.Args[0]
 			if l.Op != OpARMADDconst {
 				break
 			}
@@ -28637,241 +25837,202 @@ func rewriteBlockARM(b *Block) bool {
 			if !(l.Uses == 1) {
 				break
 			}
-			b.Kind = BlockARMNE
-			v0 := b.NewValue0(v.Pos, OpARMCMNconst, types.TypeFlags)
+			b.Reset(BlockARMNE)
+			v0 := b.NewValue0(v_0.Pos, OpARMCMNconst, types.TypeFlags)
 			v0.AuxInt = c
 			v0.AddArg(x)
-			b.SetControl(v0)
-			b.Aux = nil
+			b.AddControl(v0)
 			return true
 		}
 		// match: (NE (CMPconst [0] l:(ADDshiftLL x y [c])) yes no)
 		// cond: l.Uses==1
 		// result: (NE (CMNshiftLL x y [c]) yes no)
-		for {
-			v := b.Control
-			if v.Op != OpARMCMPconst {
+		for b.Controls[0].Op == OpARMCMPconst {
+			v_0 := b.Controls[0]
+			if v_0.AuxInt != 0 {
 				break
 			}
-			if v.AuxInt != 0 {
-				break
-			}
-			l := v.Args[0]
+			l := v_0.Args[0]
 			if l.Op != OpARMADDshiftLL {
 				break
 			}
 			c := l.AuxInt
-			_ = l.Args[1]
-			x := l.Args[0]
 			y := l.Args[1]
+			x := l.Args[0]
 			if !(l.Uses == 1) {
 				break
 			}
-			b.Kind = BlockARMNE
-			v0 := b.NewValue0(v.Pos, OpARMCMNshiftLL, types.TypeFlags)
+			b.Reset(BlockARMNE)
+			v0 := b.NewValue0(v_0.Pos, OpARMCMNshiftLL, types.TypeFlags)
 			v0.AuxInt = c
 			v0.AddArg(x)
 			v0.AddArg(y)
-			b.SetControl(v0)
-			b.Aux = nil
+			b.AddControl(v0)
 			return true
 		}
 		// match: (NE (CMPconst [0] l:(ADDshiftRL x y [c])) yes no)
 		// cond: l.Uses==1
 		// result: (NE (CMNshiftRL x y [c]) yes no)
-		for {
-			v := b.Control
-			if v.Op != OpARMCMPconst {
+		for b.Controls[0].Op == OpARMCMPconst {
+			v_0 := b.Controls[0]
+			if v_0.AuxInt != 0 {
 				break
 			}
-			if v.AuxInt != 0 {
-				break
-			}
-			l := v.Args[0]
+			l := v_0.Args[0]
 			if l.Op != OpARMADDshiftRL {
 				break
 			}
 			c := l.AuxInt
-			_ = l.Args[1]
-			x := l.Args[0]
 			y := l.Args[1]
+			x := l.Args[0]
 			if !(l.Uses == 1) {
 				break
 			}
-			b.Kind = BlockARMNE
-			v0 := b.NewValue0(v.Pos, OpARMCMNshiftRL, types.TypeFlags)
+			b.Reset(BlockARMNE)
+			v0 := b.NewValue0(v_0.Pos, OpARMCMNshiftRL, types.TypeFlags)
 			v0.AuxInt = c
 			v0.AddArg(x)
 			v0.AddArg(y)
-			b.SetControl(v0)
-			b.Aux = nil
+			b.AddControl(v0)
 			return true
 		}
 		// match: (NE (CMPconst [0] l:(ADDshiftRA x y [c])) yes no)
 		// cond: l.Uses==1
 		// result: (NE (CMNshiftRA x y [c]) yes no)
-		for {
-			v := b.Control
-			if v.Op != OpARMCMPconst {
+		for b.Controls[0].Op == OpARMCMPconst {
+			v_0 := b.Controls[0]
+			if v_0.AuxInt != 0 {
 				break
 			}
-			if v.AuxInt != 0 {
-				break
-			}
-			l := v.Args[0]
+			l := v_0.Args[0]
 			if l.Op != OpARMADDshiftRA {
 				break
 			}
 			c := l.AuxInt
-			_ = l.Args[1]
-			x := l.Args[0]
 			y := l.Args[1]
+			x := l.Args[0]
 			if !(l.Uses == 1) {
 				break
 			}
-			b.Kind = BlockARMNE
-			v0 := b.NewValue0(v.Pos, OpARMCMNshiftRA, types.TypeFlags)
+			b.Reset(BlockARMNE)
+			v0 := b.NewValue0(v_0.Pos, OpARMCMNshiftRA, types.TypeFlags)
 			v0.AuxInt = c
 			v0.AddArg(x)
 			v0.AddArg(y)
-			b.SetControl(v0)
-			b.Aux = nil
+			b.AddControl(v0)
 			return true
 		}
 		// match: (NE (CMPconst [0] l:(ADDshiftLLreg x y z)) yes no)
 		// cond: l.Uses==1
 		// result: (NE (CMNshiftLLreg x y z) yes no)
-		for {
-			v := b.Control
-			if v.Op != OpARMCMPconst {
+		for b.Controls[0].Op == OpARMCMPconst {
+			v_0 := b.Controls[0]
+			if v_0.AuxInt != 0 {
 				break
 			}
-			if v.AuxInt != 0 {
-				break
-			}
-			l := v.Args[0]
+			l := v_0.Args[0]
 			if l.Op != OpARMADDshiftLLreg {
 				break
 			}
-			_ = l.Args[2]
+			z := l.Args[2]
 			x := l.Args[0]
 			y := l.Args[1]
-			z := l.Args[2]
 			if !(l.Uses == 1) {
 				break
 			}
-			b.Kind = BlockARMNE
-			v0 := b.NewValue0(v.Pos, OpARMCMNshiftLLreg, types.TypeFlags)
+			b.Reset(BlockARMNE)
+			v0 := b.NewValue0(v_0.Pos, OpARMCMNshiftLLreg, types.TypeFlags)
 			v0.AddArg(x)
 			v0.AddArg(y)
 			v0.AddArg(z)
-			b.SetControl(v0)
-			b.Aux = nil
+			b.AddControl(v0)
 			return true
 		}
 		// match: (NE (CMPconst [0] l:(ADDshiftRLreg x y z)) yes no)
 		// cond: l.Uses==1
 		// result: (NE (CMNshiftRLreg x y z) yes no)
-		for {
-			v := b.Control
-			if v.Op != OpARMCMPconst {
+		for b.Controls[0].Op == OpARMCMPconst {
+			v_0 := b.Controls[0]
+			if v_0.AuxInt != 0 {
 				break
 			}
-			if v.AuxInt != 0 {
-				break
-			}
-			l := v.Args[0]
+			l := v_0.Args[0]
 			if l.Op != OpARMADDshiftRLreg {
 				break
 			}
-			_ = l.Args[2]
+			z := l.Args[2]
 			x := l.Args[0]
 			y := l.Args[1]
-			z := l.Args[2]
 			if !(l.Uses == 1) {
 				break
 			}
-			b.Kind = BlockARMNE
-			v0 := b.NewValue0(v.Pos, OpARMCMNshiftRLreg, types.TypeFlags)
+			b.Reset(BlockARMNE)
+			v0 := b.NewValue0(v_0.Pos, OpARMCMNshiftRLreg, types.TypeFlags)
 			v0.AddArg(x)
 			v0.AddArg(y)
 			v0.AddArg(z)
-			b.SetControl(v0)
-			b.Aux = nil
+			b.AddControl(v0)
 			return true
 		}
 		// match: (NE (CMPconst [0] l:(ADDshiftRAreg x y z)) yes no)
 		// cond: l.Uses==1
 		// result: (NE (CMNshiftRAreg x y z) yes no)
-		for {
-			v := b.Control
-			if v.Op != OpARMCMPconst {
+		for b.Controls[0].Op == OpARMCMPconst {
+			v_0 := b.Controls[0]
+			if v_0.AuxInt != 0 {
 				break
 			}
-			if v.AuxInt != 0 {
-				break
-			}
-			l := v.Args[0]
+			l := v_0.Args[0]
 			if l.Op != OpARMADDshiftRAreg {
 				break
 			}
-			_ = l.Args[2]
+			z := l.Args[2]
 			x := l.Args[0]
 			y := l.Args[1]
-			z := l.Args[2]
 			if !(l.Uses == 1) {
 				break
 			}
-			b.Kind = BlockARMNE
-			v0 := b.NewValue0(v.Pos, OpARMCMNshiftRAreg, types.TypeFlags)
+			b.Reset(BlockARMNE)
+			v0 := b.NewValue0(v_0.Pos, OpARMCMNshiftRAreg, types.TypeFlags)
 			v0.AddArg(x)
 			v0.AddArg(y)
 			v0.AddArg(z)
-			b.SetControl(v0)
-			b.Aux = nil
+			b.AddControl(v0)
 			return true
 		}
 		// match: (NE (CMPconst [0] l:(AND x y)) yes no)
 		// cond: l.Uses==1
 		// result: (NE (TST x y) yes no)
-		for {
-			v := b.Control
-			if v.Op != OpARMCMPconst {
+		for b.Controls[0].Op == OpARMCMPconst {
+			v_0 := b.Controls[0]
+			if v_0.AuxInt != 0 {
 				break
 			}
-			if v.AuxInt != 0 {
-				break
-			}
-			l := v.Args[0]
+			l := v_0.Args[0]
 			if l.Op != OpARMAND {
 				break
 			}
-			_ = l.Args[1]
-			x := l.Args[0]
 			y := l.Args[1]
+			x := l.Args[0]
 			if !(l.Uses == 1) {
 				break
 			}
-			b.Kind = BlockARMNE
-			v0 := b.NewValue0(v.Pos, OpARMTST, types.TypeFlags)
+			b.Reset(BlockARMNE)
+			v0 := b.NewValue0(v_0.Pos, OpARMTST, types.TypeFlags)
 			v0.AddArg(x)
 			v0.AddArg(y)
-			b.SetControl(v0)
-			b.Aux = nil
+			b.AddControl(v0)
 			return true
 		}
 		// match: (NE (CMPconst [0] l:(ANDconst [c] x)) yes no)
 		// cond: l.Uses==1
 		// result: (NE (TSTconst [c] x) yes no)
-		for {
-			v := b.Control
-			if v.Op != OpARMCMPconst {
+		for b.Controls[0].Op == OpARMCMPconst {
+			v_0 := b.Controls[0]
+			if v_0.AuxInt != 0 {
 				break
 			}
-			if v.AuxInt != 0 {
-				break
-			}
-			l := v.Args[0]
+			l := v_0.Args[0]
 			if l.Op != OpARMANDconst {
 				break
 			}
@@ -28880,241 +26041,202 @@ func rewriteBlockARM(b *Block) bool {
 			if !(l.Uses == 1) {
 				break
 			}
-			b.Kind = BlockARMNE
-			v0 := b.NewValue0(v.Pos, OpARMTSTconst, types.TypeFlags)
+			b.Reset(BlockARMNE)
+			v0 := b.NewValue0(v_0.Pos, OpARMTSTconst, types.TypeFlags)
 			v0.AuxInt = c
 			v0.AddArg(x)
-			b.SetControl(v0)
-			b.Aux = nil
+			b.AddControl(v0)
 			return true
 		}
 		// match: (NE (CMPconst [0] l:(ANDshiftLL x y [c])) yes no)
 		// cond: l.Uses==1
 		// result: (NE (TSTshiftLL x y [c]) yes no)
-		for {
-			v := b.Control
-			if v.Op != OpARMCMPconst {
+		for b.Controls[0].Op == OpARMCMPconst {
+			v_0 := b.Controls[0]
+			if v_0.AuxInt != 0 {
 				break
 			}
-			if v.AuxInt != 0 {
-				break
-			}
-			l := v.Args[0]
+			l := v_0.Args[0]
 			if l.Op != OpARMANDshiftLL {
 				break
 			}
 			c := l.AuxInt
-			_ = l.Args[1]
-			x := l.Args[0]
 			y := l.Args[1]
+			x := l.Args[0]
 			if !(l.Uses == 1) {
 				break
 			}
-			b.Kind = BlockARMNE
-			v0 := b.NewValue0(v.Pos, OpARMTSTshiftLL, types.TypeFlags)
+			b.Reset(BlockARMNE)
+			v0 := b.NewValue0(v_0.Pos, OpARMTSTshiftLL, types.TypeFlags)
 			v0.AuxInt = c
 			v0.AddArg(x)
 			v0.AddArg(y)
-			b.SetControl(v0)
-			b.Aux = nil
+			b.AddControl(v0)
 			return true
 		}
 		// match: (NE (CMPconst [0] l:(ANDshiftRL x y [c])) yes no)
 		// cond: l.Uses==1
 		// result: (NE (TSTshiftRL x y [c]) yes no)
-		for {
-			v := b.Control
-			if v.Op != OpARMCMPconst {
+		for b.Controls[0].Op == OpARMCMPconst {
+			v_0 := b.Controls[0]
+			if v_0.AuxInt != 0 {
 				break
 			}
-			if v.AuxInt != 0 {
-				break
-			}
-			l := v.Args[0]
+			l := v_0.Args[0]
 			if l.Op != OpARMANDshiftRL {
 				break
 			}
 			c := l.AuxInt
-			_ = l.Args[1]
-			x := l.Args[0]
 			y := l.Args[1]
+			x := l.Args[0]
 			if !(l.Uses == 1) {
 				break
 			}
-			b.Kind = BlockARMNE
-			v0 := b.NewValue0(v.Pos, OpARMTSTshiftRL, types.TypeFlags)
+			b.Reset(BlockARMNE)
+			v0 := b.NewValue0(v_0.Pos, OpARMTSTshiftRL, types.TypeFlags)
 			v0.AuxInt = c
 			v0.AddArg(x)
 			v0.AddArg(y)
-			b.SetControl(v0)
-			b.Aux = nil
+			b.AddControl(v0)
 			return true
 		}
 		// match: (NE (CMPconst [0] l:(ANDshiftRA x y [c])) yes no)
 		// cond: l.Uses==1
 		// result: (NE (TSTshiftRA x y [c]) yes no)
-		for {
-			v := b.Control
-			if v.Op != OpARMCMPconst {
+		for b.Controls[0].Op == OpARMCMPconst {
+			v_0 := b.Controls[0]
+			if v_0.AuxInt != 0 {
 				break
 			}
-			if v.AuxInt != 0 {
-				break
-			}
-			l := v.Args[0]
+			l := v_0.Args[0]
 			if l.Op != OpARMANDshiftRA {
 				break
 			}
 			c := l.AuxInt
-			_ = l.Args[1]
-			x := l.Args[0]
 			y := l.Args[1]
+			x := l.Args[0]
 			if !(l.Uses == 1) {
 				break
 			}
-			b.Kind = BlockARMNE
-			v0 := b.NewValue0(v.Pos, OpARMTSTshiftRA, types.TypeFlags)
+			b.Reset(BlockARMNE)
+			v0 := b.NewValue0(v_0.Pos, OpARMTSTshiftRA, types.TypeFlags)
 			v0.AuxInt = c
 			v0.AddArg(x)
 			v0.AddArg(y)
-			b.SetControl(v0)
-			b.Aux = nil
+			b.AddControl(v0)
 			return true
 		}
 		// match: (NE (CMPconst [0] l:(ANDshiftLLreg x y z)) yes no)
 		// cond: l.Uses==1
 		// result: (NE (TSTshiftLLreg x y z) yes no)
-		for {
-			v := b.Control
-			if v.Op != OpARMCMPconst {
+		for b.Controls[0].Op == OpARMCMPconst {
+			v_0 := b.Controls[0]
+			if v_0.AuxInt != 0 {
 				break
 			}
-			if v.AuxInt != 0 {
-				break
-			}
-			l := v.Args[0]
+			l := v_0.Args[0]
 			if l.Op != OpARMANDshiftLLreg {
 				break
 			}
-			_ = l.Args[2]
+			z := l.Args[2]
 			x := l.Args[0]
 			y := l.Args[1]
-			z := l.Args[2]
 			if !(l.Uses == 1) {
 				break
 			}
-			b.Kind = BlockARMNE
-			v0 := b.NewValue0(v.Pos, OpARMTSTshiftLLreg, types.TypeFlags)
+			b.Reset(BlockARMNE)
+			v0 := b.NewValue0(v_0.Pos, OpARMTSTshiftLLreg, types.TypeFlags)
 			v0.AddArg(x)
 			v0.AddArg(y)
 			v0.AddArg(z)
-			b.SetControl(v0)
-			b.Aux = nil
+			b.AddControl(v0)
 			return true
 		}
 		// match: (NE (CMPconst [0] l:(ANDshiftRLreg x y z)) yes no)
 		// cond: l.Uses==1
 		// result: (NE (TSTshiftRLreg x y z) yes no)
-		for {
-			v := b.Control
-			if v.Op != OpARMCMPconst {
+		for b.Controls[0].Op == OpARMCMPconst {
+			v_0 := b.Controls[0]
+			if v_0.AuxInt != 0 {
 				break
 			}
-			if v.AuxInt != 0 {
-				break
-			}
-			l := v.Args[0]
+			l := v_0.Args[0]
 			if l.Op != OpARMANDshiftRLreg {
 				break
 			}
-			_ = l.Args[2]
+			z := l.Args[2]
 			x := l.Args[0]
 			y := l.Args[1]
-			z := l.Args[2]
 			if !(l.Uses == 1) {
 				break
 			}
-			b.Kind = BlockARMNE
-			v0 := b.NewValue0(v.Pos, OpARMTSTshiftRLreg, types.TypeFlags)
+			b.Reset(BlockARMNE)
+			v0 := b.NewValue0(v_0.Pos, OpARMTSTshiftRLreg, types.TypeFlags)
 			v0.AddArg(x)
 			v0.AddArg(y)
 			v0.AddArg(z)
-			b.SetControl(v0)
-			b.Aux = nil
+			b.AddControl(v0)
 			return true
 		}
 		// match: (NE (CMPconst [0] l:(ANDshiftRAreg x y z)) yes no)
 		// cond: l.Uses==1
 		// result: (NE (TSTshiftRAreg x y z) yes no)
-		for {
-			v := b.Control
-			if v.Op != OpARMCMPconst {
+		for b.Controls[0].Op == OpARMCMPconst {
+			v_0 := b.Controls[0]
+			if v_0.AuxInt != 0 {
 				break
 			}
-			if v.AuxInt != 0 {
-				break
-			}
-			l := v.Args[0]
+			l := v_0.Args[0]
 			if l.Op != OpARMANDshiftRAreg {
 				break
 			}
-			_ = l.Args[2]
+			z := l.Args[2]
 			x := l.Args[0]
 			y := l.Args[1]
-			z := l.Args[2]
 			if !(l.Uses == 1) {
 				break
 			}
-			b.Kind = BlockARMNE
-			v0 := b.NewValue0(v.Pos, OpARMTSTshiftRAreg, types.TypeFlags)
+			b.Reset(BlockARMNE)
+			v0 := b.NewValue0(v_0.Pos, OpARMTSTshiftRAreg, types.TypeFlags)
 			v0.AddArg(x)
 			v0.AddArg(y)
 			v0.AddArg(z)
-			b.SetControl(v0)
-			b.Aux = nil
+			b.AddControl(v0)
 			return true
 		}
 		// match: (NE (CMPconst [0] l:(XOR x y)) yes no)
 		// cond: l.Uses==1
 		// result: (NE (TEQ x y) yes no)
-		for {
-			v := b.Control
-			if v.Op != OpARMCMPconst {
+		for b.Controls[0].Op == OpARMCMPconst {
+			v_0 := b.Controls[0]
+			if v_0.AuxInt != 0 {
 				break
 			}
-			if v.AuxInt != 0 {
-				break
-			}
-			l := v.Args[0]
+			l := v_0.Args[0]
 			if l.Op != OpARMXOR {
 				break
 			}
-			_ = l.Args[1]
-			x := l.Args[0]
 			y := l.Args[1]
+			x := l.Args[0]
 			if !(l.Uses == 1) {
 				break
 			}
-			b.Kind = BlockARMNE
-			v0 := b.NewValue0(v.Pos, OpARMTEQ, types.TypeFlags)
+			b.Reset(BlockARMNE)
+			v0 := b.NewValue0(v_0.Pos, OpARMTEQ, types.TypeFlags)
 			v0.AddArg(x)
 			v0.AddArg(y)
-			b.SetControl(v0)
-			b.Aux = nil
+			b.AddControl(v0)
 			return true
 		}
 		// match: (NE (CMPconst [0] l:(XORconst [c] x)) yes no)
 		// cond: l.Uses==1
 		// result: (NE (TEQconst [c] x) yes no)
-		for {
-			v := b.Control
-			if v.Op != OpARMCMPconst {
+		for b.Controls[0].Op == OpARMCMPconst {
+			v_0 := b.Controls[0]
+			if v_0.AuxInt != 0 {
 				break
 			}
-			if v.AuxInt != 0 {
-				break
-			}
-			l := v.Args[0]
+			l := v_0.Args[0]
 			if l.Op != OpARMXORconst {
 				break
 			}
@@ -29123,528 +26245,337 @@ func rewriteBlockARM(b *Block) bool {
 			if !(l.Uses == 1) {
 				break
 			}
-			b.Kind = BlockARMNE
-			v0 := b.NewValue0(v.Pos, OpARMTEQconst, types.TypeFlags)
+			b.Reset(BlockARMNE)
+			v0 := b.NewValue0(v_0.Pos, OpARMTEQconst, types.TypeFlags)
 			v0.AuxInt = c
 			v0.AddArg(x)
-			b.SetControl(v0)
-			b.Aux = nil
+			b.AddControl(v0)
 			return true
 		}
 		// match: (NE (CMPconst [0] l:(XORshiftLL x y [c])) yes no)
 		// cond: l.Uses==1
 		// result: (NE (TEQshiftLL x y [c]) yes no)
-		for {
-			v := b.Control
-			if v.Op != OpARMCMPconst {
+		for b.Controls[0].Op == OpARMCMPconst {
+			v_0 := b.Controls[0]
+			if v_0.AuxInt != 0 {
 				break
 			}
-			if v.AuxInt != 0 {
-				break
-			}
-			l := v.Args[0]
+			l := v_0.Args[0]
 			if l.Op != OpARMXORshiftLL {
 				break
 			}
 			c := l.AuxInt
-			_ = l.Args[1]
-			x := l.Args[0]
 			y := l.Args[1]
+			x := l.Args[0]
 			if !(l.Uses == 1) {
 				break
 			}
-			b.Kind = BlockARMNE
-			v0 := b.NewValue0(v.Pos, OpARMTEQshiftLL, types.TypeFlags)
+			b.Reset(BlockARMNE)
+			v0 := b.NewValue0(v_0.Pos, OpARMTEQshiftLL, types.TypeFlags)
 			v0.AuxInt = c
 			v0.AddArg(x)
 			v0.AddArg(y)
-			b.SetControl(v0)
-			b.Aux = nil
+			b.AddControl(v0)
 			return true
 		}
 		// match: (NE (CMPconst [0] l:(XORshiftRL x y [c])) yes no)
 		// cond: l.Uses==1
 		// result: (NE (TEQshiftRL x y [c]) yes no)
-		for {
-			v := b.Control
-			if v.Op != OpARMCMPconst {
+		for b.Controls[0].Op == OpARMCMPconst {
+			v_0 := b.Controls[0]
+			if v_0.AuxInt != 0 {
 				break
 			}
-			if v.AuxInt != 0 {
-				break
-			}
-			l := v.Args[0]
+			l := v_0.Args[0]
 			if l.Op != OpARMXORshiftRL {
 				break
 			}
 			c := l.AuxInt
-			_ = l.Args[1]
-			x := l.Args[0]
 			y := l.Args[1]
+			x := l.Args[0]
 			if !(l.Uses == 1) {
 				break
 			}
-			b.Kind = BlockARMNE
-			v0 := b.NewValue0(v.Pos, OpARMTEQshiftRL, types.TypeFlags)
+			b.Reset(BlockARMNE)
+			v0 := b.NewValue0(v_0.Pos, OpARMTEQshiftRL, types.TypeFlags)
 			v0.AuxInt = c
 			v0.AddArg(x)
 			v0.AddArg(y)
-			b.SetControl(v0)
-			b.Aux = nil
+			b.AddControl(v0)
 			return true
 		}
 		// match: (NE (CMPconst [0] l:(XORshiftRA x y [c])) yes no)
 		// cond: l.Uses==1
 		// result: (NE (TEQshiftRA x y [c]) yes no)
-		for {
-			v := b.Control
-			if v.Op != OpARMCMPconst {
+		for b.Controls[0].Op == OpARMCMPconst {
+			v_0 := b.Controls[0]
+			if v_0.AuxInt != 0 {
 				break
 			}
-			if v.AuxInt != 0 {
-				break
-			}
-			l := v.Args[0]
+			l := v_0.Args[0]
 			if l.Op != OpARMXORshiftRA {
 				break
 			}
 			c := l.AuxInt
-			_ = l.Args[1]
-			x := l.Args[0]
 			y := l.Args[1]
+			x := l.Args[0]
 			if !(l.Uses == 1) {
 				break
 			}
-			b.Kind = BlockARMNE
-			v0 := b.NewValue0(v.Pos, OpARMTEQshiftRA, types.TypeFlags)
+			b.Reset(BlockARMNE)
+			v0 := b.NewValue0(v_0.Pos, OpARMTEQshiftRA, types.TypeFlags)
 			v0.AuxInt = c
 			v0.AddArg(x)
 			v0.AddArg(y)
-			b.SetControl(v0)
-			b.Aux = nil
+			b.AddControl(v0)
 			return true
 		}
 		// match: (NE (CMPconst [0] l:(XORshiftLLreg x y z)) yes no)
 		// cond: l.Uses==1
 		// result: (NE (TEQshiftLLreg x y z) yes no)
-		for {
-			v := b.Control
-			if v.Op != OpARMCMPconst {
+		for b.Controls[0].Op == OpARMCMPconst {
+			v_0 := b.Controls[0]
+			if v_0.AuxInt != 0 {
 				break
 			}
-			if v.AuxInt != 0 {
-				break
-			}
-			l := v.Args[0]
+			l := v_0.Args[0]
 			if l.Op != OpARMXORshiftLLreg {
 				break
 			}
-			_ = l.Args[2]
+			z := l.Args[2]
 			x := l.Args[0]
 			y := l.Args[1]
-			z := l.Args[2]
 			if !(l.Uses == 1) {
 				break
 			}
-			b.Kind = BlockARMNE
-			v0 := b.NewValue0(v.Pos, OpARMTEQshiftLLreg, types.TypeFlags)
+			b.Reset(BlockARMNE)
+			v0 := b.NewValue0(v_0.Pos, OpARMTEQshiftLLreg, types.TypeFlags)
 			v0.AddArg(x)
 			v0.AddArg(y)
 			v0.AddArg(z)
-			b.SetControl(v0)
-			b.Aux = nil
+			b.AddControl(v0)
 			return true
 		}
 		// match: (NE (CMPconst [0] l:(XORshiftRLreg x y z)) yes no)
 		// cond: l.Uses==1
 		// result: (NE (TEQshiftRLreg x y z) yes no)
-		for {
-			v := b.Control
-			if v.Op != OpARMCMPconst {
+		for b.Controls[0].Op == OpARMCMPconst {
+			v_0 := b.Controls[0]
+			if v_0.AuxInt != 0 {
 				break
 			}
-			if v.AuxInt != 0 {
-				break
-			}
-			l := v.Args[0]
+			l := v_0.Args[0]
 			if l.Op != OpARMXORshiftRLreg {
 				break
 			}
-			_ = l.Args[2]
+			z := l.Args[2]
 			x := l.Args[0]
 			y := l.Args[1]
-			z := l.Args[2]
 			if !(l.Uses == 1) {
 				break
 			}
-			b.Kind = BlockARMNE
-			v0 := b.NewValue0(v.Pos, OpARMTEQshiftRLreg, types.TypeFlags)
+			b.Reset(BlockARMNE)
+			v0 := b.NewValue0(v_0.Pos, OpARMTEQshiftRLreg, types.TypeFlags)
 			v0.AddArg(x)
 			v0.AddArg(y)
 			v0.AddArg(z)
-			b.SetControl(v0)
-			b.Aux = nil
+			b.AddControl(v0)
 			return true
 		}
 		// match: (NE (CMPconst [0] l:(XORshiftRAreg x y z)) yes no)
 		// cond: l.Uses==1
 		// result: (NE (TEQshiftRAreg x y z) yes no)
-		for {
-			v := b.Control
-			if v.Op != OpARMCMPconst {
+		for b.Controls[0].Op == OpARMCMPconst {
+			v_0 := b.Controls[0]
+			if v_0.AuxInt != 0 {
 				break
 			}
-			if v.AuxInt != 0 {
-				break
-			}
-			l := v.Args[0]
+			l := v_0.Args[0]
 			if l.Op != OpARMXORshiftRAreg {
 				break
 			}
-			_ = l.Args[2]
+			z := l.Args[2]
 			x := l.Args[0]
 			y := l.Args[1]
-			z := l.Args[2]
 			if !(l.Uses == 1) {
 				break
 			}
-			b.Kind = BlockARMNE
-			v0 := b.NewValue0(v.Pos, OpARMTEQshiftRAreg, types.TypeFlags)
+			b.Reset(BlockARMNE)
+			v0 := b.NewValue0(v_0.Pos, OpARMTEQshiftRAreg, types.TypeFlags)
 			v0.AddArg(x)
 			v0.AddArg(y)
 			v0.AddArg(z)
-			b.SetControl(v0)
-			b.Aux = nil
+			b.AddControl(v0)
 			return true
 		}
 	case BlockARMUGE:
 		// match: (UGE (FlagEQ) yes no)
-		// cond:
-		// result: (First nil yes no)
-		for {
-			v := b.Control
-			if v.Op != OpARMFlagEQ {
-				break
-			}
-			b.Kind = BlockFirst
-			b.SetControl(nil)
-			b.Aux = nil
+		// result: (First yes no)
+		for b.Controls[0].Op == OpARMFlagEQ {
+			b.Reset(BlockFirst)
 			return true
 		}
 		// match: (UGE (FlagLT_ULT) yes no)
-		// cond:
-		// result: (First nil no yes)
-		for {
-			v := b.Control
-			if v.Op != OpARMFlagLT_ULT {
-				break
-			}
-			b.Kind = BlockFirst
-			b.SetControl(nil)
-			b.Aux = nil
+		// result: (First no yes)
+		for b.Controls[0].Op == OpARMFlagLT_ULT {
+			b.Reset(BlockFirst)
 			b.swapSuccessors()
 			return true
 		}
 		// match: (UGE (FlagLT_UGT) yes no)
-		// cond:
-		// result: (First nil yes no)
-		for {
-			v := b.Control
-			if v.Op != OpARMFlagLT_UGT {
-				break
-			}
-			b.Kind = BlockFirst
-			b.SetControl(nil)
-			b.Aux = nil
+		// result: (First yes no)
+		for b.Controls[0].Op == OpARMFlagLT_UGT {
+			b.Reset(BlockFirst)
 			return true
 		}
 		// match: (UGE (FlagGT_ULT) yes no)
-		// cond:
-		// result: (First nil no yes)
-		for {
-			v := b.Control
-			if v.Op != OpARMFlagGT_ULT {
-				break
-			}
-			b.Kind = BlockFirst
-			b.SetControl(nil)
-			b.Aux = nil
+		// result: (First no yes)
+		for b.Controls[0].Op == OpARMFlagGT_ULT {
+			b.Reset(BlockFirst)
 			b.swapSuccessors()
 			return true
 		}
 		// match: (UGE (FlagGT_UGT) yes no)
-		// cond:
-		// result: (First nil yes no)
-		for {
-			v := b.Control
-			if v.Op != OpARMFlagGT_UGT {
-				break
-			}
-			b.Kind = BlockFirst
-			b.SetControl(nil)
-			b.Aux = nil
+		// result: (First yes no)
+		for b.Controls[0].Op == OpARMFlagGT_UGT {
+			b.Reset(BlockFirst)
 			return true
 		}
 		// match: (UGE (InvertFlags cmp) yes no)
-		// cond:
 		// result: (ULE cmp yes no)
-		for {
-			v := b.Control
-			if v.Op != OpARMInvertFlags {
-				break
-			}
-			cmp := v.Args[0]
-			b.Kind = BlockARMULE
-			b.SetControl(cmp)
-			b.Aux = nil
+		for b.Controls[0].Op == OpARMInvertFlags {
+			v_0 := b.Controls[0]
+			cmp := v_0.Args[0]
+			b.Reset(BlockARMULE)
+			b.AddControl(cmp)
 			return true
 		}
 	case BlockARMUGT:
 		// match: (UGT (FlagEQ) yes no)
-		// cond:
-		// result: (First nil no yes)
-		for {
-			v := b.Control
-			if v.Op != OpARMFlagEQ {
-				break
-			}
-			b.Kind = BlockFirst
-			b.SetControl(nil)
-			b.Aux = nil
+		// result: (First no yes)
+		for b.Controls[0].Op == OpARMFlagEQ {
+			b.Reset(BlockFirst)
 			b.swapSuccessors()
 			return true
 		}
 		// match: (UGT (FlagLT_ULT) yes no)
-		// cond:
-		// result: (First nil no yes)
-		for {
-			v := b.Control
-			if v.Op != OpARMFlagLT_ULT {
-				break
-			}
-			b.Kind = BlockFirst
-			b.SetControl(nil)
-			b.Aux = nil
+		// result: (First no yes)
+		for b.Controls[0].Op == OpARMFlagLT_ULT {
+			b.Reset(BlockFirst)
 			b.swapSuccessors()
 			return true
 		}
 		// match: (UGT (FlagLT_UGT) yes no)
-		// cond:
-		// result: (First nil yes no)
-		for {
-			v := b.Control
-			if v.Op != OpARMFlagLT_UGT {
-				break
-			}
-			b.Kind = BlockFirst
-			b.SetControl(nil)
-			b.Aux = nil
+		// result: (First yes no)
+		for b.Controls[0].Op == OpARMFlagLT_UGT {
+			b.Reset(BlockFirst)
 			return true
 		}
 		// match: (UGT (FlagGT_ULT) yes no)
-		// cond:
-		// result: (First nil no yes)
-		for {
-			v := b.Control
-			if v.Op != OpARMFlagGT_ULT {
-				break
-			}
-			b.Kind = BlockFirst
-			b.SetControl(nil)
-			b.Aux = nil
+		// result: (First no yes)
+		for b.Controls[0].Op == OpARMFlagGT_ULT {
+			b.Reset(BlockFirst)
 			b.swapSuccessors()
 			return true
 		}
 		// match: (UGT (FlagGT_UGT) yes no)
-		// cond:
-		// result: (First nil yes no)
-		for {
-			v := b.Control
-			if v.Op != OpARMFlagGT_UGT {
-				break
-			}
-			b.Kind = BlockFirst
-			b.SetControl(nil)
-			b.Aux = nil
+		// result: (First yes no)
+		for b.Controls[0].Op == OpARMFlagGT_UGT {
+			b.Reset(BlockFirst)
 			return true
 		}
 		// match: (UGT (InvertFlags cmp) yes no)
-		// cond:
 		// result: (ULT cmp yes no)
-		for {
-			v := b.Control
-			if v.Op != OpARMInvertFlags {
-				break
-			}
-			cmp := v.Args[0]
-			b.Kind = BlockARMULT
-			b.SetControl(cmp)
-			b.Aux = nil
+		for b.Controls[0].Op == OpARMInvertFlags {
+			v_0 := b.Controls[0]
+			cmp := v_0.Args[0]
+			b.Reset(BlockARMULT)
+			b.AddControl(cmp)
 			return true
 		}
 	case BlockARMULE:
 		// match: (ULE (FlagEQ) yes no)
-		// cond:
-		// result: (First nil yes no)
-		for {
-			v := b.Control
-			if v.Op != OpARMFlagEQ {
-				break
-			}
-			b.Kind = BlockFirst
-			b.SetControl(nil)
-			b.Aux = nil
+		// result: (First yes no)
+		for b.Controls[0].Op == OpARMFlagEQ {
+			b.Reset(BlockFirst)
 			return true
 		}
 		// match: (ULE (FlagLT_ULT) yes no)
-		// cond:
-		// result: (First nil yes no)
-		for {
-			v := b.Control
-			if v.Op != OpARMFlagLT_ULT {
-				break
-			}
-			b.Kind = BlockFirst
-			b.SetControl(nil)
-			b.Aux = nil
+		// result: (First yes no)
+		for b.Controls[0].Op == OpARMFlagLT_ULT {
+			b.Reset(BlockFirst)
 			return true
 		}
 		// match: (ULE (FlagLT_UGT) yes no)
-		// cond:
-		// result: (First nil no yes)
-		for {
-			v := b.Control
-			if v.Op != OpARMFlagLT_UGT {
-				break
-			}
-			b.Kind = BlockFirst
-			b.SetControl(nil)
-			b.Aux = nil
+		// result: (First no yes)
+		for b.Controls[0].Op == OpARMFlagLT_UGT {
+			b.Reset(BlockFirst)
 			b.swapSuccessors()
 			return true
 		}
 		// match: (ULE (FlagGT_ULT) yes no)
-		// cond:
-		// result: (First nil yes no)
-		for {
-			v := b.Control
-			if v.Op != OpARMFlagGT_ULT {
-				break
-			}
-			b.Kind = BlockFirst
-			b.SetControl(nil)
-			b.Aux = nil
+		// result: (First yes no)
+		for b.Controls[0].Op == OpARMFlagGT_ULT {
+			b.Reset(BlockFirst)
 			return true
 		}
 		// match: (ULE (FlagGT_UGT) yes no)
-		// cond:
-		// result: (First nil no yes)
-		for {
-			v := b.Control
-			if v.Op != OpARMFlagGT_UGT {
-				break
-			}
-			b.Kind = BlockFirst
-			b.SetControl(nil)
-			b.Aux = nil
+		// result: (First no yes)
+		for b.Controls[0].Op == OpARMFlagGT_UGT {
+			b.Reset(BlockFirst)
 			b.swapSuccessors()
 			return true
 		}
 		// match: (ULE (InvertFlags cmp) yes no)
-		// cond:
 		// result: (UGE cmp yes no)
-		for {
-			v := b.Control
-			if v.Op != OpARMInvertFlags {
-				break
-			}
-			cmp := v.Args[0]
-			b.Kind = BlockARMUGE
-			b.SetControl(cmp)
-			b.Aux = nil
+		for b.Controls[0].Op == OpARMInvertFlags {
+			v_0 := b.Controls[0]
+			cmp := v_0.Args[0]
+			b.Reset(BlockARMUGE)
+			b.AddControl(cmp)
 			return true
 		}
 	case BlockARMULT:
 		// match: (ULT (FlagEQ) yes no)
-		// cond:
-		// result: (First nil no yes)
-		for {
-			v := b.Control
-			if v.Op != OpARMFlagEQ {
-				break
-			}
-			b.Kind = BlockFirst
-			b.SetControl(nil)
-			b.Aux = nil
+		// result: (First no yes)
+		for b.Controls[0].Op == OpARMFlagEQ {
+			b.Reset(BlockFirst)
 			b.swapSuccessors()
 			return true
 		}
 		// match: (ULT (FlagLT_ULT) yes no)
-		// cond:
-		// result: (First nil yes no)
-		for {
-			v := b.Control
-			if v.Op != OpARMFlagLT_ULT {
-				break
-			}
-			b.Kind = BlockFirst
-			b.SetControl(nil)
-			b.Aux = nil
+		// result: (First yes no)
+		for b.Controls[0].Op == OpARMFlagLT_ULT {
+			b.Reset(BlockFirst)
 			return true
 		}
 		// match: (ULT (FlagLT_UGT) yes no)
-		// cond:
-		// result: (First nil no yes)
-		for {
-			v := b.Control
-			if v.Op != OpARMFlagLT_UGT {
-				break
-			}
-			b.Kind = BlockFirst
-			b.SetControl(nil)
-			b.Aux = nil
+		// result: (First no yes)
+		for b.Controls[0].Op == OpARMFlagLT_UGT {
+			b.Reset(BlockFirst)
 			b.swapSuccessors()
 			return true
 		}
 		// match: (ULT (FlagGT_ULT) yes no)
-		// cond:
-		// result: (First nil yes no)
-		for {
-			v := b.Control
-			if v.Op != OpARMFlagGT_ULT {
-				break
-			}
-			b.Kind = BlockFirst
-			b.SetControl(nil)
-			b.Aux = nil
+		// result: (First yes no)
+		for b.Controls[0].Op == OpARMFlagGT_ULT {
+			b.Reset(BlockFirst)
 			return true
 		}
 		// match: (ULT (FlagGT_UGT) yes no)
-		// cond:
-		// result: (First nil no yes)
-		for {
-			v := b.Control
-			if v.Op != OpARMFlagGT_UGT {
-				break
-			}
-			b.Kind = BlockFirst
-			b.SetControl(nil)
-			b.Aux = nil
+		// result: (First no yes)
+		for b.Controls[0].Op == OpARMFlagGT_UGT {
+			b.Reset(BlockFirst)
 			b.swapSuccessors()
 			return true
 		}
 		// match: (ULT (InvertFlags cmp) yes no)
-		// cond:
 		// result: (UGT cmp yes no)
-		for {
-			v := b.Control
-			if v.Op != OpARMInvertFlags {
-				break
-			}
-			cmp := v.Args[0]
-			b.Kind = BlockARMUGT
-			b.SetControl(cmp)
-			b.Aux = nil
+		for b.Controls[0].Op == OpARMInvertFlags {
+			v_0 := b.Controls[0]
+			cmp := v_0.Args[0]
+			b.Reset(BlockARMUGT)
+			b.AddControl(cmp)
 			return true
 		}
 	}

@@ -3,7 +3,11 @@
 // license that can be found in the LICENSE file.
 
 // Test use of raw connections.
+<<<<<<< HEAD   (69dc6e [fidl] Write explicit ordinals for xunions)
 // +build !fuchsia,!plan9,!nacl,!js
+=======
+// +build !plan9,!js
+>>>>>>> BRANCH (a5bfd9 go/build: rename WorkingDir to Dir)
 
 package os_test
 

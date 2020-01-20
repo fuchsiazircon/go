@@ -3,7 +3,11 @@
 // license that can be found in the LICENSE file.
 
 // +build cgo
+<<<<<<< HEAD   (69dc6e [fidl] Write explicit ordinals for xunions)
 // +build darwin dragonfly freebsd fuchsia linux netbsd openbsd solaris windows
+=======
+// +build aix darwin dragonfly freebsd linux netbsd openbsd solaris windows
+>>>>>>> BRANCH (a5bfd9 go/build: rename WorkingDir to Dir)
 
 #include "libcgo.h"
 

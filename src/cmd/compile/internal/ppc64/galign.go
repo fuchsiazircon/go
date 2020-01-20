@@ -19,9 +19,14 @@ func Init(arch *gc.Arch) {
 	arch.MAXWIDTH = 1 << 60
 
 	arch.ZeroRange = zerorange
+<<<<<<< HEAD   (69dc6e [fidl] Write explicit ordinals for xunions)
 	arch.ZeroAuto = zeroAuto
 	arch.Ginsnop = ginsnop
 	arch.Ginsnopdefer = ginsnop2
+=======
+	arch.Ginsnop = ginsnop
+	arch.Ginsnopdefer = ginsnopdefer
+>>>>>>> BRANCH (a5bfd9 go/build: rename WorkingDir to Dir)
 
 	arch.SSAMarkMoves = ssaMarkMoves
 	arch.SSAGenValue = ssaGenValue

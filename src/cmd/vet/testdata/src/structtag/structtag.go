@@ -1,3 +1,4 @@
+<<<<<<< HEAD   (69dc6e [fidl] Write explicit ordinals for xunions)
 // Copyright 2010 The Go Authors. All rights reserved.
 // Use of this source code is governed by a BSD-style
 // license that can be found in the LICENSE file.
@@ -23,3 +24,5 @@ func Issue30465() {
 	var t2 T2
 	json.Marshal(&t2)
 }
+=======
+>>>>>>> BRANCH (a5bfd9 go/build: rename WorkingDir to Dir)

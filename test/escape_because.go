@@ -1,3 +1,4 @@
+<<<<<<< HEAD   (69dc6e [fidl] Write explicit ordinals for xunions)
 // errorcheck -0 -m -m -l
 
 // Copyright 2015 The Go Authors. All rights reserved.
@@ -207,3 +208,5 @@ map index
 pointer literal [assign]
 slice literal element
 */
+=======
+>>>>>>> BRANCH (a5bfd9 go/build: rename WorkingDir to Dir)
