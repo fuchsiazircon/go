@@ -15,7 +15,11 @@ import (
 
 func TestRawConnReadWrite(t *testing.T) {
 	switch runtime.GOOS {
+<<<<<<< HEAD   (69dc6e [fidl] Write explicit ordinals for xunions)
 	case "fuchsia", "nacl", "plan9":
+=======
+	case "plan9":
+>>>>>>> BRANCH (a5bfd9 go/build: rename WorkingDir to Dir)
 		t.Skipf("not supported on %s", runtime.GOOS)
 	}
 
@@ -175,7 +179,11 @@ func TestRawConnReadWrite(t *testing.T) {
 
 func TestRawConnControl(t *testing.T) {
 	switch runtime.GOOS {
+<<<<<<< HEAD   (69dc6e [fidl] Write explicit ordinals for xunions)
 	case "fuchsia", "nacl", "plan9":
+=======
+	case "plan9":
+>>>>>>> BRANCH (a5bfd9 go/build: rename WorkingDir to Dir)
 		t.Skipf("not supported on %s", runtime.GOOS)
 	}
 

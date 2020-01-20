@@ -21,6 +21,11 @@ package cgo
 #cgo !android,linux LDFLAGS: -lpthread
 #cgo netbsd LDFLAGS: -lpthread
 #cgo openbsd LDFLAGS: -lpthread
+#cgo aix LDFLAGS: -Wl,-berok
+#cgo solaris LDFLAGS: -lxnet
+
+// Issue 35247.
+#cgo darwin CFLAGS: -Wno-nullability-completeness
 
 #cgo !darwin CFLAGS: -Wall -Werror
 #cgo darwin CFLAGS: -Wall -Wno-unused-command-line-argument -Werror

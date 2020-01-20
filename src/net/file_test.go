@@ -32,7 +32,11 @@ var fileConnTests = []struct {
 func TestFileConn(t *testing.T) {
 	// TODO(TC-149): disabled without further triage. Needs work.
 	switch runtime.GOOS {
+<<<<<<< HEAD   (69dc6e [fidl] Write explicit ordinals for xunions)
 	case "nacl", "plan9", "windows", "fuchsia":
+=======
+	case "plan9", "windows":
+>>>>>>> BRANCH (a5bfd9 go/build: rename WorkingDir to Dir)
 		t.Skipf("not supported on %s", runtime.GOOS)
 	}
 
@@ -140,7 +144,11 @@ var fileListenerTests = []struct {
 func TestFileListener(t *testing.T) {
 	// TODO(TC-149): disabled without further triage. Needs work.
 	switch runtime.GOOS {
+<<<<<<< HEAD   (69dc6e [fidl] Write explicit ordinals for xunions)
 	case "nacl", "plan9", "windows", "fuchsia":
+=======
+	case "plan9", "windows":
+>>>>>>> BRANCH (a5bfd9 go/build: rename WorkingDir to Dir)
 		t.Skipf("not supported on %s", runtime.GOOS)
 	}
 
@@ -233,7 +241,11 @@ var filePacketConnTests = []struct {
 func TestFilePacketConn(t *testing.T) {
 	// TODO(TC-149): disabled without further triage. Needs work.
 	switch runtime.GOOS {
+<<<<<<< HEAD   (69dc6e [fidl] Write explicit ordinals for xunions)
 	case "nacl", "plan9", "windows", "fuchsia":
+=======
+	case "plan9", "windows":
+>>>>>>> BRANCH (a5bfd9 go/build: rename WorkingDir to Dir)
 		t.Skipf("not supported on %s", runtime.GOOS)
 	}
 
@@ -300,7 +312,11 @@ func TestFilePacketConn(t *testing.T) {
 // Issue 24483.
 func TestFileCloseRace(t *testing.T) {
 	switch runtime.GOOS {
+<<<<<<< HEAD   (69dc6e [fidl] Write explicit ordinals for xunions)
 	case "fuchsia", "nacl", "plan9", "windows":
+=======
+	case "plan9", "windows":
+>>>>>>> BRANCH (a5bfd9 go/build: rename WorkingDir to Dir)
 		t.Skipf("not supported on %s", runtime.GOOS)
 	}
 	if !testableNetwork("tcp") {

@@ -2,7 +2,11 @@
 // Use of this source code is governed by a BSD-style
 // license that can be found in the LICENSE file.
 
+<<<<<<< HEAD   (69dc6e [fidl] Write explicit ordinals for xunions)
 // +build aix darwin,!arm,!arm64 dragonfly freebsd fuchsia js,wasm linux nacl netbsd openbsd solaris
+=======
+// +build aix dragonfly freebsd js,wasm linux netbsd openbsd solaris
+>>>>>>> BRANCH (a5bfd9 go/build: rename WorkingDir to Dir)
 
 package os
 
@@ -25,6 +29,8 @@ const (
 )
 
 func (d *dirInfo) close() {}
+
+func (f *File) seekInvalidate() {}
 
 func (f *File) readdirnames(n int) (names []string, err error) {
 	// If this file has no dirinfo, create one.

@@ -2,7 +2,11 @@
 // Use of this source code is governed by a BSD-style
 // license that can be found in the LICENSE file.
 
+<<<<<<< HEAD   (69dc6e [fidl] Write explicit ordinals for xunions)
 // +build aix darwin dragonfly freebsd fuchsia linux nacl netbsd openbsd solaris
+=======
+// +build aix darwin dragonfly freebsd linux netbsd openbsd solaris
+>>>>>>> BRANCH (a5bfd9 go/build: rename WorkingDir to Dir)
 
 package exec
 
