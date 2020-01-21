@@ -401,6 +401,1119 @@ func (msg *FilesystemInfo) Marshaler() _bindings.Marshaler {
 	return _mFilesystemInfo
 }
 
+type nodeCloneRequest struct {
+	_      struct{}             `fidl:"s" fidl_size_v1:"8" fidl_alignment_v1:"8"`
+	Flags  uint32               `fidl:"0" fidl_offset_v1:"0"`
+	Object NodeInterfaceRequest `fidl:"4,0" fidl_offset_v1:"4"`
+}
+
+var _mnodeCloneRequest = _bindings.CreateLazyMarshaler(nodeCloneRequest{})
+
+func (msg *nodeCloneRequest) Marshaler() _bindings.Marshaler {
+	return _mnodeCloneRequest
+}
+
+type nodeCloseResponse struct {
+	_ struct{} `fidl:"s" fidl_size_v1:"8" fidl_alignment_v1:"8"`
+	S int32    `fidl:"0" fidl_offset_v1:"0"`
+}
+
+var _mnodeCloseResponse = _bindings.CreateLazyMarshaler(nodeCloseResponse{})
+
+func (msg *nodeCloseResponse) Marshaler() _bindings.Marshaler {
+	return _mnodeCloseResponse
+}
+
+type nodeDescribeResponse struct {
+	_    struct{} `fidl:"s" fidl_size_v1:"24" fidl_alignment_v1:"8"`
+	Info NodeInfo `fidl:"0" fidl_offset_v1:"0"`
+}
+
+var _mnodeDescribeResponse = _bindings.CreateLazyMarshaler(nodeDescribeResponse{})
+
+func (msg *nodeDescribeResponse) Marshaler() _bindings.Marshaler {
+	return _mnodeDescribeResponse
+}
+
+type nodeOnOpenResponse struct {
+	_    struct{}  `fidl:"s" fidl_size_v1:"32" fidl_alignment_v1:"8"`
+	S    int32     `fidl:"0" fidl_offset_v1:"0"`
+	Info *NodeInfo `fidl:"8" fidl_offset_v1:"8"`
+}
+
+var _mnodeOnOpenResponse = _bindings.CreateLazyMarshaler(nodeOnOpenResponse{})
+
+func (msg *nodeOnOpenResponse) Marshaler() _bindings.Marshaler {
+	return _mnodeOnOpenResponse
+}
+
+type nodeSyncResponse struct {
+	_ struct{} `fidl:"s" fidl_size_v1:"8" fidl_alignment_v1:"8"`
+	S int32    `fidl:"0" fidl_offset_v1:"0"`
+}
+
+var _mnodeSyncResponse = _bindings.CreateLazyMarshaler(nodeSyncResponse{})
+
+func (msg *nodeSyncResponse) Marshaler() _bindings.Marshaler {
+	return _mnodeSyncResponse
+}
+
+type nodeGetAttrResponse struct {
+	_          struct{}       `fidl:"s" fidl_size_v1:"64" fidl_alignment_v1:"8"`
+	S          int32          `fidl:"0" fidl_offset_v1:"0"`
+	Attributes NodeAttributes `fidl:"8" fidl_offset_v1:"8"`
+}
+
+var _mnodeGetAttrResponse = _bindings.CreateLazyMarshaler(nodeGetAttrResponse{})
+
+func (msg *nodeGetAttrResponse) Marshaler() _bindings.Marshaler {
+	return _mnodeGetAttrResponse
+}
+
+type nodeSetAttrRequest struct {
+	_          struct{}       `fidl:"s" fidl_size_v1:"64" fidl_alignment_v1:"8"`
+	Flags      uint32         `fidl:"0" fidl_offset_v1:"0"`
+	Attributes NodeAttributes `fidl:"8" fidl_offset_v1:"8"`
+}
+
+var _mnodeSetAttrRequest = _bindings.CreateLazyMarshaler(nodeSetAttrRequest{})
+
+func (msg *nodeSetAttrRequest) Marshaler() _bindings.Marshaler {
+	return _mnodeSetAttrRequest
+}
+
+type nodeSetAttrResponse struct {
+	_ struct{} `fidl:"s" fidl_size_v1:"8" fidl_alignment_v1:"8"`
+	S int32    `fidl:"0" fidl_offset_v1:"0"`
+}
+
+var _mnodeSetAttrResponse = _bindings.CreateLazyMarshaler(nodeSetAttrResponse{})
+
+func (msg *nodeSetAttrResponse) Marshaler() _bindings.Marshaler {
+	return _mnodeSetAttrResponse
+}
+
+type nodeNodeGetFlagsResponse struct {
+	_     struct{} `fidl:"s" fidl_size_v1:"8" fidl_alignment_v1:"8"`
+	S     int32    `fidl:"0" fidl_offset_v1:"0"`
+	Flags uint32   `fidl:"4" fidl_offset_v1:"4"`
+}
+
+var _mnodeNodeGetFlagsResponse = _bindings.CreateLazyMarshaler(nodeNodeGetFlagsResponse{})
+
+func (msg *nodeNodeGetFlagsResponse) Marshaler() _bindings.Marshaler {
+	return _mnodeNodeGetFlagsResponse
+}
+
+type nodeNodeSetFlagsRequest struct {
+	_     struct{} `fidl:"s" fidl_size_v1:"8" fidl_alignment_v1:"8"`
+	Flags uint32   `fidl:"0" fidl_offset_v1:"0"`
+}
+
+var _mnodeNodeSetFlagsRequest = _bindings.CreateLazyMarshaler(nodeNodeSetFlagsRequest{})
+
+func (msg *nodeNodeSetFlagsRequest) Marshaler() _bindings.Marshaler {
+	return _mnodeNodeSetFlagsRequest
+}
+
+type nodeNodeSetFlagsResponse struct {
+	_ struct{} `fidl:"s" fidl_size_v1:"8" fidl_alignment_v1:"8"`
+	S int32    `fidl:"0" fidl_offset_v1:"0"`
+}
+
+var _mnodeNodeSetFlagsResponse = _bindings.CreateLazyMarshaler(nodeNodeSetFlagsResponse{})
+
+func (msg *nodeNodeSetFlagsResponse) Marshaler() _bindings.Marshaler {
+	return _mnodeNodeSetFlagsResponse
+}
+
+type fileCloneRequest struct {
+	_      struct{}             `fidl:"s" fidl_size_v1:"8" fidl_alignment_v1:"8"`
+	Flags  uint32               `fidl:"0" fidl_offset_v1:"0"`
+	Object NodeInterfaceRequest `fidl:"4,0" fidl_offset_v1:"4"`
+}
+
+var _mfileCloneRequest = _bindings.CreateLazyMarshaler(fileCloneRequest{})
+
+func (msg *fileCloneRequest) Marshaler() _bindings.Marshaler {
+	return _mfileCloneRequest
+}
+
+type fileCloseResponse struct {
+	_ struct{} `fidl:"s" fidl_size_v1:"8" fidl_alignment_v1:"8"`
+	S int32    `fidl:"0" fidl_offset_v1:"0"`
+}
+
+var _mfileCloseResponse = _bindings.CreateLazyMarshaler(fileCloseResponse{})
+
+func (msg *fileCloseResponse) Marshaler() _bindings.Marshaler {
+	return _mfileCloseResponse
+}
+
+type fileDescribeResponse struct {
+	_    struct{} `fidl:"s" fidl_size_v1:"24" fidl_alignment_v1:"8"`
+	Info NodeInfo `fidl:"0" fidl_offset_v1:"0"`
+}
+
+var _mfileDescribeResponse = _bindings.CreateLazyMarshaler(fileDescribeResponse{})
+
+func (msg *fileDescribeResponse) Marshaler() _bindings.Marshaler {
+	return _mfileDescribeResponse
+}
+
+type fileOnOpenResponse struct {
+	_    struct{}  `fidl:"s" fidl_size_v1:"32" fidl_alignment_v1:"8"`
+	S    int32     `fidl:"0" fidl_offset_v1:"0"`
+	Info *NodeInfo `fidl:"8" fidl_offset_v1:"8"`
+}
+
+var _mfileOnOpenResponse = _bindings.CreateLazyMarshaler(fileOnOpenResponse{})
+
+func (msg *fileOnOpenResponse) Marshaler() _bindings.Marshaler {
+	return _mfileOnOpenResponse
+}
+
+type fileSyncResponse struct {
+	_ struct{} `fidl:"s" fidl_size_v1:"8" fidl_alignment_v1:"8"`
+	S int32    `fidl:"0" fidl_offset_v1:"0"`
+}
+
+var _mfileSyncResponse = _bindings.CreateLazyMarshaler(fileSyncResponse{})
+
+func (msg *fileSyncResponse) Marshaler() _bindings.Marshaler {
+	return _mfileSyncResponse
+}
+
+type fileGetAttrResponse struct {
+	_          struct{}       `fidl:"s" fidl_size_v1:"64" fidl_alignment_v1:"8"`
+	S          int32          `fidl:"0" fidl_offset_v1:"0"`
+	Attributes NodeAttributes `fidl:"8" fidl_offset_v1:"8"`
+}
+
+var _mfileGetAttrResponse = _bindings.CreateLazyMarshaler(fileGetAttrResponse{})
+
+func (msg *fileGetAttrResponse) Marshaler() _bindings.Marshaler {
+	return _mfileGetAttrResponse
+}
+
+type fileSetAttrRequest struct {
+	_          struct{}       `fidl:"s" fidl_size_v1:"64" fidl_alignment_v1:"8"`
+	Flags      uint32         `fidl:"0" fidl_offset_v1:"0"`
+	Attributes NodeAttributes `fidl:"8" fidl_offset_v1:"8"`
+}
+
+var _mfileSetAttrRequest = _bindings.CreateLazyMarshaler(fileSetAttrRequest{})
+
+func (msg *fileSetAttrRequest) Marshaler() _bindings.Marshaler {
+	return _mfileSetAttrRequest
+}
+
+type fileSetAttrResponse struct {
+	_ struct{} `fidl:"s" fidl_size_v1:"8" fidl_alignment_v1:"8"`
+	S int32    `fidl:"0" fidl_offset_v1:"0"`
+}
+
+var _mfileSetAttrResponse = _bindings.CreateLazyMarshaler(fileSetAttrResponse{})
+
+func (msg *fileSetAttrResponse) Marshaler() _bindings.Marshaler {
+	return _mfileSetAttrResponse
+}
+
+type fileNodeGetFlagsResponse struct {
+	_     struct{} `fidl:"s" fidl_size_v1:"8" fidl_alignment_v1:"8"`
+	S     int32    `fidl:"0" fidl_offset_v1:"0"`
+	Flags uint32   `fidl:"4" fidl_offset_v1:"4"`
+}
+
+var _mfileNodeGetFlagsResponse = _bindings.CreateLazyMarshaler(fileNodeGetFlagsResponse{})
+
+func (msg *fileNodeGetFlagsResponse) Marshaler() _bindings.Marshaler {
+	return _mfileNodeGetFlagsResponse
+}
+
+type fileNodeSetFlagsRequest struct {
+	_     struct{} `fidl:"s" fidl_size_v1:"8" fidl_alignment_v1:"8"`
+	Flags uint32   `fidl:"0" fidl_offset_v1:"0"`
+}
+
+var _mfileNodeSetFlagsRequest = _bindings.CreateLazyMarshaler(fileNodeSetFlagsRequest{})
+
+func (msg *fileNodeSetFlagsRequest) Marshaler() _bindings.Marshaler {
+	return _mfileNodeSetFlagsRequest
+}
+
+type fileNodeSetFlagsResponse struct {
+	_ struct{} `fidl:"s" fidl_size_v1:"8" fidl_alignment_v1:"8"`
+	S int32    `fidl:"0" fidl_offset_v1:"0"`
+}
+
+var _mfileNodeSetFlagsResponse = _bindings.CreateLazyMarshaler(fileNodeSetFlagsResponse{})
+
+func (msg *fileNodeSetFlagsResponse) Marshaler() _bindings.Marshaler {
+	return _mfileNodeSetFlagsResponse
+}
+
+type fileReadRequest struct {
+	_     struct{} `fidl:"s" fidl_size_v1:"8" fidl_alignment_v1:"8"`
+	Count uint64   `fidl:"0" fidl_offset_v1:"0"`
+}
+
+var _mfileReadRequest = _bindings.CreateLazyMarshaler(fileReadRequest{})
+
+func (msg *fileReadRequest) Marshaler() _bindings.Marshaler {
+	return _mfileReadRequest
+}
+
+type fileReadResponse struct {
+	_    struct{} `fidl:"s" fidl_size_v1:"24" fidl_alignment_v1:"8"`
+	S    int32    `fidl:"0" fidl_offset_v1:"0"`
+	Data []uint8  `fidl:"8,8192" fidl_offset_v1:"8"`
+}
+
+var _mfileReadResponse = _bindings.CreateLazyMarshaler(fileReadResponse{})
+
+func (msg *fileReadResponse) Marshaler() _bindings.Marshaler {
+	return _mfileReadResponse
+}
+
+type fileReadAtRequest struct {
+	_      struct{} `fidl:"s" fidl_size_v1:"16" fidl_alignment_v1:"8"`
+	Count  uint64   `fidl:"0" fidl_offset_v1:"0"`
+	Offset uint64   `fidl:"8" fidl_offset_v1:"8"`
+}
+
+var _mfileReadAtRequest = _bindings.CreateLazyMarshaler(fileReadAtRequest{})
+
+func (msg *fileReadAtRequest) Marshaler() _bindings.Marshaler {
+	return _mfileReadAtRequest
+}
+
+type fileReadAtResponse struct {
+	_    struct{} `fidl:"s" fidl_size_v1:"24" fidl_alignment_v1:"8"`
+	S    int32    `fidl:"0" fidl_offset_v1:"0"`
+	Data []uint8  `fidl:"8,8192" fidl_offset_v1:"8"`
+}
+
+var _mfileReadAtResponse = _bindings.CreateLazyMarshaler(fileReadAtResponse{})
+
+func (msg *fileReadAtResponse) Marshaler() _bindings.Marshaler {
+	return _mfileReadAtResponse
+}
+
+type fileWriteRequest struct {
+	_    struct{} `fidl:"s" fidl_size_v1:"16" fidl_alignment_v1:"8"`
+	Data []uint8  `fidl:"0,8192" fidl_offset_v1:"0"`
+}
+
+var _mfileWriteRequest = _bindings.CreateLazyMarshaler(fileWriteRequest{})
+
+func (msg *fileWriteRequest) Marshaler() _bindings.Marshaler {
+	return _mfileWriteRequest
+}
+
+type fileWriteResponse struct {
+	_      struct{} `fidl:"s" fidl_size_v1:"16" fidl_alignment_v1:"8"`
+	S      int32    `fidl:"0" fidl_offset_v1:"0"`
+	Actual uint64   `fidl:"8" fidl_offset_v1:"8"`
+}
+
+var _mfileWriteResponse = _bindings.CreateLazyMarshaler(fileWriteResponse{})
+
+func (msg *fileWriteResponse) Marshaler() _bindings.Marshaler {
+	return _mfileWriteResponse
+}
+
+type fileWriteAtRequest struct {
+	_      struct{} `fidl:"s" fidl_size_v1:"24" fidl_alignment_v1:"8"`
+	Data   []uint8  `fidl:"0,8192" fidl_offset_v1:"0"`
+	Offset uint64   `fidl:"16" fidl_offset_v1:"16"`
+}
+
+var _mfileWriteAtRequest = _bindings.CreateLazyMarshaler(fileWriteAtRequest{})
+
+func (msg *fileWriteAtRequest) Marshaler() _bindings.Marshaler {
+	return _mfileWriteAtRequest
+}
+
+type fileWriteAtResponse struct {
+	_      struct{} `fidl:"s" fidl_size_v1:"16" fidl_alignment_v1:"8"`
+	S      int32    `fidl:"0" fidl_offset_v1:"0"`
+	Actual uint64   `fidl:"8" fidl_offset_v1:"8"`
+}
+
+var _mfileWriteAtResponse = _bindings.CreateLazyMarshaler(fileWriteAtResponse{})
+
+func (msg *fileWriteAtResponse) Marshaler() _bindings.Marshaler {
+	return _mfileWriteAtResponse
+}
+
+type fileSeekRequest struct {
+	_      struct{}   `fidl:"s" fidl_size_v1:"16" fidl_alignment_v1:"8"`
+	Offset int64      `fidl:"0" fidl_offset_v1:"0"`
+	Start  SeekOrigin `fidl:"8" fidl_offset_v1:"8"`
+}
+
+var _mfileSeekRequest = _bindings.CreateLazyMarshaler(fileSeekRequest{})
+
+func (msg *fileSeekRequest) Marshaler() _bindings.Marshaler {
+	return _mfileSeekRequest
+}
+
+type fileSeekResponse struct {
+	_      struct{} `fidl:"s" fidl_size_v1:"16" fidl_alignment_v1:"8"`
+	S      int32    `fidl:"0" fidl_offset_v1:"0"`
+	Offset uint64   `fidl:"8" fidl_offset_v1:"8"`
+}
+
+var _mfileSeekResponse = _bindings.CreateLazyMarshaler(fileSeekResponse{})
+
+func (msg *fileSeekResponse) Marshaler() _bindings.Marshaler {
+	return _mfileSeekResponse
+}
+
+type fileTruncateRequest struct {
+	_      struct{} `fidl:"s" fidl_size_v1:"8" fidl_alignment_v1:"8"`
+	Length uint64   `fidl:"0" fidl_offset_v1:"0"`
+}
+
+var _mfileTruncateRequest = _bindings.CreateLazyMarshaler(fileTruncateRequest{})
+
+func (msg *fileTruncateRequest) Marshaler() _bindings.Marshaler {
+	return _mfileTruncateRequest
+}
+
+type fileTruncateResponse struct {
+	_ struct{} `fidl:"s" fidl_size_v1:"8" fidl_alignment_v1:"8"`
+	S int32    `fidl:"0" fidl_offset_v1:"0"`
+}
+
+var _mfileTruncateResponse = _bindings.CreateLazyMarshaler(fileTruncateResponse{})
+
+func (msg *fileTruncateResponse) Marshaler() _bindings.Marshaler {
+	return _mfileTruncateResponse
+}
+
+type fileGetFlagsResponse struct {
+	_     struct{} `fidl:"s" fidl_size_v1:"8" fidl_alignment_v1:"8"`
+	S     int32    `fidl:"0" fidl_offset_v1:"0"`
+	Flags uint32   `fidl:"4" fidl_offset_v1:"4"`
+}
+
+var _mfileGetFlagsResponse = _bindings.CreateLazyMarshaler(fileGetFlagsResponse{})
+
+func (msg *fileGetFlagsResponse) Marshaler() _bindings.Marshaler {
+	return _mfileGetFlagsResponse
+}
+
+type fileSetFlagsRequest struct {
+	_     struct{} `fidl:"s" fidl_size_v1:"8" fidl_alignment_v1:"8"`
+	Flags uint32   `fidl:"0" fidl_offset_v1:"0"`
+}
+
+var _mfileSetFlagsRequest = _bindings.CreateLazyMarshaler(fileSetFlagsRequest{})
+
+func (msg *fileSetFlagsRequest) Marshaler() _bindings.Marshaler {
+	return _mfileSetFlagsRequest
+}
+
+type fileSetFlagsResponse struct {
+	_ struct{} `fidl:"s" fidl_size_v1:"8" fidl_alignment_v1:"8"`
+	S int32    `fidl:"0" fidl_offset_v1:"0"`
+}
+
+var _mfileSetFlagsResponse = _bindings.CreateLazyMarshaler(fileSetFlagsResponse{})
+
+func (msg *fileSetFlagsResponse) Marshaler() _bindings.Marshaler {
+	return _mfileSetFlagsResponse
+}
+
+type fileGetBufferRequest struct {
+	_     struct{} `fidl:"s" fidl_size_v1:"8" fidl_alignment_v1:"8"`
+	Flags uint32   `fidl:"0" fidl_offset_v1:"0"`
+}
+
+var _mfileGetBufferRequest = _bindings.CreateLazyMarshaler(fileGetBufferRequest{})
+
+func (msg *fileGetBufferRequest) Marshaler() _bindings.Marshaler {
+	return _mfileGetBufferRequest
+}
+
+type fileGetBufferResponse struct {
+	_      struct{}           `fidl:"s" fidl_size_v1:"16" fidl_alignment_v1:"8"`
+	S      int32              `fidl:"0" fidl_offset_v1:"0"`
+	Buffer *fuchsiamem.Buffer `fidl:"8" fidl_offset_v1:"8"`
+}
+
+var _mfileGetBufferResponse = _bindings.CreateLazyMarshaler(fileGetBufferResponse{})
+
+func (msg *fileGetBufferResponse) Marshaler() _bindings.Marshaler {
+	return _mfileGetBufferResponse
+}
+
+type directoryWatcherOnEventRequest struct {
+	_      struct{} `fidl:"s" fidl_size_v1:"16" fidl_alignment_v1:"8"`
+	Events []uint8  `fidl:"0,8192" fidl_offset_v1:"0"`
+}
+
+var _mdirectoryWatcherOnEventRequest = _bindings.CreateLazyMarshaler(directoryWatcherOnEventRequest{})
+
+func (msg *directoryWatcherOnEventRequest) Marshaler() _bindings.Marshaler {
+	return _mdirectoryWatcherOnEventRequest
+}
+
+type directoryCloneRequest struct {
+	_      struct{}             `fidl:"s" fidl_size_v1:"8" fidl_alignment_v1:"8"`
+	Flags  uint32               `fidl:"0" fidl_offset_v1:"0"`
+	Object NodeInterfaceRequest `fidl:"4,0" fidl_offset_v1:"4"`
+}
+
+var _mdirectoryCloneRequest = _bindings.CreateLazyMarshaler(directoryCloneRequest{})
+
+func (msg *directoryCloneRequest) Marshaler() _bindings.Marshaler {
+	return _mdirectoryCloneRequest
+}
+
+type directoryCloseResponse struct {
+	_ struct{} `fidl:"s" fidl_size_v1:"8" fidl_alignment_v1:"8"`
+	S int32    `fidl:"0" fidl_offset_v1:"0"`
+}
+
+var _mdirectoryCloseResponse = _bindings.CreateLazyMarshaler(directoryCloseResponse{})
+
+func (msg *directoryCloseResponse) Marshaler() _bindings.Marshaler {
+	return _mdirectoryCloseResponse
+}
+
+type directoryDescribeResponse struct {
+	_    struct{} `fidl:"s" fidl_size_v1:"24" fidl_alignment_v1:"8"`
+	Info NodeInfo `fidl:"0" fidl_offset_v1:"0"`
+}
+
+var _mdirectoryDescribeResponse = _bindings.CreateLazyMarshaler(directoryDescribeResponse{})
+
+func (msg *directoryDescribeResponse) Marshaler() _bindings.Marshaler {
+	return _mdirectoryDescribeResponse
+}
+
+type directoryOnOpenResponse struct {
+	_    struct{}  `fidl:"s" fidl_size_v1:"32" fidl_alignment_v1:"8"`
+	S    int32     `fidl:"0" fidl_offset_v1:"0"`
+	Info *NodeInfo `fidl:"8" fidl_offset_v1:"8"`
+}
+
+var _mdirectoryOnOpenResponse = _bindings.CreateLazyMarshaler(directoryOnOpenResponse{})
+
+func (msg *directoryOnOpenResponse) Marshaler() _bindings.Marshaler {
+	return _mdirectoryOnOpenResponse
+}
+
+type directorySyncResponse struct {
+	_ struct{} `fidl:"s" fidl_size_v1:"8" fidl_alignment_v1:"8"`
+	S int32    `fidl:"0" fidl_offset_v1:"0"`
+}
+
+var _mdirectorySyncResponse = _bindings.CreateLazyMarshaler(directorySyncResponse{})
+
+func (msg *directorySyncResponse) Marshaler() _bindings.Marshaler {
+	return _mdirectorySyncResponse
+}
+
+type directoryGetAttrResponse struct {
+	_          struct{}       `fidl:"s" fidl_size_v1:"64" fidl_alignment_v1:"8"`
+	S          int32          `fidl:"0" fidl_offset_v1:"0"`
+	Attributes NodeAttributes `fidl:"8" fidl_offset_v1:"8"`
+}
+
+var _mdirectoryGetAttrResponse = _bindings.CreateLazyMarshaler(directoryGetAttrResponse{})
+
+func (msg *directoryGetAttrResponse) Marshaler() _bindings.Marshaler {
+	return _mdirectoryGetAttrResponse
+}
+
+type directorySetAttrRequest struct {
+	_          struct{}       `fidl:"s" fidl_size_v1:"64" fidl_alignment_v1:"8"`
+	Flags      uint32         `fidl:"0" fidl_offset_v1:"0"`
+	Attributes NodeAttributes `fidl:"8" fidl_offset_v1:"8"`
+}
+
+var _mdirectorySetAttrRequest = _bindings.CreateLazyMarshaler(directorySetAttrRequest{})
+
+func (msg *directorySetAttrRequest) Marshaler() _bindings.Marshaler {
+	return _mdirectorySetAttrRequest
+}
+
+type directorySetAttrResponse struct {
+	_ struct{} `fidl:"s" fidl_size_v1:"8" fidl_alignment_v1:"8"`
+	S int32    `fidl:"0" fidl_offset_v1:"0"`
+}
+
+var _mdirectorySetAttrResponse = _bindings.CreateLazyMarshaler(directorySetAttrResponse{})
+
+func (msg *directorySetAttrResponse) Marshaler() _bindings.Marshaler {
+	return _mdirectorySetAttrResponse
+}
+
+type directoryNodeGetFlagsResponse struct {
+	_     struct{} `fidl:"s" fidl_size_v1:"8" fidl_alignment_v1:"8"`
+	S     int32    `fidl:"0" fidl_offset_v1:"0"`
+	Flags uint32   `fidl:"4" fidl_offset_v1:"4"`
+}
+
+var _mdirectoryNodeGetFlagsResponse = _bindings.CreateLazyMarshaler(directoryNodeGetFlagsResponse{})
+
+func (msg *directoryNodeGetFlagsResponse) Marshaler() _bindings.Marshaler {
+	return _mdirectoryNodeGetFlagsResponse
+}
+
+type directoryNodeSetFlagsRequest struct {
+	_     struct{} `fidl:"s" fidl_size_v1:"8" fidl_alignment_v1:"8"`
+	Flags uint32   `fidl:"0" fidl_offset_v1:"0"`
+}
+
+var _mdirectoryNodeSetFlagsRequest = _bindings.CreateLazyMarshaler(directoryNodeSetFlagsRequest{})
+
+func (msg *directoryNodeSetFlagsRequest) Marshaler() _bindings.Marshaler {
+	return _mdirectoryNodeSetFlagsRequest
+}
+
+type directoryNodeSetFlagsResponse struct {
+	_ struct{} `fidl:"s" fidl_size_v1:"8" fidl_alignment_v1:"8"`
+	S int32    `fidl:"0" fidl_offset_v1:"0"`
+}
+
+var _mdirectoryNodeSetFlagsResponse = _bindings.CreateLazyMarshaler(directoryNodeSetFlagsResponse{})
+
+func (msg *directoryNodeSetFlagsResponse) Marshaler() _bindings.Marshaler {
+	return _mdirectoryNodeSetFlagsResponse
+}
+
+type directoryOpenRequest struct {
+	_      struct{}             `fidl:"s" fidl_size_v1:"32" fidl_alignment_v1:"8"`
+	Flags  uint32               `fidl:"0" fidl_offset_v1:"0"`
+	Mode   uint32               `fidl:"4" fidl_offset_v1:"4"`
+	Path   string               `fidl:"8,4096" fidl_offset_v1:"8"`
+	Object NodeInterfaceRequest `fidl:"24,0" fidl_offset_v1:"24"`
+}
+
+var _mdirectoryOpenRequest = _bindings.CreateLazyMarshaler(directoryOpenRequest{})
+
+func (msg *directoryOpenRequest) Marshaler() _bindings.Marshaler {
+	return _mdirectoryOpenRequest
+}
+
+type directoryUnlinkRequest struct {
+	_    struct{} `fidl:"s" fidl_size_v1:"16" fidl_alignment_v1:"8"`
+	Path string   `fidl:"0,4096" fidl_offset_v1:"0"`
+}
+
+var _mdirectoryUnlinkRequest = _bindings.CreateLazyMarshaler(directoryUnlinkRequest{})
+
+func (msg *directoryUnlinkRequest) Marshaler() _bindings.Marshaler {
+	return _mdirectoryUnlinkRequest
+}
+
+type directoryUnlinkResponse struct {
+	_ struct{} `fidl:"s" fidl_size_v1:"8" fidl_alignment_v1:"8"`
+	S int32    `fidl:"0" fidl_offset_v1:"0"`
+}
+
+var _mdirectoryUnlinkResponse = _bindings.CreateLazyMarshaler(directoryUnlinkResponse{})
+
+func (msg *directoryUnlinkResponse) Marshaler() _bindings.Marshaler {
+	return _mdirectoryUnlinkResponse
+}
+
+type directoryReadDirentsRequest struct {
+	_        struct{} `fidl:"s" fidl_size_v1:"8" fidl_alignment_v1:"8"`
+	MaxBytes uint64   `fidl:"0" fidl_offset_v1:"0"`
+}
+
+var _mdirectoryReadDirentsRequest = _bindings.CreateLazyMarshaler(directoryReadDirentsRequest{})
+
+func (msg *directoryReadDirentsRequest) Marshaler() _bindings.Marshaler {
+	return _mdirectoryReadDirentsRequest
+}
+
+type directoryReadDirentsResponse struct {
+	_       struct{} `fidl:"s" fidl_size_v1:"24" fidl_alignment_v1:"8"`
+	S       int32    `fidl:"0" fidl_offset_v1:"0"`
+	Dirents []uint8  `fidl:"8,8192" fidl_offset_v1:"8"`
+}
+
+var _mdirectoryReadDirentsResponse = _bindings.CreateLazyMarshaler(directoryReadDirentsResponse{})
+
+func (msg *directoryReadDirentsResponse) Marshaler() _bindings.Marshaler {
+	return _mdirectoryReadDirentsResponse
+}
+
+type directoryRewindResponse struct {
+	_ struct{} `fidl:"s" fidl_size_v1:"8" fidl_alignment_v1:"8"`
+	S int32    `fidl:"0" fidl_offset_v1:"0"`
+}
+
+var _mdirectoryRewindResponse = _bindings.CreateLazyMarshaler(directoryRewindResponse{})
+
+func (msg *directoryRewindResponse) Marshaler() _bindings.Marshaler {
+	return _mdirectoryRewindResponse
+}
+
+type directoryGetTokenResponse struct {
+	_     struct{}   `fidl:"s" fidl_size_v1:"8" fidl_alignment_v1:"8"`
+	S     int32      `fidl:"0" fidl_offset_v1:"0"`
+	Token _zx.Handle `fidl:"4,1" fidl_offset_v1:"4"`
+}
+
+var _mdirectoryGetTokenResponse = _bindings.CreateLazyMarshaler(directoryGetTokenResponse{})
+
+func (msg *directoryGetTokenResponse) Marshaler() _bindings.Marshaler {
+	return _mdirectoryGetTokenResponse
+}
+
+type directoryRenameRequest struct {
+	_              struct{}   `fidl:"s" fidl_size_v1:"40" fidl_alignment_v1:"8"`
+	Src            string     `fidl:"0,4096" fidl_offset_v1:"0"`
+	DstParentToken _zx.Handle `fidl:"16,0" fidl_offset_v1:"16"`
+	Dst            string     `fidl:"24,4096" fidl_offset_v1:"24"`
+}
+
+var _mdirectoryRenameRequest = _bindings.CreateLazyMarshaler(directoryRenameRequest{})
+
+func (msg *directoryRenameRequest) Marshaler() _bindings.Marshaler {
+	return _mdirectoryRenameRequest
+}
+
+type directoryRenameResponse struct {
+	_ struct{} `fidl:"s" fidl_size_v1:"8" fidl_alignment_v1:"8"`
+	S int32    `fidl:"0" fidl_offset_v1:"0"`
+}
+
+var _mdirectoryRenameResponse = _bindings.CreateLazyMarshaler(directoryRenameResponse{})
+
+func (msg *directoryRenameResponse) Marshaler() _bindings.Marshaler {
+	return _mdirectoryRenameResponse
+}
+
+type directoryLinkRequest struct {
+	_              struct{}   `fidl:"s" fidl_size_v1:"40" fidl_alignment_v1:"8"`
+	Src            string     `fidl:"0,4096" fidl_offset_v1:"0"`
+	DstParentToken _zx.Handle `fidl:"16,0" fidl_offset_v1:"16"`
+	Dst            string     `fidl:"24,4096" fidl_offset_v1:"24"`
+}
+
+var _mdirectoryLinkRequest = _bindings.CreateLazyMarshaler(directoryLinkRequest{})
+
+func (msg *directoryLinkRequest) Marshaler() _bindings.Marshaler {
+	return _mdirectoryLinkRequest
+}
+
+type directoryLinkResponse struct {
+	_ struct{} `fidl:"s" fidl_size_v1:"8" fidl_alignment_v1:"8"`
+	S int32    `fidl:"0" fidl_offset_v1:"0"`
+}
+
+var _mdirectoryLinkResponse = _bindings.CreateLazyMarshaler(directoryLinkResponse{})
+
+func (msg *directoryLinkResponse) Marshaler() _bindings.Marshaler {
+	return _mdirectoryLinkResponse
+}
+
+type directoryWatchRequest struct {
+	_       struct{}    `fidl:"s" fidl_size_v1:"16" fidl_alignment_v1:"8"`
+	Mask    uint32      `fidl:"0" fidl_offset_v1:"0"`
+	Options uint32      `fidl:"4" fidl_offset_v1:"4"`
+	Watcher _zx.Channel `fidl:"8,0" fidl_offset_v1:"8"`
+}
+
+var _mdirectoryWatchRequest = _bindings.CreateLazyMarshaler(directoryWatchRequest{})
+
+func (msg *directoryWatchRequest) Marshaler() _bindings.Marshaler {
+	return _mdirectoryWatchRequest
+}
+
+type directoryWatchResponse struct {
+	_ struct{} `fidl:"s" fidl_size_v1:"8" fidl_alignment_v1:"8"`
+	S int32    `fidl:"0" fidl_offset_v1:"0"`
+}
+
+var _mdirectoryWatchResponse = _bindings.CreateLazyMarshaler(directoryWatchResponse{})
+
+func (msg *directoryWatchResponse) Marshaler() _bindings.Marshaler {
+	return _mdirectoryWatchResponse
+}
+
+type directoryAdminCloneRequest struct {
+	_      struct{}             `fidl:"s" fidl_size_v1:"8" fidl_alignment_v1:"8"`
+	Flags  uint32               `fidl:"0" fidl_offset_v1:"0"`
+	Object NodeInterfaceRequest `fidl:"4,0" fidl_offset_v1:"4"`
+}
+
+var _mdirectoryAdminCloneRequest = _bindings.CreateLazyMarshaler(directoryAdminCloneRequest{})
+
+func (msg *directoryAdminCloneRequest) Marshaler() _bindings.Marshaler {
+	return _mdirectoryAdminCloneRequest
+}
+
+type directoryAdminCloseResponse struct {
+	_ struct{} `fidl:"s" fidl_size_v1:"8" fidl_alignment_v1:"8"`
+	S int32    `fidl:"0" fidl_offset_v1:"0"`
+}
+
+var _mdirectoryAdminCloseResponse = _bindings.CreateLazyMarshaler(directoryAdminCloseResponse{})
+
+func (msg *directoryAdminCloseResponse) Marshaler() _bindings.Marshaler {
+	return _mdirectoryAdminCloseResponse
+}
+
+type directoryAdminDescribeResponse struct {
+	_    struct{} `fidl:"s" fidl_size_v1:"24" fidl_alignment_v1:"8"`
+	Info NodeInfo `fidl:"0" fidl_offset_v1:"0"`
+}
+
+var _mdirectoryAdminDescribeResponse = _bindings.CreateLazyMarshaler(directoryAdminDescribeResponse{})
+
+func (msg *directoryAdminDescribeResponse) Marshaler() _bindings.Marshaler {
+	return _mdirectoryAdminDescribeResponse
+}
+
+type directoryAdminOnOpenResponse struct {
+	_    struct{}  `fidl:"s" fidl_size_v1:"32" fidl_alignment_v1:"8"`
+	S    int32     `fidl:"0" fidl_offset_v1:"0"`
+	Info *NodeInfo `fidl:"8" fidl_offset_v1:"8"`
+}
+
+var _mdirectoryAdminOnOpenResponse = _bindings.CreateLazyMarshaler(directoryAdminOnOpenResponse{})
+
+func (msg *directoryAdminOnOpenResponse) Marshaler() _bindings.Marshaler {
+	return _mdirectoryAdminOnOpenResponse
+}
+
+type directoryAdminSyncResponse struct {
+	_ struct{} `fidl:"s" fidl_size_v1:"8" fidl_alignment_v1:"8"`
+	S int32    `fidl:"0" fidl_offset_v1:"0"`
+}
+
+var _mdirectoryAdminSyncResponse = _bindings.CreateLazyMarshaler(directoryAdminSyncResponse{})
+
+func (msg *directoryAdminSyncResponse) Marshaler() _bindings.Marshaler {
+	return _mdirectoryAdminSyncResponse
+}
+
+type directoryAdminGetAttrResponse struct {
+	_          struct{}       `fidl:"s" fidl_size_v1:"64" fidl_alignment_v1:"8"`
+	S          int32          `fidl:"0" fidl_offset_v1:"0"`
+	Attributes NodeAttributes `fidl:"8" fidl_offset_v1:"8"`
+}
+
+var _mdirectoryAdminGetAttrResponse = _bindings.CreateLazyMarshaler(directoryAdminGetAttrResponse{})
+
+func (msg *directoryAdminGetAttrResponse) Marshaler() _bindings.Marshaler {
+	return _mdirectoryAdminGetAttrResponse
+}
+
+type directoryAdminSetAttrRequest struct {
+	_          struct{}       `fidl:"s" fidl_size_v1:"64" fidl_alignment_v1:"8"`
+	Flags      uint32         `fidl:"0" fidl_offset_v1:"0"`
+	Attributes NodeAttributes `fidl:"8" fidl_offset_v1:"8"`
+}
+
+var _mdirectoryAdminSetAttrRequest = _bindings.CreateLazyMarshaler(directoryAdminSetAttrRequest{})
+
+func (msg *directoryAdminSetAttrRequest) Marshaler() _bindings.Marshaler {
+	return _mdirectoryAdminSetAttrRequest
+}
+
+type directoryAdminSetAttrResponse struct {
+	_ struct{} `fidl:"s" fidl_size_v1:"8" fidl_alignment_v1:"8"`
+	S int32    `fidl:"0" fidl_offset_v1:"0"`
+}
+
+var _mdirectoryAdminSetAttrResponse = _bindings.CreateLazyMarshaler(directoryAdminSetAttrResponse{})
+
+func (msg *directoryAdminSetAttrResponse) Marshaler() _bindings.Marshaler {
+	return _mdirectoryAdminSetAttrResponse
+}
+
+type directoryAdminNodeGetFlagsResponse struct {
+	_     struct{} `fidl:"s" fidl_size_v1:"8" fidl_alignment_v1:"8"`
+	S     int32    `fidl:"0" fidl_offset_v1:"0"`
+	Flags uint32   `fidl:"4" fidl_offset_v1:"4"`
+}
+
+var _mdirectoryAdminNodeGetFlagsResponse = _bindings.CreateLazyMarshaler(directoryAdminNodeGetFlagsResponse{})
+
+func (msg *directoryAdminNodeGetFlagsResponse) Marshaler() _bindings.Marshaler {
+	return _mdirectoryAdminNodeGetFlagsResponse
+}
+
+type directoryAdminNodeSetFlagsRequest struct {
+	_     struct{} `fidl:"s" fidl_size_v1:"8" fidl_alignment_v1:"8"`
+	Flags uint32   `fidl:"0" fidl_offset_v1:"0"`
+}
+
+var _mdirectoryAdminNodeSetFlagsRequest = _bindings.CreateLazyMarshaler(directoryAdminNodeSetFlagsRequest{})
+
+func (msg *directoryAdminNodeSetFlagsRequest) Marshaler() _bindings.Marshaler {
+	return _mdirectoryAdminNodeSetFlagsRequest
+}
+
+type directoryAdminNodeSetFlagsResponse struct {
+	_ struct{} `fidl:"s" fidl_size_v1:"8" fidl_alignment_v1:"8"`
+	S int32    `fidl:"0" fidl_offset_v1:"0"`
+}
+
+var _mdirectoryAdminNodeSetFlagsResponse = _bindings.CreateLazyMarshaler(directoryAdminNodeSetFlagsResponse{})
+
+func (msg *directoryAdminNodeSetFlagsResponse) Marshaler() _bindings.Marshaler {
+	return _mdirectoryAdminNodeSetFlagsResponse
+}
+
+type directoryAdminOpenRequest struct {
+	_      struct{}             `fidl:"s" fidl_size_v1:"32" fidl_alignment_v1:"8"`
+	Flags  uint32               `fidl:"0" fidl_offset_v1:"0"`
+	Mode   uint32               `fidl:"4" fidl_offset_v1:"4"`
+	Path   string               `fidl:"8,4096" fidl_offset_v1:"8"`
+	Object NodeInterfaceRequest `fidl:"24,0" fidl_offset_v1:"24"`
+}
+
+var _mdirectoryAdminOpenRequest = _bindings.CreateLazyMarshaler(directoryAdminOpenRequest{})
+
+func (msg *directoryAdminOpenRequest) Marshaler() _bindings.Marshaler {
+	return _mdirectoryAdminOpenRequest
+}
+
+type directoryAdminUnlinkRequest struct {
+	_    struct{} `fidl:"s" fidl_size_v1:"16" fidl_alignment_v1:"8"`
+	Path string   `fidl:"0,4096" fidl_offset_v1:"0"`
+}
+
+var _mdirectoryAdminUnlinkRequest = _bindings.CreateLazyMarshaler(directoryAdminUnlinkRequest{})
+
+func (msg *directoryAdminUnlinkRequest) Marshaler() _bindings.Marshaler {
+	return _mdirectoryAdminUnlinkRequest
+}
+
+type directoryAdminUnlinkResponse struct {
+	_ struct{} `fidl:"s" fidl_size_v1:"8" fidl_alignment_v1:"8"`
+	S int32    `fidl:"0" fidl_offset_v1:"0"`
+}
+
+var _mdirectoryAdminUnlinkResponse = _bindings.CreateLazyMarshaler(directoryAdminUnlinkResponse{})
+
+func (msg *directoryAdminUnlinkResponse) Marshaler() _bindings.Marshaler {
+	return _mdirectoryAdminUnlinkResponse
+}
+
+type directoryAdminReadDirentsRequest struct {
+	_        struct{} `fidl:"s" fidl_size_v1:"8" fidl_alignment_v1:"8"`
+	MaxBytes uint64   `fidl:"0" fidl_offset_v1:"0"`
+}
+
+var _mdirectoryAdminReadDirentsRequest = _bindings.CreateLazyMarshaler(directoryAdminReadDirentsRequest{})
+
+func (msg *directoryAdminReadDirentsRequest) Marshaler() _bindings.Marshaler {
+	return _mdirectoryAdminReadDirentsRequest
+}
+
+type directoryAdminReadDirentsResponse struct {
+	_       struct{} `fidl:"s" fidl_size_v1:"24" fidl_alignment_v1:"8"`
+	S       int32    `fidl:"0" fidl_offset_v1:"0"`
+	Dirents []uint8  `fidl:"8,8192" fidl_offset_v1:"8"`
+}
+
+var _mdirectoryAdminReadDirentsResponse = _bindings.CreateLazyMarshaler(directoryAdminReadDirentsResponse{})
+
+func (msg *directoryAdminReadDirentsResponse) Marshaler() _bindings.Marshaler {
+	return _mdirectoryAdminReadDirentsResponse
+}
+
+type directoryAdminRewindResponse struct {
+	_ struct{} `fidl:"s" fidl_size_v1:"8" fidl_alignment_v1:"8"`
+	S int32    `fidl:"0" fidl_offset_v1:"0"`
+}
+
+var _mdirectoryAdminRewindResponse = _bindings.CreateLazyMarshaler(directoryAdminRewindResponse{})
+
+func (msg *directoryAdminRewindResponse) Marshaler() _bindings.Marshaler {
+	return _mdirectoryAdminRewindResponse
+}
+
+type directoryAdminGetTokenResponse struct {
+	_     struct{}   `fidl:"s" fidl_size_v1:"8" fidl_alignment_v1:"8"`
+	S     int32      `fidl:"0" fidl_offset_v1:"0"`
+	Token _zx.Handle `fidl:"4,1" fidl_offset_v1:"4"`
+}
+
+var _mdirectoryAdminGetTokenResponse = _bindings.CreateLazyMarshaler(directoryAdminGetTokenResponse{})
+
+func (msg *directoryAdminGetTokenResponse) Marshaler() _bindings.Marshaler {
+	return _mdirectoryAdminGetTokenResponse
+}
+
+type directoryAdminRenameRequest struct {
+	_              struct{}   `fidl:"s" fidl_size_v1:"40" fidl_alignment_v1:"8"`
+	Src            string     `fidl:"0,4096" fidl_offset_v1:"0"`
+	DstParentToken _zx.Handle `fidl:"16,0" fidl_offset_v1:"16"`
+	Dst            string     `fidl:"24,4096" fidl_offset_v1:"24"`
+}
+
+var _mdirectoryAdminRenameRequest = _bindings.CreateLazyMarshaler(directoryAdminRenameRequest{})
+
+func (msg *directoryAdminRenameRequest) Marshaler() _bindings.Marshaler {
+	return _mdirectoryAdminRenameRequest
+}
+
+type directoryAdminRenameResponse struct {
+	_ struct{} `fidl:"s" fidl_size_v1:"8" fidl_alignment_v1:"8"`
+	S int32    `fidl:"0" fidl_offset_v1:"0"`
+}
+
+var _mdirectoryAdminRenameResponse = _bindings.CreateLazyMarshaler(directoryAdminRenameResponse{})
+
+func (msg *directoryAdminRenameResponse) Marshaler() _bindings.Marshaler {
+	return _mdirectoryAdminRenameResponse
+}
+
+type directoryAdminLinkRequest struct {
+	_              struct{}   `fidl:"s" fidl_size_v1:"40" fidl_alignment_v1:"8"`
+	Src            string     `fidl:"0,4096" fidl_offset_v1:"0"`
+	DstParentToken _zx.Handle `fidl:"16,0" fidl_offset_v1:"16"`
+	Dst            string     `fidl:"24,4096" fidl_offset_v1:"24"`
+}
+
+var _mdirectoryAdminLinkRequest = _bindings.CreateLazyMarshaler(directoryAdminLinkRequest{})
+
+func (msg *directoryAdminLinkRequest) Marshaler() _bindings.Marshaler {
+	return _mdirectoryAdminLinkRequest
+}
+
+type directoryAdminLinkResponse struct {
+	_ struct{} `fidl:"s" fidl_size_v1:"8" fidl_alignment_v1:"8"`
+	S int32    `fidl:"0" fidl_offset_v1:"0"`
+}
+
+var _mdirectoryAdminLinkResponse = _bindings.CreateLazyMarshaler(directoryAdminLinkResponse{})
+
+func (msg *directoryAdminLinkResponse) Marshaler() _bindings.Marshaler {
+	return _mdirectoryAdminLinkResponse
+}
+
+type directoryAdminWatchRequest struct {
+	_       struct{}    `fidl:"s" fidl_size_v1:"16" fidl_alignment_v1:"8"`
+	Mask    uint32      `fidl:"0" fidl_offset_v1:"0"`
+	Options uint32      `fidl:"4" fidl_offset_v1:"4"`
+	Watcher _zx.Channel `fidl:"8,0" fidl_offset_v1:"8"`
+}
+
+var _mdirectoryAdminWatchRequest = _bindings.CreateLazyMarshaler(directoryAdminWatchRequest{})
+
+func (msg *directoryAdminWatchRequest) Marshaler() _bindings.Marshaler {
+	return _mdirectoryAdminWatchRequest
+}
+
+type directoryAdminWatchResponse struct {
+	_ struct{} `fidl:"s" fidl_size_v1:"8" fidl_alignment_v1:"8"`
+	S int32    `fidl:"0" fidl_offset_v1:"0"`
+}
+
+var _mdirectoryAdminWatchResponse = _bindings.CreateLazyMarshaler(directoryAdminWatchResponse{})
+
+func (msg *directoryAdminWatchResponse) Marshaler() _bindings.Marshaler {
+	return _mdirectoryAdminWatchResponse
+}
+
+type directoryAdminMountRequest struct {
+	_      struct{}           `fidl:"s" fidl_size_v1:"8" fidl_alignment_v1:"8"`
+	Remote DirectoryInterface `fidl:"0" fidl_offset_v1:"0"`
+}
+
+var _mdirectoryAdminMountRequest = _bindings.CreateLazyMarshaler(directoryAdminMountRequest{})
+
+func (msg *directoryAdminMountRequest) Marshaler() _bindings.Marshaler {
+	return _mdirectoryAdminMountRequest
+}
+
+type directoryAdminMountResponse struct {
+	_ struct{} `fidl:"s" fidl_size_v1:"8" fidl_alignment_v1:"8"`
+	S int32    `fidl:"0" fidl_offset_v1:"0"`
+}
+
+var _mdirectoryAdminMountResponse = _bindings.CreateLazyMarshaler(directoryAdminMountResponse{})
+
+func (msg *directoryAdminMountResponse) Marshaler() _bindings.Marshaler {
+	return _mdirectoryAdminMountResponse
+}
+
+type directoryAdminMountAndCreateRequest struct {
+	_      struct{}           `fidl:"s" fidl_size_v1:"32" fidl_alignment_v1:"8"`
+	Remote DirectoryInterface `fidl:"0" fidl_offset_v1:"0"`
+	Name   string             `fidl:"8,255" fidl_offset_v1:"8"`
+	Flags  uint32             `fidl:"24" fidl_offset_v1:"24"`
+}
+
+var _mdirectoryAdminMountAndCreateRequest = _bindings.CreateLazyMarshaler(directoryAdminMountAndCreateRequest{})
+
+func (msg *directoryAdminMountAndCreateRequest) Marshaler() _bindings.Marshaler {
+	return _mdirectoryAdminMountAndCreateRequest
+}
+
+type directoryAdminMountAndCreateResponse struct {
+	_ struct{} `fidl:"s" fidl_size_v1:"8" fidl_alignment_v1:"8"`
+	S int32    `fidl:"0" fidl_offset_v1:"0"`
+}
+
+var _mdirectoryAdminMountAndCreateResponse = _bindings.CreateLazyMarshaler(directoryAdminMountAndCreateResponse{})
+
+func (msg *directoryAdminMountAndCreateResponse) Marshaler() _bindings.Marshaler {
+	return _mdirectoryAdminMountAndCreateResponse
+}
+
+type directoryAdminUnmountResponse struct {
+	_ struct{} `fidl:"s" fidl_size_v1:"8" fidl_alignment_v1:"8"`
+	S int32    `fidl:"0" fidl_offset_v1:"0"`
+}
+
+var _mdirectoryAdminUnmountResponse = _bindings.CreateLazyMarshaler(directoryAdminUnmountResponse{})
+
+func (msg *directoryAdminUnmountResponse) Marshaler() _bindings.Marshaler {
+	return _mdirectoryAdminUnmountResponse
+}
+
+type directoryAdminUnmountNodeResponse struct {
+	_      struct{}           `fidl:"s" fidl_size_v1:"8" fidl_alignment_v1:"8"`
+	S      int32              `fidl:"0" fidl_offset_v1:"0"`
+	Remote DirectoryInterface `fidl:"4" fidl_offset_v1:"4"`
+}
+
+var _mdirectoryAdminUnmountNodeResponse = _bindings.CreateLazyMarshaler(directoryAdminUnmountNodeResponse{})
+
+func (msg *directoryAdminUnmountNodeResponse) Marshaler() _bindings.Marshaler {
+	return _mdirectoryAdminUnmountNodeResponse
+}
+
+type directoryAdminQueryFilesystemResponse struct {
+	_    struct{}        `fidl:"s" fidl_size_v1:"16" fidl_alignment_v1:"8"`
+	S    int32           `fidl:"0" fidl_offset_v1:"0"`
+	Info *FilesystemInfo `fidl:"8" fidl_offset_v1:"8"`
+}
+
+var _mdirectoryAdminQueryFilesystemResponse = _bindings.CreateLazyMarshaler(directoryAdminQueryFilesystemResponse{})
+
+func (msg *directoryAdminQueryFilesystemResponse) Marshaler() _bindings.Marshaler {
+	return _mdirectoryAdminQueryFilesystemResponse
+}
+
+type directoryAdminGetDevicePathResponse struct {
+	_    struct{} `fidl:"s" fidl_size_v1:"24" fidl_alignment_v1:"8"`
+	S    int32    `fidl:"0" fidl_offset_v1:"0"`
+	Path *string  `fidl:"8,4096" fidl_offset_v1:"8"`
+}
+
+var _mdirectoryAdminGetDevicePathResponse = _bindings.CreateLazyMarshaler(directoryAdminGetDevicePathResponse{})
+
+func (msg *directoryAdminGetDevicePathResponse) Marshaler() _bindings.Marshaler {
+	return _mdirectoryAdminGetDevicePathResponse
+}
+
 type I_nodeInfoTag uint64
 
 const (
@@ -422,16 +1535,16 @@ const (
 // Refer to `Node.Describe()` and `Node.OnOpen()` for usage.
 type NodeInfo struct {
 	I_nodeInfoTag  `fidl:"x!" fidl_size_v1:"24" fidl_alignment_v1:"8"`
-	Service        Service         `fidl:"1" fidl_hashed_ord:"1" fidl_explicit_ord:"1"`
-	File           FileObject      `fidl:"2" fidl_hashed_ord:"2" fidl_explicit_ord:"2"`
-	Directory      DirectoryObject `fidl:"3" fidl_hashed_ord:"3" fidl_explicit_ord:"3"`
-	Pipe           Pipe            `fidl:"4" fidl_hashed_ord:"4" fidl_explicit_ord:"4"`
-	Vmofile        Vmofile         `fidl:"5" fidl_hashed_ord:"5" fidl_explicit_ord:"5"`
-	Device         Device          `fidl:"6" fidl_hashed_ord:"6" fidl_explicit_ord:"6"`
-	Tty            Tty             `fidl:"7" fidl_hashed_ord:"7" fidl_explicit_ord:"7"`
-	Socket         Socket          `fidl:"8" fidl_hashed_ord:"8" fidl_explicit_ord:"8"`
-	DatagramSocket DatagramSocket  `fidl:"9" fidl_hashed_ord:"9" fidl_explicit_ord:"9"`
-	StreamSocket   StreamSocket    `fidl:"10" fidl_hashed_ord:"10" fidl_explicit_ord:"10"`
+	Service        Service         `fidl:"1"`
+	File           FileObject      `fidl:"2"`
+	Directory      DirectoryObject `fidl:"3"`
+	Pipe           Pipe            `fidl:"4"`
+	Vmofile        Vmofile         `fidl:"5"`
+	Device         Device          `fidl:"6"`
+	Tty            Tty             `fidl:"7"`
+	Socket         Socket          `fidl:"8"`
+	DatagramSocket DatagramSocket  `fidl:"9"`
+	StreamSocket   StreamSocket    `fidl:"10"`
 }
 
 func (_m *NodeInfo) Which() I_nodeInfoTag {
@@ -572,132 +1685,6 @@ const (
 	NodeNodeSetFlagsOrdinal    uint64 = 0x46940c1600000000
 	NodeNodeSetFlagsGenOrdinal uint64 = 0x5295b76c71fde733
 )
-
-type nodeCloneRequest struct {
-	_      struct{}             `fidl:"s" fidl_size_v1:"8" fidl_alignment_v1:"0"`
-	Flags  uint32               `fidl:"16" fidl_offset_v1:"0"`
-	Object NodeInterfaceRequest `fidl:"20,0" fidl_offset_v1:"4"`
-}
-
-var _mnodeCloneRequest = _bindings.CreateLazyMarshaler(nodeCloneRequest{})
-
-func (msg *nodeCloneRequest) Marshaler() _bindings.Marshaler {
-	return _mnodeCloneRequest
-}
-
-type nodeCloseResponse struct {
-	_ struct{} `fidl:"s" fidl_size_v1:"8" fidl_alignment_v1:"0"`
-	S int32    `fidl:"16" fidl_offset_v1:"0"`
-}
-
-var _mnodeCloseResponse = _bindings.CreateLazyMarshaler(nodeCloseResponse{})
-
-func (msg *nodeCloseResponse) Marshaler() _bindings.Marshaler {
-	return _mnodeCloseResponse
-}
-
-type nodeDescribeResponse struct {
-	_    struct{} `fidl:"s" fidl_size_v1:"24" fidl_alignment_v1:"0"`
-	Info NodeInfo `fidl:"16" fidl_offset_v1:"0"`
-}
-
-var _mnodeDescribeResponse = _bindings.CreateLazyMarshaler(nodeDescribeResponse{})
-
-func (msg *nodeDescribeResponse) Marshaler() _bindings.Marshaler {
-	return _mnodeDescribeResponse
-}
-
-type nodeOnOpenResponse struct {
-	_    struct{}  `fidl:"s" fidl_size_v1:"32" fidl_alignment_v1:"0"`
-	S    int32     `fidl:"16" fidl_offset_v1:"0"`
-	Info *NodeInfo `fidl:"24" fidl_offset_v1:"8"`
-}
-
-var _mnodeOnOpenResponse = _bindings.CreateLazyMarshaler(nodeOnOpenResponse{})
-
-func (msg *nodeOnOpenResponse) Marshaler() _bindings.Marshaler {
-	return _mnodeOnOpenResponse
-}
-
-type nodeSyncResponse struct {
-	_ struct{} `fidl:"s" fidl_size_v1:"8" fidl_alignment_v1:"0"`
-	S int32    `fidl:"16" fidl_offset_v1:"0"`
-}
-
-var _mnodeSyncResponse = _bindings.CreateLazyMarshaler(nodeSyncResponse{})
-
-func (msg *nodeSyncResponse) Marshaler() _bindings.Marshaler {
-	return _mnodeSyncResponse
-}
-
-type nodeGetAttrResponse struct {
-	_          struct{}       `fidl:"s" fidl_size_v1:"64" fidl_alignment_v1:"0"`
-	S          int32          `fidl:"16" fidl_offset_v1:"0"`
-	Attributes NodeAttributes `fidl:"24" fidl_offset_v1:"8"`
-}
-
-var _mnodeGetAttrResponse = _bindings.CreateLazyMarshaler(nodeGetAttrResponse{})
-
-func (msg *nodeGetAttrResponse) Marshaler() _bindings.Marshaler {
-	return _mnodeGetAttrResponse
-}
-
-type nodeSetAttrRequest struct {
-	_          struct{}       `fidl:"s" fidl_size_v1:"64" fidl_alignment_v1:"0"`
-	Flags      uint32         `fidl:"16" fidl_offset_v1:"0"`
-	Attributes NodeAttributes `fidl:"24" fidl_offset_v1:"8"`
-}
-
-var _mnodeSetAttrRequest = _bindings.CreateLazyMarshaler(nodeSetAttrRequest{})
-
-func (msg *nodeSetAttrRequest) Marshaler() _bindings.Marshaler {
-	return _mnodeSetAttrRequest
-}
-
-type nodeSetAttrResponse struct {
-	_ struct{} `fidl:"s" fidl_size_v1:"8" fidl_alignment_v1:"0"`
-	S int32    `fidl:"16" fidl_offset_v1:"0"`
-}
-
-var _mnodeSetAttrResponse = _bindings.CreateLazyMarshaler(nodeSetAttrResponse{})
-
-func (msg *nodeSetAttrResponse) Marshaler() _bindings.Marshaler {
-	return _mnodeSetAttrResponse
-}
-
-type nodeNodeGetFlagsResponse struct {
-	_     struct{} `fidl:"s" fidl_size_v1:"8" fidl_alignment_v1:"0"`
-	S     int32    `fidl:"16" fidl_offset_v1:"0"`
-	Flags uint32   `fidl:"20" fidl_offset_v1:"4"`
-}
-
-var _mnodeNodeGetFlagsResponse = _bindings.CreateLazyMarshaler(nodeNodeGetFlagsResponse{})
-
-func (msg *nodeNodeGetFlagsResponse) Marshaler() _bindings.Marshaler {
-	return _mnodeNodeGetFlagsResponse
-}
-
-type nodeNodeSetFlagsRequest struct {
-	_     struct{} `fidl:"s" fidl_size_v1:"8" fidl_alignment_v1:"0"`
-	Flags uint32   `fidl:"16" fidl_offset_v1:"0"`
-}
-
-var _mnodeNodeSetFlagsRequest = _bindings.CreateLazyMarshaler(nodeNodeSetFlagsRequest{})
-
-func (msg *nodeNodeSetFlagsRequest) Marshaler() _bindings.Marshaler {
-	return _mnodeNodeSetFlagsRequest
-}
-
-type nodeNodeSetFlagsResponse struct {
-	_ struct{} `fidl:"s" fidl_size_v1:"8" fidl_alignment_v1:"0"`
-	S int32    `fidl:"16" fidl_offset_v1:"0"`
-}
-
-var _mnodeNodeSetFlagsResponse = _bindings.CreateLazyMarshaler(nodeNodeSetFlagsResponse{})
-
-func (msg *nodeNodeSetFlagsResponse) Marshaler() _bindings.Marshaler {
-	return _mnodeNodeSetFlagsResponse
-}
 
 type NodeInterface _bindings.ChannelProxy
 
@@ -888,9 +1875,6 @@ type NodeWithCtx interface {
 
 type NodeWithCtxTransitionalBase struct{}
 
-func (_ *NodeWithCtxTransitionalBase) NodeGetFlags(ctx_ _bindings.Context) (int32, uint32, error) {
-	panic("Not Implemented")
-}
 func (_ *NodeWithCtxTransitionalBase) NodeSetFlags(ctx_ _bindings.Context, flags uint32) (int32, error) {
 	panic("Not Implemented")
 }
@@ -1188,329 +2172,6 @@ const (
 	FileGetBufferOrdinal       uint64 = 0x74c3097300000000
 	FileGetBufferGenOrdinal    uint64 = 0x4b93b8486666d951
 )
-
-type fileCloneRequest struct {
-	_      struct{}             `fidl:"s" fidl_size_v1:"8" fidl_alignment_v1:"0"`
-	Flags  uint32               `fidl:"16" fidl_offset_v1:"0"`
-	Object NodeInterfaceRequest `fidl:"20,0" fidl_offset_v1:"4"`
-}
-
-var _mfileCloneRequest = _bindings.CreateLazyMarshaler(fileCloneRequest{})
-
-func (msg *fileCloneRequest) Marshaler() _bindings.Marshaler {
-	return _mfileCloneRequest
-}
-
-type fileCloseResponse struct {
-	_ struct{} `fidl:"s" fidl_size_v1:"8" fidl_alignment_v1:"0"`
-	S int32    `fidl:"16" fidl_offset_v1:"0"`
-}
-
-var _mfileCloseResponse = _bindings.CreateLazyMarshaler(fileCloseResponse{})
-
-func (msg *fileCloseResponse) Marshaler() _bindings.Marshaler {
-	return _mfileCloseResponse
-}
-
-type fileDescribeResponse struct {
-	_    struct{} `fidl:"s" fidl_size_v1:"24" fidl_alignment_v1:"0"`
-	Info NodeInfo `fidl:"16" fidl_offset_v1:"0"`
-}
-
-var _mfileDescribeResponse = _bindings.CreateLazyMarshaler(fileDescribeResponse{})
-
-func (msg *fileDescribeResponse) Marshaler() _bindings.Marshaler {
-	return _mfileDescribeResponse
-}
-
-type fileOnOpenResponse struct {
-	_    struct{}  `fidl:"s" fidl_size_v1:"32" fidl_alignment_v1:"0"`
-	S    int32     `fidl:"16" fidl_offset_v1:"0"`
-	Info *NodeInfo `fidl:"24" fidl_offset_v1:"8"`
-}
-
-var _mfileOnOpenResponse = _bindings.CreateLazyMarshaler(fileOnOpenResponse{})
-
-func (msg *fileOnOpenResponse) Marshaler() _bindings.Marshaler {
-	return _mfileOnOpenResponse
-}
-
-type fileSyncResponse struct {
-	_ struct{} `fidl:"s" fidl_size_v1:"8" fidl_alignment_v1:"0"`
-	S int32    `fidl:"16" fidl_offset_v1:"0"`
-}
-
-var _mfileSyncResponse = _bindings.CreateLazyMarshaler(fileSyncResponse{})
-
-func (msg *fileSyncResponse) Marshaler() _bindings.Marshaler {
-	return _mfileSyncResponse
-}
-
-type fileGetAttrResponse struct {
-	_          struct{}       `fidl:"s" fidl_size_v1:"64" fidl_alignment_v1:"0"`
-	S          int32          `fidl:"16" fidl_offset_v1:"0"`
-	Attributes NodeAttributes `fidl:"24" fidl_offset_v1:"8"`
-}
-
-var _mfileGetAttrResponse = _bindings.CreateLazyMarshaler(fileGetAttrResponse{})
-
-func (msg *fileGetAttrResponse) Marshaler() _bindings.Marshaler {
-	return _mfileGetAttrResponse
-}
-
-type fileSetAttrRequest struct {
-	_          struct{}       `fidl:"s" fidl_size_v1:"64" fidl_alignment_v1:"0"`
-	Flags      uint32         `fidl:"16" fidl_offset_v1:"0"`
-	Attributes NodeAttributes `fidl:"24" fidl_offset_v1:"8"`
-}
-
-var _mfileSetAttrRequest = _bindings.CreateLazyMarshaler(fileSetAttrRequest{})
-
-func (msg *fileSetAttrRequest) Marshaler() _bindings.Marshaler {
-	return _mfileSetAttrRequest
-}
-
-type fileSetAttrResponse struct {
-	_ struct{} `fidl:"s" fidl_size_v1:"8" fidl_alignment_v1:"0"`
-	S int32    `fidl:"16" fidl_offset_v1:"0"`
-}
-
-var _mfileSetAttrResponse = _bindings.CreateLazyMarshaler(fileSetAttrResponse{})
-
-func (msg *fileSetAttrResponse) Marshaler() _bindings.Marshaler {
-	return _mfileSetAttrResponse
-}
-
-type fileNodeGetFlagsResponse struct {
-	_     struct{} `fidl:"s" fidl_size_v1:"8" fidl_alignment_v1:"0"`
-	S     int32    `fidl:"16" fidl_offset_v1:"0"`
-	Flags uint32   `fidl:"20" fidl_offset_v1:"4"`
-}
-
-var _mfileNodeGetFlagsResponse = _bindings.CreateLazyMarshaler(fileNodeGetFlagsResponse{})
-
-func (msg *fileNodeGetFlagsResponse) Marshaler() _bindings.Marshaler {
-	return _mfileNodeGetFlagsResponse
-}
-
-type fileNodeSetFlagsRequest struct {
-	_     struct{} `fidl:"s" fidl_size_v1:"8" fidl_alignment_v1:"0"`
-	Flags uint32   `fidl:"16" fidl_offset_v1:"0"`
-}
-
-var _mfileNodeSetFlagsRequest = _bindings.CreateLazyMarshaler(fileNodeSetFlagsRequest{})
-
-func (msg *fileNodeSetFlagsRequest) Marshaler() _bindings.Marshaler {
-	return _mfileNodeSetFlagsRequest
-}
-
-type fileNodeSetFlagsResponse struct {
-	_ struct{} `fidl:"s" fidl_size_v1:"8" fidl_alignment_v1:"0"`
-	S int32    `fidl:"16" fidl_offset_v1:"0"`
-}
-
-var _mfileNodeSetFlagsResponse = _bindings.CreateLazyMarshaler(fileNodeSetFlagsResponse{})
-
-func (msg *fileNodeSetFlagsResponse) Marshaler() _bindings.Marshaler {
-	return _mfileNodeSetFlagsResponse
-}
-
-type fileReadRequest struct {
-	_     struct{} `fidl:"s" fidl_size_v1:"8" fidl_alignment_v1:"0"`
-	Count uint64   `fidl:"16" fidl_offset_v1:"0"`
-}
-
-var _mfileReadRequest = _bindings.CreateLazyMarshaler(fileReadRequest{})
-
-func (msg *fileReadRequest) Marshaler() _bindings.Marshaler {
-	return _mfileReadRequest
-}
-
-type fileReadResponse struct {
-	_    struct{} `fidl:"s" fidl_size_v1:"24" fidl_alignment_v1:"0"`
-	S    int32    `fidl:"16" fidl_offset_v1:"0"`
-	Data []uint8  `fidl:"24,8192" fidl_offset_v1:"8"`
-}
-
-var _mfileReadResponse = _bindings.CreateLazyMarshaler(fileReadResponse{})
-
-func (msg *fileReadResponse) Marshaler() _bindings.Marshaler {
-	return _mfileReadResponse
-}
-
-type fileReadAtRequest struct {
-	_      struct{} `fidl:"s" fidl_size_v1:"16" fidl_alignment_v1:"0"`
-	Count  uint64   `fidl:"16" fidl_offset_v1:"0"`
-	Offset uint64   `fidl:"24" fidl_offset_v1:"8"`
-}
-
-var _mfileReadAtRequest = _bindings.CreateLazyMarshaler(fileReadAtRequest{})
-
-func (msg *fileReadAtRequest) Marshaler() _bindings.Marshaler {
-	return _mfileReadAtRequest
-}
-
-type fileReadAtResponse struct {
-	_    struct{} `fidl:"s" fidl_size_v1:"24" fidl_alignment_v1:"0"`
-	S    int32    `fidl:"16" fidl_offset_v1:"0"`
-	Data []uint8  `fidl:"24,8192" fidl_offset_v1:"8"`
-}
-
-var _mfileReadAtResponse = _bindings.CreateLazyMarshaler(fileReadAtResponse{})
-
-func (msg *fileReadAtResponse) Marshaler() _bindings.Marshaler {
-	return _mfileReadAtResponse
-}
-
-type fileWriteRequest struct {
-	_    struct{} `fidl:"s" fidl_size_v1:"16" fidl_alignment_v1:"0"`
-	Data []uint8  `fidl:"16,8192" fidl_offset_v1:"0"`
-}
-
-var _mfileWriteRequest = _bindings.CreateLazyMarshaler(fileWriteRequest{})
-
-func (msg *fileWriteRequest) Marshaler() _bindings.Marshaler {
-	return _mfileWriteRequest
-}
-
-type fileWriteResponse struct {
-	_      struct{} `fidl:"s" fidl_size_v1:"16" fidl_alignment_v1:"0"`
-	S      int32    `fidl:"16" fidl_offset_v1:"0"`
-	Actual uint64   `fidl:"24" fidl_offset_v1:"8"`
-}
-
-var _mfileWriteResponse = _bindings.CreateLazyMarshaler(fileWriteResponse{})
-
-func (msg *fileWriteResponse) Marshaler() _bindings.Marshaler {
-	return _mfileWriteResponse
-}
-
-type fileWriteAtRequest struct {
-	_      struct{} `fidl:"s" fidl_size_v1:"24" fidl_alignment_v1:"0"`
-	Data   []uint8  `fidl:"16,8192" fidl_offset_v1:"0"`
-	Offset uint64   `fidl:"32" fidl_offset_v1:"16"`
-}
-
-var _mfileWriteAtRequest = _bindings.CreateLazyMarshaler(fileWriteAtRequest{})
-
-func (msg *fileWriteAtRequest) Marshaler() _bindings.Marshaler {
-	return _mfileWriteAtRequest
-}
-
-type fileWriteAtResponse struct {
-	_      struct{} `fidl:"s" fidl_size_v1:"16" fidl_alignment_v1:"0"`
-	S      int32    `fidl:"16" fidl_offset_v1:"0"`
-	Actual uint64   `fidl:"24" fidl_offset_v1:"8"`
-}
-
-var _mfileWriteAtResponse = _bindings.CreateLazyMarshaler(fileWriteAtResponse{})
-
-func (msg *fileWriteAtResponse) Marshaler() _bindings.Marshaler {
-	return _mfileWriteAtResponse
-}
-
-type fileSeekRequest struct {
-	_      struct{}   `fidl:"s" fidl_size_v1:"16" fidl_alignment_v1:"0"`
-	Offset int64      `fidl:"16" fidl_offset_v1:"0"`
-	Start  SeekOrigin `fidl:"24" fidl_offset_v1:"8"`
-}
-
-var _mfileSeekRequest = _bindings.CreateLazyMarshaler(fileSeekRequest{})
-
-func (msg *fileSeekRequest) Marshaler() _bindings.Marshaler {
-	return _mfileSeekRequest
-}
-
-type fileSeekResponse struct {
-	_      struct{} `fidl:"s" fidl_size_v1:"16" fidl_alignment_v1:"0"`
-	S      int32    `fidl:"16" fidl_offset_v1:"0"`
-	Offset uint64   `fidl:"24" fidl_offset_v1:"8"`
-}
-
-var _mfileSeekResponse = _bindings.CreateLazyMarshaler(fileSeekResponse{})
-
-func (msg *fileSeekResponse) Marshaler() _bindings.Marshaler {
-	return _mfileSeekResponse
-}
-
-type fileTruncateRequest struct {
-	_      struct{} `fidl:"s" fidl_size_v1:"8" fidl_alignment_v1:"0"`
-	Length uint64   `fidl:"16" fidl_offset_v1:"0"`
-}
-
-var _mfileTruncateRequest = _bindings.CreateLazyMarshaler(fileTruncateRequest{})
-
-func (msg *fileTruncateRequest) Marshaler() _bindings.Marshaler {
-	return _mfileTruncateRequest
-}
-
-type fileTruncateResponse struct {
-	_ struct{} `fidl:"s" fidl_size_v1:"8" fidl_alignment_v1:"0"`
-	S int32    `fidl:"16" fidl_offset_v1:"0"`
-}
-
-var _mfileTruncateResponse = _bindings.CreateLazyMarshaler(fileTruncateResponse{})
-
-func (msg *fileTruncateResponse) Marshaler() _bindings.Marshaler {
-	return _mfileTruncateResponse
-}
-
-type fileGetFlagsResponse struct {
-	_     struct{} `fidl:"s" fidl_size_v1:"8" fidl_alignment_v1:"0"`
-	S     int32    `fidl:"16" fidl_offset_v1:"0"`
-	Flags uint32   `fidl:"20" fidl_offset_v1:"4"`
-}
-
-var _mfileGetFlagsResponse = _bindings.CreateLazyMarshaler(fileGetFlagsResponse{})
-
-func (msg *fileGetFlagsResponse) Marshaler() _bindings.Marshaler {
-	return _mfileGetFlagsResponse
-}
-
-type fileSetFlagsRequest struct {
-	_     struct{} `fidl:"s" fidl_size_v1:"8" fidl_alignment_v1:"0"`
-	Flags uint32   `fidl:"16" fidl_offset_v1:"0"`
-}
-
-var _mfileSetFlagsRequest = _bindings.CreateLazyMarshaler(fileSetFlagsRequest{})
-
-func (msg *fileSetFlagsRequest) Marshaler() _bindings.Marshaler {
-	return _mfileSetFlagsRequest
-}
-
-type fileSetFlagsResponse struct {
-	_ struct{} `fidl:"s" fidl_size_v1:"8" fidl_alignment_v1:"0"`
-	S int32    `fidl:"16" fidl_offset_v1:"0"`
-}
-
-var _mfileSetFlagsResponse = _bindings.CreateLazyMarshaler(fileSetFlagsResponse{})
-
-func (msg *fileSetFlagsResponse) Marshaler() _bindings.Marshaler {
-	return _mfileSetFlagsResponse
-}
-
-type fileGetBufferRequest struct {
-	_     struct{} `fidl:"s" fidl_size_v1:"8" fidl_alignment_v1:"0"`
-	Flags uint32   `fidl:"16" fidl_offset_v1:"0"`
-}
-
-var _mfileGetBufferRequest = _bindings.CreateLazyMarshaler(fileGetBufferRequest{})
-
-func (msg *fileGetBufferRequest) Marshaler() _bindings.Marshaler {
-	return _mfileGetBufferRequest
-}
-
-type fileGetBufferResponse struct {
-	_      struct{}           `fidl:"s" fidl_size_v1:"16" fidl_alignment_v1:"0"`
-	S      int32              `fidl:"16" fidl_offset_v1:"0"`
-	Buffer *fuchsiamem.Buffer `fidl:"24" fidl_offset_v1:"8"`
-}
-
-var _mfileGetBufferResponse = _bindings.CreateLazyMarshaler(fileGetBufferResponse{})
-
-func (msg *fileGetBufferResponse) Marshaler() _bindings.Marshaler {
-	return _mfileGetBufferResponse
-}
 
 type FileInterface _bindings.ChannelProxy
 
@@ -1872,9 +2533,6 @@ type FileWithCtx interface {
 
 type FileWithCtxTransitionalBase struct{}
 
-func (_ *FileWithCtxTransitionalBase) NodeGetFlags(ctx_ _bindings.Context) (int32, uint32, error) {
-	panic("Not Implemented")
-}
 func (_ *FileWithCtxTransitionalBase) NodeSetFlags(ctx_ _bindings.Context, flags uint32) (int32, error) {
 	panic("Not Implemented")
 }
@@ -2392,17 +3050,6 @@ const (
 	DirectoryWatcherOnEventGenOrdinal uint64 = 0x3937a088fe53412a
 )
 
-type directoryWatcherOnEventRequest struct {
-	_      struct{} `fidl:"s" fidl_size_v1:"16" fidl_alignment_v1:"0"`
-	Events []uint8  `fidl:"16,8192" fidl_offset_v1:"0"`
-}
-
-var _mdirectoryWatcherOnEventRequest = _bindings.CreateLazyMarshaler(directoryWatcherOnEventRequest{})
-
-func (msg *directoryWatcherOnEventRequest) Marshaler() _bindings.Marshaler {
-	return _mdirectoryWatcherOnEventRequest
-}
-
 type DirectoryWatcherInterface _bindings.ChannelProxy
 
 func (p *DirectoryWatcherInterface) OnEvent(events []uint8) error {
@@ -2525,286 +3172,6 @@ const (
 	DirectoryWatchOrdinal           uint64 = 0x5ac28f3400000000
 	DirectoryWatchGenOrdinal        uint64 = 0x5717193a59d66d91
 )
-
-type directoryCloneRequest struct {
-	_      struct{}             `fidl:"s" fidl_size_v1:"8" fidl_alignment_v1:"0"`
-	Flags  uint32               `fidl:"16" fidl_offset_v1:"0"`
-	Object NodeInterfaceRequest `fidl:"20,0" fidl_offset_v1:"4"`
-}
-
-var _mdirectoryCloneRequest = _bindings.CreateLazyMarshaler(directoryCloneRequest{})
-
-func (msg *directoryCloneRequest) Marshaler() _bindings.Marshaler {
-	return _mdirectoryCloneRequest
-}
-
-type directoryCloseResponse struct {
-	_ struct{} `fidl:"s" fidl_size_v1:"8" fidl_alignment_v1:"0"`
-	S int32    `fidl:"16" fidl_offset_v1:"0"`
-}
-
-var _mdirectoryCloseResponse = _bindings.CreateLazyMarshaler(directoryCloseResponse{})
-
-func (msg *directoryCloseResponse) Marshaler() _bindings.Marshaler {
-	return _mdirectoryCloseResponse
-}
-
-type directoryDescribeResponse struct {
-	_    struct{} `fidl:"s" fidl_size_v1:"24" fidl_alignment_v1:"0"`
-	Info NodeInfo `fidl:"16" fidl_offset_v1:"0"`
-}
-
-var _mdirectoryDescribeResponse = _bindings.CreateLazyMarshaler(directoryDescribeResponse{})
-
-func (msg *directoryDescribeResponse) Marshaler() _bindings.Marshaler {
-	return _mdirectoryDescribeResponse
-}
-
-type directoryOnOpenResponse struct {
-	_    struct{}  `fidl:"s" fidl_size_v1:"32" fidl_alignment_v1:"0"`
-	S    int32     `fidl:"16" fidl_offset_v1:"0"`
-	Info *NodeInfo `fidl:"24" fidl_offset_v1:"8"`
-}
-
-var _mdirectoryOnOpenResponse = _bindings.CreateLazyMarshaler(directoryOnOpenResponse{})
-
-func (msg *directoryOnOpenResponse) Marshaler() _bindings.Marshaler {
-	return _mdirectoryOnOpenResponse
-}
-
-type directorySyncResponse struct {
-	_ struct{} `fidl:"s" fidl_size_v1:"8" fidl_alignment_v1:"0"`
-	S int32    `fidl:"16" fidl_offset_v1:"0"`
-}
-
-var _mdirectorySyncResponse = _bindings.CreateLazyMarshaler(directorySyncResponse{})
-
-func (msg *directorySyncResponse) Marshaler() _bindings.Marshaler {
-	return _mdirectorySyncResponse
-}
-
-type directoryGetAttrResponse struct {
-	_          struct{}       `fidl:"s" fidl_size_v1:"64" fidl_alignment_v1:"0"`
-	S          int32          `fidl:"16" fidl_offset_v1:"0"`
-	Attributes NodeAttributes `fidl:"24" fidl_offset_v1:"8"`
-}
-
-var _mdirectoryGetAttrResponse = _bindings.CreateLazyMarshaler(directoryGetAttrResponse{})
-
-func (msg *directoryGetAttrResponse) Marshaler() _bindings.Marshaler {
-	return _mdirectoryGetAttrResponse
-}
-
-type directorySetAttrRequest struct {
-	_          struct{}       `fidl:"s" fidl_size_v1:"64" fidl_alignment_v1:"0"`
-	Flags      uint32         `fidl:"16" fidl_offset_v1:"0"`
-	Attributes NodeAttributes `fidl:"24" fidl_offset_v1:"8"`
-}
-
-var _mdirectorySetAttrRequest = _bindings.CreateLazyMarshaler(directorySetAttrRequest{})
-
-func (msg *directorySetAttrRequest) Marshaler() _bindings.Marshaler {
-	return _mdirectorySetAttrRequest
-}
-
-type directorySetAttrResponse struct {
-	_ struct{} `fidl:"s" fidl_size_v1:"8" fidl_alignment_v1:"0"`
-	S int32    `fidl:"16" fidl_offset_v1:"0"`
-}
-
-var _mdirectorySetAttrResponse = _bindings.CreateLazyMarshaler(directorySetAttrResponse{})
-
-func (msg *directorySetAttrResponse) Marshaler() _bindings.Marshaler {
-	return _mdirectorySetAttrResponse
-}
-
-type directoryNodeGetFlagsResponse struct {
-	_     struct{} `fidl:"s" fidl_size_v1:"8" fidl_alignment_v1:"0"`
-	S     int32    `fidl:"16" fidl_offset_v1:"0"`
-	Flags uint32   `fidl:"20" fidl_offset_v1:"4"`
-}
-
-var _mdirectoryNodeGetFlagsResponse = _bindings.CreateLazyMarshaler(directoryNodeGetFlagsResponse{})
-
-func (msg *directoryNodeGetFlagsResponse) Marshaler() _bindings.Marshaler {
-	return _mdirectoryNodeGetFlagsResponse
-}
-
-type directoryNodeSetFlagsRequest struct {
-	_     struct{} `fidl:"s" fidl_size_v1:"8" fidl_alignment_v1:"0"`
-	Flags uint32   `fidl:"16" fidl_offset_v1:"0"`
-}
-
-var _mdirectoryNodeSetFlagsRequest = _bindings.CreateLazyMarshaler(directoryNodeSetFlagsRequest{})
-
-func (msg *directoryNodeSetFlagsRequest) Marshaler() _bindings.Marshaler {
-	return _mdirectoryNodeSetFlagsRequest
-}
-
-type directoryNodeSetFlagsResponse struct {
-	_ struct{} `fidl:"s" fidl_size_v1:"8" fidl_alignment_v1:"0"`
-	S int32    `fidl:"16" fidl_offset_v1:"0"`
-}
-
-var _mdirectoryNodeSetFlagsResponse = _bindings.CreateLazyMarshaler(directoryNodeSetFlagsResponse{})
-
-func (msg *directoryNodeSetFlagsResponse) Marshaler() _bindings.Marshaler {
-	return _mdirectoryNodeSetFlagsResponse
-}
-
-type directoryOpenRequest struct {
-	_      struct{}             `fidl:"s" fidl_size_v1:"32" fidl_alignment_v1:"0"`
-	Flags  uint32               `fidl:"16" fidl_offset_v1:"0"`
-	Mode   uint32               `fidl:"20" fidl_offset_v1:"4"`
-	Path   string               `fidl:"24,4096" fidl_offset_v1:"8"`
-	Object NodeInterfaceRequest `fidl:"40,0" fidl_offset_v1:"24"`
-}
-
-var _mdirectoryOpenRequest = _bindings.CreateLazyMarshaler(directoryOpenRequest{})
-
-func (msg *directoryOpenRequest) Marshaler() _bindings.Marshaler {
-	return _mdirectoryOpenRequest
-}
-
-type directoryUnlinkRequest struct {
-	_    struct{} `fidl:"s" fidl_size_v1:"16" fidl_alignment_v1:"0"`
-	Path string   `fidl:"16,4096" fidl_offset_v1:"0"`
-}
-
-var _mdirectoryUnlinkRequest = _bindings.CreateLazyMarshaler(directoryUnlinkRequest{})
-
-func (msg *directoryUnlinkRequest) Marshaler() _bindings.Marshaler {
-	return _mdirectoryUnlinkRequest
-}
-
-type directoryUnlinkResponse struct {
-	_ struct{} `fidl:"s" fidl_size_v1:"8" fidl_alignment_v1:"0"`
-	S int32    `fidl:"16" fidl_offset_v1:"0"`
-}
-
-var _mdirectoryUnlinkResponse = _bindings.CreateLazyMarshaler(directoryUnlinkResponse{})
-
-func (msg *directoryUnlinkResponse) Marshaler() _bindings.Marshaler {
-	return _mdirectoryUnlinkResponse
-}
-
-type directoryReadDirentsRequest struct {
-	_        struct{} `fidl:"s" fidl_size_v1:"8" fidl_alignment_v1:"0"`
-	MaxBytes uint64   `fidl:"16" fidl_offset_v1:"0"`
-}
-
-var _mdirectoryReadDirentsRequest = _bindings.CreateLazyMarshaler(directoryReadDirentsRequest{})
-
-func (msg *directoryReadDirentsRequest) Marshaler() _bindings.Marshaler {
-	return _mdirectoryReadDirentsRequest
-}
-
-type directoryReadDirentsResponse struct {
-	_       struct{} `fidl:"s" fidl_size_v1:"24" fidl_alignment_v1:"0"`
-	S       int32    `fidl:"16" fidl_offset_v1:"0"`
-	Dirents []uint8  `fidl:"24,8192" fidl_offset_v1:"8"`
-}
-
-var _mdirectoryReadDirentsResponse = _bindings.CreateLazyMarshaler(directoryReadDirentsResponse{})
-
-func (msg *directoryReadDirentsResponse) Marshaler() _bindings.Marshaler {
-	return _mdirectoryReadDirentsResponse
-}
-
-type directoryRewindResponse struct {
-	_ struct{} `fidl:"s" fidl_size_v1:"8" fidl_alignment_v1:"0"`
-	S int32    `fidl:"16" fidl_offset_v1:"0"`
-}
-
-var _mdirectoryRewindResponse = _bindings.CreateLazyMarshaler(directoryRewindResponse{})
-
-func (msg *directoryRewindResponse) Marshaler() _bindings.Marshaler {
-	return _mdirectoryRewindResponse
-}
-
-type directoryGetTokenResponse struct {
-	_     struct{}   `fidl:"s" fidl_size_v1:"8" fidl_alignment_v1:"0"`
-	S     int32      `fidl:"16" fidl_offset_v1:"0"`
-	Token _zx.Handle `fidl:"20,1" fidl_offset_v1:"4"`
-}
-
-var _mdirectoryGetTokenResponse = _bindings.CreateLazyMarshaler(directoryGetTokenResponse{})
-
-func (msg *directoryGetTokenResponse) Marshaler() _bindings.Marshaler {
-	return _mdirectoryGetTokenResponse
-}
-
-type directoryRenameRequest struct {
-	_              struct{}   `fidl:"s" fidl_size_v1:"40" fidl_alignment_v1:"0"`
-	Src            string     `fidl:"16,4096" fidl_offset_v1:"0"`
-	DstParentToken _zx.Handle `fidl:"32,0" fidl_offset_v1:"16"`
-	Dst            string     `fidl:"40,4096" fidl_offset_v1:"24"`
-}
-
-var _mdirectoryRenameRequest = _bindings.CreateLazyMarshaler(directoryRenameRequest{})
-
-func (msg *directoryRenameRequest) Marshaler() _bindings.Marshaler {
-	return _mdirectoryRenameRequest
-}
-
-type directoryRenameResponse struct {
-	_ struct{} `fidl:"s" fidl_size_v1:"8" fidl_alignment_v1:"0"`
-	S int32    `fidl:"16" fidl_offset_v1:"0"`
-}
-
-var _mdirectoryRenameResponse = _bindings.CreateLazyMarshaler(directoryRenameResponse{})
-
-func (msg *directoryRenameResponse) Marshaler() _bindings.Marshaler {
-	return _mdirectoryRenameResponse
-}
-
-type directoryLinkRequest struct {
-	_              struct{}   `fidl:"s" fidl_size_v1:"40" fidl_alignment_v1:"0"`
-	Src            string     `fidl:"16,4096" fidl_offset_v1:"0"`
-	DstParentToken _zx.Handle `fidl:"32,0" fidl_offset_v1:"16"`
-	Dst            string     `fidl:"40,4096" fidl_offset_v1:"24"`
-}
-
-var _mdirectoryLinkRequest = _bindings.CreateLazyMarshaler(directoryLinkRequest{})
-
-func (msg *directoryLinkRequest) Marshaler() _bindings.Marshaler {
-	return _mdirectoryLinkRequest
-}
-
-type directoryLinkResponse struct {
-	_ struct{} `fidl:"s" fidl_size_v1:"8" fidl_alignment_v1:"0"`
-	S int32    `fidl:"16" fidl_offset_v1:"0"`
-}
-
-var _mdirectoryLinkResponse = _bindings.CreateLazyMarshaler(directoryLinkResponse{})
-
-func (msg *directoryLinkResponse) Marshaler() _bindings.Marshaler {
-	return _mdirectoryLinkResponse
-}
-
-type directoryWatchRequest struct {
-	_       struct{}    `fidl:"s" fidl_size_v1:"16" fidl_alignment_v1:"0"`
-	Mask    uint32      `fidl:"16" fidl_offset_v1:"0"`
-	Options uint32      `fidl:"20" fidl_offset_v1:"4"`
-	Watcher _zx.Channel `fidl:"24,0" fidl_offset_v1:"8"`
-}
-
-var _mdirectoryWatchRequest = _bindings.CreateLazyMarshaler(directoryWatchRequest{})
-
-func (msg *directoryWatchRequest) Marshaler() _bindings.Marshaler {
-	return _mdirectoryWatchRequest
-}
-
-type directoryWatchResponse struct {
-	_ struct{} `fidl:"s" fidl_size_v1:"8" fidl_alignment_v1:"0"`
-	S int32    `fidl:"16" fidl_offset_v1:"0"`
-}
-
-var _mdirectoryWatchResponse = _bindings.CreateLazyMarshaler(directoryWatchResponse{})
-
-func (msg *directoryWatchResponse) Marshaler() _bindings.Marshaler {
-	return _mdirectoryWatchResponse
-}
 
 type DirectoryInterface _bindings.ChannelProxy
 
@@ -3309,9 +3676,6 @@ type DirectoryWithCtx interface {
 
 type DirectoryWithCtxTransitionalBase struct{}
 
-func (_ *DirectoryWithCtxTransitionalBase) NodeGetFlags(ctx_ _bindings.Context) (int32, uint32, error) {
-	panic("Not Implemented")
-}
 func (_ *DirectoryWithCtxTransitionalBase) NodeSetFlags(ctx_ _bindings.Context, flags uint32) (int32, error) {
 	panic("Not Implemented")
 }
@@ -3903,379 +4267,6 @@ const (
 	DirectoryAdminGetDevicePathGenOrdinal   uint64 = 0x76f2e3c7331f815b
 )
 
-type directoryAdminCloneRequest struct {
-	_      struct{}             `fidl:"s" fidl_size_v1:"8" fidl_alignment_v1:"0"`
-	Flags  uint32               `fidl:"16" fidl_offset_v1:"0"`
-	Object NodeInterfaceRequest `fidl:"20,0" fidl_offset_v1:"4"`
-}
-
-var _mdirectoryAdminCloneRequest = _bindings.CreateLazyMarshaler(directoryAdminCloneRequest{})
-
-func (msg *directoryAdminCloneRequest) Marshaler() _bindings.Marshaler {
-	return _mdirectoryAdminCloneRequest
-}
-
-type directoryAdminCloseResponse struct {
-	_ struct{} `fidl:"s" fidl_size_v1:"8" fidl_alignment_v1:"0"`
-	S int32    `fidl:"16" fidl_offset_v1:"0"`
-}
-
-var _mdirectoryAdminCloseResponse = _bindings.CreateLazyMarshaler(directoryAdminCloseResponse{})
-
-func (msg *directoryAdminCloseResponse) Marshaler() _bindings.Marshaler {
-	return _mdirectoryAdminCloseResponse
-}
-
-type directoryAdminDescribeResponse struct {
-	_    struct{} `fidl:"s" fidl_size_v1:"24" fidl_alignment_v1:"0"`
-	Info NodeInfo `fidl:"16" fidl_offset_v1:"0"`
-}
-
-var _mdirectoryAdminDescribeResponse = _bindings.CreateLazyMarshaler(directoryAdminDescribeResponse{})
-
-func (msg *directoryAdminDescribeResponse) Marshaler() _bindings.Marshaler {
-	return _mdirectoryAdminDescribeResponse
-}
-
-type directoryAdminOnOpenResponse struct {
-	_    struct{}  `fidl:"s" fidl_size_v1:"32" fidl_alignment_v1:"0"`
-	S    int32     `fidl:"16" fidl_offset_v1:"0"`
-	Info *NodeInfo `fidl:"24" fidl_offset_v1:"8"`
-}
-
-var _mdirectoryAdminOnOpenResponse = _bindings.CreateLazyMarshaler(directoryAdminOnOpenResponse{})
-
-func (msg *directoryAdminOnOpenResponse) Marshaler() _bindings.Marshaler {
-	return _mdirectoryAdminOnOpenResponse
-}
-
-type directoryAdminSyncResponse struct {
-	_ struct{} `fidl:"s" fidl_size_v1:"8" fidl_alignment_v1:"0"`
-	S int32    `fidl:"16" fidl_offset_v1:"0"`
-}
-
-var _mdirectoryAdminSyncResponse = _bindings.CreateLazyMarshaler(directoryAdminSyncResponse{})
-
-func (msg *directoryAdminSyncResponse) Marshaler() _bindings.Marshaler {
-	return _mdirectoryAdminSyncResponse
-}
-
-type directoryAdminGetAttrResponse struct {
-	_          struct{}       `fidl:"s" fidl_size_v1:"64" fidl_alignment_v1:"0"`
-	S          int32          `fidl:"16" fidl_offset_v1:"0"`
-	Attributes NodeAttributes `fidl:"24" fidl_offset_v1:"8"`
-}
-
-var _mdirectoryAdminGetAttrResponse = _bindings.CreateLazyMarshaler(directoryAdminGetAttrResponse{})
-
-func (msg *directoryAdminGetAttrResponse) Marshaler() _bindings.Marshaler {
-	return _mdirectoryAdminGetAttrResponse
-}
-
-type directoryAdminSetAttrRequest struct {
-	_          struct{}       `fidl:"s" fidl_size_v1:"64" fidl_alignment_v1:"0"`
-	Flags      uint32         `fidl:"16" fidl_offset_v1:"0"`
-	Attributes NodeAttributes `fidl:"24" fidl_offset_v1:"8"`
-}
-
-var _mdirectoryAdminSetAttrRequest = _bindings.CreateLazyMarshaler(directoryAdminSetAttrRequest{})
-
-func (msg *directoryAdminSetAttrRequest) Marshaler() _bindings.Marshaler {
-	return _mdirectoryAdminSetAttrRequest
-}
-
-type directoryAdminSetAttrResponse struct {
-	_ struct{} `fidl:"s" fidl_size_v1:"8" fidl_alignment_v1:"0"`
-	S int32    `fidl:"16" fidl_offset_v1:"0"`
-}
-
-var _mdirectoryAdminSetAttrResponse = _bindings.CreateLazyMarshaler(directoryAdminSetAttrResponse{})
-
-func (msg *directoryAdminSetAttrResponse) Marshaler() _bindings.Marshaler {
-	return _mdirectoryAdminSetAttrResponse
-}
-
-type directoryAdminNodeGetFlagsResponse struct {
-	_     struct{} `fidl:"s" fidl_size_v1:"8" fidl_alignment_v1:"0"`
-	S     int32    `fidl:"16" fidl_offset_v1:"0"`
-	Flags uint32   `fidl:"20" fidl_offset_v1:"4"`
-}
-
-var _mdirectoryAdminNodeGetFlagsResponse = _bindings.CreateLazyMarshaler(directoryAdminNodeGetFlagsResponse{})
-
-func (msg *directoryAdminNodeGetFlagsResponse) Marshaler() _bindings.Marshaler {
-	return _mdirectoryAdminNodeGetFlagsResponse
-}
-
-type directoryAdminNodeSetFlagsRequest struct {
-	_     struct{} `fidl:"s" fidl_size_v1:"8" fidl_alignment_v1:"0"`
-	Flags uint32   `fidl:"16" fidl_offset_v1:"0"`
-}
-
-var _mdirectoryAdminNodeSetFlagsRequest = _bindings.CreateLazyMarshaler(directoryAdminNodeSetFlagsRequest{})
-
-func (msg *directoryAdminNodeSetFlagsRequest) Marshaler() _bindings.Marshaler {
-	return _mdirectoryAdminNodeSetFlagsRequest
-}
-
-type directoryAdminNodeSetFlagsResponse struct {
-	_ struct{} `fidl:"s" fidl_size_v1:"8" fidl_alignment_v1:"0"`
-	S int32    `fidl:"16" fidl_offset_v1:"0"`
-}
-
-var _mdirectoryAdminNodeSetFlagsResponse = _bindings.CreateLazyMarshaler(directoryAdminNodeSetFlagsResponse{})
-
-func (msg *directoryAdminNodeSetFlagsResponse) Marshaler() _bindings.Marshaler {
-	return _mdirectoryAdminNodeSetFlagsResponse
-}
-
-type directoryAdminOpenRequest struct {
-	_      struct{}             `fidl:"s" fidl_size_v1:"32" fidl_alignment_v1:"0"`
-	Flags  uint32               `fidl:"16" fidl_offset_v1:"0"`
-	Mode   uint32               `fidl:"20" fidl_offset_v1:"4"`
-	Path   string               `fidl:"24,4096" fidl_offset_v1:"8"`
-	Object NodeInterfaceRequest `fidl:"40,0" fidl_offset_v1:"24"`
-}
-
-var _mdirectoryAdminOpenRequest = _bindings.CreateLazyMarshaler(directoryAdminOpenRequest{})
-
-func (msg *directoryAdminOpenRequest) Marshaler() _bindings.Marshaler {
-	return _mdirectoryAdminOpenRequest
-}
-
-type directoryAdminUnlinkRequest struct {
-	_    struct{} `fidl:"s" fidl_size_v1:"16" fidl_alignment_v1:"0"`
-	Path string   `fidl:"16,4096" fidl_offset_v1:"0"`
-}
-
-var _mdirectoryAdminUnlinkRequest = _bindings.CreateLazyMarshaler(directoryAdminUnlinkRequest{})
-
-func (msg *directoryAdminUnlinkRequest) Marshaler() _bindings.Marshaler {
-	return _mdirectoryAdminUnlinkRequest
-}
-
-type directoryAdminUnlinkResponse struct {
-	_ struct{} `fidl:"s" fidl_size_v1:"8" fidl_alignment_v1:"0"`
-	S int32    `fidl:"16" fidl_offset_v1:"0"`
-}
-
-var _mdirectoryAdminUnlinkResponse = _bindings.CreateLazyMarshaler(directoryAdminUnlinkResponse{})
-
-func (msg *directoryAdminUnlinkResponse) Marshaler() _bindings.Marshaler {
-	return _mdirectoryAdminUnlinkResponse
-}
-
-type directoryAdminReadDirentsRequest struct {
-	_        struct{} `fidl:"s" fidl_size_v1:"8" fidl_alignment_v1:"0"`
-	MaxBytes uint64   `fidl:"16" fidl_offset_v1:"0"`
-}
-
-var _mdirectoryAdminReadDirentsRequest = _bindings.CreateLazyMarshaler(directoryAdminReadDirentsRequest{})
-
-func (msg *directoryAdminReadDirentsRequest) Marshaler() _bindings.Marshaler {
-	return _mdirectoryAdminReadDirentsRequest
-}
-
-type directoryAdminReadDirentsResponse struct {
-	_       struct{} `fidl:"s" fidl_size_v1:"24" fidl_alignment_v1:"0"`
-	S       int32    `fidl:"16" fidl_offset_v1:"0"`
-	Dirents []uint8  `fidl:"24,8192" fidl_offset_v1:"8"`
-}
-
-var _mdirectoryAdminReadDirentsResponse = _bindings.CreateLazyMarshaler(directoryAdminReadDirentsResponse{})
-
-func (msg *directoryAdminReadDirentsResponse) Marshaler() _bindings.Marshaler {
-	return _mdirectoryAdminReadDirentsResponse
-}
-
-type directoryAdminRewindResponse struct {
-	_ struct{} `fidl:"s" fidl_size_v1:"8" fidl_alignment_v1:"0"`
-	S int32    `fidl:"16" fidl_offset_v1:"0"`
-}
-
-var _mdirectoryAdminRewindResponse = _bindings.CreateLazyMarshaler(directoryAdminRewindResponse{})
-
-func (msg *directoryAdminRewindResponse) Marshaler() _bindings.Marshaler {
-	return _mdirectoryAdminRewindResponse
-}
-
-type directoryAdminGetTokenResponse struct {
-	_     struct{}   `fidl:"s" fidl_size_v1:"8" fidl_alignment_v1:"0"`
-	S     int32      `fidl:"16" fidl_offset_v1:"0"`
-	Token _zx.Handle `fidl:"20,1" fidl_offset_v1:"4"`
-}
-
-var _mdirectoryAdminGetTokenResponse = _bindings.CreateLazyMarshaler(directoryAdminGetTokenResponse{})
-
-func (msg *directoryAdminGetTokenResponse) Marshaler() _bindings.Marshaler {
-	return _mdirectoryAdminGetTokenResponse
-}
-
-type directoryAdminRenameRequest struct {
-	_              struct{}   `fidl:"s" fidl_size_v1:"40" fidl_alignment_v1:"0"`
-	Src            string     `fidl:"16,4096" fidl_offset_v1:"0"`
-	DstParentToken _zx.Handle `fidl:"32,0" fidl_offset_v1:"16"`
-	Dst            string     `fidl:"40,4096" fidl_offset_v1:"24"`
-}
-
-var _mdirectoryAdminRenameRequest = _bindings.CreateLazyMarshaler(directoryAdminRenameRequest{})
-
-func (msg *directoryAdminRenameRequest) Marshaler() _bindings.Marshaler {
-	return _mdirectoryAdminRenameRequest
-}
-
-type directoryAdminRenameResponse struct {
-	_ struct{} `fidl:"s" fidl_size_v1:"8" fidl_alignment_v1:"0"`
-	S int32    `fidl:"16" fidl_offset_v1:"0"`
-}
-
-var _mdirectoryAdminRenameResponse = _bindings.CreateLazyMarshaler(directoryAdminRenameResponse{})
-
-func (msg *directoryAdminRenameResponse) Marshaler() _bindings.Marshaler {
-	return _mdirectoryAdminRenameResponse
-}
-
-type directoryAdminLinkRequest struct {
-	_              struct{}   `fidl:"s" fidl_size_v1:"40" fidl_alignment_v1:"0"`
-	Src            string     `fidl:"16,4096" fidl_offset_v1:"0"`
-	DstParentToken _zx.Handle `fidl:"32,0" fidl_offset_v1:"16"`
-	Dst            string     `fidl:"40,4096" fidl_offset_v1:"24"`
-}
-
-var _mdirectoryAdminLinkRequest = _bindings.CreateLazyMarshaler(directoryAdminLinkRequest{})
-
-func (msg *directoryAdminLinkRequest) Marshaler() _bindings.Marshaler {
-	return _mdirectoryAdminLinkRequest
-}
-
-type directoryAdminLinkResponse struct {
-	_ struct{} `fidl:"s" fidl_size_v1:"8" fidl_alignment_v1:"0"`
-	S int32    `fidl:"16" fidl_offset_v1:"0"`
-}
-
-var _mdirectoryAdminLinkResponse = _bindings.CreateLazyMarshaler(directoryAdminLinkResponse{})
-
-func (msg *directoryAdminLinkResponse) Marshaler() _bindings.Marshaler {
-	return _mdirectoryAdminLinkResponse
-}
-
-type directoryAdminWatchRequest struct {
-	_       struct{}    `fidl:"s" fidl_size_v1:"16" fidl_alignment_v1:"0"`
-	Mask    uint32      `fidl:"16" fidl_offset_v1:"0"`
-	Options uint32      `fidl:"20" fidl_offset_v1:"4"`
-	Watcher _zx.Channel `fidl:"24,0" fidl_offset_v1:"8"`
-}
-
-var _mdirectoryAdminWatchRequest = _bindings.CreateLazyMarshaler(directoryAdminWatchRequest{})
-
-func (msg *directoryAdminWatchRequest) Marshaler() _bindings.Marshaler {
-	return _mdirectoryAdminWatchRequest
-}
-
-type directoryAdminWatchResponse struct {
-	_ struct{} `fidl:"s" fidl_size_v1:"8" fidl_alignment_v1:"0"`
-	S int32    `fidl:"16" fidl_offset_v1:"0"`
-}
-
-var _mdirectoryAdminWatchResponse = _bindings.CreateLazyMarshaler(directoryAdminWatchResponse{})
-
-func (msg *directoryAdminWatchResponse) Marshaler() _bindings.Marshaler {
-	return _mdirectoryAdminWatchResponse
-}
-
-type directoryAdminMountRequest struct {
-	_      struct{}           `fidl:"s" fidl_size_v1:"8" fidl_alignment_v1:"0"`
-	Remote DirectoryInterface `fidl:"16" fidl_offset_v1:"0"`
-}
-
-var _mdirectoryAdminMountRequest = _bindings.CreateLazyMarshaler(directoryAdminMountRequest{})
-
-func (msg *directoryAdminMountRequest) Marshaler() _bindings.Marshaler {
-	return _mdirectoryAdminMountRequest
-}
-
-type directoryAdminMountResponse struct {
-	_ struct{} `fidl:"s" fidl_size_v1:"8" fidl_alignment_v1:"0"`
-	S int32    `fidl:"16" fidl_offset_v1:"0"`
-}
-
-var _mdirectoryAdminMountResponse = _bindings.CreateLazyMarshaler(directoryAdminMountResponse{})
-
-func (msg *directoryAdminMountResponse) Marshaler() _bindings.Marshaler {
-	return _mdirectoryAdminMountResponse
-}
-
-type directoryAdminMountAndCreateRequest struct {
-	_      struct{}           `fidl:"s" fidl_size_v1:"32" fidl_alignment_v1:"0"`
-	Remote DirectoryInterface `fidl:"16" fidl_offset_v1:"0"`
-	Name   string             `fidl:"24,255" fidl_offset_v1:"8"`
-	Flags  uint32             `fidl:"40" fidl_offset_v1:"24"`
-}
-
-var _mdirectoryAdminMountAndCreateRequest = _bindings.CreateLazyMarshaler(directoryAdminMountAndCreateRequest{})
-
-func (msg *directoryAdminMountAndCreateRequest) Marshaler() _bindings.Marshaler {
-	return _mdirectoryAdminMountAndCreateRequest
-}
-
-type directoryAdminMountAndCreateResponse struct {
-	_ struct{} `fidl:"s" fidl_size_v1:"8" fidl_alignment_v1:"0"`
-	S int32    `fidl:"16" fidl_offset_v1:"0"`
-}
-
-var _mdirectoryAdminMountAndCreateResponse = _bindings.CreateLazyMarshaler(directoryAdminMountAndCreateResponse{})
-
-func (msg *directoryAdminMountAndCreateResponse) Marshaler() _bindings.Marshaler {
-	return _mdirectoryAdminMountAndCreateResponse
-}
-
-type directoryAdminUnmountResponse struct {
-	_ struct{} `fidl:"s" fidl_size_v1:"8" fidl_alignment_v1:"0"`
-	S int32    `fidl:"16" fidl_offset_v1:"0"`
-}
-
-var _mdirectoryAdminUnmountResponse = _bindings.CreateLazyMarshaler(directoryAdminUnmountResponse{})
-
-func (msg *directoryAdminUnmountResponse) Marshaler() _bindings.Marshaler {
-	return _mdirectoryAdminUnmountResponse
-}
-
-type directoryAdminUnmountNodeResponse struct {
-	_      struct{}           `fidl:"s" fidl_size_v1:"8" fidl_alignment_v1:"0"`
-	S      int32              `fidl:"16" fidl_offset_v1:"0"`
-	Remote DirectoryInterface `fidl:"20" fidl_offset_v1:"4"`
-}
-
-var _mdirectoryAdminUnmountNodeResponse = _bindings.CreateLazyMarshaler(directoryAdminUnmountNodeResponse{})
-
-func (msg *directoryAdminUnmountNodeResponse) Marshaler() _bindings.Marshaler {
-	return _mdirectoryAdminUnmountNodeResponse
-}
-
-type directoryAdminQueryFilesystemResponse struct {
-	_    struct{}        `fidl:"s" fidl_size_v1:"16" fidl_alignment_v1:"0"`
-	S    int32           `fidl:"16" fidl_offset_v1:"0"`
-	Info *FilesystemInfo `fidl:"24" fidl_offset_v1:"8"`
-}
-
-var _mdirectoryAdminQueryFilesystemResponse = _bindings.CreateLazyMarshaler(directoryAdminQueryFilesystemResponse{})
-
-func (msg *directoryAdminQueryFilesystemResponse) Marshaler() _bindings.Marshaler {
-	return _mdirectoryAdminQueryFilesystemResponse
-}
-
-type directoryAdminGetDevicePathResponse struct {
-	_    struct{} `fidl:"s" fidl_size_v1:"24" fidl_alignment_v1:"0"`
-	S    int32    `fidl:"16" fidl_offset_v1:"0"`
-	Path *string  `fidl:"24,4096" fidl_offset_v1:"8"`
-}
-
-var _mdirectoryAdminGetDevicePathResponse = _bindings.CreateLazyMarshaler(directoryAdminGetDevicePathResponse{})
-
-func (msg *directoryAdminGetDevicePathResponse) Marshaler() _bindings.Marshaler {
-	return _mdirectoryAdminGetDevicePathResponse
-}
-
 type DirectoryAdminInterface _bindings.ChannelProxy
 
 // Create another connection to the same remote object.
@@ -4858,9 +4849,6 @@ type DirectoryAdminWithCtx interface {
 
 type DirectoryAdminWithCtxTransitionalBase struct{}
 
-func (_ *DirectoryAdminWithCtxTransitionalBase) NodeGetFlags(ctx_ _bindings.Context) (int32, uint32, error) {
-	panic("Not Implemented")
-}
 func (_ *DirectoryAdminWithCtxTransitionalBase) NodeSetFlags(ctx_ _bindings.Context, flags uint32) (int32, error) {
 	panic("Not Implemented")
 }
