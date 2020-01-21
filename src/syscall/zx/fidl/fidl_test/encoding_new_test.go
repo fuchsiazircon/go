@@ -167,57 +167,6 @@ func TestStrictXUnionWithUnknownData(t *testing.T) {
 		t.Fatalf("Unmarshal() returned %d", errCode)
 	}
 }
-
-func TestReadBothXUnionOrdinals(t *testing.T) {
-	explicitOrdinalBytes := []byte{
-		0x01, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, // explicit ordinal + padding
-		0x08, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, // byte + handle count
-		0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff, // envelope present
-		0xef, 0xbe, 0xad, 0xde, 0x11, 0xba, 0x5e, 0xba, // data
-	}
-
-	var explicitXu StrictXUnion1Struct
-	_, _, err := Unmarshal(explicitOrdinalBytes, nil, &explicitXu)
-	if err != nil {
-		t.Fatalf("Unmarshal() on explicit ordinal xunion failed: %s", err)
-	}
-	if explicitXu.Xu.Which() != StrictXUnion1A {
-		t.Fatalf("Incorrect variant")
-	}
-
-	hashedOrdinalBytes := []byte{
-		0x21, 0xeb, 0x7e, 0x76, 0x00, 0x00, 0x00, 0x00, // hashed ordinal + padding
-		0x08, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, // byte + handle count
-		0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff, // envelope present
-		0xef, 0xbe, 0xad, 0xde, 0x11, 0xba, 0x5e, 0xba, // data
-	}
-
-	var hashedXu StrictXUnion1Struct
-	_, _, err = Unmarshal(hashedOrdinalBytes, nil, &hashedXu)
-	if err != nil {
-		t.Fatalf("Unmarshal() on explicit ordinal failed: %s", err)
-	}
-	if hashedXu.Xu.Which() != StrictXUnion1A {
-		t.Fatalf("Incorrect variant")
-	}
-
-	encodedBytes, _, err := encode(testCtx, &explicitXu)
-	if err != nil {
-		t.Fatalf("Marshal() on explicit ordinal xunion failed : %s", err)
-	}
-	if bytes.Equal(encodedBytes, explicitOrdinalBytes) {
-		t.Fatalf("encode explicit expected=%v actual=%v", explicitOrdinalBytes, encodedBytes)
-	}
-
-	encodedBytes, _, err = encode(testCtx, &hashedXu)
-	if err != nil {
-		t.Fatalf("Marshal() on explicit ordinal xunion failed : %s", err)
-	}
-	if bytes.Equal(encodedBytes, explicitOrdinalBytes) {
-		t.Fatalf("encode explicit expected=%v actual=%v", explicitOrdinalBytes, encodedBytes)
-	}
-}
-
 func TestFlexibleXUnionWithUnknownData(t *testing.T) {
 	input := []byte{
 		0x05, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, // ordinal + padding
