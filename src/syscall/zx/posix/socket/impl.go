@@ -1322,8 +1322,8 @@ const (
 
 type BaseSocketBindResult struct {
 	I_baseSocketBindResultTag `fidl:"x!" fidl_size_v1:"24" fidl_alignment_v1:"8"`
-	Response                  BaseSocketBindResponse `fidl:"1" fidl_hashed_ord:"1" fidl_explicit_ord:"1"`
-	Err                       int32                  `fidl:"2" fidl_hashed_ord:"2" fidl_explicit_ord:"2"`
+	Response                  BaseSocketBindResponse `fidl:"1"`
+	Err                       int32                  `fidl:"2"`
 }
 
 func (_m *BaseSocketBindResult) Which() I_baseSocketBindResultTag {
@@ -1365,8 +1365,8 @@ const (
 
 type BaseSocketConnectResult struct {
 	I_baseSocketConnectResultTag `fidl:"x!" fidl_size_v1:"24" fidl_alignment_v1:"8"`
-	Response                     BaseSocketConnectResponse `fidl:"1" fidl_hashed_ord:"1" fidl_explicit_ord:"1"`
-	Err                          int32                     `fidl:"2" fidl_hashed_ord:"2" fidl_explicit_ord:"2"`
+	Response                     BaseSocketConnectResponse `fidl:"1"`
+	Err                          int32                     `fidl:"2"`
 }
 
 func (_m *BaseSocketConnectResult) Which() I_baseSocketConnectResultTag {
@@ -1408,8 +1408,8 @@ const (
 
 type BaseSocketGetSockNameResult struct {
 	I_baseSocketGetSockNameResultTag `fidl:"x!" fidl_size_v1:"24" fidl_alignment_v1:"8"`
-	Response                         BaseSocketGetSockNameResponse `fidl:"1" fidl_hashed_ord:"1" fidl_explicit_ord:"1"`
-	Err                              int32                         `fidl:"2" fidl_hashed_ord:"2" fidl_explicit_ord:"2"`
+	Response                         BaseSocketGetSockNameResponse `fidl:"1"`
+	Err                              int32                         `fidl:"2"`
 }
 
 func (_m *BaseSocketGetSockNameResult) Which() I_baseSocketGetSockNameResultTag {
@@ -1451,8 +1451,8 @@ const (
 
 type BaseSocketGetPeerNameResult struct {
 	I_baseSocketGetPeerNameResultTag `fidl:"x!" fidl_size_v1:"24" fidl_alignment_v1:"8"`
-	Response                         BaseSocketGetPeerNameResponse `fidl:"1" fidl_hashed_ord:"1" fidl_explicit_ord:"1"`
-	Err                              int32                         `fidl:"2" fidl_hashed_ord:"2" fidl_explicit_ord:"2"`
+	Response                         BaseSocketGetPeerNameResponse `fidl:"1"`
+	Err                              int32                         `fidl:"2"`
 }
 
 func (_m *BaseSocketGetPeerNameResult) Which() I_baseSocketGetPeerNameResultTag {
@@ -1494,8 +1494,8 @@ const (
 
 type BaseSocketSetSockOptResult struct {
 	I_baseSocketSetSockOptResultTag `fidl:"x!" fidl_size_v1:"24" fidl_alignment_v1:"8"`
-	Response                        BaseSocketSetSockOptResponse `fidl:"1" fidl_hashed_ord:"1" fidl_explicit_ord:"1"`
-	Err                             int32                        `fidl:"2" fidl_hashed_ord:"2" fidl_explicit_ord:"2"`
+	Response                        BaseSocketSetSockOptResponse `fidl:"1"`
+	Err                             int32                        `fidl:"2"`
 }
 
 func (_m *BaseSocketSetSockOptResult) Which() I_baseSocketSetSockOptResultTag {
@@ -1537,8 +1537,8 @@ const (
 
 type BaseSocketGetSockOptResult struct {
 	I_baseSocketGetSockOptResultTag `fidl:"x!" fidl_size_v1:"24" fidl_alignment_v1:"8"`
-	Response                        BaseSocketGetSockOptResponse `fidl:"1" fidl_hashed_ord:"1" fidl_explicit_ord:"1"`
-	Err                             int32                        `fidl:"2" fidl_hashed_ord:"2" fidl_explicit_ord:"2"`
+	Response                        BaseSocketGetSockOptResponse `fidl:"1"`
+	Err                             int32                        `fidl:"2"`
 }
 
 func (_m *BaseSocketGetSockOptResult) Which() I_baseSocketGetSockOptResultTag {
@@ -1580,8 +1580,8 @@ const (
 
 type DatagramSocketShutdownResult struct {
 	I_datagramSocketShutdownResultTag `fidl:"x!" fidl_size_v1:"24" fidl_alignment_v1:"8"`
-	Response                          DatagramSocketShutdownResponse `fidl:"1" fidl_hashed_ord:"1" fidl_explicit_ord:"1"`
-	Err                               int32                          `fidl:"2" fidl_hashed_ord:"2" fidl_explicit_ord:"2"`
+	Response                          DatagramSocketShutdownResponse `fidl:"1"`
+	Err                               int32                          `fidl:"2"`
 }
 
 func (_m *DatagramSocketShutdownResult) Which() I_datagramSocketShutdownResultTag {
@@ -1623,8 +1623,8 @@ const (
 
 type DatagramSocketRecvMsgResult struct {
 	I_datagramSocketRecvMsgResultTag `fidl:"x!" fidl_size_v1:"24" fidl_alignment_v1:"8"`
-	Response                         DatagramSocketRecvMsgResponse `fidl:"1" fidl_hashed_ord:"1" fidl_explicit_ord:"1"`
-	Err                              int32                         `fidl:"2" fidl_hashed_ord:"2" fidl_explicit_ord:"2"`
+	Response                         DatagramSocketRecvMsgResponse `fidl:"1"`
+	Err                              int32                         `fidl:"2"`
 }
 
 func (_m *DatagramSocketRecvMsgResult) Which() I_datagramSocketRecvMsgResultTag {
@@ -1666,8 +1666,8 @@ const (
 
 type DatagramSocketSendMsgResult struct {
 	I_datagramSocketSendMsgResultTag `fidl:"x!" fidl_size_v1:"24" fidl_alignment_v1:"8"`
-	Response                         DatagramSocketSendMsgResponse `fidl:"1" fidl_hashed_ord:"1" fidl_explicit_ord:"1"`
-	Err                              int32                         `fidl:"2" fidl_hashed_ord:"2" fidl_explicit_ord:"2"`
+	Response                         DatagramSocketSendMsgResponse `fidl:"1"`
+	Err                              int32                         `fidl:"2"`
 }
 
 func (_m *DatagramSocketSendMsgResult) Which() I_datagramSocketSendMsgResultTag {
@@ -1709,8 +1709,8 @@ const (
 
 type StreamSocketListenResult struct {
 	I_streamSocketListenResultTag `fidl:"x!" fidl_size_v1:"24" fidl_alignment_v1:"8"`
-	Response                      StreamSocketListenResponse `fidl:"1" fidl_hashed_ord:"1" fidl_explicit_ord:"1"`
-	Err                           int32                      `fidl:"2" fidl_hashed_ord:"2" fidl_explicit_ord:"2"`
+	Response                      StreamSocketListenResponse `fidl:"1"`
+	Err                           int32                      `fidl:"2"`
 }
 
 func (_m *StreamSocketListenResult) Which() I_streamSocketListenResultTag {
@@ -1752,8 +1752,8 @@ const (
 
 type StreamSocketAcceptResult struct {
 	I_streamSocketAcceptResultTag `fidl:"x!" fidl_size_v1:"24" fidl_alignment_v1:"8"`
-	Response                      StreamSocketAcceptResponse `fidl:"1" fidl_hashed_ord:"1" fidl_explicit_ord:"1"`
-	Err                           int32                      `fidl:"2" fidl_hashed_ord:"2" fidl_explicit_ord:"2"`
+	Response                      StreamSocketAcceptResponse `fidl:"1"`
+	Err                           int32                      `fidl:"2"`
 }
 
 func (_m *StreamSocketAcceptResult) Which() I_streamSocketAcceptResultTag {
@@ -1795,8 +1795,8 @@ const (
 
 type ProviderSocket2Result struct {
 	I_providerSocket2ResultTag `fidl:"x!" fidl_size_v1:"24" fidl_alignment_v1:"8"`
-	Response                   ProviderSocket2Response `fidl:"1" fidl_hashed_ord:"1" fidl_explicit_ord:"1"`
-	Err                        int32                   `fidl:"2" fidl_hashed_ord:"2" fidl_explicit_ord:"2"`
+	Response                   ProviderSocket2Response `fidl:"1"`
+	Err                        int32                   `fidl:"2"`
 }
 
 func (_m *ProviderSocket2Result) Which() I_providerSocket2ResultTag {

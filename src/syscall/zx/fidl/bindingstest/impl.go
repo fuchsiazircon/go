@@ -643,9 +643,9 @@ const (
 
 type Union1 struct {
 	I_union1Tag `fidl:"x!" fidl_size_v1:"24" fidl_alignment_v1:"8"`
-	A           [3]int8    `fidl:"1" fidl_hashed_ord:"1" fidl_explicit_ord:"1"`
-	B           TestSimple `fidl:"2" fidl_hashed_ord:"2" fidl_explicit_ord:"2"`
-	D           float32    `fidl:"3" fidl_hashed_ord:"3" fidl_explicit_ord:"3"`
+	A           [3]int8    `fidl:"1"`
+	B           TestSimple `fidl:"2"`
+	D           float32    `fidl:"3"`
 }
 
 func (_m *Union1) Which() I_union1Tag {
@@ -699,9 +699,9 @@ const (
 
 type XUnion1AsUnion struct {
 	I_xUnion1AsUnionTag `fidl:"x!" fidl_size_v1:"24" fidl_alignment_v1:"8"`
-	A                   [3]int8    `fidl:"1" fidl_hashed_ord:"1" fidl_explicit_ord:"1"`
-	B                   TestSimple `fidl:"2" fidl_hashed_ord:"2" fidl_explicit_ord:"2"`
-	D                   float32    `fidl:"3" fidl_hashed_ord:"3" fidl_explicit_ord:"3"`
+	A                   [3]int8    `fidl:"1"`
+	B                   TestSimple `fidl:"2"`
+	D                   float32    `fidl:"3"`
 }
 
 func (_m *XUnion1AsUnion) Which() I_xUnion1AsUnionTag {
@@ -754,8 +754,8 @@ const (
 
 type UnionInsideUnion struct {
 	I_unionInsideUnionTag `fidl:"x!" fidl_size_v1:"24" fidl_alignment_v1:"8"`
-	A                     float32        `fidl:"1" fidl_hashed_ord:"1" fidl_explicit_ord:"1"`
-	B                     XUnion1AsUnion `fidl:"2" fidl_hashed_ord:"2" fidl_explicit_ord:"2"`
+	A                     float32        `fidl:"1"`
+	B                     XUnion1AsUnion `fidl:"2"`
 }
 
 func (_m *UnionInsideUnion) Which() I_unionInsideUnionTag {
@@ -799,10 +799,10 @@ const (
 
 type SimpleUnion struct {
 	I_simpleUnionTag `fidl:"x!" fidl_size_v1:"24" fidl_alignment_v1:"8"`
-	I32              int32       `fidl:"1" fidl_hashed_ord:"1" fidl_explicit_ord:"1"`
-	I64              int64       `fidl:"2" fidl_hashed_ord:"2" fidl_explicit_ord:"2"`
-	S                Int64Struct `fidl:"3" fidl_hashed_ord:"3" fidl_explicit_ord:"3"`
-	Str              string      `fidl:"4," fidl_hashed_ord:"4" fidl_explicit_ord:"4"`
+	I32              int32       `fidl:"1"`
+	I64              int64       `fidl:"2"`
+	S                Int64Struct `fidl:"3"`
+	Str              string      `fidl:"4,"`
 }
 
 func (_m *SimpleUnion) Which() I_simpleUnionTag {
@@ -866,8 +866,8 @@ const (
 
 type IpAddressConfig struct {
 	I_ipAddressConfigTag `fidl:"x!" fidl_size_v1:"24" fidl_alignment_v1:"8"`
-	PaddingSize24Align4  [6]uint32 `fidl:"1" fidl_hashed_ord:"1" fidl_explicit_ord:"1"`
-	Dhcp                 bool      `fidl:"2" fidl_hashed_ord:"2" fidl_explicit_ord:"2"`
+	PaddingSize24Align4  [6]uint32 `fidl:"1"`
+	Dhcp                 bool      `fidl:"2"`
 }
 
 func (_m *IpAddressConfig) Which() I_ipAddressConfigTag {
@@ -912,9 +912,9 @@ const (
 type XUnion1 struct {
 	I_xUnion1Tag  `fidl:"x" fidl_size_v1:"24" fidl_alignment_v1:"8"`
 	I_unknownData []byte
-	A             [3]int8    `fidl:"1" fidl_hashed_ord:"416714395" fidl_explicit_ord:"1"`
-	B             TestSimple `fidl:"2" fidl_hashed_ord:"863456686" fidl_explicit_ord:"2"`
-	D             float32    `fidl:"3" fidl_hashed_ord:"1912225229" fidl_explicit_ord:"3"`
+	A             [3]int8    `fidl:"1"`
+	B             TestSimple `fidl:"2"`
+	D             float32    `fidl:"3"`
 }
 
 func (_m *XUnion1) Which() I_xUnion1Tag {
@@ -978,8 +978,8 @@ const (
 type XUnionInsideXUnion struct {
 	I_xUnionInsideXUnionTag `fidl:"x" fidl_size_v1:"24" fidl_alignment_v1:"8"`
 	I_unknownData           []byte
-	A                       float32 `fidl:"1" fidl_hashed_ord:"1100463121" fidl_explicit_ord:"1"`
-	B                       XUnion1 `fidl:"2" fidl_hashed_ord:"796211677" fidl_explicit_ord:"2"`
+	A                       float32 `fidl:"1"`
+	B                       XUnion1 `fidl:"2"`
 }
 
 func (_m *XUnionInsideXUnion) Which() I_xUnionInsideXUnionTag {
@@ -1029,9 +1029,9 @@ const (
 
 type StrictXUnion1 struct {
 	I_strictXUnion1Tag `fidl:"x!" fidl_size_v1:"24" fidl_alignment_v1:"8"`
-	A                  [3]int8    `fidl:"1" fidl_hashed_ord:"1988029217" fidl_explicit_ord:"1"`
-	B                  TestSimple `fidl:"2" fidl_hashed_ord:"1259078458" fidl_explicit_ord:"2"`
-	D                  float32    `fidl:"3" fidl_hashed_ord:"881204552" fidl_explicit_ord:"3"`
+	A                  [3]int8    `fidl:"1"`
+	B                  TestSimple `fidl:"2"`
+	D                  float32    `fidl:"3"`
 }
 
 func (_m *StrictXUnion1) Which() I_strictXUnion1Tag {
