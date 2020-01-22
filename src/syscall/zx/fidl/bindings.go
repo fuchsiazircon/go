@@ -138,9 +138,11 @@ func (b *Binding) Init(errHandler func(error)) error {
 func (b *Binding) dispatch() (shouldWait bool, err error) {
 	respb := messageBytesPool.Get().([]byte)
 	resph := messageHandlesPool.Get().([]zx.Handle)
+	resphd := messageHandleDispositionsPool.Get().([]zx.HandleDisposition)
 
 	defer messageBytesPool.Put(respb)
 	defer messageHandlesPool.Put(resph)
+	defer messageHandleDispositionsPool.Put(resphd)
 
 	nb, nh, err := b.Channel.Read(respb, resph, 0)
 	if err != nil {
@@ -185,7 +187,16 @@ func (b *Binding) dispatch() (shouldWait bool, err error) {
 		if err != nil {
 			return false, err
 		}
-		if err := b.Channel.Write(respb[:cnb], resph[:cnh], 0); err != nil {
+		for i, handle := range resph[:cnh] {
+			resphd[i] = zx.HandleDisposition{
+				Operation: zx.HandleOpMove,
+				Handle:    handle,
+				Type:      zx.ObjectTypeNone,
+				Rights:    zx.RightSameRights,
+				Result:    zx.ErrOk,
+			}
+		}
+		if err := b.Channel.WriteEtc(respb[:cnb], resphd[:cnh], 0); err != nil {
 			return false, err
 		}
 	}
