@@ -13,7 +13,7 @@ pushd "$FUCHSIA_DIR"
 
 ./scripts/fx build garnet/go/src/fidl
 
-tmpout=$(mktemp -d 2>/dev/null || mktemp -d -t 'tmpout')
+tmpout=$(mktemp -d 2> /dev/null || mktemp -d -t 'tmpout')
 ir_file="${tmpout}/out.json"
 
 trap 'rm -rf -- "${tmpout}" && popd > /dev/null' EXIT
@@ -22,13 +22,13 @@ trap 'rm -rf -- "${tmpout}" && popd > /dev/null' EXIT
 # $1 = directory where fidl file is found.
 # $2 =  output of subdirectory of syscall/zx
 # $3..n = additional arguments needed to generate this target.
-function generate_file {
+function generate_file() {
   local source_dir=$1
   shift
   local package_dir=$1
   shift
   out_file=third_party/go/src/syscall/zx/"${package_dir}"/impl.go
-  copyright_line=$(grep -E "^// Copyright [0-9]+" "${out_file}" || \
+  copyright_line=$(grep -E "^// Copyright [0-9]+" "${out_file}" ||
     echo "// Copyright $(date +%Y) The Fuchsia Authors. All rights reserved.")
   ./out/default.zircon/tools/fidlc \
     --json "${ir_file}" \
@@ -64,3 +64,8 @@ generate_file zircon/system/fidl/fuchsia-io io \
 generate_file zircon/system/fidl/fuchsia-posix-socket posix/socket \
   --files zircon/system/fidl/fuchsia-mem/*.fidl \
   --files zircon/system/fidl/fuchsia-io/*.fidl
+generate_file zircon/system/fidl/fuchsia-hardware-ethernet hardware/ethernet
+generate_file zircon/system/fidl/fuchsia-net net
+generate_file zircon/system/fidl/fuchsia-net-stack net/stack \
+  --files zircon/system/fidl/fuchsia-hardware-ethernet/*.fidl \
+  --files zircon/system/fidl/fuchsia-net/*.fidl
