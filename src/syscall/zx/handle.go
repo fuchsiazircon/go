@@ -243,6 +243,13 @@ func handlePtr(data []Handle) *Handle {
 	return nil
 }
 
+func handleDispositionPtr(data []HandleDisposition) *HandleDisposition {
+	if len(data) > 0 {
+		return &data[0]
+	}
+	return nil
+}
+
 func (c *Channel) Read(data []byte, handles []Handle, flags uint32) (numBytes, numHandles uint32, _ error) {
 	numBytes = uint32(len(data))
 	numHandles = uint32(len(handles))
@@ -255,6 +262,13 @@ func (c *Channel) Read(data []byte, handles []Handle, flags uint32) (numBytes, n
 func (c *Channel) Write(data []byte, handles []Handle, flags uint32) error {
 	if status := Sys_channel_write(Handle(*c), flags, bytesPtr(data), uint32(len(data)), handlePtr(handles), uint32(len(handles))); status != ErrOk {
 		return &Error{Status: status, Text: "zx.Channel.Write"}
+	}
+	return nil
+}
+
+func (c *Channel) WriteEtc(data []byte, handleDispositions []HandleDisposition, flags uint32) error {
+	if status := Sys_channel_write_etc(Handle(*c), flags, bytesPtr(data), uint32(len(data)), handleDispositionPtr(handleDispositions), uint32(len(handleDispositions))); status != ErrOk {
+		return &Error{Status: status, Text: "zx.Channel.WriteEtc"}
 	}
 	return nil
 }
