@@ -6,6 +6,7 @@ package net
 
 import (
 	"context"
+	"fmt"
 	"sync"
 	"syscall"
 	"syscall/zx"
@@ -136,10 +137,12 @@ func dialFuchsia(ctx context.Context, net string, laddr, raddr sockaddr) (fd *ne
 			}
 		}
 		if raddr != nil {
+			fmt.Printf("dialFuchsia: raddr: %+v\n", raddr)
 			addr, port, zone, err := raddr.sockaddr(family)
 			if err != nil {
 				return nil, err
 			}
+			fmt.Printf("dialFuchsia: addr: %v, port: %v, zone: %v\n", addr, port, zone)
 			b := make([]byte, mxnet.SockaddrLen)
 			addrlen, err := mxnet.EncodeSockaddr(b, addr, port, zone)
 			if err != nil {
