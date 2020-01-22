@@ -4,6 +4,9 @@
 
 package net
 
+// #include <net/if.h>
+import "C"
+
 import (
 	"errors"
 	"sync"
@@ -239,18 +242,16 @@ func (zc *ipv6ZoneCache) index(name string) int {
 	if name == "" {
 		return 0
 	}
-	updated := zoneCache.update(nil, false)
-	zoneCache.RLock()
-	index, ok := zoneCache.toIndex[name]
-	zoneCache.RUnlock()
-	if !ok && !updated {
-		zoneCache.update(nil, true)
-		zoneCache.RLock()
-		index, ok = zoneCache.toIndex[name]
-		zoneCache.RUnlock()
+	// TODO(39401): call fuchsia.net.stack.Stack.GetInterfaces in interface_stub.go
+	// to implement update, and revert the code below.
+	index := int(C.if_nametoindex(C.CString(name)))
+	if index != 0 {
+		return index
 	}
-	if !ok { // last resort
-		index, _, _ = dtoi(name)
+	// last resort
+	index, _, ok := dtoi(name)
+	if !ok {
+		return 0
 	}
 	return index
 }
