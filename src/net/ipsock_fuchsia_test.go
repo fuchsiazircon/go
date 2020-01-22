@@ -49,9 +49,10 @@ func TestIPToSockaddr(t *testing.T) {
 			want{"", 0, 0, true},
 		},
 		{
-			"v6 with non-numeric zone ignored",
-			inArgs{syscall.AF_INET6, ParseIP("fe80::1"), 443, "zone"},
-			want{mxnet.Addr([]byte{0xfe, 0x80, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1}), 443, 0, false},
+			"v6 with non-numeric zone converted",
+			// This test runs in a sandbox with interface 'lo' with index 1.
+			inArgs{syscall.AF_INET6, ParseIP("fe80::1"), 443, "lo"},
+			want{mxnet.Addr([]byte{0xfe, 0x80, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1}), 443, 1, false},
 		},
 		{
 			"v6 with numeric zone handled properly",

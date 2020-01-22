@@ -64,3 +64,8 @@ generate_file zircon/system/fidl/fuchsia-io io \
 generate_file zircon/system/fidl/fuchsia-posix-socket posix/socket \
   --files zircon/system/fidl/fuchsia-mem/*.fidl \
   --files zircon/system/fidl/fuchsia-io/*.fidl
+generate_file zircon/system/fidl/fuchsia-hardware-ethernet hardware/ethernet
+generate_file zircon/system/fidl/fuchsia-net net
+generate_file zircon/system/fidl/fuchsia-net-stack net/stack \
+  --files zircon/system/fidl/fuchsia-hardware-ethernet/*.fidl \
+  --files zircon/system/fidl/fuchsia-net/*.fidl
