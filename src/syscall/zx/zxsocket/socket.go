@@ -14,7 +14,7 @@ import (
 	"syscall/zx/fdio"
 	fidlIo "syscall/zx/io"
 	"syscall/zx/mxnet"
-	"syscall/zx/net"
+	"syscall/zx/posix/socket"
 	"syscall/zx/zxwait"
 )
 
@@ -41,7 +41,7 @@ type Socket interface {
 }
 
 // NewSocket creates a new Socket.
-func NewSocket(base net.BaseSocketInterface) (Socket, error) {
+func NewSocket(base socket.BaseSocketInterface) (Socket, error) {
 	info, err := base.Describe()
 	if err != nil {
 		return nil, err
@@ -51,12 +51,12 @@ func NewSocket(base net.BaseSocketInterface) (Socket, error) {
 		return nil, &zx.Error{Status: zx.ErrInternal, Text: "zxsocket.NewSocket"}
 	case fidlIo.NodeInfoDatagramSocket:
 		return &DatagramSocket{
-			client: net.DatagramSocketInterface{Channel: base.Channel},
+			client: socket.DatagramSocketInterface{Channel: base.Channel},
 			event:  info.DatagramSocket.Event,
 		}, nil
 	case fidlIo.NodeInfoStreamSocket:
 		return &StreamSocket{
-			client: net.StreamSocketInterface{Channel: base.Channel},
+			client: socket.StreamSocketInterface{Channel: base.Channel},
 			socket: info.StreamSocket.Socket,
 		}, nil
 	default:
@@ -122,75 +122,75 @@ func (*stub) Rewind() error {
 	return &zx.Error{Status: zx.ErrNotSupported, Text: "zxsocket.Socket.Rewind"}
 }
 
-func bind(client net.BaseSocket, addr []byte) error {
+func bind(client socket.BaseSocket, addr []byte) error {
 	result, err := client.Bind(addr)
 	if err != nil {
 		return err
 	}
 	switch result.Which() {
-	case net.BaseSocketBindResultErr:
+	case socket.BaseSocketBindResultErr:
 		return syscall.Errno(result.Err)
-	case net.BaseSocketBindResultResponse:
+	case socket.BaseSocketBindResultResponse:
 		return nil
 	default:
 		panic("unreachable")
 	}
 }
 
-func connect(client net.BaseSocket, addr []byte) error {
+func connect(client socket.BaseSocket, addr []byte) error {
 	result, err := client.Connect(addr)
 	if err != nil {
 		return err
 	}
 	switch result.Which() {
-	case net.BaseSocketConnectResultErr:
+	case socket.BaseSocketConnectResultErr:
 		return syscall.Errno(result.Err)
-	case net.BaseSocketConnectResultResponse:
+	case socket.BaseSocketConnectResultResponse:
 		return nil
 	default:
 		panic("unreachable")
 	}
 }
 
-func getPeerName(client net.BaseSocket) (mxnet.Addr, uint16, error) {
+func getPeerName(client socket.BaseSocket) (mxnet.Addr, uint16, error) {
 	result, err := client.GetPeerName()
 	if err != nil {
 		return "", 0, err
 	}
 	switch result.Which() {
-	case net.BaseSocketGetPeerNameResultErr:
+	case socket.BaseSocketGetPeerNameResultErr:
 		return "", 0, syscall.Errno(result.Err)
-	case net.BaseSocketGetPeerNameResultResponse:
+	case socket.BaseSocketGetPeerNameResultResponse:
 		return mxnet.DecodeSockaddr(result.Response.Addr)
 	default:
 		panic("unreachable")
 	}
 }
 
-func getSockName(client net.BaseSocket) (mxnet.Addr, uint16, error) {
+func getSockName(client socket.BaseSocket) (mxnet.Addr, uint16, error) {
 	result, err := client.GetSockName()
 	if err != nil {
 		return "", 0, err
 	}
 	switch result.Which() {
-	case net.BaseSocketGetSockNameResultErr:
+	case socket.BaseSocketGetSockNameResultErr:
 		return "", 0, syscall.Errno(result.Err)
-	case net.BaseSocketGetSockNameResultResponse:
+	case socket.BaseSocketGetSockNameResultResponse:
 		return mxnet.DecodeSockaddr(result.Response.Addr)
 	default:
 		panic("unreachable")
 	}
 }
 
-func setSockOpt(client net.BaseSocket, level int16, optname int16, optval []uint8) error {
+func setSockOpt(client socket.BaseSocket, level int16, optname int16, optval []uint8) error {
 	result, err := client.SetSockOpt(level, optname, optval)
 	if err != nil {
 		return err
 	}
 	switch result.Which() {
-	case net.BaseSocketSetSockOptResultErr:
+	case socket.BaseSocketSetSockOptResultErr:
 		return syscall.Errno(result.Err)
-	case net.BaseSocketSetSockOptResultResponse:
+	case socket.BaseSocketSetSockOptResultResponse:
 		return nil
 	default:
 		panic("unreachable")
@@ -228,7 +228,7 @@ func (err *closeError) Error() string {
 	return errStr
 }
 
-func closeBase(client net.BaseSocket) error {
+func closeBase(client socket.BaseSocket) error {
 	status, err := client.Close()
 	if err != nil {
 		return err
@@ -243,7 +243,7 @@ func closeBase(client net.BaseSocket) error {
 type DatagramSocket struct {
 	stub
 
-	client net.DatagramSocketInterface
+	client socket.DatagramSocketInterface
 	event  zx.Handle
 }
 
@@ -279,7 +279,7 @@ func (s *DatagramSocket) recvMsg(addrLen, dataLen uint32) (addr, data []byte, er
 			return nil, nil, err
 		}
 		switch result.Which() {
-		case net.DatagramSocketRecvMsgResultErr:
+		case socket.DatagramSocketRecvMsgResultErr:
 			if err := syscall.Errno(result.Err); err != syscall.EAGAIN {
 				return nil, nil, err
 			}
@@ -296,7 +296,7 @@ func (s *DatagramSocket) recvMsg(addrLen, dataLen uint32) (addr, data []byte, er
 			}
 			panic("unreachable")
 
-		case net.DatagramSocketRecvMsgResultResponse:
+		case socket.DatagramSocketRecvMsgResultResponse:
 			return result.Response.Addr, result.Response.Data, nil
 		default:
 			panic("unreachable")
@@ -324,9 +324,9 @@ func (s *DatagramSocket) sendMsg(addr, data []byte) (int, error) {
 		return 0, err
 	}
 	switch result.Which() {
-	case net.DatagramSocketSendMsgResultErr:
+	case socket.DatagramSocketSendMsgResultErr:
 		return 0, syscall.Errno(result.Err)
-	case net.DatagramSocketShutdownResultResponse:
+	case socket.DatagramSocketShutdownResultResponse:
 		return int(result.Response.Len), nil
 	default:
 		panic("unreachable")
@@ -369,7 +369,7 @@ func (s *DatagramSocket) Write(data []byte) (int, error) {
 type StreamSocket struct {
 	stub
 
-	client net.StreamSocketInterface
+	client socket.StreamSocketInterface
 	socket zx.Socket
 }
 
@@ -405,10 +405,10 @@ func (s *StreamSocket) Accept(flags int16) (*StreamSocket, error) {
 		return nil, err
 	}
 	switch result.Which() {
-	case net.StreamSocketAcceptResultErr:
+	case socket.StreamSocketAcceptResultErr:
 		return nil, syscall.Errno(result.Err)
-	case net.StreamSocketAcceptResultResponse:
-		newS, err := NewSocket(net.BaseSocketInterface{Channel: result.Response.S.Channel})
+	case socket.StreamSocketAcceptResultResponse:
+		newS, err := NewSocket(socket.BaseSocketInterface{Channel: result.Response.S.Channel})
 		if err != nil {
 			return nil, err
 		}
@@ -425,9 +425,9 @@ func (s *StreamSocket) Listen(backlog int16) error {
 		return err
 	}
 	switch result.Which() {
-	case net.StreamSocketListenResultErr:
+	case socket.StreamSocketListenResultErr:
 		return syscall.Errno(result.Err)
-	case net.StreamSocketListenResultResponse:
+	case socket.StreamSocketListenResultResponse:
 		return nil
 	default:
 		panic("unreachable")

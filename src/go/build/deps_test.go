@@ -64,7 +64,7 @@ var pkgDeps = map[string][]string{
 		"syscall/zx/io",
 		"syscall/zx/mem",
 		"syscall/zx/mxnet",
-		"syscall/zx/net",
+		"syscall/zx/posix/socket",
 		"syscall/zx/zxsocket",
 		"syscall/zx/zxwait",
 	},
@@ -166,7 +166,7 @@ var pkgDeps = map[string][]string{
 	"syscall/zx/io":                {"L0"},
 	"syscall/zx/mem":               {"L0"},
 	"syscall/zx/mxnet":             {"L0"},
-	"syscall/zx/net":               {"L0"},
+	"syscall/zx/posix/socket":      {"L0"},
 	"syscall/zx/zxsocket":          {"L0", "strconv", "syscall"},
 	"syscall/zx/zxwait":            {"L0"},
 

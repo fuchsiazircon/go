@@ -600,6 +600,39 @@ func (msg *TestUcharEnumVec) Marshaler() _bindings.Marshaler {
 	return _mTestUcharEnumVec
 }
 
+type test1EchoRequest struct {
+	_  struct{} `fidl:"s" fidl_size_v1:"16" fidl_alignment_v1:"8"`
+	In *string  `fidl:"0," fidl_offset_v1:"0"`
+}
+
+var _mtest1EchoRequest = _bindings.CreateLazyMarshaler(test1EchoRequest{})
+
+func (msg *test1EchoRequest) Marshaler() _bindings.Marshaler {
+	return _mtest1EchoRequest
+}
+
+type test1EchoResponse struct {
+	_   struct{} `fidl:"s" fidl_size_v1:"16" fidl_alignment_v1:"8"`
+	Out *string  `fidl:"0," fidl_offset_v1:"0"`
+}
+
+var _mtest1EchoResponse = _bindings.CreateLazyMarshaler(test1EchoResponse{})
+
+func (msg *test1EchoResponse) Marshaler() _bindings.Marshaler {
+	return _mtest1EchoResponse
+}
+
+type test1SurpriseResponse struct {
+	_   struct{} `fidl:"s" fidl_size_v1:"16" fidl_alignment_v1:"8"`
+	Foo string   `fidl:"0," fidl_offset_v1:"0"`
+}
+
+var _mtest1SurpriseResponse = _bindings.CreateLazyMarshaler(test1SurpriseResponse{})
+
+func (msg *test1SurpriseResponse) Marshaler() _bindings.Marshaler {
+	return _mtest1SurpriseResponse
+}
+
 type I_union1Tag uint64
 
 const (
@@ -1220,39 +1253,6 @@ const (
 	Test1SurpriseOrdinal         uint64 = 0x4bd66e7200000000
 	Test1SurpriseGenOrdinal      uint64 = 0xf93fd4731796fd9
 )
-
-type test1EchoRequest struct {
-	_  struct{} `fidl:"s" fidl_size_v1:"16" fidl_alignment_v1:"0"`
-	In *string  `fidl:"16," fidl_offset_v1:"0"`
-}
-
-var _mtest1EchoRequest = _bindings.CreateLazyMarshaler(test1EchoRequest{})
-
-func (msg *test1EchoRequest) Marshaler() _bindings.Marshaler {
-	return _mtest1EchoRequest
-}
-
-type test1EchoResponse struct {
-	_   struct{} `fidl:"s" fidl_size_v1:"16" fidl_alignment_v1:"0"`
-	Out *string  `fidl:"16," fidl_offset_v1:"0"`
-}
-
-var _mtest1EchoResponse = _bindings.CreateLazyMarshaler(test1EchoResponse{})
-
-func (msg *test1EchoResponse) Marshaler() _bindings.Marshaler {
-	return _mtest1EchoResponse
-}
-
-type test1SurpriseResponse struct {
-	_   struct{} `fidl:"s" fidl_size_v1:"16" fidl_alignment_v1:"0"`
-	Foo string   `fidl:"16," fidl_offset_v1:"0"`
-}
-
-var _mtest1SurpriseResponse = _bindings.CreateLazyMarshaler(test1SurpriseResponse{})
-
-func (msg *test1SurpriseResponse) Marshaler() _bindings.Marshaler {
-	return _mtest1SurpriseResponse
-}
 
 type Test1Interface _bindings.ChannelProxy
 

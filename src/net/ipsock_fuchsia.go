@@ -12,7 +12,7 @@ import (
 	"syscall/zx/fdio"
 	"syscall/zx/fidl"
 	"syscall/zx/mxnet"
-	zxnet "syscall/zx/net"
+	"syscall/zx/posix/socket"
 	"syscall/zx/zxsocket"
 	"time"
 )
@@ -68,7 +68,7 @@ func getProvider() zx.Handle {
 	defer socketProvider.mu.Unlock()
 	if socketProvider.h == zx.HandleInvalid {
 		if c0, c1, err := zx.NewChannel(0); err == nil {
-			if err := fdio.ServiceConnect("/svc/"+zxnet.ProviderName, zx.Handle(c0)); err == nil {
+			if err := fdio.ServiceConnect("/svc/"+socket.ProviderName, zx.Handle(c0)); err == nil {
 				socketProvider.h = zx.Handle(c1)
 			}
 		}
@@ -84,12 +84,12 @@ func dialFuchsia(ctx context.Context, net string, laddr, raddr sockaddr) (fd *ne
 		sotype = syscall.SOCK_DGRAM
 	}
 
-	var sp zxnet.ProviderInterface
+	var sp socket.ProviderInterface
 	// Wait for the network stack to publish the socket device.
 	// See similar logic in zircon/system/ulib/fdio/bsdsocket.c.
 	for i := 0; i < 40; i++ {
 		if h := getProvider(); h.IsValid() {
-			sp = zxnet.ProviderInterface(fidl.ChannelProxy{Channel: zx.Channel(h)})
+			sp = socket.ProviderInterface(fidl.ChannelProxy{Channel: zx.Channel(h)})
 			break
 		}
 		time.Sleep(250 * time.Millisecond)
@@ -99,9 +99,9 @@ func dialFuchsia(ctx context.Context, net string, laddr, raddr sockaddr) (fd *ne
 		return nil, err
 	}
 	switch result.Which() {
-	case zxnet.ProviderSocket2ResultErr:
+	case socket.ProviderSocket2ResultErr:
 		return nil, syscall.Errno(result.Err)
-	case zxnet.ProviderSocket2ResultResponse:
+	case socket.ProviderSocket2ResultResponse:
 		sock, err := zxsocket.NewSocket(result.Response.S)
 		if err != nil {
 			return nil, err

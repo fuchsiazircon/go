@@ -1,3 +1,3 @@
 //+build !fuchsia
 
-package net
+package socket
