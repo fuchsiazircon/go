@@ -129,9 +129,11 @@ func unmarshalForOrdinal(ordinal uint64, respb []byte, resph []zx.Handle, resp M
 func (p *ChannelProxy) Send(ordinal uint64, req Message) error {
 	respb := messageBytesPool.Get().([]byte)
 	resph := messageHandlesPool.Get().([]zx.Handle)
+	resphd := messageHandleDispositionsPool.Get().([]zx.HandleDisposition)
 
 	defer messageBytesPool.Put(respb)
 	defer messageHandlesPool.Put(resph)
+	defer messageHandleDispositionsPool.Put(resphd)
 
 	// Marshal the message into the buffer.
 	reqHeader := newCtx().NewHeader()
@@ -141,10 +143,19 @@ func (p *ChannelProxy) Send(ordinal uint64, req Message) error {
 	if err != nil {
 		return err
 	}
+	for i, handle := range resph[:nh] {
+		resphd[i] = zx.HandleDisposition{
+			Operation: zx.HandleOpMove,
+			Handle:    handle,
+			Type:      zx.ObjectTypeNone,
+			Rights:    zx.RightSameRights,
+			Result:    zx.ErrOk,
+		}
+	}
 
 	// Write the encoded bytes to the channel.
 	return withRetry(func() error {
-		return p.Channel.Write(respb[:nb], resph[:nh], 0)
+		return p.Channel.WriteEtc(respb[:nb], resphd[:nh], 0)
 	}, *p.Channel.Handle(), zx.SignalChannelWritable, zx.SignalChannelPeerClosed)
 }
 

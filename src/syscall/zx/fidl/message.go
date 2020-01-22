@@ -28,6 +28,14 @@ var messageHandlesPool = sync.Pool{
 	},
 }
 
+// messageHandlesPool is a pool of buffers that can fit the handle dispositions
+// for a FIDL message.
+var messageHandleDispositionsPool = sync.Pool{
+	New: func() interface{} {
+		return make([]zx.HandleDisposition, zx.ChannelMaxMessageHandles)
+	},
+}
+
 // MarshalHeaderThenMessage marshals a transactional message
 // (see https://fuchsia.googlesource.com/fuchsia/+/master/docs/development/languages/fidl/reference/wire-format/README.md#messages-for-transactions).
 // It marshals a `MessageHeader`, optionally followed by a `Message` (body).
