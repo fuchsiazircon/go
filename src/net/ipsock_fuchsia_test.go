@@ -48,9 +48,10 @@ func TestIPToSockaddr(t *testing.T) {
 			inArgs{syscall.AF_INET, IP([]byte{1}), 6697, ""},
 			want{"", 0, 0, true},
 		},
+		// TODO(jayzhuang): fix this test when https://fuchsia-review.googlesource.com/c/fuchsia/+/353649 is submitted.
 		{
 			"v6 with non-numeric zone ignored",
-			inArgs{syscall.AF_INET6, ParseIP("fe80::1"), 443, "zone"},
+			inArgs{syscall.AF_INET6, ParseIP("fe80::1"), 443, "lo"},
 			want{mxnet.Addr([]byte{0xfe, 0x80, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1}), 443, 0, false},
 		},
 		{
