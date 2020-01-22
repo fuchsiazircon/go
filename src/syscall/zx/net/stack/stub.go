@@ -1,0 +1,3 @@
+//+build !fuchsia
+
+package stack
