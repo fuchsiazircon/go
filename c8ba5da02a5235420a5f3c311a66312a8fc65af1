@@ -22,6 +22,30 @@
       "revId": "c8ba5da02a5235420a5f3c311a66312a8fc65af1",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7c809437_ac9e3d5c",
+        "filename": "src/net/interface_fuchsia.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 46390
+      },
+      "writtenOn": "2020-01-23T18:23:58Z",
+      "side": 1,
+      "message": "I prefer less indentation (at the cost of duplicating one line here), but I don\u0027t feel too strong, so made the change",
+      "parentUuid": "1e0cda9e_a5659a54",
+      "range": {
+        "startLine": 25,
+        "startChar": 1,
+        "endLine": 27,
+        "endChar": 2
+      },
+      "revId": "c8ba5da02a5235420a5f3c311a66312a8fc65af1",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
     }
   ]
 }

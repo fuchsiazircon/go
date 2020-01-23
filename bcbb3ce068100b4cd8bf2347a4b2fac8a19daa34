@@ -308,6 +308,30 @@
     },
     {
       "key": {
+        "uuid": "fbc58dcc_0cb58cb9",
+        "filename": "src/net/interface_fuchsia.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 53,
+      "author": {
+        "id": 46390
+      },
+      "writtenOn": "2020-01-23T18:23:58Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "6093f72d_d10e8696",
+      "range": {
+        "startLine": 53,
+        "startChar": 11,
+        "endLine": 53,
+        "endChar": 20
+      },
+      "revId": "bcbb3ce068100b4cd8bf2347a4b2fac8a19daa34",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "73bf1ff1_044cd769",
         "filename": "src/net/interface_fuchsia.go",
         "patchSetId": 5
@@ -379,6 +403,30 @@
     },
     {
       "key": {
+        "uuid": "d0bcea01_da3b6dfa",
+        "filename": "src/net/interface_fuchsia.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 69,
+      "author": {
+        "id": 46390
+      },
+      "writtenOn": "2020-01-23T18:23:58Z",
+      "side": 1,
+      "message": "moved them inside the function",
+      "parentUuid": "578cda0a_fa043906",
+      "range": {
+        "startLine": 69,
+        "startChar": 5,
+        "endLine": 69,
+        "endChar": 23
+      },
+      "revId": "bcbb3ce068100b4cd8bf2347a4b2fac8a19daa34",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "7d73e448_0747e4c6",
         "filename": "src/net/ipsock_fuchsia_test.go",
         "patchSetId": 5
@@ -390,6 +438,30 @@
       "writtenOn": "2020-01-23T18:09:14Z",
       "side": 1,
       "message": "should we keep this test case? what happens when the non-numeric zone doesn\u0027t match any interface?",
+      "range": {
+        "startLine": 52,
+        "startChar": 6,
+        "endLine": 54,
+        "endChar": 33
+      },
+      "revId": "bcbb3ce068100b4cd8bf2347a4b2fac8a19daa34",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c3d29506_e5d29ace",
+        "filename": "src/net/ipsock_fuchsia_test.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 54,
+      "author": {
+        "id": 46390
+      },
+      "writtenOn": "2020-01-23T18:23:58Z",
+      "side": 1,
+      "message": "this test only executes on fuchsia, do we control the sandbox where it\u0027s run (lo is always 1)? I prefer keeping it if possible?",
+      "parentUuid": "7d73e448_0747e4c6",
       "range": {
         "startLine": 52,
         "startChar": 6,
