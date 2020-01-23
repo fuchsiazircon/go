@@ -471,6 +471,30 @@
       "revId": "bcbb3ce068100b4cd8bf2347a4b2fac8a19daa34",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "32b16b54_805075c4",
+        "filename": "src/net/ipsock_fuchsia_test.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 54,
+      "author": {
+        "id": 30935
+      },
+      "writtenOn": "2020-01-23T18:26:17Z",
+      "side": 1,
+      "message": "sorry - i meant to ask \"do we need to keep the old test case, before this modification\".\n\nin other words, you have removed a test case here and replaced it with this new one - do we need to keep the old one as well?",
+      "parentUuid": "c3d29506_e5d29ace",
+      "range": {
+        "startLine": 52,
+        "startChar": 6,
+        "endLine": 54,
+        "endChar": 33
+      },
+      "revId": "bcbb3ce068100b4cd8bf2347a4b2fac8a19daa34",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
     }
   ]
 }
