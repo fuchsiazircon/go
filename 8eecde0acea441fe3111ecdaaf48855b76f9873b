@@ -1,0 +1,55 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "5d1394f3_f93e1620",
+        "filename": "src/syscall/zx/fidl/interface.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 142,
+      "author": {
+        "id": 31168
+      },
+      "writtenOn": "2020-01-23T16:36:43Z",
+      "side": 1,
+      "message": "Have you considered introducing MarshalHeaderThenMessageEtc which would take handle disposition slice instead?\n\nAs we move to zx_channel_read_etc and zx_channel_call_etc, we will only deal with `[]zx.HandleDisposition` in the bindings.",
+      "revId": "8eecde0acea441fe3111ecdaaf48855b76f9873b",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "31ab83ad_0d8e3fab",
+        "filename": "src/syscall/zx/fidl/interface.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 152,
+      "author": {
+        "id": 31168
+      },
+      "writtenOn": "2020-01-23T16:36:43Z",
+      "side": 1,
+      "message": "Does this need to be filled in? What does it mean to give a result when doing a zx_channel_write_etc?",
+      "revId": "8eecde0acea441fe3111ecdaaf48855b76f9873b",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e60c6669_f51310a1",
+        "filename": "src/syscall/zx/fidl/message.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 31168
+      },
+      "writtenOn": "2020-01-23T16:36:43Z",
+      "side": 1,
+      "message": "Ideally, we should get to having only one pool and avoid copying between one representation and the other.",
+      "revId": "8eecde0acea441fe3111ecdaaf48855b76f9873b",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    }
+  ]
+}
