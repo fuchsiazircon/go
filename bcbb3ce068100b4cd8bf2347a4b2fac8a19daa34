@@ -495,6 +495,30 @@
       "revId": "bcbb3ce068100b4cd8bf2347a4b2fac8a19daa34",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2f461e53_e77d7ac1",
+        "filename": "src/net/ipsock_fuchsia_test.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 54,
+      "author": {
+        "id": 46390
+      },
+      "writtenOn": "2020-01-23T18:33:14Z",
+      "side": 1,
+      "message": "oh! I definitely misread your comment.\n\nYeah keeping it makes sense, ipToSockaddr looks up the name in zonecache, which returns 0 in case of a cache miss, so it will ignore unknown zone names.",
+      "parentUuid": "32b16b54_805075c4",
+      "range": {
+        "startLine": 52,
+        "startChar": 6,
+        "endLine": 54,
+        "endChar": 33
+      },
+      "revId": "bcbb3ce068100b4cd8bf2347a4b2fac8a19daa34",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
     }
   ]
 }
