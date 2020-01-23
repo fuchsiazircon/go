@@ -519,6 +519,30 @@
       "revId": "bcbb3ce068100b4cd8bf2347a4b2fac8a19daa34",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "6b23f536_00e3e0bb",
+        "filename": "src/net/ipsock_fuchsia_test.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 54,
+      "author": {
+        "id": 30935
+      },
+      "writtenOn": "2020-01-23T18:37:16Z",
+      "side": 1,
+      "message": "Thanks!",
+      "parentUuid": "2f461e53_e77d7ac1",
+      "range": {
+        "startLine": 52,
+        "startChar": 6,
+        "endLine": 54,
+        "endChar": 33
+      },
+      "revId": "bcbb3ce068100b4cd8bf2347a4b2fac8a19daa34",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
     }
   ]
 }
