@@ -284,6 +284,30 @@
     },
     {
       "key": {
+        "uuid": "6093f72d_d10e8696",
+        "filename": "src/net/interface_fuchsia.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 53,
+      "author": {
+        "id": 30935
+      },
+      "writtenOn": "2020-01-23T18:09:14Z",
+      "side": 1,
+      "message": "why not make([]..., 0, len(ifInfos) and use append?",
+      "parentUuid": "81a577d0_1f155025",
+      "range": {
+        "startLine": 53,
+        "startChar": 11,
+        "endLine": 53,
+        "endChar": 20
+      },
+      "revId": "bcbb3ce068100b4cd8bf2347a4b2fac8a19daa34",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "73bf1ff1_044cd769",
         "filename": "src/net/interface_fuchsia.go",
         "patchSetId": 5
@@ -328,6 +352,53 @@
       "revId": "bcbb3ce068100b4cd8bf2347a4b2fac8a19daa34",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "578cda0a_fa043906",
+        "filename": "src/net/interface_fuchsia.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 69,
+      "author": {
+        "id": 30935
+      },
+      "writtenOn": "2020-01-23T18:09:14Z",
+      "side": 1,
+      "message": "thanks. can you separate the todo from the doc comment with an empty comment line?",
+      "parentUuid": "3aaff1f1_0b76a877",
+      "range": {
+        "startLine": 69,
+        "startChar": 5,
+        "endLine": 69,
+        "endChar": 23
+      },
+      "revId": "bcbb3ce068100b4cd8bf2347a4b2fac8a19daa34",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7d73e448_0747e4c6",
+        "filename": "src/net/ipsock_fuchsia_test.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 54,
+      "author": {
+        "id": 30935
+      },
+      "writtenOn": "2020-01-23T18:09:14Z",
+      "side": 1,
+      "message": "should we keep this test case? what happens when the non-numeric zone doesn\u0027t match any interface?",
+      "range": {
+        "startLine": 52,
+        "startChar": 6,
+        "endLine": 54,
+        "endChar": 33
+      },
+      "revId": "bcbb3ce068100b4cd8bf2347a4b2fac8a19daa34",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
     }
   ]
 }

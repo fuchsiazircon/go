@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "1e0cda9e_a5659a54",
+        "filename": "src/net/interface_fuchsia.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 30935
+      },
+      "writtenOn": "2020-01-23T18:09:14Z",
+      "side": 1,
+      "message": "how about making the normal path shared?\n\nmu.Lock()\ndefer mu.Unlock()\n\nif stackHandle.mu.h \u003d\u003d zx.HandleInvalid {\n  local, remote, err :\u003d zx.NewChannel(0)\n  ...\n}\n\nreturn stack.InterfaceChannel{Channel: ...}, nil",
+      "range": {
+        "startLine": 25,
+        "startChar": 1,
+        "endLine": 27,
+        "endChar": 2
+      },
+      "revId": "c8ba5da02a5235420a5f3c311a66312a8fc65af1",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    }
+  ]
+}
