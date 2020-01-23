@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "365c683c_4aad0492",
+        "filename": "src/net/interface.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 245,
+      "author": {
+        "id": 33718
+      },
+      "writtenOn": "2020-01-23T00:51:37Z",
+      "side": 1,
+      "message": "I\u0027m not the right reviewer for this change (that\u0027s probably tamird@ or dhobsd@), but I think this logic should end up in the bit that\u0027s conditionally compiled for fuchsia (say maybe in https://fuchsia.googlesource.com/third_party/go/+/0902dc3ef25ddd72360f2e1b167db61c9a7b0c2b/src/net/ipsock_fuchsia.go#199 ) rather than the shared crossplatform zonecache logic.\n\nSimilarly, I don\u0027t think you would edit interface_stub.go, but instead make an interface_fuchsia.go  (like interface_linux.go https://fuchsia.googlesource.com/third_party/go/+/master/src/net/interface_linux.go , etc) and have that replace the stub when built for fuchsia.",
+      "revId": "7173b5360d7335eff20ba95fa3902e588f7e6dda",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    }
+  ]
+}
