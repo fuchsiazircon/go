@@ -1,0 +1,165 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "496d8cf0_3c0ef0aa",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 5
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 30935
+      },
+      "writtenOn": "2020-01-23T16:49:01Z",
+      "side": 1,
+      "message": "s/Bug/Fixed/?",
+      "range": {
+        "startLine": 11,
+        "startChar": 0,
+        "endLine": 11,
+        "endChar": 3
+      },
+      "revId": "bcbb3ce068100b4cd8bf2347a4b2fac8a19daa34",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "dcfa7ee3_2b975dbd",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 5
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 30935
+      },
+      "writtenOn": "2020-01-23T16:49:01Z",
+      "side": 1,
+      "message": "don\u0027t you need to unskip those tests? I don\u0027t see where you made them run in this change.",
+      "range": {
+        "startLine": 14,
+        "startChar": 0,
+        "endLine": 14,
+        "endChar": 8
+      },
+      "revId": "bcbb3ce068100b4cd8bf2347a4b2fac8a19daa34",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a331e563_4e8bb449",
+        "filename": "src/net/interface_fuchsia.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 30935
+      },
+      "writtenOn": "2020-01-23T16:49:01Z",
+      "side": 1,
+      "message": "2020",
+      "range": {
+        "startLine": 1,
+        "startChar": 13,
+        "endLine": 1,
+        "endChar": 17
+      },
+      "revId": "bcbb3ce068100b4cd8bf2347a4b2fac8a19daa34",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b2650a37_033d8dfd",
+        "filename": "src/net/interface_fuchsia.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 30935
+      },
+      "writtenOn": "2020-01-23T16:49:01Z",
+      "side": 1,
+      "message": "this should return the stack StackInterface instead of an unstructured handle",
+      "range": {
+        "startLine": 21,
+        "startChar": 26,
+        "endLine": 21,
+        "endChar": 32
+      },
+      "revId": "bcbb3ce068100b4cd8bf2347a4b2fac8a19daa34",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f6b66588_beb7774d",
+        "filename": "src/net/interface_fuchsia.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 30935
+      },
+      "writtenOn": "2020-01-23T16:49:01Z",
+      "side": 1,
+      "message": "zx.HandleInvalid",
+      "range": {
+        "startLine": 31,
+        "startChar": 12,
+        "endLine": 31,
+        "endChar": 18
+      },
+      "revId": "bcbb3ce068100b4cd8bf2347a4b2fac8a19daa34",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c7f994f8_cb356cf1",
+        "filename": "src/net/interface_fuchsia.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 53,
+      "author": {
+        "id": 30935
+      },
+      "writtenOn": "2020-01-23T16:49:01Z",
+      "side": 1,
+      "message": "preallocate?",
+      "range": {
+        "startLine": 53,
+        "startChar": 11,
+        "endLine": 53,
+        "endChar": 20
+      },
+      "revId": "bcbb3ce068100b4cd8bf2347a4b2fac8a19daa34",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "73bf1ff1_044cd769",
+        "filename": "src/net/interface_fuchsia.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 69,
+      "author": {
+        "id": 30935
+      },
+      "writtenOn": "2020-01-23T16:49:01Z",
+      "side": 1,
+      "message": "should these have a todo and a bug number?",
+      "range": {
+        "startLine": 69,
+        "startChar": 5,
+        "endLine": 69,
+        "endChar": 23
+      },
+      "revId": "bcbb3ce068100b4cd8bf2347a4b2fac8a19daa34",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    }
+  ]
+}
