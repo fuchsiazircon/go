@@ -85,9 +85,9 @@ type Data struct {
 	I_dataTag     `fidl:"x" fidl_size_v1:"24" fidl_alignment_v1:"8"`
 	I_unknownData []byte
 	// The binary data provided inline in the message.
-	Bytes []uint8 `fidl:"1,"`
+	Bytes []uint8 `fidl:"1," fidl_hashed_ord:"835814982" fidl_explicit_ord:"1"`
 	// The binary data provided out-of-line in a `Buffer`.
-	Buffer Buffer `fidl:"2"`
+	Buffer Buffer `fidl:"2" fidl_hashed_ord:"1925873109" fidl_explicit_ord:"2"`
 }
 
 func (_m *Data) Which() I_dataTag {
