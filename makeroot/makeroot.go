@@ -13,13 +13,12 @@ package main
 import (
 	"bytes"
 	"flag"
-	"fmt"
 	"io"
 	"io/ioutil"
 	"log"
 	"os"
+	"os/exec"
 	"path/filepath"
-	"strings"
 	"time"
 )
 
@@ -30,123 +29,80 @@ var (
 	stampPath    = flag.String("stamp-file", "", "Path of a file to create upon completion")
 )
 
-func mkdir(path ...string) {
-	if err := os.MkdirAll(join(path...), 0755); err != nil {
-		log.Fatal(err)
-	}
-}
-
-func join(path ...string) string { return filepath.Join(path...) }
-
-func copyfile(src, dst string) {
-	srcfile, err := os.Open(src)
-	if err != nil {
-		log.Fatal(err)
-	}
-	defer srcfile.Close()
-
-	fi, err := srcfile.Stat()
-	if err != nil {
-		log.Fatal(err)
-	}
-
-	mkdir(filepath.Dir(dst))
-	f, err := os.OpenFile(dst, os.O_CREATE|os.O_RDWR|os.O_TRUNC, fi.Mode())
-	if err != nil {
-		log.Fatal(err)
-	}
-	if _, err := io.Copy(f, srcfile); err != nil {
-		log.Fatalf("cp %s %s: %v", src, dst, err)
-	}
-	if err := f.Close(); err != nil {
-		log.Fatalf("cp %s %s: close: %v", src, dst, err)
-	}
-}
-
-// allFilesIn recursively walks a set of files, returning the entire tree in
-// paths relative to the given root. A map is returned for convenience. If
-// prefix is given, only files that match the prefix are considered.
-func allFilesIn(root string, paths map[string]struct{}, prefix ...string) error {
-	return filepath.Walk(root, func(path string, info os.FileInfo, err error) error {
-		if err != nil || info.IsDir() {
-			return err
-		}
-		for _, pfx := range prefix {
-			if strings.HasPrefix(path, join(root, pfx)) {
-				relPath := strings.TrimPrefix(path, root)[1:]
-				paths[relPath] = struct{}{}
-				return err
-			}
-		}
-		return err
-	})
-}
-
 func main() {
-	log.SetFlags(0)
-	log.SetPrefix("makeroot.go: ")
+	log.SetFlags(log.Lshortfile)
 	flag.Parse()
 
-	srcFiles := map[string]struct{}{}
-
-	// The list of files included below should include everything that Go itself
-	// cares about. It used to avoid containing some of the "extraneous" files such
-	// as doc/ and test/, however, eliding those files results in `go doc -http`
-	// not presenting well for the user, so it's simply better to include
-	// everything.
-	err := allFilesIn(join(*sourceGoroot), srcFiles,
-		"AUTHORS",
-		"CONTRIBUTING.md",
-		"CONTRIBUTORS",
-		"LICENSE",
-		"PATENTS",
-		"README.md",
-		"VERSION",
-		"makefuchsia.go",
-		"api/",
-		"doc/",
-		"favicon.ico",
-		"lib/",
-		"misc/",
-		"robots.txt",
-		"src/",
-		"test/",
-	)
-	if err != nil {
+	if err := os.RemoveAll(*targetGoroot); err != nil {
 		log.Fatal(err)
 	}
 
-	dstFiles := map[string]struct{}{}
-	if _, err := os.Stat(join(*targetGoroot)); err == nil {
-		if err := allFilesIn(join(*targetGoroot), dstFiles, ""); err != nil {
+	var buf bytes.Buffer
+	buf.WriteString(*stampPath)
+	buf.WriteByte(':')
+
+	cmd := exec.Command("git", "ls-files", "-z")
+	cmd.Dir = *sourceGoroot
+	cmd.Env = []string{
+		"PATH=" + os.Getenv("PATH"),
+	}
+	out, err := cmd.Output()
+	if err != nil {
+		log.Fatal(err)
+	}
+	for _, path := range bytes.Split(out, []byte{0}) {
+		if len(path) == 0 {
+			continue
+		}
+		path := string(path)
+		src := filepath.Join(*sourceGoroot, path)
+		dst := filepath.Join(*targetGoroot, path)
+		srcFile, err := os.Open(src)
+		if err != nil {
 			log.Fatal(err)
 		}
-	}
-
-	for f := range dstFiles {
-		if _, ok := srcFiles[f]; !ok {
-			// try to preserve the bin/ and pkg/ trees, as they can be used to do faster
-			// rebuilds of the toolchain.
-			if strings.HasPrefix(f, "src/") || strings.HasPrefix(f, "misc/fuchsia/") {
-				os.Remove(filepath.Join(*targetGoroot, f))
+		dstDir := filepath.Dir(dst)
+		if _, err := os.Stat(dstDir); os.IsNotExist(err) {
+			info, err := os.Stat(filepath.Dir(src))
+			if err != nil {
+				log.Fatal(err)
+			}
+			if err := os.MkdirAll(dstDir, info.Mode()); err != nil {
+				log.Fatal(err)
 			}
 		}
+		info, err := srcFile.Stat()
+		if err != nil {
+			log.Fatal(err)
+		}
+		dstFile, err := os.OpenFile(dst, os.O_WRONLY|os.O_CREATE|os.O_EXCL, info.Mode())
+		if err != nil {
+			log.Fatal(err)
+		}
+		if _, err := io.Copy(dstFile, srcFile); err != nil {
+			log.Fatal(err)
+		}
+		if err := dstFile.Close(); err != nil {
+			log.Fatal(err)
+		}
+		buf.WriteByte(' ')
+		buf.WriteString(src)
 	}
-
-	buf := bytes.NewBuffer(nil)
-	fmt.Fprintf(buf, "%s:", *stampPath)
-	for f := range srcFiles {
-		src, dst := join(*sourceGoroot, f), join(*targetGoroot, f)
-		copyfile(src, dst)
-		fmt.Fprintf(buf, " %s", src)
-	}
-	fmt.Fprintf(buf, "\n")
+	buf.WriteByte('\n')
 
 	if err := ioutil.WriteFile(*depfilePath, buf.Bytes(), os.ModePerm); err != nil {
 		log.Fatal(err)
 	}
 
-	if err := ioutil.WriteFile(*stampPath, []byte(fmt.Sprintf("%s", time.Now())), os.ModePerm); err != nil {
+	f, err := os.OpenFile(*stampPath, os.O_CREATE|os.O_TRUNC, os.ModePerm)
+	if err != nil {
+		log.Fatal(err)
+	}
+	if err := f.Close(); err != nil {
+		log.Fatal(err)
+	}
+	now := time.Now()
+	if err := os.Chtimes(*stampPath, now, now); err != nil {
 		log.Fatal(err)
 	}
 }
