@@ -128,29 +128,18 @@ func unmarshalForOrdinal(ordinal uint64, respb []byte, resph []zx.Handle, resp M
 // without a response.
 func (p *ChannelProxy) Send(ordinal uint64, req Message) error {
 	respb := messageBytesPool.Get().([]byte)
-	resph := messageHandlesPool.Get().([]zx.Handle)
 	resphd := messageHandleDispositionsPool.Get().([]zx.HandleDisposition)
 
 	defer messageBytesPool.Put(respb)
-	defer messageHandlesPool.Put(resph)
 	defer messageHandleDispositionsPool.Put(resphd)
 
 	// Marshal the message into the buffer.
 	reqHeader := newCtx().NewHeader()
 	reqHeader.Txid = 0
 	reqHeader.Ordinal = ordinal
-	nb, nh, err := MarshalHeaderThenMessage(&reqHeader, req, respb[:], resph[:])
+	nb, nh, err := MarshalHeaderThenMessage(&reqHeader, req, respb[:], resphd[:])
 	if err != nil {
 		return err
-	}
-	for i, handle := range resph[:nh] {
-		resphd[i] = zx.HandleDisposition{
-			Operation: zx.HandleOpMove,
-			Handle:    handle,
-			Type:      zx.ObjectTypeNone,
-			Rights:    zx.RightSameRights,
-			Result:    zx.ErrOk,
-		}
 	}
 
 	// Write the encoded bytes to the channel.
@@ -199,9 +188,11 @@ func (p *ChannelProxy) Recv(ordinal uint64, resp Message, gen_ordinal ...uint64)
 func (p *ChannelProxy) Call(ordinal uint64, req Message, resp Message, gen_ordinal ...uint64) error {
 	respb := messageBytesPool.Get().([]byte)
 	resph := messageHandlesPool.Get().([]zx.Handle)
+	resphd := messageHandleDispositionsPool.Get().([]zx.HandleDisposition)
 
 	defer messageBytesPool.Put(respb)
 	defer messageHandlesPool.Put(resph)
+	defer messageHandleDispositionsPool.Put(resphd)
 
 	// close channel on error
 	hasFailed := true
@@ -214,9 +205,12 @@ func (p *ChannelProxy) Call(ordinal uint64, req Message, resp Message, gen_ordin
 	reqHeader := newCtx().NewHeader()
 	reqHeader.Txid = 0
 	reqHeader.Ordinal = ordinal
-	nb, nh, err := MarshalHeaderThenMessage(&reqHeader, req, respb[:], resph[:])
+	nb, nh, err := MarshalHeaderThenMessage(&reqHeader, req, respb[:], resphd[:])
 	if err != nil {
 		return err
+	}
+	for i := 0; i < nh; i++ {
+		resph[i] = resphd[i].Handle
 	}
 
 	// Make the IPC call.
