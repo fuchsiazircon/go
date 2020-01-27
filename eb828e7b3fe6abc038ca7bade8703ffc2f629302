@@ -22,6 +22,30 @@
       "revId": "eb828e7b3fe6abc038ca7bade8703ffc2f629302",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "cbb79851_e2d45194",
+        "filename": "src/syscall/zx/zxsocket/socket.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 125,
+      "author": {
+        "id": 44071
+      },
+      "writtenOn": "2020-01-27T23:49:32Z",
+      "side": 0,
+      "message": "This interface doesn\u0027t exist anymore (per Pascal\u0027s request to no longer generate the old sans-Context interfaces)... It\u0027s possible to introduce wrapper types for `DatagramSocketInterface` and `StreamSocketInterface` and implement `BaseSocketWithCtx` for them via delegation, but I didn\u0027t go that route because it\u0027s more code than what I\u0027ve done here. I\u0027m happy to do that if you prefer that solution though?",
+      "parentUuid": "653c53e8_dcb0692b",
+      "range": {
+        "startLine": 125,
+        "startChar": 24,
+        "endLine": 125,
+        "endChar": 34
+      },
+      "revId": "eb828e7b3fe6abc038ca7bade8703ffc2f629302",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
     }
   ]
 }

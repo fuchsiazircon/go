@@ -22,6 +22,30 @@
       "revId": "11bac100dff63b3b09e27c360b0a9de72091e357",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3b09d007_b86ae7a4",
+        "filename": "src/syscall/zx/fidl/fidl_test/bindings_test.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 44071
+      },
+      "writtenOn": "2020-01-27T23:49:32Z",
+      "side": 1,
+      "message": "I did not know one could do that... I changed this for all occurrences in fuchsia.git as well.",
+      "parentUuid": "f9b1a4ba_b8d2f3de",
+      "range": {
+        "startLine": 28,
+        "startChar": 32,
+        "endLine": 28,
+        "endChar": 33
+      },
+      "revId": "11bac100dff63b3b09e27c360b0a9de72091e357",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
     }
   ]
 }
