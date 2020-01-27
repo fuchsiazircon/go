@@ -187,18 +187,9 @@ func (b *Binding) dispatch() (shouldWait bool, err error) {
 		respHeader := marshalerCtx.NewHeader()
 		respHeader.Ordinal = reqHeader.Ordinal
 		respHeader.Txid = reqHeader.Txid
-		cnb, cnh, err := MarshalHeaderThenMessage(&respHeader, p, respb, resph)
+		cnb, cnh, err := MarshalHeaderThenMessage(&respHeader, p, respb, resphd)
 		if err != nil {
 			return false, err
-		}
-		for i, handle := range resph[:cnh] {
-			resphd[i] = zx.HandleDisposition{
-				Operation: zx.HandleOpMove,
-				Handle:    handle,
-				Type:      zx.ObjectTypeNone,
-				Rights:    zx.RightSameRights,
-				Result:    zx.ErrOk,
-			}
 		}
 		if err := b.Channel.WriteEtc(respb[:cnb], resphd[:cnh], 0); err != nil {
 			return false, err

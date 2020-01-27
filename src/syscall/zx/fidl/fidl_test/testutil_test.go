@@ -28,10 +28,14 @@ func makeDefault(typ reflect.Type) fidl.Message {
 // with an empty buffer so tests do not cover the repeated encoding cases.
 func encode(context fidl.MarshalerContext, input fidl.Message) ([]byte, []zx.Handle, error) {
 	var respb [zx.ChannelMaxMessageBytes]byte
-	var resph [zx.ChannelMaxMessageHandles]zx.Handle
-	nb, nh, err := fidl.MarshalWithContext(context, input, respb[:], resph[:])
+	var resphd [zx.ChannelMaxMessageHandles]zx.HandleDisposition
+	nb, nh, err := fidl.MarshalWithContext(context, input, respb[:], resphd[:])
 	if err != nil {
 		return nil, nil, err
+	}
+	var resph [zx.ChannelMaxMessageHandles]zx.Handle
+	for i := 0; i < nh; i++ {
+		resph[i] = resphd[i].Handle
 	}
 	return respb[:nb], resph[:nh], nil
 }
