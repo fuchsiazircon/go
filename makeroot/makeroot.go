@@ -27,7 +27,6 @@ var (
 	sourceGoroot = flag.String("source-goroot", "", "GOROOT to copy from")
 	targetGoroot = flag.String("target-goroot", "", "GOROOT to copy into")
 	depfilePath  = flag.String("depfile", "", "depfile to write into")
-	depfileRoot  = flag.String("depfile-root", "", "Path from which dependency paths should be rooted")
 	stampPath    = flag.String("stamp-file", "", "Path of a file to create upon completion")
 )
 
