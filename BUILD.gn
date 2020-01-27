@@ -18,9 +18,7 @@ if (current_toolchain == target_toolchain) {
     visibility = [ ":makefuchsia" ]
 
     depfile = "$target_gen_dir/$target_name.d"
-    outputs = [
-      "$target_gen_dir/$target_name.stamp",
-    ]
+    outputs = [ "$target_gen_dir/$target_name.stamp" ]
 
     tool = "makeroot"
     args = [
@@ -40,14 +38,10 @@ if (current_toolchain == target_toolchain) {
 
   compiled_action("makefuchsia") {
     visibility = [ ":go_runtime" ]
-    deps = [
-      ":makeroot",
-    ]
+    deps = [ ":makeroot" ]
 
     depfile = "$target_gen_dir/$target_name.d"
-    outputs = [
-      "$target_gen_dir/$target_name.stamp",
-    ]
+    outputs = [ "$target_gen_dir/$target_name.stamp" ]
 
     tool = "makefuchsia"
     args = [
@@ -69,23 +63,21 @@ if (current_toolchain == target_toolchain) {
 }
 
 group("go_runtime") {
-  public_deps = [
-    ":makefuchsia(${target_toolchain})",
-  ]
+  public_deps = [ ":makefuchsia(${target_toolchain})" ]
 }
 
 go_test("go_dispatch_test") {
-  gopackages = ["syscall/zx/dispatch"]
+  gopackages = [ "syscall/zx/dispatch" ]
 }
 
 go_test("go_fidl_test") {
-  gopackages = ["syscall/zx/fidl"]
+  gopackages = [ "syscall/zx/fidl" ]
 }
 
 go_test("go_extended_fidl_test") {
   # N.B. these tests are not in the fidl package to avoid having to rebuild the
   # go toolchain while iterating on them.
-  gopackages = ["syscall/zx/fidl/fidl_test"]
+  gopackages = [ "syscall/zx/fidl/fidl_test" ]
   # TODO(pascallouis): Currently, while we take a dependency, the output of
   # this FIDL rule is not directly used, rather the generated bindings were
   # copied and checked in.
@@ -99,19 +91,19 @@ go_test("go_extended_fidl_test") {
 }
 
 go_test("go_zxwait_test") {
-  gopackages = ["syscall/zx/zxwait"]
+  gopackages = [ "syscall/zx/zxwait" ]
 }
 
 go_test("go_os_test") {
-  gopackages = ["os"]
+  gopackages = [ "os" ]
 }
 
 go_test("go_net_test") {
-  gopackages = ["net"]
+  gopackages = [ "net" ]
 }
 
 go_test("go_pprof_test") {
-  gopackages = ["runtime/pprof"]
+  gopackages = [ "runtime/pprof" ]
   skip_vet = true
 }
 
@@ -154,6 +146,7 @@ unittest_package("go_fidl_tests") {
       name = "go_fidl_test"
       args = [
         "--test.timeout",
+
         # TODO(FLK-422): Should be 2m, and should not fail.
         "10m",
       ]
@@ -162,6 +155,7 @@ unittest_package("go_fidl_tests") {
       name = "go_extended_fidl_test"
       args = [
         "--test.timeout",
+
         # TODO(FLK-422): Should be 2m, and should not fail.
         "10m",
       ]

@@ -12,7 +12,5 @@ go_library("makefuchsia_lib") {
 go_binary("makefuchsia") {
   gopackage = "makefuchsia"
 
-  deps = [
-    ":makefuchsia_lib",
-  ]
+  deps = [ ":makefuchsia_lib" ]
 }
