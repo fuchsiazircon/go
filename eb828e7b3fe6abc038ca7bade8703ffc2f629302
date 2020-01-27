@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "653c53e8_dcb0692b",
+        "filename": "src/syscall/zx/zxsocket/socket.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 125,
+      "author": {
+        "id": 30935
+      },
+      "writtenOn": "2020-01-27T22:33:22Z",
+      "side": 0,
+      "message": "do we no longer have this interface? why were these changes needed? can we use the WithCtx interface and pass nil?",
+      "range": {
+        "startLine": 125,
+        "startChar": 24,
+        "endLine": 125,
+        "endChar": 34
+      },
+      "revId": "eb828e7b3fe6abc038ca7bade8703ffc2f629302",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    }
+  ]
+}
