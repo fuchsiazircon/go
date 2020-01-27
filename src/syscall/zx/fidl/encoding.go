@@ -97,10 +97,10 @@ type encoder struct {
 	// buffer represents the output buffer that the encoder writes into.
 	buffer []byte
 
-	// handles are the handles discovered when traversing the FIDL data
-	// structure. They are referenced from within the serialized data
-	// structure in buffer.
-	handles []zx.Handle
+	// handleDispositions are the handle dispositions discovered when traversing
+	// the FIDL data structure. They are referenced from within the serialized
+	// data structure in buffer.
+	handleDispositions []zx.HandleDisposition
 }
 
 func (e *encoder) newObject(size int) int {
