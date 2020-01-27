@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "68f67b29_9147c7d6",
+        "filename": "src/net/rlimit_unix.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 23,
+      "author": {
+        "id": 9195
+      },
+      "writtenOn": "2020-01-27T23:56:20Z",
+      "side": 1,
+      "message": "In upstream this is now in lookup_unix.go - it looks like we\u0027ve dropped out of sync and we should address that",
+      "range": {
+        "startLine": 23,
+        "startChar": 0,
+        "endLine": 23,
+        "endChar": 35
+      },
+      "revId": "311051e44beb711053b0546bf1d40fa19fafe1a9",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    }
+  ]
+}
