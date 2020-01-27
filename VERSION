@@ -1,1 +1,5 @@
+<<<<<<< HEAD   (dafd5f [fidl][go] use new DispatchImpl to pass BindingKey)
 go1.12.5
+=======
+go1.12.15
+>>>>>>> BRANCH (694e20 [release-branch.go1.12] go1.12.15)
