@@ -23,11 +23,8 @@ var (
 	flagGocache         = flag.String("gocache", "", "Path to GOCACHE")
 	flagGoroot          = flag.String("goroot", "", "Path to the output GOROOT")
 
-	flagDepfilePath   = flag.String("depfile", "", "depfile to write into")
-	flagDepfileTarget = flag.String("depfile-target", "", "depfile `make` target")
-	flagDepfileRoot   = flag.String("depfile-root", "", "Path from which dependency paths should be rooted")
-
-	flagStampPath = flag.String("stamp-file", "", "Path of a file to create upon completion")
+	flagDepfilePath = flag.String("depfile", "", "depfile to write into")
+	flagStampPath   = flag.String("stamp-file", "", "Path of a file to create upon completion")
 )
 
 func join(path ...string) string { return filepath.Join(path...) }
