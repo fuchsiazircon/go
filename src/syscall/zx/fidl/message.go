@@ -39,7 +39,7 @@ var messageHandleDispositionsPool = sync.Pool{
 // MarshalHeaderThenMessage marshals a transactional message
 // (see https://fuchsia.googlesource.com/fuchsia/+/master/docs/development/languages/fidl/reference/wire-format/README.md#messages-for-transactions).
 // It marshals a `MessageHeader`, optionally followed by a `Message` (body).
-func MarshalHeaderThenMessage(header *MessageHeader, body Message, data []byte, handles []zx.Handle) (int, int, error) {
+func MarshalHeaderThenMessage(header *MessageHeader, body Message, data []byte, handleDispositions []zx.HandleDisposition) (int, int, error) {
 	hnb, _, err := Marshal(header, data, nil)
 	if err != nil {
 		return 0, 0, err
@@ -47,7 +47,7 @@ func MarshalHeaderThenMessage(header *MessageHeader, body Message, data []byte, 
 	if body == nil {
 		return hnb, 0, nil
 	}
-	nb, nh, err := Marshal(body, data[hnb:], handles)
+	nb, nh, err := Marshal(body, data[hnb:], handleDispositions)
 	if err != nil {
 		return 0, 0, err
 	}

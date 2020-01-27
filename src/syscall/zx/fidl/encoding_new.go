@@ -92,12 +92,12 @@ func (m *lazyMarshaler) unmarshal(ctx MarshalerContext, in *decoder, v reflect.V
 }
 
 // Marshal marshals (or encodes) a message into the data and handles slices.
-func Marshal(message Message, data []byte, handles []zx.Handle) (int, int, error) {
-	return MarshalWithContext(newCtx(), message, data, handles)
+func Marshal(message Message, data []byte, handleDispositions []zx.HandleDisposition) (int, int, error) {
+	return MarshalWithContext(newCtx(), message, data, handleDispositions)
 }
 
 // Marshal marshals (or encodes) a message into the data and handles slices.
-func MarshalWithContext(ctx MarshalerContext, message Message, data []byte, handles []zx.Handle) (int, int, error) {
+func MarshalWithContext(ctx MarshalerContext, message Message, data []byte, handleDispositions []zx.HandleDisposition) (int, int, error) {
 	// By construction, we know that message is a pointer to a struct since
 	// we only generate pointer receiver methods for top-level messages.
 	// Should one implement the interface differently, and call into this
@@ -110,12 +110,12 @@ func MarshalWithContext(ctx MarshalerContext, message Message, data []byte, hand
 
 	// Now, let's get the value of s, marshal the header into a starting
 	// buffer, and then marshal the rest of the payload in s.
-	out := &encoder{buffer: data[:0], handles: handles[:0]}
+	out := &encoder{buffer: data[:0], handleDispositions: handleDispositions[:0]}
 	out.head = out.newObject(m.getMarshalSize(ctx))
 	if err := m.marshal(ctx, v, out); err != nil {
 		return 0, 0, err
 	}
-	return len(out.buffer), len(out.handles), nil
+	return len(out.buffer), len(out.handleDispositions), nil
 }
 
 // Unmarshal unmarshals (or decodes) into message using the data and handles
@@ -154,6 +154,7 @@ const tagKey = "fidl"
 const tagSizeV1 = "fidl_size_v1"
 const tagAlignmentV1 = "fidl_alignment_v1"
 const tagOffsetV1 = "fidl_offset_v1"
+const tagHandleRights = "fidl_handle_rights"
 
 type tagKind int
 
@@ -201,6 +202,7 @@ func createMarshaler(typ reflect.Type) (Marshaler, error) {
 	for index := 1; index < typ.NumField(); index++ {
 		field := typ.Field(index)
 		_, fieldBounds := readTag(field)
+		var handleRights *zx.Rights
 		switch kind {
 		case structTag:
 			// the first element is the offset in the old wire format and is
@@ -212,13 +214,22 @@ func createMarshaler(typ reflect.Type) (Marshaler, error) {
 			}
 			offsets = append(offsets, offset)
 			fieldBounds = actualBounds
+			handleRights, err = readHandleRights(field)
+			if err != nil {
+				return nil, err
+			}
 		case xunionTag, strictXunionTag, tableTag:
 			ordinal, actualBounds := fieldBounds.pop()
 			ordinals = append(ordinals, uint64(ordinal))
 			fieldBounds = actualBounds
+			var err error
+			handleRights, err = readHandleRights(field)
+			if err != nil {
+				return nil, err
+			}
 		default:
 		}
-		fieldMarshaler, err := createMarshalerForField(field.Type, fieldBounds)
+		fieldMarshaler, err := createMarshalerForField(field.Type, fieldBounds, handleRights)
 		if err != nil {
 			return nil, err
 		}
@@ -343,6 +354,19 @@ func readOffset(field reflect.StructField) (int, error) {
 	return int(offset), nil
 }
 
+func readHandleRights(field reflect.StructField) (*zx.Rights, error) {
+	val, ok := field.Tag.Lookup(tagHandleRights)
+	if !ok {
+		return nil, nil
+	}
+	rights, err := strconv.ParseInt(val, 0, 64)
+	if err != nil {
+		return nil, err
+	}
+	convertedRights := zx.Rights(rights)
+	return &convertedRights, nil
+}
+
 func toBounds(elems []string) bounds {
 	var nums []int
 	for _, elem := range elems {
@@ -361,16 +385,16 @@ func toBounds(elems []string) bounds {
 	return bounds(nums)
 }
 
-func createMarshalerForField(typ reflect.Type, bounds bounds) (Marshaler, error) {
+func createMarshalerForField(typ reflect.Type, bounds bounds, handleRights *zx.Rights) (Marshaler, error) {
 	if isHandleType(typ) {
 		// TODO(pascallouis): Check that handles' subtype conform?
 		nullable, _ := bounds.pop()
-		return mHandle(nullable != 0), nil
+		return mHandle{nullable: nullable != 0, rights: handleRights}, nil
 	}
 
 	if isInterfaceType(typ) || isInterfaceRequestType(typ) {
 		nullable, _ := bounds.pop()
-		return mInterface(nullable != 0), nil
+		return mInterface{nullable: nullable != 0, rights: handleRights}, nil
 	}
 
 	switch typ.Kind() {
@@ -400,7 +424,7 @@ func createMarshalerForField(typ reflect.Type, bounds bounds) (Marshaler, error)
 		maxSize, _ := bounds.pop()
 		return mString(maxSize), nil
 	case reflect.Array:
-		elemMarshaler, err := createMarshalerForField(typ.Elem(), bounds)
+		elemMarshaler, err := createMarshalerForField(typ.Elem(), bounds, handleRights)
 		if err != nil {
 			return nil, err
 		}
@@ -411,7 +435,7 @@ func createMarshalerForField(typ reflect.Type, bounds bounds) (Marshaler, error)
 	case reflect.Slice:
 		maxSize, remainder := bounds.pop()
 		elemTyp := typ.Elem()
-		elemMarshaler, err := createMarshalerForField(elemTyp, remainder)
+		elemMarshaler, err := createMarshalerForField(elemTyp, remainder, handleRights)
 		if err != nil {
 			return nil, err
 		}
@@ -433,7 +457,7 @@ func createMarshalerForField(typ reflect.Type, bounds bounds) (Marshaler, error)
 }
 
 func createOptMarshalerForField(typ reflect.Type, bounds bounds) (Marshaler, error) {
-	m, err := createMarshalerForField(typ, bounds)
+	m, err := createMarshalerForField(typ, bounds, nil)
 	if err != nil {
 		return nil, err
 	}
@@ -757,24 +781,24 @@ func (h envelopeHeader) isPresent() bool {
 }
 
 func marshalEnvelopePresent(ctx MarshalerContext, m Marshaler, v reflect.Value, out *encoder) error {
-	numHandles := len(out.handles)
+	numHandleDispositions := len(out.handleDispositions)
 	numBytes := len(out.buffer)
 	head := out.head
 	out.head = out.newObject(m.getMarshalSize(ctx))
 	if err := m.marshal(ctx, v, out); err != nil {
 		return err
 	}
-	numHandles = len(out.handles) - numHandles
+	numHandleDispositions = len(out.handleDispositions) - numHandleDispositions
 	numBytes = len(out.buffer) - numBytes
 	out.head = head
 	out.writeUint(uint64(numBytes), 4)
-	out.writeUint(uint64(numHandles), 4)
+	out.writeUint(uint64(numHandleDispositions), 4)
 	out.writeUint(allocPresent, 8)
 	return nil
 }
 
 func marshalEnvelopeAbsent(out *encoder) {
-	out.writeUint(0, 8) // both numBytes, and numHandles
+	out.writeUint(0, 8) // both numBytes, and numHandleDispositions
 	out.writeUint(noAlloc, 8)
 }
 
@@ -1536,7 +1560,10 @@ func (m mOptString) unmarshal(ctx MarshalerContext, in *decoder, v reflect.Value
 	}
 }
 
-type mHandle bool
+type mHandle struct {
+	nullable bool
+	rights   *zx.Rights
+}
 
 func (m mHandle) getMarshalSize(ctx MarshalerContext) int {
 	return 4
@@ -1546,7 +1573,7 @@ func (m mHandle) getUnmarshalSize(ctx MarshalerContext) int {
 }
 
 func (m mHandle) isOpt() bool {
-	return bool(m)
+	return m.nullable
 }
 
 func (m mHandle) marshal(ctx MarshalerContext, v reflect.Value, out *encoder) error {
@@ -1560,7 +1587,17 @@ func (m mHandle) marshal(ctx MarshalerContext, v reflect.Value, out *encoder) er
 		out.writeUint(uint64(noHandle), 4)
 		return nil
 	}
-	out.handles = append(out.handles, raw)
+	var rights zx.Rights = zx.RightSameRights
+	if m.rights != nil {
+		rights = *m.rights
+	}
+	out.handleDispositions = append(out.handleDispositions, zx.HandleDisposition{
+		Operation: zx.HandleOpMove,
+		Handle:    raw,
+		Type:      zx.ObjectTypeNone, //TODO(fxb/44686) Check the handle subtype here.
+		Rights:    rights,
+		Result:    zx.ErrOk,
+	})
 	out.writeUint(uint64(handlePresent), 4)
 	return nil
 }
