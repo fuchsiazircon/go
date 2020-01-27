@@ -9,7 +9,6 @@ package main
 import (
 	"bytes"
 	"flag"
-	"fmt"
 	"io/ioutil"
 	"log"
 	"os"
@@ -23,69 +22,63 @@ var (
 	flagGocache         = flag.String("gocache", "", "Path to GOCACHE")
 	flagGoroot          = flag.String("goroot", "", "Path to the output GOROOT")
 
-	flagDepfilePath = flag.String("depfile", "", "depfile to write into")
-	flagStampPath   = flag.String("stamp-file", "", "Path of a file to create upon completion")
+	depfilePath = flag.String("depfile", "", "depfile to write into")
+	stampPath   = flag.String("stamp-file", "", "Path of a file to create upon completion")
 )
 
-func join(path ...string) string { return filepath.Join(path...) }
-
 func main() {
-	log.SetFlags(0)
+	log.SetFlags(log.Lshortfile)
 	log.SetPrefix("makefuchsia.go: ")
 	flag.Parse()
 
-	versionFile := join(*flagGoroot, "VERSION")
-	origVersion, err := ioutil.ReadFile(versionFile)
+	src := filepath.Join(*flagGoroot, "src")
+
+	abs, err := filepath.Abs(filepath.Join(src, "make.bash"))
 	if err != nil {
 		log.Fatal(err)
 	}
-
-	// Do not repeat the updating of the VERSION file if it was previously performed.
-	if bytes.Index(origVersion, []byte("fuchsia")) == -1 {
-		if err := ioutil.WriteFile(versionFile, []byte(fmt.Sprintf("devel(%s) third_party/go fuchsia", bytes.TrimSpace(origVersion))), os.ModePerm); err != nil {
-			log.Fatal(err)
-		}
+	cmd := exec.Command(abs)
+	cmd.Dir = src
+	cmd.Env = []string{
+		"PATH=" + os.Getenv("PATH"),
+		"GOROOT_BOOTSTRAP=" + *flagBootstrapGoroot,
+		"GOCACHE=" + *flagGocache,
+	}
+	if out, err := cmd.CombinedOutput(); err != nil {
+		log.Fatalf("%s failed: %s\n%s", cmd.Args, err, out)
 	}
 
-	env := append(
-		os.Environ(),
-		"GOROOT_BOOTSTRAP="+*flagBootstrapGoroot,
-		"GOCACHE="+*flagGocache,
-	)
-
-	abs, err := filepath.Abs(join(*flagGoroot, "src", "make.bash"))
-	if err != nil {
-		log.Fatal(err)
-	}
-	cmd := exec.Command(abs, "--no-clean")
-	cmd.Dir = join(*flagGoroot, "src")
-	cmd.Env = env
-	buf := new(bytes.Buffer)
-	cmd.Stdout = buf
-	cmd.Stderr = buf
-	if err := cmd.Run(); err != nil {
-		log.Fatalf("make.bash failed: %v\n%s", err, buf.String())
-	}
-
-	depfile, err := os.Create(*flagDepfilePath)
-	if err != nil {
-		log.Fatal(err)
-	}
-	fmt.Fprintf(depfile, "%s:", *flagStampPath)
-
+	var buf bytes.Buffer
+	buf.WriteString(*stampPath)
+	buf.WriteByte(':')
 	if err := filepath.Walk(*flagGoroot, func(path string, info os.FileInfo, err error) error {
-		if err != nil || info.IsDir() {
+		if err != nil {
 			return err
 		}
-		fmt.Fprintf(depfile, " %s", path)
-		return err
+		if !info.IsDir() {
+			buf.WriteByte(' ')
+			buf.WriteString(path)
+		}
+		return nil
 	}); err != nil {
 		log.Fatal(err)
 	}
 
-	fmt.Fprint(depfile, "\n")
+	buf.WriteByte('\n')
 
-	if err := ioutil.WriteFile(*flagStampPath, []byte(fmt.Sprintf("%s", time.Now())), os.ModePerm); err != nil {
+	if err := ioutil.WriteFile(*depfilePath, buf.Bytes(), os.ModePerm); err != nil {
+		log.Fatal(err)
+	}
+
+	f, err := os.OpenFile(*stampPath, os.O_CREATE|os.O_TRUNC, os.ModePerm)
+	if err != nil {
+		log.Fatal(err)
+	}
+	if err := f.Close(); err != nil {
+		log.Fatal(err)
+	}
+	now := time.Now()
+	if err := os.Chtimes(*stampPath, now, now); err != nil {
 		log.Fatal(err)
 	}
 }
