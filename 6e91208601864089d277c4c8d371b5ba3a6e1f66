@@ -22,6 +22,30 @@
       "revId": "6e91208601864089d277c4c8d371b5ba3a6e1f66",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e66ff3e3_a415c9ed",
+        "filename": "makefuchsia/makefuchsia.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 60,
+      "author": {
+        "id": 30935
+      },
+      "writtenOn": "2020-01-27T22:37:35Z",
+      "side": 0,
+      "message": "this flag appears to be pointless.\n\n# with the flag\ntamird@tamird:~/src/fuchsia$ time fx build\nninja: Entering directory `/usr/local/google/home/tamird/src/fuchsia/out/default.zircon\u0027\nninja: no work to do.\nninja: Entering directory `/usr/local/google/home/tamird/src/fuchsia/out/default\u0027\n[165/165] STAMP obj/default.stamp\n\nreal    0m53.401s\nuser    5m30.251s\nsys     0m37.145s\n# without the flag\ntamird@tamird:~/src/fuchsia$ time fx build\nninja: Entering directory `/usr/local/google/home/tamird/src/fuchsia/out/default.zircon\u0027\nninja: no work to do.\nninja: Entering directory `/usr/local/google/home/tamird/src/fuchsia/out/default\u0027\n[165/165] STAMP obj/default.stamp\n\nreal    0m53.470s\nuser    5m25.606s\nsys     0m38.666s\n\ni was running into cache problems when I was merging go1.14, and so i removed all this cleverness. it does not seem to matter.",
+      "parentUuid": "36d44290_11a8646b",
+      "range": {
+        "startLine": 60,
+        "startChar": 27,
+        "endLine": 60,
+        "endChar": 37
+      },
+      "revId": "6e91208601864089d277c4c8d371b5ba3a6e1f66",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
     }
   ]
 }
