@@ -1,0 +1,90 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "20739961_e5bedb97",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 46390
+      },
+      "writtenOn": "2020-01-27T21:36:27Z",
+      "side": 1,
+      "message": "can you add a test tag to explain how these changes are tests?",
+      "revId": "6ea4edaf16609b4443ea35fca822248c6fd07191",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a7243aee_221f97df",
+        "filename": "makefuchsia/makefuchsia.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 46390
+      },
+      "writtenOn": "2020-01-27T21:36:27Z",
+      "side": 1,
+      "message": "can u update the flag names above to be consistent? e.g. `bootstrapGorootPath`",
+      "range": {
+        "startLine": 25,
+        "startChar": 1,
+        "endLine": 25,
+        "endChar": 12
+      },
+      "revId": "6ea4edaf16609b4443ea35fca822248c6fd07191",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "176242db_b9743342",
+        "filename": "makefuchsia/makefuchsia.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 80,
+      "author": {
+        "id": 46390
+      },
+      "writtenOn": "2020-01-27T21:36:27Z",
+      "side": 1,
+      "message": "this script previous store the timestamp inside the file, are there anything that depends on this behavior? do we have to change them to look at the time this file is touched instead of the content inside the file?",
+      "range": {
+        "startLine": 80,
+        "startChar": 11,
+        "endLine": 80,
+        "endChar": 43
+      },
+      "revId": "6ea4edaf16609b4443ea35fca822248c6fd07191",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "324be1ec_6c593ae3",
+        "filename": "makeroot/makeroot.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 65,
+      "author": {
+        "id": 46390
+      },
+      "writtenOn": "2020-01-27T21:36:27Z",
+      "side": 1,
+      "message": "this is ignoring other error types, is it intended?",
+      "range": {
+        "startLine": 65,
+        "startChar": 32,
+        "endLine": 65,
+        "endChar": 51
+      },
+      "revId": "6ea4edaf16609b4443ea35fca822248c6fd07191",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    }
+  ]
+}

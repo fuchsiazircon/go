@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "36d44290_11a8646b",
+        "filename": "makefuchsia/makefuchsia.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 60,
+      "author": {
+        "id": 46390
+      },
+      "writtenOn": "2020-01-27T21:36:27Z",
+      "side": 0,
+      "message": "why is this flag removed?",
+      "range": {
+        "startLine": 60,
+        "startChar": 27,
+        "endLine": 60,
+        "endChar": 37
+      },
+      "revId": "6e91208601864089d277c4c8d371b5ba3a6e1f66",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    }
+  ]
+}
