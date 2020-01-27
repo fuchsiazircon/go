@@ -482,13 +482,17 @@ func check(t *testing.T, input Message, expectSize int) {
 		}
 	}()
 	var respb [zx.ChannelMaxMessageBytes]byte
-	var resph [zx.ChannelMaxMessageHandles]zx.Handle
-	nb, nh, err := MarshalWithContext(testCtx, input, respb[:], resph[:])
+	var resphd [zx.ChannelMaxMessageHandles]zx.HandleDisposition
+	nb, nh, err := MarshalWithContext(testCtx, input, respb[:], resphd[:])
 	if err != nil {
 		t.Fatalf("marshal: failed: %s", err)
 	}
 	if nb != expectSize {
 		t.Fatalf("marshal: expected size %d but got %d: %v", expectSize, nb, respb[:nb])
+	}
+	var resph [zx.ChannelMaxMessageHandles]zx.Handle
+	for i := 0; i < nh; i++ {
+		resph[i] = resphd[i].Handle
 	}
 	output := makeDefault(reflect.TypeOf(input))
 	nbActual, nhActual, err := UnmarshalWithContext(testCtx, respb[:nb], resph[:nh], output)
@@ -822,8 +826,8 @@ func TestFailuresMarshal(t *testing.T) {
 	for _, ex := range cases {
 		t.Run(ex.name, func(t *testing.T) {
 			var respb [zx.ChannelMaxMessageBytes]byte
-			var resph [zx.ChannelMaxMessageHandles]zx.Handle
-			_, _, err := MarshalWithContext(testCtx, ex.input, respb[:], resph[:])
+			var resphd [zx.ChannelMaxMessageHandles]zx.HandleDisposition
+			_, _, err := MarshalWithContext(testCtx, ex.input, respb[:], resphd[:])
 			validationErr, ok := err.(ValidationError)
 			if !ok {
 				t.Fatalf("expected ValidationError, was %v", err)
@@ -878,10 +882,10 @@ func benchmarkMarshal(b *testing.B, ex example) {
 	b.Run(ex.name, func(b *testing.B) {
 		b.StopTimer()
 		var respb [zx.ChannelMaxMessageBytes]byte
-		var resph [zx.ChannelMaxMessageHandles]zx.Handle
+		var resphd [zx.ChannelMaxMessageHandles]zx.HandleDisposition
 		b.StartTimer()
 		for n := 0; n < b.N; n++ {
-			if _, _, err := Marshal(ex.input, respb[:], resph[:]); err != nil {
+			if _, _, err := Marshal(ex.input, respb[:], resphd[:]); err != nil {
 				b.Fail()
 			}
 		}
@@ -901,10 +905,14 @@ func benchmarkUnmarshal(b *testing.B, ex example) {
 	b.Run(ex.name, func(b *testing.B) {
 		b.StopTimer()
 		var respb [zx.ChannelMaxMessageBytes]byte
-		var resph [zx.ChannelMaxMessageHandles]zx.Handle
-		nb, nh, err := Marshal(ex.input, respb[:], resph[:])
+		var resphd [zx.ChannelMaxMessageHandles]zx.HandleDisposition
+		nb, nh, err := Marshal(ex.input, respb[:], resphd[:])
 		if err != nil {
 			b.Fail()
+		}
+		var resph [zx.ChannelMaxMessageHandles]zx.Handle
+		for i := 0; i < nh; i++ {
+			resph[i] = resphd[i].Handle
 		}
 		output := makeDefault(reflect.TypeOf(ex.input))
 		b.StartTimer()
