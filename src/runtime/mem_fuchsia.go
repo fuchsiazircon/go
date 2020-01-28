@@ -57,6 +57,10 @@ func sysUsed(v unsafe.Pointer, n uintptr) {
 	// TODO(dho): Maybe implement this based on ZX_VMO_OP_COMMIT
 }
 
+func sysHugePage(v unsafe.Pointer, n uintptr) {
+	// TODO(tamird): Remove this in Go1.14.
+}
+
 //go:nosplit
 func sysFree(v unsafe.Pointer, n uintptr, sysStat *uint64) {
 	mSysStatDec(sysStat, n)
