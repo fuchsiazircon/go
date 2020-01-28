@@ -22,6 +22,30 @@
       "revId": "311051e44beb711053b0546bf1d40fa19fafe1a9",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "54cb737c_ef571a99",
+        "filename": "src/net/rlimit_unix.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 23,
+      "author": {
+        "id": 30935
+      },
+      "writtenOn": "2020-01-28T00:15:37Z",
+      "side": 1,
+      "message": "indeed. what happened here is that fuchsia initially forked lookup_unix in its entirety, including this function (which is what needed to change). upstream has change lookup_unix.go in 1.14, and so instead of mirroring their changes, i extracted this file so that we can have our own implementation of this function without duplicating the entire file.\n\nso this is in fact intentional.",
+      "parentUuid": "68f67b29_9147c7d6",
+      "range": {
+        "startLine": 23,
+        "startChar": 0,
+        "endLine": 23,
+        "endChar": 35
+      },
+      "revId": "311051e44beb711053b0546bf1d40fa19fafe1a9",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
     }
   ]
 }
