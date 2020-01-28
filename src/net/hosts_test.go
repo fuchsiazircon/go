@@ -59,12 +59,14 @@ var lookupStaticHostTests = []struct {
 	},
 }
 
-func TestLookupStaticHost(t *testing.T) {
-	// TODO(TC-149): disabled without further triage. Needs work.
+func requireTestData(t *testing.T) {
 	if runtime.GOOS == "fuchsia" {
-		t.Skip("network test disabled for GOOS=fuchsia")
+		t.Skip("fuchsia cannot expose testdata; directories can't be resources")
 	}
+}
 
+func TestLookupStaticHost(t *testing.T) {
+	requireTestData(t)
 	defer func(orig string) { testHookHostsPath = orig }(testHookHostsPath)
 
 	for _, tt := range lookupStaticHostTests {
@@ -134,10 +136,7 @@ var lookupStaticAddrTests = []struct {
 }
 
 func TestLookupStaticAddr(t *testing.T) {
-	// TODO(TC-149): disabled without further triage. Needs work.
-	if runtime.GOOS == "fuchsia" {
-		t.Skip("network test disabled for GOOS=fuchsia")
-	}
+	requireTestData(t)
 	defer func(orig string) { testHookHostsPath = orig }(testHookHostsPath)
 
 	for _, tt := range lookupStaticAddrTests {
@@ -159,10 +158,7 @@ func testStaticAddr(t *testing.T, hostsPath string, ent staticHostEntry) {
 }
 
 func TestHostCacheModification(t *testing.T) {
-	// TODO(TC-149): disabled without further triage. Needs work.
-	if runtime.GOOS == "fuchsia" {
-		t.Skip("network test disabled for GOOS=fuchsia")
-	}
+	requireTestData(t)
 	// Ensure that programs can't modify the internals of the host cache.
 	// See https://golang.org/issues/14212.
 	defer func(orig string) { testHookHostsPath = orig }(testHookHostsPath)

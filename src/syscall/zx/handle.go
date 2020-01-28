@@ -7,6 +7,7 @@
 package zx
 
 import (
+	"internal/oserror"
 	"sync/atomic"
 	"unsafe"
 )
@@ -554,4 +555,16 @@ func (e *Error) Error() string {
 		return "zx.Status: " + e.Status.String()
 	}
 	return e.Status.String() + ": " + e.Text
+}
+
+func (e *Error) Is(target error) bool {
+	switch target {
+	case oserror.ErrPermission:
+		return e.Status == ErrAccessDenied
+	case oserror.ErrExist:
+		return e.Status == ErrAlreadyExists
+	case oserror.ErrNotExist:
+		return e.Status == ErrNotFound
+	}
+	return false
 }

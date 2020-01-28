@@ -66,10 +66,6 @@ func NewSocket(base socket.BaseSocketInterface) (Socket, error) {
 
 type stub struct{}
 
-func (*stub) Clone() (fdio.FDIO, error) {
-	return nil, &zx.Error{Status: zx.ErrNotSupported, Text: "zxsocket.Socket.Clone"}
-}
-
 func (*stub) Sync() error {
 	return &zx.Error{Status: zx.ErrNotSupported, Text: "zxsocket.Socket.Sync"}
 }
@@ -120,6 +116,17 @@ func (*stub) ReadDirents(uint64) ([]byte, error) {
 
 func (*stub) Rewind() error {
 	return &zx.Error{Status: zx.ErrNotSupported, Text: "zxsocket.Socket.Rewind"}
+}
+
+func clone(client socket.BaseSocket) (Socket, error) {
+	req, obj, err := fidlIo.NewNodeInterfaceRequest()
+	if err != nil {
+		return nil, err
+	}
+	if err := client.Clone(0, req); err != nil {
+		return nil, err
+	}
+	return NewSocket(socket.BaseSocketInterface(*obj))
 }
 
 func bind(client socket.BaseSocket, addr []byte) error {
@@ -247,6 +254,11 @@ type DatagramSocket struct {
 	event  zx.Handle
 }
 
+// Clone implements Socket.
+func (s *DatagramSocket) Clone() (fdio.FDIO, error) {
+	return clone(&s.client)
+}
+
 // Bind implements Socket.
 func (s *DatagramSocket) Bind(addr []byte) error {
 	return bind(&s.client, addr)
@@ -335,7 +347,7 @@ func (s *DatagramSocket) sendMsg(addr, data []byte) (int, error) {
 
 // SendMsg implements roughly the sendmsg "system call". Its signature resembles
 // that of syscall.Sendmsg on other platforms.
-func (s *DatagramSocket) SendMsg(b []byte, addr string, port uint16) (int, error) {
+func (s *DatagramSocket) SendMsg(b []byte, addr string, port int) (int, error) {
 	var addrBuf [mxnet.SockaddrLen]byte
 	n, err := mxnet.EncodeSockaddr(addrBuf[:], mxnet.Addr(addr), port, 0)
 	if err != nil {
@@ -371,6 +383,11 @@ type StreamSocket struct {
 
 	client socket.StreamSocketInterface
 	socket zx.Socket
+}
+
+// Clone implements Socket.
+func (s *StreamSocket) Clone() (fdio.FDIO, error) {
+	return clone(&s.client)
 }
 
 // Bind implements Socket.

@@ -137,9 +137,10 @@ var dialErrorTests = []struct {
 }
 
 func TestDialError(t *testing.T) {
-	// TODO(TC-149): disabled without further triage. Needs work.
 	switch runtime.GOOS {
-	case "plan9", "fuchsia":
+	case "fuchsia":
+		t.Skip("fuchsia does not comply; uses EFUCHSIA")
+	case "plan9":
 		t.Skipf("%s does not have full support of socktest", runtime.GOOS)
 	}
 
@@ -185,12 +186,10 @@ func TestDialError(t *testing.T) {
 }
 
 func TestProtocolDialError(t *testing.T) {
-	// TODO(TC-149): disabled without further triage. Needs work.
-	if runtime.GOOS == "fuchsia" {
-		t.Skip("network test disabled for GOOS=fuchsia")
-	}
 	switch runtime.GOOS {
-	case "nacl", "solaris":
+	case "fuchsia":
+		t.Skip("fuchsia does not comply; uses EFUCHSIA")
+	case "nacl", "solaris", "illumos":
 		t.Skipf("not supported on %s", runtime.GOOS)
 	}
 
@@ -291,11 +290,9 @@ var listenErrorTests = []struct {
 }
 
 func TestListenError(t *testing.T) {
-	// TODO(TC-149): disabled without further triage. Needs work.
-	if runtime.GOOS == "fuchsia" {
-		t.Skip("network test disabled for GOOS=fuchsia")
-	}
 	switch runtime.GOOS {
+	case "fuchsia":
+		t.Skip("fuchsia does not comply; uses EFUCHSIA")
 	case "plan9":
 		t.Skipf("%s does not have full support of socktest", runtime.GOOS)
 	}
@@ -355,10 +352,6 @@ var listenPacketErrorTests = []struct {
 }
 
 func TestListenPacketError(t *testing.T) {
-	// TODO(TC-149): disabled without further triage. Needs work.
-	if runtime.GOOS == "fuchsia" {
-		t.Skip("network test disabled for GOOS=fuchsia")
-	}
 	switch runtime.GOOS {
 	case "plan9":
 		t.Skipf("%s does not have full support of socktest", runtime.GOOS)
@@ -388,11 +381,9 @@ func TestListenPacketError(t *testing.T) {
 }
 
 func TestProtocolListenError(t *testing.T) {
-	// TODO(TC-149): disabled without further triage. Needs work.
-	if runtime.GOOS == "fuchsia" {
-		t.Skip("network test disabled for GOOS=fuchsia")
-	}
 	switch runtime.GOOS {
+	case "fuchsia":
+		t.Skip("fuchsia does not comply; uses EFUCHSIA")
 	case "nacl", "plan9":
 		t.Skipf("not supported on %s", runtime.GOOS)
 	}
@@ -453,7 +444,7 @@ second:
 		goto third
 	}
 	switch nestedErr {
-	case poll.ErrNetClosing, poll.ErrTimeout:
+	case poll.ErrNetClosing, poll.ErrTimeout, poll.ErrNotPollable:
 		return nil
 	}
 	return fmt.Errorf("unexpected type on 2nd nested level: %T", nestedErr)
@@ -565,9 +556,8 @@ third:
 }
 
 func TestCloseError(t *testing.T) {
-	// TODO(TC-149): disabled without further triage. Needs work.
 	if runtime.GOOS == "fuchsia" {
-		t.Skip("network test disabled for GOOS=fuchsia")
+		t.Skip("fuchsia does not comply; uses EFUCHSIA")
 	}
 	ln, err := newLocalListener("tcp")
 	if err != nil {
@@ -601,11 +591,6 @@ func TestCloseError(t *testing.T) {
 		if perr := parseCloseError(err, false); perr != nil {
 			t.Errorf("#%d: %v", i, perr)
 		}
-	}
-
-	// TODO(TC-149): disabled without further triage. Needs work.
-	if runtime.GOOS == "fuchsia" {
-		t.Skip("network test disabled for GOOS=fuchsia")
 	}
 
 	pc, err := ListenPacket("udp", "127.0.0.1:0")
@@ -653,7 +638,7 @@ second:
 		goto third
 	}
 	switch nestedErr {
-	case poll.ErrNetClosing, poll.ErrTimeout:
+	case poll.ErrNetClosing, poll.ErrTimeout, poll.ErrNotPollable:
 		return nil
 	}
 	return fmt.Errorf("unexpected type on 2nd nested level: %T", nestedErr)
@@ -666,11 +651,6 @@ third:
 }
 
 func TestAcceptError(t *testing.T) {
-	// TODO(TC-149): disabled without further triage. Needs work.
-	if runtime.GOOS == "fuchsia" {
-		t.Skip("network test disabled for GOOS=fuchsia")
-	}
-
 	handler := func(ls *localServer, ln Listener) {
 		for {
 			ln.(*TCPListener).SetDeadline(time.Now().Add(5 * time.Millisecond))
@@ -750,11 +730,9 @@ third:
 }
 
 func TestFileError(t *testing.T) {
-	// TODO(TC-149): disabled without further triage. Needs work.
-	if runtime.GOOS == "fuchsia" {
-		t.Skip("network test disabled for GOOS=fuchsia")
-	}
 	switch runtime.GOOS {
+	case "fuchsia":
+		t.Skip("fuchsia does not comply; uses EFUCHSIA")
 	case "windows":
 		t.Skipf("not supported on %s", runtime.GOOS)
 	}

@@ -159,7 +159,7 @@ func TestMagicNumberCheck(t *testing.T) {
 	event := []byte{
 		0, 0, 0, 0, //txid
 		0, 0, 0, // flags
-		0, // magic number,
+		0,                      // magic number,
 		0, 0, 0, 0, 0, 0, 0, 0, // method ordinal
 		0, 0, 0, 0, 0, 0, 0, 0, // empty struct data
 	}

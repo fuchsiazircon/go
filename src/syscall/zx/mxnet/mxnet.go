@@ -9,6 +9,7 @@ package mxnet
 
 import (
 	"errors"
+	"math"
 	"unsafe"
 )
 
@@ -58,14 +59,17 @@ func DecodeSockaddr(data []byte) (addr Addr, port uint16, err error) {
 	}
 }
 
-func EncodeSockaddr(dst []byte, addr Addr, port uint16, zone uint32) (int, error) {
+func EncodeSockaddr(dst []byte, addr Addr, port int, zone uint32) (int, error) {
 	switch len(addr) {
 	case 0, 4:
 		if len(dst) < c_sockaddr_in_len {
 			return 0, errors.New("mxnet: dst too small for c_sockaddr_in")
 		}
 		sockaddr := c_sockaddr_in{sin_family: AF_INET}
-		sockaddr.sin_port.setPort(port)
+		if port > math.MaxUint16 {
+			return 0, errors.New("port overflow")
+		}
+		sockaddr.sin_port.setPort(uint16(port))
 		copy(sockaddr.sin_addr[:], addr)
 		srcb := (*[unsafe.Sizeof(sockaddr)]byte)(unsafe.Pointer(&sockaddr))[:]
 		return copy(dst, srcb), nil
@@ -74,7 +78,10 @@ func EncodeSockaddr(dst []byte, addr Addr, port uint16, zone uint32) (int, error
 			return 0, errors.New("mxnet: dst too small for c_sockaddr_in6")
 		}
 		sockaddr := c_sockaddr_in6{sin6_family: AF_INET6}
-		sockaddr.sin6_port.setPort(port)
+		if port > math.MaxUint16 {
+			return 0, errors.New("port overflow")
+		}
+		sockaddr.sin6_port.setPort(uint16(port))
 		sockaddr.sin6_scope_id = zone
 		copy(sockaddr.sin6_addr[:], addr)
 		srcb := (*[unsafe.Sizeof(sockaddr)]byte)(unsafe.Pointer(&sockaddr))[:]

@@ -70,7 +70,7 @@ func (fd *netFD) readMsg(b []byte) (n, flags int, addr string, port uint16, err 
 	return n, flags, addr, port, err
 }
 
-func (fd *netFD) sendMsg(b []byte, addr string, port uint16) (n int, err error) {
+func (fd *netFD) sendMsg(b []byte, addr string, port int) (n int, err error) {
 	// TODO: move call to pfd
 	n, err = fd.sock.(*zxsocket.DatagramSocket).SendMsg(b, addr, port)
 	runtime.KeepAlive(fd)
@@ -90,9 +90,11 @@ func (fd *netFD) Close() error {
 }
 
 func (fd *netFD) dup() (*os.File, error) {
-	// TODO(mknyszek): fd.sock is an FDIO so one can make an FD from it to
-	// implement this.
-	return nil, errors.New("net: dup not implemented on fuchsia")
+	fdio, err := fd.sock.Clone()
+	if err != nil {
+		return nil, err
+	}
+	return os.NewFile(uintptr(syscall.OpenFDIO(fdio)), fd.name()), nil
 }
 
 func (fd *netFD) accept() (*netFD, error) {
@@ -131,6 +133,17 @@ func (fd *netFD) setAddr() {
 	fd.laddr = fd.asAddr(fd.sock.GetSockName())
 	fd.raddr = fd.asAddr(fd.sock.GetPeerName())
 	runtime.SetFinalizer(fd, (*netFD).Close)
+}
+
+func (fd *netFD) name() string {
+	var ls, rs string
+	if fd.laddr != nil {
+		ls = fd.laddr.String()
+	}
+	if fd.raddr != nil {
+		rs = fd.raddr.String()
+	}
+	return fd.net + ":" + ls + "->" + rs
 }
 
 func (fd *netFD) SetDeadline(t time.Time) error {

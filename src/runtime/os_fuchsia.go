@@ -352,7 +352,7 @@ func time_now() (sec int64, nsec int32, mono int64) {
 	const ZX_CLOCK_UTC = 1
 	var x int64
 	sys_clock_get(ZX_CLOCK_UTC, &x)
-	return int64(x / 1e9), int32(x % 1e9), nanotime()
+	return x / 1e9, int32(x % 1e9), nanotime()
 }
 
 func unixnanotime() int64 {
@@ -443,17 +443,9 @@ func os_sigpipe() {
 // gsignalStack is unused on fuchsia
 type gsignalStack struct{}
 
-const (
-	profStkSize = uintptr(1 << 16)
-)
-
 var (
-	profTimer   uint32 // timer handle
-	profThread  uint32 // thread handle
-	profHz      = ZX_TIME_INFINITE
-	profName    = []byte("profiler")
-	profStk     unsafe.Pointer
-	profStkFail = []byte("runtime: failed to allocate stack for the new OS thread\n")
+	profTimer uint32 // timer handle
+	profHz    = ZX_TIME_INFINITE
 )
 
 type zxCpuSet struct {

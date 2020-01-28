@@ -14,7 +14,7 @@ import (
 
 func (a *TCPAddr) encode() ([]byte, error) { // TODO remove
 	b := make([]byte, mxnet.SockaddrLen)
-	_, err := mxnet.EncodeSockaddr(b, mxnet.Addr(a.IP), uint16(a.Port), uint32(zoneCache.index(a.Zone)))
+	_, err := mxnet.EncodeSockaddr(b, mxnet.Addr(a.IP), a.Port, uint32(zoneCache.index(a.Zone)))
 	return b, err
 }
 
@@ -28,7 +28,7 @@ func (a *TCPAddr) family() int {
 	return syscall.AF_INET6
 }
 
-func (a *TCPAddr) sockaddr(family int) (addr mxnet.Addr, port uint16, zone uint32, err error) {
+func (a *TCPAddr) sockaddr(family int) (addr mxnet.Addr, port int, zone uint32, err error) {
 	if a == nil {
 		return "", 0, 0, nil
 	}
@@ -81,5 +81,5 @@ func (sl *sysListener) listenTCP(ctx context.Context, laddr *TCPAddr) (*TCPListe
 	if err != nil {
 		return nil, err
 	}
-	return &TCPListener{fd}, nil
+	return &TCPListener{fd: fd, lc: sl.ListenConfig}, nil
 }
