@@ -1433,6 +1433,28 @@ TEXT runtime·vdsoCall_zx_job_set_policy(SB),NOSPLIT,$8-36
 	MOVQ $0, m_vdsoSP(R14)
 	RET
 
+// func vdsoCall_zx_job_set_critical(job uint32, options uint32, process uint32) int32
+TEXT runtime·vdsoCall_zx_job_set_critical(SB),NOSPLIT,$8-20
+	GO_ARGS
+	NO_LOCAL_POINTERS
+	get_tls(CX)
+	MOVQ g(CX), AX
+	MOVQ g_m(AX), R14
+	PUSHQ R14
+	MOVQ 24(SP), DX
+	MOVQ DX, m_vdsoPC(R14)
+	LEAQ 24(SP), DX
+	MOVQ DX, m_vdsoSP(R14)
+	MOVL job+0(FP), DI
+	MOVL options+4(FP), SI
+	MOVL process+8(FP), DX
+	MOVQ vdso_zx_job_set_critical(SB), AX
+	CALL AX
+	MOVL AX, ret+16(FP)
+	POPQ R14
+	MOVQ $0, m_vdsoSP(R14)
+	RET
+
 // func vdsoCall_zx_ktrace_read(handle uint32, data unsafe.Pointer, offset uint32, data_size uint, actual unsafe.Pointer) int32
 TEXT runtime·vdsoCall_zx_ktrace_read(SB),NOSPLIT,$8-44
 	GO_ARGS
@@ -3510,7 +3532,7 @@ TEXT runtime·vdsoCall_zx_vcpu_write_state(SB),NOSPLIT,$8-28
 	MOVQ $0, m_vdsoSP(R14)
 	RET
 
-// func vdsoCall_zx_vmar_allocate(parent_vmar uint32, options uint32, offset uint64, size uint64, child_vmar unsafe.Pointer, child_addr unsafe.Pointer) int32
+// func vdsoCall_zx_vmar_allocate(parent_vmar uint32, options uint32, offset uint, size uint, child_vmar unsafe.Pointer, child_addr unsafe.Pointer) int32
 TEXT runtime·vdsoCall_zx_vmar_allocate(SB),NOSPLIT,$8-44
 	GO_ARGS
 	NO_LOCAL_POINTERS
@@ -3555,7 +3577,7 @@ TEXT runtime·vdsoCall_zx_vmar_destroy(SB),NOSPLIT,$8-12
 	MOVQ $0, m_vdsoSP(R14)
 	RET
 
-// func vdsoCall_zx_vmar_map(handle uint32, options uint32, vmar_offset uint64, vmo uint32, vmo_offset uint64, len uint64, mapped_addr unsafe.Pointer) int32
+// func vdsoCall_zx_vmar_map(handle uint32, options uint32, vmar_offset uint, vmo uint32, vmo_offset uint64, len uint, mapped_addr unsafe.Pointer) int32
 TEXT runtime·vdsoCall_zx_vmar_map(SB),NOSPLIT,$32-52
 	GO_ARGS
 	NO_LOCAL_POINTERS
@@ -3586,7 +3608,7 @@ TEXT runtime·vdsoCall_zx_vmar_map(SB),NOSPLIT,$32-52
 	MOVQ $0, m_vdsoSP(R14)
 	RET
 
-// func vdsoCall_zx_vmar_unmap(handle uint32, addr uintptr, len uint64) int32
+// func vdsoCall_zx_vmar_unmap(handle uint32, addr uintptr, len uint) int32
 TEXT runtime·vdsoCall_zx_vmar_unmap(SB),NOSPLIT,$8-28
 	GO_ARGS
 	NO_LOCAL_POINTERS
@@ -3608,7 +3630,7 @@ TEXT runtime·vdsoCall_zx_vmar_unmap(SB),NOSPLIT,$8-28
 	MOVQ $0, m_vdsoSP(R14)
 	RET
 
-// func vdsoCall_zx_vmar_protect(handle uint32, options uint32, addr uintptr, len uint64) int32
+// func vdsoCall_zx_vmar_protect(handle uint32, options uint32, addr uintptr, len uint) int32
 TEXT runtime·vdsoCall_zx_vmar_protect(SB),NOSPLIT,$8-28
 	GO_ARGS
 	NO_LOCAL_POINTERS
@@ -3631,7 +3653,7 @@ TEXT runtime·vdsoCall_zx_vmar_protect(SB),NOSPLIT,$8-28
 	MOVQ $0, m_vdsoSP(R14)
 	RET
 
-// func vdsoCall_zx_vmar_op_range(handle uint32, op uint32, address uint64, size uint64, buffer unsafe.Pointer, buffer_size uint) int32
+// func vdsoCall_zx_vmar_op_range(handle uint32, op uint32, address uintptr, size uint, buffer unsafe.Pointer, buffer_size uint) int32
 TEXT runtime·vdsoCall_zx_vmar_op_range(SB),NOSPLIT,$8-44
 	GO_ARGS
 	NO_LOCAL_POINTERS
