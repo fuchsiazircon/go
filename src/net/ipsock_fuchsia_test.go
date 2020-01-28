@@ -23,7 +23,7 @@ func TestIPToSockaddr(t *testing.T) {
 
 	type want struct {
 		addr    mxnet.Addr
-		portres uint16
+		portres int
 		zone    uint32
 		err     bool
 	}

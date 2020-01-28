@@ -12,7 +12,7 @@ import (
 
 func (a *UDPAddr) encode() ([]byte, error) {
 	b := make([]byte, mxnet.SockaddrLen)
-	_, err := mxnet.EncodeSockaddr(b, mxnet.Addr(a.IP), uint16(a.Port), uint32(zoneCache.index(a.Zone)))
+	_, err := mxnet.EncodeSockaddr(b, mxnet.Addr(a.IP), a.Port, uint32(zoneCache.index(a.Zone)))
 	return b, err
 }
 
@@ -26,7 +26,7 @@ func (a *UDPAddr) family() int {
 	return syscall.AF_INET6
 }
 
-func (a *UDPAddr) sockaddr(family int) (addr mxnet.Addr, port uint16, zone uint32, err error) {
+func (a *UDPAddr) sockaddr(family int) (addr mxnet.Addr, port int, zone uint32, err error) {
 	if a == nil {
 		return "", 0, 0, nil
 	}
@@ -72,7 +72,7 @@ func (c *UDPConn) writeMsg(b, oob []byte, addr *UDPAddr) (n, oobn int, err error
 	if len(addr.Zone) != 0 {
 		return 0, 0, syscall.EFUCHSIA
 	}
-	n, err = c.fd.sendMsg(b, string(addr.IP), uint16(addr.Port))
+	n, err = c.fd.sendMsg(b, string(addr.IP), addr.Port)
 	return n, 0, err
 }
 

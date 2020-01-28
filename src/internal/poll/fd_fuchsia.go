@@ -286,6 +286,10 @@ func (fd *FD) eofError(n int, err error) error {
 	return err
 }
 
+func IsPollDescriptor(fd uintptr) bool {
+	return false
+}
+
 // RawControl invokes the user-defined function f for a non-IO
 // operation.
 func (fd *FD) RawControl(f func(uintptr)) error {

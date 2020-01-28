@@ -30,9 +30,8 @@ var fileConnTests = []struct {
 }
 
 func TestFileConn(t *testing.T) {
-	// TODO(TC-149): disabled without further triage. Needs work.
 	switch runtime.GOOS {
-	case "nacl", "plan9", "windows", "fuchsia":
+	case "fuchsia", "nacl", "plan9", "windows":
 		t.Skipf("not supported on %s", runtime.GOOS)
 	}
 
@@ -138,9 +137,8 @@ var fileListenerTests = []struct {
 }
 
 func TestFileListener(t *testing.T) {
-	// TODO(TC-149): disabled without further triage. Needs work.
 	switch runtime.GOOS {
-	case "nacl", "plan9", "windows", "fuchsia":
+	case "fuchsia", "nacl", "plan9", "windows":
 		t.Skipf("not supported on %s", runtime.GOOS)
 	}
 
@@ -231,9 +229,8 @@ var filePacketConnTests = []struct {
 }
 
 func TestFilePacketConn(t *testing.T) {
-	// TODO(TC-149): disabled without further triage. Needs work.
 	switch runtime.GOOS {
-	case "nacl", "plan9", "windows", "fuchsia":
+	case "fuchsia", "nacl", "plan9", "windows":
 		t.Skipf("not supported on %s", runtime.GOOS)
 	}
 
