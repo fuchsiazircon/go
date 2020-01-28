@@ -254,6 +254,10 @@ TEXT ·Sys_job_create(SB),NOSPLIT,$0
 TEXT ·Sys_job_set_policy(SB),NOSPLIT,$0
 	JMP runtime·vdsoCall_zx_job_set_policy(SB)
 
+// func Sys_job_set_critical(job Handle, options uint32, process Handle) Status
+TEXT ·Sys_job_set_critical(SB),NOSPLIT,$0
+	JMP runtime·vdsoCall_zx_job_set_critical(SB)
+
 // func Sys_ktrace_read(handle Handle, data unsafe.Pointer, offset uint32, data_size uint, actual *uint) Status
 TEXT ·Sys_ktrace_read(SB),NOSPLIT,$0
 	JMP runtime·vdsoCall_zx_ktrace_read(SB)
@@ -622,7 +626,7 @@ TEXT ·Sys_vcpu_read_state(SB),NOSPLIT,$0
 TEXT ·Sys_vcpu_write_state(SB),NOSPLIT,$0
 	JMP runtime·vdsoCall_zx_vcpu_write_state(SB)
 
-// func Sys_vmar_allocate(parent_vmar Handle, options VMFlag, offset uint64, size uint64, child_vmar *Handle, child_addr *Vaddr) Status
+// func Sys_vmar_allocate(parent_vmar Handle, options VMFlag, offset uint, size uint, child_vmar *Handle, child_addr *Vaddr) Status
 TEXT ·Sys_vmar_allocate(SB),NOSPLIT,$0
 	JMP runtime·vdsoCall_zx_vmar_allocate(SB)
 
@@ -630,19 +634,19 @@ TEXT ·Sys_vmar_allocate(SB),NOSPLIT,$0
 TEXT ·Sys_vmar_destroy(SB),NOSPLIT,$0
 	JMP runtime·vdsoCall_zx_vmar_destroy(SB)
 
-// func Sys_vmar_map(handle Handle, options VMFlag, vmar_offset uint64, vmo Handle, vmo_offset uint64, len uint64, mapped_addr *Vaddr) Status
+// func Sys_vmar_map(handle Handle, options VMFlag, vmar_offset uint, vmo Handle, vmo_offset uint64, len uint, mapped_addr *Vaddr) Status
 TEXT ·Sys_vmar_map(SB),NOSPLIT,$0
 	JMP runtime·vdsoCall_zx_vmar_map(SB)
 
-// func Sys_vmar_unmap(handle Handle, addr Vaddr, len uint64) Status
+// func Sys_vmar_unmap(handle Handle, addr Vaddr, len uint) Status
 TEXT ·Sys_vmar_unmap(SB),NOSPLIT,$0
 	JMP runtime·vdsoCall_zx_vmar_unmap(SB)
 
-// func Sys_vmar_protect(handle Handle, options VMFlag, addr Vaddr, len uint64) Status
+// func Sys_vmar_protect(handle Handle, options VMFlag, addr Vaddr, len uint) Status
 TEXT ·Sys_vmar_protect(SB),NOSPLIT,$0
 	JMP runtime·vdsoCall_zx_vmar_protect(SB)
 
-// func Sys_vmar_op_range(handle Handle, op uint32, address uint64, size uint64, buffer unsafe.Pointer, buffer_size uint) Status
+// func Sys_vmar_op_range(handle Handle, op uint32, address Vaddr, size uint, buffer unsafe.Pointer, buffer_size uint) Status
 TEXT ·Sys_vmar_op_range(SB),NOSPLIT,$0
 	JMP runtime·vdsoCall_zx_vmar_op_range(SB)
 
