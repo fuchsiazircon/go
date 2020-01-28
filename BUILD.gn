@@ -2,13 +2,8 @@
 # Use of this source code is governed by a BSD-style license that can be
 # found in the LICENSE file.
 
-import("//build/config/clang/clang.gni")
-import("//build/config/sysroot.gni")
-import("//build/fidl/fidl.gni")
-import("//build/go/go_build.gni")
 import("//build/go/go_test.gni")
 import("//build/host.gni")
-import("//build/package.gni")
 import("//build/test/test_package.gni")
 
 if (current_toolchain == target_toolchain) {
@@ -66,6 +61,66 @@ go_test("go_dispatch_test") {
   gopackages = [ "syscall/zx/dispatch" ]
 }
 
+go_test("go_exec_test") {
+  gopackages = [ "os/exec" ]
+}
+
+go_test("go_net_test") {
+  gopackages = [ "net" ]
+}
+
+go_test("go_os_test") {
+  gopackages = [ "os" ]
+}
+
+go_test("go_pprof_test") {
+  gopackages = [ "runtime/pprof" ]
+}
+
+go_test("go_zxwait_test") {
+  gopackages = [ "syscall/zx/zxwait" ]
+}
+
+group("exec_test_deps") {
+  deps = [
+    "//third_party/sbase:cat",
+    "//third_party/sbase:echo",
+  ]
+}
+
+test_package("go_stdlib_tests") {
+  deps = [
+    ":exec_test_deps",
+    ":go_dispatch_test",
+    ":go_exec_test",
+    ":go_net_test",
+    ":go_os_test",
+    ":go_pprof_test",
+    ":go_zxwait_test",
+  ]
+
+  tests = [
+    {
+      name = "go_dispatch_test"
+    },
+    {
+      name = "go_exec_test"
+    },
+    {
+      name = "go_net_test"
+    },
+    {
+      name = "go_os_test"
+    },
+    {
+      name = "go_pprof_test"
+    },
+    {
+      name = "go_zxwait_test"
+    },
+  ]
+}
+
 go_test("go_fidl_test") {
   gopackages = [ "syscall/zx/fidl" ]
 }
@@ -84,51 +139,6 @@ go_test("go_extended_fidl_test") {
   #deps = [
   #  "src/syscall/zx/fidl/bindingstest($go_toolchain)",
   #]
-}
-
-go_test("go_zxwait_test") {
-  gopackages = [ "syscall/zx/zxwait" ]
-}
-
-go_test("go_os_test") {
-  gopackages = [ "os" ]
-}
-
-go_test("go_net_test") {
-  gopackages = [ "net" ]
-}
-
-go_test("go_pprof_test") {
-  gopackages = [ "runtime/pprof" ]
-  skip_vet = true
-}
-
-test_package("go_stdlib_tests") {
-  deps = [
-    ":go_dispatch_test",
-    ":go_net_test",
-    ":go_os_test",
-    ":go_pprof_test",
-    ":go_zxwait_test",
-  ]
-
-  tests = [
-    {
-      name = "go_dispatch_test"
-    },
-    {
-      name = "go_net_test"
-    },
-    {
-      name = "go_os_test"
-    },
-    {
-      name = "go_pprof_test"
-    },
-    {
-      name = "go_zxwait_test"
-    },
-  ]
 }
 
 unittest_package("go_fidl_tests") {

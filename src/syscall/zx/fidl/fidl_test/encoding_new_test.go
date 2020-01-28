@@ -672,7 +672,7 @@ func TestAllManualSuccessCases(t *testing.T) {
 				Name:            "ethp0003",
 				IpAddressConfig: ipAddressConfig,
 			},
-			Device: EthernetDeviceInterface{zx.Channel(0xdeadbeef)},
+			Device: EthernetDeviceInterface{Channel: zx.Channel(0xdeadbeef)},
 		},
 		bytes: []byte{
 			0x24, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, // topological_path
@@ -709,7 +709,7 @@ func TestAllManualSuccessCases(t *testing.T) {
 				FetchIfAbsent:    true,
 				AllowOldVersions: true,
 			},
-			Dir: EthernetDeviceInterfaceRequest{zx.Channel(0xdeadbeef)},
+			Dir: EthernetDeviceInterfaceRequest{Channel: zx.Channel(0xdeadbeef)},
 		},
 		bytes: []byte{
 			0x01, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, // package url size

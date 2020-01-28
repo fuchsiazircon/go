@@ -7,33 +7,10 @@
 package os
 
 import (
-	"syscall"
 	"syscall/zx"
 )
 
-func isExist(err error) bool {
-	err = underlyingError(err)
-	if err, ok := err.(*zx.Error); ok {
-		return err.Status == zx.ErrAlreadyExists
-	}
-	return err == syscall.EEXIST || err == syscall.ENOTEMPTY || err == ErrExist
-}
-
-func isNotExist(err error) bool {
-	err = underlyingError(err)
-	if err, ok := err.(*zx.Error); ok {
-		return err.Status == zx.ErrNotFound
-	}
-	return err == syscall.ENOENT || err == ErrNotExist
-}
-
-func isPermission(err error) bool {
-	err = underlyingError(err)
-	if err, ok := err.(*zx.Error); ok {
-		return err.Status == zx.ErrAccessDenied
-	}
-	return err == syscall.EACCES || err == syscall.EPERM || err == ErrPermission
-}
+type syscallErrorType = *zx.Error
 
 func wrapSyscallError(name string, err error) error {
 	if err, ok := err.(*zx.Error); ok {

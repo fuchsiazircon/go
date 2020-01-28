@@ -329,10 +329,6 @@ var resolveTCPAddrTests = []resolveTCPAddrTest{
 }
 
 func TestResolveTCPAddr(t *testing.T) {
-	// TODO(TC-149): disabled without further triage. Needs work.
-	if runtime.GOOS == "fuchsia" {
-		t.Skip("network test disabled for GOOS=fuchsia")
-	}
 	origTestHookLookupIP := testHookLookupIP
 	defer func() { testHookLookupIP = origTestHookLookupIP }()
 	testHookLookupIP = lookupLocalhost
@@ -489,10 +485,6 @@ func TestTCPConcurrentAccept(t *testing.T) {
 }
 
 func TestTCPReadWriteAllocs(t *testing.T) {
-	// TODO(TC-149): disabled without further triage. Needs work.
-	if runtime.GOOS == "fuchsia" {
-		t.Skip("network test disabled for GOOS=fuchsia")
-	}
 	switch runtime.GOOS {
 	case "plan9":
 		// The implementation of asynchronous cancelable
@@ -527,6 +519,12 @@ func TestTCPReadWriteAllocs(t *testing.T) {
 	}
 	defer server.Close()
 
+	var want float64
+	// TODO(tamird/dhobsd): reduce allocations.
+	if runtime.GOOS == "fuchsia" {
+		want = 2
+	}
+
 	var buf [128]byte
 	allocs := testing.AllocsPerRun(1000, func() {
 		_, err := server.Write(buf[:])
@@ -538,8 +536,8 @@ func TestTCPReadWriteAllocs(t *testing.T) {
 			t.Fatal(err)
 		}
 	})
-	if allocs > 0 {
-		t.Fatalf("got %v; want 0", allocs)
+	if allocs > want {
+		t.Fatalf("got %v; want %v", allocs, want)
 	}
 
 	var bufwrt [128]byte
@@ -560,16 +558,12 @@ func TestTCPReadWriteAllocs(t *testing.T) {
 			t.Fatal(err)
 		}
 	})
-	if allocs > 0 {
-		t.Fatalf("got %v; want 0", allocs)
+	if allocs > want {
+		t.Fatalf("got %v; want %v", allocs, want)
 	}
 }
 
 func TestTCPStress(t *testing.T) {
-	// TODO(TC-149): disabled without further triage. Needs work.
-	if runtime.GOOS == "fuchsia" {
-		t.Skip("network test disabled for GOOS=fuchsia")
-	}
 	const conns = 2
 	const msgLen = 512
 	msgs := int(1e4)
@@ -652,10 +646,6 @@ func TestTCPStress(t *testing.T) {
 }
 
 func TestTCPSelfConnect(t *testing.T) {
-	// TODO(TC-149): disabled without further triage. Needs work.
-	if runtime.GOOS == "fuchsia" {
-		t.Skip("network test disabled for GOOS=fuchsia")
-	}
 	if runtime.GOOS == "windows" {
 		// TODO(brainman): do not know why it hangs.
 		t.Skip("known-broken test on windows")
@@ -682,7 +672,7 @@ func TestTCPSelfConnect(t *testing.T) {
 		n = 1000
 	}
 	switch runtime.GOOS {
-	case "darwin", "dragonfly", "freebsd", "netbsd", "openbsd", "plan9", "solaris", "windows":
+	case "darwin", "dragonfly", "freebsd", "fuchsia", "netbsd", "openbsd", "plan9", "illumos", "solaris", "windows":
 		// Non-Linux systems take a long time to figure
 		// out that there is nothing listening on localhost.
 		n = 100
@@ -705,10 +695,6 @@ func TestTCPSelfConnect(t *testing.T) {
 // Test that >32-bit reads work on 64-bit systems.
 // On 32-bit systems this tests that maxint reads work.
 func TestTCPBig(t *testing.T) {
-	// TODO(TC-149): disabled without further triage. Needs work.
-	if runtime.GOOS == "fuchsia" {
-		t.Skip("network test disabled for GOOS=fuchsia")
-	}
 	if !*testTCPBig {
 		t.Skip("test disabled; use -tcpbig to enable")
 	}
@@ -762,11 +748,9 @@ func TestTCPBig(t *testing.T) {
 }
 
 func TestCopyPipeIntoTCP(t *testing.T) {
-	// TODO(TC-149): disabled without further triage. Needs work.
 	if runtime.GOOS == "fuchsia" {
-		t.Skip("network test disabled for GOOS=fuchsia")
+		t.Skip("hangs on fuchsia")
 	}
-
 	ln, err := newLocalListener("tcp")
 	if err != nil {
 		t.Fatal(err)

@@ -19,12 +19,8 @@ import (
 )
 
 func TestCloseRead(t *testing.T) {
-	// TODO(TC-149): disabled without further triage. Needs work.
-	if runtime.GOOS == "fuchsia" {
-		t.Skip("network test disabled for GOOS=fuchsia")
-	}
 	switch runtime.GOOS {
-	case "plan9":
+	case "fuchsia", "plan9":
 		t.Skipf("not supported on %s", runtime.GOOS)
 	}
 
@@ -75,9 +71,8 @@ func TestCloseRead(t *testing.T) {
 }
 
 func TestCloseWrite(t *testing.T) {
-	// TODO(TC-149): disabled without further triage. Needs work.
 	switch runtime.GOOS {
-	case "nacl", "plan9", "fuchsia":
+	case "fuchsia", "nacl", "plan9":
 		t.Skipf("not supported on %s", runtime.GOOS)
 	}
 
@@ -206,10 +201,6 @@ func TestConnClose(t *testing.T) {
 }
 
 func TestListenerClose(t *testing.T) {
-	if runtime.GOOS == "fuchsia" {
-		t.Skip("Time based test is unstable on Fuchsia CI")
-	}
-
 	for _, network := range []string{"tcp", "unix", "unixpacket"} {
 		if !testableNetwork(network) {
 			t.Logf("skipping %s test", network)
@@ -264,10 +255,6 @@ func TestListenerClose(t *testing.T) {
 }
 
 func TestPacketConnClose(t *testing.T) {
-	// TODO(TC-149): disabled without further triage. Needs work.
-	if runtime.GOOS == "fuchsia" {
-		t.Skip("network test disabled for GOOS=fuchsia")
-	}
 	for _, network := range []string{"udp", "unixgram"} {
 		if !testableNetwork(network) {
 			t.Logf("skipping %s test", network)
@@ -326,11 +313,9 @@ func TestListenCloseListen(t *testing.T) {
 
 // See golang.org/issue/6163, golang.org/issue/6987.
 func TestAcceptIgnoreAbortedConnRequest(t *testing.T) {
-	// TODO(TC-149): disabled without further triage. Needs work.
-	if runtime.GOOS == "fuchsia" {
-		t.Skip("network test disabled for GOOS=fuchsia")
-	}
 	switch runtime.GOOS {
+	case "fuchsia":
+		t.Skip("hangs on fuchsia")
 	case "plan9":
 		t.Skipf("%s does not have full support of socktest", runtime.GOOS)
 	}
@@ -477,10 +462,7 @@ func withTCPConnPair(t *testing.T, peer1, peer2 func(c *TCPConn) error) {
 // See golang.org/cl/30164 which documented this. The net/http package
 // depends on this.
 func TestReadTimeoutUnblocksRead(t *testing.T) {
-	// TODO(TC-149): disabled without further triage. Needs work.
-	if runtime.GOOS == "fuchsia" {
-		t.Skip("network test disabled for GOOS=fuchsia")
-	}
+	requireSetDeadline(t)
 	serverDone := make(chan struct{})
 	server := func(cs *TCPConn) error {
 		defer close(serverDone)
@@ -524,9 +506,8 @@ func TestReadTimeoutUnblocksRead(t *testing.T) {
 
 // Issue 17695: verify that a blocked Read is woken up by a Close.
 func TestCloseUnblocksRead(t *testing.T) {
-	// TODO(TC-149): disabled without further triage. Needs work.
 	if runtime.GOOS == "fuchsia" {
-		t.Skip("network test disabled for GOOS=fuchsia")
+		t.Skip("hangs on fuchsia")
 	}
 	t.Parallel()
 	server := func(cs *TCPConn) error {
@@ -547,12 +528,14 @@ func TestCloseUnblocksRead(t *testing.T) {
 
 // Issue 24808: verify that ECONNRESET is not temporary for read.
 func TestNotTemporaryRead(t *testing.T) {
-	// TODO(TC-149): disabled without further triage. Needs work.
-	if runtime.GOOS == "fuchsia" {
-		t.Skip("network test disabled for GOOS=fuchsia")
-	}
 	if runtime.GOOS == "freebsd" {
 		testenv.SkipFlaky(t, 25289)
+	}
+	if runtime.GOOS == "aix" {
+		testenv.SkipFlaky(t, 29685)
+	}
+	if runtime.GOOS == "fuchsia" {
+		t.Skip("hangs on fuchsia")
 	}
 	t.Parallel()
 	server := func(cs *TCPConn) error {

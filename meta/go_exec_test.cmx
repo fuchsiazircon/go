@@ -1,0 +1,21 @@
+{
+    "program": {
+        "binary": "test/go_exec_test"
+    },
+    "sandbox": {
+        "boot": [
+            "bin",
+            "lib"
+        ],
+        "dev": [
+            "null"
+        ],
+        "features": [
+            "isolated-temp",
+            "deprecated-ambient-replace-as-executable"
+        ],
+        "services": [
+            "fuchsia.process.Launcher"
+        ]
+    }
+}

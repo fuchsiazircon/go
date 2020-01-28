@@ -88,9 +88,6 @@ var resolveUDPAddrTests = []resolveUDPAddrTest{
 }
 
 func TestResolveUDPAddr(t *testing.T) {
-	if runtime.GOOS == "fuchsia" {
-		t.Skip("TODO(26919): not implemented; see port_fuchsia.go")
-	}
 	origTestHookLookupIP := testHookLookupIP
 	defer func() { testHookLookupIP = origTestHookLookupIP }()
 	testHookLookupIP = lookupLocalhost

@@ -31,6 +31,10 @@ func (p *ProcessState) String() string {
 	return "exit status " + itoa(p.retCode)
 }
 
+func (p *ProcessState) ExitCode() int {
+	return p.retCode
+}
+
 func (p *ProcessState) success() bool {
 	return p.retCode == 0
 }
