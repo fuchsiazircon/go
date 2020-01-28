@@ -67,10 +67,6 @@ func Chtimes(name string, atime time.Time, mtime time.Time) error {
 	return nil
 }
 
-func Readlink(name string) (string, error) {
-	return "", errors.New("Readlink unimplemented")
-}
-
 func Pipe() (r *File, w *File, err error) {
 	p0, p1, err := fdio.NewPipes()
 	if err != nil {
