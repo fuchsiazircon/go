@@ -46,6 +46,30 @@
       "revId": "eb828e7b3fe6abc038ca7bade8703ffc2f629302",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a4630d9a_34c885d9",
+        "filename": "src/syscall/zx/zxsocket/socket.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 125,
+      "author": {
+        "id": 30935
+      },
+      "writtenOn": "2020-01-28T00:20:49Z",
+      "side": 0,
+      "message": "Wait, so we now live in a world where the generated clients do not implement _any_ interface? that\u0027s a significant regression. Is this transitional, or just the new state of affairs? FWIW, this is more or less why I wanted client methods to take a context",
+      "parentUuid": "cbb79851_e2d45194",
+      "range": {
+        "startLine": 125,
+        "startChar": 24,
+        "endLine": 125,
+        "endChar": 34
+      },
+      "revId": "eb828e7b3fe6abc038ca7bade8703ffc2f629302",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
     }
   ]
 }
