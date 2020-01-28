@@ -474,21 +474,21 @@ func (v VMAR) Destroy() error {
 
 func (v VMAR) Map(vmarOffset uint64, vmo VMO, vmoOffset, len uint64, flags VMFlag) (Vaddr, error) {
 	var addr Vaddr
-	if status := Sys_vmar_map(Handle(v), flags, uint64(vmarOffset), Handle(vmo), vmoOffset, uint64(len), &addr); status != ErrOk {
+	if status := Sys_vmar_map(Handle(v), flags, uint(vmarOffset), Handle(vmo), vmoOffset, uint(len), &addr); status != ErrOk {
 		return 0, &Error{Status: status, Text: "zx.VMAR.Map"}
 	}
 	return addr, nil
 }
 
 func (v VMAR) Unmap(addr Vaddr, len uint64) error {
-	if status := Sys_vmar_unmap(Handle(v), addr, uint64(len)); status != ErrOk {
+	if status := Sys_vmar_unmap(Handle(v), addr, uint(len)); status != ErrOk {
 		return &Error{Status: status, Text: "zx.VMAR.Unmap"}
 	}
 	return nil
 }
 
 func (v VMAR) Protect(addr Vaddr, len uint64, flags VMFlag) error {
-	if status := Sys_vmar_protect(Handle(v), flags, addr, uint64(len)); status != ErrOk {
+	if status := Sys_vmar_protect(Handle(v), flags, addr, uint(len)); status != ErrOk {
 		return &Error{Status: status, Text: "zx.VMAR.Protect"}
 	}
 	return nil
@@ -497,7 +497,7 @@ func (v VMAR) Protect(addr Vaddr, len uint64, flags VMFlag) error {
 func NewVMAR(parent VMAR, offset, size uint64, flags VMFlag) (VMAR, Vaddr, error) {
 	var childHandle Handle
 	var addr Vaddr
-	if status := Sys_vmar_allocate(Handle(parent), flags, uint64(offset), uint64(size), &childHandle, &addr); status != ErrOk {
+	if status := Sys_vmar_allocate(Handle(parent), flags, uint(offset), uint(size), &childHandle, &addr); status != ErrOk {
 		return 0, 0, &Error{Status: status, Text: "zx.NewVMAR"}
 	}
 	return VMAR(childHandle), addr, nil
