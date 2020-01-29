@@ -42,33 +42,75 @@ type deadlineExceededError struct{}
 func (deadlineExceededError) Error() string   { return "context deadline exceeded" }
 func (deadlineExceededError) Temporary() bool { return true }
 
-type baseCtx struct {
+type emptyCtx int
+
+func (*emptyCtx) Done() <-chan struct{} {
+        return nil
+}
+
+func (*emptyCtx) Err() error {
+        return nil
+}
+
+func (*emptyCtx) Value(key interface{}) interface{} {
+        return nil
+}
+
+// This method should not be used as it is added only for the migration and
+// will be removed once the Context interface no longer requires this method to
+// be implemented.
+func (*emptyCtx) GetMarshalerContext() MarshalerContext {
+	return newCtx()
+}
+
+// This method should not be used as it is added only for the migration and
+// will be removed once the Context interface no longer requires this method to
+// be implemented.
+func (*emptyCtx) GetBindingKey() BindingKey {
+	return 0
+}
+
+var (
+        background = new(emptyCtx)
+        todo       = new(emptyCtx)
+)
+
+func Background() Context {
+        return background
+}
+
+func TODO() Context {
+        return todo
+}
+
+
+type ServerCtx struct {
 	marshalerCtx MarshalerContext
 	bindingKey   BindingKey
 }
 
-func (b *baseCtx) GetMarshalerContext() MarshalerContext {
+func (b *ServerCtx) GetMarshalerContext() MarshalerContext {
 	return b.marshalerCtx
 }
 
-func (b *baseCtx) GetBindingKey() BindingKey {
+func (b *ServerCtx) GetBindingKey() BindingKey {
 	return b.bindingKey
 }
 
-func (*baseCtx) Done() <-chan struct{} {
+func (*ServerCtx) Done() <-chan struct{} {
 	return nil
 }
 
-func (*baseCtx) Err() error {
+func (*ServerCtx) Err() error {
 	return nil
 }
 
-func (*baseCtx) Value(key interface{}) interface{} {
+func (*ServerCtx) Value(key interface{}) interface{} {
 	return nil
 }
 
-func Background(marshalerCtx MarshalerContext, bindingKey BindingKey) Context {
-	return &baseCtx{marshalerCtx, bindingKey}
+func NewServerCtx(marshalerCtx MarshalerContext, bindingKey BindingKey) *ServerCtx {
+	return &ServerCtx{marshalerCtx, bindingKey}
 }
 
 type CancelFunc func()

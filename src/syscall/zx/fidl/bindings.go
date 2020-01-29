@@ -177,7 +177,7 @@ func (b *Binding) dispatch() (shouldWait bool, err error) {
 	}
 
 	marshalerCtx := reqHeader.NewCtx()
-	ctx := Background(marshalerCtx, b.key)
+	ctx := NewServerCtx(marshalerCtx, b.key)
 	p, shouldRespond, err := b.Stub.DispatchImpl(ctx, reqHeader.Ordinal, msg[hnb:], handles)
 	if err != nil {
 		return false, err
