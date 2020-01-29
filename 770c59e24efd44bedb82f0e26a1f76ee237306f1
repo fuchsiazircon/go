@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "57d27e3c_23b3c917",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 30935
+      },
+      "writtenOn": "2020-01-29T05:10:19Z",
+      "side": 1,
+      "message": "is it that they have to agree or just that git must use \"C\"? I wasn\u0027t able to get this to fail by running makeroot with other values",
+      "range": {
+        "startLine": 7,
+        "startChar": 11,
+        "endLine": 7,
+        "endChar": 44
+      },
+      "revId": "770c59e24efd44bedb82f0e26a1f76ee237306f1",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6bb77b37_719933f1",
+        "filename": "makeroot/makeroot.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 48,
+      "author": {
+        "id": 30935
+      },
+      "writtenOn": "2020-01-29T05:10:19Z",
+      "side": 1,
+      "message": "please add a comment (should this be LC_ALL rather than LANG?)",
+      "range": {
+        "startLine": 48,
+        "startChar": 2,
+        "endLine": 48,
+        "endChar": 11
+      },
+      "revId": "770c59e24efd44bedb82f0e26a1f76ee237306f1",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    }
+  ]
+}
