@@ -34,11 +34,9 @@ function generate_file {
     --json "${ir_file}" \
     $@ \
     --files "${source_dir}"/*.fidl
-  fx fidlgen \
-    --json "${ir_file}" \
-    --generators go \
-    --include-base notused \
-    --output-base "${tmpout}"
+  fx fidlgen_go \
+    -json "${ir_file}" \
+    -output-impl "${tmpout}/impl.go"
 
   tmpfile=$(mktemp "${tmpout}/tmp.XXXXXXXX")
   echo "${copyright_line}" > "${tmpfile}"

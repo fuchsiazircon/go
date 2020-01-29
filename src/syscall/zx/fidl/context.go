@@ -7,9 +7,8 @@
 // TODO(fxb/43246) Break the dependency cycle when using context.Context
 // and use that instead.
 // This is a copy of context.Context with all dependencies on "time" and "fmt"
-// removed in order to avoid a dependency cycle, and minor modifications to
-// store a MarshalerContext and a BindingKey directly so that they can be
-// fetched unfallibly.
+// removed in order to avoid a dependency cycle. Some additional code has been
+// added for setting/getting a BindingKey and a MarshalerContext.
 
 package fidl
 
@@ -18,6 +17,69 @@ import (
 	"reflect"
 	"sync"
 )
+
+type bindingKeyKey struct{}
+type marshalerContextKey struct{}
+
+// GetBindingKey returns the BindingKey stored on ctx if it exists; otherwise
+// the bool return value will be false.
+func GetBindingKey(ctx Context) (BindingKey, bool) {
+	key, ok := ctx.Value(bindingKeyKey{}).(BindingKey)
+	return key, ok
+}
+
+// GetMarshalerContext returns the MarshalerContext stored on ctx if it exists;
+// otherwise the bool return value will be false.
+func GetMarshalerContext(ctx Context) (MarshalerContext, bool) {
+	marshalerCtx, ok := ctx.Value(marshalerContextKey{}).(MarshalerContext)
+	return marshalerCtx, ok
+}
+
+// WithBindingKey returns a Context that embeds parent and stores key.
+func WithBindingKey(parent Context, key BindingKey) Context {
+	return WithValue(parent, bindingKeyKey{}, key)
+}
+
+// WithMarshalerContext returns a Context that embeds parent and stores
+// marshalerCtx.
+func WithMarshalerContext(parent Context, marshalerCtx MarshalerContext) Context {
+	return WithValue(parent, marshalerContextKey{}, marshalerCtx)
+}
+
+// XXX This method will be removed once the requirement to implement
+// GetBindingKey() on fidl.Context is removed.
+func (*emptyCtx) GetMarshalerContext() MarshalerContext {
+	return newCtx()
+}
+
+// XXX This method will be removed once the requirement to implement
+// GetBindingKey() on fidl.Context is removed.
+func (*emptyCtx) GetBindingKey() BindingKey {
+	return 0
+}
+
+// XXX This method will be removed once the requirement to implement
+// GetBindingKey() on fidl.Context is removed.
+func (c *valueCtx) GetBindingKey() BindingKey {
+	if key, ok := GetBindingKey(c); ok {
+		return key
+	} else {
+		return c.Context.GetBindingKey()
+	}
+}
+
+// XXX This method will be removed once the requirement to implement
+// GetMarshalerContext() on fidl.Context is removed.
+func (c *valueCtx) GetMarshalerContext() MarshalerContext {
+	if key, ok := GetMarshalerContext(c); ok {
+		return key
+	} else {
+		return c.Context.GetMarshalerContext()
+	}
+}
+
+// THE REST OF THIS FILE WAS DIRECTLY COPIED FROM THE STANDARD LIBRARY
+// "CONTEXT" PACKAGE, WITH COMMENTS REMOVED.
 
 type Context interface {
 	Done() <-chan struct{}
@@ -42,33 +104,31 @@ type deadlineExceededError struct{}
 func (deadlineExceededError) Error() string   { return "context deadline exceeded" }
 func (deadlineExceededError) Temporary() bool { return true }
 
-type baseCtx struct {
-	marshalerCtx MarshalerContext
-	bindingKey   BindingKey
+type emptyCtx int
+
+func (*emptyCtx) Done() <-chan struct{} {
+        return nil
 }
 
-func (b *baseCtx) GetMarshalerContext() MarshalerContext {
-	return b.marshalerCtx
+func (*emptyCtx) Err() error {
+        return nil
 }
 
-func (b *baseCtx) GetBindingKey() BindingKey {
-	return b.bindingKey
+func (*emptyCtx) Value(key interface{}) interface{} {
+        return nil
 }
 
-func (*baseCtx) Done() <-chan struct{} {
-	return nil
+var (
+        background = new(emptyCtx)
+        todo       = new(emptyCtx)
+)
+
+func Background() Context {
+        return background
 }
 
-func (*baseCtx) Err() error {
-	return nil
-}
-
-func (*baseCtx) Value(key interface{}) interface{} {
-	return nil
-}
-
-func Background(marshalerCtx MarshalerContext, bindingKey BindingKey) Context {
-	return &baseCtx{marshalerCtx, bindingKey}
+func TODO() Context {
+        return todo
 }
 
 type CancelFunc func()
