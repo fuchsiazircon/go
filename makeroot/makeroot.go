@@ -45,6 +45,9 @@ func main() {
 	cmd.Dir = *sourceGoroot
 	cmd.Env = []string{
 		"PATH=" + os.Getenv("PATH"),
+		// ensure that git does not attempt to alter the encoding even if the
+		// system has a default locale set to another value.
+		"LANG=C",
 	}
 	out, err := cmd.Output()
 	if err != nil {
