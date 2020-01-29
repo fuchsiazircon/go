@@ -60,6 +60,7 @@ const (
 	ErrUnknownMagic
 	ErrMissingRequiredHandleRights
 	ErrUnableToReduceHandleRights
+	ErrMissingMarshalerContext
 )
 
 var errorCodeNames = []string{
@@ -91,6 +92,7 @@ var errorCodeNames = []string{
 	ErrUnknownMagic:                "ErrUnknownMagic",
 	ErrMissingRequiredHandleRights: "ErrMissingRequiredHandleRights",
 	ErrUnableToReduceHandleRights:  "ErrUnableToReduceHandleRights",
+	ErrMissingMarshalerContext:     "ErrMissingMarshalerContext",
 }
 
 func (c ErrorCode) String() string {
@@ -157,6 +159,8 @@ func (e ErrorCode) Error() string {
 		return "missing required handle rights"
 	case ErrUnableToReduceHandleRights:
 		return "unable to reduce handle rights"
+	case ErrMissingMarshalerContext:
+		return "missing marshaler context"
 	default:
 		return e.String()
 	}
