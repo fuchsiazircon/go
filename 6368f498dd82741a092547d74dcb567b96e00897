@@ -2,6 +2,23 @@
   "comments": [
     {
       "key": {
+        "uuid": "3e83e0ff_7dcfb99b",
+        "filename": "src/syscall/zx/fidl/bindings.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 143,
+      "author": {
+        "id": 31168
+      },
+      "writtenOn": "2020-01-29T15:40:02Z",
+      "side": 1,
+      "message": "This is now unused?",
+      "revId": "6368f498dd82741a092547d74dcb567b96e00897",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "6b6a0cb6_77ce0cae",
         "filename": "src/syscall/zx/fidl/encoding.go",
         "patchSetId": 5
@@ -22,6 +39,57 @@
       "revId": "6368f498dd82741a092547d74dcb567b96e00897",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "fd7c17f5_438dd046",
+        "filename": "src/syscall/zx/fidl/encoding_new.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 205,
+      "author": {
+        "id": 31168
+      },
+      "writtenOn": "2020-01-29T15:40:02Z",
+      "side": 1,
+      "message": "Can we not initialize this to the \"max\" default? If we can avoid a nullable primitive this would be preferable.",
+      "revId": "6368f498dd82741a092547d74dcb567b96e00897",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4b9a28ac_f7628129",
+        "filename": "src/syscall/zx/fidl/encoding_new.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 390,
+      "author": {
+        "id": 31168
+      },
+      "writtenOn": "2020-01-29T15:40:02Z",
+      "side": 1,
+      "message": "Ha. Maybe assign a bug to this, so you can give it to Peter as you had planned?",
+      "revId": "6368f498dd82741a092547d74dcb567b96e00897",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1fac7e7b_c7d46bef",
+        "filename": "src/syscall/zx/fidl/encoding_new.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 784,
+      "author": {
+        "id": 31168
+      },
+      "writtenOn": "2020-01-29T15:40:02Z",
+      "side": 1,
+      "message": "Here in other places: I wonder if we need to repeat the \"dispositions\" since that\u0027s clear from the type. Maybe keeping \"handles\", \"numHandles\", etc. would be sufficient.",
+      "revId": "6368f498dd82741a092547d74dcb567b96e00897",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
     },
     {
       "key": {
@@ -48,6 +116,23 @@
     },
     {
       "key": {
+        "uuid": "f346f885_b8f6845d",
+        "filename": "src/syscall/zx/fidl/encoding_new.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 1590,
+      "author": {
+        "id": 31168
+      },
+      "writtenOn": "2020-01-29T15:40:02Z",
+      "side": 1,
+      "message": "Instead of having this conditional on the runtime path (marshaling), doing this during construction would be more performant, i.e. my comment about hoisting default handling earlier.",
+      "revId": "6368f498dd82741a092547d74dcb567b96e00897",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "315bfdaa_e24c3deb",
         "filename": "src/syscall/zx/fidl/fidl_test/encoding_new_test.go",
         "patchSetId": 5
@@ -65,6 +150,47 @@
         "endLine": 916,
         "endChar": 3
       },
+      "revId": "6368f498dd82741a092547d74dcb567b96e00897",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "a62bc405_a76a7047",
+        "filename": "src/syscall/zx/fidl/fidl_test/encoding_new_test.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 916,
+      "author": {
+        "id": 31168
+      },
+      "writtenOn": "2020-01-29T15:40:02Z",
+      "side": 1,
+      "message": "Ack\n\nnit: worth a comment? // TODO(fxb/xyz): Temporary during introduction of handle rights.",
+      "parentUuid": "315bfdaa_e24c3deb",
+      "range": {
+        "startLine": 914,
+        "startChar": 2,
+        "endLine": 916,
+        "endChar": 3
+      },
+      "revId": "6368f498dd82741a092547d74dcb567b96e00897",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "0ac6f585_171a1d74",
+        "filename": "src/syscall/zx/fidl/message.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 42,
+      "author": {
+        "id": 31168
+      },
+      "writtenOn": "2020-01-29T15:40:02Z",
+      "side": 1,
+      "message": "(API note: so far, these exported functions are not used outside, so changing their signature is fine. There used to be uses in fuchsia.git, but these have been removed since. I know of no uses in other repos.)",
       "revId": "6368f498dd82741a092547d74dcb567b96e00897",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
       "unresolved": false
