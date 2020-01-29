@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "37489172_f7af3edb",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 9195
+      },
+      "writtenOn": "2020-01-29T05:34:58Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "57d27e3c_23b3c917",
+      "range": {
+        "startLine": 7,
+        "startChar": 11,
+        "endLine": 7,
+        "endChar": 44
+      },
+      "revId": "770c59e24efd44bedb82f0e26a1f76ee237306f1",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "6bb77b37_719933f1",
         "filename": "makeroot/makeroot.go",
         "patchSetId": 1
@@ -45,6 +69,30 @@
       "revId": "770c59e24efd44bedb82f0e26a1f76ee237306f1",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "41ca1ca7_ef719998",
+        "filename": "makeroot/makeroot.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 48,
+      "author": {
+        "id": 9195
+      },
+      "writtenOn": "2020-01-29T05:34:58Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "6bb77b37_719933f1",
+      "range": {
+        "startLine": 48,
+        "startChar": 2,
+        "endLine": 48,
+        "endChar": 11
+      },
+      "revId": "770c59e24efd44bedb82f0e26a1f76ee237306f1",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
     }
   ]
 }
