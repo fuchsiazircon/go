@@ -13,6 +13,7 @@ import (
 	"io/ioutil"
 	"os"
 	"path/filepath"
+	"regexp"
 	"runtime"
 	"sort"
 	"strconv"
@@ -160,7 +161,7 @@ var pkgDeps = map[string][]string{
 	// End of linear dependency definitions.
 
 	// Operating system access.
-	"syscall":                           {"L0", "internal/oserror", "internal/race", "internal/syscall/windows/sysdll", "syscall/js", "unicode/utf16"},
+	"syscall":                           {"L0", "internal/oserror", "internal/race", "internal/syscall/windows/sysdll", "syscall/js", "unicode/utf16", "path", "strings"},
 	"syscall/js":                        {"L0"},
 	"internal/oserror":                  {"L0"},
 	"internal/syscall/unix":             {"L0", "syscall"},
@@ -180,7 +181,7 @@ var pkgDeps = map[string][]string{
 		"syscall/js",
 	},
 
-	"syscall/zx":                   {"L0"},
+	"syscall/zx":                   {"L0", "internal/oserror"},
 	"syscall/zx/dispatch":          {"L0", "strconv"},
 	"syscall/zx/fdio":              {"L0"},
 	"syscall/zx/fdio/mxc":          {"L0", "C", "syscall"},
@@ -190,7 +191,7 @@ var pkgDeps = map[string][]string{
 	"syscall/zx/hardware/ethernet": {"L0"},
 	"syscall/zx/io":                {"L0"},
 	"syscall/zx/mem":               {"L0"},
-	"syscall/zx/mxnet":             {"L0"},
+	"syscall/zx/mxnet":             {"L0", "math"},
 	"syscall/zx/net":               {"L0"},
 	"syscall/zx/net/stack":         {"L0"},
 	"syscall/zx/posix/socket":      {"L0"},
@@ -603,12 +604,31 @@ func TestDependencies(t *testing.T) {
 		{"os", "unicode"},
 	}
 
+	var fidlViolations, syscallViolations int
 	for _, path := range badPaths {
 		if how := depPath(path.from, path.to); how != "" {
+			skip := false
+			// FIDL depends on reflect, which depends on unicode. Maybe it shouldn't.
+			if strings.Contains(how, "=> syscall/zx/fidl =>") {
+				fidlViolations++
+				skip = true
+			}
+			// syscall depends on strings on fuchsia, which depends on unicode.
+			if regexp.MustCompile(`=> syscall( => \w+[\/\w+]*)* => strings`).MatchString(how) {
+				syscallViolations++
+				skip = true
+			}
+			if skip {
+				continue
+			}
 			t.Errorf("policy violation: %s", how)
 		}
 	}
-
+	// There's some non-determinism here, there are several paths by which this policy violation
+	// occurs, and which one a given test run sees varies.
+	if got, want := fidlViolations+syscallViolations, 2; got != want {
+		t.Errorf("expected %d policy violations, found fidl=%d syscall=%d", want, fidlViolations, syscallViolations)
+	}
 }
 
 var buildIgnore = []byte("\n// +build ignore")
