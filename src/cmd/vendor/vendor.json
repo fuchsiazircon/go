@@ -1,3 +1,4 @@
+<<<<<<< HEAD   (7cf6d5 [regen-syscalls] gofmt)
 {
 	"comment": "",
 	"ignore": "",
@@ -384,3 +385,5 @@
 	],
 	"rootPath": "cmd"
 }
+=======
+>>>>>>> BRANCH (7d2473 [release-branch.go1.13-security] go1.13.7)

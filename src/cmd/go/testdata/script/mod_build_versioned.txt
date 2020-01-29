@@ -1,4 +1,5 @@
 env GO111MODULE=on
+<<<<<<< HEAD   (7cf6d5 [regen-syscalls] gofmt)
 
 go get -m rsc.io/fortune/v2
 
@@ -11,6 +12,21 @@ exists fortune$exe
 go test -c rsc.io/fortune/v2
 ! exists v2.test$exe
 exists fortune.test$exe
+=======
+[short] skip
+
+go get -d rsc.io/fortune/v2
+
+# The default executable name shouldn't be v2$GOEXE
+go build rsc.io/fortune/v2
+! exists v2$GOEXE
+exists fortune$GOEXE
+
+# The default test binary name shouldn't be v2.test$GOEXE
+go test -c rsc.io/fortune/v2
+! exists v2.test$GOEXE
+exists fortune.test$GOEXE
+>>>>>>> BRANCH (7d2473 [release-branch.go1.13-security] go1.13.7)
 
 -- go.mod --
 module scratch

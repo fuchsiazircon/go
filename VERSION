@@ -1,1 +1,5 @@
+<<<<<<< HEAD   (7cf6d5 [regen-syscalls] gofmt)
 go1.12.15
+=======
+go1.13.7
+>>>>>>> BRANCH (7d2473 [release-branch.go1.13-security] go1.13.7)

@@ -2,7 +2,11 @@
 // Use of this source code is governed by a BSD-style
 // license that can be found in the LICENSE file.
 
+<<<<<<< HEAD   (7cf6d5 [regen-syscalls] gofmt)
 // +build aix darwin,!arm,!arm64 dragonfly freebsd fuchsia js,wasm linux nacl netbsd openbsd solaris
+=======
+// +build aix dragonfly freebsd js,wasm linux nacl netbsd openbsd solaris
+>>>>>>> BRANCH (7d2473 [release-branch.go1.13-security] go1.13.7)
 
 package os
 

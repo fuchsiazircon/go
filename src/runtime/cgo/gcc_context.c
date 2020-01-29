@@ -3,7 +3,11 @@
 // license that can be found in the LICENSE file.
 
 // +build cgo
+<<<<<<< HEAD   (7cf6d5 [regen-syscalls] gofmt)
 // +build darwin dragonfly freebsd fuchsia linux netbsd openbsd solaris windows
+=======
+// +build aix darwin dragonfly freebsd linux netbsd openbsd solaris windows
+>>>>>>> BRANCH (7d2473 [release-branch.go1.13-security] go1.13.7)
 
 #include "libcgo.h"
 
