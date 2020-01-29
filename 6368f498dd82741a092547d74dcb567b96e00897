@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "f7f4b945_33935033",
+        "filename": "src/syscall/zx/fidl/bindings.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 143,
+      "author": {
+        "id": 5100
+      },
+      "writtenOn": "2020-01-29T16:38:21Z",
+      "side": 1,
+      "message": "It is used by channel.Read until the read path migrates",
+      "parentUuid": "3e83e0ff_7dcfb99b",
+      "revId": "6368f498dd82741a092547d74dcb567b96e00897",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "6b6a0cb6_77ce0cae",
         "filename": "src/syscall/zx/fidl/encoding.go",
         "patchSetId": 5
@@ -59,6 +77,24 @@
     },
     {
       "key": {
+        "uuid": "a24152c4_2071c34a",
+        "filename": "src/syscall/zx/fidl/encoding_new.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 205,
+      "author": {
+        "id": 5100
+      },
+      "writtenOn": "2020-01-29T16:38:21Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "fd7c17f5_438dd046",
+      "revId": "6368f498dd82741a092547d74dcb567b96e00897",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "4b9a28ac_f7628129",
         "filename": "src/syscall/zx/fidl/encoding_new.go",
         "patchSetId": 5
@@ -76,6 +112,24 @@
     },
     {
       "key": {
+        "uuid": "b5964452_226baa69",
+        "filename": "src/syscall/zx/fidl/encoding_new.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 390,
+      "author": {
+        "id": 5100
+      },
+      "writtenOn": "2020-01-29T16:38:21Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "4b9a28ac_f7628129",
+      "revId": "6368f498dd82741a092547d74dcb567b96e00897",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "1fac7e7b_c7d46bef",
         "filename": "src/syscall/zx/fidl/encoding_new.go",
         "patchSetId": 5
@@ -90,6 +144,24 @@
       "revId": "6368f498dd82741a092547d74dcb567b96e00897",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9d251249_9cc2f54c",
+        "filename": "src/syscall/zx/fidl/encoding_new.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 784,
+      "author": {
+        "id": 5100
+      },
+      "writtenOn": "2020-01-29T16:38:21Z",
+      "side": 1,
+      "message": "In the past I have found that it can get confusing when things have slightly different naming than the type. For instance, people might thing that the handles object contains handles rather than the wrapper type.",
+      "parentUuid": "1fac7e7b_c7d46bef",
+      "revId": "6368f498dd82741a092547d74dcb567b96e00897",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
     },
     {
       "key": {
@@ -130,6 +202,24 @@
       "revId": "6368f498dd82741a092547d74dcb567b96e00897",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "983844e6_ebc66be1",
+        "filename": "src/syscall/zx/fidl/encoding_new.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 1590,
+      "author": {
+        "id": 5100
+      },
+      "writtenOn": "2020-01-29T16:38:21Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f346f885_b8f6845d",
+      "revId": "6368f498dd82741a092547d74dcb567b96e00897",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
     },
     {
       "key": {
