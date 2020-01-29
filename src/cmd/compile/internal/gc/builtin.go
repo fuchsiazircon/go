@@ -295,7 +295,7 @@ func runtimeTypes() []*types.Type {
 	typs[118] = functype(nil, []*Node{anonfield(typs[117]), anonfield(typs[117])}, nil)
 	typs[119] = types.Types[TUINT16]
 	typs[120] = functype(nil, []*Node{anonfield(typs[119]), anonfield(typs[119])}, nil)
-	typs[121] = functype(nil, []*Node{anonfield(typs[61]), anonfield(typs[61])}, nil)
-	typs[122] = functype(nil, []*Node{anonfield(typs[17]), anonfield(typs[17])}, nil)
+	typs[121] = functype(nil, []*Node{anonfield(typs[64]), anonfield(typs[64])}, nil)
+	typs[122] = functype(nil, []*Node{anonfield(typs[21]), anonfield(typs[21])}, nil)
 	return typs[:]
 }
