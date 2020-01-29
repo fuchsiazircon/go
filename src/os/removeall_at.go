@@ -91,7 +91,8 @@ func removeAllFrom(parent *File, base string) error {
 	// Remove the directory's entries.
 	var recurseErr error
 	for {
-		const request = 1024
+		const reqSize = 1024
+		var respSize int
 
 		// Open the directory to recurse into
 		file, err := openFdAt(parentFd, base)
@@ -103,16 +104,25 @@ func removeAllFrom(parent *File, base string) error {
 			break
 		}
 
-		names, readErr := file.Readdirnames(request)
-		// Errors other than EOF should stop us from continuing.
-		if readErr != nil && readErr != io.EOF {
-			file.Close()
-			if IsNotExist(readErr) {
-				return nil
+		for {
+			numErr := 0
+
+			names, readErr := file.Readdirnames(reqSize)
+			// Errors other than EOF should stop us from continuing.
+			if readErr != nil && readErr != io.EOF {
+				file.Close()
+				if IsNotExist(readErr) {
+					return nil
+				}
+				return &PathError{"readdirnames", base, readErr}
 			}
+<<<<<<< HEAD   (7cf6d5 [regen-syscalls] gofmt)
 			return &PathError{"readdirnames", base, readErr}
 		}
+=======
+>>>>>>> BRANCH (7d2473 [release-branch.go1.13-security] go1.13.7)
 
+<<<<<<< HEAD   (7cf6d5 [regen-syscalls] gofmt)
 		for _, name := range names {
 			err := removeAllFrom(file, name)
 			if err != nil {
@@ -120,6 +130,26 @@ func removeAllFrom(parent *File, base string) error {
 					pathErr.Path = base + string(PathSeparator) + pathErr.Path
 				}
 				recurseErr = err
+=======
+			respSize = len(names)
+			for _, name := range names {
+				err := removeAllFrom(file, name)
+				if err != nil {
+					if pathErr, ok := err.(*PathError); ok {
+						pathErr.Path = base + string(PathSeparator) + pathErr.Path
+					}
+					numErr++
+					if recurseErr == nil {
+						recurseErr = err
+					}
+				}
+			}
+
+			// If we can delete any entry, break to start new iteration.
+			// Otherwise, we discard current names, get next entries and try deleting them.
+			if numErr != reqSize {
+				break
+>>>>>>> BRANCH (7d2473 [release-branch.go1.13-security] go1.13.7)
 			}
 		}
 
@@ -131,13 +161,17 @@ func removeAllFrom(parent *File, base string) error {
 		file.Close()
 
 		// Finish when the end of the directory is reached
-		if len(names) < request {
+		if respSize < reqSize {
 			break
 		}
 	}
 
 	// Remove the directory itself.
 	unlinkError := unix.Unlinkat(parentFd, base, unix.AT_REMOVEDIR)
+<<<<<<< HEAD   (7cf6d5 [regen-syscalls] gofmt)
+=======
+	unlinkError = removeAllTestHook(unlinkError)
+>>>>>>> BRANCH (7d2473 [release-branch.go1.13-security] go1.13.7)
 	if unlinkError == nil || IsNotExist(unlinkError) {
 		return nil
 	}

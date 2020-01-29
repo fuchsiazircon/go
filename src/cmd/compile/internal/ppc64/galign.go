@@ -21,7 +21,11 @@ func Init(arch *gc.Arch) {
 	arch.ZeroRange = zerorange
 	arch.ZeroAuto = zeroAuto
 	arch.Ginsnop = ginsnop
+<<<<<<< HEAD   (7cf6d5 [regen-syscalls] gofmt)
 	arch.Ginsnopdefer = ginsnop2
+=======
+	arch.Ginsnopdefer = ginsnopdefer
+>>>>>>> BRANCH (7d2473 [release-branch.go1.13-security] go1.13.7)
 
 	arch.SSAMarkMoves = ssaMarkMoves
 	arch.SSAGenValue = ssaGenValue

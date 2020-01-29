@@ -1,3 +1,4 @@
+<<<<<<< HEAD   (7cf6d5 [regen-syscalls] gofmt)
 How to update the vendored packages:
 
 Assuming the govendor tool is available
@@ -29,3 +30,5 @@ files after updating (golang.org/issue/34986).
 
   $ cd $GOROOT/src/cmd
   $ find vendor | grep -E '_test.go|testdata' | xargs rm -rf
+=======
+>>>>>>> BRANCH (7d2473 [release-branch.go1.13-security] go1.13.7)
