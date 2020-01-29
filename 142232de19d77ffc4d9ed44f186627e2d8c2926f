@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "22a116e5_20caed57",
+        "filename": "src/syscall/zx/fidl/fidl_test/encoding_new_test.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 483,
+      "author": {
+        "id": 5100
+      },
+      "writtenOn": "2020-01-29T15:22:14Z",
+      "side": 1,
+      "message": "This file is the only place that tests change. I am planning to add an integration test after the read path is done, but for now there shouldn\u0027t be a behavioral change since ZX_RIGHT_SAME_RIGHTS is still used everywhere until the fidlc experiement is enabled",
+      "range": {
+        "startLine": 482,
+        "startChar": 3,
+        "endLine": 483,
+        "endChar": 4
+      },
+      "revId": "142232de19d77ffc4d9ed44f186627e2d8c2926f",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    }
+  ]
+}

@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "6b6a0cb6_77ce0cae",
+        "filename": "src/syscall/zx/fidl/encoding.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 103,
+      "author": {
+        "id": 5100
+      },
+      "writtenOn": "2020-01-29T15:22:14Z",
+      "side": 1,
+      "message": "This is a little weird because it is an object closely tied to the system calls, but the alternative would be having a nearly identical object that we would basically just copy in a loop to the system call object at the last step when making the call. This at least reduces the number of concepts that the reader of the code needs to be aware of.",
+      "range": {
+        "startLine": 103,
+        "startChar": 22,
+        "endLine": 103,
+        "endChar": 42
+      },
+      "revId": "6368f498dd82741a092547d74dcb567b96e00897",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "7b223d65_43fcb906",
+        "filename": "src/syscall/zx/fidl/encoding_new.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 1565,
+      "author": {
+        "id": 5100
+      },
+      "writtenOn": "2020-01-29T15:22:14Z",
+      "side": 1,
+      "message": "While every handle in FIDL should have rights outputted in the JSON IR (and therefore go annotations), this is optional because of mInterface which doesn\u0027t currently have rights specified. In a later step, protocols will be given a specific set of rights.",
+      "range": {
+        "startLine": 1565,
+        "startChar": 10,
+        "endLine": 1565,
+        "endChar": 20
+      },
+      "revId": "6368f498dd82741a092547d74dcb567b96e00897",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "315bfdaa_e24c3deb",
+        "filename": "src/syscall/zx/fidl/fidl_test/encoding_new_test.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 916,
+      "author": {
+        "id": 5100
+      },
+      "writtenOn": "2020-01-29T15:22:14Z",
+      "side": 1,
+      "message": "These will go away once unmarshal switches",
+      "range": {
+        "startLine": 914,
+        "startChar": 2,
+        "endLine": 916,
+        "endChar": 3
+      },
+      "revId": "6368f498dd82741a092547d74dcb567b96e00897",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    }
+  ]
+}
