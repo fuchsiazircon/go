@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "8250796a_8f7ee1b4",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 46390
+      },
+      "writtenOn": "2020-01-29T19:13:50Z",
+      "side": 1,
+      "message": "can u add the command for deps_test?",
+      "revId": "d562e9e26077e17c16090a2098e8d8e458555c67",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "dfa6f80a_eeb79975",
+        "filename": "src/go/build/deps_test.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 627,
+      "author": {
+        "id": 46390
+      },
+      "writtenOn": "2020-01-29T19:13:50Z",
+      "side": 1,
+      "message": "this is surprising, does this mean paths starting from `net` and `os` vary though different test runs? is this flaky?",
+      "range": {
+        "startLine": 627,
+        "startChar": 0,
+        "endLine": 627,
+        "endChar": 93
+      },
+      "revId": "d562e9e26077e17c16090a2098e8d8e458555c67",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    }
+  ]
+}
