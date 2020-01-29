@@ -4,6 +4,5 @@
 
 package x509
 
-func (c *Certificate) systemVerify(opts *VerifyOptions) (chains [][]*Certificate, err error) {
-	return nil, nil
-}
+// Possible certificate files; stop after finding one.
+var certFiles = []string{"/config/ssl/cert.pem"}

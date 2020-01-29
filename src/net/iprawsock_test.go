@@ -8,7 +8,6 @@ package net
 
 import (
 	"reflect"
-	"runtime"
 	"testing"
 )
 
@@ -89,10 +88,6 @@ var ipConnLocalNameTests = []struct {
 }
 
 func TestIPConnLocalName(t *testing.T) {
-	// TODO(TC-149): disabled without further triage. Needs work.
-	if runtime.GOOS == "fuchsia" {
-		t.Skip("network test disabled for GOOS=fuchsia")
-	}
 	for _, tt := range ipConnLocalNameTests {
 		if !testableNetwork(tt.net) {
 			t.Logf("skipping %s test", tt.net)
@@ -110,10 +105,6 @@ func TestIPConnLocalName(t *testing.T) {
 }
 
 func TestIPConnRemoteName(t *testing.T) {
-	// TODO(TC-149): disabled without further triage. Needs work.
-	if runtime.GOOS == "fuchsia" {
-		t.Skip("network test disabled for GOOS=fuchsia")
-	}
 	if !testableNetwork("ip:tcp") {
 		t.Skip("ip:tcp test")
 	}

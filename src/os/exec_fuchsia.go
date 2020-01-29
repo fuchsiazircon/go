@@ -31,6 +31,14 @@ func (p *ProcessState) String() string {
 	return "exit status " + itoa(p.retCode)
 }
 
+func (p *ProcessState) ExitCode() int {
+	// return -1 if the process hasn't started.
+	if p == nil {
+		return -1
+	}
+	return p.retCode
+}
+
 func (p *ProcessState) success() bool {
 	return p.retCode == 0
 }
