@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "34407936_b0cf1a7e",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 30935
+      },
+      "writtenOn": "2020-01-29T19:21:15Z",
+      "side": 1,
+      "message": "there isn\u0027t one that I\u0027m aware of. I ran `all.bash`, which is the subject line of this commit message.",
+      "parentUuid": "8250796a_8f7ee1b4",
+      "revId": "d562e9e26077e17c16090a2098e8d8e458555c67",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "dfa6f80a_eeb79975",
         "filename": "src/go/build/deps_test.go",
         "patchSetId": 2
@@ -39,6 +57,30 @@
       "revId": "d562e9e26077e17c16090a2098e8d8e458555c67",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f2f5a92c_02b2436a",
+        "filename": "src/go/build/deps_test.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 627,
+      "author": {
+        "id": 30935
+      },
+      "writtenOn": "2020-01-29T19:21:15Z",
+      "side": 1,
+      "message": "No, it\u0027s not flaky, because there are meant to be zero paths when this test is passing. Yes, the path reported varies in case several exist (depPath only returns a single path).\n\nThe point is that we allow paths through zx/fidl and through syscall and its subpackages. We know we violate both net and os, so we expect the total to be 2 (but we can\u0027t assert on which violations we\u0027ll observe).",
+      "parentUuid": "dfa6f80a_eeb79975",
+      "range": {
+        "startLine": 627,
+        "startChar": 0,
+        "endLine": 627,
+        "endChar": 93
+      },
+      "revId": "d562e9e26077e17c16090a2098e8d8e458555c67",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
     }
   ]
 }
