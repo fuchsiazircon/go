@@ -45,6 +45,7 @@ func main() {
 	cmd.Dir = *sourceGoroot
 	cmd.Env = []string{
 		"PATH=" + os.Getenv("PATH"),
+		"LANG=C",
 	}
 	out, err := cmd.Output()
 	if err != nil {
