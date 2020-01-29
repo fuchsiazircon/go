@@ -607,18 +607,14 @@ func TestDependencies(t *testing.T) {
 	var fidlViolations, syscallViolations int
 	for _, path := range badPaths {
 		if how := depPath(path.from, path.to); how != "" {
-			skip := false
 			// FIDL depends on reflect, which depends on unicode. Maybe it shouldn't.
 			if strings.Contains(how, "=> syscall/zx/fidl =>") {
 				fidlViolations++
-				skip = true
+				continue
 			}
 			// syscall depends on strings on fuchsia, which depends on unicode.
 			if regexp.MustCompile(`=> syscall( => \w+[\/\w+]*)* => strings`).MatchString(how) {
 				syscallViolations++
-				skip = true
-			}
-			if skip {
 				continue
 			}
 			t.Errorf("policy violation: %s", how)
