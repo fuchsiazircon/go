@@ -120,11 +120,11 @@ func MarshalWithContext(ctx MarshalerContext, message Message, data []byte, hand
 
 // Unmarshal unmarshals (or decodes) into message using the data and handles
 // slices.
-func Unmarshal(data []byte, handles []zx.Handle, message Message) (int, int, error) {
-	return UnmarshalWithContext(newCtx(), data, handles, message)
+func Unmarshal(data []byte, handleInfos []zx.HandleInfo, message Message) (int, int, error) {
+	return UnmarshalWithContext(newCtx(), data, handleInfos, message)
 }
 
-func UnmarshalWithContext(ctx MarshalerContext, data []byte, handles []zx.Handle, message Message) (int, int, error) {
+func UnmarshalWithContext(ctx MarshalerContext, data []byte, handleInfos []zx.HandleInfo, message Message) (int, int, error) {
 	// By construction, we know that message is a pointer to a struct since
 	// we only generate pointer receiver methods for top-level messages.
 	// Should one implement the interface differently, and call into this
@@ -138,14 +138,14 @@ func UnmarshalWithContext(ctx MarshalerContext, data []byte, handles []zx.Handle
 	// Get the payload's value and unmarshal it.
 	nextObject := align(m.getUnmarshalSize(ctx), 8)
 	in := &decoder{
-		buffer:     data,
-		handles:    handles,
-		nextObject: nextObject,
+		buffer:      data,
+		handleInfos: handleInfos,
+		nextObject:  nextObject,
 	}
 	if err := m.unmarshal(ctx, in, v); err != nil {
 		return 0, 0, err
 	}
-	return in.nextObject, len(handles) - len(in.handles), nil
+	return in.nextObject, len(handleInfos) - len(in.handleInfos), nil
 }
 
 const tagKey = "fidl"
@@ -848,7 +848,7 @@ func unmarshalEnvelopeHeader(in *decoder) (envelopeHeader, error) {
 		return h, newValueError(ErrEnvelopeTooLong, h)
 	}
 
-	if h.handleCount > uint32(len(in.handles)) {
+	if h.handleCount > uint32(len(in.handleInfos)) {
 		return h, newValueError(ErrTooManyHandles, h)
 	}
 
@@ -862,8 +862,8 @@ func unmarshalEnvelopeUnknown(in *decoder) ([]byte, error) {
 	}
 
 	for i := uint32(0); i < header.handleCount; i++ {
-		in.handles[0].Close() // best effort
-		in.handles = in.handles[1:]
+		in.handleInfos[0].Handle.Close() // best effort
+		in.handleInfos = in.handleInfos[1:]
 	}
 
 	// Don't need to check for overflow when calculating the end of the envelope, since
@@ -1611,11 +1611,11 @@ func (m mHandle) unmarshal(ctx MarshalerContext, in *decoder, v reflect.Value) e
 		v.SetUint(uint64(zx.HandleInvalid))
 		return nil
 	case handlePresent:
-		if len(in.handles) == 0 {
+		if len(in.handleInfos) == 0 {
 			return ErrNotEnoughHandles
 		}
-		v.SetUint(uint64(in.handles[0]))
-		in.handles = in.handles[1:]
+		v.SetUint(uint64(in.handleInfos[0].Handle))
+		in.handleInfos = in.handleInfos[1:]
 		return nil
 	default:
 		return newValueError(ErrBadHandleEncoding, h)
