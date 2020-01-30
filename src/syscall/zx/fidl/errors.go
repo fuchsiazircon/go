@@ -58,35 +58,37 @@ const (
 	ErrUnexpectedNumHandles
 	ErrStringNotUTF8
 	ErrUnknownMagic
+	ErrMissingRequiredHandleRights
 )
 
 var errorCodeNames = []string{
-	Invalid:                 "Invalid",
-	ErrUnknownOrdinal:       "ErrUnknownOrdinal",
-	ErrInvalidInlineType:    "ErrInvalidInlineType",
-	ErrInvalidPointerType:   "ErrInvalidPointerType",
-	ErrVectorTooLong:        "ErrVectorTooLong",
-	ErrStringTooLong:        "ErrStringTooLong",
-	ErrEnvelopeTooLong:      "ErrEnvelopeTooLong",
-	ErrUnexpectedOrdinal:    "ErrUnexpectedOrdinal",
-	ErrUnexpectedNullHandle: "ErrUnexpectedNullHandle",
-	ErrUnexpectedNullRef:    "ErrUnexpectedNullRef",
-	ErrInvalidBoolValue:     "ErrInvalidBoolValue",
-	ErrNotEnoughHandles:     "ErrNotEnoughHandles",
-	ErrTooManyHandles:       "ErrTooManyHandles",
-	ErrNonZeroPadding:       "ErrNonZeroPadding",
-	ErrBadHandleEncoding:    "ErrBadHandleEncoding",
-	ErrBadRefEncoding:       "ErrBadRefEncoding",
-	ErrMessageTooSmall:      "ErrMessageTooSmall",
-	ErrStructIsNotPayload:   "ErrStructIsNotPayload",
-	ErrInvalidUnionTag:      "ErrInvalidUnionTag",
-	ErrInvalidXUnionTag:     "ErrInvalidXUnionTag",
-	ErrPayloadTooSmall:      "ErrPayloadTooSmall",
-	ErrInvalidEmptyStruct:   "ErrInvalidEmptyStruct",
-	ErrUnexpectedNumBytes:   "ErrUnexpectedNumBytes",
-	ErrUnexpectedNumHandles: "ErrUnexpectedNumHandles",
-	ErrStringNotUTF8:        "ErrStringNotUTF8",
-	ErrUnknownMagic:         "ErrUnknownMagic",
+	Invalid:                        "Invalid",
+	ErrUnknownOrdinal:              "ErrUnknownOrdinal",
+	ErrInvalidInlineType:           "ErrInvalidInlineType",
+	ErrInvalidPointerType:          "ErrInvalidPointerType",
+	ErrVectorTooLong:               "ErrVectorTooLong",
+	ErrStringTooLong:               "ErrStringTooLong",
+	ErrEnvelopeTooLong:             "ErrEnvelopeTooLong",
+	ErrUnexpectedOrdinal:           "ErrUnexpectedOrdinal",
+	ErrUnexpectedNullHandle:        "ErrUnexpectedNullHandle",
+	ErrUnexpectedNullRef:           "ErrUnexpectedNullRef",
+	ErrInvalidBoolValue:            "ErrInvalidBoolValue",
+	ErrNotEnoughHandles:            "ErrNotEnoughHandles",
+	ErrTooManyHandles:              "ErrTooManyHandles",
+	ErrNonZeroPadding:              "ErrNonZeroPadding",
+	ErrBadHandleEncoding:           "ErrBadHandleEncoding",
+	ErrBadRefEncoding:              "ErrBadRefEncoding",
+	ErrMessageTooSmall:             "ErrMessageTooSmall",
+	ErrStructIsNotPayload:          "ErrStructIsNotPayload",
+	ErrInvalidUnionTag:             "ErrInvalidUnionTag",
+	ErrInvalidXUnionTag:            "ErrInvalidXUnionTag",
+	ErrPayloadTooSmall:             "ErrPayloadTooSmall",
+	ErrInvalidEmptyStruct:          "ErrInvalidEmptyStruct",
+	ErrUnexpectedNumBytes:          "ErrUnexpectedNumBytes",
+	ErrUnexpectedNumHandles:        "ErrUnexpectedNumHandles",
+	ErrStringNotUTF8:               "ErrStringNotUTF8",
+	ErrUnknownMagic:                "ErrUnknownMagic",
+	ErrMissingRequiredHandleRights: "ErrMissingRequiredHandleRights",
 }
 
 func (c ErrorCode) String() string {
@@ -149,6 +151,8 @@ func (e ErrorCode) Error() string {
 		return "string is not valid UTF8"
 	case ErrUnknownMagic:
 		return "header magic number is not supported"
+	case ErrMissingRequiredHandleRights:
+		return "missing required handle rights"
 	default:
 		return e.String()
 	}
