@@ -42,7 +42,15 @@ func encode(context fidl.MarshalerContext, input fidl.Message) ([]byte, []zx.Han
 
 func decode(context fidl.MarshalerContext, typ reflect.Type, b []byte, h []zx.Handle) (nb int, nh int, msg fidl.Message, err error) {
 	msg = makeDefault(typ)
-	nb, nh, err = fidl.UnmarshalWithContext(context, b, h, msg)
+	hi := make([]zx.HandleInfo, len(h))
+	for i, handle := range h {
+		hi[i] = zx.HandleInfo{
+			Handle: handle,
+			Type:   zx.ObjectTypeNone,
+			Rights: zx.RightSameRights,
+		}
+	}
+	nb, nh, err = fidl.UnmarshalWithContext2(context, b, hi, msg)
 	return nb, nh, msg, err
 }
 

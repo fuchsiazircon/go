@@ -139,8 +139,9 @@ type decoder struct {
 	// buffer represents the buffer we're decoding from.
 	buffer []byte
 
-	// handles represents the input untyped handled we're decoding.
-	handles []zx.Handle
+	// handleInfos represents the input untyped handles we're decoding.
+	// These objects contain additional information on rights.
+	handleInfos []zx.HandleInfo
 }
 
 // readUint reads an unsigned integer value of byte-width size from the
