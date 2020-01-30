@@ -654,6 +654,142 @@ func (s_ *DeviceStub) DispatchImplWithCtx(ordinal_ uint64, ctx_ _bindings.Marsha
 	return nil, false, _bindings.ErrUnknownOrdinal
 }
 
+func (s_ *DeviceStub) Dispatch(args_ _bindings.DispatchArgs) (_bindings.Message, bool, error) {
+	return s_.DispatchImplWithCtx2(args_.Ordinal, args_.Ctx.GetMarshalerContext(), args_.Bytes, args_.HandleInfos)
+}
+
+func (s_ *DeviceStub) DispatchImplWithCtx2(ordinal_ uint64, ctx_ _bindings.MarshalerContext, data_ []byte, handleInfos_ []_zx.HandleInfo) (_bindings.Message, bool, error) {
+	switch ordinal_ {
+	case DeviceGetInfoOrdinal:
+		fallthrough
+	case DeviceGetInfoGenOrdinal:
+		info, err_ := s_.Impl.GetInfo()
+		out_ := deviceGetInfoResponse{}
+		out_.Info = info
+		return &out_, true, err_
+	case DeviceGetFifosOrdinal:
+		fallthrough
+	case DeviceGetFifosGenOrdinal:
+		status, info, err_ := s_.Impl.GetFifos()
+		out_ := deviceGetFifosResponse{}
+		out_.Status = status
+		out_.Info = info
+		return &out_, true, err_
+	case DeviceSetIoBufferOrdinal:
+		fallthrough
+	case DeviceSetIoBufferGenOrdinal:
+		in_ := deviceSetIoBufferRequest{}
+		if _, _, err_ := _bindings.UnmarshalWithContext2(ctx_, data_, handleInfos_, &in_); err_ != nil {
+			return nil, false, err_
+		}
+		status, err_ := s_.Impl.SetIoBuffer(in_.H)
+		out_ := deviceSetIoBufferResponse{}
+		out_.Status = status
+		return &out_, true, err_
+	case DeviceStartOrdinal:
+		fallthrough
+	case DeviceStartGenOrdinal:
+		status, err_ := s_.Impl.Start()
+		out_ := deviceStartResponse{}
+		out_.Status = status
+		return &out_, true, err_
+	case DeviceStopOrdinal:
+		fallthrough
+	case DeviceStopGenOrdinal:
+		err_ := s_.Impl.Stop()
+		return nil, true, err_
+	case DeviceListenStartOrdinal:
+		fallthrough
+	case DeviceListenStartGenOrdinal:
+		status, err_ := s_.Impl.ListenStart()
+		out_ := deviceListenStartResponse{}
+		out_.Status = status
+		return &out_, true, err_
+	case DeviceListenStopOrdinal:
+		fallthrough
+	case DeviceListenStopGenOrdinal:
+		err_ := s_.Impl.ListenStop()
+		return nil, true, err_
+	case DeviceSetClientNameOrdinal:
+		fallthrough
+	case DeviceSetClientNameGenOrdinal:
+		in_ := deviceSetClientNameRequest{}
+		if _, _, err_ := _bindings.UnmarshalWithContext2(ctx_, data_, handleInfos_, &in_); err_ != nil {
+			return nil, false, err_
+		}
+		status, err_ := s_.Impl.SetClientName(in_.Name)
+		out_ := deviceSetClientNameResponse{}
+		out_.Status = status
+		return &out_, true, err_
+	case DeviceGetStatusOrdinal:
+		fallthrough
+	case DeviceGetStatusGenOrdinal:
+		deviceStatus, err_ := s_.Impl.GetStatus()
+		out_ := deviceGetStatusResponse{}
+		out_.DeviceStatus = deviceStatus
+		return &out_, true, err_
+	case DeviceSetPromiscuousModeOrdinal:
+		fallthrough
+	case DeviceSetPromiscuousModeGenOrdinal:
+		in_ := deviceSetPromiscuousModeRequest{}
+		if _, _, err_ := _bindings.UnmarshalWithContext2(ctx_, data_, handleInfos_, &in_); err_ != nil {
+			return nil, false, err_
+		}
+		status, err_ := s_.Impl.SetPromiscuousMode(in_.Enabled)
+		out_ := deviceSetPromiscuousModeResponse{}
+		out_.Status = status
+		return &out_, true, err_
+	case DeviceConfigMulticastAddMacOrdinal:
+		fallthrough
+	case DeviceConfigMulticastAddMacGenOrdinal:
+		in_ := deviceConfigMulticastAddMacRequest{}
+		if _, _, err_ := _bindings.UnmarshalWithContext2(ctx_, data_, handleInfos_, &in_); err_ != nil {
+			return nil, false, err_
+		}
+		status, err_ := s_.Impl.ConfigMulticastAddMac(in_.Addr)
+		out_ := deviceConfigMulticastAddMacResponse{}
+		out_.Status = status
+		return &out_, true, err_
+	case DeviceConfigMulticastDeleteMacOrdinal:
+		fallthrough
+	case DeviceConfigMulticastDeleteMacGenOrdinal:
+		in_ := deviceConfigMulticastDeleteMacRequest{}
+		if _, _, err_ := _bindings.UnmarshalWithContext2(ctx_, data_, handleInfos_, &in_); err_ != nil {
+			return nil, false, err_
+		}
+		status, err_ := s_.Impl.ConfigMulticastDeleteMac(in_.Addr)
+		out_ := deviceConfigMulticastDeleteMacResponse{}
+		out_.Status = status
+		return &out_, true, err_
+	case DeviceConfigMulticastSetPromiscuousModeOrdinal:
+		fallthrough
+	case DeviceConfigMulticastSetPromiscuousModeGenOrdinal:
+		in_ := deviceConfigMulticastSetPromiscuousModeRequest{}
+		if _, _, err_ := _bindings.UnmarshalWithContext2(ctx_, data_, handleInfos_, &in_); err_ != nil {
+			return nil, false, err_
+		}
+		status, err_ := s_.Impl.ConfigMulticastSetPromiscuousMode(in_.Enabled)
+		out_ := deviceConfigMulticastSetPromiscuousModeResponse{}
+		out_.Status = status
+		return &out_, true, err_
+	case DeviceConfigMulticastTestFilterOrdinal:
+		fallthrough
+	case DeviceConfigMulticastTestFilterGenOrdinal:
+		status, err_ := s_.Impl.ConfigMulticastTestFilter()
+		out_ := deviceConfigMulticastTestFilterResponse{}
+		out_.Status = status
+		return &out_, true, err_
+	case DeviceDumpRegistersOrdinal:
+		fallthrough
+	case DeviceDumpRegistersGenOrdinal:
+		status, err_ := s_.Impl.DumpRegisters()
+		out_ := deviceDumpRegistersResponse{}
+		out_.Status = status
+		return &out_, true, err_
+	}
+	return nil, false, _bindings.ErrUnknownOrdinal
+}
+
 type DeviceWithCtxStub struct {
 	Impl DeviceWithCtx
 }
@@ -783,6 +919,138 @@ func (s_ *DeviceWithCtxStub) DispatchImpl(ctx_ _bindings.Context, ordinal_ uint6
 		fallthrough
 	case DeviceDumpRegistersGenOrdinal:
 		status, err_ := s_.Impl.DumpRegisters(ctx_)
+		out_ := deviceDumpRegistersResponse{}
+		out_.Status = status
+		return &out_, true, err_
+	}
+	return nil, false, _bindings.ErrUnknownOrdinal
+}
+
+func (s_ *DeviceWithCtxStub) Dispatch(args_ _bindings.DispatchArgs) (_bindings.Message, bool, error) {
+	switch args_.Ordinal {
+	case DeviceGetInfoOrdinal:
+		fallthrough
+	case DeviceGetInfoGenOrdinal:
+		info, err_ := s_.Impl.GetInfo(args_.Ctx)
+		out_ := deviceGetInfoResponse{}
+		out_.Info = info
+		return &out_, true, err_
+	case DeviceGetFifosOrdinal:
+		fallthrough
+	case DeviceGetFifosGenOrdinal:
+		status, info, err_ := s_.Impl.GetFifos(args_.Ctx)
+		out_ := deviceGetFifosResponse{}
+		out_.Status = status
+		out_.Info = info
+		return &out_, true, err_
+	case DeviceSetIoBufferOrdinal:
+		fallthrough
+	case DeviceSetIoBufferGenOrdinal:
+		in_ := deviceSetIoBufferRequest{}
+		if _, _, err_ := _bindings.UnmarshalWithContext2(args_.Ctx.GetMarshalerContext(), args_.Bytes, args_.HandleInfos, &in_); err_ != nil {
+			return nil, false, err_
+		}
+		status, err_ := s_.Impl.SetIoBuffer(args_.Ctx, in_.H)
+		out_ := deviceSetIoBufferResponse{}
+		out_.Status = status
+		return &out_, true, err_
+	case DeviceStartOrdinal:
+		fallthrough
+	case DeviceStartGenOrdinal:
+		status, err_ := s_.Impl.Start(args_.Ctx)
+		out_ := deviceStartResponse{}
+		out_.Status = status
+		return &out_, true, err_
+	case DeviceStopOrdinal:
+		fallthrough
+	case DeviceStopGenOrdinal:
+		err_ := s_.Impl.Stop(args_.Ctx)
+		return nil, true, err_
+	case DeviceListenStartOrdinal:
+		fallthrough
+	case DeviceListenStartGenOrdinal:
+		status, err_ := s_.Impl.ListenStart(args_.Ctx)
+		out_ := deviceListenStartResponse{}
+		out_.Status = status
+		return &out_, true, err_
+	case DeviceListenStopOrdinal:
+		fallthrough
+	case DeviceListenStopGenOrdinal:
+		err_ := s_.Impl.ListenStop(args_.Ctx)
+		return nil, true, err_
+	case DeviceSetClientNameOrdinal:
+		fallthrough
+	case DeviceSetClientNameGenOrdinal:
+		in_ := deviceSetClientNameRequest{}
+		if _, _, err_ := _bindings.UnmarshalWithContext2(args_.Ctx.GetMarshalerContext(), args_.Bytes, args_.HandleInfos, &in_); err_ != nil {
+			return nil, false, err_
+		}
+		status, err_ := s_.Impl.SetClientName(args_.Ctx, in_.Name)
+		out_ := deviceSetClientNameResponse{}
+		out_.Status = status
+		return &out_, true, err_
+	case DeviceGetStatusOrdinal:
+		fallthrough
+	case DeviceGetStatusGenOrdinal:
+		deviceStatus, err_ := s_.Impl.GetStatus(args_.Ctx)
+		out_ := deviceGetStatusResponse{}
+		out_.DeviceStatus = deviceStatus
+		return &out_, true, err_
+	case DeviceSetPromiscuousModeOrdinal:
+		fallthrough
+	case DeviceSetPromiscuousModeGenOrdinal:
+		in_ := deviceSetPromiscuousModeRequest{}
+		if _, _, err_ := _bindings.UnmarshalWithContext2(args_.Ctx.GetMarshalerContext(), args_.Bytes, args_.HandleInfos, &in_); err_ != nil {
+			return nil, false, err_
+		}
+		status, err_ := s_.Impl.SetPromiscuousMode(args_.Ctx, in_.Enabled)
+		out_ := deviceSetPromiscuousModeResponse{}
+		out_.Status = status
+		return &out_, true, err_
+	case DeviceConfigMulticastAddMacOrdinal:
+		fallthrough
+	case DeviceConfigMulticastAddMacGenOrdinal:
+		in_ := deviceConfigMulticastAddMacRequest{}
+		if _, _, err_ := _bindings.UnmarshalWithContext2(args_.Ctx.GetMarshalerContext(), args_.Bytes, args_.HandleInfos, &in_); err_ != nil {
+			return nil, false, err_
+		}
+		status, err_ := s_.Impl.ConfigMulticastAddMac(args_.Ctx, in_.Addr)
+		out_ := deviceConfigMulticastAddMacResponse{}
+		out_.Status = status
+		return &out_, true, err_
+	case DeviceConfigMulticastDeleteMacOrdinal:
+		fallthrough
+	case DeviceConfigMulticastDeleteMacGenOrdinal:
+		in_ := deviceConfigMulticastDeleteMacRequest{}
+		if _, _, err_ := _bindings.UnmarshalWithContext2(args_.Ctx.GetMarshalerContext(), args_.Bytes, args_.HandleInfos, &in_); err_ != nil {
+			return nil, false, err_
+		}
+		status, err_ := s_.Impl.ConfigMulticastDeleteMac(args_.Ctx, in_.Addr)
+		out_ := deviceConfigMulticastDeleteMacResponse{}
+		out_.Status = status
+		return &out_, true, err_
+	case DeviceConfigMulticastSetPromiscuousModeOrdinal:
+		fallthrough
+	case DeviceConfigMulticastSetPromiscuousModeGenOrdinal:
+		in_ := deviceConfigMulticastSetPromiscuousModeRequest{}
+		if _, _, err_ := _bindings.UnmarshalWithContext2(args_.Ctx.GetMarshalerContext(), args_.Bytes, args_.HandleInfos, &in_); err_ != nil {
+			return nil, false, err_
+		}
+		status, err_ := s_.Impl.ConfigMulticastSetPromiscuousMode(args_.Ctx, in_.Enabled)
+		out_ := deviceConfigMulticastSetPromiscuousModeResponse{}
+		out_.Status = status
+		return &out_, true, err_
+	case DeviceConfigMulticastTestFilterOrdinal:
+		fallthrough
+	case DeviceConfigMulticastTestFilterGenOrdinal:
+		status, err_ := s_.Impl.ConfigMulticastTestFilter(args_.Ctx)
+		out_ := deviceConfigMulticastTestFilterResponse{}
+		out_.Status = status
+		return &out_, true, err_
+	case DeviceDumpRegistersOrdinal:
+		fallthrough
+	case DeviceDumpRegistersGenOrdinal:
+		status, err_ := s_.Impl.DumpRegisters(args_.Ctx)
 		out_ := deviceDumpRegistersResponse{}
 		out_.Status = status
 		return &out_, true, err_
