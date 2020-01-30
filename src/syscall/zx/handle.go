@@ -24,8 +24,6 @@ var (
 
 const ZX_CPRNG_DRAW_MAX_LEN = 256
 
-type HandleInfo uint32
-
 func set_stdio_handle(n int, h uint32, t uint32) {
 	StdioHandles[n] = Handle(h)
 	StdioHandleTypes[n] = int(t)
@@ -47,18 +45,6 @@ func set_namespace(ns map[string]uint32) {
 	for k, v := range ns {
 		RootNSMap[k] = Handle(v)
 	}
-}
-
-func NewHandleInfo(t, arg uint32) HandleInfo {
-	return HandleInfo((t & 0xFFFF) | ((arg & 0xFFFF) << 16))
-}
-
-func (hi HandleInfo) Type() uint32 {
-	return uint32(hi) & 0xFFFF
-}
-
-func (hi HandleInfo) Arg() uint32 {
-	return (uint32(hi) >> 16) & 0xFFFF
 }
 
 type Socket Handle
@@ -244,6 +230,13 @@ func handlePtr(data []Handle) *Handle {
 	return nil
 }
 
+func handleInfoPtr(data []HandleInfo) *HandleInfo {
+	if len(data) > 0 {
+		return &data[0]
+	}
+	return nil
+}
+
 func handleDispositionPtr(data []HandleDisposition) *HandleDisposition {
 	if len(data) > 0 {
 		return &data[0]
@@ -256,6 +249,15 @@ func (c *Channel) Read(data []byte, handles []Handle, flags uint32) (numBytes, n
 	numHandles = uint32(len(handles))
 	if status := Sys_channel_read(Handle(*c), flags, bytesPtr(data), handlePtr(handles), numBytes, numHandles, &numBytes, &numHandles); status != ErrOk {
 		return 0, 0, &Error{Status: status, Text: "zx.Channel.Read"}
+	}
+	return numBytes, numHandles, nil
+}
+
+func (c *Channel) ReadEtc(data []byte, handleInfos []HandleInfo, flags uint32) (numBytes, numHandles uint32, _ error) {
+	numBytes = uint32(len(data))
+	numHandles = uint32(len(handleInfos))
+	if status := Sys_channel_read_etc(Handle(*c), flags, bytesPtr(data), handleInfoPtr(handleInfos), numBytes, numHandles, &numBytes, &numHandles); status != ErrOk {
+		return 0, 0, &Error{Status: status, Text: "zx.Channel.ReadEtc"}
 	}
 	return numBytes, numHandles, nil
 }
