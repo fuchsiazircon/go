@@ -420,10 +420,10 @@ func (msg *TestStrictXUnion2) Marshaler() _bindings.Marshaler {
 
 type TestHandle1 struct {
 	_ struct{}   `fidl:"s" fidl_size_v1:"16" fidl_alignment_v1:"4"`
-	A _zx.Handle `fidl:"0,0" fidl_offset_v1:"0" fidl_handle_rights:"2147483648"`
-	B _zx.Handle `fidl:"4,1" fidl_offset_v1:"4" fidl_handle_rights:"2147483648"`
-	C _zx.VMO    `fidl:"8,0" fidl_offset_v1:"8" fidl_handle_rights:"2147483648"`
-	D _zx.VMO    `fidl:"12,1" fidl_offset_v1:"12" fidl_handle_rights:"2147483648"`
+	A _zx.Handle `fidl:"0,0" fidl_offset_v1:"0" fidl_handle_subtype:"handle" fidl_handle_rights:"2147483648"`
+	B _zx.Handle `fidl:"4,1" fidl_offset_v1:"4" fidl_handle_subtype:"handle" fidl_handle_rights:"2147483648"`
+	C _zx.VMO    `fidl:"8,0" fidl_offset_v1:"8" fidl_handle_subtype:"vmo" fidl_handle_rights:"2147483648"`
+	D _zx.VMO    `fidl:"12,1" fidl_offset_v1:"12" fidl_handle_subtype:"vmo" fidl_handle_rights:"2147483648"`
 }
 
 var _mTestHandle1 = _bindings.CreateLazyMarshaler(TestHandle1{})
@@ -434,8 +434,8 @@ func (msg *TestHandle1) Marshaler() _bindings.Marshaler {
 
 type TestHandle2 struct {
 	_ struct{}     `fidl:"s" fidl_size_v1:"32" fidl_alignment_v1:"8"`
-	A []_zx.Handle `fidl:"0,1,0" fidl_offset_v1:"0" fidl_handle_rights:"2147483648"`
-	B []_zx.VMO    `fidl:"16,1,1" fidl_offset_v1:"16" fidl_handle_rights:"2147483648"`
+	A []_zx.Handle `fidl:"0,1,0" fidl_offset_v1:"0" fidl_handle_subtype:"handle" fidl_handle_rights:"2147483648"`
+	B []_zx.VMO    `fidl:"16,1,1" fidl_offset_v1:"16" fidl_handle_subtype:"vmo" fidl_handle_rights:"2147483648"`
 }
 
 var _mTestHandle2 = _bindings.CreateLazyMarshaler(TestHandle2{})
@@ -611,6 +611,17 @@ func (msg *test1EchoRequest) Marshaler() _bindings.Marshaler {
 	return _mtest1EchoRequest
 }
 
+type test1WithCtxEchoRequest struct {
+	_  struct{} `fidl:"s" fidl_size_v1:"16" fidl_alignment_v1:"8"`
+	In *string  `fidl:"0," fidl_offset_v1:"0"`
+}
+
+var _mtest1WithCtxEchoRequest = _bindings.CreateLazyMarshaler(test1WithCtxEchoRequest{})
+
+func (msg *test1WithCtxEchoRequest) Marshaler() _bindings.Marshaler {
+	return _mtest1WithCtxEchoRequest
+}
+
 type test1EchoResponse struct {
 	_   struct{} `fidl:"s" fidl_size_v1:"16" fidl_alignment_v1:"8"`
 	Out *string  `fidl:"0," fidl_offset_v1:"0"`
@@ -622,6 +633,17 @@ func (msg *test1EchoResponse) Marshaler() _bindings.Marshaler {
 	return _mtest1EchoResponse
 }
 
+type test1WithCtxEchoResponse struct {
+	_   struct{} `fidl:"s" fidl_size_v1:"16" fidl_alignment_v1:"8"`
+	Out *string  `fidl:"0," fidl_offset_v1:"0"`
+}
+
+var _mtest1WithCtxEchoResponse = _bindings.CreateLazyMarshaler(test1WithCtxEchoResponse{})
+
+func (msg *test1WithCtxEchoResponse) Marshaler() _bindings.Marshaler {
+	return _mtest1WithCtxEchoResponse
+}
+
 type test1SurpriseResponse struct {
 	_   struct{} `fidl:"s" fidl_size_v1:"16" fidl_alignment_v1:"8"`
 	Foo string   `fidl:"0," fidl_offset_v1:"0"`
@@ -631,6 +653,17 @@ var _mtest1SurpriseResponse = _bindings.CreateLazyMarshaler(test1SurpriseRespons
 
 func (msg *test1SurpriseResponse) Marshaler() _bindings.Marshaler {
 	return _mtest1SurpriseResponse
+}
+
+type test1WithCtxSurpriseResponse struct {
+	_   struct{} `fidl:"s" fidl_size_v1:"16" fidl_alignment_v1:"8"`
+	Foo string   `fidl:"0," fidl_offset_v1:"0"`
+}
+
+var _mtest1WithCtxSurpriseResponse = _bindings.CreateLazyMarshaler(test1WithCtxSurpriseResponse{})
+
+func (msg *test1WithCtxSurpriseResponse) Marshaler() _bindings.Marshaler {
+	return _mtest1WithCtxSurpriseResponse
 }
 
 type I_union1Tag uint64
@@ -1254,6 +1287,36 @@ const (
 	Test1SurpriseGenOrdinal      uint64 = 0xf93fd4731796fd9
 )
 
+type Test1WithCtxInterface _bindings.ChannelProxy
+
+func (p *Test1WithCtxInterface) Echo(ctx_ _bindings.Context, in *string) (*string, error) {
+	req_ := &test1WithCtxEchoRequest{
+		In: in,
+	}
+	resp_ := &test1WithCtxEchoResponse{}
+	err_ := ((*_bindings.ChannelProxy)(p)).Call(Test1EchoGenOrdinal, req_, resp_, Test1EchoOrdinal, Test1EchoGenOrdinal)
+	return resp_.Out, err_
+}
+
+func (p *Test1WithCtxInterface) NoResponse(ctx_ _bindings.Context) error {
+	var req_ _bindings.Message
+	err_ := ((*_bindings.ChannelProxy)(p)).Send(Test1NoResponseGenOrdinal, req_)
+	return err_
+}
+
+func (p *Test1WithCtxInterface) EmptyResponse(ctx_ _bindings.Context) error {
+	var req_ _bindings.Message
+	var resp_ _bindings.Message
+	err_ := ((*_bindings.ChannelProxy)(p)).Call(Test1EmptyResponseGenOrdinal, req_, resp_, Test1EmptyResponseOrdinal, Test1EmptyResponseGenOrdinal)
+	return err_
+}
+
+func (p *Test1WithCtxInterface) ExpectSurprise(ctx_ _bindings.Context) (string, error) {
+	resp_ := &test1WithCtxSurpriseResponse{}
+	err_ := ((*_bindings.ChannelProxy)(p)).Recv(Test1SurpriseOrdinal, resp_, Test1SurpriseGenOrdinal)
+	return resp_.Foo, err_
+}
+
 type Test1Interface _bindings.ChannelProxy
 
 func (p *Test1Interface) Echo(in *string) (*string, error) {
@@ -1300,6 +1363,13 @@ type Test1 interface {
 
 type Test1TransitionalBase struct{}
 
+type Test1WithCtxInterfaceRequest _bindings.InterfaceRequest
+
+func NewTest1WithCtxInterfaceRequest() (Test1WithCtxInterfaceRequest, *Test1WithCtxInterface, error) {
+	req, cli, err := _bindings.NewInterfaceRequest()
+	return Test1WithCtxInterfaceRequest(req), (*Test1WithCtxInterface)(cli), err
+}
+
 type Test1InterfaceRequest _bindings.InterfaceRequest
 
 func NewTest1InterfaceRequest() (Test1InterfaceRequest, *Test1Interface, error) {
@@ -1311,39 +1381,12 @@ type Test1Stub struct {
 	Impl Test1
 }
 
-func (s_ *Test1Stub) DispatchImpl(ctx_ _bindings.Context, ordinal_ uint64, data_ []byte, handles_ []_zx.Handle) (_bindings.Message, bool, error) {
-	return s_.DispatchImplWithCtx(ordinal_, ctx_.GetMarshalerContext(), data_, handles_)
-}
-
-func (s_ *Test1Stub) DispatchImplWithCtx(ordinal_ uint64, ctx_ _bindings.MarshalerContext, data_ []byte, handles_ []_zx.Handle) (_bindings.Message, bool, error) {
-	switch ordinal_ {
-	case Test1EchoOrdinal:
-		fallthrough
-	case Test1EchoGenOrdinal:
-		in_ := test1EchoRequest{}
-		if _, _, err_ := _bindings.UnmarshalWithContext(ctx_, data_, handles_, &in_); err_ != nil {
-			return nil, false, err_
-		}
-		out, err_ := s_.Impl.Echo(in_.In)
-		out_ := test1EchoResponse{}
-		out_.Out = out
-		return &out_, true, err_
-	case Test1NoResponseOrdinal:
-		fallthrough
-	case Test1NoResponseGenOrdinal:
-		err_ := s_.Impl.NoResponse()
-		return nil, false, err_
-	case Test1EmptyResponseOrdinal:
-		fallthrough
-	case Test1EmptyResponseGenOrdinal:
-		err_ := s_.Impl.EmptyResponse()
-		return nil, true, err_
-	}
-	return nil, false, _bindings.ErrUnknownOrdinal
-}
-
 func (s_ *Test1Stub) Dispatch(args_ _bindings.DispatchArgs) (_bindings.Message, bool, error) {
-	return s_.DispatchImplWithCtx2(args_.Ordinal, args_.Ctx.GetMarshalerContext(), args_.Bytes, args_.HandleInfos)
+	ctx, ok := _bindings.GetMarshalerContext(args_.Ctx)
+	if !ok {
+		return nil, false, _bindings.ErrMissingMarshalerContext
+	}
+	return s_.DispatchImplWithCtx2(args_.Ordinal, ctx, args_.Bytes, args_.HandleInfos)
 }
 
 func (s_ *Test1Stub) DispatchImplWithCtx2(ordinal_ uint64, ctx_ _bindings.MarshalerContext, data_ []byte, handleInfos_ []_zx.HandleInfo) (_bindings.Message, bool, error) {
@@ -1377,44 +1420,21 @@ type Test1WithCtxStub struct {
 	Impl Test1WithCtx
 }
 
-func (s_ *Test1WithCtxStub) DispatchImpl(ctx_ _bindings.Context, ordinal_ uint64, data_ []byte, handles_ []_zx.Handle) (_bindings.Message, bool, error) {
-	switch ordinal_ {
-	case Test1EchoOrdinal:
-		fallthrough
-	case Test1EchoGenOrdinal:
-		in_ := test1EchoRequest{}
-		if _, _, err_ := _bindings.UnmarshalWithContext(ctx_.GetMarshalerContext(), data_, handles_, &in_); err_ != nil {
-			return nil, false, err_
-		}
-		out, err_ := s_.Impl.Echo(ctx_, in_.In)
-		out_ := test1EchoResponse{}
-		out_.Out = out
-		return &out_, true, err_
-	case Test1NoResponseOrdinal:
-		fallthrough
-	case Test1NoResponseGenOrdinal:
-		err_ := s_.Impl.NoResponse(ctx_)
-		return nil, false, err_
-	case Test1EmptyResponseOrdinal:
-		fallthrough
-	case Test1EmptyResponseGenOrdinal:
-		err_ := s_.Impl.EmptyResponse(ctx_)
-		return nil, true, err_
-	}
-	return nil, false, _bindings.ErrUnknownOrdinal
-}
-
 func (s_ *Test1WithCtxStub) Dispatch(args_ _bindings.DispatchArgs) (_bindings.Message, bool, error) {
 	switch args_.Ordinal {
 	case Test1EchoOrdinal:
 		fallthrough
 	case Test1EchoGenOrdinal:
-		in_ := test1EchoRequest{}
-		if _, _, err_ := _bindings.UnmarshalWithContext2(args_.Ctx.GetMarshalerContext(), args_.Bytes, args_.HandleInfos, &in_); err_ != nil {
+		in_ := test1WithCtxEchoRequest{}
+		marshalerCtx, ok := _bindings.GetMarshalerContext(args_.Ctx)
+		if !ok {
+			return nil, false, _bindings.ErrMissingMarshalerContext
+		}
+		if _, _, err_ := _bindings.UnmarshalWithContext2(marshalerCtx, args_.Bytes, args_.HandleInfos, &in_); err_ != nil {
 			return nil, false, err_
 		}
 		out, err_ := s_.Impl.Echo(args_.Ctx, in_.In)
-		out_ := test1EchoResponse{}
+		out_ := test1WithCtxEchoResponse{}
 		out_.Out = out
 		return &out_, true, err_
 	case Test1NoResponseOrdinal:
@@ -1457,6 +1477,8 @@ func (p *Test1EventProxy) Surprise(foo string) error {
 	return ((*_bindings.ChannelProxy)(p)).Send(Test1SurpriseGenOrdinal, event_)
 }
 
+type EthernetDeviceWithCtxInterface _bindings.ChannelProxy
+
 type EthernetDeviceInterface _bindings.ChannelProxy
 
 type EthernetDeviceWithCtx interface {
@@ -1469,6 +1491,13 @@ type EthernetDevice interface {
 
 type EthernetDeviceTransitionalBase struct{}
 
+type EthernetDeviceWithCtxInterfaceRequest _bindings.InterfaceRequest
+
+func NewEthernetDeviceWithCtxInterfaceRequest() (EthernetDeviceWithCtxInterfaceRequest, *EthernetDeviceWithCtxInterface, error) {
+	req, cli, err := _bindings.NewInterfaceRequest()
+	return EthernetDeviceWithCtxInterfaceRequest(req), (*EthernetDeviceWithCtxInterface)(cli), err
+}
+
 type EthernetDeviceInterfaceRequest _bindings.InterfaceRequest
 
 func NewEthernetDeviceInterfaceRequest() (EthernetDeviceInterfaceRequest, *EthernetDeviceInterface, error) {
@@ -1480,18 +1509,12 @@ type EthernetDeviceStub struct {
 	Impl EthernetDevice
 }
 
-func (s_ *EthernetDeviceStub) DispatchImpl(ctx_ _bindings.Context, ordinal_ uint64, data_ []byte, handles_ []_zx.Handle) (_bindings.Message, bool, error) {
-	return s_.DispatchImplWithCtx(ordinal_, ctx_.GetMarshalerContext(), data_, handles_)
-}
-
-func (s_ *EthernetDeviceStub) DispatchImplWithCtx(ordinal_ uint64, ctx_ _bindings.MarshalerContext, data_ []byte, handles_ []_zx.Handle) (_bindings.Message, bool, error) {
-	switch ordinal_ {
-	}
-	return nil, false, _bindings.ErrUnknownOrdinal
-}
-
 func (s_ *EthernetDeviceStub) Dispatch(args_ _bindings.DispatchArgs) (_bindings.Message, bool, error) {
-	return s_.DispatchImplWithCtx2(args_.Ordinal, args_.Ctx.GetMarshalerContext(), args_.Bytes, args_.HandleInfos)
+	ctx, ok := _bindings.GetMarshalerContext(args_.Ctx)
+	if !ok {
+		return nil, false, _bindings.ErrMissingMarshalerContext
+	}
+	return s_.DispatchImplWithCtx2(args_.Ordinal, ctx, args_.Bytes, args_.HandleInfos)
 }
 
 func (s_ *EthernetDeviceStub) DispatchImplWithCtx2(ordinal_ uint64, ctx_ _bindings.MarshalerContext, data_ []byte, handleInfos_ []_zx.HandleInfo) (_bindings.Message, bool, error) {
@@ -1502,12 +1525,6 @@ func (s_ *EthernetDeviceStub) DispatchImplWithCtx2(ordinal_ uint64, ctx_ _bindin
 
 type EthernetDeviceWithCtxStub struct {
 	Impl EthernetDeviceWithCtx
-}
-
-func (s_ *EthernetDeviceWithCtxStub) DispatchImpl(ctx_ _bindings.Context, ordinal_ uint64, data_ []byte, handles_ []_zx.Handle) (_bindings.Message, bool, error) {
-	switch ordinal_ {
-	}
-	return nil, false, _bindings.ErrUnknownOrdinal
 }
 
 func (s_ *EthernetDeviceWithCtxStub) Dispatch(args_ _bindings.DispatchArgs) (_bindings.Message, bool, error) {
