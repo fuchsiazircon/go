@@ -24,8 +24,6 @@ var (
 
 const ZX_CPRNG_DRAW_MAX_LEN = 256
 
-type HandleInfo uint32
-
 func set_stdio_handle(n int, h uint32, t uint32) {
 	StdioHandles[n] = Handle(h)
 	StdioHandleTypes[n] = int(t)
@@ -47,18 +45,6 @@ func set_namespace(ns map[string]uint32) {
 	for k, v := range ns {
 		RootNSMap[k] = Handle(v)
 	}
-}
-
-func NewHandleInfo(t, arg uint32) HandleInfo {
-	return HandleInfo((t & 0xFFFF) | ((arg & 0xFFFF) << 16))
-}
-
-func (hi HandleInfo) Type() uint32 {
-	return uint32(hi) & 0xFFFF
-}
-
-func (hi HandleInfo) Arg() uint32 {
-	return (uint32(hi) >> 16) & 0xFFFF
 }
 
 type Socket Handle

@@ -124,6 +124,16 @@ func Unmarshal(data []byte, handles []zx.Handle, message Message) (int, int, err
 	return UnmarshalWithContext(newCtx(), data, handles, message)
 }
 
+// UnmarshalWithContext2 behaves identically to UnmarshalWithContext but takes a HandleInfo.
+func UnmarshalWithContext2(ctx MarshalerContext, data []byte, handleInfos []zx.HandleInfo, message Message) (int, int, error) {
+	handles := messageHandlesPool.Get().([]zx.Handle)
+	defer messageHandlesPool.Put(handles)
+	for i, handleInfo := range handleInfos {
+		handles[i] = handleInfo.Handle
+	}
+	return UnmarshalWithContext(ctx, data, handles, message)
+}
+
 func UnmarshalWithContext(ctx MarshalerContext, data []byte, handles []zx.Handle, message Message) (int, int, error) {
 	// By construction, we know that message is a pointer to a struct since
 	// we only generate pointer receiver methods for top-level messages.
