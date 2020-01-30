@@ -49,6 +49,13 @@ type Proxy interface {
 	Call(ordinal uint64, req Message, resp Message, gen_ordinal ...uint64) error
 }
 
+type DispatchArgs struct {
+	Ctx         Context
+	Ordinal     uint64
+	Bytes       []byte
+	HandleInfos []zx.HandleInfo
+}
+
 // Stub represents a generated type which wraps the server-side implementation of a
 // FIDL interface.
 //
