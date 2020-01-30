@@ -490,12 +490,16 @@ func check(t *testing.T, input Message, expectSize int) {
 	if nb != expectSize {
 		t.Fatalf("marshal: expected size %d but got %d: %v", expectSize, nb, respb[:nb])
 	}
-	var resph [zx.ChannelMaxMessageHandles]zx.Handle
+	var resphi [zx.ChannelMaxMessageHandles]zx.HandleInfo
 	for i := 0; i < nh; i++ {
-		resph[i] = resphd[i].Handle
+		resphi[i] = zx.HandleInfo{
+			Handle: resphd[i].Handle,
+			Type: zx.ObjectTypeNone,
+			Rights: zx.RightSameRights,
+		}
 	}
 	output := makeDefault(reflect.TypeOf(input))
-	nbActual, nhActual, err := UnmarshalWithContext(testCtx, respb[:nb], resph[:nh], output)
+	nbActual, nhActual, err := UnmarshalWithContext2(testCtx, respb[:nb], resphi[:nh], output)
 	if err != nil {
 		t.Fatalf("unmarshal: failed: %s", err)
 	}
@@ -863,7 +867,7 @@ func TestMarshalUnmarshalUcharEnumVec(t *testing.T) {
 		t.Fatalf("Marshal vec failed: %v", err)
 	}
 	m = TestUcharEnumVec{}
-	_, _, err = UnmarshalWithContext(testCtx, mbytes[:nb], nil, &m)
+	_, _, err = UnmarshalWithContext2(testCtx, mbytes[:nb], nil, &m)
 	if err != nil {
 		t.Fatalf("Unmarshal vec failed: %v", err)
 	}
@@ -910,14 +914,18 @@ func benchmarkUnmarshal(b *testing.B, ex example) {
 		if err != nil {
 			b.Fail()
 		}
-		var resph [zx.ChannelMaxMessageHandles]zx.Handle
+		var resphi [zx.ChannelMaxMessageHandles]zx.HandleInfo
 		for i := 0; i < nh; i++ {
-			resph[i] = resphd[i].Handle
+			resphi[i] = zx.HandleInfo{
+				Handle: resphd[i].Handle,
+				Type:   zx.ObjectTypeNone,
+				Rights: zx.RightSameRights,
+			}
 		}
 		output := makeDefault(reflect.TypeOf(ex.input))
 		b.StartTimer()
 		for n := 0; n < b.N; n++ {
-			if _, _, err := Unmarshal(respb[:nb], resph[:nh], output); err != nil {
+			if _, _, err := Unmarshal(respb[:nb], resphi[:nh], output); err != nil {
 				b.Fail()
 			}
 		}
