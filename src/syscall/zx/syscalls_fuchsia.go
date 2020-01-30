@@ -34,7 +34,7 @@ func Sys_channel_read(handle Handle, options uint32, bytes unsafe.Pointer, handl
 
 //go:noescape
 //go:nosplit
-func Sys_channel_read_etc(handle Handle, options uint32, bytes unsafe.Pointer, handles *int, num_bytes uint32, num_handles uint32, actual_bytes *uint32, actual_handles *uint32) Status
+func Sys_channel_read_etc(handle Handle, options uint32, bytes unsafe.Pointer, handles *HandleInfo, num_bytes uint32, num_handles uint32, actual_bytes *uint32, actual_handles *uint32) Status
 
 //go:noescape
 //go:nosplit

@@ -131,14 +131,14 @@ func TestMagicNumberSend(t *testing.T) {
 	}
 
 	respb := make([]byte, zx.ChannelMaxMessageBytes)
-	resph := make([]zx.Handle, zx.ChannelMaxMessageHandles)
-	nb, nh, err := sh.Read(respb[:], resph[:], 0)
+	resphi := make([]zx.HandleInfo, zx.ChannelMaxMessageHandles)
+	nb, nh, err := sh.ReadEtc(respb[:], resphi[:], 0)
 	if err != nil {
 		t.Fatal(err)
 	}
 
 	var header fidl.MessageHeader
-	if err = fidl.UnmarshalHeaderThenMessage(respb[:nb], resph[:nh], &header, &msg); err != nil {
+	if err = fidl.UnmarshalHeaderThenMessage(respb[:nb], resphi[:nh], &header, &msg); err != nil {
 		t.Fatal(err)
 	}
 
