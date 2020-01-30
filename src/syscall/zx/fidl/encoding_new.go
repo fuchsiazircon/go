@@ -120,21 +120,12 @@ func MarshalWithContext(ctx MarshalerContext, message Message, data []byte, hand
 
 // Unmarshal unmarshals (or decodes) into message using the data and handles
 // slices.
-func Unmarshal(data []byte, handles []zx.Handle, message Message) (int, int, error) {
-	return UnmarshalWithContext(newCtx(), data, handles, message)
+func Unmarshal(data []byte, handleInfos []zx.HandleInfo, message Message) (int, int, error) {
+	return UnmarshalWithContext2(newCtx(), data, handleInfos, message)
 }
 
 // UnmarshalWithContext2 behaves identically to UnmarshalWithContext but takes a HandleInfo.
 func UnmarshalWithContext2(ctx MarshalerContext, data []byte, handleInfos []zx.HandleInfo, message Message) (int, int, error) {
-	handles := messageHandlesPool.Get().([]zx.Handle)
-	defer messageHandlesPool.Put(handles)
-	for i, handleInfo := range handleInfos {
-		handles[i] = handleInfo.Handle
-	}
-	return UnmarshalWithContext(ctx, data, handles, message)
-}
-
-func UnmarshalWithContext(ctx MarshalerContext, data []byte, handles []zx.Handle, message Message) (int, int, error) {
 	// By construction, we know that message is a pointer to a struct since
 	// we only generate pointer receiver methods for top-level messages.
 	// Should one implement the interface differently, and call into this
@@ -148,14 +139,29 @@ func UnmarshalWithContext(ctx MarshalerContext, data []byte, handles []zx.Handle
 	// Get the payload's value and unmarshal it.
 	nextObject := align(m.getUnmarshalSize(ctx), 8)
 	in := &decoder{
-		buffer:     data,
-		handles:    handles,
-		nextObject: nextObject,
+		buffer:      data,
+		handleInfos: handleInfos,
+		nextObject:  nextObject,
 	}
 	if err := m.unmarshal(ctx, in, v); err != nil {
 		return 0, 0, err
 	}
-	return in.nextObject, len(handles) - len(in.handles), nil
+	return in.nextObject, len(handleInfos) - len(in.handleInfos), nil
+}
+
+func UnmarshalWithContext(ctx MarshalerContext, data []byte, handles []zx.Handle, message Message) (int, int, error) {
+	resphi := messageHandleInfosPool.Get().([]zx.HandleInfo)
+	defer messageHandleInfosPool.Put(resphi)
+
+	for i, handle := range handles {
+		resphi[i] = zx.HandleInfo{
+			Handle: handle,
+			Type:   zx.ObjectTypeNone,
+			Rights: zx.RightSameRights,
+		}
+	}
+
+	return UnmarshalWithContext2(ctx, data, resphi[:len(handles)], message)
 }
 
 const tagKey = "fidl"
@@ -858,7 +864,7 @@ func unmarshalEnvelopeHeader(in *decoder) (envelopeHeader, error) {
 		return h, newValueError(ErrEnvelopeTooLong, h)
 	}
 
-	if h.handleCount > uint32(len(in.handles)) {
+	if h.handleCount > uint32(len(in.handleInfos)) {
 		return h, newValueError(ErrTooManyHandles, h)
 	}
 
@@ -872,8 +878,8 @@ func unmarshalEnvelopeUnknown(in *decoder) ([]byte, error) {
 	}
 
 	for i := uint32(0); i < header.handleCount; i++ {
-		in.handles[0].Close() // best effort
-		in.handles = in.handles[1:]
+		in.handleInfos[0].Handle.Close() // best effort
+		in.handleInfos = in.handleInfos[1:]
 	}
 
 	// Don't need to check for overflow when calculating the end of the envelope, since
@@ -1608,6 +1614,20 @@ func (m mHandle) marshal(ctx MarshalerContext, v reflect.Value, out *encoder) er
 	return nil
 }
 
+func (m mHandle) requiredRightsArePresent(actual zx.Rights) bool {
+	if m.rights == zx.RightSameRights {
+		return true
+	}
+	return (actual & m.rights) == m.rights
+}
+
+func (m mHandle) filterOutUnspecifiedRights(actual zx.Rights) zx.Rights {
+	if m.rights == zx.RightSameRights {
+		return actual
+	}
+	return actual | m.rights
+}
+
 func (m mHandle) unmarshal(ctx MarshalerContext, in *decoder, v reflect.Value) error {
 	h, err := in.readUint(4)
 	if err != nil {
@@ -1621,11 +1641,24 @@ func (m mHandle) unmarshal(ctx MarshalerContext, in *decoder, v reflect.Value) e
 		v.SetUint(uint64(zx.HandleInvalid))
 		return nil
 	case handlePresent:
-		if len(in.handles) == 0 {
+		if len(in.handleInfos) == 0 {
 			return ErrNotEnoughHandles
 		}
-		v.SetUint(uint64(in.handles[0]))
-		in.handles = in.handles[1:]
+		handleInfo := in.handleInfos[0]
+		in.handleInfos = in.handleInfos[1:]
+
+		if !m.requiredRightsArePresent(handleInfo.Rights) {
+			return newExpectError(ErrMissingRequiredHandleRights, m.rights, handleInfo.Rights)
+		}
+		// TODO(fxb/44686): Check handle subtype is correct.
+
+		handle := handleInfo.Handle
+		reducedRights := m.filterOutUnspecifiedRights(handleInfo.Rights)
+		if handleInfo.Rights != reducedRights {
+			handle, err = handle.Replace(reducedRights)
+		}
+
+		v.SetUint(uint64(handle))
 		return nil
 	default:
 		return newValueError(ErrBadHandleEncoding, h)

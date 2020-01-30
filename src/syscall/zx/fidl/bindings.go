@@ -140,14 +140,14 @@ func (b *Binding) Init(errHandler func(error)) error {
 // Returns true if the channel should be waited, or false if there is more data to be read.
 func (b *Binding) dispatch() (shouldWait bool, err error) {
 	respb := messageBytesPool.Get().([]byte)
-	resph := messageHandlesPool.Get().([]zx.Handle)
+	resphi := messageHandleInfosPool.Get().([]zx.HandleInfo)
 	resphd := messageHandleDispositionsPool.Get().([]zx.HandleDisposition)
 
 	defer messageBytesPool.Put(respb)
-	defer messageHandlesPool.Put(resph)
+	defer messageHandleInfosPool.Put(resphi)
 	defer messageHandleDispositionsPool.Put(resphd)
 
-	nb, nh, err := b.Channel.Read(respb, resph, 0)
+	nb, nh, err := b.Channel.ReadEtc(respb, resphi, 0)
 	if err != nil {
 		if err, ok := err.(*zx.Error); ok && err.Status == zx.ErrShouldWait {
 			return true, nil
@@ -155,13 +155,13 @@ func (b *Binding) dispatch() (shouldWait bool, err error) {
 		return false, err
 	}
 	msg := respb[:nb]
-	handles := resph[:nh]
+	handleInfos := resphi[:nh]
 	// close handles we own on erroneous exit
 	hasFailed := true
 	defer func() {
 		if hasFailed {
-			for _, h := range handles {
-				h.Close()
+			for _, hi := range handleInfos {
+				hi.Handle.Close()
 			}
 		}
 	}()
@@ -178,7 +178,7 @@ func (b *Binding) dispatch() (shouldWait bool, err error) {
 
 	marshalerCtx := reqHeader.NewCtx()
 	ctx := Background(marshalerCtx, b.key)
-	p, shouldRespond, err := b.Stub.DispatchImpl(ctx, reqHeader.Ordinal, msg[hnb:], handles)
+	p, shouldRespond, err := b.Stub.Dispatch(DispatchArgs{Ctx: ctx, Ordinal: reqHeader.Ordinal, Bytes: msg[hnb:], HandleInfos: handleInfos})
 	if err != nil {
 		return false, err
 	}

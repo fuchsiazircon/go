@@ -490,12 +490,16 @@ func check(t *testing.T, input Message, expectSize int) {
 	if nb != expectSize {
 		t.Fatalf("marshal: expected size %d but got %d: %v", expectSize, nb, respb[:nb])
 	}
-	var resph [zx.ChannelMaxMessageHandles]zx.Handle
+	var resphi [zx.ChannelMaxMessageHandles]zx.HandleInfo
 	for i := 0; i < nh; i++ {
-		resph[i] = resphd[i].Handle
+		resphi[i] = zx.HandleInfo{
+			Handle: resphd[i].Handle,
+			Type:   zx.ObjectTypeNone,
+			Rights: zx.RightSameRights,
+		}
 	}
 	output := makeDefault(reflect.TypeOf(input))
-	nbActual, nhActual, err := UnmarshalWithContext(testCtx, respb[:nb], resph[:nh], output)
+	nbActual, nhActual, err := UnmarshalWithContext2(testCtx, respb[:nb], resphi[:nh], output)
 	if err != nil {
 		t.Fatalf("unmarshal: failed: %s", err)
 	}
@@ -734,6 +738,68 @@ func TestAllManualSuccessCases(t *testing.T) {
 	}.check(t)
 }
 
+type HandleRightsTestStruct struct {
+	_ struct{}  `fidl:"s" fidl_size_v1:"4" fidl_alignment_v1:"4"`
+	H zx.Handle `fidl:"0" fidl_offset_v1:"0" fidl_handle_rights:"3"`
+}
+
+func (s *HandleRightsTestStruct) Marshaler() Marshaler {
+	m, err := CreateMarshaler(HandleRightsTestStruct{})
+	if err != nil {
+		panic(err)
+	}
+	return m
+}
+
+func TestHandleRightsMarshalUnmarshal(t *testing.T) {
+	data := make([]byte, 1024)
+	handleDispositions := make([]zx.HandleDisposition, 1)
+	input := &HandleRightsTestStruct{H: zx.Handle(5)}
+	_, nh, err := Marshal(input, data, handleDispositions)
+	if err != nil {
+		t.Fatal(err)
+	}
+	if nh != 1 {
+		t.Fatalf("unexpected number of handles: want %d, got %d", 1, nh)
+	}
+	if handleDispositions[0].Handle != input.H {
+		t.Fatalf("expected handle to match: want %v, got %v", input.H, handleDispositions[0].Handle)
+	}
+	if handleDispositions[0].Rights != 3 {
+		t.Fatalf("incorrect rights: want %v, got %v", 3, handleDispositions[0].Rights)
+	}
+
+	// normal unmarshaling
+	handleInfos := []zx.HandleInfo{
+		{
+			Handle: handleDispositions[0].Handle,
+			Rights: handleDispositions[0].Rights,
+		},
+	}
+	output := &HandleRightsTestStruct{}
+	if _, _, err = Unmarshal(data, handleInfos, output); err != nil {
+		t.Fatal(err)
+	}
+	if output.H != input.H {
+		t.Fatalf("incorrect handle: want %v, got %v", input.H, output.H)
+	}
+
+	// missing required rights
+	handleInfos = []zx.HandleInfo{
+		{
+			Handle: handleDispositions[0].Handle,
+			Rights: 0x1,
+		},
+	}
+	output = &HandleRightsTestStruct{}
+	if _, _, err = Unmarshal(data, handleInfos, output); err == nil {
+		t.Fatalf("expected error due to missing required rights")
+	}
+
+	// Note: filtering of rights involves a system call so it can't be faked
+	// out here and needs to be tested in an integration test.
+}
+
 func TestTableCompatibilityWithXY(t *testing.T) {
 	ost := OlderSimpleTable{}
 	ost.SetX(42)
@@ -863,7 +929,7 @@ func TestMarshalUnmarshalUcharEnumVec(t *testing.T) {
 		t.Fatalf("Marshal vec failed: %v", err)
 	}
 	m = TestUcharEnumVec{}
-	_, _, err = UnmarshalWithContext(testCtx, mbytes[:nb], nil, &m)
+	_, _, err = UnmarshalWithContext2(testCtx, mbytes[:nb], nil, &m)
 	if err != nil {
 		t.Fatalf("Unmarshal vec failed: %v", err)
 	}
@@ -910,14 +976,18 @@ func benchmarkUnmarshal(b *testing.B, ex example) {
 		if err != nil {
 			b.Fail()
 		}
-		var resph [zx.ChannelMaxMessageHandles]zx.Handle
+		var resphi [zx.ChannelMaxMessageHandles]zx.HandleInfo
 		for i := 0; i < nh; i++ {
-			resph[i] = resphd[i].Handle
+			resphi[i] = zx.HandleInfo{
+				Handle: resphd[i].Handle,
+				Type:   zx.ObjectTypeNone,
+				Rights: zx.RightSameRights,
+			}
 		}
 		output := makeDefault(reflect.TypeOf(ex.input))
 		b.StartTimer()
 		for n := 0; n < b.N; n++ {
-			if _, _, err := Unmarshal(respb[:nb], resph[:nh], output); err != nil {
+			if _, _, err := Unmarshal(respb[:nb], resphi[:nh], output); err != nil {
 				b.Fail()
 			}
 		}
