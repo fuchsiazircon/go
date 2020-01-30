@@ -8,8 +8,141 @@ package fdio
 
 import (
 	"syscall/zx"
+	"syscall/zx/fidl"
 	"syscall/zx/io"
 )
+
+var _ FDIO = (*FileWithCtx)(nil)
+
+// FileWithCtx is a wrapper around a NodeWithCtx which implements FDIO.
+type FileWithCtx struct {
+	NodeWithCtx
+	Event zx.Event
+}
+
+// FileInterface returns the underlying FileWithCtx FIDL interface.
+func (f *FileWithCtx) FileInterface() *io.FileWithCtxInterface {
+	return (*io.FileWithCtxInterface)(f.NodeWithCtx.NodeWithCtxInterface)
+}
+
+// Handles returns all the underlying handles for this file,
+// which is the control channel and an event.
+func (f *FileWithCtx) Handles() []zx.Handle {
+	return append(f.NodeWithCtx.Handles(), zx.Handle(f.Event))
+}
+
+// Close closes all the control channel and event associated with the file
+// object.
+func (f *FileWithCtx) Close() error {
+	return newMultiError(f.NodeWithCtx.Close(), "nodeCloseErr", f.Event.Close(), "eventCloseErr")
+}
+
+// read reads data from a FileWithCtx. If off == -1 then it does a read
+// from whatever the seek offset is.
+func (f *FileWithCtx) read(data []byte, off int64) (int, error) {
+	n := 0
+	for n < len(data) {
+		bytesToRead := int(io.MaxBuf)
+		if len(data)-n < int(io.MaxBuf) {
+			bytesToRead = len(data) - n
+		}
+		var status int32
+		var out []byte
+		var err error
+		if off == -1 {
+			status, out, err = f.FileInterface().Read(fidl.Background(), uint64(bytesToRead))
+		} else {
+			status, out, err = f.FileInterface().ReadAt(
+				fidl.Background(),
+				uint64(bytesToRead),
+				uint64(int64(n)+off),
+			)
+		}
+		if err := zxStatusToError(status, err, ""); err != nil {
+			return n, err
+		}
+		if len(out) == 0 {
+			return n, nil
+		}
+		n += copy(data[n:], out)
+		// Stop at short read.
+		if len(out) < bytesToRead {
+			return n, nil
+		}
+	}
+	return n, nil
+}
+
+// Read reads data from the internally held offset in the FileWithCtx.
+func (f *FileWithCtx) Read(data []byte) (int, error) {
+	return f.read(data, -1)
+}
+
+// ReadAt reads data at an offset in a FileWithCtx.
+func (f *FileWithCtx) ReadAt(data []byte, off int64) (int, error) {
+	return f.read(data, off)
+}
+
+// write writes data to a file. If off == -1 then the write occurs at
+// whatever the seek offset is.
+func (f *FileWithCtx) write(data []byte, off int64) (int, error) {
+	n := 0
+	for n < len(data) {
+		bytesToWrite := int(io.MaxBuf)
+		if len(data)-n < int(io.MaxBuf) {
+			bytesToWrite = len(data) - n
+		}
+		var status int32
+		var written uint64
+		var err error
+		if off == -1 {
+			status, written, err = f.FileInterface().Write(
+				fidl.Background(),
+				data[n:][:bytesToWrite],
+			)
+		} else {
+			status, written, err = f.FileInterface().WriteAt(
+				fidl.Background(),
+				data[n:][:bytesToWrite],
+				uint64(int64(n)+off),
+			)
+		}
+		if err := zxStatusToError(status, err, ""); err != nil {
+			return n, err
+		}
+		n += int(written)
+		// Error on a short write.
+		if int(written) < bytesToWrite {
+			return n, &zx.Error{Status: zx.ErrIO, Text: "io.file"}
+		}
+	}
+	return n, nil
+}
+
+// Write writes data at the internally held offset in the FileWithCtx.
+func (f *FileWithCtx) Write(data []byte) (int, error) {
+	return f.write(data, -1)
+}
+
+// WriteAt writes data at an offset in a FileWithCtx.
+func (f *FileWithCtx) WriteAt(data []byte, off int64) (int, error) {
+	return f.write(data, off)
+}
+
+// Seek moves the read/write head offset of the FileWithCtx.
+func (f *FileWithCtx) Seek(offset int64, whence int) (int64, error) {
+	status, off, err := f.FileInterface().Seek(fidl.Background(), offset, io.SeekOrigin(whence))
+	if err := zxStatusToError(status, err, "io.file.Seek"); err != nil {
+		return -1, err
+	}
+	return int64(off), nil
+}
+
+// Truncate truncates a FileWithCtx.
+func (f *FileWithCtx) Truncate(length uint64) error {
+	status, err := f.FileInterface().Truncate(fidl.Background(), length)
+	return zxStatusToError(status, err, "io.file.Truncate")
+}
 
 // File is a wrapper around a FileInterface which implements FDIO.
 type File struct {
