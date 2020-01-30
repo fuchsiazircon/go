@@ -47,6 +47,15 @@ func set_namespace(ns map[string]uint32) {
 	}
 }
 
+func (h Handle) Replace(rights Rights) (Handle, error) {
+	var out Handle
+	status := Sys_handle_replace(h, rights, &out)
+	if status != ErrOk {
+		return Handle(0), &Error{Status: status, Text: "zx.Handle.Replace"}
+	}
+	return out, nil
+}
+
 type Socket Handle
 
 func (s *Socket) Handle() *Handle {
@@ -230,6 +239,13 @@ func handlePtr(data []Handle) *Handle {
 	return nil
 }
 
+func handleInfoPtr(data []HandleInfo) *HandleInfo {
+	if len(data) > 0 {
+		return &data[0]
+	}
+	return nil
+}
+
 func handleDispositionPtr(data []HandleDisposition) *HandleDisposition {
 	if len(data) > 0 {
 		return &data[0]
@@ -242,6 +258,15 @@ func (c *Channel) Read(data []byte, handles []Handle, flags uint32) (numBytes, n
 	numHandles = uint32(len(handles))
 	if status := Sys_channel_read(Handle(*c), flags, bytesPtr(data), handlePtr(handles), numBytes, numHandles, &numBytes, &numHandles); status != ErrOk {
 		return 0, 0, &Error{Status: status, Text: "zx.Channel.Read"}
+	}
+	return numBytes, numHandles, nil
+}
+
+func (c *Channel) ReadEtc(data []byte, handleInfos []HandleInfo, flags uint32) (numBytes, numHandles uint32, _ error) {
+	numBytes = uint32(len(data))
+	numHandles = uint32(len(handleInfos))
+	if status := Sys_channel_read_etc(Handle(*c), flags, bytesPtr(data), handleInfoPtr(handleInfos), numBytes, numHandles, &numBytes, &numHandles); status != ErrOk {
+		return 0, 0, &Error{Status: status, Text: "zx.Channel.ReadEtc"}
 	}
 	return numBytes, numHandles, nil
 }
