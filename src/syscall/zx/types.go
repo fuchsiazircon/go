@@ -183,6 +183,13 @@ type HandleDisposition struct {
 	Result    Status
 }
 
+type HandleInfo struct {
+	Handle Handle
+	Type   ObjectType
+	Rights Rights
+	Unused uint32
+}
+
 // Status codes. See zircon/system/public/zircon/errors.h
 const (
 	ErrOk Status = -iota
