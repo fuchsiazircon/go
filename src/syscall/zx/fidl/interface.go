@@ -62,13 +62,13 @@ type DispatchArgs struct {
 // It contains logic which is able to dispatch into the correct implementation given
 // the incoming message ordinal and its data.
 type Stub interface {
-	// DispatchImplWithCtx dispatches into the appropriate method implementation for a FIDL
+	// Dispatch dispatches into the appropriate method implementation for a FIDL
 	// interface by using the ordinal.
 	//
 	// It also takes the data as bytes and transforms it into arguments usable by
 	// the method implementation. It then optionally returns a response if the
 	// method has a response, in which case, the boolean return value is true.
-	DispatchImpl(ctx Context, ordinal uint64, bytes []byte, handles []zx.Handle) (Message, bool, error)
+	Dispatch(args DispatchArgs) (Message, bool, error)
 }
 
 // ChannelProxy a Proxy that is backed by a channel.
@@ -110,9 +110,9 @@ func withRetry(fn func() error, handle zx.Handle, ready, closed zx.Signals) erro
 	}
 }
 
-func unmarshalForOrdinal(ordinal uint64, respb []byte, resph []zx.Handle, resp Message, gen_ordinal ...uint64) error {
+func unmarshalForOrdinal(ordinal uint64, respb []byte, resphi []zx.HandleInfo, resp Message, gen_ordinal ...uint64) error {
 	var header MessageHeader
-	if err := UnmarshalHeaderThenMessage(respb, resph, &header, resp); err != nil {
+	if err := UnmarshalHeaderThenMessage(respb, resphi, &header, resp); err != nil {
 		return err
 	}
 	if !header.IsSupportedVersion() {
@@ -158,10 +158,10 @@ func (p *ChannelProxy) Send(ordinal uint64, req Message) error {
 // Recv waits for an event and writes the response into the response.
 func (p *ChannelProxy) Recv(ordinal uint64, resp Message, gen_ordinal ...uint64) error {
 	respb := messageBytesPool.Get().([]byte)
-	resph := messageHandlesPool.Get().([]zx.Handle)
+	resphi := messageHandleInfosPool.Get().([]zx.HandleInfo)
 
 	defer messageBytesPool.Put(respb)
-	defer messageHandlesPool.Put(resph)
+	defer messageHandleInfosPool.Put(resphi)
 
 	// close channel on error
 	hasFailed := true
@@ -174,13 +174,13 @@ func (p *ChannelProxy) Recv(ordinal uint64, resp Message, gen_ordinal ...uint64)
 	var nb, nh uint32
 	if err := withRetry(func() error {
 		var err error
-		nb, nh, err = p.Channel.Read(respb[:], resph[:], 0)
+		nb, nh, err = p.Channel.ReadEtc(respb[:], resphi[:], 0)
 		return err
 	}, *p.Channel.Handle(), zx.SignalChannelReadable, zx.SignalChannelPeerClosed); err != nil {
 		return err
 	}
 
-	err := unmarshalForOrdinal(ordinal, respb[:nb], resph[:nh], resp, gen_ordinal...)
+	err := unmarshalForOrdinal(ordinal, respb[:nb], resphi[:nh], resp, gen_ordinal...)
 	if err != nil {
 		return err
 	}
@@ -195,10 +195,12 @@ func (p *ChannelProxy) Recv(ordinal uint64, resp Message, gen_ordinal ...uint64)
 func (p *ChannelProxy) Call(ordinal uint64, req Message, resp Message, gen_ordinal ...uint64) error {
 	respb := messageBytesPool.Get().([]byte)
 	resph := messageHandlesPool.Get().([]zx.Handle)
+	resphi := messageHandleInfosPool.Get().([]zx.HandleInfo)
 	resphd := messageHandleDispositionsPool.Get().([]zx.HandleDisposition)
 
 	defer messageBytesPool.Put(respb)
 	defer messageHandlesPool.Put(resph)
+	defer messageHandleInfosPool.Put(resphi)
 	defer messageHandleDispositionsPool.Put(resphd)
 
 	// close channel on error
@@ -221,12 +223,21 @@ func (p *ChannelProxy) Call(ordinal uint64, req Message, resp Message, gen_ordin
 	}
 
 	// Make the IPC call.
+	// TODO(fxb/45009) Replace this with channel.ReadEtc and channel.WriteEtc.
 	cnb, cnh, err := p.Channel.Call(0, zx.TimensecInfinite, respb[:nb], resph[:nh], respb[:], resph[:])
 	if err != nil {
 		return err
 	}
 
-	err = unmarshalForOrdinal(ordinal, respb[:cnb], resph[:cnh], resp, gen_ordinal...)
+	// TODO(fxb/45009) Remove this.
+	for i := uint32(0); i < cnh; i++ {
+		resphi[i] = zx.HandleInfo{
+			Handle: resph[i],
+			Type:   zx.ObjectTypeNone,
+			Rights: zx.RightSameRights,
+		}
+	}
+	err = unmarshalForOrdinal(ordinal, respb[:cnb], resphi[:cnh], resp, gen_ordinal...)
 	if err != nil {
 		return err
 	}

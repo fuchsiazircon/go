@@ -910,14 +910,18 @@ func benchmarkUnmarshal(b *testing.B, ex example) {
 		if err != nil {
 			b.Fail()
 		}
-		var resph [zx.ChannelMaxMessageHandles]zx.Handle
+		var resphi [zx.ChannelMaxMessageHandles]zx.HandleInfo
 		for i := 0; i < nh; i++ {
-			resph[i] = resphd[i].Handle
+			resphi[i] = zx.HandleInfo{
+				Handle: resphd[i].Handle,
+				Type: zx.ObjectTypeNone,
+				Rights: zx.RightSameRights,
+			}
 		}
 		output := makeDefault(reflect.TypeOf(ex.input))
 		b.StartTimer()
 		for n := 0; n < b.N; n++ {
-			if _, _, err := Unmarshal(respb[:nb], resph[:nh], output); err != nil {
+			if _, _, err := Unmarshal(respb[:nb], resphi[:nh], output); err != nil {
 				b.Fail()
 			}
 		}
