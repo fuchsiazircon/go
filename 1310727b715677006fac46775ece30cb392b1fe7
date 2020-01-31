@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "50b0519e_3e4954da",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 5100
+      },
+      "writtenOn": "2020-01-31T19:50:22Z",
+      "side": 1,
+      "message": "Ok, I will do that for pt2",
+      "parentUuid": "89b9d5b6_f20dcac2",
+      "revId": "1310727b715677006fac46775ece30cb392b1fe7",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "057b7343_9ef0d71a",
         "filename": "/COMMIT_MSG",
         "patchSetId": 1
@@ -33,6 +51,24 @@
       "revId": "1310727b715677006fac46775ece30cb392b1fe7",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "72a02197_3331e4f2",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 5100
+      },
+      "writtenOn": "2020-01-31T19:50:22Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "057b7343_9ef0d71a",
+      "revId": "1310727b715677006fac46775ece30cb392b1fe7",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
     },
     {
       "key": {
@@ -53,6 +89,24 @@
     },
     {
       "key": {
+        "uuid": "01943ccb_e57561cd",
+        "filename": "src/syscall/zx/types.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 178,
+      "author": {
+        "id": 5100
+      },
+      "writtenOn": "2020-01-31T19:50:22Z",
+      "side": 1,
+      "message": "These represent different objects in syscall definitions so I think it is best to mirror those definitions",
+      "parentUuid": "cf3a1b34_58178e79",
+      "revId": "1310727b715677006fac46775ece30cb392b1fe7",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "76d7f989_442ddda9",
         "filename": "src/syscall/zx/types.go",
         "patchSetId": 1
@@ -67,6 +121,24 @@
       "revId": "1310727b715677006fac46775ece30cb392b1fe7",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e01d634d_02336cc5",
+        "filename": "src/syscall/zx/types.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 190,
+      "author": {
+        "id": 5100
+      },
+      "writtenOn": "2020-01-31T19:50:22Z",
+      "side": 1,
+      "message": "This is the syscall definition zx_handle_info_t. The size must match the syscall object.",
+      "parentUuid": "76d7f989_442ddda9",
+      "revId": "1310727b715677006fac46775ece30cb392b1fe7",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
     }
   ]
 }
