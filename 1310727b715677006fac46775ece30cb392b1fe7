@@ -107,6 +107,24 @@
     },
     {
       "key": {
+        "uuid": "4fffd357_f80f206b",
+        "filename": "src/syscall/zx/types.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 178,
+      "author": {
+        "id": 23851
+      },
+      "writtenOn": "2020-01-31T19:57:15Z",
+      "side": 1,
+      "message": "can we add a comment about that, and include a link/reference to the definition this is mirroring?",
+      "parentUuid": "01943ccb_e57561cd",
+      "revId": "1310727b715677006fac46775ece30cb392b1fe7",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "76d7f989_442ddda9",
         "filename": "src/syscall/zx/types.go",
         "patchSetId": 1
@@ -139,6 +157,24 @@
       "revId": "1310727b715677006fac46775ece30cb392b1fe7",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "27709623_cc5d3513",
+        "filename": "src/syscall/zx/types.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 190,
+      "author": {
+        "id": 23851
+      },
+      "writtenOn": "2020-01-31T19:57:15Z",
+      "side": 1,
+      "message": "ditto to line 178, can we add a link/reference to the definition this has to match? (e.g. i had no idea this had to be the same)",
+      "parentUuid": "e01d634d_02336cc5",
+      "revId": "1310727b715677006fac46775ece30cb392b1fe7",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
     }
   ]
 }
