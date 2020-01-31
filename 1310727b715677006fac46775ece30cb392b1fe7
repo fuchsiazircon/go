@@ -2,6 +2,23 @@
   "comments": [
     {
       "key": {
+        "uuid": "89b9d5b6_f20dcac2",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 31168
+      },
+      "writtenOn": "2020-01-31T18:49:06Z",
+      "side": 1,
+      "message": "We may want to change instead to\n\nDispatch(args DispatchArgs)\n\nwith a definition for\n\ntype DispatchArgs struct { ... }\n\nThat will make changes more evolvable... and we\u0027ve definitely seen many signature changes in the past!",
+      "revId": "1310727b715677006fac46775ece30cb392b1fe7",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "057b7343_9ef0d71a",
         "filename": "/COMMIT_MSG",
         "patchSetId": 1
