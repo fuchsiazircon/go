@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "cf3a1b34_58178e79",
+        "filename": "src/syscall/zx/types.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 178,
+      "author": {
+        "id": 23851
+      },
+      "writtenOn": "2020-01-31T18:38:49Z",
+      "side": 1,
+      "message": "can this compose HandleInfo, instead of redefining its fields?",
+      "revId": "1310727b715677006fac46775ece30cb392b1fe7",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "76d7f989_442ddda9",
+        "filename": "src/syscall/zx/types.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 190,
+      "author": {
+        "id": 23851
+      },
+      "writtenOn": "2020-01-31T18:38:49Z",
+      "side": 1,
+      "message": "why unused?",
+      "revId": "1310727b715677006fac46775ece30cb392b1fe7",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    }
+  ]
+}
