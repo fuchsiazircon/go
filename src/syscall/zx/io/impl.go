@@ -207,7 +207,7 @@ func (msg *Service) Marshaler() _bindings.Marshaler {
 
 // The object may be cast to interface 'File'.
 type FileObject struct {
-	_ struct{} `fidl:"s" fidl_size_v1:"4" fidl_alignment_v1:"4"`
+	_ struct{} `fidl:"s" fidl_size_v1:"8" fidl_alignment_v1:"4"`
 	// An optional event which transmits information about an object's readability
 	// or writability. This event relays information about the underlying object, not
 	// the capability granted to client: this event may be signalled "readable" on a
@@ -215,6 +215,10 @@ type FileObject struct {
 	//
 	// The "`FILE_SIGNAL_`" values may be observed on this event.
 	Event _zx.Event `fidl:"0,1" fidl_offset_v1:"0" fidl_handle_rights:"2147483648"`
+	// A placeholder for future stream support.
+	//
+	// Currently, servers are required not to send a handle in this field.
+	Stream _zx.Handle `fidl:"4,1" fidl_offset_v1:"4" fidl_handle_rights:"2147483648"`
 }
 
 var _mFileObject = _bindings.CreateLazyMarshaler(FileObject{})
