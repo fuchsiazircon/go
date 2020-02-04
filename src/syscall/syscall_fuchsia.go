@@ -380,9 +380,9 @@ func init() {
 			}
 			switch info.Type {
 			case zx.ObjectTypeChannel:
-				return &fdio.File{
-					Node: fdio.Node{
-						NodeInterface: &fidlIo.NodeInterface{
+				return &fdio.FileWithCtx{
+					NodeWithCtx: fdio.NodeWithCtx{
+						NodeWithCtxInterface: &fidlIo.NodeWithCtxInterface{
 							Channel: zx.Channel(zx.StdioHandles[i]),
 						},
 					},
