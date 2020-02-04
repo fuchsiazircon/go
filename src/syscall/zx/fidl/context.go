@@ -46,38 +46,6 @@ func WithMarshalerContext(parent Context, marshalerCtx MarshalerContext) Context
 	return WithValue(parent, marshalerContextKey{}, marshalerCtx)
 }
 
-// XXX This method will be removed once the requirement to implement
-// GetBindingKey() on fidl.Context is removed.
-func (*emptyCtx) GetMarshalerContext() MarshalerContext {
-	return newCtx()
-}
-
-// XXX This method will be removed once the requirement to implement
-// GetBindingKey() on fidl.Context is removed.
-func (*emptyCtx) GetBindingKey() BindingKey {
-	return 0
-}
-
-// XXX This method will be removed once the requirement to implement
-// GetBindingKey() on fidl.Context is removed.
-func (c *valueCtx) GetBindingKey() BindingKey {
-	if key, ok := GetBindingKey(c); ok {
-		return key
-	} else {
-		return c.Context.GetBindingKey()
-	}
-}
-
-// XXX This method will be removed once the requirement to implement
-// GetMarshalerContext() on fidl.Context is removed.
-func (c *valueCtx) GetMarshalerContext() MarshalerContext {
-	if key, ok := GetMarshalerContext(c); ok {
-		return key
-	} else {
-		return c.Context.GetMarshalerContext()
-	}
-}
-
 // THE REST OF THIS FILE WAS DIRECTLY COPIED FROM THE STANDARD LIBRARY
 // "CONTEXT" PACKAGE, WITH COMMENTS REMOVED.
 
@@ -87,12 +55,6 @@ type Context interface {
 	Err() error
 
 	Value(key interface{}) interface{}
-
-	// Get the MarshalerContext stored in this context.
-	GetMarshalerContext() MarshalerContext
-
-	// Get the BindingKey stored in this context.
-	GetBindingKey() BindingKey
 }
 
 var Canceled = errors.New("context canceled")
