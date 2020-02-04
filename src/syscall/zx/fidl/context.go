@@ -25,12 +25,6 @@ type Context interface {
 	Err() error
 
 	Value(key interface{}) interface{}
-
-	// Get the MarshalerContext stored in this context.
-	GetMarshalerContext() MarshalerContext
-
-	// Get the BindingKey stored in this context.
-	GetBindingKey() BindingKey
 }
 
 var Canceled = errors.New("context canceled")
@@ -56,20 +50,6 @@ func (*emptyCtx) Value(key interface{}) interface{} {
         return nil
 }
 
-// This method should not be used as it is added only for the migration and
-// will be removed once the Context interface no longer requires this method to
-// be implemented.
-func (*emptyCtx) GetMarshalerContext() MarshalerContext {
-	return newCtx()
-}
-
-// This method should not be used as it is added only for the migration and
-// will be removed once the Context interface no longer requires this method to
-// be implemented.
-func (*emptyCtx) GetBindingKey() BindingKey {
-	return 0
-}
-
 var (
         background = new(emptyCtx)
         todo       = new(emptyCtx)
@@ -82,7 +62,6 @@ func Background() Context {
 func TODO() Context {
         return todo
 }
-
 
 type ServerCtx struct {
 	marshalerCtx MarshalerContext
