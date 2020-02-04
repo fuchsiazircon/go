@@ -81,8 +81,8 @@ func (ns *NS) OpenRoot() (FDIO, error) {
 		if vn.remote.IsValid() {
 			return nil, &zx.Error{Status: zx.ErrAlreadyExists, Text: "fdio.OpenRoot"}
 		}
-		obj := (*io.NodeInterface)(&fidl.ChannelProxy{Channel: zx.Channel(h)})
-		vn.remote = Directory{Node: Node{obj}}
+		obj := (*io.NodeWithCtxInterface)(&fidl.ChannelProxy{Channel: zx.Channel(h)})
+		vn.remote = DirectoryWithCtx{NodeWithCtx: NodeWithCtx{obj}}
 	}
 	return &dir{root}, nil
 }
@@ -92,7 +92,7 @@ type vnode struct {
 	child  *vnode
 	parent *vnode
 	next   *vnode
-	remote Directory
+	remote DirectoryWithCtx
 	name   string
 }
 
@@ -295,11 +295,11 @@ func (d *dir) Link(oldpath, newpath string) error {
 		return err
 	}
 	defer newparent.Close()
-	olddir, ok := oldparent.(*Directory)
+	olddir, ok := oldparent.(*DirectoryWithCtx)
 	if !ok {
 		return &zx.Error{Status: zx.ErrNotSupported, Text: "fdio.ns.dir"}
 	}
-	newdir, ok := newparent.(*Directory)
+	newdir, ok := newparent.(*DirectoryWithCtx)
 	if !ok {
 		return &zx.Error{Status: zx.ErrNotSupported, Text: "fdio.ns.dir"}
 	}
@@ -307,7 +307,7 @@ func (d *dir) Link(oldpath, newpath string) error {
 	if err != nil {
 		return err
 	}
-	status, err := olddir.DirectoryInterface().Link(oldname, token, newname)
+	status, err := olddir.DirectoryInterface().Link(fidl.Background(), oldname, token, newname)
 	if err != nil {
 		return err
 	} else if zx.Status(status) != zx.ErrOk {
@@ -328,11 +328,11 @@ func (d *dir) Rename(oldpath, newpath string) error {
 		return err
 	}
 	defer newf.Close()
-	olddir, ok := oldf.(*Directory)
+	olddir, ok := oldf.(*DirectoryWithCtx)
 	if !ok {
 		return &zx.Error{Status: zx.ErrNotSupported, Text: "fdio.ns.dir"}
 	}
-	newdir, ok := newf.(*Directory)
+	newdir, ok := newf.(*DirectoryWithCtx)
 	if !ok {
 		return &zx.Error{Status: zx.ErrNotSupported, Text: "fdio.ns.dir"}
 	}
@@ -340,7 +340,7 @@ func (d *dir) Rename(oldpath, newpath string) error {
 	if err != nil {
 		return err
 	}
-	status, err := olddir.DirectoryInterface().Rename(oldname, token, newname)
+	status, err := olddir.DirectoryInterface().Rename(fidl.Background(), oldname, token, newname)
 	if err != nil {
 		return err
 	} else if zx.Status(status) != zx.ErrOk {
@@ -356,11 +356,11 @@ func (d *dir) Unlink(pathname string) error {
 		return err
 	}
 	defer parent.Close()
-	parentdir, ok := parent.(*Directory)
+	parentdir, ok := parent.(*DirectoryWithCtx)
 	if !ok {
 		return &zx.Error{Status: zx.ErrNotSupported, Text: "fdio.ns.dir"}
 	}
-	if status, err := parentdir.DirectoryInterface().Unlink(name); err != nil {
+	if status, err := parentdir.DirectoryInterface().Unlink(fidl.Background(), name); err != nil {
 		return err
 	} else if zx.Status(status) != zx.ErrOk {
 		return &zx.Error{Status: zx.Status(status), Text: "fdio.ns.dir"}

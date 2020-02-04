@@ -25,12 +25,6 @@ type Context interface {
 	Err() error
 
 	Value(key interface{}) interface{}
-
-	// Get the MarshalerContext stored in this context.
-	GetMarshalerContext() MarshalerContext
-
-	// Get the BindingKey stored in this context.
-	GetBindingKey() BindingKey
 }
 
 type bindingKeyKey struct{}
@@ -69,20 +63,6 @@ func (*emptyCtx) Value(key interface{}) interface{} {
         return nil
 }
 
-// This method should not be used as it is added only for the migration and
-// will be removed once the Context interface no longer requires this method to
-// be implemented.
-func (*emptyCtx) GetMarshalerContext() MarshalerContext {
-	return newCtx()
-}
-
-// This method should not be used as it is added only for the migration and
-// will be removed once the Context interface no longer requires this method to
-// be implemented.
-func (*emptyCtx) GetBindingKey() BindingKey {
-	return 0
-}
-
 var (
         background = new(emptyCtx)
         todo       = new(emptyCtx)
@@ -95,7 +75,6 @@ func Background() Context {
 func TODO() Context {
         return todo
 }
-
 
 type CancelFunc func()
 
@@ -245,26 +224,6 @@ func (c *valueCtx) Value(key interface{}) interface{} {
 		return c.val
 	}
 	return c.Context.Value(key)
-}
-
-// This function will be removed once the requirement to implement
-// GetBindingKey() on fidl.Context is removed.
-func (c *valueCtx) GetBindingKey() BindingKey {
-	if key, ok := GetBindingKey(c); ok {
-		return key
-	} else {
-		return c.Context.GetBindingKey()
-	}
-}
-
-// This function will be removed once the requirement to implement
-// GetMarshalerContext() on fidl.Context is removed.
-func (c *valueCtx) GetMarshalerContext() MarshalerContext {
-	if key, ok := GetMarshalerContext(c); ok {
-		return key
-	} else {
-		return c.Context.GetMarshalerContext()
-	}
 }
 
 func WithBindingKey(parent Context, key BindingKey) Context {

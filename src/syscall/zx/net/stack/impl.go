@@ -345,304 +345,304 @@ func (msg *InterfaceStatusChange) Marshaler() _bindings.Marshaler {
 	return _mInterfaceStatusChange
 }
 
-type stackAddEthernetInterfaceRequest struct {
-	_               struct{}                                `fidl:"s" fidl_size_v1:"24" fidl_alignment_v1:"8"`
-	TopologicalPath string                                  `fidl:"0,255" fidl_offset_v1:"0"`
-	Device          fuchsiahardwareethernet.DeviceInterface `fidl:"16" fidl_offset_v1:"16"`
+type stackWithCtxAddEthernetInterfaceRequest struct {
+	_               struct{}                                       `fidl:"s" fidl_size_v1:"24" fidl_alignment_v1:"8"`
+	TopologicalPath string                                         `fidl:"0,255" fidl_offset_v1:"0"`
+	Device          fuchsiahardwareethernet.DeviceWithCtxInterface `fidl:"16" fidl_offset_v1:"16"`
 }
 
-var _mstackAddEthernetInterfaceRequest = _bindings.CreateLazyMarshaler(stackAddEthernetInterfaceRequest{})
+var _mstackWithCtxAddEthernetInterfaceRequest = _bindings.CreateLazyMarshaler(stackWithCtxAddEthernetInterfaceRequest{})
 
-func (msg *stackAddEthernetInterfaceRequest) Marshaler() _bindings.Marshaler {
-	return _mstackAddEthernetInterfaceRequest
+func (msg *stackWithCtxAddEthernetInterfaceRequest) Marshaler() _bindings.Marshaler {
+	return _mstackWithCtxAddEthernetInterfaceRequest
 }
 
-type stackAddEthernetInterfaceResponse struct {
+type stackWithCtxAddEthernetInterfaceResponse struct {
 	_      struct{}                        `fidl:"s" fidl_size_v1:"24" fidl_alignment_v1:"8"`
 	Result StackAddEthernetInterfaceResult `fidl:"0" fidl_offset_v1:"0"`
 }
 
-var _mstackAddEthernetInterfaceResponse = _bindings.CreateLazyMarshaler(stackAddEthernetInterfaceResponse{})
+var _mstackWithCtxAddEthernetInterfaceResponse = _bindings.CreateLazyMarshaler(stackWithCtxAddEthernetInterfaceResponse{})
 
-func (msg *stackAddEthernetInterfaceResponse) Marshaler() _bindings.Marshaler {
-	return _mstackAddEthernetInterfaceResponse
+func (msg *stackWithCtxAddEthernetInterfaceResponse) Marshaler() _bindings.Marshaler {
+	return _mstackWithCtxAddEthernetInterfaceResponse
 }
 
-type stackDelEthernetInterfaceRequest struct {
+type stackWithCtxDelEthernetInterfaceRequest struct {
 	_  struct{} `fidl:"s" fidl_size_v1:"8" fidl_alignment_v1:"8"`
 	Id uint64   `fidl:"0" fidl_offset_v1:"0"`
 }
 
-var _mstackDelEthernetInterfaceRequest = _bindings.CreateLazyMarshaler(stackDelEthernetInterfaceRequest{})
+var _mstackWithCtxDelEthernetInterfaceRequest = _bindings.CreateLazyMarshaler(stackWithCtxDelEthernetInterfaceRequest{})
 
-func (msg *stackDelEthernetInterfaceRequest) Marshaler() _bindings.Marshaler {
-	return _mstackDelEthernetInterfaceRequest
+func (msg *stackWithCtxDelEthernetInterfaceRequest) Marshaler() _bindings.Marshaler {
+	return _mstackWithCtxDelEthernetInterfaceRequest
 }
 
-type stackDelEthernetInterfaceResponse struct {
+type stackWithCtxDelEthernetInterfaceResponse struct {
 	_      struct{}                        `fidl:"s" fidl_size_v1:"24" fidl_alignment_v1:"8"`
 	Result StackDelEthernetInterfaceResult `fidl:"0" fidl_offset_v1:"0"`
 }
 
-var _mstackDelEthernetInterfaceResponse = _bindings.CreateLazyMarshaler(stackDelEthernetInterfaceResponse{})
+var _mstackWithCtxDelEthernetInterfaceResponse = _bindings.CreateLazyMarshaler(stackWithCtxDelEthernetInterfaceResponse{})
 
-func (msg *stackDelEthernetInterfaceResponse) Marshaler() _bindings.Marshaler {
-	return _mstackDelEthernetInterfaceResponse
+func (msg *stackWithCtxDelEthernetInterfaceResponse) Marshaler() _bindings.Marshaler {
+	return _mstackWithCtxDelEthernetInterfaceResponse
 }
 
-type stackListInterfacesResponse struct {
+type stackWithCtxListInterfacesResponse struct {
 	_   struct{}        `fidl:"s" fidl_size_v1:"16" fidl_alignment_v1:"8"`
 	Ifs []InterfaceInfo `fidl:"0,255" fidl_offset_v1:"0"`
 }
 
-var _mstackListInterfacesResponse = _bindings.CreateLazyMarshaler(stackListInterfacesResponse{})
+var _mstackWithCtxListInterfacesResponse = _bindings.CreateLazyMarshaler(stackWithCtxListInterfacesResponse{})
 
-func (msg *stackListInterfacesResponse) Marshaler() _bindings.Marshaler {
-	return _mstackListInterfacesResponse
+func (msg *stackWithCtxListInterfacesResponse) Marshaler() _bindings.Marshaler {
+	return _mstackWithCtxListInterfacesResponse
 }
 
-type stackGetInterfaceInfoRequest struct {
+type stackWithCtxGetInterfaceInfoRequest struct {
 	_  struct{} `fidl:"s" fidl_size_v1:"8" fidl_alignment_v1:"8"`
 	Id uint64   `fidl:"0" fidl_offset_v1:"0"`
 }
 
-var _mstackGetInterfaceInfoRequest = _bindings.CreateLazyMarshaler(stackGetInterfaceInfoRequest{})
+var _mstackWithCtxGetInterfaceInfoRequest = _bindings.CreateLazyMarshaler(stackWithCtxGetInterfaceInfoRequest{})
 
-func (msg *stackGetInterfaceInfoRequest) Marshaler() _bindings.Marshaler {
-	return _mstackGetInterfaceInfoRequest
+func (msg *stackWithCtxGetInterfaceInfoRequest) Marshaler() _bindings.Marshaler {
+	return _mstackWithCtxGetInterfaceInfoRequest
 }
 
-type stackGetInterfaceInfoResponse struct {
+type stackWithCtxGetInterfaceInfoResponse struct {
 	_      struct{}                    `fidl:"s" fidl_size_v1:"24" fidl_alignment_v1:"8"`
 	Result StackGetInterfaceInfoResult `fidl:"0" fidl_offset_v1:"0"`
 }
 
-var _mstackGetInterfaceInfoResponse = _bindings.CreateLazyMarshaler(stackGetInterfaceInfoResponse{})
+var _mstackWithCtxGetInterfaceInfoResponse = _bindings.CreateLazyMarshaler(stackWithCtxGetInterfaceInfoResponse{})
 
-func (msg *stackGetInterfaceInfoResponse) Marshaler() _bindings.Marshaler {
-	return _mstackGetInterfaceInfoResponse
+func (msg *stackWithCtxGetInterfaceInfoResponse) Marshaler() _bindings.Marshaler {
+	return _mstackWithCtxGetInterfaceInfoResponse
 }
 
-type stackEnableInterfaceRequest struct {
+type stackWithCtxEnableInterfaceRequest struct {
 	_  struct{} `fidl:"s" fidl_size_v1:"8" fidl_alignment_v1:"8"`
 	Id uint64   `fidl:"0" fidl_offset_v1:"0"`
 }
 
-var _mstackEnableInterfaceRequest = _bindings.CreateLazyMarshaler(stackEnableInterfaceRequest{})
+var _mstackWithCtxEnableInterfaceRequest = _bindings.CreateLazyMarshaler(stackWithCtxEnableInterfaceRequest{})
 
-func (msg *stackEnableInterfaceRequest) Marshaler() _bindings.Marshaler {
-	return _mstackEnableInterfaceRequest
+func (msg *stackWithCtxEnableInterfaceRequest) Marshaler() _bindings.Marshaler {
+	return _mstackWithCtxEnableInterfaceRequest
 }
 
-type stackEnableInterfaceResponse struct {
+type stackWithCtxEnableInterfaceResponse struct {
 	_      struct{}                   `fidl:"s" fidl_size_v1:"24" fidl_alignment_v1:"8"`
 	Result StackEnableInterfaceResult `fidl:"0" fidl_offset_v1:"0"`
 }
 
-var _mstackEnableInterfaceResponse = _bindings.CreateLazyMarshaler(stackEnableInterfaceResponse{})
+var _mstackWithCtxEnableInterfaceResponse = _bindings.CreateLazyMarshaler(stackWithCtxEnableInterfaceResponse{})
 
-func (msg *stackEnableInterfaceResponse) Marshaler() _bindings.Marshaler {
-	return _mstackEnableInterfaceResponse
+func (msg *stackWithCtxEnableInterfaceResponse) Marshaler() _bindings.Marshaler {
+	return _mstackWithCtxEnableInterfaceResponse
 }
 
-type stackDisableInterfaceRequest struct {
+type stackWithCtxDisableInterfaceRequest struct {
 	_  struct{} `fidl:"s" fidl_size_v1:"8" fidl_alignment_v1:"8"`
 	Id uint64   `fidl:"0" fidl_offset_v1:"0"`
 }
 
-var _mstackDisableInterfaceRequest = _bindings.CreateLazyMarshaler(stackDisableInterfaceRequest{})
+var _mstackWithCtxDisableInterfaceRequest = _bindings.CreateLazyMarshaler(stackWithCtxDisableInterfaceRequest{})
 
-func (msg *stackDisableInterfaceRequest) Marshaler() _bindings.Marshaler {
-	return _mstackDisableInterfaceRequest
+func (msg *stackWithCtxDisableInterfaceRequest) Marshaler() _bindings.Marshaler {
+	return _mstackWithCtxDisableInterfaceRequest
 }
 
-type stackDisableInterfaceResponse struct {
+type stackWithCtxDisableInterfaceResponse struct {
 	_      struct{}                    `fidl:"s" fidl_size_v1:"24" fidl_alignment_v1:"8"`
 	Result StackDisableInterfaceResult `fidl:"0" fidl_offset_v1:"0"`
 }
 
-var _mstackDisableInterfaceResponse = _bindings.CreateLazyMarshaler(stackDisableInterfaceResponse{})
+var _mstackWithCtxDisableInterfaceResponse = _bindings.CreateLazyMarshaler(stackWithCtxDisableInterfaceResponse{})
 
-func (msg *stackDisableInterfaceResponse) Marshaler() _bindings.Marshaler {
-	return _mstackDisableInterfaceResponse
+func (msg *stackWithCtxDisableInterfaceResponse) Marshaler() _bindings.Marshaler {
+	return _mstackWithCtxDisableInterfaceResponse
 }
 
-type stackAddInterfaceAddressRequest struct {
+type stackWithCtxAddInterfaceAddressRequest struct {
 	_    struct{}         `fidl:"s" fidl_size_v1:"40" fidl_alignment_v1:"8"`
 	Id   uint64           `fidl:"0" fidl_offset_v1:"0"`
 	Addr InterfaceAddress `fidl:"8" fidl_offset_v1:"8"`
 }
 
-var _mstackAddInterfaceAddressRequest = _bindings.CreateLazyMarshaler(stackAddInterfaceAddressRequest{})
+var _mstackWithCtxAddInterfaceAddressRequest = _bindings.CreateLazyMarshaler(stackWithCtxAddInterfaceAddressRequest{})
 
-func (msg *stackAddInterfaceAddressRequest) Marshaler() _bindings.Marshaler {
-	return _mstackAddInterfaceAddressRequest
+func (msg *stackWithCtxAddInterfaceAddressRequest) Marshaler() _bindings.Marshaler {
+	return _mstackWithCtxAddInterfaceAddressRequest
 }
 
-type stackAddInterfaceAddressResponse struct {
+type stackWithCtxAddInterfaceAddressResponse struct {
 	_      struct{}                       `fidl:"s" fidl_size_v1:"24" fidl_alignment_v1:"8"`
 	Result StackAddInterfaceAddressResult `fidl:"0" fidl_offset_v1:"0"`
 }
 
-var _mstackAddInterfaceAddressResponse = _bindings.CreateLazyMarshaler(stackAddInterfaceAddressResponse{})
+var _mstackWithCtxAddInterfaceAddressResponse = _bindings.CreateLazyMarshaler(stackWithCtxAddInterfaceAddressResponse{})
 
-func (msg *stackAddInterfaceAddressResponse) Marshaler() _bindings.Marshaler {
-	return _mstackAddInterfaceAddressResponse
+func (msg *stackWithCtxAddInterfaceAddressResponse) Marshaler() _bindings.Marshaler {
+	return _mstackWithCtxAddInterfaceAddressResponse
 }
 
-type stackDelInterfaceAddressRequest struct {
+type stackWithCtxDelInterfaceAddressRequest struct {
 	_    struct{}         `fidl:"s" fidl_size_v1:"40" fidl_alignment_v1:"8"`
 	Id   uint64           `fidl:"0" fidl_offset_v1:"0"`
 	Addr InterfaceAddress `fidl:"8" fidl_offset_v1:"8"`
 }
 
-var _mstackDelInterfaceAddressRequest = _bindings.CreateLazyMarshaler(stackDelInterfaceAddressRequest{})
+var _mstackWithCtxDelInterfaceAddressRequest = _bindings.CreateLazyMarshaler(stackWithCtxDelInterfaceAddressRequest{})
 
-func (msg *stackDelInterfaceAddressRequest) Marshaler() _bindings.Marshaler {
-	return _mstackDelInterfaceAddressRequest
+func (msg *stackWithCtxDelInterfaceAddressRequest) Marshaler() _bindings.Marshaler {
+	return _mstackWithCtxDelInterfaceAddressRequest
 }
 
-type stackDelInterfaceAddressResponse struct {
+type stackWithCtxDelInterfaceAddressResponse struct {
 	_      struct{}                       `fidl:"s" fidl_size_v1:"24" fidl_alignment_v1:"8"`
 	Result StackDelInterfaceAddressResult `fidl:"0" fidl_offset_v1:"0"`
 }
 
-var _mstackDelInterfaceAddressResponse = _bindings.CreateLazyMarshaler(stackDelInterfaceAddressResponse{})
+var _mstackWithCtxDelInterfaceAddressResponse = _bindings.CreateLazyMarshaler(stackWithCtxDelInterfaceAddressResponse{})
 
-func (msg *stackDelInterfaceAddressResponse) Marshaler() _bindings.Marshaler {
-	return _mstackDelInterfaceAddressResponse
+func (msg *stackWithCtxDelInterfaceAddressResponse) Marshaler() _bindings.Marshaler {
+	return _mstackWithCtxDelInterfaceAddressResponse
 }
 
-type stackGetForwardingTableResponse struct {
+type stackWithCtxGetForwardingTableResponse struct {
 	_     struct{}          `fidl:"s" fidl_size_v1:"16" fidl_alignment_v1:"8"`
 	Table []ForwardingEntry `fidl:"0," fidl_offset_v1:"0"`
 }
 
-var _mstackGetForwardingTableResponse = _bindings.CreateLazyMarshaler(stackGetForwardingTableResponse{})
+var _mstackWithCtxGetForwardingTableResponse = _bindings.CreateLazyMarshaler(stackWithCtxGetForwardingTableResponse{})
 
-func (msg *stackGetForwardingTableResponse) Marshaler() _bindings.Marshaler {
-	return _mstackGetForwardingTableResponse
+func (msg *stackWithCtxGetForwardingTableResponse) Marshaler() _bindings.Marshaler {
+	return _mstackWithCtxGetForwardingTableResponse
 }
 
-type stackAddForwardingEntryRequest struct {
+type stackWithCtxAddForwardingEntryRequest struct {
 	_     struct{}        `fidl:"s" fidl_size_v1:"56" fidl_alignment_v1:"8"`
 	Entry ForwardingEntry `fidl:"0" fidl_offset_v1:"0"`
 }
 
-var _mstackAddForwardingEntryRequest = _bindings.CreateLazyMarshaler(stackAddForwardingEntryRequest{})
+var _mstackWithCtxAddForwardingEntryRequest = _bindings.CreateLazyMarshaler(stackWithCtxAddForwardingEntryRequest{})
 
-func (msg *stackAddForwardingEntryRequest) Marshaler() _bindings.Marshaler {
-	return _mstackAddForwardingEntryRequest
+func (msg *stackWithCtxAddForwardingEntryRequest) Marshaler() _bindings.Marshaler {
+	return _mstackWithCtxAddForwardingEntryRequest
 }
 
-type stackAddForwardingEntryResponse struct {
+type stackWithCtxAddForwardingEntryResponse struct {
 	_      struct{}                      `fidl:"s" fidl_size_v1:"24" fidl_alignment_v1:"8"`
 	Result StackAddForwardingEntryResult `fidl:"0" fidl_offset_v1:"0"`
 }
 
-var _mstackAddForwardingEntryResponse = _bindings.CreateLazyMarshaler(stackAddForwardingEntryResponse{})
+var _mstackWithCtxAddForwardingEntryResponse = _bindings.CreateLazyMarshaler(stackWithCtxAddForwardingEntryResponse{})
 
-func (msg *stackAddForwardingEntryResponse) Marshaler() _bindings.Marshaler {
-	return _mstackAddForwardingEntryResponse
+func (msg *stackWithCtxAddForwardingEntryResponse) Marshaler() _bindings.Marshaler {
+	return _mstackWithCtxAddForwardingEntryResponse
 }
 
-type stackDelForwardingEntryRequest struct {
+type stackWithCtxDelForwardingEntryRequest struct {
 	_      struct{}          `fidl:"s" fidl_size_v1:"32" fidl_alignment_v1:"8"`
 	Subnet fuchsianet.Subnet `fidl:"0" fidl_offset_v1:"0"`
 }
 
-var _mstackDelForwardingEntryRequest = _bindings.CreateLazyMarshaler(stackDelForwardingEntryRequest{})
+var _mstackWithCtxDelForwardingEntryRequest = _bindings.CreateLazyMarshaler(stackWithCtxDelForwardingEntryRequest{})
 
-func (msg *stackDelForwardingEntryRequest) Marshaler() _bindings.Marshaler {
-	return _mstackDelForwardingEntryRequest
+func (msg *stackWithCtxDelForwardingEntryRequest) Marshaler() _bindings.Marshaler {
+	return _mstackWithCtxDelForwardingEntryRequest
 }
 
-type stackDelForwardingEntryResponse struct {
+type stackWithCtxDelForwardingEntryResponse struct {
 	_      struct{}                      `fidl:"s" fidl_size_v1:"24" fidl_alignment_v1:"8"`
 	Result StackDelForwardingEntryResult `fidl:"0" fidl_offset_v1:"0"`
 }
 
-var _mstackDelForwardingEntryResponse = _bindings.CreateLazyMarshaler(stackDelForwardingEntryResponse{})
+var _mstackWithCtxDelForwardingEntryResponse = _bindings.CreateLazyMarshaler(stackWithCtxDelForwardingEntryResponse{})
 
-func (msg *stackDelForwardingEntryResponse) Marshaler() _bindings.Marshaler {
-	return _mstackDelForwardingEntryResponse
+func (msg *stackWithCtxDelForwardingEntryResponse) Marshaler() _bindings.Marshaler {
+	return _mstackWithCtxDelForwardingEntryResponse
 }
 
-type stackEnablePacketFilterRequest struct {
+type stackWithCtxEnablePacketFilterRequest struct {
 	_  struct{} `fidl:"s" fidl_size_v1:"8" fidl_alignment_v1:"8"`
 	Id uint64   `fidl:"0" fidl_offset_v1:"0"`
 }
 
-var _mstackEnablePacketFilterRequest = _bindings.CreateLazyMarshaler(stackEnablePacketFilterRequest{})
+var _mstackWithCtxEnablePacketFilterRequest = _bindings.CreateLazyMarshaler(stackWithCtxEnablePacketFilterRequest{})
 
-func (msg *stackEnablePacketFilterRequest) Marshaler() _bindings.Marshaler {
-	return _mstackEnablePacketFilterRequest
+func (msg *stackWithCtxEnablePacketFilterRequest) Marshaler() _bindings.Marshaler {
+	return _mstackWithCtxEnablePacketFilterRequest
 }
 
-type stackEnablePacketFilterResponse struct {
+type stackWithCtxEnablePacketFilterResponse struct {
 	_      struct{}                      `fidl:"s" fidl_size_v1:"24" fidl_alignment_v1:"8"`
 	Result StackEnablePacketFilterResult `fidl:"0" fidl_offset_v1:"0"`
 }
 
-var _mstackEnablePacketFilterResponse = _bindings.CreateLazyMarshaler(stackEnablePacketFilterResponse{})
+var _mstackWithCtxEnablePacketFilterResponse = _bindings.CreateLazyMarshaler(stackWithCtxEnablePacketFilterResponse{})
 
-func (msg *stackEnablePacketFilterResponse) Marshaler() _bindings.Marshaler {
-	return _mstackEnablePacketFilterResponse
+func (msg *stackWithCtxEnablePacketFilterResponse) Marshaler() _bindings.Marshaler {
+	return _mstackWithCtxEnablePacketFilterResponse
 }
 
-type stackDisablePacketFilterRequest struct {
+type stackWithCtxDisablePacketFilterRequest struct {
 	_  struct{} `fidl:"s" fidl_size_v1:"8" fidl_alignment_v1:"8"`
 	Id uint64   `fidl:"0" fidl_offset_v1:"0"`
 }
 
-var _mstackDisablePacketFilterRequest = _bindings.CreateLazyMarshaler(stackDisablePacketFilterRequest{})
+var _mstackWithCtxDisablePacketFilterRequest = _bindings.CreateLazyMarshaler(stackWithCtxDisablePacketFilterRequest{})
 
-func (msg *stackDisablePacketFilterRequest) Marshaler() _bindings.Marshaler {
-	return _mstackDisablePacketFilterRequest
+func (msg *stackWithCtxDisablePacketFilterRequest) Marshaler() _bindings.Marshaler {
+	return _mstackWithCtxDisablePacketFilterRequest
 }
 
-type stackDisablePacketFilterResponse struct {
+type stackWithCtxDisablePacketFilterResponse struct {
 	_      struct{}                       `fidl:"s" fidl_size_v1:"24" fidl_alignment_v1:"8"`
 	Result StackDisablePacketFilterResult `fidl:"0" fidl_offset_v1:"0"`
 }
 
-var _mstackDisablePacketFilterResponse = _bindings.CreateLazyMarshaler(stackDisablePacketFilterResponse{})
+var _mstackWithCtxDisablePacketFilterResponse = _bindings.CreateLazyMarshaler(stackWithCtxDisablePacketFilterResponse{})
 
-func (msg *stackDisablePacketFilterResponse) Marshaler() _bindings.Marshaler {
-	return _mstackDisablePacketFilterResponse
+func (msg *stackWithCtxDisablePacketFilterResponse) Marshaler() _bindings.Marshaler {
+	return _mstackWithCtxDisablePacketFilterResponse
 }
 
-type stackOnInterfaceStatusChangeResponse struct {
+type stackWithCtxOnInterfaceStatusChangeResponse struct {
 	_    struct{}              `fidl:"s" fidl_size_v1:"32" fidl_alignment_v1:"8"`
 	Info InterfaceStatusChange `fidl:"0" fidl_offset_v1:"0"`
 }
 
-var _mstackOnInterfaceStatusChangeResponse = _bindings.CreateLazyMarshaler(stackOnInterfaceStatusChangeResponse{})
+var _mstackWithCtxOnInterfaceStatusChangeResponse = _bindings.CreateLazyMarshaler(stackWithCtxOnInterfaceStatusChangeResponse{})
 
-func (msg *stackOnInterfaceStatusChangeResponse) Marshaler() _bindings.Marshaler {
-	return _mstackOnInterfaceStatusChangeResponse
+func (msg *stackWithCtxOnInterfaceStatusChangeResponse) Marshaler() _bindings.Marshaler {
+	return _mstackWithCtxOnInterfaceStatusChangeResponse
 }
 
-type logSetLogLevelRequest struct {
+type logWithCtxSetLogLevelRequest struct {
 	_     struct{}       `fidl:"s" fidl_size_v1:"8" fidl_alignment_v1:"8"`
 	Level LogLevelFilter `fidl:"0" fidl_offset_v1:"0"`
 }
 
-var _mlogSetLogLevelRequest = _bindings.CreateLazyMarshaler(logSetLogLevelRequest{})
+var _mlogWithCtxSetLogLevelRequest = _bindings.CreateLazyMarshaler(logWithCtxSetLogLevelRequest{})
 
-func (msg *logSetLogLevelRequest) Marshaler() _bindings.Marshaler {
-	return _mlogSetLogLevelRequest
+func (msg *logWithCtxSetLogLevelRequest) Marshaler() _bindings.Marshaler {
+	return _mlogWithCtxSetLogLevelRequest
 }
 
-type logSetLogLevelResponse struct {
+type logWithCtxSetLogLevelResponse struct {
 	_      struct{}             `fidl:"s" fidl_size_v1:"24" fidl_alignment_v1:"8"`
 	Result LogSetLogLevelResult `fidl:"0" fidl_offset_v1:"0"`
 }
 
-var _mlogSetLogLevelResponse = _bindings.CreateLazyMarshaler(logSetLogLevelResponse{})
+var _mlogWithCtxSetLogLevelResponse = _bindings.CreateLazyMarshaler(logWithCtxSetLogLevelResponse{})
 
-func (msg *logSetLogLevelResponse) Marshaler() _bindings.Marshaler {
-	return _mlogSetLogLevelResponse
+func (msg *logWithCtxSetLogLevelResponse) Marshaler() _bindings.Marshaler {
+	return _mlogWithCtxSetLogLevelResponse
 }
 
 type I_stackAddEthernetInterfaceResultTag uint64
@@ -1299,107 +1299,107 @@ const (
 	StackOnInterfaceStatusChangeGenOrdinal uint64 = 0x6b4da146f5d921fe
 )
 
-type StackInterface _bindings.ChannelProxy
+type StackWithCtxInterface _bindings.ChannelProxy
 
 // Add an Ethernet interface to the network stack. On success, returns the identifier assigned
 // by the stack for use in subsequent calls.
-func (p *StackInterface) AddEthernetInterface(topologicalPath string, device fuchsiahardwareethernet.DeviceInterface) (StackAddEthernetInterfaceResult, error) {
-	req_ := &stackAddEthernetInterfaceRequest{
+func (p *StackWithCtxInterface) AddEthernetInterface(ctx_ _bindings.Context, topologicalPath string, device fuchsiahardwareethernet.DeviceWithCtxInterface) (StackAddEthernetInterfaceResult, error) {
+	req_ := &stackWithCtxAddEthernetInterfaceRequest{
 		TopologicalPath: topologicalPath,
 		Device:          device,
 	}
-	resp_ := &stackAddEthernetInterfaceResponse{}
+	resp_ := &stackWithCtxAddEthernetInterfaceResponse{}
 	err_ := ((*_bindings.ChannelProxy)(p)).Call(StackAddEthernetInterfaceGenOrdinal, req_, resp_, StackAddEthernetInterfaceOrdinal, StackAddEthernetInterfaceGenOrdinal)
 	return resp_.Result, err_
 }
 
 // Remove an Ethernet interface from the network stack.
-func (p *StackInterface) DelEthernetInterface(id uint64) (StackDelEthernetInterfaceResult, error) {
-	req_ := &stackDelEthernetInterfaceRequest{
+func (p *StackWithCtxInterface) DelEthernetInterface(ctx_ _bindings.Context, id uint64) (StackDelEthernetInterfaceResult, error) {
+	req_ := &stackWithCtxDelEthernetInterfaceRequest{
 		Id: id,
 	}
-	resp_ := &stackDelEthernetInterfaceResponse{}
+	resp_ := &stackWithCtxDelEthernetInterfaceResponse{}
 	err_ := ((*_bindings.ChannelProxy)(p)).Call(StackDelEthernetInterfaceGenOrdinal, req_, resp_, StackDelEthernetInterfaceOrdinal, StackDelEthernetInterfaceGenOrdinal)
 	return resp_.Result, err_
 }
 
 // List all the interfaces available in the network stack.
-func (p *StackInterface) ListInterfaces() ([]InterfaceInfo, error) {
+func (p *StackWithCtxInterface) ListInterfaces(ctx_ _bindings.Context) ([]InterfaceInfo, error) {
 	var req_ _bindings.Message
-	resp_ := &stackListInterfacesResponse{}
+	resp_ := &stackWithCtxListInterfacesResponse{}
 	err_ := ((*_bindings.ChannelProxy)(p)).Call(StackListInterfacesGenOrdinal, req_, resp_, StackListInterfacesOrdinal, StackListInterfacesGenOrdinal)
 	return resp_.Ifs, err_
 }
 
 // Retrieve info about a specific interface.
-func (p *StackInterface) GetInterfaceInfo(id uint64) (StackGetInterfaceInfoResult, error) {
-	req_ := &stackGetInterfaceInfoRequest{
+func (p *StackWithCtxInterface) GetInterfaceInfo(ctx_ _bindings.Context, id uint64) (StackGetInterfaceInfoResult, error) {
+	req_ := &stackWithCtxGetInterfaceInfoRequest{
 		Id: id,
 	}
-	resp_ := &stackGetInterfaceInfoResponse{}
+	resp_ := &stackWithCtxGetInterfaceInfoResponse{}
 	err_ := ((*_bindings.ChannelProxy)(p)).Call(StackGetInterfaceInfoGenOrdinal, req_, resp_, StackGetInterfaceInfoOrdinal, StackGetInterfaceInfoGenOrdinal)
 	return resp_.Result, err_
 }
 
 // Enable the interface. Packets may be processed by the stack after this call is processed.
-func (p *StackInterface) EnableInterface(id uint64) (StackEnableInterfaceResult, error) {
-	req_ := &stackEnableInterfaceRequest{
+func (p *StackWithCtxInterface) EnableInterface(ctx_ _bindings.Context, id uint64) (StackEnableInterfaceResult, error) {
+	req_ := &stackWithCtxEnableInterfaceRequest{
 		Id: id,
 	}
-	resp_ := &stackEnableInterfaceResponse{}
+	resp_ := &stackWithCtxEnableInterfaceResponse{}
 	err_ := ((*_bindings.ChannelProxy)(p)).Call(StackEnableInterfaceGenOrdinal, req_, resp_, StackEnableInterfaceOrdinal, StackEnableInterfaceGenOrdinal)
 	return resp_.Result, err_
 }
 
 // Disable the interface. The stack will no longer process packets after this call.
-func (p *StackInterface) DisableInterface(id uint64) (StackDisableInterfaceResult, error) {
-	req_ := &stackDisableInterfaceRequest{
+func (p *StackWithCtxInterface) DisableInterface(ctx_ _bindings.Context, id uint64) (StackDisableInterfaceResult, error) {
+	req_ := &stackWithCtxDisableInterfaceRequest{
 		Id: id,
 	}
-	resp_ := &stackDisableInterfaceResponse{}
+	resp_ := &stackWithCtxDisableInterfaceResponse{}
 	err_ := ((*_bindings.ChannelProxy)(p)).Call(StackDisableInterfaceGenOrdinal, req_, resp_, StackDisableInterfaceOrdinal, StackDisableInterfaceGenOrdinal)
 	return resp_.Result, err_
 }
 
 // Add an address to the interface. If the interface already has an address of a given type that
 // does not allow duplicates, this method will return an error.
-func (p *StackInterface) AddInterfaceAddress(id uint64, addr InterfaceAddress) (StackAddInterfaceAddressResult, error) {
-	req_ := &stackAddInterfaceAddressRequest{
+func (p *StackWithCtxInterface) AddInterfaceAddress(ctx_ _bindings.Context, id uint64, addr InterfaceAddress) (StackAddInterfaceAddressResult, error) {
+	req_ := &stackWithCtxAddInterfaceAddressRequest{
 		Id:   id,
 		Addr: addr,
 	}
-	resp_ := &stackAddInterfaceAddressResponse{}
+	resp_ := &stackWithCtxAddInterfaceAddressResponse{}
 	err_ := ((*_bindings.ChannelProxy)(p)).Call(StackAddInterfaceAddressGenOrdinal, req_, resp_, StackAddInterfaceAddressOrdinal, StackAddInterfaceAddressGenOrdinal)
 	return resp_.Result, err_
 }
 
 // Remove the address from the interface. If the address is not assigned to the interface, an
 // error is returned.
-func (p *StackInterface) DelInterfaceAddress(id uint64, addr InterfaceAddress) (StackDelInterfaceAddressResult, error) {
-	req_ := &stackDelInterfaceAddressRequest{
+func (p *StackWithCtxInterface) DelInterfaceAddress(ctx_ _bindings.Context, id uint64, addr InterfaceAddress) (StackDelInterfaceAddressResult, error) {
+	req_ := &stackWithCtxDelInterfaceAddressRequest{
 		Id:   id,
 		Addr: addr,
 	}
-	resp_ := &stackDelInterfaceAddressResponse{}
+	resp_ := &stackWithCtxDelInterfaceAddressResponse{}
 	err_ := ((*_bindings.ChannelProxy)(p)).Call(StackDelInterfaceAddressGenOrdinal, req_, resp_, StackDelInterfaceAddressOrdinal, StackDelInterfaceAddressGenOrdinal)
 	return resp_.Result, err_
 }
 
 // List all the entries in the forwarding table for the network stack.
-func (p *StackInterface) GetForwardingTable() ([]ForwardingEntry, error) {
+func (p *StackWithCtxInterface) GetForwardingTable(ctx_ _bindings.Context) ([]ForwardingEntry, error) {
 	var req_ _bindings.Message
-	resp_ := &stackGetForwardingTableResponse{}
+	resp_ := &stackWithCtxGetForwardingTableResponse{}
 	err_ := ((*_bindings.ChannelProxy)(p)).Call(StackGetForwardingTableGenOrdinal, req_, resp_, StackGetForwardingTableOrdinal, StackGetForwardingTableGenOrdinal)
 	return resp_.Table, err_
 }
 
 // Add a new entry to the forwarding table. If the table already contains an entry with the same
 // subnet, an error is returned. The entry may be deleted using DelForwardingEntry first.
-func (p *StackInterface) AddForwardingEntry(entry ForwardingEntry) (StackAddForwardingEntryResult, error) {
-	req_ := &stackAddForwardingEntryRequest{
+func (p *StackWithCtxInterface) AddForwardingEntry(ctx_ _bindings.Context, entry ForwardingEntry) (StackAddForwardingEntryResult, error) {
+	req_ := &stackWithCtxAddForwardingEntryRequest{
 		Entry: entry,
 	}
-	resp_ := &stackAddForwardingEntryResponse{}
+	resp_ := &stackWithCtxAddForwardingEntryResponse{}
 	err_ := ((*_bindings.ChannelProxy)(p)).Call(StackAddForwardingEntryGenOrdinal, req_, resp_, StackAddForwardingEntryOrdinal, StackAddForwardingEntryGenOrdinal)
 	return resp_.Result, err_
 }
@@ -1407,37 +1407,37 @@ func (p *StackInterface) AddForwardingEntry(entry ForwardingEntry) (StackAddForw
 // Removes the forwarding entry with the given subnet. This will not affect any overlapping
 // subnets (superset or subset) so the subnet must exactly match an entry in the forwarding
 // table. If no entry for the subnet exists, an error is returned.
-func (p *StackInterface) DelForwardingEntry(subnet fuchsianet.Subnet) (StackDelForwardingEntryResult, error) {
-	req_ := &stackDelForwardingEntryRequest{
+func (p *StackWithCtxInterface) DelForwardingEntry(ctx_ _bindings.Context, subnet fuchsianet.Subnet) (StackDelForwardingEntryResult, error) {
+	req_ := &stackWithCtxDelForwardingEntryRequest{
 		Subnet: subnet,
 	}
-	resp_ := &stackDelForwardingEntryResponse{}
+	resp_ := &stackWithCtxDelForwardingEntryResponse{}
 	err_ := ((*_bindings.ChannelProxy)(p)).Call(StackDelForwardingEntryGenOrdinal, req_, resp_, StackDelForwardingEntryOrdinal, StackDelForwardingEntryGenOrdinal)
 	return resp_.Result, err_
 }
 
 // Enable the packet filter on a specific interface.
-func (p *StackInterface) EnablePacketFilter(id uint64) (StackEnablePacketFilterResult, error) {
-	req_ := &stackEnablePacketFilterRequest{
+func (p *StackWithCtxInterface) EnablePacketFilter(ctx_ _bindings.Context, id uint64) (StackEnablePacketFilterResult, error) {
+	req_ := &stackWithCtxEnablePacketFilterRequest{
 		Id: id,
 	}
-	resp_ := &stackEnablePacketFilterResponse{}
+	resp_ := &stackWithCtxEnablePacketFilterResponse{}
 	err_ := ((*_bindings.ChannelProxy)(p)).Call(StackEnablePacketFilterGenOrdinal, req_, resp_, StackEnablePacketFilterOrdinal, StackEnablePacketFilterGenOrdinal)
 	return resp_.Result, err_
 }
 
 // Disable the packet filter on a specific interface.
-func (p *StackInterface) DisablePacketFilter(id uint64) (StackDisablePacketFilterResult, error) {
-	req_ := &stackDisablePacketFilterRequest{
+func (p *StackWithCtxInterface) DisablePacketFilter(ctx_ _bindings.Context, id uint64) (StackDisablePacketFilterResult, error) {
+	req_ := &stackWithCtxDisablePacketFilterRequest{
 		Id: id,
 	}
-	resp_ := &stackDisablePacketFilterResponse{}
+	resp_ := &stackWithCtxDisablePacketFilterResponse{}
 	err_ := ((*_bindings.ChannelProxy)(p)).Call(StackDisablePacketFilterGenOrdinal, req_, resp_, StackDisablePacketFilterOrdinal, StackDisablePacketFilterGenOrdinal)
 	return resp_.Result, err_
 }
 
 // Enable IP Forwarding.
-func (p *StackInterface) EnableIpForwarding() error {
+func (p *StackWithCtxInterface) EnableIpForwarding(ctx_ _bindings.Context) error {
 	var req_ _bindings.Message
 	var resp_ _bindings.Message
 	err_ := ((*_bindings.ChannelProxy)(p)).Call(StackEnableIpForwardingGenOrdinal, req_, resp_, StackEnableIpForwardingOrdinal, StackEnableIpForwardingGenOrdinal)
@@ -1445,7 +1445,7 @@ func (p *StackInterface) EnableIpForwarding() error {
 }
 
 // Disable IP Forwarding.
-func (p *StackInterface) DisableIpForwarding() error {
+func (p *StackWithCtxInterface) DisableIpForwarding(ctx_ _bindings.Context) error {
 	var req_ _bindings.Message
 	var resp_ _bindings.Message
 	err_ := ((*_bindings.ChannelProxy)(p)).Call(StackDisableIpForwardingGenOrdinal, req_, resp_, StackDisableIpForwardingOrdinal, StackDisableIpForwardingGenOrdinal)
@@ -1453,8 +1453,8 @@ func (p *StackInterface) DisableIpForwarding() error {
 }
 
 // A status change event is triggered whenever an interface's status changes.
-func (p *StackInterface) ExpectOnInterfaceStatusChange() (InterfaceStatusChange, error) {
-	resp_ := &stackOnInterfaceStatusChangeResponse{}
+func (p *StackWithCtxInterface) ExpectOnInterfaceStatusChange(ctx_ _bindings.Context) (InterfaceStatusChange, error) {
+	resp_ := &stackWithCtxOnInterfaceStatusChangeResponse{}
 	err_ := ((*_bindings.ChannelProxy)(p)).Recv(StackOnInterfaceStatusChangeOrdinal, resp_, StackOnInterfaceStatusChangeGenOrdinal)
 	return resp_.Info, err_
 }
@@ -1462,7 +1462,7 @@ func (p *StackInterface) ExpectOnInterfaceStatusChange() (InterfaceStatusChange,
 type StackWithCtx interface {
 	// Add an Ethernet interface to the network stack. On success, returns the identifier assigned
 	// by the stack for use in subsequent calls.
-	AddEthernetInterface(ctx_ _bindings.Context, topologicalPath string, device fuchsiahardwareethernet.DeviceInterface) (StackAddEthernetInterfaceResult, error)
+	AddEthernetInterface(ctx_ _bindings.Context, topologicalPath string, device fuchsiahardwareethernet.DeviceWithCtxInterface) (StackAddEthernetInterfaceResult, error)
 	// Remove an Ethernet interface from the network stack.
 	DelEthernetInterface(ctx_ _bindings.Context, id uint64) (StackDelEthernetInterfaceResult, error)
 	// List all the interfaces available in the network stack.
@@ -1501,532 +1501,25 @@ type StackWithCtx interface {
 
 type StackWithCtxTransitionalBase struct{}
 
-type Stack interface {
-	// Add an Ethernet interface to the network stack. On success, returns the identifier assigned
-	// by the stack for use in subsequent calls.
-	AddEthernetInterface(topologicalPath string, device fuchsiahardwareethernet.DeviceInterface) (StackAddEthernetInterfaceResult, error)
-	// Remove an Ethernet interface from the network stack.
-	DelEthernetInterface(id uint64) (StackDelEthernetInterfaceResult, error)
-	// List all the interfaces available in the network stack.
-	ListInterfaces() ([]InterfaceInfo, error)
-	// Retrieve info about a specific interface.
-	GetInterfaceInfo(id uint64) (StackGetInterfaceInfoResult, error)
-	// Enable the interface. Packets may be processed by the stack after this call is processed.
-	EnableInterface(id uint64) (StackEnableInterfaceResult, error)
-	// Disable the interface. The stack will no longer process packets after this call.
-	DisableInterface(id uint64) (StackDisableInterfaceResult, error)
-	// Add an address to the interface. If the interface already has an address of a given type that
-	// does not allow duplicates, this method will return an error.
-	AddInterfaceAddress(id uint64, addr InterfaceAddress) (StackAddInterfaceAddressResult, error)
-	// Remove the address from the interface. If the address is not assigned to the interface, an
-	// error is returned.
-	DelInterfaceAddress(id uint64, addr InterfaceAddress) (StackDelInterfaceAddressResult, error)
-	// List all the entries in the forwarding table for the network stack.
-	GetForwardingTable() ([]ForwardingEntry, error)
-	// Add a new entry to the forwarding table. If the table already contains an entry with the same
-	// subnet, an error is returned. The entry may be deleted using DelForwardingEntry first.
-	AddForwardingEntry(entry ForwardingEntry) (StackAddForwardingEntryResult, error)
-	// Removes the forwarding entry with the given subnet. This will not affect any overlapping
-	// subnets (superset or subset) so the subnet must exactly match an entry in the forwarding
-	// table. If no entry for the subnet exists, an error is returned.
-	DelForwardingEntry(subnet fuchsianet.Subnet) (StackDelForwardingEntryResult, error)
-	// Enable the packet filter on a specific interface.
-	EnablePacketFilter(id uint64) (StackEnablePacketFilterResult, error)
-	// Disable the packet filter on a specific interface.
-	DisablePacketFilter(id uint64) (StackDisablePacketFilterResult, error)
-	// Enable IP Forwarding.
-	EnableIpForwarding() error
-	// Disable IP Forwarding.
-	DisableIpForwarding() error
-	// A status change event is triggered whenever an interface's status changes.
-}
+type StackWithCtxInterfaceRequest _bindings.InterfaceRequest
 
-type StackTransitionalBase struct{}
-
-type StackInterfaceRequest _bindings.InterfaceRequest
-
-func NewStackInterfaceRequest() (StackInterfaceRequest, *StackInterface, error) {
+func NewStackWithCtxInterfaceRequest() (StackWithCtxInterfaceRequest, *StackWithCtxInterface, error) {
 	req, cli, err := _bindings.NewInterfaceRequest()
-	return StackInterfaceRequest(req), (*StackInterface)(cli), err
+	return StackWithCtxInterfaceRequest(req), (*StackWithCtxInterface)(cli), err
 }
 
 // Implements ServiceRequest.
-func (_ StackInterfaceRequest) Name() string {
+func (_ StackWithCtxInterfaceRequest) Name() string {
 	return "fuchsia.net.stack.Stack"
 }
-func (c StackInterfaceRequest) ToChannel() _zx.Channel {
+func (c StackWithCtxInterfaceRequest) ToChannel() _zx.Channel {
 	return c.Channel
 }
 
 const StackName = "fuchsia.net.stack.Stack"
 
-type StackStub struct {
-	Impl Stack
-}
-
-func (s_ *StackStub) DispatchImpl(ctx_ _bindings.Context, ordinal_ uint64, data_ []byte, handles_ []_zx.Handle) (_bindings.Message, bool, error) {
-	return s_.DispatchImplWithCtx(ordinal_, ctx_.GetMarshalerContext(), data_, handles_)
-}
-
-func (s_ *StackStub) DispatchImplWithCtx(ordinal_ uint64, ctx_ _bindings.MarshalerContext, data_ []byte, handles_ []_zx.Handle) (_bindings.Message, bool, error) {
-	switch ordinal_ {
-	case StackAddEthernetInterfaceOrdinal:
-		fallthrough
-	case StackAddEthernetInterfaceGenOrdinal:
-		in_ := stackAddEthernetInterfaceRequest{}
-		if _, _, err_ := _bindings.UnmarshalWithContext(ctx_, data_, handles_, &in_); err_ != nil {
-			return nil, false, err_
-		}
-		result, err_ := s_.Impl.AddEthernetInterface(in_.TopologicalPath, in_.Device)
-		out_ := stackAddEthernetInterfaceResponse{}
-		out_.Result = result
-		return &out_, true, err_
-	case StackDelEthernetInterfaceOrdinal:
-		fallthrough
-	case StackDelEthernetInterfaceGenOrdinal:
-		in_ := stackDelEthernetInterfaceRequest{}
-		if _, _, err_ := _bindings.UnmarshalWithContext(ctx_, data_, handles_, &in_); err_ != nil {
-			return nil, false, err_
-		}
-		result, err_ := s_.Impl.DelEthernetInterface(in_.Id)
-		out_ := stackDelEthernetInterfaceResponse{}
-		out_.Result = result
-		return &out_, true, err_
-	case StackListInterfacesOrdinal:
-		fallthrough
-	case StackListInterfacesGenOrdinal:
-		ifs, err_ := s_.Impl.ListInterfaces()
-		out_ := stackListInterfacesResponse{}
-		out_.Ifs = ifs
-		return &out_, true, err_
-	case StackGetInterfaceInfoOrdinal:
-		fallthrough
-	case StackGetInterfaceInfoGenOrdinal:
-		in_ := stackGetInterfaceInfoRequest{}
-		if _, _, err_ := _bindings.UnmarshalWithContext(ctx_, data_, handles_, &in_); err_ != nil {
-			return nil, false, err_
-		}
-		result, err_ := s_.Impl.GetInterfaceInfo(in_.Id)
-		out_ := stackGetInterfaceInfoResponse{}
-		out_.Result = result
-		return &out_, true, err_
-	case StackEnableInterfaceOrdinal:
-		fallthrough
-	case StackEnableInterfaceGenOrdinal:
-		in_ := stackEnableInterfaceRequest{}
-		if _, _, err_ := _bindings.UnmarshalWithContext(ctx_, data_, handles_, &in_); err_ != nil {
-			return nil, false, err_
-		}
-		result, err_ := s_.Impl.EnableInterface(in_.Id)
-		out_ := stackEnableInterfaceResponse{}
-		out_.Result = result
-		return &out_, true, err_
-	case StackDisableInterfaceOrdinal:
-		fallthrough
-	case StackDisableInterfaceGenOrdinal:
-		in_ := stackDisableInterfaceRequest{}
-		if _, _, err_ := _bindings.UnmarshalWithContext(ctx_, data_, handles_, &in_); err_ != nil {
-			return nil, false, err_
-		}
-		result, err_ := s_.Impl.DisableInterface(in_.Id)
-		out_ := stackDisableInterfaceResponse{}
-		out_.Result = result
-		return &out_, true, err_
-	case StackAddInterfaceAddressOrdinal:
-		fallthrough
-	case StackAddInterfaceAddressGenOrdinal:
-		in_ := stackAddInterfaceAddressRequest{}
-		if _, _, err_ := _bindings.UnmarshalWithContext(ctx_, data_, handles_, &in_); err_ != nil {
-			return nil, false, err_
-		}
-		result, err_ := s_.Impl.AddInterfaceAddress(in_.Id, in_.Addr)
-		out_ := stackAddInterfaceAddressResponse{}
-		out_.Result = result
-		return &out_, true, err_
-	case StackDelInterfaceAddressOrdinal:
-		fallthrough
-	case StackDelInterfaceAddressGenOrdinal:
-		in_ := stackDelInterfaceAddressRequest{}
-		if _, _, err_ := _bindings.UnmarshalWithContext(ctx_, data_, handles_, &in_); err_ != nil {
-			return nil, false, err_
-		}
-		result, err_ := s_.Impl.DelInterfaceAddress(in_.Id, in_.Addr)
-		out_ := stackDelInterfaceAddressResponse{}
-		out_.Result = result
-		return &out_, true, err_
-	case StackGetForwardingTableOrdinal:
-		fallthrough
-	case StackGetForwardingTableGenOrdinal:
-		table, err_ := s_.Impl.GetForwardingTable()
-		out_ := stackGetForwardingTableResponse{}
-		out_.Table = table
-		return &out_, true, err_
-	case StackAddForwardingEntryOrdinal:
-		fallthrough
-	case StackAddForwardingEntryGenOrdinal:
-		in_ := stackAddForwardingEntryRequest{}
-		if _, _, err_ := _bindings.UnmarshalWithContext(ctx_, data_, handles_, &in_); err_ != nil {
-			return nil, false, err_
-		}
-		result, err_ := s_.Impl.AddForwardingEntry(in_.Entry)
-		out_ := stackAddForwardingEntryResponse{}
-		out_.Result = result
-		return &out_, true, err_
-	case StackDelForwardingEntryOrdinal:
-		fallthrough
-	case StackDelForwardingEntryGenOrdinal:
-		in_ := stackDelForwardingEntryRequest{}
-		if _, _, err_ := _bindings.UnmarshalWithContext(ctx_, data_, handles_, &in_); err_ != nil {
-			return nil, false, err_
-		}
-		result, err_ := s_.Impl.DelForwardingEntry(in_.Subnet)
-		out_ := stackDelForwardingEntryResponse{}
-		out_.Result = result
-		return &out_, true, err_
-	case StackEnablePacketFilterOrdinal:
-		fallthrough
-	case StackEnablePacketFilterGenOrdinal:
-		in_ := stackEnablePacketFilterRequest{}
-		if _, _, err_ := _bindings.UnmarshalWithContext(ctx_, data_, handles_, &in_); err_ != nil {
-			return nil, false, err_
-		}
-		result, err_ := s_.Impl.EnablePacketFilter(in_.Id)
-		out_ := stackEnablePacketFilterResponse{}
-		out_.Result = result
-		return &out_, true, err_
-	case StackDisablePacketFilterOrdinal:
-		fallthrough
-	case StackDisablePacketFilterGenOrdinal:
-		in_ := stackDisablePacketFilterRequest{}
-		if _, _, err_ := _bindings.UnmarshalWithContext(ctx_, data_, handles_, &in_); err_ != nil {
-			return nil, false, err_
-		}
-		result, err_ := s_.Impl.DisablePacketFilter(in_.Id)
-		out_ := stackDisablePacketFilterResponse{}
-		out_.Result = result
-		return &out_, true, err_
-	case StackEnableIpForwardingOrdinal:
-		fallthrough
-	case StackEnableIpForwardingGenOrdinal:
-		err_ := s_.Impl.EnableIpForwarding()
-		return nil, true, err_
-	case StackDisableIpForwardingOrdinal:
-		fallthrough
-	case StackDisableIpForwardingGenOrdinal:
-		err_ := s_.Impl.DisableIpForwarding()
-		return nil, true, err_
-	}
-	return nil, false, _bindings.ErrUnknownOrdinal
-}
-
-func (s_ *StackStub) Dispatch(args_ _bindings.DispatchArgs) (_bindings.Message, bool, error) {
-	return s_.DispatchImplWithCtx2(args_.Ordinal, args_.Ctx.GetMarshalerContext(), args_.Bytes, args_.HandleInfos)
-}
-
-func (s_ *StackStub) DispatchImplWithCtx2(ordinal_ uint64, ctx_ _bindings.MarshalerContext, data_ []byte, handleInfos_ []_zx.HandleInfo) (_bindings.Message, bool, error) {
-	switch ordinal_ {
-	case StackAddEthernetInterfaceOrdinal:
-		fallthrough
-	case StackAddEthernetInterfaceGenOrdinal:
-		in_ := stackAddEthernetInterfaceRequest{}
-		if _, _, err_ := _bindings.UnmarshalWithContext2(ctx_, data_, handleInfos_, &in_); err_ != nil {
-			return nil, false, err_
-		}
-		result, err_ := s_.Impl.AddEthernetInterface(in_.TopologicalPath, in_.Device)
-		out_ := stackAddEthernetInterfaceResponse{}
-		out_.Result = result
-		return &out_, true, err_
-	case StackDelEthernetInterfaceOrdinal:
-		fallthrough
-	case StackDelEthernetInterfaceGenOrdinal:
-		in_ := stackDelEthernetInterfaceRequest{}
-		if _, _, err_ := _bindings.UnmarshalWithContext2(ctx_, data_, handleInfos_, &in_); err_ != nil {
-			return nil, false, err_
-		}
-		result, err_ := s_.Impl.DelEthernetInterface(in_.Id)
-		out_ := stackDelEthernetInterfaceResponse{}
-		out_.Result = result
-		return &out_, true, err_
-	case StackListInterfacesOrdinal:
-		fallthrough
-	case StackListInterfacesGenOrdinal:
-		ifs, err_ := s_.Impl.ListInterfaces()
-		out_ := stackListInterfacesResponse{}
-		out_.Ifs = ifs
-		return &out_, true, err_
-	case StackGetInterfaceInfoOrdinal:
-		fallthrough
-	case StackGetInterfaceInfoGenOrdinal:
-		in_ := stackGetInterfaceInfoRequest{}
-		if _, _, err_ := _bindings.UnmarshalWithContext2(ctx_, data_, handleInfos_, &in_); err_ != nil {
-			return nil, false, err_
-		}
-		result, err_ := s_.Impl.GetInterfaceInfo(in_.Id)
-		out_ := stackGetInterfaceInfoResponse{}
-		out_.Result = result
-		return &out_, true, err_
-	case StackEnableInterfaceOrdinal:
-		fallthrough
-	case StackEnableInterfaceGenOrdinal:
-		in_ := stackEnableInterfaceRequest{}
-		if _, _, err_ := _bindings.UnmarshalWithContext2(ctx_, data_, handleInfos_, &in_); err_ != nil {
-			return nil, false, err_
-		}
-		result, err_ := s_.Impl.EnableInterface(in_.Id)
-		out_ := stackEnableInterfaceResponse{}
-		out_.Result = result
-		return &out_, true, err_
-	case StackDisableInterfaceOrdinal:
-		fallthrough
-	case StackDisableInterfaceGenOrdinal:
-		in_ := stackDisableInterfaceRequest{}
-		if _, _, err_ := _bindings.UnmarshalWithContext2(ctx_, data_, handleInfos_, &in_); err_ != nil {
-			return nil, false, err_
-		}
-		result, err_ := s_.Impl.DisableInterface(in_.Id)
-		out_ := stackDisableInterfaceResponse{}
-		out_.Result = result
-		return &out_, true, err_
-	case StackAddInterfaceAddressOrdinal:
-		fallthrough
-	case StackAddInterfaceAddressGenOrdinal:
-		in_ := stackAddInterfaceAddressRequest{}
-		if _, _, err_ := _bindings.UnmarshalWithContext2(ctx_, data_, handleInfos_, &in_); err_ != nil {
-			return nil, false, err_
-		}
-		result, err_ := s_.Impl.AddInterfaceAddress(in_.Id, in_.Addr)
-		out_ := stackAddInterfaceAddressResponse{}
-		out_.Result = result
-		return &out_, true, err_
-	case StackDelInterfaceAddressOrdinal:
-		fallthrough
-	case StackDelInterfaceAddressGenOrdinal:
-		in_ := stackDelInterfaceAddressRequest{}
-		if _, _, err_ := _bindings.UnmarshalWithContext2(ctx_, data_, handleInfos_, &in_); err_ != nil {
-			return nil, false, err_
-		}
-		result, err_ := s_.Impl.DelInterfaceAddress(in_.Id, in_.Addr)
-		out_ := stackDelInterfaceAddressResponse{}
-		out_.Result = result
-		return &out_, true, err_
-	case StackGetForwardingTableOrdinal:
-		fallthrough
-	case StackGetForwardingTableGenOrdinal:
-		table, err_ := s_.Impl.GetForwardingTable()
-		out_ := stackGetForwardingTableResponse{}
-		out_.Table = table
-		return &out_, true, err_
-	case StackAddForwardingEntryOrdinal:
-		fallthrough
-	case StackAddForwardingEntryGenOrdinal:
-		in_ := stackAddForwardingEntryRequest{}
-		if _, _, err_ := _bindings.UnmarshalWithContext2(ctx_, data_, handleInfos_, &in_); err_ != nil {
-			return nil, false, err_
-		}
-		result, err_ := s_.Impl.AddForwardingEntry(in_.Entry)
-		out_ := stackAddForwardingEntryResponse{}
-		out_.Result = result
-		return &out_, true, err_
-	case StackDelForwardingEntryOrdinal:
-		fallthrough
-	case StackDelForwardingEntryGenOrdinal:
-		in_ := stackDelForwardingEntryRequest{}
-		if _, _, err_ := _bindings.UnmarshalWithContext2(ctx_, data_, handleInfos_, &in_); err_ != nil {
-			return nil, false, err_
-		}
-		result, err_ := s_.Impl.DelForwardingEntry(in_.Subnet)
-		out_ := stackDelForwardingEntryResponse{}
-		out_.Result = result
-		return &out_, true, err_
-	case StackEnablePacketFilterOrdinal:
-		fallthrough
-	case StackEnablePacketFilterGenOrdinal:
-		in_ := stackEnablePacketFilterRequest{}
-		if _, _, err_ := _bindings.UnmarshalWithContext2(ctx_, data_, handleInfos_, &in_); err_ != nil {
-			return nil, false, err_
-		}
-		result, err_ := s_.Impl.EnablePacketFilter(in_.Id)
-		out_ := stackEnablePacketFilterResponse{}
-		out_.Result = result
-		return &out_, true, err_
-	case StackDisablePacketFilterOrdinal:
-		fallthrough
-	case StackDisablePacketFilterGenOrdinal:
-		in_ := stackDisablePacketFilterRequest{}
-		if _, _, err_ := _bindings.UnmarshalWithContext2(ctx_, data_, handleInfos_, &in_); err_ != nil {
-			return nil, false, err_
-		}
-		result, err_ := s_.Impl.DisablePacketFilter(in_.Id)
-		out_ := stackDisablePacketFilterResponse{}
-		out_.Result = result
-		return &out_, true, err_
-	case StackEnableIpForwardingOrdinal:
-		fallthrough
-	case StackEnableIpForwardingGenOrdinal:
-		err_ := s_.Impl.EnableIpForwarding()
-		return nil, true, err_
-	case StackDisableIpForwardingOrdinal:
-		fallthrough
-	case StackDisableIpForwardingGenOrdinal:
-		err_ := s_.Impl.DisableIpForwarding()
-		return nil, true, err_
-	}
-	return nil, false, _bindings.ErrUnknownOrdinal
-}
-
 type StackWithCtxStub struct {
 	Impl StackWithCtx
-}
-
-func (s_ *StackWithCtxStub) DispatchImpl(ctx_ _bindings.Context, ordinal_ uint64, data_ []byte, handles_ []_zx.Handle) (_bindings.Message, bool, error) {
-	switch ordinal_ {
-	case StackAddEthernetInterfaceOrdinal:
-		fallthrough
-	case StackAddEthernetInterfaceGenOrdinal:
-		in_ := stackAddEthernetInterfaceRequest{}
-		if _, _, err_ := _bindings.UnmarshalWithContext(ctx_.GetMarshalerContext(), data_, handles_, &in_); err_ != nil {
-			return nil, false, err_
-		}
-		result, err_ := s_.Impl.AddEthernetInterface(ctx_, in_.TopologicalPath, in_.Device)
-		out_ := stackAddEthernetInterfaceResponse{}
-		out_.Result = result
-		return &out_, true, err_
-	case StackDelEthernetInterfaceOrdinal:
-		fallthrough
-	case StackDelEthernetInterfaceGenOrdinal:
-		in_ := stackDelEthernetInterfaceRequest{}
-		if _, _, err_ := _bindings.UnmarshalWithContext(ctx_.GetMarshalerContext(), data_, handles_, &in_); err_ != nil {
-			return nil, false, err_
-		}
-		result, err_ := s_.Impl.DelEthernetInterface(ctx_, in_.Id)
-		out_ := stackDelEthernetInterfaceResponse{}
-		out_.Result = result
-		return &out_, true, err_
-	case StackListInterfacesOrdinal:
-		fallthrough
-	case StackListInterfacesGenOrdinal:
-		ifs, err_ := s_.Impl.ListInterfaces(ctx_)
-		out_ := stackListInterfacesResponse{}
-		out_.Ifs = ifs
-		return &out_, true, err_
-	case StackGetInterfaceInfoOrdinal:
-		fallthrough
-	case StackGetInterfaceInfoGenOrdinal:
-		in_ := stackGetInterfaceInfoRequest{}
-		if _, _, err_ := _bindings.UnmarshalWithContext(ctx_.GetMarshalerContext(), data_, handles_, &in_); err_ != nil {
-			return nil, false, err_
-		}
-		result, err_ := s_.Impl.GetInterfaceInfo(ctx_, in_.Id)
-		out_ := stackGetInterfaceInfoResponse{}
-		out_.Result = result
-		return &out_, true, err_
-	case StackEnableInterfaceOrdinal:
-		fallthrough
-	case StackEnableInterfaceGenOrdinal:
-		in_ := stackEnableInterfaceRequest{}
-		if _, _, err_ := _bindings.UnmarshalWithContext(ctx_.GetMarshalerContext(), data_, handles_, &in_); err_ != nil {
-			return nil, false, err_
-		}
-		result, err_ := s_.Impl.EnableInterface(ctx_, in_.Id)
-		out_ := stackEnableInterfaceResponse{}
-		out_.Result = result
-		return &out_, true, err_
-	case StackDisableInterfaceOrdinal:
-		fallthrough
-	case StackDisableInterfaceGenOrdinal:
-		in_ := stackDisableInterfaceRequest{}
-		if _, _, err_ := _bindings.UnmarshalWithContext(ctx_.GetMarshalerContext(), data_, handles_, &in_); err_ != nil {
-			return nil, false, err_
-		}
-		result, err_ := s_.Impl.DisableInterface(ctx_, in_.Id)
-		out_ := stackDisableInterfaceResponse{}
-		out_.Result = result
-		return &out_, true, err_
-	case StackAddInterfaceAddressOrdinal:
-		fallthrough
-	case StackAddInterfaceAddressGenOrdinal:
-		in_ := stackAddInterfaceAddressRequest{}
-		if _, _, err_ := _bindings.UnmarshalWithContext(ctx_.GetMarshalerContext(), data_, handles_, &in_); err_ != nil {
-			return nil, false, err_
-		}
-		result, err_ := s_.Impl.AddInterfaceAddress(ctx_, in_.Id, in_.Addr)
-		out_ := stackAddInterfaceAddressResponse{}
-		out_.Result = result
-		return &out_, true, err_
-	case StackDelInterfaceAddressOrdinal:
-		fallthrough
-	case StackDelInterfaceAddressGenOrdinal:
-		in_ := stackDelInterfaceAddressRequest{}
-		if _, _, err_ := _bindings.UnmarshalWithContext(ctx_.GetMarshalerContext(), data_, handles_, &in_); err_ != nil {
-			return nil, false, err_
-		}
-		result, err_ := s_.Impl.DelInterfaceAddress(ctx_, in_.Id, in_.Addr)
-		out_ := stackDelInterfaceAddressResponse{}
-		out_.Result = result
-		return &out_, true, err_
-	case StackGetForwardingTableOrdinal:
-		fallthrough
-	case StackGetForwardingTableGenOrdinal:
-		table, err_ := s_.Impl.GetForwardingTable(ctx_)
-		out_ := stackGetForwardingTableResponse{}
-		out_.Table = table
-		return &out_, true, err_
-	case StackAddForwardingEntryOrdinal:
-		fallthrough
-	case StackAddForwardingEntryGenOrdinal:
-		in_ := stackAddForwardingEntryRequest{}
-		if _, _, err_ := _bindings.UnmarshalWithContext(ctx_.GetMarshalerContext(), data_, handles_, &in_); err_ != nil {
-			return nil, false, err_
-		}
-		result, err_ := s_.Impl.AddForwardingEntry(ctx_, in_.Entry)
-		out_ := stackAddForwardingEntryResponse{}
-		out_.Result = result
-		return &out_, true, err_
-	case StackDelForwardingEntryOrdinal:
-		fallthrough
-	case StackDelForwardingEntryGenOrdinal:
-		in_ := stackDelForwardingEntryRequest{}
-		if _, _, err_ := _bindings.UnmarshalWithContext(ctx_.GetMarshalerContext(), data_, handles_, &in_); err_ != nil {
-			return nil, false, err_
-		}
-		result, err_ := s_.Impl.DelForwardingEntry(ctx_, in_.Subnet)
-		out_ := stackDelForwardingEntryResponse{}
-		out_.Result = result
-		return &out_, true, err_
-	case StackEnablePacketFilterOrdinal:
-		fallthrough
-	case StackEnablePacketFilterGenOrdinal:
-		in_ := stackEnablePacketFilterRequest{}
-		if _, _, err_ := _bindings.UnmarshalWithContext(ctx_.GetMarshalerContext(), data_, handles_, &in_); err_ != nil {
-			return nil, false, err_
-		}
-		result, err_ := s_.Impl.EnablePacketFilter(ctx_, in_.Id)
-		out_ := stackEnablePacketFilterResponse{}
-		out_.Result = result
-		return &out_, true, err_
-	case StackDisablePacketFilterOrdinal:
-		fallthrough
-	case StackDisablePacketFilterGenOrdinal:
-		in_ := stackDisablePacketFilterRequest{}
-		if _, _, err_ := _bindings.UnmarshalWithContext(ctx_.GetMarshalerContext(), data_, handles_, &in_); err_ != nil {
-			return nil, false, err_
-		}
-		result, err_ := s_.Impl.DisablePacketFilter(ctx_, in_.Id)
-		out_ := stackDisablePacketFilterResponse{}
-		out_.Result = result
-		return &out_, true, err_
-	case StackEnableIpForwardingOrdinal:
-		fallthrough
-	case StackEnableIpForwardingGenOrdinal:
-		err_ := s_.Impl.EnableIpForwarding(ctx_)
-		return nil, true, err_
-	case StackDisableIpForwardingOrdinal:
-		fallthrough
-	case StackDisableIpForwardingGenOrdinal:
-		err_ := s_.Impl.DisableIpForwarding(ctx_)
-		return nil, true, err_
-	}
-	return nil, false, _bindings.ErrUnknownOrdinal
 }
 
 func (s_ *StackWithCtxStub) Dispatch(args_ _bindings.DispatchArgs) (_bindings.Message, bool, error) {
@@ -2034,136 +1527,180 @@ func (s_ *StackWithCtxStub) Dispatch(args_ _bindings.DispatchArgs) (_bindings.Me
 	case StackAddEthernetInterfaceOrdinal:
 		fallthrough
 	case StackAddEthernetInterfaceGenOrdinal:
-		in_ := stackAddEthernetInterfaceRequest{}
-		if _, _, err_ := _bindings.UnmarshalWithContext2(args_.Ctx.GetMarshalerContext(), args_.Bytes, args_.HandleInfos, &in_); err_ != nil {
+		in_ := stackWithCtxAddEthernetInterfaceRequest{}
+		marshalerCtx, ok := _bindings.GetMarshalerContext(args_.Ctx)
+		if !ok {
+			return nil, false, _bindings.ErrMissingMarshalerContext
+		}
+		if _, _, err_ := _bindings.UnmarshalWithContext2(marshalerCtx, args_.Bytes, args_.HandleInfos, &in_); err_ != nil {
 			return nil, false, err_
 		}
 		result, err_ := s_.Impl.AddEthernetInterface(args_.Ctx, in_.TopologicalPath, in_.Device)
-		out_ := stackAddEthernetInterfaceResponse{}
+		out_ := stackWithCtxAddEthernetInterfaceResponse{}
 		out_.Result = result
 		return &out_, true, err_
 	case StackDelEthernetInterfaceOrdinal:
 		fallthrough
 	case StackDelEthernetInterfaceGenOrdinal:
-		in_ := stackDelEthernetInterfaceRequest{}
-		if _, _, err_ := _bindings.UnmarshalWithContext2(args_.Ctx.GetMarshalerContext(), args_.Bytes, args_.HandleInfos, &in_); err_ != nil {
+		in_ := stackWithCtxDelEthernetInterfaceRequest{}
+		marshalerCtx, ok := _bindings.GetMarshalerContext(args_.Ctx)
+		if !ok {
+			return nil, false, _bindings.ErrMissingMarshalerContext
+		}
+		if _, _, err_ := _bindings.UnmarshalWithContext2(marshalerCtx, args_.Bytes, args_.HandleInfos, &in_); err_ != nil {
 			return nil, false, err_
 		}
 		result, err_ := s_.Impl.DelEthernetInterface(args_.Ctx, in_.Id)
-		out_ := stackDelEthernetInterfaceResponse{}
+		out_ := stackWithCtxDelEthernetInterfaceResponse{}
 		out_.Result = result
 		return &out_, true, err_
 	case StackListInterfacesOrdinal:
 		fallthrough
 	case StackListInterfacesGenOrdinal:
 		ifs, err_ := s_.Impl.ListInterfaces(args_.Ctx)
-		out_ := stackListInterfacesResponse{}
+		out_ := stackWithCtxListInterfacesResponse{}
 		out_.Ifs = ifs
 		return &out_, true, err_
 	case StackGetInterfaceInfoOrdinal:
 		fallthrough
 	case StackGetInterfaceInfoGenOrdinal:
-		in_ := stackGetInterfaceInfoRequest{}
-		if _, _, err_ := _bindings.UnmarshalWithContext2(args_.Ctx.GetMarshalerContext(), args_.Bytes, args_.HandleInfos, &in_); err_ != nil {
+		in_ := stackWithCtxGetInterfaceInfoRequest{}
+		marshalerCtx, ok := _bindings.GetMarshalerContext(args_.Ctx)
+		if !ok {
+			return nil, false, _bindings.ErrMissingMarshalerContext
+		}
+		if _, _, err_ := _bindings.UnmarshalWithContext2(marshalerCtx, args_.Bytes, args_.HandleInfos, &in_); err_ != nil {
 			return nil, false, err_
 		}
 		result, err_ := s_.Impl.GetInterfaceInfo(args_.Ctx, in_.Id)
-		out_ := stackGetInterfaceInfoResponse{}
+		out_ := stackWithCtxGetInterfaceInfoResponse{}
 		out_.Result = result
 		return &out_, true, err_
 	case StackEnableInterfaceOrdinal:
 		fallthrough
 	case StackEnableInterfaceGenOrdinal:
-		in_ := stackEnableInterfaceRequest{}
-		if _, _, err_ := _bindings.UnmarshalWithContext2(args_.Ctx.GetMarshalerContext(), args_.Bytes, args_.HandleInfos, &in_); err_ != nil {
+		in_ := stackWithCtxEnableInterfaceRequest{}
+		marshalerCtx, ok := _bindings.GetMarshalerContext(args_.Ctx)
+		if !ok {
+			return nil, false, _bindings.ErrMissingMarshalerContext
+		}
+		if _, _, err_ := _bindings.UnmarshalWithContext2(marshalerCtx, args_.Bytes, args_.HandleInfos, &in_); err_ != nil {
 			return nil, false, err_
 		}
 		result, err_ := s_.Impl.EnableInterface(args_.Ctx, in_.Id)
-		out_ := stackEnableInterfaceResponse{}
+		out_ := stackWithCtxEnableInterfaceResponse{}
 		out_.Result = result
 		return &out_, true, err_
 	case StackDisableInterfaceOrdinal:
 		fallthrough
 	case StackDisableInterfaceGenOrdinal:
-		in_ := stackDisableInterfaceRequest{}
-		if _, _, err_ := _bindings.UnmarshalWithContext2(args_.Ctx.GetMarshalerContext(), args_.Bytes, args_.HandleInfos, &in_); err_ != nil {
+		in_ := stackWithCtxDisableInterfaceRequest{}
+		marshalerCtx, ok := _bindings.GetMarshalerContext(args_.Ctx)
+		if !ok {
+			return nil, false, _bindings.ErrMissingMarshalerContext
+		}
+		if _, _, err_ := _bindings.UnmarshalWithContext2(marshalerCtx, args_.Bytes, args_.HandleInfos, &in_); err_ != nil {
 			return nil, false, err_
 		}
 		result, err_ := s_.Impl.DisableInterface(args_.Ctx, in_.Id)
-		out_ := stackDisableInterfaceResponse{}
+		out_ := stackWithCtxDisableInterfaceResponse{}
 		out_.Result = result
 		return &out_, true, err_
 	case StackAddInterfaceAddressOrdinal:
 		fallthrough
 	case StackAddInterfaceAddressGenOrdinal:
-		in_ := stackAddInterfaceAddressRequest{}
-		if _, _, err_ := _bindings.UnmarshalWithContext2(args_.Ctx.GetMarshalerContext(), args_.Bytes, args_.HandleInfos, &in_); err_ != nil {
+		in_ := stackWithCtxAddInterfaceAddressRequest{}
+		marshalerCtx, ok := _bindings.GetMarshalerContext(args_.Ctx)
+		if !ok {
+			return nil, false, _bindings.ErrMissingMarshalerContext
+		}
+		if _, _, err_ := _bindings.UnmarshalWithContext2(marshalerCtx, args_.Bytes, args_.HandleInfos, &in_); err_ != nil {
 			return nil, false, err_
 		}
 		result, err_ := s_.Impl.AddInterfaceAddress(args_.Ctx, in_.Id, in_.Addr)
-		out_ := stackAddInterfaceAddressResponse{}
+		out_ := stackWithCtxAddInterfaceAddressResponse{}
 		out_.Result = result
 		return &out_, true, err_
 	case StackDelInterfaceAddressOrdinal:
 		fallthrough
 	case StackDelInterfaceAddressGenOrdinal:
-		in_ := stackDelInterfaceAddressRequest{}
-		if _, _, err_ := _bindings.UnmarshalWithContext2(args_.Ctx.GetMarshalerContext(), args_.Bytes, args_.HandleInfos, &in_); err_ != nil {
+		in_ := stackWithCtxDelInterfaceAddressRequest{}
+		marshalerCtx, ok := _bindings.GetMarshalerContext(args_.Ctx)
+		if !ok {
+			return nil, false, _bindings.ErrMissingMarshalerContext
+		}
+		if _, _, err_ := _bindings.UnmarshalWithContext2(marshalerCtx, args_.Bytes, args_.HandleInfos, &in_); err_ != nil {
 			return nil, false, err_
 		}
 		result, err_ := s_.Impl.DelInterfaceAddress(args_.Ctx, in_.Id, in_.Addr)
-		out_ := stackDelInterfaceAddressResponse{}
+		out_ := stackWithCtxDelInterfaceAddressResponse{}
 		out_.Result = result
 		return &out_, true, err_
 	case StackGetForwardingTableOrdinal:
 		fallthrough
 	case StackGetForwardingTableGenOrdinal:
 		table, err_ := s_.Impl.GetForwardingTable(args_.Ctx)
-		out_ := stackGetForwardingTableResponse{}
+		out_ := stackWithCtxGetForwardingTableResponse{}
 		out_.Table = table
 		return &out_, true, err_
 	case StackAddForwardingEntryOrdinal:
 		fallthrough
 	case StackAddForwardingEntryGenOrdinal:
-		in_ := stackAddForwardingEntryRequest{}
-		if _, _, err_ := _bindings.UnmarshalWithContext2(args_.Ctx.GetMarshalerContext(), args_.Bytes, args_.HandleInfos, &in_); err_ != nil {
+		in_ := stackWithCtxAddForwardingEntryRequest{}
+		marshalerCtx, ok := _bindings.GetMarshalerContext(args_.Ctx)
+		if !ok {
+			return nil, false, _bindings.ErrMissingMarshalerContext
+		}
+		if _, _, err_ := _bindings.UnmarshalWithContext2(marshalerCtx, args_.Bytes, args_.HandleInfos, &in_); err_ != nil {
 			return nil, false, err_
 		}
 		result, err_ := s_.Impl.AddForwardingEntry(args_.Ctx, in_.Entry)
-		out_ := stackAddForwardingEntryResponse{}
+		out_ := stackWithCtxAddForwardingEntryResponse{}
 		out_.Result = result
 		return &out_, true, err_
 	case StackDelForwardingEntryOrdinal:
 		fallthrough
 	case StackDelForwardingEntryGenOrdinal:
-		in_ := stackDelForwardingEntryRequest{}
-		if _, _, err_ := _bindings.UnmarshalWithContext2(args_.Ctx.GetMarshalerContext(), args_.Bytes, args_.HandleInfos, &in_); err_ != nil {
+		in_ := stackWithCtxDelForwardingEntryRequest{}
+		marshalerCtx, ok := _bindings.GetMarshalerContext(args_.Ctx)
+		if !ok {
+			return nil, false, _bindings.ErrMissingMarshalerContext
+		}
+		if _, _, err_ := _bindings.UnmarshalWithContext2(marshalerCtx, args_.Bytes, args_.HandleInfos, &in_); err_ != nil {
 			return nil, false, err_
 		}
 		result, err_ := s_.Impl.DelForwardingEntry(args_.Ctx, in_.Subnet)
-		out_ := stackDelForwardingEntryResponse{}
+		out_ := stackWithCtxDelForwardingEntryResponse{}
 		out_.Result = result
 		return &out_, true, err_
 	case StackEnablePacketFilterOrdinal:
 		fallthrough
 	case StackEnablePacketFilterGenOrdinal:
-		in_ := stackEnablePacketFilterRequest{}
-		if _, _, err_ := _bindings.UnmarshalWithContext2(args_.Ctx.GetMarshalerContext(), args_.Bytes, args_.HandleInfos, &in_); err_ != nil {
+		in_ := stackWithCtxEnablePacketFilterRequest{}
+		marshalerCtx, ok := _bindings.GetMarshalerContext(args_.Ctx)
+		if !ok {
+			return nil, false, _bindings.ErrMissingMarshalerContext
+		}
+		if _, _, err_ := _bindings.UnmarshalWithContext2(marshalerCtx, args_.Bytes, args_.HandleInfos, &in_); err_ != nil {
 			return nil, false, err_
 		}
 		result, err_ := s_.Impl.EnablePacketFilter(args_.Ctx, in_.Id)
-		out_ := stackEnablePacketFilterResponse{}
+		out_ := stackWithCtxEnablePacketFilterResponse{}
 		out_.Result = result
 		return &out_, true, err_
 	case StackDisablePacketFilterOrdinal:
 		fallthrough
 	case StackDisablePacketFilterGenOrdinal:
-		in_ := stackDisablePacketFilterRequest{}
-		if _, _, err_ := _bindings.UnmarshalWithContext2(args_.Ctx.GetMarshalerContext(), args_.Bytes, args_.HandleInfos, &in_); err_ != nil {
+		in_ := stackWithCtxDisablePacketFilterRequest{}
+		marshalerCtx, ok := _bindings.GetMarshalerContext(args_.Ctx)
+		if !ok {
+			return nil, false, _bindings.ErrMissingMarshalerContext
+		}
+		if _, _, err_ := _bindings.UnmarshalWithContext2(marshalerCtx, args_.Bytes, args_.HandleInfos, &in_); err_ != nil {
 			return nil, false, err_
 		}
 		result, err_ := s_.Impl.DisablePacketFilter(args_.Ctx, in_.Id)
-		out_ := stackDisablePacketFilterResponse{}
+		out_ := stackWithCtxDisablePacketFilterResponse{}
 		out_.Result = result
 		return &out_, true, err_
 	case StackEnableIpForwardingOrdinal:
@@ -2184,10 +1721,6 @@ type StackService struct {
 	_bindings.BindingSet
 }
 
-func (s *StackService) Add(impl Stack, c _zx.Channel, onError func(error)) (_bindings.BindingKey, error) {
-	return s.BindingSet.Add(&StackStub{Impl: impl}, c, onError)
-}
-
 func (s *StackService) AddWithCtx(impl StackWithCtx, c _zx.Channel, onError func(error)) (_bindings.BindingKey, error) {
 	return s.BindingSet.Add(&StackWithCtxStub{Impl: impl}, c, onError)
 }
@@ -2200,7 +1733,7 @@ func (s *StackService) EventProxyFor(key _bindings.BindingKey) (*StackEventProxy
 type StackEventProxy _bindings.ChannelProxy
 
 func (p *StackEventProxy) OnInterfaceStatusChange(info InterfaceStatusChange) error {
-	event_ := &stackOnInterfaceStatusChangeResponse{
+	event_ := &stackWithCtxOnInterfaceStatusChangeResponse{
 		Info: info,
 	}
 	return ((*_bindings.ChannelProxy)(p)).Send(StackOnInterfaceStatusChangeGenOrdinal, event_)
@@ -2211,15 +1744,15 @@ const (
 	LogSetLogLevelGenOrdinal uint64 = 0x5fea0a401ca44550
 )
 
-type LogInterface _bindings.ChannelProxy
+type LogWithCtxInterface _bindings.ChannelProxy
 
 // Dynamically set a syslog level.
 // See syslog/logger.go for level definition.
-func (p *LogInterface) SetLogLevel(level LogLevelFilter) (LogSetLogLevelResult, error) {
-	req_ := &logSetLogLevelRequest{
+func (p *LogWithCtxInterface) SetLogLevel(ctx_ _bindings.Context, level LogLevelFilter) (LogSetLogLevelResult, error) {
+	req_ := &logWithCtxSetLogLevelRequest{
 		Level: level,
 	}
-	resp_ := &logSetLogLevelResponse{}
+	resp_ := &logWithCtxSetLogLevelResponse{}
 	err_ := ((*_bindings.ChannelProxy)(p)).Call(LogSetLogLevelGenOrdinal, req_, resp_, LogSetLogLevelOrdinal, LogSetLogLevelGenOrdinal)
 	return resp_.Result, err_
 }
@@ -2232,96 +1765,25 @@ type LogWithCtx interface {
 
 type LogWithCtxTransitionalBase struct{}
 
-type Log interface {
-	// Dynamically set a syslog level.
-	// See syslog/logger.go for level definition.
-	SetLogLevel(level LogLevelFilter) (LogSetLogLevelResult, error)
-}
+type LogWithCtxInterfaceRequest _bindings.InterfaceRequest
 
-type LogTransitionalBase struct{}
-
-type LogInterfaceRequest _bindings.InterfaceRequest
-
-func NewLogInterfaceRequest() (LogInterfaceRequest, *LogInterface, error) {
+func NewLogWithCtxInterfaceRequest() (LogWithCtxInterfaceRequest, *LogWithCtxInterface, error) {
 	req, cli, err := _bindings.NewInterfaceRequest()
-	return LogInterfaceRequest(req), (*LogInterface)(cli), err
+	return LogWithCtxInterfaceRequest(req), (*LogWithCtxInterface)(cli), err
 }
 
 // Implements ServiceRequest.
-func (_ LogInterfaceRequest) Name() string {
+func (_ LogWithCtxInterfaceRequest) Name() string {
 	return "fuchsia.net.stack.Log"
 }
-func (c LogInterfaceRequest) ToChannel() _zx.Channel {
+func (c LogWithCtxInterfaceRequest) ToChannel() _zx.Channel {
 	return c.Channel
 }
 
 const LogName = "fuchsia.net.stack.Log"
 
-type LogStub struct {
-	Impl Log
-}
-
-func (s_ *LogStub) DispatchImpl(ctx_ _bindings.Context, ordinal_ uint64, data_ []byte, handles_ []_zx.Handle) (_bindings.Message, bool, error) {
-	return s_.DispatchImplWithCtx(ordinal_, ctx_.GetMarshalerContext(), data_, handles_)
-}
-
-func (s_ *LogStub) DispatchImplWithCtx(ordinal_ uint64, ctx_ _bindings.MarshalerContext, data_ []byte, handles_ []_zx.Handle) (_bindings.Message, bool, error) {
-	switch ordinal_ {
-	case LogSetLogLevelOrdinal:
-		fallthrough
-	case LogSetLogLevelGenOrdinal:
-		in_ := logSetLogLevelRequest{}
-		if _, _, err_ := _bindings.UnmarshalWithContext(ctx_, data_, handles_, &in_); err_ != nil {
-			return nil, false, err_
-		}
-		result, err_ := s_.Impl.SetLogLevel(in_.Level)
-		out_ := logSetLogLevelResponse{}
-		out_.Result = result
-		return &out_, true, err_
-	}
-	return nil, false, _bindings.ErrUnknownOrdinal
-}
-
-func (s_ *LogStub) Dispatch(args_ _bindings.DispatchArgs) (_bindings.Message, bool, error) {
-	return s_.DispatchImplWithCtx2(args_.Ordinal, args_.Ctx.GetMarshalerContext(), args_.Bytes, args_.HandleInfos)
-}
-
-func (s_ *LogStub) DispatchImplWithCtx2(ordinal_ uint64, ctx_ _bindings.MarshalerContext, data_ []byte, handleInfos_ []_zx.HandleInfo) (_bindings.Message, bool, error) {
-	switch ordinal_ {
-	case LogSetLogLevelOrdinal:
-		fallthrough
-	case LogSetLogLevelGenOrdinal:
-		in_ := logSetLogLevelRequest{}
-		if _, _, err_ := _bindings.UnmarshalWithContext2(ctx_, data_, handleInfos_, &in_); err_ != nil {
-			return nil, false, err_
-		}
-		result, err_ := s_.Impl.SetLogLevel(in_.Level)
-		out_ := logSetLogLevelResponse{}
-		out_.Result = result
-		return &out_, true, err_
-	}
-	return nil, false, _bindings.ErrUnknownOrdinal
-}
-
 type LogWithCtxStub struct {
 	Impl LogWithCtx
-}
-
-func (s_ *LogWithCtxStub) DispatchImpl(ctx_ _bindings.Context, ordinal_ uint64, data_ []byte, handles_ []_zx.Handle) (_bindings.Message, bool, error) {
-	switch ordinal_ {
-	case LogSetLogLevelOrdinal:
-		fallthrough
-	case LogSetLogLevelGenOrdinal:
-		in_ := logSetLogLevelRequest{}
-		if _, _, err_ := _bindings.UnmarshalWithContext(ctx_.GetMarshalerContext(), data_, handles_, &in_); err_ != nil {
-			return nil, false, err_
-		}
-		result, err_ := s_.Impl.SetLogLevel(ctx_, in_.Level)
-		out_ := logSetLogLevelResponse{}
-		out_.Result = result
-		return &out_, true, err_
-	}
-	return nil, false, _bindings.ErrUnknownOrdinal
 }
 
 func (s_ *LogWithCtxStub) Dispatch(args_ _bindings.DispatchArgs) (_bindings.Message, bool, error) {
@@ -2329,12 +1791,16 @@ func (s_ *LogWithCtxStub) Dispatch(args_ _bindings.DispatchArgs) (_bindings.Mess
 	case LogSetLogLevelOrdinal:
 		fallthrough
 	case LogSetLogLevelGenOrdinal:
-		in_ := logSetLogLevelRequest{}
-		if _, _, err_ := _bindings.UnmarshalWithContext2(args_.Ctx.GetMarshalerContext(), args_.Bytes, args_.HandleInfos, &in_); err_ != nil {
+		in_ := logWithCtxSetLogLevelRequest{}
+		marshalerCtx, ok := _bindings.GetMarshalerContext(args_.Ctx)
+		if !ok {
+			return nil, false, _bindings.ErrMissingMarshalerContext
+		}
+		if _, _, err_ := _bindings.UnmarshalWithContext2(marshalerCtx, args_.Bytes, args_.HandleInfos, &in_); err_ != nil {
 			return nil, false, err_
 		}
 		result, err_ := s_.Impl.SetLogLevel(args_.Ctx, in_.Level)
-		out_ := logSetLogLevelResponse{}
+		out_ := logWithCtxSetLogLevelResponse{}
 		out_.Result = result
 		return &out_, true, err_
 	}
@@ -2343,10 +1809,6 @@ func (s_ *LogWithCtxStub) Dispatch(args_ _bindings.DispatchArgs) (_bindings.Mess
 
 type LogService struct {
 	_bindings.BindingSet
-}
-
-func (s *LogService) Add(impl Log, c _zx.Channel, onError func(error)) (_bindings.BindingKey, error) {
-	return s.BindingSet.Add(&LogStub{Impl: impl}, c, onError)
 }
 
 func (s *LogService) AddWithCtx(impl LogWithCtx, c _zx.Channel, onError func(error)) (_bindings.BindingKey, error) {
