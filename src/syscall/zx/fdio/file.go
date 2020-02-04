@@ -10,6 +10,7 @@ import (
 	"syscall/zx"
 	"syscall/zx/fidl"
 	"syscall/zx/io"
+	"syscall/zx/mem"
 )
 
 var _ FDIO = (*FileWithCtx)(nil)
@@ -145,28 +146,38 @@ func (f *FileWithCtx) Truncate(length uint64) error {
 	return zxStatusToError(status, err, "io.file.Truncate")
 }
 
-// File is a wrapper around a FileInterface which implements FDIO.
+// XXX File is in the process of being migrated to FileWithCtx and only exists
+// because there are users asserting against its type. It should not be used
+// and will be removed soon.
 type File struct {
-	Node
+	NodeWithCtx
 	Event zx.Event
 }
 
+type FileInterfaceWrapper struct {
+	*io.FileWithCtxInterface
+}
+
+func (fio *FileInterfaceWrapper) GetBuffer(flags uint32) (int32, *mem.Buffer, error) {
+	return fio.FileWithCtxInterface.GetBuffer(fidl.Background(), flags)
+}
+
 // FileInterface returns the underlying File FIDL interface.
-func (f *File) FileInterface() *io.FileInterface {
-	return (*io.FileInterface)(f.Node.NodeInterface)
+func (f *File) FileInterface() *FileInterfaceWrapper {
+	return &FileInterfaceWrapper{(*io.FileWithCtxInterface)(f.NodeWithCtx.NodeWithCtxInterface)}
 }
 
 // Handles returns all the underlying handles for this file,
 // which is the control channel and an event.
 func (f *File) Handles() []zx.Handle {
-	return append(f.Node.Handles(), zx.Handle(f.Event))
+	return append(f.NodeWithCtx.Handles(), zx.Handle(f.Event))
 }
 
 // Close closes all the control channel and event associated with the file
 // object.
 func (f *File) Close() error {
 	defer f.Event.Close()
-	return f.Node.Close()
+	return f.NodeWithCtx.Close()
 }
 
 // read reads data from a File. If off == -1 then it does a read
@@ -182,9 +193,10 @@ func (f *File) read(data []byte, off int64) (int, error) {
 		var out []byte
 		var err error
 		if off == -1 {
-			status, out, err = f.FileInterface().Read(uint64(bytesToRead))
+			status, out, err = f.FileInterface().Read(fidl.Background(), uint64(bytesToRead))
 		} else {
 			status, out, err = f.FileInterface().ReadAt(
+				fidl.Background(),
 				uint64(bytesToRead),
 				uint64(int64(ptr)+off),
 			)
@@ -231,10 +243,12 @@ func (f *File) write(data []byte, off int64) (int, error) {
 		var err error
 		if off == -1 {
 			status, written, err = f.FileInterface().Write(
+				fidl.Background(),
 				data[ptr : ptr+bytesToWrite],
 			)
 		} else {
 			status, written, err = f.FileInterface().WriteAt(
+				fidl.Background(),
 				data[ptr:ptr+bytesToWrite],
 				uint64(int64(ptr)+off),
 			)
@@ -265,7 +279,7 @@ func (f *File) WriteAt(data []byte, off int64) (int, error) {
 
 // Seek moves the read/write head offset of the File.
 func (f *File) Seek(offset int64, whence int) (int64, error) {
-	status, off, err := f.FileInterface().Seek(offset, io.SeekOrigin(whence))
+	status, off, err := f.FileInterface().Seek(fidl.Background(), offset, io.SeekOrigin(whence))
 	if err != nil {
 		return -1, err
 	} else if zx.Status(status) != zx.ErrOk {
@@ -276,7 +290,7 @@ func (f *File) Seek(offset int64, whence int) (int64, error) {
 
 // Truncate truncates a File.
 func (f *File) Truncate(length uint64) error {
-	status, err := f.FileInterface().Truncate(length)
+	status, err := f.FileInterface().Truncate(fidl.Background(), length)
 	if err != nil {
 		return err
 	} else if zx.Status(status) != zx.ErrOk {
