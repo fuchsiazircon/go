@@ -84,17 +84,17 @@ func dialFuchsia(ctx context.Context, net string, laddr, raddr sockaddr) (fd *ne
 		sotype = syscall.SOCK_DGRAM
 	}
 
-	var sp socket.ProviderInterface
+	var sp socket.ProviderWithCtxInterface
 	// Wait for the network stack to publish the socket device.
 	// See similar logic in zircon/system/ulib/fdio/bsdsocket.c.
 	for i := 0; i < 40; i++ {
 		if h := getProvider(); h.IsValid() {
-			sp = socket.ProviderInterface(fidl.ChannelProxy{Channel: zx.Channel(h)})
+			sp = socket.ProviderWithCtxInterface(fidl.ChannelProxy{Channel: zx.Channel(h)})
 			break
 		}
 		time.Sleep(250 * time.Millisecond)
 	}
-	result, err := sp.Socket2(int16(family), int16(sotype), syscall.IPPROTO_IP)
+	result, err := sp.Socket2(fidl.Background(), int16(family), int16(sotype), syscall.IPPROTO_IP)
 	if err != nil {
 		return nil, err
 	}
