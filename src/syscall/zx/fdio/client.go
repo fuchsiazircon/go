@@ -23,9 +23,9 @@ func ServiceConnectAt(dir zx.Handle, path string, h zx.Handle) error {
 		return &zx.Error{Status: zx.ErrInvalidArgs, Text: "fdio.ServiceConnectAt"}
 	}
 	// Open the path on the remote.
-	iface := (*io.DirectoryInterface)(&fidl.ChannelProxy{Channel: zx.Channel(dir)})
-	req := io.NodeInterfaceRequest(fidl.InterfaceRequest{Channel: zx.Channel(h)})
-	err := iface.Open(io.OpenRightReadable|io.OpenRightWritable, 0755, path, req)
+	iface := (*io.DirectoryWithCtxInterface)(&fidl.ChannelProxy{Channel: zx.Channel(dir)})
+	req := io.NodeWithCtxInterfaceRequest(fidl.InterfaceRequest{Channel: zx.Channel(h)})
+	err := iface.Open(fidl.Background(), io.OpenRightReadable|io.OpenRightWritable, 0755, path, req)
 	if err != nil {
 		h.Close()
 		return err

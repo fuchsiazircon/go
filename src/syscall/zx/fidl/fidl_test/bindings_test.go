@@ -19,19 +19,19 @@ import (
 
 type Test1Impl struct{}
 
-func (t *Test1Impl) Echo(s *string) (*string, error) {
+func (t *Test1Impl) Echo(_ Context, s *string) (*string, error) {
 	return s, nil
 }
 
-func (t *Test1Impl) NoResponse() error {
+func (t *Test1Impl) NoResponse(Context) error {
 	return nil
 }
 
-func (t *Test1Impl) EmptyResponse() error {
+func (t *Test1Impl) EmptyResponse(Context) error {
 	return nil
 }
 
-func (t *Test1Impl) EchoHandleRights(h zx.Port) (uint32, error) {
+func (t *Test1Impl) EchoHandleRights(_ Context, h zx.Port) (uint32, error) {
 	infoHandleBasic, err := h.Handle().GetInfoHandleBasic()
 	return uint32(infoHandleBasic.Rights), err
 }
@@ -49,7 +49,7 @@ func TestBindingSize(t *testing.T) {
 	if got, want := server.Size(), 0; got != want {
 		t.Fatalf("got server.Size() = %d, want %d", got, want)
 	}
-	key, err := server.Add(&Test1Impl{}, serverEnd, nil)
+	key, err := server.AddWithCtx(&Test1Impl{}, serverEnd, nil)
 	if err != nil {
 		t.Fatalf("could not add to server: %v", err)
 	}
@@ -88,7 +88,7 @@ func TestEmptyWriteErrors(t *testing.T) {
 	}
 
 	server := Test1Service{}
-	if _, err := server.Add(&Test1Impl{}, sh, errFunc); err != nil {
+	if _, err := server.AddWithCtx(&Test1Impl{}, sh, errFunc); err != nil {
 		t.Fatalf("could not add to server: %v", err)
 	}
 
@@ -112,9 +112,9 @@ func TestEcho(t *testing.T) {
 	if err != nil {
 		t.Fatal(err)
 	}
-	client := Test1Interface(ChannelProxy{Channel: ch})
+	client := Test1WithCtxInterface(ChannelProxy{Channel: ch})
 	server := Test1Service{}
-	clientKey, err := server.Add(&Test1Impl{}, sh, nil)
+	clientKey, err := server.AddWithCtx(&Test1Impl{}, sh, nil)
 	if err != nil {
 		t.Fatal(err)
 	}
@@ -122,7 +122,7 @@ func TestEcho(t *testing.T) {
 
 	t.Run("Basic", func(t *testing.T) {
 		str := "Hello World!"
-		r, err := client.Echo(&str)
+		r, err := client.Echo(Background(), &str)
 		if err != nil {
 			t.Fatal(err)
 		}
@@ -135,14 +135,14 @@ func TestEcho(t *testing.T) {
 	})
 
 	t.Run("NoResponse", func(t *testing.T) {
-		err := client.NoResponse()
+		err := client.NoResponse(Background())
 		if err != nil {
 			t.Fatal(err)
 		}
 	})
 
 	t.Run("EmptyResponse", func(t *testing.T) {
-		err := client.EmptyResponse()
+		err := client.EmptyResponse(Background())
 		if err != nil {
 			t.Fatal(err)
 		}
@@ -153,7 +153,7 @@ func TestEcho(t *testing.T) {
 		done := make(chan struct{})
 		// Spin up goroutine with waiting client.
 		go func() {
-			s, err := client.ExpectSurprise()
+			s, err := client.ExpectSurprise(Background())
 			if err != nil {
 				t.Fatal(err)
 			}
@@ -193,7 +193,7 @@ func TestEcho(t *testing.T) {
 		if !handleInfo.Rights.ProperSupersetOf(expectedRights) {
 			t.Fatalf("expected to initially have strictly more rights than the reduced right set")
 		}
-		rights, err := client.EchoHandleRights(port)
+		rights, err := client.EchoHandleRights(Background(), port)
 		if err != nil {
 			t.Fatal(err)
 		}
@@ -223,7 +223,7 @@ func TestEcho(t *testing.T) {
 		if handleInfo.Rights != reducedRights {
 			t.Fatalf("expected reduced rights. got %v, want %v", handleInfo.Rights, reducedRights)
 		}
-		_, err = client.EchoHandleRights(port)
+		_, err = client.EchoHandleRights(Background(), port)
 		if err == nil || !strings.Contains(err.Error(), "ErrInvalidArgs: zx.Channel.WriteEtc") {
 			t.Fatalf("expected InvalidArgs error when calling WriteEtc with too few rights")
 		}
@@ -333,7 +333,7 @@ func TestMagicNumberCheck(t *testing.T) {
 	}
 	server := Test1Service{}
 	var serverErr error
-	if _, err := server.Add(&Test1Impl{}, sh, func(e error) { serverErr = e }); err != nil {
+	if _, err := server.AddWithCtx(&Test1Impl{}, sh, func(e error) { serverErr = e }); err != nil {
 		t.Fatal(err)
 	}
 	go Serve()

@@ -19,10 +19,6 @@ type Directory struct {
 	Node
 }
 
-func NewDirectory(proxy *io.DirectoryAdminInterface) *Directory {
-	return &Directory{Node: Node{NodeWithCtxInterface: (*io.NodeWithCtxInterface)(proxy)}}
-}
-
 func NewDirectoryWithCtx(proxy *io.DirectoryAdminWithCtxInterface) *Directory {
 	return &Directory{Node: Node{NodeWithCtxInterface: (*io.NodeWithCtxInterface)(proxy)}}
 }
