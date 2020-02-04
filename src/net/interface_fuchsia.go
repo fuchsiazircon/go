@@ -8,6 +8,7 @@ import (
 	"sync"
 	"syscall/zx"
 	"syscall/zx/fdio"
+	"syscall/zx/fidl"
 	"syscall/zx/net/stack"
 )
 
@@ -18,21 +19,21 @@ var stackHandle struct {
 	}
 }
 
-func stackClient() (stack.StackInterface, error) {
+func stackClient() (stack.StackWithCtxInterface, error) {
 	stackHandle.mu.Lock()
 	defer stackHandle.mu.Unlock()
 
 	if stackHandle.mu.h == zx.HandleInvalid {
 		local, remote, err := zx.NewChannel(0)
 		if err != nil {
-			return stack.StackInterface{}, err
+			return stack.StackWithCtxInterface{}, err
 		}
 		if err := fdio.ServiceConnect("/svc/"+stack.StackName, zx.Handle(remote)); err != nil {
-			return stack.StackInterface{}, err
+			return stack.StackWithCtxInterface{}, err
 		}
 		stackHandle.mu.h = zx.Handle(local)
 	}
-	return stack.StackInterface{Channel: zx.Channel(stackHandle.mu.h)}, nil
+	return stack.StackWithCtxInterface{Channel: zx.Channel(stackHandle.mu.h)}, nil
 }
 
 // If the ifindex is zero, interfaceTable returns mappings of all
@@ -42,7 +43,7 @@ func interfaceTable(ifindex int) ([]Interface, error) {
 	if err != nil {
 		return nil, err
 	}
-	ifInfos, err := c.ListInterfaces()
+	ifInfos, err := c.ListInterfaces(fidl.Background())
 	if err != nil {
 		return nil, err
 	}

@@ -364,10 +364,10 @@ func general() []example {
 
 		// interfaces
 		{"interface1", &TestInterface1{
-			A: Test1Interface(ChannelProxy{Channel: h0}),
-			B: Test1Interface(ChannelProxy{Channel: zx.Channel(zx.HandleInvalid)}),
-			C: Test1InterfaceRequest(InterfaceRequest{Channel: h1}),
-			D: Test1InterfaceRequest(InterfaceRequest{
+			A: Test1WithCtxInterface(ChannelProxy{Channel: h0}),
+			B: Test1WithCtxInterface(ChannelProxy{Channel: zx.Channel(zx.HandleInvalid)}),
+			C: Test1WithCtxInterfaceRequest(InterfaceRequest{Channel: h1}),
+			D: Test1WithCtxInterfaceRequest(InterfaceRequest{
 				Channel: zx.Channel(zx.HandleInvalid),
 			}),
 		}, 16},
@@ -676,7 +676,7 @@ func TestAllManualSuccessCases(t *testing.T) {
 				Name:            "ethp0003",
 				IpAddressConfig: ipAddressConfig,
 			},
-			Device: EthernetDeviceInterface{Channel: zx.Channel(0xdeadbeef)},
+			Device: EthernetDeviceWithCtxInterface{Channel: zx.Channel(0xdeadbeef)},
 		},
 		bytes: []byte{
 			0x24, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, // topological_path
@@ -713,7 +713,7 @@ func TestAllManualSuccessCases(t *testing.T) {
 				FetchIfAbsent:    true,
 				AllowOldVersions: true,
 			},
-			Dir: EthernetDeviceInterfaceRequest{Channel: zx.Channel(0xdeadbeef)},
+			Dir: EthernetDeviceWithCtxInterfaceRequest{Channel: zx.Channel(0xdeadbeef)},
 		},
 		bytes: []byte{
 			0x01, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, // package url size
