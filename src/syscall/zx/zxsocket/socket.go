@@ -12,6 +12,7 @@ import (
 	"syscall"
 	"syscall/zx"
 	"syscall/zx/fdio"
+	"syscall/zx/fidl"
 	fidlIo "syscall/zx/io"
 	"syscall/zx/mxnet"
 	"syscall/zx/posix/socket"
@@ -41,8 +42,8 @@ type Socket interface {
 }
 
 // NewSocket creates a new Socket.
-func NewSocket(base *socket.BaseSocketInterface) (Socket, error) {
-	info, err := base.Describe()
+func NewSocket(base *socket.BaseSocketWithCtxInterface) (Socket, error) {
+	info, err := base.Describe(fidl.Background())
 	if err != nil {
 		return nil, err
 	}
@@ -51,12 +52,12 @@ func NewSocket(base *socket.BaseSocketInterface) (Socket, error) {
 		return nil, &zx.Error{Status: zx.ErrInternal, Text: "zxsocket.NewSocket"}
 	case fidlIo.NodeInfoDatagramSocket:
 		return &DatagramSocket{
-			client: socket.DatagramSocketInterface{Channel: base.Channel},
+			client: socket.DatagramSocketWithCtxInterface{Channel: base.Channel},
 			event:  info.DatagramSocket.Event,
 		}, nil
 	case fidlIo.NodeInfoStreamSocket:
 		return &StreamSocket{
-			client: socket.StreamSocketInterface{Channel: base.Channel},
+			client: socket.StreamSocketWithCtxInterface{Channel: base.Channel},
 			socket: info.StreamSocket.Socket,
 		}, nil
 	default:
@@ -118,19 +119,19 @@ func (*stub) Rewind() error {
 	return &zx.Error{Status: zx.ErrNotSupported, Text: "zxsocket.Socket.Rewind"}
 }
 
-func clone(client socket.BaseSocket) (Socket, error) {
-	req, obj, err := fidlIo.NewNodeInterfaceRequest()
+func clone(client socket.BaseSocketWithCtx) (Socket, error) {
+	req, obj, err := fidlIo.NewNodeWithCtxInterfaceRequest()
 	if err != nil {
 		return nil, err
 	}
-	if err := client.Clone(0, req); err != nil {
+	if err := client.Clone(fidl.Background(), 0, req); err != nil {
 		return nil, err
 	}
-	return NewSocket((*socket.BaseSocketInterface)(obj))
+	return NewSocket((*socket.BaseSocketWithCtxInterface)(obj))
 }
 
-func bind(client socket.BaseSocket, addr []byte) error {
-	result, err := client.Bind(addr)
+func bind(client socket.BaseSocketWithCtx, addr []byte) error {
+	result, err := client.Bind(fidl.Background(), addr)
 	if err != nil {
 		return err
 	}
@@ -144,8 +145,8 @@ func bind(client socket.BaseSocket, addr []byte) error {
 	}
 }
 
-func connect(client socket.BaseSocket, addr []byte) error {
-	result, err := client.Connect(addr)
+func connect(client socket.BaseSocketWithCtx, addr []byte) error {
+	result, err := client.Connect(fidl.Background(), addr)
 	if err != nil {
 		return err
 	}
@@ -159,8 +160,8 @@ func connect(client socket.BaseSocket, addr []byte) error {
 	}
 }
 
-func getPeerName(client socket.BaseSocket) (mxnet.Addr, uint16, error) {
-	result, err := client.GetPeerName()
+func getPeerName(client socket.BaseSocketWithCtx) (mxnet.Addr, uint16, error) {
+	result, err := client.GetPeerName(fidl.Background())
 	if err != nil {
 		return "", 0, err
 	}
@@ -174,8 +175,8 @@ func getPeerName(client socket.BaseSocket) (mxnet.Addr, uint16, error) {
 	}
 }
 
-func getSockName(client socket.BaseSocket) (mxnet.Addr, uint16, error) {
-	result, err := client.GetSockName()
+func getSockName(client socket.BaseSocketWithCtx) (mxnet.Addr, uint16, error) {
+	result, err := client.GetSockName(fidl.Background())
 	if err != nil {
 		return "", 0, err
 	}
@@ -189,8 +190,8 @@ func getSockName(client socket.BaseSocket) (mxnet.Addr, uint16, error) {
 	}
 }
 
-func setSockOpt(client socket.BaseSocket, level int16, optname int16, optval []uint8) error {
-	result, err := client.SetSockOpt(level, optname, optval)
+func setSockOpt(client socket.BaseSocketWithCtx, level int16, optname int16, optval []uint8) error {
+	result, err := client.SetSockOpt(fidl.Background(), level, optname, optval)
 	if err != nil {
 		return err
 	}
@@ -235,8 +236,8 @@ func (err *closeError) Error() string {
 	return errStr
 }
 
-func closeBase(client socket.BaseSocket) error {
-	status, err := client.Close()
+func closeBase(client socket.BaseSocketWithCtx) error {
+	status, err := client.Close(fidl.Background())
 	if err != nil {
 		return err
 	}
@@ -250,7 +251,7 @@ func closeBase(client socket.BaseSocket) error {
 type DatagramSocket struct {
 	stub
 
-	client socket.DatagramSocketInterface
+	client socket.DatagramSocketWithCtxInterface
 	event  zx.Handle
 }
 
@@ -286,7 +287,7 @@ func (s *DatagramSocket) SetSockOpt(level int16, optname int16, optval []uint8) 
 
 func (s *DatagramSocket) recvMsg(addrLen, dataLen uint32) (addr, data []byte, err error) {
 	for {
-		result, err := s.client.RecvMsg(addrLen, dataLen, 0, 0)
+		result, err := s.client.RecvMsg(fidl.Background(), addrLen, dataLen, 0, 0)
 		if err != nil {
 			return nil, nil, err
 		}
@@ -331,7 +332,7 @@ func (s *DatagramSocket) RecvMsg(maxLen int) (b []byte, flags int, address strin
 }
 
 func (s *DatagramSocket) sendMsg(addr, data []byte) (int, error) {
-	result, err := s.client.SendMsg(addr, [][]byte{data}, nil, 0)
+	result, err := s.client.SendMsg(fidl.Background(), addr, [][]byte{data}, nil, 0)
 	if err != nil {
 		return 0, err
 	}
@@ -381,7 +382,7 @@ func (s *DatagramSocket) Write(data []byte) (int, error) {
 type StreamSocket struct {
 	stub
 
-	client socket.StreamSocketInterface
+	client socket.StreamSocketWithCtxInterface
 	socket zx.Socket
 }
 
@@ -417,7 +418,7 @@ func (s *StreamSocket) SetSockOpt(level int16, optname int16, optval []uint8) er
 
 // Accept accepts an incoming connection.
 func (s *StreamSocket) Accept(flags int16) (*StreamSocket, error) {
-	result, err := s.client.Accept(flags)
+	result, err := s.client.Accept(fidl.Background(), flags)
 	if err != nil {
 		return nil, err
 	}
@@ -425,7 +426,7 @@ func (s *StreamSocket) Accept(flags int16) (*StreamSocket, error) {
 	case socket.StreamSocketAcceptResultErr:
 		return nil, syscall.Errno(result.Err)
 	case socket.StreamSocketAcceptResultResponse:
-		newS, err := NewSocket(&socket.BaseSocketInterface{Channel: result.Response.S.Channel})
+		newS, err := NewSocket(&socket.BaseSocketWithCtxInterface{Channel: result.Response.S.Channel})
 		if err != nil {
 			return nil, err
 		}
@@ -437,7 +438,7 @@ func (s *StreamSocket) Accept(flags int16) (*StreamSocket, error) {
 
 // Listen begins listening for incoming connections.
 func (s *StreamSocket) Listen(backlog int16) error {
-	result, err := s.client.Listen(backlog)
+	result, err := s.client.Listen(fidl.Background(), backlog)
 	if err != nil {
 		return err
 	}
