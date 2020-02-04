@@ -21,10 +21,6 @@ type File struct {
 	Event zx.Event
 }
 
-func NewFile(proxy *io.FileInterface, event zx.Event) *File {
-	return &File{Node: Node{NodeWithCtxInterface: (*io.NodeWithCtxInterface)(proxy)}, Event: event}
-}
-
 func NewFileWithCtx(proxy *io.FileWithCtxInterface, event zx.Event) *File {
 	return &File{Node: Node{NodeWithCtxInterface: (*io.NodeWithCtxInterface)(proxy)}, Event: event}
 }
