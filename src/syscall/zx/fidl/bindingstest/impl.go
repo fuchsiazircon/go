@@ -14,7 +14,9 @@ import (
 )
 
 const (
-	KMaxBuf uint64 = 8192
+	KMaxBuf          uint64 = 8192
+	ZxRightDuplicate int32  = 1
+	ZxRightTransfer  int32  = 2
 )
 
 type TestUcharEnum uint8
@@ -631,6 +633,17 @@ var _mtest1SurpriseResponse = _bindings.CreateLazyMarshaler(test1SurpriseRespons
 
 func (msg *test1SurpriseResponse) Marshaler() _bindings.Marshaler {
 	return _mtest1SurpriseResponse
+}
+
+type restrictedHandleRightsSendHandleRequest struct {
+	_                struct{} `fidl:"s" fidl_size_v1:"8" fidl_alignment_v1:"8"`
+	RestrictedHandle _zx.Port `fidl:"0,0" fidl_offset_v1:"0" fidl_handle_rights:"3"`
+}
+
+var _mrestrictedHandleRightsSendHandleRequest = _bindings.CreateLazyMarshaler(restrictedHandleRightsSendHandleRequest{})
+
+func (msg *restrictedHandleRightsSendHandleRequest) Marshaler() _bindings.Marshaler {
+	return _mrestrictedHandleRightsSendHandleRequest
 }
 
 type I_union1Tag uint64
@@ -1534,3 +1547,132 @@ func (s *EthernetDeviceService) EventProxyFor(key _bindings.BindingKey) (*Ethern
 }
 
 type EthernetDeviceEventProxy _bindings.ChannelProxy
+
+const (
+	RestrictedHandleRightsSendHandleOrdinal    uint64 = 0x47341f700000000
+	RestrictedHandleRightsSendHandleGenOrdinal uint64 = 0x2da7aa1c6ff2125c
+)
+
+type RestrictedHandleRightsInterface _bindings.ChannelProxy
+
+func (p *RestrictedHandleRightsInterface) SendHandle(restrictedHandle _zx.Port) error {
+	req_ := &restrictedHandleRightsSendHandleRequest{
+		RestrictedHandle: restrictedHandle,
+	}
+	err_ := ((*_bindings.ChannelProxy)(p)).Send(RestrictedHandleRightsSendHandleGenOrdinal, req_)
+	return err_
+}
+
+type RestrictedHandleRightsWithCtx interface {
+	SendHandle(ctx_ _bindings.Context, restrictedHandle _zx.Port) error
+}
+
+type RestrictedHandleRightsWithCtxTransitionalBase struct{}
+
+type RestrictedHandleRights interface {
+	SendHandle(restrictedHandle _zx.Port) error
+}
+
+type RestrictedHandleRightsTransitionalBase struct{}
+
+type RestrictedHandleRightsInterfaceRequest _bindings.InterfaceRequest
+
+func NewRestrictedHandleRightsInterfaceRequest() (RestrictedHandleRightsInterfaceRequest, *RestrictedHandleRightsInterface, error) {
+	req, cli, err := _bindings.NewInterfaceRequest()
+	return RestrictedHandleRightsInterfaceRequest(req), (*RestrictedHandleRightsInterface)(cli), err
+}
+
+type RestrictedHandleRightsStub struct {
+	Impl RestrictedHandleRights
+}
+
+func (s_ *RestrictedHandleRightsStub) DispatchImpl(ctx_ _bindings.Context, ordinal_ uint64, data_ []byte, handles_ []_zx.Handle) (_bindings.Message, bool, error) {
+	return s_.DispatchImplWithCtx(ordinal_, ctx_.GetMarshalerContext(), data_, handles_)
+}
+
+func (s_ *RestrictedHandleRightsStub) DispatchImplWithCtx(ordinal_ uint64, ctx_ _bindings.MarshalerContext, data_ []byte, handles_ []_zx.Handle) (_bindings.Message, bool, error) {
+	switch ordinal_ {
+	case RestrictedHandleRightsSendHandleOrdinal:
+		fallthrough
+	case RestrictedHandleRightsSendHandleGenOrdinal:
+		in_ := restrictedHandleRightsSendHandleRequest{}
+		if _, _, err_ := _bindings.UnmarshalWithContext(ctx_, data_, handles_, &in_); err_ != nil {
+			return nil, false, err_
+		}
+		err_ := s_.Impl.SendHandle(in_.RestrictedHandle)
+		return nil, false, err_
+	}
+	return nil, false, _bindings.ErrUnknownOrdinal
+}
+
+func (s_ *RestrictedHandleRightsStub) Dispatch(args_ _bindings.DispatchArgs) (_bindings.Message, bool, error) {
+	return s_.DispatchImplWithCtx2(args_.Ordinal, args_.Ctx.GetMarshalerContext(), args_.Bytes, args_.HandleInfos)
+}
+
+func (s_ *RestrictedHandleRightsStub) DispatchImplWithCtx2(ordinal_ uint64, ctx_ _bindings.MarshalerContext, data_ []byte, handleInfos_ []_zx.HandleInfo) (_bindings.Message, bool, error) {
+	switch ordinal_ {
+	case RestrictedHandleRightsSendHandleOrdinal:
+		fallthrough
+	case RestrictedHandleRightsSendHandleGenOrdinal:
+		in_ := restrictedHandleRightsSendHandleRequest{}
+		if _, _, err_ := _bindings.UnmarshalWithContext2(ctx_, data_, handleInfos_, &in_); err_ != nil {
+			return nil, false, err_
+		}
+		err_ := s_.Impl.SendHandle(in_.RestrictedHandle)
+		return nil, false, err_
+	}
+	return nil, false, _bindings.ErrUnknownOrdinal
+}
+
+type RestrictedHandleRightsWithCtxStub struct {
+	Impl RestrictedHandleRightsWithCtx
+}
+
+func (s_ *RestrictedHandleRightsWithCtxStub) DispatchImpl(ctx_ _bindings.Context, ordinal_ uint64, data_ []byte, handles_ []_zx.Handle) (_bindings.Message, bool, error) {
+	switch ordinal_ {
+	case RestrictedHandleRightsSendHandleOrdinal:
+		fallthrough
+	case RestrictedHandleRightsSendHandleGenOrdinal:
+		in_ := restrictedHandleRightsSendHandleRequest{}
+		if _, _, err_ := _bindings.UnmarshalWithContext(ctx_.GetMarshalerContext(), data_, handles_, &in_); err_ != nil {
+			return nil, false, err_
+		}
+		err_ := s_.Impl.SendHandle(ctx_, in_.RestrictedHandle)
+		return nil, false, err_
+	}
+	return nil, false, _bindings.ErrUnknownOrdinal
+}
+
+func (s_ *RestrictedHandleRightsWithCtxStub) Dispatch(args_ _bindings.DispatchArgs) (_bindings.Message, bool, error) {
+	switch args_.Ordinal {
+	case RestrictedHandleRightsSendHandleOrdinal:
+		fallthrough
+	case RestrictedHandleRightsSendHandleGenOrdinal:
+		in_ := restrictedHandleRightsSendHandleRequest{}
+		if _, _, err_ := _bindings.UnmarshalWithContext2(args_.Ctx.GetMarshalerContext(), args_.Bytes, args_.HandleInfos, &in_); err_ != nil {
+			return nil, false, err_
+		}
+		err_ := s_.Impl.SendHandle(args_.Ctx, in_.RestrictedHandle)
+		return nil, false, err_
+	}
+	return nil, false, _bindings.ErrUnknownOrdinal
+}
+
+type RestrictedHandleRightsService struct {
+	_bindings.BindingSet
+}
+
+func (s *RestrictedHandleRightsService) Add(impl RestrictedHandleRights, c _zx.Channel, onError func(error)) (_bindings.BindingKey, error) {
+	return s.BindingSet.Add(&RestrictedHandleRightsStub{Impl: impl}, c, onError)
+}
+
+func (s *RestrictedHandleRightsService) AddWithCtx(impl RestrictedHandleRightsWithCtx, c _zx.Channel, onError func(error)) (_bindings.BindingKey, error) {
+	return s.BindingSet.Add(&RestrictedHandleRightsWithCtxStub{Impl: impl}, c, onError)
+}
+
+func (s *RestrictedHandleRightsService) EventProxyFor(key _bindings.BindingKey) (*RestrictedHandleRightsEventProxy, bool) {
+	pxy, err := s.BindingSet.ProxyFor(key)
+	return (*RestrictedHandleRightsEventProxy)(pxy), err
+}
+
+type RestrictedHandleRightsEventProxy _bindings.ChannelProxy

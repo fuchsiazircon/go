@@ -306,3 +306,92 @@ func TestMagicNumberCheck(t *testing.T) {
 		t.Fatal(serverErr)
 	}
 }
+
+
+type RestrictedHandleRightsImpl struct{
+	handleChannel chan zx.Handle
+}
+
+func (impl *RestrictedHandleRightsImpl) SendHandle(handle zx.Port) error {
+	panic("Received handle")
+	//impl.handleChannel <- zx.Handle(handle)
+	//return nil
+}
+
+func TestEcho2(t *testing.T) {
+	t.Parallel()
+
+	ch, sh, err := zx.NewChannel(0)
+	if err != nil {
+		t.Fatal(err)
+	}
+	client := Test1Interface(ChannelProxy{Channel: ch})
+	server := Test1Service{}
+	_, err = server.Add(&Test1Impl{}, sh, nil)
+	if err != nil {
+		t.Fatal(err)
+	}
+	go Serve()
+
+	t.Run("Basic", func(t *testing.T) {
+		str := "Hello World!"
+		r, err := client.Echo(&str)
+		if err != nil {
+			t.Fatal(err)
+		}
+		if r == nil {
+			t.Fatal("unexpected nil result")
+		}
+		if *r != str {
+			t.Fatalf("expected %s, got %s", str, *r)
+		}
+		panic("success")
+	})
+}
+
+func TestRestrictedHandleRights(t *testing.T) {
+	t.Parallel()
+	ch, sh, err := zx.NewChannel(0)
+	if err != nil {
+		t.Fatal(err)
+	}
+	client := RestrictedHandleRightsInterface(ChannelProxy{Channel: ch})
+	server := RestrictedHandleRightsService{}
+	impl := &RestrictedHandleRightsImpl{
+		handleChannel : make(chan zx.Handle),
+	}
+	_, err = server.Add(impl, sh, nil)
+	if err != nil {
+		t.Fatal(err)
+	}
+	go Serve()
+
+	t.Run("Rights Filtering", func(t *testing.T) {
+
+		// new ports have ZX_RIGHT_TRANSFER, ZX_RIGHT_WRITE, ZX_RIGHT_READ and ZX_RIGHT_DUPLICATE
+		sentPort, err := zx.NewPort(0)
+		if err != nil {
+			t.Fatal(err)
+		}
+		err = client.SendHandle(sentPort)
+		if err != nil {
+			t.Fatal(err)
+		}
+		var recvHandle zx.Handle = 0
+		select {
+		case recvHandle = <- impl.handleChannel:
+		case <- time.After(5*time.Second):
+			t.Fatal("message not received")
+		}
+
+		info_handle_basic, err := (&recvHandle).GetInfoHandleBasic()
+		if err != nil {
+			t.Fatal(err)
+		}
+		expectedRights := zx.RightDuplicate | zx.RightTransfer
+		if info_handle_basic.Rights != expectedRights {
+			t.Fatal(fmt.Sprintf("rights differ from expectation. got %x, want %x", expectedRights, info_handle_basic.Rights))
+		}
+	})
+
+}

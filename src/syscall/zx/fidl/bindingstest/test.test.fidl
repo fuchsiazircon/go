@@ -335,3 +335,11 @@ enum TestUcharEnum : uint8 {
 struct TestUcharEnumVec {
     vector<TestUcharEnum:10> values;
 };
+
+// TODO(fxb/41920) Replace with zx rights bits value.
+const int32 zx_right_duplicate = 1;
+const int32 zx_right_transfer = 2;
+
+protocol RestrictedHandleRights {
+    SendHandle(handle<port, zx_right_duplicate | zx_right_transfer> restricted_handle);
+};

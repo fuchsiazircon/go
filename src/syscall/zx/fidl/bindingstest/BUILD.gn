@@ -6,4 +6,8 @@ import("//build/fidl/fidl.gni")
 
 fidl("bindingstest") {
   sources = [ "test.fidl" ]
+
+  experimental_flags = [
+    "enable_handle_rights"
+  ]
 }
