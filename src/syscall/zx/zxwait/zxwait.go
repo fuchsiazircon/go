@@ -190,12 +190,14 @@ func (w *waiter) Wait(handle zx.Handle, signals zx.Signals) (zx.Signals, error) 
 // Avoid the stack. Don't use anything with 'g'-based runtime
 // support (like sync.Mutex). Do as little as possible.
 func (w *waiter) unlockf(g uintptr, waiting *waitingG) bool {
-	atomic.StoreUintptr(&waiting.g, g)
-
 	// If we can set ready, then this executed before dequeue
 	// and the goroutine will be parked.
 	//
 	// If we cannot set it, then dequeue has already run and
 	// waiting.obs is set, so do not park the goroutine.
-	return atomic.CompareAndSwapUintptr(&waiting.parked, 0, 1)
+	park := atomic.CompareAndSwapUintptr(&waiting.parked, 0, 1)
+	if park {
+		atomic.StoreUintptr(&waiting.g, g)
+	}
+	return park
 }
