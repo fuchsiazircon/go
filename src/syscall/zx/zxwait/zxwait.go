@@ -152,7 +152,7 @@ func (w *waiter) Wait(handle zx.Handle, signals zx.Signals) (zx.Signals, error) 
 		w.mu.free = w.mu.free[:len(w.mu.free)-1]
 
 		// parked will have been set to 1 at the end of the previous use.
-		waiting.parked = 0
+		atomic.StoreUintptr(&waiting.parked, 0)
 	}
 	waiting.handle = handle
 	w.mu.Unlock()
