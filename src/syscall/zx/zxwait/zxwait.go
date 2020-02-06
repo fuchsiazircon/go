@@ -169,9 +169,9 @@ func (w *waiter) Wait(handle zx.Handle, signals zx.Signals) (zx.Signals, error) 
 		return 0, err
 	}
 
-	const waitReasonZXWait = 24
+	const waitReasonIOWait = 2
 	const traceEvGoBlockSelect = 24
-	gopark(w.unlockf, &waiting.g, waitReasonZXWait, traceEvGoBlockSelect, 0)
+	gopark(w.unlockf, &waiting.g, waitReasonIOWait, traceEvGoBlockSelect, 0)
 
 	obs := waiting.obs
 
