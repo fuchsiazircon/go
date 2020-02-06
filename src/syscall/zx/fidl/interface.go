@@ -196,12 +196,10 @@ func (p *ChannelProxy) Recv(ordinal uint64, resp Message, gen_ordinal ...uint64)
 // response.
 func (p *ChannelProxy) Call(ordinal uint64, req Message, resp Message, gen_ordinal ...uint64) error {
 	respb := messageBytesPool.Get().([]byte)
-	resph := messageHandlesPool.Get().([]zx.Handle)
 	resphi := messageHandleInfosPool.Get().([]zx.HandleInfo)
 	resphd := messageHandleDispositionsPool.Get().([]zx.HandleDisposition)
 
 	defer messageBytesPool.Put(respb)
-	defer messageHandlesPool.Put(resph)
 	defer messageHandleInfosPool.Put(resphi)
 	defer messageHandleDispositionsPool.Put(resphd)
 
@@ -220,25 +218,20 @@ func (p *ChannelProxy) Call(ordinal uint64, req Message, resp Message, gen_ordin
 	if err != nil {
 		return err
 	}
-	for i := 0; i < nh; i++ {
-		resph[i] = resphd[i].Handle
+
+	if err := p.Channel.WriteEtc(respb[:nb], resphd[:nh], 0); err != nil {
+		return err
 	}
 
-	// Make the IPC call.
-	// TODO(fxb/45009) Replace this with channel.ReadEtc and channel.WriteEtc.
-	cnb, cnh, err := p.Channel.Call(0, zx.TimensecInfinite, respb[:nb], resph[:nh], respb[:], resph[:])
+	if _, err := p.Channel.WaitOne(zx.SignalChannelReadable, zx.TimensecInfinite); err != nil {
+		return err
+	}
+
+	cnb, cnh, err := p.Channel.ReadEtc(respb[:], resphi[:], 0)
 	if err != nil {
 		return err
 	}
 
-	// TODO(fxb/45009) Remove this.
-	for i := uint32(0); i < cnh; i++ {
-		resphi[i] = zx.HandleInfo{
-			Handle: resph[i],
-			Type:   zx.ObjectTypeNone,
-			Rights: zx.RightSameRights,
-		}
-	}
 	err = unmarshalForOrdinal(ordinal, respb[:cnb], resphi[:cnh], resp, gen_ordinal...)
 	if err != nil {
 		return err

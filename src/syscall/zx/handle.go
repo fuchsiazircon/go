@@ -285,6 +285,14 @@ func (c *Channel) WriteEtc(data []byte, handleDispositions []HandleDisposition, 
 	return nil
 }
 
+func (c *Channel) WaitOne(signals Signals, deadline Time) (Signals, error) {
+	var observed Signals
+	if status := Sys_object_wait_one(Handle(*c), signals, deadline, &observed); status != ErrOk {
+		return 0, &Error{Status: status, Text: "zx.Handle.WaitOne"}
+	}
+	return observed, nil
+}
+
 func (c *Channel) Call(flags uint32, deadline Time, wData []byte, wHandles []Handle, rData []byte, rHandles []Handle) (actualBytes, actualHandles uint32, _ error) {
 	args := &ChannelCallArgs{
 		WriteBytes:      bytesPtr(wData),
