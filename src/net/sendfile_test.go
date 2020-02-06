@@ -227,9 +227,13 @@ func TestSendfileSeeked(t *testing.T) {
 // Test that sendfile doesn't put a pipe into blocking mode.
 func TestSendfilePipe(t *testing.T) {
 	switch runtime.GOOS {
+<<<<<<< HEAD   (9ad004 [zxwait] use an existing waitReason)
 	case "fuchsia":
 		t.Skip("hangs on fuchsia")
 	case "nacl", "plan9", "windows":
+=======
+	case "plan9", "windows":
+>>>>>>> BRANCH (a06805 [release-branch.go1.14] go1.14rc1)
 		// These systems don't support deadlines on pipes.
 		t.Skipf("skipping on %s", runtime.GOOS)
 	}

@@ -2,7 +2,11 @@
 // Use of this source code is governed by a BSD-style
 // license that can be found in the LICENSE file.
 
+<<<<<<< HEAD   (9ad004 [zxwait] use an existing waitReason)
 // +build fuchsia js,wasm nacl plan9
+=======
+// +build js,wasm plan9
+>>>>>>> BRANCH (a06805 [release-branch.go1.14] go1.14rc1)
 
 package net
 

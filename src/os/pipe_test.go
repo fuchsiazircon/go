@@ -3,7 +3,11 @@
 // license that can be found in the LICENSE file.
 
 // Test broken pipes on Unix systems.
+<<<<<<< HEAD   (9ad004 [zxwait] use an existing waitReason)
 // +build !fuchsia,!plan9,!nacl,!js
+=======
+// +build !plan9,!js
+>>>>>>> BRANCH (a06805 [release-branch.go1.14] go1.14rc1)
 
 package os_test
 
@@ -428,7 +432,7 @@ func TestFdReadRace(t *testing.T) {
 	go func() {
 		defer wg.Done()
 		var buf [10]byte
-		r.SetReadDeadline(time.Now().Add(time.Second))
+		r.SetReadDeadline(time.Now().Add(time.Minute))
 		c <- true
 		if _, err := r.Read(buf[:]); os.IsTimeout(err) {
 			t.Error("read timed out")

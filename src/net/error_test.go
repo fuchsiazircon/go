@@ -187,9 +187,13 @@ func TestDialError(t *testing.T) {
 
 func TestProtocolDialError(t *testing.T) {
 	switch runtime.GOOS {
+<<<<<<< HEAD   (9ad004 [zxwait] use an existing waitReason)
 	case "fuchsia":
 		t.Skip("fuchsia does not comply; uses EFUCHSIA")
 	case "nacl", "solaris", "illumos":
+=======
+	case "solaris", "illumos":
+>>>>>>> BRANCH (a06805 [release-branch.go1.14] go1.14rc1)
 		t.Skipf("not supported on %s", runtime.GOOS)
 	}
 
@@ -218,7 +222,7 @@ func TestProtocolDialError(t *testing.T) {
 
 func TestDialAddrError(t *testing.T) {
 	switch runtime.GOOS {
-	case "nacl", "plan9":
+	case "plan9":
 		t.Skipf("not supported on %s", runtime.GOOS)
 	}
 	if !supportsIPv4() || !supportsIPv6() {
@@ -382,9 +386,13 @@ func TestListenPacketError(t *testing.T) {
 
 func TestProtocolListenError(t *testing.T) {
 	switch runtime.GOOS {
+<<<<<<< HEAD   (9ad004 [zxwait] use an existing waitReason)
 	case "fuchsia":
 		t.Skip("fuchsia does not comply; uses EFUCHSIA")
 	case "nacl", "plan9":
+=======
+	case "plan9":
+>>>>>>> BRANCH (a06805 [release-branch.go1.14] go1.14rc1)
 		t.Skipf("not supported on %s", runtime.GOOS)
 	}
 

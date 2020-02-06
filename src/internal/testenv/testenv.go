@@ -43,7 +43,11 @@ func HasGoBuild() bool {
 		return false
 	}
 	switch runtime.GOOS {
+<<<<<<< HEAD   (9ad004 [zxwait] use an existing waitReason)
 	case "android", "fuchsia", "nacl", "js":
+=======
+	case "android", "js":
+>>>>>>> BRANCH (a06805 [release-branch.go1.14] go1.14rc1)
 		return false
 	case "darwin":
 		if strings.HasPrefix(runtime.GOARCH, "arm") {
@@ -122,7 +126,7 @@ func GoTool() (string, error) {
 // using os.StartProcess or (more commonly) exec.Command.
 func HasExec() bool {
 	switch runtime.GOOS {
-	case "nacl", "js":
+	case "js":
 		return false
 	case "darwin":
 		if strings.HasPrefix(runtime.GOARCH, "arm") {
@@ -135,8 +139,6 @@ func HasExec() bool {
 // HasSrc reports whether the entire source tree is available under GOROOT.
 func HasSrc() bool {
 	switch runtime.GOOS {
-	case "nacl":
-		return false
 	case "darwin":
 		if strings.HasPrefix(runtime.GOARCH, "arm") {
 			return false
@@ -175,14 +177,22 @@ func MustHaveExecPath(t testing.TB, path string) {
 // HasExternalNetwork reports whether the current system can use
 // external (non-localhost) networks.
 func HasExternalNetwork() bool {
+<<<<<<< HEAD   (9ad004 [zxwait] use an existing waitReason)
 	return !testing.Short() && runtime.GOOS != "nacl" && runtime.GOOS != "js" && runtime.GOOS != "fuchsia"
+=======
+	return !testing.Short() && runtime.GOOS != "js"
+>>>>>>> BRANCH (a06805 [release-branch.go1.14] go1.14rc1)
 }
 
 // MustHaveExternalNetwork checks that the current system can use
 // external (non-localhost) networks.
 // If not, MustHaveExternalNetwork calls t.Skip with an explanation.
 func MustHaveExternalNetwork(t testing.TB) {
+<<<<<<< HEAD   (9ad004 [zxwait] use an existing waitReason)
 	if runtime.GOOS == "nacl" || runtime.GOOS == "js" || runtime.GOOS == "fuchsia" {
+=======
+	if runtime.GOOS == "js" {
+>>>>>>> BRANCH (a06805 [release-branch.go1.14] go1.14rc1)
 		t.Skipf("skipping test: no external network on %s", runtime.GOOS)
 	}
 	if testing.Short() {

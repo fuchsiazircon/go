@@ -3,7 +3,11 @@
 // license that can be found in the LICENSE file.
 
 // Test use of raw connections.
+<<<<<<< HEAD   (9ad004 [zxwait] use an existing waitReason)
 // +build !fuchsia,!plan9,!nacl,!js
+=======
+// +build !plan9,!js
+>>>>>>> BRANCH (a06805 [release-branch.go1.14] go1.14rc1)
 
 package os_test
 

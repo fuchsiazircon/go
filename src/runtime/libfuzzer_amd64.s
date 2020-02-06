@@ -18,9 +18,15 @@
 #define RARG1 SI
 #endif
 
+<<<<<<< HEAD   (9ad004 [zxwait] use an existing waitReason)
 // void runtime·libfuzzercall(fn, arg0, arg1 uintptr)
 // Calls C function fn from libFuzzer and passes 2 arguments to it.
 TEXT	runtime·libfuzzercall(SB), NOSPLIT, $0-24
+=======
+// void runtime·libfuzzerCall(fn, arg0, arg1 uintptr)
+// Calls C function fn from libFuzzer and passes 2 arguments to it.
+TEXT	runtime·libfuzzerCall(SB), NOSPLIT, $0-24
+>>>>>>> BRANCH (a06805 [release-branch.go1.14] go1.14rc1)
 	MOVQ	fn+0(FP), AX
 	MOVQ	arg0+8(FP), RARG0
 	MOVQ	arg1+16(FP), RARG1

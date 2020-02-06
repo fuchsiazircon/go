@@ -12,7 +12,11 @@ import (
 
 func hasSymlink() (ok bool, reason string) {
 	switch runtime.GOOS {
+<<<<<<< HEAD   (9ad004 [zxwait] use an existing waitReason)
 	case "android", "fuchsia", "nacl", "plan9":
+=======
+	case "android", "plan9":
+>>>>>>> BRANCH (a06805 [release-branch.go1.14] go1.14rc1)
 		return false, ""
 	}
 
