@@ -40,7 +40,7 @@ func Wait(handle zx.Handle, signals zx.Signals, timeout zx.Time) (zx.Signals, er
 }
 
 //go:linkname gopark runtime.gopark
-func gopark(unlockf func(g uintptr, waiting *waitingG) bool, waitng *waitingG, reason uint8, traceEv byte, traceskip int)
+func gopark(unlockf func(uintptr, *uintptr) bool, wg *uintptr, reason uint8, traceEv byte, traceskip int)
 
 //go:linkname goready runtime.goready
 func goready(g uintptr, traceskip int)
@@ -54,8 +54,7 @@ type waitingG struct {
 	// key is an index into the waiter's all slice. It is never modified.
 	key uint64
 
-	parked uintptr
-	g      uintptr
+	g uintptr
 
 	// handle is the handle on which the g is waiting for a signal. It is
 	// always manipulated under the waiter's lock; before unparking the g,
@@ -116,11 +115,21 @@ func (w *waiter) dequeue() {
 	}
 }
 
+const (
+	// cancelledG is a sentinel value that indicates a waiting is not to be parked.
+	cancelledG = 0
+	// preparingG is a sentinel value that indicates a waiting is ready to be parked.
+	preparingG = 1
+)
+
 func (waiting *waitingG) wakeup(obs zx.Signals) {
 	waiting.obs = obs
 
-	if running := atomic.CompareAndSwapUintptr(&waiting.parked, 0, 1); !running {
-		goready(atomic.SwapUintptr(&waiting.g, 0), 0)
+	switch g := atomic.SwapUintptr(&waiting.g, cancelledG); g {
+	case cancelledG, preparingG:
+	default:
+		// We managed to get a G. Wake it up.
+		goready(g, 0)
 	}
 }
 
@@ -150,12 +159,11 @@ func (w *waiter) Wait(handle zx.Handle, signals zx.Signals) (zx.Signals, error) 
 	} else {
 		waiting = w.mu.free[len(w.mu.free)-1]
 		w.mu.free = w.mu.free[:len(w.mu.free)-1]
-
-		// parked will have been set to 1 at the end of the previous use.
-		waiting.parked = 0
 	}
 	waiting.handle = handle
 	w.mu.Unlock()
+
+	atomic.StoreUintptr(&waiting.g, preparingG)
 
 	if err := w.port.WaitAsync(handle, waiting.key, signals, zx.PortWaitAsyncOnce); err != nil {
 		return 0, err
@@ -163,7 +171,7 @@ func (w *waiter) Wait(handle zx.Handle, signals zx.Signals) (zx.Signals, error) 
 
 	const waitReasonZXWait = 24
 	const traceEvGoBlockSelect = 24
-	gopark(w.unlockf, waiting, waitReasonZXWait, traceEvGoBlockSelect, 0)
+	gopark(w.unlockf, &waiting.g, waitReasonZXWait, traceEvGoBlockSelect, 0)
 
 	obs := waiting.obs
 
@@ -189,13 +197,6 @@ func (w *waiter) Wait(handle zx.Handle, signals zx.Signals) (zx.Signals, error) 
 // This method is called without a 'g', so it can do very little.
 // Avoid the stack. Don't use anything with 'g'-based runtime
 // support (like sync.Mutex). Do as little as possible.
-func (w *waiter) unlockf(g uintptr, waiting *waitingG) bool {
-	atomic.StoreUintptr(&waiting.g, g)
-
-	// If we can set ready, then this executed before dequeue
-	// and the goroutine will be parked.
-	//
-	// If we cannot set it, then dequeue has already run and
-	// waiting.obs is set, so do not park the goroutine.
-	return atomic.CompareAndSwapUintptr(&waiting.parked, 0, 1)
+func (w *waiter) unlockf(g uintptr, waitingG *uintptr) bool {
+	return atomic.CompareAndSwapUintptr(waitingG, preparingG, g)
 }
