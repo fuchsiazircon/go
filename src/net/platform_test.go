@@ -37,13 +37,13 @@ func testableNetwork(network string) bool {
 	ss := strings.Split(network, ":")
 	switch ss[0] {
 	case "ip+nopriv":
-		switch runtime.GOOS {
-		case "nacl":
-			return false
-		}
 	case "ip", "ip4", "ip6":
 		switch runtime.GOOS {
+<<<<<<< HEAD   (9ad004 [zxwait] use an existing waitReason)
 		case "fuchsia", "nacl", "plan9":
+=======
+		case "plan9":
+>>>>>>> BRANCH (a06805 [release-branch.go1.14] go1.14rc1)
 			return false
 		default:
 			if os.Getuid() != 0 {
@@ -52,7 +52,11 @@ func testableNetwork(network string) bool {
 		}
 	case "unix", "unixgram":
 		switch runtime.GOOS {
+<<<<<<< HEAD   (9ad004 [zxwait] use an existing waitReason)
 		case "android", "fuchsia", "nacl", "plan9", "windows":
+=======
+		case "android", "plan9", "windows":
+>>>>>>> BRANCH (a06805 [release-branch.go1.14] go1.14rc1)
 			return false
 		case "aix":
 			return unixEnabledOnAIX
@@ -63,7 +67,11 @@ func testableNetwork(network string) bool {
 		}
 	case "unixpacket":
 		switch runtime.GOOS {
+<<<<<<< HEAD   (9ad004 [zxwait] use an existing waitReason)
 		case "aix", "android", "darwin", "fuchsia", "nacl", "plan9", "windows":
+=======
+		case "aix", "android", "darwin", "plan9", "windows":
+>>>>>>> BRANCH (a06805 [release-branch.go1.14] go1.14rc1)
 			return false
 		case "netbsd":
 			// It passes on amd64 at least. 386 fails (Issue 22927). arm is unknown.

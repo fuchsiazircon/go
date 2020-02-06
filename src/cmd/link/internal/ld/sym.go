@@ -70,19 +70,20 @@ func (ctxt *Link) computeTLSOffset() {
 	case objabi.Hplan9, objabi.Hwindows, objabi.Hjs, objabi.Haix:
 		break
 
-		/*
-		 * ELF uses TLS offset negative from FS.
-		 * Translate 0(FS) and 8(FS) into -16(FS) and -8(FS).
-		 * Known to low-level assembly in package runtime and runtime/cgo.
-		 */
 	case objabi.Hlinux,
 		objabi.Hfreebsd,
 		objabi.Hnetbsd,
 		objabi.Hopenbsd,
 		objabi.Hdragonfly,
 		objabi.Hsolaris:
+		/*
+		 * ELF uses TLS offset negative from FS.
+		 * Translate 0(FS) and 8(FS) into -16(FS) and -8(FS).
+		 * Known to low-level assembly in package runtime and runtime/cgo.
+		 */
 		ctxt.Tlsoffset = -1 * ctxt.Arch.PtrSize
 
+<<<<<<< HEAD   (9ad004 [zxwait] use an existing waitReason)
 	case objabi.Hfuchsia:
 		ctxt.Tlsoffset = -1 * ctxt.Arch.PtrSize
 
@@ -101,10 +102,12 @@ func (ctxt *Link) computeTLSOffset() {
 			ctxt.Tlsoffset = -8
 		}
 
+=======
+	case objabi.Hdarwin:
+>>>>>>> BRANCH (a06805 [release-branch.go1.14] go1.14rc1)
 		/*
 		 * OS X system constants - offset from 0(GS) to our TLS.
 		 */
-	case objabi.Hdarwin:
 		switch ctxt.Arch.Family {
 		default:
 			log.Fatalf("unknown thread-local storage offset for darwin/%s", ctxt.Arch.Name)

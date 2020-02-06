@@ -15,7 +15,11 @@ import (
 
 func TestRawConnReadWrite(t *testing.T) {
 	switch runtime.GOOS {
+<<<<<<< HEAD   (9ad004 [zxwait] use an existing waitReason)
 	case "fuchsia", "nacl", "plan9":
+=======
+	case "plan9":
+>>>>>>> BRANCH (a06805 [release-branch.go1.14] go1.14rc1)
 		t.Skipf("not supported on %s", runtime.GOOS)
 	}
 
@@ -175,7 +179,11 @@ func TestRawConnReadWrite(t *testing.T) {
 
 func TestRawConnControl(t *testing.T) {
 	switch runtime.GOOS {
+<<<<<<< HEAD   (9ad004 [zxwait] use an existing waitReason)
 	case "fuchsia", "nacl", "plan9":
+=======
+	case "plan9":
+>>>>>>> BRANCH (a06805 [release-branch.go1.14] go1.14rc1)
 		t.Skipf("not supported on %s", runtime.GOOS)
 	}
 

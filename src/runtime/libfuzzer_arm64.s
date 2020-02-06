@@ -9,9 +9,15 @@
 
 // Based on race_arm64.s; see commentary there.
 
+<<<<<<< HEAD   (9ad004 [zxwait] use an existing waitReason)
 // func runtime·libfuzzercall(fn, arg0, arg1 uintptr)
 // Calls C function fn from libFuzzer and passes 2 arguments to it.
 TEXT	runtime·libfuzzercall(SB), NOSPLIT, $0-24
+=======
+// func runtime·libfuzzerCall(fn, arg0, arg1 uintptr)
+// Calls C function fn from libFuzzer and passes 2 arguments to it.
+TEXT	runtime·libfuzzerCall(SB), NOSPLIT, $0-24
+>>>>>>> BRANCH (a06805 [release-branch.go1.14] go1.14rc1)
 	MOVD	fn+0(FP), R9
 	MOVD	arg0+8(FP), R0
 	MOVD	arg1+16(FP), R1

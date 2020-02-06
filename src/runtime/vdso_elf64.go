@@ -2,8 +2,13 @@
 // Use of this source code is governed by a BSD-style
 // license that can be found in the LICENSE file.
 
+<<<<<<< HEAD   (9ad004 [zxwait] use an existing waitReason)
 // +build fuchsia linux
 // +build amd64 arm64 ppc64 ppc64le
+=======
+// +build linux
+// +build amd64 arm64 mips64 mips64le ppc64 ppc64le
+>>>>>>> BRANCH (a06805 [release-branch.go1.14] go1.14rc1)
 
 package runtime
 

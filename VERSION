@@ -1,1 +1,5 @@
+<<<<<<< HEAD   (9ad004 [zxwait] use an existing waitReason)
 go1.13.7
+=======
+go1.14rc1
+>>>>>>> BRANCH (a06805 [release-branch.go1.14] go1.14rc1)

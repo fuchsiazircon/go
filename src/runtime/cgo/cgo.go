@@ -24,8 +24,15 @@ package cgo
 #cgo aix LDFLAGS: -Wl,-berok
 #cgo solaris LDFLAGS: -lxnet
 
+<<<<<<< HEAD   (9ad004 [zxwait] use an existing waitReason)
 #cgo !darwin CFLAGS: -Wall -Werror
 #cgo darwin CFLAGS: -Wall -Wno-unused-command-line-argument -Werror
+=======
+// Issue 35247.
+#cgo darwin CFLAGS: -Wno-nullability-completeness
+
+#cgo CFLAGS: -Wall -Werror
+>>>>>>> BRANCH (a06805 [release-branch.go1.14] go1.14rc1)
 
 #cgo solaris CPPFLAGS: -D_POSIX_PTHREAD_SEMANTICS
 

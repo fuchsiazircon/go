@@ -22,8 +22,14 @@ stderr 'package ./foo.go/b.go: cannot find package "."'
 # Multiple patterns for Go files with a typo. This should
 # treat the wrong pattern as if it were a non-existint file.
 ! go list ./foo.go/a.go ./foo.go/b.go
+<<<<<<< HEAD   (9ad004 [zxwait] use an existing waitReason)
 [windows] stderr './foo.go/b.go: The system cannot find the file specified'
 [!windows] stderr './foo.go/b.go: no such file or directory'
+=======
+[plan9] stderr 'stat ./foo.go/b.go: ''./foo.go/b.go'' does not exist'
+[windows] stderr './foo.go/b.go: The system cannot find the file specified'
+[!plan9] [!windows] stderr './foo.go/b.go: no such file or directory'
+>>>>>>> BRANCH (a06805 [release-branch.go1.14] go1.14rc1)
 
 -- a.go --
 package main
