@@ -229,7 +229,7 @@ func TestSendfilePipe(t *testing.T) {
 	switch runtime.GOOS {
 	case "fuchsia":
 		t.Skip("hangs on fuchsia")
-	case "nacl", "plan9", "windows":
+	case "plan9", "windows":
 		// These systems don't support deadlines on pipes.
 		t.Skipf("skipping on %s", runtime.GOOS)
 	}

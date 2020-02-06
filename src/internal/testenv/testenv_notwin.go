@@ -12,7 +12,7 @@ import (
 
 func hasSymlink() (ok bool, reason string) {
 	switch runtime.GOOS {
-	case "android", "fuchsia", "nacl", "plan9":
+	case "android", "fuchsia", "plan9":
 		return false, ""
 	}
 
