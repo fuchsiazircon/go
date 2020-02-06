@@ -11,6 +11,7 @@
 package zxwait
 
 import (
+	"runtime"
 	"sync"
 	"sync/atomic"
 	"syscall/zx"
@@ -161,9 +162,8 @@ func (w *waiter) Wait(handle zx.Handle, signals zx.Signals) (zx.Signals, error) 
 		return 0, err
 	}
 
-	const waitReasonZXWait = 24
-	const traceEvGoBlockSelect = 24
-	gopark(w.unlockf, waiting, waitReasonZXWait, traceEvGoBlockSelect, 0)
+	const traceEvGoBlockSelect = 20
+	gopark(w.unlockf, waiting, uint8(runtime.WaitReasonZXWait), traceEvGoBlockSelect, 0)
 
 	obs := waiting.obs
 

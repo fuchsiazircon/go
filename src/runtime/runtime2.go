@@ -871,7 +871,7 @@ const (
 	waitReasonTraceReaderBlocked                      // "trace reader (blocked)"
 	waitReasonWaitForGCCycle                          // "wait for GC cycle"
 	waitReasonGCWorkerIdle                            // "GC worker (idle)"
-	waitReasonZXWait                                  // "ZX wait"
+	WaitReasonZXWait                                  // "ZX wait"
 )
 
 var waitReasonStrings = [...]string{
@@ -900,7 +900,7 @@ var waitReasonStrings = [...]string{
 	waitReasonTraceReaderBlocked:    "trace reader (blocked)",
 	waitReasonWaitForGCCycle:        "wait for GC cycle",
 	waitReasonGCWorkerIdle:          "GC worker (idle)",
-	waitReasonZXWait:                "ZX wait",
+	WaitReasonZXWait:                "ZX wait",
 }
 
 func (w waitReason) String() string {
