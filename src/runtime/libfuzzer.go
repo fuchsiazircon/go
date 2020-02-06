@@ -8,38 +8,38 @@ package runtime
 
 import _ "unsafe" // for go:linkname
 
-func libfuzzercall(fn *byte, arg0, arg1 uintptr)
+func libfuzzerCall(fn *byte, arg0, arg1 uintptr)
 
-func libfuzzertracecmp1(arg0, arg1 uint8) {
-	libfuzzercall(&__sanitizer_cov_trace_cmp1, uintptr(arg0), uintptr(arg1))
+func libfuzzerTraceCmp1(arg0, arg1 uint8) {
+	libfuzzerCall(&__sanitizer_cov_trace_cmp1, uintptr(arg0), uintptr(arg1))
 }
 
-func libfuzzertracecmp2(arg0, arg1 uint16) {
-	libfuzzercall(&__sanitizer_cov_trace_cmp2, uintptr(arg0), uintptr(arg1))
+func libfuzzerTraceCmp2(arg0, arg1 uint16) {
+	libfuzzerCall(&__sanitizer_cov_trace_cmp2, uintptr(arg0), uintptr(arg1))
 }
 
-func libfuzzertracecmp4(arg0, arg1 uint32) {
-	libfuzzercall(&__sanitizer_cov_trace_cmp4, uintptr(arg0), uintptr(arg1))
+func libfuzzerTraceCmp4(arg0, arg1 uint32) {
+	libfuzzerCall(&__sanitizer_cov_trace_cmp4, uintptr(arg0), uintptr(arg1))
 }
 
-func libfuzzertracecmp8(arg0, arg1 uint64) {
-	libfuzzercall(&__sanitizer_cov_trace_cmp8, uintptr(arg0), uintptr(arg1))
+func libfuzzerTraceCmp8(arg0, arg1 uint64) {
+	libfuzzerCall(&__sanitizer_cov_trace_cmp8, uintptr(arg0), uintptr(arg1))
 }
 
-func libfuzzertraceconstcmp1(arg0, arg1 uint8) {
-	libfuzzercall(&__sanitizer_cov_trace_const_cmp1, uintptr(arg0), uintptr(arg1))
+func libfuzzerTraceConstCmp1(arg0, arg1 uint8) {
+	libfuzzerCall(&__sanitizer_cov_trace_const_cmp1, uintptr(arg0), uintptr(arg1))
 }
 
-func libfuzzertraceconstcmp2(arg0, arg1 uint16) {
-	libfuzzercall(&__sanitizer_cov_trace_const_cmp2, uintptr(arg0), uintptr(arg1))
+func libfuzzerTraceConstCmp2(arg0, arg1 uint16) {
+	libfuzzerCall(&__sanitizer_cov_trace_const_cmp2, uintptr(arg0), uintptr(arg1))
 }
 
-func libfuzzertraceconstcmp4(arg0, arg1 uint32) {
-	libfuzzercall(&__sanitizer_cov_trace_const_cmp4, uintptr(arg0), uintptr(arg1))
+func libfuzzerTraceConstCmp4(arg0, arg1 uint32) {
+	libfuzzerCall(&__sanitizer_cov_trace_const_cmp4, uintptr(arg0), uintptr(arg1))
 }
 
-func libfuzzertraceconstcmp8(arg0, arg1 uint64) {
-	libfuzzercall(&__sanitizer_cov_trace_const_cmp8, uintptr(arg0), uintptr(arg1))
+func libfuzzerTraceConstCmp8(arg0, arg1 uint64) {
+	libfuzzerCall(&__sanitizer_cov_trace_const_cmp8, uintptr(arg0), uintptr(arg1))
 }
 
 //go:linkname __sanitizer_cov_trace_cmp1 __sanitizer_cov_trace_cmp1

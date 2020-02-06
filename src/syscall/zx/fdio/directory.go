@@ -187,3 +187,11 @@ func (d *Directory) Rewind() error {
 	}
 	return nil
 }
+
+// Seek implements FDIO for Directory.
+func (d *Directory) Seek(offset int64, whence int) (int64, error) {
+	if offset == 0 && io.SeekOrigin(whence) == io.SeekOriginStart {
+		return 0, d.Rewind()
+	}
+	return 0, &zx.Error{Status: zx.ErrNotSupported, Text: "io.Directory"}
+}
