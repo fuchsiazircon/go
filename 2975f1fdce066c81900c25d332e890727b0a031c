@@ -1,0 +1,106 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "b91e277d_f2ee6715",
+        "filename": "src/syscall/zx/fidl/encoding_new.go",
+        "patchSetId": 11
+      },
+      "lineNbr": 1618,
+      "author": {
+        "id": 31168
+      },
+      "writtenOn": "2020-02-07T15:56:35Z",
+      "side": 1,
+      "message": "Can zx.RightSameRights be combined with other rights? i.e. should this be `m.rights \u0026 zx.RightSameRights !\u003d 0`?",
+      "revId": "2975f1fdce066c81900c25d332e890727b0a031c",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "cda02915_12e13b96",
+        "filename": "src/syscall/zx/fidl/encoding_new.go",
+        "patchSetId": 11
+      },
+      "lineNbr": 1628,
+      "author": {
+        "id": 31168
+      },
+      "writtenOn": "2020-02-07T15:56:35Z",
+      "side": 1,
+      "message": "Shouldn\u0027t this be `actual \u0026 m.rights` to reduce the number of rights?",
+      "revId": "2975f1fdce066c81900c25d332e890727b0a031c",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b397761e_c66ce7f2",
+        "filename": "src/syscall/zx/fidl/encoding_new.go",
+        "patchSetId": 11
+      },
+      "lineNbr": 1658,
+      "author": {
+        "id": 31168
+      },
+      "writtenOn": "2020-02-07T15:56:35Z",
+      "side": 1,
+      "message": "if err !\u003d nil {\n    return newExpectError(ErrUnableToReduceRights, ...)\n}",
+      "revId": "2975f1fdce066c81900c25d332e890727b0a031c",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "592d4e43_92919302",
+        "filename": "src/syscall/zx/fidl/fidl_test/encoding_new_test.go",
+        "patchSetId": 11
+      },
+      "lineNbr": 797,
+      "author": {
+        "id": 31168
+      },
+      "writtenOn": "2020-02-07T15:56:35Z",
+      "side": 1,
+      "message": "Let\u0027s add that the error is indeed the one we expect:\n\nif !strings.Contains(err.String(), \"missing required handle rights\") {",
+      "revId": "2975f1fdce066c81900c25d332e890727b0a031c",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "fd7b9a94_7cb7dec7",
+        "filename": "src/syscall/zx/fidl/interface.go",
+        "patchSetId": 11
+      },
+      "lineNbr": 71,
+      "author": {
+        "id": 31168
+      },
+      "writtenOn": "2020-02-07T15:56:35Z",
+      "side": 1,
+      "message": "Can you point me to the CL where this new method is generated?",
+      "revId": "2975f1fdce066c81900c25d332e890727b0a031c",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e18955ac_d857eba1",
+        "filename": "src/syscall/zx/syscalls_fuchsia.go",
+        "patchSetId": 11
+      },
+      "lineNbr": 5,
+      "author": {
+        "id": 31168
+      },
+      "writtenOn": "2020-02-07T15:56:35Z",
+      "side": 1,
+      "message": "Can you tell Scott about this generation delta? That\u0027s something we need to change in kazoo too.",
+      "revId": "2975f1fdce066c81900c25d332e890727b0a031c",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    }
+  ]
+}
