@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "6291863c_cb3fa49e",
+        "filename": "src/syscall/zx/fidl/encoding_new.go",
+        "patchSetId": 11
+      },
+      "lineNbr": 1618,
+      "author": {
+        "id": 5100
+      },
+      "writtenOn": "2020-02-07T17:05:32Z",
+      "side": 1,
+      "message": "I think RightSameRights is not intended to be combined with other rights. For instance, see https://cs.corp.google.com/fuchsia/fuchsia-mirror/zircon/system/ulib/fzl/vmo-mapper.cc?type\u003dcs\u0026q\u003dzx_right_same_rights+f:zircon\u0026g\u003d0\u0026l\u003d45",
+      "parentUuid": "b91e277d_f2ee6715",
+      "revId": "2975f1fdce066c81900c25d332e890727b0a031c",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "cda02915_12e13b96",
         "filename": "src/syscall/zx/fidl/encoding_new.go",
         "patchSetId": 11
@@ -33,6 +51,24 @@
       "revId": "2975f1fdce066c81900c25d332e890727b0a031c",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "df54ff24_19683c4c",
+        "filename": "src/syscall/zx/fidl/encoding_new.go",
+        "patchSetId": 11
+      },
+      "lineNbr": 1628,
+      "author": {
+        "id": 5100
+      },
+      "writtenOn": "2020-02-07T17:05:32Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "cda02915_12e13b96",
+      "revId": "2975f1fdce066c81900c25d332e890727b0a031c",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
     },
     {
       "key": {
@@ -53,6 +89,24 @@
     },
     {
       "key": {
+        "uuid": "bebd6554_42f10e64",
+        "filename": "src/syscall/zx/fidl/encoding_new.go",
+        "patchSetId": 11
+      },
+      "lineNbr": 1658,
+      "author": {
+        "id": 5100
+      },
+      "writtenOn": "2020-02-07T17:05:32Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b397761e_c66ce7f2",
+      "revId": "2975f1fdce066c81900c25d332e890727b0a031c",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "592d4e43_92919302",
         "filename": "src/syscall/zx/fidl/fidl_test/encoding_new_test.go",
         "patchSetId": 11
@@ -67,6 +121,24 @@
       "revId": "2975f1fdce066c81900c25d332e890727b0a031c",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1e1f0eb5_41724257",
+        "filename": "src/syscall/zx/fidl/fidl_test/encoding_new_test.go",
+        "patchSetId": 11
+      },
+      "lineNbr": 797,
+      "author": {
+        "id": 5100
+      },
+      "writtenOn": "2020-02-07T17:05:32Z",
+      "side": 1,
+      "message": "I\u0027m checking error code instaed",
+      "parentUuid": "592d4e43_92919302",
+      "revId": "2975f1fdce066c81900c25d332e890727b0a031c",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
     },
     {
       "key": {
@@ -87,6 +159,24 @@
     },
     {
       "key": {
+        "uuid": "3f1f4a10_f47526d4",
+        "filename": "src/syscall/zx/fidl/interface.go",
+        "patchSetId": 11
+      },
+      "lineNbr": 71,
+      "author": {
+        "id": 5100
+      },
+      "writtenOn": "2020-02-07T17:05:32Z",
+      "side": 1,
+      "message": "https://fuchsia-review.googlesource.com/c/fuchsia/+/359108",
+      "parentUuid": "fd7b9a94_7cb7dec7",
+      "revId": "2975f1fdce066c81900c25d332e890727b0a031c",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "e18955ac_d857eba1",
         "filename": "src/syscall/zx/syscalls_fuchsia.go",
         "patchSetId": 11
@@ -101,6 +191,24 @@
       "revId": "2975f1fdce066c81900c25d332e890727b0a031c",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e664a773_d632d1a2",
+        "filename": "src/syscall/zx/syscalls_fuchsia.go",
+        "patchSetId": 11
+      },
+      "lineNbr": 5,
+      "author": {
+        "id": 5100
+      },
+      "writtenOn": "2020-02-07T17:05:32Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "e18955ac_d857eba1",
+      "revId": "2975f1fdce066c81900c25d332e890727b0a031c",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
     }
   ]
 }
