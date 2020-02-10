@@ -60,10 +60,13 @@ const (
 	ErrUnknownMagic
 	ErrMissingRequiredHandleRights
 	ErrUnableToReduceHandleRights
+	ErrUnspecifiedHandleRights
 	ErrMissingMarshalerContext
 	ErrResponseWithoutRequest
 	ErrDuplicateTxidReceived
 	ErrDuplicateTxidWaiting
+	ErrIncorrectHandleType
+	ErrUnspecifiedHandleType
 )
 
 var errorCodeNames = []string{
@@ -95,10 +98,13 @@ var errorCodeNames = []string{
 	ErrUnknownMagic:                "ErrUnknownMagic",
 	ErrMissingRequiredHandleRights: "ErrMissingRequiredHandleRights",
 	ErrUnableToReduceHandleRights:  "ErrUnableToReduceHandleRights",
+	ErrUnspecifiedHandleRights:     "ErrUnspecifiedHandleRights",
 	ErrMissingMarshalerContext:     "ErrMissingMarshalerContext",
 	ErrResponseWithoutRequest:      "ErrResponseWithoutRequest",
 	ErrDuplicateTxidReceived:       "ErrDuplicateTxidReceived",
 	ErrDuplicateTxidWaiting:        "ErrDuplicateTxidWaiting",
+	ErrIncorrectHandleType:         "ErrIncorrectHandleType",
+	ErrUnspecifiedHandleType:       "ErrUnspecifiedHandleType",
 }
 
 func (c ErrorCode) String() string {
@@ -165,6 +171,8 @@ func (e ErrorCode) Error() string {
 		return "missing required handle rights"
 	case ErrUnableToReduceHandleRights:
 		return "unable to reduce handle rights"
+	case ErrUnspecifiedHandleRights:
+		return "handle rights are unspecified"
 	case ErrMissingMarshalerContext:
 		return "missing marshaler context"
 	case ErrResponseWithoutRequest:
@@ -173,6 +181,10 @@ func (e ErrorCode) Error() string {
 		return "received multiple messages with the same transaction id"
 	case ErrDuplicateTxidWaiting:
 		return "multiple channel calls waiting on same transaction id"
+	case ErrIncorrectHandleType:
+		return "handle type is incorrect"
+	case ErrUnspecifiedHandleType:
+		return "handle type is unspecified"
 	default:
 		return e.String()
 	}

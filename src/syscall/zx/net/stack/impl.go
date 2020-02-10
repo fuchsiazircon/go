@@ -348,7 +348,7 @@ func (msg *InterfaceStatusChange) Marshaler() _bindings.Marshaler {
 type stackAddEthernetInterfaceRequest struct {
 	_               struct{}                                `fidl:"s" fidl_size_v1:"24" fidl_alignment_v1:"8"`
 	TopologicalPath string                                  `fidl:"0,255" fidl_offset_v1:"0"`
-	Device          fuchsiahardwareethernet.DeviceInterface `fidl:"16" fidl_offset_v1:"16"`
+	Device          fuchsiahardwareethernet.DeviceInterface `fidl:"16" fidl_offset_v1:"16" fidl_handle_subtype:"4"`
 }
 
 var _mstackAddEthernetInterfaceRequest = _bindings.CreateLazyMarshaler(stackAddEthernetInterfaceRequest{})
@@ -360,7 +360,7 @@ func (msg *stackAddEthernetInterfaceRequest) Marshaler() _bindings.Marshaler {
 type stackWithCtxAddEthernetInterfaceRequest struct {
 	_               struct{}                                       `fidl:"s" fidl_size_v1:"24" fidl_alignment_v1:"8"`
 	TopologicalPath string                                         `fidl:"0,255" fidl_offset_v1:"0"`
-	Device          fuchsiahardwareethernet.DeviceWithCtxInterface `fidl:"16" fidl_offset_v1:"16"`
+	Device          fuchsiahardwareethernet.DeviceWithCtxInterface `fidl:"16" fidl_offset_v1:"16" fidl_handle_subtype:"4"`
 }
 
 var _mstackWithCtxAddEthernetInterfaceRequest = _bindings.CreateLazyMarshaler(stackWithCtxAddEthernetInterfaceRequest{})

@@ -420,8 +420,8 @@ func (msg *TestStrictXUnion2) Marshaler() _bindings.Marshaler {
 
 type TestHandle1 struct {
 	_ struct{}   `fidl:"s" fidl_size_v1:"16" fidl_alignment_v1:"4"`
-	A _zx.Handle `fidl:"0,0" fidl_offset_v1:"0" fidl_handle_rights:"2147483648"`
-	B _zx.Handle `fidl:"4,1" fidl_offset_v1:"4" fidl_handle_rights:"2147483648"`
+	A _zx.Handle `fidl:"0,0" fidl_offset_v1:"0" fidl_handle_subtype:"0" fidl_handle_rights:"2147483648"`
+	B _zx.Handle `fidl:"4,1" fidl_offset_v1:"4" fidl_handle_subtype:"0" fidl_handle_rights:"2147483648"`
 	C _zx.VMO    `fidl:"8,0" fidl_offset_v1:"8" fidl_handle_subtype:"3" fidl_handle_rights:"2147483648"`
 	D _zx.VMO    `fidl:"12,1" fidl_offset_v1:"12" fidl_handle_subtype:"3" fidl_handle_rights:"2147483648"`
 }
@@ -434,7 +434,7 @@ func (msg *TestHandle1) Marshaler() _bindings.Marshaler {
 
 type TestHandle2 struct {
 	_ struct{}     `fidl:"s" fidl_size_v1:"32" fidl_alignment_v1:"8"`
-	A []_zx.Handle `fidl:"0,1,0" fidl_offset_v1:"0" fidl_handle_rights:"2147483648"`
+	A []_zx.Handle `fidl:"0,1,0" fidl_offset_v1:"0" fidl_handle_subtype:"0" fidl_handle_rights:"2147483648"`
 	B []_zx.VMO    `fidl:"16,1,1" fidl_offset_v1:"16" fidl_handle_subtype:"3" fidl_handle_rights:"2147483648"`
 }
 
@@ -446,10 +446,10 @@ func (msg *TestHandle2) Marshaler() _bindings.Marshaler {
 
 type TestInterface1 struct {
 	_ struct{}              `fidl:"s" fidl_size_v1:"16" fidl_alignment_v1:"4"`
-	A Test1Interface        `fidl:"0" fidl_offset_v1:"0"`
-	B Test1Interface        `fidl:"4" fidl_offset_v1:"4"`
-	C Test1InterfaceRequest `fidl:"8,0" fidl_offset_v1:"8"`
-	D Test1InterfaceRequest `fidl:"12,1" fidl_offset_v1:"12"`
+	A Test1Interface        `fidl:"0" fidl_offset_v1:"0" fidl_handle_subtype:"4"`
+	B Test1Interface        `fidl:"4" fidl_offset_v1:"4" fidl_handle_subtype:"4"`
+	C Test1InterfaceRequest `fidl:"8,0" fidl_offset_v1:"8" fidl_handle_subtype:"4"`
+	D Test1InterfaceRequest `fidl:"12,1" fidl_offset_v1:"12" fidl_handle_subtype:"4"`
 }
 
 var _mTestInterface1 = _bindings.CreateLazyMarshaler(TestInterface1{})
@@ -568,7 +568,7 @@ type TestAddEthernetDeviceRequest struct {
 	_               struct{}                `fidl:"s" fidl_size_v1:"64" fidl_alignment_v1:"8"`
 	TopologicalPath string                  `fidl:"0," fidl_offset_v1:"0"`
 	Config          InterfaceConfig         `fidl:"16" fidl_offset_v1:"16"`
-	Device          EthernetDeviceInterface `fidl:"56" fidl_offset_v1:"56"`
+	Device          EthernetDeviceInterface `fidl:"56" fidl_offset_v1:"56" fidl_handle_subtype:"4"`
 }
 
 var _mTestAddEthernetDeviceRequest = _bindings.CreateLazyMarshaler(TestAddEthernetDeviceRequest{})
@@ -582,7 +582,7 @@ type TestPackageResolverResolveRequest struct {
 	PackageUrl   string                         `fidl:"0," fidl_offset_v1:"0"`
 	Selectors    []string                       `fidl:"16,," fidl_offset_v1:"16"`
 	UpdatePolicy UpdatePolicy                   `fidl:"32" fidl_offset_v1:"32"`
-	Dir          EthernetDeviceInterfaceRequest `fidl:"36,0" fidl_offset_v1:"36"`
+	Dir          EthernetDeviceInterfaceRequest `fidl:"36,0" fidl_offset_v1:"36" fidl_handle_subtype:"4"`
 }
 
 var _mTestPackageResolverResolveRequest = _bindings.CreateLazyMarshaler(TestPackageResolverResolveRequest{})

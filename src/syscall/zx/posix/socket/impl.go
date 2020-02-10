@@ -124,7 +124,7 @@ func (msg *StreamSocketListenResponse) Marshaler() _bindings.Marshaler {
 
 type StreamSocketAcceptResponse struct {
 	_ struct{}              `fidl:"s" fidl_size_v1:"4" fidl_alignment_v1:"4"`
-	S StreamSocketInterface `fidl:"0" fidl_offset_v1:"0"`
+	S StreamSocketInterface `fidl:"0" fidl_offset_v1:"0" fidl_handle_subtype:"4"`
 }
 
 var _mStreamSocketAcceptResponse = _bindings.CreateLazyMarshaler(StreamSocketAcceptResponse{})
@@ -135,7 +135,7 @@ func (msg *StreamSocketAcceptResponse) Marshaler() _bindings.Marshaler {
 
 type ProviderSocket2Response struct {
 	_ struct{}            `fidl:"s" fidl_size_v1:"4" fidl_alignment_v1:"4"`
-	S BaseSocketInterface `fidl:"0" fidl_offset_v1:"0"`
+	S BaseSocketInterface `fidl:"0" fidl_offset_v1:"0" fidl_handle_subtype:"4"`
 }
 
 var _mProviderSocket2Response = _bindings.CreateLazyMarshaler(ProviderSocket2Response{})
@@ -147,7 +147,7 @@ func (msg *ProviderSocket2Response) Marshaler() _bindings.Marshaler {
 type baseSocketCloneRequest struct {
 	_      struct{}                       `fidl:"s" fidl_size_v1:"8" fidl_alignment_v1:"8"`
 	Flags  uint32                         `fidl:"0" fidl_offset_v1:"0"`
-	Object fuchsiaio.NodeInterfaceRequest `fidl:"4,0" fidl_offset_v1:"4"`
+	Object fuchsiaio.NodeInterfaceRequest `fidl:"4,0" fidl_offset_v1:"4" fidl_handle_subtype:"4"`
 }
 
 var _mbaseSocketCloneRequest = _bindings.CreateLazyMarshaler(baseSocketCloneRequest{})
@@ -159,7 +159,7 @@ func (msg *baseSocketCloneRequest) Marshaler() _bindings.Marshaler {
 type baseSocketWithCtxCloneRequest struct {
 	_      struct{}                              `fidl:"s" fidl_size_v1:"8" fidl_alignment_v1:"8"`
 	Flags  uint32                                `fidl:"0" fidl_offset_v1:"0"`
-	Object fuchsiaio.NodeWithCtxInterfaceRequest `fidl:"4,0" fidl_offset_v1:"4"`
+	Object fuchsiaio.NodeWithCtxInterfaceRequest `fidl:"4,0" fidl_offset_v1:"4" fidl_handle_subtype:"4"`
 }
 
 var _mbaseSocketWithCtxCloneRequest = _bindings.CreateLazyMarshaler(baseSocketWithCtxCloneRequest{})
@@ -625,7 +625,7 @@ func (msg *baseSocketWithCtxGetSockOptResponse) Marshaler() _bindings.Marshaler 
 type datagramSocketCloneRequest struct {
 	_      struct{}                       `fidl:"s" fidl_size_v1:"8" fidl_alignment_v1:"8"`
 	Flags  uint32                         `fidl:"0" fidl_offset_v1:"0"`
-	Object fuchsiaio.NodeInterfaceRequest `fidl:"4,0" fidl_offset_v1:"4"`
+	Object fuchsiaio.NodeInterfaceRequest `fidl:"4,0" fidl_offset_v1:"4" fidl_handle_subtype:"4"`
 }
 
 var _mdatagramSocketCloneRequest = _bindings.CreateLazyMarshaler(datagramSocketCloneRequest{})
@@ -637,7 +637,7 @@ func (msg *datagramSocketCloneRequest) Marshaler() _bindings.Marshaler {
 type datagramSocketWithCtxCloneRequest struct {
 	_      struct{}                              `fidl:"s" fidl_size_v1:"8" fidl_alignment_v1:"8"`
 	Flags  uint32                                `fidl:"0" fidl_offset_v1:"0"`
-	Object fuchsiaio.NodeWithCtxInterfaceRequest `fidl:"4,0" fidl_offset_v1:"4"`
+	Object fuchsiaio.NodeWithCtxInterfaceRequest `fidl:"4,0" fidl_offset_v1:"4" fidl_handle_subtype:"4"`
 }
 
 var _mdatagramSocketWithCtxCloneRequest = _bindings.CreateLazyMarshaler(datagramSocketWithCtxCloneRequest{})
@@ -1247,7 +1247,7 @@ func (msg *datagramSocketWithCtxSendMsgResponse) Marshaler() _bindings.Marshaler
 type streamSocketCloneRequest struct {
 	_      struct{}                       `fidl:"s" fidl_size_v1:"8" fidl_alignment_v1:"8"`
 	Flags  uint32                         `fidl:"0" fidl_offset_v1:"0"`
-	Object fuchsiaio.NodeInterfaceRequest `fidl:"4,0" fidl_offset_v1:"4"`
+	Object fuchsiaio.NodeInterfaceRequest `fidl:"4,0" fidl_offset_v1:"4" fidl_handle_subtype:"4"`
 }
 
 var _mstreamSocketCloneRequest = _bindings.CreateLazyMarshaler(streamSocketCloneRequest{})
@@ -1259,7 +1259,7 @@ func (msg *streamSocketCloneRequest) Marshaler() _bindings.Marshaler {
 type streamSocketWithCtxCloneRequest struct {
 	_      struct{}                              `fidl:"s" fidl_size_v1:"8" fidl_alignment_v1:"8"`
 	Flags  uint32                                `fidl:"0" fidl_offset_v1:"0"`
-	Object fuchsiaio.NodeWithCtxInterfaceRequest `fidl:"4,0" fidl_offset_v1:"4"`
+	Object fuchsiaio.NodeWithCtxInterfaceRequest `fidl:"4,0" fidl_offset_v1:"4" fidl_handle_subtype:"4"`
 }
 
 var _mstreamSocketWithCtxCloneRequest = _bindings.CreateLazyMarshaler(streamSocketWithCtxCloneRequest{})
