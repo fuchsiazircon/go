@@ -802,6 +802,129 @@ func TestHandleRightsMarshalUnmarshal(t *testing.T) {
 	// out here and needs to be tested in an integration test.
 }
 
+type HandleVmoSubtypeTestStruct struct {
+	_ struct{}  `fidl:"s" fidl_size_v1:"4" fidl_alignment_v1:"4"`
+	H zx.Handle `fidl:"0" fidl_offset_v1:"0" fidl_handle_subtype:"3"`
+}
+
+func (s *HandleVmoSubtypeTestStruct) Marshaler() Marshaler {
+	m, err := CreateMarshaler(HandleVmoSubtypeTestStruct{})
+	if err != nil {
+		panic(err)
+	}
+	return m
+}
+
+func TestHandleVmoSubtypeMarshalUnmarshal(t *testing.T) {
+	data := make([]byte, 1024)
+	handleDispositions := make([]zx.HandleDisposition, 1)
+	input := &HandleVmoSubtypeTestStruct{H: zx.Handle(5)}
+	_, nh, err := Marshal(input, data, handleDispositions)
+	if err != nil {
+		t.Fatal(err)
+	}
+	if nh != 1 {
+		t.Fatalf("unexpected number of handles: want %d, got %d", 1, nh)
+	}
+	if handleDispositions[0].Handle != input.H {
+		t.Fatalf("expected handle to match: want %v, got %v", input.H, handleDispositions[0].Handle)
+	}
+	if handleDispositions[0].Type != 3 {
+		t.Fatalf("incorrect subtype: want %v, got %v", 3, handleDispositions[0].Type)
+	}
+
+	// normal unmarshaling
+	handleInfos := []zx.HandleInfo{
+		{
+			Handle: handleDispositions[0].Handle,
+			Type:   handleDispositions[0].Type,
+		},
+	}
+	output := &HandleVmoSubtypeTestStruct{}
+	if _, _, err = Unmarshal(data, handleInfos, output); err != nil {
+		t.Fatal(err)
+	}
+	if output.H != input.H {
+		t.Fatalf("incorrect handle: want %v, got %v", input.H, output.H)
+	}
+
+	// incorrect handle type
+	handleInfos = []zx.HandleInfo{
+		{
+			Handle: handleDispositions[0].Handle,
+			Type:   1,
+		},
+	}
+	output = &HandleVmoSubtypeTestStruct{}
+	if _, _, err = Unmarshal(data, handleInfos, output); err == nil {
+		t.Fatalf("expected error due to incorrect handle type")
+	} else if err != nil && err.(ValidationError).Code() != ErrIncorrectHandleType {
+		t.Fatalf("unexpected error code %v", err)
+	}
+}
+
+type HandleNoSubtypeTestStruct struct {
+	_ struct{}  `fidl:"s" fidl_size_v1:"4" fidl_alignment_v1:"4"`
+	H zx.Handle `fidl:"0" fidl_offset_v1:"0" fidl_handle_subtype:"0"`
+}
+
+func (s *HandleNoSubtypeTestStruct) Marshaler() Marshaler {
+	m, err := CreateMarshaler(HandleNoSubtypeTestStruct{})
+	if err != nil {
+		panic(err)
+	}
+	return m
+}
+
+func TestHandleNoSubtypeMarshalUnmarshal(t *testing.T) {
+	data := make([]byte, 1024)
+	handleDispositions := make([]zx.HandleDisposition, 1)
+	input := &HandleNoSubtypeTestStruct{H: zx.Handle(5)}
+	_, nh, err := Marshal(input, data, handleDispositions)
+	if err != nil {
+		t.Fatal(err)
+	}
+	if nh != 1 {
+		t.Fatalf("unexpected number of handles: want %d, got %d", 1, nh)
+	}
+	if handleDispositions[0].Handle != input.H {
+		t.Fatalf("expected handle to match: want %v, got %v", input.H, handleDispositions[0].Handle)
+	}
+	if handleDispositions[0].Type != 0 {
+		t.Fatalf("incorrect subtype: want %v, got %v", 0, handleDispositions[0].Type)
+	}
+
+	// normal unmarshaling
+	handleInfos := []zx.HandleInfo{
+		{
+			Handle: handleDispositions[0].Handle,
+			Type:   handleDispositions[0].Type,
+		},
+	}
+	output := &HandleNoSubtypeTestStruct{}
+	if _, _, err = Unmarshal(data, handleInfos, output); err != nil {
+		t.Fatal(err)
+	}
+	if output.H != input.H {
+		t.Fatalf("incorrect handle: want %v, got %v", input.H, output.H)
+	}
+
+	// unchecked handle type
+	handleInfos = []zx.HandleInfo{
+		{
+			Handle: handleDispositions[0].Handle,
+			Type:   1,
+		},
+	}
+	output = &HandleNoSubtypeTestStruct{}
+	if _, _, err = Unmarshal(data, handleInfos, output); err != nil {
+		t.Fatalf("expected handle of type ZX_OBJ_TYPE_NONE to be unchecked")
+	}
+	if output.H != input.H {
+		t.Fatalf("incorrect handle: want %v, got %v", input.H, output.H)
+	}
+}
+
 func TestTableCompatibilityWithXY(t *testing.T) {
 	ost := OlderSimpleTable{}
 	ost.SetX(42)

@@ -60,6 +60,7 @@ const (
 	ErrUnknownMagic
 	ErrMissingRequiredHandleRights
 	ErrUnableToReduceHandleRights
+	ErrIncorrectHandleType
 )
 
 var errorCodeNames = []string{
@@ -91,6 +92,7 @@ var errorCodeNames = []string{
 	ErrUnknownMagic:                "ErrUnknownMagic",
 	ErrMissingRequiredHandleRights: "ErrMissingRequiredHandleRights",
 	ErrUnableToReduceHandleRights:  "ErrUnableToReduceHandleRights",
+	ErrIncorrectHandleType:         "ErrIncorrectHandleType",
 }
 
 func (c ErrorCode) String() string {
@@ -157,6 +159,8 @@ func (e ErrorCode) Error() string {
 		return "missing required handle rights"
 	case ErrUnableToReduceHandleRights:
 		return "unable to reduce handle rights"
+	case ErrIncorrectHandleType:
+		return "handle type is incorrect"
 	default:
 		return e.String()
 	}
