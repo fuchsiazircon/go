@@ -1572,7 +1572,7 @@ func (m mOptString) unmarshal(ctx MarshalerContext, in *decoder, v reflect.Value
 type mHandle struct {
 	nullable bool
 	rights   zx.Rights
-	// TODO(fxb/44686): Add handle subtype to check that the subtype is correct.
+	subtype  ObjectTypeNone
 }
 
 func (m mHandle) getMarshalSize(ctx MarshalerContext) int {
@@ -1600,7 +1600,7 @@ func (m mHandle) marshal(ctx MarshalerContext, v reflect.Value, out *encoder) er
 	out.handleDispositions = append(out.handleDispositions, zx.HandleDisposition{
 		Operation: zx.HandleOpMove,
 		Handle:    raw,
-		Type:      zx.ObjectTypeNone, //TODO(fxb/44686) Check the handle subtype here.
+		Type:      m.subtype, //TODO(fxb/44686) Check the handle subtype here.
 		Rights:    m.rights,
 		Result:    zx.ErrOk,
 	})
