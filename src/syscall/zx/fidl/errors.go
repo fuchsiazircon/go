@@ -64,6 +64,7 @@ const (
 	ErrResponseWithoutRequest
 	ErrDuplicateTxidReceived
 	ErrDuplicateTxidWaiting
+	ErrIncorrectHandleType
 )
 
 var errorCodeNames = []string{
@@ -99,6 +100,7 @@ var errorCodeNames = []string{
 	ErrResponseWithoutRequest:      "ErrResponseWithoutRequest",
 	ErrDuplicateTxidReceived:       "ErrDuplicateTxidReceived",
 	ErrDuplicateTxidWaiting:        "ErrDuplicateTxidWaiting",
+	ErrIncorrectHandleType:         "ErrIncorrectHandleType",
 }
 
 func (c ErrorCode) String() string {
@@ -173,6 +175,8 @@ func (e ErrorCode) Error() string {
 		return "received multiple messages with the same transaction id"
 	case ErrDuplicateTxidWaiting:
 		return "multiple channel calls waiting on same transaction id"
+	case ErrIncorrectHandleType:
+		return "handle type is incorrect"
 	default:
 		return e.String()
 	}
