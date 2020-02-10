@@ -535,8 +535,8 @@ func check(t *testing.T, input Message, expectSize int) {
 	for i := 0; i < nh; i++ {
 		resphi[i] = zx.HandleInfo{
 			Handle: resphd[i].Handle,
-			Type:   zx.ObjectTypeNone,
-			Rights: zx.RightSameRights,
+			Type:   resphd[i].Type,
+			Rights: resphd[i].Rights,
 		}
 	}
 	output := makeDefault(reflect.TypeOf(input))
@@ -740,8 +740,12 @@ func TestAllManualSuccessCases(t *testing.T) {
 			0x65, 0x74, 0x68, 0x70, 0x30, 0x30, 0x30, 0x33, // ethp0003
 			0x01, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, // subnet (dhcp data)
 		},
-		handles: []zx.Handle{
-			zx.Handle(0xdeadbeef),
+		handleInfos: []zx.HandleInfo{
+			{
+				Handle: zx.Handle(0xdeadbeef),
+				Rights: HandleRightsChannel,
+				Type:   zx.ObjectTypeChannel,
+			},
 		},
 	}.check(t)
 
@@ -773,29 +777,88 @@ func TestAllManualSuccessCases(t *testing.T) {
 			0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF,
 			0x61, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00,
 		},
-		handles: []zx.Handle{
-			zx.Handle(0xdeadbeef),
+		handleInfos: []zx.HandleInfo{
+			{
+				Handle: zx.Handle(0xdeadbeef),
+				Rights: HandleRightsChannel,
+				Type:   zx.ObjectTypeChannel,
+			},
 		},
 	}.check(t)
-}
-
-type HandleRightsTestStruct struct {
-	_ struct{}  `fidl:"s" fidl_size_v1:"4" fidl_alignment_v1:"4"`
-	H zx.Handle `fidl:"0" fidl_offset_v1:"0" fidl_handle_rights:"3"`
-}
-
-func (s *HandleRightsTestStruct) Marshaler() Marshaler {
-	m, err := CreateMarshaler(HandleRightsTestStruct{})
-	if err != nil {
-		panic(err)
-	}
-	return m
 }
 
 func TestHandleRightsMarshalUnmarshal(t *testing.T) {
 	data := make([]byte, 1024)
 	handleDispositions := make([]zx.HandleDisposition, 1)
-	input := &HandleRightsTestStruct{H: zx.Handle(5)}
+	input := &HandleRightsSubtypeTestStruct{H: []zx.VMO{5}}
+	_, nh, err := Marshal(input, data, handleDispositions)
+	if err != nil {
+		t.Fatal(err)
+	}
+	if nh != 1 {
+		t.Fatalf("unexpected number of handles: want %d, got %d", 1, nh)
+	}
+	if handleDispositions[0].Handle != *input.H[0].Handle() {
+		t.Fatalf("expected handle to match: want %v, got %v", input.H, handleDispositions[0].Handle)
+	}
+	if handleDispositions[0].Rights != 3 {
+		t.Fatalf("incorrect rights: want %v, got %v", 3, handleDispositions[0].Rights)
+	}
+	if handleDispositions[0].Type != 3 {
+		t.Fatalf("incorrect subtype: want %v, got %v", 3, handleDispositions[0].Type)
+	}
+
+	// normal unmarshaling
+	handleInfos := []zx.HandleInfo{
+		{
+			Handle: handleDispositions[0].Handle,
+			Rights: handleDispositions[0].Rights,
+			Type: handleDispositions[0].Type,
+		},
+	}
+	output := &HandleRightsSubtypeTestStruct{}
+	if _, _, err = Unmarshal(data, handleInfos, output); err != nil {
+		t.Fatal(err)
+	}
+	if output.H[0] != input.H[0] {
+		t.Fatalf("incorrect handle: want %v, got %v", input.H, output.H)
+	}
+
+	// missing required rights
+	handleInfos = []zx.HandleInfo{
+		{
+			Handle: handleDispositions[0].Handle,
+			Rights: 0x1,
+			Type:   handleDispositions[0].Type,
+		},
+	}
+	output = &HandleRightsSubtypeTestStruct{}
+	if _, _, err = Unmarshal(data, handleInfos, output); err == nil {
+		t.Fatalf("expected error due to missing required rights")
+	} else if err != nil && err.(ValidationError).Code() != ErrMissingRequiredHandleRights {
+		t.Fatalf("unexpected error code %v", err)
+	}
+
+	// incorrect handle type
+	handleInfos = []zx.HandleInfo{
+		{
+			Handle: handleDispositions[0].Handle,
+			Rights: handleDispositions[0].Rights,
+			Type:	1,
+		},
+	}
+	output = &HandleRightsSubtypeTestStruct{}
+	if _, _, err = Unmarshal(data, handleInfos, output); err == nil {
+		t.Fatalf("expected error due to incorrect handle type")
+	} else if err != nil && err.(ValidationError).Code() != ErrIncorrectHandleType {
+		t.Fatalf("unexpected error code %v", err)
+	}
+}
+
+func TestHandleUncheckedSubtypeMarshalUnmarshal(t *testing.T) {
+	data := make([]byte, 1024)
+	handleDispositions := make([]zx.HandleDisposition, 1)
+	input := &PlainHandleTestStruct{H: zx.Handle(5)}
 	_, nh, err := Marshal(input, data, handleDispositions)
 	if err != nil {
 		t.Fatal(err)
@@ -806,18 +869,18 @@ func TestHandleRightsMarshalUnmarshal(t *testing.T) {
 	if handleDispositions[0].Handle != input.H {
 		t.Fatalf("expected handle to match: want %v, got %v", input.H, handleDispositions[0].Handle)
 	}
-	if handleDispositions[0].Rights != 3 {
-		t.Fatalf("incorrect rights: want %v, got %v", 3, handleDispositions[0].Rights)
+	if handleDispositions[0].Type != 0 {
+		t.Fatalf("incorrect subtype: want %v, got %v", 0, handleDispositions[0].Type)
 	}
 
 	// normal unmarshaling
 	handleInfos := []zx.HandleInfo{
 		{
 			Handle: handleDispositions[0].Handle,
-			Rights: handleDispositions[0].Rights,
+			Type:   handleDispositions[0].Type,
 		},
 	}
-	output := &HandleRightsTestStruct{}
+	output := &PlainHandleTestStruct{}
 	if _, _, err = Unmarshal(data, handleInfos, output); err != nil {
 		t.Fatal(err)
 	}
@@ -825,22 +888,20 @@ func TestHandleRightsMarshalUnmarshal(t *testing.T) {
 		t.Fatalf("incorrect handle: want %v, got %v", input.H, output.H)
 	}
 
-	// missing required rights
+	// unchecked handle type
 	handleInfos = []zx.HandleInfo{
 		{
 			Handle: handleDispositions[0].Handle,
-			Rights: 0x1,
+			Type:   1,
 		},
 	}
-	output = &HandleRightsTestStruct{}
-	if _, _, err = Unmarshal(data, handleInfos, output); err == nil {
-		t.Fatalf("expected error due to missing required rights")
-	} else if err != nil && err.(ValidationError).Code() != ErrMissingRequiredHandleRights {
-		t.Fatalf("unexpected error code %v", err)
+	output = &PlainHandleTestStruct{}
+	if _, _, err = Unmarshal(data, handleInfos, output); err != nil {
+		t.Fatalf("expected handle of type ZX_OBJ_TYPE_NONE to be unchecked")
 	}
-
-	// Note: filtering of rights involves a system call so it can't be faked
-	// out here and needs to be tested in an integration test.
+	if output.H != input.H {
+		t.Fatalf("incorrect handle: want %v, got %v", input.H, output.H)
+	}
 }
 
 func TestTableCompatibilityWithXY(t *testing.T) {
