@@ -217,6 +217,9 @@ protocol Test1 {
     NoResponse();
     EmptyResponse() -> ();
     -> Surprise(string foo);
+    // 7 is READ | TRANSFER | DUPLICATE
+    // TODO(fxb/41920) Replace with zx.rights.READ | ... once fxr/343788 relands
+    EchoHandleRights(handle<port, 7> h) -> (uint32 rights);
 };
 
 struct TestInterface1 {
@@ -341,4 +344,14 @@ enum TestUcharEnum : uint8 {
 // TODO(pascallouis): Move to GIDL
 struct TestUcharEnumVec {
     vector<TestUcharEnum:10> values;
+};
+
+struct HandleRightsSubtypeTestStruct {
+    // 3 is READ | TRANSFER
+    // TODO(fxb/41920) Replace with zx.rights.READ | ... once fxr/343788 relands
+    vector<handle<vmo, 3>> h;
+};
+
+struct PlainHandleTestStruct {
+    handle h;
 };
