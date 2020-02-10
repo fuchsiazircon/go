@@ -61,19 +61,6 @@ func isHandleType(t reflect.Type) bool {
 	return false
 }
 
-// isInterfaceType returns true if the reflected type is a FIDL interface type.
-func isInterfaceType(t reflect.Type) bool {
-	// FIDL interfaces are represented as aliases over Proxy.
-	return t.ConvertibleTo(proxyType)
-}
-
-// isInterfaceRequestType returns true if the reflected type is a FIDL interface
-// request type.
-func isInterfaceRequestType(t reflect.Type) bool {
-	// FIDL interfaces are represented as aliases over InterfaceRequest.
-	return t.ConvertibleTo(interfaceRequestType)
-}
-
 // align increases size such that size is aligned to bytes, and returns the new size.
 //
 // bytes must be a power of 2.
