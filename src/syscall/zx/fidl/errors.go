@@ -61,6 +61,7 @@ const (
 	ErrMissingRequiredHandleRights
 	ErrUnableToReduceHandleRights
 	ErrMissingMarshalerContext
+	ErrIncorrectHandleType
 )
 
 var errorCodeNames = []string{
@@ -92,7 +93,11 @@ var errorCodeNames = []string{
 	ErrUnknownMagic:                "ErrUnknownMagic",
 	ErrMissingRequiredHandleRights: "ErrMissingRequiredHandleRights",
 	ErrUnableToReduceHandleRights:  "ErrUnableToReduceHandleRights",
+<<<<<<< HEAD
 	ErrMissingMarshalerContext:     "ErrMissingMarshalerContext",
+=======
+	ErrIncorrectHandleType:         "ErrIncorrectHandleType",
+>>>>>>> bf41b1e012... [fidlgen][go] Add support for checking handle subtype in bindings
 }
 
 func (c ErrorCode) String() string {
@@ -159,8 +164,13 @@ func (e ErrorCode) Error() string {
 		return "missing required handle rights"
 	case ErrUnableToReduceHandleRights:
 		return "unable to reduce handle rights"
+<<<<<<< HEAD
 	case ErrMissingMarshalerContext:
 		return "missing marshaler context"
+=======
+	case ErrIncorrectHandleType:
+		return "handle type is incorrect"
+>>>>>>> bf41b1e012... [fidlgen][go] Add support for checking handle subtype in bindings
 	default:
 		return e.String()
 	}
