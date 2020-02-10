@@ -26,76 +26,72 @@ func makeDefault(typ reflect.Type) fidl.Message {
 // Note: fidl.Marshal uses the provided buffers to encode and works positionally to allow
 // repeated encoding in the same buffer. This function doesn't do that and always starts
 // with an empty buffer so tests do not cover the repeated encoding cases.
-func encode(context fidl.MarshalerContext, input fidl.Message) ([]byte, []zx.Handle, error) {
+func encode(context fidl.MarshalerContext, input fidl.Message) ([]byte, []zx.HandleInfo, error) {
 	var respb [zx.ChannelMaxMessageBytes]byte
 	var resphd [zx.ChannelMaxMessageHandles]zx.HandleDisposition
 	nb, nh, err := fidl.MarshalWithContext(context, input, respb[:], resphd[:])
 	if err != nil {
 		return nil, nil, err
 	}
-	var resph [zx.ChannelMaxMessageHandles]zx.Handle
+	var resphi [zx.ChannelMaxMessageHandles]zx.HandleInfo
 	for i := 0; i < nh; i++ {
-		resph[i] = resphd[i].Handle
-	}
-	return respb[:nb], resph[:nh], nil
-}
-
-func decode(context fidl.MarshalerContext, typ reflect.Type, b []byte, h []zx.Handle) (nb int, nh int, msg fidl.Message, err error) {
-	msg = makeDefault(typ)
-	hi := make([]zx.HandleInfo, len(h))
-	for i, handle := range h {
-		hi[i] = zx.HandleInfo{
-			Handle: handle,
-			Type:   zx.ObjectTypeNone,
-			Rights: zx.RightSameRights,
+		resphi[i] = zx.HandleInfo{
+			Handle: resphd[i].Handle,
+			Rights: resphd[i].Rights,
+			Type:   resphd[i].Type,
 		}
 	}
+	return respb[:nb], resphi[:nh], nil
+}
+
+func decode(context fidl.MarshalerContext, typ reflect.Type, b []byte, hi []zx.HandleInfo) (nb int, nh int, msg fidl.Message, err error) {
+	msg = makeDefault(typ)
 	nb, nh, err = fidl.UnmarshalWithContext2(context, b, hi, msg)
 	return nb, nh, msg, err
 }
 
 type encodeSuccessCase struct {
-	name    string
-	context fidl.MarshalerContext
-	input   fidl.Message
-	bytes   []byte
-	handles []zx.Handle
+	name        string
+	context     fidl.MarshalerContext
+	input       fidl.Message
+	bytes       []byte
+	handleInfos []zx.HandleInfo
 }
 
 func (ex encodeSuccessCase) check(t *testing.T) {
 	t.Run(ex.name+" encode", func(t *testing.T) {
 		defer handlePanic(t)
-		b, h, err := encode(ex.context, ex.input)
+		b, hi, err := encode(ex.context, ex.input)
 		if err != nil {
 			t.Fatalf("failed: %s", err)
 		}
 		if !bytes.Equal(ex.bytes, b) {
 			t.Fatalf("expected %x, got %x", ex.bytes, b)
 		}
-		if len(ex.handles) == 0 {
-			if len(h) != 0 {
-				t.Fatalf("no handles expected, got %d", len(h))
+		if len(ex.handleInfos) == 0 {
+			if len(hi) != 0 {
+				t.Fatalf("no handles expected, got %d", len(hi))
 			}
 		} else {
-			if !reflect.DeepEqual(ex.handles, h) {
-				t.Fatalf("expected %v, got %v", ex.handles, h)
+			if !reflect.DeepEqual(ex.handleInfos, hi) {
+				t.Fatalf("expected %v, got %v", ex.handleInfos, hi)
 			}
 		}
 	})
 }
 
 type decodeSuccessCase struct {
-	name    string
-	context fidl.MarshalerContext
-	input   fidl.Message
-	bytes   []byte
-	handles []zx.Handle
+	name        string
+	context     fidl.MarshalerContext
+	input       fidl.Message
+	bytes       []byte
+	handleInfos []zx.HandleInfo
 }
 
 func (ex decodeSuccessCase) check(t *testing.T) {
 	t.Run(ex.name+" decode", func(t *testing.T) {
 		defer handlePanic(t)
-		nbActual, nhActual, output, err := decode(ex.context, reflect.TypeOf(ex.input), ex.bytes, ex.handles)
+		nbActual, nhActual, output, err := decode(ex.context, reflect.TypeOf(ex.input), ex.bytes, ex.handleInfos)
 		if err != nil {
 			t.Fatalf("failed: %s", err)
 		}
@@ -105,35 +101,35 @@ func (ex decodeSuccessCase) check(t *testing.T) {
 		if len(ex.bytes) != nbActual {
 			t.Fatalf("num bytes, expected: %d, got: %d", len(ex.bytes), nbActual)
 		}
-		if len(ex.handles) != nhActual {
-			t.Fatalf("num handles, expected: %d, got: %d", len(ex.handles), nhActual)
+		if len(ex.handleInfos) != nhActual {
+			t.Fatalf("num handles, expected: %d, got: %d", len(ex.handleInfos), nhActual)
 		}
 	})
 }
 
 // Represents a success case where both encode and decode should succeed.
 type successCase struct {
-	name    string
-	context fidl.MarshalerContext
-	input   fidl.Message
-	bytes   []byte
-	handles []zx.Handle
+	name        string
+	context     fidl.MarshalerContext
+	input       fidl.Message
+	bytes       []byte
+	handleInfos []zx.HandleInfo
 }
 
 func (ex successCase) check(t *testing.T) {
 	encodeSuccessCase{
-		name:    ex.name,
-		context: ex.context,
-		input:   ex.input,
-		bytes:   ex.bytes,
-		handles: ex.handles,
+		name:        ex.name,
+		context:     ex.context,
+		input:       ex.input,
+		bytes:       ex.bytes,
+		handleInfos: ex.handleInfos,
 	}.check(t)
 	decodeSuccessCase{
-		name:    ex.name,
-		context: ex.context,
-		input:   ex.input,
-		bytes:   ex.bytes,
-		handles: ex.handles,
+		name:        ex.name,
+		context:     ex.context,
+		input:       ex.input,
+		bytes:       ex.bytes,
+		handleInfos: ex.handleInfos,
 	}.check(t)
 }
 

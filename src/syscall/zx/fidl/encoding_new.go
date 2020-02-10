@@ -171,6 +171,11 @@ const tagSizeV1 = "fidl_size_v1"
 const tagAlignmentV1 = "fidl_alignment_v1"
 const tagOffsetV1 = "fidl_offset_v1"
 const tagHandleRights = "fidl_handle_rights"
+const tagHandleSubtype = "fidl_handle_subtype"
+
+// These rights come from FTP-028
+// (all requests and interfaces have the same handle rights)
+const HandleRightsChannel = zx.RightTransfer | zx.RightWait | zx.RightInspect | zx.RightWrite | zx.RightRead | zx.RightSignal | zx.RightSignalPeer
 
 type tagKind int
 
@@ -219,6 +224,7 @@ func createMarshaler(typ reflect.Type) (Marshaler, error) {
 		field := typ.Field(index)
 		_, fieldBounds := readTag(field)
 		var handleRights zx.Rights = zx.RightSameRights
+		var handleSubtype zx.ObjectType = zx.ObjectTypeNone
 		switch kind {
 		case structTag:
 			// the first element is the offset in the old wire format and is
@@ -230,7 +236,7 @@ func createMarshaler(typ reflect.Type) (Marshaler, error) {
 			}
 			offsets = append(offsets, offset)
 			fieldBounds = actualBounds
-			handleRights, err = readHandleRights(field)
+			handleRights, handleSubtype, err = readHandleRightsAndSubtype(field)
 			if err != nil {
 				return nil, err
 			}
@@ -239,13 +245,13 @@ func createMarshaler(typ reflect.Type) (Marshaler, error) {
 			ordinals = append(ordinals, uint64(ordinal))
 			fieldBounds = actualBounds
 			var err error
-			handleRights, err = readHandleRights(field)
+			handleRights, handleSubtype, err = readHandleRightsAndSubtype(field)
 			if err != nil {
 				return nil, err
 			}
 		default:
 		}
-		fieldMarshaler, err := createMarshalerForField(field.Type, fieldBounds, handleRights)
+		fieldMarshaler, err := createMarshalerForField(field.Type, fieldBounds, handleRights, handleSubtype)
 		if err != nil {
 			return nil, err
 		}
@@ -370,17 +376,50 @@ func readOffset(field reflect.StructField) (int, error) {
 	return int(offset), nil
 }
 
-func readHandleRights(field reflect.StructField) (zx.Rights, error) {
+func containsHandleType(typ reflect.Type) bool {
+	// Protocols and requests are technically handle types but their rights /
+	// subtypes are handled elsewhere.
+	if isChannelEnd(typ) {
+		return false
+	}
+	if isHandleType(typ) {
+		return true
+	}
+	if typ.Kind() == reflect.Slice || typ.Kind() == reflect.Ptr {
+		return containsHandleType(typ.Elem())
+	}
+	return false
+}
+
+func readHandleRightsAndSubtype(field reflect.StructField) (zx.Rights, zx.ObjectType, error) {
+	if !containsHandleType(field.Type) {
+		// Skip non-handle field types and don't return an error.
+		return zx.RightSameRights, zx.ObjectTypeNone, nil
+	}
+
+	// Read handle rights
 	val, ok := field.Tag.Lookup(tagHandleRights)
 	if !ok {
-		return zx.RightSameRights, nil
+		return zx.RightSameRights, zx.ObjectTypeNone, ErrUnspecifiedHandleRights
 	}
 	rights, err := strconv.ParseInt(val, 0, 64)
 	if err != nil {
-		return zx.RightSameRights, err
+		return zx.RightSameRights, zx.ObjectTypeNone, err
 	}
 	convertedRights := zx.Rights(rights)
-	return convertedRights, nil
+
+	// Read handle subtype
+	val, ok = field.Tag.Lookup(tagHandleSubtype)
+	if !ok {
+		return zx.RightSameRights, zx.ObjectTypeNone, ErrUnspecifiedHandleType
+	}
+	subtype, err := strconv.ParseInt(val, 0, 64)
+	if err != nil {
+		return zx.RightSameRights, zx.ObjectTypeNone, err
+	}
+	convertedSubtype := zx.ObjectType(subtype)
+
+	return convertedRights, convertedSubtype, nil
 }
 
 func toBounds(elems []string) bounds {
@@ -401,15 +440,18 @@ func toBounds(elems []string) bounds {
 	return bounds(nums)
 }
 
-func createMarshalerForField(typ reflect.Type, bounds bounds, handleRights zx.Rights) (Marshaler, error) {
+func createMarshalerForField(typ reflect.Type, bounds bounds, handleRights zx.Rights, handleSubtype zx.ObjectType) (Marshaler, error) {
 	if isHandleType(typ) {
 		nullable, _ := bounds.pop()
-		return mHandle{nullable: nullable != 0, rights: handleRights}, nil
+		return mHandle{nullable: nullable != 0, rights: handleRights, subtype: handleSubtype}, nil
 	}
 
-	if isInterfaceType(typ) || isInterfaceRequestType(typ) {
+	if isChannelEnd(typ) {
 		nullable, _ := bounds.pop()
-		return mInterface{nullable: nullable != 0, rights: handleRights}, nil
+		return mInterface{
+			nullable: nullable != 0,
+			rights:   HandleRightsChannel,
+			subtype:  zx.ObjectTypeChannel}, nil
 	}
 
 	switch typ.Kind() {
@@ -439,7 +481,7 @@ func createMarshalerForField(typ reflect.Type, bounds bounds, handleRights zx.Ri
 		maxSize, _ := bounds.pop()
 		return mString(maxSize), nil
 	case reflect.Array:
-		elemMarshaler, err := createMarshalerForField(typ.Elem(), bounds, handleRights)
+		elemMarshaler, err := createMarshalerForField(typ.Elem(), bounds, handleRights, handleSubtype)
 		if err != nil {
 			return nil, err
 		}
@@ -450,7 +492,7 @@ func createMarshalerForField(typ reflect.Type, bounds bounds, handleRights zx.Ri
 	case reflect.Slice:
 		maxSize, remainder := bounds.pop()
 		elemTyp := typ.Elem()
-		elemMarshaler, err := createMarshalerForField(elemTyp, remainder, handleRights)
+		elemMarshaler, err := createMarshalerForField(elemTyp, remainder, handleRights, handleSubtype)
 		if err != nil {
 			return nil, err
 		}
@@ -465,14 +507,14 @@ func createMarshalerForField(typ reflect.Type, bounds bounds, handleRights zx.Ri
 	case reflect.Struct:
 		return createMarshaler(typ)
 	case reflect.Ptr:
-		return createOptMarshalerForField(typ.Elem(), bounds, handleRights)
+		return createOptMarshalerForField(typ.Elem(), bounds, handleRights, handleSubtype)
 	default:
 		return nil, errors.New("unable to create field marshaler for " + nicefmt(typ))
 	}
 }
 
-func createOptMarshalerForField(typ reflect.Type, bounds bounds, handleRights zx.Rights) (Marshaler, error) {
-	m, err := createMarshalerForField(typ, bounds, handleRights)
+func createOptMarshalerForField(typ reflect.Type, bounds bounds, handleRights zx.Rights, handleSubtype zx.ObjectType) (Marshaler, error) {
+	m, err := createMarshalerForField(typ, bounds, handleRights, handleSubtype)
 	if err != nil {
 		return nil, err
 	}
@@ -1578,7 +1620,7 @@ func (m mOptString) unmarshal(ctx MarshalerContext, in *decoder, v reflect.Value
 type mHandle struct {
 	nullable bool
 	rights   zx.Rights
-	// TODO(fxb/44686): Add handle subtype to check that the subtype is correct.
+	subtype  zx.ObjectType
 }
 
 func (m mHandle) getMarshalSize(ctx MarshalerContext) int {
@@ -1606,7 +1648,7 @@ func (m mHandle) marshal(ctx MarshalerContext, v reflect.Value, out *encoder) er
 	out.handleDispositions = append(out.handleDispositions, zx.HandleDisposition{
 		Operation: zx.HandleOpMove,
 		Handle:    raw,
-		Type:      zx.ObjectTypeNone, //TODO(fxb/44686) Check the handle subtype here.
+		Type:      m.subtype,
 		Rights:    m.rights,
 		Result:    zx.ErrOk,
 	})
@@ -1618,7 +1660,7 @@ func (m mHandle) requiredRightsArePresent(actual zx.Rights) bool {
 	if m.rights == zx.RightSameRights {
 		return true
 	}
-	return (actual & m.rights) == m.rights
+	return actual.SupersetOf(m.rights)
 }
 
 func (m mHandle) filterOutUnspecifiedRights(actual zx.Rights) zx.Rights {
@@ -1650,7 +1692,6 @@ func (m mHandle) unmarshal(ctx MarshalerContext, in *decoder, v reflect.Value) e
 		if !m.requiredRightsArePresent(handleInfo.Rights) {
 			return newExpectError(ErrMissingRequiredHandleRights, m.rights, handleInfo.Rights)
 		}
-		// TODO(fxb/44686): Check handle subtype is correct.
 
 		handle := handleInfo.Handle
 		reducedRights := m.filterOutUnspecifiedRights(handleInfo.Rights)
@@ -1659,6 +1700,10 @@ func (m mHandle) unmarshal(ctx MarshalerContext, in *decoder, v reflect.Value) e
 			if err != nil {
 				return newValueError(ErrUnableToReduceHandleRights, handle)
 			}
+		}
+
+		if m.subtype != zx.ObjectTypeNone && m.subtype != handleInfo.Type {
+			return newExpectError(ErrIncorrectHandleType, m.subtype, handleInfo.Type)
 		}
 
 		v.SetUint(uint64(handle))
