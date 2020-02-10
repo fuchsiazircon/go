@@ -239,6 +239,13 @@ func (p *ChannelProxy) Call(ordinal uint64, req Message, resp Message, gen_ordin
 			Rights: zx.RightSameRights,
 		}
 	}
+
+	printf("\n\n  resphi with {} handles:\n", cnh)
+	for i, hi := range resphi[:cnh] {
+		printf("    [{}]: {}\n", i, hi)
+	}
+	printf("\n")
+
 	err = unmarshalForOrdinal(ordinal, respb[:cnb], resphi[:cnh], resp, gen_ordinal...)
 	if err != nil {
 		return err

@@ -61,6 +61,7 @@ const (
 	ErrMissingRequiredHandleRights
 	ErrUnableToReduceHandleRights
 	ErrMissingMarshalerContext
+	ErrIncorrectHandleType
 )
 
 var errorCodeNames = []string{
@@ -93,6 +94,7 @@ var errorCodeNames = []string{
 	ErrMissingRequiredHandleRights: "ErrMissingRequiredHandleRights",
 	ErrUnableToReduceHandleRights:  "ErrUnableToReduceHandleRights",
 	ErrMissingMarshalerContext:     "ErrMissingMarshalerContext",
+	ErrIncorrectHandleType:         "ErrIncorrectHandleType",
 }
 
 func (c ErrorCode) String() string {
@@ -161,6 +163,8 @@ func (e ErrorCode) Error() string {
 		return "unable to reduce handle rights"
 	case ErrMissingMarshalerContext:
 		return "missing marshaler context"
+	case ErrIncorrectHandleType:
+		return "handle type is incorrect"
 	default:
 		return e.String()
 	}
