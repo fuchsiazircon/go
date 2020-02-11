@@ -8,7 +8,9 @@ package fidl
 
 import (
 	"strconv"
+	"sync/atomic"
 	"syscall/zx"
+	"syscall/zx/fidl/readdispatcher"
 	"syscall/zx/zxwait"
 )
 
@@ -75,6 +77,12 @@ type Stub interface {
 type ChannelProxy struct {
 	// Channel is the underlying channel endpoint for this interface.
 	zx.Channel
+	readDispatcher readdispatcher.ReadDispatcher
+	lastTxid       uint32
+}
+
+func (p *ChannelProxy) nextTxid() uint32 {
+	return atomic.AddUint32(&p.lastTxid, 1)
 }
 
 // Assert that ChannelProxy implements the Proxy interface.
@@ -191,59 +199,64 @@ func (p *ChannelProxy) Recv(ordinal uint64, resp Message, gen_ordinal ...uint64)
 	return nil
 }
 
+func (p *ChannelProxy) waitAndReadNext() (uint32, []byte, []zx.HandleInfo, error) {
+	respb := messageBytesPool.Get().([]byte)
+	resphi := messageHandleInfosPool.Get().([]zx.HandleInfo)
+
+	var nb, nh uint32
+	if err := withRetry(func() error {
+		var err error
+		nb, nh, err = p.Channel.ReadEtc(respb[:], resphi[:], 0)
+		return err
+	}, *p.Channel.Handle(), zx.SignalChannelReadable, zx.SignalChannelPeerClosed); err != nil {
+		messageBytesPool.Put(respb)
+		messageHandleInfosPool.Put(resphi)
+		return 0, nil, nil, err
+	}
+
+	txid := uint32(respb[0]) | uint32(respb[1])<<8 | uint32(respb[2])<<16 | uint32(respb[3])<<24
+	return txid, respb[:nb], resphi[:nh], nil
+}
+
 // Call sends the request over the channel with the specified ordinal
 // and synchronously waits for a response. It then writes the response into the
 // response.
 func (p *ChannelProxy) Call(ordinal uint64, req Message, resp Message, gen_ordinal ...uint64) error {
+	p.readDispatcher.Init(p.waitAndReadNext)
+
+	txid := p.nextTxid()
+
 	respb := messageBytesPool.Get().([]byte)
-	resph := messageHandlesPool.Get().([]zx.Handle)
-	resphi := messageHandleInfosPool.Get().([]zx.HandleInfo)
 	resphd := messageHandleDispositionsPool.Get().([]zx.HandleDisposition)
 
 	defer messageBytesPool.Put(respb)
-	defer messageHandlesPool.Put(resph)
-	defer messageHandleInfosPool.Put(resphi)
 	defer messageHandleDispositionsPool.Put(resphd)
 
-	// close channel on error
-	hasFailed := true
-	defer func() {
-		if hasFailed {
-			p.Channel.Close()
-		}
-	}()
-
+	// Marshal the message into the buffer.
 	reqHeader := newCtx().NewHeader()
-	reqHeader.Txid = 0
+	reqHeader.Txid = txid
 	reqHeader.Ordinal = ordinal
 	nb, nh, err := MarshalHeaderThenMessage(&reqHeader, req, respb[:], resphd[:])
 	if err != nil {
 		return err
 	}
-	for i := 0; i < nh; i++ {
-		resph[i] = resphd[i].Handle
+
+	// Write the encoded bytes to the channel.
+	if err := withRetry(func() error {
+		return p.Channel.WriteEtc(respb[:nb], resphd[:nh], 0)
+	}, *p.Channel.Handle(), zx.SignalChannelWritable, zx.SignalChannelPeerClosed); err != nil {
+		p.Channel.Close()
 	}
 
-	// Make the IPC call.
-	// TODO(fxb/45009) Replace this with channel.ReadEtc and channel.WriteEtc.
-	cnb, cnh, err := p.Channel.Call(0, zx.TimensecInfinite, respb[:nb], resph[:nh], respb[:], resph[:])
+	b, hi, err := p.readDispatcher.WaitRead(txid)
+
+	defer messageBytesPool.Put(b[:zx.ChannelMaxMessageBytes])
+	defer messageHandleInfosPool.Put(hi[:zx.ChannelMaxMessageHandles])
+
 	if err != nil {
+		p.Channel.Close()
 		return err
 	}
 
-	// TODO(fxb/45009) Remove this.
-	for i := uint32(0); i < cnh; i++ {
-		resphi[i] = zx.HandleInfo{
-			Handle: resph[i],
-			Type:   zx.ObjectTypeNone,
-			Rights: zx.RightSameRights,
-		}
-	}
-	err = unmarshalForOrdinal(ordinal, respb[:cnb], resphi[:cnh], resp, gen_ordinal...)
-	if err != nil {
-		return err
-	}
-
-	hasFailed = false
-	return nil
+	return unmarshalForOrdinal(ordinal, b, hi, resp, gen_ordinal...)
 }
