@@ -125,6 +125,10 @@ go_test("go_fidl_test") {
   gopackages = [ "syscall/zx/fidl" ]
 }
 
+go_test("go_fidl_readdispatcher_test") {
+  gopackages = [ "syscall/zx/fidl/readdispatcher" ]
+}
+
 go_test("go_extended_fidl_test") {
   # N.B. these tests are not in the fidl package to avoid having to rebuild the
   # go toolchain while iterating on them.
@@ -144,6 +148,7 @@ go_test("go_extended_fidl_test") {
 unittest_package("go_fidl_tests") {
   deps = [
     ":go_extended_fidl_test",
+    ":go_fidl_readdispatcher_test",
     ":go_fidl_test",
   ]
 
@@ -155,6 +160,15 @@ unittest_package("go_fidl_tests") {
 
         # TODO(FLK-422): Should be 2m, and should not fail.
         "10m",
+      ]
+    },
+    {
+      name = "go_fidl_readdispatcher_test"
+      args = [
+        "--test.timeout",
+        "2m",
+        "--test.count",
+        "100",
       ]
     },
     {

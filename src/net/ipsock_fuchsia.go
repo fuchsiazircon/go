@@ -102,7 +102,7 @@ func dialFuchsia(ctx context.Context, net string, laddr, raddr sockaddr) (fd *ne
 	case socket.ProviderSocket2ResultErr:
 		return nil, syscall.Errno(result.Err)
 	case socket.ProviderSocket2ResultResponse:
-		sock, err := zxsocket.NewSocket(result.Response.S)
+		sock, err := zxsocket.NewSocket(&result.Response.S)
 		if err != nil {
 			return nil, err
 		}

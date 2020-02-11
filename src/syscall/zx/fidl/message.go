@@ -20,15 +20,6 @@ var messageBytesPool = sync.Pool{
 	},
 }
 
-// messageHandlesPool is a pool of buffers that can fit the handles part of
-// any FIDL message.
-// TODO(fxb/45009) Remove this pool once channel.Call uses WriteEtc and ReadEtc.
-var messageHandlesPool = sync.Pool{
-	New: func() interface{} {
-		return make([]zx.Handle, zx.ChannelMaxMessageHandles)
-	},
-}
-
 // messageHandleInfosPool is a pool of buffers that can fit the handle infos
 // for a FIDL message.
 var messageHandleInfosPool = sync.Pool{
