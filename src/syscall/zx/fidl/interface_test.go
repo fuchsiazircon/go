@@ -31,6 +31,50 @@ func (*message) Marshaler() fidl.Marshaler {
 	return _mMessage
 }
 
+func TestProxySimple(t *testing.T) {
+	c0, c1, err := zx.NewChannel(0)
+	if err != nil {
+		t.Fatal(err)
+	}
+
+	var wg sync.WaitGroup
+	wg.Add(1)
+	go func() {
+		defer wg.Done()
+		sender := &fidl.ChannelProxy{Channel: c0}
+		var resp message
+		if err := sender.Call(1, &message{}, &resp); err != nil {
+			t.Fatal(err)
+		}
+	}()
+
+	receiver := &fidl.ChannelProxy{Channel: c1}
+	var respb [zx.ChannelMaxMessageBytes]byte
+	var msg []byte
+	if err := fidl.WithRetry(func() error {
+		nb, _, err := receiver.Channel.Read(respb[:], nil, 0)
+		if err == nil {
+			msg = respb[:nb]
+		}
+		return err
+	}, *receiver.Channel.Handle(), zx.SignalChannelReadable, zx.SignalChannelPeerClosed); err != nil {
+		t.Fatal(err)
+	}
+	var header fidl.MessageHeader
+	if _, _, err := fidl.Unmarshal(msg, nil, &header); err != nil {
+		t.Fatal(err)
+	}
+	cnb, _, err := fidl.MarshalHeaderThenMessage(&header, &message{}, respb[:], nil)
+	if err != nil {
+		t.Fatal(err)
+	}
+	if err := receiver.Channel.Write(respb[:cnb], nil, 0); err != nil {
+		t.Fatal(err)
+	}
+
+	wg.Wait()
+}
+
 func TestProxy(t *testing.T) {
 	const concurrency = 10
 	const numMessages = 100
@@ -172,6 +216,7 @@ func TestMagicNumberCheck(t *testing.T) {
 		t.Fatal("expected unknown magic error")
 	}
 
+	// read directly from channel to ensure it is closed
 	_, _, err = sh.Read([]byte{}, []zx.Handle{}, 0)
 	zerr, ok := err.(*zx.Error)
 	if err == nil || (ok && zerr.Status != zx.ErrPeerClosed) {
