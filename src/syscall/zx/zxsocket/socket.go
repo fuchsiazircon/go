@@ -41,7 +41,7 @@ type Socket interface {
 }
 
 // NewSocket creates a new Socket.
-func NewSocket(base socket.BaseSocketInterface) (Socket, error) {
+func NewSocket(base *socket.BaseSocketInterface) (Socket, error) {
 	info, err := base.Describe()
 	if err != nil {
 		return nil, err
@@ -126,7 +126,7 @@ func clone(client socket.BaseSocket) (Socket, error) {
 	if err := client.Clone(0, req); err != nil {
 		return nil, err
 	}
-	return NewSocket(socket.BaseSocketInterface(*obj))
+	return NewSocket((*socket.BaseSocketInterface)(obj))
 }
 
 func bind(client socket.BaseSocket, addr []byte) error {
@@ -425,7 +425,7 @@ func (s *StreamSocket) Accept(flags int16) (*StreamSocket, error) {
 	case socket.StreamSocketAcceptResultErr:
 		return nil, syscall.Errno(result.Err)
 	case socket.StreamSocketAcceptResultResponse:
-		newS, err := NewSocket(socket.BaseSocketInterface{Channel: result.Response.S.Channel})
+		newS, err := NewSocket(&socket.BaseSocketInterface{Channel: result.Response.S.Channel})
 		if err != nil {
 			return nil, err
 		}
