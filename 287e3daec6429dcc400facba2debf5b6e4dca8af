@@ -51,6 +51,24 @@
       "revId": "287e3daec6429dcc400facba2debf5b6e4dca8af",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b0d2eeda_7e67bc4f",
+        "filename": "src/syscall/zx/fidl/context.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 44071
+      },
+      "writtenOn": "2020-02-12T22:08:57Z",
+      "side": 1,
+      "message": "Sure. I would probably do this by moving all the code I added to the top of the file and then putting a comment after it saying, \u0027all content below is copied from the standard library \"context\" package\u0027. Does that sound okay?",
+      "parentUuid": "239fb387_f074066e",
+      "revId": "287e3daec6429dcc400facba2debf5b6e4dca8af",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
     }
   ]
 }
