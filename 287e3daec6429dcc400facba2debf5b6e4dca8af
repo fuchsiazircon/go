@@ -16,6 +16,41 @@
       "revId": "287e3daec6429dcc400facba2debf5b6e4dca8af",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2de3bc85_9bdb2f1a",
+        "filename": "regen-fidl",
+        "patchSetId": 2
+      },
+      "lineNbr": 37,
+      "author": {
+        "id": 30935
+      },
+      "writtenOn": "2020-02-12T20:54:40Z",
+      "side": 1,
+      "message": "I didn\u0027t! Didn\u0027t know this was a thing.",
+      "parentUuid": "6354c896_2f6ce265",
+      "revId": "287e3daec6429dcc400facba2debf5b6e4dca8af",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "239fb387_f074066e",
+        "filename": "src/syscall/zx/fidl/context.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 30935
+      },
+      "writtenOn": "2020-02-12T20:54:40Z",
+      "side": 1,
+      "message": "could we mark in this file which parts are copied from package \"context\" and which aren\u0027t?",
+      "revId": "287e3daec6429dcc400facba2debf5b6e4dca8af",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
     }
   ]
 }
