@@ -313,7 +313,7 @@ func NewChannel(flags uint32) (Channel, Channel, error) {
 
 const (
 	PortWaitAsyncOnce = iota
-	PortWaitAsyncRepeating
+	PortWaitAsyncTimestamp
 )
 
 const (
