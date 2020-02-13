@@ -45,6 +45,8 @@ func gopark(unlockf func(g uintptr, waiting *waitingG) bool, waitng *waitingG, r
 //go:linkname goready runtime.goready
 func goready(g uintptr, traceskip int)
 
+const preparingG = 1
+
 // waitingG is used to track a parked g waiting for a signal.
 //
 // A waitingG is represented by a unique key, which is also its positional
@@ -54,15 +56,15 @@ type waitingG struct {
 	// key is an index into the waiter's all slice. It is never modified.
 	key uint64
 
-	parked uintptr
-	g      uintptr
+	g uintptr
 
 	// handle is the handle on which the g is waiting for a signal. It is
 	// always manipulated under the waiter's lock; before unparking the g,
 	// it is set to the sentinel value zx.HandleInvalid to protect against
 	// double unparking (can happen when local handles are closed).
 	handle zx.Handle
-	obs    zx.Signals
+
+	obs zx.Signals
 }
 
 // A waiter is a zircon port that parks goroutines waiting on signals.
@@ -119,8 +121,10 @@ func (w *waiter) dequeue() {
 func (waiting *waitingG) wakeup(obs zx.Signals) {
 	waiting.obs = obs
 
-	if running := atomic.CompareAndSwapUintptr(&waiting.parked, 0, 1); !running {
-		goready(atomic.SwapUintptr(&waiting.g, 0), 0)
+	switch g := atomic.SwapUintptr(&waiting.g, 0); g {
+	case 0, preparingG:
+	default:
+		goready(g, 0)
 	}
 }
 
@@ -150,12 +154,11 @@ func (w *waiter) Wait(handle zx.Handle, signals zx.Signals) (zx.Signals, error) 
 	} else {
 		waiting = w.mu.free[len(w.mu.free)-1]
 		w.mu.free = w.mu.free[:len(w.mu.free)-1]
-
-		// parked will have been set to 1 at the end of the previous use.
-		atomic.StoreUintptr(&waiting.parked, 0)
 	}
 	waiting.handle = handle
 	w.mu.Unlock()
+
+	atomic.StoreUintptr(&waiting.g, preparingG)
 
 	if err := w.port.WaitAsync(handle, waiting.key, signals, zx.PortWaitAsyncOnce); err != nil {
 		return 0, err
@@ -190,12 +193,10 @@ func (w *waiter) Wait(handle zx.Handle, signals zx.Signals) (zx.Signals, error) 
 // Avoid the stack. Don't use anything with 'g'-based runtime
 // support (like sync.Mutex). Do as little as possible.
 func (w *waiter) unlockf(g uintptr, waiting *waitingG) bool {
-	atomic.StoreUintptr(&waiting.g, g)
-
 	// If we can set ready, then this executed before dequeue
 	// and the goroutine will be parked.
 	//
 	// If we cannot set it, then dequeue has already run and
 	// waiting.obs is set, so do not park the goroutine.
-	return atomic.CompareAndSwapUintptr(&waiting.parked, 0, 1)
+	return atomic.CompareAndSwapUintptr(&waiting.g, preparingG, g)
 }
