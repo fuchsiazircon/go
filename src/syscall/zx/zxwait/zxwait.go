@@ -108,35 +108,44 @@ func (w *waiter) dequeue() {
 
 		w.mu.Lock()
 		waiting := w.mu.all[pkt.Hdr.Key]
-		handle := waiting.handle
-		waiting.handle = zx.HandleInvalid
 		w.mu.Unlock()
 
-		if handle != zx.HandleInvalid {
-			waiting.wakeup(pkt.Signal().Observed)
+		switch pkt.Hdr.Type {
+		case zx.PortPacketTypeUser:
+			waiting.obs = zx.SignalHandleClosed
+		default:
+			waiting.obs = pkt.Signal().Observed
+		}
+
+		switch g := atomic.SwapUintptr(&waiting.g, 0); g {
+		case 0, preparingG:
+		default:
+			goready(g, 0)
 		}
 	}
 }
 
-func (waiting *waitingG) wakeup(obs zx.Signals) {
-	waiting.obs = obs
-
-	switch g := atomic.SwapUintptr(&waiting.g, 0); g {
-	case 0, preparingG:
-	default:
-		goready(g, 0)
-	}
-}
-
-func (w *waiter) close(handle zx.Handle) {
+func (w *waiter) close(handle zx.Handle) error {
 	w.mu.Lock()
+	defer w.mu.Unlock()
 	for _, waiting := range w.mu.all {
 		if waiting.handle == handle {
-			waiting.handle = zx.HandleInvalid
-			waiting.wakeup(zx.SignalHandleClosed)
+			switch status := zx.Sys_port_cancel(zx.Handle(w.port), waiting.handle, waiting.key); status {
+			case zx.ErrOk:
+				if err := w.port.Queue(&zx.Packet{Hdr: zx.PacketHeader{
+					Key:  waiting.key,
+					Type: zx.PortPacketTypeUser,
+				}}); err != nil {
+					return err
+				}
+			case zx.ErrNotFound:
+				// Nobody is waiting, no need to notify.
+			default:
+				return &zx.Error{Status: status, Text: "zx.Port.Cancel"}
+			}
 		}
 	}
-	w.mu.Unlock()
+	return nil
 }
 
 // Wait waits for signals on handle.

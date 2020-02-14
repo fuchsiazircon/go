@@ -7,6 +7,7 @@
 package zxwait_test
 
 import (
+	"runtime"
 	"sync"
 	"syscall/zx"
 	"syscall/zx/zxwait"
@@ -140,4 +141,63 @@ func TestWait_LocalClose(t *testing.T) {
 	if cancelled == 0 {
 		t.Error("failed to observe pre-close condition")
 	}
+}
+
+func TestWait_LocalCloseRace(t *testing.T) {
+	var wg sync.WaitGroup
+	const parallel = 100
+	// We'll spawn 2x `parallel` goroutines and wait for all of them to finish.
+	wg.Add(parallel * 2)
+
+	for i := 0; i < parallel; i++ {
+		// First goroutine will create an event, create a wait for SignalUser0, trigger that same signal and
+		// just close the handle. That will exercise the path where zxwait is supposed to clear its internal port of
+		// any queued signals when the handle is closed, so the port keys can be safely reused.
+		go func() {
+			defer wg.Done()
+			var evt zx.Handle
+			if status := zx.Sys_event_create(0, &evt); status != zx.ErrOk {
+				t.Errorf("failed to create event 1: %v", status)
+				return
+			}
+			defer evt.Close()
+			// Don't care whether the wait succeeds or not, only that it eventually happens over the many
+			// parallel iterations.
+			go zxwait.Wait(evt, zx.SignalUser0, zx.TimensecInfinite)
+			runtime.Gosched()
+			if err := evt.Signal(0, zx.SignalUser0); err != nil {
+				t.Errorf("failed to signal event 1: %v", err)
+				return
+			}
+		}()
+
+		// Second goroutine creates a new event, triggers SignalUser1 and then waits for that signal. If zxwait did
+		// its job of cleaning up old waits, we'll always only observe SignalUser1 on this event. Otherwise, the event
+		// created here may observe SignalUser0, which is a bug.
+		go func() {
+			defer wg.Done()
+			var evt zx.Handle
+			if status := zx.Sys_event_create(0, &evt); status != zx.ErrOk {
+				t.Errorf("failed to create event 2: %v", status)
+				return
+			}
+			defer evt.Close()
+
+			if err := evt.Signal(0, zx.SignalUser1); err != nil {
+				t.Errorf("failed to signal event 2: %v", err)
+				return
+			}
+			obs, err := zxwait.Wait(evt, zx.SignalUser1, zx.TimensecInfinite)
+			if err != nil {
+				t.Errorf("failed to zxwait: %v", err)
+				return
+			}
+			// Here's where the race we're testing against happens. A bug caused the signals from the event created on
+			// the first goroutine to be returned by the zxwait on this event.
+			if obs != zx.SignalUser1 {
+				t.Errorf("invalid observed signals, wanted %b got %b", zx.SignalUser1, obs)
+			}
+		}()
+	}
+	wg.Wait()
 }
