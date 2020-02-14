@@ -7,10 +7,13 @@
 package zxwait_test
 
 import (
+	"fmt"
+	"runtime"
 	"sync"
 	"syscall/zx"
 	"syscall/zx/zxwait"
 	"testing"
+	"time"
 )
 
 func TestWaitPreexisting(t *testing.T) {
@@ -140,4 +143,136 @@ func TestWait_LocalClose(t *testing.T) {
 	if cancelled == 0 {
 		t.Error("failed to observe pre-close condition")
 	}
+}
+
+func TestWait_LocalCloseRace(t *testing.T) {
+	var wg sync.WaitGroup
+
+	for i := 0; i < 100; i++ {
+		// Start a wait, assert the signal, and close the handle. This is a
+		// regression test for an issue where internal state was reused without
+		// cancelling pending waits, causing future waits to catch stale wakeups.
+		wg.Add(1)
+		go func() {
+			defer wg.Done()
+
+			if err := func() error {
+				var event zx.Handle
+				if status := zx.Sys_event_create(0, &event); status != zx.ErrOk {
+					return &zx.Error{Status: status, Text: "failed to create event"}
+				}
+				defer func() {
+					_ = event.Close()
+				}()
+
+				// Buffer the channel to avoid leaking a goroutine in case of error
+				// below.
+				ch := make(chan error, 1)
+				// Capture the event by value to avoid racing against the Close call,
+				// which resets its receiver.
+				go func(event zx.Handle) {
+					ch <- func() error {
+						obs, err := zxwait.Wait(event, zx.SignalUser0, zx.TimensecInfinite)
+						if err != nil {
+							if err, ok := err.(*zx.Error); ok {
+								switch err.Status {
+								case zx.ErrCanceled:
+									if obs != zx.SignalHandleClosed {
+										return fmt.Errorf("got zxwait.Wait(..., %b, ...) = %b", zx.SignalUser0, obs)
+									}
+									fallthrough
+								case zx.ErrBadHandle:
+									// We lost the race against the Close call; it's fine.
+									return nil
+								}
+							}
+							return fmt.Errorf("failed to zxwait: %w", err)
+						}
+						if obs != zx.SignalUser0 {
+							return fmt.Errorf("got zxwait.Wait(..., %b, ...) = %b", zx.SignalUser0, obs)
+						}
+						return nil
+					}()
+				}(event)
+
+				// Yield to allow the goroutine to be scheduled, beginning the wait.
+				runtime.Gosched()
+
+				if err := event.Signal(0, zx.SignalUser0); err != nil {
+					return fmt.Errorf("failed to signal event: %w", err)
+				}
+				if err := event.Close(); err != nil {
+					return fmt.Errorf("failed to close event: %w", err)
+				}
+
+				const timeout = time.Second
+				select {
+				case err := <-ch:
+					return err
+				case <-time.After(timeout):
+					return fmt.Errorf("zxwait timed out after %s", timeout)
+				}
+			}(); err != nil {
+				t.Error(err)
+			}
+		}()
+
+		// Create a new event, assert a (different) signal, and wait for that
+		// signal; if internal state was incorrectly reused, the wait will return
+		// the previous wait's signal.
+		wg.Add(1)
+		go func() {
+			defer wg.Done()
+
+			if err := func() error {
+				var event zx.Handle
+				if status := zx.Sys_event_create(0, &event); status != zx.ErrOk {
+					return &zx.Error{Status: status, Text: "failed to create event"}
+				}
+				defer func() {
+					_ = event.Close()
+				}()
+
+				if err := event.Signal(0, zx.SignalUser1); err != nil {
+					return fmt.Errorf("failed to signal event: %w", err)
+				}
+
+				// Wait in another goroutine to avoid deadlock, which was possible
+				// before this bug was fixed.
+				//
+				// Buffer the channel to avoid leaking a goroutine in the error case.
+				ch := make(chan error, 1)
+				go func() {
+					ch <- func() error {
+						obs, err := zxwait.Wait(event, zx.SignalUser1, zx.TimensecInfinite)
+						if err != nil {
+							return fmt.Errorf("failed to zxwait: %w", err)
+						}
+						if obs != zx.SignalUser1 {
+							return fmt.Errorf("got zxwait.Wait(..., %b, ...) = %b", zx.SignalUser1, obs)
+						}
+						return nil
+					}()
+				}()
+				const timeout = time.Second
+				select {
+				case err := <-ch:
+					if err != nil {
+						return err
+					}
+				case <-time.After(timeout):
+					return fmt.Errorf("zxwait timed out after %s", timeout)
+				}
+
+				if err := event.Close(); err != nil {
+					return fmt.Errorf("failed to close event: %w", err)
+				}
+				return nil
+			}(); err != nil {
+				t.Error(err)
+			}
+		}()
+	}
+
+	wg.Wait()
 }
