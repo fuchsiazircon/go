@@ -41,6 +41,13 @@ type waitResult struct {
 
 func TestWait(t *testing.T) {
 	var pairs [][2]zx.Channel
+	defer func() {
+		for _, pair := range pairs {
+			for _, ch := range pair {
+				_ = ch.Close()
+			}
+		}
+	}()
 
 	ch := make(chan waitResult, 100)
 	for i := 0; i < cap(ch); i++ {
@@ -79,6 +86,9 @@ func TestWait_LocalClose(t *testing.T) {
 	if err != nil {
 		t.Fatal(err)
 	}
+	defer func() {
+		_ = event.Close()
+	}()
 	ch := make(chan waitResult, 100)
 	var wg sync.WaitGroup
 	for i := 0; i < cap(ch)-1; i++ {
