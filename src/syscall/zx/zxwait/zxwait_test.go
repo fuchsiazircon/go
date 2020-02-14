@@ -7,6 +7,7 @@
 package zxwait_test
 
 import (
+	"runtime"
 	"sync"
 	"syscall/zx"
 	"syscall/zx/zxwait"
@@ -139,5 +140,73 @@ func TestWait_LocalClose(t *testing.T) {
 	}
 	if cancelled == 0 {
 		t.Error("failed to observe pre-close condition")
+	}
+}
+
+func TestWait_LocalCloseRace(t *testing.T) {
+	for i := 0; i < 100; i++ {
+		func() {
+			var left, right zx.Handle
+			if status := zx.Sys_eventpair_create(0, &left, &right); status != zx.ErrOk {
+				t.Fatalf("zx_eventpair_create: %s", status)
+			}
+			defer func() {
+				_ = left.Close()
+				_ = right.Close()
+			}()
+
+			var wg sync.WaitGroup
+
+			wg.Add(1)
+			go func() {
+				defer wg.Done()
+
+				func() {
+					obs, err := zxwait.Wait(left, zx.SignalUser0, zx.TimensecInfinite)
+					if err != nil {
+						if err, ok := err.(*zx.Error); ok {
+							switch err.Status {
+							case zx.ErrCanceled:
+								if obs != zx.SignalHandleClosed {
+									t.Errorf("got zxwait.Wait(..., %b, ...) = %b", zx.SignalUser0, obs)
+								}
+								fallthrough
+							case zx.ErrBadHandle:
+								// We lost the race against closure, it's fine.
+								return
+							}
+						}
+						t.Error(err)
+					}
+					if obs&zx.SignalUser0 == 0 {
+						t.Errorf("got zxwait.Wait(..., %b, ...) = %b", zx.SignalUser0, obs)
+					}
+				}()
+
+				obs, err := zxwait.Wait(right, zx.SignalEpairPeerClosed, zx.TimensecInfinite)
+				if err != nil {
+					t.Error(err)
+				}
+				if obs&zx.SignalEpairPeerClosed == 0 {
+					t.Errorf("got zxwait.Wait(..., %b, ...) = %b", zx.SignalEpairPeerClosed, obs)
+				}
+			}()
+
+			// Give the goroutine above a chance to enter the zxwait.
+			runtime.Gosched()
+
+			// Start the race; signaling here will race with the local close below in an attempt to cause
+			// the close to preempt the wakeup intended for this signal, which might cause the next wait
+			// to receive the wrong wakeup.
+			if err := left.Signal(zx.SignalUser0, 0); err != nil {
+				t.Fatal(err)
+			}
+
+			if err := left.Close(); err != nil {
+				t.Fatal(err)
+			}
+
+			wg.Wait()
+		}()
 	}
 }
