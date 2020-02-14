@@ -160,6 +160,12 @@ func (w *waiter) Wait(handle zx.Handle, signals zx.Signals) (zx.Signals, error) 
 
 	atomic.StoreUintptr(&waiting.g, preparingG)
 
+	defer func() {
+		w.mu.Lock()
+		w.mu.free = append(w.mu.free, waiting)
+		w.mu.Unlock()
+	}()
+
 	if err := w.port.WaitAsync(handle, waiting.key, signals, zx.PortWaitAsyncOnce); err != nil {
 		return 0, err
 	}
@@ -169,10 +175,6 @@ func (w *waiter) Wait(handle zx.Handle, signals zx.Signals) (zx.Signals, error) 
 	gopark(w.unlockf, waiting, waitReasonIOWait, traceEvGoBlockSelect, 0)
 
 	obs := waiting.obs
-
-	w.mu.Lock()
-	w.mu.free = append(w.mu.free, waiting)
-	w.mu.Unlock()
 
 	var err error
 	if obs == zx.SignalHandleClosed {
