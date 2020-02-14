@@ -134,19 +134,21 @@ func (e *Event) Duplicate(rights Rights) (Event, error) {
 	return Event(h), nil
 }
 
-var zxwaitCloseFn = func(Handle) {}
+var zxwaitCloseFn = func(Handle) error { return nil }
 
 // SetZXWaitCloseFn is used by package zxwait to avoid a circular dependency.
-func SetZXWaitCloseFn(fn func(Handle)) {
+func SetZXWaitCloseFn(fn func(Handle) error) {
 	zxwaitCloseFn = fn
 }
 
 func (h *Handle) Close() error {
 	if handle := Handle(atomic.SwapUint32((*uint32)(h), uint32(HandleInvalid))); handle != HandleInvalid {
+		if err := zxwaitCloseFn(handle); err != nil {
+			return err
+		}
 		if status := Sys_handle_close(handle); status != ErrOk {
 			return &Error{Status: status, Text: "zx.Handle.Close"}
 		}
-		zxwaitCloseFn(handle)
 	}
 	return nil
 }
@@ -327,41 +329,42 @@ const (
 	PacketMaxSize    = uint(unsafe.Sizeof(Packet{}))
 )
 
-type PacketHeader struct {
-	Key   uint64
-	Type  uint32
-	Extra uint32
+type PortPacket interface {
+	Header() *PacketHeader
 }
 
-// Packet describes the unit of communication via an FDIO protocol
+type PacketHeader struct {
+	Key    uint64
+	Type   uint32
+	Status Status
+}
+
+// Packet describes packets read from (*Port).Wait.
 type Packet struct {
 	Hdr   PacketHeader
 	Bytes [32]uint8
+}
+
+func (p *Packet) Header() *PacketHeader {
+	return &p.Hdr
 }
 
 func (p *Packet) Signal() *PacketSignal {
 	return (*PacketSignal)(unsafe.Pointer(p))
 }
 
-type PortPacket interface {
-	Header() *PacketHeader
-	Length() int
-}
-
-// PacketSignal describes packets of type PortPacketTypeSignal
+// PacketSignal describes packets of type PortPacketTypeSignal.
 type PacketSignal struct {
-	Hdr      PacketHeader
-	Trigger  Signals
-	Observed Signals
-	Count    uint64
+	Hdr       PacketHeader
+	Trigger   Signals
+	Observed  Signals
+	Count     uint64
+	Timestamp uint64
+	Reserved1 uint64
 }
 
 func (s *PacketSignal) Header() *PacketHeader {
 	return &s.Hdr
-}
-
-func (s *PacketSignal) Length() int {
-	return int(unsafe.Sizeof(*s))
 }
 
 type Port Handle
