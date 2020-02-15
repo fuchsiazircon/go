@@ -16,6 +16,24 @@
       "revId": "85ef0cc1b2c63ab7d9b64e1c21f84a73fadc21eb",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "21bd4095_fdcd31c9",
+        "filename": "src/syscall/zx/zxwait/zxwait_test.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 208,
+      "author": {
+        "id": 30935
+      },
+      "writtenOn": "2020-02-15T21:10:08Z",
+      "side": 1,
+      "message": "Ack. I think a second is already very generous, given that I ran 1000 iterations of this test locally in 0.6 seconds. I\u0027m going to leave it as-is. Maybe I\u0027ll eat these words, we\u0027ll see.",
+      "parentUuid": "e723cb28_bdb6fb30",
+      "revId": "85ef0cc1b2c63ab7d9b64e1c21f84a73fadc21eb",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
     }
   ]
 }
