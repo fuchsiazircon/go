@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "e723cb28_bdb6fb30",
+        "filename": "src/syscall/zx/zxwait/zxwait_test.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 208,
+      "author": {
+        "id": 32184
+      },
+      "writtenOn": "2020-02-15T21:04:04Z",
+      "side": 1,
+      "message": "nit: This (and below) should be larger to prevent CQ flakes.",
+      "revId": "85ef0cc1b2c63ab7d9b64e1c21f84a73fadc21eb",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    }
+  ]
+}
