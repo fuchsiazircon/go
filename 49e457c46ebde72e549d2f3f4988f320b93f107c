@@ -16,6 +16,139 @@
       "revId": "49e457c46ebde72e549d2f3f4988f320b93f107c",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "dc7a739f_d4af1b8f",
+        "filename": "src/syscall/zx/fdio/directory.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 30935
+      },
+      "writtenOn": "2020-02-18T17:35:43Z",
+      "side": 1,
+      "message": "I\u0027m partial to the style\n\n```\nvar _ FDIO \u003d (*DirectoryWithCtx)(nil)\n```\n\nsince it doesn\u0027t look like it allocates (and I think we have more prior art of that style), but it doesn\u0027t much matter. +1 that we should have this static assertion.",
+      "parentUuid": "0dffda3b_01b7f821",
+      "revId": "49e457c46ebde72e549d2f3f4988f320b93f107c",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "673e1e6f_c5625872",
+        "filename": "src/syscall/zx/fdio/directory.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 30935
+      },
+      "writtenOn": "2020-02-18T17:35:43Z",
+      "side": 1,
+      "message": "no need for any of these else-ifs, since your return in the `if` arm.",
+      "range": {
+        "startLine": 24,
+        "startChar": 4,
+        "endLine": 24,
+        "endChar": 11
+      },
+      "revId": "49e457c46ebde72e549d2f3f4988f320b93f107c",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "583e98fa_1cc7a747",
+        "filename": "src/syscall/zx/fdio/directory.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 39,
+      "author": {
+        "id": 30935
+      },
+      "writtenOn": "2020-02-18T17:35:43Z",
+      "side": 1,
+      "message": "there\u0027s an unhandled error here. can you take inspiration from syscall/zx/zxsocket.closeError?",
+      "range": {
+        "startLine": 39,
+        "startChar": 7,
+        "endLine": 39,
+        "endChar": 72
+      },
+      "revId": "49e457c46ebde72e549d2f3f4988f320b93f107c",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9b3ba7f7_4e5b6b9c",
+        "filename": "src/syscall/zx/fdio/directory.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 67,
+      "author": {
+        "id": 30935
+      },
+      "writtenOn": "2020-02-18T17:35:43Z",
+      "side": 1,
+      "message": "this is pretty awkward. how about:\n\nreq, obj, err :\u003d io.NewNodeWithCtx...()\nif err !\u003d nil { return nil, err }\nfdio, err :\u003d func() error {\n  if err :\u003d err \u003d d.DirectoryInterface().Open(fidl.Background(), flags|io.OpenFlagDescribe, mode, pathname, req); err !\u003d nil { return err }\n  status, info, err :\u003d obj.ExpectOnOpen(fidl.Background())\n  if err !\u003d nil {\n    return nil, err \n  }\n  if zx.Status(status) !\u003d zx.ErrOk {\n    return nil, \u0026zx.Error{...}\n  }\n  return nodeWithCtxFromInfo(info, obj)\n}\nif err !\u003d nil {\n  doSomethingWith(obj.Close())\n}\nreturn fdio, err",
+      "range": {
+        "startLine": 57,
+        "startChar": 0,
+        "endLine": 67,
+        "endChar": 2
+      },
+      "revId": "49e457c46ebde72e549d2f3f4988f320b93f107c",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3f950a4b_4a8d8ba7",
+        "filename": "src/syscall/zx/fdio/directory.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 79,
+      "author": {
+        "id": 30935
+      },
+      "writtenOn": "2020-02-18T17:35:43Z",
+      "side": 1,
+      "message": "hm. what\u0027s the point of this?",
+      "range": {
+        "startLine": 77,
+        "startChar": 0,
+        "endLine": 79,
+        "endChar": 2
+      },
+      "revId": "49e457c46ebde72e549d2f3f4988f320b93f107c",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c517cfa6_685c5fd4",
+        "filename": "src/syscall/zx/fdio/directory.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 89,
+      "author": {
+        "id": 30935
+      },
+      "writtenOn": "2020-02-18T17:35:43Z",
+      "side": 1,
+      "message": "unhandled errors",
+      "range": {
+        "startLine": 89,
+        "startChar": 2,
+        "endLine": 89,
+        "endChar": 11
+      },
+      "revId": "49e457c46ebde72e549d2f3f4988f320b93f107c",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
     }
   ]
 }
