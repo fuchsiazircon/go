@@ -13,12 +13,6 @@ import (
 	"unsafe"
 )
 
-type result struct {
-	txid uint32
-	b    []byte
-	hi   []zx.HandleInfo
-}
-
 // ReadFunc should wait for the next available read and return its contents.
 // This is made generic rather than directly calling system calls to make
 // testing and debugging of concurrency in ReadDispatcher simpler.
@@ -38,6 +32,7 @@ func (rd *ReadDispatcher) Init(readFunc ReadFunc) {
 	}
 	newRd := &internalReadDispatcher{
 		readFunc: readFunc,
+		results:  map[uint32]result{},
 	}
 	newRd.cond = sync.NewCond(&newRd.mu)
 	atomic.CompareAndSwapPointer((*unsafe.Pointer)(unsafe.Pointer(&rd.v)), unsafe.Pointer(nil), unsafe.Pointer(newRd))
@@ -47,11 +42,16 @@ func (rd *ReadDispatcher) WaitRead(txid uint32) ([]byte, []zx.HandleInfo, error)
 	return rd.v.WaitRead(txid)
 }
 
+type result struct {
+	b  []byte
+	hi []zx.HandleInfo
+}
+
 type internalReadDispatcher struct {
 	readFunc ReadFunc
 	mu       sync.Mutex
 	cond     *sync.Cond
-	results  []result
+	results  map[uint32]result
 	err      error
 	elected  bool
 }
@@ -63,12 +63,10 @@ func (rd *internalReadDispatcher) WaitRead(txid uint32) ([]byte, []zx.HandleInfo
 			rd.mu.Unlock()
 			return nil, nil, rd.err
 		}
-		for i, res := range rd.results {
-			if res.txid == txid {
-				rd.results = append(rd.results[:i], rd.results[i+1:]...)
-				rd.mu.Unlock()
-				return res.b, res.hi, nil
-			}
+		if res, ok := rd.results[txid]; ok {
+			delete(rd.results, txid)
+			rd.mu.Unlock()
+			return res.b, res.hi, nil
 		}
 		if !rd.elected {
 			rd.elected = true
@@ -97,7 +95,7 @@ func (rd *internalReadDispatcher) readUntilFound(myTxid uint32) ([]byte, []zx.Ha
 			return b, hi, err
 		}
 		rd.mu.Lock()
-		rd.results = append(rd.results, result{txid, b, hi})
+		rd.results[txid] = result{b, hi}
 		rd.mu.Unlock()
 		rd.cond.Broadcast()
 	}
