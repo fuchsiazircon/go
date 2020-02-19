@@ -1,0 +1,458 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "5d83c364_b70f51b8",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 16
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 30935
+      },
+      "writtenOn": "2020-02-19T16:37:25Z",
+      "side": 1,
+      "message": "note that this isn\u0027t about speed, it\u0027s about the number of goroutines spent. that said, this is not worse than the existing thing which calls `channel_call` (and thus also ties up a goroutine).\n\nit would be good for this commit message to be precise in this regard.",
+      "range": {
+        "startLine": 12,
+        "startChar": 0,
+        "endLine": 15,
+        "endChar": 5
+      },
+      "revId": "268590be088b48e248995d8e74f9a50d9f963467",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "cd0c7c50_8f3fc5ad",
+        "filename": "BUILD.gn",
+        "patchSetId": 16
+      },
+      "lineNbr": 171,
+      "author": {
+        "id": 30935
+      },
+      "writtenOn": "2020-02-19T16:37:25Z",
+      "side": 1,
+      "message": "do we really need to cargo cult this around?",
+      "range": {
+        "startLine": 170,
+        "startChar": 0,
+        "endLine": 171,
+        "endChar": 14
+      },
+      "revId": "268590be088b48e248995d8e74f9a50d9f963467",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "73a5b57c_4355b198",
+        "filename": "src/syscall/zx/fidl/interface.go",
+        "patchSetId": 16
+      },
+      "lineNbr": 181,
+      "author": {
+        "id": 30935
+      },
+      "writtenOn": "2020-02-19T16:37:25Z",
+      "side": 1,
+      "message": "txid :\u003d binary.LittleEndian.Uint32(respb)",
+      "range": {
+        "startLine": 181,
+        "startChar": 2,
+        "endLine": 181,
+        "endChar": 61
+      },
+      "revId": "268590be088b48e248995d8e74f9a50d9f963467",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f4ebc5b4_f803f89b",
+        "filename": "src/syscall/zx/fidl/interface.go",
+        "patchSetId": 16
+      },
+      "lineNbr": 193,
+      "author": {
+        "id": 30935
+      },
+      "writtenOn": "2020-02-19T16:37:25Z",
+      "side": 1,
+      "message": "is this making a new internal reader on every call? why?",
+      "range": {
+        "startLine": 193,
+        "startChar": 6,
+        "endLine": 193,
+        "endChar": 23
+      },
+      "revId": "268590be088b48e248995d8e74f9a50d9f963467",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f7c4971a_db562e25",
+        "filename": "src/syscall/zx/fidl/interface.go",
+        "patchSetId": 16
+      },
+      "lineNbr": 198,
+      "author": {
+        "id": 30935
+      },
+      "writtenOn": "2020-02-19T16:37:25Z",
+      "side": 1,
+      "message": "in the error case, aren\u0027t `b` and `hi` nil?\n\nadd a test that exercises this.",
+      "range": {
+        "startLine": 197,
+        "startChar": 0,
+        "endLine": 198,
+        "endChar": 67
+      },
+      "revId": "268590be088b48e248995d8e74f9a50d9f963467",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d0f766d0_a26dac63",
+        "filename": "src/syscall/zx/fidl/interface.go",
+        "patchSetId": 16
+      },
+      "lineNbr": 209,
+      "author": {
+        "id": 30935
+      },
+      "writtenOn": "2020-02-19T16:37:25Z",
+      "side": 1,
+      "message": "named returns have confusing semantics. instead of this, can you extract an inner function `call` so that you only have to deal with error handling and cleanup once? ditto above.",
+      "range": {
+        "startLine": 209,
+        "startChar": 95,
+        "endLine": 209,
+        "endChar": 111
+      },
+      "revId": "268590be088b48e248995d8e74f9a50d9f963467",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "66c0c93a_4f8c92e7",
+        "filename": "src/syscall/zx/fidl/interface.go",
+        "patchSetId": 16
+      },
+      "lineNbr": 216,
+      "author": {
+        "id": 30935
+      },
+      "writtenOn": "2020-02-19T16:37:25Z",
+      "side": 1,
+      "message": "how does this work? aren\u0027t you nuking the stored results every time you do this?",
+      "range": {
+        "startLine": 216,
+        "startChar": 0,
+        "endLine": 216,
+        "endChar": 41
+      },
+      "revId": "268590be088b48e248995d8e74f9a50d9f963467",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e093b693_4cf33272",
+        "filename": "src/syscall/zx/fidl/readdispatcher/read_dispatcher.go",
+        "patchSetId": 16
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 30935
+      },
+      "writtenOn": "2020-02-19T16:37:25Z",
+      "side": 1,
+      "message": "why do we need a new package? what does it buy us?",
+      "revId": "268590be088b48e248995d8e74f9a50d9f963467",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "78f7d83b_ef57bc71",
+        "filename": "src/syscall/zx/fidl/readdispatcher/read_dispatcher.go",
+        "patchSetId": 16
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 30935
+      },
+      "writtenOn": "2020-02-19T16:37:25Z",
+      "side": 1,
+      "message": "extra characters are cheap, can we spend a few more here?",
+      "range": {
+        "startLine": 17,
+        "startChar": 0,
+        "endLine": 19,
+        "endChar": 21
+      },
+      "revId": "268590be088b48e248995d8e74f9a50d9f963467",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a4e7df04_acae33f2",
+        "filename": "src/syscall/zx/fidl/readdispatcher/read_dispatcher.go",
+        "patchSetId": 16
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 30935
+      },
+      "writtenOn": "2020-02-19T16:37:25Z",
+      "side": 1,
+      "message": "this is an appropriate comment for a field, not a type.",
+      "range": {
+        "startLine": 22,
+        "startChar": 1,
+        "endLine": 24,
+        "endChar": 66
+      },
+      "revId": "268590be088b48e248995d8e74f9a50d9f963467",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c1fabcbf_c918f81d",
+        "filename": "src/syscall/zx/fidl/readdispatcher/read_dispatcher.go",
+        "patchSetId": 16
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 30935
+      },
+      "writtenOn": "2020-02-19T16:37:25Z",
+      "side": 1,
+      "message": "this name stutters - \"readdispatcher.ReadDispatcher\"",
+      "range": {
+        "startLine": 28,
+        "startChar": 5,
+        "endLine": 28,
+        "endChar": 19
+      },
+      "revId": "268590be088b48e248995d8e74f9a50d9f963467",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "35f50e27_31e4b8b8",
+        "filename": "src/syscall/zx/fidl/readdispatcher/read_dispatcher.go",
+        "patchSetId": 16
+      },
+      "lineNbr": 29,
+      "author": {
+        "id": 30935
+      },
+      "writtenOn": "2020-02-19T16:37:25Z",
+      "side": 1,
+      "message": "this is an odd comment - it is the caller\u0027s responsibility to avoid copies (and `go vet` will enforce that they do). why do we need to do it for them? `sync.Mutex` can\u0027t be copied, but the sync package doesn\u0027t hide that from us.",
+      "range": {
+        "startLine": 29,
+        "startChar": 3,
+        "endLine": 29,
+        "endChar": 56
+      },
+      "revId": "268590be088b48e248995d8e74f9a50d9f963467",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c8642ae7_c7512bf8",
+        "filename": "src/syscall/zx/fidl/readdispatcher/read_dispatcher.go",
+        "patchSetId": 16
+      },
+      "lineNbr": 44,
+      "author": {
+        "id": 30935
+      },
+      "writtenOn": "2020-02-19T16:37:25Z",
+      "side": 1,
+      "message": "why does this exist?",
+      "range": {
+        "startLine": 35,
+        "startChar": 16,
+        "endLine": 44,
+        "endChar": 1
+      },
+      "revId": "268590be088b48e248995d8e74f9a50d9f963467",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "222a7d2e_63a98c65",
+        "filename": "src/syscall/zx/fidl/readdispatcher/read_dispatcher.go",
+        "patchSetId": 16
+      },
+      "lineNbr": 48,
+      "author": {
+        "id": 30935
+      },
+      "writtenOn": "2020-02-19T16:37:25Z",
+      "side": 1,
+      "message": "why is this better than delegation by embedding?",
+      "range": {
+        "startLine": 46,
+        "startChar": 13,
+        "endLine": 48,
+        "endChar": 1
+      },
+      "revId": "268590be088b48e248995d8e74f9a50d9f963467",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c7d848fb_aed3aa95",
+        "filename": "src/syscall/zx/fidl/readdispatcher/read_dispatcher.go",
+        "patchSetId": 16
+      },
+      "lineNbr": 54,
+      "author": {
+        "id": 30935
+      },
+      "writtenOn": "2020-02-19T16:37:25Z",
+      "side": 1,
+      "message": "is there a reason this isn\u0027t a map keyed by transaction ID?",
+      "range": {
+        "startLine": 54,
+        "startChar": 3,
+        "endLine": 54,
+        "endChar": 16
+      },
+      "revId": "268590be088b48e248995d8e74f9a50d9f963467",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0dd0d0c5_6859e596",
+        "filename": "src/syscall/zx/fidl/readdispatcher/read_dispatcher.go",
+        "patchSetId": 16
+      },
+      "lineNbr": 83,
+      "author": {
+        "id": 30935
+      },
+      "writtenOn": "2020-02-19T16:37:25Z",
+      "side": 1,
+      "message": "it doesn\u0027t seem necessary to have two loops for this.",
+      "range": {
+        "startLine": 58,
+        "startChar": 0,
+        "endLine": 83,
+        "endChar": 0
+      },
+      "revId": "268590be088b48e248995d8e74f9a50d9f963467",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "99dd04b1_29c91110",
+        "filename": "src/syscall/zx/fidl/readdispatcher/read_dispatcher.go",
+        "patchSetId": 16
+      },
+      "lineNbr": 103,
+      "author": {
+        "id": 30935
+      },
+      "writtenOn": "2020-02-19T16:37:25Z",
+      "side": 1,
+      "message": "Lock()\nfor {\n  if myTxIsDone() {\n    break\n  }\n  if haveError() {\n    return err\n  }\n  readAndStore()\n  Broadcast()\n}\nUnlock()\nreturn myTx()",
+      "range": {
+        "startLine": 83,
+        "startChar": 0,
+        "endLine": 103,
+        "endChar": 2
+      },
+      "revId": "268590be088b48e248995d8e74f9a50d9f963467",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "cad5f0a0_5c8dc1f7",
+        "filename": "src/syscall/zx/fidl/readdispatcher/read_dispatcher_test.go",
+        "patchSetId": 16
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 30935
+      },
+      "writtenOn": "2020-02-19T16:37:25Z",
+      "side": 1,
+      "message": "use the type system.\n\nn :\u003d uint8(math.MaxUint8)",
+      "range": {
+        "startLine": 18,
+        "startChar": 13,
+        "endLine": 18,
+        "endChar": 64
+      },
+      "revId": "268590be088b48e248995d8e74f9a50d9f963467",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7d0829bc_7b425cca",
+        "filename": "src/syscall/zx/fidl/readdispatcher/read_dispatcher_test.go",
+        "patchSetId": 16
+      },
+      "lineNbr": 34,
+      "author": {
+        "id": 30935
+      },
+      "writtenOn": "2020-02-19T16:37:25Z",
+      "side": 1,
+      "message": "no error handling?",
+      "range": {
+        "startLine": 34,
+        "startChar": 4,
+        "endLine": 34,
+        "endChar": 15
+      },
+      "revId": "268590be088b48e248995d8e74f9a50d9f963467",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7fcb2b30_2cafff60",
+        "filename": "src/syscall/zx/fidl/readdispatcher/read_dispatcher_test.go",
+        "patchSetId": 16
+      },
+      "lineNbr": 36,
+      "author": {
+        "id": 30935
+      },
+      "writtenOn": "2020-02-19T16:37:25Z",
+      "side": 1,
+      "message": "do not call Fatal from the non-main goroutine.",
+      "range": {
+        "startLine": 36,
+        "startChar": 4,
+        "endLine": 36,
+        "endChar": 32
+      },
+      "revId": "268590be088b48e248995d8e74f9a50d9f963467",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    }
+  ]
+}
