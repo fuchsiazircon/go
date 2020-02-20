@@ -192,6 +192,30 @@
     },
     {
       "key": {
+        "uuid": "cbd39898_13d24e46",
+        "filename": "src/syscall/zx/fdio/directory.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 47,
+      "author": {
+        "id": 30935
+      },
+      "writtenOn": "2020-02-20T23:56:59Z",
+      "side": 1,
+      "message": "good point. leaving the cast is ok with me.",
+      "parentUuid": "845c56ee_09132ab8",
+      "range": {
+        "startLine": 47,
+        "startChar": 15,
+        "endLine": 47,
+        "endChar": 73
+      },
+      "revId": "0cebd2850ffdc0f3d529106a1ce70faa04dd11cf",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "cc43087d_bb451030",
         "filename": "src/syscall/zx/fdio/file.go",
         "patchSetId": 6
