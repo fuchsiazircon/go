@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "a0d0f87b_e5d424c3",
+        "filename": "src/syscall/zx/zxsocket/socket.go",
+        "patchSetId": 17
+      },
+      "lineNbr": 44,
+      "author": {
+        "id": 5100
+      },
+      "writtenOn": "2020-02-20T01:06:26Z",
+      "side": 1,
+      "message": "This change was required to not copy the mutex inside of ReadDispatcher",
+      "range": {
+        "startLine": 43,
+        "startChar": 34,
+        "endLine": 44,
+        "endChar": 66
+      },
+      "revId": "e70c776317ea8070770038b2f49314c71a47a397",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    }
+  ]
+}
