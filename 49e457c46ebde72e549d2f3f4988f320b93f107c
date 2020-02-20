@@ -37,6 +37,24 @@
     },
     {
       "key": {
+        "uuid": "2116e23d_2d28cb89",
+        "filename": "src/syscall/zx/fdio/directory.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 44071
+      },
+      "writtenOn": "2020-02-20T02:01:35Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "dc7a739f_d4af1b8f",
+      "revId": "49e457c46ebde72e549d2f3f4988f320b93f107c",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "673e1e6f_c5625872",
         "filename": "src/syscall/zx/fdio/directory.go",
         "patchSetId": 4
@@ -60,6 +78,30 @@
     },
     {
       "key": {
+        "uuid": "68299dad_1cd75ade",
+        "filename": "src/syscall/zx/fdio/directory.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 44071
+      },
+      "writtenOn": "2020-02-20T02:01:35Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "673e1e6f_c5625872",
+      "range": {
+        "startLine": 24,
+        "startChar": 4,
+        "endLine": 24,
+        "endChar": 11
+      },
+      "revId": "49e457c46ebde72e549d2f3f4988f320b93f107c",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "583e98fa_1cc7a747",
         "filename": "src/syscall/zx/fdio/directory.go",
         "patchSetId": 4
@@ -71,6 +113,30 @@
       "writtenOn": "2020-02-18T17:35:43Z",
       "side": 1,
       "message": "there\u0027s an unhandled error here. can you take inspiration from syscall/zx/zxsocket.closeError?",
+      "range": {
+        "startLine": 39,
+        "startChar": 7,
+        "endLine": 39,
+        "endChar": 72
+      },
+      "revId": "49e457c46ebde72e549d2f3f4988f320b93f107c",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5a6e2989_2d2c0cb7",
+        "filename": "src/syscall/zx/fdio/directory.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 39,
+      "author": {
+        "id": 44071
+      },
+      "writtenOn": "2020-02-20T02:01:35Z",
+      "side": 1,
+      "message": "I did this in a somewhat generic way because there are multiple use cases of combining two errors in this set of three files. Leaving this comment for you to resolve.",
+      "parentUuid": "583e98fa_1cc7a747",
       "range": {
         "startLine": 39,
         "startChar": 7,
@@ -106,6 +172,30 @@
     },
     {
       "key": {
+        "uuid": "52ded4c0_339ed47f",
+        "filename": "src/syscall/zx/fdio/directory.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 67,
+      "author": {
+        "id": 44071
+      },
+      "writtenOn": "2020-02-20T02:01:35Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "9b3ba7f7_4e5b6b9c",
+      "range": {
+        "startLine": 57,
+        "startChar": 0,
+        "endLine": 67,
+        "endChar": 2
+      },
+      "revId": "49e457c46ebde72e549d2f3f4988f320b93f107c",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "3f950a4b_4a8d8ba7",
         "filename": "src/syscall/zx/fdio/directory.go",
         "patchSetId": 4
@@ -117,6 +207,30 @@
       "writtenOn": "2020-02-18T17:35:43Z",
       "side": 1,
       "message": "hm. what\u0027s the point of this?",
+      "range": {
+        "startLine": 77,
+        "startChar": 0,
+        "endLine": 79,
+        "endChar": 2
+      },
+      "revId": "49e457c46ebde72e549d2f3f4988f320b93f107c",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0df39717_99a8a9bc",
+        "filename": "src/syscall/zx/fdio/directory.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 79,
+      "author": {
+        "id": 44071
+      },
+      "writtenOn": "2020-02-20T02:01:35Z",
+      "side": 1,
+      "message": "Are you saying that the highlighted lines can be removed entirely? I guess the difference is that this means that the second return value will always be the empty string if there is an error. I kind of forgot about this because there were bigger fish in this series of comments, I\u0027m happy to go back to change this though.\n\nThere are other places as well where code can be simplified if we don\u0027t really care what\u0027s returned when there\u0027s an error, such as:\n\n```\n          status, dirents, err :\u003d d.DirectoryInterface().ReadDirents(fidl.Background(), max)\n          if err !\u003d nil {\n                  return nil, err \n          }   \n          if zx.Status(status) !\u003d zx.ErrOk {\n                  return nil, \u0026zx.Error{Status: zx.Status(status), Text: \"io.file\"}\n          }   \n          return dirents, nil\n```\n\ncan just be \n```\n          status, dirents, err :\u003d d.DirectoryInterface().ReadDirents(fidl.Background(), max)\n          return dirents, zxStatusToError(status, err, \"io.file\")\n```",
+      "parentUuid": "3f950a4b_4a8d8ba7",
       "range": {
         "startLine": 77,
         "startChar": 0,
@@ -149,6 +263,30 @@
       "revId": "49e457c46ebde72e549d2f3f4988f320b93f107c",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "aedd9dea_11081c35",
+        "filename": "src/syscall/zx/fdio/directory.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 89,
+      "author": {
+        "id": 44071
+      },
+      "writtenOn": "2020-02-20T02:01:35Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c517cfa6_685c5fd4",
+      "range": {
+        "startLine": 89,
+        "startChar": 2,
+        "endLine": 89,
+        "endChar": 11
+      },
+      "revId": "49e457c46ebde72e549d2f3f4988f320b93f107c",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
     }
   ]
 }
