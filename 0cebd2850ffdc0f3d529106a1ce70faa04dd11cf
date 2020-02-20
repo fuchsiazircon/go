@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "e088b7ea_7cb4471e",
+        "filename": "src/syscall/zx/fdio/directory.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 44071
+      },
+      "writtenOn": "2020-02-20T19:54:03Z",
+      "side": 1,
+      "message": "The alternatives are:\n\n1. defer anonymous functions which modify the named \"error\" return value in order to return errors; or\n2. not use defer at all and restructure the methods.\n\nOption 1 still uses named return values, do you think that\u0027s acceptable? If not then we\u0027ll have to go with 2.",
+      "parentUuid": "e2d0d195_1afbeb65",
+      "range": {
+        "startLine": 15,
+        "startChar": 5,
+        "endLine": 15,
+        "endChar": 18
+      },
+      "revId": "0cebd2850ffdc0f3d529106a1ce70faa04dd11cf",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "e1bee555_4e35556a",
         "filename": "src/syscall/zx/fdio/directory.go",
         "patchSetId": 6
@@ -36,6 +60,30 @@
       "writtenOn": "2020-02-20T02:13:43Z",
       "side": 1,
       "message": "can\u0027t this just be d.NodeWithCtx.NodeWithCtxInterface.Channel.Close()? am I missing something?",
+      "range": {
+        "startLine": 47,
+        "startChar": 15,
+        "endLine": 47,
+        "endChar": 73
+      },
+      "revId": "0cebd2850ffdc0f3d529106a1ce70faa04dd11cf",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4c001608_1db28b08",
+        "filename": "src/syscall/zx/fdio/directory.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 47,
+      "author": {
+        "id": 44071
+      },
+      "writtenOn": "2020-02-20T19:54:03Z",
+      "side": 1,
+      "message": "Yes it absolutely can, and we should be consistent here since `.Channel.Close()` is used in zxsocket.\n\nI would choose between the two based on whether the semantic is closing `ChannelProxy` or closing the underlying `Channel`. Currently they amount to the same thing, but if `ChannelProxy` gains a close method then `.Channel.Close()` would continue calling the channel\u0027s close method whereas the line in question will call this new close method, correct? I would think that the default should be not skipping any \"levels\" in the way these types are defined, is there a good reason to skip `ChannelProxy` and invoke close on `Channel` directly?\n\nAnd maybe this all doesn\u0027t matter much, and `.Channel.Close()` looks nicer than the casting to the underlying type. Let me know your thoughts and I\u0027ll change this to match.",
+      "parentUuid": "e1bee555_4e35556a",
       "range": {
         "startLine": 47,
         "startChar": 15,
