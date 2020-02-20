@@ -149,6 +149,30 @@
     },
     {
       "key": {
+        "uuid": "24ed2800_787b92a9",
+        "filename": "src/syscall/zx/fdio/directory.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 39,
+      "author": {
+        "id": 30935
+      },
+      "writtenOn": "2020-02-20T02:13:43Z",
+      "side": 1,
+      "message": "Started a new thread on the implementation.",
+      "parentUuid": "5a6e2989_2d2c0cb7",
+      "range": {
+        "startLine": 39,
+        "startChar": 7,
+        "endLine": 39,
+        "endChar": 72
+      },
+      "revId": "49e457c46ebde72e549d2f3f4988f320b93f107c",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "9b3ba7f7_4e5b6b9c",
         "filename": "src/syscall/zx/fdio/directory.go",
         "patchSetId": 4
@@ -231,6 +255,30 @@
       "side": 1,
       "message": "Are you saying that the highlighted lines can be removed entirely? I guess the difference is that this means that the second return value will always be the empty string if there is an error. I kind of forgot about this because there were bigger fish in this series of comments, I\u0027m happy to go back to change this though.\n\nThere are other places as well where code can be simplified if we don\u0027t really care what\u0027s returned when there\u0027s an error, such as:\n\n```\n          status, dirents, err :\u003d d.DirectoryInterface().ReadDirents(fidl.Background(), max)\n          if err !\u003d nil {\n                  return nil, err \n          }   \n          if zx.Status(status) !\u003d zx.ErrOk {\n                  return nil, \u0026zx.Error{Status: zx.Status(status), Text: \"io.file\"}\n          }   \n          return dirents, nil\n```\n\ncan just be \n```\n          status, dirents, err :\u003d d.DirectoryInterface().ReadDirents(fidl.Background(), max)\n          return dirents, zxStatusToError(status, err, \"io.file\")\n```",
       "parentUuid": "3f950a4b_4a8d8ba7",
+      "range": {
+        "startLine": 77,
+        "startChar": 0,
+        "endLine": 79,
+        "endChar": 2
+      },
+      "revId": "49e457c46ebde72e549d2f3f4988f320b93f107c",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4b5eca7b_9f6d6822",
+        "filename": "src/syscall/zx/fdio/directory.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 79,
+      "author": {
+        "id": 30935
+      },
+      "writtenOn": "2020-02-20T02:13:43Z",
+      "side": 1,
+      "message": "I don\u0027t know what zxStatusToError does, but that might be fine.",
+      "parentUuid": "0df39717_99a8a9bc",
       "range": {
         "startLine": 77,
         "startChar": 0,
