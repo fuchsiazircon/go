@@ -4,7 +4,7 @@
 
 // +build fuchsia
 
-package readDispatcher
+package fidl
 
 import (
 	"sync"

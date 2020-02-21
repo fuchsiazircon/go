@@ -10,7 +10,6 @@ import (
 	"strconv"
 	"sync/atomic"
 	"syscall/zx"
-	"syscall/zx/fidl/readdispatcher"
 	"syscall/zx/zxwait"
 )
 
@@ -77,7 +76,7 @@ type Stub interface {
 type ChannelProxy struct {
 	// Channel is the underlying channel endpoint for this interface.
 	zx.Channel
-	readDispatcher readdispatcher.ReadDispatcher
+	readDispatcher readDispatcher
 	lastTxid       uint32
 }
 
