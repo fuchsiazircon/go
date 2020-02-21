@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "d8d9ac08_e7040f00",
+        "filename": "src/syscall/zx/fdio/directory.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 94,
+      "author": {
+        "id": 30935
+      },
+      "writtenOn": "2020-02-21T15:32:11Z",
+      "side": 1,
+      "message": "do this before calling openParent(newpath)?",
+      "range": {
+        "startLine": 91,
+        "startChar": 0,
+        "endLine": 94,
+        "endChar": 4
+      },
+      "revId": "0936012820c2ef406a7c5230b902fef5b85dde6e",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "86ffaf2d_1213e5e6",
+        "filename": "src/syscall/zx/fdio/directory.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 126,
+      "author": {
+        "id": 30935
+      },
+      "writtenOn": "2020-02-21T15:32:11Z",
+      "side": 1,
+      "message": "ditto",
+      "range": {
+        "startLine": 123,
+        "startChar": 0,
+        "endLine": 126,
+        "endChar": 4
+      },
+      "revId": "0936012820c2ef406a7c5230b902fef5b85dde6e",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    }
+  ]
+}

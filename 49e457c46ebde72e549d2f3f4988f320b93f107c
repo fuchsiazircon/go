@@ -315,6 +315,30 @@
     },
     {
       "key": {
+        "uuid": "32befd64_416fcab5",
+        "filename": "src/syscall/zx/fdio/directory.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 79,
+      "author": {
+        "id": 30935
+      },
+      "writtenOn": "2020-02-21T15:32:11Z",
+      "side": 1,
+      "message": "Yeah, let\u0027s do that.",
+      "parentUuid": "1aba5a5f_2903ddb0",
+      "range": {
+        "startLine": 77,
+        "startChar": 0,
+        "endLine": 79,
+        "endChar": 2
+      },
+      "revId": "49e457c46ebde72e549d2f3f4988f320b93f107c",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "c517cfa6_685c5fd4",
         "filename": "src/syscall/zx/fdio/directory.go",
         "patchSetId": 4
