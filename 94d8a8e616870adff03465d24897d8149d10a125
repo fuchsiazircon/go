@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "f1a7b071_b1d66782",
+        "filename": "src/syscall/zx/fidl/interface.go",
+        "patchSetId": 21
+      },
+      "lineNbr": 79,
+      "author": {
+        "id": 30935
+      },
+      "writtenOn": "2020-02-21T21:27:00Z",
+      "side": 1,
+      "message": "can we avoid having this as a separate type, now? the indirection makes this rather difficult to reason about. I see for instance that there is still a method `ensureInit`, but it\u0027s hard to review this when half the usage is here and the other half in read_dispatcher.go. The types are not semantically separate.",
+      "range": {
+        "startLine": 79,
+        "startChar": 16,
+        "endLine": 79,
+        "endChar": 30
+      },
+      "revId": "94d8a8e616870adff03465d24897d8149d10a125",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    }
+  ]
+}
