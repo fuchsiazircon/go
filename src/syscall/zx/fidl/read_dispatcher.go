@@ -4,23 +4,23 @@
 
 // +build fuchsia
 
-package readdispatcher
+package readDispatcher
 
 import (
 	"sync"
 	"syscall/zx"
 )
 
-type ReadFunc func() (uint32, []byte, []zx.HandleInfo, error)
+type readFunc func() (uint32, []byte, []zx.HandleInfo, error)
 
 type result struct {
 	bytes       []byte
 	handleInfos []zx.HandleInfo
 }
 
-// ReadDispatcher coordinates reads from a single channel.
-type ReadDispatcher struct {
-	readFunc      ReadFunc
+// readDispatcher coordinates reads from a single channel.
+type readDispatcher struct {
+	readFunc      readFunc
 	mu            sync.Mutex
 	cond          *sync.Cond
 	results       map[uint32]result
@@ -28,7 +28,7 @@ type ReadDispatcher struct {
 	readerElected bool
 }
 
-func (rd *ReadDispatcher) ensureInit(readFunc ReadFunc) {
+func (rd *readDispatcher) ensureInit(readFunc readFunc) {
 	rd.readFunc = readFunc
 	if rd.cond == nil {
 		rd.cond = sync.NewCond(&rd.mu)
@@ -42,7 +42,7 @@ func (rd *ReadDispatcher) ensureInit(readFunc ReadFunc) {
 // The parameter readFunc should be a function that waits and reads the next message from a channel,
 // parses the transaction id and returns it along with the message. readFunc is made generic to
 // make testing easier.
-func (rd *ReadDispatcher) WaitRead(readFunc ReadFunc, txid uint32) ([]byte, []zx.HandleInfo, error) {
+func (rd *readDispatcher) WaitRead(readFunc readFunc, txid uint32) ([]byte, []zx.HandleInfo, error) {
 	rd.mu.Lock()
 	defer rd.mu.Unlock()
 	rd.ensureInit(readFunc)
