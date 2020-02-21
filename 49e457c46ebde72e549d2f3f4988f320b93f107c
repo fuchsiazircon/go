@@ -291,6 +291,30 @@
     },
     {
       "key": {
+        "uuid": "1aba5a5f_2903ddb0",
+        "filename": "src/syscall/zx/fdio/directory.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 79,
+      "author": {
+        "id": 44071
+      },
+      "writtenOn": "2020-02-21T01:16:42Z",
+      "side": 1,
+      "message": "I left this alone because it\u0027s consistent with the rest of the code in these files that return  empty values with a non-nil error. I\u0027m happy to remove these lines and make some other stuff shorter if we don\u0027t care so much about this though.",
+      "parentUuid": "4b5eca7b_9f6d6822",
+      "range": {
+        "startLine": 77,
+        "startChar": 0,
+        "endLine": 79,
+        "endChar": 2
+      },
+      "revId": "49e457c46ebde72e549d2f3f4988f320b93f107c",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "c517cfa6_685c5fd4",
         "filename": "src/syscall/zx/fdio/directory.go",
         "patchSetId": 4
