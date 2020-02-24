@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "e2cd71c6_e1e34731",
+        "filename": "src/syscall/zx/fdio/file.go",
+        "patchSetId": 8
+      },
+      "lineNbr": 43,
+      "author": {
+        "id": 30935
+      },
+      "writtenOn": "2020-02-24T21:37:39Z",
+      "side": 1,
+      "message": "let\u0027s call this `n`",
+      "range": {
+        "startLine": 43,
+        "startChar": 1,
+        "endLine": 43,
+        "endChar": 4
+      },
+      "revId": "64f53c0a821c9bc816538fff7c026c284d18f8c7",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "15a28bb0_533cf2ef",
+        "filename": "src/syscall/zx/fdio/file.go",
+        "patchSetId": 8
+      },
+      "lineNbr": 68,
+      "author": {
+        "id": 30935
+      },
+      "writtenOn": "2020-02-24T21:37:39Z",
+      "side": 1,
+      "message": "n +\u003d copy(data[n:], out)",
+      "range": {
+        "startLine": 67,
+        "startChar": 0,
+        "endLine": 68,
+        "endChar": 15
+      },
+      "revId": "64f53c0a821c9bc816538fff7c026c284d18f8c7",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5b88e0dd_39ce8f7b",
+        "filename": "src/syscall/zx/fdio/file.go",
+        "patchSetId": 8
+      },
+      "lineNbr": 102,
+      "author": {
+        "id": 30935
+      },
+      "writtenOn": "2020-02-24T21:37:39Z",
+      "side": 1,
+      "message": "fyi you can write this as data[n:][:bytesToWrite]",
+      "range": {
+        "startLine": 102,
+        "startChar": 4,
+        "endLine": 102,
+        "endChar": 33
+      },
+      "revId": "64f53c0a821c9bc816538fff7c026c284d18f8c7",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    }
+  ]
+}
