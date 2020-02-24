@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "5a7c2c39_eaa18edf",
+        "filename": "src/syscall/zx/fidl/interface.go",
+        "patchSetId": 22
+      },
+      "lineNbr": 92,
+      "author": {
+        "id": 5100
+      },
+      "writtenOn": "2020-02-24T20:56:13Z",
+      "side": 1,
+      "message": "Changed to non-pointer, but the sync.Once involves an extra mutex lock so unless you feel strongly, I think it might be better to reuse the mutex that is already being acquired",
+      "parentUuid": "ee4c15bb_75b7644e",
+      "range": {
+        "startLine": 92,
+        "startChar": 6,
+        "endLine": 92,
+        "endChar": 7
+      },
+      "revId": "515a870a32342ceb7e0a54980f1ca7195d66af54",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "390fac20_6eec447d",
         "filename": "src/syscall/zx/fidl/interface.go",
         "patchSetId": 22
@@ -45,6 +69,30 @@
       "revId": "515a870a32342ceb7e0a54980f1ca7195d66af54",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8824c123_1cd100f8",
+        "filename": "src/syscall/zx/fidl/interface.go",
+        "patchSetId": 22
+      },
+      "lineNbr": 189,
+      "author": {
+        "id": 5100
+      },
+      "writtenOn": "2020-02-24T20:56:13Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "390fac20_6eec447d",
+      "range": {
+        "startLine": 189,
+        "startChar": 4,
+        "endLine": 189,
+        "endChar": 51
+      },
+      "revId": "515a870a32342ceb7e0a54980f1ca7195d66af54",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
     },
     {
       "key": {
@@ -71,6 +119,30 @@
     },
     {
       "key": {
+        "uuid": "b80160c4_be08c609",
+        "filename": "src/syscall/zx/fidl/interface.go",
+        "patchSetId": 22
+      },
+      "lineNbr": 211,
+      "author": {
+        "id": 5100
+      },
+      "writtenOn": "2020-02-24T20:56:13Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e4151de3_4c0407bb",
+      "range": {
+        "startLine": 211,
+        "startChar": 21,
+        "endLine": 211,
+        "endChar": 40
+      },
+      "revId": "515a870a32342ceb7e0a54980f1ca7195d66af54",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "8799fa02_a75c8924",
         "filename": "src/syscall/zx/fidl/interface.go",
         "patchSetId": 22
@@ -94,6 +166,30 @@
     },
     {
       "key": {
+        "uuid": "7bf9bce7_9314444d",
+        "filename": "src/syscall/zx/fidl/interface.go",
+        "patchSetId": 22
+      },
+      "lineNbr": 294,
+      "author": {
+        "id": 5100
+      },
+      "writtenOn": "2020-02-24T20:56:13Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "8799fa02_a75c8924",
+      "range": {
+        "startLine": 294,
+        "startChar": 23,
+        "endLine": 294,
+        "endChar": 38
+      },
+      "revId": "515a870a32342ceb7e0a54980f1ca7195d66af54",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "959a93b5_7576bc7e",
         "filename": "src/syscall/zx/fidl/interface.go",
         "patchSetId": 22
@@ -105,6 +201,30 @@
       "writtenOn": "2020-02-24T19:21:38Z",
       "side": 1,
       "message": "it would be better to pass these in rather than create them in here; the caller that grabs them from the pool should be responsible for releasing them (typically via immediate defer).",
+      "range": {
+        "startLine": 295,
+        "startChar": 2,
+        "endLine": 297,
+        "endChar": 0
+      },
+      "revId": "515a870a32342ceb7e0a54980f1ca7195d66af54",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "bf63dcef_f07f9168",
+        "filename": "src/syscall/zx/fidl/interface.go",
+        "patchSetId": 22
+      },
+      "lineNbr": 297,
+      "author": {
+        "id": 5100
+      },
+      "writtenOn": "2020-02-24T20:56:13Z",
+      "side": 1,
+      "message": "The problem is that it is possible to receive a message for a given transaction id before waitAndReadTxid is called for that transaction id. \n\nSome options are:\n- Each buffer is passed in as an argument and associated / owned by the caller. This would mean that we would need to have a mechanism to wait until the right buffer is ready. (has performance impact and synchronization complexity)\n- Before calling write(), call another function prepareBuffer() which populates the buffer and associates it with the transaction id. This has the advantage that we can immediately error when receiving a message with unknown transaction id. However,the interface is more complex and harder to understand. It also means that events can only be read from a single thread at a given time (or we would need to introduce a way to store multiple buffers per transaction id / wait for one to finish).\n- Do what is in the current design and grab a buffer from the pool and return it to the caller. This has complexity over ownership but it is simpler in other ways.",
+      "parentUuid": "959a93b5_7576bc7e",
       "range": {
         "startLine": 295,
         "startChar": 2,
@@ -137,6 +257,30 @@
       "revId": "515a870a32342ceb7e0a54980f1ca7195d66af54",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a49ade23_dc92d6e1",
+        "filename": "src/syscall/zx/fidl/interface.go",
+        "patchSetId": 22
+      },
+      "lineNbr": 309,
+      "author": {
+        "id": 5100
+      },
+      "writtenOn": "2020-02-24T20:56:13Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "13f95c13_40e9d78c",
+      "range": {
+        "startLine": 309,
+        "startChar": 9,
+        "endLine": 309,
+        "endChar": 75
+      },
+      "revId": "515a870a32342ceb7e0a54980f1ca7195d66af54",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
     }
   ]
 }
