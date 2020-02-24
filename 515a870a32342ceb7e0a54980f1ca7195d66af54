@@ -49,6 +49,30 @@
     },
     {
       "key": {
+        "uuid": "2ff7c016_4601b0da",
+        "filename": "src/syscall/zx/fidl/interface.go",
+        "patchSetId": 22
+      },
+      "lineNbr": 92,
+      "author": {
+        "id": 5100
+      },
+      "writtenOn": "2020-02-24T21:32:55Z",
+      "side": 1,
+      "message": "After offline discussion changed to a sync.Once.",
+      "parentUuid": "5a7c2c39_eaa18edf",
+      "range": {
+        "startLine": 92,
+        "startChar": 6,
+        "endLine": 92,
+        "endChar": 7
+      },
+      "revId": "515a870a32342ceb7e0a54980f1ca7195d66af54",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "390fac20_6eec447d",
         "filename": "src/syscall/zx/fidl/interface.go",
         "patchSetId": 22
