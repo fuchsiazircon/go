@@ -339,6 +339,30 @@
     },
     {
       "key": {
+        "uuid": "7a7c4021_7d0090cf",
+        "filename": "src/syscall/zx/fdio/directory.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 79,
+      "author": {
+        "id": 44071
+      },
+      "writtenOn": "2020-02-24T21:30:23Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "32befd64_416fcab5",
+      "range": {
+        "startLine": 77,
+        "startChar": 0,
+        "endLine": 79,
+        "endChar": 2
+      },
+      "revId": "49e457c46ebde72e549d2f3f4988f320b93f107c",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "c517cfa6_685c5fd4",
         "filename": "src/syscall/zx/fdio/directory.go",
         "patchSetId": 4
