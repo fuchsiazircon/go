@@ -36,6 +36,23 @@
     },
     {
       "key": {
+        "uuid": "00552c8a_5f3b364b",
+        "filename": "src/syscall/zx/fdio/directory.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 195,
+      "author": {
+        "id": 31168
+      },
+      "writtenOn": "2020-02-25T18:29:55Z",
+      "side": 1,
+      "message": "To be clearer, imo, this should not be exported.",
+      "revId": "4314e9f5e8613f534de0b051ae22103e3adf90a5",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "ec478723_7d2b06cb",
         "filename": "src/syscall/zx/fdio/directory.go",
         "patchSetId": 9
