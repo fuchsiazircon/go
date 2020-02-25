@@ -46,6 +46,30 @@
       "revId": "5aeb8517b5633c7bad07a1c3ee6a5bb9de2139e6",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "55539937_670981d4",
+        "filename": "src/syscall/zx/fidl/interface.go",
+        "patchSetId": 25
+      },
+      "lineNbr": 274,
+      "author": {
+        "id": 5100
+      },
+      "writtenOn": "2020-02-25T22:18:46Z",
+      "side": 1,
+      "message": "Yes, you are right -- this should be fixed now.",
+      "parentUuid": "30169fa7_452e1faf",
+      "range": {
+        "startLine": 271,
+        "startChar": 3,
+        "endLine": 274,
+        "endChar": 11
+      },
+      "revId": "5aeb8517b5633c7bad07a1c3ee6a5bb9de2139e6",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
     }
   ]
 }
