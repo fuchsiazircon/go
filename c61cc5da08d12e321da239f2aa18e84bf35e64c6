@@ -1,0 +1,119 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "f9a50678_1193319e",
+        "filename": "src/syscall/zx/fidl/interface.go",
+        "patchSetId": 27
+      },
+      "lineNbr": 93,
+      "author": {
+        "id": 30935
+      },
+      "writtenOn": "2020-02-25T22:47:58Z",
+      "side": 1,
+      "message": "s/it/them/",
+      "range": {
+        "startLine": 93,
+        "startChar": 28,
+        "endLine": 93,
+        "endChar": 30
+      },
+      "revId": "c61cc5da08d12e321da239f2aa18e84bf35e64c6",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a863d661_50956ee6",
+        "filename": "src/syscall/zx/fidl/interface.go",
+        "patchSetId": 27
+      },
+      "lineNbr": 97,
+      "author": {
+        "id": 30935
+      },
+      "writtenOn": "2020-02-25T22:47:58Z",
+      "side": 1,
+      "message": "this isn\u0027t necessary, is it? you could create an entry in `results` on the send path, and then populate the entry when you receive. it should be possible to compare an entry to the zero value `readResult{}` to avoid accidental overwrites.",
+      "range": {
+        "startLine": 97,
+        "startChar": 2,
+        "endLine": 97,
+        "endChar": 36
+      },
+      "revId": "c61cc5da08d12e321da239f2aa18e84bf35e64c6",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "09e34786_705ed9a8",
+        "filename": "src/syscall/zx/fidl/interface.go",
+        "patchSetId": 27
+      },
+      "lineNbr": 110,
+      "author": {
+        "id": 30935
+      },
+      "writtenOn": "2020-02-25T22:47:58Z",
+      "side": 1,
+      "message": "function literals allocate; the previous pattern does not.",
+      "range": {
+        "startLine": 106,
+        "startChar": 0,
+        "endLine": 110,
+        "endChar": 3
+      },
+      "revId": "c61cc5da08d12e321da239f2aa18e84bf35e64c6",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0a2b444a_5fddbf9a",
+        "filename": "src/syscall/zx/fidl/interface.go",
+        "patchSetId": 27
+      },
+      "lineNbr": 209,
+      "author": {
+        "id": 30935
+      },
+      "writtenOn": "2020-02-25T22:47:58Z",
+      "side": 1,
+      "message": "why do this under lock?",
+      "range": {
+        "startLine": 209,
+        "startChar": 1,
+        "endLine": 209,
+        "endChar": 9
+      },
+      "revId": "c61cc5da08d12e321da239f2aa18e84bf35e64c6",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "992fdd44_a9e835c5",
+        "filename": "src/syscall/zx/fidl/interface.go",
+        "patchSetId": 27
+      },
+      "lineNbr": 246,
+      "author": {
+        "id": 30935
+      },
+      "writtenOn": "2020-02-25T22:47:58Z",
+      "side": 1,
+      "message": "avoid the else-if?\n\nif txid \u003d\u003d 0 \u0026\u0026 len(p.mu.zeroTxidResults) !\u003d 0 {\n  ..\n  return\n}\n\nif res, ok :\u003d ...; ok {\n  ..\n  return\n}",
+      "range": {
+        "startLine": 240,
+        "startChar": 2,
+        "endLine": 246,
+        "endChar": 26
+      },
+      "revId": "c61cc5da08d12e321da239f2aa18e84bf35e64c6",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    }
+  ]
+}
