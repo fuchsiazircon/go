@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "6c2351f7_52698f88",
+        "filename": "src/syscall/zx/fidl/interface.go",
+        "patchSetId": 25
+      },
+      "lineNbr": 274,
+      "author": {
+        "id": 5100
+      },
+      "writtenOn": "2020-02-25T16:48:48Z",
+      "side": 1,
+      "message": "No special handling is actually needed here each goroutine is woken one at a time and checks for available data (and deletes the map record after consuming it). So it is acceptable for multiple goroutines to wait for the same txid at once.",
+      "range": {
+        "startLine": 271,
+        "startChar": 3,
+        "endLine": 274,
+        "endChar": 11
+      },
+      "revId": "5aeb8517b5633c7bad07a1c3ee6a5bb9de2139e6",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    }
+  ]
+}
