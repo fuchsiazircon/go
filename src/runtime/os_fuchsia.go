@@ -74,7 +74,9 @@ func zx_set_vmar_root(h uint32)
 //go:linkname zx_set_namespace syscall/zx.set_namespace
 func zx_set_namespace(m map[string]uint32)
 
-type mOS struct{}
+type mOS struct {
+	thread uintptr
+}
 
 type sigset struct{}
 
@@ -342,7 +344,7 @@ const (
 )
 
 //go:nosplit
-func nanotime() int64 {
+func nanotime1() int64 {
 	return sys_clock_get_monotonic()
 }
 
@@ -367,7 +369,7 @@ var logBufferArray [logBufMax]byte
 var logBufferN int
 
 //go:nosplit
-func write(fd uintptr, buf unsafe.Pointer, n int32) int32 {
+func write1(fd uintptr, buf unsafe.Pointer, n int32) int32 {
 	if fd != 1 && fd != 2 {
 		panic("runtime.write(): can not write to non-log fd")
 	}
@@ -442,6 +444,12 @@ func os_sigpipe() {
 
 // gsignalStack is unused on fuchsia
 type gsignalStack struct{}
+
+const preemptMSupported = false
+
+func preemptM(mp *m) {
+	// No threads, so nothing to do.
+}
 
 var (
 	profTimer uint32 // timer handle

@@ -3,7 +3,6 @@
 // license that can be found in the LICENSE file.
 
 // +build !fuchsia
-// +build !nacl
 // +build !js
 // +build !plan9
 // +build !windows

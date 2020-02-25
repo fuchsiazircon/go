@@ -18,9 +18,9 @@
 #define RARG1 SI
 #endif
 
-// void runtime·libfuzzercall(fn, arg0, arg1 uintptr)
+// void runtime·libfuzzerCall(fn, arg0, arg1 uintptr)
 // Calls C function fn from libFuzzer and passes 2 arguments to it.
-TEXT	runtime·libfuzzercall(SB), NOSPLIT, $0-24
+TEXT	runtime·libfuzzerCall(SB), NOSPLIT, $0-24
 	MOVQ	fn+0(FP), AX
 	MOVQ	arg0+8(FP), RARG0
 	MOVQ	arg1+16(FP), RARG1

@@ -9,9 +9,9 @@
 
 // Based on race_arm64.s; see commentary there.
 
-// func runtime·libfuzzercall(fn, arg0, arg1 uintptr)
+// func runtime·libfuzzerCall(fn, arg0, arg1 uintptr)
 // Calls C function fn from libFuzzer and passes 2 arguments to it.
-TEXT	runtime·libfuzzercall(SB), NOSPLIT, $0-24
+TEXT	runtime·libfuzzerCall(SB), NOSPLIT, $0-24
 	MOVD	fn+0(FP), R9
 	MOVD	arg0+8(FP), R0
 	MOVD	arg1+16(FP), R1
