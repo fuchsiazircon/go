@@ -15,7 +15,7 @@ import (
 
 func TestRawConnReadWrite(t *testing.T) {
 	switch runtime.GOOS {
-	case "fuchsia", "nacl", "plan9":
+	case "fuchsia", "plan9":
 		t.Skipf("not supported on %s", runtime.GOOS)
 	}
 
@@ -175,7 +175,7 @@ func TestRawConnReadWrite(t *testing.T) {
 
 func TestRawConnControl(t *testing.T) {
 	switch runtime.GOOS {
-	case "fuchsia", "nacl", "plan9":
+	case "fuchsia", "plan9":
 		t.Skipf("not supported on %s", runtime.GOOS)
 	}
 

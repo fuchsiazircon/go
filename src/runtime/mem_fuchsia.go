@@ -58,7 +58,6 @@ func sysUsed(v unsafe.Pointer, n uintptr) {
 }
 
 func sysHugePage(v unsafe.Pointer, n uintptr) {
-	// TODO(tamird): Remove this in Go1.14.
 }
 
 //go:nosplit
