@@ -22,6 +22,30 @@
       "revId": "5aeb8517b5633c7bad07a1c3ee6a5bb9de2139e6",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "30169fa7_452e1faf",
+        "filename": "src/syscall/zx/fidl/interface.go",
+        "patchSetId": 25
+      },
+      "lineNbr": 274,
+      "author": {
+        "id": 30935
+      },
+      "writtenOn": "2020-02-25T16:53:51Z",
+      "side": 1,
+      "message": "I don\u0027t think waking is the problem - if multiple goroutines are waiting on different txn IDs, they may all get elected before any of the goroutines waiting on the same txn ID are woken, which will cause trampling. This should at the very least refuse to overwrite previous results by returning an error.",
+      "parentUuid": "6c2351f7_52698f88",
+      "range": {
+        "startLine": 271,
+        "startChar": 3,
+        "endLine": 274,
+        "endChar": 11
+      },
+      "revId": "5aeb8517b5633c7bad07a1c3ee6a5bb9de2139e6",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
     }
   ]
 }
