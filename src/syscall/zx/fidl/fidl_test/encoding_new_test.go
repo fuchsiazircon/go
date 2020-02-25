@@ -1049,14 +1049,13 @@ func TestMarshalUnmarshalUcharEnumVec(t *testing.T) {
 }
 
 func benchmarkMarshal(b *testing.B, ex example) {
+	var respb [zx.ChannelMaxMessageBytes]byte
+	var resphd [zx.ChannelMaxMessageHandles]zx.HandleDisposition
+
 	b.Run(ex.name, func(b *testing.B) {
-		b.StopTimer()
-		var respb [zx.ChannelMaxMessageBytes]byte
-		var resphd [zx.ChannelMaxMessageHandles]zx.HandleDisposition
-		b.StartTimer()
 		for n := 0; n < b.N; n++ {
 			if _, _, err := Marshal(ex.input, respb[:], resphd[:]); err != nil {
-				b.Fail()
+				b.Fatal(err)
 			}
 		}
 	})
@@ -1072,13 +1071,13 @@ func BenchmarkMarshal(b *testing.B) {
 }
 
 func benchmarkUnmarshal(b *testing.B, ex example) {
+	var respb [zx.ChannelMaxMessageBytes]byte
+	var resphd [zx.ChannelMaxMessageHandles]zx.HandleDisposition
+
 	b.Run(ex.name, func(b *testing.B) {
-		b.StopTimer()
-		var respb [zx.ChannelMaxMessageBytes]byte
-		var resphd [zx.ChannelMaxMessageHandles]zx.HandleDisposition
 		nb, nh, err := Marshal(ex.input, respb[:], resphd[:])
 		if err != nil {
-			b.Fail()
+			b.Fatal(err)
 		}
 		var resphi [zx.ChannelMaxMessageHandles]zx.HandleInfo
 		for i := 0; i < nh; i++ {
@@ -1089,10 +1088,10 @@ func benchmarkUnmarshal(b *testing.B, ex example) {
 			}
 		}
 		output := makeDefault(reflect.TypeOf(ex.input))
-		b.StartTimer()
+		b.ResetTimer()
 		for n := 0; n < b.N; n++ {
 			if _, _, err := Unmarshal(respb[:nb], resphi[:nh], output); err != nil {
-				b.Fail()
+				b.Fatal(err)
 			}
 		}
 	})
