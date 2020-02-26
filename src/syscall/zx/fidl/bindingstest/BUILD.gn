@@ -5,5 +5,5 @@
 import("//build/fidl/fidl.gni")
 
 fidl("bindingstest") {
-  sources = [ "test.fidl" ]
+  sources = [ "test.test.fidl" ]
 }

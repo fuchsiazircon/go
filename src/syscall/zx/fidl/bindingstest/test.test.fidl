@@ -295,6 +295,13 @@ struct TestFuchsiaIoWriteAtRequest {
     uint64 offset;
 };
 
+struct TestFuchsiaPosixSocketSendMsgRequest {
+    bytes:128 sockaddr;
+    vector<bytes>:MAX data;
+    bytes control;
+    int16 flags;
+};
+
 protocol EthernetDevice {
 };
 
