@@ -398,10 +398,13 @@ func randBytes(num int) []byte {
 func fuchsia() []example {
 
 	var (
+		bytes0    = []byte{}
 		bytes16   = randBytes(16)
 		bytes64   = randBytes(64)
+		bytes128  = randBytes(128)
 		bytes256  = randBytes(256)
 		bytes1024 = randBytes(1024)
+		bytes2048 = randBytes(2048)
 		bytes4096 = randBytes(4096)
 		bytes8192 = randBytes(8192)
 	)
@@ -466,6 +469,44 @@ func fuchsia() []example {
 			Data:   bytes8192,
 			Offset: 5,
 		}, 24 + 8192},
+
+		// fuchsia.posix.socket, SendMsg request
+		{"fuchsia.posix.socket-SendMsg-request0", &TestFuchsiaPosixSocketSendMsgRequest{
+			Sockaddr: bytes128,
+			Data:     [][]byte{bytes0},
+			Control:  bytes0,
+			Flags:    0,
+		}, 128 + 24 + 24 + 24 + 0},
+		{"fuchsia.posix.socket-SendMsg-request16", &TestFuchsiaPosixSocketSendMsgRequest{
+			Sockaddr: bytes128,
+			Data:     [][]byte{bytes16},
+			Control:  bytes0,
+			Flags:    0,
+		}, 128 + 24 + 24 + 24 + 16},
+		{"fuchsia.posix.socket-SendMsg-request64", &TestFuchsiaPosixSocketSendMsgRequest{
+			Sockaddr: bytes128,
+			Data:     [][]byte{bytes64},
+			Control:  bytes0,
+			Flags:    0,
+		}, 128 + 24 + 24 + 24 + 64},
+		{"fuchsia.posix.socket-SendMsg-request256", &TestFuchsiaPosixSocketSendMsgRequest{
+			Sockaddr: bytes128,
+			Data:     [][]byte{bytes256},
+			Control:  bytes0,
+			Flags:    0,
+		}, 128 + 24 + 24 + 24 + 256},
+		{"fuchsia.posix.socket-SendMsg-request1024", &TestFuchsiaPosixSocketSendMsgRequest{
+			Sockaddr: bytes128,
+			Data:     [][]byte{bytes1024},
+			Control:  bytes0,
+			Flags:    0,
+		}, 128 + 24 + 24 + 24 + 1024},
+		{"fuchsia.posix.socket-SendMsg-request2048", &TestFuchsiaPosixSocketSendMsgRequest{
+			Sockaddr: bytes128,
+			Data:     [][]byte{bytes2048},
+			Control:  bytes0,
+			Flags:    0,
+		}, 128 + 24 + 24 + 24 + 2048},
 	}
 }
 
