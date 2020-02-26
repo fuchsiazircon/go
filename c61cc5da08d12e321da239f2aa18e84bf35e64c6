@@ -96,6 +96,30 @@
     },
     {
       "key": {
+        "uuid": "70855f7b_a52f22ac",
+        "filename": "src/syscall/zx/fidl/interface.go",
+        "patchSetId": 27
+      },
+      "lineNbr": 97,
+      "author": {
+        "id": 30935
+      },
+      "writtenOn": "2020-02-26T16:13:09Z",
+      "side": 1,
+      "message": "Ah, I had thought that you\u0027d be able to compare to the empty struct (since slices can be compared to nil, but not to other slices).\n\nI think maintaining a single map is cleaner than two, but up to you (see the double map checks in Call).\n\nIf you leave it as two maps, please change the value type of this one to the empty struct.",
+      "parentUuid": "40a45977_ddb03861",
+      "range": {
+        "startLine": 97,
+        "startChar": 2,
+        "endLine": 97,
+        "endChar": 36
+      },
+      "revId": "c61cc5da08d12e321da239f2aa18e84bf35e64c6",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "09e34786_705ed9a8",
         "filename": "src/syscall/zx/fidl/interface.go",
         "patchSetId": 27

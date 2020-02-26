@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "b0e7c4ba_99fc2084",
+        "filename": "src/syscall/zx/fidl/interface.go",
+        "patchSetId": 28
+      },
+      "lineNbr": 335,
+      "author": {
+        "id": 30935
+      },
+      "writtenOn": "2020-02-26T16:13:09Z",
+      "side": 1,
+      "message": "can this be at the top of Call? it\u0027s distinct from the logic inside this closure",
+      "range": {
+        "startLine": 335,
+        "startChar": 2,
+        "endLine": 335,
+        "endChar": 23
+      },
+      "revId": "c8e0429572958404a3e491002b61065352b87e80",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b93161a9_5369a76d",
+        "filename": "src/syscall/zx/fidl/interface.go",
+        "patchSetId": 28
+      },
+      "lineNbr": 342,
+      "author": {
+        "id": 30935
+      },
+      "writtenOn": "2020-02-26T16:13:09Z",
+      "side": 1,
+      "message": "Hm. Do we need a nil check on resp somewhere? How are functions that don\u0027t have return values handled? Do they just go through Send?",
+      "range": {
+        "startLine": 336,
+        "startChar": 0,
+        "endLine": 342,
+        "endChar": 15
+      },
+      "revId": "c8e0429572958404a3e491002b61065352b87e80",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    }
+  ]
+}
