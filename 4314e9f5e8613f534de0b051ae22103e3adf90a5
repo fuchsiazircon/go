@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "76b8b5db_a22fe54a",
+        "filename": "src/syscall/zx/fdio/directory.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 44071
+      },
+      "writtenOn": "2020-02-26T19:21:29Z",
+      "side": 1,
+      "message": "I\u0027d just like to reiterate again that the duplication is temporary and goes away over the next two CL\u0027s in third_party/go. Not disagreeing with the fact that I reached for duplication as a last resort probably implies there\u0027s something else going on here that can be improved.\n\n\u003e Could Directory be implemented in terms of NodeWithCtx if the only contract it must abide by is to implement the FDIO interface?\n\nIs there a good reason that both Directory and File embed Node directly rather than embedding FDIO? Their implementations don\u0027t seem to rely on any specific properties of Node\u0027s implementation of the FDIO interface. If they embed just FDIO, then it would make the transition easier.",
+      "parentUuid": "fd23ff02_5b29ab3e",
+      "revId": "4314e9f5e8613f534de0b051ae22103e3adf90a5",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "61f46162_2ee83f1a",
         "filename": "src/syscall/zx/fdio/directory.go",
         "patchSetId": 9
@@ -47,6 +65,24 @@
       "writtenOn": "2020-02-25T18:29:55Z",
       "side": 1,
       "message": "To be clearer, imo, this should not be exported.",
+      "revId": "4314e9f5e8613f534de0b051ae22103e3adf90a5",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3420235f_0bf8c4f0",
+        "filename": "src/syscall/zx/fdio/directory.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 195,
+      "author": {
+        "id": 44071
+      },
+      "writtenOn": "2020-02-26T19:21:29Z",
+      "side": 1,
+      "message": "Agreed.\n\nThere is an analogous case of this in File: http://cs/fuchsia/fuchsia-mirror/src/sys/pkg/bin/amber/system_updater/processor.go?l\u003d552\u0026rcl\u003dc174829499412cbdca5347de122be0b7405536b7, except it\u0027s worse because that call-site calls something that is actually specific to a client of the io.File FIDL protocol. In order to remove the method on File that returns `*io.FileInterface`, we would have to add the following method:\n\n```\nfunc (f *File) GetBuffer(flags int32) {\n    return f.fileInterface().GetBuffer(flags)\n}\n```\n\nIs this okay? Feels a little odd that we would need to add such a function every time users of FDIO need a call specific to the File or Directory protocols.",
+      "parentUuid": "00552c8a_5f3b364b",
       "revId": "4314e9f5e8613f534de0b051ae22103e3adf90a5",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
       "unresolved": true
