@@ -136,9 +136,10 @@ go_test("go_extended_fidl_test") {
   # Not being able to depend on automated generation is due to where code is
   # placed, and how this relates to the tree structure of the toolchain.
   # Disabling while fidlgen table generation is pending.
-  #deps = [
-  #  "src/syscall/zx/fidl/bindingstest($go_toolchain)",
-  #]
+  # Use regen-fidl to generate this file.
+  # deps = [
+  #   "src/syscall/zx/fidl/bindingstest($go_toolchain)",
+  # ]
 }
 
 unittest_package("go_fidl_tests") {
