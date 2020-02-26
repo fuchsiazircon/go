@@ -120,6 +120,30 @@
     },
     {
       "key": {
+        "uuid": "5105cbbf_6722162f",
+        "filename": "src/syscall/zx/fidl/interface.go",
+        "patchSetId": 27
+      },
+      "lineNbr": 97,
+      "author": {
+        "id": 5100
+      },
+      "writtenOn": "2020-02-26T16:50:21Z",
+      "side": 1,
+      "message": "I switched the map type but would prefer to keep it as two maps.\n\nI think map[something]bool is the convention for sets in go (see the map section of https://golang.org/doc/effective_go.html) but I guess it introduces additional states / isn\u0027t as well optimized",
+      "parentUuid": "70855f7b_a52f22ac",
+      "range": {
+        "startLine": 97,
+        "startChar": 2,
+        "endLine": 97,
+        "endChar": 36
+      },
+      "revId": "c61cc5da08d12e321da239f2aa18e84bf35e64c6",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "09e34786_705ed9a8",
         "filename": "src/syscall/zx/fidl/interface.go",
         "patchSetId": 27
