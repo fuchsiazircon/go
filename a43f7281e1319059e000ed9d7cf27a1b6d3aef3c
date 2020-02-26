@@ -1,0 +1,211 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "f9b9f407_fb805f2e",
+        "filename": "src/syscall/zx/fidl/interface.go",
+        "patchSetId": 29
+      },
+      "lineNbr": 170,
+      "author": {
+        "id": 30935
+      },
+      "writtenOn": "2020-02-26T19:56:05Z",
+      "side": 1,
+      "message": "this comment does not make sense here. please remove it",
+      "range": {
+        "startLine": 169,
+        "startChar": 0,
+        "endLine": 170,
+        "endChar": 91
+      },
+      "revId": "a43f7281e1319059e000ed9d7cf27a1b6d3aef3c",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "07e10bcf_12593bd4",
+        "filename": "src/syscall/zx/fidl/interface.go",
+        "patchSetId": 29
+      },
+      "lineNbr": 226,
+      "author": {
+        "id": 30935
+      },
+      "writtenOn": "2020-02-26T19:56:05Z",
+      "side": 1,
+      "message": "this doesn\u0027t put the bytes back in the pool. defer that operation?",
+      "range": {
+        "startLine": 224,
+        "startChar": 11,
+        "endLine": 226,
+        "endChar": 4
+      },
+      "revId": "a43f7281e1319059e000ed9d7cf27a1b6d3aef3c",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a8edffd5_229270b5",
+        "filename": "src/syscall/zx/fidl/interface.go",
+        "patchSetId": 29
+      },
+      "lineNbr": 234,
+      "author": {
+        "id": 30935
+      },
+      "writtenOn": "2020-02-26T19:56:05Z",
+      "side": 1,
+      "message": "this is subtle; it\u0027s safe because we only ever slice off the end of the slice. maybe we should just put the original slice in the map as well?",
+      "range": {
+        "startLine": 234,
+        "startChar": 30,
+        "endLine": 234,
+        "endChar": 75
+      },
+      "revId": "a43f7281e1319059e000ed9d7cf27a1b6d3aef3c",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "31a16646_70617217",
+        "filename": "src/syscall/zx/fidl/interface.go",
+        "patchSetId": 29
+      },
+      "lineNbr": 237,
+      "author": {
+        "id": 30935
+      },
+      "writtenOn": "2020-02-26T19:56:05Z",
+      "side": 1,
+      "message": "this allocates, maybe move it back into a standalone function? i had inlined it because it didn\u0027t have multiple callers.",
+      "range": {
+        "startLine": 216,
+        "startChar": 0,
+        "endLine": 237,
+        "endChar": 3
+      },
+      "revId": "a43f7281e1319059e000ed9d7cf27a1b6d3aef3c",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f2c18dc2_240e7b2b",
+        "filename": "src/syscall/zx/fidl/interface.go",
+        "patchSetId": 29
+      },
+      "lineNbr": 312,
+      "author": {
+        "id": 30935
+      },
+      "writtenOn": "2020-02-26T19:56:05Z",
+      "side": 1,
+      "message": "you are doing this even if you got an error above. that seems wrong.",
+      "range": {
+        "startLine": 312,
+        "startChar": 3,
+        "endLine": 312,
+        "endChar": 33
+      },
+      "revId": "a43f7281e1319059e000ed9d7cf27a1b6d3aef3c",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3c47fa86_31732007",
+        "filename": "src/syscall/zx/fidl/interface.go",
+        "patchSetId": 29
+      },
+      "lineNbr": 343,
+      "author": {
+        "id": 30935
+      },
+      "writtenOn": "2020-02-26T19:56:05Z",
+      "side": 1,
+      "message": "p.mu.Lock()\n_, ok :\u003d p.mu.callsAwaitingReply[txid]\nif !ok {\n  p.mu.callsAwaitingReply[txid] \u003d struct{}{}\n}\np.mu.Unlock()\nif ok {\n  // return error\n}\n....",
+      "range": {
+        "startLine": 337,
+        "startChar": 0,
+        "endLine": 343,
+        "endChar": 15
+      },
+      "revId": "a43f7281e1319059e000ed9d7cf27a1b6d3aef3c",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f8c8dced_29a6d2bd",
+        "filename": "src/syscall/zx/fidl/interface_test.go",
+        "patchSetId": 29
+      },
+      "lineNbr": 50,
+      "author": {
+        "id": 30935
+      },
+      "writtenOn": "2020-02-26T19:56:05Z",
+      "side": 1,
+      "message": "if you\u0027re using a waitgroup, there\u0027s no need to use an error channel. you can call t.Error{,f} from this goroutine.",
+      "range": {
+        "startLine": 45,
+        "startChar": 0,
+        "endLine": 50,
+        "endChar": 3
+      },
+      "revId": "a43f7281e1319059e000ed9d7cf27a1b6d3aef3c",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b5942333_bd57bdfb",
+        "filename": "src/syscall/zx/fidl/interface_test.go",
+        "patchSetId": 29
+      },
+      "lineNbr": 223,
+      "author": {
+        "id": 30935
+      },
+      "writtenOn": "2020-02-26T19:56:05Z",
+      "side": 1,
+      "message": "can this be a stricter check?\n\nerr :\u003d ...\nif zerr, ok :\u003d err.(*zx.Error); !ok || zerr.Status !\u003d zx.ErrBadHandle {\n  t.Fatalf(...., err)\n}",
+      "range": {
+        "startLine": 223,
+        "startChar": 1,
+        "endLine": 223,
+        "endChar": 34
+      },
+      "revId": "a43f7281e1319059e000ed9d7cf27a1b6d3aef3c",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7512676c_a99fc5ff",
+        "filename": "src/syscall/zx/fidl/interface_test.go",
+        "patchSetId": 29
+      },
+      "lineNbr": 285,
+      "author": {
+        "id": 30935
+      },
+      "writtenOn": "2020-02-26T19:56:05Z",
+      "side": 1,
+      "message": "period, please",
+      "range": {
+        "startLine": 285,
+        "startChar": 44,
+        "endLine": 285,
+        "endChar": 53
+      },
+      "revId": "a43f7281e1319059e000ed9d7cf27a1b6d3aef3c",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    }
+  ]
+}

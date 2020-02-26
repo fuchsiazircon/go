@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "e9945386_030587d6",
+        "filename": "src/syscall/zx/fidl/interface_test.go",
+        "patchSetId": 29
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 30935
+      },
+      "writtenOn": "2020-02-26T19:56:05Z",
+      "side": 0,
+      "message": "This code seems quite prone to possible race conditions. Is there a test that stresses this implementation?",
+      "revId": "85ef0cc1b2c63ab7d9b64e1c21f84a73fadc21eb",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    }
+  ]
+}
