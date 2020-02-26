@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "1a886852_709e10bc",
+        "filename": "src/syscall/zx/fidl/interface.go",
+        "patchSetId": 27
+      },
+      "lineNbr": 93,
+      "author": {
+        "id": 5100
+      },
+      "writtenOn": "2020-02-26T15:54:10Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f9a50678_1193319e",
+      "range": {
+        "startLine": 93,
+        "startChar": 28,
+        "endLine": 93,
+        "endChar": 30
+      },
+      "revId": "c61cc5da08d12e321da239f2aa18e84bf35e64c6",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "a863d661_50956ee6",
         "filename": "src/syscall/zx/fidl/interface.go",
         "patchSetId": 27
@@ -45,6 +69,30 @@
       "revId": "c61cc5da08d12e321da239f2aa18e84bf35e64c6",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "40a45977_ddb03861",
+        "filename": "src/syscall/zx/fidl/interface.go",
+        "patchSetId": 27
+      },
+      "lineNbr": 97,
+      "author": {
+        "id": 5100
+      },
+      "writtenOn": "2020-02-26T15:54:10Z",
+      "side": 1,
+      "message": "The results map can be reused, but I think it is more complex to understand because the map entries go through multiple states and you need to know that there are multiple meanings when there is a map entry.\n\nI think it also involves more than just comparing against zero-value because \"\u003d\u003d\" comparison isn\u0027t possible when there are lists inside of an object. Though, if we do want to go this route then we could, for instance, include an additional boolean flag in readResult to indicate the state.",
+      "parentUuid": "a863d661_50956ee6",
+      "range": {
+        "startLine": 97,
+        "startChar": 2,
+        "endLine": 97,
+        "endChar": 36
+      },
+      "revId": "c61cc5da08d12e321da239f2aa18e84bf35e64c6",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
     },
     {
       "key": {
@@ -71,6 +119,30 @@
     },
     {
       "key": {
+        "uuid": "8fc6586f_73930fbc",
+        "filename": "src/syscall/zx/fidl/interface.go",
+        "patchSetId": 27
+      },
+      "lineNbr": 110,
+      "author": {
+        "id": 5100
+      },
+      "writtenOn": "2020-02-26T15:54:10Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "09e34786_705ed9a8",
+      "range": {
+        "startLine": 106,
+        "startChar": 0,
+        "endLine": 110,
+        "endChar": 3
+      },
+      "revId": "c61cc5da08d12e321da239f2aa18e84bf35e64c6",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "0a2b444a_5fddbf9a",
         "filename": "src/syscall/zx/fidl/interface.go",
         "patchSetId": 27
@@ -94,6 +166,30 @@
     },
     {
       "key": {
+        "uuid": "a7f31e59_0b1f2944",
+        "filename": "src/syscall/zx/fidl/interface.go",
+        "patchSetId": 27
+      },
+      "lineNbr": 209,
+      "author": {
+        "id": 5100
+      },
+      "writtenOn": "2020-02-26T15:54:10Z",
+      "side": 1,
+      "message": "I moved this back out. The reason it was done under lock was to make it clearer that the once will block until it is initialized (and because I don\u0027t think there is much overhead in doing it in the lock vs. outside).",
+      "parentUuid": "0a2b444a_5fddbf9a",
+      "range": {
+        "startLine": 209,
+        "startChar": 1,
+        "endLine": 209,
+        "endChar": 9
+      },
+      "revId": "c61cc5da08d12e321da239f2aa18e84bf35e64c6",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "992fdd44_a9e835c5",
         "filename": "src/syscall/zx/fidl/interface.go",
         "patchSetId": 27
@@ -114,6 +210,30 @@
       "revId": "c61cc5da08d12e321da239f2aa18e84bf35e64c6",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "dcf58bd4_080f9cad",
+        "filename": "src/syscall/zx/fidl/interface.go",
+        "patchSetId": 27
+      },
+      "lineNbr": 246,
+      "author": {
+        "id": 5100
+      },
+      "writtenOn": "2020-02-26T15:54:10Z",
+      "side": 1,
+      "message": "Done. The previous version was trying to make clearer that the map wasn\u0027t used for txid 0",
+      "parentUuid": "992fdd44_a9e835c5",
+      "range": {
+        "startLine": 240,
+        "startChar": 2,
+        "endLine": 246,
+        "endChar": 26
+      },
+      "revId": "c61cc5da08d12e321da239f2aa18e84bf35e64c6",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
     }
   ]
 }
