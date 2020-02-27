@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "916bfd63_ba1f231a",
+        "filename": "src/syscall/zx/fidl/interface.go",
+        "patchSetId": 30
+      },
+      "lineNbr": 80,
+      "author": {
+        "id": 30935
+      },
+      "writtenOn": "2020-02-27T15:36:30Z",
+      "side": 1,
+      "message": "update these comments since they now each refer to two fields",
+      "range": {
+        "startLine": 80,
+        "startChar": 24,
+        "endLine": 80,
+        "endChar": 58
+      },
+      "revId": "8fa6e9650f84181af963d547ca4bd034b3ac91b5",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e029a08b_05974e95",
+        "filename": "src/syscall/zx/fidl/interface.go",
+        "patchSetId": 30
+      },
+      "lineNbr": 311,
+      "author": {
+        "id": 30935
+      },
+      "writtenOn": "2020-02-27T15:36:30Z",
+      "side": 1,
+      "message": "this is still overwriting the previous error.",
+      "range": {
+        "startLine": 309,
+        "startChar": 0,
+        "endLine": 311,
+        "endChar": 4
+      },
+      "revId": "8fa6e9650f84181af963d547ca4bd034b3ac91b5",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1d8a365f_a264ece4",
+        "filename": "src/syscall/zx/fidl/interface_test.go",
+        "patchSetId": 30
+      },
+      "lineNbr": 282,
+      "author": {
+        "id": 30935
+      },
+      "writtenOn": "2020-02-27T15:36:30Z",
+      "side": 1,
+      "message": "these handles are never closed (probably in other tests, too)",
+      "range": {
+        "startLine": 282,
+        "startChar": 1,
+        "endLine": 282,
+        "endChar": 48
+      },
+      "revId": "8fa6e9650f84181af963d547ca4bd034b3ac91b5",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    }
+  ]
+}
