@@ -1292,7 +1292,7 @@ func (m mVector) unmarshalWithUncheckedSize(ctx MarshalerContext, in *decoder, v
 			if err != nil {
 				return err
 			}
-			if presence == allocPresent { // TODO: a little more stuff
+			if innerVecPtr == allocPresent { // TODO: a little more stuff
 				data[i] = make([]uint8, innerVecSize, innerVecSize)
 				copy(data[i], in.buffer[in.head:])
 			}
