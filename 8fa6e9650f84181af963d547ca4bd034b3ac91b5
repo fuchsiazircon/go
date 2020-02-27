@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "1ad5c0e0_6dda0cce",
+        "filename": "src/syscall/zx/fidl/interface.go",
+        "patchSetId": 30
+      },
+      "lineNbr": 80,
+      "author": {
+        "id": 5100
+      },
+      "writtenOn": "2020-02-27T19:06:14Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "916bfd63_ba1f231a",
+      "range": {
+        "startLine": 80,
+        "startChar": 24,
+        "endLine": 80,
+        "endChar": 58
+      },
+      "revId": "8fa6e9650f84181af963d547ca4bd034b3ac91b5",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "e029a08b_05974e95",
         "filename": "src/syscall/zx/fidl/interface.go",
         "patchSetId": 30
@@ -36,6 +60,30 @@
       "writtenOn": "2020-02-27T15:36:30Z",
       "side": 1,
       "message": "this is still overwriting the previous error.",
+      "range": {
+        "startLine": 309,
+        "startChar": 0,
+        "endLine": 311,
+        "endChar": 4
+      },
+      "revId": "8fa6e9650f84181af963d547ca4bd034b3ac91b5",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "40193ad3_ec3b90c4",
+        "filename": "src/syscall/zx/fidl/interface.go",
+        "patchSetId": 30
+      },
+      "lineNbr": 311,
+      "author": {
+        "id": 5100
+      },
+      "writtenOn": "2020-02-27T19:06:14Z",
+      "side": 1,
+      "message": "True, but we can only report one error at a time and I don\u0027t think either of ErrDuplicateTxidReceived or ErrResponseWithoutRequest should obviously have precedence\n\nAny error returned from p.read() is given precedence and returned before this",
+      "parentUuid": "e029a08b_05974e95",
       "range": {
         "startLine": 309,
         "startChar": 0,
@@ -68,6 +116,30 @@
       "revId": "8fa6e9650f84181af963d547ca4bd034b3ac91b5",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ed767936_bfe18b24",
+        "filename": "src/syscall/zx/fidl/interface_test.go",
+        "patchSetId": 30
+      },
+      "lineNbr": 282,
+      "author": {
+        "id": 5100
+      },
+      "writtenOn": "2020-02-27T19:06:14Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1d8a365f_a264ece4",
+      "range": {
+        "startLine": 282,
+        "startChar": 1,
+        "endLine": 282,
+        "endChar": 48
+      },
+      "revId": "8fa6e9650f84181af963d547ca4bd034b3ac91b5",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
     }
   ]
 }
