@@ -16,6 +16,24 @@
       "revId": "85ef0cc1b2c63ab7d9b64e1c21f84a73fadc21eb",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9af00f2d_1dcd30fb",
+        "filename": "src/syscall/zx/fidl/interface_test.go",
+        "patchSetId": 29
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5100
+      },
+      "writtenOn": "2020-02-27T14:06:58Z",
+      "side": 0,
+      "message": "I added another test that covers receiving both events and making calls at the same time",
+      "parentUuid": "e9945386_030587d6",
+      "revId": "85ef0cc1b2c63ab7d9b64e1c21f84a73fadc21eb",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
     }
   ]
 }
