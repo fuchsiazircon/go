@@ -41,7 +41,7 @@ func main() {
 	buf.WriteString(*stampPath)
 	buf.WriteByte(':')
 
-	cmd := exec.Command("git", "ls-files", "-z")
+	cmd := exec.Command("git", "ls-files", "-z", "--", "':!*_test.go'")
 	cmd.Dir = *sourceGoroot
 	cmd.Env = []string{
 		"PATH=" + os.Getenv("PATH"),
