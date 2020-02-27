@@ -3,7 +3,11 @@
 // license that can be found in the LICENSE file.
 
 // Test use of raw connections.
+<<<<<<< HEAD   (8c9739 Merge tag 'go1.14' into HEAD)
 // +build !plan9,!js,!fuchsia
+=======
+// +build !plan9,!js
+>>>>>>> BRANCH (20a838 [release-branch.go1.14] go1.14)
 
 package os_test
 

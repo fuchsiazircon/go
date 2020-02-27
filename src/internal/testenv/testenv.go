@@ -43,7 +43,11 @@ func HasGoBuild() bool {
 		return false
 	}
 	switch runtime.GOOS {
+<<<<<<< HEAD   (8c9739 Merge tag 'go1.14' into HEAD)
 	case "android", "fuchsia", "js":
+=======
+	case "android", "js":
+>>>>>>> BRANCH (20a838 [release-branch.go1.14] go1.14)
 		return false
 	case "darwin":
 		if strings.HasPrefix(runtime.GOARCH, "arm") {
@@ -173,14 +177,22 @@ func MustHaveExecPath(t testing.TB, path string) {
 // HasExternalNetwork reports whether the current system can use
 // external (non-localhost) networks.
 func HasExternalNetwork() bool {
+<<<<<<< HEAD   (8c9739 Merge tag 'go1.14' into HEAD)
 	return !testing.Short() && runtime.GOOS != "js" && runtime.GOOS != "fuchsia"
+=======
+	return !testing.Short() && runtime.GOOS != "js"
+>>>>>>> BRANCH (20a838 [release-branch.go1.14] go1.14)
 }
 
 // MustHaveExternalNetwork checks that the current system can use
 // external (non-localhost) networks.
 // If not, MustHaveExternalNetwork calls t.Skip with an explanation.
 func MustHaveExternalNetwork(t testing.TB) {
+<<<<<<< HEAD   (8c9739 Merge tag 'go1.14' into HEAD)
 	if runtime.GOOS == "js" || runtime.GOOS == "fuchsia" {
+=======
+	if runtime.GOOS == "js" {
+>>>>>>> BRANCH (20a838 [release-branch.go1.14] go1.14)
 		t.Skipf("skipping test: no external network on %s", runtime.GOOS)
 	}
 	if testing.Short() {

@@ -85,7 +85,10 @@ var okgoos = []string{
 	"android",
 	"solaris",
 	"freebsd",
+<<<<<<< HEAD   (8c9739 Merge tag 'go1.14' into HEAD)
 	"fuchsia",
+=======
+>>>>>>> BRANCH (20a838 [release-branch.go1.14] go1.14)
 	"nacl", // keep;
 	"netbsd",
 	"openbsd",
@@ -1525,8 +1528,11 @@ var cgoEnabled = map[string]bool{
 	"freebsd/amd64":   true,
 	"freebsd/arm":     true,
 	"freebsd/arm64":   true,
+<<<<<<< HEAD   (8c9739 Merge tag 'go1.14' into HEAD)
 	"fuchsia/amd64":   true,
 	"fuchsia/arm64":   true,
+=======
+>>>>>>> BRANCH (20a838 [release-branch.go1.14] go1.14)
 	"illumos/amd64":   true,
 	"linux/386":       true,
 	"linux/amd64":     true,

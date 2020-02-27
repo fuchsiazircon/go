@@ -455,8 +455,11 @@ func TestRemoveAllWithMoreErrorThanReqSize(t *testing.T) {
 			return
 		}
 		t.Fatal("RemoveAll(<read-only directory>) = nil; want error")
+<<<<<<< HEAD   (8c9739 Merge tag 'go1.14' into HEAD)
 	} else if runtime.GOOS == "fuchsia" {
 		t.Fatal(err)
+=======
+>>>>>>> BRANCH (20a838 [release-branch.go1.14] go1.14)
 	}
 
 	dir, err := Open(path)

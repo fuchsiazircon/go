@@ -12,7 +12,11 @@ import (
 
 func hasSymlink() (ok bool, reason string) {
 	switch runtime.GOOS {
+<<<<<<< HEAD   (8c9739 Merge tag 'go1.14' into HEAD)
 	case "android", "fuchsia", "plan9":
+=======
+	case "android", "plan9":
+>>>>>>> BRANCH (20a838 [release-branch.go1.14] go1.14)
 		return false, ""
 	}
 

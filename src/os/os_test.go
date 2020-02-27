@@ -1275,7 +1275,11 @@ func testChtimes(t *testing.T, name string) {
 	pmt := postStat.ModTime()
 	if !pat.Before(at) {
 		switch runtime.GOOS {
+<<<<<<< HEAD   (8c9739 Merge tag 'go1.14' into HEAD)
 		case "plan9", "fuchsia":
+=======
+		case "plan9":
+>>>>>>> BRANCH (20a838 [release-branch.go1.14] go1.14)
 			// Mtime is the time of the last change of
 			// content.  Similarly, atime is set whenever
 			// the contents are accessed; also, it is set

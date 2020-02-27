@@ -72,7 +72,11 @@ func TestCloseRead(t *testing.T) {
 
 func TestCloseWrite(t *testing.T) {
 	switch runtime.GOOS {
+<<<<<<< HEAD   (8c9739 Merge tag 'go1.14' into HEAD)
 	case "fuchsia", "plan9":
+=======
+	case "plan9":
+>>>>>>> BRANCH (20a838 [release-branch.go1.14] go1.14)
 		t.Skipf("not supported on %s", runtime.GOOS)
 	}
 

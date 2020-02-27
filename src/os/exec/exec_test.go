@@ -43,9 +43,12 @@ func init() {
 	if os.Getenv("GO_WANT_HELPER_PROCESS") == "1" {
 		return
 	}
+<<<<<<< HEAD   (8c9739 Merge tag 'go1.14' into HEAD)
 	if runtime.GOOS == "fuchsia" {
 		return
 	}
+=======
+>>>>>>> BRANCH (20a838 [release-branch.go1.14] go1.14)
 	if runtime.GOOS == "windows" {
 		return
 	}
@@ -628,8 +631,18 @@ func TestExtraFiles(t *testing.T) {
 		// system-specific; as long as most systems do not skip
 		// the test, we will still be testing what we care about.
 		t.Skip("skipping test because test was run with FDs open")
+<<<<<<< HEAD   (8c9739 Merge tag 'go1.14' into HEAD)
+=======
 	}
 
+	testenv.MustHaveExec(t)
+
+	if runtime.GOOS == "windows" {
+		t.Skipf("skipping test on %q", runtime.GOOS)
+>>>>>>> BRANCH (20a838 [release-branch.go1.14] go1.14)
+	}
+
+<<<<<<< HEAD   (8c9739 Merge tag 'go1.14' into HEAD)
 	testenv.MustHaveExec(t)
 
 	if runtime.GOOS == "fuchsia" {
@@ -639,6 +652,8 @@ func TestExtraFiles(t *testing.T) {
 		t.Skipf("skipping test on %q", runtime.GOOS)
 	}
 
+=======
+>>>>>>> BRANCH (20a838 [release-branch.go1.14] go1.14)
 	// Force network usage, to verify the epoll (or whatever) fd
 	// doesn't leak to the child,
 	ln, err := net.Listen("tcp", "127.0.0.1:0")

@@ -31,7 +31,11 @@ var fileConnTests = []struct {
 
 func TestFileConn(t *testing.T) {
 	switch runtime.GOOS {
+<<<<<<< HEAD   (8c9739 Merge tag 'go1.14' into HEAD)
 	case "fuchsia", "plan9", "windows":
+=======
+	case "plan9", "windows":
+>>>>>>> BRANCH (20a838 [release-branch.go1.14] go1.14)
 		t.Skipf("not supported on %s", runtime.GOOS)
 	}
 
@@ -138,7 +142,11 @@ var fileListenerTests = []struct {
 
 func TestFileListener(t *testing.T) {
 	switch runtime.GOOS {
+<<<<<<< HEAD   (8c9739 Merge tag 'go1.14' into HEAD)
 	case "fuchsia", "plan9", "windows":
+=======
+	case "plan9", "windows":
+>>>>>>> BRANCH (20a838 [release-branch.go1.14] go1.14)
 		t.Skipf("not supported on %s", runtime.GOOS)
 	}
 
@@ -230,7 +238,11 @@ var filePacketConnTests = []struct {
 
 func TestFilePacketConn(t *testing.T) {
 	switch runtime.GOOS {
+<<<<<<< HEAD   (8c9739 Merge tag 'go1.14' into HEAD)
 	case "fuchsia", "plan9", "windows":
+=======
+	case "plan9", "windows":
+>>>>>>> BRANCH (20a838 [release-branch.go1.14] go1.14)
 		t.Skipf("not supported on %s", runtime.GOOS)
 	}
 
@@ -297,7 +309,11 @@ func TestFilePacketConn(t *testing.T) {
 // Issue 24483.
 func TestFileCloseRace(t *testing.T) {
 	switch runtime.GOOS {
+<<<<<<< HEAD   (8c9739 Merge tag 'go1.14' into HEAD)
 	case "fuchsia", "plan9", "windows":
+=======
+	case "plan9", "windows":
+>>>>>>> BRANCH (20a838 [release-branch.go1.14] go1.14)
 		t.Skipf("not supported on %s", runtime.GOOS)
 	}
 	if !testableNetwork("tcp") {

@@ -187,8 +187,11 @@ func TestDialError(t *testing.T) {
 
 func TestProtocolDialError(t *testing.T) {
 	switch runtime.GOOS {
+<<<<<<< HEAD   (8c9739 Merge tag 'go1.14' into HEAD)
 	case "fuchsia":
 		t.Skip("fuchsia does not comply; uses EFUCHSIA")
+=======
+>>>>>>> BRANCH (20a838 [release-branch.go1.14] go1.14)
 	case "solaris", "illumos":
 		t.Skipf("not supported on %s", runtime.GOOS)
 	}
@@ -382,8 +385,11 @@ func TestListenPacketError(t *testing.T) {
 
 func TestProtocolListenError(t *testing.T) {
 	switch runtime.GOOS {
+<<<<<<< HEAD   (8c9739 Merge tag 'go1.14' into HEAD)
 	case "fuchsia":
 		t.Skip("fuchsia does not comply; uses EFUCHSIA")
+=======
+>>>>>>> BRANCH (20a838 [release-branch.go1.14] go1.14)
 	case "plan9":
 		t.Skipf("not supported on %s", runtime.GOOS)
 	}

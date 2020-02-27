@@ -72,7 +72,10 @@ func (ctxt *Link) computeTLSOffset() {
 
 	case objabi.Hlinux,
 		objabi.Hfreebsd,
+<<<<<<< HEAD   (8c9739 Merge tag 'go1.14' into HEAD)
 		objabi.Hfuchsia,
+=======
+>>>>>>> BRANCH (20a838 [release-branch.go1.14] go1.14)
 		objabi.Hnetbsd,
 		objabi.Hopenbsd,
 		objabi.Hdragonfly,

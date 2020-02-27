@@ -106,7 +106,11 @@ func buildModeInit() {
 					codegenArg = "-shared"
 				}
 
+<<<<<<< HEAD   (8c9739 Merge tag 'go1.14' into HEAD)
 			case "dragonfly", "freebsd", "fuchsia", "illumos", "linux", "netbsd", "openbsd", "solaris":
+=======
+			case "dragonfly", "freebsd", "illumos", "linux", "netbsd", "openbsd", "solaris":
+>>>>>>> BRANCH (20a838 [release-branch.go1.14] go1.14)
 				// Use -shared so that the result is
 				// suitable for inclusion in a PIE or
 				// shared library.
@@ -131,7 +135,11 @@ func buildModeInit() {
 		ldBuildmode = "c-shared"
 	case "default":
 		switch cfg.Goos {
+<<<<<<< HEAD   (8c9739 Merge tag 'go1.14' into HEAD)
 		case "android", "fuchsia":
+=======
+		case "android":
+>>>>>>> BRANCH (20a838 [release-branch.go1.14] go1.14)
 			codegenArg = "-shared"
 			ldBuildmode = "pie"
 		case "darwin":

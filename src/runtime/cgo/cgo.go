@@ -27,9 +27,13 @@ package cgo
 // Issue 35247.
 #cgo darwin CFLAGS: -Wno-nullability-completeness
 
+<<<<<<< HEAD   (8c9739 Merge tag 'go1.14' into HEAD)
 // TODO(INTK-705): Remove darwin CFLAGS hack when we figure out the cause of these failures on Mac
 #cgo !darwin CFLAGS: -Wall -Werror
 #cgo darwin CFLAGS: -Wall -Wno-unused-command-line-argument -Werror
+=======
+#cgo CFLAGS: -Wall -Werror
+>>>>>>> BRANCH (20a838 [release-branch.go1.14] go1.14)
 
 #cgo solaris CPPFLAGS: -D_POSIX_PTHREAD_SEMANTICS
 

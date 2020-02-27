@@ -86,7 +86,10 @@ func archinit(ctxt *ld.Link) {
 
 	case objabi.Hlinux, /* arm64 elf */
 		objabi.Hfreebsd,
+<<<<<<< HEAD   (8c9739 Merge tag 'go1.14' into HEAD)
 		objabi.Hfuchsia,
+=======
+>>>>>>> BRANCH (20a838 [release-branch.go1.14] go1.14)
 		objabi.Hnetbsd,
 		objabi.Hopenbsd:
 		ld.Elfinit(ctxt)

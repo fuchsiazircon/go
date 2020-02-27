@@ -39,7 +39,11 @@ func testableNetwork(network string) bool {
 	case "ip+nopriv":
 	case "ip", "ip4", "ip6":
 		switch runtime.GOOS {
+<<<<<<< HEAD   (8c9739 Merge tag 'go1.14' into HEAD)
 		case "fuchsia", "plan9":
+=======
+		case "plan9":
+>>>>>>> BRANCH (20a838 [release-branch.go1.14] go1.14)
 			return false
 		default:
 			if os.Getuid() != 0 {
@@ -48,7 +52,11 @@ func testableNetwork(network string) bool {
 		}
 	case "unix", "unixgram":
 		switch runtime.GOOS {
+<<<<<<< HEAD   (8c9739 Merge tag 'go1.14' into HEAD)
 		case "android", "fuchsia", "plan9", "windows":
+=======
+		case "android", "plan9", "windows":
+>>>>>>> BRANCH (20a838 [release-branch.go1.14] go1.14)
 			return false
 		case "aix":
 			return unixEnabledOnAIX
@@ -59,7 +67,11 @@ func testableNetwork(network string) bool {
 		}
 	case "unixpacket":
 		switch runtime.GOOS {
+<<<<<<< HEAD   (8c9739 Merge tag 'go1.14' into HEAD)
 		case "aix", "android", "darwin", "fuchsia", "plan9", "windows":
+=======
+		case "aix", "android", "darwin", "plan9", "windows":
+>>>>>>> BRANCH (20a838 [release-branch.go1.14] go1.14)
 			return false
 		case "netbsd":
 			// It passes on amd64 at least. 386 fails (Issue 22927). arm is unknown.
