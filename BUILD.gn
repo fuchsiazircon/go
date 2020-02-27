@@ -142,7 +142,7 @@ go_test("go_extended_fidl_test") {
   # ]
 }
 
-unittest_package("go_fidl_tests") {
+test_package("go_fidl_tests") {
   deps = [
     ":go_extended_fidl_test",
     ":go_fidl_test",

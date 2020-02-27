@@ -1,0 +1,10 @@
+{
+    "program": {
+        "binary": "test/go_fidl_test"
+    },
+    "sandbox": {
+        "features": [
+            "isolated-persistent-storage"
+        ]
+    }
+}
