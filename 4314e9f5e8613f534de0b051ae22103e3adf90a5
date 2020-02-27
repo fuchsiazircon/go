@@ -37,6 +37,24 @@
     },
     {
       "key": {
+        "uuid": "251a2f17_ac2e8395",
+        "filename": "src/syscall/zx/fdio/directory.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 44071
+      },
+      "writtenOn": "2020-02-27T19:18:08Z",
+      "side": 1,
+      "message": "I just want to summarize in one comment, all the usages in fuchsia.git that make this transition problematic:\n\n\n1. There exists code in fuchsia.git which type asserts things returned by fdio of FDIO interface type to the specific types of fdio.Directory or fdio.File:\n\n```\nsrc/sys/pkg/bin/amber/system_updater/processor.go\n547:    fio :\u003d syscall.FDIOForFD(int(f.Fd())).(*fdio.File)\n\nsrc/sys/pkg/bin/pkgfs/blobfs/blobfs.go\n58:     file, ok :\u003d f.(*fdio.File)\n\nsrc/sys/pkg/bin/pkgfs/pkgsvr/pkgsvr.go\n36:     fs, err :\u003d pkgfs.New(blobDir.(*fdio.Directory))\n\nsrc/sys/pkg/bin/pkgfs/pkgfs/pkgfs_test.go\n88:     pkgfs, err :\u003d New(syscall.FDIOForFD(int(blobd.Fd())).(*fdio.Directory))\n```\n\n2. There are places in fuchsia.git that directly construct fdio.Directory by starting with a channel proxy and then calling constructors:\n\n```\nsrc/sys/pkg/bin/pkgfs/ramdisk/ramdisk.go\n136:    r.dir \u003d \u0026fdio.Directory{fdio.Node{(*zxio.NodeInterface)(\u0026fidl.ChannelProxy{Channel: pxy})}}\n\nsrc/sys/pkg/bin/amber/system_updater/package.go\n26:     updateDir :\u003d \u0026fdio.Directory{fdio.Node{(*zxio.NodeInterface)(channelProxy)}}\n\nsrc/sys/pkg/bin/pkgfs/pkgfs/pkgfs_test.go\n96:     pkgfsDir \u003d \u0026fdio.Directory{fdio.Node{(*zxio.NodeInterface)(\u0026fidl.ChannelProxy{Channel: nc})}\n}\n```\n\n3. As a corollary of the above two points, there exists code which store fdio.Directory objects directly rather than via the FDIO interface (all such sites are doing so currently unnecessarily, i.e. the code can be changed such that they store just FDIO without breaking anything, but I see some scary TODO\u0027s that indicate that in the future specific properties of Directory will be needed).\n4. As identified above, the DirectoryInterface() method on fdio.Directory is currently used in fuchsia.git to call Unmount(), a method defined in fuchsia.io.DirectoryAdmin. Analogously, the FileInterface() method on fdio.File is also used in exactly one place in order to call something defined on the underlying client proxy of fuchsia.io.File.\n\nAll of these combined make the transition rather difficult, and there are many ways to make it easier, the most natural of which IMHO is for make fdio.Directory and fdio.File interfaces that represent the functionality of the client proxies of fuchsia.io.DirectoryAdmin and fuchsia.io.File instead of the concrete types that they currently are. I\u0027m not sure if this is a good solution though, thoughts?",
+      "parentUuid": "76b8b5db_a22fe54a",
+      "revId": "4314e9f5e8613f534de0b051ae22103e3adf90a5",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "61f46162_2ee83f1a",
         "filename": "src/syscall/zx/fdio/directory.go",
         "patchSetId": 9
