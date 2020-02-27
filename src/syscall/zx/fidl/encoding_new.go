@@ -460,7 +460,8 @@ func createMarshalerForField(typ reflect.Type, bounds bounds, handleRights zx.Ri
 			sliceTyp:  reflect.SliceOf(elemTyp),
 			// The fast path only supports `[]uint8`. A slice of aliased types must be handled via the slow path.
 			// We therefore prefer a monomorphic check.
-			isVectorUint8: elemTyp == reflect.TypeOf(uint8(0)),
+			isVectorUint8:       elemTyp == reflect.TypeOf(uint8(0)),
+			isVectorVectorUint8: elemTyp == reflect.TypeOf([]uint8(nil)),
 		}, nil
 	case reflect.Struct:
 		return createMarshaler(typ)
@@ -1195,9 +1196,10 @@ func (m mArray) unmarshal(ctx MarshalerContext, in *decoder, v reflect.Value) er
 
 type mVector struct {
 	Marshaler
-	maxSize       int
-	sliceTyp      reflect.Type
-	isVectorUint8 bool
+	maxSize             int
+	sliceTyp            reflect.Type
+	isVectorUint8       bool
+	isVectorVectorUint8 bool
 }
 
 func (m mVector) getMarshalSize(ctx MarshalerContext) int {
@@ -1278,6 +1280,23 @@ func (m mVector) unmarshalWithUncheckedSize(ctx MarshalerContext, in *decoder, v
 	if m.isVectorUint8 {
 		data := make([]uint8, size, size)
 		copy(data, in.buffer[in.head:])
+		v.Set(reflect.ValueOf(data))
+	} else if m.isVectorVectorUint8 {
+		data := make([][]uint8, size, size)
+		for i := 0; i < size; i++ {
+			innerVecSize, err := in.readUint(8)
+			if err != nil {
+				return err
+			}
+			innerVecPtr, err := in.readUint(8)
+			if err != nil {
+				return err
+			}
+			if presence == allocPresent { // TODO: a little more stuff
+				data[i] = make([]uint8, innerVecSize, innerVecSize)
+				copy(data[i], in.buffer[in.head:])
+			}
+		}
 		v.Set(reflect.ValueOf(data))
 	} else {
 		v.Set(reflect.MakeSlice(m.sliceTyp, size, size))
