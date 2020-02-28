@@ -176,6 +176,18 @@ func TestEcho(t *testing.T) {
 			t.Fatalf("test timed out")
 		}
 	})
+
+	t.Run("EchoHandleRights", func(t *testing.T) {
+		err := client.SendHandleWithRights(port)
+		if err != nil {
+			t.Fatal(err)
+		}
+	})
+
+	t.Run("MissingExpectedRights", func(t *testing.T) {
+		// Reduce rights to below what is required for the call.
+		// Check that channel was closed.
+	})
 }
 
 func TestUnionStructFieldFactory(t *testing.T) {
