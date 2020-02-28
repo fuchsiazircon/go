@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "13ecddc9_ceee0570",
+        "filename": "src/syscall/zx/fidl/encoding_new.go",
+        "patchSetId": 8
+      },
+      "lineNbr": 399,
+      "author": {
+        "id": 5100
+      },
+      "writtenOn": "2020-02-28T18:15:25Z",
+      "side": 1,
+      "message": "Unlike handle rights, subtypes should always be present. We should return an error here",
+      "range": {
+        "startLine": 398,
+        "startChar": 9,
+        "endLine": 399,
+        "endChar": 31
+      },
+      "revId": "43c8aec9885e1da8c6b562beb4d5abeb1f662bcf",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c3c24e2c_3609fa5d",
+        "filename": "src/syscall/zx/fidl/fidl_test/encoding_new_test.go",
+        "patchSetId": 8
+      },
+      "lineNbr": 868,
+      "author": {
+        "id": 5100
+      },
+      "writtenOn": "2020-02-28T18:15:25Z",
+      "side": 1,
+      "message": "I believe 0 is ObjectTypeNone which is special -- we should probably test with a different type. Especially because go usees zero values and defaults to 0 if a field isn\u0027t specified",
+      "range": {
+        "startLine": 868,
+        "startChar": 42,
+        "endLine": 868,
+        "endChar": 66
+      },
+      "revId": "43c8aec9885e1da8c6b562beb4d5abeb1f662bcf",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6c99e98f_b7313357",
+        "filename": "src/syscall/zx/fidl/fidl_test/encoding_new_test.go",
+        "patchSetId": 8
+      },
+      "lineNbr": 897,
+      "author": {
+        "id": 5100
+      },
+      "writtenOn": "2020-02-28T18:15:25Z",
+      "side": 1,
+      "message": "I think there should also be a test for the case where the handle subtype is wrong",
+      "range": {
+        "startLine": 897,
+        "startChar": 4,
+        "endLine": 897,
+        "endChar": 23
+      },
+      "revId": "43c8aec9885e1da8c6b562beb4d5abeb1f662bcf",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    }
+  ]
+}
