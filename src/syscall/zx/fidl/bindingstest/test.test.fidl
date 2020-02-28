@@ -217,6 +217,7 @@ protocol Test1 {
     NoResponse();
     EmptyResponse() -> ();
     -> Surprise(string foo);
+    EchoHandleRights(handle<vmo, zx.rights.TRANSFER | zx.rights.DUPLICATE | zx.rights.READ> h) -> (uint32_t rights);
 };
 
 struct TestInterface1 {
