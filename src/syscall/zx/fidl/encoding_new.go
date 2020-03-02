@@ -1618,7 +1618,7 @@ func (m mHandle) requiredRightsArePresent(actual zx.Rights) bool {
 	if m.rights == zx.RightSameRights {
 		return true
 	}
-	return (actual & m.rights) == m.rights
+	return actual.SupersetOf(m.rights)
 }
 
 func (m mHandle) filterOutUnspecifiedRights(actual zx.Rights) zx.Rights {

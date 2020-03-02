@@ -614,6 +614,17 @@ func (msg *TestUcharEnumVec) Marshaler() _bindings.Marshaler {
 	return _mTestUcharEnumVec
 }
 
+type HandleRightsTestStruct struct {
+	_ struct{}  `fidl:"s" fidl_size_v1:"16" fidl_alignment_v1:"8"`
+	H []_zx.VMO `fidl:"0,,0" fidl_offset_v1:"0" fidl_handle_subtype:"3" fidl_handle_rights:"3"`
+}
+
+var _mHandleRightsTestStruct = _bindings.CreateLazyMarshaler(HandleRightsTestStruct{})
+
+func (msg *HandleRightsTestStruct) Marshaler() _bindings.Marshaler {
+	return _mHandleRightsTestStruct
+}
+
 type test1EchoRequest struct {
 	_  struct{} `fidl:"s" fidl_size_v1:"16" fidl_alignment_v1:"8"`
 	In *string  `fidl:"0," fidl_offset_v1:"0"`
@@ -678,6 +689,50 @@ var _mtest1WithCtxSurpriseResponse = _bindings.CreateLazyMarshaler(test1WithCtxS
 
 func (msg *test1WithCtxSurpriseResponse) Marshaler() _bindings.Marshaler {
 	return _mtest1WithCtxSurpriseResponse
+}
+
+type test1EchoHandleRightsRequest struct {
+	_ struct{} `fidl:"s" fidl_size_v1:"8" fidl_alignment_v1:"8"`
+	H _zx.Port `fidl:"0,0" fidl_offset_v1:"0" fidl_handle_subtype:"6" fidl_handle_rights:"7"`
+}
+
+var _mtest1EchoHandleRightsRequest = _bindings.CreateLazyMarshaler(test1EchoHandleRightsRequest{})
+
+func (msg *test1EchoHandleRightsRequest) Marshaler() _bindings.Marshaler {
+	return _mtest1EchoHandleRightsRequest
+}
+
+type test1WithCtxEchoHandleRightsRequest struct {
+	_ struct{} `fidl:"s" fidl_size_v1:"8" fidl_alignment_v1:"8"`
+	H _zx.Port `fidl:"0,0" fidl_offset_v1:"0" fidl_handle_subtype:"6" fidl_handle_rights:"7"`
+}
+
+var _mtest1WithCtxEchoHandleRightsRequest = _bindings.CreateLazyMarshaler(test1WithCtxEchoHandleRightsRequest{})
+
+func (msg *test1WithCtxEchoHandleRightsRequest) Marshaler() _bindings.Marshaler {
+	return _mtest1WithCtxEchoHandleRightsRequest
+}
+
+type test1EchoHandleRightsResponse struct {
+	_      struct{} `fidl:"s" fidl_size_v1:"8" fidl_alignment_v1:"8"`
+	Rights uint32   `fidl:"0" fidl_offset_v1:"0"`
+}
+
+var _mtest1EchoHandleRightsResponse = _bindings.CreateLazyMarshaler(test1EchoHandleRightsResponse{})
+
+func (msg *test1EchoHandleRightsResponse) Marshaler() _bindings.Marshaler {
+	return _mtest1EchoHandleRightsResponse
+}
+
+type test1WithCtxEchoHandleRightsResponse struct {
+	_      struct{} `fidl:"s" fidl_size_v1:"8" fidl_alignment_v1:"8"`
+	Rights uint32   `fidl:"0" fidl_offset_v1:"0"`
+}
+
+var _mtest1WithCtxEchoHandleRightsResponse = _bindings.CreateLazyMarshaler(test1WithCtxEchoHandleRightsResponse{})
+
+func (msg *test1WithCtxEchoHandleRightsResponse) Marshaler() _bindings.Marshaler {
+	return _mtest1WithCtxEchoHandleRightsResponse
 }
 
 type I_union1Tag uint64
@@ -1291,14 +1346,16 @@ func (u *NewerSimpleTable) ClearZ() {
 }
 
 const (
-	Test1EchoOrdinal             uint64 = 0x4a4939ff00000000
-	Test1EchoGenOrdinal          uint64 = 0x4adc92c9e871ae62
-	Test1NoResponseOrdinal       uint64 = 0x7e0c050500000000
-	Test1NoResponseGenOrdinal    uint64 = 0x584f4d438578f337
-	Test1EmptyResponseOrdinal    uint64 = 0x648de0d00000000
-	Test1EmptyResponseGenOrdinal uint64 = 0x12ee80a1f8a85427
-	Test1SurpriseOrdinal         uint64 = 0x4bd66e7200000000
-	Test1SurpriseGenOrdinal      uint64 = 0xf93fd4731796fd9
+	Test1EchoOrdinal                uint64 = 0x4a4939ff00000000
+	Test1EchoGenOrdinal             uint64 = 0x4adc92c9e871ae62
+	Test1NoResponseOrdinal          uint64 = 0x7e0c050500000000
+	Test1NoResponseGenOrdinal       uint64 = 0x584f4d438578f337
+	Test1EmptyResponseOrdinal       uint64 = 0x648de0d00000000
+	Test1EmptyResponseGenOrdinal    uint64 = 0x12ee80a1f8a85427
+	Test1SurpriseOrdinal            uint64 = 0x4bd66e7200000000
+	Test1SurpriseGenOrdinal         uint64 = 0xf93fd4731796fd9
+	Test1EchoHandleRightsOrdinal    uint64 = 0x72e9e00000000
+	Test1EchoHandleRightsGenOrdinal uint64 = 0x53b1df24e93e434e
 )
 
 type Test1WithCtxInterface _bindings.ChannelProxy
@@ -1331,6 +1388,15 @@ func (p *Test1WithCtxInterface) ExpectSurprise(ctx_ _bindings.Context) (string, 
 	return resp_.Foo, err_
 }
 
+func (p *Test1WithCtxInterface) EchoHandleRights(ctx_ _bindings.Context, h _zx.Port) (uint32, error) {
+	req_ := &test1WithCtxEchoHandleRightsRequest{
+		H: h,
+	}
+	resp_ := &test1WithCtxEchoHandleRightsResponse{}
+	err_ := ((*_bindings.ChannelProxy)(p)).Call(Test1EchoHandleRightsGenOrdinal, req_, resp_, Test1EchoHandleRightsOrdinal, Test1EchoHandleRightsGenOrdinal)
+	return resp_.Rights, err_
+}
+
 type Test1Interface _bindings.ChannelProxy
 
 func (p *Test1Interface) Echo(in *string) (*string, error) {
@@ -1361,10 +1427,20 @@ func (p *Test1Interface) ExpectSurprise() (string, error) {
 	return resp_.Foo, err_
 }
 
+func (p *Test1Interface) EchoHandleRights(h _zx.Port) (uint32, error) {
+	req_ := &test1EchoHandleRightsRequest{
+		H: h,
+	}
+	resp_ := &test1EchoHandleRightsResponse{}
+	err_ := ((*_bindings.ChannelProxy)(p)).Call(Test1EchoHandleRightsGenOrdinal, req_, resp_, Test1EchoHandleRightsOrdinal, Test1EchoHandleRightsGenOrdinal)
+	return resp_.Rights, err_
+}
+
 type Test1WithCtx interface {
 	Echo(ctx_ _bindings.Context, in *string) (*string, error)
 	NoResponse(ctx_ _bindings.Context) error
 	EmptyResponse(ctx_ _bindings.Context) error
+	EchoHandleRights(ctx_ _bindings.Context, h _zx.Port) (uint32, error)
 }
 
 type Test1WithCtxTransitionalBase struct{}
@@ -1373,6 +1449,7 @@ type Test1 interface {
 	Echo(in *string) (*string, error)
 	NoResponse() error
 	EmptyResponse() error
+	EchoHandleRights(h _zx.Port) (uint32, error)
 }
 
 type Test1TransitionalBase struct{}
@@ -1426,6 +1503,17 @@ func (s_ *Test1Stub) DispatchImplWithCtx2(ordinal_ uint64, ctx_ _bindings.Marsha
 	case Test1EmptyResponseGenOrdinal:
 		err_ := s_.Impl.EmptyResponse()
 		return nil, true, err_
+	case Test1EchoHandleRightsOrdinal:
+		fallthrough
+	case Test1EchoHandleRightsGenOrdinal:
+		in_ := test1EchoHandleRightsRequest{}
+		if _, _, err_ := _bindings.UnmarshalWithContext2(ctx_, data_, handleInfos_, &in_); err_ != nil {
+			return nil, false, err_
+		}
+		rights, err_ := s_.Impl.EchoHandleRights(in_.H)
+		out_ := test1EchoHandleRightsResponse{}
+		out_.Rights = rights
+		return &out_, true, err_
 	}
 	return nil, false, _bindings.ErrUnknownOrdinal
 }
@@ -1461,6 +1549,21 @@ func (s_ *Test1WithCtxStub) Dispatch(args_ _bindings.DispatchArgs) (_bindings.Me
 	case Test1EmptyResponseGenOrdinal:
 		err_ := s_.Impl.EmptyResponse(args_.Ctx)
 		return nil, true, err_
+	case Test1EchoHandleRightsOrdinal:
+		fallthrough
+	case Test1EchoHandleRightsGenOrdinal:
+		in_ := test1WithCtxEchoHandleRightsRequest{}
+		marshalerCtx, ok := _bindings.GetMarshalerContext(args_.Ctx)
+		if !ok {
+			return nil, false, _bindings.ErrMissingMarshalerContext
+		}
+		if _, _, err_ := _bindings.UnmarshalWithContext2(marshalerCtx, args_.Bytes, args_.HandleInfos, &in_); err_ != nil {
+			return nil, false, err_
+		}
+		rights, err_ := s_.Impl.EchoHandleRights(args_.Ctx, in_.H)
+		out_ := test1WithCtxEchoHandleRightsResponse{}
+		out_.Rights = rights
+		return &out_, true, err_
 	}
 	return nil, false, _bindings.ErrUnknownOrdinal
 }

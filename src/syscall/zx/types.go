@@ -20,6 +20,29 @@ type Vaddr uintptr     // zx_vaddr_t
 type ObjectType uint32 // zx_obj_type_t
 type HandleOp uint32   // zx_handle_op_t;
 
+func (r Rights) Subtract(targetRights Rights) Rights {
+	if r == RightSameRights || targetRights == RightSameRights {
+		panic("subtraction doesn't make sense for zx.RightSameRights")
+	}
+	return r &^ targetRights
+}
+
+func (r Rights) SupersetOf(targetRights Rights) bool {
+	return r.Subtract(targetRights) != 0
+}
+
+func (r Rights) ProperSupersetOf(targetRights Rights) bool {
+	return r.SupersetOf(targetRights) && r != targetRights
+}
+
+func (r Rights) SubsetOf(targetRights Rights) bool {
+	return targetRights.SupersetOf(r)
+}
+
+func (r Rights) ProperSubsetOf(targetRights Rights) bool {
+	return r.SubsetOf(targetRights) && r != targetRights
+}
+
 type WaitItem struct {
 	Handle  Handle
 	WaitFor Signals
