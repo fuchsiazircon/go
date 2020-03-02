@@ -217,7 +217,9 @@ protocol Test1 {
     NoResponse();
     EmptyResponse() -> ();
     -> Surprise(string foo);
-    EchoHandleRights(handle<vmo, zx.rights.TRANSFER | zx.rights.DUPLICATE | zx.rights.READ> h) -> (uint32_t rights);
+    // 7 is READ | TRANSFER | DUPLICATE
+    // TODO(fxb/41920) Replace with zx.rights.READ | ... once fxr/343788 relands
+    EchoHandleRights(handle<port, 7> h) -> (uint32 rights);
 };
 
 struct TestInterface1 {
