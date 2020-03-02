@@ -9,6 +9,7 @@ package fidl_test
 import (
 	"flag"
 	"fmt"
+	"strings"
 	"syscall/zx"
 	"testing"
 	"time"
@@ -31,6 +32,12 @@ func (t *Test1Impl) NoResponse() error {
 
 func (t *Test1Impl) EmptyResponse() error {
 	return nil
+}
+
+func (t *Test1Impl) EchoHandleRights(h zx.Port) (uint32, error) {
+	handle := zx.Handle(h)
+	infoHandleBasic, err := handle.GetInfoHandleBasic()
+	return uint32(infoHandleBasic.Rights), err
 }
 
 func TestBindingSize(t *testing.T) {
@@ -176,6 +183,58 @@ func TestEcho(t *testing.T) {
 			t.Fatalf("test timed out")
 		}
 	})
+<<<<<<< HEAD
+=======
+
+	t.Run("ReducingHandleRights", func(t *testing.T) {
+		expectedRights := zx.RightTransfer | zx.RightDuplicate | zx.RightRead
+		port, err := zx.NewPort(0)
+		if err != nil {
+			t.Fatal(err)
+		}
+		handleInfo, err := port.Handle().GetInfoHandleBasic()
+		if err != nil {
+			t.Fatal(err)
+		}
+		if handleInfo.Rights&^expectedRights == 0 {
+			t.Fatalf("expected to initially have strictly more rights than the reduced right set")
+		}
+		rights, err := client.EchoHandleRights(port)
+		if err != nil {
+			t.Fatal(err)
+		}
+		if rights != uint32(expectedRights) {
+			t.Fatalf("unexpected rights: got %v, want %v", rights, expectedRights)
+		}
+	})
+
+	t.Run("MissingExpectedRightsSendingSide", func(t *testing.T) {
+		// This test tests the sending side when there are missing expected rights.
+		// The receiving side is harder to test because there needs to be a mismatch
+		// of rights on the sending and receiving side.
+		port, err := zx.NewPort(0)
+		if err != nil {
+			t.Fatal(err)
+		}
+		reducedRights := zx.RightTransfer | zx.RightDuplicate
+		handle, err := port.Handle().Replace(reducedRights)
+		if err != nil {
+			t.Fatal(err)
+		}
+		port = zx.Port(handle)
+		handleInfo, err := port.Handle().GetInfoHandleBasic()
+		if err != nil {
+			t.Fatal(err)
+		}
+		if handleInfo.Rights != reducedRights {
+			t.Fatalf("expected reduced rights. got %v, want %v", handleInfo.Rights, reducedRights)
+		}
+		_, err = client.EchoHandleRights(port)
+		if err == nil || !strings.Contains(err.Error(), "ErrInvalidArgs: zx.Channel.WriteEtc") {
+			t.Fatalf("expected InvalidArgs error when calling WriteEtc with too few rights")
+		}
+	})
+>>>>>>> df7321b71e... [go][fidl] Handle rights integration test
 }
 
 func TestUnionStructFieldFactory(t *testing.T) {
