@@ -779,23 +779,10 @@ func TestAllManualSuccessCases(t *testing.T) {
 	}.check(t)
 }
 
-type HandleRightsTestStruct struct {
-	_ struct{}  `fidl:"s" fidl_size_v1:"4" fidl_alignment_v1:"4"`
-	H zx.Handle `fidl:"0" fidl_offset_v1:"0" fidl_handle_rights:"3"`
-}
-
-func (s *HandleRightsTestStruct) Marshaler() Marshaler {
-	m, err := CreateMarshaler(HandleRightsTestStruct{})
-	if err != nil {
-		panic(err)
-	}
-	return m
-}
-
 func TestHandleRightsMarshalUnmarshal(t *testing.T) {
 	data := make([]byte, 1024)
 	handleDispositions := make([]zx.HandleDisposition, 1)
-	input := &HandleRightsTestStruct{H: zx.Handle(5)}
+	input := &HandleRightsTestStruct{H: []zx.VMO{5}}
 	_, nh, err := Marshal(input, data, handleDispositions)
 	if err != nil {
 		t.Fatal(err)
@@ -803,7 +790,7 @@ func TestHandleRightsMarshalUnmarshal(t *testing.T) {
 	if nh != 1 {
 		t.Fatalf("unexpected number of handles: want %d, got %d", 1, nh)
 	}
-	if handleDispositions[0].Handle != input.H {
+	if handleDispositions[0].Handle != *input.H[0].Handle() {
 		t.Fatalf("expected handle to match: want %v, got %v", input.H, handleDispositions[0].Handle)
 	}
 	if handleDispositions[0].Rights != 3 {
@@ -821,7 +808,7 @@ func TestHandleRightsMarshalUnmarshal(t *testing.T) {
 	if _, _, err = Unmarshal(data, handleInfos, output); err != nil {
 		t.Fatal(err)
 	}
-	if output.H != input.H {
+	if output.H[0] != input.H[0] {
 		t.Fatalf("incorrect handle: want %v, got %v", input.H, output.H)
 	}
 
