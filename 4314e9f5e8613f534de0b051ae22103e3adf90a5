@@ -55,6 +55,24 @@
     },
     {
       "key": {
+        "uuid": "abf8bde0_43a10cee",
+        "filename": "src/syscall/zx/fdio/directory.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 44071
+      },
+      "writtenOn": "2020-03-03T18:52:53Z",
+      "side": 1,
+      "message": "I\u0027ve addressed this comment by adding constructors and methods for Unmount() and GetBuffer() in this CL.",
+      "parentUuid": "251a2f17_ac2e8395",
+      "revId": "4314e9f5e8613f534de0b051ae22103e3adf90a5",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "61f46162_2ee83f1a",
         "filename": "src/syscall/zx/fdio/directory.go",
         "patchSetId": 9
@@ -69,6 +87,24 @@
       "revId": "4314e9f5e8613f534de0b051ae22103e3adf90a5",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c28920fa_b240c97c",
+        "filename": "src/syscall/zx/fdio/directory.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 80,
+      "author": {
+        "id": 44071
+      },
+      "writtenOn": "2020-03-03T18:52:53Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "61f46162_2ee83f1a",
+      "revId": "4314e9f5e8613f534de0b051ae22103e3adf90a5",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
     },
     {
       "key": {
@@ -107,6 +143,24 @@
     },
     {
       "key": {
+        "uuid": "6dc9adc3_bdf9a2da",
+        "filename": "src/syscall/zx/fdio/directory.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 195,
+      "author": {
+        "id": 44071
+      },
+      "writtenOn": "2020-03-03T18:52:53Z",
+      "side": 1,
+      "message": "Resolving this because these methods are made private in the next CL in the chain.",
+      "parentUuid": "3420235f_0bf8c4f0",
+      "revId": "4314e9f5e8613f534de0b051ae22103e3adf90a5",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "ec478723_7d2b06cb",
         "filename": "src/syscall/zx/fdio/directory.go",
         "patchSetId": 9
@@ -121,6 +175,24 @@
       "revId": "4314e9f5e8613f534de0b051ae22103e3adf90a5",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a672855e_3d110db4",
+        "filename": "src/syscall/zx/fdio/directory.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 246,
+      "author": {
+        "id": 44071
+      },
+      "writtenOn": "2020-03-03T18:52:53Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ec478723_7d2b06cb",
+      "revId": "4314e9f5e8613f534de0b051ae22103e3adf90a5",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
     }
   ]
 }
