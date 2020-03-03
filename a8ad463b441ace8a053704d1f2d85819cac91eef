@@ -22,6 +22,30 @@
       "revId": "a8ad463b441ace8a053704d1f2d85819cac91eef",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "63ca0b5d_3a9ab21c",
+        "filename": "src/runtime/mem_fuchsia.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 36079
+      },
+      "writtenOn": "2020-03-03T07:41:03Z",
+      "side": 1,
+      "message": "They have the same integer value, but the represent different things. One is a permission bit flag, and the other is an op code.",
+      "parentUuid": "6a64f7f3_489d6915",
+      "range": {
+        "startLine": 17,
+        "startChar": 0,
+        "endLine": 17,
+        "endChar": 18
+      },
+      "revId": "a8ad463b441ace8a053704d1f2d85819cac91eef",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
     }
   ]
 }
