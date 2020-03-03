@@ -11,6 +11,7 @@ import (
 	"math/rand"
 	"sync"
 	"syscall/zx"
+	"syscall/zx/dispatch"
 	"syscall/zx/fidl"
 	"syscall/zx/fidl/bindingstest"
 	"testing"
@@ -358,4 +359,69 @@ func TestConcurrentUseOfChannelProxy(t *testing.T) {
 	}
 
 	wg.Wait()
+}
+
+var _ bindingstest.Test1WithCtx = (*test1ServiceImpl)(nil)
+
+type test1ServiceImpl struct {
+	echoStub func(fidl.Context, *string) (*string, error)
+}
+
+func (impl *test1ServiceImpl) Echo(ctx fidl.Context, in *string) (*string, error) {
+	return impl.echoStub(ctx, in)
+}
+
+func (impl *test1ServiceImpl) NoResponse(ctx fidl.Context) error {
+	panic("not implemented")
+}
+
+func (impl *test1ServiceImpl) EmptyResponse(ctx fidl.Context) error {
+	panic("not implemented")
+}
+
+func (impl *test1ServiceImpl) EchoHandleRights(ctx fidl.Context, h zx.Port) (uint32, error) {
+	panic("not implemented")
+}
+
+func TestConcurrentDispatch(t *testing.T) {
+	d1, ti1 := newEchoImpl(t, func(ctx fidl.Context, s *string) (*string, error) {
+		return s, nil
+	})
+	d2, ti2 := newEchoImpl(t, func(ctx fidl.Context, s *string) (*string, error) {
+		return ti1.Echo(nil, s)
+	})
+	ds := []*dispatch.Dispatcher{d1, d2}
+	for _, d := range ds {
+		go d.Serve()
+		defer d.Close()
+	}
+
+	const want := "hello"
+	got, err := ti2.Echo(nil, &want)
+	if err != nil {
+		t.Fatal(err)
+	}
+	if *got != want {
+		t.Fatalf("got = %s, want = %s", *got, want)
+	}
+}
+
+func newEchoImpl(t *testing.T, echoStub func(ctx fidl.Context, s *string) (*string, error)) (*dispatch.Dispatcher, *bindingstest.Test1WithCtxInterface) {
+	t.Helper()
+	d, err := dispatch.NewDispatcher()
+	if err != nil {
+		t.Fatal(err)
+	}
+	var service bindingstest.Test1Service
+	req, ti, err := bindingstest.NewTest1WithCtxInterfaceRequest()
+	if err != nil {
+		t.Fatal(err)
+	}
+	stub := &bindingstest.Test1WithCtxStub{Impl: &test1ServiceImpl{
+		echoStub: echoStub,
+	}}
+	service.AddToDispatcher(stub, req.Channel, d, func(err error) {
+		t.Fatal(err)
+	})
+	return d, ti
 }
