@@ -380,13 +380,7 @@ func init() {
 			}
 			switch info.Type {
 			case zx.ObjectTypeChannel:
-				return &fdio.File{
-					Node: fdio.Node{
-						NodeInterface: &fidlIo.NodeInterface{
-							Channel: zx.Channel(zx.StdioHandles[i]),
-						},
-					},
-				}, nil
+				return fdio.NewFile(&fidlIo.FileInterface{Channel: zx.Channel(zx.StdioHandles[i])}, 0), nil
 			case zx.ObjectTypeSocket:
 				return fdio.NewPipe(zx.Socket(zx.StdioHandles[i])), nil
 			case zx.ObjectTypeLog:
