@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "a82861d2_e6c0d25a",
+        "filename": "src/syscall/zx/fdio/directory.go",
+        "patchSetId": 10
+      },
+      "lineNbr": 34,
+      "author": {
+        "id": 30935
+      },
+      "writtenOn": "2020-03-03T18:57:28Z",
+      "side": 1,
+      "message": "looks like this is to be removed after https://fuchsia-review.googlesource.com/c/fuchsia/+/369281? mention that this is transitional with a normal TODO rather than this XXX",
+      "range": {
+        "startLine": 34,
+        "startChar": 3,
+        "endLine": 34,
+        "endChar": 6
+      },
+      "revId": "2bde316885e5cffa4211a0c90e77d588bdd3f651",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5435b205_3c952501",
+        "filename": "src/syscall/zx/fdio/file.go",
+        "patchSetId": 10
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 30935
+      },
+      "writtenOn": "2020-03-03T18:57:28Z",
+      "side": 1,
+      "message": "looks like this is to be removed after https://fuchsia-review.googlesource.com/c/fuchsia/+/369281? mention that this is transitional with a normal TODO rather than this XXX",
+      "range": {
+        "startLine": 27,
+        "startChar": 3,
+        "endLine": 27,
+        "endChar": 6
+      },
+      "revId": "2bde316885e5cffa4211a0c90e77d588bdd3f651",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    }
+  ]
+}
