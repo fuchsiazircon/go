@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "6a64f7f3_489d6915",
+        "filename": "src/runtime/mem_fuchsia.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 43888
+      },
+      "writtenOn": "2020-03-03T07:34:52Z",
+      "side": 1,
+      "message": "vmoOpDecommit has same value as permWrite, is that intended ?",
+      "range": {
+        "startLine": 17,
+        "startChar": 0,
+        "endLine": 17,
+        "endChar": 18
+      },
+      "revId": "a8ad463b441ace8a053704d1f2d85819cac91eef",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    }
+  ]
+}
