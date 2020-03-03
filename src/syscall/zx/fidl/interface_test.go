@@ -11,9 +11,11 @@ import (
 	"math/rand"
 	"sync"
 	"syscall/zx"
+	"syscall/zx/dispatch"
 	"syscall/zx/fidl"
 	"syscall/zx/fidl/bindingstest"
 	"testing"
+	"time"
 )
 
 var _ fidl.Message = (*message)(nil)
@@ -358,4 +360,102 @@ func TestConcurrentUseOfChannelProxy(t *testing.T) {
 	}
 
 	wg.Wait()
+}
+
+var _ bindingstest.Test1WithCtx = (*test1ServiceImpl)(nil)
+
+type test1ServiceImpl struct {
+	echoStub func(fidl.Context, *string) (*string, error)
+}
+
+func (impl *test1ServiceImpl) Echo(ctx fidl.Context, in *string) (*string, error) {
+	return impl.echoStub(ctx, in)
+}
+
+func (impl *test1ServiceImpl) NoResponse(ctx fidl.Context) error {
+	panic("not implemented")
+}
+
+func (impl *test1ServiceImpl) EmptyResponse(ctx fidl.Context) error {
+	panic("not implemented")
+}
+
+func (impl *test1ServiceImpl) EchoHandleRights(ctx fidl.Context, h zx.Port) (uint32, error) {
+	panic("not implemented")
+}
+
+func TestConcurrentDispatch(t *testing.T) {
+	var mu sync.Mutex
+	d1, ti1 := newEchoImpl(t, func(ctx fidl.Context, s *string) (*string, error) {
+		mu.Lock()
+		defer mu.Unlock()
+		return s, nil
+	})
+	d2, ti2 := newEchoImpl(t, func(ctx fidl.Context, s *string) (*string, error) {
+		return s, nil
+	})
+	ds := []*dispatch.Dispatcher{d1, d2}
+	var wg sync.WaitGroup
+	for _, d := range ds {
+		d := d
+		go func() {
+			wg.Add(1)
+			defer wg.Done()
+			d.Serve()
+		}()
+		defer d.Close()
+	}
+
+	want := "hello"
+
+	results := make(chan string)
+	mu.Lock()
+	go func() {
+		// This will block until mu is unlocked above.
+		got, err := ti1.Echo(nil, &want)
+		if err != nil {
+			t.Fatalf("failed to call ti1.Echo: %s", err)
+		}
+		results <- *got
+	}()
+	// While mu is locked, observe that ti2.Echo returns.
+	got, err := ti2.Echo(nil, &want)
+	if err != nil {
+		t.Fatal(err)
+	}
+	if *got != want {
+		t.Fatalf("got = %s, want = %s", *got, want)
+	}
+	mu.Unlock()
+
+	// Observe that ti1.Echo returns.
+	select {
+	case got := <-results:
+		if got != want {
+			t.Fatalf("got = %s, want = %s", got, want)
+		}
+	case <-time.After(time.Second):
+		t.Fatal("timed out waiting for ti1.Echo")
+	}
+	wg.Wait()
+}
+
+func newEchoImpl(t *testing.T, echoStub func(ctx fidl.Context, s *string) (*string, error)) (*dispatch.Dispatcher, *bindingstest.Test1WithCtxInterface) {
+	t.Helper()
+	d, err := dispatch.NewDispatcher()
+	if err != nil {
+		t.Fatal(err)
+	}
+	var service bindingstest.Test1Service
+	req, ti, err := bindingstest.NewTest1WithCtxInterfaceRequest()
+	if err != nil {
+		t.Fatal(err)
+	}
+	stub := &bindingstest.Test1WithCtxStub{Impl: &test1ServiceImpl{
+		echoStub: echoStub,
+	}}
+	service.AddToDispatcher(stub, req.Channel, d, func(err error) {
+		t.Fatal(err)
+	})
+	return d, ti
 }
