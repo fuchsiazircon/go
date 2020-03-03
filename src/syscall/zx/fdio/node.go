@@ -58,7 +58,7 @@ func (err *multiError) Error() string {
 	return errStr
 }
 
-func nodeFromInfo(info *io.NodeInfo, node *io.NodeInterface) (result FDIO, err error) {
+func nodeFromInfo(info *io.NodeInfo, node *io.NodeWithCtxInterface) (result FDIO, err error) {
 	if info == nil {
 		if err = ((*fidl.ChannelProxy)(node)).Channel.Close(); err != nil {
 			return nil, err
@@ -68,14 +68,14 @@ func nodeFromInfo(info *io.NodeInfo, node *io.NodeInterface) (result FDIO, err e
 	switch info.Which() {
 	case io.NodeInfoService:
 		// TODO(mknyszek): Figure out the correct type to return here.
-		result = &Node{NodeInterface: node}
+		result = &Node{NodeWithCtxInterface: node}
 	case io.NodeInfoFile:
-		result = NewFile((*io.FileInterface)(node), info.File.Event)
+		result = NewFileWithCtx((*io.FileWithCtxInterface)(node), info.File.Event)
 	case io.NodeInfoDevice:
 		// TODO(35068): Figure out the correct representation of info.Device.Event.
-		result = NewFile((*io.FileInterface)(node), zx.Event(info.Device.Event))
+		result = NewFileWithCtx((*io.FileWithCtxInterface)(node), zx.Event(info.Device.Event))
 	case io.NodeInfoDirectory:
-		result = NewDirectory((*io.DirectoryAdminInterface)(node))
+		result = NewDirectoryWithCtx((*io.DirectoryAdminWithCtxInterface)(node))
 	case io.NodeInfoPipe:
 		if err = ((*fidl.ChannelProxy)(node)).Channel.Close(); err != nil {
 			return nil, err
@@ -100,39 +100,39 @@ func nodeFromInfo(info *io.NodeInfo, node *io.NodeInterface) (result FDIO, err e
 
 var _ FDIO = (*Node)(nil)
 
-// Node is a wrapper around an NodeInterface which implements FDIO.
+// Node is a wrapper around an NodeWithCtxInterface which implements FDIO.
 type Node struct {
-	*io.NodeInterface
+	*io.NodeWithCtxInterface
 }
 
 // IsValid returns true if the Node is valid.
 func (n *Node) IsValid() bool {
-	if n.NodeInterface == nil {
+	if n.NodeWithCtxInterface == nil {
 		return false
 	}
-	return ((*fidl.ChannelProxy)(n.NodeInterface)).IsValid()
+	return ((*fidl.ChannelProxy)(n.NodeWithCtxInterface)).IsValid()
 }
 
 // Handles returns a slice of untyped zx handles containing the underlying
 // channel of the Node.
 func (n *Node) Handles() []zx.Handle {
 	return []zx.Handle{
-		zx.Handle(((*fidl.ChannelProxy)(n.NodeInterface)).Channel),
+		zx.Handle(((*fidl.ChannelProxy)(n.NodeWithCtxInterface)).Channel),
 	}
 }
 
 // Clone makes a clone of the node.
 func (n *Node) Clone() (FDIO, error) {
-	req, newNode, err := io.NewNodeInterfaceRequest()
+	req, newNode, err := io.NewNodeWithCtxInterfaceRequest()
 	if err != nil {
 		return nil, err
 	}
 	cloneFlag := io.CloneFlagSameRights | io.OpenFlagDescribe
 	fdio, err := func() (FDIO, error) {
-		if err := n.NodeInterface.Clone(cloneFlag, req); err != nil {
+		if err := n.NodeWithCtxInterface.Clone(fidl.Background(), cloneFlag, req); err != nil {
 			return nil, err
 		}
-		status, info, err := newNode.ExpectOnOpen()
+		status, info, err := newNode.ExpectOnOpen(fidl.Background())
 		if err := zxStatusToError(status, err, "io.node.Clone"); err != nil {
 			return nil, err
 		}
@@ -146,20 +146,20 @@ func (n *Node) Clone() (FDIO, error) {
 
 // Close closes the node.
 func (n *Node) Close() error {
-	status, err := n.NodeInterface.Close()
-	channelErr := ((*fidl.ChannelProxy)(n.NodeInterface)).Close()
+	status, err := n.NodeWithCtxInterface.Close(fidl.Background())
+	channelErr := ((*fidl.ChannelProxy)(n.NodeWithCtxInterface)).Close()
 	return newMultiError(zxStatusToError(status, err, "io.node.Close"), "fidlErr", channelErr, "channelErr")
 }
 
 // Sync performs a sync operation on a Node.
 func (n *Node) Sync() error {
-	status, err := n.NodeInterface.Sync()
+	status, err := n.NodeWithCtxInterface.Sync(fidl.Background())
 	return zxStatusToError(status, err, "io.node.Sync")
 }
 
 // GetAttr returns the attributes for the Node.
 func (n *Node) GetAttr() (io.NodeAttributes, error) {
-	status, attrs, err := n.NodeInterface.GetAttr()
+	status, attrs, err := n.NodeWithCtxInterface.GetAttr(fidl.Background())
 	if err := zxStatusToError(status, err, "io.node.GetAttr"); err != nil {
 		return io.NodeAttributes{}, err
 	}
@@ -168,7 +168,7 @@ func (n *Node) GetAttr() (io.NodeAttributes, error) {
 
 // SetAttr sets the attributes for Node as defined by flags.
 func (n *Node) SetAttr(flags uint32, attr io.NodeAttributes) error {
-	status, err := n.NodeInterface.SetAttr(flags, attr)
+	status, err := n.NodeWithCtxInterface.SetAttr(fidl.Background(), flags, attr)
 	return zxStatusToError(status, err, "io.node.SetAttr")
 }
 
