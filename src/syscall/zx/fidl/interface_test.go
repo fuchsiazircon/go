@@ -11,6 +11,7 @@ import (
 	"math/rand"
 	"sync"
 	"syscall/zx"
+	"syscall/zx/dispatch"
 	"syscall/zx/fidl"
 	"syscall/zx/fidl/bindingstest"
 	"testing"
@@ -358,4 +359,67 @@ func TestConcurrentUseOfChannelProxy(t *testing.T) {
 	}
 
 	wg.Wait()
+}
+
+var _ bindingstest.Test1WithCtx = (*test1ServiceImpl)(nil)
+
+type test1ServiceImpl struct {
+	echoStub func(*string) (*string, error)
+}
+
+func (impl *test1ServiceImpl) Echo(in *string) (*string, error) {
+	return impl.echoStub(in)
+}
+
+func (impl *test1ServiceImpl) NoResponse() error {
+	panic("not implemented")
+}
+
+func (impl *test1ServiceImpl) EmptyResponse() error {
+	panic("not implemented")
+}
+
+func (impl *test1ServiceImpl) EchoHandleRights(h zx.Port) (uint32, error) {
+	panic("not implemented")
+}
+
+func TestSeparateDispatchers(t *testing.T) {
+	newEchoImpl := func(echoStub func(s *string) (*string, error)) (*dispatch.Dispatcher, *bindingstest.Test1Interface) {
+		d, err := dispatch.NewDispatcher()
+		if err != nil {
+			t.Fatal(err)
+		}
+		var service bindingstest.Test1Service
+		req, ti, err := bindingstest.NewTest1InterfaceRequest()
+		if err != nil {
+			t.Fatal(err)
+		}
+		stub := &bindingstest.Test1Stub{Impl: &test1ServiceImpl{
+			echoStub: echoStub,
+		}}
+		service.AddToDispatcher(stub, req.Channel, d, func(err error) {
+			t.Fatal(err)
+		})
+		return d, ti
+	}
+
+	d1, ti1 := newEchoImpl(func(s *string) (*string, error) {
+		return s, nil
+	})
+	d2, ti2 := newEchoImpl(func(s *string) (*string, error) {
+		// Call the first echoImpl's echo from the second.
+		// This would deadlock if they shared a dispatcher.
+		return ti1.Echo(nil, s)
+	})
+	go d1.Serve()
+	go d2.Serve()
+
+	want := "hello"
+	got, err := ti2.Echo(&want)
+	if err != nil {
+		t.Fatal(err)
+	}
+	if *got != want {
+		t.Fatalf("got = %s, want = %s", *got, want)
+	}
 }
