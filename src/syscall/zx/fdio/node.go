@@ -12,6 +12,52 @@ import (
 	"syscall/zx/io"
 )
 
+func zxStatusToError(status int32, err error, text string) error {
+	if err != nil {
+		return err
+	}
+	if zx.Status(status) != zx.ErrOk {
+		return &zx.Error{Status: zx.Status(status), Text: text}
+	}
+	return nil
+}
+
+type multiError struct {
+	err1    error
+	err2    error
+	string1 string
+	string2 string
+}
+
+func newMultiError(err1 error, string1 string, err2 error, string2 string) error {
+	if err1 == nil && err2 == nil {
+		return nil
+	}
+	if err1 != nil && err2 == nil {
+		return err1
+	}
+	if err1 == nil && err2 != nil {
+		return err2
+	}
+	return &multiError{
+		err1:    err1,
+		err2:    err2,
+		string1: string1,
+		string2: string2,
+	}
+}
+
+func (err *multiError) Error() string {
+	var errStr string
+	if e := err.err1; e != nil {
+		errStr += err.string1 + "=" + e.Error()
+	}
+	if e := err.err2; e != nil {
+		errStr += err.string2 + "=" + e.Error()
+	}
+	return errStr
+}
+
 func nodeFromInfo(info *io.NodeInfo, node *io.NodeInterface) (result FDIO, err error) {
 	if info == nil {
 		if err = ((*fidl.ChannelProxy)(node)).Channel.Close(); err != nil {
@@ -24,18 +70,12 @@ func nodeFromInfo(info *io.NodeInfo, node *io.NodeInterface) (result FDIO, err e
 		// TODO(mknyszek): Figure out the correct type to return here.
 		result = &Node{NodeInterface: node}
 	case io.NodeInfoFile:
-		result = &File{
-			Node:  Node{NodeInterface: node},
-			Event: info.File.Event,
-		}
+		result = NewFile((*io.FileInterface)(node), info.File.Event)
 	case io.NodeInfoDevice:
 		// TODO(35068): Figure out the correct representation of info.Device.Event.
-		result = &File{
-			Node:  Node{NodeInterface: node},
-			Event: zx.Event(info.Device.Event),
-		}
+		result = NewFile((*io.FileInterface)(node), zx.Event(info.Device.Event))
 	case io.NodeInfoDirectory:
-		result = &Directory{Node: Node{NodeInterface: node}}
+		result = NewDirectory((*io.DirectoryAdminInterface)(node))
 	case io.NodeInfoPipe:
 		if err = ((*fidl.ChannelProxy)(node)).Channel.Close(); err != nil {
 			return nil, err
@@ -57,6 +97,8 @@ func nodeFromInfo(info *io.NodeInfo, node *io.NodeInterface) (result FDIO, err e
 	}
 	return result, nil
 }
+
+var _ FDIO = (*Node)(nil)
 
 // Node is a wrapper around an NodeInterface which implements FDIO.
 type Node struct {
@@ -86,61 +128,48 @@ func (n *Node) Clone() (FDIO, error) {
 		return nil, err
 	}
 	cloneFlag := io.CloneFlagSameRights | io.OpenFlagDescribe
-	if err := n.NodeInterface.Clone(cloneFlag, req); err != nil {
-		((*fidl.ChannelProxy)(newNode)).Close()
-		return nil, err
-	}
-	status, info, err := newNode.ExpectOnOpen()
+	fdio, err := func() (FDIO, error) {
+		if err := n.NodeInterface.Clone(cloneFlag, req); err != nil {
+			return nil, err
+		}
+		status, info, err := newNode.ExpectOnOpen()
+		if err := zxStatusToError(status, err, "io.node.Clone"); err != nil {
+			return nil, err
+		}
+		return nodeFromInfo(info, newNode)
+	}()
 	if err != nil {
-		((*fidl.ChannelProxy)(newNode)).Close()
-		return nil, err
-	} else if zx.Status(status) != zx.ErrOk {
-		((*fidl.ChannelProxy)(newNode)).Close()
-		return nil, &zx.Error{Status: zx.Status(status), Text: "io.node"}
+		return nil, newMultiError(((*fidl.ChannelProxy)(newNode)).Close(), "closeErr", err, "innerErr")
 	}
-	return nodeFromInfo(info, newNode)
+	return fdio, nil
 }
 
 // Close closes the node.
 func (n *Node) Close() error {
-	defer ((*fidl.ChannelProxy)(n.NodeInterface)).Close()
-	if status, err := n.NodeInterface.Close(); err != nil {
-		return err
-	} else if zx.Status(status) != zx.ErrOk {
-		return &zx.Error{Status: zx.Status(status), Text: "io.node"}
-	}
-	return nil
+	status, err := n.NodeInterface.Close()
+	channelErr := ((*fidl.ChannelProxy)(n.NodeInterface)).Close()
+	return newMultiError(zxStatusToError(status, err, "io.node.Close"), "fidlErr", channelErr, "channelErr")
 }
 
 // Sync performs a sync operation on a Node.
 func (n *Node) Sync() error {
-	if status, err := n.NodeInterface.Sync(); err != nil {
-		return err
-	} else if zx.Status(status) != zx.ErrOk {
-		return &zx.Error{Status: zx.Status(status), Text: "io.node"}
-	}
-	return nil
+	status, err := n.NodeInterface.Sync()
+	return zxStatusToError(status, err, "io.node.Sync")
 }
 
 // GetAttr returns the attributes for the Node.
 func (n *Node) GetAttr() (io.NodeAttributes, error) {
 	status, attrs, err := n.NodeInterface.GetAttr()
-	if err != nil {
+	if err := zxStatusToError(status, err, "io.node.GetAttr"); err != nil {
 		return io.NodeAttributes{}, err
-	} else if zx.Status(status) != zx.ErrOk {
-		return io.NodeAttributes{}, &zx.Error{Status: zx.Status(status), Text: "io.node"}
 	}
 	return attrs, nil
 }
 
 // SetAttr sets the attributes for Node as defined by flags.
 func (n *Node) SetAttr(flags uint32, attr io.NodeAttributes) error {
-	if status, err := n.NodeInterface.SetAttr(flags, attr); err != nil {
-		return err
-	} else if zx.Status(status) != zx.ErrOk {
-		return &zx.Error{Status: zx.Status(status), Text: "io.node"}
-	}
-	return nil
+	status, err := n.NodeInterface.SetAttr(flags, attr)
+	return zxStatusToError(status, err, "io.node.SetAttr")
 }
 
 // Read implements FDIO for Node.
