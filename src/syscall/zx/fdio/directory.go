@@ -20,28 +20,28 @@ type Directory struct {
 }
 
 func NewDirectory(proxy *io.DirectoryAdminInterface) *Directory {
-	return &Directory{Node: Node{NodeInterface: (*io.NodeInterface)(proxy)}}
+	return &Directory{Node: Node{NodeWithCtxInterface: (*io.NodeWithCtxInterface)(proxy)}}
+}
+
+func NewDirectoryWithCtx(proxy *io.DirectoryAdminWithCtxInterface) *Directory {
+	return &Directory{Node: Node{NodeWithCtxInterface: (*io.NodeWithCtxInterface)(proxy)}}
 }
 
 func (d *Directory) getToken() (zx.Handle, error) {
-	status, token, err := d.DirectoryInterface().GetToken()
+	status, token, err := d.directoryInterface().GetToken(fidl.Background())
 	if err := zxStatusToError(status, err, "io.directory.getToken"); err != nil {
 		return zx.HandleInvalid, err
 	}
 	return token, nil
 }
 
-// TODO This method should not be used outside of this package and will be made
-// private soon. Any methods on the client proxy that need to be used
-// outside of this package should have an equivalent defined on Directory
-// directly.
-// DirectoryInterface returns the underlying DirectoryAdmin FIDL client proxy.
-func (d *Directory) DirectoryInterface() *io.DirectoryAdminInterface {
-	return (*io.DirectoryAdminInterface)(d.Node.NodeInterface)
+// directoryInterface returns the underlying DirectoryAdmin FIDL client proxy.
+func (d *Directory) directoryInterface() *io.DirectoryAdminWithCtxInterface {
+	return (*io.DirectoryAdminWithCtxInterface)(d.Node.NodeWithCtxInterface)
 }
 
 func (d *Directory) Unmount() (int32, error) {
-	return d.DirectoryInterface().Unmount()
+	return d.directoryInterface().Unmount(fidl.Background())
 }
 
 // Close closes the Directory object.
@@ -52,15 +52,15 @@ func (d *Directory) Close() error {
 // Open opens an FDIO at path with the given flags and mode relative to this
 // Directory.
 func (d *Directory) Open(pathname string, flags uint32, mode uint32) (FDIO, error) {
-	req, obj, err := io.NewNodeInterfaceRequest()
+	req, obj, err := io.NewNodeWithCtxInterfaceRequest()
 	if err != nil {
 		return nil, err
 	}
 	fdio, err := func() (FDIO, error) {
-		if err := d.DirectoryInterface().Open(flags|io.OpenFlagDescribe, mode, pathname, req); err != nil {
+		if err := d.directoryInterface().Open(fidl.Background(), flags|io.OpenFlagDescribe, mode, pathname, req); err != nil {
 			return nil, err
 		}
-		status, info, err := obj.ExpectOnOpen()
+		status, info, err := obj.ExpectOnOpen(fidl.Background())
 		if err := zxStatusToError(status, err, "io.directory.Open"); err != nil {
 			return nil, err
 		}
@@ -108,7 +108,7 @@ func (d *Directory) Link(oldpath, newpath string) error {
 			if err != nil {
 				return err
 			}
-			status, err := olddir.DirectoryInterface().Link(oldname, token, newname)
+			status, err := olddir.directoryInterface().Link(fidl.Background(), oldname, token, newname)
 			return zxStatusToError(status, err, "io.directory.Link")
 		}()
 		return newMultiError(newparent.Close(), "newCloseErr", err, "innerErr")
@@ -140,7 +140,7 @@ func (d *Directory) Rename(oldpath, newpath string) error {
 			if err != nil {
 				return err
 			}
-			status, err := olddir.DirectoryInterface().Rename(oldname, token, newname)
+			status, err := olddir.directoryInterface().Rename(fidl.Background(), oldname, token, newname)
 			return zxStatusToError(status, err, "io.directory.Rename")
 		}()
 		return newMultiError(newf.Close(), "newCloseErr", err, "innerErr")
@@ -159,7 +159,7 @@ func (d *Directory) Unlink(pathname string) error {
 		if !ok {
 			return &zx.Error{Status: zx.ErrNotSupported, Text: "io.directory.Unlink"}
 		}
-		status, err := parentdir.DirectoryInterface().Unlink(name)
+		status, err := parentdir.directoryInterface().Unlink(fidl.Background(), name)
 		return zxStatusToError(status, err, "io.directory.Unlink")
 	}()
 	return newMultiError(parent.Close(), "closeErr", err, "innerErr")
@@ -169,7 +169,7 @@ func (d *Directory) Unlink(pathname string) error {
 // objects under this Directory. Repeated calls to ReadDirents continues giving back
 // objects.
 func (d *Directory) ReadDirents(max uint64) ([]byte, error) {
-	status, dirents, err := d.DirectoryInterface().ReadDirents(max)
+	status, dirents, err := d.directoryInterface().ReadDirents(fidl.Background(), max)
 	if err := zxStatusToError(status, err, "io.file.ReadDirents"); err != nil {
 		return nil, err
 	}
@@ -178,6 +178,6 @@ func (d *Directory) ReadDirents(max uint64) ([]byte, error) {
 
 // Rewind resets the ReadDirents' counter.
 func (d *Directory) Rewind() error {
-	status, err := d.DirectoryInterface().Rewind()
+	status, err := d.directoryInterface().Rewind(fidl.Background())
 	return zxStatusToError(status, err, "io.directory.Rewind")
 }
