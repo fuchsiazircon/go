@@ -83,6 +83,7 @@ func sysFree(v unsafe.Pointer, n uintptr, sysStat *uint64) {
 	mSysStatDec(sysStat, n)
 	if status := sys_vmar_unmap(fdioHandles.vmarRootSelf, v, uint64(n)); status != 0 {
 		println("runtime: sys_vmar_unmap failed: ", status)
+		exit(2)
 	}
 }
 
