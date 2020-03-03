@@ -14,20 +14,15 @@ import (
 
 const prefix = "zx/fidl: "
 
-// d is a process-local dispatcher.
-var d *dispatch.Dispatcher
-
-func init() {
-	disp, err := dispatch.NewDispatcher()
-	if err != nil {
-		panic(prefix + "failed to create dispatcher: " + err.Error())
-	}
-	d = disp
-}
+var (
+	initDispatcherOnce sync.Once
+	// defaultDispatcher is a process-local dispatcher.
+	defaultDispatcher *dispatch.Dispatcher
+)
 
 // Serve is a blocking call to the process-local dispatcher's serve method.
 func Serve() {
-	d.Serve()
+	getDefaultDispatcher().Serve()
 }
 
 type bindingState int32
@@ -53,6 +48,9 @@ type Binding struct {
 	// Channel is the Channel primitive to which the Stub is bound.
 	Channel zx.Channel
 
+	// d is this Binding's dispatcher.
+	d *dispatch.Dispatcher
+
 	// id is an identifier for this waiter in the process-local dispatcher.
 	id *dispatch.WaitID
 
@@ -68,8 +66,26 @@ type Binding struct {
 	key BindingKey
 }
 
-// Init initializes a Binding.
+// Should be called via initDispatcherOnce.
+func initDefaultDispatcher() {
+	disp, err := dispatch.NewDispatcher()
+	if err != nil {
+		panic(prefix + "failed to create dispatcher: " + err.Error())
+	}
+	defaultDispatcher = disp
+}
+
+func getDefaultDispatcher() *dispatch.Dispatcher {
+	initDispatcherOnce.Do(initDefaultDispatcher)
+	return defaultDispatcher
+}
+
 func (b *Binding) Init(errHandler func(error)) error {
+	return b.InitWithDispatcher(getDefaultDispatcher(), errHandler)
+}
+
+// InitWithDispatcher initializes a Binding using the given dispatcher.
+func (b *Binding) InitWithDispatcher(d *dispatch.Dispatcher, errHandler func(error)) error {
 	// Declare the wait handler as a closure.
 	h := func(d *dispatch.Dispatcher, s zx.Status, sigs *zx.PacketSignal) (result dispatch.WaitResult) {
 		b.stateMu.Lock()
@@ -221,7 +237,7 @@ func (b *Binding) Close() error {
 // closes the bound Channel. This method is not thread-safe, and should be
 // called with the binding's mutex set.
 func (b *Binding) close() error {
-	if err := d.CancelWait(*b.id); err != nil {
+	if err := b.d.CancelWait(*b.id); err != nil {
 		// If it just says that the ID isn't found, there are cases where this is
 		// a reasonable error (particularly when we're in the middle of handling
 		// a signal from the dispatcher).
@@ -249,11 +265,17 @@ type BindingSet struct {
 	bindings map[BindingKey]*Binding
 }
 
-// Add creates a new Binding, initializes it, and adds it to the set.
+// Add forwards its arguments to AddToDispatcher with the default dispatcher.
+func (b *BindingSet) Add(s Stub, c zx.Channel, onError func(error)) (BindingKey, error) {
+	return b.AddToDispatcher(s, c, getDefaultDispatcher(), onError)
+}
+
+// AddToDispatcher creates a new Binding, initializes it, and adds it to the
+// set, using the default process-local singleton dispatcher if none is provided.
 //
 // onError is an optional handler than may be passed which will be called after
 // the binding between the Stub and the Channel is successfully closed.
-func (b *BindingSet) Add(s Stub, c zx.Channel, onError func(error)) (BindingKey, error) {
+func (b *BindingSet) AddToDispatcher(s Stub, c zx.Channel, d *dispatch.Dispatcher, onError func(error)) (BindingKey, error) {
 	b.mu.Lock()
 	defer b.mu.Unlock()
 	key := b.nextKey
@@ -261,16 +283,17 @@ func (b *BindingSet) Add(s Stub, c zx.Channel, onError func(error)) (BindingKey,
 		Stub:    s,
 		Channel: c,
 		key:     key,
+		d:       d,
 	}
 	if b.bindings == nil {
 		b.bindings = make(map[BindingKey]*Binding)
 	}
-	err := binding.Init(func(err error) {
+	errHandler := func(err error) {
 		if b.Remove(key) && onError != nil {
 			onError(err)
 		}
-	})
-	if err != nil {
+	}
+	if err := binding.InitWithDispatcher(d, errHandler); err != nil {
 		return 0, err
 	}
 	b.bindings[key] = binding
