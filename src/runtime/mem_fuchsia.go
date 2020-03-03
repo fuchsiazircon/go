@@ -13,6 +13,12 @@ const (
 	permWrite = 1 << 1
 
 	propName = 3
+
+	// The VMO opcode to decommit pages (ZX_VMO_OP_DECOMMIT).
+	vmoOpDecommit = 2
+
+	// The name assigned to VMOs.
+	vmoNameProp = "go-runtime-heap-vmo"
 )
 
 //go:linkname sys_vmar_unmap syscall/zx.Sys_vmar_unmap
@@ -29,6 +35,10 @@ func sys_object_set_property(handle uint32, property uint32, value unsafe.Pointe
 //go:linkname sys_vmar_map syscall/zx.Sys_vmar_map
 //go:noescape
 func sys_vmar_map(handle uint32, options uint32, vmar_offset uint64, vmo uint32, vmo_offset uint64, len uint64, mapped_addr *unsafe.Pointer) int32
+
+//go:linkname sys_vmar_op_range syscall/zx.Sys_vmar_op_range
+//go:noescape
+func sys_vmar_op_range(handle uint32, op uint32, addr uint64, size uint64, buffer unsafe.Pointer, buffer_size uint64) int32
 
 //go:linkname sys_handle_close syscall/zx.Sys_handle_close
 //go:noescape
@@ -50,11 +60,19 @@ func sysAlloc(n uintptr, sysStat *uint64) unsafe.Pointer {
 }
 
 func sysUnused(v unsafe.Pointer, n uintptr) {
-	// TODO(dho): Implement this based on ZX_VMO_OP_DECOMMIT
+	if status := sys_vmar_op_range(fdioHandles.vmarRootSelf, vmoOpDecommit, uint64(uintptr(v)), uint64(n), nil, 0); status != 0 {
+		println("runtime: sys_vmar_op_range failed: ", status)
+		exit(2)
+	}
 }
 
 func sysUsed(v unsafe.Pointer, n uintptr) {
 	// TODO(dho): Maybe implement this based on ZX_VMO_OP_COMMIT
+	//
+	// Note, pages are committed (allocated) for VMOs on demand, as per
+	// https://fuchsia.dev/fuchsia-src/reference/kernel_objects/vm_object#description.
+	// Also, note that sys_vmar_op_range does not yet support ZX_VMO_OP_COMMIT, as
+	// per https://fuchsia.dev/fuchsia-src/reference/syscalls/vmar_op_range.
 }
 
 func sysHugePage(v unsafe.Pointer, n uintptr) {
@@ -75,7 +93,7 @@ func sysMmap(ptr unsafe.Pointer, sz uintptr, flags uint32) {
 		exit(2)
 	}
 
-	prop := []byte("go-sys-mmap")
+	prop := []byte(vmoNameProp)
 	if status := sys_object_set_property(h, propName, unsafe.Pointer(&prop[0]), uint(len(prop))); status != 0 {
 		println("runtime: sys_object_set_property failed: ", status)
 		exit(2)
