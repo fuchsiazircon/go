@@ -95,10 +95,7 @@ test_package("go_stdlib_tests") {
     ":go_exec_test",
     ":go_net_test",
     ":go_os_test",
-
-    # TODO(fxb/35171): Disabled due to flaking.
-    #":go_pprof_test",
-
+    ":go_pprof_test",
     ":go_zxwait_test",
   ]
 
@@ -116,8 +113,12 @@ test_package("go_stdlib_tests") {
       name = "go_os_test"
     },
 
-    # TODO(fxb/35171): Disabled due to flaking.
-    # { name = "go_pprof_test" },
+    {
+      name = "go_pprof_test"
+
+      # TODO(47563): deflake and re-enable.
+      disabled = true
+    },
 
     {
       name = "go_zxwait_test"
