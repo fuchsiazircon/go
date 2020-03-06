@@ -102,26 +102,31 @@ test_package("go_stdlib_tests") {
   tests = [
     {
       name = "go_dispatch_test"
+      environments = [ qemu_env ]
     },
     {
       name = "go_exec_test"
+      environments = [ qemu_env ]
     },
     {
       name = "go_net_test"
+      environments = [ qemu_env ]
     },
     {
       name = "go_os_test"
+      environments = [ qemu_env ]
     },
 
     {
       name = "go_pprof_test"
+      environments = [ qemu_env ]
 
       # TODO(47563): deflake and re-enable.
       disabled = true
     },
-
     {
       name = "go_zxwait_test"
+      environments = [ qemu_env ]
     },
   ]
 }
@@ -156,21 +161,11 @@ test_package("go_fidl_tests") {
   tests = [
     {
       name = "go_fidl_test"
-      args = [
-        "--test.timeout",
-
-        # TODO(FLK-422): Should be 2m, and should not fail.
-        "10m",
-      ]
+      environments = [ qemu_env ]
     },
     {
       name = "go_extended_fidl_test"
-      args = [
-        "--test.timeout",
-
-        # TODO(FLK-422): Should be 2m, and should not fail.
-        "10m",
-      ]
+      environments = [ qemu_env ]
     },
   ]
 }

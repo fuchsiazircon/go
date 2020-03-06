@@ -1,5 +1,9 @@
 {
     "program": {
+        "args": [
+            "--test.timeout",
+            "2m"
+        ],
         "binary": "test/go_extended_fidl_test"
     },
     "sandbox": {
