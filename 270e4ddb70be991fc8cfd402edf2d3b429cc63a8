@@ -1,0 +1,55 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "4f11e74c_7932405d",
+        "filename": "src/syscall/zx/fidl/bindingstest/test.test.fidl",
+        "patchSetId": 4
+      },
+      "lineNbr": 350,
+      "author": {
+        "id": 31168
+      },
+      "writtenOn": "2020-03-09T20:49:58Z",
+      "side": 1,
+      "message": "nit: should this have the same comment as above?",
+      "revId": "270e4ddb70be991fc8cfd402edf2d3b429cc63a8",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ce359de3_fa4b07a0",
+        "filename": "src/syscall/zx/fidl/fidl_test/bindings_test.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 31168
+      },
+      "writtenOn": "2020-03-09T20:49:58Z",
+      "side": 1,
+      "message": "nit: Why do we need to downcast here? On line 193 we do not do this.",
+      "revId": "270e4ddb70be991fc8cfd402edf2d3b429cc63a8",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "bfdb6806_efcdac78",
+        "filename": "src/syscall/zx/fidl/fidl_test/bindings_test.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 197,
+      "author": {
+        "id": 31168
+      },
+      "writtenOn": "2020-03-09T20:49:58Z",
+      "side": 1,
+      "message": "Since we want to test rights reduction, shouldn\u0027t we ensure that we have more rights before? Otherwise, if they are equal, then we are not testing rights reduction.\n\nSeparately, because we do \"comparing\" kind of operations on rights, I would strongly suggest that we introduce helpers such as `lhs.SupersetOf(rhs)`, or `lhs.SubsetOf(rhs)` and have tests for these. Otherwise, we risk having subtle errors in tests or in use that go undetected in reviews.",
+      "revId": "270e4ddb70be991fc8cfd402edf2d3b429cc63a8",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    }
+  ]
+}
