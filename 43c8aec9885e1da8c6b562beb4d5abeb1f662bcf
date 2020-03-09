@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "dc94931f_2e5307aa",
+        "filename": "src/syscall/zx/fidl/encoding_new.go",
+        "patchSetId": 8
+      },
+      "lineNbr": 399,
+      "author": {
+        "id": 47170
+      },
+      "writtenOn": "2020-03-09T19:50:15Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "13ecddc9_ceee0570",
+      "range": {
+        "startLine": 398,
+        "startChar": 9,
+        "endLine": 399,
+        "endChar": 31
+      },
+      "revId": "43c8aec9885e1da8c6b562beb4d5abeb1f662bcf",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "c3c24e2c_3609fa5d",
         "filename": "src/syscall/zx/fidl/fidl_test/encoding_new_test.go",
         "patchSetId": 8
@@ -48,6 +72,30 @@
     },
     {
       "key": {
+        "uuid": "0f494cfd_8ba499c3",
+        "filename": "src/syscall/zx/fidl/fidl_test/encoding_new_test.go",
+        "patchSetId": 8
+      },
+      "lineNbr": 868,
+      "author": {
+        "id": 47170
+      },
+      "writtenOn": "2020-03-09T19:50:15Z",
+      "side": 1,
+      "message": "this is for ensuring that if it\u0027s annotated with ObjectTypeNone, it skips the handle type check. above there is also HandleVmoSubtypeTestStruct which is type vmo (3).",
+      "parentUuid": "c3c24e2c_3609fa5d",
+      "range": {
+        "startLine": 868,
+        "startChar": 42,
+        "endLine": 868,
+        "endChar": 66
+      },
+      "revId": "43c8aec9885e1da8c6b562beb4d5abeb1f662bcf",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "6c99e98f_b7313357",
         "filename": "src/syscall/zx/fidl/fidl_test/encoding_new_test.go",
         "patchSetId": 8
@@ -59,6 +107,30 @@
       "writtenOn": "2020-02-28T18:15:25Z",
       "side": 1,
       "message": "I think there should also be a test for the case where the handle subtype is wrong",
+      "range": {
+        "startLine": 897,
+        "startChar": 4,
+        "endLine": 897,
+        "endChar": 23
+      },
+      "revId": "43c8aec9885e1da8c6b562beb4d5abeb1f662bcf",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "908ef4e7_04a862cd",
+        "filename": "src/syscall/zx/fidl/fidl_test/encoding_new_test.go",
+        "patchSetId": 8
+      },
+      "lineNbr": 897,
+      "author": {
+        "id": 47170
+      },
+      "writtenOn": "2020-03-09T19:50:15Z",
+      "side": 1,
+      "message": "yes, that\u0027s the second half of TestHandleVmoSubtypeMarshalUnmarshal -- i can split that out into a separate test if that would make it more clear",
+      "parentUuid": "6c99e98f_b7313357",
       "range": {
         "startLine": 897,
         "startChar": 4,
