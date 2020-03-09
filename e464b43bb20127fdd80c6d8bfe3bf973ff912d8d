@@ -1,0 +1,142 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "76ffcdaa_a75d68aa",
+        "filename": "src/syscall/zx/fidl/encoding_new.go",
+        "patchSetId": 12
+      },
+      "lineNbr": 375,
+      "author": {
+        "id": 5100
+      },
+      "writtenOn": "2020-03-09T22:34:18Z",
+      "side": 1,
+      "message": "I think you can just say containsHandleType or includesHandleType",
+      "range": {
+        "startLine": 375,
+        "startChar": 5,
+        "endLine": 375,
+        "endChar": 27
+      },
+      "revId": "e464b43bb20127fdd80c6d8bfe3bf973ff912d8d",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b82560ff_1505e61e",
+        "filename": "src/syscall/zx/fidl/encoding_new.go",
+        "patchSetId": 12
+      },
+      "lineNbr": 376,
+      "author": {
+        "id": 5100
+      },
+      "writtenOn": "2020-03-09T22:34:18Z",
+      "side": 1,
+      "message": "Mention that these are handled elsewhere (since they technically are handles)",
+      "range": {
+        "startLine": 376,
+        "startChar": 2,
+        "endLine": 376,
+        "endChar": 57
+      },
+      "revId": "e464b43bb20127fdd80c6d8bfe3bf973ff912d8d",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7d400d9f_d3d2899e",
+        "filename": "src/syscall/zx/fidl/encoding_new.go",
+        "patchSetId": 12
+      },
+      "lineNbr": 447,
+      "author": {
+        "id": 5100
+      },
+      "writtenOn": "2020-03-09T22:34:18Z",
+      "side": 1,
+      "message": "Comment that these values come from FTP-028 and that all requests and interfaces have the same handle rights",
+      "range": {
+        "startLine": 446,
+        "startChar": 27,
+        "endLine": 447,
+        "endChar": 132
+      },
+      "revId": "e464b43bb20127fdd80c6d8bfe3bf973ff912d8d",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "18f22c15_8b5f60da",
+        "filename": "src/syscall/zx/fidl/fidl_test/encoding_new_test.go",
+        "patchSetId": 12
+      },
+      "lineNbr": 746,
+      "author": {
+        "id": 5100
+      },
+      "writtenOn": "2020-03-09T22:34:18Z",
+      "side": 1,
+      "message": "Can these be made a constant in encoding_new and used in all places",
+      "range": {
+        "startLine": 746,
+        "startChar": 12,
+        "endLine": 746,
+        "endChar": 129
+      },
+      "revId": "e464b43bb20127fdd80c6d8bfe3bf973ff912d8d",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3b4034c8_3409137b",
+        "filename": "src/syscall/zx/fidl/fidl_test/encoding_new_test.go",
+        "patchSetId": 12
+      },
+      "lineNbr": 794,
+      "author": {
+        "id": 5100
+      },
+      "writtenOn": "2020-03-09T22:34:18Z",
+      "side": 1,
+      "message": "In https://fuchsia-review.googlesource.com/c/third_party/go/+/369313 (not submitted), I moved these to test.test.fidl. I think we should do that for the test structs that you modified because it is easier to maintain when they are generated",
+      "range": {
+        "startLine": 789,
+        "startChar": 0,
+        "endLine": 794,
+        "endChar": 0
+      },
+      "revId": "e464b43bb20127fdd80c6d8bfe3bf973ff912d8d",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "661a38d0_4992f531",
+        "filename": "src/syscall/zx/fidl/fidl_test/encoding_new_test.go",
+        "patchSetId": 12
+      },
+      "lineNbr": 928,
+      "author": {
+        "id": 5100
+      },
+      "writtenOn": "2020-03-09T22:34:18Z",
+      "side": 1,
+      "message": "This seems mostly redundant with the handle rights test -- maybe the two can be combined?",
+      "range": {
+        "startLine": 927,
+        "startChar": 0,
+        "endLine": 928,
+        "endChar": 63
+      },
+      "revId": "e464b43bb20127fdd80c6d8bfe3bf973ff912d8d",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    }
+  ]
+}
