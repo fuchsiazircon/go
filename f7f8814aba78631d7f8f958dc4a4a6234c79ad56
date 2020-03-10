@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "e6d47647_6d532466",
+        "filename": "src/syscall/zx/fidl/bindingstest/test.test.fidl",
+        "patchSetId": 13
+      },
+      "lineNbr": 355,
+      "author": {
+        "id": 5100
+      },
+      "writtenOn": "2020-03-10T22:51:19Z",
+      "side": 1,
+      "message": "Maybe call this PlainHandleTestStruct",
+      "range": {
+        "startLine": 355,
+        "startChar": 7,
+        "endLine": 355,
+        "endChar": 39
+      },
+      "revId": "f7f8814aba78631d7f8f958dc4a4a6234c79ad56",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4f1c2219_e30b36f0",
+        "filename": "src/syscall/zx/fidl/encoding.go",
+        "patchSetId": 13
+      },
+      "lineNbr": 67,
+      "author": {
+        "id": 5100
+      },
+      "writtenOn": "2020-03-10T22:51:19Z",
+      "side": 1,
+      "message": "I think this might be a case where it is clearer to copy the predicate inline rather than having a separate function+name -- the expression is pretty clear and it is hard to come up with a concise name that makes it clear",
+      "range": {
+        "startLine": 67,
+        "startChar": 5,
+        "endLine": 67,
+        "endChar": 17
+      },
+      "revId": "f7f8814aba78631d7f8f958dc4a4a6234c79ad56",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "dbadf1ac_5698627d",
+        "filename": "src/syscall/zx/fidl/encoding_new.go",
+        "patchSetId": 13
+      },
+      "lineNbr": 178,
+      "author": {
+        "id": 5100
+      },
+      "writtenOn": "2020-03-10T22:51:19Z",
+      "side": 1,
+      "message": "I think this should be non-exported",
+      "range": {
+        "startLine": 178,
+        "startChar": 6,
+        "endLine": 178,
+        "endChar": 25
+      },
+      "revId": "f7f8814aba78631d7f8f958dc4a4a6234c79ad56",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    }
+  ]
+}
