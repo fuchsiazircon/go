@@ -69,6 +69,24 @@
       "revId": "25d35f4fbfe115e16cfd19eafa8e90f37d052a97",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "5724fada_0b3c6452",
+        "filename": "src/syscall/zx/types.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 31168
+      },
+      "writtenOn": "2020-03-11T21:28:08Z",
+      "side": 1,
+      "message": "We seem to both remember correctly https://en.wikipedia.org/wiki/Subset\n\nBut strict seems to be used less.... so let\u0027s keep proper! My bad!",
+      "parentUuid": "18ba5635_411c058d",
+      "revId": "25d35f4fbfe115e16cfd19eafa8e90f37d052a97",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
     }
   ]
 }
