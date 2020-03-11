@@ -23,7 +23,7 @@ import (
 type Buffer struct {
 	_ struct{} `fidl:"s" fidl_size_v1:"16" fidl_alignment_v1:"8"`
 	// The vmo that contains the buffer.
-	Vmo _zx.VMO `fidl:"0,0" fidl_offset_v1:"0" fidl_handle_subtype:"3" fidl_handle_rights:"2147483648"`
+	Vmo _zx.VMO `fidl:"0,0" fidl_offset_v1:"0" fidl_handle_subtype:"3" fidl_handle_rights:"2147483648" fidl_bounds:"0"`
 	// The number of bytes in the buffer.
 	//
 	// The content of the buffer begin at the start of the VMO and continue
@@ -44,7 +44,7 @@ func (msg *Buffer) Marshaler() _bindings.Marshaler {
 type Range struct {
 	_ struct{} `fidl:"s" fidl_size_v1:"24" fidl_alignment_v1:"8"`
 	// The vmo that contains the bytes.
-	Vmo _zx.VMO `fidl:"0,0" fidl_offset_v1:"0" fidl_handle_subtype:"3" fidl_handle_rights:"2147483648"`
+	Vmo _zx.VMO `fidl:"0,0" fidl_offset_v1:"0" fidl_handle_subtype:"3" fidl_handle_rights:"2147483648" fidl_bounds:"0"`
 	// The offset of the first byte within the range relative to the start of
 	// the VMO.
 	//
@@ -85,9 +85,9 @@ type Data struct {
 	I_dataTag     `fidl:"x" fidl_size_v1:"24" fidl_alignment_v1:"8"`
 	I_unknownData []byte
 	// The binary data provided inline in the message.
-	Bytes []uint8 `fidl:"1,"`
+	Bytes []uint8 `fidl:"1," fidl_ordinal:"1"`
 	// The binary data provided out-of-line in a `Buffer`.
-	Buffer Buffer `fidl:"2"`
+	Buffer Buffer `fidl:"2" fidl_ordinal:"2"`
 }
 
 func (_m *Data) Which() I_dataTag {
