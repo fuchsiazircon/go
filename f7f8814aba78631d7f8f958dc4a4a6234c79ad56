@@ -140,6 +140,30 @@
       "revId": "f7f8814aba78631d7f8f958dc4a4a6234c79ad56",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "89b7bbef_4cb4d1e0",
+        "filename": "src/syscall/zx/fidl/encoding_new.go",
+        "patchSetId": 13
+      },
+      "lineNbr": 178,
+      "author": {
+        "id": 47170
+      },
+      "writtenOn": "2020-03-11T19:17:02Z",
+      "side": 1,
+      "message": "changed to ProtocolRights and left exported in case needed in future tests as well.",
+      "parentUuid": "9bf2a58c_fa0041fb",
+      "range": {
+        "startLine": 178,
+        "startChar": 6,
+        "endLine": 178,
+        "endChar": 25
+      },
+      "revId": "f7f8814aba78631d7f8f958dc4a4a6234c79ad56",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
     }
   ]
 }
