@@ -1,0 +1,123 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "7adad93a_d71c79fb",
+        "filename": "src/syscall/zx/fidl/encoding_new.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 313,
+      "author": {
+        "id": 31168
+      },
+      "writtenOn": "2020-03-11T15:05:25Z",
+      "side": 1,
+      "message": "Following my comment below on readTag, here having\n```\nif !ok {\n    return 0, errors.New(\"missing tag kind\")\n}\n```\nwould be much more expected",
+      "revId": "ae73ab503f1cc80a4462392a0594664ea6950522",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "fb5acad0_611027da",
+        "filename": "src/syscall/zx/fidl/encoding_new.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 329,
+      "author": {
+        "id": 31168
+      },
+      "writtenOn": "2020-03-11T15:05:25Z",
+      "side": 1,
+      "message": "nit: readOrdinalTag to be consistent with other naming",
+      "revId": "ae73ab503f1cc80a4462392a0594664ea6950522",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0a10e63e_b32fe5ea",
+        "filename": "src/syscall/zx/fidl/encoding_new.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 331,
+      "author": {
+        "id": 31168
+      },
+      "writtenOn": "2020-03-11T15:05:25Z",
+      "side": 1,
+      "message": "Same here, `!ok` leading to a default reads fine",
+      "revId": "ae73ab503f1cc80a4462392a0594664ea6950522",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c9c9414f_71864334",
+        "filename": "src/syscall/zx/fidl/encoding_new.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 340,
+      "author": {
+        "id": 31168
+      },
+      "writtenOn": "2020-03-11T15:05:25Z",
+      "side": 1,
+      "message": "could this not be `nil`?",
+      "revId": "ae73ab503f1cc80a4462392a0594664ea6950522",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "693bf495_ac8b9feb",
+        "filename": "src/syscall/zx/fidl/encoding_new.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 342,
+      "author": {
+        "id": 31168
+      },
+      "writtenOn": "2020-03-11T15:05:25Z",
+      "side": 1,
+      "message": "Is toBounds used anywhere else now? Consider inlining it.",
+      "revId": "ae73ab503f1cc80a4462392a0594664ea6950522",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3b270fe7_02c376bc",
+        "filename": "src/syscall/zx/fidl/encoding_new.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 357,
+      "author": {
+        "id": 31168
+      },
+      "writtenOn": "2020-03-11T15:05:25Z",
+      "side": 1,
+      "message": "nit: readHandleRightsTag also to be consistent\n\n(I know you\u0027re not touching this code in this CL, it just jumps out)",
+      "revId": "ae73ab503f1cc80a4462392a0594664ea6950522",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a2e28f2e_805c0d38",
+        "filename": "src/syscall/zx/fidl/encoding_new.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 370,
+      "author": {
+        "id": 31168
+      },
+      "writtenOn": "2020-03-11T15:05:25Z",
+      "side": 1,
+      "message": "Why not return a `(string, bool)` here?\n\nFor instance, it seems like we\u0027re now ignoring errors in `readBoundsTag` when really absence of the tag mean \u0027no bounds\u0027, hence returning nil.",
+      "revId": "ae73ab503f1cc80a4462392a0594664ea6950522",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    }
+  ]
+}
