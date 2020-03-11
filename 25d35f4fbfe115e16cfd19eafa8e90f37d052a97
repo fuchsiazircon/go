@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "0ef69eca_45768c77",
+        "filename": "src/syscall/zx/types.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 23,
+      "author": {
+        "id": 5100
+      },
+      "writtenOn": "2020-03-11T21:19:20Z",
+      "side": 1,
+      "message": "Sure, I\u0027ll do it after submitting like you suggest to unblock peter",
+      "parentUuid": "b84e067c_cb106fce",
+      "revId": "25d35f4fbfe115e16cfd19eafa8e90f37d052a97",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "8a15ff54_fa44e8cb",
         "filename": "src/syscall/zx/types.go",
         "patchSetId": 6
@@ -33,6 +51,24 @@
       "revId": "25d35f4fbfe115e16cfd19eafa8e90f37d052a97",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "18ba5635_411c058d",
+        "filename": "src/syscall/zx/types.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 5100
+      },
+      "writtenOn": "2020-03-11T21:19:20Z",
+      "side": 1,
+      "message": "I always thought proper subset was the math term, but strict subset sounds ok too. I will change in follow up CL",
+      "parentUuid": "8a15ff54_fa44e8cb",
+      "revId": "25d35f4fbfe115e16cfd19eafa8e90f37d052a97",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
     }
   ]
 }
