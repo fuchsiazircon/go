@@ -36,6 +36,24 @@
     },
     {
       "key": {
+        "uuid": "fc565e8c_65711954",
+        "filename": "src/syscall/zx/fidl/encoding_new.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 329,
+      "author": {
+        "id": 44750
+      },
+      "writtenOn": "2020-03-11T16:42:28Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "fb5acad0_611027da",
+      "revId": "ae73ab503f1cc80a4462392a0594664ea6950522",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "0a10e63e_b32fe5ea",
         "filename": "src/syscall/zx/fidl/encoding_new.go",
         "patchSetId": 1
@@ -70,6 +88,24 @@
     },
     {
       "key": {
+        "uuid": "0776031e_ca15fe00",
+        "filename": "src/syscall/zx/fidl/encoding_new.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 340,
+      "author": {
+        "id": 44750
+      },
+      "writtenOn": "2020-03-11T16:42:28Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c9c9414f_71864334",
+      "revId": "ae73ab503f1cc80a4462392a0594664ea6950522",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "693bf495_ac8b9feb",
         "filename": "src/syscall/zx/fidl/encoding_new.go",
         "patchSetId": 1
@@ -84,6 +120,24 @@
       "revId": "ae73ab503f1cc80a4462392a0594664ea6950522",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "472b35be_324de016",
+        "filename": "src/syscall/zx/fidl/encoding_new.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 342,
+      "author": {
+        "id": 44750
+      },
+      "writtenOn": "2020-03-11T16:42:28Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "693bf495_ac8b9feb",
+      "revId": "ae73ab503f1cc80a4462392a0594664ea6950522",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
     },
     {
       "key": {
@@ -104,6 +158,24 @@
     },
     {
       "key": {
+        "uuid": "c188af98_2318f5dc",
+        "filename": "src/syscall/zx/fidl/encoding_new.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 357,
+      "author": {
+        "id": 44750
+      },
+      "writtenOn": "2020-03-11T16:42:28Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3b270fe7_02c376bc",
+      "revId": "ae73ab503f1cc80a4462392a0594664ea6950522",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "a2e28f2e_805c0d38",
         "filename": "src/syscall/zx/fidl/encoding_new.go",
         "patchSetId": 1
@@ -115,6 +187,24 @@
       "writtenOn": "2020-03-11T15:05:25Z",
       "side": 1,
       "message": "Why not return a `(string, bool)` here?\n\nFor instance, it seems like we\u0027re now ignoring errors in `readBoundsTag` when really absence of the tag mean \u0027no bounds\u0027, hence returning nil.",
+      "revId": "ae73ab503f1cc80a4462392a0594664ea6950522",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6b3c2417_0d714474",
+        "filename": "src/syscall/zx/fidl/encoding_new.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 370,
+      "author": {
+        "id": 44750
+      },
+      "writtenOn": "2020-03-11T16:42:28Z",
+      "side": 1,
+      "message": "I return an error to avoid duplicating the error creation code - `readBoundsTag` and `readOrdinalTag` ignore the error but `readKindTag` and `readIntTag` don\u0027t. If you think the return value should be (string, bool) instead I would just remove this function and inline the code into `readKindTag` and `readIntTag` since that\u0027s what `field.Tag.Lookup()` returns anyway",
+      "parentUuid": "a2e28f2e_805c0d38",
       "revId": "ae73ab503f1cc80a4462392a0594664ea6950522",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
       "unresolved": true
