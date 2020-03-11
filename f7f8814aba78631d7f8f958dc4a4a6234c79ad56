@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "06783eba_f2064bea",
+        "filename": "src/syscall/zx/fidl/bindingstest/test.test.fidl",
+        "patchSetId": 13
+      },
+      "lineNbr": 355,
+      "author": {
+        "id": 47170
+      },
+      "writtenOn": "2020-03-11T13:18:58Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e6d47647_6d532466",
+      "range": {
+        "startLine": 355,
+        "startChar": 7,
+        "endLine": 355,
+        "endChar": 39
+      },
+      "revId": "f7f8814aba78631d7f8f958dc4a4a6234c79ad56",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "4f1c2219_e30b36f0",
         "filename": "src/syscall/zx/fidl/encoding.go",
         "patchSetId": 13
@@ -48,6 +72,30 @@
     },
     {
       "key": {
+        "uuid": "3e995394_187908ca",
+        "filename": "src/syscall/zx/fidl/encoding.go",
+        "patchSetId": 13
+      },
+      "lineNbr": 67,
+      "author": {
+        "id": 47170
+      },
+      "writtenOn": "2020-03-11T13:18:58Z",
+      "side": 1,
+      "message": "makes sense—done",
+      "parentUuid": "4f1c2219_e30b36f0",
+      "range": {
+        "startLine": 67,
+        "startChar": 5,
+        "endLine": 67,
+        "endChar": 17
+      },
+      "revId": "f7f8814aba78631d7f8f958dc4a4a6234c79ad56",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "dbadf1ac_5698627d",
         "filename": "src/syscall/zx/fidl/encoding_new.go",
         "patchSetId": 13
@@ -59,6 +107,30 @@
       "writtenOn": "2020-03-10T22:51:19Z",
       "side": 1,
       "message": "I think this should be non-exported",
+      "range": {
+        "startLine": 178,
+        "startChar": 6,
+        "endLine": 178,
+        "endChar": 25
+      },
+      "revId": "f7f8814aba78631d7f8f958dc4a4a6234c79ad56",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9bf2a58c_fa0041fb",
+        "filename": "src/syscall/zx/fidl/encoding_new.go",
+        "patchSetId": 13
+      },
+      "lineNbr": 178,
+      "author": {
+        "id": 47170
+      },
+      "writtenOn": "2020-03-11T13:18:58Z",
+      "side": 1,
+      "message": "i use it in encoding_new_test -- is there a way to access it from there without it being exported?",
+      "parentUuid": "dbadf1ac_5698627d",
       "range": {
         "startLine": 178,
         "startChar": 6,
