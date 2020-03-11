@@ -73,7 +73,7 @@ func (msg *NameLookupLookupIpResponse) Marshaler() _bindings.Marshaler {
 
 type NameLookupLookupHostnameResponse struct {
 	_        struct{} `fidl:"s" fidl_size_v1:"16" fidl_alignment_v1:"8"`
-	Hostname string   `fidl:"0,255" fidl_offset_v1:"0"`
+	Hostname string   `fidl:"0,255" fidl_offset_v1:"0" fidl_bounds:"255"`
 }
 
 var _mNameLookupLookupHostnameResponse = _bindings.CreateLazyMarshaler(NameLookupLookupHostnameResponse{})
@@ -85,11 +85,11 @@ func (msg *NameLookupLookupHostnameResponse) Marshaler() _bindings.Marshaler {
 type IpAddressInfo struct {
 	_ struct{} `fidl:"s" fidl_size_v1:"48" fidl_alignment_v1:"8"`
 	// All of the IPv4 addresses for the requested hostname.
-	Ipv4Addrs []Ipv4Address `fidl:"0,256" fidl_offset_v1:"0"`
+	Ipv4Addrs []Ipv4Address `fidl:"0,256" fidl_offset_v1:"0" fidl_bounds:"256"`
 	// All of the IPv6 addresses for the requested hostname.
-	Ipv6Addrs []Ipv6Address `fidl:"16,256" fidl_offset_v1:"16"`
+	Ipv6Addrs []Ipv6Address `fidl:"16,256" fidl_offset_v1:"16" fidl_bounds:"256"`
 	// The canonical name of the requested hostname (usually the DNS CNAME record, if one exists).
-	CanonicalName *string `fidl:"32,256" fidl_offset_v1:"32"`
+	CanonicalName *string `fidl:"32,256" fidl_offset_v1:"32" fidl_bounds:"256"`
 }
 
 var _mIpAddressInfo = _bindings.CreateLazyMarshaler(IpAddressInfo{})
@@ -197,7 +197,7 @@ func (msg *connectivityWithCtxOnNetworkReachableResponse) Marshaler() _bindings.
 
 type nameLookupLookupIpRequest struct {
 	_        struct{}        `fidl:"s" fidl_size_v1:"24" fidl_alignment_v1:"8"`
-	Hostname string          `fidl:"0,255" fidl_offset_v1:"0"`
+	Hostname string          `fidl:"0,255" fidl_offset_v1:"0" fidl_bounds:"255"`
 	Options  LookupIpOptions `fidl:"16" fidl_offset_v1:"16"`
 }
 
@@ -209,7 +209,7 @@ func (msg *nameLookupLookupIpRequest) Marshaler() _bindings.Marshaler {
 
 type nameLookupWithCtxLookupIpRequest struct {
 	_        struct{}        `fidl:"s" fidl_size_v1:"24" fidl_alignment_v1:"8"`
-	Hostname string          `fidl:"0,255" fidl_offset_v1:"0"`
+	Hostname string          `fidl:"0,255" fidl_offset_v1:"0" fidl_bounds:"255"`
 	Options  LookupIpOptions `fidl:"16" fidl_offset_v1:"16"`
 }
 
@@ -294,8 +294,8 @@ const (
 
 type NameLookupLookupIpResult struct {
 	I_nameLookupLookupIpResultTag `fidl:"x!" fidl_size_v1:"24" fidl_alignment_v1:"8"`
-	Response                      NameLookupLookupIpResponse `fidl:"1"`
-	Err                           LookupError                `fidl:"2"`
+	Response                      NameLookupLookupIpResponse `fidl:"1" fidl_ordinal:"1"`
+	Err                           LookupError                `fidl:"2" fidl_ordinal:"2"`
 }
 
 func (_m *NameLookupLookupIpResult) Which() I_nameLookupLookupIpResultTag {
@@ -337,8 +337,8 @@ const (
 
 type NameLookupLookupHostnameResult struct {
 	I_nameLookupLookupHostnameResultTag `fidl:"x!" fidl_size_v1:"24" fidl_alignment_v1:"8"`
-	Response                            NameLookupLookupHostnameResponse `fidl:"1"`
-	Err                                 LookupError                      `fidl:"2"`
+	Response                            NameLookupLookupHostnameResponse `fidl:"1" fidl_ordinal:"1"`
+	Err                                 LookupError                      `fidl:"2" fidl_ordinal:"2"`
 }
 
 func (_m *NameLookupLookupHostnameResult) Which() I_nameLookupLookupHostnameResultTag {
@@ -381,8 +381,8 @@ const (
 // Represents an IP address that may be either v4 or v6.
 type IpAddress struct {
 	I_ipAddressTag `fidl:"x!" fidl_size_v1:"24" fidl_alignment_v1:"8"`
-	Ipv4           Ipv4Address `fidl:"1"`
-	Ipv6           Ipv6Address `fidl:"2"`
+	Ipv4           Ipv4Address `fidl:"1" fidl_ordinal:"1"`
+	Ipv6           Ipv6Address `fidl:"2" fidl_ordinal:"2"`
 }
 
 func (_m *IpAddress) Which() I_ipAddressTag {
