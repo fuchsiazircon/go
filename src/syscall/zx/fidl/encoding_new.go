@@ -164,13 +164,13 @@ func UnmarshalWithContext(ctx MarshalerContext, data []byte, handles []zx.Handle
 	return UnmarshalWithContext2(ctx, data, resphi[:len(handles)], message)
 }
 
-const tagKey = "fidl"
-
-// TODO(fxb/42311) move away from _v1 suffix
 const tagSizeV1 = "fidl_size_v1"
 const tagAlignmentV1 = "fidl_alignment_v1"
 const tagOffsetV1 = "fidl_offset_v1"
 const tagHandleRights = "fidl_handle_rights"
+const tagOrdinal = "fidl_ordinal"
+const tagBounds = "fidl_bounds"
+const tagMarshalerKind = "fidl"
 
 type tagKind int
 
@@ -180,7 +180,6 @@ const (
 	xunionTag
 	strictXunionTag
 	tableTag
-	boundsTag
 )
 
 type bounds []int
@@ -203,8 +202,11 @@ func nicefmt(typ reflect.Type) string {
 func createMarshaler(typ reflect.Type) (Marshaler, error) {
 	// field 0 holds the tag
 	tagField := typ.Field(0)
-	// the rest of the tag contains old wire format data which is no longer used
-	marshalerKind, _ := readTag(tagField)
+	marshalerKind, err := readKindTag(tagField)
+	if err != nil {
+		return nil, err
+	}
+
 	var (
 		kind     = marshalerKind
 		fields   []mField
@@ -217,32 +219,21 @@ func createMarshaler(typ reflect.Type) (Marshaler, error) {
 	// - tables have a field, followed by a bool presence indicator, etc.
 	for index := 1; index < typ.NumField(); index++ {
 		field := typ.Field(index)
-		_, fieldBounds := readTag(field)
-		var handleRights zx.Rights = zx.RightSameRights
+		fieldBounds := readBoundsTag(field)
+		handleRights, err := readHandleRightsTag(field)
+		if err != nil {
+			return nil, err
+		}
 		switch kind {
 		case structTag:
-			// the first element is the offset in the old wire format and is
-			// no longer used
-			_, actualBounds := fieldBounds.pop()
-			offset, err := readOffset(field)
+			offset, err := readIntTag(field, tagOffsetV1)
 			if err != nil {
 				return nil, err
 			}
 			offsets = append(offsets, offset)
-			fieldBounds = actualBounds
-			handleRights, err = readHandleRights(field)
-			if err != nil {
-				return nil, err
-			}
 		case xunionTag, strictXunionTag, tableTag:
-			ordinal, actualBounds := fieldBounds.pop()
+			ordinal := readOrdinalTag(field)
 			ordinals = append(ordinals, uint64(ordinal))
-			fieldBounds = actualBounds
-			var err error
-			handleRights, err = readHandleRights(field)
-			if err != nil {
-				return nil, err
-			}
 		default:
 		}
 		fieldMarshaler, err := createMarshalerForField(field.Type, fieldBounds, handleRights)
@@ -307,85 +298,45 @@ func createMarshaler(typ reflect.Type) (Marshaler, error) {
 			ordinals:  ordinals,
 		}, nil
 	default:
-		return nil, errors.New("missing kind marker on " + nicefmt(typ))
+		return nil, errors.New("unknown kind tag on " + nicefmt(typ))
 	}
 }
 
-func readIntTag(field reflect.StructField, tagKey string) (int, error) {
-	content, ok := field.Tag.Lookup(tagKey)
-	if !ok {
-		return 0, errors.New("tag " + tagKey + " not found")
-	}
-	res, err := strconv.ParseInt(content, 0, 64)
-	if err != nil {
-		return 0, errors.New("error parsing int body from tag " + tagKey + " " + err.Error())
-	}
-	return int(res), nil
-}
-
-// readTag reads a fidl tag which can be one of
-//
-//     s,size,alignment   -- marking a struct, with its size, and alignment
-//     u,size,alignment   -- [DEPRECATED] marking a union, with its size, and alignment
-//     x,size,alignment   -- marking a flexible xunion, with its size, and alignment
-//     x!,size,alignment  -- marking a strict xunion, with its size, and alignment
-//     t,size,alignment   -- marking a table, with its size, and alignment
-//     num1, num2, ...    -- recording bounds of the types present on the field
-//     ! num1, num2, ...  -- strict, recording bounds of the types present on the field
-//
-// When handles or interfaces are present, the bounds indicate nullability,
-// with 0 indicating false (not nullable), and any other value true (nullable).
-func readTag(field reflect.StructField) (tagKind, bounds) {
-	content, ok := field.Tag.Lookup(tagKey)
-	if !ok {
-		return boundsTag, nil
-	}
-	elems := strings.Split(content, ",")
-
-	switch elems[0] {
-	case "s":
-		return structTag, toBounds(elems[1:])
-	case "u":
-		panic("encountered deprecated u tag")
-	case "x":
-		return xunionTag, toBounds(elems[1:])
-	case "x!":
-		return strictXunionTag, toBounds(elems[1:])
-	case "t":
-		return tableTag, toBounds(elems[1:])
-	default:
-		return boundsTag, toBounds(elems)
-	}
-}
-
-func readOffset(field reflect.StructField) (int, error) {
-	val, ok := field.Tag.Lookup(tagOffsetV1)
-	if !ok {
-		return 0, errors.New(tagOffsetV1 + " not found on field " + field.Name)
-	}
-	offset, err := strconv.ParseInt(val, 0, 64)
+func readKindTag(field reflect.StructField) (tagKind, error) {
+	content, err := readTag(field, tagMarshalerKind)
 	if err != nil {
 		return 0, err
 	}
-	return int(offset), nil
+	switch content {
+	case "s":
+		return structTag, nil
+	case "x":
+		return xunionTag, nil
+	case "x!":
+		return strictXunionTag, nil
+	case "t":
+		return tableTag, nil
+	default:
+		return 0, errors.New("unknown kind tag: " + content)
+	}
 }
 
-func readHandleRights(field reflect.StructField) (zx.Rights, error) {
-	val, ok := field.Tag.Lookup(tagHandleRights)
-	if !ok {
-		return zx.RightSameRights, nil
-	}
-	rights, err := strconv.ParseInt(val, 0, 64)
+func readOrdinalTag(field reflect.StructField) int {
+	ordinal, err := readIntTag(field, tagOrdinal)
 	if err != nil {
-		return zx.RightSameRights, err
+		return math.MaxInt32
 	}
-	convertedRights := zx.Rights(rights)
-	return convertedRights, nil
+	return ordinal
 }
 
-func toBounds(elems []string) bounds {
+func readBoundsTag(field reflect.StructField) bounds {
+	content, err := readTag(field, tagBounds)
+	if err != nil {
+		return nil
+	}
+
 	var nums []int
-	for _, elem := range elems {
+	for _, elem := range strings.Split(content, ",") {
 		var (
 			num = math.MaxInt32
 			err error
@@ -399,6 +350,39 @@ func toBounds(elems []string) bounds {
 		nums = append(nums, num)
 	}
 	return bounds(nums)
+}
+
+func readIntTag(field reflect.StructField, tagKey string) (int, error) {
+	content, err := readTag(field, tagKey)
+	if err != nil {
+		return 0, err
+	}
+	res, err := strconv.ParseInt(content, 0, 64)
+	if err != nil {
+		return 0, errors.New("error parsing int body from tag " + tagKey + " " + err.Error())
+	}
+	return int(res), nil
+}
+
+func readHandleRightsTag(field reflect.StructField) (zx.Rights, error) {
+	val, ok := field.Tag.Lookup(tagHandleRights)
+	if !ok {
+		return zx.RightSameRights, nil
+	}
+	rights, err := strconv.ParseInt(val, 0, 64)
+	if err != nil {
+		return zx.RightSameRights, err
+	}
+	convertedRights := zx.Rights(rights)
+	return convertedRights, nil
+}
+
+func readTag(field reflect.StructField, tagKey string) (string, error) {
+	content, ok := field.Tag.Lookup(tagKey)
+	if !ok {
+		return "", errors.New(tagKey + " not found on field " + field.Name)
+	}
+	return content, nil
 }
 
 func createMarshalerForField(typ reflect.Type, bounds bounds, handleRights zx.Rights) (Marshaler, error) {

@@ -196,8 +196,8 @@ func (msg *TestString2) Marshaler() _bindings.Marshaler {
 
 type TestString3 struct {
 	_ struct{}   `fidl:"s" fidl_size_v1:"64" fidl_alignment_v1:"8"`
-	A [2]string  `fidl:"0,4" fidl_offset_v1:"0"`
-	B [2]*string `fidl:"32,4" fidl_offset_v1:"32"`
+	A [2]string  `fidl:"0,4" fidl_offset_v1:"0" fidl_bounds:"4"`
+	B [2]*string `fidl:"32,4" fidl_offset_v1:"32" fidl_bounds:"4"`
 }
 
 var _mTestString3 = _bindings.CreateLazyMarshaler(TestString3{})
@@ -208,7 +208,7 @@ func (msg *TestString3) Marshaler() _bindings.Marshaler {
 
 type TestStringWithBound struct {
 	_ struct{} `fidl:"s" fidl_size_v1:"16" fidl_alignment_v1:"8"`
-	A string   `fidl:"0,8" fidl_offset_v1:"0"`
+	A string   `fidl:"0,8" fidl_offset_v1:"0" fidl_bounds:"8"`
 }
 
 var _mTestStringWithBound = _bindings.CreateLazyMarshaler(TestStringWithBound{})
@@ -219,7 +219,7 @@ func (msg *TestStringWithBound) Marshaler() _bindings.Marshaler {
 
 type TestOptStringWithBound struct {
 	_ struct{} `fidl:"s" fidl_size_v1:"16" fidl_alignment_v1:"8"`
-	A *string  `fidl:"0,8" fidl_offset_v1:"0"`
+	A *string  `fidl:"0,8" fidl_offset_v1:"0" fidl_bounds:"8"`
 }
 
 var _mTestOptStringWithBound = _bindings.CreateLazyMarshaler(TestOptStringWithBound{})
@@ -232,8 +232,8 @@ type TestVector1 struct {
 	_ struct{} `fidl:"s" fidl_size_v1:"64" fidl_alignment_v1:"8"`
 	A []int8   `fidl:"0," fidl_offset_v1:"0"`
 	B *[]int16 `fidl:"16," fidl_offset_v1:"16"`
-	C []int32  `fidl:"32,2" fidl_offset_v1:"32"`
-	D *[]int64 `fidl:"48,2" fidl_offset_v1:"48"`
+	C []int32  `fidl:"32,2" fidl_offset_v1:"32" fidl_bounds:"2"`
+	D *[]int64 `fidl:"48,2" fidl_offset_v1:"48" fidl_bounds:"2"`
 }
 
 var _mTestVector1 = _bindings.CreateLazyMarshaler(TestVector1{})
@@ -245,8 +245,8 @@ func (msg *TestVector1) Marshaler() _bindings.Marshaler {
 type TestVector2 struct {
 	_ struct{}    `fidl:"s" fidl_size_v1:"64" fidl_alignment_v1:"8"`
 	A [2][]int8   `fidl:"0," fidl_offset_v1:"0"`
-	B [][]int8    `fidl:"32,2," fidl_offset_v1:"32"`
-	C []*[]string `fidl:"48,2,2,5" fidl_offset_v1:"48"`
+	B [][]int8    `fidl:"32,2," fidl_offset_v1:"32" fidl_bounds:"2,"`
+	C []*[]string `fidl:"48,2,2,5" fidl_offset_v1:"48" fidl_bounds:"2,2,5"`
 }
 
 var _mTestVector2 = _bindings.CreateLazyMarshaler(TestVector2{})
@@ -420,10 +420,10 @@ func (msg *TestStrictXUnion2) Marshaler() _bindings.Marshaler {
 
 type TestHandle1 struct {
 	_ struct{}   `fidl:"s" fidl_size_v1:"16" fidl_alignment_v1:"4"`
-	A _zx.Handle `fidl:"0,0" fidl_offset_v1:"0" fidl_handle_rights:"2147483648"`
-	B _zx.Handle `fidl:"4,1" fidl_offset_v1:"4" fidl_handle_rights:"2147483648"`
-	C _zx.VMO    `fidl:"8,0" fidl_offset_v1:"8" fidl_handle_subtype:"3" fidl_handle_rights:"2147483648"`
-	D _zx.VMO    `fidl:"12,1" fidl_offset_v1:"12" fidl_handle_subtype:"3" fidl_handle_rights:"2147483648"`
+	A _zx.Handle `fidl:"0,0" fidl_offset_v1:"0" fidl_handle_subtype:"0" fidl_handle_rights:"2147483648" fidl_bounds:"0"`
+	B _zx.Handle `fidl:"4,1" fidl_offset_v1:"4" fidl_handle_subtype:"0" fidl_handle_rights:"2147483648" fidl_bounds:"1"`
+	C _zx.VMO    `fidl:"8,0" fidl_offset_v1:"8" fidl_handle_subtype:"3" fidl_handle_rights:"2147483648" fidl_bounds:"0"`
+	D _zx.VMO    `fidl:"12,1" fidl_offset_v1:"12" fidl_handle_subtype:"3" fidl_handle_rights:"2147483648" fidl_bounds:"1"`
 }
 
 var _mTestHandle1 = _bindings.CreateLazyMarshaler(TestHandle1{})
@@ -434,8 +434,8 @@ func (msg *TestHandle1) Marshaler() _bindings.Marshaler {
 
 type TestHandle2 struct {
 	_ struct{}     `fidl:"s" fidl_size_v1:"32" fidl_alignment_v1:"8"`
-	A []_zx.Handle `fidl:"0,1,0" fidl_offset_v1:"0" fidl_handle_rights:"2147483648"`
-	B []_zx.VMO    `fidl:"16,1,1" fidl_offset_v1:"16" fidl_handle_subtype:"3" fidl_handle_rights:"2147483648"`
+	A []_zx.Handle `fidl:"0,1,0" fidl_offset_v1:"0" fidl_handle_subtype:"0" fidl_handle_rights:"2147483648" fidl_bounds:"1,0"`
+	B []_zx.VMO    `fidl:"16,1,1" fidl_offset_v1:"16" fidl_handle_subtype:"3" fidl_handle_rights:"2147483648" fidl_bounds:"1,1"`
 }
 
 var _mTestHandle2 = _bindings.CreateLazyMarshaler(TestHandle2{})
@@ -446,10 +446,10 @@ func (msg *TestHandle2) Marshaler() _bindings.Marshaler {
 
 type TestInterface1 struct {
 	_ struct{}              `fidl:"s" fidl_size_v1:"16" fidl_alignment_v1:"4"`
-	A Test1Interface        `fidl:"0" fidl_offset_v1:"0"`
-	B Test1Interface        `fidl:"4" fidl_offset_v1:"4"`
-	C Test1InterfaceRequest `fidl:"8,0" fidl_offset_v1:"8"`
-	D Test1InterfaceRequest `fidl:"12,1" fidl_offset_v1:"12"`
+	A Test1Interface        `fidl:"0" fidl_offset_v1:"0" fidl_handle_subtype:"4"`
+	B Test1Interface        `fidl:"4" fidl_offset_v1:"4" fidl_handle_subtype:"4"`
+	C Test1InterfaceRequest `fidl:"8,0" fidl_offset_v1:"8" fidl_handle_subtype:"4" fidl_bounds:"0"`
+	D Test1InterfaceRequest `fidl:"12,1" fidl_offset_v1:"12" fidl_handle_subtype:"4" fidl_bounds:"1"`
 }
 
 var _mTestInterface1 = _bindings.CreateLazyMarshaler(TestInterface1{})
@@ -517,7 +517,7 @@ func (msg *Int64Struct) Marshaler() _bindings.Marshaler {
 type TestFuchsiaIoReadAtResponse struct {
 	_    struct{} `fidl:"s" fidl_size_v1:"24" fidl_alignment_v1:"8"`
 	S    int32    `fidl:"0" fidl_offset_v1:"0"`
-	Data []uint8  `fidl:"8,8192" fidl_offset_v1:"8"`
+	Data []uint8  `fidl:"8,8192" fidl_offset_v1:"8" fidl_bounds:"8192"`
 }
 
 var _mTestFuchsiaIoReadAtResponse = _bindings.CreateLazyMarshaler(TestFuchsiaIoReadAtResponse{})
@@ -528,7 +528,7 @@ func (msg *TestFuchsiaIoReadAtResponse) Marshaler() _bindings.Marshaler {
 
 type TestFuchsiaIoWriteAtRequest struct {
 	_      struct{} `fidl:"s" fidl_size_v1:"24" fidl_alignment_v1:"8"`
-	Data   []uint8  `fidl:"0,8192" fidl_offset_v1:"0"`
+	Data   []uint8  `fidl:"0,8192" fidl_offset_v1:"0" fidl_bounds:"8192"`
 	Offset uint64   `fidl:"16" fidl_offset_v1:"16"`
 }
 
@@ -540,7 +540,7 @@ func (msg *TestFuchsiaIoWriteAtRequest) Marshaler() _bindings.Marshaler {
 
 type TestFuchsiaPosixSocketSendMsgRequest struct {
 	_        struct{}  `fidl:"s" fidl_size_v1:"56" fidl_alignment_v1:"8"`
-	Sockaddr []uint8   `fidl:"0,128" fidl_offset_v1:"0"`
+	Sockaddr []uint8   `fidl:"0,128" fidl_offset_v1:"0" fidl_bounds:"128"`
 	Data     [][]uint8 `fidl:"16,," fidl_offset_v1:"16"`
 	Control  []uint8   `fidl:"32," fidl_offset_v1:"32"`
 	Flags    int16     `fidl:"48" fidl_offset_v1:"48"`
@@ -568,7 +568,7 @@ type TestAddEthernetDeviceRequest struct {
 	_               struct{}                `fidl:"s" fidl_size_v1:"64" fidl_alignment_v1:"8"`
 	TopologicalPath string                  `fidl:"0," fidl_offset_v1:"0"`
 	Config          InterfaceConfig         `fidl:"16" fidl_offset_v1:"16"`
-	Device          EthernetDeviceInterface `fidl:"56" fidl_offset_v1:"56"`
+	Device          EthernetDeviceInterface `fidl:"56" fidl_offset_v1:"56" fidl_handle_subtype:"4"`
 }
 
 var _mTestAddEthernetDeviceRequest = _bindings.CreateLazyMarshaler(TestAddEthernetDeviceRequest{})
@@ -582,7 +582,7 @@ type TestPackageResolverResolveRequest struct {
 	PackageUrl   string                         `fidl:"0," fidl_offset_v1:"0"`
 	Selectors    []string                       `fidl:"16,," fidl_offset_v1:"16"`
 	UpdatePolicy UpdatePolicy                   `fidl:"32" fidl_offset_v1:"32"`
-	Dir          EthernetDeviceInterfaceRequest `fidl:"36,0" fidl_offset_v1:"36"`
+	Dir          EthernetDeviceInterfaceRequest `fidl:"36,0" fidl_offset_v1:"36" fidl_handle_subtype:"4" fidl_bounds:"0"`
 }
 
 var _mTestPackageResolverResolveRequest = _bindings.CreateLazyMarshaler(TestPackageResolverResolveRequest{})
@@ -690,9 +690,9 @@ const (
 
 type Union1 struct {
 	I_union1Tag `fidl:"x!" fidl_size_v1:"24" fidl_alignment_v1:"8"`
-	A           [3]int8    `fidl:"1"`
-	B           TestSimple `fidl:"2"`
-	D           float32    `fidl:"3"`
+	A           [3]int8    `fidl:"1" fidl_ordinal:"1"`
+	B           TestSimple `fidl:"2" fidl_ordinal:"2"`
+	D           float32    `fidl:"3" fidl_ordinal:"3"`
 }
 
 func (_m *Union1) Which() I_union1Tag {
@@ -736,6 +736,73 @@ func Union1WithD(d float32) Union1 {
 	return _u
 }
 
+type I_xUnion1Tag uint64
+
+const (
+	XUnion1_unknownData = 0 // 0x00000000
+	XUnion1A            = 1 // 0x00000001
+	XUnion1B            = 2 // 0x00000002
+	XUnion1D            = 3 // 0x00000003
+)
+
+type XUnion1 struct {
+	I_xUnion1Tag  `fidl:"x" fidl_size_v1:"24" fidl_alignment_v1:"8"`
+	I_unknownData []byte
+	A             [3]int8    `fidl:"1" fidl_ordinal:"1"`
+	B             TestSimple `fidl:"2" fidl_ordinal:"2"`
+	D             float32    `fidl:"3" fidl_ordinal:"3"`
+}
+
+func (_m *XUnion1) Which() I_xUnion1Tag {
+	switch _m.I_xUnion1Tag {
+	case 1:
+		return XUnion1A
+	case 2:
+		return XUnion1B
+	case 3:
+		return XUnion1D
+	default:
+		return XUnion1_unknownData
+	}
+}
+
+func (_m *XUnion1) Ordinal() uint64 {
+	return uint64(_m.I_xUnion1Tag)
+}
+
+func (_m *XUnion1) SetA(a [3]int8) {
+	_m.I_xUnion1Tag = XUnion1A
+	_m.A = a
+}
+
+func XUnion1WithA(a [3]int8) XUnion1 {
+	var _u XUnion1
+	_u.SetA(a)
+	return _u
+}
+
+func (_m *XUnion1) SetB(b TestSimple) {
+	_m.I_xUnion1Tag = XUnion1B
+	_m.B = b
+}
+
+func XUnion1WithB(b TestSimple) XUnion1 {
+	var _u XUnion1
+	_u.SetB(b)
+	return _u
+}
+
+func (_m *XUnion1) SetD(d float32) {
+	_m.I_xUnion1Tag = XUnion1D
+	_m.D = d
+}
+
+func XUnion1WithD(d float32) XUnion1 {
+	var _u XUnion1
+	_u.SetD(d)
+	return _u
+}
+
 type I_xUnion1AsUnionTag uint64
 
 const (
@@ -746,9 +813,9 @@ const (
 
 type XUnion1AsUnion struct {
 	I_xUnion1AsUnionTag `fidl:"x!" fidl_size_v1:"24" fidl_alignment_v1:"8"`
-	A                   [3]int8    `fidl:"1"`
-	B                   TestSimple `fidl:"2"`
-	D                   float32    `fidl:"3"`
+	A                   [3]int8    `fidl:"1" fidl_ordinal:"1"`
+	B                   TestSimple `fidl:"2" fidl_ordinal:"2"`
+	D                   float32    `fidl:"3" fidl_ordinal:"3"`
 }
 
 func (_m *XUnion1AsUnion) Which() I_xUnion1AsUnionTag {
@@ -801,8 +868,8 @@ const (
 
 type UnionInsideUnion struct {
 	I_unionInsideUnionTag `fidl:"x!" fidl_size_v1:"24" fidl_alignment_v1:"8"`
-	A                     float32        `fidl:"1"`
-	B                     XUnion1AsUnion `fidl:"2"`
+	A                     float32        `fidl:"1" fidl_ordinal:"1"`
+	B                     XUnion1AsUnion `fidl:"2" fidl_ordinal:"2"`
 }
 
 func (_m *UnionInsideUnion) Which() I_unionInsideUnionTag {
@@ -835,6 +902,114 @@ func UnionInsideUnionWithB(b XUnion1AsUnion) UnionInsideUnion {
 	return _u
 }
 
+type I_xUnionInsideXUnionTag uint64
+
+const (
+	XUnionInsideXUnion_unknownData = 0 // 0x00000000
+	XUnionInsideXUnionA            = 1 // 0x00000001
+	XUnionInsideXUnionB            = 2 // 0x00000002
+)
+
+type XUnionInsideXUnion struct {
+	I_xUnionInsideXUnionTag `fidl:"x" fidl_size_v1:"24" fidl_alignment_v1:"8"`
+	I_unknownData           []byte
+	A                       float32 `fidl:"1" fidl_ordinal:"1"`
+	B                       XUnion1 `fidl:"2" fidl_ordinal:"2"`
+}
+
+func (_m *XUnionInsideXUnion) Which() I_xUnionInsideXUnionTag {
+	switch _m.I_xUnionInsideXUnionTag {
+	case 1:
+		return XUnionInsideXUnionA
+	case 2:
+		return XUnionInsideXUnionB
+	default:
+		return XUnionInsideXUnion_unknownData
+	}
+}
+
+func (_m *XUnionInsideXUnion) Ordinal() uint64 {
+	return uint64(_m.I_xUnionInsideXUnionTag)
+}
+
+func (_m *XUnionInsideXUnion) SetA(a float32) {
+	_m.I_xUnionInsideXUnionTag = XUnionInsideXUnionA
+	_m.A = a
+}
+
+func XUnionInsideXUnionWithA(a float32) XUnionInsideXUnion {
+	var _u XUnionInsideXUnion
+	_u.SetA(a)
+	return _u
+}
+
+func (_m *XUnionInsideXUnion) SetB(b XUnion1) {
+	_m.I_xUnionInsideXUnionTag = XUnionInsideXUnionB
+	_m.B = b
+}
+
+func XUnionInsideXUnionWithB(b XUnion1) XUnionInsideXUnion {
+	var _u XUnionInsideXUnion
+	_u.SetB(b)
+	return _u
+}
+
+type I_strictXUnion1Tag uint64
+
+const (
+	StrictXUnion1A = 1 // 0x00000001
+	StrictXUnion1B = 2 // 0x00000002
+	StrictXUnion1D = 3 // 0x00000003
+)
+
+type StrictXUnion1 struct {
+	I_strictXUnion1Tag `fidl:"x!" fidl_size_v1:"24" fidl_alignment_v1:"8"`
+	A                  [3]int8    `fidl:"1" fidl_ordinal:"1"`
+	B                  TestSimple `fidl:"2" fidl_ordinal:"2"`
+	D                  float32    `fidl:"3" fidl_ordinal:"3"`
+}
+
+func (_m *StrictXUnion1) Which() I_strictXUnion1Tag {
+	return _m.I_strictXUnion1Tag
+}
+
+func (_m *StrictXUnion1) Ordinal() uint64 {
+	return uint64(_m.I_strictXUnion1Tag)
+}
+
+func (_m *StrictXUnion1) SetA(a [3]int8) {
+	_m.I_strictXUnion1Tag = StrictXUnion1A
+	_m.A = a
+}
+
+func StrictXUnion1WithA(a [3]int8) StrictXUnion1 {
+	var _u StrictXUnion1
+	_u.SetA(a)
+	return _u
+}
+
+func (_m *StrictXUnion1) SetB(b TestSimple) {
+	_m.I_strictXUnion1Tag = StrictXUnion1B
+	_m.B = b
+}
+
+func StrictXUnion1WithB(b TestSimple) StrictXUnion1 {
+	var _u StrictXUnion1
+	_u.SetB(b)
+	return _u
+}
+
+func (_m *StrictXUnion1) SetD(d float32) {
+	_m.I_strictXUnion1Tag = StrictXUnion1D
+	_m.D = d
+}
+
+func StrictXUnion1WithD(d float32) StrictXUnion1 {
+	var _u StrictXUnion1
+	_u.SetD(d)
+	return _u
+}
+
 type I_simpleUnionTag uint64
 
 const (
@@ -846,10 +1021,10 @@ const (
 
 type SimpleUnion struct {
 	I_simpleUnionTag `fidl:"x!" fidl_size_v1:"24" fidl_alignment_v1:"8"`
-	I32              int32       `fidl:"1"`
-	I64              int64       `fidl:"2"`
-	S                Int64Struct `fidl:"3"`
-	Str              string      `fidl:"4,"`
+	I32              int32       `fidl:"1" fidl_ordinal:"1"`
+	I64              int64       `fidl:"2" fidl_ordinal:"2"`
+	S                Int64Struct `fidl:"3" fidl_ordinal:"3"`
+	Str              string      `fidl:"4," fidl_ordinal:"4"`
 }
 
 func (_m *SimpleUnion) Which() I_simpleUnionTag {
@@ -913,8 +1088,8 @@ const (
 
 type IpAddressConfig struct {
 	I_ipAddressConfigTag `fidl:"x!" fidl_size_v1:"24" fidl_alignment_v1:"8"`
-	PaddingSize24Align4  [6]uint32 `fidl:"1"`
-	Dhcp                 bool      `fidl:"2"`
+	PaddingSize24Align4  [6]uint32 `fidl:"1" fidl_ordinal:"1"`
+	Dhcp                 bool      `fidl:"2" fidl_ordinal:"2"`
 }
 
 func (_m *IpAddressConfig) Which() I_ipAddressConfigTag {
@@ -947,186 +1122,11 @@ func IpAddressConfigWithDhcp(dhcp bool) IpAddressConfig {
 	return _u
 }
 
-type I_xUnion1Tag uint64
-
-const (
-	XUnion1_unknownData = 0 // 0x00000000
-	XUnion1A            = 1 // 0x00000001
-	XUnion1B            = 2 // 0x00000002
-	XUnion1D            = 3 // 0x00000003
-)
-
-type XUnion1 struct {
-	I_xUnion1Tag  `fidl:"x" fidl_size_v1:"24" fidl_alignment_v1:"8"`
-	I_unknownData []byte
-	A             [3]int8    `fidl:"1"`
-	B             TestSimple `fidl:"2"`
-	D             float32    `fidl:"3"`
-}
-
-func (_m *XUnion1) Which() I_xUnion1Tag {
-	switch _m.I_xUnion1Tag {
-	case 1:
-		return XUnion1A
-	case 2:
-		return XUnion1B
-	case 3:
-		return XUnion1D
-	default:
-		return XUnion1_unknownData
-	}
-}
-
-func (_m *XUnion1) Ordinal() uint64 {
-	return uint64(_m.I_xUnion1Tag)
-}
-
-func (_m *XUnion1) SetA(a [3]int8) {
-	_m.I_xUnion1Tag = XUnion1A
-	_m.A = a
-}
-
-func XUnion1WithA(a [3]int8) XUnion1 {
-	var _u XUnion1
-	_u.SetA(a)
-	return _u
-}
-
-func (_m *XUnion1) SetB(b TestSimple) {
-	_m.I_xUnion1Tag = XUnion1B
-	_m.B = b
-}
-
-func XUnion1WithB(b TestSimple) XUnion1 {
-	var _u XUnion1
-	_u.SetB(b)
-	return _u
-}
-
-func (_m *XUnion1) SetD(d float32) {
-	_m.I_xUnion1Tag = XUnion1D
-	_m.D = d
-}
-
-func XUnion1WithD(d float32) XUnion1 {
-	var _u XUnion1
-	_u.SetD(d)
-	return _u
-}
-
-type I_xUnionInsideXUnionTag uint64
-
-const (
-	XUnionInsideXUnion_unknownData = 0 // 0x00000000
-	XUnionInsideXUnionA            = 1 // 0x00000001
-	XUnionInsideXUnionB            = 2 // 0x00000002
-)
-
-type XUnionInsideXUnion struct {
-	I_xUnionInsideXUnionTag `fidl:"x" fidl_size_v1:"24" fidl_alignment_v1:"8"`
-	I_unknownData           []byte
-	A                       float32 `fidl:"1"`
-	B                       XUnion1 `fidl:"2"`
-}
-
-func (_m *XUnionInsideXUnion) Which() I_xUnionInsideXUnionTag {
-	switch _m.I_xUnionInsideXUnionTag {
-	case 1:
-		return XUnionInsideXUnionA
-	case 2:
-		return XUnionInsideXUnionB
-	default:
-		return XUnionInsideXUnion_unknownData
-	}
-}
-
-func (_m *XUnionInsideXUnion) Ordinal() uint64 {
-	return uint64(_m.I_xUnionInsideXUnionTag)
-}
-
-func (_m *XUnionInsideXUnion) SetA(a float32) {
-	_m.I_xUnionInsideXUnionTag = XUnionInsideXUnionA
-	_m.A = a
-}
-
-func XUnionInsideXUnionWithA(a float32) XUnionInsideXUnion {
-	var _u XUnionInsideXUnion
-	_u.SetA(a)
-	return _u
-}
-
-func (_m *XUnionInsideXUnion) SetB(b XUnion1) {
-	_m.I_xUnionInsideXUnionTag = XUnionInsideXUnionB
-	_m.B = b
-}
-
-func XUnionInsideXUnionWithB(b XUnion1) XUnionInsideXUnion {
-	var _u XUnionInsideXUnion
-	_u.SetB(b)
-	return _u
-}
-
-type I_strictXUnion1Tag uint64
-
-const (
-	StrictXUnion1A = 1 // 0x00000001
-	StrictXUnion1B = 2 // 0x00000002
-	StrictXUnion1D = 3 // 0x00000003
-)
-
-type StrictXUnion1 struct {
-	I_strictXUnion1Tag `fidl:"x!" fidl_size_v1:"24" fidl_alignment_v1:"8"`
-	A                  [3]int8    `fidl:"1"`
-	B                  TestSimple `fidl:"2"`
-	D                  float32    `fidl:"3"`
-}
-
-func (_m *StrictXUnion1) Which() I_strictXUnion1Tag {
-	return _m.I_strictXUnion1Tag
-}
-
-func (_m *StrictXUnion1) Ordinal() uint64 {
-	return uint64(_m.I_strictXUnion1Tag)
-}
-
-func (_m *StrictXUnion1) SetA(a [3]int8) {
-	_m.I_strictXUnion1Tag = StrictXUnion1A
-	_m.A = a
-}
-
-func StrictXUnion1WithA(a [3]int8) StrictXUnion1 {
-	var _u StrictXUnion1
-	_u.SetA(a)
-	return _u
-}
-
-func (_m *StrictXUnion1) SetB(b TestSimple) {
-	_m.I_strictXUnion1Tag = StrictXUnion1B
-	_m.B = b
-}
-
-func StrictXUnion1WithB(b TestSimple) StrictXUnion1 {
-	var _u StrictXUnion1
-	_u.SetB(b)
-	return _u
-}
-
-func (_m *StrictXUnion1) SetD(d float32) {
-	_m.I_strictXUnion1Tag = StrictXUnion1D
-	_m.D = d
-}
-
-func StrictXUnion1WithD(d float32) StrictXUnion1 {
-	var _u StrictXUnion1
-	_u.SetD(d)
-	return _u
-}
-
 type SimpleTable struct {
 	_        struct{} `fidl:"t" fidl_size_v1:"16" fidl_alignment_v1:"8"`
-	X        int64    `fidl:"1"`
+	X        int64    `fidl:"1" fidl_ordinal:"1"`
 	XPresent bool
-	Y        int64 `fidl:"5"`
+	Y        int64 `fidl:"5" fidl_ordinal:"5"`
 	YPresent bool
 }
 
@@ -1180,7 +1180,7 @@ func (u *SimpleTable) ClearY() {
 
 type OlderSimpleTable struct {
 	_        struct{} `fidl:"t" fidl_size_v1:"16" fidl_alignment_v1:"8"`
-	X        int64    `fidl:"1"`
+	X        int64    `fidl:"1" fidl_ordinal:"1"`
 	XPresent bool
 }
 
@@ -1210,11 +1210,11 @@ func (u *OlderSimpleTable) ClearX() {
 
 type NewerSimpleTable struct {
 	_        struct{} `fidl:"t" fidl_size_v1:"16" fidl_alignment_v1:"8"`
-	X        int64    `fidl:"1"`
+	X        int64    `fidl:"1" fidl_ordinal:"1"`
 	XPresent bool
-	Y        int64 `fidl:"5"`
+	Y        int64 `fidl:"5" fidl_ordinal:"5"`
 	YPresent bool
-	Z        int64 `fidl:"6"`
+	Z        int64 `fidl:"6" fidl_ordinal:"6"`
 	ZPresent bool
 }
 
