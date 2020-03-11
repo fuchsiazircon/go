@@ -25,7 +25,7 @@ const (
 
 type MacAddress struct {
 	_      struct{} `fidl:"s" fidl_size_v1:"6" fidl_alignment_v1:"1"`
-	Octets [6]uint8 `fidl:"0" fidl_offset_v1:"0"`
+	Octets [6]uint8 `fidl_offset_v1:"0"`
 }
 
 var _mMacAddress = _bindings.CreateLazyMarshaler(MacAddress{})
@@ -36,9 +36,9 @@ func (msg *MacAddress) Marshaler() _bindings.Marshaler {
 
 type Info struct {
 	_        struct{}   `fidl:"s" fidl_size_v1:"16" fidl_alignment_v1:"4"`
-	Features uint32     `fidl:"0" fidl_offset_v1:"0"`
-	Mtu      uint32     `fidl:"4" fidl_offset_v1:"4"`
-	Mac      MacAddress `fidl:"8" fidl_offset_v1:"8"`
+	Features uint32     `fidl_offset_v1:"0"`
+	Mtu      uint32     `fidl_offset_v1:"4"`
+	Mac      MacAddress `fidl_offset_v1:"8"`
 }
 
 var _mInfo = _bindings.CreateLazyMarshaler(Info{})
@@ -49,10 +49,10 @@ func (msg *Info) Marshaler() _bindings.Marshaler {
 
 type Fifos struct {
 	_       struct{}   `fidl:"s" fidl_size_v1:"16" fidl_alignment_v1:"4"`
-	Rx      _zx.Handle `fidl:"0,0" fidl_offset_v1:"0" fidl_handle_subtype:"19" fidl_handle_rights:"2147483648" fidl_bounds:"0"`
-	Tx      _zx.Handle `fidl:"4,0" fidl_offset_v1:"4" fidl_handle_subtype:"19" fidl_handle_rights:"2147483648" fidl_bounds:"0"`
-	RxDepth uint32     `fidl:"8" fidl_offset_v1:"8"`
-	TxDepth uint32     `fidl:"12" fidl_offset_v1:"12"`
+	Rx      _zx.Handle `fidl_offset_v1:"0" fidl_handle_subtype:"19" fidl_handle_rights:"2147483648" fidl_bounds:"0"`
+	Tx      _zx.Handle `fidl_offset_v1:"4" fidl_handle_subtype:"19" fidl_handle_rights:"2147483648" fidl_bounds:"0"`
+	RxDepth uint32     `fidl_offset_v1:"8"`
+	TxDepth uint32     `fidl_offset_v1:"12"`
 }
 
 var _mFifos = _bindings.CreateLazyMarshaler(Fifos{})
@@ -63,7 +63,7 @@ func (msg *Fifos) Marshaler() _bindings.Marshaler {
 
 type deviceGetInfoResponse struct {
 	_    struct{} `fidl:"s" fidl_size_v1:"16" fidl_alignment_v1:"8"`
-	Info Info     `fidl:"0" fidl_offset_v1:"0"`
+	Info Info     `fidl_offset_v1:"0"`
 }
 
 var _mdeviceGetInfoResponse = _bindings.CreateLazyMarshaler(deviceGetInfoResponse{})
@@ -74,7 +74,7 @@ func (msg *deviceGetInfoResponse) Marshaler() _bindings.Marshaler {
 
 type deviceWithCtxGetInfoResponse struct {
 	_    struct{} `fidl:"s" fidl_size_v1:"16" fidl_alignment_v1:"8"`
-	Info Info     `fidl:"0" fidl_offset_v1:"0"`
+	Info Info     `fidl_offset_v1:"0"`
 }
 
 var _mdeviceWithCtxGetInfoResponse = _bindings.CreateLazyMarshaler(deviceWithCtxGetInfoResponse{})
@@ -85,8 +85,8 @@ func (msg *deviceWithCtxGetInfoResponse) Marshaler() _bindings.Marshaler {
 
 type deviceGetFifosResponse struct {
 	_      struct{} `fidl:"s" fidl_size_v1:"16" fidl_alignment_v1:"8"`
-	Status int32    `fidl:"0" fidl_offset_v1:"0"`
-	Info   *Fifos   `fidl:"8" fidl_offset_v1:"8"`
+	Status int32    `fidl_offset_v1:"0"`
+	Info   *Fifos   `fidl_offset_v1:"8"`
 }
 
 var _mdeviceGetFifosResponse = _bindings.CreateLazyMarshaler(deviceGetFifosResponse{})
@@ -97,8 +97,8 @@ func (msg *deviceGetFifosResponse) Marshaler() _bindings.Marshaler {
 
 type deviceWithCtxGetFifosResponse struct {
 	_      struct{} `fidl:"s" fidl_size_v1:"16" fidl_alignment_v1:"8"`
-	Status int32    `fidl:"0" fidl_offset_v1:"0"`
-	Info   *Fifos   `fidl:"8" fidl_offset_v1:"8"`
+	Status int32    `fidl_offset_v1:"0"`
+	Info   *Fifos   `fidl_offset_v1:"8"`
 }
 
 var _mdeviceWithCtxGetFifosResponse = _bindings.CreateLazyMarshaler(deviceWithCtxGetFifosResponse{})
@@ -109,7 +109,7 @@ func (msg *deviceWithCtxGetFifosResponse) Marshaler() _bindings.Marshaler {
 
 type deviceSetIoBufferRequest struct {
 	_ struct{} `fidl:"s" fidl_size_v1:"8" fidl_alignment_v1:"8"`
-	H _zx.VMO  `fidl:"0,0" fidl_offset_v1:"0" fidl_handle_subtype:"3" fidl_handle_rights:"2147483648" fidl_bounds:"0"`
+	H _zx.VMO  `fidl_offset_v1:"0" fidl_handle_subtype:"3" fidl_handle_rights:"2147483648" fidl_bounds:"0"`
 }
 
 var _mdeviceSetIoBufferRequest = _bindings.CreateLazyMarshaler(deviceSetIoBufferRequest{})
@@ -120,7 +120,7 @@ func (msg *deviceSetIoBufferRequest) Marshaler() _bindings.Marshaler {
 
 type deviceWithCtxSetIoBufferRequest struct {
 	_ struct{} `fidl:"s" fidl_size_v1:"8" fidl_alignment_v1:"8"`
-	H _zx.VMO  `fidl:"0,0" fidl_offset_v1:"0" fidl_handle_subtype:"3" fidl_handle_rights:"2147483648" fidl_bounds:"0"`
+	H _zx.VMO  `fidl_offset_v1:"0" fidl_handle_subtype:"3" fidl_handle_rights:"2147483648" fidl_bounds:"0"`
 }
 
 var _mdeviceWithCtxSetIoBufferRequest = _bindings.CreateLazyMarshaler(deviceWithCtxSetIoBufferRequest{})
@@ -131,7 +131,7 @@ func (msg *deviceWithCtxSetIoBufferRequest) Marshaler() _bindings.Marshaler {
 
 type deviceSetIoBufferResponse struct {
 	_      struct{} `fidl:"s" fidl_size_v1:"8" fidl_alignment_v1:"8"`
-	Status int32    `fidl:"0" fidl_offset_v1:"0"`
+	Status int32    `fidl_offset_v1:"0"`
 }
 
 var _mdeviceSetIoBufferResponse = _bindings.CreateLazyMarshaler(deviceSetIoBufferResponse{})
@@ -142,7 +142,7 @@ func (msg *deviceSetIoBufferResponse) Marshaler() _bindings.Marshaler {
 
 type deviceWithCtxSetIoBufferResponse struct {
 	_      struct{} `fidl:"s" fidl_size_v1:"8" fidl_alignment_v1:"8"`
-	Status int32    `fidl:"0" fidl_offset_v1:"0"`
+	Status int32    `fidl_offset_v1:"0"`
 }
 
 var _mdeviceWithCtxSetIoBufferResponse = _bindings.CreateLazyMarshaler(deviceWithCtxSetIoBufferResponse{})
@@ -153,7 +153,7 @@ func (msg *deviceWithCtxSetIoBufferResponse) Marshaler() _bindings.Marshaler {
 
 type deviceStartResponse struct {
 	_      struct{} `fidl:"s" fidl_size_v1:"8" fidl_alignment_v1:"8"`
-	Status int32    `fidl:"0" fidl_offset_v1:"0"`
+	Status int32    `fidl_offset_v1:"0"`
 }
 
 var _mdeviceStartResponse = _bindings.CreateLazyMarshaler(deviceStartResponse{})
@@ -164,7 +164,7 @@ func (msg *deviceStartResponse) Marshaler() _bindings.Marshaler {
 
 type deviceWithCtxStartResponse struct {
 	_      struct{} `fidl:"s" fidl_size_v1:"8" fidl_alignment_v1:"8"`
-	Status int32    `fidl:"0" fidl_offset_v1:"0"`
+	Status int32    `fidl_offset_v1:"0"`
 }
 
 var _mdeviceWithCtxStartResponse = _bindings.CreateLazyMarshaler(deviceWithCtxStartResponse{})
@@ -175,7 +175,7 @@ func (msg *deviceWithCtxStartResponse) Marshaler() _bindings.Marshaler {
 
 type deviceListenStartResponse struct {
 	_      struct{} `fidl:"s" fidl_size_v1:"8" fidl_alignment_v1:"8"`
-	Status int32    `fidl:"0" fidl_offset_v1:"0"`
+	Status int32    `fidl_offset_v1:"0"`
 }
 
 var _mdeviceListenStartResponse = _bindings.CreateLazyMarshaler(deviceListenStartResponse{})
@@ -186,7 +186,7 @@ func (msg *deviceListenStartResponse) Marshaler() _bindings.Marshaler {
 
 type deviceWithCtxListenStartResponse struct {
 	_      struct{} `fidl:"s" fidl_size_v1:"8" fidl_alignment_v1:"8"`
-	Status int32    `fidl:"0" fidl_offset_v1:"0"`
+	Status int32    `fidl_offset_v1:"0"`
 }
 
 var _mdeviceWithCtxListenStartResponse = _bindings.CreateLazyMarshaler(deviceWithCtxListenStartResponse{})
@@ -197,7 +197,7 @@ func (msg *deviceWithCtxListenStartResponse) Marshaler() _bindings.Marshaler {
 
 type deviceSetClientNameRequest struct {
 	_    struct{} `fidl:"s" fidl_size_v1:"16" fidl_alignment_v1:"8"`
-	Name string   `fidl:"0,16" fidl_offset_v1:"0" fidl_bounds:"16"`
+	Name string   `fidl_offset_v1:"0" fidl_bounds:"16"`
 }
 
 var _mdeviceSetClientNameRequest = _bindings.CreateLazyMarshaler(deviceSetClientNameRequest{})
@@ -208,7 +208,7 @@ func (msg *deviceSetClientNameRequest) Marshaler() _bindings.Marshaler {
 
 type deviceWithCtxSetClientNameRequest struct {
 	_    struct{} `fidl:"s" fidl_size_v1:"16" fidl_alignment_v1:"8"`
-	Name string   `fidl:"0,16" fidl_offset_v1:"0" fidl_bounds:"16"`
+	Name string   `fidl_offset_v1:"0" fidl_bounds:"16"`
 }
 
 var _mdeviceWithCtxSetClientNameRequest = _bindings.CreateLazyMarshaler(deviceWithCtxSetClientNameRequest{})
@@ -219,7 +219,7 @@ func (msg *deviceWithCtxSetClientNameRequest) Marshaler() _bindings.Marshaler {
 
 type deviceSetClientNameResponse struct {
 	_      struct{} `fidl:"s" fidl_size_v1:"8" fidl_alignment_v1:"8"`
-	Status int32    `fidl:"0" fidl_offset_v1:"0"`
+	Status int32    `fidl_offset_v1:"0"`
 }
 
 var _mdeviceSetClientNameResponse = _bindings.CreateLazyMarshaler(deviceSetClientNameResponse{})
@@ -230,7 +230,7 @@ func (msg *deviceSetClientNameResponse) Marshaler() _bindings.Marshaler {
 
 type deviceWithCtxSetClientNameResponse struct {
 	_      struct{} `fidl:"s" fidl_size_v1:"8" fidl_alignment_v1:"8"`
-	Status int32    `fidl:"0" fidl_offset_v1:"0"`
+	Status int32    `fidl_offset_v1:"0"`
 }
 
 var _mdeviceWithCtxSetClientNameResponse = _bindings.CreateLazyMarshaler(deviceWithCtxSetClientNameResponse{})
@@ -241,7 +241,7 @@ func (msg *deviceWithCtxSetClientNameResponse) Marshaler() _bindings.Marshaler {
 
 type deviceGetStatusResponse struct {
 	_            struct{} `fidl:"s" fidl_size_v1:"8" fidl_alignment_v1:"8"`
-	DeviceStatus uint32   `fidl:"0" fidl_offset_v1:"0"`
+	DeviceStatus uint32   `fidl_offset_v1:"0"`
 }
 
 var _mdeviceGetStatusResponse = _bindings.CreateLazyMarshaler(deviceGetStatusResponse{})
@@ -252,7 +252,7 @@ func (msg *deviceGetStatusResponse) Marshaler() _bindings.Marshaler {
 
 type deviceWithCtxGetStatusResponse struct {
 	_            struct{} `fidl:"s" fidl_size_v1:"8" fidl_alignment_v1:"8"`
-	DeviceStatus uint32   `fidl:"0" fidl_offset_v1:"0"`
+	DeviceStatus uint32   `fidl_offset_v1:"0"`
 }
 
 var _mdeviceWithCtxGetStatusResponse = _bindings.CreateLazyMarshaler(deviceWithCtxGetStatusResponse{})
@@ -263,7 +263,7 @@ func (msg *deviceWithCtxGetStatusResponse) Marshaler() _bindings.Marshaler {
 
 type deviceSetPromiscuousModeRequest struct {
 	_       struct{} `fidl:"s" fidl_size_v1:"8" fidl_alignment_v1:"8"`
-	Enabled bool     `fidl:"0" fidl_offset_v1:"0"`
+	Enabled bool     `fidl_offset_v1:"0"`
 }
 
 var _mdeviceSetPromiscuousModeRequest = _bindings.CreateLazyMarshaler(deviceSetPromiscuousModeRequest{})
@@ -274,7 +274,7 @@ func (msg *deviceSetPromiscuousModeRequest) Marshaler() _bindings.Marshaler {
 
 type deviceWithCtxSetPromiscuousModeRequest struct {
 	_       struct{} `fidl:"s" fidl_size_v1:"8" fidl_alignment_v1:"8"`
-	Enabled bool     `fidl:"0" fidl_offset_v1:"0"`
+	Enabled bool     `fidl_offset_v1:"0"`
 }
 
 var _mdeviceWithCtxSetPromiscuousModeRequest = _bindings.CreateLazyMarshaler(deviceWithCtxSetPromiscuousModeRequest{})
@@ -285,7 +285,7 @@ func (msg *deviceWithCtxSetPromiscuousModeRequest) Marshaler() _bindings.Marshal
 
 type deviceSetPromiscuousModeResponse struct {
 	_      struct{} `fidl:"s" fidl_size_v1:"8" fidl_alignment_v1:"8"`
-	Status int32    `fidl:"0" fidl_offset_v1:"0"`
+	Status int32    `fidl_offset_v1:"0"`
 }
 
 var _mdeviceSetPromiscuousModeResponse = _bindings.CreateLazyMarshaler(deviceSetPromiscuousModeResponse{})
@@ -296,7 +296,7 @@ func (msg *deviceSetPromiscuousModeResponse) Marshaler() _bindings.Marshaler {
 
 type deviceWithCtxSetPromiscuousModeResponse struct {
 	_      struct{} `fidl:"s" fidl_size_v1:"8" fidl_alignment_v1:"8"`
-	Status int32    `fidl:"0" fidl_offset_v1:"0"`
+	Status int32    `fidl_offset_v1:"0"`
 }
 
 var _mdeviceWithCtxSetPromiscuousModeResponse = _bindings.CreateLazyMarshaler(deviceWithCtxSetPromiscuousModeResponse{})
@@ -307,7 +307,7 @@ func (msg *deviceWithCtxSetPromiscuousModeResponse) Marshaler() _bindings.Marsha
 
 type deviceConfigMulticastAddMacRequest struct {
 	_    struct{}   `fidl:"s" fidl_size_v1:"8" fidl_alignment_v1:"8"`
-	Addr MacAddress `fidl:"0" fidl_offset_v1:"0"`
+	Addr MacAddress `fidl_offset_v1:"0"`
 }
 
 var _mdeviceConfigMulticastAddMacRequest = _bindings.CreateLazyMarshaler(deviceConfigMulticastAddMacRequest{})
@@ -318,7 +318,7 @@ func (msg *deviceConfigMulticastAddMacRequest) Marshaler() _bindings.Marshaler {
 
 type deviceWithCtxConfigMulticastAddMacRequest struct {
 	_    struct{}   `fidl:"s" fidl_size_v1:"8" fidl_alignment_v1:"8"`
-	Addr MacAddress `fidl:"0" fidl_offset_v1:"0"`
+	Addr MacAddress `fidl_offset_v1:"0"`
 }
 
 var _mdeviceWithCtxConfigMulticastAddMacRequest = _bindings.CreateLazyMarshaler(deviceWithCtxConfigMulticastAddMacRequest{})
@@ -329,7 +329,7 @@ func (msg *deviceWithCtxConfigMulticastAddMacRequest) Marshaler() _bindings.Mars
 
 type deviceConfigMulticastAddMacResponse struct {
 	_      struct{} `fidl:"s" fidl_size_v1:"8" fidl_alignment_v1:"8"`
-	Status int32    `fidl:"0" fidl_offset_v1:"0"`
+	Status int32    `fidl_offset_v1:"0"`
 }
 
 var _mdeviceConfigMulticastAddMacResponse = _bindings.CreateLazyMarshaler(deviceConfigMulticastAddMacResponse{})
@@ -340,7 +340,7 @@ func (msg *deviceConfigMulticastAddMacResponse) Marshaler() _bindings.Marshaler 
 
 type deviceWithCtxConfigMulticastAddMacResponse struct {
 	_      struct{} `fidl:"s" fidl_size_v1:"8" fidl_alignment_v1:"8"`
-	Status int32    `fidl:"0" fidl_offset_v1:"0"`
+	Status int32    `fidl_offset_v1:"0"`
 }
 
 var _mdeviceWithCtxConfigMulticastAddMacResponse = _bindings.CreateLazyMarshaler(deviceWithCtxConfigMulticastAddMacResponse{})
@@ -351,7 +351,7 @@ func (msg *deviceWithCtxConfigMulticastAddMacResponse) Marshaler() _bindings.Mar
 
 type deviceConfigMulticastDeleteMacRequest struct {
 	_    struct{}   `fidl:"s" fidl_size_v1:"8" fidl_alignment_v1:"8"`
-	Addr MacAddress `fidl:"0" fidl_offset_v1:"0"`
+	Addr MacAddress `fidl_offset_v1:"0"`
 }
 
 var _mdeviceConfigMulticastDeleteMacRequest = _bindings.CreateLazyMarshaler(deviceConfigMulticastDeleteMacRequest{})
@@ -362,7 +362,7 @@ func (msg *deviceConfigMulticastDeleteMacRequest) Marshaler() _bindings.Marshale
 
 type deviceWithCtxConfigMulticastDeleteMacRequest struct {
 	_    struct{}   `fidl:"s" fidl_size_v1:"8" fidl_alignment_v1:"8"`
-	Addr MacAddress `fidl:"0" fidl_offset_v1:"0"`
+	Addr MacAddress `fidl_offset_v1:"0"`
 }
 
 var _mdeviceWithCtxConfigMulticastDeleteMacRequest = _bindings.CreateLazyMarshaler(deviceWithCtxConfigMulticastDeleteMacRequest{})
@@ -373,7 +373,7 @@ func (msg *deviceWithCtxConfigMulticastDeleteMacRequest) Marshaler() _bindings.M
 
 type deviceConfigMulticastDeleteMacResponse struct {
 	_      struct{} `fidl:"s" fidl_size_v1:"8" fidl_alignment_v1:"8"`
-	Status int32    `fidl:"0" fidl_offset_v1:"0"`
+	Status int32    `fidl_offset_v1:"0"`
 }
 
 var _mdeviceConfigMulticastDeleteMacResponse = _bindings.CreateLazyMarshaler(deviceConfigMulticastDeleteMacResponse{})
@@ -384,7 +384,7 @@ func (msg *deviceConfigMulticastDeleteMacResponse) Marshaler() _bindings.Marshal
 
 type deviceWithCtxConfigMulticastDeleteMacResponse struct {
 	_      struct{} `fidl:"s" fidl_size_v1:"8" fidl_alignment_v1:"8"`
-	Status int32    `fidl:"0" fidl_offset_v1:"0"`
+	Status int32    `fidl_offset_v1:"0"`
 }
 
 var _mdeviceWithCtxConfigMulticastDeleteMacResponse = _bindings.CreateLazyMarshaler(deviceWithCtxConfigMulticastDeleteMacResponse{})
@@ -395,7 +395,7 @@ func (msg *deviceWithCtxConfigMulticastDeleteMacResponse) Marshaler() _bindings.
 
 type deviceConfigMulticastSetPromiscuousModeRequest struct {
 	_       struct{} `fidl:"s" fidl_size_v1:"8" fidl_alignment_v1:"8"`
-	Enabled bool     `fidl:"0" fidl_offset_v1:"0"`
+	Enabled bool     `fidl_offset_v1:"0"`
 }
 
 var _mdeviceConfigMulticastSetPromiscuousModeRequest = _bindings.CreateLazyMarshaler(deviceConfigMulticastSetPromiscuousModeRequest{})
@@ -406,7 +406,7 @@ func (msg *deviceConfigMulticastSetPromiscuousModeRequest) Marshaler() _bindings
 
 type deviceWithCtxConfigMulticastSetPromiscuousModeRequest struct {
 	_       struct{} `fidl:"s" fidl_size_v1:"8" fidl_alignment_v1:"8"`
-	Enabled bool     `fidl:"0" fidl_offset_v1:"0"`
+	Enabled bool     `fidl_offset_v1:"0"`
 }
 
 var _mdeviceWithCtxConfigMulticastSetPromiscuousModeRequest = _bindings.CreateLazyMarshaler(deviceWithCtxConfigMulticastSetPromiscuousModeRequest{})
@@ -417,7 +417,7 @@ func (msg *deviceWithCtxConfigMulticastSetPromiscuousModeRequest) Marshaler() _b
 
 type deviceConfigMulticastSetPromiscuousModeResponse struct {
 	_      struct{} `fidl:"s" fidl_size_v1:"8" fidl_alignment_v1:"8"`
-	Status int32    `fidl:"0" fidl_offset_v1:"0"`
+	Status int32    `fidl_offset_v1:"0"`
 }
 
 var _mdeviceConfigMulticastSetPromiscuousModeResponse = _bindings.CreateLazyMarshaler(deviceConfigMulticastSetPromiscuousModeResponse{})
@@ -428,7 +428,7 @@ func (msg *deviceConfigMulticastSetPromiscuousModeResponse) Marshaler() _binding
 
 type deviceWithCtxConfigMulticastSetPromiscuousModeResponse struct {
 	_      struct{} `fidl:"s" fidl_size_v1:"8" fidl_alignment_v1:"8"`
-	Status int32    `fidl:"0" fidl_offset_v1:"0"`
+	Status int32    `fidl_offset_v1:"0"`
 }
 
 var _mdeviceWithCtxConfigMulticastSetPromiscuousModeResponse = _bindings.CreateLazyMarshaler(deviceWithCtxConfigMulticastSetPromiscuousModeResponse{})
@@ -439,7 +439,7 @@ func (msg *deviceWithCtxConfigMulticastSetPromiscuousModeResponse) Marshaler() _
 
 type deviceConfigMulticastTestFilterResponse struct {
 	_      struct{} `fidl:"s" fidl_size_v1:"8" fidl_alignment_v1:"8"`
-	Status int32    `fidl:"0" fidl_offset_v1:"0"`
+	Status int32    `fidl_offset_v1:"0"`
 }
 
 var _mdeviceConfigMulticastTestFilterResponse = _bindings.CreateLazyMarshaler(deviceConfigMulticastTestFilterResponse{})
@@ -450,7 +450,7 @@ func (msg *deviceConfigMulticastTestFilterResponse) Marshaler() _bindings.Marsha
 
 type deviceWithCtxConfigMulticastTestFilterResponse struct {
 	_      struct{} `fidl:"s" fidl_size_v1:"8" fidl_alignment_v1:"8"`
-	Status int32    `fidl:"0" fidl_offset_v1:"0"`
+	Status int32    `fidl_offset_v1:"0"`
 }
 
 var _mdeviceWithCtxConfigMulticastTestFilterResponse = _bindings.CreateLazyMarshaler(deviceWithCtxConfigMulticastTestFilterResponse{})
@@ -461,7 +461,7 @@ func (msg *deviceWithCtxConfigMulticastTestFilterResponse) Marshaler() _bindings
 
 type deviceDumpRegistersResponse struct {
 	_      struct{} `fidl:"s" fidl_size_v1:"8" fidl_alignment_v1:"8"`
-	Status int32    `fidl:"0" fidl_offset_v1:"0"`
+	Status int32    `fidl_offset_v1:"0"`
 }
 
 var _mdeviceDumpRegistersResponse = _bindings.CreateLazyMarshaler(deviceDumpRegistersResponse{})
@@ -472,7 +472,7 @@ func (msg *deviceDumpRegistersResponse) Marshaler() _bindings.Marshaler {
 
 type deviceWithCtxDumpRegistersResponse struct {
 	_      struct{} `fidl:"s" fidl_size_v1:"8" fidl_alignment_v1:"8"`
-	Status int32    `fidl:"0" fidl_offset_v1:"0"`
+	Status int32    `fidl_offset_v1:"0"`
 }
 
 var _mdeviceWithCtxDumpRegistersResponse = _bindings.CreateLazyMarshaler(deviceWithCtxDumpRegistersResponse{})
