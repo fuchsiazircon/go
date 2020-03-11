@@ -49,8 +49,8 @@ func (msg *Info) Marshaler() _bindings.Marshaler {
 
 type Fifos struct {
 	_       struct{}   `fidl:"s" fidl_size_v1:"16" fidl_alignment_v1:"4"`
-	Rx      _zx.Handle `fidl:"0,0" fidl_offset_v1:"0" fidl_handle_subtype:"19" fidl_handle_rights:"2147483648"`
-	Tx      _zx.Handle `fidl:"4,0" fidl_offset_v1:"4" fidl_handle_subtype:"19" fidl_handle_rights:"2147483648"`
+	Rx      _zx.Handle `fidl:"0,0" fidl_offset_v1:"0" fidl_handle_subtype:"19" fidl_handle_rights:"2147483648" fidl_bounds:"0"`
+	Tx      _zx.Handle `fidl:"4,0" fidl_offset_v1:"4" fidl_handle_subtype:"19" fidl_handle_rights:"2147483648" fidl_bounds:"0"`
 	RxDepth uint32     `fidl:"8" fidl_offset_v1:"8"`
 	TxDepth uint32     `fidl:"12" fidl_offset_v1:"12"`
 }
@@ -86,7 +86,7 @@ func (msg *deviceWithCtxGetFifosResponse) Marshaler() _bindings.Marshaler {
 
 type deviceWithCtxSetIoBufferRequest struct {
 	_ struct{} `fidl:"s" fidl_size_v1:"8" fidl_alignment_v1:"8"`
-	H _zx.VMO  `fidl:"0,0" fidl_offset_v1:"0" fidl_handle_subtype:"3" fidl_handle_rights:"2147483648"`
+	H _zx.VMO  `fidl:"0,0" fidl_offset_v1:"0" fidl_handle_subtype:"3" fidl_handle_rights:"2147483648" fidl_bounds:"0"`
 }
 
 var _mdeviceWithCtxSetIoBufferRequest = _bindings.CreateLazyMarshaler(deviceWithCtxSetIoBufferRequest{})
@@ -130,7 +130,7 @@ func (msg *deviceWithCtxListenStartResponse) Marshaler() _bindings.Marshaler {
 
 type deviceWithCtxSetClientNameRequest struct {
 	_    struct{} `fidl:"s" fidl_size_v1:"16" fidl_alignment_v1:"8"`
-	Name string   `fidl:"0,16" fidl_offset_v1:"0"`
+	Name string   `fidl:"0,16" fidl_offset_v1:"0" fidl_bounds:"16"`
 }
 
 var _mdeviceWithCtxSetClientNameRequest = _bindings.CreateLazyMarshaler(deviceWithCtxSetClientNameRequest{})
