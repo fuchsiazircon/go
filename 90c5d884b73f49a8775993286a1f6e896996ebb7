@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "a27c29f0_4d5bd274",
+        "filename": "src/syscall/zx/fidl/encoding_new.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 367,
+      "author": {
+        "id": 5100
+      },
+      "writtenOn": "2020-03-12T14:49:07Z",
+      "side": 1,
+      "message": "This changed in peter\u0027s CL - i think you need to resolve merge conflicts",
+      "range": {
+        "startLine": 365,
+        "startChar": 1,
+        "endLine": 367,
+        "endChar": 72
+      },
+      "revId": "90c5d884b73f49a8775993286a1f6e896996ebb7",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    }
+  ]
+}
