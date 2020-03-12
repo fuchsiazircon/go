@@ -132,7 +132,7 @@ struct TestUnion2 {
     vector<Union1?> b;
 };
 
-xunion XUnion1 {
+flexible union XUnion1 {
     1: array<int8>:3 a;
     2: TestSimple b;
     3: float32 d;
@@ -161,7 +161,7 @@ struct UnionInsideUnionStruct {
     UnionInsideUnion u;
 };
 
-xunion XUnionInsideXUnion {
+flexible union XUnionInsideXUnion {
     1: float32 a;
     2: XUnion1 b;
 };
@@ -180,7 +180,7 @@ struct TestXUnion2 {
     vector<XUnion1?> b;
 };
 
-strict xunion StrictXUnion1 {
+union StrictXUnion1 {
     1: array<int8>:3 a;
     2: TestSimple b;
     3: float32 d;
