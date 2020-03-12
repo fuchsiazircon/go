@@ -116,7 +116,7 @@ struct TestStruct2 {
 struct EmptyStruct {
 };
 
-union Union1 {
+strict union Union1 {
     1: array<int8>:3 a;
     2: TestSimple b;
     3: float32 d;
@@ -132,7 +132,7 @@ struct TestUnion2 {
     vector<Union1?> b;
 };
 
-xunion XUnion1 {
+flexible union XUnion1 {
     1: array<int8>:3 a;
     2: TestSimple b;
     3: float32 d;
@@ -142,7 +142,7 @@ struct XUnion1Struct {
     XUnion1 xu;
 };
 
-union XUnion1AsUnion {
+strict union XUnion1AsUnion {
     1: array<int8>:3 a;
     2: TestSimple b;
     3: float32 d;
@@ -152,7 +152,7 @@ struct XUnion1AsUnionStruct {
     XUnion1AsUnion xuau;
 };
 
-union UnionInsideUnion {
+strict union UnionInsideUnion {
     1: float32 a;
     2: XUnion1AsUnion b;
 };
@@ -161,7 +161,7 @@ struct UnionInsideUnionStruct {
     UnionInsideUnion u;
 };
 
-xunion XUnionInsideXUnion {
+flexible union XUnionInsideXUnion {
     1: float32 a;
     2: XUnion1 b;
 };
@@ -180,7 +180,7 @@ struct TestXUnion2 {
     vector<XUnion1?> b;
 };
 
-strict xunion StrictXUnion1 {
+strict union StrictXUnion1 {
     1: array<int8>:3 a;
     2: TestSimple b;
     3: float32 d;
@@ -270,7 +270,7 @@ struct TestWithTableAndInt {
     uint64 foo;
 };
 
-union SimpleUnion {
+strict union SimpleUnion {
     1: int32 i32;
     2: int64 i64;
     3: Int64Struct s;
@@ -310,7 +310,7 @@ struct InterfaceConfig {
     IpAddressConfig ip_address_config;
 };
 
-union IpAddressConfig {
+strict union IpAddressConfig {
     1: array<uint32>:6 padding_size_24_align_4;
     2: bool dhcp;
 };
