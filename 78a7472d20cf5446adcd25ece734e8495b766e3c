@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "b5d70071_ce423b97",
+        "filename": "src/syscall/zx/fidl/interface_test.go",
+        "patchSetId": 8
+      },
+      "lineNbr": 418,
+      "author": {
+        "id": 30935
+      },
+      "writtenOn": "2020-03-17T20:02:04Z",
+      "side": 1,
+      "message": "i thought i left a comment about this but i guess i did not. we need a way to shut these goroutines down.",
+      "range": {
+        "startLine": 417,
+        "startChar": 0,
+        "endLine": 418,
+        "endChar": 14
+      },
+      "revId": "78a7472d20cf5446adcd25ece734e8495b766e3c",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "42e1523e_777d8ce5",
+        "filename": "src/syscall/zx/fidl/interface_test.go",
+        "patchSetId": 8
+      },
+      "lineNbr": 420,
+      "author": {
+        "id": 30935
+      },
+      "writtenOn": "2020-03-17T20:02:04Z",
+      "side": 1,
+      "message": "nit: const",
+      "range": {
+        "startLine": 420,
+        "startChar": 1,
+        "endLine": 420,
+        "endChar": 5
+      },
+      "revId": "78a7472d20cf5446adcd25ece734e8495b766e3c",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    }
+  ]
+}

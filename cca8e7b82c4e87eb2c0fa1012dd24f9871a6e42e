@@ -331,6 +331,30 @@
     },
     {
       "key": {
+        "uuid": "d0558d13_beef3458",
+        "filename": "src/syscall/zx/fidl/interface_test.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 416,
+      "author": {
+        "id": 30935
+      },
+      "writtenOn": "2020-03-17T20:02:04Z",
+      "side": 1,
+      "message": "The problem with this is that I have no idea how the line numbers will be reported on failure. will it report the caller or the lines in here? do you need to call t.Helper()? do you need to make t and argument for that to work?",
+      "parentUuid": "6838d7be_17d6cdcb",
+      "range": {
+        "startLine": 399,
+        "startChar": 0,
+        "endLine": 416,
+        "endChar": 2
+      },
+      "revId": "cca8e7b82c4e87eb2c0fa1012dd24f9871a6e42e",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "b33e1f51_4ec5dfa3",
         "filename": "src/syscall/zx/fidl/interface_test.go",
         "patchSetId": 7
