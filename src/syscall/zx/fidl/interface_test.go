@@ -7,7 +7,6 @@
 package fidl_test
 
 import (
-	"flag"
 	"fmt"
 	"math/rand"
 	"sync"
@@ -16,8 +15,6 @@ import (
 	"syscall/zx/fidl/bindingstest"
 	"testing"
 )
-
-func init() { flag.CommandLine.Set("test.v", "true") }
 
 var _ fidl.Message = (*message)(nil)
 
