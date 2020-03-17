@@ -208,6 +208,24 @@
       "revId": "ae73ab503f1cc80a4462392a0594664ea6950522",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6a45ca46_6a571114",
+        "filename": "src/syscall/zx/fidl/encoding_new.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 370,
+      "author": {
+        "id": 31168
+      },
+      "writtenOn": "2020-03-17T18:37:27Z",
+      "side": 1,
+      "message": "The way we have it right now feels like we\u0027re ignoring errors, whereas using a bool makes this clearer. I see the willingness to reuse the error construction, but I do not think that\u0027s sufficient.",
+      "parentUuid": "6b3c2417_0d714474",
+      "revId": "ae73ab503f1cc80a4462392a0594664ea6950522",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
     }
   ]
 }
