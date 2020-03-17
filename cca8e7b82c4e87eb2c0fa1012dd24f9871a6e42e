@@ -122,6 +122,24 @@
     },
     {
       "key": {
+        "uuid": "18fad8d0_f354ba4c",
+        "filename": "src/syscall/zx/fidl/interface_test.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 374,
+      "author": {
+        "id": 30935
+      },
+      "writtenOn": "2020-03-17T14:17:03Z",
+      "side": 1,
+      "message": "fun fact: it won\u0027t panic, it will segfault. in linux, Go catches the signal and translates it into a panic, but that doesn\u0027t happen in fuchsia.",
+      "parentUuid": "11dfe5cb_720bb6f3",
+      "revId": "cca8e7b82c4e87eb2c0fa1012dd24f9871a6e42e",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "ca51b599_c2a4835e",
         "filename": "src/syscall/zx/fidl/interface_test.go",
         "patchSetId": 7
