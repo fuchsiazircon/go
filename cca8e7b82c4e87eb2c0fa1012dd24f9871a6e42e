@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "d448915c_57313130",
+        "filename": "src/syscall/zx/fidl/bindings.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 18697
+      },
+      "writtenOn": "2020-03-17T18:18:44Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "4f9cd58a_bd4c7fee",
+      "range": {
+        "startLine": 25,
+        "startChar": 1,
+        "endLine": 25,
+        "endChar": 18
+      },
+      "revId": "cca8e7b82c4e87eb2c0fa1012dd24f9871a6e42e",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "ffffca95_82946dec",
         "filename": "src/syscall/zx/fidl/bindings.go",
         "patchSetId": 7
@@ -39,6 +63,24 @@
       "revId": "cca8e7b82c4e87eb2c0fa1012dd24f9871a6e42e",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d656583a_12857b9b",
+        "filename": "src/syscall/zx/fidl/bindings.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 270,
+      "author": {
+        "id": 18697
+      },
+      "writtenOn": "2020-03-17T18:18:44Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ffffca95_82946dec",
+      "revId": "cca8e7b82c4e87eb2c0fa1012dd24f9871a6e42e",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
     },
     {
       "key": {
@@ -65,6 +107,30 @@
     },
     {
       "key": {
+        "uuid": "9cd7ff90_84441d40",
+        "filename": "src/syscall/zx/fidl/bindings.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 277,
+      "author": {
+        "id": 18697
+      },
+      "writtenOn": "2020-03-17T18:18:44Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a1c8723d_cecc7175",
+      "range": {
+        "startLine": 273,
+        "startChar": 0,
+        "endLine": 277,
+        "endChar": 71
+      },
+      "revId": "cca8e7b82c4e87eb2c0fa1012dd24f9871a6e42e",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "b3b6af9c_e9d92389",
         "filename": "src/syscall/zx/fidl/interface_test.go",
         "patchSetId": 7
@@ -88,6 +154,30 @@
     },
     {
       "key": {
+        "uuid": "f2a615c2_c040bd36",
+        "filename": "src/syscall/zx/fidl/interface_test.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 367,
+      "author": {
+        "id": 18697
+      },
+      "writtenOn": "2020-03-17T18:18:44Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b3b6af9c_e9d92389",
+      "range": {
+        "startLine": 367,
+        "startChar": 5,
+        "endLine": 367,
+        "endChar": 21
+      },
+      "revId": "cca8e7b82c4e87eb2c0fa1012dd24f9871a6e42e",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "a2c029f0_ee3534c5",
         "filename": "src/syscall/zx/fidl/interface_test.go",
         "patchSetId": 7
@@ -102,6 +192,24 @@
       "revId": "cca8e7b82c4e87eb2c0fa1012dd24f9871a6e42e",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3a628240_14234a90",
+        "filename": "src/syscall/zx/fidl/interface_test.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 369,
+      "author": {
+        "id": 18697
+      },
+      "writtenOn": "2020-03-17T18:18:44Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a2c029f0_ee3534c5",
+      "revId": "cca8e7b82c4e87eb2c0fa1012dd24f9871a6e42e",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
     },
     {
       "key": {
@@ -158,6 +266,24 @@
     },
     {
       "key": {
+        "uuid": "046d29c2_c43fa7b4",
+        "filename": "src/syscall/zx/fidl/interface_test.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 374,
+      "author": {
+        "id": 18697
+      },
+      "writtenOn": "2020-03-17T18:18:44Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "45e1e7d8_a695160f",
+      "revId": "cca8e7b82c4e87eb2c0fa1012dd24f9871a6e42e",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "ca51b599_c2a4835e",
         "filename": "src/syscall/zx/fidl/interface_test.go",
         "patchSetId": 7
@@ -169,6 +295,30 @@
       "writtenOn": "2020-03-17T13:32:03Z",
       "side": 1,
       "message": "can you make this a freestanding function rather than a closure?",
+      "range": {
+        "startLine": 399,
+        "startChar": 0,
+        "endLine": 416,
+        "endChar": 2
+      },
+      "revId": "cca8e7b82c4e87eb2c0fa1012dd24f9871a6e42e",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6838d7be_17d6cdcb",
+        "filename": "src/syscall/zx/fidl/interface_test.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 416,
+      "author": {
+        "id": 18697
+      },
+      "writtenOn": "2020-03-17T18:18:44Z",
+      "side": 1,
+      "message": "Why? IMO it\u0027s slightly better to have it inline - no references to it available in the outer scope, and the reader can read linearly.",
+      "parentUuid": "ca51b599_c2a4835e",
       "range": {
         "startLine": 399,
         "startChar": 0,
@@ -198,6 +348,24 @@
     },
     {
       "key": {
+        "uuid": "53dadaba_9e2cfca8",
+        "filename": "src/syscall/zx/fidl/interface_test.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 423,
+      "author": {
+        "id": 18697
+      },
+      "writtenOn": "2020-03-17T18:18:44Z",
+      "side": 1,
+      "message": "I think that could also work, but the property I care about is that starving one dispatcher of worker goroutines doesn\u0027t starve the other.\nIsn\u0027t the nextWaitID also an implementation detail that happens to correspond to this property now but might change later?\n\nI called one method from the other now because I thought it was elegant, but at the cost of some complexity I could also more directly leave the first implementor of Echo blocked (with a channel receive or something similar), call Echo on the other implementor (proving that dispatch can still happen even when the other goroutines are tied up), and then unblock the first implementor with a channel send and assert that we get the response we expect.\n\nWhat do you think? That\u0027s even longer than the current test but maybe more likely to remain correct over time as implementation details change.",
+      "parentUuid": "b33e1f51_4ec5dfa3",
+      "revId": "cca8e7b82c4e87eb2c0fa1012dd24f9871a6e42e",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "4b034d19_55913906",
         "filename": "src/syscall/zx/fidl/interface_test.go",
         "patchSetId": 7
@@ -218,6 +386,30 @@
       "revId": "cca8e7b82c4e87eb2c0fa1012dd24f9871a6e42e",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ca17c368_b7f6f7c6",
+        "filename": "src/syscall/zx/fidl/interface_test.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 435,
+      "author": {
+        "id": 18697
+      },
+      "writtenOn": "2020-03-17T18:18:44Z",
+      "side": 1,
+      "message": "Vestigial - fixed.",
+      "parentUuid": "4b034d19_55913906",
+      "range": {
+        "startLine": 435,
+        "startChar": 18,
+        "endLine": 435,
+        "endChar": 31
+      },
+      "revId": "cca8e7b82c4e87eb2c0fa1012dd24f9871a6e42e",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
     }
   ]
 }
