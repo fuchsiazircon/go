@@ -18,8 +18,6 @@ import (
 	. "syscall/zx/fidl/bindingstest"
 )
 
-func init() { flag.CommandLine.Set("test.v", "true") }
-
 type Test1Impl struct{}
 
 func (t *Test1Impl) Echo(s *string) (*string, error) {

@@ -17,8 +17,6 @@ import (
 	"testing"
 )
 
-func init() { flag.CommandLine.Set("test.v", "true") }
-
 var _ fidl.Message = (*message)(nil)
 
 type message struct {
