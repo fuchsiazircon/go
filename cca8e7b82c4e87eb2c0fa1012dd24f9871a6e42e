@@ -25,6 +25,23 @@
     },
     {
       "key": {
+        "uuid": "ffffca95_82946dec",
+        "filename": "src/syscall/zx/fidl/bindings.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 270,
+      "author": {
+        "id": 31168
+      },
+      "writtenOn": "2020-03-17T14:05:56Z",
+      "side": 1,
+      "message": "Wouldn\u0027t it be easier to initialize the dispatcher here, and then require that AddToDispatcher always receives a non-nil dispatcher?",
+      "revId": "cca8e7b82c4e87eb2c0fa1012dd24f9871a6e42e",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "a1c8723d_cecc7175",
         "filename": "src/syscall/zx/fidl/bindings.go",
         "patchSetId": 7
@@ -71,6 +88,40 @@
     },
     {
       "key": {
+        "uuid": "a2c029f0_ee3534c5",
+        "filename": "src/syscall/zx/fidl/interface_test.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 369,
+      "author": {
+        "id": 31168
+      },
+      "writtenOn": "2020-03-17T14:05:56Z",
+      "side": 1,
+      "message": "Since you\u0027re not using `noResponseStub`, and `emptyResponseStub`, how about simply panicking in those calls, rather than have overridable stubs?",
+      "revId": "cca8e7b82c4e87eb2c0fa1012dd24f9871a6e42e",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "11dfe5cb_720bb6f3",
+        "filename": "src/syscall/zx/fidl/interface_test.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 374,
+      "author": {
+        "id": 31168
+      },
+      "writtenOn": "2020-03-17T14:05:56Z",
+      "side": 1,
+      "message": "Here, why not directly call `echoStub`? If it is not set, it\u0027ll panic.",
+      "revId": "cca8e7b82c4e87eb2c0fa1012dd24f9871a6e42e",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "ca51b599_c2a4835e",
         "filename": "src/syscall/zx/fidl/interface_test.go",
         "patchSetId": 7
@@ -88,6 +139,23 @@
         "endLine": 416,
         "endChar": 2
       },
+      "revId": "cca8e7b82c4e87eb2c0fa1012dd24f9871a6e42e",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b33e1f51_4ec5dfa3",
+        "filename": "src/syscall/zx/fidl/interface_test.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 423,
+      "author": {
+        "id": 31168
+      },
+      "writtenOn": "2020-03-17T14:05:56Z",
+      "side": 1,
+      "message": "Wouldn\u0027t that rely on the specific implementation of the dispatcher at the present moment?\n\nOne observable property of a dispatcher is the `nextWaitID`. Have you considered exposing it for testing purposes only, e.g. `ReadNextWaitIDForTesting()`? Then you can call echo on one dispatcher, observe that the next wait id increases, but hasn\u0027t changed for the other dispatcher, and vice-versa with the second dispatcher. That would also remove the need from having a configurable echo implementation, which would shorten this test a lot.",
       "revId": "cca8e7b82c4e87eb2c0fa1012dd24f9871a6e42e",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
       "unresolved": true
