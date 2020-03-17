@@ -1,0 +1,119 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "4f9cd58a_bd4c7fee",
+        "filename": "src/syscall/zx/fidl/bindings.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 30935
+      },
+      "writtenOn": "2020-03-17T13:32:03Z",
+      "side": 1,
+      "message": "CI is crashing on what looks like NPE in CancelWait. My guess is that now that you\u0027re doing initialization lazily via a sync.Once, you need to initialize here.\n\nIt might make sense to make `defaultDispatcher` a function that initializes and then returns the default dispatcher, rather than relying on manual Init calls in a handful of places.",
+      "range": {
+        "startLine": 25,
+        "startChar": 1,
+        "endLine": 25,
+        "endChar": 18
+      },
+      "revId": "cca8e7b82c4e87eb2c0fa1012dd24f9871a6e42e",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a1c8723d_cecc7175",
+        "filename": "src/syscall/zx/fidl/bindings.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 277,
+      "author": {
+        "id": 30935
+      },
+      "writtenOn": "2020-03-17T13:32:03Z",
+      "side": 1,
+      "message": "i don\u0027t think we need to repeat the doc comment; the comment on Add can be written in terms of this one.",
+      "range": {
+        "startLine": 273,
+        "startChar": 0,
+        "endLine": 277,
+        "endChar": 71
+      },
+      "revId": "cca8e7b82c4e87eb2c0fa1012dd24f9871a6e42e",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b3b6af9c_e9d92389",
+        "filename": "src/syscall/zx/fidl/interface_test.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 367,
+      "author": {
+        "id": 30935
+      },
+      "writtenOn": "2020-03-17T13:32:03Z",
+      "side": 1,
+      "message": "can you add a static assertion for the interface this implements?",
+      "range": {
+        "startLine": 367,
+        "startChar": 5,
+        "endLine": 367,
+        "endChar": 21
+      },
+      "revId": "cca8e7b82c4e87eb2c0fa1012dd24f9871a6e42e",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ca51b599_c2a4835e",
+        "filename": "src/syscall/zx/fidl/interface_test.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 416,
+      "author": {
+        "id": 30935
+      },
+      "writtenOn": "2020-03-17T13:32:03Z",
+      "side": 1,
+      "message": "can you make this a freestanding function rather than a closure?",
+      "range": {
+        "startLine": 399,
+        "startChar": 0,
+        "endLine": 416,
+        "endChar": 2
+      },
+      "revId": "cca8e7b82c4e87eb2c0fa1012dd24f9871a6e42e",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4b034d19_55913906",
+        "filename": "src/syscall/zx/fidl/interface_test.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 435,
+      "author": {
+        "id": 30935
+      },
+      "writtenOn": "2020-03-17T13:32:03Z",
+      "side": 1,
+      "message": "why %v?",
+      "range": {
+        "startLine": 435,
+        "startChar": 18,
+        "endLine": 435,
+        "endChar": 31
+      },
+      "revId": "cca8e7b82c4e87eb2c0fa1012dd24f9871a6e42e",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    }
+  ]
+}
