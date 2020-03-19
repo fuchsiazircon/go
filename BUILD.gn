@@ -77,6 +77,10 @@ go_test("go_pprof_test") {
   gopackages = [ "runtime/pprof" ]
 }
 
+go_test("go_zx_test") {
+  gopackages = [ "syscall/zx" ]
+}
+
 go_test("go_zxwait_test") {
   gopackages = [ "syscall/zx/zxwait" ]
 }
@@ -96,6 +100,7 @@ test_package("go_stdlib_tests") {
     ":go_net_test",
     ":go_os_test",
     ":go_pprof_test",
+    ":go_zx_test",
     ":go_zxwait_test",
   ]
 
@@ -123,6 +128,10 @@ test_package("go_stdlib_tests") {
 
       # TODO(47563): deflake and re-enable.
       disabled = true
+    },
+    {
+      name = "go_zx_test"
+      environments = [ qemu_env ]
     },
     {
       name = "go_zxwait_test"

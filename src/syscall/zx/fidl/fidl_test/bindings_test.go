@@ -190,7 +190,7 @@ func TestEcho(t *testing.T) {
 		if err != nil {
 			t.Fatal(err)
 		}
-		if !handleInfo.Rights.ProperSupersetOf(expectedRights) {
+		if !handleInfo.Rights.StrictSupersetOf(expectedRights) {
 			t.Fatalf("expected to initially have strictly more rights than the reduced right set")
 		}
 		rights, err := client.EchoHandleRights(Background(), port)
