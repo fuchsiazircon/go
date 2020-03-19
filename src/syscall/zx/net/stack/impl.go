@@ -135,7 +135,7 @@ func (x LogLevelFilter) String() string {
 
 type StackAddEthernetInterfaceResponse struct {
 	_  struct{} `fidl:"s" fidl_size_v1:"8" fidl_alignment_v1:"8"`
-	Id uint64   `fidl:"0" fidl_offset_v1:"0"`
+	Id uint64   `fidl_offset_v1:"0"`
 }
 
 var _mStackAddEthernetInterfaceResponse = _bindings.CreateLazyMarshaler(StackAddEthernetInterfaceResponse{})
@@ -156,7 +156,7 @@ func (msg *StackDelEthernetInterfaceResponse) Marshaler() _bindings.Marshaler {
 
 type StackGetInterfaceInfoResponse struct {
 	_    struct{}      `fidl:"s" fidl_size_v1:"96" fidl_alignment_v1:"8"`
-	Info InterfaceInfo `fidl:"0" fidl_offset_v1:"0"`
+	Info InterfaceInfo `fidl_offset_v1:"0"`
 }
 
 var _mStackGetInterfaceInfoResponse = _bindings.CreateLazyMarshaler(StackGetInterfaceInfoResponse{})
@@ -258,9 +258,9 @@ func (msg *LogSetLogLevelResponse) Marshaler() _bindings.Marshaler {
 type InterfaceAddress struct {
 	_ struct{} `fidl:"s" fidl_size_v1:"32" fidl_alignment_v1:"8"`
 	// The IP address of the interface.
-	IpAddress fuchsianet.IpAddress `fidl:"0" fidl_offset_v1:"0"`
+	IpAddress fuchsianet.IpAddress `fidl_offset_v1:"0"`
 	// The length of the network portion of the interface IP address.
-	PrefixLen uint8 `fidl:"24" fidl_offset_v1:"24"`
+	PrefixLen uint8 `fidl_offset_v1:"24"`
 }
 
 var _mInterfaceAddress = _bindings.CreateLazyMarshaler(InterfaceAddress{})
@@ -274,9 +274,9 @@ type InterfaceInfo struct {
 	// An opaque identifier for the interface, assigned by the stack.
 	// This identifier will never be 0, and will not be reused even if the device is removed and
 	// subsequently re-added. It is not stable across netstack instances.
-	Id uint64 `fidl:"0" fidl_offset_v1:"0"`
+	Id uint64 `fidl_offset_v1:"0"`
 	// All info of an interface except the interface name.
-	Properties InterfaceProperties `fidl:"8" fidl_offset_v1:"8"`
+	Properties InterfaceProperties `fidl_offset_v1:"8"`
 }
 
 var _mInterfaceInfo = _bindings.CreateLazyMarshaler(InterfaceInfo{})
@@ -288,26 +288,26 @@ func (msg *InterfaceInfo) Marshaler() _bindings.Marshaler {
 type InterfaceProperties struct {
 	_ struct{} `fidl:"s" fidl_size_v1:"88" fidl_alignment_v1:"8"`
 	// Human friendly name of the interface. eg. eth001, wlanx35.
-	Name string `fidl:"0,15" fidl_offset_v1:"0"`
+	Name string `fidl_offset_v1:"0" fidl_bounds:"15"`
 	// The topological path to the device, representing a stable identifier for the interface
 	// hardware.
-	Topopath string `fidl:"16,255" fidl_offset_v1:"16"`
+	Topopath string `fidl_offset_v1:"16" fidl_bounds:"255"`
 	// An unstable file path corresponding to the interface. Used in watching the creation
 	// and destruction of the interface, or in accessing the interface using netdump.
-	Filepath string `fidl:"32,255" fidl_offset_v1:"32"`
+	Filepath string `fidl_offset_v1:"32" fidl_bounds:"255"`
 	// The MAC address of the interface, if available.
-	Mac *fuchsiahardwareethernet.MacAddress `fidl:"48" fidl_offset_v1:"48"`
+	Mac *fuchsiahardwareethernet.MacAddress `fidl_offset_v1:"48"`
 	// The maximum transmission unit for the interface in bytes.
-	Mtu uint32 `fidl:"56" fidl_offset_v1:"56"`
+	Mtu uint32 `fidl_offset_v1:"56"`
 	// The features present on the interface, as a bitfield. Valid flags are
 	// fuchsia.hardware.ethernet.`INFO_FEATURE_*`.
-	Features uint32 `fidl:"60" fidl_offset_v1:"60"`
+	Features uint32 `fidl_offset_v1:"60"`
 	// The administrative status of the interface.
-	AdministrativeStatus AdministrativeStatus `fidl:"64" fidl_offset_v1:"64"`
+	AdministrativeStatus AdministrativeStatus `fidl_offset_v1:"64"`
 	// The physical link status of the interface.
-	PhysicalStatus PhysicalStatus `fidl:"68" fidl_offset_v1:"68"`
+	PhysicalStatus PhysicalStatus `fidl_offset_v1:"68"`
 	// The list of addresses currently assigned to the interface.
-	Addresses []InterfaceAddress `fidl:"72,255" fidl_offset_v1:"72"`
+	Addresses []InterfaceAddress `fidl_offset_v1:"72" fidl_bounds:"255"`
 }
 
 var _mInterfaceProperties = _bindings.CreateLazyMarshaler(InterfaceProperties{})
@@ -320,9 +320,9 @@ func (msg *InterfaceProperties) Marshaler() _bindings.Marshaler {
 type ForwardingEntry struct {
 	_ struct{} `fidl:"s" fidl_size_v1:"56" fidl_alignment_v1:"8"`
 	// The subnet is the key for the entry in the table.
-	Subnet fuchsianet.Subnet `fidl:"0" fidl_offset_v1:"0"`
+	Subnet fuchsianet.Subnet `fidl_offset_v1:"0"`
 	// The destination that will receive the forwarded packet.
-	Destination ForwardingDestination `fidl:"32" fidl_offset_v1:"32"`
+	Destination ForwardingDestination `fidl_offset_v1:"32"`
 }
 
 var _mForwardingEntry = _bindings.CreateLazyMarshaler(ForwardingEntry{})
@@ -334,9 +334,9 @@ func (msg *ForwardingEntry) Marshaler() _bindings.Marshaler {
 type InterfaceStatusChange struct {
 	_ struct{} `fidl:"s" fidl_size_v1:"32" fidl_alignment_v1:"8"`
 	// The opaque identifier of the device that had its status change.
-	Id uint64 `fidl:"0" fidl_offset_v1:"0"`
+	Id uint64 `fidl_offset_v1:"0"`
 	// The new status.
-	Status InterfaceStatus `fidl:"8" fidl_offset_v1:"8"`
+	Status InterfaceStatus `fidl_offset_v1:"8"`
 }
 
 var _mInterfaceStatusChange = _bindings.CreateLazyMarshaler(InterfaceStatusChange{})
@@ -347,8 +347,8 @@ func (msg *InterfaceStatusChange) Marshaler() _bindings.Marshaler {
 
 type stackWithCtxAddEthernetInterfaceRequest struct {
 	_               struct{}                                       `fidl:"s" fidl_size_v1:"24" fidl_alignment_v1:"8"`
-	TopologicalPath string                                         `fidl:"0,255" fidl_offset_v1:"0"`
-	Device          fuchsiahardwareethernet.DeviceWithCtxInterface `fidl:"16" fidl_offset_v1:"16" fidl_handle_subtype:"4"`
+	TopologicalPath string                                         `fidl_offset_v1:"0" fidl_bounds:"255"`
+	Device          fuchsiahardwareethernet.DeviceWithCtxInterface `fidl_offset_v1:"16" fidl_handle_subtype:"4"`
 }
 
 var _mstackWithCtxAddEthernetInterfaceRequest = _bindings.CreateLazyMarshaler(stackWithCtxAddEthernetInterfaceRequest{})
@@ -359,7 +359,7 @@ func (msg *stackWithCtxAddEthernetInterfaceRequest) Marshaler() _bindings.Marsha
 
 type stackWithCtxAddEthernetInterfaceResponse struct {
 	_      struct{}                        `fidl:"s" fidl_size_v1:"24" fidl_alignment_v1:"8"`
-	Result StackAddEthernetInterfaceResult `fidl:"0" fidl_offset_v1:"0"`
+	Result StackAddEthernetInterfaceResult `fidl_offset_v1:"0"`
 }
 
 var _mstackWithCtxAddEthernetInterfaceResponse = _bindings.CreateLazyMarshaler(stackWithCtxAddEthernetInterfaceResponse{})
@@ -370,7 +370,7 @@ func (msg *stackWithCtxAddEthernetInterfaceResponse) Marshaler() _bindings.Marsh
 
 type stackWithCtxDelEthernetInterfaceRequest struct {
 	_  struct{} `fidl:"s" fidl_size_v1:"8" fidl_alignment_v1:"8"`
-	Id uint64   `fidl:"0" fidl_offset_v1:"0"`
+	Id uint64   `fidl_offset_v1:"0"`
 }
 
 var _mstackWithCtxDelEthernetInterfaceRequest = _bindings.CreateLazyMarshaler(stackWithCtxDelEthernetInterfaceRequest{})
@@ -381,7 +381,7 @@ func (msg *stackWithCtxDelEthernetInterfaceRequest) Marshaler() _bindings.Marsha
 
 type stackWithCtxDelEthernetInterfaceResponse struct {
 	_      struct{}                        `fidl:"s" fidl_size_v1:"24" fidl_alignment_v1:"8"`
-	Result StackDelEthernetInterfaceResult `fidl:"0" fidl_offset_v1:"0"`
+	Result StackDelEthernetInterfaceResult `fidl_offset_v1:"0"`
 }
 
 var _mstackWithCtxDelEthernetInterfaceResponse = _bindings.CreateLazyMarshaler(stackWithCtxDelEthernetInterfaceResponse{})
@@ -392,7 +392,7 @@ func (msg *stackWithCtxDelEthernetInterfaceResponse) Marshaler() _bindings.Marsh
 
 type stackWithCtxListInterfacesResponse struct {
 	_   struct{}        `fidl:"s" fidl_size_v1:"16" fidl_alignment_v1:"8"`
-	Ifs []InterfaceInfo `fidl:"0,255" fidl_offset_v1:"0"`
+	Ifs []InterfaceInfo `fidl_offset_v1:"0" fidl_bounds:"255"`
 }
 
 var _mstackWithCtxListInterfacesResponse = _bindings.CreateLazyMarshaler(stackWithCtxListInterfacesResponse{})
@@ -403,7 +403,7 @@ func (msg *stackWithCtxListInterfacesResponse) Marshaler() _bindings.Marshaler {
 
 type stackWithCtxGetInterfaceInfoRequest struct {
 	_  struct{} `fidl:"s" fidl_size_v1:"8" fidl_alignment_v1:"8"`
-	Id uint64   `fidl:"0" fidl_offset_v1:"0"`
+	Id uint64   `fidl_offset_v1:"0"`
 }
 
 var _mstackWithCtxGetInterfaceInfoRequest = _bindings.CreateLazyMarshaler(stackWithCtxGetInterfaceInfoRequest{})
@@ -414,7 +414,7 @@ func (msg *stackWithCtxGetInterfaceInfoRequest) Marshaler() _bindings.Marshaler 
 
 type stackWithCtxGetInterfaceInfoResponse struct {
 	_      struct{}                    `fidl:"s" fidl_size_v1:"24" fidl_alignment_v1:"8"`
-	Result StackGetInterfaceInfoResult `fidl:"0" fidl_offset_v1:"0"`
+	Result StackGetInterfaceInfoResult `fidl_offset_v1:"0"`
 }
 
 var _mstackWithCtxGetInterfaceInfoResponse = _bindings.CreateLazyMarshaler(stackWithCtxGetInterfaceInfoResponse{})
@@ -425,7 +425,7 @@ func (msg *stackWithCtxGetInterfaceInfoResponse) Marshaler() _bindings.Marshaler
 
 type stackWithCtxEnableInterfaceRequest struct {
 	_  struct{} `fidl:"s" fidl_size_v1:"8" fidl_alignment_v1:"8"`
-	Id uint64   `fidl:"0" fidl_offset_v1:"0"`
+	Id uint64   `fidl_offset_v1:"0"`
 }
 
 var _mstackWithCtxEnableInterfaceRequest = _bindings.CreateLazyMarshaler(stackWithCtxEnableInterfaceRequest{})
@@ -436,7 +436,7 @@ func (msg *stackWithCtxEnableInterfaceRequest) Marshaler() _bindings.Marshaler {
 
 type stackWithCtxEnableInterfaceResponse struct {
 	_      struct{}                   `fidl:"s" fidl_size_v1:"24" fidl_alignment_v1:"8"`
-	Result StackEnableInterfaceResult `fidl:"0" fidl_offset_v1:"0"`
+	Result StackEnableInterfaceResult `fidl_offset_v1:"0"`
 }
 
 var _mstackWithCtxEnableInterfaceResponse = _bindings.CreateLazyMarshaler(stackWithCtxEnableInterfaceResponse{})
@@ -447,7 +447,7 @@ func (msg *stackWithCtxEnableInterfaceResponse) Marshaler() _bindings.Marshaler 
 
 type stackWithCtxDisableInterfaceRequest struct {
 	_  struct{} `fidl:"s" fidl_size_v1:"8" fidl_alignment_v1:"8"`
-	Id uint64   `fidl:"0" fidl_offset_v1:"0"`
+	Id uint64   `fidl_offset_v1:"0"`
 }
 
 var _mstackWithCtxDisableInterfaceRequest = _bindings.CreateLazyMarshaler(stackWithCtxDisableInterfaceRequest{})
@@ -458,7 +458,7 @@ func (msg *stackWithCtxDisableInterfaceRequest) Marshaler() _bindings.Marshaler 
 
 type stackWithCtxDisableInterfaceResponse struct {
 	_      struct{}                    `fidl:"s" fidl_size_v1:"24" fidl_alignment_v1:"8"`
-	Result StackDisableInterfaceResult `fidl:"0" fidl_offset_v1:"0"`
+	Result StackDisableInterfaceResult `fidl_offset_v1:"0"`
 }
 
 var _mstackWithCtxDisableInterfaceResponse = _bindings.CreateLazyMarshaler(stackWithCtxDisableInterfaceResponse{})
@@ -469,8 +469,8 @@ func (msg *stackWithCtxDisableInterfaceResponse) Marshaler() _bindings.Marshaler
 
 type stackWithCtxAddInterfaceAddressRequest struct {
 	_    struct{}         `fidl:"s" fidl_size_v1:"40" fidl_alignment_v1:"8"`
-	Id   uint64           `fidl:"0" fidl_offset_v1:"0"`
-	Addr InterfaceAddress `fidl:"8" fidl_offset_v1:"8"`
+	Id   uint64           `fidl_offset_v1:"0"`
+	Addr InterfaceAddress `fidl_offset_v1:"8"`
 }
 
 var _mstackWithCtxAddInterfaceAddressRequest = _bindings.CreateLazyMarshaler(stackWithCtxAddInterfaceAddressRequest{})
@@ -481,7 +481,7 @@ func (msg *stackWithCtxAddInterfaceAddressRequest) Marshaler() _bindings.Marshal
 
 type stackWithCtxAddInterfaceAddressResponse struct {
 	_      struct{}                       `fidl:"s" fidl_size_v1:"24" fidl_alignment_v1:"8"`
-	Result StackAddInterfaceAddressResult `fidl:"0" fidl_offset_v1:"0"`
+	Result StackAddInterfaceAddressResult `fidl_offset_v1:"0"`
 }
 
 var _mstackWithCtxAddInterfaceAddressResponse = _bindings.CreateLazyMarshaler(stackWithCtxAddInterfaceAddressResponse{})
@@ -492,8 +492,8 @@ func (msg *stackWithCtxAddInterfaceAddressResponse) Marshaler() _bindings.Marsha
 
 type stackWithCtxDelInterfaceAddressRequest struct {
 	_    struct{}         `fidl:"s" fidl_size_v1:"40" fidl_alignment_v1:"8"`
-	Id   uint64           `fidl:"0" fidl_offset_v1:"0"`
-	Addr InterfaceAddress `fidl:"8" fidl_offset_v1:"8"`
+	Id   uint64           `fidl_offset_v1:"0"`
+	Addr InterfaceAddress `fidl_offset_v1:"8"`
 }
 
 var _mstackWithCtxDelInterfaceAddressRequest = _bindings.CreateLazyMarshaler(stackWithCtxDelInterfaceAddressRequest{})
@@ -504,7 +504,7 @@ func (msg *stackWithCtxDelInterfaceAddressRequest) Marshaler() _bindings.Marshal
 
 type stackWithCtxDelInterfaceAddressResponse struct {
 	_      struct{}                       `fidl:"s" fidl_size_v1:"24" fidl_alignment_v1:"8"`
-	Result StackDelInterfaceAddressResult `fidl:"0" fidl_offset_v1:"0"`
+	Result StackDelInterfaceAddressResult `fidl_offset_v1:"0"`
 }
 
 var _mstackWithCtxDelInterfaceAddressResponse = _bindings.CreateLazyMarshaler(stackWithCtxDelInterfaceAddressResponse{})
@@ -515,7 +515,7 @@ func (msg *stackWithCtxDelInterfaceAddressResponse) Marshaler() _bindings.Marsha
 
 type stackWithCtxGetForwardingTableResponse struct {
 	_     struct{}          `fidl:"s" fidl_size_v1:"16" fidl_alignment_v1:"8"`
-	Table []ForwardingEntry `fidl:"0," fidl_offset_v1:"0"`
+	Table []ForwardingEntry `fidl_offset_v1:"0" fidl_bounds:""`
 }
 
 var _mstackWithCtxGetForwardingTableResponse = _bindings.CreateLazyMarshaler(stackWithCtxGetForwardingTableResponse{})
@@ -526,7 +526,7 @@ func (msg *stackWithCtxGetForwardingTableResponse) Marshaler() _bindings.Marshal
 
 type stackWithCtxAddForwardingEntryRequest struct {
 	_     struct{}        `fidl:"s" fidl_size_v1:"56" fidl_alignment_v1:"8"`
-	Entry ForwardingEntry `fidl:"0" fidl_offset_v1:"0"`
+	Entry ForwardingEntry `fidl_offset_v1:"0"`
 }
 
 var _mstackWithCtxAddForwardingEntryRequest = _bindings.CreateLazyMarshaler(stackWithCtxAddForwardingEntryRequest{})
@@ -537,7 +537,7 @@ func (msg *stackWithCtxAddForwardingEntryRequest) Marshaler() _bindings.Marshale
 
 type stackWithCtxAddForwardingEntryResponse struct {
 	_      struct{}                      `fidl:"s" fidl_size_v1:"24" fidl_alignment_v1:"8"`
-	Result StackAddForwardingEntryResult `fidl:"0" fidl_offset_v1:"0"`
+	Result StackAddForwardingEntryResult `fidl_offset_v1:"0"`
 }
 
 var _mstackWithCtxAddForwardingEntryResponse = _bindings.CreateLazyMarshaler(stackWithCtxAddForwardingEntryResponse{})
@@ -548,7 +548,7 @@ func (msg *stackWithCtxAddForwardingEntryResponse) Marshaler() _bindings.Marshal
 
 type stackWithCtxDelForwardingEntryRequest struct {
 	_      struct{}          `fidl:"s" fidl_size_v1:"32" fidl_alignment_v1:"8"`
-	Subnet fuchsianet.Subnet `fidl:"0" fidl_offset_v1:"0"`
+	Subnet fuchsianet.Subnet `fidl_offset_v1:"0"`
 }
 
 var _mstackWithCtxDelForwardingEntryRequest = _bindings.CreateLazyMarshaler(stackWithCtxDelForwardingEntryRequest{})
@@ -559,7 +559,7 @@ func (msg *stackWithCtxDelForwardingEntryRequest) Marshaler() _bindings.Marshale
 
 type stackWithCtxDelForwardingEntryResponse struct {
 	_      struct{}                      `fidl:"s" fidl_size_v1:"24" fidl_alignment_v1:"8"`
-	Result StackDelForwardingEntryResult `fidl:"0" fidl_offset_v1:"0"`
+	Result StackDelForwardingEntryResult `fidl_offset_v1:"0"`
 }
 
 var _mstackWithCtxDelForwardingEntryResponse = _bindings.CreateLazyMarshaler(stackWithCtxDelForwardingEntryResponse{})
@@ -570,7 +570,7 @@ func (msg *stackWithCtxDelForwardingEntryResponse) Marshaler() _bindings.Marshal
 
 type stackWithCtxEnablePacketFilterRequest struct {
 	_  struct{} `fidl:"s" fidl_size_v1:"8" fidl_alignment_v1:"8"`
-	Id uint64   `fidl:"0" fidl_offset_v1:"0"`
+	Id uint64   `fidl_offset_v1:"0"`
 }
 
 var _mstackWithCtxEnablePacketFilterRequest = _bindings.CreateLazyMarshaler(stackWithCtxEnablePacketFilterRequest{})
@@ -581,7 +581,7 @@ func (msg *stackWithCtxEnablePacketFilterRequest) Marshaler() _bindings.Marshale
 
 type stackWithCtxEnablePacketFilterResponse struct {
 	_      struct{}                      `fidl:"s" fidl_size_v1:"24" fidl_alignment_v1:"8"`
-	Result StackEnablePacketFilterResult `fidl:"0" fidl_offset_v1:"0"`
+	Result StackEnablePacketFilterResult `fidl_offset_v1:"0"`
 }
 
 var _mstackWithCtxEnablePacketFilterResponse = _bindings.CreateLazyMarshaler(stackWithCtxEnablePacketFilterResponse{})
@@ -592,7 +592,7 @@ func (msg *stackWithCtxEnablePacketFilterResponse) Marshaler() _bindings.Marshal
 
 type stackWithCtxDisablePacketFilterRequest struct {
 	_  struct{} `fidl:"s" fidl_size_v1:"8" fidl_alignment_v1:"8"`
-	Id uint64   `fidl:"0" fidl_offset_v1:"0"`
+	Id uint64   `fidl_offset_v1:"0"`
 }
 
 var _mstackWithCtxDisablePacketFilterRequest = _bindings.CreateLazyMarshaler(stackWithCtxDisablePacketFilterRequest{})
@@ -603,7 +603,7 @@ func (msg *stackWithCtxDisablePacketFilterRequest) Marshaler() _bindings.Marshal
 
 type stackWithCtxDisablePacketFilterResponse struct {
 	_      struct{}                       `fidl:"s" fidl_size_v1:"24" fidl_alignment_v1:"8"`
-	Result StackDisablePacketFilterResult `fidl:"0" fidl_offset_v1:"0"`
+	Result StackDisablePacketFilterResult `fidl_offset_v1:"0"`
 }
 
 var _mstackWithCtxDisablePacketFilterResponse = _bindings.CreateLazyMarshaler(stackWithCtxDisablePacketFilterResponse{})
@@ -614,7 +614,7 @@ func (msg *stackWithCtxDisablePacketFilterResponse) Marshaler() _bindings.Marsha
 
 type stackWithCtxOnInterfaceStatusChangeResponse struct {
 	_    struct{}              `fidl:"s" fidl_size_v1:"32" fidl_alignment_v1:"8"`
-	Info InterfaceStatusChange `fidl:"0" fidl_offset_v1:"0"`
+	Info InterfaceStatusChange `fidl_offset_v1:"0"`
 }
 
 var _mstackWithCtxOnInterfaceStatusChangeResponse = _bindings.CreateLazyMarshaler(stackWithCtxOnInterfaceStatusChangeResponse{})
@@ -625,7 +625,7 @@ func (msg *stackWithCtxOnInterfaceStatusChangeResponse) Marshaler() _bindings.Ma
 
 type logWithCtxSetLogLevelRequest struct {
 	_     struct{}       `fidl:"s" fidl_size_v1:"8" fidl_alignment_v1:"8"`
-	Level LogLevelFilter `fidl:"0" fidl_offset_v1:"0"`
+	Level LogLevelFilter `fidl_offset_v1:"0"`
 }
 
 var _mlogWithCtxSetLogLevelRequest = _bindings.CreateLazyMarshaler(logWithCtxSetLogLevelRequest{})
@@ -636,7 +636,7 @@ func (msg *logWithCtxSetLogLevelRequest) Marshaler() _bindings.Marshaler {
 
 type logWithCtxSetLogLevelResponse struct {
 	_      struct{}             `fidl:"s" fidl_size_v1:"24" fidl_alignment_v1:"8"`
-	Result LogSetLogLevelResult `fidl:"0" fidl_offset_v1:"0"`
+	Result LogSetLogLevelResult `fidl_offset_v1:"0"`
 }
 
 var _mlogWithCtxSetLogLevelResponse = _bindings.CreateLazyMarshaler(logWithCtxSetLogLevelResponse{})
@@ -654,8 +654,8 @@ const (
 
 type StackAddEthernetInterfaceResult struct {
 	I_stackAddEthernetInterfaceResultTag `fidl:"x!" fidl_size_v1:"24" fidl_alignment_v1:"8"`
-	Response                             StackAddEthernetInterfaceResponse `fidl:"1"`
-	Err                                  Error                             `fidl:"2"`
+	Response                             StackAddEthernetInterfaceResponse `fidl_ordinal:"1"`
+	Err                                  Error                             `fidl_ordinal:"2"`
 }
 
 func (_m *StackAddEthernetInterfaceResult) Which() I_stackAddEthernetInterfaceResultTag {
@@ -697,8 +697,8 @@ const (
 
 type StackDelEthernetInterfaceResult struct {
 	I_stackDelEthernetInterfaceResultTag `fidl:"x!" fidl_size_v1:"24" fidl_alignment_v1:"8"`
-	Response                             StackDelEthernetInterfaceResponse `fidl:"1"`
-	Err                                  Error                             `fidl:"2"`
+	Response                             StackDelEthernetInterfaceResponse `fidl_ordinal:"1"`
+	Err                                  Error                             `fidl_ordinal:"2"`
 }
 
 func (_m *StackDelEthernetInterfaceResult) Which() I_stackDelEthernetInterfaceResultTag {
@@ -740,8 +740,8 @@ const (
 
 type StackGetInterfaceInfoResult struct {
 	I_stackGetInterfaceInfoResultTag `fidl:"x!" fidl_size_v1:"24" fidl_alignment_v1:"8"`
-	Response                         StackGetInterfaceInfoResponse `fidl:"1"`
-	Err                              Error                         `fidl:"2"`
+	Response                         StackGetInterfaceInfoResponse `fidl_ordinal:"1"`
+	Err                              Error                         `fidl_ordinal:"2"`
 }
 
 func (_m *StackGetInterfaceInfoResult) Which() I_stackGetInterfaceInfoResultTag {
@@ -783,8 +783,8 @@ const (
 
 type StackEnableInterfaceResult struct {
 	I_stackEnableInterfaceResultTag `fidl:"x!" fidl_size_v1:"24" fidl_alignment_v1:"8"`
-	Response                        StackEnableInterfaceResponse `fidl:"1"`
-	Err                             Error                        `fidl:"2"`
+	Response                        StackEnableInterfaceResponse `fidl_ordinal:"1"`
+	Err                             Error                        `fidl_ordinal:"2"`
 }
 
 func (_m *StackEnableInterfaceResult) Which() I_stackEnableInterfaceResultTag {
@@ -826,8 +826,8 @@ const (
 
 type StackDisableInterfaceResult struct {
 	I_stackDisableInterfaceResultTag `fidl:"x!" fidl_size_v1:"24" fidl_alignment_v1:"8"`
-	Response                         StackDisableInterfaceResponse `fidl:"1"`
-	Err                              Error                         `fidl:"2"`
+	Response                         StackDisableInterfaceResponse `fidl_ordinal:"1"`
+	Err                              Error                         `fidl_ordinal:"2"`
 }
 
 func (_m *StackDisableInterfaceResult) Which() I_stackDisableInterfaceResultTag {
@@ -869,8 +869,8 @@ const (
 
 type StackAddInterfaceAddressResult struct {
 	I_stackAddInterfaceAddressResultTag `fidl:"x!" fidl_size_v1:"24" fidl_alignment_v1:"8"`
-	Response                            StackAddInterfaceAddressResponse `fidl:"1"`
-	Err                                 Error                            `fidl:"2"`
+	Response                            StackAddInterfaceAddressResponse `fidl_ordinal:"1"`
+	Err                                 Error                            `fidl_ordinal:"2"`
 }
 
 func (_m *StackAddInterfaceAddressResult) Which() I_stackAddInterfaceAddressResultTag {
@@ -912,8 +912,8 @@ const (
 
 type StackDelInterfaceAddressResult struct {
 	I_stackDelInterfaceAddressResultTag `fidl:"x!" fidl_size_v1:"24" fidl_alignment_v1:"8"`
-	Response                            StackDelInterfaceAddressResponse `fidl:"1"`
-	Err                                 Error                            `fidl:"2"`
+	Response                            StackDelInterfaceAddressResponse `fidl_ordinal:"1"`
+	Err                                 Error                            `fidl_ordinal:"2"`
 }
 
 func (_m *StackDelInterfaceAddressResult) Which() I_stackDelInterfaceAddressResultTag {
@@ -955,8 +955,8 @@ const (
 
 type StackAddForwardingEntryResult struct {
 	I_stackAddForwardingEntryResultTag `fidl:"x!" fidl_size_v1:"24" fidl_alignment_v1:"8"`
-	Response                           StackAddForwardingEntryResponse `fidl:"1"`
-	Err                                Error                           `fidl:"2"`
+	Response                           StackAddForwardingEntryResponse `fidl_ordinal:"1"`
+	Err                                Error                           `fidl_ordinal:"2"`
 }
 
 func (_m *StackAddForwardingEntryResult) Which() I_stackAddForwardingEntryResultTag {
@@ -998,8 +998,8 @@ const (
 
 type StackDelForwardingEntryResult struct {
 	I_stackDelForwardingEntryResultTag `fidl:"x!" fidl_size_v1:"24" fidl_alignment_v1:"8"`
-	Response                           StackDelForwardingEntryResponse `fidl:"1"`
-	Err                                Error                           `fidl:"2"`
+	Response                           StackDelForwardingEntryResponse `fidl_ordinal:"1"`
+	Err                                Error                           `fidl_ordinal:"2"`
 }
 
 func (_m *StackDelForwardingEntryResult) Which() I_stackDelForwardingEntryResultTag {
@@ -1041,8 +1041,8 @@ const (
 
 type StackEnablePacketFilterResult struct {
 	I_stackEnablePacketFilterResultTag `fidl:"x!" fidl_size_v1:"24" fidl_alignment_v1:"8"`
-	Response                           StackEnablePacketFilterResponse `fidl:"1"`
-	Err                                Error                           `fidl:"2"`
+	Response                           StackEnablePacketFilterResponse `fidl_ordinal:"1"`
+	Err                                Error                           `fidl_ordinal:"2"`
 }
 
 func (_m *StackEnablePacketFilterResult) Which() I_stackEnablePacketFilterResultTag {
@@ -1084,8 +1084,8 @@ const (
 
 type StackDisablePacketFilterResult struct {
 	I_stackDisablePacketFilterResultTag `fidl:"x!" fidl_size_v1:"24" fidl_alignment_v1:"8"`
-	Response                            StackDisablePacketFilterResponse `fidl:"1"`
-	Err                                 Error                            `fidl:"2"`
+	Response                            StackDisablePacketFilterResponse `fidl_ordinal:"1"`
+	Err                                 Error                            `fidl_ordinal:"2"`
 }
 
 func (_m *StackDisablePacketFilterResult) Which() I_stackDisablePacketFilterResultTag {
@@ -1127,8 +1127,8 @@ const (
 
 type LogSetLogLevelResult struct {
 	I_logSetLogLevelResultTag `fidl:"x!" fidl_size_v1:"24" fidl_alignment_v1:"8"`
-	Response                  LogSetLogLevelResponse `fidl:"1"`
-	Err                       Error                  `fidl:"2"`
+	Response                  LogSetLogLevelResponse `fidl_ordinal:"1"`
+	Err                       Error                  `fidl_ordinal:"2"`
 }
 
 func (_m *LogSetLogLevelResult) Which() I_logSetLogLevelResultTag {
@@ -1171,9 +1171,9 @@ const (
 
 type InterfaceStatus struct {
 	I_interfaceStatusTag `fidl:"x!" fidl_size_v1:"24" fidl_alignment_v1:"8"`
-	Presence             PresenceStatus       `fidl:"1"`
-	Physical             PhysicalStatus       `fidl:"2"`
-	Administrative       AdministrativeStatus `fidl:"3"`
+	Presence             PresenceStatus       `fidl_ordinal:"1"`
+	Physical             PhysicalStatus       `fidl_ordinal:"2"`
+	Administrative       AdministrativeStatus `fidl_ordinal:"3"`
 }
 
 func (_m *InterfaceStatus) Which() I_interfaceStatusTag {
@@ -1229,9 +1229,9 @@ const (
 type ForwardingDestination struct {
 	I_forwardingDestinationTag `fidl:"x!" fidl_size_v1:"24" fidl_alignment_v1:"8"`
 	// The opaque identifier of the device to which packets should be forwarded.
-	DeviceId uint64 `fidl:"1"`
+	DeviceId uint64 `fidl_ordinal:"1"`
 	// The IP address of the next hop, used to look up the next forwarding entry.
-	NextHop fuchsianet.IpAddress `fidl:"2"`
+	NextHop fuchsianet.IpAddress `fidl_ordinal:"2"`
 }
 
 func (_m *ForwardingDestination) Which() I_forwardingDestinationTag {

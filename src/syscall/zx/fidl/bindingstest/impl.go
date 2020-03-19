@@ -36,7 +36,7 @@ func (x TestUcharEnum) String() string {
 
 type TestSimple struct {
 	_ struct{} `fidl:"s" fidl_size_v1:"8" fidl_alignment_v1:"8"`
-	X int64    `fidl:"0" fidl_offset_v1:"0"`
+	X int64    `fidl_offset_v1:"0"`
 }
 
 var _mTestSimple = _bindings.CreateLazyMarshaler(TestSimple{})
@@ -47,7 +47,7 @@ func (msg *TestSimple) Marshaler() _bindings.Marshaler {
 
 type TestSimpleBool struct {
 	_ struct{} `fidl:"s" fidl_size_v1:"1" fidl_alignment_v1:"1"`
-	X bool     `fidl:"0" fidl_offset_v1:"0"`
+	X bool     `fidl_offset_v1:"0"`
 }
 
 var _mTestSimpleBool = _bindings.CreateLazyMarshaler(TestSimpleBool{})
@@ -58,9 +58,9 @@ func (msg *TestSimpleBool) Marshaler() _bindings.Marshaler {
 
 type TestAlignment1 struct {
 	_ struct{} `fidl:"s" fidl_size_v1:"8" fidl_alignment_v1:"4"`
-	X int8     `fidl:"0" fidl_offset_v1:"0"`
-	Y int8     `fidl:"1" fidl_offset_v1:"1"`
-	Z uint32   `fidl:"4" fidl_offset_v1:"4"`
+	X int8     `fidl_offset_v1:"0"`
+	Y int8     `fidl_offset_v1:"1"`
+	Z uint32   `fidl_offset_v1:"4"`
 }
 
 var _mTestAlignment1 = _bindings.CreateLazyMarshaler(TestAlignment1{})
@@ -71,15 +71,15 @@ func (msg *TestAlignment1) Marshaler() _bindings.Marshaler {
 
 type TestAlignment2 struct {
 	_ struct{} `fidl:"s" fidl_size_v1:"20" fidl_alignment_v1:"4"`
-	A uint32   `fidl:"0" fidl_offset_v1:"0"`
-	B uint32   `fidl:"4" fidl_offset_v1:"4"`
-	C int8     `fidl:"8" fidl_offset_v1:"8"`
-	D int8     `fidl:"9" fidl_offset_v1:"9"`
-	E int8     `fidl:"10" fidl_offset_v1:"10"`
-	F uint8    `fidl:"11" fidl_offset_v1:"11"`
-	G uint32   `fidl:"12" fidl_offset_v1:"12"`
-	H uint16   `fidl:"16" fidl_offset_v1:"16"`
-	I uint16   `fidl:"18" fidl_offset_v1:"18"`
+	A uint32   `fidl_offset_v1:"0"`
+	B uint32   `fidl_offset_v1:"4"`
+	C int8     `fidl_offset_v1:"8"`
+	D int8     `fidl_offset_v1:"9"`
+	E int8     `fidl_offset_v1:"10"`
+	F uint8    `fidl_offset_v1:"11"`
+	G uint32   `fidl_offset_v1:"12"`
+	H uint16   `fidl_offset_v1:"16"`
+	I uint16   `fidl_offset_v1:"18"`
 }
 
 var _mTestAlignment2 = _bindings.CreateLazyMarshaler(TestAlignment2{})
@@ -90,7 +90,7 @@ func (msg *TestAlignment2) Marshaler() _bindings.Marshaler {
 
 type TestFloat1 struct {
 	_ struct{} `fidl:"s" fidl_size_v1:"4" fidl_alignment_v1:"4"`
-	A float32  `fidl:"0" fidl_offset_v1:"0"`
+	A float32  `fidl_offset_v1:"0"`
 }
 
 var _mTestFloat1 = _bindings.CreateLazyMarshaler(TestFloat1{})
@@ -101,7 +101,7 @@ func (msg *TestFloat1) Marshaler() _bindings.Marshaler {
 
 type TestFloat2 struct {
 	_ struct{} `fidl:"s" fidl_size_v1:"8" fidl_alignment_v1:"8"`
-	A float64  `fidl:"0" fidl_offset_v1:"0"`
+	A float64  `fidl_offset_v1:"0"`
 }
 
 var _mTestFloat2 = _bindings.CreateLazyMarshaler(TestFloat2{})
@@ -112,10 +112,10 @@ func (msg *TestFloat2) Marshaler() _bindings.Marshaler {
 
 type TestFloat3 struct {
 	_ struct{} `fidl:"s" fidl_size_v1:"32" fidl_alignment_v1:"8"`
-	A float32  `fidl:"0" fidl_offset_v1:"0"`
-	B float64  `fidl:"8" fidl_offset_v1:"8"`
-	C uint64   `fidl:"16" fidl_offset_v1:"16"`
-	D float32  `fidl:"24" fidl_offset_v1:"24"`
+	A float32  `fidl_offset_v1:"0"`
+	B float64  `fidl_offset_v1:"8"`
+	C uint64   `fidl_offset_v1:"16"`
+	D float32  `fidl_offset_v1:"24"`
 }
 
 var _mTestFloat3 = _bindings.CreateLazyMarshaler(TestFloat3{})
@@ -126,7 +126,7 @@ func (msg *TestFloat3) Marshaler() _bindings.Marshaler {
 
 type TestArray1 struct {
 	_ struct{} `fidl:"s" fidl_size_v1:"5" fidl_alignment_v1:"1"`
-	A [5]int8  `fidl:"0" fidl_offset_v1:"0"`
+	A [5]int8  `fidl_offset_v1:"0"`
 }
 
 var _mTestArray1 = _bindings.CreateLazyMarshaler(TestArray1{})
@@ -137,8 +137,8 @@ func (msg *TestArray1) Marshaler() _bindings.Marshaler {
 
 type TestArray2 struct {
 	_ struct{}   `fidl:"s" fidl_size_v1:"16" fidl_alignment_v1:"8"`
-	A float64    `fidl:"0" fidl_offset_v1:"0"`
-	B [1]float32 `fidl:"8" fidl_offset_v1:"8"`
+	A float64    `fidl_offset_v1:"0"`
+	B [1]float32 `fidl_offset_v1:"8"`
 }
 
 var _mTestArray2 = _bindings.CreateLazyMarshaler(TestArray2{})
@@ -149,9 +149,9 @@ func (msg *TestArray2) Marshaler() _bindings.Marshaler {
 
 type TestArray3 struct {
 	_ struct{}  `fidl:"s" fidl_size_v1:"24" fidl_alignment_v1:"8"`
-	A int32     `fidl:"0" fidl_offset_v1:"0"`
-	B [3]uint16 `fidl:"4" fidl_offset_v1:"4"`
-	C uint64    `fidl:"16" fidl_offset_v1:"16"`
+	A int32     `fidl_offset_v1:"0"`
+	B [3]uint16 `fidl_offset_v1:"4"`
+	C uint64    `fidl_offset_v1:"16"`
 }
 
 var _mTestArray3 = _bindings.CreateLazyMarshaler(TestArray3{})
@@ -162,7 +162,7 @@ func (msg *TestArray3) Marshaler() _bindings.Marshaler {
 
 type TestArray4 struct {
 	_ struct{} `fidl:"s" fidl_size_v1:"9" fidl_alignment_v1:"1"`
-	A [9]bool  `fidl:"0" fidl_offset_v1:"0"`
+	A [9]bool  `fidl_offset_v1:"0"`
 }
 
 var _mTestArray4 = _bindings.CreateLazyMarshaler(TestArray4{})
@@ -173,8 +173,8 @@ func (msg *TestArray4) Marshaler() _bindings.Marshaler {
 
 type TestString1 struct {
 	_ struct{} `fidl:"s" fidl_size_v1:"32" fidl_alignment_v1:"8"`
-	A string   `fidl:"0," fidl_offset_v1:"0"`
-	B *string  `fidl:"16," fidl_offset_v1:"16"`
+	A string   `fidl_offset_v1:"0" fidl_bounds:""`
+	B *string  `fidl_offset_v1:"16" fidl_bounds:""`
 }
 
 var _mTestString1 = _bindings.CreateLazyMarshaler(TestString1{})
@@ -185,7 +185,7 @@ func (msg *TestString1) Marshaler() _bindings.Marshaler {
 
 type TestString2 struct {
 	_ struct{}  `fidl:"s" fidl_size_v1:"32" fidl_alignment_v1:"8"`
-	A [2]string `fidl:"0," fidl_offset_v1:"0"`
+	A [2]string `fidl_offset_v1:"0" fidl_bounds:""`
 }
 
 var _mTestString2 = _bindings.CreateLazyMarshaler(TestString2{})
@@ -196,8 +196,8 @@ func (msg *TestString2) Marshaler() _bindings.Marshaler {
 
 type TestString3 struct {
 	_ struct{}   `fidl:"s" fidl_size_v1:"64" fidl_alignment_v1:"8"`
-	A [2]string  `fidl:"0,4" fidl_offset_v1:"0"`
-	B [2]*string `fidl:"32,4" fidl_offset_v1:"32"`
+	A [2]string  `fidl_offset_v1:"0" fidl_bounds:"4"`
+	B [2]*string `fidl_offset_v1:"32" fidl_bounds:"4"`
 }
 
 var _mTestString3 = _bindings.CreateLazyMarshaler(TestString3{})
@@ -208,7 +208,7 @@ func (msg *TestString3) Marshaler() _bindings.Marshaler {
 
 type TestStringWithBound struct {
 	_ struct{} `fidl:"s" fidl_size_v1:"16" fidl_alignment_v1:"8"`
-	A string   `fidl:"0,8" fidl_offset_v1:"0"`
+	A string   `fidl_offset_v1:"0" fidl_bounds:"8"`
 }
 
 var _mTestStringWithBound = _bindings.CreateLazyMarshaler(TestStringWithBound{})
@@ -219,7 +219,7 @@ func (msg *TestStringWithBound) Marshaler() _bindings.Marshaler {
 
 type TestOptStringWithBound struct {
 	_ struct{} `fidl:"s" fidl_size_v1:"16" fidl_alignment_v1:"8"`
-	A *string  `fidl:"0,8" fidl_offset_v1:"0"`
+	A *string  `fidl_offset_v1:"0" fidl_bounds:"8"`
 }
 
 var _mTestOptStringWithBound = _bindings.CreateLazyMarshaler(TestOptStringWithBound{})
@@ -230,10 +230,10 @@ func (msg *TestOptStringWithBound) Marshaler() _bindings.Marshaler {
 
 type TestVector1 struct {
 	_ struct{} `fidl:"s" fidl_size_v1:"64" fidl_alignment_v1:"8"`
-	A []int8   `fidl:"0," fidl_offset_v1:"0"`
-	B *[]int16 `fidl:"16," fidl_offset_v1:"16"`
-	C []int32  `fidl:"32,2" fidl_offset_v1:"32"`
-	D *[]int64 `fidl:"48,2" fidl_offset_v1:"48"`
+	A []int8   `fidl_offset_v1:"0" fidl_bounds:""`
+	B *[]int16 `fidl_offset_v1:"16" fidl_bounds:""`
+	C []int32  `fidl_offset_v1:"32" fidl_bounds:"2"`
+	D *[]int64 `fidl_offset_v1:"48" fidl_bounds:"2"`
 }
 
 var _mTestVector1 = _bindings.CreateLazyMarshaler(TestVector1{})
@@ -244,9 +244,9 @@ func (msg *TestVector1) Marshaler() _bindings.Marshaler {
 
 type TestVector2 struct {
 	_ struct{}    `fidl:"s" fidl_size_v1:"64" fidl_alignment_v1:"8"`
-	A [2][]int8   `fidl:"0," fidl_offset_v1:"0"`
-	B [][]int8    `fidl:"32,2," fidl_offset_v1:"32"`
-	C []*[]string `fidl:"48,2,2,5" fidl_offset_v1:"48"`
+	A [2][]int8   `fidl_offset_v1:"0" fidl_bounds:""`
+	B [][]int8    `fidl_offset_v1:"32" fidl_bounds:"2,"`
+	C []*[]string `fidl_offset_v1:"48" fidl_bounds:"2,2,5"`
 }
 
 var _mTestVector2 = _bindings.CreateLazyMarshaler(TestVector2{})
@@ -257,8 +257,8 @@ func (msg *TestVector2) Marshaler() _bindings.Marshaler {
 
 type TestStruct1 struct {
 	_ struct{}    `fidl:"s" fidl_size_v1:"16" fidl_alignment_v1:"8"`
-	A TestSimple  `fidl:"0" fidl_offset_v1:"0"`
-	B *TestSimple `fidl:"8" fidl_offset_v1:"8"`
+	A TestSimple  `fidl_offset_v1:"0"`
+	B *TestSimple `fidl_offset_v1:"8"`
 }
 
 var _mTestStruct1 = _bindings.CreateLazyMarshaler(TestStruct1{})
@@ -269,10 +269,10 @@ func (msg *TestStruct1) Marshaler() _bindings.Marshaler {
 
 type TestStruct2 struct {
 	_ struct{}     `fidl:"s" fidl_size_v1:"88" fidl_alignment_v1:"8"`
-	A TestArray1   `fidl:"0" fidl_offset_v1:"0"`
-	B TestFloat1   `fidl:"8" fidl_offset_v1:"8"`
-	C TestVector1  `fidl:"16" fidl_offset_v1:"16"`
-	D *TestString1 `fidl:"80" fidl_offset_v1:"80"`
+	A TestArray1   `fidl_offset_v1:"0"`
+	B TestFloat1   `fidl_offset_v1:"8"`
+	C TestVector1  `fidl_offset_v1:"16"`
+	D *TestString1 `fidl_offset_v1:"80"`
 }
 
 var _mTestStruct2 = _bindings.CreateLazyMarshaler(TestStruct2{})
@@ -293,8 +293,8 @@ func (msg *EmptyStruct) Marshaler() _bindings.Marshaler {
 
 type TestUnion1 struct {
 	_ struct{} `fidl:"s" fidl_size_v1:"48" fidl_alignment_v1:"8"`
-	A Union1   `fidl:"0" fidl_offset_v1:"0"`
-	B *Union1  `fidl:"24" fidl_offset_v1:"24"`
+	A Union1   `fidl_offset_v1:"0"`
+	B *Union1  `fidl_offset_v1:"24"`
 }
 
 var _mTestUnion1 = _bindings.CreateLazyMarshaler(TestUnion1{})
@@ -305,8 +305,8 @@ func (msg *TestUnion1) Marshaler() _bindings.Marshaler {
 
 type TestUnion2 struct {
 	_ struct{}  `fidl:"s" fidl_size_v1:"32" fidl_alignment_v1:"8"`
-	A []Union1  `fidl:"0," fidl_offset_v1:"0"`
-	B []*Union1 `fidl:"16," fidl_offset_v1:"16"`
+	A []Union1  `fidl_offset_v1:"0" fidl_bounds:""`
+	B []*Union1 `fidl_offset_v1:"16" fidl_bounds:""`
 }
 
 var _mTestUnion2 = _bindings.CreateLazyMarshaler(TestUnion2{})
@@ -317,7 +317,7 @@ func (msg *TestUnion2) Marshaler() _bindings.Marshaler {
 
 type XUnion1Struct struct {
 	_  struct{} `fidl:"s" fidl_size_v1:"24" fidl_alignment_v1:"8"`
-	Xu XUnion1  `fidl:"0" fidl_offset_v1:"0"`
+	Xu XUnion1  `fidl_offset_v1:"0"`
 }
 
 var _mXUnion1Struct = _bindings.CreateLazyMarshaler(XUnion1Struct{})
@@ -328,7 +328,7 @@ func (msg *XUnion1Struct) Marshaler() _bindings.Marshaler {
 
 type XUnion1AsUnionStruct struct {
 	_    struct{}       `fidl:"s" fidl_size_v1:"24" fidl_alignment_v1:"8"`
-	Xuau XUnion1AsUnion `fidl:"0" fidl_offset_v1:"0"`
+	Xuau XUnion1AsUnion `fidl_offset_v1:"0"`
 }
 
 var _mXUnion1AsUnionStruct = _bindings.CreateLazyMarshaler(XUnion1AsUnionStruct{})
@@ -339,7 +339,7 @@ func (msg *XUnion1AsUnionStruct) Marshaler() _bindings.Marshaler {
 
 type UnionInsideUnionStruct struct {
 	_ struct{}         `fidl:"s" fidl_size_v1:"24" fidl_alignment_v1:"8"`
-	U UnionInsideUnion `fidl:"0" fidl_offset_v1:"0"`
+	U UnionInsideUnion `fidl_offset_v1:"0"`
 }
 
 var _mUnionInsideUnionStruct = _bindings.CreateLazyMarshaler(UnionInsideUnionStruct{})
@@ -350,7 +350,7 @@ func (msg *UnionInsideUnionStruct) Marshaler() _bindings.Marshaler {
 
 type XUnionInsideXUnionStruct struct {
 	_ struct{}           `fidl:"s" fidl_size_v1:"24" fidl_alignment_v1:"8"`
-	U XUnionInsideXUnion `fidl:"0" fidl_offset_v1:"0"`
+	U XUnionInsideXUnion `fidl_offset_v1:"0"`
 }
 
 var _mXUnionInsideXUnionStruct = _bindings.CreateLazyMarshaler(XUnionInsideXUnionStruct{})
@@ -361,8 +361,8 @@ func (msg *XUnionInsideXUnionStruct) Marshaler() _bindings.Marshaler {
 
 type TestXUnion1 struct {
 	_ struct{} `fidl:"s" fidl_size_v1:"48" fidl_alignment_v1:"8"`
-	A XUnion1  `fidl:"0" fidl_offset_v1:"0"`
-	B *XUnion1 `fidl:"24" fidl_offset_v1:"24"`
+	A XUnion1  `fidl_offset_v1:"0"`
+	B *XUnion1 `fidl_offset_v1:"24"`
 }
 
 var _mTestXUnion1 = _bindings.CreateLazyMarshaler(TestXUnion1{})
@@ -373,8 +373,8 @@ func (msg *TestXUnion1) Marshaler() _bindings.Marshaler {
 
 type TestXUnion2 struct {
 	_ struct{}   `fidl:"s" fidl_size_v1:"32" fidl_alignment_v1:"8"`
-	A []XUnion1  `fidl:"0," fidl_offset_v1:"0"`
-	B []*XUnion1 `fidl:"16," fidl_offset_v1:"16"`
+	A []XUnion1  `fidl_offset_v1:"0" fidl_bounds:""`
+	B []*XUnion1 `fidl_offset_v1:"16" fidl_bounds:""`
 }
 
 var _mTestXUnion2 = _bindings.CreateLazyMarshaler(TestXUnion2{})
@@ -385,7 +385,7 @@ func (msg *TestXUnion2) Marshaler() _bindings.Marshaler {
 
 type StrictXUnion1Struct struct {
 	_  struct{}      `fidl:"s" fidl_size_v1:"24" fidl_alignment_v1:"8"`
-	Xu StrictXUnion1 `fidl:"0" fidl_offset_v1:"0"`
+	Xu StrictXUnion1 `fidl_offset_v1:"0"`
 }
 
 var _mStrictXUnion1Struct = _bindings.CreateLazyMarshaler(StrictXUnion1Struct{})
@@ -396,8 +396,8 @@ func (msg *StrictXUnion1Struct) Marshaler() _bindings.Marshaler {
 
 type TestStrictXUnion1 struct {
 	_ struct{}       `fidl:"s" fidl_size_v1:"48" fidl_alignment_v1:"8"`
-	A StrictXUnion1  `fidl:"0" fidl_offset_v1:"0"`
-	B *StrictXUnion1 `fidl:"24" fidl_offset_v1:"24"`
+	A StrictXUnion1  `fidl_offset_v1:"0"`
+	B *StrictXUnion1 `fidl_offset_v1:"24"`
 }
 
 var _mTestStrictXUnion1 = _bindings.CreateLazyMarshaler(TestStrictXUnion1{})
@@ -408,8 +408,8 @@ func (msg *TestStrictXUnion1) Marshaler() _bindings.Marshaler {
 
 type TestStrictXUnion2 struct {
 	_ struct{}         `fidl:"s" fidl_size_v1:"32" fidl_alignment_v1:"8"`
-	A []StrictXUnion1  `fidl:"0," fidl_offset_v1:"0"`
-	B []*StrictXUnion1 `fidl:"16," fidl_offset_v1:"16"`
+	A []StrictXUnion1  `fidl_offset_v1:"0" fidl_bounds:""`
+	B []*StrictXUnion1 `fidl_offset_v1:"16" fidl_bounds:""`
 }
 
 var _mTestStrictXUnion2 = _bindings.CreateLazyMarshaler(TestStrictXUnion2{})
@@ -420,10 +420,10 @@ func (msg *TestStrictXUnion2) Marshaler() _bindings.Marshaler {
 
 type TestHandle1 struct {
 	_ struct{}   `fidl:"s" fidl_size_v1:"16" fidl_alignment_v1:"4"`
-	A _zx.Handle `fidl:"0,0" fidl_offset_v1:"0" fidl_handle_subtype:"0" fidl_handle_rights:"2147483648"`
-	B _zx.Handle `fidl:"4,1" fidl_offset_v1:"4" fidl_handle_subtype:"0" fidl_handle_rights:"2147483648"`
-	C _zx.VMO    `fidl:"8,0" fidl_offset_v1:"8" fidl_handle_subtype:"3" fidl_handle_rights:"2147483648"`
-	D _zx.VMO    `fidl:"12,1" fidl_offset_v1:"12" fidl_handle_subtype:"3" fidl_handle_rights:"2147483648"`
+	A _zx.Handle `fidl_offset_v1:"0" fidl_handle_subtype:"0" fidl_handle_rights:"2147483648" fidl_bounds:"0"`
+	B _zx.Handle `fidl_offset_v1:"4" fidl_handle_subtype:"0" fidl_handle_rights:"2147483648" fidl_bounds:"1"`
+	C _zx.VMO    `fidl_offset_v1:"8" fidl_handle_subtype:"3" fidl_handle_rights:"2147483648" fidl_bounds:"0"`
+	D _zx.VMO    `fidl_offset_v1:"12" fidl_handle_subtype:"3" fidl_handle_rights:"2147483648" fidl_bounds:"1"`
 }
 
 var _mTestHandle1 = _bindings.CreateLazyMarshaler(TestHandle1{})
@@ -434,8 +434,8 @@ func (msg *TestHandle1) Marshaler() _bindings.Marshaler {
 
 type TestHandle2 struct {
 	_ struct{}     `fidl:"s" fidl_size_v1:"32" fidl_alignment_v1:"8"`
-	A []_zx.Handle `fidl:"0,1,0" fidl_offset_v1:"0" fidl_handle_subtype:"0" fidl_handle_rights:"2147483648"`
-	B []_zx.VMO    `fidl:"16,1,1" fidl_offset_v1:"16" fidl_handle_subtype:"3" fidl_handle_rights:"2147483648"`
+	A []_zx.Handle `fidl_offset_v1:"0" fidl_handle_subtype:"0" fidl_handle_rights:"2147483648" fidl_bounds:"1,0"`
+	B []_zx.VMO    `fidl_offset_v1:"16" fidl_handle_subtype:"3" fidl_handle_rights:"2147483648" fidl_bounds:"1,1"`
 }
 
 var _mTestHandle2 = _bindings.CreateLazyMarshaler(TestHandle2{})
@@ -446,10 +446,10 @@ func (msg *TestHandle2) Marshaler() _bindings.Marshaler {
 
 type TestInterface1 struct {
 	_ struct{}                     `fidl:"s" fidl_size_v1:"16" fidl_alignment_v1:"4"`
-	A Test1WithCtxInterface        `fidl:"0" fidl_offset_v1:"0" fidl_handle_subtype:"4"`
-	B Test1WithCtxInterface        `fidl:"4" fidl_offset_v1:"4" fidl_handle_subtype:"4"`
-	C Test1WithCtxInterfaceRequest `fidl:"8,0" fidl_offset_v1:"8" fidl_handle_subtype:"4"`
-	D Test1WithCtxInterfaceRequest `fidl:"12,1" fidl_offset_v1:"12" fidl_handle_subtype:"4"`
+	A Test1WithCtxInterface        `fidl_offset_v1:"0" fidl_handle_subtype:"4"`
+	B Test1WithCtxInterface        `fidl_offset_v1:"4" fidl_handle_subtype:"4"`
+	C Test1WithCtxInterfaceRequest `fidl_offset_v1:"8" fidl_handle_subtype:"4" fidl_bounds:"0"`
+	D Test1WithCtxInterfaceRequest `fidl_offset_v1:"12" fidl_handle_subtype:"4" fidl_bounds:"1"`
 }
 
 var _mTestInterface1 = _bindings.CreateLazyMarshaler(TestInterface1{})
@@ -460,7 +460,7 @@ func (msg *TestInterface1) Marshaler() _bindings.Marshaler {
 
 type TestSimpleTable struct {
 	_     struct{}    `fidl:"s" fidl_size_v1:"16" fidl_alignment_v1:"8"`
-	Table SimpleTable `fidl:"0" fidl_offset_v1:"0"`
+	Table SimpleTable `fidl_offset_v1:"0"`
 }
 
 var _mTestSimpleTable = _bindings.CreateLazyMarshaler(TestSimpleTable{})
@@ -471,7 +471,7 @@ func (msg *TestSimpleTable) Marshaler() _bindings.Marshaler {
 
 type TestOlderSimpleTable struct {
 	_     struct{}         `fidl:"s" fidl_size_v1:"16" fidl_alignment_v1:"8"`
-	Table OlderSimpleTable `fidl:"0" fidl_offset_v1:"0"`
+	Table OlderSimpleTable `fidl_offset_v1:"0"`
 }
 
 var _mTestOlderSimpleTable = _bindings.CreateLazyMarshaler(TestOlderSimpleTable{})
@@ -482,7 +482,7 @@ func (msg *TestOlderSimpleTable) Marshaler() _bindings.Marshaler {
 
 type TestNewerSimpleTable struct {
 	_     struct{}         `fidl:"s" fidl_size_v1:"16" fidl_alignment_v1:"8"`
-	Table NewerSimpleTable `fidl:"0" fidl_offset_v1:"0"`
+	Table NewerSimpleTable `fidl_offset_v1:"0"`
 }
 
 var _mTestNewerSimpleTable = _bindings.CreateLazyMarshaler(TestNewerSimpleTable{})
@@ -493,8 +493,8 @@ func (msg *TestNewerSimpleTable) Marshaler() _bindings.Marshaler {
 
 type TestWithTableAndInt struct {
 	_     struct{}    `fidl:"s" fidl_size_v1:"24" fidl_alignment_v1:"8"`
-	Table SimpleTable `fidl:"0" fidl_offset_v1:"0"`
-	Foo   uint64      `fidl:"16" fidl_offset_v1:"16"`
+	Table SimpleTable `fidl_offset_v1:"0"`
+	Foo   uint64      `fidl_offset_v1:"16"`
 }
 
 var _mTestWithTableAndInt = _bindings.CreateLazyMarshaler(TestWithTableAndInt{})
@@ -505,7 +505,7 @@ func (msg *TestWithTableAndInt) Marshaler() _bindings.Marshaler {
 
 type Int64Struct struct {
 	_ struct{} `fidl:"s" fidl_size_v1:"8" fidl_alignment_v1:"8"`
-	X int64    `fidl:"0" fidl_offset_v1:"0"`
+	X int64    `fidl_offset_v1:"0"`
 }
 
 var _mInt64Struct = _bindings.CreateLazyMarshaler(Int64Struct{})
@@ -516,8 +516,8 @@ func (msg *Int64Struct) Marshaler() _bindings.Marshaler {
 
 type TestFuchsiaIoReadAtResponse struct {
 	_    struct{} `fidl:"s" fidl_size_v1:"24" fidl_alignment_v1:"8"`
-	S    int32    `fidl:"0" fidl_offset_v1:"0"`
-	Data []uint8  `fidl:"8,8192" fidl_offset_v1:"8"`
+	S    int32    `fidl_offset_v1:"0"`
+	Data []uint8  `fidl_offset_v1:"8" fidl_bounds:"8192"`
 }
 
 var _mTestFuchsiaIoReadAtResponse = _bindings.CreateLazyMarshaler(TestFuchsiaIoReadAtResponse{})
@@ -528,8 +528,8 @@ func (msg *TestFuchsiaIoReadAtResponse) Marshaler() _bindings.Marshaler {
 
 type TestFuchsiaIoWriteAtRequest struct {
 	_      struct{} `fidl:"s" fidl_size_v1:"24" fidl_alignment_v1:"8"`
-	Data   []uint8  `fidl:"0,8192" fidl_offset_v1:"0"`
-	Offset uint64   `fidl:"16" fidl_offset_v1:"16"`
+	Data   []uint8  `fidl_offset_v1:"0" fidl_bounds:"8192"`
+	Offset uint64   `fidl_offset_v1:"16"`
 }
 
 var _mTestFuchsiaIoWriteAtRequest = _bindings.CreateLazyMarshaler(TestFuchsiaIoWriteAtRequest{})
@@ -540,10 +540,10 @@ func (msg *TestFuchsiaIoWriteAtRequest) Marshaler() _bindings.Marshaler {
 
 type TestFuchsiaPosixSocketSendMsgRequest struct {
 	_        struct{}  `fidl:"s" fidl_size_v1:"56" fidl_alignment_v1:"8"`
-	Sockaddr []uint8   `fidl:"0,128" fidl_offset_v1:"0"`
-	Data     [][]uint8 `fidl:"16,," fidl_offset_v1:"16"`
-	Control  []uint8   `fidl:"32," fidl_offset_v1:"32"`
-	Flags    int16     `fidl:"48" fidl_offset_v1:"48"`
+	Sockaddr []uint8   `fidl_offset_v1:"0" fidl_bounds:"128"`
+	Data     [][]uint8 `fidl_offset_v1:"16" fidl_bounds:""`
+	Control  []uint8   `fidl_offset_v1:"32" fidl_bounds:""`
+	Flags    int16     `fidl_offset_v1:"48"`
 }
 
 var _mTestFuchsiaPosixSocketSendMsgRequest = _bindings.CreateLazyMarshaler(TestFuchsiaPosixSocketSendMsgRequest{})
@@ -554,8 +554,8 @@ func (msg *TestFuchsiaPosixSocketSendMsgRequest) Marshaler() _bindings.Marshaler
 
 type InterfaceConfig struct {
 	_               struct{}        `fidl:"s" fidl_size_v1:"40" fidl_alignment_v1:"8"`
-	Name            string          `fidl:"0," fidl_offset_v1:"0"`
-	IpAddressConfig IpAddressConfig `fidl:"16" fidl_offset_v1:"16"`
+	Name            string          `fidl_offset_v1:"0" fidl_bounds:""`
+	IpAddressConfig IpAddressConfig `fidl_offset_v1:"16"`
 }
 
 var _mInterfaceConfig = _bindings.CreateLazyMarshaler(InterfaceConfig{})
@@ -566,9 +566,9 @@ func (msg *InterfaceConfig) Marshaler() _bindings.Marshaler {
 
 type TestAddEthernetDeviceRequest struct {
 	_               struct{}                       `fidl:"s" fidl_size_v1:"64" fidl_alignment_v1:"8"`
-	TopologicalPath string                         `fidl:"0," fidl_offset_v1:"0"`
-	Config          InterfaceConfig                `fidl:"16" fidl_offset_v1:"16"`
-	Device          EthernetDeviceWithCtxInterface `fidl:"56" fidl_offset_v1:"56" fidl_handle_subtype:"4"`
+	TopologicalPath string                         `fidl_offset_v1:"0" fidl_bounds:""`
+	Config          InterfaceConfig                `fidl_offset_v1:"16"`
+	Device          EthernetDeviceWithCtxInterface `fidl_offset_v1:"56" fidl_handle_subtype:"4"`
 }
 
 var _mTestAddEthernetDeviceRequest = _bindings.CreateLazyMarshaler(TestAddEthernetDeviceRequest{})
@@ -579,10 +579,10 @@ func (msg *TestAddEthernetDeviceRequest) Marshaler() _bindings.Marshaler {
 
 type TestPackageResolverResolveRequest struct {
 	_            struct{}                              `fidl:"s" fidl_size_v1:"40" fidl_alignment_v1:"8"`
-	PackageUrl   string                                `fidl:"0," fidl_offset_v1:"0"`
-	Selectors    []string                              `fidl:"16,," fidl_offset_v1:"16"`
-	UpdatePolicy UpdatePolicy                          `fidl:"32" fidl_offset_v1:"32"`
-	Dir          EthernetDeviceWithCtxInterfaceRequest `fidl:"36,0" fidl_offset_v1:"36" fidl_handle_subtype:"4"`
+	PackageUrl   string                                `fidl_offset_v1:"0" fidl_bounds:""`
+	Selectors    []string                              `fidl_offset_v1:"16" fidl_bounds:""`
+	UpdatePolicy UpdatePolicy                          `fidl_offset_v1:"32"`
+	Dir          EthernetDeviceWithCtxInterfaceRequest `fidl_offset_v1:"36" fidl_handle_subtype:"4" fidl_bounds:"0"`
 }
 
 var _mTestPackageResolverResolveRequest = _bindings.CreateLazyMarshaler(TestPackageResolverResolveRequest{})
@@ -593,8 +593,8 @@ func (msg *TestPackageResolverResolveRequest) Marshaler() _bindings.Marshaler {
 
 type UpdatePolicy struct {
 	_                struct{} `fidl:"s" fidl_size_v1:"2" fidl_alignment_v1:"1"`
-	FetchIfAbsent    bool     `fidl:"0" fidl_offset_v1:"0"`
-	AllowOldVersions bool     `fidl:"1" fidl_offset_v1:"1"`
+	FetchIfAbsent    bool     `fidl_offset_v1:"0"`
+	AllowOldVersions bool     `fidl_offset_v1:"1"`
 }
 
 var _mUpdatePolicy = _bindings.CreateLazyMarshaler(UpdatePolicy{})
@@ -605,7 +605,7 @@ func (msg *UpdatePolicy) Marshaler() _bindings.Marshaler {
 
 type TestUcharEnumVec struct {
 	_      struct{}        `fidl:"s" fidl_size_v1:"16" fidl_alignment_v1:"8"`
-	Values []TestUcharEnum `fidl:"0," fidl_offset_v1:"0"`
+	Values []TestUcharEnum `fidl_offset_v1:"0" fidl_bounds:""`
 }
 
 var _mTestUcharEnumVec = _bindings.CreateLazyMarshaler(TestUcharEnumVec{})
@@ -616,7 +616,7 @@ func (msg *TestUcharEnumVec) Marshaler() _bindings.Marshaler {
 
 type HandleRightsSubtypeTestStruct struct {
 	_ struct{}  `fidl:"s" fidl_size_v1:"16" fidl_alignment_v1:"8"`
-	H []_zx.VMO `fidl:"0,,0" fidl_offset_v1:"0" fidl_handle_subtype:"3" fidl_handle_rights:"3"`
+	H []_zx.VMO `fidl_offset_v1:"0" fidl_handle_subtype:"3" fidl_handle_rights:"3" fidl_bounds:",0"`
 }
 
 var _mHandleRightsSubtypeTestStruct = _bindings.CreateLazyMarshaler(HandleRightsSubtypeTestStruct{})
@@ -627,7 +627,7 @@ func (msg *HandleRightsSubtypeTestStruct) Marshaler() _bindings.Marshaler {
 
 type PlainHandleTestStruct struct {
 	_ struct{}   `fidl:"s" fidl_size_v1:"4" fidl_alignment_v1:"4"`
-	H _zx.Handle `fidl:"0,0" fidl_offset_v1:"0" fidl_handle_subtype:"0" fidl_handle_rights:"2147483648"`
+	H _zx.Handle `fidl_offset_v1:"0" fidl_handle_subtype:"0" fidl_handle_rights:"2147483648" fidl_bounds:"0"`
 }
 
 var _mPlainHandleTestStruct = _bindings.CreateLazyMarshaler(PlainHandleTestStruct{})
@@ -638,7 +638,7 @@ func (msg *PlainHandleTestStruct) Marshaler() _bindings.Marshaler {
 
 type test1WithCtxEchoRequest struct {
 	_  struct{} `fidl:"s" fidl_size_v1:"16" fidl_alignment_v1:"8"`
-	In *string  `fidl:"0," fidl_offset_v1:"0"`
+	In *string  `fidl_offset_v1:"0" fidl_bounds:""`
 }
 
 var _mtest1WithCtxEchoRequest = _bindings.CreateLazyMarshaler(test1WithCtxEchoRequest{})
@@ -649,7 +649,7 @@ func (msg *test1WithCtxEchoRequest) Marshaler() _bindings.Marshaler {
 
 type test1WithCtxEchoResponse struct {
 	_   struct{} `fidl:"s" fidl_size_v1:"16" fidl_alignment_v1:"8"`
-	Out *string  `fidl:"0," fidl_offset_v1:"0"`
+	Out *string  `fidl_offset_v1:"0" fidl_bounds:""`
 }
 
 var _mtest1WithCtxEchoResponse = _bindings.CreateLazyMarshaler(test1WithCtxEchoResponse{})
@@ -660,7 +660,7 @@ func (msg *test1WithCtxEchoResponse) Marshaler() _bindings.Marshaler {
 
 type test1WithCtxSurpriseResponse struct {
 	_   struct{} `fidl:"s" fidl_size_v1:"16" fidl_alignment_v1:"8"`
-	Foo string   `fidl:"0," fidl_offset_v1:"0"`
+	Foo string   `fidl_offset_v1:"0" fidl_bounds:""`
 }
 
 var _mtest1WithCtxSurpriseResponse = _bindings.CreateLazyMarshaler(test1WithCtxSurpriseResponse{})
@@ -671,7 +671,7 @@ func (msg *test1WithCtxSurpriseResponse) Marshaler() _bindings.Marshaler {
 
 type test1WithCtxEchoHandleRightsRequest struct {
 	_ struct{} `fidl:"s" fidl_size_v1:"8" fidl_alignment_v1:"8"`
-	H _zx.Port `fidl:"0,0" fidl_offset_v1:"0" fidl_handle_subtype:"6" fidl_handle_rights:"7"`
+	H _zx.Port `fidl_offset_v1:"0" fidl_handle_subtype:"6" fidl_handle_rights:"7" fidl_bounds:"0"`
 }
 
 var _mtest1WithCtxEchoHandleRightsRequest = _bindings.CreateLazyMarshaler(test1WithCtxEchoHandleRightsRequest{})
@@ -682,7 +682,7 @@ func (msg *test1WithCtxEchoHandleRightsRequest) Marshaler() _bindings.Marshaler 
 
 type test1WithCtxEchoHandleRightsResponse struct {
 	_      struct{} `fidl:"s" fidl_size_v1:"8" fidl_alignment_v1:"8"`
-	Rights uint32   `fidl:"0" fidl_offset_v1:"0"`
+	Rights uint32   `fidl_offset_v1:"0"`
 }
 
 var _mtest1WithCtxEchoHandleRightsResponse = _bindings.CreateLazyMarshaler(test1WithCtxEchoHandleRightsResponse{})
@@ -701,9 +701,9 @@ const (
 
 type Union1 struct {
 	I_union1Tag `fidl:"x!" fidl_size_v1:"24" fidl_alignment_v1:"8"`
-	A           [3]int8    `fidl:"1"`
-	B           TestSimple `fidl:"2"`
-	D           float32    `fidl:"3"`
+	A           [3]int8    `fidl_ordinal:"1"`
+	B           TestSimple `fidl_ordinal:"2"`
+	D           float32    `fidl_ordinal:"3"`
 }
 
 func (_m *Union1) Which() I_union1Tag {
@@ -759,9 +759,9 @@ const (
 type XUnion1 struct {
 	I_xUnion1Tag  `fidl:"x" fidl_size_v1:"24" fidl_alignment_v1:"8"`
 	I_unknownData []byte
-	A             [3]int8    `fidl:"1"`
-	B             TestSimple `fidl:"2"`
-	D             float32    `fidl:"3"`
+	A             [3]int8    `fidl_ordinal:"1"`
+	B             TestSimple `fidl_ordinal:"2"`
+	D             float32    `fidl_ordinal:"3"`
 }
 
 func (_m *XUnion1) Which() I_xUnion1Tag {
@@ -824,9 +824,9 @@ const (
 
 type XUnion1AsUnion struct {
 	I_xUnion1AsUnionTag `fidl:"x!" fidl_size_v1:"24" fidl_alignment_v1:"8"`
-	A                   [3]int8    `fidl:"1"`
-	B                   TestSimple `fidl:"2"`
-	D                   float32    `fidl:"3"`
+	A                   [3]int8    `fidl_ordinal:"1"`
+	B                   TestSimple `fidl_ordinal:"2"`
+	D                   float32    `fidl_ordinal:"3"`
 }
 
 func (_m *XUnion1AsUnion) Which() I_xUnion1AsUnionTag {
@@ -879,8 +879,8 @@ const (
 
 type UnionInsideUnion struct {
 	I_unionInsideUnionTag `fidl:"x!" fidl_size_v1:"24" fidl_alignment_v1:"8"`
-	A                     float32        `fidl:"1"`
-	B                     XUnion1AsUnion `fidl:"2"`
+	A                     float32        `fidl_ordinal:"1"`
+	B                     XUnion1AsUnion `fidl_ordinal:"2"`
 }
 
 func (_m *UnionInsideUnion) Which() I_unionInsideUnionTag {
@@ -924,8 +924,8 @@ const (
 type XUnionInsideXUnion struct {
 	I_xUnionInsideXUnionTag `fidl:"x" fidl_size_v1:"24" fidl_alignment_v1:"8"`
 	I_unknownData           []byte
-	A                       float32 `fidl:"1"`
-	B                       XUnion1 `fidl:"2"`
+	A                       float32 `fidl_ordinal:"1"`
+	B                       XUnion1 `fidl_ordinal:"2"`
 }
 
 func (_m *XUnionInsideXUnion) Which() I_xUnionInsideXUnionTag {
@@ -975,9 +975,9 @@ const (
 
 type StrictXUnion1 struct {
 	I_strictXUnion1Tag `fidl:"x!" fidl_size_v1:"24" fidl_alignment_v1:"8"`
-	A                  [3]int8    `fidl:"1"`
-	B                  TestSimple `fidl:"2"`
-	D                  float32    `fidl:"3"`
+	A                  [3]int8    `fidl_ordinal:"1"`
+	B                  TestSimple `fidl_ordinal:"2"`
+	D                  float32    `fidl_ordinal:"3"`
 }
 
 func (_m *StrictXUnion1) Which() I_strictXUnion1Tag {
@@ -1032,10 +1032,10 @@ const (
 
 type SimpleUnion struct {
 	I_simpleUnionTag `fidl:"x!" fidl_size_v1:"24" fidl_alignment_v1:"8"`
-	I32              int32       `fidl:"1"`
-	I64              int64       `fidl:"2"`
-	S                Int64Struct `fidl:"3"`
-	Str              string      `fidl:"4,"`
+	I32              int32       `fidl_ordinal:"1"`
+	I64              int64       `fidl_ordinal:"2"`
+	S                Int64Struct `fidl_ordinal:"3"`
+	Str              string      `fidl_bounds:"" fidl_ordinal:"4"`
 }
 
 func (_m *SimpleUnion) Which() I_simpleUnionTag {
@@ -1099,8 +1099,8 @@ const (
 
 type IpAddressConfig struct {
 	I_ipAddressConfigTag `fidl:"x!" fidl_size_v1:"24" fidl_alignment_v1:"8"`
-	PaddingSize24Align4  [6]uint32 `fidl:"1"`
-	Dhcp                 bool      `fidl:"2"`
+	PaddingSize24Align4  [6]uint32 `fidl_ordinal:"1"`
+	Dhcp                 bool      `fidl_ordinal:"2"`
 }
 
 func (_m *IpAddressConfig) Which() I_ipAddressConfigTag {
@@ -1135,9 +1135,9 @@ func IpAddressConfigWithDhcp(dhcp bool) IpAddressConfig {
 
 type SimpleTable struct {
 	_        struct{} `fidl:"t" fidl_size_v1:"16" fidl_alignment_v1:"8"`
-	X        int64    `fidl:"1"`
+	X        int64    `fidl_bounds:"" fidl_ordinal:"1"`
 	XPresent bool
-	Y        int64 `fidl:"5"`
+	Y        int64 `fidl_bounds:"" fidl_ordinal:"5"`
 	YPresent bool
 }
 
@@ -1191,7 +1191,7 @@ func (u *SimpleTable) ClearY() {
 
 type OlderSimpleTable struct {
 	_        struct{} `fidl:"t" fidl_size_v1:"16" fidl_alignment_v1:"8"`
-	X        int64    `fidl:"1"`
+	X        int64    `fidl_bounds:"" fidl_ordinal:"1"`
 	XPresent bool
 }
 
@@ -1221,11 +1221,11 @@ func (u *OlderSimpleTable) ClearX() {
 
 type NewerSimpleTable struct {
 	_        struct{} `fidl:"t" fidl_size_v1:"16" fidl_alignment_v1:"8"`
-	X        int64    `fidl:"1"`
+	X        int64    `fidl_bounds:"" fidl_ordinal:"1"`
 	XPresent bool
-	Y        int64 `fidl:"5"`
+	Y        int64 `fidl_bounds:"" fidl_ordinal:"5"`
 	YPresent bool
-	Z        int64 `fidl:"6"`
+	Z        int64 `fidl_bounds:"" fidl_ordinal:"6"`
 	ZPresent bool
 }
 
