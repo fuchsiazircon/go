@@ -27,20 +27,20 @@ func (r Rights) Subtract(targetRights Rights) Rights {
 	return r &^ targetRights
 }
 
-func (r Rights) ProperSupersetOf(targetRights Rights) bool {
+func (r Rights) StrictSupersetOf(targetRights Rights) bool {
 	return r.Subtract(targetRights) != 0 && targetRights.Subtract(r) == 0
 }
 
 func (r Rights) SupersetOf(targetRights Rights) bool {
-	return r.ProperSupersetOf(targetRights) || r == targetRights
+	return r.StrictSupersetOf(targetRights) || r == targetRights
 }
 
 func (r Rights) SubsetOf(targetRights Rights) bool {
 	return targetRights.SupersetOf(r)
 }
 
-func (r Rights) ProperSubsetOf(targetRights Rights) bool {
-	return targetRights.ProperSupersetOf(r)
+func (r Rights) StrictSubsetOf(targetRights Rights) bool {
+	return targetRights.StrictSupersetOf(r)
 }
 
 type WaitItem struct {
