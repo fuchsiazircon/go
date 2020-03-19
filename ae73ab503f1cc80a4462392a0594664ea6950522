@@ -226,6 +226,24 @@
       "revId": "ae73ab503f1cc80a4462392a0594664ea6950522",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3c85fe47_ff11a036",
+        "filename": "src/syscall/zx/fidl/encoding_new.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 370,
+      "author": {
+        "id": 44750
+      },
+      "writtenOn": "2020-03-19T00:12:46Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "6a45ca46_6a571114",
+      "revId": "ae73ab503f1cc80a4462392a0594664ea6950522",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
     }
   ]
 }
