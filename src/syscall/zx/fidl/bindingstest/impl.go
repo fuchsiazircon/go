@@ -1135,9 +1135,9 @@ func IpAddressConfigWithDhcp(dhcp bool) IpAddressConfig {
 
 type SimpleTable struct {
 	_        struct{} `fidl:"t" fidl_size_v1:"16" fidl_alignment_v1:"8"`
-	X        int64    `fidl_bounds:"" fidl_ordinal:"1"`
+	X        int64    `fidl_ordinal:"1"`
 	XPresent bool
-	Y        int64 `fidl_bounds:"" fidl_ordinal:"5"`
+	Y        int64 `fidl_ordinal:"5"`
 	YPresent bool
 }
 
@@ -1191,7 +1191,7 @@ func (u *SimpleTable) ClearY() {
 
 type OlderSimpleTable struct {
 	_        struct{} `fidl:"t" fidl_size_v1:"16" fidl_alignment_v1:"8"`
-	X        int64    `fidl_bounds:"" fidl_ordinal:"1"`
+	X        int64    `fidl_ordinal:"1"`
 	XPresent bool
 }
 
@@ -1221,11 +1221,11 @@ func (u *OlderSimpleTable) ClearX() {
 
 type NewerSimpleTable struct {
 	_        struct{} `fidl:"t" fidl_size_v1:"16" fidl_alignment_v1:"8"`
-	X        int64    `fidl_bounds:"" fidl_ordinal:"1"`
+	X        int64    `fidl_ordinal:"1"`
 	XPresent bool
-	Y        int64 `fidl_bounds:"" fidl_ordinal:"5"`
+	Y        int64 `fidl_ordinal:"5"`
 	YPresent bool
-	Z        int64 `fidl_bounds:"" fidl_ordinal:"6"`
+	Z        int64 `fidl_ordinal:"6"`
 	ZPresent bool
 }
 
