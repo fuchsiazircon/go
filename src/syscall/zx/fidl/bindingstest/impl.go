@@ -541,7 +541,7 @@ func (msg *TestFuchsiaIoWriteAtRequest) Marshaler() _bindings.Marshaler {
 type TestFuchsiaPosixSocketSendMsgRequest struct {
 	_        struct{}  `fidl:"s" fidl_size_v1:"56" fidl_alignment_v1:"8"`
 	Sockaddr []uint8   `fidl_offset_v1:"0" fidl_bounds:"128"`
-	Data     [][]uint8 `fidl_offset_v1:"16" fidl_bounds:""`
+	Data     [][]uint8 `fidl_offset_v1:"16" fidl_bounds:","`
 	Control  []uint8   `fidl_offset_v1:"32" fidl_bounds:""`
 	Flags    int16     `fidl_offset_v1:"48"`
 }
@@ -580,7 +580,7 @@ func (msg *TestAddEthernetDeviceRequest) Marshaler() _bindings.Marshaler {
 type TestPackageResolverResolveRequest struct {
 	_            struct{}                              `fidl:"s" fidl_size_v1:"40" fidl_alignment_v1:"8"`
 	PackageUrl   string                                `fidl_offset_v1:"0" fidl_bounds:""`
-	Selectors    []string                              `fidl_offset_v1:"16" fidl_bounds:""`
+	Selectors    []string                              `fidl_offset_v1:"16" fidl_bounds:","`
 	UpdatePolicy UpdatePolicy                          `fidl_offset_v1:"32"`
 	Dir          EthernetDeviceWithCtxInterfaceRequest `fidl_offset_v1:"36" fidl_handle_subtype:"4" fidl_bounds:"0"`
 }
@@ -1135,9 +1135,9 @@ func IpAddressConfigWithDhcp(dhcp bool) IpAddressConfig {
 
 type SimpleTable struct {
 	_        struct{} `fidl:"t" fidl_size_v1:"16" fidl_alignment_v1:"8"`
-	X        int64    `fidl_bounds:"" fidl_ordinal:"1"`
+	X        int64    `fidl_ordinal:"1"`
 	XPresent bool
-	Y        int64 `fidl_bounds:"" fidl_ordinal:"5"`
+	Y        int64 `fidl_ordinal:"5"`
 	YPresent bool
 }
 
@@ -1191,7 +1191,7 @@ func (u *SimpleTable) ClearY() {
 
 type OlderSimpleTable struct {
 	_        struct{} `fidl:"t" fidl_size_v1:"16" fidl_alignment_v1:"8"`
-	X        int64    `fidl_bounds:"" fidl_ordinal:"1"`
+	X        int64    `fidl_ordinal:"1"`
 	XPresent bool
 }
 
@@ -1221,11 +1221,11 @@ func (u *OlderSimpleTable) ClearX() {
 
 type NewerSimpleTable struct {
 	_        struct{} `fidl:"t" fidl_size_v1:"16" fidl_alignment_v1:"8"`
-	X        int64    `fidl_bounds:"" fidl_ordinal:"1"`
+	X        int64    `fidl_ordinal:"1"`
 	XPresent bool
-	Y        int64 `fidl_bounds:"" fidl_ordinal:"5"`
+	Y        int64 `fidl_ordinal:"5"`
 	YPresent bool
-	Z        int64 `fidl_bounds:"" fidl_ordinal:"6"`
+	Z        int64 `fidl_ordinal:"6"`
 	ZPresent bool
 }
 

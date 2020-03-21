@@ -30,9 +30,9 @@ function generate_file {
   out_file=third_party/go/src/syscall/zx/"${package_dir}"/impl.go
   copyright_line=$(grep -E "^// Copyright [0-9]+" "${out_file}" || \
     echo "// Copyright $(date +%Y) The Fuchsia Authors. All rights reserved.")
-  ./out/default.zircon/tools/fidlc \
+  "${FUCHSIA_BUILD_DIR}"/host_x64/fidlc \
     --json "${ir_file}" \
-    $@ \
+    "$@" \
     --files "${source_dir}"/*.fidl
   fx fidlgen_go \
     -json "${ir_file}" \
