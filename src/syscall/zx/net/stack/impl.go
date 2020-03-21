@@ -515,7 +515,7 @@ func (msg *stackWithCtxDelInterfaceAddressResponse) Marshaler() _bindings.Marsha
 
 type stackWithCtxGetForwardingTableResponse struct {
 	_     struct{}          `fidl:"s" fidl_size_v1:"16" fidl_alignment_v1:"8"`
-	Table []ForwardingEntry `fidl_offset_v1:"0" fidl_bounds:""`
+	Table []ForwardingEntry `fidl_offset_v1:"0"`
 }
 
 var _mstackWithCtxGetForwardingTableResponse = _bindings.CreateLazyMarshaler(stackWithCtxGetForwardingTableResponse{})

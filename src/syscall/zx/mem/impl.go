@@ -85,7 +85,7 @@ type Data struct {
 	I_dataTag     `fidl:"x" fidl_size_v1:"24" fidl_alignment_v1:"8"`
 	I_unknownData []byte
 	// The binary data provided inline in the message.
-	Bytes []uint8 `fidl_bounds:"" fidl_ordinal:"1"`
+	Bytes []uint8 `fidl_ordinal:"1"`
 	// The binary data provided out-of-line in a `Buffer`.
 	Buffer Buffer `fidl_ordinal:"2"`
 }

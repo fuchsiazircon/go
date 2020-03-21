@@ -90,8 +90,8 @@ func (msg *DatagramSocketShutdownResponse) Marshaler() _bindings.Marshaler {
 type DatagramSocketRecvMsgResponse struct {
 	_         struct{} `fidl:"s" fidl_size_v1:"56" fidl_alignment_v1:"8"`
 	Addr      []uint8  `fidl_offset_v1:"0" fidl_bounds:"128"`
-	Data      []uint8  `fidl_offset_v1:"16" fidl_bounds:""`
-	Control   []uint8  `fidl_offset_v1:"32" fidl_bounds:""`
+	Data      []uint8  `fidl_offset_v1:"16"`
+	Control   []uint8  `fidl_offset_v1:"32"`
 	Truncated uint32   `fidl_offset_v1:"48"`
 }
 
@@ -672,8 +672,8 @@ func (msg *datagramSocketWithCtxRecvMsgResponse) Marshaler() _bindings.Marshaler
 type datagramSocketWithCtxSendMsgRequest struct {
 	_       struct{}  `fidl:"s" fidl_size_v1:"56" fidl_alignment_v1:"8"`
 	Addr    []uint8   `fidl_offset_v1:"0" fidl_bounds:"128"`
-	Data    [][]uint8 `fidl_offset_v1:"16" fidl_bounds:""`
-	Control []uint8   `fidl_offset_v1:"32" fidl_bounds:""`
+	Data    [][]uint8 `fidl_offset_v1:"16"`
+	Control []uint8   `fidl_offset_v1:"32"`
 	Flags   int16     `fidl_offset_v1:"48"`
 }
 

@@ -173,8 +173,8 @@ func (msg *TestArray4) Marshaler() _bindings.Marshaler {
 
 type TestString1 struct {
 	_ struct{} `fidl:"s" fidl_size_v1:"32" fidl_alignment_v1:"8"`
-	A string   `fidl_offset_v1:"0" fidl_bounds:""`
-	B *string  `fidl_offset_v1:"16" fidl_bounds:""`
+	A string   `fidl_offset_v1:"0"`
+	B *string  `fidl_offset_v1:"16"`
 }
 
 var _mTestString1 = _bindings.CreateLazyMarshaler(TestString1{})
@@ -185,7 +185,7 @@ func (msg *TestString1) Marshaler() _bindings.Marshaler {
 
 type TestString2 struct {
 	_ struct{}  `fidl:"s" fidl_size_v1:"32" fidl_alignment_v1:"8"`
-	A [2]string `fidl_offset_v1:"0" fidl_bounds:""`
+	A [2]string `fidl_offset_v1:"0"`
 }
 
 var _mTestString2 = _bindings.CreateLazyMarshaler(TestString2{})
@@ -230,8 +230,8 @@ func (msg *TestOptStringWithBound) Marshaler() _bindings.Marshaler {
 
 type TestVector1 struct {
 	_ struct{} `fidl:"s" fidl_size_v1:"64" fidl_alignment_v1:"8"`
-	A []int8   `fidl_offset_v1:"0" fidl_bounds:""`
-	B *[]int16 `fidl_offset_v1:"16" fidl_bounds:""`
+	A []int8   `fidl_offset_v1:"0"`
+	B *[]int16 `fidl_offset_v1:"16"`
 	C []int32  `fidl_offset_v1:"32" fidl_bounds:"2"`
 	D *[]int64 `fidl_offset_v1:"48" fidl_bounds:"2"`
 }
@@ -244,7 +244,7 @@ func (msg *TestVector1) Marshaler() _bindings.Marshaler {
 
 type TestVector2 struct {
 	_ struct{}    `fidl:"s" fidl_size_v1:"64" fidl_alignment_v1:"8"`
-	A [2][]int8   `fidl_offset_v1:"0" fidl_bounds:""`
+	A [2][]int8   `fidl_offset_v1:"0"`
 	B [][]int8    `fidl_offset_v1:"32" fidl_bounds:"2,"`
 	C []*[]string `fidl_offset_v1:"48" fidl_bounds:"2,2,5"`
 }
@@ -305,8 +305,8 @@ func (msg *TestUnion1) Marshaler() _bindings.Marshaler {
 
 type TestUnion2 struct {
 	_ struct{}  `fidl:"s" fidl_size_v1:"32" fidl_alignment_v1:"8"`
-	A []Union1  `fidl_offset_v1:"0" fidl_bounds:""`
-	B []*Union1 `fidl_offset_v1:"16" fidl_bounds:""`
+	A []Union1  `fidl_offset_v1:"0"`
+	B []*Union1 `fidl_offset_v1:"16"`
 }
 
 var _mTestUnion2 = _bindings.CreateLazyMarshaler(TestUnion2{})
@@ -373,8 +373,8 @@ func (msg *TestXUnion1) Marshaler() _bindings.Marshaler {
 
 type TestXUnion2 struct {
 	_ struct{}   `fidl:"s" fidl_size_v1:"32" fidl_alignment_v1:"8"`
-	A []XUnion1  `fidl_offset_v1:"0" fidl_bounds:""`
-	B []*XUnion1 `fidl_offset_v1:"16" fidl_bounds:""`
+	A []XUnion1  `fidl_offset_v1:"0"`
+	B []*XUnion1 `fidl_offset_v1:"16"`
 }
 
 var _mTestXUnion2 = _bindings.CreateLazyMarshaler(TestXUnion2{})
@@ -408,8 +408,8 @@ func (msg *TestStrictXUnion1) Marshaler() _bindings.Marshaler {
 
 type TestStrictXUnion2 struct {
 	_ struct{}         `fidl:"s" fidl_size_v1:"32" fidl_alignment_v1:"8"`
-	A []StrictXUnion1  `fidl_offset_v1:"0" fidl_bounds:""`
-	B []*StrictXUnion1 `fidl_offset_v1:"16" fidl_bounds:""`
+	A []StrictXUnion1  `fidl_offset_v1:"0"`
+	B []*StrictXUnion1 `fidl_offset_v1:"16"`
 }
 
 var _mTestStrictXUnion2 = _bindings.CreateLazyMarshaler(TestStrictXUnion2{})
@@ -541,8 +541,8 @@ func (msg *TestFuchsiaIoWriteAtRequest) Marshaler() _bindings.Marshaler {
 type TestFuchsiaPosixSocketSendMsgRequest struct {
 	_        struct{}  `fidl:"s" fidl_size_v1:"56" fidl_alignment_v1:"8"`
 	Sockaddr []uint8   `fidl_offset_v1:"0" fidl_bounds:"128"`
-	Data     [][]uint8 `fidl_offset_v1:"16" fidl_bounds:""`
-	Control  []uint8   `fidl_offset_v1:"32" fidl_bounds:""`
+	Data     [][]uint8 `fidl_offset_v1:"16"`
+	Control  []uint8   `fidl_offset_v1:"32"`
 	Flags    int16     `fidl_offset_v1:"48"`
 }
 
@@ -554,7 +554,7 @@ func (msg *TestFuchsiaPosixSocketSendMsgRequest) Marshaler() _bindings.Marshaler
 
 type InterfaceConfig struct {
 	_               struct{}        `fidl:"s" fidl_size_v1:"40" fidl_alignment_v1:"8"`
-	Name            string          `fidl_offset_v1:"0" fidl_bounds:""`
+	Name            string          `fidl_offset_v1:"0"`
 	IpAddressConfig IpAddressConfig `fidl_offset_v1:"16"`
 }
 
@@ -566,7 +566,7 @@ func (msg *InterfaceConfig) Marshaler() _bindings.Marshaler {
 
 type TestAddEthernetDeviceRequest struct {
 	_               struct{}                       `fidl:"s" fidl_size_v1:"64" fidl_alignment_v1:"8"`
-	TopologicalPath string                         `fidl_offset_v1:"0" fidl_bounds:""`
+	TopologicalPath string                         `fidl_offset_v1:"0"`
 	Config          InterfaceConfig                `fidl_offset_v1:"16"`
 	Device          EthernetDeviceWithCtxInterface `fidl_offset_v1:"56" fidl_handle_subtype:"4"`
 }
@@ -579,8 +579,8 @@ func (msg *TestAddEthernetDeviceRequest) Marshaler() _bindings.Marshaler {
 
 type TestPackageResolverResolveRequest struct {
 	_            struct{}                              `fidl:"s" fidl_size_v1:"40" fidl_alignment_v1:"8"`
-	PackageUrl   string                                `fidl_offset_v1:"0" fidl_bounds:""`
-	Selectors    []string                              `fidl_offset_v1:"16" fidl_bounds:""`
+	PackageUrl   string                                `fidl_offset_v1:"0"`
+	Selectors    []string                              `fidl_offset_v1:"16"`
 	UpdatePolicy UpdatePolicy                          `fidl_offset_v1:"32"`
 	Dir          EthernetDeviceWithCtxInterfaceRequest `fidl_offset_v1:"36" fidl_handle_subtype:"4" fidl_bounds:"0"`
 }
@@ -605,7 +605,7 @@ func (msg *UpdatePolicy) Marshaler() _bindings.Marshaler {
 
 type TestUcharEnumVec struct {
 	_      struct{}        `fidl:"s" fidl_size_v1:"16" fidl_alignment_v1:"8"`
-	Values []TestUcharEnum `fidl_offset_v1:"0" fidl_bounds:""`
+	Values []TestUcharEnum `fidl_offset_v1:"0"`
 }
 
 var _mTestUcharEnumVec = _bindings.CreateLazyMarshaler(TestUcharEnumVec{})
@@ -638,7 +638,7 @@ func (msg *PlainHandleTestStruct) Marshaler() _bindings.Marshaler {
 
 type test1WithCtxEchoRequest struct {
 	_  struct{} `fidl:"s" fidl_size_v1:"16" fidl_alignment_v1:"8"`
-	In *string  `fidl_offset_v1:"0" fidl_bounds:""`
+	In *string  `fidl_offset_v1:"0"`
 }
 
 var _mtest1WithCtxEchoRequest = _bindings.CreateLazyMarshaler(test1WithCtxEchoRequest{})
@@ -649,7 +649,7 @@ func (msg *test1WithCtxEchoRequest) Marshaler() _bindings.Marshaler {
 
 type test1WithCtxEchoResponse struct {
 	_   struct{} `fidl:"s" fidl_size_v1:"16" fidl_alignment_v1:"8"`
-	Out *string  `fidl_offset_v1:"0" fidl_bounds:""`
+	Out *string  `fidl_offset_v1:"0"`
 }
 
 var _mtest1WithCtxEchoResponse = _bindings.CreateLazyMarshaler(test1WithCtxEchoResponse{})
@@ -660,7 +660,7 @@ func (msg *test1WithCtxEchoResponse) Marshaler() _bindings.Marshaler {
 
 type test1WithCtxSurpriseResponse struct {
 	_   struct{} `fidl:"s" fidl_size_v1:"16" fidl_alignment_v1:"8"`
-	Foo string   `fidl_offset_v1:"0" fidl_bounds:""`
+	Foo string   `fidl_offset_v1:"0"`
 }
 
 var _mtest1WithCtxSurpriseResponse = _bindings.CreateLazyMarshaler(test1WithCtxSurpriseResponse{})
@@ -1035,7 +1035,7 @@ type SimpleUnion struct {
 	I32              int32       `fidl_ordinal:"1"`
 	I64              int64       `fidl_ordinal:"2"`
 	S                Int64Struct `fidl_ordinal:"3"`
-	Str              string      `fidl_bounds:"" fidl_ordinal:"4"`
+	Str              string      `fidl_ordinal:"4"`
 }
 
 func (_m *SimpleUnion) Which() I_simpleUnionTag {
@@ -1135,9 +1135,9 @@ func IpAddressConfigWithDhcp(dhcp bool) IpAddressConfig {
 
 type SimpleTable struct {
 	_        struct{} `fidl:"t" fidl_size_v1:"16" fidl_alignment_v1:"8"`
-	X        int64    `fidl_bounds:"" fidl_ordinal:"1"`
+	X        int64    `fidl_ordinal:"1"`
 	XPresent bool
-	Y        int64 `fidl_bounds:"" fidl_ordinal:"5"`
+	Y        int64 `fidl_ordinal:"5"`
 	YPresent bool
 }
 
@@ -1191,7 +1191,7 @@ func (u *SimpleTable) ClearY() {
 
 type OlderSimpleTable struct {
 	_        struct{} `fidl:"t" fidl_size_v1:"16" fidl_alignment_v1:"8"`
-	X        int64    `fidl_bounds:"" fidl_ordinal:"1"`
+	X        int64    `fidl_ordinal:"1"`
 	XPresent bool
 }
 
@@ -1221,11 +1221,11 @@ func (u *OlderSimpleTable) ClearX() {
 
 type NewerSimpleTable struct {
 	_        struct{} `fidl:"t" fidl_size_v1:"16" fidl_alignment_v1:"8"`
-	X        int64    `fidl_bounds:"" fidl_ordinal:"1"`
+	X        int64    `fidl_ordinal:"1"`
 	XPresent bool
-	Y        int64 `fidl_bounds:"" fidl_ordinal:"5"`
+	Y        int64 `fidl_ordinal:"5"`
 	YPresent bool
-	Z        int64 `fidl_bounds:"" fidl_ordinal:"6"`
+	Z        int64 `fidl_ordinal:"6"`
 	ZPresent bool
 }
 
