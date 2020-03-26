@@ -355,6 +355,30 @@
     },
     {
       "key": {
+        "uuid": "451c6d0b_8e159de2",
+        "filename": "src/syscall/zx/fidl/interface_test.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 416,
+      "author": {
+        "id": 18697
+      },
+      "writtenOn": "2020-03-26T16:49:27Z",
+      "side": 1,
+      "message": "OK fair point. Done.",
+      "parentUuid": "d0558d13_beef3458",
+      "range": {
+        "startLine": 399,
+        "startChar": 0,
+        "endLine": 416,
+        "endChar": 2
+      },
+      "revId": "cca8e7b82c4e87eb2c0fa1012dd24f9871a6e42e",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "b33e1f51_4ec5dfa3",
         "filename": "src/syscall/zx/fidl/interface_test.go",
         "patchSetId": 7
@@ -387,6 +411,24 @@
       "revId": "cca8e7b82c4e87eb2c0fa1012dd24f9871a6e42e",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d60a60cf_cf54ecc5",
+        "filename": "src/syscall/zx/fidl/interface_test.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 423,
+      "author": {
+        "id": 18697
+      },
+      "writtenOn": "2020-03-26T16:49:27Z",
+      "side": 1,
+      "message": "I tried updating the test in the style I described but ended up reverting it - I *think* (happy to be corrected here) that the current state strikes the best balance between readability, correctness, and not depending on internal implementation details.",
+      "parentUuid": "53dadaba_9e2cfca8",
+      "revId": "cca8e7b82c4e87eb2c0fa1012dd24f9871a6e42e",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
     },
     {
       "key": {
