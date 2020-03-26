@@ -7,6 +7,7 @@
 package dispatch_test
 
 import (
+	"sync"
 	"sync/atomic"
 	"syscall/zx"
 	. "syscall/zx/dispatch"
@@ -26,6 +27,52 @@ func dispatcherTest(t *testing.T, name string, f func(d *Dispatcher) error) {
 		}
 		d.Close()
 	})
+}
+
+func TestCloseDispatcher(t *testing.T) {
+	done := make(chan struct{})
+	d, err := NewDispatcher()
+	if err != nil {
+		t.Fatal("creating dispatcher: ", err)
+	}
+	var wg sync.WaitGroup
+	const serveCalls = 5
+	for i := 0; i < serveCalls; i++ {
+		wg.Add(1)
+		go func() {
+			d.Serve()
+			wg.Done()
+		}()
+	}
+	d.Close()
+	go func() {
+		wg.Wait()
+		done <- struct{}{}
+	}()
+	select {
+	case <-done:
+	case <-time.After(time.Second):
+		t.Fatal("timed out waiting for Serve to exit")
+	}
+}
+
+func TestCloseServeContext(t *testing.T) {
+	d, err := NewDispatcher()
+	if err != nil {
+		t.Fatal("creating dispatcher: ", err)
+	}
+	done := make(chan struct{})
+	sc := d.NewServeContext()
+	go func() {
+		sc.Serve()
+		done <- struct{}{}
+	}()
+	sc.Close()
+	select {
+	case <-done:
+	case <-time.After(time.Second):
+		t.Fatal("timed out waiting for Serve to exit")
+	}
 }
 
 func TestWait(t *testing.T) {
