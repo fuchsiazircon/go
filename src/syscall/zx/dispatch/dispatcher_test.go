@@ -7,6 +7,7 @@
 package dispatch_test
 
 import (
+	"sync"
 	"sync/atomic"
 	"syscall/zx"
 	. "syscall/zx/dispatch"
@@ -26,6 +27,43 @@ func dispatcherTest(t *testing.T, name string, f func(d *Dispatcher) error) {
 		}
 		d.Close()
 	})
+}
+
+func TestCloseDispatcher(t *testing.T) {
+	var wg sync.WaitGroup
+	d, err := NewDispatcher()
+	if err != nil {
+		t.Fatal("creating dispatcher: ", err)
+	}
+	const serveCalls = 5
+	for i := 0; i < serveCalls; i++ {
+		wg.Add(1)
+		go func() {
+			d.Serve()
+			wg.Done()
+		}()
+	}
+	d.WaitForNServeLoopsForTesting(serveCalls)
+	d.Close()
+	wg.Wait()
+}
+
+func TestShutdownOne(t *testing.T) {
+	d, err := NewDispatcher()
+	if err != nil {
+		t.Fatal("creating dispatcher: ", err)
+	}
+	var wg sync.WaitGroup
+	wg.Add(1)
+	go func() {
+		d.Serve()
+		wg.Done()
+	}()
+	d.WaitForNServeLoopsForTesting(1)
+	if err := d.ShutdownOne(); err != nil {
+		t.Fatalf("ShutdownOne(): %s", err)
+	}
+	wg.Wait()
 }
 
 func TestWait(t *testing.T) {
