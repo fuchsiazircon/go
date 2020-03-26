@@ -52,6 +52,11 @@ type Dispatcher struct {
 	mu         sync.RWMutex
 	objects    map[WaitID]*waitContext
 	nextWaitID WaitID
+	// shutdownID contains WaitIDs that Serve
+	// will dispatch by exiting its port wait
+	// loop.
+	// guarded by Dispatcher.mu.
+	shutdownWaitIDs []WaitID
 
 	// handling is a map that manages which wait IDs that are current being
 	// handled. It is also protected by mu.
@@ -61,7 +66,7 @@ type Dispatcher struct {
 	shutdown bool
 }
 
-// New creates a new dispatcher.
+// NewDispatcher creates a new dispatcher.
 func NewDispatcher() (*Dispatcher, error) {
 	port, err := zx.NewPort(0)
 	if err != nil {
@@ -80,11 +85,15 @@ func assertWaitResult(result WaitResult, status zx.Status) {
 	}
 }
 
-// Closes a dispatcher, shutting down all handles added to the dispatcher.
+// Closes a dispatcher, shutting down all Serve loops and all handles added to
+// the dispatcher.
 func (d *Dispatcher) Close() {
 	d.mu.Lock()
 	defer d.mu.Unlock()
-	d.port.Close()
+	if d.shutdown {
+		return
+	}
+
 	for _, obj := range d.objects {
 		if obj != nil && (obj.flags&HandleShutdown) != 0 {
 			// Ignore the result; we won't be waiting again.
@@ -92,6 +101,35 @@ func (d *Dispatcher) Close() {
 			assertWaitResult(result, zx.ErrCanceled)
 		}
 	}
+	for _, shutdown := range d.shutdownWaitIDs {
+		if err := d.port.Queue(&zx.Packet{
+			Hdr: zx.PacketHeader{
+				Key:    uint64(shutdown),
+				Type:   zx.PortPacketTypeUser,
+				Status: zx.ErrOk,
+			},
+		}); err != nil {
+			if err, ok := err.(*zx.Error); ok {
+				switch err.Status {
+				case zx.ErrShouldWait:
+					// //docs/reference/syscalls/port_queue.md@e2c644: The port has too
+					// many pending packets. This may be because Serve loops are stuck in
+					// a dispatch callback, not dequeueing packets and can't be shut down
+					// otherwise - panic so that these Serve loops can be killed and the
+					// system can restart the offending process.
+					panic("dispatcher.Close(): zx_port_queue: too many pending packets to send shutdown packet")
+				case zx.ErrBadHandle:
+					// Port was closed out from under us; this shouldn't be possible
+					// since we checked shutdown above.
+					panic("dispatcher.Close(): attempted to zx_port_queue on closed port")
+				default:
+					panic("dispatcher shutdown: unexpected error: " + err.Error())
+				}
+			}
+		}
+	}
+	d.port.Close()
+	d.shutdownWaitIDs = nil
 	d.objects = make(map[WaitID]*waitContext)
 	d.shutdown = true
 }
@@ -193,9 +231,14 @@ func (d *Dispatcher) dispatch(id WaitID, wc *waitContext, signals *zx.PacketSign
 	}
 }
 
-// Serve runs indefinitely, waiting for the port to return a packet and dispatches
-// the relevant handlers.
+// Serve runs until the dispatcher is closed, waiting for the port to return a
+// packet and dispatches the relevant handlers.
 func (d *Dispatcher) Serve() {
+	d.mu.Lock()
+	shutdown := d.getWaitID()
+	d.shutdownWaitIDs = append(d.shutdownWaitIDs, shutdown)
+	d.mu.Unlock()
+
 	for {
 		// Wait for any handler to be ready
 		var packet zx.Packet
@@ -206,6 +249,9 @@ func (d *Dispatcher) Serve() {
 		}
 		id := WaitID(packet.Hdr.Key)
 
+		if id == shutdown {
+			return
+		}
 		// Get the object for dispatching.
 		d.mu.RLock()
 		wc := d.objects[id]

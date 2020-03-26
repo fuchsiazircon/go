@@ -28,6 +28,26 @@ func dispatcherTest(t *testing.T, name string, f func(d *Dispatcher) error) {
 	})
 }
 
+func TestServe(t *testing.T) {
+	t.Run("Shutdown", func(t *testing.T) {
+		d, err := NewDispatcher()
+		if err != nil {
+			t.Fatal("creating dispatcher: ", err)
+		}
+		done := make(chan struct{})
+		go func() {
+			d.Serve()
+			done <- struct{}{}
+		}()
+		d.Close()
+		select {
+		case <-done:
+		case <-time.After(time.Second):
+			t.Fatal("timed out waiting for Serve to exit")
+		}
+	})
+}
+
 func TestWait(t *testing.T) {
 	t.Parallel()
 	dispatcherTest(t, "WaitOnce", func(d *Dispatcher) error {
