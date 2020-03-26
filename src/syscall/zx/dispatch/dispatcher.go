@@ -32,6 +32,11 @@ const (
 	HandleShutdown WaitFlags = 1 << 0 // Calls the callback on shutdown.
 )
 
+const (
+	shutdownWaitID WaitID = iota
+	firstWaitID
+)
+
 // Handler is the callback that will be called when the wait is complete.
 type Handler func(*Dispatcher, zx.Status, *zx.PacketSignal) WaitResult
 
@@ -54,23 +59,29 @@ type Dispatcher struct {
 	nextWaitID WaitID
 
 	// handling is a map that manages which wait IDs that are current being
-	// handled. It is also protected by mu.
+	// handled.
+	// It is also protected by mu.
 	handling map[WaitID]struct{}
 
-	// shutdown is whether the dispatcher has shut down.
-	shutdown bool
+	// serveLoops is the count of calls dispatcher.Serve outstanding.
+	serveLoops int
+
+	// closed is whether Close has already been called.
+	// It is also protected by mu.
+	closed bool
 }
 
-// New creates a new dispatcher.
+// NewDispatcher creates a new dispatcher.
 func NewDispatcher() (*Dispatcher, error) {
 	port, err := zx.NewPort(0)
 	if err != nil {
 		return nil, err
 	}
 	return &Dispatcher{
-		port:     port,
-		objects:  make(map[WaitID]*waitContext),
-		handling: make(map[WaitID]struct{}),
+		port:       port,
+		objects:    make(map[WaitID]*waitContext),
+		handling:   make(map[WaitID]struct{}),
+		nextWaitID: firstWaitID,
 	}, nil
 }
 
@@ -80,11 +91,37 @@ func assertWaitResult(result WaitResult, status zx.Status) {
 	}
 }
 
-// Closes a dispatcher, shutting down all handles added to the dispatcher.
+// Closes a dispatcher, shutting down all handles added to the dispatcher and
+// all Serve loops.
 func (d *Dispatcher) Close() {
 	d.mu.Lock()
 	defer d.mu.Unlock()
-	d.port.Close()
+	if d.closed {
+		return
+	}
+
+	for i := 0; i < d.serveLoops; i++ {
+		if err := d.ShutdownOne(); err != nil {
+			if err, ok := err.(*zx.Error); ok {
+				switch err.Status {
+				case zx.ErrShouldWait:
+					// //docs/reference/syscalls/port_queue.md@e2c644: The port has too
+					// many pending packets. This may be because Serve loops are stuck in
+					// a dispatch callback, not dequeueing packets. Such a loop can't be
+					// shut down otherwise - panic so that these Serve loops can be
+					// killed and the system can restart the offending process.
+					panic("dispatcher.Close(): zx_port_queue: too many pending packets to send shutdown packet")
+				case zx.ErrBadHandle:
+					// Port was closed out from under us; this shouldn't be possible
+					// since we checked shutdown above.
+					panic("dispatcher.Close(): attempted to zx_port_queue on closed port")
+				default:
+					panic("dispatcher shutdown: unexpected error: " + err.Error())
+				}
+			}
+		}
+	}
+
 	for _, obj := range d.objects {
 		if obj != nil && (obj.flags&HandleShutdown) != 0 {
 			// Ignore the result; we won't be waiting again.
@@ -93,7 +130,7 @@ func (d *Dispatcher) Close() {
 		}
 	}
 	d.objects = make(map[WaitID]*waitContext)
-	d.shutdown = true
+	d.closed = true
 }
 
 func (d *Dispatcher) getWaitID() WaitID {
@@ -111,8 +148,9 @@ func (d *Dispatcher) BeginWait(h zx.Handle, t zx.Signals, f WaitFlags, c Handler
 	d.mu.Lock()
 	defer d.mu.Unlock()
 
-	// If we've shut down, just notify that we're in a bad state.
-	if d.shutdown {
+	// If we've already closed this dispatcher, just notify that we're in a bad
+	// state.
+	if d.closed {
 		return 0, &zx.Error{Status: zx.ErrBadState}
 	}
 
@@ -193,10 +231,39 @@ func (d *Dispatcher) dispatch(id WaitID, wc *waitContext, signals *zx.PacketSign
 	}
 }
 
-// Serve runs indefinitely, waiting for the port to return a packet and dispatches
-// the relevant handlers.
+func (d *Dispatcher) ShutdownOne() error {
+	return d.port.Queue(&zx.Packet{
+		Hdr: zx.PacketHeader{
+			Key:    uint64(shutdownWaitID),
+			Type:   zx.PortPacketTypeUser,
+			Status: zx.ErrOk,
+		},
+	})
+}
+
+// Serve runs until the dispatcher is closed, waiting for the port to return a
+// packet and dispatches the relevant handlers.
+//
+// Serve exits when the underlying Dispatcher is closed.
 func (d *Dispatcher) Serve() {
+	d.mu.Lock()
+	d.serveLoops++
+	d.mu.Unlock()
+	defer func() {
+		d.mu.Lock()
+		d.serveLoops--
+		if d.serveLoops == 0 {
+			d.port.Close()
+		}
+		d.mu.Unlock()
+	}()
 	for {
+		d.mu.RLock()
+		closed := d.closed
+		d.mu.RUnlock()
+		if closed {
+			return
+		}
 		// Wait for any handler to be ready
 		var packet zx.Packet
 		err := d.port.Wait(&packet, zx.TimensecInfinite)
@@ -206,6 +273,9 @@ func (d *Dispatcher) Serve() {
 		}
 		id := WaitID(packet.Hdr.Key)
 
+		if packet.Hdr.Type == zx.PortPacketTypeUser && packet.Hdr.Key == uint64(shutdownWaitID) {
+			return
+		}
 		// Get the object for dispatching.
 		d.mu.RLock()
 		wc := d.objects[id]

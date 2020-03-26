@@ -7,6 +7,7 @@
 package dispatch_test
 
 import (
+	"sync"
 	"sync/atomic"
 	"syscall/zx"
 	. "syscall/zx/dispatch"
@@ -26,6 +27,57 @@ func dispatcherTest(t *testing.T, name string, f func(d *Dispatcher) error) {
 		}
 		d.Close()
 	})
+}
+
+func TestCloseDispatcher(t *testing.T) {
+	ready := make(chan struct{})
+	d, err := NewDispatcher()
+	if err != nil {
+		t.Fatal("creating dispatcher: ", err)
+	}
+	var wg sync.WaitGroup
+	const serveCalls = 5
+	for i := 0; i < serveCalls; i++ {
+		wg.Add(1)
+		go func() {
+			ready <- struct{}{}
+			d.Serve()
+			wg.Done()
+		}()
+	}
+	for i := 0; i < serveCalls; i++ {
+		<-ready
+	}
+	d.Close()
+	go func() {
+		wg.Wait()
+		close(ready)
+	}()
+	select {
+	case <-ready:
+	case <-time.After(time.Second):
+		t.Fatal("timed out waiting for Serve to exit")
+	}
+}
+
+func TestShutdownOne(t *testing.T) {
+	d, err := NewDispatcher()
+	if err != nil {
+		t.Fatal("creating dispatcher: ", err)
+	}
+	ready := make(chan struct{})
+	go func() {
+		ready <- struct{}{}
+		d.Serve()
+		close(ready)
+	}()
+	<-ready
+	d.ShutdownOne()
+	select {
+	case <-ready:
+	case <-time.After(time.Second):
+		t.Fatal("timed out waiting for Serve to exit")
+	}
 }
 
 func TestWait(t *testing.T) {
