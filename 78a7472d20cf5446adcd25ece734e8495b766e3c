@@ -49,6 +49,30 @@
     },
     {
       "key": {
+        "uuid": "ca96ef72_78603e35",
+        "filename": "src/syscall/zx/fidl/interface_test.go",
+        "patchSetId": 8
+      },
+      "lineNbr": 418,
+      "author": {
+        "id": 30935
+      },
+      "writtenOn": "2020-03-26T16:57:04Z",
+      "side": 1,
+      "message": "can you use a waitgroup to confirm that this goroutine exits?\n\ndidn\u0027t we discuss a mechanism of shutting down the goroutines one-by-one rather than the entire dispatcher?",
+      "parentUuid": "21c6401a_17ddd8f9",
+      "range": {
+        "startLine": 417,
+        "startChar": 0,
+        "endLine": 418,
+        "endChar": 14
+      },
+      "revId": "78a7472d20cf5446adcd25ece734e8495b766e3c",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "42e1523e_777d8ce5",
         "filename": "src/syscall/zx/fidl/interface_test.go",
         "patchSetId": 8
