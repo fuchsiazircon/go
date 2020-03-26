@@ -1,5 +1,9 @@
 {
     "program": {
+        "args": [
+            "--test.timeout",
+            "1m"
+        ],
         "binary": "test/go_dispatch_test"
     }
 }

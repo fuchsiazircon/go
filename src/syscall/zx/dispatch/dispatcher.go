@@ -32,6 +32,10 @@ const (
 	HandleShutdown WaitFlags = 1 << 0 // Calls the callback on shutdown.
 )
 
+const (
+	shutdownKey uint64 = 1
+)
+
 // Handler is the callback that will be called when the wait is complete.
 type Handler func(*Dispatcher, zx.Status, *zx.PacketSignal) WaitResult
 
@@ -48,30 +52,32 @@ type Dispatcher struct {
 	// port is the underlying port used to wait on signals and dispatch.
 	port zx.Port
 
-	// objects is a map that manages wait contexts.
-	mu         sync.RWMutex
-	objects    map[WaitID]*waitContext
-	nextWaitID WaitID
-
-	// handling is a map that manages which wait IDs that are current being
-	// handled. It is also protected by mu.
-	handling map[WaitID]struct{}
-
-	// shutdown is whether the dispatcher has shut down.
-	shutdown bool
+	mu struct {
+		sync.RWMutex
+		// objects is a map that manages wait contexts.
+		objects    map[WaitID]*waitContext
+		nextWaitID WaitID
+		// handling is a map that manages the wait IDs currently being handled.
+		handling map[WaitID]struct{}
+		// serveLoops is the count of calls to dispatcher.Serve outstanding.
+		serveLoops int
+		// closed is whether Close has already been called.
+		closed bool
+	}
 }
 
-// New creates a new dispatcher.
+// NewDispatcher creates a new dispatcher.
 func NewDispatcher() (*Dispatcher, error) {
 	port, err := zx.NewPort(0)
 	if err != nil {
 		return nil, err
 	}
-	return &Dispatcher{
-		port:     port,
-		objects:  make(map[WaitID]*waitContext),
-		handling: make(map[WaitID]struct{}),
-	}, nil
+	d := Dispatcher{
+		port: port,
+	}
+	d.mu.objects = make(map[WaitID]*waitContext)
+	d.mu.handling = make(map[WaitID]struct{})
+	return &d, nil
 }
 
 func assertWaitResult(result WaitResult, status zx.Status) {
@@ -80,29 +86,55 @@ func assertWaitResult(result WaitResult, status zx.Status) {
 	}
 }
 
-// Closes a dispatcher, shutting down all handles added to the dispatcher.
+// Close closes a dispatcher, shutting down all handles added to the dispatcher
+// and all Serve loops.
 func (d *Dispatcher) Close() {
 	d.mu.Lock()
 	defer d.mu.Unlock()
-	d.port.Close()
-	for _, obj := range d.objects {
+	if d.mu.closed {
+		return
+	}
+
+	for i := 0; i < d.mu.serveLoops; i++ {
+		if err := d.ShutdownOne(); err != nil {
+			if err, ok := err.(*zx.Error); ok {
+				switch err.Status {
+				case zx.ErrShouldWait:
+					// //docs/reference/syscalls/port_queue.md@e2c644: The port has too
+					// many pending packets. This may be because Serve loops are stuck in
+					// a dispatch callback and can't dequeue packets. Such a loop can't
+					// be shut down otherwise - panic so that these Serve loops can be
+					// killed and the system can restart the offending process.
+					panic("dispatcher.Close(): zx_port_queue: too many pending packets to send shutdown packet")
+				case zx.ErrBadHandle:
+					// Port was closed out from under us; this shouldn't be possible
+					// since we checked shutdown above.
+					panic("dispatcher.Close(): attempted to zx_port_queue on closed port")
+				default:
+					panic("dispatcher.Close(): zx_port_queue unexpected error: " + err.Error())
+				}
+			}
+		}
+	}
+
+	for _, obj := range d.mu.objects {
 		if obj != nil && (obj.flags&HandleShutdown) != 0 {
 			// Ignore the result; we won't be waiting again.
 			result := obj.callback(d, zx.ErrCanceled, nil)
 			assertWaitResult(result, zx.ErrCanceled)
 		}
 	}
-	d.objects = make(map[WaitID]*waitContext)
-	d.shutdown = true
+	d.mu.objects = make(map[WaitID]*waitContext)
+	d.mu.closed = true
 }
 
 func (d *Dispatcher) getWaitID() WaitID {
-	_, ok := d.objects[d.nextWaitID]
+	_, ok := d.mu.objects[d.mu.nextWaitID]
 	for ok {
-		d.nextWaitID++
-		_, ok = d.objects[d.nextWaitID]
+		d.mu.nextWaitID++
+		_, ok = d.mu.objects[d.mu.nextWaitID]
 	}
-	return d.nextWaitID
+	return d.mu.nextWaitID
 }
 
 // BeginWait creates a new wait on the handle h for signals t. The new wait
@@ -111,14 +143,14 @@ func (d *Dispatcher) BeginWait(h zx.Handle, t zx.Signals, f WaitFlags, c Handler
 	d.mu.Lock()
 	defer d.mu.Unlock()
 
-	// If we've shut down, just notify that we're in a bad state.
-	if d.shutdown {
+	// If this dispatcher has already been closed, notify the caller.
+	if d.mu.closed {
 		return 0, &zx.Error{Status: zx.ErrBadState}
 	}
 
 	// Register the wait.
 	id := d.getWaitID()
-	d.objects[id] = &waitContext{
+	d.mu.objects[id] = &waitContext{
 		object:   h,
 		callback: c,
 		trigger:  t,
@@ -130,7 +162,7 @@ func (d *Dispatcher) BeginWait(h zx.Handle, t zx.Signals, f WaitFlags, c Handler
 
 	// If we fail, make sure to de-register the wait.
 	if err != nil {
-		delete(d.objects, id)
+		delete(d.mu.objects, id)
 	}
 	return id, err
 }
@@ -141,30 +173,28 @@ func (d *Dispatcher) CancelWait(id WaitID) error {
 	defer d.mu.Unlock()
 
 	// Look up the wait context.
-	wc := d.objects[id]
-	if wc == nil {
+	wc, ok := d.mu.objects[id]
+	if !ok {
 		return &zx.Error{Status: zx.ErrNotFound}
 	}
 
 	// If we're currently handling it, it's not being waited on, so there's nothing
 	// to cancel.
-	_, ok := d.handling[id]
-	if ok {
+	if _, ok := d.mu.handling[id]; ok {
 		return &zx.Error{Status: zx.ErrNotFound}
 	}
 
-	// Deregister no matter what here. Due to stack semantics of defer, this will always
-	// execute before the lock is released.
-	defer delete(d.objects, id)
-
 	// Cancel the actual wait.
-	return d.port.Cancel(wc.object, uint64(id))
+	err := d.port.Cancel(wc.object, uint64(id))
+	// Deregister regardless of any error.
+	delete(d.mu.objects, id)
+	return err
 }
 
 func (d *Dispatcher) dispatch(id WaitID, wc *waitContext, signals *zx.PacketSignal) {
 	// Deregister the handler before invoking it.
 	d.mu.Lock()
-	d.handling[id] = struct{}{}
+	d.mu.handling[id] = struct{}{}
 	d.mu.Unlock()
 
 	// Call the handler.
@@ -175,7 +205,7 @@ func (d *Dispatcher) dispatch(id WaitID, wc *waitContext, signals *zx.PacketSign
 		// Re-arm the handler, as the handler requested. Use a fresh ID since there's a
 		// chance the old ID has already been re-used.
 		d.mu.Lock()
-		delete(d.handling, id)
+		delete(d.mu.handling, id)
 		err := d.port.WaitAsync(wc.object, uint64(id), wc.trigger, zx.PortWaitAsyncOnce)
 		d.mu.Unlock()
 
@@ -187,15 +217,47 @@ func (d *Dispatcher) dispatch(id WaitID, wc *waitContext, signals *zx.PacketSign
 		}
 	case WaitFinished:
 		d.mu.Lock()
-		delete(d.handling, id)
-		delete(d.objects, id)
+		delete(d.mu.handling, id)
+		delete(d.mu.objects, id)
 		d.mu.Unlock()
 	}
 }
 
-// Serve runs indefinitely, waiting for the port to return a packet and dispatches
-// the relevant handlers.
+// Signal that one Serve loop should exit.
+//
+// error reflects failure to queue the shutdown signal.
+func (d *Dispatcher) ShutdownOne() error {
+	return d.port.Queue(&zx.Packet{
+		Hdr: zx.PacketHeader{
+			Key:    shutdownKey,
+			Type:   zx.PortPacketTypeUser,
+			Status: zx.ErrOk,
+		},
+	})
+}
+
+// Serve runs until the dispatcher is closed, waiting for the port to return a
+// packet and dispatches the relevant handlers.
+//
+// Serve exits when the Dispatcher is closed.
 func (d *Dispatcher) Serve() {
+	d.mu.Lock()
+	closed := d.mu.closed
+	if !closed {
+		d.mu.serveLoops++
+	}
+	d.mu.Unlock()
+	if closed {
+		return
+	}
+	defer func() {
+		d.mu.Lock()
+		d.mu.serveLoops--
+		if d.mu.serveLoops == 0 {
+			d.port.Close()
+		}
+		d.mu.Unlock()
+	}()
 	for {
 		// Wait for any handler to be ready
 		var packet zx.Packet
@@ -206,20 +268,29 @@ func (d *Dispatcher) Serve() {
 		}
 		id := WaitID(packet.Hdr.Key)
 
+		if packet.Hdr.Type == zx.PortPacketTypeUser && packet.Hdr.Key == shutdownKey {
+			return
+		}
 		// Get the object for dispatching.
 		d.mu.RLock()
-		wc := d.objects[id]
+		wc, ok := d.mu.objects[id]
 		d.mu.RUnlock()
 
 		// If handler was removed while this packet was in the queue,
 		// just go back to waiting.
-		if wc == nil {
+		if !ok {
 			continue
 		}
 
 		// Dispatch to the appropriate handler.
 		if packet.Hdr.Type == zx.PortPacketTypeSignalOne {
 			d.dispatch(id, wc, packet.Signal())
+		}
+		d.mu.RLock()
+		closed := d.mu.closed
+		d.mu.RUnlock()
+		if closed {
+			return
 		}
 	}
 }
