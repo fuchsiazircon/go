@@ -432,6 +432,24 @@
     },
     {
       "key": {
+        "uuid": "df425b72_28dc059e",
+        "filename": "src/syscall/zx/fidl/interface_test.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 423,
+      "author": {
+        "id": 31168
+      },
+      "writtenOn": "2020-03-26T19:46:27Z",
+      "side": 1,
+      "message": "I don\u0027t think the intent of the test is clear. It would be clearer to use a mutex to control ti1 blocking, then issue a call to ti2 (and observe that it returns), then unblock ti1 and observe that it now returns.\n\nIn either case (whether you change the test or not), a few lines of explanation would help.",
+      "parentUuid": "d60a60cf_cf54ecc5",
+      "revId": "cca8e7b82c4e87eb2c0fa1012dd24f9871a6e42e",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "4b034d19_55913906",
         "filename": "src/syscall/zx/fidl/interface_test.go",
         "patchSetId": 7
