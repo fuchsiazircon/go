@@ -112,6 +112,17 @@ func (msg *DatagramSocketSendMsgResponse) Marshaler() _bindings.Marshaler {
 	return _mDatagramSocketSendMsgResponse
 }
 
+type DatagramSocketSendMsg2Response struct {
+	_   struct{} `fidl:"s" fidl_size_v1:"8" fidl_alignment_v1:"8"`
+	Len int64    `fidl_offset_v1:"0"`
+}
+
+var _mDatagramSocketSendMsg2Response = _bindings.CreateLazyMarshaler(DatagramSocketSendMsg2Response{})
+
+func (msg *DatagramSocketSendMsg2Response) Marshaler() _bindings.Marshaler {
+	return _mDatagramSocketSendMsg2Response
+}
+
 type StreamSocketListenResponse struct {
 	_ struct{} `fidl:"s" fidl_size_v1:"1" fidl_alignment_v1:"1"`
 }
@@ -142,6 +153,28 @@ var _mProviderSocket2Response = _bindings.CreateLazyMarshaler(ProviderSocket2Res
 
 func (msg *ProviderSocket2Response) Marshaler() _bindings.Marshaler {
 	return _mProviderSocket2Response
+}
+
+type ProviderInterfaceIndexToNameResponse struct {
+	_    struct{} `fidl:"s" fidl_size_v1:"16" fidl_alignment_v1:"8"`
+	Name string   `fidl_offset_v1:"0" fidl_bounds:"15"`
+}
+
+var _mProviderInterfaceIndexToNameResponse = _bindings.CreateLazyMarshaler(ProviderInterfaceIndexToNameResponse{})
+
+func (msg *ProviderInterfaceIndexToNameResponse) Marshaler() _bindings.Marshaler {
+	return _mProviderInterfaceIndexToNameResponse
+}
+
+type ProviderInterfaceNameToIndexResponse struct {
+	_     struct{} `fidl:"s" fidl_size_v1:"8" fidl_alignment_v1:"8"`
+	Index uint64   `fidl_offset_v1:"0"`
+}
+
+var _mProviderInterfaceNameToIndexResponse = _bindings.CreateLazyMarshaler(ProviderInterfaceNameToIndexResponse{})
+
+func (msg *ProviderInterfaceNameToIndexResponse) Marshaler() _bindings.Marshaler {
+	return _mProviderInterfaceNameToIndexResponse
 }
 
 type baseSocketWithCtxCloneRequest struct {
@@ -694,6 +727,31 @@ func (msg *datagramSocketWithCtxSendMsgResponse) Marshaler() _bindings.Marshaler
 	return _mdatagramSocketWithCtxSendMsgResponse
 }
 
+type datagramSocketWithCtxSendMsg2Request struct {
+	_       struct{} `fidl:"s" fidl_size_v1:"56" fidl_alignment_v1:"8"`
+	Addr    []uint8  `fidl_offset_v1:"0" fidl_bounds:"128"`
+	Data    []uint8  `fidl_offset_v1:"16" fidl_bounds:""`
+	Control []uint8  `fidl_offset_v1:"32" fidl_bounds:""`
+	Flags   int16    `fidl_offset_v1:"48"`
+}
+
+var _mdatagramSocketWithCtxSendMsg2Request = _bindings.CreateLazyMarshaler(datagramSocketWithCtxSendMsg2Request{})
+
+func (msg *datagramSocketWithCtxSendMsg2Request) Marshaler() _bindings.Marshaler {
+	return _mdatagramSocketWithCtxSendMsg2Request
+}
+
+type datagramSocketWithCtxSendMsg2Response struct {
+	_      struct{}                     `fidl:"s" fidl_size_v1:"24" fidl_alignment_v1:"8"`
+	Result DatagramSocketSendMsg2Result `fidl_offset_v1:"0"`
+}
+
+var _mdatagramSocketWithCtxSendMsg2Response = _bindings.CreateLazyMarshaler(datagramSocketWithCtxSendMsg2Response{})
+
+func (msg *datagramSocketWithCtxSendMsg2Response) Marshaler() _bindings.Marshaler {
+	return _mdatagramSocketWithCtxSendMsg2Response
+}
+
 type streamSocketWithCtxCloneRequest struct {
 	_      struct{}                              `fidl:"s" fidl_size_v1:"8" fidl_alignment_v1:"8"`
 	Flags  uint32                                `fidl_offset_v1:"0"`
@@ -999,6 +1057,50 @@ var _mproviderWithCtxSocket2Response = _bindings.CreateLazyMarshaler(providerWit
 
 func (msg *providerWithCtxSocket2Response) Marshaler() _bindings.Marshaler {
 	return _mproviderWithCtxSocket2Response
+}
+
+type providerWithCtxInterfaceIndexToNameRequest struct {
+	_     struct{} `fidl:"s" fidl_size_v1:"8" fidl_alignment_v1:"8"`
+	Index uint64   `fidl_offset_v1:"0"`
+}
+
+var _mproviderWithCtxInterfaceIndexToNameRequest = _bindings.CreateLazyMarshaler(providerWithCtxInterfaceIndexToNameRequest{})
+
+func (msg *providerWithCtxInterfaceIndexToNameRequest) Marshaler() _bindings.Marshaler {
+	return _mproviderWithCtxInterfaceIndexToNameRequest
+}
+
+type providerWithCtxInterfaceIndexToNameResponse struct {
+	_      struct{}                           `fidl:"s" fidl_size_v1:"24" fidl_alignment_v1:"8"`
+	Result ProviderInterfaceIndexToNameResult `fidl_offset_v1:"0"`
+}
+
+var _mproviderWithCtxInterfaceIndexToNameResponse = _bindings.CreateLazyMarshaler(providerWithCtxInterfaceIndexToNameResponse{})
+
+func (msg *providerWithCtxInterfaceIndexToNameResponse) Marshaler() _bindings.Marshaler {
+	return _mproviderWithCtxInterfaceIndexToNameResponse
+}
+
+type providerWithCtxInterfaceNameToIndexRequest struct {
+	_    struct{} `fidl:"s" fidl_size_v1:"16" fidl_alignment_v1:"8"`
+	Name string   `fidl_offset_v1:"0" fidl_bounds:"15"`
+}
+
+var _mproviderWithCtxInterfaceNameToIndexRequest = _bindings.CreateLazyMarshaler(providerWithCtxInterfaceNameToIndexRequest{})
+
+func (msg *providerWithCtxInterfaceNameToIndexRequest) Marshaler() _bindings.Marshaler {
+	return _mproviderWithCtxInterfaceNameToIndexRequest
+}
+
+type providerWithCtxInterfaceNameToIndexResponse struct {
+	_      struct{}                           `fidl:"s" fidl_size_v1:"24" fidl_alignment_v1:"8"`
+	Result ProviderInterfaceNameToIndexResult `fidl_offset_v1:"0"`
+}
+
+var _mproviderWithCtxInterfaceNameToIndexResponse = _bindings.CreateLazyMarshaler(providerWithCtxInterfaceNameToIndexResponse{})
+
+func (msg *providerWithCtxInterfaceNameToIndexResponse) Marshaler() _bindings.Marshaler {
+	return _mproviderWithCtxInterfaceNameToIndexResponse
 }
 
 type I_baseSocketBindResultTag uint64
@@ -1388,6 +1490,49 @@ func DatagramSocketSendMsgResultWithErr(err int32) DatagramSocketSendMsgResult {
 	return _u
 }
 
+type I_datagramSocketSendMsg2ResultTag uint64
+
+const (
+	DatagramSocketSendMsg2ResultResponse = 1 // 0x00000001
+	DatagramSocketSendMsg2ResultErr      = 2 // 0x00000002
+)
+
+type DatagramSocketSendMsg2Result struct {
+	I_datagramSocketSendMsg2ResultTag `fidl:"x!" fidl_size_v1:"24" fidl_alignment_v1:"8"`
+	Response                          DatagramSocketSendMsg2Response `fidl_ordinal:"1"`
+	Err                               int32                          `fidl_ordinal:"2"`
+}
+
+func (_m *DatagramSocketSendMsg2Result) Which() I_datagramSocketSendMsg2ResultTag {
+	return _m.I_datagramSocketSendMsg2ResultTag
+}
+
+func (_m *DatagramSocketSendMsg2Result) Ordinal() uint64 {
+	return uint64(_m.I_datagramSocketSendMsg2ResultTag)
+}
+
+func (_m *DatagramSocketSendMsg2Result) SetResponse(response DatagramSocketSendMsg2Response) {
+	_m.I_datagramSocketSendMsg2ResultTag = DatagramSocketSendMsg2ResultResponse
+	_m.Response = response
+}
+
+func DatagramSocketSendMsg2ResultWithResponse(response DatagramSocketSendMsg2Response) DatagramSocketSendMsg2Result {
+	var _u DatagramSocketSendMsg2Result
+	_u.SetResponse(response)
+	return _u
+}
+
+func (_m *DatagramSocketSendMsg2Result) SetErr(err int32) {
+	_m.I_datagramSocketSendMsg2ResultTag = DatagramSocketSendMsg2ResultErr
+	_m.Err = err
+}
+
+func DatagramSocketSendMsg2ResultWithErr(err int32) DatagramSocketSendMsg2Result {
+	var _u DatagramSocketSendMsg2Result
+	_u.SetErr(err)
+	return _u
+}
+
 type I_streamSocketListenResultTag uint64
 
 const (
@@ -1513,6 +1658,92 @@ func (_m *ProviderSocket2Result) SetErr(err int32) {
 
 func ProviderSocket2ResultWithErr(err int32) ProviderSocket2Result {
 	var _u ProviderSocket2Result
+	_u.SetErr(err)
+	return _u
+}
+
+type I_providerInterfaceIndexToNameResultTag uint64
+
+const (
+	ProviderInterfaceIndexToNameResultResponse = 1 // 0x00000001
+	ProviderInterfaceIndexToNameResultErr      = 2 // 0x00000002
+)
+
+type ProviderInterfaceIndexToNameResult struct {
+	I_providerInterfaceIndexToNameResultTag `fidl:"x!" fidl_size_v1:"24" fidl_alignment_v1:"8"`
+	Response                                ProviderInterfaceIndexToNameResponse `fidl_ordinal:"1"`
+	Err                                     int32                                `fidl_ordinal:"2"`
+}
+
+func (_m *ProviderInterfaceIndexToNameResult) Which() I_providerInterfaceIndexToNameResultTag {
+	return _m.I_providerInterfaceIndexToNameResultTag
+}
+
+func (_m *ProviderInterfaceIndexToNameResult) Ordinal() uint64 {
+	return uint64(_m.I_providerInterfaceIndexToNameResultTag)
+}
+
+func (_m *ProviderInterfaceIndexToNameResult) SetResponse(response ProviderInterfaceIndexToNameResponse) {
+	_m.I_providerInterfaceIndexToNameResultTag = ProviderInterfaceIndexToNameResultResponse
+	_m.Response = response
+}
+
+func ProviderInterfaceIndexToNameResultWithResponse(response ProviderInterfaceIndexToNameResponse) ProviderInterfaceIndexToNameResult {
+	var _u ProviderInterfaceIndexToNameResult
+	_u.SetResponse(response)
+	return _u
+}
+
+func (_m *ProviderInterfaceIndexToNameResult) SetErr(err int32) {
+	_m.I_providerInterfaceIndexToNameResultTag = ProviderInterfaceIndexToNameResultErr
+	_m.Err = err
+}
+
+func ProviderInterfaceIndexToNameResultWithErr(err int32) ProviderInterfaceIndexToNameResult {
+	var _u ProviderInterfaceIndexToNameResult
+	_u.SetErr(err)
+	return _u
+}
+
+type I_providerInterfaceNameToIndexResultTag uint64
+
+const (
+	ProviderInterfaceNameToIndexResultResponse = 1 // 0x00000001
+	ProviderInterfaceNameToIndexResultErr      = 2 // 0x00000002
+)
+
+type ProviderInterfaceNameToIndexResult struct {
+	I_providerInterfaceNameToIndexResultTag `fidl:"x!" fidl_size_v1:"24" fidl_alignment_v1:"8"`
+	Response                                ProviderInterfaceNameToIndexResponse `fidl_ordinal:"1"`
+	Err                                     int32                                `fidl_ordinal:"2"`
+}
+
+func (_m *ProviderInterfaceNameToIndexResult) Which() I_providerInterfaceNameToIndexResultTag {
+	return _m.I_providerInterfaceNameToIndexResultTag
+}
+
+func (_m *ProviderInterfaceNameToIndexResult) Ordinal() uint64 {
+	return uint64(_m.I_providerInterfaceNameToIndexResultTag)
+}
+
+func (_m *ProviderInterfaceNameToIndexResult) SetResponse(response ProviderInterfaceNameToIndexResponse) {
+	_m.I_providerInterfaceNameToIndexResultTag = ProviderInterfaceNameToIndexResultResponse
+	_m.Response = response
+}
+
+func ProviderInterfaceNameToIndexResultWithResponse(response ProviderInterfaceNameToIndexResponse) ProviderInterfaceNameToIndexResult {
+	var _u ProviderInterfaceNameToIndexResult
+	_u.SetResponse(response)
+	return _u
+}
+
+func (_m *ProviderInterfaceNameToIndexResult) SetErr(err int32) {
+	_m.I_providerInterfaceNameToIndexResultTag = ProviderInterfaceNameToIndexResultErr
+	_m.Err = err
+}
+
+func ProviderInterfaceNameToIndexResultWithErr(err int32) ProviderInterfaceNameToIndexResult {
+	var _u ProviderInterfaceNameToIndexResult
 	_u.SetErr(err)
 	return _u
 }
@@ -2058,6 +2289,8 @@ const (
 	DatagramSocketRecvMsgGenOrdinal      uint64 = 0x715341bb02f02b7a
 	DatagramSocketSendMsgOrdinal         uint64 = 0x3e2187f300000000
 	DatagramSocketSendMsgGenOrdinal      uint64 = 0x359b626d62a7f17b
+	DatagramSocketSendMsg2Ordinal        uint64 = 0x50f95f3d00000000
+	DatagramSocketSendMsg2GenOrdinal     uint64 = 0x61692c8939cf74dd
 )
 
 type DatagramSocketWithCtxInterface _bindings.ChannelProxy
@@ -2278,6 +2511,19 @@ func (p *DatagramSocketWithCtxInterface) SendMsg(ctx_ _bindings.Context, addr []
 	return resp_.Result, err_
 }
 
+// Sends a message on the socket.
+func (p *DatagramSocketWithCtxInterface) SendMsg2(ctx_ _bindings.Context, addr []uint8, data []uint8, control []uint8, flags int16) (DatagramSocketSendMsg2Result, error) {
+	req_ := &datagramSocketWithCtxSendMsg2Request{
+		Addr:    addr,
+		Data:    data,
+		Control: control,
+		Flags:   flags,
+	}
+	resp_ := &datagramSocketWithCtxSendMsg2Response{}
+	err_ := ((*_bindings.ChannelProxy)(p)).Call(DatagramSocketSendMsg2GenOrdinal, req_, resp_, DatagramSocketSendMsg2Ordinal, DatagramSocketSendMsg2GenOrdinal)
+	return resp_.Result, err_
+}
+
 // A datagram socket.
 //
 // This type's [`fuchsia.io.Node/Describe`] method returns an eventpair which is used to signal
@@ -2363,6 +2609,8 @@ type DatagramSocketWithCtx interface {
 	RecvMsg(ctx_ _bindings.Context, addrLen uint32, dataLen uint32, controlLen uint32, flags int16) (DatagramSocketRecvMsgResult, error)
 	// Sends a message on the socket.
 	SendMsg(ctx_ _bindings.Context, addr []uint8, data [][]uint8, control []uint8, flags int16) (DatagramSocketSendMsgResult, error)
+	// Sends a message on the socket.
+	SendMsg2(ctx_ _bindings.Context, addr []uint8, data []uint8, control []uint8, flags int16) (DatagramSocketSendMsg2Result, error)
 }
 
 type DatagramSocketWithCtxTransitionalBase struct{}
@@ -2584,6 +2832,21 @@ func (s_ *DatagramSocketWithCtxStub) Dispatch(args_ _bindings.DispatchArgs) (_bi
 		}
 		result, err_ := s_.Impl.SendMsg(args_.Ctx, in_.Addr, in_.Data, in_.Control, in_.Flags)
 		out_ := datagramSocketWithCtxSendMsgResponse{}
+		out_.Result = result
+		return &out_, true, err_
+	case DatagramSocketSendMsg2Ordinal:
+		fallthrough
+	case DatagramSocketSendMsg2GenOrdinal:
+		in_ := datagramSocketWithCtxSendMsg2Request{}
+		marshalerCtx, ok := _bindings.GetMarshalerContext(args_.Ctx)
+		if !ok {
+			return nil, false, _bindings.ErrMissingMarshalerContext
+		}
+		if _, _, err_ := _bindings.UnmarshalWithContext2(marshalerCtx, args_.Bytes, args_.HandleInfos, &in_); err_ != nil {
+			return nil, false, err_
+		}
+		result, err_ := s_.Impl.SendMsg2(args_.Ctx, in_.Addr, in_.Data, in_.Control, in_.Flags)
+		out_ := datagramSocketWithCtxSendMsg2Response{}
 		out_.Result = result
 		return &out_, true, err_
 	}
@@ -3175,8 +3438,12 @@ func (p *StreamSocketEventProxy) OnOpen(s int32, info *fuchsiaio.NodeInfo) error
 }
 
 const (
-	ProviderSocket2Ordinal    uint64 = 0x4d4cbf6100000000
-	ProviderSocket2GenOrdinal uint64 = 0xafeae763c4a354
+	ProviderSocket2Ordinal                 uint64 = 0x4d4cbf6100000000
+	ProviderSocket2GenOrdinal              uint64 = 0xafeae763c4a354
+	ProviderInterfaceIndexToNameOrdinal    uint64 = 0x1b0a111d00000000
+	ProviderInterfaceIndexToNameGenOrdinal uint64 = 0x4d59a64fce98272f
+	ProviderInterfaceNameToIndexOrdinal    uint64 = 0x367bcf9d00000000
+	ProviderInterfaceNameToIndexGenOrdinal uint64 = 0x690cd8d2f2d650f8
 )
 
 type ProviderWithCtxInterface _bindings.ChannelProxy
@@ -3193,10 +3460,38 @@ func (p *ProviderWithCtxInterface) Socket2(ctx_ _bindings.Context, domain int16,
 	return resp_.Result, err_
 }
 
+// Looks up an interface by its index and returns its name. Returns `ZX_ERR_NOT_FOUND` if the
+// specified index doesn't exist.
+func (p *ProviderWithCtxInterface) InterfaceIndexToName(ctx_ _bindings.Context, index uint64) (ProviderInterfaceIndexToNameResult, error) {
+	req_ := &providerWithCtxInterfaceIndexToNameRequest{
+		Index: index,
+	}
+	resp_ := &providerWithCtxInterfaceIndexToNameResponse{}
+	err_ := ((*_bindings.ChannelProxy)(p)).Call(ProviderInterfaceIndexToNameGenOrdinal, req_, resp_, ProviderInterfaceIndexToNameOrdinal, ProviderInterfaceIndexToNameGenOrdinal)
+	return resp_.Result, err_
+}
+
+// Looks up an interface by its name and returns its index. Returns `ZX_ERR_NOT_FOUND` if the
+// specified name doesn't exist.
+func (p *ProviderWithCtxInterface) InterfaceNameToIndex(ctx_ _bindings.Context, name string) (ProviderInterfaceNameToIndexResult, error) {
+	req_ := &providerWithCtxInterfaceNameToIndexRequest{
+		Name: name,
+	}
+	resp_ := &providerWithCtxInterfaceNameToIndexResponse{}
+	err_ := ((*_bindings.ChannelProxy)(p)).Call(ProviderInterfaceNameToIndexGenOrdinal, req_, resp_, ProviderInterfaceNameToIndexOrdinal, ProviderInterfaceNameToIndexGenOrdinal)
+	return resp_.Result, err_
+}
+
 // Provider implements the POSIX sockets API.
 type ProviderWithCtx interface {
 	// Requests a socket with the specified parameters. Error values are defined in errno.h.
 	Socket2(ctx_ _bindings.Context, domain int16, type_ int16, protocol int16) (ProviderSocket2Result, error)
+	// Looks up an interface by its index and returns its name. Returns `ZX_ERR_NOT_FOUND` if the
+	// specified index doesn't exist.
+	InterfaceIndexToName(ctx_ _bindings.Context, index uint64) (ProviderInterfaceIndexToNameResult, error)
+	// Looks up an interface by its name and returns its index. Returns `ZX_ERR_NOT_FOUND` if the
+	// specified name doesn't exist.
+	InterfaceNameToIndex(ctx_ _bindings.Context, name string) (ProviderInterfaceNameToIndexResult, error)
 }
 
 type ProviderWithCtxTransitionalBase struct{}
@@ -3237,6 +3532,36 @@ func (s_ *ProviderWithCtxStub) Dispatch(args_ _bindings.DispatchArgs) (_bindings
 		}
 		result, err_ := s_.Impl.Socket2(args_.Ctx, in_.Domain, in_.Type, in_.Protocol)
 		out_ := providerWithCtxSocket2Response{}
+		out_.Result = result
+		return &out_, true, err_
+	case ProviderInterfaceIndexToNameOrdinal:
+		fallthrough
+	case ProviderInterfaceIndexToNameGenOrdinal:
+		in_ := providerWithCtxInterfaceIndexToNameRequest{}
+		marshalerCtx, ok := _bindings.GetMarshalerContext(args_.Ctx)
+		if !ok {
+			return nil, false, _bindings.ErrMissingMarshalerContext
+		}
+		if _, _, err_ := _bindings.UnmarshalWithContext2(marshalerCtx, args_.Bytes, args_.HandleInfos, &in_); err_ != nil {
+			return nil, false, err_
+		}
+		result, err_ := s_.Impl.InterfaceIndexToName(args_.Ctx, in_.Index)
+		out_ := providerWithCtxInterfaceIndexToNameResponse{}
+		out_.Result = result
+		return &out_, true, err_
+	case ProviderInterfaceNameToIndexOrdinal:
+		fallthrough
+	case ProviderInterfaceNameToIndexGenOrdinal:
+		in_ := providerWithCtxInterfaceNameToIndexRequest{}
+		marshalerCtx, ok := _bindings.GetMarshalerContext(args_.Ctx)
+		if !ok {
+			return nil, false, _bindings.ErrMissingMarshalerContext
+		}
+		if _, _, err_ := _bindings.UnmarshalWithContext2(marshalerCtx, args_.Bytes, args_.HandleInfos, &in_); err_ != nil {
+			return nil, false, err_
+		}
+		result, err_ := s_.Impl.InterfaceNameToIndex(args_.Ctx, in_.Name)
+		out_ := providerWithCtxInterfaceNameToIndexResponse{}
 		out_.Result = result
 		return &out_, true, err_
 	}
