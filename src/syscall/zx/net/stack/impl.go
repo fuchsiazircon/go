@@ -287,7 +287,7 @@ func (msg *InterfaceInfo) Marshaler() _bindings.Marshaler {
 
 type InterfaceProperties struct {
 	_ struct{} `fidl:"s" fidl_size_v1:"88" fidl_alignment_v1:"8"`
-	// Human friendly name of the interface. eg. eth001, wlanx35.
+	// Human-readable name of the interface. eg. eth001, wlanx35.
 	Name string `fidl_offset_v1:"0" fidl_bounds:"15"`
 	// The topological path to the device, representing a stable identifier for the interface
 	// hardware.
