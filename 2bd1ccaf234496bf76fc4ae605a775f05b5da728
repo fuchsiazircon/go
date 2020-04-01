@@ -91,6 +91,30 @@
       "revId": "2bd1ccaf234496bf76fc4ae605a775f05b5da728",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "07c74114_ad0b8575",
+        "filename": "src/syscall/zx/dispatch/dispatcher.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 295,
+      "author": {
+        "id": 18697
+      },
+      "writtenOn": "2020-04-01T22:35:46Z",
+      "side": 1,
+      "message": "Oof, an unfortunate misconception on my part.\nMy original idea was to have shutdown stop an arbitrary Serve loop, but I made the change to shutdown a specific one without noticing this drawback.\n\nWill fix.",
+      "parentUuid": "7af8510d_cfd98f9d",
+      "range": {
+        "startLine": 293,
+        "startChar": 0,
+        "endLine": 295,
+        "endChar": 3
+      },
+      "revId": "2bd1ccaf234496bf76fc4ae605a775f05b5da728",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
     }
   ]
 }
