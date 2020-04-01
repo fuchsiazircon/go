@@ -1,0 +1,96 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "2c013935_7a743d78",
+        "filename": "src/syscall/zx/dispatch/dispatcher.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 119,
+      "author": {
+        "id": 30935
+      },
+      "writtenOn": "2020-04-01T22:01:28Z",
+      "side": 1,
+      "message": "this isn\u0027t necessarily true - they might be slow, not stuck. right?",
+      "range": {
+        "startLine": 114,
+        "startChar": 0,
+        "endLine": 119,
+        "endChar": 97
+      },
+      "revId": "2bd1ccaf234496bf76fc4ae605a775f05b5da728",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "aeb312b5_98e05247",
+        "filename": "src/syscall/zx/dispatch/dispatcher.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 152,
+      "author": {
+        "id": 30935
+      },
+      "writtenOn": "2020-04-01T22:01:28Z",
+      "side": 1,
+      "message": "this sentence uses \"we\" as both the caller and this dispatcher",
+      "range": {
+        "startLine": 151,
+        "startChar": 1,
+        "endLine": 152,
+        "endChar": 10
+      },
+      "revId": "2bd1ccaf234496bf76fc4ae605a775f05b5da728",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e3c99853_498c3627",
+        "filename": "src/syscall/zx/dispatch/dispatcher.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 276,
+      "author": {
+        "id": 30935
+      },
+      "writtenOn": "2020-04-01T22:01:28Z",
+      "side": 1,
+      "message": "underlying what? the caller only knows the dispatcher",
+      "range": {
+        "startLine": 276,
+        "startChar": 24,
+        "endLine": 276,
+        "endChar": 34
+      },
+      "revId": "2bd1ccaf234496bf76fc4ae605a775f05b5da728",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7af8510d_cfd98f9d",
+        "filename": "src/syscall/zx/dispatch/dispatcher.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 295,
+      "author": {
+        "id": 30935
+      },
+      "writtenOn": "2020-04-01T22:01:28Z",
+      "side": 1,
+      "message": "did you test with multiple `ServeContext`s? What if the wrong one catches this packet?",
+      "range": {
+        "startLine": 293,
+        "startChar": 0,
+        "endLine": 295,
+        "endChar": 3
+      },
+      "revId": "2bd1ccaf234496bf76fc4ae605a775f05b5da728",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    }
+  ]
+}
