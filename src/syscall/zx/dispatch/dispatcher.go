@@ -100,7 +100,7 @@ func (d *Dispatcher) Close() {
 		return
 	}
 
-	for ; d.serveLoops >= 0; d.serveLoops-- {
+	for i := 0; i < d.serveLoops; i++ {
 		if err := d.ShutdownOne(); err != nil {
 			if err, ok := err.(*zx.Error); ok {
 				switch err.Status {
@@ -129,7 +129,6 @@ func (d *Dispatcher) Close() {
 			assertWaitResult(result, zx.ErrCanceled)
 		}
 	}
-	d.port.Close()
 	d.objects = make(map[WaitID]*waitContext)
 	d.closed = true
 }
@@ -246,16 +245,19 @@ func (d *Dispatcher) ShutdownOne() error {
 // packet and dispatches the relevant handlers.
 //
 // Serve exits when the underlying Dispatcher is closed.
-func (d *Dispatcher) Serve() {
+func (d *Dispatcher) Serve() int {
 	d.mu.Lock()
 	d.serveLoops++
 	d.mu.Unlock()
+	defer func() {
+		d.mu.Lock()
+		d.serveLoops--
+		if d.serveLoops == 0 {
+			d.port.Close()
+		}
+		d.mu.Unlock()
+	}()
 	for {
-		defer func() {
-			d.mu.Lock()
-			d.serveLoops--
-			d.mu.Unlock()
-		}()
 		d.mu.RLock()
 		closed := d.closed
 		d.mu.RUnlock()

@@ -44,6 +44,7 @@ func TestCloseDispatcher(t *testing.T) {
 			wg.Done()
 		}()
 	}
+	time.Sleep(10 * time.Millisecond)
 	d.Close()
 	go func() {
 		wg.Wait()
