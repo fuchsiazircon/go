@@ -2,6 +2,23 @@
   "comments": [
     {
       "key": {
+        "uuid": "82705fa9_e0cb092b",
+        "filename": "src/syscall/zx/dispatch/dispatcher.go",
+        "patchSetId": 10
+      },
+      "lineNbr": 36,
+      "author": {
+        "id": 31168
+      },
+      "writtenOn": "2020-04-02T23:13:49Z",
+      "side": 1,
+      "message": "When you define this constant, specific the type to uint64 to avoid casts below.\n\nShould it be called `shutdownWaitKey`?",
+      "revId": "56fe17b12d867b4acaa2ebf82f6b73c87cf760e0",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "836c72cd_378f758e",
         "filename": "src/syscall/zx/dispatch/dispatcher.go",
         "patchSetId": 10
@@ -19,6 +36,64 @@
         "endLine": 38,
         "endChar": 1
       },
+      "revId": "56fe17b12d867b4acaa2ebf82f6b73c87cf760e0",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7b7fbef2_518a442c",
+        "filename": "src/syscall/zx/dispatch/dispatcher.go",
+        "patchSetId": 10
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 31168
+      },
+      "writtenOn": "2020-04-02T23:13:49Z",
+      "side": 1,
+      "message": "let\u0027s avoid using 0 for things 😊, see https://fuchsia.dev/fuchsia-src/concepts/api/fidl#enum",
+      "parentUuid": "836c72cd_378f758e",
+      "range": {
+        "startLine": 35,
+        "startChar": 0,
+        "endLine": 38,
+        "endChar": 1
+      },
+      "revId": "56fe17b12d867b4acaa2ebf82f6b73c87cf760e0",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5d1aea5b_4d6e76d2",
+        "filename": "src/syscall/zx/dispatch/dispatcher.go",
+        "patchSetId": 10
+      },
+      "lineNbr": 56,
+      "author": {
+        "id": 31168
+      },
+      "writtenOn": "2020-04-02T23:13:49Z",
+      "side": 1,
+      "message": "nit: move down to line 59",
+      "revId": "56fe17b12d867b4acaa2ebf82f6b73c87cf760e0",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4a459c57_308c8684",
+        "filename": "src/syscall/zx/dispatch/dispatcher.go",
+        "patchSetId": 10
+      },
+      "lineNbr": 91,
+      "author": {
+        "id": 31168
+      },
+      "writtenOn": "2020-04-02T23:13:49Z",
+      "side": 1,
+      "message": "nit: start with `Close closes a dispatching, ...`",
       "revId": "56fe17b12d867b4acaa2ebf82f6b73c87cf760e0",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
       "unresolved": true
@@ -140,6 +215,23 @@
     },
     {
       "key": {
+        "uuid": "90a85114_1b7fda23",
+        "filename": "src/syscall/zx/dispatch/dispatcher.go",
+        "patchSetId": 10
+      },
+      "lineNbr": 257,
+      "author": {
+        "id": 31168
+      },
+      "writtenOn": "2020-04-02T23:13:49Z",
+      "side": 1,
+      "message": "Say the dispatcher has already been closed when we call `Serve`. Wouldn\u0027t we be at risk of closing the port twice? I think we should exit early on line 253 if the dispatcher is closed.",
+      "revId": "56fe17b12d867b4acaa2ebf82f6b73c87cf760e0",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "d1b74504_ed29cfab",
         "filename": "src/syscall/zx/dispatch/dispatcher.go",
         "patchSetId": 10
@@ -180,6 +272,23 @@
         "endLine": 282,
         "endChar": 24
       },
+      "revId": "56fe17b12d867b4acaa2ebf82f6b73c87cf760e0",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "069081ce_38591bde",
+        "filename": "src/syscall/zx/dispatch/dispatcher_test.go",
+        "patchSetId": 10
+      },
+      "lineNbr": 33,
+      "author": {
+        "id": 31168
+      },
+      "writtenOn": "2020-04-02T23:13:49Z",
+      "side": 1,
+      "message": "Why do we need `ready` at all?\n\nWe can instead do:\n\n```\nfor i :\u003d 0; i \u003c serveCalls; i++ {\n\twg.Add(1)\n\tgo func() {\n\t\td.Serve()\n\t\twg.Done()\n\t}()\n}\n\nd.Close()\nwg.Wait()\n```\n\nmaybe even through an assert a  the end that the dispatcher is now closed",
       "revId": "56fe17b12d867b4acaa2ebf82f6b73c87cf760e0",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
       "unresolved": true
