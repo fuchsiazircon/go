@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "20a25d24_9b0af5f3",
+        "filename": "src/syscall/zx/dispatch/dispatcher.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 119,
+      "author": {
+        "id": 18697
+      },
+      "writtenOn": "2020-04-02T20:20:11Z",
+      "side": 1,
+      "message": "This \"may\" be because Serve loops are stuck - do you want me to qualify this differently?\nWe panic because any level of slow/stuckness that causes us to hit the port queueing threshold is probably reason for a panic.",
+      "parentUuid": "2c013935_7a743d78",
+      "range": {
+        "startLine": 114,
+        "startChar": 0,
+        "endLine": 119,
+        "endChar": 97
+      },
+      "revId": "2bd1ccaf234496bf76fc4ae605a775f05b5da728",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "aeb312b5_98e05247",
         "filename": "src/syscall/zx/dispatch/dispatcher.go",
         "patchSetId": 3
@@ -48,6 +72,30 @@
     },
     {
       "key": {
+        "uuid": "c695912d_dec82802",
+        "filename": "src/syscall/zx/dispatch/dispatcher.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 152,
+      "author": {
+        "id": 18697
+      },
+      "writtenOn": "2020-04-02T20:20:11Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "aeb312b5_98e05247",
+      "range": {
+        "startLine": 151,
+        "startChar": 1,
+        "endLine": 152,
+        "endChar": 10
+      },
+      "revId": "2bd1ccaf234496bf76fc4ae605a775f05b5da728",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "e3c99853_498c3627",
         "filename": "src/syscall/zx/dispatch/dispatcher.go",
         "patchSetId": 3
@@ -68,6 +116,30 @@
       "revId": "2bd1ccaf234496bf76fc4ae605a775f05b5da728",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0f718ca7_cb4cefa0",
+        "filename": "src/syscall/zx/dispatch/dispatcher.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 276,
+      "author": {
+        "id": 18697
+      },
+      "writtenOn": "2020-04-02T20:20:11Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e3c99853_498c3627",
+      "range": {
+        "startLine": 276,
+        "startChar": 24,
+        "endLine": 276,
+        "endChar": 34
+      },
+      "revId": "2bd1ccaf234496bf76fc4ae605a775f05b5da728",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
     },
     {
       "key": {
@@ -115,6 +187,30 @@
       "revId": "2bd1ccaf234496bf76fc4ae605a775f05b5da728",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b2e61485_0c08cdce",
+        "filename": "src/syscall/zx/dispatch/dispatcher.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 295,
+      "author": {
+        "id": 18697
+      },
+      "writtenOn": "2020-04-02T20:20:11Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "07c74114_ad0b8575",
+      "range": {
+        "startLine": 293,
+        "startChar": 0,
+        "endLine": 295,
+        "endChar": 3
+      },
+      "revId": "2bd1ccaf234496bf76fc4ae605a775f05b5da728",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
     }
   ]
 }
