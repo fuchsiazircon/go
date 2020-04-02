@@ -450,6 +450,24 @@
     },
     {
       "key": {
+        "uuid": "694e1112_c8bf97af",
+        "filename": "src/syscall/zx/fidl/interface_test.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 423,
+      "author": {
+        "id": 18697
+      },
+      "writtenOn": "2020-04-02T20:36:31Z",
+      "side": 1,
+      "message": "OK, done! I\u0027ve changed the test to use a mutex as you suggested, and added some explanatory comments.\n\nLet me know if this needs more work to read well.",
+      "parentUuid": "df425b72_28dc059e",
+      "revId": "cca8e7b82c4e87eb2c0fa1012dd24f9871a6e42e",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "4b034d19_55913906",
         "filename": "src/syscall/zx/fidl/interface_test.go",
         "patchSetId": 7

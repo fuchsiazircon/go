@@ -73,6 +73,30 @@
     },
     {
       "key": {
+        "uuid": "e7ee9d26_3a3d7d76",
+        "filename": "src/syscall/zx/fidl/interface_test.go",
+        "patchSetId": 8
+      },
+      "lineNbr": 418,
+      "author": {
+        "id": 18697
+      },
+      "writtenOn": "2020-04-02T20:36:31Z",
+      "side": 1,
+      "message": "Using a WaitGroup revealed a bug in the implementation of Dispatcher.Close - Close never interrupted Serve loops sitting in port.Wait!\n\nImplemented one-by-one shutdown and all-at-once shutdown in https://fuchsia-review.googlesource.com/c/third_party/go/+/375636, the parent of this CL.",
+      "parentUuid": "ca96ef72_78603e35",
+      "range": {
+        "startLine": 417,
+        "startChar": 0,
+        "endLine": 418,
+        "endChar": 14
+      },
+      "revId": "78a7472d20cf5446adcd25ece734e8495b766e3c",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "42e1523e_777d8ce5",
         "filename": "src/syscall/zx/fidl/interface_test.go",
         "patchSetId": 8
@@ -108,6 +132,30 @@
       "side": 1,
       "message": "Done",
       "parentUuid": "42e1523e_777d8ce5",
+      "range": {
+        "startLine": 420,
+        "startChar": 1,
+        "endLine": 420,
+        "endChar": 5
+      },
+      "revId": "78a7472d20cf5446adcd25ece734e8495b766e3c",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "92af7171_e4905046",
+        "filename": "src/syscall/zx/fidl/interface_test.go",
+        "patchSetId": 8
+      },
+      "lineNbr": 420,
+      "author": {
+        "id": 18697
+      },
+      "writtenOn": "2020-04-02T20:36:31Z",
+      "side": 1,
+      "message": "Actually, this doesn\u0027t work; can\u0027t take the addr of want on the line below if its a const.",
+      "parentUuid": "fb194a0f_29d924c3",
       "range": {
         "startLine": 420,
         "startChar": 1,
