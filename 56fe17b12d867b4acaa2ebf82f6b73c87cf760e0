@@ -1,0 +1,211 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "836c72cd_378f758e",
+        "filename": "src/syscall/zx/dispatch/dispatcher.go",
+        "patchSetId": 10
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 30935
+      },
+      "writtenOn": "2020-04-02T22:22:52Z",
+      "side": 1,
+      "message": "there\u0027s no need for these to occupy the same space; the packet type is different for shutdown packets. Let\u0027s pick an arbitrary ID and not mislead readers into thinking that shutdownWaitID is to be carefully avoided in non-shutdown signaling.",
+      "range": {
+        "startLine": 35,
+        "startChar": 0,
+        "endLine": 38,
+        "endChar": 1
+      },
+      "revId": "56fe17b12d867b4acaa2ebf82f6b73c87cf760e0",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ef0e7be8_a2730c68",
+        "filename": "src/syscall/zx/dispatch/dispatcher.go",
+        "patchSetId": 10
+      },
+      "lineNbr": 101,
+      "author": {
+        "id": 30935
+      },
+      "writtenOn": "2020-04-02T22:22:52Z",
+      "side": 1,
+      "message": "This naming is not convection in Go.",
+      "range": {
+        "startLine": 101,
+        "startChar": 14,
+        "endLine": 101,
+        "endChar": 28
+      },
+      "revId": "56fe17b12d867b4acaa2ebf82f6b73c87cf760e0",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d7bb2466_2a4f6bd9",
+        "filename": "src/syscall/zx/dispatch/dispatcher.go",
+        "patchSetId": 10
+      },
+      "lineNbr": 116,
+      "author": {
+        "id": 30935
+      },
+      "writtenOn": "2020-04-02T22:22:52Z",
+      "side": 1,
+      "message": ".Close() just like above? name the syscall like above?",
+      "range": {
+        "startLine": 116,
+        "startChar": 12,
+        "endLine": 116,
+        "endChar": 31
+      },
+      "revId": "56fe17b12d867b4acaa2ebf82f6b73c87cf760e0",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e2719573_943cc8be",
+        "filename": "src/syscall/zx/dispatch/dispatcher.go",
+        "patchSetId": 10
+      },
+      "lineNbr": 178,
+      "author": {
+        "id": 30935
+      },
+      "writtenOn": "2020-04-02T22:22:52Z",
+      "side": 1,
+      "message": "while you\u0027re here, use the `wc, ok` form",
+      "range": {
+        "startLine": 178,
+        "startChar": 1,
+        "endLine": 178,
+        "endChar": 23
+      },
+      "revId": "56fe17b12d867b4acaa2ebf82f6b73c87cf760e0",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "74e02303_63e46c9f",
+        "filename": "src/syscall/zx/dispatch/dispatcher.go",
+        "patchSetId": 10
+      },
+      "lineNbr": 192,
+      "author": {
+        "id": 30935
+      },
+      "writtenOn": "2020-04-02T22:22:52Z",
+      "side": 1,
+      "message": "weird! we should just err :\u003d d.port.Cancel(...); delete(...); return err",
+      "range": {
+        "startLine": 192,
+        "startChar": 1,
+        "endLine": 192,
+        "endChar": 31
+      },
+      "revId": "56fe17b12d867b4acaa2ebf82f6b73c87cf760e0",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a7f80985_94346688",
+        "filename": "src/syscall/zx/dispatch/dispatcher.go",
+        "patchSetId": 10
+      },
+      "lineNbr": 234,
+      "author": {
+        "id": 30935
+      },
+      "writtenOn": "2020-04-02T22:22:52Z",
+      "side": 1,
+      "message": "let\u0027s not prescribe solutions to problems we aren\u0027t solving.",
+      "range": {
+        "startLine": 232,
+        "startChar": 0,
+        "endLine": 234,
+        "endChar": 18
+      },
+      "revId": "56fe17b12d867b4acaa2ebf82f6b73c87cf760e0",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d1b74504_ed29cfab",
+        "filename": "src/syscall/zx/dispatch/dispatcher.go",
+        "patchSetId": 10
+      },
+      "lineNbr": 259,
+      "author": {
+        "id": 30935
+      },
+      "writtenOn": "2020-04-02T22:22:52Z",
+      "side": 1,
+      "message": "i maintain that this is surprising behaviour. it should be documented prominently.",
+      "range": {
+        "startLine": 254,
+        "startChar": 0,
+        "endLine": 259,
+        "endChar": 15
+      },
+      "revId": "56fe17b12d867b4acaa2ebf82f6b73c87cf760e0",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "223ff9df_9ff1b09f",
+        "filename": "src/syscall/zx/dispatch/dispatcher.go",
+        "patchSetId": 10
+      },
+      "lineNbr": 282,
+      "author": {
+        "id": 30935
+      },
+      "writtenOn": "2020-04-02T22:22:52Z",
+      "side": 1,
+      "message": "wc, ok\n\nwhile you\u0027re here",
+      "range": {
+        "startLine": 282,
+        "startChar": 2,
+        "endLine": 282,
+        "endChar": 24
+      },
+      "revId": "56fe17b12d867b4acaa2ebf82f6b73c87cf760e0",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9e617808_9446fae4",
+        "filename": "src/syscall/zx/dispatch/dispatcher_test.go",
+        "patchSetId": 10
+      },
+      "lineNbr": 60,
+      "author": {
+        "id": 30935
+      },
+      "writtenOn": "2020-04-02T22:22:52Z",
+      "side": 1,
+      "message": "let\u0027s not do this. it\u0027s better to put a timeout on the test binary.\n\nhttps://fuchsia-review.googlesource.com/c/third_party/go/+/370366",
+      "range": {
+        "startLine": 58,
+        "startChar": 0,
+        "endLine": 60,
+        "endChar": 2
+      },
+      "revId": "56fe17b12d867b4acaa2ebf82f6b73c87cf760e0",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    }
+  ]
+}
