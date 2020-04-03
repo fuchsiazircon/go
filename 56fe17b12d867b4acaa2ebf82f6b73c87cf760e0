@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "9218c178_c6713672",
+        "filename": "src/syscall/zx/dispatch/dispatcher.go",
+        "patchSetId": 10
+      },
+      "lineNbr": 36,
+      "author": {
+        "id": 18697
+      },
+      "writtenOn": "2020-04-03T04:57:56Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "82705fa9_e0cb092b",
+      "revId": "56fe17b12d867b4acaa2ebf82f6b73c87cf760e0",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "836c72cd_378f758e",
         "filename": "src/syscall/zx/dispatch/dispatcher.go",
         "patchSetId": 10
@@ -66,6 +84,30 @@
     },
     {
       "key": {
+        "uuid": "4bdbd889_37cfbf49",
+        "filename": "src/syscall/zx/dispatch/dispatcher.go",
+        "patchSetId": 10
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 18697
+      },
+      "writtenOn": "2020-04-03T04:57:56Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "7b7fbef2_518a442c",
+      "range": {
+        "startLine": 35,
+        "startChar": 0,
+        "endLine": 38,
+        "endChar": 1
+      },
+      "revId": "56fe17b12d867b4acaa2ebf82f6b73c87cf760e0",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "5d1aea5b_4d6e76d2",
         "filename": "src/syscall/zx/dispatch/dispatcher.go",
         "patchSetId": 10
@@ -83,6 +125,24 @@
     },
     {
       "key": {
+        "uuid": "c1e7c81b_f3ff3160",
+        "filename": "src/syscall/zx/dispatch/dispatcher.go",
+        "patchSetId": 10
+      },
+      "lineNbr": 56,
+      "author": {
+        "id": 18697
+      },
+      "writtenOn": "2020-04-03T04:57:56Z",
+      "side": 1,
+      "message": "Oops, nice catch. Done.",
+      "parentUuid": "5d1aea5b_4d6e76d2",
+      "revId": "56fe17b12d867b4acaa2ebf82f6b73c87cf760e0",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "4a459c57_308c8684",
         "filename": "src/syscall/zx/dispatch/dispatcher.go",
         "patchSetId": 10
@@ -97,6 +157,24 @@
       "revId": "56fe17b12d867b4acaa2ebf82f6b73c87cf760e0",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1817f301_969a3151",
+        "filename": "src/syscall/zx/dispatch/dispatcher.go",
+        "patchSetId": 10
+      },
+      "lineNbr": 91,
+      "author": {
+        "id": 18697
+      },
+      "writtenOn": "2020-04-03T04:57:56Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "4a459c57_308c8684",
+      "revId": "56fe17b12d867b4acaa2ebf82f6b73c87cf760e0",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
     },
     {
       "key": {
@@ -123,6 +201,30 @@
     },
     {
       "key": {
+        "uuid": "fbf1d45d_acc791b9",
+        "filename": "src/syscall/zx/dispatch/dispatcher.go",
+        "patchSetId": 10
+      },
+      "lineNbr": 101,
+      "author": {
+        "id": 18697
+      },
+      "writtenOn": "2020-04-03T04:57:56Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ef0e7be8_a2730c68",
+      "range": {
+        "startLine": 101,
+        "startChar": 14,
+        "endLine": 101,
+        "endChar": 28
+      },
+      "revId": "56fe17b12d867b4acaa2ebf82f6b73c87cf760e0",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "d7bb2466_2a4f6bd9",
         "filename": "src/syscall/zx/dispatch/dispatcher.go",
         "patchSetId": 10
@@ -143,6 +245,30 @@
       "revId": "56fe17b12d867b4acaa2ebf82f6b73c87cf760e0",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6f6e3237_75b9c096",
+        "filename": "src/syscall/zx/dispatch/dispatcher.go",
+        "patchSetId": 10
+      },
+      "lineNbr": 116,
+      "author": {
+        "id": 18697
+      },
+      "writtenOn": "2020-04-03T04:57:56Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d7bb2466_2a4f6bd9",
+      "range": {
+        "startLine": 116,
+        "startChar": 12,
+        "endLine": 116,
+        "endChar": 31
+      },
+      "revId": "56fe17b12d867b4acaa2ebf82f6b73c87cf760e0",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
     },
     {
       "key": {
@@ -169,6 +295,30 @@
     },
     {
       "key": {
+        "uuid": "75a0afca_58ad1c03",
+        "filename": "src/syscall/zx/dispatch/dispatcher.go",
+        "patchSetId": 10
+      },
+      "lineNbr": 178,
+      "author": {
+        "id": 18697
+      },
+      "writtenOn": "2020-04-03T04:57:56Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e2719573_943cc8be",
+      "range": {
+        "startLine": 178,
+        "startChar": 1,
+        "endLine": 178,
+        "endChar": 23
+      },
+      "revId": "56fe17b12d867b4acaa2ebf82f6b73c87cf760e0",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "74e02303_63e46c9f",
         "filename": "src/syscall/zx/dispatch/dispatcher.go",
         "patchSetId": 10
@@ -189,6 +339,30 @@
       "revId": "56fe17b12d867b4acaa2ebf82f6b73c87cf760e0",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ea2511ee_9f125914",
+        "filename": "src/syscall/zx/dispatch/dispatcher.go",
+        "patchSetId": 10
+      },
+      "lineNbr": 192,
+      "author": {
+        "id": 18697
+      },
+      "writtenOn": "2020-04-03T04:57:56Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "74e02303_63e46c9f",
+      "range": {
+        "startLine": 192,
+        "startChar": 1,
+        "endLine": 192,
+        "endChar": 31
+      },
+      "revId": "56fe17b12d867b4acaa2ebf82f6b73c87cf760e0",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
     },
     {
       "key": {
@@ -215,6 +389,30 @@
     },
     {
       "key": {
+        "uuid": "937e974b_6ace4fb4",
+        "filename": "src/syscall/zx/dispatch/dispatcher.go",
+        "patchSetId": 10
+      },
+      "lineNbr": 234,
+      "author": {
+        "id": 18697
+      },
+      "writtenOn": "2020-04-03T04:57:56Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a7f80985_94346688",
+      "range": {
+        "startLine": 232,
+        "startChar": 0,
+        "endLine": 234,
+        "endChar": 18
+      },
+      "revId": "56fe17b12d867b4acaa2ebf82f6b73c87cf760e0",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "90a85114_1b7fda23",
         "filename": "src/syscall/zx/dispatch/dispatcher.go",
         "patchSetId": 10
@@ -229,6 +427,24 @@
       "revId": "56fe17b12d867b4acaa2ebf82f6b73c87cf760e0",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "bc650a38_e3bc6449",
+        "filename": "src/syscall/zx/dispatch/dispatcher.go",
+        "patchSetId": 10
+      },
+      "lineNbr": 257,
+      "author": {
+        "id": 18697
+      },
+      "writtenOn": "2020-04-03T04:57:56Z",
+      "side": 1,
+      "message": "Nice catch. Done.\nThe code is ugly; if you can spot how to make it better let me know.",
+      "parentUuid": "90a85114_1b7fda23",
+      "revId": "56fe17b12d867b4acaa2ebf82f6b73c87cf760e0",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
     },
     {
       "key": {
@@ -255,6 +471,30 @@
     },
     {
       "key": {
+        "uuid": "411c6431_d32e81a0",
+        "filename": "src/syscall/zx/dispatch/dispatcher.go",
+        "patchSetId": 10
+      },
+      "lineNbr": 259,
+      "author": {
+        "id": 18697
+      },
+      "writtenOn": "2020-04-03T04:57:56Z",
+      "side": 1,
+      "message": "https://bugs.fuchsia.dev/p/fuchsia/issues/detail?id\u003d49471\n\nI might get to this myself but filing it in case I don\u0027t.",
+      "parentUuid": "d1b74504_ed29cfab",
+      "range": {
+        "startLine": 254,
+        "startChar": 0,
+        "endLine": 259,
+        "endChar": 15
+      },
+      "revId": "56fe17b12d867b4acaa2ebf82f6b73c87cf760e0",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "223ff9df_9ff1b09f",
         "filename": "src/syscall/zx/dispatch/dispatcher.go",
         "patchSetId": 10
@@ -278,6 +518,30 @@
     },
     {
       "key": {
+        "uuid": "aa9abe04_f38682ad",
+        "filename": "src/syscall/zx/dispatch/dispatcher.go",
+        "patchSetId": 10
+      },
+      "lineNbr": 282,
+      "author": {
+        "id": 18697
+      },
+      "writtenOn": "2020-04-03T04:57:56Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "223ff9df_9ff1b09f",
+      "range": {
+        "startLine": 282,
+        "startChar": 2,
+        "endLine": 282,
+        "endChar": 24
+      },
+      "revId": "56fe17b12d867b4acaa2ebf82f6b73c87cf760e0",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "069081ce_38591bde",
         "filename": "src/syscall/zx/dispatch/dispatcher_test.go",
         "patchSetId": 10
@@ -292,6 +556,24 @@
       "revId": "56fe17b12d867b4acaa2ebf82f6b73c87cf760e0",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "47e066ba_6da8bed9",
+        "filename": "src/syscall/zx/dispatch/dispatcher_test.go",
+        "patchSetId": 10
+      },
+      "lineNbr": 33,
+      "author": {
+        "id": 18697
+      },
+      "writtenOn": "2020-04-03T04:57:56Z",
+      "side": 1,
+      "message": "If we don\u0027t wait until all five goroutines have signaled `ready`, d.Close gets called before d.Serve gets called and we test the \"dispatcher already closed\" path instead of the \"sitting in zx_port_wait\" path.",
+      "parentUuid": "069081ce_38591bde",
+      "revId": "56fe17b12d867b4acaa2ebf82f6b73c87cf760e0",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
     },
     {
       "key": {
@@ -315,6 +597,30 @@
       "revId": "56fe17b12d867b4acaa2ebf82f6b73c87cf760e0",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "39515222_3540fc9c",
+        "filename": "src/syscall/zx/dispatch/dispatcher_test.go",
+        "patchSetId": 10
+      },
+      "lineNbr": 60,
+      "author": {
+        "id": 18697
+      },
+      "writtenOn": "2020-04-03T04:57:56Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "9e617808_9446fae4",
+      "range": {
+        "startLine": 58,
+        "startChar": 0,
+        "endLine": 60,
+        "endChar": 2
+      },
+      "revId": "56fe17b12d867b4acaa2ebf82f6b73c87cf760e0",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
     }
   ]
 }
