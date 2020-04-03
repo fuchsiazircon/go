@@ -577,6 +577,24 @@
     },
     {
       "key": {
+        "uuid": "615716c2_4478f5fe",
+        "filename": "src/syscall/zx/dispatch/dispatcher_test.go",
+        "patchSetId": 10
+      },
+      "lineNbr": 33,
+      "author": {
+        "id": 31168
+      },
+      "writtenOn": "2020-04-03T14:00:04Z",
+      "side": 1,
+      "message": "Ah, I see the intent. Thanks.\n\nThat can happen just as much with the code as written here: you can context switch after sending `ready \u003c- struct{}{}` (never reach `d.Serve()`), consume all emitted structs (`\u003c-ready`), and reach `d.Close()`.\n\nIf you want to be certain that `d.Serve()` has been reached before calling `d.Close()`, then you need to busy wait for `d.serverLoop \u003d\u003d 5` imo.",
+      "parentUuid": "47e066ba_6da8bed9",
+      "revId": "56fe17b12d867b4acaa2ebf82f6b73c87cf760e0",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "9e617808_9446fae4",
         "filename": "src/syscall/zx/dispatch/dispatcher_test.go",
         "patchSetId": 10
