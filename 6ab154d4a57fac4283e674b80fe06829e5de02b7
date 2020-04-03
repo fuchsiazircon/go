@@ -1,0 +1,96 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "83392bc0_ff473e56",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 11
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 30935
+      },
+      "writtenOn": "2020-04-03T11:56:25Z",
+      "side": 1,
+      "message": "stale",
+      "range": {
+        "startLine": 19,
+        "startChar": 0,
+        "endLine": 19,
+        "endChar": 14
+      },
+      "revId": "6ab154d4a57fac4283e674b80fe06829e5de02b7",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0cc4cfc5_943dcd4c",
+        "filename": "src/syscall/zx/dispatch/dispatcher_test.go",
+        "patchSetId": 11
+      },
+      "lineNbr": 33,
+      "author": {
+        "id": 30935
+      },
+      "writtenOn": "2020-04-03T11:56:25Z",
+      "side": 1,
+      "message": "the is the same as the waitgroup pattern. could we use two waitgroups?",
+      "range": {
+        "startLine": 33,
+        "startChar": 1,
+        "endLine": 33,
+        "endChar": 29
+      },
+      "revId": "6ab154d4a57fac4283e674b80fe06829e5de02b7",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7bf98669_ccc801c4",
+        "filename": "src/syscall/zx/dispatch/dispatcher_test.go",
+        "patchSetId": 11
+      },
+      "lineNbr": 62,
+      "author": {
+        "id": 30935
+      },
+      "writtenOn": "2020-04-03T11:56:25Z",
+      "side": 1,
+      "message": "nit: put the read here and the write in the main goroutine; that way the two events are in different directions, which makes it clearer that close doesn\u0027t signal both reads in the main goroutine",
+      "range": {
+        "startLine": 62,
+        "startChar": 2,
+        "endLine": 62,
+        "endChar": 21
+      },
+      "revId": "6ab154d4a57fac4283e674b80fe06829e5de02b7",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5ac2431f_e075cae6",
+        "filename": "src/syscall/zx/dispatch/dispatcher_test.go",
+        "patchSetId": 11
+      },
+      "lineNbr": 74,
+      "author": {
+        "id": 30935
+      },
+      "writtenOn": "2020-04-03T11:56:25Z",
+      "side": 1,
+      "message": "remove this too",
+      "range": {
+        "startLine": 72,
+        "startChar": 0,
+        "endLine": 74,
+        "endChar": 2
+      },
+      "revId": "6ab154d4a57fac4283e674b80fe06829e5de02b7",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    }
+  ]
+}
