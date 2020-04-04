@@ -332,7 +332,7 @@ func (s *DatagramSocket) RecvMsg(maxLen int) (b []byte, flags int, address strin
 }
 
 func (s *DatagramSocket) sendMsg(addr, data []byte) (int, error) {
-	result, err := s.client.SendMsg(fidl.Background(), addr, [][]byte{data}, nil, 0)
+	result, err := s.client.SendMsg2(fidl.Background(), addr, data, nil, 0)
 	if err != nil {
 		return 0, err
 	}
