@@ -1,0 +1,55 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "a21271f9_e97dd3e0",
+        "filename": "src/syscall/zx/dispatch/dispatcher.go",
+        "patchSetId": 13
+      },
+      "lineNbr": 226,
+      "author": {
+        "id": 31168
+      },
+      "writtenOn": "2020-04-07T12:37:59Z",
+      "side": 1,
+      "message": "nit: `ShutdownOne signals that one ...`",
+      "revId": "61cfcada830a23d65c33717faee28ff261dce0b5",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a6eb711b_536a7ae0",
+        "filename": "src/syscall/zx/dispatch/dispatcher_test.go",
+        "patchSetId": 13
+      },
+      "lineNbr": 47,
+      "author": {
+        "id": 31168
+      },
+      "writtenOn": "2020-04-07T12:37:59Z",
+      "side": 1,
+      "message": "Maybe a short explanation on this statement\n\n```\nWe forcibly yield to avoid the possibility of all goroutines being preempted before they call `d.Serve()`, which would cause the following statement `d.Close()` to close an unserved dispatcher.\n```",
+      "revId": "61cfcada830a23d65c33717faee28ff261dce0b5",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a5bdfec7_5c2e5c08",
+        "filename": "src/syscall/zx/dispatch/dispatcher_test.go",
+        "patchSetId": 13
+      },
+      "lineNbr": 57,
+      "author": {
+        "id": 31168
+      },
+      "writtenOn": "2020-04-07T12:37:59Z",
+      "side": 1,
+      "message": "Why not use a `var done sync.WaitGroup` like we do above? I think it\u0027s simpler, and also better to use the same approach.",
+      "revId": "61cfcada830a23d65c33717faee28ff261dce0b5",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    }
+  ]
+}
