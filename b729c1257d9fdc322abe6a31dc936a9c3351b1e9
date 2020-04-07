@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "69e8e9f8_7555cbaa",
+        "filename": "src/syscall/zx/fidl/bindings.go",
+        "patchSetId": 25
+      },
+      "lineNbr": 69,
+      "author": {
+        "id": 18697
+      },
+      "writtenOn": "2020-04-07T14:56:01Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a1868372_4d0f8817",
+      "revId": "b729c1257d9fdc322abe6a31dc936a9c3351b1e9",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "0d862eed_526a153f",
         "filename": "src/syscall/zx/fidl/interface_test.go",
         "patchSetId": 25
@@ -30,6 +48,24 @@
       "writtenOn": "2020-04-07T12:49:12Z",
       "side": 1,
       "message": "In order to observe that EchoImpl has been blocked, you need to ensure that this program point has been reached, i.e. that we\u0027ve invoked newEchoImpl, and that it\u0027s just about to lock. I suggest adding a channel:\n\nti1AboutToLock :\u003d make(chan struct{})\n\nand then sending on this line\n\ninitDispatcherOnce \u003c- struct{}\n\nThen on line 422 you can confirm that it has indeed locked, rather than assume it has.\n\n(I also think this removes the need for the various wait groups used here.)",
+      "revId": "b729c1257d9fdc322abe6a31dc936a9c3351b1e9",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e0e0b0d3_02d1fad1",
+        "filename": "src/syscall/zx/fidl/interface_test.go",
+        "patchSetId": 25
+      },
+      "lineNbr": 390,
+      "author": {
+        "id": 18697
+      },
+      "writtenOn": "2020-04-07T14:56:01Z",
+      "side": 1,
+      "message": "Give me a minute to think about this.",
+      "parentUuid": "0d862eed_526a153f",
       "revId": "b729c1257d9fdc322abe6a31dc936a9c3351b1e9",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
       "unresolved": true
@@ -53,6 +89,24 @@
     },
     {
       "key": {
+        "uuid": "b0e1b549_e48c31ad",
+        "filename": "src/syscall/zx/fidl/interface_test.go",
+        "patchSetId": 25
+      },
+      "lineNbr": 402,
+      "author": {
+        "id": 18697
+      },
+      "writtenOn": "2020-04-07T14:56:01Z",
+      "side": 1,
+      "message": "Oops, thanks! Done.",
+      "parentUuid": "d6bd0c6a_ab666f25",
+      "revId": "b729c1257d9fdc322abe6a31dc936a9c3351b1e9",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "aa26c0ae_e7e43c09",
         "filename": "src/syscall/zx/fidl/interface_test.go",
         "patchSetId": 25
@@ -70,6 +124,24 @@
     },
     {
       "key": {
+        "uuid": "db8b16e4_f977abba",
+        "filename": "src/syscall/zx/fidl/interface_test.go",
+        "patchSetId": 25
+      },
+      "lineNbr": 411,
+      "author": {
+        "id": 18697
+      },
+      "writtenOn": "2020-04-07T14:56:01Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "aa26c0ae_e7e43c09",
+      "revId": "b729c1257d9fdc322abe6a31dc936a9c3351b1e9",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "b8a441c8_f0417bd5",
         "filename": "src/syscall/zx/fidl/interface_test.go",
         "patchSetId": 25
@@ -84,6 +156,24 @@
       "revId": "b729c1257d9fdc322abe6a31dc936a9c3351b1e9",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "bcf6a512_b79eb066",
+        "filename": "src/syscall/zx/fidl/interface_test.go",
+        "patchSetId": 25
+      },
+      "lineNbr": 413,
+      "author": {
+        "id": 18697
+      },
+      "writtenOn": "2020-04-07T14:56:01Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b8a441c8_f0417bd5",
+      "revId": "b729c1257d9fdc322abe6a31dc936a9c3351b1e9",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
     }
   ]
 }
