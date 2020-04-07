@@ -1,0 +1,89 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "a1868372_4d0f8817",
+        "filename": "src/syscall/zx/fidl/bindings.go",
+        "patchSetId": 25
+      },
+      "lineNbr": 69,
+      "author": {
+        "id": 31168
+      },
+      "writtenOn": "2020-04-07T12:49:12Z",
+      "side": 1,
+      "message": "nit: instead of \u0027from initDispatcherOnce\u0027 maybe clearer \u0027with the help of initDispatcherOnce\u0027 or \u0027via initDispatcherOnce\u0027",
+      "revId": "b729c1257d9fdc322abe6a31dc936a9c3351b1e9",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0d862eed_526a153f",
+        "filename": "src/syscall/zx/fidl/interface_test.go",
+        "patchSetId": 25
+      },
+      "lineNbr": 390,
+      "author": {
+        "id": 31168
+      },
+      "writtenOn": "2020-04-07T12:49:12Z",
+      "side": 1,
+      "message": "In order to observe that EchoImpl has been blocked, you need to ensure that this program point has been reached, i.e. that we\u0027ve invoked newEchoImpl, and that it\u0027s just about to lock. I suggest adding a channel:\n\nti1AboutToLock :\u003d make(chan struct{})\n\nand then sending on this line\n\ninitDispatcherOnce \u003c- struct{}\n\nThen on line 422 you can confirm that it has indeed locked, rather than assume it has.\n\n(I also think this removes the need for the various wait groups used here.)",
+      "revId": "b729c1257d9fdc322abe6a31dc936a9c3351b1e9",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d6bd0c6a_ab666f25",
+        "filename": "src/syscall/zx/fidl/interface_test.go",
+        "patchSetId": 25
+      },
+      "lineNbr": 402,
+      "author": {
+        "id": 31168
+      },
+      "writtenOn": "2020-04-07T12:49:12Z",
+      "side": 1,
+      "message": "wg.Add(1) should be outside of the goroutine",
+      "revId": "b729c1257d9fdc322abe6a31dc936a9c3351b1e9",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "aa26c0ae_e7e43c09",
+        "filename": "src/syscall/zx/fidl/interface_test.go",
+        "patchSetId": 25
+      },
+      "lineNbr": 411,
+      "author": {
+        "id": 31168
+      },
+      "writtenOn": "2020-04-07T12:49:12Z",
+      "side": 1,
+      "message": "maybe add a short explanation\n\n```\nPrevent ti1.Echo from proceeding until we release the lock.\n```",
+      "revId": "b729c1257d9fdc322abe6a31dc936a9c3351b1e9",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b8a441c8_f0417bd5",
+        "filename": "src/syscall/zx/fidl/interface_test.go",
+        "patchSetId": 25
+      },
+      "lineNbr": 413,
+      "author": {
+        "id": 31168
+      },
+      "writtenOn": "2020-04-07T12:49:12Z",
+      "side": 1,
+      "message": "same comment",
+      "revId": "b729c1257d9fdc322abe6a31dc936a9c3351b1e9",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    }
+  ]
+}
