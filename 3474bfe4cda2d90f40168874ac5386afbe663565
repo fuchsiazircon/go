@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "8272acb0_fea9fa16",
+        "filename": "src/syscall/zx/fidl/interface_test.go",
+        "patchSetId": 30
+      },
+      "lineNbr": 388,
+      "author": {
+        "id": 18697
+      },
+      "writtenOn": "2020-04-07T19:28:35Z",
+      "side": 1,
+      "message": "Reworked it, please take a look.",
+      "parentUuid": "63a672b2_2847a0ca",
+      "range": {
+        "startLine": 387,
+        "startChar": 0,
+        "endLine": 388,
+        "endChar": 41
+      },
+      "revId": "3474bfe4cda2d90f40168874ac5386afbe663565",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "3c6c5dc6_1cb73ef1",
         "filename": "src/syscall/zx/fidl/interface_test.go",
         "patchSetId": 30
@@ -48,6 +72,30 @@
     },
     {
       "key": {
+        "uuid": "6ce96fa2_03a58d5d",
+        "filename": "src/syscall/zx/fidl/interface_test.go",
+        "patchSetId": 30
+      },
+      "lineNbr": 420,
+      "author": {
+        "id": 18697
+      },
+      "writtenOn": "2020-04-07T19:28:35Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3c6c5dc6_1cb73ef1",
+      "range": {
+        "startLine": 420,
+        "startChar": 3,
+        "endLine": 420,
+        "endChar": 47
+      },
+      "revId": "3474bfe4cda2d90f40168874ac5386afbe663565",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "2786f21e_c73f2ea1",
         "filename": "src/syscall/zx/fidl/interface_test.go",
         "patchSetId": 30
@@ -68,6 +116,30 @@
       "revId": "3474bfe4cda2d90f40168874ac5386afbe663565",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3d88d50b_b83d4be3",
+        "filename": "src/syscall/zx/fidl/interface_test.go",
+        "patchSetId": 30
+      },
+      "lineNbr": 443,
+      "author": {
+        "id": 18697
+      },
+      "writtenOn": "2020-04-07T19:28:35Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "2786f21e_c73f2ea1",
+      "range": {
+        "startLine": 443,
+        "startChar": 1,
+        "endLine": 443,
+        "endChar": 10
+      },
+      "revId": "3474bfe4cda2d90f40168874ac5386afbe663565",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
     }
   ]
 }
