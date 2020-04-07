@@ -595,6 +595,24 @@
     },
     {
       "key": {
+        "uuid": "5f1e89bb_c0db4f98",
+        "filename": "src/syscall/zx/dispatch/dispatcher_test.go",
+        "patchSetId": 10
+      },
+      "lineNbr": 33,
+      "author": {
+        "id": 18697
+      },
+      "writtenOn": "2020-04-07T14:29:34Z",
+      "side": 1,
+      "message": "Yeah, you\u0027re right - this was effectively just a yield, with no guarantee that we\u0027d progress (though in practice with 100k runs this test never failed).\n\nUpdated to busy-wait, PTAL!",
+      "parentUuid": "615716c2_4478f5fe",
+      "revId": "56fe17b12d867b4acaa2ebf82f6b73c87cf760e0",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "9e617808_9446fae4",
         "filename": "src/syscall/zx/dispatch/dispatcher_test.go",
         "patchSetId": 10

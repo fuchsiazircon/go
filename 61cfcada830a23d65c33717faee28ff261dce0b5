@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "e4d4c5ba_87dc4078",
+        "filename": "src/syscall/zx/dispatch/dispatcher.go",
+        "patchSetId": 13
+      },
+      "lineNbr": 226,
+      "author": {
+        "id": 18697
+      },
+      "writtenOn": "2020-04-07T14:29:34Z",
+      "side": 1,
+      "message": "Done, thanks.",
+      "parentUuid": "a21271f9_e97dd3e0",
+      "revId": "61cfcada830a23d65c33717faee28ff261dce0b5",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "a6eb711b_536a7ae0",
         "filename": "src/syscall/zx/dispatch/dispatcher_test.go",
         "patchSetId": 13
@@ -36,6 +54,24 @@
     },
     {
       "key": {
+        "uuid": "69222ce4_4d73120c",
+        "filename": "src/syscall/zx/dispatch/dispatcher_test.go",
+        "patchSetId": 13
+      },
+      "lineNbr": 47,
+      "author": {
+        "id": 18697
+      },
+      "writtenOn": "2020-04-07T14:29:34Z",
+      "side": 1,
+      "message": "Replaced with the busy-wait you suggested on #33, PTAL.",
+      "parentUuid": "a6eb711b_536a7ae0",
+      "revId": "61cfcada830a23d65c33717faee28ff261dce0b5",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "a5bdfec7_5c2e5c08",
         "filename": "src/syscall/zx/dispatch/dispatcher_test.go",
         "patchSetId": 13
@@ -50,6 +86,24 @@
       "revId": "61cfcada830a23d65c33717faee28ff261dce0b5",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2e2053f8_ed1375e5",
+        "filename": "src/syscall/zx/dispatch/dispatcher_test.go",
+        "patchSetId": 13
+      },
+      "lineNbr": 57,
+      "author": {
+        "id": 18697
+      },
+      "writtenOn": "2020-04-07T14:29:34Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a5bdfec7_5c2e5c08",
+      "revId": "61cfcada830a23d65c33717faee28ff261dce0b5",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
     }
   ]
 }

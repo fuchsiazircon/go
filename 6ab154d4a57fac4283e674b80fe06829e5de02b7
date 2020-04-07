@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "871440c5_8beb5b3d",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 11
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 18697
+      },
+      "writtenOn": "2020-04-07T14:29:34Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "83392bc0_ff473e56",
+      "range": {
+        "startLine": 19,
+        "startChar": 0,
+        "endLine": 19,
+        "endChar": 14
+      },
+      "revId": "6ab154d4a57fac4283e674b80fe06829e5de02b7",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "0cc4cfc5_943dcd4c",
         "filename": "src/syscall/zx/dispatch/dispatcher_test.go",
         "patchSetId": 11
@@ -45,6 +69,30 @@
       "revId": "6ab154d4a57fac4283e674b80fe06829e5de02b7",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "37708f3b_8a0ef4b6",
+        "filename": "src/syscall/zx/dispatch/dispatcher_test.go",
+        "patchSetId": 11
+      },
+      "lineNbr": 33,
+      "author": {
+        "id": 18697
+      },
+      "writtenOn": "2020-04-07T14:29:34Z",
+      "side": 1,
+      "message": "Done - ended up only needing one.",
+      "parentUuid": "0cc4cfc5_943dcd4c",
+      "range": {
+        "startLine": 33,
+        "startChar": 1,
+        "endLine": 33,
+        "endChar": 29
+      },
+      "revId": "6ab154d4a57fac4283e674b80fe06829e5de02b7",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
     },
     {
       "key": {
@@ -71,6 +119,30 @@
     },
     {
       "key": {
+        "uuid": "bee620d4_3d2c407d",
+        "filename": "src/syscall/zx/dispatch/dispatcher_test.go",
+        "patchSetId": 11
+      },
+      "lineNbr": 62,
+      "author": {
+        "id": 18697
+      },
+      "writtenOn": "2020-04-07T14:29:34Z",
+      "side": 1,
+      "message": "Eliminated the write instead.",
+      "parentUuid": "7bf98669_ccc801c4",
+      "range": {
+        "startLine": 62,
+        "startChar": 2,
+        "endLine": 62,
+        "endChar": 21
+      },
+      "revId": "6ab154d4a57fac4283e674b80fe06829e5de02b7",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "5ac2431f_e075cae6",
         "filename": "src/syscall/zx/dispatch/dispatcher_test.go",
         "patchSetId": 11
@@ -91,6 +163,30 @@
       "revId": "6ab154d4a57fac4283e674b80fe06829e5de02b7",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "926402a5_2291c765",
+        "filename": "src/syscall/zx/dispatch/dispatcher_test.go",
+        "patchSetId": 11
+      },
+      "lineNbr": 74,
+      "author": {
+        "id": 18697
+      },
+      "writtenOn": "2020-04-07T14:29:34Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "5ac2431f_e075cae6",
+      "range": {
+        "startLine": 72,
+        "startChar": 0,
+        "endLine": 74,
+        "endChar": 2
+      },
+      "revId": "6ab154d4a57fac4283e674b80fe06829e5de02b7",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
     }
   ]
 }
