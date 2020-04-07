@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "7f7fe1b8_21f8d039",
+        "filename": "src/syscall/zx/dispatch/dispatcher.go",
+        "patchSetId": 14
+      },
+      "lineNbr": 143,
+      "author": {
+        "id": 18697
+      },
+      "writtenOn": "2020-04-07T20:34:33Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d02ad93a_fa569c96",
+      "range": {
+        "startLine": 130,
+        "startChar": 0,
+        "endLine": 143,
+        "endChar": 1
+      },
+      "revId": "5f3502cf097c7260bb158dfedb86c749dfc453fe",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "6e6e489b_73220e1e",
         "filename": "src/syscall/zx/dispatch/dispatcher_test.go",
         "patchSetId": 14
@@ -48,6 +72,30 @@
     },
     {
       "key": {
+        "uuid": "d1c90521_18573397",
+        "filename": "src/syscall/zx/dispatch/dispatcher_test.go",
+        "patchSetId": 14
+      },
+      "lineNbr": 33,
+      "author": {
+        "id": 18697
+      },
+      "writtenOn": "2020-04-07T20:34:33Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "6e6e489b_73220e1e",
+      "range": {
+        "startLine": 33,
+        "startChar": 1,
+        "endLine": 33,
+        "endChar": 22
+      },
+      "revId": "5f3502cf097c7260bb158dfedb86c749dfc453fe",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "f304f543_8e36a856",
         "filename": "src/syscall/zx/dispatch/dispatcher_test.go",
         "patchSetId": 14
@@ -68,6 +116,30 @@
       "revId": "5f3502cf097c7260bb158dfedb86c749dfc453fe",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3bdba4b6_1ddd3588",
+        "filename": "src/syscall/zx/dispatch/dispatcher_test.go",
+        "patchSetId": 14
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 18697
+      },
+      "writtenOn": "2020-04-07T20:34:33Z",
+      "side": 1,
+      "message": "I don\u0027t understand what there is to inline - did you miss the reference on line 46?",
+      "parentUuid": "f304f543_8e36a856",
+      "range": {
+        "startLine": 38,
+        "startChar": 7,
+        "endLine": 38,
+        "endChar": 17
+      },
+      "revId": "5f3502cf097c7260bb158dfedb86c749dfc453fe",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
     }
   ]
 }
