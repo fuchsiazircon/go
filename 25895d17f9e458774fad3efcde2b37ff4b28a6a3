@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "aa13321f_72587e9c",
+        "filename": "src/syscall/zx/fidl/bindings.go",
+        "patchSetId": 28
+      },
+      "lineNbr": 295,
+      "author": {
+        "id": 30935
+      },
+      "writtenOn": "2020-04-07T16:33:16Z",
+      "side": 1,
+      "message": "any reason this isn\u0027t in the literal above?",
+      "range": {
+        "startLine": 295,
+        "startChar": 2,
+        "endLine": 295,
+        "endChar": 14
+      },
+      "revId": "25895d17f9e458774fad3efcde2b37ff4b28a6a3",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "eff42dc9_d3df5103",
+        "filename": "src/syscall/zx/fidl/interface_test.go",
+        "patchSetId": 28
+      },
+      "lineNbr": 441,
+      "author": {
+        "id": 30935
+      },
+      "writtenOn": "2020-04-07T16:33:16Z",
+      "side": 1,
+      "message": "as mentioned elsewhere, we should avoid this kind of thing. letting the timeout flag crash the test produces more actionable results.",
+      "range": {
+        "startLine": 439,
+        "startChar": 0,
+        "endLine": 441,
+        "endChar": 2
+      },
+      "revId": "25895d17f9e458774fad3efcde2b37ff4b28a6a3",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    }
+  ]
+}
