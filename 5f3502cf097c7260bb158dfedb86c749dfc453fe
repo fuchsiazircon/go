@@ -164,6 +164,30 @@
       "revId": "5f3502cf097c7260bb158dfedb86c749dfc453fe",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "4780a997_3a663042",
+        "filename": "src/syscall/zx/dispatch/dispatcher_test.go",
+        "patchSetId": 14
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 30935
+      },
+      "writtenOn": "2020-04-08T00:11:25Z",
+      "side": 1,
+      "message": "erm, i sure did.",
+      "parentUuid": "f4fff96e_f1f7004e",
+      "range": {
+        "startLine": 38,
+        "startChar": 7,
+        "endLine": 38,
+        "endChar": 17
+      },
+      "revId": "5f3502cf097c7260bb158dfedb86c749dfc453fe",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
     }
   ]
 }
