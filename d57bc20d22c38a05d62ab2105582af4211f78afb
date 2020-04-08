@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "793f18ac_5203abc0",
+        "filename": "src/syscall/zx/fidl/bindings.go",
+        "patchSetId": 34
+      },
+      "lineNbr": 88,
+      "author": {
+        "id": 30935
+      },
+      "writtenOn": "2020-04-08T19:35:00Z",
+      "side": 1,
+      "message": "something is weird here; this is not used.\n\nwe should probably be setting b.d \u003d d in this function rather than in `AddToDispatcher`. That\u0027s probably the source of test failures.",
+      "range": {
+        "startLine": 88,
+        "startChar": 37,
+        "endLine": 88,
+        "endChar": 59
+      },
+      "revId": "d57bc20d22c38a05d62ab2105582af4211f78afb",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    }
+  ]
+}
