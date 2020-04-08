@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "e0186159_0e33c10d",
+        "filename": "src/syscall/zx/dispatch/dispatcher_for_test.go",
+        "patchSetId": 17
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 30935
+      },
+      "writtenOn": "2020-04-08T00:11:11Z",
+      "side": 1,
+      "message": "this file is missing a license header and this comment isn\u0027t useful since this method only exists in tests.",
+      "range": {
+        "startLine": 6,
+        "startChar": 0,
+        "endLine": 7,
+        "endChar": 32
+      },
+      "revId": "e42ba519151a8b9b5ae3d6f436985a9eb5f15f90",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    }
+  ]
+}

@@ -140,6 +140,30 @@
       "revId": "5f3502cf097c7260bb158dfedb86c749dfc453fe",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "f4fff96e_f1f7004e",
+        "filename": "src/syscall/zx/dispatch/dispatcher_test.go",
+        "patchSetId": 14
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 30935
+      },
+      "writtenOn": "2020-04-08T00:11:11Z",
+      "side": 1,
+      "message": "ah, O sire dod/",
+      "parentUuid": "3bdba4b6_1ddd3588",
+      "range": {
+        "startLine": 38,
+        "startChar": 7,
+        "endLine": 38,
+        "endChar": 17
+      },
+      "revId": "5f3502cf097c7260bb158dfedb86c749dfc453fe",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
     }
   ]
 }
