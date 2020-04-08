@@ -22,6 +22,30 @@
       "revId": "d57bc20d22c38a05d62ab2105582af4211f78afb",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6047659a_6b082615",
+        "filename": "src/syscall/zx/fidl/bindings.go",
+        "patchSetId": 34
+      },
+      "lineNbr": 88,
+      "author": {
+        "id": 18697
+      },
+      "writtenOn": "2020-04-08T21:07:31Z",
+      "side": 1,
+      "message": "I fixed that locally, but the NPE isn\u0027t where I\u0027d expect it to be if that were the problem:\n\n[365.008] 01772.02321\u003e    #1    0x00000168feb55ce0 in syscall/zx/dispatch.(*Dispatcher).CancelWait ./syscall/zx/dispatch/dispatcher.go:172 \u003c\u003cVMO#16338\u003dnetstack.cmx\u003e\u003e+0x536ce0 sp 0x2cc145a1d68\n[365.008] 01772.02321\u003e    #2    0x00000168feb582a1 in syscall/zx/fidl.(*Binding).close ./syscall/zx/fidl/bindings.go:240 \u003c\u003cVMO#16338\u003dnetstack.cmx\u003e\u003e+0x5392a1 sp 0x2cc145a1d78\n[365.008] 01772.02321\u003e    #3    0x00000168feb680f5 in syscall/zx/fidl.(*Binding).InitWithDispatcher.func1.1 ./syscall/zx/fidl/bindings.go:104 \u003c\u003cVMO#16338\u003dnetstack.cmx\u003e\u003e+0x5490f5 sp 0x2cc145a1d88\n[365.008] 01772.02321\u003e    #4    0x00000168feb6836e in syscall/zx/fidl.(*Binding).InitWithDispatcher.func1 ./syscall/zx/fidl/bindings.go:129 \u003c\u003cVMO#16338\u003dnetstack.cmx\u003e\u003e+0x54936e sp 0x2cc145a1d98\n[365.008] 01772.02321\u003e    #5    0x00000168feb55f75 in syscall/zx/dispatch.(*Dispatcher).dispatch ./syscall/zx/dispatch/dispatcher.go:201 \u003c\u003cVMO#16338\u003dnetstack.cmx\u003e\u003e+0x536f75 sp 0x2cc145a1da8\n[365.008] 01772.02321\u003e    #6    0x00000168feb563f1 in syscall/zx/dispatch.(*Dispatcher).Serve ./syscall/zx/dispatch/dispatcher.go:287 \u003c\u003cVMO#16338\u003dnetstack.cmx\u003e\u003e+0x5373f1 sp 0x2cc145a1db8\n[365.008] 01772.02321\u003e    #7    0x00000168feb5726a in syscall/zx/fidl.Serve ./syscall/zx/fidl/bindings.go:25 \u003c\u003cVMO#16338\u003dnetstack.cmx\u003e\u003e+0x53826a sp 0x2cc145a1dc8\n[365.008] 01772.02321\u003e    #8    0x00000168fef9a714 in netstack.Main.func10 ./netstack/main.go:401 \u003c\u003cVMO#16338\u003dnetstack.cmx\u003e\u003e+0x97b714 sp 0x2cc145a1dd8\n[365.008] 01772.02321\u003e    #9    0x00000168feb01771 in runtime.goexit ./runtime/asm_amd64.s:1378 \u003c\u003cVMO#16338\u003dnetstack.cmx\u003e\u003e+0x4e2771 sp 0x2cc145a1de8\n[365.012] 16359.17416\u003e KERN: terminating process\n\nIt looks like there are many other dereferences of *Dispatcher in the stack trace; I\u0027m trying to understand why the panic would happen so late.",
+      "parentUuid": "793f18ac_5203abc0",
+      "range": {
+        "startLine": 88,
+        "startChar": 37,
+        "endLine": 88,
+        "endChar": 59
+      },
+      "revId": "d57bc20d22c38a05d62ab2105582af4211f78afb",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
     }
   ]
 }
