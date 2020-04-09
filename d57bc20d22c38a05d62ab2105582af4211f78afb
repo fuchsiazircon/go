@@ -94,6 +94,30 @@
       "revId": "d57bc20d22c38a05d62ab2105582af4211f78afb",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "44af6152_16b048eb",
+        "filename": "src/syscall/zx/fidl/bindings.go",
+        "patchSetId": 34
+      },
+      "lineNbr": 88,
+      "author": {
+        "id": 18697
+      },
+      "writtenOn": "2020-04-09T15:22:53Z",
+      "side": 1,
+      "message": "BeginWait called in this function itself on line 141.\n\nThough I finally see why that worked; that `d` is the dispatcher from the arguments that was never assigned to `Binding.d`.",
+      "parentUuid": "47e6959a_c3845c5c",
+      "range": {
+        "startLine": 88,
+        "startChar": 37,
+        "endLine": 88,
+        "endChar": 59
+      },
+      "revId": "d57bc20d22c38a05d62ab2105582af4211f78afb",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
     }
   ]
 }
