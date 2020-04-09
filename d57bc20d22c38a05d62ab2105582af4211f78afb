@@ -46,6 +46,30 @@
       "revId": "d57bc20d22c38a05d62ab2105582af4211f78afb",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "a1d1dce1_38dde144",
+        "filename": "src/syscall/zx/fidl/bindings.go",
+        "patchSetId": 34
+      },
+      "lineNbr": 88,
+      "author": {
+        "id": 18697
+      },
+      "writtenOn": "2020-04-09T01:03:14Z",
+      "side": 1,
+      "message": "Huh, fuchsia-x64-release passed after 34..5, which would suggest that that change was all that was necessary.\n\nI\u0027m still wondering how d.BeginWait on line 142 didn\u0027t NPE - we dereference d immediately at the top of BeginWait.",
+      "parentUuid": "6047659a_6b082615",
+      "range": {
+        "startLine": 88,
+        "startChar": 37,
+        "endLine": 88,
+        "endChar": 59
+      },
+      "revId": "d57bc20d22c38a05d62ab2105582af4211f78afb",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
     }
   ]
 }
