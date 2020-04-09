@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "dfddd0ca_907d9dd9",
+        "filename": "src/syscall/zx/fidl/bindings.go",
+        "patchSetId": 35
+      },
+      "lineNbr": 282,
+      "author": {
+        "id": 30935
+      },
+      "writtenOn": "2020-04-09T11:41:25Z",
+      "side": 1,
+      "message": "remove - this was not the source of the bug, and this nil check is more appropriate in InitWithDispatcher (if anywhere).",
+      "range": {
+        "startLine": 280,
+        "startChar": 0,
+        "endLine": 282,
+        "endChar": 2
+      },
+      "revId": "557e9572b14dca092eb79e95f7c938ccffcd2176",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f361f670_76f71049",
+        "filename": "src/syscall/zx/fidl/bindings.go",
+        "patchSetId": 35
+      },
+      "lineNbr": 290,
+      "author": {
+        "id": 30935
+      },
+      "writtenOn": "2020-04-09T11:41:25Z",
+      "side": 1,
+      "message": "remove this, it is redundant now",
+      "range": {
+        "startLine": 290,
+        "startChar": 2,
+        "endLine": 290,
+        "endChar": 13
+      },
+      "revId": "557e9572b14dca092eb79e95f7c938ccffcd2176",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    }
+  ]
+}

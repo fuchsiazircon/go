@@ -70,6 +70,30 @@
       "revId": "d57bc20d22c38a05d62ab2105582af4211f78afb",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "47e6959a_c3845c5c",
+        "filename": "src/syscall/zx/fidl/bindings.go",
+        "patchSetId": 34
+      },
+      "lineNbr": 88,
+      "author": {
+        "id": 30935
+      },
+      "writtenOn": "2020-04-09T11:41:25Z",
+      "side": 1,
+      "message": "My guess is that BeginWait was never called.\n\nCancelWait is called regardless of there being a pending wait.",
+      "parentUuid": "a1d1dce1_38dde144",
+      "range": {
+        "startLine": 88,
+        "startChar": 37,
+        "endLine": 88,
+        "endChar": 59
+      },
+      "revId": "d57bc20d22c38a05d62ab2105582af4211f78afb",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
     }
   ]
 }
