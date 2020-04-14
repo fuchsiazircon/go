@@ -813,7 +813,7 @@ func TestHandleRightsMarshalUnmarshal(t *testing.T) {
 		{
 			Handle: handleDispositions[0].Handle,
 			Rights: handleDispositions[0].Rights,
-			Type: handleDispositions[0].Type,
+			Type:   handleDispositions[0].Type,
 		},
 	}
 	output := &HandleRightsSubtypeTestStruct{}
@@ -844,7 +844,7 @@ func TestHandleRightsMarshalUnmarshal(t *testing.T) {
 		{
 			Handle: handleDispositions[0].Handle,
 			Rights: handleDispositions[0].Rights,
-			Type:	1,
+			Type:   1,
 		},
 	}
 	output = &HandleRightsSubtypeTestStruct{}
@@ -1083,8 +1083,8 @@ func benchmarkUnmarshal(b *testing.B, ex example) {
 		for i := 0; i < nh; i++ {
 			resphi[i] = zx.HandleInfo{
 				Handle: resphd[i].Handle,
-				Type:   zx.ObjectTypeNone,
-				Rights: zx.RightSameRights,
+				Type:   resphd[i].Type,
+				Rights: resphd[i].Rights,
 			}
 		}
 		output := makeDefault(reflect.TypeOf(ex.input))
