@@ -8,7 +8,6 @@ package dispatch_test
 
 import (
 	"sync"
-	"sync/atomic"
 	"syscall/zx"
 	. "syscall/zx/dispatch"
 	"testing"
@@ -78,9 +77,9 @@ func TestWait(t *testing.T) {
 		done := make(chan struct{}, 1)
 		defer close(done)
 
-		onSig := func(*zx.PacketSignal) WaitResult {
+		onSig := func(*zx.PacketSignal) bool {
 			done <- struct{}{}
-			return WaitFinished
+			return false
 		}
 
 		if _, err := d.BeginWait(zx.Handle(h0), zx.SignalChannelPeerClosed, onSig, nil); err != nil {
@@ -108,7 +107,7 @@ func TestWait(t *testing.T) {
 		done := make(chan struct{}, 1)
 		defer close(done)
 
-		onSig := func(*zx.PacketSignal) WaitResult {
+		onSig := func(*zx.PacketSignal) bool {
 			var b [zx.ChannelMaxMessageBytes]byte
 			var h [zx.ChannelMaxMessageHandles]zx.Handle
 			bn, hn, err := h0.Read(b[:], h[:], 0)
@@ -119,10 +118,10 @@ func TestWait(t *testing.T) {
 				t.Fatalf("unexpected read %d bytes %d handles", bn, hn)
 			}
 			if b[0] == 1 {
-				return WaitAgain
+				return true
 			}
 			done <- struct{}{}
-			return WaitFinished
+			return false
 		}
 
 		if _, err := d.BeginWait(zx.Handle(h0), zx.SignalChannelReadable, onSig, nil); err != nil {
@@ -155,9 +154,9 @@ func TestWait(t *testing.T) {
 		defer h1.Close()
 
 		var i uint32
-		onSig := func(*zx.PacketSignal) WaitResult {
-			atomic.AddUint32(&i, 1)
-			return WaitFinished
+		onSig := func(*zx.PacketSignal) bool {
+			i++
+			return false
 		}
 
 		id, err := d.BeginWait(zx.Handle(h0), zx.SignalChannelPeerClosed, onSig, nil)
@@ -182,8 +181,8 @@ func TestWait(t *testing.T) {
 		defer h0.Close()
 		defer h1.Close()
 
-		onSig := func(*zx.PacketSignal) WaitResult {
-			return WaitFinished
+		onSig := func(*zx.PacketSignal) bool {
+			return false
 		}
 		d.Close()
 
@@ -209,9 +208,9 @@ func TestWait(t *testing.T) {
 			}
 			defer h0.Close()
 
-			onSig := func(*zx.PacketSignal) WaitResult {
+			onSig := func(*zx.PacketSignal) bool {
 				done <- struct{}{}
-				return WaitFinished
+				return false
 			}
 
 			if _, err := d.BeginWait(zx.Handle(h0), zx.SignalChannelPeerClosed, onSig, nil); err != nil {
