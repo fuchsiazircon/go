@@ -8,7 +8,6 @@ package dispatch_test
 
 import (
 	"sync"
-	"sync/atomic"
 	"syscall/zx"
 	. "syscall/zx/dispatch"
 	"testing"
@@ -78,12 +77,12 @@ func TestWait(t *testing.T) {
 		done := make(chan struct{}, 1)
 		defer close(done)
 
-		handler := func(d *Dispatcher, s zx.Status, p *zx.PacketSignal) WaitResult {
+		onSig := func(*zx.PacketSignal) bool {
 			done <- struct{}{}
-			return WaitFinished
+			return false
 		}
 
-		_, err = d.BeginWait(zx.Handle(h0), zx.SignalChannelPeerClosed, 0, handler)
+		_, err = d.BeginWait(zx.Handle(h0), zx.SignalChannelPeerClosed, onSig, nil)
 		if err != nil {
 			return err
 		}
@@ -109,7 +108,7 @@ func TestWait(t *testing.T) {
 		done := make(chan struct{}, 1)
 		defer close(done)
 
-		handler := func(d *Dispatcher, s zx.Status, p *zx.PacketSignal) WaitResult {
+		onSig := func(*zx.PacketSignal) bool {
 			var b [zx.ChannelMaxMessageBytes]byte
 			var h [zx.ChannelMaxMessageHandles]zx.Handle
 			bn, hn, err := h0.Read(b[:], h[:], 0)
@@ -120,13 +119,13 @@ func TestWait(t *testing.T) {
 				t.Fatalf("unexpected read %d bytes %d handles", bn, hn)
 			}
 			if b[0] == 1 {
-				return WaitAgain
+				return true
 			}
 			done <- struct{}{}
-			return WaitFinished
+			return false
 		}
 
-		_, err = d.BeginWait(zx.Handle(h0), zx.SignalChannelReadable, 0, handler)
+		_, err = d.BeginWait(zx.Handle(h0), zx.SignalChannelReadable, onSig, nil)
 		if err != nil {
 			return err
 		}
@@ -157,12 +156,12 @@ func TestWait(t *testing.T) {
 		defer h1.Close()
 
 		var i uint32
-		handler := func(d *Dispatcher, s zx.Status, p *zx.PacketSignal) WaitResult {
-			atomic.AddUint32(&i, 1)
-			return WaitFinished
+		onSig := func(*zx.PacketSignal) bool {
+			i++
+			return false
 		}
 
-		id, err := d.BeginWait(zx.Handle(h0), zx.SignalChannelPeerClosed, HandleShutdown, handler)
+		id, err := d.BeginWait(zx.Handle(h0), zx.SignalChannelPeerClosed, onSig, nil)
 		if err != nil {
 			return err
 		}
@@ -184,44 +183,14 @@ func TestWait(t *testing.T) {
 		defer h0.Close()
 		defer h1.Close()
 
-		handler := func(d *Dispatcher, s zx.Status, p *zx.PacketSignal) WaitResult {
-			return WaitFinished
+		onSig := func(*zx.PacketSignal) bool {
+			return false
 		}
 		d.Close()
 
-		_, err = d.BeginWait(zx.Handle(h0), zx.SignalChannelPeerClosed, 0, handler)
+		_, err = d.BeginWait(zx.Handle(h0), zx.SignalChannelPeerClosed, onSig, nil)
 		if err == nil {
 			t.Fatal("unexpected success for BeginWait on shut down dispatcher")
-		}
-		return nil
-	})
-	dispatcherTest(t, "HandleShutdown", func(d *Dispatcher) error {
-		h0, h1, err := zx.NewChannel(0)
-		if err != nil {
-			return err
-		}
-		defer h0.Close()
-		defer h1.Close()
-
-		done := make(chan struct{}, 1)
-		defer close(done)
-
-		handler := func(d *Dispatcher, s zx.Status, p *zx.PacketSignal) WaitResult {
-			done <- struct{}{}
-			return WaitFinished
-		}
-
-		_, err = d.BeginWait(zx.Handle(h0), zx.SignalChannelPeerClosed, HandleShutdown, handler)
-		if err != nil {
-			return err
-		}
-		d.Close()
-
-		select {
-		case <-done:
-			return nil
-		case <-time.After(5 * time.Second):
-			t.Fatal("timed out, handler never executed")
 		}
 		return nil
 	})
@@ -242,12 +211,12 @@ func TestWait(t *testing.T) {
 			}
 			defer h0.Close()
 
-			handler := func(d *Dispatcher, s zx.Status, p *zx.PacketSignal) WaitResult {
+			onSig := func(*zx.PacketSignal) bool {
 				done <- struct{}{}
-				return WaitFinished
+				return false
 			}
 
-			_, err = d.BeginWait(zx.Handle(h0), zx.SignalChannelPeerClosed, 0, handler)
+			_, err = d.BeginWait(zx.Handle(h0), zx.SignalChannelPeerClosed, onSig, nil)
 			if err != nil {
 				return err
 			}
