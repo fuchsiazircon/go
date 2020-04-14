@@ -84,7 +84,7 @@ func (b *Binding) Init(errHandler func(error)) error {
 	return b.InitWithDispatcher(getDefaultDispatcher(), errHandler)
 }
 
-func (b *Binding) handler(s zx.Status, sigs *zx.PacketSignal) (result dispatch.WaitResult) {
+func (b *Binding) onSig(sigs *zx.PacketSignal) (result dispatch.WaitResult) {
 	b.stateMu.Lock()
 	if b.state == cleanup {
 		b.close()
@@ -105,10 +105,6 @@ func (b *Binding) handler(s zx.Status, sigs *zx.PacketSignal) (result dispatch.W
 			b.state = idle
 		}
 	}()
-	if s != zx.ErrOk {
-		b.errHandler(&zx.Error{Status: s})
-		return dispatch.WaitFinished
-	}
 	if sigs.Observed&zx.SignalChannelReadable != 0 {
 		for i := uint64(0); i < sigs.Count; i++ {
 			shouldWait, err := b.dispatch()
@@ -122,8 +118,12 @@ func (b *Binding) handler(s zx.Status, sigs *zx.PacketSignal) (result dispatch.W
 		}
 		return dispatch.WaitAgain
 	}
-	b.errHandler(&zx.Error{Status: zx.ErrPeerClosed})
+	b.onErr(zx.ErrPeerClosed)
 	return dispatch.WaitFinished
+}
+
+func (b *Binding) onErr(status zx.Status) {
+	b.errHandler(&zx.Error{Status: status})
 }
 
 // InitWithDispatcher initializes a Binding using the given dispatcher.
@@ -141,7 +141,8 @@ func (b *Binding) InitWithDispatcher(d *dispatch.Dispatcher, errHandler func(err
 	id, err := d.BeginWait(
 		zx.Handle(b.Channel),
 		zx.SignalChannelReadable|zx.SignalChannelPeerClosed,
-		b.handler,
+		b.onSig,
+		b.onErr,
 	)
 	if err != nil {
 		return err
