@@ -7,44 +7,29 @@
 package dispatch
 
 import (
-	"strconv"
 	"sync"
 	"syscall/zx"
-)
-
-// WaitResult represents a wait result that is returned by the callback.
-// WaitResult determines whether the wait should be re-queued.
-type WaitResult int
-
-const (
-	WaitFinished WaitResult = iota
-	WaitAgain
 )
 
 // WaitID is a monotonically increasing ID which corresponds to a particular
 // call to BeginWait. Note that it may become invalidated if a wait is dequeued.
 type WaitID uint64
 
-// WaitFlags represents the collection of certain options for waiting.
-type WaitFlags uint32
-
-const (
-	HandleShutdown WaitFlags = 1 << 0 // Calls the callback on shutdown.
-)
-
 const (
 	shutdownKey uint64 = 1
 )
 
-// Handler is the callback that will be called when the wait is complete.
-type Handler func(*Dispatcher, zx.Status, *zx.PacketSignal) WaitResult
+// TODO(tamird): enable hanging get by removing this return and scheduling
+// waits unconditionally.
+type sigHandler func(*zx.PacketSignal) bool
+type errHandler func(zx.Status)
 
 // waitContext is a bookkeeping structure for in-progress waits.
 type waitContext struct {
-	object   zx.Handle
-	callback Handler
-	trigger  zx.Signals
-	flags    WaitFlags
+	object  zx.Handle
+	onSig   sigHandler
+	onErr   errHandler
+	trigger zx.Signals
 }
 
 // Dispatcher can read messages from a handle and assign them to a callback.
@@ -80,12 +65,6 @@ func NewDispatcher() (*Dispatcher, error) {
 	return &d, nil
 }
 
-func assertWaitResult(result WaitResult, status zx.Status) {
-	if !(result == WaitFinished || (result == WaitAgain && status == zx.ErrOk)) {
-		panic("expected " + strconv.Itoa(int(result)) + " for status " + strconv.Itoa(int(status)))
-	}
-}
-
 // Close closes a dispatcher, shutting down all handles added to the dispatcher
 // and all Serve loops.
 func (d *Dispatcher) Close() {
@@ -118,11 +97,7 @@ func (d *Dispatcher) Close() {
 	}
 
 	for _, obj := range d.mu.objects {
-		if obj != nil && (obj.flags&HandleShutdown) != 0 {
-			// Ignore the result; we won't be waiting again.
-			result := obj.callback(d, zx.ErrCanceled, nil)
-			assertWaitResult(result, zx.ErrCanceled)
-		}
+		obj.onErr(zx.ErrCanceled)
 	}
 	d.mu.objects = make(map[WaitID]*waitContext)
 	d.mu.closed = true
@@ -137,9 +112,8 @@ func (d *Dispatcher) getWaitID() WaitID {
 	return d.mu.nextWaitID
 }
 
-// BeginWait creates a new wait on the handle h for signals t. The new wait
-// will respect the flags f, and call the handler c on wait completion.
-func (d *Dispatcher) BeginWait(h zx.Handle, t zx.Signals, f WaitFlags, c Handler) (WaitID, error) {
+// BeginWait creates a new wait on the handle h for signals t.
+func (d *Dispatcher) BeginWait(h zx.Handle, t zx.Signals, onSig sigHandler, onErr errHandler) (WaitID, error) {
 	d.mu.Lock()
 	defer d.mu.Unlock()
 
@@ -151,10 +125,10 @@ func (d *Dispatcher) BeginWait(h zx.Handle, t zx.Signals, f WaitFlags, c Handler
 	// Register the wait.
 	id := d.getWaitID()
 	d.mu.objects[id] = &waitContext{
-		object:   h,
-		callback: c,
-		trigger:  t,
-		flags:    f,
+		object:  h,
+		onSig:   onSig,
+		onErr:   onErr,
+		trigger: t,
 	}
 
 	// Schedule the wait on the port.
@@ -198,29 +172,24 @@ func (d *Dispatcher) dispatch(id WaitID, wc *waitContext, signals *zx.PacketSign
 	d.mu.Unlock()
 
 	// Call the handler.
-	result := wc.callback(d, zx.ErrOk, signals)
-	assertWaitResult(result, zx.ErrOk)
-	switch result {
-	case WaitAgain:
-		// Re-arm the handler, as the handler requested. Use a fresh ID since there's a
-		// chance the old ID has already been re-used.
-		d.mu.Lock()
-		delete(d.mu.handling, id)
+	wait := wc.onSig(signals)
+	// Re-arm the handler, as the handler requested. Use a fresh ID since there's a
+	// chance the old ID has already been re-used.
+	d.mu.Lock()
+	delete(d.mu.handling, id)
+	if wait {
 		err := d.port.WaitAsync(wc.object, uint64(id), wc.trigger, zx.PortWaitAsyncOnce)
-		d.mu.Unlock()
 
 		// If we fail to re-arm, notify the handler of what happened.
 		if err != nil {
-			status := err.(*zx.Error).Status
-			result = wc.callback(d, status, nil)
-			assertWaitResult(result, status)
+			wc.onErr(err.(*zx.Error).Status)
+			wait = false
 		}
-	case WaitFinished:
-		d.mu.Lock()
-		delete(d.mu.handling, id)
-		delete(d.mu.objects, id)
-		d.mu.Unlock()
 	}
+	if !wait {
+		delete(d.mu.objects, id)
+	}
+	d.mu.Unlock()
 }
 
 // ShutdownOne signals that one Serve loop should exit.

@@ -84,66 +84,59 @@ func (b *Binding) Init(errHandler func(error)) error {
 	return b.InitWithDispatcher(getDefaultDispatcher(), errHandler)
 }
 
+func (b *Binding) onSig(sigs *zx.PacketSignal) bool {
+	b.stateMu.Lock()
+	if b.state == cleanup {
+		// close will set b.state to closed.
+		_ = b.close()
+		b.stateMu.Unlock()
+		return false
+	}
+	b.state = handling
+	b.stateMu.Unlock()
+	defer func() {
+		b.stateMu.Lock()
+		b.state = idle
+		b.stateMu.Unlock()
+	}()
+	if sigs.Observed&zx.SignalChannelReadable != 0 {
+		for i := uint64(0); i < sigs.Count; i++ {
+			shouldWait, err := b.dispatch()
+			if err != nil {
+				b.errHandler(err)
+				return false
+			}
+			if shouldWait {
+				return true
+			}
+		}
+		return true
+	}
+	b.errHandler(&zx.Error{Status: zx.ErrPeerClosed})
+	return false
+}
+
+func (b *Binding) onErr(s zx.Status) {
+	b.errHandler(&zx.Error{Status: s})
+}
+
 // InitWithDispatcher initializes a Binding using the given dispatcher.
 func (b *Binding) InitWithDispatcher(d *dispatch.Dispatcher, errHandler func(error)) error {
 	b.d = d
-	// Declare the wait handler as a closure.
-	h := func(d *dispatch.Dispatcher, s zx.Status, sigs *zx.PacketSignal) (result dispatch.WaitResult) {
-		b.stateMu.Lock()
-		if b.state == cleanup {
-			b.close()
-			b.stateMu.Unlock()
-			return dispatch.WaitFinished
-		}
-		b.state = handling
-		b.stateMu.Unlock()
-		defer func() {
-			b.stateMu.Lock()
-			defer b.stateMu.Unlock()
-			if b.state == cleanup {
-				// close will set b.state to closed.
-				b.close()
-				result = dispatch.WaitFinished
-			} else {
-				// otherwise, go to idle (out of handling state)
-				b.state = idle
-			}
-		}()
-		if s != zx.ErrOk {
-			b.errHandler(&zx.Error{Status: s})
-			return dispatch.WaitFinished
-		}
-		if sigs.Observed&zx.SignalChannelReadable != 0 {
-			for i := uint64(0); i < sigs.Count; i++ {
-				shouldWait, err := b.dispatch()
-				if err != nil {
-					b.errHandler(err)
-					return dispatch.WaitFinished
-				}
-				if shouldWait {
-					return dispatch.WaitAgain
-				}
-			}
-			return dispatch.WaitAgain
-		}
-		b.errHandler(&zx.Error{Status: zx.ErrPeerClosed})
-		return dispatch.WaitFinished
-	}
+	b.state = idle
+	b.errHandler = errHandler
 
 	b.stateMu.Lock()
 	// We defer unlocking the state here so that there's no way that the wait
 	// actually triggers and tries to cancel the wait before we've stored the id.
 	defer b.stateMu.Unlock()
-	b.state = idle
-
-	b.errHandler = errHandler
 
 	// Start the wait on the Channel.
 	id, err := d.BeginWait(
 		zx.Handle(b.Channel),
 		zx.SignalChannelReadable|zx.SignalChannelPeerClosed,
-		0,
-		h,
+		b.onSig,
+		b.onErr,
 	)
 	if err != nil {
 		return err
