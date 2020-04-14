@@ -78,13 +78,12 @@ func TestWait(t *testing.T) {
 		done := make(chan struct{}, 1)
 		defer close(done)
 
-		handler := func(s zx.Status, p *zx.PacketSignal) WaitResult {
+		onSig := func(*zx.PacketSignal) WaitResult {
 			done <- struct{}{}
 			return WaitFinished
 		}
 
-		_, err = d.BeginWait(zx.Handle(h0), zx.SignalChannelPeerClosed, handler)
-		if err != nil {
+		if _, err := d.BeginWait(zx.Handle(h0), zx.SignalChannelPeerClosed, onSig, nil); err != nil {
 			return err
 		}
 
@@ -109,7 +108,7 @@ func TestWait(t *testing.T) {
 		done := make(chan struct{}, 1)
 		defer close(done)
 
-		handler := func(s zx.Status, p *zx.PacketSignal) WaitResult {
+		onSig := func(*zx.PacketSignal) WaitResult {
 			var b [zx.ChannelMaxMessageBytes]byte
 			var h [zx.ChannelMaxMessageHandles]zx.Handle
 			bn, hn, err := h0.Read(b[:], h[:], 0)
@@ -126,8 +125,7 @@ func TestWait(t *testing.T) {
 			return WaitFinished
 		}
 
-		_, err = d.BeginWait(zx.Handle(h0), zx.SignalChannelReadable, handler)
-		if err != nil {
+		if _, err := d.BeginWait(zx.Handle(h0), zx.SignalChannelReadable, onSig, nil); err != nil {
 			return err
 		}
 
@@ -157,12 +155,12 @@ func TestWait(t *testing.T) {
 		defer h1.Close()
 
 		var i uint32
-		handler := func(s zx.Status, p *zx.PacketSignal) WaitResult {
+		onSig := func(*zx.PacketSignal) WaitResult {
 			atomic.AddUint32(&i, 1)
 			return WaitFinished
 		}
 
-		id, err := d.BeginWait(zx.Handle(h0), zx.SignalChannelPeerClosed, handler)
+		id, err := d.BeginWait(zx.Handle(h0), zx.SignalChannelPeerClosed, onSig, nil)
 		if err != nil {
 			return err
 		}
@@ -184,13 +182,12 @@ func TestWait(t *testing.T) {
 		defer h0.Close()
 		defer h1.Close()
 
-		handler := func(s zx.Status, p *zx.PacketSignal) WaitResult {
+		onSig := func(*zx.PacketSignal) WaitResult {
 			return WaitFinished
 		}
 		d.Close()
 
-		_, err = d.BeginWait(zx.Handle(h0), zx.SignalChannelPeerClosed, handler)
-		if err == nil {
+		if _, err := d.BeginWait(zx.Handle(h0), zx.SignalChannelPeerClosed, onSig, nil); err == nil {
 			t.Fatal("unexpected success for BeginWait on shut down dispatcher")
 		}
 		return nil
@@ -212,13 +209,12 @@ func TestWait(t *testing.T) {
 			}
 			defer h0.Close()
 
-			handler := func(s zx.Status, p *zx.PacketSignal) WaitResult {
+			onSig := func(*zx.PacketSignal) WaitResult {
 				done <- struct{}{}
 				return WaitFinished
 			}
 
-			_, err = d.BeginWait(zx.Handle(h0), zx.SignalChannelPeerClosed, handler)
-			if err != nil {
+			if _, err := d.BeginWait(zx.Handle(h0), zx.SignalChannelPeerClosed, onSig, nil); err != nil {
 				return err
 			}
 			ends = append(ends, h1)

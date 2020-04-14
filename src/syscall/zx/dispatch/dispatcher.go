@@ -7,7 +7,6 @@
 package dispatch
 
 import (
-	"strconv"
 	"sync"
 	"syscall/zx"
 )
@@ -29,14 +28,17 @@ const (
 	shutdownKey uint64 = 1
 )
 
-// Handler is the callback that will be called when the wait is complete.
-type Handler func(zx.Status, *zx.PacketSignal) WaitResult
+// TODO(tamird): enable hanging get by removing this return and scheduling
+// waits unconditionally.
+type sigHandler func(*zx.PacketSignal) WaitResult
+type errHandler func(zx.Status)
 
 // waitContext is a bookkeeping structure for in-progress waits.
 type waitContext struct {
-	object   zx.Handle
-	callback Handler
-	trigger  zx.Signals
+	object  zx.Handle
+	onSig   sigHandler
+	onErr   errHandler
+	trigger zx.Signals
 }
 
 // Dispatcher can read messages from a handle and assign them to a callback.
@@ -70,12 +72,6 @@ func NewDispatcher() (*Dispatcher, error) {
 	d.mu.objects = make(map[WaitID]*waitContext)
 	d.mu.handling = make(map[WaitID]struct{})
 	return &d, nil
-}
-
-func assertWaitResult(result WaitResult, status zx.Status) {
-	if !(result == WaitFinished || (result == WaitAgain && status == zx.ErrOk)) {
-		panic("expected " + strconv.Itoa(int(result)) + " for status " + strconv.Itoa(int(status)))
-	}
 }
 
 // Close closes a dispatcher, shutting down all handles added to the dispatcher
@@ -122,9 +118,8 @@ func (d *Dispatcher) getWaitID() WaitID {
 	return d.mu.nextWaitID
 }
 
-// BeginWait creates a new wait on the handle h for signals t. The new wait
-// will call the handler c on wait completion.
-func (d *Dispatcher) BeginWait(h zx.Handle, t zx.Signals, c Handler) (WaitID, error) {
+// BeginWait creates a new wait on the handle h for signals t.
+func (d *Dispatcher) BeginWait(h zx.Handle, t zx.Signals, onSig sigHandler, onErr errHandler) (WaitID, error) {
 	d.mu.Lock()
 	defer d.mu.Unlock()
 
@@ -136,9 +131,10 @@ func (d *Dispatcher) BeginWait(h zx.Handle, t zx.Signals, c Handler) (WaitID, er
 	// Register the wait.
 	id := d.getWaitID()
 	d.mu.objects[id] = &waitContext{
-		object:   h,
-		callback: c,
-		trigger:  t,
+		object:  h,
+		onSig:   onSig,
+		onErr:   onErr,
+		trigger: t,
 	}
 
 	// Schedule the wait on the port.
@@ -182,8 +178,7 @@ func (d *Dispatcher) dispatch(id WaitID, wc *waitContext, signals *zx.PacketSign
 	d.mu.Unlock()
 
 	// Call the handler.
-	result := wc.callback(zx.ErrOk, signals)
-	assertWaitResult(result, zx.ErrOk)
+	result := wc.onSig(signals)
 	switch result {
 	case WaitAgain:
 		// Re-arm the handler, as the handler requested. Use a fresh ID since there's a
@@ -196,8 +191,8 @@ func (d *Dispatcher) dispatch(id WaitID, wc *waitContext, signals *zx.PacketSign
 		// If we fail to re-arm, notify the handler of what happened.
 		if err != nil {
 			status := err.(*zx.Error).Status
-			result = wc.callback(status, nil)
-			assertWaitResult(result, status)
+			wc.onErr(status)
+			result = WaitFinished
 		}
 	case WaitFinished:
 		d.mu.Lock()
