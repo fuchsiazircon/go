@@ -15,6 +15,7 @@ import (
 	"sync"
 	"syscall/zx"
 	"unicode/utf8"
+	"unsafe"
 )
 
 type strictness bool
@@ -204,6 +205,74 @@ func nicefmt(typ reflect.Type) string {
 	}
 }
 
+// Extracts a list of fields for struct, union, table types that can be used
+// for iterating.
+// This skips the inital tag field.
+func dataFields(typ reflect.Type) []reflect.StructField {
+	if typ.Kind() != reflect.Struct {
+		panic("expected struct")
+	}
+	if name := typ.Field(0).Name; name != "_" && !strings.HasPrefix(name, "I_") {
+		panic("expected first field to be a metadata field")
+	}
+	fields := make([]reflect.StructField, typ.NumField()-1)
+	for i := 1; i < typ.NumField(); i++ {
+		fields[i-1] = typ.Field(i)
+	}
+	return fields
+}
+
+// Returns true if the go type has the same layout as the FIDL wire format.
+func matchesWireFormatLayout(marshaler Marshaler, typ reflect.Type) bool {
+	switch marshaler := marshaler.(type) {
+	case mBool:
+		return true
+	case mUint:
+		return true
+	case mInt:
+		return true
+	case mFloat32:
+		return true
+	case mFloat64:
+		return true
+	case mArray:
+		return matchesWireFormatLayout(marshaler.Marshaler, typ.Elem())
+	case mStructUnsafeCopy:
+		return true
+	case mStruct:
+		// Note: In some cases, go structs may be different size than wire format
+		// structs but otherwise identical. It may be possible to change this
+		// logic to allow a partial copy in the future.
+		if marshaler.size != int(typ.Size()) {
+			return false
+		}
+		if marshaler.alignment != typ.Align() {
+			return false
+		}
+		for i, rField := range dataFields(typ) {
+			field := marshaler.fields[i]
+			if field.offset != int(rField.Offset) {
+				return false
+			}
+			if !matchesWireFormatLayout(field.Marshaler, rField.Type) {
+				return false
+			}
+		}
+		return true
+	case mEmptyStruct:
+		// Note: empty struct is 0 or 1 bytes at different times in go.
+		return false
+	case mHandle:
+		// Note: In the future, we might instead consider treating handles
+		// like uint32 and decoding in a subsequent step.
+		return false
+	case mXUnion, mOptXUnion, mTable, mVector, mString, mPointer:
+		return false
+	default:
+		panic("unhandledType " + reflect.TypeOf(marshaler).Name())
+	}
+}
+
 func createMarshaler(typ reflect.Type) (Marshaler, error) {
 	// field 0 holds the tag
 	tagField := typ.Field(0)
@@ -219,11 +288,16 @@ func createMarshaler(typ reflect.Type) (Marshaler, error) {
 		offsets  []int
 	)
 
-	// field 1 and up are the actual data fields
 	// - structs, unions, and xunions have fields one after the other;
 	// - tables have a field, followed by a bool presence indicator, etc.
-	for index := 1; index < typ.NumField(); index++ {
-		field := typ.Field(index)
+	for index, field := range dataFields(typ) {
+		if kind == tableTag && index%2 == 1 {
+			// Presence field
+			if field.Type.Kind() != reflect.Bool {
+				return nil, errors.New("incorrect presence field on " + nicefmt(typ))
+			}
+			continue
+		}
 		fieldBounds := readBoundsTag(field)
 		handleRights, handleSubtype, err := readHandleRightsAndSubtype(field)
 		if err != nil {
@@ -245,13 +319,7 @@ func createMarshaler(typ reflect.Type) (Marshaler, error) {
 		if err != nil {
 			return nil, err
 		}
-		fields = append(fields, mField{fieldMarshaler, index})
-		if kind == tableTag {
-			if typ.Field(index+1).Type.Kind() != reflect.Bool {
-				return nil, errors.New("incorrect presence field on " + nicefmt(typ))
-			}
-			index++ // i.e. skip presence field.
-		}
+		fields = append(fields, mField{fieldMarshaler, index + 1})
 	}
 
 	size, err := readIntTag(tagField, tagSizeV1)
@@ -276,11 +344,19 @@ func createMarshaler(typ reflect.Type) (Marshaler, error) {
 				offset: offsets[i],
 			})
 		}
-		return mStruct{
+		s := mStruct{
 			fields:    structFields,
 			size:      size,
 			alignment: alignment,
-		}, nil
+		}
+		if matchesWireFormatLayout(s, typ) {
+			return mStructUnsafeCopy{
+				fields:    structFields,
+				size:      size,
+				alignment: alignment,
+			}, nil
+		}
+		return s, nil
 	case xunionTag, strictXunionTag:
 		strictness := strictness(kind == strictXunionTag)
 
@@ -516,7 +592,7 @@ func createOptMarshalerForField(typ reflect.Type, bounds bounds, handleRights zx
 			Marshaler: m,
 			elemTyp:   typ,
 		}, nil
-	case mStruct:
+	case mStruct, mStructUnsafeCopy:
 		return mPointer{
 			Marshaler: m,
 			elemTyp:   typ,
@@ -548,6 +624,7 @@ type Marshaler interface {
 // Assert various encoders implement the Marshaler interface.
 var _ = []Marshaler{
 	mStruct{},
+	mStructUnsafeCopy{},
 	mEmptyStruct{},
 	mXUnion{},
 	mOptXUnion{},
@@ -596,35 +673,71 @@ func (m mStruct) getUnmarshalSize(ctx MarshalerContext) int {
 	return m.size
 }
 
-func (m mStruct) getMarshalAlignment(ctx MarshalerContext) int {
-	return m.alignment
-}
-
-func (m mStruct) getUnmarshalAlignment(ctx MarshalerContext) int {
-	return m.alignment
-}
-
 func (m mStruct) marshal(ctx MarshalerContext, v reflect.Value, out *encoder) error {
-	structStart := align(out.head, m.getMarshalAlignment(ctx))
+	structStart := align(out.head, m.alignment)
 	for _, field := range m.fields {
 		out.head = structStart + field.getMarshalOffset(ctx)
 		if err := field.Marshaler.marshal(ctx, v.Field(field.index), out); err != nil {
 			return err
 		}
 	}
-	out.head = align(out.head, m.getMarshalAlignment(ctx))
+	out.head = align(out.head, m.alignment)
 	return nil
 }
 
 func (m mStruct) unmarshal(ctx MarshalerContext, in *decoder, v reflect.Value) error {
-	structStart := align(in.head, m.getUnmarshalAlignment(ctx))
+	structStart := align(in.head, m.alignment)
 	for _, field := range m.fields {
 		in.head = structStart + field.getUnmarshalOffset(ctx)
 		if err := field.Marshaler.unmarshal(ctx, in, v.Field(field.index)); err != nil {
 			return err
 		}
 	}
-	in.head = align(in.head, m.getUnmarshalAlignment(ctx))
+	in.head = align(in.head, m.alignment)
+	return nil
+}
+
+type mStructUnsafeCopy struct {
+	fields          []mFieldWithOffset
+	size, alignment int
+}
+
+func (m mStructUnsafeCopy) getMarshalSize(ctx MarshalerContext) int {
+	return m.size
+}
+
+func (m mStructUnsafeCopy) getUnmarshalSize(ctx MarshalerContext) int {
+	return m.size
+}
+
+func (m mStructUnsafeCopy) marshal(ctx MarshalerContext, v reflect.Value, out *encoder) error {
+	// Directly copy the object's memory to the buffer.
+	out.head = align(out.head, m.alignment)
+	sh := reflect.SliceHeader{
+		Data: uintptr(unsafe.Pointer(v.UnsafeAddr())),
+		Len:  m.size,
+		Cap:  m.size,
+	}
+	s := *(*[]uint8)(unsafe.Pointer(&sh))
+	copy(out.buffer[out.head:], s)
+	out.head += m.size
+	return nil
+}
+
+func (m mStructUnsafeCopy) unmarshal(ctx MarshalerContext, in *decoder, v reflect.Value) error {
+	// Directly copy from the buffer to the object's memory.
+	in.head = align(in.head, m.alignment)
+	if len(in.buffer) < in.head+m.size {
+		return ErrPayloadTooSmall
+	}
+	sh := reflect.SliceHeader{
+		Data: uintptr(unsafe.Pointer(v.UnsafeAddr())),
+		Len:  m.size,
+		Cap:  m.size,
+	}
+	s := *(*[]uint8)(unsafe.Pointer(&sh))
+	copy(s, in.buffer[in.head:])
+	in.head += m.size
 	return nil
 }
 
