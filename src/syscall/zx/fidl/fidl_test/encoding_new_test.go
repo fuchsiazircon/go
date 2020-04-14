@@ -624,7 +624,6 @@ var baseErrorCasesUnmarshal = []errorCaseUnmarshal{
 	{"two-bytes-array-TestStruct2", &TestStruct2{}, []byte{0x00, 0x0}, ErrPayloadTooSmall},
 	{"six-bytes-array-TestStruct2", &TestStruct2{}, make([]byte, 6), ErrPayloadTooSmall},
 	{"thirteen-bytes-array-TestStruct2", &TestStruct2{}, make([]byte, 13), ErrPayloadTooSmall},
-	{"non-zero-or-one-bool", &TestSimpleBool{}, []byte{2}, ErrInvalidBoolValue},
 	{"empty-struct-non-zero", &EmptyStruct{}, emptyStructWithOneInsteadOfZero, ErrInvalidEmptyStruct},
 }
 
@@ -813,7 +812,7 @@ func TestHandleRightsMarshalUnmarshal(t *testing.T) {
 		{
 			Handle: handleDispositions[0].Handle,
 			Rights: handleDispositions[0].Rights,
-			Type: handleDispositions[0].Type,
+			Type:   handleDispositions[0].Type,
 		},
 	}
 	output := &HandleRightsSubtypeTestStruct{}
@@ -844,7 +843,7 @@ func TestHandleRightsMarshalUnmarshal(t *testing.T) {
 		{
 			Handle: handleDispositions[0].Handle,
 			Rights: handleDispositions[0].Rights,
-			Type:	1,
+			Type:   1,
 		},
 	}
 	output = &HandleRightsSubtypeTestStruct{}
