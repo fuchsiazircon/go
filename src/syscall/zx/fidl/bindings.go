@@ -7,6 +7,7 @@
 package fidl
 
 import (
+	"strconv"
 	"sync"
 	"syscall/zx"
 	"syscall/zx/dispatch"
@@ -25,15 +26,6 @@ func Serve() {
 	getDefaultDispatcher().Serve()
 }
 
-type bindingState int32
-
-const (
-	idle bindingState = iota
-	handling
-	cleanup
-	closed
-)
-
 // Binding binds the implementation of a Stub to a Channel.
 //
 // A Binding listens for incoming messages on the Channel, decodes them, and
@@ -51,16 +43,15 @@ type Binding struct {
 	// d is this Binding's dispatcher.
 	d *dispatch.Dispatcher
 
-	// id is an identifier for this waiter in the process-local dispatcher.
-	id *dispatch.WaitID
+	mu struct {
+		sync.Mutex
+
+		// id is an identifier for this waiter in the process-local dispatcher.
+		id dispatch.WaitID
+	}
 
 	// errHandler is called with connection errors, when encountered.
 	errHandler func(error)
-
-	// handling is an atomically-updated signal which represents the state of the
-	// binding.
-	stateMu sync.Mutex
-	state   bindingState
 
 	// key is this Binding's BindingKey.
 	key BindingKey
@@ -84,27 +75,7 @@ func (b *Binding) Init(errHandler func(error)) error {
 	return b.InitWithDispatcher(getDefaultDispatcher(), errHandler)
 }
 
-func (b *Binding) onSig(sigs *zx.PacketSignal) (result dispatch.WaitResult) {
-	b.stateMu.Lock()
-	if b.state == cleanup {
-		b.close()
-		b.stateMu.Unlock()
-		return dispatch.WaitFinished
-	}
-	b.state = handling
-	b.stateMu.Unlock()
-	defer func() {
-		b.stateMu.Lock()
-		defer b.stateMu.Unlock()
-		if b.state == cleanup {
-			// close will set b.state to closed.
-			b.close()
-			result = dispatch.WaitFinished
-		} else {
-			// otherwise, go to idle (out of handling state)
-			b.state = idle
-		}
-	}()
+func (b *Binding) onSig(sigs *zx.PacketSignal) dispatch.WaitResult {
 	if sigs.Observed&zx.SignalChannelReadable != 0 {
 		for i := uint64(0); i < sigs.Count; i++ {
 			shouldWait, err := b.dispatch()
@@ -113,38 +84,39 @@ func (b *Binding) onSig(sigs *zx.PacketSignal) (result dispatch.WaitResult) {
 				return dispatch.WaitFinished
 			}
 			if shouldWait {
-				return dispatch.WaitAgain
+				break
 			}
 		}
 		return dispatch.WaitAgain
 	}
-	b.errHandler(&zx.Error{Status: zx.ErrPeerClosed})
-	return dispatch.WaitFinished
+	if sigs.Observed&zx.SignalUser0 != 0 {
+		if err := b.Channel.Close(); err != nil {
+			b.errHandler(err)
+		}
+		return dispatch.WaitFinished
+	}
+	if sigs.Observed&zx.SignalChannelPeerClosed != 0 {
+		b.errHandler(&zx.Error{Status: zx.ErrPeerClosed})
+		return dispatch.WaitFinished
+	}
+	panic("unreachable observed=" + strconv.FormatUint(uint64(sigs.Observed), 2))
 }
 
 // InitWithDispatcher initializes a Binding using the given dispatcher.
 func (b *Binding) InitWithDispatcher(d *dispatch.Dispatcher, errHandler func(error)) error {
 	b.d = d
-	b.state = idle
 	b.errHandler = errHandler
 
-	b.stateMu.Lock()
-	// We defer unlocking the state here so that there's no way that the wait
-	// actually triggers and tries to cancel the wait before we've stored the id.
-	defer b.stateMu.Unlock()
-
-	// Start the wait on the Channel.
-	id, err := d.BeginWait(
+	b.mu.Lock()
+	var err error
+	b.mu.id, err = d.BeginWait(
 		zx.Handle(b.Channel),
-		zx.SignalChannelReadable|zx.SignalChannelPeerClosed,
+		zx.SignalUser0|zx.SignalChannelReadable|zx.SignalChannelPeerClosed,
 		b.onSig,
 		b.errHandler,
 	)
-	if err != nil {
-		return err
-	}
-	b.id = &id
-	return nil
+	b.mu.Unlock()
+	return err
 }
 
 // dispatch reads from the underlying Channel and dispatches into the Stub.
@@ -212,40 +184,14 @@ func (b *Binding) dispatch() (shouldWait bool, err error) {
 	return false, nil
 }
 
-// Close cancels any outstanding waits, resets the Binding's state, and closes
-// the bound Channel once any out-standing requests are finished being handled.
+// Close cancels any outstanding waits and closes the bound channel after
+// ongoing request handling is complete.
 func (b *Binding) Close() error {
-	b.stateMu.Lock()
-	defer b.stateMu.Unlock()
-	if zx.Handle(b.Channel) == zx.HandleInvalid || b.state == cleanup || b.state == closed {
-		panic(prefix + "double binding close")
-	}
-	switch b.state {
-	case idle:
-		return b.close()
-	case handling:
-		b.state = cleanup
-	}
-	return nil
-}
-
-// close cancels any outstanding waits, resets the Binding's state, and
-// closes the bound Channel. This method is not thread-safe, and should be
-// called with the binding's mutex set.
-func (b *Binding) close() error {
-	if err := b.d.CancelWait(*b.id); err != nil {
-		// If it just says that the ID isn't found, there are cases where this is
-		// a reasonable error (particularly when we're in the middle of handling
-		// a signal from the dispatcher).
-		if err, ok := err.(*zx.Error); !ok || err.Status != zx.ErrNotFound {
-			// Attempt to close the channel if we hit a more serious error.
-			b.Channel.Close()
-			return err
-		}
-	}
-	b.id = nil
-	b.state = closed
-	return b.Channel.Close()
+	b.mu.Lock()
+	id := b.mu.id
+	b.mu.Unlock()
+	_ = b.d.CancelWait(id)
+	return b.Channel.Handle().Signal(zx.SignalUser0, 0)
 }
 
 // BindingKey is a key which maps to a specific binding.
