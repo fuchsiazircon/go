@@ -5,6 +5,7 @@
 package fidl
 
 import (
+	"errors"
 	"reflect"
 	"strconv"
 	"strings"
@@ -12,6 +13,14 @@ import (
 
 // Usage: printf("abc {} def {} ...", 3, X{4})
 func printf(format string, args ...interface{}) {
+	print(sprintf(format, args...))
+}
+
+func errorf(format string, args ...interface{}) error {
+	return errors.New(sprintf(format, args...))
+}
+
+func sprintf(format string, args ...interface{}) string {
 	var argStrs []string
 	for _, arg := range args {
 		argStrs = append(argStrs, buildValueString(reflect.ValueOf(arg)))
@@ -29,7 +38,7 @@ func printf(format string, args ...interface{}) {
 			argIndex++
 		}
 	}
-	print(out)
+	return out
 }
 
 func buildTypeString(rt reflect.Type) string {
