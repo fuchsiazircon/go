@@ -15,9 +15,44 @@ import (
 	"syscall/zx"
 	"testing"
 
+	"syscall/zx/fidl"
 	. "syscall/zx/fidl"
 	. "syscall/zx/fidl/bindingstest"
 )
+
+func TestCreateMarshalerType(t *testing.T) {
+	type testCase struct {
+		obj fidl.Message
+		// A type name is used because the marshaler types are unexported.
+		marshalerType string
+	}
+	tests := []testCase{
+		{&TestSimpleBool{}, "mStructUnsafeCopy"},
+		{&TestAlignment1{}, "mStructUnsafeCopy"},
+		{&TestAlignment2{}, "mStructUnsafeCopy"},
+		{&TestArray1{}, "mStructUnsafeCopy"},
+		{&TestArray2{}, "mStructUnsafeCopy"},
+		{&TestArray3{}, "mStructUnsafeCopy"},
+		{&TestArray4{}, "mStructUnsafeCopy"},
+		{&TestSimpleTable{}, "mStruct"},
+		{&TestStruct1{}, "mStruct"},
+		{&TestHandle1{}, "mStruct"},
+		{&TestVector1{}, "mStruct"},
+		{&TestVector2{}, "mStruct"},
+		{&TestString2{}, "mStruct"},
+	}
+	for _, test := range tests {
+		marshaler, err := CreateMarshaler(test.obj)
+		if err != nil {
+			t.Fatal(err)
+		}
+		got := reflect.TypeOf(marshaler).Name()
+		want := test.marshalerType
+		if got != want {
+			t.Errorf("marshaler of %T had unexpected type. got %s, want %s", test.obj, got, want)
+		}
+	}
+}
 
 var testCtx = func() MarshalerContext {
 	var hdr MessageHeader
@@ -624,7 +659,6 @@ var baseErrorCasesUnmarshal = []errorCaseUnmarshal{
 	{"two-bytes-array-TestStruct2", &TestStruct2{}, []byte{0x00, 0x0}, ErrPayloadTooSmall},
 	{"six-bytes-array-TestStruct2", &TestStruct2{}, make([]byte, 6), ErrPayloadTooSmall},
 	{"thirteen-bytes-array-TestStruct2", &TestStruct2{}, make([]byte, 13), ErrPayloadTooSmall},
-	{"non-zero-or-one-bool", &TestSimpleBool{}, []byte{2}, ErrInvalidBoolValue},
 	{"empty-struct-non-zero", &EmptyStruct{}, emptyStructWithOneInsteadOfZero, ErrInvalidEmptyStruct},
 }
 
