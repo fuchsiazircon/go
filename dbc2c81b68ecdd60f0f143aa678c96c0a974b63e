@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "01583eda_9b48ce8d",
+        "filename": "src/syscall/zx/fidl/debug_util.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 31168
+      },
+      "writtenOn": "2020-04-14T12:24:56Z",
+      "side": 1,
+      "message": "Can we instead use `errors.New(sprintf(...))`? See https://golang.org/pkg/errors/#New\n\nThis way, we do not need `stringError`",
+      "revId": "dbc2c81b68ecdd60f0f143aa678c96c0a974b63e",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    }
+  ]
+}
