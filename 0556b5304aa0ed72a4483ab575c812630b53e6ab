@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "c9a2e6c6_d1fa19f5",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 7
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 30935
+      },
+      "writtenOn": "2020-04-14T16:03:00Z",
+      "side": 1,
+      "message": "do we have \"proper\" go benchmarks? if so, can you produce the results via https://godoc.org/golang.org/x/tools/cmd/benchcmp?",
+      "range": {
+        "startLine": 9,
+        "startChar": 0,
+        "endLine": 9,
+        "endChar": 22
+      },
+      "revId": "0556b5304aa0ed72a4483ab575c812630b53e6ab",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "de81be83_b900ece5",
+        "filename": "src/syscall/zx/fidl/encoding_new.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 239,
+      "author": {
+        "id": 30935
+      },
+      "writtenOn": "2020-04-14T16:03:00Z",
+      "side": 1,
+      "message": "does this ever happen? should this be slice?",
+      "range": {
+        "startLine": 239,
+        "startChar": 1,
+        "endLine": 239,
+        "endChar": 20
+      },
+      "revId": "0556b5304aa0ed72a4483ab575c812630b53e6ab",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1f0fe52d_039ebe10",
+        "filename": "src/syscall/zx/fidl/encoding_new.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 273,
+      "author": {
+        "id": 30935
+      },
+      "writtenOn": "2020-04-14T16:03:00Z",
+      "side": 1,
+      "message": "return false?",
+      "range": {
+        "startLine": 273,
+        "startChar": 4,
+        "endLine": 273,
+        "endChar": 14
+      },
+      "revId": "0556b5304aa0ed72a4483ab575c812630b53e6ab",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    }
+  ]
+}
