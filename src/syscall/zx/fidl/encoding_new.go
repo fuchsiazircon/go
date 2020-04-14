@@ -15,6 +15,7 @@ import (
 	"sync"
 	"syscall/zx"
 	"unicode/utf8"
+	"unsafe"
 )
 
 type strictness bool
@@ -204,6 +205,86 @@ func nicefmt(typ reflect.Type) string {
 	}
 }
 
+// Returns true if the go type has the same layout as the FIDL wire format.
+func matchesWireFormatLayout(typ reflect.Type) bool {
+	if typ.ConvertibleTo(proxyType) || typ.ConvertibleTo(interfaceRequestType) {
+		return false
+	}
+	if isHandleType(typ) {
+		return false
+	}
+	switch typ.Kind() {
+	case reflect.Bool:
+		return true
+	case reflect.Uint8:
+		return true
+	case reflect.Uint16:
+		return true
+	case reflect.Uint32:
+		return true
+	case reflect.Uint64:
+		return true
+	case reflect.Int8:
+		return true
+	case reflect.Int16:
+		return true
+	case reflect.Int32:
+		return true
+	case reflect.Int64:
+		return true
+	case reflect.Float32:
+		return true
+	case reflect.Float64:
+		return true
+	case reflect.Array:
+		return matchesWireFormatLayout(typ.Elem())
+	case reflect.Struct:
+		tagField := typ.Field(0)
+		marshalerKind, err := readKindTag(tagField)
+		if err != nil {
+			return false
+		}
+		if marshalerKind != structTag {
+			return false
+		}
+		size, err := readIntTag(tagField, tagSizeV1)
+		if err != nil {
+			return false
+		}
+		// TODO(bprosnitz) It should be possible to weaken the size and
+		// alignment checks and copy the minimum overlapping size.
+		if size != int(typ.Size()) {
+			return false
+		}
+		alignment, err := readIntTag(tagField, tagAlignmentV1)
+		if err != nil {
+			return false
+		}
+		if alignment != typ.Align() {
+			return false
+		}
+		for i := 0; i < typ.NumField(); i++ {
+			field := typ.Field(i)
+			if field.Name == "_" {
+				continue
+			}
+			offset, err := readIntTag(field, tagOffsetV1)
+			if err != nil {
+				panic(err)
+			}
+			if int(field.Offset) != offset {
+				return false
+			}
+			if !matchesWireFormatLayout(field.Type) {
+				return false
+			}
+		}
+		return true
+	default:
+		return false
+	}
+}
+
 func createMarshaler(typ reflect.Type) (Marshaler, error) {
 	// field 0 holds the tag
 	tagField := typ.Field(0)
@@ -277,9 +358,10 @@ func createMarshaler(typ reflect.Type) (Marshaler, error) {
 			})
 		}
 		return mStruct{
-			fields:    structFields,
-			size:      size,
-			alignment: alignment,
+			fields:        structFields,
+			size:          size,
+			alignment:     alignment,
+			useUnsafeCopy: matchesWireFormatLayout(typ),
 		}, nil
 	case xunionTag, strictXunionTag:
 		strictness := strictness(kind == strictXunionTag)
@@ -586,6 +668,7 @@ func (m mFieldWithOffset) getUnmarshalOffset(ctx MarshalerContext) int {
 type mStruct struct {
 	fields          []mFieldWithOffset
 	size, alignment int
+	useUnsafeCopy   bool
 }
 
 func (m mStruct) getMarshalSize(ctx MarshalerContext) int {
@@ -605,6 +688,19 @@ func (m mStruct) getUnmarshalAlignment(ctx MarshalerContext) int {
 }
 
 func (m mStruct) marshal(ctx MarshalerContext, v reflect.Value, out *encoder) error {
+	if m.useUnsafeCopy {
+		// Directly copy the object's memory to the buffer.
+		out.head = align(out.head, m.alignment)
+		sh := reflect.SliceHeader{
+			Data: uintptr(unsafe.Pointer(v.UnsafeAddr())),
+			Len:  m.size,
+			Cap:  m.size}
+		s := *(*[]uint8)(unsafe.Pointer(&sh))
+		copy(out.buffer[out.head:], s)
+		out.head += m.size
+		return nil
+	}
+
 	structStart := align(out.head, m.getMarshalAlignment(ctx))
 	for _, field := range m.fields {
 		out.head = structStart + field.getMarshalOffset(ctx)
@@ -617,6 +713,22 @@ func (m mStruct) marshal(ctx MarshalerContext, v reflect.Value, out *encoder) er
 }
 
 func (m mStruct) unmarshal(ctx MarshalerContext, in *decoder, v reflect.Value) error {
+	if m.useUnsafeCopy {
+		// Directly copy from the buffer to the object's memory.
+		in.head = align(in.head, m.alignment)
+		if len(in.buffer) < in.head+m.size {
+			return ErrPayloadTooSmall
+		}
+		sh := reflect.SliceHeader{
+			Data: uintptr(unsafe.Pointer(v.UnsafeAddr())),
+			Len:  m.size,
+			Cap:  m.size}
+		s := *(*[]uint8)(unsafe.Pointer(&sh))
+		copy(s, in.buffer[in.head:])
+		in.head += m.size
+		return nil
+	}
+
 	structStart := align(in.head, m.getUnmarshalAlignment(ctx))
 	for _, field := range m.fields {
 		in.head = structStart + field.getUnmarshalOffset(ctx)
