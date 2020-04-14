@@ -49,6 +49,40 @@
     },
     {
       "key": {
+        "uuid": "5f72506c_0d38ea5f",
+        "filename": "src/syscall/zx/fidl/encoding_new.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 214,
+      "author": {
+        "id": 31168
+      },
+      "writtenOn": "2020-04-14T19:04:35Z",
+      "side": 1,
+      "message": "Because handle types are uint32, would their layout match?",
+      "revId": "0556b5304aa0ed72a4483ab575c812630b53e6ab",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "be61acf9_7535008b",
+        "filename": "src/syscall/zx/fidl/encoding_new.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 217,
+      "author": {
+        "id": 31168
+      },
+      "writtenOn": "2020-04-14T19:04:35Z",
+      "side": 1,
+      "message": "Can be shortened to:\n\n```\ncase reflect.Bool, reflect.Uint8, reflect.Uint16, ... etc.\n```",
+      "revId": "0556b5304aa0ed72a4483ab575c812630b53e6ab",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "de81be83_b900ece5",
         "filename": "src/syscall/zx/fidl/encoding_new.go",
         "patchSetId": 7
@@ -90,6 +124,57 @@
         "endLine": 239,
         "endChar": 20
       },
+      "revId": "0556b5304aa0ed72a4483ab575c812630b53e6ab",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4d564dd9_e69e18ec",
+        "filename": "src/syscall/zx/fidl/encoding_new.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 241,
+      "author": {
+        "id": 31168
+      },
+      "writtenOn": "2020-04-14T19:04:35Z",
+      "side": 1,
+      "message": "I think you can remove a lot of the repeated code here, by also passing a `marshaler Marshaler` to the `matchesWireFormatLayout` func.\n\nIn the case of a struct, you would assert\n\n```\nmarshaler :\u003d marshaler.(mStruct)\n```\n\nwhich would give you direct access to `size` and `alignment`.\n\nYou then have the fields from which you can extract the field marshaler to recurse on line 278.",
+      "revId": "0556b5304aa0ed72a4483ab575c812630b53e6ab",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "002a65c2_52749e3e",
+        "filename": "src/syscall/zx/fidl/encoding_new.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 266,
+      "author": {
+        "id": 31168
+      },
+      "writtenOn": "2020-04-14T19:04:35Z",
+      "side": 1,
+      "message": "I think we should special case empty structs, and return false in this case since the Go layout  is either 0 bytes or 1 byte. We\u0027re not hitting this case because of the early exit on line 350, but would prefer we explicitly handle it here, and return false.",
+      "revId": "0556b5304aa0ed72a4483ab575c812630b53e6ab",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "849d56ca_b752b96a",
+        "filename": "src/syscall/zx/fidl/encoding_new.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 268,
+      "author": {
+        "id": 31168
+      },
+      "writtenOn": "2020-04-14T19:04:35Z",
+      "side": 1,
+      "message": "You can instead start with `i :\u003d 1`. See the comment on line 303.\n\nMaybe this would be worth extracting to a `func` for reuse\n\n```\nfunc iterateOverFields(typ reflect.Type, kind tagKind, fn func(index, field, ...))\n```",
       "revId": "0556b5304aa0ed72a4483ab575c812630b53e6ab",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
       "unresolved": true
@@ -140,6 +225,108 @@
       "revId": "0556b5304aa0ed72a4483ab575c812630b53e6ab",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "1d4128f5_945ac63b",
+        "filename": "src/syscall/zx/fidl/encoding_new.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 303,
+      "author": {
+        "id": 31168
+      },
+      "writtenOn": "2020-04-14T19:04:35Z",
+      "side": 1,
+      "message": "this comment 😊",
+      "revId": "0556b5304aa0ed72a4483ab575c812630b53e6ab",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "798e62f0_120baf86",
+        "filename": "src/syscall/zx/fidl/encoding_new.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 350,
+      "author": {
+        "id": 31168
+      },
+      "writtenOn": "2020-04-14T19:04:35Z",
+      "side": 1,
+      "message": "this early exit",
+      "revId": "0556b5304aa0ed72a4483ab575c812630b53e6ab",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f61ee386_d9e8b9a8",
+        "filename": "src/syscall/zx/fidl/encoding_new.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 364,
+      "author": {
+        "id": 31168
+      },
+      "writtenOn": "2020-04-14T19:04:35Z",
+      "side": 1,
+      "message": "Here, you would first build a partially constructed `mStruct`, then complete it with\n```\nmarshaler :\u003d mStruct{\n    ...\n}\nmarshaler.useUnsafeCopy \u003d matchesWireFormatLayout(typ, marshaler)\n```",
+      "revId": "0556b5304aa0ed72a4483ab575c812630b53e6ab",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "282ce9f7_7e3e4123",
+        "filename": "src/syscall/zx/fidl/encoding_new.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 671,
+      "author": {
+        "id": 31168
+      },
+      "writtenOn": "2020-04-14T19:04:35Z",
+      "side": 1,
+      "message": "In a subsequent step, we should consider creating a `mStructUnsafeCopy` to avoid the conditional on line 691.\n\n(Same for the vector of bytes optimization btw, it would avoid branch.)",
+      "revId": "0556b5304aa0ed72a4483ab575c812630b53e6ab",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3bb36a63_d3d5b4a2",
+        "filename": "src/syscall/zx/fidl/encoding_new.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 697,
+      "author": {
+        "id": 31168
+      },
+      "writtenOn": "2020-04-14T19:04:35Z",
+      "side": 1,
+      "message": "nit: extra , after m.size, then a line break",
+      "revId": "0556b5304aa0ed72a4483ab575c812630b53e6ab",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8d725e32_795fc2c2",
+        "filename": "src/syscall/zx/fidl/encoding_new.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 725,
+      "author": {
+        "id": 31168
+      },
+      "writtenOn": "2020-04-14T19:04:35Z",
+      "side": 1,
+      "message": "nit: same nit, sorry :/",
+      "revId": "0556b5304aa0ed72a4483ab575c812630b53e6ab",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
     }
   ]
 }
