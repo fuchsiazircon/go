@@ -59,6 +59,7 @@ var pkgDeps = map[string][]string{
 		"unsafe",
 		"internal/cpu",
 		"internal/bytealg",
+		"internal/fmtlite",
 		"internal/reflectlite",
 
 		"syscall/zx",
