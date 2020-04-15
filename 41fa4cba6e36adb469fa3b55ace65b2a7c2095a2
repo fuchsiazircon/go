@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "b5fe194d_695dd1ca",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 31168
+      },
+      "writtenOn": "2020-04-15T16:20:07Z",
+      "side": 1,
+      "message": "😎",
+      "revId": "41fa4cba6e36adb469fa3b55ace65b2a7c2095a2",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "ade0f9cf_c4c2533b",
+        "filename": "src/internal/fmtlite/doc.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 31168
+      },
+      "writtenOn": "2020-04-15T16:20:07Z",
+      "side": 1,
+      "message": "Should we also copy https://golang.org/src/fmt/doc.go, or a shortened version thereof?\n\nMaybe with quick instructions on how to recreate this fmtlite package as we upgrade Go, and the reason for its existence?",
+      "revId": "41fa4cba6e36adb469fa3b55ace65b2a7c2095a2",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    }
+  ]
+}
