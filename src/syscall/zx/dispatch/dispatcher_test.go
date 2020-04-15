@@ -78,7 +78,7 @@ func TestWait(t *testing.T) {
 		done := make(chan struct{}, 1)
 		defer close(done)
 
-		handler := func(d *Dispatcher, s zx.Status, p *zx.PacketSignal) WaitResult {
+		handler := func(s zx.Status, p *zx.PacketSignal) WaitResult {
 			done <- struct{}{}
 			return WaitFinished
 		}
@@ -109,7 +109,7 @@ func TestWait(t *testing.T) {
 		done := make(chan struct{}, 1)
 		defer close(done)
 
-		handler := func(d *Dispatcher, s zx.Status, p *zx.PacketSignal) WaitResult {
+		handler := func(s zx.Status, p *zx.PacketSignal) WaitResult {
 			var b [zx.ChannelMaxMessageBytes]byte
 			var h [zx.ChannelMaxMessageHandles]zx.Handle
 			bn, hn, err := h0.Read(b[:], h[:], 0)
@@ -157,7 +157,7 @@ func TestWait(t *testing.T) {
 		defer h1.Close()
 
 		var i uint32
-		handler := func(d *Dispatcher, s zx.Status, p *zx.PacketSignal) WaitResult {
+		handler := func(s zx.Status, p *zx.PacketSignal) WaitResult {
 			atomic.AddUint32(&i, 1)
 			return WaitFinished
 		}
@@ -184,7 +184,7 @@ func TestWait(t *testing.T) {
 		defer h0.Close()
 		defer h1.Close()
 
-		handler := func(d *Dispatcher, s zx.Status, p *zx.PacketSignal) WaitResult {
+		handler := func(s zx.Status, p *zx.PacketSignal) WaitResult {
 			return WaitFinished
 		}
 		d.Close()
@@ -212,7 +212,7 @@ func TestWait(t *testing.T) {
 			}
 			defer h0.Close()
 
-			handler := func(d *Dispatcher, s zx.Status, p *zx.PacketSignal) WaitResult {
+			handler := func(s zx.Status, p *zx.PacketSignal) WaitResult {
 				done <- struct{}{}
 				return WaitFinished
 			}

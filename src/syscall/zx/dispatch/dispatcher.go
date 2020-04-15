@@ -30,7 +30,7 @@ const (
 )
 
 // Handler is the callback that will be called when the wait is complete.
-type Handler func(*Dispatcher, zx.Status, *zx.PacketSignal) WaitResult
+type Handler func(zx.Status, *zx.PacketSignal) WaitResult
 
 // waitContext is a bookkeeping structure for in-progress waits.
 type waitContext struct {
@@ -182,7 +182,7 @@ func (d *Dispatcher) dispatch(id WaitID, wc *waitContext, signals *zx.PacketSign
 	d.mu.Unlock()
 
 	// Call the handler.
-	result := wc.callback(d, zx.ErrOk, signals)
+	result := wc.callback(zx.ErrOk, signals)
 	assertWaitResult(result, zx.ErrOk)
 	switch result {
 	case WaitAgain:
@@ -196,7 +196,7 @@ func (d *Dispatcher) dispatch(id WaitID, wc *waitContext, signals *zx.PacketSign
 		// If we fail to re-arm, notify the handler of what happened.
 		if err != nil {
 			status := err.(*zx.Error).Status
-			result = wc.callback(d, status, nil)
+			result = wc.callback(status, nil)
 			assertWaitResult(result, status)
 		}
 	case WaitFinished:
