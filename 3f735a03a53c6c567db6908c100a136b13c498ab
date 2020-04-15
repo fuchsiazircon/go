@@ -36,6 +36,23 @@
     },
     {
       "key": {
+        "uuid": "f65771b9_f8656b0a",
+        "filename": "src/syscall/zx/fidl/encoding_new.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 219,
+      "author": {
+        "id": 31168
+      },
+      "writtenOn": "2020-04-15T16:07:15Z",
+      "side": 1,
+      "message": "rt.NumField()",
+      "revId": "3f735a03a53c6c567db6908c100a136b13c498ab",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "64dee11e_6a5f8ef9",
         "filename": "src/syscall/zx/fidl/encoding_new.go",
         "patchSetId": 9
