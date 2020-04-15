@@ -83,7 +83,7 @@ func TestWait(t *testing.T) {
 			return WaitFinished
 		}
 
-		_, err = d.BeginWait(zx.Handle(h0), zx.SignalChannelPeerClosed, 0, handler)
+		_, err = d.BeginWait(zx.Handle(h0), zx.SignalChannelPeerClosed, handler)
 		if err != nil {
 			return err
 		}
@@ -126,7 +126,7 @@ func TestWait(t *testing.T) {
 			return WaitFinished
 		}
 
-		_, err = d.BeginWait(zx.Handle(h0), zx.SignalChannelReadable, 0, handler)
+		_, err = d.BeginWait(zx.Handle(h0), zx.SignalChannelReadable, handler)
 		if err != nil {
 			return err
 		}
@@ -148,7 +148,7 @@ func TestWait(t *testing.T) {
 		}
 		return nil
 	})
-	dispatcherTest(t, "CancelWaitHandleShutdown", func(d *Dispatcher) error {
+	dispatcherTest(t, "CancelWait", func(d *Dispatcher) error {
 		h0, h1, err := zx.NewChannel(0)
 		if err != nil {
 			return err
@@ -162,7 +162,7 @@ func TestWait(t *testing.T) {
 			return WaitFinished
 		}
 
-		id, err := d.BeginWait(zx.Handle(h0), zx.SignalChannelPeerClosed, HandleShutdown, handler)
+		id, err := d.BeginWait(zx.Handle(h0), zx.SignalChannelPeerClosed, handler)
 		if err != nil {
 			return err
 		}
@@ -189,39 +189,9 @@ func TestWait(t *testing.T) {
 		}
 		d.Close()
 
-		_, err = d.BeginWait(zx.Handle(h0), zx.SignalChannelPeerClosed, 0, handler)
+		_, err = d.BeginWait(zx.Handle(h0), zx.SignalChannelPeerClosed, handler)
 		if err == nil {
 			t.Fatal("unexpected success for BeginWait on shut down dispatcher")
-		}
-		return nil
-	})
-	dispatcherTest(t, "HandleShutdown", func(d *Dispatcher) error {
-		h0, h1, err := zx.NewChannel(0)
-		if err != nil {
-			return err
-		}
-		defer h0.Close()
-		defer h1.Close()
-
-		done := make(chan struct{}, 1)
-		defer close(done)
-
-		handler := func(d *Dispatcher, s zx.Status, p *zx.PacketSignal) WaitResult {
-			done <- struct{}{}
-			return WaitFinished
-		}
-
-		_, err = d.BeginWait(zx.Handle(h0), zx.SignalChannelPeerClosed, HandleShutdown, handler)
-		if err != nil {
-			return err
-		}
-		d.Close()
-
-		select {
-		case <-done:
-			return nil
-		case <-time.After(5 * time.Second):
-			t.Fatal("timed out, handler never executed")
 		}
 		return nil
 	})
@@ -247,7 +217,7 @@ func TestWait(t *testing.T) {
 				return WaitFinished
 			}
 
-			_, err = d.BeginWait(zx.Handle(h0), zx.SignalChannelPeerClosed, 0, handler)
+			_, err = d.BeginWait(zx.Handle(h0), zx.SignalChannelPeerClosed, handler)
 			if err != nil {
 				return err
 			}

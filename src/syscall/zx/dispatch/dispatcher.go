@@ -25,13 +25,6 @@ const (
 // call to BeginWait. Note that it may become invalidated if a wait is dequeued.
 type WaitID uint64
 
-// WaitFlags represents the collection of certain options for waiting.
-type WaitFlags uint32
-
-const (
-	HandleShutdown WaitFlags = 1 << 0 // Calls the callback on shutdown.
-)
-
 const (
 	shutdownKey uint64 = 1
 )
@@ -44,7 +37,6 @@ type waitContext struct {
 	object   zx.Handle
 	callback Handler
 	trigger  zx.Signals
-	flags    WaitFlags
 }
 
 // Dispatcher can read messages from a handle and assign them to a callback.
@@ -117,13 +109,6 @@ func (d *Dispatcher) Close() {
 		}
 	}
 
-	for _, obj := range d.mu.objects {
-		if obj != nil && (obj.flags&HandleShutdown) != 0 {
-			// Ignore the result; we won't be waiting again.
-			result := obj.callback(d, zx.ErrCanceled, nil)
-			assertWaitResult(result, zx.ErrCanceled)
-		}
-	}
 	d.mu.objects = make(map[WaitID]*waitContext)
 	d.mu.closed = true
 }
@@ -138,8 +123,8 @@ func (d *Dispatcher) getWaitID() WaitID {
 }
 
 // BeginWait creates a new wait on the handle h for signals t. The new wait
-// will respect the flags f, and call the handler c on wait completion.
-func (d *Dispatcher) BeginWait(h zx.Handle, t zx.Signals, f WaitFlags, c Handler) (WaitID, error) {
+// will call the handler c on wait completion.
+func (d *Dispatcher) BeginWait(h zx.Handle, t zx.Signals, c Handler) (WaitID, error) {
 	d.mu.Lock()
 	defer d.mu.Unlock()
 
@@ -154,7 +139,6 @@ func (d *Dispatcher) BeginWait(h zx.Handle, t zx.Signals, f WaitFlags, c Handler
 		object:   h,
 		callback: c,
 		trigger:  t,
-		flags:    f,
 	}
 
 	// Schedule the wait on the port.
