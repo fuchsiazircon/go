@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "16b185d6_2518a8bb",
+        "filename": "src/syscall/zx/fidl/bindings.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 91,
+      "author": {
+        "id": 18697
+      },
+      "writtenOn": "2020-04-15T15:19:53Z",
+      "side": 1,
+      "message": "Thinking out loud: Trying to figure out how to handle this error. I suppose we could ask error handlers to handle errors during cleanup, since we can\u0027t use log.Printf in this package without dependency cycles.",
+      "range": {
+        "startLine": 91,
+        "startChar": 2,
+        "endLine": 91,
+        "endChar": 15
+      },
+      "revId": "acb1c0c2febc901450ebf1161b098fb90aeb8d61",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    }
+  ]
+}

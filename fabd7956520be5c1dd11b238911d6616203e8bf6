@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "905b8fac_c4c1f116",
+        "filename": "src/syscall/zx/dispatch/dispatcher_test.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 198,
+      "author": {
+        "id": 18697
+      },
+      "writtenOn": "2020-04-15T15:19:53Z",
+      "side": 0,
+      "message": "Why is this test no longer applicable?",
+      "range": {
+        "startLine": 198,
+        "startChar": 0,
+        "endLine": 198,
+        "endChar": 64
+      },
+      "revId": "fabd7956520be5c1dd11b238911d6616203e8bf6",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    }
+  ]
+}
