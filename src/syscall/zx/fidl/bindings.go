@@ -84,7 +84,7 @@ func (b *Binding) Init(errHandler func(error)) error {
 	return b.InitWithDispatcher(getDefaultDispatcher(), errHandler)
 }
 
-func (b *Binding) handler(d *dispatch.Dispatcher, s zx.Status, sigs *zx.PacketSignal) (result dispatch.WaitResult) {
+func (b *Binding) handler(s zx.Status, sigs *zx.PacketSignal) (result dispatch.WaitResult) {
 	b.stateMu.Lock()
 	if b.state == cleanup {
 		b.close()
