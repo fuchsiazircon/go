@@ -1,0 +1,157 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "83fa53ff_7c9601bf",
+        "filename": "src/syscall/zx/fidl/encoding_new.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 211,
+      "author": {
+        "id": 31168
+      },
+      "writtenOn": "2020-04-15T15:46:36Z",
+      "side": 1,
+      "message": "nit: we named this `typ` in the rest of this file",
+      "revId": "3f735a03a53c6c567db6908c100a136b13c498ab",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d5890cdd_0ac539e6",
+        "filename": "src/syscall/zx/fidl/encoding_new.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 215,
+      "author": {
+        "id": 31168
+      },
+      "writtenOn": "2020-04-15T15:46:36Z",
+      "side": 1,
+      "message": "neat added safety!\n\nnit: you could write this as `if field :\u003d rt.Field(0); field.Name !\u003d \"_\" || field.Type.Size() !\u003d 0 {`",
+      "revId": "3f735a03a53c6c567db6908c100a136b13c498ab",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "64dee11e_6a5f8ef9",
+        "filename": "src/syscall/zx/fidl/encoding_new.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 229,
+      "author": {
+        "id": 31168
+      },
+      "writtenOn": "2020-04-15T15:46:36Z",
+      "side": 1,
+      "message": "Because of the validation that a bool must be 0 or 1, should this be false? Or should we tack on validation (e.g. a list of validators) to mStructUnsafeCopy in order to handle this? This would also unblock the handle case.\n\nFor now, I\u0027d suggest we simply omit bools, to avoid regressing on the validation. The wins from all the other cases are already great improvements.\n\nApologies for not catching this in the first review.",
+      "revId": "3f735a03a53c6c567db6908c100a136b13c498ab",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "44a17764_e05ad0c8",
+        "filename": "src/syscall/zx/fidl/encoding_new.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 311,
+      "author": {
+        "id": 31168
+      },
+      "writtenOn": "2020-04-15T15:46:36Z",
+      "side": 1,
+      "message": "This index will be off now because it\u0027s the index of the dataFields slice, not the index of the field. You should instead iterate on `for _, field :\u003d range dataFields(typ) {` and use `field.Index` (and assert it\u0027s length 1).\n\nI\u0027m surprised this wasn\u0027t caught by tests. Possibly because it gets optimized into an `mStructUnsafeCopy`?",
+      "revId": "3f735a03a53c6c567db6908c100a136b13c498ab",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f2ef4aa4_4dac2ad5",
+        "filename": "src/syscall/zx/fidl/encoding_new.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 312,
+      "author": {
+        "id": 31168
+      },
+      "writtenOn": "2020-04-15T15:46:36Z",
+      "side": 1,
+      "message": "I think this should move into dataFields as well. If you pass the kind, then you can also add this check when constructing the slice of fields. You may need to return a pair to provide the original index.",
+      "revId": "3f735a03a53c6c567db6908c100a136b13c498ab",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "cdab2255_2a4f3f2b",
+        "filename": "src/syscall/zx/fidl/encoding_new.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 313,
+      "author": {
+        "id": 31168
+      },
+      "writtenOn": "2020-04-15T15:46:36Z",
+      "side": 1,
+      "message": "Same here, I would have expected this to fail given the index mismatch...",
+      "revId": "3f735a03a53c6c567db6908c100a136b13c498ab",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "45f5110b_06226aaf",
+        "filename": "src/syscall/zx/fidl/encoding_new.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 671,
+      "author": {
+        "id": 31168
+      },
+      "writtenOn": "2020-04-15T15:46:36Z",
+      "side": 1,
+      "message": "These must have been required by the interface at one point, but are no longer. We can do a direct field access instead.",
+      "revId": "3f735a03a53c6c567db6908c100a136b13c498ab",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2f53f107_784123b3",
+        "filename": "src/syscall/zx/fidl/encoding_new.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 716,
+      "author": {
+        "id": 31168
+      },
+      "writtenOn": "2020-04-15T15:46:36Z",
+      "side": 1,
+      "message": "These are not needed.",
+      "revId": "3f735a03a53c6c567db6908c100a136b13c498ab",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c4e7a7f7_367dc4c3",
+        "filename": "src/syscall/zx/fidl/encoding_new.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 720,
+      "author": {
+        "id": 31168
+      },
+      "writtenOn": "2020-04-15T15:46:36Z",
+      "side": 1,
+      "message": "These are not needed.",
+      "revId": "3f735a03a53c6c567db6908c100a136b13c498ab",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    }
+  ]
+}
