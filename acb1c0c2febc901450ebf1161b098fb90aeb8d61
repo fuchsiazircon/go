@@ -94,6 +94,30 @@
       "revId": "acb1c0c2febc901450ebf1161b098fb90aeb8d61",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "7d81d40f_899469a4",
+        "filename": "src/syscall/zx/fidl/bindings.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 91,
+      "author": {
+        "id": 18697
+      },
+      "writtenOn": "2020-04-15T17:00:21Z",
+      "side": 1,
+      "message": "For now, why don\u0027t we call errHandler with the result of b.close()?\nAdd a TODO to enable errHandler callsites to distinguish cleanup errs from regular errors.",
+      "parentUuid": "d4c2d9fe_ed8d971b",
+      "range": {
+        "startLine": 91,
+        "startChar": 2,
+        "endLine": 91,
+        "endChar": 15
+      },
+      "revId": "acb1c0c2febc901450ebf1161b098fb90aeb8d61",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
     }
   ]
 }
