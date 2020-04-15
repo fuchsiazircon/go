@@ -22,6 +22,30 @@
       "revId": "acb1c0c2febc901450ebf1161b098fb90aeb8d61",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3be5b7bb_4516d07a",
+        "filename": "src/syscall/zx/fidl/bindings.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 91,
+      "author": {
+        "id": 30935
+      },
+      "writtenOn": "2020-04-15T15:27:27Z",
+      "side": 1,
+      "message": "Ack, I guess?",
+      "parentUuid": "16b185d6_2518a8bb",
+      "range": {
+        "startLine": 91,
+        "startChar": 2,
+        "endLine": 91,
+        "endChar": 15
+      },
+      "revId": "acb1c0c2febc901450ebf1161b098fb90aeb8d61",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
     }
   ]
 }
