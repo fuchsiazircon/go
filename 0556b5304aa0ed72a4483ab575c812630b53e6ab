@@ -49,6 +49,30 @@
     },
     {
       "key": {
+        "uuid": "04e3a90e_9c7fbd94",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 7
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 30935
+      },
+      "writtenOn": "2020-04-15T23:03:05Z",
+      "side": 1,
+      "message": "could you include these in the commit message? we care (a lot) about some of these.\n\nalso, i notice your output doesn\u0027t include variance, which means you only ran each benchmark once. you should use `--test.count` to run them multiple times to get a reasonable confidence.",
+      "parentUuid": "d69a8370_a6460be6",
+      "range": {
+        "startLine": 9,
+        "startChar": 0,
+        "endLine": 9,
+        "endChar": 22
+      },
+      "revId": "0556b5304aa0ed72a4483ab575c812630b53e6ab",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "5f72506c_0d38ea5f",
         "filename": "src/syscall/zx/fidl/encoding_new.go",
         "patchSetId": 7
