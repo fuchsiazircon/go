@@ -142,7 +142,6 @@ func (b *Binding) InitWithDispatcher(d *dispatch.Dispatcher, errHandler func(err
 	id, err := d.BeginWait(
 		zx.Handle(b.Channel),
 		zx.SignalChannelReadable|zx.SignalChannelPeerClosed,
-		0,
 		h,
 	)
 	if err != nil {
