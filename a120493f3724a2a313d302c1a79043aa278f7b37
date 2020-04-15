@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "1633863a_5bd74128",
+        "filename": "makeroot/makeroot.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 44,
+      "author": {
+        "id": 30935
+      },
+      "writtenOn": "2020-04-15T19:12:54Z",
+      "side": 1,
+      "message": "this is definitely wrong. it will also include gitignored files.\n\nI think you might want git ls-files --others --exclude-standard --cached",
+      "range": {
+        "startLine": 44,
+        "startChar": 38,
+        "endLine": 44,
+        "endChar": 57
+      },
+      "revId": "a120493f3724a2a313d302c1a79043aa278f7b37",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    }
+  ]
+}
