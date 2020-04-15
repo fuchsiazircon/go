@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "36336a13_251763e6",
+        "filename": "src/syscall/zx/fidl/encoding_new.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 211,
+      "author": {
+        "id": 5100
+      },
+      "writtenOn": "2020-04-15T22:22:05Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "83fa53ff_7c9601bf",
+      "revId": "3f735a03a53c6c567db6908c100a136b13c498ab",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "d5890cdd_0ac539e6",
         "filename": "src/syscall/zx/fidl/encoding_new.go",
         "patchSetId": 9
@@ -53,6 +71,24 @@
     },
     {
       "key": {
+        "uuid": "794f8e8a_49469f51",
+        "filename": "src/syscall/zx/fidl/encoding_new.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 219,
+      "author": {
+        "id": 5100
+      },
+      "writtenOn": "2020-04-15T22:22:05Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f65771b9_f8656b0a",
+      "revId": "3f735a03a53c6c567db6908c100a136b13c498ab",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "64dee11e_6a5f8ef9",
         "filename": "src/syscall/zx/fidl/encoding_new.go",
         "patchSetId": 9
@@ -64,6 +100,24 @@
       "writtenOn": "2020-04-15T15:46:36Z",
       "side": 1,
       "message": "Because of the validation that a bool must be 0 or 1, should this be false? Or should we tack on validation (e.g. a list of validators) to mStructUnsafeCopy in order to handle this? This would also unblock the handle case.\n\nFor now, I\u0027d suggest we simply omit bools, to avoid regressing on the validation. The wins from all the other cases are already great improvements.\n\nApologies for not catching this in the first review.",
+      "revId": "3f735a03a53c6c567db6908c100a136b13c498ab",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c3e7136e_112288fe",
+        "filename": "src/syscall/zx/fidl/encoding_new.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 229,
+      "author": {
+        "id": 5100
+      },
+      "writtenOn": "2020-04-15T22:22:05Z",
+      "side": 1,
+      "message": "Is this validation necessary?\n\nFor instance we also don\u0027t validate that the 2 bytes between a and b are zero.\nstruct {\n  uint16 a;\n  uint32 b;\n}\n\nIn LLCPP we don\u0027t check the format of booleans or integers so it seems the same rule should apply here.\n\nIf you think we do need to do this and it only applies to bools, I would prefer to just return false here for now.\n\nThat said, if we want validation, we can probably do it after the copy relatively efficiently by generating bit masks to check at different offsets. I was planning to experiment with a processing step after the copy anyways to deal with types that can\u0027t be directly copied.",
+      "parentUuid": "64dee11e_6a5f8ef9",
       "revId": "3f735a03a53c6c567db6908c100a136b13c498ab",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
       "unresolved": true
@@ -87,6 +141,24 @@
     },
     {
       "key": {
+        "uuid": "1d288a5e_3d1860b0",
+        "filename": "src/syscall/zx/fidl/encoding_new.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 311,
+      "author": {
+        "id": 5100
+      },
+      "writtenOn": "2020-04-15T22:22:05Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "44a17764_e05ad0c8",
+      "revId": "3f735a03a53c6c567db6908c100a136b13c498ab",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "f2ef4aa4_4dac2ad5",
         "filename": "src/syscall/zx/fidl/encoding_new.go",
         "patchSetId": 9
@@ -101,6 +173,24 @@
       "revId": "3f735a03a53c6c567db6908c100a136b13c498ab",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7cbd9585_ec3f5a1d",
+        "filename": "src/syscall/zx/fidl/encoding_new.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 312,
+      "author": {
+        "id": 5100
+      },
+      "writtenOn": "2020-04-15T22:22:05Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f2ef4aa4_4dac2ad5",
+      "revId": "3f735a03a53c6c567db6908c100a136b13c498ab",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
     },
     {
       "key": {
@@ -121,6 +211,24 @@
     },
     {
       "key": {
+        "uuid": "9e117ec5_6c4238b4",
+        "filename": "src/syscall/zx/fidl/encoding_new.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 313,
+      "author": {
+        "id": 5100
+      },
+      "writtenOn": "2020-04-15T22:22:05Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "cdab2255_2a4f3f2b",
+      "revId": "3f735a03a53c6c567db6908c100a136b13c498ab",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "45f5110b_06226aaf",
         "filename": "src/syscall/zx/fidl/encoding_new.go",
         "patchSetId": 9
@@ -135,6 +243,24 @@
       "revId": "3f735a03a53c6c567db6908c100a136b13c498ab",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "af1472c6_4837f015",
+        "filename": "src/syscall/zx/fidl/encoding_new.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 671,
+      "author": {
+        "id": 5100
+      },
+      "writtenOn": "2020-04-15T22:22:05Z",
+      "side": 1,
+      "message": "This was the case when there were two wire format versions",
+      "parentUuid": "45f5110b_06226aaf",
+      "revId": "3f735a03a53c6c567db6908c100a136b13c498ab",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
     },
     {
       "key": {
@@ -155,6 +281,24 @@
     },
     {
       "key": {
+        "uuid": "a7a05ce1_cf091660",
+        "filename": "src/syscall/zx/fidl/encoding_new.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 716,
+      "author": {
+        "id": 5100
+      },
+      "writtenOn": "2020-04-15T22:22:05Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "2f53f107_784123b3",
+      "revId": "3f735a03a53c6c567db6908c100a136b13c498ab",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "c4e7a7f7_367dc4c3",
         "filename": "src/syscall/zx/fidl/encoding_new.go",
         "patchSetId": 9
@@ -169,6 +313,24 @@
       "revId": "3f735a03a53c6c567db6908c100a136b13c498ab",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6295c2f4_bbac4500",
+        "filename": "src/syscall/zx/fidl/encoding_new.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 720,
+      "author": {
+        "id": 5100
+      },
+      "writtenOn": "2020-04-15T22:22:05Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c4e7a7f7_367dc4c3",
+      "revId": "3f735a03a53c6c567db6908c100a136b13c498ab",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
     }
   ]
 }

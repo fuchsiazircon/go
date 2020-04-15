@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "4e102dcb_a5f5a636",
+        "filename": "src/syscall/zx/fidl/fidl_test/encoding_new_test.go",
+        "patchSetId": 10
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 5100
+      },
+      "writtenOn": "2020-04-15T22:22:05Z",
+      "side": 1,
+      "message": "I was thinking of adding a \"testinglite\" to allow you to have tests in private packages and avoid dependency issues.",
+      "range": {
+        "startLine": 25,
+        "startChar": 0,
+        "endLine": 25,
+        "endChar": 68
+      },
+      "revId": "ca0756c4fa1bb43fd657c8f456052f445cd76872",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    }
+  ]
+}
