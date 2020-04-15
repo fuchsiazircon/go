@@ -46,6 +46,30 @@
       "revId": "0d438fea290fe041df3aeb5571c7e99fd439859d",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "a0519d5c_840f2ba8",
+        "filename": "makeroot/makeroot.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 44,
+      "author": {
+        "id": 31168
+      },
+      "writtenOn": "2020-04-15T19:02:26Z",
+      "side": 1,
+      "message": "Another approach would be to rely on `git ls-files --others` to detect untracked files, and abort with a helpful message indicating that those files should be added for them to be considered.",
+      "parentUuid": "cdc91597_ee618efc",
+      "range": {
+        "startLine": 44,
+        "startChar": 21,
+        "endLine": 44,
+        "endChar": 99
+      },
+      "revId": "0d438fea290fe041df3aeb5571c7e99fd439859d",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
     }
   ]
 }
