@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "cdc91597_ee618efc",
+        "filename": "makeroot/makeroot.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 44,
+      "author": {
+        "id": 30935
+      },
+      "writtenOn": "2020-04-15T17:51:00Z",
+      "side": 1,
+      "message": "this doesn\u0027t respect gitignore\n\nthis approach is going to lead to whack-a-mole. instead\n\nhow about git ls-files --exclude-standard --others -z",
+      "range": {
+        "startLine": 44,
+        "startChar": 21,
+        "endLine": 44,
+        "endChar": 99
+      },
+      "revId": "0d438fea290fe041df3aeb5571c7e99fd439859d",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    }
+  ]
+}
