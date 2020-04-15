@@ -22,6 +22,30 @@
       "revId": "a120493f3724a2a313d302c1a79043aa278f7b37",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "81cb6a87_8bbc75bc",
+        "filename": "makeroot/makeroot.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 44,
+      "author": {
+        "id": 5100
+      },
+      "writtenOn": "2020-04-15T21:09:05Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1633863a_5bd74128",
+      "range": {
+        "startLine": 44,
+        "startChar": 38,
+        "endLine": 44,
+        "endChar": 57
+      },
+      "revId": "a120493f3724a2a313d302c1a79043aa278f7b37",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
     }
   ]
 }
