@@ -31,7 +31,7 @@ const (
 // TODO(tamird): enable hanging get by removing this return and scheduling
 // waits unconditionally.
 type sigHandler func(*zx.PacketSignal) WaitResult
-type errHandler func(zx.Status)
+type errHandler func(error)
 
 // waitContext is a bookkeeping structure for in-progress waits.
 type waitContext struct {
@@ -190,8 +190,7 @@ func (d *Dispatcher) dispatch(id WaitID, wc *waitContext, signals *zx.PacketSign
 
 		// If we fail to re-arm, notify the handler of what happened.
 		if err != nil {
-			status := err.(*zx.Error).Status
-			wc.onErr(status)
+			wc.onErr(err)
 			result = WaitFinished
 		}
 	case WaitFinished:

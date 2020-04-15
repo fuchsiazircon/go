@@ -118,12 +118,8 @@ func (b *Binding) onSig(sigs *zx.PacketSignal) (result dispatch.WaitResult) {
 		}
 		return dispatch.WaitAgain
 	}
-	b.onErr(zx.ErrPeerClosed)
+	b.errHandler(&zx.Error{Status: zx.ErrPeerClosed})
 	return dispatch.WaitFinished
-}
-
-func (b *Binding) onErr(status zx.Status) {
-	b.errHandler(&zx.Error{Status: status})
 }
 
 // InitWithDispatcher initializes a Binding using the given dispatcher.
@@ -142,7 +138,7 @@ func (b *Binding) InitWithDispatcher(d *dispatch.Dispatcher, errHandler func(err
 		zx.Handle(b.Channel),
 		zx.SignalChannelReadable|zx.SignalChannelPeerClosed,
 		b.onSig,
-		b.onErr,
+		b.errHandler,
 	)
 	if err != nil {
 		return err
