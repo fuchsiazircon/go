@@ -22,6 +22,30 @@
       "revId": "0d438fea290fe041df3aeb5571c7e99fd439859d",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "19baa1df_693e88c8",
+        "filename": "makeroot/makeroot.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 44,
+      "author": {
+        "id": 5100
+      },
+      "writtenOn": "2020-04-15T19:01:54Z",
+      "side": 1,
+      "message": "Done. --exclude-standard isn\u0027t included in the command because there is no output when it is used and gitignore is already respected in the results (I manually checked)",
+      "parentUuid": "cdc91597_ee618efc",
+      "range": {
+        "startLine": 44,
+        "startChar": 21,
+        "endLine": 44,
+        "endChar": 99
+      },
+      "revId": "0d438fea290fe041df3aeb5571c7e99fd439859d",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
     }
   ]
 }
