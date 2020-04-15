@@ -41,7 +41,7 @@ func main() {
 	buf.WriteString(*stampPath)
 	buf.WriteByte(':')
 
-	cmd := exec.Command("git", "ls-files", "-z")
+	cmd := exec.Command("find", ".", "-not", "-path", "'*/\\.git*'", "-printf", "'%P\\n'")
 	cmd.Dir = *sourceGoroot
 	cmd.Env = []string{
 		"PATH=" + os.Getenv("PATH"),
@@ -50,7 +50,7 @@ func main() {
 	if err != nil {
 		log.Fatal(err)
 	}
-	for _, path := range bytes.Split(out, []byte{0}) {
+	for _, path := range bytes.Split(out, []byte{'\n'}) {
 		if len(path) == 0 {
 			continue
 		}
