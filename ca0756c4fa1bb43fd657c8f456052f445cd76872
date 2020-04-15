@@ -2,6 +2,23 @@
   "comments": [
     {
       "key": {
+        "uuid": "62a848a0_d6bad774",
+        "filename": "src/syscall/zx/fidl/fidl_test/encoding_new_test.go",
+        "patchSetId": 10
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 31168
+      },
+      "writtenOn": "2020-04-15T22:23:18Z",
+      "side": 1,
+      "message": "I believe all of these are `fidl.Message` if you use references `\u0026TestSimpleBool{}`",
+      "revId": "ca0756c4fa1bb43fd657c8f456052f445cd76872",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "4e102dcb_a5f5a636",
         "filename": "src/syscall/zx/fidl/fidl_test/encoding_new_test.go",
         "patchSetId": 10
@@ -22,6 +39,23 @@
       "revId": "ca0756c4fa1bb43fd657c8f456052f445cd76872",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "af0bbda3_617251a4",
+        "filename": "src/syscall/zx/fidl/fidl_test/encoding_new_test.go",
+        "patchSetId": 10
+      },
+      "lineNbr": 44,
+      "author": {
+        "id": 31168
+      },
+      "writtenOn": "2020-04-15T22:23:18Z",
+      "side": 1,
+      "message": "simply `test.obj.Marshaler()`",
+      "revId": "ca0756c4fa1bb43fd657c8f456052f445cd76872",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
     }
   ]
 }
