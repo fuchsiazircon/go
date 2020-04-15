@@ -46,6 +46,30 @@
       "revId": "acb1c0c2febc901450ebf1161b098fb90aeb8d61",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "30f8fc23_8eea2330",
+        "filename": "src/syscall/zx/fidl/bindings.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 91,
+      "author": {
+        "id": 18697
+      },
+      "writtenOn": "2020-04-15T16:32:30Z",
+      "side": 1,
+      "message": "The error being passed through here is the error from zx_port_cancel on dispatcher.go:162.\nWe should ensure all errors are handle-able or panic.\nSome of the errors (ZX_ERR_NOT_FOUND comes to mind) that zx_port_cancel can return might be considered benign (no one was waiting with that packet/key).\nWe could use wrap the error coming back from port_cancel with sufficient context for errHandler to branch on that if they want to handle it.\nI don\u0027t think we can use fmt.Errorf from here but we can make an error type with Unwrap defined.\nProbably the caller would just log in production code and panic in unit tests (e.g. ZX_ERR_NOT_FOUND might be a programming error).",
+      "parentUuid": "3be5b7bb_4516d07a",
+      "range": {
+        "startLine": 91,
+        "startChar": 2,
+        "endLine": 91,
+        "endChar": 15
+      },
+      "revId": "acb1c0c2febc901450ebf1161b098fb90aeb8d61",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
     }
   ]
 }
