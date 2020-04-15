@@ -33,6 +33,24 @@
       "revId": "41fa4cba6e36adb469fa3b55ace65b2a7c2095a2",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "601129d5_74232aaa",
+        "filename": "src/internal/fmtlite/doc.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5100
+      },
+      "writtenOn": "2020-04-15T18:05:38Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ade0f9cf_c4c2533b",
+      "revId": "41fa4cba6e36adb469fa3b55ace65b2a7c2095a2",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
     }
   ]
 }
