@@ -192,7 +192,7 @@ func (b *Binding) dispatch() (shouldWait bool, err error) {
 	}
 
 	marshalerCtx := reqHeader.NewCtx()
-	ctx := WithBindingKey(WithMarshalerContext(Background(), marshalerCtx), b.key)
+	ctx := WithDispatcher(WithBindingKey(WithMarshalerContext(Background(), marshalerCtx), b.key), b.d)
 	p, shouldRespond, err := b.Stub.Dispatch(DispatchArgs{Ctx: ctx, Ordinal: reqHeader.Ordinal, Bytes: msg[hnb:], HandleInfos: handleInfos})
 	if err != nil {
 		return false, err
