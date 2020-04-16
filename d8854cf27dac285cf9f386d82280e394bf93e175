@@ -22,6 +22,30 @@
       "revId": "d8854cf27dac285cf9f386d82280e394bf93e175",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "41e47936_9c350fd7",
+        "filename": "src/syscall/zx/fidl/bindings.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 241,
+      "author": {
+        "id": 30935
+      },
+      "writtenOn": "2020-04-16T23:33:44Z",
+      "side": 1,
+      "message": "I think it was appropriate before, too. Added a comment.",
+      "parentUuid": "e4cff4bc_8934600f",
+      "range": {
+        "startLine": 241,
+        "startChar": 0,
+        "endLine": 241,
+        "endChar": 13
+      },
+      "revId": "d8854cf27dac285cf9f386d82280e394bf93e175",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
     }
   ]
 }

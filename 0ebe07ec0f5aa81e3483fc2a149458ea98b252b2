@@ -22,6 +22,30 @@
       "revId": "0ebe07ec0f5aa81e3483fc2a149458ea98b252b2",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "150f5d9f_c2308da5",
+        "filename": "src/syscall/zx/dispatch/dispatcher.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 169,
+      "author": {
+        "id": 30935
+      },
+      "writtenOn": "2020-04-16T23:33:44Z",
+      "side": 0,
+      "message": "Yes.",
+      "parentUuid": "035f329f_24143b60",
+      "range": {
+        "startLine": 165,
+        "startChar": 0,
+        "endLine": 169,
+        "endChar": 2
+      },
+      "revId": "0ebe07ec0f5aa81e3483fc2a149458ea98b252b2",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
     }
   ]
 }
