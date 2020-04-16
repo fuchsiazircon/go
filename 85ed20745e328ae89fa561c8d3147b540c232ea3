@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "37e67928_36c6a49c",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 18697
+      },
+      "writtenOn": "2020-04-16T19:23:26Z",
+      "side": 1,
+      "message": "What are the states that a binding can be in now? How do they map to the code?",
+      "range": {
+        "startLine": 7,
+        "startChar": 17,
+        "endLine": 7,
+        "endChar": 38
+      },
+      "revId": "85ed20745e328ae89fa561c8d3147b540c232ea3",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c7a69025_32013fef",
+        "filename": "src/syscall/zx/fidl/bindings.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 92,
+      "author": {
+        "id": 18697
+      },
+      "writtenOn": "2020-04-16T19:23:26Z",
+      "side": 1,
+      "message": "If sigs.Observed\u0026zx.SignalUser0 \u0026\u0026 sigs.Observed\u0026zx.SignalChannelPeerClosed, should b.Channel.Close() always return an error?\nShould we call errHandler in that case?",
+      "range": {
+        "startLine": 92,
+        "startChar": 4,
+        "endLine": 92,
+        "endChar": 32
+      },
+      "revId": "85ed20745e328ae89fa561c8d3147b540c232ea3",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    }
+  ]
+}
