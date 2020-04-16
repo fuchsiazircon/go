@@ -61,7 +61,6 @@ var pkgDeps = map[string][]string{
 		"internal/bytealg",
 		"internal/reflectlite",
 
-		"internal/fmtlite",
 		"syscall/zx",
 		"syscall/zx/dispatch",
 		"syscall/zx/fdio",
@@ -184,7 +183,6 @@ var pkgDeps = map[string][]string{
 		"syscall/js",
 	},
 
-	"internal/fmtlite":             {"L0", "reflect", "sync", "strconv", "unicode/utf8", "internal/fmtsort"},
 	"syscall/zx":                   {"L0", "internal/oserror"},
 	"syscall/zx/dispatch":          {"L0", "strconv"},
 	"syscall/zx/fdio":              {"L0"},
