@@ -237,13 +237,21 @@ func (b *Binding) Close() error {
 // called with the binding's mutex set.
 func (b *Binding) close() error {
 	if err := b.d.CancelWait(*b.id); err != nil {
-		// If it just says that the ID isn't found, there are cases where this is
-		// a reasonable error (particularly when we're in the middle of handling
-		// a signal from the dispatcher).
 		if err, ok := err.(*zx.Error); !ok || err.Status != zx.ErrNotFound {
-			// Attempt to close the channel if we hit a more serious error.
-			b.Channel.Close()
-			return err
+			// Possible errors:
+			//
+			// ZX_ERR_BAD_HANDLE: indicates that either the port or the channel have
+			// been closed. Should never happen because the channel is only closed
+			// here.
+			//
+			// ZX_ERR_WRONG_TYPE: indicates the port handle isn't a port.
+			//
+			// ZX_ERR_ACCESS_DENIED: indicates missing rights.
+			//
+			// ZX_ERR_NOT_SUPPORTED: indicates the channel isn't a channel.
+			//
+			// These errors all indicate bugs in the implementation. Panic.
+			panic(prefix + err.Error())
 		}
 	}
 	b.id = nil
