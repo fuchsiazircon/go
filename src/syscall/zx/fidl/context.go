@@ -16,15 +16,22 @@ import (
 	"errors"
 	"reflect"
 	"sync"
+	"syscall/zx/dispatch"
 )
 
 type bindingKeyKey struct{}
 type marshalerContextKey struct{}
+type dispatcherKey struct{}
 
 // GetBindingKey returns the BindingKey stored on ctx if it exists; otherwise
 // the bool return value will be false.
 func GetBindingKey(ctx Context) (BindingKey, bool) {
 	key, ok := ctx.Value(bindingKeyKey{}).(BindingKey)
+	return key, ok
+}
+
+func GetDispatcher(ctx Context) (*dispatch.Dispatcher, bool) {
+	key, ok := ctx.Value(dispatcherKey{}).(*dispatch.Dispatcher)
 	return key, ok
 }
 
@@ -44,6 +51,12 @@ func WithBindingKey(parent Context, key BindingKey) Context {
 // marshalerCtx.
 func WithMarshalerContext(parent Context, marshalerCtx MarshalerContext) Context {
 	return WithValue(parent, marshalerContextKey{}, marshalerCtx)
+}
+
+// WithDispatcher returns a Context that embeds parent and stores
+// marshalerCtx.
+func WithDispatcher(parent Context, dispatcher *dispatch.Dispatcher) Context {
+	return WithValue(parent, dispatcherKey{}, dispatcher)
 }
 
 // THE REST OF THIS FILE WAS DIRECTLY COPIED FROM THE STANDARD LIBRARY
