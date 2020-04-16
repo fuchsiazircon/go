@@ -124,6 +124,24 @@
     },
     {
       "key": {
+        "uuid": "43eacce8_fe568f08",
+        "filename": "src/syscall/zx/fidl/encoding_new.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 229,
+      "author": {
+        "id": 31168
+      },
+      "writtenOn": "2020-04-16T13:30:09Z",
+      "side": 1,
+      "message": "Yes, we should be validating bools... in all bindings.\n\nAnd we also should verify that there are 0s between a and b as you note above.\n\nAlways more wire format work :/",
+      "parentUuid": "c3e7136e_112288fe",
+      "revId": "3f735a03a53c6c567db6908c100a136b13c498ab",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "44a17764_e05ad0c8",
         "filename": "src/syscall/zx/fidl/encoding_new.go",
         "patchSetId": 9
