@@ -49,8 +49,6 @@ type Dispatcher struct {
 		// objects is a map that manages wait contexts.
 		objects    map[WaitID]*waitContext
 		nextWaitID WaitID
-		// handling is a map that manages the wait IDs currently being handled.
-		handling map[WaitID]struct{}
 		// serveLoops is the count of calls to dispatcher.Serve outstanding.
 		serveLoops int
 		// closed is whether Close has already been called.
@@ -68,7 +66,6 @@ func NewDispatcher() (*Dispatcher, error) {
 		port: port,
 	}
 	d.mu.objects = make(map[WaitID]*waitContext)
-	d.mu.handling = make(map[WaitID]struct{})
 	return &d, nil
 }
 
@@ -113,96 +110,60 @@ func (d *Dispatcher) Close() {
 	d.mu.closed = true
 }
 
-func (d *Dispatcher) getWaitID() WaitID {
-	_, ok := d.mu.objects[d.mu.nextWaitID]
-	for ok {
-		d.mu.nextWaitID++
-		_, ok = d.mu.objects[d.mu.nextWaitID]
-	}
-	return d.mu.nextWaitID
-}
-
 // BeginWait creates a new wait on the handle h for signals t. The new wait
 // will call the handler c on wait completion.
 func (d *Dispatcher) BeginWait(h zx.Handle, t zx.Signals, c Handler) (WaitID, error) {
 	d.mu.Lock()
 	defer d.mu.Unlock()
 
-	// If this dispatcher has already been closed, notify the caller.
 	if d.mu.closed {
 		return 0, &zx.Error{Status: zx.ErrBadState}
 	}
 
-	// Register the wait.
-	id := d.getWaitID()
+	// Find the next unused ID.
+	for {
+		if _, ok := d.mu.objects[d.mu.nextWaitID]; !ok {
+			break
+		}
+		d.mu.nextWaitID++
+	}
+	id := d.mu.nextWaitID
+
+	if err := d.port.WaitAsync(h, uint64(id), t, zx.PortWaitAsyncOnce); err != nil {
+		return id, err
+	}
+
 	d.mu.objects[id] = &waitContext{
 		object:   h,
 		callback: c,
 		trigger:  t,
 	}
 
-	// Schedule the wait on the port.
-	err := d.port.WaitAsync(h, uint64(id), t, zx.PortWaitAsyncOnce)
-
-	// If we fail, make sure to de-register the wait.
-	if err != nil {
-		delete(d.mu.objects, id)
-	}
-	return id, err
+	return id, nil
 }
 
 // CancelWait cancels the wait with the given WaitID.
 func (d *Dispatcher) CancelWait(id WaitID) error {
 	d.mu.Lock()
 	defer d.mu.Unlock()
-
-	// Look up the wait context.
-	wc, ok := d.mu.objects[id]
-	if !ok {
-		return &zx.Error{Status: zx.ErrNotFound}
+	if wc, ok := d.mu.objects[id]; ok {
+		delete(d.mu.objects, id)
+		// Note this must be done under lock to avoid another wait occupying the
+		// same slot and being cancelled accidentally.
+		return d.port.Cancel(wc.object, uint64(id))
 	}
-
-	// If we're currently handling it, it's not being waited on, so there's nothing
-	// to cancel.
-	if _, ok := d.mu.handling[id]; ok {
-		return &zx.Error{Status: zx.ErrNotFound}
-	}
-
-	// Cancel the actual wait.
-	err := d.port.Cancel(wc.object, uint64(id))
-	// Deregister regardless of any error.
-	delete(d.mu.objects, id)
-	return err
+	return &zx.Error{Status: zx.ErrNotFound}
 }
 
 func (d *Dispatcher) dispatch(id WaitID, wc *waitContext, signals *zx.PacketSignal) {
-	// Deregister the handler before invoking it.
-	d.mu.Lock()
-	d.mu.handling[id] = struct{}{}
-	d.mu.Unlock()
-
 	// Call the handler.
 	result := wc.callback(nil, signals)
 	assertWaitResult(result, nil)
-	switch result {
-	case WaitAgain:
-		// Re-arm the handler, as the handler requested. Use a fresh ID since there's a
-		// chance the old ID has already been re-used.
-		d.mu.Lock()
-		delete(d.mu.handling, id)
-		err := d.port.WaitAsync(wc.object, uint64(id), wc.trigger, zx.PortWaitAsyncOnce)
-		d.mu.Unlock()
-
+	if result == WaitAgain {
 		// If we fail to re-arm, notify the handler of what happened.
-		if err != nil {
-			result = wc.callback(err, nil)
-			assertWaitResult(result, err)
+		if err := d.port.WaitAsync(wc.object, uint64(id), wc.trigger, zx.PortWaitAsyncOnce); err != nil {
+			assertWaitResult(wc.callback(err, nil), err)
 		}
-	case WaitFinished:
-		d.mu.Lock()
-		delete(d.mu.handling, id)
-		delete(d.mu.objects, id)
-		d.mu.Unlock()
 	}
 }
 
