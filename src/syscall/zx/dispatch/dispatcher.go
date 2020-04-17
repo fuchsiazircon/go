@@ -203,33 +203,45 @@ func (d *Dispatcher) Serve() {
 		d.mu.Unlock()
 	}()
 	for {
-		// Wait for any handler to be ready
 		var packet zx.Packet
-		err := d.port.Wait(&packet, zx.TimensecInfinite)
-		if err != nil {
-			d.Close()
-			return
-		}
-		id := WaitID(packet.Hdr.Key)
-
-		if packet.Hdr.Type == zx.PortPacketTypeUser && packet.Hdr.Key == shutdownKey {
-			return
-		}
-		// Get the object for dispatching.
-		d.mu.RLock()
-		wc, ok := d.mu.objects[id]
-		d.mu.RUnlock()
-
-		// If handler was removed while this packet was in the queue,
-		// just go back to waiting.
-		if !ok {
-			continue
+		if err := d.port.Wait(&packet, zx.TimensecInfinite); err != nil {
+			// Possible errors:
+			//
+			// ZX_ERR_BAD_HANDLE: indicates the port has been closed. Should never
+			// happen because the port is not closed until all loops have been shut
+			// down.
+			//
+			// ZX_ERR_INVALID_ARGS: indicates packet is not a valid pointer.
+			//
+			// ZX_ERR_ACCESS_DENIED: indicates missing rights.
+			//
+			// ZX_ERR_TIMED_OUT: indicates a timeout. Should never happen because we
+			// use an infinite timeout.
+			//
+			// These errors all indicate bugs in the implementation. Panic.
+			panic("dispatcher.Serve(): zx_port_wait unexpected error: " + err.Error())
 		}
 
-		// Dispatch to the appropriate handler.
-		if packet.Hdr.Type == zx.PortPacketTypeSignalOne {
-			d.dispatch(id, wc, packet.Signal())
+		switch typ := packet.Hdr.Type; typ {
+		case zx.PortPacketTypeUser:
+			switch key := packet.Hdr.Key; key {
+			case shutdownKey:
+				return
+			default:
+				panic("unhandled user packet key=" + strconv.FormatUint(key, 10))
+			}
+		case zx.PortPacketTypeSignalOne:
+			id := WaitID(packet.Hdr.Key)
+			d.mu.RLock()
+			wc, ok := d.mu.objects[id]
+			d.mu.RUnlock()
+			if ok {
+				d.dispatch(id, wc, packet.Signal())
+			}
+		default:
+			panic("unhandled packet type=" + strconv.FormatUint(uint64(typ), 10))
 		}
+
 		d.mu.RLock()
 		closed := d.mu.closed
 		d.mu.RUnlock()
