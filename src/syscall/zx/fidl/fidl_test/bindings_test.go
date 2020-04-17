@@ -9,13 +9,17 @@ package fidl_test
 import (
 	"fmt"
 	"strings"
+	"sync"
 	"syscall/zx"
+	"syscall/zx/dispatch"
 	"testing"
 	"time"
 
 	. "syscall/zx/fidl"
 	. "syscall/zx/fidl/bindingstest"
 )
+
+var serveOnce sync.Once
 
 type Test1Impl struct{}
 
@@ -49,7 +53,14 @@ func TestBindingSize(t *testing.T) {
 	if got, want := server.Size(), 0; got != want {
 		t.Fatalf("got server.Size() = %d, want %d", got, want)
 	}
-	key, err := server.AddWithCtx(&Test1Impl{}, serverEnd, nil)
+
+	d, err := dispatch.NewDispatcher()
+	if err != nil {
+		t.Fatal(err)
+	}
+	defer d.Close()
+
+	key, err := server.AddToDispatcher(&Test1WithCtxStub{Impl: &Test1Impl{}}, serverEnd, d, nil)
 	if err != nil {
 		t.Fatalf("could not add to server: %v", err)
 	}
@@ -66,6 +77,13 @@ func TestBindingSize(t *testing.T) {
 
 func TestEmptyWriteErrors(t *testing.T) {
 	t.Parallel()
+
+	d, err := dispatch.NewDispatcher()
+	if err != nil {
+		t.Fatal(err)
+	}
+	defer d.Close()
+
 	chErr := make(chan error)
 	errFunc := func(err error) { chErr <- err }
 	chPanic := make(chan error)
@@ -76,7 +94,7 @@ func TestEmptyWriteErrors(t *testing.T) {
 			}
 		}()
 
-		Serve()
+		d.Serve()
 	}()
 
 	ch, sh, err := zx.NewChannel(0)
@@ -88,7 +106,7 @@ func TestEmptyWriteErrors(t *testing.T) {
 	}
 
 	server := Test1Service{}
-	if _, err := server.AddWithCtx(&Test1Impl{}, sh, errFunc); err != nil {
+	if _, err := server.AddToDispatcher(&Test1WithCtxStub{Impl: &Test1Impl{}}, sh, d, errFunc); err != nil {
 		t.Fatalf("could not add to server: %v", err)
 	}
 
@@ -108,17 +126,23 @@ func TestEmptyWriteErrors(t *testing.T) {
 func TestEcho(t *testing.T) {
 	t.Parallel()
 
+	d, err := dispatch.NewDispatcher()
+	if err != nil {
+		t.Fatal(err)
+	}
+	defer d.Close()
+
 	ch, sh, err := zx.NewChannel(0)
 	if err != nil {
 		t.Fatal(err)
 	}
 	client := Test1WithCtxInterface(ChannelProxy{Channel: ch})
 	server := Test1Service{}
-	clientKey, err := server.AddWithCtx(&Test1Impl{}, sh, nil)
+	clientKey, err := server.AddToDispatcher(&Test1WithCtxStub{Impl: &Test1Impl{}}, sh, d, nil)
 	if err != nil {
 		t.Fatal(err)
 	}
-	go Serve()
+	go d.Serve()
 
 	t.Run("Basic", func(t *testing.T) {
 		str := "Hello World!"
@@ -294,7 +318,13 @@ func TestXUnionArrayFieldFactory(t *testing.T) {
 // expected thing to do, so it disposes the zircon channel), so Binding.Init must hold its state
 // mutex for a bit longer, until the watcher identifier is safely stored within it.
 func TestInitRace(t *testing.T) {
-	go Serve()
+	d, err := dispatch.NewDispatcher()
+	if err != nil {
+		t.Fatal(err)
+	}
+	defer d.Close()
+
+	go d.Serve()
 
 	// Create a channel to collect the results of each call to Binding.Init that will result in an
 	// immediate Close. The callback of Binding.Init happens on another thread, so we send them all
@@ -312,7 +342,7 @@ func TestInitRace(t *testing.T) {
 		binding := Binding{
 			Channel: serverEnd,
 		}
-		if err := binding.Init(func(error) { errs <- binding.Close() }); err != nil {
+		if err := binding.InitWithDispatcher(d, func(error) { errs <- binding.Close() }); err != nil {
 			t.Fatalf("failed to init binding: %s", err)
 		}
 	}
@@ -327,16 +357,22 @@ func TestInitRace(t *testing.T) {
 func TestMagicNumberCheck(t *testing.T) {
 	t.Parallel()
 
+	d, err := dispatch.NewDispatcher()
+	if err != nil {
+		t.Fatal(err)
+	}
+	defer d.Close()
+
 	ch, sh, err := zx.NewChannel(0)
 	if err != nil {
 		t.Fatal(err)
 	}
 	server := Test1Service{}
 	var serverErr error
-	if _, err := server.AddWithCtx(&Test1Impl{}, sh, func(e error) { serverErr = e }); err != nil {
+	if _, err := server.AddToDispatcher(&Test1WithCtxStub{Impl: &Test1Impl{}}, sh, d, func(e error) { serverErr = e }); err != nil {
 		t.Fatal(err)
 	}
-	go Serve()
+	go d.Serve()
 
 	// send a event with an unknown magic number. the method ordinal and message
 	// body can also be invalid but magic numbers are checked first
