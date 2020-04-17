@@ -1095,6 +1095,84 @@ func benchmarkMarshal(b *testing.B, ex example) {
 	})
 }
 
+func checkNewOldMatch(t *testing.T, input Message, expectSize int) {
+	t.Helper()
+	defer func() {
+		if r := recover(); r != nil {
+			// When running tests on device, this bubbles up the error
+			// on the console launching the tests, rather than having
+			// to look at the device's kernel logs.
+			t.Fatalf("panic: %s", r)
+			panic(r)
+		}
+	}()
+	var respb [zx.ChannelMaxMessageBytes]byte
+	var resphd [zx.ChannelMaxMessageHandles]zx.HandleDisposition
+	nb, nh, err := MarshalWithContext(testCtx, input, respb[:], resphd[:])
+	if err != nil {
+		t.Fatalf("marshal: failed: %s", err)
+	}
+	if nb != expectSize {
+		t.Fatalf("marshal: expected size %d but got %d: %v", expectSize, nb, respb[:nb])
+	}
+
+	var nrespb [zx.ChannelMaxMessageBytes]byte
+	var nresphd [zx.ChannelMaxMessageHandles]zx.HandleDisposition
+
+	m, ok := input.(NMarshalableMessage)
+	if !ok {
+		t.Fatalf("not nmarshalable")
+	}
+	err = m.NMarshal(nrespb[:], nresphd[:])
+	if err != nil {
+		t.Fatalf("nmarshal: failed %s", err)
+	}
+
+	if respb != nrespb {
+		t.Errorf("bytes don't match. new: %x old %x", nrespb[:nb], respb[:nb])
+	}
+	if resphd != nresphd {
+		t.Errorf("handles don't match. new: %#v old %#v", nresphd[:nh], resphd[:nh])
+	}
+}
+
+func TestNewOldMatch(t *testing.T) {
+	for _, ex := range general() {
+		t.Run(ex.name, func(t *testing.T) {
+			checkNewOldMatch(t, ex.input, ex.expectSize)
+		})
+	}
+	for _, ex := range fuchsia() {
+		t.Run(ex.name, func(t *testing.T) {
+			checkNewOldMatch(t, ex.input, ex.expectSize)
+		})
+	}
+}
+
+func benchmarkNewMarshal(b *testing.B, ex example) {
+	var respb [zx.ChannelMaxMessageBytes]byte
+	var resphd [zx.ChannelMaxMessageHandles]zx.HandleDisposition
+
+	b.Run(ex.name, func(b *testing.B) {
+		m, ok := ex.input.(NMarshalableMessage)
+		if !ok {
+			b.Fatalf("not nmarshalable")
+		}
+		for n := 0; n < b.N; n++ {
+			m.NMarshal(respb[:], resphd[:])
+		}
+	})
+}
+
+func BenchmarkNewMarshal(b *testing.B) {
+	for _, ex := range general() {
+		benchmarkNewMarshal(b, ex)
+	}
+	for _, ex := range fuchsia() {
+		benchmarkNewMarshal(b, ex)
+	}
+}
+
 func BenchmarkMarshal(b *testing.B) {
 	for _, ex := range general() {
 		benchmarkMarshal(b, ex)

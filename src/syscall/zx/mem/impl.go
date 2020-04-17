@@ -34,10 +34,31 @@ type Buffer struct {
 	Size uint64 `fidl_offset_v1:"8"`
 }
 
+var Buffer_Inline_Size int = 16
+
 var _mBuffer = _bindings.CreateLazyMarshaler(Buffer{})
 
 func (msg *Buffer) Marshaler() _bindings.Marshaler {
 	return _mBuffer
+}
+
+func (v *Buffer) MarshalWrite(m *_bindings.NMarshaler, b _bindings.MarshalBlock) error {
+	if err := m.AppendHandle(_zx.Handle(v.Vmo), 2147483648, 3); err != nil {
+		return err
+	}
+	b.WritePresentHandle(0)
+	b.WriteUint64(8, v.Size)
+
+	return nil
+}
+
+func (v *Buffer) NMarshal(b []byte, h []_zx.HandleDisposition) error {
+	m := _bindings.NewNMarshaler(b, h)
+	mb, err := m.AllocateBlock(Buffer_Inline_Size)
+	if err != nil {
+		return err
+	}
+	return v.MarshalWrite(&m, mb)
 }
 
 // A range of bytes within a VMO.
@@ -61,10 +82,32 @@ type Range struct {
 	Size uint64 `fidl_offset_v1:"16"`
 }
 
+var Range_Inline_Size int = 24
+
 var _mRange = _bindings.CreateLazyMarshaler(Range{})
 
 func (msg *Range) Marshaler() _bindings.Marshaler {
 	return _mRange
+}
+
+func (v *Range) MarshalWrite(m *_bindings.NMarshaler, b _bindings.MarshalBlock) error {
+	if err := m.AppendHandle(_zx.Handle(v.Vmo), 2147483648, 3); err != nil {
+		return err
+	}
+	b.WritePresentHandle(0)
+	b.WriteUint64(8, v.Offset)
+	b.WriteUint64(16, v.Size)
+
+	return nil
+}
+
+func (v *Range) NMarshal(b []byte, h []_zx.HandleDisposition) error {
+	m := _bindings.NewNMarshaler(b, h)
+	mb, err := m.AllocateBlock(Range_Inline_Size)
+	if err != nil {
+		return err
+	}
+	return v.MarshalWrite(&m, mb)
 }
 
 type I_dataTag uint64
@@ -88,6 +131,42 @@ type Data struct {
 	Bytes []uint8 `fidl_bounds:"" fidl_ordinal:"1"`
 	// The binary data provided out-of-line in a `Buffer`.
 	Buffer Buffer `fidl_ordinal:"2"`
+}
+
+var Data_Inline_Size int = 24
+
+func (v *Data) MarshalWrite(m *_bindings.NMarshaler, b _bindings.MarshalBlock) error {
+	b.WriteUint64(0, uint64(v.I_dataTag))
+	switch v.I_dataTag {
+	case DataBytes:
+		var0, var1 := m.Checkpoint()
+		var2, err := m.AllocateBlock(16)
+		if err != nil {
+			return err
+		}
+		var2.WritePresentVectorHeader(0, len(v.Bytes))
+		var4 := 1
+		var3, err := m.AllocateBlock(len(v.Bytes) * var4)
+		if err != nil {
+			return err
+		}
+		var3.WriteBytes(0, []byte(v.Bytes))
+		var5, var6 := m.Checkpoint()
+		b.WritePresentEnvelope(8, var5-var0, var6-var1)
+	case DataBuffer:
+		var7, var8 := m.Checkpoint()
+		var9, err := m.AllocateBlock(Buffer_Inline_Size)
+		if err != nil {
+			return err
+		}
+		v.Buffer.MarshalWrite(m, var9)
+		var10, var11 := m.Checkpoint()
+		b.WritePresentEnvelope(8, var10-var7, var11-var8)
+	default:
+		b.WriteNilEnvelope(8)
+	}
+
+	return nil
 }
 
 func (_m *Data) Which() I_dataTag {

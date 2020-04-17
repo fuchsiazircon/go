@@ -18,15 +18,33 @@ type BaseSocketBindResponse struct {
 	_ struct{} `fidl:"s" fidl_size_v1:"1" fidl_alignment_v1:"1"`
 }
 
+var BaseSocketBindResponse_Inline_Size int = 1
+
 var _mBaseSocketBindResponse = _bindings.CreateLazyMarshaler(BaseSocketBindResponse{})
 
 func (msg *BaseSocketBindResponse) Marshaler() _bindings.Marshaler {
 	return _mBaseSocketBindResponse
 }
 
+func (v *BaseSocketBindResponse) MarshalWrite(m *_bindings.NMarshaler, b _bindings.MarshalBlock) error {
+
+	return nil
+}
+
+func (v *BaseSocketBindResponse) NMarshal(b []byte, h []_zx.HandleDisposition) error {
+	m := _bindings.NewNMarshaler(b, h)
+	mb, err := m.AllocateBlock(BaseSocketBindResponse_Inline_Size)
+	if err != nil {
+		return err
+	}
+	return v.MarshalWrite(&m, mb)
+}
+
 type BaseSocketConnectResponse struct {
 	_ struct{} `fidl:"s" fidl_size_v1:"1" fidl_alignment_v1:"1"`
 }
+
+var BaseSocketConnectResponse_Inline_Size int = 1
 
 var _mBaseSocketConnectResponse = _bindings.CreateLazyMarshaler(BaseSocketConnectResponse{})
 
@@ -34,10 +52,26 @@ func (msg *BaseSocketConnectResponse) Marshaler() _bindings.Marshaler {
 	return _mBaseSocketConnectResponse
 }
 
+func (v *BaseSocketConnectResponse) MarshalWrite(m *_bindings.NMarshaler, b _bindings.MarshalBlock) error {
+
+	return nil
+}
+
+func (v *BaseSocketConnectResponse) NMarshal(b []byte, h []_zx.HandleDisposition) error {
+	m := _bindings.NewNMarshaler(b, h)
+	mb, err := m.AllocateBlock(BaseSocketConnectResponse_Inline_Size)
+	if err != nil {
+		return err
+	}
+	return v.MarshalWrite(&m, mb)
+}
+
 type BaseSocketGetSockNameResponse struct {
 	_    struct{} `fidl:"s" fidl_size_v1:"16" fidl_alignment_v1:"8"`
 	Addr []uint8  `fidl_offset_v1:"0" fidl_bounds:"128"`
 }
+
+var BaseSocketGetSockNameResponse_Inline_Size int = 16
 
 var _mBaseSocketGetSockNameResponse = _bindings.CreateLazyMarshaler(BaseSocketGetSockNameResponse{})
 
@@ -45,10 +79,33 @@ func (msg *BaseSocketGetSockNameResponse) Marshaler() _bindings.Marshaler {
 	return _mBaseSocketGetSockNameResponse
 }
 
+func (v *BaseSocketGetSockNameResponse) MarshalWrite(m *_bindings.NMarshaler, b _bindings.MarshalBlock) error {
+	b.WritePresentVectorHeader(0, len(v.Addr))
+	var1 := 1
+	var0, err := m.AllocateBlock(len(v.Addr) * var1)
+	if err != nil {
+		return err
+	}
+	var0.WriteBytes(0, []byte(v.Addr))
+
+	return nil
+}
+
+func (v *BaseSocketGetSockNameResponse) NMarshal(b []byte, h []_zx.HandleDisposition) error {
+	m := _bindings.NewNMarshaler(b, h)
+	mb, err := m.AllocateBlock(BaseSocketGetSockNameResponse_Inline_Size)
+	if err != nil {
+		return err
+	}
+	return v.MarshalWrite(&m, mb)
+}
+
 type BaseSocketGetPeerNameResponse struct {
 	_    struct{} `fidl:"s" fidl_size_v1:"16" fidl_alignment_v1:"8"`
 	Addr []uint8  `fidl_offset_v1:"0" fidl_bounds:"128"`
 }
+
+var BaseSocketGetPeerNameResponse_Inline_Size int = 16
 
 var _mBaseSocketGetPeerNameResponse = _bindings.CreateLazyMarshaler(BaseSocketGetPeerNameResponse{})
 
@@ -56,9 +113,32 @@ func (msg *BaseSocketGetPeerNameResponse) Marshaler() _bindings.Marshaler {
 	return _mBaseSocketGetPeerNameResponse
 }
 
+func (v *BaseSocketGetPeerNameResponse) MarshalWrite(m *_bindings.NMarshaler, b _bindings.MarshalBlock) error {
+	b.WritePresentVectorHeader(0, len(v.Addr))
+	var1 := 1
+	var0, err := m.AllocateBlock(len(v.Addr) * var1)
+	if err != nil {
+		return err
+	}
+	var0.WriteBytes(0, []byte(v.Addr))
+
+	return nil
+}
+
+func (v *BaseSocketGetPeerNameResponse) NMarshal(b []byte, h []_zx.HandleDisposition) error {
+	m := _bindings.NewNMarshaler(b, h)
+	mb, err := m.AllocateBlock(BaseSocketGetPeerNameResponse_Inline_Size)
+	if err != nil {
+		return err
+	}
+	return v.MarshalWrite(&m, mb)
+}
+
 type BaseSocketSetSockOptResponse struct {
 	_ struct{} `fidl:"s" fidl_size_v1:"1" fidl_alignment_v1:"1"`
 }
+
+var BaseSocketSetSockOptResponse_Inline_Size int = 1
 
 var _mBaseSocketSetSockOptResponse = _bindings.CreateLazyMarshaler(BaseSocketSetSockOptResponse{})
 
@@ -66,10 +146,26 @@ func (msg *BaseSocketSetSockOptResponse) Marshaler() _bindings.Marshaler {
 	return _mBaseSocketSetSockOptResponse
 }
 
+func (v *BaseSocketSetSockOptResponse) MarshalWrite(m *_bindings.NMarshaler, b _bindings.MarshalBlock) error {
+
+	return nil
+}
+
+func (v *BaseSocketSetSockOptResponse) NMarshal(b []byte, h []_zx.HandleDisposition) error {
+	m := _bindings.NewNMarshaler(b, h)
+	mb, err := m.AllocateBlock(BaseSocketSetSockOptResponse_Inline_Size)
+	if err != nil {
+		return err
+	}
+	return v.MarshalWrite(&m, mb)
+}
+
 type BaseSocketGetSockOptResponse struct {
 	_      struct{} `fidl:"s" fidl_size_v1:"16" fidl_alignment_v1:"8"`
 	Optval []uint8  `fidl_offset_v1:"0" fidl_bounds:"900"`
 }
+
+var BaseSocketGetSockOptResponse_Inline_Size int = 16
 
 var _mBaseSocketGetSockOptResponse = _bindings.CreateLazyMarshaler(BaseSocketGetSockOptResponse{})
 
@@ -77,14 +173,51 @@ func (msg *BaseSocketGetSockOptResponse) Marshaler() _bindings.Marshaler {
 	return _mBaseSocketGetSockOptResponse
 }
 
+func (v *BaseSocketGetSockOptResponse) MarshalWrite(m *_bindings.NMarshaler, b _bindings.MarshalBlock) error {
+	b.WritePresentVectorHeader(0, len(v.Optval))
+	var1 := 1
+	var0, err := m.AllocateBlock(len(v.Optval) * var1)
+	if err != nil {
+		return err
+	}
+	var0.WriteBytes(0, []byte(v.Optval))
+
+	return nil
+}
+
+func (v *BaseSocketGetSockOptResponse) NMarshal(b []byte, h []_zx.HandleDisposition) error {
+	m := _bindings.NewNMarshaler(b, h)
+	mb, err := m.AllocateBlock(BaseSocketGetSockOptResponse_Inline_Size)
+	if err != nil {
+		return err
+	}
+	return v.MarshalWrite(&m, mb)
+}
+
 type DatagramSocketShutdownResponse struct {
 	_ struct{} `fidl:"s" fidl_size_v1:"1" fidl_alignment_v1:"1"`
 }
+
+var DatagramSocketShutdownResponse_Inline_Size int = 1
 
 var _mDatagramSocketShutdownResponse = _bindings.CreateLazyMarshaler(DatagramSocketShutdownResponse{})
 
 func (msg *DatagramSocketShutdownResponse) Marshaler() _bindings.Marshaler {
 	return _mDatagramSocketShutdownResponse
+}
+
+func (v *DatagramSocketShutdownResponse) MarshalWrite(m *_bindings.NMarshaler, b _bindings.MarshalBlock) error {
+
+	return nil
+}
+
+func (v *DatagramSocketShutdownResponse) NMarshal(b []byte, h []_zx.HandleDisposition) error {
+	m := _bindings.NewNMarshaler(b, h)
+	mb, err := m.AllocateBlock(DatagramSocketShutdownResponse_Inline_Size)
+	if err != nil {
+		return err
+	}
+	return v.MarshalWrite(&m, mb)
 }
 
 type DatagramSocketRecvMsgResponse struct {
@@ -95,10 +228,48 @@ type DatagramSocketRecvMsgResponse struct {
 	Truncated uint32   `fidl_offset_v1:"48"`
 }
 
+var DatagramSocketRecvMsgResponse_Inline_Size int = 56
+
 var _mDatagramSocketRecvMsgResponse = _bindings.CreateLazyMarshaler(DatagramSocketRecvMsgResponse{})
 
 func (msg *DatagramSocketRecvMsgResponse) Marshaler() _bindings.Marshaler {
 	return _mDatagramSocketRecvMsgResponse
+}
+
+func (v *DatagramSocketRecvMsgResponse) MarshalWrite(m *_bindings.NMarshaler, b _bindings.MarshalBlock) error {
+	b.WritePresentVectorHeader(0, len(v.Addr))
+	var1 := 1
+	var0, err := m.AllocateBlock(len(v.Addr) * var1)
+	if err != nil {
+		return err
+	}
+	var0.WriteBytes(0, []byte(v.Addr))
+	b.WritePresentVectorHeader(16, len(v.Data))
+	var3 := 1
+	var2, err := m.AllocateBlock(len(v.Data) * var3)
+	if err != nil {
+		return err
+	}
+	var2.WriteBytes(0, []byte(v.Data))
+	b.WritePresentVectorHeader(32, len(v.Control))
+	var5 := 1
+	var4, err := m.AllocateBlock(len(v.Control) * var5)
+	if err != nil {
+		return err
+	}
+	var4.WriteBytes(0, []byte(v.Control))
+	b.WriteUint32(48, v.Truncated)
+
+	return nil
+}
+
+func (v *DatagramSocketRecvMsgResponse) NMarshal(b []byte, h []_zx.HandleDisposition) error {
+	m := _bindings.NewNMarshaler(b, h)
+	mb, err := m.AllocateBlock(DatagramSocketRecvMsgResponse_Inline_Size)
+	if err != nil {
+		return err
+	}
+	return v.MarshalWrite(&m, mb)
 }
 
 type DatagramSocketSendMsgResponse struct {
@@ -106,10 +277,27 @@ type DatagramSocketSendMsgResponse struct {
 	Len int64    `fidl_offset_v1:"0"`
 }
 
+var DatagramSocketSendMsgResponse_Inline_Size int = 8
+
 var _mDatagramSocketSendMsgResponse = _bindings.CreateLazyMarshaler(DatagramSocketSendMsgResponse{})
 
 func (msg *DatagramSocketSendMsgResponse) Marshaler() _bindings.Marshaler {
 	return _mDatagramSocketSendMsgResponse
+}
+
+func (v *DatagramSocketSendMsgResponse) MarshalWrite(m *_bindings.NMarshaler, b _bindings.MarshalBlock) error {
+	b.WriteInt64(0, v.Len)
+
+	return nil
+}
+
+func (v *DatagramSocketSendMsgResponse) NMarshal(b []byte, h []_zx.HandleDisposition) error {
+	m := _bindings.NewNMarshaler(b, h)
+	mb, err := m.AllocateBlock(DatagramSocketSendMsgResponse_Inline_Size)
+	if err != nil {
+		return err
+	}
+	return v.MarshalWrite(&m, mb)
 }
 
 type DatagramSocketSendMsg2Response struct {
@@ -117,15 +305,34 @@ type DatagramSocketSendMsg2Response struct {
 	Len int64    `fidl_offset_v1:"0"`
 }
 
+var DatagramSocketSendMsg2Response_Inline_Size int = 8
+
 var _mDatagramSocketSendMsg2Response = _bindings.CreateLazyMarshaler(DatagramSocketSendMsg2Response{})
 
 func (msg *DatagramSocketSendMsg2Response) Marshaler() _bindings.Marshaler {
 	return _mDatagramSocketSendMsg2Response
 }
 
+func (v *DatagramSocketSendMsg2Response) MarshalWrite(m *_bindings.NMarshaler, b _bindings.MarshalBlock) error {
+	b.WriteInt64(0, v.Len)
+
+	return nil
+}
+
+func (v *DatagramSocketSendMsg2Response) NMarshal(b []byte, h []_zx.HandleDisposition) error {
+	m := _bindings.NewNMarshaler(b, h)
+	mb, err := m.AllocateBlock(DatagramSocketSendMsg2Response_Inline_Size)
+	if err != nil {
+		return err
+	}
+	return v.MarshalWrite(&m, mb)
+}
+
 type StreamSocketListenResponse struct {
 	_ struct{} `fidl:"s" fidl_size_v1:"1" fidl_alignment_v1:"1"`
 }
+
+var StreamSocketListenResponse_Inline_Size int = 1
 
 var _mStreamSocketListenResponse = _bindings.CreateLazyMarshaler(StreamSocketListenResponse{})
 
@@ -133,10 +340,26 @@ func (msg *StreamSocketListenResponse) Marshaler() _bindings.Marshaler {
 	return _mStreamSocketListenResponse
 }
 
+func (v *StreamSocketListenResponse) MarshalWrite(m *_bindings.NMarshaler, b _bindings.MarshalBlock) error {
+
+	return nil
+}
+
+func (v *StreamSocketListenResponse) NMarshal(b []byte, h []_zx.HandleDisposition) error {
+	m := _bindings.NewNMarshaler(b, h)
+	mb, err := m.AllocateBlock(StreamSocketListenResponse_Inline_Size)
+	if err != nil {
+		return err
+	}
+	return v.MarshalWrite(&m, mb)
+}
+
 type StreamSocketAcceptResponse struct {
 	_ struct{}                     `fidl:"s" fidl_size_v1:"4" fidl_alignment_v1:"4"`
 	S StreamSocketWithCtxInterface `fidl_offset_v1:"0" fidl_handle_subtype:"4"`
 }
+
+var StreamSocketAcceptResponse_Inline_Size int = 4
 
 var _mStreamSocketAcceptResponse = _bindings.CreateLazyMarshaler(StreamSocketAcceptResponse{})
 
@@ -144,10 +367,27 @@ func (msg *StreamSocketAcceptResponse) Marshaler() _bindings.Marshaler {
 	return _mStreamSocketAcceptResponse
 }
 
+func (v *StreamSocketAcceptResponse) MarshalWrite(m *_bindings.NMarshaler, b _bindings.MarshalBlock) error {
+	v.S.MarshalWrite(m, b)
+
+	return nil
+}
+
+func (v *StreamSocketAcceptResponse) NMarshal(b []byte, h []_zx.HandleDisposition) error {
+	m := _bindings.NewNMarshaler(b, h)
+	mb, err := m.AllocateBlock(StreamSocketAcceptResponse_Inline_Size)
+	if err != nil {
+		return err
+	}
+	return v.MarshalWrite(&m, mb)
+}
+
 type ProviderSocket2Response struct {
 	_ struct{}                   `fidl:"s" fidl_size_v1:"4" fidl_alignment_v1:"4"`
 	S BaseSocketWithCtxInterface `fidl_offset_v1:"0" fidl_handle_subtype:"4"`
 }
+
+var ProviderSocket2Response_Inline_Size int = 4
 
 var _mProviderSocket2Response = _bindings.CreateLazyMarshaler(ProviderSocket2Response{})
 
@@ -155,10 +395,27 @@ func (msg *ProviderSocket2Response) Marshaler() _bindings.Marshaler {
 	return _mProviderSocket2Response
 }
 
+func (v *ProviderSocket2Response) MarshalWrite(m *_bindings.NMarshaler, b _bindings.MarshalBlock) error {
+	v.S.MarshalWrite(m, b)
+
+	return nil
+}
+
+func (v *ProviderSocket2Response) NMarshal(b []byte, h []_zx.HandleDisposition) error {
+	m := _bindings.NewNMarshaler(b, h)
+	mb, err := m.AllocateBlock(ProviderSocket2Response_Inline_Size)
+	if err != nil {
+		return err
+	}
+	return v.MarshalWrite(&m, mb)
+}
+
 type ProviderInterfaceIndexToNameResponse struct {
 	_    struct{} `fidl:"s" fidl_size_v1:"16" fidl_alignment_v1:"8"`
 	Name string   `fidl_offset_v1:"0" fidl_bounds:"15"`
 }
+
+var ProviderInterfaceIndexToNameResponse_Inline_Size int = 16
 
 var _mProviderInterfaceIndexToNameResponse = _bindings.CreateLazyMarshaler(ProviderInterfaceIndexToNameResponse{})
 
@@ -166,15 +423,52 @@ func (msg *ProviderInterfaceIndexToNameResponse) Marshaler() _bindings.Marshaler
 	return _mProviderInterfaceIndexToNameResponse
 }
 
+func (v *ProviderInterfaceIndexToNameResponse) MarshalWrite(m *_bindings.NMarshaler, b _bindings.MarshalBlock) error {
+	b.WritePresentVectorHeader(0, len(v.Name))
+	var0, err := m.AllocateBlock(len(v.Name))
+	if err != nil {
+		return err
+	}
+	var0.WriteBytes(0, []byte(v.Name))
+
+	return nil
+}
+
+func (v *ProviderInterfaceIndexToNameResponse) NMarshal(b []byte, h []_zx.HandleDisposition) error {
+	m := _bindings.NewNMarshaler(b, h)
+	mb, err := m.AllocateBlock(ProviderInterfaceIndexToNameResponse_Inline_Size)
+	if err != nil {
+		return err
+	}
+	return v.MarshalWrite(&m, mb)
+}
+
 type ProviderInterfaceNameToIndexResponse struct {
 	_     struct{} `fidl:"s" fidl_size_v1:"8" fidl_alignment_v1:"8"`
 	Index uint64   `fidl_offset_v1:"0"`
 }
 
+var ProviderInterfaceNameToIndexResponse_Inline_Size int = 8
+
 var _mProviderInterfaceNameToIndexResponse = _bindings.CreateLazyMarshaler(ProviderInterfaceNameToIndexResponse{})
 
 func (msg *ProviderInterfaceNameToIndexResponse) Marshaler() _bindings.Marshaler {
 	return _mProviderInterfaceNameToIndexResponse
+}
+
+func (v *ProviderInterfaceNameToIndexResponse) MarshalWrite(m *_bindings.NMarshaler, b _bindings.MarshalBlock) error {
+	b.WriteUint64(0, v.Index)
+
+	return nil
+}
+
+func (v *ProviderInterfaceNameToIndexResponse) NMarshal(b []byte, h []_zx.HandleDisposition) error {
+	m := _bindings.NewNMarshaler(b, h)
+	mb, err := m.AllocateBlock(ProviderInterfaceNameToIndexResponse_Inline_Size)
+	if err != nil {
+		return err
+	}
+	return v.MarshalWrite(&m, mb)
 }
 
 type baseSocketWithCtxCloneRequest struct {
@@ -183,10 +477,31 @@ type baseSocketWithCtxCloneRequest struct {
 	Object fuchsiaio.NodeWithCtxInterfaceRequest `fidl_offset_v1:"4" fidl_handle_subtype:"4" fidl_bounds:"0"`
 }
 
+var baseSocketWithCtxCloneRequest_Inline_Size int = 8
+
 var _mbaseSocketWithCtxCloneRequest = _bindings.CreateLazyMarshaler(baseSocketWithCtxCloneRequest{})
 
 func (msg *baseSocketWithCtxCloneRequest) Marshaler() _bindings.Marshaler {
 	return _mbaseSocketWithCtxCloneRequest
+}
+
+func (v *baseSocketWithCtxCloneRequest) MarshalWrite(m *_bindings.NMarshaler, b _bindings.MarshalBlock) error {
+	b.WriteUint32(0, v.Flags)
+	if err := m.AppendHandle(_zx.Handle(v.Object.Channel), _bindings.ProtocolRights, _zx.ObjectTypeChannel); err != nil {
+		return err
+	}
+	b.WritePresentHandle(4)
+
+	return nil
+}
+
+func (v *baseSocketWithCtxCloneRequest) NMarshal(b []byte, h []_zx.HandleDisposition) error {
+	m := _bindings.NewNMarshaler(b, h)
+	mb, err := m.AllocateBlock(baseSocketWithCtxCloneRequest_Inline_Size)
+	if err != nil {
+		return err
+	}
+	return v.MarshalWrite(&m, mb)
 }
 
 type baseSocketWithCtxCloseResponse struct {
@@ -194,10 +509,27 @@ type baseSocketWithCtxCloseResponse struct {
 	S int32    `fidl_offset_v1:"0"`
 }
 
+var baseSocketWithCtxCloseResponse_Inline_Size int = 8
+
 var _mbaseSocketWithCtxCloseResponse = _bindings.CreateLazyMarshaler(baseSocketWithCtxCloseResponse{})
 
 func (msg *baseSocketWithCtxCloseResponse) Marshaler() _bindings.Marshaler {
 	return _mbaseSocketWithCtxCloseResponse
+}
+
+func (v *baseSocketWithCtxCloseResponse) MarshalWrite(m *_bindings.NMarshaler, b _bindings.MarshalBlock) error {
+	b.WriteInt32(0, v.S)
+
+	return nil
+}
+
+func (v *baseSocketWithCtxCloseResponse) NMarshal(b []byte, h []_zx.HandleDisposition) error {
+	m := _bindings.NewNMarshaler(b, h)
+	mb, err := m.AllocateBlock(baseSocketWithCtxCloseResponse_Inline_Size)
+	if err != nil {
+		return err
+	}
+	return v.MarshalWrite(&m, mb)
 }
 
 type baseSocketWithCtxDescribeResponse struct {
@@ -205,10 +537,27 @@ type baseSocketWithCtxDescribeResponse struct {
 	Info fuchsiaio.NodeInfo `fidl_offset_v1:"0"`
 }
 
+var baseSocketWithCtxDescribeResponse_Inline_Size int = 24
+
 var _mbaseSocketWithCtxDescribeResponse = _bindings.CreateLazyMarshaler(baseSocketWithCtxDescribeResponse{})
 
 func (msg *baseSocketWithCtxDescribeResponse) Marshaler() _bindings.Marshaler {
 	return _mbaseSocketWithCtxDescribeResponse
+}
+
+func (v *baseSocketWithCtxDescribeResponse) MarshalWrite(m *_bindings.NMarshaler, b _bindings.MarshalBlock) error {
+	v.Info.MarshalWrite(m, b)
+
+	return nil
+}
+
+func (v *baseSocketWithCtxDescribeResponse) NMarshal(b []byte, h []_zx.HandleDisposition) error {
+	m := _bindings.NewNMarshaler(b, h)
+	mb, err := m.AllocateBlock(baseSocketWithCtxDescribeResponse_Inline_Size)
+	if err != nil {
+		return err
+	}
+	return v.MarshalWrite(&m, mb)
 }
 
 type baseSocketWithCtxOnOpenResponse struct {
@@ -217,10 +566,33 @@ type baseSocketWithCtxOnOpenResponse struct {
 	Info *fuchsiaio.NodeInfo `fidl_offset_v1:"8"`
 }
 
+var baseSocketWithCtxOnOpenResponse_Inline_Size int = 32
+
 var _mbaseSocketWithCtxOnOpenResponse = _bindings.CreateLazyMarshaler(baseSocketWithCtxOnOpenResponse{})
 
 func (msg *baseSocketWithCtxOnOpenResponse) Marshaler() _bindings.Marshaler {
 	return _mbaseSocketWithCtxOnOpenResponse
+}
+
+func (v *baseSocketWithCtxOnOpenResponse) MarshalWrite(m *_bindings.NMarshaler, b _bindings.MarshalBlock) error {
+	b.WriteInt32(0, v.S)
+	if v.Info == nil {
+		b.WriteUint64(8, 0)
+		b.WriteNilEnvelope((8 + 8))
+	} else {
+		v.Info.MarshalWrite(m, b[8:])
+	}
+
+	return nil
+}
+
+func (v *baseSocketWithCtxOnOpenResponse) NMarshal(b []byte, h []_zx.HandleDisposition) error {
+	m := _bindings.NewNMarshaler(b, h)
+	mb, err := m.AllocateBlock(baseSocketWithCtxOnOpenResponse_Inline_Size)
+	if err != nil {
+		return err
+	}
+	return v.MarshalWrite(&m, mb)
 }
 
 type baseSocketWithCtxSyncResponse struct {
@@ -228,10 +600,27 @@ type baseSocketWithCtxSyncResponse struct {
 	S int32    `fidl_offset_v1:"0"`
 }
 
+var baseSocketWithCtxSyncResponse_Inline_Size int = 8
+
 var _mbaseSocketWithCtxSyncResponse = _bindings.CreateLazyMarshaler(baseSocketWithCtxSyncResponse{})
 
 func (msg *baseSocketWithCtxSyncResponse) Marshaler() _bindings.Marshaler {
 	return _mbaseSocketWithCtxSyncResponse
+}
+
+func (v *baseSocketWithCtxSyncResponse) MarshalWrite(m *_bindings.NMarshaler, b _bindings.MarshalBlock) error {
+	b.WriteInt32(0, v.S)
+
+	return nil
+}
+
+func (v *baseSocketWithCtxSyncResponse) NMarshal(b []byte, h []_zx.HandleDisposition) error {
+	m := _bindings.NewNMarshaler(b, h)
+	mb, err := m.AllocateBlock(baseSocketWithCtxSyncResponse_Inline_Size)
+	if err != nil {
+		return err
+	}
+	return v.MarshalWrite(&m, mb)
 }
 
 type baseSocketWithCtxGetAttrResponse struct {
@@ -240,10 +629,28 @@ type baseSocketWithCtxGetAttrResponse struct {
 	Attributes fuchsiaio.NodeAttributes `fidl_offset_v1:"8"`
 }
 
+var baseSocketWithCtxGetAttrResponse_Inline_Size int = 64
+
 var _mbaseSocketWithCtxGetAttrResponse = _bindings.CreateLazyMarshaler(baseSocketWithCtxGetAttrResponse{})
 
 func (msg *baseSocketWithCtxGetAttrResponse) Marshaler() _bindings.Marshaler {
 	return _mbaseSocketWithCtxGetAttrResponse
+}
+
+func (v *baseSocketWithCtxGetAttrResponse) MarshalWrite(m *_bindings.NMarshaler, b _bindings.MarshalBlock) error {
+	b.WriteInt32(0, v.S)
+	v.Attributes.MarshalWrite(m, b[8:])
+
+	return nil
+}
+
+func (v *baseSocketWithCtxGetAttrResponse) NMarshal(b []byte, h []_zx.HandleDisposition) error {
+	m := _bindings.NewNMarshaler(b, h)
+	mb, err := m.AllocateBlock(baseSocketWithCtxGetAttrResponse_Inline_Size)
+	if err != nil {
+		return err
+	}
+	return v.MarshalWrite(&m, mb)
 }
 
 type baseSocketWithCtxSetAttrRequest struct {
@@ -252,10 +659,28 @@ type baseSocketWithCtxSetAttrRequest struct {
 	Attributes fuchsiaio.NodeAttributes `fidl_offset_v1:"8"`
 }
 
+var baseSocketWithCtxSetAttrRequest_Inline_Size int = 64
+
 var _mbaseSocketWithCtxSetAttrRequest = _bindings.CreateLazyMarshaler(baseSocketWithCtxSetAttrRequest{})
 
 func (msg *baseSocketWithCtxSetAttrRequest) Marshaler() _bindings.Marshaler {
 	return _mbaseSocketWithCtxSetAttrRequest
+}
+
+func (v *baseSocketWithCtxSetAttrRequest) MarshalWrite(m *_bindings.NMarshaler, b _bindings.MarshalBlock) error {
+	b.WriteUint32(0, v.Flags)
+	v.Attributes.MarshalWrite(m, b[8:])
+
+	return nil
+}
+
+func (v *baseSocketWithCtxSetAttrRequest) NMarshal(b []byte, h []_zx.HandleDisposition) error {
+	m := _bindings.NewNMarshaler(b, h)
+	mb, err := m.AllocateBlock(baseSocketWithCtxSetAttrRequest_Inline_Size)
+	if err != nil {
+		return err
+	}
+	return v.MarshalWrite(&m, mb)
 }
 
 type baseSocketWithCtxSetAttrResponse struct {
@@ -263,10 +688,27 @@ type baseSocketWithCtxSetAttrResponse struct {
 	S int32    `fidl_offset_v1:"0"`
 }
 
+var baseSocketWithCtxSetAttrResponse_Inline_Size int = 8
+
 var _mbaseSocketWithCtxSetAttrResponse = _bindings.CreateLazyMarshaler(baseSocketWithCtxSetAttrResponse{})
 
 func (msg *baseSocketWithCtxSetAttrResponse) Marshaler() _bindings.Marshaler {
 	return _mbaseSocketWithCtxSetAttrResponse
+}
+
+func (v *baseSocketWithCtxSetAttrResponse) MarshalWrite(m *_bindings.NMarshaler, b _bindings.MarshalBlock) error {
+	b.WriteInt32(0, v.S)
+
+	return nil
+}
+
+func (v *baseSocketWithCtxSetAttrResponse) NMarshal(b []byte, h []_zx.HandleDisposition) error {
+	m := _bindings.NewNMarshaler(b, h)
+	mb, err := m.AllocateBlock(baseSocketWithCtxSetAttrResponse_Inline_Size)
+	if err != nil {
+		return err
+	}
+	return v.MarshalWrite(&m, mb)
 }
 
 type baseSocketWithCtxNodeGetFlagsResponse struct {
@@ -275,10 +717,28 @@ type baseSocketWithCtxNodeGetFlagsResponse struct {
 	Flags uint32   `fidl_offset_v1:"4"`
 }
 
+var baseSocketWithCtxNodeGetFlagsResponse_Inline_Size int = 8
+
 var _mbaseSocketWithCtxNodeGetFlagsResponse = _bindings.CreateLazyMarshaler(baseSocketWithCtxNodeGetFlagsResponse{})
 
 func (msg *baseSocketWithCtxNodeGetFlagsResponse) Marshaler() _bindings.Marshaler {
 	return _mbaseSocketWithCtxNodeGetFlagsResponse
+}
+
+func (v *baseSocketWithCtxNodeGetFlagsResponse) MarshalWrite(m *_bindings.NMarshaler, b _bindings.MarshalBlock) error {
+	b.WriteInt32(0, v.S)
+	b.WriteUint32(4, v.Flags)
+
+	return nil
+}
+
+func (v *baseSocketWithCtxNodeGetFlagsResponse) NMarshal(b []byte, h []_zx.HandleDisposition) error {
+	m := _bindings.NewNMarshaler(b, h)
+	mb, err := m.AllocateBlock(baseSocketWithCtxNodeGetFlagsResponse_Inline_Size)
+	if err != nil {
+		return err
+	}
+	return v.MarshalWrite(&m, mb)
 }
 
 type baseSocketWithCtxNodeSetFlagsRequest struct {
@@ -286,10 +746,27 @@ type baseSocketWithCtxNodeSetFlagsRequest struct {
 	Flags uint32   `fidl_offset_v1:"0"`
 }
 
+var baseSocketWithCtxNodeSetFlagsRequest_Inline_Size int = 8
+
 var _mbaseSocketWithCtxNodeSetFlagsRequest = _bindings.CreateLazyMarshaler(baseSocketWithCtxNodeSetFlagsRequest{})
 
 func (msg *baseSocketWithCtxNodeSetFlagsRequest) Marshaler() _bindings.Marshaler {
 	return _mbaseSocketWithCtxNodeSetFlagsRequest
+}
+
+func (v *baseSocketWithCtxNodeSetFlagsRequest) MarshalWrite(m *_bindings.NMarshaler, b _bindings.MarshalBlock) error {
+	b.WriteUint32(0, v.Flags)
+
+	return nil
+}
+
+func (v *baseSocketWithCtxNodeSetFlagsRequest) NMarshal(b []byte, h []_zx.HandleDisposition) error {
+	m := _bindings.NewNMarshaler(b, h)
+	mb, err := m.AllocateBlock(baseSocketWithCtxNodeSetFlagsRequest_Inline_Size)
+	if err != nil {
+		return err
+	}
+	return v.MarshalWrite(&m, mb)
 }
 
 type baseSocketWithCtxNodeSetFlagsResponse struct {
@@ -297,10 +774,27 @@ type baseSocketWithCtxNodeSetFlagsResponse struct {
 	S int32    `fidl_offset_v1:"0"`
 }
 
+var baseSocketWithCtxNodeSetFlagsResponse_Inline_Size int = 8
+
 var _mbaseSocketWithCtxNodeSetFlagsResponse = _bindings.CreateLazyMarshaler(baseSocketWithCtxNodeSetFlagsResponse{})
 
 func (msg *baseSocketWithCtxNodeSetFlagsResponse) Marshaler() _bindings.Marshaler {
 	return _mbaseSocketWithCtxNodeSetFlagsResponse
+}
+
+func (v *baseSocketWithCtxNodeSetFlagsResponse) MarshalWrite(m *_bindings.NMarshaler, b _bindings.MarshalBlock) error {
+	b.WriteInt32(0, v.S)
+
+	return nil
+}
+
+func (v *baseSocketWithCtxNodeSetFlagsResponse) NMarshal(b []byte, h []_zx.HandleDisposition) error {
+	m := _bindings.NewNMarshaler(b, h)
+	mb, err := m.AllocateBlock(baseSocketWithCtxNodeSetFlagsResponse_Inline_Size)
+	if err != nil {
+		return err
+	}
+	return v.MarshalWrite(&m, mb)
 }
 
 type baseSocketWithCtxBindRequest struct {
@@ -308,10 +802,33 @@ type baseSocketWithCtxBindRequest struct {
 	Addr []uint8  `fidl_offset_v1:"0" fidl_bounds:"128"`
 }
 
+var baseSocketWithCtxBindRequest_Inline_Size int = 16
+
 var _mbaseSocketWithCtxBindRequest = _bindings.CreateLazyMarshaler(baseSocketWithCtxBindRequest{})
 
 func (msg *baseSocketWithCtxBindRequest) Marshaler() _bindings.Marshaler {
 	return _mbaseSocketWithCtxBindRequest
+}
+
+func (v *baseSocketWithCtxBindRequest) MarshalWrite(m *_bindings.NMarshaler, b _bindings.MarshalBlock) error {
+	b.WritePresentVectorHeader(0, len(v.Addr))
+	var1 := 1
+	var0, err := m.AllocateBlock(len(v.Addr) * var1)
+	if err != nil {
+		return err
+	}
+	var0.WriteBytes(0, []byte(v.Addr))
+
+	return nil
+}
+
+func (v *baseSocketWithCtxBindRequest) NMarshal(b []byte, h []_zx.HandleDisposition) error {
+	m := _bindings.NewNMarshaler(b, h)
+	mb, err := m.AllocateBlock(baseSocketWithCtxBindRequest_Inline_Size)
+	if err != nil {
+		return err
+	}
+	return v.MarshalWrite(&m, mb)
 }
 
 type baseSocketWithCtxBindResponse struct {
@@ -319,10 +836,27 @@ type baseSocketWithCtxBindResponse struct {
 	Result BaseSocketBindResult `fidl_offset_v1:"0"`
 }
 
+var baseSocketWithCtxBindResponse_Inline_Size int = 24
+
 var _mbaseSocketWithCtxBindResponse = _bindings.CreateLazyMarshaler(baseSocketWithCtxBindResponse{})
 
 func (msg *baseSocketWithCtxBindResponse) Marshaler() _bindings.Marshaler {
 	return _mbaseSocketWithCtxBindResponse
+}
+
+func (v *baseSocketWithCtxBindResponse) MarshalWrite(m *_bindings.NMarshaler, b _bindings.MarshalBlock) error {
+	v.Result.MarshalWrite(m, b)
+
+	return nil
+}
+
+func (v *baseSocketWithCtxBindResponse) NMarshal(b []byte, h []_zx.HandleDisposition) error {
+	m := _bindings.NewNMarshaler(b, h)
+	mb, err := m.AllocateBlock(baseSocketWithCtxBindResponse_Inline_Size)
+	if err != nil {
+		return err
+	}
+	return v.MarshalWrite(&m, mb)
 }
 
 type baseSocketWithCtxConnectRequest struct {
@@ -330,10 +864,33 @@ type baseSocketWithCtxConnectRequest struct {
 	Addr []uint8  `fidl_offset_v1:"0" fidl_bounds:"128"`
 }
 
+var baseSocketWithCtxConnectRequest_Inline_Size int = 16
+
 var _mbaseSocketWithCtxConnectRequest = _bindings.CreateLazyMarshaler(baseSocketWithCtxConnectRequest{})
 
 func (msg *baseSocketWithCtxConnectRequest) Marshaler() _bindings.Marshaler {
 	return _mbaseSocketWithCtxConnectRequest
+}
+
+func (v *baseSocketWithCtxConnectRequest) MarshalWrite(m *_bindings.NMarshaler, b _bindings.MarshalBlock) error {
+	b.WritePresentVectorHeader(0, len(v.Addr))
+	var1 := 1
+	var0, err := m.AllocateBlock(len(v.Addr) * var1)
+	if err != nil {
+		return err
+	}
+	var0.WriteBytes(0, []byte(v.Addr))
+
+	return nil
+}
+
+func (v *baseSocketWithCtxConnectRequest) NMarshal(b []byte, h []_zx.HandleDisposition) error {
+	m := _bindings.NewNMarshaler(b, h)
+	mb, err := m.AllocateBlock(baseSocketWithCtxConnectRequest_Inline_Size)
+	if err != nil {
+		return err
+	}
+	return v.MarshalWrite(&m, mb)
 }
 
 type baseSocketWithCtxConnectResponse struct {
@@ -341,10 +898,27 @@ type baseSocketWithCtxConnectResponse struct {
 	Result BaseSocketConnectResult `fidl_offset_v1:"0"`
 }
 
+var baseSocketWithCtxConnectResponse_Inline_Size int = 24
+
 var _mbaseSocketWithCtxConnectResponse = _bindings.CreateLazyMarshaler(baseSocketWithCtxConnectResponse{})
 
 func (msg *baseSocketWithCtxConnectResponse) Marshaler() _bindings.Marshaler {
 	return _mbaseSocketWithCtxConnectResponse
+}
+
+func (v *baseSocketWithCtxConnectResponse) MarshalWrite(m *_bindings.NMarshaler, b _bindings.MarshalBlock) error {
+	v.Result.MarshalWrite(m, b)
+
+	return nil
+}
+
+func (v *baseSocketWithCtxConnectResponse) NMarshal(b []byte, h []_zx.HandleDisposition) error {
+	m := _bindings.NewNMarshaler(b, h)
+	mb, err := m.AllocateBlock(baseSocketWithCtxConnectResponse_Inline_Size)
+	if err != nil {
+		return err
+	}
+	return v.MarshalWrite(&m, mb)
 }
 
 type baseSocketWithCtxGetSockNameResponse struct {
@@ -352,10 +926,27 @@ type baseSocketWithCtxGetSockNameResponse struct {
 	Result BaseSocketGetSockNameResult `fidl_offset_v1:"0"`
 }
 
+var baseSocketWithCtxGetSockNameResponse_Inline_Size int = 24
+
 var _mbaseSocketWithCtxGetSockNameResponse = _bindings.CreateLazyMarshaler(baseSocketWithCtxGetSockNameResponse{})
 
 func (msg *baseSocketWithCtxGetSockNameResponse) Marshaler() _bindings.Marshaler {
 	return _mbaseSocketWithCtxGetSockNameResponse
+}
+
+func (v *baseSocketWithCtxGetSockNameResponse) MarshalWrite(m *_bindings.NMarshaler, b _bindings.MarshalBlock) error {
+	v.Result.MarshalWrite(m, b)
+
+	return nil
+}
+
+func (v *baseSocketWithCtxGetSockNameResponse) NMarshal(b []byte, h []_zx.HandleDisposition) error {
+	m := _bindings.NewNMarshaler(b, h)
+	mb, err := m.AllocateBlock(baseSocketWithCtxGetSockNameResponse_Inline_Size)
+	if err != nil {
+		return err
+	}
+	return v.MarshalWrite(&m, mb)
 }
 
 type baseSocketWithCtxGetPeerNameResponse struct {
@@ -363,10 +954,27 @@ type baseSocketWithCtxGetPeerNameResponse struct {
 	Result BaseSocketGetPeerNameResult `fidl_offset_v1:"0"`
 }
 
+var baseSocketWithCtxGetPeerNameResponse_Inline_Size int = 24
+
 var _mbaseSocketWithCtxGetPeerNameResponse = _bindings.CreateLazyMarshaler(baseSocketWithCtxGetPeerNameResponse{})
 
 func (msg *baseSocketWithCtxGetPeerNameResponse) Marshaler() _bindings.Marshaler {
 	return _mbaseSocketWithCtxGetPeerNameResponse
+}
+
+func (v *baseSocketWithCtxGetPeerNameResponse) MarshalWrite(m *_bindings.NMarshaler, b _bindings.MarshalBlock) error {
+	v.Result.MarshalWrite(m, b)
+
+	return nil
+}
+
+func (v *baseSocketWithCtxGetPeerNameResponse) NMarshal(b []byte, h []_zx.HandleDisposition) error {
+	m := _bindings.NewNMarshaler(b, h)
+	mb, err := m.AllocateBlock(baseSocketWithCtxGetPeerNameResponse_Inline_Size)
+	if err != nil {
+		return err
+	}
+	return v.MarshalWrite(&m, mb)
 }
 
 type baseSocketWithCtxSetSockOptRequest struct {
@@ -376,10 +984,35 @@ type baseSocketWithCtxSetSockOptRequest struct {
 	Optval  []uint8  `fidl_offset_v1:"8" fidl_bounds:"900"`
 }
 
+var baseSocketWithCtxSetSockOptRequest_Inline_Size int = 24
+
 var _mbaseSocketWithCtxSetSockOptRequest = _bindings.CreateLazyMarshaler(baseSocketWithCtxSetSockOptRequest{})
 
 func (msg *baseSocketWithCtxSetSockOptRequest) Marshaler() _bindings.Marshaler {
 	return _mbaseSocketWithCtxSetSockOptRequest
+}
+
+func (v *baseSocketWithCtxSetSockOptRequest) MarshalWrite(m *_bindings.NMarshaler, b _bindings.MarshalBlock) error {
+	b.WriteInt16(0, v.Level)
+	b.WriteInt16(2, v.Optname)
+	b.WritePresentVectorHeader(8, len(v.Optval))
+	var1 := 1
+	var0, err := m.AllocateBlock(len(v.Optval) * var1)
+	if err != nil {
+		return err
+	}
+	var0.WriteBytes(0, []byte(v.Optval))
+
+	return nil
+}
+
+func (v *baseSocketWithCtxSetSockOptRequest) NMarshal(b []byte, h []_zx.HandleDisposition) error {
+	m := _bindings.NewNMarshaler(b, h)
+	mb, err := m.AllocateBlock(baseSocketWithCtxSetSockOptRequest_Inline_Size)
+	if err != nil {
+		return err
+	}
+	return v.MarshalWrite(&m, mb)
 }
 
 type baseSocketWithCtxSetSockOptResponse struct {
@@ -387,10 +1020,27 @@ type baseSocketWithCtxSetSockOptResponse struct {
 	Result BaseSocketSetSockOptResult `fidl_offset_v1:"0"`
 }
 
+var baseSocketWithCtxSetSockOptResponse_Inline_Size int = 24
+
 var _mbaseSocketWithCtxSetSockOptResponse = _bindings.CreateLazyMarshaler(baseSocketWithCtxSetSockOptResponse{})
 
 func (msg *baseSocketWithCtxSetSockOptResponse) Marshaler() _bindings.Marshaler {
 	return _mbaseSocketWithCtxSetSockOptResponse
+}
+
+func (v *baseSocketWithCtxSetSockOptResponse) MarshalWrite(m *_bindings.NMarshaler, b _bindings.MarshalBlock) error {
+	v.Result.MarshalWrite(m, b)
+
+	return nil
+}
+
+func (v *baseSocketWithCtxSetSockOptResponse) NMarshal(b []byte, h []_zx.HandleDisposition) error {
+	m := _bindings.NewNMarshaler(b, h)
+	mb, err := m.AllocateBlock(baseSocketWithCtxSetSockOptResponse_Inline_Size)
+	if err != nil {
+		return err
+	}
+	return v.MarshalWrite(&m, mb)
 }
 
 type baseSocketWithCtxGetSockOptRequest struct {
@@ -399,10 +1049,28 @@ type baseSocketWithCtxGetSockOptRequest struct {
 	Optname int16    `fidl_offset_v1:"2"`
 }
 
+var baseSocketWithCtxGetSockOptRequest_Inline_Size int = 8
+
 var _mbaseSocketWithCtxGetSockOptRequest = _bindings.CreateLazyMarshaler(baseSocketWithCtxGetSockOptRequest{})
 
 func (msg *baseSocketWithCtxGetSockOptRequest) Marshaler() _bindings.Marshaler {
 	return _mbaseSocketWithCtxGetSockOptRequest
+}
+
+func (v *baseSocketWithCtxGetSockOptRequest) MarshalWrite(m *_bindings.NMarshaler, b _bindings.MarshalBlock) error {
+	b.WriteInt16(0, v.Level)
+	b.WriteInt16(2, v.Optname)
+
+	return nil
+}
+
+func (v *baseSocketWithCtxGetSockOptRequest) NMarshal(b []byte, h []_zx.HandleDisposition) error {
+	m := _bindings.NewNMarshaler(b, h)
+	mb, err := m.AllocateBlock(baseSocketWithCtxGetSockOptRequest_Inline_Size)
+	if err != nil {
+		return err
+	}
+	return v.MarshalWrite(&m, mb)
 }
 
 type baseSocketWithCtxGetSockOptResponse struct {
@@ -410,10 +1078,27 @@ type baseSocketWithCtxGetSockOptResponse struct {
 	Result BaseSocketGetSockOptResult `fidl_offset_v1:"0"`
 }
 
+var baseSocketWithCtxGetSockOptResponse_Inline_Size int = 24
+
 var _mbaseSocketWithCtxGetSockOptResponse = _bindings.CreateLazyMarshaler(baseSocketWithCtxGetSockOptResponse{})
 
 func (msg *baseSocketWithCtxGetSockOptResponse) Marshaler() _bindings.Marshaler {
 	return _mbaseSocketWithCtxGetSockOptResponse
+}
+
+func (v *baseSocketWithCtxGetSockOptResponse) MarshalWrite(m *_bindings.NMarshaler, b _bindings.MarshalBlock) error {
+	v.Result.MarshalWrite(m, b)
+
+	return nil
+}
+
+func (v *baseSocketWithCtxGetSockOptResponse) NMarshal(b []byte, h []_zx.HandleDisposition) error {
+	m := _bindings.NewNMarshaler(b, h)
+	mb, err := m.AllocateBlock(baseSocketWithCtxGetSockOptResponse_Inline_Size)
+	if err != nil {
+		return err
+	}
+	return v.MarshalWrite(&m, mb)
 }
 
 type datagramSocketWithCtxCloneRequest struct {
@@ -422,10 +1107,31 @@ type datagramSocketWithCtxCloneRequest struct {
 	Object fuchsiaio.NodeWithCtxInterfaceRequest `fidl_offset_v1:"4" fidl_handle_subtype:"4" fidl_bounds:"0"`
 }
 
+var datagramSocketWithCtxCloneRequest_Inline_Size int = 8
+
 var _mdatagramSocketWithCtxCloneRequest = _bindings.CreateLazyMarshaler(datagramSocketWithCtxCloneRequest{})
 
 func (msg *datagramSocketWithCtxCloneRequest) Marshaler() _bindings.Marshaler {
 	return _mdatagramSocketWithCtxCloneRequest
+}
+
+func (v *datagramSocketWithCtxCloneRequest) MarshalWrite(m *_bindings.NMarshaler, b _bindings.MarshalBlock) error {
+	b.WriteUint32(0, v.Flags)
+	if err := m.AppendHandle(_zx.Handle(v.Object.Channel), _bindings.ProtocolRights, _zx.ObjectTypeChannel); err != nil {
+		return err
+	}
+	b.WritePresentHandle(4)
+
+	return nil
+}
+
+func (v *datagramSocketWithCtxCloneRequest) NMarshal(b []byte, h []_zx.HandleDisposition) error {
+	m := _bindings.NewNMarshaler(b, h)
+	mb, err := m.AllocateBlock(datagramSocketWithCtxCloneRequest_Inline_Size)
+	if err != nil {
+		return err
+	}
+	return v.MarshalWrite(&m, mb)
 }
 
 type datagramSocketWithCtxCloseResponse struct {
@@ -433,10 +1139,27 @@ type datagramSocketWithCtxCloseResponse struct {
 	S int32    `fidl_offset_v1:"0"`
 }
 
+var datagramSocketWithCtxCloseResponse_Inline_Size int = 8
+
 var _mdatagramSocketWithCtxCloseResponse = _bindings.CreateLazyMarshaler(datagramSocketWithCtxCloseResponse{})
 
 func (msg *datagramSocketWithCtxCloseResponse) Marshaler() _bindings.Marshaler {
 	return _mdatagramSocketWithCtxCloseResponse
+}
+
+func (v *datagramSocketWithCtxCloseResponse) MarshalWrite(m *_bindings.NMarshaler, b _bindings.MarshalBlock) error {
+	b.WriteInt32(0, v.S)
+
+	return nil
+}
+
+func (v *datagramSocketWithCtxCloseResponse) NMarshal(b []byte, h []_zx.HandleDisposition) error {
+	m := _bindings.NewNMarshaler(b, h)
+	mb, err := m.AllocateBlock(datagramSocketWithCtxCloseResponse_Inline_Size)
+	if err != nil {
+		return err
+	}
+	return v.MarshalWrite(&m, mb)
 }
 
 type datagramSocketWithCtxDescribeResponse struct {
@@ -444,10 +1167,27 @@ type datagramSocketWithCtxDescribeResponse struct {
 	Info fuchsiaio.NodeInfo `fidl_offset_v1:"0"`
 }
 
+var datagramSocketWithCtxDescribeResponse_Inline_Size int = 24
+
 var _mdatagramSocketWithCtxDescribeResponse = _bindings.CreateLazyMarshaler(datagramSocketWithCtxDescribeResponse{})
 
 func (msg *datagramSocketWithCtxDescribeResponse) Marshaler() _bindings.Marshaler {
 	return _mdatagramSocketWithCtxDescribeResponse
+}
+
+func (v *datagramSocketWithCtxDescribeResponse) MarshalWrite(m *_bindings.NMarshaler, b _bindings.MarshalBlock) error {
+	v.Info.MarshalWrite(m, b)
+
+	return nil
+}
+
+func (v *datagramSocketWithCtxDescribeResponse) NMarshal(b []byte, h []_zx.HandleDisposition) error {
+	m := _bindings.NewNMarshaler(b, h)
+	mb, err := m.AllocateBlock(datagramSocketWithCtxDescribeResponse_Inline_Size)
+	if err != nil {
+		return err
+	}
+	return v.MarshalWrite(&m, mb)
 }
 
 type datagramSocketWithCtxOnOpenResponse struct {
@@ -456,10 +1196,33 @@ type datagramSocketWithCtxOnOpenResponse struct {
 	Info *fuchsiaio.NodeInfo `fidl_offset_v1:"8"`
 }
 
+var datagramSocketWithCtxOnOpenResponse_Inline_Size int = 32
+
 var _mdatagramSocketWithCtxOnOpenResponse = _bindings.CreateLazyMarshaler(datagramSocketWithCtxOnOpenResponse{})
 
 func (msg *datagramSocketWithCtxOnOpenResponse) Marshaler() _bindings.Marshaler {
 	return _mdatagramSocketWithCtxOnOpenResponse
+}
+
+func (v *datagramSocketWithCtxOnOpenResponse) MarshalWrite(m *_bindings.NMarshaler, b _bindings.MarshalBlock) error {
+	b.WriteInt32(0, v.S)
+	if v.Info == nil {
+		b.WriteUint64(8, 0)
+		b.WriteNilEnvelope((8 + 8))
+	} else {
+		v.Info.MarshalWrite(m, b[8:])
+	}
+
+	return nil
+}
+
+func (v *datagramSocketWithCtxOnOpenResponse) NMarshal(b []byte, h []_zx.HandleDisposition) error {
+	m := _bindings.NewNMarshaler(b, h)
+	mb, err := m.AllocateBlock(datagramSocketWithCtxOnOpenResponse_Inline_Size)
+	if err != nil {
+		return err
+	}
+	return v.MarshalWrite(&m, mb)
 }
 
 type datagramSocketWithCtxSyncResponse struct {
@@ -467,10 +1230,27 @@ type datagramSocketWithCtxSyncResponse struct {
 	S int32    `fidl_offset_v1:"0"`
 }
 
+var datagramSocketWithCtxSyncResponse_Inline_Size int = 8
+
 var _mdatagramSocketWithCtxSyncResponse = _bindings.CreateLazyMarshaler(datagramSocketWithCtxSyncResponse{})
 
 func (msg *datagramSocketWithCtxSyncResponse) Marshaler() _bindings.Marshaler {
 	return _mdatagramSocketWithCtxSyncResponse
+}
+
+func (v *datagramSocketWithCtxSyncResponse) MarshalWrite(m *_bindings.NMarshaler, b _bindings.MarshalBlock) error {
+	b.WriteInt32(0, v.S)
+
+	return nil
+}
+
+func (v *datagramSocketWithCtxSyncResponse) NMarshal(b []byte, h []_zx.HandleDisposition) error {
+	m := _bindings.NewNMarshaler(b, h)
+	mb, err := m.AllocateBlock(datagramSocketWithCtxSyncResponse_Inline_Size)
+	if err != nil {
+		return err
+	}
+	return v.MarshalWrite(&m, mb)
 }
 
 type datagramSocketWithCtxGetAttrResponse struct {
@@ -479,10 +1259,28 @@ type datagramSocketWithCtxGetAttrResponse struct {
 	Attributes fuchsiaio.NodeAttributes `fidl_offset_v1:"8"`
 }
 
+var datagramSocketWithCtxGetAttrResponse_Inline_Size int = 64
+
 var _mdatagramSocketWithCtxGetAttrResponse = _bindings.CreateLazyMarshaler(datagramSocketWithCtxGetAttrResponse{})
 
 func (msg *datagramSocketWithCtxGetAttrResponse) Marshaler() _bindings.Marshaler {
 	return _mdatagramSocketWithCtxGetAttrResponse
+}
+
+func (v *datagramSocketWithCtxGetAttrResponse) MarshalWrite(m *_bindings.NMarshaler, b _bindings.MarshalBlock) error {
+	b.WriteInt32(0, v.S)
+	v.Attributes.MarshalWrite(m, b[8:])
+
+	return nil
+}
+
+func (v *datagramSocketWithCtxGetAttrResponse) NMarshal(b []byte, h []_zx.HandleDisposition) error {
+	m := _bindings.NewNMarshaler(b, h)
+	mb, err := m.AllocateBlock(datagramSocketWithCtxGetAttrResponse_Inline_Size)
+	if err != nil {
+		return err
+	}
+	return v.MarshalWrite(&m, mb)
 }
 
 type datagramSocketWithCtxSetAttrRequest struct {
@@ -491,10 +1289,28 @@ type datagramSocketWithCtxSetAttrRequest struct {
 	Attributes fuchsiaio.NodeAttributes `fidl_offset_v1:"8"`
 }
 
+var datagramSocketWithCtxSetAttrRequest_Inline_Size int = 64
+
 var _mdatagramSocketWithCtxSetAttrRequest = _bindings.CreateLazyMarshaler(datagramSocketWithCtxSetAttrRequest{})
 
 func (msg *datagramSocketWithCtxSetAttrRequest) Marshaler() _bindings.Marshaler {
 	return _mdatagramSocketWithCtxSetAttrRequest
+}
+
+func (v *datagramSocketWithCtxSetAttrRequest) MarshalWrite(m *_bindings.NMarshaler, b _bindings.MarshalBlock) error {
+	b.WriteUint32(0, v.Flags)
+	v.Attributes.MarshalWrite(m, b[8:])
+
+	return nil
+}
+
+func (v *datagramSocketWithCtxSetAttrRequest) NMarshal(b []byte, h []_zx.HandleDisposition) error {
+	m := _bindings.NewNMarshaler(b, h)
+	mb, err := m.AllocateBlock(datagramSocketWithCtxSetAttrRequest_Inline_Size)
+	if err != nil {
+		return err
+	}
+	return v.MarshalWrite(&m, mb)
 }
 
 type datagramSocketWithCtxSetAttrResponse struct {
@@ -502,10 +1318,27 @@ type datagramSocketWithCtxSetAttrResponse struct {
 	S int32    `fidl_offset_v1:"0"`
 }
 
+var datagramSocketWithCtxSetAttrResponse_Inline_Size int = 8
+
 var _mdatagramSocketWithCtxSetAttrResponse = _bindings.CreateLazyMarshaler(datagramSocketWithCtxSetAttrResponse{})
 
 func (msg *datagramSocketWithCtxSetAttrResponse) Marshaler() _bindings.Marshaler {
 	return _mdatagramSocketWithCtxSetAttrResponse
+}
+
+func (v *datagramSocketWithCtxSetAttrResponse) MarshalWrite(m *_bindings.NMarshaler, b _bindings.MarshalBlock) error {
+	b.WriteInt32(0, v.S)
+
+	return nil
+}
+
+func (v *datagramSocketWithCtxSetAttrResponse) NMarshal(b []byte, h []_zx.HandleDisposition) error {
+	m := _bindings.NewNMarshaler(b, h)
+	mb, err := m.AllocateBlock(datagramSocketWithCtxSetAttrResponse_Inline_Size)
+	if err != nil {
+		return err
+	}
+	return v.MarshalWrite(&m, mb)
 }
 
 type datagramSocketWithCtxNodeGetFlagsResponse struct {
@@ -514,10 +1347,28 @@ type datagramSocketWithCtxNodeGetFlagsResponse struct {
 	Flags uint32   `fidl_offset_v1:"4"`
 }
 
+var datagramSocketWithCtxNodeGetFlagsResponse_Inline_Size int = 8
+
 var _mdatagramSocketWithCtxNodeGetFlagsResponse = _bindings.CreateLazyMarshaler(datagramSocketWithCtxNodeGetFlagsResponse{})
 
 func (msg *datagramSocketWithCtxNodeGetFlagsResponse) Marshaler() _bindings.Marshaler {
 	return _mdatagramSocketWithCtxNodeGetFlagsResponse
+}
+
+func (v *datagramSocketWithCtxNodeGetFlagsResponse) MarshalWrite(m *_bindings.NMarshaler, b _bindings.MarshalBlock) error {
+	b.WriteInt32(0, v.S)
+	b.WriteUint32(4, v.Flags)
+
+	return nil
+}
+
+func (v *datagramSocketWithCtxNodeGetFlagsResponse) NMarshal(b []byte, h []_zx.HandleDisposition) error {
+	m := _bindings.NewNMarshaler(b, h)
+	mb, err := m.AllocateBlock(datagramSocketWithCtxNodeGetFlagsResponse_Inline_Size)
+	if err != nil {
+		return err
+	}
+	return v.MarshalWrite(&m, mb)
 }
 
 type datagramSocketWithCtxNodeSetFlagsRequest struct {
@@ -525,10 +1376,27 @@ type datagramSocketWithCtxNodeSetFlagsRequest struct {
 	Flags uint32   `fidl_offset_v1:"0"`
 }
 
+var datagramSocketWithCtxNodeSetFlagsRequest_Inline_Size int = 8
+
 var _mdatagramSocketWithCtxNodeSetFlagsRequest = _bindings.CreateLazyMarshaler(datagramSocketWithCtxNodeSetFlagsRequest{})
 
 func (msg *datagramSocketWithCtxNodeSetFlagsRequest) Marshaler() _bindings.Marshaler {
 	return _mdatagramSocketWithCtxNodeSetFlagsRequest
+}
+
+func (v *datagramSocketWithCtxNodeSetFlagsRequest) MarshalWrite(m *_bindings.NMarshaler, b _bindings.MarshalBlock) error {
+	b.WriteUint32(0, v.Flags)
+
+	return nil
+}
+
+func (v *datagramSocketWithCtxNodeSetFlagsRequest) NMarshal(b []byte, h []_zx.HandleDisposition) error {
+	m := _bindings.NewNMarshaler(b, h)
+	mb, err := m.AllocateBlock(datagramSocketWithCtxNodeSetFlagsRequest_Inline_Size)
+	if err != nil {
+		return err
+	}
+	return v.MarshalWrite(&m, mb)
 }
 
 type datagramSocketWithCtxNodeSetFlagsResponse struct {
@@ -536,10 +1404,27 @@ type datagramSocketWithCtxNodeSetFlagsResponse struct {
 	S int32    `fidl_offset_v1:"0"`
 }
 
+var datagramSocketWithCtxNodeSetFlagsResponse_Inline_Size int = 8
+
 var _mdatagramSocketWithCtxNodeSetFlagsResponse = _bindings.CreateLazyMarshaler(datagramSocketWithCtxNodeSetFlagsResponse{})
 
 func (msg *datagramSocketWithCtxNodeSetFlagsResponse) Marshaler() _bindings.Marshaler {
 	return _mdatagramSocketWithCtxNodeSetFlagsResponse
+}
+
+func (v *datagramSocketWithCtxNodeSetFlagsResponse) MarshalWrite(m *_bindings.NMarshaler, b _bindings.MarshalBlock) error {
+	b.WriteInt32(0, v.S)
+
+	return nil
+}
+
+func (v *datagramSocketWithCtxNodeSetFlagsResponse) NMarshal(b []byte, h []_zx.HandleDisposition) error {
+	m := _bindings.NewNMarshaler(b, h)
+	mb, err := m.AllocateBlock(datagramSocketWithCtxNodeSetFlagsResponse_Inline_Size)
+	if err != nil {
+		return err
+	}
+	return v.MarshalWrite(&m, mb)
 }
 
 type datagramSocketWithCtxBindRequest struct {
@@ -547,10 +1432,33 @@ type datagramSocketWithCtxBindRequest struct {
 	Addr []uint8  `fidl_offset_v1:"0" fidl_bounds:"128"`
 }
 
+var datagramSocketWithCtxBindRequest_Inline_Size int = 16
+
 var _mdatagramSocketWithCtxBindRequest = _bindings.CreateLazyMarshaler(datagramSocketWithCtxBindRequest{})
 
 func (msg *datagramSocketWithCtxBindRequest) Marshaler() _bindings.Marshaler {
 	return _mdatagramSocketWithCtxBindRequest
+}
+
+func (v *datagramSocketWithCtxBindRequest) MarshalWrite(m *_bindings.NMarshaler, b _bindings.MarshalBlock) error {
+	b.WritePresentVectorHeader(0, len(v.Addr))
+	var1 := 1
+	var0, err := m.AllocateBlock(len(v.Addr) * var1)
+	if err != nil {
+		return err
+	}
+	var0.WriteBytes(0, []byte(v.Addr))
+
+	return nil
+}
+
+func (v *datagramSocketWithCtxBindRequest) NMarshal(b []byte, h []_zx.HandleDisposition) error {
+	m := _bindings.NewNMarshaler(b, h)
+	mb, err := m.AllocateBlock(datagramSocketWithCtxBindRequest_Inline_Size)
+	if err != nil {
+		return err
+	}
+	return v.MarshalWrite(&m, mb)
 }
 
 type datagramSocketWithCtxBindResponse struct {
@@ -558,10 +1466,27 @@ type datagramSocketWithCtxBindResponse struct {
 	Result BaseSocketBindResult `fidl_offset_v1:"0"`
 }
 
+var datagramSocketWithCtxBindResponse_Inline_Size int = 24
+
 var _mdatagramSocketWithCtxBindResponse = _bindings.CreateLazyMarshaler(datagramSocketWithCtxBindResponse{})
 
 func (msg *datagramSocketWithCtxBindResponse) Marshaler() _bindings.Marshaler {
 	return _mdatagramSocketWithCtxBindResponse
+}
+
+func (v *datagramSocketWithCtxBindResponse) MarshalWrite(m *_bindings.NMarshaler, b _bindings.MarshalBlock) error {
+	v.Result.MarshalWrite(m, b)
+
+	return nil
+}
+
+func (v *datagramSocketWithCtxBindResponse) NMarshal(b []byte, h []_zx.HandleDisposition) error {
+	m := _bindings.NewNMarshaler(b, h)
+	mb, err := m.AllocateBlock(datagramSocketWithCtxBindResponse_Inline_Size)
+	if err != nil {
+		return err
+	}
+	return v.MarshalWrite(&m, mb)
 }
 
 type datagramSocketWithCtxConnectRequest struct {
@@ -569,10 +1494,33 @@ type datagramSocketWithCtxConnectRequest struct {
 	Addr []uint8  `fidl_offset_v1:"0" fidl_bounds:"128"`
 }
 
+var datagramSocketWithCtxConnectRequest_Inline_Size int = 16
+
 var _mdatagramSocketWithCtxConnectRequest = _bindings.CreateLazyMarshaler(datagramSocketWithCtxConnectRequest{})
 
 func (msg *datagramSocketWithCtxConnectRequest) Marshaler() _bindings.Marshaler {
 	return _mdatagramSocketWithCtxConnectRequest
+}
+
+func (v *datagramSocketWithCtxConnectRequest) MarshalWrite(m *_bindings.NMarshaler, b _bindings.MarshalBlock) error {
+	b.WritePresentVectorHeader(0, len(v.Addr))
+	var1 := 1
+	var0, err := m.AllocateBlock(len(v.Addr) * var1)
+	if err != nil {
+		return err
+	}
+	var0.WriteBytes(0, []byte(v.Addr))
+
+	return nil
+}
+
+func (v *datagramSocketWithCtxConnectRequest) NMarshal(b []byte, h []_zx.HandleDisposition) error {
+	m := _bindings.NewNMarshaler(b, h)
+	mb, err := m.AllocateBlock(datagramSocketWithCtxConnectRequest_Inline_Size)
+	if err != nil {
+		return err
+	}
+	return v.MarshalWrite(&m, mb)
 }
 
 type datagramSocketWithCtxConnectResponse struct {
@@ -580,10 +1528,27 @@ type datagramSocketWithCtxConnectResponse struct {
 	Result BaseSocketConnectResult `fidl_offset_v1:"0"`
 }
 
+var datagramSocketWithCtxConnectResponse_Inline_Size int = 24
+
 var _mdatagramSocketWithCtxConnectResponse = _bindings.CreateLazyMarshaler(datagramSocketWithCtxConnectResponse{})
 
 func (msg *datagramSocketWithCtxConnectResponse) Marshaler() _bindings.Marshaler {
 	return _mdatagramSocketWithCtxConnectResponse
+}
+
+func (v *datagramSocketWithCtxConnectResponse) MarshalWrite(m *_bindings.NMarshaler, b _bindings.MarshalBlock) error {
+	v.Result.MarshalWrite(m, b)
+
+	return nil
+}
+
+func (v *datagramSocketWithCtxConnectResponse) NMarshal(b []byte, h []_zx.HandleDisposition) error {
+	m := _bindings.NewNMarshaler(b, h)
+	mb, err := m.AllocateBlock(datagramSocketWithCtxConnectResponse_Inline_Size)
+	if err != nil {
+		return err
+	}
+	return v.MarshalWrite(&m, mb)
 }
 
 type datagramSocketWithCtxGetSockNameResponse struct {
@@ -591,10 +1556,27 @@ type datagramSocketWithCtxGetSockNameResponse struct {
 	Result BaseSocketGetSockNameResult `fidl_offset_v1:"0"`
 }
 
+var datagramSocketWithCtxGetSockNameResponse_Inline_Size int = 24
+
 var _mdatagramSocketWithCtxGetSockNameResponse = _bindings.CreateLazyMarshaler(datagramSocketWithCtxGetSockNameResponse{})
 
 func (msg *datagramSocketWithCtxGetSockNameResponse) Marshaler() _bindings.Marshaler {
 	return _mdatagramSocketWithCtxGetSockNameResponse
+}
+
+func (v *datagramSocketWithCtxGetSockNameResponse) MarshalWrite(m *_bindings.NMarshaler, b _bindings.MarshalBlock) error {
+	v.Result.MarshalWrite(m, b)
+
+	return nil
+}
+
+func (v *datagramSocketWithCtxGetSockNameResponse) NMarshal(b []byte, h []_zx.HandleDisposition) error {
+	m := _bindings.NewNMarshaler(b, h)
+	mb, err := m.AllocateBlock(datagramSocketWithCtxGetSockNameResponse_Inline_Size)
+	if err != nil {
+		return err
+	}
+	return v.MarshalWrite(&m, mb)
 }
 
 type datagramSocketWithCtxGetPeerNameResponse struct {
@@ -602,10 +1584,27 @@ type datagramSocketWithCtxGetPeerNameResponse struct {
 	Result BaseSocketGetPeerNameResult `fidl_offset_v1:"0"`
 }
 
+var datagramSocketWithCtxGetPeerNameResponse_Inline_Size int = 24
+
 var _mdatagramSocketWithCtxGetPeerNameResponse = _bindings.CreateLazyMarshaler(datagramSocketWithCtxGetPeerNameResponse{})
 
 func (msg *datagramSocketWithCtxGetPeerNameResponse) Marshaler() _bindings.Marshaler {
 	return _mdatagramSocketWithCtxGetPeerNameResponse
+}
+
+func (v *datagramSocketWithCtxGetPeerNameResponse) MarshalWrite(m *_bindings.NMarshaler, b _bindings.MarshalBlock) error {
+	v.Result.MarshalWrite(m, b)
+
+	return nil
+}
+
+func (v *datagramSocketWithCtxGetPeerNameResponse) NMarshal(b []byte, h []_zx.HandleDisposition) error {
+	m := _bindings.NewNMarshaler(b, h)
+	mb, err := m.AllocateBlock(datagramSocketWithCtxGetPeerNameResponse_Inline_Size)
+	if err != nil {
+		return err
+	}
+	return v.MarshalWrite(&m, mb)
 }
 
 type datagramSocketWithCtxSetSockOptRequest struct {
@@ -615,10 +1614,35 @@ type datagramSocketWithCtxSetSockOptRequest struct {
 	Optval  []uint8  `fidl_offset_v1:"8" fidl_bounds:"900"`
 }
 
+var datagramSocketWithCtxSetSockOptRequest_Inline_Size int = 24
+
 var _mdatagramSocketWithCtxSetSockOptRequest = _bindings.CreateLazyMarshaler(datagramSocketWithCtxSetSockOptRequest{})
 
 func (msg *datagramSocketWithCtxSetSockOptRequest) Marshaler() _bindings.Marshaler {
 	return _mdatagramSocketWithCtxSetSockOptRequest
+}
+
+func (v *datagramSocketWithCtxSetSockOptRequest) MarshalWrite(m *_bindings.NMarshaler, b _bindings.MarshalBlock) error {
+	b.WriteInt16(0, v.Level)
+	b.WriteInt16(2, v.Optname)
+	b.WritePresentVectorHeader(8, len(v.Optval))
+	var1 := 1
+	var0, err := m.AllocateBlock(len(v.Optval) * var1)
+	if err != nil {
+		return err
+	}
+	var0.WriteBytes(0, []byte(v.Optval))
+
+	return nil
+}
+
+func (v *datagramSocketWithCtxSetSockOptRequest) NMarshal(b []byte, h []_zx.HandleDisposition) error {
+	m := _bindings.NewNMarshaler(b, h)
+	mb, err := m.AllocateBlock(datagramSocketWithCtxSetSockOptRequest_Inline_Size)
+	if err != nil {
+		return err
+	}
+	return v.MarshalWrite(&m, mb)
 }
 
 type datagramSocketWithCtxSetSockOptResponse struct {
@@ -626,10 +1650,27 @@ type datagramSocketWithCtxSetSockOptResponse struct {
 	Result BaseSocketSetSockOptResult `fidl_offset_v1:"0"`
 }
 
+var datagramSocketWithCtxSetSockOptResponse_Inline_Size int = 24
+
 var _mdatagramSocketWithCtxSetSockOptResponse = _bindings.CreateLazyMarshaler(datagramSocketWithCtxSetSockOptResponse{})
 
 func (msg *datagramSocketWithCtxSetSockOptResponse) Marshaler() _bindings.Marshaler {
 	return _mdatagramSocketWithCtxSetSockOptResponse
+}
+
+func (v *datagramSocketWithCtxSetSockOptResponse) MarshalWrite(m *_bindings.NMarshaler, b _bindings.MarshalBlock) error {
+	v.Result.MarshalWrite(m, b)
+
+	return nil
+}
+
+func (v *datagramSocketWithCtxSetSockOptResponse) NMarshal(b []byte, h []_zx.HandleDisposition) error {
+	m := _bindings.NewNMarshaler(b, h)
+	mb, err := m.AllocateBlock(datagramSocketWithCtxSetSockOptResponse_Inline_Size)
+	if err != nil {
+		return err
+	}
+	return v.MarshalWrite(&m, mb)
 }
 
 type datagramSocketWithCtxGetSockOptRequest struct {
@@ -638,10 +1679,28 @@ type datagramSocketWithCtxGetSockOptRequest struct {
 	Optname int16    `fidl_offset_v1:"2"`
 }
 
+var datagramSocketWithCtxGetSockOptRequest_Inline_Size int = 8
+
 var _mdatagramSocketWithCtxGetSockOptRequest = _bindings.CreateLazyMarshaler(datagramSocketWithCtxGetSockOptRequest{})
 
 func (msg *datagramSocketWithCtxGetSockOptRequest) Marshaler() _bindings.Marshaler {
 	return _mdatagramSocketWithCtxGetSockOptRequest
+}
+
+func (v *datagramSocketWithCtxGetSockOptRequest) MarshalWrite(m *_bindings.NMarshaler, b _bindings.MarshalBlock) error {
+	b.WriteInt16(0, v.Level)
+	b.WriteInt16(2, v.Optname)
+
+	return nil
+}
+
+func (v *datagramSocketWithCtxGetSockOptRequest) NMarshal(b []byte, h []_zx.HandleDisposition) error {
+	m := _bindings.NewNMarshaler(b, h)
+	mb, err := m.AllocateBlock(datagramSocketWithCtxGetSockOptRequest_Inline_Size)
+	if err != nil {
+		return err
+	}
+	return v.MarshalWrite(&m, mb)
 }
 
 type datagramSocketWithCtxGetSockOptResponse struct {
@@ -649,10 +1708,27 @@ type datagramSocketWithCtxGetSockOptResponse struct {
 	Result BaseSocketGetSockOptResult `fidl_offset_v1:"0"`
 }
 
+var datagramSocketWithCtxGetSockOptResponse_Inline_Size int = 24
+
 var _mdatagramSocketWithCtxGetSockOptResponse = _bindings.CreateLazyMarshaler(datagramSocketWithCtxGetSockOptResponse{})
 
 func (msg *datagramSocketWithCtxGetSockOptResponse) Marshaler() _bindings.Marshaler {
 	return _mdatagramSocketWithCtxGetSockOptResponse
+}
+
+func (v *datagramSocketWithCtxGetSockOptResponse) MarshalWrite(m *_bindings.NMarshaler, b _bindings.MarshalBlock) error {
+	v.Result.MarshalWrite(m, b)
+
+	return nil
+}
+
+func (v *datagramSocketWithCtxGetSockOptResponse) NMarshal(b []byte, h []_zx.HandleDisposition) error {
+	m := _bindings.NewNMarshaler(b, h)
+	mb, err := m.AllocateBlock(datagramSocketWithCtxGetSockOptResponse_Inline_Size)
+	if err != nil {
+		return err
+	}
+	return v.MarshalWrite(&m, mb)
 }
 
 type datagramSocketWithCtxShutdownRequest struct {
@@ -660,10 +1736,27 @@ type datagramSocketWithCtxShutdownRequest struct {
 	How int16    `fidl_offset_v1:"0"`
 }
 
+var datagramSocketWithCtxShutdownRequest_Inline_Size int = 8
+
 var _mdatagramSocketWithCtxShutdownRequest = _bindings.CreateLazyMarshaler(datagramSocketWithCtxShutdownRequest{})
 
 func (msg *datagramSocketWithCtxShutdownRequest) Marshaler() _bindings.Marshaler {
 	return _mdatagramSocketWithCtxShutdownRequest
+}
+
+func (v *datagramSocketWithCtxShutdownRequest) MarshalWrite(m *_bindings.NMarshaler, b _bindings.MarshalBlock) error {
+	b.WriteInt16(0, v.How)
+
+	return nil
+}
+
+func (v *datagramSocketWithCtxShutdownRequest) NMarshal(b []byte, h []_zx.HandleDisposition) error {
+	m := _bindings.NewNMarshaler(b, h)
+	mb, err := m.AllocateBlock(datagramSocketWithCtxShutdownRequest_Inline_Size)
+	if err != nil {
+		return err
+	}
+	return v.MarshalWrite(&m, mb)
 }
 
 type datagramSocketWithCtxShutdownResponse struct {
@@ -671,10 +1764,27 @@ type datagramSocketWithCtxShutdownResponse struct {
 	Result DatagramSocketShutdownResult `fidl_offset_v1:"0"`
 }
 
+var datagramSocketWithCtxShutdownResponse_Inline_Size int = 24
+
 var _mdatagramSocketWithCtxShutdownResponse = _bindings.CreateLazyMarshaler(datagramSocketWithCtxShutdownResponse{})
 
 func (msg *datagramSocketWithCtxShutdownResponse) Marshaler() _bindings.Marshaler {
 	return _mdatagramSocketWithCtxShutdownResponse
+}
+
+func (v *datagramSocketWithCtxShutdownResponse) MarshalWrite(m *_bindings.NMarshaler, b _bindings.MarshalBlock) error {
+	v.Result.MarshalWrite(m, b)
+
+	return nil
+}
+
+func (v *datagramSocketWithCtxShutdownResponse) NMarshal(b []byte, h []_zx.HandleDisposition) error {
+	m := _bindings.NewNMarshaler(b, h)
+	mb, err := m.AllocateBlock(datagramSocketWithCtxShutdownResponse_Inline_Size)
+	if err != nil {
+		return err
+	}
+	return v.MarshalWrite(&m, mb)
 }
 
 type datagramSocketWithCtxRecvMsgRequest struct {
@@ -685,10 +1795,30 @@ type datagramSocketWithCtxRecvMsgRequest struct {
 	Flags      int16    `fidl_offset_v1:"12"`
 }
 
+var datagramSocketWithCtxRecvMsgRequest_Inline_Size int = 16
+
 var _mdatagramSocketWithCtxRecvMsgRequest = _bindings.CreateLazyMarshaler(datagramSocketWithCtxRecvMsgRequest{})
 
 func (msg *datagramSocketWithCtxRecvMsgRequest) Marshaler() _bindings.Marshaler {
 	return _mdatagramSocketWithCtxRecvMsgRequest
+}
+
+func (v *datagramSocketWithCtxRecvMsgRequest) MarshalWrite(m *_bindings.NMarshaler, b _bindings.MarshalBlock) error {
+	b.WriteUint32(0, v.AddrLen)
+	b.WriteUint32(4, v.DataLen)
+	b.WriteUint32(8, v.ControlLen)
+	b.WriteInt16(12, v.Flags)
+
+	return nil
+}
+
+func (v *datagramSocketWithCtxRecvMsgRequest) NMarshal(b []byte, h []_zx.HandleDisposition) error {
+	m := _bindings.NewNMarshaler(b, h)
+	mb, err := m.AllocateBlock(datagramSocketWithCtxRecvMsgRequest_Inline_Size)
+	if err != nil {
+		return err
+	}
+	return v.MarshalWrite(&m, mb)
 }
 
 type datagramSocketWithCtxRecvMsgResponse struct {
@@ -696,10 +1826,27 @@ type datagramSocketWithCtxRecvMsgResponse struct {
 	Result DatagramSocketRecvMsgResult `fidl_offset_v1:"0"`
 }
 
+var datagramSocketWithCtxRecvMsgResponse_Inline_Size int = 24
+
 var _mdatagramSocketWithCtxRecvMsgResponse = _bindings.CreateLazyMarshaler(datagramSocketWithCtxRecvMsgResponse{})
 
 func (msg *datagramSocketWithCtxRecvMsgResponse) Marshaler() _bindings.Marshaler {
 	return _mdatagramSocketWithCtxRecvMsgResponse
+}
+
+func (v *datagramSocketWithCtxRecvMsgResponse) MarshalWrite(m *_bindings.NMarshaler, b _bindings.MarshalBlock) error {
+	v.Result.MarshalWrite(m, b)
+
+	return nil
+}
+
+func (v *datagramSocketWithCtxRecvMsgResponse) NMarshal(b []byte, h []_zx.HandleDisposition) error {
+	m := _bindings.NewNMarshaler(b, h)
+	mb, err := m.AllocateBlock(datagramSocketWithCtxRecvMsgResponse_Inline_Size)
+	if err != nil {
+		return err
+	}
+	return v.MarshalWrite(&m, mb)
 }
 
 type datagramSocketWithCtxSendMsgRequest struct {
@@ -710,10 +1857,56 @@ type datagramSocketWithCtxSendMsgRequest struct {
 	Flags   int16     `fidl_offset_v1:"48"`
 }
 
+var datagramSocketWithCtxSendMsgRequest_Inline_Size int = 56
+
 var _mdatagramSocketWithCtxSendMsgRequest = _bindings.CreateLazyMarshaler(datagramSocketWithCtxSendMsgRequest{})
 
 func (msg *datagramSocketWithCtxSendMsgRequest) Marshaler() _bindings.Marshaler {
 	return _mdatagramSocketWithCtxSendMsgRequest
+}
+
+func (v *datagramSocketWithCtxSendMsgRequest) MarshalWrite(m *_bindings.NMarshaler, b _bindings.MarshalBlock) error {
+	b.WritePresentVectorHeader(0, len(v.Addr))
+	var1 := 1
+	var0, err := m.AllocateBlock(len(v.Addr) * var1)
+	if err != nil {
+		return err
+	}
+	var0.WriteBytes(0, []byte(v.Addr))
+	b.WritePresentVectorHeader(16, len(v.Data))
+	var3 := 16
+	var2, err := m.AllocateBlock(len(v.Data) * var3)
+	if err != nil {
+		return err
+	}
+	for var4 := 0; var4 < len(v.Data); var4++ {
+		var2.WritePresentVectorHeader(var4*var3, len(v.Data[var4]))
+		var6 := 1
+		var5, err := m.AllocateBlock(len(v.Data[var4]) * var6)
+		if err != nil {
+			return err
+		}
+		var5.WriteBytes(0, []byte(v.Data[var4]))
+	}
+	b.WritePresentVectorHeader(32, len(v.Control))
+	var8 := 1
+	var7, err := m.AllocateBlock(len(v.Control) * var8)
+	if err != nil {
+		return err
+	}
+	var7.WriteBytes(0, []byte(v.Control))
+	b.WriteInt16(48, v.Flags)
+
+	return nil
+}
+
+func (v *datagramSocketWithCtxSendMsgRequest) NMarshal(b []byte, h []_zx.HandleDisposition) error {
+	m := _bindings.NewNMarshaler(b, h)
+	mb, err := m.AllocateBlock(datagramSocketWithCtxSendMsgRequest_Inline_Size)
+	if err != nil {
+		return err
+	}
+	return v.MarshalWrite(&m, mb)
 }
 
 type datagramSocketWithCtxSendMsgResponse struct {
@@ -721,10 +1914,27 @@ type datagramSocketWithCtxSendMsgResponse struct {
 	Result DatagramSocketSendMsgResult `fidl_offset_v1:"0"`
 }
 
+var datagramSocketWithCtxSendMsgResponse_Inline_Size int = 24
+
 var _mdatagramSocketWithCtxSendMsgResponse = _bindings.CreateLazyMarshaler(datagramSocketWithCtxSendMsgResponse{})
 
 func (msg *datagramSocketWithCtxSendMsgResponse) Marshaler() _bindings.Marshaler {
 	return _mdatagramSocketWithCtxSendMsgResponse
+}
+
+func (v *datagramSocketWithCtxSendMsgResponse) MarshalWrite(m *_bindings.NMarshaler, b _bindings.MarshalBlock) error {
+	v.Result.MarshalWrite(m, b)
+
+	return nil
+}
+
+func (v *datagramSocketWithCtxSendMsgResponse) NMarshal(b []byte, h []_zx.HandleDisposition) error {
+	m := _bindings.NewNMarshaler(b, h)
+	mb, err := m.AllocateBlock(datagramSocketWithCtxSendMsgResponse_Inline_Size)
+	if err != nil {
+		return err
+	}
+	return v.MarshalWrite(&m, mb)
 }
 
 type datagramSocketWithCtxSendMsg2Request struct {
@@ -735,10 +1945,48 @@ type datagramSocketWithCtxSendMsg2Request struct {
 	Flags   int16    `fidl_offset_v1:"48"`
 }
 
+var datagramSocketWithCtxSendMsg2Request_Inline_Size int = 56
+
 var _mdatagramSocketWithCtxSendMsg2Request = _bindings.CreateLazyMarshaler(datagramSocketWithCtxSendMsg2Request{})
 
 func (msg *datagramSocketWithCtxSendMsg2Request) Marshaler() _bindings.Marshaler {
 	return _mdatagramSocketWithCtxSendMsg2Request
+}
+
+func (v *datagramSocketWithCtxSendMsg2Request) MarshalWrite(m *_bindings.NMarshaler, b _bindings.MarshalBlock) error {
+	b.WritePresentVectorHeader(0, len(v.Addr))
+	var1 := 1
+	var0, err := m.AllocateBlock(len(v.Addr) * var1)
+	if err != nil {
+		return err
+	}
+	var0.WriteBytes(0, []byte(v.Addr))
+	b.WritePresentVectorHeader(16, len(v.Data))
+	var3 := 1
+	var2, err := m.AllocateBlock(len(v.Data) * var3)
+	if err != nil {
+		return err
+	}
+	var2.WriteBytes(0, []byte(v.Data))
+	b.WritePresentVectorHeader(32, len(v.Control))
+	var5 := 1
+	var4, err := m.AllocateBlock(len(v.Control) * var5)
+	if err != nil {
+		return err
+	}
+	var4.WriteBytes(0, []byte(v.Control))
+	b.WriteInt16(48, v.Flags)
+
+	return nil
+}
+
+func (v *datagramSocketWithCtxSendMsg2Request) NMarshal(b []byte, h []_zx.HandleDisposition) error {
+	m := _bindings.NewNMarshaler(b, h)
+	mb, err := m.AllocateBlock(datagramSocketWithCtxSendMsg2Request_Inline_Size)
+	if err != nil {
+		return err
+	}
+	return v.MarshalWrite(&m, mb)
 }
 
 type datagramSocketWithCtxSendMsg2Response struct {
@@ -746,10 +1994,27 @@ type datagramSocketWithCtxSendMsg2Response struct {
 	Result DatagramSocketSendMsg2Result `fidl_offset_v1:"0"`
 }
 
+var datagramSocketWithCtxSendMsg2Response_Inline_Size int = 24
+
 var _mdatagramSocketWithCtxSendMsg2Response = _bindings.CreateLazyMarshaler(datagramSocketWithCtxSendMsg2Response{})
 
 func (msg *datagramSocketWithCtxSendMsg2Response) Marshaler() _bindings.Marshaler {
 	return _mdatagramSocketWithCtxSendMsg2Response
+}
+
+func (v *datagramSocketWithCtxSendMsg2Response) MarshalWrite(m *_bindings.NMarshaler, b _bindings.MarshalBlock) error {
+	v.Result.MarshalWrite(m, b)
+
+	return nil
+}
+
+func (v *datagramSocketWithCtxSendMsg2Response) NMarshal(b []byte, h []_zx.HandleDisposition) error {
+	m := _bindings.NewNMarshaler(b, h)
+	mb, err := m.AllocateBlock(datagramSocketWithCtxSendMsg2Response_Inline_Size)
+	if err != nil {
+		return err
+	}
+	return v.MarshalWrite(&m, mb)
 }
 
 type streamSocketWithCtxCloneRequest struct {
@@ -758,10 +2023,31 @@ type streamSocketWithCtxCloneRequest struct {
 	Object fuchsiaio.NodeWithCtxInterfaceRequest `fidl_offset_v1:"4" fidl_handle_subtype:"4" fidl_bounds:"0"`
 }
 
+var streamSocketWithCtxCloneRequest_Inline_Size int = 8
+
 var _mstreamSocketWithCtxCloneRequest = _bindings.CreateLazyMarshaler(streamSocketWithCtxCloneRequest{})
 
 func (msg *streamSocketWithCtxCloneRequest) Marshaler() _bindings.Marshaler {
 	return _mstreamSocketWithCtxCloneRequest
+}
+
+func (v *streamSocketWithCtxCloneRequest) MarshalWrite(m *_bindings.NMarshaler, b _bindings.MarshalBlock) error {
+	b.WriteUint32(0, v.Flags)
+	if err := m.AppendHandle(_zx.Handle(v.Object.Channel), _bindings.ProtocolRights, _zx.ObjectTypeChannel); err != nil {
+		return err
+	}
+	b.WritePresentHandle(4)
+
+	return nil
+}
+
+func (v *streamSocketWithCtxCloneRequest) NMarshal(b []byte, h []_zx.HandleDisposition) error {
+	m := _bindings.NewNMarshaler(b, h)
+	mb, err := m.AllocateBlock(streamSocketWithCtxCloneRequest_Inline_Size)
+	if err != nil {
+		return err
+	}
+	return v.MarshalWrite(&m, mb)
 }
 
 type streamSocketWithCtxCloseResponse struct {
@@ -769,10 +2055,27 @@ type streamSocketWithCtxCloseResponse struct {
 	S int32    `fidl_offset_v1:"0"`
 }
 
+var streamSocketWithCtxCloseResponse_Inline_Size int = 8
+
 var _mstreamSocketWithCtxCloseResponse = _bindings.CreateLazyMarshaler(streamSocketWithCtxCloseResponse{})
 
 func (msg *streamSocketWithCtxCloseResponse) Marshaler() _bindings.Marshaler {
 	return _mstreamSocketWithCtxCloseResponse
+}
+
+func (v *streamSocketWithCtxCloseResponse) MarshalWrite(m *_bindings.NMarshaler, b _bindings.MarshalBlock) error {
+	b.WriteInt32(0, v.S)
+
+	return nil
+}
+
+func (v *streamSocketWithCtxCloseResponse) NMarshal(b []byte, h []_zx.HandleDisposition) error {
+	m := _bindings.NewNMarshaler(b, h)
+	mb, err := m.AllocateBlock(streamSocketWithCtxCloseResponse_Inline_Size)
+	if err != nil {
+		return err
+	}
+	return v.MarshalWrite(&m, mb)
 }
 
 type streamSocketWithCtxDescribeResponse struct {
@@ -780,10 +2083,27 @@ type streamSocketWithCtxDescribeResponse struct {
 	Info fuchsiaio.NodeInfo `fidl_offset_v1:"0"`
 }
 
+var streamSocketWithCtxDescribeResponse_Inline_Size int = 24
+
 var _mstreamSocketWithCtxDescribeResponse = _bindings.CreateLazyMarshaler(streamSocketWithCtxDescribeResponse{})
 
 func (msg *streamSocketWithCtxDescribeResponse) Marshaler() _bindings.Marshaler {
 	return _mstreamSocketWithCtxDescribeResponse
+}
+
+func (v *streamSocketWithCtxDescribeResponse) MarshalWrite(m *_bindings.NMarshaler, b _bindings.MarshalBlock) error {
+	v.Info.MarshalWrite(m, b)
+
+	return nil
+}
+
+func (v *streamSocketWithCtxDescribeResponse) NMarshal(b []byte, h []_zx.HandleDisposition) error {
+	m := _bindings.NewNMarshaler(b, h)
+	mb, err := m.AllocateBlock(streamSocketWithCtxDescribeResponse_Inline_Size)
+	if err != nil {
+		return err
+	}
+	return v.MarshalWrite(&m, mb)
 }
 
 type streamSocketWithCtxOnOpenResponse struct {
@@ -792,10 +2112,33 @@ type streamSocketWithCtxOnOpenResponse struct {
 	Info *fuchsiaio.NodeInfo `fidl_offset_v1:"8"`
 }
 
+var streamSocketWithCtxOnOpenResponse_Inline_Size int = 32
+
 var _mstreamSocketWithCtxOnOpenResponse = _bindings.CreateLazyMarshaler(streamSocketWithCtxOnOpenResponse{})
 
 func (msg *streamSocketWithCtxOnOpenResponse) Marshaler() _bindings.Marshaler {
 	return _mstreamSocketWithCtxOnOpenResponse
+}
+
+func (v *streamSocketWithCtxOnOpenResponse) MarshalWrite(m *_bindings.NMarshaler, b _bindings.MarshalBlock) error {
+	b.WriteInt32(0, v.S)
+	if v.Info == nil {
+		b.WriteUint64(8, 0)
+		b.WriteNilEnvelope((8 + 8))
+	} else {
+		v.Info.MarshalWrite(m, b[8:])
+	}
+
+	return nil
+}
+
+func (v *streamSocketWithCtxOnOpenResponse) NMarshal(b []byte, h []_zx.HandleDisposition) error {
+	m := _bindings.NewNMarshaler(b, h)
+	mb, err := m.AllocateBlock(streamSocketWithCtxOnOpenResponse_Inline_Size)
+	if err != nil {
+		return err
+	}
+	return v.MarshalWrite(&m, mb)
 }
 
 type streamSocketWithCtxSyncResponse struct {
@@ -803,10 +2146,27 @@ type streamSocketWithCtxSyncResponse struct {
 	S int32    `fidl_offset_v1:"0"`
 }
 
+var streamSocketWithCtxSyncResponse_Inline_Size int = 8
+
 var _mstreamSocketWithCtxSyncResponse = _bindings.CreateLazyMarshaler(streamSocketWithCtxSyncResponse{})
 
 func (msg *streamSocketWithCtxSyncResponse) Marshaler() _bindings.Marshaler {
 	return _mstreamSocketWithCtxSyncResponse
+}
+
+func (v *streamSocketWithCtxSyncResponse) MarshalWrite(m *_bindings.NMarshaler, b _bindings.MarshalBlock) error {
+	b.WriteInt32(0, v.S)
+
+	return nil
+}
+
+func (v *streamSocketWithCtxSyncResponse) NMarshal(b []byte, h []_zx.HandleDisposition) error {
+	m := _bindings.NewNMarshaler(b, h)
+	mb, err := m.AllocateBlock(streamSocketWithCtxSyncResponse_Inline_Size)
+	if err != nil {
+		return err
+	}
+	return v.MarshalWrite(&m, mb)
 }
 
 type streamSocketWithCtxGetAttrResponse struct {
@@ -815,10 +2175,28 @@ type streamSocketWithCtxGetAttrResponse struct {
 	Attributes fuchsiaio.NodeAttributes `fidl_offset_v1:"8"`
 }
 
+var streamSocketWithCtxGetAttrResponse_Inline_Size int = 64
+
 var _mstreamSocketWithCtxGetAttrResponse = _bindings.CreateLazyMarshaler(streamSocketWithCtxGetAttrResponse{})
 
 func (msg *streamSocketWithCtxGetAttrResponse) Marshaler() _bindings.Marshaler {
 	return _mstreamSocketWithCtxGetAttrResponse
+}
+
+func (v *streamSocketWithCtxGetAttrResponse) MarshalWrite(m *_bindings.NMarshaler, b _bindings.MarshalBlock) error {
+	b.WriteInt32(0, v.S)
+	v.Attributes.MarshalWrite(m, b[8:])
+
+	return nil
+}
+
+func (v *streamSocketWithCtxGetAttrResponse) NMarshal(b []byte, h []_zx.HandleDisposition) error {
+	m := _bindings.NewNMarshaler(b, h)
+	mb, err := m.AllocateBlock(streamSocketWithCtxGetAttrResponse_Inline_Size)
+	if err != nil {
+		return err
+	}
+	return v.MarshalWrite(&m, mb)
 }
 
 type streamSocketWithCtxSetAttrRequest struct {
@@ -827,10 +2205,28 @@ type streamSocketWithCtxSetAttrRequest struct {
 	Attributes fuchsiaio.NodeAttributes `fidl_offset_v1:"8"`
 }
 
+var streamSocketWithCtxSetAttrRequest_Inline_Size int = 64
+
 var _mstreamSocketWithCtxSetAttrRequest = _bindings.CreateLazyMarshaler(streamSocketWithCtxSetAttrRequest{})
 
 func (msg *streamSocketWithCtxSetAttrRequest) Marshaler() _bindings.Marshaler {
 	return _mstreamSocketWithCtxSetAttrRequest
+}
+
+func (v *streamSocketWithCtxSetAttrRequest) MarshalWrite(m *_bindings.NMarshaler, b _bindings.MarshalBlock) error {
+	b.WriteUint32(0, v.Flags)
+	v.Attributes.MarshalWrite(m, b[8:])
+
+	return nil
+}
+
+func (v *streamSocketWithCtxSetAttrRequest) NMarshal(b []byte, h []_zx.HandleDisposition) error {
+	m := _bindings.NewNMarshaler(b, h)
+	mb, err := m.AllocateBlock(streamSocketWithCtxSetAttrRequest_Inline_Size)
+	if err != nil {
+		return err
+	}
+	return v.MarshalWrite(&m, mb)
 }
 
 type streamSocketWithCtxSetAttrResponse struct {
@@ -838,10 +2234,27 @@ type streamSocketWithCtxSetAttrResponse struct {
 	S int32    `fidl_offset_v1:"0"`
 }
 
+var streamSocketWithCtxSetAttrResponse_Inline_Size int = 8
+
 var _mstreamSocketWithCtxSetAttrResponse = _bindings.CreateLazyMarshaler(streamSocketWithCtxSetAttrResponse{})
 
 func (msg *streamSocketWithCtxSetAttrResponse) Marshaler() _bindings.Marshaler {
 	return _mstreamSocketWithCtxSetAttrResponse
+}
+
+func (v *streamSocketWithCtxSetAttrResponse) MarshalWrite(m *_bindings.NMarshaler, b _bindings.MarshalBlock) error {
+	b.WriteInt32(0, v.S)
+
+	return nil
+}
+
+func (v *streamSocketWithCtxSetAttrResponse) NMarshal(b []byte, h []_zx.HandleDisposition) error {
+	m := _bindings.NewNMarshaler(b, h)
+	mb, err := m.AllocateBlock(streamSocketWithCtxSetAttrResponse_Inline_Size)
+	if err != nil {
+		return err
+	}
+	return v.MarshalWrite(&m, mb)
 }
 
 type streamSocketWithCtxNodeGetFlagsResponse struct {
@@ -850,10 +2263,28 @@ type streamSocketWithCtxNodeGetFlagsResponse struct {
 	Flags uint32   `fidl_offset_v1:"4"`
 }
 
+var streamSocketWithCtxNodeGetFlagsResponse_Inline_Size int = 8
+
 var _mstreamSocketWithCtxNodeGetFlagsResponse = _bindings.CreateLazyMarshaler(streamSocketWithCtxNodeGetFlagsResponse{})
 
 func (msg *streamSocketWithCtxNodeGetFlagsResponse) Marshaler() _bindings.Marshaler {
 	return _mstreamSocketWithCtxNodeGetFlagsResponse
+}
+
+func (v *streamSocketWithCtxNodeGetFlagsResponse) MarshalWrite(m *_bindings.NMarshaler, b _bindings.MarshalBlock) error {
+	b.WriteInt32(0, v.S)
+	b.WriteUint32(4, v.Flags)
+
+	return nil
+}
+
+func (v *streamSocketWithCtxNodeGetFlagsResponse) NMarshal(b []byte, h []_zx.HandleDisposition) error {
+	m := _bindings.NewNMarshaler(b, h)
+	mb, err := m.AllocateBlock(streamSocketWithCtxNodeGetFlagsResponse_Inline_Size)
+	if err != nil {
+		return err
+	}
+	return v.MarshalWrite(&m, mb)
 }
 
 type streamSocketWithCtxNodeSetFlagsRequest struct {
@@ -861,10 +2292,27 @@ type streamSocketWithCtxNodeSetFlagsRequest struct {
 	Flags uint32   `fidl_offset_v1:"0"`
 }
 
+var streamSocketWithCtxNodeSetFlagsRequest_Inline_Size int = 8
+
 var _mstreamSocketWithCtxNodeSetFlagsRequest = _bindings.CreateLazyMarshaler(streamSocketWithCtxNodeSetFlagsRequest{})
 
 func (msg *streamSocketWithCtxNodeSetFlagsRequest) Marshaler() _bindings.Marshaler {
 	return _mstreamSocketWithCtxNodeSetFlagsRequest
+}
+
+func (v *streamSocketWithCtxNodeSetFlagsRequest) MarshalWrite(m *_bindings.NMarshaler, b _bindings.MarshalBlock) error {
+	b.WriteUint32(0, v.Flags)
+
+	return nil
+}
+
+func (v *streamSocketWithCtxNodeSetFlagsRequest) NMarshal(b []byte, h []_zx.HandleDisposition) error {
+	m := _bindings.NewNMarshaler(b, h)
+	mb, err := m.AllocateBlock(streamSocketWithCtxNodeSetFlagsRequest_Inline_Size)
+	if err != nil {
+		return err
+	}
+	return v.MarshalWrite(&m, mb)
 }
 
 type streamSocketWithCtxNodeSetFlagsResponse struct {
@@ -872,10 +2320,27 @@ type streamSocketWithCtxNodeSetFlagsResponse struct {
 	S int32    `fidl_offset_v1:"0"`
 }
 
+var streamSocketWithCtxNodeSetFlagsResponse_Inline_Size int = 8
+
 var _mstreamSocketWithCtxNodeSetFlagsResponse = _bindings.CreateLazyMarshaler(streamSocketWithCtxNodeSetFlagsResponse{})
 
 func (msg *streamSocketWithCtxNodeSetFlagsResponse) Marshaler() _bindings.Marshaler {
 	return _mstreamSocketWithCtxNodeSetFlagsResponse
+}
+
+func (v *streamSocketWithCtxNodeSetFlagsResponse) MarshalWrite(m *_bindings.NMarshaler, b _bindings.MarshalBlock) error {
+	b.WriteInt32(0, v.S)
+
+	return nil
+}
+
+func (v *streamSocketWithCtxNodeSetFlagsResponse) NMarshal(b []byte, h []_zx.HandleDisposition) error {
+	m := _bindings.NewNMarshaler(b, h)
+	mb, err := m.AllocateBlock(streamSocketWithCtxNodeSetFlagsResponse_Inline_Size)
+	if err != nil {
+		return err
+	}
+	return v.MarshalWrite(&m, mb)
 }
 
 type streamSocketWithCtxBindRequest struct {
@@ -883,10 +2348,33 @@ type streamSocketWithCtxBindRequest struct {
 	Addr []uint8  `fidl_offset_v1:"0" fidl_bounds:"128"`
 }
 
+var streamSocketWithCtxBindRequest_Inline_Size int = 16
+
 var _mstreamSocketWithCtxBindRequest = _bindings.CreateLazyMarshaler(streamSocketWithCtxBindRequest{})
 
 func (msg *streamSocketWithCtxBindRequest) Marshaler() _bindings.Marshaler {
 	return _mstreamSocketWithCtxBindRequest
+}
+
+func (v *streamSocketWithCtxBindRequest) MarshalWrite(m *_bindings.NMarshaler, b _bindings.MarshalBlock) error {
+	b.WritePresentVectorHeader(0, len(v.Addr))
+	var1 := 1
+	var0, err := m.AllocateBlock(len(v.Addr) * var1)
+	if err != nil {
+		return err
+	}
+	var0.WriteBytes(0, []byte(v.Addr))
+
+	return nil
+}
+
+func (v *streamSocketWithCtxBindRequest) NMarshal(b []byte, h []_zx.HandleDisposition) error {
+	m := _bindings.NewNMarshaler(b, h)
+	mb, err := m.AllocateBlock(streamSocketWithCtxBindRequest_Inline_Size)
+	if err != nil {
+		return err
+	}
+	return v.MarshalWrite(&m, mb)
 }
 
 type streamSocketWithCtxBindResponse struct {
@@ -894,10 +2382,27 @@ type streamSocketWithCtxBindResponse struct {
 	Result BaseSocketBindResult `fidl_offset_v1:"0"`
 }
 
+var streamSocketWithCtxBindResponse_Inline_Size int = 24
+
 var _mstreamSocketWithCtxBindResponse = _bindings.CreateLazyMarshaler(streamSocketWithCtxBindResponse{})
 
 func (msg *streamSocketWithCtxBindResponse) Marshaler() _bindings.Marshaler {
 	return _mstreamSocketWithCtxBindResponse
+}
+
+func (v *streamSocketWithCtxBindResponse) MarshalWrite(m *_bindings.NMarshaler, b _bindings.MarshalBlock) error {
+	v.Result.MarshalWrite(m, b)
+
+	return nil
+}
+
+func (v *streamSocketWithCtxBindResponse) NMarshal(b []byte, h []_zx.HandleDisposition) error {
+	m := _bindings.NewNMarshaler(b, h)
+	mb, err := m.AllocateBlock(streamSocketWithCtxBindResponse_Inline_Size)
+	if err != nil {
+		return err
+	}
+	return v.MarshalWrite(&m, mb)
 }
 
 type streamSocketWithCtxConnectRequest struct {
@@ -905,10 +2410,33 @@ type streamSocketWithCtxConnectRequest struct {
 	Addr []uint8  `fidl_offset_v1:"0" fidl_bounds:"128"`
 }
 
+var streamSocketWithCtxConnectRequest_Inline_Size int = 16
+
 var _mstreamSocketWithCtxConnectRequest = _bindings.CreateLazyMarshaler(streamSocketWithCtxConnectRequest{})
 
 func (msg *streamSocketWithCtxConnectRequest) Marshaler() _bindings.Marshaler {
 	return _mstreamSocketWithCtxConnectRequest
+}
+
+func (v *streamSocketWithCtxConnectRequest) MarshalWrite(m *_bindings.NMarshaler, b _bindings.MarshalBlock) error {
+	b.WritePresentVectorHeader(0, len(v.Addr))
+	var1 := 1
+	var0, err := m.AllocateBlock(len(v.Addr) * var1)
+	if err != nil {
+		return err
+	}
+	var0.WriteBytes(0, []byte(v.Addr))
+
+	return nil
+}
+
+func (v *streamSocketWithCtxConnectRequest) NMarshal(b []byte, h []_zx.HandleDisposition) error {
+	m := _bindings.NewNMarshaler(b, h)
+	mb, err := m.AllocateBlock(streamSocketWithCtxConnectRequest_Inline_Size)
+	if err != nil {
+		return err
+	}
+	return v.MarshalWrite(&m, mb)
 }
 
 type streamSocketWithCtxConnectResponse struct {
@@ -916,10 +2444,27 @@ type streamSocketWithCtxConnectResponse struct {
 	Result BaseSocketConnectResult `fidl_offset_v1:"0"`
 }
 
+var streamSocketWithCtxConnectResponse_Inline_Size int = 24
+
 var _mstreamSocketWithCtxConnectResponse = _bindings.CreateLazyMarshaler(streamSocketWithCtxConnectResponse{})
 
 func (msg *streamSocketWithCtxConnectResponse) Marshaler() _bindings.Marshaler {
 	return _mstreamSocketWithCtxConnectResponse
+}
+
+func (v *streamSocketWithCtxConnectResponse) MarshalWrite(m *_bindings.NMarshaler, b _bindings.MarshalBlock) error {
+	v.Result.MarshalWrite(m, b)
+
+	return nil
+}
+
+func (v *streamSocketWithCtxConnectResponse) NMarshal(b []byte, h []_zx.HandleDisposition) error {
+	m := _bindings.NewNMarshaler(b, h)
+	mb, err := m.AllocateBlock(streamSocketWithCtxConnectResponse_Inline_Size)
+	if err != nil {
+		return err
+	}
+	return v.MarshalWrite(&m, mb)
 }
 
 type streamSocketWithCtxGetSockNameResponse struct {
@@ -927,10 +2472,27 @@ type streamSocketWithCtxGetSockNameResponse struct {
 	Result BaseSocketGetSockNameResult `fidl_offset_v1:"0"`
 }
 
+var streamSocketWithCtxGetSockNameResponse_Inline_Size int = 24
+
 var _mstreamSocketWithCtxGetSockNameResponse = _bindings.CreateLazyMarshaler(streamSocketWithCtxGetSockNameResponse{})
 
 func (msg *streamSocketWithCtxGetSockNameResponse) Marshaler() _bindings.Marshaler {
 	return _mstreamSocketWithCtxGetSockNameResponse
+}
+
+func (v *streamSocketWithCtxGetSockNameResponse) MarshalWrite(m *_bindings.NMarshaler, b _bindings.MarshalBlock) error {
+	v.Result.MarshalWrite(m, b)
+
+	return nil
+}
+
+func (v *streamSocketWithCtxGetSockNameResponse) NMarshal(b []byte, h []_zx.HandleDisposition) error {
+	m := _bindings.NewNMarshaler(b, h)
+	mb, err := m.AllocateBlock(streamSocketWithCtxGetSockNameResponse_Inline_Size)
+	if err != nil {
+		return err
+	}
+	return v.MarshalWrite(&m, mb)
 }
 
 type streamSocketWithCtxGetPeerNameResponse struct {
@@ -938,10 +2500,27 @@ type streamSocketWithCtxGetPeerNameResponse struct {
 	Result BaseSocketGetPeerNameResult `fidl_offset_v1:"0"`
 }
 
+var streamSocketWithCtxGetPeerNameResponse_Inline_Size int = 24
+
 var _mstreamSocketWithCtxGetPeerNameResponse = _bindings.CreateLazyMarshaler(streamSocketWithCtxGetPeerNameResponse{})
 
 func (msg *streamSocketWithCtxGetPeerNameResponse) Marshaler() _bindings.Marshaler {
 	return _mstreamSocketWithCtxGetPeerNameResponse
+}
+
+func (v *streamSocketWithCtxGetPeerNameResponse) MarshalWrite(m *_bindings.NMarshaler, b _bindings.MarshalBlock) error {
+	v.Result.MarshalWrite(m, b)
+
+	return nil
+}
+
+func (v *streamSocketWithCtxGetPeerNameResponse) NMarshal(b []byte, h []_zx.HandleDisposition) error {
+	m := _bindings.NewNMarshaler(b, h)
+	mb, err := m.AllocateBlock(streamSocketWithCtxGetPeerNameResponse_Inline_Size)
+	if err != nil {
+		return err
+	}
+	return v.MarshalWrite(&m, mb)
 }
 
 type streamSocketWithCtxSetSockOptRequest struct {
@@ -951,10 +2530,35 @@ type streamSocketWithCtxSetSockOptRequest struct {
 	Optval  []uint8  `fidl_offset_v1:"8" fidl_bounds:"900"`
 }
 
+var streamSocketWithCtxSetSockOptRequest_Inline_Size int = 24
+
 var _mstreamSocketWithCtxSetSockOptRequest = _bindings.CreateLazyMarshaler(streamSocketWithCtxSetSockOptRequest{})
 
 func (msg *streamSocketWithCtxSetSockOptRequest) Marshaler() _bindings.Marshaler {
 	return _mstreamSocketWithCtxSetSockOptRequest
+}
+
+func (v *streamSocketWithCtxSetSockOptRequest) MarshalWrite(m *_bindings.NMarshaler, b _bindings.MarshalBlock) error {
+	b.WriteInt16(0, v.Level)
+	b.WriteInt16(2, v.Optname)
+	b.WritePresentVectorHeader(8, len(v.Optval))
+	var1 := 1
+	var0, err := m.AllocateBlock(len(v.Optval) * var1)
+	if err != nil {
+		return err
+	}
+	var0.WriteBytes(0, []byte(v.Optval))
+
+	return nil
+}
+
+func (v *streamSocketWithCtxSetSockOptRequest) NMarshal(b []byte, h []_zx.HandleDisposition) error {
+	m := _bindings.NewNMarshaler(b, h)
+	mb, err := m.AllocateBlock(streamSocketWithCtxSetSockOptRequest_Inline_Size)
+	if err != nil {
+		return err
+	}
+	return v.MarshalWrite(&m, mb)
 }
 
 type streamSocketWithCtxSetSockOptResponse struct {
@@ -962,10 +2566,27 @@ type streamSocketWithCtxSetSockOptResponse struct {
 	Result BaseSocketSetSockOptResult `fidl_offset_v1:"0"`
 }
 
+var streamSocketWithCtxSetSockOptResponse_Inline_Size int = 24
+
 var _mstreamSocketWithCtxSetSockOptResponse = _bindings.CreateLazyMarshaler(streamSocketWithCtxSetSockOptResponse{})
 
 func (msg *streamSocketWithCtxSetSockOptResponse) Marshaler() _bindings.Marshaler {
 	return _mstreamSocketWithCtxSetSockOptResponse
+}
+
+func (v *streamSocketWithCtxSetSockOptResponse) MarshalWrite(m *_bindings.NMarshaler, b _bindings.MarshalBlock) error {
+	v.Result.MarshalWrite(m, b)
+
+	return nil
+}
+
+func (v *streamSocketWithCtxSetSockOptResponse) NMarshal(b []byte, h []_zx.HandleDisposition) error {
+	m := _bindings.NewNMarshaler(b, h)
+	mb, err := m.AllocateBlock(streamSocketWithCtxSetSockOptResponse_Inline_Size)
+	if err != nil {
+		return err
+	}
+	return v.MarshalWrite(&m, mb)
 }
 
 type streamSocketWithCtxGetSockOptRequest struct {
@@ -974,10 +2595,28 @@ type streamSocketWithCtxGetSockOptRequest struct {
 	Optname int16    `fidl_offset_v1:"2"`
 }
 
+var streamSocketWithCtxGetSockOptRequest_Inline_Size int = 8
+
 var _mstreamSocketWithCtxGetSockOptRequest = _bindings.CreateLazyMarshaler(streamSocketWithCtxGetSockOptRequest{})
 
 func (msg *streamSocketWithCtxGetSockOptRequest) Marshaler() _bindings.Marshaler {
 	return _mstreamSocketWithCtxGetSockOptRequest
+}
+
+func (v *streamSocketWithCtxGetSockOptRequest) MarshalWrite(m *_bindings.NMarshaler, b _bindings.MarshalBlock) error {
+	b.WriteInt16(0, v.Level)
+	b.WriteInt16(2, v.Optname)
+
+	return nil
+}
+
+func (v *streamSocketWithCtxGetSockOptRequest) NMarshal(b []byte, h []_zx.HandleDisposition) error {
+	m := _bindings.NewNMarshaler(b, h)
+	mb, err := m.AllocateBlock(streamSocketWithCtxGetSockOptRequest_Inline_Size)
+	if err != nil {
+		return err
+	}
+	return v.MarshalWrite(&m, mb)
 }
 
 type streamSocketWithCtxGetSockOptResponse struct {
@@ -985,10 +2624,27 @@ type streamSocketWithCtxGetSockOptResponse struct {
 	Result BaseSocketGetSockOptResult `fidl_offset_v1:"0"`
 }
 
+var streamSocketWithCtxGetSockOptResponse_Inline_Size int = 24
+
 var _mstreamSocketWithCtxGetSockOptResponse = _bindings.CreateLazyMarshaler(streamSocketWithCtxGetSockOptResponse{})
 
 func (msg *streamSocketWithCtxGetSockOptResponse) Marshaler() _bindings.Marshaler {
 	return _mstreamSocketWithCtxGetSockOptResponse
+}
+
+func (v *streamSocketWithCtxGetSockOptResponse) MarshalWrite(m *_bindings.NMarshaler, b _bindings.MarshalBlock) error {
+	v.Result.MarshalWrite(m, b)
+
+	return nil
+}
+
+func (v *streamSocketWithCtxGetSockOptResponse) NMarshal(b []byte, h []_zx.HandleDisposition) error {
+	m := _bindings.NewNMarshaler(b, h)
+	mb, err := m.AllocateBlock(streamSocketWithCtxGetSockOptResponse_Inline_Size)
+	if err != nil {
+		return err
+	}
+	return v.MarshalWrite(&m, mb)
 }
 
 type streamSocketWithCtxListenRequest struct {
@@ -996,10 +2652,27 @@ type streamSocketWithCtxListenRequest struct {
 	Backlog int16    `fidl_offset_v1:"0"`
 }
 
+var streamSocketWithCtxListenRequest_Inline_Size int = 8
+
 var _mstreamSocketWithCtxListenRequest = _bindings.CreateLazyMarshaler(streamSocketWithCtxListenRequest{})
 
 func (msg *streamSocketWithCtxListenRequest) Marshaler() _bindings.Marshaler {
 	return _mstreamSocketWithCtxListenRequest
+}
+
+func (v *streamSocketWithCtxListenRequest) MarshalWrite(m *_bindings.NMarshaler, b _bindings.MarshalBlock) error {
+	b.WriteInt16(0, v.Backlog)
+
+	return nil
+}
+
+func (v *streamSocketWithCtxListenRequest) NMarshal(b []byte, h []_zx.HandleDisposition) error {
+	m := _bindings.NewNMarshaler(b, h)
+	mb, err := m.AllocateBlock(streamSocketWithCtxListenRequest_Inline_Size)
+	if err != nil {
+		return err
+	}
+	return v.MarshalWrite(&m, mb)
 }
 
 type streamSocketWithCtxListenResponse struct {
@@ -1007,10 +2680,27 @@ type streamSocketWithCtxListenResponse struct {
 	Result StreamSocketListenResult `fidl_offset_v1:"0"`
 }
 
+var streamSocketWithCtxListenResponse_Inline_Size int = 24
+
 var _mstreamSocketWithCtxListenResponse = _bindings.CreateLazyMarshaler(streamSocketWithCtxListenResponse{})
 
 func (msg *streamSocketWithCtxListenResponse) Marshaler() _bindings.Marshaler {
 	return _mstreamSocketWithCtxListenResponse
+}
+
+func (v *streamSocketWithCtxListenResponse) MarshalWrite(m *_bindings.NMarshaler, b _bindings.MarshalBlock) error {
+	v.Result.MarshalWrite(m, b)
+
+	return nil
+}
+
+func (v *streamSocketWithCtxListenResponse) NMarshal(b []byte, h []_zx.HandleDisposition) error {
+	m := _bindings.NewNMarshaler(b, h)
+	mb, err := m.AllocateBlock(streamSocketWithCtxListenResponse_Inline_Size)
+	if err != nil {
+		return err
+	}
+	return v.MarshalWrite(&m, mb)
 }
 
 type streamSocketWithCtxAcceptRequest struct {
@@ -1018,10 +2708,27 @@ type streamSocketWithCtxAcceptRequest struct {
 	Flags int16    `fidl_offset_v1:"0"`
 }
 
+var streamSocketWithCtxAcceptRequest_Inline_Size int = 8
+
 var _mstreamSocketWithCtxAcceptRequest = _bindings.CreateLazyMarshaler(streamSocketWithCtxAcceptRequest{})
 
 func (msg *streamSocketWithCtxAcceptRequest) Marshaler() _bindings.Marshaler {
 	return _mstreamSocketWithCtxAcceptRequest
+}
+
+func (v *streamSocketWithCtxAcceptRequest) MarshalWrite(m *_bindings.NMarshaler, b _bindings.MarshalBlock) error {
+	b.WriteInt16(0, v.Flags)
+
+	return nil
+}
+
+func (v *streamSocketWithCtxAcceptRequest) NMarshal(b []byte, h []_zx.HandleDisposition) error {
+	m := _bindings.NewNMarshaler(b, h)
+	mb, err := m.AllocateBlock(streamSocketWithCtxAcceptRequest_Inline_Size)
+	if err != nil {
+		return err
+	}
+	return v.MarshalWrite(&m, mb)
 }
 
 type streamSocketWithCtxAcceptResponse struct {
@@ -1029,10 +2736,27 @@ type streamSocketWithCtxAcceptResponse struct {
 	Result StreamSocketAcceptResult `fidl_offset_v1:"0"`
 }
 
+var streamSocketWithCtxAcceptResponse_Inline_Size int = 24
+
 var _mstreamSocketWithCtxAcceptResponse = _bindings.CreateLazyMarshaler(streamSocketWithCtxAcceptResponse{})
 
 func (msg *streamSocketWithCtxAcceptResponse) Marshaler() _bindings.Marshaler {
 	return _mstreamSocketWithCtxAcceptResponse
+}
+
+func (v *streamSocketWithCtxAcceptResponse) MarshalWrite(m *_bindings.NMarshaler, b _bindings.MarshalBlock) error {
+	v.Result.MarshalWrite(m, b)
+
+	return nil
+}
+
+func (v *streamSocketWithCtxAcceptResponse) NMarshal(b []byte, h []_zx.HandleDisposition) error {
+	m := _bindings.NewNMarshaler(b, h)
+	mb, err := m.AllocateBlock(streamSocketWithCtxAcceptResponse_Inline_Size)
+	if err != nil {
+		return err
+	}
+	return v.MarshalWrite(&m, mb)
 }
 
 type providerWithCtxSocket2Request struct {
@@ -1042,10 +2766,29 @@ type providerWithCtxSocket2Request struct {
 	Protocol int16    `fidl_offset_v1:"4"`
 }
 
+var providerWithCtxSocket2Request_Inline_Size int = 8
+
 var _mproviderWithCtxSocket2Request = _bindings.CreateLazyMarshaler(providerWithCtxSocket2Request{})
 
 func (msg *providerWithCtxSocket2Request) Marshaler() _bindings.Marshaler {
 	return _mproviderWithCtxSocket2Request
+}
+
+func (v *providerWithCtxSocket2Request) MarshalWrite(m *_bindings.NMarshaler, b _bindings.MarshalBlock) error {
+	b.WriteInt16(0, v.Domain)
+	b.WriteInt16(2, v.Type)
+	b.WriteInt16(4, v.Protocol)
+
+	return nil
+}
+
+func (v *providerWithCtxSocket2Request) NMarshal(b []byte, h []_zx.HandleDisposition) error {
+	m := _bindings.NewNMarshaler(b, h)
+	mb, err := m.AllocateBlock(providerWithCtxSocket2Request_Inline_Size)
+	if err != nil {
+		return err
+	}
+	return v.MarshalWrite(&m, mb)
 }
 
 type providerWithCtxSocket2Response struct {
@@ -1053,10 +2796,27 @@ type providerWithCtxSocket2Response struct {
 	Result ProviderSocket2Result `fidl_offset_v1:"0"`
 }
 
+var providerWithCtxSocket2Response_Inline_Size int = 24
+
 var _mproviderWithCtxSocket2Response = _bindings.CreateLazyMarshaler(providerWithCtxSocket2Response{})
 
 func (msg *providerWithCtxSocket2Response) Marshaler() _bindings.Marshaler {
 	return _mproviderWithCtxSocket2Response
+}
+
+func (v *providerWithCtxSocket2Response) MarshalWrite(m *_bindings.NMarshaler, b _bindings.MarshalBlock) error {
+	v.Result.MarshalWrite(m, b)
+
+	return nil
+}
+
+func (v *providerWithCtxSocket2Response) NMarshal(b []byte, h []_zx.HandleDisposition) error {
+	m := _bindings.NewNMarshaler(b, h)
+	mb, err := m.AllocateBlock(providerWithCtxSocket2Response_Inline_Size)
+	if err != nil {
+		return err
+	}
+	return v.MarshalWrite(&m, mb)
 }
 
 type providerWithCtxInterfaceIndexToNameRequest struct {
@@ -1064,10 +2824,27 @@ type providerWithCtxInterfaceIndexToNameRequest struct {
 	Index uint64   `fidl_offset_v1:"0"`
 }
 
+var providerWithCtxInterfaceIndexToNameRequest_Inline_Size int = 8
+
 var _mproviderWithCtxInterfaceIndexToNameRequest = _bindings.CreateLazyMarshaler(providerWithCtxInterfaceIndexToNameRequest{})
 
 func (msg *providerWithCtxInterfaceIndexToNameRequest) Marshaler() _bindings.Marshaler {
 	return _mproviderWithCtxInterfaceIndexToNameRequest
+}
+
+func (v *providerWithCtxInterfaceIndexToNameRequest) MarshalWrite(m *_bindings.NMarshaler, b _bindings.MarshalBlock) error {
+	b.WriteUint64(0, v.Index)
+
+	return nil
+}
+
+func (v *providerWithCtxInterfaceIndexToNameRequest) NMarshal(b []byte, h []_zx.HandleDisposition) error {
+	m := _bindings.NewNMarshaler(b, h)
+	mb, err := m.AllocateBlock(providerWithCtxInterfaceIndexToNameRequest_Inline_Size)
+	if err != nil {
+		return err
+	}
+	return v.MarshalWrite(&m, mb)
 }
 
 type providerWithCtxInterfaceIndexToNameResponse struct {
@@ -1075,10 +2852,27 @@ type providerWithCtxInterfaceIndexToNameResponse struct {
 	Result ProviderInterfaceIndexToNameResult `fidl_offset_v1:"0"`
 }
 
+var providerWithCtxInterfaceIndexToNameResponse_Inline_Size int = 24
+
 var _mproviderWithCtxInterfaceIndexToNameResponse = _bindings.CreateLazyMarshaler(providerWithCtxInterfaceIndexToNameResponse{})
 
 func (msg *providerWithCtxInterfaceIndexToNameResponse) Marshaler() _bindings.Marshaler {
 	return _mproviderWithCtxInterfaceIndexToNameResponse
+}
+
+func (v *providerWithCtxInterfaceIndexToNameResponse) MarshalWrite(m *_bindings.NMarshaler, b _bindings.MarshalBlock) error {
+	v.Result.MarshalWrite(m, b)
+
+	return nil
+}
+
+func (v *providerWithCtxInterfaceIndexToNameResponse) NMarshal(b []byte, h []_zx.HandleDisposition) error {
+	m := _bindings.NewNMarshaler(b, h)
+	mb, err := m.AllocateBlock(providerWithCtxInterfaceIndexToNameResponse_Inline_Size)
+	if err != nil {
+		return err
+	}
+	return v.MarshalWrite(&m, mb)
 }
 
 type providerWithCtxInterfaceNameToIndexRequest struct {
@@ -1086,10 +2880,32 @@ type providerWithCtxInterfaceNameToIndexRequest struct {
 	Name string   `fidl_offset_v1:"0" fidl_bounds:"15"`
 }
 
+var providerWithCtxInterfaceNameToIndexRequest_Inline_Size int = 16
+
 var _mproviderWithCtxInterfaceNameToIndexRequest = _bindings.CreateLazyMarshaler(providerWithCtxInterfaceNameToIndexRequest{})
 
 func (msg *providerWithCtxInterfaceNameToIndexRequest) Marshaler() _bindings.Marshaler {
 	return _mproviderWithCtxInterfaceNameToIndexRequest
+}
+
+func (v *providerWithCtxInterfaceNameToIndexRequest) MarshalWrite(m *_bindings.NMarshaler, b _bindings.MarshalBlock) error {
+	b.WritePresentVectorHeader(0, len(v.Name))
+	var0, err := m.AllocateBlock(len(v.Name))
+	if err != nil {
+		return err
+	}
+	var0.WriteBytes(0, []byte(v.Name))
+
+	return nil
+}
+
+func (v *providerWithCtxInterfaceNameToIndexRequest) NMarshal(b []byte, h []_zx.HandleDisposition) error {
+	m := _bindings.NewNMarshaler(b, h)
+	mb, err := m.AllocateBlock(providerWithCtxInterfaceNameToIndexRequest_Inline_Size)
+	if err != nil {
+		return err
+	}
+	return v.MarshalWrite(&m, mb)
 }
 
 type providerWithCtxInterfaceNameToIndexResponse struct {
@@ -1097,10 +2913,27 @@ type providerWithCtxInterfaceNameToIndexResponse struct {
 	Result ProviderInterfaceNameToIndexResult `fidl_offset_v1:"0"`
 }
 
+var providerWithCtxInterfaceNameToIndexResponse_Inline_Size int = 24
+
 var _mproviderWithCtxInterfaceNameToIndexResponse = _bindings.CreateLazyMarshaler(providerWithCtxInterfaceNameToIndexResponse{})
 
 func (msg *providerWithCtxInterfaceNameToIndexResponse) Marshaler() _bindings.Marshaler {
 	return _mproviderWithCtxInterfaceNameToIndexResponse
+}
+
+func (v *providerWithCtxInterfaceNameToIndexResponse) MarshalWrite(m *_bindings.NMarshaler, b _bindings.MarshalBlock) error {
+	v.Result.MarshalWrite(m, b)
+
+	return nil
+}
+
+func (v *providerWithCtxInterfaceNameToIndexResponse) NMarshal(b []byte, h []_zx.HandleDisposition) error {
+	m := _bindings.NewNMarshaler(b, h)
+	mb, err := m.AllocateBlock(providerWithCtxInterfaceNameToIndexResponse_Inline_Size)
+	if err != nil {
+		return err
+	}
+	return v.MarshalWrite(&m, mb)
 }
 
 type I_baseSocketBindResultTag uint64
@@ -1114,6 +2947,36 @@ type BaseSocketBindResult struct {
 	I_baseSocketBindResultTag `fidl:"x!" fidl_size_v1:"24" fidl_alignment_v1:"8"`
 	Response                  BaseSocketBindResponse `fidl_ordinal:"1"`
 	Err                       int32                  `fidl_ordinal:"2"`
+}
+
+var BaseSocketBindResult_Inline_Size int = 24
+
+func (v *BaseSocketBindResult) MarshalWrite(m *_bindings.NMarshaler, b _bindings.MarshalBlock) error {
+	b.WriteUint64(0, uint64(v.I_baseSocketBindResultTag))
+	switch v.I_baseSocketBindResultTag {
+	case BaseSocketBindResultResponse:
+		var0, var1 := m.Checkpoint()
+		var2, err := m.AllocateBlock(BaseSocketBindResponse_Inline_Size)
+		if err != nil {
+			return err
+		}
+		v.Response.MarshalWrite(m, var2)
+		var3, var4 := m.Checkpoint()
+		b.WritePresentEnvelope(8, var3-var0, var4-var1)
+	case BaseSocketBindResultErr:
+		var5, var6 := m.Checkpoint()
+		var7, err := m.AllocateBlock(4)
+		if err != nil {
+			return err
+		}
+		var7.WriteInt32(0, v.Err)
+		var8, var9 := m.Checkpoint()
+		b.WritePresentEnvelope(8, var8-var5, var9-var6)
+	default:
+		b.WriteNilEnvelope(8)
+	}
+
+	return nil
 }
 
 func (_m *BaseSocketBindResult) Which() I_baseSocketBindResultTag {
@@ -1159,6 +3022,36 @@ type BaseSocketConnectResult struct {
 	Err                          int32                     `fidl_ordinal:"2"`
 }
 
+var BaseSocketConnectResult_Inline_Size int = 24
+
+func (v *BaseSocketConnectResult) MarshalWrite(m *_bindings.NMarshaler, b _bindings.MarshalBlock) error {
+	b.WriteUint64(0, uint64(v.I_baseSocketConnectResultTag))
+	switch v.I_baseSocketConnectResultTag {
+	case BaseSocketConnectResultResponse:
+		var0, var1 := m.Checkpoint()
+		var2, err := m.AllocateBlock(BaseSocketConnectResponse_Inline_Size)
+		if err != nil {
+			return err
+		}
+		v.Response.MarshalWrite(m, var2)
+		var3, var4 := m.Checkpoint()
+		b.WritePresentEnvelope(8, var3-var0, var4-var1)
+	case BaseSocketConnectResultErr:
+		var5, var6 := m.Checkpoint()
+		var7, err := m.AllocateBlock(4)
+		if err != nil {
+			return err
+		}
+		var7.WriteInt32(0, v.Err)
+		var8, var9 := m.Checkpoint()
+		b.WritePresentEnvelope(8, var8-var5, var9-var6)
+	default:
+		b.WriteNilEnvelope(8)
+	}
+
+	return nil
+}
+
 func (_m *BaseSocketConnectResult) Which() I_baseSocketConnectResultTag {
 	return _m.I_baseSocketConnectResultTag
 }
@@ -1200,6 +3093,36 @@ type BaseSocketGetSockNameResult struct {
 	I_baseSocketGetSockNameResultTag `fidl:"x!" fidl_size_v1:"24" fidl_alignment_v1:"8"`
 	Response                         BaseSocketGetSockNameResponse `fidl_ordinal:"1"`
 	Err                              int32                         `fidl_ordinal:"2"`
+}
+
+var BaseSocketGetSockNameResult_Inline_Size int = 24
+
+func (v *BaseSocketGetSockNameResult) MarshalWrite(m *_bindings.NMarshaler, b _bindings.MarshalBlock) error {
+	b.WriteUint64(0, uint64(v.I_baseSocketGetSockNameResultTag))
+	switch v.I_baseSocketGetSockNameResultTag {
+	case BaseSocketGetSockNameResultResponse:
+		var0, var1 := m.Checkpoint()
+		var2, err := m.AllocateBlock(BaseSocketGetSockNameResponse_Inline_Size)
+		if err != nil {
+			return err
+		}
+		v.Response.MarshalWrite(m, var2)
+		var3, var4 := m.Checkpoint()
+		b.WritePresentEnvelope(8, var3-var0, var4-var1)
+	case BaseSocketGetSockNameResultErr:
+		var5, var6 := m.Checkpoint()
+		var7, err := m.AllocateBlock(4)
+		if err != nil {
+			return err
+		}
+		var7.WriteInt32(0, v.Err)
+		var8, var9 := m.Checkpoint()
+		b.WritePresentEnvelope(8, var8-var5, var9-var6)
+	default:
+		b.WriteNilEnvelope(8)
+	}
+
+	return nil
 }
 
 func (_m *BaseSocketGetSockNameResult) Which() I_baseSocketGetSockNameResultTag {
@@ -1245,6 +3168,36 @@ type BaseSocketGetPeerNameResult struct {
 	Err                              int32                         `fidl_ordinal:"2"`
 }
 
+var BaseSocketGetPeerNameResult_Inline_Size int = 24
+
+func (v *BaseSocketGetPeerNameResult) MarshalWrite(m *_bindings.NMarshaler, b _bindings.MarshalBlock) error {
+	b.WriteUint64(0, uint64(v.I_baseSocketGetPeerNameResultTag))
+	switch v.I_baseSocketGetPeerNameResultTag {
+	case BaseSocketGetPeerNameResultResponse:
+		var0, var1 := m.Checkpoint()
+		var2, err := m.AllocateBlock(BaseSocketGetPeerNameResponse_Inline_Size)
+		if err != nil {
+			return err
+		}
+		v.Response.MarshalWrite(m, var2)
+		var3, var4 := m.Checkpoint()
+		b.WritePresentEnvelope(8, var3-var0, var4-var1)
+	case BaseSocketGetPeerNameResultErr:
+		var5, var6 := m.Checkpoint()
+		var7, err := m.AllocateBlock(4)
+		if err != nil {
+			return err
+		}
+		var7.WriteInt32(0, v.Err)
+		var8, var9 := m.Checkpoint()
+		b.WritePresentEnvelope(8, var8-var5, var9-var6)
+	default:
+		b.WriteNilEnvelope(8)
+	}
+
+	return nil
+}
+
 func (_m *BaseSocketGetPeerNameResult) Which() I_baseSocketGetPeerNameResultTag {
 	return _m.I_baseSocketGetPeerNameResultTag
 }
@@ -1286,6 +3239,36 @@ type BaseSocketSetSockOptResult struct {
 	I_baseSocketSetSockOptResultTag `fidl:"x!" fidl_size_v1:"24" fidl_alignment_v1:"8"`
 	Response                        BaseSocketSetSockOptResponse `fidl_ordinal:"1"`
 	Err                             int32                        `fidl_ordinal:"2"`
+}
+
+var BaseSocketSetSockOptResult_Inline_Size int = 24
+
+func (v *BaseSocketSetSockOptResult) MarshalWrite(m *_bindings.NMarshaler, b _bindings.MarshalBlock) error {
+	b.WriteUint64(0, uint64(v.I_baseSocketSetSockOptResultTag))
+	switch v.I_baseSocketSetSockOptResultTag {
+	case BaseSocketSetSockOptResultResponse:
+		var0, var1 := m.Checkpoint()
+		var2, err := m.AllocateBlock(BaseSocketSetSockOptResponse_Inline_Size)
+		if err != nil {
+			return err
+		}
+		v.Response.MarshalWrite(m, var2)
+		var3, var4 := m.Checkpoint()
+		b.WritePresentEnvelope(8, var3-var0, var4-var1)
+	case BaseSocketSetSockOptResultErr:
+		var5, var6 := m.Checkpoint()
+		var7, err := m.AllocateBlock(4)
+		if err != nil {
+			return err
+		}
+		var7.WriteInt32(0, v.Err)
+		var8, var9 := m.Checkpoint()
+		b.WritePresentEnvelope(8, var8-var5, var9-var6)
+	default:
+		b.WriteNilEnvelope(8)
+	}
+
+	return nil
 }
 
 func (_m *BaseSocketSetSockOptResult) Which() I_baseSocketSetSockOptResultTag {
@@ -1331,6 +3314,36 @@ type BaseSocketGetSockOptResult struct {
 	Err                             int32                        `fidl_ordinal:"2"`
 }
 
+var BaseSocketGetSockOptResult_Inline_Size int = 24
+
+func (v *BaseSocketGetSockOptResult) MarshalWrite(m *_bindings.NMarshaler, b _bindings.MarshalBlock) error {
+	b.WriteUint64(0, uint64(v.I_baseSocketGetSockOptResultTag))
+	switch v.I_baseSocketGetSockOptResultTag {
+	case BaseSocketGetSockOptResultResponse:
+		var0, var1 := m.Checkpoint()
+		var2, err := m.AllocateBlock(BaseSocketGetSockOptResponse_Inline_Size)
+		if err != nil {
+			return err
+		}
+		v.Response.MarshalWrite(m, var2)
+		var3, var4 := m.Checkpoint()
+		b.WritePresentEnvelope(8, var3-var0, var4-var1)
+	case BaseSocketGetSockOptResultErr:
+		var5, var6 := m.Checkpoint()
+		var7, err := m.AllocateBlock(4)
+		if err != nil {
+			return err
+		}
+		var7.WriteInt32(0, v.Err)
+		var8, var9 := m.Checkpoint()
+		b.WritePresentEnvelope(8, var8-var5, var9-var6)
+	default:
+		b.WriteNilEnvelope(8)
+	}
+
+	return nil
+}
+
 func (_m *BaseSocketGetSockOptResult) Which() I_baseSocketGetSockOptResultTag {
 	return _m.I_baseSocketGetSockOptResultTag
 }
@@ -1372,6 +3385,36 @@ type DatagramSocketShutdownResult struct {
 	I_datagramSocketShutdownResultTag `fidl:"x!" fidl_size_v1:"24" fidl_alignment_v1:"8"`
 	Response                          DatagramSocketShutdownResponse `fidl_ordinal:"1"`
 	Err                               int32                          `fidl_ordinal:"2"`
+}
+
+var DatagramSocketShutdownResult_Inline_Size int = 24
+
+func (v *DatagramSocketShutdownResult) MarshalWrite(m *_bindings.NMarshaler, b _bindings.MarshalBlock) error {
+	b.WriteUint64(0, uint64(v.I_datagramSocketShutdownResultTag))
+	switch v.I_datagramSocketShutdownResultTag {
+	case DatagramSocketShutdownResultResponse:
+		var0, var1 := m.Checkpoint()
+		var2, err := m.AllocateBlock(DatagramSocketShutdownResponse_Inline_Size)
+		if err != nil {
+			return err
+		}
+		v.Response.MarshalWrite(m, var2)
+		var3, var4 := m.Checkpoint()
+		b.WritePresentEnvelope(8, var3-var0, var4-var1)
+	case DatagramSocketShutdownResultErr:
+		var5, var6 := m.Checkpoint()
+		var7, err := m.AllocateBlock(4)
+		if err != nil {
+			return err
+		}
+		var7.WriteInt32(0, v.Err)
+		var8, var9 := m.Checkpoint()
+		b.WritePresentEnvelope(8, var8-var5, var9-var6)
+	default:
+		b.WriteNilEnvelope(8)
+	}
+
+	return nil
 }
 
 func (_m *DatagramSocketShutdownResult) Which() I_datagramSocketShutdownResultTag {
@@ -1417,6 +3460,36 @@ type DatagramSocketRecvMsgResult struct {
 	Err                              int32                         `fidl_ordinal:"2"`
 }
 
+var DatagramSocketRecvMsgResult_Inline_Size int = 24
+
+func (v *DatagramSocketRecvMsgResult) MarshalWrite(m *_bindings.NMarshaler, b _bindings.MarshalBlock) error {
+	b.WriteUint64(0, uint64(v.I_datagramSocketRecvMsgResultTag))
+	switch v.I_datagramSocketRecvMsgResultTag {
+	case DatagramSocketRecvMsgResultResponse:
+		var0, var1 := m.Checkpoint()
+		var2, err := m.AllocateBlock(DatagramSocketRecvMsgResponse_Inline_Size)
+		if err != nil {
+			return err
+		}
+		v.Response.MarshalWrite(m, var2)
+		var3, var4 := m.Checkpoint()
+		b.WritePresentEnvelope(8, var3-var0, var4-var1)
+	case DatagramSocketRecvMsgResultErr:
+		var5, var6 := m.Checkpoint()
+		var7, err := m.AllocateBlock(4)
+		if err != nil {
+			return err
+		}
+		var7.WriteInt32(0, v.Err)
+		var8, var9 := m.Checkpoint()
+		b.WritePresentEnvelope(8, var8-var5, var9-var6)
+	default:
+		b.WriteNilEnvelope(8)
+	}
+
+	return nil
+}
+
 func (_m *DatagramSocketRecvMsgResult) Which() I_datagramSocketRecvMsgResultTag {
 	return _m.I_datagramSocketRecvMsgResultTag
 }
@@ -1458,6 +3531,36 @@ type DatagramSocketSendMsgResult struct {
 	I_datagramSocketSendMsgResultTag `fidl:"x!" fidl_size_v1:"24" fidl_alignment_v1:"8"`
 	Response                         DatagramSocketSendMsgResponse `fidl_ordinal:"1"`
 	Err                              int32                         `fidl_ordinal:"2"`
+}
+
+var DatagramSocketSendMsgResult_Inline_Size int = 24
+
+func (v *DatagramSocketSendMsgResult) MarshalWrite(m *_bindings.NMarshaler, b _bindings.MarshalBlock) error {
+	b.WriteUint64(0, uint64(v.I_datagramSocketSendMsgResultTag))
+	switch v.I_datagramSocketSendMsgResultTag {
+	case DatagramSocketSendMsgResultResponse:
+		var0, var1 := m.Checkpoint()
+		var2, err := m.AllocateBlock(DatagramSocketSendMsgResponse_Inline_Size)
+		if err != nil {
+			return err
+		}
+		v.Response.MarshalWrite(m, var2)
+		var3, var4 := m.Checkpoint()
+		b.WritePresentEnvelope(8, var3-var0, var4-var1)
+	case DatagramSocketSendMsgResultErr:
+		var5, var6 := m.Checkpoint()
+		var7, err := m.AllocateBlock(4)
+		if err != nil {
+			return err
+		}
+		var7.WriteInt32(0, v.Err)
+		var8, var9 := m.Checkpoint()
+		b.WritePresentEnvelope(8, var8-var5, var9-var6)
+	default:
+		b.WriteNilEnvelope(8)
+	}
+
+	return nil
 }
 
 func (_m *DatagramSocketSendMsgResult) Which() I_datagramSocketSendMsgResultTag {
@@ -1503,6 +3606,36 @@ type DatagramSocketSendMsg2Result struct {
 	Err                               int32                          `fidl_ordinal:"2"`
 }
 
+var DatagramSocketSendMsg2Result_Inline_Size int = 24
+
+func (v *DatagramSocketSendMsg2Result) MarshalWrite(m *_bindings.NMarshaler, b _bindings.MarshalBlock) error {
+	b.WriteUint64(0, uint64(v.I_datagramSocketSendMsg2ResultTag))
+	switch v.I_datagramSocketSendMsg2ResultTag {
+	case DatagramSocketSendMsg2ResultResponse:
+		var0, var1 := m.Checkpoint()
+		var2, err := m.AllocateBlock(DatagramSocketSendMsg2Response_Inline_Size)
+		if err != nil {
+			return err
+		}
+		v.Response.MarshalWrite(m, var2)
+		var3, var4 := m.Checkpoint()
+		b.WritePresentEnvelope(8, var3-var0, var4-var1)
+	case DatagramSocketSendMsg2ResultErr:
+		var5, var6 := m.Checkpoint()
+		var7, err := m.AllocateBlock(4)
+		if err != nil {
+			return err
+		}
+		var7.WriteInt32(0, v.Err)
+		var8, var9 := m.Checkpoint()
+		b.WritePresentEnvelope(8, var8-var5, var9-var6)
+	default:
+		b.WriteNilEnvelope(8)
+	}
+
+	return nil
+}
+
 func (_m *DatagramSocketSendMsg2Result) Which() I_datagramSocketSendMsg2ResultTag {
 	return _m.I_datagramSocketSendMsg2ResultTag
 }
@@ -1544,6 +3677,36 @@ type StreamSocketListenResult struct {
 	I_streamSocketListenResultTag `fidl:"x!" fidl_size_v1:"24" fidl_alignment_v1:"8"`
 	Response                      StreamSocketListenResponse `fidl_ordinal:"1"`
 	Err                           int32                      `fidl_ordinal:"2"`
+}
+
+var StreamSocketListenResult_Inline_Size int = 24
+
+func (v *StreamSocketListenResult) MarshalWrite(m *_bindings.NMarshaler, b _bindings.MarshalBlock) error {
+	b.WriteUint64(0, uint64(v.I_streamSocketListenResultTag))
+	switch v.I_streamSocketListenResultTag {
+	case StreamSocketListenResultResponse:
+		var0, var1 := m.Checkpoint()
+		var2, err := m.AllocateBlock(StreamSocketListenResponse_Inline_Size)
+		if err != nil {
+			return err
+		}
+		v.Response.MarshalWrite(m, var2)
+		var3, var4 := m.Checkpoint()
+		b.WritePresentEnvelope(8, var3-var0, var4-var1)
+	case StreamSocketListenResultErr:
+		var5, var6 := m.Checkpoint()
+		var7, err := m.AllocateBlock(4)
+		if err != nil {
+			return err
+		}
+		var7.WriteInt32(0, v.Err)
+		var8, var9 := m.Checkpoint()
+		b.WritePresentEnvelope(8, var8-var5, var9-var6)
+	default:
+		b.WriteNilEnvelope(8)
+	}
+
+	return nil
 }
 
 func (_m *StreamSocketListenResult) Which() I_streamSocketListenResultTag {
@@ -1589,6 +3752,36 @@ type StreamSocketAcceptResult struct {
 	Err                           int32                      `fidl_ordinal:"2"`
 }
 
+var StreamSocketAcceptResult_Inline_Size int = 24
+
+func (v *StreamSocketAcceptResult) MarshalWrite(m *_bindings.NMarshaler, b _bindings.MarshalBlock) error {
+	b.WriteUint64(0, uint64(v.I_streamSocketAcceptResultTag))
+	switch v.I_streamSocketAcceptResultTag {
+	case StreamSocketAcceptResultResponse:
+		var0, var1 := m.Checkpoint()
+		var2, err := m.AllocateBlock(StreamSocketAcceptResponse_Inline_Size)
+		if err != nil {
+			return err
+		}
+		v.Response.MarshalWrite(m, var2)
+		var3, var4 := m.Checkpoint()
+		b.WritePresentEnvelope(8, var3-var0, var4-var1)
+	case StreamSocketAcceptResultErr:
+		var5, var6 := m.Checkpoint()
+		var7, err := m.AllocateBlock(4)
+		if err != nil {
+			return err
+		}
+		var7.WriteInt32(0, v.Err)
+		var8, var9 := m.Checkpoint()
+		b.WritePresentEnvelope(8, var8-var5, var9-var6)
+	default:
+		b.WriteNilEnvelope(8)
+	}
+
+	return nil
+}
+
 func (_m *StreamSocketAcceptResult) Which() I_streamSocketAcceptResultTag {
 	return _m.I_streamSocketAcceptResultTag
 }
@@ -1630,6 +3823,36 @@ type ProviderSocket2Result struct {
 	I_providerSocket2ResultTag `fidl:"x!" fidl_size_v1:"24" fidl_alignment_v1:"8"`
 	Response                   ProviderSocket2Response `fidl_ordinal:"1"`
 	Err                        int32                   `fidl_ordinal:"2"`
+}
+
+var ProviderSocket2Result_Inline_Size int = 24
+
+func (v *ProviderSocket2Result) MarshalWrite(m *_bindings.NMarshaler, b _bindings.MarshalBlock) error {
+	b.WriteUint64(0, uint64(v.I_providerSocket2ResultTag))
+	switch v.I_providerSocket2ResultTag {
+	case ProviderSocket2ResultResponse:
+		var0, var1 := m.Checkpoint()
+		var2, err := m.AllocateBlock(ProviderSocket2Response_Inline_Size)
+		if err != nil {
+			return err
+		}
+		v.Response.MarshalWrite(m, var2)
+		var3, var4 := m.Checkpoint()
+		b.WritePresentEnvelope(8, var3-var0, var4-var1)
+	case ProviderSocket2ResultErr:
+		var5, var6 := m.Checkpoint()
+		var7, err := m.AllocateBlock(4)
+		if err != nil {
+			return err
+		}
+		var7.WriteInt32(0, v.Err)
+		var8, var9 := m.Checkpoint()
+		b.WritePresentEnvelope(8, var8-var5, var9-var6)
+	default:
+		b.WriteNilEnvelope(8)
+	}
+
+	return nil
 }
 
 func (_m *ProviderSocket2Result) Which() I_providerSocket2ResultTag {
@@ -1675,6 +3898,36 @@ type ProviderInterfaceIndexToNameResult struct {
 	Err                                     int32                                `fidl_ordinal:"2"`
 }
 
+var ProviderInterfaceIndexToNameResult_Inline_Size int = 24
+
+func (v *ProviderInterfaceIndexToNameResult) MarshalWrite(m *_bindings.NMarshaler, b _bindings.MarshalBlock) error {
+	b.WriteUint64(0, uint64(v.I_providerInterfaceIndexToNameResultTag))
+	switch v.I_providerInterfaceIndexToNameResultTag {
+	case ProviderInterfaceIndexToNameResultResponse:
+		var0, var1 := m.Checkpoint()
+		var2, err := m.AllocateBlock(ProviderInterfaceIndexToNameResponse_Inline_Size)
+		if err != nil {
+			return err
+		}
+		v.Response.MarshalWrite(m, var2)
+		var3, var4 := m.Checkpoint()
+		b.WritePresentEnvelope(8, var3-var0, var4-var1)
+	case ProviderInterfaceIndexToNameResultErr:
+		var5, var6 := m.Checkpoint()
+		var7, err := m.AllocateBlock(4)
+		if err != nil {
+			return err
+		}
+		var7.WriteInt32(0, v.Err)
+		var8, var9 := m.Checkpoint()
+		b.WritePresentEnvelope(8, var8-var5, var9-var6)
+	default:
+		b.WriteNilEnvelope(8)
+	}
+
+	return nil
+}
+
 func (_m *ProviderInterfaceIndexToNameResult) Which() I_providerInterfaceIndexToNameResultTag {
 	return _m.I_providerInterfaceIndexToNameResultTag
 }
@@ -1716,6 +3969,36 @@ type ProviderInterfaceNameToIndexResult struct {
 	I_providerInterfaceNameToIndexResultTag `fidl:"x!" fidl_size_v1:"24" fidl_alignment_v1:"8"`
 	Response                                ProviderInterfaceNameToIndexResponse `fidl_ordinal:"1"`
 	Err                                     int32                                `fidl_ordinal:"2"`
+}
+
+var ProviderInterfaceNameToIndexResult_Inline_Size int = 24
+
+func (v *ProviderInterfaceNameToIndexResult) MarshalWrite(m *_bindings.NMarshaler, b _bindings.MarshalBlock) error {
+	b.WriteUint64(0, uint64(v.I_providerInterfaceNameToIndexResultTag))
+	switch v.I_providerInterfaceNameToIndexResultTag {
+	case ProviderInterfaceNameToIndexResultResponse:
+		var0, var1 := m.Checkpoint()
+		var2, err := m.AllocateBlock(ProviderInterfaceNameToIndexResponse_Inline_Size)
+		if err != nil {
+			return err
+		}
+		v.Response.MarshalWrite(m, var2)
+		var3, var4 := m.Checkpoint()
+		b.WritePresentEnvelope(8, var3-var0, var4-var1)
+	case ProviderInterfaceNameToIndexResultErr:
+		var5, var6 := m.Checkpoint()
+		var7, err := m.AllocateBlock(4)
+		if err != nil {
+			return err
+		}
+		var7.WriteInt32(0, v.Err)
+		var8, var9 := m.Checkpoint()
+		b.WritePresentEnvelope(8, var8-var5, var9-var6)
+	default:
+		b.WriteNilEnvelope(8)
+	}
+
+	return nil
 }
 
 func (_m *ProviderInterfaceNameToIndexResult) Which() I_providerInterfaceNameToIndexResultTag {
@@ -1961,6 +4244,12 @@ func (p *BaseSocketWithCtxInterface) GetSockOpt(ctx_ _bindings.Context, level in
 	resp_ := &baseSocketWithCtxGetSockOptResponse{}
 	err_ := ((*_bindings.ChannelProxy)(p)).Call(BaseSocketGetSockOptGenOrdinal, req_, resp_, BaseSocketGetSockOptOrdinal, BaseSocketGetSockOptGenOrdinal)
 	return resp_.Result, err_
+}
+
+func (p *BaseSocketWithCtxInterface) MarshalWrite(m *_bindings.NMarshaler, b _bindings.MarshalBlock) error {
+	m.AppendHandle(_zx.Handle(p.Channel), _bindings.ProtocolRights, _zx.ObjectTypeChannel)
+	b.WriteUint32(0, uint32(p.Channel))
+	return nil
 }
 
 // A network socket.
@@ -2252,6 +4541,12 @@ func (p *BaseSocketEventProxy) OnOpen(s int32, info *fuchsiaio.NodeInfo) error {
 	return ((*_bindings.ChannelProxy)(p)).Send(BaseSocketOnOpenGenOrdinal, event_)
 }
 
+func (p *BaseSocketEventProxy) MarshalWrite(m *_bindings.NMarshaler, b _bindings.MarshalBlock) error {
+	m.AppendHandle(_zx.Handle(p.Channel), _bindings.ProtocolRights, _zx.ObjectTypeChannel)
+	b.WriteUint32(0, uint32(p.Channel))
+	return nil
+}
+
 const (
 	DatagramSocketCloneOrdinal           uint64 = 0x17fe6a4c00000000
 	DatagramSocketCloneGenOrdinal        uint64 = 0x5a61678f293ce16f
@@ -2522,6 +4817,12 @@ func (p *DatagramSocketWithCtxInterface) SendMsg2(ctx_ _bindings.Context, addr [
 	resp_ := &datagramSocketWithCtxSendMsg2Response{}
 	err_ := ((*_bindings.ChannelProxy)(p)).Call(DatagramSocketSendMsg2GenOrdinal, req_, resp_, DatagramSocketSendMsg2Ordinal, DatagramSocketSendMsg2GenOrdinal)
 	return resp_.Result, err_
+}
+
+func (p *DatagramSocketWithCtxInterface) MarshalWrite(m *_bindings.NMarshaler, b _bindings.MarshalBlock) error {
+	m.AppendHandle(_zx.Handle(p.Channel), _bindings.ProtocolRights, _zx.ObjectTypeChannel)
+	b.WriteUint32(0, uint32(p.Channel))
+	return nil
 }
 
 // A datagram socket.
@@ -2876,6 +5177,12 @@ func (p *DatagramSocketEventProxy) OnOpen(s int32, info *fuchsiaio.NodeInfo) err
 	return ((*_bindings.ChannelProxy)(p)).Send(DatagramSocketOnOpenGenOrdinal, event_)
 }
 
+func (p *DatagramSocketEventProxy) MarshalWrite(m *_bindings.NMarshaler, b _bindings.MarshalBlock) error {
+	m.AppendHandle(_zx.Handle(p.Channel), _bindings.ProtocolRights, _zx.ObjectTypeChannel)
+	b.WriteUint32(0, uint32(p.Channel))
+	return nil
+}
+
 const (
 	StreamSocketCloneOrdinal           uint64 = 0x17fe6a4c00000000
 	StreamSocketCloneGenOrdinal        uint64 = 0x5a61678f293ce16f
@@ -3114,6 +5421,12 @@ func (p *StreamSocketWithCtxInterface) Accept(ctx_ _bindings.Context, flags int1
 	resp_ := &streamSocketWithCtxAcceptResponse{}
 	err_ := ((*_bindings.ChannelProxy)(p)).Call(StreamSocketAcceptGenOrdinal, req_, resp_, StreamSocketAcceptOrdinal, StreamSocketAcceptGenOrdinal)
 	return resp_.Result, err_
+}
+
+func (p *StreamSocketWithCtxInterface) MarshalWrite(m *_bindings.NMarshaler, b _bindings.MarshalBlock) error {
+	m.AppendHandle(_zx.Handle(p.Channel), _bindings.ProtocolRights, _zx.ObjectTypeChannel)
+	b.WriteUint32(0, uint32(p.Channel))
+	return nil
 }
 
 // A stream socket.
@@ -3437,6 +5750,12 @@ func (p *StreamSocketEventProxy) OnOpen(s int32, info *fuchsiaio.NodeInfo) error
 	return ((*_bindings.ChannelProxy)(p)).Send(StreamSocketOnOpenGenOrdinal, event_)
 }
 
+func (p *StreamSocketEventProxy) MarshalWrite(m *_bindings.NMarshaler, b _bindings.MarshalBlock) error {
+	m.AppendHandle(_zx.Handle(p.Channel), _bindings.ProtocolRights, _zx.ObjectTypeChannel)
+	b.WriteUint32(0, uint32(p.Channel))
+	return nil
+}
+
 const (
 	ProviderSocket2Ordinal                 uint64 = 0x4d4cbf6100000000
 	ProviderSocket2GenOrdinal              uint64 = 0xafeae763c4a354
@@ -3480,6 +5799,12 @@ func (p *ProviderWithCtxInterface) InterfaceNameToIndex(ctx_ _bindings.Context, 
 	resp_ := &providerWithCtxInterfaceNameToIndexResponse{}
 	err_ := ((*_bindings.ChannelProxy)(p)).Call(ProviderInterfaceNameToIndexGenOrdinal, req_, resp_, ProviderInterfaceNameToIndexOrdinal, ProviderInterfaceNameToIndexGenOrdinal)
 	return resp_.Result, err_
+}
+
+func (p *ProviderWithCtxInterface) MarshalWrite(m *_bindings.NMarshaler, b _bindings.MarshalBlock) error {
+	m.AppendHandle(_zx.Handle(p.Channel), _bindings.ProtocolRights, _zx.ObjectTypeChannel)
+	b.WriteUint32(0, uint32(p.Channel))
+	return nil
 }
 
 // Provider implements the POSIX sockets API.
@@ -3582,3 +5907,9 @@ func (s *ProviderService) EventProxyFor(key _bindings.BindingKey) (*ProviderEven
 }
 
 type ProviderEventProxy _bindings.ChannelProxy
+
+func (p *ProviderEventProxy) MarshalWrite(m *_bindings.NMarshaler, b _bindings.MarshalBlock) error {
+	m.AppendHandle(_zx.Handle(p.Channel), _bindings.ProtocolRights, _zx.ObjectTypeChannel)
+	b.WriteUint32(0, uint32(p.Channel))
+	return nil
+}

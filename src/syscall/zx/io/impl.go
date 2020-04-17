@@ -193,16 +193,40 @@ func (x SeekOrigin) String() string {
 	return "Unknown"
 }
 
+var SeekOrigin_Inline_Size int = 4
+
+func (v SeekOrigin) MarshalWrite(m *_bindings.NMarshaler, b _bindings.MarshalBlock) error {
+	b.WriteUint32(0, uint32(v))
+
+	return nil
+}
+
 // The default protocol, interface information must be acquired some
 // other way.
 type Service struct {
 	_ struct{} `fidl:"s" fidl_size_v1:"1" fidl_alignment_v1:"1"`
 }
 
+var Service_Inline_Size int = 1
+
 var _mService = _bindings.CreateLazyMarshaler(Service{})
 
 func (msg *Service) Marshaler() _bindings.Marshaler {
 	return _mService
+}
+
+func (v *Service) MarshalWrite(m *_bindings.NMarshaler, b _bindings.MarshalBlock) error {
+
+	return nil
+}
+
+func (v *Service) NMarshal(b []byte, h []_zx.HandleDisposition) error {
+	m := _bindings.NewNMarshaler(b, h)
+	mb, err := m.AllocateBlock(Service_Inline_Size)
+	if err != nil {
+		return err
+	}
+	return v.MarshalWrite(&m, mb)
 }
 
 // The object may be cast to interface 'File'.
@@ -221,10 +245,34 @@ type FileObject struct {
 	Stream _zx.Handle `fidl_offset_v1:"4" fidl_handle_subtype:"0" fidl_handle_rights:"2147483648" fidl_bounds:"1"`
 }
 
+var FileObject_Inline_Size int = 8
+
 var _mFileObject = _bindings.CreateLazyMarshaler(FileObject{})
 
 func (msg *FileObject) Marshaler() _bindings.Marshaler {
 	return _mFileObject
+}
+
+func (v *FileObject) MarshalWrite(m *_bindings.NMarshaler, b _bindings.MarshalBlock) error {
+	if err := m.AppendHandle(_zx.Handle(v.Event), 2147483648, 5); err != nil {
+		return err
+	}
+	b.WritePresentHandle(0)
+	if err := m.AppendHandle(_zx.Handle(v.Stream), 2147483648, 0); err != nil {
+		return err
+	}
+	b.WritePresentHandle(4)
+
+	return nil
+}
+
+func (v *FileObject) NMarshal(b []byte, h []_zx.HandleDisposition) error {
+	m := _bindings.NewNMarshaler(b, h)
+	mb, err := m.AllocateBlock(FileObject_Inline_Size)
+	if err != nil {
+		return err
+	}
+	return v.MarshalWrite(&m, mb)
 }
 
 // The object may be cast to interface 'Directory'.
@@ -232,10 +280,26 @@ type DirectoryObject struct {
 	_ struct{} `fidl:"s" fidl_size_v1:"1" fidl_alignment_v1:"1"`
 }
 
+var DirectoryObject_Inline_Size int = 1
+
 var _mDirectoryObject = _bindings.CreateLazyMarshaler(DirectoryObject{})
 
 func (msg *DirectoryObject) Marshaler() _bindings.Marshaler {
 	return _mDirectoryObject
+}
+
+func (v *DirectoryObject) MarshalWrite(m *_bindings.NMarshaler, b _bindings.MarshalBlock) error {
+
+	return nil
+}
+
+func (v *DirectoryObject) NMarshal(b []byte, h []_zx.HandleDisposition) error {
+	m := _bindings.NewNMarshaler(b, h)
+	mb, err := m.AllocateBlock(DirectoryObject_Inline_Size)
+	if err != nil {
+		return err
+	}
+	return v.MarshalWrite(&m, mb)
 }
 
 // The object is accompanied by a pipe.
@@ -244,10 +308,30 @@ type Pipe struct {
 	Socket _zx.Socket `fidl_offset_v1:"0" fidl_handle_subtype:"14" fidl_handle_rights:"2147483648" fidl_bounds:"0"`
 }
 
+var Pipe_Inline_Size int = 4
+
 var _mPipe = _bindings.CreateLazyMarshaler(Pipe{})
 
 func (msg *Pipe) Marshaler() _bindings.Marshaler {
 	return _mPipe
+}
+
+func (v *Pipe) MarshalWrite(m *_bindings.NMarshaler, b _bindings.MarshalBlock) error {
+	if err := m.AppendHandle(_zx.Handle(v.Socket), 2147483648, 14); err != nil {
+		return err
+	}
+	b.WritePresentHandle(0)
+
+	return nil
+}
+
+func (v *Pipe) NMarshal(b []byte, h []_zx.HandleDisposition) error {
+	m := _bindings.NewNMarshaler(b, h)
+	mb, err := m.AllocateBlock(Pipe_Inline_Size)
+	if err != nil {
+		return err
+	}
+	return v.MarshalWrite(&m, mb)
 }
 
 // The object is a file which is represented as an immutable VMO.
@@ -264,10 +348,32 @@ type Vmofile struct {
 	Length uint64 `fidl_offset_v1:"16"`
 }
 
+var Vmofile_Inline_Size int = 24
+
 var _mVmofile = _bindings.CreateLazyMarshaler(Vmofile{})
 
 func (msg *Vmofile) Marshaler() _bindings.Marshaler {
 	return _mVmofile
+}
+
+func (v *Vmofile) MarshalWrite(m *_bindings.NMarshaler, b _bindings.MarshalBlock) error {
+	if err := m.AppendHandle(_zx.Handle(v.Vmo), 2147483648, 3); err != nil {
+		return err
+	}
+	b.WritePresentHandle(0)
+	b.WriteUint64(8, v.Offset)
+	b.WriteUint64(16, v.Length)
+
+	return nil
+}
+
+func (v *Vmofile) NMarshal(b []byte, h []_zx.HandleDisposition) error {
+	m := _bindings.NewNMarshaler(b, h)
+	mb, err := m.AllocateBlock(Vmofile_Inline_Size)
+	if err != nil {
+		return err
+	}
+	return v.MarshalWrite(&m, mb)
 }
 
 // The object may be cast to interface 'Device'.
@@ -279,10 +385,30 @@ type Device struct {
 	Event _zx.Handle `fidl_offset_v1:"0" fidl_handle_subtype:"16" fidl_handle_rights:"2147483648" fidl_bounds:"1"`
 }
 
+var Device_Inline_Size int = 4
+
 var _mDevice = _bindings.CreateLazyMarshaler(Device{})
 
 func (msg *Device) Marshaler() _bindings.Marshaler {
 	return _mDevice
+}
+
+func (v *Device) MarshalWrite(m *_bindings.NMarshaler, b _bindings.MarshalBlock) error {
+	if err := m.AppendHandle(_zx.Handle(v.Event), 2147483648, 16); err != nil {
+		return err
+	}
+	b.WritePresentHandle(0)
+
+	return nil
+}
+
+func (v *Device) NMarshal(b []byte, h []_zx.HandleDisposition) error {
+	m := _bindings.NewNMarshaler(b, h)
+	mb, err := m.AllocateBlock(Device_Inline_Size)
+	if err != nil {
+		return err
+	}
+	return v.MarshalWrite(&m, mb)
 }
 
 // The object may be cast to interface 'Tty'
@@ -291,10 +417,30 @@ type Tty struct {
 	Event _zx.Handle `fidl_offset_v1:"0" fidl_handle_subtype:"16" fidl_handle_rights:"2147483648" fidl_bounds:"1"`
 }
 
+var Tty_Inline_Size int = 4
+
 var _mTty = _bindings.CreateLazyMarshaler(Tty{})
 
 func (msg *Tty) Marshaler() _bindings.Marshaler {
 	return _mTty
+}
+
+func (v *Tty) MarshalWrite(m *_bindings.NMarshaler, b _bindings.MarshalBlock) error {
+	if err := m.AppendHandle(_zx.Handle(v.Event), 2147483648, 16); err != nil {
+		return err
+	}
+	b.WritePresentHandle(0)
+
+	return nil
+}
+
+func (v *Tty) NMarshal(b []byte, h []_zx.HandleDisposition) error {
+	m := _bindings.NewNMarshaler(b, h)
+	mb, err := m.AllocateBlock(Tty_Inline_Size)
+	if err != nil {
+		return err
+	}
+	return v.MarshalWrite(&m, mb)
 }
 
 // The object may be cast to interface [`fuchsia.posix.socket.DatagramSocket`].
@@ -304,10 +450,30 @@ type DatagramSocket struct {
 	Event _zx.Handle `fidl_offset_v1:"0" fidl_handle_subtype:"16" fidl_handle_rights:"2147483648" fidl_bounds:"0"`
 }
 
+var DatagramSocket_Inline_Size int = 4
+
 var _mDatagramSocket = _bindings.CreateLazyMarshaler(DatagramSocket{})
 
 func (msg *DatagramSocket) Marshaler() _bindings.Marshaler {
 	return _mDatagramSocket
+}
+
+func (v *DatagramSocket) MarshalWrite(m *_bindings.NMarshaler, b _bindings.MarshalBlock) error {
+	if err := m.AppendHandle(_zx.Handle(v.Event), 2147483648, 16); err != nil {
+		return err
+	}
+	b.WritePresentHandle(0)
+
+	return nil
+}
+
+func (v *DatagramSocket) NMarshal(b []byte, h []_zx.HandleDisposition) error {
+	m := _bindings.NewNMarshaler(b, h)
+	mb, err := m.AllocateBlock(DatagramSocket_Inline_Size)
+	if err != nil {
+		return err
+	}
+	return v.MarshalWrite(&m, mb)
 }
 
 // The object may be cast to interface [`fuchsia.posix.socket.StreamSocket`].
@@ -316,10 +482,30 @@ type StreamSocket struct {
 	Socket _zx.Socket `fidl_offset_v1:"0" fidl_handle_subtype:"14" fidl_handle_rights:"2147483648" fidl_bounds:"0"`
 }
 
+var StreamSocket_Inline_Size int = 4
+
 var _mStreamSocket = _bindings.CreateLazyMarshaler(StreamSocket{})
 
 func (msg *StreamSocket) Marshaler() _bindings.Marshaler {
 	return _mStreamSocket
+}
+
+func (v *StreamSocket) MarshalWrite(m *_bindings.NMarshaler, b _bindings.MarshalBlock) error {
+	if err := m.AppendHandle(_zx.Handle(v.Socket), 2147483648, 14); err != nil {
+		return err
+	}
+	b.WritePresentHandle(0)
+
+	return nil
+}
+
+func (v *StreamSocket) NMarshal(b []byte, h []_zx.HandleDisposition) error {
+	m := _bindings.NewNMarshaler(b, h)
+	mb, err := m.AllocateBlock(StreamSocket_Inline_Size)
+	if err != nil {
+		return err
+	}
+	return v.MarshalWrite(&m, mb)
 }
 
 // NodeAttributes defines generic information about a filesystem node.
@@ -341,10 +527,33 @@ type NodeAttributes struct {
 	ModificationTime uint64 `fidl_offset_v1:"48"`
 }
 
+var NodeAttributes_Inline_Size int = 56
+
 var _mNodeAttributes = _bindings.CreateLazyMarshaler(NodeAttributes{})
 
 func (msg *NodeAttributes) Marshaler() _bindings.Marshaler {
 	return _mNodeAttributes
+}
+
+func (v *NodeAttributes) MarshalWrite(m *_bindings.NMarshaler, b _bindings.MarshalBlock) error {
+	b.WriteUint32(0, v.Mode)
+	b.WriteUint64(8, v.Id)
+	b.WriteUint64(16, v.ContentSize)
+	b.WriteUint64(24, v.StorageSize)
+	b.WriteUint64(32, v.LinkCount)
+	b.WriteUint64(40, v.CreationTime)
+	b.WriteUint64(48, v.ModificationTime)
+
+	return nil
+}
+
+func (v *NodeAttributes) NMarshal(b []byte, h []_zx.HandleDisposition) error {
+	m := _bindings.NewNMarshaler(b, h)
+	mb, err := m.AllocateBlock(NodeAttributes_Inline_Size)
+	if err != nil {
+		return err
+	}
+	return v.MarshalWrite(&m, mb)
 }
 
 // WatchedEvent describes events returned from a DirectoryWatcher.
@@ -355,10 +564,35 @@ type WatchedEvent struct {
 	Name  []uint8  `fidl_offset_v1:"8" fidl_bounds:"255"`
 }
 
+var WatchedEvent_Inline_Size int = 24
+
 var _mWatchedEvent = _bindings.CreateLazyMarshaler(WatchedEvent{})
 
 func (msg *WatchedEvent) Marshaler() _bindings.Marshaler {
 	return _mWatchedEvent
+}
+
+func (v *WatchedEvent) MarshalWrite(m *_bindings.NMarshaler, b _bindings.MarshalBlock) error {
+	b.WriteUint8(0, v.Event)
+	b.WriteUint8(1, v.Len)
+	b.WritePresentVectorHeader(8, len(v.Name))
+	var1 := 1
+	var0, err := m.AllocateBlock(len(v.Name) * var1)
+	if err != nil {
+		return err
+	}
+	var0.WriteBytes(0, []byte(v.Name))
+
+	return nil
+}
+
+func (v *WatchedEvent) NMarshal(b []byte, h []_zx.HandleDisposition) error {
+	m := _bindings.NewNMarshaler(b, h)
+	mb, err := m.AllocateBlock(WatchedEvent_Inline_Size)
+	if err != nil {
+		return err
+	}
+	return v.MarshalWrite(&m, mb)
 }
 
 type FilesystemInfo struct {
@@ -387,10 +621,68 @@ type FilesystemInfo struct {
 	Name    [32]int8 `fidl_offset_v1:"64"`
 }
 
+var FilesystemInfo_Inline_Size int = 96
+
 var _mFilesystemInfo = _bindings.CreateLazyMarshaler(FilesystemInfo{})
 
 func (msg *FilesystemInfo) Marshaler() _bindings.Marshaler {
 	return _mFilesystemInfo
+}
+
+func (v *FilesystemInfo) MarshalWrite(m *_bindings.NMarshaler, b _bindings.MarshalBlock) error {
+	b.WriteUint64(0, v.TotalBytes)
+	b.WriteUint64(8, v.UsedBytes)
+	b.WriteUint64(16, v.TotalNodes)
+	b.WriteUint64(24, v.UsedNodes)
+	b.WriteUint64(32, v.FreeSharedPoolBytes)
+	b.WriteUint64(40, v.FsId)
+	b.WriteUint32(48, v.BlockSize)
+	b.WriteUint32(52, v.MaxFilenameSize)
+	b.WriteUint32(56, v.FsType)
+	b.WriteUint32(60, v.Padding)
+	b.WriteInt8((64 + 1*0), v.Name[0])
+	b.WriteInt8((64 + 1*1), v.Name[1])
+	b.WriteInt8((64 + 1*2), v.Name[2])
+	b.WriteInt8((64 + 1*3), v.Name[3])
+	b.WriteInt8((64 + 1*4), v.Name[4])
+	b.WriteInt8((64 + 1*5), v.Name[5])
+	b.WriteInt8((64 + 1*6), v.Name[6])
+	b.WriteInt8((64 + 1*7), v.Name[7])
+	b.WriteInt8((64 + 1*8), v.Name[8])
+	b.WriteInt8((64 + 1*9), v.Name[9])
+	b.WriteInt8((64 + 1*10), v.Name[10])
+	b.WriteInt8((64 + 1*11), v.Name[11])
+	b.WriteInt8((64 + 1*12), v.Name[12])
+	b.WriteInt8((64 + 1*13), v.Name[13])
+	b.WriteInt8((64 + 1*14), v.Name[14])
+	b.WriteInt8((64 + 1*15), v.Name[15])
+	b.WriteInt8((64 + 1*16), v.Name[16])
+	b.WriteInt8((64 + 1*17), v.Name[17])
+	b.WriteInt8((64 + 1*18), v.Name[18])
+	b.WriteInt8((64 + 1*19), v.Name[19])
+	b.WriteInt8((64 + 1*20), v.Name[20])
+	b.WriteInt8((64 + 1*21), v.Name[21])
+	b.WriteInt8((64 + 1*22), v.Name[22])
+	b.WriteInt8((64 + 1*23), v.Name[23])
+	b.WriteInt8((64 + 1*24), v.Name[24])
+	b.WriteInt8((64 + 1*25), v.Name[25])
+	b.WriteInt8((64 + 1*26), v.Name[26])
+	b.WriteInt8((64 + 1*27), v.Name[27])
+	b.WriteInt8((64 + 1*28), v.Name[28])
+	b.WriteInt8((64 + 1*29), v.Name[29])
+	b.WriteInt8((64 + 1*30), v.Name[30])
+	b.WriteInt8((64 + 1*31), v.Name[31])
+
+	return nil
+}
+
+func (v *FilesystemInfo) NMarshal(b []byte, h []_zx.HandleDisposition) error {
+	m := _bindings.NewNMarshaler(b, h)
+	mb, err := m.AllocateBlock(FilesystemInfo_Inline_Size)
+	if err != nil {
+		return err
+	}
+	return v.MarshalWrite(&m, mb)
 }
 
 type nodeWithCtxCloneRequest struct {
@@ -399,10 +691,31 @@ type nodeWithCtxCloneRequest struct {
 	Object NodeWithCtxInterfaceRequest `fidl_offset_v1:"4" fidl_handle_subtype:"4" fidl_bounds:"0"`
 }
 
+var nodeWithCtxCloneRequest_Inline_Size int = 8
+
 var _mnodeWithCtxCloneRequest = _bindings.CreateLazyMarshaler(nodeWithCtxCloneRequest{})
 
 func (msg *nodeWithCtxCloneRequest) Marshaler() _bindings.Marshaler {
 	return _mnodeWithCtxCloneRequest
+}
+
+func (v *nodeWithCtxCloneRequest) MarshalWrite(m *_bindings.NMarshaler, b _bindings.MarshalBlock) error {
+	b.WriteUint32(0, v.Flags)
+	if err := m.AppendHandle(_zx.Handle(v.Object.Channel), _bindings.ProtocolRights, _zx.ObjectTypeChannel); err != nil {
+		return err
+	}
+	b.WritePresentHandle(4)
+
+	return nil
+}
+
+func (v *nodeWithCtxCloneRequest) NMarshal(b []byte, h []_zx.HandleDisposition) error {
+	m := _bindings.NewNMarshaler(b, h)
+	mb, err := m.AllocateBlock(nodeWithCtxCloneRequest_Inline_Size)
+	if err != nil {
+		return err
+	}
+	return v.MarshalWrite(&m, mb)
 }
 
 type nodeWithCtxCloseResponse struct {
@@ -410,10 +723,27 @@ type nodeWithCtxCloseResponse struct {
 	S int32    `fidl_offset_v1:"0"`
 }
 
+var nodeWithCtxCloseResponse_Inline_Size int = 8
+
 var _mnodeWithCtxCloseResponse = _bindings.CreateLazyMarshaler(nodeWithCtxCloseResponse{})
 
 func (msg *nodeWithCtxCloseResponse) Marshaler() _bindings.Marshaler {
 	return _mnodeWithCtxCloseResponse
+}
+
+func (v *nodeWithCtxCloseResponse) MarshalWrite(m *_bindings.NMarshaler, b _bindings.MarshalBlock) error {
+	b.WriteInt32(0, v.S)
+
+	return nil
+}
+
+func (v *nodeWithCtxCloseResponse) NMarshal(b []byte, h []_zx.HandleDisposition) error {
+	m := _bindings.NewNMarshaler(b, h)
+	mb, err := m.AllocateBlock(nodeWithCtxCloseResponse_Inline_Size)
+	if err != nil {
+		return err
+	}
+	return v.MarshalWrite(&m, mb)
 }
 
 type nodeWithCtxDescribeResponse struct {
@@ -421,10 +751,27 @@ type nodeWithCtxDescribeResponse struct {
 	Info NodeInfo `fidl_offset_v1:"0"`
 }
 
+var nodeWithCtxDescribeResponse_Inline_Size int = 24
+
 var _mnodeWithCtxDescribeResponse = _bindings.CreateLazyMarshaler(nodeWithCtxDescribeResponse{})
 
 func (msg *nodeWithCtxDescribeResponse) Marshaler() _bindings.Marshaler {
 	return _mnodeWithCtxDescribeResponse
+}
+
+func (v *nodeWithCtxDescribeResponse) MarshalWrite(m *_bindings.NMarshaler, b _bindings.MarshalBlock) error {
+	v.Info.MarshalWrite(m, b)
+
+	return nil
+}
+
+func (v *nodeWithCtxDescribeResponse) NMarshal(b []byte, h []_zx.HandleDisposition) error {
+	m := _bindings.NewNMarshaler(b, h)
+	mb, err := m.AllocateBlock(nodeWithCtxDescribeResponse_Inline_Size)
+	if err != nil {
+		return err
+	}
+	return v.MarshalWrite(&m, mb)
 }
 
 type nodeWithCtxOnOpenResponse struct {
@@ -433,10 +780,33 @@ type nodeWithCtxOnOpenResponse struct {
 	Info *NodeInfo `fidl_offset_v1:"8"`
 }
 
+var nodeWithCtxOnOpenResponse_Inline_Size int = 32
+
 var _mnodeWithCtxOnOpenResponse = _bindings.CreateLazyMarshaler(nodeWithCtxOnOpenResponse{})
 
 func (msg *nodeWithCtxOnOpenResponse) Marshaler() _bindings.Marshaler {
 	return _mnodeWithCtxOnOpenResponse
+}
+
+func (v *nodeWithCtxOnOpenResponse) MarshalWrite(m *_bindings.NMarshaler, b _bindings.MarshalBlock) error {
+	b.WriteInt32(0, v.S)
+	if v.Info == nil {
+		b.WriteUint64(8, 0)
+		b.WriteNilEnvelope((8 + 8))
+	} else {
+		v.Info.MarshalWrite(m, b[8:])
+	}
+
+	return nil
+}
+
+func (v *nodeWithCtxOnOpenResponse) NMarshal(b []byte, h []_zx.HandleDisposition) error {
+	m := _bindings.NewNMarshaler(b, h)
+	mb, err := m.AllocateBlock(nodeWithCtxOnOpenResponse_Inline_Size)
+	if err != nil {
+		return err
+	}
+	return v.MarshalWrite(&m, mb)
 }
 
 type nodeWithCtxSyncResponse struct {
@@ -444,10 +814,27 @@ type nodeWithCtxSyncResponse struct {
 	S int32    `fidl_offset_v1:"0"`
 }
 
+var nodeWithCtxSyncResponse_Inline_Size int = 8
+
 var _mnodeWithCtxSyncResponse = _bindings.CreateLazyMarshaler(nodeWithCtxSyncResponse{})
 
 func (msg *nodeWithCtxSyncResponse) Marshaler() _bindings.Marshaler {
 	return _mnodeWithCtxSyncResponse
+}
+
+func (v *nodeWithCtxSyncResponse) MarshalWrite(m *_bindings.NMarshaler, b _bindings.MarshalBlock) error {
+	b.WriteInt32(0, v.S)
+
+	return nil
+}
+
+func (v *nodeWithCtxSyncResponse) NMarshal(b []byte, h []_zx.HandleDisposition) error {
+	m := _bindings.NewNMarshaler(b, h)
+	mb, err := m.AllocateBlock(nodeWithCtxSyncResponse_Inline_Size)
+	if err != nil {
+		return err
+	}
+	return v.MarshalWrite(&m, mb)
 }
 
 type nodeWithCtxGetAttrResponse struct {
@@ -456,10 +843,28 @@ type nodeWithCtxGetAttrResponse struct {
 	Attributes NodeAttributes `fidl_offset_v1:"8"`
 }
 
+var nodeWithCtxGetAttrResponse_Inline_Size int = 64
+
 var _mnodeWithCtxGetAttrResponse = _bindings.CreateLazyMarshaler(nodeWithCtxGetAttrResponse{})
 
 func (msg *nodeWithCtxGetAttrResponse) Marshaler() _bindings.Marshaler {
 	return _mnodeWithCtxGetAttrResponse
+}
+
+func (v *nodeWithCtxGetAttrResponse) MarshalWrite(m *_bindings.NMarshaler, b _bindings.MarshalBlock) error {
+	b.WriteInt32(0, v.S)
+	v.Attributes.MarshalWrite(m, b[8:])
+
+	return nil
+}
+
+func (v *nodeWithCtxGetAttrResponse) NMarshal(b []byte, h []_zx.HandleDisposition) error {
+	m := _bindings.NewNMarshaler(b, h)
+	mb, err := m.AllocateBlock(nodeWithCtxGetAttrResponse_Inline_Size)
+	if err != nil {
+		return err
+	}
+	return v.MarshalWrite(&m, mb)
 }
 
 type nodeWithCtxSetAttrRequest struct {
@@ -468,10 +873,28 @@ type nodeWithCtxSetAttrRequest struct {
 	Attributes NodeAttributes `fidl_offset_v1:"8"`
 }
 
+var nodeWithCtxSetAttrRequest_Inline_Size int = 64
+
 var _mnodeWithCtxSetAttrRequest = _bindings.CreateLazyMarshaler(nodeWithCtxSetAttrRequest{})
 
 func (msg *nodeWithCtxSetAttrRequest) Marshaler() _bindings.Marshaler {
 	return _mnodeWithCtxSetAttrRequest
+}
+
+func (v *nodeWithCtxSetAttrRequest) MarshalWrite(m *_bindings.NMarshaler, b _bindings.MarshalBlock) error {
+	b.WriteUint32(0, v.Flags)
+	v.Attributes.MarshalWrite(m, b[8:])
+
+	return nil
+}
+
+func (v *nodeWithCtxSetAttrRequest) NMarshal(b []byte, h []_zx.HandleDisposition) error {
+	m := _bindings.NewNMarshaler(b, h)
+	mb, err := m.AllocateBlock(nodeWithCtxSetAttrRequest_Inline_Size)
+	if err != nil {
+		return err
+	}
+	return v.MarshalWrite(&m, mb)
 }
 
 type nodeWithCtxSetAttrResponse struct {
@@ -479,10 +902,27 @@ type nodeWithCtxSetAttrResponse struct {
 	S int32    `fidl_offset_v1:"0"`
 }
 
+var nodeWithCtxSetAttrResponse_Inline_Size int = 8
+
 var _mnodeWithCtxSetAttrResponse = _bindings.CreateLazyMarshaler(nodeWithCtxSetAttrResponse{})
 
 func (msg *nodeWithCtxSetAttrResponse) Marshaler() _bindings.Marshaler {
 	return _mnodeWithCtxSetAttrResponse
+}
+
+func (v *nodeWithCtxSetAttrResponse) MarshalWrite(m *_bindings.NMarshaler, b _bindings.MarshalBlock) error {
+	b.WriteInt32(0, v.S)
+
+	return nil
+}
+
+func (v *nodeWithCtxSetAttrResponse) NMarshal(b []byte, h []_zx.HandleDisposition) error {
+	m := _bindings.NewNMarshaler(b, h)
+	mb, err := m.AllocateBlock(nodeWithCtxSetAttrResponse_Inline_Size)
+	if err != nil {
+		return err
+	}
+	return v.MarshalWrite(&m, mb)
 }
 
 type nodeWithCtxNodeGetFlagsResponse struct {
@@ -491,10 +931,28 @@ type nodeWithCtxNodeGetFlagsResponse struct {
 	Flags uint32   `fidl_offset_v1:"4"`
 }
 
+var nodeWithCtxNodeGetFlagsResponse_Inline_Size int = 8
+
 var _mnodeWithCtxNodeGetFlagsResponse = _bindings.CreateLazyMarshaler(nodeWithCtxNodeGetFlagsResponse{})
 
 func (msg *nodeWithCtxNodeGetFlagsResponse) Marshaler() _bindings.Marshaler {
 	return _mnodeWithCtxNodeGetFlagsResponse
+}
+
+func (v *nodeWithCtxNodeGetFlagsResponse) MarshalWrite(m *_bindings.NMarshaler, b _bindings.MarshalBlock) error {
+	b.WriteInt32(0, v.S)
+	b.WriteUint32(4, v.Flags)
+
+	return nil
+}
+
+func (v *nodeWithCtxNodeGetFlagsResponse) NMarshal(b []byte, h []_zx.HandleDisposition) error {
+	m := _bindings.NewNMarshaler(b, h)
+	mb, err := m.AllocateBlock(nodeWithCtxNodeGetFlagsResponse_Inline_Size)
+	if err != nil {
+		return err
+	}
+	return v.MarshalWrite(&m, mb)
 }
 
 type nodeWithCtxNodeSetFlagsRequest struct {
@@ -502,10 +960,27 @@ type nodeWithCtxNodeSetFlagsRequest struct {
 	Flags uint32   `fidl_offset_v1:"0"`
 }
 
+var nodeWithCtxNodeSetFlagsRequest_Inline_Size int = 8
+
 var _mnodeWithCtxNodeSetFlagsRequest = _bindings.CreateLazyMarshaler(nodeWithCtxNodeSetFlagsRequest{})
 
 func (msg *nodeWithCtxNodeSetFlagsRequest) Marshaler() _bindings.Marshaler {
 	return _mnodeWithCtxNodeSetFlagsRequest
+}
+
+func (v *nodeWithCtxNodeSetFlagsRequest) MarshalWrite(m *_bindings.NMarshaler, b _bindings.MarshalBlock) error {
+	b.WriteUint32(0, v.Flags)
+
+	return nil
+}
+
+func (v *nodeWithCtxNodeSetFlagsRequest) NMarshal(b []byte, h []_zx.HandleDisposition) error {
+	m := _bindings.NewNMarshaler(b, h)
+	mb, err := m.AllocateBlock(nodeWithCtxNodeSetFlagsRequest_Inline_Size)
+	if err != nil {
+		return err
+	}
+	return v.MarshalWrite(&m, mb)
 }
 
 type nodeWithCtxNodeSetFlagsResponse struct {
@@ -513,10 +988,27 @@ type nodeWithCtxNodeSetFlagsResponse struct {
 	S int32    `fidl_offset_v1:"0"`
 }
 
+var nodeWithCtxNodeSetFlagsResponse_Inline_Size int = 8
+
 var _mnodeWithCtxNodeSetFlagsResponse = _bindings.CreateLazyMarshaler(nodeWithCtxNodeSetFlagsResponse{})
 
 func (msg *nodeWithCtxNodeSetFlagsResponse) Marshaler() _bindings.Marshaler {
 	return _mnodeWithCtxNodeSetFlagsResponse
+}
+
+func (v *nodeWithCtxNodeSetFlagsResponse) MarshalWrite(m *_bindings.NMarshaler, b _bindings.MarshalBlock) error {
+	b.WriteInt32(0, v.S)
+
+	return nil
+}
+
+func (v *nodeWithCtxNodeSetFlagsResponse) NMarshal(b []byte, h []_zx.HandleDisposition) error {
+	m := _bindings.NewNMarshaler(b, h)
+	mb, err := m.AllocateBlock(nodeWithCtxNodeSetFlagsResponse_Inline_Size)
+	if err != nil {
+		return err
+	}
+	return v.MarshalWrite(&m, mb)
 }
 
 type fileWithCtxCloneRequest struct {
@@ -525,10 +1017,31 @@ type fileWithCtxCloneRequest struct {
 	Object NodeWithCtxInterfaceRequest `fidl_offset_v1:"4" fidl_handle_subtype:"4" fidl_bounds:"0"`
 }
 
+var fileWithCtxCloneRequest_Inline_Size int = 8
+
 var _mfileWithCtxCloneRequest = _bindings.CreateLazyMarshaler(fileWithCtxCloneRequest{})
 
 func (msg *fileWithCtxCloneRequest) Marshaler() _bindings.Marshaler {
 	return _mfileWithCtxCloneRequest
+}
+
+func (v *fileWithCtxCloneRequest) MarshalWrite(m *_bindings.NMarshaler, b _bindings.MarshalBlock) error {
+	b.WriteUint32(0, v.Flags)
+	if err := m.AppendHandle(_zx.Handle(v.Object.Channel), _bindings.ProtocolRights, _zx.ObjectTypeChannel); err != nil {
+		return err
+	}
+	b.WritePresentHandle(4)
+
+	return nil
+}
+
+func (v *fileWithCtxCloneRequest) NMarshal(b []byte, h []_zx.HandleDisposition) error {
+	m := _bindings.NewNMarshaler(b, h)
+	mb, err := m.AllocateBlock(fileWithCtxCloneRequest_Inline_Size)
+	if err != nil {
+		return err
+	}
+	return v.MarshalWrite(&m, mb)
 }
 
 type fileWithCtxCloseResponse struct {
@@ -536,10 +1049,27 @@ type fileWithCtxCloseResponse struct {
 	S int32    `fidl_offset_v1:"0"`
 }
 
+var fileWithCtxCloseResponse_Inline_Size int = 8
+
 var _mfileWithCtxCloseResponse = _bindings.CreateLazyMarshaler(fileWithCtxCloseResponse{})
 
 func (msg *fileWithCtxCloseResponse) Marshaler() _bindings.Marshaler {
 	return _mfileWithCtxCloseResponse
+}
+
+func (v *fileWithCtxCloseResponse) MarshalWrite(m *_bindings.NMarshaler, b _bindings.MarshalBlock) error {
+	b.WriteInt32(0, v.S)
+
+	return nil
+}
+
+func (v *fileWithCtxCloseResponse) NMarshal(b []byte, h []_zx.HandleDisposition) error {
+	m := _bindings.NewNMarshaler(b, h)
+	mb, err := m.AllocateBlock(fileWithCtxCloseResponse_Inline_Size)
+	if err != nil {
+		return err
+	}
+	return v.MarshalWrite(&m, mb)
 }
 
 type fileWithCtxDescribeResponse struct {
@@ -547,10 +1077,27 @@ type fileWithCtxDescribeResponse struct {
 	Info NodeInfo `fidl_offset_v1:"0"`
 }
 
+var fileWithCtxDescribeResponse_Inline_Size int = 24
+
 var _mfileWithCtxDescribeResponse = _bindings.CreateLazyMarshaler(fileWithCtxDescribeResponse{})
 
 func (msg *fileWithCtxDescribeResponse) Marshaler() _bindings.Marshaler {
 	return _mfileWithCtxDescribeResponse
+}
+
+func (v *fileWithCtxDescribeResponse) MarshalWrite(m *_bindings.NMarshaler, b _bindings.MarshalBlock) error {
+	v.Info.MarshalWrite(m, b)
+
+	return nil
+}
+
+func (v *fileWithCtxDescribeResponse) NMarshal(b []byte, h []_zx.HandleDisposition) error {
+	m := _bindings.NewNMarshaler(b, h)
+	mb, err := m.AllocateBlock(fileWithCtxDescribeResponse_Inline_Size)
+	if err != nil {
+		return err
+	}
+	return v.MarshalWrite(&m, mb)
 }
 
 type fileWithCtxOnOpenResponse struct {
@@ -559,10 +1106,33 @@ type fileWithCtxOnOpenResponse struct {
 	Info *NodeInfo `fidl_offset_v1:"8"`
 }
 
+var fileWithCtxOnOpenResponse_Inline_Size int = 32
+
 var _mfileWithCtxOnOpenResponse = _bindings.CreateLazyMarshaler(fileWithCtxOnOpenResponse{})
 
 func (msg *fileWithCtxOnOpenResponse) Marshaler() _bindings.Marshaler {
 	return _mfileWithCtxOnOpenResponse
+}
+
+func (v *fileWithCtxOnOpenResponse) MarshalWrite(m *_bindings.NMarshaler, b _bindings.MarshalBlock) error {
+	b.WriteInt32(0, v.S)
+	if v.Info == nil {
+		b.WriteUint64(8, 0)
+		b.WriteNilEnvelope((8 + 8))
+	} else {
+		v.Info.MarshalWrite(m, b[8:])
+	}
+
+	return nil
+}
+
+func (v *fileWithCtxOnOpenResponse) NMarshal(b []byte, h []_zx.HandleDisposition) error {
+	m := _bindings.NewNMarshaler(b, h)
+	mb, err := m.AllocateBlock(fileWithCtxOnOpenResponse_Inline_Size)
+	if err != nil {
+		return err
+	}
+	return v.MarshalWrite(&m, mb)
 }
 
 type fileWithCtxSyncResponse struct {
@@ -570,10 +1140,27 @@ type fileWithCtxSyncResponse struct {
 	S int32    `fidl_offset_v1:"0"`
 }
 
+var fileWithCtxSyncResponse_Inline_Size int = 8
+
 var _mfileWithCtxSyncResponse = _bindings.CreateLazyMarshaler(fileWithCtxSyncResponse{})
 
 func (msg *fileWithCtxSyncResponse) Marshaler() _bindings.Marshaler {
 	return _mfileWithCtxSyncResponse
+}
+
+func (v *fileWithCtxSyncResponse) MarshalWrite(m *_bindings.NMarshaler, b _bindings.MarshalBlock) error {
+	b.WriteInt32(0, v.S)
+
+	return nil
+}
+
+func (v *fileWithCtxSyncResponse) NMarshal(b []byte, h []_zx.HandleDisposition) error {
+	m := _bindings.NewNMarshaler(b, h)
+	mb, err := m.AllocateBlock(fileWithCtxSyncResponse_Inline_Size)
+	if err != nil {
+		return err
+	}
+	return v.MarshalWrite(&m, mb)
 }
 
 type fileWithCtxGetAttrResponse struct {
@@ -582,10 +1169,28 @@ type fileWithCtxGetAttrResponse struct {
 	Attributes NodeAttributes `fidl_offset_v1:"8"`
 }
 
+var fileWithCtxGetAttrResponse_Inline_Size int = 64
+
 var _mfileWithCtxGetAttrResponse = _bindings.CreateLazyMarshaler(fileWithCtxGetAttrResponse{})
 
 func (msg *fileWithCtxGetAttrResponse) Marshaler() _bindings.Marshaler {
 	return _mfileWithCtxGetAttrResponse
+}
+
+func (v *fileWithCtxGetAttrResponse) MarshalWrite(m *_bindings.NMarshaler, b _bindings.MarshalBlock) error {
+	b.WriteInt32(0, v.S)
+	v.Attributes.MarshalWrite(m, b[8:])
+
+	return nil
+}
+
+func (v *fileWithCtxGetAttrResponse) NMarshal(b []byte, h []_zx.HandleDisposition) error {
+	m := _bindings.NewNMarshaler(b, h)
+	mb, err := m.AllocateBlock(fileWithCtxGetAttrResponse_Inline_Size)
+	if err != nil {
+		return err
+	}
+	return v.MarshalWrite(&m, mb)
 }
 
 type fileWithCtxSetAttrRequest struct {
@@ -594,10 +1199,28 @@ type fileWithCtxSetAttrRequest struct {
 	Attributes NodeAttributes `fidl_offset_v1:"8"`
 }
 
+var fileWithCtxSetAttrRequest_Inline_Size int = 64
+
 var _mfileWithCtxSetAttrRequest = _bindings.CreateLazyMarshaler(fileWithCtxSetAttrRequest{})
 
 func (msg *fileWithCtxSetAttrRequest) Marshaler() _bindings.Marshaler {
 	return _mfileWithCtxSetAttrRequest
+}
+
+func (v *fileWithCtxSetAttrRequest) MarshalWrite(m *_bindings.NMarshaler, b _bindings.MarshalBlock) error {
+	b.WriteUint32(0, v.Flags)
+	v.Attributes.MarshalWrite(m, b[8:])
+
+	return nil
+}
+
+func (v *fileWithCtxSetAttrRequest) NMarshal(b []byte, h []_zx.HandleDisposition) error {
+	m := _bindings.NewNMarshaler(b, h)
+	mb, err := m.AllocateBlock(fileWithCtxSetAttrRequest_Inline_Size)
+	if err != nil {
+		return err
+	}
+	return v.MarshalWrite(&m, mb)
 }
 
 type fileWithCtxSetAttrResponse struct {
@@ -605,10 +1228,27 @@ type fileWithCtxSetAttrResponse struct {
 	S int32    `fidl_offset_v1:"0"`
 }
 
+var fileWithCtxSetAttrResponse_Inline_Size int = 8
+
 var _mfileWithCtxSetAttrResponse = _bindings.CreateLazyMarshaler(fileWithCtxSetAttrResponse{})
 
 func (msg *fileWithCtxSetAttrResponse) Marshaler() _bindings.Marshaler {
 	return _mfileWithCtxSetAttrResponse
+}
+
+func (v *fileWithCtxSetAttrResponse) MarshalWrite(m *_bindings.NMarshaler, b _bindings.MarshalBlock) error {
+	b.WriteInt32(0, v.S)
+
+	return nil
+}
+
+func (v *fileWithCtxSetAttrResponse) NMarshal(b []byte, h []_zx.HandleDisposition) error {
+	m := _bindings.NewNMarshaler(b, h)
+	mb, err := m.AllocateBlock(fileWithCtxSetAttrResponse_Inline_Size)
+	if err != nil {
+		return err
+	}
+	return v.MarshalWrite(&m, mb)
 }
 
 type fileWithCtxNodeGetFlagsResponse struct {
@@ -617,10 +1257,28 @@ type fileWithCtxNodeGetFlagsResponse struct {
 	Flags uint32   `fidl_offset_v1:"4"`
 }
 
+var fileWithCtxNodeGetFlagsResponse_Inline_Size int = 8
+
 var _mfileWithCtxNodeGetFlagsResponse = _bindings.CreateLazyMarshaler(fileWithCtxNodeGetFlagsResponse{})
 
 func (msg *fileWithCtxNodeGetFlagsResponse) Marshaler() _bindings.Marshaler {
 	return _mfileWithCtxNodeGetFlagsResponse
+}
+
+func (v *fileWithCtxNodeGetFlagsResponse) MarshalWrite(m *_bindings.NMarshaler, b _bindings.MarshalBlock) error {
+	b.WriteInt32(0, v.S)
+	b.WriteUint32(4, v.Flags)
+
+	return nil
+}
+
+func (v *fileWithCtxNodeGetFlagsResponse) NMarshal(b []byte, h []_zx.HandleDisposition) error {
+	m := _bindings.NewNMarshaler(b, h)
+	mb, err := m.AllocateBlock(fileWithCtxNodeGetFlagsResponse_Inline_Size)
+	if err != nil {
+		return err
+	}
+	return v.MarshalWrite(&m, mb)
 }
 
 type fileWithCtxNodeSetFlagsRequest struct {
@@ -628,10 +1286,27 @@ type fileWithCtxNodeSetFlagsRequest struct {
 	Flags uint32   `fidl_offset_v1:"0"`
 }
 
+var fileWithCtxNodeSetFlagsRequest_Inline_Size int = 8
+
 var _mfileWithCtxNodeSetFlagsRequest = _bindings.CreateLazyMarshaler(fileWithCtxNodeSetFlagsRequest{})
 
 func (msg *fileWithCtxNodeSetFlagsRequest) Marshaler() _bindings.Marshaler {
 	return _mfileWithCtxNodeSetFlagsRequest
+}
+
+func (v *fileWithCtxNodeSetFlagsRequest) MarshalWrite(m *_bindings.NMarshaler, b _bindings.MarshalBlock) error {
+	b.WriteUint32(0, v.Flags)
+
+	return nil
+}
+
+func (v *fileWithCtxNodeSetFlagsRequest) NMarshal(b []byte, h []_zx.HandleDisposition) error {
+	m := _bindings.NewNMarshaler(b, h)
+	mb, err := m.AllocateBlock(fileWithCtxNodeSetFlagsRequest_Inline_Size)
+	if err != nil {
+		return err
+	}
+	return v.MarshalWrite(&m, mb)
 }
 
 type fileWithCtxNodeSetFlagsResponse struct {
@@ -639,10 +1314,27 @@ type fileWithCtxNodeSetFlagsResponse struct {
 	S int32    `fidl_offset_v1:"0"`
 }
 
+var fileWithCtxNodeSetFlagsResponse_Inline_Size int = 8
+
 var _mfileWithCtxNodeSetFlagsResponse = _bindings.CreateLazyMarshaler(fileWithCtxNodeSetFlagsResponse{})
 
 func (msg *fileWithCtxNodeSetFlagsResponse) Marshaler() _bindings.Marshaler {
 	return _mfileWithCtxNodeSetFlagsResponse
+}
+
+func (v *fileWithCtxNodeSetFlagsResponse) MarshalWrite(m *_bindings.NMarshaler, b _bindings.MarshalBlock) error {
+	b.WriteInt32(0, v.S)
+
+	return nil
+}
+
+func (v *fileWithCtxNodeSetFlagsResponse) NMarshal(b []byte, h []_zx.HandleDisposition) error {
+	m := _bindings.NewNMarshaler(b, h)
+	mb, err := m.AllocateBlock(fileWithCtxNodeSetFlagsResponse_Inline_Size)
+	if err != nil {
+		return err
+	}
+	return v.MarshalWrite(&m, mb)
 }
 
 type fileWithCtxReadRequest struct {
@@ -650,10 +1342,27 @@ type fileWithCtxReadRequest struct {
 	Count uint64   `fidl_offset_v1:"0"`
 }
 
+var fileWithCtxReadRequest_Inline_Size int = 8
+
 var _mfileWithCtxReadRequest = _bindings.CreateLazyMarshaler(fileWithCtxReadRequest{})
 
 func (msg *fileWithCtxReadRequest) Marshaler() _bindings.Marshaler {
 	return _mfileWithCtxReadRequest
+}
+
+func (v *fileWithCtxReadRequest) MarshalWrite(m *_bindings.NMarshaler, b _bindings.MarshalBlock) error {
+	b.WriteUint64(0, v.Count)
+
+	return nil
+}
+
+func (v *fileWithCtxReadRequest) NMarshal(b []byte, h []_zx.HandleDisposition) error {
+	m := _bindings.NewNMarshaler(b, h)
+	mb, err := m.AllocateBlock(fileWithCtxReadRequest_Inline_Size)
+	if err != nil {
+		return err
+	}
+	return v.MarshalWrite(&m, mb)
 }
 
 type fileWithCtxReadResponse struct {
@@ -662,10 +1371,34 @@ type fileWithCtxReadResponse struct {
 	Data []uint8  `fidl_offset_v1:"8" fidl_bounds:"8192"`
 }
 
+var fileWithCtxReadResponse_Inline_Size int = 24
+
 var _mfileWithCtxReadResponse = _bindings.CreateLazyMarshaler(fileWithCtxReadResponse{})
 
 func (msg *fileWithCtxReadResponse) Marshaler() _bindings.Marshaler {
 	return _mfileWithCtxReadResponse
+}
+
+func (v *fileWithCtxReadResponse) MarshalWrite(m *_bindings.NMarshaler, b _bindings.MarshalBlock) error {
+	b.WriteInt32(0, v.S)
+	b.WritePresentVectorHeader(8, len(v.Data))
+	var1 := 1
+	var0, err := m.AllocateBlock(len(v.Data) * var1)
+	if err != nil {
+		return err
+	}
+	var0.WriteBytes(0, []byte(v.Data))
+
+	return nil
+}
+
+func (v *fileWithCtxReadResponse) NMarshal(b []byte, h []_zx.HandleDisposition) error {
+	m := _bindings.NewNMarshaler(b, h)
+	mb, err := m.AllocateBlock(fileWithCtxReadResponse_Inline_Size)
+	if err != nil {
+		return err
+	}
+	return v.MarshalWrite(&m, mb)
 }
 
 type fileWithCtxReadAtRequest struct {
@@ -674,10 +1407,28 @@ type fileWithCtxReadAtRequest struct {
 	Offset uint64   `fidl_offset_v1:"8"`
 }
 
+var fileWithCtxReadAtRequest_Inline_Size int = 16
+
 var _mfileWithCtxReadAtRequest = _bindings.CreateLazyMarshaler(fileWithCtxReadAtRequest{})
 
 func (msg *fileWithCtxReadAtRequest) Marshaler() _bindings.Marshaler {
 	return _mfileWithCtxReadAtRequest
+}
+
+func (v *fileWithCtxReadAtRequest) MarshalWrite(m *_bindings.NMarshaler, b _bindings.MarshalBlock) error {
+	b.WriteUint64(0, v.Count)
+	b.WriteUint64(8, v.Offset)
+
+	return nil
+}
+
+func (v *fileWithCtxReadAtRequest) NMarshal(b []byte, h []_zx.HandleDisposition) error {
+	m := _bindings.NewNMarshaler(b, h)
+	mb, err := m.AllocateBlock(fileWithCtxReadAtRequest_Inline_Size)
+	if err != nil {
+		return err
+	}
+	return v.MarshalWrite(&m, mb)
 }
 
 type fileWithCtxReadAtResponse struct {
@@ -686,10 +1437,34 @@ type fileWithCtxReadAtResponse struct {
 	Data []uint8  `fidl_offset_v1:"8" fidl_bounds:"8192"`
 }
 
+var fileWithCtxReadAtResponse_Inline_Size int = 24
+
 var _mfileWithCtxReadAtResponse = _bindings.CreateLazyMarshaler(fileWithCtxReadAtResponse{})
 
 func (msg *fileWithCtxReadAtResponse) Marshaler() _bindings.Marshaler {
 	return _mfileWithCtxReadAtResponse
+}
+
+func (v *fileWithCtxReadAtResponse) MarshalWrite(m *_bindings.NMarshaler, b _bindings.MarshalBlock) error {
+	b.WriteInt32(0, v.S)
+	b.WritePresentVectorHeader(8, len(v.Data))
+	var1 := 1
+	var0, err := m.AllocateBlock(len(v.Data) * var1)
+	if err != nil {
+		return err
+	}
+	var0.WriteBytes(0, []byte(v.Data))
+
+	return nil
+}
+
+func (v *fileWithCtxReadAtResponse) NMarshal(b []byte, h []_zx.HandleDisposition) error {
+	m := _bindings.NewNMarshaler(b, h)
+	mb, err := m.AllocateBlock(fileWithCtxReadAtResponse_Inline_Size)
+	if err != nil {
+		return err
+	}
+	return v.MarshalWrite(&m, mb)
 }
 
 type fileWithCtxWriteRequest struct {
@@ -697,10 +1472,33 @@ type fileWithCtxWriteRequest struct {
 	Data []uint8  `fidl_offset_v1:"0" fidl_bounds:"8192"`
 }
 
+var fileWithCtxWriteRequest_Inline_Size int = 16
+
 var _mfileWithCtxWriteRequest = _bindings.CreateLazyMarshaler(fileWithCtxWriteRequest{})
 
 func (msg *fileWithCtxWriteRequest) Marshaler() _bindings.Marshaler {
 	return _mfileWithCtxWriteRequest
+}
+
+func (v *fileWithCtxWriteRequest) MarshalWrite(m *_bindings.NMarshaler, b _bindings.MarshalBlock) error {
+	b.WritePresentVectorHeader(0, len(v.Data))
+	var1 := 1
+	var0, err := m.AllocateBlock(len(v.Data) * var1)
+	if err != nil {
+		return err
+	}
+	var0.WriteBytes(0, []byte(v.Data))
+
+	return nil
+}
+
+func (v *fileWithCtxWriteRequest) NMarshal(b []byte, h []_zx.HandleDisposition) error {
+	m := _bindings.NewNMarshaler(b, h)
+	mb, err := m.AllocateBlock(fileWithCtxWriteRequest_Inline_Size)
+	if err != nil {
+		return err
+	}
+	return v.MarshalWrite(&m, mb)
 }
 
 type fileWithCtxWriteResponse struct {
@@ -709,10 +1507,28 @@ type fileWithCtxWriteResponse struct {
 	Actual uint64   `fidl_offset_v1:"8"`
 }
 
+var fileWithCtxWriteResponse_Inline_Size int = 16
+
 var _mfileWithCtxWriteResponse = _bindings.CreateLazyMarshaler(fileWithCtxWriteResponse{})
 
 func (msg *fileWithCtxWriteResponse) Marshaler() _bindings.Marshaler {
 	return _mfileWithCtxWriteResponse
+}
+
+func (v *fileWithCtxWriteResponse) MarshalWrite(m *_bindings.NMarshaler, b _bindings.MarshalBlock) error {
+	b.WriteInt32(0, v.S)
+	b.WriteUint64(8, v.Actual)
+
+	return nil
+}
+
+func (v *fileWithCtxWriteResponse) NMarshal(b []byte, h []_zx.HandleDisposition) error {
+	m := _bindings.NewNMarshaler(b, h)
+	mb, err := m.AllocateBlock(fileWithCtxWriteResponse_Inline_Size)
+	if err != nil {
+		return err
+	}
+	return v.MarshalWrite(&m, mb)
 }
 
 type fileWithCtxWriteAtRequest struct {
@@ -721,10 +1537,34 @@ type fileWithCtxWriteAtRequest struct {
 	Offset uint64   `fidl_offset_v1:"16"`
 }
 
+var fileWithCtxWriteAtRequest_Inline_Size int = 24
+
 var _mfileWithCtxWriteAtRequest = _bindings.CreateLazyMarshaler(fileWithCtxWriteAtRequest{})
 
 func (msg *fileWithCtxWriteAtRequest) Marshaler() _bindings.Marshaler {
 	return _mfileWithCtxWriteAtRequest
+}
+
+func (v *fileWithCtxWriteAtRequest) MarshalWrite(m *_bindings.NMarshaler, b _bindings.MarshalBlock) error {
+	b.WritePresentVectorHeader(0, len(v.Data))
+	var1 := 1
+	var0, err := m.AllocateBlock(len(v.Data) * var1)
+	if err != nil {
+		return err
+	}
+	var0.WriteBytes(0, []byte(v.Data))
+	b.WriteUint64(16, v.Offset)
+
+	return nil
+}
+
+func (v *fileWithCtxWriteAtRequest) NMarshal(b []byte, h []_zx.HandleDisposition) error {
+	m := _bindings.NewNMarshaler(b, h)
+	mb, err := m.AllocateBlock(fileWithCtxWriteAtRequest_Inline_Size)
+	if err != nil {
+		return err
+	}
+	return v.MarshalWrite(&m, mb)
 }
 
 type fileWithCtxWriteAtResponse struct {
@@ -733,10 +1573,28 @@ type fileWithCtxWriteAtResponse struct {
 	Actual uint64   `fidl_offset_v1:"8"`
 }
 
+var fileWithCtxWriteAtResponse_Inline_Size int = 16
+
 var _mfileWithCtxWriteAtResponse = _bindings.CreateLazyMarshaler(fileWithCtxWriteAtResponse{})
 
 func (msg *fileWithCtxWriteAtResponse) Marshaler() _bindings.Marshaler {
 	return _mfileWithCtxWriteAtResponse
+}
+
+func (v *fileWithCtxWriteAtResponse) MarshalWrite(m *_bindings.NMarshaler, b _bindings.MarshalBlock) error {
+	b.WriteInt32(0, v.S)
+	b.WriteUint64(8, v.Actual)
+
+	return nil
+}
+
+func (v *fileWithCtxWriteAtResponse) NMarshal(b []byte, h []_zx.HandleDisposition) error {
+	m := _bindings.NewNMarshaler(b, h)
+	mb, err := m.AllocateBlock(fileWithCtxWriteAtResponse_Inline_Size)
+	if err != nil {
+		return err
+	}
+	return v.MarshalWrite(&m, mb)
 }
 
 type fileWithCtxSeekRequest struct {
@@ -745,10 +1603,28 @@ type fileWithCtxSeekRequest struct {
 	Start  SeekOrigin `fidl_offset_v1:"8"`
 }
 
+var fileWithCtxSeekRequest_Inline_Size int = 16
+
 var _mfileWithCtxSeekRequest = _bindings.CreateLazyMarshaler(fileWithCtxSeekRequest{})
 
 func (msg *fileWithCtxSeekRequest) Marshaler() _bindings.Marshaler {
 	return _mfileWithCtxSeekRequest
+}
+
+func (v *fileWithCtxSeekRequest) MarshalWrite(m *_bindings.NMarshaler, b _bindings.MarshalBlock) error {
+	b.WriteInt64(0, v.Offset)
+	v.Start.MarshalWrite(m, b[8:])
+
+	return nil
+}
+
+func (v *fileWithCtxSeekRequest) NMarshal(b []byte, h []_zx.HandleDisposition) error {
+	m := _bindings.NewNMarshaler(b, h)
+	mb, err := m.AllocateBlock(fileWithCtxSeekRequest_Inline_Size)
+	if err != nil {
+		return err
+	}
+	return v.MarshalWrite(&m, mb)
 }
 
 type fileWithCtxSeekResponse struct {
@@ -757,10 +1633,28 @@ type fileWithCtxSeekResponse struct {
 	Offset uint64   `fidl_offset_v1:"8"`
 }
 
+var fileWithCtxSeekResponse_Inline_Size int = 16
+
 var _mfileWithCtxSeekResponse = _bindings.CreateLazyMarshaler(fileWithCtxSeekResponse{})
 
 func (msg *fileWithCtxSeekResponse) Marshaler() _bindings.Marshaler {
 	return _mfileWithCtxSeekResponse
+}
+
+func (v *fileWithCtxSeekResponse) MarshalWrite(m *_bindings.NMarshaler, b _bindings.MarshalBlock) error {
+	b.WriteInt32(0, v.S)
+	b.WriteUint64(8, v.Offset)
+
+	return nil
+}
+
+func (v *fileWithCtxSeekResponse) NMarshal(b []byte, h []_zx.HandleDisposition) error {
+	m := _bindings.NewNMarshaler(b, h)
+	mb, err := m.AllocateBlock(fileWithCtxSeekResponse_Inline_Size)
+	if err != nil {
+		return err
+	}
+	return v.MarshalWrite(&m, mb)
 }
 
 type fileWithCtxTruncateRequest struct {
@@ -768,10 +1662,27 @@ type fileWithCtxTruncateRequest struct {
 	Length uint64   `fidl_offset_v1:"0"`
 }
 
+var fileWithCtxTruncateRequest_Inline_Size int = 8
+
 var _mfileWithCtxTruncateRequest = _bindings.CreateLazyMarshaler(fileWithCtxTruncateRequest{})
 
 func (msg *fileWithCtxTruncateRequest) Marshaler() _bindings.Marshaler {
 	return _mfileWithCtxTruncateRequest
+}
+
+func (v *fileWithCtxTruncateRequest) MarshalWrite(m *_bindings.NMarshaler, b _bindings.MarshalBlock) error {
+	b.WriteUint64(0, v.Length)
+
+	return nil
+}
+
+func (v *fileWithCtxTruncateRequest) NMarshal(b []byte, h []_zx.HandleDisposition) error {
+	m := _bindings.NewNMarshaler(b, h)
+	mb, err := m.AllocateBlock(fileWithCtxTruncateRequest_Inline_Size)
+	if err != nil {
+		return err
+	}
+	return v.MarshalWrite(&m, mb)
 }
 
 type fileWithCtxTruncateResponse struct {
@@ -779,10 +1690,27 @@ type fileWithCtxTruncateResponse struct {
 	S int32    `fidl_offset_v1:"0"`
 }
 
+var fileWithCtxTruncateResponse_Inline_Size int = 8
+
 var _mfileWithCtxTruncateResponse = _bindings.CreateLazyMarshaler(fileWithCtxTruncateResponse{})
 
 func (msg *fileWithCtxTruncateResponse) Marshaler() _bindings.Marshaler {
 	return _mfileWithCtxTruncateResponse
+}
+
+func (v *fileWithCtxTruncateResponse) MarshalWrite(m *_bindings.NMarshaler, b _bindings.MarshalBlock) error {
+	b.WriteInt32(0, v.S)
+
+	return nil
+}
+
+func (v *fileWithCtxTruncateResponse) NMarshal(b []byte, h []_zx.HandleDisposition) error {
+	m := _bindings.NewNMarshaler(b, h)
+	mb, err := m.AllocateBlock(fileWithCtxTruncateResponse_Inline_Size)
+	if err != nil {
+		return err
+	}
+	return v.MarshalWrite(&m, mb)
 }
 
 type fileWithCtxGetFlagsResponse struct {
@@ -791,10 +1719,28 @@ type fileWithCtxGetFlagsResponse struct {
 	Flags uint32   `fidl_offset_v1:"4"`
 }
 
+var fileWithCtxGetFlagsResponse_Inline_Size int = 8
+
 var _mfileWithCtxGetFlagsResponse = _bindings.CreateLazyMarshaler(fileWithCtxGetFlagsResponse{})
 
 func (msg *fileWithCtxGetFlagsResponse) Marshaler() _bindings.Marshaler {
 	return _mfileWithCtxGetFlagsResponse
+}
+
+func (v *fileWithCtxGetFlagsResponse) MarshalWrite(m *_bindings.NMarshaler, b _bindings.MarshalBlock) error {
+	b.WriteInt32(0, v.S)
+	b.WriteUint32(4, v.Flags)
+
+	return nil
+}
+
+func (v *fileWithCtxGetFlagsResponse) NMarshal(b []byte, h []_zx.HandleDisposition) error {
+	m := _bindings.NewNMarshaler(b, h)
+	mb, err := m.AllocateBlock(fileWithCtxGetFlagsResponse_Inline_Size)
+	if err != nil {
+		return err
+	}
+	return v.MarshalWrite(&m, mb)
 }
 
 type fileWithCtxSetFlagsRequest struct {
@@ -802,10 +1748,27 @@ type fileWithCtxSetFlagsRequest struct {
 	Flags uint32   `fidl_offset_v1:"0"`
 }
 
+var fileWithCtxSetFlagsRequest_Inline_Size int = 8
+
 var _mfileWithCtxSetFlagsRequest = _bindings.CreateLazyMarshaler(fileWithCtxSetFlagsRequest{})
 
 func (msg *fileWithCtxSetFlagsRequest) Marshaler() _bindings.Marshaler {
 	return _mfileWithCtxSetFlagsRequest
+}
+
+func (v *fileWithCtxSetFlagsRequest) MarshalWrite(m *_bindings.NMarshaler, b _bindings.MarshalBlock) error {
+	b.WriteUint32(0, v.Flags)
+
+	return nil
+}
+
+func (v *fileWithCtxSetFlagsRequest) NMarshal(b []byte, h []_zx.HandleDisposition) error {
+	m := _bindings.NewNMarshaler(b, h)
+	mb, err := m.AllocateBlock(fileWithCtxSetFlagsRequest_Inline_Size)
+	if err != nil {
+		return err
+	}
+	return v.MarshalWrite(&m, mb)
 }
 
 type fileWithCtxSetFlagsResponse struct {
@@ -813,10 +1776,27 @@ type fileWithCtxSetFlagsResponse struct {
 	S int32    `fidl_offset_v1:"0"`
 }
 
+var fileWithCtxSetFlagsResponse_Inline_Size int = 8
+
 var _mfileWithCtxSetFlagsResponse = _bindings.CreateLazyMarshaler(fileWithCtxSetFlagsResponse{})
 
 func (msg *fileWithCtxSetFlagsResponse) Marshaler() _bindings.Marshaler {
 	return _mfileWithCtxSetFlagsResponse
+}
+
+func (v *fileWithCtxSetFlagsResponse) MarshalWrite(m *_bindings.NMarshaler, b _bindings.MarshalBlock) error {
+	b.WriteInt32(0, v.S)
+
+	return nil
+}
+
+func (v *fileWithCtxSetFlagsResponse) NMarshal(b []byte, h []_zx.HandleDisposition) error {
+	m := _bindings.NewNMarshaler(b, h)
+	mb, err := m.AllocateBlock(fileWithCtxSetFlagsResponse_Inline_Size)
+	if err != nil {
+		return err
+	}
+	return v.MarshalWrite(&m, mb)
 }
 
 type fileWithCtxGetBufferRequest struct {
@@ -824,10 +1804,27 @@ type fileWithCtxGetBufferRequest struct {
 	Flags uint32   `fidl_offset_v1:"0"`
 }
 
+var fileWithCtxGetBufferRequest_Inline_Size int = 8
+
 var _mfileWithCtxGetBufferRequest = _bindings.CreateLazyMarshaler(fileWithCtxGetBufferRequest{})
 
 func (msg *fileWithCtxGetBufferRequest) Marshaler() _bindings.Marshaler {
 	return _mfileWithCtxGetBufferRequest
+}
+
+func (v *fileWithCtxGetBufferRequest) MarshalWrite(m *_bindings.NMarshaler, b _bindings.MarshalBlock) error {
+	b.WriteUint32(0, v.Flags)
+
+	return nil
+}
+
+func (v *fileWithCtxGetBufferRequest) NMarshal(b []byte, h []_zx.HandleDisposition) error {
+	m := _bindings.NewNMarshaler(b, h)
+	mb, err := m.AllocateBlock(fileWithCtxGetBufferRequest_Inline_Size)
+	if err != nil {
+		return err
+	}
+	return v.MarshalWrite(&m, mb)
 }
 
 type fileWithCtxGetBufferResponse struct {
@@ -836,10 +1833,37 @@ type fileWithCtxGetBufferResponse struct {
 	Buffer *fuchsiamem.Buffer `fidl_offset_v1:"8"`
 }
 
+var fileWithCtxGetBufferResponse_Inline_Size int = 16
+
 var _mfileWithCtxGetBufferResponse = _bindings.CreateLazyMarshaler(fileWithCtxGetBufferResponse{})
 
 func (msg *fileWithCtxGetBufferResponse) Marshaler() _bindings.Marshaler {
 	return _mfileWithCtxGetBufferResponse
+}
+
+func (v *fileWithCtxGetBufferResponse) MarshalWrite(m *_bindings.NMarshaler, b _bindings.MarshalBlock) error {
+	b.WriteInt32(0, v.S)
+	if v.Buffer == nil {
+		b.WriteNilPointer(8)
+	} else {
+		b.WritePresentPointer(8)
+		var0, err := m.AllocateBlock(fuchsiamem.Buffer_Inline_Size)
+		if err != nil {
+			return err
+		}
+		v.Buffer.MarshalWrite(m, var0)
+	}
+
+	return nil
+}
+
+func (v *fileWithCtxGetBufferResponse) NMarshal(b []byte, h []_zx.HandleDisposition) error {
+	m := _bindings.NewNMarshaler(b, h)
+	mb, err := m.AllocateBlock(fileWithCtxGetBufferResponse_Inline_Size)
+	if err != nil {
+		return err
+	}
+	return v.MarshalWrite(&m, mb)
 }
 
 type directoryWatcherWithCtxOnEventRequest struct {
@@ -847,10 +1871,33 @@ type directoryWatcherWithCtxOnEventRequest struct {
 	Events []uint8  `fidl_offset_v1:"0" fidl_bounds:"8192"`
 }
 
+var directoryWatcherWithCtxOnEventRequest_Inline_Size int = 16
+
 var _mdirectoryWatcherWithCtxOnEventRequest = _bindings.CreateLazyMarshaler(directoryWatcherWithCtxOnEventRequest{})
 
 func (msg *directoryWatcherWithCtxOnEventRequest) Marshaler() _bindings.Marshaler {
 	return _mdirectoryWatcherWithCtxOnEventRequest
+}
+
+func (v *directoryWatcherWithCtxOnEventRequest) MarshalWrite(m *_bindings.NMarshaler, b _bindings.MarshalBlock) error {
+	b.WritePresentVectorHeader(0, len(v.Events))
+	var1 := 1
+	var0, err := m.AllocateBlock(len(v.Events) * var1)
+	if err != nil {
+		return err
+	}
+	var0.WriteBytes(0, []byte(v.Events))
+
+	return nil
+}
+
+func (v *directoryWatcherWithCtxOnEventRequest) NMarshal(b []byte, h []_zx.HandleDisposition) error {
+	m := _bindings.NewNMarshaler(b, h)
+	mb, err := m.AllocateBlock(directoryWatcherWithCtxOnEventRequest_Inline_Size)
+	if err != nil {
+		return err
+	}
+	return v.MarshalWrite(&m, mb)
 }
 
 type directoryWithCtxCloneRequest struct {
@@ -859,10 +1906,31 @@ type directoryWithCtxCloneRequest struct {
 	Object NodeWithCtxInterfaceRequest `fidl_offset_v1:"4" fidl_handle_subtype:"4" fidl_bounds:"0"`
 }
 
+var directoryWithCtxCloneRequest_Inline_Size int = 8
+
 var _mdirectoryWithCtxCloneRequest = _bindings.CreateLazyMarshaler(directoryWithCtxCloneRequest{})
 
 func (msg *directoryWithCtxCloneRequest) Marshaler() _bindings.Marshaler {
 	return _mdirectoryWithCtxCloneRequest
+}
+
+func (v *directoryWithCtxCloneRequest) MarshalWrite(m *_bindings.NMarshaler, b _bindings.MarshalBlock) error {
+	b.WriteUint32(0, v.Flags)
+	if err := m.AppendHandle(_zx.Handle(v.Object.Channel), _bindings.ProtocolRights, _zx.ObjectTypeChannel); err != nil {
+		return err
+	}
+	b.WritePresentHandle(4)
+
+	return nil
+}
+
+func (v *directoryWithCtxCloneRequest) NMarshal(b []byte, h []_zx.HandleDisposition) error {
+	m := _bindings.NewNMarshaler(b, h)
+	mb, err := m.AllocateBlock(directoryWithCtxCloneRequest_Inline_Size)
+	if err != nil {
+		return err
+	}
+	return v.MarshalWrite(&m, mb)
 }
 
 type directoryWithCtxCloseResponse struct {
@@ -870,10 +1938,27 @@ type directoryWithCtxCloseResponse struct {
 	S int32    `fidl_offset_v1:"0"`
 }
 
+var directoryWithCtxCloseResponse_Inline_Size int = 8
+
 var _mdirectoryWithCtxCloseResponse = _bindings.CreateLazyMarshaler(directoryWithCtxCloseResponse{})
 
 func (msg *directoryWithCtxCloseResponse) Marshaler() _bindings.Marshaler {
 	return _mdirectoryWithCtxCloseResponse
+}
+
+func (v *directoryWithCtxCloseResponse) MarshalWrite(m *_bindings.NMarshaler, b _bindings.MarshalBlock) error {
+	b.WriteInt32(0, v.S)
+
+	return nil
+}
+
+func (v *directoryWithCtxCloseResponse) NMarshal(b []byte, h []_zx.HandleDisposition) error {
+	m := _bindings.NewNMarshaler(b, h)
+	mb, err := m.AllocateBlock(directoryWithCtxCloseResponse_Inline_Size)
+	if err != nil {
+		return err
+	}
+	return v.MarshalWrite(&m, mb)
 }
 
 type directoryWithCtxDescribeResponse struct {
@@ -881,10 +1966,27 @@ type directoryWithCtxDescribeResponse struct {
 	Info NodeInfo `fidl_offset_v1:"0"`
 }
 
+var directoryWithCtxDescribeResponse_Inline_Size int = 24
+
 var _mdirectoryWithCtxDescribeResponse = _bindings.CreateLazyMarshaler(directoryWithCtxDescribeResponse{})
 
 func (msg *directoryWithCtxDescribeResponse) Marshaler() _bindings.Marshaler {
 	return _mdirectoryWithCtxDescribeResponse
+}
+
+func (v *directoryWithCtxDescribeResponse) MarshalWrite(m *_bindings.NMarshaler, b _bindings.MarshalBlock) error {
+	v.Info.MarshalWrite(m, b)
+
+	return nil
+}
+
+func (v *directoryWithCtxDescribeResponse) NMarshal(b []byte, h []_zx.HandleDisposition) error {
+	m := _bindings.NewNMarshaler(b, h)
+	mb, err := m.AllocateBlock(directoryWithCtxDescribeResponse_Inline_Size)
+	if err != nil {
+		return err
+	}
+	return v.MarshalWrite(&m, mb)
 }
 
 type directoryWithCtxOnOpenResponse struct {
@@ -893,10 +1995,33 @@ type directoryWithCtxOnOpenResponse struct {
 	Info *NodeInfo `fidl_offset_v1:"8"`
 }
 
+var directoryWithCtxOnOpenResponse_Inline_Size int = 32
+
 var _mdirectoryWithCtxOnOpenResponse = _bindings.CreateLazyMarshaler(directoryWithCtxOnOpenResponse{})
 
 func (msg *directoryWithCtxOnOpenResponse) Marshaler() _bindings.Marshaler {
 	return _mdirectoryWithCtxOnOpenResponse
+}
+
+func (v *directoryWithCtxOnOpenResponse) MarshalWrite(m *_bindings.NMarshaler, b _bindings.MarshalBlock) error {
+	b.WriteInt32(0, v.S)
+	if v.Info == nil {
+		b.WriteUint64(8, 0)
+		b.WriteNilEnvelope((8 + 8))
+	} else {
+		v.Info.MarshalWrite(m, b[8:])
+	}
+
+	return nil
+}
+
+func (v *directoryWithCtxOnOpenResponse) NMarshal(b []byte, h []_zx.HandleDisposition) error {
+	m := _bindings.NewNMarshaler(b, h)
+	mb, err := m.AllocateBlock(directoryWithCtxOnOpenResponse_Inline_Size)
+	if err != nil {
+		return err
+	}
+	return v.MarshalWrite(&m, mb)
 }
 
 type directoryWithCtxSyncResponse struct {
@@ -904,10 +2029,27 @@ type directoryWithCtxSyncResponse struct {
 	S int32    `fidl_offset_v1:"0"`
 }
 
+var directoryWithCtxSyncResponse_Inline_Size int = 8
+
 var _mdirectoryWithCtxSyncResponse = _bindings.CreateLazyMarshaler(directoryWithCtxSyncResponse{})
 
 func (msg *directoryWithCtxSyncResponse) Marshaler() _bindings.Marshaler {
 	return _mdirectoryWithCtxSyncResponse
+}
+
+func (v *directoryWithCtxSyncResponse) MarshalWrite(m *_bindings.NMarshaler, b _bindings.MarshalBlock) error {
+	b.WriteInt32(0, v.S)
+
+	return nil
+}
+
+func (v *directoryWithCtxSyncResponse) NMarshal(b []byte, h []_zx.HandleDisposition) error {
+	m := _bindings.NewNMarshaler(b, h)
+	mb, err := m.AllocateBlock(directoryWithCtxSyncResponse_Inline_Size)
+	if err != nil {
+		return err
+	}
+	return v.MarshalWrite(&m, mb)
 }
 
 type directoryWithCtxGetAttrResponse struct {
@@ -916,10 +2058,28 @@ type directoryWithCtxGetAttrResponse struct {
 	Attributes NodeAttributes `fidl_offset_v1:"8"`
 }
 
+var directoryWithCtxGetAttrResponse_Inline_Size int = 64
+
 var _mdirectoryWithCtxGetAttrResponse = _bindings.CreateLazyMarshaler(directoryWithCtxGetAttrResponse{})
 
 func (msg *directoryWithCtxGetAttrResponse) Marshaler() _bindings.Marshaler {
 	return _mdirectoryWithCtxGetAttrResponse
+}
+
+func (v *directoryWithCtxGetAttrResponse) MarshalWrite(m *_bindings.NMarshaler, b _bindings.MarshalBlock) error {
+	b.WriteInt32(0, v.S)
+	v.Attributes.MarshalWrite(m, b[8:])
+
+	return nil
+}
+
+func (v *directoryWithCtxGetAttrResponse) NMarshal(b []byte, h []_zx.HandleDisposition) error {
+	m := _bindings.NewNMarshaler(b, h)
+	mb, err := m.AllocateBlock(directoryWithCtxGetAttrResponse_Inline_Size)
+	if err != nil {
+		return err
+	}
+	return v.MarshalWrite(&m, mb)
 }
 
 type directoryWithCtxSetAttrRequest struct {
@@ -928,10 +2088,28 @@ type directoryWithCtxSetAttrRequest struct {
 	Attributes NodeAttributes `fidl_offset_v1:"8"`
 }
 
+var directoryWithCtxSetAttrRequest_Inline_Size int = 64
+
 var _mdirectoryWithCtxSetAttrRequest = _bindings.CreateLazyMarshaler(directoryWithCtxSetAttrRequest{})
 
 func (msg *directoryWithCtxSetAttrRequest) Marshaler() _bindings.Marshaler {
 	return _mdirectoryWithCtxSetAttrRequest
+}
+
+func (v *directoryWithCtxSetAttrRequest) MarshalWrite(m *_bindings.NMarshaler, b _bindings.MarshalBlock) error {
+	b.WriteUint32(0, v.Flags)
+	v.Attributes.MarshalWrite(m, b[8:])
+
+	return nil
+}
+
+func (v *directoryWithCtxSetAttrRequest) NMarshal(b []byte, h []_zx.HandleDisposition) error {
+	m := _bindings.NewNMarshaler(b, h)
+	mb, err := m.AllocateBlock(directoryWithCtxSetAttrRequest_Inline_Size)
+	if err != nil {
+		return err
+	}
+	return v.MarshalWrite(&m, mb)
 }
 
 type directoryWithCtxSetAttrResponse struct {
@@ -939,10 +2117,27 @@ type directoryWithCtxSetAttrResponse struct {
 	S int32    `fidl_offset_v1:"0"`
 }
 
+var directoryWithCtxSetAttrResponse_Inline_Size int = 8
+
 var _mdirectoryWithCtxSetAttrResponse = _bindings.CreateLazyMarshaler(directoryWithCtxSetAttrResponse{})
 
 func (msg *directoryWithCtxSetAttrResponse) Marshaler() _bindings.Marshaler {
 	return _mdirectoryWithCtxSetAttrResponse
+}
+
+func (v *directoryWithCtxSetAttrResponse) MarshalWrite(m *_bindings.NMarshaler, b _bindings.MarshalBlock) error {
+	b.WriteInt32(0, v.S)
+
+	return nil
+}
+
+func (v *directoryWithCtxSetAttrResponse) NMarshal(b []byte, h []_zx.HandleDisposition) error {
+	m := _bindings.NewNMarshaler(b, h)
+	mb, err := m.AllocateBlock(directoryWithCtxSetAttrResponse_Inline_Size)
+	if err != nil {
+		return err
+	}
+	return v.MarshalWrite(&m, mb)
 }
 
 type directoryWithCtxNodeGetFlagsResponse struct {
@@ -951,10 +2146,28 @@ type directoryWithCtxNodeGetFlagsResponse struct {
 	Flags uint32   `fidl_offset_v1:"4"`
 }
 
+var directoryWithCtxNodeGetFlagsResponse_Inline_Size int = 8
+
 var _mdirectoryWithCtxNodeGetFlagsResponse = _bindings.CreateLazyMarshaler(directoryWithCtxNodeGetFlagsResponse{})
 
 func (msg *directoryWithCtxNodeGetFlagsResponse) Marshaler() _bindings.Marshaler {
 	return _mdirectoryWithCtxNodeGetFlagsResponse
+}
+
+func (v *directoryWithCtxNodeGetFlagsResponse) MarshalWrite(m *_bindings.NMarshaler, b _bindings.MarshalBlock) error {
+	b.WriteInt32(0, v.S)
+	b.WriteUint32(4, v.Flags)
+
+	return nil
+}
+
+func (v *directoryWithCtxNodeGetFlagsResponse) NMarshal(b []byte, h []_zx.HandleDisposition) error {
+	m := _bindings.NewNMarshaler(b, h)
+	mb, err := m.AllocateBlock(directoryWithCtxNodeGetFlagsResponse_Inline_Size)
+	if err != nil {
+		return err
+	}
+	return v.MarshalWrite(&m, mb)
 }
 
 type directoryWithCtxNodeSetFlagsRequest struct {
@@ -962,10 +2175,27 @@ type directoryWithCtxNodeSetFlagsRequest struct {
 	Flags uint32   `fidl_offset_v1:"0"`
 }
 
+var directoryWithCtxNodeSetFlagsRequest_Inline_Size int = 8
+
 var _mdirectoryWithCtxNodeSetFlagsRequest = _bindings.CreateLazyMarshaler(directoryWithCtxNodeSetFlagsRequest{})
 
 func (msg *directoryWithCtxNodeSetFlagsRequest) Marshaler() _bindings.Marshaler {
 	return _mdirectoryWithCtxNodeSetFlagsRequest
+}
+
+func (v *directoryWithCtxNodeSetFlagsRequest) MarshalWrite(m *_bindings.NMarshaler, b _bindings.MarshalBlock) error {
+	b.WriteUint32(0, v.Flags)
+
+	return nil
+}
+
+func (v *directoryWithCtxNodeSetFlagsRequest) NMarshal(b []byte, h []_zx.HandleDisposition) error {
+	m := _bindings.NewNMarshaler(b, h)
+	mb, err := m.AllocateBlock(directoryWithCtxNodeSetFlagsRequest_Inline_Size)
+	if err != nil {
+		return err
+	}
+	return v.MarshalWrite(&m, mb)
 }
 
 type directoryWithCtxNodeSetFlagsResponse struct {
@@ -973,10 +2203,27 @@ type directoryWithCtxNodeSetFlagsResponse struct {
 	S int32    `fidl_offset_v1:"0"`
 }
 
+var directoryWithCtxNodeSetFlagsResponse_Inline_Size int = 8
+
 var _mdirectoryWithCtxNodeSetFlagsResponse = _bindings.CreateLazyMarshaler(directoryWithCtxNodeSetFlagsResponse{})
 
 func (msg *directoryWithCtxNodeSetFlagsResponse) Marshaler() _bindings.Marshaler {
 	return _mdirectoryWithCtxNodeSetFlagsResponse
+}
+
+func (v *directoryWithCtxNodeSetFlagsResponse) MarshalWrite(m *_bindings.NMarshaler, b _bindings.MarshalBlock) error {
+	b.WriteInt32(0, v.S)
+
+	return nil
+}
+
+func (v *directoryWithCtxNodeSetFlagsResponse) NMarshal(b []byte, h []_zx.HandleDisposition) error {
+	m := _bindings.NewNMarshaler(b, h)
+	mb, err := m.AllocateBlock(directoryWithCtxNodeSetFlagsResponse_Inline_Size)
+	if err != nil {
+		return err
+	}
+	return v.MarshalWrite(&m, mb)
 }
 
 type directoryWithCtxOpenRequest struct {
@@ -987,10 +2234,38 @@ type directoryWithCtxOpenRequest struct {
 	Object NodeWithCtxInterfaceRequest `fidl_offset_v1:"24" fidl_handle_subtype:"4" fidl_bounds:"0"`
 }
 
+var directoryWithCtxOpenRequest_Inline_Size int = 32
+
 var _mdirectoryWithCtxOpenRequest = _bindings.CreateLazyMarshaler(directoryWithCtxOpenRequest{})
 
 func (msg *directoryWithCtxOpenRequest) Marshaler() _bindings.Marshaler {
 	return _mdirectoryWithCtxOpenRequest
+}
+
+func (v *directoryWithCtxOpenRequest) MarshalWrite(m *_bindings.NMarshaler, b _bindings.MarshalBlock) error {
+	b.WriteUint32(0, v.Flags)
+	b.WriteUint32(4, v.Mode)
+	b.WritePresentVectorHeader(8, len(v.Path))
+	var0, err := m.AllocateBlock(len(v.Path))
+	if err != nil {
+		return err
+	}
+	var0.WriteBytes(0, []byte(v.Path))
+	if err := m.AppendHandle(_zx.Handle(v.Object.Channel), _bindings.ProtocolRights, _zx.ObjectTypeChannel); err != nil {
+		return err
+	}
+	b.WritePresentHandle(24)
+
+	return nil
+}
+
+func (v *directoryWithCtxOpenRequest) NMarshal(b []byte, h []_zx.HandleDisposition) error {
+	m := _bindings.NewNMarshaler(b, h)
+	mb, err := m.AllocateBlock(directoryWithCtxOpenRequest_Inline_Size)
+	if err != nil {
+		return err
+	}
+	return v.MarshalWrite(&m, mb)
 }
 
 type directoryWithCtxUnlinkRequest struct {
@@ -998,10 +2273,32 @@ type directoryWithCtxUnlinkRequest struct {
 	Path string   `fidl_offset_v1:"0" fidl_bounds:"4096"`
 }
 
+var directoryWithCtxUnlinkRequest_Inline_Size int = 16
+
 var _mdirectoryWithCtxUnlinkRequest = _bindings.CreateLazyMarshaler(directoryWithCtxUnlinkRequest{})
 
 func (msg *directoryWithCtxUnlinkRequest) Marshaler() _bindings.Marshaler {
 	return _mdirectoryWithCtxUnlinkRequest
+}
+
+func (v *directoryWithCtxUnlinkRequest) MarshalWrite(m *_bindings.NMarshaler, b _bindings.MarshalBlock) error {
+	b.WritePresentVectorHeader(0, len(v.Path))
+	var0, err := m.AllocateBlock(len(v.Path))
+	if err != nil {
+		return err
+	}
+	var0.WriteBytes(0, []byte(v.Path))
+
+	return nil
+}
+
+func (v *directoryWithCtxUnlinkRequest) NMarshal(b []byte, h []_zx.HandleDisposition) error {
+	m := _bindings.NewNMarshaler(b, h)
+	mb, err := m.AllocateBlock(directoryWithCtxUnlinkRequest_Inline_Size)
+	if err != nil {
+		return err
+	}
+	return v.MarshalWrite(&m, mb)
 }
 
 type directoryWithCtxUnlinkResponse struct {
@@ -1009,10 +2306,27 @@ type directoryWithCtxUnlinkResponse struct {
 	S int32    `fidl_offset_v1:"0"`
 }
 
+var directoryWithCtxUnlinkResponse_Inline_Size int = 8
+
 var _mdirectoryWithCtxUnlinkResponse = _bindings.CreateLazyMarshaler(directoryWithCtxUnlinkResponse{})
 
 func (msg *directoryWithCtxUnlinkResponse) Marshaler() _bindings.Marshaler {
 	return _mdirectoryWithCtxUnlinkResponse
+}
+
+func (v *directoryWithCtxUnlinkResponse) MarshalWrite(m *_bindings.NMarshaler, b _bindings.MarshalBlock) error {
+	b.WriteInt32(0, v.S)
+
+	return nil
+}
+
+func (v *directoryWithCtxUnlinkResponse) NMarshal(b []byte, h []_zx.HandleDisposition) error {
+	m := _bindings.NewNMarshaler(b, h)
+	mb, err := m.AllocateBlock(directoryWithCtxUnlinkResponse_Inline_Size)
+	if err != nil {
+		return err
+	}
+	return v.MarshalWrite(&m, mb)
 }
 
 type directoryWithCtxReadDirentsRequest struct {
@@ -1020,10 +2334,27 @@ type directoryWithCtxReadDirentsRequest struct {
 	MaxBytes uint64   `fidl_offset_v1:"0"`
 }
 
+var directoryWithCtxReadDirentsRequest_Inline_Size int = 8
+
 var _mdirectoryWithCtxReadDirentsRequest = _bindings.CreateLazyMarshaler(directoryWithCtxReadDirentsRequest{})
 
 func (msg *directoryWithCtxReadDirentsRequest) Marshaler() _bindings.Marshaler {
 	return _mdirectoryWithCtxReadDirentsRequest
+}
+
+func (v *directoryWithCtxReadDirentsRequest) MarshalWrite(m *_bindings.NMarshaler, b _bindings.MarshalBlock) error {
+	b.WriteUint64(0, v.MaxBytes)
+
+	return nil
+}
+
+func (v *directoryWithCtxReadDirentsRequest) NMarshal(b []byte, h []_zx.HandleDisposition) error {
+	m := _bindings.NewNMarshaler(b, h)
+	mb, err := m.AllocateBlock(directoryWithCtxReadDirentsRequest_Inline_Size)
+	if err != nil {
+		return err
+	}
+	return v.MarshalWrite(&m, mb)
 }
 
 type directoryWithCtxReadDirentsResponse struct {
@@ -1032,10 +2363,34 @@ type directoryWithCtxReadDirentsResponse struct {
 	Dirents []uint8  `fidl_offset_v1:"8" fidl_bounds:"8192"`
 }
 
+var directoryWithCtxReadDirentsResponse_Inline_Size int = 24
+
 var _mdirectoryWithCtxReadDirentsResponse = _bindings.CreateLazyMarshaler(directoryWithCtxReadDirentsResponse{})
 
 func (msg *directoryWithCtxReadDirentsResponse) Marshaler() _bindings.Marshaler {
 	return _mdirectoryWithCtxReadDirentsResponse
+}
+
+func (v *directoryWithCtxReadDirentsResponse) MarshalWrite(m *_bindings.NMarshaler, b _bindings.MarshalBlock) error {
+	b.WriteInt32(0, v.S)
+	b.WritePresentVectorHeader(8, len(v.Dirents))
+	var1 := 1
+	var0, err := m.AllocateBlock(len(v.Dirents) * var1)
+	if err != nil {
+		return err
+	}
+	var0.WriteBytes(0, []byte(v.Dirents))
+
+	return nil
+}
+
+func (v *directoryWithCtxReadDirentsResponse) NMarshal(b []byte, h []_zx.HandleDisposition) error {
+	m := _bindings.NewNMarshaler(b, h)
+	mb, err := m.AllocateBlock(directoryWithCtxReadDirentsResponse_Inline_Size)
+	if err != nil {
+		return err
+	}
+	return v.MarshalWrite(&m, mb)
 }
 
 type directoryWithCtxRewindResponse struct {
@@ -1043,10 +2398,27 @@ type directoryWithCtxRewindResponse struct {
 	S int32    `fidl_offset_v1:"0"`
 }
 
+var directoryWithCtxRewindResponse_Inline_Size int = 8
+
 var _mdirectoryWithCtxRewindResponse = _bindings.CreateLazyMarshaler(directoryWithCtxRewindResponse{})
 
 func (msg *directoryWithCtxRewindResponse) Marshaler() _bindings.Marshaler {
 	return _mdirectoryWithCtxRewindResponse
+}
+
+func (v *directoryWithCtxRewindResponse) MarshalWrite(m *_bindings.NMarshaler, b _bindings.MarshalBlock) error {
+	b.WriteInt32(0, v.S)
+
+	return nil
+}
+
+func (v *directoryWithCtxRewindResponse) NMarshal(b []byte, h []_zx.HandleDisposition) error {
+	m := _bindings.NewNMarshaler(b, h)
+	mb, err := m.AllocateBlock(directoryWithCtxRewindResponse_Inline_Size)
+	if err != nil {
+		return err
+	}
+	return v.MarshalWrite(&m, mb)
 }
 
 type directoryWithCtxGetTokenResponse struct {
@@ -1055,10 +2427,31 @@ type directoryWithCtxGetTokenResponse struct {
 	Token _zx.Handle `fidl_offset_v1:"4" fidl_handle_subtype:"0" fidl_handle_rights:"2147483648" fidl_bounds:"1"`
 }
 
+var directoryWithCtxGetTokenResponse_Inline_Size int = 8
+
 var _mdirectoryWithCtxGetTokenResponse = _bindings.CreateLazyMarshaler(directoryWithCtxGetTokenResponse{})
 
 func (msg *directoryWithCtxGetTokenResponse) Marshaler() _bindings.Marshaler {
 	return _mdirectoryWithCtxGetTokenResponse
+}
+
+func (v *directoryWithCtxGetTokenResponse) MarshalWrite(m *_bindings.NMarshaler, b _bindings.MarshalBlock) error {
+	b.WriteInt32(0, v.S)
+	if err := m.AppendHandle(_zx.Handle(v.Token), 2147483648, 0); err != nil {
+		return err
+	}
+	b.WritePresentHandle(4)
+
+	return nil
+}
+
+func (v *directoryWithCtxGetTokenResponse) NMarshal(b []byte, h []_zx.HandleDisposition) error {
+	m := _bindings.NewNMarshaler(b, h)
+	mb, err := m.AllocateBlock(directoryWithCtxGetTokenResponse_Inline_Size)
+	if err != nil {
+		return err
+	}
+	return v.MarshalWrite(&m, mb)
 }
 
 type directoryWithCtxRenameRequest struct {
@@ -1068,10 +2461,42 @@ type directoryWithCtxRenameRequest struct {
 	Dst            string     `fidl_offset_v1:"24" fidl_bounds:"4096"`
 }
 
+var directoryWithCtxRenameRequest_Inline_Size int = 40
+
 var _mdirectoryWithCtxRenameRequest = _bindings.CreateLazyMarshaler(directoryWithCtxRenameRequest{})
 
 func (msg *directoryWithCtxRenameRequest) Marshaler() _bindings.Marshaler {
 	return _mdirectoryWithCtxRenameRequest
+}
+
+func (v *directoryWithCtxRenameRequest) MarshalWrite(m *_bindings.NMarshaler, b _bindings.MarshalBlock) error {
+	b.WritePresentVectorHeader(0, len(v.Src))
+	var0, err := m.AllocateBlock(len(v.Src))
+	if err != nil {
+		return err
+	}
+	var0.WriteBytes(0, []byte(v.Src))
+	if err := m.AppendHandle(_zx.Handle(v.DstParentToken), 2147483648, 0); err != nil {
+		return err
+	}
+	b.WritePresentHandle(16)
+	b.WritePresentVectorHeader(24, len(v.Dst))
+	var1, err := m.AllocateBlock(len(v.Dst))
+	if err != nil {
+		return err
+	}
+	var1.WriteBytes(0, []byte(v.Dst))
+
+	return nil
+}
+
+func (v *directoryWithCtxRenameRequest) NMarshal(b []byte, h []_zx.HandleDisposition) error {
+	m := _bindings.NewNMarshaler(b, h)
+	mb, err := m.AllocateBlock(directoryWithCtxRenameRequest_Inline_Size)
+	if err != nil {
+		return err
+	}
+	return v.MarshalWrite(&m, mb)
 }
 
 type directoryWithCtxRenameResponse struct {
@@ -1079,10 +2504,27 @@ type directoryWithCtxRenameResponse struct {
 	S int32    `fidl_offset_v1:"0"`
 }
 
+var directoryWithCtxRenameResponse_Inline_Size int = 8
+
 var _mdirectoryWithCtxRenameResponse = _bindings.CreateLazyMarshaler(directoryWithCtxRenameResponse{})
 
 func (msg *directoryWithCtxRenameResponse) Marshaler() _bindings.Marshaler {
 	return _mdirectoryWithCtxRenameResponse
+}
+
+func (v *directoryWithCtxRenameResponse) MarshalWrite(m *_bindings.NMarshaler, b _bindings.MarshalBlock) error {
+	b.WriteInt32(0, v.S)
+
+	return nil
+}
+
+func (v *directoryWithCtxRenameResponse) NMarshal(b []byte, h []_zx.HandleDisposition) error {
+	m := _bindings.NewNMarshaler(b, h)
+	mb, err := m.AllocateBlock(directoryWithCtxRenameResponse_Inline_Size)
+	if err != nil {
+		return err
+	}
+	return v.MarshalWrite(&m, mb)
 }
 
 type directoryWithCtxLinkRequest struct {
@@ -1092,10 +2534,42 @@ type directoryWithCtxLinkRequest struct {
 	Dst            string     `fidl_offset_v1:"24" fidl_bounds:"4096"`
 }
 
+var directoryWithCtxLinkRequest_Inline_Size int = 40
+
 var _mdirectoryWithCtxLinkRequest = _bindings.CreateLazyMarshaler(directoryWithCtxLinkRequest{})
 
 func (msg *directoryWithCtxLinkRequest) Marshaler() _bindings.Marshaler {
 	return _mdirectoryWithCtxLinkRequest
+}
+
+func (v *directoryWithCtxLinkRequest) MarshalWrite(m *_bindings.NMarshaler, b _bindings.MarshalBlock) error {
+	b.WritePresentVectorHeader(0, len(v.Src))
+	var0, err := m.AllocateBlock(len(v.Src))
+	if err != nil {
+		return err
+	}
+	var0.WriteBytes(0, []byte(v.Src))
+	if err := m.AppendHandle(_zx.Handle(v.DstParentToken), 2147483648, 0); err != nil {
+		return err
+	}
+	b.WritePresentHandle(16)
+	b.WritePresentVectorHeader(24, len(v.Dst))
+	var1, err := m.AllocateBlock(len(v.Dst))
+	if err != nil {
+		return err
+	}
+	var1.WriteBytes(0, []byte(v.Dst))
+
+	return nil
+}
+
+func (v *directoryWithCtxLinkRequest) NMarshal(b []byte, h []_zx.HandleDisposition) error {
+	m := _bindings.NewNMarshaler(b, h)
+	mb, err := m.AllocateBlock(directoryWithCtxLinkRequest_Inline_Size)
+	if err != nil {
+		return err
+	}
+	return v.MarshalWrite(&m, mb)
 }
 
 type directoryWithCtxLinkResponse struct {
@@ -1103,10 +2577,27 @@ type directoryWithCtxLinkResponse struct {
 	S int32    `fidl_offset_v1:"0"`
 }
 
+var directoryWithCtxLinkResponse_Inline_Size int = 8
+
 var _mdirectoryWithCtxLinkResponse = _bindings.CreateLazyMarshaler(directoryWithCtxLinkResponse{})
 
 func (msg *directoryWithCtxLinkResponse) Marshaler() _bindings.Marshaler {
 	return _mdirectoryWithCtxLinkResponse
+}
+
+func (v *directoryWithCtxLinkResponse) MarshalWrite(m *_bindings.NMarshaler, b _bindings.MarshalBlock) error {
+	b.WriteInt32(0, v.S)
+
+	return nil
+}
+
+func (v *directoryWithCtxLinkResponse) NMarshal(b []byte, h []_zx.HandleDisposition) error {
+	m := _bindings.NewNMarshaler(b, h)
+	mb, err := m.AllocateBlock(directoryWithCtxLinkResponse_Inline_Size)
+	if err != nil {
+		return err
+	}
+	return v.MarshalWrite(&m, mb)
 }
 
 type directoryWithCtxWatchRequest struct {
@@ -1116,10 +2607,32 @@ type directoryWithCtxWatchRequest struct {
 	Watcher _zx.Channel `fidl_offset_v1:"8" fidl_handle_subtype:"4" fidl_handle_rights:"2147483648" fidl_bounds:"0"`
 }
 
+var directoryWithCtxWatchRequest_Inline_Size int = 16
+
 var _mdirectoryWithCtxWatchRequest = _bindings.CreateLazyMarshaler(directoryWithCtxWatchRequest{})
 
 func (msg *directoryWithCtxWatchRequest) Marshaler() _bindings.Marshaler {
 	return _mdirectoryWithCtxWatchRequest
+}
+
+func (v *directoryWithCtxWatchRequest) MarshalWrite(m *_bindings.NMarshaler, b _bindings.MarshalBlock) error {
+	b.WriteUint32(0, v.Mask)
+	b.WriteUint32(4, v.Options)
+	if err := m.AppendHandle(_zx.Handle(v.Watcher), 2147483648, 4); err != nil {
+		return err
+	}
+	b.WritePresentHandle(8)
+
+	return nil
+}
+
+func (v *directoryWithCtxWatchRequest) NMarshal(b []byte, h []_zx.HandleDisposition) error {
+	m := _bindings.NewNMarshaler(b, h)
+	mb, err := m.AllocateBlock(directoryWithCtxWatchRequest_Inline_Size)
+	if err != nil {
+		return err
+	}
+	return v.MarshalWrite(&m, mb)
 }
 
 type directoryWithCtxWatchResponse struct {
@@ -1127,10 +2640,27 @@ type directoryWithCtxWatchResponse struct {
 	S int32    `fidl_offset_v1:"0"`
 }
 
+var directoryWithCtxWatchResponse_Inline_Size int = 8
+
 var _mdirectoryWithCtxWatchResponse = _bindings.CreateLazyMarshaler(directoryWithCtxWatchResponse{})
 
 func (msg *directoryWithCtxWatchResponse) Marshaler() _bindings.Marshaler {
 	return _mdirectoryWithCtxWatchResponse
+}
+
+func (v *directoryWithCtxWatchResponse) MarshalWrite(m *_bindings.NMarshaler, b _bindings.MarshalBlock) error {
+	b.WriteInt32(0, v.S)
+
+	return nil
+}
+
+func (v *directoryWithCtxWatchResponse) NMarshal(b []byte, h []_zx.HandleDisposition) error {
+	m := _bindings.NewNMarshaler(b, h)
+	mb, err := m.AllocateBlock(directoryWithCtxWatchResponse_Inline_Size)
+	if err != nil {
+		return err
+	}
+	return v.MarshalWrite(&m, mb)
 }
 
 type directoryAdminWithCtxCloneRequest struct {
@@ -1139,10 +2669,31 @@ type directoryAdminWithCtxCloneRequest struct {
 	Object NodeWithCtxInterfaceRequest `fidl_offset_v1:"4" fidl_handle_subtype:"4" fidl_bounds:"0"`
 }
 
+var directoryAdminWithCtxCloneRequest_Inline_Size int = 8
+
 var _mdirectoryAdminWithCtxCloneRequest = _bindings.CreateLazyMarshaler(directoryAdminWithCtxCloneRequest{})
 
 func (msg *directoryAdminWithCtxCloneRequest) Marshaler() _bindings.Marshaler {
 	return _mdirectoryAdminWithCtxCloneRequest
+}
+
+func (v *directoryAdminWithCtxCloneRequest) MarshalWrite(m *_bindings.NMarshaler, b _bindings.MarshalBlock) error {
+	b.WriteUint32(0, v.Flags)
+	if err := m.AppendHandle(_zx.Handle(v.Object.Channel), _bindings.ProtocolRights, _zx.ObjectTypeChannel); err != nil {
+		return err
+	}
+	b.WritePresentHandle(4)
+
+	return nil
+}
+
+func (v *directoryAdminWithCtxCloneRequest) NMarshal(b []byte, h []_zx.HandleDisposition) error {
+	m := _bindings.NewNMarshaler(b, h)
+	mb, err := m.AllocateBlock(directoryAdminWithCtxCloneRequest_Inline_Size)
+	if err != nil {
+		return err
+	}
+	return v.MarshalWrite(&m, mb)
 }
 
 type directoryAdminWithCtxCloseResponse struct {
@@ -1150,10 +2701,27 @@ type directoryAdminWithCtxCloseResponse struct {
 	S int32    `fidl_offset_v1:"0"`
 }
 
+var directoryAdminWithCtxCloseResponse_Inline_Size int = 8
+
 var _mdirectoryAdminWithCtxCloseResponse = _bindings.CreateLazyMarshaler(directoryAdminWithCtxCloseResponse{})
 
 func (msg *directoryAdminWithCtxCloseResponse) Marshaler() _bindings.Marshaler {
 	return _mdirectoryAdminWithCtxCloseResponse
+}
+
+func (v *directoryAdminWithCtxCloseResponse) MarshalWrite(m *_bindings.NMarshaler, b _bindings.MarshalBlock) error {
+	b.WriteInt32(0, v.S)
+
+	return nil
+}
+
+func (v *directoryAdminWithCtxCloseResponse) NMarshal(b []byte, h []_zx.HandleDisposition) error {
+	m := _bindings.NewNMarshaler(b, h)
+	mb, err := m.AllocateBlock(directoryAdminWithCtxCloseResponse_Inline_Size)
+	if err != nil {
+		return err
+	}
+	return v.MarshalWrite(&m, mb)
 }
 
 type directoryAdminWithCtxDescribeResponse struct {
@@ -1161,10 +2729,27 @@ type directoryAdminWithCtxDescribeResponse struct {
 	Info NodeInfo `fidl_offset_v1:"0"`
 }
 
+var directoryAdminWithCtxDescribeResponse_Inline_Size int = 24
+
 var _mdirectoryAdminWithCtxDescribeResponse = _bindings.CreateLazyMarshaler(directoryAdminWithCtxDescribeResponse{})
 
 func (msg *directoryAdminWithCtxDescribeResponse) Marshaler() _bindings.Marshaler {
 	return _mdirectoryAdminWithCtxDescribeResponse
+}
+
+func (v *directoryAdminWithCtxDescribeResponse) MarshalWrite(m *_bindings.NMarshaler, b _bindings.MarshalBlock) error {
+	v.Info.MarshalWrite(m, b)
+
+	return nil
+}
+
+func (v *directoryAdminWithCtxDescribeResponse) NMarshal(b []byte, h []_zx.HandleDisposition) error {
+	m := _bindings.NewNMarshaler(b, h)
+	mb, err := m.AllocateBlock(directoryAdminWithCtxDescribeResponse_Inline_Size)
+	if err != nil {
+		return err
+	}
+	return v.MarshalWrite(&m, mb)
 }
 
 type directoryAdminWithCtxOnOpenResponse struct {
@@ -1173,10 +2758,33 @@ type directoryAdminWithCtxOnOpenResponse struct {
 	Info *NodeInfo `fidl_offset_v1:"8"`
 }
 
+var directoryAdminWithCtxOnOpenResponse_Inline_Size int = 32
+
 var _mdirectoryAdminWithCtxOnOpenResponse = _bindings.CreateLazyMarshaler(directoryAdminWithCtxOnOpenResponse{})
 
 func (msg *directoryAdminWithCtxOnOpenResponse) Marshaler() _bindings.Marshaler {
 	return _mdirectoryAdminWithCtxOnOpenResponse
+}
+
+func (v *directoryAdminWithCtxOnOpenResponse) MarshalWrite(m *_bindings.NMarshaler, b _bindings.MarshalBlock) error {
+	b.WriteInt32(0, v.S)
+	if v.Info == nil {
+		b.WriteUint64(8, 0)
+		b.WriteNilEnvelope((8 + 8))
+	} else {
+		v.Info.MarshalWrite(m, b[8:])
+	}
+
+	return nil
+}
+
+func (v *directoryAdminWithCtxOnOpenResponse) NMarshal(b []byte, h []_zx.HandleDisposition) error {
+	m := _bindings.NewNMarshaler(b, h)
+	mb, err := m.AllocateBlock(directoryAdminWithCtxOnOpenResponse_Inline_Size)
+	if err != nil {
+		return err
+	}
+	return v.MarshalWrite(&m, mb)
 }
 
 type directoryAdminWithCtxSyncResponse struct {
@@ -1184,10 +2792,27 @@ type directoryAdminWithCtxSyncResponse struct {
 	S int32    `fidl_offset_v1:"0"`
 }
 
+var directoryAdminWithCtxSyncResponse_Inline_Size int = 8
+
 var _mdirectoryAdminWithCtxSyncResponse = _bindings.CreateLazyMarshaler(directoryAdminWithCtxSyncResponse{})
 
 func (msg *directoryAdminWithCtxSyncResponse) Marshaler() _bindings.Marshaler {
 	return _mdirectoryAdminWithCtxSyncResponse
+}
+
+func (v *directoryAdminWithCtxSyncResponse) MarshalWrite(m *_bindings.NMarshaler, b _bindings.MarshalBlock) error {
+	b.WriteInt32(0, v.S)
+
+	return nil
+}
+
+func (v *directoryAdminWithCtxSyncResponse) NMarshal(b []byte, h []_zx.HandleDisposition) error {
+	m := _bindings.NewNMarshaler(b, h)
+	mb, err := m.AllocateBlock(directoryAdminWithCtxSyncResponse_Inline_Size)
+	if err != nil {
+		return err
+	}
+	return v.MarshalWrite(&m, mb)
 }
 
 type directoryAdminWithCtxGetAttrResponse struct {
@@ -1196,10 +2821,28 @@ type directoryAdminWithCtxGetAttrResponse struct {
 	Attributes NodeAttributes `fidl_offset_v1:"8"`
 }
 
+var directoryAdminWithCtxGetAttrResponse_Inline_Size int = 64
+
 var _mdirectoryAdminWithCtxGetAttrResponse = _bindings.CreateLazyMarshaler(directoryAdminWithCtxGetAttrResponse{})
 
 func (msg *directoryAdminWithCtxGetAttrResponse) Marshaler() _bindings.Marshaler {
 	return _mdirectoryAdminWithCtxGetAttrResponse
+}
+
+func (v *directoryAdminWithCtxGetAttrResponse) MarshalWrite(m *_bindings.NMarshaler, b _bindings.MarshalBlock) error {
+	b.WriteInt32(0, v.S)
+	v.Attributes.MarshalWrite(m, b[8:])
+
+	return nil
+}
+
+func (v *directoryAdminWithCtxGetAttrResponse) NMarshal(b []byte, h []_zx.HandleDisposition) error {
+	m := _bindings.NewNMarshaler(b, h)
+	mb, err := m.AllocateBlock(directoryAdminWithCtxGetAttrResponse_Inline_Size)
+	if err != nil {
+		return err
+	}
+	return v.MarshalWrite(&m, mb)
 }
 
 type directoryAdminWithCtxSetAttrRequest struct {
@@ -1208,10 +2851,28 @@ type directoryAdminWithCtxSetAttrRequest struct {
 	Attributes NodeAttributes `fidl_offset_v1:"8"`
 }
 
+var directoryAdminWithCtxSetAttrRequest_Inline_Size int = 64
+
 var _mdirectoryAdminWithCtxSetAttrRequest = _bindings.CreateLazyMarshaler(directoryAdminWithCtxSetAttrRequest{})
 
 func (msg *directoryAdminWithCtxSetAttrRequest) Marshaler() _bindings.Marshaler {
 	return _mdirectoryAdminWithCtxSetAttrRequest
+}
+
+func (v *directoryAdminWithCtxSetAttrRequest) MarshalWrite(m *_bindings.NMarshaler, b _bindings.MarshalBlock) error {
+	b.WriteUint32(0, v.Flags)
+	v.Attributes.MarshalWrite(m, b[8:])
+
+	return nil
+}
+
+func (v *directoryAdminWithCtxSetAttrRequest) NMarshal(b []byte, h []_zx.HandleDisposition) error {
+	m := _bindings.NewNMarshaler(b, h)
+	mb, err := m.AllocateBlock(directoryAdminWithCtxSetAttrRequest_Inline_Size)
+	if err != nil {
+		return err
+	}
+	return v.MarshalWrite(&m, mb)
 }
 
 type directoryAdminWithCtxSetAttrResponse struct {
@@ -1219,10 +2880,27 @@ type directoryAdminWithCtxSetAttrResponse struct {
 	S int32    `fidl_offset_v1:"0"`
 }
 
+var directoryAdminWithCtxSetAttrResponse_Inline_Size int = 8
+
 var _mdirectoryAdminWithCtxSetAttrResponse = _bindings.CreateLazyMarshaler(directoryAdminWithCtxSetAttrResponse{})
 
 func (msg *directoryAdminWithCtxSetAttrResponse) Marshaler() _bindings.Marshaler {
 	return _mdirectoryAdminWithCtxSetAttrResponse
+}
+
+func (v *directoryAdminWithCtxSetAttrResponse) MarshalWrite(m *_bindings.NMarshaler, b _bindings.MarshalBlock) error {
+	b.WriteInt32(0, v.S)
+
+	return nil
+}
+
+func (v *directoryAdminWithCtxSetAttrResponse) NMarshal(b []byte, h []_zx.HandleDisposition) error {
+	m := _bindings.NewNMarshaler(b, h)
+	mb, err := m.AllocateBlock(directoryAdminWithCtxSetAttrResponse_Inline_Size)
+	if err != nil {
+		return err
+	}
+	return v.MarshalWrite(&m, mb)
 }
 
 type directoryAdminWithCtxNodeGetFlagsResponse struct {
@@ -1231,10 +2909,28 @@ type directoryAdminWithCtxNodeGetFlagsResponse struct {
 	Flags uint32   `fidl_offset_v1:"4"`
 }
 
+var directoryAdminWithCtxNodeGetFlagsResponse_Inline_Size int = 8
+
 var _mdirectoryAdminWithCtxNodeGetFlagsResponse = _bindings.CreateLazyMarshaler(directoryAdminWithCtxNodeGetFlagsResponse{})
 
 func (msg *directoryAdminWithCtxNodeGetFlagsResponse) Marshaler() _bindings.Marshaler {
 	return _mdirectoryAdminWithCtxNodeGetFlagsResponse
+}
+
+func (v *directoryAdminWithCtxNodeGetFlagsResponse) MarshalWrite(m *_bindings.NMarshaler, b _bindings.MarshalBlock) error {
+	b.WriteInt32(0, v.S)
+	b.WriteUint32(4, v.Flags)
+
+	return nil
+}
+
+func (v *directoryAdminWithCtxNodeGetFlagsResponse) NMarshal(b []byte, h []_zx.HandleDisposition) error {
+	m := _bindings.NewNMarshaler(b, h)
+	mb, err := m.AllocateBlock(directoryAdminWithCtxNodeGetFlagsResponse_Inline_Size)
+	if err != nil {
+		return err
+	}
+	return v.MarshalWrite(&m, mb)
 }
 
 type directoryAdminWithCtxNodeSetFlagsRequest struct {
@@ -1242,10 +2938,27 @@ type directoryAdminWithCtxNodeSetFlagsRequest struct {
 	Flags uint32   `fidl_offset_v1:"0"`
 }
 
+var directoryAdminWithCtxNodeSetFlagsRequest_Inline_Size int = 8
+
 var _mdirectoryAdminWithCtxNodeSetFlagsRequest = _bindings.CreateLazyMarshaler(directoryAdminWithCtxNodeSetFlagsRequest{})
 
 func (msg *directoryAdminWithCtxNodeSetFlagsRequest) Marshaler() _bindings.Marshaler {
 	return _mdirectoryAdminWithCtxNodeSetFlagsRequest
+}
+
+func (v *directoryAdminWithCtxNodeSetFlagsRequest) MarshalWrite(m *_bindings.NMarshaler, b _bindings.MarshalBlock) error {
+	b.WriteUint32(0, v.Flags)
+
+	return nil
+}
+
+func (v *directoryAdminWithCtxNodeSetFlagsRequest) NMarshal(b []byte, h []_zx.HandleDisposition) error {
+	m := _bindings.NewNMarshaler(b, h)
+	mb, err := m.AllocateBlock(directoryAdminWithCtxNodeSetFlagsRequest_Inline_Size)
+	if err != nil {
+		return err
+	}
+	return v.MarshalWrite(&m, mb)
 }
 
 type directoryAdminWithCtxNodeSetFlagsResponse struct {
@@ -1253,10 +2966,27 @@ type directoryAdminWithCtxNodeSetFlagsResponse struct {
 	S int32    `fidl_offset_v1:"0"`
 }
 
+var directoryAdminWithCtxNodeSetFlagsResponse_Inline_Size int = 8
+
 var _mdirectoryAdminWithCtxNodeSetFlagsResponse = _bindings.CreateLazyMarshaler(directoryAdminWithCtxNodeSetFlagsResponse{})
 
 func (msg *directoryAdminWithCtxNodeSetFlagsResponse) Marshaler() _bindings.Marshaler {
 	return _mdirectoryAdminWithCtxNodeSetFlagsResponse
+}
+
+func (v *directoryAdminWithCtxNodeSetFlagsResponse) MarshalWrite(m *_bindings.NMarshaler, b _bindings.MarshalBlock) error {
+	b.WriteInt32(0, v.S)
+
+	return nil
+}
+
+func (v *directoryAdminWithCtxNodeSetFlagsResponse) NMarshal(b []byte, h []_zx.HandleDisposition) error {
+	m := _bindings.NewNMarshaler(b, h)
+	mb, err := m.AllocateBlock(directoryAdminWithCtxNodeSetFlagsResponse_Inline_Size)
+	if err != nil {
+		return err
+	}
+	return v.MarshalWrite(&m, mb)
 }
 
 type directoryAdminWithCtxOpenRequest struct {
@@ -1267,10 +2997,38 @@ type directoryAdminWithCtxOpenRequest struct {
 	Object NodeWithCtxInterfaceRequest `fidl_offset_v1:"24" fidl_handle_subtype:"4" fidl_bounds:"0"`
 }
 
+var directoryAdminWithCtxOpenRequest_Inline_Size int = 32
+
 var _mdirectoryAdminWithCtxOpenRequest = _bindings.CreateLazyMarshaler(directoryAdminWithCtxOpenRequest{})
 
 func (msg *directoryAdminWithCtxOpenRequest) Marshaler() _bindings.Marshaler {
 	return _mdirectoryAdminWithCtxOpenRequest
+}
+
+func (v *directoryAdminWithCtxOpenRequest) MarshalWrite(m *_bindings.NMarshaler, b _bindings.MarshalBlock) error {
+	b.WriteUint32(0, v.Flags)
+	b.WriteUint32(4, v.Mode)
+	b.WritePresentVectorHeader(8, len(v.Path))
+	var0, err := m.AllocateBlock(len(v.Path))
+	if err != nil {
+		return err
+	}
+	var0.WriteBytes(0, []byte(v.Path))
+	if err := m.AppendHandle(_zx.Handle(v.Object.Channel), _bindings.ProtocolRights, _zx.ObjectTypeChannel); err != nil {
+		return err
+	}
+	b.WritePresentHandle(24)
+
+	return nil
+}
+
+func (v *directoryAdminWithCtxOpenRequest) NMarshal(b []byte, h []_zx.HandleDisposition) error {
+	m := _bindings.NewNMarshaler(b, h)
+	mb, err := m.AllocateBlock(directoryAdminWithCtxOpenRequest_Inline_Size)
+	if err != nil {
+		return err
+	}
+	return v.MarshalWrite(&m, mb)
 }
 
 type directoryAdminWithCtxUnlinkRequest struct {
@@ -1278,10 +3036,32 @@ type directoryAdminWithCtxUnlinkRequest struct {
 	Path string   `fidl_offset_v1:"0" fidl_bounds:"4096"`
 }
 
+var directoryAdminWithCtxUnlinkRequest_Inline_Size int = 16
+
 var _mdirectoryAdminWithCtxUnlinkRequest = _bindings.CreateLazyMarshaler(directoryAdminWithCtxUnlinkRequest{})
 
 func (msg *directoryAdminWithCtxUnlinkRequest) Marshaler() _bindings.Marshaler {
 	return _mdirectoryAdminWithCtxUnlinkRequest
+}
+
+func (v *directoryAdminWithCtxUnlinkRequest) MarshalWrite(m *_bindings.NMarshaler, b _bindings.MarshalBlock) error {
+	b.WritePresentVectorHeader(0, len(v.Path))
+	var0, err := m.AllocateBlock(len(v.Path))
+	if err != nil {
+		return err
+	}
+	var0.WriteBytes(0, []byte(v.Path))
+
+	return nil
+}
+
+func (v *directoryAdminWithCtxUnlinkRequest) NMarshal(b []byte, h []_zx.HandleDisposition) error {
+	m := _bindings.NewNMarshaler(b, h)
+	mb, err := m.AllocateBlock(directoryAdminWithCtxUnlinkRequest_Inline_Size)
+	if err != nil {
+		return err
+	}
+	return v.MarshalWrite(&m, mb)
 }
 
 type directoryAdminWithCtxUnlinkResponse struct {
@@ -1289,10 +3069,27 @@ type directoryAdminWithCtxUnlinkResponse struct {
 	S int32    `fidl_offset_v1:"0"`
 }
 
+var directoryAdminWithCtxUnlinkResponse_Inline_Size int = 8
+
 var _mdirectoryAdminWithCtxUnlinkResponse = _bindings.CreateLazyMarshaler(directoryAdminWithCtxUnlinkResponse{})
 
 func (msg *directoryAdminWithCtxUnlinkResponse) Marshaler() _bindings.Marshaler {
 	return _mdirectoryAdminWithCtxUnlinkResponse
+}
+
+func (v *directoryAdminWithCtxUnlinkResponse) MarshalWrite(m *_bindings.NMarshaler, b _bindings.MarshalBlock) error {
+	b.WriteInt32(0, v.S)
+
+	return nil
+}
+
+func (v *directoryAdminWithCtxUnlinkResponse) NMarshal(b []byte, h []_zx.HandleDisposition) error {
+	m := _bindings.NewNMarshaler(b, h)
+	mb, err := m.AllocateBlock(directoryAdminWithCtxUnlinkResponse_Inline_Size)
+	if err != nil {
+		return err
+	}
+	return v.MarshalWrite(&m, mb)
 }
 
 type directoryAdminWithCtxReadDirentsRequest struct {
@@ -1300,10 +3097,27 @@ type directoryAdminWithCtxReadDirentsRequest struct {
 	MaxBytes uint64   `fidl_offset_v1:"0"`
 }
 
+var directoryAdminWithCtxReadDirentsRequest_Inline_Size int = 8
+
 var _mdirectoryAdminWithCtxReadDirentsRequest = _bindings.CreateLazyMarshaler(directoryAdminWithCtxReadDirentsRequest{})
 
 func (msg *directoryAdminWithCtxReadDirentsRequest) Marshaler() _bindings.Marshaler {
 	return _mdirectoryAdminWithCtxReadDirentsRequest
+}
+
+func (v *directoryAdminWithCtxReadDirentsRequest) MarshalWrite(m *_bindings.NMarshaler, b _bindings.MarshalBlock) error {
+	b.WriteUint64(0, v.MaxBytes)
+
+	return nil
+}
+
+func (v *directoryAdminWithCtxReadDirentsRequest) NMarshal(b []byte, h []_zx.HandleDisposition) error {
+	m := _bindings.NewNMarshaler(b, h)
+	mb, err := m.AllocateBlock(directoryAdminWithCtxReadDirentsRequest_Inline_Size)
+	if err != nil {
+		return err
+	}
+	return v.MarshalWrite(&m, mb)
 }
 
 type directoryAdminWithCtxReadDirentsResponse struct {
@@ -1312,10 +3126,34 @@ type directoryAdminWithCtxReadDirentsResponse struct {
 	Dirents []uint8  `fidl_offset_v1:"8" fidl_bounds:"8192"`
 }
 
+var directoryAdminWithCtxReadDirentsResponse_Inline_Size int = 24
+
 var _mdirectoryAdminWithCtxReadDirentsResponse = _bindings.CreateLazyMarshaler(directoryAdminWithCtxReadDirentsResponse{})
 
 func (msg *directoryAdminWithCtxReadDirentsResponse) Marshaler() _bindings.Marshaler {
 	return _mdirectoryAdminWithCtxReadDirentsResponse
+}
+
+func (v *directoryAdminWithCtxReadDirentsResponse) MarshalWrite(m *_bindings.NMarshaler, b _bindings.MarshalBlock) error {
+	b.WriteInt32(0, v.S)
+	b.WritePresentVectorHeader(8, len(v.Dirents))
+	var1 := 1
+	var0, err := m.AllocateBlock(len(v.Dirents) * var1)
+	if err != nil {
+		return err
+	}
+	var0.WriteBytes(0, []byte(v.Dirents))
+
+	return nil
+}
+
+func (v *directoryAdminWithCtxReadDirentsResponse) NMarshal(b []byte, h []_zx.HandleDisposition) error {
+	m := _bindings.NewNMarshaler(b, h)
+	mb, err := m.AllocateBlock(directoryAdminWithCtxReadDirentsResponse_Inline_Size)
+	if err != nil {
+		return err
+	}
+	return v.MarshalWrite(&m, mb)
 }
 
 type directoryAdminWithCtxRewindResponse struct {
@@ -1323,10 +3161,27 @@ type directoryAdminWithCtxRewindResponse struct {
 	S int32    `fidl_offset_v1:"0"`
 }
 
+var directoryAdminWithCtxRewindResponse_Inline_Size int = 8
+
 var _mdirectoryAdminWithCtxRewindResponse = _bindings.CreateLazyMarshaler(directoryAdminWithCtxRewindResponse{})
 
 func (msg *directoryAdminWithCtxRewindResponse) Marshaler() _bindings.Marshaler {
 	return _mdirectoryAdminWithCtxRewindResponse
+}
+
+func (v *directoryAdminWithCtxRewindResponse) MarshalWrite(m *_bindings.NMarshaler, b _bindings.MarshalBlock) error {
+	b.WriteInt32(0, v.S)
+
+	return nil
+}
+
+func (v *directoryAdminWithCtxRewindResponse) NMarshal(b []byte, h []_zx.HandleDisposition) error {
+	m := _bindings.NewNMarshaler(b, h)
+	mb, err := m.AllocateBlock(directoryAdminWithCtxRewindResponse_Inline_Size)
+	if err != nil {
+		return err
+	}
+	return v.MarshalWrite(&m, mb)
 }
 
 type directoryAdminWithCtxGetTokenResponse struct {
@@ -1335,10 +3190,31 @@ type directoryAdminWithCtxGetTokenResponse struct {
 	Token _zx.Handle `fidl_offset_v1:"4" fidl_handle_subtype:"0" fidl_handle_rights:"2147483648" fidl_bounds:"1"`
 }
 
+var directoryAdminWithCtxGetTokenResponse_Inline_Size int = 8
+
 var _mdirectoryAdminWithCtxGetTokenResponse = _bindings.CreateLazyMarshaler(directoryAdminWithCtxGetTokenResponse{})
 
 func (msg *directoryAdminWithCtxGetTokenResponse) Marshaler() _bindings.Marshaler {
 	return _mdirectoryAdminWithCtxGetTokenResponse
+}
+
+func (v *directoryAdminWithCtxGetTokenResponse) MarshalWrite(m *_bindings.NMarshaler, b _bindings.MarshalBlock) error {
+	b.WriteInt32(0, v.S)
+	if err := m.AppendHandle(_zx.Handle(v.Token), 2147483648, 0); err != nil {
+		return err
+	}
+	b.WritePresentHandle(4)
+
+	return nil
+}
+
+func (v *directoryAdminWithCtxGetTokenResponse) NMarshal(b []byte, h []_zx.HandleDisposition) error {
+	m := _bindings.NewNMarshaler(b, h)
+	mb, err := m.AllocateBlock(directoryAdminWithCtxGetTokenResponse_Inline_Size)
+	if err != nil {
+		return err
+	}
+	return v.MarshalWrite(&m, mb)
 }
 
 type directoryAdminWithCtxRenameRequest struct {
@@ -1348,10 +3224,42 @@ type directoryAdminWithCtxRenameRequest struct {
 	Dst            string     `fidl_offset_v1:"24" fidl_bounds:"4096"`
 }
 
+var directoryAdminWithCtxRenameRequest_Inline_Size int = 40
+
 var _mdirectoryAdminWithCtxRenameRequest = _bindings.CreateLazyMarshaler(directoryAdminWithCtxRenameRequest{})
 
 func (msg *directoryAdminWithCtxRenameRequest) Marshaler() _bindings.Marshaler {
 	return _mdirectoryAdminWithCtxRenameRequest
+}
+
+func (v *directoryAdminWithCtxRenameRequest) MarshalWrite(m *_bindings.NMarshaler, b _bindings.MarshalBlock) error {
+	b.WritePresentVectorHeader(0, len(v.Src))
+	var0, err := m.AllocateBlock(len(v.Src))
+	if err != nil {
+		return err
+	}
+	var0.WriteBytes(0, []byte(v.Src))
+	if err := m.AppendHandle(_zx.Handle(v.DstParentToken), 2147483648, 0); err != nil {
+		return err
+	}
+	b.WritePresentHandle(16)
+	b.WritePresentVectorHeader(24, len(v.Dst))
+	var1, err := m.AllocateBlock(len(v.Dst))
+	if err != nil {
+		return err
+	}
+	var1.WriteBytes(0, []byte(v.Dst))
+
+	return nil
+}
+
+func (v *directoryAdminWithCtxRenameRequest) NMarshal(b []byte, h []_zx.HandleDisposition) error {
+	m := _bindings.NewNMarshaler(b, h)
+	mb, err := m.AllocateBlock(directoryAdminWithCtxRenameRequest_Inline_Size)
+	if err != nil {
+		return err
+	}
+	return v.MarshalWrite(&m, mb)
 }
 
 type directoryAdminWithCtxRenameResponse struct {
@@ -1359,10 +3267,27 @@ type directoryAdminWithCtxRenameResponse struct {
 	S int32    `fidl_offset_v1:"0"`
 }
 
+var directoryAdminWithCtxRenameResponse_Inline_Size int = 8
+
 var _mdirectoryAdminWithCtxRenameResponse = _bindings.CreateLazyMarshaler(directoryAdminWithCtxRenameResponse{})
 
 func (msg *directoryAdminWithCtxRenameResponse) Marshaler() _bindings.Marshaler {
 	return _mdirectoryAdminWithCtxRenameResponse
+}
+
+func (v *directoryAdminWithCtxRenameResponse) MarshalWrite(m *_bindings.NMarshaler, b _bindings.MarshalBlock) error {
+	b.WriteInt32(0, v.S)
+
+	return nil
+}
+
+func (v *directoryAdminWithCtxRenameResponse) NMarshal(b []byte, h []_zx.HandleDisposition) error {
+	m := _bindings.NewNMarshaler(b, h)
+	mb, err := m.AllocateBlock(directoryAdminWithCtxRenameResponse_Inline_Size)
+	if err != nil {
+		return err
+	}
+	return v.MarshalWrite(&m, mb)
 }
 
 type directoryAdminWithCtxLinkRequest struct {
@@ -1372,10 +3297,42 @@ type directoryAdminWithCtxLinkRequest struct {
 	Dst            string     `fidl_offset_v1:"24" fidl_bounds:"4096"`
 }
 
+var directoryAdminWithCtxLinkRequest_Inline_Size int = 40
+
 var _mdirectoryAdminWithCtxLinkRequest = _bindings.CreateLazyMarshaler(directoryAdminWithCtxLinkRequest{})
 
 func (msg *directoryAdminWithCtxLinkRequest) Marshaler() _bindings.Marshaler {
 	return _mdirectoryAdminWithCtxLinkRequest
+}
+
+func (v *directoryAdminWithCtxLinkRequest) MarshalWrite(m *_bindings.NMarshaler, b _bindings.MarshalBlock) error {
+	b.WritePresentVectorHeader(0, len(v.Src))
+	var0, err := m.AllocateBlock(len(v.Src))
+	if err != nil {
+		return err
+	}
+	var0.WriteBytes(0, []byte(v.Src))
+	if err := m.AppendHandle(_zx.Handle(v.DstParentToken), 2147483648, 0); err != nil {
+		return err
+	}
+	b.WritePresentHandle(16)
+	b.WritePresentVectorHeader(24, len(v.Dst))
+	var1, err := m.AllocateBlock(len(v.Dst))
+	if err != nil {
+		return err
+	}
+	var1.WriteBytes(0, []byte(v.Dst))
+
+	return nil
+}
+
+func (v *directoryAdminWithCtxLinkRequest) NMarshal(b []byte, h []_zx.HandleDisposition) error {
+	m := _bindings.NewNMarshaler(b, h)
+	mb, err := m.AllocateBlock(directoryAdminWithCtxLinkRequest_Inline_Size)
+	if err != nil {
+		return err
+	}
+	return v.MarshalWrite(&m, mb)
 }
 
 type directoryAdminWithCtxLinkResponse struct {
@@ -1383,10 +3340,27 @@ type directoryAdminWithCtxLinkResponse struct {
 	S int32    `fidl_offset_v1:"0"`
 }
 
+var directoryAdminWithCtxLinkResponse_Inline_Size int = 8
+
 var _mdirectoryAdminWithCtxLinkResponse = _bindings.CreateLazyMarshaler(directoryAdminWithCtxLinkResponse{})
 
 func (msg *directoryAdminWithCtxLinkResponse) Marshaler() _bindings.Marshaler {
 	return _mdirectoryAdminWithCtxLinkResponse
+}
+
+func (v *directoryAdminWithCtxLinkResponse) MarshalWrite(m *_bindings.NMarshaler, b _bindings.MarshalBlock) error {
+	b.WriteInt32(0, v.S)
+
+	return nil
+}
+
+func (v *directoryAdminWithCtxLinkResponse) NMarshal(b []byte, h []_zx.HandleDisposition) error {
+	m := _bindings.NewNMarshaler(b, h)
+	mb, err := m.AllocateBlock(directoryAdminWithCtxLinkResponse_Inline_Size)
+	if err != nil {
+		return err
+	}
+	return v.MarshalWrite(&m, mb)
 }
 
 type directoryAdminWithCtxWatchRequest struct {
@@ -1396,10 +3370,32 @@ type directoryAdminWithCtxWatchRequest struct {
 	Watcher _zx.Channel `fidl_offset_v1:"8" fidl_handle_subtype:"4" fidl_handle_rights:"2147483648" fidl_bounds:"0"`
 }
 
+var directoryAdminWithCtxWatchRequest_Inline_Size int = 16
+
 var _mdirectoryAdminWithCtxWatchRequest = _bindings.CreateLazyMarshaler(directoryAdminWithCtxWatchRequest{})
 
 func (msg *directoryAdminWithCtxWatchRequest) Marshaler() _bindings.Marshaler {
 	return _mdirectoryAdminWithCtxWatchRequest
+}
+
+func (v *directoryAdminWithCtxWatchRequest) MarshalWrite(m *_bindings.NMarshaler, b _bindings.MarshalBlock) error {
+	b.WriteUint32(0, v.Mask)
+	b.WriteUint32(4, v.Options)
+	if err := m.AppendHandle(_zx.Handle(v.Watcher), 2147483648, 4); err != nil {
+		return err
+	}
+	b.WritePresentHandle(8)
+
+	return nil
+}
+
+func (v *directoryAdminWithCtxWatchRequest) NMarshal(b []byte, h []_zx.HandleDisposition) error {
+	m := _bindings.NewNMarshaler(b, h)
+	mb, err := m.AllocateBlock(directoryAdminWithCtxWatchRequest_Inline_Size)
+	if err != nil {
+		return err
+	}
+	return v.MarshalWrite(&m, mb)
 }
 
 type directoryAdminWithCtxWatchResponse struct {
@@ -1407,10 +3403,27 @@ type directoryAdminWithCtxWatchResponse struct {
 	S int32    `fidl_offset_v1:"0"`
 }
 
+var directoryAdminWithCtxWatchResponse_Inline_Size int = 8
+
 var _mdirectoryAdminWithCtxWatchResponse = _bindings.CreateLazyMarshaler(directoryAdminWithCtxWatchResponse{})
 
 func (msg *directoryAdminWithCtxWatchResponse) Marshaler() _bindings.Marshaler {
 	return _mdirectoryAdminWithCtxWatchResponse
+}
+
+func (v *directoryAdminWithCtxWatchResponse) MarshalWrite(m *_bindings.NMarshaler, b _bindings.MarshalBlock) error {
+	b.WriteInt32(0, v.S)
+
+	return nil
+}
+
+func (v *directoryAdminWithCtxWatchResponse) NMarshal(b []byte, h []_zx.HandleDisposition) error {
+	m := _bindings.NewNMarshaler(b, h)
+	mb, err := m.AllocateBlock(directoryAdminWithCtxWatchResponse_Inline_Size)
+	if err != nil {
+		return err
+	}
+	return v.MarshalWrite(&m, mb)
 }
 
 type directoryAdminWithCtxMountRequest struct {
@@ -1418,10 +3431,27 @@ type directoryAdminWithCtxMountRequest struct {
 	Remote DirectoryWithCtxInterface `fidl_offset_v1:"0" fidl_handle_subtype:"4"`
 }
 
+var directoryAdminWithCtxMountRequest_Inline_Size int = 8
+
 var _mdirectoryAdminWithCtxMountRequest = _bindings.CreateLazyMarshaler(directoryAdminWithCtxMountRequest{})
 
 func (msg *directoryAdminWithCtxMountRequest) Marshaler() _bindings.Marshaler {
 	return _mdirectoryAdminWithCtxMountRequest
+}
+
+func (v *directoryAdminWithCtxMountRequest) MarshalWrite(m *_bindings.NMarshaler, b _bindings.MarshalBlock) error {
+	v.Remote.MarshalWrite(m, b)
+
+	return nil
+}
+
+func (v *directoryAdminWithCtxMountRequest) NMarshal(b []byte, h []_zx.HandleDisposition) error {
+	m := _bindings.NewNMarshaler(b, h)
+	mb, err := m.AllocateBlock(directoryAdminWithCtxMountRequest_Inline_Size)
+	if err != nil {
+		return err
+	}
+	return v.MarshalWrite(&m, mb)
 }
 
 type directoryAdminWithCtxMountResponse struct {
@@ -1429,10 +3459,27 @@ type directoryAdminWithCtxMountResponse struct {
 	S int32    `fidl_offset_v1:"0"`
 }
 
+var directoryAdminWithCtxMountResponse_Inline_Size int = 8
+
 var _mdirectoryAdminWithCtxMountResponse = _bindings.CreateLazyMarshaler(directoryAdminWithCtxMountResponse{})
 
 func (msg *directoryAdminWithCtxMountResponse) Marshaler() _bindings.Marshaler {
 	return _mdirectoryAdminWithCtxMountResponse
+}
+
+func (v *directoryAdminWithCtxMountResponse) MarshalWrite(m *_bindings.NMarshaler, b _bindings.MarshalBlock) error {
+	b.WriteInt32(0, v.S)
+
+	return nil
+}
+
+func (v *directoryAdminWithCtxMountResponse) NMarshal(b []byte, h []_zx.HandleDisposition) error {
+	m := _bindings.NewNMarshaler(b, h)
+	mb, err := m.AllocateBlock(directoryAdminWithCtxMountResponse_Inline_Size)
+	if err != nil {
+		return err
+	}
+	return v.MarshalWrite(&m, mb)
 }
 
 type directoryAdminWithCtxMountAndCreateRequest struct {
@@ -1442,10 +3489,34 @@ type directoryAdminWithCtxMountAndCreateRequest struct {
 	Flags  uint32                    `fidl_offset_v1:"24"`
 }
 
+var directoryAdminWithCtxMountAndCreateRequest_Inline_Size int = 32
+
 var _mdirectoryAdminWithCtxMountAndCreateRequest = _bindings.CreateLazyMarshaler(directoryAdminWithCtxMountAndCreateRequest{})
 
 func (msg *directoryAdminWithCtxMountAndCreateRequest) Marshaler() _bindings.Marshaler {
 	return _mdirectoryAdminWithCtxMountAndCreateRequest
+}
+
+func (v *directoryAdminWithCtxMountAndCreateRequest) MarshalWrite(m *_bindings.NMarshaler, b _bindings.MarshalBlock) error {
+	v.Remote.MarshalWrite(m, b)
+	b.WritePresentVectorHeader(8, len(v.Name))
+	var0, err := m.AllocateBlock(len(v.Name))
+	if err != nil {
+		return err
+	}
+	var0.WriteBytes(0, []byte(v.Name))
+	b.WriteUint32(24, v.Flags)
+
+	return nil
+}
+
+func (v *directoryAdminWithCtxMountAndCreateRequest) NMarshal(b []byte, h []_zx.HandleDisposition) error {
+	m := _bindings.NewNMarshaler(b, h)
+	mb, err := m.AllocateBlock(directoryAdminWithCtxMountAndCreateRequest_Inline_Size)
+	if err != nil {
+		return err
+	}
+	return v.MarshalWrite(&m, mb)
 }
 
 type directoryAdminWithCtxMountAndCreateResponse struct {
@@ -1453,10 +3524,27 @@ type directoryAdminWithCtxMountAndCreateResponse struct {
 	S int32    `fidl_offset_v1:"0"`
 }
 
+var directoryAdminWithCtxMountAndCreateResponse_Inline_Size int = 8
+
 var _mdirectoryAdminWithCtxMountAndCreateResponse = _bindings.CreateLazyMarshaler(directoryAdminWithCtxMountAndCreateResponse{})
 
 func (msg *directoryAdminWithCtxMountAndCreateResponse) Marshaler() _bindings.Marshaler {
 	return _mdirectoryAdminWithCtxMountAndCreateResponse
+}
+
+func (v *directoryAdminWithCtxMountAndCreateResponse) MarshalWrite(m *_bindings.NMarshaler, b _bindings.MarshalBlock) error {
+	b.WriteInt32(0, v.S)
+
+	return nil
+}
+
+func (v *directoryAdminWithCtxMountAndCreateResponse) NMarshal(b []byte, h []_zx.HandleDisposition) error {
+	m := _bindings.NewNMarshaler(b, h)
+	mb, err := m.AllocateBlock(directoryAdminWithCtxMountAndCreateResponse_Inline_Size)
+	if err != nil {
+		return err
+	}
+	return v.MarshalWrite(&m, mb)
 }
 
 type directoryAdminWithCtxUnmountResponse struct {
@@ -1464,10 +3552,27 @@ type directoryAdminWithCtxUnmountResponse struct {
 	S int32    `fidl_offset_v1:"0"`
 }
 
+var directoryAdminWithCtxUnmountResponse_Inline_Size int = 8
+
 var _mdirectoryAdminWithCtxUnmountResponse = _bindings.CreateLazyMarshaler(directoryAdminWithCtxUnmountResponse{})
 
 func (msg *directoryAdminWithCtxUnmountResponse) Marshaler() _bindings.Marshaler {
 	return _mdirectoryAdminWithCtxUnmountResponse
+}
+
+func (v *directoryAdminWithCtxUnmountResponse) MarshalWrite(m *_bindings.NMarshaler, b _bindings.MarshalBlock) error {
+	b.WriteInt32(0, v.S)
+
+	return nil
+}
+
+func (v *directoryAdminWithCtxUnmountResponse) NMarshal(b []byte, h []_zx.HandleDisposition) error {
+	m := _bindings.NewNMarshaler(b, h)
+	mb, err := m.AllocateBlock(directoryAdminWithCtxUnmountResponse_Inline_Size)
+	if err != nil {
+		return err
+	}
+	return v.MarshalWrite(&m, mb)
 }
 
 type directoryAdminWithCtxUnmountNodeResponse struct {
@@ -1476,10 +3581,28 @@ type directoryAdminWithCtxUnmountNodeResponse struct {
 	Remote DirectoryWithCtxInterface `fidl_offset_v1:"4" fidl_handle_subtype:"4"`
 }
 
+var directoryAdminWithCtxUnmountNodeResponse_Inline_Size int = 8
+
 var _mdirectoryAdminWithCtxUnmountNodeResponse = _bindings.CreateLazyMarshaler(directoryAdminWithCtxUnmountNodeResponse{})
 
 func (msg *directoryAdminWithCtxUnmountNodeResponse) Marshaler() _bindings.Marshaler {
 	return _mdirectoryAdminWithCtxUnmountNodeResponse
+}
+
+func (v *directoryAdminWithCtxUnmountNodeResponse) MarshalWrite(m *_bindings.NMarshaler, b _bindings.MarshalBlock) error {
+	b.WriteInt32(0, v.S)
+	v.Remote.MarshalWrite(m, b[4:])
+
+	return nil
+}
+
+func (v *directoryAdminWithCtxUnmountNodeResponse) NMarshal(b []byte, h []_zx.HandleDisposition) error {
+	m := _bindings.NewNMarshaler(b, h)
+	mb, err := m.AllocateBlock(directoryAdminWithCtxUnmountNodeResponse_Inline_Size)
+	if err != nil {
+		return err
+	}
+	return v.MarshalWrite(&m, mb)
 }
 
 type directoryAdminWithCtxQueryFilesystemResponse struct {
@@ -1488,10 +3611,37 @@ type directoryAdminWithCtxQueryFilesystemResponse struct {
 	Info *FilesystemInfo `fidl_offset_v1:"8"`
 }
 
+var directoryAdminWithCtxQueryFilesystemResponse_Inline_Size int = 16
+
 var _mdirectoryAdminWithCtxQueryFilesystemResponse = _bindings.CreateLazyMarshaler(directoryAdminWithCtxQueryFilesystemResponse{})
 
 func (msg *directoryAdminWithCtxQueryFilesystemResponse) Marshaler() _bindings.Marshaler {
 	return _mdirectoryAdminWithCtxQueryFilesystemResponse
+}
+
+func (v *directoryAdminWithCtxQueryFilesystemResponse) MarshalWrite(m *_bindings.NMarshaler, b _bindings.MarshalBlock) error {
+	b.WriteInt32(0, v.S)
+	if v.Info == nil {
+		b.WriteNilPointer(8)
+	} else {
+		b.WritePresentPointer(8)
+		var0, err := m.AllocateBlock(FilesystemInfo_Inline_Size)
+		if err != nil {
+			return err
+		}
+		v.Info.MarshalWrite(m, var0)
+	}
+
+	return nil
+}
+
+func (v *directoryAdminWithCtxQueryFilesystemResponse) NMarshal(b []byte, h []_zx.HandleDisposition) error {
+	m := _bindings.NewNMarshaler(b, h)
+	mb, err := m.AllocateBlock(directoryAdminWithCtxQueryFilesystemResponse_Inline_Size)
+	if err != nil {
+		return err
+	}
+	return v.MarshalWrite(&m, mb)
 }
 
 type directoryAdminWithCtxGetDevicePathResponse struct {
@@ -1500,10 +3650,37 @@ type directoryAdminWithCtxGetDevicePathResponse struct {
 	Path *string  `fidl_offset_v1:"8" fidl_bounds:"4096"`
 }
 
+var directoryAdminWithCtxGetDevicePathResponse_Inline_Size int = 24
+
 var _mdirectoryAdminWithCtxGetDevicePathResponse = _bindings.CreateLazyMarshaler(directoryAdminWithCtxGetDevicePathResponse{})
 
 func (msg *directoryAdminWithCtxGetDevicePathResponse) Marshaler() _bindings.Marshaler {
 	return _mdirectoryAdminWithCtxGetDevicePathResponse
+}
+
+func (v *directoryAdminWithCtxGetDevicePathResponse) MarshalWrite(m *_bindings.NMarshaler, b _bindings.MarshalBlock) error {
+	b.WriteInt32(0, v.S)
+	if v.Path == nil {
+		b.WriteNilVectorHeader(8)
+	} else {
+		b.WritePresentVectorHeader(8, len((*v.Path)))
+		var0, err := m.AllocateBlock(len((*v.Path)))
+		if err != nil {
+			return err
+		}
+		var0.WriteBytes(0, []byte((*v.Path)))
+	}
+
+	return nil
+}
+
+func (v *directoryAdminWithCtxGetDevicePathResponse) NMarshal(b []byte, h []_zx.HandleDisposition) error {
+	m := _bindings.NewNMarshaler(b, h)
+	mb, err := m.AllocateBlock(directoryAdminWithCtxGetDevicePathResponse_Inline_Size)
+	if err != nil {
+		return err
+	}
+	return v.MarshalWrite(&m, mb)
 }
 
 type I_nodeInfoTag uint64
@@ -1535,6 +3712,99 @@ type NodeInfo struct {
 	Tty            Tty             `fidl_ordinal:"7"`
 	DatagramSocket DatagramSocket  `fidl_ordinal:"9"`
 	StreamSocket   StreamSocket    `fidl_ordinal:"10"`
+}
+
+var NodeInfo_Inline_Size int = 24
+
+func (v *NodeInfo) MarshalWrite(m *_bindings.NMarshaler, b _bindings.MarshalBlock) error {
+	b.WriteUint64(0, uint64(v.I_nodeInfoTag))
+	switch v.I_nodeInfoTag {
+	case NodeInfoService:
+		var0, var1 := m.Checkpoint()
+		var2, err := m.AllocateBlock(Service_Inline_Size)
+		if err != nil {
+			return err
+		}
+		v.Service.MarshalWrite(m, var2)
+		var3, var4 := m.Checkpoint()
+		b.WritePresentEnvelope(8, var3-var0, var4-var1)
+	case NodeInfoFile:
+		var5, var6 := m.Checkpoint()
+		var7, err := m.AllocateBlock(FileObject_Inline_Size)
+		if err != nil {
+			return err
+		}
+		v.File.MarshalWrite(m, var7)
+		var8, var9 := m.Checkpoint()
+		b.WritePresentEnvelope(8, var8-var5, var9-var6)
+	case NodeInfoDirectory:
+		var10, var11 := m.Checkpoint()
+		var12, err := m.AllocateBlock(DirectoryObject_Inline_Size)
+		if err != nil {
+			return err
+		}
+		v.Directory.MarshalWrite(m, var12)
+		var13, var14 := m.Checkpoint()
+		b.WritePresentEnvelope(8, var13-var10, var14-var11)
+	case NodeInfoPipe:
+		var15, var16 := m.Checkpoint()
+		var17, err := m.AllocateBlock(Pipe_Inline_Size)
+		if err != nil {
+			return err
+		}
+		v.Pipe.MarshalWrite(m, var17)
+		var18, var19 := m.Checkpoint()
+		b.WritePresentEnvelope(8, var18-var15, var19-var16)
+	case NodeInfoVmofile:
+		var20, var21 := m.Checkpoint()
+		var22, err := m.AllocateBlock(Vmofile_Inline_Size)
+		if err != nil {
+			return err
+		}
+		v.Vmofile.MarshalWrite(m, var22)
+		var23, var24 := m.Checkpoint()
+		b.WritePresentEnvelope(8, var23-var20, var24-var21)
+	case NodeInfoDevice:
+		var25, var26 := m.Checkpoint()
+		var27, err := m.AllocateBlock(Device_Inline_Size)
+		if err != nil {
+			return err
+		}
+		v.Device.MarshalWrite(m, var27)
+		var28, var29 := m.Checkpoint()
+		b.WritePresentEnvelope(8, var28-var25, var29-var26)
+	case NodeInfoTty:
+		var30, var31 := m.Checkpoint()
+		var32, err := m.AllocateBlock(Tty_Inline_Size)
+		if err != nil {
+			return err
+		}
+		v.Tty.MarshalWrite(m, var32)
+		var33, var34 := m.Checkpoint()
+		b.WritePresentEnvelope(8, var33-var30, var34-var31)
+	case NodeInfoDatagramSocket:
+		var35, var36 := m.Checkpoint()
+		var37, err := m.AllocateBlock(DatagramSocket_Inline_Size)
+		if err != nil {
+			return err
+		}
+		v.DatagramSocket.MarshalWrite(m, var37)
+		var38, var39 := m.Checkpoint()
+		b.WritePresentEnvelope(8, var38-var35, var39-var36)
+	case NodeInfoStreamSocket:
+		var40, var41 := m.Checkpoint()
+		var42, err := m.AllocateBlock(StreamSocket_Inline_Size)
+		if err != nil {
+			return err
+		}
+		v.StreamSocket.MarshalWrite(m, var42)
+		var43, var44 := m.Checkpoint()
+		b.WritePresentEnvelope(8, var43-var40, var44-var41)
+	default:
+		b.WriteNilEnvelope(8)
+	}
+
+	return nil
 }
 
 func (_m *NodeInfo) Which() I_nodeInfoTag {
@@ -1788,6 +4058,12 @@ func (p *NodeWithCtxInterface) NodeSetFlags(ctx_ _bindings.Context, flags uint32
 	return resp_.S, err_
 }
 
+func (p *NodeWithCtxInterface) MarshalWrite(m *_bindings.NMarshaler, b _bindings.MarshalBlock) error {
+	m.AppendHandle(_zx.Handle(p.Channel), _bindings.ProtocolRights, _zx.ObjectTypeChannel)
+	b.WriteUint32(0, uint32(p.Channel))
+	return nil
+}
+
 // Node defines the minimal interface for entities which can be accessed in a filesystem.
 type NodeWithCtx interface {
 	// Create another connection to the same remote object.
@@ -1979,6 +4255,12 @@ func (p *NodeEventProxy) OnOpen(s int32, info *NodeInfo) error {
 		Info: info,
 	}
 	return ((*_bindings.ChannelProxy)(p)).Send(NodeOnOpenGenOrdinal, event_)
+}
+
+func (p *NodeEventProxy) MarshalWrite(m *_bindings.NMarshaler, b _bindings.MarshalBlock) error {
+	m.AppendHandle(_zx.Handle(p.Channel), _bindings.ProtocolRights, _zx.ObjectTypeChannel)
+	b.WriteUint32(0, uint32(p.Channel))
+	return nil
 }
 
 const (
@@ -2263,6 +4545,12 @@ func (p *FileWithCtxInterface) GetBuffer(ctx_ _bindings.Context, flags uint32) (
 	resp_ := &fileWithCtxGetBufferResponse{}
 	err_ := ((*_bindings.ChannelProxy)(p)).Call(FileGetBufferGenOrdinal, req_, resp_, FileGetBufferOrdinal, FileGetBufferGenOrdinal)
 	return resp_.S, resp_.Buffer, err_
+}
+
+func (p *FileWithCtxInterface) MarshalWrite(m *_bindings.NMarshaler, b _bindings.MarshalBlock) error {
+	m.AppendHandle(_zx.Handle(p.Channel), _bindings.ProtocolRights, _zx.ObjectTypeChannel)
+	b.WriteUint32(0, uint32(p.Channel))
+	return nil
 }
 
 // File defines the interface of a node which contains a flat layout of data.
@@ -2641,6 +4929,12 @@ func (p *FileEventProxy) OnOpen(s int32, info *NodeInfo) error {
 	return ((*_bindings.ChannelProxy)(p)).Send(FileOnOpenGenOrdinal, event_)
 }
 
+func (p *FileEventProxy) MarshalWrite(m *_bindings.NMarshaler, b _bindings.MarshalBlock) error {
+	m.AppendHandle(_zx.Handle(p.Channel), _bindings.ProtocolRights, _zx.ObjectTypeChannel)
+	b.WriteUint32(0, uint32(p.Channel))
+	return nil
+}
+
 const (
 	DirectoryWatcherOnEventOrdinal    uint64 = 0x208bcc9d00000000
 	DirectoryWatcherOnEventGenOrdinal uint64 = 0x3937a088fe53412a
@@ -2654,6 +4948,12 @@ func (p *DirectoryWatcherWithCtxInterface) OnEvent(ctx_ _bindings.Context, event
 	}
 	err_ := ((*_bindings.ChannelProxy)(p)).Send(DirectoryWatcherOnEventGenOrdinal, req_)
 	return err_
+}
+
+func (p *DirectoryWatcherWithCtxInterface) MarshalWrite(m *_bindings.NMarshaler, b _bindings.MarshalBlock) error {
+	m.AppendHandle(_zx.Handle(p.Channel), _bindings.ProtocolRights, _zx.ObjectTypeChannel)
+	b.WriteUint32(0, uint32(p.Channel))
+	return nil
 }
 
 // DirectoryWatcher transmits messages from a filesystem server
@@ -2710,6 +5010,12 @@ func (s *DirectoryWatcherService) EventProxyFor(key _bindings.BindingKey) (*Dire
 }
 
 type DirectoryWatcherEventProxy _bindings.ChannelProxy
+
+func (p *DirectoryWatcherEventProxy) MarshalWrite(m *_bindings.NMarshaler, b _bindings.MarshalBlock) error {
+	m.AppendHandle(_zx.Handle(p.Channel), _bindings.ProtocolRights, _zx.ObjectTypeChannel)
+	b.WriteUint32(0, uint32(p.Channel))
+	return nil
+}
 
 const (
 	DirectoryCloneOrdinal           uint64 = 0x17fe6a4c00000000
@@ -3060,6 +5366,12 @@ func (p *DirectoryWithCtxInterface) Watch(ctx_ _bindings.Context, mask uint32, o
 	resp_ := &directoryWithCtxWatchResponse{}
 	err_ := ((*_bindings.ChannelProxy)(p)).Call(DirectoryWatchGenOrdinal, req_, resp_, DirectoryWatchOrdinal, DirectoryWatchGenOrdinal)
 	return resp_.S, err_
+}
+
+func (p *DirectoryWithCtxInterface) MarshalWrite(m *_bindings.NMarshaler, b _bindings.MarshalBlock) error {
+	m.AppendHandle(_zx.Handle(p.Channel), _bindings.ProtocolRights, _zx.ObjectTypeChannel)
+	b.WriteUint32(0, uint32(p.Channel))
+	return nil
 }
 
 // Directory defines a node which is capable of containing other Objects.
@@ -3480,6 +5792,12 @@ func (p *DirectoryEventProxy) OnOpen(s int32, info *NodeInfo) error {
 		Info: info,
 	}
 	return ((*_bindings.ChannelProxy)(p)).Send(DirectoryOnOpenGenOrdinal, event_)
+}
+
+func (p *DirectoryEventProxy) MarshalWrite(m *_bindings.NMarshaler, b _bindings.MarshalBlock) error {
+	m.AppendHandle(_zx.Handle(p.Channel), _bindings.ProtocolRights, _zx.ObjectTypeChannel)
+	b.WriteUint32(0, uint32(p.Channel))
+	return nil
 }
 
 const (
@@ -3903,6 +6221,12 @@ func (p *DirectoryAdminWithCtxInterface) GetDevicePath(ctx_ _bindings.Context) (
 	resp_ := &directoryAdminWithCtxGetDevicePathResponse{}
 	err_ := ((*_bindings.ChannelProxy)(p)).Call(DirectoryAdminGetDevicePathGenOrdinal, req_, resp_, DirectoryAdminGetDevicePathOrdinal, DirectoryAdminGetDevicePathGenOrdinal)
 	return resp_.S, resp_.Path, err_
+}
+
+func (p *DirectoryAdminWithCtxInterface) MarshalWrite(m *_bindings.NMarshaler, b _bindings.MarshalBlock) error {
+	m.AppendHandle(_zx.Handle(p.Channel), _bindings.ProtocolRights, _zx.ObjectTypeChannel)
+	b.WriteUint32(0, uint32(p.Channel))
+	return nil
 }
 
 // DirectoryAdmin defines a directory which is capable of handling
@@ -4403,4 +6727,10 @@ func (p *DirectoryAdminEventProxy) OnOpen(s int32, info *NodeInfo) error {
 		Info: info,
 	}
 	return ((*_bindings.ChannelProxy)(p)).Send(DirectoryAdminOnOpenGenOrdinal, event_)
+}
+
+func (p *DirectoryAdminEventProxy) MarshalWrite(m *_bindings.NMarshaler, b _bindings.MarshalBlock) error {
+	m.AppendHandle(_zx.Handle(p.Channel), _bindings.ProtocolRights, _zx.ObjectTypeChannel)
+	b.WriteUint32(0, uint32(p.Channel))
+	return nil
 }

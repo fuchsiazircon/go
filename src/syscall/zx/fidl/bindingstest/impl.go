@@ -34,10 +34,20 @@ func (x TestUcharEnum) String() string {
 	return "Unknown"
 }
 
+var TestUcharEnum_Inline_Size int = 1
+
+func (v TestUcharEnum) MarshalWrite(m *_bindings.NMarshaler, b _bindings.MarshalBlock) error {
+	b.WriteUint8(0, uint8(v))
+
+	return nil
+}
+
 type TestSimple struct {
 	_ struct{} `fidl:"s" fidl_size_v1:"8" fidl_alignment_v1:"8"`
 	X int64    `fidl_offset_v1:"0"`
 }
+
+var TestSimple_Inline_Size int = 8
 
 var _mTestSimple = _bindings.CreateLazyMarshaler(TestSimple{})
 
@@ -45,15 +55,47 @@ func (msg *TestSimple) Marshaler() _bindings.Marshaler {
 	return _mTestSimple
 }
 
+func (v *TestSimple) MarshalWrite(m *_bindings.NMarshaler, b _bindings.MarshalBlock) error {
+	b.WriteInt64(0, v.X)
+
+	return nil
+}
+
+func (v *TestSimple) NMarshal(b []byte, h []_zx.HandleDisposition) error {
+	m := _bindings.NewNMarshaler(b, h)
+	mb, err := m.AllocateBlock(TestSimple_Inline_Size)
+	if err != nil {
+		return err
+	}
+	return v.MarshalWrite(&m, mb)
+}
+
 type TestSimpleBool struct {
 	_ struct{} `fidl:"s" fidl_size_v1:"1" fidl_alignment_v1:"1"`
 	X bool     `fidl_offset_v1:"0"`
 }
 
+var TestSimpleBool_Inline_Size int = 1
+
 var _mTestSimpleBool = _bindings.CreateLazyMarshaler(TestSimpleBool{})
 
 func (msg *TestSimpleBool) Marshaler() _bindings.Marshaler {
 	return _mTestSimpleBool
+}
+
+func (v *TestSimpleBool) MarshalWrite(m *_bindings.NMarshaler, b _bindings.MarshalBlock) error {
+	b.WriteBool(0, v.X)
+
+	return nil
+}
+
+func (v *TestSimpleBool) NMarshal(b []byte, h []_zx.HandleDisposition) error {
+	m := _bindings.NewNMarshaler(b, h)
+	mb, err := m.AllocateBlock(TestSimpleBool_Inline_Size)
+	if err != nil {
+		return err
+	}
+	return v.MarshalWrite(&m, mb)
 }
 
 type TestAlignment1 struct {
@@ -63,10 +105,29 @@ type TestAlignment1 struct {
 	Z uint32   `fidl_offset_v1:"4"`
 }
 
+var TestAlignment1_Inline_Size int = 8
+
 var _mTestAlignment1 = _bindings.CreateLazyMarshaler(TestAlignment1{})
 
 func (msg *TestAlignment1) Marshaler() _bindings.Marshaler {
 	return _mTestAlignment1
+}
+
+func (v *TestAlignment1) MarshalWrite(m *_bindings.NMarshaler, b _bindings.MarshalBlock) error {
+	b.WriteInt8(0, v.X)
+	b.WriteInt8(1, v.Y)
+	b.WriteUint32(4, v.Z)
+
+	return nil
+}
+
+func (v *TestAlignment1) NMarshal(b []byte, h []_zx.HandleDisposition) error {
+	m := _bindings.NewNMarshaler(b, h)
+	mb, err := m.AllocateBlock(TestAlignment1_Inline_Size)
+	if err != nil {
+		return err
+	}
+	return v.MarshalWrite(&m, mb)
 }
 
 type TestAlignment2 struct {
@@ -82,10 +143,35 @@ type TestAlignment2 struct {
 	I uint16   `fidl_offset_v1:"18"`
 }
 
+var TestAlignment2_Inline_Size int = 20
+
 var _mTestAlignment2 = _bindings.CreateLazyMarshaler(TestAlignment2{})
 
 func (msg *TestAlignment2) Marshaler() _bindings.Marshaler {
 	return _mTestAlignment2
+}
+
+func (v *TestAlignment2) MarshalWrite(m *_bindings.NMarshaler, b _bindings.MarshalBlock) error {
+	b.WriteUint32(0, v.A)
+	b.WriteUint32(4, v.B)
+	b.WriteInt8(8, v.C)
+	b.WriteInt8(9, v.D)
+	b.WriteInt8(10, v.E)
+	b.WriteUint8(11, v.F)
+	b.WriteUint32(12, v.G)
+	b.WriteUint16(16, v.H)
+	b.WriteUint16(18, v.I)
+
+	return nil
+}
+
+func (v *TestAlignment2) NMarshal(b []byte, h []_zx.HandleDisposition) error {
+	m := _bindings.NewNMarshaler(b, h)
+	mb, err := m.AllocateBlock(TestAlignment2_Inline_Size)
+	if err != nil {
+		return err
+	}
+	return v.MarshalWrite(&m, mb)
 }
 
 type TestFloat1 struct {
@@ -93,10 +179,27 @@ type TestFloat1 struct {
 	A float32  `fidl_offset_v1:"0"`
 }
 
+var TestFloat1_Inline_Size int = 4
+
 var _mTestFloat1 = _bindings.CreateLazyMarshaler(TestFloat1{})
 
 func (msg *TestFloat1) Marshaler() _bindings.Marshaler {
 	return _mTestFloat1
+}
+
+func (v *TestFloat1) MarshalWrite(m *_bindings.NMarshaler, b _bindings.MarshalBlock) error {
+	b.WriteFloat32(0, v.A)
+
+	return nil
+}
+
+func (v *TestFloat1) NMarshal(b []byte, h []_zx.HandleDisposition) error {
+	m := _bindings.NewNMarshaler(b, h)
+	mb, err := m.AllocateBlock(TestFloat1_Inline_Size)
+	if err != nil {
+		return err
+	}
+	return v.MarshalWrite(&m, mb)
 }
 
 type TestFloat2 struct {
@@ -104,10 +207,27 @@ type TestFloat2 struct {
 	A float64  `fidl_offset_v1:"0"`
 }
 
+var TestFloat2_Inline_Size int = 8
+
 var _mTestFloat2 = _bindings.CreateLazyMarshaler(TestFloat2{})
 
 func (msg *TestFloat2) Marshaler() _bindings.Marshaler {
 	return _mTestFloat2
+}
+
+func (v *TestFloat2) MarshalWrite(m *_bindings.NMarshaler, b _bindings.MarshalBlock) error {
+	b.WriteFloat64(0, v.A)
+
+	return nil
+}
+
+func (v *TestFloat2) NMarshal(b []byte, h []_zx.HandleDisposition) error {
+	m := _bindings.NewNMarshaler(b, h)
+	mb, err := m.AllocateBlock(TestFloat2_Inline_Size)
+	if err != nil {
+		return err
+	}
+	return v.MarshalWrite(&m, mb)
 }
 
 type TestFloat3 struct {
@@ -118,10 +238,30 @@ type TestFloat3 struct {
 	D float32  `fidl_offset_v1:"24"`
 }
 
+var TestFloat3_Inline_Size int = 32
+
 var _mTestFloat3 = _bindings.CreateLazyMarshaler(TestFloat3{})
 
 func (msg *TestFloat3) Marshaler() _bindings.Marshaler {
 	return _mTestFloat3
+}
+
+func (v *TestFloat3) MarshalWrite(m *_bindings.NMarshaler, b _bindings.MarshalBlock) error {
+	b.WriteFloat32(0, v.A)
+	b.WriteFloat64(8, v.B)
+	b.WriteUint64(16, v.C)
+	b.WriteFloat32(24, v.D)
+
+	return nil
+}
+
+func (v *TestFloat3) NMarshal(b []byte, h []_zx.HandleDisposition) error {
+	m := _bindings.NewNMarshaler(b, h)
+	mb, err := m.AllocateBlock(TestFloat3_Inline_Size)
+	if err != nil {
+		return err
+	}
+	return v.MarshalWrite(&m, mb)
 }
 
 type TestArray1 struct {
@@ -129,10 +269,31 @@ type TestArray1 struct {
 	A [5]int8  `fidl_offset_v1:"0"`
 }
 
+var TestArray1_Inline_Size int = 5
+
 var _mTestArray1 = _bindings.CreateLazyMarshaler(TestArray1{})
 
 func (msg *TestArray1) Marshaler() _bindings.Marshaler {
 	return _mTestArray1
+}
+
+func (v *TestArray1) MarshalWrite(m *_bindings.NMarshaler, b _bindings.MarshalBlock) error {
+	b.WriteInt8((0 + 1*0), v.A[0])
+	b.WriteInt8((0 + 1*1), v.A[1])
+	b.WriteInt8((0 + 1*2), v.A[2])
+	b.WriteInt8((0 + 1*3), v.A[3])
+	b.WriteInt8((0 + 1*4), v.A[4])
+
+	return nil
+}
+
+func (v *TestArray1) NMarshal(b []byte, h []_zx.HandleDisposition) error {
+	m := _bindings.NewNMarshaler(b, h)
+	mb, err := m.AllocateBlock(TestArray1_Inline_Size)
+	if err != nil {
+		return err
+	}
+	return v.MarshalWrite(&m, mb)
 }
 
 type TestArray2 struct {
@@ -141,10 +302,28 @@ type TestArray2 struct {
 	B [1]float32 `fidl_offset_v1:"8"`
 }
 
+var TestArray2_Inline_Size int = 16
+
 var _mTestArray2 = _bindings.CreateLazyMarshaler(TestArray2{})
 
 func (msg *TestArray2) Marshaler() _bindings.Marshaler {
 	return _mTestArray2
+}
+
+func (v *TestArray2) MarshalWrite(m *_bindings.NMarshaler, b _bindings.MarshalBlock) error {
+	b.WriteFloat64(0, v.A)
+	b.WriteFloat32((8 + 4*0), v.B[0])
+
+	return nil
+}
+
+func (v *TestArray2) NMarshal(b []byte, h []_zx.HandleDisposition) error {
+	m := _bindings.NewNMarshaler(b, h)
+	mb, err := m.AllocateBlock(TestArray2_Inline_Size)
+	if err != nil {
+		return err
+	}
+	return v.MarshalWrite(&m, mb)
 }
 
 type TestArray3 struct {
@@ -154,10 +333,31 @@ type TestArray3 struct {
 	C uint64    `fidl_offset_v1:"16"`
 }
 
+var TestArray3_Inline_Size int = 24
+
 var _mTestArray3 = _bindings.CreateLazyMarshaler(TestArray3{})
 
 func (msg *TestArray3) Marshaler() _bindings.Marshaler {
 	return _mTestArray3
+}
+
+func (v *TestArray3) MarshalWrite(m *_bindings.NMarshaler, b _bindings.MarshalBlock) error {
+	b.WriteInt32(0, v.A)
+	b.WriteUint16((4 + 2*0), v.B[0])
+	b.WriteUint16((4 + 2*1), v.B[1])
+	b.WriteUint16((4 + 2*2), v.B[2])
+	b.WriteUint64(16, v.C)
+
+	return nil
+}
+
+func (v *TestArray3) NMarshal(b []byte, h []_zx.HandleDisposition) error {
+	m := _bindings.NewNMarshaler(b, h)
+	mb, err := m.AllocateBlock(TestArray3_Inline_Size)
+	if err != nil {
+		return err
+	}
+	return v.MarshalWrite(&m, mb)
 }
 
 type TestArray4 struct {
@@ -165,10 +365,35 @@ type TestArray4 struct {
 	A [9]bool  `fidl_offset_v1:"0"`
 }
 
+var TestArray4_Inline_Size int = 9
+
 var _mTestArray4 = _bindings.CreateLazyMarshaler(TestArray4{})
 
 func (msg *TestArray4) Marshaler() _bindings.Marshaler {
 	return _mTestArray4
+}
+
+func (v *TestArray4) MarshalWrite(m *_bindings.NMarshaler, b _bindings.MarshalBlock) error {
+	b.WriteBool((0 + 1*0), v.A[0])
+	b.WriteBool((0 + 1*1), v.A[1])
+	b.WriteBool((0 + 1*2), v.A[2])
+	b.WriteBool((0 + 1*3), v.A[3])
+	b.WriteBool((0 + 1*4), v.A[4])
+	b.WriteBool((0 + 1*5), v.A[5])
+	b.WriteBool((0 + 1*6), v.A[6])
+	b.WriteBool((0 + 1*7), v.A[7])
+	b.WriteBool((0 + 1*8), v.A[8])
+
+	return nil
+}
+
+func (v *TestArray4) NMarshal(b []byte, h []_zx.HandleDisposition) error {
+	m := _bindings.NewNMarshaler(b, h)
+	mb, err := m.AllocateBlock(TestArray4_Inline_Size)
+	if err != nil {
+		return err
+	}
+	return v.MarshalWrite(&m, mb)
 }
 
 type TestString1 struct {
@@ -177,10 +402,42 @@ type TestString1 struct {
 	B *string  `fidl_offset_v1:"16" fidl_bounds:""`
 }
 
+var TestString1_Inline_Size int = 32
+
 var _mTestString1 = _bindings.CreateLazyMarshaler(TestString1{})
 
 func (msg *TestString1) Marshaler() _bindings.Marshaler {
 	return _mTestString1
+}
+
+func (v *TestString1) MarshalWrite(m *_bindings.NMarshaler, b _bindings.MarshalBlock) error {
+	b.WritePresentVectorHeader(0, len(v.A))
+	var0, err := m.AllocateBlock(len(v.A))
+	if err != nil {
+		return err
+	}
+	var0.WriteBytes(0, []byte(v.A))
+	if v.B == nil {
+		b.WriteNilVectorHeader(16)
+	} else {
+		b.WritePresentVectorHeader(16, len((*v.B)))
+		var1, err := m.AllocateBlock(len((*v.B)))
+		if err != nil {
+			return err
+		}
+		var1.WriteBytes(0, []byte((*v.B)))
+	}
+
+	return nil
+}
+
+func (v *TestString1) NMarshal(b []byte, h []_zx.HandleDisposition) error {
+	m := _bindings.NewNMarshaler(b, h)
+	mb, err := m.AllocateBlock(TestString1_Inline_Size)
+	if err != nil {
+		return err
+	}
+	return v.MarshalWrite(&m, mb)
 }
 
 type TestString2 struct {
@@ -188,10 +445,38 @@ type TestString2 struct {
 	A [2]string `fidl_offset_v1:"0" fidl_bounds:""`
 }
 
+var TestString2_Inline_Size int = 32
+
 var _mTestString2 = _bindings.CreateLazyMarshaler(TestString2{})
 
 func (msg *TestString2) Marshaler() _bindings.Marshaler {
 	return _mTestString2
+}
+
+func (v *TestString2) MarshalWrite(m *_bindings.NMarshaler, b _bindings.MarshalBlock) error {
+	b.WritePresentVectorHeader((0 + 16*0), len(v.A[0]))
+	var0, err := m.AllocateBlock(len(v.A[0]))
+	if err != nil {
+		return err
+	}
+	var0.WriteBytes(0, []byte(v.A[0]))
+	b.WritePresentVectorHeader((0 + 16*1), len(v.A[1]))
+	var1, err := m.AllocateBlock(len(v.A[1]))
+	if err != nil {
+		return err
+	}
+	var1.WriteBytes(0, []byte(v.A[1]))
+
+	return nil
+}
+
+func (v *TestString2) NMarshal(b []byte, h []_zx.HandleDisposition) error {
+	m := _bindings.NewNMarshaler(b, h)
+	mb, err := m.AllocateBlock(TestString2_Inline_Size)
+	if err != nil {
+		return err
+	}
+	return v.MarshalWrite(&m, mb)
 }
 
 type TestString3 struct {
@@ -200,10 +485,58 @@ type TestString3 struct {
 	B [2]*string `fidl_offset_v1:"32" fidl_bounds:"4"`
 }
 
+var TestString3_Inline_Size int = 64
+
 var _mTestString3 = _bindings.CreateLazyMarshaler(TestString3{})
 
 func (msg *TestString3) Marshaler() _bindings.Marshaler {
 	return _mTestString3
+}
+
+func (v *TestString3) MarshalWrite(m *_bindings.NMarshaler, b _bindings.MarshalBlock) error {
+	b.WritePresentVectorHeader((0 + 16*0), len(v.A[0]))
+	var0, err := m.AllocateBlock(len(v.A[0]))
+	if err != nil {
+		return err
+	}
+	var0.WriteBytes(0, []byte(v.A[0]))
+	b.WritePresentVectorHeader((0 + 16*1), len(v.A[1]))
+	var1, err := m.AllocateBlock(len(v.A[1]))
+	if err != nil {
+		return err
+	}
+	var1.WriteBytes(0, []byte(v.A[1]))
+	if v.B[0] == nil {
+		b.WriteNilVectorHeader((32 + 16*0))
+	} else {
+		b.WritePresentVectorHeader((32 + 16*0), len((*v.B[0])))
+		var2, err := m.AllocateBlock(len((*v.B[0])))
+		if err != nil {
+			return err
+		}
+		var2.WriteBytes(0, []byte((*v.B[0])))
+	}
+	if v.B[1] == nil {
+		b.WriteNilVectorHeader((32 + 16*1))
+	} else {
+		b.WritePresentVectorHeader((32 + 16*1), len((*v.B[1])))
+		var3, err := m.AllocateBlock(len((*v.B[1])))
+		if err != nil {
+			return err
+		}
+		var3.WriteBytes(0, []byte((*v.B[1])))
+	}
+
+	return nil
+}
+
+func (v *TestString3) NMarshal(b []byte, h []_zx.HandleDisposition) error {
+	m := _bindings.NewNMarshaler(b, h)
+	mb, err := m.AllocateBlock(TestString3_Inline_Size)
+	if err != nil {
+		return err
+	}
+	return v.MarshalWrite(&m, mb)
 }
 
 type TestStringWithBound struct {
@@ -211,10 +544,32 @@ type TestStringWithBound struct {
 	A string   `fidl_offset_v1:"0" fidl_bounds:"8"`
 }
 
+var TestStringWithBound_Inline_Size int = 16
+
 var _mTestStringWithBound = _bindings.CreateLazyMarshaler(TestStringWithBound{})
 
 func (msg *TestStringWithBound) Marshaler() _bindings.Marshaler {
 	return _mTestStringWithBound
+}
+
+func (v *TestStringWithBound) MarshalWrite(m *_bindings.NMarshaler, b _bindings.MarshalBlock) error {
+	b.WritePresentVectorHeader(0, len(v.A))
+	var0, err := m.AllocateBlock(len(v.A))
+	if err != nil {
+		return err
+	}
+	var0.WriteBytes(0, []byte(v.A))
+
+	return nil
+}
+
+func (v *TestStringWithBound) NMarshal(b []byte, h []_zx.HandleDisposition) error {
+	m := _bindings.NewNMarshaler(b, h)
+	mb, err := m.AllocateBlock(TestStringWithBound_Inline_Size)
+	if err != nil {
+		return err
+	}
+	return v.MarshalWrite(&m, mb)
 }
 
 type TestOptStringWithBound struct {
@@ -222,10 +577,36 @@ type TestOptStringWithBound struct {
 	A *string  `fidl_offset_v1:"0" fidl_bounds:"8"`
 }
 
+var TestOptStringWithBound_Inline_Size int = 16
+
 var _mTestOptStringWithBound = _bindings.CreateLazyMarshaler(TestOptStringWithBound{})
 
 func (msg *TestOptStringWithBound) Marshaler() _bindings.Marshaler {
 	return _mTestOptStringWithBound
+}
+
+func (v *TestOptStringWithBound) MarshalWrite(m *_bindings.NMarshaler, b _bindings.MarshalBlock) error {
+	if v.A == nil {
+		b.WriteNilVectorHeader(0)
+	} else {
+		b.WritePresentVectorHeader(0, len((*v.A)))
+		var0, err := m.AllocateBlock(len((*v.A)))
+		if err != nil {
+			return err
+		}
+		var0.WriteBytes(0, []byte((*v.A)))
+	}
+
+	return nil
+}
+
+func (v *TestOptStringWithBound) NMarshal(b []byte, h []_zx.HandleDisposition) error {
+	m := _bindings.NewNMarshaler(b, h)
+	mb, err := m.AllocateBlock(TestOptStringWithBound_Inline_Size)
+	if err != nil {
+		return err
+	}
+	return v.MarshalWrite(&m, mb)
 }
 
 type TestVector1 struct {
@@ -236,10 +617,70 @@ type TestVector1 struct {
 	D *[]int64 `fidl_offset_v1:"48" fidl_bounds:"2"`
 }
 
+var TestVector1_Inline_Size int = 64
+
 var _mTestVector1 = _bindings.CreateLazyMarshaler(TestVector1{})
 
 func (msg *TestVector1) Marshaler() _bindings.Marshaler {
 	return _mTestVector1
+}
+
+func (v *TestVector1) MarshalWrite(m *_bindings.NMarshaler, b _bindings.MarshalBlock) error {
+	b.WritePresentVectorHeader(0, len(v.A))
+	var1 := 1
+	var0, err := m.AllocateBlock(len(v.A) * var1)
+	if err != nil {
+		return err
+	}
+	for var2 := 0; var2 < len(v.A); var2++ {
+		var0.WriteInt8(var2*var1, v.A[var2])
+	}
+	if v.B == nil {
+		b.WriteNilVectorHeader(16)
+	} else {
+		b.WritePresentVectorHeader(16, len((*v.B)))
+		var4 := 2
+		var3, err := m.AllocateBlock(len((*v.B)) * var4)
+		if err != nil {
+			return err
+		}
+		for var5 := 0; var5 < len((*v.B)); var5++ {
+			var3.WriteInt16(var5*var4, (*v.B)[var5])
+		}
+	}
+	b.WritePresentVectorHeader(32, len(v.C))
+	var7 := 4
+	var6, err := m.AllocateBlock(len(v.C) * var7)
+	if err != nil {
+		return err
+	}
+	for var8 := 0; var8 < len(v.C); var8++ {
+		var6.WriteInt32(var8*var7, v.C[var8])
+	}
+	if v.D == nil {
+		b.WriteNilVectorHeader(48)
+	} else {
+		b.WritePresentVectorHeader(48, len((*v.D)))
+		var10 := 8
+		var9, err := m.AllocateBlock(len((*v.D)) * var10)
+		if err != nil {
+			return err
+		}
+		for var11 := 0; var11 < len((*v.D)); var11++ {
+			var9.WriteInt64(var11*var10, (*v.D)[var11])
+		}
+	}
+
+	return nil
+}
+
+func (v *TestVector1) NMarshal(b []byte, h []_zx.HandleDisposition) error {
+	m := _bindings.NewNMarshaler(b, h)
+	mb, err := m.AllocateBlock(TestVector1_Inline_Size)
+	if err != nil {
+		return err
+	}
+	return v.MarshalWrite(&m, mb)
 }
 
 type TestVector2 struct {
@@ -249,10 +690,87 @@ type TestVector2 struct {
 	C []*[]string `fidl_offset_v1:"48" fidl_bounds:"2,2,5"`
 }
 
+var TestVector2_Inline_Size int = 64
+
 var _mTestVector2 = _bindings.CreateLazyMarshaler(TestVector2{})
 
 func (msg *TestVector2) Marshaler() _bindings.Marshaler {
 	return _mTestVector2
+}
+
+func (v *TestVector2) MarshalWrite(m *_bindings.NMarshaler, b _bindings.MarshalBlock) error {
+	b.WritePresentVectorHeader((0 + 16*0), len(v.A[0]))
+	var1 := 1
+	var0, err := m.AllocateBlock(len(v.A[0]) * var1)
+	if err != nil {
+		return err
+	}
+	for var2 := 0; var2 < len(v.A[0]); var2++ {
+		var0.WriteInt8(var2*var1, v.A[0][var2])
+	}
+	b.WritePresentVectorHeader((0 + 16*1), len(v.A[1]))
+	var4 := 1
+	var3, err := m.AllocateBlock(len(v.A[1]) * var4)
+	if err != nil {
+		return err
+	}
+	for var5 := 0; var5 < len(v.A[1]); var5++ {
+		var3.WriteInt8(var5*var4, v.A[1][var5])
+	}
+	b.WritePresentVectorHeader(32, len(v.B))
+	var7 := 16
+	var6, err := m.AllocateBlock(len(v.B) * var7)
+	if err != nil {
+		return err
+	}
+	for var8 := 0; var8 < len(v.B); var8++ {
+		var6.WritePresentVectorHeader(var8*var7, len(v.B[var8]))
+		var10 := 1
+		var9, err := m.AllocateBlock(len(v.B[var8]) * var10)
+		if err != nil {
+			return err
+		}
+		for var11 := 0; var11 < len(v.B[var8]); var11++ {
+			var9.WriteInt8(var11*var10, v.B[var8][var11])
+		}
+	}
+	b.WritePresentVectorHeader(48, len(v.C))
+	var13 := 16
+	var12, err := m.AllocateBlock(len(v.C) * var13)
+	if err != nil {
+		return err
+	}
+	for var14 := 0; var14 < len(v.C); var14++ {
+		if v.C[var14] == nil {
+			var12.WriteNilVectorHeader(var14 * var13)
+		} else {
+			var12.WritePresentVectorHeader(var14*var13, len((*v.C[var14])))
+			var16 := 16
+			var15, err := m.AllocateBlock(len((*v.C[var14])) * var16)
+			if err != nil {
+				return err
+			}
+			for var17 := 0; var17 < len((*v.C[var14])); var17++ {
+				var15.WritePresentVectorHeader(var17*var16, len((*v.C[var14])[var17]))
+				var18, err := m.AllocateBlock(len((*v.C[var14])[var17]))
+				if err != nil {
+					return err
+				}
+				var18.WriteBytes(0, []byte((*v.C[var14])[var17]))
+			}
+		}
+	}
+
+	return nil
+}
+
+func (v *TestVector2) NMarshal(b []byte, h []_zx.HandleDisposition) error {
+	m := _bindings.NewNMarshaler(b, h)
+	mb, err := m.AllocateBlock(TestVector2_Inline_Size)
+	if err != nil {
+		return err
+	}
+	return v.MarshalWrite(&m, mb)
 }
 
 type TestStruct1 struct {
@@ -261,10 +779,37 @@ type TestStruct1 struct {
 	B *TestSimple `fidl_offset_v1:"8"`
 }
 
+var TestStruct1_Inline_Size int = 16
+
 var _mTestStruct1 = _bindings.CreateLazyMarshaler(TestStruct1{})
 
 func (msg *TestStruct1) Marshaler() _bindings.Marshaler {
 	return _mTestStruct1
+}
+
+func (v *TestStruct1) MarshalWrite(m *_bindings.NMarshaler, b _bindings.MarshalBlock) error {
+	v.A.MarshalWrite(m, b)
+	if v.B == nil {
+		b.WriteNilPointer(8)
+	} else {
+		b.WritePresentPointer(8)
+		var0, err := m.AllocateBlock(TestSimple_Inline_Size)
+		if err != nil {
+			return err
+		}
+		v.B.MarshalWrite(m, var0)
+	}
+
+	return nil
+}
+
+func (v *TestStruct1) NMarshal(b []byte, h []_zx.HandleDisposition) error {
+	m := _bindings.NewNMarshaler(b, h)
+	mb, err := m.AllocateBlock(TestStruct1_Inline_Size)
+	if err != nil {
+		return err
+	}
+	return v.MarshalWrite(&m, mb)
 }
 
 type TestStruct2 struct {
@@ -275,20 +820,65 @@ type TestStruct2 struct {
 	D *TestString1 `fidl_offset_v1:"80"`
 }
 
+var TestStruct2_Inline_Size int = 88
+
 var _mTestStruct2 = _bindings.CreateLazyMarshaler(TestStruct2{})
 
 func (msg *TestStruct2) Marshaler() _bindings.Marshaler {
 	return _mTestStruct2
 }
 
+func (v *TestStruct2) MarshalWrite(m *_bindings.NMarshaler, b _bindings.MarshalBlock) error {
+	v.A.MarshalWrite(m, b)
+	v.B.MarshalWrite(m, b[8:])
+	v.C.MarshalWrite(m, b[16:])
+	if v.D == nil {
+		b.WriteNilPointer(80)
+	} else {
+		b.WritePresentPointer(80)
+		var0, err := m.AllocateBlock(TestString1_Inline_Size)
+		if err != nil {
+			return err
+		}
+		v.D.MarshalWrite(m, var0)
+	}
+
+	return nil
+}
+
+func (v *TestStruct2) NMarshal(b []byte, h []_zx.HandleDisposition) error {
+	m := _bindings.NewNMarshaler(b, h)
+	mb, err := m.AllocateBlock(TestStruct2_Inline_Size)
+	if err != nil {
+		return err
+	}
+	return v.MarshalWrite(&m, mb)
+}
+
 type EmptyStruct struct {
 	_ struct{} `fidl:"s" fidl_size_v1:"1" fidl_alignment_v1:"1"`
 }
+
+var EmptyStruct_Inline_Size int = 1
 
 var _mEmptyStruct = _bindings.CreateLazyMarshaler(EmptyStruct{})
 
 func (msg *EmptyStruct) Marshaler() _bindings.Marshaler {
 	return _mEmptyStruct
+}
+
+func (v *EmptyStruct) MarshalWrite(m *_bindings.NMarshaler, b _bindings.MarshalBlock) error {
+
+	return nil
+}
+
+func (v *EmptyStruct) NMarshal(b []byte, h []_zx.HandleDisposition) error {
+	m := _bindings.NewNMarshaler(b, h)
+	mb, err := m.AllocateBlock(EmptyStruct_Inline_Size)
+	if err != nil {
+		return err
+	}
+	return v.MarshalWrite(&m, mb)
 }
 
 type TestUnion1 struct {
@@ -297,10 +887,33 @@ type TestUnion1 struct {
 	B *Union1  `fidl_offset_v1:"24"`
 }
 
+var TestUnion1_Inline_Size int = 48
+
 var _mTestUnion1 = _bindings.CreateLazyMarshaler(TestUnion1{})
 
 func (msg *TestUnion1) Marshaler() _bindings.Marshaler {
 	return _mTestUnion1
+}
+
+func (v *TestUnion1) MarshalWrite(m *_bindings.NMarshaler, b _bindings.MarshalBlock) error {
+	v.A.MarshalWrite(m, b)
+	if v.B == nil {
+		b.WriteUint64(24, 0)
+		b.WriteNilEnvelope((24 + 8))
+	} else {
+		v.B.MarshalWrite(m, b[24:])
+	}
+
+	return nil
+}
+
+func (v *TestUnion1) NMarshal(b []byte, h []_zx.HandleDisposition) error {
+	m := _bindings.NewNMarshaler(b, h)
+	mb, err := m.AllocateBlock(TestUnion1_Inline_Size)
+	if err != nil {
+		return err
+	}
+	return v.MarshalWrite(&m, mb)
 }
 
 type TestUnion2 struct {
@@ -309,10 +922,49 @@ type TestUnion2 struct {
 	B []*Union1 `fidl_offset_v1:"16" fidl_bounds:""`
 }
 
+var TestUnion2_Inline_Size int = 32
+
 var _mTestUnion2 = _bindings.CreateLazyMarshaler(TestUnion2{})
 
 func (msg *TestUnion2) Marshaler() _bindings.Marshaler {
 	return _mTestUnion2
+}
+
+func (v *TestUnion2) MarshalWrite(m *_bindings.NMarshaler, b _bindings.MarshalBlock) error {
+	b.WritePresentVectorHeader(0, len(v.A))
+	var1 := Union1_Inline_Size
+	var0, err := m.AllocateBlock(len(v.A) * var1)
+	if err != nil {
+		return err
+	}
+	for var2 := 0; var2 < len(v.A); var2++ {
+		v.A[var2].MarshalWrite(m, var0[var2*var1:])
+	}
+	b.WritePresentVectorHeader(16, len(v.B))
+	var4 := Union1_Inline_Size
+	var3, err := m.AllocateBlock(len(v.B) * var4)
+	if err != nil {
+		return err
+	}
+	for var5 := 0; var5 < len(v.B); var5++ {
+		if v.B[var5] == nil {
+			var3.WriteUint64(var5*var4, 0)
+			var3.WriteNilEnvelope((var5*var4 + 8))
+		} else {
+			v.B[var5].MarshalWrite(m, var3[var5*var4:])
+		}
+	}
+
+	return nil
+}
+
+func (v *TestUnion2) NMarshal(b []byte, h []_zx.HandleDisposition) error {
+	m := _bindings.NewNMarshaler(b, h)
+	mb, err := m.AllocateBlock(TestUnion2_Inline_Size)
+	if err != nil {
+		return err
+	}
+	return v.MarshalWrite(&m, mb)
 }
 
 type XUnion1Struct struct {
@@ -320,10 +972,27 @@ type XUnion1Struct struct {
 	Xu XUnion1  `fidl_offset_v1:"0"`
 }
 
+var XUnion1Struct_Inline_Size int = 24
+
 var _mXUnion1Struct = _bindings.CreateLazyMarshaler(XUnion1Struct{})
 
 func (msg *XUnion1Struct) Marshaler() _bindings.Marshaler {
 	return _mXUnion1Struct
+}
+
+func (v *XUnion1Struct) MarshalWrite(m *_bindings.NMarshaler, b _bindings.MarshalBlock) error {
+	v.Xu.MarshalWrite(m, b)
+
+	return nil
+}
+
+func (v *XUnion1Struct) NMarshal(b []byte, h []_zx.HandleDisposition) error {
+	m := _bindings.NewNMarshaler(b, h)
+	mb, err := m.AllocateBlock(XUnion1Struct_Inline_Size)
+	if err != nil {
+		return err
+	}
+	return v.MarshalWrite(&m, mb)
 }
 
 type XUnion1AsUnionStruct struct {
@@ -331,10 +1000,27 @@ type XUnion1AsUnionStruct struct {
 	Xuau XUnion1AsUnion `fidl_offset_v1:"0"`
 }
 
+var XUnion1AsUnionStruct_Inline_Size int = 24
+
 var _mXUnion1AsUnionStruct = _bindings.CreateLazyMarshaler(XUnion1AsUnionStruct{})
 
 func (msg *XUnion1AsUnionStruct) Marshaler() _bindings.Marshaler {
 	return _mXUnion1AsUnionStruct
+}
+
+func (v *XUnion1AsUnionStruct) MarshalWrite(m *_bindings.NMarshaler, b _bindings.MarshalBlock) error {
+	v.Xuau.MarshalWrite(m, b)
+
+	return nil
+}
+
+func (v *XUnion1AsUnionStruct) NMarshal(b []byte, h []_zx.HandleDisposition) error {
+	m := _bindings.NewNMarshaler(b, h)
+	mb, err := m.AllocateBlock(XUnion1AsUnionStruct_Inline_Size)
+	if err != nil {
+		return err
+	}
+	return v.MarshalWrite(&m, mb)
 }
 
 type UnionInsideUnionStruct struct {
@@ -342,10 +1028,27 @@ type UnionInsideUnionStruct struct {
 	U UnionInsideUnion `fidl_offset_v1:"0"`
 }
 
+var UnionInsideUnionStruct_Inline_Size int = 24
+
 var _mUnionInsideUnionStruct = _bindings.CreateLazyMarshaler(UnionInsideUnionStruct{})
 
 func (msg *UnionInsideUnionStruct) Marshaler() _bindings.Marshaler {
 	return _mUnionInsideUnionStruct
+}
+
+func (v *UnionInsideUnionStruct) MarshalWrite(m *_bindings.NMarshaler, b _bindings.MarshalBlock) error {
+	v.U.MarshalWrite(m, b)
+
+	return nil
+}
+
+func (v *UnionInsideUnionStruct) NMarshal(b []byte, h []_zx.HandleDisposition) error {
+	m := _bindings.NewNMarshaler(b, h)
+	mb, err := m.AllocateBlock(UnionInsideUnionStruct_Inline_Size)
+	if err != nil {
+		return err
+	}
+	return v.MarshalWrite(&m, mb)
 }
 
 type XUnionInsideXUnionStruct struct {
@@ -353,10 +1056,27 @@ type XUnionInsideXUnionStruct struct {
 	U XUnionInsideXUnion `fidl_offset_v1:"0"`
 }
 
+var XUnionInsideXUnionStruct_Inline_Size int = 24
+
 var _mXUnionInsideXUnionStruct = _bindings.CreateLazyMarshaler(XUnionInsideXUnionStruct{})
 
 func (msg *XUnionInsideXUnionStruct) Marshaler() _bindings.Marshaler {
 	return _mXUnionInsideXUnionStruct
+}
+
+func (v *XUnionInsideXUnionStruct) MarshalWrite(m *_bindings.NMarshaler, b _bindings.MarshalBlock) error {
+	v.U.MarshalWrite(m, b)
+
+	return nil
+}
+
+func (v *XUnionInsideXUnionStruct) NMarshal(b []byte, h []_zx.HandleDisposition) error {
+	m := _bindings.NewNMarshaler(b, h)
+	mb, err := m.AllocateBlock(XUnionInsideXUnionStruct_Inline_Size)
+	if err != nil {
+		return err
+	}
+	return v.MarshalWrite(&m, mb)
 }
 
 type TestXUnion1 struct {
@@ -365,10 +1085,33 @@ type TestXUnion1 struct {
 	B *XUnion1 `fidl_offset_v1:"24"`
 }
 
+var TestXUnion1_Inline_Size int = 48
+
 var _mTestXUnion1 = _bindings.CreateLazyMarshaler(TestXUnion1{})
 
 func (msg *TestXUnion1) Marshaler() _bindings.Marshaler {
 	return _mTestXUnion1
+}
+
+func (v *TestXUnion1) MarshalWrite(m *_bindings.NMarshaler, b _bindings.MarshalBlock) error {
+	v.A.MarshalWrite(m, b)
+	if v.B == nil {
+		b.WriteUint64(24, 0)
+		b.WriteNilEnvelope((24 + 8))
+	} else {
+		v.B.MarshalWrite(m, b[24:])
+	}
+
+	return nil
+}
+
+func (v *TestXUnion1) NMarshal(b []byte, h []_zx.HandleDisposition) error {
+	m := _bindings.NewNMarshaler(b, h)
+	mb, err := m.AllocateBlock(TestXUnion1_Inline_Size)
+	if err != nil {
+		return err
+	}
+	return v.MarshalWrite(&m, mb)
 }
 
 type TestXUnion2 struct {
@@ -377,10 +1120,49 @@ type TestXUnion2 struct {
 	B []*XUnion1 `fidl_offset_v1:"16" fidl_bounds:""`
 }
 
+var TestXUnion2_Inline_Size int = 32
+
 var _mTestXUnion2 = _bindings.CreateLazyMarshaler(TestXUnion2{})
 
 func (msg *TestXUnion2) Marshaler() _bindings.Marshaler {
 	return _mTestXUnion2
+}
+
+func (v *TestXUnion2) MarshalWrite(m *_bindings.NMarshaler, b _bindings.MarshalBlock) error {
+	b.WritePresentVectorHeader(0, len(v.A))
+	var1 := XUnion1_Inline_Size
+	var0, err := m.AllocateBlock(len(v.A) * var1)
+	if err != nil {
+		return err
+	}
+	for var2 := 0; var2 < len(v.A); var2++ {
+		v.A[var2].MarshalWrite(m, var0[var2*var1:])
+	}
+	b.WritePresentVectorHeader(16, len(v.B))
+	var4 := XUnion1_Inline_Size
+	var3, err := m.AllocateBlock(len(v.B) * var4)
+	if err != nil {
+		return err
+	}
+	for var5 := 0; var5 < len(v.B); var5++ {
+		if v.B[var5] == nil {
+			var3.WriteUint64(var5*var4, 0)
+			var3.WriteNilEnvelope((var5*var4 + 8))
+		} else {
+			v.B[var5].MarshalWrite(m, var3[var5*var4:])
+		}
+	}
+
+	return nil
+}
+
+func (v *TestXUnion2) NMarshal(b []byte, h []_zx.HandleDisposition) error {
+	m := _bindings.NewNMarshaler(b, h)
+	mb, err := m.AllocateBlock(TestXUnion2_Inline_Size)
+	if err != nil {
+		return err
+	}
+	return v.MarshalWrite(&m, mb)
 }
 
 type StrictXUnion1Struct struct {
@@ -388,10 +1170,27 @@ type StrictXUnion1Struct struct {
 	Xu StrictXUnion1 `fidl_offset_v1:"0"`
 }
 
+var StrictXUnion1Struct_Inline_Size int = 24
+
 var _mStrictXUnion1Struct = _bindings.CreateLazyMarshaler(StrictXUnion1Struct{})
 
 func (msg *StrictXUnion1Struct) Marshaler() _bindings.Marshaler {
 	return _mStrictXUnion1Struct
+}
+
+func (v *StrictXUnion1Struct) MarshalWrite(m *_bindings.NMarshaler, b _bindings.MarshalBlock) error {
+	v.Xu.MarshalWrite(m, b)
+
+	return nil
+}
+
+func (v *StrictXUnion1Struct) NMarshal(b []byte, h []_zx.HandleDisposition) error {
+	m := _bindings.NewNMarshaler(b, h)
+	mb, err := m.AllocateBlock(StrictXUnion1Struct_Inline_Size)
+	if err != nil {
+		return err
+	}
+	return v.MarshalWrite(&m, mb)
 }
 
 type TestStrictXUnion1 struct {
@@ -400,10 +1199,33 @@ type TestStrictXUnion1 struct {
 	B *StrictXUnion1 `fidl_offset_v1:"24"`
 }
 
+var TestStrictXUnion1_Inline_Size int = 48
+
 var _mTestStrictXUnion1 = _bindings.CreateLazyMarshaler(TestStrictXUnion1{})
 
 func (msg *TestStrictXUnion1) Marshaler() _bindings.Marshaler {
 	return _mTestStrictXUnion1
+}
+
+func (v *TestStrictXUnion1) MarshalWrite(m *_bindings.NMarshaler, b _bindings.MarshalBlock) error {
+	v.A.MarshalWrite(m, b)
+	if v.B == nil {
+		b.WriteUint64(24, 0)
+		b.WriteNilEnvelope((24 + 8))
+	} else {
+		v.B.MarshalWrite(m, b[24:])
+	}
+
+	return nil
+}
+
+func (v *TestStrictXUnion1) NMarshal(b []byte, h []_zx.HandleDisposition) error {
+	m := _bindings.NewNMarshaler(b, h)
+	mb, err := m.AllocateBlock(TestStrictXUnion1_Inline_Size)
+	if err != nil {
+		return err
+	}
+	return v.MarshalWrite(&m, mb)
 }
 
 type TestStrictXUnion2 struct {
@@ -412,10 +1234,49 @@ type TestStrictXUnion2 struct {
 	B []*StrictXUnion1 `fidl_offset_v1:"16" fidl_bounds:""`
 }
 
+var TestStrictXUnion2_Inline_Size int = 32
+
 var _mTestStrictXUnion2 = _bindings.CreateLazyMarshaler(TestStrictXUnion2{})
 
 func (msg *TestStrictXUnion2) Marshaler() _bindings.Marshaler {
 	return _mTestStrictXUnion2
+}
+
+func (v *TestStrictXUnion2) MarshalWrite(m *_bindings.NMarshaler, b _bindings.MarshalBlock) error {
+	b.WritePresentVectorHeader(0, len(v.A))
+	var1 := StrictXUnion1_Inline_Size
+	var0, err := m.AllocateBlock(len(v.A) * var1)
+	if err != nil {
+		return err
+	}
+	for var2 := 0; var2 < len(v.A); var2++ {
+		v.A[var2].MarshalWrite(m, var0[var2*var1:])
+	}
+	b.WritePresentVectorHeader(16, len(v.B))
+	var4 := StrictXUnion1_Inline_Size
+	var3, err := m.AllocateBlock(len(v.B) * var4)
+	if err != nil {
+		return err
+	}
+	for var5 := 0; var5 < len(v.B); var5++ {
+		if v.B[var5] == nil {
+			var3.WriteUint64(var5*var4, 0)
+			var3.WriteNilEnvelope((var5*var4 + 8))
+		} else {
+			v.B[var5].MarshalWrite(m, var3[var5*var4:])
+		}
+	}
+
+	return nil
+}
+
+func (v *TestStrictXUnion2) NMarshal(b []byte, h []_zx.HandleDisposition) error {
+	m := _bindings.NewNMarshaler(b, h)
+	mb, err := m.AllocateBlock(TestStrictXUnion2_Inline_Size)
+	if err != nil {
+		return err
+	}
+	return v.MarshalWrite(&m, mb)
 }
 
 type TestHandle1 struct {
@@ -426,10 +1287,42 @@ type TestHandle1 struct {
 	D _zx.VMO    `fidl_offset_v1:"12" fidl_handle_subtype:"3" fidl_handle_rights:"2147483648" fidl_bounds:"1"`
 }
 
+var TestHandle1_Inline_Size int = 16
+
 var _mTestHandle1 = _bindings.CreateLazyMarshaler(TestHandle1{})
 
 func (msg *TestHandle1) Marshaler() _bindings.Marshaler {
 	return _mTestHandle1
+}
+
+func (v *TestHandle1) MarshalWrite(m *_bindings.NMarshaler, b _bindings.MarshalBlock) error {
+	if err := m.AppendHandle(_zx.Handle(v.A), 2147483648, 0); err != nil {
+		return err
+	}
+	b.WritePresentHandle(0)
+	if err := m.AppendHandle(_zx.Handle(v.B), 2147483648, 0); err != nil {
+		return err
+	}
+	b.WritePresentHandle(4)
+	if err := m.AppendHandle(_zx.Handle(v.C), 2147483648, 3); err != nil {
+		return err
+	}
+	b.WritePresentHandle(8)
+	if err := m.AppendHandle(_zx.Handle(v.D), 2147483648, 3); err != nil {
+		return err
+	}
+	b.WritePresentHandle(12)
+
+	return nil
+}
+
+func (v *TestHandle1) NMarshal(b []byte, h []_zx.HandleDisposition) error {
+	m := _bindings.NewNMarshaler(b, h)
+	mb, err := m.AllocateBlock(TestHandle1_Inline_Size)
+	if err != nil {
+		return err
+	}
+	return v.MarshalWrite(&m, mb)
 }
 
 type TestHandle2 struct {
@@ -438,10 +1331,50 @@ type TestHandle2 struct {
 	B []_zx.VMO    `fidl_offset_v1:"16" fidl_handle_subtype:"3" fidl_handle_rights:"2147483648" fidl_bounds:"1,1"`
 }
 
+var TestHandle2_Inline_Size int = 32
+
 var _mTestHandle2 = _bindings.CreateLazyMarshaler(TestHandle2{})
 
 func (msg *TestHandle2) Marshaler() _bindings.Marshaler {
 	return _mTestHandle2
+}
+
+func (v *TestHandle2) MarshalWrite(m *_bindings.NMarshaler, b _bindings.MarshalBlock) error {
+	b.WritePresentVectorHeader(0, len(v.A))
+	var1 := 4
+	var0, err := m.AllocateBlock(len(v.A) * var1)
+	if err != nil {
+		return err
+	}
+	for var2 := 0; var2 < len(v.A); var2++ {
+		if err := m.AppendHandle(_zx.Handle(v.A[var2]), 2147483648, 0); err != nil {
+			return err
+		}
+		var0.WritePresentHandle(var2 * var1)
+	}
+	b.WritePresentVectorHeader(16, len(v.B))
+	var4 := 4
+	var3, err := m.AllocateBlock(len(v.B) * var4)
+	if err != nil {
+		return err
+	}
+	for var5 := 0; var5 < len(v.B); var5++ {
+		if err := m.AppendHandle(_zx.Handle(v.B[var5]), 2147483648, 3); err != nil {
+			return err
+		}
+		var3.WritePresentHandle(var5 * var4)
+	}
+
+	return nil
+}
+
+func (v *TestHandle2) NMarshal(b []byte, h []_zx.HandleDisposition) error {
+	m := _bindings.NewNMarshaler(b, h)
+	mb, err := m.AllocateBlock(TestHandle2_Inline_Size)
+	if err != nil {
+		return err
+	}
+	return v.MarshalWrite(&m, mb)
 }
 
 type TestInterface1 struct {
@@ -452,10 +1385,36 @@ type TestInterface1 struct {
 	D Test1WithCtxInterfaceRequest `fidl_offset_v1:"12" fidl_handle_subtype:"4" fidl_bounds:"1"`
 }
 
+var TestInterface1_Inline_Size int = 16
+
 var _mTestInterface1 = _bindings.CreateLazyMarshaler(TestInterface1{})
 
 func (msg *TestInterface1) Marshaler() _bindings.Marshaler {
 	return _mTestInterface1
+}
+
+func (v *TestInterface1) MarshalWrite(m *_bindings.NMarshaler, b _bindings.MarshalBlock) error {
+	v.A.MarshalWrite(m, b)
+	v.B.MarshalWrite(m, b[4:])
+	if err := m.AppendHandle(_zx.Handle(v.C.Channel), _bindings.ProtocolRights, _zx.ObjectTypeChannel); err != nil {
+		return err
+	}
+	b.WritePresentHandle(8)
+	if err := m.AppendHandle(_zx.Handle(v.D.Channel), _bindings.ProtocolRights, _zx.ObjectTypeChannel); err != nil {
+		return err
+	}
+	b.WritePresentHandle(12)
+
+	return nil
+}
+
+func (v *TestInterface1) NMarshal(b []byte, h []_zx.HandleDisposition) error {
+	m := _bindings.NewNMarshaler(b, h)
+	mb, err := m.AllocateBlock(TestInterface1_Inline_Size)
+	if err != nil {
+		return err
+	}
+	return v.MarshalWrite(&m, mb)
 }
 
 type TestSimpleTable struct {
@@ -463,10 +1422,27 @@ type TestSimpleTable struct {
 	Table SimpleTable `fidl_offset_v1:"0"`
 }
 
+var TestSimpleTable_Inline_Size int = 16
+
 var _mTestSimpleTable = _bindings.CreateLazyMarshaler(TestSimpleTable{})
 
 func (msg *TestSimpleTable) Marshaler() _bindings.Marshaler {
 	return _mTestSimpleTable
+}
+
+func (v *TestSimpleTable) MarshalWrite(m *_bindings.NMarshaler, b _bindings.MarshalBlock) error {
+	v.Table.MarshalWrite(m, b)
+
+	return nil
+}
+
+func (v *TestSimpleTable) NMarshal(b []byte, h []_zx.HandleDisposition) error {
+	m := _bindings.NewNMarshaler(b, h)
+	mb, err := m.AllocateBlock(TestSimpleTable_Inline_Size)
+	if err != nil {
+		return err
+	}
+	return v.MarshalWrite(&m, mb)
 }
 
 type TestOlderSimpleTable struct {
@@ -474,10 +1450,27 @@ type TestOlderSimpleTable struct {
 	Table OlderSimpleTable `fidl_offset_v1:"0"`
 }
 
+var TestOlderSimpleTable_Inline_Size int = 16
+
 var _mTestOlderSimpleTable = _bindings.CreateLazyMarshaler(TestOlderSimpleTable{})
 
 func (msg *TestOlderSimpleTable) Marshaler() _bindings.Marshaler {
 	return _mTestOlderSimpleTable
+}
+
+func (v *TestOlderSimpleTable) MarshalWrite(m *_bindings.NMarshaler, b _bindings.MarshalBlock) error {
+	v.Table.MarshalWrite(m, b)
+
+	return nil
+}
+
+func (v *TestOlderSimpleTable) NMarshal(b []byte, h []_zx.HandleDisposition) error {
+	m := _bindings.NewNMarshaler(b, h)
+	mb, err := m.AllocateBlock(TestOlderSimpleTable_Inline_Size)
+	if err != nil {
+		return err
+	}
+	return v.MarshalWrite(&m, mb)
 }
 
 type TestNewerSimpleTable struct {
@@ -485,10 +1478,27 @@ type TestNewerSimpleTable struct {
 	Table NewerSimpleTable `fidl_offset_v1:"0"`
 }
 
+var TestNewerSimpleTable_Inline_Size int = 16
+
 var _mTestNewerSimpleTable = _bindings.CreateLazyMarshaler(TestNewerSimpleTable{})
 
 func (msg *TestNewerSimpleTable) Marshaler() _bindings.Marshaler {
 	return _mTestNewerSimpleTable
+}
+
+func (v *TestNewerSimpleTable) MarshalWrite(m *_bindings.NMarshaler, b _bindings.MarshalBlock) error {
+	v.Table.MarshalWrite(m, b)
+
+	return nil
+}
+
+func (v *TestNewerSimpleTable) NMarshal(b []byte, h []_zx.HandleDisposition) error {
+	m := _bindings.NewNMarshaler(b, h)
+	mb, err := m.AllocateBlock(TestNewerSimpleTable_Inline_Size)
+	if err != nil {
+		return err
+	}
+	return v.MarshalWrite(&m, mb)
 }
 
 type TestWithTableAndInt struct {
@@ -497,10 +1507,28 @@ type TestWithTableAndInt struct {
 	Foo   uint64      `fidl_offset_v1:"16"`
 }
 
+var TestWithTableAndInt_Inline_Size int = 24
+
 var _mTestWithTableAndInt = _bindings.CreateLazyMarshaler(TestWithTableAndInt{})
 
 func (msg *TestWithTableAndInt) Marshaler() _bindings.Marshaler {
 	return _mTestWithTableAndInt
+}
+
+func (v *TestWithTableAndInt) MarshalWrite(m *_bindings.NMarshaler, b _bindings.MarshalBlock) error {
+	v.Table.MarshalWrite(m, b)
+	b.WriteUint64(16, v.Foo)
+
+	return nil
+}
+
+func (v *TestWithTableAndInt) NMarshal(b []byte, h []_zx.HandleDisposition) error {
+	m := _bindings.NewNMarshaler(b, h)
+	mb, err := m.AllocateBlock(TestWithTableAndInt_Inline_Size)
+	if err != nil {
+		return err
+	}
+	return v.MarshalWrite(&m, mb)
 }
 
 type Int64Struct struct {
@@ -508,10 +1536,27 @@ type Int64Struct struct {
 	X int64    `fidl_offset_v1:"0"`
 }
 
+var Int64Struct_Inline_Size int = 8
+
 var _mInt64Struct = _bindings.CreateLazyMarshaler(Int64Struct{})
 
 func (msg *Int64Struct) Marshaler() _bindings.Marshaler {
 	return _mInt64Struct
+}
+
+func (v *Int64Struct) MarshalWrite(m *_bindings.NMarshaler, b _bindings.MarshalBlock) error {
+	b.WriteInt64(0, v.X)
+
+	return nil
+}
+
+func (v *Int64Struct) NMarshal(b []byte, h []_zx.HandleDisposition) error {
+	m := _bindings.NewNMarshaler(b, h)
+	mb, err := m.AllocateBlock(Int64Struct_Inline_Size)
+	if err != nil {
+		return err
+	}
+	return v.MarshalWrite(&m, mb)
 }
 
 type TestFuchsiaIoReadAtResponse struct {
@@ -520,10 +1565,34 @@ type TestFuchsiaIoReadAtResponse struct {
 	Data []uint8  `fidl_offset_v1:"8" fidl_bounds:"8192"`
 }
 
+var TestFuchsiaIoReadAtResponse_Inline_Size int = 24
+
 var _mTestFuchsiaIoReadAtResponse = _bindings.CreateLazyMarshaler(TestFuchsiaIoReadAtResponse{})
 
 func (msg *TestFuchsiaIoReadAtResponse) Marshaler() _bindings.Marshaler {
 	return _mTestFuchsiaIoReadAtResponse
+}
+
+func (v *TestFuchsiaIoReadAtResponse) MarshalWrite(m *_bindings.NMarshaler, b _bindings.MarshalBlock) error {
+	b.WriteInt32(0, v.S)
+	b.WritePresentVectorHeader(8, len(v.Data))
+	var1 := 1
+	var0, err := m.AllocateBlock(len(v.Data) * var1)
+	if err != nil {
+		return err
+	}
+	var0.WriteBytes(0, []byte(v.Data))
+
+	return nil
+}
+
+func (v *TestFuchsiaIoReadAtResponse) NMarshal(b []byte, h []_zx.HandleDisposition) error {
+	m := _bindings.NewNMarshaler(b, h)
+	mb, err := m.AllocateBlock(TestFuchsiaIoReadAtResponse_Inline_Size)
+	if err != nil {
+		return err
+	}
+	return v.MarshalWrite(&m, mb)
 }
 
 type TestFuchsiaIoWriteAtRequest struct {
@@ -532,10 +1601,34 @@ type TestFuchsiaIoWriteAtRequest struct {
 	Offset uint64   `fidl_offset_v1:"16"`
 }
 
+var TestFuchsiaIoWriteAtRequest_Inline_Size int = 24
+
 var _mTestFuchsiaIoWriteAtRequest = _bindings.CreateLazyMarshaler(TestFuchsiaIoWriteAtRequest{})
 
 func (msg *TestFuchsiaIoWriteAtRequest) Marshaler() _bindings.Marshaler {
 	return _mTestFuchsiaIoWriteAtRequest
+}
+
+func (v *TestFuchsiaIoWriteAtRequest) MarshalWrite(m *_bindings.NMarshaler, b _bindings.MarshalBlock) error {
+	b.WritePresentVectorHeader(0, len(v.Data))
+	var1 := 1
+	var0, err := m.AllocateBlock(len(v.Data) * var1)
+	if err != nil {
+		return err
+	}
+	var0.WriteBytes(0, []byte(v.Data))
+	b.WriteUint64(16, v.Offset)
+
+	return nil
+}
+
+func (v *TestFuchsiaIoWriteAtRequest) NMarshal(b []byte, h []_zx.HandleDisposition) error {
+	m := _bindings.NewNMarshaler(b, h)
+	mb, err := m.AllocateBlock(TestFuchsiaIoWriteAtRequest_Inline_Size)
+	if err != nil {
+		return err
+	}
+	return v.MarshalWrite(&m, mb)
 }
 
 type TestFuchsiaPosixSocketSendMsgRequest struct {
@@ -546,10 +1639,56 @@ type TestFuchsiaPosixSocketSendMsgRequest struct {
 	Flags    int16     `fidl_offset_v1:"48"`
 }
 
+var TestFuchsiaPosixSocketSendMsgRequest_Inline_Size int = 56
+
 var _mTestFuchsiaPosixSocketSendMsgRequest = _bindings.CreateLazyMarshaler(TestFuchsiaPosixSocketSendMsgRequest{})
 
 func (msg *TestFuchsiaPosixSocketSendMsgRequest) Marshaler() _bindings.Marshaler {
 	return _mTestFuchsiaPosixSocketSendMsgRequest
+}
+
+func (v *TestFuchsiaPosixSocketSendMsgRequest) MarshalWrite(m *_bindings.NMarshaler, b _bindings.MarshalBlock) error {
+	b.WritePresentVectorHeader(0, len(v.Sockaddr))
+	var1 := 1
+	var0, err := m.AllocateBlock(len(v.Sockaddr) * var1)
+	if err != nil {
+		return err
+	}
+	var0.WriteBytes(0, []byte(v.Sockaddr))
+	b.WritePresentVectorHeader(16, len(v.Data))
+	var3 := 16
+	var2, err := m.AllocateBlock(len(v.Data) * var3)
+	if err != nil {
+		return err
+	}
+	for var4 := 0; var4 < len(v.Data); var4++ {
+		var2.WritePresentVectorHeader(var4*var3, len(v.Data[var4]))
+		var6 := 1
+		var5, err := m.AllocateBlock(len(v.Data[var4]) * var6)
+		if err != nil {
+			return err
+		}
+		var5.WriteBytes(0, []byte(v.Data[var4]))
+	}
+	b.WritePresentVectorHeader(32, len(v.Control))
+	var8 := 1
+	var7, err := m.AllocateBlock(len(v.Control) * var8)
+	if err != nil {
+		return err
+	}
+	var7.WriteBytes(0, []byte(v.Control))
+	b.WriteInt16(48, v.Flags)
+
+	return nil
+}
+
+func (v *TestFuchsiaPosixSocketSendMsgRequest) NMarshal(b []byte, h []_zx.HandleDisposition) error {
+	m := _bindings.NewNMarshaler(b, h)
+	mb, err := m.AllocateBlock(TestFuchsiaPosixSocketSendMsgRequest_Inline_Size)
+	if err != nil {
+		return err
+	}
+	return v.MarshalWrite(&m, mb)
 }
 
 type InterfaceConfig struct {
@@ -558,10 +1697,33 @@ type InterfaceConfig struct {
 	IpAddressConfig IpAddressConfig `fidl_offset_v1:"16"`
 }
 
+var InterfaceConfig_Inline_Size int = 40
+
 var _mInterfaceConfig = _bindings.CreateLazyMarshaler(InterfaceConfig{})
 
 func (msg *InterfaceConfig) Marshaler() _bindings.Marshaler {
 	return _mInterfaceConfig
+}
+
+func (v *InterfaceConfig) MarshalWrite(m *_bindings.NMarshaler, b _bindings.MarshalBlock) error {
+	b.WritePresentVectorHeader(0, len(v.Name))
+	var0, err := m.AllocateBlock(len(v.Name))
+	if err != nil {
+		return err
+	}
+	var0.WriteBytes(0, []byte(v.Name))
+	v.IpAddressConfig.MarshalWrite(m, b[16:])
+
+	return nil
+}
+
+func (v *InterfaceConfig) NMarshal(b []byte, h []_zx.HandleDisposition) error {
+	m := _bindings.NewNMarshaler(b, h)
+	mb, err := m.AllocateBlock(InterfaceConfig_Inline_Size)
+	if err != nil {
+		return err
+	}
+	return v.MarshalWrite(&m, mb)
 }
 
 type TestAddEthernetDeviceRequest struct {
@@ -571,10 +1733,34 @@ type TestAddEthernetDeviceRequest struct {
 	Device          EthernetDeviceWithCtxInterface `fidl_offset_v1:"56" fidl_handle_subtype:"4"`
 }
 
+var TestAddEthernetDeviceRequest_Inline_Size int = 64
+
 var _mTestAddEthernetDeviceRequest = _bindings.CreateLazyMarshaler(TestAddEthernetDeviceRequest{})
 
 func (msg *TestAddEthernetDeviceRequest) Marshaler() _bindings.Marshaler {
 	return _mTestAddEthernetDeviceRequest
+}
+
+func (v *TestAddEthernetDeviceRequest) MarshalWrite(m *_bindings.NMarshaler, b _bindings.MarshalBlock) error {
+	b.WritePresentVectorHeader(0, len(v.TopologicalPath))
+	var0, err := m.AllocateBlock(len(v.TopologicalPath))
+	if err != nil {
+		return err
+	}
+	var0.WriteBytes(0, []byte(v.TopologicalPath))
+	v.Config.MarshalWrite(m, b[16:])
+	v.Device.MarshalWrite(m, b[56:])
+
+	return nil
+}
+
+func (v *TestAddEthernetDeviceRequest) NMarshal(b []byte, h []_zx.HandleDisposition) error {
+	m := _bindings.NewNMarshaler(b, h)
+	mb, err := m.AllocateBlock(TestAddEthernetDeviceRequest_Inline_Size)
+	if err != nil {
+		return err
+	}
+	return v.MarshalWrite(&m, mb)
 }
 
 type TestPackageResolverResolveRequest struct {
@@ -585,10 +1771,51 @@ type TestPackageResolverResolveRequest struct {
 	Dir          EthernetDeviceWithCtxInterfaceRequest `fidl_offset_v1:"36" fidl_handle_subtype:"4" fidl_bounds:"0"`
 }
 
+var TestPackageResolverResolveRequest_Inline_Size int = 40
+
 var _mTestPackageResolverResolveRequest = _bindings.CreateLazyMarshaler(TestPackageResolverResolveRequest{})
 
 func (msg *TestPackageResolverResolveRequest) Marshaler() _bindings.Marshaler {
 	return _mTestPackageResolverResolveRequest
+}
+
+func (v *TestPackageResolverResolveRequest) MarshalWrite(m *_bindings.NMarshaler, b _bindings.MarshalBlock) error {
+	b.WritePresentVectorHeader(0, len(v.PackageUrl))
+	var0, err := m.AllocateBlock(len(v.PackageUrl))
+	if err != nil {
+		return err
+	}
+	var0.WriteBytes(0, []byte(v.PackageUrl))
+	b.WritePresentVectorHeader(16, len(v.Selectors))
+	var2 := 16
+	var1, err := m.AllocateBlock(len(v.Selectors) * var2)
+	if err != nil {
+		return err
+	}
+	for var3 := 0; var3 < len(v.Selectors); var3++ {
+		var1.WritePresentVectorHeader(var3*var2, len(v.Selectors[var3]))
+		var4, err := m.AllocateBlock(len(v.Selectors[var3]))
+		if err != nil {
+			return err
+		}
+		var4.WriteBytes(0, []byte(v.Selectors[var3]))
+	}
+	v.UpdatePolicy.MarshalWrite(m, b[32:])
+	if err := m.AppendHandle(_zx.Handle(v.Dir.Channel), _bindings.ProtocolRights, _zx.ObjectTypeChannel); err != nil {
+		return err
+	}
+	b.WritePresentHandle(36)
+
+	return nil
+}
+
+func (v *TestPackageResolverResolveRequest) NMarshal(b []byte, h []_zx.HandleDisposition) error {
+	m := _bindings.NewNMarshaler(b, h)
+	mb, err := m.AllocateBlock(TestPackageResolverResolveRequest_Inline_Size)
+	if err != nil {
+		return err
+	}
+	return v.MarshalWrite(&m, mb)
 }
 
 type UpdatePolicy struct {
@@ -597,10 +1824,28 @@ type UpdatePolicy struct {
 	AllowOldVersions bool     `fidl_offset_v1:"1"`
 }
 
+var UpdatePolicy_Inline_Size int = 2
+
 var _mUpdatePolicy = _bindings.CreateLazyMarshaler(UpdatePolicy{})
 
 func (msg *UpdatePolicy) Marshaler() _bindings.Marshaler {
 	return _mUpdatePolicy
+}
+
+func (v *UpdatePolicy) MarshalWrite(m *_bindings.NMarshaler, b _bindings.MarshalBlock) error {
+	b.WriteBool(0, v.FetchIfAbsent)
+	b.WriteBool(1, v.AllowOldVersions)
+
+	return nil
+}
+
+func (v *UpdatePolicy) NMarshal(b []byte, h []_zx.HandleDisposition) error {
+	m := _bindings.NewNMarshaler(b, h)
+	mb, err := m.AllocateBlock(UpdatePolicy_Inline_Size)
+	if err != nil {
+		return err
+	}
+	return v.MarshalWrite(&m, mb)
 }
 
 type TestUcharEnumVec struct {
@@ -608,10 +1853,35 @@ type TestUcharEnumVec struct {
 	Values []TestUcharEnum `fidl_offset_v1:"0" fidl_bounds:""`
 }
 
+var TestUcharEnumVec_Inline_Size int = 16
+
 var _mTestUcharEnumVec = _bindings.CreateLazyMarshaler(TestUcharEnumVec{})
 
 func (msg *TestUcharEnumVec) Marshaler() _bindings.Marshaler {
 	return _mTestUcharEnumVec
+}
+
+func (v *TestUcharEnumVec) MarshalWrite(m *_bindings.NMarshaler, b _bindings.MarshalBlock) error {
+	b.WritePresentVectorHeader(0, len(v.Values))
+	var1 := TestUcharEnum_Inline_Size
+	var0, err := m.AllocateBlock(len(v.Values) * var1)
+	if err != nil {
+		return err
+	}
+	for var2 := 0; var2 < len(v.Values); var2++ {
+		v.Values[var2].MarshalWrite(m, var0[var2*var1:])
+	}
+
+	return nil
+}
+
+func (v *TestUcharEnumVec) NMarshal(b []byte, h []_zx.HandleDisposition) error {
+	m := _bindings.NewNMarshaler(b, h)
+	mb, err := m.AllocateBlock(TestUcharEnumVec_Inline_Size)
+	if err != nil {
+		return err
+	}
+	return v.MarshalWrite(&m, mb)
 }
 
 type HandleRightsSubtypeTestStruct struct {
@@ -619,10 +1889,38 @@ type HandleRightsSubtypeTestStruct struct {
 	H []_zx.VMO `fidl_offset_v1:"0" fidl_handle_subtype:"3" fidl_handle_rights:"3" fidl_bounds:",0"`
 }
 
+var HandleRightsSubtypeTestStruct_Inline_Size int = 16
+
 var _mHandleRightsSubtypeTestStruct = _bindings.CreateLazyMarshaler(HandleRightsSubtypeTestStruct{})
 
 func (msg *HandleRightsSubtypeTestStruct) Marshaler() _bindings.Marshaler {
 	return _mHandleRightsSubtypeTestStruct
+}
+
+func (v *HandleRightsSubtypeTestStruct) MarshalWrite(m *_bindings.NMarshaler, b _bindings.MarshalBlock) error {
+	b.WritePresentVectorHeader(0, len(v.H))
+	var1 := 4
+	var0, err := m.AllocateBlock(len(v.H) * var1)
+	if err != nil {
+		return err
+	}
+	for var2 := 0; var2 < len(v.H); var2++ {
+		if err := m.AppendHandle(_zx.Handle(v.H[var2]), 3, 3); err != nil {
+			return err
+		}
+		var0.WritePresentHandle(var2 * var1)
+	}
+
+	return nil
+}
+
+func (v *HandleRightsSubtypeTestStruct) NMarshal(b []byte, h []_zx.HandleDisposition) error {
+	m := _bindings.NewNMarshaler(b, h)
+	mb, err := m.AllocateBlock(HandleRightsSubtypeTestStruct_Inline_Size)
+	if err != nil {
+		return err
+	}
+	return v.MarshalWrite(&m, mb)
 }
 
 type PlainHandleTestStruct struct {
@@ -630,10 +1928,30 @@ type PlainHandleTestStruct struct {
 	H _zx.Handle `fidl_offset_v1:"0" fidl_handle_subtype:"0" fidl_handle_rights:"2147483648" fidl_bounds:"0"`
 }
 
+var PlainHandleTestStruct_Inline_Size int = 4
+
 var _mPlainHandleTestStruct = _bindings.CreateLazyMarshaler(PlainHandleTestStruct{})
 
 func (msg *PlainHandleTestStruct) Marshaler() _bindings.Marshaler {
 	return _mPlainHandleTestStruct
+}
+
+func (v *PlainHandleTestStruct) MarshalWrite(m *_bindings.NMarshaler, b _bindings.MarshalBlock) error {
+	if err := m.AppendHandle(_zx.Handle(v.H), 2147483648, 0); err != nil {
+		return err
+	}
+	b.WritePresentHandle(0)
+
+	return nil
+}
+
+func (v *PlainHandleTestStruct) NMarshal(b []byte, h []_zx.HandleDisposition) error {
+	m := _bindings.NewNMarshaler(b, h)
+	mb, err := m.AllocateBlock(PlainHandleTestStruct_Inline_Size)
+	if err != nil {
+		return err
+	}
+	return v.MarshalWrite(&m, mb)
 }
 
 type test1WithCtxEchoRequest struct {
@@ -641,10 +1959,36 @@ type test1WithCtxEchoRequest struct {
 	In *string  `fidl_offset_v1:"0" fidl_bounds:""`
 }
 
+var test1WithCtxEchoRequest_Inline_Size int = 16
+
 var _mtest1WithCtxEchoRequest = _bindings.CreateLazyMarshaler(test1WithCtxEchoRequest{})
 
 func (msg *test1WithCtxEchoRequest) Marshaler() _bindings.Marshaler {
 	return _mtest1WithCtxEchoRequest
+}
+
+func (v *test1WithCtxEchoRequest) MarshalWrite(m *_bindings.NMarshaler, b _bindings.MarshalBlock) error {
+	if v.In == nil {
+		b.WriteNilVectorHeader(0)
+	} else {
+		b.WritePresentVectorHeader(0, len((*v.In)))
+		var0, err := m.AllocateBlock(len((*v.In)))
+		if err != nil {
+			return err
+		}
+		var0.WriteBytes(0, []byte((*v.In)))
+	}
+
+	return nil
+}
+
+func (v *test1WithCtxEchoRequest) NMarshal(b []byte, h []_zx.HandleDisposition) error {
+	m := _bindings.NewNMarshaler(b, h)
+	mb, err := m.AllocateBlock(test1WithCtxEchoRequest_Inline_Size)
+	if err != nil {
+		return err
+	}
+	return v.MarshalWrite(&m, mb)
 }
 
 type test1WithCtxEchoResponse struct {
@@ -652,10 +1996,36 @@ type test1WithCtxEchoResponse struct {
 	Out *string  `fidl_offset_v1:"0" fidl_bounds:""`
 }
 
+var test1WithCtxEchoResponse_Inline_Size int = 16
+
 var _mtest1WithCtxEchoResponse = _bindings.CreateLazyMarshaler(test1WithCtxEchoResponse{})
 
 func (msg *test1WithCtxEchoResponse) Marshaler() _bindings.Marshaler {
 	return _mtest1WithCtxEchoResponse
+}
+
+func (v *test1WithCtxEchoResponse) MarshalWrite(m *_bindings.NMarshaler, b _bindings.MarshalBlock) error {
+	if v.Out == nil {
+		b.WriteNilVectorHeader(0)
+	} else {
+		b.WritePresentVectorHeader(0, len((*v.Out)))
+		var0, err := m.AllocateBlock(len((*v.Out)))
+		if err != nil {
+			return err
+		}
+		var0.WriteBytes(0, []byte((*v.Out)))
+	}
+
+	return nil
+}
+
+func (v *test1WithCtxEchoResponse) NMarshal(b []byte, h []_zx.HandleDisposition) error {
+	m := _bindings.NewNMarshaler(b, h)
+	mb, err := m.AllocateBlock(test1WithCtxEchoResponse_Inline_Size)
+	if err != nil {
+		return err
+	}
+	return v.MarshalWrite(&m, mb)
 }
 
 type test1WithCtxSurpriseResponse struct {
@@ -663,10 +2033,32 @@ type test1WithCtxSurpriseResponse struct {
 	Foo string   `fidl_offset_v1:"0" fidl_bounds:""`
 }
 
+var test1WithCtxSurpriseResponse_Inline_Size int = 16
+
 var _mtest1WithCtxSurpriseResponse = _bindings.CreateLazyMarshaler(test1WithCtxSurpriseResponse{})
 
 func (msg *test1WithCtxSurpriseResponse) Marshaler() _bindings.Marshaler {
 	return _mtest1WithCtxSurpriseResponse
+}
+
+func (v *test1WithCtxSurpriseResponse) MarshalWrite(m *_bindings.NMarshaler, b _bindings.MarshalBlock) error {
+	b.WritePresentVectorHeader(0, len(v.Foo))
+	var0, err := m.AllocateBlock(len(v.Foo))
+	if err != nil {
+		return err
+	}
+	var0.WriteBytes(0, []byte(v.Foo))
+
+	return nil
+}
+
+func (v *test1WithCtxSurpriseResponse) NMarshal(b []byte, h []_zx.HandleDisposition) error {
+	m := _bindings.NewNMarshaler(b, h)
+	mb, err := m.AllocateBlock(test1WithCtxSurpriseResponse_Inline_Size)
+	if err != nil {
+		return err
+	}
+	return v.MarshalWrite(&m, mb)
 }
 
 type test1WithCtxEchoHandleRightsRequest struct {
@@ -674,10 +2066,30 @@ type test1WithCtxEchoHandleRightsRequest struct {
 	H _zx.Port `fidl_offset_v1:"0" fidl_handle_subtype:"6" fidl_handle_rights:"7" fidl_bounds:"0"`
 }
 
+var test1WithCtxEchoHandleRightsRequest_Inline_Size int = 8
+
 var _mtest1WithCtxEchoHandleRightsRequest = _bindings.CreateLazyMarshaler(test1WithCtxEchoHandleRightsRequest{})
 
 func (msg *test1WithCtxEchoHandleRightsRequest) Marshaler() _bindings.Marshaler {
 	return _mtest1WithCtxEchoHandleRightsRequest
+}
+
+func (v *test1WithCtxEchoHandleRightsRequest) MarshalWrite(m *_bindings.NMarshaler, b _bindings.MarshalBlock) error {
+	if err := m.AppendHandle(_zx.Handle(v.H), 7, 6); err != nil {
+		return err
+	}
+	b.WritePresentHandle(0)
+
+	return nil
+}
+
+func (v *test1WithCtxEchoHandleRightsRequest) NMarshal(b []byte, h []_zx.HandleDisposition) error {
+	m := _bindings.NewNMarshaler(b, h)
+	mb, err := m.AllocateBlock(test1WithCtxEchoHandleRightsRequest_Inline_Size)
+	if err != nil {
+		return err
+	}
+	return v.MarshalWrite(&m, mb)
 }
 
 type test1WithCtxEchoHandleRightsResponse struct {
@@ -685,10 +2097,27 @@ type test1WithCtxEchoHandleRightsResponse struct {
 	Rights uint32   `fidl_offset_v1:"0"`
 }
 
+var test1WithCtxEchoHandleRightsResponse_Inline_Size int = 8
+
 var _mtest1WithCtxEchoHandleRightsResponse = _bindings.CreateLazyMarshaler(test1WithCtxEchoHandleRightsResponse{})
 
 func (msg *test1WithCtxEchoHandleRightsResponse) Marshaler() _bindings.Marshaler {
 	return _mtest1WithCtxEchoHandleRightsResponse
+}
+
+func (v *test1WithCtxEchoHandleRightsResponse) MarshalWrite(m *_bindings.NMarshaler, b _bindings.MarshalBlock) error {
+	b.WriteUint32(0, v.Rights)
+
+	return nil
+}
+
+func (v *test1WithCtxEchoHandleRightsResponse) NMarshal(b []byte, h []_zx.HandleDisposition) error {
+	m := _bindings.NewNMarshaler(b, h)
+	mb, err := m.AllocateBlock(test1WithCtxEchoHandleRightsResponse_Inline_Size)
+	if err != nil {
+		return err
+	}
+	return v.MarshalWrite(&m, mb)
 }
 
 type I_union1Tag uint64
@@ -704,6 +2133,47 @@ type Union1 struct {
 	A           [3]int8    `fidl_ordinal:"1"`
 	B           TestSimple `fidl_ordinal:"2"`
 	D           float32    `fidl_ordinal:"3"`
+}
+
+var Union1_Inline_Size int = 24
+
+func (v *Union1) MarshalWrite(m *_bindings.NMarshaler, b _bindings.MarshalBlock) error {
+	b.WriteUint64(0, uint64(v.I_union1Tag))
+	switch v.I_union1Tag {
+	case Union1A:
+		var0, var1 := m.Checkpoint()
+		var2, err := m.AllocateBlock(1 * 3)
+		if err != nil {
+			return err
+		}
+		var2.WriteInt8((0 + 1*0), v.A[0])
+		var2.WriteInt8((0 + 1*1), v.A[1])
+		var2.WriteInt8((0 + 1*2), v.A[2])
+		var3, var4 := m.Checkpoint()
+		b.WritePresentEnvelope(8, var3-var0, var4-var1)
+	case Union1B:
+		var5, var6 := m.Checkpoint()
+		var7, err := m.AllocateBlock(TestSimple_Inline_Size)
+		if err != nil {
+			return err
+		}
+		v.B.MarshalWrite(m, var7)
+		var8, var9 := m.Checkpoint()
+		b.WritePresentEnvelope(8, var8-var5, var9-var6)
+	case Union1D:
+		var10, var11 := m.Checkpoint()
+		var12, err := m.AllocateBlock(4)
+		if err != nil {
+			return err
+		}
+		var12.WriteFloat32(0, v.D)
+		var13, var14 := m.Checkpoint()
+		b.WritePresentEnvelope(8, var13-var10, var14-var11)
+	default:
+		b.WriteNilEnvelope(8)
+	}
+
+	return nil
 }
 
 func (_m *Union1) Which() I_union1Tag {
@@ -762,6 +2232,47 @@ type XUnion1 struct {
 	A             [3]int8    `fidl_ordinal:"1"`
 	B             TestSimple `fidl_ordinal:"2"`
 	D             float32    `fidl_ordinal:"3"`
+}
+
+var XUnion1_Inline_Size int = 24
+
+func (v *XUnion1) MarshalWrite(m *_bindings.NMarshaler, b _bindings.MarshalBlock) error {
+	b.WriteUint64(0, uint64(v.I_xUnion1Tag))
+	switch v.I_xUnion1Tag {
+	case XUnion1A:
+		var0, var1 := m.Checkpoint()
+		var2, err := m.AllocateBlock(1 * 3)
+		if err != nil {
+			return err
+		}
+		var2.WriteInt8((0 + 1*0), v.A[0])
+		var2.WriteInt8((0 + 1*1), v.A[1])
+		var2.WriteInt8((0 + 1*2), v.A[2])
+		var3, var4 := m.Checkpoint()
+		b.WritePresentEnvelope(8, var3-var0, var4-var1)
+	case XUnion1B:
+		var5, var6 := m.Checkpoint()
+		var7, err := m.AllocateBlock(TestSimple_Inline_Size)
+		if err != nil {
+			return err
+		}
+		v.B.MarshalWrite(m, var7)
+		var8, var9 := m.Checkpoint()
+		b.WritePresentEnvelope(8, var8-var5, var9-var6)
+	case XUnion1D:
+		var10, var11 := m.Checkpoint()
+		var12, err := m.AllocateBlock(4)
+		if err != nil {
+			return err
+		}
+		var12.WriteFloat32(0, v.D)
+		var13, var14 := m.Checkpoint()
+		b.WritePresentEnvelope(8, var13-var10, var14-var11)
+	default:
+		b.WriteNilEnvelope(8)
+	}
+
+	return nil
 }
 
 func (_m *XUnion1) Which() I_xUnion1Tag {
@@ -829,6 +2340,47 @@ type XUnion1AsUnion struct {
 	D                   float32    `fidl_ordinal:"3"`
 }
 
+var XUnion1AsUnion_Inline_Size int = 24
+
+func (v *XUnion1AsUnion) MarshalWrite(m *_bindings.NMarshaler, b _bindings.MarshalBlock) error {
+	b.WriteUint64(0, uint64(v.I_xUnion1AsUnionTag))
+	switch v.I_xUnion1AsUnionTag {
+	case XUnion1AsUnionA:
+		var0, var1 := m.Checkpoint()
+		var2, err := m.AllocateBlock(1 * 3)
+		if err != nil {
+			return err
+		}
+		var2.WriteInt8((0 + 1*0), v.A[0])
+		var2.WriteInt8((0 + 1*1), v.A[1])
+		var2.WriteInt8((0 + 1*2), v.A[2])
+		var3, var4 := m.Checkpoint()
+		b.WritePresentEnvelope(8, var3-var0, var4-var1)
+	case XUnion1AsUnionB:
+		var5, var6 := m.Checkpoint()
+		var7, err := m.AllocateBlock(TestSimple_Inline_Size)
+		if err != nil {
+			return err
+		}
+		v.B.MarshalWrite(m, var7)
+		var8, var9 := m.Checkpoint()
+		b.WritePresentEnvelope(8, var8-var5, var9-var6)
+	case XUnion1AsUnionD:
+		var10, var11 := m.Checkpoint()
+		var12, err := m.AllocateBlock(4)
+		if err != nil {
+			return err
+		}
+		var12.WriteFloat32(0, v.D)
+		var13, var14 := m.Checkpoint()
+		b.WritePresentEnvelope(8, var13-var10, var14-var11)
+	default:
+		b.WriteNilEnvelope(8)
+	}
+
+	return nil
+}
+
 func (_m *XUnion1AsUnion) Which() I_xUnion1AsUnionTag {
 	return _m.I_xUnion1AsUnionTag
 }
@@ -883,6 +2435,36 @@ type UnionInsideUnion struct {
 	B                     XUnion1AsUnion `fidl_ordinal:"2"`
 }
 
+var UnionInsideUnion_Inline_Size int = 24
+
+func (v *UnionInsideUnion) MarshalWrite(m *_bindings.NMarshaler, b _bindings.MarshalBlock) error {
+	b.WriteUint64(0, uint64(v.I_unionInsideUnionTag))
+	switch v.I_unionInsideUnionTag {
+	case UnionInsideUnionA:
+		var0, var1 := m.Checkpoint()
+		var2, err := m.AllocateBlock(4)
+		if err != nil {
+			return err
+		}
+		var2.WriteFloat32(0, v.A)
+		var3, var4 := m.Checkpoint()
+		b.WritePresentEnvelope(8, var3-var0, var4-var1)
+	case UnionInsideUnionB:
+		var5, var6 := m.Checkpoint()
+		var7, err := m.AllocateBlock(XUnion1AsUnion_Inline_Size)
+		if err != nil {
+			return err
+		}
+		v.B.MarshalWrite(m, var7)
+		var8, var9 := m.Checkpoint()
+		b.WritePresentEnvelope(8, var8-var5, var9-var6)
+	default:
+		b.WriteNilEnvelope(8)
+	}
+
+	return nil
+}
+
 func (_m *UnionInsideUnion) Which() I_unionInsideUnionTag {
 	return _m.I_unionInsideUnionTag
 }
@@ -926,6 +2508,36 @@ type XUnionInsideXUnion struct {
 	I_unknownData           []byte
 	A                       float32 `fidl_ordinal:"1"`
 	B                       XUnion1 `fidl_ordinal:"2"`
+}
+
+var XUnionInsideXUnion_Inline_Size int = 24
+
+func (v *XUnionInsideXUnion) MarshalWrite(m *_bindings.NMarshaler, b _bindings.MarshalBlock) error {
+	b.WriteUint64(0, uint64(v.I_xUnionInsideXUnionTag))
+	switch v.I_xUnionInsideXUnionTag {
+	case XUnionInsideXUnionA:
+		var0, var1 := m.Checkpoint()
+		var2, err := m.AllocateBlock(4)
+		if err != nil {
+			return err
+		}
+		var2.WriteFloat32(0, v.A)
+		var3, var4 := m.Checkpoint()
+		b.WritePresentEnvelope(8, var3-var0, var4-var1)
+	case XUnionInsideXUnionB:
+		var5, var6 := m.Checkpoint()
+		var7, err := m.AllocateBlock(XUnion1_Inline_Size)
+		if err != nil {
+			return err
+		}
+		v.B.MarshalWrite(m, var7)
+		var8, var9 := m.Checkpoint()
+		b.WritePresentEnvelope(8, var8-var5, var9-var6)
+	default:
+		b.WriteNilEnvelope(8)
+	}
+
+	return nil
 }
 
 func (_m *XUnionInsideXUnion) Which() I_xUnionInsideXUnionTag {
@@ -978,6 +2590,47 @@ type StrictXUnion1 struct {
 	A                  [3]int8    `fidl_ordinal:"1"`
 	B                  TestSimple `fidl_ordinal:"2"`
 	D                  float32    `fidl_ordinal:"3"`
+}
+
+var StrictXUnion1_Inline_Size int = 24
+
+func (v *StrictXUnion1) MarshalWrite(m *_bindings.NMarshaler, b _bindings.MarshalBlock) error {
+	b.WriteUint64(0, uint64(v.I_strictXUnion1Tag))
+	switch v.I_strictXUnion1Tag {
+	case StrictXUnion1A:
+		var0, var1 := m.Checkpoint()
+		var2, err := m.AllocateBlock(1 * 3)
+		if err != nil {
+			return err
+		}
+		var2.WriteInt8((0 + 1*0), v.A[0])
+		var2.WriteInt8((0 + 1*1), v.A[1])
+		var2.WriteInt8((0 + 1*2), v.A[2])
+		var3, var4 := m.Checkpoint()
+		b.WritePresentEnvelope(8, var3-var0, var4-var1)
+	case StrictXUnion1B:
+		var5, var6 := m.Checkpoint()
+		var7, err := m.AllocateBlock(TestSimple_Inline_Size)
+		if err != nil {
+			return err
+		}
+		v.B.MarshalWrite(m, var7)
+		var8, var9 := m.Checkpoint()
+		b.WritePresentEnvelope(8, var8-var5, var9-var6)
+	case StrictXUnion1D:
+		var10, var11 := m.Checkpoint()
+		var12, err := m.AllocateBlock(4)
+		if err != nil {
+			return err
+		}
+		var12.WriteFloat32(0, v.D)
+		var13, var14 := m.Checkpoint()
+		b.WritePresentEnvelope(8, var13-var10, var14-var11)
+	default:
+		b.WriteNilEnvelope(8)
+	}
+
+	return nil
 }
 
 func (_m *StrictXUnion1) Which() I_strictXUnion1Tag {
@@ -1036,6 +2689,59 @@ type SimpleUnion struct {
 	I64              int64       `fidl_ordinal:"2"`
 	S                Int64Struct `fidl_ordinal:"3"`
 	Str              string      `fidl_bounds:"" fidl_ordinal:"4"`
+}
+
+var SimpleUnion_Inline_Size int = 24
+
+func (v *SimpleUnion) MarshalWrite(m *_bindings.NMarshaler, b _bindings.MarshalBlock) error {
+	b.WriteUint64(0, uint64(v.I_simpleUnionTag))
+	switch v.I_simpleUnionTag {
+	case SimpleUnionI32:
+		var0, var1 := m.Checkpoint()
+		var2, err := m.AllocateBlock(4)
+		if err != nil {
+			return err
+		}
+		var2.WriteInt32(0, v.I32)
+		var3, var4 := m.Checkpoint()
+		b.WritePresentEnvelope(8, var3-var0, var4-var1)
+	case SimpleUnionI64:
+		var5, var6 := m.Checkpoint()
+		var7, err := m.AllocateBlock(8)
+		if err != nil {
+			return err
+		}
+		var7.WriteInt64(0, v.I64)
+		var8, var9 := m.Checkpoint()
+		b.WritePresentEnvelope(8, var8-var5, var9-var6)
+	case SimpleUnionS:
+		var10, var11 := m.Checkpoint()
+		var12, err := m.AllocateBlock(Int64Struct_Inline_Size)
+		if err != nil {
+			return err
+		}
+		v.S.MarshalWrite(m, var12)
+		var13, var14 := m.Checkpoint()
+		b.WritePresentEnvelope(8, var13-var10, var14-var11)
+	case SimpleUnionStr:
+		var15, var16 := m.Checkpoint()
+		var17, err := m.AllocateBlock(16)
+		if err != nil {
+			return err
+		}
+		var17.WritePresentVectorHeader(0, len(v.Str))
+		var18, err := m.AllocateBlock(len(v.Str))
+		if err != nil {
+			return err
+		}
+		var18.WriteBytes(0, []byte(v.Str))
+		var19, var20 := m.Checkpoint()
+		b.WritePresentEnvelope(8, var19-var15, var20-var16)
+	default:
+		b.WriteNilEnvelope(8)
+	}
+
+	return nil
 }
 
 func (_m *SimpleUnion) Which() I_simpleUnionTag {
@@ -1103,6 +2809,41 @@ type IpAddressConfig struct {
 	Dhcp                 bool      `fidl_ordinal:"2"`
 }
 
+var IpAddressConfig_Inline_Size int = 24
+
+func (v *IpAddressConfig) MarshalWrite(m *_bindings.NMarshaler, b _bindings.MarshalBlock) error {
+	b.WriteUint64(0, uint64(v.I_ipAddressConfigTag))
+	switch v.I_ipAddressConfigTag {
+	case IpAddressConfigPaddingSize24Align4:
+		var0, var1 := m.Checkpoint()
+		var2, err := m.AllocateBlock(4 * 6)
+		if err != nil {
+			return err
+		}
+		var2.WriteUint32((0 + 4*0), v.PaddingSize24Align4[0])
+		var2.WriteUint32((0 + 4*1), v.PaddingSize24Align4[1])
+		var2.WriteUint32((0 + 4*2), v.PaddingSize24Align4[2])
+		var2.WriteUint32((0 + 4*3), v.PaddingSize24Align4[3])
+		var2.WriteUint32((0 + 4*4), v.PaddingSize24Align4[4])
+		var2.WriteUint32((0 + 4*5), v.PaddingSize24Align4[5])
+		var3, var4 := m.Checkpoint()
+		b.WritePresentEnvelope(8, var3-var0, var4-var1)
+	case IpAddressConfigDhcp:
+		var5, var6 := m.Checkpoint()
+		var7, err := m.AllocateBlock(1)
+		if err != nil {
+			return err
+		}
+		var7.WriteBool(0, v.Dhcp)
+		var8, var9 := m.Checkpoint()
+		b.WritePresentEnvelope(8, var8-var5, var9-var6)
+	default:
+		b.WriteNilEnvelope(8)
+	}
+
+	return nil
+}
+
 func (_m *IpAddressConfig) Which() I_ipAddressConfigTag {
 	return _m.I_ipAddressConfigTag
 }
@@ -1139,6 +2880,49 @@ type SimpleTable struct {
 	XPresent bool
 	Y        int64 `fidl_ordinal:"5"`
 	YPresent bool
+}
+
+var SimpleTable_Inline_Size int = 16
+
+func (v *SimpleTable) MarshalWrite(m *_bindings.NMarshaler, b _bindings.MarshalBlock) error {
+	var0 := 0
+	if false {
+	} else if v.YPresent {
+		var0 = 5
+	} else if v.XPresent {
+		var0 = 1
+	}
+	b.WritePresentVectorHeader(0, var0)
+	var1, err := m.AllocateBlock(var0 * 24)
+	if err != nil {
+		return err
+	}
+	if v.XPresent {
+		var2, var3 := m.Checkpoint()
+		var4, err := m.AllocateBlock(8)
+		if err != nil {
+			return err
+		}
+		var4.WriteInt64(0, v.X)
+		var5, var6 := m.Checkpoint()
+		var1.WritePresentEnvelope(0, var5-var2, var6-var3)
+	} else {
+		var1.WriteNilEnvelope(0)
+	}
+	if v.YPresent {
+		var7, var8 := m.Checkpoint()
+		var9, err := m.AllocateBlock(8)
+		if err != nil {
+			return err
+		}
+		var9.WriteInt64(0, v.Y)
+		var10, var11 := m.Checkpoint()
+		var1.WritePresentEnvelope(96, var10-var7, var11-var8)
+	} else {
+		var1.WriteNilEnvelope(96)
+	}
+
+	return nil
 }
 
 func (u *SimpleTable) SetX(x int64) {
@@ -1195,6 +2979,35 @@ type OlderSimpleTable struct {
 	XPresent bool
 }
 
+var OlderSimpleTable_Inline_Size int = 16
+
+func (v *OlderSimpleTable) MarshalWrite(m *_bindings.NMarshaler, b _bindings.MarshalBlock) error {
+	var0 := 0
+	if false {
+	} else if v.XPresent {
+		var0 = 1
+	}
+	b.WritePresentVectorHeader(0, var0)
+	var1, err := m.AllocateBlock(var0 * 24)
+	if err != nil {
+		return err
+	}
+	if v.XPresent {
+		var2, var3 := m.Checkpoint()
+		var4, err := m.AllocateBlock(8)
+		if err != nil {
+			return err
+		}
+		var4.WriteInt64(0, v.X)
+		var5, var6 := m.Checkpoint()
+		var1.WritePresentEnvelope(0, var5-var2, var6-var3)
+	} else {
+		var1.WriteNilEnvelope(0)
+	}
+
+	return nil
+}
+
 func (u *OlderSimpleTable) SetX(x int64) {
 	u.X = x
 	u.XPresent = true
@@ -1227,6 +3040,63 @@ type NewerSimpleTable struct {
 	YPresent bool
 	Z        int64 `fidl_ordinal:"6"`
 	ZPresent bool
+}
+
+var NewerSimpleTable_Inline_Size int = 16
+
+func (v *NewerSimpleTable) MarshalWrite(m *_bindings.NMarshaler, b _bindings.MarshalBlock) error {
+	var0 := 0
+	if false {
+	} else if v.ZPresent {
+		var0 = 6
+	} else if v.YPresent {
+		var0 = 5
+	} else if v.XPresent {
+		var0 = 1
+	}
+	b.WritePresentVectorHeader(0, var0)
+	var1, err := m.AllocateBlock(var0 * 24)
+	if err != nil {
+		return err
+	}
+	if v.XPresent {
+		var2, var3 := m.Checkpoint()
+		var4, err := m.AllocateBlock(8)
+		if err != nil {
+			return err
+		}
+		var4.WriteInt64(0, v.X)
+		var5, var6 := m.Checkpoint()
+		var1.WritePresentEnvelope(0, var5-var2, var6-var3)
+	} else {
+		var1.WriteNilEnvelope(0)
+	}
+	if v.YPresent {
+		var7, var8 := m.Checkpoint()
+		var9, err := m.AllocateBlock(8)
+		if err != nil {
+			return err
+		}
+		var9.WriteInt64(0, v.Y)
+		var10, var11 := m.Checkpoint()
+		var1.WritePresentEnvelope(96, var10-var7, var11-var8)
+	} else {
+		var1.WriteNilEnvelope(96)
+	}
+	if v.ZPresent {
+		var12, var13 := m.Checkpoint()
+		var14, err := m.AllocateBlock(8)
+		if err != nil {
+			return err
+		}
+		var14.WriteInt64(0, v.Z)
+		var15, var16 := m.Checkpoint()
+		var1.WritePresentEnvelope(120, var15-var12, var16-var13)
+	} else {
+		var1.WriteNilEnvelope(120)
+	}
+
+	return nil
 }
 
 func (u *NewerSimpleTable) SetX(x int64) {
@@ -1353,6 +3223,12 @@ func (p *Test1WithCtxInterface) EchoHandleRights(ctx_ _bindings.Context, h _zx.P
 	return resp_.Rights, err_
 }
 
+func (p *Test1WithCtxInterface) MarshalWrite(m *_bindings.NMarshaler, b _bindings.MarshalBlock) error {
+	m.AppendHandle(_zx.Handle(p.Channel), _bindings.ProtocolRights, _zx.ObjectTypeChannel)
+	b.WriteUint32(0, uint32(p.Channel))
+	return nil
+}
+
 type Test1WithCtx interface {
 	Echo(ctx_ _bindings.Context, in *string) (*string, error)
 	NoResponse(ctx_ _bindings.Context) error
@@ -1441,7 +3317,19 @@ func (p *Test1EventProxy) Surprise(foo string) error {
 	return ((*_bindings.ChannelProxy)(p)).Send(Test1SurpriseGenOrdinal, event_)
 }
 
+func (p *Test1EventProxy) MarshalWrite(m *_bindings.NMarshaler, b _bindings.MarshalBlock) error {
+	m.AppendHandle(_zx.Handle(p.Channel), _bindings.ProtocolRights, _zx.ObjectTypeChannel)
+	b.WriteUint32(0, uint32(p.Channel))
+	return nil
+}
+
 type EthernetDeviceWithCtxInterface _bindings.ChannelProxy
+
+func (p *EthernetDeviceWithCtxInterface) MarshalWrite(m *_bindings.NMarshaler, b _bindings.MarshalBlock) error {
+	m.AppendHandle(_zx.Handle(p.Channel), _bindings.ProtocolRights, _zx.ObjectTypeChannel)
+	b.WriteUint32(0, uint32(p.Channel))
+	return nil
+}
 
 type EthernetDeviceWithCtx interface {
 }
@@ -1479,3 +3367,9 @@ func (s *EthernetDeviceService) EventProxyFor(key _bindings.BindingKey) (*Ethern
 }
 
 type EthernetDeviceEventProxy _bindings.ChannelProxy
+
+func (p *EthernetDeviceEventProxy) MarshalWrite(m *_bindings.NMarshaler, b _bindings.MarshalBlock) error {
+	m.AppendHandle(_zx.Handle(p.Channel), _bindings.ProtocolRights, _zx.ObjectTypeChannel)
+	b.WriteUint32(0, uint32(p.Channel))
+	return nil
+}
