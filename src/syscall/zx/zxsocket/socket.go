@@ -12,7 +12,7 @@ import (
 	"syscall"
 	"syscall/zx"
 	"syscall/zx/fdio"
-	"syscall/zx/fidl"
+	"syscall/zx/internal/context"
 	fidlIo "syscall/zx/io"
 	"syscall/zx/mxnet"
 	"syscall/zx/posix/socket"
@@ -43,7 +43,7 @@ type Socket interface {
 
 // NewSocket creates a new Socket.
 func NewSocket(base *socket.BaseSocketWithCtxInterface) (Socket, error) {
-	info, err := base.Describe(fidl.Background())
+	info, err := base.Describe(context.Background())
 	if err != nil {
 		return nil, err
 	}
@@ -124,14 +124,14 @@ func clone(client socket.BaseSocketWithCtx) (Socket, error) {
 	if err != nil {
 		return nil, err
 	}
-	if err := client.Clone(fidl.Background(), 0, req); err != nil {
+	if err := client.Clone(context.Background(), 0, req); err != nil {
 		return nil, err
 	}
 	return NewSocket((*socket.BaseSocketWithCtxInterface)(obj))
 }
 
 func bind(client socket.BaseSocketWithCtx, addr []byte) error {
-	result, err := client.Bind(fidl.Background(), addr)
+	result, err := client.Bind(context.Background(), addr)
 	if err != nil {
 		return err
 	}
@@ -146,7 +146,7 @@ func bind(client socket.BaseSocketWithCtx, addr []byte) error {
 }
 
 func connect(client socket.BaseSocketWithCtx, addr []byte) error {
-	result, err := client.Connect(fidl.Background(), addr)
+	result, err := client.Connect(context.Background(), addr)
 	if err != nil {
 		return err
 	}
@@ -161,7 +161,7 @@ func connect(client socket.BaseSocketWithCtx, addr []byte) error {
 }
 
 func getPeerName(client socket.BaseSocketWithCtx) (mxnet.Addr, uint16, error) {
-	result, err := client.GetPeerName(fidl.Background())
+	result, err := client.GetPeerName(context.Background())
 	if err != nil {
 		return "", 0, err
 	}
@@ -176,7 +176,7 @@ func getPeerName(client socket.BaseSocketWithCtx) (mxnet.Addr, uint16, error) {
 }
 
 func getSockName(client socket.BaseSocketWithCtx) (mxnet.Addr, uint16, error) {
-	result, err := client.GetSockName(fidl.Background())
+	result, err := client.GetSockName(context.Background())
 	if err != nil {
 		return "", 0, err
 	}
@@ -191,7 +191,7 @@ func getSockName(client socket.BaseSocketWithCtx) (mxnet.Addr, uint16, error) {
 }
 
 func setSockOpt(client socket.BaseSocketWithCtx, level int16, optname int16, optval []uint8) error {
-	result, err := client.SetSockOpt(fidl.Background(), level, optname, optval)
+	result, err := client.SetSockOpt(context.Background(), level, optname, optval)
 	if err != nil {
 		return err
 	}
@@ -237,7 +237,7 @@ func (err *closeError) Error() string {
 }
 
 func closeBase(client socket.BaseSocketWithCtx) error {
-	status, err := client.Close(fidl.Background())
+	status, err := client.Close(context.Background())
 	if err != nil {
 		return err
 	}
@@ -287,7 +287,7 @@ func (s *DatagramSocket) SetSockOpt(level int16, optname int16, optval []uint8) 
 
 func (s *DatagramSocket) recvMsg(addrLen, dataLen uint32) (addr, data []byte, err error) {
 	for {
-		result, err := s.client.RecvMsg(fidl.Background(), addrLen, dataLen, 0, 0)
+		result, err := s.client.RecvMsg(context.Background(), addrLen, dataLen, 0, 0)
 		if err != nil {
 			return nil, nil, err
 		}
@@ -332,7 +332,7 @@ func (s *DatagramSocket) RecvMsg(maxLen int) (b []byte, flags int, address strin
 }
 
 func (s *DatagramSocket) sendMsg(addr, data []byte) (int, error) {
-	result, err := s.client.SendMsg2(fidl.Background(), addr, data, nil, 0)
+	result, err := s.client.SendMsg2(context.Background(), addr, data, nil, 0)
 	if err != nil {
 		return 0, err
 	}
@@ -418,7 +418,7 @@ func (s *StreamSocket) SetSockOpt(level int16, optname int16, optval []uint8) er
 
 // Accept accepts an incoming connection.
 func (s *StreamSocket) Accept(flags int16) (*StreamSocket, error) {
-	result, err := s.client.Accept(fidl.Background(), flags)
+	result, err := s.client.Accept(context.Background(), flags)
 	if err != nil {
 		return nil, err
 	}
@@ -438,7 +438,7 @@ func (s *StreamSocket) Accept(flags int16) (*StreamSocket, error) {
 
 // Listen begins listening for incoming connections.
 func (s *StreamSocket) Listen(backlog int16) error {
-	result, err := s.client.Listen(fidl.Background(), backlog)
+	result, err := s.client.Listen(context.Background(), backlog)
 	if err != nil {
 		return err
 	}
