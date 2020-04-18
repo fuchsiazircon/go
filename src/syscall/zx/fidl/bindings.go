@@ -251,7 +251,12 @@ func (b *Binding) close() error {
 			// ZX_ERR_NOT_SUPPORTED: indicates the channel isn't a channel.
 			//
 			// These errors all indicate bugs in the implementation. Panic.
-			panic(prefix + err.Error())
+			//
+			// TODO(fxbug.dev/50327): figure out why this sometimes returns
+			// ZX_ERR_BAD_HANDLE and restore the panic.
+			if !ok || err.Status != zx.ErrBadHandle {
+				panic(prefix + err.Error())
+			}
 		}
 	}
 	b.id = nil
