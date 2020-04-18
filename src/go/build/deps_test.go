@@ -66,6 +66,7 @@ var pkgDeps = map[string][]string{
 		"syscall/zx/fdio",
 		"syscall/zx/fidl",
 		"syscall/zx/hardware/ethernet",
+		"syscall/zx/internal/context",
 		"syscall/zx/io",
 		"syscall/zx/mem",
 		"syscall/zx/mxnet",
@@ -186,11 +187,11 @@ var pkgDeps = map[string][]string{
 	"syscall/zx":                   {"L0", "internal/oserror"},
 	"syscall/zx/dispatch":          {"L0", "strconv"},
 	"syscall/zx/fdio":              {"L0"},
-	"syscall/zx/fdio/mxc":          {"L0", "C", "syscall"},
 	"syscall/zx/fidl":              {"L0", "math", "reflect", "strconv", "strings", "unicode/utf8"},
 	"syscall/zx/fidl/bindingstest": {"L0"},
 	"syscall/zx/fidl/conformance":  {"L0"},
 	"syscall/zx/hardware/ethernet": {"L0"},
+	"syscall/zx/internal/context":  {"L0", "reflect"},
 	"syscall/zx/io":                {"L0"},
 	"syscall/zx/mem":               {"L0"},
 	"syscall/zx/mxnet":             {"L0", "math"},
@@ -606,17 +607,23 @@ func TestDependencies(t *testing.T) {
 		{"os", "unicode"},
 	}
 
-	var fidlViolations, syscallViolations int
+	var violations struct {
+		context, fidl, syscall int
+	}
 	for _, path := range badPaths {
 		if how := depPath(path.from, path.to); how != "" {
+			if strings.Contains(how, "=> syscall/zx/internal/context =>") {
+				violations.context++
+				continue
+			}
 			// FIDL depends on reflect, which depends on unicode. Maybe it shouldn't.
 			if strings.Contains(how, "=> syscall/zx/fidl =>") {
-				fidlViolations++
+				violations.fidl++
 				continue
 			}
 			// syscall depends on strings on fuchsia, which depends on unicode.
 			if regexp.MustCompile(`=> syscall( => \w+[\/\w+]*)* => strings`).MatchString(how) {
-				syscallViolations++
+				violations.syscall++
 				continue
 			}
 			t.Errorf("policy violation: %s", how)
@@ -624,8 +631,8 @@ func TestDependencies(t *testing.T) {
 	}
 	// There's some non-determinism here, there are several paths by which this policy violation
 	// occurs, and which one a given test run sees varies.
-	if got, want := fidlViolations+syscallViolations, 2; got != want {
-		t.Errorf("expected %d policy violations, found fidl=%d syscall=%d", want, fidlViolations, syscallViolations)
+	if got, want := violations.context+violations.fidl+violations.syscall, len(badPaths); got != want {
+		t.Errorf("expected %d policy violations, found %+v", want, violations)
 	}
 }
 

@@ -17,6 +17,7 @@ import (
 
 	. "syscall/zx/fidl"
 	. "syscall/zx/fidl/bindingstest"
+	"syscall/zx/internal/context"
 )
 
 var serveOnce sync.Once
@@ -146,7 +147,7 @@ func TestEcho(t *testing.T) {
 
 	t.Run("Basic", func(t *testing.T) {
 		str := "Hello World!"
-		r, err := client.Echo(Background(), &str)
+		r, err := client.Echo(context.Background(), &str)
 		if err != nil {
 			t.Fatal(err)
 		}
@@ -159,14 +160,14 @@ func TestEcho(t *testing.T) {
 	})
 
 	t.Run("NoResponse", func(t *testing.T) {
-		err := client.NoResponse(Background())
+		err := client.NoResponse(context.Background())
 		if err != nil {
 			t.Fatal(err)
 		}
 	})
 
 	t.Run("EmptyResponse", func(t *testing.T) {
-		err := client.EmptyResponse(Background())
+		err := client.EmptyResponse(context.Background())
 		if err != nil {
 			t.Fatal(err)
 		}
@@ -177,7 +178,7 @@ func TestEcho(t *testing.T) {
 		done := make(chan struct{})
 		// Spin up goroutine with waiting client.
 		go func() {
-			s, err := client.ExpectSurprise(Background())
+			s, err := client.ExpectSurprise(context.Background())
 			if err != nil {
 				t.Fatal(err)
 			}
@@ -217,7 +218,7 @@ func TestEcho(t *testing.T) {
 		if !handleInfo.Rights.StrictSupersetOf(expectedRights) {
 			t.Fatalf("expected to initially have strictly more rights than the reduced right set")
 		}
-		rights, err := client.EchoHandleRights(Background(), port)
+		rights, err := client.EchoHandleRights(context.Background(), port)
 		if err != nil {
 			t.Fatal(err)
 		}
@@ -247,7 +248,7 @@ func TestEcho(t *testing.T) {
 		if handleInfo.Rights != reducedRights {
 			t.Fatalf("expected reduced rights. got %v, want %v", handleInfo.Rights, reducedRights)
 		}
-		_, err = client.EchoHandleRights(Background(), port)
+		_, err = client.EchoHandleRights(context.Background(), port)
 		if err == nil || !strings.Contains(err.Error(), "ErrInvalidArgs: zx.Channel.WriteEtc") {
 			t.Fatalf("expected InvalidArgs error when calling WriteEtc with too few rights")
 		}
