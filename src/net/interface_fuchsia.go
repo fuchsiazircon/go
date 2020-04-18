@@ -5,10 +5,10 @@
 package net
 
 import (
+	"context"
 	"sync"
 	"syscall/zx"
 	"syscall/zx/fdio"
-	"syscall/zx/fidl"
 	"syscall/zx/net/stack"
 )
 
@@ -43,7 +43,7 @@ func interfaceTable(ifindex int) ([]Interface, error) {
 	if err != nil {
 		return nil, err
 	}
-	ifInfos, err := c.ListInterfaces(fidl.Background())
+	ifInfos, err := c.ListInterfaces(context.Background())
 	if err != nil {
 		return nil, err
 	}

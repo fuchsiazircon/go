@@ -94,7 +94,7 @@ func dialFuchsia(ctx context.Context, net string, laddr, raddr sockaddr) (fd *ne
 		}
 		time.Sleep(250 * time.Millisecond)
 	}
-	result, err := sp.Socket2(fidl.Background(), int16(family), int16(sotype), syscall.IPPROTO_IP)
+	result, err := sp.Socket2(context.Background(), int16(family), int16(sotype), syscall.IPPROTO_IP)
 	if err != nil {
 		return nil, err
 	}
