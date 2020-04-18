@@ -5,6 +5,7 @@ package fdio
 import (
 	"syscall/zx"
 	"syscall/zx/fidl"
+	"syscall/zx/internal/context"
 	"syscall/zx/io"
 )
 
@@ -25,7 +26,7 @@ func ServiceConnectAt(dir zx.Handle, path string, h zx.Handle) error {
 	// Open the path on the remote.
 	iface := (*io.DirectoryWithCtxInterface)(&fidl.ChannelProxy{Channel: zx.Channel(dir)})
 	req := io.NodeWithCtxInterfaceRequest(fidl.InterfaceRequest{Channel: zx.Channel(h)})
-	err := iface.Open(fidl.Background(), io.OpenRightReadable|io.OpenRightWritable, 0755, path, req)
+	err := iface.Open(context.Background(), io.OpenRightReadable|io.OpenRightWritable, 0755, path, req)
 	if err != nil {
 		h.Close()
 		return err

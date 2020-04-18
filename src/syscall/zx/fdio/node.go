@@ -9,6 +9,7 @@ package fdio
 import (
 	"syscall/zx"
 	"syscall/zx/fidl"
+	"syscall/zx/internal/context"
 	"syscall/zx/io"
 )
 
@@ -129,10 +130,10 @@ func (n *Node) Clone() (FDIO, error) {
 	}
 	cloneFlag := io.CloneFlagSameRights | io.OpenFlagDescribe
 	fdio, err := func() (FDIO, error) {
-		if err := n.NodeWithCtxInterface.Clone(fidl.Background(), cloneFlag, req); err != nil {
+		if err := n.NodeWithCtxInterface.Clone(context.Background(), cloneFlag, req); err != nil {
 			return nil, err
 		}
-		status, info, err := newNode.ExpectOnOpen(fidl.Background())
+		status, info, err := newNode.ExpectOnOpen(context.Background())
 		if err := zxStatusToError(status, err, "io.node.Clone"); err != nil {
 			return nil, err
 		}
@@ -146,20 +147,20 @@ func (n *Node) Clone() (FDIO, error) {
 
 // Close closes the node.
 func (n *Node) Close() error {
-	status, err := n.NodeWithCtxInterface.Close(fidl.Background())
+	status, err := n.NodeWithCtxInterface.Close(context.Background())
 	channelErr := ((*fidl.ChannelProxy)(n.NodeWithCtxInterface)).Close()
 	return newMultiError(zxStatusToError(status, err, "io.node.Close"), "fidlErr", channelErr, "channelErr")
 }
 
 // Sync performs a sync operation on a Node.
 func (n *Node) Sync() error {
-	status, err := n.NodeWithCtxInterface.Sync(fidl.Background())
+	status, err := n.NodeWithCtxInterface.Sync(context.Background())
 	return zxStatusToError(status, err, "io.node.Sync")
 }
 
 // GetAttr returns the attributes for the Node.
 func (n *Node) GetAttr() (io.NodeAttributes, error) {
-	status, attrs, err := n.NodeWithCtxInterface.GetAttr(fidl.Background())
+	status, attrs, err := n.NodeWithCtxInterface.GetAttr(context.Background())
 	if err := zxStatusToError(status, err, "io.node.GetAttr"); err != nil {
 		return io.NodeAttributes{}, err
 	}
@@ -168,7 +169,7 @@ func (n *Node) GetAttr() (io.NodeAttributes, error) {
 
 // SetAttr sets the attributes for Node as defined by flags.
 func (n *Node) SetAttr(flags uint32, attr io.NodeAttributes) error {
-	status, err := n.NodeWithCtxInterface.SetAttr(fidl.Background(), flags, attr)
+	status, err := n.NodeWithCtxInterface.SetAttr(context.Background(), flags, attr)
 	return zxStatusToError(status, err, "io.node.SetAttr")
 }
 

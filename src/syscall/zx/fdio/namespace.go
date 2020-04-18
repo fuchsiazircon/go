@@ -9,7 +9,7 @@ package fdio
 import (
 	"sync"
 	"syscall/zx"
-	"syscall/zx/fidl"
+	"syscall/zx/internal/context"
 	"syscall/zx/io"
 )
 
@@ -306,7 +306,7 @@ func (d *dir) Link(oldpath, newpath string) error {
 	if err != nil {
 		return err
 	}
-	status, err := olddir.directoryInterface().Link(fidl.Background(), oldname, token, newname)
+	status, err := olddir.directoryInterface().Link(context.Background(), oldname, token, newname)
 	if err != nil {
 		return err
 	} else if zx.Status(status) != zx.ErrOk {
@@ -339,7 +339,7 @@ func (d *dir) Rename(oldpath, newpath string) error {
 	if err != nil {
 		return err
 	}
-	status, err := olddir.directoryInterface().Rename(fidl.Background(), oldname, token, newname)
+	status, err := olddir.directoryInterface().Rename(context.Background(), oldname, token, newname)
 	if err != nil {
 		return err
 	} else if zx.Status(status) != zx.ErrOk {
@@ -359,7 +359,7 @@ func (d *dir) Unlink(pathname string) error {
 	if !ok {
 		return &zx.Error{Status: zx.ErrNotSupported, Text: "fdio.ns.dir"}
 	}
-	if status, err := parentdir.directoryInterface().Unlink(fidl.Background(), name); err != nil {
+	if status, err := parentdir.directoryInterface().Unlink(context.Background(), name); err != nil {
 		return err
 	} else if zx.Status(status) != zx.ErrOk {
 		return &zx.Error{Status: zx.Status(status), Text: "fdio.ns.dir"}

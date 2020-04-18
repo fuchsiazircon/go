@@ -8,7 +8,7 @@ package fdio
 
 import (
 	"syscall/zx"
-	"syscall/zx/fidl"
+	"syscall/zx/internal/context"
 	"syscall/zx/io"
 	"syscall/zx/mem"
 )
@@ -31,7 +31,7 @@ func (f *File) fileInterface() *io.FileWithCtxInterface {
 }
 
 func (f *File) GetBuffer(flags uint32) (int32, *mem.Buffer, error) {
-	return f.fileInterface().GetBuffer(fidl.Background(), flags)
+	return f.fileInterface().GetBuffer(context.Background(), flags)
 }
 
 // Handles returns all the underlying handles for this file,
@@ -59,10 +59,10 @@ func (f *File) read(data []byte, off int64) (int, error) {
 		var out []byte
 		var err error
 		if off == -1 {
-			status, out, err = f.fileInterface().Read(fidl.Background(), uint64(bytesToRead))
+			status, out, err = f.fileInterface().Read(context.Background(), uint64(bytesToRead))
 		} else {
 			status, out, err = f.fileInterface().ReadAt(
-				fidl.Background(),
+				context.Background(),
 				uint64(bytesToRead),
 				uint64(int64(n)+off),
 			)
@@ -106,12 +106,12 @@ func (f *File) write(data []byte, off int64) (int, error) {
 		var err error
 		if off == -1 {
 			status, written, err = f.fileInterface().Write(
-				fidl.Background(),
+				context.Background(),
 				data[n:][:bytesToWrite],
 			)
 		} else {
 			status, written, err = f.fileInterface().WriteAt(
-				fidl.Background(),
+				context.Background(),
 				data[n:][:bytesToWrite],
 				uint64(int64(n)+off),
 			)
@@ -140,7 +140,7 @@ func (f *File) WriteAt(data []byte, off int64) (int, error) {
 
 // Seek moves the read/write head offset of the File.
 func (f *File) Seek(offset int64, whence int) (int64, error) {
-	status, off, err := f.fileInterface().Seek(fidl.Background(), offset, io.SeekOrigin(whence))
+	status, off, err := f.fileInterface().Seek(context.Background(), offset, io.SeekOrigin(whence))
 	if err := zxStatusToError(status, err, "io.file.Seek"); err != nil {
 		return -1, err
 	}
@@ -149,6 +149,6 @@ func (f *File) Seek(offset int64, whence int) (int64, error) {
 
 // Truncate truncates a File.
 func (f *File) Truncate(length uint64) error {
-	status, err := f.fileInterface().Truncate(fidl.Background(), length)
+	status, err := f.fileInterface().Truncate(context.Background(), length)
 	return zxStatusToError(status, err, "io.file.Truncate")
 }
