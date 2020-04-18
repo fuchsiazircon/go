@@ -49,9 +49,6 @@ type Binding struct {
 	// Channel is the Channel primitive to which the Stub is bound.
 	Channel zx.Channel
 
-	// d is this Binding's dispatcher.
-	d *dispatch.Dispatcher
-
 	// id is an identifier for this waiter in the process-local dispatcher.
 	id *dispatch.WaitID
 
@@ -63,8 +60,8 @@ type Binding struct {
 	stateMu sync.Mutex
 	state   bindingState
 
-	// key is this Binding's BindingKey.
-	key BindingKey
+	// ctx holds this binding's binding key and its dispatcher.
+	ctx context.Context
 }
 
 // Should be called via initDispatcherOnce.
@@ -129,7 +126,7 @@ func (b *Binding) handler(err error, sigs *zx.PacketSignal) (result dispatch.Wai
 
 // InitWithDispatcher initializes a Binding using the given dispatcher.
 func (b *Binding) InitWithDispatcher(d *dispatch.Dispatcher, errHandler func(error)) error {
-	b.d = d
+	b.ctx = dispatch.WithDispatcher(b.ctx, d)
 	b.state = idle
 	b.errHandler = errHandler
 
@@ -193,7 +190,7 @@ func (b *Binding) dispatch() (shouldWait bool, err error) {
 	}
 
 	marshalerCtx := reqHeader.NewCtx()
-	ctx := dispatch.WithDispatcher(WithBindingKey(WithMarshalerContext(context.Background(), marshalerCtx), b.key), b.d)
+	ctx := WithMarshalerContext(b.ctx, marshalerCtx)
 	p, shouldRespond, err := b.Stub.Dispatch(DispatchArgs{Ctx: ctx, Ordinal: reqHeader.Ordinal, Bytes: msg[hnb:], HandleInfos: handleInfos})
 	if err != nil {
 		return false, err
@@ -237,7 +234,11 @@ func (b *Binding) Close() error {
 // closes the bound Channel. This method is not thread-safe, and should be
 // called with the binding's mutex set.
 func (b *Binding) close() error {
-	if err := b.d.CancelWait(*b.id); err != nil {
+	d, ok := dispatch.GetDispatcher(b.ctx)
+	if !ok {
+		panic("context expected to contain dispatcher")
+	}
+	if err := d.CancelWait(*b.id); err != nil {
 		if err, ok := err.(*zx.Error); !ok || err.Status != zx.ErrNotFound {
 			// Possible errors:
 			//
@@ -295,7 +296,7 @@ func (b *BindingSet) AddToDispatcher(s Stub, c zx.Channel, d *dispatch.Dispatche
 	binding := &Binding{
 		Stub:    s,
 		Channel: c,
-		key:     key,
+		ctx:     context.Background(),
 	}
 	if b.bindings == nil {
 		b.bindings = make(map[BindingKey]*Binding)
@@ -308,6 +309,9 @@ func (b *BindingSet) AddToDispatcher(s Stub, c zx.Channel, d *dispatch.Dispatche
 	if err := binding.InitWithDispatcher(d, errHandler); err != nil {
 		return 0, err
 	}
+
+	binding.ctx = WithBindingKey(binding.ctx, key)
+
 	b.bindings[key] = binding
 	b.nextKey += 1
 	return key, nil
