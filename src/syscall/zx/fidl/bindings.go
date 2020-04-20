@@ -151,7 +151,7 @@ func (b *Binding) InitWithDispatcher(d *dispatch.Dispatcher, errHandler func(err
 // dispatch reads from the underlying Channel and dispatches into the Stub.
 //
 // Returns true if the channel should be waited, or false if there is more data to be read.
-func (b *Binding) dispatch() (shouldWait bool, err error) {
+func (b *Binding) dispatch() (bool, error) {
 	respb := messageBytesPool.Get().([]byte)
 	resphi := messageHandleInfosPool.Get().([]zx.HandleInfo)
 	resphd := messageHandleDispositionsPool.Get().([]zx.HandleDisposition)
@@ -160,57 +160,99 @@ func (b *Binding) dispatch() (shouldWait bool, err error) {
 	defer messageHandleInfosPool.Put(resphi)
 	defer messageHandleDispositionsPool.Put(resphd)
 
-	nb, nh, err := b.Channel.ReadEtc(respb, resphi, 0)
-	if err != nil {
-		if err, ok := err.(*zx.Error); ok && err.Status == zx.ErrShouldWait {
-			return true, nil
-		}
-		return false, err
+	err := ServeOnce(b.ctx, b.Stub, b.Channel, respb, resphi, resphd, false)
+	if err, ok := err.(*zx.Error); ok && err.Status == zx.ErrShouldWait {
+		return true, nil
 	}
-	msg := respb[:nb]
-	handleInfos := resphi[:nh]
-	// close handles we own on erroneous exit
-	hasFailed := true
+	return false, err
+}
+
+func ServeOnce(ctx Context, stub Stub, channel zx.Channel, b []byte, hi []zx.HandleInfo, hd []zx.HandleDisposition, retry bool) error {
+	origB := b
+
+	// Arrange for unconsumed handles to close on return.
 	defer func() {
-		if hasFailed {
-			for _, hi := range handleInfos {
-				hi.Handle.Close()
-			}
+		for _, hi := range hi {
+			_ = hi.Handle.Close()
+		}
+		for _, hd := range hd {
+			_ = hd.Handle.Close()
 		}
 	}()
+	hi = hi[:0]
+	hd = hd[:0]
+
+	var nb, nh uint32
+	read := func() error {
+		var err error
+		nb, nh, err = channel.ReadEtc(b, hi[:cap(hi)], 0)
+		return err
+	}
+	if retry {
+		read = func() error {
+			return withRetry(read, zx.Handle(channel), zx.SignalChannelReadable, zx.SignalChannelPeerClosed)
+		}
+	}
+	if err := read(); err != nil {
+		return err
+	}
+	b = b[:nb]
+	hi = hi[:nh]
 
 	var reqHeader MessageHeader
-	hnb, _, err := Unmarshal(msg, nil, &reqHeader)
+	hnb, hnh, err := Unmarshal(b, hi, &reqHeader)
 	if err != nil {
-		return false, err
+		return err
 	}
+	b = b[hnb:]
+	hi = hi[hnh:]
 
 	if !reqHeader.IsSupportedVersion() {
-		return false, ErrUnknownMagic
+		return ErrUnknownMagic
 	}
 
 	marshalerCtx := reqHeader.NewCtx()
-	ctx := WithMarshalerContext(b.ctx, marshalerCtx)
-	p, shouldRespond, err := b.Stub.Dispatch(DispatchArgs{Ctx: ctx, Ordinal: reqHeader.Ordinal, Bytes: msg[hnb:], HandleInfos: handleInfos})
+	ctx = WithMarshalerContext(ctx, marshalerCtx)
+	p, shouldRespond, err := stub.Dispatch(DispatchArgs{
+		Ctx:         ctx,
+		Ordinal:     reqHeader.Ordinal,
+		Bytes:       b,
+		HandleInfos: hi,
+	})
 	if err != nil {
-		return false, err
+		return err
 	}
+	// All handles used, prevent deferred cleanup.
+	hi = nil
+
+	b = origB
 
 	if shouldRespond {
 		respHeader := marshalerCtx.NewHeader()
 		respHeader.Ordinal = reqHeader.Ordinal
 		respHeader.Txid = reqHeader.Txid
-		cnb, cnh, err := MarshalHeaderThenMessage(&respHeader, p, respb, resphd)
+		cnb, cnh, err := MarshalHeaderThenMessage(&respHeader, p, b, hd[:cap(hd)])
 		if err != nil {
-			return false, err
+			return err
 		}
-		if err := b.Channel.WriteEtc(respb[:cnb], resphd[:cnh], 0); err != nil {
-			return false, err
+		b = b[:cnb]
+		hd = hd[:cnh]
+		write := func() error {
+			return channel.WriteEtc(b, hd, 0)
 		}
+		if retry {
+			write = func() error {
+				return withRetry(write, zx.Handle(channel), zx.SignalChannelWritable, zx.SignalChannelPeerClosed)
+			}
+		}
+		if err := write(); err != nil {
+			return err
+		}
+		// All handles sent, prevent deferred cleanup.
+		hd = nil
 	}
 
-	hasFailed = false
-	return false, nil
+	return nil
 }
 
 // Close cancels any outstanding waits, resets the Binding's state, and closes
