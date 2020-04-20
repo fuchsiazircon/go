@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "d35dc943_cc4445e2",
+        "filename": "src/syscall/zx/fidl/bindings.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 195,
+      "author": {
+        "id": 30935
+      },
+      "writtenOn": "2020-04-20T19:37:41Z",
+      "side": 1,
+      "message": "Apparently not (nor below!)\n\nGOOS\u003dfuchsia $FUCHSIA_DIR/out/qemu-x64/host-tools/goroot/bin/go build -gcflags\u003d-m syscall/zx/fidl 2\u003e\u00261 \u003e/dev/null | grep -F bindings.go\n\n...\n../../out/qemu-x64/host-tools/goroot/src/syscall/zx/fidl/bindings.go:186:10: func literal does not escape\n../../out/qemu-x64/host-tools/goroot/src/syscall/zx/fidl/bindings.go:192:10: func literal does not escape\n...\n../../out/qemu-x64/host-tools/goroot/src/syscall/zx/fidl/bindings.go:238:12: func literal does not escape\n../../out/qemu-x64/host-tools/goroot/src/syscall/zx/fidl/bindings.go:242:12: func literal does not escape\n...",
+      "parentUuid": "caabe45c_b1b80cb6",
+      "range": {
+        "startLine": 186,
+        "startChar": 0,
+        "endLine": 195,
+        "endChar": 2
+      },
+      "revId": "bfa376f386b3824b2fcc3a08154590960ed955cf",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "8c6a3fee_51036791",
         "filename": "src/syscall/zx/fidl/bindings.go",
         "patchSetId": 4
@@ -45,6 +69,30 @@
       "revId": "bfa376f386b3824b2fcc3a08154590960ed955cf",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "be527e36_6c3a276e",
+        "filename": "src/syscall/zx/fidl/bindings.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 253,
+      "author": {
+        "id": 30935
+      },
+      "writtenOn": "2020-04-20T19:37:41Z",
+      "side": 1,
+      "message": "Sure, done.",
+      "parentUuid": "8c6a3fee_51036791",
+      "range": {
+        "startLine": 250,
+        "startChar": 0,
+        "endLine": 253,
+        "endChar": 9
+      },
+      "revId": "bfa376f386b3824b2fcc3a08154590960ed955cf",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
     }
   ]
 }

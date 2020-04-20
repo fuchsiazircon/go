@@ -22,6 +22,30 @@
       "revId": "0535234e7dac55d6ffb82fa1f8d9846c2e04ac1f",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4ad5e55f_fbcd6aae",
+        "filename": "src/syscall/zx/fidl/bindings.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 183,
+      "author": {
+        "id": 30935
+      },
+      "writtenOn": "2020-04-20T19:37:41Z",
+      "side": 0,
+      "message": "because the author encoded their knowledge that there are no handles in the header into this callsite.",
+      "parentUuid": "6ca75978_69f0cbd9",
+      "range": {
+        "startLine": 183,
+        "startChar": 31,
+        "endLine": 183,
+        "endChar": 34
+      },
+      "revId": "0535234e7dac55d6ffb82fa1f8d9846c2e04ac1f",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
     }
   ]
 }
