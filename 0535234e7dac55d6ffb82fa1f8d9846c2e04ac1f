@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "6ca75978_69f0cbd9",
+        "filename": "src/syscall/zx/fidl/bindings.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 183,
+      "author": {
+        "id": 18697
+      },
+      "writtenOn": "2020-04-20T18:30:52Z",
+      "side": 0,
+      "message": "Why was this nil before?",
+      "range": {
+        "startLine": 183,
+        "startChar": 31,
+        "endLine": 183,
+        "endChar": 34
+      },
+      "revId": "0535234e7dac55d6ffb82fa1f8d9846c2e04ac1f",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    }
+  ]
+}

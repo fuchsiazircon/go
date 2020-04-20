@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "caabe45c_b1b80cb6",
+        "filename": "src/syscall/zx/fidl/bindings.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 195,
+      "author": {
+        "id": 18697
+      },
+      "writtenOn": "2020-04-20T18:30:52Z",
+      "side": 1,
+      "message": "Do we allocate these closures every time we call ServeOnce?",
+      "range": {
+        "startLine": 186,
+        "startChar": 0,
+        "endLine": 195,
+        "endChar": 2
+      },
+      "revId": "bfa376f386b3824b2fcc3a08154590960ed955cf",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8c6a3fee_51036791",
+        "filename": "src/syscall/zx/fidl/bindings.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 253,
+      "author": {
+        "id": 18697
+      },
+      "writtenOn": "2020-04-20T18:30:52Z",
+      "side": 1,
+      "message": "Interesting.\nI found this surprising the first time I read it; maybe explicitly reference the defer statement in the comment?",
+      "range": {
+        "startLine": 250,
+        "startChar": 0,
+        "endLine": 253,
+        "endChar": 9
+      },
+      "revId": "bfa376f386b3824b2fcc3a08154590960ed955cf",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    }
+  ]
+}
