@@ -4,14 +4,19 @@
 
 set -euxo pipefail
 
-if [[ ! -d "${FUCHSIA_DIR}" ]]; then
-  echo "FUCHSIA_DIR environment variable not a directory"
+if [ ! -x "${FUCHSIA_DIR}" ]; then
+  echo "error: did you fx exec? missing \$FUCHSIA_DIR" 1>&2
+  exit 1
+fi
+
+if [ ! -x "${FUCHSIA_BUILD_DIR}" ]; then
+  echo "error: did you fx exec? missing \$FUCHSIA_BUILD_DIR" 1>&2
   exit 1
 fi
 
 pushd "$FUCHSIA_DIR"
 
-./scripts/fx build garnet/go/src/fidl
+fx build zircon/tools grand_unified_binary # GUB to cause fidlgen_go to build
 
 tmpout=$(mktemp -d 2>/dev/null || mktemp -d -t 'tmpout')
 ir_file="${tmpout}/out.json"
@@ -30,11 +35,11 @@ function generate_file {
   out_file=third_party/go/src/syscall/zx/"${package_dir}"/impl.go
   copyright_line=$(grep -E "^// Copyright [0-9]+" "${out_file}" || \
     echo "// Copyright $(date +%Y) The Fuchsia Authors. All rights reserved.")
-  "${FUCHSIA_BUILD_DIR}"/host_x64/fidlc \
+  "${FUCHSIA_BUILD_DIR}.zircon"/tools/fidlc \
     --json "${ir_file}" \
     "$@" \
     --files "${source_dir}"/*.fidl
-  fx fidlgen_go \
+  "${FUCHSIA_BUILD_DIR}"/host_x64/fidlgen_go \
     -json "${ir_file}" \
     -output-impl "${tmpout}/impl.go"
 
@@ -63,11 +68,11 @@ generate_file zircon/system/fidl/fuchsia-io io \
 generate_file zircon/system/fidl/fuchsia-posix-socket posix/socket \
   --files zircon/system/fidl/fuchsia-mem/*.fidl \
   --files zircon/system/fidl/fuchsia-io/*.fidl
-generate_file zircon/system/fidl/fuchsia-hardware-ethernet hardware/ethernet
+generate_file sdk/fidl/fuchsia.hardware.ethernet hardware/ethernet
 generate_file zircon/system/fidl/fuchsia-net net
 generate_file sdk/fidl/fuchsia.net.stack net/stack \
   --files zircon/system/fidl/fuchsia-mem/*.fidl \
   --files zircon/system/fidl/fuchsia-io/*.fidl \
-  --files zircon/system/fidl/fuchsia-hardware-ethernet/*.fidl \
+  --files sdk/fidl/fuchsia.hardware.ethernet/*.fidl \
   --files zircon/system/fidl/fuchsia-net/*.fidl \
   --files zircon/system/fidl/fuchsia-posix-socket/*.fidl

@@ -17,9 +17,14 @@ const (
 	InfoFeatureWlan     uint32 = 1
 	InfoFeatureSynth    uint32 = 2
 	InfoFeatureLoopback uint32 = 4
-	SignalStatus        uint32 = 16777216
-	DeviceStatusOnline  uint32 = 1
-	MaxClientNameLen    uint32 = 15
+	// Signal that is asserted on the RX fifo whenever the Device has a status
+	// change.  This is ZX_USER_SIGNAL_0.
+	SignalStatus       uint32 = 16777216
+	DeviceStatusOnline uint32 = 1
+	// Max client name length
+	MaxClientNameLen uint32 = 15
+	// For compatibility with a past revision, allow one extra byte for an optional
+	// null-terminator.
 	SetClientNameMaxLen uint32 = 16
 )
 
@@ -306,6 +311,7 @@ const (
 
 type DeviceWithCtxInterface _bindings.ChannelProxy
 
+// Obtain information about device
 func (p *DeviceWithCtxInterface) GetInfo(ctx_ _bindings.Context) (Info, error) {
 	var req_ _bindings.Message
 	resp_ := &deviceWithCtxGetInfoResponse{}
@@ -313,6 +319,7 @@ func (p *DeviceWithCtxInterface) GetInfo(ctx_ _bindings.Context) (Info, error) {
 	return resp_.Info, err_
 }
 
+// Obtain a pair of fifos for queueing tx and rx operations
 func (p *DeviceWithCtxInterface) GetFifos(ctx_ _bindings.Context) (int32, *Fifos, error) {
 	var req_ _bindings.Message
 	resp_ := &deviceWithCtxGetFifosResponse{}
@@ -320,6 +327,7 @@ func (p *DeviceWithCtxInterface) GetFifos(ctx_ _bindings.Context) (int32, *Fifos
 	return resp_.Status, resp_.Info, err_
 }
 
+// Set the IO Buffer that will provide the data buffers for tx and rx operations
 func (p *DeviceWithCtxInterface) SetIoBuffer(ctx_ _bindings.Context, h _zx.VMO) (int32, error) {
 	req_ := &deviceWithCtxSetIoBufferRequest{
 		H: h,
@@ -329,6 +337,9 @@ func (p *DeviceWithCtxInterface) SetIoBuffer(ctx_ _bindings.Context, h _zx.VMO) 
 	return resp_.Status, err_
 }
 
+// Start transferring packets
+// Start will not succeed (ZX_ERR_BAD_STATE) until the fifos have been
+// obtained and an io buffer vmo has been registered.
 func (p *DeviceWithCtxInterface) Start(ctx_ _bindings.Context) (int32, error) {
 	var req_ _bindings.Message
 	resp_ := &deviceWithCtxStartResponse{}
@@ -336,6 +347,7 @@ func (p *DeviceWithCtxInterface) Start(ctx_ _bindings.Context) (int32, error) {
 	return resp_.Status, err_
 }
 
+// Stop transferring packets
 func (p *DeviceWithCtxInterface) Stop(ctx_ _bindings.Context) error {
 	var req_ _bindings.Message
 	var resp_ _bindings.Message
@@ -343,6 +355,8 @@ func (p *DeviceWithCtxInterface) Stop(ctx_ _bindings.Context) error {
 	return err_
 }
 
+// Start listening to the packets that we're transmitting
+// as well as the packets we're receiving.
 func (p *DeviceWithCtxInterface) ListenStart(ctx_ _bindings.Context) (int32, error) {
 	var req_ _bindings.Message
 	resp_ := &deviceWithCtxListenStartResponse{}
@@ -350,6 +364,7 @@ func (p *DeviceWithCtxInterface) ListenStart(ctx_ _bindings.Context) (int32, err
 	return resp_.Status, err_
 }
 
+// Stop listening to the packets that we're transmitting.
 func (p *DeviceWithCtxInterface) ListenStop(ctx_ _bindings.Context) error {
 	var req_ _bindings.Message
 	var resp_ _bindings.Message
@@ -366,6 +381,9 @@ func (p *DeviceWithCtxInterface) SetClientName(ctx_ _bindings.Context, name stri
 	return resp_.Status, err_
 }
 
+// Obtain the device status bits
+// When these change, the signal SIGNAL_STATUS is asserted on the rx fifo.
+// When these are read, the signal is deasserted.
 func (p *DeviceWithCtxInterface) GetStatus(ctx_ _bindings.Context) (uint32, error) {
 	var req_ _bindings.Message
 	resp_ := &deviceWithCtxGetStatusResponse{}
@@ -446,14 +464,27 @@ func (p *DeviceWithCtxInterface) DumpRegisters(ctx_ _bindings.Context) (int32, e
 // See //zircon/system/public/zircon/device/ethernet.h for fifo entry layout
 // and request / response message bits.
 type DeviceWithCtx interface {
+	// Obtain information about device
 	GetInfo(ctx_ _bindings.Context) (Info, error)
+	// Obtain a pair of fifos for queueing tx and rx operations
 	GetFifos(ctx_ _bindings.Context) (int32, *Fifos, error)
+	// Set the IO Buffer that will provide the data buffers for tx and rx operations
 	SetIoBuffer(ctx_ _bindings.Context, h _zx.VMO) (int32, error)
+	// Start transferring packets
+	// Start will not succeed (ZX_ERR_BAD_STATE) until the fifos have been
+	// obtained and an io buffer vmo has been registered.
 	Start(ctx_ _bindings.Context) (int32, error)
+	// Stop transferring packets
 	Stop(ctx_ _bindings.Context) error
+	// Start listening to the packets that we're transmitting
+	// as well as the packets we're receiving.
 	ListenStart(ctx_ _bindings.Context) (int32, error)
+	// Stop listening to the packets that we're transmitting.
 	ListenStop(ctx_ _bindings.Context) error
 	SetClientName(ctx_ _bindings.Context, name string) (int32, error)
+	// Obtain the device status bits
+	// When these change, the signal SIGNAL_STATUS is asserted on the rx fifo.
+	// When these are read, the signal is deasserted.
 	GetStatus(ctx_ _bindings.Context) (uint32, error)
 	SetPromiscuousMode(ctx_ _bindings.Context, enabled bool) (int32, error)
 	ConfigMulticastAddMac(ctx_ _bindings.Context, addr MacAddress) (int32, error)
