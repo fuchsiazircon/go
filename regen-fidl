@@ -11,6 +11,11 @@ fi
 
 pushd "$FUCHSIA_DIR"
 
+set +ux
+source tools/devshell/lib/vars.sh
+fx-config-read
+set -ux
+
 ./scripts/fx build garnet/go/src/fidl
 
 tmpout=$(mktemp -d 2>/dev/null || mktemp -d -t 'tmpout')
@@ -63,11 +68,11 @@ generate_file zircon/system/fidl/fuchsia-io io \
 generate_file zircon/system/fidl/fuchsia-posix-socket posix/socket \
   --files zircon/system/fidl/fuchsia-mem/*.fidl \
   --files zircon/system/fidl/fuchsia-io/*.fidl
-generate_file zircon/system/fidl/fuchsia-hardware-ethernet hardware/ethernet
+generate_file sdk/fidl/fuchsia.hardware.ethernet hardware/ethernet
 generate_file zircon/system/fidl/fuchsia-net net
 generate_file sdk/fidl/fuchsia.net.stack net/stack \
   --files zircon/system/fidl/fuchsia-mem/*.fidl \
   --files zircon/system/fidl/fuchsia-io/*.fidl \
-  --files zircon/system/fidl/fuchsia-hardware-ethernet/*.fidl \
+  --files sdk/fidl/fuchsia.hardware.ethernet/*.fidl \
   --files zircon/system/fidl/fuchsia-net/*.fidl \
   --files zircon/system/fidl/fuchsia-posix-socket/*.fidl
