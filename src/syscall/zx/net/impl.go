@@ -173,6 +173,56 @@ func (msg *MacAddress) Marshaler() _bindings.Marshaler {
 	return _mMacAddress
 }
 
+// An IPv4 socket address, composed of an IPv4 address and a port.
+//
+// Inspired by the address definition in the [POSIX specification].
+//
+// [POSIX specification]: https://pubs.opengroup.org/onlinepubs/9699919799/
+type Ipv4SocketAddress struct {
+	_ struct{} `fidl:"s" fidl_size_v1:"6" fidl_alignment_v1:"2"`
+	// IPv4 Address.
+	Address Ipv4Address `fidl_offset_v1:"0"`
+	// Transport-layer port.
+	Port uint16 `fidl_offset_v1:"4"`
+}
+
+var _mIpv4SocketAddress = _bindings.CreateLazyMarshaler(Ipv4SocketAddress{})
+
+func (msg *Ipv4SocketAddress) Marshaler() _bindings.Marshaler {
+	return _mIpv4SocketAddress
+}
+
+// An IPV6 socket address, composed of an IPv6 address, a port, and a scope identifier.
+//
+// Inspired by the address definition in the [POSIX specification].
+//
+// [POSIX specification]: https://pubs.opengroup.org/onlinepubs/9699919799/
+type Ipv6SocketAddress struct {
+	_ struct{} `fidl:"s" fidl_size_v1:"32" fidl_alignment_v1:"8"`
+	// IPv6 Address.
+	Address Ipv6Address `fidl_offset_v1:"0"`
+	// Transport-layer port.
+	Port uint16 `fidl_offset_v1:"16"`
+	// Provides a means to identify to which zone a non-global address belongs.
+	//
+	// A node may have interfaces attached to different zones of the same scope, for example
+	// different link-local zones are disambiguated by the use of a `zone_index` providing the
+	// interface identifier.
+	//
+	// `zone_index` 0 is the default zone.
+	//
+	// See [RFC 4007] for terminology and examples.
+	//
+	// [RFC 4007]: https://tools.ietf.org/html/rfc4007
+	ZoneIndex uint64 `fidl_offset_v1:"24"`
+}
+
+var _mIpv6SocketAddress = _bindings.CreateLazyMarshaler(Ipv6SocketAddress{})
+
+func (msg *Ipv6SocketAddress) Marshaler() _bindings.Marshaler {
+	return _mIpv6SocketAddress
+}
+
 type connectivityWithCtxOnNetworkReachableResponse struct {
 	_         struct{} `fidl:"s" fidl_size_v1:"8" fidl_alignment_v1:"8"`
 	Reachable bool     `fidl_offset_v1:"0"`
@@ -355,6 +405,50 @@ func (_m *IpAddress) SetIpv6(ipv6 Ipv6Address) {
 
 func IpAddressWithIpv6(ipv6 Ipv6Address) IpAddress {
 	var _u IpAddress
+	_u.SetIpv6(ipv6)
+	return _u
+}
+
+type I_socketAddressTag uint64
+
+const (
+	SocketAddressIpv4 = 1 // 0x00000001
+	SocketAddressIpv6 = 2 // 0x00000002
+)
+
+// Represents an IP socket address that may be either v4 or v6.
+type SocketAddress struct {
+	I_socketAddressTag `fidl:"x!" fidl_size_v1:"24" fidl_alignment_v1:"8"`
+	Ipv4               Ipv4SocketAddress `fidl_ordinal:"1"`
+	Ipv6               Ipv6SocketAddress `fidl_ordinal:"2"`
+}
+
+func (_m *SocketAddress) Which() I_socketAddressTag {
+	return _m.I_socketAddressTag
+}
+
+func (_m *SocketAddress) Ordinal() uint64 {
+	return uint64(_m.I_socketAddressTag)
+}
+
+func (_m *SocketAddress) SetIpv4(ipv4 Ipv4SocketAddress) {
+	_m.I_socketAddressTag = SocketAddressIpv4
+	_m.Ipv4 = ipv4
+}
+
+func SocketAddressWithIpv4(ipv4 Ipv4SocketAddress) SocketAddress {
+	var _u SocketAddress
+	_u.SetIpv4(ipv4)
+	return _u
+}
+
+func (_m *SocketAddress) SetIpv6(ipv6 Ipv6SocketAddress) {
+	_m.I_socketAddressTag = SocketAddressIpv6
+	_m.Ipv6 = ipv6
+}
+
+func SocketAddressWithIpv6(ipv6 Ipv6SocketAddress) SocketAddress {
+	var _u SocketAddress
 	_u.SetIpv6(ipv6)
 	return _u
 }
