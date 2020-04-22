@@ -1721,10 +1721,6 @@ type StackService struct {
 	_bindings.BindingSet
 }
 
-func (s *StackService) AddWithCtx(impl StackWithCtx, c _zx.Channel, onError func(error)) (_bindings.BindingKey, error) {
-	return s.BindingSet.Add(&StackWithCtxStub{Impl: impl}, c, onError)
-}
-
 func (s *StackService) EventProxyFor(key _bindings.BindingKey) (*StackEventProxy, bool) {
 	pxy, err := s.BindingSet.ProxyFor(key)
 	return (*StackEventProxy)(pxy), err
@@ -1809,10 +1805,6 @@ func (s_ *LogWithCtxStub) Dispatch(args_ _bindings.DispatchArgs) (_bindings.Mess
 
 type LogService struct {
 	_bindings.BindingSet
-}
-
-func (s *LogService) AddWithCtx(impl LogWithCtx, c _zx.Channel, onError func(error)) (_bindings.BindingKey, error) {
-	return s.BindingSet.Add(&LogWithCtxStub{Impl: impl}, c, onError)
 }
 
 func (s *LogService) EventProxyFor(key _bindings.BindingKey) (*LogEventProxy, bool) {

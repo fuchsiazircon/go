@@ -2233,10 +2233,6 @@ type BaseSocketService struct {
 	_bindings.BindingSet
 }
 
-func (s *BaseSocketService) AddWithCtx(impl BaseSocketWithCtx, c _zx.Channel, onError func(error)) (_bindings.BindingKey, error) {
-	return s.BindingSet.Add(&BaseSocketWithCtxStub{Impl: impl}, c, onError)
-}
-
 func (s *BaseSocketService) EventProxyFor(key _bindings.BindingKey) (*BaseSocketEventProxy, bool) {
 	pxy, err := s.BindingSet.ProxyFor(key)
 	return (*BaseSocketEventProxy)(pxy), err
@@ -2857,10 +2853,6 @@ type DatagramSocketService struct {
 	_bindings.BindingSet
 }
 
-func (s *DatagramSocketService) AddWithCtx(impl DatagramSocketWithCtx, c _zx.Channel, onError func(error)) (_bindings.BindingKey, error) {
-	return s.BindingSet.Add(&DatagramSocketWithCtxStub{Impl: impl}, c, onError)
-}
-
 func (s *DatagramSocketService) EventProxyFor(key _bindings.BindingKey) (*DatagramSocketEventProxy, bool) {
 	pxy, err := s.BindingSet.ProxyFor(key)
 	return (*DatagramSocketEventProxy)(pxy), err
@@ -3418,10 +3410,6 @@ type StreamSocketService struct {
 	_bindings.BindingSet
 }
 
-func (s *StreamSocketService) AddWithCtx(impl StreamSocketWithCtx, c _zx.Channel, onError func(error)) (_bindings.BindingKey, error) {
-	return s.BindingSet.Add(&StreamSocketWithCtxStub{Impl: impl}, c, onError)
-}
-
 func (s *StreamSocketService) EventProxyFor(key _bindings.BindingKey) (*StreamSocketEventProxy, bool) {
 	pxy, err := s.BindingSet.ProxyFor(key)
 	return (*StreamSocketEventProxy)(pxy), err
@@ -3570,10 +3558,6 @@ func (s_ *ProviderWithCtxStub) Dispatch(args_ _bindings.DispatchArgs) (_bindings
 
 type ProviderService struct {
 	_bindings.BindingSet
-}
-
-func (s *ProviderService) AddWithCtx(impl ProviderWithCtx, c _zx.Channel, onError func(error)) (_bindings.BindingKey, error) {
-	return s.BindingSet.Add(&ProviderWithCtxStub{Impl: impl}, c, onError)
 }
 
 func (s *ProviderService) EventProxyFor(key _bindings.BindingKey) (*ProviderEventProxy, bool) {
