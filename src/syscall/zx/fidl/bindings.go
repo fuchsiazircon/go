@@ -15,17 +15,6 @@ import (
 
 const prefix = "zx/fidl: "
 
-var (
-	initDispatcherOnce sync.Once
-	// defaultDispatcher is a process-local dispatcher.
-	defaultDispatcher *dispatch.Dispatcher
-)
-
-// Serve is a blocking call to the process-local dispatcher's serve method.
-func Serve() {
-	getDefaultDispatcher().Serve()
-}
-
 type bindingState int32
 
 const (
@@ -62,24 +51,6 @@ type Binding struct {
 
 	// ctx holds this binding's binding key and its dispatcher.
 	ctx context.Context
-}
-
-// Should be called via initDispatcherOnce.
-func initDefaultDispatcher() {
-	disp, err := dispatch.NewDispatcher()
-	if err != nil {
-		panic(prefix + "failed to create dispatcher: " + err.Error())
-	}
-	defaultDispatcher = disp
-}
-
-func getDefaultDispatcher() *dispatch.Dispatcher {
-	initDispatcherOnce.Do(initDefaultDispatcher)
-	return defaultDispatcher
-}
-
-func (b *Binding) Init(errHandler func(error)) error {
-	return b.InitWithDispatcher(getDefaultDispatcher(), errHandler)
 }
 
 func (b *Binding) handler(err error, sigs *zx.PacketSignal) (result dispatch.WaitResult) {
@@ -277,11 +248,6 @@ type BindingSet struct {
 	mu       sync.Mutex
 	nextKey  BindingKey
 	bindings map[BindingKey]*Binding
-}
-
-// Add forwards its arguments to AddToDispatcher with the default dispatcher.
-func (b *BindingSet) Add(s Stub, c zx.Channel, onError func(error)) (BindingKey, error) {
-	return b.AddToDispatcher(s, c, getDefaultDispatcher(), onError)
 }
 
 // AddToDispatcher creates a new Binding, initializes it, and adds it to the

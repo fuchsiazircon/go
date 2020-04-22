@@ -636,10 +636,6 @@ type DeviceService struct {
 	_bindings.BindingSet
 }
 
-func (s *DeviceService) AddWithCtx(impl DeviceWithCtx, c _zx.Channel, onError func(error)) (_bindings.BindingKey, error) {
-	return s.BindingSet.Add(&DeviceWithCtxStub{Impl: impl}, c, onError)
-}
-
 func (s *DeviceService) EventProxyFor(key _bindings.BindingKey) (*DeviceEventProxy, bool) {
 	pxy, err := s.BindingSet.ProxyFor(key)
 	return (*DeviceEventProxy)(pxy), err
