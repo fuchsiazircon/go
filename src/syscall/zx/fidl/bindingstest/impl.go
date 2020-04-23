@@ -1419,15 +1419,6 @@ func (s_ *Test1WithCtxStub) Dispatch(args_ _bindings.DispatchArgs) (_bindings.Me
 	return nil, false, _bindings.ErrUnknownOrdinal
 }
 
-type Test1Service struct {
-	_bindings.BindingSet
-}
-
-func (s *Test1Service) EventProxyFor(key _bindings.BindingKey) (*Test1EventProxy, bool) {
-	pxy, err := s.BindingSet.ProxyFor(key)
-	return (*Test1EventProxy)(pxy), err
-}
-
 type Test1EventProxy _bindings.ChannelProxy
 
 func (p *Test1EventProxy) Surprise(foo string) error {
@@ -1459,15 +1450,6 @@ func (s_ *EthernetDeviceWithCtxStub) Dispatch(args_ _bindings.DispatchArgs) (_bi
 	switch args_.Ordinal {
 	}
 	return nil, false, _bindings.ErrUnknownOrdinal
-}
-
-type EthernetDeviceService struct {
-	_bindings.BindingSet
-}
-
-func (s *EthernetDeviceService) EventProxyFor(key _bindings.BindingKey) (*EthernetDeviceEventProxy, bool) {
-	pxy, err := s.BindingSet.ProxyFor(key)
-	return (*EthernetDeviceEventProxy)(pxy), err
 }
 
 type EthernetDeviceEventProxy _bindings.ChannelProxy
