@@ -11,10 +11,10 @@
 package zxwait
 
 import (
+	"strconv"
 	"sync"
 	"sync/atomic"
 	"syscall/zx"
-
 	_ "unsafe" // for go:linkname
 )
 
@@ -37,6 +37,31 @@ func Wait(handle zx.Handle, signals zx.Signals, timeout zx.Time) (zx.Signals, er
 	}
 	sysWaiterOnce.Do(sysWaiterInit)
 	return sysWaiter.Wait(handle, signals)
+}
+
+func WithRetry(fn func() error, handle zx.Handle, ready, closed zx.Signals) error {
+	signals := ready | closed
+	for {
+		err := fn()
+		if err, ok := err.(*zx.Error); ok && err.Status == zx.ErrShouldWait {
+			obs, err := Wait(
+				handle,
+				signals,
+				zx.TimensecInfinite,
+			)
+			if err != nil {
+				return err
+			}
+			if obs&ready != 0 {
+				continue
+			}
+			if obs&closed != 0 {
+				return &zx.Error{Status: zx.ErrPeerClosed}
+			}
+			panic("unexpected signal mask " + strconv.FormatUint(uint64(obs), 2) + " (expected " + strconv.FormatUint(uint64(signals), 2) + ")")
+		}
+		return err
+	}
 }
 
 //go:linkname gopark runtime.gopark

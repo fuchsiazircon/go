@@ -14,6 +14,7 @@ import (
 	"syscall/zx/dispatch"
 	"syscall/zx/fidl"
 	"syscall/zx/fidl/bindingstest"
+	"syscall/zx/zxwait"
 	"testing"
 )
 
@@ -51,7 +52,7 @@ func TestProxySimple(t *testing.T) {
 	receiver := &fidl.ChannelProxy{Channel: c1}
 	var respb [zx.ChannelMaxMessageBytes]byte
 	var msg []byte
-	if err := fidl.WithRetry(func() error {
+	if err := zxwait.WithRetry(func() error {
 		nb, _, err := receiver.Channel.Read(respb[:], nil, 0)
 		if err == nil {
 			msg = respb[:nb]
@@ -126,7 +127,7 @@ func TestCall(t *testing.T) {
 
 				switch receiver := receiver.(type) {
 				case *fidl.ChannelProxy:
-					if err := fidl.WithRetry(func() error {
+					if err := zxwait.WithRetry(func() error {
 						nb, _, err := receiver.Channel.Read(respb[:], nil, 0)
 						if err == nil {
 							msg = respb[:nb]
@@ -182,7 +183,7 @@ func TestRecv(t *testing.T) {
 		go func() {
 			defer wg.Done()
 			receiver := &fidl.ChannelProxy{Channel: c1}
-			if err := fidl.WithRetry(func() error {
+			if err := zxwait.WithRetry(func() error {
 				return receiver.Recv(ordinal, &message{})
 			}, *receiver.Channel.Handle(), zx.SignalChannelReadable, zx.SignalChannelPeerClosed); err != nil {
 				errors <- err
@@ -300,7 +301,7 @@ func TestConcurrentUseOfChannelProxy(t *testing.T) {
 		for i := 0; i < nMessages; i++ {
 			var respb [zx.ChannelMaxMessageBytes]byte
 			var msg []byte
-			if err := fidl.WithRetry(func() error {
+			if err := zxwait.WithRetry(func() error {
 				nb, _, err := serverChan.Read(respb[:], nil, 0)
 				if err == nil {
 					msg = respb[:nb]

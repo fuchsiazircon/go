@@ -199,7 +199,7 @@ var pkgDeps = map[string][]string{
 	"syscall/zx/net/stack":         {"L0"},
 	"syscall/zx/posix/socket":      {"L0"},
 	"syscall/zx/zxsocket":          {"L0", "strconv", "syscall"},
-	"syscall/zx/zxwait":            {"L0"},
+	"syscall/zx/zxwait":            {"L0", "strconv"},
 
 	"internal/cfg":     {"L0"},
 	"internal/poll":    {"L0", "internal/oserror", "internal/race", "syscall", "time", "unicode/utf16", "unicode/utf8", "internal/syscall/windows", "internal/syscall/unix"},
