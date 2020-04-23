@@ -504,15 +504,6 @@ func (s_ *ConnectivityWithCtxStub) Dispatch(args_ _bindings.DispatchArgs) (_bind
 	return nil, false, _bindings.ErrUnknownOrdinal
 }
 
-type ConnectivityService struct {
-	_bindings.BindingSet
-}
-
-func (s *ConnectivityService) EventProxyFor(key _bindings.BindingKey) (*ConnectivityEventProxy, bool) {
-	pxy, err := s.BindingSet.ProxyFor(key)
-	return (*ConnectivityEventProxy)(pxy), err
-}
-
 type ConnectivityEventProxy _bindings.ChannelProxy
 
 func (p *ConnectivityEventProxy) OnNetworkReachable(reachable bool) error {
@@ -620,15 +611,6 @@ func (s_ *NameLookupWithCtxStub) Dispatch(args_ _bindings.DispatchArgs) (_bindin
 		return &out_, true, err_
 	}
 	return nil, false, _bindings.ErrUnknownOrdinal
-}
-
-type NameLookupService struct {
-	_bindings.BindingSet
-}
-
-func (s *NameLookupService) EventProxyFor(key _bindings.BindingKey) (*NameLookupEventProxy, bool) {
-	pxy, err := s.BindingSet.ProxyFor(key)
-	return (*NameLookupEventProxy)(pxy), err
 }
 
 type NameLookupEventProxy _bindings.ChannelProxy
