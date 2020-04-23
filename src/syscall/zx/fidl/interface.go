@@ -7,7 +7,6 @@
 package fidl
 
 import (
-	"strconv"
 	"sync"
 	"sync/atomic"
 	"syscall/zx"
@@ -128,31 +127,6 @@ func (p *ChannelProxy) IsValid() bool {
 	return p.Channel.Handle().IsValid()
 }
 
-func withRetry(fn func() error, handle zx.Handle, ready, closed zx.Signals) error {
-	signals := ready | closed
-	for {
-		err := fn()
-		if err, ok := err.(*zx.Error); ok && err.Status == zx.ErrShouldWait {
-			obs, err := zxwait.Wait(
-				handle,
-				signals,
-				zx.TimensecInfinite,
-			)
-			if err != nil {
-				return err
-			}
-			if obs&ready != 0 {
-				continue
-			}
-			if obs&closed != 0 {
-				return &zx.Error{Status: zx.ErrPeerClosed}
-			}
-			panic("unexpected signal mask " + strconv.FormatUint(uint64(obs), 2) + " (expected " + strconv.FormatUint(uint64(signals), 2) + ")")
-		}
-		return err
-	}
-}
-
 // Send sends the request over the channel with the specified ordinal
 // without a response.
 func (p *ChannelProxy) Send(ordinal uint64, req Message) error {
@@ -184,7 +158,7 @@ func (p *ChannelProxy) send(txid uint32, ordinal uint64, req Message) error {
 	}
 
 	// Write the encoded bytes to the channel.
-	return withRetry(func() error {
+	return zxwait.WithRetry(func() error {
 		return p.Channel.WriteEtc(respb[:nb], resphd[:nh], 0)
 	}, *p.Channel.Handle(), zx.SignalChannelWritable, zx.SignalChannelPeerClosed)
 }
@@ -226,7 +200,7 @@ func (p *ChannelProxy) handleReadResult(res readResult, ordinal uint64, resp Mes
 
 func (p *ChannelProxy) read(header *MessageHeader, poolBytes []byte, poolHandleInfos []zx.HandleInfo) ([]byte, []zx.HandleInfo, error) {
 	var nb, nh uint32
-	if err := withRetry(func() error {
+	if err := zxwait.WithRetry(func() error {
 		var err error
 		nb, nh, err = p.Channel.ReadEtc(poolBytes[:], poolHandleInfos[:], 0)
 		return err
