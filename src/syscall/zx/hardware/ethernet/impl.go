@@ -663,13 +663,4 @@ func (s_ *DeviceWithCtxStub) Dispatch(args_ _bindings.DispatchArgs) (_bindings.M
 	return nil, false, _bindings.ErrUnknownOrdinal
 }
 
-type DeviceService struct {
-	_bindings.BindingSet
-}
-
-func (s *DeviceService) EventProxyFor(key _bindings.BindingKey) (*DeviceEventProxy, bool) {
-	pxy, err := s.BindingSet.ProxyFor(key)
-	return (*DeviceEventProxy)(pxy), err
-}
-
 type DeviceEventProxy _bindings.ChannelProxy
