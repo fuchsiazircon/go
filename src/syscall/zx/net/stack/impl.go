@@ -1717,15 +1717,6 @@ func (s_ *StackWithCtxStub) Dispatch(args_ _bindings.DispatchArgs) (_bindings.Me
 	return nil, false, _bindings.ErrUnknownOrdinal
 }
 
-type StackService struct {
-	_bindings.BindingSet
-}
-
-func (s *StackService) EventProxyFor(key _bindings.BindingKey) (*StackEventProxy, bool) {
-	pxy, err := s.BindingSet.ProxyFor(key)
-	return (*StackEventProxy)(pxy), err
-}
-
 type StackEventProxy _bindings.ChannelProxy
 
 func (p *StackEventProxy) OnInterfaceStatusChange(info InterfaceStatusChange) error {
@@ -1801,15 +1792,6 @@ func (s_ *LogWithCtxStub) Dispatch(args_ _bindings.DispatchArgs) (_bindings.Mess
 		return &out_, true, err_
 	}
 	return nil, false, _bindings.ErrUnknownOrdinal
-}
-
-type LogService struct {
-	_bindings.BindingSet
-}
-
-func (s *LogService) EventProxyFor(key _bindings.BindingKey) (*LogEventProxy, bool) {
-	pxy, err := s.BindingSet.ProxyFor(key)
-	return (*LogEventProxy)(pxy), err
 }
 
 type LogEventProxy _bindings.ChannelProxy

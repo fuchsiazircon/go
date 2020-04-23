@@ -1958,15 +1958,6 @@ func (s_ *NodeWithCtxStub) Dispatch(args_ _bindings.DispatchArgs) (_bindings.Mes
 	return nil, false, _bindings.ErrUnknownOrdinal
 }
 
-type NodeService struct {
-	_bindings.BindingSet
-}
-
-func (s *NodeService) EventProxyFor(key _bindings.BindingKey) (*NodeEventProxy, bool) {
-	pxy, err := s.BindingSet.ProxyFor(key)
-	return (*NodeEventProxy)(pxy), err
-}
-
 type NodeEventProxy _bindings.ChannelProxy
 
 func (p *NodeEventProxy) OnOpen(s int32, info *NodeInfo) error {
@@ -2614,15 +2605,6 @@ func (s_ *FileWithCtxStub) Dispatch(args_ _bindings.DispatchArgs) (_bindings.Mes
 	return nil, false, _bindings.ErrUnknownOrdinal
 }
 
-type FileService struct {
-	_bindings.BindingSet
-}
-
-func (s *FileService) EventProxyFor(key _bindings.BindingKey) (*FileEventProxy, bool) {
-	pxy, err := s.BindingSet.ProxyFor(key)
-	return (*FileEventProxy)(pxy), err
-}
-
 type FileEventProxy _bindings.ChannelProxy
 
 func (p *FileEventProxy) OnOpen(s int32, info *NodeInfo) error {
@@ -2686,15 +2668,6 @@ func (s_ *DirectoryWatcherWithCtxStub) Dispatch(args_ _bindings.DispatchArgs) (_
 		return nil, false, err_
 	}
 	return nil, false, _bindings.ErrUnknownOrdinal
-}
-
-type DirectoryWatcherService struct {
-	_bindings.BindingSet
-}
-
-func (s *DirectoryWatcherService) EventProxyFor(key _bindings.BindingKey) (*DirectoryWatcherEventProxy, bool) {
-	pxy, err := s.BindingSet.ProxyFor(key)
-	return (*DirectoryWatcherEventProxy)(pxy), err
 }
 
 type DirectoryWatcherEventProxy _bindings.ChannelProxy
@@ -3445,15 +3418,6 @@ func (s_ *DirectoryWithCtxStub) Dispatch(args_ _bindings.DispatchArgs) (_binding
 		return &out_, true, err_
 	}
 	return nil, false, _bindings.ErrUnknownOrdinal
-}
-
-type DirectoryService struct {
-	_bindings.BindingSet
-}
-
-func (s *DirectoryService) EventProxyFor(key _bindings.BindingKey) (*DirectoryEventProxy, bool) {
-	pxy, err := s.BindingSet.ProxyFor(key)
-	return (*DirectoryEventProxy)(pxy), err
 }
 
 type DirectoryEventProxy _bindings.ChannelProxy
@@ -4364,15 +4328,6 @@ func (s_ *DirectoryAdminWithCtxStub) Dispatch(args_ _bindings.DispatchArgs) (_bi
 		return &out_, true, err_
 	}
 	return nil, false, _bindings.ErrUnknownOrdinal
-}
-
-type DirectoryAdminService struct {
-	_bindings.BindingSet
-}
-
-func (s *DirectoryAdminService) EventProxyFor(key _bindings.BindingKey) (*DirectoryAdminEventProxy, bool) {
-	pxy, err := s.BindingSet.ProxyFor(key)
-	return (*DirectoryAdminEventProxy)(pxy), err
 }
 
 type DirectoryAdminEventProxy _bindings.ChannelProxy
