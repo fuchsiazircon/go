@@ -7,11 +7,9 @@
 package fidl_test
 
 import (
-	"fmt"
 	"math/rand"
 	"sync"
 	"syscall/zx"
-	"syscall/zx/dispatch"
 	"syscall/zx/fidl"
 	"syscall/zx/fidl/bindingstest"
 	"syscall/zx/zxwait"
@@ -39,48 +37,26 @@ func TestProxySimple(t *testing.T) {
 	defer c1.Close()
 
 	var wg sync.WaitGroup
+	defer wg.Wait()
+
 	wg.Add(1)
 	go func() {
 		defer wg.Done()
 		sender := &fidl.ChannelProxy{Channel: c0}
-		var resp message
-		if err := sender.Call(1, &message{}, &resp); err != nil {
+		if err := sender.Call(1, &message{}, &message{}); err != nil {
 			t.Error(err)
 		}
 	}()
 
-	receiver := &fidl.ChannelProxy{Channel: c1}
-	var respb [zx.ChannelMaxMessageBytes]byte
-	var msg []byte
-	if err := zxwait.WithRetry(func() error {
-		nb, _, err := receiver.Channel.Read(respb[:], nil, 0)
-		if err == nil {
-			msg = respb[:nb]
-		}
-		return err
-	}, *receiver.Channel.Handle(), zx.SignalChannelReadable, zx.SignalChannelPeerClosed); err != nil {
+	if err := serve(c1); err != nil {
 		t.Fatal(err)
 	}
-	var header fidl.MessageHeader
-	if _, _, err := fidl.Unmarshal(msg, nil, &header); err != nil {
-		t.Fatal(err)
-	}
-	cnb, _, err := fidl.MarshalHeaderThenMessage(&header, &message{}, respb[:], nil)
-	if err != nil {
-		t.Fatal(err)
-	}
-	if err := receiver.Channel.Write(respb[:cnb], nil, 0); err != nil {
-		t.Fatal(err)
-	}
-
-	wg.Wait()
 }
 
 func TestCallReturnsError(t *testing.T) {
 	var c zx.Channel // Invalid channel.
 	sender := &fidl.ChannelProxy{Channel: c}
-	var resp message
-	err := sender.Call(1, &message{}, &resp)
+	err := sender.Call(1, &message{}, &message{})
 	if err == nil {
 		t.Fatalf("expected ErrBadHandle error")
 	} else if zerr, ok := err.(*zx.Error); !ok || zerr.Status != zx.ErrBadHandle {
@@ -98,95 +74,58 @@ func TestCall(t *testing.T) {
 	}
 	defer c0.Close()
 	defer c1.Close()
-	for _, proxies := range [][2]fidl.Proxy{
-		{&fidl.ChannelProxy{Channel: c0}, &fidl.ChannelProxy{Channel: c1}},
-	} {
-		sender, receiver := proxies[0], proxies[1]
-		t.Run(fmt.Sprintf("%T", sender), func(t *testing.T) {
-			var wg sync.WaitGroup
-			// Spin up |concurrency| senders, each sending |numMessages|.
-			for i := 0; i < concurrency; i++ {
-				wg.Add(1)
-				go func() {
-					defer wg.Done()
-					for i := 0; i < numMessages; i++ {
-						ordinal := rand.Uint64()
 
-						var resp message
-						if err := sender.Call(ordinal, &message{}, &resp); err != nil {
-							t.Error(err)
-						}
-					}
-				}()
-			}
+	var wg sync.WaitGroup
+	defer wg.Wait()
 
-			//.Echo the |concurrency*numMessages| messages sent by the senders above.
-			for i := 0; i < concurrency*numMessages; i++ {
-				var respb [zx.ChannelMaxMessageBytes]byte
-				var msg []byte
+	sender := fidl.ChannelProxy{Channel: c0}
+	// Spin up |concurrency| senders, each sending |numMessages|.
+	for i := 0; i < concurrency; i++ {
+		wg.Add(1)
+		go func() {
+			defer wg.Done()
+			for i := 0; i < numMessages; i++ {
+				ordinal := rand.Uint64()
 
-				switch receiver := receiver.(type) {
-				case *fidl.ChannelProxy:
-					if err := zxwait.WithRetry(func() error {
-						nb, _, err := receiver.Channel.Read(respb[:], nil, 0)
-						if err == nil {
-							msg = respb[:nb]
-						}
-						return err
-					}, *receiver.Channel.Handle(), zx.SignalChannelReadable, zx.SignalChannelPeerClosed); err != nil {
-						t.Fatal(err)
-					}
-
-				default:
-					panic(fmt.Sprintf("unknown type %T", receiver))
-				}
-
-				var header fidl.MessageHeader
-				if _, _, err := fidl.Unmarshal(msg, nil, &header); err != nil {
-					t.Fatal(err)
-				}
-				cnb, _, err := fidl.MarshalHeaderThenMessage(&header, &message{}, respb[:], nil)
-				if err != nil {
-					t.Fatal(err)
-				}
-
-				switch receiver := receiver.(type) {
-				case *fidl.ChannelProxy:
-					if err := receiver.Channel.Write(respb[:cnb], nil, 0); err != nil {
-						t.Fatal(err)
-					}
-
-				default:
-					panic(fmt.Sprintf("unknown type %T", receiver))
+				if err := sender.Call(ordinal, &message{}, &message{}); err != nil {
+					t.Error(err)
 				}
 			}
+		}()
+	}
 
-			wg.Wait()
-		})
+	//.Echo the |concurrency*numMessages| messages sent by the senders above.
+	for i := 0; i < concurrency*numMessages; i++ {
+		if err := serve(c1); err != nil {
+			t.Fatal(err)
+		}
 	}
 }
 
 func TestRecv(t *testing.T) {
-	n := 100
+	const n = 100
 	c0, c1, err := zx.NewChannel(0)
 	if err != nil {
 		t.Fatal(err)
 	}
 	defer c0.Close()
 	defer c1.Close()
-	var ordinal uint64 = 1
 
-	errors := make(chan error, 1)
+	const ordinal uint64 = 1
+
 	var wg sync.WaitGroup
+	defer wg.Wait()
+
 	for i := 0; i < n; i++ {
 		wg.Add(1)
 		go func() {
 			defer wg.Done()
+
 			receiver := &fidl.ChannelProxy{Channel: c1}
 			if err := zxwait.WithRetry(func() error {
 				return receiver.Recv(ordinal, &message{})
 			}, *receiver.Channel.Handle(), zx.SignalChannelReadable, zx.SignalChannelPeerClosed); err != nil {
-				errors <- err
+				t.Error(err)
 			}
 		}()
 	}
@@ -196,12 +135,6 @@ func TestRecv(t *testing.T) {
 		if err := sender.Send(ordinal, &message{}); err != nil {
 			t.Fatal(err)
 		}
-	}
-
-	wg.Wait()
-	close(errors)
-	for err := range errors {
-		t.Fatal(err)
 	}
 }
 
@@ -284,8 +217,8 @@ func TestMagicNumberCheck(t *testing.T) {
 }
 
 func TestConcurrentUseOfChannelProxy(t *testing.T) {
-	nEvents := 1000
-	nMessages := 1000
+	const nEvents = 500
+	const nMessages = 500
 
 	clientChan, serverChan, err := zx.NewChannel(0)
 	if err != nil {
@@ -299,28 +232,7 @@ func TestConcurrentUseOfChannelProxy(t *testing.T) {
 	go func() {
 		defer wg.Done()
 		for i := 0; i < nMessages; i++ {
-			var respb [zx.ChannelMaxMessageBytes]byte
-			var msg []byte
-			if err := zxwait.WithRetry(func() error {
-				nb, _, err := serverChan.Read(respb[:], nil, 0)
-				if err == nil {
-					msg = respb[:nb]
-				}
-				return err
-			}, *serverChan.Handle(), zx.SignalChannelReadable, zx.SignalChannelPeerClosed); err != nil {
-				t.Fatal(err)
-			}
-
-			var header fidl.MessageHeader
-			if _, _, err := fidl.Unmarshal(msg, nil, &header); err != nil {
-				t.Fatal(err)
-			}
-			cnb, _, err := fidl.MarshalHeaderThenMessage(&header, &message{}, respb[:], nil)
-			if err != nil {
-				t.Fatal(err)
-			}
-
-			if err := serverChan.Write(respb[:cnb], nil, 0); err != nil {
+			if err := serve(serverChan); err != nil {
 				t.Fatal(err)
 			}
 		}
@@ -362,103 +274,32 @@ func TestConcurrentUseOfChannelProxy(t *testing.T) {
 	wg.Wait()
 }
 
-var _ bindingstest.Test1WithCtx = (*test1ServiceImpl)(nil)
+func serve(ch zx.Channel) error {
+	var respb [zx.ChannelMaxMessageBytes]byte
 
-type test1ServiceImpl struct {
-	echoStub func(fidl.Context, *string) (*string, error)
-}
-
-func (impl *test1ServiceImpl) Echo(ctx fidl.Context, in *string) (*string, error) {
-	return impl.echoStub(ctx, in)
-}
-
-func (*test1ServiceImpl) NoResponse(fidl.Context) error {
-	panic("not implemented")
-}
-
-func (*test1ServiceImpl) EmptyResponse(fidl.Context) error {
-	panic("not implemented")
-}
-
-func (*test1ServiceImpl) EchoHandleRights(fidl.Context, zx.Port) (uint32, error) {
-	panic("not implemented")
-}
-
-func TestConcurrentDispatch(t *testing.T) {
-	sema := make(chan struct{})
-	d1, ti1 := newEchoImpl(t, func(ctx fidl.Context, s *string) (*string, error) {
-		sema <- struct{}{}
-		<-sema
-		return s, nil
-	})
-	d2, ti2 := newEchoImpl(t, func(ctx fidl.Context, s *string) (*string, error) {
-		return s, nil
-	})
-	ds := []*dispatch.Dispatcher{d1, d2}
-	var wg sync.WaitGroup
-	for _, d := range ds {
-		d := d
-		wg.Add(1)
-		go func() {
-			d.Serve()
-			wg.Done()
-		}()
+	var header fidl.MessageHeader
+	var msg message
+	if err := zxwait.WithRetry(func() error {
+		nb, _, err := ch.Read(respb[:], nil, 0)
+		if err != nil {
+			return err
+		}
+		if err := fidl.UnmarshalHeaderThenMessage(respb[:nb], nil, &header, &msg); err != nil {
+			return err
+		}
+		return nil
+	}, *ch.Handle(), zx.SignalChannelReadable, zx.SignalChannelPeerClosed); err != nil {
+		return err
 	}
 
-	type result struct {
-		got *string
-		err error
-	}
-	want := "hello"
-	results := make(chan result)
-	go func() {
-		got, err := ti1.Echo(nil, &want)
-		results <- result{got: got, err: err}
-	}()
-	// Synchronize with ti1, ensuring it is scheduled and blocked.
-	<-sema
-	// Before we send on sema, observe that ti2.Echo returns.
-	got, err := ti2.Echo(nil, &want)
+	cnb, _, err := fidl.MarshalHeaderThenMessage(&header, &msg, respb[:], nil)
 	if err != nil {
-		t.Fatal(err)
+		return err
 	}
-	if *got != want {
-		t.Fatalf("got = %s, want = %s", *got, want)
-	}
-	// Unblock ti1.
-	sema <- struct{}{}
 
-	// Observe that ti1.Echo returns.
-	res := <-results
-	close(results)
-	if res.err != nil {
-		t.Fatalf("failed to call ti1.Echo: %s", res.err)
+	if err := ch.Write(respb[:cnb], nil, 0); err != nil {
+		return err
 	}
-	if got := *res.got; got != want {
-		t.Fatalf("got = %s, want = %s", got, want)
-	}
-	for _, d := range ds {
-		d.Close()
-	}
-	wg.Wait()
-}
 
-func newEchoImpl(t *testing.T, echoStub func(ctx fidl.Context, s *string) (*string, error)) (*dispatch.Dispatcher, *bindingstest.Test1WithCtxInterface) {
-	t.Helper()
-	d, err := dispatch.NewDispatcher()
-	if err != nil {
-		t.Fatal(err)
-	}
-	var service bindingstest.Test1Service
-	req, ti, err := bindingstest.NewTest1WithCtxInterfaceRequest()
-	if err != nil {
-		t.Fatal(err)
-	}
-	stub := &bindingstest.Test1WithCtxStub{Impl: &test1ServiceImpl{
-		echoStub: echoStub,
-	}}
-	service.AddToDispatcher(stub, req.Channel, d, func(err error) {
-		t.Fatal(err)
-	})
-	return d, ti
+	return nil
 }

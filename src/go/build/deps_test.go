@@ -62,7 +62,6 @@ var pkgDeps = map[string][]string{
 		"internal/reflectlite",
 
 		"syscall/zx",
-		"syscall/zx/dispatch",
 		"syscall/zx/fdio",
 		"syscall/zx/fidl",
 		"syscall/zx/hardware/ethernet",
@@ -185,7 +184,6 @@ var pkgDeps = map[string][]string{
 	},
 
 	"syscall/zx":                   {"L0", "internal/oserror"},
-	"syscall/zx/dispatch":          {"L0", "strconv"},
 	"syscall/zx/fdio":              {"L0"},
 	"syscall/zx/fidl":              {"L0", "math", "reflect", "strconv", "strings", "unicode/utf8"},
 	"syscall/zx/fidl/bindingstest": {"L0"},
