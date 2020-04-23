@@ -2229,15 +2229,6 @@ func (s_ *BaseSocketWithCtxStub) Dispatch(args_ _bindings.DispatchArgs) (_bindin
 	return nil, false, _bindings.ErrUnknownOrdinal
 }
 
-type BaseSocketService struct {
-	_bindings.BindingSet
-}
-
-func (s *BaseSocketService) EventProxyFor(key _bindings.BindingKey) (*BaseSocketEventProxy, bool) {
-	pxy, err := s.BindingSet.ProxyFor(key)
-	return (*BaseSocketEventProxy)(pxy), err
-}
-
 type BaseSocketEventProxy _bindings.ChannelProxy
 
 func (p *BaseSocketEventProxy) OnOpen(s int32, info *fuchsiaio.NodeInfo) error {
@@ -2849,15 +2840,6 @@ func (s_ *DatagramSocketWithCtxStub) Dispatch(args_ _bindings.DispatchArgs) (_bi
 	return nil, false, _bindings.ErrUnknownOrdinal
 }
 
-type DatagramSocketService struct {
-	_bindings.BindingSet
-}
-
-func (s *DatagramSocketService) EventProxyFor(key _bindings.BindingKey) (*DatagramSocketEventProxy, bool) {
-	pxy, err := s.BindingSet.ProxyFor(key)
-	return (*DatagramSocketEventProxy)(pxy), err
-}
-
 type DatagramSocketEventProxy _bindings.ChannelProxy
 
 func (p *DatagramSocketEventProxy) OnOpen(s int32, info *fuchsiaio.NodeInfo) error {
@@ -3406,15 +3388,6 @@ func (s_ *StreamSocketWithCtxStub) Dispatch(args_ _bindings.DispatchArgs) (_bind
 	return nil, false, _bindings.ErrUnknownOrdinal
 }
 
-type StreamSocketService struct {
-	_bindings.BindingSet
-}
-
-func (s *StreamSocketService) EventProxyFor(key _bindings.BindingKey) (*StreamSocketEventProxy, bool) {
-	pxy, err := s.BindingSet.ProxyFor(key)
-	return (*StreamSocketEventProxy)(pxy), err
-}
-
 type StreamSocketEventProxy _bindings.ChannelProxy
 
 func (p *StreamSocketEventProxy) OnOpen(s int32, info *fuchsiaio.NodeInfo) error {
@@ -3554,15 +3527,6 @@ func (s_ *ProviderWithCtxStub) Dispatch(args_ _bindings.DispatchArgs) (_bindings
 		return &out_, true, err_
 	}
 	return nil, false, _bindings.ErrUnknownOrdinal
-}
-
-type ProviderService struct {
-	_bindings.BindingSet
-}
-
-func (s *ProviderService) EventProxyFor(key _bindings.BindingKey) (*ProviderEventProxy, bool) {
-	pxy, err := s.BindingSet.ProxyFor(key)
-	return (*ProviderEventProxy)(pxy), err
 }
 
 type ProviderEventProxy _bindings.ChannelProxy

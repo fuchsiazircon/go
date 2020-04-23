@@ -57,10 +57,6 @@ group("go_runtime") {
   public_deps = [ ":makefuchsia(${target_toolchain})" ]
 }
 
-go_test("go_dispatch_test") {
-  gopackages = [ "syscall/zx/dispatch" ]
-}
-
 go_test("go_exec_test") {
   gopackages = [ "os/exec" ]
 }
@@ -95,7 +91,6 @@ group("exec_test_deps") {
 test_package("go_stdlib_tests") {
   deps = [
     ":exec_test_deps",
-    ":go_dispatch_test",
     ":go_exec_test",
     ":go_net_test",
     ":go_os_test",
@@ -105,10 +100,6 @@ test_package("go_stdlib_tests") {
   ]
 
   tests = [
-    {
-      name = "go_dispatch_test"
-      environments = [ qemu_env ]
-    },
     {
       name = "go_exec_test"
       environments = [ qemu_env ]
