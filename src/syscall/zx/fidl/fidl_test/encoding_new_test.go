@@ -223,6 +223,17 @@ func TestFlexibleXUnionWithUnknownData(t *testing.T) {
 	if !bytes.Equal(message.Xu.I_unknownData, input[24:32]) {
 		t.Fatalf("I_unknownData expected=%v, actual=%v", input[24:32], message.Xu.I_unknownData)
 	}
+
+	data := make([]byte, 64)
+	_, _, err = Marshal(&message, data, nil)
+	if err == nil {
+		t.Fatalf("Successfully marshaled an unknown union")
+	}
+
+	errCode := err.(ValidationError).Code()
+	if errCode != ErrInvalidXUnionTag {
+		t.Fatalf("Marshal() returned %d", errCode)
+	}
 }
 
 type example struct {
