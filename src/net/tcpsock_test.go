@@ -518,7 +518,7 @@ func TestTCPReadWriteAllocs(t *testing.T) {
 	var want float64
 	// TODO(tamird/dhobsd): reduce allocations.
 	if runtime.GOOS == "fuchsia" {
-		want = 2
+		want = 4
 	}
 
 	var buf [128]byte

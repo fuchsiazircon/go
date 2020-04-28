@@ -83,12 +83,6 @@ type waitingG struct {
 
 	g uintptr
 
-	// handle is the handle on which the g is waiting for a signal. It is
-	// always manipulated under the waiter's lock; before unparking the g,
-	// it is set to the sentinel value zx.HandleInvalid to protect against
-	// double unparking (can happen when local handles are closed).
-	handle zx.Handle
-
 	obs zx.Signals
 }
 
@@ -104,6 +98,8 @@ type waiter struct {
 		sync.Mutex
 		free []*waitingG
 		all  []*waitingG
+
+		allByHandle map[zx.Handle]map[*waitingG]struct{}
 	}
 }
 
@@ -112,12 +108,13 @@ func init() {
 	if err != nil {
 		panic(err) // misuse of system call, no useful recovery
 	}
-	sysWaiter = &waiter{port: port}
+	sysWaiter.port = port
+	sysWaiter.mu.allByHandle = make(map[zx.Handle]map[*waitingG]struct{})
 	zx.SetZXWaitCloseFn(sysWaiter.close)
 }
 
 var sysWaiterOnce sync.Once
-var sysWaiter *waiter
+var sysWaiter waiter
 
 func sysWaiterInit() {
 	go sysWaiter.dequeue()
@@ -153,21 +150,19 @@ func (w *waiter) dequeue() {
 func (w *waiter) close(handle zx.Handle) error {
 	w.mu.Lock()
 	defer w.mu.Unlock()
-	for _, waiting := range w.mu.all {
-		if waiting.handle == handle {
-			switch status := zx.Sys_port_cancel(zx.Handle(w.port), waiting.handle, waiting.key); status {
-			case zx.ErrOk:
-				if err := w.port.Queue(&zx.Packet{Hdr: zx.PacketHeader{
-					Key:  waiting.key,
-					Type: zx.PortPacketTypeUser,
-				}}); err != nil {
-					return err
-				}
-			case zx.ErrNotFound:
-				// Nobody is waiting, no need to notify.
-			default:
-				return &zx.Error{Status: status, Text: "zx.Port.Cancel"}
+	for waiting := range w.mu.allByHandle[handle] {
+		switch status := zx.Sys_port_cancel(zx.Handle(w.port), handle, waiting.key); status {
+		case zx.ErrOk:
+			if err := w.port.Queue(&zx.Packet{Hdr: zx.PacketHeader{
+				Key:  waiting.key,
+				Type: zx.PortPacketTypeUser,
+			}}); err != nil {
+				return err
 			}
+		case zx.ErrNotFound:
+			// Nobody is waiting, no need to notify.
+		default:
+			return &zx.Error{Status: status, Text: "zx.Port.Cancel"}
 		}
 	}
 	return nil
@@ -189,13 +184,22 @@ func (w *waiter) Wait(handle zx.Handle, signals zx.Signals) (zx.Signals, error) 
 		waiting = w.mu.free[len(w.mu.free)-1]
 		w.mu.free = w.mu.free[:len(w.mu.free)-1]
 	}
-	waiting.handle = handle
+	m, ok := w.mu.allByHandle[handle]
+	if !ok {
+		m = make(map[*waitingG]struct{})
+		w.mu.allByHandle[handle] = m
+	}
+	m[waiting] = struct{}{}
 	w.mu.Unlock()
 
 	atomic.StoreUintptr(&waiting.g, preparingG)
 
 	defer func() {
 		w.mu.Lock()
+		delete(m, waiting)
+		if len(m) == 0 {
+			delete(w.mu.allByHandle, handle)
+		}
 		w.mu.free = append(w.mu.free, waiting)
 		w.mu.Unlock()
 	}()
