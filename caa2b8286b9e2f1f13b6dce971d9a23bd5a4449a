@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "71da5f1f_49e05d07",
+        "filename": "src/syscall/zx/zxwait/zxwait.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 117,
+      "author": {
+        "id": 46390
+      },
+      "writtenOn": "2020-04-29T15:11:33Z",
+      "side": 1,
+      "message": "what\u0027s the motivation behind making this a value? now it\u0027s possible for someone to accidentally copy the mutex",
+      "range": {
+        "startLine": 117,
+        "startChar": 14,
+        "endLine": 117,
+        "endChar": 20
+      },
+      "revId": "caa2b8286b9e2f1f13b6dce971d9a23bd5a4449a",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    }
+  ]
+}
