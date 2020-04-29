@@ -13,7 +13,6 @@ import (
 	"syscall/zx"
 	"syscall/zx/zxwait"
 	"testing"
-	"time"
 )
 
 func TestWaitPreexisting(t *testing.T) {
@@ -205,13 +204,7 @@ func TestWait_LocalCloseRace(t *testing.T) {
 					return fmt.Errorf("failed to close event: %w", err)
 				}
 
-				const timeout = time.Second
-				select {
-				case err := <-ch:
-					return err
-				case <-time.After(timeout):
-					return fmt.Errorf("zxwait timed out after %s", timeout)
-				}
+				return <-ch
 			}(); err != nil {
 				t.Error(err)
 			}
@@ -237,31 +230,12 @@ func TestWait_LocalCloseRace(t *testing.T) {
 					return fmt.Errorf("failed to signal event: %w", err)
 				}
 
-				// Wait in another goroutine to avoid deadlock, which was possible
-				// before this bug was fixed.
-				//
-				// Buffer the channel to avoid leaking a goroutine in the error case.
-				ch := make(chan error, 1)
-				go func() {
-					ch <- func() error {
-						obs, err := zxwait.Wait(event, zx.SignalUser1, zx.TimensecInfinite)
-						if err != nil {
-							return fmt.Errorf("failed to zxwait: %w", err)
-						}
-						if obs != zx.SignalUser1 {
-							return fmt.Errorf("got zxwait.Wait(..., %b, ...) = %b", zx.SignalUser1, obs)
-						}
-						return nil
-					}()
-				}()
-				const timeout = time.Second
-				select {
-				case err := <-ch:
-					if err != nil {
-						return err
-					}
-				case <-time.After(timeout):
-					return fmt.Errorf("zxwait timed out after %s", timeout)
+				obs, err := zxwait.Wait(event, zx.SignalUser1, zx.TimensecInfinite)
+				if err != nil {
+					return fmt.Errorf("failed to zxwait: %w", err)
+				}
+				if obs != zx.SignalUser1 {
+					return fmt.Errorf("got zxwait.Wait(..., %b, ...) = %b", zx.SignalUser1, obs)
 				}
 
 				if err := event.Close(); err != nil {

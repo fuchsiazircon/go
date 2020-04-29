@@ -147,7 +147,7 @@ func (w *waiter) dequeue() {
 	}
 }
 
-func (w *waiter) close(handle zx.Handle) error {
+func (w *waiter) close(handle zx.Handle, cb func(zx.Handle) error) error {
 	w.mu.Lock()
 	defer w.mu.Unlock()
 	for waiting := range w.mu.allByHandle[handle] {
@@ -165,7 +165,7 @@ func (w *waiter) close(handle zx.Handle) error {
 			return &zx.Error{Status: status, Text: "zx.Port.Cancel"}
 		}
 	}
-	return nil
+	return cb(handle)
 }
 
 // Wait waits for signals on handle.
@@ -184,15 +184,17 @@ func (w *waiter) Wait(handle zx.Handle, signals zx.Signals) (zx.Signals, error) 
 		waiting = w.mu.free[len(w.mu.free)-1]
 		w.mu.free = w.mu.free[:len(w.mu.free)-1]
 	}
+	waiting.g = preparingG
 	m, ok := w.mu.allByHandle[handle]
 	if !ok {
 		m = make(map[*waitingG]struct{})
 		w.mu.allByHandle[handle] = m
 	}
 	m[waiting] = struct{}{}
+	// waiting must be fully initialized before a wakeup in dequeue is possible -
+	// after the call to wait_async and when the mutex is not held.
+	err := w.port.WaitAsync(handle, waiting.key, signals, zx.PortWaitAsyncOnce)
 	w.mu.Unlock()
-
-	atomic.StoreUintptr(&waiting.g, preparingG)
 
 	defer func() {
 		w.mu.Lock()
@@ -204,7 +206,7 @@ func (w *waiter) Wait(handle zx.Handle, signals zx.Signals) (zx.Signals, error) 
 		w.mu.Unlock()
 	}()
 
-	if err := w.port.WaitAsync(handle, waiting.key, signals, zx.PortWaitAsyncOnce); err != nil {
+	if err != nil {
 		return 0, err
 	}
 
@@ -214,12 +216,12 @@ func (w *waiter) Wait(handle zx.Handle, signals zx.Signals) (zx.Signals, error) 
 
 	obs := waiting.obs
 
-	var err error
-	if obs == zx.SignalHandleClosed {
-		err = &zx.Error{Status: zx.ErrCanceled, Text: "zxwait.Wait"}
-	}
-
-	return obs, err
+	return obs, func() error {
+		if obs == zx.SignalHandleClosed {
+			return &zx.Error{Status: zx.ErrCanceled, Text: "zxwait.Wait"}
+		}
+		return nil
+	}()
 }
 
 // unlockf is passed as a callback to gopark.
