@@ -8,6 +8,7 @@ package zxwait_test
 
 import (
 	"fmt"
+	"log"
 	"runtime"
 	"sync"
 	"syscall/zx"
@@ -81,6 +82,14 @@ func TestWait(t *testing.T) {
 		if obs, want := waitResult.obs, zx.Signals(zx.SignalChannelReadable|zx.SignalChannelWritable); obs != want {
 			t.Errorf("%d: got obs = %b, want = %b", i, obs, want)
 		}
+	}
+}
+
+func init() {
+	log.SetFlags(log.Lshortfile)
+
+	zxwait.AfterFunc = func(d int64, f func()) func() bool {
+		return time.AfterFunc(time.Duration(d), f).Stop
 	}
 }
 

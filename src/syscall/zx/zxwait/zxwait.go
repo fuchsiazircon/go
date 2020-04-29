@@ -11,6 +11,7 @@
 package zxwait
 
 import (
+	"bytes"
 	"strconv"
 	"sync"
 	"sync/atomic"
@@ -69,6 +70,8 @@ func gopark(unlockf func(g uintptr, waiting *waitingG) bool, waitng *waitingG, r
 
 //go:linkname goready runtime.goready
 func goready(g uintptr, traceskip int)
+
+var AfterFunc func(int64, func()) func() bool
 
 const preparingG = 1
 
@@ -148,24 +151,37 @@ func (w *waiter) dequeue() {
 }
 
 func (w *waiter) close(handle zx.Handle, cb func(zx.Handle) error) error {
-	w.mu.Lock()
-	defer w.mu.Unlock()
-	for waiting := range w.mu.allByHandle[handle] {
-		switch status := zx.Sys_port_cancel(zx.Handle(w.port), handle, waiting.key); status {
-		case zx.ErrOk:
-			if err := w.port.Queue(&zx.Packet{Hdr: zx.PacketHeader{
-				Key:  waiting.key,
-				Type: zx.PortPacketTypeUser,
-			}}); err != nil {
-				return err
+	var b bytes.Buffer
+	b.WriteString("closing ")
+	b.WriteString(strconv.FormatUint(uint64(handle), 10))
+	b.WriteByte(':')
+	err := func() error {
+		w.mu.Lock()
+		defer w.mu.Unlock()
+		for waiting := range w.mu.allByHandle[handle] {
+			status := zx.Sys_port_cancel(zx.Handle(w.port), handle, waiting.key)
+			b.WriteByte('\n')
+			b.WriteString(strconv.FormatUint(waiting.key, 10))
+			b.WriteByte('=')
+			b.WriteString(status.String())
+			switch status {
+			case zx.ErrOk:
+				if err := w.port.Queue(&zx.Packet{Hdr: zx.PacketHeader{
+					Key:  waiting.key,
+					Type: zx.PortPacketTypeUser,
+				}}); err != nil {
+					return err
+				}
+			case zx.ErrNotFound:
+				// Nobody is waiting, no need to notify.
+			default:
+				return &zx.Error{Status: status, Text: "zx.Port.Cancel"}
 			}
-		case zx.ErrNotFound:
-			// Nobody is waiting, no need to notify.
-		default:
-			return &zx.Error{Status: status, Text: "zx.Port.Cancel"}
 		}
-	}
-	return cb(handle)
+		return cb(handle)
+	}()
+	println(b.String())
+	return err
 }
 
 // Wait waits for signals on handle.
@@ -193,6 +209,7 @@ func (w *waiter) Wait(handle zx.Handle, signals zx.Signals) (zx.Signals, error) 
 	m[waiting] = struct{}{}
 	err := w.port.WaitAsync(handle, waiting.key, signals, zx.PortWaitAsyncOnce)
 	w.mu.Unlock()
+	println("handle", strconv.FormatUint(uint64(handle), 10), "key", strconv.FormatUint(waiting.key, 10), ": ", err)
 
 	defer func() {
 		w.mu.Lock()
@@ -208,11 +225,15 @@ func (w *waiter) Wait(handle zx.Handle, signals zx.Signals) (zx.Signals, error) 
 		return 0, err
 	}
 
-	t := AfterFunc(10*1000*1000*1000, func() { Printf("hang on %d/%d", handle, waiting.key) })
+	t := AfterFunc(10*1000*1000*1000, func() {
+		println("hang on", strconv.FormatUint(uint64(handle), 10), strconv.FormatUint(waiting.key, 10))
+	})
 
 	const waitReasonIOWait = 2
 	const traceEvGoBlockSelect = 24
 	gopark(w.unlockf, waiting, waitReasonIOWait, traceEvGoBlockSelect, 0)
+
+	t()
 
 	obs := waiting.obs
 
