@@ -70,6 +70,9 @@ func gopark(unlockf func(g uintptr, waiting *waitingG) bool, waitng *waitingG, r
 //go:linkname goready runtime.goready
 func goready(g uintptr, traceskip int)
 
+var AfterFunc func(int64, func()) func() bool
+var Printf func(string, ...interface{})
+
 const preparingG = 1
 
 // waitingG is used to track a parked g waiting for a signal.
@@ -151,7 +154,9 @@ func (w *waiter) close(handle zx.Handle, cb func(zx.Handle) error) error {
 	w.mu.Lock()
 	defer w.mu.Unlock()
 	for waiting := range w.mu.allByHandle[handle] {
-		switch status := zx.Sys_port_cancel(zx.Handle(w.port), handle, waiting.key); status {
+		status := zx.Sys_port_cancel(zx.Handle(w.port), handle, waiting.key)
+		Printf("canceled %d/%d: %s", handle, waiting.key, status)
+		switch status {
 		case zx.ErrOk:
 			if err := w.port.Queue(&zx.Packet{Hdr: zx.PacketHeader{
 				Key:  waiting.key,
@@ -165,6 +170,7 @@ func (w *waiter) close(handle zx.Handle, cb func(zx.Handle) error) error {
 			return &zx.Error{Status: status, Text: "zx.Port.Cancel"}
 		}
 	}
+	Printf("closing %d", handle)
 	return cb(handle)
 }
 
@@ -191,6 +197,7 @@ func (w *waiter) Wait(handle zx.Handle, signals zx.Signals) (zx.Signals, error) 
 	}
 	m[waiting] = struct{}{}
 	err := w.port.WaitAsync(handle, waiting.key, signals, zx.PortWaitAsyncOnce)
+	Printf("waiting %d/%d: %v", handle, waiting.key, err)
 	w.mu.Unlock()
 
 	defer func() {
@@ -207,11 +214,15 @@ func (w *waiter) Wait(handle zx.Handle, signals zx.Signals) (zx.Signals, error) 
 		return 0, err
 	}
 
+	t := AfterFunc(10*1000*1000*1000, func() { Printf("hang on %d/%d", handle, waiting.key) })
+
 	atomic.StoreUintptr(&waiting.g, preparingG)
 
 	const waitReasonIOWait = 2
 	const traceEvGoBlockSelect = 24
 	gopark(w.unlockf, waiting, waitReasonIOWait, traceEvGoBlockSelect, 0)
+
+	t()
 
 	obs := waiting.obs
 
