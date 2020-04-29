@@ -22,6 +22,30 @@
       "revId": "caa2b8286b9e2f1f13b6dce971d9a23bd5a4449a",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e5a9d1bf_3ec1ba5e",
+        "filename": "src/syscall/zx/zxwait/zxwait.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 117,
+      "author": {
+        "id": 30935
+      },
+      "writtenOn": "2020-04-29T16:38:34Z",
+      "side": 1,
+      "message": "who? it\u0027s unexported and go vet should cover this. i\u0027d rather get vet errors if this is aliased, wouldn\u0027t you?",
+      "parentUuid": "71da5f1f_49e05d07",
+      "range": {
+        "startLine": 117,
+        "startChar": 14,
+        "endLine": 117,
+        "endChar": 20
+      },
+      "revId": "caa2b8286b9e2f1f13b6dce971d9a23bd5a4449a",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
     }
   ]
 }
