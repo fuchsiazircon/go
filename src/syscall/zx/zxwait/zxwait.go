@@ -147,7 +147,7 @@ func (w *waiter) dequeue() {
 	}
 }
 
-func (w *waiter) close(handle zx.Handle) error {
+func (w *waiter) close(handle zx.Handle, cb func(zx.Handle) error) error {
 	w.mu.Lock()
 	defer w.mu.Unlock()
 	for waiting := range w.mu.allByHandle[handle] {
@@ -165,7 +165,7 @@ func (w *waiter) close(handle zx.Handle) error {
 			return &zx.Error{Status: status, Text: "zx.Port.Cancel"}
 		}
 	}
-	return nil
+	return cb(handle)
 }
 
 // Wait waits for signals on handle.
@@ -190,9 +190,8 @@ func (w *waiter) Wait(handle zx.Handle, signals zx.Signals) (zx.Signals, error) 
 		w.mu.allByHandle[handle] = m
 	}
 	m[waiting] = struct{}{}
+	err := w.port.WaitAsync(handle, waiting.key, signals, zx.PortWaitAsyncOnce)
 	w.mu.Unlock()
-
-	atomic.StoreUintptr(&waiting.g, preparingG)
 
 	defer func() {
 		w.mu.Lock()
@@ -204,9 +203,11 @@ func (w *waiter) Wait(handle zx.Handle, signals zx.Signals) (zx.Signals, error) 
 		w.mu.Unlock()
 	}()
 
-	if err := w.port.WaitAsync(handle, waiting.key, signals, zx.PortWaitAsyncOnce); err != nil {
+	if err != nil {
 		return 0, err
 	}
+
+	atomic.StoreUintptr(&waiting.g, preparingG)
 
 	const waitReasonIOWait = 2
 	const traceEvGoBlockSelect = 24
@@ -214,12 +215,12 @@ func (w *waiter) Wait(handle zx.Handle, signals zx.Signals) (zx.Signals, error) 
 
 	obs := waiting.obs
 
-	var err error
-	if obs == zx.SignalHandleClosed {
-		err = &zx.Error{Status: zx.ErrCanceled, Text: "zxwait.Wait"}
-	}
-
-	return obs, err
+	return obs, func() error {
+		if obs == zx.SignalHandleClosed {
+			return &zx.Error{Status: zx.ErrCanceled, Text: "zxwait.Wait"}
+		}
+		return nil
+	}()
 }
 
 // unlockf is passed as a callback to gopark.
