@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "bc43ad54_e6972bfa",
+        "filename": "src/syscall/zx/zxwait/zxwait.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 187,
+      "author": {
+        "id": 32184
+      },
+      "writtenOn": "2020-04-30T01:23:18Z",
+      "side": 1,
+      "message": "can you leave a comment calling out that waiting.g must be preparingG BEFORE the wait is installed? 😊",
+      "revId": "5d0fc6aebdf2f30dd137247b1d14539d3cf4bd75",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    }
+  ]
+}
