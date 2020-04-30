@@ -16,6 +16,24 @@
       "revId": "5d0fc6aebdf2f30dd137247b1d14539d3cf4bd75",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "02e215b1_e1928016",
+        "filename": "src/syscall/zx/zxwait/zxwait.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 187,
+      "author": {
+        "id": 30935
+      },
+      "writtenOn": "2020-04-30T01:33:03Z",
+      "side": 1,
+      "message": "😊 done",
+      "parentUuid": "bc43ad54_e6972bfa",
+      "revId": "5d0fc6aebdf2f30dd137247b1d14539d3cf4bd75",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
     }
   ]
 }
