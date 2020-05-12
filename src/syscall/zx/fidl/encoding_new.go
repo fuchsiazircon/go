@@ -1626,6 +1626,10 @@ func (m mString) marshal(ctx MarshalerContext, v reflect.Value, out *encoder) er
 		return newExpectError(ErrStringTooLong, maxSize, length)
 	}
 
+	if !utf8.ValidString(s) {
+		return newValueError(ErrStringNotUTF8, v)
+	}
+
 	// length, allocPresent
 	out.writeUint(uint64(length), 8)
 	out.writeUint(allocPresent, 8)
