@@ -226,15 +226,18 @@ func dataFields(typ reflect.Type) []reflect.StructField {
 func matchesWireFormatLayout(marshaler Marshaler, typ reflect.Type) bool {
 	switch marshaler := marshaler.(type) {
 	case mBool:
-		return true
+		// Need to validate 0, 1.
+		return false
 	case mUint:
 		return true
 	case mInt:
 		return true
 	case mFloat32:
-		return true
+		// Need to validate.
+		return false
 	case mFloat64:
-		return true
+		// Need to validate.
+		return false
 	case mArray:
 		return matchesWireFormatLayout(marshaler.Marshaler, typ.Elem())
 	case mStructUnsafeCopy:
