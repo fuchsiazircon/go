@@ -27,13 +27,13 @@ func TestCreateMarshalerType(t *testing.T) {
 		marshalerType string
 	}
 	tests := []testCase{
-		{&TestSimpleBool{}, "mStructUnsafeCopy"},
+		{&TestSimpleBool{}, "mStruct"},
 		{&TestAlignment1{}, "mStructUnsafeCopy"},
 		{&TestAlignment2{}, "mStructUnsafeCopy"},
 		{&TestArray1{}, "mStructUnsafeCopy"},
-		{&TestArray2{}, "mStructUnsafeCopy"},
+		{&TestArray2{}, "mStruct"},
 		{&TestArray3{}, "mStructUnsafeCopy"},
-		{&TestArray4{}, "mStructUnsafeCopy"},
+		{&TestArray4{}, "mStruct"},
 		{&TestSimpleTable{}, "mStruct"},
 		{&TestStruct1{}, "mStruct"},
 		{&TestHandle1{}, "mStruct"},
