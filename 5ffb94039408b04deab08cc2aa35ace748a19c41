@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "67542830_f4b576b1",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 31168
+      },
+      "writtenOn": "2020-05-18T16:49:18Z",
+      "side": 1,
+      "message": "Fixed: 8220",
+      "revId": "5ffb94039408b04deab08cc2aa35ace748a19c41",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    }
+  ]
+}
