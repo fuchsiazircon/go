@@ -1280,33 +1280,19 @@ type mOptUnion struct {
 }
 
 func (m mOptUnion) getMarshalSize(ctx MarshalerContext) int {
-	if ctx.EncodeUnionsAsXUnionBytes {
-		return 24
-	}
-	return 8
+	return 24
 }
 
 func (m mOptUnion) getUnmarshalSize(ctx MarshalerContext) int {
-	if ctx.DecodeUnionsFromXUnionBytes {
-		return 24
-	}
-	return 8
+	return 24
 }
 
 func (m mOptUnion) marshal(ctx MarshalerContext, v reflect.Value, out *encoder) error {
-	if ctx.EncodeUnionsAsXUnionBytes {
-		return m.mOptXUnion.marshal(ctx, v, out)
-	} else {
-		return m.mPointer.marshal(ctx, v, out)
-	}
+	return m.mOptXUnion.marshal(ctx, v, out)
 }
 
 func (m mOptUnion) unmarshal(ctx MarshalerContext, in *decoder, v reflect.Value) error {
-	if ctx.DecodeUnionsFromXUnionBytes {
-		return m.mOptXUnion.unmarshal(ctx, in, v)
-	} else {
-		return m.mPointer.unmarshal(ctx, in, v)
-	}
+	return m.mOptXUnion.unmarshal(ctx, in, v)
 }
 
 type mArray struct {
