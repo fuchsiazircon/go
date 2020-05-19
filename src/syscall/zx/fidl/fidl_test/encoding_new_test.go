@@ -20,6 +20,8 @@ import (
 	. "syscall/zx/fidl/bindingstest"
 )
 
+var testCtx = MarshalerContext{}
+
 func TestCreateMarshalerType(t *testing.T) {
 	type testCase struct {
 		obj fidl.Message
@@ -53,17 +55,6 @@ func TestCreateMarshalerType(t *testing.T) {
 		}
 	}
 }
-
-var testCtx = func() MarshalerContext {
-	var hdr MessageHeader
-	ctx := hdr.NewCtx()
-	// The write wire format and read wire format will be the same within all
-	// tests, so set the decode field based on the encode field instead of the
-	// MessageHeader
-	ctx.DecodeUnionsFromXUnionBytes = ctx.EncodeUnionsAsXUnionBytes
-	return ctx
-}()
-var isV1 = testCtx.EncodeUnionsAsXUnionBytes
 
 func TestMarshalMessageHeader(t *testing.T) {
 	data := []byte{
@@ -750,11 +741,8 @@ func TestAllManualSuccessCases(t *testing.T) {
 	var ipAddressConfig IpAddressConfig
 	ipAddressConfig.SetDhcp(true)
 	successCase{
-		name: "add-ethernet-device-request",
-		context: MarshalerContext{
-			DecodeUnionsFromXUnionBytes: false,
-			EncodeUnionsAsXUnionBytes:   false,
-		},
+		name:    "add-ethernet-device-request",
+		context: testCtx,
 		input: &TestAddEthernetDeviceRequest{
 			TopologicalPath: "@/dev/sys/pci/00:03.0/e1000/ethernet",
 			Config: InterfaceConfig{
@@ -790,11 +778,8 @@ func TestAllManualSuccessCases(t *testing.T) {
 	}.check(t)
 
 	successCase{
-		name: "package-resolver-resolve-request",
-		context: MarshalerContext{
-			DecodeUnionsFromXUnionBytes: false,
-			EncodeUnionsAsXUnionBytes:   false,
-		},
+		name:    "package-resolver-resolve-request",
+		context: testCtx,
 		input: &TestPackageResolverResolveRequest{
 			PackageUrl: "a",
 			Selectors:  []string{"a"},

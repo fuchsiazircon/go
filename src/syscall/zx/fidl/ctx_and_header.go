@@ -8,12 +8,11 @@ package fidl
 
 const FidlWireFormatMagicNumberInitial = 1
 
-type MarshalerContext struct {
-	// TODO(mkember): Remove these fields, making it an empty struct. These
-	// are only kept for a soft transition with fuchsia.git.
-	DecodeUnionsFromXUnionBytes bool
-	EncodeUnionsAsXUnionBytes   bool
-}
+// MarshalerContext stores flags to control marshaling/unmarshaling.
+//
+// This is currently empty. We keep it around to ease the implementation of
+// context-dependent behavior for future migrations.
+type MarshalerContext struct{}
 
 // newCtx returns the default context.
 // During migrations, this controls the default write path.
