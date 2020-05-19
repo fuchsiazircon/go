@@ -125,9 +125,6 @@ test_package("go_stdlib_tests") {
     {
       name = "go_pprof_test"
       environments = [ emu_env ]
-
-      # TODO(47563): deflake and re-enable.
-      disabled = true
     },
     {
       name = "go_zx_test"
