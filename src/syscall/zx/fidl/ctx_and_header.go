@@ -9,14 +9,16 @@ package fidl
 const FidlWireFormatMagicNumberInitial = 1
 
 type MarshalerContext struct {
+	// TODO(mkember): Remove these fields, making it an empty struct. These
+	// are only kept for a soft transition with fuchsia.git.
 	DecodeUnionsFromXUnionBytes bool
 	EncodeUnionsAsXUnionBytes   bool
 }
 
+// newCtx returns the default context.
+// During migrations, this controls the default write path.
 func newCtx() MarshalerContext {
-	return MarshalerContext{
-		EncodeUnionsAsXUnionBytes: true,
-	}
+	return MarshalerContext{}
 }
 
 // MessageHeader represents a transactional message header.
@@ -32,24 +34,10 @@ func (msg *MessageHeader) IsSupportedVersion() bool {
 	return msg.Magic == FidlWireFormatMagicNumberInitial
 }
 
-func (msg *MessageHeader) HasUnionFromXunionBytes() bool {
-	return msg.Flags[0]&0x01 != 0
-}
-
-func (msg *MessageHeader) SetUnionFromXunionBytes() {
-	msg.Flags[0] |= 0x01
-}
-
-func (msg *MessageHeader) UnsetUnionFromXunionBytes() {
-	msg.Flags[0] &= ^(uint8(0x01))
-}
-
-// NewCtx creates a new MarshalerContext for unmarshaling based on the flags in
-// the MessageHeader
+// NewCtx creates a new MarshalerContext for unmarshaling based on msg.Flags.
+// During migrations, this controls dynamic behavior in the read path.
 func (msg *MessageHeader) NewCtx() MarshalerContext {
-	ctx := newCtx()
-	ctx.DecodeUnionsFromXUnionBytes = msg.HasUnionFromXunionBytes()
-	return ctx
+	return newCtx()
 }
 
 var mMessageHeader = MustCreateMarshaler(MessageHeader{})
@@ -67,11 +55,6 @@ func (ctx MarshalerContext) NewHeader() MessageHeader {
 	header := MessageHeader{
 		Flags: [3]uint8{0, 0, 0},
 		Magic: FidlWireFormatMagicNumberInitial,
-	}
-	if ctx.EncodeUnionsAsXUnionBytes {
-		header.SetUnionFromXunionBytes()
-	} else {
-		header.UnsetUnionFromXunionBytes()
 	}
 	return header
 }
