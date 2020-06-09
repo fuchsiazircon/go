@@ -41,9 +41,10 @@ TEXT ·cgocallm0(SB),NOSPLIT,$0-20
 	MOVD R21, g   // restore g
 	RET
 
-// This implementation lives separately because the m/g for the profiler
-// are faked, and this causes issues with runtime.exitsyscall not returning.
-TEXT runtime·profiler_object_wait_one(SB),NOSPLIT,$0-28
+// This implementation lives separately because the m/g for the profiler and
+// exception watcher are faked, and this causes issues with runtime.exitsyscall
+// not returning.
+TEXT runtime·fake_m_object_wait_one(SB),NOSPLIT,$0-28
 	MOVW handle+0(FP), R0
 	MOVW signals+4(FP), R1
 	MOVD deadline+8(FP), R2
