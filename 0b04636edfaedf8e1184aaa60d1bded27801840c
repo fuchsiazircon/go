@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "f4260f0a_fe3792bd",
+        "filename": "src/runtime/os_fuchsia.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 125,
+      "author": {
+        "id": 30935
+      },
+      "writtenOn": "2020-06-09T23:06:48Z",
+      "side": 1,
+      "message": "some magic here",
+      "range": {
+        "startLine": 124,
+        "startChar": 0,
+        "endLine": 125,
+        "endChar": 22
+      },
+      "revId": "0b04636edfaedf8e1184aaa60d1bded27801840c",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "571424f8_74135c71",
+        "filename": "src/runtime/os_fuchsia.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 134,
+      "author": {
+        "id": 30935
+      },
+      "writtenOn": "2020-06-09T23:06:48Z",
+      "side": 1,
+      "message": "debugging code, but you know that",
+      "range": {
+        "startLine": 134,
+        "startChar": 1,
+        "endLine": 134,
+        "endChar": 8
+      },
+      "revId": "0b04636edfaedf8e1184aaa60d1bded27801840c",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    }
+  ]
+}
