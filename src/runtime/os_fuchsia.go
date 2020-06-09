@@ -68,6 +68,9 @@ func zx_set_stdio_handle(n int, h uint32, t uint32)
 //go:linkname zx_set_proc_handle syscall/zx.set_proc_handle
 func zx_set_proc_handle(h uint32)
 
+//go:linkname zx_get_proc_handle syscall/zx.get_proc_handle
+func zx_get_proc_handle() uint32
+
 //go:linkname zx_set_vmar_root syscall/zx.set_vmar_root
 func zx_set_vmar_root(h uint32)
 
@@ -109,6 +112,54 @@ func futexwakeup(addr *uint32, cnt uint32) {
 //
 // If in doubt, do not use.
 func cgocallm0(fn, arg unsafe.Pointer)
+
+// exceptionInfo is defined in zircon/syscalls/exception.h.
+type exceptionInfo struct {
+	pid           uint64
+	tid           uint64
+	exceptionType uint32
+	padding       [4]uint8
+}
+
+//go:nosplit
+//go:nowritebarrierrec
+func watchexceptions() {
+	procHandle := zx_get_proc_handle()
+	var exceptionChannel uint32
+	if status := vdsoCall_zx_task_create_exception_channel(procHandle, 0, unsafe.Pointer(&exceptionChannel)); status != ZX_OK {
+		println("failed to create exception channel", status)
+		exit(2)
+	}
+	var observed uint32
+	println("created exception channel")
+	if status := profiler_object_wait_one(exceptionChannel, ZX_CHANNEL_READABLE, ZX_TIME_INFINITE, &observed); status != ZX_OK {
+		println("failed to wait on exception channel", status)
+		exit(2)
+	}
+
+	var info exceptionInfo
+	var exceptionHandle uint32
+	var actualBytes, actualHandles uint32
+	if status := vdsoCall_zx_channel_read(exceptionChannel, 0, unsafe.Pointer(&info), unsafe.Pointer(&exceptionHandle), uint32(unsafe.Sizeof(info)), 1, unsafe.Pointer(&actualBytes), unsafe.Pointer(&actualHandles)); status != ZX_OK {
+		println("failed to read from exception channel", status)
+		exit(2)
+	}
+
+	println("Received OS exception: ", info.exceptionType)
+	var thread uint32
+	if status := vdsoCall_zx_exception_get_thread(exceptionHandle, unsafe.Pointer(&thread)); status != ZX_OK {
+		println("failed to get exception thread", status)
+		exit(2)
+	}
+
+	var r generalRegs
+	if status := vdsoCall_zx_thread_read_state(thread, ZX_THREAD_STATE_GENERAL_REGS, unsafe.Pointer(&r), uint(unsafe.Sizeof(r))); status != ZX_OK {
+		println("failed to read thread state", status)
+		exit(2)
+	}
+	traceback(r.rPC(), r.rSP(), r.rLR(), getg())
+	exit(255)
+}
 
 func osinit() {
 	if _cgo_get_initial_handles != nil {
@@ -178,7 +229,7 @@ func msigrestore(sigmask sigset) {
 }
 
 func initsig(preinit bool) {
-	// TODO
+	newm(watchexceptions, nil)
 }
 
 //go:nosplit
@@ -341,6 +392,7 @@ const (
 	ZX_TIME_INFINITE             = int64(^uint64(1 << 63))
 	ZX_TIMER_SIGNALED            = uint32(1 << 3)
 	ZX_TIMER_SLACK_EARLY         = 1
+	ZX_CHANNEL_READABLE          = uint32(1 << 0)
 )
 
 //go:nosplit
