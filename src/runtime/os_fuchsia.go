@@ -68,6 +68,9 @@ func zx_set_stdio_handle(n int, h uint32, t uint32)
 //go:linkname zx_set_proc_handle syscall/zx.set_proc_handle
 func zx_set_proc_handle(h uint32)
 
+//go:linkname zx_get_proc_handle syscall/zx.get_proc_handle
+func zx_get_proc_handle() uint32
+
 //go:linkname zx_set_vmar_root syscall/zx.set_vmar_root
 func zx_set_vmar_root(h uint32)
 
@@ -109,6 +112,111 @@ func futexwakeup(addr *uint32, cnt uint32) {
 //
 // If in doubt, do not use.
 func cgocallm0(fn, arg unsafe.Pointer)
+
+// exceptionInfo is defined in zircon/syscalls/exception.h.
+type exceptionInfo struct {
+	pid           uint64
+	tid           uint64
+	exceptionType uint32
+	padding       [4]uint8
+}
+
+// watchexceptions is called when pprof CPU tracing is enabled. It runs without
+// a p, hence nowritebarrierrec.
+//
+//go:nosplit
+//go:nowritebarrierrec
+func watchexceptions() {
+	procHandle := zx_get_proc_handle()
+	var exceptionChannel uint32
+	if status := vdsoCall_zx_task_create_exception_channel(procHandle, 0, unsafe.Pointer(&exceptionChannel)); status != ZX_OK {
+		println("failed to create exception channel", status)
+		exit(2)
+	}
+	for {
+
+		var observed uint32
+		if status := fake_m_object_wait_one(exceptionChannel, ZX_CHANNEL_READABLE, ZX_TIME_INFINITE, &observed); status != ZX_OK {
+			println("failed to wait on exception channel", status)
+			exit(2)
+		}
+
+		var info exceptionInfo
+		var exceptionHandle uint32
+		var actualBytes, actualHandles uint32
+		if status := vdsoCall_zx_channel_read(
+			exceptionChannel,
+			0,
+			unsafe.Pointer(&info),
+			unsafe.Pointer(&exceptionHandle),
+			uint32(unsafe.Sizeof(info)),
+			1,
+			unsafe.Pointer(&actualBytes),
+			unsafe.Pointer(&actualHandles),
+		); status != ZX_OK {
+			println("failed to read from exception channel", status)
+			exit(2)
+		}
+
+		switch info.exceptionType {
+		// A fatal exception occurred, attempt to push a panic into the
+		// offending thread.
+		case ZX_EXCP_FATAL_PAGE_FAULT, ZX_EXCP_UNALIGNED_ACCESS, ZX_EXCP_UNDEFINED_INSTRUCTION:
+			var thread uint32
+			if status := vdsoCall_zx_exception_get_thread(exceptionHandle, unsafe.Pointer(&thread)); status != ZX_OK {
+				println("failed to get exception thread", status)
+				exit(2)
+			}
+
+			var ctx sigctxt
+			if status := vdsoCall_zx_thread_read_state(
+				thread,
+				ZX_THREAD_STATE_GENERAL_REGS,
+				unsafe.Pointer(&ctx.regs),
+				uint(unsafe.Sizeof(ctx.regs)),
+			); status != ZX_OK {
+				println("failed to read thread state", status)
+				exit(2)
+			}
+
+			// Prepare a panic, we'll call sigpanic on the dead thread.
+			ctx.prepareExceptionPanic()
+			if status := vdsoCall_zx_thread_write_state(
+				thread,
+				ZX_THREAD_STATE_GENERAL_REGS,
+				unsafe.Pointer(&ctx.regs),
+				uint(unsafe.Sizeof(ctx.regs)),
+			); status != ZX_OK {
+				println("failed to recover thread state on OS exception")
+				ctx.traceback()
+				exit(2)
+			}
+			handled := ZX_EXCEPTION_STATE_HANDLED
+			if status := vdsoCall_zx_object_set_property(
+				exceptionHandle,
+				ZX_PROP_EXCEPTION_STATE,
+				unsafe.Pointer(&handled),
+				uint(unsafe.Sizeof(handled)),
+			); status != ZX_OK {
+				println("failed to mark OS exception as handled")
+				ctx.traceback()
+				exit(2)
+			}
+
+			// Close the thread handle, we don't need it anymore, and we don't really
+			// care if it succeeds.
+			_ = vdsoCall_zx_handle_close(thread)
+			if status := vdsoCall_zx_handle_close(exceptionHandle); status != ZX_OK {
+				println("failed to close exception handle")
+				ctx.traceback()
+				exit(2)
+			}
+		default:
+			// We're not handling this exception, just close the handle.
+			vdsoCall_zx_handle_close(exceptionHandle)
+		}
+	}
+}
 
 func osinit() {
 	if _cgo_get_initial_handles != nil {
@@ -159,8 +267,19 @@ func unminit() {
 	// TODO
 }
 
+var exceptionError = error(errorString("OS exception"))
+
+func (c *sigctxt) traceback() {
+	traceback(c.regs.rPC(), c.regs.rSP(), c.regs.rLR(), getg())
+}
+
 func sigpanic() {
-	// TODO
+	g := getg()
+	if !canpanic(g) {
+		throw("encountered OS exception")
+	}
+	panicCheck2(exceptionError.Error())
+	panic(exceptionError)
 }
 
 func mpreinit(mp *m) {
@@ -178,7 +297,7 @@ func msigrestore(sigmask sigset) {
 }
 
 func initsig(preinit bool) {
-	// TODO
+	newm(watchexceptions, nil)
 }
 
 //go:nosplit
@@ -341,6 +460,14 @@ const (
 	ZX_TIME_INFINITE             = int64(^uint64(1 << 63))
 	ZX_TIMER_SIGNALED            = uint32(1 << 3)
 	ZX_TIMER_SLACK_EARLY         = 1
+	ZX_CHANNEL_READABLE          = uint32(1 << 0)
+	ZX_EXCEPTION_STATE_HANDLED   = uint32(1)
+	ZX_PROP_EXCEPTION_STATE      = uint32(16)
+	// Exception types that are handled by the runtime. Defined in
+	// zircon/syscall/exception.h
+	ZX_EXCP_FATAL_PAGE_FAULT      = uint32(0x108)
+	ZX_EXCP_UNDEFINED_INSTRUCTION = uint32(0x208)
+	ZX_EXCP_UNALIGNED_ACCESS      = uint32(0x508)
 )
 
 //go:nosplit
@@ -468,7 +595,7 @@ type zxInfoThread struct {
 
 //go:noescape
 //go:nosplit
-func profiler_object_wait_one(handle uint32, signals uint32, deadline int64, observed *uint32) int32
+func fake_m_object_wait_one(handle uint32, signals uint32, deadline int64, observed *uint32) int32
 
 func profilem(mp *m, thread uint32) {
 	// Ignore nascent threads.
@@ -484,7 +611,7 @@ func profilem(mp *m, thread uint32) {
 	}
 
 	// Wait for the thread to be suspended.
-	if status := profiler_object_wait_one(thread, ZX_THREAD_SUSPENDED|ZX_THREAD_TERMINATED, ZX_TIME_INFINITE, &observed); status != ZX_OK {
+	if status := fake_m_object_wait_one(thread, ZX_THREAD_SUSPENDED|ZX_THREAD_TERMINATED, ZX_TIME_INFINITE, &observed); status != ZX_OK {
 		return
 	}
 
@@ -513,7 +640,7 @@ func profileLoop() {
 	me := getg().m
 	for {
 		var observed uint32
-		if status := profiler_object_wait_one(profTimer, ZX_TIMER_SIGNALED, ZX_TIME_INFINITE, &observed); status != ZX_OK {
+		if status := fake_m_object_wait_one(profTimer, ZX_TIMER_SIGNALED, ZX_TIME_INFINITE, &observed); status != ZX_OK {
 			continue
 		}
 
