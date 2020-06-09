@@ -33,6 +33,10 @@ func set_proc_handle(h uint32) {
 	ProcHandle = Handle(h)
 }
 
+func get_proc_handle() uint32 {
+	return uint32(ProcHandle)
+}
+
 func set_vmar_root(h uint32) {
 	VMARRoot = VMAR(h)
 }
