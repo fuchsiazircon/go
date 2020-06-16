@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "98b450ea_aa1415e7",
+        "filename": "src/runtime/os_fuchsia.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 147,
+      "author": {
+        "id": 30935
+      },
+      "writtenOn": "2020-06-16T21:14:32Z",
+      "side": 1,
+      "message": "first and last argument on their own line as well, otherwise the indentation on the if is hard to read",
+      "range": {
+        "startLine": 147,
+        "startChar": 40,
+        "endLine": 147,
+        "endChar": 56
+      },
+      "revId": "44e01d34990007950c753229092d4b7f6e8031a3",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    }
+  ]
+}
