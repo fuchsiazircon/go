@@ -9,6 +9,7 @@ package zxsocket
 import (
 	"io"
 	"strconv"
+	"strings"
 	"syscall"
 	"syscall/zx"
 	"syscall/zx/fdio"
@@ -206,45 +207,73 @@ func setSockOpt(client socket.BaseSocketWithCtx, level int16, optname int16, opt
 }
 
 type closeError struct {
-	fidlErr    error
-	channelErr error
-	handleErr  error
-}
-
-func newCloseError(fidl, channel, handle error) error {
-	if fidl == nil && channel == nil && handle == nil {
-		return nil
-	}
-	return &closeError{
-		fidlErr:    fidl,
-		channelErr: channel,
-		handleErr:  handle,
+	fidl            error
+	channel, handle struct {
+		wait  error
+		close error
 	}
 }
 
 func (err *closeError) Error() string {
-	var errStr string
-	if e := err.fidlErr; e != nil {
-		errStr += "fidlErr=" + e.Error()
+	var b strings.Builder
+	if err.fidl != nil {
+		if b.Len() != 0 {
+			b.WriteByte(' ')
+		}
+		b.WriteString("fidl=")
+		b.WriteString(err.fidl.Error())
 	}
-	if e := err.channelErr; e != nil {
-		errStr += "channelErr=" + e.Error()
+	if err.channel.wait != nil {
+		if b.Len() != 0 {
+			b.WriteByte(' ')
+		}
+		b.WriteString("channel.wait=")
+		b.WriteString(err.channel.wait.Error())
 	}
-	if e := err.handleErr; e != nil {
-		errStr += "handleErr=" + e.Error()
+	if err.channel.close != nil {
+		if b.Len() != 0 {
+			b.WriteByte(' ')
+		}
+		b.WriteString("channel.close=")
+		b.WriteString(err.channel.close.Error())
 	}
-	return errStr
+	if err.handle.wait != nil {
+		if b.Len() != 0 {
+			b.WriteByte(' ')
+		}
+		b.WriteString("handle.wait=")
+		b.WriteString(err.handle.wait.Error())
+	}
+	if err.handle.close != nil {
+		if b.Len() != 0 {
+			b.WriteByte(' ')
+		}
+		b.WriteString("handle.close=")
+		b.WriteString(err.handle.close.Error())
+	}
+	return b.String()
 }
 
-func closeBase(client socket.BaseSocketWithCtx) error {
-	status, err := client.Close(context.Background())
-	if err != nil {
-		return err
+func closeSocket(client socket.BaseSocketWithCtx, channel *zx.Channel, handle *zx.Handle, peerClosed zx.Signals) error {
+	var err closeError
+	err.fidl = func() error {
+		status, err := client.Close(context.Background())
+		if err != nil {
+			return err
+		}
+		if status := zx.Status(status); status != zx.ErrOk {
+			return &zx.Error{Status: status, Text: "zxsocket.Socket.Close"}
+		}
+		return nil
+	}()
+	_, err.channel.wait = zxwait.Wait(*channel.Handle(), zx.SignalChannelPeerClosed, zx.TimensecInfinite)
+	err.channel.close = channel.Close()
+	_, err.handle.wait = zxwait.Wait(*handle, peerClosed, zx.TimensecInfinite)
+	err.handle.wait = handle.Close()
+	if err.fidl == nil && err.channel.wait == nil && err.channel.close == nil && err.handle.wait == nil && err.handle.close == nil {
+		return nil
 	}
-	if status := zx.Status(status); status != zx.ErrOk {
-		return &zx.Error{Status: status, Text: "zxsocket.Socket.Close"}
-	}
-	return nil
+	return &err
 }
 
 // DatagramSocket is a datagram socket.
@@ -359,7 +388,7 @@ func (s *DatagramSocket) SendMsg(b []byte, addr string, port int) (int, error) {
 
 // Close implements fdio.FDIO.
 func (s *DatagramSocket) Close() error {
-	return newCloseError(closeBase(&s.client), s.client.Channel.Close(), s.event.Close())
+	return closeSocket(&s.client, &s.client.Channel, &s.event, zx.SignalEpairPeerClosed)
 }
 
 // Handles implements fdio.FDIO.
@@ -460,7 +489,7 @@ func (s *StreamSocket) Wait(signals zx.Signals, timeout zx.Time) (zx.Signals, er
 
 // Close implements fdio.FDIO.
 func (s *StreamSocket) Close() error {
-	return newCloseError(closeBase(&s.client), s.client.Channel.Close(), s.socket.Close())
+	return closeSocket(&s.client, &s.client.Channel, s.socket.Handle(), zx.SignalSocketPeerClosed)
 }
 
 // Handles implements fdio.FDIO.
