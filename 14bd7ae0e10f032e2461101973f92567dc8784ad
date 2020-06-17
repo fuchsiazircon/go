@@ -22,6 +22,30 @@
       "revId": "14bd7ae0e10f032e2461101973f92567dc8784ad",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d3d4de42_91470bcf",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 30935
+      },
+      "writtenOn": "2020-06-17T19:42:08Z",
+      "side": 1,
+      "message": "not a nit! thanks, done.",
+      "parentUuid": "7a31bc6a_7a048252",
+      "range": {
+        "startLine": 17,
+        "startChar": 11,
+        "endLine": 17,
+        "endChar": 12
+      },
+      "revId": "14bd7ae0e10f032e2461101973f92567dc8784ad",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
     }
   ]
 }
