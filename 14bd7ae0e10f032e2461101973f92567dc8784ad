@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "7a31bc6a_7a048252",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 36079
+      },
+      "writtenOn": "2020-06-17T19:34:17Z",
+      "side": 1,
+      "message": "nit: remove",
+      "range": {
+        "startLine": 17,
+        "startChar": 11,
+        "endLine": 17,
+        "endChar": 12
+      },
+      "revId": "14bd7ae0e10f032e2461101973f92567dc8784ad",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    }
+  ]
+}
