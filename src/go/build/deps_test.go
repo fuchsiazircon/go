@@ -196,7 +196,7 @@ var pkgDeps = map[string][]string{
 	"syscall/zx/net":               {"L0"},
 	"syscall/zx/net/stack":         {"L0"},
 	"syscall/zx/posix/socket":      {"L0"},
-	"syscall/zx/zxsocket":          {"L0", "strconv", "syscall"},
+	"syscall/zx/zxsocket":          {"L0", "strconv", "strings", "syscall"},
 	"syscall/zx/zxwait":            {"L0", "strconv"},
 
 	"internal/cfg":     {"L0"},
