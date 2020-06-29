@@ -72,8 +72,14 @@ func TestCall(t *testing.T) {
 	if err != nil {
 		t.Fatal(err)
 	}
-	defer c0.Close()
-	defer c1.Close()
+	defer func() {
+		if err := c0.Close(); err != nil {
+			t.Log(err)
+		}
+		if err := c1.Close(); err != nil {
+			t.Log(err)
+		}
+	}()
 
 	var wg sync.WaitGroup
 	defer wg.Wait()
@@ -94,11 +100,35 @@ func TestCall(t *testing.T) {
 		}()
 	}
 
-	//.Echo the |concurrency*numMessages| messages sent by the senders above.
+	// A few extra reads from the channel to observe peer closure.
+	//
+	// This is a regression test for issues where observed errors would cause:
+	//
+	// - all outstanding calls to fail even if their responses had already
+	//   been read.
+	//
+	// - pending reads to deadlock because the proxy did not release the "read
+	//   lease", causing "followers" to wait indefinitely.
+	for i := 0; i < 5; i++ {
+		wg.Add(1)
+		go func() {
+			defer wg.Done()
+			if err := sender.Recv(0, &message{}); err == nil {
+				t.Fatalf("expected ErrPeerClosed")
+			} else if zerr, ok := err.(*zx.Error); !ok || zerr.Status != zx.ErrPeerClosed {
+				t.Fatalf("unexpected error: %s", err)
+			}
+		}()
+	}
+
+	// Echo the |concurrency*numMessages| messages sent by the senders above.
 	for i := 0; i < concurrency*numMessages; i++ {
 		if err := serve(c1); err != nil {
 			t.Fatal(err)
 		}
+	}
+	if err := c1.Close(); err != nil {
+		t.Error(err)
 	}
 }
 
