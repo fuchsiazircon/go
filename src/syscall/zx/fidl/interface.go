@@ -8,7 +8,6 @@ package fidl
 
 import (
 	"sync"
-	"sync/atomic"
 	"syscall/zx"
 	"syscall/zx/zxwait"
 )
@@ -95,28 +94,17 @@ type ChannelProxy struct {
 		zeroTxidResults    []readResult
 		err                error
 		readerElected      bool
+		lastTxid           uint32
 		callsAwaitingReply map[uint32]struct{}
 	}
 	cond     sync.Cond
 	initOnce sync.Once
-
-	lastTxid uint32
 }
 
 func (p *ChannelProxy) init() {
 	p.cond.L = &p.mu.Mutex
 	p.mu.results = make(map[uint32]readResult)
 	p.mu.callsAwaitingReply = make(map[uint32]struct{})
-}
-
-func (p *ChannelProxy) nextTxid() uint32 {
-	// Transaction id 1 through 0x7fffffff are reserved for userspace.
-	// (See https://fuchsia.dev/fuchsia-src/development/languages/fidl/reference/wire-format).
-	txid := atomic.AddUint32(&p.lastTxid, 1) & 0x7fffffff
-	if txid == 0 {
-		return p.nextTxid()
-	}
-	return txid
 }
 
 // Assert that ChannelProxy implements the Proxy interface.
@@ -234,14 +222,20 @@ func (p *ChannelProxy) recv(txid uint32, ordinal uint64, resp Message, gen_ordin
 		}
 
 		// Check if a result for this txid already exists and handle it.
-		if txid == 0 && len(p.mu.zeroTxidResults) > 0 {
-			res := p.mu.zeroTxidResults[0]
-			p.mu.zeroTxidResults = p.mu.zeroTxidResults[1:]
-			return p.handleReadResult(res, ordinal, resp, gen_ordinal...)
-		}
-		if res, ok := p.mu.results[txid]; ok {
-			delete(p.mu.results, txid)
-			return p.handleReadResult(res, ordinal, resp, gen_ordinal...)
+		if txid == 0 {
+			if len(p.mu.zeroTxidResults) != 0 {
+				res := p.mu.zeroTxidResults[0]
+				// Reset the lost element to release references it holds, since
+				// slicing does not release the underlying memory.
+				p.mu.zeroTxidResults[0] = readResult{}
+				p.mu.zeroTxidResults = p.mu.zeroTxidResults[1:]
+				return p.handleReadResult(res, ordinal, resp, gen_ordinal...)
+			}
+		} else {
+			if res, ok := p.mu.results[txid]; ok {
+				delete(p.mu.results, txid)
+				return p.handleReadResult(res, ordinal, resp, gen_ordinal...)
+			}
 		}
 
 		// If another goroutine is reading from the channel, wait for it to finish.
@@ -262,6 +256,9 @@ func (p *ChannelProxy) recv(txid uint32, ordinal uint64, resp Message, gen_ordin
 
 		if err != nil {
 			p.mu.err = err
+			p.mu.results = nil
+			p.mu.zeroTxidResults = nil
+			p.mu.callsAwaitingReply = nil
 
 			messageBytesPool.Put(poolBytes)
 			messageHandleInfosPool.Put(poolHandleInfos)
@@ -278,13 +275,15 @@ func (p *ChannelProxy) recv(txid uint32, ordinal uint64, resp Message, gen_ordin
 		if header.Txid == 0 {
 			p.mu.zeroTxidResults = append(p.mu.zeroTxidResults, result)
 		} else {
-			if _, ok := p.mu.results[header.Txid]; ok {
-				err = newValueError(ErrDuplicateTxidReceived, header.Txid)
-			}
-			if _, ok := p.mu.callsAwaitingReply[header.Txid]; !ok {
-				err = newValueError(ErrResponseWithoutRequest, header.Txid)
-			}
-			if err != nil {
+			if err := func() error {
+				if _, ok := p.mu.results[header.Txid]; ok {
+					return newValueError(ErrDuplicateTxidReceived, header.Txid)
+				}
+				if _, ok := p.mu.callsAwaitingReply[header.Txid]; !ok {
+					return newValueError(ErrResponseWithoutRequest, header.Txid)
+				}
+				return nil
+			}(); err != nil {
 				p.mu.err = err
 
 				messageBytesPool.Put(poolBytes)
@@ -292,6 +291,7 @@ func (p *ChannelProxy) recv(txid uint32, ordinal uint64, resp Message, gen_ordin
 				continue
 			}
 			p.mu.results[header.Txid] = result
+			delete(p.mu.callsAwaitingReply, header.Txid)
 		}
 
 		p.mu.readerElected = false
@@ -305,17 +305,32 @@ func (p *ChannelProxy) recv(txid uint32, ordinal uint64, resp Message, gen_ordin
 func (p *ChannelProxy) Call(ordinal uint64, req Message, resp Message, gen_ordinal ...uint64) error {
 	p.initOnce.Do(p.init)
 
+	var txid uint32
 	err := func() error {
-		txid := p.nextTxid()
+		if err := func() error {
+			p.mu.Lock()
+			defer p.mu.Unlock()
 
-		p.mu.Lock()
-		_, ok := p.mu.callsAwaitingReply[txid]
-		if !ok {
+			if err := p.mu.err; err != nil {
+				return err
+			}
+
+			for {
+				p.mu.lastTxid++
+				// Transaction id 1 through 0x7fffffff are reserved for userspace.
+				// (See https://fuchsia.dev/fuchsia-src/development/languages/fidl/reference/wire-format).
+				if id := p.mu.lastTxid & 0x7fffffff; id != 0 {
+					txid = id
+					break
+				}
+			}
+			if _, ok := p.mu.callsAwaitingReply[txid]; ok {
+				return newValueError(ErrDuplicateTxidWaiting, txid)
+			}
 			p.mu.callsAwaitingReply[txid] = struct{}{}
-		}
-		p.mu.Unlock()
-		if ok {
-			return newValueError(ErrDuplicateTxidWaiting, txid)
+			return nil
+		}(); err != nil {
+			return err
 		}
 
 		if err := p.send(txid, ordinal, req); err != nil {
