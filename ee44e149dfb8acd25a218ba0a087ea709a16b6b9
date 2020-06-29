@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "e591b0f8_171d8527",
+        "filename": "src/syscall/zx/fidl/interface.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 240,
+      "author": {
+        "id": 31168
+      },
+      "writtenOn": "2020-06-29T21:35:10Z",
+      "side": 1,
+      "message": "Can you add a comment here explaining that the write in position 0 is necessary for the various resources owned by this `readResult` to be freed, since slicing creates a new view into the data, but doesn\u0027t free the underlying data?",
+      "revId": "ee44e149dfb8acd25a218ba0a087ea709a16b6b9",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    }
+  ]
+}
