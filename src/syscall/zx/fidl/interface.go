@@ -234,14 +234,20 @@ func (p *ChannelProxy) recv(txid uint32, ordinal uint64, resp Message, gen_ordin
 		}
 
 		// Check if a result for this txid already exists and handle it.
-		if txid == 0 && len(p.mu.zeroTxidResults) > 0 {
-			res := p.mu.zeroTxidResults[0]
-			p.mu.zeroTxidResults = p.mu.zeroTxidResults[1:]
-			return p.handleReadResult(res, ordinal, resp, gen_ordinal...)
-		}
-		if res, ok := p.mu.results[txid]; ok {
-			delete(p.mu.results, txid)
-			return p.handleReadResult(res, ordinal, resp, gen_ordinal...)
+		if txid == 0 {
+			if len(p.mu.zeroTxidResults) != 0 {
+				res := p.mu.zeroTxidResults[0]
+				// Reset the lost element to release references it holds, since
+				// slicing does not release the underlying memory.
+				p.mu.zeroTxidResults[0] = readResult{}
+				p.mu.zeroTxidResults = p.mu.zeroTxidResults[1:]
+				return p.handleReadResult(res, ordinal, resp, gen_ordinal...)
+			}
+		} else {
+			if res, ok := p.mu.results[txid]; ok {
+				delete(p.mu.results, txid)
+				return p.handleReadResult(res, ordinal, resp, gen_ordinal...)
+			}
 		}
 
 		// If another goroutine is reading from the channel, wait for it to finish.
@@ -262,6 +268,9 @@ func (p *ChannelProxy) recv(txid uint32, ordinal uint64, resp Message, gen_ordin
 
 		if err != nil {
 			p.mu.err = err
+			p.mu.results = nil
+			p.mu.zeroTxidResults = nil
+			p.mu.callsAwaitingReply = nil
 
 			messageBytesPool.Put(poolBytes)
 			messageHandleInfosPool.Put(poolHandleInfos)
@@ -278,13 +287,15 @@ func (p *ChannelProxy) recv(txid uint32, ordinal uint64, resp Message, gen_ordin
 		if header.Txid == 0 {
 			p.mu.zeroTxidResults = append(p.mu.zeroTxidResults, result)
 		} else {
-			if _, ok := p.mu.results[header.Txid]; ok {
-				err = newValueError(ErrDuplicateTxidReceived, header.Txid)
-			}
-			if _, ok := p.mu.callsAwaitingReply[header.Txid]; !ok {
-				err = newValueError(ErrResponseWithoutRequest, header.Txid)
-			}
-			if err != nil {
+			if err := func() error {
+				if _, ok := p.mu.results[header.Txid]; ok {
+					return newValueError(ErrDuplicateTxidReceived, header.Txid)
+				}
+				if _, ok := p.mu.callsAwaitingReply[header.Txid]; !ok {
+					return newValueError(ErrResponseWithoutRequest, header.Txid)
+				}
+				return nil
+			}(); err != nil {
 				p.mu.err = err
 
 				messageBytesPool.Put(poolBytes)
@@ -292,6 +303,7 @@ func (p *ChannelProxy) recv(txid uint32, ordinal uint64, resp Message, gen_ordin
 				continue
 			}
 			p.mu.results[header.Txid] = result
+			delete(p.mu.callsAwaitingReply, header.Txid)
 		}
 
 		p.mu.readerElected = false
