@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "88ef760a_c07e59a4",
+        "filename": "src/syscall/zx/fidl/interface.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 294,
+      "author": {
+        "id": 30935
+      },
+      "writtenOn": "2020-06-30T16:27:35Z",
+      "side": 1,
+      "message": "Ugh, good call. Done and added a test for that.",
+      "parentUuid": "1d7fc1ea_52045ef4",
+      "revId": "7263a703f8dc62b7e5b7e4b9637f1bd6e374bf55",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "625ce5e4_74d01dd6",
         "filename": "src/syscall/zx/fidl/interface.go",
         "patchSetId": 4
