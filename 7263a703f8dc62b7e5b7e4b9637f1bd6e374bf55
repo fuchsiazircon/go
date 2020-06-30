@@ -16,6 +16,24 @@
       "revId": "7263a703f8dc62b7e5b7e4b9637f1bd6e374bf55",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "af9066a9_fc80b386",
+        "filename": "src/syscall/zx/fidl/interface.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 318,
+      "author": {
+        "id": 30935
+      },
+      "writtenOn": "2020-06-30T15:24:30Z",
+      "side": 1,
+      "message": "I think the reduction in readability comes from `txid` having to escape this scope. Extracting a function here would result in a weird-looking construct:\n\nvar txid uint32\nif err :\u003d func() error {\n  ...\n  txid \u003d p.nextTxidLocked()\n  ...\n}\n\nwhich makes the reader reach for either moving the call outside the function (wrong because locks) or changing `\u003d` to `:\u003d` (wrong because then txid would be zero, producing a much harder bug to fix).\n\nI can restore the function if you feel strongly.",
+      "parentUuid": "625ce5e4_74d01dd6",
+      "revId": "7263a703f8dc62b7e5b7e4b9637f1bd6e374bf55",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
     }
   ]
 }
