@@ -2,6 +2,23 @@
   "comments": [
     {
       "key": {
+        "uuid": "1d7fc1ea_52045ef4",
+        "filename": "src/syscall/zx/fidl/interface.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 294,
+      "author": {
+        "id": 32184
+      },
+      "writtenOn": "2020-06-30T15:26:04Z",
+      "side": 1,
+      "message": "Is it safe to maintain `p.mu.readerElected \u003d false` here? (it was there before, but I\u0027m thinking that might be wrong) When you continue here it looks like readerElected is going to me true forever and also we\u0027re not gonna broadcast the cond to wake other goroutines",
+      "revId": "7263a703f8dc62b7e5b7e4b9637f1bd6e374bf55",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "625ce5e4_74d01dd6",
         "filename": "src/syscall/zx/fidl/interface.go",
         "patchSetId": 4
