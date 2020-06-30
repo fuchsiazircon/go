@@ -564,12 +564,11 @@ func createMarshalerForField(typ reflect.Type, bounds bounds, handleRights zx.Ri
 			return nil, err
 		}
 		return mVector{
-			Marshaler: elemMarshaler,
-			maxSize:   maxSize,
-			sliceTyp:  reflect.SliceOf(elemTyp),
-			// The fast path only supports `[]uint8`. A slice of aliased types must be handled via the slow path.
-			// We therefore prefer a monomorphic check.
-			isVectorUint8: elemTyp == reflect.TypeOf(uint8(0)),
+			Marshaler:     elemMarshaler,
+			maxSize:       maxSize,
+			sliceTyp:      reflect.SliceOf(elemTyp),
+			isVectorUint8: matchesWireFormatLayout(elemMarshaler, elemTyp),
+			elemSize:      int(elemTyp.Size()),
 		}, nil
 	case reflect.Struct:
 		return createMarshaler(typ)
@@ -1330,6 +1329,7 @@ type mVector struct {
 	maxSize       int
 	sliceTyp      reflect.Type
 	isVectorUint8 bool
+	elemSize      int
 }
 
 func (m mVector) getMarshalSize(ctx MarshalerContext) int {
@@ -1361,7 +1361,13 @@ func (m mVector) marshal(ctx MarshalerContext, v reflect.Value, out *encoder) er
 
 	// Marshal elements.
 	if m.isVectorUint8 {
-		copy(out.buffer[out.head:], v.Bytes())
+		sh := reflect.SliceHeader{
+			Data: uintptr(unsafe.Pointer(v.UnsafeAddr())),
+			Len:  vLen * m.elemSize,
+			Cap:  vLen * m.elemSize,
+		}
+		s := *(*[]uint8)(unsafe.Pointer(&sh))
+		copy(out.buffer[out.head:], s)
 	} else {
 		for i := 0; i < vLen; i++ {
 			if err := m.Marshaler.marshal(ctx, v.Index(i), out); err != nil {
