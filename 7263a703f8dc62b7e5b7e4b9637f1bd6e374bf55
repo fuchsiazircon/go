@@ -51,6 +51,24 @@
       "revId": "7263a703f8dc62b7e5b7e4b9637f1bd6e374bf55",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "dc403a1d_375367e0",
+        "filename": "src/syscall/zx/fidl/interface.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 318,
+      "author": {
+        "id": 31168
+      },
+      "writtenOn": "2020-06-30T15:49:50Z",
+      "side": 1,
+      "message": "You could return an err and a txid\n\nI don\u0027t feel strongly about this, but if you can encapsulate the txid assignment logic without losing too much else, please do.",
+      "parentUuid": "af9066a9_fc80b386",
+      "revId": "7263a703f8dc62b7e5b7e4b9637f1bd6e374bf55",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
     }
   ]
 }
