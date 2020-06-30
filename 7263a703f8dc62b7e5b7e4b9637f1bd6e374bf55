@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "625ce5e4_74d01dd6",
+        "filename": "src/syscall/zx/fidl/interface.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 318,
+      "author": {
+        "id": 31168
+      },
+      "writtenOn": "2020-06-30T15:06:02Z",
+      "side": 1,
+      "message": "Why not keep this as a method on `*ChannelProxy`? You can call it `unsafeNextTxid()` to highlight that the caller must have acquired the mutex.",
+      "revId": "7263a703f8dc62b7e5b7e4b9637f1bd6e374bf55",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    }
+  ]
+}
