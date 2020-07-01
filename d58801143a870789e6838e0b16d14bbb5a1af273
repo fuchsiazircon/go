@@ -2,6 +2,29 @@
   "comments": [
     {
       "key": {
+        "uuid": "056e0fe5_ad40428c",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 6
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 30935
+      },
+      "writtenOn": "2020-07-01T16:12:45Z",
+      "side": 1,
+      "message": "this is a ton of whitespace that makes this very hard to read. any chance of cutting this down some?",
+      "range": {
+        "startLine": 19,
+        "startChar": 39,
+        "endLine": 19,
+        "endChar": 101
+      },
+      "revId": "d58801143a870789e6838e0b16d14bbb5a1af273",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "7a38a6e8_603e5df5",
         "filename": "src/syscall/zx/fidl/encoding_new.go",
         "patchSetId": 6
