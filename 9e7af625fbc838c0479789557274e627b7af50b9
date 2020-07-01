@@ -2,6 +2,29 @@
   "comments": [
     {
       "key": {
+        "uuid": "3f77ba93_0e070f5b",
+        "filename": "src/syscall/zx/fidl/encoding_new.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 1332,
+      "author": {
+        "id": 31168
+      },
+      "writtenOn": "2020-07-01T20:49:05Z",
+      "side": 1,
+      "message": "This is the same as `mVector.Marshaler.getMarshalSize(ctx)` right? Seems safer to rely on the marshaler since this could be context dependent.",
+      "range": {
+        "startLine": 1332,
+        "startChar": 1,
+        "endLine": 1332,
+        "endChar": 9
+      },
+      "revId": "9e7af625fbc838c0479789557274e627b7af50b9",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "a63c339d_10fb06d5",
         "filename": "src/syscall/zx/fidl/encoding_new.go",
         "patchSetId": 7
