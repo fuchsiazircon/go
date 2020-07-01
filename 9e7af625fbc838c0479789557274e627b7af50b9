@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "86786148_595b1332",
+        "filename": "src/syscall/zx/fidl/encoding_new.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 1332,
+      "author": {
+        "id": 5100
+      },
+      "writtenOn": "2020-07-01T21:28:48Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3f77ba93_0e070f5b",
+      "range": {
+        "startLine": 1332,
+        "startChar": 1,
+        "endLine": 1332,
+        "endChar": 9
+      },
+      "revId": "9e7af625fbc838c0479789557274e627b7af50b9",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "a63c339d_10fb06d5",
         "filename": "src/syscall/zx/fidl/encoding_new.go",
         "patchSetId": 7
@@ -45,6 +69,30 @@
       "revId": "9e7af625fbc838c0479789557274e627b7af50b9",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "67993e57_2a57bf61",
+        "filename": "src/syscall/zx/fidl/encoding_new.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 1364,
+      "author": {
+        "id": 5100
+      },
+      "writtenOn": "2020-07-01T21:28:48Z",
+      "side": 1,
+      "message": "Decode is faster now! I think because we avoid the reflect.ValueOf.",
+      "parentUuid": "a63c339d_10fb06d5",
+      "range": {
+        "startLine": 1364,
+        "startChar": 31,
+        "endLine": 1364,
+        "endChar": 35
+      },
+      "revId": "9e7af625fbc838c0479789557274e627b7af50b9",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
     }
   ]
 }
