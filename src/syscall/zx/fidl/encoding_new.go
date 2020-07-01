@@ -269,7 +269,7 @@ func matchesWireFormatLayout(marshaler Marshaler, typ reflect.Type) bool {
 		// Note: In the future, we might instead consider treating handles
 		// like uint32 and decoding in a subsequent step.
 		return false
-	case mXUnion, mOptXUnion, mTable, mVector, mString, mPointer:
+	case mXUnion, mOptXUnion, mTable, mVector, mOptVector, mString, mOptString, mPointer:
 		return false
 	default:
 		panic("unhandledType " + reflect.TypeOf(marshaler).Name())
@@ -564,12 +564,11 @@ func createMarshalerForField(typ reflect.Type, bounds bounds, handleRights zx.Ri
 			return nil, err
 		}
 		return mVector{
-			Marshaler: elemMarshaler,
-			maxSize:   maxSize,
-			sliceTyp:  reflect.SliceOf(elemTyp),
-			// The fast path only supports `[]uint8`. A slice of aliased types must be handled via the slow path.
-			// We therefore prefer a monomorphic check.
-			isVectorUint8: elemTyp == reflect.TypeOf(uint8(0)),
+			Marshaler:     elemMarshaler,
+			maxSize:       maxSize,
+			sliceTyp:      reflect.SliceOf(elemTyp),
+			useUnsafeCopy: matchesWireFormatLayout(elemMarshaler, elemTyp),
+			elemSize:      int(elemTyp.Size()),
 		}, nil
 	case reflect.Struct:
 		return createMarshaler(typ)
@@ -1329,7 +1328,8 @@ type mVector struct {
 	Marshaler
 	maxSize       int
 	sliceTyp      reflect.Type
-	isVectorUint8 bool
+	useUnsafeCopy bool
+	elemSize      int
 }
 
 func (m mVector) getMarshalSize(ctx MarshalerContext) int {
@@ -1360,8 +1360,16 @@ func (m mVector) marshal(ctx MarshalerContext, v reflect.Value, out *encoder) er
 	out.head = out.newObject(vLen * m.Marshaler.getMarshalSize(ctx))
 
 	// Marshal elements.
-	if m.isVectorUint8 {
-		copy(out.buffer[out.head:], v.Bytes())
+	if m.useUnsafeCopy {
+		if vLen > 0 {
+			sh := reflect.SliceHeader{
+				Data: uintptr(unsafe.Pointer(v.Index(0).UnsafeAddr())),
+				Len:  vLen * m.elemSize,
+				Cap:  vLen * m.elemSize,
+			}
+			s := *(*[]uint8)(unsafe.Pointer(&sh))
+			copy(out.buffer[out.head:], s)
+		}
 	} else {
 		for i := 0; i < vLen; i++ {
 			if err := m.Marshaler.marshal(ctx, v.Index(i), out); err != nil {
@@ -1407,10 +1415,18 @@ func (m mVector) unmarshalWithUncheckedSize(ctx MarshalerContext, in *decoder, v
 	in.nextObject += align(size*elemSize, 8)
 
 	// Unmarshal elements.
-	if m.isVectorUint8 {
-		data := make([]uint8, size, size)
-		copy(data, in.buffer[in.head:])
-		v.Set(reflect.ValueOf(data))
+	if m.useUnsafeCopy {
+		outSlice := reflect.MakeSlice(m.sliceTyp, size, size)
+		if size > 0 {
+			sh := reflect.SliceHeader{
+				Data: uintptr(unsafe.Pointer(outSlice.Index(0).UnsafeAddr())),
+				Len:  size * m.elemSize,
+				Cap:  size * m.elemSize,
+			}
+			s := *(*[]uint8)(unsafe.Pointer(&sh))
+			copy(s, in.buffer[in.head:])
+		}
+		v.Set(outSlice)
 	} else {
 		v.Set(reflect.MakeSlice(m.sliceTyp, size, size))
 		for i := 0; i < size; i++ {
