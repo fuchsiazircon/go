@@ -93,6 +93,30 @@
       "revId": "9e7af625fbc838c0479789557274e627b7af50b9",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "198d9146_edd15b3d",
+        "filename": "src/syscall/zx/fidl/encoding_new.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 1364,
+      "author": {
+        "id": 30935
+      },
+      "writtenOn": "2020-07-01T22:32:05Z",
+      "side": 1,
+      "message": "Neat. I\u0027d bet it\u0027s because of the Set call going away.",
+      "parentUuid": "67993e57_2a57bf61",
+      "range": {
+        "startLine": 1364,
+        "startChar": 31,
+        "endLine": 1364,
+        "endChar": 35
+      },
+      "revId": "9e7af625fbc838c0479789557274e627b7af50b9",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
     }
   ]
 }
