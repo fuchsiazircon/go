@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "7a38a6e8_603e5df5",
+        "filename": "src/syscall/zx/fidl/encoding_new.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 571,
+      "author": {
+        "id": 30935
+      },
+      "writtenOn": "2020-07-01T15:49:11Z",
+      "side": 1,
+      "message": "can this cast be done closer to the use site?",
+      "range": {
+        "startLine": 571,
+        "startChar": 18,
+        "endLine": 571,
+        "endChar": 21
+      },
+      "revId": "d58801143a870789e6838e0b16d14bbb5a1af273",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d968f278_d19ec6cd",
+        "filename": "src/syscall/zx/fidl/encoding_new.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 1371,
+      "author": {
+        "id": 30935
+      },
+      "writtenOn": "2020-07-01T15:49:11Z",
+      "side": 1,
+      "message": "am I correct that `v` is a slice (but not necessarily of bytes)?\n\nif so, why not write:\n\n```\ndata :\u003d (*reflect.SliceHeader)(unsafe.Pointer(\u0026v)).Data\n\ncopy(\n  out.buffer[out.head:], \n  *(*[]byte)(unsafe.Pointer(\u0026reflect.SliceHeader{\n    Data: data,\n    Len: vLen * m.elemSize,\n    Cap: vlen * m.elemSize,\n  },\n)\n```\n\nThat would allow you to remove the `vLen \u003e 0` check.",
+      "range": {
+        "startLine": 1364,
+        "startChar": 2,
+        "endLine": 1371,
+        "endChar": 33
+      },
+      "revId": "d58801143a870789e6838e0b16d14bbb5a1af273",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5e7d08a9_ac63888f",
+        "filename": "src/syscall/zx/fidl/encoding_new.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 1429,
+      "author": {
+        "id": 30935
+      },
+      "writtenOn": "2020-07-01T15:49:11Z",
+      "side": 1,
+      "message": "i think this may read better if you make the slice of bytes, copy, and then use unsafe to cast to the target type.",
+      "range": {
+        "startLine": 1419,
+        "startChar": 0,
+        "endLine": 1429,
+        "endChar": 17
+      },
+      "revId": "d58801143a870789e6838e0b16d14bbb5a1af273",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    }
+  ]
+}
