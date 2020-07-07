@@ -228,10 +228,11 @@ func matchesWireFormatLayout(marshaler Marshaler, typ reflect.Type) bool {
 	case mBool:
 		// Need to validate 0, 1.
 		return false
-	case mUint:
+	case mInt, mUint:
 		return true
-	case mInt:
-		return true
+	case mEnumOfInt, mEnumOfUint:
+		// Need to validate.
+		return false
 	case mFloat32:
 		// Need to validate.
 		return false
@@ -507,6 +508,24 @@ func readHandleRightsTag(field reflect.StructField) (zx.Rights, error) {
 	return convertedRights, nil
 }
 
+func toInt64Map(values reflect.Value) map[int64]struct{} {
+	m := make(map[int64]struct{})
+	for i := 0; i < values.Len(); i++ {
+		value := values.Index(i)
+		m[value.Int()] = struct{}{}
+	}
+	return m
+}
+
+func toUint64Map(values reflect.Value) map[uint64]struct{} {
+	m := make(map[uint64]struct{})
+	for i := 0; i < values.Len(); i++ {
+		value := values.Index(i)
+		m[value.Uint()] = struct{}{}
+	}
+	return m
+}
+
 func createMarshalerForField(typ reflect.Type, bounds bounds, handleRights zx.Rights, handleSubtype zx.ObjectType) (Marshaler, error) {
 	if isHandleType(typ) {
 		nullable, _ := bounds.pop()
@@ -519,6 +538,54 @@ func createMarshalerForField(typ reflect.Type, bounds bounds, handleRights zx.Ri
 			nullable: nullable != 0,
 			rights:   ProtocolRights,
 			subtype:  zx.ObjectTypeChannel}, nil
+	}
+
+	if m, ok := typ.MethodByName("I_EnumValues"); ok {
+		values := m.Func.Call([]reflect.Value{reflect.Zero(typ)})[0]
+		switch typ.Kind() {
+		case reflect.Int8:
+			return mEnumOfInt{
+				mInt:   mInt(1),
+				values: toInt64Map(values),
+			}, nil
+		case reflect.Int16:
+			return mEnumOfInt{
+				mInt:   mInt(2),
+				values: toInt64Map(values),
+			}, nil
+		case reflect.Int32:
+			return mEnumOfInt{
+				mInt:   mInt(4),
+				values: toInt64Map(values),
+			}, nil
+		case reflect.Int64:
+			return mEnumOfInt{
+				mInt:   mInt(8),
+				values: toInt64Map(values),
+			}, nil
+		case reflect.Uint8:
+			return mEnumOfUint{
+				mUint:  mUint(1),
+				values: toUint64Map(values),
+			}, nil
+		case reflect.Uint16:
+			return mEnumOfUint{
+				mUint:  mUint(2),
+				values: toUint64Map(values),
+			}, nil
+		case reflect.Uint32:
+			return mEnumOfUint{
+				mUint:  mUint(4),
+				values: toUint64Map(values),
+			}, nil
+		case reflect.Uint64:
+			return mEnumOfUint{
+				mUint:  mUint(8),
+				values: toUint64Map(values),
+			}, nil
+		default:
+			return nil, errors.New("unable to create field marshaler for enum of " + nicefmt(typ))
+		}
 	}
 
 	switch typ.Kind() {
@@ -637,6 +704,8 @@ var _ = []Marshaler{
 	mBool{},
 	mInt(0),
 	mUint(0),
+	mEnumOfInt{},
+	mEnumOfUint{},
 	mFloat32{},
 	mFloat64{},
 	mString(0),
@@ -1558,6 +1627,64 @@ func (m mUint) unmarshal(ctx MarshalerContext, in *decoder, v reflect.Value) err
 		return err
 	}
 	v.SetUint(val)
+	return nil
+}
+
+type mEnumOfInt struct {
+	mInt
+	values map[int64]struct{}
+}
+
+func (m mEnumOfInt) getMarshalSize(ctx MarshalerContext) int {
+	return m.mInt.getMarshalSize(ctx)
+}
+func (m mEnumOfInt) getUnmarshalSize(ctx MarshalerContext) int {
+	return m.mInt.getUnmarshalSize(ctx)
+}
+
+func (m mEnumOfInt) marshal(ctx MarshalerContext, v reflect.Value, out *encoder) error {
+	if _, ok := m.values[v.Int()]; !ok {
+		return newValueError(ErrInvalidEnumValue, v.Int())
+	}
+	return m.mInt.marshal(ctx, v, out)
+}
+
+func (m mEnumOfInt) unmarshal(ctx MarshalerContext, in *decoder, v reflect.Value) error {
+	if err := m.mInt.unmarshal(ctx, in, v); err != nil {
+		return err
+	}
+	if _, ok := m.values[v.Int()]; !ok {
+		return newValueError(ErrInvalidEnumValue, v.Int())
+	}
+	return nil
+}
+
+type mEnumOfUint struct {
+	mUint
+	values map[uint64]struct{}
+}
+
+func (m mEnumOfUint) getMarshalSize(ctx MarshalerContext) int {
+	return m.mUint.getMarshalSize(ctx)
+}
+func (m mEnumOfUint) getUnmarshalSize(ctx MarshalerContext) int {
+	return m.mUint.getUnmarshalSize(ctx)
+}
+
+func (m mEnumOfUint) marshal(ctx MarshalerContext, v reflect.Value, out *encoder) error {
+	if _, ok := m.values[v.Uint()]; !ok {
+		return newValueError(ErrInvalidEnumValue, v.Uint())
+	}
+	return m.mUint.marshal(ctx, v, out)
+}
+
+func (m mEnumOfUint) unmarshal(ctx MarshalerContext, in *decoder, v reflect.Value) error {
+	if err := m.mUint.unmarshal(ctx, in, v); err != nil {
+		return err
+	}
+	if _, ok := m.values[v.Uint()]; !ok {
+		return newValueError(ErrInvalidEnumValue, v.Uint())
+	}
 	return nil
 }
 
