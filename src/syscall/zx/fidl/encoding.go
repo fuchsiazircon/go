@@ -10,6 +10,7 @@ import (
 	"math"
 	"reflect"
 	"syscall/zx"
+	"unsafe"
 )
 
 const (
@@ -93,7 +94,14 @@ type encoder struct {
 func (e *encoder) newObject(size int) int {
 	size = align(size, 8)
 	start := len(e.buffer)
-	e.buffer = append(e.buffer, make([]byte, size)...)
+
+	sh := (*reflect.SliceHeader)(unsafe.Pointer(&e.buffer))
+	newLen := sh.Len + size
+	if newLen <= sh.Cap {
+		sh.Len = newLen
+	} else {
+		e.buffer = append(e.buffer, make([]byte, size)...)
+	}
 	return start
 }
 
