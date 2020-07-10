@@ -65,12 +65,8 @@ func isHandleType(t reflect.Type) bool {
 //
 // bytes must be a power of 2.
 func align(size, bytes int) int {
-	offset := size & (bytes - 1)
-	// If we're not currently aligned to |bytes| bytes, add padding.
-	if offset != 0 {
-		size += (bytes - offset)
-	}
-	return size
+	alignmentMask := (bytes - 1)
+	return (size + alignmentMask) & ^alignmentMask
 }
 
 // encoder represents the encoding context that is necessary to maintain across
