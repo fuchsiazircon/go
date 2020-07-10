@@ -43,6 +43,9 @@ func main() {
 		"GOROOT_BOOTSTRAP=" + *bootstrapGoroot,
 		"GOCACHE=" + *gocache,
 	}
+	if tmp, ok := os.LookupEnv("TMPDIR"); ok {
+		cmd.Env = append(cmd.Env, "TMPDIR=" + tmp)
+	}
 	if out, err := cmd.CombinedOutput(); err != nil {
 		log.Fatalf("%s failed: %s\n%s", cmd.Args, err, out)
 	}
