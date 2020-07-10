@@ -81,6 +81,9 @@ type encoder struct {
 	// fixed when that object is finished.
 	head int
 
+	// nextObject is the byte index of the next out-of-line object in buffer.
+	nextObject int
+
 	// buffer represents the output buffer that the encoder writes into.
 	buffer []byte
 
@@ -91,9 +94,8 @@ type encoder struct {
 }
 
 func (e *encoder) newObject(size int) int {
-	size = align(size, 8)
-	start := len(e.buffer)
-	e.buffer = append(e.buffer, make([]byte, size)...)
+	start := e.nextObject
+	e.nextObject += align(size, 8)
 	return start
 }
 
