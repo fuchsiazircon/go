@@ -81,6 +81,9 @@ type encoder struct {
 	// fixed when that object is finished.
 	head int
 
+	// nextObject is the byte index of the next out-of-line object in buffer.
+	nextObject int
+
 	// buffer represents the output buffer that the encoder writes into.
 	buffer []byte
 
@@ -90,10 +93,25 @@ type encoder struct {
 	handleDispositions []zx.HandleDisposition
 }
 
+// Array of zeros for zeroing the buffer in newObject().
+var zeros = [1024]byte{}
+
 func (e *encoder) newObject(size int) int {
 	size = align(size, 8)
-	start := len(e.buffer)
-	e.buffer = append(e.buffer, make([]byte, size)...)
+	start := e.nextObject
+	e.nextObject += size
+	if e.nextObject > len(e.buffer) {
+		e.buffer = append(e.buffer, make([]byte, size)...)
+	}
+
+	// Zero the buffer through repeated copies (no memset exists in go).
+	offset := start
+	end := offset + size
+	for offset < end {
+		copy(e.buffer[offset:], zeros[:])
+		offset += len(zeros)
+	}
+
 	return start
 }
 
