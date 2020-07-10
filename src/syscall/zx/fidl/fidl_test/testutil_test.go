@@ -9,6 +9,7 @@ package fidl_test
 import (
 	"bytes"
 	"fmt"
+	"math/rand"
 	"reflect"
 	"testing"
 
@@ -28,6 +29,7 @@ func makeDefault(typ reflect.Type) fidl.Message {
 // with an empty buffer so tests do not cover the repeated encoding cases.
 func encode(context fidl.MarshalerContext, input fidl.Message) ([]byte, []zx.HandleInfo, error) {
 	var respb [zx.ChannelMaxMessageBytes]byte
+	rand.Read(respb[:]) // Initialize with random data.
 	var resphd [zx.ChannelMaxMessageHandles]zx.HandleDisposition
 	nb, nh, err := fidl.MarshalWithContext(context, input, respb[:], resphd[:])
 	if err != nil {
