@@ -7,6 +7,7 @@
 package fidl
 
 import (
+	"encoding/binary"
 	"math"
 	"reflect"
 	"syscall/zx"
@@ -146,5 +147,25 @@ func (d *decoder) readUint(size int) uint64 {
 		val |= uint64(d.buffer[i])
 	}
 	d.head += size
+	return val
+}
+
+func (d *decoder) readUint64() uint64 {
+	d.head = align(d.head, 8)
+	val := binary.LittleEndian.Uint64(d.buffer[d.head:])
+	d.head += 8
+	return val
+}
+
+func (d *decoder) readUint32() uint32 {
+	d.head = align(d.head, 32)
+	val := binary.LittleEndian.Uint32(d.buffer[d.head:])
+	d.head += 4
+	return val
+}
+
+func (d *decoder) readUint8() uint8 {
+	val := d.buffer[d.head]
+	d.head += 1
 	return val
 }
