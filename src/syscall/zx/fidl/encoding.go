@@ -138,16 +138,13 @@ type decoder struct {
 // conversion.
 //
 // size must be a power of 2 <= 8.
-func (d *decoder) readUint(size int) (uint64, error) {
+func (d *decoder) readUint(size int) uint64 {
 	d.head = align(d.head, size)
-	if len(d.buffer) < d.head+size {
-		return 0, ErrPayloadTooSmall
-	}
 	var val uint64
 	for i := d.head + size - 1; i >= d.head; i-- {
 		val <<= 8
 		val |= uint64(d.buffer[i])
 	}
 	d.head += size
-	return val, nil
+	return val
 }
