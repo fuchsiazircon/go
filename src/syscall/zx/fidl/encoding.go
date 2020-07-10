@@ -7,6 +7,7 @@
 package fidl
 
 import (
+	"encoding/binary"
 	"math"
 	"reflect"
 	"syscall/zx"
@@ -65,12 +66,8 @@ func isHandleType(t reflect.Type) bool {
 //
 // bytes must be a power of 2.
 func align(size, bytes int) int {
-	offset := size & (bytes - 1)
-	// If we're not currently aligned to |bytes| bytes, add padding.
-	if offset != 0 {
-		size += (bytes - offset)
-	}
-	return size
+	alignmentMask := (bytes - 1)
+	return (size + alignmentMask) & ^alignmentMask
 }
 
 // encoder represents the encoding context that is necessary to maintain across
@@ -110,6 +107,26 @@ func (e *encoder) writeUint(val uint64, size int) {
 		val >>= 8
 	}
 	e.head += size
+}
+
+// writeUint64 writes a uint64 to the buffer at the next 8-byte aligned position.
+func (e *encoder) writeUint64(val uint64) {
+	e.head = align(e.head, 8)
+	binary.LittleEndian.PutUint64(e.buffer[e.head:], val)
+	e.head += 8
+}
+
+// writeUint32 writes a uint32 to the buffer at the next 4-byte aligned position.
+func (e *encoder) writeUint32(val uint32) {
+	e.head = align(e.head, 4)
+	binary.LittleEndian.PutUint32(e.buffer[e.head:], val)
+	e.head += 4
+}
+
+// writeUint8 writes a uint8 to the buffer.
+func (e *encoder) writeUint8(val uint8) {
+	e.buffer[e.head] = val
+	e.head += 1
 }
 
 // decoder represents the decoding context that is necessary to maintain
@@ -153,5 +170,37 @@ func (d *decoder) readUint(size int) (uint64, error) {
 		val |= uint64(d.buffer[i])
 	}
 	d.head += size
+	return val, nil
+}
+
+// readUint64 reads a uint64 from the next 8-byte aligned buffer position.
+func (d *decoder) readUint64() (uint64, error) {
+	d.head = align(d.head, 8)
+	if len(d.buffer) < d.head+8 {
+		return 0, ErrPayloadTooSmall
+	}
+	val := binary.LittleEndian.Uint64(d.buffer[d.head:])
+	d.head += 8
+	return val, nil
+}
+
+// readUint32 reads a uint32 from the next 4-byte aligned buffer position.
+func (d *decoder) readUint32() (uint32, error) {
+	d.head = align(d.head, 4)
+	if len(d.buffer) < d.head+4 {
+		return 0, ErrPayloadTooSmall
+	}
+	val := binary.LittleEndian.Uint32(d.buffer[d.head:])
+	d.head += 4
+	return val, nil
+}
+
+// readUint8 reads a uint8 from the buffer.
+func (d *decoder) readUint8() (uint8, error) {
+	if len(d.buffer) < d.head+1 {
+		return 0, ErrPayloadTooSmall
+	}
+	val := d.buffer[d.head]
+	d.head += 1
 	return val, nil
 }
