@@ -111,12 +111,12 @@ func MarshalWithContext(ctx MarshalerContext, message Message, data []byte, hand
 
 	// Now, let's get the value of s, marshal the header into a starting
 	// buffer, and then marshal the rest of the payload in s.
-	out := &encoder{buffer: data[:0], handleDispositions: handleDispositions[:0]}
+	out := &encoder{buffer: data, handleDispositions: handleDispositions[:0]}
 	out.head = out.newObject(m.getMarshalSize(ctx))
 	if err := m.marshal(ctx, v, out); err != nil {
 		return 0, 0, err
 	}
-	return len(out.buffer), len(out.handleDispositions), nil
+	return out.nextObject, len(out.handleDispositions), nil
 }
 
 // Unmarshal unmarshals (or decodes) into message using the data and handles
@@ -1010,14 +1010,14 @@ func (h envelopeHeader) isPresent() bool {
 
 func marshalEnvelopePresent(ctx MarshalerContext, m Marshaler, v reflect.Value, out *encoder) error {
 	numHandleDispositions := len(out.handleDispositions)
-	numBytes := len(out.buffer)
+	numBytes := out.nextObject
 	head := out.head
 	out.head = out.newObject(m.getMarshalSize(ctx))
 	if err := m.marshal(ctx, v, out); err != nil {
 		return err
 	}
 	numHandleDispositions = len(out.handleDispositions) - numHandleDispositions
-	numBytes = len(out.buffer) - numBytes
+	numBytes = out.nextObject - numBytes
 	out.head = head
 	out.writeUint(uint64(numBytes), 4)
 	out.writeUint(uint64(numHandleDispositions), 4)
