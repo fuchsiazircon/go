@@ -189,6 +189,7 @@ type pageAlloc struct {
 	// We may still get segmentation faults < len since some of that
 	// memory may not be committed yet.
 	summary [summaryLevels][]pallocSum
+	trackSummary[summaryLevels][]pallocSum
 
 	// chunks is a slice of bitmap chunks.
 	//
@@ -369,6 +370,7 @@ func (s *pageAlloc) grow(base, size uintptr) {
 	// s.searchAddr to the new address, just like in free.
 	if s.compareSearchAddrTo(base) < 0 {
 		s.searchAddr = base
+		println("newSearchAddr mpagealloc:372", unsafe.Pointer(s.searchAddr))
 	}
 
 	// Add entries into chunks, which is sparse, if needed. Then,
@@ -575,11 +577,14 @@ func (s *pageAlloc) find(npages uintptr) (uintptr, uintptr) {
 	// At the end of the search, base-arenaBaseOffset is the best new
 	// searchAddr we could deduce in this search.
 	firstFree := struct {
-		base, bound uintptr
+			base, bound uintptr
 	}{
 		base:  0,
 		bound: (1<<heapAddrBits - 1),
 	}
+
+	freeLevel := -1
+
 	// foundFree takes the given address range [addr, addr+size) and
 	// updates firstFree if it is a narrower range. The input range must
 	// either be fully contained within firstFree or not overlap with it
@@ -589,12 +594,13 @@ func (s *pageAlloc) find(npages uintptr) (uintptr, uintptr) {
 	// pages on the root level and narrow that down if we descend into
 	// that summary. But as soon as we need to iterate beyond that summary
 	// in a level to find a large enough range, we'll stop narrowing.
-	foundFree := func(addr, size uintptr) {
+	foundFree := func(addr, size uintptr, level int) {
 		if firstFree.base <= addr && addr+size-1 <= firstFree.bound {
 			// This range fits within the current firstFree window, so narrow
 			// down the firstFree window to the base and bound of this range.
 			firstFree.base = addr
 			firstFree.bound = addr + size - 1
+			freeLevel = level
 		} else if !(addr+size-1 < firstFree.base || addr > firstFree.bound) {
 			// This range only partially overlaps with the firstFree range,
 			// so throw.
@@ -655,7 +661,7 @@ nextLevel:
 
 			// We've encountered a non-zero summary which means
 			// free memory, so update firstFree.
-			foundFree(uintptr((i+j)<<levelShift[l]), (uintptr(1)<<logMaxPages)*pageSize)
+			foundFree(uintptr((i+j)<<levelShift[l]), (uintptr(1)<<logMaxPages)*pageSize, l)
 
 			s := sum.start()
 			if size+s >= uint(npages) {
@@ -739,8 +745,14 @@ nextLevel:
 	// Since we actually searched the chunk, we may have
 	// found an even narrower free window.
 	searchAddr := chunkBase(ci) + uintptr(searchIdx)*pageSize
-	foundFree(searchAddr+arenaBaseOffset, chunkBase(ci+1)-searchAddr)
-	return addr, firstFree.base - arenaBaseOffset
+	foundFree(searchAddr+arenaBaseOffset, chunkBase(ci+1)-searchAddr, freeLevel)
+
+	r := firstFree.base - arenaBaseOffset
+	if s.trackSummary[len(s.trackSummary)-1][chunkIndex(r)] != 1 {
+		println("THIS IS GON' CRASH", unsafe.Pointer(firstFree.base), unsafe.Pointer(firstFree.bound), unsafe.Pointer(searchAddr+arenaBaseOffset), unsafe.Pointer(chunkBase(ci+1)+arenaBaseOffset-1), freeLevel, len(s.summary))
+	}
+
+	return addr, r
 }
 
 // alloc allocates npages worth of memory from the page heap, returning the base
@@ -757,6 +769,7 @@ func (s *pageAlloc) alloc(npages uintptr) (addr uintptr, scav uintptr) {
 	if chunkIndex(s.searchAddr) >= s.end {
 		return 0, 0
 	}
+	slowPath := false
 
 	// If npages has a chance of fitting in the chunk where the searchAddr is,
 	// search it directly.
@@ -773,11 +786,13 @@ func (s *pageAlloc) alloc(npages uintptr) (addr uintptr, scav uintptr) {
 			}
 			addr = chunkBase(i) + uintptr(j)*pageSize
 			searchAddr = chunkBase(i) + uintptr(searchIdx)*pageSize
+			//println("FOUND SEARCH ADDR", unsafe.Pointer(s), unsafe.Pointer(addr), unsafe.Pointer(searchAddr))
 			goto Found
 		}
 	}
 	// We failed to use a searchAddr for one reason or another, so try
 	// the slow path.
+	slowPath = true
 	addr, searchAddr = s.find(npages)
 	if addr == 0 {
 		if npages == 1 {
@@ -790,15 +805,25 @@ func (s *pageAlloc) alloc(npages uintptr) (addr uintptr, scav uintptr) {
 		}
 		return 0, 0
 	}
+	//println("SLOW PATH SEARCH ADDR", unsafe.Pointer(s), unsafe.Pointer(addr), unsafe.Pointer(searchAddr))
 Found:
 	// Go ahead and actually mark the bits now that we have an address.
 	scav = s.allocRange(addr, npages)
+
+	if s.trackSummary[len(s.trackSummary)-1][chunkIndex(searchAddr)] != 1 {
+		println("THIS SHOULD CRASH MAN")
+	}
 
 	// If we found a higher (linearized) searchAddr, we know that all the
 	// heap memory before that searchAddr in a linear address space is
 	// allocated, so bump s.searchAddr up to the new one.
 	if s.compareSearchAddrTo(searchAddr) > 0 {
 		s.searchAddr = searchAddr
+		ci := chunkIndex(s.searchAddr)
+		println("newSearchAddr mpagealloc:802", unsafe.Pointer(s.searchAddr), unsafe.Pointer(&s.summary[len(s.summary)-1][ci]), npages, slowPath)
+		if s.trackSummary[len(s.trackSummary)-1][ci] != 1 {
+			println("THIS SHOULD CRASH MAN")
+		}
 	}
 	return addr, scav
 }
@@ -810,6 +835,7 @@ func (s *pageAlloc) free(base, npages uintptr) {
 	// If we're freeing pages below the (linearized) s.searchAddr, update searchAddr.
 	if s.compareSearchAddrTo(base) < 0 {
 		s.searchAddr = base
+		println("newSearchAddr mpagealloc:814", unsafe.Pointer(s.searchAddr), npages)
 	}
 	if npages == 1 {
 		// Fast path: we're clearing a single bit, and we know exactly

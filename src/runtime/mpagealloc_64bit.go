@@ -83,6 +83,17 @@ func (s *pageAlloc) sysInit() {
 		// Put this reservation into a slice.
 		sl := notInHeapSlice{(*notInHeap)(r), 0, entries}
 		s.summary[l] = *(*[]pallocSum)(unsafe.Pointer(&sl))
+
+
+		r2 := sysAlloc(b, s.sysStat)
+		if r == nil {
+			throw("failed to reserve page summary memory")
+		}
+
+		// Put this reservation into a slice.
+		sl2 := notInHeapSlice{(*notInHeap)(r2), entries, entries}
+		s.trackSummary[l] = *(*[]pallocSum)(unsafe.Pointer(&sl2))
+
 	}
 }
 
@@ -147,6 +158,15 @@ func (s *pageAlloc) sysGrow(base, limit uintptr) {
 		// Figure out what part of the summary array this new address space needs.
 		needIdxBase, needIdxLimit := addrRangeToSummaryRange(l, addrRange{base, limit})
 
+		if needIdxBase >= len(s.summary[l]) {
+			println("HEY LOOKS LIKE WE'RE SKIPPING SOMETHING", l, cap(s.summary[l]))
+		}
+
+		oldLen := len(s.summary[l])
+		for i := needIdxBase; i < needIdxLimit ; i++ {
+			s.trackSummary[l][i] = 1
+		}
+
 		// Update the summary slices with a new upper-bound. This ensures
 		// we get tight bounds checks on at least the top bound.
 		//
@@ -155,26 +175,47 @@ func (s *pageAlloc) sysGrow(base, limit uintptr) {
 			s.summary[l] = s.summary[l][:needIdxLimit]
 		}
 
-		// Compute the needed address range in the summary array for level l.
-		need := summaryRangeToSumAddrRange(l, needIdxBase, needIdxLimit)
+		if GOOS != "fuchsia" {
+			// Compute the needed address range in the summary array for level l.
+			need := summaryRangeToSumAddrRange(l, needIdxBase, needIdxLimit)
+			//println("sysGrow ", unsafe.Pointer(&s.summary[l][needIdxBase]),unsafe.Pointer(uintptr(unsafe.Pointer(&s.summary[l][0])) + uintptr(len(s.summary[l])) * pallocSumBytes), unsafe.Pointer(need.base), unsafe.Pointer(need.limit))
 
-		// Prune need down to what needs to be newly mapped. Some parts of it may
-		// already be mapped by what inUse describes due to page alignment requirements
-		// for mapping. prune's invariants are guaranteed by the fact that this
-		// function will never be asked to remap the same memory twice.
-		if inUseIndex > 0 {
-			need = need.subtract(addrRangeToSumAddrRange(l, s.inUse.ranges[inUseIndex-1]))
-		}
-		if inUseIndex < len(s.inUse.ranges) {
-			need = need.subtract(addrRangeToSumAddrRange(l, s.inUse.ranges[inUseIndex]))
-		}
-		// It's possible that after our pruning above, there's nothing new to map.
-		if need.size() == 0 {
-			continue
-		}
+			// Prune need down to what needs to be newly mapped. Some parts of it may
+			// already be mapped by what inUse describes due to page alignment requirements
+			// for mapping. prune's invariants are guaranteed by the fact that this
+			// function will never be asked to remap the same memory twice.
 
-		// Map and commit need.
-		sysMap(unsafe.Pointer(need.base), need.size(), s.sysStat)
-		sysUsed(unsafe.Pointer(need.base), need.size())
+			if inUseIndex > 0 {
+				need = need.subtract(addrRangeToSumAddrRange(l, s.inUse.ranges[inUseIndex-1]))
+			}
+			if inUseIndex < len(s.inUse.ranges) {
+				need = need.subtract(addrRangeToSumAddrRange(l, s.inUse.ranges[inUseIndex]))
+			}
+
+			// It's possible that after our pruning above, there's nothing new to map.
+			if need.size() == 0 {
+				continue
+			}
+			// Map and commit need.
+			sysMap(unsafe.Pointer(need.base), need.size(), s.sysStat)
+			sysUsed(unsafe.Pointer(need.base), need.size())
+		} else {
+			baseX := unsafe.Pointer(&s.summary[l][needIdxBase])
+			size := alignUp(uintptr(len(s.summary[l][needIdxBase:needIdxLimit]))*pallocSumBytes, physPageSize)
+			alignedBase := alignDown(uintptr(baseX), physPageSize)
+
+			need := summaryRangeToSumAddrRange(l, needIdxBase, needIdxLimit)
+			if need.base != alignedBase || need.size() != size {
+				println("NEED MISMATCH", hex(alignedBase), hex(need.base), hex(size), hex(need.size()), needIdxBase, needIdxLimit, len(s.summary[l][needIdxBase:needIdxLimit]))
+			}
+
+			if len(s.summary[l]) != oldLen {
+				println("GROW", needIdxLimit-needIdxBase, len(s.summary[l]) - oldLen)
+			}
+
+			sysMap(unsafe.Pointer(alignedBase), size, s.sysStat)
+
+			//sysMap(unsafe.Pointer(need.base), need.size(), s.sysStat)
+		}
 	}
 }

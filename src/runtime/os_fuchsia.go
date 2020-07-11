@@ -157,6 +157,7 @@ func watchexceptions() {
 			println("failed to read from exception channel", status)
 			exit(2)
 		}
+		println("Got exception", info.exceptionType)
 
 		switch info.exceptionType {
 		// A fatal exception occurred, attempt to push a panic into the
@@ -688,7 +689,7 @@ func setProcessCPUProfiler(hz int32) {
 			return
 		}
 
-		newm(profileLoop, nil)
+		//newm(profileLoop, nil)
 	}
 }
 

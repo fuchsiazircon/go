@@ -105,6 +105,7 @@ func sysMmap(ptr unsafe.Pointer, sz uintptr, flags uint32) {
 		exit(2)
 	}
 
+
 	if status := sys_handle_close(h); status != 0 {
 		println("runtime: sys_handle_close failed: ", status)
 		exit(2)
@@ -114,6 +115,7 @@ func sysMmap(ptr unsafe.Pointer, sz uintptr, flags uint32) {
 func sysReserve(v unsafe.Pointer, n uintptr) unsafe.Pointer {
 	p := v
 	sysMmap(unsafe.Pointer(&p), n, 0)
+	println("sysReserve", p, unsafe.Pointer(uintptr(p)+n))
 	return p
 }
 
@@ -124,6 +126,7 @@ func sysFault(v unsafe.Pointer, n uintptr) {
 func sysMap(v unsafe.Pointer, n uintptr, sysStat *uint64) {
 	mSysStatInc(sysStat, n)
 
+	println("sysMap", v, unsafe.Pointer(uintptr(v) + n))
 	if status := sys_vmar_protect(fdioHandles.vmarRootSelf, permRead|permWrite, v, uint64(n)); status != 0 {
 		println("runtime: sys_vmar_protect failed: ", status)
 		exit(2)

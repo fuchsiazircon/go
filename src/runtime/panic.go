@@ -1319,7 +1319,7 @@ func dopanic_m(gp *g, pc, sp uintptr) bool {
 		}
 		if !didothers && all {
 			didothers = true
-			tracebackothers(gp)
+			//tracebackothers(gp)
 		}
 	}
 	unlock(&paniclk)
@@ -1357,9 +1357,11 @@ func canpanic(gp *g) bool {
 	// Yes, as long as it is running Go code, not runtime code,
 	// and not stuck in a system call.
 	if gp == nil || gp != _m_.curg {
+		println("canpanic", gp == nil, gp != _m_.curg)
 		return false
 	}
 	if _m_.locks != 0 || _m_.mallocing != 0 || _m_.throwing != 0 || _m_.preemptoff != "" || _m_.dying != 0 {
+		println("canpanic2", _m_.locks != 0, _m_.mallocing != 0, _m_.throwing != 0, _m_.preemptoff != "", _m_.dying != 0)
 		return false
 	}
 	status := readgstatus(gp)
