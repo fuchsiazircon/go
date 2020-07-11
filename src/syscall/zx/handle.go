@@ -37,8 +37,28 @@ func get_proc_handle() uint32 {
 	return uint32(ProcHandle)
 }
 
-func set_vmar_root(h uint32) {
+func set_vmar_root(h uint32) uint32 {
 	VMARRoot = VMAR(h)
+	type vmarInfo struct {
+		base uintptr
+		size uintptr
+	}
+	var info vmarInfo
+	var actual, avail uint
+	Sys_object_get_info(Handle(h), 7, unsafe.Pointer(&info), uint(unsafe.Sizeof(info)), &actual, &avail)
+
+	var child Handle
+	var childAddr Vaddr
+	r := Sys_vmar_allocate(Handle(VMARRoot), VMFlagCanMapRead|VMFlagCanMapWrite|VMFlagCompact, 0, uint((info.size>>4)&^(4096-1)), &child, &childAddr)
+	println("VMAR ROOT = ", unsafe.Pointer(info.base), unsafe.Pointer(info.base+info.size-1))
+	if r != ErrOk {
+		println("FAILED TO ALLOCATE HEAP VMAR", r)
+		return 0
+	}
+	println("ALLOCATED CHILD VMAR AT", unsafe.Pointer(childAddr))
+	Sys_object_get_info(child, 7, unsafe.Pointer(&info), uint(unsafe.Sizeof(info)), &actual, &avail)
+	println("HEAP VMAR = ", unsafe.Pointer(info.base), unsafe.Pointer(info.base+info.size-1))
+	return uint32(child)
 }
 
 func set_namespace(ns map[string]uint32) {

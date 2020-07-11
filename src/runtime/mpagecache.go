@@ -93,6 +93,7 @@ func (c *pageCache) flush(s *pageAlloc) {
 	// we update the searchAddr just like free does.
 	if s.compareSearchAddrTo(c.base) < 0 {
 		s.searchAddr = c.base
+		println("newSearchAddr mpagecache:95", unsafe.Pointer(s.searchAddr))
 	}
 	s.update(c.base, pageCachePages, false, false)
 	*c = pageCache{}
@@ -157,5 +158,6 @@ func (s *pageAlloc) allocToCache() pageCache {
 	// unless it is maxSearchAddr, so make it the last page as opposed to
 	// the page after.
 	s.searchAddr = c.base + pageSize*(pageCachePages-1)
+	println("newSearchAddr mpagecache:160", unsafe.Pointer(s.searchAddr))
 	return c
 }

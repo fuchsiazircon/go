@@ -72,7 +72,7 @@ func zx_set_proc_handle(h uint32)
 func zx_get_proc_handle() uint32
 
 //go:linkname zx_set_vmar_root syscall/zx.set_vmar_root
-func zx_set_vmar_root(h uint32)
+func zx_set_vmar_root(h uint32) uint32
 
 //go:linkname zx_set_namespace syscall/zx.set_namespace
 func zx_set_namespace(m map[string]uint32)
@@ -157,6 +157,7 @@ func watchexceptions() {
 			println("failed to read from exception channel", status)
 			exit(2)
 		}
+		println("Got exception", info.exceptionType)
 
 		switch info.exceptionType {
 		// A fatal exception occurred, attempt to push a panic into the
@@ -225,7 +226,7 @@ func osinit() {
 			zx_set_stdio_handle(i, fdioHandles.stdioClones[i], fdioHandles.stdioCloneTypes[i])
 		}
 		zx_set_proc_handle(fdioHandles.processSelf)
-		zx_set_vmar_root(fdioHandles.vmarRootSelf)
+		heapVmar = zx_set_vmar_root(fdioHandles.vmarRootSelf)
 	} else {
 		println("runtime: fuchsia requires cgo")
 		exit(2)
@@ -431,6 +432,7 @@ type fdio_init struct {
 }
 
 var fdioHandles fdio_init
+var heapVmar uint32
 
 func goenvs() {
 	if _cgo_get_initial_handles != nil {
@@ -688,7 +690,7 @@ func setProcessCPUProfiler(hz int32) {
 			return
 		}
 
-		newm(profileLoop, nil)
+		//newm(profileLoop, nil)
 	}
 }
 

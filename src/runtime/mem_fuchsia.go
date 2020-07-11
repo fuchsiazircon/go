@@ -60,7 +60,7 @@ func sysAlloc(n uintptr, sysStat *uint64) unsafe.Pointer {
 }
 
 func sysUnused(v unsafe.Pointer, n uintptr) {
-	if status := sys_vmar_op_range(fdioHandles.vmarRootSelf, vmoOpDecommit, uint64(uintptr(v)), uint64(n), nil, 0); status != 0 {
+	if status := sys_vmar_op_range(heapVmar, vmoOpDecommit, uint64(uintptr(v)), uint64(n), nil, 0); status != 0 {
 		println("runtime: sys_vmar_op_range failed: ", status)
 		exit(2)
 	}
@@ -81,7 +81,7 @@ func sysHugePage(v unsafe.Pointer, n uintptr) {
 //go:nosplit
 func sysFree(v unsafe.Pointer, n uintptr, sysStat *uint64) {
 	mSysStatDec(sysStat, n)
-	if status := sys_vmar_unmap(fdioHandles.vmarRootSelf, v, uint64(n)); status != 0 {
+	if status := sys_vmar_unmap(heapVmar, v, uint64(n)); status != 0 {
 		println("runtime: sys_vmar_unmap failed: ", status)
 		exit(2)
 	}
@@ -100,7 +100,7 @@ func sysMmap(ptr unsafe.Pointer, sz uintptr, flags uint32) {
 		exit(2)
 	}
 
-	if status := sys_vmar_map(fdioHandles.vmarRootSelf, flags, 0, h, 0, uint64(sz), (*unsafe.Pointer)(ptr)); status != 0 {
+	if status := sys_vmar_map(heapVmar, flags, 0, h, 0, uint64(sz), (*unsafe.Pointer)(ptr)); status != 0 {
 		println("runtime: sys_vmar_map failed: ", status)
 		exit(2)
 	}
@@ -114,6 +114,7 @@ func sysMmap(ptr unsafe.Pointer, sz uintptr, flags uint32) {
 func sysReserve(v unsafe.Pointer, n uintptr) unsafe.Pointer {
 	p := v
 	sysMmap(unsafe.Pointer(&p), n, 0)
+	println("sysReserve", p, unsafe.Pointer(uintptr(p)+n))
 	return p
 }
 
@@ -124,7 +125,8 @@ func sysFault(v unsafe.Pointer, n uintptr) {
 func sysMap(v unsafe.Pointer, n uintptr, sysStat *uint64) {
 	mSysStatInc(sysStat, n)
 
-	if status := sys_vmar_protect(fdioHandles.vmarRootSelf, permRead|permWrite, v, uint64(n)); status != 0 {
+	println("sysMap", v, unsafe.Pointer(uintptr(v)+n))
+	if status := sys_vmar_protect(heapVmar, permRead|permWrite, v, uint64(n)); status != 0 {
 		println("runtime: sys_vmar_protect failed: ", status)
 		exit(2)
 	}

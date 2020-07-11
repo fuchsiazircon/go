@@ -296,7 +296,7 @@ func getHugePageSize() uintptr {
 
 func osinit() {
 	ncpu = getproccount()
-	physHugePageSize = getHugePageSize()
+	//physHugePageSize = getHugePageSize()
 	osArchInit()
 }
 
