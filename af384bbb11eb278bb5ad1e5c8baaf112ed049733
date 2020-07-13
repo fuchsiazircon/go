@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "68271f12_80ca17df",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 5100
+      },
+      "writtenOn": "2020-07-13T20:21:18Z",
+      "side": 1,
+      "message": "While true, from a fidl team perspective, we look at the titles generally to understand the change and most frequently have changes in fuchsia.git. Since the costs is 4 characters and it helps reduce confusion, I personally prefer keeping it in. (The repo is far to the right in gerrit and can be easily missed)",
+      "parentUuid": "adfdaf6d_3fc669db",
+      "range": {
+        "startLine": 7,
+        "startChar": 9,
+        "endLine": 7,
+        "endChar": 10
+      },
+      "revId": "af384bbb11eb278bb5ad1e5c8baaf112ed049733",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "857aac7e_10157a8e",
         "filename": "/COMMIT_MSG",
         "patchSetId": 2
@@ -62,6 +86,48 @@
       "revId": "af384bbb11eb278bb5ad1e5c8baaf112ed049733",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c7c4cbff_438ab1ac",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 5100
+      },
+      "writtenOn": "2020-07-13T20:21:18Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "16ab337e_32b8c9a1",
+      "revId": "af384bbb11eb278bb5ad1e5c8baaf112ed049733",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "bc66bdb9_f1b7086e",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 5100
+      },
+      "writtenOn": "2020-07-13T20:21:18Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "857aac7e_10157a8e",
+      "range": {
+        "startLine": 10,
+        "startChar": 0,
+        "endLine": 10,
+        "endChar": 3
+      },
+      "revId": "af384bbb11eb278bb5ad1e5c8baaf112ed049733",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
     }
   ]
 }
