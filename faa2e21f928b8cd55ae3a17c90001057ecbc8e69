@@ -33,6 +33,24 @@
       "revId": "faa2e21f928b8cd55ae3a17c90001057ecbc8e69",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2d218303_ab566587",
+        "filename": "src/syscall/zx/fidl/fidl_test/testutil_test.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 31447
+      },
+      "writtenOn": "2020-07-13T05:19:45Z",
+      "side": 1,
+      "message": "+1. I would recommend 0xAAAAAAAAAA... (affectionately called the \"infinite scream\" in clang), since IIRC it would not be present in any address space. At the same time, it will make the tests deterministic.",
+      "parentUuid": "89b478ab_1c6db20a",
+      "revId": "faa2e21f928b8cd55ae3a17c90001057ecbc8e69",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
     }
   ]
 }
