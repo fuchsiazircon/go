@@ -105,8 +105,9 @@ func (e *encoder) newObject(size int) int {
 // size must be a power of 2 <= 8.
 func (e *encoder) writeUint(val uint64, size int) {
 	e.head = align(e.head, size)
+	buf := e.buffer[i:i+size]
 	for i := e.head; i < e.head+size; i++ {
-		e.buffer[i] = byte(val & 0xFF)
+		buf[i] = byte(val & 0xFF)
 		val >>= 8
 	}
 	e.head += size
@@ -148,9 +149,10 @@ func (d *decoder) readUint(size int) (uint64, error) {
 		return 0, ErrPayloadTooSmall
 	}
 	var val uint64
+	buf := d.buffer[i:i+size]
 	for i := d.head + size - 1; i >= d.head; i-- {
 		val <<= 8
-		val |= uint64(d.buffer[i])
+		val |= uint64(buf[i])
 	}
 	d.head += size
 	return val, nil
