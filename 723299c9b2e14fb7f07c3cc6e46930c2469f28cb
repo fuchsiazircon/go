@@ -1,0 +1,67 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "cafc625b_8daadfca",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 30935
+      },
+      "writtenOn": "2020-07-13T20:35:07Z",
+      "side": 1,
+      "message": "This is probably worthwhile even if the specialized methods yield speed improvements, right?",
+      "revId": "723299c9b2e14fb7f07c3cc6e46930c2469f28cb",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d269b300_77345048",
+        "filename": "src/syscall/zx/fidl/encoding.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 109,
+      "author": {
+        "id": 30935
+      },
+      "writtenOn": "2020-07-13T20:35:07Z",
+      "side": 1,
+      "message": "i\u0027m not sure it matters, but it seems more obvious to the compiler that it need not bound check if you write\n\nfor i :\u003d range buf",
+      "range": {
+        "startLine": 109,
+        "startChar": 1,
+        "endLine": 109,
+        "endChar": 28
+      },
+      "revId": "723299c9b2e14fb7f07c3cc6e46930c2469f28cb",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "70829dbb_7fa9ecb5",
+        "filename": "src/syscall/zx/fidl/encoding.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 156,
+      "author": {
+        "id": 30935
+      },
+      "writtenOn": "2020-07-13T20:35:07Z",
+      "side": 1,
+      "message": "if the comment above turns out to matter, maybe this should be rewritten similarly?\n\nfor i :\u003d range buf {\n  val +\u003d uint64(buf[i]) \u003c\u003c 8*i\n}",
+      "range": {
+        "startLine": 153,
+        "startChar": 0,
+        "endLine": 156,
+        "endChar": 2
+      },
+      "revId": "723299c9b2e14fb7f07c3cc6e46930c2469f28cb",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    }
+  ]
+}
