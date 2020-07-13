@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "4895bb02_23cc93fd",
+        "filename": "src/syscall/zx/fidl/encoding.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 103,
+      "author": {
+        "id": 5100
+      },
+      "writtenOn": "2020-07-13T13:07:03Z",
+      "side": 1,
+      "message": "This can potentially be replaced if mUint and mInt are replaced with mUint8, mUint16, etc",
+      "range": {
+        "startLine": 103,
+        "startChar": 18,
+        "endLine": 103,
+        "endChar": 27
+      },
+      "revId": "3ef27001095d561aa85e8134fa2ff991690fe0da",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "b93b92da_84a45714",
+        "filename": "src/syscall/zx/fidl/encoding.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 162,
+      "author": {
+        "id": 5100
+      },
+      "writtenOn": "2020-07-13T13:07:03Z",
+      "side": 1,
+      "message": "Ditto -- this can also be replaced in a follow up change.",
+      "range": {
+        "startLine": 162,
+        "startChar": 18,
+        "endLine": 162,
+        "endChar": 26
+      },
+      "revId": "3ef27001095d561aa85e8134fa2ff991690fe0da",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    }
+  ]
+}
