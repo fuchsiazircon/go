@@ -1,0 +1,67 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "adfdaf6d_3fc669db",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 30935
+      },
+      "writtenOn": "2020-07-13T18:36:20Z",
+      "side": 1,
+      "message": "nit: [go] is superfluous in the Go repo",
+      "range": {
+        "startLine": 7,
+        "startChar": 9,
+        "endLine": 7,
+        "endChar": 10
+      },
+      "revId": "af384bbb11eb278bb5ad1e5c8baaf112ed049733",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "857aac7e_10157a8e",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 30935
+      },
+      "writtenOn": "2020-07-13T18:36:20Z",
+      "side": 1,
+      "message": "fixed?",
+      "range": {
+        "startLine": 10,
+        "startChar": 0,
+        "endLine": 10,
+        "endChar": 3
+      },
+      "revId": "af384bbb11eb278bb5ad1e5c8baaf112ed049733",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "16ab337e_32b8c9a1",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 30935
+      },
+      "writtenOn": "2020-07-13T18:36:20Z",
+      "side": 1,
+      "message": "trailing period, please.",
+      "revId": "af384bbb11eb278bb5ad1e5c8baaf112ed049733",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    }
+  ]
+}
