@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "69040c04_06c685a8",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5100
+      },
+      "writtenOn": "2020-07-13T20:14:24Z",
+      "side": 1,
+      "message": "See https://fuchsia-review.googlesource.com/c/third_party/go/+/406594\n\nThe performance is much better when replacing with dedicated size functions (For instance for Encode/LastSetOthersReserved, https://fuchsia-review.googlesource.com/c/third_party/go/+/406594 has a 30% performance improvement while this is more like 60%).\n\nThat said, we consider doing that as well if we end up keeping the readUint and writeUint functions (the alternative is specializing mUint, mInt to specific sizes and getting rid of those functions).",
+      "parentUuid": "c2ed3c2d_9bd471c0",
+      "revId": "bacf26e3feb2f150860ef441c331baf2cf473be7",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "20d8586b_4dc91b97",
         "filename": "src/syscall/zx/fidl/encoding.go",
         "patchSetId": 4
@@ -39,6 +57,30 @@
       "revId": "bacf26e3feb2f150860ef441c331baf2cf473be7",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "47e05e50_10e9ee5a",
+        "filename": "src/syscall/zx/fidl/encoding.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 70,
+      "author": {
+        "id": 5100
+      },
+      "writtenOn": "2020-07-13T20:14:24Z",
+      "side": 1,
+      "message": "I actually had this in a separate CL originally, but the performance difference was so minor that ended up just piggybacking it here. It was a combination of simplification / matching what other bindings do and minor performance improvement\n\nI just split it out again in I6459786028f93d6c892a3529536b2e39b9f95380 and am rerunning these numbers now without the align() change -- the difference in the numbers here should be minor.",
+      "parentUuid": "20d8586b_4dc91b97",
+      "range": {
+        "startLine": 69,
+        "startChar": 0,
+        "endLine": 70,
+        "endChar": 47
+      },
+      "revId": "bacf26e3feb2f150860ef441c331baf2cf473be7",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
     }
   ]
 }
