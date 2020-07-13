@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "c2ed3c2d_9bd471c0",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 30935
+      },
+      "writtenOn": "2020-07-13T14:01:23Z",
+      "side": 1,
+      "message": "Instead of this approach, could we add an early bounds check to {read,write}Uint like was done in https://go-review.googlesource.com/c/go/+/20654, https://go-review.googlesource.com/20981, and https://go-review.googlesource.com/21008?",
+      "revId": "bacf26e3feb2f150860ef441c331baf2cf473be7",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    }
+  ]
+}
