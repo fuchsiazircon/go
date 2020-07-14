@@ -22,6 +22,30 @@
       "revId": "6c2ce26663d2e2173809912e0a36f95bbe1535ab",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6ab7d937_ca614ecc",
+        "filename": "src/syscall/zx/fidl/encoding.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 67,
+      "author": {
+        "id": 5100
+      },
+      "writtenOn": "2020-07-14T19:46:13Z",
+      "side": 1,
+      "message": "We use this with a few different alignments (to make sure we write to the correct offset in the buffer).\n\nI did an experiment adding align2() align4() align8() to see the performance difference and there was none -- this code is always inlined now from what I can tell and it produces ~2 instructions so I think it is ok to keep it generic if we have a use case for it.",
+      "parentUuid": "6d0b2997_878d5a25",
+      "range": {
+        "startLine": 67,
+        "startChar": 17,
+        "endLine": 67,
+        "endChar": 26
+      },
+      "revId": "6c2ce26663d2e2173809912e0a36f95bbe1535ab",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
     }
   ]
 }
