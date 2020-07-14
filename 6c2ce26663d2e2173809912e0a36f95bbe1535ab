@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "6d0b2997_878d5a25",
+        "filename": "src/syscall/zx/fidl/encoding.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 67,
+      "author": {
+        "id": 31168
+      },
+      "writtenOn": "2020-07-14T19:21:58Z",
+      "side": 1,
+      "message": "If I\u0027m not mistaken, we\u0027re overly generic here, and this is only called with bytes \u003d 8. Consider setting that as a const like the other bindings do",
+      "range": {
+        "startLine": 67,
+        "startChar": 17,
+        "endLine": 67,
+        "endChar": 26
+      },
+      "revId": "6c2ce26663d2e2173809912e0a36f95bbe1535ab",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    }
+  ]
+}
