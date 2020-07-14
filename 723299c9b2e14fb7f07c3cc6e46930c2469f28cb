@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "e77af3c4_1b17455d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5100
+      },
+      "writtenOn": "2020-07-14T17:47:51Z",
+      "side": 1,
+      "message": "Yes!",
+      "parentUuid": "cafc625b_8daadfca",
+      "revId": "723299c9b2e14fb7f07c3cc6e46930c2469f28cb",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "d269b300_77345048",
         "filename": "src/syscall/zx/fidl/encoding.go",
         "patchSetId": 3
@@ -42,6 +60,30 @@
     },
     {
       "key": {
+        "uuid": "74435582_879b3d21",
+        "filename": "src/syscall/zx/fidl/encoding.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 109,
+      "author": {
+        "id": 5100
+      },
+      "writtenOn": "2020-07-14T17:47:51Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d269b300_77345048",
+      "range": {
+        "startLine": 109,
+        "startChar": 1,
+        "endLine": 109,
+        "endChar": 28
+      },
+      "revId": "723299c9b2e14fb7f07c3cc6e46930c2469f28cb",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "70829dbb_7fa9ecb5",
         "filename": "src/syscall/zx/fidl/encoding.go",
         "patchSetId": 3
@@ -62,6 +104,30 @@
       "revId": "723299c9b2e14fb7f07c3cc6e46930c2469f28cb",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "eb9ce3be_eb62ecae",
+        "filename": "src/syscall/zx/fidl/encoding.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 156,
+      "author": {
+        "id": 5100
+      },
+      "writtenOn": "2020-07-14T17:47:51Z",
+      "side": 1,
+      "message": "This appears to slow things down slightly over the existing state.\n\nfuchsia.fidl_microbenchmarks: Go/Decode/BoolArray/256/WallTime                                                         slower            1.068-1.076    5493 +/- 13 ns                5889.6 +/- 6.6 ns\nfuchsia.fidl_microbenchmarks: Go/Decode/ByteVectorLimit/1/WallTime                                                     slower            1.041-1.101    167.8 +/- 3.7 ns              179.6 +/- 1.1 ns\nfuchsia.fidl_microbenchmarks: Go/Decode/DatagramSocket/RecvMsg/Result/WallTime                                         slower            1.023-1.133    925 +/- 26 ns                 996 +/- 23 ns\nfuchsia.fidl_microbenchmarks: Go/Decode/DatagramSocket/SendMsg2/Result/WallTime                                        slower            1.042-1.135    212.8 +/- 5.9 ns              231.4 +/- 3.4 ns\nfuchsia.fidl_microbenchmarks: Go/Decode/EnumArray/256/WallTime                                                         slower            1.076-1.101    8658 +/- 71 ns                9421 +/- 31 ns\nfuchsia.fidl_microbenchmarks: Go/Decode/ErrorSyntaxResult_Failure/WallTime                                             slower            1.073-1.132    215.4 +/- 4.7 ns              237.4 +/- 1.1 ns\nfuchsia.fidl_microbenchmarks: Go/Decode/ErrorSyntaxResult_Success/WallTime                                             slower            1.048-1.113    213.4 +/- 5.4 ns              230.4 +/- 1.1 ns\nfuchsia.fidl_microbenchmarks: Go/Decode/FloatArray/256/WallTime                                                        slower            1.116-1.144    6239 +/- 75 ns                7051.2 +/- 2.7 ns\nfuchsia.fidl_microbenchmarks: Go/Decode/GPUMagma/ExecuteImmediateCommandsRequest/CommandByte128/Semaphore8/WallTime    slower            1.071-1.107    320.0 +/- 3.3 ns              348.4 +/- 2.3 ns\nfuchsia.fidl_microbenchmarks: Go/Decode/Table/AllSet/1/WallTime                                                        slower            1.076-1.123    287.6 +/- 3.1 ns              316.2 +/- 3.4 ns\nfuchsia.fidl_microbenchmarks: Go/Decode/Table/AllSet/16/WallTime                                                       slower            1.080-1.121    2422.8 +/- 8.3 ns             2666 +/- 41 ns\nfuchsia.fidl_microbenchmarks: Go/Decode/Table/AllSet/256/WallTime                                                      slower            1.088-1.110    36384 +/- 162 ns              39978 +/- 221 ns\nfuchsia.fidl_microbenchmarks: Go/Decode/Table/LastSetOthersReserved/16/WallTime                                        slower            1.255-1.267    869.2 +/- 2.7 ns              1095.8 +/- 1.7 ns\nfuchsia.fidl_microbenchmarks: Go/Decode/Table/LastSetOthersReserved/256/WallTime                                       slower            1.343-1.355    9785 +/- 32 ns                13200 +/- 15 ns\nfuchsia.fidl_microbenchmarks: Go/Decode/Table/SingleSet/16_of_16/WallTime                                              slower            1.099-1.143    1755 +/- 24 ns                1966 +/- 12 ns\nfuchsia.fidl_microbenchmarks: Go/Decode/Table/SingleSet/16_of_256/WallTime                                             slower            1.099-1.154    1755 +/- 25 ns                1976 +/- 20 ns\nfuchsia.fidl_microbenchmarks: Go/Decode/Table/SingleSet/1_of_1/WallTime                                                slower            1.088-1.105    289.0 +/- 1.5 ns              316.80 +/- 0.92 ns\nfuchsia.fidl_microbenchmarks: Go/Decode/Table/SingleSet/1_of_16/WallTime                                               slower            1.079-1.118    288.8 +/- 2.7 ns              317.2 +/- 2.7 ns\nfuchsia.fidl_microbenchmarks: Go/Decode/Table/SingleSet/1_of_256/WallTime                                              slower            1.068-1.116    290.6 +/- 4.3 ns              317.2 +/- 2.3 ns\nfuchsia.fidl_microbenchmarks: Go/Decode/Table/SingleSet/256_of_256/WallTime                                            slower            1.111-1.158    24845 +/- 323 ns              28184 +/- 214 ns\nfuchsia.fidl_microbenchmarks: Go/Decode/Table/Unset/1/WallTime                                                         slower            1.058-1.124    132.4 +/- 1.1 ns              144.4 +/- 3.1 ns\nfuchsia.fidl_microbenchmarks: Go/Decode/Table/Unset/16/WallTime                                                        slower            1.047-1.111    132.8 +/- 3.1 ns              143.20 +/- 0.92 ns\nfuchsia.fidl_microbenchmarks: Go/Decode/Table/Unset/256/WallTime                                                       slower            1.030-1.132    133.2 +/- 4.7 ns              143.8 +/- 1.7 ns\nfuchsia.fidl_microbenchmarks: Go/Decode/Union/LastSet/1/WallTime                                                       slower            1.094-1.120    210.0 +/- 1.5 ns              232.4 +/- 1.1 ns\nfuchsia.fidl_microbenchmarks: Go/Decode/Union/LastSet/16/WallTime                                                      slower            1.062-1.165    217.6 +/- 3.7 ns              242.2 +/- 7.0 ns\nfuchsia.fidl_microbenchmarks: Go/Decode/Union/LastSet/256/WallTime                                                     slower            1.054-1.145    219.2 +/- 4.2 ns              240.8 +/- 5.3 ns",
+      "parentUuid": "70829dbb_7fa9ecb5",
+      "range": {
+        "startLine": 153,
+        "startChar": 0,
+        "endLine": 156,
+        "endChar": 2
+      },
+      "revId": "723299c9b2e14fb7f07c3cc6e46930c2469f28cb",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
     }
   ]
 }
