@@ -37,6 +37,24 @@
     },
     {
       "key": {
+        "uuid": "396a7d2a_b9390e9f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5100
+      },
+      "writtenOn": "2020-07-14T00:27:02Z",
+      "side": 1,
+      "message": "I\u0027m also happy doing that change first and then rerunning the performance comparison on top of it if you prefer -- let me know.",
+      "parentUuid": "69040c04_06c685a8",
+      "revId": "bacf26e3feb2f150860ef441c331baf2cf473be7",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "20d8586b_4dc91b97",
         "filename": "src/syscall/zx/fidl/encoding.go",
         "patchSetId": 4

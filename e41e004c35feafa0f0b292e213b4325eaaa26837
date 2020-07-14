@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "00cc43ec_7df28e65",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5100
+      },
+      "writtenOn": "2020-07-14T00:27:02Z",
+      "side": 1,
+      "message": "Updated the results after the align() CL was submitted",
+      "revId": "e41e004c35feafa0f0b292e213b4325eaaa26837",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    }
+  ]
+}
