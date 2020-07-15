@@ -298,6 +298,7 @@ func osinit() {
 	ncpu = getproccount()
 	physHugePageSize = getHugePageSize()
 	osArchInit()
+	println("HELLO LINUX")
 }
 
 var urandom_dev = []byte("/dev/urandom\x00")
