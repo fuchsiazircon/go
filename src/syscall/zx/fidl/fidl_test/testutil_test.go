@@ -189,8 +189,9 @@ func handlePanic(t *testing.T) {
 	// When running tests on device, this bubbles up the error on the
 	// console launching the tests, rather than having to look at the
 	// device's kernel logs.
+	/* DO NOT SUBMIT
 	if r := recover(); r != nil {
 		t.Fatalf("panic: %s", r)
 		panic(r)
-	}
+	}*/
 }
