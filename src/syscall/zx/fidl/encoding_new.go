@@ -82,14 +82,14 @@ func (m *lazyMarshaler) getUnmarshalSize(ctx MarshalerContext) int {
 	return m.delegate.getUnmarshalSize(ctx)
 }
 
-func (m *lazyMarshaler) marshal(ctx MarshalerContext, v reflect.Value, out *encoder) error {
+func (m *lazyMarshaler) marshal(ctx MarshalerContext, v reflect.Value, out *encoder, b inlineBlock) error {
 	m.once.Do(m.init)
-	return m.delegate.marshal(ctx, v, out)
+	return m.delegate.marshal(ctx, v, out, b)
 }
 
-func (m *lazyMarshaler) unmarshal(ctx MarshalerContext, in *decoder, v reflect.Value) error {
+func (m *lazyMarshaler) unmarshal(ctx MarshalerContext, in *decoder, v reflect.Value, b inlineBlock) error {
 	m.once.Do(m.init)
-	return m.delegate.unmarshal(ctx, in, v)
+	return m.delegate.unmarshal(ctx, in, v, b)
 }
 
 // Marshal marshals (or encodes) a message into the data and handles slices.
@@ -112,8 +112,8 @@ func MarshalWithContext(ctx MarshalerContext, message Message, data []byte, hand
 	// Now, let's get the value of s, marshal the header into a starting
 	// buffer, and then marshal the rest of the payload in s.
 	out := &encoder{buffer: data[:0], handleDispositions: handleDispositions[:0]}
-	out.head = out.newObject(m.getMarshalSize(ctx))
-	if err := m.marshal(ctx, v, out); err != nil {
+	b := out.newObject(m.getMarshalSize(ctx))
+	if err := m.marshal(ctx, v, out, b); err != nil {
 		return 0, 0, err
 	}
 	return len(out.buffer), len(out.handleDispositions), nil
@@ -138,13 +138,16 @@ func UnmarshalWithContext2(ctx MarshalerContext, data []byte, handleInfos []zx.H
 	)
 
 	// Get the payload's value and unmarshal it.
-	nextObject := align(m.getUnmarshalSize(ctx), 8)
 	in := &decoder{
 		buffer:      data,
 		handleInfos: handleInfos,
-		nextObject:  nextObject,
+		nextObject:  0,
 	}
-	if err := m.unmarshal(ctx, in, v); err != nil {
+	b, err := in.newObject(m.getUnmarshalSize(ctx))
+	if err != nil {
+		return 0, 0, err
+	}
+	if err := m.unmarshal(ctx, in, v, b); err != nil {
 		return 0, 0, err
 	}
 	return in.nextObject, len(handleInfos) - len(in.handleInfos), nil
@@ -685,8 +688,8 @@ type Marshaler interface {
 	// e.g. it is possible to write a new format but still read the old format
 	getMarshalSize(ctx MarshalerContext) int
 	getUnmarshalSize(ctx MarshalerContext) int
-	marshal(ctx MarshalerContext, v reflect.Value, out *encoder) error
-	unmarshal(ctx MarshalerContext, in *decoder, v reflect.Value) error
+	marshal(ctx MarshalerContext, v reflect.Value, out *encoder, b inlineBlock) error
+	unmarshal(ctx MarshalerContext, in *decoder, v reflect.Value, b inlineBlock) error
 }
 
 // Assert various encoders implement the Marshaler interface.
@@ -743,27 +746,23 @@ func (m mStruct) getUnmarshalSize(ctx MarshalerContext) int {
 	return m.size
 }
 
-func (m mStruct) marshal(ctx MarshalerContext, v reflect.Value, out *encoder) error {
-	structStart := align(out.head, m.alignment)
+func (m mStruct) marshal(ctx MarshalerContext, v reflect.Value, out *encoder, b inlineBlock) error {
 	for _, field := range m.fields {
-		out.head = structStart + field.getMarshalOffset(ctx)
-		if err := field.Marshaler.marshal(ctx, v.Field(field.index), out); err != nil {
+		fieldBlock := b[field.getMarshalOffset(ctx):]
+		if err := field.Marshaler.marshal(ctx, v.Field(field.index), out, fieldBlock); err != nil {
 			return err
 		}
 	}
-	out.head = align(out.head, m.alignment)
 	return nil
 }
 
-func (m mStruct) unmarshal(ctx MarshalerContext, in *decoder, v reflect.Value) error {
-	structStart := align(in.head, m.alignment)
+func (m mStruct) unmarshal(ctx MarshalerContext, in *decoder, v reflect.Value, b inlineBlock) error {
 	for _, field := range m.fields {
-		in.head = structStart + field.getUnmarshalOffset(ctx)
-		if err := field.Marshaler.unmarshal(ctx, in, v.Field(field.index)); err != nil {
+		fieldBlock := b[field.getMarshalOffset(ctx):]
+		if err := field.Marshaler.unmarshal(ctx, in, v.Field(field.index), fieldBlock); err != nil {
 			return err
 		}
 	}
-	in.head = align(in.head, m.alignment)
 	return nil
 }
 
@@ -780,34 +779,27 @@ func (m mStructUnsafeCopy) getUnmarshalSize(ctx MarshalerContext) int {
 	return m.size
 }
 
-func (m mStructUnsafeCopy) marshal(ctx MarshalerContext, v reflect.Value, out *encoder) error {
+func (m mStructUnsafeCopy) marshal(ctx MarshalerContext, v reflect.Value, out *encoder, b inlineBlock) error {
 	// Directly copy the object's memory to the buffer.
-	out.head = align(out.head, m.alignment)
 	sh := reflect.SliceHeader{
 		Data: uintptr(unsafe.Pointer(v.UnsafeAddr())),
 		Len:  m.size,
 		Cap:  m.size,
 	}
 	s := *(*[]uint8)(unsafe.Pointer(&sh))
-	copy(out.buffer[out.head:], s)
-	out.head += m.size
+	copy(b, s)
 	return nil
 }
 
-func (m mStructUnsafeCopy) unmarshal(ctx MarshalerContext, in *decoder, v reflect.Value) error {
+func (m mStructUnsafeCopy) unmarshal(ctx MarshalerContext, in *decoder, v reflect.Value, b inlineBlock) error {
 	// Directly copy from the buffer to the object's memory.
-	in.head = align(in.head, m.alignment)
-	if len(in.buffer) < in.head+m.size {
-		return ErrPayloadTooSmall
-	}
 	sh := reflect.SliceHeader{
 		Data: uintptr(unsafe.Pointer(v.UnsafeAddr())),
 		Len:  m.size,
 		Cap:  m.size,
 	}
 	s := *(*[]uint8)(unsafe.Pointer(&sh))
-	copy(s, in.buffer[in.head:])
-	in.head += m.size
+	copy(s, b)
 	return nil
 }
 
@@ -821,16 +813,14 @@ func (_ mEmptyStruct) getUnmarshalSize(ctx MarshalerContext) int {
 	return 1
 }
 
-func (_ mEmptyStruct) marshal(ctx MarshalerContext, v reflect.Value, out *encoder) error {
-	out.writeUint8(0)
+func (_ mEmptyStruct) marshal(ctx MarshalerContext, v reflect.Value, out *encoder, b inlineBlock) error {
+	b.writeUint8(0, 0)
 	return nil
 }
 
-func (_ mEmptyStruct) unmarshal(ctx MarshalerContext, in *decoder, v reflect.Value) error {
-	zero, err := in.readUint8()
-	if err != nil {
-		return err
-	} else if zero != 0 {
+func (_ mEmptyStruct) unmarshal(ctx MarshalerContext, in *decoder, v reflect.Value, b inlineBlock) error {
+	zero := b.readUint8(0)
+	if zero != 0 {
 		return newValueError(ErrInvalidEmptyStruct, zero)
 	}
 
@@ -852,42 +842,39 @@ func (m mXUnion) getUnmarshalSize(ctx MarshalerContext) int {
 	return m.size
 }
 
-func (m mXUnion) marshal(ctx MarshalerContext, v reflect.Value, out *encoder) error {
+func (m mXUnion) marshal(ctx MarshalerContext, v reflect.Value, out *encoder, b inlineBlock) error {
 	var ordinal uint64
 	ordinal = v.Field(0).Uint()
 	field, ok := m.fields[ordinal]
 	if !ok {
 		return newValueError(ErrInvalidXUnionTag, ordinal)
 	}
-	out.writeUint64(ordinal)
+	b.writeUint64(0, ordinal)
 
 	// Field.
-	if err := marshalEnvelopePresent(ctx, field, v.Field(field.index), out); err != nil {
+	if err := marshalEnvelopePresent(ctx, field, v.Field(field.index), out, b[8:]); err != nil {
 		return err
 	}
 
 	return nil
 }
 
-func (m mXUnion) unmarshal(ctx MarshalerContext, in *decoder, v reflect.Value) error {
-	return m.unmarshalWithOptSpecified(ctx, in, v, nil)
+func (m mXUnion) unmarshal(ctx MarshalerContext, in *decoder, v reflect.Value, b inlineBlock) error {
+	return m.unmarshalWithOptSpecified(ctx, in, v, b, nil)
 }
 
-func (m mXUnion) unmarshalWithOptSpecified(ctx MarshalerContext, in *decoder, v reflect.Value, typ reflect.Type) error {
+func (m mXUnion) unmarshalWithOptSpecified(ctx MarshalerContext, in *decoder, v reflect.Value, b inlineBlock, typ reflect.Type) error {
 	// Can this envelope be optional? If it can, the type must be provided
 	// in order to reflectively create a pointer container.
 	optAllowed := typ != nil
 
-	ordinal, err := in.readUint64()
-	if err != nil {
-		return err
-	}
+	ordinal := b.readUint64(0)
 
 	// ordinal=0 indicates that there MUST be no envelope.
 	if ordinal == 0 && !optAllowed {
 		return newValueError(ErrInvalidXUnionTag, ordinal)
 	} else if ordinal == 0 && optAllowed {
-		h, err := unmarshalEnvelopeHeader(in)
+		h, err := unmarshalEnvelopeHeader(in, b[8:])
 		if err != nil {
 			return err
 		}
@@ -908,7 +895,7 @@ func (m mXUnion) unmarshalWithOptSpecified(ctx MarshalerContext, in *decoder, v 
 
 		v.Field(0).SetUint(ordinal)
 
-		unknownData, err := unmarshalEnvelopeUnknown(in)
+		unknownData, err := unmarshalEnvelopeUnknown(in, b[8:])
 		if err != nil {
 			return err
 		}
@@ -943,7 +930,7 @@ func (m mXUnion) unmarshalWithOptSpecified(ctx MarshalerContext, in *decoder, v 
 		mode = knownMustBePresent
 	}
 
-	isPresent, err := unmarshalEnvelope(ctx, field.Marshaler, in, v.Field(field.index), mode)
+	isPresent, err := unmarshalEnvelope(ctx, field.Marshaler, in, v.Field(field.index), b[8:], mode)
 	if err != nil {
 		return err
 	}
@@ -968,18 +955,18 @@ func (m mOptXUnion) getUnmarshalSize(ctx MarshalerContext) int {
 	return m.mXUnion.getUnmarshalSize(ctx)
 }
 
-func (m mOptXUnion) marshal(ctx MarshalerContext, v reflect.Value, out *encoder) error {
+func (m mOptXUnion) marshal(ctx MarshalerContext, v reflect.Value, out *encoder, b inlineBlock) error {
 	if v.IsNil() {
-		out.writeUint64(0) // ordinal + padding
-		marshalEnvelopeAbsent(out)
+		b.writeUint64(0, 0) // ordinal + padding
+		marshalEnvelopeAbsent(b[8:])
 		return nil
 	} else {
-		return m.mXUnion.marshal(ctx, v.Elem(), out)
+		return m.mXUnion.marshal(ctx, v.Elem(), out, b)
 	}
 }
 
-func (m mOptXUnion) unmarshal(ctx MarshalerContext, in *decoder, v reflect.Value) error {
-	return m.unmarshalWithOptSpecified(ctx, in, v, m.typ)
+func (m mOptXUnion) unmarshal(ctx MarshalerContext, in *decoder, v reflect.Value, b inlineBlock) error {
+	return m.unmarshalWithOptSpecified(ctx, in, v, b, m.typ)
 }
 
 type mTable struct {
@@ -1008,26 +995,24 @@ func (h envelopeHeader) isPresent() bool {
 	return h.presence == allocPresent
 }
 
-func marshalEnvelopePresent(ctx MarshalerContext, m Marshaler, v reflect.Value, out *encoder) error {
+func marshalEnvelopePresent(ctx MarshalerContext, m Marshaler, v reflect.Value, out *encoder, b inlineBlock) error {
 	numHandleDispositions := len(out.handleDispositions)
 	numBytes := len(out.buffer)
-	head := out.head
-	out.head = out.newObject(m.getMarshalSize(ctx))
-	if err := m.marshal(ctx, v, out); err != nil {
+	outOfLineBlock := out.newObject(m.getMarshalSize(ctx))
+	if err := m.marshal(ctx, v, out, outOfLineBlock); err != nil {
 		return err
 	}
 	numHandleDispositions = len(out.handleDispositions) - numHandleDispositions
 	numBytes = len(out.buffer) - numBytes
-	out.head = head
-	out.writeUint32(uint32(numBytes))
-	out.writeUint32(uint32(numHandleDispositions))
-	out.writeUint64(allocPresent)
+	b.writeUint32(0, uint32(numBytes))
+	b.writeUint32(4, uint32(numHandleDispositions))
+	b.writeUint64(8, allocPresent)
 	return nil
 }
 
-func marshalEnvelopeAbsent(out *encoder) {
-	out.writeUint64(0) // both numBytes, and numHandleDispositions
-	out.writeUint64(noAlloc)
+func marshalEnvelopeAbsent(b inlineBlock) {
+	b.writeUint64(0, 0) // both numBytes, and numHandleDispositions
+	b.writeUint64(8, noAlloc)
 }
 
 type unmarshalEnvelopeMode int
@@ -1046,35 +1031,18 @@ const (
 	knownMustBePresent
 )
 
-func unmarshalEnvelopeHeader(in *decoder) (envelopeHeader, error) {
+func unmarshalEnvelopeHeader(in *decoder, b inlineBlock) (envelopeHeader, error) {
 	var h envelopeHeader
 
-	byteCount, err := in.readUint32()
-	if err != nil {
-		return h, err
-	}
-	h.byteCount = uint32(byteCount)
-
-	handleCount, err := in.readUint32()
-	if err != nil {
-		return h, err
-	}
-	h.handleCount = uint32(handleCount)
-
-	h.presence, err = in.readUint64()
-	if err != nil {
-		return h, err
-	}
+	h.byteCount = b.readUint32(0)
+	h.handleCount = b.readUint32(4)
+	h.presence = b.readUint64(8)
 
 	switch h.presence {
 	case allocPresent, noAlloc:
 		break
 	default:
 		return h, newValueError(ErrBadRefEncoding, h)
-	}
-
-	if end := in.nextObject + int(h.byteCount); end < 0 || end > len(in.buffer) {
-		return h, newValueError(ErrEnvelopeTooLong, h)
 	}
 
 	if h.handleCount > uint32(len(in.handleInfos)) {
@@ -1084,8 +1052,8 @@ func unmarshalEnvelopeHeader(in *decoder) (envelopeHeader, error) {
 	return h, nil
 }
 
-func unmarshalEnvelopeUnknown(in *decoder) ([]byte, error) {
-	header, err := unmarshalEnvelopeHeader(in)
+func unmarshalEnvelopeUnknown(in *decoder, b inlineBlock) ([]byte, error) {
+	header, err := unmarshalEnvelopeHeader(in, b)
 	if err != nil {
 		return nil, err
 	}
@@ -1095,31 +1063,27 @@ func unmarshalEnvelopeUnknown(in *decoder) ([]byte, error) {
 		in.handleInfos = in.handleInfos[1:]
 	}
 
-	// Don't need to check for overflow when calculating the end of the envelope, since
-	// unmarshalEnvelopeHeader() does that.
-	start := in.nextObject
-	end := in.nextObject + int(header.byteCount)
-
-	unknownData := in.buffer[start:end]
-	in.nextObject = end
-
-	return unknownData, nil
+	unknownBlock, err := in.newObject(int(header.byteCount))
+	if err != nil {
+		return nil, err
+	}
+	return []byte(unknownBlock), nil
 }
 
 func unmarshalEnvelopeContent(ctx MarshalerContext, header envelopeHeader, m Marshaler, in *decoder, v reflect.Value, mode unmarshalEnvelopeMode) (bool, error) {
-	savedHead := in.head
-	in.head = in.nextObject
-	in.nextObject += align(m.getUnmarshalSize(ctx), 8)
-	if err := m.unmarshal(ctx, in, v); err != nil {
+	outOfLineBlock, err := in.newObject(m.getUnmarshalSize(ctx))
+	if err != nil {
 		return false, err
 	}
-	in.head = savedHead
+	if err := m.unmarshal(ctx, in, v, outOfLineBlock); err != nil {
+		return false, err
+	}
 
 	return true, nil
 }
 
-func unmarshalEnvelope(ctx MarshalerContext, m Marshaler, in *decoder, v reflect.Value, mode unmarshalEnvelopeMode) (bool, error) {
-	header, err := unmarshalEnvelopeHeader(in)
+func unmarshalEnvelope(ctx MarshalerContext, m Marshaler, in *decoder, v reflect.Value, b inlineBlock, mode unmarshalEnvelopeMode) (bool, error) {
+	header, err := unmarshalEnvelopeHeader(in, b)
 	if err != nil {
 		return false, err
 	}
@@ -1143,7 +1107,7 @@ func unmarshalEnvelope(ctx MarshalerContext, m Marshaler, in *decoder, v reflect
 	return unmarshalEnvelopeContent(ctx, header, m, in, v, mode)
 }
 
-func (m mTable) marshal(ctx MarshalerContext, v reflect.Value, out *encoder) error {
+func (m mTable) marshal(ctx MarshalerContext, v reflect.Value, out *encoder, b inlineBlock) error {
 	// Determining max ordinal.
 	var (
 		maxOrdinal   uint64
@@ -1161,8 +1125,8 @@ func (m mTable) marshal(ctx MarshalerContext, v reflect.Value, out *encoder) err
 	}
 
 	// Vector of envelopes header.
-	out.writeUint64(maxOrdinal)
-	out.writeUint64(allocPresent)
+	b.writeUint64(0, maxOrdinal)
+	b.writeUint64(8, allocPresent)
 
 	// Early exit on empty table.
 	if maxOrdinal == 0 {
@@ -1170,8 +1134,7 @@ func (m mTable) marshal(ctx MarshalerContext, v reflect.Value, out *encoder) err
 	}
 
 	// Encode in the out-of-line object.
-	oldHead := out.head
-	out.head = out.newObject(int(maxOrdinal) * envelopeSize)
+	vectorBlock := out.newObject(int(maxOrdinal) * envelopeSize)
 
 	// Envelopes.
 	var (
@@ -1179,13 +1142,14 @@ func (m mTable) marshal(ctx MarshalerContext, v reflect.Value, out *encoder) err
 		index, fieldIndex, presenceIndex        = 0, 1, 2
 	)
 	for ordinal <= maxOrdinal {
+		offset := (ordinal - 1) * 16
 		fieldKnown := index < numKnown && ordinal == m.ordinals[index]
 		if fieldKnown && fieldPresent[index] {
-			if err := marshalEnvelopePresent(ctx, m.fields[index], v.Field(fieldIndex), out); err != nil {
+			if err := marshalEnvelopePresent(ctx, m.fields[index], v.Field(fieldIndex), out, vectorBlock[offset:]); err != nil {
 				return err
 			}
 		} else {
-			marshalEnvelopeAbsent(out)
+			marshalEnvelopeAbsent(vectorBlock[offset:])
 		}
 
 		ordinal++
@@ -1196,17 +1160,11 @@ func (m mTable) marshal(ctx MarshalerContext, v reflect.Value, out *encoder) err
 		}
 	}
 
-	// Re-position head.
-	out.head = oldHead
-
 	return nil
 }
 
-func (m mTable) unmarshal(ctx MarshalerContext, in *decoder, v reflect.Value) error {
-	mou, err := in.readUint64()
-	if err != nil {
-		return err
-	}
+func (m mTable) unmarshal(ctx MarshalerContext, in *decoder, v reflect.Value, b inlineBlock) error {
+	mou := b.readUint64(0)
 
 	// uints/ints are only guaranteed to be 32 bit longs.
 	// we use maxOrdinal as an int, so we must make sure that it fits.
@@ -1215,10 +1173,7 @@ func (m mTable) unmarshal(ctx MarshalerContext, in *decoder, v reflect.Value) er
 	}
 	maxOrdinal := mou
 
-	allocPtr, err := in.readUint64()
-	if err != nil {
-		return err
-	}
+	allocPtr := b.readUint64(8)
 	switch allocPtr {
 	case allocPresent:
 		// good
@@ -1239,20 +1194,21 @@ func (m mTable) unmarshal(ctx MarshalerContext, in *decoder, v reflect.Value) er
 		ordinal                          uint64 = 1
 		index, fieldIndex, presenceIndex        = 0, 1, 2
 	)
-	tableBodyHead := in.nextObject
-	in.nextObject += int(maxOrdinal) * envelopeSize
-	oldHead := in.head
-	in.head = tableBodyHead
+	vectorBlock, err := in.newObject(int(maxOrdinal) * envelopeSize)
+	if err != nil {
+		return err
+	}
 	for ordinal <= maxOrdinal {
+		offset := (ordinal - 1) * 16
 		fieldKnown := index < numKnown && ordinal == m.ordinals[index]
 		if fieldKnown {
-			if isPresent, err := unmarshalEnvelope(ctx, m.fields[index], in, v.Field(fieldIndex), knownMayBeAbsent); err != nil {
+			if isPresent, err := unmarshalEnvelope(ctx, m.fields[index], in, v.Field(fieldIndex), vectorBlock[offset:], knownMayBeAbsent); err != nil {
 				return err
 			} else if isPresent {
 				v.Field(presenceIndex).SetBool(true)
 			}
 		} else {
-			if _, err := unmarshalEnvelopeUnknown(in); err != nil {
+			if _, err := unmarshalEnvelopeUnknown(in, vectorBlock[offset:]); err != nil {
 				return err
 			}
 		}
@@ -1263,7 +1219,6 @@ func (m mTable) unmarshal(ctx MarshalerContext, in *decoder, v reflect.Value) er
 			presenceIndex += 2 // i.e skip field
 		}
 	}
-	in.head = oldHead
 
 	return nil
 }
@@ -1281,37 +1236,29 @@ func (m mPointer) getUnmarshalSize(ctx MarshalerContext) int {
 	return 8
 }
 
-func (m mPointer) marshal(ctx MarshalerContext, v reflect.Value, out *encoder) error {
+func (m mPointer) marshal(ctx MarshalerContext, v reflect.Value, out *encoder, b inlineBlock) error {
 	// Nil?
 	if v.IsNil() {
-		out.writeUint64(noAlloc)
+		b.writeUint64(0, noAlloc)
 		return nil
 	}
 
 	// Write out allocation marker.
-	out.writeUint64(allocPresent)
+	b.writeUint64(0, allocPresent)
 
-	// Set up the out-of-line space and the head.
-	oldHead := out.head
-	out.head = out.newObject(align(m.Marshaler.getMarshalSize(ctx), 8))
+	outOfLineBlock := out.newObject(m.Marshaler.getMarshalSize(ctx))
 
 	// Marshal field.
-	if err := m.Marshaler.marshal(ctx, v.Elem(), out); err != nil {
+	if err := m.Marshaler.marshal(ctx, v.Elem(), out, outOfLineBlock); err != nil {
 		return err
 	}
-
-	// Re-position head.
-	out.head = oldHead
 
 	return nil
 }
 
-func (m mPointer) unmarshal(ctx MarshalerContext, in *decoder, v reflect.Value) error {
+func (m mPointer) unmarshal(ctx MarshalerContext, in *decoder, v reflect.Value, b inlineBlock) error {
 	// Nil?
-	ptr, err := in.readUint64()
-	if err != nil {
-		return err
-	}
+	ptr := b.readUint64(0)
 	switch ptr {
 	case noAlloc:
 		v.Set(reflect.Zero(v.Type()))
@@ -1325,18 +1272,15 @@ func (m mPointer) unmarshal(ctx MarshalerContext, in *decoder, v reflect.Value) 
 	// Create the new struct.
 	v.Set(reflect.New(m.elemTyp))
 
-	// Set up the out-of-line space and the head.
-	oldHead := in.head
-	in.head = in.nextObject
-	in.nextObject += align(m.Marshaler.getUnmarshalSize(ctx), 8)
-
-	// Unmarshal field.
-	if err := m.Marshaler.unmarshal(ctx, in, v.Elem()); err != nil {
+	outOfLineBlock, err := in.newObject(m.Marshaler.getUnmarshalSize(ctx))
+	if err != nil {
 		return err
 	}
 
-	// Re-position head.
-	in.head = oldHead
+	// Unmarshal field.
+	if err := m.Marshaler.unmarshal(ctx, in, v.Elem(), outOfLineBlock); err != nil {
+		return err
+	}
 
 	return nil
 }
@@ -1354,12 +1298,12 @@ func (m mOptUnion) getUnmarshalSize(ctx MarshalerContext) int {
 	return 24
 }
 
-func (m mOptUnion) marshal(ctx MarshalerContext, v reflect.Value, out *encoder) error {
-	return m.mOptXUnion.marshal(ctx, v, out)
+func (m mOptUnion) marshal(ctx MarshalerContext, v reflect.Value, out *encoder, b inlineBlock) error {
+	return m.mOptXUnion.marshal(ctx, v, out, b)
 }
 
-func (m mOptUnion) unmarshal(ctx MarshalerContext, in *decoder, v reflect.Value) error {
-	return m.mOptXUnion.unmarshal(ctx, in, v)
+func (m mOptUnion) unmarshal(ctx MarshalerContext, in *decoder, v reflect.Value, b inlineBlock) error {
+	return m.mOptXUnion.unmarshal(ctx, in, v, b)
 }
 
 type mArray struct {
@@ -1374,18 +1318,20 @@ func (m mArray) getUnmarshalSize(ctx MarshalerContext) int {
 	return m.size * m.Marshaler.getUnmarshalSize(ctx)
 }
 
-func (m mArray) marshal(ctx MarshalerContext, v reflect.Value, out *encoder) error {
+func (m mArray) marshal(ctx MarshalerContext, v reflect.Value, out *encoder, b inlineBlock) error {
+	stride := m.Marshaler.getMarshalSize(ctx)
 	for i, len := 0, v.Len(); i < len; i++ {
-		if err := m.Marshaler.marshal(ctx, v.Index(i), out); err != nil {
+		if err := m.Marshaler.marshal(ctx, v.Index(i), out, b[i*stride:]); err != nil {
 			return err
 		}
 	}
 	return nil
 }
 
-func (m mArray) unmarshal(ctx MarshalerContext, in *decoder, v reflect.Value) error {
+func (m mArray) unmarshal(ctx MarshalerContext, in *decoder, v reflect.Value, b inlineBlock) error {
+	stride := m.Marshaler.getUnmarshalSize(ctx)
 	for i, len := 0, v.Len(); i < len; i++ {
-		if err := m.Marshaler.unmarshal(ctx, in, v.Index(i)); err != nil {
+		if err := m.Marshaler.unmarshal(ctx, in, v.Index(i), b[i*stride:]); err != nil {
 			return err
 		}
 	}
@@ -1406,7 +1352,7 @@ func (m mVector) getUnmarshalSize(ctx MarshalerContext) int {
 	return 16
 }
 
-func (m mVector) marshal(ctx MarshalerContext, v reflect.Value, out *encoder) error {
+func (m mVector) marshal(ctx MarshalerContext, v reflect.Value, out *encoder, b inlineBlock) error {
 	// Bounds check.
 	vLen := v.Len()
 	if m.maxSize < vLen {
@@ -1414,8 +1360,8 @@ func (m mVector) marshal(ctx MarshalerContext, v reflect.Value, out *encoder) er
 	}
 
 	// Vector header.
-	out.writeUint64(uint64(vLen))
-	out.writeUint64(allocPresent)
+	b.writeUint64(0, uint64(vLen))
+	b.writeUint64(8, allocPresent)
 
 	// Early exit if the vector is empty.
 	if vLen == 0 {
@@ -1423,85 +1369,74 @@ func (m mVector) marshal(ctx MarshalerContext, v reflect.Value, out *encoder) er
 	}
 
 	// Encode in the out-of-line object.
-	oldHead := out.head
-	out.head = out.newObject(vLen * m.Marshaler.getMarshalSize(ctx))
+	outOfLineBlock := out.newObject(vLen * m.Marshaler.getMarshalSize(ctx))
 
 	// Marshal elements.
 	if m.useUnsafeCopy {
 		// Copy the typed slice as a byte, computing the appropriate byte length.
 		elemSize := m.Marshaler.getMarshalSize(ctx)
 		data := (*reflect.SliceHeader)(unsafe.Pointer(v.UnsafeAddr())).Data
-		copy(out.buffer[out.head:],
+		copy(outOfLineBlock,
 			*(*[]byte)(unsafe.Pointer(&reflect.SliceHeader{
 				Data: data,
 				Len:  vLen * elemSize,
 				Cap:  vLen * elemSize,
 			})))
 	} else {
+		elemSize := m.Marshaler.getMarshalSize(ctx)
 		for i := 0; i < vLen; i++ {
-			if err := m.Marshaler.marshal(ctx, v.Index(i), out); err != nil {
+			if err := m.Marshaler.marshal(ctx, v.Index(i), out, outOfLineBlock[elemSize*i:]); err != nil {
 				return err
 			}
 		}
 	}
 
-	// Re-position head.
-	out.head = oldHead
-
 	return nil
 }
 
-func (m mVector) unmarshal(ctx MarshalerContext, in *decoder, v reflect.Value) error {
-	size, err := in.readUint64()
-	if err != nil {
-		return err
-	}
-	ptr, err := in.readUint64()
-	if err != nil {
-		return err
-	}
+func (m mVector) unmarshal(ctx MarshalerContext, in *decoder, v reflect.Value, b inlineBlock) error {
+	size := b.readUint64(0)
+	ptr := b.readUint64(8)
 	switch ptr {
 	case noAlloc:
 		return newValueError(ErrUnexpectedNullRef, v)
 	case allocPresent:
-		return m.unmarshalWithUncheckedSize(ctx, in, v, int(size))
+		elemSize := m.Marshaler.getUnmarshalSize(ctx)
+		return m.unmarshalWithUncheckedSize(ctx, in, v, elemSize, int(size))
 	default:
 		return newValueError(ErrBadRefEncoding, v)
 	}
 }
 
-func (m mVector) unmarshalWithUncheckedSize(ctx MarshalerContext, in *decoder, v reflect.Value, size int) error {
-	if size < 0 || m.maxSize < size {
-		return newExpectError(ErrVectorTooLong, m.maxSize, size)
+func (m mVector) unmarshalWithUncheckedSize(ctx MarshalerContext, in *decoder, v reflect.Value, elemSize int, count int) error {
+	if count < 0 || m.maxSize < count {
+		return newExpectError(ErrVectorTooLong, m.maxSize, count)
 	}
 
 	// Unmarshal in the out-of-line object.
-	oldHead := in.head
-	in.head = in.nextObject
-	elemSize := m.Marshaler.getUnmarshalSize(ctx)
-	in.nextObject += align(size*elemSize, 8)
+	outOfLineBlock, err := in.newObject(count * elemSize)
+	if err != nil {
+		return err
+	}
 
 	// Unmarshal elements.
 	if m.useUnsafeCopy {
 		// Copy the data as bytes, then construct a slice header with the appropriate size
 		// for the slice type (if it is not bytes).
-		s := make([]byte, size*m.Marshaler.getUnmarshalSize(ctx))
-		copy(s, in.buffer[in.head:])
+		s := make([]byte, count*elemSize)
+		copy(s, outOfLineBlock)
 		sh := (*reflect.SliceHeader)(unsafe.Pointer(v.UnsafeAddr()))
 		sh.Data = (*reflect.SliceHeader)(unsafe.Pointer(&s)).Data
-		sh.Len = size
-		sh.Cap = size
+		sh.Len = count
+		sh.Cap = count
 	} else {
-		v.Set(reflect.MakeSlice(m.sliceTyp, size, size))
-		for i := 0; i < size; i++ {
-			if err := m.Marshaler.unmarshal(ctx, in, v.Index(i)); err != nil {
+		v.Set(reflect.MakeSlice(m.sliceTyp, count, count))
+		for i := 0; i < count; i++ {
+			if err := m.Marshaler.unmarshal(ctx, in, v.Index(i), outOfLineBlock[elemSize*i:]); err != nil {
 				return err
 			}
 		}
 	}
-
-	// Re-position head.
-	in.head = oldHead
 
 	return nil
 }
@@ -1515,32 +1450,27 @@ func (m mOptVector) getUnmarshalSize(ctx MarshalerContext) int {
 	return 16
 }
 
-func (m mOptVector) marshal(ctx MarshalerContext, v reflect.Value, out *encoder) error {
+func (m mOptVector) marshal(ctx MarshalerContext, v reflect.Value, out *encoder, b inlineBlock) error {
 	if v.IsNil() {
-		out.writeUint64(0)
-		out.writeUint64(noAlloc)
+		b.writeUint64(0, 0)
+		b.writeUint64(8, noAlloc)
 		return nil
 	}
 
-	return mVector(m).marshal(ctx, v.Elem(), out)
+	return mVector(m).marshal(ctx, v.Elem(), out, b)
 }
 
-func (m mOptVector) unmarshal(ctx MarshalerContext, in *decoder, v reflect.Value) error {
-	size, err := in.readUint64()
-	if err != nil {
-		return err
-	}
-	ptr, err := in.readUint64()
-	if err != nil {
-		return err
-	}
+func (m mOptVector) unmarshal(ctx MarshalerContext, in *decoder, v reflect.Value, b inlineBlock) error {
+	size := b.readUint64(0)
+	ptr := b.readUint64(8)
 	switch ptr {
 	case noAlloc:
 		v.Set(reflect.Zero(reflect.PtrTo(m.sliceTyp)))
 		return nil
 	case allocPresent:
 		v.Set(reflect.New(m.sliceTyp))
-		return mVector(m).unmarshalWithUncheckedSize(ctx, in, v.Elem(), int(size))
+		elemSize := m.Marshaler.getUnmarshalSize(ctx)
+		return mVector(m).unmarshalWithUncheckedSize(ctx, in, v.Elem(), elemSize, int(size))
 	default:
 		return newValueError(ErrBadRefEncoding, v)
 	}
@@ -1555,26 +1485,23 @@ func (m mBool) getUnmarshalSize(ctx MarshalerContext) int {
 	return 1
 }
 
-func (m mBool) marshal(ctx MarshalerContext, v reflect.Value, out *encoder) error {
+func (m mBool) marshal(ctx MarshalerContext, v reflect.Value, out *encoder, b inlineBlock) error {
 	if v.Bool() {
-		out.writeUint8(1)
+		b.writeUint8(0, 1)
 	} else {
-		out.writeUint8(0)
+		b.writeUint8(0, 0)
 	}
 	return nil
 }
 
-func (m mBool) unmarshal(ctx MarshalerContext, in *decoder, v reflect.Value) error {
-	b, err := in.readUint8()
-	if err != nil {
-		return err
-	}
-	switch b {
+func (m mBool) unmarshal(ctx MarshalerContext, in *decoder, v reflect.Value, b inlineBlock) error {
+	bv := b.readUint8(0)
+	switch bv {
 	case 0, 1:
-		v.SetBool(b == 1)
+		v.SetBool(bv == 1)
 		return nil
 	default:
-		return newValueError(ErrInvalidBoolValue, b)
+		return newValueError(ErrInvalidBoolValue, bv)
 	}
 }
 
@@ -1588,18 +1515,15 @@ func (m mInt) getUnmarshalSize(ctx MarshalerContext) int {
 	return int(m)
 }
 
-func (m mInt) marshal(ctx MarshalerContext, v reflect.Value, out *encoder) error {
+func (m mInt) marshal(ctx MarshalerContext, v reflect.Value, out *encoder, b inlineBlock) error {
 	size := int(m)
-	out.writeUint(uint64(v.Int()), size)
+	b.writeUint(0, uint64(v.Int()), size)
 	return nil
 }
 
-func (m mInt) unmarshal(ctx MarshalerContext, in *decoder, v reflect.Value) error {
+func (m mInt) unmarshal(ctx MarshalerContext, in *decoder, v reflect.Value, b inlineBlock) error {
 	size := int(m)
-	val, err := in.readUint(size)
-	if err != nil {
-		return err
-	}
+	val := b.readUint(0, size)
 	v.SetInt(int64(val))
 	return nil
 }
@@ -1614,18 +1538,15 @@ func (m mUint) getUnmarshalSize(ctx MarshalerContext) int {
 	return int(m)
 }
 
-func (m mUint) marshal(ctx MarshalerContext, v reflect.Value, out *encoder) error {
+func (m mUint) marshal(ctx MarshalerContext, v reflect.Value, out *encoder, b inlineBlock) error {
 	size := int(m)
-	out.writeUint(v.Uint(), size)
+	b.writeUint(0, v.Uint(), size)
 	return nil
 }
 
-func (m mUint) unmarshal(ctx MarshalerContext, in *decoder, v reflect.Value) error {
+func (m mUint) unmarshal(ctx MarshalerContext, in *decoder, v reflect.Value, b inlineBlock) error {
 	size := int(m)
-	val, err := in.readUint(size)
-	if err != nil {
-		return err
-	}
+	val := b.readUint(0, size)
 	v.SetUint(val)
 	return nil
 }
@@ -1642,15 +1563,15 @@ func (m mEnumOfInt) getUnmarshalSize(ctx MarshalerContext) int {
 	return m.mInt.getUnmarshalSize(ctx)
 }
 
-func (m mEnumOfInt) marshal(ctx MarshalerContext, v reflect.Value, out *encoder) error {
+func (m mEnumOfInt) marshal(ctx MarshalerContext, v reflect.Value, out *encoder, b inlineBlock) error {
 	if _, ok := m.values[v.Int()]; !ok {
 		return newValueError(ErrInvalidEnumValue, v.Int())
 	}
-	return m.mInt.marshal(ctx, v, out)
+	return m.mInt.marshal(ctx, v, out, b)
 }
 
-func (m mEnumOfInt) unmarshal(ctx MarshalerContext, in *decoder, v reflect.Value) error {
-	if err := m.mInt.unmarshal(ctx, in, v); err != nil {
+func (m mEnumOfInt) unmarshal(ctx MarshalerContext, in *decoder, v reflect.Value, b inlineBlock) error {
+	if err := m.mInt.unmarshal(ctx, in, v, b); err != nil {
 		return err
 	}
 	if _, ok := m.values[v.Int()]; !ok {
@@ -1671,15 +1592,15 @@ func (m mEnumOfUint) getUnmarshalSize(ctx MarshalerContext) int {
 	return m.mUint.getUnmarshalSize(ctx)
 }
 
-func (m mEnumOfUint) marshal(ctx MarshalerContext, v reflect.Value, out *encoder) error {
+func (m mEnumOfUint) marshal(ctx MarshalerContext, v reflect.Value, out *encoder, b inlineBlock) error {
 	if _, ok := m.values[v.Uint()]; !ok {
 		return newValueError(ErrInvalidEnumValue, v.Uint())
 	}
-	return m.mUint.marshal(ctx, v, out)
+	return m.mUint.marshal(ctx, v, out, b)
 }
 
-func (m mEnumOfUint) unmarshal(ctx MarshalerContext, in *decoder, v reflect.Value) error {
-	if err := m.mUint.unmarshal(ctx, in, v); err != nil {
+func (m mEnumOfUint) unmarshal(ctx MarshalerContext, in *decoder, v reflect.Value, b inlineBlock) error {
+	if err := m.mUint.unmarshal(ctx, in, v, b); err != nil {
 		return err
 	}
 	if _, ok := m.values[v.Uint()]; !ok {
@@ -1697,17 +1618,13 @@ func (m mFloat32) getUnmarshalSize(ctx MarshalerContext) int {
 	return 4
 }
 
-func (m mFloat32) marshal(ctx MarshalerContext, v reflect.Value, out *encoder) error {
-	out.writeUint32(math.Float32bits(float32(v.Float())))
+func (m mFloat32) marshal(ctx MarshalerContext, v reflect.Value, out *encoder, b inlineBlock) error {
+	b.writeUint32(0, math.Float32bits(float32(v.Float())))
 	return nil
 }
 
-func (m mFloat32) unmarshal(ctx MarshalerContext, in *decoder, v reflect.Value) error {
-	val, err := in.readUint32()
-	if err != nil {
-		return err
-	}
-	v.SetFloat(float64(math.Float32frombits(uint32(val))))
+func (m mFloat32) unmarshal(ctx MarshalerContext, in *decoder, v reflect.Value, b inlineBlock) error {
+	v.SetFloat(float64(math.Float32frombits(b.readUint32(0))))
 	return nil
 }
 
@@ -1720,17 +1637,13 @@ func (m mFloat64) getUnmarshalSize(ctx MarshalerContext) int {
 	return 8
 }
 
-func (m mFloat64) marshal(ctx MarshalerContext, v reflect.Value, out *encoder) error {
-	out.writeUint64(math.Float64bits(v.Float()))
+func (m mFloat64) marshal(ctx MarshalerContext, v reflect.Value, out *encoder, b inlineBlock) error {
+	b.writeUint64(0, math.Float64bits(v.Float()))
 	return nil
 }
 
-func (m mFloat64) unmarshal(ctx MarshalerContext, in *decoder, v reflect.Value) error {
-	val, err := in.readUint64()
-	if err != nil {
-		return err
-	}
-	v.SetFloat(math.Float64frombits(val))
+func (m mFloat64) unmarshal(ctx MarshalerContext, in *decoder, v reflect.Value, b inlineBlock) error {
+	v.SetFloat(math.Float64frombits(b.readUint64(0)))
 	return nil
 }
 
@@ -1743,7 +1656,7 @@ func (m mString) getUnmarshalSize(ctx MarshalerContext) int {
 	return 16
 }
 
-func (m mString) marshal(ctx MarshalerContext, v reflect.Value, out *encoder) error {
+func (m mString) marshal(ctx MarshalerContext, v reflect.Value, out *encoder, b inlineBlock) error {
 	var (
 		maxSize = int(m)
 		s       = v.String()
@@ -1758,25 +1671,19 @@ func (m mString) marshal(ctx MarshalerContext, v reflect.Value, out *encoder) er
 	}
 
 	// length, allocPresent
-	out.writeUint64(uint64(length))
-	out.writeUint64(allocPresent)
+	b.writeUint64(0, uint64(length))
+	b.writeUint64(8, allocPresent)
 
 	// Create a new out-of-line object and write bytes of the string.
-	head := out.newObject(length)
-	copy(out.buffer[head:], s)
+	outOfLineBlock := out.newObject(length)
+	copy(outOfLineBlock, s)
 
 	return nil
 }
 
-func (m mString) unmarshal(ctx MarshalerContext, in *decoder, v reflect.Value) error {
-	size, err := in.readUint64()
-	if err != nil {
-		return err
-	}
-	ptr, err := in.readUint64()
-	if err != nil {
-		return err
-	}
+func (m mString) unmarshal(ctx MarshalerContext, in *decoder, v reflect.Value, b inlineBlock) error {
+	size := b.readUint64(0)
+	ptr := b.readUint64(8)
 	switch ptr {
 	case noAlloc:
 		return newValueError(ErrUnexpectedNullRef, "string")
@@ -1791,16 +1698,15 @@ func (m mString) unmarshalWithUncheckedSize(in *decoder, v reflect.Value, size i
 	if maxSize := int(m); size < 0 || maxSize < size {
 		return newExpectError(ErrStringTooLong, maxSize, size)
 	}
-	start, end := in.nextObject, in.nextObject+size
-	if len(in.buffer) < end {
-		return newValueError(ErrMessageTooSmall, v)
+	vectorBlock, err := in.newObject(size)
+	if err != nil {
+		return err
 	}
-	s := string(in.buffer[start:end])
+	s := string(vectorBlock)
 	if !utf8.ValidString(s) {
 		return newValueError(ErrStringNotUTF8, v)
 	}
 	v.SetString(s)
-	in.nextObject += align(size, 8)
 	return nil
 }
 
@@ -1813,14 +1719,14 @@ func (m mOptString) getUnmarshalSize(ctx MarshalerContext) int {
 	return 16
 }
 
-func (m mOptString) marshal(ctx MarshalerContext, v reflect.Value, out *encoder) error {
+func (m mOptString) marshal(ctx MarshalerContext, v reflect.Value, out *encoder, b inlineBlock) error {
 	if v.IsNil() {
-		out.writeUint64(0)
-		out.writeUint64(noAlloc)
+		b.writeUint64(0, 0)
+		b.writeUint64(8, noAlloc)
 		return nil
 	}
 
-	return mString(m).marshal(ctx, v.Elem(), out)
+	return mString(m).marshal(ctx, v.Elem(), out, b)
 }
 
 var (
@@ -1828,15 +1734,9 @@ var (
 	typString = reflect.TypeOf("")
 )
 
-func (m mOptString) unmarshal(ctx MarshalerContext, in *decoder, v reflect.Value) error {
-	size, err := in.readUint64()
-	if err != nil {
-		return err
-	}
-	ptr, err := in.readUint64()
-	if err != nil {
-		return err
-	}
+func (m mOptString) unmarshal(ctx MarshalerContext, in *decoder, v reflect.Value, b inlineBlock) error {
+	size := b.readUint64(0)
+	ptr := b.readUint64(8)
 	switch ptr {
 	case noAlloc:
 		v.Set(nilString)
@@ -1866,7 +1766,7 @@ func (m mHandle) isOpt() bool {
 	return m.nullable
 }
 
-func (m mHandle) marshal(ctx MarshalerContext, v reflect.Value, out *encoder) error {
+func (m mHandle) marshal(ctx MarshalerContext, v reflect.Value, out *encoder, b inlineBlock) error {
 	// The underlying type of all the handles is a uint32, so we're
 	// safe calling Uint(). This will panic if that is no longer true.
 	raw := zx.Handle(v.Uint())
@@ -1874,7 +1774,7 @@ func (m mHandle) marshal(ctx MarshalerContext, v reflect.Value, out *encoder) er
 		if !m.isOpt() {
 			return ErrUnexpectedNullHandle
 		}
-		out.writeUint32(noHandle)
+		b.writeUint32(0, noHandle)
 		return nil
 	}
 	out.handleDispositions = append(out.handleDispositions, zx.HandleDisposition{
@@ -1884,7 +1784,7 @@ func (m mHandle) marshal(ctx MarshalerContext, v reflect.Value, out *encoder) er
 		Rights:    m.rights,
 		Result:    zx.ErrOk,
 	})
-	out.writeUint32(handlePresent)
+	b.writeUint32(0, handlePresent)
 	return nil
 }
 
@@ -1902,11 +1802,8 @@ func (m mHandle) filterOutUnspecifiedRights(actual zx.Rights) zx.Rights {
 	return actual & m.rights
 }
 
-func (m mHandle) unmarshal(ctx MarshalerContext, in *decoder, v reflect.Value) error {
-	h, err := in.readUint32()
-	if err != nil {
-		return err
-	}
+func (m mHandle) unmarshal(ctx MarshalerContext, in *decoder, v reflect.Value, b inlineBlock) error {
+	h := b.readUint32(0)
 	switch uint32(h) {
 	case noHandle:
 		if !m.isOpt() {
@@ -1928,7 +1825,7 @@ func (m mHandle) unmarshal(ctx MarshalerContext, in *decoder, v reflect.Value) e
 		handle := handleInfo.Handle
 		reducedRights := m.filterOutUnspecifiedRights(handleInfo.Rights)
 		if handleInfo.Rights != reducedRights {
-			handle, err = handle.Replace(reducedRights)
+			handle, err := handle.Replace(reducedRights)
 			if err != nil {
 				return newValueError(ErrUnableToReduceHandleRights, handle)
 			}
@@ -1958,10 +1855,10 @@ func (m mInterface) getUnmarshalSize(ctx MarshalerContext) int {
 	return mHandle(m).getUnmarshalSize(ctx)
 }
 
-func (m mInterface) marshal(ctx MarshalerContext, v reflect.Value, out *encoder) error {
-	return mHandle(m).marshal(ctx, v.Field(0), out)
+func (m mInterface) marshal(ctx MarshalerContext, v reflect.Value, out *encoder, b inlineBlock) error {
+	return mHandle(m).marshal(ctx, v.Field(0), out, b)
 }
 
-func (m mInterface) unmarshal(ctx MarshalerContext, in *decoder, v reflect.Value) error {
-	return mHandle(m).unmarshal(ctx, in, v.Field(0))
+func (m mInterface) unmarshal(ctx MarshalerContext, in *decoder, v reflect.Value, b inlineBlock) error {
+	return mHandle(m).unmarshal(ctx, in, v.Field(0), b)
 }

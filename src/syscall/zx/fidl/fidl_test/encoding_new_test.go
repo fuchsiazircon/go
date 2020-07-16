@@ -129,7 +129,7 @@ func TestEnvelopeByteCountTooLarge(t *testing.T) {
 	}
 
 	errCode := err.(ValidationError).Code()
-	if errCode != ErrEnvelopeTooLong {
+	if errCode != ErrPayloadTooSmall {
 		t.Fatalf("Unmarshal() returned %d", errCode)
 	}
 }
@@ -684,7 +684,7 @@ var allErrorCasesUnmarshal = append(baseErrorCasesUnmarshal, []errorCaseUnmarsha
 		8, 0, 0, 0, 0, 0, 0, 0, // length
 		0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff, // ptr
 		0x41, 0x72, 0x67, 0x68, 0x68, 0x68, 0x68, // only 7 bytes
-	}, ErrMessageTooSmall},
+	}, ErrPayloadTooSmall},
 
 	{"opt-string-wrong-ptr-incorrect", &TestOptStringWithBound{}, []byte{
 		3, 0, 0, 0, 0, 0, 0, 0, // length
