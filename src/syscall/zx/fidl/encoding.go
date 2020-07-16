@@ -6,8 +6,8 @@ package fidl
 
 import (
 	"encoding/binary"
+	"fastreflect"
 	"math"
-	"reflect"
 	"syscall/zx"
 )
 
@@ -25,20 +25,20 @@ var (
 	// TODO(mknyszek): Add support here for process, thread, job, resource,
 	// interrupt, eventpair, fifo, guest, and time once these are actually
 	// supported in the Go runtime.
-	handleType           reflect.Type = reflect.TypeOf(zx.Handle(0))
-	channelType                       = reflect.TypeOf(zx.Channel(0))
-	logType                           = reflect.TypeOf(zx.Log(0))
-	portType                          = reflect.TypeOf(zx.Port(0))
-	vmoType                           = reflect.TypeOf(zx.VMO(0))
-	eventType                         = reflect.TypeOf(zx.Event(0))
-	socketType                        = reflect.TypeOf(zx.Socket(0))
-	vmarType                          = reflect.TypeOf(zx.VMAR(0))
-	interfaceRequestType              = reflect.TypeOf(InterfaceRequest{})
-	proxyType                         = reflect.TypeOf(ChannelProxy{})
+	handleType           *fastreflect.Type = fastreflect.TypeOf(zx.Handle(0))
+	channelType                            = fastreflect.TypeOf(zx.Channel(0))
+	logType                                = fastreflect.TypeOf(zx.Log(0))
+	portType                               = fastreflect.TypeOf(zx.Port(0))
+	vmoType                                = fastreflect.TypeOf(zx.VMO(0))
+	eventType                              = fastreflect.TypeOf(zx.Event(0))
+	socketType                             = fastreflect.TypeOf(zx.Socket(0))
+	vmarType                               = fastreflect.TypeOf(zx.VMAR(0))
+	interfaceRequestType                   = fastreflect.TypeOf(InterfaceRequest{})
+	proxyType                              = fastreflect.TypeOf(ChannelProxy{})
 )
 
 // isHandleType returns true if the reflected type is a Fuchsia handle type.
-func isHandleType(t reflect.Type) bool {
+func isHandleType(t *fastreflect.Type) bool {
 	switch t {
 	case handleType:
 		fallthrough
@@ -89,20 +89,6 @@ func (e *encoder) newObject(size int) int {
 	return start
 }
 
-// writeUint writes an unsigned integer of byte-width size to the buffer.
-//
-// Before writing, it pads the buffer such that the integer is aligned to
-// its own byte-width.
-//
-// size must be a power of 2 <= 8.
-func (e *encoder) writeUint(offset int, val uint64, size int) {
-	buf := e.buffer[offset : offset+size]
-	for i := range buf {
-		buf[i] = byte(val & 0xFF)
-		val >>= 8
-	}
-}
-
 // writeUint64 writes a uint64 to the buffer at the next 8-byte aligned position.
 func (e *encoder) writeUint64(offset int, val uint64) {
 	binary.LittleEndian.PutUint64(e.buffer[offset:], val)
@@ -111,6 +97,11 @@ func (e *encoder) writeUint64(offset int, val uint64) {
 // writeUint32 writes a uint32 to the buffer at the next 4-byte aligned position.
 func (e *encoder) writeUint32(offset int, val uint32) {
 	binary.LittleEndian.PutUint32(e.buffer[offset:], val)
+}
+
+// writeUint16 writes a uint16 to the buffer at the next 2-byte aligned position.
+func (e *encoder) writeUint16(offset int, val uint16) {
+	binary.LittleEndian.PutUint16(e.buffer[offset:], val)
 }
 
 // writeUint8 writes a uint8 to the buffer.
@@ -143,24 +134,6 @@ func (d *decoder) newObject(size int) (int, error) {
 	return start, nil
 }
 
-// readUint reads an unsigned integer value of byte-width size from the
-// buffer, and protects against reading past the end of the buffer.
-//
-// Since this is a low-level read, directly off a byte buffer, the only exposed
-// shape is `uint64` with the expectation that callers will do the appropriate
-// conversion.
-//
-// size must be a power of 2 <= 8.
-func (d *decoder) readUint(offset, size int) uint64 {
-	var val uint64
-	buf := d.buffer[offset : offset+size]
-	for i := size - 1; i >= 0; i-- {
-		val <<= 8
-		val |= uint64(buf[i])
-	}
-	return val
-}
-
 // readUint64 reads a uint64 from the buffer.
 func (d *decoder) readUint64(offset int) uint64 {
 	return binary.LittleEndian.Uint64(d.buffer[offset:])
@@ -169,6 +142,11 @@ func (d *decoder) readUint64(offset int) uint64 {
 // readUint32 reads a uint32 from the buffer.
 func (d *decoder) readUint32(offset int) uint32 {
 	return binary.LittleEndian.Uint32(d.buffer[offset:])
+}
+
+// readUint16 reads a uint16 from the buffer.
+func (d *decoder) readUint16(offset int) uint16 {
+	return binary.LittleEndian.Uint16(d.buffer[offset:])
 }
 
 // readUint8 reads a uint8 from the buffer.
