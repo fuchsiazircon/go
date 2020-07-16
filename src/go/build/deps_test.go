@@ -48,6 +48,7 @@ var pkgDeps = map[string][]string{
 	"internal/cpu":            {},
 	"internal/bytealg":        {"unsafe", "internal/cpu"},
 	"internal/reflectlite":    {"runtime", "unsafe"},
+	"fastreflect":             {"reflect", "sync", "unsafe"},
 
 	"L0": {
 		"errors",
@@ -60,6 +61,7 @@ var pkgDeps = map[string][]string{
 		"internal/cpu",
 		"internal/bytealg",
 		"internal/reflectlite",
+		"fastreflect",
 
 		"syscall/zx",
 		"syscall/zx/fdio",
@@ -185,7 +187,7 @@ var pkgDeps = map[string][]string{
 
 	"syscall/zx":                   {"L0", "internal/oserror"},
 	"syscall/zx/fdio":              {"L0"},
-	"syscall/zx/fidl":              {"L0", "math", "reflect", "strconv", "strings", "unicode/utf8", "encoding/binary"},
+	"syscall/zx/fidl":              {"L0", "math", "reflect", "strconv", "strings", "unicode/utf8", "encoding/binary", "fastreflect"},
 	"syscall/zx/fidl/bindingstest": {"L0"},
 	"syscall/zx/fidl/conformance":  {"L0"},
 	"syscall/zx/hardware/ethernet": {"L0"},
