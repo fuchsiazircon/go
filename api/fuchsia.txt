@@ -4264,3 +4264,107 @@ pkg syscall/zx, const ObjectInfoVMO = 268435479
 pkg syscall/zx, const ObjectInfoVMO ideal-int
 pkg syscall/zx, const ObjectInfoVMO_V1 = 23
 pkg syscall/zx, const ObjectInfoVMO_V1 ideal-int
+pkg fastreflect, const Array = 13
+pkg fastreflect, const Array Kind
+pkg fastreflect, const Bool = 1
+pkg fastreflect, const Bool Kind
+pkg fastreflect, const Float32 = 10
+pkg fastreflect, const Float32 Kind
+pkg fastreflect, const Float64 = 11
+pkg fastreflect, const Float64 Kind
+pkg fastreflect, const Int16 = 3
+pkg fastreflect, const Int16 Kind
+pkg fastreflect, const Int32 = 4
+pkg fastreflect, const Int32 Kind
+pkg fastreflect, const Int64 = 5
+pkg fastreflect, const Int64 Kind
+pkg fastreflect, const Int8 = 2
+pkg fastreflect, const Int8 Kind
+pkg fastreflect, const Ptr = 15
+pkg fastreflect, const Ptr Kind
+pkg fastreflect, const Slice = 14
+pkg fastreflect, const Slice Kind
+pkg fastreflect, const String = 12
+pkg fastreflect, const String Kind
+pkg fastreflect, const Struct = 16
+pkg fastreflect, const Struct Kind
+pkg fastreflect, const Uint16 = 7
+pkg fastreflect, const Uint16 Kind
+pkg fastreflect, const Uint32 = 8
+pkg fastreflect, const Uint32 Kind
+pkg fastreflect, const Uint64 = 9
+pkg fastreflect, const Uint64 Kind
+pkg fastreflect, const Uint8 = 6
+pkg fastreflect, const Uint8 Kind
+pkg fastreflect, func MakeSlice(*Type, int, int) Value
+pkg fastreflect, func New(*Type) Value
+pkg fastreflect, func PtrTo(*Type) *Type
+pkg fastreflect, func SliceOf(*Type) *Type
+pkg fastreflect, func TypeOf(interface{}) *Type
+pkg fastreflect, func ValueOf(*Type, interface{}) Value
+pkg fastreflect, func Zero(*Type) Value
+pkg fastreflect, method (*Type) Align() int
+pkg fastreflect, method (*Type) AssignableTo(*Type) bool
+pkg fastreflect, method (*Type) ConvertibleTo(*Type) bool
+pkg fastreflect, method (*Type) Elem() *Type
+pkg fastreflect, method (*Type) Field(int) StructField
+pkg fastreflect, method (*Type) FieldByName(string) (StructField, bool)
+pkg fastreflect, method (*Type) Kind() Kind
+pkg fastreflect, method (*Type) Len() int
+pkg fastreflect, method (*Type) Name() string
+pkg fastreflect, method (*Type) NumField() int
+pkg fastreflect, method (*Type) ReflectType() reflect.Type
+pkg fastreflect, method (*Type) Size() uintptr
+pkg fastreflect, method (*Type) String() string
+pkg fastreflect, method (Kind) String() string
+pkg fastreflect, method (StructTag) Get(string) string
+pkg fastreflect, method (StructTag) Lookup(string) (string, bool)
+pkg fastreflect, method (Value) Addr() Value
+pkg fastreflect, method (Value) Bool() bool
+pkg fastreflect, method (Value) Bytes() []uint8
+pkg fastreflect, method (Value) Cap() int
+pkg fastreflect, method (Value) Elem() Value
+pkg fastreflect, method (Value) Field(int) Value
+pkg fastreflect, method (Value) FieldByName(string) Value
+pkg fastreflect, method (Value) Float32() float32
+pkg fastreflect, method (Value) Float64() float64
+pkg fastreflect, method (Value) Index(int) Value
+pkg fastreflect, method (Value) Int16() int16
+pkg fastreflect, method (Value) Int32() int32
+pkg fastreflect, method (Value) Int64() int64
+pkg fastreflect, method (Value) Int8() int8
+pkg fastreflect, method (Value) IsNil() bool
+pkg fastreflect, method (Value) Len() int
+pkg fastreflect, method (Value) Set(Value)
+pkg fastreflect, method (Value) SetBool(bool)
+pkg fastreflect, method (Value) SetBytes([]uint8)
+pkg fastreflect, method (Value) SetFloat32(float32)
+pkg fastreflect, method (Value) SetFloat64(float64)
+pkg fastreflect, method (Value) SetInt16(int16)
+pkg fastreflect, method (Value) SetInt32(int32)
+pkg fastreflect, method (Value) SetInt64(int64)
+pkg fastreflect, method (Value) SetInt8(int8)
+pkg fastreflect, method (Value) SetMakeSlice(int, int)
+pkg fastreflect, method (Value) SetNil()
+pkg fastreflect, method (Value) SetString(string)
+pkg fastreflect, method (Value) SetUint16(uint16)
+pkg fastreflect, method (Value) SetUint32(uint32)
+pkg fastreflect, method (Value) SetUint64(uint64)
+pkg fastreflect, method (Value) SetUint8(uint8)
+pkg fastreflect, method (Value) String() string
+pkg fastreflect, method (Value) Type() *Type
+pkg fastreflect, method (Value) Uint16() uint16
+pkg fastreflect, method (Value) Uint32() uint32
+pkg fastreflect, method (Value) Uint64() uint64
+pkg fastreflect, method (Value) Uint8() uint8
+pkg fastreflect, method (Value) UnsafeAddr() uintptr
+pkg fastreflect, type Kind int
+pkg fastreflect, type StructField struct
+pkg fastreflect, type StructField struct, Index []int
+pkg fastreflect, type StructField struct, Name string
+pkg fastreflect, type StructField struct, Offset uintptr
+pkg fastreflect, type StructField struct, Tag StructTag
+pkg fastreflect, type StructField struct, Type *Type
+pkg fastreflect, type StructTag string
+pkg fastreflect, type Type struct
+pkg fastreflect, type Value struct
