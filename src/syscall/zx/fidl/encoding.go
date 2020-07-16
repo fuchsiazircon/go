@@ -160,11 +160,8 @@ type decoder struct {
 // conversion.
 //
 // size must be a power of 2 <= 8.
-func (d *decoder) readUint(size int) (uint64, error) {
+func (d *decoder) readUint(size int) uint64 {
 	d.head = align(d.head, size)
-	if len(d.buffer) < d.head+size {
-		return 0, ErrPayloadTooSmall
-	}
 	var val uint64
 	buf := d.buffer[d.head : d.head+size]
 	for i := size - 1; i >= 0; i-- {
@@ -172,37 +169,28 @@ func (d *decoder) readUint(size int) (uint64, error) {
 		val |= uint64(buf[i])
 	}
 	d.head += size
-	return val, nil
+	return val
 }
 
 // readUint64 reads a uint64 from the next 8-byte aligned buffer position.
-func (d *decoder) readUint64() (uint64, error) {
+func (d *decoder) readUint64() uint64 {
 	d.head = align(d.head, 8)
-	if len(d.buffer) < d.head+8 {
-		return 0, ErrPayloadTooSmall
-	}
 	val := binary.LittleEndian.Uint64(d.buffer[d.head:])
 	d.head += 8
-	return val, nil
+	return val
 }
 
 // readUint32 reads a uint32 from the next 4-byte aligned buffer position.
-func (d *decoder) readUint32() (uint32, error) {
+func (d *decoder) readUint32() uint32 {
 	d.head = align(d.head, 4)
-	if len(d.buffer) < d.head+4 {
-		return 0, ErrPayloadTooSmall
-	}
 	val := binary.LittleEndian.Uint32(d.buffer[d.head:])
 	d.head += 4
-	return val, nil
+	return val
 }
 
 // readUint8 reads a uint8 from the buffer.
-func (d *decoder) readUint8() (uint8, error) {
-	if len(d.buffer) < d.head+1 {
-		return 0, ErrPayloadTooSmall
-	}
+func (d *decoder) readUint8() uint8 {
 	val := d.buffer[d.head]
 	d.head += 1
-	return val, nil
+	return val
 }
