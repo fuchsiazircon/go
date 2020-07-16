@@ -94,22 +94,6 @@ func (e *encoder) newObject(size int) int {
 	return start
 }
 
-// writeUint writes an unsigned integer of byte-width size to the buffer.
-//
-// Before writing, it pads the buffer such that the integer is aligned to
-// its own byte-width.
-//
-// size must be a power of 2 <= 8.
-func (e *encoder) writeUint(val uint64, size int) {
-	e.head = align(e.head, size)
-	buf := e.buffer[e.head : e.head+size]
-	for i := range buf {
-		buf[i] = byte(val & 0xFF)
-		val >>= 8
-	}
-	e.head += size
-}
-
 // writeUint64 writes a uint64 to the buffer at the next 8-byte aligned position.
 func (e *encoder) writeUint64(val uint64) {
 	e.head = align(e.head, 8)
@@ -122,6 +106,13 @@ func (e *encoder) writeUint32(val uint32) {
 	e.head = align(e.head, 4)
 	binary.LittleEndian.PutUint32(e.buffer[e.head:], val)
 	e.head += 4
+}
+
+// writeUint16 writes a uint16 to the buffer at the next 2-byte aligned position.
+func (e *encoder) writeUint16(val uint16) {
+	e.head = align(e.head, 2)
+	binary.LittleEndian.PutUint16(e.buffer[e.head:], val)
+	e.head += 2
 }
 
 // writeUint8 writes a uint8 to the buffer.
@@ -149,32 +140,6 @@ type decoder struct {
 	handleInfos []zx.HandleInfo
 }
 
-// readUint reads an unsigned integer value of byte-width size from the
-// buffer, and protects against reading past the end of the buffer.
-//
-// Before a read, the head is moved forward so as to be naturally aligned with
-// the byte-width of the integer it is reading.
-//
-// Since this is a low-level read, directly off a byte buffer, the only exposed
-// shape is `uint64` with the expectation that callers will do the appropriate
-// conversion.
-//
-// size must be a power of 2 <= 8.
-func (d *decoder) readUint(size int) (uint64, error) {
-	d.head = align(d.head, size)
-	if len(d.buffer) < d.head+size {
-		return 0, ErrPayloadTooSmall
-	}
-	var val uint64
-	buf := d.buffer[d.head : d.head+size]
-	for i := size - 1; i >= 0; i-- {
-		val <<= 8
-		val |= uint64(buf[i])
-	}
-	d.head += size
-	return val, nil
-}
-
 // readUint64 reads a uint64 from the next 8-byte aligned buffer position.
 func (d *decoder) readUint64() (uint64, error) {
 	d.head = align(d.head, 8)
@@ -194,6 +159,17 @@ func (d *decoder) readUint32() (uint32, error) {
 	}
 	val := binary.LittleEndian.Uint32(d.buffer[d.head:])
 	d.head += 4
+	return val, nil
+}
+
+// readUint16 reads a uint16 from the next 2-byte aligned buffer position.
+func (d *decoder) readUint16() (uint16, error) {
+	d.head = align(d.head, 2)
+	if len(d.buffer) < d.head+2 {
+		return 0, ErrPayloadTooSmall
+	}
+	val := binary.LittleEndian.Uint16(d.buffer[d.head:])
+	d.head += 2
 	return val, nil
 }
 
