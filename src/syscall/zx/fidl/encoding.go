@@ -73,11 +73,6 @@ func align(size, bytes int) int {
 // encoder represents the encoding context that is necessary to maintain across
 // recursive calls within the same FIDL object.
 type encoder struct {
-	// head is the index into buffer at which new data will be written to for the current
-	// object. It must be updated before writing to a new out-of-line object, and then
-	// fixed when that object is finished.
-	head int
-
 	// buffer represents the output buffer that the encoder writes into.
 	buffer []byte
 
@@ -87,57 +82,17 @@ type encoder struct {
 	handleDispositions []zx.HandleDisposition
 }
 
-func (e *encoder) newObject(size int) int {
+// Allocate an inline block for a new out of line object.
+func (e *encoder) newObject(size int) inlineBlock {
 	size = align(size, 8)
 	start := len(e.buffer)
 	e.buffer = append(e.buffer, make([]byte, size)...)
-	return start
-}
-
-// writeUint writes an unsigned integer of byte-width size to the buffer.
-//
-// Before writing, it pads the buffer such that the integer is aligned to
-// its own byte-width.
-//
-// size must be a power of 2 <= 8.
-func (e *encoder) writeUint(val uint64, size int) {
-	e.head = align(e.head, size)
-	buf := e.buffer[e.head : e.head+size]
-	for i := range buf {
-		buf[i] = byte(val & 0xFF)
-		val >>= 8
-	}
-	e.head += size
-}
-
-// writeUint64 writes a uint64 to the buffer at the next 8-byte aligned position.
-func (e *encoder) writeUint64(val uint64) {
-	e.head = align(e.head, 8)
-	binary.LittleEndian.PutUint64(e.buffer[e.head:], val)
-	e.head += 8
-}
-
-// writeUint32 writes a uint32 to the buffer at the next 4-byte aligned position.
-func (e *encoder) writeUint32(val uint32) {
-	e.head = align(e.head, 4)
-	binary.LittleEndian.PutUint32(e.buffer[e.head:], val)
-	e.head += 4
-}
-
-// writeUint8 writes a uint8 to the buffer.
-func (e *encoder) writeUint8(val uint8) {
-	e.buffer[e.head] = val
-	e.head += 1
+	return inlineBlock(e.buffer[start : start+size])
 }
 
 // decoder represents the decoding context that is necessary to maintain
 // across recursive calls within the same FIDL object.
 type decoder struct {
-	// head is the index into buffer at which new data will be read from for the current
-	// object. It must be updated before reading from a new out-of-line object, and then
-	// fixed when that object is finished.
-	head int
-
 	// nextObject is the byte index of the next out-of-line object in buffer.
 	nextObject int
 
@@ -149,48 +104,74 @@ type decoder struct {
 	handleInfos []zx.HandleInfo
 }
 
+// Set aside a section of the input buffer for a new out of line object.
+func (d *decoder) newObject(size int) (inlineBlock, error) {
+	start := d.nextObject
+	end := d.nextObject + size
+	d.nextObject = start + align(size, 8)
+	if d.nextObject > len(d.buffer) {
+		return nil, ErrPayloadTooSmall
+	}
+	return inlineBlock(d.buffer[start:end]), nil
+}
+
+type inlineBlock []byte
+
+// writeUint writes an unsigned integer of byte-width size to the buffer.
+//
+// size must be a power of 2 <= 8.
+func (b inlineBlock) writeUint(offset int, val uint64, size int) {
+	buf := b[offset : offset+size]
+	for i := range buf {
+		buf[i] = byte(val & 0xFF)
+		val >>= 8
+	}
+}
+
+// writeUint64 writes a uint64 to the buffer at the specified offset.
+func (b inlineBlock) writeUint64(offset int, val uint64) {
+	binary.LittleEndian.PutUint64(b[offset:offset+8], val)
+}
+
+// writeUint32 writes a uint32 to the buffer at the specified offset.
+func (b inlineBlock) writeUint32(offset int, val uint32) {
+	binary.LittleEndian.PutUint32(b[offset:offset+4], val)
+}
+
+// writeUint8 writes a uint8 to the buffer at the specified offset.
+func (b inlineBlock) writeUint8(offset int, val uint8) {
+	b[offset] = val
+}
+
 // readUint reads an unsigned integer value of byte-width size from the
 // buffer, and protects against reading past the end of the buffer.
-//
-// Before a read, the head is moved forward so as to be naturally aligned with
-// the byte-width of the integer it is reading.
 //
 // Since this is a low-level read, directly off a byte buffer, the only exposed
 // shape is `uint64` with the expectation that callers will do the appropriate
 // conversion.
 //
 // size must be a power of 2 <= 8.
-func (d *decoder) readUint(size int) uint64 {
-	d.head = align(d.head, size)
+func (b inlineBlock) readUint(offset int, size int) uint64 {
 	var val uint64
-	buf := d.buffer[d.head : d.head+size]
+	buf := b[offset : offset+size]
 	for i := size - 1; i >= 0; i-- {
 		val <<= 8
 		val |= uint64(buf[i])
 	}
-	d.head += size
 	return val
 }
 
-// readUint64 reads a uint64 from the next 8-byte aligned buffer position.
-func (d *decoder) readUint64() uint64 {
-	d.head = align(d.head, 8)
-	val := binary.LittleEndian.Uint64(d.buffer[d.head:])
-	d.head += 8
-	return val
+// readUint64 reads a uint64 at the specified offset.
+func (b inlineBlock) readUint64(offset int) uint64 {
+	return binary.LittleEndian.Uint64(b[offset : offset+8])
 }
 
-// readUint32 reads a uint32 from the next 4-byte aligned buffer position.
-func (d *decoder) readUint32() uint32 {
-	d.head = align(d.head, 4)
-	val := binary.LittleEndian.Uint32(d.buffer[d.head:])
-	d.head += 4
-	return val
+// readUint32 reads a uint32 at the specified offset.
+func (b inlineBlock) readUint32(offset int) uint32 {
+	return binary.LittleEndian.Uint32(b[offset : offset+4])
 }
 
-// readUint8 reads a uint8 from the buffer.
-func (d *decoder) readUint8() uint8 {
-	val := d.buffer[d.head]
-	d.head += 1
-	return val
+// readUint8 reads a uint8 at the specified offset.
+func (b inlineBlock) readUint8(offset int) uint8 {
+	return b[offset]
 }
