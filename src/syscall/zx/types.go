@@ -422,6 +422,10 @@ const (
 	RightsPolicy   = RightGetPolicy | RightSetPolicy
 )
 
+func VmoInfoTopic(topic uint32, version uint32) uint32 {
+	return (version << 28) + topic
+}
+
 // Topics for object_get_info
 const (
 	_ = iota
@@ -438,7 +442,7 @@ const (
 	ObjectInfoThreadExceptionReport
 	ObjectInfoTaskStats
 	ObjectInfoProcessMaps
-	ObjectInfoProcessVMOs
+	ObjectInfoProcessVMOs_V1
 	ObjectInfoThreadStats
 	ObjectInfoCpUStats
 	ObjectInfoKMemStats
@@ -447,6 +451,9 @@ const (
 	ObjectInfoBTI
 	ObjectInfoProcessHandleStats
 	ObjectInfoSocket
+	ObjectInfoVMO_V1
+	ObjectInfoProcessVMOs = ObjectInfoProcessVMOs_V1 + (1 << 28)
+	ObjectInfoVMO         = ObjectInfoVMO_V1 + (1 << 28)
 )
 
 const (
