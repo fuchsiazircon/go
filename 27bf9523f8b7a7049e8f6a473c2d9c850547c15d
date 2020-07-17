@@ -103,6 +103,30 @@
       "revId": "27bf9523f8b7a7049e8f6a473c2d9c850547c15d",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "873af00e_b9040ffd",
+        "filename": "src/syscall/zx/types.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 456,
+      "author": {
+        "id": 24204
+      },
+      "writtenOn": "2020-07-17T23:01:21Z",
+      "side": 1,
+      "message": "There\u0027s no constexpr equivalent in Go, so this is the best you can do. Since the C++ code looks like this:\n\n```\n#define ZX_INFO_NONE                    ((zx_object_info_topic_t)  0u)\n#define ZX_INFO_HANDLE_VALID            ((zx_object_info_topic_t)  1u)\n```\n\nI\u0027d write the Go code in the same style and the same order so it\u0027s easier to verify the correspondence:\n\n```\nconst (\n  ObjectInfoHandleNone  \u003d 0\n  ObjectInfoHandleValid \u003d 1\n  ...\n  ObjectInfoProcessVMOs_V1 \u003d 14 | (0\u003c\u003c28)\n  ObjectInfoProcessVMOs    \u003d 14 | (1\u003c\u003c28)\n  ...\n)\n```",
+      "parentUuid": "eabd12a8_6df6f6f6",
+      "range": {
+        "startLine": 445,
+        "startChar": 1,
+        "endLine": 456,
+        "endChar": 53
+      },
+      "revId": "27bf9523f8b7a7049e8f6a473c2d9c850547c15d",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
     }
   ]
 }
