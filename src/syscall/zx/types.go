@@ -424,29 +424,32 @@ const (
 
 // Topics for object_get_info
 const (
-	_ = iota
-	ObjectInfoHandleValid
-	ObjectInfoHandleBasic
-	ObjectInfoProcess
-	ObjectInfoProcessThreads
-	ObjectInfoResourceChildren
-	ObjectInfoResourceRecords
-	ObjectInfoVMAR
-	ObjectInfoJobChildren
-	ObjectInfoJobProcesses
-	ObjectInfoThread
-	ObjectInfoThreadExceptionReport
-	ObjectInfoTaskStats
-	ObjectInfoProcessMaps
-	ObjectInfoProcessVMOs
-	ObjectInfoThreadStats
-	ObjectInfoCpUStats
-	ObjectInfoKMemStats
-	ObjectInfoResource
-	ObjectInfoHandleCount
-	ObjectInfoBTI
-	ObjectInfoProcessHandleStats
-	ObjectInfoSocket
+	ObjectInfoHandleNone            = 0
+	ObjectInfoHandleValid           = 1
+	ObjectInfoHandleBasic           = 2
+	ObjectInfoProcess               = 3
+	ObjectInfoProcessThreads        = 4
+	ObjectInfoResourceChildren      = 5
+	ObjectInfoResourceRecords       = 6
+	ObjectInfoVMAR                  = 7
+	ObjectInfoJobChildren           = 8
+	ObjectInfoJobProcesses          = 9
+	ObjectInfoThread                = 10
+	ObjectInfoThreadExceptionReport = 11
+	ObjectInfoTaskStats             = 12
+	ObjectInfoProcessMaps           = 13
+	ObjectInfoProcessVMOs_V1        = 14 | (0 << 28)
+	ObjectInfoProcessVMOs           = 14 | (1 << 28)
+	ObjectInfoThreadStats           = 15
+	ObjectInfoCpUStats              = 16
+	ObjectInfoKMemStats             = 17
+	ObjectInfoResource              = 18
+	ObjectInfoHandleCount           = 19
+	ObjectInfoBTI                   = 20
+	ObjectInfoProcessHandleStats    = 21
+	ObjectInfoSocket                = 22
+	ObjectInfoVMO_V1                = 23 | (0 << 28)
+	ObjectInfoVMO                   = 23 | (1 << 28)
 )
 
 const (
