@@ -16,6 +16,24 @@
       "revId": "0dd9c81b531b7abee5b015ba2aa93e3f92e4b540",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "27d0763e_1410b61d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5100
+      },
+      "writtenOn": "2020-07-17T20:55:34Z",
+      "side": 1,
+      "message": "I think there are relatively few places with these offsets and actually I think only ~20 writes and reads so I\u0027m not too worried about it. To me, it is easier to verify correctness with numerical offsets since I\u0027m pretty familiar with what the numbers should be, but maybe others feel differently.",
+      "parentUuid": "83ea9bbe_469ccd0c",
+      "revId": "0dd9c81b531b7abee5b015ba2aa93e3f92e4b540",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
     }
   ]
 }
