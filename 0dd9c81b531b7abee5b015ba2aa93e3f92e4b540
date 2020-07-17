@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "83ea9bbe_469ccd0c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 44750
+      },
+      "writtenOn": "2020-07-17T19:52:41Z",
+      "side": 1,
+      "message": "Would it make sense to use named constants instead of inline values for calculating offsets, e.g. offset + unionOrdinalSize vs offset + 8? Curious to hear your thoughts on it: seems like most are pretty self explanatory but it would also make it harder to change if e.g. we implement efficient envelopes and need to update all of the envelope related offsets",
+      "revId": "0dd9c81b531b7abee5b015ba2aa93e3f92e4b540",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    }
+  ]
+}
