@@ -16,6 +16,69 @@
       "revId": "27bf9523f8b7a7049e8f6a473c2d9c850547c15d",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "bbb1ad4a_c1e63d24",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 19116
+      },
+      "writtenOn": "2020-07-17T22:48:21Z",
+      "side": 1,
+      "message": "I\u0027ll see if I can find a Go expert to weight in.",
+      "revId": "27bf9523f8b7a7049e8f6a473c2d9c850547c15d",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "0116e5c5_77f57a18",
+        "filename": "src/syscall/zx/types.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 425,
+      "author": {
+        "id": 19116
+      },
+      "writtenOn": "2020-07-17T22:48:21Z",
+      "side": 1,
+      "message": "Unused?",
+      "range": {
+        "startLine": 425,
+        "startChar": 5,
+        "endLine": 425,
+        "endChar": 17
+      },
+      "revId": "27bf9523f8b7a7049e8f6a473c2d9c850547c15d",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "eabd12a8_6df6f6f6",
+        "filename": "src/syscall/zx/types.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 456,
+      "author": {
+        "id": 19116
+      },
+      "writtenOn": "2020-07-17T22:48:21Z",
+      "side": 1,
+      "message": "This looks right to me.",
+      "range": {
+        "startLine": 445,
+        "startChar": 1,
+        "endLine": 456,
+        "endChar": 53
+      },
+      "revId": "27bf9523f8b7a7049e8f6a473c2d9c850547c15d",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
     }
   ]
 }
