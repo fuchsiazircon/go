@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "9d59d31e_9d8d31f6",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 31420
+      },
+      "writtenOn": "2020-07-17T01:50:18Z",
+      "side": 1,
+      "message": "Go doesn\u0027t have any kind of const functions or macros that I could work out so I\u0027m not sure how better to do this change. Open to opinions, otherwise I\u0027ll try and hunt down some go experts.\n\nThis is dependent on and should not be merged before https://fuchsia-review.googlesource.com/c/fuchsia/+/406754",
+      "revId": "27bf9523f8b7a7049e8f6a473c2d9c850547c15d",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    }
+  ]
+}
