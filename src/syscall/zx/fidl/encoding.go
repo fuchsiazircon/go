@@ -82,6 +82,8 @@ type encoder struct {
 	handleDispositions []zx.HandleDisposition
 }
 
+// Allocate a new out of line object of the specified size for encoding.
+// Returns the starting offset for the new object in the buffer.
 func (e *encoder) newObject(size int) int {
 	size = align(size, 8)
 	start := len(e.buffer)
@@ -105,12 +107,12 @@ func (e *encoder) writeUint(offset int, val uint64, size int) {
 
 // writeUint64 writes a uint64 to the buffer at the next 8-byte aligned position.
 func (e *encoder) writeUint64(offset int, val uint64) {
-	binary.LittleEndian.PutUint64(e.buffer[offset:offset+8], val)
+	binary.LittleEndian.PutUint64(e.buffer[offset:], val)
 }
 
 // writeUint32 writes a uint32 to the buffer at the next 4-byte aligned position.
 func (e *encoder) writeUint32(offset int, val uint32) {
-	binary.LittleEndian.PutUint32(e.buffer[offset:offset+4], val)
+	binary.LittleEndian.PutUint32(e.buffer[offset:], val)
 }
 
 // writeUint8 writes a uint8 to the buffer.
@@ -132,6 +134,17 @@ type decoder struct {
 	handleInfos []zx.HandleInfo
 }
 
+// Allocate a new out of line object of the specified size for decoding.
+// Returns the starting offset for the new object in the buffer.
+func (d *decoder) newObject(size int) (int, error) {
+	start := d.nextObject
+	d.nextObject += align(size, 8)
+	if d.nextObject > len(d.buffer) {
+		return 0, ErrPayloadTooSmall
+	}
+	return start, nil
+}
+
 // readUint reads an unsigned integer value of byte-width size from the
 // buffer, and protects against reading past the end of the buffer.
 //
@@ -140,42 +153,27 @@ type decoder struct {
 // conversion.
 //
 // size must be a power of 2 <= 8.
-func (d *decoder) readUint(offset, size int) (uint64, error) {
-	if len(d.buffer) < offset+size {
-		return 0, ErrPayloadTooSmall
-	}
+func (d *decoder) readUint(offset, size int) uint64 {
 	var val uint64
 	buf := d.buffer[offset : offset+size]
 	for i := size - 1; i >= 0; i-- {
 		val <<= 8
 		val |= uint64(buf[i])
 	}
-	return val, nil
+	return val
 }
 
 // readUint64 reads a uint64 from the buffer.
-func (d *decoder) readUint64(offset int) (uint64, error) {
-	if len(d.buffer) < offset+8 {
-		return 0, ErrPayloadTooSmall
-	}
-	val := binary.LittleEndian.Uint64(d.buffer[offset : offset+8])
-	return val, nil
+func (d *decoder) readUint64(offset int) uint64 {
+	return binary.LittleEndian.Uint64(d.buffer[offset:])
 }
 
 // readUint32 reads a uint32 from the buffer.
-func (d *decoder) readUint32(offset int) (uint32, error) {
-	if len(d.buffer) < offset+4 {
-		return 0, ErrPayloadTooSmall
-	}
-	val := binary.LittleEndian.Uint32(d.buffer[offset : offset+4])
-	return val, nil
+func (d *decoder) readUint32(offset int) uint32 {
+	return binary.LittleEndian.Uint32(d.buffer[offset:])
 }
 
 // readUint8 reads a uint8 from the buffer.
-func (d *decoder) readUint8(offset int) (uint8, error) {
-	if len(d.buffer) < offset+1 {
-		return 0, ErrPayloadTooSmall
-	}
-	val := d.buffer[offset]
-	return val, nil
+func (d *decoder) readUint8(offset int) uint8 {
+	return d.buffer[offset]
 }
