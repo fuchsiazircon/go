@@ -1,0 +1,67 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "d2fe7cdc_7e5d9ba7",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 7
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 30935
+      },
+      "writtenOn": "2020-07-20T20:51:37Z",
+      "side": 1,
+      "message": "some drive-by comments, not intended to block this",
+      "revId": "bb6fb87078a416ff55d34c2e142fdb87e824d016",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "b7d9de86_33b7df0a",
+        "filename": "src/syscall/zx/fidl/encoding_new.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 877,
+      "author": {
+        "id": 30935
+      },
+      "writtenOn": "2020-07-20T20:51:37Z",
+      "side": 1,
+      "message": "not related to this change: it\u0027s odd that ordinal \u003d\u003d 0 and optAllowed are both being checked twice. could this be\n\nif ordinal \u003d\u003d 0 {\n  if !optAllowed {\n    return ...\n  }\n  h, err :\u003d ...\n  ...\n}",
+      "range": {
+        "startLine": 875,
+        "startChar": 0,
+        "endLine": 877,
+        "endChar": 39
+      },
+      "revId": "bb6fb87078a416ff55d34c2e142fdb87e824d016",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6f6832ff_946e54f0",
+        "filename": "src/syscall/zx/fidl/encoding_new.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 1063,
+      "author": {
+        "id": 30935
+      },
+      "writtenOn": "2020-07-20T20:51:37Z",
+      "side": 1,
+      "message": "can you help me understand what\u0027s going on here? not related to this change, but this makes my memory leak sense tingle.",
+      "range": {
+        "startLine": 1063,
+        "startChar": 2,
+        "endLine": 1063,
+        "endChar": 37
+      },
+      "revId": "bb6fb87078a416ff55d34c2e142fdb87e824d016",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    }
+  ]
+}
