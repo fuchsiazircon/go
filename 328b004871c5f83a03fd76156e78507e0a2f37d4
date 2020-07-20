@@ -1,0 +1,188 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "af719ae6_a61b0d3e",
+        "filename": "src/syscall/zx/fidl/encoding.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 136,
+      "author": {
+        "id": 30935
+      },
+      "writtenOn": "2020-07-20T17:19:29Z",
+      "side": 1,
+      "message": "what does it return?",
+      "range": {
+        "startLine": 136,
+        "startChar": 2,
+        "endLine": 136,
+        "endChar": 72
+      },
+      "revId": "328b004871c5f83a03fd76156e78507e0a2f37d4",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6e27790a_d71c8c28",
+        "filename": "src/syscall/zx/fidl/encoding.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 166,
+      "author": {
+        "id": 30935
+      },
+      "writtenOn": "2020-07-20T17:19:29Z",
+      "side": 1,
+      "message": "these end bounds aren\u0027t necessary; remove all please",
+      "range": {
+        "startLine": 166,
+        "startChar": 51,
+        "endLine": 166,
+        "endChar": 61
+      },
+      "revId": "328b004871c5f83a03fd76156e78507e0a2f37d4",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "415cba74_2f77f251",
+        "filename": "src/syscall/zx/fidl/encoding_new.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 144,
+      "author": {
+        "id": 30935
+      },
+      "writtenOn": "2020-07-20T17:19:29Z",
+      "side": 1,
+      "message": "nit: remove?",
+      "range": {
+        "startLine": 144,
+        "startChar": 2,
+        "endLine": 144,
+        "endChar": 17
+      },
+      "revId": "328b004871c5f83a03fd76156e78507e0a2f37d4",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4110c0ea_fcf6e414",
+        "filename": "src/syscall/zx/fidl/encoding_new.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 825,
+      "author": {
+        "id": 30935
+      },
+      "writtenOn": "2020-07-20T17:19:29Z",
+      "side": 1,
+      "message": "can you give this a better name? i don\u0027t understand what this is from the name \"zero\".\n\nalso scope it while you\u0027re here\n\nif foo :\u003d ...; foo !\u003d 0 {\n  return ...\n}\nreturn nil",
+      "range": {
+        "startLine": 825,
+        "startChar": 1,
+        "endLine": 825,
+        "endChar": 5
+      },
+      "revId": "328b004871c5f83a03fd76156e78507e0a2f37d4",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c2d03de9_7efda5bc",
+        "filename": "src/syscall/zx/fidl/encoding_new.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 1038,
+      "author": {
+        "id": 30935
+      },
+      "writtenOn": "2020-07-20T17:19:29Z",
+      "side": 1,
+      "message": "can this be a composite literal?\n\nh :\u003d envelopeHeader {\n...\n}",
+      "range": {
+        "startLine": 1038,
+        "startChar": 7,
+        "endLine": 1038,
+        "endChar": 21
+      },
+      "revId": "328b004871c5f83a03fd76156e78507e0a2f37d4",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d4a76dd9_40cdd6c9",
+        "filename": "src/syscall/zx/fidl/encoding_new.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 1046,
+      "author": {
+        "id": 30935
+      },
+      "writtenOn": "2020-07-20T17:19:29Z",
+      "side": 1,
+      "message": "nit: useless break",
+      "range": {
+        "startLine": 1046,
+        "startChar": 2,
+        "endLine": 1046,
+        "endChar": 7
+      },
+      "revId": "328b004871c5f83a03fd76156e78507e0a2f37d4",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3ea08771_085a7c75",
+        "filename": "src/syscall/zx/fidl/encoding_new.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 1183,
+      "author": {
+        "id": 30935
+      },
+      "writtenOn": "2020-07-20T17:19:29Z",
+      "side": 1,
+      "message": "nit: reduce scope?\n\nswitch allocPtr :\u003d ...; allocPtr {",
+      "range": {
+        "startLine": 1182,
+        "startChar": 1,
+        "endLine": 1183,
+        "endChar": 19
+      },
+      "revId": "328b004871c5f83a03fd76156e78507e0a2f37d4",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "cf5149af_a5d4caf2",
+        "filename": "src/syscall/zx/fidl/encoding_new.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 1269,
+      "author": {
+        "id": 30935
+      },
+      "writtenOn": "2020-07-20T17:19:29Z",
+      "side": 1,
+      "message": "ditto reduce scope",
+      "range": {
+        "startLine": 1268,
+        "startChar": 0,
+        "endLine": 1269,
+        "endChar": 13
+      },
+      "revId": "328b004871c5f83a03fd76156e78507e0a2f37d4",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    }
+  ]
+}
