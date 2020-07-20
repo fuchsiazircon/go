@@ -38,7 +38,6 @@ const (
 	ErrInvalidPointerType
 	ErrVectorTooLong
 	ErrStringTooLong
-	ErrEnvelopeTooLong
 	ErrUnexpectedOrdinal
 	ErrUnexpectedNullHandle
 	ErrUnexpectedNullRef
@@ -48,7 +47,6 @@ const (
 	ErrBadHandleEncoding
 	ErrNonZeroPadding
 	ErrBadRefEncoding
-	ErrMessageTooSmall
 	ErrStructIsNotPayload
 	ErrInvalidUnionTag
 	ErrInvalidXUnionTag
@@ -77,7 +75,6 @@ var errorCodeNames = []string{
 	ErrInvalidPointerType:          "ErrInvalidPointerType",
 	ErrVectorTooLong:               "ErrVectorTooLong",
 	ErrStringTooLong:               "ErrStringTooLong",
-	ErrEnvelopeTooLong:             "ErrEnvelopeTooLong",
 	ErrUnexpectedOrdinal:           "ErrUnexpectedOrdinal",
 	ErrUnexpectedNullHandle:        "ErrUnexpectedNullHandle",
 	ErrUnexpectedNullRef:           "ErrUnexpectedNullRef",
@@ -87,7 +84,6 @@ var errorCodeNames = []string{
 	ErrNonZeroPadding:              "ErrNonZeroPadding",
 	ErrBadHandleEncoding:           "ErrBadHandleEncoding",
 	ErrBadRefEncoding:              "ErrBadRefEncoding",
-	ErrMessageTooSmall:             "ErrMessageTooSmall",
 	ErrStructIsNotPayload:          "ErrStructIsNotPayload",
 	ErrInvalidUnionTag:             "ErrInvalidUnionTag",
 	ErrInvalidXUnionTag:            "ErrInvalidXUnionTag",
@@ -129,8 +125,6 @@ func (e ErrorCode) Error() string {
 		return "vector exceeds maximum size"
 	case ErrStringTooLong:
 		return "string exceeds maximum size"
-	case ErrEnvelopeTooLong:
-		return "envelope exceeds maximum size"
 	case ErrUnexpectedOrdinal:
 		return "unexpected ordinal"
 	case ErrUnexpectedNullHandle:
@@ -149,8 +143,6 @@ func (e ErrorCode) Error() string {
 		return "invalid non-zero padding"
 	case ErrBadRefEncoding:
 		return "bad encoding for ref"
-	case ErrMessageTooSmall:
-		return "message too small to have FIDL header"
 	case ErrStructIsNotPayload:
 		return "golang struct type must implement Payload"
 	case ErrInvalidUnionTag:
