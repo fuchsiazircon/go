@@ -1060,10 +1060,11 @@ func unmarshalEnvelopeUnknown(in *decoder, offset int) ([]byte, error) {
 		return nil, err
 	}
 
-	for i := uint32(0); i < header.handleCount; i++ {
-		in.handleInfos[0].Handle.Close() // best effort
-		in.handleInfos = in.handleInfos[1:]
+	for i := range in.handleInfos[:header.handleCount] {
+		// Best effort.
+		_ = in.handleInfos[i].Handle.Close()
 	}
+	in.handleInfos = in.handleInfos[header.handleCount:]
 
 	start, err := in.newObject(int(header.byteCount))
 	if err != nil {
