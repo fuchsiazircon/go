@@ -175,6 +175,30 @@
       "revId": "27bf9523f8b7a7049e8f6a473c2d9c850547c15d",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a439bb53_12146eba",
+        "filename": "src/syscall/zx/types.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 456,
+      "author": {
+        "id": 24204
+      },
+      "writtenOn": "2020-07-21T16:49:01Z",
+      "side": 1,
+      "message": "Implicit numbering is common when the specific numbers don\u0027t matter, but I think explicit numbering is more common when the specific numbers are important. Here\u0027s an example from the Go standard library:\nhttps://golang.org/src/syscall/zsysnum_linux_amd64.go",
+      "parentUuid": "8491b797_26ffc09d",
+      "range": {
+        "startLine": 445,
+        "startChar": 1,
+        "endLine": 456,
+        "endChar": 53
+      },
+      "revId": "27bf9523f8b7a7049e8f6a473c2d9c850547c15d",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
     }
   ]
 }
