@@ -83,6 +83,30 @@
     },
     {
       "key": {
+        "uuid": "cf7e627e_28e73176",
+        "filename": "src/syscall/zx/types.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 425,
+      "author": {
+        "id": 31420
+      },
+      "writtenOn": "2020-07-21T00:43:08Z",
+      "side": 1,
+      "message": "Whoops. Yeah this is left over from me hoping that go might just automatically work out constexpr style functions if the inputs are all const.",
+      "parentUuid": "00ca189a_22844096",
+      "range": {
+        "startLine": 425,
+        "startChar": 5,
+        "endLine": 425,
+        "endChar": 17
+      },
+      "revId": "27bf9523f8b7a7049e8f6a473c2d9c850547c15d",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "eabd12a8_6df6f6f6",
         "filename": "src/syscall/zx/types.go",
         "patchSetId": 1
@@ -118,6 +142,30 @@
       "side": 1,
       "message": "There\u0027s no constexpr equivalent in Go, so this is the best you can do. Since the C++ code looks like this:\n\n```\n#define ZX_INFO_NONE                    ((zx_object_info_topic_t)  0u)\n#define ZX_INFO_HANDLE_VALID            ((zx_object_info_topic_t)  1u)\n```\n\nI\u0027d write the Go code in the same style and the same order so it\u0027s easier to verify the correspondence:\n\n```\nconst (\n  ObjectInfoHandleNone  \u003d 0\n  ObjectInfoHandleValid \u003d 1\n  ...\n  ObjectInfoProcessVMOs_V1 \u003d 14 | (0\u003c\u003c28)\n  ObjectInfoProcessVMOs    \u003d 14 | (1\u003c\u003c28)\n  ...\n)\n```",
       "parentUuid": "eabd12a8_6df6f6f6",
+      "range": {
+        "startLine": 445,
+        "startChar": 1,
+        "endLine": 456,
+        "endChar": 53
+      },
+      "revId": "27bf9523f8b7a7049e8f6a473c2d9c850547c15d",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8491b797_26ffc09d",
+        "filename": "src/syscall/zx/types.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 456,
+      "author": {
+        "id": 31420
+      },
+      "writtenOn": "2020-07-21T00:43:08Z",
+      "side": 1,
+      "message": "I assumed the implicit numbering was idiomatic go and so didn\u0027t change it, but I\u0027d much rather they be explicitly labeled like the C++.",
+      "parentUuid": "873af00e_b9040ffd",
       "range": {
         "startLine": 445,
         "startChar": 1,
