@@ -872,9 +872,11 @@ func (m mXUnion) unmarshalWithOptSpecified(ctx MarshalerContext, in *decoder, of
 	ordinal := in.readUint64(offset)
 
 	// ordinal=0 indicates that there MUST be no envelope.
-	if ordinal == 0 && !optAllowed {
-		return newValueError(ErrInvalidXUnionTag, ordinal)
-	} else if ordinal == 0 && optAllowed {
+	if ordinal == 0 {
+		if !optAllowed {
+			return newValueError(ErrInvalidXUnionTag, ordinal)
+		}
+
 		h, err := unmarshalEnvelopeHeader(in, offset+8)
 		if err != nil {
 			return err
