@@ -42,6 +42,30 @@
     },
     {
       "key": {
+        "uuid": "2d62d8dd_7b09edce",
+        "filename": "src/syscall/zx/fidl/encoding_new.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 877,
+      "author": {
+        "id": 5100
+      },
+      "writtenOn": "2020-07-21T11:29:21Z",
+      "side": 1,
+      "message": "Yah I think this makes sense - I think the current state is unconventional and confusing.",
+      "parentUuid": "b7d9de86_33b7df0a",
+      "range": {
+        "startLine": 875,
+        "startChar": 0,
+        "endLine": 877,
+        "endChar": 39
+      },
+      "revId": "bb6fb87078a416ff55d34c2e142fdb87e824d016",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "6f6832ff_946e54f0",
         "filename": "src/syscall/zx/fidl/encoding_new.go",
         "patchSetId": 7
@@ -62,6 +86,30 @@
       "revId": "bb6fb87078a416ff55d34c2e142fdb87e824d016",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "86db026a_effcb8a4",
+        "filename": "src/syscall/zx/fidl/encoding_new.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 1063,
+      "author": {
+        "id": 5100
+      },
+      "writtenOn": "2020-07-21T11:29:21Z",
+      "side": 1,
+      "message": "This is consuming one handle at a time from the handle list and removing it from the list. I don\u0027t think we check if all of the handles are consumed -- probably because the handle buffer is reused -- but it seems like we should go through the handle list and consume and zero any left over handles at the end of decode",
+      "parentUuid": "6f6832ff_946e54f0",
+      "range": {
+        "startLine": 1063,
+        "startChar": 2,
+        "endLine": 1063,
+        "endChar": 37
+      },
+      "revId": "bb6fb87078a416ff55d34c2e142fdb87e824d016",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
     }
   ]
 }
