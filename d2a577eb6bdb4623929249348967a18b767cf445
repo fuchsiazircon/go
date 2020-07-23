@@ -81,6 +81,24 @@
       "revId": "d2a577eb6bdb4623929249348967a18b767cf445",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "bc440af5_264e166f",
+        "filename": "api/go1.14.txt",
+        "patchSetId": 9
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 30935
+      },
+      "writtenOn": "2020-07-23T19:19:23Z",
+      "side": 1,
+      "message": "Doesn\u0027t this seem fishy to you? the size of this file is 197 lines before and 5000+ lines after. Perhaps this should be in a file with a different name? There must be some file-combining logic.",
+      "parentUuid": "c0f42471_d423b21b",
+      "revId": "d2a577eb6bdb4623929249348967a18b767cf445",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
     }
   ]
 }

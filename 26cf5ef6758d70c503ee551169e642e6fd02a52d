@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "b9b167d4_73641267",
+        "filename": "src/syscall/zx/syscalls_host.go",
+        "patchSetId": 10
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 30935
+      },
+      "writtenOn": "2020-07-23T19:19:23Z",
+      "side": 1,
+      "message": "this should be syscalls_not_fuchsia\n\nthis name won\u0027t make sense if we\u0027re ever self-hosting.",
+      "revId": "26cf5ef6758d70c503ee551169e642e6fd02a52d",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    }
+  ]
+}
