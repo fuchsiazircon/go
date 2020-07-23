@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "d98d904d_0d0b1dad",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 9
+      },
+      "lineNbr": 37,
+      "author": {
+        "id": 30935
+      },
+      "writtenOn": "2020-07-23T18:41:55Z",
+      "side": 1,
+      "message": "can you avoid google-only URL shorteners?",
+      "range": {
+        "startLine": 37,
+        "startChar": 4,
+        "endLine": 37,
+        "endChar": 10
+      },
+      "revId": "d2a577eb6bdb4623929249348967a18b767cf445",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "38767e3e_cddd9dd1",
+        "filename": "api/go1.14.txt",
+        "patchSetId": 9
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 30935
+      },
+      "writtenOn": "2020-07-23T18:41:55Z",
+      "side": 1,
+      "message": "how is this generated?\n\nwon\u0027t this still fail to build on mac?",
+      "revId": "d2a577eb6bdb4623929249348967a18b767cf445",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    }
+  ]
+}
