@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "c1366135_aac5fbde",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 9
+      },
+      "lineNbr": 37,
+      "author": {
+        "id": 5100
+      },
+      "writtenOn": "2020-07-23T18:51:38Z",
+      "side": 1,
+      "message": "Done.",
+      "parentUuid": "d98d904d_0d0b1dad",
+      "range": {
+        "startLine": 37,
+        "startChar": 4,
+        "endLine": 37,
+        "endChar": 10
+      },
+      "revId": "d2a577eb6bdb4623929249348967a18b767cf445",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "38767e3e_cddd9dd1",
         "filename": "api/go1.14.txt",
         "patchSetId": 9
@@ -39,6 +63,24 @@
       "revId": "d2a577eb6bdb4623929249348967a18b767cf445",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c0f42471_d423b21b",
+        "filename": "api/go1.14.txt",
+        "patchSetId": 9
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5100
+      },
+      "writtenOn": "2020-07-23T18:51:38Z",
+      "side": 1,
+      "message": "This was spit out by the go build when I first ran this on CQ and you basically need to copy the output in it and paste it into the API list in this file for the test to pass.\n\nThis API list seems linux-focused. I\u0027m not sure why that is the case though.\n\nThis does build on mac -- the go-x64-mac CQ job passes.",
+      "parentUuid": "38767e3e_cddd9dd1",
+      "revId": "d2a577eb6bdb4623929249348967a18b767cf445",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
     }
   ]
 }
