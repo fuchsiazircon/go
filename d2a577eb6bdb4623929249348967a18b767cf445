@@ -135,6 +135,24 @@
       "revId": "d2a577eb6bdb4623929249348967a18b767cf445",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8a0c8468_c615870d",
+        "filename": "api/go1.14.txt",
+        "patchSetId": 9
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5100
+      },
+      "writtenOn": "2020-07-24T16:23:51Z",
+      "side": 1,
+      "message": "I created a separate fuchsia.txt to contain the fuchsia-related APIs.",
+      "parentUuid": "05c78436_05864f4d",
+      "revId": "d2a577eb6bdb4623929249348967a18b767cf445",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
     }
   ]
 }
