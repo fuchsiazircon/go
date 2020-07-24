@@ -73,6 +73,30 @@
     },
     {
       "key": {
+        "uuid": "2f1ed31e_06b0d778",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 30935
+      },
+      "writtenOn": "2020-07-24T21:30:52Z",
+      "side": 1,
+      "message": "Ah, a final word about validation - is there any reason that validation can\u0027t be done as a separate step before serialization, or that the validation function can\u0027t be passed into the serialization routine? That would remove the need to fake syscalls.",
+      "parentUuid": "7cb8f429_fe06d570",
+      "range": {
+        "startLine": 13,
+        "startChar": 0,
+        "endLine": 17,
+        "endChar": 49
+      },
+      "revId": "82af6f856b184dc2d90f628b44d07c7e8d30e979",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "68ed3670_9e058eaa",
         "filename": "/PATCHSET_LEVEL",
         "patchSetId": 2
