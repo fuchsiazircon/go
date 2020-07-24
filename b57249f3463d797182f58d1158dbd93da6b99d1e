@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "5c03a5d7_f72ca5cc",
+        "filename": "api/fuchsia.txt",
+        "patchSetId": 13
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 30935
+      },
+      "writtenOn": "2020-07-24T16:33:44Z",
+      "side": 1,
+      "message": "is this blank line intentional?",
+      "revId": "b57249f3463d797182f58d1158dbd93da6b99d1e",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    }
+  ]
+}
