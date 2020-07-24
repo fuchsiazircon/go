@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "de4d7cf6_e1f157f4",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 30935
+      },
+      "writtenOn": "2020-07-24T21:10:05Z",
+      "side": 1,
+      "message": "i don\u0027t understand this explanation.\n\nthis change modifies a test-only file - what does that have to do with conformance tests in another repo?\n\nthe second half doesn\u0027t make sense to me either; why are we stubbing zxwait in a way that will make it a footgun? it won\u0027t work at all on non-fuchsia, why are we making it pretend like it will?\n\nit seems to me that we need to factor FIDL serialization out of FIDL transport to enable these goals (possibly reverting your previous CL which also seems to be taking us in this direction). I\u0027d rather we didn\u0027t proceed with more bandaids.",
+      "range": {
+        "startLine": 13,
+        "startChar": 0,
+        "endLine": 17,
+        "endChar": 49
+      },
+      "revId": "82af6f856b184dc2d90f628b44d07c7e8d30e979",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "68ed3670_9e058eaa",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 30935
+      },
+      "writtenOn": "2020-07-24T21:10:05Z",
+      "side": 1,
+      "message": "Can you move testutil ",
+      "revId": "82af6f856b184dc2d90f628b44d07c7e8d30e979",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    }
+  ]
+}
