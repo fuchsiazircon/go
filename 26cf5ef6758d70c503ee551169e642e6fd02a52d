@@ -16,6 +16,24 @@
       "revId": "26cf5ef6758d70c503ee551169e642e6fd02a52d",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "dc17427b_5f905b63",
+        "filename": "src/syscall/zx/syscalls_host.go",
+        "patchSetId": 10
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5100
+      },
+      "writtenOn": "2020-07-24T14:52:15Z",
+      "side": 1,
+      "message": "You can\u0027t do this because the _fuchsia.go suffix will mark the file for build on fuchsia OS.",
+      "parentUuid": "b9b167d4_73641267",
+      "revId": "26cf5ef6758d70c503ee551169e642e6fd02a52d",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
     }
   ]
 }

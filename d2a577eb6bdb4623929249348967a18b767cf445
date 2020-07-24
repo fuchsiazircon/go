@@ -99,6 +99,24 @@
       "revId": "d2a577eb6bdb4623929249348967a18b767cf445",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8aa977f1_dbe6f6ce",
+        "filename": "api/go1.14.txt",
+        "patchSetId": 9
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5100
+      },
+      "writtenOn": "2020-07-24T14:52:15Z",
+      "side": 1,
+      "message": "That is because the APIs are cumulative.  If you look at api/go1.txt, there are 30,000 lines.",
+      "parentUuid": "bc440af5_264e166f",
+      "revId": "d2a577eb6bdb4623929249348967a18b767cf445",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
     }
   ]
 }
