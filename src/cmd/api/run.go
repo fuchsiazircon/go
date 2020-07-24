@@ -64,7 +64,7 @@ func findAPIDirFiles(apiDir string) string {
 	}
 	var apiFiles []string
 	for _, fn := range fs {
-		if strings.HasPrefix(fn, "go1") {
+		if strings.HasPrefix(fn, "go1") || strings.HasPrefix("fuchsia") {
 			apiFiles = append(apiFiles, filepath.Join(apiDir, fn))
 		}
 	}
