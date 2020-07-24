@@ -7,7 +7,6 @@
 package fidl_test
 
 import (
-	"bytes"
 	"fmt"
 	"math/rand"
 	"reflect"
@@ -171,59 +170,6 @@ func TestEnvelopeInvalidPresence(t *testing.T) {
 	errCode := err.(ValidationError).Code()
 	if errCode != ErrBadRefEncoding {
 		t.Fatalf("Unmarshal() returned %d", errCode)
-	}
-}
-
-func TestStrictXUnionWithUnknownData(t *testing.T) {
-	input := []byte{
-		0xaa, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, // ordinal + padding
-		0x08, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, // byte + handle count
-		0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff, // envelope present
-		0xef, 0xbe, 0xad, 0xde, 0x11, 0xba, 0x5e, 0xba, // data
-	}
-
-	var message StrictXUnion1Struct
-	_, _, err := Unmarshal(input, nil, &message)
-	if err == nil {
-		t.Fatalf("Unmarshal() returned nil error")
-	}
-
-	errCode := err.(ValidationError).Code()
-	if errCode != ErrInvalidXUnionTag {
-		t.Fatalf("Unmarshal() returned %d", errCode)
-	}
-}
-func TestFlexibleXUnionWithUnknownData(t *testing.T) {
-	input := []byte{
-		0x05, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, // ordinal + padding
-		0x08, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, // byte + handle count
-		0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff, // envelope present
-		0xef, 0xbe, 0xad, 0xde, 0x11, 0xba, 0x5e, 0xba, // data
-	}
-
-	var message XUnion1Struct
-	_, _, err := Unmarshal(input, nil, &message)
-	if err != nil {
-		t.Fatalf("TestXUnionWithUnknownData failed: %s", err)
-	}
-
-	if int(message.Xu.Ordinal()) != int(input[0]) {
-		t.Fatalf("XUnion1Tag expected=%d actual=%d", input[0], message.Xu.Ordinal())
-	}
-
-	if !bytes.Equal(message.Xu.I_unknownData, input[24:32]) {
-		t.Fatalf("I_unknownData expected=%v, actual=%v", input[24:32], message.Xu.I_unknownData)
-	}
-
-	data := make([]byte, 64)
-	_, _, err = Marshal(&message, data, nil)
-	if err == nil {
-		t.Fatalf("Successfully marshaled an unknown union")
-	}
-
-	errCode := err.(ValidationError).Code()
-	if errCode != ErrInvalidXUnionTag {
-		t.Fatalf("Marshal() returned %d", errCode)
 	}
 }
 
