@@ -41,6 +41,7 @@ func main() {
 
 	apiDir := filepath.Join(goroot, "api")
 	out, err := exec.Command(goCmd(), "tool", "api",
+		"-allow_new", "true",
 		"-c", findAPIDirFiles(apiDir),
 		"-next", filepath.Join(apiDir, "next.txt"),
 		"-except", filepath.Join(apiDir, "except.txt")).CombinedOutput()
