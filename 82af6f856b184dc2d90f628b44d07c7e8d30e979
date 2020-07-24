@@ -49,6 +49,30 @@
     },
     {
       "key": {
+        "uuid": "7cb8f429_fe06d570",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 30935
+      },
+      "writtenOn": "2020-07-24T21:29:55Z",
+      "side": 1,
+      "message": "\u003e I will look into whether testutil can move on monday, but it isn\u0027t really obvious to me where we would move it that is better. Do you have a suggestion? It is used both for host and on-device conformance tests.\n\nIt just needs to be in a separate package; you don\u0027t need to depend on zxwait for serialization.\n\n\u003e I don\u0027t think it is possible to separate FIDL serialization from system calls. It currently has to make a system call in some cases during serialization to validate handle rights, so the two are intertwined. Serialization could still be separated from transport to reduce dependence on things like zxwait, however.\n\nYep.\n\n\u003e A different implementation of this CL might be putting zxwait back under +build fuchsia flags and providing a +build !fuchsia alternative interface. Not sure what you think of that.\n\nIt would be certainly be better to _not_ have a fake than to have one. In other words, factoring such that we don\u0027t have to build a fake is better than building the fake.",
+      "parentUuid": "14d37c1d_5de09441",
+      "range": {
+        "startLine": 13,
+        "startChar": 0,
+        "endLine": 17,
+        "endChar": 49
+      },
+      "revId": "82af6f856b184dc2d90f628b44d07c7e8d30e979",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "68ed3670_9e058eaa",
         "filename": "/PATCHSET_LEVEL",
         "patchSetId": 2
