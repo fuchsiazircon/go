@@ -34,6 +34,24 @@
       "revId": "26cf5ef6758d70c503ee551169e642e6fd02a52d",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "c8b0a876_02d16c60",
+        "filename": "src/syscall/zx/syscalls_host.go",
+        "patchSetId": 10
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 30935
+      },
+      "writtenOn": "2020-07-24T14:53:38Z",
+      "side": 1,
+      "message": "Makes sense. How about fuchsia_syscall_stubs.go?",
+      "parentUuid": "dc17427b_5f905b63",
+      "revId": "26cf5ef6758d70c503ee551169e642e6fd02a52d",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
     }
   ]
 }

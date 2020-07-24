@@ -117,6 +117,24 @@
       "revId": "d2a577eb6bdb4623929249348967a18b767cf445",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "05c78436_05864f4d",
+        "filename": "api/go1.14.txt",
+        "patchSetId": 9
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 30935
+      },
+      "writtenOn": "2020-07-24T14:53:38Z",
+      "side": 1,
+      "message": "Can you address the second half of my comment?",
+      "parentUuid": "8aa977f1_dbe6f6ce",
+      "revId": "d2a577eb6bdb4623929249348967a18b767cf445",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
     }
   ]
 }
