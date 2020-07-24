@@ -9,6 +9,7 @@
 package zxwait
 
 import (
+	"runtime"
 	"strconv"
 	"sync"
 	"sync/atomic"
@@ -102,6 +103,10 @@ type waiter struct {
 }
 
 func init() {
+	if runtime.GOOS != "fuchsia" {
+		// The necessary system calls are not currently implemented and panic.
+		return
+	}
 	port, err := zx.NewPort(0)
 	if err != nil {
 		panic(err) // misuse of system call, no useful recovery
