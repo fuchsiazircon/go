@@ -97,6 +97,30 @@
     },
     {
       "key": {
+        "uuid": "03ea0ac9_bde164d0",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 5100
+      },
+      "writtenOn": "2020-07-27T20:37:10Z",
+      "side": 1,
+      "message": "I talked with Pascal this morning and he said that he doesn\u0027t think it is possible to split transport and encode/decode without impacting performance.\n\nI still think host-side tests are a major win and hoping that there is some type of agreeable solution",
+      "parentUuid": "2f1ed31e_06b0d778",
+      "range": {
+        "startLine": 13,
+        "startChar": 0,
+        "endLine": 17,
+        "endChar": 49
+      },
+      "revId": "82af6f856b184dc2d90f628b44d07c7e8d30e979",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "68ed3670_9e058eaa",
         "filename": "/PATCHSET_LEVEL",
         "patchSetId": 2
