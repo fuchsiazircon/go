@@ -14,6 +14,7 @@ import (
 	"syscall/zx"
 	"unicode/utf8"
 	"unsafe"
+	"fastreflect"
 )
 
 type strictness bool
@@ -352,6 +353,7 @@ func createMarshaler(typ reflect.Type) (Marshaler, error) {
 			fields:    structFields,
 			size:      size,
 			alignment: alignment,
+			manipulator: fastreflect.NewStructManipulator(typ),
 		}
 		if matchesWireFormatLayout(s, typ) {
 			return mStructUnsafeCopy{
@@ -374,6 +376,7 @@ func createMarshaler(typ reflect.Type) (Marshaler, error) {
 			size:       size,
 			alignment:  alignment,
 			strictness: strictness,
+			manipulator: fastreflect.NewStructManipulator(typ),
 		}, nil
 	case tableTag:
 		return mTable{
@@ -381,6 +384,7 @@ func createMarshaler(typ reflect.Type) (Marshaler, error) {
 			size:      size,
 			alignment: alignment,
 			ordinals:  ordinals,
+			manipulator: fastreflect.NewStructManipulator(typ),
 		}, nil
 	default:
 		return nil, errors.New("unknown kind tag on " + nicefmt(typ))
@@ -613,7 +617,9 @@ func createMarshalerForField(typ reflect.Type, bounds bounds, handleRights zx.Ri
 		return mFloat64{}, nil
 	case reflect.String:
 		maxSize, _ := bounds.pop()
-		return mString(maxSize), nil
+		return mString{
+			maxSize: maxSize,
+		}, nil
 	case reflect.Array:
 		elemMarshaler, err := createMarshalerForField(typ.Elem(), bounds, handleRights, handleSubtype)
 		if err != nil {
@@ -622,6 +628,7 @@ func createMarshalerForField(typ reflect.Type, bounds bounds, handleRights zx.Ri
 		return mArray{
 			Marshaler: elemMarshaler,
 			size:      typ.Len(),
+			manipulator: fastreflect.NewArrayManipulator(typ),
 		}, nil
 	case reflect.Slice:
 		maxSize, remainder := bounds.pop()
@@ -635,6 +642,7 @@ func createMarshalerForField(typ reflect.Type, bounds bounds, handleRights zx.Ri
 			maxSize:       maxSize,
 			sliceTyp:      reflect.SliceOf(elemTyp),
 			useUnsafeCopy: matchesWireFormatLayout(elemMarshaler, elemTyp),
+			manipulator: fastreflect.NewSliceManipulator(typ),
 		}, nil
 	case reflect.Struct:
 		return createMarshaler(typ)
@@ -733,6 +741,7 @@ func (m mFieldWithOffset) getUnmarshalOffset(ctx MarshalerContext) int {
 type mStruct struct {
 	fields          []mFieldWithOffset
 	size, alignment int
+	manipulator fastreflect.StructManipulator
 }
 
 func (m mStruct) getMarshalSize(ctx MarshalerContext) int {
@@ -831,6 +840,7 @@ type mXUnion struct {
 	ordinals        []uint64
 	size, alignment int
 	strictness
+	manipulator fastreflect.StructManipulator
 }
 
 func (m mXUnion) getMarshalSize(ctx MarshalerContext) int {
@@ -946,6 +956,7 @@ func (m mXUnion) unmarshalWithOptSpecified(ctx MarshalerContext, in *decoder, of
 type mOptXUnion struct {
 	mXUnion
 	typ reflect.Type
+	manipulator fastreflect.PtrManipulator
 }
 
 func (m mOptXUnion) getMarshalSize(ctx MarshalerContext) int {
@@ -974,6 +985,7 @@ type mTable struct {
 	fields          []mField
 	ordinals        []uint64
 	size, alignment int
+	structManipulator fastreflect.StructManipulator
 }
 
 func (m mTable) getMarshalSize(ctx MarshalerContext) int {
@@ -1229,6 +1241,7 @@ func (m mTable) unmarshal(ctx MarshalerContext, in *decoder, offset int, v refle
 type mPointer struct {
 	Marshaler
 	elemTyp reflect.Type
+	manipulator fastreflect.PtrManipulator
 }
 
 func (m mPointer) getMarshalSize(ctx MarshalerContext) int {
@@ -1290,7 +1303,6 @@ func (m mPointer) unmarshal(ctx MarshalerContext, in *decoder, offset int, v ref
 }
 
 type mOptUnion struct {
-	mPointer
 	mOptXUnion
 }
 
@@ -1313,6 +1325,7 @@ func (m mOptUnion) unmarshal(ctx MarshalerContext, in *decoder, offset int, v re
 type mArray struct {
 	Marshaler
 	size int
+	manipulator fastreflect.ArrayManipulator
 }
 
 func (m mArray) getMarshalSize(ctx MarshalerContext) int {
@@ -1347,6 +1360,7 @@ type mVector struct {
 	maxSize       int
 	sliceTyp      reflect.Type
 	useUnsafeCopy bool
+	manipulator fastreflect.SliceManipulator
 }
 
 func (m mVector) getMarshalSize(ctx MarshalerContext) int {
@@ -1444,7 +1458,10 @@ func (m mVector) unmarshalWithUncheckedSize(ctx MarshalerContext, in *decoder, v
 	return nil
 }
 
-type mOptVector mVector
+type mOptVector {
+	vec mVector
+	manipulator fastreflect.PtrManipulator
+}
 
 func (m mOptVector) getMarshalSize(ctx MarshalerContext) int {
 	return 16
@@ -1609,7 +1626,9 @@ func (m mEnumOfUint) unmarshal(ctx MarshalerContext, in *decoder, offset int, v 
 	return nil
 }
 
-type mFloat32 struct{}
+type mFloat32 struct{
+	manipulator fastreflect.Float32Manipulator
+}
 
 func (m mFloat32) getMarshalSize(ctx MarshalerContext) int {
 	return 4
@@ -1628,7 +1647,9 @@ func (m mFloat32) unmarshal(ctx MarshalerContext, in *decoder, offset int, v ref
 	return nil
 }
 
-type mFloat64 struct{}
+type mFloat64 struct{
+	manipulator fastreflect.Float64Manipulator
+}
 
 func (m mFloat64) getMarshalSize(ctx MarshalerContext) int {
 	return 8
@@ -1647,7 +1668,10 @@ func (m mFloat64) unmarshal(ctx MarshalerContext, in *decoder, offset int, v ref
 	return nil
 }
 
-type mString int
+type mString struct {
+	maxSize int
+	manipulator fastreflect.StringManipulator
+}
 
 func (m mString) getMarshalSize(ctx MarshalerContext) int {
 	return 16
@@ -1710,7 +1734,10 @@ func (m mString) unmarshalWithUncheckedSize(in *decoder, v reflect.Value, size i
 	return nil
 }
 
-type mOptString uint64
+type mOptString struct {
+	maxSize uint64
+	manipulator fastreflect.PtrManipulator
+}
 
 func (m mOptString) getMarshalSize(ctx MarshalerContext) int {
 	return 16
@@ -1753,6 +1780,7 @@ type mHandle struct {
 	nullable bool
 	rights   zx.Rights
 	subtype  zx.ObjectType
+	manipulator fastreflect.Uint32Manipulator
 }
 
 func (m mHandle) getMarshalSize(ctx MarshalerContext) int {

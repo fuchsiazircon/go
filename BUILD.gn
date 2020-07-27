@@ -131,6 +131,10 @@ test_package("go_stdlib_tests") {
   ]
 }
 
+go_test("go_fastreflect_test") {
+  gopackages = [ "fastreflect" ]
+}
+
 go_test("go_fidl_test") {
   gopackages = [ "syscall/zx/fidl" ]
 }
@@ -156,6 +160,7 @@ test_package("go_fidl_tests") {
   deps = [
     ":go_extended_fidl_test",
     ":go_fidl_test",
+    ":go_fastreflect_test",
   ]
 
   tests = [
