@@ -121,6 +121,30 @@
     },
     {
       "key": {
+        "uuid": "4b8151b2_49b20515",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 30935
+      },
+      "writtenOn": "2020-07-27T20:57:22Z",
+      "side": 1,
+      "message": "I agree it\u0027d be a win. I\u0027m not comfortable with the direction here, but I can\u0027t stop y\u0027all from proceeding.\n\nI\u0027d prefer that we operate on evidence. Can we prove that it is or is not possible to separate these things without impacting performance?",
+      "parentUuid": "03ea0ac9_bde164d0",
+      "range": {
+        "startLine": 13,
+        "startChar": 0,
+        "endLine": 17,
+        "endChar": 49
+      },
+      "revId": "82af6f856b184dc2d90f628b44d07c7e8d30e979",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "68ed3670_9e058eaa",
         "filename": "/PATCHSET_LEVEL",
         "patchSetId": 2
