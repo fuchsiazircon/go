@@ -6,8 +6,8 @@ package fidl
 
 import (
 	"encoding/binary"
+	"fastreflect"
 	"math"
-	"reflect"
 	"syscall/zx"
 )
 
@@ -25,20 +25,20 @@ var (
 	// TODO(mknyszek): Add support here for process, thread, job, resource,
 	// interrupt, eventpair, fifo, guest, and time once these are actually
 	// supported in the Go runtime.
-	handleType           reflect.Type = reflect.TypeOf(zx.Handle(0))
-	channelType                       = reflect.TypeOf(zx.Channel(0))
-	logType                           = reflect.TypeOf(zx.Log(0))
-	portType                          = reflect.TypeOf(zx.Port(0))
-	vmoType                           = reflect.TypeOf(zx.VMO(0))
-	eventType                         = reflect.TypeOf(zx.Event(0))
-	socketType                        = reflect.TypeOf(zx.Socket(0))
-	vmarType                          = reflect.TypeOf(zx.VMAR(0))
-	interfaceRequestType              = reflect.TypeOf(InterfaceRequest{})
-	proxyType                         = reflect.TypeOf(ChannelProxy{})
+	handleType           *fastreflect.Type = fastreflect.TypeOf(zx.Handle(0))
+	channelType                            = fastreflect.TypeOf(zx.Channel(0))
+	logType                                = fastreflect.TypeOf(zx.Log(0))
+	portType                               = fastreflect.TypeOf(zx.Port(0))
+	vmoType                                = fastreflect.TypeOf(zx.VMO(0))
+	eventType                              = fastreflect.TypeOf(zx.Event(0))
+	socketType                             = fastreflect.TypeOf(zx.Socket(0))
+	vmarType                               = fastreflect.TypeOf(zx.VMAR(0))
+	interfaceRequestType                   = fastreflect.TypeOf(InterfaceRequest{})
+	proxyType                              = fastreflect.TypeOf(ChannelProxy{})
 )
 
 // isHandleType returns true if the reflected type is a Fuchsia handle type.
-func isHandleType(t reflect.Type) bool {
+func isHandleType(t *fastreflect.Type) bool {
 	switch t {
 	case handleType:
 		fallthrough
