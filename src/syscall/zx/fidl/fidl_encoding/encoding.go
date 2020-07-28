@@ -2,13 +2,14 @@
 // Use of this source code is governed by a BSD-style
 // license that can be found in the LICENSE file.
 
-package fidl
+package fidl_encoding
 
 import (
 	"encoding/binary"
 	"math"
 	"reflect"
 	"syscall/zx"
+	"syscall/zx/fidl/fidl_error"
 )
 
 const (
@@ -25,17 +26,18 @@ var (
 	// TODO(mknyszek): Add support here for process, thread, job, resource,
 	// interrupt, eventpair, fifo, guest, and time once these are actually
 	// supported in the Go runtime.
-	handleType           reflect.Type = reflect.TypeOf(zx.Handle(0))
-	channelType                       = reflect.TypeOf(zx.Channel(0))
-	logType                           = reflect.TypeOf(zx.Log(0))
-	portType                          = reflect.TypeOf(zx.Port(0))
-	vmoType                           = reflect.TypeOf(zx.VMO(0))
-	eventType                         = reflect.TypeOf(zx.Event(0))
-	socketType                        = reflect.TypeOf(zx.Socket(0))
-	vmarType                          = reflect.TypeOf(zx.VMAR(0))
-	interfaceRequestType              = reflect.TypeOf(InterfaceRequest{})
-	proxyType                         = reflect.TypeOf(ChannelProxy{})
+	handleType  reflect.Type = reflect.TypeOf(zx.Handle(0))
+	channelType              = reflect.TypeOf(zx.Channel(0))
+	logType                  = reflect.TypeOf(zx.Log(0))
+	portType                 = reflect.TypeOf(zx.Port(0))
+	vmoType                  = reflect.TypeOf(zx.VMO(0))
+	eventType                = reflect.TypeOf(zx.Event(0))
+	socketType               = reflect.TypeOf(zx.Socket(0))
+	vmarType                 = reflect.TypeOf(zx.VMAR(0))
 )
+
+var interfaceRequestType reflect.Type
+var proxyType reflect.Type
 
 // isHandleType returns true if the reflected type is a Fuchsia handle type.
 func isHandleType(t reflect.Type) bool {
@@ -138,7 +140,7 @@ func (d *decoder) newObject(size int) (int, error) {
 	start := d.nextObject
 	d.nextObject += align(size, 8)
 	if d.nextObject > len(d.buffer) {
-		return 0, ErrPayloadTooSmall
+		return 0, fidl_error.ErrPayloadTooSmall
 	}
 	return start, nil
 }
