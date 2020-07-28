@@ -2,8 +2,6 @@
 // Use of this source code is governed by a BSD-style license that can be
 // found in the LICENSE file.
 
-// +build fuchsia
-
 package fidl_test
 
 import (
@@ -13,26 +11,33 @@ import (
 	"testing"
 
 	"syscall/zx"
-	"syscall/zx/fidl"
+	"syscall/zx/fidl/fidl"
+	"syscall/zx/fidl/fidl_encoding"
+	"syscall/zx/fidl/fidl_error"
 )
 
-func makeDefault(typ reflect.Type) fidl.Message {
+func init() {
+	fidl_encoding.SetInterfaceRequestType(reflect.TypeOf(fidl.InterfaceRequest{}))
+	fidl_encoding.SetProxyType(reflect.TypeOf(fidl.ChannelProxy{}))
+}
+
+func makeDefault(typ reflect.Type) fidl_encoding.Message {
 	if typ.Kind() != reflect.Ptr || typ.Elem().Kind() != reflect.Struct {
 		panic(fmt.Sprintf("expecting *struct, actual %v", typ))
 	}
-	return reflect.New(typ.Elem()).Interface().(fidl.Message)
+	return reflect.New(typ.Elem()).Interface().(fidl_encoding.Message)
 }
 
-// Note: fidl.Marshal uses the provided buffers to encode and works positionally to allow
+// Note: fidl_encoding.Marshal uses the provided buffers to encode and works positionally to allow
 // repeated encoding in the same buffer. This function doesn't do that and always starts
 // with an empty buffer so tests do not cover the repeated encoding cases.
-func encode(context fidl.MarshalerContext, input fidl.Message) ([]byte, []zx.HandleInfo, error) {
+func encode(context fidl_encoding.MarshalerContext, input fidl_encoding.Message) ([]byte, []zx.HandleInfo, error) {
 	var respb [zx.ChannelMaxMessageBytes]byte
 	for i := range respb {
 		respb[i] = 0xaa
 	}
 	var resphd [zx.ChannelMaxMessageHandles]zx.HandleDisposition
-	nb, nh, err := fidl.MarshalWithContext(context, input, respb[:], resphd[:])
+	nb, nh, err := fidl_encoding.MarshalWithContext(context, input, respb[:], resphd[:])
 	if err != nil {
 		return nil, nil, err
 	}
@@ -47,16 +52,16 @@ func encode(context fidl.MarshalerContext, input fidl.Message) ([]byte, []zx.Han
 	return respb[:nb], resphi[:nh], nil
 }
 
-func decode(context fidl.MarshalerContext, typ reflect.Type, b []byte, hi []zx.HandleInfo) (nb int, nh int, msg fidl.Message, err error) {
+func decode(context fidl_encoding.MarshalerContext, typ reflect.Type, b []byte, hi []zx.HandleInfo) (nb int, nh int, msg fidl_encoding.Message, err error) {
 	msg = makeDefault(typ)
-	nb, nh, err = fidl.UnmarshalWithContext2(context, b, hi, msg)
+	nb, nh, err = fidl_encoding.UnmarshalWithContext(context, b, hi, msg)
 	return nb, nh, msg, err
 }
 
 type encodeSuccessCase struct {
 	name        string
-	context     fidl.MarshalerContext
-	input       fidl.Message
+	context     fidl_encoding.MarshalerContext
+	input       fidl_encoding.Message
 	bytes       []byte
 	handleInfos []zx.HandleInfo
 }
@@ -85,8 +90,8 @@ func (ex encodeSuccessCase) check(t *testing.T) {
 
 type decodeSuccessCase struct {
 	name        string
-	context     fidl.MarshalerContext
-	input       fidl.Message
+	context     fidl_encoding.MarshalerContext
+	input       fidl_encoding.Message
 	bytes       []byte
 	handleInfos []zx.HandleInfo
 }
@@ -113,8 +118,8 @@ func (ex decodeSuccessCase) check(t *testing.T) {
 // Represents a success case where both encode and decode should succeed.
 type successCase struct {
 	name        string
-	context     fidl.MarshalerContext
-	input       fidl.Message
+	context     fidl_encoding.MarshalerContext
+	input       fidl_encoding.Message
 	bytes       []byte
 	handleInfos []zx.HandleInfo
 }
@@ -139,9 +144,9 @@ func (ex successCase) check(t *testing.T) {
 // TODO(FIDL-625) Support handles.
 type encodeFailureCase struct {
 	name    string
-	context fidl.MarshalerContext
-	input   fidl.Message
-	code    fidl.ErrorCode
+	context fidl_encoding.MarshalerContext
+	input   fidl_encoding.Message
+	code    fidl_error.ErrorCode
 }
 
 func (ex encodeFailureCase) check(t *testing.T) {
@@ -151,9 +156,9 @@ func (ex encodeFailureCase) check(t *testing.T) {
 		if err == nil {
 			t.Fatalf("encoding failure %s expected, but no errors were found", ex.code.String())
 		}
-		fidlError, ok := err.(fidl.ValidationError)
+		fidlError, ok := err.(fidl_error.ValidationError)
 		if !ok {
-			t.Fatalf("wrong error type: got %T, want fidl.ValidationError", err)
+			t.Fatalf("wrong error type: got %T, want fidl_error.ValidationError", err)
 		}
 		if fidlError.Code() != ex.code {
 			t.Fatalf("wrong error code: got %s, want %s", fidlError.Code().String(), ex.code.String())
@@ -164,10 +169,10 @@ func (ex encodeFailureCase) check(t *testing.T) {
 // TODO(FIDL-625) Support handles.
 type decodeFailureCase struct {
 	name    string
-	context fidl.MarshalerContext
+	context fidl_encoding.MarshalerContext
 	valTyp  reflect.Type
 	bytes   []byte
-	code    fidl.ErrorCode
+	code    fidl_error.ErrorCode
 }
 
 func (ex decodeFailureCase) check(t *testing.T) {
@@ -177,9 +182,9 @@ func (ex decodeFailureCase) check(t *testing.T) {
 		if err == nil {
 			t.Fatalf("decoding failure %s expected, but no errors were found", ex.code.String())
 		}
-		fidlError, ok := err.(fidl.ValidationError)
+		fidlError, ok := err.(fidl_error.ValidationError)
 		if !ok {
-			t.Fatalf("wrong error type: got %T, want fidl.ValidationError", err)
+			t.Fatalf("wrong error type: got %T, want fidl_error.ValidationError", err)
 		}
 		if fidlError.Code() != ex.code {
 			t.Fatalf("wrong error code: got %s, want %s", fidlError.Code().String(), ex.code.String())
