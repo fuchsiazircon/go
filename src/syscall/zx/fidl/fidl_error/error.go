@@ -2,7 +2,7 @@
 // Use of this source code is governed by a BSD-style
 // license that can be found in the LICENSE file.
 
-package fidl
+package fidl_error
 
 import (
 	"reflect"
@@ -231,7 +231,7 @@ type valueError struct {
 	value interface{}
 }
 
-func newValueError(code ErrorCode, value interface{}) valueError {
+func NewValueError(code ErrorCode, value interface{}) valueError {
 	return valueError{
 		ErrorCode: code,
 		value:     value,
@@ -251,7 +251,7 @@ type expectError struct {
 	actual interface{}
 }
 
-func newExpectError(code ErrorCode, expect, actual interface{}) expectError {
+func NewExpectError(code ErrorCode, expect, actual interface{}) expectError {
 	return expectError{
 		ErrorCode: code,
 		expect:    expect,

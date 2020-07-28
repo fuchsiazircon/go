@@ -108,6 +108,8 @@ pkg syscall/zx, const ObjectInfoHandleBasic = 2
 pkg syscall/zx, const ObjectInfoHandleBasic ideal-int
 pkg syscall/zx, const ObjectInfoHandleCount = 19
 pkg syscall/zx, const ObjectInfoHandleCount ideal-int
+pkg syscall/zx, const ObjectInfoHandleNone = 0
+pkg syscall/zx, const ObjectInfoHandleNone ideal-int
 pkg syscall/zx, const ObjectInfoHandleValid = 1
 pkg syscall/zx, const ObjectInfoHandleValid ideal-int
 pkg syscall/zx, const ObjectInfoJobChildren = 8
@@ -124,7 +126,10 @@ pkg syscall/zx, const ObjectInfoProcessMaps = 13
 pkg syscall/zx, const ObjectInfoProcessMaps ideal-int
 pkg syscall/zx, const ObjectInfoProcessThreads = 4
 pkg syscall/zx, const ObjectInfoProcessThreads ideal-int
+pkg syscall/zx, const ObjectInfoProcessVMOs = 268435470
 pkg syscall/zx, const ObjectInfoProcessVMOs ideal-int
+pkg syscall/zx, const ObjectInfoProcessVMOs_V1 = 14
+pkg syscall/zx, const ObjectInfoProcessVMOs_V1 ideal-int
 pkg syscall/zx, const ObjectInfoResource = 18
 pkg syscall/zx, const ObjectInfoResource ideal-int
 pkg syscall/zx, const ObjectInfoResourceChildren = 5
@@ -143,6 +148,10 @@ pkg syscall/zx, const ObjectInfoThreadStats = 15
 pkg syscall/zx, const ObjectInfoThreadStats ideal-int
 pkg syscall/zx, const ObjectInfoVMAR = 7
 pkg syscall/zx, const ObjectInfoVMAR ideal-int
+pkg syscall/zx, const ObjectInfoVMO = 268435479
+pkg syscall/zx, const ObjectInfoVMO ideal-int
+pkg syscall/zx, const ObjectInfoVMO_V1 = 23
+pkg syscall/zx, const ObjectInfoVMO_V1 ideal-int
 pkg syscall/zx, const ObjectTypeBti = 24
 pkg syscall/zx, const ObjectTypeBti ObjectType
 pkg syscall/zx, const ObjectTypeChannel = 4
@@ -476,6 +485,178 @@ pkg syscall/zx, func NewVMAR(VMAR, uint64, uint64, VMFlag) (VMAR, Vaddr, error)
 pkg syscall/zx, func NewVMO(uint64, VMOOption) (VMO, error)
 pkg syscall/zx, func RandRead([]uint8)
 pkg syscall/zx, func SetZXWaitCloseFn(func(Handle, func(Handle) error) error)
+pkg syscall/zx, func Sys_bti_create(Handle, uint32, uint64, *Handle) Status
+pkg syscall/zx, func Sys_bti_pin(Handle, uint32, Handle, uint64, uint64, *Paddr, uint, *Handle) Status
+pkg syscall/zx, func Sys_bti_release_quarantine(Handle) Status
+pkg syscall/zx, func Sys_cache_flush(unsafe.Pointer, uint, uint32) Status
+pkg syscall/zx, func Sys_channel_call(Handle, uint32, Time, *ChannelCallArgs, *uint32, *uint32) Status
+pkg syscall/zx, func Sys_channel_call_finish(Time, *ChannelCallArgs, *uint32, *uint32) Status
+pkg syscall/zx, func Sys_channel_call_noretry(Handle, uint32, Time, *ChannelCallArgs, *uint32, *uint32) Status
+pkg syscall/zx, func Sys_channel_create(uint32, *Handle, *Handle) Status
+pkg syscall/zx, func Sys_channel_read(Handle, uint32, unsafe.Pointer, *Handle, uint32, uint32, *uint32, *uint32) Status
+pkg syscall/zx, func Sys_channel_read_etc(Handle, uint32, unsafe.Pointer, *HandleInfo, uint32, uint32, *uint32, *uint32) Status
+pkg syscall/zx, func Sys_channel_write(Handle, uint32, unsafe.Pointer, uint32, *Handle, uint32) Status
+pkg syscall/zx, func Sys_channel_write_etc(Handle, uint32, unsafe.Pointer, uint32, *HandleDisposition, uint32) Status
+pkg syscall/zx, func Sys_clock_adjust(Handle, uint32, int64) Status
+pkg syscall/zx, func Sys_clock_create(uint64, unsafe.Pointer, *Handle) Status
+pkg syscall/zx, func Sys_clock_get(uint32, *Time) Status
+pkg syscall/zx, func Sys_clock_get_details(Handle, uint64, unsafe.Pointer) Status
+pkg syscall/zx, func Sys_clock_get_monotonic() Time
+pkg syscall/zx, func Sys_clock_get_monotonic_via_kernel() Time
+pkg syscall/zx, func Sys_clock_read(Handle, *Time) Status
+pkg syscall/zx, func Sys_clock_update(Handle, uint64, unsafe.Pointer) Status
+pkg syscall/zx, func Sys_cprng_add_entropy(unsafe.Pointer, uint) Status
+pkg syscall/zx, func Sys_cprng_draw(unsafe.Pointer, uint)
+pkg syscall/zx, func Sys_cprng_draw_once(unsafe.Pointer, uint) Status
+pkg syscall/zx, func Sys_deadline_after(Duration) Time
+pkg syscall/zx, func Sys_debug_read(Handle, *uint8, uint, *uint) Status
+pkg syscall/zx, func Sys_debug_send_command(Handle, *uint8, uint) Status
+pkg syscall/zx, func Sys_debug_write(*uint8, uint) Status
+pkg syscall/zx, func Sys_debuglog_create(Handle, uint32, *Handle) Status
+pkg syscall/zx, func Sys_debuglog_read(Handle, uint32, unsafe.Pointer, uint) Status
+pkg syscall/zx, func Sys_debuglog_write(Handle, uint32, unsafe.Pointer, uint) Status
+pkg syscall/zx, func Sys_event_create(uint32, *Handle) Status
+pkg syscall/zx, func Sys_eventpair_create(uint32, *Handle, *Handle) Status
+pkg syscall/zx, func Sys_exception_get_process(Handle, *Handle) Status
+pkg syscall/zx, func Sys_exception_get_thread(Handle, *Handle) Status
+pkg syscall/zx, func Sys_fifo_create(uint, uint, uint32, *Handle, *Handle) Status
+pkg syscall/zx, func Sys_fifo_read(Handle, uint, unsafe.Pointer, uint, *uint) Status
+pkg syscall/zx, func Sys_fifo_write(Handle, uint, unsafe.Pointer, uint, *uint) Status
+pkg syscall/zx, func Sys_framebuffer_get_info(Handle, *uint32, *uint32, *uint32, *uint32) Status
+pkg syscall/zx, func Sys_framebuffer_set_range(Handle, Handle, uint32, uint32, uint32, uint32, uint32) Status
+pkg syscall/zx, func Sys_futex_get_owner(*int32, *uint64) Status
+pkg syscall/zx, func Sys_futex_requeue(*int32, uint32, int32, *int32, uint32, Handle) Status
+pkg syscall/zx, func Sys_futex_requeue_single_owner(*int32, int32, *int32, uint32, Handle) Status
+pkg syscall/zx, func Sys_futex_wait(*int32, int32, Handle, Time) Status
+pkg syscall/zx, func Sys_futex_wake(*int32, uint32) Status
+pkg syscall/zx, func Sys_futex_wake_handle_close_thread_exit(*int32, uint32, int32, Handle)
+pkg syscall/zx, func Sys_futex_wake_single_owner(*int32) Status
+pkg syscall/zx, func Sys_guest_create(Handle, uint32, *Handle, *Handle) Status
+pkg syscall/zx, func Sys_guest_set_trap(Handle, uint32, Vaddr, uint, Handle, uint64) Status
+pkg syscall/zx, func Sys_handle_close(Handle) Status
+pkg syscall/zx, func Sys_handle_close_many(*Handle, uint) Status
+pkg syscall/zx, func Sys_handle_duplicate(Handle, Rights, *Handle) Status
+pkg syscall/zx, func Sys_handle_replace(Handle, Rights, *Handle) Status
+pkg syscall/zx, func Sys_interrupt_ack(Handle) Status
+pkg syscall/zx, func Sys_interrupt_bind(Handle, Handle, uint64, uint32) Status
+pkg syscall/zx, func Sys_interrupt_bind_vcpu(Handle, Handle, uint32) Status
+pkg syscall/zx, func Sys_interrupt_create(Handle, uint32, uint32, *Handle) Status
+pkg syscall/zx, func Sys_interrupt_destroy(Handle) Status
+pkg syscall/zx, func Sys_interrupt_trigger(Handle, uint32, Time) Status
+pkg syscall/zx, func Sys_interrupt_wait(Handle, *Time) Status
+pkg syscall/zx, func Sys_iommu_create(Handle, uint32, unsafe.Pointer, uint, *Handle) Status
+pkg syscall/zx, func Sys_ioports_release(Handle, uint16, uint32) Status
+pkg syscall/zx, func Sys_ioports_request(Handle, uint16, uint32) Status
+pkg syscall/zx, func Sys_job_create(Handle, uint32, *Handle) Status
+pkg syscall/zx, func Sys_job_set_critical(Handle, uint32, Handle) Status
+pkg syscall/zx, func Sys_job_set_policy(Handle, uint32, uint32, unsafe.Pointer, uint32) Status
+pkg syscall/zx, func Sys_ktrace_control(Handle, uint32, uint32, unsafe.Pointer) Status
+pkg syscall/zx, func Sys_ktrace_read(Handle, unsafe.Pointer, uint32, uint, *uint) Status
+pkg syscall/zx, func Sys_ktrace_write(Handle, uint32, uint32, uint32) Status
+pkg syscall/zx, func Sys_mtrace_control(Handle, uint32, uint32, uint32, unsafe.Pointer, uint) Status
+pkg syscall/zx, func Sys_nanosleep(Time) Status
+pkg syscall/zx, func Sys_object_get_child(Handle, uint64, Rights, *Handle) Status
+pkg syscall/zx, func Sys_object_get_info(Handle, uint32, unsafe.Pointer, uint, *uint, *uint) Status
+pkg syscall/zx, func Sys_object_get_property(Handle, uint32, unsafe.Pointer, uint) Status
+pkg syscall/zx, func Sys_object_set_profile(Handle, Handle, uint32) Status
+pkg syscall/zx, func Sys_object_set_property(Handle, uint32, unsafe.Pointer, uint) Status
+pkg syscall/zx, func Sys_object_signal(Handle, uint32, uint32) Status
+pkg syscall/zx, func Sys_object_signal_peer(Handle, uint32, uint32) Status
+pkg syscall/zx, func Sys_object_wait_async(Handle, Handle, uint64, Signals, uint32) Status
+pkg syscall/zx, func Sys_object_wait_many(*WaitItem, uint, Time) Status
+pkg syscall/zx, func Sys_object_wait_one(Handle, Signals, Time, *Signals) Status
+pkg syscall/zx, func Sys_pager_create(uint32, *Handle) Status
+pkg syscall/zx, func Sys_pager_create_vmo(Handle, uint32, Handle, uint64, uint64, *Handle) Status
+pkg syscall/zx, func Sys_pager_detach_vmo(Handle, Handle) Status
+pkg syscall/zx, func Sys_pager_supply_pages(Handle, Handle, uint64, uint64, Handle, uint64) Status
+pkg syscall/zx, func Sys_pc_firmware_tables(Handle, *Paddr, *Paddr) Status
+pkg syscall/zx, func Sys_pci_add_subtract_io_range(Handle, bool, uint64, uint64, bool) Status
+pkg syscall/zx, func Sys_pci_cfg_pio_rw(Handle, uint8, uint8, uint8, uint8, *uint32, uint, bool) Status
+pkg syscall/zx, func Sys_pci_config_read(Handle, uint16, uint, *uint32) Status
+pkg syscall/zx, func Sys_pci_config_write(Handle, uint16, uint, uint32) Status
+pkg syscall/zx, func Sys_pci_enable_bus_master(Handle, bool) Status
+pkg syscall/zx, func Sys_pci_get_bar(Handle, uint32, *uintptr, *Handle) Status
+pkg syscall/zx, func Sys_pci_get_nth_device(Handle, uint32, *uintptr, *Handle) Status
+pkg syscall/zx, func Sys_pci_init(Handle, *uintptr, uint32) Status
+pkg syscall/zx, func Sys_pci_map_interrupt(Handle, int32, *Handle) Status
+pkg syscall/zx, func Sys_pci_query_irq_mode(Handle, uint32, *uint32) Status
+pkg syscall/zx, func Sys_pci_reset_device(Handle) Status
+pkg syscall/zx, func Sys_pci_set_irq_mode(Handle, uint32, uint32) Status
+pkg syscall/zx, func Sys_pmt_unpin(Handle) Status
+pkg syscall/zx, func Sys_port_cancel(Handle, Handle, uint64) Status
+pkg syscall/zx, func Sys_port_create(uint32, *Handle) Status
+pkg syscall/zx, func Sys_port_queue(Handle, *int) Status
+pkg syscall/zx, func Sys_port_wait(Handle, Time, *int) Status
+pkg syscall/zx, func Sys_process_create(Handle, *uint8, uint, uint32, *Handle, *Handle) Status
+pkg syscall/zx, func Sys_process_exit(int64)
+pkg syscall/zx, func Sys_process_read_memory(Handle, Vaddr, unsafe.Pointer, uint, *uint) Status
+pkg syscall/zx, func Sys_process_start(Handle, Handle, Vaddr, Vaddr, Handle, uintptr) Status
+pkg syscall/zx, func Sys_process_write_memory(Handle, Vaddr, unsafe.Pointer, uint, *uint) Status
+pkg syscall/zx, func Sys_profile_create(Handle, uint32, *int, *Handle) Status
+pkg syscall/zx, func Sys_resource_create(Handle, uint32, uint64, uint, *uint8, uint, *Handle) Status
+pkg syscall/zx, func Sys_smc_call(Handle, *SMCParameters, *SMCResult) Status
+pkg syscall/zx, func Sys_socket_create(uint32, *Handle, *Handle) Status
+pkg syscall/zx, func Sys_socket_read(Handle, uint32, unsafe.Pointer, uint, *uint) Status
+pkg syscall/zx, func Sys_socket_shutdown(Handle, uint32) Status
+pkg syscall/zx, func Sys_socket_write(Handle, uint32, unsafe.Pointer, uint, *uint) Status
+pkg syscall/zx, func Sys_syscall_test_0() Status
+pkg syscall/zx, func Sys_syscall_test_1(int32) Status
+pkg syscall/zx, func Sys_syscall_test_2(int32, int32) Status
+pkg syscall/zx, func Sys_syscall_test_3(int32, int32, int32) Status
+pkg syscall/zx, func Sys_syscall_test_4(int32, int32, int32, int32) Status
+pkg syscall/zx, func Sys_syscall_test_5(int32, int32, int32, int32, int32) Status
+pkg syscall/zx, func Sys_syscall_test_6(int32, int32, int32, int32, int32, int32) Status
+pkg syscall/zx, func Sys_syscall_test_7(int32, int32, int32, int32, int32, int32, int32) Status
+pkg syscall/zx, func Sys_syscall_test_8(int32, int32, int32, int32, int32, int32, int32, int32) Status
+pkg syscall/zx, func Sys_syscall_test_handle_create(Status, *Handle) Status
+pkg syscall/zx, func Sys_syscall_test_wrapper(int32, int32, int32) Status
+pkg syscall/zx, func Sys_system_get_dcache_line_size() uint32
+pkg syscall/zx, func Sys_system_get_event(Handle, uint32, *Handle) Status
+pkg syscall/zx, func Sys_system_get_features(uint32, *uint32) Status
+pkg syscall/zx, func Sys_system_get_num_cpus() uint32
+pkg syscall/zx, func Sys_system_get_physmem() uint64
+pkg syscall/zx, func Sys_system_get_version(*uint8, uint) Status
+pkg syscall/zx, func Sys_system_mexec(Handle, Handle, Handle) Status
+pkg syscall/zx, func Sys_system_mexec_payload_get(Handle, unsafe.Pointer, uint) Status
+pkg syscall/zx, func Sys_system_powerctl(Handle, uint32, *int) Status
+pkg syscall/zx, func Sys_task_create_exception_channel(Handle, uint32, *Handle) Status
+pkg syscall/zx, func Sys_task_kill(Handle) Status
+pkg syscall/zx, func Sys_task_suspend(Handle, *Handle) Status
+pkg syscall/zx, func Sys_task_suspend_token(Handle, *Handle) Status
+pkg syscall/zx, func Sys_thread_create(Handle, *uint8, uint, uint32, *Handle) Status
+pkg syscall/zx, func Sys_thread_exit()
+pkg syscall/zx, func Sys_thread_read_state(Handle, uint32, unsafe.Pointer, uint) Status
+pkg syscall/zx, func Sys_thread_start(Handle, Vaddr, Vaddr, uintptr, uintptr) Status
+pkg syscall/zx, func Sys_thread_write_state(Handle, uint32, unsafe.Pointer, uint) Status
+pkg syscall/zx, func Sys_ticks_get() int64
+pkg syscall/zx, func Sys_ticks_get_via_kernel() int64
+pkg syscall/zx, func Sys_ticks_per_second() int64
+pkg syscall/zx, func Sys_timer_cancel(Handle) Status
+pkg syscall/zx, func Sys_timer_create(uint32, uint32, *Handle) Status
+pkg syscall/zx, func Sys_timer_set(Handle, Time, Duration) Status
+pkg syscall/zx, func Sys_vcpu_create(Handle, uint32, Vaddr, *Handle) Status
+pkg syscall/zx, func Sys_vcpu_interrupt(Handle, uint32) Status
+pkg syscall/zx, func Sys_vcpu_read_state(Handle, uint32, unsafe.Pointer, uint) Status
+pkg syscall/zx, func Sys_vcpu_resume(Handle, *int) Status
+pkg syscall/zx, func Sys_vcpu_write_state(Handle, uint32, unsafe.Pointer, uint) Status
+pkg syscall/zx, func Sys_vmar_allocate(Handle, VMFlag, uint, uint, *Handle, *Vaddr) Status
+pkg syscall/zx, func Sys_vmar_destroy(Handle) Status
+pkg syscall/zx, func Sys_vmar_map(Handle, VMFlag, uint, Handle, uint64, uint, *Vaddr) Status
+pkg syscall/zx, func Sys_vmar_op_range(Handle, uint32, Vaddr, uint, unsafe.Pointer, uint) Status
+pkg syscall/zx, func Sys_vmar_protect(Handle, VMFlag, Vaddr, uint) Status
+pkg syscall/zx, func Sys_vmar_unmap(Handle, Vaddr, uint) Status
+pkg syscall/zx, func Sys_vmar_unmap_handle_close_thread_exit(Handle, Vaddr, uint, Handle) Status
+pkg syscall/zx, func Sys_vmo_create(uint64, uint32, *Handle) Status
+pkg syscall/zx, func Sys_vmo_create_child(Handle, uint32, uint64, uint64, *Handle) Status
+pkg syscall/zx, func Sys_vmo_create_contiguous(Handle, uint, uint32, *Handle) Status
+pkg syscall/zx, func Sys_vmo_create_physical(Handle, Paddr, uint, *Handle) Status
+pkg syscall/zx, func Sys_vmo_get_size(Handle, *uint64) Status
+pkg syscall/zx, func Sys_vmo_op_range(Handle, uint32, uint64, uint64, unsafe.Pointer, uint) Status
+pkg syscall/zx, func Sys_vmo_read(Handle, unsafe.Pointer, uint64, uint) Status
+pkg syscall/zx, func Sys_vmo_replace_as_executable(Handle, Handle, *Handle) Status
+pkg syscall/zx, func Sys_vmo_set_cache_policy(Handle, uint32) Status
+pkg syscall/zx, func Sys_vmo_set_size(Handle, uint64) Status
+pkg syscall/zx, func Sys_vmo_write(Handle, unsafe.Pointer, uint64, uint) Status
 pkg syscall/zx, func WaitMany([]WaitItem, Time) error
 pkg syscall/zx, method (*Channel) Call(uint32, Time, []uint8, []Handle, []uint8, []Handle) (uint32, uint32, error)
 pkg syscall/zx, method (*Channel) Close() error
@@ -901,99 +1082,15 @@ pkg syscall/zx/fdio, type Node struct, embedded *io.NodeWithCtxInterface
 pkg syscall/zx/fdio, type Pipe struct
 pkg syscall/zx/fdio, type VMOFile struct
 pkg syscall/zx/fdio, type Vtype uint32
-pkg syscall/zx/fidl, const ErrBadHandleEncoding = 12
-pkg syscall/zx/fidl, const ErrBadHandleEncoding ErrorCode
-pkg syscall/zx/fidl, const ErrBadRefEncoding = 14
-pkg syscall/zx/fidl, const ErrBadRefEncoding ErrorCode
-pkg syscall/zx/fidl, const ErrDuplicateTxidReceived = 30
-pkg syscall/zx/fidl, const ErrDuplicateTxidReceived ErrorCode
-pkg syscall/zx/fidl, const ErrDuplicateTxidWaiting = 31
-pkg syscall/zx/fidl, const ErrDuplicateTxidWaiting ErrorCode
-pkg syscall/zx/fidl, const ErrIncorrectHandleType = 32
-pkg syscall/zx/fidl, const ErrIncorrectHandleType ErrorCode
-pkg syscall/zx/fidl, const ErrInvalidBoolValue = 9
-pkg syscall/zx/fidl, const ErrInvalidBoolValue ErrorCode
-pkg syscall/zx/fidl, const ErrInvalidEmptyStruct = 20
-pkg syscall/zx/fidl, const ErrInvalidEmptyStruct ErrorCode
-pkg syscall/zx/fidl, const ErrInvalidEnumValue = 18
-pkg syscall/zx/fidl, const ErrInvalidEnumValue ErrorCode
-pkg syscall/zx/fidl, const ErrInvalidInlineType = 2
-pkg syscall/zx/fidl, const ErrInvalidInlineType ErrorCode
-pkg syscall/zx/fidl, const ErrInvalidPointerType = 3
-pkg syscall/zx/fidl, const ErrInvalidPointerType ErrorCode
-pkg syscall/zx/fidl, const ErrInvalidUnionTag = 16
-pkg syscall/zx/fidl, const ErrInvalidUnionTag ErrorCode
-pkg syscall/zx/fidl, const ErrInvalidXUnionTag = 17
-pkg syscall/zx/fidl, const ErrInvalidXUnionTag ErrorCode
-pkg syscall/zx/fidl, const ErrMissingMarshalerContext = 28
-pkg syscall/zx/fidl, const ErrMissingMarshalerContext ErrorCode
-pkg syscall/zx/fidl, const ErrMissingRequiredHandleRights = 25
-pkg syscall/zx/fidl, const ErrMissingRequiredHandleRights ErrorCode
-pkg syscall/zx/fidl, const ErrNonZeroPadding = 13
-pkg syscall/zx/fidl, const ErrNonZeroPadding ErrorCode
-pkg syscall/zx/fidl, const ErrNotEnoughHandles = 10
-pkg syscall/zx/fidl, const ErrNotEnoughHandles ErrorCode
-pkg syscall/zx/fidl, const ErrPayloadTooSmall = 19
-pkg syscall/zx/fidl, const ErrPayloadTooSmall ErrorCode
-pkg syscall/zx/fidl, const ErrResponseWithoutRequest = 29
-pkg syscall/zx/fidl, const ErrResponseWithoutRequest ErrorCode
-pkg syscall/zx/fidl, const ErrStringNotUTF8 = 23
-pkg syscall/zx/fidl, const ErrStringNotUTF8 ErrorCode
-pkg syscall/zx/fidl, const ErrStringTooLong = 5
-pkg syscall/zx/fidl, const ErrStringTooLong ErrorCode
-pkg syscall/zx/fidl, const ErrStructIsNotPayload = 15
-pkg syscall/zx/fidl, const ErrStructIsNotPayload ErrorCode
-pkg syscall/zx/fidl, const ErrTooManyHandles = 11
-pkg syscall/zx/fidl, const ErrTooManyHandles ErrorCode
-pkg syscall/zx/fidl, const ErrUnableToReduceHandleRights = 26
-pkg syscall/zx/fidl, const ErrUnableToReduceHandleRights ErrorCode
-pkg syscall/zx/fidl, const ErrUnexpectedNullHandle = 7
-pkg syscall/zx/fidl, const ErrUnexpectedNullHandle ErrorCode
-pkg syscall/zx/fidl, const ErrUnexpectedNullRef = 8
-pkg syscall/zx/fidl, const ErrUnexpectedNullRef ErrorCode
-pkg syscall/zx/fidl, const ErrUnexpectedNumBytes = 21
-pkg syscall/zx/fidl, const ErrUnexpectedNumBytes ErrorCode
-pkg syscall/zx/fidl, const ErrUnexpectedNumHandles = 22
-pkg syscall/zx/fidl, const ErrUnexpectedNumHandles ErrorCode
-pkg syscall/zx/fidl, const ErrUnexpectedOrdinal = 6
-pkg syscall/zx/fidl, const ErrUnexpectedOrdinal ErrorCode
-pkg syscall/zx/fidl, const ErrUnknownMagic = 24
-pkg syscall/zx/fidl, const ErrUnknownMagic ErrorCode
-pkg syscall/zx/fidl, const ErrUnknownOrdinal = 1
-pkg syscall/zx/fidl, const ErrUnknownOrdinal ErrorCode
-pkg syscall/zx/fidl, const ErrUnspecifiedHandleRights = 27
-pkg syscall/zx/fidl, const ErrUnspecifiedHandleRights ErrorCode
-pkg syscall/zx/fidl, const ErrUnspecifiedHandleType = 33
-pkg syscall/zx/fidl, const ErrUnspecifiedHandleType ErrorCode
-pkg syscall/zx/fidl, const ErrVectorTooLong = 4
-pkg syscall/zx/fidl, const ErrVectorTooLong ErrorCode
-pkg syscall/zx/fidl, const FidlWireFormatMagicNumberInitial = 1
-pkg syscall/zx/fidl, const FidlWireFormatMagicNumberInitial ideal-int
-pkg syscall/zx/fidl, const Invalid = 0
-pkg syscall/zx/fidl, const Invalid ErrorCode
-pkg syscall/zx/fidl, const ProtocolRights = 61454
-pkg syscall/zx/fidl, const ProtocolRights zx.Rights
-pkg syscall/zx/fidl, func CreateLazyMarshaler(interface{}) Marshaler
-pkg syscall/zx/fidl, func CreateMarshaler(interface{}) (Marshaler, error)
-pkg syscall/zx/fidl, func GetMarshalerContext(context.Context) (MarshalerContext, bool)
-pkg syscall/zx/fidl, func Marshal(Message, []uint8, []zx.HandleDisposition) (int, int, error)
-pkg syscall/zx/fidl, func MarshalHeaderThenMessage(*MessageHeader, Message, []uint8, []zx.HandleDisposition) (int, int, error)
-pkg syscall/zx/fidl, func MarshalWithContext(MarshalerContext, Message, []uint8, []zx.HandleDisposition) (int, int, error)
-pkg syscall/zx/fidl, func MustCreateMarshaler(interface{}) Marshaler
 pkg syscall/zx/fidl, func NewInterfaceRequest() (InterfaceRequest, *ChannelProxy, error)
-pkg syscall/zx/fidl, func Unmarshal([]uint8, []zx.HandleInfo, Message) (int, int, error)
-pkg syscall/zx/fidl, func UnmarshalHeaderThenMessage([]uint8, []zx.HandleInfo, *MessageHeader, Message) error
-pkg syscall/zx/fidl, func UnmarshalWithContext(MarshalerContext, []uint8, []zx.Handle, Message) (int, int, error)
-pkg syscall/zx/fidl, func UnmarshalWithContext2(MarshalerContext, []uint8, []zx.HandleInfo, Message) (int, int, error)
-pkg syscall/zx/fidl, func WithMarshalerContext(context.Context, MarshalerContext) context.Context
-pkg syscall/zx/fidl, method (*ChannelProxy) Call(uint64, Message, Message, ...uint64) error
+pkg syscall/zx/fidl, method (*ChannelProxy) Call(uint64, fidl_encoding.Message, fidl_encoding.Message, ...uint64) error
 pkg syscall/zx/fidl, method (*ChannelProxy) Close() error
 pkg syscall/zx/fidl, method (*ChannelProxy) Handle() *zx.Handle
 pkg syscall/zx/fidl, method (*ChannelProxy) IsValid() bool
 pkg syscall/zx/fidl, method (*ChannelProxy) Read([]uint8, []zx.Handle, uint32) (uint32, uint32, error)
 pkg syscall/zx/fidl, method (*ChannelProxy) ReadEtc([]uint8, []zx.HandleInfo, uint32) (uint32, uint32, error)
-pkg syscall/zx/fidl, method (*ChannelProxy) Recv(uint64, Message, ...uint64) error
-pkg syscall/zx/fidl, method (*ChannelProxy) Send(uint64, Message) error
+pkg syscall/zx/fidl, method (*ChannelProxy) Recv(uint64, fidl_encoding.Message, ...uint64) error
+pkg syscall/zx/fidl, method (*ChannelProxy) Send(uint64, fidl_encoding.Message) error
 pkg syscall/zx/fidl, method (*ChannelProxy) Write([]uint8, []zx.Handle, uint32) error
 pkg syscall/zx/fidl, method (*ChannelProxy) WriteEtc([]uint8, []zx.HandleDisposition, uint32) error
 pkg syscall/zx/fidl, method (*InterfaceRequest) Call(uint32, zx.Time, []uint8, []zx.Handle, []uint8, []zx.Handle) (uint32, uint32, error)
@@ -1003,13 +1100,10 @@ pkg syscall/zx/fidl, method (*InterfaceRequest) Read([]uint8, []zx.Handle, uint3
 pkg syscall/zx/fidl, method (*InterfaceRequest) ReadEtc([]uint8, []zx.HandleInfo, uint32) (uint32, uint32, error)
 pkg syscall/zx/fidl, method (*InterfaceRequest) Write([]uint8, []zx.Handle, uint32) error
 pkg syscall/zx/fidl, method (*InterfaceRequest) WriteEtc([]uint8, []zx.HandleDisposition, uint32) error
-pkg syscall/zx/fidl, method (*MessageHeader) IsSupportedVersion() bool
-pkg syscall/zx/fidl, method (*MessageHeader) Marshaler() Marshaler
-pkg syscall/zx/fidl, method (*MessageHeader) NewCtx() MarshalerContext
-pkg syscall/zx/fidl, method (ErrorCode) Code() ErrorCode
-pkg syscall/zx/fidl, method (ErrorCode) Error() string
-pkg syscall/zx/fidl, method (ErrorCode) String() string
-pkg syscall/zx/fidl, method (MarshalerContext) NewHeader() MessageHeader
+pkg syscall/zx/fidl, method (*fidl_encoding.MessageHeader) IsSupportedVersion() bool
+pkg syscall/zx/fidl, method (*fidl_encoding.MessageHeader) Marshaler() fidl_encoding.Marshaler
+pkg syscall/zx/fidl, method (*fidl_encoding.MessageHeader) NewCtx() fidl_encoding.MarshalerContext
+pkg syscall/zx/fidl, method (fidl_encoding.MarshalerContext) NewHeader() fidl_encoding.MessageHeader
 pkg syscall/zx/fidl, type ChannelProxy struct
 pkg syscall/zx/fidl, type ChannelProxy struct, embedded zx.Channel
 pkg syscall/zx/fidl, type Context interface { Done, Err, Value }
@@ -1021,32 +1115,43 @@ pkg syscall/zx/fidl, type DispatchArgs struct, Bytes []uint8
 pkg syscall/zx/fidl, type DispatchArgs struct, Ctx context.Context
 pkg syscall/zx/fidl, type DispatchArgs struct, HandleInfos []zx.HandleInfo
 pkg syscall/zx/fidl, type DispatchArgs struct, Ordinal uint64
-pkg syscall/zx/fidl, type ErrorCode uint32
 pkg syscall/zx/fidl, type InterfaceRequest struct
 pkg syscall/zx/fidl, type InterfaceRequest struct, embedded zx.Channel
 pkg syscall/zx/fidl, type Marshaler interface, unexported methods
 pkg syscall/zx/fidl, type MarshalerContext struct
 pkg syscall/zx/fidl, type Message interface { Marshaler }
-pkg syscall/zx/fidl, type Message interface, Marshaler() Marshaler
+pkg syscall/zx/fidl, type Message interface, Marshaler() fidl_encoding.Marshaler
 pkg syscall/zx/fidl, type MessageHeader struct
 pkg syscall/zx/fidl, type MessageHeader struct, Flags [3]uint8
 pkg syscall/zx/fidl, type MessageHeader struct, Magic uint8
 pkg syscall/zx/fidl, type MessageHeader struct, Ordinal uint64
 pkg syscall/zx/fidl, type MessageHeader struct, Txid uint32
 pkg syscall/zx/fidl, type Proxy interface { Call, IsValid, Recv, Send }
-pkg syscall/zx/fidl, type Proxy interface, Call(uint64, Message, Message, ...uint64) error
+pkg syscall/zx/fidl, type Proxy interface, Call(uint64, fidl_encoding.Message, fidl_encoding.Message, ...uint64) error
 pkg syscall/zx/fidl, type Proxy interface, IsValid() bool
-pkg syscall/zx/fidl, type Proxy interface, Recv(uint64, Message, ...uint64) error
-pkg syscall/zx/fidl, type Proxy interface, Send(uint64, Message) error
+pkg syscall/zx/fidl, type Proxy interface, Recv(uint64, fidl_encoding.Message, ...uint64) error
+pkg syscall/zx/fidl, type Proxy interface, Send(uint64, fidl_encoding.Message) error
 pkg syscall/zx/fidl, type ServiceRequest interface { Name, ToChannel }
 pkg syscall/zx/fidl, type ServiceRequest interface, Name() string
 pkg syscall/zx/fidl, type ServiceRequest interface, ToChannel() zx.Channel
 pkg syscall/zx/fidl, type Stub interface { Dispatch }
-pkg syscall/zx/fidl, type Stub interface, Dispatch(DispatchArgs) (Message, bool, error)
-pkg syscall/zx/fidl, type ValidationError interface { Code, Error }
-pkg syscall/zx/fidl, type ValidationError interface, Code() ErrorCode
-pkg syscall/zx/fidl, type ValidationError interface, Error() string
-pkg syscall/zx/fidl, var MessageHeaderSize int
+pkg syscall/zx/fidl, type Stub interface, Dispatch(DispatchArgs) (fidl_encoding.Message, bool, error)
+pkg syscall/zx/fidl, var CreateLazyMarshaler func(interface{}) fidl_encoding.Marshaler
+pkg syscall/zx/fidl, var ErrInvalidEnumValue fidl_error.ErrorCode
+pkg syscall/zx/fidl, var ErrInvalidXUnionTag fidl_error.ErrorCode
+pkg syscall/zx/fidl, var ErrMissingMarshalerContext fidl_error.ErrorCode
+pkg syscall/zx/fidl, var ErrPayloadTooSmall fidl_error.ErrorCode
+pkg syscall/zx/fidl, var ErrStringNotUTF8 fidl_error.ErrorCode
+pkg syscall/zx/fidl, var ErrStringTooLong fidl_error.ErrorCode
+pkg syscall/zx/fidl, var ErrUnexpectedNullRef fidl_error.ErrorCode
+pkg syscall/zx/fidl, var ErrUnknownMagic fidl_error.ErrorCode
+pkg syscall/zx/fidl, var ErrUnknownOrdinal fidl_error.ErrorCode
+pkg syscall/zx/fidl, var GetMarshalerContext func(context.Context) (fidl_encoding.MarshalerContext, bool)
+pkg syscall/zx/fidl, var Marshal func(fidl_encoding.Message, []uint8, []zx.HandleDisposition) (int, int, error)
+pkg syscall/zx/fidl, var MarshalHeaderThenMessage func(*fidl_encoding.MessageHeader, fidl_encoding.Message, []uint8, []zx.HandleDisposition) (int, int, error)
+pkg syscall/zx/fidl, var Unmarshal func([]uint8, []zx.HandleInfo, fidl_encoding.Message) (int, int, error)
+pkg syscall/zx/fidl, var UnmarshalWithContext2 func(fidl_encoding.MarshalerContext, []uint8, []zx.HandleInfo, fidl_encoding.Message) (int, int, error)
+pkg syscall/zx/fidl, var WithMarshalerContext func(context.Context, fidl_encoding.MarshalerContext) context.Context
 pkg syscall/zx/fidl/bindingstest, const IpAddressConfigDhcp = 2
 pkg syscall/zx/fidl/bindingstest, const IpAddressConfigDhcp ideal-int
 pkg syscall/zx/fidl/bindingstest, const IpAddressConfigPaddingSize24Align4 = 1
@@ -1145,7 +1250,7 @@ pkg syscall/zx/fidl/bindingstest, func XUnion1WithB(TestSimple) XUnion1
 pkg syscall/zx/fidl/bindingstest, func XUnion1WithD(float32) XUnion1
 pkg syscall/zx/fidl/bindingstest, func XUnionInsideXUnionWithA(float32) XUnionInsideXUnion
 pkg syscall/zx/fidl/bindingstest, func XUnionInsideXUnionWithB(XUnion1) XUnionInsideXUnion
-pkg syscall/zx/fidl/bindingstest, method (*EmptyStruct) Marshaler() fidl.Marshaler
+pkg syscall/zx/fidl/bindingstest, method (*EmptyStruct) Marshaler() fidl_encoding.Marshaler
 pkg syscall/zx/fidl/bindingstest, method (*EthernetDeviceEventProxy) Call(uint32, zx.Time, []uint8, []zx.Handle, []uint8, []zx.Handle) (uint32, uint32, error)
 pkg syscall/zx/fidl/bindingstest, method (*EthernetDeviceEventProxy) Close() error
 pkg syscall/zx/fidl/bindingstest, method (*EthernetDeviceEventProxy) Handle() *zx.Handle
@@ -1167,10 +1272,10 @@ pkg syscall/zx/fidl/bindingstest, method (*EthernetDeviceWithCtxInterfaceRequest
 pkg syscall/zx/fidl/bindingstest, method (*EthernetDeviceWithCtxInterfaceRequest) ReadEtc([]uint8, []zx.HandleInfo, uint32) (uint32, uint32, error)
 pkg syscall/zx/fidl/bindingstest, method (*EthernetDeviceWithCtxInterfaceRequest) Write([]uint8, []zx.Handle, uint32) error
 pkg syscall/zx/fidl/bindingstest, method (*EthernetDeviceWithCtxInterfaceRequest) WriteEtc([]uint8, []zx.HandleDisposition, uint32) error
-pkg syscall/zx/fidl/bindingstest, method (*EthernetDeviceWithCtxStub) Dispatch(fidl.DispatchArgs) (fidl.Message, bool, error)
-pkg syscall/zx/fidl/bindingstest, method (*HandleRightsSubtypeTestStruct) Marshaler() fidl.Marshaler
-pkg syscall/zx/fidl/bindingstest, method (*Int64Struct) Marshaler() fidl.Marshaler
-pkg syscall/zx/fidl/bindingstest, method (*InterfaceConfig) Marshaler() fidl.Marshaler
+pkg syscall/zx/fidl/bindingstest, method (*EthernetDeviceWithCtxStub) Dispatch(fidl.DispatchArgs) (fidl_encoding.Message, bool, error)
+pkg syscall/zx/fidl/bindingstest, method (*HandleRightsSubtypeTestStruct) Marshaler() fidl_encoding.Marshaler
+pkg syscall/zx/fidl/bindingstest, method (*Int64Struct) Marshaler() fidl_encoding.Marshaler
+pkg syscall/zx/fidl/bindingstest, method (*InterfaceConfig) Marshaler() fidl_encoding.Marshaler
 pkg syscall/zx/fidl/bindingstest, method (*IpAddressConfig) Ordinal() uint64
 pkg syscall/zx/fidl/bindingstest, method (*IpAddressConfig) SetDhcp(bool)
 pkg syscall/zx/fidl/bindingstest, method (*IpAddressConfig) SetPaddingSize24Align4([6]uint32)
@@ -1195,7 +1300,7 @@ pkg syscall/zx/fidl/bindingstest, method (*OlderSimpleTable) GetX() int64
 pkg syscall/zx/fidl/bindingstest, method (*OlderSimpleTable) GetXWithDefault(int64) int64
 pkg syscall/zx/fidl/bindingstest, method (*OlderSimpleTable) HasX() bool
 pkg syscall/zx/fidl/bindingstest, method (*OlderSimpleTable) SetX(int64)
-pkg syscall/zx/fidl/bindingstest, method (*PlainHandleTestStruct) Marshaler() fidl.Marshaler
+pkg syscall/zx/fidl/bindingstest, method (*PlainHandleTestStruct) Marshaler() fidl_encoding.Marshaler
 pkg syscall/zx/fidl/bindingstest, method (*SimpleTable) ClearX()
 pkg syscall/zx/fidl/bindingstest, method (*SimpleTable) ClearY()
 pkg syscall/zx/fidl/bindingstest, method (*SimpleTable) GetX() int64
@@ -1217,7 +1322,7 @@ pkg syscall/zx/fidl/bindingstest, method (*StrictXUnion1) SetA([3]int8)
 pkg syscall/zx/fidl/bindingstest, method (*StrictXUnion1) SetB(TestSimple)
 pkg syscall/zx/fidl/bindingstest, method (*StrictXUnion1) SetD(float32)
 pkg syscall/zx/fidl/bindingstest, method (*StrictXUnion1) Which() I_strictXUnion1Tag
-pkg syscall/zx/fidl/bindingstest, method (*StrictXUnion1Struct) Marshaler() fidl.Marshaler
+pkg syscall/zx/fidl/bindingstest, method (*StrictXUnion1Struct) Marshaler() fidl_encoding.Marshaler
 pkg syscall/zx/fidl/bindingstest, method (*Test1EventProxy) Call(uint32, zx.Time, []uint8, []zx.Handle, []uint8, []zx.Handle) (uint32, uint32, error)
 pkg syscall/zx/fidl/bindingstest, method (*Test1EventProxy) Close() error
 pkg syscall/zx/fidl/bindingstest, method (*Test1EventProxy) Handle() *zx.Handle
@@ -1245,46 +1350,46 @@ pkg syscall/zx/fidl/bindingstest, method (*Test1WithCtxInterfaceRequest) Read([]
 pkg syscall/zx/fidl/bindingstest, method (*Test1WithCtxInterfaceRequest) ReadEtc([]uint8, []zx.HandleInfo, uint32) (uint32, uint32, error)
 pkg syscall/zx/fidl/bindingstest, method (*Test1WithCtxInterfaceRequest) Write([]uint8, []zx.Handle, uint32) error
 pkg syscall/zx/fidl/bindingstest, method (*Test1WithCtxInterfaceRequest) WriteEtc([]uint8, []zx.HandleDisposition, uint32) error
-pkg syscall/zx/fidl/bindingstest, method (*Test1WithCtxStub) Dispatch(fidl.DispatchArgs) (fidl.Message, bool, error)
-pkg syscall/zx/fidl/bindingstest, method (*TestAddEthernetDeviceRequest) Marshaler() fidl.Marshaler
-pkg syscall/zx/fidl/bindingstest, method (*TestAlignment1) Marshaler() fidl.Marshaler
-pkg syscall/zx/fidl/bindingstest, method (*TestAlignment2) Marshaler() fidl.Marshaler
-pkg syscall/zx/fidl/bindingstest, method (*TestArray1) Marshaler() fidl.Marshaler
-pkg syscall/zx/fidl/bindingstest, method (*TestArray2) Marshaler() fidl.Marshaler
-pkg syscall/zx/fidl/bindingstest, method (*TestArray3) Marshaler() fidl.Marshaler
-pkg syscall/zx/fidl/bindingstest, method (*TestArray4) Marshaler() fidl.Marshaler
-pkg syscall/zx/fidl/bindingstest, method (*TestFloat1) Marshaler() fidl.Marshaler
-pkg syscall/zx/fidl/bindingstest, method (*TestFloat2) Marshaler() fidl.Marshaler
-pkg syscall/zx/fidl/bindingstest, method (*TestFloat3) Marshaler() fidl.Marshaler
-pkg syscall/zx/fidl/bindingstest, method (*TestFuchsiaIoReadAtResponse) Marshaler() fidl.Marshaler
-pkg syscall/zx/fidl/bindingstest, method (*TestFuchsiaIoWriteAtRequest) Marshaler() fidl.Marshaler
-pkg syscall/zx/fidl/bindingstest, method (*TestFuchsiaPosixSocketSendMsgRequest) Marshaler() fidl.Marshaler
-pkg syscall/zx/fidl/bindingstest, method (*TestHandle1) Marshaler() fidl.Marshaler
-pkg syscall/zx/fidl/bindingstest, method (*TestHandle2) Marshaler() fidl.Marshaler
-pkg syscall/zx/fidl/bindingstest, method (*TestInterface1) Marshaler() fidl.Marshaler
-pkg syscall/zx/fidl/bindingstest, method (*TestNewerSimpleTable) Marshaler() fidl.Marshaler
-pkg syscall/zx/fidl/bindingstest, method (*TestOlderSimpleTable) Marshaler() fidl.Marshaler
-pkg syscall/zx/fidl/bindingstest, method (*TestOptStringWithBound) Marshaler() fidl.Marshaler
-pkg syscall/zx/fidl/bindingstest, method (*TestPackageResolverResolveRequest) Marshaler() fidl.Marshaler
-pkg syscall/zx/fidl/bindingstest, method (*TestSimple) Marshaler() fidl.Marshaler
-pkg syscall/zx/fidl/bindingstest, method (*TestSimpleBool) Marshaler() fidl.Marshaler
-pkg syscall/zx/fidl/bindingstest, method (*TestSimpleTable) Marshaler() fidl.Marshaler
-pkg syscall/zx/fidl/bindingstest, method (*TestStrictXUnion1) Marshaler() fidl.Marshaler
-pkg syscall/zx/fidl/bindingstest, method (*TestStrictXUnion2) Marshaler() fidl.Marshaler
-pkg syscall/zx/fidl/bindingstest, method (*TestString1) Marshaler() fidl.Marshaler
-pkg syscall/zx/fidl/bindingstest, method (*TestString2) Marshaler() fidl.Marshaler
-pkg syscall/zx/fidl/bindingstest, method (*TestString3) Marshaler() fidl.Marshaler
-pkg syscall/zx/fidl/bindingstest, method (*TestStringWithBound) Marshaler() fidl.Marshaler
-pkg syscall/zx/fidl/bindingstest, method (*TestStruct1) Marshaler() fidl.Marshaler
-pkg syscall/zx/fidl/bindingstest, method (*TestStruct2) Marshaler() fidl.Marshaler
-pkg syscall/zx/fidl/bindingstest, method (*TestUcharEnumVec) Marshaler() fidl.Marshaler
-pkg syscall/zx/fidl/bindingstest, method (*TestUnion1) Marshaler() fidl.Marshaler
-pkg syscall/zx/fidl/bindingstest, method (*TestUnion2) Marshaler() fidl.Marshaler
-pkg syscall/zx/fidl/bindingstest, method (*TestVector1) Marshaler() fidl.Marshaler
-pkg syscall/zx/fidl/bindingstest, method (*TestVector2) Marshaler() fidl.Marshaler
-pkg syscall/zx/fidl/bindingstest, method (*TestWithTableAndInt) Marshaler() fidl.Marshaler
-pkg syscall/zx/fidl/bindingstest, method (*TestXUnion1) Marshaler() fidl.Marshaler
-pkg syscall/zx/fidl/bindingstest, method (*TestXUnion2) Marshaler() fidl.Marshaler
+pkg syscall/zx/fidl/bindingstest, method (*Test1WithCtxStub) Dispatch(fidl.DispatchArgs) (fidl_encoding.Message, bool, error)
+pkg syscall/zx/fidl/bindingstest, method (*TestAddEthernetDeviceRequest) Marshaler() fidl_encoding.Marshaler
+pkg syscall/zx/fidl/bindingstest, method (*TestAlignment1) Marshaler() fidl_encoding.Marshaler
+pkg syscall/zx/fidl/bindingstest, method (*TestAlignment2) Marshaler() fidl_encoding.Marshaler
+pkg syscall/zx/fidl/bindingstest, method (*TestArray1) Marshaler() fidl_encoding.Marshaler
+pkg syscall/zx/fidl/bindingstest, method (*TestArray2) Marshaler() fidl_encoding.Marshaler
+pkg syscall/zx/fidl/bindingstest, method (*TestArray3) Marshaler() fidl_encoding.Marshaler
+pkg syscall/zx/fidl/bindingstest, method (*TestArray4) Marshaler() fidl_encoding.Marshaler
+pkg syscall/zx/fidl/bindingstest, method (*TestFloat1) Marshaler() fidl_encoding.Marshaler
+pkg syscall/zx/fidl/bindingstest, method (*TestFloat2) Marshaler() fidl_encoding.Marshaler
+pkg syscall/zx/fidl/bindingstest, method (*TestFloat3) Marshaler() fidl_encoding.Marshaler
+pkg syscall/zx/fidl/bindingstest, method (*TestFuchsiaIoReadAtResponse) Marshaler() fidl_encoding.Marshaler
+pkg syscall/zx/fidl/bindingstest, method (*TestFuchsiaIoWriteAtRequest) Marshaler() fidl_encoding.Marshaler
+pkg syscall/zx/fidl/bindingstest, method (*TestFuchsiaPosixSocketSendMsgRequest) Marshaler() fidl_encoding.Marshaler
+pkg syscall/zx/fidl/bindingstest, method (*TestHandle1) Marshaler() fidl_encoding.Marshaler
+pkg syscall/zx/fidl/bindingstest, method (*TestHandle2) Marshaler() fidl_encoding.Marshaler
+pkg syscall/zx/fidl/bindingstest, method (*TestInterface1) Marshaler() fidl_encoding.Marshaler
+pkg syscall/zx/fidl/bindingstest, method (*TestNewerSimpleTable) Marshaler() fidl_encoding.Marshaler
+pkg syscall/zx/fidl/bindingstest, method (*TestOlderSimpleTable) Marshaler() fidl_encoding.Marshaler
+pkg syscall/zx/fidl/bindingstest, method (*TestOptStringWithBound) Marshaler() fidl_encoding.Marshaler
+pkg syscall/zx/fidl/bindingstest, method (*TestPackageResolverResolveRequest) Marshaler() fidl_encoding.Marshaler
+pkg syscall/zx/fidl/bindingstest, method (*TestSimple) Marshaler() fidl_encoding.Marshaler
+pkg syscall/zx/fidl/bindingstest, method (*TestSimpleBool) Marshaler() fidl_encoding.Marshaler
+pkg syscall/zx/fidl/bindingstest, method (*TestSimpleTable) Marshaler() fidl_encoding.Marshaler
+pkg syscall/zx/fidl/bindingstest, method (*TestStrictXUnion1) Marshaler() fidl_encoding.Marshaler
+pkg syscall/zx/fidl/bindingstest, method (*TestStrictXUnion2) Marshaler() fidl_encoding.Marshaler
+pkg syscall/zx/fidl/bindingstest, method (*TestString1) Marshaler() fidl_encoding.Marshaler
+pkg syscall/zx/fidl/bindingstest, method (*TestString2) Marshaler() fidl_encoding.Marshaler
+pkg syscall/zx/fidl/bindingstest, method (*TestString3) Marshaler() fidl_encoding.Marshaler
+pkg syscall/zx/fidl/bindingstest, method (*TestStringWithBound) Marshaler() fidl_encoding.Marshaler
+pkg syscall/zx/fidl/bindingstest, method (*TestStruct1) Marshaler() fidl_encoding.Marshaler
+pkg syscall/zx/fidl/bindingstest, method (*TestStruct2) Marshaler() fidl_encoding.Marshaler
+pkg syscall/zx/fidl/bindingstest, method (*TestUcharEnumVec) Marshaler() fidl_encoding.Marshaler
+pkg syscall/zx/fidl/bindingstest, method (*TestUnion1) Marshaler() fidl_encoding.Marshaler
+pkg syscall/zx/fidl/bindingstest, method (*TestUnion2) Marshaler() fidl_encoding.Marshaler
+pkg syscall/zx/fidl/bindingstest, method (*TestVector1) Marshaler() fidl_encoding.Marshaler
+pkg syscall/zx/fidl/bindingstest, method (*TestVector2) Marshaler() fidl_encoding.Marshaler
+pkg syscall/zx/fidl/bindingstest, method (*TestWithTableAndInt) Marshaler() fidl_encoding.Marshaler
+pkg syscall/zx/fidl/bindingstest, method (*TestXUnion1) Marshaler() fidl_encoding.Marshaler
+pkg syscall/zx/fidl/bindingstest, method (*TestXUnion2) Marshaler() fidl_encoding.Marshaler
 pkg syscall/zx/fidl/bindingstest, method (*Union1) Ordinal() uint64
 pkg syscall/zx/fidl/bindingstest, method (*Union1) SetA([3]int8)
 pkg syscall/zx/fidl/bindingstest, method (*Union1) SetB(TestSimple)
@@ -1294,8 +1399,8 @@ pkg syscall/zx/fidl/bindingstest, method (*UnionInsideUnion) Ordinal() uint64
 pkg syscall/zx/fidl/bindingstest, method (*UnionInsideUnion) SetA(float32)
 pkg syscall/zx/fidl/bindingstest, method (*UnionInsideUnion) SetB(XUnion1AsUnion)
 pkg syscall/zx/fidl/bindingstest, method (*UnionInsideUnion) Which() I_unionInsideUnionTag
-pkg syscall/zx/fidl/bindingstest, method (*UnionInsideUnionStruct) Marshaler() fidl.Marshaler
-pkg syscall/zx/fidl/bindingstest, method (*UpdatePolicy) Marshaler() fidl.Marshaler
+pkg syscall/zx/fidl/bindingstest, method (*UnionInsideUnionStruct) Marshaler() fidl_encoding.Marshaler
+pkg syscall/zx/fidl/bindingstest, method (*UpdatePolicy) Marshaler() fidl_encoding.Marshaler
 pkg syscall/zx/fidl/bindingstest, method (*XUnion1) Ordinal() uint64
 pkg syscall/zx/fidl/bindingstest, method (*XUnion1) SetA([3]int8)
 pkg syscall/zx/fidl/bindingstest, method (*XUnion1) SetB(TestSimple)
@@ -1306,13 +1411,13 @@ pkg syscall/zx/fidl/bindingstest, method (*XUnion1AsUnion) SetA([3]int8)
 pkg syscall/zx/fidl/bindingstest, method (*XUnion1AsUnion) SetB(TestSimple)
 pkg syscall/zx/fidl/bindingstest, method (*XUnion1AsUnion) SetD(float32)
 pkg syscall/zx/fidl/bindingstest, method (*XUnion1AsUnion) Which() I_xUnion1AsUnionTag
-pkg syscall/zx/fidl/bindingstest, method (*XUnion1AsUnionStruct) Marshaler() fidl.Marshaler
-pkg syscall/zx/fidl/bindingstest, method (*XUnion1Struct) Marshaler() fidl.Marshaler
+pkg syscall/zx/fidl/bindingstest, method (*XUnion1AsUnionStruct) Marshaler() fidl_encoding.Marshaler
+pkg syscall/zx/fidl/bindingstest, method (*XUnion1Struct) Marshaler() fidl_encoding.Marshaler
 pkg syscall/zx/fidl/bindingstest, method (*XUnionInsideXUnion) Ordinal() uint64
 pkg syscall/zx/fidl/bindingstest, method (*XUnionInsideXUnion) SetA(float32)
 pkg syscall/zx/fidl/bindingstest, method (*XUnionInsideXUnion) SetB(XUnion1)
 pkg syscall/zx/fidl/bindingstest, method (*XUnionInsideXUnion) Which() I_xUnionInsideXUnionTag
-pkg syscall/zx/fidl/bindingstest, method (*XUnionInsideXUnionStruct) Marshaler() fidl.Marshaler
+pkg syscall/zx/fidl/bindingstest, method (*XUnionInsideXUnionStruct) Marshaler() fidl_encoding.Marshaler
 pkg syscall/zx/fidl/bindingstest, method (TestUcharEnum) String() string
 pkg syscall/zx/fidl/bindingstest, type EmptyStruct struct
 pkg syscall/zx/fidl/bindingstest, type EthernetDeviceEventProxy struct
@@ -1554,6 +1659,118 @@ pkg syscall/zx/fidl/bindingstest, type XUnionInsideXUnion struct, I_unknownData 
 pkg syscall/zx/fidl/bindingstest, type XUnionInsideXUnion struct, embedded I_xUnionInsideXUnionTag
 pkg syscall/zx/fidl/bindingstest, type XUnionInsideXUnionStruct struct
 pkg syscall/zx/fidl/bindingstest, type XUnionInsideXUnionStruct struct, U XUnionInsideXUnion
+pkg syscall/zx/fidl/fidl_encoding, const FidlWireFormatMagicNumberInitial = 1
+pkg syscall/zx/fidl/fidl_encoding, const FidlWireFormatMagicNumberInitial ideal-int
+pkg syscall/zx/fidl/fidl_encoding, const ProtocolRights = 61454
+pkg syscall/zx/fidl/fidl_encoding, const ProtocolRights zx.Rights
+pkg syscall/zx/fidl/fidl_encoding, func CreateLazyMarshaler(interface{}) Marshaler
+pkg syscall/zx/fidl/fidl_encoding, func CreateMarshaler(interface{}) (Marshaler, error)
+pkg syscall/zx/fidl/fidl_encoding, func GetMarshalerContext(context.Context) (MarshalerContext, bool)
+pkg syscall/zx/fidl/fidl_encoding, func Init(reflect.Type, reflect.Type)
+pkg syscall/zx/fidl/fidl_encoding, func Marshal(Message, []uint8, []zx.HandleDisposition) (int, int, error)
+pkg syscall/zx/fidl/fidl_encoding, func MarshalHeaderThenMessage(*MessageHeader, Message, []uint8, []zx.HandleDisposition) (int, int, error)
+pkg syscall/zx/fidl/fidl_encoding, func MarshalWithContext(MarshalerContext, Message, []uint8, []zx.HandleDisposition) (int, int, error)
+pkg syscall/zx/fidl/fidl_encoding, func MustCreateMarshaler(interface{}) Marshaler
+pkg syscall/zx/fidl/fidl_encoding, func NewCtx() MarshalerContext
+pkg syscall/zx/fidl/fidl_encoding, func Unmarshal([]uint8, []zx.HandleInfo, Message) (int, int, error)
+pkg syscall/zx/fidl/fidl_encoding, func UnmarshalHeaderThenMessage([]uint8, []zx.HandleInfo, *MessageHeader, Message) error
+pkg syscall/zx/fidl/fidl_encoding, func UnmarshalWithContext(MarshalerContext, []uint8, []zx.HandleInfo, Message) (int, int, error)
+pkg syscall/zx/fidl/fidl_encoding, func WithMarshalerContext(context.Context, MarshalerContext) context.Context
+pkg syscall/zx/fidl/fidl_encoding, method (*MessageHeader) IsSupportedVersion() bool
+pkg syscall/zx/fidl/fidl_encoding, method (*MessageHeader) Marshaler() Marshaler
+pkg syscall/zx/fidl/fidl_encoding, method (*MessageHeader) NewCtx() MarshalerContext
+pkg syscall/zx/fidl/fidl_encoding, method (MarshalerContext) NewHeader() MessageHeader
+pkg syscall/zx/fidl/fidl_encoding, type Context interface { Done, Err, Value }
+pkg syscall/zx/fidl/fidl_encoding, type Context interface, Done() <-chan struct
+pkg syscall/zx/fidl/fidl_encoding, type Context interface, Err() error
+pkg syscall/zx/fidl/fidl_encoding, type Context interface, Value(interface{}) interface{}
+pkg syscall/zx/fidl/fidl_encoding, type Marshaler interface, unexported methods
+pkg syscall/zx/fidl/fidl_encoding, type MarshalerContext struct
+pkg syscall/zx/fidl/fidl_encoding, type Message interface { Marshaler }
+pkg syscall/zx/fidl/fidl_encoding, type Message interface, Marshaler() Marshaler
+pkg syscall/zx/fidl/fidl_encoding, type MessageHeader struct
+pkg syscall/zx/fidl/fidl_encoding, type MessageHeader struct, Flags [3]uint8
+pkg syscall/zx/fidl/fidl_encoding, type MessageHeader struct, Magic uint8
+pkg syscall/zx/fidl/fidl_encoding, type MessageHeader struct, Ordinal uint64
+pkg syscall/zx/fidl/fidl_encoding, type MessageHeader struct, Txid uint32
+pkg syscall/zx/fidl/fidl_encoding, var MessageHeaderSize int
+pkg syscall/zx/fidl/fidl_error, const ErrBadHandleEncoding = 12
+pkg syscall/zx/fidl/fidl_error, const ErrBadHandleEncoding ErrorCode
+pkg syscall/zx/fidl/fidl_error, const ErrBadRefEncoding = 14
+pkg syscall/zx/fidl/fidl_error, const ErrBadRefEncoding ErrorCode
+pkg syscall/zx/fidl/fidl_error, const ErrDuplicateTxidReceived = 30
+pkg syscall/zx/fidl/fidl_error, const ErrDuplicateTxidReceived ErrorCode
+pkg syscall/zx/fidl/fidl_error, const ErrDuplicateTxidWaiting = 31
+pkg syscall/zx/fidl/fidl_error, const ErrDuplicateTxidWaiting ErrorCode
+pkg syscall/zx/fidl/fidl_error, const ErrIncorrectHandleType = 32
+pkg syscall/zx/fidl/fidl_error, const ErrIncorrectHandleType ErrorCode
+pkg syscall/zx/fidl/fidl_error, const ErrInvalidBoolValue = 9
+pkg syscall/zx/fidl/fidl_error, const ErrInvalidBoolValue ErrorCode
+pkg syscall/zx/fidl/fidl_error, const ErrInvalidEmptyStruct = 20
+pkg syscall/zx/fidl/fidl_error, const ErrInvalidEmptyStruct ErrorCode
+pkg syscall/zx/fidl/fidl_error, const ErrInvalidEnumValue = 18
+pkg syscall/zx/fidl/fidl_error, const ErrInvalidEnumValue ErrorCode
+pkg syscall/zx/fidl/fidl_error, const ErrInvalidInlineType = 2
+pkg syscall/zx/fidl/fidl_error, const ErrInvalidInlineType ErrorCode
+pkg syscall/zx/fidl/fidl_error, const ErrInvalidPointerType = 3
+pkg syscall/zx/fidl/fidl_error, const ErrInvalidPointerType ErrorCode
+pkg syscall/zx/fidl/fidl_error, const ErrInvalidUnionTag = 16
+pkg syscall/zx/fidl/fidl_error, const ErrInvalidUnionTag ErrorCode
+pkg syscall/zx/fidl/fidl_error, const ErrInvalidXUnionTag = 17
+pkg syscall/zx/fidl/fidl_error, const ErrInvalidXUnionTag ErrorCode
+pkg syscall/zx/fidl/fidl_error, const ErrMissingMarshalerContext = 28
+pkg syscall/zx/fidl/fidl_error, const ErrMissingMarshalerContext ErrorCode
+pkg syscall/zx/fidl/fidl_error, const ErrMissingRequiredHandleRights = 25
+pkg syscall/zx/fidl/fidl_error, const ErrMissingRequiredHandleRights ErrorCode
+pkg syscall/zx/fidl/fidl_error, const ErrNonZeroPadding = 13
+pkg syscall/zx/fidl/fidl_error, const ErrNonZeroPadding ErrorCode
+pkg syscall/zx/fidl/fidl_error, const ErrNotEnoughHandles = 10
+pkg syscall/zx/fidl/fidl_error, const ErrNotEnoughHandles ErrorCode
+pkg syscall/zx/fidl/fidl_error, const ErrPayloadTooSmall = 19
+pkg syscall/zx/fidl/fidl_error, const ErrPayloadTooSmall ErrorCode
+pkg syscall/zx/fidl/fidl_error, const ErrResponseWithoutRequest = 29
+pkg syscall/zx/fidl/fidl_error, const ErrResponseWithoutRequest ErrorCode
+pkg syscall/zx/fidl/fidl_error, const ErrStringNotUTF8 = 23
+pkg syscall/zx/fidl/fidl_error, const ErrStringNotUTF8 ErrorCode
+pkg syscall/zx/fidl/fidl_error, const ErrStringTooLong = 5
+pkg syscall/zx/fidl/fidl_error, const ErrStringTooLong ErrorCode
+pkg syscall/zx/fidl/fidl_error, const ErrStructIsNotPayload = 15
+pkg syscall/zx/fidl/fidl_error, const ErrStructIsNotPayload ErrorCode
+pkg syscall/zx/fidl/fidl_error, const ErrTooManyHandles = 11
+pkg syscall/zx/fidl/fidl_error, const ErrTooManyHandles ErrorCode
+pkg syscall/zx/fidl/fidl_error, const ErrUnableToReduceHandleRights = 26
+pkg syscall/zx/fidl/fidl_error, const ErrUnableToReduceHandleRights ErrorCode
+pkg syscall/zx/fidl/fidl_error, const ErrUnexpectedNullHandle = 7
+pkg syscall/zx/fidl/fidl_error, const ErrUnexpectedNullHandle ErrorCode
+pkg syscall/zx/fidl/fidl_error, const ErrUnexpectedNullRef = 8
+pkg syscall/zx/fidl/fidl_error, const ErrUnexpectedNullRef ErrorCode
+pkg syscall/zx/fidl/fidl_error, const ErrUnexpectedNumBytes = 21
+pkg syscall/zx/fidl/fidl_error, const ErrUnexpectedNumBytes ErrorCode
+pkg syscall/zx/fidl/fidl_error, const ErrUnexpectedNumHandles = 22
+pkg syscall/zx/fidl/fidl_error, const ErrUnexpectedNumHandles ErrorCode
+pkg syscall/zx/fidl/fidl_error, const ErrUnexpectedOrdinal = 6
+pkg syscall/zx/fidl/fidl_error, const ErrUnexpectedOrdinal ErrorCode
+pkg syscall/zx/fidl/fidl_error, const ErrUnknownMagic = 24
+pkg syscall/zx/fidl/fidl_error, const ErrUnknownMagic ErrorCode
+pkg syscall/zx/fidl/fidl_error, const ErrUnknownOrdinal = 1
+pkg syscall/zx/fidl/fidl_error, const ErrUnknownOrdinal ErrorCode
+pkg syscall/zx/fidl/fidl_error, const ErrUnspecifiedHandleRights = 27
+pkg syscall/zx/fidl/fidl_error, const ErrUnspecifiedHandleRights ErrorCode
+pkg syscall/zx/fidl/fidl_error, const ErrUnspecifiedHandleType = 33
+pkg syscall/zx/fidl/fidl_error, const ErrUnspecifiedHandleType ErrorCode
+pkg syscall/zx/fidl/fidl_error, const ErrVectorTooLong = 4
+pkg syscall/zx/fidl/fidl_error, const ErrVectorTooLong ErrorCode
+pkg syscall/zx/fidl/fidl_error, const Invalid = 0
+pkg syscall/zx/fidl/fidl_error, const Invalid ErrorCode
+pkg syscall/zx/fidl/fidl_error, func NewExpectError(ErrorCode, interface{}, interface{}) expectError
+pkg syscall/zx/fidl/fidl_error, func NewValueError(ErrorCode, interface{}) valueError
+pkg syscall/zx/fidl/fidl_error, method (ErrorCode) Code() ErrorCode
+pkg syscall/zx/fidl/fidl_error, method (ErrorCode) Error() string
+pkg syscall/zx/fidl/fidl_error, method (ErrorCode) String() string
+pkg syscall/zx/fidl/fidl_error, type ErrorCode uint32
+pkg syscall/zx/fidl/fidl_error, type ValidationError interface { Code, Error }
+pkg syscall/zx/fidl/fidl_error, type ValidationError interface, Code() ErrorCode
+pkg syscall/zx/fidl/fidl_error, type ValidationError interface, Error() string
 pkg syscall/zx/hardware/ethernet, const DeviceConfigMulticastAddMacGenOrdinal = 6691024185581582264
 pkg syscall/zx/hardware/ethernet, const DeviceConfigMulticastAddMacGenOrdinal uint64
 pkg syscall/zx/hardware/ethernet, const DeviceConfigMulticastAddMacOrdinal = 261153905885315072
@@ -1665,10 +1882,10 @@ pkg syscall/zx/hardware/ethernet, method (*DeviceWithCtxInterfaceRequest) Read([
 pkg syscall/zx/hardware/ethernet, method (*DeviceWithCtxInterfaceRequest) ReadEtc([]uint8, []zx.HandleInfo, uint32) (uint32, uint32, error)
 pkg syscall/zx/hardware/ethernet, method (*DeviceWithCtxInterfaceRequest) Write([]uint8, []zx.Handle, uint32) error
 pkg syscall/zx/hardware/ethernet, method (*DeviceWithCtxInterfaceRequest) WriteEtc([]uint8, []zx.HandleDisposition, uint32) error
-pkg syscall/zx/hardware/ethernet, method (*DeviceWithCtxStub) Dispatch(fidl.DispatchArgs) (fidl.Message, bool, error)
-pkg syscall/zx/hardware/ethernet, method (*Fifos) Marshaler() fidl.Marshaler
-pkg syscall/zx/hardware/ethernet, method (*Info) Marshaler() fidl.Marshaler
-pkg syscall/zx/hardware/ethernet, method (*MacAddress) Marshaler() fidl.Marshaler
+pkg syscall/zx/hardware/ethernet, method (*DeviceWithCtxStub) Dispatch(fidl.DispatchArgs) (fidl_encoding.Message, bool, error)
+pkg syscall/zx/hardware/ethernet, method (*Fifos) Marshaler() fidl_encoding.Marshaler
+pkg syscall/zx/hardware/ethernet, method (*Info) Marshaler() fidl_encoding.Marshaler
+pkg syscall/zx/hardware/ethernet, method (*MacAddress) Marshaler() fidl_encoding.Marshaler
 pkg syscall/zx/hardware/ethernet, type DeviceEventProxy struct
 pkg syscall/zx/hardware/ethernet, type DeviceEventProxy struct, embedded zx.Channel
 pkg syscall/zx/hardware/ethernet, type DeviceWithCtx interface { ConfigMulticastAddMac, ConfigMulticastDeleteMac, ConfigMulticastSetPromiscuousMode, ConfigMulticastTestFilter, DumpRegisters, GetFifos, GetInfo, GetStatus, ListenStart, ListenStop, SetClientName, SetIoBuffer, SetPromiscuousMode, Start, Stop }
@@ -2135,8 +2352,8 @@ pkg syscall/zx/io, func NodeInfoWithService(Service) NodeInfo
 pkg syscall/zx/io, func NodeInfoWithStreamSocket(StreamSocket) NodeInfo
 pkg syscall/zx/io, func NodeInfoWithTty(Tty) NodeInfo
 pkg syscall/zx/io, func NodeInfoWithVmofile(Vmofile) NodeInfo
-pkg syscall/zx/io, method (*DatagramSocket) Marshaler() fidl.Marshaler
-pkg syscall/zx/io, method (*Device) Marshaler() fidl.Marshaler
+pkg syscall/zx/io, method (*DatagramSocket) Marshaler() fidl_encoding.Marshaler
+pkg syscall/zx/io, method (*Device) Marshaler() fidl_encoding.Marshaler
 pkg syscall/zx/io, method (*DirectoryAdminEventProxy) Call(uint32, zx.Time, []uint8, []zx.Handle, []uint8, []zx.Handle) (uint32, uint32, error)
 pkg syscall/zx/io, method (*DirectoryAdminEventProxy) Close() error
 pkg syscall/zx/io, method (*DirectoryAdminEventProxy) Handle() *zx.Handle
@@ -2181,7 +2398,7 @@ pkg syscall/zx/io, method (*DirectoryAdminWithCtxInterfaceRequest) Read([]uint8,
 pkg syscall/zx/io, method (*DirectoryAdminWithCtxInterfaceRequest) ReadEtc([]uint8, []zx.HandleInfo, uint32) (uint32, uint32, error)
 pkg syscall/zx/io, method (*DirectoryAdminWithCtxInterfaceRequest) Write([]uint8, []zx.Handle, uint32) error
 pkg syscall/zx/io, method (*DirectoryAdminWithCtxInterfaceRequest) WriteEtc([]uint8, []zx.HandleDisposition, uint32) error
-pkg syscall/zx/io, method (*DirectoryAdminWithCtxStub) Dispatch(fidl.DispatchArgs) (fidl.Message, bool, error)
+pkg syscall/zx/io, method (*DirectoryAdminWithCtxStub) Dispatch(fidl.DispatchArgs) (fidl_encoding.Message, bool, error)
 pkg syscall/zx/io, method (*DirectoryAdminWithCtxTransitionalBase) NodeGetFlags(context.Context) (int32, uint32, error)
 pkg syscall/zx/io, method (*DirectoryAdminWithCtxTransitionalBase) NodeSetFlags(context.Context, uint32) (int32, error)
 pkg syscall/zx/io, method (*DirectoryEventProxy) Call(uint32, zx.Time, []uint8, []zx.Handle, []uint8, []zx.Handle) (uint32, uint32, error)
@@ -2192,7 +2409,7 @@ pkg syscall/zx/io, method (*DirectoryEventProxy) Read([]uint8, []zx.Handle, uint
 pkg syscall/zx/io, method (*DirectoryEventProxy) ReadEtc([]uint8, []zx.HandleInfo, uint32) (uint32, uint32, error)
 pkg syscall/zx/io, method (*DirectoryEventProxy) Write([]uint8, []zx.Handle, uint32) error
 pkg syscall/zx/io, method (*DirectoryEventProxy) WriteEtc([]uint8, []zx.HandleDisposition, uint32) error
-pkg syscall/zx/io, method (*DirectoryObject) Marshaler() fidl.Marshaler
+pkg syscall/zx/io, method (*DirectoryObject) Marshaler() fidl_encoding.Marshaler
 pkg syscall/zx/io, method (*DirectoryWatcherEventProxy) Call(uint32, zx.Time, []uint8, []zx.Handle, []uint8, []zx.Handle) (uint32, uint32, error)
 pkg syscall/zx/io, method (*DirectoryWatcherEventProxy) Close() error
 pkg syscall/zx/io, method (*DirectoryWatcherEventProxy) Handle() *zx.Handle
@@ -2215,7 +2432,7 @@ pkg syscall/zx/io, method (*DirectoryWatcherWithCtxInterfaceRequest) Read([]uint
 pkg syscall/zx/io, method (*DirectoryWatcherWithCtxInterfaceRequest) ReadEtc([]uint8, []zx.HandleInfo, uint32) (uint32, uint32, error)
 pkg syscall/zx/io, method (*DirectoryWatcherWithCtxInterfaceRequest) Write([]uint8, []zx.Handle, uint32) error
 pkg syscall/zx/io, method (*DirectoryWatcherWithCtxInterfaceRequest) WriteEtc([]uint8, []zx.HandleDisposition, uint32) error
-pkg syscall/zx/io, method (*DirectoryWatcherWithCtxStub) Dispatch(fidl.DispatchArgs) (fidl.Message, bool, error)
+pkg syscall/zx/io, method (*DirectoryWatcherWithCtxStub) Dispatch(fidl.DispatchArgs) (fidl_encoding.Message, bool, error)
 pkg syscall/zx/io, method (*DirectoryWithCtxInterface) Call(uint32, zx.Time, []uint8, []zx.Handle, []uint8, []zx.Handle) (uint32, uint32, error)
 pkg syscall/zx/io, method (*DirectoryWithCtxInterface) Clone(context.Context, uint32, NodeWithCtxInterfaceRequest) error
 pkg syscall/zx/io, method (*DirectoryWithCtxInterface) Close(context.Context) (int32, error)
@@ -2246,7 +2463,7 @@ pkg syscall/zx/io, method (*DirectoryWithCtxInterfaceRequest) Read([]uint8, []zx
 pkg syscall/zx/io, method (*DirectoryWithCtxInterfaceRequest) ReadEtc([]uint8, []zx.HandleInfo, uint32) (uint32, uint32, error)
 pkg syscall/zx/io, method (*DirectoryWithCtxInterfaceRequest) Write([]uint8, []zx.Handle, uint32) error
 pkg syscall/zx/io, method (*DirectoryWithCtxInterfaceRequest) WriteEtc([]uint8, []zx.HandleDisposition, uint32) error
-pkg syscall/zx/io, method (*DirectoryWithCtxStub) Dispatch(fidl.DispatchArgs) (fidl.Message, bool, error)
+pkg syscall/zx/io, method (*DirectoryWithCtxStub) Dispatch(fidl.DispatchArgs) (fidl_encoding.Message, bool, error)
 pkg syscall/zx/io, method (*DirectoryWithCtxTransitionalBase) NodeGetFlags(context.Context) (int32, uint32, error)
 pkg syscall/zx/io, method (*DirectoryWithCtxTransitionalBase) NodeSetFlags(context.Context, uint32) (int32, error)
 pkg syscall/zx/io, method (*FileEventProxy) Call(uint32, zx.Time, []uint8, []zx.Handle, []uint8, []zx.Handle) (uint32, uint32, error)
@@ -2257,7 +2474,7 @@ pkg syscall/zx/io, method (*FileEventProxy) Read([]uint8, []zx.Handle, uint32) (
 pkg syscall/zx/io, method (*FileEventProxy) ReadEtc([]uint8, []zx.HandleInfo, uint32) (uint32, uint32, error)
 pkg syscall/zx/io, method (*FileEventProxy) Write([]uint8, []zx.Handle, uint32) error
 pkg syscall/zx/io, method (*FileEventProxy) WriteEtc([]uint8, []zx.HandleDisposition, uint32) error
-pkg syscall/zx/io, method (*FileObject) Marshaler() fidl.Marshaler
+pkg syscall/zx/io, method (*FileObject) Marshaler() fidl_encoding.Marshaler
 pkg syscall/zx/io, method (*FileWithCtxInterface) Call(uint32, zx.Time, []uint8, []zx.Handle, []uint8, []zx.Handle) (uint32, uint32, error)
 pkg syscall/zx/io, method (*FileWithCtxInterface) Clone(context.Context, uint32, NodeWithCtxInterfaceRequest) error
 pkg syscall/zx/io, method (*FileWithCtxInterface) Close(context.Context) (int32, error)
@@ -2287,11 +2504,11 @@ pkg syscall/zx/io, method (*FileWithCtxInterfaceRequest) Read([]uint8, []zx.Hand
 pkg syscall/zx/io, method (*FileWithCtxInterfaceRequest) ReadEtc([]uint8, []zx.HandleInfo, uint32) (uint32, uint32, error)
 pkg syscall/zx/io, method (*FileWithCtxInterfaceRequest) Write([]uint8, []zx.Handle, uint32) error
 pkg syscall/zx/io, method (*FileWithCtxInterfaceRequest) WriteEtc([]uint8, []zx.HandleDisposition, uint32) error
-pkg syscall/zx/io, method (*FileWithCtxStub) Dispatch(fidl.DispatchArgs) (fidl.Message, bool, error)
+pkg syscall/zx/io, method (*FileWithCtxStub) Dispatch(fidl.DispatchArgs) (fidl_encoding.Message, bool, error)
 pkg syscall/zx/io, method (*FileWithCtxTransitionalBase) NodeGetFlags(context.Context) (int32, uint32, error)
 pkg syscall/zx/io, method (*FileWithCtxTransitionalBase) NodeSetFlags(context.Context, uint32) (int32, error)
-pkg syscall/zx/io, method (*FilesystemInfo) Marshaler() fidl.Marshaler
-pkg syscall/zx/io, method (*NodeAttributes) Marshaler() fidl.Marshaler
+pkg syscall/zx/io, method (*FilesystemInfo) Marshaler() fidl_encoding.Marshaler
+pkg syscall/zx/io, method (*NodeAttributes) Marshaler() fidl_encoding.Marshaler
 pkg syscall/zx/io, method (*NodeEventProxy) Call(uint32, zx.Time, []uint8, []zx.Handle, []uint8, []zx.Handle) (uint32, uint32, error)
 pkg syscall/zx/io, method (*NodeEventProxy) Close() error
 pkg syscall/zx/io, method (*NodeEventProxy) Handle() *zx.Handle
@@ -2333,15 +2550,15 @@ pkg syscall/zx/io, method (*NodeWithCtxInterfaceRequest) Read([]uint8, []zx.Hand
 pkg syscall/zx/io, method (*NodeWithCtxInterfaceRequest) ReadEtc([]uint8, []zx.HandleInfo, uint32) (uint32, uint32, error)
 pkg syscall/zx/io, method (*NodeWithCtxInterfaceRequest) Write([]uint8, []zx.Handle, uint32) error
 pkg syscall/zx/io, method (*NodeWithCtxInterfaceRequest) WriteEtc([]uint8, []zx.HandleDisposition, uint32) error
-pkg syscall/zx/io, method (*NodeWithCtxStub) Dispatch(fidl.DispatchArgs) (fidl.Message, bool, error)
+pkg syscall/zx/io, method (*NodeWithCtxStub) Dispatch(fidl.DispatchArgs) (fidl_encoding.Message, bool, error)
 pkg syscall/zx/io, method (*NodeWithCtxTransitionalBase) NodeGetFlags(context.Context) (int32, uint32, error)
 pkg syscall/zx/io, method (*NodeWithCtxTransitionalBase) NodeSetFlags(context.Context, uint32) (int32, error)
-pkg syscall/zx/io, method (*Pipe) Marshaler() fidl.Marshaler
-pkg syscall/zx/io, method (*Service) Marshaler() fidl.Marshaler
-pkg syscall/zx/io, method (*StreamSocket) Marshaler() fidl.Marshaler
-pkg syscall/zx/io, method (*Tty) Marshaler() fidl.Marshaler
-pkg syscall/zx/io, method (*Vmofile) Marshaler() fidl.Marshaler
-pkg syscall/zx/io, method (*WatchedEvent) Marshaler() fidl.Marshaler
+pkg syscall/zx/io, method (*Pipe) Marshaler() fidl_encoding.Marshaler
+pkg syscall/zx/io, method (*Service) Marshaler() fidl_encoding.Marshaler
+pkg syscall/zx/io, method (*StreamSocket) Marshaler() fidl_encoding.Marshaler
+pkg syscall/zx/io, method (*Tty) Marshaler() fidl_encoding.Marshaler
+pkg syscall/zx/io, method (*Vmofile) Marshaler() fidl_encoding.Marshaler
+pkg syscall/zx/io, method (*WatchedEvent) Marshaler() fidl_encoding.Marshaler
 pkg syscall/zx/io, method (SeekOrigin) String() string
 pkg syscall/zx/io, type DatagramSocket struct
 pkg syscall/zx/io, type DatagramSocket struct, Event zx.Handle
@@ -2521,12 +2738,12 @@ pkg syscall/zx/mem, const Data_unknownData = 0
 pkg syscall/zx/mem, const Data_unknownData ideal-int
 pkg syscall/zx/mem, func DataWithBuffer(Buffer) Data
 pkg syscall/zx/mem, func DataWithBytes([]uint8) Data
-pkg syscall/zx/mem, method (*Buffer) Marshaler() fidl.Marshaler
+pkg syscall/zx/mem, method (*Buffer) Marshaler() fidl_encoding.Marshaler
 pkg syscall/zx/mem, method (*Data) Ordinal() uint64
 pkg syscall/zx/mem, method (*Data) SetBuffer(Buffer)
 pkg syscall/zx/mem, method (*Data) SetBytes([]uint8)
 pkg syscall/zx/mem, method (*Data) Which() I_dataTag
-pkg syscall/zx/mem, method (*Range) Marshaler() fidl.Marshaler
+pkg syscall/zx/mem, method (*Range) Marshaler() fidl_encoding.Marshaler
 pkg syscall/zx/mem, type Buffer struct
 pkg syscall/zx/mem, type Buffer struct, Size uint64
 pkg syscall/zx/mem, type Buffer struct, Vmo zx.VMO
@@ -2640,18 +2857,18 @@ pkg syscall/zx/net, method (*ConnectivityWithCtxInterfaceRequest) Read([]uint8, 
 pkg syscall/zx/net, method (*ConnectivityWithCtxInterfaceRequest) ReadEtc([]uint8, []zx.HandleInfo, uint32) (uint32, uint32, error)
 pkg syscall/zx/net, method (*ConnectivityWithCtxInterfaceRequest) Write([]uint8, []zx.Handle, uint32) error
 pkg syscall/zx/net, method (*ConnectivityWithCtxInterfaceRequest) WriteEtc([]uint8, []zx.HandleDisposition, uint32) error
-pkg syscall/zx/net, method (*ConnectivityWithCtxStub) Dispatch(fidl.DispatchArgs) (fidl.Message, bool, error)
-pkg syscall/zx/net, method (*Endpoint) Marshaler() fidl.Marshaler
+pkg syscall/zx/net, method (*ConnectivityWithCtxStub) Dispatch(fidl.DispatchArgs) (fidl_encoding.Message, bool, error)
+pkg syscall/zx/net, method (*Endpoint) Marshaler() fidl_encoding.Marshaler
 pkg syscall/zx/net, method (*IpAddress) Ordinal() uint64
 pkg syscall/zx/net, method (*IpAddress) SetIpv4(Ipv4Address)
 pkg syscall/zx/net, method (*IpAddress) SetIpv6(Ipv6Address)
 pkg syscall/zx/net, method (*IpAddress) Which() I_ipAddressTag
-pkg syscall/zx/net, method (*IpAddressInfo) Marshaler() fidl.Marshaler
-pkg syscall/zx/net, method (*Ipv4Address) Marshaler() fidl.Marshaler
-pkg syscall/zx/net, method (*Ipv4SocketAddress) Marshaler() fidl.Marshaler
-pkg syscall/zx/net, method (*Ipv6Address) Marshaler() fidl.Marshaler
-pkg syscall/zx/net, method (*Ipv6SocketAddress) Marshaler() fidl.Marshaler
-pkg syscall/zx/net, method (*MacAddress) Marshaler() fidl.Marshaler
+pkg syscall/zx/net, method (*IpAddressInfo) Marshaler() fidl_encoding.Marshaler
+pkg syscall/zx/net, method (*Ipv4Address) Marshaler() fidl_encoding.Marshaler
+pkg syscall/zx/net, method (*Ipv4SocketAddress) Marshaler() fidl_encoding.Marshaler
+pkg syscall/zx/net, method (*Ipv6Address) Marshaler() fidl_encoding.Marshaler
+pkg syscall/zx/net, method (*Ipv6SocketAddress) Marshaler() fidl_encoding.Marshaler
+pkg syscall/zx/net, method (*MacAddress) Marshaler() fidl_encoding.Marshaler
 pkg syscall/zx/net, method (*NameLookupEventProxy) Call(uint32, zx.Time, []uint8, []zx.Handle, []uint8, []zx.Handle) (uint32, uint32, error)
 pkg syscall/zx/net, method (*NameLookupEventProxy) Close() error
 pkg syscall/zx/net, method (*NameLookupEventProxy) Handle() *zx.Handle
@@ -2659,12 +2876,12 @@ pkg syscall/zx/net, method (*NameLookupEventProxy) Read([]uint8, []zx.Handle, ui
 pkg syscall/zx/net, method (*NameLookupEventProxy) ReadEtc([]uint8, []zx.HandleInfo, uint32) (uint32, uint32, error)
 pkg syscall/zx/net, method (*NameLookupEventProxy) Write([]uint8, []zx.Handle, uint32) error
 pkg syscall/zx/net, method (*NameLookupEventProxy) WriteEtc([]uint8, []zx.HandleDisposition, uint32) error
-pkg syscall/zx/net, method (*NameLookupLookupHostnameResponse) Marshaler() fidl.Marshaler
+pkg syscall/zx/net, method (*NameLookupLookupHostnameResponse) Marshaler() fidl_encoding.Marshaler
 pkg syscall/zx/net, method (*NameLookupLookupHostnameResult) Ordinal() uint64
 pkg syscall/zx/net, method (*NameLookupLookupHostnameResult) SetErr(LookupError)
 pkg syscall/zx/net, method (*NameLookupLookupHostnameResult) SetResponse(NameLookupLookupHostnameResponse)
 pkg syscall/zx/net, method (*NameLookupLookupHostnameResult) Which() I_nameLookupLookupHostnameResultTag
-pkg syscall/zx/net, method (*NameLookupLookupIpResponse) Marshaler() fidl.Marshaler
+pkg syscall/zx/net, method (*NameLookupLookupIpResponse) Marshaler() fidl_encoding.Marshaler
 pkg syscall/zx/net, method (*NameLookupLookupIpResult) Ordinal() uint64
 pkg syscall/zx/net, method (*NameLookupLookupIpResult) SetErr(LookupError)
 pkg syscall/zx/net, method (*NameLookupLookupIpResult) SetResponse(NameLookupLookupIpResponse)
@@ -2685,12 +2902,12 @@ pkg syscall/zx/net, method (*NameLookupWithCtxInterfaceRequest) Read([]uint8, []
 pkg syscall/zx/net, method (*NameLookupWithCtxInterfaceRequest) ReadEtc([]uint8, []zx.HandleInfo, uint32) (uint32, uint32, error)
 pkg syscall/zx/net, method (*NameLookupWithCtxInterfaceRequest) Write([]uint8, []zx.Handle, uint32) error
 pkg syscall/zx/net, method (*NameLookupWithCtxInterfaceRequest) WriteEtc([]uint8, []zx.HandleDisposition, uint32) error
-pkg syscall/zx/net, method (*NameLookupWithCtxStub) Dispatch(fidl.DispatchArgs) (fidl.Message, bool, error)
+pkg syscall/zx/net, method (*NameLookupWithCtxStub) Dispatch(fidl.DispatchArgs) (fidl_encoding.Message, bool, error)
 pkg syscall/zx/net, method (*SocketAddress) Ordinal() uint64
 pkg syscall/zx/net, method (*SocketAddress) SetIpv4(Ipv4SocketAddress)
 pkg syscall/zx/net, method (*SocketAddress) SetIpv6(Ipv6SocketAddress)
 pkg syscall/zx/net, method (*SocketAddress) Which() I_socketAddressTag
-pkg syscall/zx/net, method (*Subnet) Marshaler() fidl.Marshaler
+pkg syscall/zx/net, method (*Subnet) Marshaler() fidl_encoding.Marshaler
 pkg syscall/zx/net, method (ConnectivityWithCtxInterfaceRequest) Name() string
 pkg syscall/zx/net, method (ConnectivityWithCtxInterfaceRequest) ToChannel() zx.Channel
 pkg syscall/zx/net, method (LookupError) String() string
@@ -2973,16 +3190,16 @@ pkg syscall/zx/net/stack, method (*ForwardingDestination) Ordinal() uint64
 pkg syscall/zx/net/stack, method (*ForwardingDestination) SetDeviceId(uint64)
 pkg syscall/zx/net/stack, method (*ForwardingDestination) SetNextHop(net.IpAddress)
 pkg syscall/zx/net/stack, method (*ForwardingDestination) Which() I_forwardingDestinationTag
-pkg syscall/zx/net/stack, method (*ForwardingEntry) Marshaler() fidl.Marshaler
-pkg syscall/zx/net/stack, method (*InterfaceAddress) Marshaler() fidl.Marshaler
-pkg syscall/zx/net/stack, method (*InterfaceInfo) Marshaler() fidl.Marshaler
-pkg syscall/zx/net/stack, method (*InterfaceProperties) Marshaler() fidl.Marshaler
+pkg syscall/zx/net/stack, method (*ForwardingEntry) Marshaler() fidl_encoding.Marshaler
+pkg syscall/zx/net/stack, method (*InterfaceAddress) Marshaler() fidl_encoding.Marshaler
+pkg syscall/zx/net/stack, method (*InterfaceInfo) Marshaler() fidl_encoding.Marshaler
+pkg syscall/zx/net/stack, method (*InterfaceProperties) Marshaler() fidl_encoding.Marshaler
 pkg syscall/zx/net/stack, method (*InterfaceStatus) Ordinal() uint64
 pkg syscall/zx/net/stack, method (*InterfaceStatus) SetAdministrative(AdministrativeStatus)
 pkg syscall/zx/net/stack, method (*InterfaceStatus) SetPhysical(PhysicalStatus)
 pkg syscall/zx/net/stack, method (*InterfaceStatus) SetPresence(PresenceStatus)
 pkg syscall/zx/net/stack, method (*InterfaceStatus) Which() I_interfaceStatusTag
-pkg syscall/zx/net/stack, method (*InterfaceStatusChange) Marshaler() fidl.Marshaler
+pkg syscall/zx/net/stack, method (*InterfaceStatusChange) Marshaler() fidl_encoding.Marshaler
 pkg syscall/zx/net/stack, method (*LogEventProxy) Call(uint32, zx.Time, []uint8, []zx.Handle, []uint8, []zx.Handle) (uint32, uint32, error)
 pkg syscall/zx/net/stack, method (*LogEventProxy) Close() error
 pkg syscall/zx/net/stack, method (*LogEventProxy) Handle() *zx.Handle
@@ -2990,7 +3207,7 @@ pkg syscall/zx/net/stack, method (*LogEventProxy) Read([]uint8, []zx.Handle, uin
 pkg syscall/zx/net/stack, method (*LogEventProxy) ReadEtc([]uint8, []zx.HandleInfo, uint32) (uint32, uint32, error)
 pkg syscall/zx/net/stack, method (*LogEventProxy) Write([]uint8, []zx.Handle, uint32) error
 pkg syscall/zx/net/stack, method (*LogEventProxy) WriteEtc([]uint8, []zx.HandleDisposition, uint32) error
-pkg syscall/zx/net/stack, method (*LogSetLogLevelResponse) Marshaler() fidl.Marshaler
+pkg syscall/zx/net/stack, method (*LogSetLogLevelResponse) Marshaler() fidl_encoding.Marshaler
 pkg syscall/zx/net/stack, method (*LogSetLogLevelResult) Ordinal() uint64
 pkg syscall/zx/net/stack, method (*LogSetLogLevelResult) SetErr(Error)
 pkg syscall/zx/net/stack, method (*LogSetLogLevelResult) SetResponse(LogSetLogLevelResponse)
@@ -3010,53 +3227,53 @@ pkg syscall/zx/net/stack, method (*LogWithCtxInterfaceRequest) Read([]uint8, []z
 pkg syscall/zx/net/stack, method (*LogWithCtxInterfaceRequest) ReadEtc([]uint8, []zx.HandleInfo, uint32) (uint32, uint32, error)
 pkg syscall/zx/net/stack, method (*LogWithCtxInterfaceRequest) Write([]uint8, []zx.Handle, uint32) error
 pkg syscall/zx/net/stack, method (*LogWithCtxInterfaceRequest) WriteEtc([]uint8, []zx.HandleDisposition, uint32) error
-pkg syscall/zx/net/stack, method (*LogWithCtxStub) Dispatch(fidl.DispatchArgs) (fidl.Message, bool, error)
-pkg syscall/zx/net/stack, method (*StackAddEthernetInterfaceResponse) Marshaler() fidl.Marshaler
+pkg syscall/zx/net/stack, method (*LogWithCtxStub) Dispatch(fidl.DispatchArgs) (fidl_encoding.Message, bool, error)
+pkg syscall/zx/net/stack, method (*StackAddEthernetInterfaceResponse) Marshaler() fidl_encoding.Marshaler
 pkg syscall/zx/net/stack, method (*StackAddEthernetInterfaceResult) Ordinal() uint64
 pkg syscall/zx/net/stack, method (*StackAddEthernetInterfaceResult) SetErr(Error)
 pkg syscall/zx/net/stack, method (*StackAddEthernetInterfaceResult) SetResponse(StackAddEthernetInterfaceResponse)
 pkg syscall/zx/net/stack, method (*StackAddEthernetInterfaceResult) Which() I_stackAddEthernetInterfaceResultTag
-pkg syscall/zx/net/stack, method (*StackAddForwardingEntryResponse) Marshaler() fidl.Marshaler
+pkg syscall/zx/net/stack, method (*StackAddForwardingEntryResponse) Marshaler() fidl_encoding.Marshaler
 pkg syscall/zx/net/stack, method (*StackAddForwardingEntryResult) Ordinal() uint64
 pkg syscall/zx/net/stack, method (*StackAddForwardingEntryResult) SetErr(Error)
 pkg syscall/zx/net/stack, method (*StackAddForwardingEntryResult) SetResponse(StackAddForwardingEntryResponse)
 pkg syscall/zx/net/stack, method (*StackAddForwardingEntryResult) Which() I_stackAddForwardingEntryResultTag
-pkg syscall/zx/net/stack, method (*StackAddInterfaceAddressResponse) Marshaler() fidl.Marshaler
+pkg syscall/zx/net/stack, method (*StackAddInterfaceAddressResponse) Marshaler() fidl_encoding.Marshaler
 pkg syscall/zx/net/stack, method (*StackAddInterfaceAddressResult) Ordinal() uint64
 pkg syscall/zx/net/stack, method (*StackAddInterfaceAddressResult) SetErr(Error)
 pkg syscall/zx/net/stack, method (*StackAddInterfaceAddressResult) SetResponse(StackAddInterfaceAddressResponse)
 pkg syscall/zx/net/stack, method (*StackAddInterfaceAddressResult) Which() I_stackAddInterfaceAddressResultTag
-pkg syscall/zx/net/stack, method (*StackDelEthernetInterfaceResponse) Marshaler() fidl.Marshaler
+pkg syscall/zx/net/stack, method (*StackDelEthernetInterfaceResponse) Marshaler() fidl_encoding.Marshaler
 pkg syscall/zx/net/stack, method (*StackDelEthernetInterfaceResult) Ordinal() uint64
 pkg syscall/zx/net/stack, method (*StackDelEthernetInterfaceResult) SetErr(Error)
 pkg syscall/zx/net/stack, method (*StackDelEthernetInterfaceResult) SetResponse(StackDelEthernetInterfaceResponse)
 pkg syscall/zx/net/stack, method (*StackDelEthernetInterfaceResult) Which() I_stackDelEthernetInterfaceResultTag
-pkg syscall/zx/net/stack, method (*StackDelForwardingEntryResponse) Marshaler() fidl.Marshaler
+pkg syscall/zx/net/stack, method (*StackDelForwardingEntryResponse) Marshaler() fidl_encoding.Marshaler
 pkg syscall/zx/net/stack, method (*StackDelForwardingEntryResult) Ordinal() uint64
 pkg syscall/zx/net/stack, method (*StackDelForwardingEntryResult) SetErr(Error)
 pkg syscall/zx/net/stack, method (*StackDelForwardingEntryResult) SetResponse(StackDelForwardingEntryResponse)
 pkg syscall/zx/net/stack, method (*StackDelForwardingEntryResult) Which() I_stackDelForwardingEntryResultTag
-pkg syscall/zx/net/stack, method (*StackDelInterfaceAddressResponse) Marshaler() fidl.Marshaler
+pkg syscall/zx/net/stack, method (*StackDelInterfaceAddressResponse) Marshaler() fidl_encoding.Marshaler
 pkg syscall/zx/net/stack, method (*StackDelInterfaceAddressResult) Ordinal() uint64
 pkg syscall/zx/net/stack, method (*StackDelInterfaceAddressResult) SetErr(Error)
 pkg syscall/zx/net/stack, method (*StackDelInterfaceAddressResult) SetResponse(StackDelInterfaceAddressResponse)
 pkg syscall/zx/net/stack, method (*StackDelInterfaceAddressResult) Which() I_stackDelInterfaceAddressResultTag
-pkg syscall/zx/net/stack, method (*StackDisableInterfaceResponse) Marshaler() fidl.Marshaler
+pkg syscall/zx/net/stack, method (*StackDisableInterfaceResponse) Marshaler() fidl_encoding.Marshaler
 pkg syscall/zx/net/stack, method (*StackDisableInterfaceResult) Ordinal() uint64
 pkg syscall/zx/net/stack, method (*StackDisableInterfaceResult) SetErr(Error)
 pkg syscall/zx/net/stack, method (*StackDisableInterfaceResult) SetResponse(StackDisableInterfaceResponse)
 pkg syscall/zx/net/stack, method (*StackDisableInterfaceResult) Which() I_stackDisableInterfaceResultTag
-pkg syscall/zx/net/stack, method (*StackDisablePacketFilterResponse) Marshaler() fidl.Marshaler
+pkg syscall/zx/net/stack, method (*StackDisablePacketFilterResponse) Marshaler() fidl_encoding.Marshaler
 pkg syscall/zx/net/stack, method (*StackDisablePacketFilterResult) Ordinal() uint64
 pkg syscall/zx/net/stack, method (*StackDisablePacketFilterResult) SetErr(Error)
 pkg syscall/zx/net/stack, method (*StackDisablePacketFilterResult) SetResponse(StackDisablePacketFilterResponse)
 pkg syscall/zx/net/stack, method (*StackDisablePacketFilterResult) Which() I_stackDisablePacketFilterResultTag
-pkg syscall/zx/net/stack, method (*StackEnableInterfaceResponse) Marshaler() fidl.Marshaler
+pkg syscall/zx/net/stack, method (*StackEnableInterfaceResponse) Marshaler() fidl_encoding.Marshaler
 pkg syscall/zx/net/stack, method (*StackEnableInterfaceResult) Ordinal() uint64
 pkg syscall/zx/net/stack, method (*StackEnableInterfaceResult) SetErr(Error)
 pkg syscall/zx/net/stack, method (*StackEnableInterfaceResult) SetResponse(StackEnableInterfaceResponse)
 pkg syscall/zx/net/stack, method (*StackEnableInterfaceResult) Which() I_stackEnableInterfaceResultTag
-pkg syscall/zx/net/stack, method (*StackEnablePacketFilterResponse) Marshaler() fidl.Marshaler
+pkg syscall/zx/net/stack, method (*StackEnablePacketFilterResponse) Marshaler() fidl_encoding.Marshaler
 pkg syscall/zx/net/stack, method (*StackEnablePacketFilterResult) Ordinal() uint64
 pkg syscall/zx/net/stack, method (*StackEnablePacketFilterResult) SetErr(Error)
 pkg syscall/zx/net/stack, method (*StackEnablePacketFilterResult) SetResponse(StackEnablePacketFilterResponse)
@@ -3069,7 +3286,7 @@ pkg syscall/zx/net/stack, method (*StackEventProxy) Read([]uint8, []zx.Handle, u
 pkg syscall/zx/net/stack, method (*StackEventProxy) ReadEtc([]uint8, []zx.HandleInfo, uint32) (uint32, uint32, error)
 pkg syscall/zx/net/stack, method (*StackEventProxy) Write([]uint8, []zx.Handle, uint32) error
 pkg syscall/zx/net/stack, method (*StackEventProxy) WriteEtc([]uint8, []zx.HandleDisposition, uint32) error
-pkg syscall/zx/net/stack, method (*StackGetInterfaceInfoResponse) Marshaler() fidl.Marshaler
+pkg syscall/zx/net/stack, method (*StackGetInterfaceInfoResponse) Marshaler() fidl_encoding.Marshaler
 pkg syscall/zx/net/stack, method (*StackGetInterfaceInfoResult) Ordinal() uint64
 pkg syscall/zx/net/stack, method (*StackGetInterfaceInfoResult) SetErr(Error)
 pkg syscall/zx/net/stack, method (*StackGetInterfaceInfoResult) SetResponse(StackGetInterfaceInfoResponse)
@@ -3104,7 +3321,7 @@ pkg syscall/zx/net/stack, method (*StackWithCtxInterfaceRequest) Read([]uint8, [
 pkg syscall/zx/net/stack, method (*StackWithCtxInterfaceRequest) ReadEtc([]uint8, []zx.HandleInfo, uint32) (uint32, uint32, error)
 pkg syscall/zx/net/stack, method (*StackWithCtxInterfaceRequest) Write([]uint8, []zx.Handle, uint32) error
 pkg syscall/zx/net/stack, method (*StackWithCtxInterfaceRequest) WriteEtc([]uint8, []zx.HandleDisposition, uint32) error
-pkg syscall/zx/net/stack, method (*StackWithCtxStub) Dispatch(fidl.DispatchArgs) (fidl.Message, bool, error)
+pkg syscall/zx/net/stack, method (*StackWithCtxStub) Dispatch(fidl.DispatchArgs) (fidl_encoding.Message, bool, error)
 pkg syscall/zx/net/stack, method (AdministrativeStatus) String() string
 pkg syscall/zx/net/stack, method (Error) String() string
 pkg syscall/zx/net/stack, method (LogLevelFilter) String() string
@@ -3574,12 +3791,12 @@ pkg syscall/zx/posix/socket, func StreamSocketAcceptResultWithErr(int32) StreamS
 pkg syscall/zx/posix/socket, func StreamSocketAcceptResultWithResponse(StreamSocketAcceptResponse) StreamSocketAcceptResult
 pkg syscall/zx/posix/socket, func StreamSocketListenResultWithErr(int32) StreamSocketListenResult
 pkg syscall/zx/posix/socket, func StreamSocketListenResultWithResponse(StreamSocketListenResponse) StreamSocketListenResult
-pkg syscall/zx/posix/socket, method (*BaseSocketBindResponse) Marshaler() fidl.Marshaler
+pkg syscall/zx/posix/socket, method (*BaseSocketBindResponse) Marshaler() fidl_encoding.Marshaler
 pkg syscall/zx/posix/socket, method (*BaseSocketBindResult) Ordinal() uint64
 pkg syscall/zx/posix/socket, method (*BaseSocketBindResult) SetErr(int32)
 pkg syscall/zx/posix/socket, method (*BaseSocketBindResult) SetResponse(BaseSocketBindResponse)
 pkg syscall/zx/posix/socket, method (*BaseSocketBindResult) Which() I_baseSocketBindResultTag
-pkg syscall/zx/posix/socket, method (*BaseSocketConnectResponse) Marshaler() fidl.Marshaler
+pkg syscall/zx/posix/socket, method (*BaseSocketConnectResponse) Marshaler() fidl_encoding.Marshaler
 pkg syscall/zx/posix/socket, method (*BaseSocketConnectResult) Ordinal() uint64
 pkg syscall/zx/posix/socket, method (*BaseSocketConnectResult) SetErr(int32)
 pkg syscall/zx/posix/socket, method (*BaseSocketConnectResult) SetResponse(BaseSocketConnectResponse)
@@ -3592,22 +3809,22 @@ pkg syscall/zx/posix/socket, method (*BaseSocketEventProxy) Read([]uint8, []zx.H
 pkg syscall/zx/posix/socket, method (*BaseSocketEventProxy) ReadEtc([]uint8, []zx.HandleInfo, uint32) (uint32, uint32, error)
 pkg syscall/zx/posix/socket, method (*BaseSocketEventProxy) Write([]uint8, []zx.Handle, uint32) error
 pkg syscall/zx/posix/socket, method (*BaseSocketEventProxy) WriteEtc([]uint8, []zx.HandleDisposition, uint32) error
-pkg syscall/zx/posix/socket, method (*BaseSocketGetPeerNameResponse) Marshaler() fidl.Marshaler
+pkg syscall/zx/posix/socket, method (*BaseSocketGetPeerNameResponse) Marshaler() fidl_encoding.Marshaler
 pkg syscall/zx/posix/socket, method (*BaseSocketGetPeerNameResult) Ordinal() uint64
 pkg syscall/zx/posix/socket, method (*BaseSocketGetPeerNameResult) SetErr(int32)
 pkg syscall/zx/posix/socket, method (*BaseSocketGetPeerNameResult) SetResponse(BaseSocketGetPeerNameResponse)
 pkg syscall/zx/posix/socket, method (*BaseSocketGetPeerNameResult) Which() I_baseSocketGetPeerNameResultTag
-pkg syscall/zx/posix/socket, method (*BaseSocketGetSockNameResponse) Marshaler() fidl.Marshaler
+pkg syscall/zx/posix/socket, method (*BaseSocketGetSockNameResponse) Marshaler() fidl_encoding.Marshaler
 pkg syscall/zx/posix/socket, method (*BaseSocketGetSockNameResult) Ordinal() uint64
 pkg syscall/zx/posix/socket, method (*BaseSocketGetSockNameResult) SetErr(int32)
 pkg syscall/zx/posix/socket, method (*BaseSocketGetSockNameResult) SetResponse(BaseSocketGetSockNameResponse)
 pkg syscall/zx/posix/socket, method (*BaseSocketGetSockNameResult) Which() I_baseSocketGetSockNameResultTag
-pkg syscall/zx/posix/socket, method (*BaseSocketGetSockOptResponse) Marshaler() fidl.Marshaler
+pkg syscall/zx/posix/socket, method (*BaseSocketGetSockOptResponse) Marshaler() fidl_encoding.Marshaler
 pkg syscall/zx/posix/socket, method (*BaseSocketGetSockOptResult) Ordinal() uint64
 pkg syscall/zx/posix/socket, method (*BaseSocketGetSockOptResult) SetErr(int32)
 pkg syscall/zx/posix/socket, method (*BaseSocketGetSockOptResult) SetResponse(BaseSocketGetSockOptResponse)
 pkg syscall/zx/posix/socket, method (*BaseSocketGetSockOptResult) Which() I_baseSocketGetSockOptResultTag
-pkg syscall/zx/posix/socket, method (*BaseSocketSetSockOptResponse) Marshaler() fidl.Marshaler
+pkg syscall/zx/posix/socket, method (*BaseSocketSetSockOptResponse) Marshaler() fidl_encoding.Marshaler
 pkg syscall/zx/posix/socket, method (*BaseSocketSetSockOptResult) Ordinal() uint64
 pkg syscall/zx/posix/socket, method (*BaseSocketSetSockOptResult) SetErr(int32)
 pkg syscall/zx/posix/socket, method (*BaseSocketSetSockOptResult) SetResponse(BaseSocketSetSockOptResponse)
@@ -3640,7 +3857,7 @@ pkg syscall/zx/posix/socket, method (*BaseSocketWithCtxInterfaceRequest) Read([]
 pkg syscall/zx/posix/socket, method (*BaseSocketWithCtxInterfaceRequest) ReadEtc([]uint8, []zx.HandleInfo, uint32) (uint32, uint32, error)
 pkg syscall/zx/posix/socket, method (*BaseSocketWithCtxInterfaceRequest) Write([]uint8, []zx.Handle, uint32) error
 pkg syscall/zx/posix/socket, method (*BaseSocketWithCtxInterfaceRequest) WriteEtc([]uint8, []zx.HandleDisposition, uint32) error
-pkg syscall/zx/posix/socket, method (*BaseSocketWithCtxStub) Dispatch(fidl.DispatchArgs) (fidl.Message, bool, error)
+pkg syscall/zx/posix/socket, method (*BaseSocketWithCtxStub) Dispatch(fidl.DispatchArgs) (fidl_encoding.Message, bool, error)
 pkg syscall/zx/posix/socket, method (*BaseSocketWithCtxTransitionalBase) NodeGetFlags(context.Context) (int32, uint32, error)
 pkg syscall/zx/posix/socket, method (*BaseSocketWithCtxTransitionalBase) NodeSetFlags(context.Context, uint32) (int32, error)
 pkg syscall/zx/posix/socket, method (*DatagramSocketEventProxy) Call(uint32, zx.Time, []uint8, []zx.Handle, []uint8, []zx.Handle) (uint32, uint32, error)
@@ -3651,22 +3868,22 @@ pkg syscall/zx/posix/socket, method (*DatagramSocketEventProxy) Read([]uint8, []
 pkg syscall/zx/posix/socket, method (*DatagramSocketEventProxy) ReadEtc([]uint8, []zx.HandleInfo, uint32) (uint32, uint32, error)
 pkg syscall/zx/posix/socket, method (*DatagramSocketEventProxy) Write([]uint8, []zx.Handle, uint32) error
 pkg syscall/zx/posix/socket, method (*DatagramSocketEventProxy) WriteEtc([]uint8, []zx.HandleDisposition, uint32) error
-pkg syscall/zx/posix/socket, method (*DatagramSocketRecvMsgResponse) Marshaler() fidl.Marshaler
+pkg syscall/zx/posix/socket, method (*DatagramSocketRecvMsgResponse) Marshaler() fidl_encoding.Marshaler
 pkg syscall/zx/posix/socket, method (*DatagramSocketRecvMsgResult) Ordinal() uint64
 pkg syscall/zx/posix/socket, method (*DatagramSocketRecvMsgResult) SetErr(int32)
 pkg syscall/zx/posix/socket, method (*DatagramSocketRecvMsgResult) SetResponse(DatagramSocketRecvMsgResponse)
 pkg syscall/zx/posix/socket, method (*DatagramSocketRecvMsgResult) Which() I_datagramSocketRecvMsgResultTag
-pkg syscall/zx/posix/socket, method (*DatagramSocketSendMsg2Response) Marshaler() fidl.Marshaler
+pkg syscall/zx/posix/socket, method (*DatagramSocketSendMsg2Response) Marshaler() fidl_encoding.Marshaler
 pkg syscall/zx/posix/socket, method (*DatagramSocketSendMsg2Result) Ordinal() uint64
 pkg syscall/zx/posix/socket, method (*DatagramSocketSendMsg2Result) SetErr(int32)
 pkg syscall/zx/posix/socket, method (*DatagramSocketSendMsg2Result) SetResponse(DatagramSocketSendMsg2Response)
 pkg syscall/zx/posix/socket, method (*DatagramSocketSendMsg2Result) Which() I_datagramSocketSendMsg2ResultTag
-pkg syscall/zx/posix/socket, method (*DatagramSocketSendMsgResponse) Marshaler() fidl.Marshaler
+pkg syscall/zx/posix/socket, method (*DatagramSocketSendMsgResponse) Marshaler() fidl_encoding.Marshaler
 pkg syscall/zx/posix/socket, method (*DatagramSocketSendMsgResult) Ordinal() uint64
 pkg syscall/zx/posix/socket, method (*DatagramSocketSendMsgResult) SetErr(int32)
 pkg syscall/zx/posix/socket, method (*DatagramSocketSendMsgResult) SetResponse(DatagramSocketSendMsgResponse)
 pkg syscall/zx/posix/socket, method (*DatagramSocketSendMsgResult) Which() I_datagramSocketSendMsgResultTag
-pkg syscall/zx/posix/socket, method (*DatagramSocketShutdownResponse) Marshaler() fidl.Marshaler
+pkg syscall/zx/posix/socket, method (*DatagramSocketShutdownResponse) Marshaler() fidl_encoding.Marshaler
 pkg syscall/zx/posix/socket, method (*DatagramSocketShutdownResult) Ordinal() uint64
 pkg syscall/zx/posix/socket, method (*DatagramSocketShutdownResult) SetErr(int32)
 pkg syscall/zx/posix/socket, method (*DatagramSocketShutdownResult) SetResponse(DatagramSocketShutdownResponse)
@@ -3703,7 +3920,7 @@ pkg syscall/zx/posix/socket, method (*DatagramSocketWithCtxInterfaceRequest) Rea
 pkg syscall/zx/posix/socket, method (*DatagramSocketWithCtxInterfaceRequest) ReadEtc([]uint8, []zx.HandleInfo, uint32) (uint32, uint32, error)
 pkg syscall/zx/posix/socket, method (*DatagramSocketWithCtxInterfaceRequest) Write([]uint8, []zx.Handle, uint32) error
 pkg syscall/zx/posix/socket, method (*DatagramSocketWithCtxInterfaceRequest) WriteEtc([]uint8, []zx.HandleDisposition, uint32) error
-pkg syscall/zx/posix/socket, method (*DatagramSocketWithCtxStub) Dispatch(fidl.DispatchArgs) (fidl.Message, bool, error)
+pkg syscall/zx/posix/socket, method (*DatagramSocketWithCtxStub) Dispatch(fidl.DispatchArgs) (fidl_encoding.Message, bool, error)
 pkg syscall/zx/posix/socket, method (*DatagramSocketWithCtxTransitionalBase) NodeGetFlags(context.Context) (int32, uint32, error)
 pkg syscall/zx/posix/socket, method (*DatagramSocketWithCtxTransitionalBase) NodeSetFlags(context.Context, uint32) (int32, error)
 pkg syscall/zx/posix/socket, method (*ProviderEventProxy) Call(uint32, zx.Time, []uint8, []zx.Handle, []uint8, []zx.Handle) (uint32, uint32, error)
@@ -3713,17 +3930,17 @@ pkg syscall/zx/posix/socket, method (*ProviderEventProxy) Read([]uint8, []zx.Han
 pkg syscall/zx/posix/socket, method (*ProviderEventProxy) ReadEtc([]uint8, []zx.HandleInfo, uint32) (uint32, uint32, error)
 pkg syscall/zx/posix/socket, method (*ProviderEventProxy) Write([]uint8, []zx.Handle, uint32) error
 pkg syscall/zx/posix/socket, method (*ProviderEventProxy) WriteEtc([]uint8, []zx.HandleDisposition, uint32) error
-pkg syscall/zx/posix/socket, method (*ProviderInterfaceIndexToNameResponse) Marshaler() fidl.Marshaler
+pkg syscall/zx/posix/socket, method (*ProviderInterfaceIndexToNameResponse) Marshaler() fidl_encoding.Marshaler
 pkg syscall/zx/posix/socket, method (*ProviderInterfaceIndexToNameResult) Ordinal() uint64
 pkg syscall/zx/posix/socket, method (*ProviderInterfaceIndexToNameResult) SetErr(int32)
 pkg syscall/zx/posix/socket, method (*ProviderInterfaceIndexToNameResult) SetResponse(ProviderInterfaceIndexToNameResponse)
 pkg syscall/zx/posix/socket, method (*ProviderInterfaceIndexToNameResult) Which() I_providerInterfaceIndexToNameResultTag
-pkg syscall/zx/posix/socket, method (*ProviderInterfaceNameToIndexResponse) Marshaler() fidl.Marshaler
+pkg syscall/zx/posix/socket, method (*ProviderInterfaceNameToIndexResponse) Marshaler() fidl_encoding.Marshaler
 pkg syscall/zx/posix/socket, method (*ProviderInterfaceNameToIndexResult) Ordinal() uint64
 pkg syscall/zx/posix/socket, method (*ProviderInterfaceNameToIndexResult) SetErr(int32)
 pkg syscall/zx/posix/socket, method (*ProviderInterfaceNameToIndexResult) SetResponse(ProviderInterfaceNameToIndexResponse)
 pkg syscall/zx/posix/socket, method (*ProviderInterfaceNameToIndexResult) Which() I_providerInterfaceNameToIndexResultTag
-pkg syscall/zx/posix/socket, method (*ProviderSocket2Response) Marshaler() fidl.Marshaler
+pkg syscall/zx/posix/socket, method (*ProviderSocket2Response) Marshaler() fidl_encoding.Marshaler
 pkg syscall/zx/posix/socket, method (*ProviderSocket2Result) Ordinal() uint64
 pkg syscall/zx/posix/socket, method (*ProviderSocket2Result) SetErr(int32)
 pkg syscall/zx/posix/socket, method (*ProviderSocket2Result) SetResponse(ProviderSocket2Response)
@@ -3745,8 +3962,8 @@ pkg syscall/zx/posix/socket, method (*ProviderWithCtxInterfaceRequest) Read([]ui
 pkg syscall/zx/posix/socket, method (*ProviderWithCtxInterfaceRequest) ReadEtc([]uint8, []zx.HandleInfo, uint32) (uint32, uint32, error)
 pkg syscall/zx/posix/socket, method (*ProviderWithCtxInterfaceRequest) Write([]uint8, []zx.Handle, uint32) error
 pkg syscall/zx/posix/socket, method (*ProviderWithCtxInterfaceRequest) WriteEtc([]uint8, []zx.HandleDisposition, uint32) error
-pkg syscall/zx/posix/socket, method (*ProviderWithCtxStub) Dispatch(fidl.DispatchArgs) (fidl.Message, bool, error)
-pkg syscall/zx/posix/socket, method (*StreamSocketAcceptResponse) Marshaler() fidl.Marshaler
+pkg syscall/zx/posix/socket, method (*ProviderWithCtxStub) Dispatch(fidl.DispatchArgs) (fidl_encoding.Message, bool, error)
+pkg syscall/zx/posix/socket, method (*StreamSocketAcceptResponse) Marshaler() fidl_encoding.Marshaler
 pkg syscall/zx/posix/socket, method (*StreamSocketAcceptResult) Ordinal() uint64
 pkg syscall/zx/posix/socket, method (*StreamSocketAcceptResult) SetErr(int32)
 pkg syscall/zx/posix/socket, method (*StreamSocketAcceptResult) SetResponse(StreamSocketAcceptResponse)
@@ -3759,7 +3976,7 @@ pkg syscall/zx/posix/socket, method (*StreamSocketEventProxy) Read([]uint8, []zx
 pkg syscall/zx/posix/socket, method (*StreamSocketEventProxy) ReadEtc([]uint8, []zx.HandleInfo, uint32) (uint32, uint32, error)
 pkg syscall/zx/posix/socket, method (*StreamSocketEventProxy) Write([]uint8, []zx.Handle, uint32) error
 pkg syscall/zx/posix/socket, method (*StreamSocketEventProxy) WriteEtc([]uint8, []zx.HandleDisposition, uint32) error
-pkg syscall/zx/posix/socket, method (*StreamSocketListenResponse) Marshaler() fidl.Marshaler
+pkg syscall/zx/posix/socket, method (*StreamSocketListenResponse) Marshaler() fidl_encoding.Marshaler
 pkg syscall/zx/posix/socket, method (*StreamSocketListenResult) Ordinal() uint64
 pkg syscall/zx/posix/socket, method (*StreamSocketListenResult) SetErr(int32)
 pkg syscall/zx/posix/socket, method (*StreamSocketListenResult) SetResponse(StreamSocketListenResponse)
@@ -3794,7 +4011,7 @@ pkg syscall/zx/posix/socket, method (*StreamSocketWithCtxInterfaceRequest) Read(
 pkg syscall/zx/posix/socket, method (*StreamSocketWithCtxInterfaceRequest) ReadEtc([]uint8, []zx.HandleInfo, uint32) (uint32, uint32, error)
 pkg syscall/zx/posix/socket, method (*StreamSocketWithCtxInterfaceRequest) Write([]uint8, []zx.Handle, uint32) error
 pkg syscall/zx/posix/socket, method (*StreamSocketWithCtxInterfaceRequest) WriteEtc([]uint8, []zx.HandleDisposition, uint32) error
-pkg syscall/zx/posix/socket, method (*StreamSocketWithCtxStub) Dispatch(fidl.DispatchArgs) (fidl.Message, bool, error)
+pkg syscall/zx/posix/socket, method (*StreamSocketWithCtxStub) Dispatch(fidl.DispatchArgs) (fidl_encoding.Message, bool, error)
 pkg syscall/zx/posix/socket, method (*StreamSocketWithCtxTransitionalBase) NodeGetFlags(context.Context) (int32, uint32, error)
 pkg syscall/zx/posix/socket, method (*StreamSocketWithCtxTransitionalBase) NodeSetFlags(context.Context, uint32) (int32, error)
 pkg syscall/zx/posix/socket, method (ProviderWithCtxInterfaceRequest) Name() string
@@ -4083,184 +4300,3 @@ pkg syscall/zx/zxsocket, type Socket interface, WriteAt([]uint8, int64) (int, er
 pkg syscall/zx/zxsocket, type StreamSocket struct
 pkg syscall/zx/zxwait, func Wait(zx.Handle, zx.Signals, zx.Time) (zx.Signals, error)
 pkg syscall/zx/zxwait, func WithRetry(func() error, zx.Handle, zx.Signals, zx.Signals) error
-pkg syscall/zx, func Sys_bti_create(Handle, uint32, uint64, *Handle) Status
-pkg syscall/zx, func Sys_bti_pin(Handle, uint32, Handle, uint64, uint64, *Paddr, uint, *Handle) Status
-pkg syscall/zx, func Sys_bti_release_quarantine(Handle) Status
-pkg syscall/zx, func Sys_cache_flush(unsafe.Pointer, uint, uint32) Status
-pkg syscall/zx, func Sys_channel_call(Handle, uint32, Time, *ChannelCallArgs, *uint32, *uint32) Status
-pkg syscall/zx, func Sys_channel_call_finish(Time, *ChannelCallArgs, *uint32, *uint32) Status
-pkg syscall/zx, func Sys_channel_call_noretry(Handle, uint32, Time, *ChannelCallArgs, *uint32, *uint32) Status
-pkg syscall/zx, func Sys_channel_create(uint32, *Handle, *Handle) Status
-pkg syscall/zx, func Sys_channel_read(Handle, uint32, unsafe.Pointer, *Handle, uint32, uint32, *uint32, *uint32) Status
-pkg syscall/zx, func Sys_channel_read_etc(Handle, uint32, unsafe.Pointer, *HandleInfo, uint32, uint32, *uint32, *uint32) Status
-pkg syscall/zx, func Sys_channel_write(Handle, uint32, unsafe.Pointer, uint32, *Handle, uint32) Status
-pkg syscall/zx, func Sys_channel_write_etc(Handle, uint32, unsafe.Pointer, uint32, *HandleDisposition, uint32) Status
-pkg syscall/zx, func Sys_clock_adjust(Handle, uint32, int64) Status
-pkg syscall/zx, func Sys_clock_create(uint64, unsafe.Pointer, *Handle) Status
-pkg syscall/zx, func Sys_clock_get(uint32, *Time) Status
-pkg syscall/zx, func Sys_clock_get_details(Handle, uint64, unsafe.Pointer) Status
-pkg syscall/zx, func Sys_clock_get_monotonic() Time
-pkg syscall/zx, func Sys_clock_get_monotonic_via_kernel() Time
-pkg syscall/zx, func Sys_clock_read(Handle, *Time) Status
-pkg syscall/zx, func Sys_clock_update(Handle, uint64, unsafe.Pointer) Status
-pkg syscall/zx, func Sys_cprng_add_entropy(unsafe.Pointer, uint) Status
-pkg syscall/zx, func Sys_cprng_draw(unsafe.Pointer, uint)
-pkg syscall/zx, func Sys_cprng_draw_once(unsafe.Pointer, uint) Status
-pkg syscall/zx, func Sys_deadline_after(Duration) Time
-pkg syscall/zx, func Sys_debug_read(Handle, *uint8, uint, *uint) Status
-pkg syscall/zx, func Sys_debug_send_command(Handle, *uint8, uint) Status
-pkg syscall/zx, func Sys_debug_write(*uint8, uint) Status
-pkg syscall/zx, func Sys_debuglog_create(Handle, uint32, *Handle) Status
-pkg syscall/zx, func Sys_debuglog_read(Handle, uint32, unsafe.Pointer, uint) Status
-pkg syscall/zx, func Sys_debuglog_write(Handle, uint32, unsafe.Pointer, uint) Status
-pkg syscall/zx, func Sys_event_create(uint32, *Handle) Status
-pkg syscall/zx, func Sys_eventpair_create(uint32, *Handle, *Handle) Status
-pkg syscall/zx, func Sys_exception_get_process(Handle, *Handle) Status
-pkg syscall/zx, func Sys_exception_get_thread(Handle, *Handle) Status
-pkg syscall/zx, func Sys_fifo_create(uint, uint, uint32, *Handle, *Handle) Status
-pkg syscall/zx, func Sys_fifo_read(Handle, uint, unsafe.Pointer, uint, *uint) Status
-pkg syscall/zx, func Sys_fifo_write(Handle, uint, unsafe.Pointer, uint, *uint) Status
-pkg syscall/zx, func Sys_framebuffer_get_info(Handle, *uint32, *uint32, *uint32, *uint32) Status
-pkg syscall/zx, func Sys_framebuffer_set_range(Handle, Handle, uint32, uint32, uint32, uint32, uint32) Status
-pkg syscall/zx, func Sys_futex_get_owner(*int32, *uint64) Status
-pkg syscall/zx, func Sys_futex_requeue(*int32, uint32, int32, *int32, uint32, Handle) Status
-pkg syscall/zx, func Sys_futex_requeue_single_owner(*int32, int32, *int32, uint32, Handle) Status
-pkg syscall/zx, func Sys_futex_wait(*int32, int32, Handle, Time) Status
-pkg syscall/zx, func Sys_futex_wake(*int32, uint32) Status
-pkg syscall/zx, func Sys_futex_wake_handle_close_thread_exit(*int32, uint32, int32, Handle)
-pkg syscall/zx, func Sys_futex_wake_single_owner(*int32) Status
-pkg syscall/zx, func Sys_guest_create(Handle, uint32, *Handle, *Handle) Status
-pkg syscall/zx, func Sys_guest_set_trap(Handle, uint32, Vaddr, uint, Handle, uint64) Status
-pkg syscall/zx, func Sys_handle_close(Handle) Status
-pkg syscall/zx, func Sys_handle_close_many(*Handle, uint) Status
-pkg syscall/zx, func Sys_handle_duplicate(Handle, Rights, *Handle) Status
-pkg syscall/zx, func Sys_handle_replace(Handle, Rights, *Handle) Status
-pkg syscall/zx, func Sys_interrupt_ack(Handle) Status
-pkg syscall/zx, func Sys_interrupt_bind(Handle, Handle, uint64, uint32) Status
-pkg syscall/zx, func Sys_interrupt_bind_vcpu(Handle, Handle, uint32) Status
-pkg syscall/zx, func Sys_interrupt_create(Handle, uint32, uint32, *Handle) Status
-pkg syscall/zx, func Sys_interrupt_destroy(Handle) Status
-pkg syscall/zx, func Sys_interrupt_trigger(Handle, uint32, Time) Status
-pkg syscall/zx, func Sys_interrupt_wait(Handle, *Time) Status
-pkg syscall/zx, func Sys_iommu_create(Handle, uint32, unsafe.Pointer, uint, *Handle) Status
-pkg syscall/zx, func Sys_ioports_release(Handle, uint16, uint32) Status
-pkg syscall/zx, func Sys_ioports_request(Handle, uint16, uint32) Status
-pkg syscall/zx, func Sys_job_create(Handle, uint32, *Handle) Status
-pkg syscall/zx, func Sys_job_set_critical(Handle, uint32, Handle) Status
-pkg syscall/zx, func Sys_job_set_policy(Handle, uint32, uint32, unsafe.Pointer, uint32) Status
-pkg syscall/zx, func Sys_ktrace_control(Handle, uint32, uint32, unsafe.Pointer) Status
-pkg syscall/zx, func Sys_ktrace_read(Handle, unsafe.Pointer, uint32, uint, *uint) Status
-pkg syscall/zx, func Sys_ktrace_write(Handle, uint32, uint32, uint32) Status
-pkg syscall/zx, func Sys_mtrace_control(Handle, uint32, uint32, uint32, unsafe.Pointer, uint) Status
-pkg syscall/zx, func Sys_nanosleep(Time) Status
-pkg syscall/zx, func Sys_object_get_child(Handle, uint64, Rights, *Handle) Status
-pkg syscall/zx, func Sys_object_get_info(Handle, uint32, unsafe.Pointer, uint, *uint, *uint) Status
-pkg syscall/zx, func Sys_object_get_property(Handle, uint32, unsafe.Pointer, uint) Status
-pkg syscall/zx, func Sys_object_set_profile(Handle, Handle, uint32) Status
-pkg syscall/zx, func Sys_object_set_property(Handle, uint32, unsafe.Pointer, uint) Status
-pkg syscall/zx, func Sys_object_signal(Handle, uint32, uint32) Status
-pkg syscall/zx, func Sys_object_signal_peer(Handle, uint32, uint32) Status
-pkg syscall/zx, func Sys_object_wait_async(Handle, Handle, uint64, Signals, uint32) Status
-pkg syscall/zx, func Sys_object_wait_many(*WaitItem, uint, Time) Status
-pkg syscall/zx, func Sys_object_wait_one(Handle, Signals, Time, *Signals) Status
-pkg syscall/zx, func Sys_pager_create(uint32, *Handle) Status
-pkg syscall/zx, func Sys_pager_create_vmo(Handle, uint32, Handle, uint64, uint64, *Handle) Status
-pkg syscall/zx, func Sys_pager_detach_vmo(Handle, Handle) Status
-pkg syscall/zx, func Sys_pager_supply_pages(Handle, Handle, uint64, uint64, Handle, uint64) Status
-pkg syscall/zx, func Sys_pc_firmware_tables(Handle, *Paddr, *Paddr) Status
-pkg syscall/zx, func Sys_pci_add_subtract_io_range(Handle, bool, uint64, uint64, bool) Status
-pkg syscall/zx, func Sys_pci_cfg_pio_rw(Handle, uint8, uint8, uint8, uint8, *uint32, uint, bool) Status
-pkg syscall/zx, func Sys_pci_config_read(Handle, uint16, uint, *uint32) Status
-pkg syscall/zx, func Sys_pci_config_write(Handle, uint16, uint, uint32) Status
-pkg syscall/zx, func Sys_pci_enable_bus_master(Handle, bool) Status
-pkg syscall/zx, func Sys_pci_get_bar(Handle, uint32, *uintptr, *Handle) Status
-pkg syscall/zx, func Sys_pci_get_nth_device(Handle, uint32, *uintptr, *Handle) Status
-pkg syscall/zx, func Sys_pci_init(Handle, *uintptr, uint32) Status
-pkg syscall/zx, func Sys_pci_map_interrupt(Handle, int32, *Handle) Status
-pkg syscall/zx, func Sys_pci_query_irq_mode(Handle, uint32, *uint32) Status
-pkg syscall/zx, func Sys_pci_reset_device(Handle) Status
-pkg syscall/zx, func Sys_pci_set_irq_mode(Handle, uint32, uint32) Status
-pkg syscall/zx, func Sys_pmt_unpin(Handle) Status
-pkg syscall/zx, func Sys_port_cancel(Handle, Handle, uint64) Status
-pkg syscall/zx, func Sys_port_create(uint32, *Handle) Status
-pkg syscall/zx, func Sys_port_queue(Handle, *int) Status
-pkg syscall/zx, func Sys_port_wait(Handle, Time, *int) Status
-pkg syscall/zx, func Sys_process_create(Handle, *uint8, uint, uint32, *Handle, *Handle) Status
-pkg syscall/zx, func Sys_process_exit(int64)
-pkg syscall/zx, func Sys_process_read_memory(Handle, Vaddr, unsafe.Pointer, uint, *uint) Status
-pkg syscall/zx, func Sys_process_start(Handle, Handle, Vaddr, Vaddr, Handle, uintptr) Status
-pkg syscall/zx, func Sys_process_write_memory(Handle, Vaddr, unsafe.Pointer, uint, *uint) Status
-pkg syscall/zx, func Sys_profile_create(Handle, uint32, *int, *Handle) Status
-pkg syscall/zx, func Sys_resource_create(Handle, uint32, uint64, uint, *uint8, uint, *Handle) Status
-pkg syscall/zx, func Sys_smc_call(Handle, *SMCParameters, *SMCResult) Status
-pkg syscall/zx, func Sys_socket_create(uint32, *Handle, *Handle) Status
-pkg syscall/zx, func Sys_socket_read(Handle, uint32, unsafe.Pointer, uint, *uint) Status
-pkg syscall/zx, func Sys_socket_shutdown(Handle, uint32) Status
-pkg syscall/zx, func Sys_socket_write(Handle, uint32, unsafe.Pointer, uint, *uint) Status
-pkg syscall/zx, func Sys_syscall_test_0() Status
-pkg syscall/zx, func Sys_syscall_test_1(int32) Status
-pkg syscall/zx, func Sys_syscall_test_2(int32, int32) Status
-pkg syscall/zx, func Sys_syscall_test_3(int32, int32, int32) Status
-pkg syscall/zx, func Sys_syscall_test_4(int32, int32, int32, int32) Status
-pkg syscall/zx, func Sys_syscall_test_5(int32, int32, int32, int32, int32) Status
-pkg syscall/zx, func Sys_syscall_test_6(int32, int32, int32, int32, int32, int32) Status
-pkg syscall/zx, func Sys_syscall_test_7(int32, int32, int32, int32, int32, int32, int32) Status
-pkg syscall/zx, func Sys_syscall_test_8(int32, int32, int32, int32, int32, int32, int32, int32) Status
-pkg syscall/zx, func Sys_syscall_test_handle_create(Status, *Handle) Status
-pkg syscall/zx, func Sys_syscall_test_wrapper(int32, int32, int32) Status
-pkg syscall/zx, func Sys_system_get_dcache_line_size() uint32
-pkg syscall/zx, func Sys_system_get_event(Handle, uint32, *Handle) Status
-pkg syscall/zx, func Sys_system_get_features(uint32, *uint32) Status
-pkg syscall/zx, func Sys_system_get_num_cpus() uint32
-pkg syscall/zx, func Sys_system_get_physmem() uint64
-pkg syscall/zx, func Sys_system_get_version(*uint8, uint) Status
-pkg syscall/zx, func Sys_system_mexec(Handle, Handle, Handle) Status
-pkg syscall/zx, func Sys_system_mexec_payload_get(Handle, unsafe.Pointer, uint) Status
-pkg syscall/zx, func Sys_system_powerctl(Handle, uint32, *int) Status
-pkg syscall/zx, func Sys_task_create_exception_channel(Handle, uint32, *Handle) Status
-pkg syscall/zx, func Sys_task_kill(Handle) Status
-pkg syscall/zx, func Sys_task_suspend(Handle, *Handle) Status
-pkg syscall/zx, func Sys_task_suspend_token(Handle, *Handle) Status
-pkg syscall/zx, func Sys_thread_create(Handle, *uint8, uint, uint32, *Handle) Status
-pkg syscall/zx, func Sys_thread_exit()
-pkg syscall/zx, func Sys_thread_read_state(Handle, uint32, unsafe.Pointer, uint) Status
-pkg syscall/zx, func Sys_thread_start(Handle, Vaddr, Vaddr, uintptr, uintptr) Status
-pkg syscall/zx, func Sys_thread_write_state(Handle, uint32, unsafe.Pointer, uint) Status
-pkg syscall/zx, func Sys_ticks_get() int64
-pkg syscall/zx, func Sys_ticks_get_via_kernel() int64
-pkg syscall/zx, func Sys_ticks_per_second() int64
-pkg syscall/zx, func Sys_timer_cancel(Handle) Status
-pkg syscall/zx, func Sys_timer_create(uint32, uint32, *Handle) Status
-pkg syscall/zx, func Sys_timer_set(Handle, Time, Duration) Status
-pkg syscall/zx, func Sys_vcpu_create(Handle, uint32, Vaddr, *Handle) Status
-pkg syscall/zx, func Sys_vcpu_interrupt(Handle, uint32) Status
-pkg syscall/zx, func Sys_vcpu_read_state(Handle, uint32, unsafe.Pointer, uint) Status
-pkg syscall/zx, func Sys_vcpu_resume(Handle, *int) Status
-pkg syscall/zx, func Sys_vcpu_write_state(Handle, uint32, unsafe.Pointer, uint) Status
-pkg syscall/zx, func Sys_vmar_allocate(Handle, VMFlag, uint, uint, *Handle, *Vaddr) Status
-pkg syscall/zx, func Sys_vmar_destroy(Handle) Status
-pkg syscall/zx, func Sys_vmar_map(Handle, VMFlag, uint, Handle, uint64, uint, *Vaddr) Status
-pkg syscall/zx, func Sys_vmar_op_range(Handle, uint32, Vaddr, uint, unsafe.Pointer, uint) Status
-pkg syscall/zx, func Sys_vmar_protect(Handle, VMFlag, Vaddr, uint) Status
-pkg syscall/zx, func Sys_vmar_unmap(Handle, Vaddr, uint) Status
-pkg syscall/zx, func Sys_vmar_unmap_handle_close_thread_exit(Handle, Vaddr, uint, Handle) Status
-pkg syscall/zx, func Sys_vmo_create(uint64, uint32, *Handle) Status
-pkg syscall/zx, func Sys_vmo_create_child(Handle, uint32, uint64, uint64, *Handle) Status
-pkg syscall/zx, func Sys_vmo_create_contiguous(Handle, uint, uint32, *Handle) Status
-pkg syscall/zx, func Sys_vmo_create_physical(Handle, Paddr, uint, *Handle) Status
-pkg syscall/zx, func Sys_vmo_get_size(Handle, *uint64) Status
-pkg syscall/zx, func Sys_vmo_op_range(Handle, uint32, uint64, uint64, unsafe.Pointer, uint) Status
-pkg syscall/zx, func Sys_vmo_read(Handle, unsafe.Pointer, uint64, uint) Status
-pkg syscall/zx, func Sys_vmo_replace_as_executable(Handle, Handle, *Handle) Status
-pkg syscall/zx, func Sys_vmo_set_cache_policy(Handle, uint32) Status
-pkg syscall/zx, func Sys_vmo_set_size(Handle, uint64) Status
-pkg syscall/zx, func Sys_vmo_write(Handle, unsafe.Pointer, uint64, uint) Status
-pkg syscall/zx, const ObjectInfoHandleNone = 0
-pkg syscall/zx, const ObjectInfoHandleNone ideal-int
-pkg syscall/zx, const ObjectInfoProcessVMOs = 268435470
-pkg syscall/zx, const ObjectInfoProcessVMOs_V1 = 14
-pkg syscall/zx, const ObjectInfoProcessVMOs_V1 ideal-int
-pkg syscall/zx, const ObjectInfoVMO = 268435479
-pkg syscall/zx, const ObjectInfoVMO ideal-int
-pkg syscall/zx, const ObjectInfoVMO_V1 = 23
-pkg syscall/zx, const ObjectInfoVMO_V1 ideal-int
