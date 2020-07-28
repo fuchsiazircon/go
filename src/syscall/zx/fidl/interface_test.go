@@ -12,6 +12,8 @@ import (
 	"syscall/zx"
 	"syscall/zx/fidl"
 	"syscall/zx/fidl/bindingstest"
+	"syscall/zx/fidl/fidl_encoding"
+	"syscall/zx/fidl/fidl_error"
 	"syscall/zx/zxwait"
 	"testing"
 )
@@ -22,7 +24,7 @@ type message struct {
 	_ struct{} `fidl:"s" fidl_size_v1:"1" fidl_alignment_v1:"0"`
 }
 
-var _mMessage = fidl.MustCreateMarshaler(message{})
+var _mMessage = fidl_encoding.MustCreateMarshaler(message{})
 
 func (*message) Marshaler() fidl.Marshaler {
 	return _mMessage
@@ -200,12 +202,12 @@ func TestMagicNumberSend(t *testing.T) {
 		t.Fatal(err)
 	}
 
-	var header fidl.MessageHeader
-	if err = fidl.UnmarshalHeaderThenMessage(respb[:nb], resphi[:nh], &header, &msg); err != nil {
+	var header fidl_encoding.MessageHeader
+	if err = fidl_encoding.UnmarshalHeaderThenMessage(respb[:nb], resphi[:nh], &header, &msg); err != nil {
 		t.Fatal(err)
 	}
 
-	if header.Magic != fidl.FidlWireFormatMagicNumberInitial {
+	if header.Magic != fidl_encoding.FidlWireFormatMagicNumberInitial {
 		t.Logf("expected client to send initial magic number")
 		t.Fatal(err)
 	}
@@ -233,7 +235,7 @@ func TestMagicNumberCheck(t *testing.T) {
 	}
 
 	var eventMsg bindingstest.EmptyStruct
-	if err := client.Recv(0, &eventMsg); err != fidl.ErrUnknownMagic {
+	if err := client.Recv(0, &eventMsg); err != fidl_error.ErrUnknownMagic {
 		t.Fatal("expected unknown magic error")
 	}
 
@@ -314,7 +316,7 @@ func serve(ch zx.Channel) error {
 		if err != nil {
 			return err
 		}
-		if err := fidl.UnmarshalHeaderThenMessage(respb[:nb], nil, &header, &msg); err != nil {
+		if err := fidl_encoding.UnmarshalHeaderThenMessage(respb[:nb], nil, &header, &msg); err != nil {
 			return err
 		}
 		return nil
@@ -322,7 +324,7 @@ func serve(ch zx.Channel) error {
 		return err
 	}
 
-	cnb, _, err := fidl.MarshalHeaderThenMessage(&header, &msg, respb[:], nil)
+	cnb, _, err := fidl_encoding.MarshalHeaderThenMessage(&header, &msg, respb[:], nil)
 	if err != nil {
 		return err
 	}
