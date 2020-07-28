@@ -18,6 +18,8 @@ import (
 	"syscall/zx/fidl"
 	. "syscall/zx/fidl"
 	. "syscall/zx/fidl/bindingstest"
+	"syscall/zx/fidl/fidl_encoding"
+	"syscall/zx/fidl/fidl_error"
 )
 
 var testCtx = MarshalerContext{}
@@ -44,7 +46,7 @@ func TestCreateMarshalerType(t *testing.T) {
 		{&TestString2{}, "mStruct"},
 	}
 	for _, test := range tests {
-		marshaler, err := CreateMarshaler(test.obj)
+		marshaler, err := fidl_encoding.CreateMarshaler(test.obj)
 		if err != nil {
 			t.Fatal(err)
 		}
@@ -128,8 +130,8 @@ func TestEnvelopeByteCountTooLarge(t *testing.T) {
 		t.Fatalf("Unmarshal() returned nil error")
 	}
 
-	errCode := err.(ValidationError).Code()
-	if errCode != ErrPayloadTooSmall {
+	errCode := err.(fidl_error.ValidationError).Code()
+	if errCode != fidl_error.ErrPayloadTooSmall {
 		t.Fatalf("Unmarshal() returned %d", errCode)
 	}
 }
@@ -148,8 +150,8 @@ func TestEnvelopeHandleCountTooLarge(t *testing.T) {
 		t.Fatalf("Unmarshal() returned nil error")
 	}
 
-	errCode := err.(ValidationError).Code()
-	if errCode != ErrTooManyHandles {
+	errCode := err.(fidl_error.ValidationError).Code()
+	if errCode != fidl_error.ErrTooManyHandles {
 		t.Fatalf("Unmarshal() returned %d", errCode)
 	}
 }
@@ -168,8 +170,8 @@ func TestEnvelopeInvalidPresence(t *testing.T) {
 		t.Fatalf("Unmarshal() returned nil error")
 	}
 
-	errCode := err.(ValidationError).Code()
-	if errCode != ErrBadRefEncoding {
+	errCode := err.(fidl_error.ValidationError).Code()
+	if errCode != fidl_error.ErrBadRefEncoding {
 		t.Fatalf("Unmarshal() returned %d", errCode)
 	}
 }
@@ -188,8 +190,8 @@ func TestStrictXUnionWithUnknownData(t *testing.T) {
 		t.Fatalf("Unmarshal() returned nil error")
 	}
 
-	errCode := err.(ValidationError).Code()
-	if errCode != ErrInvalidXUnionTag {
+	errCode := err.(fidl_error.ValidationError).Code()
+	if errCode != fidl_error.ErrInvalidXUnionTag {
 		t.Fatalf("Unmarshal() returned %d", errCode)
 	}
 }
@@ -221,8 +223,8 @@ func TestFlexibleXUnionWithUnknownData(t *testing.T) {
 		t.Fatalf("Successfully marshaled an unknown union")
 	}
 
-	errCode := err.(ValidationError).Code()
-	if errCode != ErrInvalidXUnionTag {
+	errCode := err.(fidl_error.ValidationError).Code()
+	if errCode != fidl_error.ErrInvalidXUnionTag {
 		t.Fatalf("Marshal() returned %d", errCode)
 	}
 }
@@ -561,7 +563,7 @@ func check(t *testing.T, input Message, expectSize int) {
 	}()
 	var respb [zx.ChannelMaxMessageBytes]byte
 	var resphd [zx.ChannelMaxMessageHandles]zx.HandleDisposition
-	nb, nh, err := MarshalWithContext(testCtx, input, respb[:], resphd[:])
+	nb, nh, err := fidl_encoding.MarshalWithContext(testCtx, input, respb[:], resphd[:])
 	if err != nil {
 		t.Fatalf("marshal: failed: %s", err)
 	}
@@ -609,59 +611,59 @@ type errorCaseUnmarshal struct {
 	name      string
 	message   Message
 	input     []byte
-	errorCode ErrorCode
+	errorCode fidl_error.ErrorCode
 }
 
 var baseErrorCasesUnmarshal = []errorCaseUnmarshal{
-	{"empty-array-TestSimple", &TestSimple{}, []byte{}, ErrPayloadTooSmall},
-	{"nil-array-TestSimple", &TestSimple{}, nil, ErrPayloadTooSmall},
-	{"small-array-TestSimple", &TestSimple{}, []byte{0x00, 0x0}, ErrPayloadTooSmall},
-	{"empty-array-TestSimpleBool", &TestSimpleBool{}, []byte{}, ErrPayloadTooSmall},
-	{"nil-array-TestSimpleBool", &TestSimpleBool{}, nil, ErrPayloadTooSmall},
-	{"empty-array-TestAlignment1", &TestAlignment1{}, []byte{}, ErrPayloadTooSmall},
-	{"nil-array-TestAlignment1", &TestAlignment1{}, nil, ErrPayloadTooSmall},
-	{"small-array-TestAlignment1", &TestAlignment1{}, []byte{0x00, 0x0}, ErrPayloadTooSmall},
-	{"empty-array-TestAlignment2", &TestAlignment2{}, []byte{}, ErrPayloadTooSmall},
-	{"nil-array-TestAlignment2", &TestAlignment2{}, nil, ErrPayloadTooSmall},
-	{"small-array-TestAlignment2", &TestAlignment2{}, []byte{0x00, 0x0}, ErrPayloadTooSmall},
-	{"small-array-TestAlignment2-2", &TestAlignment2{}, make([]byte, 10), ErrPayloadTooSmall},
-	{"empty-array-TestFloat1", &TestFloat1{}, []byte{}, ErrPayloadTooSmall},
-	{"nil-array-TestFloat1", &TestFloat1{}, nil, ErrPayloadTooSmall},
-	{"small-array-TestFloat1", &TestFloat1{}, []byte{0x00, 0x0}, ErrPayloadTooSmall},
-	{"empty-array-TestFloat2", &TestFloat2{}, []byte{}, ErrPayloadTooSmall},
-	{"nil-array-TestFloat2", &TestFloat2{}, nil, ErrPayloadTooSmall},
-	{"small-array-TestFloat2", &TestFloat2{}, []byte{0x00, 0x0}, ErrPayloadTooSmall},
-	{"empty-array-TestFloat3", &TestFloat3{}, []byte{}, ErrPayloadTooSmall},
-	{"nil-array-TestFloat3", &TestFloat3{}, nil, ErrPayloadTooSmall},
-	{"small-array-TestFloat3", &TestFloat3{}, []byte{0x00, 0x0}, ErrPayloadTooSmall},
-	{"small-array-TestFloat3-2", &TestFloat3{}, make([]byte, 6), ErrPayloadTooSmall},
-	{"nil-array-TestArray1", &TestArray1{}, nil, ErrPayloadTooSmall},
-	{"empty-array-TestArray1", &TestArray1{}, []byte{}, ErrPayloadTooSmall},
-	{"two-bytes-array-TestArray1", &TestArray1{}, []byte{0x00, 0x0}, ErrPayloadTooSmall},
-	{"nil-array-TestArray2", &TestArray2{}, nil, ErrPayloadTooSmall},
-	{"empty-array-TestArray2", &TestArray2{}, []byte{}, ErrPayloadTooSmall},
-	{"two-bytes-array-TestArray2", &TestArray2{}, []byte{0x00, 0x0}, ErrPayloadTooSmall},
-	{"six-bytes-array-TestArray2", &TestArray2{}, make([]byte, 6), ErrPayloadTooSmall},
-	{"nil-array-TestArray3", &TestArray3{}, nil, ErrPayloadTooSmall},
-	{"empty-array-TestArray3", &TestArray3{}, []byte{}, ErrPayloadTooSmall},
-	{"two-bytes-array-TestArray3", &TestArray3{}, []byte{0x00, 0x0}, ErrPayloadTooSmall},
-	{"six-bytes-array-TestArray3", &TestArray3{}, make([]byte, 6), ErrPayloadTooSmall},
-	{"thirteen-bytes-array-TestArray3", &TestArray3{}, make([]byte, 13), ErrPayloadTooSmall},
-	{"nil-array-TestArray4", &TestArray4{}, nil, ErrPayloadTooSmall},
-	{"empty-array-TestArray4", &TestArray4{}, []byte{}, ErrPayloadTooSmall},
-	{"two-bytes-array-TestArray4", &TestArray4{}, []byte{0x00, 0x0}, ErrPayloadTooSmall},
-	{"nil-array-TestString1", &TestString1{}, nil, ErrPayloadTooSmall},
-	{"empty-array-TestString1", &TestString1{}, []byte{}, ErrPayloadTooSmall},
-	{"two-bytes-array-TestString1", &TestString1{}, []byte{0x00, 0x0}, ErrPayloadTooSmall},
-	{"nil-array-TestString2", &TestString2{}, nil, ErrPayloadTooSmall},
-	{"empty-array-TestString2", &TestString2{}, []byte{}, ErrPayloadTooSmall},
-	{"two-bytes-array-TestString2", &TestString2{}, []byte{0x00, 0x0}, ErrPayloadTooSmall},
-	{"nil-array-TestStruct2", &TestStruct2{}, nil, ErrPayloadTooSmall},
-	{"empty-array-TestStruct2", &TestStruct2{}, []byte{}, ErrPayloadTooSmall},
-	{"two-bytes-array-TestStruct2", &TestStruct2{}, []byte{0x00, 0x0}, ErrPayloadTooSmall},
-	{"six-bytes-array-TestStruct2", &TestStruct2{}, make([]byte, 6), ErrPayloadTooSmall},
-	{"thirteen-bytes-array-TestStruct2", &TestStruct2{}, make([]byte, 13), ErrPayloadTooSmall},
-	{"empty-struct-non-zero", &EmptyStruct{}, emptyStructWithOneInsteadOfZero, ErrInvalidEmptyStruct},
+	{"empty-array-TestSimple", &TestSimple{}, []byte{}, fidl_error.ErrPayloadTooSmall},
+	{"nil-array-TestSimple", &TestSimple{}, nil, fidl_error.ErrPayloadTooSmall},
+	{"small-array-TestSimple", &TestSimple{}, []byte{0x00, 0x0}, fidl_error.ErrPayloadTooSmall},
+	{"empty-array-TestSimpleBool", &TestSimpleBool{}, []byte{}, fidl_error.ErrPayloadTooSmall},
+	{"nil-array-TestSimpleBool", &TestSimpleBool{}, nil, fidl_error.ErrPayloadTooSmall},
+	{"empty-array-TestAlignment1", &TestAlignment1{}, []byte{}, fidl_error.ErrPayloadTooSmall},
+	{"nil-array-TestAlignment1", &TestAlignment1{}, nil, fidl_error.ErrPayloadTooSmall},
+	{"small-array-TestAlignment1", &TestAlignment1{}, []byte{0x00, 0x0}, fidl_error.ErrPayloadTooSmall},
+	{"empty-array-TestAlignment2", &TestAlignment2{}, []byte{}, fidl_error.ErrPayloadTooSmall},
+	{"nil-array-TestAlignment2", &TestAlignment2{}, nil, fidl_error.ErrPayloadTooSmall},
+	{"small-array-TestAlignment2", &TestAlignment2{}, []byte{0x00, 0x0}, fidl_error.ErrPayloadTooSmall},
+	{"small-array-TestAlignment2-2", &TestAlignment2{}, make([]byte, 10), fidl_error.ErrPayloadTooSmall},
+	{"empty-array-TestFloat1", &TestFloat1{}, []byte{}, fidl_error.ErrPayloadTooSmall},
+	{"nil-array-TestFloat1", &TestFloat1{}, nil, fidl_error.ErrPayloadTooSmall},
+	{"small-array-TestFloat1", &TestFloat1{}, []byte{0x00, 0x0}, fidl_error.ErrPayloadTooSmall},
+	{"empty-array-TestFloat2", &TestFloat2{}, []byte{}, fidl_error.ErrPayloadTooSmall},
+	{"nil-array-TestFloat2", &TestFloat2{}, nil, fidl_error.ErrPayloadTooSmall},
+	{"small-array-TestFloat2", &TestFloat2{}, []byte{0x00, 0x0}, fidl_error.ErrPayloadTooSmall},
+	{"empty-array-TestFloat3", &TestFloat3{}, []byte{}, fidl_error.ErrPayloadTooSmall},
+	{"nil-array-TestFloat3", &TestFloat3{}, nil, fidl_error.ErrPayloadTooSmall},
+	{"small-array-TestFloat3", &TestFloat3{}, []byte{0x00, 0x0}, fidl_error.ErrPayloadTooSmall},
+	{"small-array-TestFloat3-2", &TestFloat3{}, make([]byte, 6), fidl_error.ErrPayloadTooSmall},
+	{"nil-array-TestArray1", &TestArray1{}, nil, fidl_error.ErrPayloadTooSmall},
+	{"empty-array-TestArray1", &TestArray1{}, []byte{}, fidl_error.ErrPayloadTooSmall},
+	{"two-bytes-array-TestArray1", &TestArray1{}, []byte{0x00, 0x0}, fidl_error.ErrPayloadTooSmall},
+	{"nil-array-TestArray2", &TestArray2{}, nil, fidl_error.ErrPayloadTooSmall},
+	{"empty-array-TestArray2", &TestArray2{}, []byte{}, fidl_error.ErrPayloadTooSmall},
+	{"two-bytes-array-TestArray2", &TestArray2{}, []byte{0x00, 0x0}, fidl_error.ErrPayloadTooSmall},
+	{"six-bytes-array-TestArray2", &TestArray2{}, make([]byte, 6), fidl_error.ErrPayloadTooSmall},
+	{"nil-array-TestArray3", &TestArray3{}, nil, fidl_error.ErrPayloadTooSmall},
+	{"empty-array-TestArray3", &TestArray3{}, []byte{}, fidl_error.ErrPayloadTooSmall},
+	{"two-bytes-array-TestArray3", &TestArray3{}, []byte{0x00, 0x0}, fidl_error.ErrPayloadTooSmall},
+	{"six-bytes-array-TestArray3", &TestArray3{}, make([]byte, 6), fidl_error.ErrPayloadTooSmall},
+	{"thirteen-bytes-array-TestArray3", &TestArray3{}, make([]byte, 13), fidl_error.ErrPayloadTooSmall},
+	{"nil-array-TestArray4", &TestArray4{}, nil, fidl_error.ErrPayloadTooSmall},
+	{"empty-array-TestArray4", &TestArray4{}, []byte{}, fidl_error.ErrPayloadTooSmall},
+	{"two-bytes-array-TestArray4", &TestArray4{}, []byte{0x00, 0x0}, fidl_error.ErrPayloadTooSmall},
+	{"nil-array-TestString1", &TestString1{}, nil, fidl_error.ErrPayloadTooSmall},
+	{"empty-array-TestString1", &TestString1{}, []byte{}, fidl_error.ErrPayloadTooSmall},
+	{"two-bytes-array-TestString1", &TestString1{}, []byte{0x00, 0x0}, fidl_error.ErrPayloadTooSmall},
+	{"nil-array-TestString2", &TestString2{}, nil, fidl_error.ErrPayloadTooSmall},
+	{"empty-array-TestString2", &TestString2{}, []byte{}, fidl_error.ErrPayloadTooSmall},
+	{"two-bytes-array-TestString2", &TestString2{}, []byte{0x00, 0x0}, fidl_error.ErrPayloadTooSmall},
+	{"nil-array-TestStruct2", &TestStruct2{}, nil, fidl_error.ErrPayloadTooSmall},
+	{"empty-array-TestStruct2", &TestStruct2{}, []byte{}, fidl_error.ErrPayloadTooSmall},
+	{"two-bytes-array-TestStruct2", &TestStruct2{}, []byte{0x00, 0x0}, fidl_error.ErrPayloadTooSmall},
+	{"six-bytes-array-TestStruct2", &TestStruct2{}, make([]byte, 6), fidl_error.ErrPayloadTooSmall},
+	{"thirteen-bytes-array-TestStruct2", &TestStruct2{}, make([]byte, 13), fidl_error.ErrPayloadTooSmall},
+	{"empty-struct-non-zero", &EmptyStruct{}, emptyStructWithOneInsteadOfZero, fidl_error.ErrInvalidEmptyStruct},
 }
 
 var allErrorCasesUnmarshal = append(baseErrorCasesUnmarshal, []errorCaseUnmarshal{
@@ -669,33 +671,33 @@ var allErrorCasesUnmarshal = append(baseErrorCasesUnmarshal, []errorCaseUnmarsha
 		3, 0, 0, 0, 0, 0, 0, 0, // length
 		0, 0, 0, 0, 0, 0, 0, 0, // ptr (no alloc)
 		// no data, unmarshal should fail before
-	}, ErrUnexpectedNullRef},
+	}, fidl_error.ErrUnexpectedNullRef},
 	{"string-wrong-ptr-incorrect", &TestStringWithBound{}, []byte{
 		3, 0, 0, 0, 0, 0, 0, 0, // length
 		0, 0, 0, 0, 0, 0, 0, 1, // ptr (no alloc)
 		// no data, unmarshal should fail before
-	}, ErrBadRefEncoding},
+	}, fidl_error.ErrBadRefEncoding},
 	{"string-too-long", &TestStringWithBound{}, []byte{
 		9, 0, 0, 0, 0, 0, 0, 0, // length (too long)
 		0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff, // ptr
 		// no data, unmarshal should fail before
-	}, ErrStringTooLong},
+	}, fidl_error.ErrStringTooLong},
 	{"string-has-truncated-data", &TestStringWithBound{}, []byte{
 		8, 0, 0, 0, 0, 0, 0, 0, // length
 		0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff, // ptr
 		0x41, 0x72, 0x67, 0x68, 0x68, 0x68, 0x68, // only 7 bytes
-	}, ErrPayloadTooSmall},
+	}, fidl_error.ErrPayloadTooSmall},
 
 	{"opt-string-wrong-ptr-incorrect", &TestOptStringWithBound{}, []byte{
 		3, 0, 0, 0, 0, 0, 0, 0, // length
 		0, 0, 0, 0, 0, 0, 0, 1, // ptr (no alloc)
 		// no data, unmarshal should fail before
-	}, ErrBadRefEncoding},
+	}, fidl_error.ErrBadRefEncoding},
 	{"opt-string-too-long", &TestOptStringWithBound{}, []byte{
 		9, 0, 0, 0, 0, 0, 0, 0, // length (too long)
 		0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff, // ptr
 		// no data, unmarshal should fail before
-	}, ErrStringTooLong},
+	}, fidl_error.ErrStringTooLong},
 }...)
 
 var simpleTableWithXY = []byte{
@@ -771,7 +773,7 @@ func TestAllManualSuccessCases(t *testing.T) {
 		handleInfos: []zx.HandleInfo{
 			{
 				Handle: zx.Handle(0xdeadbeef),
-				Rights: ProtocolRights,
+				Rights: fidl_encoding.ProtocolRights,
 				Type:   zx.ObjectTypeChannel,
 			},
 		},
@@ -805,7 +807,7 @@ func TestAllManualSuccessCases(t *testing.T) {
 		handleInfos: []zx.HandleInfo{
 			{
 				Handle: zx.Handle(0xdeadbeef),
-				Rights: ProtocolRights,
+				Rights: fidl_encoding.ProtocolRights,
 				Type:   zx.ObjectTypeChannel,
 			},
 		},
@@ -860,7 +862,7 @@ func TestHandleRightsMarshalUnmarshal(t *testing.T) {
 	output = &HandleRightsSubtypeTestStruct{}
 	if _, _, err = Unmarshal(data, handleInfos, output); err == nil {
 		t.Fatalf("expected error due to missing required rights")
-	} else if err != nil && err.(ValidationError).Code() != ErrMissingRequiredHandleRights {
+	} else if err != nil && err.(fidl_error.ValidationError).Code() != fidl_error.ErrMissingRequiredHandleRights {
 		t.Fatalf("unexpected error code %v", err)
 	}
 
@@ -875,7 +877,7 @@ func TestHandleRightsMarshalUnmarshal(t *testing.T) {
 	output = &HandleRightsSubtypeTestStruct{}
 	if _, _, err = Unmarshal(data, handleInfos, output); err == nil {
 		t.Fatalf("expected error due to incorrect handle type")
-	} else if err != nil && err.(ValidationError).Code() != ErrIncorrectHandleType {
+	} else if err != nil && err.(fidl_error.ValidationError).Code() != fidl_error.ErrIncorrectHandleType {
 		t.Fatalf("unexpected error code %v", err)
 	}
 }
@@ -982,7 +984,7 @@ func TestFailureNullableTable(t *testing.T) {
 		_ struct{}     `fidl:"s"`
 		A *SimpleTable `fidl:"0" fidl_offset_v1:"0"`
 	}
-	_, err := CreateMarshaler(TestNullableTable{})
+	_, err := fidl_encoding.CreateMarshaler(TestNullableTable{})
 	if err == nil {
 		t.Fatalf("expected error creating marshaler for nullable table")
 	}
@@ -996,7 +998,7 @@ func TestFailuresMarshal(t *testing.T) {
 	cases := []struct {
 		name      string
 		input     Message
-		errorCode ErrorCode
+		errorCode fidl_error.ErrorCode
 	}{
 		{"string3-string-too-long", &TestString3{
 			A: [2]string{
@@ -1004,26 +1006,26 @@ func TestFailuresMarshal(t *testing.T) {
 				"g",
 			},
 			B: [2]*string{nil, nil},
-		}, ErrStringTooLong},
+		}, fidl_error.ErrStringTooLong},
 		{"vector1-C-vector-too-long", &TestVector1{
 			A: []int8{1, 2, 3, 4},
 			B: nil,
 			C: []int32{99, 100, 101}, // limit is 2, provided is 3
 			D: nil,
-		}, ErrVectorTooLong},
+		}, fidl_error.ErrVectorTooLong},
 		{"vector1-D-vector-too-long", &TestVector1{
 			A: []int8{1, 2, 3, 4},
 			B: nil,
 			C: []int32{99},
 			D: &v1, // limit is 2, provided is 3
-		}, ErrVectorTooLong},
+		}, fidl_error.ErrVectorTooLong},
 	}
 	for _, ex := range cases {
 		t.Run(ex.name, func(t *testing.T) {
 			var respb [zx.ChannelMaxMessageBytes]byte
 			var resphd [zx.ChannelMaxMessageHandles]zx.HandleDisposition
-			_, _, err := MarshalWithContext(testCtx, ex.input, respb[:], resphd[:])
-			validationErr, ok := err.(ValidationError)
+			_, _, err := fidl_encoding.MarshalWithContext(testCtx, ex.input, respb[:], resphd[:])
+			validationErr, ok := err.(fidl_error.ValidationError)
 			if !ok {
 				t.Fatalf("expected ValidationError, was %v", err)
 			}
@@ -1038,7 +1040,7 @@ func TestFailuresUnmarshalNoHandles(t *testing.T) {
 	for _, ex := range allErrorCasesUnmarshal {
 		t.Run(ex.name, func(t *testing.T) {
 			_, _, err := Unmarshal(ex.input, nil, ex.message)
-			validationErr, ok := err.(ValidationError)
+			validationErr, ok := err.(fidl_error.ValidationError)
 			if !ok {
 				t.Fatalf("expected ValidationError, was %v", err)
 			}
@@ -1053,12 +1055,12 @@ func TestFailuresUnmarshalNoHandles(t *testing.T) {
 func TestMarshalUnmarshalUcharEnumVec(t *testing.T) {
 	m := TestUcharEnumVec{Values: []TestUcharEnum{TestUcharEnumUcharEnum1, TestUcharEnumUcharEnum2}}
 	var mbytes [zx.ChannelMaxMessageBytes]byte
-	nb, _, err := MarshalWithContext(testCtx, &m, mbytes[:], nil)
+	nb, _, err := fidl_encoding.MarshalWithContext(testCtx, &m, mbytes[:], nil)
 	if err != nil {
 		t.Fatalf("Marshal vec failed: %v", err)
 	}
 	m = TestUcharEnumVec{}
-	_, _, err = UnmarshalWithContext2(testCtx, mbytes[:nb], nil, &m)
+	_, _, err = fidl_encoding.UnmarshalWithContext(testCtx, mbytes[:nb], nil, &m)
 	if err != nil {
 		t.Fatalf("Unmarshal vec failed: %v", err)
 	}
