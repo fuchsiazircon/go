@@ -4,7 +4,7 @@
 
 // +build fuchsia
 
-package fidl
+package fidl_encoding
 
 import (
 	"errors"
@@ -14,6 +14,7 @@ import (
 	"strings"
 	"sync"
 	"syscall/zx"
+	"syscall/zx/fidl/fidl_error"
 	"unicode/utf8"
 	"unsafe"
 )
@@ -94,7 +95,7 @@ func (m *lazyMarshaler) unmarshal(ctx MarshalerContext, in *decoder, offset int,
 
 // Marshal marshals (or encodes) a message into the data and handles slices.
 func Marshal(message Message, data []byte, handleDispositions []zx.HandleDisposition) (int, int, error) {
-	return MarshalWithContext(newCtx(), message, data, handleDispositions)
+	return MarshalWithContext(NewCtx(), message, data, handleDispositions)
 }
 
 // Marshal marshals (or encodes) a message into the data and handles slices.
@@ -122,11 +123,11 @@ func MarshalWithContext(ctx MarshalerContext, message Message, data []byte, hand
 // Unmarshal unmarshals (or decodes) into message using the data and handles
 // slices.
 func Unmarshal(data []byte, handleInfos []zx.HandleInfo, message Message) (int, int, error) {
-	return UnmarshalWithContext2(newCtx(), data, handleInfos, message)
+	return UnmarshalWithContext(NewCtx(), data, handleInfos, message)
 }
 
-// UnmarshalWithContext2 behaves identically to UnmarshalWithContext but takes a HandleInfo.
-func UnmarshalWithContext2(ctx MarshalerContext, data []byte, handleInfos []zx.HandleInfo, message Message) (int, int, error) {
+// UnmarshalWithContext behaves identically to UnmarshalWithContext but takes a HandleInfo.
+func UnmarshalWithContext(ctx MarshalerContext, data []byte, handleInfos []zx.HandleInfo, message Message) (int, int, error) {
 	// By construction, we know that message is a pointer to a struct since
 	// we only generate pointer receiver methods for top-level messages.
 	// Should one implement the interface differently, and call into this
@@ -150,21 +151,6 @@ func UnmarshalWithContext2(ctx MarshalerContext, data []byte, handleInfos []zx.H
 		return 0, 0, err
 	}
 	return in.nextObject, len(handleInfos) - len(in.handleInfos), nil
-}
-
-func UnmarshalWithContext(ctx MarshalerContext, data []byte, handles []zx.Handle, message Message) (int, int, error) {
-	resphi := messageHandleInfosPool.Get().([]zx.HandleInfo)
-	defer messageHandleInfosPool.Put(resphi)
-
-	for i, handle := range handles {
-		resphi[i] = zx.HandleInfo{
-			Handle: handle,
-			Type:   zx.ObjectTypeNone,
-			Rights: zx.RightSameRights,
-		}
-	}
-
-	return UnmarshalWithContext2(ctx, data, resphi[:len(handles)], message)
 }
 
 const tagSizeV1 = "fidl_size_v1"
@@ -417,7 +403,7 @@ func readHandleRightsAndSubtype(field reflect.StructField) (zx.Rights, zx.Object
 	// Read handle rights
 	val, ok := field.Tag.Lookup(tagHandleRights)
 	if !ok {
-		return zx.RightSameRights, zx.ObjectTypeNone, ErrUnspecifiedHandleRights
+		return zx.RightSameRights, zx.ObjectTypeNone, fidl_error.ErrUnspecifiedHandleRights
 	}
 	rights, err := strconv.ParseInt(val, 0, 64)
 	if err != nil {
@@ -428,7 +414,7 @@ func readHandleRightsAndSubtype(field reflect.StructField) (zx.Rights, zx.Object
 	// Read handle subtype
 	val, ok = field.Tag.Lookup(tagHandleSubtype)
 	if !ok {
-		return zx.RightSameRights, zx.ObjectTypeNone, ErrUnspecifiedHandleType
+		return zx.RightSameRights, zx.ObjectTypeNone, fidl_error.ErrUnspecifiedHandleType
 	}
 	subtype, err := strconv.ParseInt(val, 0, 64)
 	if err != nil {
@@ -793,7 +779,7 @@ func (m mStructUnsafeCopy) marshal(ctx MarshalerContext, v reflect.Value, out *e
 func (m mStructUnsafeCopy) unmarshal(ctx MarshalerContext, in *decoder, offset int, v reflect.Value) error {
 	// Directly copy from the buffer to the object's memory.
 	if len(in.buffer) < offset+m.size {
-		return ErrPayloadTooSmall
+		return fidl_error.ErrPayloadTooSmall
 	}
 	sh := reflect.SliceHeader{
 		Data: uintptr(unsafe.Pointer(v.UnsafeAddr())),
@@ -822,7 +808,7 @@ func (_ mEmptyStruct) marshal(ctx MarshalerContext, v reflect.Value, out *encode
 
 func (_ mEmptyStruct) unmarshal(ctx MarshalerContext, in *decoder, offset int, v reflect.Value) error {
 	if structByte := in.readUint8(offset); structByte != 0 {
-		return newValueError(ErrInvalidEmptyStruct, structByte)
+		return fidl_error.NewValueError(fidl_error.ErrInvalidEmptyStruct, structByte)
 	}
 
 	return nil
@@ -848,7 +834,7 @@ func (m mXUnion) marshal(ctx MarshalerContext, v reflect.Value, out *encoder, of
 	ordinal = v.Field(0).Uint()
 	field, ok := m.fields[ordinal]
 	if !ok {
-		return newValueError(ErrInvalidXUnionTag, ordinal)
+		return fidl_error.NewValueError(fidl_error.ErrInvalidXUnionTag, ordinal)
 	}
 	out.writeUint64(offset, ordinal)
 
@@ -874,7 +860,7 @@ func (m mXUnion) unmarshalWithOptSpecified(ctx MarshalerContext, in *decoder, of
 	// ordinal=0 indicates that there MUST be no envelope.
 	if ordinal == 0 {
 		if !optAllowed {
-			return newValueError(ErrInvalidXUnionTag, ordinal)
+			return fidl_error.NewValueError(fidl_error.ErrInvalidXUnionTag, ordinal)
 		}
 
 		h, err := unmarshalEnvelopeHeader(in, offset+8)
@@ -883,7 +869,7 @@ func (m mXUnion) unmarshalWithOptSpecified(ctx MarshalerContext, in *decoder, of
 		}
 
 		if h.isPresent() {
-			return newValueError(ErrInvalidXUnionTag, ordinal)
+			return fidl_error.NewValueError(fidl_error.ErrInvalidXUnionTag, ordinal)
 		}
 
 		return nil
@@ -893,7 +879,7 @@ func (m mXUnion) unmarshalWithOptSpecified(ctx MarshalerContext, in *decoder, of
 	field, ok := m.fields[ordinal]
 	if !ok {
 		if m.strictness == isStrict {
-			return newValueError(ErrInvalidXUnionTag, ordinal)
+			return fidl_error.NewValueError(fidl_error.ErrInvalidXUnionTag, ordinal)
 		}
 
 		v.Field(0).SetUint(ordinal)
@@ -1044,11 +1030,11 @@ func unmarshalEnvelopeHeader(in *decoder, offset int) (envelopeHeader, error) {
 	switch h.presence {
 	case allocPresent, noAlloc:
 	default:
-		return h, newValueError(ErrBadRefEncoding, h)
+		return h, fidl_error.NewValueError(fidl_error.ErrBadRefEncoding, h)
 	}
 
 	if h.handleCount > uint32(len(in.handleInfos)) {
-		return h, newValueError(ErrTooManyHandles, h)
+		return h, fidl_error.NewValueError(fidl_error.ErrTooManyHandles, h)
 	}
 
 	return h, nil
@@ -1094,15 +1080,15 @@ func unmarshalEnvelope(ctx MarshalerContext, m Marshaler, in *decoder, offset in
 
 	if !header.isPresent() {
 		if mode == knownMustBePresent {
-			return false, newValueError(ErrUnexpectedNullRef, v)
+			return false, fidl_error.NewValueError(fidl_error.ErrUnexpectedNullRef, v)
 		}
 
 		if header.byteCount != 0 {
-			return false, newValueError(ErrUnexpectedNumBytes, header.byteCount)
+			return false, fidl_error.NewValueError(fidl_error.ErrUnexpectedNumBytes, header.byteCount)
 		}
 
 		if header.handleCount != 0 {
-			return false, newValueError(ErrUnexpectedNumHandles, header.handleCount)
+			return false, fidl_error.NewValueError(fidl_error.ErrUnexpectedNumHandles, header.handleCount)
 		}
 
 		return false, nil
@@ -1173,7 +1159,7 @@ func (m mTable) unmarshal(ctx MarshalerContext, in *decoder, offset int, v refle
 	// uints/ints are only guaranteed to be 32 bit longs.
 	// we use maxOrdinal as an int, so we must make sure that it fits.
 	if mou > uint64(^uint(0)) {
-		return newValueError(ErrUnexpectedOrdinal, v)
+		return fidl_error.NewValueError(fidl_error.ErrUnexpectedOrdinal, v)
 	}
 	maxOrdinal := mou
 
@@ -1181,9 +1167,9 @@ func (m mTable) unmarshal(ctx MarshalerContext, in *decoder, offset int, v refle
 	case allocPresent:
 		// good
 	case noAlloc:
-		return newValueError(ErrUnexpectedNullRef, v)
+		return fidl_error.NewValueError(fidl_error.ErrUnexpectedNullRef, v)
 	default:
-		return newValueError(ErrBadRefEncoding, v)
+		return fidl_error.NewValueError(fidl_error.ErrBadRefEncoding, v)
 	}
 
 	// Early exit on empty table.
@@ -1270,7 +1256,7 @@ func (m mPointer) unmarshal(ctx MarshalerContext, in *decoder, offset int, v ref
 	case allocPresent:
 		// good
 	default:
-		return newValueError(ErrBadRefEncoding, v)
+		return fidl_error.NewValueError(fidl_error.ErrBadRefEncoding, v)
 	}
 
 	// Create the new struct.
@@ -1361,7 +1347,7 @@ func (m mVector) marshal(ctx MarshalerContext, v reflect.Value, out *encoder, of
 	// Bounds check.
 	vLen := v.Len()
 	if m.maxSize < vLen {
-		return newExpectError(ErrVectorTooLong, m.maxSize, vLen)
+		return fidl_error.NewExpectError(fidl_error.ErrVectorTooLong, m.maxSize, vLen)
 	}
 
 	// Vector header.
@@ -1403,17 +1389,17 @@ func (m mVector) unmarshal(ctx MarshalerContext, in *decoder, offset int, v refl
 	ptr := in.readUint64(offset + 8)
 	switch ptr {
 	case noAlloc:
-		return newValueError(ErrUnexpectedNullRef, v)
+		return fidl_error.NewValueError(fidl_error.ErrUnexpectedNullRef, v)
 	case allocPresent:
 		return m.unmarshalWithUncheckedSize(ctx, in, v, int(size))
 	default:
-		return newValueError(ErrBadRefEncoding, v)
+		return fidl_error.NewValueError(fidl_error.ErrBadRefEncoding, v)
 	}
 }
 
 func (m mVector) unmarshalWithUncheckedSize(ctx MarshalerContext, in *decoder, v reflect.Value, size int) error {
 	if size < 0 || m.maxSize < size {
-		return newExpectError(ErrVectorTooLong, m.maxSize, size)
+		return fidl_error.NewExpectError(fidl_error.ErrVectorTooLong, m.maxSize, size)
 	}
 
 	// Unmarshal in the out-of-line object.
@@ -1475,7 +1461,7 @@ func (m mOptVector) unmarshal(ctx MarshalerContext, in *decoder, offset int, v r
 		v.Set(reflect.New(m.sliceTyp))
 		return mVector(m).unmarshalWithUncheckedSize(ctx, in, v.Elem(), int(size))
 	default:
-		return newValueError(ErrBadRefEncoding, v)
+		return fidl_error.NewValueError(fidl_error.ErrBadRefEncoding, v)
 	}
 }
 
@@ -1504,7 +1490,7 @@ func (m mBool) unmarshal(ctx MarshalerContext, in *decoder, offset int, v reflec
 		v.SetBool(b == 1)
 		return nil
 	default:
-		return newValueError(ErrInvalidBoolValue, b)
+		return fidl_error.NewValueError(fidl_error.ErrInvalidBoolValue, b)
 	}
 }
 
@@ -1566,7 +1552,7 @@ func (m mEnumOfInt) getUnmarshalSize(ctx MarshalerContext) int {
 
 func (m mEnumOfInt) marshal(ctx MarshalerContext, v reflect.Value, out *encoder, offset int) error {
 	if _, ok := m.values[v.Int()]; !ok {
-		return newValueError(ErrInvalidEnumValue, v.Int())
+		return fidl_error.NewValueError(fidl_error.ErrInvalidEnumValue, v.Int())
 	}
 	return m.mInt.marshal(ctx, v, out, offset)
 }
@@ -1576,7 +1562,7 @@ func (m mEnumOfInt) unmarshal(ctx MarshalerContext, in *decoder, offset int, v r
 		return err
 	}
 	if _, ok := m.values[v.Int()]; !ok {
-		return newValueError(ErrInvalidEnumValue, v.Int())
+		return fidl_error.NewValueError(fidl_error.ErrInvalidEnumValue, v.Int())
 	}
 	return nil
 }
@@ -1595,7 +1581,7 @@ func (m mEnumOfUint) getUnmarshalSize(ctx MarshalerContext) int {
 
 func (m mEnumOfUint) marshal(ctx MarshalerContext, v reflect.Value, out *encoder, offset int) error {
 	if _, ok := m.values[v.Uint()]; !ok {
-		return newValueError(ErrInvalidEnumValue, v.Uint())
+		return fidl_error.NewValueError(fidl_error.ErrInvalidEnumValue, v.Uint())
 	}
 	return m.mUint.marshal(ctx, v, out, offset)
 }
@@ -1605,7 +1591,7 @@ func (m mEnumOfUint) unmarshal(ctx MarshalerContext, in *decoder, offset int, v 
 		return err
 	}
 	if _, ok := m.values[v.Uint()]; !ok {
-		return newValueError(ErrInvalidEnumValue, v.Uint())
+		return fidl_error.NewValueError(fidl_error.ErrInvalidEnumValue, v.Uint())
 	}
 	return nil
 }
@@ -1664,11 +1650,11 @@ func (m mString) marshal(ctx MarshalerContext, v reflect.Value, out *encoder, of
 		length  = len(s)
 	)
 	if maxSize < length {
-		return newExpectError(ErrStringTooLong, maxSize, length)
+		return fidl_error.NewExpectError(fidl_error.ErrStringTooLong, maxSize, length)
 	}
 
 	if !utf8.ValidString(s) {
-		return newValueError(ErrStringNotUTF8, v)
+		return fidl_error.NewValueError(fidl_error.ErrStringNotUTF8, v)
 	}
 
 	// length, allocPresent
@@ -1687,17 +1673,17 @@ func (m mString) unmarshal(ctx MarshalerContext, in *decoder, offset int, v refl
 	ptr := in.readUint64(offset + 8)
 	switch ptr {
 	case noAlloc:
-		return newValueError(ErrUnexpectedNullRef, "string")
+		return fidl_error.NewValueError(fidl_error.ErrUnexpectedNullRef, "string")
 	case allocPresent:
 		return m.unmarshalWithUncheckedSize(in, v, int(size))
 	default:
-		return newValueError(ErrBadRefEncoding, "string")
+		return fidl_error.NewValueError(fidl_error.ErrBadRefEncoding, "string")
 	}
 }
 
 func (m mString) unmarshalWithUncheckedSize(in *decoder, v reflect.Value, size int) error {
 	if maxSize := int(m); size < 0 || maxSize < size {
-		return newExpectError(ErrStringTooLong, maxSize, size)
+		return fidl_error.NewExpectError(fidl_error.ErrStringTooLong, maxSize, size)
 	}
 	start, err := in.newObject(size)
 	if err != nil {
@@ -1705,7 +1691,7 @@ func (m mString) unmarshalWithUncheckedSize(in *decoder, v reflect.Value, size i
 	}
 	s := string(in.buffer[start : start+size])
 	if !utf8.ValidString(s) {
-		return newValueError(ErrStringNotUTF8, v)
+		return fidl_error.NewValueError(fidl_error.ErrStringNotUTF8, v)
 	}
 	v.SetString(s)
 	return nil
@@ -1746,7 +1732,7 @@ func (m mOptString) unmarshal(ctx MarshalerContext, in *decoder, offset int, v r
 		v.Set(reflect.New(typString))
 		return mString(m).unmarshalWithUncheckedSize(in, v.Elem(), int(size))
 	default:
-		return newValueError(ErrBadRefEncoding, v)
+		return fidl_error.NewValueError(fidl_error.ErrBadRefEncoding, v)
 	}
 }
 
@@ -1773,7 +1759,7 @@ func (m mHandle) marshal(ctx MarshalerContext, v reflect.Value, out *encoder, of
 	raw := zx.Handle(v.Uint())
 	if raw == zx.HandleInvalid {
 		if !m.isOpt() {
-			return ErrUnexpectedNullHandle
+			return fidl_error.ErrUnexpectedNullHandle
 		}
 		out.writeUint32(offset, noHandle)
 		return nil
@@ -1808,19 +1794,19 @@ func (m mHandle) unmarshal(ctx MarshalerContext, in *decoder, offset int, v refl
 	switch uint32(h) {
 	case noHandle:
 		if !m.isOpt() {
-			return ErrUnexpectedNullHandle
+			return fidl_error.ErrUnexpectedNullHandle
 		}
 		v.SetUint(uint64(zx.HandleInvalid))
 		return nil
 	case handlePresent:
 		if len(in.handleInfos) == 0 {
-			return ErrNotEnoughHandles
+			return fidl_error.ErrNotEnoughHandles
 		}
 		handleInfo := in.handleInfos[0]
 		in.handleInfos = in.handleInfos[1:]
 
 		if !m.requiredRightsArePresent(handleInfo.Rights) {
-			return newExpectError(ErrMissingRequiredHandleRights, m.rights, handleInfo.Rights)
+			return fidl_error.NewExpectError(fidl_error.ErrMissingRequiredHandleRights, m.rights, handleInfo.Rights)
 		}
 
 		handle := handleInfo.Handle
@@ -1828,18 +1814,18 @@ func (m mHandle) unmarshal(ctx MarshalerContext, in *decoder, offset int, v refl
 		if handleInfo.Rights != reducedRights {
 			handle, err := handle.Replace(reducedRights)
 			if err != nil {
-				return newValueError(ErrUnableToReduceHandleRights, handle)
+				return fidl_error.NewValueError(fidl_error.ErrUnableToReduceHandleRights, handle)
 			}
 		}
 
 		if m.subtype != zx.ObjectTypeNone && m.subtype != handleInfo.Type {
-			return newExpectError(ErrIncorrectHandleType, m.subtype, handleInfo.Type)
+			return fidl_error.NewExpectError(fidl_error.ErrIncorrectHandleType, m.subtype, handleInfo.Type)
 		}
 
 		v.SetUint(uint64(handle))
 		return nil
 	default:
-		return newValueError(ErrBadHandleEncoding, h)
+		return fidl_error.NewValueError(fidl_error.ErrBadHandleEncoding, h)
 	}
 }
 

@@ -4,37 +4,9 @@
 
 // +build fuchsia
 
-package fidl
+package fidl_encoding
 
-import (
-	"sync"
-
-	"syscall/zx"
-)
-
-// messageBytesPool is a pool of buffers that can fit the data part of any
-// FIDL message.
-var messageBytesPool = sync.Pool{
-	New: func() interface{} {
-		return make([]byte, zx.ChannelMaxMessageBytes)
-	},
-}
-
-// messageHandleInfosPool is a pool of buffers that can fit the handle infos
-// for a FIDL message.
-var messageHandleInfosPool = sync.Pool{
-	New: func() interface{} {
-		return make([]zx.HandleInfo, zx.ChannelMaxMessageHandles)
-	},
-}
-
-// messageHandlesPool is a pool of buffers that can fit the handle dispositions
-// for a FIDL message.
-var messageHandleDispositionsPool = sync.Pool{
-	New: func() interface{} {
-		return make([]zx.HandleDisposition, zx.ChannelMaxMessageHandles)
-	},
-}
+import "syscall/zx"
 
 // MarshalHeaderThenMessage marshals a transactional message
 // (see https://fuchsia.googlesource.com/fuchsia/+/master/docs/development/languages/fidl/reference/wire-format/README.md#messages-for-transactions).
@@ -65,7 +37,7 @@ func UnmarshalHeaderThenMessage(data []byte, handleInfos []zx.HandleInfo, header
 	if body == nil {
 		return nil
 	}
-	if _, _, err := UnmarshalWithContext2(header.NewCtx(), data[hnb:], handleInfos, body); err != nil {
+	if _, _, err := UnmarshalWithContext(header.NewCtx(), data[hnb:], handleInfos, body); err != nil {
 		return err
 	}
 	return nil

@@ -4,7 +4,7 @@
 
 // +build fuchsia
 
-package fidl
+package fidl_encoding
 
 const FidlWireFormatMagicNumberInitial = 1
 
@@ -14,9 +14,9 @@ const FidlWireFormatMagicNumberInitial = 1
 // context-dependent behavior for future migrations.
 type MarshalerContext struct{}
 
-// newCtx returns the default context.
+// NewCtx returns the default context.
 // During migrations, this controls the default write path.
-func newCtx() MarshalerContext {
+func NewCtx() MarshalerContext {
 	return MarshalerContext{}
 }
 
@@ -36,7 +36,7 @@ func (msg *MessageHeader) IsSupportedVersion() bool {
 // NewCtx creates a new MarshalerContext for unmarshaling based on msg.Flags.
 // During migrations, this controls dynamic behavior in the read path.
 func (msg *MessageHeader) NewCtx() MarshalerContext {
-	return newCtx()
+	return NewCtx()
 }
 
 var mMessageHeader = MustCreateMarshaler(MessageHeader{})

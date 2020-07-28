@@ -7,10 +7,18 @@
 package fidl
 
 import (
+	"reflect"
 	"sync"
 	"syscall/zx"
+	"syscall/zx/fidl/fidl_encoding"
+	"syscall/zx/fidl/fidl_error"
 	"syscall/zx/zxwait"
 )
+
+func init() {
+	fidl_encoding.SetInterfaceRequestType(reflect.TypeOf(InterfaceRequest{}))
+	fidl_encoding.SetProxyType(reflect.TypeOf(ChannelProxy{}))
+}
 
 // ServiceRequest is an abstraction over a FIDL interface request which is
 // intended to be used as part of service discovery.
@@ -43,14 +51,14 @@ func NewInterfaceRequest() (InterfaceRequest, *ChannelProxy, error) {
 // Proxy represents the client side of a FIDL interface.
 type Proxy interface {
 	IsValid() bool
-	Send(ordinal uint64, req Message) error
+	Send(ordinal uint64, req fidl_encoding.Message) error
 	// TODO(FIDL-524): Remove `gen_ordinal` post-ordinal migration.
-	Recv(ordinal uint64, resp Message, gen_ordinal ...uint64) error
-	Call(ordinal uint64, req Message, resp Message, gen_ordinal ...uint64) error
+	Recv(ordinal uint64, resp fidl_encoding.Message, gen_ordinal ...uint64) error
+	Call(ordinal uint64, req fidl_encoding.Message, resp fidl_encoding.Message, gen_ordinal ...uint64) error
 }
 
 type DispatchArgs struct {
-	Ctx         Context
+	Ctx         fidl_encoding.Context
 	Ordinal     uint64
 	Bytes       []byte
 	HandleInfos []zx.HandleInfo
@@ -68,11 +76,11 @@ type Stub interface {
 	// It also takes the data as bytes and transforms it into arguments usable by
 	// the method implementation. It then optionally returns a response if the
 	// method has a response, in which case, the boolean return value is true.
-	Dispatch(args DispatchArgs) (Message, bool, error)
+	Dispatch(args DispatchArgs) (fidl_encoding.Message, bool, error)
 }
 
 type readResult struct {
-	header      MessageHeader
+	header      fidl_encoding.MessageHeader
 	objBytes    []byte          // decoded bytes (excluding header)
 	handleInfos []zx.HandleInfo // decoded handles
 	// full objects retreived from the byte and handles pool to be returned to the pool.
@@ -117,7 +125,7 @@ func (p *ChannelProxy) IsValid() bool {
 
 // Send sends the request over the channel with the specified ordinal
 // without a response.
-func (p *ChannelProxy) Send(ordinal uint64, req Message) error {
+func (p *ChannelProxy) Send(ordinal uint64, req fidl_encoding.Message) error {
 	// Messages that do not require a response should be written with transaction id 0.
 	// (See https://fuchsia.dev/fuchsia-src/development/languages/fidl/reference/wire-format).
 	err := p.send(0, ordinal, req)
@@ -128,8 +136,8 @@ func (p *ChannelProxy) Send(ordinal uint64, req Message) error {
 	return err
 }
 
-func (p *ChannelProxy) send(txid uint32, ordinal uint64, req Message) error {
-	reqHeader := newCtx().NewHeader()
+func (p *ChannelProxy) send(txid uint32, ordinal uint64, req fidl_encoding.Message) error {
+	reqHeader := fidl_encoding.NewCtx().NewHeader()
 
 	reqHeader.Txid = txid
 	reqHeader.Ordinal = ordinal
@@ -140,7 +148,7 @@ func (p *ChannelProxy) send(txid uint32, ordinal uint64, req Message) error {
 	defer messageBytesPool.Put(respb)
 	defer messageHandleDispositionsPool.Put(resphd)
 
-	nb, nh, err := MarshalHeaderThenMessage(&reqHeader, req, respb[:], resphd[:])
+	nb, nh, err := fidl_encoding.MarshalHeaderThenMessage(&reqHeader, req, respb[:], resphd[:])
 	if err != nil {
 		return err
 	}
@@ -152,7 +160,7 @@ func (p *ChannelProxy) send(txid uint32, ordinal uint64, req Message) error {
 }
 
 // Recv waits for an event and writes the response into the response.
-func (p *ChannelProxy) Recv(ordinal uint64, resp Message, gen_ordinal ...uint64) error {
+func (p *ChannelProxy) Recv(ordinal uint64, resp fidl_encoding.Message, gen_ordinal ...uint64) error {
 	// Messages that do not require a response should be written with transaction id 0.
 	// (See https://fuchsia.dev/fuchsia-src/development/languages/fidl/reference/wire-format).
 	err := p.recv(0, ordinal, resp, gen_ordinal...)
@@ -163,7 +171,7 @@ func (p *ChannelProxy) Recv(ordinal uint64, resp Message, gen_ordinal ...uint64)
 	return err
 }
 
-func (res *readResult) consume(ordinal uint64, resp Message, gen_ordinal ...uint64) error {
+func (res *readResult) consume(ordinal uint64, resp fidl_encoding.Message, gen_ordinal ...uint64) error {
 	defer messageBytesPool.Put(res.poolBytes)
 	defer messageHandleInfosPool.Put(res.poolHandleInfos)
 
@@ -175,7 +183,7 @@ func (res *readResult) consume(ordinal uint64, resp Message, gen_ordinal ...uint
 		expectedOrdinals = append(expectedOrdinals, ordinal)
 	}
 	if !expectedOrdinal {
-		return newExpectError(ErrUnexpectedOrdinal, expectedOrdinals, res.header.Ordinal)
+		return fidl_error.NewExpectError(fidl_error.ErrUnexpectedOrdinal, expectedOrdinals, res.header.Ordinal)
 	}
 
 	var err error
@@ -186,7 +194,7 @@ func (res *readResult) consume(ordinal uint64, resp Message, gen_ordinal ...uint
 	return err
 }
 
-func (p *ChannelProxy) read(header *MessageHeader, poolBytes []byte, poolHandleInfos []zx.HandleInfo) ([]byte, []zx.HandleInfo, error) {
+func (p *ChannelProxy) read(header *fidl_encoding.MessageHeader, poolBytes []byte, poolHandleInfos []zx.HandleInfo) ([]byte, []zx.HandleInfo, error) {
 	var nb, nh uint32
 	if err := zxwait.WithRetry(func() error {
 		var err error
@@ -198,18 +206,18 @@ func (p *ChannelProxy) read(header *MessageHeader, poolBytes []byte, poolHandleI
 	objBytes := poolBytes[:nb]
 	handleInfos := poolHandleInfos[:nh]
 
-	hnb, _, err := Unmarshal(objBytes, nil, header)
+	hnb, _, err := fidl_encoding.Unmarshal(objBytes, nil, header)
 	if err != nil {
 		return nil, nil, err
 	}
 	objBytes = objBytes[hnb:]
 	if !header.IsSupportedVersion() {
-		return nil, nil, ErrUnknownMagic
+		return nil, nil, fidl_error.ErrUnknownMagic
 	}
 	return objBytes, handleInfos, nil
 }
 
-func (p *ChannelProxy) recv(txid uint32, ordinal uint64, resp Message, gen_ordinal ...uint64) error {
+func (p *ChannelProxy) recv(txid uint32, ordinal uint64, resp fidl_encoding.Message, gen_ordinal ...uint64) error {
 	p.initOnce.Do(p.init)
 
 	p.mu.Lock()
@@ -249,7 +257,7 @@ func (p *ChannelProxy) recv(txid uint32, ordinal uint64, resp Message, gen_ordin
 
 		poolBytes := messageBytesPool.Get().([]byte)
 		poolHandleInfos := messageHandleInfosPool.Get().([]zx.HandleInfo)
-		var header MessageHeader
+		var header fidl_encoding.MessageHeader
 		if err := func() error {
 			p.mu.Unlock()
 			objBytes, handleInfos, err := p.read(&header, poolBytes, poolHandleInfos)
@@ -269,10 +277,10 @@ func (p *ChannelProxy) recv(txid uint32, ordinal uint64, resp Message, gen_ordin
 				p.mu.zeroTxidResults = append(p.mu.zeroTxidResults, result)
 			} else {
 				if _, ok := p.mu.results[header.Txid]; ok {
-					return newValueError(ErrDuplicateTxidReceived, header.Txid)
+					return fidl_error.NewValueError(fidl_error.ErrDuplicateTxidReceived, header.Txid)
 				}
 				if _, ok := p.mu.callsAwaitingReply[header.Txid]; !ok {
-					return newValueError(ErrResponseWithoutRequest, header.Txid)
+					return fidl_error.NewValueError(fidl_error.ErrResponseWithoutRequest, header.Txid)
 				}
 				p.mu.results[header.Txid] = result
 				delete(p.mu.callsAwaitingReply, header.Txid)
@@ -301,7 +309,7 @@ func (p *ChannelProxy) recv(txid uint32, ordinal uint64, resp Message, gen_ordin
 // Call sends the request over the channel with the specified ordinal
 // and synchronously waits for a response. It then writes the response into the
 // response.
-func (p *ChannelProxy) Call(ordinal uint64, req Message, resp Message, gen_ordinal ...uint64) error {
+func (p *ChannelProxy) Call(ordinal uint64, req fidl_encoding.Message, resp fidl_encoding.Message, gen_ordinal ...uint64) error {
 	p.initOnce.Do(p.init)
 
 	err := func() error {
@@ -324,7 +332,7 @@ func (p *ChannelProxy) Call(ordinal uint64, req Message, resp Message, gen_ordin
 				}
 			}
 			if _, ok := p.mu.callsAwaitingReply[txid]; ok {
-				return newValueError(ErrDuplicateTxidWaiting, txid)
+				return fidl_error.NewValueError(fidl_error.ErrDuplicateTxidWaiting, txid)
 			}
 			p.mu.callsAwaitingReply[txid] = struct{}{}
 			return nil

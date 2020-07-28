@@ -4,7 +4,7 @@
 
 // +build fuchsia
 
-package fidl
+package fidl_encoding
 
 import (
 	"syscall/zx/internal/context"
