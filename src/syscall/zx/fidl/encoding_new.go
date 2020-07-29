@@ -16,6 +16,25 @@ import (
 	"unsafe"
 )
 
+type runtimeType uintptr
+
+// Must match the in memory layout of Go interfaces.
+type runtimeInterfaceImpl struct {
+	rtype runtimeType
+	data  unsafe.Pointer
+}
+
+var x int32
+var y = &x
+var r = reflect.ValueOf(y)
+
+func reflectValueOf(i interface{}) reflect.Value {
+	v := reflect.Value{}
+	*(*reflect.Value)(unsafe.Pointer(&v)) = *(*reflect.Value)(unsafe.Pointer(&r))
+	*(*runtimeInterfaceImpl)(unsafe.Pointer(&v)) = *(*runtimeInterfaceImpl)(unsafe.Pointer(&i))
+	return v
+}
+
 type strictness bool
 
 const (
@@ -103,7 +122,7 @@ func MarshalWithContext(ctx MarshalerContext, message Message, data []byte, hand
 	// code, it would fail in an obsure way withing relfection. Just don't do
 	// that.
 	var (
-		v = reflect.ValueOf(message).Elem()
+		v = reflectValueOf(message).Elem()
 		m = message.Marshaler()
 	)
 
@@ -131,7 +150,7 @@ func UnmarshalWithContext2(ctx MarshalerContext, data []byte, handleInfos []zx.H
 	// code, it would fail in an obsure way withing relfection. Just don't do
 	// that.
 	var (
-		v = reflect.ValueOf(message).Elem()
+		v = reflectValueOf(message).Elem()
 		m = message.Marshaler()
 	)
 
