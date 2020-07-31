@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "89651957_c03c61b4",
+        "filename": "src/syscall/zx/fidl/encoding_new.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 1668,
+      "author": {
+        "id": 31168
+      },
+      "writtenOn": "2020-07-31T12:05:38Z",
+      "side": 1,
+      "message": "Since we\u0027re delegating to a Marshaler now, I think we can simplify this to be `mEnum` and fold both \"OfInt\" and \"OfUint\" into one marshaler.",
+      "range": {
+        "startLine": 1668,
+        "startChar": 5,
+        "endLine": 1668,
+        "endChar": 15
+      },
+      "revId": "8271f708e18f84388aa19344a3a09f6b81484ad8",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    }
+  ]
+}
