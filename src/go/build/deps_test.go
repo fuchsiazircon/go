@@ -72,6 +72,7 @@ var pkgDeps = map[string][]string{
 		"syscall/zx/net",
 		"syscall/zx/net/stack",
 		"syscall/zx/posix/socket",
+		"syscall/zx/util/unsafevalue",
 		"syscall/zx/zxsocket",
 		"syscall/zx/zxwait",
 	},

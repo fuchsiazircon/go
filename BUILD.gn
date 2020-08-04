@@ -140,6 +140,10 @@ fuchsia_test_package("go_stdlib_tests") {
   }
 }
 
+go_test("go_unsafevalue_test") {
+  gopackages = [ "syscall/zx/util/unsafevalue" ]
+}
+
 go_test("go_fidl_test") {
   gopackages = [ "syscall/zx/fidl" ]
 }
@@ -161,6 +165,12 @@ go_test("go_extended_fidl_test") {
   # ]
 }
 
+fuchsia_component("go-unsafevalue-test") {
+  testonly = true
+  manifest = "meta/go_unsafevalue_test.cmx"
+  deps = [ ":go_unsafevalue_test" ]
+}
+
 fuchsia_component("go-fidl-test") {
   testonly = true
   manifest = "meta/go_fidl_test.cmx"
@@ -177,6 +187,7 @@ fuchsia_test_package("go_fidl_tests") {
   package_name = "go-fidl-tests"
 
   test_components = [
+    ":go-unsafevalue-test",
     ":go-extended-fidl-test",
     ":go-fidl-test",
   ]
