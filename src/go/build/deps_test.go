@@ -72,6 +72,7 @@ var pkgDeps = map[string][]string{
 		"syscall/zx/net",
 		"syscall/zx/net/stack",
 		"syscall/zx/posix/socket",
+		"syscall/zx/util/unsafevalue",
 		"syscall/zx/zxsocket",
 		"syscall/zx/zxwait",
 	},
@@ -196,6 +197,7 @@ var pkgDeps = map[string][]string{
 	"syscall/zx/net":               {"L0"},
 	"syscall/zx/net/stack":         {"L0"},
 	"syscall/zx/posix/socket":      {"L0"},
+	"syscall/zx/util/unsafevalue":  {"L0", "reflect", "unsafe"},
 	"syscall/zx/zxsocket":          {"L0", "strconv", "strings", "syscall"},
 	"syscall/zx/zxwait":            {"L0", "strconv"},
 
