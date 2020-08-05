@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "1cfe8f08_7f6ffe01",
+        "filename": "src/syscall/zx/fidl/encoding_new.go",
+        "patchSetId": 11
+      },
+      "lineNbr": 1366,
+      "author": {
+        "id": 5055
+      },
+      "writtenOn": "2020-08-05T19:37:34Z",
+      "side": 1,
+      "message": "This code violates Go\u0027s unsafe.Pointer safety rules: https://golang.org/pkg/unsafe/#Pointer\n\n\u003e In general, reflect.SliceHeader and reflect.StringHeader should be used only as *reflect.SliceHeader and *reflect.StringHeader pointing at actual slices or strings, never as plain structs. A program should not declare or allocate variables of these struct types.\n\nThe safe way to accomplish the goal here would be something like:\n\n```\norig :\u003d (*reflect.SliceHeader)(unsafe.Pointer(v.UnsafeAddr()))\n\nvar raw []byte\nrawHdr :\u003d (*reflect.SliceHeader)(unsafe.Pointer(\u0026raw))\nrawHdr.Data \u003d uintptr(unsafe.Pointer(orig.Data))\nrawHdr.Len \u003d vLen * elemSize\nrawHdr.Cap \u003d vLen * elemSize\n\ncopy(out.buffer[out.head:], raw)\n```",
+      "revId": "ecaced1597fc319ac9d03127468db2f591278215",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    }
+  ]
+}
