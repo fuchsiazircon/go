@@ -16,6 +16,23 @@
       "revId": "a32205d313bf30fceb7c2e5b18f0aa1822cf1f09",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "62960fff_dd5d528a",
+        "filename": "BUILD.gn",
+        "patchSetId": 1
+      },
+      "lineNbr": 168,
+      "author": {
+        "id": 24521
+      },
+      "writtenOn": "2020-08-06T17:51:09Z",
+      "side": 1,
+      "message": "Can you also migrate this? Then you can delete line 7 above.",
+      "revId": "a32205d313bf30fceb7c2e5b18f0aa1822cf1f09",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
     }
   ]
 }
