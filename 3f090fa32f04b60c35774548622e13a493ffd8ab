@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "78dd01ef_8b00d868",
+        "filename": "BUILD.gn",
+        "patchSetId": 2
+      },
+      "lineNbr": 124,
+      "author": {
+        "id": 36079
+      },
+      "writtenOn": "2020-08-06T19:57:29Z",
+      "side": 1,
+      "message": "why not just make the name `go-stdlib-tests`?",
+      "range": {
+        "startLine": 124,
+        "startChar": 22,
+        "endLine": 124,
+        "endChar": 37
+      },
+      "revId": "3f090fa32f04b60c35774548622e13a493ffd8ab",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "67bed576_322710ad",
+        "filename": "BUILD.gn",
+        "patchSetId": 2
+      },
+      "lineNbr": 176,
+      "author": {
+        "id": 36079
+      },
+      "writtenOn": "2020-08-06T19:57:29Z",
+      "side": 1,
+      "message": "same",
+      "range": {
+        "startLine": 176,
+        "startChar": 22,
+        "endLine": 176,
+        "endChar": 35
+      },
+      "revId": "3f090fa32f04b60c35774548622e13a493ffd8ab",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    }
+  ]
+}
