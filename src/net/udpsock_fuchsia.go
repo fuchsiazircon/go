@@ -69,11 +69,17 @@ func (c *UDPConn) writeMsg(b, oob []byte, addr *UDPAddr) (n, oobn int, err error
 		n, err = c.fd.Write(b)
 		return n, 0, err
 	}
-	if len(addr.Zone) != 0 {
-		return 0, 0, syscall.EFUCHSIA
+	{
+		addr, port, zone, err := addr.sockaddr(c.fd.family)
+		if err != nil {
+			return 0, 0, err
+		}
+		if zone != 0 {
+			return 0, 0, syscall.EFUCHSIA
+		}
+		n, err = c.fd.sendMsg(b, string(addr), port)
+		return n, 0, err
 	}
-	n, err = c.fd.sendMsg(b, string(addr.IP), addr.Port)
-	return n, 0, err
 }
 
 func (sd *sysDialer) dialUDP(ctx context.Context, laddr, raddr *UDPAddr) (*UDPConn, error) {
