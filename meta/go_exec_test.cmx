@@ -1,11 +1,4 @@
 {
-    "facets": {
-        "fuchsia.test": {
-            "injected-services": {
-                "fuchsia.posix.socket.Provider": "fuchsia-pkg://fuchsia.com/netstack#meta/netstack.cmx"
-            }
-        }
-    },
     "program": {
         "binary": "test/go_exec_test"
     },
@@ -21,7 +14,6 @@
             "isolated-temp"
         ],
         "services": [
-            "fuchsia.posix.socket.Provider",
             "fuchsia.process.Launcher"
         ]
     }
