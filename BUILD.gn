@@ -4,7 +4,7 @@
 
 import("//build/go/go_test.gni")
 import("//build/host.gni")
-import("//build/test/test_package.gni")
+import("//src/sys/build/components.gni")
 
 if (current_toolchain == target_toolchain) {
   _go_root = "$host_tools_dir/goroot"
@@ -81,54 +81,63 @@ go_test("go_zxwait_test") {
   gopackages = [ "syscall/zx/zxwait" ]
 }
 
-group("exec_test_deps") {
+fuchsia_component("go-exec-test") {
+  testonly = true
+  manifest = "meta/go_exec_test.cmx"
   deps = [
+    ":go_exec_test",
     "//third_party/sbase:cat",
     "//third_party/sbase:echo",
   ]
 }
 
-test_package("go_stdlib_tests") {
-  deps = [
-    ":exec_test_deps",
-    ":go_exec_test",
-    ":go_net_test",
-    ":go_os_test",
-    ":go_pprof_test",
-    ":go_zx_test",
-    ":go_zxwait_test",
+fuchsia_component("go-net-test") {
+  testonly = true
+  manifest = "meta/go_net_test.cmx"
+  deps = [ ":go_net_test" ]
+}
+
+fuchsia_component("go-os-test") {
+  testonly = true
+  manifest = "meta/go_os_test.cmx"
+  deps = [ ":go_os_test" ]
+}
+
+fuchsia_component("go-pprof-test") {
+  testonly = true
+  manifest = "meta/go_pprof_test.cmx"
+  deps = [ ":go_pprof_test" ]
+}
+
+fuchsia_component("go-zx-test") {
+  testonly = true
+  manifest = "meta/go_zx_test.cmx"
+  deps = [ ":go_zx_test" ]
+}
+
+fuchsia_component("go-zxwait-test") {
+  testonly = true
+  manifest = "meta/go_zxwait_test.cmx"
+  deps = [ ":go_zxwait_test" ]
+}
+
+fuchsia_test_package("go_stdlib_tests") {
+  package_name = "go-stdlib-tests"
+
+  test_components = [
+    ":go-exec-test",
+    ":go-net-test",
+    ":go-os-test",
+    ":go-pprof-test",
+    ":go-zx-test",
+    ":go-zxwait-test",
   ]
 
-  tests = [
-    {
-      name = "go_exec_test"
-      environments = [ emu_env ]
-    },
-    {
-      name = "go_net_test"
-      environments = [ emu_env ]
-    },
-    {
-      name = "go_os_test"
-      environments = [ emu_env ]
-    },
+  deps = [ "//src/connectivity/network/netstack:component-debug" ]
 
-    {
-      name = "go_pprof_test"
-      environments = [ emu_env ]
-
-      # TODO(47563): deflake and re-enable.
-      disabled = true
-    },
-    {
-      name = "go_zx_test"
-      environments = [ emu_env ]
-    },
-    {
-      name = "go_zxwait_test"
-      environments = [ emu_env ]
-    },
-  ]
+  test_specs = {
+    environments = [ emu_env ]
+  }
 }
 
 go_test("go_fidl_test") {
@@ -152,20 +161,27 @@ go_test("go_extended_fidl_test") {
   # ]
 }
 
-test_package("go_fidl_tests") {
-  deps = [
-    ":go_extended_fidl_test",
-    ":go_fidl_test",
+fuchsia_component("go-fidl-test") {
+  testonly = true
+  manifest = "meta/go_fidl_test.cmx"
+  deps = [ ":go_fidl_test" ]
+}
+
+fuchsia_component("go-extended-fidl-test") {
+  testonly = true
+  manifest = "meta/go_extended_fidl_test.cmx"
+  deps = [ ":go_extended_fidl_test" ]
+}
+
+fuchsia_test_package("go_fidl_tests") {
+  package_name = "go-fidl-tests"
+
+  test_components = [
+    ":go-extended-fidl-test",
+    ":go-fidl-test",
   ]
 
-  tests = [
-    {
-      name = "go_fidl_test"
-      environments = [ emu_env ]
-    },
-    {
-      name = "go_extended_fidl_test"
-      environments = [ emu_env ]
-    },
-  ]
+  test_specs = {
+    environments = [ emu_env ]
+  }
 }
