@@ -36,6 +36,24 @@
     },
     {
       "key": {
+        "uuid": "8e522eed_c0229417",
+        "filename": "src/syscall/zx/fidl/unsafe_value.go",
+        "patchSetId": 11
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 5100
+      },
+      "writtenOn": "2020-08-07T12:04:51Z",
+      "side": 1,
+      "message": "I wrote tests to get this working but removed them because on previous CLs I was given feedback to put things in syscall/zx/fidl and remove the public tests.\n\nIt would be good to establish when we want a new package for future CLs. After host tests are in, we will also be able to have package private tests which will help this somewhat too.\n\nAdded the tests to the new package.",
+      "parentUuid": "0be0fa6f_b5e2e398",
+      "revId": "eee5ebc4691cf4779385bd8de02b6acba69bb078",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "6b6ed947_ba81a680",
         "filename": "src/syscall/zx/fidl/unsafe_value.go",
         "patchSetId": 11
@@ -50,6 +68,24 @@
       "revId": "eee5ebc4691cf4779385bd8de02b6acba69bb078",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d660f153_1b331875",
+        "filename": "src/syscall/zx/fidl/unsafe_value.go",
+        "patchSetId": 11
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 5100
+      },
+      "writtenOn": "2020-08-07T12:04:51Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "6b6ed947_ba81a680",
+      "revId": "eee5ebc4691cf4779385bd8de02b6acba69bb078",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
     }
   ]
 }
