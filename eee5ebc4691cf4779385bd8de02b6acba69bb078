@@ -1,0 +1,55 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "1ffb4760_7bc2a1d6",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 11
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 31168
+      },
+      "writtenOn": "2020-08-07T09:25:18Z",
+      "side": 1,
+      "message": "+2 but please add tests before merging\n\n(there is not +1 TR in this repo yet)",
+      "revId": "eee5ebc4691cf4779385bd8de02b6acba69bb078",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "0be0fa6f_b5e2e398",
+        "filename": "src/syscall/zx/fidl/unsafe_value.go",
+        "patchSetId": 11
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 31168
+      },
+      "writtenOn": "2020-08-07T09:25:18Z",
+      "side": 1,
+      "message": "Can you add tests for these assumptions? This could change, and we\u0027d like to know about it early.",
+      "revId": "eee5ebc4691cf4779385bd8de02b6acba69bb078",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6b6ed947_ba81a680",
+        "filename": "src/syscall/zx/fidl/unsafe_value.go",
+        "patchSetId": 11
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 31168
+      },
+      "writtenOn": "2020-08-07T09:25:18Z",
+      "side": 1,
+      "message": "While this is built for fidl, it\u0027s use is more general purpose. Similar to https://fuchsia.googlesource.com/third_party/go/+/master/src/syscall/zx/fidl/debug_util.go this could go in `zx/util` rather than `zx/fidl`.",
+      "revId": "eee5ebc4691cf4779385bd8de02b6acba69bb078",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    }
+  ]
+}
