@@ -1108,11 +1108,16 @@ func unmarshalEnvelopeUnknown(in *decoder, offset int) ([]byte, error) {
 		return nil, err
 	}
 
+	// Slice the end off first; in Go, slicing the head is a more conservative
+	// operation than slicing the tail because the tail is allowed to reach into
+	// capacity, but the head may only use length. Slicing the head first allows
+	// the compiler to elide bounds checks on all the subsequent code.
+	usedHandles := in.handleInfos[header.handleCount:]
 	for i := range in.handleInfos[:header.handleCount] {
 		// Best effort.
 		_ = in.handleInfos[i].Handle.Close()
 	}
-	in.handleInfos = in.handleInfos[header.handleCount:]
+	in.handleInfos = usedHandles
 
 	start, err := in.newObject(int(header.byteCount))
 	if err != nil {
