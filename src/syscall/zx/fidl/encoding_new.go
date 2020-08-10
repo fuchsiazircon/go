@@ -1436,14 +1436,13 @@ func (m mVector) marshal(ctx MarshalerContext, v unsafevalue.Value, out *encoder
 	// Marshal elements.
 	wireElemSize := m.Marshaler.getMarshalSize(ctx)
 	if m.useUnsafeCopy {
-		// Copy the typed slice as a byte, computing the appropriate byte length.
-		data := (*reflect.SliceHeader)(unsafe.Pointer(v.UnsafeAddr())).Data
-		copy(out.buffer[outOfLineOffset:],
-			*(*[]byte)(unsafe.Pointer(&reflect.SliceHeader{
-				Data: data,
-				Len:  vLen * wireElemSize,
-				Cap:  vLen * wireElemSize,
-			})))
+        orig := (*reflect.SliceHeader)(unsafe.Pointer(v.UnsafeAddr()))
+        var raw []byte
+        rawHdr := (*reflect.SliceHeader)(unsafe.Pointer(&raw))
+        rawHdr.Data = uintptr(unsafe.Pointer(orig.Data))
+        rawHdr.Len = vLen * wireElemSize
+        rawHdr.Cap = vLen * wireElemSize
+        copy(out.buffer[offset:], raw)
 	} else {
 		elemTypSize := m.elemTyp.Size()
 		for i := 0; i < vLen; i++ {
