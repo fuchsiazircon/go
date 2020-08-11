@@ -52,6 +52,24 @@
       "revId": "95ef37817649ca0085cce701ea50df260366eecd",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "1cbff8f8_f25a96c4",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5055
+      },
+      "writtenOn": "2020-08-11T20:18:20Z",
+      "side": 1,
+      "message": "No:\n\n\"In general, reflect.SliceHeader and reflect.StringHeader should be used only as *reflect.SliceHeader and *reflect.StringHeader pointing at actual slices or strings, never as plain structs.\"\n\nUsing reflect.SliceHeader in a composite literal like that would be using it as a plain struct, rather than as a pointer to an actual slice.",
+      "parentUuid": "0a8e9ebc_ecaee2d8",
+      "revId": "95ef37817649ca0085cce701ea50df260366eecd",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
     }
   ]
 }
