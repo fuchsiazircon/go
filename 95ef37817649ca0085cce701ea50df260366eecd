@@ -16,6 +16,24 @@
       "revId": "95ef37817649ca0085cce701ea50df260366eecd",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "67010a9e_c8b996f5",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5055
+      },
+      "writtenOn": "2020-08-11T19:53:44Z",
+      "side": 1,
+      "message": "It\u0027s not valid to declare variables of type `reflect.SliceHeader` (such as the implicit variable allocated by `\u0026reflect.SliceHeader{}`). The unsafe.Pointer safety rules only allow using `*reflect.SliceHeader` to point to actual slice variables. See rule 6 at https://golang.org/pkg/unsafe/#Pointer.",
+      "parentUuid": "20d71b07_c6da3f68",
+      "revId": "95ef37817649ca0085cce701ea50df260366eecd",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
     }
   ]
 }
