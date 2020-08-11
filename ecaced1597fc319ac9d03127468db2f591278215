@@ -16,6 +16,24 @@
       "revId": "ecaced1597fc319ac9d03127468db2f591278215",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "222bb7a6_c14527f7",
+        "filename": "src/syscall/zx/fidl/encoding_new.go",
+        "patchSetId": 11
+      },
+      "lineNbr": 1366,
+      "author": {
+        "id": 5100
+      },
+      "writtenOn": "2020-08-11T19:26:59Z",
+      "side": 1,
+      "message": "Done in https://fuchsia-review.googlesource.com/c/third_party/go/+/415294",
+      "parentUuid": "1cfe8f08_7f6ffe01",
+      "revId": "ecaced1597fc319ac9d03127468db2f591278215",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
     }
   ]
 }
