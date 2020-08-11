@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "20d71b07_c6da3f68",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 30935
+      },
+      "writtenOn": "2020-08-11T19:30:26Z",
+      "side": 1,
+      "message": "Is the only difference that there\u0027s now a local variable holding the slice header? I don\u0027t see the material difference here.",
+      "revId": "95ef37817649ca0085cce701ea50df260366eecd",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    }
+  ]
+}
