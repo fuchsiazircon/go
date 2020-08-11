@@ -34,6 +34,24 @@
       "revId": "95ef37817649ca0085cce701ea50df260366eecd",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "0a8e9ebc_ecaee2d8",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 30935
+      },
+      "writtenOn": "2020-08-11T20:14:26Z",
+      "side": 1,
+      "message": "Would this code be valid?\n\nvar bytes []byte\n*(*reflect.SliceHeader)(unsafe.Pointer(\u0026bytes)) \u003d reflect.SliceHeader{\n\tData: (*reflect.SliceHeader)(unsafe.Pointer(v.UnsafeAddr())).Data,\n\tLen:  vLen * wireElemSize,\n\tCap:  vLen * wireElemSize,\n}\ncopy(out.buffer[outOfLineOffset:], bytes)",
+      "parentUuid": "67010a9e_c8b996f5",
+      "revId": "95ef37817649ca0085cce701ea50df260366eecd",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
     }
   ]
 }
