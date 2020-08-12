@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "1ac9b649_e00fcaa0",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 30935
+      },
+      "writtenOn": "2020-08-12T23:35:33Z",
+      "side": 1,
+      "message": "I think this is no longer needed (we\u0027ve mobed back to `bytes` rather than `vector\u003cbytes\u003e`)",
+      "revId": "c5d4799d6d322d352662f630969439999f4c0bb7",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    }
+  ]
+}
