@@ -16,6 +16,24 @@
       "revId": "3cf88d8a3a61fd8fc33fd538129517b9efcfd4ea",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7aada136_5eeaf1ce",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 30935
+      },
+      "writtenOn": "2020-08-12T16:25:35Z",
+      "side": 1,
+      "message": "Figured it out! Good old copy pasta.",
+      "parentUuid": "68240f87_80ee0360",
+      "revId": "3cf88d8a3a61fd8fc33fd538129517b9efcfd4ea",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
     }
   ]
 }
