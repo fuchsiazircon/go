@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "68240f87_80ee0360",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 30935
+      },
+      "writtenOn": "2020-08-12T15:18:21Z",
+      "side": 1,
+      "message": "Petr, this currently produces linking errors which I\u0027m out of my depth on. Would you mind taking a look?\n\nruntime.fake_m_object_wait_one: unhandled relocation for vdso_zx_object_wait_one (type 45 (SDYNIMPORT) rtype 10 (R_CALLARM64))\nruntime.vdsoCall_zx_channel_write_etc: unhandled relocation for vdso_zx_channel_write_etc (type 45 (SDYNIMPORT) rtype 10 (R_CALLARM64))      │runtime.osyield: unhandled relocation for vdso_zx_nanosleep (type 45 (SDYNIMPORT) rtype 10 (R_CALLARM64))\nruntime.vdsoCall_zx_channel_call: unhandled relocation for vdso_zx_channel_call (type 45 (SDYNIMPORT) rtype 10 (R_CALLARM64))                │runtime.vdsoCall_zx_channel_create: unhandled relocation for vdso_zx_channel_create (type 45 (SDYNIMPORT) rtype 10 (R_CALLARM64))\nruntime.vdsoCall_zx_clock_get: unhandled relocation for vdso_zx_clock_get (type 45 (SDYNIMPORT) rtype 10 (R_CALLARM64))                      │runtime.vdsoCall_zx_channel_read: unhandled relocation for vdso_zx_channel_read (type 45 (SDYNIMPORT) rtype 10 (R_CALLARM64))",
+      "revId": "3cf88d8a3a61fd8fc33fd538129517b9efcfd4ea",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    }
+  ]
+}
