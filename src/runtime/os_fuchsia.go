@@ -299,7 +299,7 @@ func msigrestore(sigmask sigset) {
 func initsig(preinit bool) {
 	// We can't call newm if this is preinit.
 	if !preinit {
-		newm(watchexceptions, nil)
+		newm(watchexceptions, nil, -1)
 	}
 }
 
@@ -688,7 +688,7 @@ func setProcessCPUProfiler(hz int32) {
 			return
 		}
 
-		newm(profileLoop, nil)
+		newm(profileLoop, nil, -1)
 	}
 }
 

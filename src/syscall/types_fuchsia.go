@@ -4,6 +4,12 @@
 
 package syscall
 
+const (
+	S_ISUID = 0
+	S_ISGID = 0
+	S_ISVTX = 0
+)
+
 type Errno uintptr
 
 func (e Errno) Error() string {
