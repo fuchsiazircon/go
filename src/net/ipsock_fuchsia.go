@@ -10,11 +10,9 @@ import (
 	"syscall"
 	"syscall/zx"
 	"syscall/zx/fdio"
-	"syscall/zx/fidl"
 	"syscall/zx/mxnet"
 	"syscall/zx/posix/socket"
 	"syscall/zx/zxsocket"
-	"time"
 )
 
 func (p *ipStackCapabilities) probe() {
@@ -59,21 +57,27 @@ func favoriteAddrFamily(net string, laddr, raddr sockaddr, mode string) (family 
 }
 
 var socketProvider struct {
-	mu sync.Mutex
-	h  zx.Handle
+	once     sync.Once
+	provider socket.ProviderWithCtxInterface
+	err      error
 }
 
-func getProvider() zx.Handle {
-	socketProvider.mu.Lock()
-	defer socketProvider.mu.Unlock()
-	if socketProvider.h == zx.HandleInvalid {
-		if c0, c1, err := zx.NewChannel(0); err == nil {
-			if err := fdio.ServiceConnect("/svc/"+socket.ProviderName, zx.Handle(c0)); err == nil {
-				socketProvider.h = zx.Handle(c1)
+func getProvider() (*socket.ProviderWithCtxInterface, error) {
+	socketProvider.once.Do(func() {
+		socketProvider.err = func() error {
+			c0, c1, err := zx.NewChannel(0)
+			if err != nil {
+				return err
 			}
-		}
-	}
-	return socketProvider.h
+			if err := fdio.ServiceConnect("/svc/"+socket.ProviderName, zx.Handle(c0)); err != nil {
+				_ = c1.Close()
+				return err
+			}
+			socketProvider.provider.Channel = c1
+			return nil
+		}()
+	})
+	return &socketProvider.provider, socketProvider.err
 }
 
 func dialFuchsia(ctx context.Context, net string, laddr, raddr sockaddr) (fd *netFD, err error) {
@@ -84,17 +88,12 @@ func dialFuchsia(ctx context.Context, net string, laddr, raddr sockaddr) (fd *ne
 		sotype = syscall.SOCK_DGRAM
 	}
 
-	var sp socket.ProviderWithCtxInterface
-	// Wait for the network stack to publish the socket device.
-	// See similar logic in zircon/system/ulib/fdio/bsdsocket.c.
-	for i := 0; i < 40; i++ {
-		if h := getProvider(); h.IsValid() {
-			sp = socket.ProviderWithCtxInterface(fidl.ChannelProxy{Channel: zx.Channel(h)})
-			break
-		}
-		time.Sleep(250 * time.Millisecond)
+	provider, err := getProvider()
+	if err != nil {
+		return nil, err
 	}
-	result, err := sp.Socket2(context.Background(), int16(family), int16(sotype), syscall.IPPROTO_IP)
+
+	result, err := provider.Socket2(context.Background(), int16(family), int16(sotype), syscall.IPPROTO_IP)
 	if err != nil {
 		return nil, err
 	}
