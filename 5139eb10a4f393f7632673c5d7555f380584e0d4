@@ -16,6 +16,24 @@
       "revId": "5139eb10a4f393f7632673c5d7555f380584e0d4",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "4d89e809_0fcd6817",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 30935
+      },
+      "writtenOn": "2020-08-12T19:00:35Z",
+      "side": 1,
+      "message": "Yes. There\u0027s something whacky going on in go-net-test, but I don\u0027t think it\u0027s caused by this change. I\u0027m trying to track it down.",
+      "parentUuid": "bc7115da_0436a8f1",
+      "revId": "5139eb10a4f393f7632673c5d7555f380584e0d4",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
     }
   ]
 }
