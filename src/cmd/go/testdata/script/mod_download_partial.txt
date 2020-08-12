@@ -44,6 +44,19 @@ go mod verify
 rm $GOPATH/pkg/mod/rsc.io/quote@v1.5.2/go.mod
 ! go mod verify
 
+<<<<<<< HEAD   (0e38ec [ipsock_fuchsia] Use a singleton proxy)
+=======
+# 'go mod download' should not leave behind a directory or a .partial file
+# if there is an error extracting the zip file.
+env GODEBUG=modcacheunzipinplace=1
+rm $GOPATH/pkg/mod/rsc.io/quote@v1.5.2
+cp empty $GOPATH/pkg/mod/cache/download/rsc.io/quote/@v/v1.5.2.zip
+! go mod download
+stderr 'not a valid zip file'
+! exists $GOPATH/pkg/mod/rsc.io/quote@v1.5.2
+! exists $GOPATH/pkg/mod/cache/download/rsc.io/quote/@v/v1.5.2.partial
+
+>>>>>>> BRANCH (0fdc38 [release-branch.go1.15] go1.15)
 -- go.mod --
 module m
 
