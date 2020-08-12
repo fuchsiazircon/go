@@ -10,7 +10,7 @@
     "program": {
         "args": [
             "--test.timeout",
-            "2m"
+            "5m"
         ],
         "binary": "test/go_net_test"
     },
