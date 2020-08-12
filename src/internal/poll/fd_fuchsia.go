@@ -98,16 +98,6 @@ func (fd *FD) Close() error {
 	return err
 }
 
-// Shutdown wraps the shutdown network call.
-func (fd *FD) Shutdown(how int) error {
-	if err := fd.incref(); err != nil {
-		return err
-	}
-	defer fd.decref()
-	panic("TODO shutdown")
-	//return syscall.Shutdown(fd.Sysfd, how) // TODO
-}
-
 func (fd *FD) Read(p []byte) (int, error) {
 	if err := fd.readLock(); err != nil {
 		return 0, err
@@ -268,6 +258,15 @@ func (fd *FD) ReadDirent(buf []byte) (int, error) {
 	return syscall.ReadDirent(fd.Sysfd, buf)
 }
 
+// Fchdir wraps syscall.Fchdir.
+func (fd *FD) Fchdir() error {
+	if err := fd.incref(); err != nil {
+		return err
+	}
+	defer fd.decref()
+	return syscall.Fchdir(fd.Sysfd)
+}
+
 // Fstat wraps syscall.Fstat
 func (fd *FD) Fstat(s *syscall.Stat_t) error {
 	if err := fd.incref(); err != nil {
@@ -277,28 +276,8 @@ func (fd *FD) Fstat(s *syscall.Stat_t) error {
 	return syscall.Fstat(fd.Sysfd, s)
 }
 
-// eofError returns io.EOF when fd is available for reading end of
-// file.
-func (fd *FD) eofError(n int, err error) error {
-	if n == 0 && err == nil && fd.ZeroReadIsEOF {
-		return io.EOF
-	}
-	return err
-}
-
 func IsPollDescriptor(fd uintptr) bool {
 	return false
-}
-
-// RawControl invokes the user-defined function f for a non-IO
-// operation.
-func (fd *FD) RawControl(f func(uintptr)) error {
-	if err := fd.incref(); err != nil {
-		return err
-	}
-	defer fd.decref()
-	f(uintptr(fd.Sysfd))
-	return nil
 }
 
 // RawRead invokes the user-defined function f for a read operation.
