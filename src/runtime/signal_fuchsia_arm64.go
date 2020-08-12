@@ -68,7 +68,7 @@ func (c *sigctxt) prepareExceptionPanic() {
 	//	R2 - PC at moment of fault
 	c.regs.r[1] = c.lr()
 	c.regs.r[2] = c.pc()
-	c.pushCall(funcPC(xx_panicmem))
+	c.pushCall(funcPC(xx_panicmem), uintptr(c.pc()))
 }
 
 //go:nosplit
