@@ -1,1 +1,5 @@
+<<<<<<< HEAD   (e9ed0e [fidl][go] Follow unsafe rules for vector copy)
 go1.14.3
+=======
+go1.15
+>>>>>>> BRANCH (0fdc38 [release-branch.go1.15] go1.15)
