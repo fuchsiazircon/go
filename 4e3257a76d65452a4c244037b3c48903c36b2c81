@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "1ebdb520_81a316dd",
+        "filename": "src/net/ipsock_fuchsia.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 70,
+      "author": {
+        "id": 32184
+      },
+      "writtenOn": "2020-08-12T21:26:56Z",
+      "side": 1,
+      "message": "Is there any value in this being a loop?\nSounds better to \na) make this fallibke (and return the error on fdio.ServiceCOnnect)\nb) Make this an if !IsValid() || PEER_CLOSED instead",
+      "revId": "4e3257a76d65452a4c244037b3c48903c36b2c81",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    }
+  ]
+}
