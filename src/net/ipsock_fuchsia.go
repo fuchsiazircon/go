@@ -14,7 +14,6 @@ import (
 	"syscall/zx/mxnet"
 	"syscall/zx/posix/socket"
 	"syscall/zx/zxsocket"
-	"time"
 )
 
 func (p *ipStackCapabilities) probe() {
@@ -59,21 +58,28 @@ func favoriteAddrFamily(net string, laddr, raddr sockaddr, mode string) (family 
 }
 
 var socketProvider struct {
-	mu sync.Mutex
-	h  zx.Handle
+	mu struct {
+		sync.Mutex
+		provider socket.ProviderWithCtxInterface
+	}
 }
 
-func getProvider() zx.Handle {
+func getProvider() *socket.ProviderWithCtxInterface {
 	socketProvider.mu.Lock()
 	defer socketProvider.mu.Unlock()
-	if socketProvider.h == zx.HandleInvalid {
-		if c0, c1, err := zx.NewChannel(0); err == nil {
-			if err := fdio.ServiceConnect("/svc/"+socket.ProviderName, zx.Handle(c0)); err == nil {
-				socketProvider.h = zx.Handle(c1)
-			}
+	for !(*fidl.ChannelProxy)(&socketProvider.mu.provider).IsValid() {
+		c0, c1, err := zx.NewChannel(0)
+		if err != nil {
+			continue
 		}
+		if err := fdio.ServiceConnect("/svc/"+socket.ProviderName, zx.Handle(c0)); err != nil {
+			_ = c1.Close()
+			continue
+		}
+		_ = socketProvider.mu.provider.Channel.Close()
+		socketProvider.mu.provider.Channel = c1
 	}
-	return socketProvider.h
+	return &socketProvider.mu.provider
 }
 
 func dialFuchsia(ctx context.Context, net string, laddr, raddr sockaddr) (fd *netFD, err error) {
@@ -84,17 +90,7 @@ func dialFuchsia(ctx context.Context, net string, laddr, raddr sockaddr) (fd *ne
 		sotype = syscall.SOCK_DGRAM
 	}
 
-	var sp socket.ProviderWithCtxInterface
-	// Wait for the network stack to publish the socket device.
-	// See similar logic in zircon/system/ulib/fdio/bsdsocket.c.
-	for i := 0; i < 40; i++ {
-		if h := getProvider(); h.IsValid() {
-			sp = socket.ProviderWithCtxInterface(fidl.ChannelProxy{Channel: zx.Channel(h)})
-			break
-		}
-		time.Sleep(250 * time.Millisecond)
-	}
-	result, err := sp.Socket2(context.Background(), int16(family), int16(sotype), syscall.IPPROTO_IP)
+	result, err := getProvider().Socket2(context.Background(), int16(family), int16(sotype), syscall.IPPROTO_IP)
 	if err != nil {
 		return nil, err
 	}
