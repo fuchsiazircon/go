@@ -583,6 +583,35 @@ func Fstat(fd int, stat *Stat_t) (err error) {
 	return nil
 }
 
+func Chown(path string, uid int, gid int) error {
+	var stat Stat_t
+	return Stat(path, &stat)
+}
+
+func Fchown(fd int, uid int, gid int) error {
+	var stat Stat_t
+	return Fstat(fd, &stat)
+}
+
+func Lchown(path string, uid int, gid int) error {
+	var stat Stat_t
+	return Lstat(path, &stat)
+}
+
+func Chmod(path string, mode uint32) error {
+	var stat Stat_t
+	return Stat(path, &stat)
+}
+
+func Fchmod(fd int, mode uint32) error {
+	var stat Stat_t
+	return Fstat(fd, &stat)
+}
+
+func Shutdown(fd int, how int) error {
+	panic("TODO shutdown")
+}
+
 func Stat(path string, stat *Stat_t) (err error) {
 	fd, err := Open(path, O_RDONLY|O_PATH, 0)
 	if err != nil {
