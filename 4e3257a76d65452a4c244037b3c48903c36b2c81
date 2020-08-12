@@ -16,6 +16,24 @@
       "revId": "4e3257a76d65452a4c244037b3c48903c36b2c81",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8525a5cf_440ad0a5",
+        "filename": "src/net/ipsock_fuchsia.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 70,
+      "author": {
+        "id": 30935
+      },
+      "writtenOn": "2020-08-12T21:48:18Z",
+      "side": 1,
+      "message": "you can\u0027t check for peer closed unless you wait_one so just made this a sync.once init.",
+      "parentUuid": "1ebdb520_81a316dd",
+      "revId": "4e3257a76d65452a4c244037b3c48903c36b2c81",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
     }
   ]
 }
