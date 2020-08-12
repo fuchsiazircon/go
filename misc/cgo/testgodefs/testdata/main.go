@@ -19,5 +19,11 @@ var v6 = B{}
 // Test that S is fully defined
 var v7 = S{}
 
+<<<<<<< HEAD   (e9ed0e [fidl][go] Follow unsafe rules for vector copy)
+=======
+// Test that #define'd type is fully defined
+var _ = issue38649{X: 0}
+
+>>>>>>> BRANCH (0fdc38 [release-branch.go1.15] go1.15)
 func main() {
 }

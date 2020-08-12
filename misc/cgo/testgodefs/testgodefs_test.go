@@ -23,6 +23,11 @@ var filePrefixes = []string{
 	"fieldtypedef",
 	"issue37479",
 	"issue37621",
+<<<<<<< HEAD   (e9ed0e [fidl][go] Follow unsafe rules for vector copy)
+=======
+	"issue38649",
+	"issue39534",
+>>>>>>> BRANCH (0fdc38 [release-branch.go1.15] go1.15)
 }
 
 func TestGoDefs(t *testing.T) {
