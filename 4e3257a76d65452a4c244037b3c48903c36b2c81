@@ -34,6 +34,24 @@
       "revId": "4e3257a76d65452a4c244037b3c48903c36b2c81",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "4d9364d3_34dd358a",
+        "filename": "src/net/ipsock_fuchsia.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 70,
+      "author": {
+        "id": 32184
+      },
+      "writtenOn": "2020-08-12T21:53:17Z",
+      "side": 1,
+      "message": "I didn\u0027t mean that peer closed, I meant a peer closed in a next call in case netstack dieded.",
+      "parentUuid": "8525a5cf_440ad0a5",
+      "revId": "4e3257a76d65452a4c244037b3c48903c36b2c81",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
     }
   ]
 }
