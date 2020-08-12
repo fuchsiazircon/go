@@ -2,7 +2,11 @@
 // Use of this source code is governed by a BSD-style
 // license that can be found in the LICENSE file.
 
+<<<<<<< HEAD   (e9ed0e [fidl][go] Follow unsafe rules for vector copy)
 // +build aix darwin dragonfly freebsd fuchsia js,wasm linux netbsd openbsd solaris windows
+=======
+// +build aix darwin dragonfly freebsd js,wasm linux netbsd openbsd solaris windows plan9
+>>>>>>> BRANCH (0fdc38 [release-branch.go1.15] go1.15)
 
 package runtime
 
