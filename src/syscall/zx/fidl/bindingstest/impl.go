@@ -22,6 +22,12 @@ const (
 	TestUcharEnumUcharEnum2 TestUcharEnum = 2
 )
 
+func (_ TestUcharEnum) I_EnumValues() []TestUcharEnum {
+	return []TestUcharEnum{
+		TestUcharEnumUcharEnum1,
+		TestUcharEnumUcharEnum2,
+	}
+}
 func (x TestUcharEnum) String() string {
 	switch x {
 	case 1:
@@ -1300,16 +1306,11 @@ func (u *NewerSimpleTable) ClearZ() {
 }
 
 const (
-	Test1EchoOrdinal                uint64 = 0x4a4939ff00000000
-	Test1EchoGenOrdinal             uint64 = 0x4adc92c9e871ae62
-	Test1NoResponseOrdinal          uint64 = 0x7e0c050500000000
-	Test1NoResponseGenOrdinal       uint64 = 0x584f4d438578f337
-	Test1EmptyResponseOrdinal       uint64 = 0x648de0d00000000
-	Test1EmptyResponseGenOrdinal    uint64 = 0x12ee80a1f8a85427
-	Test1SurpriseOrdinal            uint64 = 0x4bd66e7200000000
-	Test1SurpriseGenOrdinal         uint64 = 0xf93fd4731796fd9
-	Test1EchoHandleRightsOrdinal    uint64 = 0x72e9e00000000
-	Test1EchoHandleRightsGenOrdinal uint64 = 0x53b1df24e93e434e
+	Test1EchoOrdinal             uint64 = 0x4adc92c9e871ae62
+	Test1NoResponseOrdinal       uint64 = 0x584f4d438578f337
+	Test1EmptyResponseOrdinal    uint64 = 0x12ee80a1f8a85427
+	Test1SurpriseOrdinal         uint64 = 0xf93fd4731796fd9
+	Test1EchoHandleRightsOrdinal uint64 = 0x53b1df24e93e434e
 )
 
 type Test1WithCtxInterface _bindings.ChannelProxy
@@ -1319,26 +1320,26 @@ func (p *Test1WithCtxInterface) Echo(ctx_ _bindings.Context, in *string) (*strin
 		In: in,
 	}
 	resp_ := &test1WithCtxEchoResponse{}
-	err_ := ((*_bindings.ChannelProxy)(p)).Call(Test1EchoGenOrdinal, req_, resp_, Test1EchoOrdinal, Test1EchoGenOrdinal)
+	err_ := ((*_bindings.ChannelProxy)(p)).Call(Test1EchoOrdinal, req_, resp_)
 	return resp_.Out, err_
 }
 
 func (p *Test1WithCtxInterface) NoResponse(ctx_ _bindings.Context) error {
 	var req_ _bindings.Message
-	err_ := ((*_bindings.ChannelProxy)(p)).Send(Test1NoResponseGenOrdinal, req_)
+	err_ := ((*_bindings.ChannelProxy)(p)).Send(Test1NoResponseOrdinal, req_)
 	return err_
 }
 
 func (p *Test1WithCtxInterface) EmptyResponse(ctx_ _bindings.Context) error {
 	var req_ _bindings.Message
 	var resp_ _bindings.Message
-	err_ := ((*_bindings.ChannelProxy)(p)).Call(Test1EmptyResponseGenOrdinal, req_, resp_, Test1EmptyResponseOrdinal, Test1EmptyResponseGenOrdinal)
+	err_ := ((*_bindings.ChannelProxy)(p)).Call(Test1EmptyResponseOrdinal, req_, resp_)
 	return err_
 }
 
 func (p *Test1WithCtxInterface) ExpectSurprise(ctx_ _bindings.Context) (string, error) {
 	resp_ := &test1WithCtxSurpriseResponse{}
-	err_ := ((*_bindings.ChannelProxy)(p)).Recv(Test1SurpriseOrdinal, resp_, Test1SurpriseGenOrdinal)
+	err_ := ((*_bindings.ChannelProxy)(p)).Recv(Test1SurpriseOrdinal, resp_)
 	return resp_.Foo, err_
 }
 
@@ -1347,7 +1348,7 @@ func (p *Test1WithCtxInterface) EchoHandleRights(ctx_ _bindings.Context, h _zx.P
 		H: h,
 	}
 	resp_ := &test1WithCtxEchoHandleRightsResponse{}
-	err_ := ((*_bindings.ChannelProxy)(p)).Call(Test1EchoHandleRightsGenOrdinal, req_, resp_, Test1EchoHandleRightsOrdinal, Test1EchoHandleRightsGenOrdinal)
+	err_ := ((*_bindings.ChannelProxy)(p)).Call(Test1EchoHandleRightsOrdinal, req_, resp_)
 	return resp_.Rights, err_
 }
 
@@ -1374,8 +1375,6 @@ type Test1WithCtxStub struct {
 func (s_ *Test1WithCtxStub) Dispatch(args_ _bindings.DispatchArgs) (_bindings.Message, bool, error) {
 	switch args_.Ordinal {
 	case Test1EchoOrdinal:
-		fallthrough
-	case Test1EchoGenOrdinal:
 		in_ := test1WithCtxEchoRequest{}
 		marshalerCtx, ok := _bindings.GetMarshalerContext(args_.Ctx)
 		if !ok {
@@ -1389,18 +1388,12 @@ func (s_ *Test1WithCtxStub) Dispatch(args_ _bindings.DispatchArgs) (_bindings.Me
 		out_.Out = out
 		return &out_, true, err_
 	case Test1NoResponseOrdinal:
-		fallthrough
-	case Test1NoResponseGenOrdinal:
 		err_ := s_.Impl.NoResponse(args_.Ctx)
 		return nil, false, err_
 	case Test1EmptyResponseOrdinal:
-		fallthrough
-	case Test1EmptyResponseGenOrdinal:
 		err_ := s_.Impl.EmptyResponse(args_.Ctx)
 		return nil, true, err_
 	case Test1EchoHandleRightsOrdinal:
-		fallthrough
-	case Test1EchoHandleRightsGenOrdinal:
 		in_ := test1WithCtxEchoHandleRightsRequest{}
 		marshalerCtx, ok := _bindings.GetMarshalerContext(args_.Ctx)
 		if !ok {
@@ -1423,7 +1416,7 @@ func (p *Test1EventProxy) Surprise(foo string) error {
 	event_ := &test1WithCtxSurpriseResponse{
 		Foo: foo,
 	}
-	return ((*_bindings.ChannelProxy)(p)).Send(Test1SurpriseGenOrdinal, event_)
+	return ((*_bindings.ChannelProxy)(p)).Send(Test1SurpriseOrdinal, event_)
 }
 
 type EthernetDeviceWithCtxInterface _bindings.ChannelProxy
