@@ -23,6 +23,11 @@ var filePrefixes = []string{
 	"fieldtypedef",
 	"issue37479",
 	"issue37621",
+<<<<<<< HEAD   (0e38ec [ipsock_fuchsia] Use a singleton proxy)
+=======
+	"issue38649",
+	"issue39534",
+>>>>>>> BRANCH (0fdc38 [release-branch.go1.15] go1.15)
 }
 
 func TestGoDefs(t *testing.T) {
