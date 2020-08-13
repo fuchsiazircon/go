@@ -325,7 +325,11 @@ func (b *profileBuilder) addCPUData(data []uint64, tags []unsafe.Pointer) error 
 				// gentraceback guarantees that PCs in the
 				// stack can be unconditionally decremented and
 				// still be valid, so we must do the same.
+<<<<<<< HEAD   (0e38ec [ipsock_fuchsia] Use a singleton proxy)
 				uint64(funcPC(lostProfileEvent)+1),
+=======
+				uint64(funcPC(lostProfileEvent) + 1),
+>>>>>>> BRANCH (0fdc38 [release-branch.go1.15] go1.15)
 			}
 		}
 		b.m.lookup(stk, tag).count += int64(count)
@@ -461,7 +465,11 @@ func (b *profileBuilder) appendLocsForStack(locs []uint64, stk []uintptr) (newLo
 // have the following properties:
 //   Frame's Func is nil (note: also true for non-Go functions), and
 //   Frame's Entry matches its entry function frame's Entry (note: could also be true for recursive calls and non-Go functions), and
+<<<<<<< HEAD   (0e38ec [ipsock_fuchsia] Use a singleton proxy)
 //   Frame's Name does not match its entry function frame's name (note: inlined functions cannot be recursive).
+=======
+//   Frame's Name does not match its entry function frame's name (note: inlined functions cannot be directly recursive).
+>>>>>>> BRANCH (0fdc38 [release-branch.go1.15] go1.15)
 //
 // As reading and processing the pcs in a stack trace one by one (from leaf to the root),
 // we use pcDeck to temporarily hold the observed pcs and their expanded frames
