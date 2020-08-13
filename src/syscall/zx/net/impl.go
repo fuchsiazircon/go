@@ -14,6 +14,7 @@ import (
 )
 
 const (
+	// The maximum length of a hostname, as per [RFC 1035 section 2.3.4](https://tools.ietf.org/html/rfc1035#section-2.3.4).
 	MaxHostnameSize uint64 = 255
 )
 
@@ -26,6 +27,14 @@ const (
 	LookupErrorInternalError LookupError = 4
 )
 
+func (_ LookupError) I_EnumValues() []LookupError {
+	return []LookupError{
+		LookupErrorNotFound,
+		LookupErrorTransient,
+		LookupErrorInvalidArgs,
+		LookupErrorInternalError,
+	}
+}
 func (x LookupError) String() string {
 	switch x {
 	case 1:
@@ -124,29 +133,10 @@ func (msg *Ipv6Address) Marshaler() _bindings.Marshaler {
 	return _mIpv6Address
 }
 
-// Endpoint describes an IP address and port. The network protocol associated
-// with the Endpoint will be known from context or communicated through
-// additional structures.
-type Endpoint struct {
-	_ struct{} `fidl:"s" fidl_size_v1:"32" fidl_alignment_v1:"8"`
-	// The IP address of the endpoint.
-	Addr IpAddress `fidl_offset_v1:"0"`
-	// The port number of the endpoint.
-	Port uint16 `fidl_offset_v1:"24"`
-}
-
-var _mEndpoint = _bindings.CreateLazyMarshaler(Endpoint{})
-
-func (msg *Endpoint) Marshaler() _bindings.Marshaler {
-	return _mEndpoint
-}
-
-// Subnet describes an IP subnetwork, where all host IP addresses share the same most significant
-// bits.
+// An IP address with its subnet prefix length.
 type Subnet struct {
 	_ struct{} `fidl:"s" fidl_size_v1:"32" fidl_alignment_v1:"8"`
-	// The Ipv4 or Ipv6 address. Only the `prefix_len` most significant bits may be set in `addr`;
-	// all bits in the host portion of the address must be zero.
+	// The Ipv4 or Ipv6 address.
 	Addr IpAddress `fidl_offset_v1:"0"`
 	// The prefix length of the netmask. E.g. for 192.168.1.0/24, the prefix
 	// length is 24, corresponding to a netmask of 255.255.255.0.
@@ -221,17 +211,6 @@ var _mIpv6SocketAddress = _bindings.CreateLazyMarshaler(Ipv6SocketAddress{})
 
 func (msg *Ipv6SocketAddress) Marshaler() _bindings.Marshaler {
 	return _mIpv6SocketAddress
-}
-
-type connectivityWithCtxOnNetworkReachableResponse struct {
-	_         struct{} `fidl:"s" fidl_size_v1:"8" fidl_alignment_v1:"8"`
-	Reachable bool     `fidl_offset_v1:"0"`
-}
-
-var _mconnectivityWithCtxOnNetworkReachableResponse = _bindings.CreateLazyMarshaler(connectivityWithCtxOnNetworkReachableResponse{})
-
-func (msg *connectivityWithCtxOnNetworkReachableResponse) Marshaler() _bindings.Marshaler {
-	return _mconnectivityWithCtxOnNetworkReachableResponse
 }
 
 type nameLookupWithCtxLookupIpRequest struct {
@@ -454,70 +433,8 @@ func SocketAddressWithIpv6(ipv6 Ipv6SocketAddress) SocketAddress {
 }
 
 const (
-	ConnectivityOnNetworkReachableOrdinal    uint64 = 0x658708c800000000
-	ConnectivityOnNetworkReachableGenOrdinal uint64 = 0x6f099dcaa3ff5b7
-)
-
-type ConnectivityWithCtxInterface _bindings.ChannelProxy
-
-// This is triggered on a state change in network reachability. Clients
-// should expect that network requests will succeed when `reachable` is
-// true.
-func (p *ConnectivityWithCtxInterface) ExpectOnNetworkReachable(ctx_ _bindings.Context) (bool, error) {
-	resp_ := &connectivityWithCtxOnNetworkReachableResponse{}
-	err_ := ((*_bindings.ChannelProxy)(p)).Recv(ConnectivityOnNetworkReachableOrdinal, resp_, ConnectivityOnNetworkReachableGenOrdinal)
-	return resp_.Reachable, err_
-}
-
-type ConnectivityWithCtx interface {
-	// This is triggered on a state change in network reachability. Clients
-	// should expect that network requests will succeed when `reachable` is
-	// true.
-}
-
-type ConnectivityWithCtxTransitionalBase struct{}
-
-type ConnectivityWithCtxInterfaceRequest _bindings.InterfaceRequest
-
-func NewConnectivityWithCtxInterfaceRequest() (ConnectivityWithCtxInterfaceRequest, *ConnectivityWithCtxInterface, error) {
-	req, cli, err := _bindings.NewInterfaceRequest()
-	return ConnectivityWithCtxInterfaceRequest(req), (*ConnectivityWithCtxInterface)(cli), err
-}
-
-// Implements ServiceRequest.
-func (_ ConnectivityWithCtxInterfaceRequest) Name() string {
-	return "fuchsia.net.Connectivity"
-}
-func (c ConnectivityWithCtxInterfaceRequest) ToChannel() _zx.Channel {
-	return c.Channel
-}
-
-const ConnectivityName = "fuchsia.net.Connectivity"
-
-type ConnectivityWithCtxStub struct {
-	Impl ConnectivityWithCtx
-}
-
-func (s_ *ConnectivityWithCtxStub) Dispatch(args_ _bindings.DispatchArgs) (_bindings.Message, bool, error) {
-	switch args_.Ordinal {
-	}
-	return nil, false, _bindings.ErrUnknownOrdinal
-}
-
-type ConnectivityEventProxy _bindings.ChannelProxy
-
-func (p *ConnectivityEventProxy) OnNetworkReachable(reachable bool) error {
-	event_ := &connectivityWithCtxOnNetworkReachableResponse{
-		Reachable: reachable,
-	}
-	return ((*_bindings.ChannelProxy)(p)).Send(ConnectivityOnNetworkReachableGenOrdinal, event_)
-}
-
-const (
-	NameLookupLookupIpOrdinal          uint64 = 0x30c22b4c00000000
-	NameLookupLookupIpGenOrdinal       uint64 = 0x58576c7210cd0f32
-	NameLookupLookupHostnameOrdinal    uint64 = 0x17582c9400000000
-	NameLookupLookupHostnameGenOrdinal uint64 = 0x5dfea9b2c92f510a
+	NameLookupLookupIpOrdinal       uint64 = 0x58576c7210cd0f32
+	NameLookupLookupHostnameOrdinal uint64 = 0x5dfea9b2c92f510a
 )
 
 type NameLookupWithCtxInterface _bindings.ChannelProxy
@@ -531,7 +448,7 @@ func (p *NameLookupWithCtxInterface) LookupIp(ctx_ _bindings.Context, hostname s
 		Options:  options,
 	}
 	resp_ := &nameLookupWithCtxLookupIpResponse{}
-	err_ := ((*_bindings.ChannelProxy)(p)).Call(NameLookupLookupIpGenOrdinal, req_, resp_, NameLookupLookupIpOrdinal, NameLookupLookupIpGenOrdinal)
+	err_ := ((*_bindings.ChannelProxy)(p)).Call(NameLookupLookupIpOrdinal, req_, resp_)
 	return resp_.Result, err_
 }
 
@@ -541,7 +458,7 @@ func (p *NameLookupWithCtxInterface) LookupHostname(ctx_ _bindings.Context, addr
 		Addr: addr,
 	}
 	resp_ := &nameLookupWithCtxLookupHostnameResponse{}
-	err_ := ((*_bindings.ChannelProxy)(p)).Call(NameLookupLookupHostnameGenOrdinal, req_, resp_, NameLookupLookupHostnameOrdinal, NameLookupLookupHostnameGenOrdinal)
+	err_ := ((*_bindings.ChannelProxy)(p)).Call(NameLookupLookupHostnameOrdinal, req_, resp_)
 	return resp_.Result, err_
 }
 
@@ -580,8 +497,6 @@ type NameLookupWithCtxStub struct {
 func (s_ *NameLookupWithCtxStub) Dispatch(args_ _bindings.DispatchArgs) (_bindings.Message, bool, error) {
 	switch args_.Ordinal {
 	case NameLookupLookupIpOrdinal:
-		fallthrough
-	case NameLookupLookupIpGenOrdinal:
 		in_ := nameLookupWithCtxLookupIpRequest{}
 		marshalerCtx, ok := _bindings.GetMarshalerContext(args_.Ctx)
 		if !ok {
@@ -595,8 +510,6 @@ func (s_ *NameLookupWithCtxStub) Dispatch(args_ _bindings.DispatchArgs) (_bindin
 		out_.Result = result
 		return &out_, true, err_
 	case NameLookupLookupHostnameOrdinal:
-		fallthrough
-	case NameLookupLookupHostnameGenOrdinal:
 		in_ := nameLookupWithCtxLookupHostnameRequest{}
 		marshalerCtx, ok := _bindings.GetMarshalerContext(args_.Ctx)
 		if !ok {
