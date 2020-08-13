@@ -1,1 +1,5 @@
+<<<<<<< HEAD   (0e38ec [ipsock_fuchsia] Use a singleton proxy)
 go1.14.3
+=======
+go1.15
+>>>>>>> BRANCH (0fdc38 [release-branch.go1.15] go1.15)
