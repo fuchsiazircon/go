@@ -12,7 +12,10 @@ import (
 	_zx "syscall/zx"
 	_bindings "syscall/zx/fidl"
 	fuchsiahardwareethernet "syscall/zx/hardware/ethernet"
+	fuchsiahardwarenetwork "syscall/zx/hardware/network"
+	fuchsialogger "syscall/zx/logger"
 	fuchsianet "syscall/zx/net"
+	fuchsianetname "syscall/zx/net/name"
 )
 
 type PresenceStatus uint32
@@ -22,6 +25,12 @@ const (
 	PresenceStatusRemoved PresenceStatus = 2
 )
 
+func (_ PresenceStatus) I_EnumValues() []PresenceStatus {
+	return []PresenceStatus{
+		PresenceStatusAdded,
+		PresenceStatusRemoved,
+	}
+}
 func (x PresenceStatus) String() string {
 	switch x {
 	case 1:
@@ -39,6 +48,12 @@ const (
 	PhysicalStatusUp   PhysicalStatus = 2
 )
 
+func (_ PhysicalStatus) I_EnumValues() []PhysicalStatus {
+	return []PhysicalStatus{
+		PhysicalStatusDown,
+		PhysicalStatusUp,
+	}
+}
 func (x PhysicalStatus) String() string {
 	switch x {
 	case 1:
@@ -56,6 +71,12 @@ const (
 	AdministrativeStatusEnabled  AdministrativeStatus = 2
 )
 
+func (_ AdministrativeStatus) I_EnumValues() []AdministrativeStatus {
+	return []AdministrativeStatus{
+		AdministrativeStatusDisabled,
+		AdministrativeStatusEnabled,
+	}
+}
 func (x AdministrativeStatus) String() string {
 	switch x {
 	case 1:
@@ -79,6 +100,18 @@ const (
 	ErrorIo            Error = 8
 )
 
+func (_ Error) I_EnumValues() []Error {
+	return []Error{
+		ErrorInternal,
+		ErrorNotSupported,
+		ErrorInvalidArgs,
+		ErrorBadState,
+		ErrorTimeOut,
+		ErrorNotFound,
+		ErrorAlreadyExists,
+		ErrorIo,
+	}
+}
 func (x Error) String() string {
 	switch x {
 	case 1:
@@ -101,38 +134,6 @@ func (x Error) String() string {
 	return "Unknown"
 }
 
-// Note LogLevelFilter and protocol Log is transient,
-// and is planned to be deprecated by logger.fidl's LogLevelFilter.
-// This definition is to support syslog/logger.go and Netstack2.
-type LogLevelFilter int32
-
-const (
-	LogLevelFilterTrace LogLevelFilter = -2
-	LogLevelFilterDebug LogLevelFilter = -1
-	LogLevelFilterInfo  LogLevelFilter = 0
-	LogLevelFilterWarn  LogLevelFilter = 1
-	LogLevelFilterError LogLevelFilter = 2
-	LogLevelFilterFatal LogLevelFilter = 3
-)
-
-func (x LogLevelFilter) String() string {
-	switch x {
-	case -2:
-		return "Trace"
-	case -1:
-		return "Debug"
-	case 0:
-		return "Info"
-	case 1:
-		return "Warn"
-	case 2:
-		return "Error"
-	case 3:
-		return "Fatal"
-	}
-	return "Unknown"
-}
-
 type StackAddEthernetInterfaceResponse struct {
 	_  struct{} `fidl:"s" fidl_size_v1:"8" fidl_alignment_v1:"8"`
 	Id uint64   `fidl_offset_v1:"0"`
@@ -142,6 +143,17 @@ var _mStackAddEthernetInterfaceResponse = _bindings.CreateLazyMarshaler(StackAdd
 
 func (msg *StackAddEthernetInterfaceResponse) Marshaler() _bindings.Marshaler {
 	return _mStackAddEthernetInterfaceResponse
+}
+
+type StackAddInterfaceResponse struct {
+	_  struct{} `fidl:"s" fidl_size_v1:"8" fidl_alignment_v1:"8"`
+	Id uint64   `fidl_offset_v1:"0"`
+}
+
+var _mStackAddInterfaceResponse = _bindings.CreateLazyMarshaler(StackAddInterfaceResponse{})
+
+func (msg *StackAddInterfaceResponse) Marshaler() _bindings.Marshaler {
+	return _mStackAddInterfaceResponse
 }
 
 type StackDelEthernetInterfaceResponse struct {
@@ -255,20 +267,6 @@ func (msg *LogSetLogLevelResponse) Marshaler() _bindings.Marshaler {
 	return _mLogSetLogLevelResponse
 }
 
-type InterfaceAddress struct {
-	_ struct{} `fidl:"s" fidl_size_v1:"32" fidl_alignment_v1:"8"`
-	// The IP address of the interface.
-	IpAddress fuchsianet.IpAddress `fidl_offset_v1:"0"`
-	// The length of the network portion of the interface IP address.
-	PrefixLen uint8 `fidl_offset_v1:"24"`
-}
-
-var _mInterfaceAddress = _bindings.CreateLazyMarshaler(InterfaceAddress{})
-
-func (msg *InterfaceAddress) Marshaler() _bindings.Marshaler {
-	return _mInterfaceAddress
-}
-
 type InterfaceInfo struct {
 	_ struct{} `fidl:"s" fidl_size_v1:"96" fidl_alignment_v1:"8"`
 	// An opaque identifier for the interface, assigned by the stack.
@@ -299,15 +297,14 @@ type InterfaceProperties struct {
 	Mac *fuchsiahardwareethernet.MacAddress `fidl_offset_v1:"48"`
 	// The maximum transmission unit for the interface in bytes.
 	Mtu uint32 `fidl_offset_v1:"56"`
-	// The features present on the interface, as a bitfield. Valid flags are
-	// fuchsia.hardware.ethernet.`INFO_FEATURE_*`.
-	Features uint32 `fidl_offset_v1:"60"`
+	// The features present on the interface.
+	Features fuchsiahardwareethernet.Features `fidl_offset_v1:"60"`
 	// The administrative status of the interface.
 	AdministrativeStatus AdministrativeStatus `fidl_offset_v1:"64"`
 	// The physical link status of the interface.
 	PhysicalStatus PhysicalStatus `fidl_offset_v1:"68"`
 	// The list of addresses currently assigned to the interface.
-	Addresses []InterfaceAddress `fidl_offset_v1:"72" fidl_bounds:"255"`
+	Addresses []fuchsianet.Subnet `fidl_offset_v1:"72" fidl_bounds:""`
 }
 
 var _mInterfaceProperties = _bindings.CreateLazyMarshaler(InterfaceProperties{})
@@ -345,6 +342,23 @@ func (msg *InterfaceStatusChange) Marshaler() _bindings.Marshaler {
 	return _mInterfaceStatusChange
 }
 
+// An Ethernet device.
+// The provided `network_device` is expected to support `Ethernet` frames.
+// Its MAC address and MAC filtering is controlled by the provided `mac` channel.
+type EthernetDeviceDefinition struct {
+	_ struct{} `fidl:"s" fidl_size_v1:"8" fidl_alignment_v1:"4"`
+	// The connection to the device's data plane.
+	NetworkDevice fuchsiahardwarenetwork.DeviceWithCtxInterface `fidl_offset_v1:"0" fidl_handle_subtype:"4"`
+	// The connection to the device's addressing control plane.
+	Mac fuchsiahardwarenetwork.MacAddressingWithCtxInterface `fidl_offset_v1:"4" fidl_handle_subtype:"4"`
+}
+
+var _mEthernetDeviceDefinition = _bindings.CreateLazyMarshaler(EthernetDeviceDefinition{})
+
+func (msg *EthernetDeviceDefinition) Marshaler() _bindings.Marshaler {
+	return _mEthernetDeviceDefinition
+}
+
 type stackWithCtxAddEthernetInterfaceRequest struct {
 	_               struct{}                                       `fidl:"s" fidl_size_v1:"24" fidl_alignment_v1:"8"`
 	TopologicalPath string                                         `fidl_offset_v1:"0" fidl_bounds:"255"`
@@ -366,6 +380,29 @@ var _mstackWithCtxAddEthernetInterfaceResponse = _bindings.CreateLazyMarshaler(s
 
 func (msg *stackWithCtxAddEthernetInterfaceResponse) Marshaler() _bindings.Marshaler {
 	return _mstackWithCtxAddEthernetInterfaceResponse
+}
+
+type stackWithCtxAddInterfaceRequest struct {
+	_      struct{}         `fidl:"s" fidl_size_v1:"40" fidl_alignment_v1:"8"`
+	Config InterfaceConfig  `fidl_offset_v1:"0"`
+	Device DeviceDefinition `fidl_offset_v1:"16"`
+}
+
+var _mstackWithCtxAddInterfaceRequest = _bindings.CreateLazyMarshaler(stackWithCtxAddInterfaceRequest{})
+
+func (msg *stackWithCtxAddInterfaceRequest) Marshaler() _bindings.Marshaler {
+	return _mstackWithCtxAddInterfaceRequest
+}
+
+type stackWithCtxAddInterfaceResponse struct {
+	_      struct{}                `fidl:"s" fidl_size_v1:"24" fidl_alignment_v1:"8"`
+	Result StackAddInterfaceResult `fidl_offset_v1:"0"`
+}
+
+var _mstackWithCtxAddInterfaceResponse = _bindings.CreateLazyMarshaler(stackWithCtxAddInterfaceResponse{})
+
+func (msg *stackWithCtxAddInterfaceResponse) Marshaler() _bindings.Marshaler {
+	return _mstackWithCtxAddInterfaceResponse
 }
 
 type stackWithCtxDelEthernetInterfaceRequest struct {
@@ -468,9 +505,9 @@ func (msg *stackWithCtxDisableInterfaceResponse) Marshaler() _bindings.Marshaler
 }
 
 type stackWithCtxAddInterfaceAddressRequest struct {
-	_    struct{}         `fidl:"s" fidl_size_v1:"40" fidl_alignment_v1:"8"`
-	Id   uint64           `fidl_offset_v1:"0"`
-	Addr InterfaceAddress `fidl_offset_v1:"8"`
+	_    struct{}          `fidl:"s" fidl_size_v1:"40" fidl_alignment_v1:"8"`
+	Id   uint64            `fidl_offset_v1:"0"`
+	Addr fuchsianet.Subnet `fidl_offset_v1:"8"`
 }
 
 var _mstackWithCtxAddInterfaceAddressRequest = _bindings.CreateLazyMarshaler(stackWithCtxAddInterfaceAddressRequest{})
@@ -491,9 +528,9 @@ func (msg *stackWithCtxAddInterfaceAddressResponse) Marshaler() _bindings.Marsha
 }
 
 type stackWithCtxDelInterfaceAddressRequest struct {
-	_    struct{}         `fidl:"s" fidl_size_v1:"40" fidl_alignment_v1:"8"`
-	Id   uint64           `fidl_offset_v1:"0"`
-	Addr InterfaceAddress `fidl_offset_v1:"8"`
+	_    struct{}          `fidl:"s" fidl_size_v1:"40" fidl_alignment_v1:"8"`
+	Id   uint64            `fidl_offset_v1:"0"`
+	Addr fuchsianet.Subnet `fidl_offset_v1:"8"`
 }
 
 var _mstackWithCtxDelInterfaceAddressRequest = _bindings.CreateLazyMarshaler(stackWithCtxDelInterfaceAddressRequest{})
@@ -612,6 +649,17 @@ func (msg *stackWithCtxDisablePacketFilterResponse) Marshaler() _bindings.Marsha
 	return _mstackWithCtxDisablePacketFilterResponse
 }
 
+type stackWithCtxGetDnsServerWatcherRequest struct {
+	_       struct{}                                               `fidl:"s" fidl_size_v1:"8" fidl_alignment_v1:"8"`
+	Watcher fuchsianetname.DnsServerWatcherWithCtxInterfaceRequest `fidl_offset_v1:"0" fidl_handle_subtype:"4" fidl_bounds:"0"`
+}
+
+var _mstackWithCtxGetDnsServerWatcherRequest = _bindings.CreateLazyMarshaler(stackWithCtxGetDnsServerWatcherRequest{})
+
+func (msg *stackWithCtxGetDnsServerWatcherRequest) Marshaler() _bindings.Marshaler {
+	return _mstackWithCtxGetDnsServerWatcherRequest
+}
+
 type stackWithCtxOnInterfaceStatusChangeResponse struct {
 	_    struct{}              `fidl:"s" fidl_size_v1:"32" fidl_alignment_v1:"8"`
 	Info InterfaceStatusChange `fidl_offset_v1:"0"`
@@ -624,8 +672,8 @@ func (msg *stackWithCtxOnInterfaceStatusChangeResponse) Marshaler() _bindings.Ma
 }
 
 type logWithCtxSetLogLevelRequest struct {
-	_     struct{}       `fidl:"s" fidl_size_v1:"8" fidl_alignment_v1:"8"`
-	Level LogLevelFilter `fidl_offset_v1:"0"`
+	_     struct{}                     `fidl:"s" fidl_size_v1:"8" fidl_alignment_v1:"8"`
+	Level fuchsialogger.LogLevelFilter `fidl_offset_v1:"0"`
 }
 
 var _mlogWithCtxSetLogLevelRequest = _bindings.CreateLazyMarshaler(logWithCtxSetLogLevelRequest{})
@@ -684,6 +732,49 @@ func (_m *StackAddEthernetInterfaceResult) SetErr(err Error) {
 
 func StackAddEthernetInterfaceResultWithErr(err Error) StackAddEthernetInterfaceResult {
 	var _u StackAddEthernetInterfaceResult
+	_u.SetErr(err)
+	return _u
+}
+
+type I_stackAddInterfaceResultTag uint64
+
+const (
+	StackAddInterfaceResultResponse = 1 // 0x00000001
+	StackAddInterfaceResultErr      = 2 // 0x00000002
+)
+
+type StackAddInterfaceResult struct {
+	I_stackAddInterfaceResultTag `fidl:"x!" fidl_size_v1:"24" fidl_alignment_v1:"8"`
+	Response                     StackAddInterfaceResponse `fidl_ordinal:"1"`
+	Err                          Error                     `fidl_ordinal:"2"`
+}
+
+func (_m *StackAddInterfaceResult) Which() I_stackAddInterfaceResultTag {
+	return _m.I_stackAddInterfaceResultTag
+}
+
+func (_m *StackAddInterfaceResult) Ordinal() uint64 {
+	return uint64(_m.I_stackAddInterfaceResultTag)
+}
+
+func (_m *StackAddInterfaceResult) SetResponse(response StackAddInterfaceResponse) {
+	_m.I_stackAddInterfaceResultTag = StackAddInterfaceResultResponse
+	_m.Response = response
+}
+
+func StackAddInterfaceResultWithResponse(response StackAddInterfaceResponse) StackAddInterfaceResult {
+	var _u StackAddInterfaceResult
+	_u.SetResponse(response)
+	return _u
+}
+
+func (_m *StackAddInterfaceResult) SetErr(err Error) {
+	_m.I_stackAddInterfaceResultTag = StackAddInterfaceResultErr
+	_m.Err = err
+}
+
+func StackAddInterfaceResultWithErr(err Error) StackAddInterfaceResult {
+	var _u StackAddInterfaceResult
 	_u.SetErr(err)
 	return _u
 }
@@ -1264,39 +1355,160 @@ func ForwardingDestinationWithNextHop(nextHop fuchsianet.IpAddress) ForwardingDe
 	return _u
 }
 
+type I_deviceDefinitionTag uint64
+
 const (
-	StackAddEthernetInterfaceOrdinal       uint64 = 0x1f31608300000000
-	StackAddEthernetInterfaceGenOrdinal    uint64 = 0x5f5733e9cf647a5b
-	StackDelEthernetInterfaceOrdinal       uint64 = 0x9caf04c00000000
-	StackDelEthernetInterfaceGenOrdinal    uint64 = 0x1e7f3b1fe503a8eb
-	StackListInterfacesOrdinal             uint64 = 0x4232ac3500000000
-	StackListInterfacesGenOrdinal          uint64 = 0x7858623a6d268864
-	StackGetInterfaceInfoOrdinal           uint64 = 0x57f739ce00000000
-	StackGetInterfaceInfoGenOrdinal        uint64 = 0x55567267dd660333
-	StackEnableInterfaceOrdinal            uint64 = 0x142f6abd00000000
-	StackEnableInterfaceGenOrdinal         uint64 = 0x2723e7e9dabca8f2
-	StackDisableInterfaceOrdinal           uint64 = 0x190a52ef00000000
-	StackDisableInterfaceGenOrdinal        uint64 = 0x1703c5cf0b2f4d87
-	StackAddInterfaceAddressOrdinal        uint64 = 0x1e0039e600000000
-	StackAddInterfaceAddressGenOrdinal     uint64 = 0x6c21cb598c262ea3
-	StackDelInterfaceAddressOrdinal        uint64 = 0x48cdf52d00000000
-	StackDelInterfaceAddressGenOrdinal     uint64 = 0x73159e96f5537eed
-	StackGetForwardingTableOrdinal         uint64 = 0x64b2bf0100000000
-	StackGetForwardingTableGenOrdinal      uint64 = 0x6df035986328d2ef
-	StackAddForwardingEntryOrdinal         uint64 = 0x2a27681a00000000
-	StackAddForwardingEntryGenOrdinal      uint64 = 0x5fe2020877107909
-	StackDelForwardingEntryOrdinal         uint64 = 0x1b35cae100000000
-	StackDelForwardingEntryGenOrdinal      uint64 = 0x560f3944c4cb51bd
-	StackEnablePacketFilterOrdinal         uint64 = 0x64018f000000000
-	StackEnablePacketFilterGenOrdinal      uint64 = 0x1fbd56c90ca0b19d
-	StackDisablePacketFilterOrdinal        uint64 = 0x1676b78500000000
-	StackDisablePacketFilterGenOrdinal     uint64 = 0x40743d436c82c863
-	StackEnableIpForwardingOrdinal         uint64 = 0x18d2752700000000
-	StackEnableIpForwardingGenOrdinal      uint64 = 0x28e1915a9b177e6c
-	StackDisableIpForwardingOrdinal        uint64 = 0x2986fa9800000000
-	StackDisableIpForwardingGenOrdinal     uint64 = 0x477f3f3bb42cf1f4
-	StackOnInterfaceStatusChangeOrdinal    uint64 = 0x994698400000000
-	StackOnInterfaceStatusChangeGenOrdinal uint64 = 0x6b4da146f5d921fe
+	DeviceDefinitionIp       = 1 // 0x00000001
+	DeviceDefinitionEthernet = 2 // 0x00000002
+)
+
+// Devices that can be used to back a `Stack` interface.
+type DeviceDefinition struct {
+	I_deviceDefinitionTag `fidl:"x!" fidl_size_v1:"24" fidl_alignment_v1:"8"`
+	// A `fuchsia.hardware.network.Device` that exchanges only IP frames. It either doesn't have a
+	// layer 2 or its layer 2 is irrelevant to the `Stack`.
+	Ip fuchsiahardwarenetwork.DeviceWithCtxInterface `fidl_handle_subtype:"4" fidl_ordinal:"1"`
+	// An Ethernet device.
+	Ethernet EthernetDeviceDefinition `fidl_ordinal:"2"`
+}
+
+func (_m *DeviceDefinition) Which() I_deviceDefinitionTag {
+	return _m.I_deviceDefinitionTag
+}
+
+func (_m *DeviceDefinition) Ordinal() uint64 {
+	return uint64(_m.I_deviceDefinitionTag)
+}
+
+func (_m *DeviceDefinition) SetIp(ip fuchsiahardwarenetwork.DeviceWithCtxInterface) {
+	_m.I_deviceDefinitionTag = DeviceDefinitionIp
+	_m.Ip = ip
+}
+
+func DeviceDefinitionWithIp(ip fuchsiahardwarenetwork.DeviceWithCtxInterface) DeviceDefinition {
+	var _u DeviceDefinition
+	_u.SetIp(ip)
+	return _u
+}
+
+func (_m *DeviceDefinition) SetEthernet(ethernet EthernetDeviceDefinition) {
+	_m.I_deviceDefinitionTag = DeviceDefinitionEthernet
+	_m.Ethernet = ethernet
+}
+
+func DeviceDefinitionWithEthernet(ethernet EthernetDeviceDefinition) DeviceDefinition {
+	var _u DeviceDefinition
+	_u.SetEthernet(ethernet)
+	return _u
+}
+
+// Base configuration for `Stack` interfaces.
+type InterfaceConfig struct {
+	_ struct{} `fidl:"t" fidl_size_v1:"16" fidl_alignment_v1:"8"`
+	// Human-readable name of the interface. eg. eth001, wlanx35.
+	// Will be set to a default generic name if not provided.
+	Name        string `fidl_bounds:"15" fidl_ordinal:"1"`
+	NamePresent bool
+	// The topological path to the device, representing a stable identifier for the interface
+	// hardware.
+	Topopath        string `fidl_bounds:"255" fidl_ordinal:"2"`
+	TopopathPresent bool
+	// The default metric value used for routes to this interface.
+	Metric        uint32 `fidl_ordinal:"3"`
+	MetricPresent bool
+}
+
+func (u *InterfaceConfig) SetName(name string) {
+	u.Name = name
+	u.NamePresent = true
+}
+
+func (u *InterfaceConfig) GetName() string {
+	return u.Name
+}
+
+func (u *InterfaceConfig) GetNameWithDefault(_default string) string {
+	if !u.HasName() {
+		return _default
+	}
+	return u.Name
+}
+
+func (u *InterfaceConfig) HasName() bool {
+	return u.NamePresent
+}
+
+func (u *InterfaceConfig) ClearName() {
+	u.NamePresent = false
+}
+
+func (u *InterfaceConfig) SetTopopath(topopath string) {
+	u.Topopath = topopath
+	u.TopopathPresent = true
+}
+
+func (u *InterfaceConfig) GetTopopath() string {
+	return u.Topopath
+}
+
+func (u *InterfaceConfig) GetTopopathWithDefault(_default string) string {
+	if !u.HasTopopath() {
+		return _default
+	}
+	return u.Topopath
+}
+
+func (u *InterfaceConfig) HasTopopath() bool {
+	return u.TopopathPresent
+}
+
+func (u *InterfaceConfig) ClearTopopath() {
+	u.TopopathPresent = false
+}
+
+func (u *InterfaceConfig) SetMetric(metric uint32) {
+	u.Metric = metric
+	u.MetricPresent = true
+}
+
+func (u *InterfaceConfig) GetMetric() uint32 {
+	return u.Metric
+}
+
+func (u *InterfaceConfig) GetMetricWithDefault(_default uint32) uint32 {
+	if !u.HasMetric() {
+		return _default
+	}
+	return u.Metric
+}
+
+func (u *InterfaceConfig) HasMetric() bool {
+	return u.MetricPresent
+}
+
+func (u *InterfaceConfig) ClearMetric() {
+	u.MetricPresent = false
+}
+
+const (
+	StackAddEthernetInterfaceOrdinal    uint64 = 0x5f5733e9cf647a5b
+	StackAddInterfaceOrdinal            uint64 = 0x16c731272a79a2c9
+	StackDelEthernetInterfaceOrdinal    uint64 = 0x1e7f3b1fe503a8eb
+	StackListInterfacesOrdinal          uint64 = 0x7858623a6d268864
+	StackGetInterfaceInfoOrdinal        uint64 = 0x55567267dd660333
+	StackEnableInterfaceOrdinal         uint64 = 0x2723e7e9dabca8f2
+	StackDisableInterfaceOrdinal        uint64 = 0x1703c5cf0b2f4d87
+	StackAddInterfaceAddressOrdinal     uint64 = 0x6c21cb598c262ea3
+	StackDelInterfaceAddressOrdinal     uint64 = 0x73159e96f5537eed
+	StackGetForwardingTableOrdinal      uint64 = 0x6df035986328d2ef
+	StackAddForwardingEntryOrdinal      uint64 = 0x5fe2020877107909
+	StackDelForwardingEntryOrdinal      uint64 = 0x560f3944c4cb51bd
+	StackEnablePacketFilterOrdinal      uint64 = 0x1fbd56c90ca0b19d
+	StackDisablePacketFilterOrdinal     uint64 = 0x40743d436c82c863
+	StackEnableIpForwardingOrdinal      uint64 = 0x28e1915a9b177e6c
+	StackDisableIpForwardingOrdinal     uint64 = 0x477f3f3bb42cf1f4
+	StackGetDnsServerWatcherOrdinal     uint64 = 0x14cf0817fc2cf386
+	StackOnInterfaceStatusChangeOrdinal uint64 = 0x6b4da146f5d921fe
 )
 
 type StackWithCtxInterface _bindings.ChannelProxy
@@ -1309,7 +1521,19 @@ func (p *StackWithCtxInterface) AddEthernetInterface(ctx_ _bindings.Context, top
 		Device:          device,
 	}
 	resp_ := &stackWithCtxAddEthernetInterfaceResponse{}
-	err_ := ((*_bindings.ChannelProxy)(p)).Call(StackAddEthernetInterfaceGenOrdinal, req_, resp_, StackAddEthernetInterfaceOrdinal, StackAddEthernetInterfaceGenOrdinal)
+	err_ := ((*_bindings.ChannelProxy)(p)).Call(StackAddEthernetInterfaceOrdinal, req_, resp_)
+	return resp_.Result, err_
+}
+
+// Add a new interface to the network stack backed by the provided `DeviceDefinition`. On
+// success, returns the identifier assigned by the stack for use in subsequent calls.
+func (p *StackWithCtxInterface) AddInterface(ctx_ _bindings.Context, config InterfaceConfig, device DeviceDefinition) (StackAddInterfaceResult, error) {
+	req_ := &stackWithCtxAddInterfaceRequest{
+		Config: config,
+		Device: device,
+	}
+	resp_ := &stackWithCtxAddInterfaceResponse{}
+	err_ := ((*_bindings.ChannelProxy)(p)).Call(StackAddInterfaceOrdinal, req_, resp_)
 	return resp_.Result, err_
 }
 
@@ -1319,7 +1543,7 @@ func (p *StackWithCtxInterface) DelEthernetInterface(ctx_ _bindings.Context, id 
 		Id: id,
 	}
 	resp_ := &stackWithCtxDelEthernetInterfaceResponse{}
-	err_ := ((*_bindings.ChannelProxy)(p)).Call(StackDelEthernetInterfaceGenOrdinal, req_, resp_, StackDelEthernetInterfaceOrdinal, StackDelEthernetInterfaceGenOrdinal)
+	err_ := ((*_bindings.ChannelProxy)(p)).Call(StackDelEthernetInterfaceOrdinal, req_, resp_)
 	return resp_.Result, err_
 }
 
@@ -1327,7 +1551,7 @@ func (p *StackWithCtxInterface) DelEthernetInterface(ctx_ _bindings.Context, id 
 func (p *StackWithCtxInterface) ListInterfaces(ctx_ _bindings.Context) ([]InterfaceInfo, error) {
 	var req_ _bindings.Message
 	resp_ := &stackWithCtxListInterfacesResponse{}
-	err_ := ((*_bindings.ChannelProxy)(p)).Call(StackListInterfacesGenOrdinal, req_, resp_, StackListInterfacesOrdinal, StackListInterfacesGenOrdinal)
+	err_ := ((*_bindings.ChannelProxy)(p)).Call(StackListInterfacesOrdinal, req_, resp_)
 	return resp_.Ifs, err_
 }
 
@@ -1337,7 +1561,7 @@ func (p *StackWithCtxInterface) GetInterfaceInfo(ctx_ _bindings.Context, id uint
 		Id: id,
 	}
 	resp_ := &stackWithCtxGetInterfaceInfoResponse{}
-	err_ := ((*_bindings.ChannelProxy)(p)).Call(StackGetInterfaceInfoGenOrdinal, req_, resp_, StackGetInterfaceInfoOrdinal, StackGetInterfaceInfoGenOrdinal)
+	err_ := ((*_bindings.ChannelProxy)(p)).Call(StackGetInterfaceInfoOrdinal, req_, resp_)
 	return resp_.Result, err_
 }
 
@@ -1347,7 +1571,7 @@ func (p *StackWithCtxInterface) EnableInterface(ctx_ _bindings.Context, id uint6
 		Id: id,
 	}
 	resp_ := &stackWithCtxEnableInterfaceResponse{}
-	err_ := ((*_bindings.ChannelProxy)(p)).Call(StackEnableInterfaceGenOrdinal, req_, resp_, StackEnableInterfaceOrdinal, StackEnableInterfaceGenOrdinal)
+	err_ := ((*_bindings.ChannelProxy)(p)).Call(StackEnableInterfaceOrdinal, req_, resp_)
 	return resp_.Result, err_
 }
 
@@ -1357,31 +1581,31 @@ func (p *StackWithCtxInterface) DisableInterface(ctx_ _bindings.Context, id uint
 		Id: id,
 	}
 	resp_ := &stackWithCtxDisableInterfaceResponse{}
-	err_ := ((*_bindings.ChannelProxy)(p)).Call(StackDisableInterfaceGenOrdinal, req_, resp_, StackDisableInterfaceOrdinal, StackDisableInterfaceGenOrdinal)
+	err_ := ((*_bindings.ChannelProxy)(p)).Call(StackDisableInterfaceOrdinal, req_, resp_)
 	return resp_.Result, err_
 }
 
 // Add an address to the interface. If the interface already has an address of a given type that
 // does not allow duplicates, this method will return an error.
-func (p *StackWithCtxInterface) AddInterfaceAddress(ctx_ _bindings.Context, id uint64, addr InterfaceAddress) (StackAddInterfaceAddressResult, error) {
+func (p *StackWithCtxInterface) AddInterfaceAddress(ctx_ _bindings.Context, id uint64, addr fuchsianet.Subnet) (StackAddInterfaceAddressResult, error) {
 	req_ := &stackWithCtxAddInterfaceAddressRequest{
 		Id:   id,
 		Addr: addr,
 	}
 	resp_ := &stackWithCtxAddInterfaceAddressResponse{}
-	err_ := ((*_bindings.ChannelProxy)(p)).Call(StackAddInterfaceAddressGenOrdinal, req_, resp_, StackAddInterfaceAddressOrdinal, StackAddInterfaceAddressGenOrdinal)
+	err_ := ((*_bindings.ChannelProxy)(p)).Call(StackAddInterfaceAddressOrdinal, req_, resp_)
 	return resp_.Result, err_
 }
 
 // Remove the address from the interface. If the address is not assigned to the interface, an
 // error is returned.
-func (p *StackWithCtxInterface) DelInterfaceAddress(ctx_ _bindings.Context, id uint64, addr InterfaceAddress) (StackDelInterfaceAddressResult, error) {
+func (p *StackWithCtxInterface) DelInterfaceAddress(ctx_ _bindings.Context, id uint64, addr fuchsianet.Subnet) (StackDelInterfaceAddressResult, error) {
 	req_ := &stackWithCtxDelInterfaceAddressRequest{
 		Id:   id,
 		Addr: addr,
 	}
 	resp_ := &stackWithCtxDelInterfaceAddressResponse{}
-	err_ := ((*_bindings.ChannelProxy)(p)).Call(StackDelInterfaceAddressGenOrdinal, req_, resp_, StackDelInterfaceAddressOrdinal, StackDelInterfaceAddressGenOrdinal)
+	err_ := ((*_bindings.ChannelProxy)(p)).Call(StackDelInterfaceAddressOrdinal, req_, resp_)
 	return resp_.Result, err_
 }
 
@@ -1389,7 +1613,7 @@ func (p *StackWithCtxInterface) DelInterfaceAddress(ctx_ _bindings.Context, id u
 func (p *StackWithCtxInterface) GetForwardingTable(ctx_ _bindings.Context) ([]ForwardingEntry, error) {
 	var req_ _bindings.Message
 	resp_ := &stackWithCtxGetForwardingTableResponse{}
-	err_ := ((*_bindings.ChannelProxy)(p)).Call(StackGetForwardingTableGenOrdinal, req_, resp_, StackGetForwardingTableOrdinal, StackGetForwardingTableGenOrdinal)
+	err_ := ((*_bindings.ChannelProxy)(p)).Call(StackGetForwardingTableOrdinal, req_, resp_)
 	return resp_.Table, err_
 }
 
@@ -1400,7 +1624,7 @@ func (p *StackWithCtxInterface) AddForwardingEntry(ctx_ _bindings.Context, entry
 		Entry: entry,
 	}
 	resp_ := &stackWithCtxAddForwardingEntryResponse{}
-	err_ := ((*_bindings.ChannelProxy)(p)).Call(StackAddForwardingEntryGenOrdinal, req_, resp_, StackAddForwardingEntryOrdinal, StackAddForwardingEntryGenOrdinal)
+	err_ := ((*_bindings.ChannelProxy)(p)).Call(StackAddForwardingEntryOrdinal, req_, resp_)
 	return resp_.Result, err_
 }
 
@@ -1412,7 +1636,7 @@ func (p *StackWithCtxInterface) DelForwardingEntry(ctx_ _bindings.Context, subne
 		Subnet: subnet,
 	}
 	resp_ := &stackWithCtxDelForwardingEntryResponse{}
-	err_ := ((*_bindings.ChannelProxy)(p)).Call(StackDelForwardingEntryGenOrdinal, req_, resp_, StackDelForwardingEntryOrdinal, StackDelForwardingEntryGenOrdinal)
+	err_ := ((*_bindings.ChannelProxy)(p)).Call(StackDelForwardingEntryOrdinal, req_, resp_)
 	return resp_.Result, err_
 }
 
@@ -1422,7 +1646,7 @@ func (p *StackWithCtxInterface) EnablePacketFilter(ctx_ _bindings.Context, id ui
 		Id: id,
 	}
 	resp_ := &stackWithCtxEnablePacketFilterResponse{}
-	err_ := ((*_bindings.ChannelProxy)(p)).Call(StackEnablePacketFilterGenOrdinal, req_, resp_, StackEnablePacketFilterOrdinal, StackEnablePacketFilterGenOrdinal)
+	err_ := ((*_bindings.ChannelProxy)(p)).Call(StackEnablePacketFilterOrdinal, req_, resp_)
 	return resp_.Result, err_
 }
 
@@ -1432,7 +1656,7 @@ func (p *StackWithCtxInterface) DisablePacketFilter(ctx_ _bindings.Context, id u
 		Id: id,
 	}
 	resp_ := &stackWithCtxDisablePacketFilterResponse{}
-	err_ := ((*_bindings.ChannelProxy)(p)).Call(StackDisablePacketFilterGenOrdinal, req_, resp_, StackDisablePacketFilterOrdinal, StackDisablePacketFilterGenOrdinal)
+	err_ := ((*_bindings.ChannelProxy)(p)).Call(StackDisablePacketFilterOrdinal, req_, resp_)
 	return resp_.Result, err_
 }
 
@@ -1440,7 +1664,7 @@ func (p *StackWithCtxInterface) DisablePacketFilter(ctx_ _bindings.Context, id u
 func (p *StackWithCtxInterface) EnableIpForwarding(ctx_ _bindings.Context) error {
 	var req_ _bindings.Message
 	var resp_ _bindings.Message
-	err_ := ((*_bindings.ChannelProxy)(p)).Call(StackEnableIpForwardingGenOrdinal, req_, resp_, StackEnableIpForwardingOrdinal, StackEnableIpForwardingGenOrdinal)
+	err_ := ((*_bindings.ChannelProxy)(p)).Call(StackEnableIpForwardingOrdinal, req_, resp_)
 	return err_
 }
 
@@ -1448,14 +1672,23 @@ func (p *StackWithCtxInterface) EnableIpForwarding(ctx_ _bindings.Context) error
 func (p *StackWithCtxInterface) DisableIpForwarding(ctx_ _bindings.Context) error {
 	var req_ _bindings.Message
 	var resp_ _bindings.Message
-	err_ := ((*_bindings.ChannelProxy)(p)).Call(StackDisableIpForwardingGenOrdinal, req_, resp_, StackDisableIpForwardingOrdinal, StackDisableIpForwardingGenOrdinal)
+	err_ := ((*_bindings.ChannelProxy)(p)).Call(StackDisableIpForwardingOrdinal, req_, resp_)
+	return err_
+}
+
+// Get a [`fuchsia.net.name/DnsServerWatcher`].
+func (p *StackWithCtxInterface) GetDnsServerWatcher(ctx_ _bindings.Context, watcher fuchsianetname.DnsServerWatcherWithCtxInterfaceRequest) error {
+	req_ := &stackWithCtxGetDnsServerWatcherRequest{
+		Watcher: watcher,
+	}
+	err_ := ((*_bindings.ChannelProxy)(p)).Send(StackGetDnsServerWatcherOrdinal, req_)
 	return err_
 }
 
 // A status change event is triggered whenever an interface's status changes.
 func (p *StackWithCtxInterface) ExpectOnInterfaceStatusChange(ctx_ _bindings.Context) (InterfaceStatusChange, error) {
 	resp_ := &stackWithCtxOnInterfaceStatusChangeResponse{}
-	err_ := ((*_bindings.ChannelProxy)(p)).Recv(StackOnInterfaceStatusChangeOrdinal, resp_, StackOnInterfaceStatusChangeGenOrdinal)
+	err_ := ((*_bindings.ChannelProxy)(p)).Recv(StackOnInterfaceStatusChangeOrdinal, resp_)
 	return resp_.Info, err_
 }
 
@@ -1463,6 +1696,9 @@ type StackWithCtx interface {
 	// Add an Ethernet interface to the network stack. On success, returns the identifier assigned
 	// by the stack for use in subsequent calls.
 	AddEthernetInterface(ctx_ _bindings.Context, topologicalPath string, device fuchsiahardwareethernet.DeviceWithCtxInterface) (StackAddEthernetInterfaceResult, error)
+	// Add a new interface to the network stack backed by the provided `DeviceDefinition`. On
+	// success, returns the identifier assigned by the stack for use in subsequent calls.
+	AddInterface(ctx_ _bindings.Context, config InterfaceConfig, device DeviceDefinition) (StackAddInterfaceResult, error)
 	// Remove an Ethernet interface from the network stack.
 	DelEthernetInterface(ctx_ _bindings.Context, id uint64) (StackDelEthernetInterfaceResult, error)
 	// List all the interfaces available in the network stack.
@@ -1475,10 +1711,10 @@ type StackWithCtx interface {
 	DisableInterface(ctx_ _bindings.Context, id uint64) (StackDisableInterfaceResult, error)
 	// Add an address to the interface. If the interface already has an address of a given type that
 	// does not allow duplicates, this method will return an error.
-	AddInterfaceAddress(ctx_ _bindings.Context, id uint64, addr InterfaceAddress) (StackAddInterfaceAddressResult, error)
+	AddInterfaceAddress(ctx_ _bindings.Context, id uint64, addr fuchsianet.Subnet) (StackAddInterfaceAddressResult, error)
 	// Remove the address from the interface. If the address is not assigned to the interface, an
 	// error is returned.
-	DelInterfaceAddress(ctx_ _bindings.Context, id uint64, addr InterfaceAddress) (StackDelInterfaceAddressResult, error)
+	DelInterfaceAddress(ctx_ _bindings.Context, id uint64, addr fuchsianet.Subnet) (StackDelInterfaceAddressResult, error)
 	// List all the entries in the forwarding table for the network stack.
 	GetForwardingTable(ctx_ _bindings.Context) ([]ForwardingEntry, error)
 	// Add a new entry to the forwarding table. If the table already contains an entry with the same
@@ -1496,6 +1732,8 @@ type StackWithCtx interface {
 	EnableIpForwarding(ctx_ _bindings.Context) error
 	// Disable IP Forwarding.
 	DisableIpForwarding(ctx_ _bindings.Context) error
+	// Get a [`fuchsia.net.name/DnsServerWatcher`].
+	GetDnsServerWatcher(ctx_ _bindings.Context, watcher fuchsianetname.DnsServerWatcherWithCtxInterfaceRequest) error
 	// A status change event is triggered whenever an interface's status changes.
 }
 
@@ -1525,8 +1763,6 @@ type StackWithCtxStub struct {
 func (s_ *StackWithCtxStub) Dispatch(args_ _bindings.DispatchArgs) (_bindings.Message, bool, error) {
 	switch args_.Ordinal {
 	case StackAddEthernetInterfaceOrdinal:
-		fallthrough
-	case StackAddEthernetInterfaceGenOrdinal:
 		in_ := stackWithCtxAddEthernetInterfaceRequest{}
 		marshalerCtx, ok := _bindings.GetMarshalerContext(args_.Ctx)
 		if !ok {
@@ -1539,9 +1775,20 @@ func (s_ *StackWithCtxStub) Dispatch(args_ _bindings.DispatchArgs) (_bindings.Me
 		out_ := stackWithCtxAddEthernetInterfaceResponse{}
 		out_.Result = result
 		return &out_, true, err_
+	case StackAddInterfaceOrdinal:
+		in_ := stackWithCtxAddInterfaceRequest{}
+		marshalerCtx, ok := _bindings.GetMarshalerContext(args_.Ctx)
+		if !ok {
+			return nil, false, _bindings.ErrMissingMarshalerContext
+		}
+		if _, _, err_ := _bindings.UnmarshalWithContext2(marshalerCtx, args_.Bytes, args_.HandleInfos, &in_); err_ != nil {
+			return nil, false, err_
+		}
+		result, err_ := s_.Impl.AddInterface(args_.Ctx, in_.Config, in_.Device)
+		out_ := stackWithCtxAddInterfaceResponse{}
+		out_.Result = result
+		return &out_, true, err_
 	case StackDelEthernetInterfaceOrdinal:
-		fallthrough
-	case StackDelEthernetInterfaceGenOrdinal:
 		in_ := stackWithCtxDelEthernetInterfaceRequest{}
 		marshalerCtx, ok := _bindings.GetMarshalerContext(args_.Ctx)
 		if !ok {
@@ -1555,15 +1802,11 @@ func (s_ *StackWithCtxStub) Dispatch(args_ _bindings.DispatchArgs) (_bindings.Me
 		out_.Result = result
 		return &out_, true, err_
 	case StackListInterfacesOrdinal:
-		fallthrough
-	case StackListInterfacesGenOrdinal:
 		ifs, err_ := s_.Impl.ListInterfaces(args_.Ctx)
 		out_ := stackWithCtxListInterfacesResponse{}
 		out_.Ifs = ifs
 		return &out_, true, err_
 	case StackGetInterfaceInfoOrdinal:
-		fallthrough
-	case StackGetInterfaceInfoGenOrdinal:
 		in_ := stackWithCtxGetInterfaceInfoRequest{}
 		marshalerCtx, ok := _bindings.GetMarshalerContext(args_.Ctx)
 		if !ok {
@@ -1577,8 +1820,6 @@ func (s_ *StackWithCtxStub) Dispatch(args_ _bindings.DispatchArgs) (_bindings.Me
 		out_.Result = result
 		return &out_, true, err_
 	case StackEnableInterfaceOrdinal:
-		fallthrough
-	case StackEnableInterfaceGenOrdinal:
 		in_ := stackWithCtxEnableInterfaceRequest{}
 		marshalerCtx, ok := _bindings.GetMarshalerContext(args_.Ctx)
 		if !ok {
@@ -1592,8 +1833,6 @@ func (s_ *StackWithCtxStub) Dispatch(args_ _bindings.DispatchArgs) (_bindings.Me
 		out_.Result = result
 		return &out_, true, err_
 	case StackDisableInterfaceOrdinal:
-		fallthrough
-	case StackDisableInterfaceGenOrdinal:
 		in_ := stackWithCtxDisableInterfaceRequest{}
 		marshalerCtx, ok := _bindings.GetMarshalerContext(args_.Ctx)
 		if !ok {
@@ -1607,8 +1846,6 @@ func (s_ *StackWithCtxStub) Dispatch(args_ _bindings.DispatchArgs) (_bindings.Me
 		out_.Result = result
 		return &out_, true, err_
 	case StackAddInterfaceAddressOrdinal:
-		fallthrough
-	case StackAddInterfaceAddressGenOrdinal:
 		in_ := stackWithCtxAddInterfaceAddressRequest{}
 		marshalerCtx, ok := _bindings.GetMarshalerContext(args_.Ctx)
 		if !ok {
@@ -1622,8 +1859,6 @@ func (s_ *StackWithCtxStub) Dispatch(args_ _bindings.DispatchArgs) (_bindings.Me
 		out_.Result = result
 		return &out_, true, err_
 	case StackDelInterfaceAddressOrdinal:
-		fallthrough
-	case StackDelInterfaceAddressGenOrdinal:
 		in_ := stackWithCtxDelInterfaceAddressRequest{}
 		marshalerCtx, ok := _bindings.GetMarshalerContext(args_.Ctx)
 		if !ok {
@@ -1637,15 +1872,11 @@ func (s_ *StackWithCtxStub) Dispatch(args_ _bindings.DispatchArgs) (_bindings.Me
 		out_.Result = result
 		return &out_, true, err_
 	case StackGetForwardingTableOrdinal:
-		fallthrough
-	case StackGetForwardingTableGenOrdinal:
 		table, err_ := s_.Impl.GetForwardingTable(args_.Ctx)
 		out_ := stackWithCtxGetForwardingTableResponse{}
 		out_.Table = table
 		return &out_, true, err_
 	case StackAddForwardingEntryOrdinal:
-		fallthrough
-	case StackAddForwardingEntryGenOrdinal:
 		in_ := stackWithCtxAddForwardingEntryRequest{}
 		marshalerCtx, ok := _bindings.GetMarshalerContext(args_.Ctx)
 		if !ok {
@@ -1659,8 +1890,6 @@ func (s_ *StackWithCtxStub) Dispatch(args_ _bindings.DispatchArgs) (_bindings.Me
 		out_.Result = result
 		return &out_, true, err_
 	case StackDelForwardingEntryOrdinal:
-		fallthrough
-	case StackDelForwardingEntryGenOrdinal:
 		in_ := stackWithCtxDelForwardingEntryRequest{}
 		marshalerCtx, ok := _bindings.GetMarshalerContext(args_.Ctx)
 		if !ok {
@@ -1674,8 +1903,6 @@ func (s_ *StackWithCtxStub) Dispatch(args_ _bindings.DispatchArgs) (_bindings.Me
 		out_.Result = result
 		return &out_, true, err_
 	case StackEnablePacketFilterOrdinal:
-		fallthrough
-	case StackEnablePacketFilterGenOrdinal:
 		in_ := stackWithCtxEnablePacketFilterRequest{}
 		marshalerCtx, ok := _bindings.GetMarshalerContext(args_.Ctx)
 		if !ok {
@@ -1689,8 +1916,6 @@ func (s_ *StackWithCtxStub) Dispatch(args_ _bindings.DispatchArgs) (_bindings.Me
 		out_.Result = result
 		return &out_, true, err_
 	case StackDisablePacketFilterOrdinal:
-		fallthrough
-	case StackDisablePacketFilterGenOrdinal:
 		in_ := stackWithCtxDisablePacketFilterRequest{}
 		marshalerCtx, ok := _bindings.GetMarshalerContext(args_.Ctx)
 		if !ok {
@@ -1704,15 +1929,22 @@ func (s_ *StackWithCtxStub) Dispatch(args_ _bindings.DispatchArgs) (_bindings.Me
 		out_.Result = result
 		return &out_, true, err_
 	case StackEnableIpForwardingOrdinal:
-		fallthrough
-	case StackEnableIpForwardingGenOrdinal:
 		err_ := s_.Impl.EnableIpForwarding(args_.Ctx)
 		return nil, true, err_
 	case StackDisableIpForwardingOrdinal:
-		fallthrough
-	case StackDisableIpForwardingGenOrdinal:
 		err_ := s_.Impl.DisableIpForwarding(args_.Ctx)
 		return nil, true, err_
+	case StackGetDnsServerWatcherOrdinal:
+		in_ := stackWithCtxGetDnsServerWatcherRequest{}
+		marshalerCtx, ok := _bindings.GetMarshalerContext(args_.Ctx)
+		if !ok {
+			return nil, false, _bindings.ErrMissingMarshalerContext
+		}
+		if _, _, err_ := _bindings.UnmarshalWithContext2(marshalerCtx, args_.Bytes, args_.HandleInfos, &in_); err_ != nil {
+			return nil, false, err_
+		}
+		err_ := s_.Impl.GetDnsServerWatcher(args_.Ctx, in_.Watcher)
+		return nil, false, err_
 	}
 	return nil, false, _bindings.ErrUnknownOrdinal
 }
@@ -1723,31 +1955,28 @@ func (p *StackEventProxy) OnInterfaceStatusChange(info InterfaceStatusChange) er
 	event_ := &stackWithCtxOnInterfaceStatusChangeResponse{
 		Info: info,
 	}
-	return ((*_bindings.ChannelProxy)(p)).Send(StackOnInterfaceStatusChangeGenOrdinal, event_)
+	return ((*_bindings.ChannelProxy)(p)).Send(StackOnInterfaceStatusChangeOrdinal, event_)
 }
 
 const (
-	LogSetLogLevelOrdinal    uint64 = 0xa83034300000000
-	LogSetLogLevelGenOrdinal uint64 = 0x5fea0a401ca44550
+	LogSetLogLevelOrdinal uint64 = 0x5fea0a401ca44550
 )
 
 type LogWithCtxInterface _bindings.ChannelProxy
 
 // Dynamically set a syslog level.
-// See syslog/logger.go for level definition.
-func (p *LogWithCtxInterface) SetLogLevel(ctx_ _bindings.Context, level LogLevelFilter) (LogSetLogLevelResult, error) {
+func (p *LogWithCtxInterface) SetLogLevel(ctx_ _bindings.Context, level fuchsialogger.LogLevelFilter) (LogSetLogLevelResult, error) {
 	req_ := &logWithCtxSetLogLevelRequest{
 		Level: level,
 	}
 	resp_ := &logWithCtxSetLogLevelResponse{}
-	err_ := ((*_bindings.ChannelProxy)(p)).Call(LogSetLogLevelGenOrdinal, req_, resp_, LogSetLogLevelOrdinal, LogSetLogLevelGenOrdinal)
+	err_ := ((*_bindings.ChannelProxy)(p)).Call(LogSetLogLevelOrdinal, req_, resp_)
 	return resp_.Result, err_
 }
 
 type LogWithCtx interface {
 	// Dynamically set a syslog level.
-	// See syslog/logger.go for level definition.
-	SetLogLevel(ctx_ _bindings.Context, level LogLevelFilter) (LogSetLogLevelResult, error)
+	SetLogLevel(ctx_ _bindings.Context, level fuchsialogger.LogLevelFilter) (LogSetLogLevelResult, error)
 }
 
 type LogWithCtxTransitionalBase struct{}
@@ -1776,8 +2005,6 @@ type LogWithCtxStub struct {
 func (s_ *LogWithCtxStub) Dispatch(args_ _bindings.DispatchArgs) (_bindings.Message, bool, error) {
 	switch args_.Ordinal {
 	case LogSetLogLevelOrdinal:
-		fallthrough
-	case LogSetLogLevelGenOrdinal:
 		in_ := logWithCtxSetLogLevelRequest{}
 		marshalerCtx, ok := _bindings.GetMarshalerContext(args_.Ctx)
 		if !ok {

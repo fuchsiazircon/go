@@ -19,14 +19,48 @@ const (
 	InfoFeatureLoopback uint32 = 4
 	// Signal that is asserted on the RX fifo whenever the Device has a status
 	// change.  This is ZX_USER_SIGNAL_0.
-	SignalStatus       uint32 = 16777216
-	DeviceStatusOnline uint32 = 1
+	SignalStatus uint32 = 16777216
 	// Max client name length
 	MaxClientNameLen uint32 = 15
 	// For compatibility with a past revision, allow one extra byte for an optional
 	// null-terminator.
 	SetClientNameMaxLen uint32 = 16
 )
+
+// Features distinguishes between NICs with different features.
+type Features uint32
+
+const (
+	FeaturesWlan      Features = 1
+	FeaturesSynthetic Features = 2
+	FeaturesLoopback  Features = 4
+)
+
+func (x Features) String() string {
+	switch x {
+	case 1:
+		return "Wlan"
+	case 2:
+		return "Synthetic"
+	case 4:
+		return "Loopback"
+	}
+	return "Unknown"
+}
+
+type DeviceStatus uint32
+
+const (
+	DeviceStatusOnline DeviceStatus = 1
+)
+
+func (x DeviceStatus) String() string {
+	switch x {
+	case 1:
+		return "Online"
+	}
+	return "Unknown"
+}
 
 type MacAddress struct {
 	_      struct{} `fidl:"s" fidl_size_v1:"6" fidl_alignment_v1:"1"`
@@ -41,7 +75,7 @@ func (msg *MacAddress) Marshaler() _bindings.Marshaler {
 
 type Info struct {
 	_        struct{}   `fidl:"s" fidl_size_v1:"16" fidl_alignment_v1:"4"`
-	Features uint32     `fidl_offset_v1:"0"`
+	Features Features   `fidl_offset_v1:"0"`
 	Mtu      uint32     `fidl_offset_v1:"4"`
 	Mac      MacAddress `fidl_offset_v1:"8"`
 }
@@ -156,8 +190,8 @@ func (msg *deviceWithCtxSetClientNameResponse) Marshaler() _bindings.Marshaler {
 }
 
 type deviceWithCtxGetStatusResponse struct {
-	_            struct{} `fidl:"s" fidl_size_v1:"8" fidl_alignment_v1:"8"`
-	DeviceStatus uint32   `fidl_offset_v1:"0"`
+	_            struct{}     `fidl:"s" fidl_size_v1:"8" fidl_alignment_v1:"8"`
+	DeviceStatus DeviceStatus `fidl_offset_v1:"0"`
 }
 
 var _mdeviceWithCtxGetStatusResponse = _bindings.CreateLazyMarshaler(deviceWithCtxGetStatusResponse{})
@@ -277,36 +311,21 @@ func (msg *deviceWithCtxDumpRegistersResponse) Marshaler() _bindings.Marshaler {
 }
 
 const (
-	DeviceGetInfoOrdinal                              uint64 = 0x10c7deb400000000
-	DeviceGetInfoGenOrdinal                           uint64 = 0x7f8e9a8dda706422
-	DeviceGetFifosOrdinal                             uint64 = 0x21e1e8f800000000
-	DeviceGetFifosGenOrdinal                          uint64 = 0x57924e13bf602360
-	DeviceSetIoBufferOrdinal                          uint64 = 0x201df7f300000000
-	DeviceSetIoBufferGenOrdinal                       uint64 = 0x66af0a45e326fda8
-	DeviceStartOrdinal                                uint64 = 0x23db365900000000
-	DeviceStartGenOrdinal                             uint64 = 0x6e59b9bb7123be35
-	DeviceStopOrdinal                                 uint64 = 0x3dfcfe9500000000
-	DeviceStopGenOrdinal                              uint64 = 0x4bea699d7725dffb
-	DeviceListenStartOrdinal                          uint64 = 0x5b2495bb00000000
-	DeviceListenStartGenOrdinal                       uint64 = 0x2825d26aac1495d
-	DeviceListenStopOrdinal                           uint64 = 0x236b1c5700000000
-	DeviceListenStopGenOrdinal                        uint64 = 0x102cbf5639c2403a
-	DeviceSetClientNameOrdinal                        uint64 = 0x640c922100000000
-	DeviceSetClientNameGenOrdinal                     uint64 = 0x16226cf5bfe3a001
-	DeviceGetStatusOrdinal                            uint64 = 0x6d63b33e00000000
-	DeviceGetStatusGenOrdinal                         uint64 = 0x379a5ed530acd140
-	DeviceSetPromiscuousModeOrdinal                   uint64 = 0x34c1970400000000
-	DeviceSetPromiscuousModeGenOrdinal                uint64 = 0x6ae9e4516810f945
-	DeviceConfigMulticastAddMacOrdinal                uint64 = 0x39fce1800000000
-	DeviceConfigMulticastAddMacGenOrdinal             uint64 = 0x5cdb4b0bd52337b8
-	DeviceConfigMulticastDeleteMacOrdinal             uint64 = 0x51dadb9d00000000
-	DeviceConfigMulticastDeleteMacGenOrdinal          uint64 = 0x540f49129d9bfa07
-	DeviceConfigMulticastSetPromiscuousModeOrdinal    uint64 = 0x2ab48ffa00000000
-	DeviceConfigMulticastSetPromiscuousModeGenOrdinal uint64 = 0x53d4ba4a14dbe91a
-	DeviceConfigMulticastTestFilterOrdinal            uint64 = 0x54b616e00000000
-	DeviceConfigMulticastTestFilterGenOrdinal         uint64 = 0x5a83a0ecc3d952a3
-	DeviceDumpRegistersOrdinal                        uint64 = 0x5dd3c8c100000000
-	DeviceDumpRegistersGenOrdinal                     uint64 = 0x43a8fb0535f81274
+	DeviceGetInfoOrdinal                           uint64 = 0x7f8e9a8dda706422
+	DeviceGetFifosOrdinal                          uint64 = 0x57924e13bf602360
+	DeviceSetIoBufferOrdinal                       uint64 = 0x66af0a45e326fda8
+	DeviceStartOrdinal                             uint64 = 0x6e59b9bb7123be35
+	DeviceStopOrdinal                              uint64 = 0x4bea699d7725dffb
+	DeviceListenStartOrdinal                       uint64 = 0x2825d26aac1495d
+	DeviceListenStopOrdinal                        uint64 = 0x102cbf5639c2403a
+	DeviceSetClientNameOrdinal                     uint64 = 0x16226cf5bfe3a001
+	DeviceGetStatusOrdinal                         uint64 = 0x379a5ed530acd140
+	DeviceSetPromiscuousModeOrdinal                uint64 = 0x6ae9e4516810f945
+	DeviceConfigMulticastAddMacOrdinal             uint64 = 0x5cdb4b0bd52337b8
+	DeviceConfigMulticastDeleteMacOrdinal          uint64 = 0x540f49129d9bfa07
+	DeviceConfigMulticastSetPromiscuousModeOrdinal uint64 = 0x53d4ba4a14dbe91a
+	DeviceConfigMulticastTestFilterOrdinal         uint64 = 0x5a83a0ecc3d952a3
+	DeviceDumpRegistersOrdinal                     uint64 = 0x43a8fb0535f81274
 )
 
 type DeviceWithCtxInterface _bindings.ChannelProxy
@@ -315,7 +334,7 @@ type DeviceWithCtxInterface _bindings.ChannelProxy
 func (p *DeviceWithCtxInterface) GetInfo(ctx_ _bindings.Context) (Info, error) {
 	var req_ _bindings.Message
 	resp_ := &deviceWithCtxGetInfoResponse{}
-	err_ := ((*_bindings.ChannelProxy)(p)).Call(DeviceGetInfoGenOrdinal, req_, resp_, DeviceGetInfoOrdinal, DeviceGetInfoGenOrdinal)
+	err_ := ((*_bindings.ChannelProxy)(p)).Call(DeviceGetInfoOrdinal, req_, resp_)
 	return resp_.Info, err_
 }
 
@@ -323,7 +342,7 @@ func (p *DeviceWithCtxInterface) GetInfo(ctx_ _bindings.Context) (Info, error) {
 func (p *DeviceWithCtxInterface) GetFifos(ctx_ _bindings.Context) (int32, *Fifos, error) {
 	var req_ _bindings.Message
 	resp_ := &deviceWithCtxGetFifosResponse{}
-	err_ := ((*_bindings.ChannelProxy)(p)).Call(DeviceGetFifosGenOrdinal, req_, resp_, DeviceGetFifosOrdinal, DeviceGetFifosGenOrdinal)
+	err_ := ((*_bindings.ChannelProxy)(p)).Call(DeviceGetFifosOrdinal, req_, resp_)
 	return resp_.Status, resp_.Info, err_
 }
 
@@ -333,7 +352,7 @@ func (p *DeviceWithCtxInterface) SetIoBuffer(ctx_ _bindings.Context, h _zx.VMO) 
 		H: h,
 	}
 	resp_ := &deviceWithCtxSetIoBufferResponse{}
-	err_ := ((*_bindings.ChannelProxy)(p)).Call(DeviceSetIoBufferGenOrdinal, req_, resp_, DeviceSetIoBufferOrdinal, DeviceSetIoBufferGenOrdinal)
+	err_ := ((*_bindings.ChannelProxy)(p)).Call(DeviceSetIoBufferOrdinal, req_, resp_)
 	return resp_.Status, err_
 }
 
@@ -343,7 +362,7 @@ func (p *DeviceWithCtxInterface) SetIoBuffer(ctx_ _bindings.Context, h _zx.VMO) 
 func (p *DeviceWithCtxInterface) Start(ctx_ _bindings.Context) (int32, error) {
 	var req_ _bindings.Message
 	resp_ := &deviceWithCtxStartResponse{}
-	err_ := ((*_bindings.ChannelProxy)(p)).Call(DeviceStartGenOrdinal, req_, resp_, DeviceStartOrdinal, DeviceStartGenOrdinal)
+	err_ := ((*_bindings.ChannelProxy)(p)).Call(DeviceStartOrdinal, req_, resp_)
 	return resp_.Status, err_
 }
 
@@ -351,7 +370,7 @@ func (p *DeviceWithCtxInterface) Start(ctx_ _bindings.Context) (int32, error) {
 func (p *DeviceWithCtxInterface) Stop(ctx_ _bindings.Context) error {
 	var req_ _bindings.Message
 	var resp_ _bindings.Message
-	err_ := ((*_bindings.ChannelProxy)(p)).Call(DeviceStopGenOrdinal, req_, resp_, DeviceStopOrdinal, DeviceStopGenOrdinal)
+	err_ := ((*_bindings.ChannelProxy)(p)).Call(DeviceStopOrdinal, req_, resp_)
 	return err_
 }
 
@@ -360,7 +379,7 @@ func (p *DeviceWithCtxInterface) Stop(ctx_ _bindings.Context) error {
 func (p *DeviceWithCtxInterface) ListenStart(ctx_ _bindings.Context) (int32, error) {
 	var req_ _bindings.Message
 	resp_ := &deviceWithCtxListenStartResponse{}
-	err_ := ((*_bindings.ChannelProxy)(p)).Call(DeviceListenStartGenOrdinal, req_, resp_, DeviceListenStartOrdinal, DeviceListenStartGenOrdinal)
+	err_ := ((*_bindings.ChannelProxy)(p)).Call(DeviceListenStartOrdinal, req_, resp_)
 	return resp_.Status, err_
 }
 
@@ -368,7 +387,7 @@ func (p *DeviceWithCtxInterface) ListenStart(ctx_ _bindings.Context) (int32, err
 func (p *DeviceWithCtxInterface) ListenStop(ctx_ _bindings.Context) error {
 	var req_ _bindings.Message
 	var resp_ _bindings.Message
-	err_ := ((*_bindings.ChannelProxy)(p)).Call(DeviceListenStopGenOrdinal, req_, resp_, DeviceListenStopOrdinal, DeviceListenStopGenOrdinal)
+	err_ := ((*_bindings.ChannelProxy)(p)).Call(DeviceListenStopOrdinal, req_, resp_)
 	return err_
 }
 
@@ -377,17 +396,17 @@ func (p *DeviceWithCtxInterface) SetClientName(ctx_ _bindings.Context, name stri
 		Name: name,
 	}
 	resp_ := &deviceWithCtxSetClientNameResponse{}
-	err_ := ((*_bindings.ChannelProxy)(p)).Call(DeviceSetClientNameGenOrdinal, req_, resp_, DeviceSetClientNameOrdinal, DeviceSetClientNameGenOrdinal)
+	err_ := ((*_bindings.ChannelProxy)(p)).Call(DeviceSetClientNameOrdinal, req_, resp_)
 	return resp_.Status, err_
 }
 
 // Obtain the device status bits
 // When these change, the signal SIGNAL_STATUS is asserted on the rx fifo.
 // When these are read, the signal is deasserted.
-func (p *DeviceWithCtxInterface) GetStatus(ctx_ _bindings.Context) (uint32, error) {
+func (p *DeviceWithCtxInterface) GetStatus(ctx_ _bindings.Context) (DeviceStatus, error) {
 	var req_ _bindings.Message
 	resp_ := &deviceWithCtxGetStatusResponse{}
-	err_ := ((*_bindings.ChannelProxy)(p)).Call(DeviceGetStatusGenOrdinal, req_, resp_, DeviceGetStatusOrdinal, DeviceGetStatusGenOrdinal)
+	err_ := ((*_bindings.ChannelProxy)(p)).Call(DeviceGetStatusOrdinal, req_, resp_)
 	return resp_.DeviceStatus, err_
 }
 
@@ -396,7 +415,7 @@ func (p *DeviceWithCtxInterface) SetPromiscuousMode(ctx_ _bindings.Context, enab
 		Enabled: enabled,
 	}
 	resp_ := &deviceWithCtxSetPromiscuousModeResponse{}
-	err_ := ((*_bindings.ChannelProxy)(p)).Call(DeviceSetPromiscuousModeGenOrdinal, req_, resp_, DeviceSetPromiscuousModeOrdinal, DeviceSetPromiscuousModeGenOrdinal)
+	err_ := ((*_bindings.ChannelProxy)(p)).Call(DeviceSetPromiscuousModeOrdinal, req_, resp_)
 	return resp_.Status, err_
 }
 
@@ -405,7 +424,7 @@ func (p *DeviceWithCtxInterface) ConfigMulticastAddMac(ctx_ _bindings.Context, a
 		Addr: addr,
 	}
 	resp_ := &deviceWithCtxConfigMulticastAddMacResponse{}
-	err_ := ((*_bindings.ChannelProxy)(p)).Call(DeviceConfigMulticastAddMacGenOrdinal, req_, resp_, DeviceConfigMulticastAddMacOrdinal, DeviceConfigMulticastAddMacGenOrdinal)
+	err_ := ((*_bindings.ChannelProxy)(p)).Call(DeviceConfigMulticastAddMacOrdinal, req_, resp_)
 	return resp_.Status, err_
 }
 
@@ -414,7 +433,7 @@ func (p *DeviceWithCtxInterface) ConfigMulticastDeleteMac(ctx_ _bindings.Context
 		Addr: addr,
 	}
 	resp_ := &deviceWithCtxConfigMulticastDeleteMacResponse{}
-	err_ := ((*_bindings.ChannelProxy)(p)).Call(DeviceConfigMulticastDeleteMacGenOrdinal, req_, resp_, DeviceConfigMulticastDeleteMacOrdinal, DeviceConfigMulticastDeleteMacGenOrdinal)
+	err_ := ((*_bindings.ChannelProxy)(p)).Call(DeviceConfigMulticastDeleteMacOrdinal, req_, resp_)
 	return resp_.Status, err_
 }
 
@@ -423,21 +442,21 @@ func (p *DeviceWithCtxInterface) ConfigMulticastSetPromiscuousMode(ctx_ _binding
 		Enabled: enabled,
 	}
 	resp_ := &deviceWithCtxConfigMulticastSetPromiscuousModeResponse{}
-	err_ := ((*_bindings.ChannelProxy)(p)).Call(DeviceConfigMulticastSetPromiscuousModeGenOrdinal, req_, resp_, DeviceConfigMulticastSetPromiscuousModeOrdinal, DeviceConfigMulticastSetPromiscuousModeGenOrdinal)
+	err_ := ((*_bindings.ChannelProxy)(p)).Call(DeviceConfigMulticastSetPromiscuousModeOrdinal, req_, resp_)
 	return resp_.Status, err_
 }
 
 func (p *DeviceWithCtxInterface) ConfigMulticastTestFilter(ctx_ _bindings.Context) (int32, error) {
 	var req_ _bindings.Message
 	resp_ := &deviceWithCtxConfigMulticastTestFilterResponse{}
-	err_ := ((*_bindings.ChannelProxy)(p)).Call(DeviceConfigMulticastTestFilterGenOrdinal, req_, resp_, DeviceConfigMulticastTestFilterOrdinal, DeviceConfigMulticastTestFilterGenOrdinal)
+	err_ := ((*_bindings.ChannelProxy)(p)).Call(DeviceConfigMulticastTestFilterOrdinal, req_, resp_)
 	return resp_.Status, err_
 }
 
 func (p *DeviceWithCtxInterface) DumpRegisters(ctx_ _bindings.Context) (int32, error) {
 	var req_ _bindings.Message
 	resp_ := &deviceWithCtxDumpRegistersResponse{}
-	err_ := ((*_bindings.ChannelProxy)(p)).Call(DeviceDumpRegistersGenOrdinal, req_, resp_, DeviceDumpRegistersOrdinal, DeviceDumpRegistersGenOrdinal)
+	err_ := ((*_bindings.ChannelProxy)(p)).Call(DeviceDumpRegistersOrdinal, req_, resp_)
 	return resp_.Status, err_
 }
 
@@ -485,7 +504,7 @@ type DeviceWithCtx interface {
 	// Obtain the device status bits
 	// When these change, the signal SIGNAL_STATUS is asserted on the rx fifo.
 	// When these are read, the signal is deasserted.
-	GetStatus(ctx_ _bindings.Context) (uint32, error)
+	GetStatus(ctx_ _bindings.Context) (DeviceStatus, error)
 	SetPromiscuousMode(ctx_ _bindings.Context, enabled bool) (int32, error)
 	ConfigMulticastAddMac(ctx_ _bindings.Context, addr MacAddress) (int32, error)
 	ConfigMulticastDeleteMac(ctx_ _bindings.Context, addr MacAddress) (int32, error)
@@ -510,23 +529,17 @@ type DeviceWithCtxStub struct {
 func (s_ *DeviceWithCtxStub) Dispatch(args_ _bindings.DispatchArgs) (_bindings.Message, bool, error) {
 	switch args_.Ordinal {
 	case DeviceGetInfoOrdinal:
-		fallthrough
-	case DeviceGetInfoGenOrdinal:
 		info, err_ := s_.Impl.GetInfo(args_.Ctx)
 		out_ := deviceWithCtxGetInfoResponse{}
 		out_.Info = info
 		return &out_, true, err_
 	case DeviceGetFifosOrdinal:
-		fallthrough
-	case DeviceGetFifosGenOrdinal:
 		status, info, err_ := s_.Impl.GetFifos(args_.Ctx)
 		out_ := deviceWithCtxGetFifosResponse{}
 		out_.Status = status
 		out_.Info = info
 		return &out_, true, err_
 	case DeviceSetIoBufferOrdinal:
-		fallthrough
-	case DeviceSetIoBufferGenOrdinal:
 		in_ := deviceWithCtxSetIoBufferRequest{}
 		marshalerCtx, ok := _bindings.GetMarshalerContext(args_.Ctx)
 		if !ok {
@@ -540,32 +553,22 @@ func (s_ *DeviceWithCtxStub) Dispatch(args_ _bindings.DispatchArgs) (_bindings.M
 		out_.Status = status
 		return &out_, true, err_
 	case DeviceStartOrdinal:
-		fallthrough
-	case DeviceStartGenOrdinal:
 		status, err_ := s_.Impl.Start(args_.Ctx)
 		out_ := deviceWithCtxStartResponse{}
 		out_.Status = status
 		return &out_, true, err_
 	case DeviceStopOrdinal:
-		fallthrough
-	case DeviceStopGenOrdinal:
 		err_ := s_.Impl.Stop(args_.Ctx)
 		return nil, true, err_
 	case DeviceListenStartOrdinal:
-		fallthrough
-	case DeviceListenStartGenOrdinal:
 		status, err_ := s_.Impl.ListenStart(args_.Ctx)
 		out_ := deviceWithCtxListenStartResponse{}
 		out_.Status = status
 		return &out_, true, err_
 	case DeviceListenStopOrdinal:
-		fallthrough
-	case DeviceListenStopGenOrdinal:
 		err_ := s_.Impl.ListenStop(args_.Ctx)
 		return nil, true, err_
 	case DeviceSetClientNameOrdinal:
-		fallthrough
-	case DeviceSetClientNameGenOrdinal:
 		in_ := deviceWithCtxSetClientNameRequest{}
 		marshalerCtx, ok := _bindings.GetMarshalerContext(args_.Ctx)
 		if !ok {
@@ -579,15 +582,11 @@ func (s_ *DeviceWithCtxStub) Dispatch(args_ _bindings.DispatchArgs) (_bindings.M
 		out_.Status = status
 		return &out_, true, err_
 	case DeviceGetStatusOrdinal:
-		fallthrough
-	case DeviceGetStatusGenOrdinal:
 		deviceStatus, err_ := s_.Impl.GetStatus(args_.Ctx)
 		out_ := deviceWithCtxGetStatusResponse{}
 		out_.DeviceStatus = deviceStatus
 		return &out_, true, err_
 	case DeviceSetPromiscuousModeOrdinal:
-		fallthrough
-	case DeviceSetPromiscuousModeGenOrdinal:
 		in_ := deviceWithCtxSetPromiscuousModeRequest{}
 		marshalerCtx, ok := _bindings.GetMarshalerContext(args_.Ctx)
 		if !ok {
@@ -601,8 +600,6 @@ func (s_ *DeviceWithCtxStub) Dispatch(args_ _bindings.DispatchArgs) (_bindings.M
 		out_.Status = status
 		return &out_, true, err_
 	case DeviceConfigMulticastAddMacOrdinal:
-		fallthrough
-	case DeviceConfigMulticastAddMacGenOrdinal:
 		in_ := deviceWithCtxConfigMulticastAddMacRequest{}
 		marshalerCtx, ok := _bindings.GetMarshalerContext(args_.Ctx)
 		if !ok {
@@ -616,8 +613,6 @@ func (s_ *DeviceWithCtxStub) Dispatch(args_ _bindings.DispatchArgs) (_bindings.M
 		out_.Status = status
 		return &out_, true, err_
 	case DeviceConfigMulticastDeleteMacOrdinal:
-		fallthrough
-	case DeviceConfigMulticastDeleteMacGenOrdinal:
 		in_ := deviceWithCtxConfigMulticastDeleteMacRequest{}
 		marshalerCtx, ok := _bindings.GetMarshalerContext(args_.Ctx)
 		if !ok {
@@ -631,8 +626,6 @@ func (s_ *DeviceWithCtxStub) Dispatch(args_ _bindings.DispatchArgs) (_bindings.M
 		out_.Status = status
 		return &out_, true, err_
 	case DeviceConfigMulticastSetPromiscuousModeOrdinal:
-		fallthrough
-	case DeviceConfigMulticastSetPromiscuousModeGenOrdinal:
 		in_ := deviceWithCtxConfigMulticastSetPromiscuousModeRequest{}
 		marshalerCtx, ok := _bindings.GetMarshalerContext(args_.Ctx)
 		if !ok {
@@ -646,15 +639,11 @@ func (s_ *DeviceWithCtxStub) Dispatch(args_ _bindings.DispatchArgs) (_bindings.M
 		out_.Status = status
 		return &out_, true, err_
 	case DeviceConfigMulticastTestFilterOrdinal:
-		fallthrough
-	case DeviceConfigMulticastTestFilterGenOrdinal:
 		status, err_ := s_.Impl.ConfigMulticastTestFilter(args_.Ctx)
 		out_ := deviceWithCtxConfigMulticastTestFilterResponse{}
 		out_.Status = status
 		return &out_, true, err_
 	case DeviceDumpRegistersOrdinal:
-		fallthrough
-	case DeviceDumpRegistersGenOrdinal:
 		status, err_ := s_.Impl.DumpRegisters(args_.Ctx)
 		out_ := deviceWithCtxDumpRegistersResponse{}
 		out_.Status = status
