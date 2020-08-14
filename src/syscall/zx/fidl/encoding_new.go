@@ -2,8 +2,6 @@
 // Use of this source code is governed by a BSD-style
 // license that can be found in the LICENSE file.
 
-// +build fuchsia
-
 package fidl
 
 import (
@@ -1123,7 +1121,7 @@ func unmarshalEnvelopeUnknown(in *decoder, offset int) ([]byte, error) {
 		unusedHandles := in.handleInfos[:header.handleCount]
 		for i := range unusedHandles {
 			// Best effort.
-			_ = unusedHandles[i].Handle.Close()
+			_ = handleClose(&unusedHandles[i].Handle)
 		}
 		in.handleInfos = usedHandles
 	}
@@ -2161,7 +2159,7 @@ func (m mHandle) unmarshal(ctx MarshalerContext, in *decoder, offset int, v unsa
 		handle := handleInfo.Handle
 		reducedRights := m.filterOutUnspecifiedRights(handleInfo.Rights)
 		if handleInfo.Rights != reducedRights {
-			handle, err := handle.Replace(reducedRights)
+			handle, err := handleReplace(handle, reducedRights)
 			if err != nil {
 				return newValueError(ErrUnableToReduceHandleRights, handle)
 			}

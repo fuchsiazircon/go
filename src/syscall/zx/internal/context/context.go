@@ -2,8 +2,6 @@
 // Use of this source code is governed by a BSD-style
 // license that can be found in the LICENSE file.
 
-// +build fuchsia
-
 // This is a copy of context.Context with all dependencies on "time" and "fmt"
 // removed in order to avoid a dependency cycle.
 //
