@@ -5,6 +5,7 @@
 // This file contains implementations of various path functions we need to support
 // without importing the path or strings packages.
 //
+// +build fuchsia
 
 package fdio
 
