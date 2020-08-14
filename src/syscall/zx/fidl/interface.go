@@ -7,7 +7,6 @@ package fidl
 import (
 	"sync"
 	"syscall/zx"
-	"syscall/zx/zxwait"
 )
 
 // ServiceRequest is an abstraction over a FIDL interface request which is
@@ -31,7 +30,7 @@ type InterfaceRequest struct {
 // the two sides of the channel represent the interface request and the client
 // side of the interface (the proxy). It returns an error on failure.
 func NewInterfaceRequest() (InterfaceRequest, *ChannelProxy, error) {
-	h0, h1, err := zx.NewChannel(0)
+	h0, h1, err := channelNew(0)
 	if err != nil {
 		return InterfaceRequest{}, nil, err
 	}
@@ -121,7 +120,7 @@ func (p *ChannelProxy) Send(ordinal uint64, req Message) error {
 	err := p.send(0, ordinal, req)
 	if err != nil {
 		// TODO: do something with this error?
-		_ = p.Close()
+		_ = channelClose(p.Channel)
 	}
 	return err
 }
@@ -144,8 +143,8 @@ func (p *ChannelProxy) send(txid uint32, ordinal uint64, req Message) error {
 	}
 
 	// Write the encoded bytes to the channel.
-	return zxwait.WithRetry(func() error {
-		return p.Channel.WriteEtc(respb[:nb], resphd[:nh], 0)
+	return withRetry(func() error {
+		return channelWriteEtc(p.Channel, respb[:nb], resphd[:nh], 0)
 	}, *p.Channel.Handle(), zx.SignalChannelWritable, zx.SignalChannelPeerClosed)
 }
 
@@ -156,7 +155,7 @@ func (p *ChannelProxy) Recv(ordinal uint64, resp Message, gen_ordinal ...uint64)
 	err := p.recv(0, ordinal, resp, gen_ordinal...)
 	if err != nil {
 		// TODO: do something with this error?
-		_ = p.Close()
+		_ = channelClose(p.Channel)
 	}
 	return err
 }
@@ -186,9 +185,9 @@ func (res *readResult) consume(ordinal uint64, resp Message, gen_ordinal ...uint
 
 func (p *ChannelProxy) read(header *MessageHeader, poolBytes []byte, poolHandleInfos []zx.HandleInfo) ([]byte, []zx.HandleInfo, error) {
 	var nb, nh uint32
-	if err := zxwait.WithRetry(func() error {
+	if err := withRetry(func() error {
 		var err error
-		nb, nh, err = p.Channel.ReadEtc(poolBytes[:], poolHandleInfos[:], 0)
+		nb, nh, err = channelReadEtc(p.Channel, poolBytes[:], poolHandleInfos[:], 0)
 		return err
 	}, *p.Channel.Handle(), zx.SignalChannelReadable, zx.SignalChannelPeerClosed); err != nil {
 		return nil, nil, err
@@ -337,7 +336,7 @@ func (p *ChannelProxy) Call(ordinal uint64, req Message, resp Message, gen_ordin
 	}()
 	if err != nil {
 		// TODO: do something with this error?
-		_ = p.Close()
+		_ = channelClose(p.Channel)
 	}
 	return err
 }
