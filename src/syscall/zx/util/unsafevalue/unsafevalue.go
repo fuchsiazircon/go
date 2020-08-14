@@ -2,8 +2,6 @@
 // Use of this source code is governed by a BSD-style
 // license that can be found in the LICENSE file.
 
-// +build fuchsia
-
 // This package defines a reflect.Value-like interface that uses unsafe.Pointers
 // to reduce the amount of work for each operation, as compared with the
 // reflect package.
