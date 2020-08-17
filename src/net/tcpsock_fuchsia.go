@@ -8,8 +8,9 @@ import (
 	"context"
 	"io"
 	"os"
-	"syscall"
 	"syscall/zx/mxnet"
+	fidlNet "syscall/zx/net"
+	"syscall/zx/posix/socket"
 )
 
 func (a *TCPAddr) encode() ([]byte, error) { // TODO remove
@@ -18,21 +19,25 @@ func (a *TCPAddr) encode() ([]byte, error) { // TODO remove
 	return b, err
 }
 
-func (a *TCPAddr) family() int {
+func (a *TCPAddr) domain() socket.Domain {
 	if a == nil || len(a.IP) <= IPv4len {
-		return syscall.AF_INET
+		return socket.DomainIpv4
 	}
 	if a.IP.To4() != nil {
-		return syscall.AF_INET
+		return socket.DomainIpv4
 	}
-	return syscall.AF_INET6
+	return socket.DomainIpv6
 }
 
-func (a *TCPAddr) sockaddr(family int) (addr mxnet.Addr, port int, zone uint32, err error) {
+func (a *TCPAddr) family() int {
+	return domainToFamily(a.domain())
+}
+
+func (a *TCPAddr) sockaddr(domain socket.Domain) (address fidlNet.SocketAddress, err error) {
 	if a == nil {
-		return "", 0, 0, nil
+		return fidlNet.SocketAddressWithIpv4(fidlNet.Ipv4SocketAddress{}), nil
 	}
-	return ipToSockaddr(family, a.IP, a.Port, a.Zone)
+	return ipToSockaddr(domain, a.IP, a.Port, a.Zone)
 }
 
 func (c *TCPConn) readFrom(r io.Reader) (int64, error) {

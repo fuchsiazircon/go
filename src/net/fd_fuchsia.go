@@ -12,7 +12,8 @@ import (
 	"os"
 	"runtime"
 	"syscall"
-	"syscall/zx/mxnet"
+	fidlNet "syscall/zx/net"
+	"syscall/zx/posix/socket"
 	"syscall/zx/zxsocket"
 	"time"
 )
@@ -30,13 +31,35 @@ type netFD struct {
 	raddr       Addr
 }
 
-func newFD(sock zxsocket.Socket, family int, net string) *netFD {
+func domainToFamily(domain socket.Domain) int {
+	switch domain {
+	case socket.DomainIpv4:
+		return syscall.AF_INET
+	case socket.DomainIpv6:
+		return syscall.AF_INET6
+	default:
+		panic("unreachable")
+	}
+}
+
+func familyToDomain(family int) socket.Domain {
+	switch family {
+	case syscall.AF_INET:
+		return socket.DomainIpv4
+	case syscall.AF_INET6:
+		return socket.DomainIpv6
+	default:
+		panic("unreachable")
+	}
+}
+
+func newFD(sock zxsocket.Socket, domain socket.Domain, net string) *netFD {
 	return &netFD{
 		pfd: poll.FD{
 			Sysfd: syscall.OpenFDIO(sock),
 		},
 		sock:   sock,
-		family: family,
+		family: domainToFamily(domain),
 		net:    net,
 	}
 }
@@ -70,9 +93,9 @@ func (fd *netFD) readMsg(b []byte) (n, flags int, addr string, port uint16, err 
 	return n, flags, addr, port, err
 }
 
-func (fd *netFD) sendMsg(b []byte, addr string, port int) (n int, err error) {
+func (fd *netFD) sendMsg(b []byte, addr fidlNet.SocketAddress) (n int, err error) {
 	// TODO: move call to pfd
-	n, err = fd.sock.(*zxsocket.DatagramSocket).SendMsg(b, addr, port)
+	n, err = fd.sock.(*zxsocket.DatagramSocket).SendMsg(b, addr)
 	runtime.KeepAlive(fd)
 	return n, err
 }
@@ -102,7 +125,7 @@ func (fd *netFD) accept() (*netFD, error) {
 	if err != nil {
 		return nil, err
 	}
-	netfd := newFD(newm, fd.family, fd.net)
+	netfd := newFD(newm, familyToDomain(fd.family), fd.net)
 	if err := netfd.init(); err != nil {
 		fd.Close()
 		return nil, err
@@ -111,19 +134,30 @@ func (fd *netFD) accept() (*netFD, error) {
 	return netfd, nil
 }
 
-func (fd *netFD) asAddr(addr mxnet.Addr, port uint16, err error) sockaddr {
+func (fd *netFD) asAddr(addr fidlNet.SocketAddress, err error) sockaddr {
 	if err != nil {
 		return nil
 	}
-	ip := IP(addr)
+	var ip IP
+	var port int
+	switch addr.Which() {
+	case fidlNet.SocketAddressIpv4:
+		ip = addr.Ipv4.Address.Addr[:]
+		port = int(addr.Ipv4.Port)
+	case fidlNet.SocketAddressIpv6:
+		ip = addr.Ipv6.Address.Addr[:]
+		port = int(addr.Ipv6.Port)
+	default:
+		return nil
+	}
 	if isZeros(ip) && port == 0 {
 		return nil
 	}
 	switch fd.sock.(type) {
 	case *zxsocket.DatagramSocket:
-		return &UDPAddr{IP: ip, Port: int(port)}
+		return &UDPAddr{IP: ip, Port: port}
 	case *zxsocket.StreamSocket:
-		return &TCPAddr{IP: ip, Port: int(port)}
+		return &TCPAddr{IP: ip, Port: port}
 	default:
 		panic("unreachable")
 	}
