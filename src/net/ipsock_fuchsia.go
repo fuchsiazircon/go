@@ -6,11 +6,12 @@ package net
 
 import (
 	"context"
+	"fmt"
 	"sync"
 	"syscall"
 	"syscall/zx"
 	"syscall/zx/fdio"
-	"syscall/zx/mxnet"
+	"syscall/zx/net"
 	"syscall/zx/posix/socket"
 	"syscall/zx/zxsocket"
 )
@@ -27,33 +28,34 @@ type sockaddr interface {
 	Addr
 
 	family() int
+	domain() socket.Domain
 	isWildcard() bool
-	sockaddr(family int) (addr mxnet.Addr, port int, zone uint32, err error)
+	sockaddr(domain socket.Domain) (addr net.SocketAddress, err error)
 }
 
-func favoriteAddrFamily(net string, laddr, raddr sockaddr, mode string) (family int, ipv6only bool) {
+func favoriteAddrDomain(net string, laddr, raddr sockaddr, mode string) socket.Domain {
 	switch net[len(net)-1] {
 	case '4':
-		return syscall.AF_INET, false
+		return socket.DomainIpv4
 	case '6':
-		return syscall.AF_INET6, true
+		return socket.DomainIpv6
 	}
 
 	if mode == "listen" && (laddr == nil || laddr.isWildcard()) {
 		if supportsIPv4map() || !supportsIPv4() {
-			return syscall.AF_INET6, false
+			return socket.DomainIpv6
 		}
 		if laddr == nil {
-			return syscall.AF_INET, false
+			return socket.DomainIpv4
 		}
-		return laddr.family(), false
+		return laddr.domain()
 	}
 
-	if (laddr == nil || laddr.family() == syscall.AF_INET) &&
-		(raddr == nil || raddr.family() == syscall.AF_INET) {
-		return syscall.AF_INET, false
+	if (laddr == nil || laddr.domain() == socket.DomainIpv4) &&
+		(raddr == nil || raddr.domain() == socket.DomainIpv4) {
+		return socket.DomainIpv4
 	}
-	return syscall.AF_INET6, false
+	return socket.DomainIpv6
 }
 
 var socketProvider struct {
@@ -80,122 +82,143 @@ func getProvider() (*socket.ProviderWithCtxInterface, error) {
 	return &socketProvider.provider, socketProvider.err
 }
 
-func dialFuchsia(ctx context.Context, net string, laddr, raddr sockaddr) (fd *netFD, err error) {
-	family, _ := favoriteAddrFamily(net, laddr, raddr, "dial")
-
-	sotype := syscall.SOCK_STREAM
-	if stringsHasPrefix(net, "udp") {
-		sotype = syscall.SOCK_DGRAM
-	}
+func dialFuchsia(_ context.Context, netName string, laddr, raddr sockaddr) (*netFD, error) {
+	domain := favoriteAddrDomain(netName, laddr, raddr, "dial")
 
 	provider, err := getProvider()
 	if err != nil {
 		return nil, err
 	}
 
-	result, err := provider.Socket2(context.Background(), int16(family), int16(sotype), syscall.IPPROTO_IP)
-	if err != nil {
-		return nil, err
-	}
-	switch result.Which() {
-	case socket.ProviderSocket2ResultErr:
-		return nil, syscall.Errno(result.Err)
-	case socket.ProviderSocket2ResultResponse:
-		sock, err := zxsocket.NewSocket(&result.Response.S)
+	var base *socket.BaseSocketWithCtxInterface
+	if stringsHasPrefix(netName, "udp") {
+		result, err := provider.DatagramSocket(context.Background(), domain, socket.DatagramSocketProtocolUdp)
 		if err != nil {
 			return nil, err
 		}
+		switch result.Which() {
+		case socket.ProviderDatagramSocketResultErr:
+			return nil, syscall.Errno(result.Err)
+		case socket.ProviderDatagramSocketResultResponse:
+			base = &socket.BaseSocketWithCtxInterface{Channel: result.Response.S.Channel}
+		default:
+			panic(fmt.Sprintf("unrecognized fuchsia.posix.socket/Provider.DatagramSocket result %d", result.Which()))
+		}
+	} else {
+		result, err := provider.StreamSocket(context.Background(), domain, socket.StreamSocketProtocolTcp)
+		if err != nil {
+			return nil, err
+		}
+		switch result.Which() {
+		case socket.ProviderStreamSocketResultErr:
+			return nil, syscall.Errno(result.Err)
+		case socket.ProviderStreamSocketResultResponse:
+			base = &socket.BaseSocketWithCtxInterface{Channel: result.Response.S.Channel}
+		default:
+			panic(fmt.Sprintf("unrecognized fuchsia.posix.socket/Provider.StreamSocket result %d", result.Which()))
+		}
+	}
 
-		fd = newFD(sock, family, net)
-		if laddr != nil {
-			addr, port, zone, err := laddr.sockaddr(family)
-			if err != nil {
+	sock, err := zxsocket.NewSocket(base)
+	if err != nil {
+		return nil, err
+	}
+	fd := newFD(sock, domain, netName)
+	if laddr != nil {
+		addr, err := laddr.sockaddr(domain)
+		if err != nil {
+			return nil, err
+		}
+		var port uint16
+		isSet := false
+		switch addr.Which() {
+		case net.SocketAddressIpv4:
+			port = addr.Ipv4.Port
+			isSet = true
+		case net.SocketAddressIpv6:
+			port = addr.Ipv6.Port
+			isSet = true
+		}
+		if isSet || port != 0 {
+			if err := fd.sock.Bind(addr); err != nil {
 				return nil, err
 			}
-			if addr != "" || port != 0 {
-				b := make([]byte, mxnet.SockaddrLen)
-				addrlen, err := mxnet.EncodeSockaddr(b, addr, port, zone)
+		}
+		if raddr == nil {
+			switch s := fd.sock.(type) {
+			case *zxsocket.DatagramSocket:
+			case *zxsocket.StreamSocket:
+				if err := s.Listen(int16(listenerBacklog())); err != nil {
+					return nil, err
+				}
+			default:
+				panic(fmt.Sprintf("unrecognized socket type %T", fd.sock))
+			}
+		}
+	}
+	if raddr != nil {
+		addr, err := raddr.sockaddr(domain)
+		if err != nil {
+			return nil, err
+		}
+		for i := 0; i < 2; i++ {
+			err = fd.sock.Connect(addr)
+			if sock, ok := fd.sock.(*zxsocket.StreamSocket); ok && err == syscall.EINPROGRESS {
+				obs, err := sock.Wait(zxsocket.SignalOutgoing|zx.SignalSocketPeerClosed, zx.TimensecInfinite)
 				if err != nil {
 					return nil, err
 				}
-				if err := fd.sock.Bind(b[:addrlen]); err != nil {
-					return nil, err
-				}
-			}
-			if raddr == nil {
-				switch s := fd.sock.(type) {
-				case *zxsocket.DatagramSocket:
-				case *zxsocket.StreamSocket:
-					if err := s.Listen(int16(listenerBacklog())); err != nil {
-						return nil, err
-					}
+				switch {
+				case obs&zx.SignalSocketPeerClosed != 0:
+					return nil, &zx.Error{Status: zx.ErrPeerClosed, Text: "zxsocket"}
+				case obs&zxsocket.SignalOutgoing != 0:
+					// Call connect again to learn the result.
+					continue
 				default:
-					panic("unreachable")
+					panic(fmt.Sprintf("unexpected observed signals %08X", obs))
 				}
 			}
+			break
 		}
-		if raddr != nil {
-			addr, port, zone, err := raddr.sockaddr(family)
-			if err != nil {
-				return nil, err
-			}
-			b := make([]byte, mxnet.SockaddrLen)
-			addrlen, err := mxnet.EncodeSockaddr(b, addr, port, zone)
-			if err != nil {
-				return nil, err
-			}
-			for i := 0; i < 2; i++ {
-				err = fd.sock.Connect(b[:addrlen])
-				if sock, ok := fd.sock.(*zxsocket.StreamSocket); ok && err == syscall.EINPROGRESS {
-					obs, err := sock.Wait(zxsocket.SignalOutgoing|zx.SignalSocketPeerClosed, zx.TimensecInfinite)
-					if err != nil {
-						return nil, err
-					}
-					switch {
-					case obs&zx.SignalSocketPeerClosed != 0:
-						return nil, &zx.Error{Status: zx.ErrPeerClosed, Text: "zxsocket"}
-					case obs&zxsocket.SignalOutgoing != 0:
-						// Call connect again to learn the result.
-						continue
-					default:
-						panic("unreachable")
-					}
-				}
-				break
-			}
-			if err != nil {
-				return nil, err
-			}
-			fd.isConnected = true
+		if err != nil {
+			return nil, err
 		}
-		fd.setAddr()
-
-		return fd, nil
-	default:
-		panic("unreachable")
+		fd.isConnected = true
 	}
+	fd.setAddr()
+
+	return fd, nil
 }
 
-func ipToSockaddr(family int, ip IP, port int, zone_str string) (addr mxnet.Addr, portres int, zone uint32, err error) {
-	switch family {
-	case syscall.AF_INET:
+func ipToSockaddr(domain socket.Domain, ip IP, port int, zone_str string) (address net.SocketAddress, err error) {
+	switch domain {
+	case socket.DomainIpv4:
 		if len(ip) == 0 {
 			ip = IPv4zero
 		}
 		ip4 := ip.To4()
 		if ip4 == nil {
-			return "", 0, 0, &AddrError{Err: "non-IPv4 address", Addr: ip.String()}
+			return net.SocketAddress{}, &AddrError{Err: "non-IPv4 address", Addr: ip.String()}
 		}
-		return mxnet.Addr(ip4)[:4], port, 0, nil
-	case syscall.AF_INET6:
+		addr := net.SocketAddressWithIpv4(net.Ipv4SocketAddress{
+			Port: uint16(port),
+		})
+		copy(addr.Ipv4.Address.Addr[:], ip4)
+		return addr, nil
+	case socket.DomainIpv6:
 		if len(ip) == 0 || ip.Equal(IPv4zero) {
 			ip = IPv6zero
 		}
 		ip6 := ip.To16()
 		if ip6 == nil {
-			return "", 0, 0, &AddrError{Err: "non-IPv6 address", Addr: ip.String()}
+			return net.SocketAddress{}, &AddrError{Err: "non-IPv6 address", Addr: ip.String()}
 		}
-		return mxnet.Addr(ip6), port, uint32(zoneCache.index(zone_str)), nil
+		addr := net.SocketAddressWithIpv6(net.Ipv6SocketAddress{
+			Port:      uint16(port),
+			ZoneIndex: uint64(zoneCache.index(zone_str)),
+		})
+		copy(addr.Ipv6.Address.Addr[:], ip6)
+		return addr, nil
 	}
-	return "", 0, 0, &AddrError{Err: "invalid address family", Addr: ip.String()}
+	return net.SocketAddress{}, &AddrError{Err: "invalid address family", Addr: ip.String()}
 }
