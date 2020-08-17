@@ -2,35 +2,36 @@
 // Use of this source code is governed by a BSD-style
 // license that can be found in the LICENSE file.
 
+//+build fuchsia
+
 package net
 
 import (
 	"context"
 	"syscall"
-	"syscall/zx/mxnet"
+	"syscall/zx/net"
+	"syscall/zx/posix/socket"
 )
 
-func (a *UDPAddr) encode() ([]byte, error) {
-	b := make([]byte, mxnet.SockaddrLen)
-	_, err := mxnet.EncodeSockaddr(b, mxnet.Addr(a.IP), a.Port, uint32(zoneCache.index(a.Zone)))
-	return b, err
+func (a *UDPAddr) domain() socket.Domain {
+	if a == nil || len(a.IP) <= IPv4len {
+		return socket.DomainIpv4
+	}
+	if a.IP.To4() != nil {
+		return socket.DomainIpv4
+	}
+	return socket.DomainIpv6
 }
 
 func (a *UDPAddr) family() int {
-	if a == nil || len(a.IP) <= IPv4len {
-		return syscall.AF_INET
-	}
-	if a.IP.To4() != nil {
-		return syscall.AF_INET
-	}
-	return syscall.AF_INET6
+	return domainToFamily(a.domain())
 }
 
-func (a *UDPAddr) sockaddr(family int) (addr mxnet.Addr, port int, zone uint32, err error) {
+func (a *UDPAddr) sockaddr(domain socket.Domain) (addr net.SocketAddress, err error) {
 	if a == nil {
-		return "", 0, 0, nil
+		return net.SocketAddressWithIpv4(net.Ipv4SocketAddress{}), nil
 	}
-	return ipToSockaddr(family, a.IP, a.Port, a.Zone)
+	return ipToSockaddr(domain, a.IP, a.Port, a.Zone)
 }
 
 func (c *UDPConn) readFrom(b []byte) (n int, addr *UDPAddr, err error) {
@@ -39,13 +40,14 @@ func (c *UDPConn) readFrom(b []byte) (n int, addr *UDPAddr, err error) {
 }
 
 func (c *UDPConn) readMsg(b, oob []byte) (n, oobn, flags int, addr *UDPAddr, err error) {
-	n, flags, addrstr, port, err := c.fd.readMsg(b)
+	n, flags, address, err := c.fd.readMsg(b)
 	if err != nil {
 		return 0, 0, 0, nil, err
 	}
+	ip, port := socketAddrToIpPort(address)
 	addr = &UDPAddr{
-		IP:   IP(addrstr),
-		Port: int(port),
+		IP:   ip,
+		Port: port,
 	}
 	return n, 0, flags, addr, nil
 }
@@ -70,14 +72,11 @@ func (c *UDPConn) writeMsg(b, oob []byte, addr *UDPAddr) (n, oobn int, err error
 		return n, 0, err
 	}
 	{
-		addr, port, zone, err := addr.sockaddr(c.fd.family)
+		addr, err := addr.sockaddr(familyToDomain(c.fd.family))
 		if err != nil {
 			return 0, 0, err
 		}
-		if zone != 0 {
-			return 0, 0, syscall.EFUCHSIA
-		}
-		n, err = c.fd.sendMsg(b, string(addr), port)
+		n, err = c.fd.sendMsg(b, addr)
 		return n, 0, err
 	}
 }
