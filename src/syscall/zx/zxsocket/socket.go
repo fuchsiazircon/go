@@ -14,6 +14,7 @@ import (
 	"syscall/zx/internal/context"
 	fidlIo "syscall/zx/io"
 	"syscall/zx/mxnet"
+	"syscall/zx/net"
 	"syscall/zx/posix/socket"
 	"syscall/zx/zxwait"
 )
@@ -33,10 +34,10 @@ var _ Socket = (*StreamSocket)(nil)
 // Socket is the common subset of datagram and stream sockets.
 type Socket interface {
 	fdio.FDIO
-	Bind([]byte) error
-	Connect([]byte) error
-	GetPeerName() (mxnet.Addr, uint16, error)
-	GetSockName() (mxnet.Addr, uint16, error)
+	Bind(net.SocketAddress) error
+	Connect(net.SocketAddress) error
+	GetPeerName() (net.SocketAddress, error)
+	GetSockName() (net.SocketAddress, error)
 	SetSockOpt(level int16, optname int16, optval []uint8) error
 }
 
@@ -129,61 +130,61 @@ func clone(client socket.BaseSocketWithCtx) (Socket, error) {
 	return NewSocket((*socket.BaseSocketWithCtxInterface)(obj))
 }
 
-func bind(client socket.BaseSocketWithCtx, addr []byte) error {
-	result, err := client.Bind(context.Background(), addr)
+func bind(client socket.BaseSocketWithCtx, addr net.SocketAddress) error {
+	result, err := client.Bind2(context.Background(), addr)
 	if err != nil {
 		return err
 	}
 	switch result.Which() {
-	case socket.BaseSocketBindResultErr:
+	case socket.BaseSocketBind2ResultErr:
 		return syscall.Errno(result.Err)
-	case socket.BaseSocketBindResultResponse:
+	case socket.BaseSocketBind2ResultResponse:
 		return nil
 	default:
 		panic("unreachable")
 	}
 }
 
-func connect(client socket.BaseSocketWithCtx, addr []byte) error {
-	result, err := client.Connect(context.Background(), addr)
+func connect(client socket.BaseSocketWithCtx, addr net.SocketAddress) error {
+	result, err := client.Connect2(context.Background(), addr)
 	if err != nil {
 		return err
 	}
 	switch result.Which() {
-	case socket.BaseSocketConnectResultErr:
+	case socket.BaseSocketConnect2ResultErr:
 		return syscall.Errno(result.Err)
-	case socket.BaseSocketConnectResultResponse:
+	case socket.BaseSocketConnect2ResultResponse:
 		return nil
 	default:
 		panic("unreachable")
 	}
 }
 
-func getPeerName(client socket.BaseSocketWithCtx) (mxnet.Addr, uint16, error) {
-	result, err := client.GetPeerName(context.Background())
+func getPeerName(client socket.BaseSocketWithCtx) (net.SocketAddress, error) {
+	result, err := client.GetPeerName2(context.Background())
 	if err != nil {
-		return "", 0, err
+		return net.SocketAddress{}, err
 	}
 	switch result.Which() {
-	case socket.BaseSocketGetPeerNameResultErr:
-		return "", 0, syscall.Errno(result.Err)
-	case socket.BaseSocketGetPeerNameResultResponse:
-		return mxnet.DecodeSockaddr(result.Response.Addr)
+	case socket.BaseSocketGetPeerName2ResultErr:
+		return net.SocketAddress{}, syscall.Errno(result.Err)
+	case socket.BaseSocketGetPeerName2ResultResponse:
+		return result.Response.Addr, nil
 	default:
 		panic("unreachable")
 	}
 }
 
-func getSockName(client socket.BaseSocketWithCtx) (mxnet.Addr, uint16, error) {
-	result, err := client.GetSockName(context.Background())
+func getSockName(client socket.BaseSocketWithCtx) (net.SocketAddress, error) {
+	result, err := client.GetSockName2(context.Background())
 	if err != nil {
-		return "", 0, err
+		return net.SocketAddress{}, err
 	}
 	switch result.Which() {
-	case socket.BaseSocketGetSockNameResultErr:
-		return "", 0, syscall.Errno(result.Err)
-	case socket.BaseSocketGetSockNameResultResponse:
-		return mxnet.DecodeSockaddr(result.Response.Addr)
+	case socket.BaseSocketGetSockName2ResultErr:
+		return net.SocketAddress{}, syscall.Errno(result.Err)
+	case socket.BaseSocketGetSockName2ResultResponse:
+		return result.Response.Addr, nil
 	default:
 		panic("unreachable")
 	}
@@ -281,22 +282,22 @@ func (s *DatagramSocket) Clone() (fdio.FDIO, error) {
 }
 
 // Bind implements Socket.
-func (s *DatagramSocket) Bind(addr []byte) error {
+func (s *DatagramSocket) Bind(addr net.SocketAddress) error {
 	return bind(&s.client, addr)
 }
 
 // Connect implements Socket.
-func (s *DatagramSocket) Connect(addr []byte) error {
+func (s *DatagramSocket) Connect(addr net.SocketAddress) error {
 	return connect(&s.client, addr)
 }
 
 // GetPeerName implements Socket.
-func (s *DatagramSocket) GetPeerName() (mxnet.Addr, uint16, error) {
+func (s *DatagramSocket) GetPeerName() (net.SocketAddress, error) {
 	return getPeerName(&s.client)
 }
 
 // GetSockName implements Socket.
-func (s *DatagramSocket) GetSockName() (mxnet.Addr, uint16, error) {
+func (s *DatagramSocket) GetSockName() (net.SocketAddress, error) {
 	return getSockName(&s.client)
 }
 
@@ -351,8 +352,8 @@ func (s *DatagramSocket) RecvMsg(maxLen int) (b []byte, flags int, address strin
 	return data, 0, string(addr), port, nil
 }
 
-func (s *DatagramSocket) sendMsg(addr, data []byte) (int, error) {
-	result, err := s.client.SendMsg2(context.Background(), addr, data, nil, 0)
+func (s *DatagramSocket) sendMsg(addr *net.SocketAddress, data []byte) (int, error) {
+	result, err := s.client.SendMsg(context.Background(), addr, data, socket.SendControlData{}, 0)
 	if err != nil {
 		return 0, err
 	}
@@ -368,13 +369,15 @@ func (s *DatagramSocket) sendMsg(addr, data []byte) (int, error) {
 
 // SendMsg implements roughly the sendmsg "system call". Its signature resembles
 // that of syscall.Sendmsg on other platforms.
-func (s *DatagramSocket) SendMsg(b []byte, addr string, port int) (int, error) {
-	var addrBuf [mxnet.SockaddrLen]byte
-	n, err := mxnet.EncodeSockaddr(addrBuf[:], mxnet.Addr(addr), port, 0)
-	if err != nil {
-		return 0, err
+func (s *DatagramSocket) SendMsg(b []byte, addr net.SocketAddress) (int, error) {
+	use := &addr
+	switch addr.Which() {
+	case net.SocketAddressIpv4:
+	case net.SocketAddressIpv6:
+	default:
+		use = nil
 	}
-	return s.sendMsg(addrBuf[:n], b)
+	return s.sendMsg(use, b)
 }
 
 // Close implements fdio.FDIO.
@@ -412,22 +415,22 @@ func (s *StreamSocket) Clone() (fdio.FDIO, error) {
 }
 
 // Bind implements Socket.
-func (s *StreamSocket) Bind(addr []byte) error {
+func (s *StreamSocket) Bind(addr net.SocketAddress) error {
 	return bind(&s.client, addr)
 }
 
 // Connect implements Socket.
-func (s *StreamSocket) Connect(addr []byte) error {
+func (s *StreamSocket) Connect(addr net.SocketAddress) error {
 	return connect(&s.client, addr)
 }
 
 // GetPeerName implements Socket.
-func (s *StreamSocket) GetPeerName() (mxnet.Addr, uint16, error) {
+func (s *StreamSocket) GetPeerName() (net.SocketAddress, error) {
 	return getPeerName(&s.client)
 }
 
 // GetSockName implements Socket.
-func (s *StreamSocket) GetSockName() (mxnet.Addr, uint16, error) {
+func (s *StreamSocket) GetSockName() (net.SocketAddress, error) {
 	return getSockName(&s.client)
 }
 

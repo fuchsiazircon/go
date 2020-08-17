@@ -8,6 +8,8 @@ import (
 	"context"
 	"syscall"
 	"syscall/zx/mxnet"
+	fidlNet "syscall/zx/net"
+	"syscall/zx/posix/socket"
 )
 
 func (a *UDPAddr) encode() ([]byte, error) {
@@ -16,21 +18,25 @@ func (a *UDPAddr) encode() ([]byte, error) {
 	return b, err
 }
 
-func (a *UDPAddr) family() int {
+func (a *UDPAddr) domain() socket.Domain {
 	if a == nil || len(a.IP) <= IPv4len {
-		return syscall.AF_INET
+		return socket.DomainIpv4
 	}
 	if a.IP.To4() != nil {
-		return syscall.AF_INET
+		return socket.DomainIpv4
 	}
-	return syscall.AF_INET6
+	return socket.DomainIpv6
 }
 
-func (a *UDPAddr) sockaddr(family int) (addr mxnet.Addr, port int, zone uint32, err error) {
+func (a *UDPAddr) family() int {
+	return domainToFamily(a.domain())
+}
+
+func (a *UDPAddr) sockaddr(domain socket.Domain) (addr fidlNet.SocketAddress, err error) {
 	if a == nil {
-		return "", 0, 0, nil
+		return fidlNet.SocketAddressWithIpv4(fidlNet.Ipv4SocketAddress{}), nil
 	}
-	return ipToSockaddr(family, a.IP, a.Port, a.Zone)
+	return ipToSockaddr(domain, a.IP, a.Port, a.Zone)
 }
 
 func (c *UDPConn) readFrom(b []byte) (n int, addr *UDPAddr, err error) {
@@ -70,14 +76,11 @@ func (c *UDPConn) writeMsg(b, oob []byte, addr *UDPAddr) (n, oobn int, err error
 		return n, 0, err
 	}
 	{
-		addr, port, zone, err := addr.sockaddr(c.fd.family)
+		addr, err := addr.sockaddr(familyToDomain(c.fd.family))
 		if err != nil {
 			return 0, 0, err
 		}
-		if zone != 0 {
-			return 0, 0, syscall.EFUCHSIA
-		}
-		n, err = c.fd.sendMsg(b, string(addr), port)
+		n, err = c.fd.sendMsg(b, addr)
 		return n, 0, err
 	}
 }
