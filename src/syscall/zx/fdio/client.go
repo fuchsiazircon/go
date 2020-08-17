@@ -1,3 +1,5 @@
+// +build fuchsia
+
 package fdio
 
 import (
