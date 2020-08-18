@@ -19,6 +19,23 @@
     },
     {
       "key": {
+        "uuid": "8965fcbe_90febd50",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 14
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5100
+      },
+      "writtenOn": "2020-08-18T22:24:38Z",
+      "side": 1,
+      "message": "Replying to a subset of the comments",
+      "revId": "e70f7f55b7fd7c9fd0ad8649b0082ef46ab1724d",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "f54e3176_fbeb906a",
         "filename": "api/fuchsia.txt",
         "patchSetId": 14
@@ -30,6 +47,24 @@
       "writtenOn": "2020-08-18T19:45:58Z",
       "side": 1,
       "message": "this file should be deleted in the parent commit, shouldn\u0027t it?",
+      "revId": "e70f7f55b7fd7c9fd0ad8649b0082ef46ab1724d",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "905dd409_8579399d",
+        "filename": "api/fuchsia.txt",
+        "patchSetId": 14
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5100
+      },
+      "writtenOn": "2020-08-18T22:24:38Z",
+      "side": 1,
+      "message": "It was deleted and re-added here. The file is needed so long as we have syscall APIs that are not defined under a build tag",
+      "parentUuid": "f54e3176_fbeb906a",
       "revId": "e70f7f55b7fd7c9fd0ad8649b0082ef46ab1724d",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
       "unresolved": true
@@ -65,6 +100,24 @@
       "side": 1,
       "message": "strong +1",
       "parentUuid": "5b70b443_158c78f6",
+      "revId": "e70f7f55b7fd7c9fd0ad8649b0082ef46ab1724d",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d39637d6_4da86c08",
+        "filename": "src/syscall/zx/fidl/interface.go",
+        "patchSetId": 14
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 5100
+      },
+      "writtenOn": "2020-08-18T22:24:38Z",
+      "side": 1,
+      "message": "syscall/zx/fidl\u0027s exported interfaces use zx.HandleDisposition so we depend on that part of the package, unless we export a different type in the fidl interface which I don\u0027t think we want to do.\n\nI spent a bunch of time going down this route before realizing this (see //fuchsia-review.googlesource.com/c/third_party/go/+/418342) -- I think it otherwise could work but you end up redefining quite a lot of stuff",
+      "parentUuid": "11bf2a62_ec971d82",
       "revId": "e70f7f55b7fd7c9fd0ad8649b0082ef46ab1724d",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
       "unresolved": true
