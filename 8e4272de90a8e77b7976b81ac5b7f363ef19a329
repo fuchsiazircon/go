@@ -16,6 +16,23 @@
       "revId": "8e4272de90a8e77b7976b81ac5b7f363ef19a329",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "9204d4e6_a13758f8",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 32184
+      },
+      "writtenOn": "2020-08-18T16:05:40Z",
+      "side": 1,
+      "message": "Waiting on https://fuchsia-review.googlesource.com/c/third_party/go/+/417054 that is changing the building for host strategy.",
+      "revId": "8e4272de90a8e77b7976b81ac5b7f363ef19a329",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
     }
   ]
 }
