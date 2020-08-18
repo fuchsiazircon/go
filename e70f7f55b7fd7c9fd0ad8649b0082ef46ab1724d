@@ -16,6 +16,29 @@
       "revId": "e70f7f55b7fd7c9fd0ad8649b0082ef46ab1724d",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "08ebd8e0_c19cd60a",
+        "filename": "src/syscall/zx/fidl/zx_fuchsia.go",
+        "patchSetId": 14
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 31168
+      },
+      "writtenOn": "2020-08-18T19:40:50Z",
+      "side": 1,
+      "message": "nit: should these be package prefixed for clarity? e.g.\n\nzxHandleClose\nzxHandleReplace\nzxwaitWithRetry",
+      "range": {
+        "startLine": 16,
+        "startChar": 4,
+        "endLine": 16,
+        "endChar": 15
+      },
+      "revId": "e70f7f55b7fd7c9fd0ad8649b0082ef46ab1724d",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
     }
   ]
 }
