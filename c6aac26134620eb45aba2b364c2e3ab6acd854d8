@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "87cbca71_84f2b12d",
+        "filename": "src/syscall/zx/fidl/interface.go",
+        "patchSetId": 13
+      },
+      "lineNbr": 33,
+      "author": {
+        "id": 5100
+      },
+      "writtenOn": "2020-08-18T19:36:42Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b943bc5b_de9dfb0e",
+      "range": {
+        "startLine": 33,
+        "startChar": 16,
+        "endLine": 33,
+        "endChar": 26
+      },
+      "revId": "c6aac26134620eb45aba2b364c2e3ab6acd854d8",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "569612fb_b7672c54",
         "filename": "src/syscall/zx/fidl/zx_fuchsia.go",
         "patchSetId": 13
@@ -42,6 +66,24 @@
     },
     {
       "key": {
+        "uuid": "7dde6e5f_9e21620d",
+        "filename": "src/syscall/zx/fidl/zx_fuchsia.go",
+        "patchSetId": 13
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 5100
+      },
+      "writtenOn": "2020-08-18T19:36:42Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "569612fb_b7672c54",
+      "revId": "c6aac26134620eb45aba2b364c2e3ab6acd854d8",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "ec28f30d_77d6b1b8",
         "filename": "src/syscall/zx/zxwait/stub.go",
         "patchSetId": 13
@@ -56,6 +98,24 @@
       "revId": "c6aac26134620eb45aba2b364c2e3ab6acd854d8",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7a1e0585_5284b4d5",
+        "filename": "src/syscall/zx/zxwait/stub.go",
+        "patchSetId": 13
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 5100
+      },
+      "writtenOn": "2020-08-18T19:36:42Z",
+      "side": 1,
+      "message": "Get this error without it:\n\n2020/08/18 12:56:32 syscall/zx/zxwait: no buildable Go source files in /usr/local/google/home/bprosnitz/fuchsia/out/default/host-tools/goroot/src/syscall/zx/zxwait\n\nI noticed that the same file was added to syscall/zx/fidl earlier.",
+      "parentUuid": "ec28f30d_77d6b1b8",
+      "revId": "c6aac26134620eb45aba2b364c2e3ab6acd854d8",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
     }
   ]
 }
