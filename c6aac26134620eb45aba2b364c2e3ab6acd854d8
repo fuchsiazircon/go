@@ -116,6 +116,24 @@
       "revId": "c6aac26134620eb45aba2b364c2e3ab6acd854d8",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "1669d139_46613538",
+        "filename": "src/syscall/zx/zxwait/stub.go",
+        "patchSetId": 13
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 30935
+      },
+      "writtenOn": "2020-08-18T19:45:58Z",
+      "side": 1,
+      "message": "Why is this package being included on non-fuchsia? Something is still not right.\n\nalso if we still have syscall/zx/fidl/stub.go we should remove it.",
+      "parentUuid": "7a1e0585_5284b4d5",
+      "revId": "c6aac26134620eb45aba2b364c2e3ab6acd854d8",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
     }
   ]
 }
