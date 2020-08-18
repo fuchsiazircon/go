@@ -19,6 +19,23 @@
     },
     {
       "key": {
+        "uuid": "5b70b443_158c78f6",
+        "filename": "src/syscall/zx/fidl/interface.go",
+        "patchSetId": 14
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 31168
+      },
+      "writtenOn": "2020-08-18T19:43:43Z",
+      "side": 1,
+      "message": "Would it be worthwhile to also create local types for the various `zx.T` we depend on, so as to remove this dependency here, and instead push it to zx_fuchsia.go? For instance, define\n\n```\ntype zxHandleDisposition zx.HandleDisposition\n```\n\nand in `zx_notfuchsia.go` define\n\n```\ntype zxHandleDisposition struct{}\n```",
+      "revId": "e70f7f55b7fd7c9fd0ad8649b0082ef46ab1724d",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "08ebd8e0_c19cd60a",
         "filename": "src/syscall/zx/fidl/zx_fuchsia.go",
         "patchSetId": 14
