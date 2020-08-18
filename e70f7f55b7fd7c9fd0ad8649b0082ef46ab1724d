@@ -71,6 +71,24 @@
     },
     {
       "key": {
+        "uuid": "7d50f573_425b4b50",
+        "filename": "api/fuchsia.txt",
+        "patchSetId": 14
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 30935
+      },
+      "writtenOn": "2020-08-18T23:59:25Z",
+      "side": 1,
+      "message": "no, this file was not deleted.\n\ni understand it\u0027s needed, but i think it wasn\u0027t done correctly.",
+      "parentUuid": "905dd409_8579399d",
+      "revId": "e70f7f55b7fd7c9fd0ad8649b0082ef46ab1724d",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "5b70b443_158c78f6",
         "filename": "src/syscall/zx/fidl/interface.go",
         "patchSetId": 14
@@ -118,6 +136,24 @@
       "side": 1,
       "message": "syscall/zx/fidl\u0027s exported interfaces use zx.HandleDisposition so we depend on that part of the package, unless we export a different type in the fidl interface which I don\u0027t think we want to do.\n\nI spent a bunch of time going down this route before realizing this (see //fuchsia-review.googlesource.com/c/third_party/go/+/418342) -- I think it otherwise could work but you end up redefining quite a lot of stuff",
       "parentUuid": "11bf2a62_ec971d82",
+      "revId": "e70f7f55b7fd7c9fd0ad8649b0082ef46ab1724d",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "48a5feec_c13772a2",
+        "filename": "src/syscall/zx/fidl/interface.go",
+        "patchSetId": 14
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 30935
+      },
+      "writtenOn": "2020-08-18T23:59:25Z",
+      "side": 1,
+      "message": "I\u0027m still in favor. Exporting empty types on non-fuchsia seems better than exporting lies.",
+      "parentUuid": "d39637d6_4da86c08",
       "revId": "e70f7f55b7fd7c9fd0ad8649b0082ef46ab1724d",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
       "unresolved": true
