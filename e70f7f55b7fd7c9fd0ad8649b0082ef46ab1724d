@@ -71,6 +71,29 @@
     },
     {
       "key": {
+        "uuid": "00f098e8_a3491e45",
+        "filename": "src/syscall/zx/fidl/zx_fuchsia.go",
+        "patchSetId": 14
+      },
+      "lineNbr": 8,
+      "author": {
+        "id": 30935
+      },
+      "writtenOn": "2020-08-18T20:24:21Z",
+      "side": 1,
+      "message": "this comment is odd since we\u0027ve removed the faked out syscalls. it\u0027s also weird to name host tests here; the correct language would be \"not fuchsia\".",
+      "range": {
+        "startLine": 6,
+        "startChar": 12,
+        "endLine": 8,
+        "endChar": 0
+      },
+      "revId": "e70f7f55b7fd7c9fd0ad8649b0082ef46ab1724d",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "08ebd8e0_c19cd60a",
         "filename": "src/syscall/zx/fidl/zx_fuchsia.go",
         "patchSetId": 14
