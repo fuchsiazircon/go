@@ -1,0 +1,61 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "b943bc5b_de9dfb0e",
+        "filename": "src/syscall/zx/fidl/interface.go",
+        "patchSetId": 13
+      },
+      "lineNbr": 33,
+      "author": {
+        "id": 30935
+      },
+      "writtenOn": "2020-08-18T16:02:39Z",
+      "side": 1,
+      "message": "nit: newChannel\n\nchannelClose makes sense because it\u0027s nominally a method, but this is a free function",
+      "range": {
+        "startLine": 33,
+        "startChar": 16,
+        "endLine": 33,
+        "endChar": 26
+      },
+      "revId": "c6aac26134620eb45aba2b364c2e3ab6acd854d8",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "569612fb_b7672c54",
+        "filename": "src/syscall/zx/fidl/zx_fuchsia.go",
+        "patchSetId": 13
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 30935
+      },
+      "writtenOn": "2020-08-18T16:02:39Z",
+      "side": 1,
+      "message": "this has different semantics. i bet you need to pass a pointer\n\ninstead of writing these functions this way, try writing\n\nvar handleClose \u003d zx.Handle.Close",
+      "revId": "c6aac26134620eb45aba2b364c2e3ab6acd854d8",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ec28f30d_77d6b1b8",
+        "filename": "src/syscall/zx/zxwait/stub.go",
+        "patchSetId": 13
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 30935
+      },
+      "writtenOn": "2020-08-18T16:02:39Z",
+      "side": 1,
+      "message": "why? this package should not need to build in not-fuchsia, right?",
+      "revId": "c6aac26134620eb45aba2b364c2e3ab6acd854d8",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    }
+  ]
+}
