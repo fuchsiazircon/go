@@ -6,7 +6,6 @@ package fidl
 
 import (
 	"sync"
-	"syscall/zx"
 )
 
 // ServiceRequest is an abstraction over a FIDL interface request which is
@@ -16,13 +15,13 @@ type ServiceRequest interface {
 	Name() string
 
 	// ToChannel returns the underlying channel of the ServiceRequest.
-	ToChannel() zx.Channel
+	ToChannel() zxChannel
 }
 
 // InterfaceRequest is a wrapper type around a channel and represents the server side
 // of a FIDL interface, to be sent to a server as a request.
 type InterfaceRequest struct {
-	zx.Channel
+	zxChannel
 }
 
 // NewInterfaceRequest generates two sides of a channel with one layer of
@@ -30,11 +29,11 @@ type InterfaceRequest struct {
 // the two sides of the channel represent the interface request and the client
 // side of the interface (the proxy). It returns an error on failure.
 func NewInterfaceRequest() (InterfaceRequest, *ChannelProxy, error) {
-	h0, h1, err := newChannel(0)
+	h0, h1, err := newZxChannel(0)
 	if err != nil {
 		return InterfaceRequest{}, nil, err
 	}
-	return InterfaceRequest{Channel: h0}, &ChannelProxy{Channel: h1}, nil
+	return InterfaceRequest{zxChannel: h0}, &ChannelProxy{zxChannel: h1}, nil
 }
 
 // Proxy represents the client side of a FIDL interface.
@@ -50,7 +49,7 @@ type DispatchArgs struct {
 	Ctx         Context
 	Ordinal     uint64
 	Bytes       []byte
-	HandleInfos []zx.HandleInfo
+	HandleInfos []zxHandleInfo
 }
 
 // Stub represents a generated type which wraps the server-side implementation of a
@@ -71,16 +70,16 @@ type Stub interface {
 type readResult struct {
 	header      MessageHeader
 	objBytes    []byte          // decoded bytes (excluding header)
-	handleInfos []zx.HandleInfo // decoded handles
+	handleInfos []zxHandleInfo // decoded handles
 	// full objects retreived from the byte and handles pool to be returned to the pool.
 	poolBytes       []byte
-	poolHandleInfos []zx.HandleInfo
+	poolHandleInfos []zxHandleInfo
 }
 
 // ChannelProxy a Proxy that is backed by a channel.
 type ChannelProxy struct {
 	// Channel is the underlying channel endpoint for this interface.
-	zx.Channel
+	zxChannel
 
 	mu struct {
 		sync.Mutex
@@ -109,7 +108,7 @@ var _ Proxy = &ChannelProxy{}
 
 // IsValid returns true if the underlying channel is a valid handle.
 func (p *ChannelProxy) IsValid() bool {
-	return p.Channel.Handle().IsValid()
+	return zxHandle(p.zxChannel) != zxHandleInvalid
 }
 
 // Send sends the request over the channel with the specified ordinal
@@ -120,7 +119,7 @@ func (p *ChannelProxy) Send(ordinal uint64, req Message) error {
 	err := p.send(0, ordinal, req)
 	if err != nil {
 		// TODO: do something with this error?
-		_ = channelClose(&p.Channel)
+		_ = zxChannelClose(&p.zxChannel)
 	}
 	return err
 }
@@ -132,7 +131,7 @@ func (p *ChannelProxy) send(txid uint32, ordinal uint64, req Message) error {
 	reqHeader.Ordinal = ordinal
 
 	respb := messageBytesPool.Get().([]byte)
-	resphd := messageHandleDispositionsPool.Get().([]zx.HandleDisposition)
+	resphd := messageHandleDispositionsPool.Get().([]zxHandleDisposition)
 
 	defer messageBytesPool.Put(respb)
 	defer messageHandleDispositionsPool.Put(resphd)
@@ -143,9 +142,9 @@ func (p *ChannelProxy) send(txid uint32, ordinal uint64, req Message) error {
 	}
 
 	// Write the encoded bytes to the channel.
-	return withRetry(func() error {
-		return channelWriteEtc(&p.Channel, respb[:nb], resphd[:nh], 0)
-	}, *p.Channel.Handle(), zx.SignalChannelWritable, zx.SignalChannelPeerClosed)
+	return zxwaitWithRetry(func() error {
+		return zxChannelWriteEtc(&p.zxChannel, respb[:nb], resphd[:nh], 0)
+	}, zxHandle(p.zxChannel), zxSignalChannelWritable, zxSignalChannelPeerClosed)
 }
 
 // Recv waits for an event and writes the response into the response.
@@ -155,7 +154,7 @@ func (p *ChannelProxy) Recv(ordinal uint64, resp Message, gen_ordinal ...uint64)
 	err := p.recv(0, ordinal, resp, gen_ordinal...)
 	if err != nil {
 		// TODO: do something with this error?
-		_ = channelClose(&p.Channel)
+		_ = zxChannelClose(&p.zxChannel)
 	}
 	return err
 }
@@ -183,13 +182,13 @@ func (res *readResult) consume(ordinal uint64, resp Message, gen_ordinal ...uint
 	return err
 }
 
-func (p *ChannelProxy) read(header *MessageHeader, poolBytes []byte, poolHandleInfos []zx.HandleInfo) ([]byte, []zx.HandleInfo, error) {
+func (p *ChannelProxy) read(header *MessageHeader, poolBytes []byte, poolHandleInfos []zxHandleInfo) ([]byte, []zxHandleInfo, error) {
 	var nb, nh uint32
-	if err := withRetry(func() error {
+	if err := zxwaitWithRetry(func() error {
 		var err error
-		nb, nh, err = channelReadEtc(&p.Channel, poolBytes[:], poolHandleInfos[:], 0)
+		nb, nh, err = zxChannelReadEtc(&p.zxChannel, poolBytes[:], poolHandleInfos[:], 0)
 		return err
-	}, *p.Channel.Handle(), zx.SignalChannelReadable, zx.SignalChannelPeerClosed); err != nil {
+	}, zxHandle(p.zxChannel), zxSignalChannelReadable, zxSignalChannelPeerClosed); err != nil {
 		return nil, nil, err
 	}
 	objBytes := poolBytes[:nb]
@@ -245,7 +244,7 @@ func (p *ChannelProxy) recv(txid uint32, ordinal uint64, resp Message, gen_ordin
 		p.mu.readerElected = true
 
 		poolBytes := messageBytesPool.Get().([]byte)
-		poolHandleInfos := messageHandleInfosPool.Get().([]zx.HandleInfo)
+		poolHandleInfos := messageHandleInfosPool.Get().([]zxHandleInfo)
 		var header MessageHeader
 		if err := func() error {
 			p.mu.Unlock()
@@ -336,7 +335,7 @@ func (p *ChannelProxy) Call(ordinal uint64, req Message, resp Message, gen_ordin
 	}()
 	if err != nil {
 		// TODO: do something with this error?
-		_ = channelClose(&p.Channel)
+		_ = zxChannelClose(&p.zxChannel)
 	}
 	return err
 }

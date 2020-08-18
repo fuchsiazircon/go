@@ -8,7 +8,6 @@ import (
 	"encoding/binary"
 	"math"
 	"reflect"
-	"syscall/zx"
 )
 
 const (
@@ -25,14 +24,14 @@ var (
 	// TODO(mknyszek): Add support here for process, thread, job, resource,
 	// interrupt, eventpair, fifo, guest, and time once these are actually
 	// supported in the Go runtime.
-	handleType           reflect.Type = reflect.TypeOf(zx.Handle(0))
-	channelType                       = reflect.TypeOf(zx.Channel(0))
-	logType                           = reflect.TypeOf(zx.Log(0))
-	portType                          = reflect.TypeOf(zx.Port(0))
-	vmoType                           = reflect.TypeOf(zx.VMO(0))
-	eventType                         = reflect.TypeOf(zx.Event(0))
-	socketType                        = reflect.TypeOf(zx.Socket(0))
-	vmarType                          = reflect.TypeOf(zx.VMAR(0))
+	handleType           reflect.Type = reflect.TypeOf(zxHandle(0))
+	channelType                       = reflect.TypeOf(zxChannel(0))
+	logType                           = reflect.TypeOf(zxLog(0))
+	portType                          = reflect.TypeOf(zxPort(0))
+	vmoType                           = reflect.TypeOf(zxVMO(0))
+	eventType                         = reflect.TypeOf(zxEvent(0))
+	socketType                        = reflect.TypeOf(zxSocket(0))
+	vmarType                          = reflect.TypeOf(zxVMAR(0))
 	interfaceRequestType              = reflect.TypeOf(InterfaceRequest{})
 	proxyType                         = reflect.TypeOf(ChannelProxy{})
 )
@@ -77,7 +76,7 @@ type encoder struct {
 	// handleDispositions are the handle dispositions discovered when traversing
 	// the FIDL data structure. They are referenced from within the serialized
 	// data structure in buffer.
-	handleDispositions []zx.HandleDisposition
+	handleDispositions []zxHandleDisposition
 }
 
 // Allocate a new out of line object of the specified size for encoding.
@@ -120,7 +119,7 @@ type decoder struct {
 
 	// handleInfos represents the input untyped handles we're decoding.
 	// These objects contain additional information on rights.
-	handleInfos []zx.HandleInfo
+	handleInfos []zxHandleInfo
 }
 
 // Allocate a new out of line object of the specified size for decoding.

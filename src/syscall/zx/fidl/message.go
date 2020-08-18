@@ -6,15 +6,13 @@ package fidl
 
 import (
 	"sync"
-
-	"syscall/zx"
 )
 
 // messageBytesPool is a pool of buffers that can fit the data part of any
 // FIDL message.
 var messageBytesPool = sync.Pool{
 	New: func() interface{} {
-		return make([]byte, zx.ChannelMaxMessageBytes)
+		return make([]byte, zxChannelMaxMessageBytes)
 	},
 }
 
@@ -22,7 +20,7 @@ var messageBytesPool = sync.Pool{
 // for a FIDL message.
 var messageHandleInfosPool = sync.Pool{
 	New: func() interface{} {
-		return make([]zx.HandleInfo, zx.ChannelMaxMessageHandles)
+		return make([]zxHandleInfo, zxChannelMaxMessageHandles)
 	},
 }
 
@@ -30,14 +28,14 @@ var messageHandleInfosPool = sync.Pool{
 // for a FIDL message.
 var messageHandleDispositionsPool = sync.Pool{
 	New: func() interface{} {
-		return make([]zx.HandleDisposition, zx.ChannelMaxMessageHandles)
+		return make([]zxHandleDisposition, zxChannelMaxMessageHandles)
 	},
 }
 
 // MarshalHeaderThenMessage marshals a transactional message
 // (see https://fuchsia.googlesource.com/fuchsia/+/master/docs/development/languages/fidl/reference/wire-format/README.md#messages-for-transactions).
 // It marshals a `MessageHeader`, optionally followed by a `Message` (body).
-func MarshalHeaderThenMessage(header *MessageHeader, body Message, data []byte, handleDispositions []zx.HandleDisposition) (int, int, error) {
+func MarshalHeaderThenMessage(header *MessageHeader, body Message, data []byte, handleDispositions []zxHandleDisposition) (int, int, error) {
 	hnb, _, err := Marshal(header, data, nil)
 	if err != nil {
 		return 0, 0, err
@@ -55,7 +53,7 @@ func MarshalHeaderThenMessage(header *MessageHeader, body Message, data []byte, 
 // UnmarshalHeaderThenMessage unmarshals a transactional message
 // (see https://fuchsia.googlesource.com/fuchsia/+/master/docs/development/languages/fidl/reference/wire-format/README.md#messages-for-transactions).
 // It unmarshals a `MessageHeader`, optionally followed by a `Message` (body).
-func UnmarshalHeaderThenMessage(data []byte, handleInfos []zx.HandleInfo, header *MessageHeader, body Message) error {
+func UnmarshalHeaderThenMessage(data []byte, handleInfos []zxHandleInfo, header *MessageHeader, body Message) error {
 	hnb, _, err := Unmarshal(data, nil, header)
 	if err != nil {
 		return err

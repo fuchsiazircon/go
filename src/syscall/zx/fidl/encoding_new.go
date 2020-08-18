@@ -11,7 +11,6 @@ import (
 	"strconv"
 	"strings"
 	"sync"
-	"syscall/zx"
 	"syscall/zx/util/unsafevalue"
 	"unicode/utf8"
 	"unsafe"
@@ -92,12 +91,12 @@ func (m *lazyMarshaler) unmarshal(ctx MarshalerContext, in *decoder, offset int,
 }
 
 // Marshal marshals (or encodes) a message into the data and handles slices.
-func Marshal(message Message, data []byte, handleDispositions []zx.HandleDisposition) (int, int, error) {
+func Marshal(message Message, data []byte, handleDispositions []zxHandleDisposition) (int, int, error) {
 	return MarshalWithContext(newCtx(), message, data, handleDispositions)
 }
 
 // Marshal marshals (or encodes) a message into the data and handles slices.
-func MarshalWithContext(ctx MarshalerContext, message Message, data []byte, handleDispositions []zx.HandleDisposition) (int, int, error) {
+func MarshalWithContext(ctx MarshalerContext, message Message, data []byte, handleDispositions []zxHandleDisposition) (int, int, error) {
 	// By construction, we know that message is a pointer to a struct since
 	// we only generate pointer receiver methods for top-level messages.
 	// Should one implement the interface differently, and call into this
@@ -120,12 +119,12 @@ func MarshalWithContext(ctx MarshalerContext, message Message, data []byte, hand
 
 // Unmarshal unmarshals (or decodes) into message using the data and handles
 // slices.
-func Unmarshal(data []byte, handleInfos []zx.HandleInfo, message Message) (int, int, error) {
+func Unmarshal(data []byte, handleInfos []zxHandleInfo, message Message) (int, int, error) {
 	return UnmarshalWithContext2(newCtx(), data, handleInfos, message)
 }
 
 // UnmarshalWithContext2 behaves identically to UnmarshalWithContext but takes a HandleInfo.
-func UnmarshalWithContext2(ctx MarshalerContext, data []byte, handleInfos []zx.HandleInfo, message Message) (int, int, error) {
+func UnmarshalWithContext2(ctx MarshalerContext, data []byte, handleInfos []zxHandleInfo, message Message) (int, int, error) {
 	// By construction, we know that message is a pointer to a struct since
 	// we only generate pointer receiver methods for top-level messages.
 	// Should one implement the interface differently, and call into this
@@ -151,15 +150,15 @@ func UnmarshalWithContext2(ctx MarshalerContext, data []byte, handleInfos []zx.H
 	return in.nextObject, len(handleInfos) - len(in.handleInfos), nil
 }
 
-func UnmarshalWithContext(ctx MarshalerContext, data []byte, handles []zx.Handle, message Message) (int, int, error) {
-	resphi := messageHandleInfosPool.Get().([]zx.HandleInfo)
+func UnmarshalWithContext(ctx MarshalerContext, data []byte, handles []zxHandle, message Message) (int, int, error) {
+	resphi := messageHandleInfosPool.Get().([]zxHandleInfo)
 	defer messageHandleInfosPool.Put(resphi)
 
 	for i, handle := range handles {
-		resphi[i] = zx.HandleInfo{
+		resphi[i] = zxHandleInfo{
 			Handle: handle,
-			Type:   zx.ObjectTypeNone,
-			Rights: zx.RightSameRights,
+			Type:   zxObjectTypeNone,
+			Rights: zxRightSameRights,
 		}
 	}
 
@@ -177,7 +176,7 @@ const tagMarshalerKind = "fidl"
 
 // These rights come from FTP-028
 // (all requests and interfaces have the same handle rights)
-const ProtocolRights = zx.RightTransfer | zx.RightWait | zx.RightInspect | zx.RightWrite | zx.RightRead | zx.RightSignal | zx.RightSignalPeer
+const ProtocolRights = zxRightTransfer | zxRightWait | zxRightInspect | zxRightWrite | zxRightRead | zxRightSignal | zxRightSignalPeer
 
 type tagKind int
 
@@ -412,33 +411,33 @@ func readKindTag(field reflect.StructField) (tagKind, error) {
 	}
 }
 
-func readHandleRightsAndSubtype(field reflect.StructField) (zx.Rights, zx.ObjectType, error) {
+func readHandleRightsAndSubtype(field reflect.StructField) (zxRights, zxObjectType, error) {
 	if !containsHandleType(field.Type) {
 		// Skip non-handle field types and don't return an error.
-		return zx.RightSameRights, zx.ObjectTypeNone, nil
+		return zxRightSameRights, zxObjectTypeNone, nil
 	}
 
 	// Read handle rights
 	val, ok := field.Tag.Lookup(tagHandleRights)
 	if !ok {
-		return zx.RightSameRights, zx.ObjectTypeNone, ErrUnspecifiedHandleRights
+		return zxRightSameRights, zxObjectTypeNone, ErrUnspecifiedHandleRights
 	}
 	rights, err := strconv.ParseInt(val, 0, 64)
 	if err != nil {
-		return zx.RightSameRights, zx.ObjectTypeNone, err
+		return zxRightSameRights, zxObjectTypeNone, err
 	}
-	convertedRights := zx.Rights(rights)
+	convertedRights := zxRights(rights)
 
 	// Read handle subtype
 	val, ok = field.Tag.Lookup(tagHandleSubtype)
 	if !ok {
-		return zx.RightSameRights, zx.ObjectTypeNone, ErrUnspecifiedHandleType
+		return zxRightSameRights, zxObjectTypeNone, ErrUnspecifiedHandleType
 	}
 	subtype, err := strconv.ParseInt(val, 0, 64)
 	if err != nil {
-		return zx.RightSameRights, zx.ObjectTypeNone, err
+		return zxRightSameRights, zxObjectTypeNone, err
 	}
-	convertedSubtype := zx.ObjectType(subtype)
+	convertedSubtype := zxObjectType(subtype)
 
 	return convertedRights, convertedSubtype, nil
 }
@@ -501,16 +500,16 @@ func readIntTag(field reflect.StructField, tagKey string) (int, error) {
 	return int(res), nil
 }
 
-func readHandleRightsTag(field reflect.StructField) (zx.Rights, error) {
+func readHandleRightsTag(field reflect.StructField) (zxRights, error) {
 	val, ok := field.Tag.Lookup(tagHandleRights)
 	if !ok {
-		return zx.RightSameRights, nil
+		return zxRightSameRights, nil
 	}
 	rights, err := strconv.ParseInt(val, 0, 64)
 	if err != nil {
-		return zx.RightSameRights, err
+		return zxRightSameRights, err
 	}
-	convertedRights := zx.Rights(rights)
+	convertedRights := zxRights(rights)
 	return convertedRights, nil
 }
 
@@ -581,7 +580,7 @@ func toUint64Map(values reflect.Value) map[uint64]struct{} {
 	return m
 }
 
-func createMarshalerForField(typ reflect.Type, bounds bounds, handleRights zx.Rights, handleSubtype zx.ObjectType) (Marshaler, error) {
+func createMarshalerForField(typ reflect.Type, bounds bounds, handleRights zxRights, handleSubtype zxObjectType) (Marshaler, error) {
 	if isHandleType(typ) {
 		nullable, _ := bounds.pop()
 		return mHandle{nullable: nullable != 0, rights: handleRights, subtype: handleSubtype}, nil
@@ -592,7 +591,7 @@ func createMarshalerForField(typ reflect.Type, bounds bounds, handleRights zx.Ri
 		return mInterface{
 			nullable: nullable != 0,
 			rights:   ProtocolRights,
-			subtype:  zx.ObjectTypeChannel}, nil
+			subtype:  zxObjectTypeChannel}, nil
 	}
 
 	if m, ok := typ.MethodByName("I_EnumValues"); ok {
@@ -693,7 +692,7 @@ func createMarshalerForField(typ reflect.Type, bounds bounds, handleRights zx.Ri
 	}
 }
 
-func createOptMarshalerForField(typ reflect.Type, bounds bounds, handleRights zx.Rights, handleSubtype zx.ObjectType) (Marshaler, error) {
+func createOptMarshalerForField(typ reflect.Type, bounds bounds, handleRights zxRights, handleSubtype zxObjectType) (Marshaler, error) {
 	m, err := createMarshalerForField(typ, bounds, handleRights, handleSubtype)
 	if err != nil {
 		return nil, err
@@ -1121,7 +1120,7 @@ func unmarshalEnvelopeUnknown(in *decoder, offset int) ([]byte, error) {
 		unusedHandles := in.handleInfos[:header.handleCount]
 		for i := range unusedHandles {
 			// Best effort.
-			_ = handleClose(&unusedHandles[i].Handle)
+			_ = zxHandleClose(&unusedHandles[i].Handle)
 		}
 		in.handleInfos = usedHandles
 	}
@@ -2085,8 +2084,8 @@ func (m mOptString) unmarshal(ctx MarshalerContext, in *decoder, offset int, v u
 
 type mHandle struct {
 	nullable bool
-	rights   zx.Rights
-	subtype  zx.ObjectType
+	rights   zxRights
+	subtype  zxObjectType
 }
 
 func (m mHandle) getMarshalSize(ctx MarshalerContext) int {
@@ -2103,34 +2102,34 @@ func (m mHandle) isOpt() bool {
 func (m mHandle) marshal(ctx MarshalerContext, v unsafevalue.Value, out *encoder, offset int) error {
 	// The underlying type of all the handles is a uint32, so we're
 	// safe calling Uint(). This will panic if that is no longer true.
-	raw := zx.Handle(v.Uint32())
-	if raw == zx.HandleInvalid {
+	raw := zxHandle(v.Uint32())
+	if raw == zxHandleInvalid {
 		if !m.isOpt() {
 			return ErrUnexpectedNullHandle
 		}
 		out.writeUint32(offset, noHandle)
 		return nil
 	}
-	out.handleDispositions = append(out.handleDispositions, zx.HandleDisposition{
-		Operation: zx.HandleOpMove,
+	out.handleDispositions = append(out.handleDispositions, zxHandleDisposition{
+		Operation: zxHandleOpMove,
 		Handle:    raw,
 		Type:      m.subtype,
 		Rights:    m.rights,
-		Result:    zx.ErrOk,
+		Result:    zxErrOk,
 	})
 	out.writeUint32(offset, handlePresent)
 	return nil
 }
 
-func (m mHandle) requiredRightsArePresent(actual zx.Rights) bool {
-	if m.rights == zx.RightSameRights {
+func (m mHandle) requiredRightsArePresent(actual zxRights) bool {
+	if m.rights == zxRightSameRights {
 		return true
 	}
-	return actual.SupersetOf(m.rights)
+	return zxRightsSupersetOf(actual, m.rights)
 }
 
-func (m mHandle) filterOutUnspecifiedRights(actual zx.Rights) zx.Rights {
-	if m.rights == zx.RightSameRights {
+func (m mHandle) filterOutUnspecifiedRights(actual zxRights) zxRights {
+	if m.rights == zxRightSameRights {
 		return actual
 	}
 	return actual & m.rights
@@ -2143,7 +2142,7 @@ func (m mHandle) unmarshal(ctx MarshalerContext, in *decoder, offset int, v unsa
 		if !m.isOpt() {
 			return ErrUnexpectedNullHandle
 		}
-		v.SetUint32(uint32(zx.HandleInvalid))
+		v.SetUint32(uint32(zxHandleInvalid))
 		return nil
 	case handlePresent:
 		if len(in.handleInfos) == 0 {
@@ -2159,13 +2158,13 @@ func (m mHandle) unmarshal(ctx MarshalerContext, in *decoder, offset int, v unsa
 		handle := handleInfo.Handle
 		reducedRights := m.filterOutUnspecifiedRights(handleInfo.Rights)
 		if handleInfo.Rights != reducedRights {
-			handle, err := handleReplace(handle, reducedRights)
+			handle, err := zxHandleReplace(handle, reducedRights)
 			if err != nil {
 				return newValueError(ErrUnableToReduceHandleRights, handle)
 			}
 		}
 
-		if m.subtype != zx.ObjectTypeNone && m.subtype != handleInfo.Type {
+		if m.subtype != zxObjectTypeNone && m.subtype != handleInfo.Type {
 			return newExpectError(ErrIncorrectHandleType, m.subtype, handleInfo.Type)
 		}
 
@@ -2177,9 +2176,9 @@ func (m mHandle) unmarshal(ctx MarshalerContext, in *decoder, offset int, v unsa
 }
 
 // An interface is represented by a Proxy, whose first field is
-// a zx.Channel, and we can just marshal that. Same goes for an
+// a zxChannel, and we can just marshal that. Same goes for an
 // interface request, which is just an InterfaceRequest whose
-// first field is a zx.Channel.
+// first field is a zxChannel.
 type mInterface mHandle
 
 func (m mInterface) getMarshalSize(ctx MarshalerContext) int {

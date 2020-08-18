@@ -8,32 +8,105 @@
 
 package fidl
 
-import "syscall/zx"
+type zxHandle uint32
+type zxHandleOp uint32
+type zxObjectType uint32
+type zxRights uint32
+type zxStatus int32
+type zxSignals uint32
 
-func handleClose(handle *zx.Handle) error {
-	panic("handle close only supported on fuchsia")
+func zxHandleClose(h *zxHandle) error {
+	panic("handle close not implemented")
+}
+func zxHandleReplace(h zxHandle, rights zxRights) (zxHandle, error) {
+	panic("handle replace not implemented")
 }
 
-func handleReplace(handle zx.Handle, rights zx.Rights) (zx.Handle, error) {
-	panic("handle replace only supported on fuchsia")
+const zxHandleInvalid = zxHandle(0)
+
+type zxHandleInfo struct {
+	Handle zxHandle
+	Type   zxObjectType
+	Rights zxRights
+	Unused uint32
 }
 
-func newChannel(flags uint32) (zx.Channel, zx.Channel, error) {
-	panic("channel new only supported on fuchsia")
+type zxHandleDisposition struct {
+	Operation zxHandleOp
+	Handle    zxHandle
+	Type      zxObjectType
+	Rights    zxRights
+	Result    zxStatus
 }
 
-func channelClose(channel *zx.Channel) error {
-	panic("channel close only supported on fuchsia")
+const (
+	zxHandleOpMove = iota
+	zxHandleOpDuplicate
+)
+
+const zxErrOk = 0
+
+type zxChannel zxHandle
+
+func newZxChannel(flags uint32) (zxChannel, zxChannel, error) {
+	panic("new channel not implemented")
+}
+func zxChannelClose(c *zxChannel) error {
+	panic("channel close not implemented")
+}
+func zxChannelReadEtc(c *zxChannel, b []byte, hi []zxHandleInfo, flags uint32) (uint32, uint32, error) {
+	panic("channel read etc not implemented")
+}
+func zxChannelWriteEtc(c *zxChannel, b []byte, hd []zxHandleDisposition, flags uint32) error {
+	panic("channel write etc not implemented")
 }
 
-func channelReadEtc(channel *zx.Channel, data []byte, handleInfos []zx.HandleInfo, flags uint32) (numBytes, numHandles uint32, _ error) {
-	panic("channel read etc only supported on fuchsia")
+const zxChannelMaxMessageBytes = 65536
+const zxChannelMaxMessageHandles = 64
+
+type zxLog zxHandle
+type zxPort zxHandle
+type zxVMO zxHandle
+type zxEvent zxHandle
+type zxSocket zxHandle
+type zxVMAR zxHandle
+
+const (
+	zxObjectTypeNone = zxObjectType(iota)
+	zxObjectTypeChannel
+)
+
+const (
+	_ =  zxRights(1 << iota)
+	zxRightTransfer
+	zxRightWait
+	zxRightInspect
+	zxRightWrite
+	zxRightRead
+	zxRightSignal
+	zxRightSignalPeer
+	zxRightSameRights
+)
+
+func zxRightsSubtract(a, b zxRights) zxRights {
+	if a == zxRightSameRights || b == zxRightSameRights {
+		panic("subtraction doesn't make sense for zx.RightSameRights")
+	}
+	return a &^ b
+}
+func zxRightsStrictSupersetOf(a, b zxRights) bool {
+	return zxRightsSubtract(a, b) != 0 && zxRightsSubtract(b, a) == 0
+}
+func zxRightsSupersetOf(a, b zxRights) bool {
+	return zxRightsStrictSupersetOf(a, b) || a == b
 }
 
-func channelWriteEtc(channel *zx.Channel, data []byte, handleDispositions []zx.HandleDisposition, flags uint32) error {
-	panic("channel write etc only supported on fuchsia")
-}
+const (
+	zxSignalChannelWritable = (1 << iota)
+	zxSignalChannelReadable
+	zxSignalChannelPeerClosed
+)
 
-func withRetry(fn func() error, handle zx.Handle, ready, closed zx.Signals) error {
-	return fn()
+func zxwaitWithRetry(fn func() error, handle zxHandle, ready, closed zxSignals) error {
+	panic("zxwait with retry not implemented")
 }
