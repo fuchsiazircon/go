@@ -155,15 +155,16 @@ func UnmarshalWithContext(ctx MarshalerContext, data []byte, handles []zx.Handle
 	resphi := messageHandleInfosPool.Get().([]zx.HandleInfo)
 	defer messageHandleInfosPool.Put(resphi)
 
+	handleInfos := resphi[:len(handles)]
 	for i, handle := range handles {
-		resphi[i] = zx.HandleInfo{
+		handleInfos[i] = zx.HandleInfo{
 			Handle: handle,
 			Type:   zx.ObjectTypeNone,
 			Rights: zx.RightSameRights,
 		}
 	}
 
-	return UnmarshalWithContext2(ctx, data, resphi[:len(handles)], message)
+	return UnmarshalWithContext2(ctx, data, handleInfos, message)
 }
 
 const tagSizeV1 = "fidl_size_v1"
