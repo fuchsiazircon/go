@@ -87,6 +87,9 @@ func main() {
 		if err := dstFile.Close(); err != nil {
 			log.Fatal(err)
 		}
+		if err := srcFile.Close(); err != nil {
+			log.Fatal(err)
+		}
 		buf.WriteByte(' ')
 		buf.WriteString(src)
 	}
