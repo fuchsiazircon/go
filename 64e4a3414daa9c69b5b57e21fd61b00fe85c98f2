@@ -16,6 +16,24 @@
       "revId": "64e4a3414daa9c69b5b57e21fd61b00fe85c98f2",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8f7f3bda_6b0a578a",
+        "filename": "regen-fidl",
+        "patchSetId": 3
+      },
+      "lineNbr": 58,
+      "author": {
+        "id": 32184
+      },
+      "writtenOn": "2020-08-19T22:24:05Z",
+      "side": 0,
+      "message": "Done",
+      "parentUuid": "1dbe5883_dccdf52c",
+      "revId": "64e4a3414daa9c69b5b57e21fd61b00fe85c98f2",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
     }
   ]
 }
