@@ -89,6 +89,24 @@
     },
     {
       "key": {
+        "uuid": "ce00953b_c74c889f",
+        "filename": "api/fuchsia.txt",
+        "patchSetId": 14
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5100
+      },
+      "writtenOn": "2020-08-19T18:21:38Z",
+      "side": 1,
+      "message": "This should now be fixed.",
+      "parentUuid": "7d50f573_425b4b50",
+      "revId": "e70f7f55b7fd7c9fd0ad8649b0082ef46ab1724d",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "5b70b443_158c78f6",
         "filename": "src/syscall/zx/fidl/interface.go",
         "patchSetId": 14
@@ -221,6 +239,30 @@
       "revId": "e70f7f55b7fd7c9fd0ad8649b0082ef46ab1724d",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "60b2b9b9_cc17e284",
+        "filename": "src/syscall/zx/fidl/zx_fuchsia.go",
+        "patchSetId": 14
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 5100
+      },
+      "writtenOn": "2020-08-19T18:21:38Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "08ebd8e0_c19cd60a",
+      "range": {
+        "startLine": 16,
+        "startChar": 4,
+        "endLine": 16,
+        "endChar": 15
+      },
+      "revId": "e70f7f55b7fd7c9fd0ad8649b0082ef46ab1724d",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
     }
   ]
 }

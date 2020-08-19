@@ -134,6 +134,24 @@
       "revId": "c6aac26134620eb45aba2b364c2e3ab6acd854d8",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f437391a_9abfe298",
+        "filename": "src/syscall/zx/zxwait/stub.go",
+        "patchSetId": 13
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 5100
+      },
+      "writtenOn": "2020-08-19T18:21:38Z",
+      "side": 1,
+      "message": "Resolved in https://fuchsia-review.googlesource.com/c/third_party/go/+/418741",
+      "parentUuid": "1669d139_46613538",
+      "revId": "c6aac26134620eb45aba2b364c2e3ab6acd854d8",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
     }
   ]
 }
