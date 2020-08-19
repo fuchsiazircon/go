@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "1dbe5883_dccdf52c",
+        "filename": "regen-fidl",
+        "patchSetId": 3
+      },
+      "lineNbr": 58,
+      "author": {
+        "id": 30935
+      },
+      "writtenOn": "2020-08-19T15:57:55Z",
+      "side": 0,
+      "message": "restore this after rebase",
+      "revId": "64e4a3414daa9c69b5b57e21fd61b00fe85c98f2",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    }
+  ]
+}
