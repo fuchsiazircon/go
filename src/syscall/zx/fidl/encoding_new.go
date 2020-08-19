@@ -200,11 +200,11 @@ func (b bounds) pop() (int, []int) {
 }
 
 func nicefmt(typ reflect.Type) string {
-	if len(typ.Name()) == 0 {
-		return typ.Kind().String()
-	} else {
-		return typ.Name() + " (" + typ.Kind().String() + ")"
+	typKindName := typ.Kind().String()
+	if typName := typ.Name(); len(typName) != 0 {
+		return typName + " (" + typKindName + ")"
 	}
+	return typKindName
 }
 
 // Extracts a list of fields for struct, union, table types that can be used
@@ -1131,7 +1131,7 @@ func unmarshalEnvelopeUnknown(in *decoder, offset int) ([]byte, error) {
 	if err != nil {
 		return nil, err
 	}
-	unknownData := in.buffer[start : start+int(header.byteCount)]
+	unknownData := in.buffer[start:][:header.byteCount]
 
 	return unknownData, nil
 }
@@ -2038,7 +2038,7 @@ func (m mString) unmarshalWithUncheckedSize(in *decoder, v unsafevalue.Value, si
 	if err != nil {
 		return err
 	}
-	s := string(in.buffer[start : start+size])
+	s := string(in.buffer[start:][:size])
 	if !utf8.ValidString(s) {
 		return newValueError(ErrStringNotUTF8, v)
 	}
