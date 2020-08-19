@@ -209,7 +209,7 @@ func nicefmt(typ reflect.Type) string {
 
 // Extracts a list of fields for struct, union, table types that can be used
 // for iterating.
-// This skips the inital tag field.
+// This skips the initial tag field.
 func dataFields(typ reflect.Type) []reflect.StructField {
 	if typ.Kind() != reflect.Struct {
 		panic("expected struct")
@@ -218,8 +218,8 @@ func dataFields(typ reflect.Type) []reflect.StructField {
 		panic("expected first field to be a metadata field")
 	}
 	fields := make([]reflect.StructField, typ.NumField()-1)
-	for i := 1; i < typ.NumField(); i++ {
-		fields[i-1] = typ.Field(i)
+	for i := range fields {
+		fields[i] = typ.Field(i + 1)
 	}
 	return fields
 }
