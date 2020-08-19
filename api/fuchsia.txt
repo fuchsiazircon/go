@@ -704,3 +704,42 @@ pkg syscall/zx/fidl, type ValidationError interface { Code, Error }
 pkg syscall/zx/fidl, type ValidationError interface, Code() ErrorCode
 pkg syscall/zx/fidl, type ValidationError interface, Error() string
 pkg syscall/zx/fidl, var MessageHeaderSize int
+pkg syscall/zx/util/unsafevalue, func ValueOf(interface{}) Value
+pkg syscall/zx/util/unsafevalue, method (Value) ArrayIndex(uintptr, int) Value
+pkg syscall/zx/util/unsafevalue, method (Value) Bool() bool
+pkg syscall/zx/util/unsafevalue, method (Value) Bytes() []uint8
+pkg syscall/zx/util/unsafevalue, method (Value) Float32() float32
+pkg syscall/zx/util/unsafevalue, method (Value) Float64() float64
+pkg syscall/zx/util/unsafevalue, method (Value) Int16() int16
+pkg syscall/zx/util/unsafevalue, method (Value) Int32() int32
+pkg syscall/zx/util/unsafevalue, method (Value) Int64() int64
+pkg syscall/zx/util/unsafevalue, method (Value) Int8() int8
+pkg syscall/zx/util/unsafevalue, method (Value) PointerElem() Value
+pkg syscall/zx/util/unsafevalue, method (Value) PointerIsNil() bool
+pkg syscall/zx/util/unsafevalue, method (Value) PointerSetNew(reflect.Type)
+pkg syscall/zx/util/unsafevalue, method (Value) PointerSetNil()
+pkg syscall/zx/util/unsafevalue, method (Value) SetBool(bool)
+pkg syscall/zx/util/unsafevalue, method (Value) SetBytes([]uint8)
+pkg syscall/zx/util/unsafevalue, method (Value) SetFloat32(float32)
+pkg syscall/zx/util/unsafevalue, method (Value) SetFloat64(float64)
+pkg syscall/zx/util/unsafevalue, method (Value) SetInt16(int16)
+pkg syscall/zx/util/unsafevalue, method (Value) SetInt32(int32)
+pkg syscall/zx/util/unsafevalue, method (Value) SetInt64(int64)
+pkg syscall/zx/util/unsafevalue, method (Value) SetInt8(int8)
+pkg syscall/zx/util/unsafevalue, method (Value) SetString(string)
+pkg syscall/zx/util/unsafevalue, method (Value) SetUint16(uint16)
+pkg syscall/zx/util/unsafevalue, method (Value) SetUint32(uint32)
+pkg syscall/zx/util/unsafevalue, method (Value) SetUint64(uint64)
+pkg syscall/zx/util/unsafevalue, method (Value) SetUint8(uint8)
+pkg syscall/zx/util/unsafevalue, method (Value) SliceCap() int
+pkg syscall/zx/util/unsafevalue, method (Value) SliceIndex(uintptr, int) Value
+pkg syscall/zx/util/unsafevalue, method (Value) SliceLen() int
+pkg syscall/zx/util/unsafevalue, method (Value) SliceSetMakeSlice(reflect.Type, int, int)
+pkg syscall/zx/util/unsafevalue, method (Value) String() string
+pkg syscall/zx/util/unsafevalue, method (Value) StructFieldOffset(uintptr) Value
+pkg syscall/zx/util/unsafevalue, method (Value) Uint16() uint16
+pkg syscall/zx/util/unsafevalue, method (Value) Uint32() uint32
+pkg syscall/zx/util/unsafevalue, method (Value) Uint64() uint64
+pkg syscall/zx/util/unsafevalue, method (Value) Uint8() uint8
+pkg syscall/zx/util/unsafevalue, method (Value) UnsafeAddr() uintptr
+pkg syscall/zx/util/unsafevalue, type Value struct
