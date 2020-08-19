@@ -22,6 +22,30 @@
       "revId": "929c4e3eb91bcd85888231c0807331be1549b1e1",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "355bcbb1_c3dba3dc",
+        "filename": "api/fuchsia.txt",
+        "patchSetId": 15
+      },
+      "lineNbr": 707,
+      "author": {
+        "id": 5100
+      },
+      "writtenOn": "2020-08-19T16:20:19Z",
+      "side": 1,
+      "message": "I think \"internal\" packages will still show up in the list, but I\u0027m happy doing this. I would prefer to do it in a separate followup CL, though.",
+      "parentUuid": "4dab808e_f4c89bba",
+      "range": {
+        "startLine": 707,
+        "startChar": 15,
+        "endLine": 707,
+        "endChar": 19
+      },
+      "revId": "929c4e3eb91bcd85888231c0807331be1549b1e1",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
     }
   ]
 }
