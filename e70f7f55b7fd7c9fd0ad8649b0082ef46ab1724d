@@ -219,6 +219,30 @@
     },
     {
       "key": {
+        "uuid": "cf1d3e5c_c93191b5",
+        "filename": "src/syscall/zx/fidl/zx_fuchsia.go",
+        "patchSetId": 14
+      },
+      "lineNbr": 8,
+      "author": {
+        "id": 30935
+      },
+      "writtenOn": "2020-08-19T18:39:11Z",
+      "side": 1,
+      "message": "Removed in https://fuchsia-review.googlesource.com/c/third_party/go/+/418741.",
+      "parentUuid": "00f098e8_a3491e45",
+      "range": {
+        "startLine": 6,
+        "startChar": 12,
+        "endLine": 8,
+        "endChar": 0
+      },
+      "revId": "e70f7f55b7fd7c9fd0ad8649b0082ef46ab1724d",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "08ebd8e0_c19cd60a",
         "filename": "src/syscall/zx/fidl/zx_fuchsia.go",
         "patchSetId": 14
