@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "15b8da11_74b72a17",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 30935
+      },
+      "writtenOn": "2020-08-19T15:43:30Z",
+      "side": 1,
+      "message": "can you elaborate? change lgtm, just curious.",
+      "revId": "a03616f93ac24388a1aba8cafda68b70401234b1",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    }
+  ]
+}
