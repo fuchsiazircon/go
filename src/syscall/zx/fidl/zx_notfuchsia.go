@@ -4,34 +4,36 @@
 
 // +build !fuchsia
 
+// This file provides fakes of functionality involving syscalls for host tests.
+
 package fidl
 
 import "syscall/zx"
 
-func handleClose(*zx.Handle) error {
+func handleClose(handle *zx.Handle) error {
 	panic("handle close only supported on fuchsia")
 }
 
-func handleReplace(zx.Handle, zx.Rights) (zx.Handle, error) {
+func handleReplace(handle zx.Handle, rights zx.Rights) (zx.Handle, error) {
 	panic("handle replace only supported on fuchsia")
 }
 
-func newChannel(uint32) (zx.Channel, zx.Channel, error) {
+func newChannel(flags uint32) (zx.Channel, zx.Channel, error) {
 	panic("channel new only supported on fuchsia")
 }
 
-func channelClose(*zx.Channel) error {
+func channelClose(channel *zx.Channel) error {
 	panic("channel close only supported on fuchsia")
 }
 
-func channelReadEtc(*zx.Channel, []byte, []zx.HandleInfo, uint32) (uint32, uint32, error) {
+func channelReadEtc(channel *zx.Channel, data []byte, handleInfos []zx.HandleInfo, flags uint32) (numBytes, numHandles uint32, _ error) {
 	panic("channel read etc only supported on fuchsia")
 }
 
-func channelWriteEtc(*zx.Channel, []byte, []zx.HandleDisposition, uint32) error {
+func channelWriteEtc(channel *zx.Channel, data []byte, handleDispositions []zx.HandleDisposition, flags uint32) error {
 	panic("channel write etc only supported on fuchsia")
 }
 
-func withRetry(fn func() error, _ zx.Handle, _, _ zx.Signals) error {
+func withRetry(fn func() error, handle zx.Handle, ready, closed zx.Signals) error {
 	return fn()
 }
