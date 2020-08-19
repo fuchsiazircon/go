@@ -12,7 +12,7 @@ import (
 	"strings"
 	"sync"
 	"syscall/zx"
-	"syscall/zx/util/unsafevalue"
+	"syscall/zx/fidl/internal/unsafevalue"
 	"unicode/utf8"
 	"unsafe"
 )
