@@ -2,10 +2,6 @@
 // Use of this source code is governed by a BSD-style
 // license that can be found in the LICENSE file.
 
-// This file provides implementations of functionality involving syscalls for
-// fuchsia. This is needed because the syscalls don't work in host tests and
-// are faked out.
-
 package fidl
 
 import (
