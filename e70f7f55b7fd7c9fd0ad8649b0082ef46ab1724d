@@ -160,6 +160,24 @@
     },
     {
       "key": {
+        "uuid": "e5ae0d45_d2782872",
+        "filename": "src/syscall/zx/fidl/interface.go",
+        "patchSetId": 14
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 31168
+      },
+      "writtenOn": "2020-08-19T14:09:07Z",
+      "side": 1,
+      "message": "As a practical in-between, the solution we have here LGTM.\n\nWe can improve on this down the road, by introducing further abstractions for the various types `zx.T`. But given that they are exported, the effort required to make that shift is not worth the immediate goal to make hosts tests a reality.\n\nResolving.",
+      "parentUuid": "48a5feec_c13772a2",
+      "revId": "e70f7f55b7fd7c9fd0ad8649b0082ef46ab1724d",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "00f098e8_a3491e45",
         "filename": "src/syscall/zx/fidl/zx_fuchsia.go",
         "patchSetId": 14
