@@ -16,6 +16,24 @@
       "revId": "1188fcc324f366b74f5f9f0293e0698f29495d13",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "7fdcc162_c23cd53a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 30935
+      },
+      "writtenOn": "2020-08-19T16:26:27Z",
+      "side": 1,
+      "message": "Thanks! Was hoping you would.",
+      "parentUuid": "b93a4a89_ba7d4914",
+      "revId": "1188fcc324f366b74f5f9f0293e0698f29495d13",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
     }
   ]
 }
