@@ -6,7 +6,7 @@ package unsafevalue_test
 
 import (
 	"reflect"
-	"syscall/zx/util/unsafevalue"
+	"syscall/zx/fidl/internal/unsafevalue"
 	"testing"
 	"unsafe"
 )
