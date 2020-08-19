@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "b93a4a89_ba7d4914",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5100
+      },
+      "writtenOn": "2020-08-19T16:24:35Z",
+      "side": 1,
+      "message": "LGTM - I started a perfcompare run and I think we should check that before submitting to make sure it has the expected result",
+      "revId": "1188fcc324f366b74f5f9f0293e0698f29495d13",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    }
+  ]
+}
