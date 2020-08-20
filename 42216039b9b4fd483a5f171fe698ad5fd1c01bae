@@ -1,0 +1,255 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "2d290db9_6ca91dc4",
+        "filename": "src/net/fd_fuchsia.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 30935
+      },
+      "writtenOn": "2020-08-20T02:04:18Z",
+      "side": 1,
+      "message": "why not net? here and everywhere",
+      "range": {
+        "startLine": 15,
+        "startChar": 1,
+        "endLine": 15,
+        "endChar": 8
+      },
+      "revId": "42216039b9b4fd483a5f171fe698ad5fd1c01bae",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "64332aa7_9b9ece35",
+        "filename": "src/net/fd_fuchsia.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 30935
+      },
+      "writtenOn": "2020-08-20T02:04:18Z",
+      "side": 1,
+      "message": "do you want to store socket.Domain here?",
+      "revId": "42216039b9b4fd483a5f171fe698ad5fd1c01bae",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "79b92fa1_a7f5a357",
+        "filename": "src/net/fd_fuchsia.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 41,
+      "author": {
+        "id": 30935
+      },
+      "writtenOn": "2020-08-20T02:04:18Z",
+      "side": 1,
+      "message": "you should be able to use fmt here, print the domain?",
+      "revId": "42216039b9b4fd483a5f171fe698ad5fd1c01bae",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "57f24d7c_002e9c6f",
+        "filename": "src/net/fd_fuchsia.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 162,
+      "author": {
+        "id": 30935
+      },
+      "writtenOn": "2020-08-20T02:04:18Z",
+      "side": 1,
+      "message": "while you\u0027re here, print the type",
+      "revId": "42216039b9b4fd483a5f171fe698ad5fd1c01bae",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b4111d88_a68883a5",
+        "filename": "src/net/ipsock_fuchsia.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 30935
+      },
+      "writtenOn": "2020-08-20T02:04:18Z",
+      "side": 1,
+      "message": "second return value is never used now, remove it?",
+      "range": {
+        "startLine": 35,
+        "startChar": 5,
+        "endLine": 35,
+        "endChar": 23
+      },
+      "revId": "42216039b9b4fd483a5f171fe698ad5fd1c01bae",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "22265465_7ef5d115",
+        "filename": "src/net/ipsock_fuchsia.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 84,
+      "author": {
+        "id": 30935
+      },
+      "writtenOn": "2020-08-20T02:04:18Z",
+      "side": 1,
+      "message": "can we kill the named returns while we\u0027re here?",
+      "revId": "42216039b9b4fd483a5f171fe698ad5fd1c01bae",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "53cf75a9_00fcef15",
+        "filename": "src/net/ipsock_fuchsia.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 104,
+      "author": {
+        "id": 30935
+      },
+      "writtenOn": "2020-08-20T02:04:18Z",
+      "side": 1,
+      "message": "ditto",
+      "revId": "42216039b9b4fd483a5f171fe698ad5fd1c01bae",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8e0ac12f_b28ba5ef",
+        "filename": "src/net/ipsock_fuchsia_test.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 36,
+      "author": {
+        "id": 30935
+      },
+      "writtenOn": "2020-08-20T02:04:18Z",
+      "side": 1,
+      "message": "s/new/make/g since these return values",
+      "range": {
+        "startLine": 36,
+        "startChar": 1,
+        "endLine": 36,
+        "endChar": 8
+      },
+      "revId": "42216039b9b4fd483a5f171fe698ad5fd1c01bae",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b84d1311_a4989228",
+        "filename": "src/net/tcpsock_fuchsia.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 30935
+      },
+      "writtenOn": "2020-08-20T02:04:18Z",
+      "side": 1,
+      "message": "why isn\u0027t this gone?",
+      "revId": "42216039b9b4fd483a5f171fe698ad5fd1c01bae",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5f76e839_c6ac3a7d",
+        "filename": "src/net/tcpsock_fuchsia.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 30935
+      },
+      "writtenOn": "2020-08-20T02:04:18Z",
+      "side": 1,
+      "message": "we should be able to remove huge parts of mxnet (all but whatever is referenced in netstack itself)",
+      "revId": "42216039b9b4fd483a5f171fe698ad5fd1c01bae",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0ad9f39d_c8a704d1",
+        "filename": "src/net/tcpsock_fuchsia.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 30935
+      },
+      "writtenOn": "2020-08-20T02:04:18Z",
+      "side": 1,
+      "message": "can we remove this and the nil handling below?",
+      "range": {
+        "startLine": 23,
+        "startChar": 0,
+        "endLine": 25,
+        "endChar": 2
+      },
+      "revId": "42216039b9b4fd483a5f171fe698ad5fd1c01bae",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f3ab8bb2_fd578445",
+        "filename": "src/net/udpsock_fuchsia.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 30935
+      },
+      "writtenOn": "2020-08-20T02:04:18Z",
+      "side": 1,
+      "message": "same comments as tcp",
+      "revId": "42216039b9b4fd483a5f171fe698ad5fd1c01bae",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "cd29ad7c_71374722",
+        "filename": "src/syscall/zx/zxsocket/socket.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 381,
+      "author": {
+        "id": 30935
+      },
+      "writtenOn": "2020-08-20T02:04:18Z",
+      "side": 1,
+      "message": "switch addr.Which() {\ncase net.SocketAddressIpv4, net.SocketAddressIpv6:\n  return s.sendMsg(\u0026addr, b)\ndefault:\n  return s.sendMsg(nil, b)\n}",
+      "range": {
+        "startLine": 376,
+        "startChar": 0,
+        "endLine": 381,
+        "endChar": 2
+      },
+      "revId": "42216039b9b4fd483a5f171fe698ad5fd1c01bae",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    }
+  ]
+}
