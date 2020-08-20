@@ -16,6 +16,24 @@
       "revId": "90755efda4ce4217b5d6d90858d357f70900b885",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "150b6128_73208b99",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5100
+      },
+      "writtenOn": "2020-08-20T15:21:07Z",
+      "side": 1,
+      "message": "Found an alternate solution: https://fuchsia-review.googlesource.com/c/third_party/go/+/419234",
+      "parentUuid": "e30c4e2e_ea6d8b40",
+      "revId": "90755efda4ce4217b5d6d90858d357f70900b885",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
     }
   ]
 }
