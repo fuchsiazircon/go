@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "e30c4e2e_ea6d8b40",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 30935
+      },
+      "writtenOn": "2020-08-20T14:58:45Z",
+      "side": 1,
+      "message": "Something is sketchy about this - how is the compiler deciding to build zxwait? The commit message contains only the proximate cause, not the root cause.",
+      "revId": "90755efda4ce4217b5d6d90858d357f70900b885",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    }
+  ]
+}
