@@ -68,6 +68,24 @@
       "revId": "11d7367ac928458292a05f1eca98e00acbbaef1e",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "5bb2506a_bbf561bf",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 17806
+      },
+      "writtenOn": "2020-08-21T21:43:51Z",
+      "side": 1,
+      "message": "Ah, I think you might be right. Looking at runtime/os_fuchsia.go:profileLoop it does seem like this shouldn\u0027t matter since the profiling is actually occurring on a different system thread.",
+      "parentUuid": "6857e15c_6b0b3088",
+      "revId": "11d7367ac928458292a05f1eca98e00acbbaef1e",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
     }
   ]
 }
