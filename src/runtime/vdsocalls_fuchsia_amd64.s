@@ -345,22 +345,39 @@ TEXT runtime·vdsoCall_zx_clock_get(SB),NOSPLIT,$8-20
 	RET
 
 // func vdsoCall_zx_clock_get_monotonic() int64
-TEXT runtime·vdsoCall_zx_clock_get_monotonic(SB),NOSPLIT,$8-8
+TEXT runtime·vdsoCall_zx_clock_get_monotonic(SB),NOSPLIT,$24-8
 	GO_ARGS
 	NO_LOCAL_POINTERS
+
 	get_tls(CX)
 	MOVQ g(CX), AX
 	MOVQ g_m(AX), R14
-	PUSHQ R14
-	MOVQ 24(SP), DX
-	MOVQ DX, m_vdsoPC(R14)
-	LEAQ 24(SP), DX
+
+	MOVQ R14, 0(SP)
+
+	// Save the old values on stack and restore them on exit,
+	// so this function is reentrant.
+	MOVQ m_vdsoPC(R14), DX
+	MOVQ DX, 8(SP)
+	MOVQ m_vdsoSP(R14), DX
+	MOVQ DX, 16(SP)
+
+	LEAQ ret+0(FP), DX
+	MOVQ -8(DX), AX
+	MOVQ AX, m_vdsoPC(R14)
 	MOVQ DX, m_vdsoSP(R14)
+
 	MOVQ vdso_zx_clock_get_monotonic(SB), AX
 	CALL AX
 	MOVQ AX, ret+0(FP)
-	POPQ R14
-	MOVQ $0, m_vdsoSP(R14)
+
+	MOVQ 0(SP), R14
+
+	MOVQ 16(SP), DX
+	MOVQ DX, m_vdsoSP(R14)
+	MOVQ 8(SP), DX
+	MOVQ DX, m_vdsoPC(R14)
+
 	RET
 
 // func vdsoCall_zx_clock_adjust(handle uint32, clock_id uint32, offset int64) int32
