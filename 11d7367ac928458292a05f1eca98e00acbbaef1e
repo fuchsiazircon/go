@@ -16,6 +16,23 @@
       "revId": "11d7367ac928458292a05f1eca98e00acbbaef1e",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "20d25317_51548a61",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 30935
+      },
+      "writtenOn": "2020-08-21T21:26:09Z",
+      "side": 1,
+      "message": "Adding scottmg who knows about kazoo.",
+      "revId": "11d7367ac928458292a05f1eca98e00acbbaef1e",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
     }
   ]
 }
