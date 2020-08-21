@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "ecd4af41_fc34686d",
+        "filename": "src/net/fd_fuchsia.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 145,
+      "author": {
+        "id": 32184
+      },
+      "writtenOn": "2020-08-21T23:21:49Z",
+      "side": 1,
+      "message": "Oversight, would end up causing NPEs elsewhere. Better to panic here.",
+      "parentUuid": "847c08ba_95d438e7",
+      "revId": "1924023e0a0c8acd68d77e79147b719324f99003",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "4d2a5c5b_b6fd2c80",
         "filename": "src/net/fd_fuchsia.go",
         "patchSetId": 3
@@ -42,6 +60,30 @@
     },
     {
       "key": {
+        "uuid": "a7dce444_89f683f7",
+        "filename": "src/net/fd_fuchsia.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 165,
+      "author": {
+        "id": 32184
+      },
+      "writtenOn": "2020-08-21T23:21:49Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "4d2a5c5b_b6fd2c80",
+      "range": {
+        "startLine": 165,
+        "startChar": 21,
+        "endLine": 165,
+        "endChar": 28
+      },
+      "revId": "1924023e0a0c8acd68d77e79147b719324f99003",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "b8e86feb_3911e431",
         "filename": "src/syscall/zx/zxsocket/socket.go",
         "patchSetId": 3
@@ -62,6 +104,30 @@
       "revId": "1924023e0a0c8acd68d77e79147b719324f99003",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a2fb5f76_4177cc75",
+        "filename": "src/syscall/zx/zxsocket/socket.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 310,
+      "author": {
+        "id": 32184
+      },
+      "writtenOn": "2020-08-21T23:21:49Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b8e86feb_3911e431",
+      "range": {
+        "startLine": 310,
+        "startChar": 50,
+        "endLine": 310,
+        "endChar": 54
+      },
+      "revId": "1924023e0a0c8acd68d77e79147b719324f99003",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
     }
   ]
 }

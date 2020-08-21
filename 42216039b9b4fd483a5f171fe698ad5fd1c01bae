@@ -495,6 +495,30 @@
     },
     {
       "key": {
+        "uuid": "e3efd6d1_60d3116d",
+        "filename": "src/net/tcpsock_fuchsia.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 32184
+      },
+      "writtenOn": "2020-08-21T23:21:49Z",
+      "side": 1,
+      "message": "Marking as resolved",
+      "parentUuid": "15ed7fc2_1a3ff488",
+      "range": {
+        "startLine": 23,
+        "startChar": 0,
+        "endLine": 25,
+        "endChar": 2
+      },
+      "revId": "42216039b9b4fd483a5f171fe698ad5fd1c01bae",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "f3ab8bb2_fd578445",
         "filename": "src/net/udpsock_fuchsia.go",
         "patchSetId": 2
