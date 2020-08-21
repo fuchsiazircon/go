@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "9ded3243_33339dd4",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 30935
+      },
+      "writtenOn": "2020-08-21T21:25:41Z",
+      "side": 1,
+      "message": "Do we need to do likewise for arm64? We care about that platform.",
+      "revId": "11d7367ac928458292a05f1eca98e00acbbaef1e",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    }
+  ]
+}
