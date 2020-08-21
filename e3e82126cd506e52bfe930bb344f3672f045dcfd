@@ -16,6 +16,23 @@
       "revId": "e3e82126cd506e52bfe930bb344f3672f045dcfd",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "3c980739_1e2603cf",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 30935
+      },
+      "writtenOn": "2020-08-21T23:48:25Z",
+      "side": 1,
+      "message": "Why do we need these? I think we can do better, see https://fuchsia-review.googlesource.com/c/third_party/go/+/419234\n\nOdd behaviour of the Go compiler I think",
+      "revId": "e3e82126cd506e52bfe930bb344f3672f045dcfd",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
     }
   ]
 }
