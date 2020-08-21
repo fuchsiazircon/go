@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "e766575d_2771583b",
+        "filename": "src/net/fd_fuchsia.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 32184
+      },
+      "writtenOn": "2020-08-21T21:37:24Z",
+      "side": 1,
+      "message": "I\u0027m in package net, I thought that would not work. I was wrong.",
+      "parentUuid": "2d290db9_6ca91dc4",
+      "range": {
+        "startLine": 15,
+        "startChar": 1,
+        "endLine": 15,
+        "endChar": 8
+      },
+      "revId": "42216039b9b4fd483a5f171fe698ad5fd1c01bae",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "64332aa7_9b9ece35",
         "filename": "src/net/fd_fuchsia.go",
         "patchSetId": 2
@@ -36,6 +60,24 @@
       "writtenOn": "2020-08-20T02:04:18Z",
       "side": 1,
       "message": "do you want to store socket.Domain here?",
+      "revId": "42216039b9b4fd483a5f171fe698ad5fd1c01bae",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "27a83ac6_ac9b511a",
+        "filename": "src/net/fd_fuchsia.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 32184
+      },
+      "writtenOn": "2020-08-21T21:37:24Z",
+      "side": 1,
+      "message": "listen_test.go accesses netFD.family directly so I left it as is, and it didn\u0027t make sense to keep both fields. Does that sound reasonable?",
+      "parentUuid": "64332aa7_9b9ece35",
       "revId": "42216039b9b4fd483a5f171fe698ad5fd1c01bae",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
       "unresolved": true
@@ -59,6 +101,24 @@
     },
     {
       "key": {
+        "uuid": "5b98f6d5_b9c8623e",
+        "filename": "src/net/fd_fuchsia.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 41,
+      "author": {
+        "id": 32184
+      },
+      "writtenOn": "2020-08-21T21:37:24Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "79b92fa1_a7f5a357",
+      "revId": "42216039b9b4fd483a5f171fe698ad5fd1c01bae",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "57f24d7c_002e9c6f",
         "filename": "src/net/fd_fuchsia.go",
         "patchSetId": 2
@@ -73,6 +133,24 @@
       "revId": "42216039b9b4fd483a5f171fe698ad5fd1c01bae",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d3c2ea02_6c9283c7",
+        "filename": "src/net/fd_fuchsia.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 162,
+      "author": {
+        "id": 32184
+      },
+      "writtenOn": "2020-08-21T21:37:24Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "57f24d7c_002e9c6f",
+      "revId": "42216039b9b4fd483a5f171fe698ad5fd1c01bae",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
     },
     {
       "key": {
@@ -99,6 +177,30 @@
     },
     {
       "key": {
+        "uuid": "b96991d5_7068e173",
+        "filename": "src/net/ipsock_fuchsia.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 32184
+      },
+      "writtenOn": "2020-08-21T21:37:24Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b4111d88_a68883a5",
+      "range": {
+        "startLine": 35,
+        "startChar": 5,
+        "endLine": 35,
+        "endChar": 23
+      },
+      "revId": "42216039b9b4fd483a5f171fe698ad5fd1c01bae",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "22265465_7ef5d115",
         "filename": "src/net/ipsock_fuchsia.go",
         "patchSetId": 2
@@ -116,6 +218,24 @@
     },
     {
       "key": {
+        "uuid": "5f3f0d26_6689d40c",
+        "filename": "src/net/ipsock_fuchsia.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 84,
+      "author": {
+        "id": 32184
+      },
+      "writtenOn": "2020-08-21T21:37:24Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "22265465_7ef5d115",
+      "revId": "42216039b9b4fd483a5f171fe698ad5fd1c01bae",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "53cf75a9_00fcef15",
         "filename": "src/net/ipsock_fuchsia.go",
         "patchSetId": 2
@@ -130,6 +250,24 @@
       "revId": "42216039b9b4fd483a5f171fe698ad5fd1c01bae",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3a2cd2dd_dee82b29",
+        "filename": "src/net/ipsock_fuchsia.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 104,
+      "author": {
+        "id": 32184
+      },
+      "writtenOn": "2020-08-21T21:37:24Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "53cf75a9_00fcef15",
+      "revId": "42216039b9b4fd483a5f171fe698ad5fd1c01bae",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
     },
     {
       "key": {
@@ -156,6 +294,30 @@
     },
     {
       "key": {
+        "uuid": "073fc38e_cadcfcb0",
+        "filename": "src/net/ipsock_fuchsia_test.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 36,
+      "author": {
+        "id": 32184
+      },
+      "writtenOn": "2020-08-21T21:37:24Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "8e0ac12f_b28ba5ef",
+      "range": {
+        "startLine": 36,
+        "startChar": 1,
+        "endLine": 36,
+        "endChar": 8
+      },
+      "revId": "42216039b9b4fd483a5f171fe698ad5fd1c01bae",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "b84d1311_a4989228",
         "filename": "src/net/tcpsock_fuchsia.go",
         "patchSetId": 2
@@ -170,6 +332,24 @@
       "revId": "42216039b9b4fd483a5f171fe698ad5fd1c01bae",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "47da6803_3dad354a",
+        "filename": "src/net/tcpsock_fuchsia.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 32184
+      },
+      "writtenOn": "2020-08-21T21:37:24Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b84d1311_a4989228",
+      "revId": "42216039b9b4fd483a5f171fe698ad5fd1c01bae",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
     },
     {
       "key": {
@@ -190,6 +370,24 @@
     },
     {
       "key": {
+        "uuid": "4627b351_78bca2e7",
+        "filename": "src/net/tcpsock_fuchsia.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 32184
+      },
+      "writtenOn": "2020-08-21T21:37:24Z",
+      "side": 1,
+      "message": "I think I managed to remove the whole thing.",
+      "parentUuid": "5f76e839_c6ac3a7d",
+      "revId": "42216039b9b4fd483a5f171fe698ad5fd1c01bae",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "0ad9f39d_c8a704d1",
         "filename": "src/net/tcpsock_fuchsia.go",
         "patchSetId": 2
@@ -201,6 +399,30 @@
       "writtenOn": "2020-08-20T02:04:18Z",
       "side": 1,
       "message": "can we remove this and the nil handling below?",
+      "range": {
+        "startLine": 23,
+        "startChar": 0,
+        "endLine": 25,
+        "endChar": 2
+      },
+      "revId": "42216039b9b4fd483a5f171fe698ad5fd1c01bae",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "dbd32462_b1713b08",
+        "filename": "src/net/tcpsock_fuchsia.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 32184
+      },
+      "writtenOn": "2020-08-21T21:37:24Z",
+      "side": 1,
+      "message": "I\u0027m not sure we can remove this, it looks the same in [udp|tcp]sock_posix.go",
+      "parentUuid": "0ad9f39d_c8a704d1",
       "range": {
         "startLine": 23,
         "startChar": 0,
@@ -230,6 +452,41 @@
     },
     {
       "key": {
+        "uuid": "f8b88a98_51c7aecc",
+        "filename": "src/net/udpsock_fuchsia.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 32184
+      },
+      "writtenOn": "2020-08-21T21:37:24Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f3ab8bb2_fd578445",
+      "revId": "42216039b9b4fd483a5f171fe698ad5fd1c01bae",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "39641420_eafb00ff",
+        "filename": "src/syscall/zx/zxsocket/socket.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 311,
+      "author": {
+        "id": 32184
+      },
+      "writtenOn": "2020-08-21T21:37:24Z",
+      "side": 1,
+      "message": "Note: I missed migrating recvMsg on the first pass",
+      "revId": "42216039b9b4fd483a5f171fe698ad5fd1c01bae",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "cd29ad7c_71374722",
         "filename": "src/syscall/zx/zxsocket/socket.go",
         "patchSetId": 2
@@ -250,6 +507,30 @@
       "revId": "42216039b9b4fd483a5f171fe698ad5fd1c01bae",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "944d035f_1e992edd",
+        "filename": "src/syscall/zx/zxsocket/socket.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 381,
+      "author": {
+        "id": 32184
+      },
+      "writtenOn": "2020-08-21T21:37:24Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "cd29ad7c_71374722",
+      "range": {
+        "startLine": 376,
+        "startChar": 0,
+        "endLine": 381,
+        "endChar": 2
+      },
+      "revId": "42216039b9b4fd483a5f171fe698ad5fd1c01bae",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
     }
   ]
 }
