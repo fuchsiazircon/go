@@ -84,6 +84,24 @@
     },
     {
       "key": {
+        "uuid": "28794bdb_de0f77da",
+        "filename": "src/net/fd_fuchsia.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 30935
+      },
+      "writtenOn": "2020-08-21T22:02:22Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "27a83ac6_ac9b511a",
+      "revId": "42216039b9b4fd483a5f171fe698ad5fd1c01bae",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "79b92fa1_a7f5a357",
         "filename": "src/net/fd_fuchsia.go",
         "patchSetId": 2
@@ -113,6 +131,24 @@
       "side": 1,
       "message": "Done",
       "parentUuid": "79b92fa1_a7f5a357",
+      "revId": "42216039b9b4fd483a5f171fe698ad5fd1c01bae",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "2a015007_886b6b7e",
+        "filename": "src/net/fd_fuchsia.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 41,
+      "author": {
+        "id": 30935
+      },
+      "writtenOn": "2020-08-21T22:02:22Z",
+      "side": 1,
+      "message": "capitalization knight",
+      "parentUuid": "5b98f6d5_b9c8623e",
       "revId": "42216039b9b4fd483a5f171fe698ad5fd1c01bae",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
       "unresolved": false
@@ -423,6 +459,30 @@
       "side": 1,
       "message": "I\u0027m not sure we can remove this, it looks the same in [udp|tcp]sock_posix.go",
       "parentUuid": "0ad9f39d_c8a704d1",
+      "range": {
+        "startLine": 23,
+        "startChar": 0,
+        "endLine": 25,
+        "endChar": 2
+      },
+      "revId": "42216039b9b4fd483a5f171fe698ad5fd1c01bae",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "15ed7fc2_1a3ff488",
+        "filename": "src/net/tcpsock_fuchsia.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 30935
+      },
+      "writtenOn": "2020-08-21T22:02:22Z",
+      "side": 1,
+      "message": "\u003d/",
+      "parentUuid": "dbd32462_b1713b08",
       "range": {
         "startLine": 23,
         "startChar": 0,

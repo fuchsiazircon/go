@@ -1,0 +1,67 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "847c08ba_95d438e7",
+        "filename": "src/net/fd_fuchsia.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 145,
+      "author": {
+        "id": 30935
+      },
+      "writtenOn": "2020-08-21T22:02:22Z",
+      "side": 1,
+      "message": "why no panic? comment?",
+      "revId": "1924023e0a0c8acd68d77e79147b719324f99003",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4d2a5c5b_b6fd2c80",
+        "filename": "src/net/fd_fuchsia.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 165,
+      "author": {
+        "id": 30935
+      },
+      "writtenOn": "2020-08-21T22:02:22Z",
+      "side": 1,
+      "message": "unrecognized for consistency?",
+      "range": {
+        "startLine": 165,
+        "startChar": 21,
+        "endLine": 165,
+        "endChar": 28
+      },
+      "revId": "1924023e0a0c8acd68d77e79147b719324f99003",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b8e86feb_3911e431",
+        "filename": "src/syscall/zx/zxsocket/socket.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 310,
+      "author": {
+        "id": 30935
+      },
+      "writtenOn": "2020-08-21T22:02:22Z",
+      "side": 1,
+      "message": "i think these named returns can die now that we have better types",
+      "range": {
+        "startLine": 310,
+        "startChar": 50,
+        "endLine": 310,
+        "endChar": 54
+      },
+      "revId": "1924023e0a0c8acd68d77e79147b719324f99003",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    }
+  ]
+}
