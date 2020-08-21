@@ -51,6 +51,23 @@
       "revId": "11d7367ac928458292a05f1eca98e00acbbaef1e",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "6857e15c_6b0b3088",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 32184
+      },
+      "writtenOn": "2020-08-21T21:36:08Z",
+      "side": 1,
+      "message": "I wonder if this is pertinent for Fuchsia, since signals don\u0027t work the same way so it shouldn\u0027t be preemptive like it is on other OSes",
+      "revId": "11d7367ac928458292a05f1eca98e00acbbaef1e",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
     }
   ]
 }
