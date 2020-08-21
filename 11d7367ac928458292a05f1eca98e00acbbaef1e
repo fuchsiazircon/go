@@ -33,6 +33,24 @@
       "revId": "11d7367ac928458292a05f1eca98e00acbbaef1e",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "3040635f_2b8907ec",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 17806
+      },
+      "writtenOn": "2020-08-21T21:33:34Z",
+      "side": 1,
+      "message": "Yes, for arm64 and probably for all of these VDSO calls. This is just an example, and nanotime (which calls vdsoCall_zx_clock_get_monotonic) is the only function I\u0027m certain is called from the profiling signal handler, though others certainly may be given how many are in this file compared to Linux, which only has a few.",
+      "parentUuid": "9ded3243_33339dd4",
+      "revId": "11d7367ac928458292a05f1eca98e00acbbaef1e",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
     }
   ]
 }
