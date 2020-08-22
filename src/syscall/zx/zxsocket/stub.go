@@ -1,3 +1,0 @@
-//+build !fuchsia
-
-package zxsocket
