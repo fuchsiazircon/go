@@ -151,7 +151,8 @@ go_test("go_fidl_test") {
 go_test("go_extended_fidl_test") {
   # N.B. these tests are not in the fidl package to avoid having to rebuild the
   # go toolchain while iterating on them.
-  gopackages = [ "syscall/zx/fidl/fidl_test" ]
+  gopackages = [ "syscall/zx/fidl/internal/fidl_test" ]
+
   # TODO(pascallouis): Currently, while we take a dependency, the output of
   # this FIDL rule is not directly used, rather the generated bindings were
   # copied and checked in.
