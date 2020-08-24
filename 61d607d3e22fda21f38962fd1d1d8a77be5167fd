@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "27e84932_d4a3a3e2",
+        "filename": "src/syscall/zx/fidl/internal/bindingstest/impl.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 30935
+      },
+      "writtenOn": "2020-08-24T18:51:18Z",
+      "side": 0,
+      "message": "this is generated in regen-fidl, so it will be restored the next time that script is run.",
+      "revId": "61d607d3e22fda21f38962fd1d1d8a77be5167fd",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    }
+  ]
+}

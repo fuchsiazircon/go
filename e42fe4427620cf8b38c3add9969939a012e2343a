@@ -141,6 +141,30 @@
       "revId": "e42fe4427620cf8b38c3add9969939a012e2343a",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f146c59a_2e0338ca",
+        "filename": "api/fuchsia.txt",
+        "patchSetId": 3
+      },
+      "lineNbr": 707,
+      "author": {
+        "id": 30935
+      },
+      "writtenOn": "2020-08-24T18:51:18Z",
+      "side": 1,
+      "message": "OK, I think I\u0027ve worked around this for now.",
+      "parentUuid": "046a9f37_e2c9b6af",
+      "range": {
+        "startLine": 706,
+        "startChar": 46,
+        "endLine": 707,
+        "endChar": 63
+      },
+      "revId": "e42fe4427620cf8b38c3add9969939a012e2343a",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
     }
   ]
 }
