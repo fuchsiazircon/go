@@ -142,6 +142,11 @@ fuchsia_test_package("go_stdlib_tests") {
 
 go_test("go_unsafevalue_test") {
   gopackages = [ "syscall/zx/fidl/internal/unsafevalue" ]
+
+  # This runs both on target device and as a host test.
+  # In both cases, it needs to build a go toolchain rather than using a prebuilt because
+  # it is testing the fidl package, which is implemented in the toolcahin itself.
+  use_prebuilt_go = false
 }
 
 go_test("go_fidl_test") {
@@ -195,4 +200,13 @@ fuchsia_test_package("go_fidl_tests") {
   test_specs = {
     environments = [ emu_env ]
   }
+}
+
+group("tests") {
+  testonly = true
+  deps = [
+    ":go_fidl_tests",
+    ":go_stdlib_tests",
+    ":go_unsafevalue_test($host_toolchain)",
+  ]
 }
