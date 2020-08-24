@@ -166,7 +166,7 @@ go_test("go_extended_fidl_test") {
   # Disabling while fidlgen table generation is pending.
   # Use regen-fidl to generate this file.
   # deps = [
-  #   "src/syscall/zx/fidl/bindingstest($go_toolchain)",
+  #   "src/syscall/zx/fidl/internal/bindingstest($go_toolchain)",
   # ]
 }
 

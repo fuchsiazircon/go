@@ -64,7 +64,7 @@ EOF
   mv -- "${tmpfile}" "${out_file}"
 }
 
-generate_file third_party/go/src/syscall/zx/fidl/bindingstest/ fidl/bindingstest \
+generate_file {third_party/go/src/syscall/zx/,}fidl/internal/bindingstest \
   --experimental enable_handle_rights \
   --files zircon/vdso/zx_common.fidl
 
