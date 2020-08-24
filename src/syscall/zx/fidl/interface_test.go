@@ -11,7 +11,6 @@ import (
 	"sync"
 	"syscall/zx"
 	"syscall/zx/fidl"
-	"syscall/zx/fidl/bindingstest"
 	"syscall/zx/zxwait"
 	"testing"
 )
@@ -187,7 +186,7 @@ func TestMagicNumberSend(t *testing.T) {
 	defer ch.Close()
 	defer sh.Close()
 
-	msg := bindingstest.TestSimple{X: 3}
+	var msg message
 	client := fidl.ChannelProxy{Channel: ch}
 	if err := client.Send(0, &msg); err != nil {
 		t.Fatal(err)
@@ -201,13 +200,12 @@ func TestMagicNumberSend(t *testing.T) {
 	}
 
 	var header fidl.MessageHeader
-	if err = fidl.UnmarshalHeaderThenMessage(respb[:nb], resphi[:nh], &header, &msg); err != nil {
+	if err := fidl.UnmarshalHeaderThenMessage(respb[:nb], resphi[:nh], &header, &msg); err != nil {
 		t.Fatal(err)
 	}
 
 	if header.Magic != fidl.FidlWireFormatMagicNumberInitial {
-		t.Logf("expected client to send initial magic number")
-		t.Fatal(err)
+		t.Fatalf("got header.Magic = %d, want = %d", header.Magic, fidl.FidlWireFormatMagicNumberInitial)
 	}
 }
 
@@ -232,7 +230,7 @@ func TestMagicNumberCheck(t *testing.T) {
 		t.Fatal(err)
 	}
 
-	var eventMsg bindingstest.EmptyStruct
+	var eventMsg EmptyStruct
 	if err := client.Recv(0, &eventMsg); err != fidl.ErrUnknownMagic {
 		t.Fatal("expected unknown magic error")
 	}

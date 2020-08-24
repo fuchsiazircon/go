@@ -64,10 +64,6 @@ EOF
   mv -- "${tmpfile}" "${out_file}"
 }
 
-generate_file third_party/go/src/syscall/zx/fidl/bindingstest/ fidl/bindingstest \
-  --experimental enable_handle_rights \
-  --files zircon/vdso/zx_common.fidl
-
 generate_file sdk/fidl/fuchsia.mem mem \
   --files zircon/vdso/zx_common.fidl
 
