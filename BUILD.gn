@@ -121,9 +121,7 @@ fuchsia_component("go-zxwait-test") {
   deps = [ ":go_zxwait_test" ]
 }
 
-fuchsia_test_package("go_stdlib_tests") {
-  package_name = "go-stdlib-tests"
-
+fuchsia_test_package("go-stdlib-tests") {
   test_components = [
     ":go-exec-test",
     ":go-net-test",
@@ -166,7 +164,7 @@ go_test("go_extended_fidl_test") {
   # Disabling while fidlgen table generation is pending.
   # Use regen-fidl to generate this file.
   # deps = [
-  #   "src/syscall/zx/fidl/bindingstest($go_toolchain)",
+  #   "src/syscall/zx/fidl/fidl_test:bindings($go_toolchain)",
   # ]
 }
 
@@ -188,9 +186,7 @@ fuchsia_component("go-extended-fidl-test") {
   deps = [ ":go_extended_fidl_test" ]
 }
 
-fuchsia_test_package("go_fidl_tests") {
-  package_name = "go-fidl-tests"
-
+fuchsia_test_package("go-fidl-tests") {
   test_components = [
     ":go-unsafevalue-test",
     ":go-extended-fidl-test",
@@ -205,7 +201,7 @@ fuchsia_test_package("go_fidl_tests") {
 group("fidl-tests") {
   testonly = true
   deps = [
-    ":go_fidl_tests",
+    ":go-fidl-tests",
     ":go_unsafevalue_test($host_toolchain)",
   ]
 }
@@ -214,6 +210,6 @@ group("tests") {
   testonly = true
   deps = [
     ":fidl-tests",
-    ":go_stdlib_tests",
+    ":go-stdlib-tests",
   ]
 }
