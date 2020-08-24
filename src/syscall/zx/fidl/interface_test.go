@@ -11,7 +11,7 @@ import (
 	"sync"
 	"syscall/zx"
 	"syscall/zx/fidl"
-	"syscall/zx/fidl/bindingstest"
+	"syscall/zx/fidl/internal/bindingstest"
 	"syscall/zx/zxwait"
 	"testing"
 )

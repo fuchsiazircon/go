@@ -16,7 +16,7 @@ import (
 
 	"syscall/zx/fidl"
 	. "syscall/zx/fidl"
-	. "syscall/zx/fidl/bindingstest"
+	. "syscall/zx/fidl/internal/bindingstest"
 )
 
 var testCtx = MarshalerContext{}
