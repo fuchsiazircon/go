@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "96124b4a_fcb0ecfb",
+        "filename": "api/fuchsia.txt",
+        "patchSetId": 3
+      },
+      "lineNbr": 707,
+      "author": {
+        "id": 5100
+      },
+      "writtenOn": "2020-08-24T12:32:25Z",
+      "side": 1,
+      "message": "I think this can go away after the test package layout is refactored and this is moved to an internal package.\n\nRight now we have two test packages, but it can really be one which would also let us put this in an internal package.",
+      "range": {
+        "startLine": 706,
+        "startChar": 46,
+        "endLine": 707,
+        "endChar": 63
+      },
+      "revId": "e42fe4427620cf8b38c3add9969939a012e2343a",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    }
+  ]
+}
