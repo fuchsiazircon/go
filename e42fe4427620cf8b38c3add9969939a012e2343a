@@ -2,6 +2,29 @@
   "comments": [
     {
       "key": {
+        "uuid": "3bb92739_53da4d28",
+        "filename": "BUILD.gn",
+        "patchSetId": 3
+      },
+      "lineNbr": 211,
+      "author": {
+        "id": 30935
+      },
+      "writtenOn": "2020-08-24T17:30:58Z",
+      "side": 1,
+      "message": "Rather than growing the surface of third_party/go known to fuchsia.git, can you make a \"tests\" group and include everything in it? Then fuchsia only needs to know about third_party/go:tests and everything else can be deleted.",
+      "range": {
+        "startLine": 211,
+        "startChar": 7,
+        "endLine": 211,
+        "endChar": 25
+      },
+      "revId": "e42fe4427620cf8b38c3add9969939a012e2343a",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "96124b4a_fcb0ecfb",
         "filename": "api/fuchsia.txt",
         "patchSetId": 3
@@ -70,6 +93,30 @@
       "revId": "e42fe4427620cf8b38c3add9969939a012e2343a",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "00634b21_7b6960e6",
+        "filename": "api/fuchsia.txt",
+        "patchSetId": 3
+      },
+      "lineNbr": 707,
+      "author": {
+        "id": 30935
+      },
+      "writtenOn": "2020-08-24T17:30:58Z",
+      "side": 1,
+      "message": "The only merge conflict was the empty line in BUILD.gn; I went ahead and did this.",
+      "parentUuid": "3d4d7c17_f66b842b",
+      "range": {
+        "startLine": 706,
+        "startChar": 46,
+        "endLine": 707,
+        "endChar": 63
+      },
+      "revId": "e42fe4427620cf8b38c3add9969939a012e2343a",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
     }
   ]
 }
