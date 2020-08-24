@@ -8,7 +8,7 @@ set -euo pipefail
 
 ../../out/default.zircon/host-x64-linux-clang/obj/tools/fidl/fidlc \
       --json /tmp/syscalls.json \
-      --files ../../zircon/syscalls/*.fidl
+      --files ../../zircon/vdso/*.fidl
 
 readonly syscall_stubs=src/syscall/zx/syscalls_fuchsia.go
 readonly vdso_keys=src/runtime/vdso_keys_fuchsia.go
