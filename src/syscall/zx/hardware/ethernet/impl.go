@@ -14,9 +14,6 @@ import (
 )
 
 const (
-	InfoFeatureWlan     uint32 = 1
-	InfoFeatureSynth    uint32 = 2
-	InfoFeatureLoopback uint32 = 4
 	// Signal that is asserted on the RX fifo whenever the Device has a status
 	// change.  This is ZX_USER_SIGNAL_0.
 	SignalStatus uint32 = 16777216
