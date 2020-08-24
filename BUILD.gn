@@ -121,25 +121,6 @@ fuchsia_component("go-zxwait-test") {
   deps = [ ":go_zxwait_test" ]
 }
 
-fuchsia_test_package("go_stdlib_tests") {
-  package_name = "go-stdlib-tests"
-
-  test_components = [
-    ":go-exec-test",
-    ":go-net-test",
-    ":go-os-test",
-    ":go-pprof-test",
-    ":go-zx-test",
-    ":go-zxwait-test",
-  ]
-
-  deps = [ "//src/connectivity/network/netstack:component-debug" ]
-
-  test_specs = {
-    environments = [ emu_env ]
-  }
-}
-
 go_test("go_unsafevalue_test") {
   gopackages = [ "syscall/zx/fidl/internal/unsafevalue" ]
 
@@ -151,23 +132,6 @@ go_test("go_unsafevalue_test") {
 
 go_test("go_fidl_test") {
   gopackages = [ "syscall/zx/fidl" ]
-}
-
-go_test("go_extended_fidl_test") {
-  # N.B. these tests are not in the fidl package to avoid having to rebuild the
-  # go toolchain while iterating on them.
-  gopackages = [ "syscall/zx/fidl/fidl_test" ]
-  # TODO(pascallouis): Currently, while we take a dependency, the output of
-  # this FIDL rule is not directly used, rather the generated bindings were
-  # copied and checked in.
-  #
-  # Not being able to depend on automated generation is due to where code is
-  # placed, and how this relates to the tree structure of the toolchain.
-  # Disabling while fidlgen table generation is pending.
-  # Use regen-fidl to generate this file.
-  # deps = [
-  #   "src/syscall/zx/fidl/bindingstest($go_toolchain)",
-  # ]
 }
 
 fuchsia_component("go-unsafevalue-test") {
@@ -182,20 +146,20 @@ fuchsia_component("go-fidl-test") {
   deps = [ ":go_fidl_test" ]
 }
 
-fuchsia_component("go-extended-fidl-test") {
-  testonly = true
-  manifest = "meta/go_extended_fidl_test.cmx"
-  deps = [ ":go_extended_fidl_test" ]
-}
-
-fuchsia_test_package("go_fidl_tests") {
-  package_name = "go-fidl-tests"
-
+fuchsia_test_package("go-tests") {
   test_components = [
-    ":go-unsafevalue-test",
-    ":go-extended-fidl-test",
+    ":go-exec-test",
+    ":go-net-test",
+    ":go-os-test",
+    ":go-pprof-test",
+    ":go-zx-test",
+    ":go-zxwait-test",
+
     ":go-fidl-test",
+    ":go-unsafevalue-test",
   ]
+
+  deps = [ "//src/connectivity/network/netstack:component-debug" ]
 
   test_specs = {
     environments = [ emu_env ]
@@ -205,9 +169,7 @@ fuchsia_test_package("go_fidl_tests") {
 group("tests") {
   testonly = true
   deps = [
-    ":go-extended-fidl-test",
-    ":go_fidl_tests",
-    ":go_stdlib_tests",
+    ":go-tests",
     ":go_unsafevalue_test($host_toolchain)",
   ]
 }
