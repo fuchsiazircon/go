@@ -704,3 +704,465 @@ pkg syscall/zx/fidl, type ValidationError interface { Code, Error }
 pkg syscall/zx/fidl, type ValidationError interface, Code() ErrorCode
 pkg syscall/zx/fidl, type ValidationError interface, Error() string
 pkg syscall/zx/fidl, var MessageHeaderSize int
+pkg syscall/zx/fidl/bindingstest, const IpAddressConfigDhcp = 2
+pkg syscall/zx/fidl/bindingstest, const IpAddressConfigDhcp ideal-int
+pkg syscall/zx/fidl/bindingstest, const IpAddressConfigPaddingSize24Align4 = 1
+pkg syscall/zx/fidl/bindingstest, const IpAddressConfigPaddingSize24Align4 ideal-int
+pkg syscall/zx/fidl/bindingstest, const KMaxBuf = 8192
+pkg syscall/zx/fidl/bindingstest, const KMaxBuf uint64
+pkg syscall/zx/fidl/bindingstest, const SimpleUnionI32 = 1
+pkg syscall/zx/fidl/bindingstest, const SimpleUnionI32 ideal-int
+pkg syscall/zx/fidl/bindingstest, const SimpleUnionI64 = 2
+pkg syscall/zx/fidl/bindingstest, const SimpleUnionI64 ideal-int
+pkg syscall/zx/fidl/bindingstest, const SimpleUnionS = 3
+pkg syscall/zx/fidl/bindingstest, const SimpleUnionS ideal-int
+pkg syscall/zx/fidl/bindingstest, const SimpleUnionStr = 4
+pkg syscall/zx/fidl/bindingstest, const SimpleUnionStr ideal-int
+pkg syscall/zx/fidl/bindingstest, const StrictXUnion1A = 1
+pkg syscall/zx/fidl/bindingstest, const StrictXUnion1A ideal-int
+pkg syscall/zx/fidl/bindingstest, const StrictXUnion1B = 2
+pkg syscall/zx/fidl/bindingstest, const StrictXUnion1B ideal-int
+pkg syscall/zx/fidl/bindingstest, const StrictXUnion1D = 3
+pkg syscall/zx/fidl/bindingstest, const StrictXUnion1D ideal-int
+pkg syscall/zx/fidl/bindingstest, const Test1EchoHandleRightsOrdinal = 6030846725650793294
+pkg syscall/zx/fidl/bindingstest, const Test1EchoHandleRightsOrdinal uint64
+pkg syscall/zx/fidl/bindingstest, const Test1EchoOrdinal = 5394347849568857698
+pkg syscall/zx/fidl/bindingstest, const Test1EchoOrdinal uint64
+pkg syscall/zx/fidl/bindingstest, const Test1EmptyResponseOrdinal = 1364169170289710119
+pkg syscall/zx/fidl/bindingstest, const Test1EmptyResponseOrdinal uint64
+pkg syscall/zx/fidl/bindingstest, const Test1NoResponseOrdinal = 6363389750895244087
+pkg syscall/zx/fidl/bindingstest, const Test1NoResponseOrdinal uint64
+pkg syscall/zx/fidl/bindingstest, const Test1SurpriseOrdinal = 1122519214359932889
+pkg syscall/zx/fidl/bindingstest, const Test1SurpriseOrdinal uint64
+pkg syscall/zx/fidl/bindingstest, const TestUcharEnumUcharEnum1 = 1
+pkg syscall/zx/fidl/bindingstest, const TestUcharEnumUcharEnum1 TestUcharEnum
+pkg syscall/zx/fidl/bindingstest, const TestUcharEnumUcharEnum2 = 2
+pkg syscall/zx/fidl/bindingstest, const TestUcharEnumUcharEnum2 TestUcharEnum
+pkg syscall/zx/fidl/bindingstest, const Union1A = 1
+pkg syscall/zx/fidl/bindingstest, const Union1A ideal-int
+pkg syscall/zx/fidl/bindingstest, const Union1B = 2
+pkg syscall/zx/fidl/bindingstest, const Union1B ideal-int
+pkg syscall/zx/fidl/bindingstest, const Union1D = 3
+pkg syscall/zx/fidl/bindingstest, const Union1D ideal-int
+pkg syscall/zx/fidl/bindingstest, const UnionInsideUnionA = 1
+pkg syscall/zx/fidl/bindingstest, const UnionInsideUnionA ideal-int
+pkg syscall/zx/fidl/bindingstest, const UnionInsideUnionB = 2
+pkg syscall/zx/fidl/bindingstest, const UnionInsideUnionB ideal-int
+pkg syscall/zx/fidl/bindingstest, const XUnion1A = 1
+pkg syscall/zx/fidl/bindingstest, const XUnion1A ideal-int
+pkg syscall/zx/fidl/bindingstest, const XUnion1AsUnionA = 1
+pkg syscall/zx/fidl/bindingstest, const XUnion1AsUnionA ideal-int
+pkg syscall/zx/fidl/bindingstest, const XUnion1AsUnionB = 2
+pkg syscall/zx/fidl/bindingstest, const XUnion1AsUnionB ideal-int
+pkg syscall/zx/fidl/bindingstest, const XUnion1AsUnionD = 3
+pkg syscall/zx/fidl/bindingstest, const XUnion1AsUnionD ideal-int
+pkg syscall/zx/fidl/bindingstest, const XUnion1B = 2
+pkg syscall/zx/fidl/bindingstest, const XUnion1B ideal-int
+pkg syscall/zx/fidl/bindingstest, const XUnion1D = 3
+pkg syscall/zx/fidl/bindingstest, const XUnion1D ideal-int
+pkg syscall/zx/fidl/bindingstest, const XUnion1_unknownData = 0
+pkg syscall/zx/fidl/bindingstest, const XUnion1_unknownData ideal-int
+pkg syscall/zx/fidl/bindingstest, const XUnionInsideXUnionA = 1
+pkg syscall/zx/fidl/bindingstest, const XUnionInsideXUnionA ideal-int
+pkg syscall/zx/fidl/bindingstest, const XUnionInsideXUnionB = 2
+pkg syscall/zx/fidl/bindingstest, const XUnionInsideXUnionB ideal-int
+pkg syscall/zx/fidl/bindingstest, const XUnionInsideXUnion_unknownData = 0
+pkg syscall/zx/fidl/bindingstest, const XUnionInsideXUnion_unknownData ideal-int
+pkg syscall/zx/fidl/bindingstest, func IpAddressConfigWithDhcp(bool) IpAddressConfig
+pkg syscall/zx/fidl/bindingstest, func IpAddressConfigWithPaddingSize24Align4([6]uint32) IpAddressConfig
+pkg syscall/zx/fidl/bindingstest, func NewEthernetDeviceWithCtxInterfaceRequest() (EthernetDeviceWithCtxInterfaceRequest, *EthernetDeviceWithCtxInterface, error)
+pkg syscall/zx/fidl/bindingstest, func NewTest1WithCtxInterfaceRequest() (Test1WithCtxInterfaceRequest, *Test1WithCtxInterface, error)
+pkg syscall/zx/fidl/bindingstest, func SimpleUnionWithI32(int32) SimpleUnion
+pkg syscall/zx/fidl/bindingstest, func SimpleUnionWithI64(int64) SimpleUnion
+pkg syscall/zx/fidl/bindingstest, func SimpleUnionWithS(Int64Struct) SimpleUnion
+pkg syscall/zx/fidl/bindingstest, func SimpleUnionWithStr(string) SimpleUnion
+pkg syscall/zx/fidl/bindingstest, func StrictXUnion1WithA([3]int8) StrictXUnion1
+pkg syscall/zx/fidl/bindingstest, func StrictXUnion1WithB(TestSimple) StrictXUnion1
+pkg syscall/zx/fidl/bindingstest, func StrictXUnion1WithD(float32) StrictXUnion1
+pkg syscall/zx/fidl/bindingstest, func Union1WithA([3]int8) Union1
+pkg syscall/zx/fidl/bindingstest, func Union1WithB(TestSimple) Union1
+pkg syscall/zx/fidl/bindingstest, func Union1WithD(float32) Union1
+pkg syscall/zx/fidl/bindingstest, func UnionInsideUnionWithA(float32) UnionInsideUnion
+pkg syscall/zx/fidl/bindingstest, func UnionInsideUnionWithB(XUnion1AsUnion) UnionInsideUnion
+pkg syscall/zx/fidl/bindingstest, func XUnion1AsUnionWithA([3]int8) XUnion1AsUnion
+pkg syscall/zx/fidl/bindingstest, func XUnion1AsUnionWithB(TestSimple) XUnion1AsUnion
+pkg syscall/zx/fidl/bindingstest, func XUnion1AsUnionWithD(float32) XUnion1AsUnion
+pkg syscall/zx/fidl/bindingstest, func XUnion1WithA([3]int8) XUnion1
+pkg syscall/zx/fidl/bindingstest, func XUnion1WithB(TestSimple) XUnion1
+pkg syscall/zx/fidl/bindingstest, func XUnion1WithD(float32) XUnion1
+pkg syscall/zx/fidl/bindingstest, func XUnionInsideXUnionWithA(float32) XUnionInsideXUnion
+pkg syscall/zx/fidl/bindingstest, func XUnionInsideXUnionWithB(XUnion1) XUnionInsideXUnion
+pkg syscall/zx/fidl/bindingstest, method (*EmptyStruct) Marshaler() fidl.Marshaler
+pkg syscall/zx/fidl/bindingstest, method (*EthernetDeviceEventProxy) Handle() *zx.Handle
+pkg syscall/zx/fidl/bindingstest, method (*EthernetDeviceWithCtxInterface) Handle() *zx.Handle
+pkg syscall/zx/fidl/bindingstest, method (*EthernetDeviceWithCtxInterfaceRequest) Handle() *zx.Handle
+pkg syscall/zx/fidl/bindingstest, method (*EthernetDeviceWithCtxStub) Dispatch(fidl.DispatchArgs) (fidl.Message, bool, error)
+pkg syscall/zx/fidl/bindingstest, method (*HandleRightsSubtypeTestStruct) Marshaler() fidl.Marshaler
+pkg syscall/zx/fidl/bindingstest, method (*Int64Struct) Marshaler() fidl.Marshaler
+pkg syscall/zx/fidl/bindingstest, method (*InterfaceConfig) Marshaler() fidl.Marshaler
+pkg syscall/zx/fidl/bindingstest, method (*IpAddressConfig) Ordinal() uint64
+pkg syscall/zx/fidl/bindingstest, method (*IpAddressConfig) SetDhcp(bool)
+pkg syscall/zx/fidl/bindingstest, method (*IpAddressConfig) SetPaddingSize24Align4([6]uint32)
+pkg syscall/zx/fidl/bindingstest, method (*IpAddressConfig) Which() I_ipAddressConfigTag
+pkg syscall/zx/fidl/bindingstest, method (*NewerSimpleTable) ClearX()
+pkg syscall/zx/fidl/bindingstest, method (*NewerSimpleTable) ClearY()
+pkg syscall/zx/fidl/bindingstest, method (*NewerSimpleTable) ClearZ()
+pkg syscall/zx/fidl/bindingstest, method (*NewerSimpleTable) GetX() int64
+pkg syscall/zx/fidl/bindingstest, method (*NewerSimpleTable) GetXWithDefault(int64) int64
+pkg syscall/zx/fidl/bindingstest, method (*NewerSimpleTable) GetY() int64
+pkg syscall/zx/fidl/bindingstest, method (*NewerSimpleTable) GetYWithDefault(int64) int64
+pkg syscall/zx/fidl/bindingstest, method (*NewerSimpleTable) GetZ() int64
+pkg syscall/zx/fidl/bindingstest, method (*NewerSimpleTable) GetZWithDefault(int64) int64
+pkg syscall/zx/fidl/bindingstest, method (*NewerSimpleTable) HasX() bool
+pkg syscall/zx/fidl/bindingstest, method (*NewerSimpleTable) HasY() bool
+pkg syscall/zx/fidl/bindingstest, method (*NewerSimpleTable) HasZ() bool
+pkg syscall/zx/fidl/bindingstest, method (*NewerSimpleTable) SetX(int64)
+pkg syscall/zx/fidl/bindingstest, method (*NewerSimpleTable) SetY(int64)
+pkg syscall/zx/fidl/bindingstest, method (*NewerSimpleTable) SetZ(int64)
+pkg syscall/zx/fidl/bindingstest, method (*OlderSimpleTable) ClearX()
+pkg syscall/zx/fidl/bindingstest, method (*OlderSimpleTable) GetX() int64
+pkg syscall/zx/fidl/bindingstest, method (*OlderSimpleTable) GetXWithDefault(int64) int64
+pkg syscall/zx/fidl/bindingstest, method (*OlderSimpleTable) HasX() bool
+pkg syscall/zx/fidl/bindingstest, method (*OlderSimpleTable) SetX(int64)
+pkg syscall/zx/fidl/bindingstest, method (*PlainHandleTestStruct) Marshaler() fidl.Marshaler
+pkg syscall/zx/fidl/bindingstest, method (*SimpleTable) ClearX()
+pkg syscall/zx/fidl/bindingstest, method (*SimpleTable) ClearY()
+pkg syscall/zx/fidl/bindingstest, method (*SimpleTable) GetX() int64
+pkg syscall/zx/fidl/bindingstest, method (*SimpleTable) GetXWithDefault(int64) int64
+pkg syscall/zx/fidl/bindingstest, method (*SimpleTable) GetY() int64
+pkg syscall/zx/fidl/bindingstest, method (*SimpleTable) GetYWithDefault(int64) int64
+pkg syscall/zx/fidl/bindingstest, method (*SimpleTable) HasX() bool
+pkg syscall/zx/fidl/bindingstest, method (*SimpleTable) HasY() bool
+pkg syscall/zx/fidl/bindingstest, method (*SimpleTable) SetX(int64)
+pkg syscall/zx/fidl/bindingstest, method (*SimpleTable) SetY(int64)
+pkg syscall/zx/fidl/bindingstest, method (*SimpleUnion) Ordinal() uint64
+pkg syscall/zx/fidl/bindingstest, method (*SimpleUnion) SetI32(int32)
+pkg syscall/zx/fidl/bindingstest, method (*SimpleUnion) SetI64(int64)
+pkg syscall/zx/fidl/bindingstest, method (*SimpleUnion) SetS(Int64Struct)
+pkg syscall/zx/fidl/bindingstest, method (*SimpleUnion) SetStr(string)
+pkg syscall/zx/fidl/bindingstest, method (*SimpleUnion) Which() I_simpleUnionTag
+pkg syscall/zx/fidl/bindingstest, method (*StrictXUnion1) Ordinal() uint64
+pkg syscall/zx/fidl/bindingstest, method (*StrictXUnion1) SetA([3]int8)
+pkg syscall/zx/fidl/bindingstest, method (*StrictXUnion1) SetB(TestSimple)
+pkg syscall/zx/fidl/bindingstest, method (*StrictXUnion1) SetD(float32)
+pkg syscall/zx/fidl/bindingstest, method (*StrictXUnion1) Which() I_strictXUnion1Tag
+pkg syscall/zx/fidl/bindingstest, method (*StrictXUnion1Struct) Marshaler() fidl.Marshaler
+pkg syscall/zx/fidl/bindingstest, method (*Test1EventProxy) Handle() *zx.Handle
+pkg syscall/zx/fidl/bindingstest, method (*Test1EventProxy) Surprise(string) error
+pkg syscall/zx/fidl/bindingstest, method (*Test1WithCtxInterface) Echo(context.Context, *string) (*string, error)
+pkg syscall/zx/fidl/bindingstest, method (*Test1WithCtxInterface) EchoHandleRights(context.Context, zx.Port) (uint32, error)
+pkg syscall/zx/fidl/bindingstest, method (*Test1WithCtxInterface) EmptyResponse(context.Context) error
+pkg syscall/zx/fidl/bindingstest, method (*Test1WithCtxInterface) ExpectSurprise(context.Context) (string, error)
+pkg syscall/zx/fidl/bindingstest, method (*Test1WithCtxInterface) Handle() *zx.Handle
+pkg syscall/zx/fidl/bindingstest, method (*Test1WithCtxInterface) NoResponse(context.Context) error
+pkg syscall/zx/fidl/bindingstest, method (*Test1WithCtxInterfaceRequest) Handle() *zx.Handle
+pkg syscall/zx/fidl/bindingstest, method (*Test1WithCtxStub) Dispatch(fidl.DispatchArgs) (fidl.Message, bool, error)
+pkg syscall/zx/fidl/bindingstest, method (*TestAddEthernetDeviceRequest) Marshaler() fidl.Marshaler
+pkg syscall/zx/fidl/bindingstest, method (*TestAlignment1) Marshaler() fidl.Marshaler
+pkg syscall/zx/fidl/bindingstest, method (*TestAlignment2) Marshaler() fidl.Marshaler
+pkg syscall/zx/fidl/bindingstest, method (*TestArray1) Marshaler() fidl.Marshaler
+pkg syscall/zx/fidl/bindingstest, method (*TestArray2) Marshaler() fidl.Marshaler
+pkg syscall/zx/fidl/bindingstest, method (*TestArray3) Marshaler() fidl.Marshaler
+pkg syscall/zx/fidl/bindingstest, method (*TestArray4) Marshaler() fidl.Marshaler
+pkg syscall/zx/fidl/bindingstest, method (*TestFloat1) Marshaler() fidl.Marshaler
+pkg syscall/zx/fidl/bindingstest, method (*TestFloat2) Marshaler() fidl.Marshaler
+pkg syscall/zx/fidl/bindingstest, method (*TestFloat3) Marshaler() fidl.Marshaler
+pkg syscall/zx/fidl/bindingstest, method (*TestFuchsiaIoReadAtResponse) Marshaler() fidl.Marshaler
+pkg syscall/zx/fidl/bindingstest, method (*TestFuchsiaIoWriteAtRequest) Marshaler() fidl.Marshaler
+pkg syscall/zx/fidl/bindingstest, method (*TestFuchsiaPosixSocketSendMsgRequest) Marshaler() fidl.Marshaler
+pkg syscall/zx/fidl/bindingstest, method (*TestHandle1) Marshaler() fidl.Marshaler
+pkg syscall/zx/fidl/bindingstest, method (*TestHandle2) Marshaler() fidl.Marshaler
+pkg syscall/zx/fidl/bindingstest, method (*TestInterface1) Marshaler() fidl.Marshaler
+pkg syscall/zx/fidl/bindingstest, method (*TestNewerSimpleTable) Marshaler() fidl.Marshaler
+pkg syscall/zx/fidl/bindingstest, method (*TestOlderSimpleTable) Marshaler() fidl.Marshaler
+pkg syscall/zx/fidl/bindingstest, method (*TestOptStringWithBound) Marshaler() fidl.Marshaler
+pkg syscall/zx/fidl/bindingstest, method (*TestPackageResolverResolveRequest) Marshaler() fidl.Marshaler
+pkg syscall/zx/fidl/bindingstest, method (*TestSimple) Marshaler() fidl.Marshaler
+pkg syscall/zx/fidl/bindingstest, method (*TestSimpleBool) Marshaler() fidl.Marshaler
+pkg syscall/zx/fidl/bindingstest, method (*TestSimpleTable) Marshaler() fidl.Marshaler
+pkg syscall/zx/fidl/bindingstest, method (*TestStrictXUnion1) Marshaler() fidl.Marshaler
+pkg syscall/zx/fidl/bindingstest, method (*TestStrictXUnion2) Marshaler() fidl.Marshaler
+pkg syscall/zx/fidl/bindingstest, method (*TestString1) Marshaler() fidl.Marshaler
+pkg syscall/zx/fidl/bindingstest, method (*TestString2) Marshaler() fidl.Marshaler
+pkg syscall/zx/fidl/bindingstest, method (*TestString3) Marshaler() fidl.Marshaler
+pkg syscall/zx/fidl/bindingstest, method (*TestStringWithBound) Marshaler() fidl.Marshaler
+pkg syscall/zx/fidl/bindingstest, method (*TestStruct1) Marshaler() fidl.Marshaler
+pkg syscall/zx/fidl/bindingstest, method (*TestStruct2) Marshaler() fidl.Marshaler
+pkg syscall/zx/fidl/bindingstest, method (*TestUcharEnumVec) Marshaler() fidl.Marshaler
+pkg syscall/zx/fidl/bindingstest, method (*TestUnion1) Marshaler() fidl.Marshaler
+pkg syscall/zx/fidl/bindingstest, method (*TestUnion2) Marshaler() fidl.Marshaler
+pkg syscall/zx/fidl/bindingstest, method (*TestVector1) Marshaler() fidl.Marshaler
+pkg syscall/zx/fidl/bindingstest, method (*TestVector2) Marshaler() fidl.Marshaler
+pkg syscall/zx/fidl/bindingstest, method (*TestWithTableAndInt) Marshaler() fidl.Marshaler
+pkg syscall/zx/fidl/bindingstest, method (*TestXUnion1) Marshaler() fidl.Marshaler
+pkg syscall/zx/fidl/bindingstest, method (*TestXUnion2) Marshaler() fidl.Marshaler
+pkg syscall/zx/fidl/bindingstest, method (*Union1) Ordinal() uint64
+pkg syscall/zx/fidl/bindingstest, method (*Union1) SetA([3]int8)
+pkg syscall/zx/fidl/bindingstest, method (*Union1) SetB(TestSimple)
+pkg syscall/zx/fidl/bindingstest, method (*Union1) SetD(float32)
+pkg syscall/zx/fidl/bindingstest, method (*Union1) Which() I_union1Tag
+pkg syscall/zx/fidl/bindingstest, method (*UnionInsideUnion) Ordinal() uint64
+pkg syscall/zx/fidl/bindingstest, method (*UnionInsideUnion) SetA(float32)
+pkg syscall/zx/fidl/bindingstest, method (*UnionInsideUnion) SetB(XUnion1AsUnion)
+pkg syscall/zx/fidl/bindingstest, method (*UnionInsideUnion) Which() I_unionInsideUnionTag
+pkg syscall/zx/fidl/bindingstest, method (*UnionInsideUnionStruct) Marshaler() fidl.Marshaler
+pkg syscall/zx/fidl/bindingstest, method (*UpdatePolicy) Marshaler() fidl.Marshaler
+pkg syscall/zx/fidl/bindingstest, method (*XUnion1) Ordinal() uint64
+pkg syscall/zx/fidl/bindingstest, method (*XUnion1) SetA([3]int8)
+pkg syscall/zx/fidl/bindingstest, method (*XUnion1) SetB(TestSimple)
+pkg syscall/zx/fidl/bindingstest, method (*XUnion1) SetD(float32)
+pkg syscall/zx/fidl/bindingstest, method (*XUnion1) Which() I_xUnion1Tag
+pkg syscall/zx/fidl/bindingstest, method (*XUnion1AsUnion) Ordinal() uint64
+pkg syscall/zx/fidl/bindingstest, method (*XUnion1AsUnion) SetA([3]int8)
+pkg syscall/zx/fidl/bindingstest, method (*XUnion1AsUnion) SetB(TestSimple)
+pkg syscall/zx/fidl/bindingstest, method (*XUnion1AsUnion) SetD(float32)
+pkg syscall/zx/fidl/bindingstest, method (*XUnion1AsUnion) Which() I_xUnion1AsUnionTag
+pkg syscall/zx/fidl/bindingstest, method (*XUnion1AsUnionStruct) Marshaler() fidl.Marshaler
+pkg syscall/zx/fidl/bindingstest, method (*XUnion1Struct) Marshaler() fidl.Marshaler
+pkg syscall/zx/fidl/bindingstest, method (*XUnionInsideXUnion) Ordinal() uint64
+pkg syscall/zx/fidl/bindingstest, method (*XUnionInsideXUnion) SetA(float32)
+pkg syscall/zx/fidl/bindingstest, method (*XUnionInsideXUnion) SetB(XUnion1)
+pkg syscall/zx/fidl/bindingstest, method (*XUnionInsideXUnion) Which() I_xUnionInsideXUnionTag
+pkg syscall/zx/fidl/bindingstest, method (*XUnionInsideXUnionStruct) Marshaler() fidl.Marshaler
+pkg syscall/zx/fidl/bindingstest, method (TestUcharEnum) I_EnumValues() []TestUcharEnum
+pkg syscall/zx/fidl/bindingstest, method (TestUcharEnum) String() string
+pkg syscall/zx/fidl/bindingstest, type EmptyStruct struct
+pkg syscall/zx/fidl/bindingstest, type EthernetDeviceEventProxy struct
+pkg syscall/zx/fidl/bindingstest, type EthernetDeviceEventProxy struct, embedded zx.Channel
+pkg syscall/zx/fidl/bindingstest, type EthernetDeviceWithCtx interface {}
+pkg syscall/zx/fidl/bindingstest, type EthernetDeviceWithCtxInterface struct
+pkg syscall/zx/fidl/bindingstest, type EthernetDeviceWithCtxInterface struct, embedded zx.Channel
+pkg syscall/zx/fidl/bindingstest, type EthernetDeviceWithCtxInterfaceRequest struct
+pkg syscall/zx/fidl/bindingstest, type EthernetDeviceWithCtxInterfaceRequest struct, embedded zx.Channel
+pkg syscall/zx/fidl/bindingstest, type EthernetDeviceWithCtxStub struct
+pkg syscall/zx/fidl/bindingstest, type EthernetDeviceWithCtxStub struct, Impl EthernetDeviceWithCtx
+pkg syscall/zx/fidl/bindingstest, type EthernetDeviceWithCtxTransitionalBase struct
+pkg syscall/zx/fidl/bindingstest, type HandleRightsSubtypeTestStruct struct
+pkg syscall/zx/fidl/bindingstest, type HandleRightsSubtypeTestStruct struct, H []zx.VMO
+pkg syscall/zx/fidl/bindingstest, type I_ipAddressConfigTag uint64
+pkg syscall/zx/fidl/bindingstest, type I_simpleUnionTag uint64
+pkg syscall/zx/fidl/bindingstest, type I_strictXUnion1Tag uint64
+pkg syscall/zx/fidl/bindingstest, type I_union1Tag uint64
+pkg syscall/zx/fidl/bindingstest, type I_unionInsideUnionTag uint64
+pkg syscall/zx/fidl/bindingstest, type I_xUnion1AsUnionTag uint64
+pkg syscall/zx/fidl/bindingstest, type I_xUnion1Tag uint64
+pkg syscall/zx/fidl/bindingstest, type I_xUnionInsideXUnionTag uint64
+pkg syscall/zx/fidl/bindingstest, type Int64Struct struct
+pkg syscall/zx/fidl/bindingstest, type Int64Struct struct, X int64
+pkg syscall/zx/fidl/bindingstest, type InterfaceConfig struct
+pkg syscall/zx/fidl/bindingstest, type InterfaceConfig struct, IpAddressConfig IpAddressConfig
+pkg syscall/zx/fidl/bindingstest, type InterfaceConfig struct, Name string
+pkg syscall/zx/fidl/bindingstest, type IpAddressConfig struct
+pkg syscall/zx/fidl/bindingstest, type IpAddressConfig struct, Dhcp bool
+pkg syscall/zx/fidl/bindingstest, type IpAddressConfig struct, PaddingSize24Align4 [6]uint32
+pkg syscall/zx/fidl/bindingstest, type IpAddressConfig struct, embedded I_ipAddressConfigTag
+pkg syscall/zx/fidl/bindingstest, type NewerSimpleTable struct
+pkg syscall/zx/fidl/bindingstest, type NewerSimpleTable struct, X int64
+pkg syscall/zx/fidl/bindingstest, type NewerSimpleTable struct, XPresent bool
+pkg syscall/zx/fidl/bindingstest, type NewerSimpleTable struct, Y int64
+pkg syscall/zx/fidl/bindingstest, type NewerSimpleTable struct, YPresent bool
+pkg syscall/zx/fidl/bindingstest, type NewerSimpleTable struct, Z int64
+pkg syscall/zx/fidl/bindingstest, type NewerSimpleTable struct, ZPresent bool
+pkg syscall/zx/fidl/bindingstest, type OlderSimpleTable struct
+pkg syscall/zx/fidl/bindingstest, type OlderSimpleTable struct, X int64
+pkg syscall/zx/fidl/bindingstest, type OlderSimpleTable struct, XPresent bool
+pkg syscall/zx/fidl/bindingstest, type PlainHandleTestStruct struct
+pkg syscall/zx/fidl/bindingstest, type PlainHandleTestStruct struct, H zx.Handle
+pkg syscall/zx/fidl/bindingstest, type SimpleTable struct
+pkg syscall/zx/fidl/bindingstest, type SimpleTable struct, X int64
+pkg syscall/zx/fidl/bindingstest, type SimpleTable struct, XPresent bool
+pkg syscall/zx/fidl/bindingstest, type SimpleTable struct, Y int64
+pkg syscall/zx/fidl/bindingstest, type SimpleTable struct, YPresent bool
+pkg syscall/zx/fidl/bindingstest, type SimpleUnion struct
+pkg syscall/zx/fidl/bindingstest, type SimpleUnion struct, I32 int32
+pkg syscall/zx/fidl/bindingstest, type SimpleUnion struct, I64 int64
+pkg syscall/zx/fidl/bindingstest, type SimpleUnion struct, S Int64Struct
+pkg syscall/zx/fidl/bindingstest, type SimpleUnion struct, Str string
+pkg syscall/zx/fidl/bindingstest, type SimpleUnion struct, embedded I_simpleUnionTag
+pkg syscall/zx/fidl/bindingstest, type StrictXUnion1 struct
+pkg syscall/zx/fidl/bindingstest, type StrictXUnion1 struct, A [3]int8
+pkg syscall/zx/fidl/bindingstest, type StrictXUnion1 struct, B TestSimple
+pkg syscall/zx/fidl/bindingstest, type StrictXUnion1 struct, D float32
+pkg syscall/zx/fidl/bindingstest, type StrictXUnion1 struct, embedded I_strictXUnion1Tag
+pkg syscall/zx/fidl/bindingstest, type StrictXUnion1Struct struct
+pkg syscall/zx/fidl/bindingstest, type StrictXUnion1Struct struct, Xu StrictXUnion1
+pkg syscall/zx/fidl/bindingstest, type Test1EventProxy struct
+pkg syscall/zx/fidl/bindingstest, type Test1EventProxy struct, embedded zx.Channel
+pkg syscall/zx/fidl/bindingstest, type Test1WithCtx interface { Echo, EchoHandleRights, EmptyResponse, NoResponse }
+pkg syscall/zx/fidl/bindingstest, type Test1WithCtx interface, Echo(context.Context, *string) (*string, error)
+pkg syscall/zx/fidl/bindingstest, type Test1WithCtx interface, EchoHandleRights(context.Context, zx.Port) (uint32, error)
+pkg syscall/zx/fidl/bindingstest, type Test1WithCtx interface, EmptyResponse(context.Context) error
+pkg syscall/zx/fidl/bindingstest, type Test1WithCtx interface, NoResponse(context.Context) error
+pkg syscall/zx/fidl/bindingstest, type Test1WithCtxInterface struct
+pkg syscall/zx/fidl/bindingstest, type Test1WithCtxInterface struct, embedded zx.Channel
+pkg syscall/zx/fidl/bindingstest, type Test1WithCtxInterfaceRequest struct
+pkg syscall/zx/fidl/bindingstest, type Test1WithCtxInterfaceRequest struct, embedded zx.Channel
+pkg syscall/zx/fidl/bindingstest, type Test1WithCtxStub struct
+pkg syscall/zx/fidl/bindingstest, type Test1WithCtxStub struct, Impl Test1WithCtx
+pkg syscall/zx/fidl/bindingstest, type Test1WithCtxTransitionalBase struct
+pkg syscall/zx/fidl/bindingstest, type TestAddEthernetDeviceRequest struct
+pkg syscall/zx/fidl/bindingstest, type TestAddEthernetDeviceRequest struct, Config InterfaceConfig
+pkg syscall/zx/fidl/bindingstest, type TestAddEthernetDeviceRequest struct, Device EthernetDeviceWithCtxInterface
+pkg syscall/zx/fidl/bindingstest, type TestAddEthernetDeviceRequest struct, TopologicalPath string
+pkg syscall/zx/fidl/bindingstest, type TestAlignment1 struct
+pkg syscall/zx/fidl/bindingstest, type TestAlignment1 struct, X int8
+pkg syscall/zx/fidl/bindingstest, type TestAlignment1 struct, Y int8
+pkg syscall/zx/fidl/bindingstest, type TestAlignment1 struct, Z uint32
+pkg syscall/zx/fidl/bindingstest, type TestAlignment2 struct
+pkg syscall/zx/fidl/bindingstest, type TestAlignment2 struct, A uint32
+pkg syscall/zx/fidl/bindingstest, type TestAlignment2 struct, B uint32
+pkg syscall/zx/fidl/bindingstest, type TestAlignment2 struct, C int8
+pkg syscall/zx/fidl/bindingstest, type TestAlignment2 struct, D int8
+pkg syscall/zx/fidl/bindingstest, type TestAlignment2 struct, E int8
+pkg syscall/zx/fidl/bindingstest, type TestAlignment2 struct, F uint8
+pkg syscall/zx/fidl/bindingstest, type TestAlignment2 struct, G uint32
+pkg syscall/zx/fidl/bindingstest, type TestAlignment2 struct, H uint16
+pkg syscall/zx/fidl/bindingstest, type TestAlignment2 struct, I uint16
+pkg syscall/zx/fidl/bindingstest, type TestArray1 struct
+pkg syscall/zx/fidl/bindingstest, type TestArray1 struct, A [5]int8
+pkg syscall/zx/fidl/bindingstest, type TestArray2 struct
+pkg syscall/zx/fidl/bindingstest, type TestArray2 struct, A float64
+pkg syscall/zx/fidl/bindingstest, type TestArray2 struct, B [1]float32
+pkg syscall/zx/fidl/bindingstest, type TestArray3 struct
+pkg syscall/zx/fidl/bindingstest, type TestArray3 struct, A int32
+pkg syscall/zx/fidl/bindingstest, type TestArray3 struct, B [3]uint16
+pkg syscall/zx/fidl/bindingstest, type TestArray3 struct, C uint64
+pkg syscall/zx/fidl/bindingstest, type TestArray4 struct
+pkg syscall/zx/fidl/bindingstest, type TestArray4 struct, A [9]bool
+pkg syscall/zx/fidl/bindingstest, type TestFloat1 struct
+pkg syscall/zx/fidl/bindingstest, type TestFloat1 struct, A float32
+pkg syscall/zx/fidl/bindingstest, type TestFloat2 struct
+pkg syscall/zx/fidl/bindingstest, type TestFloat2 struct, A float64
+pkg syscall/zx/fidl/bindingstest, type TestFloat3 struct
+pkg syscall/zx/fidl/bindingstest, type TestFloat3 struct, A float32
+pkg syscall/zx/fidl/bindingstest, type TestFloat3 struct, B float64
+pkg syscall/zx/fidl/bindingstest, type TestFloat3 struct, C uint64
+pkg syscall/zx/fidl/bindingstest, type TestFloat3 struct, D float32
+pkg syscall/zx/fidl/bindingstest, type TestFuchsiaIoReadAtResponse struct
+pkg syscall/zx/fidl/bindingstest, type TestFuchsiaIoReadAtResponse struct, Data []uint8
+pkg syscall/zx/fidl/bindingstest, type TestFuchsiaIoReadAtResponse struct, S int32
+pkg syscall/zx/fidl/bindingstest, type TestFuchsiaIoWriteAtRequest struct
+pkg syscall/zx/fidl/bindingstest, type TestFuchsiaIoWriteAtRequest struct, Data []uint8
+pkg syscall/zx/fidl/bindingstest, type TestFuchsiaIoWriteAtRequest struct, Offset uint64
+pkg syscall/zx/fidl/bindingstest, type TestFuchsiaPosixSocketSendMsgRequest struct
+pkg syscall/zx/fidl/bindingstest, type TestFuchsiaPosixSocketSendMsgRequest struct, Control []uint8
+pkg syscall/zx/fidl/bindingstest, type TestFuchsiaPosixSocketSendMsgRequest struct, Data [][]uint8
+pkg syscall/zx/fidl/bindingstest, type TestFuchsiaPosixSocketSendMsgRequest struct, Flags int16
+pkg syscall/zx/fidl/bindingstest, type TestFuchsiaPosixSocketSendMsgRequest struct, Sockaddr []uint8
+pkg syscall/zx/fidl/bindingstest, type TestHandle1 struct
+pkg syscall/zx/fidl/bindingstest, type TestHandle1 struct, A zx.Handle
+pkg syscall/zx/fidl/bindingstest, type TestHandle1 struct, B zx.Handle
+pkg syscall/zx/fidl/bindingstest, type TestHandle1 struct, C zx.VMO
+pkg syscall/zx/fidl/bindingstest, type TestHandle1 struct, D zx.VMO
+pkg syscall/zx/fidl/bindingstest, type TestHandle2 struct
+pkg syscall/zx/fidl/bindingstest, type TestHandle2 struct, A []zx.Handle
+pkg syscall/zx/fidl/bindingstest, type TestHandle2 struct, B []zx.VMO
+pkg syscall/zx/fidl/bindingstest, type TestInterface1 struct
+pkg syscall/zx/fidl/bindingstest, type TestInterface1 struct, A Test1WithCtxInterface
+pkg syscall/zx/fidl/bindingstest, type TestInterface1 struct, B Test1WithCtxInterface
+pkg syscall/zx/fidl/bindingstest, type TestInterface1 struct, C Test1WithCtxInterfaceRequest
+pkg syscall/zx/fidl/bindingstest, type TestInterface1 struct, D Test1WithCtxInterfaceRequest
+pkg syscall/zx/fidl/bindingstest, type TestNewerSimpleTable struct
+pkg syscall/zx/fidl/bindingstest, type TestNewerSimpleTable struct, Table NewerSimpleTable
+pkg syscall/zx/fidl/bindingstest, type TestOlderSimpleTable struct
+pkg syscall/zx/fidl/bindingstest, type TestOlderSimpleTable struct, Table OlderSimpleTable
+pkg syscall/zx/fidl/bindingstest, type TestOptStringWithBound struct
+pkg syscall/zx/fidl/bindingstest, type TestOptStringWithBound struct, A *string
+pkg syscall/zx/fidl/bindingstest, type TestPackageResolverResolveRequest struct
+pkg syscall/zx/fidl/bindingstest, type TestPackageResolverResolveRequest struct, Dir EthernetDeviceWithCtxInterfaceRequest
+pkg syscall/zx/fidl/bindingstest, type TestPackageResolverResolveRequest struct, PackageUrl string
+pkg syscall/zx/fidl/bindingstest, type TestPackageResolverResolveRequest struct, Selectors []string
+pkg syscall/zx/fidl/bindingstest, type TestPackageResolverResolveRequest struct, UpdatePolicy UpdatePolicy
+pkg syscall/zx/fidl/bindingstest, type TestSimple struct
+pkg syscall/zx/fidl/bindingstest, type TestSimple struct, X int64
+pkg syscall/zx/fidl/bindingstest, type TestSimpleBool struct
+pkg syscall/zx/fidl/bindingstest, type TestSimpleBool struct, X bool
+pkg syscall/zx/fidl/bindingstest, type TestSimpleTable struct
+pkg syscall/zx/fidl/bindingstest, type TestSimpleTable struct, Table SimpleTable
+pkg syscall/zx/fidl/bindingstest, type TestStrictXUnion1 struct
+pkg syscall/zx/fidl/bindingstest, type TestStrictXUnion1 struct, A StrictXUnion1
+pkg syscall/zx/fidl/bindingstest, type TestStrictXUnion1 struct, B *StrictXUnion1
+pkg syscall/zx/fidl/bindingstest, type TestStrictXUnion2 struct
+pkg syscall/zx/fidl/bindingstest, type TestStrictXUnion2 struct, A []StrictXUnion1
+pkg syscall/zx/fidl/bindingstest, type TestStrictXUnion2 struct, B []*StrictXUnion1
+pkg syscall/zx/fidl/bindingstest, type TestString1 struct
+pkg syscall/zx/fidl/bindingstest, type TestString1 struct, A string
+pkg syscall/zx/fidl/bindingstest, type TestString1 struct, B *string
+pkg syscall/zx/fidl/bindingstest, type TestString2 struct
+pkg syscall/zx/fidl/bindingstest, type TestString2 struct, A [2]string
+pkg syscall/zx/fidl/bindingstest, type TestString3 struct
+pkg syscall/zx/fidl/bindingstest, type TestString3 struct, A [2]string
+pkg syscall/zx/fidl/bindingstest, type TestString3 struct, B [2]*string
+pkg syscall/zx/fidl/bindingstest, type TestStringWithBound struct
+pkg syscall/zx/fidl/bindingstest, type TestStringWithBound struct, A string
+pkg syscall/zx/fidl/bindingstest, type TestStruct1 struct
+pkg syscall/zx/fidl/bindingstest, type TestStruct1 struct, A TestSimple
+pkg syscall/zx/fidl/bindingstest, type TestStruct1 struct, B *TestSimple
+pkg syscall/zx/fidl/bindingstest, type TestStruct2 struct
+pkg syscall/zx/fidl/bindingstest, type TestStruct2 struct, A TestArray1
+pkg syscall/zx/fidl/bindingstest, type TestStruct2 struct, B TestFloat1
+pkg syscall/zx/fidl/bindingstest, type TestStruct2 struct, C TestVector1
+pkg syscall/zx/fidl/bindingstest, type TestStruct2 struct, D *TestString1
+pkg syscall/zx/fidl/bindingstest, type TestUcharEnum uint8
+pkg syscall/zx/fidl/bindingstest, type TestUcharEnumVec struct
+pkg syscall/zx/fidl/bindingstest, type TestUcharEnumVec struct, Values []TestUcharEnum
+pkg syscall/zx/fidl/bindingstest, type TestUnion1 struct
+pkg syscall/zx/fidl/bindingstest, type TestUnion1 struct, A Union1
+pkg syscall/zx/fidl/bindingstest, type TestUnion1 struct, B *Union1
+pkg syscall/zx/fidl/bindingstest, type TestUnion2 struct
+pkg syscall/zx/fidl/bindingstest, type TestUnion2 struct, A []Union1
+pkg syscall/zx/fidl/bindingstest, type TestUnion2 struct, B []*Union1
+pkg syscall/zx/fidl/bindingstest, type TestVector1 struct
+pkg syscall/zx/fidl/bindingstest, type TestVector1 struct, A []int8
+pkg syscall/zx/fidl/bindingstest, type TestVector1 struct, B *[]int16
+pkg syscall/zx/fidl/bindingstest, type TestVector1 struct, C []int32
+pkg syscall/zx/fidl/bindingstest, type TestVector1 struct, D *[]int64
+pkg syscall/zx/fidl/bindingstest, type TestVector2 struct
+pkg syscall/zx/fidl/bindingstest, type TestVector2 struct, A [2][]int8
+pkg syscall/zx/fidl/bindingstest, type TestVector2 struct, B [][]int8
+pkg syscall/zx/fidl/bindingstest, type TestVector2 struct, C []*[]string
+pkg syscall/zx/fidl/bindingstest, type TestWithTableAndInt struct
+pkg syscall/zx/fidl/bindingstest, type TestWithTableAndInt struct, Foo uint64
+pkg syscall/zx/fidl/bindingstest, type TestWithTableAndInt struct, Table SimpleTable
+pkg syscall/zx/fidl/bindingstest, type TestXUnion1 struct
+pkg syscall/zx/fidl/bindingstest, type TestXUnion1 struct, A XUnion1
+pkg syscall/zx/fidl/bindingstest, type TestXUnion1 struct, B *XUnion1
+pkg syscall/zx/fidl/bindingstest, type TestXUnion2 struct
+pkg syscall/zx/fidl/bindingstest, type TestXUnion2 struct, A []XUnion1
+pkg syscall/zx/fidl/bindingstest, type TestXUnion2 struct, B []*XUnion1
+pkg syscall/zx/fidl/bindingstest, type Union1 struct
+pkg syscall/zx/fidl/bindingstest, type Union1 struct, A [3]int8
+pkg syscall/zx/fidl/bindingstest, type Union1 struct, B TestSimple
+pkg syscall/zx/fidl/bindingstest, type Union1 struct, D float32
+pkg syscall/zx/fidl/bindingstest, type Union1 struct, embedded I_union1Tag
+pkg syscall/zx/fidl/bindingstest, type UnionInsideUnion struct
+pkg syscall/zx/fidl/bindingstest, type UnionInsideUnion struct, A float32
+pkg syscall/zx/fidl/bindingstest, type UnionInsideUnion struct, B XUnion1AsUnion
+pkg syscall/zx/fidl/bindingstest, type UnionInsideUnion struct, embedded I_unionInsideUnionTag
+pkg syscall/zx/fidl/bindingstest, type UnionInsideUnionStruct struct
+pkg syscall/zx/fidl/bindingstest, type UnionInsideUnionStruct struct, U UnionInsideUnion
+pkg syscall/zx/fidl/bindingstest, type UpdatePolicy struct
+pkg syscall/zx/fidl/bindingstest, type UpdatePolicy struct, AllowOldVersions bool
+pkg syscall/zx/fidl/bindingstest, type UpdatePolicy struct, FetchIfAbsent bool
+pkg syscall/zx/fidl/bindingstest, type XUnion1 struct
+pkg syscall/zx/fidl/bindingstest, type XUnion1 struct, A [3]int8
+pkg syscall/zx/fidl/bindingstest, type XUnion1 struct, B TestSimple
+pkg syscall/zx/fidl/bindingstest, type XUnion1 struct, D float32
+pkg syscall/zx/fidl/bindingstest, type XUnion1 struct, I_unknownData []uint8
+pkg syscall/zx/fidl/bindingstest, type XUnion1 struct, embedded I_xUnion1Tag
+pkg syscall/zx/fidl/bindingstest, type XUnion1AsUnion struct
+pkg syscall/zx/fidl/bindingstest, type XUnion1AsUnion struct, A [3]int8
+pkg syscall/zx/fidl/bindingstest, type XUnion1AsUnion struct, B TestSimple
+pkg syscall/zx/fidl/bindingstest, type XUnion1AsUnion struct, D float32
+pkg syscall/zx/fidl/bindingstest, type XUnion1AsUnion struct, embedded I_xUnion1AsUnionTag
+pkg syscall/zx/fidl/bindingstest, type XUnion1AsUnionStruct struct
+pkg syscall/zx/fidl/bindingstest, type XUnion1AsUnionStruct struct, Xuau XUnion1AsUnion
+pkg syscall/zx/fidl/bindingstest, type XUnion1Struct struct
+pkg syscall/zx/fidl/bindingstest, type XUnion1Struct struct, Xu XUnion1
+pkg syscall/zx/fidl/bindingstest, type XUnionInsideXUnion struct
+pkg syscall/zx/fidl/bindingstest, type XUnionInsideXUnion struct, A float32
+pkg syscall/zx/fidl/bindingstest, type XUnionInsideXUnion struct, B XUnion1
+pkg syscall/zx/fidl/bindingstest, type XUnionInsideXUnion struct, I_unknownData []uint8
+pkg syscall/zx/fidl/bindingstest, type XUnionInsideXUnion struct, embedded I_xUnionInsideXUnionTag
+pkg syscall/zx/fidl/bindingstest, type XUnionInsideXUnionStruct struct
+pkg syscall/zx/fidl/bindingstest, type XUnionInsideXUnionStruct struct, U XUnionInsideXUnion
