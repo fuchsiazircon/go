@@ -9,7 +9,7 @@ package fidl_test
 import (
 	"testing"
 
-	. "syscall/zx/fidl/bindingstest"
+	. "syscall/zx/fidl/internal/bindingstest"
 )
 
 func TestUnionStructFieldFactory(t *testing.T) {
