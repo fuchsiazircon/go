@@ -22,6 +22,30 @@
       "revId": "e42fe4427620cf8b38c3add9969939a012e2343a",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "3175a162_6a75dcbb",
+        "filename": "api/fuchsia.txt",
+        "patchSetId": 3
+      },
+      "lineNbr": 707,
+      "author": {
+        "id": 30935
+      },
+      "writtenOn": "2020-08-24T13:09:36Z",
+      "side": 1,
+      "message": "is there any reason that can\u0027t be done before this change to reduce churn?",
+      "parentUuid": "96124b4a_fcb0ecfb",
+      "range": {
+        "startLine": 706,
+        "startChar": 46,
+        "endLine": 707,
+        "endChar": 63
+      },
+      "revId": "e42fe4427620cf8b38c3add9969939a012e2343a",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
     }
   ]
 }
