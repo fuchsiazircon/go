@@ -117,6 +117,30 @@
       "revId": "e42fe4427620cf8b38c3add9969939a012e2343a",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "046a9f37_e2c9b6af",
+        "filename": "api/fuchsia.txt",
+        "patchSetId": 3
+      },
+      "lineNbr": 707,
+      "author": {
+        "id": 30935
+      },
+      "writtenOn": "2020-08-24T17:46:15Z",
+      "side": 1,
+      "message": "I spoke too soon - there\u0027s a dependency on bindingstest in fuchsia.git: src/lib/component/serve_test.go\n\nDid you have a plan in mind to limit the dependencies one way or another? We should decrease the entanglement between repositories if at all possible.",
+      "parentUuid": "00634b21_7b6960e6",
+      "range": {
+        "startLine": 706,
+        "startChar": 46,
+        "endLine": 707,
+        "endChar": 63
+      },
+      "revId": "e42fe4427620cf8b38c3add9969939a012e2343a",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
     }
   ]
 }
