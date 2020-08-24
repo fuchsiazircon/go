@@ -46,6 +46,30 @@
       "revId": "e42fe4427620cf8b38c3add9969939a012e2343a",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3d4d7c17_f66b842b",
+        "filename": "api/fuchsia.txt",
+        "patchSetId": 3
+      },
+      "lineNbr": 707,
+      "author": {
+        "id": 5100
+      },
+      "writtenOn": "2020-08-24T14:04:50Z",
+      "side": 1,
+      "message": "I guess the reason for doing it this way was that I worked on this change first and then discovered that the API changed after I was finished. This is a separate change that I prefer to do separate. If I do it first and rebase it on top, then I will end up with a bunch of merge conflicts that are avoided if the API change happens afterwards.",
+      "parentUuid": "3175a162_6a75dcbb",
+      "range": {
+        "startLine": 706,
+        "startChar": 46,
+        "endLine": 707,
+        "endChar": 63
+      },
+      "revId": "e42fe4427620cf8b38c3add9969939a012e2343a",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
     }
   ]
 }
