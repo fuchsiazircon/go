@@ -2,12 +2,9 @@
 // Use of this source code is governed by a BSD-style license that can be
 // found in the LICENSE file.
 
-// +build fuchsia
-
 package fidl_test
 
 import (
-	"fmt"
 	"math/rand"
 	"reflect"
 	"strings"
@@ -199,18 +196,10 @@ func general() []example {
 	xu1.SetB(TestSimple{X: 555})
 	sxu1.SetB(TestSimple{X: 555})
 
-	vmo, err := zx.NewVMO(10, 0)
-	if err != nil {
-		panic(fmt.Sprintf("failed to create vmo: %v", err))
-	}
-	defer vmo.Close()
-
-	h0, h1, err := zx.NewChannel(0)
-	defer h0.Close()
-	defer h1.Close()
-	if err != nil {
-		panic(fmt.Sprintf("failed to create vmo: %v", err))
-	}
+	// Fake handles.
+	vmo := zx.VMO(1)
+	h0 := zx.Channel(2)
+	h1 := zx.Channel(3)
 
 	st1 := SimpleTable{}
 	st1.SetX(42)
