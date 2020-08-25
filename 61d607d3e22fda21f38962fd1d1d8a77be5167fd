@@ -16,6 +16,24 @@
       "revId": "61d607d3e22fda21f38962fd1d1d8a77be5167fd",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "467f9d05_4d11a7c4",
+        "filename": "src/syscall/zx/fidl/internal/bindingstest/impl.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 30935
+      },
+      "writtenOn": "2020-08-25T22:10:17Z",
+      "side": 0,
+      "message": "Done",
+      "parentUuid": "27e84932_d4a3a3e2",
+      "revId": "61d607d3e22fda21f38962fd1d1d8a77be5167fd",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
     }
   ]
 }

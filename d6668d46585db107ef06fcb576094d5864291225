@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "03972e96_31f5a848",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 8
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 30935
+      },
+      "writtenOn": "2020-08-25T22:10:17Z",
+      "side": 1,
+      "message": "I think this is ready. I\u0027ve shuffled things around so that this can go in, followed by:\n\nhttps://fuchsia-review.googlesource.com/c/fuchsia/+/420677\nhttps://fuchsia-review.googlesource.com/c/third_party/go/+/420135\nhttps://fuchsia-review.googlesource.com/c/fuchsia/+/420678\n\nUltimately removing from this repo the FIDL tests that exercise code that isn\u0027t in this repo.",
+      "revId": "d6668d46585db107ef06fcb576094d5864291225",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    }
+  ]
+}
