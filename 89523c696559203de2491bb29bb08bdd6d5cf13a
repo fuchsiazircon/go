@@ -22,6 +22,30 @@
       "revId": "89523c696559203de2491bb29bb08bdd6d5cf13a",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "561d682d_028a96e7",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 30935
+      },
+      "writtenOn": "2020-08-25T16:46:25Z",
+      "side": 1,
+      "message": "it\u0027s a different repo, the hash alone is not sufficient",
+      "parentUuid": "f5ec4ad1_cb0e8990",
+      "range": {
+        "startLine": 9,
+        "startChar": 17,
+        "endLine": 9,
+        "endChar": 24
+      },
+      "revId": "89523c696559203de2491bb29bb08bdd6d5cf13a",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
     }
   ]
 }
