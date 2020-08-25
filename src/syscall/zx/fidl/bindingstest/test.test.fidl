@@ -201,15 +201,15 @@ struct TestStrictXUnion2 {
 };
 
 struct TestHandle1 {
-    handle a;
-    handle? b;
-    handle<vmo> c;
-    handle<vmo>? d;
+    zx.handle a;
+    zx.handle? b;
+    zx.handle:VMO c;
+    zx.handle:VMO? d;
 };
 
 struct TestHandle2 {
-    vector<handle>:1 a;
-    vector<handle<vmo>?>:1 b;
+    vector<zx.handle>:1 a;
+    vector<zx.handle:VMO?>:1 b;
 };
 
 protocol Test1 {
@@ -219,7 +219,7 @@ protocol Test1 {
     -> Surprise(string foo);
     // 7 is READ | TRANSFER | DUPLICATE
     // TODO(fxbug.dev/43948) Replace with zx.rights.READ | ...
-    EchoHandleRights(handle<port, 7> h) -> (uint32 rights);
+    EchoHandleRights(zx.handle:<PORT, 7> h) -> (uint32 rights);
 };
 
 struct TestInterface1 {
@@ -349,9 +349,9 @@ struct TestUcharEnumVec {
 struct HandleRightsSubtypeTestStruct {
     // 3 is READ | TRANSFER
     // TODO(fxbug.dev/43948) Replace with zx.rights.READ | ...
-    vector<handle<vmo, 3>> h;
+    vector<zx.handle:<VMO, 3>> h;
 };
 
 struct PlainHandleTestStruct {
-    handle h;
+    zx.handle h;
 };
