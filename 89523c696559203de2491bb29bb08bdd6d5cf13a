@@ -46,6 +46,30 @@
       "revId": "89523c696559203de2491bb29bb08bdd6d5cf13a",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c4770418_56ab608b",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 30867
+      },
+      "writtenOn": "2020-08-25T16:48:29Z",
+      "side": 1,
+      "message": "Whoops, forgot about that. Thanks.",
+      "parentUuid": "561d682d_028a96e7",
+      "range": {
+        "startLine": 9,
+        "startChar": 17,
+        "endLine": 9,
+        "endChar": 24
+      },
+      "revId": "89523c696559203de2491bb29bb08bdd6d5cf13a",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
     }
   ]
 }
