@@ -298,6 +298,14 @@ TEXT ·Sys_futex_wake_handle_close_thread_exit(SB),NOSPLIT,$0
 TEXT ·Sys_ticks_get_via_kernel(SB),NOSPLIT,$0
 	JMP runtime·vdsoCall_zx_ticks_get_via_kernel(SB)
 
+// func Sys_msi_allocate(handle Handle, count uint32, out_allocation *Handle) Status
+TEXT ·Sys_msi_allocate(SB),NOSPLIT,$0
+	JMP runtime·vdsoCall_zx_msi_allocate(SB)
+
+// func Sys_msi_create(handle Handle, options uint32, msi_id uint32, vmo Handle, vmo_offset uint, out_interrupt *Handle) Status
+TEXT ·Sys_msi_create(SB),NOSPLIT,$0
+	JMP runtime·vdsoCall_zx_msi_create(SB)
+
 // func Sys_mtrace_control(handle Handle, kind uint32, action uint32, options uint32, ptr unsafe.Pointer, ptr_size uint) Status
 TEXT ·Sys_mtrace_control(SB),NOSPLIT,$0
 	JMP runtime·vdsoCall_zx_mtrace_control(SB)
@@ -358,6 +366,10 @@ TEXT ·Sys_pager_detach_vmo(SB),NOSPLIT,$0
 TEXT ·Sys_pager_supply_pages(SB),NOSPLIT,$0
 	JMP runtime·vdsoCall_zx_pager_supply_pages(SB)
 
+// func Sys_pager_op_range(pager Handle, op uint32, pager_vmo Handle, offset uint64, length uint64, data uint64) Status
+TEXT ·Sys_pager_op_range(SB),NOSPLIT,$0
+	JMP runtime·vdsoCall_zx_pager_op_range(SB)
+
 // func Sys_pc_firmware_tables(handle Handle, acpi_rsdp *Paddr, smbios *Paddr) Status
 TEXT ·Sys_pc_firmware_tables(SB),NOSPLIT,$0
 	JMP runtime·vdsoCall_zx_pc_firmware_tables(SB)
@@ -366,7 +378,7 @@ TEXT ·Sys_pc_firmware_tables(SB),NOSPLIT,$0
 TEXT ·Sys_pci_get_nth_device(SB),NOSPLIT,$0
 	JMP runtime·vdsoCall_zx_pci_get_nth_device(SB)
 
-// func Sys_pci_enable_bus_master(handle Handle, enable bool) Status
+// func Sys_pci_enable_bus_master(handle Handle, enable uint32) Status
 TEXT ·Sys_pci_enable_bus_master(SB),NOSPLIT,$0
 	JMP runtime·vdsoCall_zx_pci_enable_bus_master(SB)
 
@@ -382,7 +394,7 @@ TEXT ·Sys_pci_config_read(SB),NOSPLIT,$0
 TEXT ·Sys_pci_config_write(SB),NOSPLIT,$0
 	JMP runtime·vdsoCall_zx_pci_config_write(SB)
 
-// func Sys_pci_cfg_pio_rw(handle Handle, bus uint8, dev uint8, funk uint8, offset uint8, val *uint32, width uint, write bool) Status
+// func Sys_pci_cfg_pio_rw(handle Handle, bus uint8, dev uint8, funk uint8, offset uint8, val *uint32, width uint, write uint32) Status
 TEXT ·Sys_pci_cfg_pio_rw(SB),NOSPLIT,$0
 	JMP runtime·vdsoCall_zx_pci_cfg_pio_rw(SB)
 
@@ -406,7 +418,7 @@ TEXT ·Sys_pci_set_irq_mode(SB),NOSPLIT,$0
 TEXT ·Sys_pci_init(SB),NOSPLIT,$0
 	JMP runtime·vdsoCall_zx_pci_init(SB)
 
-// func Sys_pci_add_subtract_io_range(handle Handle, mmio bool, base uint64, len uint64, add bool) Status
+// func Sys_pci_add_subtract_io_range(handle Handle, mmio uint32, base uint64, len uint64, add uint32) Status
 TEXT ·Sys_pci_add_subtract_io_range(SB),NOSPLIT,$0
 	JMP runtime·vdsoCall_zx_pci_add_subtract_io_range(SB)
 
@@ -478,6 +490,30 @@ TEXT ·Sys_socket_read(SB),NOSPLIT,$0
 TEXT ·Sys_socket_shutdown(SB),NOSPLIT,$0
 	JMP runtime·vdsoCall_zx_socket_shutdown(SB)
 
+// func Sys_stream_create(options uint32, vmo Handle, seek uint64, out_stream *Handle) Status
+TEXT ·Sys_stream_create(SB),NOSPLIT,$0
+	JMP runtime·vdsoCall_zx_stream_create(SB)
+
+// func Sys_stream_writev(handle Handle, options uint32, vector *Iovec, num_vector uint, actual *uint) Status
+TEXT ·Sys_stream_writev(SB),NOSPLIT,$0
+	JMP runtime·vdsoCall_zx_stream_writev(SB)
+
+// func Sys_stream_writev_at(handle Handle, options uint32, offset uint64, vector *Iovec, num_vector uint, actual *uint) Status
+TEXT ·Sys_stream_writev_at(SB),NOSPLIT,$0
+	JMP runtime·vdsoCall_zx_stream_writev_at(SB)
+
+// func Sys_stream_readv(handle Handle, options uint32, vector *Iovec, num_vector uint, actual *uint) Status
+TEXT ·Sys_stream_readv(SB),NOSPLIT,$0
+	JMP runtime·vdsoCall_zx_stream_readv(SB)
+
+// func Sys_stream_readv_at(handle Handle, options uint32, offset uint64, vector *Iovec, num_vector uint, actual *uint) Status
+TEXT ·Sys_stream_readv_at(SB),NOSPLIT,$0
+	JMP runtime·vdsoCall_zx_stream_readv_at(SB)
+
+// func Sys_stream_seek(handle Handle, whence uint32, offset int64, out_seek *Off) Status
+TEXT ·Sys_stream_seek(SB),NOSPLIT,$0
+	JMP runtime·vdsoCall_zx_stream_seek(SB)
+
 // func Sys_syscall_test_0() Status
 TEXT ·Sys_syscall_test_0(SB),NOSPLIT,$0
 	JMP runtime·vdsoCall_zx_syscall_test_0(SB)
@@ -530,9 +566,9 @@ TEXT ·Sys_system_get_dcache_line_size(SB),NOSPLIT,$0
 TEXT ·Sys_system_get_num_cpus(SB),NOSPLIT,$0
 	JMP runtime·vdsoCall_zx_system_get_num_cpus(SB)
 
-// func Sys_system_get_version(version *uint8, version_size uint) Status
-TEXT ·Sys_system_get_version(SB),NOSPLIT,$0
-	JMP runtime·vdsoCall_zx_system_get_version(SB)
+// func Sys_system_get_version_string() String_view
+TEXT ·Sys_system_get_version_string(SB),NOSPLIT,$0
+	JMP runtime·vdsoCall_zx_system_get_version_string(SB)
 
 // func Sys_system_get_physmem() uint64
 TEXT ·Sys_system_get_physmem(SB),NOSPLIT,$0

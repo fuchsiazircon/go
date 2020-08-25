@@ -34,7 +34,7 @@ func Sys_channel_read(handle Handle, options uint32, bytes unsafe.Pointer, handl
 
 //go:noescape
 //go:nosplit
-func Sys_channel_read_etc(handle Handle, options uint32, bytes unsafe.Pointer, handles *HandleInfo, num_bytes uint32, num_handles uint32, actual_bytes *uint32, actual_handles *uint32) Status
+func Sys_channel_read_etc(handle Handle, options uint32, bytes unsafe.Pointer, handles *int, num_bytes uint32, num_handles uint32, actual_bytes *uint32, actual_handles *uint32) Status
 
 //go:noescape
 //go:nosplit
@@ -302,6 +302,14 @@ func Sys_ticks_get_via_kernel() int64
 
 //go:noescape
 //go:nosplit
+func Sys_msi_allocate(handle Handle, count uint32, out_allocation *Handle) Status
+
+//go:noescape
+//go:nosplit
+func Sys_msi_create(handle Handle, options uint32, msi_id uint32, vmo Handle, vmo_offset uint, out_interrupt *Handle) Status
+
+//go:noescape
+//go:nosplit
 func Sys_mtrace_control(handle Handle, kind uint32, action uint32, options uint32, ptr unsafe.Pointer, ptr_size uint) Status
 
 //go:noescape
@@ -362,6 +370,10 @@ func Sys_pager_supply_pages(pager Handle, pager_vmo Handle, offset uint64, lengt
 
 //go:noescape
 //go:nosplit
+func Sys_pager_op_range(pager Handle, op uint32, pager_vmo Handle, offset uint64, length uint64, data uint64) Status
+
+//go:noescape
+//go:nosplit
 func Sys_pc_firmware_tables(handle Handle, acpi_rsdp *Paddr, smbios *Paddr) Status
 
 //go:noescape
@@ -370,7 +382,7 @@ func Sys_pci_get_nth_device(handle Handle, index uint32, out_info *uintptr, out_
 
 //go:noescape
 //go:nosplit
-func Sys_pci_enable_bus_master(handle Handle, enable bool) Status
+func Sys_pci_enable_bus_master(handle Handle, enable uint32) Status
 
 //go:noescape
 //go:nosplit
@@ -386,7 +398,7 @@ func Sys_pci_config_write(handle Handle, offset uint16, width uint, val uint32) 
 
 //go:noescape
 //go:nosplit
-func Sys_pci_cfg_pio_rw(handle Handle, bus uint8, dev uint8, funk uint8, offset uint8, val *uint32, width uint, write bool) Status
+func Sys_pci_cfg_pio_rw(handle Handle, bus uint8, dev uint8, funk uint8, offset uint8, val *uint32, width uint, write uint32) Status
 
 //go:noescape
 //go:nosplit
@@ -410,7 +422,7 @@ func Sys_pci_init(handle Handle, init_buf *uintptr, len uint32) Status
 
 //go:noescape
 //go:nosplit
-func Sys_pci_add_subtract_io_range(handle Handle, mmio bool, base uint64, len uint64, add bool) Status
+func Sys_pci_add_subtract_io_range(handle Handle, mmio uint32, base uint64, len uint64, add uint32) Status
 
 //go:noescape
 //go:nosplit
@@ -482,6 +494,30 @@ func Sys_socket_shutdown(handle Handle, options uint32) Status
 
 //go:noescape
 //go:nosplit
+func Sys_stream_create(options uint32, vmo Handle, seek uint64, out_stream *Handle) Status
+
+//go:noescape
+//go:nosplit
+func Sys_stream_writev(handle Handle, options uint32, vector *Iovec, num_vector uint, actual *uint) Status
+
+//go:noescape
+//go:nosplit
+func Sys_stream_writev_at(handle Handle, options uint32, offset uint64, vector *Iovec, num_vector uint, actual *uint) Status
+
+//go:noescape
+//go:nosplit
+func Sys_stream_readv(handle Handle, options uint32, vector *Iovec, num_vector uint, actual *uint) Status
+
+//go:noescape
+//go:nosplit
+func Sys_stream_readv_at(handle Handle, options uint32, offset uint64, vector *Iovec, num_vector uint, actual *uint) Status
+
+//go:noescape
+//go:nosplit
+func Sys_stream_seek(handle Handle, whence uint32, offset int64, out_seek *Off) Status
+
+//go:noescape
+//go:nosplit
 func Sys_syscall_test_0() Status
 
 //go:noescape
@@ -534,7 +570,7 @@ func Sys_system_get_num_cpus() uint32
 
 //go:noescape
 //go:nosplit
-func Sys_system_get_version(version *uint8, version_size uint) Status
+func Sys_system_get_version_string() String_view
 
 //go:noescape
 //go:nosplit

@@ -1276,6 +1276,43 @@ TEXT runtime·vdsoCall_zx_ticks_get_via_kernel(SB),NOSPLIT,$0-8
 	MOVD $0, m_vdsoSP(R21)
 	RET
 
+// func vdsoCall_zx_msi_allocate(handle uint32, count uint32, out_allocation unsafe.Pointer) int32
+TEXT runtime·vdsoCall_zx_msi_allocate(SB),NOSPLIT,$0-20
+	GO_ARGS
+	NO_LOCAL_POINTERS
+	MOVD g_m(g), R21
+	MOVD LR, m_vdsoPC(R21)
+	MOVD RSP, R20
+	MOVD R20, m_vdsoSP(R21)
+	MOVW handle+0(FP), R0
+	MOVW count+4(FP), R1
+	MOVD out_allocation+8(FP), R2
+	BL vdso_zx_msi_allocate(SB)
+	MOVW R0, ret+16(FP)
+	MOVD g_m(g), R21
+	MOVD $0, m_vdsoSP(R21)
+	RET
+
+// func vdsoCall_zx_msi_create(handle uint32, options uint32, msi_id uint32, vmo uint32, vmo_offset uint, out_interrupt unsafe.Pointer) int32
+TEXT runtime·vdsoCall_zx_msi_create(SB),NOSPLIT,$0-36
+	GO_ARGS
+	NO_LOCAL_POINTERS
+	MOVD g_m(g), R21
+	MOVD LR, m_vdsoPC(R21)
+	MOVD RSP, R20
+	MOVD R20, m_vdsoSP(R21)
+	MOVW handle+0(FP), R0
+	MOVW options+4(FP), R1
+	MOVW msi_id+8(FP), R2
+	MOVW vmo+12(FP), R3
+	MOVD vmo_offset+16(FP), R4
+	MOVD out_interrupt+24(FP), R5
+	BL vdso_zx_msi_create(SB)
+	MOVW R0, ret+32(FP)
+	MOVD g_m(g), R21
+	MOVD $0, m_vdsoSP(R21)
+	RET
+
 // func vdsoCall_zx_mtrace_control(handle uint32, kind uint32, action uint32, options uint32, ptr unsafe.Pointer, ptr_size uint) int32
 TEXT runtime·vdsoCall_zx_mtrace_control(SB),NOSPLIT,$0-36
 	GO_ARGS
@@ -1551,6 +1588,26 @@ TEXT runtime·vdsoCall_zx_pager_supply_pages(SB),NOSPLIT,$0-44
 	MOVD $0, m_vdsoSP(R21)
 	RET
 
+// func vdsoCall_zx_pager_op_range(pager uint32, op uint32, pager_vmo uint32, offset uint64, length uint64, data uint64) int32
+TEXT runtime·vdsoCall_zx_pager_op_range(SB),NOSPLIT,$0-44
+	GO_ARGS
+	NO_LOCAL_POINTERS
+	MOVD g_m(g), R21
+	MOVD LR, m_vdsoPC(R21)
+	MOVD RSP, R20
+	MOVD R20, m_vdsoSP(R21)
+	MOVW pager+0(FP), R0
+	MOVW op+4(FP), R1
+	MOVW pager_vmo+8(FP), R2
+	MOVD offset+16(FP), R3
+	MOVD length+24(FP), R4
+	MOVD data+32(FP), R5
+	BL vdso_zx_pager_op_range(SB)
+	MOVW R0, ret+40(FP)
+	MOVD g_m(g), R21
+	MOVD $0, m_vdsoSP(R21)
+	RET
+
 // func vdsoCall_zx_pc_firmware_tables(handle uint32, acpi_rsdp unsafe.Pointer, smbios unsafe.Pointer) int32
 TEXT runtime·vdsoCall_zx_pc_firmware_tables(SB),NOSPLIT,$0-28
 	GO_ARGS
@@ -1586,8 +1643,8 @@ TEXT runtime·vdsoCall_zx_pci_get_nth_device(SB),NOSPLIT,$0-28
 	MOVD $0, m_vdsoSP(R21)
 	RET
 
-// func vdsoCall_zx_pci_enable_bus_master(handle uint32, enable bool) int32
-TEXT runtime·vdsoCall_zx_pci_enable_bus_master(SB),NOSPLIT,$0-20
+// func vdsoCall_zx_pci_enable_bus_master(handle uint32, enable uint32) int32
+TEXT runtime·vdsoCall_zx_pci_enable_bus_master(SB),NOSPLIT,$0-12
 	GO_ARGS
 	NO_LOCAL_POINTERS
 	MOVD g_m(g), R21
@@ -1595,9 +1652,9 @@ TEXT runtime·vdsoCall_zx_pci_enable_bus_master(SB),NOSPLIT,$0-20
 	MOVD RSP, R20
 	MOVD R20, m_vdsoSP(R21)
 	MOVW handle+0(FP), R0
-	MOVD enable+8(FP), R1
+	MOVW enable+4(FP), R1
 	BL vdso_zx_pci_enable_bus_master(SB)
-	MOVW R0, ret+16(FP)
+	MOVW R0, ret+8(FP)
 	MOVD g_m(g), R21
 	MOVD $0, m_vdsoSP(R21)
 	RET
@@ -1653,7 +1710,7 @@ TEXT runtime·vdsoCall_zx_pci_config_write(SB),NOSPLIT,$0-28
 	MOVD $0, m_vdsoSP(R21)
 	RET
 
-// func vdsoCall_zx_pci_cfg_pio_rw(handle uint32, bus uint8, dev uint8, funk uint8, offset uint8, val unsafe.Pointer, width uint, write bool) int32
+// func vdsoCall_zx_pci_cfg_pio_rw(handle uint32, bus uint8, dev uint8, funk uint8, offset uint8, val unsafe.Pointer, width uint, write uint32) int32
 TEXT runtime·vdsoCall_zx_pci_cfg_pio_rw(SB),NOSPLIT,$0-68
 	GO_ARGS
 	NO_LOCAL_POINTERS
@@ -1668,7 +1725,7 @@ TEXT runtime·vdsoCall_zx_pci_cfg_pio_rw(SB),NOSPLIT,$0-68
 	MOVD offset+32(FP), R4
 	MOVD val+40(FP), R5
 	MOVD width+48(FP), R6
-	MOVD write+56(FP), R7
+	MOVW write+56(FP), R7
 	BL vdso_zx_pci_cfg_pio_rw(SB)
 	MOVW R0, ret+64(FP)
 	MOVD g_m(g), R21
@@ -1761,8 +1818,8 @@ TEXT runtime·vdsoCall_zx_pci_init(SB),NOSPLIT,$0-28
 	MOVD $0, m_vdsoSP(R21)
 	RET
 
-// func vdsoCall_zx_pci_add_subtract_io_range(handle uint32, mmio bool, base uint64, len uint64, add bool) int32
-TEXT runtime·vdsoCall_zx_pci_add_subtract_io_range(SB),NOSPLIT,$0-44
+// func vdsoCall_zx_pci_add_subtract_io_range(handle uint32, mmio uint32, base uint64, len uint64, add uint32) int32
+TEXT runtime·vdsoCall_zx_pci_add_subtract_io_range(SB),NOSPLIT,$0-36
 	GO_ARGS
 	NO_LOCAL_POINTERS
 	MOVD g_m(g), R21
@@ -1770,12 +1827,12 @@ TEXT runtime·vdsoCall_zx_pci_add_subtract_io_range(SB),NOSPLIT,$0-44
 	MOVD RSP, R20
 	MOVD R20, m_vdsoSP(R21)
 	MOVW handle+0(FP), R0
-	MOVD mmio+8(FP), R1
-	MOVD base+16(FP), R2
-	MOVD len+24(FP), R3
-	MOVD add+32(FP), R4
+	MOVW mmio+4(FP), R1
+	MOVD base+8(FP), R2
+	MOVD len+16(FP), R3
+	MOVW add+24(FP), R4
 	BL vdso_zx_pci_add_subtract_io_range(SB)
-	MOVW R0, ret+40(FP)
+	MOVW R0, ret+32(FP)
 	MOVD g_m(g), R21
 	MOVD $0, m_vdsoSP(R21)
 	RET
@@ -2082,6 +2139,120 @@ TEXT runtime·vdsoCall_zx_socket_shutdown(SB),NOSPLIT,$0-12
 	MOVD $0, m_vdsoSP(R21)
 	RET
 
+// func vdsoCall_zx_stream_create(options uint32, vmo uint32, seek uint64, out_stream unsafe.Pointer) int32
+TEXT runtime·vdsoCall_zx_stream_create(SB),NOSPLIT,$0-28
+	GO_ARGS
+	NO_LOCAL_POINTERS
+	MOVD g_m(g), R21
+	MOVD LR, m_vdsoPC(R21)
+	MOVD RSP, R20
+	MOVD R20, m_vdsoSP(R21)
+	MOVW options+0(FP), R0
+	MOVW vmo+4(FP), R1
+	MOVD seek+8(FP), R2
+	MOVD out_stream+16(FP), R3
+	BL vdso_zx_stream_create(SB)
+	MOVW R0, ret+24(FP)
+	MOVD g_m(g), R21
+	MOVD $0, m_vdsoSP(R21)
+	RET
+
+// func vdsoCall_zx_stream_writev(handle uint32, options uint32, vector unsafe.Pointer, num_vector uint, actual unsafe.Pointer) int32
+TEXT runtime·vdsoCall_zx_stream_writev(SB),NOSPLIT,$0-36
+	GO_ARGS
+	NO_LOCAL_POINTERS
+	MOVD g_m(g), R21
+	MOVD LR, m_vdsoPC(R21)
+	MOVD RSP, R20
+	MOVD R20, m_vdsoSP(R21)
+	MOVW handle+0(FP), R0
+	MOVW options+4(FP), R1
+	MOVD vector+8(FP), R2
+	MOVD num_vector+16(FP), R3
+	MOVD actual+24(FP), R4
+	BL vdso_zx_stream_writev(SB)
+	MOVW R0, ret+32(FP)
+	MOVD g_m(g), R21
+	MOVD $0, m_vdsoSP(R21)
+	RET
+
+// func vdsoCall_zx_stream_writev_at(handle uint32, options uint32, offset uint64, vector unsafe.Pointer, num_vector uint, actual unsafe.Pointer) int32
+TEXT runtime·vdsoCall_zx_stream_writev_at(SB),NOSPLIT,$0-44
+	GO_ARGS
+	NO_LOCAL_POINTERS
+	MOVD g_m(g), R21
+	MOVD LR, m_vdsoPC(R21)
+	MOVD RSP, R20
+	MOVD R20, m_vdsoSP(R21)
+	MOVW handle+0(FP), R0
+	MOVW options+4(FP), R1
+	MOVD offset+8(FP), R2
+	MOVD vector+16(FP), R3
+	MOVD num_vector+24(FP), R4
+	MOVD actual+32(FP), R5
+	BL vdso_zx_stream_writev_at(SB)
+	MOVW R0, ret+40(FP)
+	MOVD g_m(g), R21
+	MOVD $0, m_vdsoSP(R21)
+	RET
+
+// func vdsoCall_zx_stream_readv(handle uint32, options uint32, vector unsafe.Pointer, num_vector uint, actual unsafe.Pointer) int32
+TEXT runtime·vdsoCall_zx_stream_readv(SB),NOSPLIT,$0-36
+	GO_ARGS
+	NO_LOCAL_POINTERS
+	MOVD g_m(g), R21
+	MOVD LR, m_vdsoPC(R21)
+	MOVD RSP, R20
+	MOVD R20, m_vdsoSP(R21)
+	MOVW handle+0(FP), R0
+	MOVW options+4(FP), R1
+	MOVD vector+8(FP), R2
+	MOVD num_vector+16(FP), R3
+	MOVD actual+24(FP), R4
+	BL vdso_zx_stream_readv(SB)
+	MOVW R0, ret+32(FP)
+	MOVD g_m(g), R21
+	MOVD $0, m_vdsoSP(R21)
+	RET
+
+// func vdsoCall_zx_stream_readv_at(handle uint32, options uint32, offset uint64, vector unsafe.Pointer, num_vector uint, actual unsafe.Pointer) int32
+TEXT runtime·vdsoCall_zx_stream_readv_at(SB),NOSPLIT,$0-44
+	GO_ARGS
+	NO_LOCAL_POINTERS
+	MOVD g_m(g), R21
+	MOVD LR, m_vdsoPC(R21)
+	MOVD RSP, R20
+	MOVD R20, m_vdsoSP(R21)
+	MOVW handle+0(FP), R0
+	MOVW options+4(FP), R1
+	MOVD offset+8(FP), R2
+	MOVD vector+16(FP), R3
+	MOVD num_vector+24(FP), R4
+	MOVD actual+32(FP), R5
+	BL vdso_zx_stream_readv_at(SB)
+	MOVW R0, ret+40(FP)
+	MOVD g_m(g), R21
+	MOVD $0, m_vdsoSP(R21)
+	RET
+
+// func vdsoCall_zx_stream_seek(handle uint32, whence uint32, offset int64, out_seek unsafe.Pointer) int32
+TEXT runtime·vdsoCall_zx_stream_seek(SB),NOSPLIT,$0-28
+	GO_ARGS
+	NO_LOCAL_POINTERS
+	MOVD g_m(g), R21
+	MOVD LR, m_vdsoPC(R21)
+	MOVD RSP, R20
+	MOVD R20, m_vdsoSP(R21)
+	MOVW handle+0(FP), R0
+	MOVW whence+4(FP), R1
+	MOVD offset+8(FP), R2
+	MOVD out_seek+16(FP), R3
+	BL vdso_zx_stream_seek(SB)
+	MOVW R0, ret+24(FP)
+	MOVD g_m(g), R21
+	MOVD $0, m_vdsoSP(R21)
+	RET
+
 // func vdsoCall_zx_syscall_test_0() int32
 TEXT runtime·vdsoCall_zx_syscall_test_0(SB),NOSPLIT,$0-4
 	GO_ARGS
@@ -2305,18 +2476,16 @@ TEXT runtime·vdsoCall_zx_system_get_num_cpus(SB),NOSPLIT,$0-4
 	MOVD $0, m_vdsoSP(R21)
 	RET
 
-// func vdsoCall_zx_system_get_version(version unsafe.Pointer, version_size uint) int32
-TEXT runtime·vdsoCall_zx_system_get_version(SB),NOSPLIT,$0-20
+// func vdsoCall_zx_system_get_version_string() unsafe.Pointer
+TEXT runtime·vdsoCall_zx_system_get_version_string(SB),NOSPLIT,$0-8
 	GO_ARGS
 	NO_LOCAL_POINTERS
 	MOVD g_m(g), R21
 	MOVD LR, m_vdsoPC(R21)
 	MOVD RSP, R20
 	MOVD R20, m_vdsoSP(R21)
-	MOVD version+0(FP), R0
-	MOVD version_size+8(FP), R1
-	BL vdso_zx_system_get_version(SB)
-	MOVW R0, ret+16(FP)
+	BL vdso_zx_system_get_version_string(SB)
+	MOVD R0, ret+0(FP)
 	MOVD g_m(g), R21
 	MOVD $0, m_vdsoSP(R21)
 	RET
