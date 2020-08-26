@@ -166,6 +166,30 @@
     },
     {
       "key": {
+        "uuid": "1bfed992_927e6237",
+        "filename": "src/syscall/zx/fidl/fidl_test/encoding_new_test.go",
+        "patchSetId": 8
+      },
+      "lineNbr": 131,
+      "author": {
+        "id": 30935
+      },
+      "writtenOn": "2020-08-26T16:29:48Z",
+      "side": 0,
+      "message": "Done",
+      "parentUuid": "00566781_32f84d24",
+      "range": {
+        "startLine": 131,
+        "startChar": 15,
+        "endLine": 131,
+        "endChar": 33
+      },
+      "revId": "5f5e2bf41f5d6aaa721875f09e627ab67f5f374a",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "5dba50bb_9fe985ab",
         "filename": "src/syscall/zx/fidl/fidl_test/encoding_new_test.go",
         "patchSetId": 8
@@ -295,6 +319,24 @@
     },
     {
       "key": {
+        "uuid": "f5792927_ded4ba7a",
+        "filename": "src/syscall/zx/fidl/fidl_test/encoding_new_test.go",
+        "patchSetId": 8
+      },
+      "lineNbr": 238,
+      "author": {
+        "id": 30935
+      },
+      "writtenOn": "2020-08-26T16:29:48Z",
+      "side": 0,
+      "message": "Done",
+      "parentUuid": "eda5e248_428a79d8",
+      "revId": "5f5e2bf41f5d6aaa721875f09e627ab67f5f374a",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "3c32e196_f3737a9d",
         "filename": "src/syscall/zx/fidl/fidl_test/encoding_new_test.go",
         "patchSetId": 8
@@ -344,6 +386,24 @@
       "revId": "5f5e2bf41f5d6aaa721875f09e627ab67f5f374a",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "89a879f9_79cc856b",
+        "filename": "src/syscall/zx/fidl/fidl_test/encoding_new_test.go",
+        "patchSetId": 8
+      },
+      "lineNbr": 348,
+      "author": {
+        "id": 30935
+      },
+      "writtenOn": "2020-08-26T16:29:48Z",
+      "side": 0,
+      "message": "Done",
+      "parentUuid": "6325bdd5_60228536",
+      "revId": "5f5e2bf41f5d6aaa721875f09e627ab67f5f374a",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
     },
     {
       "key": {
