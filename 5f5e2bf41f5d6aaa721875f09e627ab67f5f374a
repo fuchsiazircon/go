@@ -142,6 +142,30 @@
     },
     {
       "key": {
+        "uuid": "00566781_32f84d24",
+        "filename": "src/syscall/zx/fidl/fidl_test/encoding_new_test.go",
+        "patchSetId": 8
+      },
+      "lineNbr": 131,
+      "author": {
+        "id": 31168
+      },
+      "writtenOn": "2020-08-26T16:19:36Z",
+      "side": 0,
+      "message": "Yes, you can use fxb/7832 throughout",
+      "parentUuid": "3ef443f4_2a6c42a8",
+      "range": {
+        "startLine": 131,
+        "startChar": 15,
+        "endLine": 131,
+        "endChar": 33
+      },
+      "revId": "5f5e2bf41f5d6aaa721875f09e627ab67f5f374a",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "5dba50bb_9fe985ab",
         "filename": "src/syscall/zx/fidl/fidl_test/encoding_new_test.go",
         "patchSetId": 8
