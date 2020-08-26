@@ -34,6 +34,24 @@
       "revId": "046778a8830933b55d413e636d012cbbe3f1b511",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "a22595c9_55d9e45b",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 30935
+      },
+      "writtenOn": "2020-08-26T20:45:37Z",
+      "side": 1,
+      "message": "soft transition was done here: https://fuchsia-review.googlesource.com/c/fuchsia/+/420677",
+      "parentUuid": "1f95993e_a5553938",
+      "revId": "046778a8830933b55d413e636d012cbbe3f1b511",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
     }
   ]
 }
