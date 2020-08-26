@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "c8e9198d_83f507d0",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 36079
+      },
+      "writtenOn": "2020-08-26T20:19:14Z",
+      "side": 1,
+      "message": "are we doing a soft transition for things that depend on these targets?",
+      "revId": "046778a8830933b55d413e636d012cbbe3f1b511",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    }
+  ]
+}
