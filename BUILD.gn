@@ -202,12 +202,18 @@ fuchsia_test_package("go_fidl_tests") {
   }
 }
 
+group("fidl-tests") {
+  testonly = true
+  deps = [
+    ":go_fidl_tests",
+    ":go_unsafevalue_test($host_toolchain)",
+  ]
+}
+
 group("tests") {
   testonly = true
   deps = [
-    ":go-extended-fidl-test",
-    ":go_fidl_tests",
+    ":fidl-tests",
     ":go_stdlib_tests",
-    ":go_unsafevalue_test($host_toolchain)",
   ]
 }
