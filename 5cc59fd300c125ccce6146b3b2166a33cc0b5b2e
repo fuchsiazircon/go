@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "8e11c0c9_bf58cf2b",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 8
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 31168
+      },
+      "writtenOn": "2020-08-26T14:33:54Z",
+      "side": 1,
+      "message": "It\u0027s too soon to remove these tests, we\u0027d lose a lot of coverage",
+      "revId": "5cc59fd300c125ccce6146b3b2166a33cc0b5b2e",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    }
+  ]
+}

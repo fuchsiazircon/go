@@ -1,0 +1,317 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "b3ed7e1e_48913afd",
+        "filename": "src/syscall/zx/fidl/fidl_test/bindings_test.go",
+        "patchSetId": 8
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 31168
+      },
+      "writtenOn": "2020-08-26T14:33:54Z",
+      "side": 0,
+      "message": "These tests are checking the API of generated types",
+      "revId": "5f5e2bf41f5d6aaa721875f09e627ab67f5f374a",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c9ea8716_dac4ad0e",
+        "filename": "src/syscall/zx/fidl/fidl_test/encoding_new_test.go",
+        "patchSetId": 8
+      },
+      "lineNbr": 58,
+      "author": {
+        "id": 31168
+      },
+      "writtenOn": "2020-08-26T14:33:54Z",
+      "side": 0,
+      "message": "This is not covered anywhere else: the `MessageHeader` struct is manually assembled (where others are code generated), and we ensure here that it properly respect the spec",
+      "revId": "5f5e2bf41f5d6aaa721875f09e627ab67f5f374a",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8d8555a5_a1fbbd59",
+        "filename": "src/syscall/zx/fidl/fidl_test/encoding_new_test.go",
+        "patchSetId": 8
+      },
+      "lineNbr": 86,
+      "author": {
+        "id": 31168
+      },
+      "writtenOn": "2020-08-26T14:33:54Z",
+      "side": 0,
+      "message": "Benj: do we purposefully provide buffers too big in conformance tests to ensure the returned size is properly calculated? If not, we should keep this sort of testing, or augment the conformance tests.",
+      "range": {
+        "startLine": 86,
+        "startChar": 15,
+        "endLine": 86,
+        "endChar": 38
+      },
+      "revId": "5f5e2bf41f5d6aaa721875f09e627ab67f5f374a",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2d1bdc5e_a577d675",
+        "filename": "src/syscall/zx/fidl/fidl_test/encoding_new_test.go",
+        "patchSetId": 8
+      },
+      "lineNbr": 131,
+      "author": {
+        "id": 31168
+      },
+      "writtenOn": "2020-08-26T14:33:54Z",
+      "side": 0,
+      "message": "We are lacking in negative tests in the conformance suite, and I do not think this is covered.",
+      "range": {
+        "startLine": 131,
+        "startChar": 15,
+        "endLine": 131,
+        "endChar": 33
+      },
+      "revId": "5f5e2bf41f5d6aaa721875f09e627ab67f5f374a",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5dba50bb_9fe985ab",
+        "filename": "src/syscall/zx/fidl/fidl_test/encoding_new_test.go",
+        "patchSetId": 8
+      },
+      "lineNbr": 151,
+      "author": {
+        "id": 31168
+      },
+      "writtenOn": "2020-08-26T14:33:54Z",
+      "side": 0,
+      "message": "Same comment about negative tests in the conformance suite",
+      "range": {
+        "startLine": 151,
+        "startChar": 15,
+        "endLine": 151,
+        "endChar": 32
+      },
+      "revId": "5f5e2bf41f5d6aaa721875f09e627ab67f5f374a",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7f546765_5f7b8c07",
+        "filename": "src/syscall/zx/fidl/fidl_test/encoding_new_test.go",
+        "patchSetId": 8
+      },
+      "lineNbr": 171,
+      "author": {
+        "id": 31168
+      },
+      "writtenOn": "2020-08-26T14:33:54Z",
+      "side": 0,
+      "message": "Same comment",
+      "range": {
+        "startLine": 171,
+        "startChar": 15,
+        "endLine": 171,
+        "endChar": 32
+      },
+      "revId": "5f5e2bf41f5d6aaa721875f09e627ab67f5f374a",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "02ffc1f8_9f4bbd5a",
+        "filename": "src/syscall/zx/fidl/fidl_test/encoding_new_test.go",
+        "patchSetId": 8
+      },
+      "lineNbr": 238,
+      "author": {
+        "id": 31168
+      },
+      "writtenOn": "2020-08-26T14:33:54Z",
+      "side": 0,
+      "message": "We lack coverage of floats in the conformance test suite",
+      "revId": "5f5e2bf41f5d6aaa721875f09e627ab67f5f374a",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3c32e196_f3737a9d",
+        "filename": "src/syscall/zx/fidl/fidl_test/encoding_new_test.go",
+        "patchSetId": 8
+      },
+      "lineNbr": 336,
+      "author": {
+        "id": 31168
+      },
+      "writtenOn": "2020-08-26T14:33:54Z",
+      "side": 0,
+      "message": "We just recently added handle in conformance suite. Are these covered?",
+      "revId": "5f5e2bf41f5d6aaa721875f09e627ab67f5f374a",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2396e8d5_09109a67",
+        "filename": "src/syscall/zx/fidl/fidl_test/encoding_new_test.go",
+        "patchSetId": 8
+      },
+      "lineNbr": 348,
+      "author": {
+        "id": 31168
+      },
+      "writtenOn": "2020-08-26T14:33:54Z",
+      "side": 0,
+      "message": "Here, we\u0027re checking the special logic adapting channels to `request\u003cP\u003e` or `P` representations. This is not supported by GIDL yet.",
+      "revId": "5f5e2bf41f5d6aaa721875f09e627ab67f5f374a",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "cd8c1268_df61bd1d",
+        "filename": "src/syscall/zx/fidl/fidl_test/encoding_new_test.go",
+        "patchSetId": 8
+      },
+      "lineNbr": 561,
+      "author": {
+        "id": 31168
+      },
+      "writtenOn": "2020-08-26T14:33:54Z",
+      "side": 0,
+      "message": "All those negative tests would need to be in GIDL for us to remove this",
+      "revId": "5f5e2bf41f5d6aaa721875f09e627ab67f5f374a",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "05561787_53646a3f",
+        "filename": "src/syscall/zx/fidl/fidl_test/encoding_new_test.go",
+        "patchSetId": 8
+      },
+      "lineNbr": 613,
+      "author": {
+        "id": 31168
+      },
+      "writtenOn": "2020-08-26T14:33:54Z",
+      "side": 0,
+      "message": "Same for all these",
+      "revId": "5f5e2bf41f5d6aaa721875f09e627ab67f5f374a",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a6f2b59a_cf742ab5",
+        "filename": "src/syscall/zx/fidl/fidl_test/encoding_new_test.go",
+        "patchSetId": 8
+      },
+      "lineNbr": 685,
+      "author": {
+        "id": 31168
+      },
+      "writtenOn": "2020-08-26T14:33:54Z",
+      "side": 0,
+      "message": "These should move into the conformance suite too as they captured actual regressions that occurred, which none of the other tests captured",
+      "revId": "5f5e2bf41f5d6aaa721875f09e627ab67f5f374a",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "21cee4d5_1e525381",
+        "filename": "src/syscall/zx/fidl/fidl_test/encoding_new_test.go",
+        "patchSetId": 8
+      },
+      "lineNbr": 761,
+      "author": {
+        "id": 31168
+      },
+      "writtenOn": "2020-08-26T14:33:54Z",
+      "side": 0,
+      "message": "Handle rights is not in conformance testing",
+      "revId": "5f5e2bf41f5d6aaa721875f09e627ab67f5f374a",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "31e9e072_29214ea7",
+        "filename": "src/syscall/zx/fidl/fidl_test/encoding_new_test.go",
+        "patchSetId": 8
+      },
+      "lineNbr": 829,
+      "author": {
+        "id": 31168
+      },
+      "writtenOn": "2020-08-26T14:33:54Z",
+      "side": 0,
+      "message": "Ditto",
+      "revId": "5f5e2bf41f5d6aaa721875f09e627ab67f5f374a",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e5f30809_096206ef",
+        "filename": "src/syscall/zx/fidl/fidl_test/encoding_new_test.go",
+        "patchSetId": 8
+      },
+      "lineNbr": 926,
+      "author": {
+        "id": 31168
+      },
+      "writtenOn": "2020-08-26T14:33:54Z",
+      "side": 0,
+      "message": "This is a specific test checking that the marshaler construction properly fails with a clear error message if fed incorrect generated code. Hence, this has to stay a hand written test",
+      "revId": "5f5e2bf41f5d6aaa721875f09e627ab67f5f374a",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7b739f54_5ea2aee1",
+        "filename": "src/syscall/zx/fidl/fidl_test/encoding_new_test.go",
+        "patchSetId": 8
+      },
+      "lineNbr": 940,
+      "author": {
+        "id": 31168
+      },
+      "writtenOn": "2020-08-26T14:33:54Z",
+      "side": 0,
+      "message": "Negative tests not present in GIDL I think",
+      "revId": "5f5e2bf41f5d6aaa721875f09e627ab67f5f374a",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1c62eca7_8b111db1",
+        "filename": "src/syscall/zx/fidl/fidl_test/encoding_new_test.go",
+        "patchSetId": 8
+      },
+      "lineNbr": 983,
+      "author": {
+        "id": 31168
+      },
+      "writtenOn": "2020-08-26T14:33:54Z",
+      "side": 0,
+      "message": "Ditto",
+      "revId": "5f5e2bf41f5d6aaa721875f09e627ab67f5f374a",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    }
+  ]
+}
