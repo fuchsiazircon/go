@@ -166,6 +166,11 @@ go_test("go_extended_fidl_test") {
   # deps = [
   #   "src/syscall/zx/fidl/internal/bindingstest($go_toolchain)",
   # ]
+  
+  # This runs both on target device and as a host test.
+  # In both cases, it needs to build a go toolchain rather than using a prebuilt because
+  # it is testing the fidl package, which is implemented in the toolcahin itself.
+  use_prebuilt_go = false
 }
 
 fuchsia_component("go-unsafevalue-test") {
@@ -203,6 +208,7 @@ group("fidl-tests") {
   deps = [
     ":go-fidl-tests",
     ":go_unsafevalue_test($host_toolchain)",
+    ":go_extended_fidl_test($host_toolchain)",
   ]
 }
 
