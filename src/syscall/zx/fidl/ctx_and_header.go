@@ -10,11 +10,13 @@ const FidlWireFormatMagicNumberInitial = 1
 //
 // This is currently empty. We keep it around to ease the implementation of
 // context-dependent behavior for future migrations.
-type MarshalerContext struct{}
+type MarshalerContext struct {
+	HasFlowId bool
+}
 
 // newCtx returns the default context.
 // During migrations, this controls the default write path.
-func newCtx() MarshalerContext {
+func newCtx(has_flow_id bool) MarshalerContext {
 	return MarshalerContext{}
 }
 
@@ -34,7 +36,8 @@ func (msg *MessageHeader) IsSupportedVersion() bool {
 // NewCtx creates a new MarshalerContext for unmarshaling based on msg.Flags.
 // During migrations, this controls dynamic behavior in the read path.
 func (msg *MessageHeader) NewCtx() MarshalerContext {
-	return newCtx()
+	has_flow_id := (msg.Flags[0]&0x02)>>1 == 1
+	return newCtx(has_flow_id)
 }
 
 var mMessageHeader = MustCreateMarshaler(MessageHeader{})

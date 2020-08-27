@@ -93,7 +93,7 @@ func (m *lazyMarshaler) unmarshal(ctx MarshalerContext, in *decoder, offset int,
 
 // Marshal marshals (or encodes) a message into the data and handles slices.
 func Marshal(message Message, data []byte, handleDispositions []zx.HandleDisposition) (int, int, error) {
-	return MarshalWithContext(newCtx(), message, data, handleDispositions)
+	return MarshalWithContext(newCtx(false), message, data, handleDispositions)
 }
 
 // Marshal marshals (or encodes) a message into the data and handles slices.
@@ -121,7 +121,7 @@ func MarshalWithContext(ctx MarshalerContext, message Message, data []byte, hand
 // Unmarshal unmarshals (or decodes) into message using the data and handles
 // slices.
 func Unmarshal(data []byte, handleInfos []zx.HandleInfo, message Message) (int, int, error) {
-	return UnmarshalWithContext2(newCtx(), data, handleInfos, message)
+	return UnmarshalWithContext2(newCtx(false), data, handleInfos, message)
 }
 
 // UnmarshalWithContext2 behaves identically to UnmarshalWithContext but takes a HandleInfo.
@@ -137,8 +137,13 @@ func UnmarshalWithContext2(ctx MarshalerContext, data []byte, handleInfos []zx.H
 	)
 
 	// Get the payload's value and unmarshal it.
+	bufLen := len(data)
+	// TODO: use flow id for tracing
+	if ctx.HasFlowId {
+		bufLen -= 8
+	}
 	in := &decoder{
-		buffer:      data,
+		buffer:      data[0:bufLen],
 		handleInfos: handleInfos,
 	}
 	offset, err := in.newObject(m.getUnmarshalSize(ctx))
