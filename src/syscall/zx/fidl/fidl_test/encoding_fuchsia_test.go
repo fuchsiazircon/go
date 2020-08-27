@@ -16,10 +16,10 @@ import (
 
 var testCtx fidl.MarshalerContext
 
-func TestMarshalMessageHeader(t *testing.T) {
+func TestUnmarshalMessageHeader(t *testing.T) {
 	data := []byte{
 		0x12, 0x34, 0x56, 0x78, // txid
-		0xAB, 0xCD, 0xEF, // flags
+		0x00, 0xCD, 0xEF, // flags
 		0x01,                                           // magic number
 		0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF, // method ordinal
 	}
@@ -33,6 +33,29 @@ func TestMarshalMessageHeader(t *testing.T) {
 	}
 	if header.Magic != 0x01 {
 		t.Fatalf("expected header txid of 0x01, was %x", header.Magic)
+	}
+	if header.NewCtx().HasFlowId {
+		t.Fatalf("expected header without the flow id bit set")
+	}
+}
+
+func TestUnmarshalMessageHeaderWithFlowId(t *testing.T) {
+	data := []byte{
+		0x12, 0x34, 0x56, 0x78, // txid
+		0x02, 0x00, 0x00, // flags
+		0x01,                                           // magic number
+		0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF, // method ordinal
+	}
+	var header fidl.MessageHeader
+	hnb, _, err := fidl.Unmarshal(data, nil, &header)
+	if hnb != 16 {
+		t.Fatalf("expected 16 bytes read, was %d", hnb)
+	}
+	if err != nil {
+		t.Fatalf("unmarshal failed: %s", err)
+	}
+	if !header.NewCtx().HasFlowId {
+		t.Fatalf("expected header with the flow id bit set")
 	}
 }
 
