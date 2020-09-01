@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "22568f32_0df8cafd",
+        "filename": "src/syscall/zx/fidl/encoding_new.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 1784,
+      "author": {
+        "id": 31168
+      },
+      "writtenOn": "2020-09-01T23:17:34Z",
+      "side": 1,
+      "message": "Benj, I can look at specializing this further to avoid this branch by having `mEnum{Strict,Flexible}Of\u003cType\u003e`",
+      "revId": "e45b2d014a5cf432c5aae00e39be2c5f29d77eee",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    }
+  ]
+}
