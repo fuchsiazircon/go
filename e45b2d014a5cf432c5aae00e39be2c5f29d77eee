@@ -16,6 +16,63 @@
       "revId": "e45b2d014a5cf432c5aae00e39be2c5f29d77eee",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "cc1c8852_b0178ca7",
+        "filename": "src/syscall/zx/fidl/types.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 44750
+      },
+      "writtenOn": "2020-09-02T14:50:55Z",
+      "side": 1,
+      "message": "Do you think it\u0027d be worth mentioning that this is used by fidlgen go to ensure that the generated types conform? Otherwise it might be hard to find where this interface is actually used (grepping for Enum might find a lot of other things)",
+      "revId": "e45b2d014a5cf432c5aae00e39be2c5f29d77eee",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a7c20099_fdb9e4de",
+        "filename": "src/syscall/zx/fidl/types.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 44750
+      },
+      "writtenOn": "2020-09-02T14:50:55Z",
+      "side": 1,
+      "message": "nit: whether",
+      "range": {
+        "startLine": 9,
+        "startChar": 65,
+        "endLine": 9,
+        "endChar": 71
+      },
+      "revId": "e45b2d014a5cf432c5aae00e39be2c5f29d77eee",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5da8ac4f_f91edc09",
+        "filename": "src/syscall/zx/fidl/types.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 44750
+      },
+      "writtenOn": "2020-09-02T14:50:55Z",
+      "side": 1,
+      "message": "nit: seems like you meant to add more to this sentence, but maybe i\u0027m parsing it wrong",
+      "revId": "e45b2d014a5cf432c5aae00e39be2c5f29d77eee",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
     }
   ]
 }
