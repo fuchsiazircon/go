@@ -678,6 +678,8 @@ pkg syscall/zx/fidl, type DispatchArgs struct, Bytes []uint8
 pkg syscall/zx/fidl, type DispatchArgs struct, Ctx context.Context
 pkg syscall/zx/fidl, type DispatchArgs struct, HandleInfos []zx.HandleInfo
 pkg syscall/zx/fidl, type DispatchArgs struct, Ordinal uint64
+pkg syscall/zx/fidl, type Enum interface { IsUnknown }
+pkg syscall/zx/fidl, type Enum interface, IsUnknown() bool
 pkg syscall/zx/fidl, type ErrorCode uint32
 pkg syscall/zx/fidl, type InterfaceRequest struct
 pkg syscall/zx/fidl, type InterfaceRequest struct, embedded zx.Channel
@@ -704,5 +706,3 @@ pkg syscall/zx/fidl, type ValidationError interface { Code, Error }
 pkg syscall/zx/fidl, type ValidationError interface, Code() ErrorCode
 pkg syscall/zx/fidl, type ValidationError interface, Error() string
 pkg syscall/zx/fidl, var MessageHeaderSize int
-pkg syscall/zx/fidl, type Enum interface { IsUnknown }
-pkg syscall/zx/fidl, type Enum interface, IsUnknown() bool
