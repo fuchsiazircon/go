@@ -19,6 +19,29 @@
     },
     {
       "key": {
+        "uuid": "1a277824_ed58c36a",
+        "filename": "src/syscall/zx/fidl/types.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 31168
+      },
+      "writtenOn": "2020-09-03T15:28:00Z",
+      "side": 1,
+      "message": "Ah, fixed the year too.",
+      "range": {
+        "startLine": 1,
+        "startChar": 13,
+        "endLine": 1,
+        "endChar": 17
+      },
+      "revId": "e45b2d014a5cf432c5aae00e39be2c5f29d77eee",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "cc1c8852_b0178ca7",
         "filename": "src/syscall/zx/fidl/types.go",
         "patchSetId": 1
@@ -33,6 +56,24 @@
       "revId": "e45b2d014a5cf432c5aae00e39be2c5f29d77eee",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1dd3c136_c85e6bf1",
+        "filename": "src/syscall/zx/fidl/types.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 31168
+      },
+      "writtenOn": "2020-09-03T15:28:00Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "cc1c8852_b0178ca7",
+      "revId": "e45b2d014a5cf432c5aae00e39be2c5f29d77eee",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
     },
     {
       "key": {
@@ -59,6 +100,30 @@
     },
     {
       "key": {
+        "uuid": "2485c401_743ebf00",
+        "filename": "src/syscall/zx/fidl/types.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 31168
+      },
+      "writtenOn": "2020-09-03T15:28:00Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a7c20099_fdb9e4de",
+      "range": {
+        "startLine": 9,
+        "startChar": 65,
+        "endLine": 9,
+        "endChar": 71
+      },
+      "revId": "e45b2d014a5cf432c5aae00e39be2c5f29d77eee",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "5da8ac4f_f91edc09",
         "filename": "src/syscall/zx/fidl/types.go",
         "patchSetId": 1
@@ -73,6 +138,24 @@
       "revId": "e45b2d014a5cf432c5aae00e39be2c5f29d77eee",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "84615afa_7ffcb76f",
+        "filename": "src/syscall/zx/fidl/types.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 31168
+      },
+      "writtenOn": "2020-09-03T15:28:00Z",
+      "side": 1,
+      "message": "Done -- yes, I seemed to have left that in the middle. Completed.",
+      "parentUuid": "5da8ac4f_f91edc09",
+      "revId": "e45b2d014a5cf432c5aae00e39be2c5f29d77eee",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
     }
   ]
 }
