@@ -598,38 +598,52 @@ func createMarshalerForField(typ reflect.Type, bounds bounds, handleRights zx.Ri
 
 	if m, ok := typ.MethodByName("I_EnumValues"); ok {
 		values := m.Func.Call([]reflect.Value{reflect.Zero(typ)})[0]
+		var isStrict bool
+		if m, ok := typ.MethodByName("I_EnumIsStrict"); ok {
+			isStrict = m.Func.Call([]reflect.Value{reflect.Zero(typ)})[0].Interface().(bool)
+		} else {
+			return nil, errors.New("unable to create field marshaler for enum of " + nicefmt(typ) + ", missing I_EnumIsStrict method")
+		}
 		switch typ.Kind() {
 		case reflect.Int8:
 			return mEnumOfInt8{
-				values: toInt8Map(values),
+				isStrict: isStrict,
+				values:   toInt8Map(values),
 			}, nil
 		case reflect.Int16:
 			return mEnumOfInt16{
-				values: toInt16Map(values),
+				isStrict: isStrict,
+				values:   toInt16Map(values),
 			}, nil
 		case reflect.Int32:
 			return mEnumOfInt32{
-				values: toInt32Map(values),
+				isStrict: isStrict,
+				values:   toInt32Map(values),
 			}, nil
 		case reflect.Int64:
 			return mEnumOfInt64{
-				values: toInt64Map(values),
+				isStrict: isStrict,
+				values:   toInt64Map(values),
 			}, nil
 		case reflect.Uint8:
 			return mEnumOfUint8{
-				values: toUint8Map(values),
+				isStrict: isStrict,
+				values:   toUint8Map(values),
 			}, nil
 		case reflect.Uint16:
 			return mEnumOfUint16{
-				values: toUint16Map(values),
+				isStrict: isStrict,
+				values:   toUint16Map(values),
 			}, nil
 		case reflect.Uint32:
 			return mEnumOfUint32{
-				values: toUint32Map(values),
+				isStrict: isStrict,
+				values:   toUint32Map(values),
 			}, nil
 		case reflect.Uint64:
 			return mEnumOfUint64{
-				values: toUint64Map(values),
+				isStrict: isStrict,
+				values:   toUint64Map(values),
 			}, nil
 		default:
 			return nil, errors.New("unable to create field marshaler for enum of " + nicefmt(typ))
@@ -1722,7 +1736,8 @@ func (m mUint64) unmarshal(ctx MarshalerContext, in *decoder, offset int, v unsa
 }
 
 type mEnumOfInt8 struct {
-	values map[int8]struct{}
+	isStrict bool
+	values   map[int8]struct{}
 }
 
 func (m mEnumOfInt8) getMarshalSize(ctx MarshalerContext) int {
@@ -1733,8 +1748,10 @@ func (m mEnumOfInt8) getUnmarshalSize(ctx MarshalerContext) int {
 }
 
 func (m mEnumOfInt8) marshal(ctx MarshalerContext, v unsafevalue.Value, out *encoder, offset int) error {
-	if _, ok := m.values[v.Int8()]; !ok {
-		return newValueError(ErrInvalidEnumValue, v.Int8())
+	if m.isStrict {
+		if _, ok := m.values[v.Int8()]; !ok {
+			return newValueError(ErrInvalidEnumValue, v.Int8())
+		}
 	}
 	out.writeUint8(offset, uint8(v.Int8()))
 	return nil
@@ -1742,15 +1759,18 @@ func (m mEnumOfInt8) marshal(ctx MarshalerContext, v unsafevalue.Value, out *enc
 
 func (m mEnumOfInt8) unmarshal(ctx MarshalerContext, in *decoder, offset int, v unsafevalue.Value) error {
 	i := int8(in.readUint8(offset))
-	if _, ok := m.values[i]; !ok {
-		return newValueError(ErrInvalidEnumValue, i)
+	if m.isStrict {
+		if _, ok := m.values[i]; !ok {
+			return newValueError(ErrInvalidEnumValue, i)
+		}
 	}
 	v.SetInt8(i)
 	return nil
 }
 
 type mEnumOfInt16 struct {
-	values map[int16]struct{}
+	isStrict bool
+	values   map[int16]struct{}
 }
 
 func (m mEnumOfInt16) getMarshalSize(ctx MarshalerContext) int {
@@ -1761,8 +1781,10 @@ func (m mEnumOfInt16) getUnmarshalSize(ctx MarshalerContext) int {
 }
 
 func (m mEnumOfInt16) marshal(ctx MarshalerContext, v unsafevalue.Value, out *encoder, offset int) error {
-	if _, ok := m.values[v.Int16()]; !ok {
-		return newValueError(ErrInvalidEnumValue, v.Int16())
+	if m.isStrict {
+		if _, ok := m.values[v.Int16()]; !ok {
+			return newValueError(ErrInvalidEnumValue, v.Int16())
+		}
 	}
 	out.writeUint16(offset, uint16(v.Int16()))
 	return nil
@@ -1770,15 +1792,18 @@ func (m mEnumOfInt16) marshal(ctx MarshalerContext, v unsafevalue.Value, out *en
 
 func (m mEnumOfInt16) unmarshal(ctx MarshalerContext, in *decoder, offset int, v unsafevalue.Value) error {
 	i := int16(in.readUint16(offset))
-	if _, ok := m.values[i]; !ok {
-		return newValueError(ErrInvalidEnumValue, i)
+	if m.isStrict {
+		if _, ok := m.values[i]; !ok {
+			return newValueError(ErrInvalidEnumValue, i)
+		}
 	}
 	v.SetInt16(i)
 	return nil
 }
 
 type mEnumOfInt32 struct {
-	values map[int32]struct{}
+	isStrict bool
+	values   map[int32]struct{}
 }
 
 func (m mEnumOfInt32) getMarshalSize(ctx MarshalerContext) int {
@@ -1789,8 +1814,10 @@ func (m mEnumOfInt32) getUnmarshalSize(ctx MarshalerContext) int {
 }
 
 func (m mEnumOfInt32) marshal(ctx MarshalerContext, v unsafevalue.Value, out *encoder, offset int) error {
-	if _, ok := m.values[v.Int32()]; !ok {
-		return newValueError(ErrInvalidEnumValue, v.Int32())
+	if m.isStrict {
+		if _, ok := m.values[v.Int32()]; !ok {
+			return newValueError(ErrInvalidEnumValue, v.Int32())
+		}
 	}
 	out.writeUint32(offset, uint32(v.Int32()))
 	return nil
@@ -1798,15 +1825,18 @@ func (m mEnumOfInt32) marshal(ctx MarshalerContext, v unsafevalue.Value, out *en
 
 func (m mEnumOfInt32) unmarshal(ctx MarshalerContext, in *decoder, offset int, v unsafevalue.Value) error {
 	i := int32(in.readUint32(offset))
-	if _, ok := m.values[i]; !ok {
-		return newValueError(ErrInvalidEnumValue, i)
+	if m.isStrict {
+		if _, ok := m.values[i]; !ok {
+			return newValueError(ErrInvalidEnumValue, i)
+		}
 	}
 	v.SetInt32(i)
 	return nil
 }
 
 type mEnumOfInt64 struct {
-	values map[int64]struct{}
+	isStrict bool
+	values   map[int64]struct{}
 }
 
 func (m mEnumOfInt64) getMarshalSize(ctx MarshalerContext) int {
@@ -1817,8 +1847,10 @@ func (m mEnumOfInt64) getUnmarshalSize(ctx MarshalerContext) int {
 }
 
 func (m mEnumOfInt64) marshal(ctx MarshalerContext, v unsafevalue.Value, out *encoder, offset int) error {
-	if _, ok := m.values[v.Int64()]; !ok {
-		return newValueError(ErrInvalidEnumValue, v.Int64())
+	if m.isStrict {
+		if _, ok := m.values[v.Int64()]; !ok {
+			return newValueError(ErrInvalidEnumValue, v.Int64())
+		}
 	}
 	out.writeUint64(offset, uint64(v.Int64()))
 	return nil
@@ -1826,15 +1858,18 @@ func (m mEnumOfInt64) marshal(ctx MarshalerContext, v unsafevalue.Value, out *en
 
 func (m mEnumOfInt64) unmarshal(ctx MarshalerContext, in *decoder, offset int, v unsafevalue.Value) error {
 	i := int64(in.readUint64(offset))
-	if _, ok := m.values[i]; !ok {
-		return newValueError(ErrInvalidEnumValue, i)
+	if m.isStrict {
+		if _, ok := m.values[i]; !ok {
+			return newValueError(ErrInvalidEnumValue, i)
+		}
 	}
 	v.SetInt64(i)
 	return nil
 }
 
 type mEnumOfUint8 struct {
-	values map[uint8]struct{}
+	isStrict bool
+	values   map[uint8]struct{}
 }
 
 func (m mEnumOfUint8) getMarshalSize(ctx MarshalerContext) int {
@@ -1845,8 +1880,10 @@ func (m mEnumOfUint8) getUnmarshalSize(ctx MarshalerContext) int {
 }
 
 func (m mEnumOfUint8) marshal(ctx MarshalerContext, v unsafevalue.Value, out *encoder, offset int) error {
-	if _, ok := m.values[v.Uint8()]; !ok {
-		return newValueError(ErrInvalidEnumValue, v.Uint8())
+	if m.isStrict {
+		if _, ok := m.values[v.Uint8()]; !ok {
+			return newValueError(ErrInvalidEnumValue, v.Uint8())
+		}
 	}
 	out.writeUint8(offset, v.Uint8())
 	return nil
@@ -1854,15 +1891,18 @@ func (m mEnumOfUint8) marshal(ctx MarshalerContext, v unsafevalue.Value, out *en
 
 func (m mEnumOfUint8) unmarshal(ctx MarshalerContext, in *decoder, offset int, v unsafevalue.Value) error {
 	i := in.readUint8(offset)
-	if _, ok := m.values[i]; !ok {
-		return newValueError(ErrInvalidEnumValue, i)
+	if m.isStrict {
+		if _, ok := m.values[i]; !ok {
+			return newValueError(ErrInvalidEnumValue, i)
+		}
 	}
 	v.SetUint8(i)
 	return nil
 }
 
 type mEnumOfUint16 struct {
-	values map[uint16]struct{}
+	isStrict bool
+	values   map[uint16]struct{}
 }
 
 func (m mEnumOfUint16) getMarshalSize(ctx MarshalerContext) int {
@@ -1873,8 +1913,10 @@ func (m mEnumOfUint16) getUnmarshalSize(ctx MarshalerContext) int {
 }
 
 func (m mEnumOfUint16) marshal(ctx MarshalerContext, v unsafevalue.Value, out *encoder, offset int) error {
-	if _, ok := m.values[v.Uint16()]; !ok {
-		return newValueError(ErrInvalidEnumValue, v.Uint16())
+	if m.isStrict {
+		if _, ok := m.values[v.Uint16()]; !ok {
+			return newValueError(ErrInvalidEnumValue, v.Uint16())
+		}
 	}
 	out.writeUint16(offset, v.Uint16())
 	return nil
@@ -1882,15 +1924,18 @@ func (m mEnumOfUint16) marshal(ctx MarshalerContext, v unsafevalue.Value, out *e
 
 func (m mEnumOfUint16) unmarshal(ctx MarshalerContext, in *decoder, offset int, v unsafevalue.Value) error {
 	i := in.readUint16(offset)
-	if _, ok := m.values[i]; !ok {
-		return newValueError(ErrInvalidEnumValue, i)
+	if m.isStrict {
+		if _, ok := m.values[i]; !ok {
+			return newValueError(ErrInvalidEnumValue, i)
+		}
 	}
 	v.SetUint16(i)
 	return nil
 }
 
 type mEnumOfUint32 struct {
-	values map[uint32]struct{}
+	isStrict bool
+	values   map[uint32]struct{}
 }
 
 func (m mEnumOfUint32) getMarshalSize(ctx MarshalerContext) int {
@@ -1901,8 +1946,10 @@ func (m mEnumOfUint32) getUnmarshalSize(ctx MarshalerContext) int {
 }
 
 func (m mEnumOfUint32) marshal(ctx MarshalerContext, v unsafevalue.Value, out *encoder, offset int) error {
-	if _, ok := m.values[v.Uint32()]; !ok {
-		return newValueError(ErrInvalidEnumValue, v.Uint32())
+	if m.isStrict {
+		if _, ok := m.values[v.Uint32()]; !ok {
+			return newValueError(ErrInvalidEnumValue, v.Uint32())
+		}
 	}
 	out.writeUint32(offset, v.Uint32())
 	return nil
@@ -1910,15 +1957,18 @@ func (m mEnumOfUint32) marshal(ctx MarshalerContext, v unsafevalue.Value, out *e
 
 func (m mEnumOfUint32) unmarshal(ctx MarshalerContext, in *decoder, offset int, v unsafevalue.Value) error {
 	i := in.readUint32(offset)
-	if _, ok := m.values[i]; !ok {
-		return newValueError(ErrInvalidEnumValue, i)
+	if m.isStrict {
+		if _, ok := m.values[i]; !ok {
+			return newValueError(ErrInvalidEnumValue, i)
+		}
 	}
 	v.SetUint32(i)
 	return nil
 }
 
 type mEnumOfUint64 struct {
-	values map[uint64]struct{}
+	isStrict bool
+	values   map[uint64]struct{}
 }
 
 func (m mEnumOfUint64) getMarshalSize(ctx MarshalerContext) int {
@@ -1929,8 +1979,10 @@ func (m mEnumOfUint64) getUnmarshalSize(ctx MarshalerContext) int {
 }
 
 func (m mEnumOfUint64) marshal(ctx MarshalerContext, v unsafevalue.Value, out *encoder, offset int) error {
-	if _, ok := m.values[v.Uint64()]; !ok {
-		return newValueError(ErrInvalidEnumValue, v.Uint64())
+	if m.isStrict {
+		if _, ok := m.values[v.Uint64()]; !ok {
+			return newValueError(ErrInvalidEnumValue, v.Uint64())
+		}
 	}
 	out.writeUint64(offset, v.Uint64())
 	return nil
@@ -1938,8 +1990,10 @@ func (m mEnumOfUint64) marshal(ctx MarshalerContext, v unsafevalue.Value, out *e
 
 func (m mEnumOfUint64) unmarshal(ctx MarshalerContext, in *decoder, offset int, v unsafevalue.Value) error {
 	i := in.readUint64(offset)
-	if _, ok := m.values[i]; !ok {
-		return newValueError(ErrInvalidEnumValue, i)
+	if m.isStrict {
+		if _, ok := m.values[i]; !ok {
+			return newValueError(ErrInvalidEnumValue, i)
+		}
 	}
 	v.SetUint64(i)
 	return nil

@@ -63,6 +63,28 @@ func (_ DeviceClass) I_EnumValues() []DeviceClass {
 		DeviceClassBridge,
 	}
 }
+
+func (_ DeviceClass) I_EnumIsStrict() bool {
+	return true
+}
+
+func (x DeviceClass) IsUnknown() bool {
+	switch x {
+	case 0:
+		return true
+	case 1:
+		return true
+	case 2:
+		return true
+	case 3:
+		return true
+	case 4:
+		return true
+	default:
+		return false
+	}
+}
+
 func (x DeviceClass) String() string {
 	switch x {
 	case 0:
@@ -95,6 +117,24 @@ func (_ FrameType) I_EnumValues() []FrameType {
 		FrameTypeIpv6,
 	}
 }
+
+func (_ FrameType) I_EnumIsStrict() bool {
+	return true
+}
+
+func (x FrameType) IsUnknown() bool {
+	switch x {
+	case 1:
+		return true
+	case 2:
+		return true
+	case 3:
+		return true
+	default:
+		return false
+	}
+}
+
 func (x FrameType) String() string {
 	switch x {
 	case 1:
@@ -119,6 +159,20 @@ func (_ InfoType) I_EnumValues() []InfoType {
 		InfoTypeNoInfo,
 	}
 }
+
+func (_ InfoType) I_EnumIsStrict() bool {
+	return true
+}
+
+func (x InfoType) IsUnknown() bool {
+	switch x {
+	case 0:
+		return true
+	default:
+		return false
+	}
+}
+
 func (x InfoType) String() string {
 	switch x {
 	case 0:
@@ -146,6 +200,26 @@ func (_ RxAcceleration) I_EnumValues() []RxAcceleration {
 		RxAccelerationValidatedUdpChecksum,
 	}
 }
+
+func (_ RxAcceleration) I_EnumIsStrict() bool {
+	return true
+}
+
+func (x RxAcceleration) IsUnknown() bool {
+	switch x {
+	case 0:
+		return true
+	case 1:
+		return true
+	case 2:
+		return true
+	case 3:
+		return true
+	default:
+		return false
+	}
+}
+
 func (x RxAcceleration) String() string {
 	switch x {
 	case 0:
@@ -179,6 +253,26 @@ func (_ TxAcceleration) I_EnumValues() []TxAcceleration {
 		TxAccelerationComputeUdpChecksum,
 	}
 }
+
+func (_ TxAcceleration) I_EnumIsStrict() bool {
+	return true
+}
+
+func (x TxAcceleration) IsUnknown() bool {
+	switch x {
+	case 0:
+		return true
+	case 1:
+		return true
+	case 2:
+		return true
+	case 3:
+		return true
+	default:
+		return false
+	}
+}
+
 func (x TxAcceleration) String() string {
 	switch x {
 	case 0:
@@ -209,6 +303,24 @@ func (_ MacFilterMode) I_EnumValues() []MacFilterMode {
 		MacFilterModePromiscuous,
 	}
 }
+
+func (_ MacFilterMode) I_EnumIsStrict() bool {
+	return true
+}
+
+func (x MacFilterMode) IsUnknown() bool {
+	switch x {
+	case 0:
+		return true
+	case 1:
+		return true
+	case 2:
+		return true
+	default:
+		return false
+	}
+}
+
 func (x MacFilterMode) String() string {
 	switch x {
 	case 0:

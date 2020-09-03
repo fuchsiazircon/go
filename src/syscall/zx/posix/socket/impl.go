@@ -37,6 +37,22 @@ func (_ Domain) I_EnumValues() []Domain {
 		DomainIpv6,
 	}
 }
+
+func (_ Domain) I_EnumIsStrict() bool {
+	return true
+}
+
+func (x Domain) IsUnknown() bool {
+	switch x {
+	case 0:
+		return true
+	case 1:
+		return true
+	default:
+		return false
+	}
+}
+
 func (x Domain) String() string {
 	switch x {
 	case 0:
@@ -64,6 +80,22 @@ func (_ DatagramSocketProtocol) I_EnumValues() []DatagramSocketProtocol {
 		DatagramSocketProtocolIcmpEcho,
 	}
 }
+
+func (_ DatagramSocketProtocol) I_EnumIsStrict() bool {
+	return true
+}
+
+func (x DatagramSocketProtocol) IsUnknown() bool {
+	switch x {
+	case 1:
+		return true
+	case 2:
+		return true
+	default:
+		return false
+	}
+}
+
 func (x DatagramSocketProtocol) String() string {
 	switch x {
 	case 1:
@@ -89,6 +121,20 @@ func (_ StreamSocketProtocol) I_EnumValues() []StreamSocketProtocol {
 		StreamSocketProtocolTcp,
 	}
 }
+
+func (_ StreamSocketProtocol) I_EnumIsStrict() bool {
+	return true
+}
+
+func (x StreamSocketProtocol) IsUnknown() bool {
+	switch x {
+	case 0:
+		return true
+	default:
+		return false
+	}
+}
+
 func (x StreamSocketProtocol) String() string {
 	switch x {
 	case 0:

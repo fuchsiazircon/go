@@ -41,6 +41,22 @@ func (_ Format) I_EnumValues() []Format {
 		FormatText,
 	}
 }
+
+func (_ Format) I_EnumIsStrict() bool {
+	return true
+}
+
+func (x Format) IsUnknown() bool {
+	switch x {
+	case 1:
+		return true
+	case 2:
+		return true
+	default:
+		return false
+	}
+}
+
 func (x Format) String() string {
 	switch x {
 	case 1:
@@ -64,6 +80,20 @@ func (_ ReaderError) I_EnumValues() []ReaderError {
 		ReaderErrorIo,
 	}
 }
+
+func (_ ReaderError) I_EnumIsStrict() bool {
+	return true
+}
+
+func (x ReaderError) IsUnknown() bool {
+	switch x {
+	case 1:
+		return true
+	default:
+		return false
+	}
+}
+
 func (x ReaderError) String() string {
 	switch x {
 	case 1:
@@ -88,6 +118,24 @@ func (_ StreamMode) I_EnumValues() []StreamMode {
 		StreamModeSubscribe,
 	}
 }
+
+func (_ StreamMode) I_EnumIsStrict() bool {
+	return true
+}
+
+func (x StreamMode) IsUnknown() bool {
+	switch x {
+	case 1:
+		return true
+	case 2:
+		return true
+	case 3:
+		return true
+	default:
+		return false
+	}
+}
+
 func (x StreamMode) String() string {
 	switch x {
 	case 1:
@@ -115,6 +163,24 @@ func (_ DataType) I_EnumValues() []DataType {
 		DataTypeLogs,
 	}
 }
+
+func (_ DataType) I_EnumIsStrict() bool {
+	return true
+}
+
+func (x DataType) IsUnknown() bool {
+	switch x {
+	case 1:
+		return true
+	case 2:
+		return true
+	case 3:
+		return true
+	default:
+		return false
+	}
+}
+
 func (x DataType) String() string {
 	switch x {
 	case 1:
@@ -149,6 +215,30 @@ func (_ Severity) I_EnumValues() []Severity {
 		SeverityFatal,
 	}
 }
+
+func (_ Severity) I_EnumIsStrict() bool {
+	return true
+}
+
+func (x Severity) IsUnknown() bool {
+	switch x {
+	case 16:
+		return true
+	case 32:
+		return true
+	case 48:
+		return true
+	case 64:
+		return true
+	case 80:
+		return true
+	case 96:
+		return true
+	default:
+		return false
+	}
+}
+
 func (x Severity) String() string {
 	switch x {
 	case 16:
