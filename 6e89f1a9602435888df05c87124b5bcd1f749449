@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "5501ed61_63a853e2",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 30935
+      },
+      "writtenOn": "2020-09-03T19:34:32Z",
+      "side": 1,
+      "message": "Is it supposed to be sorted? It looks like there\u0027s a grouping that this undoes.",
+      "revId": "6e89f1a9602435888df05c87124b5bcd1f749449",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    }
+  ]
+}
