@@ -16,6 +16,24 @@
       "revId": "6e89f1a9602435888df05c87124b5bcd1f749449",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "820553da_7bad5c1d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 31168
+      },
+      "writtenOn": "2020-09-03T19:57:57Z",
+      "side": 1,
+      "message": "This undoes grouping by package, yes. After digging a bit I think the proper incantation is $(fx get-build-dir)/host-tools/goroot/bin/go tool api | grep -e \u0027^pkg syscall/zx\u0027 \u003e third_party/go/api/fuchsia.txt\n\nAdding to README\n\nPTAL",
+      "parentUuid": "5501ed61_63a853e2",
+      "revId": "6e89f1a9602435888df05c87124b5bcd1f749449",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
     }
   ]
 }
