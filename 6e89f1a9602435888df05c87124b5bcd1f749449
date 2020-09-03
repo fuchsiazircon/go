@@ -34,6 +34,24 @@
       "revId": "6e89f1a9602435888df05c87124b5bcd1f749449",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "7eb8cc8c_ee10917c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5100
+      },
+      "writtenOn": "2020-09-03T19:58:11Z",
+      "side": 1,
+      "message": "There is an order, but I\u0027m not sure how to regenerate the order other than clearing the file, running CQ and copying from the output.\n\nSorting might make incremental changes easier, but there is merit to either direction",
+      "parentUuid": "5501ed61_63a853e2",
+      "revId": "6e89f1a9602435888df05c87124b5bcd1f749449",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
     }
   ]
 }
