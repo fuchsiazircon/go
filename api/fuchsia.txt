@@ -36,20 +36,20 @@ pkg syscall/zx, const ErrFileBig = -53
 pkg syscall/zx, const ErrFileBig Status
 pkg syscall/zx, const ErrHandleClosed = -23
 pkg syscall/zx, const ErrHandleClosed Status
-pkg syscall/zx, const ErrIO = -40
-pkg syscall/zx, const ErrIO Status
-pkg syscall/zx, const ErrIODataIntegrity = -42
-pkg syscall/zx, const ErrIODataIntegrity Status
-pkg syscall/zx, const ErrIODataLoss = -43
-pkg syscall/zx, const ErrIODataLoss Status
-pkg syscall/zx, const ErrIORefused = -41
-pkg syscall/zx, const ErrIORefused Status
 pkg syscall/zx, const ErrInternal = -1
 pkg syscall/zx, const ErrInternal Status
 pkg syscall/zx, const ErrInterruptedRetry = -6
 pkg syscall/zx, const ErrInterruptedRetry Status
 pkg syscall/zx, const ErrInvalidArgs = -10
 pkg syscall/zx, const ErrInvalidArgs Status
+pkg syscall/zx, const ErrIO = -40
+pkg syscall/zx, const ErrIODataIntegrity = -42
+pkg syscall/zx, const ErrIODataIntegrity Status
+pkg syscall/zx, const ErrIODataLoss = -43
+pkg syscall/zx, const ErrIODataLoss Status
+pkg syscall/zx, const ErrIORefused = -41
+pkg syscall/zx, const ErrIORefused Status
+pkg syscall/zx, const ErrIO Status
 pkg syscall/zx, const ErrNext = -61
 pkg syscall/zx, const ErrNext Status
 pkg syscall/zx, const ErrNoMemory = -4
@@ -90,10 +90,10 @@ pkg syscall/zx, const ErrUnavailable = -28
 pkg syscall/zx, const ErrUnavailable Status
 pkg syscall/zx, const ErrWrongType = -12
 pkg syscall/zx, const ErrWrongType Status
-pkg syscall/zx, const HANDLE_INVALID = 0
-pkg syscall/zx, const HANDLE_INVALID Handle
 pkg syscall/zx, const HandleInvalid = 0
+pkg syscall/zx, const HANDLE_INVALID = 0
 pkg syscall/zx, const HandleInvalid Handle
+pkg syscall/zx, const HANDLE_INVALID Handle
 pkg syscall/zx, const HandleOpDuplicate = 1
 pkg syscall/zx, const HandleOpDuplicate HandleOp
 pkg syscall/zx, const HandleOpMove = 0
@@ -119,9 +119,9 @@ pkg syscall/zx, const ObjectInfoJobProcesses ideal-int
 pkg syscall/zx, const ObjectInfoKMemStats = 17
 pkg syscall/zx, const ObjectInfoKMemStats ideal-int
 pkg syscall/zx, const ObjectInfoProcess = 3
-pkg syscall/zx, const ObjectInfoProcess ideal-int
 pkg syscall/zx, const ObjectInfoProcessHandleStats = 21
 pkg syscall/zx, const ObjectInfoProcessHandleStats ideal-int
+pkg syscall/zx, const ObjectInfoProcess ideal-int
 pkg syscall/zx, const ObjectInfoProcessMaps = 13
 pkg syscall/zx, const ObjectInfoProcessMaps ideal-int
 pkg syscall/zx, const ObjectInfoProcessThreads = 4
@@ -131,9 +131,9 @@ pkg syscall/zx, const ObjectInfoProcessVMOs ideal-int
 pkg syscall/zx, const ObjectInfoProcessVMOs_V1 = 14
 pkg syscall/zx, const ObjectInfoProcessVMOs_V1 ideal-int
 pkg syscall/zx, const ObjectInfoResource = 18
-pkg syscall/zx, const ObjectInfoResource ideal-int
 pkg syscall/zx, const ObjectInfoResourceChildren = 5
 pkg syscall/zx, const ObjectInfoResourceChildren ideal-int
+pkg syscall/zx, const ObjectInfoResource ideal-int
 pkg syscall/zx, const ObjectInfoResourceRecords = 6
 pkg syscall/zx, const ObjectInfoResourceRecords ideal-int
 pkg syscall/zx, const ObjectInfoSocket = 22
@@ -141,9 +141,9 @@ pkg syscall/zx, const ObjectInfoSocket ideal-int
 pkg syscall/zx, const ObjectInfoTaskStats = 12
 pkg syscall/zx, const ObjectInfoTaskStats ideal-int
 pkg syscall/zx, const ObjectInfoThread = 10
-pkg syscall/zx, const ObjectInfoThread ideal-int
 pkg syscall/zx, const ObjectInfoThreadExceptionReport = 11
 pkg syscall/zx, const ObjectInfoThreadExceptionReport ideal-int
+pkg syscall/zx, const ObjectInfoThread ideal-int
 pkg syscall/zx, const ObjectInfoThreadStats = 15
 pkg syscall/zx, const ObjectInfoThreadStats ideal-int
 pkg syscall/zx, const ObjectInfoVMAR = 7
@@ -244,28 +244,28 @@ pkg syscall/zx, const RightRead = 4
 pkg syscall/zx, const RightRead Rights
 pkg syscall/zx, const RightSameRights = 2147483648
 pkg syscall/zx, const RightSameRights Rights
+pkg syscall/zx, const RightsBasic = 49155
+pkg syscall/zx, const RightsBasic Rights
 pkg syscall/zx, const RightSetPolicy = 2048
 pkg syscall/zx, const RightSetPolicy Rights
 pkg syscall/zx, const RightSetProperty = 128
 pkg syscall/zx, const RightSetProperty Rights
 pkg syscall/zx, const RightSignal = 4096
-pkg syscall/zx, const RightSignal Rights
 pkg syscall/zx, const RightSignalPeer = 8192
 pkg syscall/zx, const RightSignalPeer Rights
-pkg syscall/zx, const RightTransfer = 2
-pkg syscall/zx, const RightTransfer Rights
-pkg syscall/zx, const RightWait = 16384
-pkg syscall/zx, const RightWait Rights
-pkg syscall/zx, const RightWrite = 8
-pkg syscall/zx, const RightWrite Rights
-pkg syscall/zx, const RightsBasic = 49155
-pkg syscall/zx, const RightsBasic Rights
+pkg syscall/zx, const RightSignal Rights
 pkg syscall/zx, const RightsIO = 12
 pkg syscall/zx, const RightsIO Rights
 pkg syscall/zx, const RightsPolicy = 3072
 pkg syscall/zx, const RightsPolicy Rights
 pkg syscall/zx, const RightsProperty = 192
 pkg syscall/zx, const RightsProperty Rights
+pkg syscall/zx, const RightTransfer = 2
+pkg syscall/zx, const RightTransfer Rights
+pkg syscall/zx, const RightWait = 16384
+pkg syscall/zx, const RightWait Rights
+pkg syscall/zx, const RightWrite = 8
+pkg syscall/zx, const RightWrite Rights
 pkg syscall/zx, const SignalChannelPeerClosed = 4
 pkg syscall/zx, const SignalChannelPeerClosed ideal-int
 pkg syscall/zx, const SignalChannelReadable = 1
@@ -296,12 +296,11 @@ pkg syscall/zx, const SignalNone = 0
 pkg syscall/zx, const SignalNone Signals
 pkg syscall/zx, const SignalObject0 = 1
 pkg syscall/zx, const SignalObject0 ideal-int
-pkg syscall/zx, const SignalObject1 = 2
-pkg syscall/zx, const SignalObject1 ideal-int
 pkg syscall/zx, const SignalObject10 = 1024
 pkg syscall/zx, const SignalObject10 ideal-int
 pkg syscall/zx, const SignalObject11 = 2048
 pkg syscall/zx, const SignalObject11 ideal-int
+pkg syscall/zx, const SignalObject1 = 2
 pkg syscall/zx, const SignalObject12 = 4096
 pkg syscall/zx, const SignalObject12 ideal-int
 pkg syscall/zx, const SignalObject13 = 8192
@@ -318,8 +317,7 @@ pkg syscall/zx, const SignalObject18 = 262144
 pkg syscall/zx, const SignalObject18 ideal-int
 pkg syscall/zx, const SignalObject19 = 524288
 pkg syscall/zx, const SignalObject19 ideal-int
-pkg syscall/zx, const SignalObject2 = 4
-pkg syscall/zx, const SignalObject2 ideal-int
+pkg syscall/zx, const SignalObject1 ideal-int
 pkg syscall/zx, const SignalObject20 = 1048576
 pkg syscall/zx, const SignalObject20 ideal-int
 pkg syscall/zx, const SignalObject21 = 2097152
@@ -328,6 +326,8 @@ pkg syscall/zx, const SignalObject22 = 4194304
 pkg syscall/zx, const SignalObject22 ideal-int
 pkg syscall/zx, const SignalObject23 = 8388608
 pkg syscall/zx, const SignalObject23 ideal-int
+pkg syscall/zx, const SignalObject2 = 4
+pkg syscall/zx, const SignalObject2 ideal-int
 pkg syscall/zx, const SignalObject3 = 8
 pkg syscall/zx, const SignalObject3 ideal-int
 pkg syscall/zx, const SignalObject4 = 16
@@ -419,9 +419,9 @@ pkg syscall/zx, const VMFlagPermRead VMFlag
 pkg syscall/zx, const VMFlagPermWrite = 2
 pkg syscall/zx, const VMFlagPermWrite VMFlag
 pkg syscall/zx, const VMFlagSpecific = 16
-pkg syscall/zx, const VMFlagSpecific VMFlag
 pkg syscall/zx, const VMFlagSpecificOverwrite = 32
 pkg syscall/zx, const VMFlagSpecificOverwrite VMFlag
+pkg syscall/zx, const VMFlagSpecific VMFlag
 pkg syscall/zx, const VMOChildOptionCopyOnWrite = 16
 pkg syscall/zx, const VMOChildOptionCopyOnWrite ideal-int
 pkg syscall/zx, const VMOChildOptionNoWrite = 32
@@ -433,9 +433,9 @@ pkg syscall/zx, const VMOChildOptionResizable ideal-int
 pkg syscall/zx, const VMOChildOptionSlice = 8
 pkg syscall/zx, const VMOChildOptionSlice ideal-int
 pkg syscall/zx, const VMOChildOptionSnapshot = 1
-pkg syscall/zx, const VMOChildOptionSnapshot VMOChildOption
 pkg syscall/zx, const VMOChildOptionSnapshotAtLeastOnWrite = 16
 pkg syscall/zx, const VMOChildOptionSnapshotAtLeastOnWrite ideal-int
+pkg syscall/zx, const VMOChildOptionSnapshot VMOChildOption
 pkg syscall/zx, const VMOOptionResizable = 2
 pkg syscall/zx, const VMOOptionResizable VMOOption
 pkg syscall/zx, const ZX_MAX_NAME_LEN = 32
@@ -455,120 +455,11 @@ pkg syscall/zx, const ZX_RREC_IRQ ideal-int
 pkg syscall/zx, const ZX_RREC_MMIO = 4
 pkg syscall/zx, const ZX_RREC_MMIO ideal-int
 pkg syscall/zx, const ZX_RREC_SELF = 1
-pkg syscall/zx, const ZX_RREC_SELF ideal-int
 pkg syscall/zx, const ZX_RREC_SELF_GENERIC = 0
 pkg syscall/zx, const ZX_RREC_SELF_GENERIC ideal-int
+pkg syscall/zx, const ZX_RREC_SELF ideal-int
 pkg syscall/zx, const ZX_RREC_SELF_ROOT = 1
 pkg syscall/zx, const ZX_RREC_SELF_ROOT ideal-int
-pkg syscall/zx, method (*Channel) Handle() *Handle
-pkg syscall/zx, method (*Event) Handle() *Handle
-pkg syscall/zx, method (*Handle) IsValid() bool
-pkg syscall/zx, method (*Log) Handle() *Handle
-pkg syscall/zx, method (*Port) Handle() *Handle
-pkg syscall/zx, method (*Rrec) Box() RrecValue
-pkg syscall/zx, method (*Socket) Handle() *Handle
-pkg syscall/zx, method (*VMO) Handle() *Handle
-pkg syscall/zx, method (Rights) StrictSubsetOf(Rights) bool
-pkg syscall/zx, method (Rights) StrictSupersetOf(Rights) bool
-pkg syscall/zx, method (Rights) SubsetOf(Rights) bool
-pkg syscall/zx, method (Rights) Subtract(Rights) Rights
-pkg syscall/zx, method (Rights) SupersetOf(Rights) bool
-pkg syscall/zx, type Channel uint32
-pkg syscall/zx, type ChannelCallArgs struct
-pkg syscall/zx, type ChannelCallArgs struct, ReadBytes unsafe.Pointer
-pkg syscall/zx, type ChannelCallArgs struct, ReadHandles *Handle
-pkg syscall/zx, type ChannelCallArgs struct, ReadNumBytes uint32
-pkg syscall/zx, type ChannelCallArgs struct, ReadNumHandles uint32
-pkg syscall/zx, type ChannelCallArgs struct, WriteBytes unsafe.Pointer
-pkg syscall/zx, type ChannelCallArgs struct, WriteHandles *Handle
-pkg syscall/zx, type ChannelCallArgs struct, WriteNumBytes uint32
-pkg syscall/zx, type ChannelCallArgs struct, WriteNumHandles uint32
-pkg syscall/zx, type Clock uint32
-pkg syscall/zx, type Duration int64
-pkg syscall/zx, type Event uint32
-pkg syscall/zx, type FIFOState struct
-pkg syscall/zx, type Handle uint32
-pkg syscall/zx, type HandleDisposition struct
-pkg syscall/zx, type HandleDisposition struct, Handle Handle
-pkg syscall/zx, type HandleDisposition struct, Operation HandleOp
-pkg syscall/zx, type HandleDisposition struct, Result Status
-pkg syscall/zx, type HandleDisposition struct, Rights Rights
-pkg syscall/zx, type HandleDisposition struct, Type ObjectType
-pkg syscall/zx, type HandleInfo struct
-pkg syscall/zx, type HandleInfo struct, Handle Handle
-pkg syscall/zx, type HandleInfo struct, Rights Rights
-pkg syscall/zx, type HandleInfo struct, Type ObjectType
-pkg syscall/zx, type HandleInfo struct, Unused uint32
-pkg syscall/zx, type HandleOp uint32
-pkg syscall/zx, type InfoHandleBasic struct
-pkg syscall/zx, type InfoHandleBasic struct, Koid uint64
-pkg syscall/zx, type InfoHandleBasic struct, Props uint32
-pkg syscall/zx, type InfoHandleBasic struct, RelatedKoid uint64
-pkg syscall/zx, type InfoHandleBasic struct, Rights Rights
-pkg syscall/zx, type InfoHandleBasic struct, Type ObjectType
-pkg syscall/zx, type InfoSocket struct
-pkg syscall/zx, type InfoSocket struct, Options uint32
-pkg syscall/zx, type InfoSocket struct, RXBufAvailable int
-pkg syscall/zx, type InfoSocket struct, RXBufMax int
-pkg syscall/zx, type InfoSocket struct, RXBufSize int
-pkg syscall/zx, type InfoSocket struct, TXBufMax int
-pkg syscall/zx, type InfoSocket struct, TXBufSize int
-pkg syscall/zx, type Log uint32
-pkg syscall/zx, type ObjectType uint32
-pkg syscall/zx, type Paddr uintptr
-pkg syscall/zx, type Port uint32
-pkg syscall/zx, type Rights uint32
-pkg syscall/zx, type Rrec struct
-pkg syscall/zx, type RrecData struct
-pkg syscall/zx, type RrecData struct, Data [56]uint8
-pkg syscall/zx, type RrecData struct, Options uint32
-pkg syscall/zx, type RrecData struct, Subtype uint16
-pkg syscall/zx, type RrecData struct, Type uint16
-pkg syscall/zx, type RrecIOPort struct
-pkg syscall/zx, type RrecIOPort struct, Options uint32
-pkg syscall/zx, type RrecIOPort struct, PortBase uint32
-pkg syscall/zx, type RrecIOPort struct, PortCount uint32
-pkg syscall/zx, type RrecIOPort struct, Subtype uint16
-pkg syscall/zx, type RrecIOPort struct, Type uint16
-pkg syscall/zx, type RrecIRQ struct
-pkg syscall/zx, type RrecIRQ struct, IRQBase uint32
-pkg syscall/zx, type RrecIRQ struct, IRQCount uint32
-pkg syscall/zx, type RrecIRQ struct, Options uint32
-pkg syscall/zx, type RrecIRQ struct, Subtype uint16
-pkg syscall/zx, type RrecIRQ struct, Type uint16
-pkg syscall/zx, type RrecMMIO struct
-pkg syscall/zx, type RrecMMIO struct, Options uint32
-pkg syscall/zx, type RrecMMIO struct, PhysBase uint64
-pkg syscall/zx, type RrecMMIO struct, PhysSize uint64
-pkg syscall/zx, type RrecMMIO struct, Subtype uint16
-pkg syscall/zx, type RrecMMIO struct, Type uint16
-pkg syscall/zx, type RrecSelf struct
-pkg syscall/zx, type RrecSelf struct, ChildCount uint32
-pkg syscall/zx, type RrecSelf struct, Koid uint64
-pkg syscall/zx, type RrecSelf struct, Name [32]uint8
-pkg syscall/zx, type RrecSelf struct, Options uint32
-pkg syscall/zx, type RrecSelf struct, RecordCount uint32
-pkg syscall/zx, type RrecSelf struct, Subtype uint16
-pkg syscall/zx, type RrecSelf struct, Type uint16
-pkg syscall/zx, type RrecValue interface, unexported methods
-pkg syscall/zx, type SMCParameters struct
-pkg syscall/zx, type SMCResult struct
-pkg syscall/zx, type Signals uint32
-pkg syscall/zx, type Socket uint32
-pkg syscall/zx, type Status int32
-pkg syscall/zx, type Time int64
-pkg syscall/zx, type VMAR uint32
-pkg syscall/zx, type VMFlag uint32
-pkg syscall/zx, type VMO uint32
-pkg syscall/zx, type VMOChildOption uint32
-pkg syscall/zx, type VMOOption int
-pkg syscall/zx, type Vaddr uintptr
-pkg syscall/zx, type WaitItem struct
-pkg syscall/zx, type WaitItem struct, Handle Handle
-pkg syscall/zx, type WaitItem struct, Pending Signals
-pkg syscall/zx, type WaitItem struct, WaitFor Signals
-pkg syscall/zx, var EOF error
-pkg syscall/zx, var EPIPE error
 pkg syscall/zx/fidl, const ErrBadHandleEncoding = 12
 pkg syscall/zx/fidl, const ErrBadHandleEncoding ErrorCode
 pkg syscall/zx/fidl, const ErrBadRefEncoding = 14
@@ -644,33 +535,33 @@ pkg syscall/zx/fidl, const ProtocolRights zx.Rights
 pkg syscall/zx/fidl, func CreateLazyMarshaler(interface{}) Marshaler
 pkg syscall/zx/fidl, func CreateMarshaler(interface{}) (Marshaler, error)
 pkg syscall/zx/fidl, func GetMarshalerContext(context.Context) (MarshalerContext, bool)
-pkg syscall/zx/fidl, func Marshal(Message, []uint8, []zx.HandleDisposition) (int, int, error)
 pkg syscall/zx/fidl, func MarshalHeaderThenMessage(*MessageHeader, Message, []uint8, []zx.HandleDisposition) (int, int, error)
+pkg syscall/zx/fidl, func Marshal(Message, []uint8, []zx.HandleDisposition) (int, int, error)
 pkg syscall/zx/fidl, func MarshalWithContext(MarshalerContext, Message, []uint8, []zx.HandleDisposition) (int, int, error)
 pkg syscall/zx/fidl, func MustCreateMarshaler(interface{}) Marshaler
 pkg syscall/zx/fidl, func NewInterfaceRequest() (InterfaceRequest, *ChannelProxy, error)
-pkg syscall/zx/fidl, func Unmarshal([]uint8, []zx.HandleInfo, Message) (int, int, error)
 pkg syscall/zx/fidl, func UnmarshalHeaderThenMessage([]uint8, []zx.HandleInfo, *MessageHeader, Message) error
-pkg syscall/zx/fidl, func UnmarshalWithContext(MarshalerContext, []uint8, []zx.Handle, Message) (int, int, error)
+pkg syscall/zx/fidl, func Unmarshal([]uint8, []zx.HandleInfo, Message) (int, int, error)
 pkg syscall/zx/fidl, func UnmarshalWithContext2(MarshalerContext, []uint8, []zx.HandleInfo, Message) (int, int, error)
+pkg syscall/zx/fidl, func UnmarshalWithContext(MarshalerContext, []uint8, []zx.Handle, Message) (int, int, error)
 pkg syscall/zx/fidl, func WithMarshalerContext(context.Context, MarshalerContext) context.Context
 pkg syscall/zx/fidl, method (*ChannelProxy) Call(uint64, Message, Message, ...uint64) error
 pkg syscall/zx/fidl, method (*ChannelProxy) Handle() *zx.Handle
 pkg syscall/zx/fidl, method (*ChannelProxy) IsValid() bool
 pkg syscall/zx/fidl, method (*ChannelProxy) Recv(uint64, Message, ...uint64) error
 pkg syscall/zx/fidl, method (*ChannelProxy) Send(uint64, Message) error
-pkg syscall/zx/fidl, method (*InterfaceRequest) Handle() *zx.Handle
-pkg syscall/zx/fidl, method (*MessageHeader) IsSupportedVersion() bool
-pkg syscall/zx/fidl, method (*MessageHeader) Marshaler() Marshaler
-pkg syscall/zx/fidl, method (*MessageHeader) NewCtx() MarshalerContext
 pkg syscall/zx/fidl, method (ErrorCode) Code() ErrorCode
 pkg syscall/zx/fidl, method (ErrorCode) Error() string
 pkg syscall/zx/fidl, method (ErrorCode) String() string
+pkg syscall/zx/fidl, method (*InterfaceRequest) Handle() *zx.Handle
 pkg syscall/zx/fidl, method (MarshalerContext) NewHeader() MessageHeader
+pkg syscall/zx/fidl, method (*MessageHeader) IsSupportedVersion() bool
+pkg syscall/zx/fidl, method (*MessageHeader) Marshaler() Marshaler
+pkg syscall/zx/fidl, method (*MessageHeader) NewCtx() MarshalerContext
 pkg syscall/zx/fidl, type ChannelProxy struct
 pkg syscall/zx/fidl, type ChannelProxy struct, embedded zx.Channel
-pkg syscall/zx/fidl, type Context interface { Done, Err, Value }
 pkg syscall/zx/fidl, type Context interface, Done() <-chan struct
+pkg syscall/zx/fidl, type Context interface { Done, Err, Value }
 pkg syscall/zx/fidl, type Context interface, Err() error
 pkg syscall/zx/fidl, type Context interface, Value(interface{}) interface{}
 pkg syscall/zx/fidl, type DispatchArgs struct
@@ -678,25 +569,27 @@ pkg syscall/zx/fidl, type DispatchArgs struct, Bytes []uint8
 pkg syscall/zx/fidl, type DispatchArgs struct, Ctx context.Context
 pkg syscall/zx/fidl, type DispatchArgs struct, HandleInfos []zx.HandleInfo
 pkg syscall/zx/fidl, type DispatchArgs struct, Ordinal uint64
+pkg syscall/zx/fidl, type Enum interface { IsUnknown }
+pkg syscall/zx/fidl, type Enum interface, IsUnknown() bool
 pkg syscall/zx/fidl, type ErrorCode uint32
 pkg syscall/zx/fidl, type InterfaceRequest struct
 pkg syscall/zx/fidl, type InterfaceRequest struct, embedded zx.Channel
-pkg syscall/zx/fidl, type Marshaler interface, unexported methods
 pkg syscall/zx/fidl, type MarshalerContext struct
-pkg syscall/zx/fidl, type Message interface { Marshaler }
-pkg syscall/zx/fidl, type Message interface, Marshaler() Marshaler
+pkg syscall/zx/fidl, type Marshaler interface, unexported methods
 pkg syscall/zx/fidl, type MessageHeader struct
 pkg syscall/zx/fidl, type MessageHeader struct, Flags [3]uint8
 pkg syscall/zx/fidl, type MessageHeader struct, Magic uint8
 pkg syscall/zx/fidl, type MessageHeader struct, Ordinal uint64
 pkg syscall/zx/fidl, type MessageHeader struct, Txid uint32
+pkg syscall/zx/fidl, type Message interface { Marshaler }
+pkg syscall/zx/fidl, type Message interface, Marshaler() Marshaler
 pkg syscall/zx/fidl, type Proxy interface { Call, IsValid, Recv, Send }
 pkg syscall/zx/fidl, type Proxy interface, Call(uint64, Message, Message, ...uint64) error
 pkg syscall/zx/fidl, type Proxy interface, IsValid() bool
 pkg syscall/zx/fidl, type Proxy interface, Recv(uint64, Message, ...uint64) error
 pkg syscall/zx/fidl, type Proxy interface, Send(uint64, Message) error
-pkg syscall/zx/fidl, type ServiceRequest interface { Name, ToChannel }
 pkg syscall/zx/fidl, type ServiceRequest interface, Name() string
+pkg syscall/zx/fidl, type ServiceRequest interface { Name, ToChannel }
 pkg syscall/zx/fidl, type ServiceRequest interface, ToChannel() zx.Channel
 pkg syscall/zx/fidl, type Stub interface { Dispatch }
 pkg syscall/zx/fidl, type Stub interface, Dispatch(DispatchArgs) (Message, bool, error)
@@ -704,5 +597,112 @@ pkg syscall/zx/fidl, type ValidationError interface { Code, Error }
 pkg syscall/zx/fidl, type ValidationError interface, Code() ErrorCode
 pkg syscall/zx/fidl, type ValidationError interface, Error() string
 pkg syscall/zx/fidl, var MessageHeaderSize int
-pkg syscall/zx/fidl, type Enum interface { IsUnknown }
-pkg syscall/zx/fidl, type Enum interface, IsUnknown() bool
+pkg syscall/zx, method (*Channel) Handle() *Handle
+pkg syscall/zx, method (*Event) Handle() *Handle
+pkg syscall/zx, method (*Handle) IsValid() bool
+pkg syscall/zx, method (*Log) Handle() *Handle
+pkg syscall/zx, method (*Port) Handle() *Handle
+pkg syscall/zx, method (Rights) StrictSubsetOf(Rights) bool
+pkg syscall/zx, method (Rights) StrictSupersetOf(Rights) bool
+pkg syscall/zx, method (Rights) SubsetOf(Rights) bool
+pkg syscall/zx, method (Rights) Subtract(Rights) Rights
+pkg syscall/zx, method (Rights) SupersetOf(Rights) bool
+pkg syscall/zx, method (*Rrec) Box() RrecValue
+pkg syscall/zx, method (*Socket) Handle() *Handle
+pkg syscall/zx, method (*VMO) Handle() *Handle
+pkg syscall/zx, type ChannelCallArgs struct
+pkg syscall/zx, type ChannelCallArgs struct, ReadBytes unsafe.Pointer
+pkg syscall/zx, type ChannelCallArgs struct, ReadHandles *Handle
+pkg syscall/zx, type ChannelCallArgs struct, ReadNumBytes uint32
+pkg syscall/zx, type ChannelCallArgs struct, ReadNumHandles uint32
+pkg syscall/zx, type ChannelCallArgs struct, WriteBytes unsafe.Pointer
+pkg syscall/zx, type ChannelCallArgs struct, WriteHandles *Handle
+pkg syscall/zx, type ChannelCallArgs struct, WriteNumBytes uint32
+pkg syscall/zx, type ChannelCallArgs struct, WriteNumHandles uint32
+pkg syscall/zx, type Channel uint32
+pkg syscall/zx, type Clock uint32
+pkg syscall/zx, type Duration int64
+pkg syscall/zx, type Event uint32
+pkg syscall/zx, type FIFOState struct
+pkg syscall/zx, type HandleDisposition struct
+pkg syscall/zx, type HandleDisposition struct, Handle Handle
+pkg syscall/zx, type HandleDisposition struct, Operation HandleOp
+pkg syscall/zx, type HandleDisposition struct, Result Status
+pkg syscall/zx, type HandleDisposition struct, Rights Rights
+pkg syscall/zx, type HandleDisposition struct, Type ObjectType
+pkg syscall/zx, type HandleInfo struct
+pkg syscall/zx, type HandleInfo struct, Handle Handle
+pkg syscall/zx, type HandleInfo struct, Rights Rights
+pkg syscall/zx, type HandleInfo struct, Type ObjectType
+pkg syscall/zx, type HandleInfo struct, Unused uint32
+pkg syscall/zx, type HandleOp uint32
+pkg syscall/zx, type Handle uint32
+pkg syscall/zx, type InfoHandleBasic struct
+pkg syscall/zx, type InfoHandleBasic struct, Koid uint64
+pkg syscall/zx, type InfoHandleBasic struct, Props uint32
+pkg syscall/zx, type InfoHandleBasic struct, RelatedKoid uint64
+pkg syscall/zx, type InfoHandleBasic struct, Rights Rights
+pkg syscall/zx, type InfoHandleBasic struct, Type ObjectType
+pkg syscall/zx, type InfoSocket struct
+pkg syscall/zx, type InfoSocket struct, Options uint32
+pkg syscall/zx, type InfoSocket struct, RXBufAvailable int
+pkg syscall/zx, type InfoSocket struct, RXBufMax int
+pkg syscall/zx, type InfoSocket struct, RXBufSize int
+pkg syscall/zx, type InfoSocket struct, TXBufMax int
+pkg syscall/zx, type InfoSocket struct, TXBufSize int
+pkg syscall/zx, type Log uint32
+pkg syscall/zx, type ObjectType uint32
+pkg syscall/zx, type Paddr uintptr
+pkg syscall/zx, type Port uint32
+pkg syscall/zx, type Rights uint32
+pkg syscall/zx, type RrecData struct
+pkg syscall/zx, type RrecData struct, Data [56]uint8
+pkg syscall/zx, type RrecData struct, Options uint32
+pkg syscall/zx, type RrecData struct, Subtype uint16
+pkg syscall/zx, type RrecData struct, Type uint16
+pkg syscall/zx, type RrecIOPort struct
+pkg syscall/zx, type RrecIOPort struct, Options uint32
+pkg syscall/zx, type RrecIOPort struct, PortBase uint32
+pkg syscall/zx, type RrecIOPort struct, PortCount uint32
+pkg syscall/zx, type RrecIOPort struct, Subtype uint16
+pkg syscall/zx, type RrecIOPort struct, Type uint16
+pkg syscall/zx, type RrecIRQ struct
+pkg syscall/zx, type RrecIRQ struct, IRQBase uint32
+pkg syscall/zx, type RrecIRQ struct, IRQCount uint32
+pkg syscall/zx, type RrecIRQ struct, Options uint32
+pkg syscall/zx, type RrecIRQ struct, Subtype uint16
+pkg syscall/zx, type RrecIRQ struct, Type uint16
+pkg syscall/zx, type RrecMMIO struct
+pkg syscall/zx, type RrecMMIO struct, Options uint32
+pkg syscall/zx, type RrecMMIO struct, PhysBase uint64
+pkg syscall/zx, type RrecMMIO struct, PhysSize uint64
+pkg syscall/zx, type RrecMMIO struct, Subtype uint16
+pkg syscall/zx, type RrecMMIO struct, Type uint16
+pkg syscall/zx, type RrecSelf struct
+pkg syscall/zx, type RrecSelf struct, ChildCount uint32
+pkg syscall/zx, type RrecSelf struct, Koid uint64
+pkg syscall/zx, type RrecSelf struct, Name [32]uint8
+pkg syscall/zx, type RrecSelf struct, Options uint32
+pkg syscall/zx, type RrecSelf struct, RecordCount uint32
+pkg syscall/zx, type RrecSelf struct, Subtype uint16
+pkg syscall/zx, type RrecSelf struct, Type uint16
+pkg syscall/zx, type Rrec struct
+pkg syscall/zx, type RrecValue interface, unexported methods
+pkg syscall/zx, type Signals uint32
+pkg syscall/zx, type SMCParameters struct
+pkg syscall/zx, type SMCResult struct
+pkg syscall/zx, type Socket uint32
+pkg syscall/zx, type Status int32
+pkg syscall/zx, type Time int64
+pkg syscall/zx, type Vaddr uintptr
+pkg syscall/zx, type VMAR uint32
+pkg syscall/zx, type VMFlag uint32
+pkg syscall/zx, type VMOChildOption uint32
+pkg syscall/zx, type VMOOption int
+pkg syscall/zx, type VMO uint32
+pkg syscall/zx, type WaitItem struct
+pkg syscall/zx, type WaitItem struct, Handle Handle
+pkg syscall/zx, type WaitItem struct, Pending Signals
+pkg syscall/zx, type WaitItem struct, WaitFor Signals
+pkg syscall/zx, var EOF error
+pkg syscall/zx, var EPIPE error
