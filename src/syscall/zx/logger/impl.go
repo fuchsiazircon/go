@@ -77,6 +77,44 @@ func (_ LogLevelFilter) I_EnumValues() []LogLevelFilter {
 		LogLevelFilterNone,
 	}
 }
+
+func (_ LogLevelFilter) I_EnumIsStrict() bool {
+	return true
+}
+
+func (x LogLevelFilter) IsUnknown() bool {
+	switch x {
+	case -1:
+		return true
+	case 0:
+		return true
+	case 1:
+		return true
+	case 2:
+		return true
+	case 3:
+		return true
+	case -127:
+		return true
+	case 16:
+		return true
+	case 32:
+		return true
+	case 48:
+		return true
+	case 64:
+		return true
+	case 80:
+		return true
+	case 96:
+		return true
+	case 127:
+		return true
+	default:
+		return false
+	}
+}
+
 func (x LogLevelFilter) String() string {
 	switch x {
 	case -1:
@@ -335,8 +373,9 @@ func (p *LogWithCtxInterface) DumpLogs(ctx_ _bindings.Context, logListener LogLi
 	return err_
 }
 
-// Listens to new log entries by calling Log() on `log_listener`. A null `options` indicates no
-// filtering is requested.
+// Dumps all cached logs by calling LogMany() in batches followed by Log() for each new log
+// message.
+// A null `options` indicates no filtering is requested.
 func (p *LogWithCtxInterface) ListenSafe(ctx_ _bindings.Context, logListener LogListenerSafeWithCtxInterface, options *LogFilterOptions) error {
 	req_ := &logWithCtxListenSafeRequest{
 		LogListener: logListener,
@@ -373,8 +412,9 @@ func (p *LogWithCtxInterface) ListenSafeWithSelectors(ctx_ _bindings.Context, lo
 type LogWithCtx interface {
 	Listen(ctx_ _bindings.Context, logListener LogListenerWithCtxInterface, options *LogFilterOptions) error
 	DumpLogs(ctx_ _bindings.Context, logListener LogListenerWithCtxInterface, options *LogFilterOptions) error
-	// Listens to new log entries by calling Log() on `log_listener`. A null `options` indicates no
-	// filtering is requested.
+	// Dumps all cached logs by calling LogMany() in batches followed by Log() for each new log
+	// message.
+	// A null `options` indicates no filtering is requested.
 	ListenSafe(ctx_ _bindings.Context, logListener LogListenerSafeWithCtxInterface, options *LogFilterOptions) error
 	// Dumps all cached logs by calling LogMany() followed by Done() on `log_listener`.
 	// A null `options` indicates no filtering is requested.

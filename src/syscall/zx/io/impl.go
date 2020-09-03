@@ -188,6 +188,24 @@ func (_ SeekOrigin) I_EnumValues() []SeekOrigin {
 		SeekOriginEnd,
 	}
 }
+
+func (_ SeekOrigin) I_EnumIsStrict() bool {
+	return true
+}
+
+func (x SeekOrigin) IsUnknown() bool {
+	switch x {
+	case 0:
+		return true
+	case 1:
+		return true
+	case 2:
+		return true
+	default:
+		return false
+	}
+}
+
 func (x SeekOrigin) String() string {
 	switch x {
 	case 0:

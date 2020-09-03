@@ -31,6 +31,22 @@ func (_ PresenceStatus) I_EnumValues() []PresenceStatus {
 		PresenceStatusRemoved,
 	}
 }
+
+func (_ PresenceStatus) I_EnumIsStrict() bool {
+	return true
+}
+
+func (x PresenceStatus) IsUnknown() bool {
+	switch x {
+	case 1:
+		return true
+	case 2:
+		return true
+	default:
+		return false
+	}
+}
+
 func (x PresenceStatus) String() string {
 	switch x {
 	case 1:
@@ -54,6 +70,22 @@ func (_ PhysicalStatus) I_EnumValues() []PhysicalStatus {
 		PhysicalStatusUp,
 	}
 }
+
+func (_ PhysicalStatus) I_EnumIsStrict() bool {
+	return true
+}
+
+func (x PhysicalStatus) IsUnknown() bool {
+	switch x {
+	case 1:
+		return true
+	case 2:
+		return true
+	default:
+		return false
+	}
+}
+
 func (x PhysicalStatus) String() string {
 	switch x {
 	case 1:
@@ -77,6 +109,22 @@ func (_ AdministrativeStatus) I_EnumValues() []AdministrativeStatus {
 		AdministrativeStatusEnabled,
 	}
 }
+
+func (_ AdministrativeStatus) I_EnumIsStrict() bool {
+	return true
+}
+
+func (x AdministrativeStatus) IsUnknown() bool {
+	switch x {
+	case 1:
+		return true
+	case 2:
+		return true
+	default:
+		return false
+	}
+}
+
 func (x AdministrativeStatus) String() string {
 	switch x {
 	case 1:
@@ -112,6 +160,34 @@ func (_ Error) I_EnumValues() []Error {
 		ErrorIo,
 	}
 }
+
+func (_ Error) I_EnumIsStrict() bool {
+	return true
+}
+
+func (x Error) IsUnknown() bool {
+	switch x {
+	case 1:
+		return true
+	case 2:
+		return true
+	case 3:
+		return true
+	case 4:
+		return true
+	case 5:
+		return true
+	case 6:
+		return true
+	case 7:
+		return true
+	case 8:
+		return true
+	default:
+		return false
+	}
+}
+
 func (x Error) String() string {
 	switch x {
 	case 1:
@@ -691,6 +767,17 @@ var _mlogWithCtxSetLogLevelResponse = _bindings.CreateLazyMarshaler(logWithCtxSe
 
 func (msg *logWithCtxSetLogLevelResponse) Marshaler() _bindings.Marshaler {
 	return _mlogWithCtxSetLogLevelResponse
+}
+
+type logWithCtxSetLogPacketsRequest struct {
+	_       struct{} `fidl:"s" fidl_size_v1:"8" fidl_alignment_v1:"8"`
+	Enabled bool     `fidl_offset_v1:"0"`
+}
+
+var _mlogWithCtxSetLogPacketsRequest = _bindings.CreateLazyMarshaler(logWithCtxSetLogPacketsRequest{})
+
+func (msg *logWithCtxSetLogPacketsRequest) Marshaler() _bindings.Marshaler {
+	return _mlogWithCtxSetLogPacketsRequest
 }
 
 type I_stackAddEthernetInterfaceResultTag uint64
@@ -1959,7 +2046,8 @@ func (p *StackEventProxy) OnInterfaceStatusChange(info InterfaceStatusChange) er
 }
 
 const (
-	LogSetLogLevelOrdinal uint64 = 0x5fea0a401ca44550
+	LogSetLogLevelOrdinal   uint64 = 0x5fea0a401ca44550
+	LogSetLogPacketsOrdinal uint64 = 0x2176044cba5f378e
 )
 
 type LogWithCtxInterface _bindings.ChannelProxy
@@ -1974,9 +2062,21 @@ func (p *LogWithCtxInterface) SetLogLevel(ctx_ _bindings.Context, level fuchsial
 	return resp_.Result, err_
 }
 
+// Dynamically set packet logging.
+func (p *LogWithCtxInterface) SetLogPackets(ctx_ _bindings.Context, enabled bool) error {
+	req_ := &logWithCtxSetLogPacketsRequest{
+		Enabled: enabled,
+	}
+	var resp_ _bindings.Message
+	err_ := ((*_bindings.ChannelProxy)(p)).Call(LogSetLogPacketsOrdinal, req_, resp_)
+	return err_
+}
+
 type LogWithCtx interface {
 	// Dynamically set a syslog level.
 	SetLogLevel(ctx_ _bindings.Context, level fuchsialogger.LogLevelFilter) (LogSetLogLevelResult, error)
+	// Dynamically set packet logging.
+	SetLogPackets(ctx_ _bindings.Context, enabled bool) error
 }
 
 type LogWithCtxTransitionalBase struct{}
@@ -2017,6 +2117,17 @@ func (s_ *LogWithCtxStub) Dispatch(args_ _bindings.DispatchArgs) (_bindings.Mess
 		out_ := logWithCtxSetLogLevelResponse{}
 		out_.Result = result
 		return &out_, true, err_
+	case LogSetLogPacketsOrdinal:
+		in_ := logWithCtxSetLogPacketsRequest{}
+		marshalerCtx, ok := _bindings.GetMarshalerContext(args_.Ctx)
+		if !ok {
+			return nil, false, _bindings.ErrMissingMarshalerContext
+		}
+		if _, _, err_ := _bindings.UnmarshalWithContext2(marshalerCtx, args_.Bytes, args_.HandleInfos, &in_); err_ != nil {
+			return nil, false, err_
+		}
+		err_ := s_.Impl.SetLogPackets(args_.Ctx, in_.Enabled)
+		return nil, true, err_
 	}
 	return nil, false, _bindings.ErrUnknownOrdinal
 }
