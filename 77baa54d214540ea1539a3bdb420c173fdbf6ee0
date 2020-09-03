@@ -1,0 +1,67 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "7d210c36_3f433048",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 30935
+      },
+      "writtenOn": "2020-09-03T23:28:39Z",
+      "side": 1,
+      "message": "thanks!",
+      "revId": "77baa54d214540ea1539a3bdb420c173fdbf6ee0",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "74f9ec91_a2f5b03d",
+        "filename": "api/README",
+        "patchSetId": 3
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 30935
+      },
+      "writtenOn": "2020-09-03T23:28:39Z",
+      "side": 1,
+      "message": "can you wrap at the same width as above?",
+      "range": {
+        "startLine": 15,
+        "startChar": 62,
+        "endLine": 15,
+        "endChar": 73
+      },
+      "revId": "77baa54d214540ea1539a3bdb420c173fdbf6ee0",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "bbef4149_be0b1192",
+        "filename": "api/README",
+        "patchSetId": 3
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 30935
+      },
+      "writtenOn": "2020-09-03T23:28:39Z",
+      "side": 1,
+      "message": "should we include the necessary fx build invocation?",
+      "range": {
+        "startLine": 17,
+        "startChar": 13,
+        "endLine": 17,
+        "endChar": 18
+      },
+      "revId": "77baa54d214540ea1539a3bdb420c173fdbf6ee0",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    }
+  ]
+}
