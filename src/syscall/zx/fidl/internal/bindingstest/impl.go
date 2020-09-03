@@ -30,6 +30,22 @@ func (_ TestUcharEnum) I_EnumValues() []TestUcharEnum {
 		TestUcharEnumUcharEnum2,
 	}
 }
+
+func (_ TestUcharEnum) I_EnumIsStrict() bool {
+	return true
+}
+
+func (x TestUcharEnum) IsUnknown() bool {
+	switch x {
+	case 1:
+		return true
+	case 2:
+		return true
+	default:
+		return false
+	}
+}
+
 func (x TestUcharEnum) String() string {
 	switch x {
 	case 1:

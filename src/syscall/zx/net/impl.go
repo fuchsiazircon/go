@@ -35,6 +35,26 @@ func (_ LookupError) I_EnumValues() []LookupError {
 		LookupErrorInternalError,
 	}
 }
+
+func (_ LookupError) I_EnumIsStrict() bool {
+	return true
+}
+
+func (x LookupError) IsUnknown() bool {
+	switch x {
+	case 1:
+		return true
+	case 2:
+		return true
+	case 3:
+		return true
+	case 4:
+		return true
+	default:
+		return false
+	}
+}
+
 func (x LookupError) String() string {
 	switch x {
 	case 1:
