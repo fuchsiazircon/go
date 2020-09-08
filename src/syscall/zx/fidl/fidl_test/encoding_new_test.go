@@ -412,6 +412,7 @@ func TestAllManualSuccessCases(t *testing.T) {
 				Type:   zx.ObjectTypeChannel,
 			},
 		},
+		checkRightsAndSubtype: true,
 	}.check(t)
 
 	successCase{
@@ -446,6 +447,7 @@ func TestAllManualSuccessCases(t *testing.T) {
 				Type:   zx.ObjectTypeChannel,
 			},
 		},
+		checkRightsAndSubtype: true,
 	}.check(t)
 }
 

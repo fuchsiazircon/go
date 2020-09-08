@@ -57,6 +57,12 @@ type encodeSuccessCase struct {
 	input       fidl.Message
 	bytes       []byte
 	handleInfos []zx.HandleInfo
+	// This parameter is used so that encodeSuccessCases generated from GIDL
+	// ignore handle rights and subtypes, but manual test cases can still opt
+	// to check them. GIDL ignores them since it doesn't support specify rights
+	// yet and it doesn't know when a handle definition is expressed in FIDL
+	// as the subtype, or as a generic handle.
+	checkRightsAndSubtype bool
 }
 
 func (ex encodeSuccessCase) check(t *testing.T) {
@@ -74,6 +80,14 @@ func (ex encodeSuccessCase) check(t *testing.T) {
 				t.Fatalf("no handles expected, got %d", len(hi))
 			}
 		} else {
+			if !ex.checkRightsAndSubtype && len(ex.handleInfos) == len(hi) {
+				for i := range ex.handleInfos {
+					ex.handleInfos[i].Type = zx.ObjectTypeNone
+					ex.handleInfos[i].Rights = zx.RightNone
+					hi[i].Type = zx.ObjectTypeNone
+					hi[i].Rights = zx.RightNone
+				}
+			}
 			if !reflect.DeepEqual(ex.handleInfos, hi) {
 				t.Fatalf("expected %v, got %v", ex.handleInfos, hi)
 			}
@@ -110,20 +124,22 @@ func (ex decodeSuccessCase) check(t *testing.T) {
 
 // Represents a success case where both encode and decode should succeed.
 type successCase struct {
-	name        string
-	context     fidl.MarshalerContext
-	input       fidl.Message
-	bytes       []byte
-	handleInfos []zx.HandleInfo
+	name                  string
+	context               fidl.MarshalerContext
+	input                 fidl.Message
+	bytes                 []byte
+	handleInfos           []zx.HandleInfo
+	checkRightsAndSubtype bool
 }
 
 func (ex successCase) check(t *testing.T) {
 	encodeSuccessCase{
-		name:        ex.name,
-		context:     ex.context,
-		input:       ex.input,
-		bytes:       ex.bytes,
-		handleInfos: ex.handleInfos,
+		name:                  ex.name,
+		context:               ex.context,
+		input:                 ex.input,
+		bytes:                 ex.bytes,
+		handleInfos:           ex.handleInfos,
+		checkRightsAndSubtype: ex.checkRightsAndSubtype,
 	}.check(t)
 	decodeSuccessCase{
 		name:        ex.name,
@@ -134,12 +150,12 @@ func (ex successCase) check(t *testing.T) {
 	}.check(t)
 }
 
-// TODO(FIDL-625) Support handles.
 type encodeFailureCase struct {
 	name    string
 	context fidl.MarshalerContext
 	input   fidl.Message
 	code    fidl.ErrorCode
+	handles []zx.Handle
 }
 
 func (ex encodeFailureCase) check(t *testing.T) {
@@ -156,22 +172,27 @@ func (ex encodeFailureCase) check(t *testing.T) {
 		if fidlError.Code() != ex.code {
 			t.Fatalf("wrong error code: got %s, want %s", fidlError.Code().String(), ex.code.String())
 		}
+		for _, handle := range ex.handles {
+			if isHandleValid(&handle) {
+				t.Fatalf("failed to close all handles")
+			}
+		}
 	})
 }
 
-// TODO(FIDL-625) Support handles.
 type decodeFailureCase struct {
-	name    string
-	context fidl.MarshalerContext
-	valTyp  reflect.Type
-	bytes   []byte
-	code    fidl.ErrorCode
+	name        string
+	context     fidl.MarshalerContext
+	valTyp      reflect.Type
+	bytes       []byte
+	code        fidl.ErrorCode
+	handleInfos []zx.HandleInfo
 }
 
 func (ex decodeFailureCase) check(t *testing.T) {
 	t.Run(ex.name, func(t *testing.T) {
 		defer handlePanic(t)
-		_, _, _, err := decode(ex.context, ex.valTyp, ex.bytes, nil)
+		_, _, _, err := decode(ex.context, ex.valTyp, ex.bytes, ex.handleInfos)
 		if err == nil {
 			t.Fatalf("decoding failure %s expected, but no errors were found", ex.code.String())
 		}
@@ -181,6 +202,11 @@ func (ex decodeFailureCase) check(t *testing.T) {
 		}
 		if fidlError.Code() != ex.code {
 			t.Fatalf("wrong error code: got %s, want %s", fidlError.Code().String(), ex.code.String())
+		}
+		for _, info := range ex.handleInfos {
+			if isHandleValid(&info.Handle) {
+				t.Fatalf("failed to close all handles")
+			}
 		}
 	})
 }
@@ -193,4 +219,73 @@ func handlePanic(t *testing.T) {
 		t.Fatalf("panic: %s", r)
 		panic(r)
 	}
+}
+
+// createHandles returns a list handles where subtype of result[i] == subtypes[i]
+func createHandles(subtypes []zx.ObjectType) []zx.Handle {
+	// calculate the number of handles of each subtype that is needed
+	handleCounts := make(map[zx.ObjectType]int)
+	for _, subtype := range subtypes {
+		handleCounts[subtype]++
+	}
+
+	// batch create the handles for each subtype. this makes it possible to
+	// use both handles of a pair whenever possible
+	handles := make(map[zx.ObjectType][]zx.Handle)
+	for subtype, count := range handleCounts {
+		switch subtype {
+		case zx.ObjectTypeChannel:
+			handles[subtype] = makeChannels(count)
+		case zx.ObjectTypeEvent:
+			handles[subtype] = makeEvents(count)
+		default:
+			panic(fmt.Sprintf("Unsupported handle subtype %d", subtype))
+		}
+	}
+
+	// rearrange the created handles into the order specified by the input
+	result := make([]zx.Handle, len(subtypes))
+	for i, subtype := range subtypes {
+		handleCounts[subtype]--
+		result[i] = handles[subtype][handleCounts[subtype]]
+	}
+	return result
+}
+
+func makeChannels(count int) []zx.Handle {
+	channels := make([]zx.Handle, count)
+	for i := 0; i < count/2; i++ {
+		c1, c2, err := newChannel(0)
+		// c1, c2, err := zx.NewChannel(0)
+		if err != nil {
+			panic(err)
+		}
+		channels[i*2] = zx.Handle(c1)
+		channels[i*2+1] = zx.Handle(c2)
+	}
+
+	if count%2 == 1 {
+		c1, c2, err := newChannel(0)
+		// c1, c2, err := zx.NewChannel(0)
+		if err != nil {
+			panic(err)
+		}
+		channels[count-1] = zx.Handle(c1)
+		channelClose(&c2)
+	}
+
+	return channels
+}
+
+func makeEvents(count int) []zx.Handle {
+	events := make([]zx.Handle, count)
+	for i := 0; i < count; i++ {
+		event, err := newEvent(0)
+		// event, err := zx.NewEvent(0)
+		if err != nil {
+			panic(err)
+		}
+		events[i] = zx.Handle(event)
+	}
+	return events
 }

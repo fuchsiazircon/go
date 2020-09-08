@@ -1,0 +1,13 @@
+# Adding new test files
+
+New test files must be in the `fidl_test` package, and have a `_test.go`
+suffix in the file name.
+
+This is because adding a non `_test`.go file will cause Go to handle the
+package name in the test files differently. It will interpret the package
+of the non test file as the actual package name, and try to remove the
+`_test` suffix from the package names in the test files. If the non test
+file has a package name of `fidl_test`, you will get an error about
+declaring multiple packages in the same directory, since Go will remove the
+`_test` suffix from `fidl_test` in the test files, thus treating them as part
+of the `fidl` package instead.
