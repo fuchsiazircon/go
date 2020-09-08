@@ -202,6 +202,10 @@ group("fidl-tests") {
   testonly = true
   deps = [
     ":go-fidl-tests",
+
+    # go_fidl_test does not run on host because its only test interface_test.go
+    # is configured to only build on Fuchsia.
+    ":go_extended_fidl_test($host_toolchain)",
     ":go_unsafevalue_test($host_toolchain)",
   ]
 }

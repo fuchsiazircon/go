@@ -182,6 +182,15 @@ func (h *Handle) GetInfoHandleBasic() (InfoHandleBasic, error) {
 	return info, err
 }
 
+func (h *Handle) GetInfoHandleValid() bool {
+	err := h.GetInfo(ObjectInfoHandleValid, nil, 0)
+	if err == nil {
+		return true
+	} else {
+		return false
+	}
+}
+
 func (h *Handle) GetProperty(property uint32, data []byte) error {
 	var numBytes = uint(len(data))
 	if status := Sys_object_get_property(*h, property, bytesPtr(data), numBytes); status != ErrOk {
