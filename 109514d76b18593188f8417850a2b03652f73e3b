@@ -22,6 +22,30 @@
       "revId": "109514d76b18593188f8417850a2b03652f73e3b",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d23a0323_598674c8",
+        "filename": "makeroot/makeroot.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 64,
+      "author": {
+        "id": 44750
+      },
+      "writtenOn": "2020-09-09T19:07:26Z",
+      "side": 1,
+      "message": "updated the comment to refer to both deleted and renamed files",
+      "parentUuid": "f38e09fd_8d7ec6e9",
+      "range": {
+        "startLine": 62,
+        "startChar": 0,
+        "endLine": 64,
+        "endChar": 11
+      },
+      "revId": "109514d76b18593188f8417850a2b03652f73e3b",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
     }
   ]
 }
