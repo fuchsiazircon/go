@@ -2,6 +2,75 @@
   "comments": [
     {
       "key": {
+        "uuid": "c93afb2f_49e5f245",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 45797
+      },
+      "writtenOn": "2020-09-09T14:41:54Z",
+      "side": 1,
+      "message": "Two Change-Ids in here somehow. I think you want to delete this one because clicking on it goes nowhere (the one on L19 links back to this CL).",
+      "range": {
+        "startLine": 17,
+        "startChar": 0,
+        "endLine": 17,
+        "endChar": 52
+      },
+      "revId": "6e3cfd668240799b6d49426b3728b3dc60940d89",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "45c824f2_bf6f4f5c",
+        "filename": "src/syscall/zx/fidl/fidl_test/README",
+        "patchSetId": 2
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 45797
+      },
+      "writtenOn": "2020-09-09T14:41:54Z",
+      "side": 1,
+      "message": "`go help test` describes this behavior:\n\n\u003e \u0027Go test\u0027 recompiles each package along with any files with names matching\n\u003e the file pattern \"*_test.go\".\n\u003e These additional files can contain test functions, benchmark functions, and\n\u003e example functions. See \u0027go help testfunc\u0027 for more.\n\u003e Each listed package causes the execution of a separate test binary.\n\u003e Files whose names begin with \"_\" (including \"_test.go\") or \".\" are ignored.\n\u003e \n\u003e Test files that declare a package with the suffix \"_test\" will be compiled as a\n\u003e separate package, and then linked and run with the main test binary.\n\nSo (1) test files must end in _test.go, and (2) instead of `package foo` you can do an \"external test\" using `package foo_test` which only has access to foo\u0027s exported API.\n\n(2) is a weird special case, since normally packages live in separate directories. It\u0027s not documented anywhere on golang.org AFAIK, I think because they don\u0027t really encourage using it (e.g. https://github.com/golang/go/issues/14933).\n\nAll that to say, I think you could express this more simply with something like \"Adding a non `_test.go` file with `package fidl_test` will result in strange error messages because Go strips the `_test` suffix from packages in `_test.go` files only. See `go help test` for details.\"\n\nWe could also avoid this problem by renaming fidl_test to something not ending in _test (`fidl_tests` even), since it actually is a standalone package -- we\u0027re not using the external testing pattern here.",
+      "range": {
+        "startLine": 6,
+        "startChar": 0,
+        "endLine": 13,
+        "endChar": 30
+      },
+      "revId": "6e3cfd668240799b6d49426b3728b3dc60940d89",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f59e5f13_5b529e4d",
+        "filename": "src/syscall/zx/fidl/fidl_test/testutil_test.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 64,
+      "author": {
+        "id": 45797
+      },
+      "writtenOn": "2020-09-09T14:41:54Z",
+      "side": 1,
+      "message": "So the issue is when\n\n* .test.fidl has plain `handle` type\n* .gidl gives it a specific kind, e.g. `event()`\n* []HandleInfo passed here has zx.ObjectTypeEvent\n* `hi` returned from `encode` has types reflecting the FIDL definition, so its type will be zx.ObjectTypeNone, even though the handle actually refers to an Event kernel object\n\n?\n\nwdyt about changing this to `checkRights`, and when false resetting actual \u0026 expected rights to none (as you do now). But instead of disabling subtype checking for GIDL, just weaken the check so that ObjectTypeNone is considered \"equal\" to (i.e. compatible with) any specific subtype. Like this:\n\n    for i :\u003d range ex.handleInfos {\n        // If the `hi` type is None, the handle is untyped (defined like `handle h;` in fidl).\n        // The `ex` type is never None because it reflects the handle\u0027s concrete subtype.\n        // Since untyped handles are compatible with all subtypes, we change the `ex` type to\n        // None to force the equality check below to pass.\n        if hi[i].Type \u003d\u003d zx.ObjectTypeNone {\n            ex.handleInfos[i].Type \u003d zx.ObjectTypeNone\n        }\n    }",
+      "range": {
+        "startLine": 63,
+        "startChar": 12,
+        "endLine": 64,
+        "endChar": 43
+      },
+      "revId": "6e3cfd668240799b6d49426b3728b3dc60940d89",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "681bc384_8b71a387",
         "filename": "src/syscall/zx/fidl/fidl_test/testutil_test.go",
         "patchSetId": 2
@@ -48,6 +117,30 @@
     },
     {
       "key": {
+        "uuid": "4b03fc08_2a76f3d4",
+        "filename": "src/syscall/zx/fidl/fidl_test/testutil_test.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 82,
+      "author": {
+        "id": 45797
+      },
+      "writtenOn": "2020-09-09T14:41:54Z",
+      "side": 1,
+      "message": "I\u0027d prefer comparing the actual value rather than list length, since the an error message of \"expected 0 handles, got 2\" is less useful than \"expected [], got [ ... ]\". \n\nEven better would be\n\n    import \"github.com/google/go-cmp/cmp\"\n    ...\n    diff :\u003d cmp.Diff(actual, expected)\n    if len(diff) \u003e 0 {\n        t.Errorf(\"unexpected handles. diff: %s\", diff)\n    }\n\nas we do in garnet/go/src/fidl tests.",
+      "parentUuid": "50fc8b1e_9965aab2",
+      "range": {
+        "startLine": 78,
+        "startChar": 2,
+        "endLine": 82,
+        "endChar": 10
+      },
+      "revId": "6e3cfd668240799b6d49426b3728b3dc60940d89",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "91ca686a_4319a73c",
         "filename": "src/syscall/zx/fidl/fidl_test/testutil_test.go",
         "patchSetId": 2
@@ -71,6 +164,76 @@
     },
     {
       "key": {
+        "uuid": "2ea16f3f_ecc668d0",
+        "filename": "src/syscall/zx/fidl/fidl_test/testutil_test.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 176,
+      "author": {
+        "id": 45797
+      },
+      "writtenOn": "2020-09-09T14:41:54Z",
+      "side": 1,
+      "message": "Successful encoding/decoding should not close the handles, only transfer them object \u003c-\u003e message. So I don\u0027t think we should test isHandleValid. But we *should* close the handles at the end of encodeSuccess and decodeSuccess, otherwise they are leaked.",
+      "parentUuid": "91ca686a_4319a73c",
+      "range": {
+        "startLine": 176,
+        "startChar": 6,
+        "endLine": 176,
+        "endChar": 28
+      },
+      "revId": "6e3cfd668240799b6d49426b3728b3dc60940d89",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e31d6b04_f88570ad",
+        "filename": "src/syscall/zx/fidl/fidl_test/testutil_test.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 208,
+      "author": {
+        "id": 45797
+      },
+      "writtenOn": "2020-09-09T14:41:54Z",
+      "side": 1,
+      "message": "how about\n\n    t.Errorf(\"failed to close handle at index #%d: %v\", i, info)\n\n(with `for i, info :\u003d ...`)\n\nsame for encodeFailure above",
+      "range": {
+        "startLine": 208,
+        "startChar": 4,
+        "endLine": 208,
+        "endChar": 43
+      },
+      "revId": "6e3cfd668240799b6d49426b3728b3dc60940d89",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "445e2330_ef10b23e",
+        "filename": "src/syscall/zx/fidl/fidl_test/testutil_test.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 259,
+      "author": {
+        "id": 45797
+      },
+      "writtenOn": "2020-09-09T14:41:54Z",
+      "side": 1,
+      "message": "What are these commented lines for (here and L269, L284)? Can you add TODOs if we\u0027re meant to switch to them later?",
+      "range": {
+        "startLine": 259,
+        "startChar": 2,
+        "endLine": 259,
+        "endChar": 36
+      },
+      "revId": "6e3cfd668240799b6d49426b3728b3dc60940d89",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "7da75e90_5515a228",
         "filename": "src/syscall/zx/fidl/fidl_test/zx_notfuchsia_test.go",
         "patchSetId": 2
@@ -87,6 +250,53 @@
         "startChar": 57,
         "endLine": 18,
         "endChar": 61
+      },
+      "revId": "6e3cfd668240799b6d49426b3728b3dc60940d89",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "40e18c1d_a8bf7891",
+        "filename": "src/syscall/zx/fidl/fidl_test/zx_notfuchsia_test.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 45797
+      },
+      "writtenOn": "2020-09-09T14:41:54Z",
+      "side": 1,
+      "message": "+1",
+      "parentUuid": "7da75e90_5515a228",
+      "range": {
+        "startLine": 17,
+        "startChar": 57,
+        "endLine": 18,
+        "endChar": 61
+      },
+      "revId": "6e3cfd668240799b6d49426b3728b3dc60940d89",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "aaaae898_e0bcb807",
+        "filename": "src/syscall/zx/handle_fuchsia.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 191,
+      "author": {
+        "id": 45797
+      },
+      "writtenOn": "2020-09-09T14:41:54Z",
+      "side": 1,
+      "message": "`return err \u003d\u003d nil` ?",
+      "range": {
+        "startLine": 187,
+        "startChar": 1,
+        "endLine": 191,
+        "endChar": 2
       },
       "revId": "6e3cfd668240799b6d49426b3728b3dc60940d89",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
