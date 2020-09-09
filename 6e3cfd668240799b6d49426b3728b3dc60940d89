@@ -1,0 +1,96 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "681bc384_8b71a387",
+        "filename": "src/syscall/zx/fidl/fidl_test/testutil_test.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 65,
+      "author": {
+        "id": 5100
+      },
+      "writtenOn": "2020-09-09T12:09:06Z",
+      "side": 1,
+      "message": "So it seems this should be removed at some point and be default on?\n\nIt might be worth adding a TODO for that",
+      "range": {
+        "startLine": 65,
+        "startChar": 1,
+        "endLine": 65,
+        "endChar": 22
+      },
+      "revId": "6e3cfd668240799b6d49426b3728b3dc60940d89",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "50fc8b1e_9965aab2",
+        "filename": "src/syscall/zx/fidl/fidl_test/testutil_test.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 82,
+      "author": {
+        "id": 5100
+      },
+      "writtenOn": "2020-09-09T12:09:06Z",
+      "side": 1,
+      "message": "Can you do this instead?\n\nif len(ex.handleInfos) !\u003d len(hi) {\n  t.Fatalf(...)\n}\nif ex.checkRightsAndSubtype \u0026\u0026 !reflect.DeepEqual(ex.handleInfos, hi) {\n  t.Errorf(...)\n}\n\nAlso I think the second one can be Errorf rather than Fatalf because it doesn\u0027t block forward progress of the tests",
+      "range": {
+        "startLine": 78,
+        "startChar": 2,
+        "endLine": 82,
+        "endChar": 10
+      },
+      "revId": "6e3cfd668240799b6d49426b3728b3dc60940d89",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "91ca686a_4319a73c",
+        "filename": "src/syscall/zx/fidl/fidl_test/testutil_test.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 176,
+      "author": {
+        "id": 5100
+      },
+      "writtenOn": "2020-09-09T12:09:06Z",
+      "side": 1,
+      "message": "Do we need to check isHandleValid for handle closing in the encodeSuccess case too?",
+      "range": {
+        "startLine": 176,
+        "startChar": 6,
+        "endLine": 176,
+        "endChar": 28
+      },
+      "revId": "6e3cfd668240799b6d49426b3728b3dc60940d89",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7da75e90_5515a228",
+        "filename": "src/syscall/zx/fidl/fidl_test/zx_notfuchsia_test.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 5100
+      },
+      "writtenOn": "2020-09-09T12:09:06Z",
+      "side": 1,
+      "message": "For the sake of more meaningful deepEquals comparisons, should these increment a handle id so that each handle has a different value?",
+      "range": {
+        "startLine": 17,
+        "startChar": 57,
+        "endLine": 18,
+        "endChar": 61
+      },
+      "revId": "6e3cfd668240799b6d49426b3728b3dc60940d89",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    }
+  ]
+}
