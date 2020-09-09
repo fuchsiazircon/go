@@ -96,6 +96,30 @@
     },
     {
       "key": {
+        "uuid": "6d15b7b7_73eff438",
+        "filename": "src/syscall/zx/fidl/fidl_test/README",
+        "patchSetId": 2
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 45797
+      },
+      "writtenOn": "2020-09-09T17:25:43Z",
+      "side": 1,
+      "message": "Oh, I missed the part about it doing things based on whether there are other _test.go files.\n\nI was assuming that you have:\n\n* foo_test.go, `package fidl_test`: magically reinterpreted as `package fidl` but without access to unexported stuff (an implementation detail of the behavior described in `go help test`)\n\n* regular_code.go, `package fidl_test`: treated as a real, ordinary package called fidl_test.",
+      "parentUuid": "13d53fcc_fe587958",
+      "range": {
+        "startLine": 6,
+        "startChar": 0,
+        "endLine": 13,
+        "endChar": 30
+      },
+      "revId": "6e3cfd668240799b6d49426b3728b3dc60940d89",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "f59e5f13_5b529e4d",
         "filename": "src/syscall/zx/fidl/fidl_test/testutil_test.go",
         "patchSetId": 2
@@ -296,6 +320,30 @@
       "writtenOn": "2020-09-09T17:02:37Z",
       "side": 1,
       "message": "i don\u0027t have a preference either way but this would mean explicitly specifying the empty slice for all non-handle GIDL tests which is pretty verbose (right now the expected is nil, since handle infos are not provided to non-handle tests, and the actual is empty slice as returned by encode).\n\nif we do go this way i think it would need to be in a separate CL, since we\u0027d need to first add the field (with the more lenient nil/empty slice behavior), then modify GIDL codegen to explicitly specify empty slices, then change the equality to be more strict",
+      "parentUuid": "5aa92580_5211831a",
+      "range": {
+        "startLine": 78,
+        "startChar": 2,
+        "endLine": 82,
+        "endChar": 10
+      },
+      "revId": "6e3cfd668240799b6d49426b3728b3dc60940d89",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "529d167d_7e8595f6",
+        "filename": "src/syscall/zx/fidl/fidl_test/testutil_test.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 82,
+      "author": {
+        "id": 45797
+      },
+      "writtenOn": "2020-09-09T17:25:43Z",
+      "side": 1,
+      "message": "Ah yeah you\u0027re probably right about the dependency thing. I think what you have is good.",
       "parentUuid": "5aa92580_5211831a",
       "range": {
         "startLine": 78,

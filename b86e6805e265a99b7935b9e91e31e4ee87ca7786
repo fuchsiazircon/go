@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "dadacd74_8c5839e5",
+        "filename": "src/syscall/zx/fidl/fidl_test/testutil_test.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 189,
+      "author": {
+        "id": 45797
+      },
+      "writtenOn": "2020-09-09T17:25:43Z",
+      "side": 1,
+      "message": "Similar to my comment in Patch Set 5, I don\u0027t think we need this (here and in decodeFailure). I didn\u0027t specify it in the I2I or do it in Rust because my goal was only to prevent leaks/double-close caused by GIDL itself in the success case. If we had a leak sanitizer for handles, I think it would be fine for it to fire when these failing tests leak handles.\n\nMaking decisions based on isHandleValid is a bit dicey to begin with because (1) time-of-check to time-of-use issues, and (2) the handle could be correctly closed, then reused for a different kernel object. These should never happen in single-threaded GIDL tests. But say someone didn\u0027t know about that and started running tests in parallel or something. I think a false negative (t.Errorf printing) would be easier to diagnose than a false negative *plus* unpredictable behavior caused by closing a handle to some random kernel object used by a different test.",
+      "range": {
+        "startLine": 189,
+        "startChar": 4,
+        "endLine": 189,
+        "endChar": 38
+      },
+      "revId": "b86e6805e265a99b7935b9e91e31e4ee87ca7786",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    }
+  ]
+}

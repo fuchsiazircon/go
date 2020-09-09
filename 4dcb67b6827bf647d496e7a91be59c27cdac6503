@@ -46,6 +46,30 @@
       "revId": "4dcb67b6827bf647d496e7a91be59c27cdac6503",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "451a75c7_4d0b9c6c",
+        "filename": "src/syscall/zx/fidl/fidl_test/testutil_test.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 72,
+      "author": {
+        "id": 45797
+      },
+      "writtenOn": "2020-09-09T17:25:43Z",
+      "side": 1,
+      "message": "How about this instead (and in decode success)?\n\n    t.Cleanup(func() {\n        if t.Failed() {\n            // Encoding failed, so we assume it closed the handles as expected.\n            return\n        }\n        for _, handleInfo :\u003d range ex.handleInfos {\n            ...\n        }\n    })\n\nChecking isHandleValid and then closing feels a bit more defensive than we need. If we were running under the strict policy, I think it would be fine and expected for lots of errors to show up if bindings are in fact not closing handles on failure.",
+      "parentUuid": "408fa5e5_81ce7a17",
+      "range": {
+        "startLine": 71,
+        "startChar": 46,
+        "endLine": 72,
+        "endChar": 49
+      },
+      "revId": "4dcb67b6827bf647d496e7a91be59c27cdac6503",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
     }
   ]
 }
