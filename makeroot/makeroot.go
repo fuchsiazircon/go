@@ -59,6 +59,12 @@ func main() {
 		dst := filepath.Join(*targetGoroot, path)
 		srcFile, err := os.Open(src)
 		if err != nil {
+			// Renaming or deleting files will cause git ls-files to return the old (or deleted)
+			// paths unless the change is staged, so ignore these errors.
+			if os.IsNotExist(err) {
+				log.Print("could not open file: ", src)
+				continue
+			}
 			log.Fatal(err)
 		}
 		dstDir := filepath.Dir(dst)
