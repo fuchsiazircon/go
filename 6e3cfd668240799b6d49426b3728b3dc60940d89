@@ -261,6 +261,30 @@
     },
     {
       "key": {
+        "uuid": "5aa92580_5211831a",
+        "filename": "src/syscall/zx/fidl/fidl_test/testutil_test.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 82,
+      "author": {
+        "id": 5100
+      },
+      "writtenOn": "2020-09-09T16:15:21Z",
+      "side": 1,
+      "message": "Alternatively, we can make sure that the expected values have the correct nil / empty slice value. For instance, in some cases we might actually want to know that the slice is nil because it means that we avoided an allocation",
+      "parentUuid": "1d682b08_5c777856",
+      "range": {
+        "startLine": 78,
+        "startChar": 2,
+        "endLine": 82,
+        "endChar": 10
+      },
+      "revId": "6e3cfd668240799b6d49426b3728b3dc60940d89",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "91ca686a_4319a73c",
         "filename": "src/syscall/zx/fidl/fidl_test/testutil_test.go",
         "patchSetId": 2
