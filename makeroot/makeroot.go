@@ -59,6 +59,13 @@ func main() {
 		dst := filepath.Join(*targetGoroot, path)
 		srcFile, err := os.Open(src)
 		if err != nil {
+			// git ls-files should not return files that do not exist unless it is part of a file
+			// rename. In this case ignore the error when failing to open the file under its old
+			// name.
+			if os.IsNotExist(err) {
+				log.Print("could not open file: ", src)
+				continue
+			}
 			log.Fatal(err)
 		}
 		dstDir := filepath.Dir(dst)
