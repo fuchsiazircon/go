@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "10b4fa88_3f60b8e8",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 44750
+      },
+      "writtenOn": "2020-09-09T16:09:01Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c93afb2f_49e5f245",
+      "range": {
+        "startLine": 17,
+        "startChar": 0,
+        "endLine": 17,
+        "endChar": 52
+      },
+      "revId": "6e3cfd668240799b6d49426b3728b3dc60940d89",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "45c824f2_bf6f4f5c",
         "filename": "src/syscall/zx/fidl/fidl_test/README",
         "patchSetId": 2
@@ -45,6 +69,30 @@
       "revId": "6e3cfd668240799b6d49426b3728b3dc60940d89",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "13d53fcc_fe587958",
+        "filename": "src/syscall/zx/fidl/fidl_test/README",
+        "patchSetId": 2
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 44750
+      },
+      "writtenOn": "2020-09-09T16:09:01Z",
+      "side": 1,
+      "message": "updated to use your wording which is much more concise, but it seems like the help text doesn\u0027t mention anything about the behavior of removing the _test suffix from the package name only if there are no other _test.go files so i don\u0027t think it\u0027s useful as a reference for details",
+      "parentUuid": "45c824f2_bf6f4f5c",
+      "range": {
+        "startLine": 6,
+        "startChar": 0,
+        "endLine": 13,
+        "endChar": 30
+      },
+      "revId": "6e3cfd668240799b6d49426b3728b3dc60940d89",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
     },
     {
       "key": {
@@ -71,6 +119,30 @@
     },
     {
       "key": {
+        "uuid": "16eebdb7_48600303",
+        "filename": "src/syscall/zx/fidl/fidl_test/testutil_test.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 64,
+      "author": {
+        "id": 44750
+      },
+      "writtenOn": "2020-09-09T16:09:01Z",
+      "side": 1,
+      "message": "yup that\u0027s exactly right. I didn\u0027t think it was worth the effort (when would a decoding/encoding implementation erroneously change the subtype of a handle, but manage to keep the underlying value the same?) but thinking about it again, it would test the handle subtype tag in the generated code in the non generic handle case",
+      "parentUuid": "f59e5f13_5b529e4d",
+      "range": {
+        "startLine": 63,
+        "startChar": 12,
+        "endLine": 64,
+        "endChar": 43
+      },
+      "revId": "6e3cfd668240799b6d49426b3728b3dc60940d89",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "681bc384_8b71a387",
         "filename": "src/syscall/zx/fidl/fidl_test/testutil_test.go",
         "patchSetId": 2
@@ -91,6 +163,30 @@
       "revId": "6e3cfd668240799b6d49426b3728b3dc60940d89",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b93f3f49_624095da",
+        "filename": "src/syscall/zx/fidl/fidl_test/testutil_test.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 65,
+      "author": {
+        "id": 44750
+      },
+      "writtenOn": "2020-09-09T16:09:01Z",
+      "side": 1,
+      "message": "using the original handle rights bug fxb/41920 since it seems like that\u0027s used elsewhere in GIDL as well",
+      "parentUuid": "681bc384_8b71a387",
+      "range": {
+        "startLine": 65,
+        "startChar": 1,
+        "endLine": 65,
+        "endChar": 22
+      },
+      "revId": "6e3cfd668240799b6d49426b3728b3dc60940d89",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
     },
     {
       "key": {
@@ -141,6 +237,30 @@
     },
     {
       "key": {
+        "uuid": "1d682b08_5c777856",
+        "filename": "src/syscall/zx/fidl/fidl_test/testutil_test.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 82,
+      "author": {
+        "id": 44750
+      },
+      "writtenOn": "2020-09-09T16:09:01Z",
+      "side": 1,
+      "message": "I tried the first approach but I think you need to check for the \u003d\u003d 0 case separately before calling DeepEquals, because it has trouble comparing empty slices and nil (at least, a bunch of failures of [] !\u003d [] started appearing when I did this which is probably why it was written this way in the first place), but I updated to use Errorf\n\nFor the second approach, I don\u0027t see any code in third_party/go using external dependencies as I\u0027m assuming it\u0027s undesirable to do this within the go toolchain. I agree that would be better if it\u0027s ok to pull in that dependency",
+      "parentUuid": "4b03fc08_2a76f3d4",
+      "range": {
+        "startLine": 78,
+        "startChar": 2,
+        "endLine": 82,
+        "endChar": 10
+      },
+      "revId": "6e3cfd668240799b6d49426b3728b3dc60940d89",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "91ca686a_4319a73c",
         "filename": "src/syscall/zx/fidl/fidl_test/testutil_test.go",
         "patchSetId": 2
@@ -188,6 +308,30 @@
     },
     {
       "key": {
+        "uuid": "c83f3bfa_23038a8a",
+        "filename": "src/syscall/zx/fidl/fidl_test/testutil_test.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 176,
+      "author": {
+        "id": 44750
+      },
+      "writtenOn": "2020-09-09T16:09:01Z",
+      "side": 1,
+      "message": "Added cleanup code to close handles for success cases. For error cases, changed Fatalf to Errorf and closed any handles that weren\u0027t already",
+      "parentUuid": "2ea16f3f_ecc668d0",
+      "range": {
+        "startLine": 176,
+        "startChar": 6,
+        "endLine": 176,
+        "endChar": 28
+      },
+      "revId": "6e3cfd668240799b6d49426b3728b3dc60940d89",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "e31d6b04_f88570ad",
         "filename": "src/syscall/zx/fidl/fidl_test/testutil_test.go",
         "patchSetId": 2
@@ -211,6 +355,30 @@
     },
     {
       "key": {
+        "uuid": "dbc1ada3_d0654550",
+        "filename": "src/syscall/zx/fidl/fidl_test/testutil_test.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 208,
+      "author": {
+        "id": 44750
+      },
+      "writtenOn": "2020-09-09T16:09:01Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e31d6b04_f88570ad",
+      "range": {
+        "startLine": 208,
+        "startChar": 4,
+        "endLine": 208,
+        "endChar": 43
+      },
+      "revId": "6e3cfd668240799b6d49426b3728b3dc60940d89",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "445e2330_ef10b23e",
         "filename": "src/syscall/zx/fidl/fidl_test/testutil_test.go",
         "patchSetId": 2
@@ -231,6 +399,30 @@
       "revId": "6e3cfd668240799b6d49426b3728b3dc60940d89",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0b542ee7_3cf168b1",
+        "filename": "src/syscall/zx/fidl/fidl_test/testutil_test.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 259,
+      "author": {
+        "id": 44750
+      },
+      "writtenOn": "2020-09-09T16:09:01Z",
+      "side": 1,
+      "message": "whoops forgot to remove these, thanks",
+      "parentUuid": "445e2330_ef10b23e",
+      "range": {
+        "startLine": 259,
+        "startChar": 2,
+        "endLine": 259,
+        "endChar": 36
+      },
+      "revId": "6e3cfd668240799b6d49426b3728b3dc60940d89",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
     },
     {
       "key": {
@@ -281,6 +473,30 @@
     },
     {
       "key": {
+        "uuid": "bca5bb6e_673998b9",
+        "filename": "src/syscall/zx/fidl/fidl_test/zx_notfuchsia_test.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 44750
+      },
+      "writtenOn": "2020-09-09T16:09:01Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "40e18c1d_a8bf7891",
+      "range": {
+        "startLine": 17,
+        "startChar": 57,
+        "endLine": 18,
+        "endChar": 61
+      },
+      "revId": "6e3cfd668240799b6d49426b3728b3dc60940d89",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "aaaae898_e0bcb807",
         "filename": "src/syscall/zx/handle_fuchsia.go",
         "patchSetId": 2
@@ -301,6 +517,30 @@
       "revId": "6e3cfd668240799b6d49426b3728b3dc60940d89",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "cfa3c5a5_f7508a58",
+        "filename": "src/syscall/zx/handle_fuchsia.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 191,
+      "author": {
+        "id": 44750
+      },
+      "writtenOn": "2020-09-09T16:09:01Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "aaaae898_e0bcb807",
+      "range": {
+        "startLine": 187,
+        "startChar": 1,
+        "endLine": 191,
+        "endChar": 2
+      },
+      "revId": "6e3cfd668240799b6d49426b3728b3dc60940d89",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
     }
   ]
 }
