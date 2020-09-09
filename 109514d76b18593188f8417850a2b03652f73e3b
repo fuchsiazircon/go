@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "f38e09fd_8d7ec6e9",
+        "filename": "makeroot/makeroot.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 64,
+      "author": {
+        "id": 30935
+      },
+      "writtenOn": "2020-09-09T17:25:34Z",
+      "side": 1,
+      "message": "This is not true. Just removing a file without replacement will do this (without staging).",
+      "range": {
+        "startLine": 62,
+        "startChar": 0,
+        "endLine": 64,
+        "endChar": 11
+      },
+      "revId": "109514d76b18593188f8417850a2b03652f73e3b",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    }
+  ]
+}
