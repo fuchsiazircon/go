@@ -22,6 +22,30 @@
       "revId": "4dcb67b6827bf647d496e7a91be59c27cdac6503",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "25dc5208_80e450a3",
+        "filename": "src/syscall/zx/fidl/fidl_test/testutil_test.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 72,
+      "author": {
+        "id": 44750
+      },
+      "writtenOn": "2020-09-09T17:02:37Z",
+      "side": 1,
+      "message": "it won\u0027t error unless the test is run under a specific policy, but i moved this behind an if statement to avoid double closes",
+      "parentUuid": "408fa5e5_81ce7a17",
+      "range": {
+        "startLine": 71,
+        "startChar": 46,
+        "endLine": 72,
+        "endChar": 49
+      },
+      "revId": "4dcb67b6827bf647d496e7a91be59c27cdac6503",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
     }
   ]
 }

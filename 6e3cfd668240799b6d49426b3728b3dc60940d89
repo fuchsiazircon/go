@@ -285,6 +285,30 @@
     },
     {
       "key": {
+        "uuid": "fbf8c339_4a367776",
+        "filename": "src/syscall/zx/fidl/fidl_test/testutil_test.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 82,
+      "author": {
+        "id": 44750
+      },
+      "writtenOn": "2020-09-09T17:02:37Z",
+      "side": 1,
+      "message": "i don\u0027t have a preference either way but this would mean explicitly specifying the empty slice for all non-handle GIDL tests which is pretty verbose (right now the expected is nil, since handle infos are not provided to non-handle tests, and the actual is empty slice as returned by encode).\n\nif we do go this way i think it would need to be in a separate CL, since we\u0027d need to first add the field (with the more lenient nil/empty slice behavior), then modify GIDL codegen to explicitly specify empty slices, then change the equality to be more strict",
+      "parentUuid": "5aa92580_5211831a",
+      "range": {
+        "startLine": 78,
+        "startChar": 2,
+        "endLine": 82,
+        "endChar": 10
+      },
+      "revId": "6e3cfd668240799b6d49426b3728b3dc60940d89",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "91ca686a_4319a73c",
         "filename": "src/syscall/zx/fidl/fidl_test/testutil_test.go",
         "patchSetId": 2
