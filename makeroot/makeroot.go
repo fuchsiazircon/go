@@ -59,7 +59,9 @@ func main() {
 		dst := filepath.Join(*targetGoroot, path)
 		srcFile, err := os.Open(src)
 		if err != nil {
-			log.Fatal(err)
+			// Renaming files will cause both the old and new names to be returned from git ls-files
+			// unless the rename is staged
+			log.Fatalf("%s\n%s", err, "If you are renaming files, stage the changes and try again")
 		}
 		dstDir := filepath.Dir(dst)
 		if _, err := os.Stat(dstDir); os.IsNotExist(err) {
