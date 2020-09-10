@@ -275,7 +275,7 @@ func matchesWireFormatLayout(marshaler Marshaler, typ reflect.Type) bool {
 		// Note: In the future, we might instead consider treating handles
 		// like uint32 and decoding in a subsequent step.
 		return false
-	case mXUnion, mOptXUnion, mTable, mVector, mOptVector, mString, mOptString, mPointer:
+	case mUnion, mOptXUnion, mTable, mVector, mOptVector, mString, mOptString, mPointer:
 		return false
 	default:
 		panic("unhandledType " + reflect.TypeOf(marshaler).Name())
@@ -373,7 +373,7 @@ func createMarshaler(typ reflect.Type) (Marshaler, error) {
 		for i := 0; i < len(fields); i++ {
 			ordinalToFields[ordinals[i]] = fields[i]
 		}
-		return mXUnion{
+		return mUnion{
 			typ:        typ,
 			fields:     ordinalToFields,
 			ordinals:   ordinals,
@@ -731,10 +731,10 @@ func createOptMarshalerForField(typ reflect.Type, bounds bounds, handleRights zx
 			Marshaler: m,
 			elemTyp:   typ,
 		}, nil
-	case mXUnion:
+	case mUnion:
 		return mOptXUnion{
-			mXUnion: m,
-			typ:     typ,
+			mUnion: m,
+			typ:    typ,
 		}, nil
 	default:
 		return nil, errors.New("unable to create optional field marshaler for " + nicefmt(typ))
@@ -760,7 +760,7 @@ var _ = []Marshaler{
 	mStruct{},
 	mStructUnsafeCopy{},
 	mEmptyStruct{},
-	mXUnion{},
+	mUnion{},
 	mOptXUnion{},
 	mTable{},
 	mPointer{},
@@ -896,7 +896,7 @@ func (_ mEmptyStruct) unmarshal(ctx MarshalerContext, in *decoder, offset int, v
 	return nil
 }
 
-type mXUnion struct {
+type mUnion struct {
 	typ             reflect.Type
 	fields          map[uint64]mField
 	ordinals        []uint64
@@ -904,15 +904,15 @@ type mXUnion struct {
 	strictness
 }
 
-func (m mXUnion) getMarshalSize(ctx MarshalerContext) int {
+func (m mUnion) getMarshalSize(ctx MarshalerContext) int {
 	return m.size
 }
 
-func (m mXUnion) getUnmarshalSize(ctx MarshalerContext) int {
+func (m mUnion) getUnmarshalSize(ctx MarshalerContext) int {
 	return m.size
 }
 
-func (m mXUnion) marshal(ctx MarshalerContext, v unsafevalue.Value, out *encoder, offset int) error {
+func (m mUnion) marshal(ctx MarshalerContext, v unsafevalue.Value, out *encoder, offset int) error {
 	var ordinal uint64
 	ordinal = v.StructFieldOffset(0).Uint64()
 	field, ok := m.fields[ordinal]
@@ -929,11 +929,11 @@ func (m mXUnion) marshal(ctx MarshalerContext, v unsafevalue.Value, out *encoder
 	return nil
 }
 
-func (m mXUnion) unmarshal(ctx MarshalerContext, in *decoder, offset int, v unsafevalue.Value) error {
+func (m mUnion) unmarshal(ctx MarshalerContext, in *decoder, offset int, v unsafevalue.Value) error {
 	return m.unmarshalWithOptSpecified(ctx, in, offset, v, nil)
 }
 
-func (m mXUnion) unmarshalWithOptSpecified(ctx MarshalerContext, in *decoder, offset int, v unsafevalue.Value, typ reflect.Type) error {
+func (m mUnion) unmarshalWithOptSpecified(ctx MarshalerContext, in *decoder, offset int, v unsafevalue.Value, typ reflect.Type) error {
 	// Can this envelope be optional? If it can, the type must be provided
 	// in order to reflectively create a pointer container.
 	optAllowed := typ != nil
@@ -1008,16 +1008,16 @@ func (m mXUnion) unmarshalWithOptSpecified(ctx MarshalerContext, in *decoder, of
 }
 
 type mOptXUnion struct {
-	mXUnion
+	mUnion
 	typ reflect.Type
 }
 
 func (m mOptXUnion) getMarshalSize(ctx MarshalerContext) int {
-	return m.mXUnion.getMarshalSize(ctx)
+	return m.mUnion.getMarshalSize(ctx)
 }
 
 func (m mOptXUnion) getUnmarshalSize(ctx MarshalerContext) int {
-	return m.mXUnion.getUnmarshalSize(ctx)
+	return m.mUnion.getUnmarshalSize(ctx)
 }
 
 func (m mOptXUnion) marshal(ctx MarshalerContext, v unsafevalue.Value, out *encoder, offset int) error {
@@ -1026,7 +1026,7 @@ func (m mOptXUnion) marshal(ctx MarshalerContext, v unsafevalue.Value, out *enco
 		marshalEnvelopeAbsent(out, offset+8)
 		return nil
 	} else {
-		return m.mXUnion.marshal(ctx, v.PointerElem(), out, offset)
+		return m.mUnion.marshal(ctx, v.PointerElem(), out, offset)
 	}
 }
 
