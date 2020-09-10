@@ -224,6 +224,12 @@ func dataFields(typ reflect.Type) []reflect.StructField {
 	return fields
 }
 
+// Identifies the fields in a union that store unknown data, and that therefore
+// do not need to have a field marshaler created
+func isUnknownDataField(fieldName string) bool {
+	return fieldName == "I_unknownData" || fieldName == "I_unknownHandles"
+}
+
 // Returns true if the go type has the same layout as the FIDL wire format.
 func matchesWireFormatLayout(marshaler Marshaler, typ reflect.Type) bool {
 	switch marshaler := marshaler.(type) {
@@ -309,6 +315,11 @@ func createMarshaler(typ reflect.Type) (Marshaler, error) {
 			presenceOffsets = append(presenceOffsets, field.Offset)
 			continue
 		}
+
+		if kind == xunionTag && isUnknownDataField(field.Name) {
+			continue
+		}
+
 		fieldBounds := readBoundsTag(field)
 		handleRights, handleSubtype, err := readHandleRightsAndSubtype(field)
 		if err != nil {
