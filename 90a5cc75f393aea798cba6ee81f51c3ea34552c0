@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "63882928_3c864bf1",
+        "filename": "src/syscall/zx/fidl/encoding_new.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 230,
+      "author": {
+        "id": 45797
+      },
+      "writtenOn": "2020-09-11T19:29:16Z",
+      "side": 1,
+      "message": "Are we aligning on unknownData \u0026 unknownHandles in bindings where we have to give them a name?\n\nIn Rust we use `__UnknownVariant { bytes: Vec\u003cu8\u003e, handles: Vec\u003cHandle\u003e }`. So maybe unknownBytes \u0026 unknownHandles would be better. Not super important but just thought I\u0027d mention it.",
+      "range": {
+        "startLine": 230,
+        "startChar": 22,
+        "endLine": 230,
+        "endChar": 35
+      },
+      "revId": "90a5cc75f393aea798cba6ee81f51c3ea34552c0",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    }
+  ]
+}
