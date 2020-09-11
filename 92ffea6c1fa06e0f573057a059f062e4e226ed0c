@@ -2,6 +2,52 @@
   "comments": [
     {
       "key": {
+        "uuid": "18b9c23c_677ed5a4",
+        "filename": "src/syscall/zx/fidl/encoding_new.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 989,
+      "author": {
+        "id": 45797
+      },
+      "writtenOn": "2020-09-11T22:18:38Z",
+      "side": 1,
+      "message": "I know you just copied the comment, but do you know in what sense it\u0027s best effort? What\u0027s the case where our best effort fails?",
+      "range": {
+        "startLine": 989,
+        "startChar": 3,
+        "endLine": 989,
+        "endChar": 18
+      },
+      "revId": "92ffea6c1fa06e0f573057a059f062e4e226ed0c",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9206fb1f_da08ae13",
+        "filename": "src/syscall/zx/fidl/encoding_new.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 1120,
+      "author": {
+        "id": 45797
+      },
+      "writtenOn": "2020-09-11T22:18:38Z",
+      "side": 1,
+      "message": "Should we check if len(unknownData)%8!\u003d0 and fail?\n\nI believe we said before that the unknown (if set explicitly) must be an 8-byte multiple, and we do not support automatically padding for you if it\u0027s not. I\u0027m not sure if that means we should validate it, or just leave it \"implementation defined\". In the case of Go I think it just works because the buffer is zeroed? But I\u0027m not sure.",
+      "range": {
+        "startLine": 1120,
+        "startChar": 34,
+        "endLine": 1120,
+        "endChar": 50
+      },
+      "revId": "92ffea6c1fa06e0f573057a059f062e4e226ed0c",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "39db93f4_2a2c37f1",
         "filename": "src/syscall/zx/fidl/zx_notfuchsia.go",
         "patchSetId": 1
@@ -16,6 +62,24 @@
       "revId": "92ffea6c1fa06e0f573057a059f062e4e226ed0c",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "9d2f08a0_419d7ae8",
+        "filename": "src/syscall/zx/fidl/zx_notfuchsia.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 45797
+      },
+      "writtenOn": "2020-09-11T22:18:38Z",
+      "side": 1,
+      "message": "A comment here would help, since it took me a bit to figure out why it\u0027s needed (assuming I got it right):\n\n    // Return nil rather than panicking so that tests can use fake handles on non-fuchsia.\n    // Tests on non-fuchsia end up calling this because unmarshalers for strict types close\n    // handles when they receive unknown data with handles.\n\nI try to use \"non-fuchsia\" rather than \"host\" because a host platform could be running fuchsia -- if not now, then in the future :)",
+      "parentUuid": "39db93f4_2a2c37f1",
+      "revId": "92ffea6c1fa06e0f573057a059f062e4e226ed0c",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
     }
   ]
 }
