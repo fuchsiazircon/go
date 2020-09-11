@@ -9,7 +9,7 @@ package fidl
 import "syscall/zx"
 
 func handleClose(*zx.Handle) error {
-	panic("handle close only supported on fuchsia")
+	return nil
 }
 
 func handleReplace(zx.Handle, zx.Rights) (zx.Handle, error) {

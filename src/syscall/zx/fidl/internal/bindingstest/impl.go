@@ -779,11 +779,12 @@ const (
 )
 
 type XUnion1 struct {
-	I_xUnion1Tag  `fidl:"x" fidl_size_v1:"24" fidl_alignment_v1:"8"`
-	I_unknownData []byte
-	A             [3]int8    `fidl_ordinal:"1"`
-	B             TestSimple `fidl_ordinal:"2"`
-	D             float32    `fidl_ordinal:"3"`
+	I_xUnion1Tag     `fidl:"x" fidl_size_v1:"24" fidl_alignment_v1:"8"`
+	I_unknownData    []byte
+	I_unknownHandles []_zx.HandleInfo
+	A                [3]int8    `fidl_ordinal:"1"`
+	B                TestSimple `fidl_ordinal:"2"`
+	D                float32    `fidl_ordinal:"3"`
 }
 
 func (_m *XUnion1) Which() I_xUnion1Tag {
@@ -946,6 +947,7 @@ const (
 type XUnionInsideXUnion struct {
 	I_xUnionInsideXUnionTag `fidl:"x" fidl_size_v1:"24" fidl_alignment_v1:"8"`
 	I_unknownData           []byte
+	I_unknownHandles        []_zx.HandleInfo
 	A                       float32 `fidl_ordinal:"1"`
 	B                       XUnion1 `fidl_ordinal:"2"`
 }
