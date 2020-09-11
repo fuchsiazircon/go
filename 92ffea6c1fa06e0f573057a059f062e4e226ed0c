@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "39db93f4_2a2c37f1",
+        "filename": "src/syscall/zx/fidl/zx_notfuchsia.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 44750
+      },
+      "writtenOn": "2020-09-11T17:02:34Z",
+      "side": 1,
+      "message": "This is needed to get conformance tests to pass on host",
+      "revId": "92ffea6c1fa06e0f573057a059f062e4e226ed0c",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    }
+  ]
+}
