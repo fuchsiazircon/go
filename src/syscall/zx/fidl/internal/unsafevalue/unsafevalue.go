@@ -17,6 +17,8 @@ package unsafevalue
 import (
 	"reflect"
 	"unsafe"
+
+	"syscall/zx"
 )
 
 // A pointer to a go value.
@@ -72,6 +74,9 @@ func (v Value) String() string {
 func (v Value) Bytes() []byte {
 	return *(*[]byte)(v.data)
 }
+func (v Value) HandleInfos() []zx.HandleInfo {
+	return *(*[]zx.HandleInfo)(v.data)
+}
 
 func (v Value) SetBool(b bool) {
 	*(*bool)(v.data) = b
@@ -111,6 +116,9 @@ func (v Value) SetString(s string) {
 }
 func (v Value) SetBytes(b []byte) {
 	*(*[]byte)(v.data) = b
+}
+func (v Value) SetHandleInfos(h []zx.HandleInfo) {
+	*(*[]zx.HandleInfo)(v.data) = h
 }
 
 func (v Value) SliceLen() int {
