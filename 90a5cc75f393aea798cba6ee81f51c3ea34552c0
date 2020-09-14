@@ -22,6 +22,30 @@
       "revId": "90a5cc75f393aea798cba6ee81f51c3ea34552c0",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "17a153f9_a281aeac",
+        "filename": "src/syscall/zx/fidl/encoding_new.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 230,
+      "author": {
+        "id": 44750
+      },
+      "writtenOn": "2020-09-14T13:12:04Z",
+      "side": 1,
+      "message": "No, I think this is a case where Go is inconsistent with other bindings and we should rename this at some point, but it\u0027s lower priority and I think cleaner to do separately than tacking it onto this change",
+      "parentUuid": "63882928_3c864bf1",
+      "range": {
+        "startLine": 230,
+        "startChar": 22,
+        "endLine": 230,
+        "endChar": 35
+      },
+      "revId": "90a5cc75f393aea798cba6ee81f51c3ea34552c0",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
     }
   ]
 }
