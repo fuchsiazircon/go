@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "418f2343_08fb6bb8",
+        "filename": "src/syscall/zx/fidl/encoding_new.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 989,
+      "author": {
+        "id": 44750
+      },
+      "writtenOn": "2020-09-14T18:50:00Z",
+      "side": 1,
+      "message": "my interpretation is that it\u0027s best effort in the sense that it will try to close the handles, but if something errors then 🤷. if there\u0027s an error closing handles there\u0027s not much the decoder can do (and maybe the error suggests the handle doesn\u0027t need to be closed, e.g. if it doesn\u0027t exist)",
+      "parentUuid": "18b9c23c_677ed5a4",
+      "range": {
+        "startLine": 989,
+        "startChar": 3,
+        "endLine": 989,
+        "endChar": 18
+      },
+      "revId": "92ffea6c1fa06e0f573057a059f062e4e226ed0c",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "9206fb1f_da08ae13",
         "filename": "src/syscall/zx/fidl/encoding_new.go",
         "patchSetId": 1
@@ -45,6 +69,30 @@
       "revId": "92ffea6c1fa06e0f573057a059f062e4e226ed0c",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ffce0ba8_60a93d70",
+        "filename": "src/syscall/zx/fidl/encoding_new.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 1120,
+      "author": {
+        "id": 44750
+      },
+      "writtenOn": "2020-09-14T18:50:00Z",
+      "side": 1,
+      "message": "hmm I hadn\u0027t thought of this but yeah I think it would work in Go (i.e. receiving such a message in the Go bindings from the Go bindings would work). I\u0027d be inclined to leave it for now since it\u0027s such an edge case and we explicitly discourage using the unknown data constructors in production code (https://fuchsia.dev/fuchsia-src/reference/fidl/language/bindings-spec#union_support), but feel free to reopen and I can address this in a follow up CL or create a tracking bug.",
+      "parentUuid": "9206fb1f_da08ae13",
+      "range": {
+        "startLine": 1120,
+        "startChar": 34,
+        "endLine": 1120,
+        "endChar": 50
+      },
+      "revId": "92ffea6c1fa06e0f573057a059f062e4e226ed0c",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
     },
     {
       "key": {
@@ -80,6 +128,24 @@
       "revId": "92ffea6c1fa06e0f573057a059f062e4e226ed0c",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "76652c3f_16907ef8",
+        "filename": "src/syscall/zx/fidl/zx_notfuchsia.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 44750
+      },
+      "writtenOn": "2020-09-14T18:50:00Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "9d2f08a0_419d7ae8",
+      "revId": "92ffea6c1fa06e0f573057a059f062e4e226ed0c",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
     }
   ]
 }
