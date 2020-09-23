@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "796e1804_f16a3ae5",
+        "filename": "src/syscall/zx/fidl/encoding_new.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 249,
+      "author": {
+        "id": 45797
+      },
+      "writtenOn": "2020-09-23T22:17:04Z",
+      "side": 1,
+      "message": "fidlc says bits must use an unsigned type, so I think you can get rid of half the code added to this file :)",
+      "range": {
+        "startLine": 247,
+        "startChar": 1,
+        "endLine": 249,
+        "endChar": 14
+      },
+      "revId": "82531a7f80508cdc241da3ae8804d22711cf7c27",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1e74b70a_d6da6e1f",
+        "filename": "src/syscall/zx/fidl/types.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 45797
+      },
+      "writtenOn": "2020-09-23T22:17:04Z",
+      "side": 1,
+      "message": "What about GetUnknownBits() ?",
+      "range": {
+        "startLine": 25,
+        "startChar": 5,
+        "endLine": 25,
+        "endChar": 9
+      },
+      "revId": "82531a7f80508cdc241da3ae8804d22711cf7c27",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    }
+  ]
+}
