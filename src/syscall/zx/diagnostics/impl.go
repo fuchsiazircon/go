@@ -761,6 +761,15 @@ type StreamParameters struct {
 	// NOTE: REQUIRED
 	ClientSelectorConfiguration        ClientSelectorConfiguration `fidl_ordinal:"4"`
 	ClientSelectorConfigurationPresent bool
+	// Configuration specifying max number of seconds to wait for a single
+	// component to have its diagnostics data "pumped". This value can used
+	// for testing or if you know the component you are interested is in under
+	// heavy load.
+	// If not provided, then PER_COMPONENT_ASYNC_TIMEOUT_SECONDS as defined
+	// in //src/diagnostics/archivist/src/constants.rs will be used.
+	// NOTE: OPTIONAL
+	BatchRetrievalTimeoutSeconds        int64 `fidl_ordinal:"5"`
+	BatchRetrievalTimeoutSecondsPresent bool
 }
 
 func (u *StreamParameters) SetDataType(dataType DataType) {
@@ -857,6 +866,30 @@ func (u *StreamParameters) HasClientSelectorConfiguration() bool {
 
 func (u *StreamParameters) ClearClientSelectorConfiguration() {
 	u.ClientSelectorConfigurationPresent = false
+}
+
+func (u *StreamParameters) SetBatchRetrievalTimeoutSeconds(batchRetrievalTimeoutSeconds int64) {
+	u.BatchRetrievalTimeoutSeconds = batchRetrievalTimeoutSeconds
+	u.BatchRetrievalTimeoutSecondsPresent = true
+}
+
+func (u *StreamParameters) GetBatchRetrievalTimeoutSeconds() int64 {
+	return u.BatchRetrievalTimeoutSeconds
+}
+
+func (u *StreamParameters) GetBatchRetrievalTimeoutSecondsWithDefault(_default int64) int64 {
+	if !u.HasBatchRetrievalTimeoutSeconds() {
+		return _default
+	}
+	return u.BatchRetrievalTimeoutSeconds
+}
+
+func (u *StreamParameters) HasBatchRetrievalTimeoutSeconds() bool {
+	return u.BatchRetrievalTimeoutSecondsPresent
+}
+
+func (u *StreamParameters) ClearBatchRetrievalTimeoutSeconds() {
+	u.BatchRetrievalTimeoutSecondsPresent = false
 }
 
 // Specifies a pattern of component relative monikers which

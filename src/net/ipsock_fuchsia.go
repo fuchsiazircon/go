@@ -187,7 +187,7 @@ func dialFuchsia(_ context.Context, netName string, laddr, raddr sockaddr) (*net
 		}
 		fd.isConnected = true
 	}
-	fd.setAddr()
+	fd.setAddr(fd.asAddr(fd.sock.GetPeerName()))
 
 	return fd, nil
 }
