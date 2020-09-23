@@ -706,3 +706,5 @@ pkg syscall/zx/fidl, type ValidationError interface, Error() string
 pkg syscall/zx/fidl, var MessageHeaderSize int
 pkg syscall/zx/fidl, type Enum interface { IsUnknown }
 pkg syscall/zx/fidl, type Enum interface, IsUnknown() bool
+pkg syscall/zx/fidl, type Enum interface { HasUnknownBits }
+pkg syscall/zx/fidl, type Enum interface, HasUnknownBits() bool

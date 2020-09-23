@@ -244,6 +244,12 @@ func matchesWireFormatLayout(marshaler Marshaler, typ reflect.Type) bool {
 	case mEnumOfUint8, mEnumOfUint16, mEnumOfUint32, mEnumOfUint64:
 		// Need to validate.
 		return false
+	case mBitsOfInt8, mBitsOfInt16, mBitsOfInt32, mBitsOfInt64:
+		// Need to validate.
+		return false
+	case mBitsOfUint8, mBitsOfUint16, mBitsOfUint32, mBitsOfUint64:
+		// Need to validate.
+		return false
 	case mFloat32:
 		// Need to validate.
 		return false
@@ -661,6 +667,60 @@ func createMarshalerForField(typ reflect.Type, bounds bounds, handleRights zx.Ri
 		}
 	}
 
+	if m, ok := typ.MethodByName("I_BitsMask"); ok {
+		mask := m.Func.Call([]reflect.Value{reflect.Zero(typ)})[0]
+		var isStrict bool
+		if m, ok := typ.MethodByName("I_BitsIsStrict"); ok {
+			isStrict = m.Func.Call([]reflect.Value{reflect.Zero(typ)})[0].Interface().(bool)
+		} else {
+			return nil, errors.New("unable to create field marshaler for bits of " + nicefmt(typ) + ", missing I_BitsIsStrict method")
+		}
+		switch typ.Kind() {
+		case reflect.Int8:
+			return mBitsOfInt8{
+				isStrict: isStrict,
+				mask:     int8(mask.Int()),
+			}, nil
+		case reflect.Int16:
+			return mBitsOfInt16{
+				isStrict: isStrict,
+				mask:     int16(mask.Int()),
+			}, nil
+		case reflect.Int32:
+			return mBitsOfInt32{
+				isStrict: isStrict,
+				mask:     int32(mask.Int()),
+			}, nil
+		case reflect.Int64:
+			return mBitsOfInt64{
+				isStrict: isStrict,
+				mask:     int64(mask.Int()),
+			}, nil
+		case reflect.Uint8:
+			return mBitsOfUint8{
+				isStrict: isStrict,
+				mask:     uint8(mask.Uint()),
+			}, nil
+		case reflect.Uint16:
+			return mBitsOfUint16{
+				isStrict: isStrict,
+				mask:     uint16(mask.Uint()),
+			}, nil
+		case reflect.Uint32:
+			return mBitsOfUint32{
+				isStrict: isStrict,
+				mask:     uint32(mask.Uint()),
+			}, nil
+		case reflect.Uint64:
+			return mBitsOfUint64{
+				isStrict: isStrict,
+				mask:     uint64(mask.Uint()),
+			}, nil
+		default:
+			return nil, errors.New("unable to create field marshaler for bits of " + nicefmt(typ))
+		}
+	}
+
 	switch typ.Kind() {
 	case reflect.Bool:
 		return mBool{}, nil
@@ -795,6 +855,14 @@ var _ = []Marshaler{
 	mEnumOfUint16{},
 	mEnumOfUint32{},
 	mEnumOfUint64{},
+	mBitsOfInt8{},
+	mBitsOfInt16{},
+	mBitsOfInt32{},
+	mBitsOfInt64{},
+	mBitsOfUint8{},
+	mBitsOfUint16{},
+	mBitsOfUint32{},
+	mBitsOfUint64{},
 	mFloat32{},
 	mFloat64{},
 	mString(0),
@@ -2047,6 +2115,270 @@ func (m mEnumOfUint64) unmarshal(ctx MarshalerContext, in *decoder, offset int, 
 	if m.isStrict {
 		if _, ok := m.values[i]; !ok {
 			return newValueError(ErrInvalidEnumValue, i)
+		}
+	}
+	v.SetUint64(i)
+	return nil
+}
+
+type mBitsOfInt8 struct {
+	isStrict bool
+	mask     int8
+}
+
+func (m mBitsOfInt8) getMarshalSize(ctx MarshalerContext) int {
+	return 1
+}
+func (m mBitsOfInt8) getUnmarshalSize(ctx MarshalerContext) int {
+	return 1
+}
+
+func (m mBitsOfInt8) marshal(ctx MarshalerContext, v unsafevalue.Value, out *encoder, offset int) error {
+	if m.isStrict {
+		if (v.Int8() & m.mask) != v.Int8() {
+			return newValueError(ErrInvalidBitsValue, v.Int8())
+		}
+	}
+	out.writeUint8(offset, uint8(v.Int8()))
+	return nil
+}
+
+func (m mBitsOfInt8) unmarshal(ctx MarshalerContext, in *decoder, offset int, v unsafevalue.Value) error {
+	i := int8(in.readUint8(offset))
+	if m.isStrict {
+		if (i & m.mask) != i {
+			return newValueError(ErrInvalidBitsValue, i)
+		}
+	}
+	v.SetInt8(i)
+	return nil
+}
+
+type mBitsOfInt16 struct {
+	isStrict bool
+	mask     int16
+}
+
+func (m mBitsOfInt16) getMarshalSize(ctx MarshalerContext) int {
+	return 2
+}
+func (m mBitsOfInt16) getUnmarshalSize(ctx MarshalerContext) int {
+	return 2
+}
+
+func (m mBitsOfInt16) marshal(ctx MarshalerContext, v unsafevalue.Value, out *encoder, offset int) error {
+	if m.isStrict {
+		if (v.Int16() & m.mask) != v.Int16() {
+			return newValueError(ErrInvalidBitsValue, v.Int16())
+		}
+	}
+	out.writeUint16(offset, uint16(v.Int16()))
+	return nil
+}
+
+func (m mBitsOfInt16) unmarshal(ctx MarshalerContext, in *decoder, offset int, v unsafevalue.Value) error {
+	i := int16(in.readUint16(offset))
+	if m.isStrict {
+		if (i & m.mask) != i {
+			return newValueError(ErrInvalidBitsValue, i)
+		}
+	}
+	v.SetInt16(i)
+	return nil
+}
+
+type mBitsOfInt32 struct {
+	isStrict bool
+	mask     int32
+}
+
+func (m mBitsOfInt32) getMarshalSize(ctx MarshalerContext) int {
+	return 4
+}
+func (m mBitsOfInt32) getUnmarshalSize(ctx MarshalerContext) int {
+	return 4
+}
+
+func (m mBitsOfInt32) marshal(ctx MarshalerContext, v unsafevalue.Value, out *encoder, offset int) error {
+	if m.isStrict {
+		if (v.Int32() & m.mask) != v.Int32() {
+			return newValueError(ErrInvalidBitsValue, v.Int32())
+		}
+	}
+	out.writeUint32(offset, uint32(v.Int32()))
+	return nil
+}
+
+func (m mBitsOfInt32) unmarshal(ctx MarshalerContext, in *decoder, offset int, v unsafevalue.Value) error {
+	i := int32(in.readUint32(offset))
+	if m.isStrict {
+		if (i & m.mask) != i {
+			return newValueError(ErrInvalidBitsValue, i)
+		}
+	}
+	v.SetInt32(i)
+	return nil
+}
+
+type mBitsOfInt64 struct {
+	isStrict bool
+	mask     int64
+}
+
+func (m mBitsOfInt64) getMarshalSize(ctx MarshalerContext) int {
+	return 8
+}
+func (m mBitsOfInt64) getUnmarshalSize(ctx MarshalerContext) int {
+	return 8
+}
+
+func (m mBitsOfInt64) marshal(ctx MarshalerContext, v unsafevalue.Value, out *encoder, offset int) error {
+	if m.isStrict {
+		if (v.Int64() & m.mask) != v.Int64() {
+			return newValueError(ErrInvalidBitsValue, v.Int64())
+		}
+	}
+	out.writeUint64(offset, uint64(v.Int64()))
+	return nil
+}
+
+func (m mBitsOfInt64) unmarshal(ctx MarshalerContext, in *decoder, offset int, v unsafevalue.Value) error {
+	i := int64(in.readUint64(offset))
+	if m.isStrict {
+		if (i & m.mask) != i {
+			return newValueError(ErrInvalidBitsValue, i)
+		}
+	}
+	v.SetInt64(i)
+	return nil
+}
+
+type mBitsOfUint8 struct {
+	isStrict bool
+	mask     uint8
+}
+
+func (m mBitsOfUint8) getMarshalSize(ctx MarshalerContext) int {
+	return 1
+}
+func (m mBitsOfUint8) getUnmarshalSize(ctx MarshalerContext) int {
+	return 1
+}
+
+func (m mBitsOfUint8) marshal(ctx MarshalerContext, v unsafevalue.Value, out *encoder, offset int) error {
+	if m.isStrict {
+		if (v.Uint8() & m.mask) != v.Uint8() {
+			return newValueError(ErrInvalidBitsValue, v.Uint8())
+		}
+	}
+	out.writeUint8(offset, v.Uint8())
+	return nil
+}
+
+func (m mBitsOfUint8) unmarshal(ctx MarshalerContext, in *decoder, offset int, v unsafevalue.Value) error {
+	i := in.readUint8(offset)
+	if m.isStrict {
+		if (i & m.mask) != i {
+			return newValueError(ErrInvalidBitsValue, i)
+		}
+	}
+	v.SetUint8(i)
+	return nil
+}
+
+type mBitsOfUint16 struct {
+	isStrict bool
+	mask     uint16
+}
+
+func (m mBitsOfUint16) getMarshalSize(ctx MarshalerContext) int {
+	return 2
+}
+func (m mBitsOfUint16) getUnmarshalSize(ctx MarshalerContext) int {
+	return 2
+}
+
+func (m mBitsOfUint16) marshal(ctx MarshalerContext, v unsafevalue.Value, out *encoder, offset int) error {
+	if m.isStrict {
+		if (v.Uint16() & m.mask) != v.Uint16() {
+			return newValueError(ErrInvalidBitsValue, v.Uint16())
+		}
+	}
+	out.writeUint16(offset, v.Uint16())
+	return nil
+}
+
+func (m mBitsOfUint16) unmarshal(ctx MarshalerContext, in *decoder, offset int, v unsafevalue.Value) error {
+	i := in.readUint16(offset)
+	if m.isStrict {
+		if (i & m.mask) != i {
+			return newValueError(ErrInvalidBitsValue, i)
+		}
+	}
+	v.SetUint16(i)
+	return nil
+}
+
+type mBitsOfUint32 struct {
+	isStrict bool
+	mask     uint32
+}
+
+func (m mBitsOfUint32) getMarshalSize(ctx MarshalerContext) int {
+	return 4
+}
+func (m mBitsOfUint32) getUnmarshalSize(ctx MarshalerContext) int {
+	return 4
+}
+
+func (m mBitsOfUint32) marshal(ctx MarshalerContext, v unsafevalue.Value, out *encoder, offset int) error {
+	if m.isStrict {
+		if (v.Uint32() & m.mask) != v.Uint32() {
+			return newValueError(ErrInvalidBitsValue, v.Uint32())
+		}
+	}
+	out.writeUint32(offset, v.Uint32())
+	return nil
+}
+
+func (m mBitsOfUint32) unmarshal(ctx MarshalerContext, in *decoder, offset int, v unsafevalue.Value) error {
+	i := in.readUint32(offset)
+	if m.isStrict {
+		if (i & m.mask) != i {
+			return newValueError(ErrInvalidBitsValue, i)
+		}
+	}
+	v.SetUint32(i)
+	return nil
+}
+
+type mBitsOfUint64 struct {
+	isStrict bool
+	mask     uint64
+}
+
+func (m mBitsOfUint64) getMarshalSize(ctx MarshalerContext) int {
+	return 8
+}
+func (m mBitsOfUint64) getUnmarshalSize(ctx MarshalerContext) int {
+	return 8
+}
+
+func (m mBitsOfUint64) marshal(ctx MarshalerContext, v unsafevalue.Value, out *encoder, offset int) error {
+	if m.isStrict {
+		if (v.Uint64() & m.mask) != v.Uint64() {
+			return newValueError(ErrInvalidBitsValue, v.Uint64())
+		}
+	}
+	out.writeUint64(offset, v.Uint64())
+	return nil
+}
+
+func (m mBitsOfUint64) unmarshal(ctx MarshalerContext, in *decoder, offset int, v unsafevalue.Value) error {
+	i := in.readUint64(offset)
+	if m.isStrict {
+		if (i & m.mask) != i {
+			return newValueError(ErrInvalidBitsValue, i)
 		}
 	}
 	v.SetUint64(i)
