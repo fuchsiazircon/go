@@ -436,7 +436,7 @@ func (s *StreamSocket) SetSockOpt(level int16, optname int16, optval []uint8) er
 
 // Accept accepts an incoming connection.
 func (s *StreamSocket) Accept(flags int16) (*StreamSocket, error) {
-	result, err := s.client.Accept(context.Background(), flags)
+	result, err := s.client.Accept2(context.Background())
 	if err != nil {
 		return nil, err
 	}

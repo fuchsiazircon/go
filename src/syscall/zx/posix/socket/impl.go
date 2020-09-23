@@ -386,8 +386,9 @@ func (msg *StreamSocketListenResponse) Marshaler() _bindings.Marshaler {
 }
 
 type StreamSocketAcceptResponse struct {
-	_ struct{}                     `fidl:"s" fidl_size_v1:"4" fidl_alignment_v1:"4"`
-	S StreamSocketWithCtxInterface `fidl_offset_v1:"0" fidl_handle_subtype:"4"`
+	_    struct{}                     `fidl:"s" fidl_size_v1:"32" fidl_alignment_v1:"8"`
+	Addr *fuchsianet.SocketAddress    `fidl_offset_v1:"0"`
+	S    StreamSocketWithCtxInterface `fidl_offset_v1:"24" fidl_handle_subtype:"4"`
 }
 
 var _mStreamSocketAcceptResponse = _bindings.CreateLazyMarshaler(StreamSocketAcceptResponse{})
@@ -1587,8 +1588,8 @@ func (msg *streamSocketWithCtxListenResponse) Marshaler() _bindings.Marshaler {
 }
 
 type streamSocketWithCtxAcceptRequest struct {
-	_     struct{} `fidl:"s" fidl_size_v1:"8" fidl_alignment_v1:"8"`
-	Flags int16    `fidl_offset_v1:"0"`
+	_        struct{} `fidl:"s" fidl_size_v1:"8" fidl_alignment_v1:"8"`
+	WantAddr bool     `fidl_offset_v1:"0"`
 }
 
 var _mstreamSocketWithCtxAcceptRequest = _bindings.CreateLazyMarshaler(streamSocketWithCtxAcceptRequest{})
@@ -4466,9 +4467,9 @@ func (p *StreamSocketWithCtxInterface) Listen(ctx_ _bindings.Context, backlog in
 }
 
 // Accepts a buffered incoming connection.
-func (p *StreamSocketWithCtxInterface) Accept(ctx_ _bindings.Context, flags int16) (StreamSocketAcceptResult, error) {
+func (p *StreamSocketWithCtxInterface) Accept(ctx_ _bindings.Context, wantAddr bool) (StreamSocketAcceptResult, error) {
 	req_ := &streamSocketWithCtxAcceptRequest{
-		Flags: flags,
+		WantAddr: wantAddr,
 	}
 	resp_ := &streamSocketWithCtxAcceptResponse{}
 	err_ := ((*_bindings.ChannelProxy)(p)).Call(StreamSocketAcceptOrdinal, req_, resp_)
@@ -4578,7 +4579,7 @@ type StreamSocketWithCtx interface {
 	// buffered.
 	Listen(ctx_ _bindings.Context, backlog int16) (StreamSocketListenResult, error)
 	// Accepts a buffered incoming connection.
-	Accept(ctx_ _bindings.Context, flags int16) (StreamSocketAcceptResult, error)
+	Accept(ctx_ _bindings.Context, wantAddr bool) (StreamSocketAcceptResult, error)
 	// Accepts a buffered incoming connection.
 	Accept2(ctx_ _bindings.Context) (StreamSocketAccept2Result, error)
 }
@@ -4794,7 +4795,7 @@ func (s_ *StreamSocketWithCtxStub) Dispatch(args_ _bindings.DispatchArgs) (_bind
 		if _, _, err_ := _bindings.UnmarshalWithContext2(marshalerCtx, args_.Bytes, args_.HandleInfos, &in_); err_ != nil {
 			return nil, false, err_
 		}
-		result, err_ := s_.Impl.Accept(args_.Ctx, in_.Flags)
+		result, err_ := s_.Impl.Accept(args_.Ctx, in_.WantAddr)
 		out_ := streamSocketWithCtxAcceptResponse{}
 		out_.Result = result
 		return &out_, true, err_
