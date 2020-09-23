@@ -483,6 +483,15 @@ pkg syscall/zx, type ChannelCallArgs struct, WriteBytes unsafe.Pointer
 pkg syscall/zx, type ChannelCallArgs struct, WriteHandles *Handle
 pkg syscall/zx, type ChannelCallArgs struct, WriteNumBytes uint32
 pkg syscall/zx, type ChannelCallArgs struct, WriteNumHandles uint32
+pkg syscall/zx, type ChannelCallEtcArgs struct
+pkg syscall/zx, type ChannelCallEtcArgs struct, ReadBytes unsafe.Pointer
+pkg syscall/zx, type ChannelCallEtcArgs struct, ReadHandles *HandleInfo
+pkg syscall/zx, type ChannelCallEtcArgs struct, ReadNumBytes uint32
+pkg syscall/zx, type ChannelCallEtcArgs struct, ReadNumHandles uint32
+pkg syscall/zx, type ChannelCallEtcArgs struct, WriteBytes unsafe.Pointer
+pkg syscall/zx, type ChannelCallEtcArgs struct, WriteHandles *HandleDisposition
+pkg syscall/zx, type ChannelCallEtcArgs struct, WriteNumBytes uint32
+pkg syscall/zx, type ChannelCallEtcArgs struct, WriteNumHandles uint32
 pkg syscall/zx, type Clock uint32
 pkg syscall/zx, type Duration int64
 pkg syscall/zx, type Event uint32
@@ -678,6 +687,8 @@ pkg syscall/zx/fidl, type DispatchArgs struct, Bytes []uint8
 pkg syscall/zx/fidl, type DispatchArgs struct, Ctx context.Context
 pkg syscall/zx/fidl, type DispatchArgs struct, HandleInfos []zx.HandleInfo
 pkg syscall/zx/fidl, type DispatchArgs struct, Ordinal uint64
+pkg syscall/zx/fidl, type Enum interface { IsUnknown }
+pkg syscall/zx/fidl, type Enum interface, IsUnknown() bool
 pkg syscall/zx/fidl, type ErrorCode uint32
 pkg syscall/zx/fidl, type InterfaceRequest struct
 pkg syscall/zx/fidl, type InterfaceRequest struct, embedded zx.Channel
@@ -704,5 +715,3 @@ pkg syscall/zx/fidl, type ValidationError interface { Code, Error }
 pkg syscall/zx/fidl, type ValidationError interface, Code() ErrorCode
 pkg syscall/zx/fidl, type ValidationError interface, Error() string
 pkg syscall/zx/fidl, var MessageHeaderSize int
-pkg syscall/zx/fidl, type Enum interface { IsUnknown }
-pkg syscall/zx/fidl, type Enum interface, IsUnknown() bool

@@ -182,6 +182,17 @@ type ChannelCallArgs struct {
 	ReadNumHandles  uint32
 }
 
+type ChannelCallEtcArgs struct {
+	WriteBytes      unsafe.Pointer
+	WriteHandles    *HandleDisposition
+	ReadBytes       unsafe.Pointer
+	ReadHandles     *HandleInfo
+	WriteNumBytes   uint32
+	WriteNumHandles uint32
+	ReadNumBytes    uint32
+	ReadNumHandles  uint32
+}
+
 type FIFOState struct {
 	head, tail uint64
 }

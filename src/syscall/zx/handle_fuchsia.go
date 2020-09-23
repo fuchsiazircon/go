@@ -289,6 +289,24 @@ func (c *Channel) Call(flags uint32, deadline Time, wData []byte, wHandles []Han
 	return actualBytes, actualHandles, nil
 }
 
+func (c *Channel) CallEtc(flags uint32, deadline Time, wData []byte, wHandles []HandleDisposition, rData []byte, rHandles []HandleInfo) (actualBytes, actualHandles uint32, _ error) {
+	args := &ChannelCallEtcArgs{
+		WriteBytes:      bytesPtr(wData),
+		WriteHandles:    handleDispositionPtr(wHandles),
+		ReadBytes:       bytesPtr(rData),
+		ReadHandles:     handleInfoPtr(rHandles),
+		WriteNumBytes:   uint32(len(wData)),
+		WriteNumHandles: uint32(len(wHandles)),
+		ReadNumBytes:    uint32(len(rData)),
+		ReadNumHandles:  uint32(len(rHandles)),
+	}
+
+	if status := Sys_channel_call_etc(Handle(*c), flags, deadline, args, &actualBytes, &actualHandles); status != ErrOk {
+		return 0, 0, &Error{Status: status, Text: "zx.Channel.CallEtc"}
+	}
+	return actualBytes, actualHandles, nil
+}
+
 func NewChannel(flags uint32) (Channel, Channel, error) {
 	var h0, h1 Handle
 	if status := Sys_channel_create(flags, &h0, &h1); status != ErrOk {
