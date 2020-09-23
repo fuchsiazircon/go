@@ -435,20 +435,20 @@ func (s *StreamSocket) SetSockOpt(level int16, optname int16, optval []uint8) er
 }
 
 // Accept accepts an incoming connection.
-func (s *StreamSocket) Accept(flags int16) (*StreamSocket, error) {
-	result, err := s.client.Accept(context.Background(), flags)
+func (s *StreamSocket) Accept(wantAddr bool) (*StreamSocket, *net.SocketAddress, error) {
+	result, err := s.client.Accept(context.Background(), wantAddr)
 	if err != nil {
-		return nil, err
+		return nil, nil, err
 	}
 	switch result.Which() {
 	case socket.StreamSocketAcceptResultErr:
-		return nil, syscall.Errno(result.Err)
+		return nil, nil, syscall.Errno(result.Err)
 	case socket.StreamSocketAcceptResultResponse:
 		newS, err := NewSocket(&socket.BaseSocketWithCtxInterface{Channel: result.Response.S.Channel})
 		if err != nil {
-			return nil, err
+			return nil, nil, err
 		}
-		return newS.(*StreamSocket), nil
+		return newS.(*StreamSocket), result.Response.Addr, nil
 	default:
 		panic("unreachable")
 	}
