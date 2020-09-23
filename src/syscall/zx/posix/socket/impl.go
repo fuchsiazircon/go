@@ -143,6 +143,8 @@ func (x StreamSocketProtocol) String() string {
 	return "Unknown"
 }
 
+var _ _bindings.Bits = RecvMsgFlags(0)
+
 // Flags controlling RecvMsg behavior.
 type RecvMsgFlags uint16
 
@@ -175,6 +177,8 @@ func (x RecvMsgFlags) String() string {
 	return "Unknown"
 }
 
+var _ _bindings.Bits = SendMsgFlags(0)
+
 type SendMsgFlags uint16
 
 const (
@@ -205,6 +209,8 @@ func (x SendMsgFlags) String() string {
 	}
 	return "Unknown"
 }
+
+var _ _bindings.Bits = ShutdownMode(0)
 
 // Socket shutdown mode.
 type ShutdownMode uint16

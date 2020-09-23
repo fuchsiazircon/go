@@ -69,6 +69,8 @@ func (x LookupError) String() string {
 	return "Unknown"
 }
 
+var _ _bindings.Bits = LookupIpOptions(0)
+
 type LookupIpOptions uint8
 
 const (

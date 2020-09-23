@@ -333,6 +333,8 @@ func (x MacFilterMode) String() string {
 	return "Unknown"
 }
 
+var _ _bindings.Bits = StatusFlags(0)
+
 // Device status bits, reported in [`fuchsia.hardware.network/Info`].
 type StatusFlags uint32
 
@@ -364,6 +366,8 @@ func (x StatusFlags) String() string {
 	}
 	return "Unknown"
 }
+
+var _ _bindings.Bits = EthernetFeatures(0)
 
 // Ethernet frame sub-types and features.
 type EthernetFeatures uint32
@@ -408,6 +412,8 @@ func (x EthernetFeatures) String() string {
 	}
 	return "Unknown"
 }
+
+var _ _bindings.Bits = RxFlags(0)
 
 // Flags set by a Device when handing a buffer to a client on the Rx path. Set by devices on the
 // `inbound_flags` field of an Rx descriptor.
@@ -496,6 +502,8 @@ func (x RxFlags) String() string {
 	return "Unknown"
 }
 
+var _ _bindings.Bits = TxFlags(0)
+
 // Flags set by a Client when handing a buffer to a client on the Tx path. Set by Clients on the
 // `inbound_flags` field of a Tx descriptor.
 type TxFlags uint32
@@ -574,6 +582,8 @@ func (x TxFlags) String() string {
 	return "Unknown"
 }
 
+var _ _bindings.Bits = TxReturnFlags(0)
+
 // Flags set by a Device when returning a Tx buffer back to a client. Set by Devices on the
 // `return_flags` field of a Tx descriptor.
 type TxReturnFlags uint32
@@ -615,6 +625,8 @@ func (x TxReturnFlags) String() string {
 	}
 	return "Unknown"
 }
+
+var _ _bindings.Bits = SessionFlags(0)
 
 // Additional session options.
 type SessionFlags uint16

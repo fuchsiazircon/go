@@ -24,6 +24,8 @@ const (
 	SetClientNameMaxLen uint32 = 16
 )
 
+var _ _bindings.Bits = Features(0)
+
 // Features distinguishes between NICs with different features.
 type Features uint32
 
@@ -61,6 +63,8 @@ func (x Features) String() string {
 	}
 	return "Unknown"
 }
+
+var _ _bindings.Bits = DeviceStatus(0)
 
 type DeviceStatus uint32
 
