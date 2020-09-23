@@ -200,14 +200,14 @@ struct TestStrictXUnion2 {
     vector<StrictXUnion1?> b;
 };
 
-struct TestHandle1 {
+resource struct TestHandle1 {
     zx.handle a;
     zx.handle? b;
     zx.handle:VMO c;
     zx.handle:VMO? d;
 };
 
-struct TestHandle2 {
+resource struct TestHandle2 {
     vector<zx.handle>:1 a;
     vector<zx.handle:VMO?>:1 b;
 };
@@ -222,7 +222,7 @@ protocol Test1 {
     EchoHandleRights(zx.handle:<PORT, 7> h) -> (uint32 rights);
 };
 
-struct TestInterface1 {
+resource struct TestInterface1 {
     Test1 a;
     Test1? b;
     request<Test1> c;
@@ -318,13 +318,13 @@ union IpAddressConfig {
     2: bool dhcp;
 };
 
-struct TestAddEthernetDeviceRequest {
+resource struct TestAddEthernetDeviceRequest {
     string topological_path;
     InterfaceConfig config;
     EthernetDevice device;
 };
 
-struct TestPackageResolverResolveRequest {
+resource struct TestPackageResolverResolveRequest {
     string package_url;
     vector<string> selectors;
     UpdatePolicy update_policy;
@@ -346,12 +346,22 @@ struct TestUcharEnumVec {
     vector<TestUcharEnum:10> values;
 };
 
-struct HandleRightsSubtypeTestStruct {
+resource struct HandleRightsSubtypeTestStruct {
     // 3 is READ | TRANSFER
     // TODO(fxbug.dev/43948) Replace with zx.rights.READ | ...
     vector<zx.handle:<VMO, 3>> h;
 };
 
-struct PlainHandleTestStruct {
+resource struct PlainHandleTestStruct {
     zx.handle h;
+};
+
+bits StrictBits {
+    ONE = 0b01;
+    TWO = 0b10;
+};
+
+flexible bits FlexibleBits {
+    ONE = 0b01;
+    TWO = 0b10;
 };

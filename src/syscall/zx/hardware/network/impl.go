@@ -338,7 +338,24 @@ type StatusFlags uint32
 
 const (
 	StatusFlagsOnline StatusFlags = 1
+	StatusFlags_Mask  StatusFlags = 1
 )
+
+func (_ StatusFlags) I_BitsMask() StatusFlags {
+	return StatusFlags_Mask
+}
+
+func (_ StatusFlags) I_BitsIsStrict() bool {
+	return true
+}
+
+func (x StatusFlags) HasUnknownBits() bool {
+	return x.GetUnknownBits() != 0
+}
+
+func (x StatusFlags) GetUnknownBits() uint64 {
+	return uint64(^StatusFlags_Mask & x)
+}
 
 func (x StatusFlags) String() string {
 	switch x {
@@ -357,7 +374,24 @@ const (
 	EthernetFeaturesE8021Q       EthernetFeatures = 4
 	EthernetFeaturesE8021QInQ    EthernetFeatures = 8
 	EthernetFeaturesE8023LlcSnap EthernetFeatures = 16
+	EthernetFeatures_Mask        EthernetFeatures = 31
 )
+
+func (_ EthernetFeatures) I_BitsMask() EthernetFeatures {
+	return EthernetFeatures_Mask
+}
+
+func (_ EthernetFeatures) I_BitsIsStrict() bool {
+	return true
+}
+
+func (x EthernetFeatures) HasUnknownBits() bool {
+	return x.GetUnknownBits() != 0
+}
+
+func (x EthernetFeatures) GetUnknownBits() uint64 {
+	return uint64(^EthernetFeatures_Mask & x)
+}
 
 func (x EthernetFeatures) String() string {
 	switch x {
@@ -399,7 +433,24 @@ const (
 	RxFlagsRxOverrun         RxFlags = 536870912
 	RxFlagsRxValidationError RxFlags = 1073741824
 	RxFlagsRxEchoedTx        RxFlags = 2147483648
+	RxFlags_Mask             RxFlags = 3758161919
 )
+
+func (_ RxFlags) I_BitsMask() RxFlags {
+	return RxFlags_Mask
+}
+
+func (_ RxFlags) I_BitsIsStrict() bool {
+	return true
+}
+
+func (x RxFlags) HasUnknownBits() bool {
+	return x.GetUnknownBits() != 0
+}
+
+func (x RxFlags) GetUnknownBits() uint64 {
+	return uint64(^RxFlags_Mask & x)
+}
 
 func (x RxFlags) String() string {
 	switch x {
@@ -466,7 +517,24 @@ const (
 	TxFlagsTxAccel13 TxFlags = 8192
 	TxFlagsTxAccel14 TxFlags = 16384
 	TxFlagsTxAccel15 TxFlags = 32768
+	TxFlags_Mask     TxFlags = 65535
 )
+
+func (_ TxFlags) I_BitsMask() TxFlags {
+	return TxFlags_Mask
+}
+
+func (_ TxFlags) I_BitsIsStrict() bool {
+	return true
+}
+
+func (x TxFlags) HasUnknownBits() bool {
+	return x.GetUnknownBits() != 0
+}
+
+func (x TxFlags) GetUnknownBits() uint64 {
+	return uint64(^TxFlags_Mask & x)
+}
 
 func (x TxFlags) String() string {
 	switch x {
@@ -515,7 +583,24 @@ const (
 	TxReturnFlagsTxRetOutOfResources TxReturnFlags = 2
 	TxReturnFlagsTxRetNotAvailable   TxReturnFlags = 4
 	TxReturnFlagsTxRetError          TxReturnFlags = 2147483648
+	TxReturnFlags_Mask               TxReturnFlags = 2147483655
 )
+
+func (_ TxReturnFlags) I_BitsMask() TxReturnFlags {
+	return TxReturnFlags_Mask
+}
+
+func (_ TxReturnFlags) I_BitsIsStrict() bool {
+	return true
+}
+
+func (x TxReturnFlags) HasUnknownBits() bool {
+	return x.GetUnknownBits() != 0
+}
+
+func (x TxReturnFlags) GetUnknownBits() uint64 {
+	return uint64(^TxReturnFlags_Mask & x)
+}
 
 func (x TxReturnFlags) String() string {
 	switch x {
@@ -538,7 +623,24 @@ const (
 	SessionFlagsPrimary         SessionFlags = 1
 	SessionFlagsListenTx        SessionFlags = 2
 	SessionFlagsReportInvalidRx SessionFlags = 4
+	SessionFlags_Mask           SessionFlags = 7
 )
+
+func (_ SessionFlags) I_BitsMask() SessionFlags {
+	return SessionFlags_Mask
+}
+
+func (_ SessionFlags) I_BitsIsStrict() bool {
+	return true
+}
+
+func (x SessionFlags) HasUnknownBits() bool {
+	return x.GetUnknownBits() != 0
+}
+
+func (x SessionFlags) GetUnknownBits() uint64 {
+	return uint64(^SessionFlags_Mask & x)
+}
 
 func (x SessionFlags) String() string {
 	switch x {
