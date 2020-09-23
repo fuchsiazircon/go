@@ -48,6 +48,7 @@ const (
 	ErrStructIsNotPayload
 	ErrInvalidUnionTag
 	ErrInvalidXUnionTag
+	ErrInvalidBitsValue
 	ErrInvalidEnumValue
 	ErrPayloadTooSmall
 	ErrInvalidEmptyStruct
@@ -85,6 +86,7 @@ var errorCodeNames = []string{
 	ErrStructIsNotPayload:          "ErrStructIsNotPayload",
 	ErrInvalidUnionTag:             "ErrInvalidUnionTag",
 	ErrInvalidXUnionTag:            "ErrInvalidXUnionTag",
+	ErrInvalidBitsValue:            "ErrInvalidBitsValue",
 	ErrInvalidEnumValue:            "ErrInvalidEnumValue",
 	ErrPayloadTooSmall:             "ErrPayloadTooSmall",
 	ErrInvalidEmptyStruct:          "ErrInvalidEmptyStruct",
@@ -147,6 +149,8 @@ func (e ErrorCode) Error() string {
 		return "union tag out of bounds"
 	case ErrInvalidXUnionTag:
 		return "strict xunion has unknown tag"
+	case ErrInvalidBitsValue:
+		return "invalid bits value"
 	case ErrInvalidEnumValue:
 		return "invalid enum value"
 	case ErrPayloadTooSmall:
