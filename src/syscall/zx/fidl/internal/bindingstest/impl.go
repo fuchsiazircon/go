@@ -56,6 +56,74 @@ func (x TestUcharEnum) String() string {
 	return "Unknown"
 }
 
+type StrictBits uint32
+
+const (
+	StrictBitsOne  StrictBits = 1
+	StrictBitsTwo  StrictBits = 2
+	StrictBitsmask StrictBits = 3
+)
+
+func (_ StrictBits) I_BitsMask() StrictBits {
+	return StrictBitsmask
+}
+
+func (_ StrictBits) I_BitsIsStrict() bool {
+	return true
+}
+
+func (x StrictBits) HasUnknownBits() bool {
+	return x.GetUnknownBits() != 0
+}
+
+func (x StrictBits) GetUnknownBits() StrictBits {
+	return ^StrictBitsmask & x
+}
+
+func (x StrictBits) String() string {
+	switch x {
+	case 1:
+		return "One"
+	case 2:
+		return "Two"
+	}
+	return "Unknown"
+}
+
+type FlexibleBits uint32
+
+const (
+	FlexibleBitsOne  FlexibleBits = 1
+	FlexibleBitsTwo  FlexibleBits = 2
+	FlexibleBitsmask FlexibleBits = 3
+)
+
+func (_ FlexibleBits) I_BitsMask() FlexibleBits {
+	return FlexibleBitsmask
+}
+
+func (_ FlexibleBits) I_BitsIsStrict() bool {
+	return false
+}
+
+func (x FlexibleBits) HasUnknownBits() bool {
+	return x.GetUnknownBits() != 0
+}
+
+func (x FlexibleBits) GetUnknownBits() FlexibleBits {
+	return ^FlexibleBitsmask & x
+}
+
+func (x FlexibleBits) String() string {
+	switch x {
+	case 1:
+		return "One"
+	case 2:
+		return "Two"
+	}
+	return "Unknown"
+}
+
 type TestSimple struct {
 	_ struct{} `fidl:"s" fidl_size_v1:"8" fidl_alignment_v1:"8"`
 	X int64    `fidl_offset_v1:"0"`

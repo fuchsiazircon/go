@@ -75,7 +75,24 @@ const (
 	LookupIpOptionsV4Addrs     LookupIpOptions = 1
 	LookupIpOptionsV6Addrs     LookupIpOptions = 2
 	LookupIpOptionsCnameLookup LookupIpOptions = 4
+	LookupIpOptionsmask        LookupIpOptions = 7
 )
+
+func (_ LookupIpOptions) I_BitsMask() LookupIpOptions {
+	return LookupIpOptionsmask
+}
+
+func (_ LookupIpOptions) I_BitsIsStrict() bool {
+	return true
+}
+
+func (x LookupIpOptions) HasUnknownBits() bool {
+	return x.GetUnknownBits() != 0
+}
+
+func (x LookupIpOptions) GetUnknownBits() LookupIpOptions {
+	return ^LookupIpOptionsmask & x
+}
 
 func (x LookupIpOptions) String() string {
 	switch x {

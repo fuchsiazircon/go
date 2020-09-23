@@ -148,7 +148,24 @@ type RecvMsgFlags uint16
 
 const (
 	RecvMsgFlagsPeek RecvMsgFlags = 2
+	RecvMsgFlagsmask RecvMsgFlags = 2
 )
+
+func (_ RecvMsgFlags) I_BitsMask() RecvMsgFlags {
+	return RecvMsgFlagsmask
+}
+
+func (_ RecvMsgFlags) I_BitsIsStrict() bool {
+	return true
+}
+
+func (x RecvMsgFlags) HasUnknownBits() bool {
+	return x.GetUnknownBits() != 0
+}
+
+func (x RecvMsgFlags) GetUnknownBits() RecvMsgFlags {
+	return ^RecvMsgFlagsmask & x
+}
 
 func (x RecvMsgFlags) String() string {
 	switch x {
@@ -162,7 +179,24 @@ type SendMsgFlags uint16
 
 const (
 	SendMsgFlagsReserved SendMsgFlags = 32768
+	SendMsgFlagsmask     SendMsgFlags = 32768
 )
+
+func (_ SendMsgFlags) I_BitsMask() SendMsgFlags {
+	return SendMsgFlagsmask
+}
+
+func (_ SendMsgFlags) I_BitsIsStrict() bool {
+	return true
+}
+
+func (x SendMsgFlags) HasUnknownBits() bool {
+	return x.GetUnknownBits() != 0
+}
+
+func (x SendMsgFlags) GetUnknownBits() SendMsgFlags {
+	return ^SendMsgFlagsmask & x
+}
 
 func (x SendMsgFlags) String() string {
 	switch x {
@@ -178,7 +212,24 @@ type ShutdownMode uint16
 const (
 	ShutdownModeRead  ShutdownMode = 1
 	ShutdownModeWrite ShutdownMode = 2
+	ShutdownModemask  ShutdownMode = 3
 )
+
+func (_ ShutdownMode) I_BitsMask() ShutdownMode {
+	return ShutdownModemask
+}
+
+func (_ ShutdownMode) I_BitsIsStrict() bool {
+	return true
+}
+
+func (x ShutdownMode) HasUnknownBits() bool {
+	return x.GetUnknownBits() != 0
+}
+
+func (x ShutdownMode) GetUnknownBits() ShutdownMode {
+	return ^ShutdownModemask & x
+}
 
 func (x ShutdownMode) String() string {
 	switch x {

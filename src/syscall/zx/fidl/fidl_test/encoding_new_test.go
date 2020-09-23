@@ -646,3 +646,35 @@ func TestFailuresUnmarshalNoHandles(t *testing.T) {
 		})
 	}
 }
+
+func TestBitsApi(t *testing.T) {
+	raw := uint32(0b110101)
+
+	unknownStrict := bindingstest.StrictBits(raw)
+	if !unknownStrict.HasUnknownBits() {
+		t.Error("unknown bits returned false for HasUnknownBits")
+	}
+	if unknownStrict.GetUnknownBits() != 0b110100 {
+		t.Errorf(
+			"Got wrong unknown bits: expected %b, was %b", 0b110100, unknownStrict.GetUnknownBits())
+	}
+
+	knownStrict := unknownStrict & bindingstest.StrictBitsmask
+	if knownStrict != bindingstest.StrictBitsOne {
+		t.Errorf("Expected masked value: %b, got %b", bindingstest.StrictBitsOne, knownStrict)
+	}
+
+	unknownFlexible := bindingstest.FlexibleBits(raw)
+	if !unknownFlexible.HasUnknownBits() {
+		t.Error("unknown bits returned false for HasUnknownBits")
+	}
+	if unknownFlexible.GetUnknownBits() != 0b110100 {
+		t.Errorf(
+			"Got wrong unknown bits: expected %b, was %b", 0b110100, unknownFlexible.GetUnknownBits())
+	}
+
+	knownFlexible := unknownFlexible & bindingstest.FlexibleBitsmask
+	if knownFlexible != bindingstest.FlexibleBitsOne {
+		t.Errorf("Expected masked value: %b, got %b", bindingstest.FlexibleBitsOne, knownFlexible)
+	}
+}

@@ -31,7 +31,24 @@ const (
 	FeaturesWlan      Features = 1
 	FeaturesSynthetic Features = 2
 	FeaturesLoopback  Features = 4
+	Featuresmask      Features = 7
 )
+
+func (_ Features) I_BitsMask() Features {
+	return Featuresmask
+}
+
+func (_ Features) I_BitsIsStrict() bool {
+	return true
+}
+
+func (x Features) HasUnknownBits() bool {
+	return x.GetUnknownBits() != 0
+}
+
+func (x Features) GetUnknownBits() Features {
+	return ^Featuresmask & x
+}
 
 func (x Features) String() string {
 	switch x {
@@ -49,7 +66,24 @@ type DeviceStatus uint32
 
 const (
 	DeviceStatusOnline DeviceStatus = 1
+	DeviceStatusmask   DeviceStatus = 1
 )
+
+func (_ DeviceStatus) I_BitsMask() DeviceStatus {
+	return DeviceStatusmask
+}
+
+func (_ DeviceStatus) I_BitsIsStrict() bool {
+	return true
+}
+
+func (x DeviceStatus) HasUnknownBits() bool {
+	return x.GetUnknownBits() != 0
+}
+
+func (x DeviceStatus) GetUnknownBits() DeviceStatus {
+	return ^DeviceStatusmask & x
+}
 
 func (x DeviceStatus) String() string {
 	switch x {

@@ -17,3 +17,17 @@ type Enum interface {
 	// value.
 	IsUnknown() bool
 }
+
+// Bits is implemented by any value that is a FIDL bits type.
+//
+// During code generation, `fidlgen_go` ensures that all domain types generated
+// to represent FIDL bits implement this interface.
+type Bits interface {
+	// HasUnknownBits indicates whether this bits value contains any unknown
+	// bits
+	//
+	// While strict FIDL bits ensure that no unknown bits can be decoded, it
+	// is still possible to construct a bits value with unknown bits by casting
+	// a primitive value.
+	HasUnknownBits() bool
+}
