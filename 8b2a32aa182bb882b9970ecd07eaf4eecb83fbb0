@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "c234df4c_167819e2",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 4
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 30935
+      },
+      "writtenOn": "2020-09-23T20:32:56Z",
+      "side": 1,
+      "message": "can you explain which part is handwritten and which is machine-generated?",
+      "revId": "8b2a32aa182bb882b9970ecd07eaf4eecb83fbb0",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    }
+  ]
+}
