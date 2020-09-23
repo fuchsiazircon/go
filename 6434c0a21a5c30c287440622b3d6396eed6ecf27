@@ -93,6 +93,30 @@
       "revId": "6434c0a21a5c30c287440622b3d6396eed6ecf27",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "e1abeab0_668692fe",
+        "filename": "src/syscall/zx/zxsocket/socket.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 439,
+      "author": {
+        "id": 30935
+      },
+      "writtenOn": "2020-09-23T22:17:00Z",
+      "side": 1,
+      "message": "Yeah! thanks!",
+      "parentUuid": "57dd8dcf_001bc0c9",
+      "range": {
+        "startLine": 439,
+        "startChar": 25,
+        "endLine": 439,
+        "endChar": 32
+      },
+      "revId": "6434c0a21a5c30c287440622b3d6396eed6ecf27",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
     }
   ]
 }

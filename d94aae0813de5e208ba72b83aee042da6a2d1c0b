@@ -1,0 +1,78 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "121cef63_6828a4fe",
+        "filename": "src/internal/poll/fd_fuchsia.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 196,
+      "author": {
+        "id": 30935
+      },
+      "writtenOn": "2020-09-23T22:17:00Z",
+      "side": 1,
+      "message": "can you just write net.SocketAddress{} everywhere? a bit more verbose, but mutation is error-prone.",
+      "revId": "d94aae0813de5e208ba72b83aee042da6a2d1c0b",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "fb97b8c4_3ffb9717",
+        "filename": "src/internal/poll/fd_fuchsia.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 211,
+      "author": {
+        "id": 30935
+      },
+      "writtenOn": "2020-09-23T22:17:00Z",
+      "side": 1,
+      "message": "var (\nnewS zxsocket.Socket\naddr *net.SocketAddress\nerr error\n)",
+      "range": {
+        "startLine": 210,
+        "startChar": 0,
+        "endLine": 211,
+        "endChar": 14
+      },
+      "revId": "d94aae0813de5e208ba72b83aee042da6a2d1c0b",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3d44b6be_a934177c",
+        "filename": "src/internal/poll/fd_fuchsia.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 247,
+      "author": {
+        "id": 30935
+      },
+      "writtenOn": "2020-09-23T22:17:00Z",
+      "side": 1,
+      "message": "this should be the only place we deref, yeah?",
+      "revId": "d94aae0813de5e208ba72b83aee042da6a2d1c0b",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "bbb9425a_afb9b4b5",
+        "filename": "src/net/fd_fuchsia.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 136,
+      "author": {
+        "id": 30935
+      },
+      "writtenOn": "2020-09-23T22:17:00Z",
+      "side": 1,
+      "message": "instead of copying the function, can we make the peer address an argument to setAddr?",
+      "revId": "d94aae0813de5e208ba72b83aee042da6a2d1c0b",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    }
+  ]
+}
