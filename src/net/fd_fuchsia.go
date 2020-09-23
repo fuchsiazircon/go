@@ -124,7 +124,7 @@ func (fd *netFD) dup() (*os.File, error) {
 }
 
 func (fd *netFD) accept() (*netFD, error) {
-	newm, err := fd.pfd.Accept()
+	newm, addr, err := fd.pfd.Accept()
 	if err != nil {
 		return nil, err
 	}
@@ -133,7 +133,9 @@ func (fd *netFD) accept() (*netFD, error) {
 		fd.Close()
 		return nil, err
 	}
-	netfd.setAddr()
+	fd.laddr = fd.asAddr(fd.sock.GetSockName())
+	fd.raddr = fd.asAddr(addr, nil)
+	runtime.SetFinalizer(fd, (*netFD).Close)
 	return netfd, nil
 }
 

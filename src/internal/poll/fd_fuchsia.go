@@ -11,6 +11,7 @@ import (
 	"sync/atomic"
 	"syscall"
 	"syscall/zx"
+	"syscall/zx/net"
 	"syscall/zx/zxsocket"
 	"unsafe"
 )
@@ -191,31 +192,37 @@ func (fd *FD) Pwrite(p []byte, off int64) (int, error) {
 }
 
 // Accept wraps the accept network call.
-func (fd *FD) Accept() (zxsocket.Socket, error) {
+func (fd *FD) Accept() (zxsocket.Socket, net.SocketAddress, error) {
+	var addr net.SocketAddress
 	if err := fd.readLock(); err != nil {
-		return nil, err
+		return nil, addr, err
 	}
 	defer fd.readUnlock()
 
 	if err := fd.pd.prepareRead(fd.isFile); err != nil {
-		return nil, err
+		return nil, addr, err
 	}
 
 	s, ok := syscall.FDIOForFD(fd.Sysfd).(*zxsocket.StreamSocket)
 	if !ok {
-		return nil, syscall.EBADF
+		return nil, addr, syscall.EBADF
 	}
 	var newS zxsocket.Socket
 	var err error
 	for i := 0; i < 2; i++ {
-		newS, err = s.Accept(0)
+		var addrPtr *net.SocketAddress
+		newS, addrPtr, err = s.Accept(true)
 		if err != syscall.EAGAIN {
 			if err, ok := err.(*zx.Error); ok {
 				switch err.Status {
 				case zx.ErrPeerClosed, zx.ErrBadHandle:
-					return nil, errClosing(fd.isFile)
+					return nil, addr, errClosing(fd.isFile)
 				}
 			}
+			if addrPtr == nil {
+				return nil, addr, errClosing(fd.isFile)
+			}
+			addr = *addrPtr
 			break
 		}
 		// TODO: non-blocking support, pass this to the poller
@@ -224,20 +231,20 @@ func (fd *FD) Accept() (zxsocket.Socket, error) {
 			if err, ok := err.(*zx.Error); ok {
 				switch err.Status {
 				case zx.ErrCanceled, zx.ErrBadHandle:
-					return nil, errClosing(fd.isFile)
+					return nil, addr, errClosing(fd.isFile)
 				}
 			}
-			return nil, err
+			return nil, addr, err
 		}
 		if obs&zx.SignalSocketPeerClosed != 0 {
-			return nil, errClosing(fd.isFile)
+			return nil, addr, errClosing(fd.isFile)
 		}
 		if obs&zxsocket.SignalIncoming != 0 {
 			continue
 		}
 		panic("unreachable")
 	}
-	return newS, err
+	return newS, addr, err
 }
 
 // Seek wraps syscall.Seek.
