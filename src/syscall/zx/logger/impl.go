@@ -290,6 +290,17 @@ func (msg *logSinkWithCtxConnectStructuredRequest) Marshaler() _bindings.Marshal
 	return _mlogSinkWithCtxConnectStructuredRequest
 }
 
+type logSinkWithCtxOnRegisterInterestResponse struct {
+	_        struct{}                    `fidl:"s" fidl_size_v1:"16" fidl_alignment_v1:"8"`
+	Interest fuchsiadiagnostics.Interest `fidl_offset_v1:"0"`
+}
+
+var _mlogSinkWithCtxOnRegisterInterestResponse = _bindings.CreateLazyMarshaler(logSinkWithCtxOnRegisterInterestResponse{})
+
+func (msg *logSinkWithCtxOnRegisterInterestResponse) Marshaler() _bindings.Marshaler {
+	return _mlogSinkWithCtxOnRegisterInterestResponse
+}
+
 type logSinkWithCtxOnInterestChangedResponse struct {
 	_        struct{}                    `fidl:"s" fidl_size_v1:"16" fidl_alignment_v1:"8"`
 	Interest fuchsiadiagnostics.Interest `fidl_offset_v1:"0"`
@@ -521,9 +532,10 @@ func (s_ *LogWithCtxStub) Dispatch(args_ _bindings.DispatchArgs) (_bindings.Mess
 type LogEventProxy _bindings.ChannelProxy
 
 const (
-	LogSinkConnectOrdinal           uint64 = 0x64cc4b58ae95c61b
-	LogSinkConnectStructuredOrdinal uint64 = 0x635424b504b2a74c
-	LogSinkOnInterestChangedOrdinal uint64 = 0x66fd34c652fef3e
+	LogSinkConnectOrdinal            uint64 = 0x64cc4b58ae95c61b
+	LogSinkConnectStructuredOrdinal  uint64 = 0x635424b504b2a74c
+	LogSinkOnRegisterInterestOrdinal uint64 = 0x1d63381c1eedaab7
+	LogSinkOnInterestChangedOrdinal  uint64 = 0x66fd34c652fef3e
 )
 
 type LogSinkWithCtxInterface _bindings.ChannelProxy
@@ -554,7 +566,16 @@ func (p *LogSinkWithCtxInterface) ConnectStructured(ctx_ _bindings.Context, sock
 
 // LogSink implementers emit this event whenever the scope of their
 // interest changes. Clients are expected to emit messages based on
-// the updated Interest.
+// the registered Interest. In the event that an empty interest is
+// conveyed, clients should emit messages based on their default
+// (compile time) configuration.
+func (p *LogSinkWithCtxInterface) ExpectOnRegisterInterest(ctx_ _bindings.Context) (fuchsiadiagnostics.Interest, error) {
+	resp_ := &logSinkWithCtxOnRegisterInterestResponse{}
+	err_ := ((*_bindings.ChannelProxy)(p)).Recv(LogSinkOnRegisterInterestOrdinal, resp_)
+	return resp_.Interest, err_
+}
+
+// Use OnRegisterInterest instead.
 func (p *LogSinkWithCtxInterface) ExpectOnInterestChanged(ctx_ _bindings.Context) (fuchsiadiagnostics.Interest, error) {
 	resp_ := &logSinkWithCtxOnInterestChangedResponse{}
 	err_ := ((*_bindings.ChannelProxy)(p)).Recv(LogSinkOnInterestChangedOrdinal, resp_)
@@ -575,7 +596,10 @@ type LogSinkWithCtx interface {
 	ConnectStructured(ctx_ _bindings.Context, socket _zx.Socket) error
 	// LogSink implementers emit this event whenever the scope of their
 	// interest changes. Clients are expected to emit messages based on
-	// the updated Interest.
+	// the registered Interest. In the event that an empty interest is
+	// conveyed, clients should emit messages based on their default
+	// (compile time) configuration.
+	// Use OnRegisterInterest instead.
 }
 
 type LogSinkWithCtxTransitionalBase struct{}
@@ -635,6 +659,12 @@ func (s_ *LogSinkWithCtxStub) Dispatch(args_ _bindings.DispatchArgs) (_bindings.
 
 type LogSinkEventProxy _bindings.ChannelProxy
 
+func (p *LogSinkEventProxy) OnRegisterInterest(interest fuchsiadiagnostics.Interest) error {
+	event_ := &logSinkWithCtxOnRegisterInterestResponse{
+		Interest: interest,
+	}
+	return ((*_bindings.ChannelProxy)(p)).Send(LogSinkOnRegisterInterestOrdinal, event_)
+}
 func (p *LogSinkEventProxy) OnInterestChanged(interest fuchsiadiagnostics.Interest) error {
 	event_ := &logSinkWithCtxOnInterestChangedResponse{
 		Interest: interest,
