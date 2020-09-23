@@ -27,6 +27,9 @@ var vdsoSymbolKeys = []vdsoSymbolKey{
 	{"_zx_channel_call_noretry", 0xb5ad0b5b, &vdso_zx_channel_call_noretry},
 	{"_zx_channel_call_finish", 0x85ce3de9, &vdso_zx_channel_call_finish},
 	{"_zx_channel_call", 0xe70e51c9, &vdso_zx_channel_call},
+	{"_zx_channel_call_etc_noretry", 0xc3a3e7d6, &vdso_zx_channel_call_etc_noretry},
+	{"_zx_channel_call_etc_finish", 0xd3cdf704, &vdso_zx_channel_call_etc_finish},
+	{"_zx_channel_call_etc", 0x8639e344, &vdso_zx_channel_call_etc},
 	{"_zx_clock_get", 0x3fb5d7c0, &vdso_zx_clock_get},
 	{"_zx_clock_get_monotonic", 0xb00e6115, &vdso_zx_clock_get_monotonic},
 	{"_zx_clock_adjust", 0x87cf38ab, &vdso_zx_clock_adjust},
@@ -210,6 +213,9 @@ var vdsoSymbolKeys = []vdsoSymbolKey{
 //go:cgo_import_dynamic vdso_zx_channel_call_noretry zx_channel_call_noretry
 //go:cgo_import_dynamic vdso_zx_channel_call_finish zx_channel_call_finish
 //go:cgo_import_dynamic vdso_zx_channel_call zx_channel_call
+//go:cgo_import_dynamic vdso_zx_channel_call_etc_noretry zx_channel_call_etc_noretry
+//go:cgo_import_dynamic vdso_zx_channel_call_etc_finish zx_channel_call_etc_finish
+//go:cgo_import_dynamic vdso_zx_channel_call_etc zx_channel_call_etc
 //go:cgo_import_dynamic vdso_zx_clock_get zx_clock_get
 //go:cgo_import_dynamic vdso_zx_clock_get_monotonic zx_clock_get_monotonic
 //go:cgo_import_dynamic vdso_zx_clock_adjust zx_clock_adjust
@@ -392,6 +398,9 @@ var vdsoSymbolKeys = []vdsoSymbolKey{
 //go:linkname vdso_zx_channel_call_noretry vdso_zx_channel_call_noretry
 //go:linkname vdso_zx_channel_call_finish vdso_zx_channel_call_finish
 //go:linkname vdso_zx_channel_call vdso_zx_channel_call
+//go:linkname vdso_zx_channel_call_etc_noretry vdso_zx_channel_call_etc_noretry
+//go:linkname vdso_zx_channel_call_etc_finish vdso_zx_channel_call_etc_finish
+//go:linkname vdso_zx_channel_call_etc vdso_zx_channel_call_etc
 //go:linkname vdso_zx_clock_get vdso_zx_clock_get
 //go:linkname vdso_zx_clock_get_monotonic vdso_zx_clock_get_monotonic
 //go:linkname vdso_zx_clock_adjust vdso_zx_clock_adjust
@@ -609,6 +618,18 @@ func vdsoCall_zx_channel_call_finish(deadline int64, args unsafe.Pointer, actual
 //go:noescape
 //go:nosplit
 func vdsoCall_zx_channel_call(handle uint32, options uint32, deadline int64, args unsafe.Pointer, actual_bytes unsafe.Pointer, actual_handles unsafe.Pointer) int32
+
+//go:noescape
+//go:nosplit
+func vdsoCall_zx_channel_call_etc_noretry(handle uint32, options uint32, deadline int64, args unsafe.Pointer, actual_bytes unsafe.Pointer, actual_handles unsafe.Pointer) int32
+
+//go:noescape
+//go:nosplit
+func vdsoCall_zx_channel_call_etc_finish(deadline int64, args unsafe.Pointer, actual_bytes unsafe.Pointer, actual_handles unsafe.Pointer) int32
+
+//go:noescape
+//go:nosplit
+func vdsoCall_zx_channel_call_etc(handle uint32, options uint32, deadline int64, args unsafe.Pointer, actual_bytes unsafe.Pointer, actual_handles unsafe.Pointer) int32
 
 //go:noescape
 //go:nosplit
@@ -1299,6 +1320,9 @@ var (
 	vdso_zx_channel_call_noretry                uintptr
 	vdso_zx_channel_call_finish                 uintptr
 	vdso_zx_channel_call                        uintptr
+	vdso_zx_channel_call_etc_noretry            uintptr
+	vdso_zx_channel_call_etc_finish             uintptr
+	vdso_zx_channel_call_etc                    uintptr
 	vdso_zx_clock_get                           uintptr
 	vdso_zx_clock_get_monotonic                 uintptr
 	vdso_zx_clock_adjust                        uintptr
