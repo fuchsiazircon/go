@@ -42,6 +42,30 @@
     },
     {
       "key": {
+        "uuid": "536fa4b2_d5049aee",
+        "filename": "src/syscall/zx/fidl/encoding_new.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 249,
+      "author": {
+        "id": 44750
+      },
+      "writtenOn": "2020-09-24T17:30:11Z",
+      "side": 1,
+      "message": "are you suggesting that i should only return false if the input marshaler is for strict bits? if that\u0027s the case, should we apply the same optimization to enums as well then? we could also then remove all the `if m.IsStrict` guards in the enum/bits marshalers",
+      "parentUuid": "54d2b77a_d4612c34",
+      "range": {
+        "startLine": 249,
+        "startChar": 9,
+        "endLine": 249,
+        "endChar": 14
+      },
+      "revId": "b2d9280d6eebe12b8c6768534db24ffa318bfd40",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "7041dbcf_2a115de6",
         "filename": "src/syscall/zx/fidl/fidl_test/encoding_new_test.go",
         "patchSetId": 2
@@ -79,6 +103,24 @@
       "revId": "b2d9280d6eebe12b8c6768534db24ffa318bfd40",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "61953ffd_f8b26fca",
+        "filename": "src/syscall/zx/fidl/types.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 44750
+      },
+      "writtenOn": "2020-09-24T17:30:11Z",
+      "side": 1,
+      "message": "Done\n\nused uint64",
+      "parentUuid": "f44f878b_28acaceb",
+      "revId": "b2d9280d6eebe12b8c6768534db24ffa318bfd40",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
     }
   ]
 }
