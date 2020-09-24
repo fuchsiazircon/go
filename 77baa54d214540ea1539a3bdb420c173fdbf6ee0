@@ -42,6 +42,30 @@
     },
     {
       "key": {
+        "uuid": "3f2fc96d_d6d5969b",
+        "filename": "api/README",
+        "patchSetId": 3
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 31168
+      },
+      "writtenOn": "2020-09-24T19:42:34Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "74f9ec91_a2f5b03d",
+      "range": {
+        "startLine": 15,
+        "startChar": 62,
+        "endLine": 15,
+        "endChar": 73
+      },
+      "revId": "77baa54d214540ea1539a3bdb420c173fdbf6ee0",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "bbef4149_be0b1192",
         "filename": "api/README",
         "patchSetId": 3
@@ -62,6 +86,30 @@
       "revId": "77baa54d214540ea1539a3bdb420c173fdbf6ee0",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "270b12ec_ad18b554",
+        "filename": "api/README",
+        "patchSetId": 3
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 31168
+      },
+      "writtenOn": "2020-09-24T19:42:34Z",
+      "side": 1,
+      "message": "discussed offline, specifying that people need to have a build for this work",
+      "parentUuid": "bbef4149_be0b1192",
+      "range": {
+        "startLine": 17,
+        "startChar": 13,
+        "endLine": 17,
+        "endChar": 18
+      },
+      "revId": "77baa54d214540ea1539a3bdb420c173fdbf6ee0",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
     }
   ]
 }
