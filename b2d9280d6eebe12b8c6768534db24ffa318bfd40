@@ -66,6 +66,30 @@
     },
     {
       "key": {
+        "uuid": "f03a6d19_61921dd6",
+        "filename": "src/syscall/zx/fidl/encoding_new.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 249,
+      "author": {
+        "id": 31168
+      },
+      "writtenOn": "2020-09-24T18:27:43Z",
+      "side": 1,
+      "message": "Sorry, I read this the wrong way. This is forcing validation which is what we want.\n\nAbout your suggestion of doing this depending on strict/flexible and removing `if m.IsStrict`, that wouldn\u0027t work because there are cases where it doesn\u0027t get optimized this way, and then we need the individual marshalers to do the correct thing.",
+      "parentUuid": "536fa4b2_d5049aee",
+      "range": {
+        "startLine": 249,
+        "startChar": 9,
+        "endLine": 249,
+        "endChar": 14
+      },
+      "revId": "b2d9280d6eebe12b8c6768534db24ffa318bfd40",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "7041dbcf_2a115de6",
         "filename": "src/syscall/zx/fidl/fidl_test/encoding_new_test.go",
         "patchSetId": 2
