@@ -15,4 +15,4 @@ warning output from the go api tool.
 fuchsia.txt lists Fuchsia specific features. After a full build, this
 list can be regenerated with
 
-    $(fx get-build-dir)/host-tools/goroot/bin/go tool api | grep -e '^pkg syscall/zx' > third_party/go/api/fuchsia.txt
+    $(fx get-build-dir)/host-tools/goroot/bin/go tool api | grep -e '^pkg syscall/zx' > ${FUCHSIA_DIR}/third_party/go/api/fuchsia.txt
