@@ -663,10 +663,10 @@ pkg syscall/zx/fidl, func UnmarshalHeaderThenMessage([]uint8, []zx.HandleInfo, *
 pkg syscall/zx/fidl, func UnmarshalWithContext(MarshalerContext, []uint8, []zx.Handle, Message) (int, int, error)
 pkg syscall/zx/fidl, func UnmarshalWithContext2(MarshalerContext, []uint8, []zx.HandleInfo, Message) (int, int, error)
 pkg syscall/zx/fidl, func WithMarshalerContext(context.Context, MarshalerContext) context.Context
-pkg syscall/zx/fidl, method (*ChannelProxy) Call(uint64, Message, Message, ...uint64) error
+pkg syscall/zx/fidl, method (*ChannelProxy) Call(uint64, Message, Message) error
 pkg syscall/zx/fidl, method (*ChannelProxy) Handle() *zx.Handle
 pkg syscall/zx/fidl, method (*ChannelProxy) IsValid() bool
-pkg syscall/zx/fidl, method (*ChannelProxy) Recv(uint64, Message, ...uint64) error
+pkg syscall/zx/fidl, method (*ChannelProxy) Recv(uint64, Message) error
 pkg syscall/zx/fidl, method (*ChannelProxy) Send(uint64, Message) error
 pkg syscall/zx/fidl, method (*InterfaceRequest) Handle() *zx.Handle
 pkg syscall/zx/fidl, method (*MessageHeader) IsSupportedVersion() bool
@@ -702,9 +702,9 @@ pkg syscall/zx/fidl, type MessageHeader struct, Magic uint8
 pkg syscall/zx/fidl, type MessageHeader struct, Ordinal uint64
 pkg syscall/zx/fidl, type MessageHeader struct, Txid uint32
 pkg syscall/zx/fidl, type Proxy interface { Call, IsValid, Recv, Send }
-pkg syscall/zx/fidl, type Proxy interface, Call(uint64, Message, Message, ...uint64) error
+pkg syscall/zx/fidl, type Proxy interface, Call(uint64, Message, Message) error
 pkg syscall/zx/fidl, type Proxy interface, IsValid() bool
-pkg syscall/zx/fidl, type Proxy interface, Recv(uint64, Message, ...uint64) error
+pkg syscall/zx/fidl, type Proxy interface, Recv(uint64, Message) error
 pkg syscall/zx/fidl, type Proxy interface, Send(uint64, Message) error
 pkg syscall/zx/fidl, type ServiceRequest interface { Name, ToChannel }
 pkg syscall/zx/fidl, type ServiceRequest interface, Name() string
