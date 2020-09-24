@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "7041dbcf_2a115de6",
+        "filename": "src/syscall/zx/fidl/fidl_test/encoding_new_test.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 680,
+      "author": {
+        "id": 45797
+      },
+      "writtenOn": "2020-09-24T14:10:31Z",
+      "side": 1,
+      "message": "👍",
+      "range": {
+        "startLine": 650,
+        "startChar": 0,
+        "endLine": 680,
+        "endChar": 1
+      },
+      "revId": "b2d9280d6eebe12b8c6768534db24ffa318bfd40",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    }
+  ]
+}
