@@ -41,9 +41,8 @@ func NewInterfaceRequest() (InterfaceRequest, *ChannelProxy, error) {
 type Proxy interface {
 	IsValid() bool
 	Send(ordinal uint64, req Message) error
-	// TODO(FIDL-524): Remove `gen_ordinal` post-ordinal migration.
-	Recv(ordinal uint64, resp Message, gen_ordinal ...uint64) error
-	Call(ordinal uint64, req Message, resp Message, gen_ordinal ...uint64) error
+	Recv(ordinal uint64, resp Message) error
+	Call(ordinal uint64, req Message, resp Message) error
 }
 
 type DispatchArgs struct {
@@ -149,10 +148,10 @@ func (p *ChannelProxy) send(txid uint32, ordinal uint64, req Message) error {
 }
 
 // Recv waits for an event and writes the response into the response.
-func (p *ChannelProxy) Recv(ordinal uint64, resp Message, gen_ordinal ...uint64) error {
+func (p *ChannelProxy) Recv(ordinal uint64, resp Message) error {
 	// Messages that do not require a response should be written with transaction id 0.
 	// (See https://fuchsia.dev/fuchsia-src/development/languages/fidl/reference/wire-format).
-	err := p.recv(0, ordinal, resp, gen_ordinal...)
+	err := p.recv(0, ordinal, resp)
 	if err != nil {
 		// TODO: do something with this error?
 		_ = channelClose(&p.Channel)
@@ -160,19 +159,12 @@ func (p *ChannelProxy) Recv(ordinal uint64, resp Message, gen_ordinal ...uint64)
 	return err
 }
 
-func (res *readResult) consume(ordinal uint64, resp Message, gen_ordinal ...uint64) error {
+func (res *readResult) consume(ordinal uint64, resp Message) error {
 	defer messageBytesPool.Put(res.poolBytes)
 	defer messageHandleInfosPool.Put(res.poolHandleInfos)
 
-	// TODO(FIDL-524): Remove temporary handling of two ordinals.
-	expectedOrdinal := res.header.Ordinal == ordinal
-	expectedOrdinals := []uint64{ordinal}
-	for _, ordinal := range gen_ordinal {
-		expectedOrdinal = expectedOrdinal || res.header.Ordinal == ordinal
-		expectedOrdinals = append(expectedOrdinals, ordinal)
-	}
-	if !expectedOrdinal {
-		return newExpectError(ErrUnexpectedOrdinal, expectedOrdinals, res.header.Ordinal)
+	if res.header.Ordinal != ordinal {
+		return newExpectError(ErrUnexpectedOrdinal, ordinal, res.header.Ordinal)
 	}
 
 	var err error
@@ -206,7 +198,7 @@ func (p *ChannelProxy) read(header *MessageHeader, poolBytes []byte, poolHandleI
 	return objBytes, handleInfos, nil
 }
 
-func (p *ChannelProxy) recv(txid uint32, ordinal uint64, resp Message, gen_ordinal ...uint64) error {
+func (p *ChannelProxy) recv(txid uint32, ordinal uint64, resp Message) error {
 	p.initOnce.Do(p.init)
 
 	p.mu.Lock()
@@ -221,12 +213,12 @@ func (p *ChannelProxy) recv(txid uint32, ordinal uint64, resp Message, gen_ordin
 				// slicing does not release the underlying memory.
 				p.mu.zeroTxidResults[0] = readResult{}
 				p.mu.zeroTxidResults = p.mu.zeroTxidResults[1:]
-				return res.consume(ordinal, resp, gen_ordinal...)
+				return res.consume(ordinal, resp)
 			}
 		} else {
 			if res, ok := p.mu.results[txid]; ok {
 				delete(p.mu.results, txid)
-				return res.consume(ordinal, resp, gen_ordinal...)
+				return res.consume(ordinal, resp)
 			}
 		}
 
@@ -298,7 +290,7 @@ func (p *ChannelProxy) recv(txid uint32, ordinal uint64, resp Message, gen_ordin
 // Call sends the request over the channel with the specified ordinal
 // and synchronously waits for a response. It then writes the response into the
 // response.
-func (p *ChannelProxy) Call(ordinal uint64, req Message, resp Message, gen_ordinal ...uint64) error {
+func (p *ChannelProxy) Call(ordinal uint64, req Message, resp Message) error {
 	p.initOnce.Do(p.init)
 
 	err := func() error {
@@ -332,7 +324,7 @@ func (p *ChannelProxy) Call(ordinal uint64, req Message, resp Message, gen_ordin
 		if err := p.send(txid, ordinal, req); err != nil {
 			return err
 		}
-		return p.recv(txid, ordinal, resp, gen_ordinal...)
+		return p.recv(txid, ordinal, resp)
 	}()
 	if err != nil {
 		// TODO: do something with this error?
