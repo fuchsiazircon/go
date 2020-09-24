@@ -93,6 +93,30 @@
       "revId": "82531a7f80508cdc241da3ae8804d22711cf7c27",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "9f6f735d_a4e43bdd",
+        "filename": "src/syscall/zx/fidl/types.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 45797
+      },
+      "writtenOn": "2020-09-24T14:10:03Z",
+      "side": 1,
+      "message": "Ah, true.",
+      "parentUuid": "5a3e4e3d_ce3d39c0",
+      "range": {
+        "startLine": 25,
+        "startChar": 5,
+        "endLine": 25,
+        "endChar": 9
+      },
+      "revId": "82531a7f80508cdc241da3ae8804d22711cf7c27",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
     }
   ]
 }
