@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "1a0e9263_8e62913e",
+        "filename": "src/syscall/zx/fidl/encoding_new.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 249,
+      "author": {
+        "id": 44750
+      },
+      "writtenOn": "2020-09-24T13:55:28Z",
+      "side": 1,
+      "message": "omg 🤦\nremoved, thanks",
+      "parentUuid": "796e1804_f16a3ae5",
+      "range": {
+        "startLine": 247,
+        "startChar": 1,
+        "endLine": 249,
+        "endChar": 14
+      },
+      "revId": "82531a7f80508cdc241da3ae8804d22711cf7c27",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "1e74b70a_d6da6e1f",
         "filename": "src/syscall/zx/fidl/types.go",
         "patchSetId": 1
@@ -45,6 +69,30 @@
       "revId": "82531a7f80508cdc241da3ae8804d22711cf7c27",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5a3e4e3d_ce3d39c0",
+        "filename": "src/syscall/zx/fidl/types.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 44750
+      },
+      "writtenOn": "2020-09-24T13:55:28Z",
+      "side": 1,
+      "message": "not sure if there\u0027s a way to add that to this interface, since the return type depends on the underlying type of the bits",
+      "parentUuid": "1e74b70a_d6da6e1f",
+      "range": {
+        "startLine": 25,
+        "startChar": 5,
+        "endLine": 25,
+        "endChar": 9
+      },
+      "revId": "82531a7f80508cdc241da3ae8804d22711cf7c27",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
     }
   ]
 }
