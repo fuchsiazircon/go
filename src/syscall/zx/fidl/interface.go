@@ -111,36 +111,35 @@ func (p *ChannelProxy) IsValid() bool {
 	return p.Channel.Handle().IsValid()
 }
 
+func unmarshalForOrdinal(ordinal uint64, respb []byte, resph []zx.HandleInfo, resp Message) error {
+	var header MessageHeader
+	if err := UnmarshalHeaderThenMessage(respb, resph, &header, resp); err != nil {
+		return err
+	}
+	if !header.IsSupportedVersion() {
+		return ErrUnknownMagic
+	}
+	if header.Ordinal != ordinal {
+		return newExpectError(ErrUnexpectedOrdinal, ordinal, header.Ordinal)
+	}
+	return nil
+}
+
 // Send sends the request over the channel with the specified ordinal
 // without a response.
 func (p *ChannelProxy) Send(ordinal uint64, req Message) error {
-	// Messages that do not require a response should be written with transaction id 0.
-	// (See https://fuchsia.dev/fuchsia-src/development/languages/fidl/reference/wire-format).
-	err := p.send(0, ordinal, req)
-	if err != nil {
-		// TODO: do something with this error?
-		_ = channelClose(&p.Channel)
-	}
-	return err
-}
-
-func (p *ChannelProxy) send(txid uint32, ordinal uint64, req Message) error {
-	reqHeader := newCtx().NewHeader()
-
-	reqHeader.Txid = txid
-	reqHeader.Ordinal = ordinal
-
 	respb := messageBytesPool.Get().([]byte)
 	resphd := messageHandleDispositionsPool.Get().([]zx.HandleDisposition)
-
 	defer messageBytesPool.Put(respb)
 	defer messageHandleDispositionsPool.Put(resphd)
-
+	// Marshal the message into the buffer.
+	reqHeader := newCtx().NewHeader()
+	reqHeader.Txid = 0
+	reqHeader.Ordinal = ordinal
 	nb, nh, err := MarshalHeaderThenMessage(&reqHeader, req, respb[:], resphd[:])
 	if err != nil {
 		return err
 	}
-
 	// Write the encoded bytes to the channel.
 	return withRetry(func() error {
 		return channelWriteEtc(&p.Channel, respb[:nb], resphd[:nh], 0)
@@ -149,186 +148,66 @@ func (p *ChannelProxy) send(txid uint32, ordinal uint64, req Message) error {
 
 // Recv waits for an event and writes the response into the response.
 func (p *ChannelProxy) Recv(ordinal uint64, resp Message) error {
-	// Messages that do not require a response should be written with transaction id 0.
-	// (See https://fuchsia.dev/fuchsia-src/development/languages/fidl/reference/wire-format).
-	err := p.recv(0, ordinal, resp)
-	if err != nil {
-		// TODO: do something with this error?
-		_ = channelClose(&p.Channel)
-	}
-	return err
-}
-
-func (res *readResult) consume(ordinal uint64, resp Message) error {
-	defer messageBytesPool.Put(res.poolBytes)
-	defer messageHandleInfosPool.Put(res.poolHandleInfos)
-
-	if res.header.Ordinal != ordinal {
-		return newExpectError(ErrUnexpectedOrdinal, ordinal, res.header.Ordinal)
-	}
-
-	var err error
-	if resp != nil {
-		_, _, err = UnmarshalWithContext2(res.header.NewCtx(), res.objBytes, res.handleInfos, resp)
-	}
-
-	return err
-}
-
-func (p *ChannelProxy) read(header *MessageHeader, poolBytes []byte, poolHandleInfos []zx.HandleInfo) ([]byte, []zx.HandleInfo, error) {
+	respb := messageBytesPool.Get().([]byte)
+	resphi := messageHandleInfosPool.Get().([]zx.HandleInfo)
+	defer messageBytesPool.Put(respb)
+	defer messageHandleInfosPool.Put(resphi)
+	// close channel on error
+	hasFailed := true
+	defer func() {
+		if hasFailed {
+			channelClose(&p.Channel)
+		}
+	}()
 	var nb, nh uint32
 	if err := withRetry(func() error {
 		var err error
-		nb, nh, err = channelReadEtc(&p.Channel, poolBytes[:], poolHandleInfos[:], 0)
+		nb, nh, err = channelReadEtc(&p.Channel, respb[:], resphi[:], 0)
 		return err
 	}, *p.Channel.Handle(), zx.SignalChannelReadable, zx.SignalChannelPeerClosed); err != nil {
-		return nil, nil, err
+		return err
 	}
-	objBytes := poolBytes[:nb]
-	handleInfos := poolHandleInfos[:nh]
-
-	hnb, _, err := Unmarshal(objBytes, nil, header)
+	err := unmarshalForOrdinal(ordinal, respb[:nb], resphi[:nh], resp)
 	if err != nil {
-		return nil, nil, err
+		return err
 	}
-	objBytes = objBytes[hnb:]
-	if !header.IsSupportedVersion() {
-		return nil, nil, ErrUnknownMagic
-	}
-	return objBytes, handleInfos, nil
-}
-
-func (p *ChannelProxy) recv(txid uint32, ordinal uint64, resp Message) error {
-	p.initOnce.Do(p.init)
-
-	p.mu.Lock()
-	defer p.mu.Unlock()
-
-	for {
-		// Check if a result for this txid already exists and handle it.
-		if txid == 0 {
-			if len(p.mu.zeroTxidResults) != 0 {
-				res := p.mu.zeroTxidResults[0]
-				// Reset the lost element to release references it holds, since
-				// slicing does not release the underlying memory.
-				p.mu.zeroTxidResults[0] = readResult{}
-				p.mu.zeroTxidResults = p.mu.zeroTxidResults[1:]
-				return res.consume(ordinal, resp)
-			}
-		} else {
-			if res, ok := p.mu.results[txid]; ok {
-				delete(p.mu.results, txid)
-				return res.consume(ordinal, resp)
-			}
-		}
-
-		// Check if the channel already errored.
-		if p.mu.err != nil {
-			return p.mu.err
-		}
-
-		// If another goroutine is reading from the channel, wait for it to finish.
-		if p.mu.readerElected {
-			p.cond.Wait()
-			continue
-		}
-
-		// This goroutine is the reader, so read from the channel.
-		p.mu.readerElected = true
-
-		poolBytes := messageBytesPool.Get().([]byte)
-		poolHandleInfos := messageHandleInfosPool.Get().([]zx.HandleInfo)
-		var header MessageHeader
-		if err := func() error {
-			p.mu.Unlock()
-			objBytes, handleInfos, err := p.read(&header, poolBytes, poolHandleInfos)
-			p.mu.Lock()
-
-			if err != nil {
-				return err
-			}
-			result := readResult{
-				header:          header,
-				objBytes:        objBytes,
-				handleInfos:     handleInfos,
-				poolBytes:       poolBytes,
-				poolHandleInfos: poolHandleInfos,
-			}
-			if header.Txid == 0 {
-				p.mu.zeroTxidResults = append(p.mu.zeroTxidResults, result)
-			} else {
-				if _, ok := p.mu.results[header.Txid]; ok {
-					return newValueError(ErrDuplicateTxidReceived, header.Txid)
-				}
-				if _, ok := p.mu.callsAwaitingReply[header.Txid]; !ok {
-					return newValueError(ErrResponseWithoutRequest, header.Txid)
-				}
-				p.mu.results[header.Txid] = result
-				delete(p.mu.callsAwaitingReply, header.Txid)
-			}
-			return nil
-		}(); err != nil {
-			messageBytesPool.Put(poolBytes)
-			messageHandleInfosPool.Put(poolHandleInfos)
-
-			p.mu.err = err
-			// NB: we do not reset p.mu.results because each element there has a
-			// sitting waiter that will consume the result.
-			for _, res := range p.mu.zeroTxidResults {
-				messageBytesPool.Put(res.poolBytes)
-				messageHandleInfosPool.Put(res.poolHandleInfos)
-			}
-			p.mu.zeroTxidResults = nil
-			p.mu.callsAwaitingReply = nil
-		}
-
-		p.mu.readerElected = false
-		p.cond.Broadcast()
-	}
+	hasFailed = false
+	return nil
 }
 
 // Call sends the request over the channel with the specified ordinal
 // and synchronously waits for a response. It then writes the response into the
 // response.
 func (p *ChannelProxy) Call(ordinal uint64, req Message, resp Message) error {
-	p.initOnce.Do(p.init)
-
-	err := func() error {
-		var txid uint32
-		if err := func() error {
-			p.mu.Lock()
-			defer p.mu.Unlock()
-
-			if err := p.mu.err; err != nil {
-				return err
-			}
-
-			for {
-				p.mu.lastTxid++
-				// Transaction id 1 through 0x7fffffff are reserved for userspace.
-				// (See https://fuchsia.dev/fuchsia-src/development/languages/fidl/reference/wire-format).
-				if id := p.mu.lastTxid & 0x7fffffff; id != 0 {
-					txid = id
-					break
-				}
-			}
-			if _, ok := p.mu.callsAwaitingReply[txid]; ok {
-				return newValueError(ErrDuplicateTxidWaiting, txid)
-			}
-			p.mu.callsAwaitingReply[txid] = struct{}{}
-			return nil
-		}(); err != nil {
-			return err
+	respb := messageBytesPool.Get().([]byte)
+	resphd := messageHandleDispositionsPool.Get().([]zx.HandleDisposition)
+	resphi := messageHandleInfosPool.Get().([]zx.HandleInfo)
+	defer messageBytesPool.Put(respb)
+	defer messageHandleDispositionsPool.Put(resphd)
+	defer messageHandleInfosPool.Put(resphi)
+	// close channel on error
+	hasFailed := true
+	defer func() {
+		if hasFailed {
+			channelClose(&p.Channel)
 		}
-
-		if err := p.send(txid, ordinal, req); err != nil {
-			return err
-		}
-		return p.recv(txid, ordinal, resp)
 	}()
+	reqHeader := newCtx().NewHeader()
+	reqHeader.Txid = 0
+	reqHeader.Ordinal = ordinal
+	nb, nh, err := MarshalHeaderThenMessage(&reqHeader, req, respb[:], resphd[:])
 	if err != nil {
-		// TODO: do something with this error?
-		_ = channelClose(&p.Channel)
+		return err
 	}
-	return err
+	// Make the IPC call.
+	cnb, cnh, err := channelCallEtc(&p.Channel, 0, zx.TimensecInfinite, respb[:nb], resphd[:nh], respb[:], resphi[:])
+	if err != nil {
+		return err
+	}
+	err = unmarshalForOrdinal(ordinal, respb[:cnb], resphi[:cnh], resp)
+	if err != nil {
+		return err
+	}
+	hasFailed = false
+	return nil
 }

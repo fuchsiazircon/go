@@ -35,6 +35,10 @@ func channelWriteEtc(*zx.Channel, []byte, []zx.HandleDisposition, uint32) error 
 	panic("channel write etc only supported on fuchsia")
 }
 
+func channelCallEtc(*zx.Channel, uint32, zx.Time, []byte, []zx.HandleDisposition, []byte, []zx.HandleInfo) (uint32, uint32, error) {
+	panic("channel call etc only supported on fuchsia")
+}
+
 func withRetry(fn func() error, _ zx.Handle, _, _ zx.Signals) error {
 	return fn()
 }

@@ -18,5 +18,6 @@ var newChannel = zx.NewChannel
 var channelClose = (*zx.Channel).Close
 var channelReadEtc = (*zx.Channel).ReadEtc
 var channelWriteEtc = (*zx.Channel).WriteEtc
+var channelCallEtc = (*zx.Channel).CallEtc
 
 var withRetry = zxwait.WithRetry
