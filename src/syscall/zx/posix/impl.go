@@ -8,6 +8,10 @@
 
 package posix
 
+import (
+	_bindings "syscall/zx/fidl"
+)
+
 const (
 	// `EWOULDBLOCK` is aliased to `EAGAIN`.
 	Ewouldblock Errno = ErrnoEagain
@@ -16,6 +20,8 @@ const (
 	// `ENOTSUP` is aliased to `EOPNOTSUPP`.
 	Enotsup Errno = ErrnoEopnotsupp
 )
+
+var _ _bindings.Enum = Errno(0)
 
 // POSIX style errnos.
 //

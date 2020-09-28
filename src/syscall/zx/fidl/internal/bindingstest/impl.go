@@ -17,6 +17,8 @@ const (
 	KMaxBuf uint64 = 8192
 )
 
+var _ _bindings.Enum = TestUcharEnum(0)
+
 type TestUcharEnum uint8
 
 const (
@@ -56,6 +58,8 @@ func (x TestUcharEnum) String() string {
 	return "Unknown"
 }
 
+var _ _bindings.Bits = StrictBits(0)
+
 type StrictBits uint32
 
 const (
@@ -89,6 +93,8 @@ func (x StrictBits) String() string {
 	}
 	return "Unknown"
 }
+
+var _ _bindings.Bits = FlexibleBits(0)
 
 type FlexibleBits uint32
 

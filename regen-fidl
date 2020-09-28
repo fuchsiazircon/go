@@ -14,12 +14,13 @@ if [ ! -x "${FUCHSIA_BUILD_DIR}" ]; then
   exit 1
 fi
 
+
+
 pushd "$FUCHSIA_DIR"
 
-FIDLC=host_x64/fidlc
-FIDLGEN_GO=host_x64/fidlgen_go
+FIDLC=$( fx get-build-artifacts --expect-one --no-build --name fidlc tools )
+FIDLGEN_GO=$( fx get-build-artifacts --expect-one --no-build --name fidlgen_go tools )
 
-fx build zircon/tools
 fx ninja -C "${FUCHSIA_BUILD_DIR}" $FIDLC $FIDLGEN_GO
 
 tmpout=$(mktemp -d 2>/dev/null || mktemp -d -t 'tmpout')
