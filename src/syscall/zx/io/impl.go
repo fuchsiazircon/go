@@ -172,6 +172,8 @@ const (
 	MaxFsNameBuffer        uint64 = 32
 )
 
+var _ _bindings.Enum = SeekOrigin(0)
+
 // Update the Seek offset.
 type SeekOrigin uint32
 
@@ -2763,7 +2765,8 @@ func (p *DirectoryWithCtxInterface) NodeSetFlags(ctx_ _bindings.Context, flags u
 // Opens a new object relative to this directory object.
 //
 // `path` may contain multiple segments, separated by "/" characters,
-// and should never be empty; i.e., "" is an invalid path.
+// and should never be empty; i.e., "" is an invalid path. Paths should not contain
+// a leading "/".
 //
 // `flags` may be any of the `OPEN_FLAG_*` and `OPEN_RIGHT_*` values, bitwise ORed together.
 // The `OPEN_FLAG_DESCRIBE` flag may cause an `OnOpen` event to be transmitted
@@ -3016,7 +3019,8 @@ type DirectoryWithCtx interface {
 	// Opens a new object relative to this directory object.
 	//
 	// `path` may contain multiple segments, separated by "/" characters,
-	// and should never be empty; i.e., "" is an invalid path.
+	// and should never be empty; i.e., "" is an invalid path. Paths should not contain
+	// a leading "/".
 	//
 	// `flags` may be any of the `OPEN_FLAG_*` and `OPEN_RIGHT_*` values, bitwise ORed together.
 	// The `OPEN_FLAG_DESCRIBE` flag may cause an `OnOpen` event to be transmitted
@@ -3478,7 +3482,8 @@ func (p *DirectoryAdminWithCtxInterface) NodeSetFlags(ctx_ _bindings.Context, fl
 // Opens a new object relative to this directory object.
 //
 // `path` may contain multiple segments, separated by "/" characters,
-// and should never be empty; i.e., "" is an invalid path.
+// and should never be empty; i.e., "" is an invalid path. Paths should not contain
+// a leading "/".
 //
 // `flags` may be any of the `OPEN_FLAG_*` and `OPEN_RIGHT_*` values, bitwise ORed together.
 // The `OPEN_FLAG_DESCRIBE` flag may cause an `OnOpen` event to be transmitted
@@ -3792,7 +3797,8 @@ type DirectoryAdminWithCtx interface {
 	// Opens a new object relative to this directory object.
 	//
 	// `path` may contain multiple segments, separated by "/" characters,
-	// and should never be empty; i.e., "" is an invalid path.
+	// and should never be empty; i.e., "" is an invalid path. Paths should not contain
+	// a leading "/".
 	//
 	// `flags` may be any of the `OPEN_FLAG_*` and `OPEN_RIGHT_*` values, bitwise ORed together.
 	// The `OPEN_FLAG_DESCRIBE` flag may cause an `OnOpen` event to be transmitted

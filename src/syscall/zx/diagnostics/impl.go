@@ -26,6 +26,8 @@ const (
 	MaxDataHierarchyDepth   uint16 = 100
 )
 
+var _ _bindings.Enum = Format(0)
+
 // Enum used to specify the output format for
 // Reader results.
 type Format uint32
@@ -67,6 +69,8 @@ func (x Format) String() string {
 	return "Unknown"
 }
 
+var _ _bindings.Enum = ReaderError(0)
+
 // Enum describing the potential failure states of the streaming protocol when serving results
 // to the client over the result iterator.
 type ReaderError uint32
@@ -101,6 +105,8 @@ func (x ReaderError) String() string {
 	}
 	return "Unknown"
 }
+
+var _ _bindings.Enum = StreamMode(0)
 
 // Enum specifying the modes by which a user can connect to and stream diagnostics metrics.
 type StreamMode uint8
@@ -148,6 +154,8 @@ func (x StreamMode) String() string {
 	return "Unknown"
 }
 
+var _ _bindings.Enum = DataType(0)
+
 type DataType uint8
 
 const (
@@ -192,6 +200,8 @@ func (x DataType) String() string {
 	}
 	return "Unknown"
 }
+
+var _ _bindings.Enum = Severity(0)
 
 // The severity of a given record.
 type Severity uint8

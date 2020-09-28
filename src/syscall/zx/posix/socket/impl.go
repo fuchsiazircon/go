@@ -21,6 +21,8 @@ const (
 	InterfaceNameLength uint8 = 15
 )
 
+var _ _bindings.Enum = Domain(0)
+
 // A socket's domain.
 //
 // Determines the addressing domain for a socket.
@@ -62,6 +64,8 @@ func (x Domain) String() string {
 	}
 	return "Unknown"
 }
+
+var _ _bindings.Enum = DatagramSocketProtocol(0)
 
 // Protocols supported by [`fuchsia.posix.socket/DatagramSocket`].
 //
@@ -106,6 +110,8 @@ func (x DatagramSocketProtocol) String() string {
 	return "Unknown"
 }
 
+var _ _bindings.Enum = StreamSocketProtocol(0)
+
 // Protocols supported by [`fuchsia.posix.socket/StreamSocket`].
 //
 // `StreamSocketProtocol` enumerates the protocols supported by the network stack over stream
@@ -143,6 +149,8 @@ func (x StreamSocketProtocol) String() string {
 	return "Unknown"
 }
 
+var _ _bindings.Bits = RecvMsgFlags(0)
+
 // Flags controlling RecvMsg behavior.
 type RecvMsgFlags uint16
 
@@ -175,6 +183,8 @@ func (x RecvMsgFlags) String() string {
 	return "Unknown"
 }
 
+var _ _bindings.Bits = SendMsgFlags(0)
+
 type SendMsgFlags uint16
 
 const (
@@ -205,6 +215,8 @@ func (x SendMsgFlags) String() string {
 	}
 	return "Unknown"
 }
+
+var _ _bindings.Bits = ShutdownMode(0)
 
 // Socket shutdown mode.
 type ShutdownMode uint16

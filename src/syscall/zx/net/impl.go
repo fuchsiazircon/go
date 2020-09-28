@@ -18,6 +18,8 @@ const (
 	MaxHostnameSize uint64 = 255
 )
 
+var _ _bindings.Enum = LookupError(0)
+
 type LookupError uint32
 
 const (
@@ -68,6 +70,8 @@ func (x LookupError) String() string {
 	}
 	return "Unknown"
 }
+
+var _ _bindings.Bits = LookupIpOptions(0)
 
 type LookupIpOptions uint8
 

@@ -18,6 +18,8 @@ import (
 	fuchsianetname "syscall/zx/net/name"
 )
 
+var _ _bindings.Enum = PresenceStatus(0)
+
 type PresenceStatus uint32
 
 const (
@@ -56,6 +58,8 @@ func (x PresenceStatus) String() string {
 	}
 	return "Unknown"
 }
+
+var _ _bindings.Enum = PhysicalStatus(0)
 
 type PhysicalStatus uint32
 
@@ -96,6 +100,8 @@ func (x PhysicalStatus) String() string {
 	return "Unknown"
 }
 
+var _ _bindings.Enum = AdministrativeStatus(0)
+
 type AdministrativeStatus uint32
 
 const (
@@ -134,6 +140,8 @@ func (x AdministrativeStatus) String() string {
 	}
 	return "Unknown"
 }
+
+var _ _bindings.Enum = Error(0)
 
 type Error uint32
 

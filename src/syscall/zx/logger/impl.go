@@ -37,6 +37,8 @@ const (
 	MaxLogManySizeBytes uint64 = 16384
 )
 
+var _ _bindings.Enum = LogLevelFilter(0)
+
 // Log levels used with log related filtering.
 // Filtering uses a heuristic based on a threshold of
 // minimum severity level - with any log equal to or
