@@ -2,6 +2,8 @@
 // Use of this source code is governed by a BSD-style
 // license that can be found in the LICENSE file.
 
+// Go's distribution tools attempt to compile everything; this file
+// depends on types that don't compile in not-Fuchsia.
 // +build fuchsia
 
 // Package zxwait implements a Zircon port waiter compatible with goroutines.
