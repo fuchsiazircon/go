@@ -14,8 +14,6 @@ if [ ! -x "${FUCHSIA_BUILD_DIR}" ]; then
   exit 1
 fi
 
-
-
 pushd "$FUCHSIA_DIR"
 
 FIDLC=$( fx get-build-artifacts --expect-one --no-build --name fidlc tools )

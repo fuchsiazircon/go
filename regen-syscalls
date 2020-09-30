@@ -1,19 +1,25 @@
 #!/usr/bin/env bash
 
-set -euo pipefail
+set -euxo pipefail
 
-../../scripts/fx ninja -C ../../out/default.zircon \
-  host-x64-linux-clang/obj/tools/fidl/fidlc \
-  host-x64-linux-clang/obj/tools/kazoo/kazoo.debug
+if [ ! -x "${FUCHSIA_BUILD_DIR}" ]; then
+  echo "error: did you fx exec? missing \$FUCHSIA_BUILD_DIR" 1>&2
+  exit 1
+fi
 
-../../out/default.zircon/host-x64-linux-clang/obj/tools/fidl/fidlc \
+FIDLC=$( fx get-build-artifacts --expect-one --no-build --name fidlc tools )
+KAZOO=$( fx get-build-artifacts --expect-one --no-build --name kazoo tools )
+
+fx ninja -C "${FUCHSIA_BUILD_DIR}" $FIDLC $KAZOO
+
+"${FUCHSIA_BUILD_DIR}"/$FIDLC \
       --json /tmp/syscalls.json \
       --files ../../zircon/vdso/*.fidl
 
 readonly syscall_stubs=src/syscall/zx/syscalls_fuchsia.go
 readonly vdso_keys=src/runtime/vdso_keys_fuchsia.go
 
-../../out/default.zircon/host-x64-linux-clang/obj/tools/kazoo/kazoo.debug \
+"${FUCHSIA_BUILD_DIR}"/$KAZOO \
       --go-syscall-arm64-asm=src/syscall/zx/syscalls_fuchsia_arm64.s \
       --go-syscall-stubs=$syscall_stubs \
       --go-syscall-x86-asm=src/syscall/zx/syscalls_fuchsia_amd64.s \
