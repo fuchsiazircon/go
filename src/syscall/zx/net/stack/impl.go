@@ -1497,7 +1497,8 @@ func DeviceDefinitionWithEthernet(ethernet EthernetDeviceDefinition) DeviceDefin
 
 // Base configuration for `Stack` interfaces.
 type InterfaceConfig struct {
-	_ struct{} `fidl:"t" fidl_size_v1:"16" fidl_alignment_v1:"8"`
+	_             struct{} `fidl:"t" fidl_size_v1:"16" fidl_alignment_v1:"8"`
+	I_unknownData interface{}
 	// Human-readable name of the interface. eg. eth001, wlanx35.
 	// Will be set to a default generic name if not provided.
 	Name        string `fidl_bounds:"15" fidl_ordinal:"1"`
@@ -1581,6 +1582,14 @@ func (u *InterfaceConfig) HasMetric() bool {
 
 func (u *InterfaceConfig) ClearMetric() {
 	u.MetricPresent = false
+}
+
+func (u *InterfaceConfig) HasUnknownData() bool {
+	return u.I_unknownData != nil
+}
+
+func (u *InterfaceConfig) GetUnknownData() map[uint64]_bindings.UnknownData {
+	return u.I_unknownData.(map[uint64]_bindings.UnknownData)
 }
 
 const (
