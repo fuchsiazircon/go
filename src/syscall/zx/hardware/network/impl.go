@@ -13,7 +13,7 @@ import (
 )
 
 const (
-	// Maximum numbers of supported frame types for Rx or Tx.
+	// Maximum numbers of supported frame types for rx or tx.
 	MaxFrameTypes uint32 = 4
 	// Maximum length of session label.
 	MaxSessionName uint32 = 64
@@ -187,7 +187,7 @@ func (x InfoType) String() string {
 
 var _ _bindings.Enum = RxAcceleration(0)
 
-// Available Rx acceleration features. Features are mapped to the `RX_ACCEL_*` bits in descriptors
+// Available rx acceleration features. Features are mapped to the `RX_ACCEL_*` bits in descriptors
 // by the available values reported in [`fuchsia.hardware.network/Info.rx_accel`].
 type RxAcceleration uint8
 
@@ -242,7 +242,7 @@ func (x RxAcceleration) String() string {
 
 var _ _bindings.Enum = TxAcceleration(0)
 
-// Available Tx acceleration features. Features are mapped to the `TX_ACCEL_*` bits in descriptors
+// Available tx acceleration features. Features are mapped to the `TX_ACCEL_*` bits in descriptors
 // by the available values reported in  [`fuchsia.hardware.network/Info.tx_accel`].
 type TxAcceleration uint8
 
@@ -425,8 +425,8 @@ func (x EthernetFeatures) String() string {
 
 var _ _bindings.Bits = RxFlags(0)
 
-// Flags set by a Device when handing a buffer to a client on the Rx path. Set by devices on the
-// `inbound_flags` field of an Rx descriptor.
+// Flags set by a Device when handing a buffer to a client on the rx path. Set by devices on the
+// `inbound_flags` field of an rx descriptor.
 type RxFlags uint32
 
 const (
@@ -514,8 +514,8 @@ func (x RxFlags) String() string {
 
 var _ _bindings.Bits = TxFlags(0)
 
-// Flags set by a Client when handing a buffer to a client on the Tx path. Set by Clients on the
-// `inbound_flags` field of a Tx descriptor.
+// Flags set by a Client when handing a buffer to a client on the tx path. Set by Clients on the
+// `inbound_flags` field of a tx descriptor.
 type TxFlags uint32
 
 const (
@@ -594,8 +594,8 @@ func (x TxFlags) String() string {
 
 var _ _bindings.Bits = TxReturnFlags(0)
 
-// Flags set by a Device when returning a Tx buffer back to a client. Set by Devices on the
-// `return_flags` field of a Tx descriptor.
+// Flags set by a Device when returning a tx buffer back to a client. Set by Devices on the
+// `return_flags` field of a tx descriptor.
 type TxReturnFlags uint32
 
 const (
@@ -700,32 +700,37 @@ type Info struct {
 	MinDescriptorLength uint8 `fidl_offset_v1:"2"`
 	// Accepted descriptor version.
 	DescriptorVersion uint8 `fidl_offset_v1:"3"`
-	// Maximum number of items in Rx FIFO (per session).
+	// Maximum number of items in rx FIFO (per session).
 	// `rx_depth` is calculated based on the size of the actual backing hardware rx queue.
-	RxDepth uint32 `fidl_offset_v1:"4"`
-	// Maximum number of items in Tx FIFO (per session).
+	RxDepth uint16 `fidl_offset_v1:"4"`
+	// Maximum number of items in tx FIFO (per session).
 	// `tx_depth` is calculated based on the size of the actual backing hardware tx queue.
-	TxDepth uint32 `fidl_offset_v1:"8"`
+	TxDepth uint16 `fidl_offset_v1:"6"`
 	// Alignment requirement for buffers in the data VMO. All buffers in the data VMO *must* be
 	// aligned to `buffer_alignment` relative to the start of the VMO. `buffer_alignment == 0` is
 	// never reported.
-	BufferAlignment uint32 `fidl_offset_v1:"12"`
+	BufferAlignment uint32 `fidl_offset_v1:"8"`
 	// Maximum supported length of buffers in the data VMO, in bytes.
-	MaxBufferLength uint32 `fidl_offset_v1:"16"`
-	// The minimum RX buffer length for correct operation, in bytes.
-	MinRxBufferLength uint32 `fidl_offset_v1:"20"`
-	// The number of bytes the device requests be free as `head` space in a Tx buffer. Devices
-	// may choose to reject Tx buffers that do not satisfy this constraint.
+	MaxBufferLength uint32 `fidl_offset_v1:"12"`
+	// The minimum rx buffer length required for device.
+	MinRxBufferLength uint32 `fidl_offset_v1:"16"`
+	// The minimum tx buffer length required for the device.
+	//
+	// This value accounts only for tx payload length, `min_tx_buffer_head` and
+	// `min_tx_buffer_tail` are not part of this value.
+	//
+	// Clients must zero pad outgoing frames to meet the required minimum length.
+	MinTxBufferLength uint32 `fidl_offset_v1:"20"`
+	// The number of bytes the device requests be free as `head` space in a tx buffer.
 	MinTxBufferHead uint16 `fidl_offset_v1:"24"`
-	// The amount of bytes the device requests be free as `tail` space in a Tx buffer. Devices
-	// may choose to reject Tx buffers that to not satisfy this constraint.
+	// The amount of bytes the device requests be free as `tail` space in a tx buffer.
 	MinTxBufferTail uint16 `fidl_offset_v1:"26"`
-	// Supported Rx frame types on this device.
+	// Supported rx frame types on this device.
 	//
 	// Clients may open sessions subscribing to a subset of `rx_types` frame types on this device.
 	// Clients will only receive the frame types they are subscribed to in this session
 	RxTypes []FrameType `fidl_offset_v1:"32" fidl_bounds:"4"`
-	// Supported Tx frame types on this device.
+	// Supported tx frame types on this device.
 	//
 	// A client is free to send any frame type on an open session, as long as the frame type is
 	// part of `tx_types`. Some network devices may need to perform partial frame parsing and
@@ -736,12 +741,12 @@ type Info struct {
 	// For example, a device that supports Ethernet frames but needs to convert the Ethernet header
 	// may only support standard EthernetII frames, and not any "raw" Ethernet frame.
 	TxTypes []FrameTypeSupport `fidl_offset_v1:"48" fidl_bounds:"4"`
-	// Available Rx acceleration flags for this device. `rx_accel` maps the `RX_ACCEL_*` flags in
+	// Available rx acceleration flags for this device. `rx_accel` maps the `RX_ACCEL_*` flags in
 	// the frame descriptors with semantic acceleration features described by
 	// [`fuchsia.hardware.network/RxAcceleration`]. Position `n` of `rx_accel` conveys the meaning
 	// of the `RX_ACCEL_n` flag.
 	RxAccel []RxAcceleration `fidl_offset_v1:"64" fidl_bounds:"16"`
-	// Available Tx acceleration flags for this device. `tx_accel` maps the `TX_ACCEL_*` flags in
+	// Available tx acceleration flags for this device. `tx_accel` maps the `TX_ACCEL_*` flags in
 	// the frame descriptors with semantic acceleration features described by
 	// [`fuchsia.hardware.network/TxAcceleration]`. Position `n` of `tx_accel` conveys the meaning
 	// of the `TX_ACCEL_n` flag.
@@ -755,7 +760,7 @@ func (msg *Info) Marshaler() _bindings.Marshaler {
 }
 
 // Specifies a frame type and features and supported flags associated with that type.
-// This is used by clients to read the supported frames on the Tx path for a given
+// This is used by clients to read the supported frames on the tx path for a given
 // Network Device.
 // Some Network Devices may parse outgoing frames to perform frame transformation or specific
 // hardware support. Each frame type has an associated
@@ -812,10 +817,10 @@ type SessionInfo struct {
 	DescriptorVersion uint8 `fidl_offset_v1:"8"`
 	// Descriptor length, in 64-bit words. The length of each descriptor in the `descriptors` VMO.
 	// This is used as a multiplier to find byte offsets in `descriptors` given a descriptor index
-	// passed through the Rx or Tx FIFOs.
+	// passed through the rx or tx FIFOs.
 	DescriptorLength uint8 `fidl_offset_v1:"9"`
 	// Total number of descriptors that can be used by this session. Descriptor indices transferred
-	// through either the Rx or Tx FIFO must be in the range [0, `descriptor_count`).
+	// through either the rx or tx FIFO must be in the range [0, `descriptor_count`).
 	DescriptorCount uint16 `fidl_offset_v1:"10"`
 	// Extra options.
 	Options SessionFlags `fidl_offset_v1:"12"`
@@ -1052,7 +1057,8 @@ func DeviceOpenSessionResultWithErr(err int32) DeviceOpenSessionResult {
 
 // Dynamic device information.
 type Status struct {
-	_ struct{} `fidl:"t" fidl_size_v1:"16" fidl_alignment_v1:"8"`
+	_             struct{} `fidl:"t" fidl_size_v1:"16" fidl_alignment_v1:"8"`
+	I_unknownData interface{}
 	// Device status flags.
 	Flags        StatusFlags `fidl_ordinal:"1"`
 	FlagsPresent bool
@@ -1109,6 +1115,14 @@ func (u *Status) HasMtu() bool {
 
 func (u *Status) ClearMtu() {
 	u.MtuPresent = false
+}
+
+func (u *Status) HasUnknownData() bool {
+	return u.I_unknownData != nil
+}
+
+func (u *Status) GetUnknownData() map[uint64]_bindings.UnknownData {
+	return u.I_unknownData.(map[uint64]_bindings.UnknownData)
 }
 
 const (
@@ -1595,8 +1609,8 @@ func (p *SessionWithCtxInterface) SetPaused(ctx_ _bindings.Context, paused bool)
 
 // Cleanly closes a session. This will cause the session to send a `ZX_ERR_CANCELLED` epitaph
 // and proceed to close the Session channel. Clients may only assume that they own all the
-// buffers that are currently owned by the session (sent over either the Rx or Tx FIFOs) once
-// the epitaph is received. Closing the Rx or Tx FIFO is equivalent to calling `Close`.
+// buffers that are currently owned by the session (sent over either the rx or tx FIFOs) once
+// the epitaph is received. Closing the rx or tx FIFO is equivalent to calling `Close`.
 func (p *SessionWithCtxInterface) Close(ctx_ _bindings.Context) error {
 	var req_ _bindings.Message
 	err_ := ((*_bindings.ChannelProxy)(p)).Send(SessionCloseOrdinal, req_)
@@ -1604,17 +1618,27 @@ func (p *SessionWithCtxInterface) Close(ctx_ _bindings.Context) error {
 }
 
 // Represents a session with a Network device.
+//
 // A session has a data plane and a control plane. The `Session` protocol represents the control
 // plane of the session and the FIFOs and VMOs exchanged during the
 // [`fuchsia.hardware.network/Device.OpenSession`] call are the data plane. Lifetime of the session
 // is controlled by a `Session` protocol handle. Sessions are always created in a paused state.
+//
+// The session will be closed with an error epitaph if an invalid buffer descriptor is sent over
+// either the tx or rx FIFOs. Invalid descriptors include:
+//    - Descriptor index larger than [`fuchsia.hardware.network/SessionInfo.descriptor_count`].
+//    - Descriptor chains larger than [`fuchsia.hardware.network/MAX_DESCRIPTOR_CHAIN`].
+//    - rx buffers smaller than [`fuchsia.hardware.network/Info.min_rx_buffer_length`].
+//    - tx buffers smaller than [`fuchsia.hardware.network/Info.min_tx_buffer_length`].
+//    - tx buffers not respecting [`fuchsia.hardware.network/Info.min_tx_buffer_head`] or
+//    [`fuchsia.hardware.network/Info.min_tx_buffer_tail`].
 type SessionWithCtx interface {
 	// Pauses or unpauses reception of frames on this session.
 	SetPaused(ctx_ _bindings.Context, paused bool) error
 	// Cleanly closes a session. This will cause the session to send a `ZX_ERR_CANCELLED` epitaph
 	// and proceed to close the Session channel. Clients may only assume that they own all the
-	// buffers that are currently owned by the session (sent over either the Rx or Tx FIFOs) once
-	// the epitaph is received. Closing the Rx or Tx FIFO is equivalent to calling `Close`.
+	// buffers that are currently owned by the session (sent over either the rx or tx FIFOs) once
+	// the epitaph is received. Closing the rx or tx FIFO is equivalent to calling `Close`.
 	Close(ctx_ _bindings.Context) error
 }
 
