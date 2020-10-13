@@ -1509,6 +1509,7 @@ type InterfaceConfig struct {
 	// The default metric value used for routes to this interface.
 	Metric        uint32 `fidl_ordinal:"3"`
 	MetricPresent bool
+	I_unknownData interface{}
 }
 
 func (u *InterfaceConfig) SetName(name string) {
