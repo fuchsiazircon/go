@@ -9,6 +9,7 @@ package diagnostics
 import (
 	_zx "syscall/zx"
 	_bindings "syscall/zx/fidl"
+	_types "syscall/zx/fidl/types"
 	fuchsiamem "syscall/zx/mem"
 )
 
@@ -719,6 +720,7 @@ type Interest struct {
 	// The default is `INFO`.
 	MinSeverity        Severity `fidl_ordinal:"1"`
 	MinSeverityPresent bool
+	I_unknownData      map[uint64]_types.UnknownData
 }
 
 func (u *Interest) SetMinSeverity(minSeverity Severity) {
@@ -778,6 +780,7 @@ type StreamParameters struct {
 	// NOTE: OPTIONAL
 	BatchRetrievalTimeoutSeconds        int64 `fidl_ordinal:"5"`
 	BatchRetrievalTimeoutSecondsPresent bool
+	I_unknownData                       map[uint64]_types.UnknownData
 }
 
 func (u *StreamParameters) SetDataType(dataType DataType) {
@@ -919,6 +922,7 @@ type ComponentSelector struct {
 	// the current selector.
 	MonikerSegments        []StringSelector `fidl_bounds:"25" fidl_ordinal:"1"`
 	MonikerSegmentsPresent bool
+	I_unknownData          map[uint64]_types.UnknownData
 }
 
 func (u *ComponentSelector) SetMonikerSegments(monikerSegments []StringSelector) {
@@ -969,6 +973,7 @@ type Selector struct {
 	// `component_selector`.
 	TreeSelector        TreeSelector `fidl_ordinal:"2"`
 	TreeSelectorPresent bool
+	I_unknownData       map[uint64]_types.UnknownData
 }
 
 func (u *Selector) SetComponentSelector(componentSelector ComponentSelector) {

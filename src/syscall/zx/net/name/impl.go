@@ -9,6 +9,7 @@ package name
 import (
 	_zx "syscall/zx"
 	_bindings "syscall/zx/fidl"
+	_types "syscall/zx/fidl/types"
 	fuchsianet "syscall/zx/net"
 )
 
@@ -186,7 +187,8 @@ func LookupAdminSetDnsServersResultWithErr(err int32) LookupAdminSetDnsServersRe
 
 // Extra information about statically set DNS servers.
 type StaticDnsServerSource struct {
-	_ struct{} `fidl:"t" fidl_size_v1:"16" fidl_alignment_v1:"8"`
+	_             struct{} `fidl:"t" fidl_size_v1:"16" fidl_alignment_v1:"8"`
+	I_unknownData map[uint64]_types.UnknownData
 }
 
 // Extra information about DNS servers discovered through DHCPv4.
@@ -195,6 +197,7 @@ type DhcpDnsServerSource struct {
 	// The interface index over which this server was discovered.
 	SourceInterface        uint64 `fidl_ordinal:"1"`
 	SourceInterfacePresent bool
+	I_unknownData          map[uint64]_types.UnknownData
 }
 
 func (u *DhcpDnsServerSource) SetSourceInterface(sourceInterface uint64) {
@@ -227,6 +230,7 @@ type NdpDnsServerSource struct {
 	// The interface index over which this server was discovered.
 	SourceInterface        uint64 `fidl_ordinal:"1"`
 	SourceInterfacePresent bool
+	I_unknownData          map[uint64]_types.UnknownData
 }
 
 func (u *NdpDnsServerSource) SetSourceInterface(sourceInterface uint64) {
@@ -259,6 +263,7 @@ type Dhcpv6DnsServerSource struct {
 	// The interface index over which this server was discovered.
 	SourceInterface        uint64 `fidl_ordinal:"1"`
 	SourceInterfacePresent bool
+	I_unknownData          map[uint64]_types.UnknownData
 }
 
 func (u *Dhcpv6DnsServerSource) SetSourceInterface(sourceInterface uint64) {
@@ -295,6 +300,7 @@ type DnsServer struct {
 	// [`fuchsia.net.name/DnsServerSource.static_source`].
 	Source        DnsServerSource `fidl_ordinal:"2"`
 	SourcePresent bool
+	I_unknownData map[uint64]_types.UnknownData
 }
 
 func (u *DnsServer) SetAddress(address fuchsianet.SocketAddress) {

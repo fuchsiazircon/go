@@ -9,6 +9,7 @@ package socket
 import (
 	_zx "syscall/zx"
 	_bindings "syscall/zx/fidl"
+	_types "syscall/zx/fidl/types"
 	fuchsiaio "syscall/zx/io"
 	fuchsianet "syscall/zx/net"
 	fuchsiaposix "syscall/zx/posix"
@@ -2726,12 +2727,14 @@ func ProviderInterfaceNameToIndexResultWithErr(err int32) ProviderInterfaceNameT
 
 // Ancillary data for sending datagram sockets.
 type SendControlData struct {
-	_ struct{} `fidl:"t" fidl_size_v1:"16" fidl_alignment_v1:"8"`
+	_             struct{} `fidl:"t" fidl_size_v1:"16" fidl_alignment_v1:"8"`
+	I_unknownData map[uint64]_types.UnknownData
 }
 
 // Ancillary data for received datagram sockets.
 type RecvControlData struct {
-	_ struct{} `fidl:"t" fidl_size_v1:"16" fidl_alignment_v1:"8"`
+	_             struct{} `fidl:"t" fidl_size_v1:"16" fidl_alignment_v1:"8"`
+	I_unknownData map[uint64]_types.UnknownData
 }
 
 // Holds information about an interface and its addresses.
@@ -2750,6 +2753,7 @@ type InterfaceAddresses struct {
 	// All addresses currently assigned to the interface.
 	Addresses        []fuchsianet.Subnet `fidl_bounds:"" fidl_ordinal:"4"`
 	AddressesPresent bool
+	I_unknownData    map[uint64]_types.UnknownData
 }
 
 func (u *InterfaceAddresses) SetId(id uint64) {

@@ -9,6 +9,7 @@ package bindingstest
 import (
 	_zx "syscall/zx"
 	_bindings "syscall/zx/fidl"
+	_types "syscall/zx/fidl/types"
 )
 
 const (
@@ -1230,11 +1231,12 @@ func IpAddressConfigWithDhcp(dhcp bool) IpAddressConfig {
 }
 
 type SimpleTable struct {
-	_        struct{} `fidl:"t" fidl_size_v1:"16" fidl_alignment_v1:"8"`
-	X        int64    `fidl_ordinal:"1"`
-	XPresent bool
-	Y        int64 `fidl_ordinal:"5"`
-	YPresent bool
+	_             struct{} `fidl:"t" fidl_size_v1:"16" fidl_alignment_v1:"8"`
+	X             int64    `fidl_ordinal:"1"`
+	XPresent      bool
+	Y             int64 `fidl_ordinal:"5"`
+	YPresent      bool
+	I_unknownData map[uint64]_types.UnknownData
 }
 
 func (u *SimpleTable) SetX(x int64) {
@@ -1286,9 +1288,10 @@ func (u *SimpleTable) ClearY() {
 }
 
 type OlderSimpleTable struct {
-	_        struct{} `fidl:"t" fidl_size_v1:"16" fidl_alignment_v1:"8"`
-	X        int64    `fidl_ordinal:"1"`
-	XPresent bool
+	_             struct{} `fidl:"t" fidl_size_v1:"16" fidl_alignment_v1:"8"`
+	X             int64    `fidl_ordinal:"1"`
+	XPresent      bool
+	I_unknownData map[uint64]_types.UnknownData
 }
 
 func (u *OlderSimpleTable) SetX(x int64) {
@@ -1316,13 +1319,14 @@ func (u *OlderSimpleTable) ClearX() {
 }
 
 type NewerSimpleTable struct {
-	_        struct{} `fidl:"t" fidl_size_v1:"16" fidl_alignment_v1:"8"`
-	X        int64    `fidl_ordinal:"1"`
-	XPresent bool
-	Y        int64 `fidl_ordinal:"5"`
-	YPresent bool
-	Z        int64 `fidl_ordinal:"6"`
-	ZPresent bool
+	_             struct{} `fidl:"t" fidl_size_v1:"16" fidl_alignment_v1:"8"`
+	X             int64    `fidl_ordinal:"1"`
+	XPresent      bool
+	Y             int64 `fidl_ordinal:"5"`
+	YPresent      bool
+	Z             int64 `fidl_ordinal:"6"`
+	ZPresent      bool
+	I_unknownData map[uint64]_types.UnknownData
 }
 
 func (u *NewerSimpleTable) SetX(x int64) {

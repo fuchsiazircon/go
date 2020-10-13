@@ -9,6 +9,7 @@ package stack
 import (
 	_zx "syscall/zx"
 	_bindings "syscall/zx/fidl"
+	_types "syscall/zx/fidl/types"
 	fuchsiahardwareethernet "syscall/zx/hardware/ethernet"
 	fuchsiahardwarenetwork "syscall/zx/hardware/network"
 	fuchsialogger "syscall/zx/logger"
@@ -1509,6 +1510,7 @@ type InterfaceConfig struct {
 	// The default metric value used for routes to this interface.
 	Metric        uint32 `fidl_ordinal:"3"`
 	MetricPresent bool
+	I_unknownData map[uint64]_types.UnknownData
 }
 
 func (u *InterfaceConfig) SetName(name string) {
