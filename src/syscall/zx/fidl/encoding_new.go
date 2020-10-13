@@ -319,7 +319,7 @@ func createMarshaler(typ reflect.Type) (Marshaler, error) {
 			continue
 		}
 
-		if kind == xunionTag && isUnknownDataField(field.Name) {
+		if (kind == xunionTag || kind == tableTag) && isUnknownDataField(field.Name) {
 			continue
 		}
 

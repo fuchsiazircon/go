@@ -19,6 +19,7 @@ import (
 	"unsafe"
 
 	"syscall/zx"
+	"syscall/zx/fidl/types"
 )
 
 // A pointer to a go value.
@@ -77,6 +78,9 @@ func (v Value) Bytes() []byte {
 func (v Value) HandleInfos() []zx.HandleInfo {
 	return *(*[]zx.HandleInfo)(v.data)
 }
+func (v Value) UnknownTableData() map[uint64]types.UnknownData {
+	return *(*map[uint64]types.UnknownData)(v.data)
+}
 
 func (v Value) SetBool(b bool) {
 	*(*bool)(v.data) = b
@@ -119,6 +123,9 @@ func (v Value) SetBytes(b []byte) {
 }
 func (v Value) SetHandleInfos(h []zx.HandleInfo) {
 	*(*[]zx.HandleInfo)(v.data) = h
+}
+func (v Value) SetUnknownTableData(d map[uint64]types.UnknownData) {
+	*(*map[uint64]types.UnknownData)(v.data) = d
 }
 
 func (v Value) SliceLen() int {
