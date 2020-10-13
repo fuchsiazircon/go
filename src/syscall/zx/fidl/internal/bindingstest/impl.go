@@ -1230,11 +1230,12 @@ func IpAddressConfigWithDhcp(dhcp bool) IpAddressConfig {
 }
 
 type SimpleTable struct {
-	_        struct{} `fidl:"t" fidl_size_v1:"16" fidl_alignment_v1:"8"`
-	X        int64    `fidl_ordinal:"1"`
-	XPresent bool
-	Y        int64 `fidl_ordinal:"5"`
-	YPresent bool
+	_             struct{} `fidl:"t" fidl_size_v1:"16" fidl_alignment_v1:"8"`
+	I_unknownData interface{}
+	X             int64 `fidl_ordinal:"1"`
+	XPresent      bool
+	Y             int64 `fidl_ordinal:"5"`
+	YPresent      bool
 }
 
 func (u *SimpleTable) SetX(x int64) {
@@ -1285,10 +1286,19 @@ func (u *SimpleTable) ClearY() {
 	u.YPresent = false
 }
 
+func (u *SimpleTable) HasUnknownData() bool {
+	return u.I_unknownData != nil
+}
+
+func (u *SimpleTable) GetUnknownData() map[uint64]_bindings.UnknownData {
+	return u.I_unknownData.(map[uint64]_bindings.UnknownData)
+}
+
 type OlderSimpleTable struct {
-	_        struct{} `fidl:"t" fidl_size_v1:"16" fidl_alignment_v1:"8"`
-	X        int64    `fidl_ordinal:"1"`
-	XPresent bool
+	_             struct{} `fidl:"t" fidl_size_v1:"16" fidl_alignment_v1:"8"`
+	I_unknownData interface{}
+	X             int64 `fidl_ordinal:"1"`
+	XPresent      bool
 }
 
 func (u *OlderSimpleTable) SetX(x int64) {
@@ -1315,14 +1325,23 @@ func (u *OlderSimpleTable) ClearX() {
 	u.XPresent = false
 }
 
+func (u *OlderSimpleTable) HasUnknownData() bool {
+	return u.I_unknownData != nil
+}
+
+func (u *OlderSimpleTable) GetUnknownData() map[uint64]_bindings.UnknownData {
+	return u.I_unknownData.(map[uint64]_bindings.UnknownData)
+}
+
 type NewerSimpleTable struct {
-	_        struct{} `fidl:"t" fidl_size_v1:"16" fidl_alignment_v1:"8"`
-	X        int64    `fidl_ordinal:"1"`
-	XPresent bool
-	Y        int64 `fidl_ordinal:"5"`
-	YPresent bool
-	Z        int64 `fidl_ordinal:"6"`
-	ZPresent bool
+	_             struct{} `fidl:"t" fidl_size_v1:"16" fidl_alignment_v1:"8"`
+	I_unknownData interface{}
+	X             int64 `fidl_ordinal:"1"`
+	XPresent      bool
+	Y             int64 `fidl_ordinal:"5"`
+	YPresent      bool
+	Z             int64 `fidl_ordinal:"6"`
+	ZPresent      bool
 }
 
 func (u *NewerSimpleTable) SetX(x int64) {
@@ -1395,6 +1414,14 @@ func (u *NewerSimpleTable) HasZ() bool {
 
 func (u *NewerSimpleTable) ClearZ() {
 	u.ZPresent = false
+}
+
+func (u *NewerSimpleTable) HasUnknownData() bool {
+	return u.I_unknownData != nil
+}
+
+func (u *NewerSimpleTable) GetUnknownData() map[uint64]_bindings.UnknownData {
+	return u.I_unknownData.(map[uint64]_bindings.UnknownData)
 }
 
 const (

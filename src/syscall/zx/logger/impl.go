@@ -193,7 +193,7 @@ type LogMessage struct {
 	// https://fuchsia.dev/fuchsia-src/reference/syscalls/clock_get_monotonic.md
 	Time     int64 `fidl_offset_v1:"16"`
 	Severity int32 `fidl_offset_v1:"24"`
-	// See //zircon/system/ulib/syslog/include/syslog/wire_format.h. As messages
+	// See //zircon/system/ulib/syslog/include/lib/syslog/wire_format.h. As messages
 	// can be served out of order, this should only be logged if more than last
 	// count.
 	DroppedLogs uint32   `fidl_offset_v1:"28"`
@@ -542,7 +542,7 @@ type LogSinkWithCtxInterface _bindings.ChannelProxy
 
 // Send this socket to be drained.
 //
-// See //zircon/system/ulib/syslog/include/syslog/wire_format.h for what is expected to be
+// See //zircon/system/ulib/syslog/include/lib/syslog/wire_format.h for what is expected to be
 // received over the socket.
 func (p *LogSinkWithCtxInterface) Connect(ctx_ _bindings.Context, socket _zx.Socket) error {
 	req_ := &logSinkWithCtxConnectRequest{
@@ -586,7 +586,7 @@ func (p *LogSinkWithCtxInterface) ExpectOnInterestChanged(ctx_ _bindings.Context
 type LogSinkWithCtx interface {
 	// Send this socket to be drained.
 	//
-	// See //zircon/system/ulib/syslog/include/syslog/wire_format.h for what is expected to be
+	// See //zircon/system/ulib/syslog/include/lib/syslog/wire_format.h for what is expected to be
 	// received over the socket.
 	Connect(ctx_ _bindings.Context, socket _zx.Socket) error
 	// Send this socket to be drained, using the structured logs format.

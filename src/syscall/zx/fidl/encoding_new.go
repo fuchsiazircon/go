@@ -1116,7 +1116,12 @@ func (m mOptXUnion) unmarshal(ctx MarshalerContext, in *decoder, offset int, v u
 	return m.unmarshalWithOptSpecified(ctx, in, offset, v, m.typ)
 }
 
+// This assumes that I_unknownData in tables is always the first non-zero
+// sized member.
+const unknownTableDataOffset = 0
+
 type mTable struct {
+	typ             reflect.Type
 	fields          []mField
 	presenceOffsets []uintptr
 	ordinals        []uint64
@@ -1290,12 +1295,26 @@ func (m mTable) marshal(ctx MarshalerContext, v unsafevalue.Value, out *encoder,
 		numKnown     = len(m.ordinals)
 		fieldPresent = make([]bool, numKnown)
 	)
+
+	unknownDataInterface := v.StructFieldOffset(unknownTableDataOffset).Interface()
+	unknownData, ok := unknownDataInterface.(map[uint64]UnknownData)
+	// Go considers nil a valid (empty) map, but not (interface{})(nil), so it
+	// is expected that the type assertion fails if the value is nil
+	if unknownDataInterface != nil && !ok {
+		return errorf("internal error (unexpected I_unknownData type {})", unknownDataInterface)
+	}
+
 	for index := 0; index < numKnown; index++ {
 		fieldPresent[index] = v.StructFieldOffset(m.presenceOffsets[index]).Bool()
 		if fieldPresent[index] {
 			if fieldOrdinal := m.ordinals[index]; maxOrdinal < fieldOrdinal {
 				maxOrdinal = fieldOrdinal
 			}
+		}
+	}
+	for unknownOrdinal := range unknownData {
+		if maxOrdinal < unknownOrdinal {
+			maxOrdinal = unknownOrdinal
 		}
 	}
 
@@ -1319,10 +1338,18 @@ func (m mTable) marshal(ctx MarshalerContext, v unsafevalue.Value, out *encoder,
 	envelopeOffset := outOfLineOffset
 	for ordinal <= maxOrdinal {
 		fieldKnown := index < numKnown && ordinal == m.ordinals[index]
+		unknownField, unknownFieldOk := unknownData[ordinal]
 		if fieldKnown && fieldPresent[index] {
 			if err := marshalEnvelopePresent(ctx, m.fields[index], v.StructFieldOffset(m.fields[index].offset), out, envelopeOffset); err != nil {
 				return err
 			}
+		} else if unknownFieldOk {
+			marshalEnvelopeUnknown(
+				out,
+				envelopeOffset,
+				unknownField.Bytes,
+				unknownField.Handles,
+			)
 		} else {
 			marshalEnvelopeAbsent(out, envelopeOffset)
 		}
@@ -1366,6 +1393,8 @@ func (m mTable) unmarshal(ctx MarshalerContext, in *decoder, offset int, v unsaf
 		ordinal  uint64 = 1
 		index           = 0
 	)
+	// Only allocate an unknown data map if there is unknown data to store.
+	var unknown map[uint64]UnknownData
 	outOfLineOffset, err := in.newObject(int(maxOrdinal) * envelopeSize)
 	if err != nil {
 		return err
@@ -1380,13 +1409,18 @@ func (m mTable) unmarshal(ctx MarshalerContext, in *decoder, offset int, v unsaf
 				v.StructFieldOffset(m.presenceOffsets[index]).SetBool(true)
 			}
 		} else {
-			_, handles, err := unmarshalEnvelopeUnknown(in, envelopeOffset)
+			bytes, handles, err := unmarshalEnvelopeUnknown(in, envelopeOffset)
 			if err != nil {
 				return err
 			}
-			for i := range handles {
-				// Best effort.
-				_ = handleClose(&handles[i].Handle)
+			if len(bytes) > 0 || len(handles) > 0 {
+				if unknown == nil {
+					unknown = make(map[uint64]UnknownData)
+				}
+				unknown[ordinal] = UnknownData{
+					Bytes:   bytes,
+					Handles: handles,
+				}
 			}
 		}
 		ordinal++
@@ -1394,6 +1428,14 @@ func (m mTable) unmarshal(ctx MarshalerContext, in *decoder, offset int, v unsaf
 		if fieldKnown {
 			index++
 		}
+	}
+
+	// Passing a map that is nil as an interface{} will cause the nil to be
+	// written as an empty map instead. To avoid this, pass an untyped nil
+	if unknown == nil {
+		v.StructFieldOffset(unknownTableDataOffset).SetInterface(nil)
+	} else {
+		v.StructFieldOffset(unknownTableDataOffset).SetInterface(unknown)
 	}
 
 	return nil

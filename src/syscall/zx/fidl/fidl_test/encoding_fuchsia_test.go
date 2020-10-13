@@ -676,3 +676,48 @@ func TestBitsApi(t *testing.T) {
 		t.Errorf("Expected masked value: %b, got %b", bindingstest.FlexibleBitsOne, knownFlexible)
 	}
 }
+
+func TestTableApi(t *testing.T) {
+	var emptyTable bindingstest.SimpleTable
+	if emptyTable.HasUnknownData() {
+		t.Errorf("Expectd new table to have empty unknown data")
+	}
+
+	table := bindingstest.SimpleTable{
+		I_unknownData: map[uint64]fidl.UnknownData{
+			3: {
+				Bytes:   []byte{51},
+				Handles: []zx.HandleInfo{},
+			},
+		},
+	}
+
+	table.SetX(5)
+	if !table.HasX() {
+		t.Errorf("Expected X to be set")
+	}
+	if table.GetX() != 5 {
+		t.Errorf("Expected X value 5, got: %d", table.GetX())
+	}
+	if table.HasY() {
+		t.Errorf("Expected Y to be unset")
+	}
+	y := table.GetYWithDefault(13)
+	if y != 13 {
+		t.Errorf("Expected default Y value 13, got: %d", y)
+	}
+	if !table.HasUnknownData() {
+		t.Errorf("Expected table to have unknown data")
+	}
+	unknownData := table.GetUnknownData()
+	data, ok := unknownData[3]
+	if !ok {
+		t.Errorf("Expected table to have unknown ordinal 3")
+	}
+	if len(data.Bytes) != 1 || data.Bytes[0] != 51 {
+		t.Errorf("Expected unknown data to be [51], got: %v", data.Bytes)
+	}
+	if len(data.Handles) != 0 {
+		t.Errorf("Expected empty unknown handles")
+	}
+}

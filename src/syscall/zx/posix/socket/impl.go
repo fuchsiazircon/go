@@ -2726,17 +2726,36 @@ func ProviderInterfaceNameToIndexResultWithErr(err int32) ProviderInterfaceNameT
 
 // Ancillary data for sending datagram sockets.
 type SendControlData struct {
-	_ struct{} `fidl:"t" fidl_size_v1:"16" fidl_alignment_v1:"8"`
+	_             struct{} `fidl:"t" fidl_size_v1:"16" fidl_alignment_v1:"8"`
+	I_unknownData interface{}
+}
+
+func (u *SendControlData) HasUnknownData() bool {
+	return u.I_unknownData != nil
+}
+
+func (u *SendControlData) GetUnknownData() map[uint64]_bindings.UnknownData {
+	return u.I_unknownData.(map[uint64]_bindings.UnknownData)
 }
 
 // Ancillary data for received datagram sockets.
 type RecvControlData struct {
-	_ struct{} `fidl:"t" fidl_size_v1:"16" fidl_alignment_v1:"8"`
+	_             struct{} `fidl:"t" fidl_size_v1:"16" fidl_alignment_v1:"8"`
+	I_unknownData interface{}
+}
+
+func (u *RecvControlData) HasUnknownData() bool {
+	return u.I_unknownData != nil
+}
+
+func (u *RecvControlData) GetUnknownData() map[uint64]_bindings.UnknownData {
+	return u.I_unknownData.(map[uint64]_bindings.UnknownData)
 }
 
 // Holds information about an interface and its addresses.
 type InterfaceAddresses struct {
-	_ struct{} `fidl:"t" fidl_size_v1:"16" fidl_alignment_v1:"8"`
+	_             struct{} `fidl:"t" fidl_size_v1:"16" fidl_alignment_v1:"8"`
+	I_unknownData interface{}
 	// ID of the interface.
 	Id        uint64 `fidl_ordinal:"1"`
 	IdPresent bool
@@ -2846,6 +2865,14 @@ func (u *InterfaceAddresses) HasAddresses() bool {
 
 func (u *InterfaceAddresses) ClearAddresses() {
 	u.AddressesPresent = false
+}
+
+func (u *InterfaceAddresses) HasUnknownData() bool {
+	return u.I_unknownData != nil
+}
+
+func (u *InterfaceAddresses) GetUnknownData() map[uint64]_bindings.UnknownData {
+	return u.I_unknownData.(map[uint64]_bindings.UnknownData)
 }
 
 const (
