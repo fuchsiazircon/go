@@ -1116,7 +1116,12 @@ func (m mOptXUnion) unmarshal(ctx MarshalerContext, in *decoder, offset int, v u
 	return m.unmarshalWithOptSpecified(ctx, in, offset, v, m.typ)
 }
 
+// This assumes that I_unknownData in tables is always the first non-zero
+// sized member.
+const unknownTableDataOffset = 0
+
 type mTable struct {
+	typ             reflect.Type
 	fields          []mField
 	presenceOffsets []uintptr
 	ordinals        []uint64
@@ -1284,18 +1289,34 @@ func unmarshalEnvelope(ctx MarshalerContext, m Marshaler, in *decoder, offset in
 }
 
 func (m mTable) marshal(ctx MarshalerContext, v unsafevalue.Value, out *encoder, offset int) error {
-	// Determining max ordinal.
 	var (
 		maxOrdinal   uint64
 		numKnown     = len(m.ordinals)
 		fieldPresent = make([]bool, numKnown)
+		unknownData  map[uint64]UnknownData
 	)
+
+	rawUnknownData := v.StructFieldOffset(unknownTableDataOffset).Interface()
+	if rawUnknownData != nil {
+		var ok bool
+		unknownData, ok = rawUnknownData.(map[uint64]UnknownData)
+		if !ok {
+			return errorf("internal error (unexpected I_unknownData type {})", rawUnknownData)
+		}
+	}
+
+	// Determining max ordinal.
 	for index := 0; index < numKnown; index++ {
 		fieldPresent[index] = v.StructFieldOffset(m.presenceOffsets[index]).Bool()
 		if fieldPresent[index] {
 			if fieldOrdinal := m.ordinals[index]; maxOrdinal < fieldOrdinal {
 				maxOrdinal = fieldOrdinal
 			}
+		}
+	}
+	for unknownOrdinal := range unknownData {
+		if maxOrdinal < unknownOrdinal {
+			maxOrdinal = unknownOrdinal
 		}
 	}
 
@@ -1320,9 +1341,22 @@ func (m mTable) marshal(ctx MarshalerContext, v unsafevalue.Value, out *encoder,
 	for ordinal <= maxOrdinal {
 		fieldKnown := index < numKnown && ordinal == m.ordinals[index]
 		if fieldKnown && fieldPresent[index] {
-			if err := marshalEnvelopePresent(ctx, m.fields[index], v.StructFieldOffset(m.fields[index].offset), out, envelopeOffset); err != nil {
-				return err
+			if fieldPresent[index] {
+				if err := marshalEnvelopePresent(ctx, m.fields[index], v.StructFieldOffset(m.fields[index].offset), out, envelopeOffset); err != nil {
+					return err
+				}
+			} else {
+				// This else clause is redundant with the else clause in the top level if statement but
+				// saves a map lookup in the common case (all fields are known)
+				marshalEnvelopeAbsent(out, envelopeOffset)
 			}
+		} else if unknownField, ok := unknownData[ordinal]; ok {
+			marshalEnvelopeUnknown(
+				out,
+				envelopeOffset,
+				unknownField.Bytes,
+				unknownField.Handles,
+			)
 		} else {
 			marshalEnvelopeAbsent(out, envelopeOffset)
 		}
@@ -1362,9 +1396,10 @@ func (m mTable) unmarshal(ctx MarshalerContext, in *decoder, offset int, v unsaf
 
 	// Envelopes.
 	var (
-		numKnown        = len(m.ordinals)
-		ordinal  uint64 = 1
-		index           = 0
+		numKnown           = len(m.ordinals)
+		ordinal     uint64 = 1
+		index              = 0
+		unknownData map[uint64]UnknownData
 	)
 	outOfLineOffset, err := in.newObject(int(maxOrdinal) * envelopeSize)
 	if err != nil {
@@ -1380,13 +1415,19 @@ func (m mTable) unmarshal(ctx MarshalerContext, in *decoder, offset int, v unsaf
 				v.StructFieldOffset(m.presenceOffsets[index]).SetBool(true)
 			}
 		} else {
-			_, handles, err := unmarshalEnvelopeUnknown(in, envelopeOffset)
+			bytes, handles, err := unmarshalEnvelopeUnknown(in, envelopeOffset)
 			if err != nil {
 				return err
 			}
-			for i := range handles {
-				// Best effort.
-				_ = handleClose(&handles[i].Handle)
+			if len(bytes) > 0 || len(handles) > 0 {
+				if unknownData == nil {
+					unknownData = make(map[uint64]UnknownData)
+					v.StructFieldOffset(unknownTableDataOffset).SetInterface(unknownData)
+				}
+				unknownData[ordinal] = UnknownData{
+					Bytes:   bytes,
+					Handles: handles,
+				}
 			}
 		}
 		ordinal++
@@ -1395,7 +1436,6 @@ func (m mTable) unmarshal(ctx MarshalerContext, in *decoder, offset int, v unsaf
 			index++
 		}
 	}
-
 	return nil
 }
 

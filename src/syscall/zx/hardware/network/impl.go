@@ -702,23 +702,28 @@ type Info struct {
 	DescriptorVersion uint8 `fidl_offset_v1:"3"`
 	// Maximum number of items in Rx FIFO (per session).
 	// `rx_depth` is calculated based on the size of the actual backing hardware rx queue.
-	RxDepth uint32 `fidl_offset_v1:"4"`
+	RxDepth uint16 `fidl_offset_v1:"4"`
 	// Maximum number of items in Tx FIFO (per session).
 	// `tx_depth` is calculated based on the size of the actual backing hardware tx queue.
-	TxDepth uint32 `fidl_offset_v1:"8"`
+	TxDepth uint16 `fidl_offset_v1:"6"`
 	// Alignment requirement for buffers in the data VMO. All buffers in the data VMO *must* be
 	// aligned to `buffer_alignment` relative to the start of the VMO. `buffer_alignment == 0` is
 	// never reported.
-	BufferAlignment uint32 `fidl_offset_v1:"12"`
+	BufferAlignment uint32 `fidl_offset_v1:"8"`
 	// Maximum supported length of buffers in the data VMO, in bytes.
-	MaxBufferLength uint32 `fidl_offset_v1:"16"`
-	// The minimum RX buffer length for correct operation, in bytes.
-	MinRxBufferLength uint32 `fidl_offset_v1:"20"`
-	// The number of bytes the device requests be free as `head` space in a Tx buffer. Devices
-	// may choose to reject Tx buffers that do not satisfy this constraint.
+	MaxBufferLength uint32 `fidl_offset_v1:"12"`
+	// The minimum RX buffer length required for device.
+	MinRxBufferLength uint32 `fidl_offset_v1:"16"`
+	// The minimum TX buffer length required for the device.
+	//
+	// This value accounts only for TX payload length, `min_tx_buffer_head` and
+	// `min_tx_buffer_tail` are not part of this value.
+	//
+	// Clients must zero pad outgoing frames to meet the required minimum length.
+	MinTxBufferLength uint32 `fidl_offset_v1:"20"`
+	// The number of bytes the device requests be free as `head` space in a Tx buffer.
 	MinTxBufferHead uint16 `fidl_offset_v1:"24"`
-	// The amount of bytes the device requests be free as `tail` space in a Tx buffer. Devices
-	// may choose to reject Tx buffers that to not satisfy this constraint.
+	// The amount of bytes the device requests be free as `tail` space in a Tx buffer.
 	MinTxBufferTail uint16 `fidl_offset_v1:"26"`
 	// Supported Rx frame types on this device.
 	//
@@ -1052,7 +1057,8 @@ func DeviceOpenSessionResultWithErr(err int32) DeviceOpenSessionResult {
 
 // Dynamic device information.
 type Status struct {
-	_ struct{} `fidl:"t" fidl_size_v1:"16" fidl_alignment_v1:"8"`
+	_             struct{} `fidl:"t" fidl_size_v1:"16" fidl_alignment_v1:"8"`
+	I_unknownData interface{}
 	// Device status flags.
 	Flags        StatusFlags `fidl_ordinal:"1"`
 	FlagsPresent bool
@@ -1109,6 +1115,14 @@ func (u *Status) HasMtu() bool {
 
 func (u *Status) ClearMtu() {
 	u.MtuPresent = false
+}
+
+func (u *Status) HasUnknownData() bool {
+	return u.I_unknownData != nil
+}
+
+func (u *Status) GetUnknownData() map[uint64]_bindings.UnknownData {
+	return u.I_unknownData.(map[uint64]_bindings.UnknownData)
 }
 
 const (
@@ -1604,10 +1618,20 @@ func (p *SessionWithCtxInterface) Close(ctx_ _bindings.Context) error {
 }
 
 // Represents a session with a Network device.
+//
 // A session has a data plane and a control plane. The `Session` protocol represents the control
 // plane of the session and the FIFOs and VMOs exchanged during the
 // [`fuchsia.hardware.network/Device.OpenSession`] call are the data plane. Lifetime of the session
 // is controlled by a `Session` protocol handle. Sessions are always created in a paused state.
+//
+// The session will be closed with an error epitaph if an invalid buffer descriptor is sent over
+// either the Tx or Rx FIFOs. Invalid descriptors include:
+//    - Descriptor index larger than [`fuchsia.hardware.network/SessionInfo.descriptor_count`].
+//    - Descriptor chains larger than [`fuchsia.hardware.network/MAX_DESCRIPTOR_CHAIN`].
+//    - Rx buffers smaller than [`fuchsia.hardware.network/Info.min_rx_buffer_length`].
+//    - Tx buffers smaller than [`fuchsia.hardware.network/Info.min_tx_buffer_length`].
+//    - Tx buffers not respecting [`fuchsia.hardware.network/Info.min_tx_buffer_head`] or
+//    [`fuchsia.hardware.network/Info.min_tx_buffer_tail`].
 type SessionWithCtx interface {
 	// Pauses or unpauses reception of frames on this session.
 	SetPaused(ctx_ _bindings.Context, paused bool) error

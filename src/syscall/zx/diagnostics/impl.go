@@ -712,7 +712,8 @@ func TreeSelectorWithPropertySelector(propertySelector PropertySelector) TreeSel
 // Interest expresses the scope of clients' desired diagnostics data,
 // e.g. for filtering messages or controlling their generation.
 type Interest struct {
-	_ struct{} `fidl:"t" fidl_size_v1:"16" fidl_alignment_v1:"8"`
+	_             struct{} `fidl:"t" fidl_size_v1:"16" fidl_alignment_v1:"8"`
+	I_unknownData interface{}
 	// Minimum desired severity. Components should include records at or
 	// above this severity.
 	//
@@ -745,9 +746,18 @@ func (u *Interest) ClearMinSeverity() {
 	u.MinSeverityPresent = false
 }
 
+func (u *Interest) HasUnknownData() bool {
+	return u.I_unknownData != nil
+}
+
+func (u *Interest) GetUnknownData() map[uint64]_bindings.UnknownData {
+	return u.I_unknownData.(map[uint64]_bindings.UnknownData)
+}
+
 // Parameters needed to configure a stream of diagnostics information.
 type StreamParameters struct {
-	_ struct{} `fidl:"t" fidl_size_v1:"16" fidl_alignment_v1:"8"`
+	_             struct{} `fidl:"t" fidl_size_v1:"16" fidl_alignment_v1:"8"`
+	I_unknownData interface{}
 	// A [fuchsia.diagnostics/DataType] that specifies the diagnostics data type
 	// to stream to the client.
 	// NOTE: REQUIRED
@@ -900,6 +910,14 @@ func (u *StreamParameters) ClearBatchRetrievalTimeoutSeconds() {
 	u.BatchRetrievalTimeoutSecondsPresent = false
 }
 
+func (u *StreamParameters) HasUnknownData() bool {
+	return u.I_unknownData != nil
+}
+
+func (u *StreamParameters) GetUnknownData() map[uint64]_bindings.UnknownData {
+	return u.I_unknownData.(map[uint64]_bindings.UnknownData)
+}
+
 // Specifies a pattern of component relative monikers which
 // identify components being selected for.
 //
@@ -909,7 +927,8 @@ func (u *StreamParameters) ClearBatchRetrievalTimeoutSeconds() {
 // will match all echo.cmx instances running only in realms directly under hub, but none
 // nested further.
 type ComponentSelector struct {
-	_ struct{} `fidl:"t" fidl_size_v1:"16" fidl_alignment_v1:"8"`
+	_             struct{} `fidl:"t" fidl_size_v1:"16" fidl_alignment_v1:"8"`
+	I_unknownData interface{}
 	// Vector encoding the a pattern for monikers of components being selected for.
 	// These monikers are child-monikers relative to a "root" hierarchy that the archivist
 	// is aware of.
@@ -945,6 +964,14 @@ func (u *ComponentSelector) ClearMonikerSegments() {
 	u.MonikerSegmentsPresent = false
 }
 
+func (u *ComponentSelector) HasUnknownData() bool {
+	return u.I_unknownData != nil
+}
+
+func (u *ComponentSelector) GetUnknownData() map[uint64]_bindings.UnknownData {
+	return u.I_unknownData.(map[uint64]_bindings.UnknownData)
+}
+
 // Structured selector containing all required information for pattern-matching onto
 // string-named properties owned by nodes in a data hierarchy, where data hierarchies belong
 // to specific components.
@@ -959,7 +986,8 @@ func (u *ComponentSelector) ClearMonikerSegments() {
 //    Subtree selection:
 //         realm1/realm2/echo.cmx:root/active_users
 type Selector struct {
-	_ struct{} `fidl:"t" fidl_size_v1:"16" fidl_alignment_v1:"8"`
+	_             struct{} `fidl:"t" fidl_size_v1:"16" fidl_alignment_v1:"8"`
+	I_unknownData interface{}
 	// The selector defining a pattern of component monikers to match
 	// against.
 	ComponentSelector        ComponentSelector `fidl_ordinal:"1"`
@@ -1017,6 +1045,14 @@ func (u *Selector) HasTreeSelector() bool {
 
 func (u *Selector) ClearTreeSelector() {
 	u.TreeSelectorPresent = false
+}
+
+func (u *Selector) HasUnknownData() bool {
+	return u.I_unknownData != nil
+}
+
+func (u *Selector) GetUnknownData() map[uint64]_bindings.UnknownData {
+	return u.I_unknownData.(map[uint64]_bindings.UnknownData)
 }
 
 const (
