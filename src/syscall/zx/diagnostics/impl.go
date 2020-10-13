@@ -719,6 +719,7 @@ type Interest struct {
 	// The default is `INFO`.
 	MinSeverity        Severity `fidl_ordinal:"1"`
 	MinSeverityPresent bool
+	I_unknownData      interface{}
 }
 
 func (u *Interest) SetMinSeverity(minSeverity Severity) {
@@ -743,6 +744,14 @@ func (u *Interest) HasMinSeverity() bool {
 
 func (u *Interest) ClearMinSeverity() {
 	u.MinSeverityPresent = false
+}
+
+func (u *Interest) HasUnknownData() bool {
+	return u.I_unknownData != nil
+}
+
+func (u *Interest) GetUnknownData() map[uint64]_bindings.UnknownData {
+	return u.I_unknownData.(map[uint64]_bindings.UnknownData)
 }
 
 // Parameters needed to configure a stream of diagnostics information.
@@ -778,6 +787,7 @@ type StreamParameters struct {
 	// NOTE: OPTIONAL
 	BatchRetrievalTimeoutSeconds        int64 `fidl_ordinal:"5"`
 	BatchRetrievalTimeoutSecondsPresent bool
+	I_unknownData                       interface{}
 }
 
 func (u *StreamParameters) SetDataType(dataType DataType) {
@@ -900,6 +910,14 @@ func (u *StreamParameters) ClearBatchRetrievalTimeoutSeconds() {
 	u.BatchRetrievalTimeoutSecondsPresent = false
 }
 
+func (u *StreamParameters) HasUnknownData() bool {
+	return u.I_unknownData != nil
+}
+
+func (u *StreamParameters) GetUnknownData() map[uint64]_bindings.UnknownData {
+	return u.I_unknownData.(map[uint64]_bindings.UnknownData)
+}
+
 // Specifies a pattern of component relative monikers which
 // identify components being selected for.
 //
@@ -919,6 +937,7 @@ type ComponentSelector struct {
 	// the current selector.
 	MonikerSegments        []StringSelector `fidl_bounds:"25" fidl_ordinal:"1"`
 	MonikerSegmentsPresent bool
+	I_unknownData          interface{}
 }
 
 func (u *ComponentSelector) SetMonikerSegments(monikerSegments []StringSelector) {
@@ -945,6 +964,14 @@ func (u *ComponentSelector) ClearMonikerSegments() {
 	u.MonikerSegmentsPresent = false
 }
 
+func (u *ComponentSelector) HasUnknownData() bool {
+	return u.I_unknownData != nil
+}
+
+func (u *ComponentSelector) GetUnknownData() map[uint64]_bindings.UnknownData {
+	return u.I_unknownData.(map[uint64]_bindings.UnknownData)
+}
+
 // Structured selector containing all required information for pattern-matching onto
 // string-named properties owned by nodes in a data hierarchy, where data hierarchies belong
 // to specific components.
@@ -969,6 +996,7 @@ type Selector struct {
 	// `component_selector`.
 	TreeSelector        TreeSelector `fidl_ordinal:"2"`
 	TreeSelectorPresent bool
+	I_unknownData       interface{}
 }
 
 func (u *Selector) SetComponentSelector(componentSelector ComponentSelector) {
@@ -1017,6 +1045,14 @@ func (u *Selector) HasTreeSelector() bool {
 
 func (u *Selector) ClearTreeSelector() {
 	u.TreeSelectorPresent = false
+}
+
+func (u *Selector) HasUnknownData() bool {
+	return u.I_unknownData != nil
+}
+
+func (u *Selector) GetUnknownData() map[uint64]_bindings.UnknownData {
+	return u.I_unknownData.(map[uint64]_bindings.UnknownData)
 }
 
 const (

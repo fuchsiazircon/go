@@ -186,7 +186,16 @@ func LookupAdminSetDnsServersResultWithErr(err int32) LookupAdminSetDnsServersRe
 
 // Extra information about statically set DNS servers.
 type StaticDnsServerSource struct {
-	_ struct{} `fidl:"t" fidl_size_v1:"16" fidl_alignment_v1:"8"`
+	_             struct{} `fidl:"t" fidl_size_v1:"16" fidl_alignment_v1:"8"`
+	I_unknownData interface{}
+}
+
+func (u *StaticDnsServerSource) HasUnknownData() bool {
+	return u.I_unknownData != nil
+}
+
+func (u *StaticDnsServerSource) GetUnknownData() map[uint64]_bindings.UnknownData {
+	return u.I_unknownData.(map[uint64]_bindings.UnknownData)
 }
 
 // Extra information about DNS servers discovered through DHCPv4.
@@ -195,6 +204,7 @@ type DhcpDnsServerSource struct {
 	// The interface index over which this server was discovered.
 	SourceInterface        uint64 `fidl_ordinal:"1"`
 	SourceInterfacePresent bool
+	I_unknownData          interface{}
 }
 
 func (u *DhcpDnsServerSource) SetSourceInterface(sourceInterface uint64) {
@@ -221,12 +231,21 @@ func (u *DhcpDnsServerSource) ClearSourceInterface() {
 	u.SourceInterfacePresent = false
 }
 
+func (u *DhcpDnsServerSource) HasUnknownData() bool {
+	return u.I_unknownData != nil
+}
+
+func (u *DhcpDnsServerSource) GetUnknownData() map[uint64]_bindings.UnknownData {
+	return u.I_unknownData.(map[uint64]_bindings.UnknownData)
+}
+
 // Extra information about DNS servers discovered through NDP.
 type NdpDnsServerSource struct {
 	_ struct{} `fidl:"t" fidl_size_v1:"16" fidl_alignment_v1:"8"`
 	// The interface index over which this server was discovered.
 	SourceInterface        uint64 `fidl_ordinal:"1"`
 	SourceInterfacePresent bool
+	I_unknownData          interface{}
 }
 
 func (u *NdpDnsServerSource) SetSourceInterface(sourceInterface uint64) {
@@ -253,12 +272,21 @@ func (u *NdpDnsServerSource) ClearSourceInterface() {
 	u.SourceInterfacePresent = false
 }
 
+func (u *NdpDnsServerSource) HasUnknownData() bool {
+	return u.I_unknownData != nil
+}
+
+func (u *NdpDnsServerSource) GetUnknownData() map[uint64]_bindings.UnknownData {
+	return u.I_unknownData.(map[uint64]_bindings.UnknownData)
+}
+
 // Extra information about DNS servers discovered through DHCPv6.
 type Dhcpv6DnsServerSource struct {
 	_ struct{} `fidl:"t" fidl_size_v1:"16" fidl_alignment_v1:"8"`
 	// The interface index over which this server was discovered.
 	SourceInterface        uint64 `fidl_ordinal:"1"`
 	SourceInterfacePresent bool
+	I_unknownData          interface{}
 }
 
 func (u *Dhcpv6DnsServerSource) SetSourceInterface(sourceInterface uint64) {
@@ -285,6 +313,14 @@ func (u *Dhcpv6DnsServerSource) ClearSourceInterface() {
 	u.SourceInterfacePresent = false
 }
 
+func (u *Dhcpv6DnsServerSource) HasUnknownData() bool {
+	return u.I_unknownData != nil
+}
+
+func (u *Dhcpv6DnsServerSource) GetUnknownData() map[uint64]_bindings.UnknownData {
+	return u.I_unknownData.(map[uint64]_bindings.UnknownData)
+}
+
 // A DNS server configuration.
 type DnsServer struct {
 	_ struct{} `fidl:"t" fidl_size_v1:"16" fidl_alignment_v1:"8"`
@@ -295,6 +331,7 @@ type DnsServer struct {
 	// [`fuchsia.net.name/DnsServerSource.static_source`].
 	Source        DnsServerSource `fidl_ordinal:"2"`
 	SourcePresent bool
+	I_unknownData interface{}
 }
 
 func (u *DnsServer) SetAddress(address fuchsianet.SocketAddress) {
@@ -343,6 +380,14 @@ func (u *DnsServer) HasSource() bool {
 
 func (u *DnsServer) ClearSource() {
 	u.SourcePresent = false
+}
+
+func (u *DnsServer) HasUnknownData() bool {
+	return u.I_unknownData != nil
+}
+
+func (u *DnsServer) GetUnknownData() map[uint64]_bindings.UnknownData {
+	return u.I_unknownData.(map[uint64]_bindings.UnknownData)
 }
 
 const (

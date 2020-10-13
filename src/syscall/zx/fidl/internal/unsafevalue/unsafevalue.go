@@ -77,6 +77,9 @@ func (v Value) Bytes() []byte {
 func (v Value) HandleInfos() []zx.HandleInfo {
 	return *(*[]zx.HandleInfo)(v.data)
 }
+func (v Value) Interface() interface{} {
+	return *(*interface{})(v.data)
+}
 
 func (v Value) SetBool(b bool) {
 	*(*bool)(v.data) = b
@@ -119,6 +122,9 @@ func (v Value) SetBytes(b []byte) {
 }
 func (v Value) SetHandleInfos(h []zx.HandleInfo) {
 	*(*[]zx.HandleInfo)(v.data) = h
+}
+func (v Value) SetInterface(s interface{}) {
+	*(*interface{})(v.data) = s
 }
 
 func (v Value) SliceLen() int {
