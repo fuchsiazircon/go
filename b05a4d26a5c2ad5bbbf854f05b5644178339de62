@@ -18,6 +18,24 @@
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "c5e5cd4a_d521bea0",
+        "filename": "src/syscall/zx/fidl/internal/unsafevalue/unsafevalue.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 44750
+      },
+      "writtenOn": "2020-10-14T16:59:24Z",
+      "side": 1,
+      "message": "removed",
+      "parentUuid": "fc83d4da_a090621f",
+      "revId": "b05a4d26a5c2ad5bbbf854f05b5644178339de62",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "4aa89366_388b8d73",
@@ -31,6 +49,24 @@
       "writtenOn": "2020-10-13T19:37:50Z",
       "side": 1,
       "message": "Regardless of direction, these changes are better done in step 3 than here.",
+      "revId": "b05a4d26a5c2ad5bbbf854f05b5644178339de62",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0c14b22b_25ef7244",
+        "filename": "src/syscall/zx/fidl/types/types.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 44750
+      },
+      "writtenOn": "2020-10-14T16:59:24Z",
+      "side": 1,
+      "message": "removed",
+      "parentUuid": "4aa89366_388b8d73",
       "revId": "b05a4d26a5c2ad5bbbf854f05b5644178339de62",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
     }
