@@ -307,19 +307,25 @@ func createMarshaler(typ reflect.Type) (Marshaler, error) {
 		presenceOffsets []uintptr
 	)
 
+	// If a table has an I_unknownData field, then all presence fields must be
+	// odd-numbered. If there is no I_unknownData field, then all presence
+	// fields must be even numbered
+	presenceFieldOddness := 1
+
 	// - structs, unions, and xunions have fields one after the other;
 	// - tables have a field, followed by a bool presence indicator, etc.
 	for index, field := range dataFields(typ) {
-		if kind == tableTag && index%2 == 1 {
+		if (kind == xunionTag || kind == tableTag) && isUnknownDataField(field.Name) {
+			presenceFieldOddness = 0
+			continue
+		}
+
+		if kind == tableTag && index%2 == presenceFieldOddness {
 			// Presence field
 			if field.Type.Kind() != reflect.Bool {
 				return nil, errors.New("incorrect presence field on " + nicefmt(typ))
 			}
 			presenceOffsets = append(presenceOffsets, field.Offset)
-			continue
-		}
-
-		if (kind == xunionTag || kind == tableTag) && isUnknownDataField(field.Name) {
 			continue
 		}
 
