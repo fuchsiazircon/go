@@ -18,6 +18,75 @@
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
     },
     {
+      "unresolved": true,
+      "key": {
+        "uuid": "62863139_7050e48f",
+        "filename": "src/syscall/zx/fidl/encoding_new.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 1303,
+      "author": {
+        "id": 45797
+      },
+      "writtenOn": "2020-10-14T17:16:48Z",
+      "side": 1,
+      "message": "Can use errorf instead (from debug_util.go, which also provides sprintf)",
+      "range": {
+        "startLine": 1303,
+        "startChar": 8,
+        "endLine": 1303,
+        "endChar": 28
+      },
+      "revId": "32630178e5499f7e7533caf55860c677f2dd596b",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8ddbe5b0_0e178171",
+        "filename": "src/syscall/zx/fidl/encoding_new.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 1340,
+      "author": {
+        "id": 45797
+      },
+      "writtenOn": "2020-10-14T17:16:48Z",
+      "side": 1,
+      "message": "nit: \"unknownFieldOk\" would avoid confusion around isFieldUnkown not simply being the negation of isFieldKnown",
+      "range": {
+        "startLine": 1340,
+        "startChar": 16,
+        "endLine": 1340,
+        "endChar": 30
+      },
+      "revId": "32630178e5499f7e7533caf55860c677f2dd596b",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e8918186_b7baba64",
+        "filename": "src/syscall/zx/fidl/encoding_new.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 1415,
+      "author": {
+        "id": 45797
+      },
+      "writtenOn": "2020-10-14T17:16:48Z",
+      "side": 1,
+      "message": "`len(bytes) \u003e 0 || len(handles) \u003e 0` ?\nIt couldn\u0027t be a valid FIDL message with zero bytes and nonzero handles, but we might as well avoid leaking the handles if someone sends this.",
+      "range": {
+        "startLine": 1415,
+        "startChar": 6,
+        "endLine": 1415,
+        "endChar": 20
+      },
+      "revId": "32630178e5499f7e7533caf55860c677f2dd596b",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
       "unresolved": false,
       "key": {
         "uuid": "6dd8e0ae_688cbe8b",
