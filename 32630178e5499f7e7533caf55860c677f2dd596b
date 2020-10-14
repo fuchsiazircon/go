@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ddcaa6be_90a07b34",
+        "filename": "src/syscall/zx/fidl/encoding_new.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 1300,
+      "author": {
+        "id": 44750
+      },
+      "writtenOn": "2020-10-14T17:15:24Z",
+      "side": 1,
+      "message": "an example demonstrating this: https://play.golang.org/p/ZdCz_VMtaDT",
+      "revId": "32630178e5499f7e7533caf55860c677f2dd596b",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6dd8e0ae_688cbe8b",
+        "filename": "src/syscall/zx/fidl/encoding_new.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 1432,
+      "author": {
+        "id": 44750
+      },
+      "writtenOn": "2020-10-14T17:15:24Z",
+      "side": 1,
+      "message": "didn\u0027t reproduce this in a go playground, but i suspect it\u0027s analogous to the separate nil handling in unmarshal.\n\nwhen just using `v.StructFieldOffset(m.unknownDataOffset).SetInterface(unknown)`, the actual value always becomes an empty map, which makes GIDL tests fail (the expected values all use nil)",
+      "revId": "32630178e5499f7e7533caf55860c677f2dd596b",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    }
+  ]
+}
