@@ -1,0 +1,186 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e242c70b_1ef6f172",
+        "filename": "regen-fidl",
+        "patchSetId": 3
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 31168
+      },
+      "writtenOn": "2020-10-14T21:47:08Z",
+      "side": 1,
+      "message": "Our fx workflow changes so much, that every time this script is used it has to be updated... Thanks for keeping it alive!",
+      "revId": "47bb713c693529fc957722a5cb7542d17bfa6129",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "66ca2b4d_96b77be3",
+        "filename": "src/syscall/zx/fidl/encoding_new.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 323,
+      "author": {
+        "id": 31168
+      },
+      "writtenOn": "2020-10-14T21:47:08Z",
+      "side": 1,
+      "message": "This will now ignore `I_unknownData` for all types, which is fine. Just noting the difference from only skipping it for union \u0026 tables.",
+      "revId": "47bb713c693529fc957722a5cb7542d17bfa6129",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "23995eab_42ecd38b",
+        "filename": "src/syscall/zx/fidl/encoding_new.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 1291,
+      "author": {
+        "id": 31168
+      },
+      "writtenOn": "2020-10-14T21:47:08Z",
+      "side": 1,
+      "message": "This comment should move down to 1306",
+      "revId": "47bb713c693529fc957722a5cb7542d17bfa6129",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6c1d4e1b_acd70d7f",
+        "filename": "src/syscall/zx/fidl/encoding_new.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 1299,
+      "author": {
+        "id": 31168
+      },
+      "writtenOn": "2020-10-14T21:47:08Z",
+      "side": 1,
+      "message": "Would it be maybe clearer to write this as\n\n```\nvar unknownData map[uint64]UnknownData // maybe even as part of the var block?\n\nif rawUnknownData :\u003d v.StructFieldOffset(m.unknownDataOffset).Interface(); rawUnknownData !\u003d nil {\n\tvar ok bool\n\tunknownData, ok \u003d rawUnknownData.(map[uint64]UnknownData)\n\tif !ok {\n\t\treturn errorf(\"internal error (unexpected I_unknownData type {})\", rawUnknownData)\n\t}\n}\n```\n\nFurthermore, with this structure you can then do the loop on 1314-1318 only on non-nil unknownData values, and therefore avoid extra work when this map is nil (the common case).",
+      "revId": "47bb713c693529fc957722a5cb7542d17bfa6129",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a9631bd5_aa9502ea",
+        "filename": "src/syscall/zx/fidl/encoding_new.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 1341,
+      "author": {
+        "id": 31168
+      },
+      "writtenOn": "2020-10-14T21:47:08Z",
+      "side": 1,
+      "message": "Maybe an overkill but structuring this as\n```\nif fieldKnown {\n    if fieldPresent[index] {\n        ...\n    } else {\n        ...\n    }\n} else if unknownField, ok :\u003d unknownData[ordinal]; ok {\n    ...\n} else {\n    ...\n}\n```\nwould save a map lookup when all fields are known (common case)",
+      "revId": "47bb713c693529fc957722a5cb7542d17bfa6129",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bfeb2bd9_7186ac96",
+        "filename": "src/syscall/zx/fidl/encoding_new.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 1396,
+      "author": {
+        "id": 31168
+      },
+      "writtenOn": "2020-10-14T21:47:08Z",
+      "side": 1,
+      "message": "let\u0027s use a consistent name with above `unknownData` or maybe `unknownDataMap` everywhere",
+      "range": {
+        "startLine": 1396,
+        "startChar": 5,
+        "endLine": 1396,
+        "endChar": 12
+      },
+      "revId": "47bb713c693529fc957722a5cb7542d17bfa6129",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fef32cf6_01189fbf",
+        "filename": "src/syscall/zx/fidl/encoding_new.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 1396,
+      "author": {
+        "id": 31168
+      },
+      "writtenOn": "2020-10-14T21:47:08Z",
+      "side": 1,
+      "message": "move in the var block above, I think you can omit the comment",
+      "revId": "47bb713c693529fc957722a5cb7542d17bfa6129",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "65c8e711_df13da1c",
+        "filename": "src/syscall/zx/fidl/encoding_new.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 1415,
+      "author": {
+        "id": 31168
+      },
+      "writtenOn": "2020-10-14T21:47:08Z",
+      "side": 1,
+      "message": "I don\u0027t think you need to check that because it will always be 8 bytes or greates",
+      "range": {
+        "startLine": 1415,
+        "startChar": 6,
+        "endLine": 1415,
+        "endChar": 20
+      },
+      "revId": "47bb713c693529fc957722a5cb7542d17bfa6129",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "aa47ec38_e85a6fa6",
+        "filename": "src/syscall/zx/fidl/encoding_new.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 1417,
+      "author": {
+        "id": 31168
+      },
+      "writtenOn": "2020-10-14T21:47:08Z",
+      "side": 1,
+      "message": "Because a map is a reference type, I _think_ you can `v.StructFieldOffset(m.unknownDataOffset).SetInterface(unknown)` here and then update the map. this saves a conditional below",
+      "revId": "47bb713c693529fc957722a5cb7542d17bfa6129",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ba807cf7_699a5722",
+        "filename": "src/syscall/zx/fidl/encoding_new.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 1435,
+      "author": {
+        "id": 31168
+      },
+      "writtenOn": "2020-10-14T21:47:08Z",
+      "side": 1,
+      "message": "I think we can safely omit this write because we are instantiating the type, and it\u0027s default value is already nil",
+      "revId": "47bb713c693529fc957722a5cb7542d17bfa6129",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    }
+  ]
+}
