@@ -4,6 +4,8 @@
 
 package fidl
 
+import "syscall/zx"
+
 // Enum is implemented by any value that is a FIDL enum.
 //
 // During code generation, `fidlgen_go` ensures that all domain types generated
@@ -33,4 +35,10 @@ type Bits interface {
 
 	// GetUnknownBits returns a uint64 containing only the unknown bits
 	GetUnknownBits() uint64
+}
+
+// UnknownData represents the raw bytes and handles of an unknown payload
+type UnknownData struct {
+	Bytes   []byte
+	Handles []zx.HandleInfo
 }
