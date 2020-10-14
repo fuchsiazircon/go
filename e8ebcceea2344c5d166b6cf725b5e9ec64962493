@@ -16,6 +16,24 @@
       "message": "doh this actually needed to be in step 1 since it is referenced in the codegen (in GetUnknownData)",
       "revId": "e8ebcceea2344c5d166b6cf725b5e9ec64962493",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "54e8a28b_218159da",
+        "filename": "src/syscall/zx/fidl/types.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 40,
+      "author": {
+        "id": 31168
+      },
+      "writtenOn": "2020-10-14T21:56:02Z",
+      "side": 1,
+      "message": "sorry!!!",
+      "parentUuid": "95f080fe_ac633c7c",
+      "revId": "e8ebcceea2344c5d166b6cf725b5e9ec64962493",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
     }
   ]
 }
