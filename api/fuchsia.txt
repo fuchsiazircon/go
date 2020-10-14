@@ -1093,6 +1093,9 @@ pkg syscall/zx/fidl, type ServiceRequest interface, Name() string
 pkg syscall/zx/fidl, type ServiceRequest interface, ToChannel() zx.Channel
 pkg syscall/zx/fidl, type Stub interface { Dispatch }
 pkg syscall/zx/fidl, type Stub interface, Dispatch(DispatchArgs) (Message, bool, error)
+pkg syscall/zx/fidl, type UnknownData struct
+pkg syscall/zx/fidl, type UnknownData struct, Bytes []uint8
+pkg syscall/zx/fidl, type UnknownData struct, Handles []zx.HandleInfo
 pkg syscall/zx/fidl, type ValidationError interface { Code, Error }
 pkg syscall/zx/fidl, type ValidationError interface, Code() ErrorCode
 pkg syscall/zx/fidl, type ValidationError interface, Error() string
