@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5b6d5313_28b22169",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 44361
+      },
+      "writtenOn": "2020-10-16T22:00:41Z",
+      "side": 1,
+      "message": "I forgot to upload this, which is why you needed to add these targets to the allow list. We can back that out now.",
+      "revId": "a53830ed35554e3a54fd49ec5de85971b5de6380",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    }
+  ]
+}
