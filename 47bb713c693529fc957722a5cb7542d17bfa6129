@@ -52,6 +52,24 @@
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "7a1dd7f2_00c8571d",
+        "filename": "src/syscall/zx/fidl/encoding_new.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 1291,
+      "author": {
+        "id": 44750
+      },
+      "writtenOn": "2020-10-16T18:31:19Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "23995eab_42ecd38b",
+      "revId": "47bb713c693529fc957722a5cb7542d17bfa6129",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "6c1d4e1b_acd70d7f",
@@ -69,6 +87,24 @@
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "85b737e6_1ebf68cb",
+        "filename": "src/syscall/zx/fidl/encoding_new.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 1299,
+      "author": {
+        "id": 44750
+      },
+      "writtenOn": "2020-10-16T18:31:19Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "6c1d4e1b_acd70d7f",
+      "revId": "47bb713c693529fc957722a5cb7542d17bfa6129",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "a9631bd5_aa9502ea",
@@ -82,6 +118,24 @@
       "writtenOn": "2020-10-14T21:47:08Z",
       "side": 1,
       "message": "Maybe an overkill but structuring this as\n```\nif fieldKnown {\n    if fieldPresent[index] {\n        ...\n    } else {\n        ...\n    }\n} else if unknownField, ok :\u003d unknownData[ordinal]; ok {\n    ...\n} else {\n    ...\n}\n```\nwould save a map lookup when all fields are known (common case)",
+      "revId": "47bb713c693529fc957722a5cb7542d17bfa6129",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6245609d_4c0c938d",
+        "filename": "src/syscall/zx/fidl/encoding_new.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 1341,
+      "author": {
+        "id": 44750
+      },
+      "writtenOn": "2020-10-16T18:31:19Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a9631bd5_aa9502ea",
       "revId": "47bb713c693529fc957722a5cb7542d17bfa6129",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
     },
@@ -126,6 +180,48 @@
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "2cb2f0ef_19ccbe38",
+        "filename": "src/syscall/zx/fidl/encoding_new.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 1396,
+      "author": {
+        "id": 44750
+      },
+      "writtenOn": "2020-10-16T18:31:19Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "fef32cf6_01189fbf",
+      "revId": "47bb713c693529fc957722a5cb7542d17bfa6129",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "54849fce_f5b6c343",
+        "filename": "src/syscall/zx/fidl/encoding_new.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 1396,
+      "author": {
+        "id": 44750
+      },
+      "writtenOn": "2020-10-16T18:31:19Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "bfeb2bd9_7186ac96",
+      "range": {
+        "startLine": 1396,
+        "startChar": 5,
+        "endLine": 1396,
+        "endChar": 12
+      },
+      "revId": "47bb713c693529fc957722a5cb7542d17bfa6129",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "65c8e711_df13da1c",
@@ -139,6 +235,30 @@
       "writtenOn": "2020-10-14T21:47:08Z",
       "side": 1,
       "message": "I don\u0027t think you need to check that because it will always be 8 bytes or greates",
+      "range": {
+        "startLine": 1415,
+        "startChar": 6,
+        "endLine": 1415,
+        "endChar": 20
+      },
+      "revId": "47bb713c693529fc957722a5cb7542d17bfa6129",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "99cd23e5_3dbd5182",
+        "filename": "src/syscall/zx/fidl/encoding_new.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 1415,
+      "author": {
+        "id": 44750
+      },
+      "writtenOn": "2020-10-16T18:31:19Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "65c8e711_df13da1c",
       "range": {
         "startLine": 1415,
         "startChar": 6,
@@ -166,6 +286,24 @@
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "aa10619c_d87493e9",
+        "filename": "src/syscall/zx/fidl/encoding_new.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 1417,
+      "author": {
+        "id": 44750
+      },
+      "writtenOn": "2020-10-16T18:31:19Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "aa47ec38_e85a6fa6",
+      "revId": "47bb713c693529fc957722a5cb7542d17bfa6129",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "ba807cf7_699a5722",
@@ -179,6 +317,24 @@
       "writtenOn": "2020-10-14T21:47:08Z",
       "side": 1,
       "message": "I think we can safely omit this write because we are instantiating the type, and it\u0027s default value is already nil",
+      "revId": "47bb713c693529fc957722a5cb7542d17bfa6129",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d14abd48_d7491562",
+        "filename": "src/syscall/zx/fidl/encoding_new.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 1435,
+      "author": {
+        "id": 44750
+      },
+      "writtenOn": "2020-10-16T18:31:19Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ba807cf7_699a5722",
       "revId": "47bb713c693529fc957722a5cb7542d17bfa6129",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
     }
