@@ -7,6 +7,9 @@ import("//build/go/go_library.gni")
 
 go_library("makefuchsia_lib") {
   name = "makefuchsia"
+  sources = [
+    "makefuchsia.go",
+  ]
 }
 
 go_binary("makefuchsia") {
