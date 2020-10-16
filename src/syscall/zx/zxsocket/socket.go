@@ -24,11 +24,12 @@ import (
 
 // These constants mirror those defined in fdio/private-socket.h.
 const (
-	SignalIncoming      = zx.SignalUser0
-	SignalOutgoing      = zx.SignalUser1
-	SignalConnected     = zx.SignalUser3
-	SignalShutdownRead  = zx.SignalUser4
-	SignalShutdownWrite = zx.SignalUser5
+	SignalIncoming          = zx.SignalUser0
+	SignalOutgoing          = zx.SignalUser1
+	SignalConnected         = zx.SignalUser3
+	SignalShutdownRead      = zx.SignalUser4
+	SignalShutdownWrite     = zx.SignalUser5
+	SignalConnectionTimeout = zx.SignalUser6
 )
 
 var _ Socket = (*DatagramSocket)(nil)
