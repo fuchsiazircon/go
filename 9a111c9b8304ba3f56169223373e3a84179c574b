@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3864df2e_afbc0f8f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 31168
+      },
+      "writtenOn": "2020-10-19T04:08:51Z",
+      "side": 1,
+      "message": "two small things that can be tweaked in this CL or later",
+      "revId": "9a111c9b8304ba3f56169223373e3a84179c574b",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5b204a09_0c977037",
+        "filename": "src/syscall/zx/fidl/encoding_new.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 1317,
+      "author": {
+        "id": 31168
+      },
+      "writtenOn": "2020-10-19T04:08:51Z",
+      "side": 1,
+      "message": "I was suggesting moving this to line 1305 since if rawUnknownData is nil, we do not need to iterate. It\u0027s a small thing.",
+      "revId": "9a111c9b8304ba3f56169223373e3a84179c574b",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    }
+  ]
+}
