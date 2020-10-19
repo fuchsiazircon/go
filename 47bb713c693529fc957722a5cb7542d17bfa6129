@@ -317,6 +317,30 @@
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "a304d15e_f477c8ac",
+        "filename": "src/syscall/zx/fidl/encoding_new.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 1415,
+      "author": {
+        "id": 31168
+      },
+      "writtenOn": "2020-10-19T15:17:36Z",
+      "side": 1,
+      "message": "Ah. It\u0027s the first time we\u0027re using this that way from looking at the file. It\u0027d be more Go-ish to return an explicit `ok` boolean as 3rd argument (bytes, handles, ok, err) and use that as an indication of presence of an envelope.\n\nBut then again, that would add more conditionals on two layers, and this code should be fast, so this LGTM.\n\nThanks for taking a look at it!",
+      "parentUuid": "c9ab37b5_bcd9076f",
+      "range": {
+        "startLine": 1415,
+        "startChar": 6,
+        "endLine": 1415,
+        "endChar": 20
+      },
+      "revId": "47bb713c693529fc957722a5cb7542d17bfa6129",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "aa47ec38_e85a6fa6",
