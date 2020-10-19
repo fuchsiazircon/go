@@ -33,6 +33,24 @@
       "message": "I was suggesting moving this to line 1305 since if rawUnknownData is nil, we do not need to iterate. It\u0027s a small thing.",
       "revId": "9a111c9b8304ba3f56169223373e3a84179c574b",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "898dc4e0_4340782b",
+        "filename": "src/syscall/zx/fidl/encoding_new.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 1317,
+      "author": {
+        "id": 44750
+      },
+      "writtenOn": "2020-10-19T13:10:25Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "5b204a09_0c977037",
+      "revId": "9a111c9b8304ba3f56169223373e3a84179c574b",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
     }
   ]
 }

@@ -293,6 +293,30 @@
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "c9ab37b5_bcd9076f",
+        "filename": "src/syscall/zx/fidl/encoding_new.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 1415,
+      "author": {
+        "id": 44750
+      },
+      "writtenOn": "2020-10-19T13:10:25Z",
+      "side": 1,
+      "message": "whoops, forgot to update this comment! the if statement needs to be there because the unknown envelope could be absent. lmk if you think there\u0027s a cleaner way to structure this",
+      "parentUuid": "f95a22ed_b16eba39",
+      "range": {
+        "startLine": 1415,
+        "startChar": 6,
+        "endLine": 1415,
+        "endChar": 20
+      },
+      "revId": "47bb713c693529fc957722a5cb7542d17bfa6129",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "aa47ec38_e85a6fa6",
