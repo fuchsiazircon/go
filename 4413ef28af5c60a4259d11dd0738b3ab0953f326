@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "407da72c_4b964e5c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 30935
+      },
+      "writtenOn": "2020-10-20T19:20:34Z",
+      "side": 1,
+      "message": "Is this signal important for Go\u0027s FDIO implementation? Do we need changes here that mirror the changes in fdio in fxrev.dev/437660?",
+      "revId": "4413ef28af5c60a4259d11dd0738b3ab0953f326",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    }
+  ]
+}
