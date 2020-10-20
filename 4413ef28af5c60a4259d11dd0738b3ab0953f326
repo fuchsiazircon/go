@@ -16,6 +16,41 @@
       "message": "Is this signal important for Go\u0027s FDIO implementation? Do we need changes here that mirror the changes in fdio in fxrev.dev/437660?",
       "revId": "4413ef28af5c60a4259d11dd0738b3ab0953f326",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6a9eef1a_9925aed8",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 43888
+      },
+      "writtenOn": "2020-10-20T19:28:27Z",
+      "side": 1,
+      "message": "Yes, this change is required for fxrev.dev/437660. The fuchsia_posix_socket.go changes there, refers to this signal definition.\n\nI had mentioned about this review in a comment in fxrev.dev/437660, but did not refer to that in here, sorry about that.",
+      "parentUuid": "407da72c_4b964e5c",
+      "revId": "4413ef28af5c60a4259d11dd0738b3ab0953f326",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c6424291_3fe987cd",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 43888
+      },
+      "writtenOn": "2020-10-20T19:28:27Z",
+      "side": 1,
+      "message": "thanks for the review",
+      "revId": "4413ef28af5c60a4259d11dd0738b3ab0953f326",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
     }
   ]
 }
