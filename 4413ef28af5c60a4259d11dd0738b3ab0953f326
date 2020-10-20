@@ -51,6 +51,24 @@
       "message": "thanks for the review",
       "revId": "4413ef28af5c60a4259d11dd0738b3ab0953f326",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7ce559f3_c2651c76",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 30935
+      },
+      "writtenOn": "2020-10-20T19:29:55Z",
+      "side": 1,
+      "message": "That\u0027s not what I meant.\n\nDo we need to _check_ for this signal in this repository? In other words, does the bug you are fixing in fdio also exist in Go? Go does not use fdio; it has its own implementation.",
+      "parentUuid": "6a9eef1a_9925aed8",
+      "revId": "4413ef28af5c60a4259d11dd0738b3ab0953f326",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
     }
   ]
 }
