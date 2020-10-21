@@ -87,6 +87,24 @@
       "parentUuid": "7ce559f3_c2651c76",
       "revId": "4413ef28af5c60a4259d11dd0738b3ab0953f326",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "36817f34_29071298",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 30935
+      },
+      "writtenOn": "2020-10-21T12:33:54Z",
+      "side": 1,
+      "message": "Minor amendment: go\u0027s tests _do_ run against fuchsia: https://fuchsia.googlesource.com/third_party/go/+/3a62f87/BUILD.gn#64\n\nThough some are disabled (for example we don\u0027t support deadlines properly).",
+      "parentUuid": "bcf7f2b9_959ef9b7",
+      "revId": "4413ef28af5c60a4259d11dd0738b3ab0953f326",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
     }
   ]
 }
