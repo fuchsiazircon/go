@@ -105,6 +105,24 @@
       "parentUuid": "bcf7f2b9_959ef9b7",
       "revId": "4413ef28af5c60a4259d11dd0738b3ab0953f326",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5f2b2f0c_42efe2a1",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 43888
+      },
+      "writtenOn": "2020-10-21T18:41:53Z",
+      "side": 1,
+      "message": "thanks, is there a bug for tracking such failures with the Go fuchsia layer ?\nI can raise one if not. \nAnd is there a plan to support Go applications on Fuchsia ? \nAs I mentioned, there are surely some pieces missing when compared to FDIO.",
+      "parentUuid": "36817f34_29071298",
+      "revId": "4413ef28af5c60a4259d11dd0738b3ab0953f326",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
     }
   ]
 }
