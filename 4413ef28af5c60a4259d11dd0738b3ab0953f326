@@ -69,6 +69,24 @@
       "parentUuid": "6a9eef1a_9925aed8",
       "revId": "4413ef28af5c60a4259d11dd0738b3ab0953f326",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bcf7f2b9_959ef9b7",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 43888
+      },
+      "writtenOn": "2020-10-21T08:48:47Z",
+      "side": 1,
+      "message": "\"Go does not use fdio; it has its own implementation.\"\nthanks for letting me know about this.\nLooks like the GO runtime on Fuchsia is missing some or many fixes to FDIO.\nAnd the gotests within third_party/go/ are not running against Fuchsia.\n\nAs one example, spent some time on running a go test to check for ECONNRESET to be received when a TCP connection that is blocked on a socket read() receives a TCP RST.\n\nhttps://fuchsia-review.googlesource.com/c/fuchsia/+/441737\nHad to make few additional changes to third_party/go/ to support SO_LINGER.\n\nOn Linux, read fails with \u0027connection reset by peer\u0027 as expected, but not with Fuchsia, we do not get any error. On Linux most of the calls returns error directly from the linux system call.\n\nThe Fuchsia failure seems to be because:\nhttps://source.corp.google.com/fuchsia/third_party/go/src/syscall/zx/zxsocket/socket.go;rcl\u003d6c375c99407bccf54bf0802dbe389d0691bb0c32;l\u003d495 which invokes zircon socket Read() and if asked to wait, invokes zxwait.Wait() ... I believe the returned error is processed by https://source.corp.google.com/fuchsia/third_party/go/src/syscall/syscall_fuchsia.go;rcl\u003d6c375c99407bccf54bf0802dbe389d0691bb0c32;l\u003d332\nam seeing zx.ErrPeerClosed \u003d\u003d\u003e io.EOF \u003d\u003d\u003e (err \u003d nil) in this code path, causing the behavioral change.",
+      "parentUuid": "7ce559f3_c2651c76",
+      "revId": "4413ef28af5c60a4259d11dd0738b3ab0953f326",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
     }
   ]
 }
