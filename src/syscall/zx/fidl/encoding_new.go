@@ -280,14 +280,14 @@ func matchesWireFormatLayout(marshaler Marshaler, typ reflect.Type) bool {
 	case mEmptyStruct:
 		// Note: empty struct is 0 or 1 bytes at different times in go.
 		return false
-	case mHandle:
+	case mHandle, mInterface:
 		// Note: In the future, we might instead consider treating handles
 		// like uint32 and decoding in a subsequent step.
 		return false
 	case mXUnion, mOptXUnion, mTable, mVector, mOptVector, mString, mOptString, mPointer:
 		return false
 	default:
-		panic("unhandledType " + reflect.TypeOf(marshaler).Name())
+		panic("unhandledType " + reflect.TypeOf(marshaler).Name() + " for " + typ.String())
 	}
 }
 
