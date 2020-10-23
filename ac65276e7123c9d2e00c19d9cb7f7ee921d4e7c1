@@ -22,6 +22,23 @@
       },
       "revId": "ac65276e7123c9d2e00c19d9cb7f7ee921d4e7c1",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "bbdad39a_dad73d28",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 31168
+      },
+      "writtenOn": "2020-10-23T15:46:30Z",
+      "side": 1,
+      "message": "ugh, we have no tests for that, shameful 😞\n\nI\u0027ll follow up with GIDL conformance tests, so we can land that as is.",
+      "revId": "ac65276e7123c9d2e00c19d9cb7f7ee921d4e7c1",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
     }
   ]
 }
