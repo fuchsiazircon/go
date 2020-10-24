@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "16db7abc_dcb0a444",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5100
+      },
+      "writtenOn": "2020-10-24T15:36:13Z",
+      "side": 1,
+      "message": "Woohoo! Go is where this rename is most needed",
+      "revId": "046fcdde70ebc11eb1ed051a6ddd82d4640bde06",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "382299bc_58d3db82",
+        "filename": "src/syscall/zx/fidl/encoding_new.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 2505,
+      "author": {
+        "id": 5100
+      },
+      "writtenOn": "2020-10-24T15:36:13Z",
+      "side": 1,
+      "message": "Should this also be \"ProtocolRequest\" (along with the type itself)",
+      "range": {
+        "startLine": 2505,
+        "startChar": 22,
+        "endLine": 2505,
+        "endChar": 38
+      },
+      "revId": "046fcdde70ebc11eb1ed051a6ddd82d4640bde06",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    }
+  ]
+}
