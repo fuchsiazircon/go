@@ -280,7 +280,7 @@ func matchesWireFormatLayout(marshaler Marshaler, typ reflect.Type) bool {
 	case mEmptyStruct:
 		// Note: empty struct is 0 or 1 bytes at different times in go.
 		return false
-	case mHandle, mInterface:
+	case mHandle, mProtocol:
 		// Note: In the future, we might instead consider treating handles
 		// like uint32 and decoding in a subsequent step.
 		return false
@@ -604,7 +604,7 @@ func createMarshalerForField(typ reflect.Type, bounds bounds, handleRights zx.Ri
 
 	if typ.ConvertibleTo(proxyType) || typ.ConvertibleTo(interfaceRequestType) {
 		nullable, _ := bounds.pop()
-		return mInterface{
+		return mProtocol{
 			nullable: nullable != 0,
 			rights:   ProtocolRights,
 			subtype:  zx.ObjectTypeChannel}, nil
@@ -2499,23 +2499,23 @@ func (m mHandle) unmarshal(ctx MarshalerContext, in *decoder, offset int, v unsa
 	}
 }
 
-// An interface is represented by a Proxy, whose first field is
-// a zx.Channel, and we can just marshal that. Same goes for an
-// interface request, which is just an InterfaceRequest whose
-// first field is a zx.Channel.
-type mInterface mHandle
+// mProtocol marshals FIDL protocols' client and server ends. A client end
+// (a.k.a "a protocol") is represented by a `Proxy`, whose first field is a
+// `zx.Channel`. Similarly, a server end (a.k.a. "a protocol request") is
+// represented by an `InterfaceRequest` whose first field is a `zx.Channel`.
+type mProtocol mHandle
 
-func (m mInterface) getMarshalSize(ctx MarshalerContext) int {
+func (m mProtocol) getMarshalSize(ctx MarshalerContext) int {
 	return mHandle(m).getMarshalSize(ctx)
 }
-func (m mInterface) getUnmarshalSize(ctx MarshalerContext) int {
+func (m mProtocol) getUnmarshalSize(ctx MarshalerContext) int {
 	return mHandle(m).getUnmarshalSize(ctx)
 }
 
-func (m mInterface) marshal(ctx MarshalerContext, v unsafevalue.Value, out *encoder, offset int) error {
+func (m mProtocol) marshal(ctx MarshalerContext, v unsafevalue.Value, out *encoder, offset int) error {
 	return mHandle(m).marshal(ctx, v.StructFieldOffset(0), out, offset)
 }
 
-func (m mInterface) unmarshal(ctx MarshalerContext, in *decoder, offset int, v unsafevalue.Value) error {
+func (m mProtocol) unmarshal(ctx MarshalerContext, in *decoder, offset int, v unsafevalue.Value) error {
 	return mHandle(m).unmarshal(ctx, in, offset, v.StructFieldOffset(0))
 }
