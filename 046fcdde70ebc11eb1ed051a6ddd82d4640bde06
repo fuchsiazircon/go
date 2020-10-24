@@ -39,6 +39,30 @@
       },
       "revId": "046fcdde70ebc11eb1ed051a6ddd82d4640bde06",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b626c8c7_46934084",
+        "filename": "src/syscall/zx/fidl/encoding_new.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 2505,
+      "author": {
+        "id": 31168
+      },
+      "writtenOn": "2020-10-24T17:08:21Z",
+      "side": 1,
+      "message": "For sure, I want to do that in another CL because it requires soft transitioning, and various method renames (e.g. `NewEchoWithCtxInterfaceRequest`).\n\nName wise, I\u0027m thinking `ClientEnd` and `ServerEnd` rather than `Proxy` or `InterfaceRequest`. But I have to check that these names are appropriate.",
+      "parentUuid": "382299bc_58d3db82",
+      "range": {
+        "startLine": 2505,
+        "startChar": 22,
+        "endLine": 2505,
+        "endChar": 38
+      },
+      "revId": "046fcdde70ebc11eb1ed051a6ddd82d4640bde06",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
     }
   ]
 }
