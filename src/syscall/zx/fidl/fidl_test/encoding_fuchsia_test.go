@@ -645,6 +645,56 @@ func TestFailuresUnmarshalNoHandles(t *testing.T) {
 	}
 }
 
+// TODO(https://fxbug.dev/62647): Move to GIDL once we support protocol handles.
+func TestConformanceClientEnd(t *testing.T) {
+	successCase{
+		name:    "handles-clientend",
+		context: testCtx,
+		input: &bindingstest.HasClientEnd{
+			ClientEnd: bindingstest.ExampleProtocolWithCtxInterface(fidl.ChannelProxy{
+				Channel: zx.Channel(0x44332211),
+			}),
+		},
+		bytes: []byte{
+			0xff, 0xff, 0xff, 0xff, // handle present
+			0x00, 0x00, 0x00, 0x00, // padding
+		},
+		handleInfos: []zx.HandleInfo{
+			{
+				Handle: zx.Handle(0x44332211),
+				Rights: fidl.ProtocolRights,
+				Type:   zx.ObjectTypeChannel,
+			},
+		},
+		checkRights: true,
+	}.check(t)
+}
+
+// TODO(https://fxbug.dev/62647): Move to GIDL once we support protocol handles.
+func TestConformanceServerEnd(t *testing.T) {
+	successCase{
+		name:    "handles-serverend",
+		context: testCtx,
+		input: &bindingstest.HasServerEnd{
+			ServerEnd: bindingstest.ExampleProtocolWithCtxInterfaceRequest(fidl.InterfaceRequest{
+				Channel: zx.Channel(0x44332211),
+			}),
+		},
+		bytes: []byte{
+			0xff, 0xff, 0xff, 0xff, // handle present
+			0x00, 0x00, 0x00, 0x00, // padding
+		},
+		handleInfos: []zx.HandleInfo{
+			{
+				Handle: zx.Handle(0x44332211),
+				Rights: fidl.ProtocolRights,
+				Type:   zx.ObjectTypeChannel,
+			},
+		},
+		checkRights: true,
+	}.check(t)
+}
+
 func TestBitsApi(t *testing.T) {
 	raw := uint32(0b110101)
 

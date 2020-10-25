@@ -222,6 +222,16 @@ protocol Test1 {
     EchoHandleRights(zx.handle:<PORT, 7> h) -> (uint32 rights);
 };
 
+protocol ExampleProtocol {};
+
+resource struct HasClientEnd {
+    ExampleProtocol client_end;
+};
+
+resource struct HasServerEnd {
+    request<ExampleProtocol> server_end;
+};
+
 resource struct TestInterface1 {
     Test1 a;
     Test1? b;

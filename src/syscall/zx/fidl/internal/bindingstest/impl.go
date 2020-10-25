@@ -538,6 +538,28 @@ func (msg *TestHandle2) Marshaler() _bindings.Marshaler {
 	return _mTestHandle2
 }
 
+type HasClientEnd struct {
+	_         struct{}                        `fidl:"s" fidl_size_v1:"4" fidl_alignment_v1:"4"`
+	ClientEnd ExampleProtocolWithCtxInterface `fidl_offset_v1:"0" fidl_handle_subtype:"4"`
+}
+
+var _mHasClientEnd = _bindings.CreateLazyMarshaler(HasClientEnd{})
+
+func (msg *HasClientEnd) Marshaler() _bindings.Marshaler {
+	return _mHasClientEnd
+}
+
+type HasServerEnd struct {
+	_         struct{}                               `fidl:"s" fidl_size_v1:"4" fidl_alignment_v1:"4"`
+	ServerEnd ExampleProtocolWithCtxInterfaceRequest `fidl_offset_v1:"0" fidl_handle_subtype:"4" fidl_bounds:"0"`
+}
+
+var _mHasServerEnd = _bindings.CreateLazyMarshaler(HasServerEnd{})
+
+func (msg *HasServerEnd) Marshaler() _bindings.Marshaler {
+	return _mHasServerEnd
+}
+
 type TestInterface1 struct {
 	_ struct{}                     `fidl:"s" fidl_size_v1:"16" fidl_alignment_v1:"4"`
 	A Test1WithCtxInterface        `fidl_offset_v1:"0" fidl_handle_subtype:"4"`
@@ -1537,6 +1559,32 @@ func (p *Test1EventProxy) Surprise(foo string) error {
 	}
 	return ((*_bindings.ChannelProxy)(p)).Send(Test1SurpriseOrdinal, event_)
 }
+
+type ExampleProtocolWithCtxInterface _bindings.ChannelProxy
+
+type ExampleProtocolWithCtx interface {
+}
+
+type ExampleProtocolWithCtxTransitionalBase struct{}
+
+type ExampleProtocolWithCtxInterfaceRequest _bindings.InterfaceRequest
+
+func NewExampleProtocolWithCtxInterfaceRequest() (ExampleProtocolWithCtxInterfaceRequest, *ExampleProtocolWithCtxInterface, error) {
+	req, cli, err := _bindings.NewInterfaceRequest()
+	return ExampleProtocolWithCtxInterfaceRequest(req), (*ExampleProtocolWithCtxInterface)(cli), err
+}
+
+type ExampleProtocolWithCtxStub struct {
+	Impl ExampleProtocolWithCtx
+}
+
+func (s_ *ExampleProtocolWithCtxStub) Dispatch(args_ _bindings.DispatchArgs) (_bindings.Message, bool, error) {
+	switch args_.Ordinal {
+	}
+	return nil, false, _bindings.ErrUnknownOrdinal
+}
+
+type ExampleProtocolEventProxy _bindings.ChannelProxy
 
 type EthernetDeviceWithCtxInterface _bindings.ChannelProxy
 
