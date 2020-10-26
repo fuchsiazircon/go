@@ -99,6 +99,24 @@
       "parentUuid": "ac9a8c69_35e582de",
       "revId": "c2f17d038144af4b78f7c1ad0838746f1e6e5d88",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5bbe775a_85791dd0",
+        "filename": "src/syscall/zx/fidl/internal/bindingstest/test.test.fidl",
+        "patchSetId": 1
+      },
+      "lineNbr": 225,
+      "author": {
+        "id": 31168
+      },
+      "writtenOn": "2020-10-26T16:18:28Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ea4c528c_967d2f7e",
+      "revId": "c2f17d038144af4b78f7c1ad0838746f1e6e5d88",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
     }
   ]
 }
