@@ -24,6 +24,30 @@
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "25198610_665dae93",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 31168
+      },
+      "writtenOn": "2020-10-26T16:08:10Z",
+      "side": 1,
+      "message": "I\u0027ll let you determine that. I prefer simply referencing this CL.",
+      "parentUuid": "abb90e95_e1529c9c",
+      "range": {
+        "startLine": 15,
+        "startChar": 0,
+        "endLine": 15,
+        "endChar": 3
+      },
+      "revId": "c2f17d038144af4b78f7c1ad0838746f1e6e5d88",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "8096963e_1c7e556a",
@@ -37,6 +61,24 @@
       "writtenOn": "2020-10-26T15:54:55Z",
       "side": 1,
       "message": "the bug we saw in fxbug.dev/62636 didn\u0027t involve structs; it had the request in the function arguments. I assume you verified that the internals are the same, but we should call out that we\u0027re not testing exactly the same case.",
+      "revId": "c2f17d038144af4b78f7c1ad0838746f1e6e5d88",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ac9a8c69_35e582de",
+        "filename": "src/syscall/zx/fidl/internal/bindingstest/test.test.fidl",
+        "patchSetId": 1
+      },
+      "lineNbr": 225,
+      "author": {
+        "id": 31168
+      },
+      "writtenOn": "2020-10-26T16:08:10Z",
+      "side": 1,
+      "message": "it\u0027s the same issue, yes\n\nI can add details in the bug if you want?\n\nIt doesn\u0027t make sense to add a comment here because function arguments are represented as structs, sot it would feel out of place to re-state that.",
+      "parentUuid": "8096963e_1c7e556a",
       "revId": "c2f17d038144af4b78f7c1ad0838746f1e6e5d88",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
     }
