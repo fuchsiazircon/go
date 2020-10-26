@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "abb90e95_e1529c9c",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 30935
+      },
+      "writtenOn": "2020-10-26T15:54:55Z",
+      "side": 1,
+      "message": "should this one be Fixed?",
+      "range": {
+        "startLine": 15,
+        "startChar": 0,
+        "endLine": 15,
+        "endChar": 3
+      },
+      "revId": "c2f17d038144af4b78f7c1ad0838746f1e6e5d88",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8096963e_1c7e556a",
+        "filename": "src/syscall/zx/fidl/internal/bindingstest/test.test.fidl",
+        "patchSetId": 1
+      },
+      "lineNbr": 225,
+      "author": {
+        "id": 30935
+      },
+      "writtenOn": "2020-10-26T15:54:55Z",
+      "side": 1,
+      "message": "the bug we saw in fxbug.dev/62636 didn\u0027t involve structs; it had the request in the function arguments. I assume you verified that the internals are the same, but we should call out that we\u0027re not testing exactly the same case.",
+      "revId": "c2f17d038144af4b78f7c1ad0838746f1e6e5d88",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    }
+  ]
+}
