@@ -81,6 +81,24 @@
       "parentUuid": "8096963e_1c7e556a",
       "revId": "c2f17d038144af4b78f7c1ad0838746f1e6e5d88",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ea4c528c_967d2f7e",
+        "filename": "src/syscall/zx/fidl/internal/bindingstest/test.test.fidl",
+        "patchSetId": 1
+      },
+      "lineNbr": 225,
+      "author": {
+        "id": 30935
+      },
+      "writtenOn": "2020-10-26T16:10:50Z",
+      "side": 1,
+      "message": "I was thinking it\u0027d be in the commit message.",
+      "parentUuid": "ac9a8c69_35e582de",
+      "revId": "c2f17d038144af4b78f7c1ad0838746f1e6e5d88",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
     }
   ]
 }
