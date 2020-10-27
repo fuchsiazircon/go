@@ -1,0 +1,90 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a0d55b70_dbb9d0fb",
+        "filename": "src/syscall/zx/fidl/ctx_and_header.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 5345
+      },
+      "writtenOn": "2020-10-27T18:02:11Z",
+      "side": 1,
+      "message": "Delete no longer accurate comment",
+      "range": {
+        "startLine": 11,
+        "startChar": 0,
+        "endLine": 13,
+        "endChar": 0
+      },
+      "revId": "e708fb8231197c7b6e2dea6480094c6b1c8ce09c",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "75752e92_e95f9998",
+        "filename": "src/syscall/zx/fidl/ctx_and_header.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 5345
+      },
+      "writtenOn": "2020-10-27T18:02:11Z",
+      "side": 1,
+      "message": "nit: maybe this should be something like newCtxWithFlowId() that would eventually take a flow id argument but right now just sets the bool",
+      "range": {
+        "startLine": 19,
+        "startChar": 5,
+        "endLine": 19,
+        "endChar": 11
+      },
+      "revId": "e708fb8231197c7b6e2dea6480094c6b1c8ce09c",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "05f616c7_088e998d",
+        "filename": "src/syscall/zx/fidl/fidl_test/encoding_fuchsia_test.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 45,
+      "author": {
+        "id": 5345
+      },
+      "writtenOn": "2020-10-27T18:02:11Z",
+      "side": 1,
+      "message": "nit: make the flag bits non-zero as is in the previous test?",
+      "range": {
+        "startLine": 45,
+        "startChar": 8,
+        "endLine": 45,
+        "endChar": 19
+      },
+      "revId": "e708fb8231197c7b6e2dea6480094c6b1c8ce09c",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c175b166_0140b914",
+        "filename": "src/syscall/zx/fidl/fidl_test/encoding_fuchsia_test.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 48,
+      "author": {
+        "id": 5345
+      },
+      "writtenOn": "2020-10-27T18:02:11Z",
+      "side": 1,
+      "message": "should there be a flow id here? Doesn\u0027t fidl.Unmarshall try to unmarshall the whole message?",
+      "revId": "e708fb8231197c7b6e2dea6480094c6b1c8ce09c",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    }
+  ]
+}
