@@ -123,6 +123,24 @@
       "parentUuid": "36817f34_29071298",
       "revId": "4413ef28af5c60a4259d11dd0738b3ab0953f326",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a877b63d_2af35ede",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 30935
+      },
+      "writtenOn": "2020-11-03T18:25:04Z",
+      "side": 1,
+      "message": "netstack is a Go application on Fuchsia, and we have on occasion used more of the standard library than we do now. If possible, we should get test coverage by leveraging the standard library tests.\n\nThe closest bug I could find is fxbug.dev/26919.",
+      "parentUuid": "5f2b2f0c_42efe2a1",
+      "revId": "4413ef28af5c60a4259d11dd0738b3ab0953f326",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
     }
   ]
 }
