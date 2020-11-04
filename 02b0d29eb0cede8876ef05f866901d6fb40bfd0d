@@ -16,6 +16,41 @@
       "message": "Devon, any ideas on how to ensure these are the right size? The C11 spec looks like:\n\nstruct timespec {\n  time_t tv_sec;\n  long tv_sec;\n}",
       "revId": "02b0d29eb0cede8876ef05f866901d6fb40bfd0d",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a2ccd5c0_14cd939d",
+        "filename": "src/runtime/os_fuchsia.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 484,
+      "author": {
+        "id": 30867
+      },
+      "writtenOn": "2020-11-04T23:22:20Z",
+      "side": 1,
+      "message": "No, not practically. This is a hard problem to solve both from a C perspective and from an \"our implementation of Go isn\u0027t perfect\" perspective.\n\nThe requirement C11 places on `time_t` is that \"The range and precision of times representable ... [is] implementation defined.\" Without being able to use cgo, we can\u0027t really make guarantees about `time_t`. (However, this is no worse than the libfdio struct dependencies we already have.) In particular, there\u0027s also no requirement placed on the signedness of `time_t` (because of the statement before) despite 7.27.1p4 informing that the \"whole seconds\" value should be \u003e\u003d 0. Anyway, even if we don\u0027t have to be portable, C makes it tough for us to lean on the implementation to be stable.\n\nThere\u0027s also the issue of expressing a dependency on a C header, which is a Go problem in general.\n\nAnyway, our libc apparently typedefs `time_t` to `long`, so `tv_sec` looks good.",
+      "parentUuid": "68a5ed4d_95514454",
+      "revId": "02b0d29eb0cede8876ef05f866901d6fb40bfd0d",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "eb5f60a9_03cc090d",
+        "filename": "src/runtime/os_fuchsia.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 485,
+      "author": {
+        "id": 30867
+      },
+      "writtenOn": "2020-11-04T23:22:20Z",
+      "side": 1,
+      "message": "`tv_nsec` is defined to be a `long` which should be `int64` on all the platforms we support.",
+      "revId": "02b0d29eb0cede8876ef05f866901d6fb40bfd0d",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
     }
   ]
 }
