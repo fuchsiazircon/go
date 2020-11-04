@@ -481,10 +481,11 @@ func nanotime1() int64 {
 //go:linkname time_now time.now
 //go:nosplit
 func time_now() (sec int64, nsec int32, mono int64) {
-	const ZX_CLOCK_UTC = 1
-	var x int64
-	sys_clock_get(ZX_CLOCK_UTC, &x)
-	return x / 1e9, int32(x % 1e9), nanotime()
+	var timespec, err = GetUtcTime()
+	if err != 0 {
+		panic("failed to get UTC time")
+	}
+	return timespec.tv_sec, timespec.tv_nsec, nanotime()
 }
 
 func unixnanotime() int64 {
