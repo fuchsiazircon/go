@@ -8,6 +8,7 @@
 #include <lib/fdio/namespace.h>
 #include <pthread.h>
 #include <stdlib.h>
+#include <time.h>
 #include <zircon/process.h>
 #include <zircon/processargs.h>
 #include <zircon/threads.h>
@@ -80,4 +81,11 @@ void x_cgo_get_thread_self_handle(zx_handle_t* h) {
   // N.B.: libc currently (and probably always will) share the same type for
   // C11 threads and pthreads.
   *h = thrd_get_zx_handle(pthread_self());
+}
+
+int x_cgo_timespec_get(struct timespec* ts) {
+  if (timespec_get(ts, TIME_UTC) != TIME_UTC) {
+    return 1;
+  }
+  return 0;
 }
