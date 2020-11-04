@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "68a5ed4d_95514454",
+        "filename": "src/runtime/os_fuchsia.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 484,
+      "author": {
+        "id": 44361
+      },
+      "writtenOn": "2020-11-04T23:05:52Z",
+      "side": 1,
+      "message": "Devon, any ideas on how to ensure these are the right size? The C11 spec looks like:\n\nstruct timespec {\n  time_t tv_sec;\n  long tv_sec;\n}",
+      "revId": "02b0d29eb0cede8876ef05f866901d6fb40bfd0d",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    }
+  ]
+}
