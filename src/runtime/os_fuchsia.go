@@ -253,6 +253,7 @@ func parseRootNS() {
 var (
 	_cgo_get_initial_handles    unsafe.Pointer
 	_cgo_get_thread_self_handle unsafe.Pointer
+	_cgo_timespec_get           unsafe.Pointer
 )
 
 //go:nosplit
@@ -478,13 +479,20 @@ func nanotime1() int64 {
 	return sys_clock_get_monotonic()
 }
 
+// Should match timespec from libc time.h
+type timespec struct {
+	tv_sec  int64
+	tv_nsec int32
+}
+
 //go:linkname time_now time.now
 //go:nosplit
 func time_now() (sec int64, nsec int32, mono int64) {
-	const ZX_CLOCK_UTC = 1
-	var x int64
-	sys_clock_get(ZX_CLOCK_UTC, &x)
-	return x / 1e9, int32(x % 1e9), nanotime()
+	var ts timespec
+	if asmcgocall(_cgo_timespec_get, unsafe.Pointer(&ts)) != 0 {
+		panic("failed to get UTC time")
+	}
+	return ts.tv_sec, ts.tv_nsec, nanotime()
 }
 
 func unixnanotime() int64 {
