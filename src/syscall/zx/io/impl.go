@@ -176,9 +176,15 @@ var _ _bindings.Enum = SeekOrigin(0)
 type SeekOrigin uint32
 
 const (
-	SeekOriginStart   SeekOrigin = 0
+
+	// Seek from the start of the file.
+	SeekOriginStart SeekOrigin = 0
+
+	// Seek from the current position in the file.
 	SeekOriginCurrent SeekOrigin = 1
-	SeekOriginEnd     SeekOrigin = 2
+
+	// Seek from the end of the file.
+	SeekOriginEnd SeekOrigin = 2
 )
 
 func (_ SeekOrigin) I_EnumValues() []SeekOrigin {

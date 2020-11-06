@@ -2255,6 +2255,8 @@ pkg syscall/zx/io, type WatchedEvent struct
 pkg syscall/zx/io, type WatchedEvent struct, Event uint8
 pkg syscall/zx/io, type WatchedEvent struct, Len uint8
 pkg syscall/zx/io, type WatchedEvent struct, Name []uint8
+pkg syscall/zx/logger, const ComponentNamePlaceholderTag = "COMPONENT_NAME"
+pkg syscall/zx/logger, const ComponentNamePlaceholderTag string
 pkg syscall/zx/logger, const LogDumpLogsOrdinal = 5677235824019750106
 pkg syscall/zx/logger, const LogDumpLogsOrdinal uint64
 pkg syscall/zx/logger, const LogDumpLogsSafeOrdinal = 1505222195749004569
@@ -3545,12 +3547,6 @@ pkg syscall/zx/posix, method (Errno) I_EnumValues() []Errno
 pkg syscall/zx/posix, method (Errno) IsUnknown() bool
 pkg syscall/zx/posix, method (Errno) String() string
 pkg syscall/zx/posix, type Errno int32
-pkg syscall/zx/posix/socket, const BaseSocketBind2Ordinal = 9197974932656647351
-pkg syscall/zx/posix/socket, const BaseSocketBind2Ordinal uint64
-pkg syscall/zx/posix/socket, const BaseSocketBind2ResultErr = 2
-pkg syscall/zx/posix/socket, const BaseSocketBind2ResultErr ideal-int
-pkg syscall/zx/posix/socket, const BaseSocketBind2ResultResponse = 1
-pkg syscall/zx/posix/socket, const BaseSocketBind2ResultResponse ideal-int
 pkg syscall/zx/posix/socket, const BaseSocketBindOrdinal = 1118115255807776188
 pkg syscall/zx/posix/socket, const BaseSocketBindOrdinal uint64
 pkg syscall/zx/posix/socket, const BaseSocketBindResultErr = 2
@@ -3561,12 +3557,6 @@ pkg syscall/zx/posix/socket, const BaseSocketCloneOrdinal = 6512600400724287855
 pkg syscall/zx/posix/socket, const BaseSocketCloneOrdinal uint64
 pkg syscall/zx/posix/socket, const BaseSocketCloseOrdinal = 5983530995951066180
 pkg syscall/zx/posix/socket, const BaseSocketCloseOrdinal uint64
-pkg syscall/zx/posix/socket, const BaseSocketConnect2Ordinal = 1146432661059373772
-pkg syscall/zx/posix/socket, const BaseSocketConnect2Ordinal uint64
-pkg syscall/zx/posix/socket, const BaseSocketConnect2ResultErr = 2
-pkg syscall/zx/posix/socket, const BaseSocketConnect2ResultErr ideal-int
-pkg syscall/zx/posix/socket, const BaseSocketConnect2ResultResponse = 1
-pkg syscall/zx/posix/socket, const BaseSocketConnect2ResultResponse ideal-int
 pkg syscall/zx/posix/socket, const BaseSocketConnectOrdinal = 1705719532842400689
 pkg syscall/zx/posix/socket, const BaseSocketConnectOrdinal uint64
 pkg syscall/zx/posix/socket, const BaseSocketConnectResultErr = 2
@@ -3583,24 +3573,12 @@ pkg syscall/zx/posix/socket, const BaseSocketDisconnectResultResponse = 1
 pkg syscall/zx/posix/socket, const BaseSocketDisconnectResultResponse ideal-int
 pkg syscall/zx/posix/socket, const BaseSocketGetAttrOrdinal = 8689798978500614909
 pkg syscall/zx/posix/socket, const BaseSocketGetAttrOrdinal uint64
-pkg syscall/zx/posix/socket, const BaseSocketGetPeerName2Ordinal = 9074383226662875935
-pkg syscall/zx/posix/socket, const BaseSocketGetPeerName2Ordinal uint64
-pkg syscall/zx/posix/socket, const BaseSocketGetPeerName2ResultErr = 2
-pkg syscall/zx/posix/socket, const BaseSocketGetPeerName2ResultErr ideal-int
-pkg syscall/zx/posix/socket, const BaseSocketGetPeerName2ResultResponse = 1
-pkg syscall/zx/posix/socket, const BaseSocketGetPeerName2ResultResponse ideal-int
 pkg syscall/zx/posix/socket, const BaseSocketGetPeerNameOrdinal = 4614448585615564437
 pkg syscall/zx/posix/socket, const BaseSocketGetPeerNameOrdinal uint64
 pkg syscall/zx/posix/socket, const BaseSocketGetPeerNameResultErr = 2
 pkg syscall/zx/posix/socket, const BaseSocketGetPeerNameResultErr ideal-int
 pkg syscall/zx/posix/socket, const BaseSocketGetPeerNameResultResponse = 1
 pkg syscall/zx/posix/socket, const BaseSocketGetPeerNameResultResponse ideal-int
-pkg syscall/zx/posix/socket, const BaseSocketGetSockName2Ordinal = 8951648123632983667
-pkg syscall/zx/posix/socket, const BaseSocketGetSockName2Ordinal uint64
-pkg syscall/zx/posix/socket, const BaseSocketGetSockName2ResultErr = 2
-pkg syscall/zx/posix/socket, const BaseSocketGetSockName2ResultErr ideal-int
-pkg syscall/zx/posix/socket, const BaseSocketGetSockName2ResultResponse = 1
-pkg syscall/zx/posix/socket, const BaseSocketGetSockName2ResultResponse ideal-int
 pkg syscall/zx/posix/socket, const BaseSocketGetSockNameOrdinal = 4730495873806049181
 pkg syscall/zx/posix/socket, const BaseSocketGetSockNameOrdinal uint64
 pkg syscall/zx/posix/socket, const BaseSocketGetSockNameResultErr = 2
@@ -3629,16 +3607,12 @@ pkg syscall/zx/posix/socket, const BaseSocketSetSockOptResultResponse = 1
 pkg syscall/zx/posix/socket, const BaseSocketSetSockOptResultResponse ideal-int
 pkg syscall/zx/posix/socket, const BaseSocketSyncOrdinal = 1773723578397144345
 pkg syscall/zx/posix/socket, const BaseSocketSyncOrdinal uint64
-pkg syscall/zx/posix/socket, const DatagramSocketBind2Ordinal = 9197974932656647351
-pkg syscall/zx/posix/socket, const DatagramSocketBind2Ordinal uint64
 pkg syscall/zx/posix/socket, const DatagramSocketBindOrdinal = 1118115255807776188
 pkg syscall/zx/posix/socket, const DatagramSocketBindOrdinal uint64
 pkg syscall/zx/posix/socket, const DatagramSocketCloneOrdinal = 6512600400724287855
 pkg syscall/zx/posix/socket, const DatagramSocketCloneOrdinal uint64
 pkg syscall/zx/posix/socket, const DatagramSocketCloseOrdinal = 5983530995951066180
 pkg syscall/zx/posix/socket, const DatagramSocketCloseOrdinal uint64
-pkg syscall/zx/posix/socket, const DatagramSocketConnect2Ordinal = 1146432661059373772
-pkg syscall/zx/posix/socket, const DatagramSocketConnect2Ordinal uint64
 pkg syscall/zx/posix/socket, const DatagramSocketConnectOrdinal = 1705719532842400689
 pkg syscall/zx/posix/socket, const DatagramSocketConnectOrdinal uint64
 pkg syscall/zx/posix/socket, const DatagramSocketDescribeOrdinal = 1152055232528178848
@@ -3647,12 +3621,8 @@ pkg syscall/zx/posix/socket, const DatagramSocketDisconnectOrdinal = 23719695376
 pkg syscall/zx/posix/socket, const DatagramSocketDisconnectOrdinal uint64
 pkg syscall/zx/posix/socket, const DatagramSocketGetAttrOrdinal = 8689798978500614909
 pkg syscall/zx/posix/socket, const DatagramSocketGetAttrOrdinal uint64
-pkg syscall/zx/posix/socket, const DatagramSocketGetPeerName2Ordinal = 9074383226662875935
-pkg syscall/zx/posix/socket, const DatagramSocketGetPeerName2Ordinal uint64
 pkg syscall/zx/posix/socket, const DatagramSocketGetPeerNameOrdinal = 4614448585615564437
 pkg syscall/zx/posix/socket, const DatagramSocketGetPeerNameOrdinal uint64
-pkg syscall/zx/posix/socket, const DatagramSocketGetSockName2Ordinal = 8951648123632983667
-pkg syscall/zx/posix/socket, const DatagramSocketGetSockName2Ordinal uint64
 pkg syscall/zx/posix/socket, const DatagramSocketGetSockNameOrdinal = 4730495873806049181
 pkg syscall/zx/posix/socket, const DatagramSocketGetSockNameOrdinal uint64
 pkg syscall/zx/posix/socket, const DatagramSocketGetSockOptOrdinal = 7924918138357155140
@@ -3667,12 +3637,6 @@ pkg syscall/zx/posix/socket, const DatagramSocketProtocolIcmpEcho = 2
 pkg syscall/zx/posix/socket, const DatagramSocketProtocolIcmpEcho DatagramSocketProtocol
 pkg syscall/zx/posix/socket, const DatagramSocketProtocolUdp = 1
 pkg syscall/zx/posix/socket, const DatagramSocketProtocolUdp DatagramSocketProtocol
-pkg syscall/zx/posix/socket, const DatagramSocketRecvMsg2Ordinal = 1945882644002596140
-pkg syscall/zx/posix/socket, const DatagramSocketRecvMsg2Ordinal uint64
-pkg syscall/zx/posix/socket, const DatagramSocketRecvMsg2ResultErr = 2
-pkg syscall/zx/posix/socket, const DatagramSocketRecvMsg2ResultErr ideal-int
-pkg syscall/zx/posix/socket, const DatagramSocketRecvMsg2ResultResponse = 1
-pkg syscall/zx/posix/socket, const DatagramSocketRecvMsg2ResultResponse ideal-int
 pkg syscall/zx/posix/socket, const DatagramSocketRecvMsgOrdinal = 8165942820816825210
 pkg syscall/zx/posix/socket, const DatagramSocketRecvMsgOrdinal uint64
 pkg syscall/zx/posix/socket, const DatagramSocketRecvMsgResultErr = 2
@@ -3689,12 +3653,6 @@ pkg syscall/zx/posix/socket, const DatagramSocketSetAttrOrdinal = 47216734137768
 pkg syscall/zx/posix/socket, const DatagramSocketSetAttrOrdinal uint64
 pkg syscall/zx/posix/socket, const DatagramSocketSetSockOptOrdinal = 665529441061168881
 pkg syscall/zx/posix/socket, const DatagramSocketSetSockOptOrdinal uint64
-pkg syscall/zx/posix/socket, const DatagramSocketShutdown2Ordinal = 7446289768222241464
-pkg syscall/zx/posix/socket, const DatagramSocketShutdown2Ordinal uint64
-pkg syscall/zx/posix/socket, const DatagramSocketShutdown2ResultErr = 2
-pkg syscall/zx/posix/socket, const DatagramSocketShutdown2ResultErr ideal-int
-pkg syscall/zx/posix/socket, const DatagramSocketShutdown2ResultResponse = 1
-pkg syscall/zx/posix/socket, const DatagramSocketShutdown2ResultResponse ideal-int
 pkg syscall/zx/posix/socket, const DatagramSocketShutdownOrdinal = 4350574647411923264
 pkg syscall/zx/posix/socket, const DatagramSocketShutdownOrdinal uint64
 pkg syscall/zx/posix/socket, const DatagramSocketShutdownResultErr = 2
@@ -3751,28 +3709,18 @@ pkg syscall/zx/posix/socket, const ShutdownModeWrite = 2
 pkg syscall/zx/posix/socket, const ShutdownModeWrite ShutdownMode
 pkg syscall/zx/posix/socket, const ShutdownMode_Mask = 3
 pkg syscall/zx/posix/socket, const ShutdownMode_Mask ShutdownMode
-pkg syscall/zx/posix/socket, const StreamSocketAccept2Ordinal = 3712820282481341230
-pkg syscall/zx/posix/socket, const StreamSocketAccept2Ordinal uint64
-pkg syscall/zx/posix/socket, const StreamSocketAccept2ResultErr = 2
-pkg syscall/zx/posix/socket, const StreamSocketAccept2ResultErr ideal-int
-pkg syscall/zx/posix/socket, const StreamSocketAccept2ResultResponse = 1
-pkg syscall/zx/posix/socket, const StreamSocketAccept2ResultResponse ideal-int
 pkg syscall/zx/posix/socket, const StreamSocketAcceptOrdinal = 6536884020639482211
 pkg syscall/zx/posix/socket, const StreamSocketAcceptOrdinal uint64
 pkg syscall/zx/posix/socket, const StreamSocketAcceptResultErr = 2
 pkg syscall/zx/posix/socket, const StreamSocketAcceptResultErr ideal-int
 pkg syscall/zx/posix/socket, const StreamSocketAcceptResultResponse = 1
 pkg syscall/zx/posix/socket, const StreamSocketAcceptResultResponse ideal-int
-pkg syscall/zx/posix/socket, const StreamSocketBind2Ordinal = 9197974932656647351
-pkg syscall/zx/posix/socket, const StreamSocketBind2Ordinal uint64
 pkg syscall/zx/posix/socket, const StreamSocketBindOrdinal = 1118115255807776188
 pkg syscall/zx/posix/socket, const StreamSocketBindOrdinal uint64
 pkg syscall/zx/posix/socket, const StreamSocketCloneOrdinal = 6512600400724287855
 pkg syscall/zx/posix/socket, const StreamSocketCloneOrdinal uint64
 pkg syscall/zx/posix/socket, const StreamSocketCloseOrdinal = 5983530995951066180
 pkg syscall/zx/posix/socket, const StreamSocketCloseOrdinal uint64
-pkg syscall/zx/posix/socket, const StreamSocketConnect2Ordinal = 1146432661059373772
-pkg syscall/zx/posix/socket, const StreamSocketConnect2Ordinal uint64
 pkg syscall/zx/posix/socket, const StreamSocketConnectOrdinal = 1705719532842400689
 pkg syscall/zx/posix/socket, const StreamSocketConnectOrdinal uint64
 pkg syscall/zx/posix/socket, const StreamSocketDescribeOrdinal = 1152055232528178848
@@ -3781,12 +3729,8 @@ pkg syscall/zx/posix/socket, const StreamSocketDisconnectOrdinal = 2371969537656
 pkg syscall/zx/posix/socket, const StreamSocketDisconnectOrdinal uint64
 pkg syscall/zx/posix/socket, const StreamSocketGetAttrOrdinal = 8689798978500614909
 pkg syscall/zx/posix/socket, const StreamSocketGetAttrOrdinal uint64
-pkg syscall/zx/posix/socket, const StreamSocketGetPeerName2Ordinal = 9074383226662875935
-pkg syscall/zx/posix/socket, const StreamSocketGetPeerName2Ordinal uint64
 pkg syscall/zx/posix/socket, const StreamSocketGetPeerNameOrdinal = 4614448585615564437
 pkg syscall/zx/posix/socket, const StreamSocketGetPeerNameOrdinal uint64
-pkg syscall/zx/posix/socket, const StreamSocketGetSockName2Ordinal = 8951648123632983667
-pkg syscall/zx/posix/socket, const StreamSocketGetSockName2Ordinal uint64
 pkg syscall/zx/posix/socket, const StreamSocketGetSockNameOrdinal = 4730495873806049181
 pkg syscall/zx/posix/socket, const StreamSocketGetSockNameOrdinal uint64
 pkg syscall/zx/posix/socket, const StreamSocketGetSockOptOrdinal = 7924918138357155140
@@ -3811,36 +3755,24 @@ pkg syscall/zx/posix/socket, const StreamSocketSetSockOptOrdinal = 6655294410611
 pkg syscall/zx/posix/socket, const StreamSocketSetSockOptOrdinal uint64
 pkg syscall/zx/posix/socket, const StreamSocketSyncOrdinal = 1773723578397144345
 pkg syscall/zx/posix/socket, const StreamSocketSyncOrdinal uint64
-pkg syscall/zx/posix/socket, func BaseSocketBind2ResultWithErr(posix.Errno) BaseSocketBind2Result
-pkg syscall/zx/posix/socket, func BaseSocketBind2ResultWithResponse(BaseSocketBind2Response) BaseSocketBind2Result
 pkg syscall/zx/posix/socket, func BaseSocketBindResultWithErr(posix.Errno) BaseSocketBindResult
 pkg syscall/zx/posix/socket, func BaseSocketBindResultWithResponse(BaseSocketBindResponse) BaseSocketBindResult
-pkg syscall/zx/posix/socket, func BaseSocketConnect2ResultWithErr(posix.Errno) BaseSocketConnect2Result
-pkg syscall/zx/posix/socket, func BaseSocketConnect2ResultWithResponse(BaseSocketConnect2Response) BaseSocketConnect2Result
 pkg syscall/zx/posix/socket, func BaseSocketConnectResultWithErr(posix.Errno) BaseSocketConnectResult
 pkg syscall/zx/posix/socket, func BaseSocketConnectResultWithResponse(BaseSocketConnectResponse) BaseSocketConnectResult
 pkg syscall/zx/posix/socket, func BaseSocketDisconnectResultWithErr(posix.Errno) BaseSocketDisconnectResult
 pkg syscall/zx/posix/socket, func BaseSocketDisconnectResultWithResponse(BaseSocketDisconnectResponse) BaseSocketDisconnectResult
-pkg syscall/zx/posix/socket, func BaseSocketGetPeerName2ResultWithErr(posix.Errno) BaseSocketGetPeerName2Result
-pkg syscall/zx/posix/socket, func BaseSocketGetPeerName2ResultWithResponse(BaseSocketGetPeerName2Response) BaseSocketGetPeerName2Result
 pkg syscall/zx/posix/socket, func BaseSocketGetPeerNameResultWithErr(posix.Errno) BaseSocketGetPeerNameResult
 pkg syscall/zx/posix/socket, func BaseSocketGetPeerNameResultWithResponse(BaseSocketGetPeerNameResponse) BaseSocketGetPeerNameResult
-pkg syscall/zx/posix/socket, func BaseSocketGetSockName2ResultWithErr(posix.Errno) BaseSocketGetSockName2Result
-pkg syscall/zx/posix/socket, func BaseSocketGetSockName2ResultWithResponse(BaseSocketGetSockName2Response) BaseSocketGetSockName2Result
 pkg syscall/zx/posix/socket, func BaseSocketGetSockNameResultWithErr(posix.Errno) BaseSocketGetSockNameResult
 pkg syscall/zx/posix/socket, func BaseSocketGetSockNameResultWithResponse(BaseSocketGetSockNameResponse) BaseSocketGetSockNameResult
 pkg syscall/zx/posix/socket, func BaseSocketGetSockOptResultWithErr(posix.Errno) BaseSocketGetSockOptResult
 pkg syscall/zx/posix/socket, func BaseSocketGetSockOptResultWithResponse(BaseSocketGetSockOptResponse) BaseSocketGetSockOptResult
 pkg syscall/zx/posix/socket, func BaseSocketSetSockOptResultWithErr(posix.Errno) BaseSocketSetSockOptResult
 pkg syscall/zx/posix/socket, func BaseSocketSetSockOptResultWithResponse(BaseSocketSetSockOptResponse) BaseSocketSetSockOptResult
-pkg syscall/zx/posix/socket, func DatagramSocketRecvMsg2ResultWithErr(posix.Errno) DatagramSocketRecvMsg2Result
-pkg syscall/zx/posix/socket, func DatagramSocketRecvMsg2ResultWithResponse(DatagramSocketRecvMsg2Response) DatagramSocketRecvMsg2Result
 pkg syscall/zx/posix/socket, func DatagramSocketRecvMsgResultWithErr(posix.Errno) DatagramSocketRecvMsgResult
 pkg syscall/zx/posix/socket, func DatagramSocketRecvMsgResultWithResponse(DatagramSocketRecvMsgResponse) DatagramSocketRecvMsgResult
 pkg syscall/zx/posix/socket, func DatagramSocketSendMsgResultWithErr(posix.Errno) DatagramSocketSendMsgResult
 pkg syscall/zx/posix/socket, func DatagramSocketSendMsgResultWithResponse(DatagramSocketSendMsgResponse) DatagramSocketSendMsgResult
-pkg syscall/zx/posix/socket, func DatagramSocketShutdown2ResultWithErr(posix.Errno) DatagramSocketShutdown2Result
-pkg syscall/zx/posix/socket, func DatagramSocketShutdown2ResultWithResponse(DatagramSocketShutdown2Response) DatagramSocketShutdown2Result
 pkg syscall/zx/posix/socket, func DatagramSocketShutdownResultWithErr(posix.Errno) DatagramSocketShutdownResult
 pkg syscall/zx/posix/socket, func DatagramSocketShutdownResultWithResponse(DatagramSocketShutdownResponse) DatagramSocketShutdownResult
 pkg syscall/zx/posix/socket, func NewBaseSocketWithCtxInterfaceRequest() (BaseSocketWithCtxInterfaceRequest, *BaseSocketWithCtxInterface, error)
@@ -3855,27 +3787,15 @@ pkg syscall/zx/posix/socket, func ProviderInterfaceNameToIndexResultWithErr(int3
 pkg syscall/zx/posix/socket, func ProviderInterfaceNameToIndexResultWithResponse(ProviderInterfaceNameToIndexResponse) ProviderInterfaceNameToIndexResult
 pkg syscall/zx/posix/socket, func ProviderStreamSocketResultWithErr(posix.Errno) ProviderStreamSocketResult
 pkg syscall/zx/posix/socket, func ProviderStreamSocketResultWithResponse(ProviderStreamSocketResponse) ProviderStreamSocketResult
-pkg syscall/zx/posix/socket, func StreamSocketAccept2ResultWithErr(posix.Errno) StreamSocketAccept2Result
-pkg syscall/zx/posix/socket, func StreamSocketAccept2ResultWithResponse(StreamSocketAccept2Response) StreamSocketAccept2Result
 pkg syscall/zx/posix/socket, func StreamSocketAcceptResultWithErr(posix.Errno) StreamSocketAcceptResult
 pkg syscall/zx/posix/socket, func StreamSocketAcceptResultWithResponse(StreamSocketAcceptResponse) StreamSocketAcceptResult
 pkg syscall/zx/posix/socket, func StreamSocketListenResultWithErr(posix.Errno) StreamSocketListenResult
 pkg syscall/zx/posix/socket, func StreamSocketListenResultWithResponse(StreamSocketListenResponse) StreamSocketListenResult
-pkg syscall/zx/posix/socket, method (*BaseSocketBind2Response) Marshaler() fidl.Marshaler
-pkg syscall/zx/posix/socket, method (*BaseSocketBind2Result) Ordinal() uint64
-pkg syscall/zx/posix/socket, method (*BaseSocketBind2Result) SetErr(posix.Errno)
-pkg syscall/zx/posix/socket, method (*BaseSocketBind2Result) SetResponse(BaseSocketBind2Response)
-pkg syscall/zx/posix/socket, method (*BaseSocketBind2Result) Which() I_baseSocketBind2ResultTag
 pkg syscall/zx/posix/socket, method (*BaseSocketBindResponse) Marshaler() fidl.Marshaler
 pkg syscall/zx/posix/socket, method (*BaseSocketBindResult) Ordinal() uint64
 pkg syscall/zx/posix/socket, method (*BaseSocketBindResult) SetErr(posix.Errno)
 pkg syscall/zx/posix/socket, method (*BaseSocketBindResult) SetResponse(BaseSocketBindResponse)
 pkg syscall/zx/posix/socket, method (*BaseSocketBindResult) Which() I_baseSocketBindResultTag
-pkg syscall/zx/posix/socket, method (*BaseSocketConnect2Response) Marshaler() fidl.Marshaler
-pkg syscall/zx/posix/socket, method (*BaseSocketConnect2Result) Ordinal() uint64
-pkg syscall/zx/posix/socket, method (*BaseSocketConnect2Result) SetErr(posix.Errno)
-pkg syscall/zx/posix/socket, method (*BaseSocketConnect2Result) SetResponse(BaseSocketConnect2Response)
-pkg syscall/zx/posix/socket, method (*BaseSocketConnect2Result) Which() I_baseSocketConnect2ResultTag
 pkg syscall/zx/posix/socket, method (*BaseSocketConnectResponse) Marshaler() fidl.Marshaler
 pkg syscall/zx/posix/socket, method (*BaseSocketConnectResult) Ordinal() uint64
 pkg syscall/zx/posix/socket, method (*BaseSocketConnectResult) SetErr(posix.Errno)
@@ -3888,21 +3808,11 @@ pkg syscall/zx/posix/socket, method (*BaseSocketDisconnectResult) SetResponse(Ba
 pkg syscall/zx/posix/socket, method (*BaseSocketDisconnectResult) Which() I_baseSocketDisconnectResultTag
 pkg syscall/zx/posix/socket, method (*BaseSocketEventProxy) Handle() *zx.Handle
 pkg syscall/zx/posix/socket, method (*BaseSocketEventProxy) OnOpen(int32, *io.NodeInfo) error
-pkg syscall/zx/posix/socket, method (*BaseSocketGetPeerName2Response) Marshaler() fidl.Marshaler
-pkg syscall/zx/posix/socket, method (*BaseSocketGetPeerName2Result) Ordinal() uint64
-pkg syscall/zx/posix/socket, method (*BaseSocketGetPeerName2Result) SetErr(posix.Errno)
-pkg syscall/zx/posix/socket, method (*BaseSocketGetPeerName2Result) SetResponse(BaseSocketGetPeerName2Response)
-pkg syscall/zx/posix/socket, method (*BaseSocketGetPeerName2Result) Which() I_baseSocketGetPeerName2ResultTag
 pkg syscall/zx/posix/socket, method (*BaseSocketGetPeerNameResponse) Marshaler() fidl.Marshaler
 pkg syscall/zx/posix/socket, method (*BaseSocketGetPeerNameResult) Ordinal() uint64
 pkg syscall/zx/posix/socket, method (*BaseSocketGetPeerNameResult) SetErr(posix.Errno)
 pkg syscall/zx/posix/socket, method (*BaseSocketGetPeerNameResult) SetResponse(BaseSocketGetPeerNameResponse)
 pkg syscall/zx/posix/socket, method (*BaseSocketGetPeerNameResult) Which() I_baseSocketGetPeerNameResultTag
-pkg syscall/zx/posix/socket, method (*BaseSocketGetSockName2Response) Marshaler() fidl.Marshaler
-pkg syscall/zx/posix/socket, method (*BaseSocketGetSockName2Result) Ordinal() uint64
-pkg syscall/zx/posix/socket, method (*BaseSocketGetSockName2Result) SetErr(posix.Errno)
-pkg syscall/zx/posix/socket, method (*BaseSocketGetSockName2Result) SetResponse(BaseSocketGetSockName2Response)
-pkg syscall/zx/posix/socket, method (*BaseSocketGetSockName2Result) Which() I_baseSocketGetSockName2ResultTag
 pkg syscall/zx/posix/socket, method (*BaseSocketGetSockNameResponse) Marshaler() fidl.Marshaler
 pkg syscall/zx/posix/socket, method (*BaseSocketGetSockNameResult) Ordinal() uint64
 pkg syscall/zx/posix/socket, method (*BaseSocketGetSockNameResult) SetErr(posix.Errno)
@@ -3919,19 +3829,15 @@ pkg syscall/zx/posix/socket, method (*BaseSocketSetSockOptResult) SetErr(posix.E
 pkg syscall/zx/posix/socket, method (*BaseSocketSetSockOptResult) SetResponse(BaseSocketSetSockOptResponse)
 pkg syscall/zx/posix/socket, method (*BaseSocketSetSockOptResult) Which() I_baseSocketSetSockOptResultTag
 pkg syscall/zx/posix/socket, method (*BaseSocketWithCtxInterface) Bind(context.Context, net.SocketAddress) (BaseSocketBindResult, error)
-pkg syscall/zx/posix/socket, method (*BaseSocketWithCtxInterface) Bind2(context.Context, net.SocketAddress) (BaseSocketBind2Result, error)
 pkg syscall/zx/posix/socket, method (*BaseSocketWithCtxInterface) Clone(context.Context, uint32, io.NodeWithCtxInterfaceRequest) error
 pkg syscall/zx/posix/socket, method (*BaseSocketWithCtxInterface) Close(context.Context) (int32, error)
 pkg syscall/zx/posix/socket, method (*BaseSocketWithCtxInterface) Connect(context.Context, net.SocketAddress) (BaseSocketConnectResult, error)
-pkg syscall/zx/posix/socket, method (*BaseSocketWithCtxInterface) Connect2(context.Context, net.SocketAddress) (BaseSocketConnect2Result, error)
 pkg syscall/zx/posix/socket, method (*BaseSocketWithCtxInterface) Describe(context.Context) (io.NodeInfo, error)
 pkg syscall/zx/posix/socket, method (*BaseSocketWithCtxInterface) Disconnect(context.Context) (BaseSocketDisconnectResult, error)
 pkg syscall/zx/posix/socket, method (*BaseSocketWithCtxInterface) ExpectOnOpen(context.Context) (int32, *io.NodeInfo, error)
 pkg syscall/zx/posix/socket, method (*BaseSocketWithCtxInterface) GetAttr(context.Context) (int32, io.NodeAttributes, error)
 pkg syscall/zx/posix/socket, method (*BaseSocketWithCtxInterface) GetPeerName(context.Context) (BaseSocketGetPeerNameResult, error)
-pkg syscall/zx/posix/socket, method (*BaseSocketWithCtxInterface) GetPeerName2(context.Context) (BaseSocketGetPeerName2Result, error)
 pkg syscall/zx/posix/socket, method (*BaseSocketWithCtxInterface) GetSockName(context.Context) (BaseSocketGetSockNameResult, error)
-pkg syscall/zx/posix/socket, method (*BaseSocketWithCtxInterface) GetSockName2(context.Context) (BaseSocketGetSockName2Result, error)
 pkg syscall/zx/posix/socket, method (*BaseSocketWithCtxInterface) GetSockOpt(context.Context, int16, int16) (BaseSocketGetSockOptResult, error)
 pkg syscall/zx/posix/socket, method (*BaseSocketWithCtxInterface) Handle() *zx.Handle
 pkg syscall/zx/posix/socket, method (*BaseSocketWithCtxInterface) NodeGetFlags(context.Context) (int32, uint32, error)
@@ -3945,11 +3851,6 @@ pkg syscall/zx/posix/socket, method (*BaseSocketWithCtxTransitionalBase) NodeGet
 pkg syscall/zx/posix/socket, method (*BaseSocketWithCtxTransitionalBase) NodeSetFlags(context.Context, uint32) (int32, error)
 pkg syscall/zx/posix/socket, method (*DatagramSocketEventProxy) Handle() *zx.Handle
 pkg syscall/zx/posix/socket, method (*DatagramSocketEventProxy) OnOpen(int32, *io.NodeInfo) error
-pkg syscall/zx/posix/socket, method (*DatagramSocketRecvMsg2Response) Marshaler() fidl.Marshaler
-pkg syscall/zx/posix/socket, method (*DatagramSocketRecvMsg2Result) Ordinal() uint64
-pkg syscall/zx/posix/socket, method (*DatagramSocketRecvMsg2Result) SetErr(posix.Errno)
-pkg syscall/zx/posix/socket, method (*DatagramSocketRecvMsg2Result) SetResponse(DatagramSocketRecvMsg2Response)
-pkg syscall/zx/posix/socket, method (*DatagramSocketRecvMsg2Result) Which() I_datagramSocketRecvMsg2ResultTag
 pkg syscall/zx/posix/socket, method (*DatagramSocketRecvMsgResponse) Marshaler() fidl.Marshaler
 pkg syscall/zx/posix/socket, method (*DatagramSocketRecvMsgResult) Ordinal() uint64
 pkg syscall/zx/posix/socket, method (*DatagramSocketRecvMsgResult) SetErr(posix.Errno)
@@ -3960,41 +3861,30 @@ pkg syscall/zx/posix/socket, method (*DatagramSocketSendMsgResult) Ordinal() uin
 pkg syscall/zx/posix/socket, method (*DatagramSocketSendMsgResult) SetErr(posix.Errno)
 pkg syscall/zx/posix/socket, method (*DatagramSocketSendMsgResult) SetResponse(DatagramSocketSendMsgResponse)
 pkg syscall/zx/posix/socket, method (*DatagramSocketSendMsgResult) Which() I_datagramSocketSendMsgResultTag
-pkg syscall/zx/posix/socket, method (*DatagramSocketShutdown2Response) Marshaler() fidl.Marshaler
-pkg syscall/zx/posix/socket, method (*DatagramSocketShutdown2Result) Ordinal() uint64
-pkg syscall/zx/posix/socket, method (*DatagramSocketShutdown2Result) SetErr(posix.Errno)
-pkg syscall/zx/posix/socket, method (*DatagramSocketShutdown2Result) SetResponse(DatagramSocketShutdown2Response)
-pkg syscall/zx/posix/socket, method (*DatagramSocketShutdown2Result) Which() I_datagramSocketShutdown2ResultTag
 pkg syscall/zx/posix/socket, method (*DatagramSocketShutdownResponse) Marshaler() fidl.Marshaler
 pkg syscall/zx/posix/socket, method (*DatagramSocketShutdownResult) Ordinal() uint64
 pkg syscall/zx/posix/socket, method (*DatagramSocketShutdownResult) SetErr(posix.Errno)
 pkg syscall/zx/posix/socket, method (*DatagramSocketShutdownResult) SetResponse(DatagramSocketShutdownResponse)
 pkg syscall/zx/posix/socket, method (*DatagramSocketShutdownResult) Which() I_datagramSocketShutdownResultTag
 pkg syscall/zx/posix/socket, method (*DatagramSocketWithCtxInterface) Bind(context.Context, net.SocketAddress) (BaseSocketBindResult, error)
-pkg syscall/zx/posix/socket, method (*DatagramSocketWithCtxInterface) Bind2(context.Context, net.SocketAddress) (BaseSocketBind2Result, error)
 pkg syscall/zx/posix/socket, method (*DatagramSocketWithCtxInterface) Clone(context.Context, uint32, io.NodeWithCtxInterfaceRequest) error
 pkg syscall/zx/posix/socket, method (*DatagramSocketWithCtxInterface) Close(context.Context) (int32, error)
 pkg syscall/zx/posix/socket, method (*DatagramSocketWithCtxInterface) Connect(context.Context, net.SocketAddress) (BaseSocketConnectResult, error)
-pkg syscall/zx/posix/socket, method (*DatagramSocketWithCtxInterface) Connect2(context.Context, net.SocketAddress) (BaseSocketConnect2Result, error)
 pkg syscall/zx/posix/socket, method (*DatagramSocketWithCtxInterface) Describe(context.Context) (io.NodeInfo, error)
 pkg syscall/zx/posix/socket, method (*DatagramSocketWithCtxInterface) Disconnect(context.Context) (BaseSocketDisconnectResult, error)
 pkg syscall/zx/posix/socket, method (*DatagramSocketWithCtxInterface) ExpectOnOpen(context.Context) (int32, *io.NodeInfo, error)
 pkg syscall/zx/posix/socket, method (*DatagramSocketWithCtxInterface) GetAttr(context.Context) (int32, io.NodeAttributes, error)
 pkg syscall/zx/posix/socket, method (*DatagramSocketWithCtxInterface) GetPeerName(context.Context) (BaseSocketGetPeerNameResult, error)
-pkg syscall/zx/posix/socket, method (*DatagramSocketWithCtxInterface) GetPeerName2(context.Context) (BaseSocketGetPeerName2Result, error)
 pkg syscall/zx/posix/socket, method (*DatagramSocketWithCtxInterface) GetSockName(context.Context) (BaseSocketGetSockNameResult, error)
-pkg syscall/zx/posix/socket, method (*DatagramSocketWithCtxInterface) GetSockName2(context.Context) (BaseSocketGetSockName2Result, error)
 pkg syscall/zx/posix/socket, method (*DatagramSocketWithCtxInterface) GetSockOpt(context.Context, int16, int16) (BaseSocketGetSockOptResult, error)
 pkg syscall/zx/posix/socket, method (*DatagramSocketWithCtxInterface) Handle() *zx.Handle
 pkg syscall/zx/posix/socket, method (*DatagramSocketWithCtxInterface) NodeGetFlags(context.Context) (int32, uint32, error)
 pkg syscall/zx/posix/socket, method (*DatagramSocketWithCtxInterface) NodeSetFlags(context.Context, uint32) (int32, error)
 pkg syscall/zx/posix/socket, method (*DatagramSocketWithCtxInterface) RecvMsg(context.Context, bool, uint32, bool, RecvMsgFlags) (DatagramSocketRecvMsgResult, error)
-pkg syscall/zx/posix/socket, method (*DatagramSocketWithCtxInterface) RecvMsg2(context.Context, bool, uint32, bool, RecvMsgFlags) (DatagramSocketRecvMsg2Result, error)
 pkg syscall/zx/posix/socket, method (*DatagramSocketWithCtxInterface) SendMsg(context.Context, *net.SocketAddress, []uint8, SendControlData, SendMsgFlags) (DatagramSocketSendMsgResult, error)
 pkg syscall/zx/posix/socket, method (*DatagramSocketWithCtxInterface) SetAttr(context.Context, uint32, io.NodeAttributes) (int32, error)
 pkg syscall/zx/posix/socket, method (*DatagramSocketWithCtxInterface) SetSockOpt(context.Context, int16, int16, []uint8) (BaseSocketSetSockOptResult, error)
 pkg syscall/zx/posix/socket, method (*DatagramSocketWithCtxInterface) Shutdown(context.Context, ShutdownMode) (DatagramSocketShutdownResult, error)
-pkg syscall/zx/posix/socket, method (*DatagramSocketWithCtxInterface) Shutdown2(context.Context, ShutdownMode) (DatagramSocketShutdown2Result, error)
 pkg syscall/zx/posix/socket, method (*DatagramSocketWithCtxInterface) Sync(context.Context) (int32, error)
 pkg syscall/zx/posix/socket, method (*DatagramSocketWithCtxInterfaceRequest) Handle() *zx.Handle
 pkg syscall/zx/posix/socket, method (*DatagramSocketWithCtxStub) Dispatch(fidl.DispatchArgs) (fidl.Message, bool, error)
@@ -4056,11 +3946,6 @@ pkg syscall/zx/posix/socket, method (*RecvControlData) GetUnknownData() map[uint
 pkg syscall/zx/posix/socket, method (*RecvControlData) HasUnknownData() bool
 pkg syscall/zx/posix/socket, method (*SendControlData) GetUnknownData() map[uint64]fidl.UnknownData
 pkg syscall/zx/posix/socket, method (*SendControlData) HasUnknownData() bool
-pkg syscall/zx/posix/socket, method (*StreamSocketAccept2Response) Marshaler() fidl.Marshaler
-pkg syscall/zx/posix/socket, method (*StreamSocketAccept2Result) Ordinal() uint64
-pkg syscall/zx/posix/socket, method (*StreamSocketAccept2Result) SetErr(posix.Errno)
-pkg syscall/zx/posix/socket, method (*StreamSocketAccept2Result) SetResponse(StreamSocketAccept2Response)
-pkg syscall/zx/posix/socket, method (*StreamSocketAccept2Result) Which() I_streamSocketAccept2ResultTag
 pkg syscall/zx/posix/socket, method (*StreamSocketAcceptResponse) Marshaler() fidl.Marshaler
 pkg syscall/zx/posix/socket, method (*StreamSocketAcceptResult) Ordinal() uint64
 pkg syscall/zx/posix/socket, method (*StreamSocketAcceptResult) SetErr(posix.Errno)
@@ -4074,21 +3959,16 @@ pkg syscall/zx/posix/socket, method (*StreamSocketListenResult) SetErr(posix.Err
 pkg syscall/zx/posix/socket, method (*StreamSocketListenResult) SetResponse(StreamSocketListenResponse)
 pkg syscall/zx/posix/socket, method (*StreamSocketListenResult) Which() I_streamSocketListenResultTag
 pkg syscall/zx/posix/socket, method (*StreamSocketWithCtxInterface) Accept(context.Context, bool) (StreamSocketAcceptResult, error)
-pkg syscall/zx/posix/socket, method (*StreamSocketWithCtxInterface) Accept2(context.Context) (StreamSocketAccept2Result, error)
 pkg syscall/zx/posix/socket, method (*StreamSocketWithCtxInterface) Bind(context.Context, net.SocketAddress) (BaseSocketBindResult, error)
-pkg syscall/zx/posix/socket, method (*StreamSocketWithCtxInterface) Bind2(context.Context, net.SocketAddress) (BaseSocketBind2Result, error)
 pkg syscall/zx/posix/socket, method (*StreamSocketWithCtxInterface) Clone(context.Context, uint32, io.NodeWithCtxInterfaceRequest) error
 pkg syscall/zx/posix/socket, method (*StreamSocketWithCtxInterface) Close(context.Context) (int32, error)
 pkg syscall/zx/posix/socket, method (*StreamSocketWithCtxInterface) Connect(context.Context, net.SocketAddress) (BaseSocketConnectResult, error)
-pkg syscall/zx/posix/socket, method (*StreamSocketWithCtxInterface) Connect2(context.Context, net.SocketAddress) (BaseSocketConnect2Result, error)
 pkg syscall/zx/posix/socket, method (*StreamSocketWithCtxInterface) Describe(context.Context) (io.NodeInfo, error)
 pkg syscall/zx/posix/socket, method (*StreamSocketWithCtxInterface) Disconnect(context.Context) (BaseSocketDisconnectResult, error)
 pkg syscall/zx/posix/socket, method (*StreamSocketWithCtxInterface) ExpectOnOpen(context.Context) (int32, *io.NodeInfo, error)
 pkg syscall/zx/posix/socket, method (*StreamSocketWithCtxInterface) GetAttr(context.Context) (int32, io.NodeAttributes, error)
 pkg syscall/zx/posix/socket, method (*StreamSocketWithCtxInterface) GetPeerName(context.Context) (BaseSocketGetPeerNameResult, error)
-pkg syscall/zx/posix/socket, method (*StreamSocketWithCtxInterface) GetPeerName2(context.Context) (BaseSocketGetPeerName2Result, error)
 pkg syscall/zx/posix/socket, method (*StreamSocketWithCtxInterface) GetSockName(context.Context) (BaseSocketGetSockNameResult, error)
-pkg syscall/zx/posix/socket, method (*StreamSocketWithCtxInterface) GetSockName2(context.Context) (BaseSocketGetSockName2Result, error)
 pkg syscall/zx/posix/socket, method (*StreamSocketWithCtxInterface) GetSockOpt(context.Context, int16, int16) (BaseSocketGetSockOptResult, error)
 pkg syscall/zx/posix/socket, method (*StreamSocketWithCtxInterface) Handle() *zx.Handle
 pkg syscall/zx/posix/socket, method (*StreamSocketWithCtxInterface) Listen(context.Context, int16) (StreamSocketListenResult, error)
@@ -4130,21 +4010,11 @@ pkg syscall/zx/posix/socket, method (StreamSocketProtocol) I_EnumIsStrict() bool
 pkg syscall/zx/posix/socket, method (StreamSocketProtocol) I_EnumValues() []StreamSocketProtocol
 pkg syscall/zx/posix/socket, method (StreamSocketProtocol) IsUnknown() bool
 pkg syscall/zx/posix/socket, method (StreamSocketProtocol) String() string
-pkg syscall/zx/posix/socket, type BaseSocketBind2Response struct
-pkg syscall/zx/posix/socket, type BaseSocketBind2Result struct
-pkg syscall/zx/posix/socket, type BaseSocketBind2Result struct, Err posix.Errno
-pkg syscall/zx/posix/socket, type BaseSocketBind2Result struct, Response BaseSocketBind2Response
-pkg syscall/zx/posix/socket, type BaseSocketBind2Result struct, embedded I_baseSocketBind2ResultTag
 pkg syscall/zx/posix/socket, type BaseSocketBindResponse struct
 pkg syscall/zx/posix/socket, type BaseSocketBindResult struct
 pkg syscall/zx/posix/socket, type BaseSocketBindResult struct, Err posix.Errno
 pkg syscall/zx/posix/socket, type BaseSocketBindResult struct, Response BaseSocketBindResponse
 pkg syscall/zx/posix/socket, type BaseSocketBindResult struct, embedded I_baseSocketBindResultTag
-pkg syscall/zx/posix/socket, type BaseSocketConnect2Response struct
-pkg syscall/zx/posix/socket, type BaseSocketConnect2Result struct
-pkg syscall/zx/posix/socket, type BaseSocketConnect2Result struct, Err posix.Errno
-pkg syscall/zx/posix/socket, type BaseSocketConnect2Result struct, Response BaseSocketConnect2Response
-pkg syscall/zx/posix/socket, type BaseSocketConnect2Result struct, embedded I_baseSocketConnect2ResultTag
 pkg syscall/zx/posix/socket, type BaseSocketConnectResponse struct
 pkg syscall/zx/posix/socket, type BaseSocketConnectResult struct
 pkg syscall/zx/posix/socket, type BaseSocketConnectResult struct, Err posix.Errno
@@ -4157,24 +4027,12 @@ pkg syscall/zx/posix/socket, type BaseSocketDisconnectResult struct, Response Ba
 pkg syscall/zx/posix/socket, type BaseSocketDisconnectResult struct, embedded I_baseSocketDisconnectResultTag
 pkg syscall/zx/posix/socket, type BaseSocketEventProxy struct
 pkg syscall/zx/posix/socket, type BaseSocketEventProxy struct, embedded zx.Channel
-pkg syscall/zx/posix/socket, type BaseSocketGetPeerName2Response struct
-pkg syscall/zx/posix/socket, type BaseSocketGetPeerName2Response struct, Addr net.SocketAddress
-pkg syscall/zx/posix/socket, type BaseSocketGetPeerName2Result struct
-pkg syscall/zx/posix/socket, type BaseSocketGetPeerName2Result struct, Err posix.Errno
-pkg syscall/zx/posix/socket, type BaseSocketGetPeerName2Result struct, Response BaseSocketGetPeerName2Response
-pkg syscall/zx/posix/socket, type BaseSocketGetPeerName2Result struct, embedded I_baseSocketGetPeerName2ResultTag
 pkg syscall/zx/posix/socket, type BaseSocketGetPeerNameResponse struct
 pkg syscall/zx/posix/socket, type BaseSocketGetPeerNameResponse struct, Addr net.SocketAddress
 pkg syscall/zx/posix/socket, type BaseSocketGetPeerNameResult struct
 pkg syscall/zx/posix/socket, type BaseSocketGetPeerNameResult struct, Err posix.Errno
 pkg syscall/zx/posix/socket, type BaseSocketGetPeerNameResult struct, Response BaseSocketGetPeerNameResponse
 pkg syscall/zx/posix/socket, type BaseSocketGetPeerNameResult struct, embedded I_baseSocketGetPeerNameResultTag
-pkg syscall/zx/posix/socket, type BaseSocketGetSockName2Response struct
-pkg syscall/zx/posix/socket, type BaseSocketGetSockName2Response struct, Addr net.SocketAddress
-pkg syscall/zx/posix/socket, type BaseSocketGetSockName2Result struct
-pkg syscall/zx/posix/socket, type BaseSocketGetSockName2Result struct, Err posix.Errno
-pkg syscall/zx/posix/socket, type BaseSocketGetSockName2Result struct, Response BaseSocketGetSockName2Response
-pkg syscall/zx/posix/socket, type BaseSocketGetSockName2Result struct, embedded I_baseSocketGetSockName2ResultTag
 pkg syscall/zx/posix/socket, type BaseSocketGetSockNameResponse struct
 pkg syscall/zx/posix/socket, type BaseSocketGetSockNameResponse struct, Addr net.SocketAddress
 pkg syscall/zx/posix/socket, type BaseSocketGetSockNameResult struct
@@ -4192,20 +4050,16 @@ pkg syscall/zx/posix/socket, type BaseSocketSetSockOptResult struct
 pkg syscall/zx/posix/socket, type BaseSocketSetSockOptResult struct, Err posix.Errno
 pkg syscall/zx/posix/socket, type BaseSocketSetSockOptResult struct, Response BaseSocketSetSockOptResponse
 pkg syscall/zx/posix/socket, type BaseSocketSetSockOptResult struct, embedded I_baseSocketSetSockOptResultTag
-pkg syscall/zx/posix/socket, type BaseSocketWithCtx interface { Bind, Bind2, Clone, Close, Connect, Connect2, Describe, Disconnect, GetAttr, GetPeerName, GetPeerName2, GetSockName, GetSockName2, GetSockOpt, NodeGetFlags, NodeSetFlags, SetAttr, SetSockOpt, Sync }
+pkg syscall/zx/posix/socket, type BaseSocketWithCtx interface { Bind, Clone, Close, Connect, Describe, Disconnect, GetAttr, GetPeerName, GetSockName, GetSockOpt, NodeGetFlags, NodeSetFlags, SetAttr, SetSockOpt, Sync }
 pkg syscall/zx/posix/socket, type BaseSocketWithCtx interface, Bind(context.Context, net.SocketAddress) (BaseSocketBindResult, error)
-pkg syscall/zx/posix/socket, type BaseSocketWithCtx interface, Bind2(context.Context, net.SocketAddress) (BaseSocketBind2Result, error)
 pkg syscall/zx/posix/socket, type BaseSocketWithCtx interface, Clone(context.Context, uint32, io.NodeWithCtxInterfaceRequest) error
 pkg syscall/zx/posix/socket, type BaseSocketWithCtx interface, Close(context.Context) (int32, error)
 pkg syscall/zx/posix/socket, type BaseSocketWithCtx interface, Connect(context.Context, net.SocketAddress) (BaseSocketConnectResult, error)
-pkg syscall/zx/posix/socket, type BaseSocketWithCtx interface, Connect2(context.Context, net.SocketAddress) (BaseSocketConnect2Result, error)
 pkg syscall/zx/posix/socket, type BaseSocketWithCtx interface, Describe(context.Context) (io.NodeInfo, error)
 pkg syscall/zx/posix/socket, type BaseSocketWithCtx interface, Disconnect(context.Context) (BaseSocketDisconnectResult, error)
 pkg syscall/zx/posix/socket, type BaseSocketWithCtx interface, GetAttr(context.Context) (int32, io.NodeAttributes, error)
 pkg syscall/zx/posix/socket, type BaseSocketWithCtx interface, GetPeerName(context.Context) (BaseSocketGetPeerNameResult, error)
-pkg syscall/zx/posix/socket, type BaseSocketWithCtx interface, GetPeerName2(context.Context) (BaseSocketGetPeerName2Result, error)
 pkg syscall/zx/posix/socket, type BaseSocketWithCtx interface, GetSockName(context.Context) (BaseSocketGetSockNameResult, error)
-pkg syscall/zx/posix/socket, type BaseSocketWithCtx interface, GetSockName2(context.Context) (BaseSocketGetSockName2Result, error)
 pkg syscall/zx/posix/socket, type BaseSocketWithCtx interface, GetSockOpt(context.Context, int16, int16) (BaseSocketGetSockOptResult, error)
 pkg syscall/zx/posix/socket, type BaseSocketWithCtx interface, NodeGetFlags(context.Context) (int32, uint32, error)
 pkg syscall/zx/posix/socket, type BaseSocketWithCtx interface, NodeSetFlags(context.Context, uint32) (int32, error)
@@ -4222,15 +4076,6 @@ pkg syscall/zx/posix/socket, type BaseSocketWithCtxTransitionalBase struct
 pkg syscall/zx/posix/socket, type DatagramSocketEventProxy struct
 pkg syscall/zx/posix/socket, type DatagramSocketEventProxy struct, embedded zx.Channel
 pkg syscall/zx/posix/socket, type DatagramSocketProtocol uint32
-pkg syscall/zx/posix/socket, type DatagramSocketRecvMsg2Response struct
-pkg syscall/zx/posix/socket, type DatagramSocketRecvMsg2Response struct, Addr *net.SocketAddress
-pkg syscall/zx/posix/socket, type DatagramSocketRecvMsg2Response struct, Control RecvControlData
-pkg syscall/zx/posix/socket, type DatagramSocketRecvMsg2Response struct, Data []uint8
-pkg syscall/zx/posix/socket, type DatagramSocketRecvMsg2Response struct, Truncated uint32
-pkg syscall/zx/posix/socket, type DatagramSocketRecvMsg2Result struct
-pkg syscall/zx/posix/socket, type DatagramSocketRecvMsg2Result struct, Err posix.Errno
-pkg syscall/zx/posix/socket, type DatagramSocketRecvMsg2Result struct, Response DatagramSocketRecvMsg2Response
-pkg syscall/zx/posix/socket, type DatagramSocketRecvMsg2Result struct, embedded I_datagramSocketRecvMsg2ResultTag
 pkg syscall/zx/posix/socket, type DatagramSocketRecvMsgResponse struct
 pkg syscall/zx/posix/socket, type DatagramSocketRecvMsgResponse struct, Addr *net.SocketAddress
 pkg syscall/zx/posix/socket, type DatagramSocketRecvMsgResponse struct, Control RecvControlData
@@ -4246,40 +4091,29 @@ pkg syscall/zx/posix/socket, type DatagramSocketSendMsgResult struct
 pkg syscall/zx/posix/socket, type DatagramSocketSendMsgResult struct, Err posix.Errno
 pkg syscall/zx/posix/socket, type DatagramSocketSendMsgResult struct, Response DatagramSocketSendMsgResponse
 pkg syscall/zx/posix/socket, type DatagramSocketSendMsgResult struct, embedded I_datagramSocketSendMsgResultTag
-pkg syscall/zx/posix/socket, type DatagramSocketShutdown2Response struct
-pkg syscall/zx/posix/socket, type DatagramSocketShutdown2Result struct
-pkg syscall/zx/posix/socket, type DatagramSocketShutdown2Result struct, Err posix.Errno
-pkg syscall/zx/posix/socket, type DatagramSocketShutdown2Result struct, Response DatagramSocketShutdown2Response
-pkg syscall/zx/posix/socket, type DatagramSocketShutdown2Result struct, embedded I_datagramSocketShutdown2ResultTag
 pkg syscall/zx/posix/socket, type DatagramSocketShutdownResponse struct
 pkg syscall/zx/posix/socket, type DatagramSocketShutdownResult struct
 pkg syscall/zx/posix/socket, type DatagramSocketShutdownResult struct, Err posix.Errno
 pkg syscall/zx/posix/socket, type DatagramSocketShutdownResult struct, Response DatagramSocketShutdownResponse
 pkg syscall/zx/posix/socket, type DatagramSocketShutdownResult struct, embedded I_datagramSocketShutdownResultTag
-pkg syscall/zx/posix/socket, type DatagramSocketWithCtx interface { Bind, Bind2, Clone, Close, Connect, Connect2, Describe, Disconnect, GetAttr, GetPeerName, GetPeerName2, GetSockName, GetSockName2, GetSockOpt, NodeGetFlags, NodeSetFlags, RecvMsg, RecvMsg2, SendMsg, SetAttr, SetSockOpt, Shutdown, Shutdown2, Sync }
+pkg syscall/zx/posix/socket, type DatagramSocketWithCtx interface { Bind, Clone, Close, Connect, Describe, Disconnect, GetAttr, GetPeerName, GetSockName, GetSockOpt, NodeGetFlags, NodeSetFlags, RecvMsg, SendMsg, SetAttr, SetSockOpt, Shutdown, Sync }
 pkg syscall/zx/posix/socket, type DatagramSocketWithCtx interface, Bind(context.Context, net.SocketAddress) (BaseSocketBindResult, error)
-pkg syscall/zx/posix/socket, type DatagramSocketWithCtx interface, Bind2(context.Context, net.SocketAddress) (BaseSocketBind2Result, error)
 pkg syscall/zx/posix/socket, type DatagramSocketWithCtx interface, Clone(context.Context, uint32, io.NodeWithCtxInterfaceRequest) error
 pkg syscall/zx/posix/socket, type DatagramSocketWithCtx interface, Close(context.Context) (int32, error)
 pkg syscall/zx/posix/socket, type DatagramSocketWithCtx interface, Connect(context.Context, net.SocketAddress) (BaseSocketConnectResult, error)
-pkg syscall/zx/posix/socket, type DatagramSocketWithCtx interface, Connect2(context.Context, net.SocketAddress) (BaseSocketConnect2Result, error)
 pkg syscall/zx/posix/socket, type DatagramSocketWithCtx interface, Describe(context.Context) (io.NodeInfo, error)
 pkg syscall/zx/posix/socket, type DatagramSocketWithCtx interface, Disconnect(context.Context) (BaseSocketDisconnectResult, error)
 pkg syscall/zx/posix/socket, type DatagramSocketWithCtx interface, GetAttr(context.Context) (int32, io.NodeAttributes, error)
 pkg syscall/zx/posix/socket, type DatagramSocketWithCtx interface, GetPeerName(context.Context) (BaseSocketGetPeerNameResult, error)
-pkg syscall/zx/posix/socket, type DatagramSocketWithCtx interface, GetPeerName2(context.Context) (BaseSocketGetPeerName2Result, error)
 pkg syscall/zx/posix/socket, type DatagramSocketWithCtx interface, GetSockName(context.Context) (BaseSocketGetSockNameResult, error)
-pkg syscall/zx/posix/socket, type DatagramSocketWithCtx interface, GetSockName2(context.Context) (BaseSocketGetSockName2Result, error)
 pkg syscall/zx/posix/socket, type DatagramSocketWithCtx interface, GetSockOpt(context.Context, int16, int16) (BaseSocketGetSockOptResult, error)
 pkg syscall/zx/posix/socket, type DatagramSocketWithCtx interface, NodeGetFlags(context.Context) (int32, uint32, error)
 pkg syscall/zx/posix/socket, type DatagramSocketWithCtx interface, NodeSetFlags(context.Context, uint32) (int32, error)
 pkg syscall/zx/posix/socket, type DatagramSocketWithCtx interface, RecvMsg(context.Context, bool, uint32, bool, RecvMsgFlags) (DatagramSocketRecvMsgResult, error)
-pkg syscall/zx/posix/socket, type DatagramSocketWithCtx interface, RecvMsg2(context.Context, bool, uint32, bool, RecvMsgFlags) (DatagramSocketRecvMsg2Result, error)
 pkg syscall/zx/posix/socket, type DatagramSocketWithCtx interface, SendMsg(context.Context, *net.SocketAddress, []uint8, SendControlData, SendMsgFlags) (DatagramSocketSendMsgResult, error)
 pkg syscall/zx/posix/socket, type DatagramSocketWithCtx interface, SetAttr(context.Context, uint32, io.NodeAttributes) (int32, error)
 pkg syscall/zx/posix/socket, type DatagramSocketWithCtx interface, SetSockOpt(context.Context, int16, int16, []uint8) (BaseSocketSetSockOptResult, error)
 pkg syscall/zx/posix/socket, type DatagramSocketWithCtx interface, Shutdown(context.Context, ShutdownMode) (DatagramSocketShutdownResult, error)
-pkg syscall/zx/posix/socket, type DatagramSocketWithCtx interface, Shutdown2(context.Context, ShutdownMode) (DatagramSocketShutdown2Result, error)
 pkg syscall/zx/posix/socket, type DatagramSocketWithCtx interface, Sync(context.Context) (int32, error)
 pkg syscall/zx/posix/socket, type DatagramSocketWithCtxInterface struct
 pkg syscall/zx/posix/socket, type DatagramSocketWithCtxInterface struct, embedded zx.Channel
@@ -4290,27 +4124,20 @@ pkg syscall/zx/posix/socket, type DatagramSocketWithCtxStub struct, Impl Datagra
 pkg syscall/zx/posix/socket, type DatagramSocketWithCtxTransitionalBase struct
 pkg syscall/zx/posix/socket, type Domain int16
 pkg syscall/zx/posix/socket, type Empty struct
-pkg syscall/zx/posix/socket, type I_baseSocketBind2ResultTag uint64
 pkg syscall/zx/posix/socket, type I_baseSocketBindResultTag uint64
-pkg syscall/zx/posix/socket, type I_baseSocketConnect2ResultTag uint64
 pkg syscall/zx/posix/socket, type I_baseSocketConnectResultTag uint64
 pkg syscall/zx/posix/socket, type I_baseSocketDisconnectResultTag uint64
-pkg syscall/zx/posix/socket, type I_baseSocketGetPeerName2ResultTag uint64
 pkg syscall/zx/posix/socket, type I_baseSocketGetPeerNameResultTag uint64
-pkg syscall/zx/posix/socket, type I_baseSocketGetSockName2ResultTag uint64
 pkg syscall/zx/posix/socket, type I_baseSocketGetSockNameResultTag uint64
 pkg syscall/zx/posix/socket, type I_baseSocketGetSockOptResultTag uint64
 pkg syscall/zx/posix/socket, type I_baseSocketSetSockOptResultTag uint64
-pkg syscall/zx/posix/socket, type I_datagramSocketRecvMsg2ResultTag uint64
 pkg syscall/zx/posix/socket, type I_datagramSocketRecvMsgResultTag uint64
 pkg syscall/zx/posix/socket, type I_datagramSocketSendMsgResultTag uint64
-pkg syscall/zx/posix/socket, type I_datagramSocketShutdown2ResultTag uint64
 pkg syscall/zx/posix/socket, type I_datagramSocketShutdownResultTag uint64
 pkg syscall/zx/posix/socket, type I_providerDatagramSocketResultTag uint64
 pkg syscall/zx/posix/socket, type I_providerInterfaceIndexToNameResultTag uint64
 pkg syscall/zx/posix/socket, type I_providerInterfaceNameToIndexResultTag uint64
 pkg syscall/zx/posix/socket, type I_providerStreamSocketResultTag uint64
-pkg syscall/zx/posix/socket, type I_streamSocketAccept2ResultTag uint64
 pkg syscall/zx/posix/socket, type I_streamSocketAcceptResultTag uint64
 pkg syscall/zx/posix/socket, type I_streamSocketListenResultTag uint64
 pkg syscall/zx/posix/socket, type InterfaceAddresses struct
@@ -4369,12 +4196,6 @@ pkg syscall/zx/posix/socket, type SendControlData struct
 pkg syscall/zx/posix/socket, type SendControlData struct, I_unknownData interface{}
 pkg syscall/zx/posix/socket, type SendMsgFlags uint16
 pkg syscall/zx/posix/socket, type ShutdownMode uint16
-pkg syscall/zx/posix/socket, type StreamSocketAccept2Response struct
-pkg syscall/zx/posix/socket, type StreamSocketAccept2Response struct, S StreamSocketWithCtxInterface
-pkg syscall/zx/posix/socket, type StreamSocketAccept2Result struct
-pkg syscall/zx/posix/socket, type StreamSocketAccept2Result struct, Err posix.Errno
-pkg syscall/zx/posix/socket, type StreamSocketAccept2Result struct, Response StreamSocketAccept2Response
-pkg syscall/zx/posix/socket, type StreamSocketAccept2Result struct, embedded I_streamSocketAccept2ResultTag
 pkg syscall/zx/posix/socket, type StreamSocketAcceptResponse struct
 pkg syscall/zx/posix/socket, type StreamSocketAcceptResponse struct, Addr *net.SocketAddress
 pkg syscall/zx/posix/socket, type StreamSocketAcceptResponse struct, S StreamSocketWithCtxInterface
@@ -4390,22 +4211,17 @@ pkg syscall/zx/posix/socket, type StreamSocketListenResult struct, Err posix.Err
 pkg syscall/zx/posix/socket, type StreamSocketListenResult struct, Response StreamSocketListenResponse
 pkg syscall/zx/posix/socket, type StreamSocketListenResult struct, embedded I_streamSocketListenResultTag
 pkg syscall/zx/posix/socket, type StreamSocketProtocol uint32
-pkg syscall/zx/posix/socket, type StreamSocketWithCtx interface { Accept, Accept2, Bind, Bind2, Clone, Close, Connect, Connect2, Describe, Disconnect, GetAttr, GetPeerName, GetPeerName2, GetSockName, GetSockName2, GetSockOpt, Listen, NodeGetFlags, NodeSetFlags, SetAttr, SetSockOpt, Sync }
+pkg syscall/zx/posix/socket, type StreamSocketWithCtx interface { Accept, Bind, Clone, Close, Connect, Describe, Disconnect, GetAttr, GetPeerName, GetSockName, GetSockOpt, Listen, NodeGetFlags, NodeSetFlags, SetAttr, SetSockOpt, Sync }
 pkg syscall/zx/posix/socket, type StreamSocketWithCtx interface, Accept(context.Context, bool) (StreamSocketAcceptResult, error)
-pkg syscall/zx/posix/socket, type StreamSocketWithCtx interface, Accept2(context.Context) (StreamSocketAccept2Result, error)
 pkg syscall/zx/posix/socket, type StreamSocketWithCtx interface, Bind(context.Context, net.SocketAddress) (BaseSocketBindResult, error)
-pkg syscall/zx/posix/socket, type StreamSocketWithCtx interface, Bind2(context.Context, net.SocketAddress) (BaseSocketBind2Result, error)
 pkg syscall/zx/posix/socket, type StreamSocketWithCtx interface, Clone(context.Context, uint32, io.NodeWithCtxInterfaceRequest) error
 pkg syscall/zx/posix/socket, type StreamSocketWithCtx interface, Close(context.Context) (int32, error)
 pkg syscall/zx/posix/socket, type StreamSocketWithCtx interface, Connect(context.Context, net.SocketAddress) (BaseSocketConnectResult, error)
-pkg syscall/zx/posix/socket, type StreamSocketWithCtx interface, Connect2(context.Context, net.SocketAddress) (BaseSocketConnect2Result, error)
 pkg syscall/zx/posix/socket, type StreamSocketWithCtx interface, Describe(context.Context) (io.NodeInfo, error)
 pkg syscall/zx/posix/socket, type StreamSocketWithCtx interface, Disconnect(context.Context) (BaseSocketDisconnectResult, error)
 pkg syscall/zx/posix/socket, type StreamSocketWithCtx interface, GetAttr(context.Context) (int32, io.NodeAttributes, error)
 pkg syscall/zx/posix/socket, type StreamSocketWithCtx interface, GetPeerName(context.Context) (BaseSocketGetPeerNameResult, error)
-pkg syscall/zx/posix/socket, type StreamSocketWithCtx interface, GetPeerName2(context.Context) (BaseSocketGetPeerName2Result, error)
 pkg syscall/zx/posix/socket, type StreamSocketWithCtx interface, GetSockName(context.Context) (BaseSocketGetSockNameResult, error)
-pkg syscall/zx/posix/socket, type StreamSocketWithCtx interface, GetSockName2(context.Context) (BaseSocketGetSockName2Result, error)
 pkg syscall/zx/posix/socket, type StreamSocketWithCtx interface, GetSockOpt(context.Context, int16, int16) (BaseSocketGetSockOptResult, error)
 pkg syscall/zx/posix/socket, type StreamSocketWithCtx interface, Listen(context.Context, int16) (StreamSocketListenResult, error)
 pkg syscall/zx/posix/socket, type StreamSocketWithCtx interface, NodeGetFlags(context.Context) (int32, uint32, error)
