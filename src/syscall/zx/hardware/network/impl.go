@@ -155,6 +155,8 @@ var _ _bindings.Enum = InfoType(0)
 type InfoType uint32
 
 const (
+
+	// No extra information is available.
 	InfoTypeNoInfo InfoType = 0
 )
 
@@ -192,10 +194,18 @@ var _ _bindings.Enum = RxAcceleration(0)
 type RxAcceleration uint8
 
 const (
-	RxAccelerationValidatedEthernetFcs  RxAcceleration = 0
+
+	// Inbound rx frame validated the Ethernet Frame Check Sequence.
+	RxAccelerationValidatedEthernetFcs RxAcceleration = 0
+
+	// Inbound rx frame validated the IPv4 checksum.
 	RxAccelerationValidatedIpv4Checksum RxAcceleration = 1
-	RxAccelerationValidatedTcpChecksum  RxAcceleration = 2
-	RxAccelerationValidatedUdpChecksum  RxAcceleration = 3
+
+	// Inbound rx frame validated the TCP checksum.
+	RxAccelerationValidatedTcpChecksum RxAcceleration = 2
+
+	// Inbound rx frame validated the UDP checksum.
+	RxAccelerationValidatedUdpChecksum RxAcceleration = 3
 )
 
 func (_ RxAcceleration) I_EnumValues() []RxAcceleration {
@@ -247,10 +257,18 @@ var _ _bindings.Enum = TxAcceleration(0)
 type TxAcceleration uint8
 
 const (
-	TxAccelerationComputeEthernetFcs  TxAcceleration = 0
+
+	// Request that device calculate the Ethernet Frame Check Sequence and write it in place.
+	TxAccelerationComputeEthernetFcs TxAcceleration = 0
+
+	// Request that the device calculate the IPv4 checksum and write it in place.
 	TxAccelerationComputeIpv4Checksum TxAcceleration = 1
-	TxAccelerationComputeTcpChecksum  TxAcceleration = 2
-	TxAccelerationComputeUdpChecksum  TxAcceleration = 3
+
+	// Request that the device calculate the TCP checksum and write it in place.
+	TxAccelerationComputeTcpChecksum TxAcceleration = 2
+
+	// Request that the device calculate the UDP checksum and write it in place.
+	TxAccelerationComputeUdpChecksum TxAcceleration = 3
 )
 
 func (_ TxAcceleration) I_EnumValues() []TxAcceleration {
@@ -301,9 +319,16 @@ var _ _bindings.Enum = MacFilterMode(0)
 type MacFilterMode uint32
 
 const (
-	MacFilterModeMulticastFilter      MacFilterMode = 0
+
+	// Device accepts only unicast frames addressed to its own unicast address, or multicast frames
+	// that are part of the multicast address filter list.
+	MacFilterModeMulticastFilter MacFilterMode = 0
+
+	// Device accepts unicast frames addressed to its own unicast address, or any multicast frames.
 	MacFilterModeMulticastPromiscuous MacFilterMode = 1
-	MacFilterModePromiscuous          MacFilterMode = 2
+
+	// Device accepts all frames.
+	MacFilterModePromiscuous MacFilterMode = 2
 )
 
 func (_ MacFilterMode) I_EnumValues() []MacFilterMode {

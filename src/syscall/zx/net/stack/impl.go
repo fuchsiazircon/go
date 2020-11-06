@@ -21,7 +21,11 @@ var _ _bindings.Enum = PresenceStatus(0)
 type PresenceStatus uint32
 
 const (
-	PresenceStatusAdded   PresenceStatus = 1
+
+	// The interface is added.
+	PresenceStatusAdded PresenceStatus = 1
+
+	// The interface is removed.
 	PresenceStatusRemoved PresenceStatus = 2
 )
 
@@ -62,8 +66,12 @@ var _ _bindings.Enum = PhysicalStatus(0)
 type PhysicalStatus uint32
 
 const (
+
+	// The link is not attached to the medium.
 	PhysicalStatusDown PhysicalStatus = 1
-	PhysicalStatusUp   PhysicalStatus = 2
+
+	// The link is attached to the medium.
+	PhysicalStatusUp PhysicalStatus = 2
 )
 
 func (_ PhysicalStatus) I_EnumValues() []PhysicalStatus {
@@ -103,8 +111,12 @@ var _ _bindings.Enum = AdministrativeStatus(0)
 type AdministrativeStatus uint32
 
 const (
+
+	// The interface is administratively disabled.
 	AdministrativeStatusDisabled AdministrativeStatus = 1
-	AdministrativeStatusEnabled  AdministrativeStatus = 2
+
+	// The interface is administratively enabled.
+	AdministrativeStatusEnabled AdministrativeStatus = 2
 )
 
 func (_ AdministrativeStatus) I_EnumValues() []AdministrativeStatus {
