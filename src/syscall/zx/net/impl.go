@@ -21,9 +21,19 @@ var _ _bindings.Enum = LookupError(0)
 type LookupError uint32
 
 const (
-	LookupErrorNotFound      LookupError = 1
-	LookupErrorTransient     LookupError = 2
-	LookupErrorInvalidArgs   LookupError = 3
+
+	// No result was found for this query.
+	LookupErrorNotFound LookupError = 1
+
+	// The lookup failed, but may succeed at a later time. For instance, the
+	// network or DNS server may be unreachable.
+	LookupErrorTransient LookupError = 2
+
+	// The lookup failed due to an invalid argument (for instance, the hostname was not encoded
+	// correctly, or was too long).
+	LookupErrorInvalidArgs LookupError = 3
+
+	// The lookup failed due to an internal error.
 	LookupErrorInternalError LookupError = 4
 )
 

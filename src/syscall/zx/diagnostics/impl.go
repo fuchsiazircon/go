@@ -31,7 +31,12 @@ var _ _bindings.Enum = Format(0)
 type Format uint32
 
 const (
+
+	// Dump read results per the Diagnostics Json
+	// Schema specifications.
 	FormatJson Format = 1
+
+	// Dump read results per the Iquery text specifications.
 	FormatText Format = 2
 )
 
@@ -110,9 +115,19 @@ var _ _bindings.Enum = StreamMode(0)
 type StreamMode uint8
 
 const (
-	StreamModeSnapshot              StreamMode = 1
+
+	// The stream will serve a snapshot of the diagnostics data at the time of
+	// connection, then end.
+	StreamModeSnapshot StreamMode = 1
+
+	// The stream will serve a snapshot of the diagnostics data at the time of
+	// connection, then subsequent calls to the stream will hang until
+	// new diagnostics data is available.
 	StreamModeSnapshotThenSubscribe StreamMode = 2
-	StreamModeSubscribe             StreamMode = 3
+
+	// Calls to the stream will hang until new diagnostics data is available. Between calls to
+	// the stream, newly arrived data is buffered.
+	StreamModeSubscribe StreamMode = 3
 )
 
 func (_ StreamMode) I_EnumValues() []StreamMode {
@@ -157,9 +172,15 @@ var _ _bindings.Enum = DataType(0)
 type DataType uint8
 
 const (
-	DataTypeInspect   DataType = 1
+
+	// Complete inspect hierarchies on the system.
+	DataTypeInspect DataType = 1
+
+	// Start|Stop|Running|DiagnosticsReady events on the system.
 	DataTypeLifecycle DataType = 2
-	DataTypeLogs      DataType = 3
+
+	// Log streams on the system.
+	DataTypeLogs DataType = 3
 )
 
 func (_ DataType) I_EnumValues() []DataType {
@@ -205,11 +226,23 @@ var _ _bindings.Enum = Severity(0)
 type Severity uint8
 
 const (
+
+	// Trace records include detailed information about program execution.
 	SeverityTrace Severity = 16
+
+	// Debug records include development-facing information about program execution.
 	SeverityDebug Severity = 32
-	SeverityInfo  Severity = 48
-	SeverityWarn  Severity = 64
+
+	// Info records include general information about program execution. (default)
+	SeverityInfo Severity = 48
+
+	// Warning records include information about potentially problematic operations.
+	SeverityWarn Severity = 64
+
+	// Error records include information about failed operations.
 	SeverityError Severity = 80
+
+	// Fatal records convey information about operations which cause a program's termination.
 	SeverityFatal Severity = 96
 )
 

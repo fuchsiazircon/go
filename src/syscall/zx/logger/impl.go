@@ -25,6 +25,10 @@ const (
 	MaxTags uint8 = 5
 	// Max tag length that can be passed to filter by listener.
 	MaxTagLenBytes uint8 = 63
+	// A placeholder tag which indicates to a `LogSink` that the tag should be replaced with
+	// the actual name of the logging component. If that name is unavailable, `LogSink`
+	// implementations should replace this value with `UNKNOWN`.
+	ComponentNamePlaceholderTag string = "COMPONENT_NAME"
 	// Max number of LogInterestSelectors that can be specified via a listener.
 	MaxLogSelectors uint8 = 5
 	// Max tags that will be attached to a LogMessage.
