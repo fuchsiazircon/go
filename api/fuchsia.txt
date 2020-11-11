@@ -820,7 +820,6 @@ pkg syscall/zx/diagnostics, type BatchIteratorWithCtxStub struct, Impl BatchIter
 pkg syscall/zx/diagnostics, type BatchIteratorWithCtxTransitionalBase struct
 pkg syscall/zx/diagnostics, type ClientSelectorConfiguration struct
 pkg syscall/zx/diagnostics, type ClientSelectorConfiguration struct, I_unknownData interface{}
-pkg syscall/zx/diagnostics, type ClientSelectorConfiguration struct, I_unknownHandles []zx.HandleInfo
 pkg syscall/zx/diagnostics, type ClientSelectorConfiguration struct, SelectAll bool
 pkg syscall/zx/diagnostics, type ClientSelectorConfiguration struct, Selectors []SelectorArgument
 pkg syscall/zx/diagnostics, type ClientSelectorConfiguration struct, embedded I_clientSelectorConfigurationTag
@@ -832,7 +831,6 @@ pkg syscall/zx/diagnostics, type DataType uint8
 pkg syscall/zx/diagnostics, type Format uint32
 pkg syscall/zx/diagnostics, type FormattedContent struct
 pkg syscall/zx/diagnostics, type FormattedContent struct, I_unknownData interface{}
-pkg syscall/zx/diagnostics, type FormattedContent struct, I_unknownHandles []zx.HandleInfo
 pkg syscall/zx/diagnostics, type FormattedContent struct, Json mem.Buffer
 pkg syscall/zx/diagnostics, type FormattedContent struct, Text mem.Buffer
 pkg syscall/zx/diagnostics, type FormattedContent struct, embedded I_formattedContentTag
@@ -858,7 +856,6 @@ pkg syscall/zx/diagnostics, type Selector struct, TreeSelector TreeSelector
 pkg syscall/zx/diagnostics, type Selector struct, TreeSelectorPresent bool
 pkg syscall/zx/diagnostics, type SelectorArgument struct
 pkg syscall/zx/diagnostics, type SelectorArgument struct, I_unknownData interface{}
-pkg syscall/zx/diagnostics, type SelectorArgument struct, I_unknownHandles []zx.HandleInfo
 pkg syscall/zx/diagnostics, type SelectorArgument struct, RawSelector string
 pkg syscall/zx/diagnostics, type SelectorArgument struct, StructuredSelector Selector
 pkg syscall/zx/diagnostics, type SelectorArgument struct, embedded I_selectorArgumentTag
@@ -879,14 +876,12 @@ pkg syscall/zx/diagnostics, type StreamParameters struct, StreamModePresent bool
 pkg syscall/zx/diagnostics, type StringSelector struct
 pkg syscall/zx/diagnostics, type StringSelector struct, ExactMatch string
 pkg syscall/zx/diagnostics, type StringSelector struct, I_unknownData interface{}
-pkg syscall/zx/diagnostics, type StringSelector struct, I_unknownHandles []zx.HandleInfo
 pkg syscall/zx/diagnostics, type StringSelector struct, StringPattern string
 pkg syscall/zx/diagnostics, type StringSelector struct, embedded I_stringSelectorTag
 pkg syscall/zx/diagnostics, type SubtreeSelector struct
 pkg syscall/zx/diagnostics, type SubtreeSelector struct, NodePath []StringSelector
 pkg syscall/zx/diagnostics, type TreeSelector struct
 pkg syscall/zx/diagnostics, type TreeSelector struct, I_unknownData interface{}
-pkg syscall/zx/diagnostics, type TreeSelector struct, I_unknownHandles []zx.HandleInfo
 pkg syscall/zx/diagnostics, type TreeSelector struct, PropertySelector PropertySelector
 pkg syscall/zx/diagnostics, type TreeSelector struct, SubtreeSelector SubtreeSelector
 pkg syscall/zx/diagnostics, type TreeSelector struct, embedded I_treeSelectorTag
@@ -3287,7 +3282,6 @@ pkg syscall/zx/io2, type DirectoryWatchedEvent struct
 pkg syscall/zx/io2, type DirectoryWatchedEvent struct, Added DirectoryEntry
 pkg syscall/zx/io2, type DirectoryWatchedEvent struct, Existing DirectoryEntry
 pkg syscall/zx/io2, type DirectoryWatchedEvent struct, I_unknownData interface{}
-pkg syscall/zx/io2, type DirectoryWatchedEvent struct, I_unknownHandles []zx.HandleInfo
 pkg syscall/zx/io2, type DirectoryWatchedEvent struct, Idle IdleEvent
 pkg syscall/zx/io2, type DirectoryWatchedEvent struct, Removed string
 pkg syscall/zx/io2, type DirectoryWatchedEvent struct, embedded I_directoryWatchedEventTag
@@ -3531,7 +3525,6 @@ pkg syscall/zx/io2, type Representation struct, Device DeviceInfo
 pkg syscall/zx/io2, type Representation struct, Directory DirectoryInfo
 pkg syscall/zx/io2, type Representation struct, File FileInfo
 pkg syscall/zx/io2, type Representation struct, I_unknownData interface{}
-pkg syscall/zx/io2, type Representation struct, I_unknownHandles []zx.HandleInfo
 pkg syscall/zx/io2, type Representation struct, Memory MemoryInfo
 pkg syscall/zx/io2, type Representation struct, Pipe PipeInfo
 pkg syscall/zx/io2, type Representation struct, PosixSocket PosixSocketInfo
@@ -3777,7 +3770,6 @@ pkg syscall/zx/mem, type Data struct
 pkg syscall/zx/mem, type Data struct, Buffer Buffer
 pkg syscall/zx/mem, type Data struct, Bytes []uint8
 pkg syscall/zx/mem, type Data struct, I_unknownData interface{}
-pkg syscall/zx/mem, type Data struct, I_unknownHandles []zx.HandleInfo
 pkg syscall/zx/mem, type Data struct, embedded I_dataTag
 pkg syscall/zx/mem, type I_dataTag uint64
 pkg syscall/zx/mem, type Range struct
