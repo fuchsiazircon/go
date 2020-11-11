@@ -9,6 +9,7 @@ package io
 import (
 	_zx "syscall/zx"
 	_bindings "syscall/zx/fidl"
+	fuchsiaio2 "syscall/zx/io2"
 	fuchsiamem "syscall/zx/mem"
 )
 
@@ -548,6 +549,28 @@ var _mnodeWithCtxNodeSetFlagsResponse = _bindings.CreateLazyMarshaler(nodeWithCt
 
 func (msg *nodeWithCtxNodeSetFlagsResponse) Marshaler() _bindings.Marshaler {
 	return _mnodeWithCtxNodeSetFlagsResponse
+}
+
+type fileWithCtxAdvisoryLockRequest struct {
+	_       struct{}                       `fidl:"s" fidl_size_v1:"16" fidl_alignment_v1:"8"`
+	Request fuchsiaio2.AdvisoryLockRequest `fidl_offset_v1:"0"`
+}
+
+var _mfileWithCtxAdvisoryLockRequest = _bindings.CreateLazyMarshaler(fileWithCtxAdvisoryLockRequest{})
+
+func (msg *fileWithCtxAdvisoryLockRequest) Marshaler() _bindings.Marshaler {
+	return _mfileWithCtxAdvisoryLockRequest
+}
+
+type fileWithCtxAdvisoryLockResponse struct {
+	_      struct{}                                     `fidl:"s" fidl_size_v1:"24" fidl_alignment_v1:"8"`
+	Result fuchsiaio2.AdvisoryLockingAdvisoryLockResult `fidl_offset_v1:"0"`
+}
+
+var _mfileWithCtxAdvisoryLockResponse = _bindings.CreateLazyMarshaler(fileWithCtxAdvisoryLockResponse{})
+
+func (msg *fileWithCtxAdvisoryLockResponse) Marshaler() _bindings.Marshaler {
+	return _mfileWithCtxAdvisoryLockResponse
 }
 
 type fileWithCtxCloneRequest struct {
@@ -1975,6 +1998,7 @@ func (p *NodeEventProxy) OnOpen(s int32, info *NodeInfo) error {
 }
 
 const (
+	FileAdvisoryLockOrdinal uint64 = 0x6358e94c468026fa
 	FileCloneOrdinal        uint64 = 0x5a61678f293ce16f
 	FileCloseOrdinal        uint64 = 0x5309c5bd1c33dc44
 	FileDescribeOrdinal     uint64 = 0xffcec215078dea0
@@ -1996,6 +2020,38 @@ const (
 )
 
 type FileWithCtxInterface _bindings.ChannelProxy
+
+// Acquires an advisory lock on the underlying file.
+//
+// The lock lasts until either this connection is closed or
+// this method is called with |AdvisoryLockType.UNLOCK| to release the lock
+// explicitly.
+//
+// Advisory locks are purely advisory. They do not prevent actual read or
+// write operations from occurring on the file, either through this
+// connection or through other connections.
+//
+// This method requires the following rights:
+//
+// * [`Rights.READ_BYTES`] if `request.type` is [`AdvisoryLockType.READ`].
+// * [`Rights.WRITE_BYTES`] if `request.type` is
+//   [`AdvisoryLockType.WRITE`].
+//
+// # Errors
+//
+// * `ZX_ERR_BAD_STATE` The specified type of lock cannot be acquired. For
+//   example, another connection might hold a conflicting lock type.
+// * `ZX_ERR_NOT_SUPPORTED` This file does not support advisory locking.
+// * `ZX_ERR_ACCESS_DENIED` This connection does not have sufficient rights
+//   to acquire the given type of lock.
+func (p *FileWithCtxInterface) AdvisoryLock(ctx_ _bindings.Context, request fuchsiaio2.AdvisoryLockRequest) (fuchsiaio2.AdvisoryLockingAdvisoryLockResult, error) {
+	req_ := &fileWithCtxAdvisoryLockRequest{
+		Request: request,
+	}
+	resp_ := &fileWithCtxAdvisoryLockResponse{}
+	err_ := ((*_bindings.ChannelProxy)(p)).Call(FileAdvisoryLockOrdinal, req_, resp_)
+	return resp_.Result, err_
+}
 
 // Create another connection to the same remote object.
 //
@@ -2242,6 +2298,30 @@ func (p *FileWithCtxInterface) GetBuffer(ctx_ _bindings.Context, flags uint32) (
 
 // File defines the interface of a node which contains a flat layout of data.
 type FileWithCtx interface {
+	// Acquires an advisory lock on the underlying file.
+	//
+	// The lock lasts until either this connection is closed or
+	// this method is called with |AdvisoryLockType.UNLOCK| to release the lock
+	// explicitly.
+	//
+	// Advisory locks are purely advisory. They do not prevent actual read or
+	// write operations from occurring on the file, either through this
+	// connection or through other connections.
+	//
+	// This method requires the following rights:
+	//
+	// * [`Rights.READ_BYTES`] if `request.type` is [`AdvisoryLockType.READ`].
+	// * [`Rights.WRITE_BYTES`] if `request.type` is
+	//   [`AdvisoryLockType.WRITE`].
+	//
+	// # Errors
+	//
+	// * `ZX_ERR_BAD_STATE` The specified type of lock cannot be acquired. For
+	//   example, another connection might hold a conflicting lock type.
+	// * `ZX_ERR_NOT_SUPPORTED` This file does not support advisory locking.
+	// * `ZX_ERR_ACCESS_DENIED` This connection does not have sufficient rights
+	//   to acquire the given type of lock.
+	AdvisoryLock(ctx_ _bindings.Context, request fuchsiaio2.AdvisoryLockRequest) (fuchsiaio2.AdvisoryLockingAdvisoryLockResult, error)
 	// Create another connection to the same remote object.
 	//
 	// `flags` may be any of:
@@ -2355,6 +2435,9 @@ type FileWithCtx interface {
 
 type FileWithCtxTransitionalBase struct{}
 
+func (_ *FileWithCtxTransitionalBase) AdvisoryLock(ctx_ _bindings.Context, request fuchsiaio2.AdvisoryLockRequest) (fuchsiaio2.AdvisoryLockingAdvisoryLockResult, error) {
+	panic("Not Implemented")
+}
 func (_ *FileWithCtxTransitionalBase) NodeGetFlags(ctx_ _bindings.Context) (int32, uint32, error) {
 	panic("Not Implemented")
 }
@@ -2375,6 +2458,19 @@ type FileWithCtxStub struct {
 
 func (s_ *FileWithCtxStub) Dispatch(args_ _bindings.DispatchArgs) (_bindings.Message, bool, error) {
 	switch args_.Ordinal {
+	case FileAdvisoryLockOrdinal:
+		in_ := fileWithCtxAdvisoryLockRequest{}
+		marshalerCtx, ok := _bindings.GetMarshalerContext(args_.Ctx)
+		if !ok {
+			return nil, false, _bindings.ErrMissingMarshalerContext
+		}
+		if _, _, err_ := _bindings.UnmarshalWithContext2(marshalerCtx, args_.Bytes, args_.HandleInfos, &in_); err_ != nil {
+			return nil, false, err_
+		}
+		result, err_ := s_.Impl.AdvisoryLock(args_.Ctx, in_.Request)
+		out_ := fileWithCtxAdvisoryLockResponse{}
+		out_.Result = result
+		return &out_, true, err_
 	case FileCloneOrdinal:
 		in_ := fileWithCtxCloneRequest{}
 		marshalerCtx, ok := _bindings.GetMarshalerContext(args_.Ctx)
