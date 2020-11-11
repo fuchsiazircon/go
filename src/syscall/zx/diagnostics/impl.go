@@ -443,7 +443,7 @@ const (
 // fidl struct or string representation.
 type SelectorArgument struct {
 	I_selectorArgumentTag `fidl:"x" fidl_size_v1:"24" fidl_alignment_v1:"8"`
-	I_unknownData         []byte
+	I_unknownData         interface{}
 	I_unknownHandles      []_zx.HandleInfo
 	// A Selector defining a pattern-matcher which selects for components within a hierarchy
 	// and properties in a data hierarchy namespaced by component.
@@ -493,6 +493,9 @@ func SelectorArgumentWithRawSelector(rawSelector string) SelectorArgument {
 	_u.SetRawSelector(rawSelector)
 	return _u
 }
+func (_m *SelectorArgument) GetUnknownData() _bindings.UnknownData {
+	return _m.I_unknownData.(_bindings.UnknownData)
+}
 
 type I_formattedContentTag uint64
 
@@ -506,7 +509,7 @@ const (
 // data, such that the content can be parsed into a file by itself.
 type FormattedContent struct {
 	I_formattedContentTag `fidl:"x" fidl_size_v1:"24" fidl_alignment_v1:"8"`
-	I_unknownData         []byte
+	I_unknownData         interface{}
 	I_unknownHandles      []_zx.HandleInfo
 	// A diagnostics schema encoded as json.
 	// The VMO will contain up to 1mb of diagnostics data.
@@ -552,6 +555,9 @@ func FormattedContentWithText(text fuchsiamem.Buffer) FormattedContent {
 	_u.SetText(text)
 	return _u
 }
+func (_m *FormattedContent) GetUnknownData() _bindings.UnknownData {
+	return _m.I_unknownData.(_bindings.UnknownData)
+}
 
 type I_clientSelectorConfigurationTag uint64
 
@@ -563,7 +569,7 @@ const (
 
 type ClientSelectorConfiguration struct {
 	I_clientSelectorConfigurationTag `fidl:"x" fidl_size_v1:"24" fidl_alignment_v1:"8"`
-	I_unknownData                    []byte
+	I_unknownData                    interface{}
 	I_unknownHandles                 []_zx.HandleInfo
 	// A vector of [fuchsia.diagnostics/SelectorArgument] which
 	// provide additional filters to scope data streams with. An empty vector is considered
@@ -610,6 +616,9 @@ func ClientSelectorConfigurationWithSelectAll(selectAll bool) ClientSelectorConf
 	_u.SetSelectAll(selectAll)
 	return _u
 }
+func (_m *ClientSelectorConfiguration) GetUnknownData() _bindings.UnknownData {
+	return _m.I_unknownData.(_bindings.UnknownData)
+}
 
 type I_stringSelectorTag uint64
 
@@ -623,7 +632,7 @@ const (
 // strings against.
 type StringSelector struct {
 	I_stringSelectorTag `fidl:"x" fidl_size_v1:"24" fidl_alignment_v1:"8"`
-	I_unknownData       []byte
+	I_unknownData       interface{}
 	I_unknownHandles    []_zx.HandleInfo
 	//   This is a provided string that defines a pattern to
 	//   match against. The parser treats asterisks (*), colons (:) and backslashes
@@ -682,6 +691,9 @@ func StringSelectorWithExactMatch(exactMatch string) StringSelector {
 	_u.SetExactMatch(exactMatch)
 	return _u
 }
+func (_m *StringSelector) GetUnknownData() _bindings.UnknownData {
+	return _m.I_unknownData.(_bindings.UnknownData)
+}
 
 type I_treeSelectorTag uint64
 
@@ -695,7 +707,7 @@ const (
 // named properties on those nodes.
 type TreeSelector struct {
 	I_treeSelectorTag `fidl:"x" fidl_size_v1:"24" fidl_alignment_v1:"8"`
-	I_unknownData     []byte
+	I_unknownData     interface{}
 	I_unknownHandles  []_zx.HandleInfo
 	// A selector defining a set of nodes to match, for which the entire subtree including
 	// those nodes are selected.
@@ -740,6 +752,9 @@ func TreeSelectorWithPropertySelector(propertySelector PropertySelector) TreeSel
 	var _u TreeSelector
 	_u.SetPropertySelector(propertySelector)
 	return _u
+}
+func (_m *TreeSelector) GetUnknownData() _bindings.UnknownData {
+	return _m.I_unknownData.(_bindings.UnknownData)
 }
 
 // Interest expresses the scope of clients' desired diagnostics data,

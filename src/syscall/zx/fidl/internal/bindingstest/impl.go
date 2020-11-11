@@ -874,7 +874,7 @@ const (
 
 type XUnion1 struct {
 	I_xUnion1Tag     `fidl:"x" fidl_size_v1:"24" fidl_alignment_v1:"8"`
-	I_unknownData    []byte
+	I_unknownData    interface{}
 	I_unknownHandles []_zx.HandleInfo
 	A                [3]int8    `fidl_ordinal:"1"`
 	B                TestSimple `fidl_ordinal:"2"`
@@ -929,6 +929,9 @@ func XUnion1WithD(d float32) XUnion1 {
 	var _u XUnion1
 	_u.SetD(d)
 	return _u
+}
+func (_m *XUnion1) GetUnknownData() _bindings.UnknownData {
+	return _m.I_unknownData.(_bindings.UnknownData)
 }
 
 type I_xUnion1AsUnionTag uint64
@@ -1040,7 +1043,7 @@ const (
 
 type XUnionInsideXUnion struct {
 	I_xUnionInsideXUnionTag `fidl:"x" fidl_size_v1:"24" fidl_alignment_v1:"8"`
-	I_unknownData           []byte
+	I_unknownData           interface{}
 	I_unknownHandles        []_zx.HandleInfo
 	A                       float32 `fidl_ordinal:"1"`
 	B                       XUnion1 `fidl_ordinal:"2"`
@@ -1081,6 +1084,9 @@ func XUnionInsideXUnionWithB(b XUnion1) XUnionInsideXUnion {
 	var _u XUnionInsideXUnion
 	_u.SetB(b)
 	return _u
+}
+func (_m *XUnionInsideXUnion) GetUnknownData() _bindings.UnknownData {
+	return _m.I_unknownData.(_bindings.UnknownData)
 }
 
 type I_strictXUnion1Tag uint64

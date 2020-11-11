@@ -974,15 +974,21 @@ func (m mXUnion) marshal(ctx MarshalerContext, v unsafevalue.Value, out *encoder
 			return newValueError(ErrInvalidXUnionTag, ordinal)
 		}
 
-		bytesFld, bytesOk := m.typ.FieldByName("I_unknownData")
-		handlesFld, handlesOk := m.typ.FieldByName("I_unknownHandles")
-		if bytesOk && handlesOk {
-			marshalEnvelopeUnknown(
-				out,
-				offset+8,
-				v.StructFieldOffset(bytesFld.Offset).Bytes(),
-				v.StructFieldOffset(handlesFld.Offset).HandleInfos())
+		fld, fldOk := m.typ.FieldByName("I_unknownData")
+		if !fldOk {
+			return errorf("internal error (no unknown field found in flexible union to encode)")
 		}
+		rawUnknownData := v.StructFieldOffset(fld.Offset).Interface()
+		unknownData, ok := rawUnknownData.(UnknownData)
+		if !ok {
+			return errorf("internal error (unexpected union I_unknownData type {})", rawUnknownData)
+		}
+		marshalEnvelopeUnknown(
+			out,
+			offset+8,
+			unknownData.Bytes,
+			unknownData.Handles,
+		)
 		return nil
 	}
 
@@ -1039,20 +1045,18 @@ func (m mXUnion) unmarshalWithOptSpecified(ctx MarshalerContext, in *decoder, of
 
 		v.StructFieldOffset(0).SetUint64(ordinal)
 
-		unknownData, unknownHandles, err := unmarshalEnvelopeUnknown(in, offset+8)
+		bytes, handles, err := unmarshalEnvelopeUnknown(in, offset+8)
 		if err != nil {
 			return err
 		}
-
 		fld, ok := m.typ.FieldByName("I_unknownData")
-		if ok {
-			v.StructFieldOffset(fld.Offset).SetBytes(unknownData)
+		if !ok {
+			return errorf("internal error (no unknown field found in flexible union to decode into)")
 		}
-		fld, ok = m.typ.FieldByName("I_unknownHandles")
-		if ok {
-			v.StructFieldOffset(fld.Offset).SetHandleInfos(unknownHandles)
-		}
-
+		v.StructFieldOffset(fld.Offset).SetInterface(UnknownData{
+			Bytes:   bytes,
+			Handles: handles,
+		})
 		return nil
 	}
 
@@ -1295,7 +1299,7 @@ func (m mTable) marshal(ctx MarshalerContext, v unsafevalue.Value, out *encoder,
 		var ok bool
 		unknownData, ok = rawUnknownData.(map[uint64]UnknownData)
 		if !ok {
-			return errorf("internal error (unexpected I_unknownData type {})", rawUnknownData)
+			return errorf("internal error (unexpected table I_unknownData type {})", rawUnknownData)
 		}
 		// Determining max ordinal from unknown ordinals.
 		for unknownOrdinal := range unknownData {
