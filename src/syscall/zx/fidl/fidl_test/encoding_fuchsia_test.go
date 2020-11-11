@@ -727,17 +727,36 @@ func TestBitsApi(t *testing.T) {
 	}
 }
 
+func TestUnionApi(t *testing.T) {
+	union := bindingstest.XUnion1{
+		I_xUnion1Tag: 4,
+		I_unknownData: fidl.UnknownData{
+			Bytes: []byte{51},
+		},
+	}
+	if union.Which() != bindingstest.XUnion1_unknownData {
+		t.Errorf("Expected unknown union to have unknown tag")
+	}
+
+	data := union.GetUnknownData()
+	if len(data.Bytes) != 1 || data.Bytes[0] != 51 {
+		t.Errorf("Expected unknown data to be [51], got: %v", data.Bytes)
+	}
+	if len(data.Handles) != 0 {
+		t.Errorf("Expected empty unknown handles")
+	}
+}
+
 func TestTableApi(t *testing.T) {
 	var emptyTable bindingstest.SimpleTable
 	if emptyTable.HasUnknownData() {
-		t.Errorf("Expectd new table to have empty unknown data")
+		t.Errorf("Expected new table to have empty unknown data")
 	}
 
 	table := bindingstest.SimpleTable{
 		I_unknownData: map[uint64]fidl.UnknownData{
 			3: {
-				Bytes:   []byte{51},
-				Handles: []zx.HandleInfo{},
+				Bytes: []byte{51},
 			},
 		},
 	}

@@ -69,9 +69,14 @@ generate_file {third_party/go/src/syscall/zx/,}fidl/internal/bindingstest \
 generate_file sdk/fidl/fuchsia.mem mem \
   --files zircon/vdso/zx_common.fidl
 
-generate_file sdk/fidl/fuchsia.io io \
+generate_file sdk/fidl/fuchsia.io2 io2 \
   --files zircon/vdso/zx_common.fidl \
   --files sdk/fidl/fuchsia.mem/*.fidl
+
+generate_file sdk/fidl/fuchsia.io io \
+  --files zircon/vdso/zx_common.fidl \
+  --files sdk/fidl/fuchsia.mem/*.fidl \
+  --files sdk/fidl/fuchsia.io2/*.fidl
 
 generate_file sdk/fidl/fuchsia.posix posix
 
@@ -80,6 +85,7 @@ generate_file sdk/fidl/fuchsia.posix.socket posix/socket \
   --files sdk/fidl/fuchsia.posix/*.fidl \
   --files sdk/fidl/fuchsia.net/*.fidl \
   --files sdk/fidl/fuchsia.mem/*.fidl \
+  --files sdk/fidl/fuchsia.io2/*.fidl \
   --files sdk/fidl/fuchsia.io/*.fidl
 
 generate_file sdk/fidl/fuchsia.hardware.ethernet hardware/ethernet \
@@ -107,6 +113,7 @@ generate_file sdk/fidl/fuchsia.logger logger \
 generate_file sdk/fidl/fuchsia.net.stack net/stack \
   --files zircon/vdso/zx_common.fidl \
   --files sdk/fidl/fuchsia.mem/*.fidl \
+  --files sdk/fidl/fuchsia.io2/*.fidl \
   --files sdk/fidl/fuchsia.io/*.fidl \
   --files sdk/fidl/fuchsia.diagnostics/*.fidl \
   --files sdk/fidl/fuchsia.logger/*.fidl \
