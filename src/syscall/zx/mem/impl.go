@@ -81,7 +81,7 @@ const (
 // need to be provided out-of-line in a `Buffer`).
 type Data struct {
 	I_dataTag        `fidl:"x" fidl_size_v1:"24" fidl_alignment_v1:"8"`
-	I_unknownData    []byte
+	I_unknownData    interface{}
 	I_unknownHandles []_zx.HandleInfo
 	// The binary data provided inline in the message.
 	Bytes []uint8 `fidl_bounds:"" fidl_ordinal:"1"`
@@ -124,4 +124,7 @@ func DataWithBuffer(buffer Buffer) Data {
 	var _u Data
 	_u.SetBuffer(buffer)
 	return _u
+}
+func (_m *Data) GetUnknownData() _bindings.UnknownData {
+	return _m.I_unknownData.(_bindings.UnknownData)
 }
