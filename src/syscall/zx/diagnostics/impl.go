@@ -444,7 +444,6 @@ const (
 type SelectorArgument struct {
 	I_selectorArgumentTag `fidl:"x" fidl_size_v1:"24" fidl_alignment_v1:"8"`
 	I_unknownData         interface{}
-	I_unknownHandles      []_zx.HandleInfo
 	// A Selector defining a pattern-matcher which selects for components within a hierarchy
 	// and properties in a data hierarchy namespaced by component.
 	StructuredSelector Selector `fidl_ordinal:"1"`
@@ -510,7 +509,6 @@ const (
 type FormattedContent struct {
 	I_formattedContentTag `fidl:"x" fidl_size_v1:"24" fidl_alignment_v1:"8"`
 	I_unknownData         interface{}
-	I_unknownHandles      []_zx.HandleInfo
 	// A diagnostics schema encoded as json.
 	// The VMO will contain up to 1mb of diagnostics data.
 	Json fuchsiamem.Buffer `fidl_ordinal:"1"`
@@ -570,7 +568,6 @@ const (
 type ClientSelectorConfiguration struct {
 	I_clientSelectorConfigurationTag `fidl:"x" fidl_size_v1:"24" fidl_alignment_v1:"8"`
 	I_unknownData                    interface{}
-	I_unknownHandles                 []_zx.HandleInfo
 	// A vector of [fuchsia.diagnostics/SelectorArgument] which
 	// provide additional filters to scope data streams with. An empty vector is considered
 	// a misconfiguration and will result in an epitaph signaling incorrect parameters.
@@ -633,7 +630,6 @@ const (
 type StringSelector struct {
 	I_stringSelectorTag `fidl:"x" fidl_size_v1:"24" fidl_alignment_v1:"8"`
 	I_unknownData       interface{}
-	I_unknownHandles    []_zx.HandleInfo
 	//   This is a provided string that defines a pattern to
 	//   match against. The parser treats asterisks (*), colons (:) and backslashes
 	//   (\) as special characters.
@@ -708,7 +704,6 @@ const (
 type TreeSelector struct {
 	I_treeSelectorTag `fidl:"x" fidl_size_v1:"24" fidl_alignment_v1:"8"`
 	I_unknownData     interface{}
-	I_unknownHandles  []_zx.HandleInfo
 	// A selector defining a set of nodes to match, for which the entire subtree including
 	// those nodes are selected.
 	SubtreeSelector SubtreeSelector `fidl_ordinal:"1"`

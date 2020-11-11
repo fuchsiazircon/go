@@ -80,9 +80,8 @@ const (
 // `bytes`) but also need to support arbitrary amounts of data (i.e., which
 // need to be provided out-of-line in a `Buffer`).
 type Data struct {
-	I_dataTag        `fidl:"x" fidl_size_v1:"24" fidl_alignment_v1:"8"`
-	I_unknownData    interface{}
-	I_unknownHandles []_zx.HandleInfo
+	I_dataTag     `fidl:"x" fidl_size_v1:"24" fidl_alignment_v1:"8"`
+	I_unknownData interface{}
 	// The binary data provided inline in the message.
 	Bytes []uint8 `fidl_bounds:"" fidl_ordinal:"1"`
 	// The binary data provided out-of-line in a `Buffer`.

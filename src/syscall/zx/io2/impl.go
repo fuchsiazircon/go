@@ -2050,7 +2050,6 @@ const (
 type Representation struct {
 	I_representationTag `fidl:"x" fidl_size_v1:"24" fidl_alignment_v1:"8"`
 	I_unknownData       interface{}
-	I_unknownHandles    []_zx.HandleInfo
 	// See [`NodeProtocols.CONNECTOR`].
 	Connector ConnectorInfo `fidl_ordinal:"1"`
 	// See [`NodeProtocols.DIRECTORY`].
@@ -2386,7 +2385,6 @@ const (
 type DirectoryWatchedEvent struct {
 	I_directoryWatchedEventTag `fidl:"x" fidl_size_v1:"24" fidl_alignment_v1:"8"`
 	I_unknownData              interface{}
-	I_unknownHandles           []_zx.HandleInfo
 	// Indicates a node already existed in the directory when watching started.
 	Existing DirectoryEntry `fidl_ordinal:"1"`
 	// Indicates that no more `existing` events will be sent.
