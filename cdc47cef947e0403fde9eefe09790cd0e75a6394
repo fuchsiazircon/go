@@ -3,6 +3,29 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "e9e4092c_534f3ea5",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 44750
+      },
+      "writtenOn": "2020-11-12T15:01:12Z",
+      "side": 1,
+      "message": "(so i remember to fix this): this should be I_unknownHandles",
+      "range": {
+        "startLine": 15,
+        "startChar": 13,
+        "endLine": 15,
+        "endChar": 27
+      },
+      "revId": "cdc47cef947e0403fde9eefe09790cd0e75a6394",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "411fc32c_d09ec16e",
         "filename": "src/syscall/zx/fidl/fidl_test/encoding_fuchsia_test.go",
         "patchSetId": 1
