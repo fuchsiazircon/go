@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "411fc32c_d09ec16e",
+        "filename": "src/syscall/zx/fidl/fidl_test/encoding_fuchsia_test.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 735,
+      "author": {
+        "id": 31168
+      },
+      "writtenOn": "2020-11-12T12:59:24Z",
+      "side": 1,
+      "message": "nit: remove\n\nbetter to rely on default initialization, which here will produce a `nil` for the handles slice which is safe to query for `len`, append to, etc.",
+      "revId": "cdc47cef947e0403fde9eefe09790cd0e75a6394",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    }
+  ]
+}
