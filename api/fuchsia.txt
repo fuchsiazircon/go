@@ -1033,6 +1033,8 @@ pkg syscall/zx/fidl, const ErrUnspecifiedHandleRights = 28
 pkg syscall/zx/fidl, const ErrUnspecifiedHandleRights ErrorCode
 pkg syscall/zx/fidl, const ErrUnspecifiedHandleType = 34
 pkg syscall/zx/fidl, const ErrUnspecifiedHandleType ErrorCode
+pkg syscall/zx/fidl, const ErrValueTypeHandles = 35
+pkg syscall/zx/fidl, const ErrValueTypeHandles ErrorCode
 pkg syscall/zx/fidl, const ErrVectorTooLong = 4
 pkg syscall/zx/fidl, const ErrVectorTooLong ErrorCode
 pkg syscall/zx/fidl, const FidlWireFormatMagicNumberInitial = 1
