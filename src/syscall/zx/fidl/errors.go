@@ -65,6 +65,7 @@ const (
 	ErrDuplicateTxidWaiting
 	ErrIncorrectHandleType
 	ErrUnspecifiedHandleType
+	ErrValueTypeHandles
 )
 
 var errorCodeNames = []string{
@@ -103,6 +104,7 @@ var errorCodeNames = []string{
 	ErrDuplicateTxidWaiting:        "ErrDuplicateTxidWaiting",
 	ErrIncorrectHandleType:         "ErrIncorrectHandleType",
 	ErrUnspecifiedHandleType:       "ErrUnspecifiedHandleType",
+	ErrValueTypeHandles:            "ErrValueTypeHandles",
 }
 
 func (c ErrorCode) String() string {
@@ -183,6 +185,8 @@ func (e ErrorCode) Error() string {
 		return "handle type is incorrect"
 	case ErrUnspecifiedHandleType:
 		return "handle type is unspecified"
+	case ErrValueTypeHandles:
+		return "cannot encode or decode value type with handles in unknown data"
 	default:
 		return e.String()
 	}

@@ -315,7 +315,7 @@ const (
 )
 
 type NameLookupLookupIpResult struct {
-	I_nameLookupLookupIpResultTag `fidl:"x!" fidl_size_v1:"24" fidl_alignment_v1:"8"`
+	I_nameLookupLookupIpResultTag `fidl:"x!" fidl_size_v1:"24" fidl_alignment_v1:"8" fidl_resource:"true"`
 	Response                      NameLookupLookupIpResponse `fidl_ordinal:"1"`
 	Err                           LookupError                `fidl_ordinal:"2"`
 }
@@ -358,7 +358,7 @@ const (
 )
 
 type NameLookupLookupHostnameResult struct {
-	I_nameLookupLookupHostnameResultTag `fidl:"x!" fidl_size_v1:"24" fidl_alignment_v1:"8"`
+	I_nameLookupLookupHostnameResultTag `fidl:"x!" fidl_size_v1:"24" fidl_alignment_v1:"8" fidl_resource:"true"`
 	Response                            NameLookupLookupHostnameResponse `fidl_ordinal:"1"`
 	Err                                 LookupError                      `fidl_ordinal:"2"`
 }
@@ -402,7 +402,7 @@ const (
 
 // Represents an IP address that may be either v4 or v6.
 type IpAddress struct {
-	I_ipAddressTag `fidl:"x!" fidl_size_v1:"24" fidl_alignment_v1:"8"`
+	I_ipAddressTag `fidl:"x!" fidl_size_v1:"24" fidl_alignment_v1:"8" fidl_resource:"false"`
 	Ipv4           Ipv4Address `fidl_ordinal:"1"`
 	Ipv6           Ipv6Address `fidl_ordinal:"2"`
 }
@@ -446,7 +446,7 @@ const (
 
 // Represents an IP socket address that may be either v4 or v6.
 type SocketAddress struct {
-	I_socketAddressTag `fidl:"x!" fidl_size_v1:"24" fidl_alignment_v1:"8"`
+	I_socketAddressTag `fidl:"x!" fidl_size_v1:"24" fidl_alignment_v1:"8" fidl_resource:"false"`
 	Ipv4               Ipv4SocketAddress `fidl_ordinal:"1"`
 	Ipv6               Ipv6SocketAddress `fidl_ordinal:"2"`
 }

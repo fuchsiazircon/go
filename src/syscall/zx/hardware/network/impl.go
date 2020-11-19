@@ -1045,7 +1045,7 @@ const (
 )
 
 type DeviceOpenSessionResult struct {
-	I_deviceOpenSessionResultTag `fidl:"x!" fidl_size_v1:"24" fidl_alignment_v1:"8"`
+	I_deviceOpenSessionResultTag `fidl:"x!" fidl_size_v1:"24" fidl_alignment_v1:"8" fidl_resource:"true"`
 	Response                     DeviceOpenSessionResponse `fidl_ordinal:"1"`
 	Err                          int32                     `fidl_ordinal:"2"`
 }
@@ -1082,7 +1082,7 @@ func DeviceOpenSessionResultWithErr(err int32) DeviceOpenSessionResult {
 
 // Dynamic device information.
 type Status struct {
-	_             struct{} `fidl:"t" fidl_size_v1:"16" fidl_alignment_v1:"8"`
+	_             struct{} `fidl:"t" fidl_size_v1:"16" fidl_alignment_v1:"8" fidl_resource:"false"`
 	I_unknownData interface{}
 	// Device status flags.
 	Flags        StatusFlags `fidl_ordinal:"1"`

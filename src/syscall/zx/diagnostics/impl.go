@@ -396,7 +396,7 @@ const (
 )
 
 type BatchIteratorGetNextResult struct {
-	I_batchIteratorGetNextResultTag `fidl:"x!" fidl_size_v1:"24" fidl_alignment_v1:"8"`
+	I_batchIteratorGetNextResultTag `fidl:"x!" fidl_size_v1:"24" fidl_alignment_v1:"8" fidl_resource:"true"`
 	Response                        BatchIteratorGetNextResponse `fidl_ordinal:"1"`
 	Err                             ReaderError                  `fidl_ordinal:"2"`
 }
@@ -442,7 +442,7 @@ const (
 // Argument used for Archive selectors, can be either the pre-parsed
 // fidl struct or string representation.
 type SelectorArgument struct {
-	I_selectorArgumentTag `fidl:"x" fidl_size_v1:"24" fidl_alignment_v1:"8"`
+	I_selectorArgumentTag `fidl:"x" fidl_size_v1:"24" fidl_alignment_v1:"8" fidl_resource:"false"`
 	I_unknownData         interface{}
 	// A Selector defining a pattern-matcher which selects for components within a hierarchy
 	// and properties in a data hierarchy namespaced by component.
@@ -507,7 +507,7 @@ const (
 // A fidl union containing a complete hierarchy of structured diagnostics
 // data, such that the content can be parsed into a file by itself.
 type FormattedContent struct {
-	I_formattedContentTag `fidl:"x" fidl_size_v1:"24" fidl_alignment_v1:"8"`
+	I_formattedContentTag `fidl:"x" fidl_size_v1:"24" fidl_alignment_v1:"8" fidl_resource:"true"`
 	I_unknownData         interface{}
 	// A diagnostics schema encoded as json.
 	// The VMO will contain up to 1mb of diagnostics data.
@@ -566,7 +566,7 @@ const (
 )
 
 type ClientSelectorConfiguration struct {
-	I_clientSelectorConfigurationTag `fidl:"x" fidl_size_v1:"24" fidl_alignment_v1:"8"`
+	I_clientSelectorConfigurationTag `fidl:"x" fidl_size_v1:"24" fidl_alignment_v1:"8" fidl_resource:"false"`
 	I_unknownData                    interface{}
 	// A vector of [fuchsia.diagnostics/SelectorArgument] which
 	// provide additional filters to scope data streams with. An empty vector is considered
@@ -628,7 +628,7 @@ const (
 // StringSelector is an union defining different ways to describe a pattern to match
 // strings against.
 type StringSelector struct {
-	I_stringSelectorTag `fidl:"x" fidl_size_v1:"24" fidl_alignment_v1:"8"`
+	I_stringSelectorTag `fidl:"x" fidl_size_v1:"24" fidl_alignment_v1:"8" fidl_resource:"false"`
 	I_unknownData       interface{}
 	//   This is a provided string that defines a pattern to
 	//   match against. The parser treats asterisks (*), colons (:) and backslashes
@@ -702,7 +702,7 @@ const (
 // TreeSelector represents a selection request on a hierarchy of named nodes, with
 // named properties on those nodes.
 type TreeSelector struct {
-	I_treeSelectorTag `fidl:"x" fidl_size_v1:"24" fidl_alignment_v1:"8"`
+	I_treeSelectorTag `fidl:"x" fidl_size_v1:"24" fidl_alignment_v1:"8" fidl_resource:"false"`
 	I_unknownData     interface{}
 	// A selector defining a set of nodes to match, for which the entire subtree including
 	// those nodes are selected.
@@ -755,7 +755,7 @@ func (_m *TreeSelector) GetUnknownData() _bindings.UnknownData {
 // Interest expresses the scope of clients' desired diagnostics data,
 // e.g. for filtering messages or controlling their generation.
 type Interest struct {
-	_             struct{} `fidl:"t" fidl_size_v1:"16" fidl_alignment_v1:"8"`
+	_             struct{} `fidl:"t" fidl_size_v1:"16" fidl_alignment_v1:"8" fidl_resource:"false"`
 	I_unknownData interface{}
 	// Minimum desired severity. Components should include records at or
 	// above this severity.
@@ -799,7 +799,7 @@ func (u *Interest) GetUnknownData() map[uint64]_bindings.UnknownData {
 
 // Parameters needed to configure a stream of diagnostics information.
 type StreamParameters struct {
-	_             struct{} `fidl:"t" fidl_size_v1:"16" fidl_alignment_v1:"8"`
+	_             struct{} `fidl:"t" fidl_size_v1:"16" fidl_alignment_v1:"8" fidl_resource:"false"`
 	I_unknownData interface{}
 	// A [fuchsia.diagnostics/DataType] that specifies the diagnostics data type
 	// to stream to the client.
@@ -970,7 +970,7 @@ func (u *StreamParameters) GetUnknownData() map[uint64]_bindings.UnknownData {
 // will match all echo.cmx instances running only in realms directly under hub, but none
 // nested further.
 type ComponentSelector struct {
-	_             struct{} `fidl:"t" fidl_size_v1:"16" fidl_alignment_v1:"8"`
+	_             struct{} `fidl:"t" fidl_size_v1:"16" fidl_alignment_v1:"8" fidl_resource:"false"`
 	I_unknownData interface{}
 	// Vector encoding the a pattern for monikers of components being selected for.
 	// These monikers are child-monikers relative to a "root" hierarchy that the archivist
@@ -1029,7 +1029,7 @@ func (u *ComponentSelector) GetUnknownData() map[uint64]_bindings.UnknownData {
 //    Subtree selection:
 //         realm1/realm2/echo.cmx:root/active_users
 type Selector struct {
-	_             struct{} `fidl:"t" fidl_size_v1:"16" fidl_alignment_v1:"8"`
+	_             struct{} `fidl:"t" fidl_size_v1:"16" fidl_alignment_v1:"8" fidl_resource:"false"`
 	I_unknownData interface{}
 	// The selector defining a pattern of component monikers to match
 	// against.
