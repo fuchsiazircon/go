@@ -24,6 +24,13 @@ const (
 	isStrict   strictness = true
 )
 
+type resourceness bool
+
+const (
+	isResourceType resourceness = true
+	isValueType    resourceness = false
+)
+
 // MustCreateMarshaler is like CreateMarshaler but panics if the sample struct
 // cannot be used to create a marshaler. It simplifies safe initialization of
 // global variables holding marshalers.
@@ -175,6 +182,7 @@ const tagHandleSubtype = "fidl_handle_subtype"
 const tagOrdinal = "fidl_ordinal"
 const tagBounds = "fidl_bounds"
 const tagMarshalerKind = "fidl"
+const tagIsResource = "fidl_resource"
 
 // These rights come from FTP-028
 // (all requests and interfaces have the same handle rights)
@@ -382,26 +390,36 @@ func createMarshaler(typ reflect.Type) (Marshaler, error) {
 		return s, nil
 	case xunionTag, strictXunionTag:
 		strictness := strictness(kind == strictXunionTag)
+		isResource, err := readBoolTag(tagField, tagIsResource)
+		if err != nil {
+			return nil, errors.New("error creating marshaller for " + typ.String() + ": " + err.Error())
+		}
 
 		ordinalToFields := make(map[uint64]mField)
 		for i := 0; i < len(fields); i++ {
 			ordinalToFields[ordinals[i]] = fields[i]
 		}
 		return mXUnion{
-			typ:        typ,
-			fields:     ordinalToFields,
-			ordinals:   ordinals,
-			size:       size,
-			alignment:  alignment,
-			strictness: strictness,
+			typ:          typ,
+			fields:       ordinalToFields,
+			ordinals:     ordinals,
+			size:         size,
+			alignment:    alignment,
+			strictness:   strictness,
+			resourceness: resourceness(isResource),
 		}, nil
 	case tableTag:
+		isResource, err := readBoolTag(tagField, tagIsResource)
+		if err != nil {
+			return nil, errors.New("error creating marshaller for " + typ.String() + ": " + err.Error())
+		}
 		return mTable{
 			fields:          fields,
 			presenceOffsets: presenceOffsets,
 			size:            size,
 			alignment:       alignment,
 			ordinals:        ordinals,
+			resourceness:    resourceness(isResource),
 		}, nil
 	default:
 		return nil, errors.New("unknown kind tag on " + nicefmt(typ))
@@ -502,6 +520,18 @@ func readBoundsTag(field reflect.StructField) bounds {
 		nums = append(nums, num)
 	}
 	return bounds(nums)
+}
+
+func readBoolTag(field reflect.StructField, tagKey string) (bool, error) {
+	content, ok := field.Tag.Lookup(tagKey)
+	if !ok {
+		return false, errors.New(tagKey + " not found on field " + field.Name)
+	}
+	res, err := strconv.ParseBool(content)
+	if err != nil {
+		return false, errors.New("error parsing bool body from tag " + tagKey + " " + err.Error())
+	}
+	return res, nil
 }
 
 func readIntTag(field reflect.StructField, tagKey string) (int, error) {
@@ -948,12 +978,21 @@ func (_ mEmptyStruct) unmarshal(ctx MarshalerContext, in *decoder, offset int, v
 	return nil
 }
 
+// closeHandles closes all the handles in the provided slice, ignoring any
+// errors (best effort)
+func closeHandles(handles []zx.HandleInfo) {
+	for i := range handles {
+		_ = handleClose(&handles[i].Handle)
+	}
+}
+
 type mXUnion struct {
 	typ             reflect.Type
 	fields          map[uint64]mField
 	ordinals        []uint64
 	size, alignment int
 	strictness
+	resourceness
 }
 
 func (m mXUnion) getMarshalSize(ctx MarshalerContext) int {
@@ -982,6 +1021,10 @@ func (m mXUnion) marshal(ctx MarshalerContext, v unsafevalue.Value, out *encoder
 		unknownData, ok := rawUnknownData.(UnknownData)
 		if !ok {
 			return errorf("internal error (unexpected union I_unknownData type {})", rawUnknownData)
+		}
+		if len(unknownData.Handles) > 0 && m.resourceness == isValueType {
+			closeHandles(unknownData.Handles)
+			return ErrValueTypeHandles
 		}
 		marshalEnvelopeUnknown(
 			out,
@@ -1032,22 +1075,19 @@ func (m mXUnion) unmarshalWithOptSpecified(ctx MarshalerContext, in *decoder, of
 	// If we reach here, ordinal != 0.
 	field, ok := m.fields[ordinal]
 	if !ok {
-		if m.strictness == isStrict {
-			// Best effort.
-			_, unknownHandles, err := unmarshalEnvelopeUnknown(in, offset+8)
-			if err == nil {
-				for i := range unknownHandles {
-					_ = handleClose(&unknownHandles[i].Handle)
-				}
-			}
-			return newValueError(ErrInvalidXUnionTag, ordinal)
-		}
-
 		v.StructFieldOffset(0).SetUint64(ordinal)
 
 		bytes, handles, err := unmarshalEnvelopeUnknown(in, offset+8)
 		if err != nil {
 			return err
+		}
+		if m.strictness == isStrict {
+			closeHandles(handles)
+			return newValueError(ErrInvalidXUnionTag, ordinal)
+		}
+		if len(handles) > 0 && m.resourceness == isValueType {
+			closeHandles(handles)
+			return ErrValueTypeHandles
 		}
 		fld, ok := m.typ.FieldByName("I_unknownData")
 		if !ok {
@@ -1124,6 +1164,7 @@ type mTable struct {
 	presenceOffsets []uintptr
 	ordinals        []uint64
 	size, alignment int
+	resourceness
 }
 
 func (m mTable) getMarshalSize(ctx MarshalerContext) int {
@@ -1286,6 +1327,14 @@ func unmarshalEnvelope(ctx MarshalerContext, m Marshaler, in *decoder, offset in
 	return unmarshalEnvelopeContent(ctx, header, m, in, v, mode)
 }
 
+// closeUnknownFieldHandles closes all of the handles in the provided map,
+// ignoring any errors (best effort).
+func closeUnknownFieldHandles(unknownFields map[uint64]UnknownData) {
+	for _, data := range unknownFields {
+		closeHandles(data.Handles)
+	}
+}
+
 func (m mTable) marshal(ctx MarshalerContext, v unsafevalue.Value, out *encoder, offset int) error {
 	var (
 		maxOrdinal   uint64
@@ -1305,6 +1354,15 @@ func (m mTable) marshal(ctx MarshalerContext, v unsafevalue.Value, out *encoder,
 		for unknownOrdinal := range unknownData {
 			if maxOrdinal < unknownOrdinal {
 				maxOrdinal = unknownOrdinal
+			}
+		}
+	}
+
+	if m.resourceness == isValueType {
+		for _, data := range unknownData {
+			if len(data.Handles) > 0 {
+				closeUnknownFieldHandles(unknownData)
+				return ErrValueTypeHandles
 			}
 		}
 	}
@@ -1433,6 +1491,15 @@ func (m mTable) unmarshal(ctx MarshalerContext, in *decoder, offset int, v unsaf
 		envelopeOffset += 16
 		if fieldKnown {
 			index++
+		}
+	}
+
+	if m.resourceness == isValueType {
+		for _, data := range unknownData {
+			if len(data.Handles) > 0 {
+				closeUnknownFieldHandles(unknownData)
+				return ErrValueTypeHandles
+			}
 		}
 	}
 	return nil

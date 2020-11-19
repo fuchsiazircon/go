@@ -1033,6 +1033,8 @@ pkg syscall/zx/fidl, const ErrUnspecifiedHandleRights = 28
 pkg syscall/zx/fidl, const ErrUnspecifiedHandleRights ErrorCode
 pkg syscall/zx/fidl, const ErrUnspecifiedHandleType = 34
 pkg syscall/zx/fidl, const ErrUnspecifiedHandleType ErrorCode
+pkg syscall/zx/fidl, const ErrValueTypeHandles = 35
+pkg syscall/zx/fidl, const ErrValueTypeHandles ErrorCode
 pkg syscall/zx/fidl, const ErrVectorTooLong = 4
 pkg syscall/zx/fidl, const ErrVectorTooLong ErrorCode
 pkg syscall/zx/fidl, const FidlWireFormatMagicNumberInitial = 1
@@ -2864,9 +2866,9 @@ pkg syscall/zx/io2, method (*DirectoryWithCtxInterface) ExpectOnConnectionInfo(c
 pkg syscall/zx/io2, method (*DirectoryWithCtxInterface) GetAttributes(context.Context, NodeAttributesQuery) (NodeGetAttributesResult, error)
 pkg syscall/zx/io2, method (*DirectoryWithCtxInterface) GetToken(context.Context) (NodeGetTokenResult, error)
 pkg syscall/zx/io2, method (*DirectoryWithCtxInterface) Handle() *zx.Handle
-pkg syscall/zx/io2, method (*DirectoryWithCtxInterface) Link(context.Context, string, zx.Handle, string) (DirectoryLinkResult, error)
+pkg syscall/zx/io2, method (*DirectoryWithCtxInterface) Link(context.Context, string, zx.Event, string) (DirectoryLinkResult, error)
 pkg syscall/zx/io2, method (*DirectoryWithCtxInterface) Open(context.Context, string, OpenMode, ConnectionOptions, zx.Channel) error
-pkg syscall/zx/io2, method (*DirectoryWithCtxInterface) Rename(context.Context, string, zx.Handle, string) (DirectoryRenameResult, error)
+pkg syscall/zx/io2, method (*DirectoryWithCtxInterface) Rename(context.Context, string, zx.Event, string) (DirectoryRenameResult, error)
 pkg syscall/zx/io2, method (*DirectoryWithCtxInterface) Reopen(context.Context, ConnectionOptions, zx.Channel) error
 pkg syscall/zx/io2, method (*DirectoryWithCtxInterface) Sync(context.Context) (NodeSyncResult, error)
 pkg syscall/zx/io2, method (*DirectoryWithCtxInterface) Unlink(context.Context, string) (DirectoryUnlinkResult, error)
@@ -3302,9 +3304,9 @@ pkg syscall/zx/io2, type DirectoryWithCtx interface, Describe(context.Context, C
 pkg syscall/zx/io2, type DirectoryWithCtx interface, Enumerate(context.Context, DirectoryEnumerateOptions, DirectoryIteratorWithCtxInterfaceRequest) error
 pkg syscall/zx/io2, type DirectoryWithCtx interface, GetAttributes(context.Context, NodeAttributesQuery) (NodeGetAttributesResult, error)
 pkg syscall/zx/io2, type DirectoryWithCtx interface, GetToken(context.Context) (NodeGetTokenResult, error)
-pkg syscall/zx/io2, type DirectoryWithCtx interface, Link(context.Context, string, zx.Handle, string) (DirectoryLinkResult, error)
+pkg syscall/zx/io2, type DirectoryWithCtx interface, Link(context.Context, string, zx.Event, string) (DirectoryLinkResult, error)
 pkg syscall/zx/io2, type DirectoryWithCtx interface, Open(context.Context, string, OpenMode, ConnectionOptions, zx.Channel) error
-pkg syscall/zx/io2, type DirectoryWithCtx interface, Rename(context.Context, string, zx.Handle, string) (DirectoryRenameResult, error)
+pkg syscall/zx/io2, type DirectoryWithCtx interface, Rename(context.Context, string, zx.Event, string) (DirectoryRenameResult, error)
 pkg syscall/zx/io2, type DirectoryWithCtx interface, Reopen(context.Context, ConnectionOptions, zx.Channel) error
 pkg syscall/zx/io2, type DirectoryWithCtx interface, Sync(context.Context) (NodeSyncResult, error)
 pkg syscall/zx/io2, type DirectoryWithCtx interface, Unlink(context.Context, string) (DirectoryUnlinkResult, error)
@@ -3460,7 +3462,7 @@ pkg syscall/zx/io2, type NodeGetAttributesResult struct, Err int32
 pkg syscall/zx/io2, type NodeGetAttributesResult struct, Response NodeGetAttributesResponse
 pkg syscall/zx/io2, type NodeGetAttributesResult struct, embedded I_nodeGetAttributesResultTag
 pkg syscall/zx/io2, type NodeGetTokenResponse struct
-pkg syscall/zx/io2, type NodeGetTokenResponse struct, Token zx.Handle
+pkg syscall/zx/io2, type NodeGetTokenResponse struct, Token zx.Event
 pkg syscall/zx/io2, type NodeGetTokenResult struct
 pkg syscall/zx/io2, type NodeGetTokenResult struct, Err int32
 pkg syscall/zx/io2, type NodeGetTokenResult struct, Response NodeGetTokenResponse
