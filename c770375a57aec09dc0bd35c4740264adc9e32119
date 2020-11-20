@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b6a25d15_2db8f147",
+        "filename": "src/syscall/zx/fidl/encoding_new.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 185,
+      "author": {
+        "id": 45797
+      },
+      "writtenOn": "2020-11-20T00:05:41Z",
+      "side": 1,
+      "message": "minor nit: tagIsResource to match naming in 1st CL? (or change both to omit the \"is\")",
+      "range": {
+        "startLine": 185,
+        "startChar": 6,
+        "endLine": 185,
+        "endChar": 17
+      },
+      "revId": "c770375a57aec09dc0bd35c4740264adc9e32119",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8bdb5752_70bd7795",
+        "filename": "src/syscall/zx/fidl/encoding_new.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 1365,
+      "author": {
+        "id": 45797
+      },
+      "writtenOn": "2020-11-20T00:05:41Z",
+      "side": 1,
+      "message": "You could get rid of `hasUnknownHandles` and simply call closeUnknownFieldHandles and return here.",
+      "range": {
+        "startLine": 1365,
+        "startChar": 4,
+        "endLine": 1365,
+        "endChar": 28
+      },
+      "revId": "c770375a57aec09dc0bd35c4740264adc9e32119",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b1a8c2a8_45e60edb",
+        "filename": "src/syscall/zx/fidl/encoding_new.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 1505,
+      "author": {
+        "id": 45797
+      },
+      "writtenOn": "2020-11-20T00:05:41Z",
+      "side": 1,
+      "message": "ditto here, no need for the flag variable",
+      "range": {
+        "startLine": 1505,
+        "startChar": 4,
+        "endLine": 1505,
+        "endChar": 28
+      },
+      "revId": "c770375a57aec09dc0bd35c4740264adc9e32119",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    }
+  ]
+}
