@@ -24,6 +24,30 @@
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "5fc4221b_223353e8",
+        "filename": "src/syscall/zx/fidl/encoding_new.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 185,
+      "author": {
+        "id": 44750
+      },
+      "writtenOn": "2020-11-24T15:54:35Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b6a25d15_2db8f147",
+      "range": {
+        "startLine": 185,
+        "startChar": 6,
+        "endLine": 185,
+        "endChar": 17
+      },
+      "revId": "c770375a57aec09dc0bd35c4740264adc9e32119",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "8bdb5752_70bd7795",
@@ -47,6 +71,30 @@
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "ec6e9983_6bc25137",
+        "filename": "src/syscall/zx/fidl/encoding_new.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 1365,
+      "author": {
+        "id": 44750
+      },
+      "writtenOn": "2020-11-24T15:54:35Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "8bdb5752_70bd7795",
+      "range": {
+        "startLine": 1365,
+        "startChar": 4,
+        "endLine": 1365,
+        "endChar": 28
+      },
+      "revId": "c770375a57aec09dc0bd35c4740264adc9e32119",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "b1a8c2a8_45e60edb",
@@ -60,6 +108,30 @@
       "writtenOn": "2020-11-20T00:05:41Z",
       "side": 1,
       "message": "ditto here, no need for the flag variable",
+      "range": {
+        "startLine": 1505,
+        "startChar": 4,
+        "endLine": 1505,
+        "endChar": 28
+      },
+      "revId": "c770375a57aec09dc0bd35c4740264adc9e32119",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "fec18aea_0946d27b",
+        "filename": "src/syscall/zx/fidl/encoding_new.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 1505,
+      "author": {
+        "id": 44750
+      },
+      "writtenOn": "2020-11-24T15:54:35Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b1a8c2a8_45e60edb",
       "range": {
         "startLine": 1505,
         "startChar": 4,
