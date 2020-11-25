@@ -12,6 +12,8 @@ import (
 )
 
 const (
+	// The maximum number of IPs returned by a lookup.
+	MaxLookupIps uint64 = 256
 	// The maximum length of a hostname, as per [RFC 1035 section 2.3.4](https://tools.ietf.org/html/rfc1035#section-2.3.4).
 	MaxHostnameSize uint64 = 255
 )
@@ -106,6 +108,20 @@ func (x LookupIpOptions) GetUnknownBits() uint64 {
 	return uint64(^LookupIpOptions_Mask & x)
 }
 
+func (x LookupIpOptions) InvertKnownBits() LookupIpOptions {
+	return (^LookupIpOptions_Mask & x) | (LookupIpOptions_Mask & ^x)
+}
+
+// HasBits validates that all flipped bits in the mask are set.
+func (x LookupIpOptions) HasBits(mask LookupIpOptions) bool {
+	return mask|x == x
+}
+
+// ClearBits ensures all flipped bits in the mask are unset.
+func (x LookupIpOptions) ClearBits(mask LookupIpOptions) LookupIpOptions {
+	return ^mask & x
+}
+
 func (x LookupIpOptions) String() string {
 	switch x {
 	case 1:
@@ -127,6 +143,17 @@ var _mNameLookupLookupIpResponse = _bindings.CreateLazyMarshaler(NameLookupLooku
 
 func (msg *NameLookupLookupIpResponse) Marshaler() _bindings.Marshaler {
 	return _mNameLookupLookupIpResponse
+}
+
+type NameLookupLookupIp2Response struct {
+	_      struct{}     `fidl:"s" fidl_size_v1:"16" fidl_alignment_v1:"8"`
+	Result LookupResult `fidl_offset_v1:"0"`
+}
+
+var _mNameLookupLookupIp2Response = _bindings.CreateLazyMarshaler(NameLookupLookupIp2Response{})
+
+func (msg *NameLookupLookupIp2Response) Marshaler() _bindings.Marshaler {
+	return _mNameLookupLookupIp2Response
 }
 
 type NameLookupLookupHostnameResponse struct {
@@ -285,6 +312,29 @@ func (msg *nameLookupWithCtxLookupIpResponse) Marshaler() _bindings.Marshaler {
 	return _mnameLookupWithCtxLookupIpResponse
 }
 
+type nameLookupWithCtxLookupIp2Request struct {
+	_        struct{}         `fidl:"s" fidl_size_v1:"32" fidl_alignment_v1:"8"`
+	Hostname string           `fidl_offset_v1:"0" fidl_bounds:"255"`
+	Options  LookupIpOptions2 `fidl_offset_v1:"16"`
+}
+
+var _mnameLookupWithCtxLookupIp2Request = _bindings.CreateLazyMarshaler(nameLookupWithCtxLookupIp2Request{})
+
+func (msg *nameLookupWithCtxLookupIp2Request) Marshaler() _bindings.Marshaler {
+	return _mnameLookupWithCtxLookupIp2Request
+}
+
+type nameLookupWithCtxLookupIp2Response struct {
+	_      struct{}                  `fidl:"s" fidl_size_v1:"24" fidl_alignment_v1:"8"`
+	Result NameLookupLookupIp2Result `fidl_offset_v1:"0"`
+}
+
+var _mnameLookupWithCtxLookupIp2Response = _bindings.CreateLazyMarshaler(nameLookupWithCtxLookupIp2Response{})
+
+func (msg *nameLookupWithCtxLookupIp2Response) Marshaler() _bindings.Marshaler {
+	return _mnameLookupWithCtxLookupIp2Response
+}
+
 type nameLookupWithCtxLookupHostnameRequest struct {
 	_    struct{}  `fidl:"s" fidl_size_v1:"24" fidl_alignment_v1:"8"`
 	Addr IpAddress `fidl_offset_v1:"0"`
@@ -315,7 +365,7 @@ const (
 )
 
 type NameLookupLookupIpResult struct {
-	I_nameLookupLookupIpResultTag `fidl:"x!" fidl_size_v1:"24" fidl_alignment_v1:"8"`
+	I_nameLookupLookupIpResultTag `fidl:"x!" fidl_size_v1:"24" fidl_alignment_v1:"8" fidl_resource:"true"`
 	Response                      NameLookupLookupIpResponse `fidl_ordinal:"1"`
 	Err                           LookupError                `fidl_ordinal:"2"`
 }
@@ -350,6 +400,49 @@ func NameLookupLookupIpResultWithErr(err LookupError) NameLookupLookupIpResult {
 	return _u
 }
 
+type I_nameLookupLookupIp2ResultTag uint64
+
+const (
+	NameLookupLookupIp2ResultResponse = 1 // 0x00000001
+	NameLookupLookupIp2ResultErr      = 2 // 0x00000002
+)
+
+type NameLookupLookupIp2Result struct {
+	I_nameLookupLookupIp2ResultTag `fidl:"x!" fidl_size_v1:"24" fidl_alignment_v1:"8" fidl_resource:"true"`
+	Response                       NameLookupLookupIp2Response `fidl_ordinal:"1"`
+	Err                            LookupError                 `fidl_ordinal:"2"`
+}
+
+func (_m *NameLookupLookupIp2Result) Which() I_nameLookupLookupIp2ResultTag {
+	return _m.I_nameLookupLookupIp2ResultTag
+}
+
+func (_m *NameLookupLookupIp2Result) Ordinal() uint64 {
+	return uint64(_m.I_nameLookupLookupIp2ResultTag)
+}
+
+func (_m *NameLookupLookupIp2Result) SetResponse(response NameLookupLookupIp2Response) {
+	_m.I_nameLookupLookupIp2ResultTag = NameLookupLookupIp2ResultResponse
+	_m.Response = response
+}
+
+func NameLookupLookupIp2ResultWithResponse(response NameLookupLookupIp2Response) NameLookupLookupIp2Result {
+	var _u NameLookupLookupIp2Result
+	_u.SetResponse(response)
+	return _u
+}
+
+func (_m *NameLookupLookupIp2Result) SetErr(err LookupError) {
+	_m.I_nameLookupLookupIp2ResultTag = NameLookupLookupIp2ResultErr
+	_m.Err = err
+}
+
+func NameLookupLookupIp2ResultWithErr(err LookupError) NameLookupLookupIp2Result {
+	var _u NameLookupLookupIp2Result
+	_u.SetErr(err)
+	return _u
+}
+
 type I_nameLookupLookupHostnameResultTag uint64
 
 const (
@@ -358,7 +451,7 @@ const (
 )
 
 type NameLookupLookupHostnameResult struct {
-	I_nameLookupLookupHostnameResultTag `fidl:"x!" fidl_size_v1:"24" fidl_alignment_v1:"8"`
+	I_nameLookupLookupHostnameResultTag `fidl:"x!" fidl_size_v1:"24" fidl_alignment_v1:"8" fidl_resource:"true"`
 	Response                            NameLookupLookupHostnameResponse `fidl_ordinal:"1"`
 	Err                                 LookupError                      `fidl_ordinal:"2"`
 }
@@ -402,7 +495,7 @@ const (
 
 // Represents an IP address that may be either v4 or v6.
 type IpAddress struct {
-	I_ipAddressTag `fidl:"x!" fidl_size_v1:"24" fidl_alignment_v1:"8"`
+	I_ipAddressTag `fidl:"x!" fidl_size_v1:"24" fidl_alignment_v1:"8" fidl_resource:"false"`
 	Ipv4           Ipv4Address `fidl_ordinal:"1"`
 	Ipv6           Ipv6Address `fidl_ordinal:"2"`
 }
@@ -446,7 +539,7 @@ const (
 
 // Represents an IP socket address that may be either v4 or v6.
 type SocketAddress struct {
-	I_socketAddressTag `fidl:"x!" fidl_size_v1:"24" fidl_alignment_v1:"8"`
+	I_socketAddressTag `fidl:"x!" fidl_size_v1:"24" fidl_alignment_v1:"8" fidl_resource:"false"`
 	Ipv4               Ipv4SocketAddress `fidl_ordinal:"1"`
 	Ipv6               Ipv6SocketAddress `fidl_ordinal:"2"`
 }
@@ -481,8 +574,153 @@ func SocketAddressWithIpv6(ipv6 Ipv6SocketAddress) SocketAddress {
 	return _u
 }
 
+// Lookup operation options.
+type LookupIpOptions2 struct {
+	_             struct{} `fidl:"t" fidl_size_v1:"16" fidl_alignment_v1:"8" fidl_resource:"false"`
+	I_unknownData interface{}
+	// Include IPv4 results. Defaults to false.
+	Ipv4Lookup        bool `fidl_ordinal:"1"`
+	Ipv4LookupPresent bool
+	// Include IPv6 results. Defaults to false.
+	Ipv6Lookup        bool `fidl_ordinal:"2"`
+	Ipv6LookupPresent bool
+	// Sort addresses in order of preference.
+	//
+	// It true, Addresses are sorted according to destination address selection described in [RFC
+	// 6724 Section 6](https://tools.ietf.org/html/rfc6724#section-6).
+	//
+	// Defaults to false.
+	SortAddresses        bool `fidl_ordinal:"3"`
+	SortAddressesPresent bool
+}
+
+func (u *LookupIpOptions2) SetIpv4Lookup(ipv4Lookup bool) {
+	u.Ipv4Lookup = ipv4Lookup
+	u.Ipv4LookupPresent = true
+}
+
+func (u *LookupIpOptions2) GetIpv4Lookup() bool {
+	return u.Ipv4Lookup
+}
+
+func (u *LookupIpOptions2) GetIpv4LookupWithDefault(_default bool) bool {
+	if !u.HasIpv4Lookup() {
+		return _default
+	}
+	return u.Ipv4Lookup
+}
+
+func (u *LookupIpOptions2) HasIpv4Lookup() bool {
+	return u.Ipv4LookupPresent
+}
+
+func (u *LookupIpOptions2) ClearIpv4Lookup() {
+	u.Ipv4LookupPresent = false
+}
+
+func (u *LookupIpOptions2) SetIpv6Lookup(ipv6Lookup bool) {
+	u.Ipv6Lookup = ipv6Lookup
+	u.Ipv6LookupPresent = true
+}
+
+func (u *LookupIpOptions2) GetIpv6Lookup() bool {
+	return u.Ipv6Lookup
+}
+
+func (u *LookupIpOptions2) GetIpv6LookupWithDefault(_default bool) bool {
+	if !u.HasIpv6Lookup() {
+		return _default
+	}
+	return u.Ipv6Lookup
+}
+
+func (u *LookupIpOptions2) HasIpv6Lookup() bool {
+	return u.Ipv6LookupPresent
+}
+
+func (u *LookupIpOptions2) ClearIpv6Lookup() {
+	u.Ipv6LookupPresent = false
+}
+
+func (u *LookupIpOptions2) SetSortAddresses(sortAddresses bool) {
+	u.SortAddresses = sortAddresses
+	u.SortAddressesPresent = true
+}
+
+func (u *LookupIpOptions2) GetSortAddresses() bool {
+	return u.SortAddresses
+}
+
+func (u *LookupIpOptions2) GetSortAddressesWithDefault(_default bool) bool {
+	if !u.HasSortAddresses() {
+		return _default
+	}
+	return u.SortAddresses
+}
+
+func (u *LookupIpOptions2) HasSortAddresses() bool {
+	return u.SortAddressesPresent
+}
+
+func (u *LookupIpOptions2) ClearSortAddresses() {
+	u.SortAddressesPresent = false
+}
+
+func (u *LookupIpOptions2) HasUnknownData() bool {
+	return u.I_unknownData != nil
+}
+
+func (u *LookupIpOptions2) GetUnknownData() map[uint64]_bindings.UnknownData {
+	return u.I_unknownData.(map[uint64]_bindings.UnknownData)
+}
+
+// The result of a lookup operation.
+type LookupResult struct {
+	_             struct{} `fidl:"t" fidl_size_v1:"16" fidl_alignment_v1:"8" fidl_resource:"false"`
+	I_unknownData interface{}
+	// The IP addresses resulting from a lookup.
+	//
+	// If sorting was requested, `addresses` is sorted in order of preference, most preferred
+	// destination address first.
+	Addresses        []IpAddress `fidl_bounds:"256" fidl_ordinal:"1"`
+	AddressesPresent bool
+}
+
+func (u *LookupResult) SetAddresses(addresses []IpAddress) {
+	u.Addresses = addresses
+	u.AddressesPresent = true
+}
+
+func (u *LookupResult) GetAddresses() []IpAddress {
+	return u.Addresses
+}
+
+func (u *LookupResult) GetAddressesWithDefault(_default []IpAddress) []IpAddress {
+	if !u.HasAddresses() {
+		return _default
+	}
+	return u.Addresses
+}
+
+func (u *LookupResult) HasAddresses() bool {
+	return u.AddressesPresent
+}
+
+func (u *LookupResult) ClearAddresses() {
+	u.AddressesPresent = false
+}
+
+func (u *LookupResult) HasUnknownData() bool {
+	return u.I_unknownData != nil
+}
+
+func (u *LookupResult) GetUnknownData() map[uint64]_bindings.UnknownData {
+	return u.I_unknownData.(map[uint64]_bindings.UnknownData)
+}
+
 const (
 	NameLookupLookupIpOrdinal       uint64 = 0x58576c7210cd0f32
+	NameLookupLookupIp2Ordinal      uint64 = 0x6d89c37498abf754
 	NameLookupLookupHostnameOrdinal uint64 = 0x5dfea9b2c92f510a
 )
 
@@ -501,6 +739,19 @@ func (p *NameLookupWithCtxInterface) LookupIp(ctx_ _bindings.Context, hostname s
 	return resp_.Result, err_
 }
 
+// Lookup a list of IP addresses by hostname.
+//
+// If `hostname` is an Internationalized Domain Name, it must be encoded as per RFC 3490.
+func (p *NameLookupWithCtxInterface) LookupIp2(ctx_ _bindings.Context, hostname string, options LookupIpOptions2) (NameLookupLookupIp2Result, error) {
+	req_ := &nameLookupWithCtxLookupIp2Request{
+		Hostname: hostname,
+		Options:  options,
+	}
+	resp_ := &nameLookupWithCtxLookupIp2Response{}
+	err_ := ((*_bindings.ChannelProxy)(p)).Call(NameLookupLookupIp2Ordinal, req_, resp_)
+	return resp_.Result, err_
+}
+
 // Look up a hostname by IP address.
 func (p *NameLookupWithCtxInterface) LookupHostname(ctx_ _bindings.Context, addr IpAddress) (NameLookupLookupHostnameResult, error) {
 	req_ := &nameLookupWithCtxLookupHostnameRequest{
@@ -516,6 +767,10 @@ type NameLookupWithCtx interface {
 	//
 	// If `hostname` is an Internationalized Domain Name, it must be encoded as per RFC 3490.
 	LookupIp(ctx_ _bindings.Context, hostname string, options LookupIpOptions) (NameLookupLookupIpResult, error)
+	// Lookup a list of IP addresses by hostname.
+	//
+	// If `hostname` is an Internationalized Domain Name, it must be encoded as per RFC 3490.
+	LookupIp2(ctx_ _bindings.Context, hostname string, options LookupIpOptions2) (NameLookupLookupIp2Result, error)
 	// Look up a hostname by IP address.
 	LookupHostname(ctx_ _bindings.Context, addr IpAddress) (NameLookupLookupHostnameResult, error)
 }
@@ -556,6 +811,19 @@ func (s_ *NameLookupWithCtxStub) Dispatch(args_ _bindings.DispatchArgs) (_bindin
 		}
 		result, err_ := s_.Impl.LookupIp(args_.Ctx, in_.Hostname, in_.Options)
 		out_ := nameLookupWithCtxLookupIpResponse{}
+		out_.Result = result
+		return &out_, true, err_
+	case NameLookupLookupIp2Ordinal:
+		in_ := nameLookupWithCtxLookupIp2Request{}
+		marshalerCtx, ok := _bindings.GetMarshalerContext(args_.Ctx)
+		if !ok {
+			return nil, false, _bindings.ErrMissingMarshalerContext
+		}
+		if _, _, err_ := _bindings.UnmarshalWithContext2(marshalerCtx, args_.Bytes, args_.HandleInfos, &in_); err_ != nil {
+			return nil, false, err_
+		}
+		result, err_ := s_.Impl.LookupIp2(args_.Ctx, in_.Hostname, in_.Options)
+		out_ := nameLookupWithCtxLookupIp2Response{}
 		out_.Result = result
 		return &out_, true, err_
 	case NameLookupLookupHostnameOrdinal:
