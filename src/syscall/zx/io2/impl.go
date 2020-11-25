@@ -322,6 +322,20 @@ func (x ConnectionInfoQuery) GetUnknownBits() uint64 {
 	return uint64(^ConnectionInfoQuery_Mask & x)
 }
 
+func (x ConnectionInfoQuery) InvertKnownBits() ConnectionInfoQuery {
+	return (^ConnectionInfoQuery_Mask & x) | (ConnectionInfoQuery_Mask & ^x)
+}
+
+// HasBits validates that all flipped bits in the mask are set.
+func (x ConnectionInfoQuery) HasBits(mask ConnectionInfoQuery) bool {
+	return mask|x == x
+}
+
+// ClearBits ensures all flipped bits in the mask are unset.
+func (x ConnectionInfoQuery) ClearBits(mask ConnectionInfoQuery) ConnectionInfoQuery {
+	return ^mask & x
+}
+
 func (x ConnectionInfoQuery) String() string {
 	switch x {
 	case 1:
@@ -383,6 +397,20 @@ func (x NodeProtocols) GetUnknownBits() uint64 {
 	return uint64(^NodeProtocols_Mask & x)
 }
 
+func (x NodeProtocols) InvertKnownBits() NodeProtocols {
+	return (^NodeProtocols_Mask & x) | (NodeProtocols_Mask & ^x)
+}
+
+// HasBits validates that all flipped bits in the mask are set.
+func (x NodeProtocols) HasBits(mask NodeProtocols) bool {
+	return mask|x == x
+}
+
+// ClearBits ensures all flipped bits in the mask are unset.
+func (x NodeProtocols) ClearBits(mask NodeProtocols) NodeProtocols {
+	return ^mask & x
+}
+
 func (x NodeProtocols) String() string {
 	switch x {
 	case 1:
@@ -436,6 +464,20 @@ func (x ConnectionFlags) GetUnknownBits() uint64 {
 	return uint64(^ConnectionFlags_Mask & x)
 }
 
+func (x ConnectionFlags) InvertKnownBits() ConnectionFlags {
+	return (^ConnectionFlags_Mask & x) | (ConnectionFlags_Mask & ^x)
+}
+
+// HasBits validates that all flipped bits in the mask are set.
+func (x ConnectionFlags) HasBits(mask ConnectionFlags) bool {
+	return mask|x == x
+}
+
+// ClearBits ensures all flipped bits in the mask are unset.
+func (x ConnectionFlags) ClearBits(mask ConnectionFlags) ConnectionFlags {
+	return ^mask & x
+}
+
 func (x ConnectionFlags) String() string {
 	switch x {
 	case 1:
@@ -477,6 +519,20 @@ func (x DeviceSignal) HasUnknownBits() bool {
 
 func (x DeviceSignal) GetUnknownBits() uint64 {
 	return uint64(^DeviceSignal_Mask & x)
+}
+
+func (x DeviceSignal) InvertKnownBits() DeviceSignal {
+	return (^DeviceSignal_Mask & x) | (DeviceSignal_Mask & ^x)
+}
+
+// HasBits validates that all flipped bits in the mask are set.
+func (x DeviceSignal) HasBits(mask DeviceSignal) bool {
+	return mask|x == x
+}
+
+// ClearBits ensures all flipped bits in the mask are unset.
+func (x DeviceSignal) ClearBits(mask DeviceSignal) DeviceSignal {
+	return ^mask & x
 }
 
 func (x DeviceSignal) String() string {
@@ -525,6 +581,20 @@ func (x DirectoryWatchMask) GetUnknownBits() uint64 {
 	return uint64(^DirectoryWatchMask_Mask & x)
 }
 
+func (x DirectoryWatchMask) InvertKnownBits() DirectoryWatchMask {
+	return (^DirectoryWatchMask_Mask & x) | (DirectoryWatchMask_Mask & ^x)
+}
+
+// HasBits validates that all flipped bits in the mask are set.
+func (x DirectoryWatchMask) HasBits(mask DirectoryWatchMask) bool {
+	return mask|x == x
+}
+
+// ClearBits ensures all flipped bits in the mask are unset.
+func (x DirectoryWatchMask) ClearBits(mask DirectoryWatchMask) DirectoryWatchMask {
+	return ^mask & x
+}
+
 func (x DirectoryWatchMask) String() string {
 	switch x {
 	case 1:
@@ -568,6 +638,20 @@ func (x VmoFlags) GetUnknownBits() uint64 {
 	return uint64(^VmoFlags_Mask & x)
 }
 
+func (x VmoFlags) InvertKnownBits() VmoFlags {
+	return (^VmoFlags_Mask & x) | (VmoFlags_Mask & ^x)
+}
+
+// HasBits validates that all flipped bits in the mask are set.
+func (x VmoFlags) HasBits(mask VmoFlags) bool {
+	return mask|x == x
+}
+
+// ClearBits ensures all flipped bits in the mask are unset.
+func (x VmoFlags) ClearBits(mask VmoFlags) VmoFlags {
+	return ^mask & x
+}
+
 func (x VmoFlags) String() string {
 	switch x {
 	case 1:
@@ -608,6 +692,20 @@ func (x FileSignal) HasUnknownBits() bool {
 
 func (x FileSignal) GetUnknownBits() uint64 {
 	return uint64(^FileSignal_Mask & x)
+}
+
+func (x FileSignal) InvertKnownBits() FileSignal {
+	return (^FileSignal_Mask & x) | (FileSignal_Mask & ^x)
+}
+
+// HasBits validates that all flipped bits in the mask are set.
+func (x FileSignal) HasBits(mask FileSignal) bool {
+	return mask|x == x
+}
+
+// ClearBits ensures all flipped bits in the mask are unset.
+func (x FileSignal) ClearBits(mask FileSignal) FileSignal {
+	return ^mask & x
 }
 
 func (x FileSignal) String() string {
@@ -653,6 +751,20 @@ func (x NodeAttributesQuery) HasUnknownBits() bool {
 
 func (x NodeAttributesQuery) GetUnknownBits() uint64 {
 	return uint64(^NodeAttributesQuery_Mask & x)
+}
+
+func (x NodeAttributesQuery) InvertKnownBits() NodeAttributesQuery {
+	return (^NodeAttributesQuery_Mask & x) | (NodeAttributesQuery_Mask & ^x)
+}
+
+// HasBits validates that all flipped bits in the mask are set.
+func (x NodeAttributesQuery) HasBits(mask NodeAttributesQuery) bool {
+	return mask|x == x
+}
+
+// ClearBits ensures all flipped bits in the mask are unset.
+func (x NodeAttributesQuery) ClearBits(mask NodeAttributesQuery) NodeAttributesQuery {
+	return ^mask & x
 }
 
 func (x NodeAttributesQuery) String() string {
@@ -713,6 +825,20 @@ func (x Operations) HasUnknownBits() bool {
 
 func (x Operations) GetUnknownBits() uint64 {
 	return uint64(^Operations_Mask & x)
+}
+
+func (x Operations) InvertKnownBits() Operations {
+	return (^Operations_Mask & x) | (Operations_Mask & ^x)
+}
+
+// HasBits validates that all flipped bits in the mask are set.
+func (x Operations) HasBits(mask Operations) bool {
+	return mask|x == x
+}
+
+// ClearBits ensures all flipped bits in the mask are unset.
+func (x Operations) ClearBits(mask Operations) Operations {
+	return ^mask & x
 }
 
 func (x Operations) String() string {
@@ -980,8 +1106,8 @@ func (msg *AdvisoryLockRange) Marshaler() _bindings.Marshaler {
 }
 
 type NodeGetTokenResponse struct {
-	_     struct{}   `fidl:"s" fidl_size_v1:"4" fidl_alignment_v1:"4"`
-	Token _zx.Handle `fidl_offset_v1:"0" fidl_handle_subtype:"0" fidl_handle_rights:"2147483648" fidl_bounds:"0"`
+	_     struct{}  `fidl:"s" fidl_size_v1:"4" fidl_alignment_v1:"4"`
+	Token _zx.Event `fidl_offset_v1:"0" fidl_handle_subtype:"5" fidl_handle_rights:"2147483648" fidl_bounds:"0"`
 }
 
 var _mNodeGetTokenResponse = _bindings.CreateLazyMarshaler(NodeGetTokenResponse{})
@@ -1292,10 +1418,10 @@ func (msg *directoryWithCtxEnumerateRequest) Marshaler() _bindings.Marshaler {
 }
 
 type directoryWithCtxRenameRequest struct {
-	_              struct{}   `fidl:"s" fidl_size_v1:"40" fidl_alignment_v1:"8"`
-	Src            string     `fidl_offset_v1:"0" fidl_bounds:"255"`
-	DstParentToken _zx.Handle `fidl_offset_v1:"16" fidl_handle_subtype:"0" fidl_handle_rights:"2147483648" fidl_bounds:"0"`
-	Dst            string     `fidl_offset_v1:"24" fidl_bounds:"255"`
+	_              struct{}  `fidl:"s" fidl_size_v1:"40" fidl_alignment_v1:"8"`
+	Src            string    `fidl_offset_v1:"0" fidl_bounds:"255"`
+	DstParentToken _zx.Event `fidl_offset_v1:"16" fidl_handle_subtype:"5" fidl_handle_rights:"2147483648" fidl_bounds:"0"`
+	Dst            string    `fidl_offset_v1:"24" fidl_bounds:"255"`
 }
 
 var _mdirectoryWithCtxRenameRequest = _bindings.CreateLazyMarshaler(directoryWithCtxRenameRequest{})
@@ -1316,10 +1442,10 @@ func (msg *directoryWithCtxRenameResponse) Marshaler() _bindings.Marshaler {
 }
 
 type directoryWithCtxLinkRequest struct {
-	_              struct{}   `fidl:"s" fidl_size_v1:"40" fidl_alignment_v1:"8"`
-	Src            string     `fidl_offset_v1:"0" fidl_bounds:"255"`
-	DstParentToken _zx.Handle `fidl_offset_v1:"16" fidl_handle_subtype:"0" fidl_handle_rights:"2147483648" fidl_bounds:"0"`
-	Dst            string     `fidl_offset_v1:"24" fidl_bounds:"255"`
+	_              struct{}  `fidl:"s" fidl_size_v1:"40" fidl_alignment_v1:"8"`
+	Src            string    `fidl_offset_v1:"0" fidl_bounds:"255"`
+	DstParentToken _zx.Event `fidl_offset_v1:"16" fidl_handle_subtype:"5" fidl_handle_rights:"2147483648" fidl_bounds:"0"`
+	Dst            string    `fidl_offset_v1:"24" fidl_bounds:"255"`
 }
 
 var _mdirectoryWithCtxLinkRequest = _bindings.CreateLazyMarshaler(directoryWithCtxLinkRequest{})
@@ -2048,7 +2174,7 @@ const (
 // The elements have one-to-one correspondence with the members of
 // [`NodeProtocols`].
 type Representation struct {
-	I_representationTag `fidl:"x" fidl_size_v1:"24" fidl_alignment_v1:"8"`
+	I_representationTag `fidl:"x" fidl_size_v1:"24" fidl_alignment_v1:"8" fidl_resource:"true"`
 	I_unknownData       interface{}
 	// See [`NodeProtocols.CONNECTOR`].
 	Connector ConnectorInfo `fidl_ordinal:"1"`
@@ -2207,7 +2333,7 @@ const (
 )
 
 type DirectoryUnlinkResult struct {
-	I_directoryUnlinkResultTag `fidl:"x!" fidl_size_v1:"24" fidl_alignment_v1:"8"`
+	I_directoryUnlinkResultTag `fidl:"x!" fidl_size_v1:"24" fidl_alignment_v1:"8" fidl_resource:"true"`
 	Response                   DirectoryUnlinkResponse `fidl_ordinal:"1"`
 	Err                        int32                   `fidl_ordinal:"2"`
 }
@@ -2250,7 +2376,7 @@ const (
 )
 
 type DirectoryRenameResult struct {
-	I_directoryRenameResultTag `fidl:"x!" fidl_size_v1:"24" fidl_alignment_v1:"8"`
+	I_directoryRenameResultTag `fidl:"x!" fidl_size_v1:"24" fidl_alignment_v1:"8" fidl_resource:"true"`
 	Response                   DirectoryRenameResponse `fidl_ordinal:"1"`
 	Err                        int32                   `fidl_ordinal:"2"`
 }
@@ -2293,7 +2419,7 @@ const (
 )
 
 type DirectoryLinkResult struct {
-	I_directoryLinkResultTag `fidl:"x!" fidl_size_v1:"24" fidl_alignment_v1:"8"`
+	I_directoryLinkResultTag `fidl:"x!" fidl_size_v1:"24" fidl_alignment_v1:"8" fidl_resource:"true"`
 	Response                 DirectoryLinkResponse `fidl_ordinal:"1"`
 	Err                      int32                 `fidl_ordinal:"2"`
 }
@@ -2336,7 +2462,7 @@ const (
 )
 
 type DirectoryIteratorGetNextResult struct {
-	I_directoryIteratorGetNextResultTag `fidl:"x!" fidl_size_v1:"24" fidl_alignment_v1:"8"`
+	I_directoryIteratorGetNextResultTag `fidl:"x!" fidl_size_v1:"24" fidl_alignment_v1:"8" fidl_resource:"true"`
 	Response                            DirectoryIteratorGetNextResponse `fidl_ordinal:"1"`
 	Err                                 int32                            `fidl_ordinal:"2"`
 }
@@ -2383,7 +2509,7 @@ const (
 
 // Events returned from [`DirectoryWatcher.GetNext`].
 type DirectoryWatchedEvent struct {
-	I_directoryWatchedEventTag `fidl:"x" fidl_size_v1:"24" fidl_alignment_v1:"8"`
+	I_directoryWatchedEventTag `fidl:"x" fidl_size_v1:"24" fidl_alignment_v1:"8" fidl_resource:"false"`
 	I_unknownData              interface{}
 	// Indicates a node already existed in the directory when watching started.
 	Existing DirectoryEntry `fidl_ordinal:"1"`
@@ -2471,7 +2597,7 @@ const (
 )
 
 type FileSeekResult struct {
-	I_fileSeekResultTag `fidl:"x!" fidl_size_v1:"24" fidl_alignment_v1:"8"`
+	I_fileSeekResultTag `fidl:"x!" fidl_size_v1:"24" fidl_alignment_v1:"8" fidl_resource:"true"`
 	Response            FileSeekResponse `fidl_ordinal:"1"`
 	Err                 int32            `fidl_ordinal:"2"`
 }
@@ -2514,7 +2640,7 @@ const (
 )
 
 type FileReadResult struct {
-	I_fileReadResultTag `fidl:"x!" fidl_size_v1:"24" fidl_alignment_v1:"8"`
+	I_fileReadResultTag `fidl:"x!" fidl_size_v1:"24" fidl_alignment_v1:"8" fidl_resource:"true"`
 	Response            FileReadResponse `fidl_ordinal:"1"`
 	Err                 int32            `fidl_ordinal:"2"`
 }
@@ -2557,7 +2683,7 @@ const (
 )
 
 type FileWriteResult struct {
-	I_fileWriteResultTag `fidl:"x!" fidl_size_v1:"24" fidl_alignment_v1:"8"`
+	I_fileWriteResultTag `fidl:"x!" fidl_size_v1:"24" fidl_alignment_v1:"8" fidl_resource:"true"`
 	Response             FileWriteResponse `fidl_ordinal:"1"`
 	Err                  int32             `fidl_ordinal:"2"`
 }
@@ -2600,7 +2726,7 @@ const (
 )
 
 type FileReadAtResult struct {
-	I_fileReadAtResultTag `fidl:"x!" fidl_size_v1:"24" fidl_alignment_v1:"8"`
+	I_fileReadAtResultTag `fidl:"x!" fidl_size_v1:"24" fidl_alignment_v1:"8" fidl_resource:"true"`
 	Response              FileReadAtResponse `fidl_ordinal:"1"`
 	Err                   int32              `fidl_ordinal:"2"`
 }
@@ -2643,7 +2769,7 @@ const (
 )
 
 type FileWriteAtResult struct {
-	I_fileWriteAtResultTag `fidl:"x!" fidl_size_v1:"24" fidl_alignment_v1:"8"`
+	I_fileWriteAtResultTag `fidl:"x!" fidl_size_v1:"24" fidl_alignment_v1:"8" fidl_resource:"true"`
 	Response               FileWriteAtResponse `fidl_ordinal:"1"`
 	Err                    int32               `fidl_ordinal:"2"`
 }
@@ -2686,7 +2812,7 @@ const (
 )
 
 type FileResizeResult struct {
-	I_fileResizeResultTag `fidl:"x!" fidl_size_v1:"24" fidl_alignment_v1:"8"`
+	I_fileResizeResultTag `fidl:"x!" fidl_size_v1:"24" fidl_alignment_v1:"8" fidl_resource:"true"`
 	Response              FileResizeResponse `fidl_ordinal:"1"`
 	Err                   int32              `fidl_ordinal:"2"`
 }
@@ -2729,7 +2855,7 @@ const (
 )
 
 type FileGetMemRangeResult struct {
-	I_fileGetMemRangeResultTag `fidl:"x!" fidl_size_v1:"24" fidl_alignment_v1:"8"`
+	I_fileGetMemRangeResultTag `fidl:"x!" fidl_size_v1:"24" fidl_alignment_v1:"8" fidl_resource:"true"`
 	Response                   FileGetMemRangeResponse `fidl_ordinal:"1"`
 	Err                        int32                   `fidl_ordinal:"2"`
 }
@@ -2772,7 +2898,7 @@ const (
 )
 
 type AdvisoryLockingAdvisoryLockResult struct {
-	I_advisoryLockingAdvisoryLockResultTag `fidl:"x!" fidl_size_v1:"24" fidl_alignment_v1:"8"`
+	I_advisoryLockingAdvisoryLockResultTag `fidl:"x!" fidl_size_v1:"24" fidl_alignment_v1:"8" fidl_resource:"true"`
 	Response                               AdvisoryLockingAdvisoryLockResponse `fidl_ordinal:"1"`
 	Err                                    int32                               `fidl_ordinal:"2"`
 }
@@ -2815,7 +2941,7 @@ const (
 )
 
 type NodeGetTokenResult struct {
-	I_nodeGetTokenResultTag `fidl:"x!" fidl_size_v1:"24" fidl_alignment_v1:"8"`
+	I_nodeGetTokenResultTag `fidl:"x!" fidl_size_v1:"24" fidl_alignment_v1:"8" fidl_resource:"true"`
 	Response                NodeGetTokenResponse `fidl_ordinal:"1"`
 	Err                     int32                `fidl_ordinal:"2"`
 }
@@ -2858,7 +2984,7 @@ const (
 )
 
 type NodeGetAttributesResult struct {
-	I_nodeGetAttributesResultTag `fidl:"x!" fidl_size_v1:"24" fidl_alignment_v1:"8"`
+	I_nodeGetAttributesResultTag `fidl:"x!" fidl_size_v1:"24" fidl_alignment_v1:"8" fidl_resource:"true"`
 	Response                     NodeGetAttributesResponse `fidl_ordinal:"1"`
 	Err                          int32                     `fidl_ordinal:"2"`
 }
@@ -2901,7 +3027,7 @@ const (
 )
 
 type NodeUpdateAttributesResult struct {
-	I_nodeUpdateAttributesResultTag `fidl:"x!" fidl_size_v1:"24" fidl_alignment_v1:"8"`
+	I_nodeUpdateAttributesResultTag `fidl:"x!" fidl_size_v1:"24" fidl_alignment_v1:"8" fidl_resource:"true"`
 	Response                        NodeUpdateAttributesResponse `fidl_ordinal:"1"`
 	Err                             int32                        `fidl_ordinal:"2"`
 }
@@ -2944,7 +3070,7 @@ const (
 )
 
 type NodeSyncResult struct {
-	I_nodeSyncResultTag `fidl:"x!" fidl_size_v1:"24" fidl_alignment_v1:"8"`
+	I_nodeSyncResultTag `fidl:"x!" fidl_size_v1:"24" fidl_alignment_v1:"8" fidl_resource:"true"`
 	Response            NodeSyncResponse `fidl_ordinal:"1"`
 	Err                 int32            `fidl_ordinal:"2"`
 }
@@ -2982,7 +3108,7 @@ func NodeSyncResultWithErr(err int32) NodeSyncResult {
 // Returns run-time information about a node that is specific to the
 // current connection.
 type ConnectionInfo struct {
-	_             struct{} `fidl:"t" fidl_size_v1:"16" fidl_alignment_v1:"8"`
+	_             struct{} `fidl:"t" fidl_size_v1:"16" fidl_alignment_v1:"8" fidl_resource:"true"`
 	I_unknownData interface{}
 	// The active variant corresponds to one of the supported protocols
 	// of the node, and represents the result of the connection-time
@@ -3088,7 +3214,7 @@ func (u *ConnectionInfo) GetUnknownData() map[uint64]_bindings.UnknownData {
 
 // Options for [`Directory.Open`] and [`Node.Reopen`].
 type ConnectionOptions struct {
-	_             struct{} `fidl:"t" fidl_size_v1:"16" fidl_alignment_v1:"8"`
+	_             struct{} `fidl:"t" fidl_size_v1:"16" fidl_alignment_v1:"8" fidl_resource:"false"`
 	I_unknownData interface{}
 	// Flags which can affect the behavior when opening and reopening.
 	// If absent, assumes a default of zero.
@@ -3273,7 +3399,7 @@ func (u *ConnectionOptions) GetUnknownData() map[uint64]_bindings.UnknownData {
 // It supports connecting to arbitrary protocols exported by the filesystem
 // server at a path, including ones that do not compose [`fuchsia.io2/Node`].
 type ConnectorInfo struct {
-	_             struct{} `fidl:"t" fidl_size_v1:"16" fidl_alignment_v1:"8"`
+	_             struct{} `fidl:"t" fidl_size_v1:"16" fidl_alignment_v1:"8" fidl_resource:"false"`
 	I_unknownData interface{}
 }
 
@@ -3289,7 +3415,7 @@ func (u *ConnectorInfo) GetUnknownData() map[uint64]_bindings.UnknownData {
 // The selection of this variant in [`Representation`] implies that the
 // connection speaks the [`fuchsia.io2/Debuglog`] protocol.
 type DebuglogInfo struct {
-	_             struct{} `fidl:"t" fidl_size_v1:"16" fidl_alignment_v1:"8"`
+	_             struct{} `fidl:"t" fidl_size_v1:"16" fidl_alignment_v1:"8" fidl_resource:"true"`
 	I_unknownData interface{}
 	// The backing debuglog kernel object.
 	Debuglog        _zx.Log `fidl_handle_subtype:"12" fidl_handle_rights:"2147483648" fidl_bounds:"0" fidl_ordinal:"1"`
@@ -3330,7 +3456,7 @@ func (u *DebuglogInfo) GetUnknownData() map[uint64]_bindings.UnknownData {
 
 // The object may be cast to the shared interface of devices.
 type DeviceInfo struct {
-	_             struct{} `fidl:"t" fidl_size_v1:"16" fidl_alignment_v1:"8"`
+	_             struct{} `fidl:"t" fidl_size_v1:"16" fidl_alignment_v1:"8" fidl_resource:"true"`
 	I_unknownData interface{}
 	// An optional event which transmits information about a device's state.
 	//
@@ -3373,7 +3499,7 @@ func (u *DeviceInfo) GetUnknownData() map[uint64]_bindings.UnknownData {
 
 // The object may be cast to a Tty interface.
 type TtyInfo struct {
-	_             struct{} `fidl:"t" fidl_size_v1:"16" fidl_alignment_v1:"8"`
+	_             struct{} `fidl:"t" fidl_size_v1:"16" fidl_alignment_v1:"8" fidl_resource:"true"`
 	I_unknownData interface{}
 	// An optional event which transmits information about a device's state.
 	//
@@ -3419,7 +3545,7 @@ func (u *TtyInfo) GetUnknownData() map[uint64]_bindings.UnknownData {
 // If a particular attribute is not applicable or not supported,
 // implementations should leave the corresponding field absent.
 type DirectoryEntry struct {
-	_             struct{} `fidl:"t" fidl_size_v1:"16" fidl_alignment_v1:"8"`
+	_             struct{} `fidl:"t" fidl_size_v1:"16" fidl_alignment_v1:"8" fidl_resource:"false"`
 	I_unknownData interface{}
 	// Name of the node. This field must be present.
 	Name        string `fidl_bounds:"255" fidl_ordinal:"1"`
@@ -3544,7 +3670,7 @@ func (u *DirectoryEntry) GetUnknownData() map[uint64]_bindings.UnknownData {
 // The selection of this variant in [`Representation`] implies that the
 // connection speaks the [`fuchsia.io2/Directory`] protocol.
 type DirectoryInfo struct {
-	_             struct{} `fidl:"t" fidl_size_v1:"16" fidl_alignment_v1:"8"`
+	_             struct{} `fidl:"t" fidl_size_v1:"16" fidl_alignment_v1:"8" fidl_resource:"false"`
 	I_unknownData interface{}
 }
 
@@ -3558,7 +3684,7 @@ func (u *DirectoryInfo) GetUnknownData() map[uint64]_bindings.UnknownData {
 
 // Options to pass to [`fuchsia.io2/Directory.Enumerate`].
 type DirectoryEnumerateOptions struct {
-	_             struct{} `fidl:"t" fidl_size_v1:"16" fidl_alignment_v1:"8"`
+	_             struct{} `fidl:"t" fidl_size_v1:"16" fidl_alignment_v1:"8" fidl_resource:"false"`
 	I_unknownData interface{}
 }
 
@@ -3571,7 +3697,7 @@ func (u *DirectoryEnumerateOptions) GetUnknownData() map[uint64]_bindings.Unknow
 }
 
 type DirectoryWatchOptions struct {
-	_             struct{} `fidl:"t" fidl_size_v1:"16" fidl_alignment_v1:"8"`
+	_             struct{} `fidl:"t" fidl_size_v1:"16" fidl_alignment_v1:"8" fidl_resource:"false"`
 	I_unknownData interface{}
 }
 
@@ -3587,7 +3713,7 @@ func (u *DirectoryWatchOptions) GetUnknownData() map[uint64]_bindings.UnknownDat
 // The selection of this variant in [`Representation`] implies that the
 // connection speaks the [`fuchsia.io2/File`] protocol.
 type FileInfo struct {
-	_             struct{} `fidl:"t" fidl_size_v1:"16" fidl_alignment_v1:"8"`
+	_             struct{} `fidl:"t" fidl_size_v1:"16" fidl_alignment_v1:"8" fidl_resource:"true"`
 	I_unknownData interface{}
 	// An optional event which transmits information about an object's
 	// readability or writability. This event relays information about the
@@ -3699,7 +3825,7 @@ func (u *FileInfo) GetUnknownData() map[uint64]_bindings.UnknownData {
 }
 
 type AdvisoryLockRequest struct {
-	_             struct{} `fidl:"t" fidl_size_v1:"16" fidl_alignment_v1:"8"`
+	_             struct{} `fidl:"t" fidl_size_v1:"16" fidl_alignment_v1:"8" fidl_resource:"false"`
 	I_unknownData interface{}
 	// The type of lock to be acquired.
 	//
@@ -3806,7 +3932,7 @@ func (u *AdvisoryLockRequest) GetUnknownData() map[uint64]_bindings.UnknownData 
 // The selection of this variant in [`Representation`] implies that the
 // connection speaks the [`fuchsia.io2/Memory`] protocol.
 type MemoryInfo struct {
-	_             struct{} `fidl:"t" fidl_size_v1:"16" fidl_alignment_v1:"8"`
+	_             struct{} `fidl:"t" fidl_size_v1:"16" fidl_alignment_v1:"8" fidl_resource:"true"`
 	I_unknownData interface{}
 	// Although a VMO is returned as a part of this structure, that VMO may
 	// back multiple files. To identify the logical portion of the VMO that
@@ -3864,7 +3990,7 @@ func (u *MemoryInfo) GetUnknownData() map[uint64]_bindings.UnknownData {
 // If a particular attribute is not applicable or not supported,
 // filesystems should leave the corresponding field absent.
 type NodeAttributes struct {
-	_             struct{} `fidl:"t" fidl_size_v1:"16" fidl_alignment_v1:"8"`
+	_             struct{} `fidl:"t" fidl_size_v1:"16" fidl_alignment_v1:"8" fidl_resource:"false"`
 	I_unknownData interface{}
 	// Describes the kinds of representations supported by the node.
 	// Note: This is not the result of the connection-time negotiation,
@@ -4115,7 +4241,7 @@ func (u *NodeAttributes) GetUnknownData() map[uint64]_bindings.UnknownData {
 // The selection of this variant in [`Representation`] implies that the
 // connection speaks the [`fuchsia.io2/Pipe`] protocol.
 type PipeInfo struct {
-	_             struct{} `fidl:"t" fidl_size_v1:"16" fidl_alignment_v1:"8"`
+	_             struct{} `fidl:"t" fidl_size_v1:"16" fidl_alignment_v1:"8" fidl_resource:"true"`
 	I_unknownData interface{}
 	// The backing socket transport for the pipe.
 	// The rights on this socket should correspond to the rights on the
@@ -4160,7 +4286,7 @@ func (u *PipeInfo) GetUnknownData() map[uint64]_bindings.UnknownData {
 // The selection of this variant in [`Representation`] implies that the
 // connection speaks the [`fuchsia.posix.socket/Control`] protocol.
 type PosixSocketInfo struct {
-	_             struct{} `fidl:"t" fidl_size_v1:"16" fidl_alignment_v1:"8"`
+	_             struct{} `fidl:"t" fidl_size_v1:"16" fidl_alignment_v1:"8" fidl_resource:"true"`
 	I_unknownData interface{}
 	// The backing transport for the socket.
 	// The rights on this socket should correspond to the rights on the
@@ -4784,7 +4910,7 @@ func (p *DirectoryWithCtxInterface) Enumerate(ctx_ _bindings.Context, options Di
 // * [`Rights.MODIFY_DIRECTORY`]
 //
 // * error `ZX_ERR_INVALID_ARGS` if `src` or `dst` is invalid.
-func (p *DirectoryWithCtxInterface) Rename(ctx_ _bindings.Context, src string, dstParentToken _zx.Handle, dst string) (DirectoryRenameResult, error) {
+func (p *DirectoryWithCtxInterface) Rename(ctx_ _bindings.Context, src string, dstParentToken _zx.Event, dst string) (DirectoryRenameResult, error) {
 	req_ := &directoryWithCtxRenameRequest{
 		Src:            src,
 		DstParentToken: dstParentToken,
@@ -4811,7 +4937,7 @@ func (p *DirectoryWithCtxInterface) Rename(ctx_ _bindings.Context, src string, d
 //
 // * error `ZX_ERR_INVALID_ARGS` if `src` or `dst` is invalid.
 // * error `ZX_ERR_INVALID_ARGS` if `src` is a directory.
-func (p *DirectoryWithCtxInterface) Link(ctx_ _bindings.Context, src string, dstParentToken _zx.Handle, dst string) (DirectoryLinkResult, error) {
+func (p *DirectoryWithCtxInterface) Link(ctx_ _bindings.Context, src string, dstParentToken _zx.Event, dst string) (DirectoryLinkResult, error) {
 	req_ := &directoryWithCtxLinkRequest{
 		Src:            src,
 		DstParentToken: dstParentToken,
@@ -4997,7 +5123,7 @@ type DirectoryWithCtx interface {
 	// * [`Rights.MODIFY_DIRECTORY`]
 	//
 	// * error `ZX_ERR_INVALID_ARGS` if `src` or `dst` is invalid.
-	Rename(ctx_ _bindings.Context, src string, dstParentToken _zx.Handle, dst string) (DirectoryRenameResult, error)
+	Rename(ctx_ _bindings.Context, src string, dstParentToken _zx.Event, dst string) (DirectoryRenameResult, error)
 	// Creates a link to a node named `src` by the name `dst`,
 	// in a directory represented by `dst_parent_token`.
 	//
@@ -5014,7 +5140,7 @@ type DirectoryWithCtx interface {
 	//
 	// * error `ZX_ERR_INVALID_ARGS` if `src` or `dst` is invalid.
 	// * error `ZX_ERR_INVALID_ARGS` if `src` is a directory.
-	Link(ctx_ _bindings.Context, src string, dstParentToken _zx.Handle, dst string) (DirectoryLinkResult, error)
+	Link(ctx_ _bindings.Context, src string, dstParentToken _zx.Event, dst string) (DirectoryLinkResult, error)
 	// Watches a directory, monitoring events for children being added or
 	// removed on the server end of the `watcher` channel.
 	//
