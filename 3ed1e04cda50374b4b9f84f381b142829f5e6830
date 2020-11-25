@@ -1,0 +1,61 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6c3bf34e_74423d7c",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 44750
+      },
+      "writtenOn": "2020-11-25T16:57:33Z",
+      "side": 1,
+      "message": "nit: add a line above the Change-Id with `Fixed: 55358`\n\nThis is a special syntax that will set the bug status to fixed once this lands",
+      "revId": "3ed1e04cda50374b4b9f84f381b142829f5e6830",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "51a09149_17ed2e76",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 44750
+      },
+      "writtenOn": "2020-11-25T16:57:33Z",
+      "side": 1,
+      "message": "We have a number of checked in Go bindings in third_party/go that you\u0027ll need to regen (similar to the impl.go used in the test). Similar comment as in the other CL: there are instructions on how to do this here https://fuchsia.dev/fuchsia-src/contribute/contributing-to-fidl#all_regen_commands, but you can also just run `fidldev regen` which will figure out what to do.\n\nOnce those are regenerated, you\u0027ll also need to regenerate the API file (see third_party/go/api/README for instructions). This step hasn\u0027t been added to fidldev yet",
+      "revId": "3ed1e04cda50374b4b9f84f381b142829f5e6830",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d9cfd73b_5fe358da",
+        "filename": "src/syscall/zx/fidl/fidl_test/encoding_fuchsia_test.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 749,
+      "author": {
+        "id": 44750
+      },
+      "writtenOn": "2020-11-25T16:57:33Z",
+      "side": 1,
+      "message": "I think you meant to make this unknownFlexible?",
+      "range": {
+        "startLine": 749,
+        "startChar": 4,
+        "endLine": 749,
+        "endChar": 17
+      },
+      "revId": "3ed1e04cda50374b4b9f84f381b142829f5e6830",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    }
+  ]
+}
