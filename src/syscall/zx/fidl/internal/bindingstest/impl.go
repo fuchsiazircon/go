@@ -82,6 +82,22 @@ func (x StrictBits) GetUnknownBits() uint64 {
 	return uint64(^StrictBits_Mask & x)
 }
 
+func (x StrictBits) InvertKnownBits() StrictBits {
+	return (^StrictBits_Mask & x) | (StrictBits_Mask & ^x)
+}
+
+// MatchesMask validates that all flipped bits in the mask are set.  It does not
+// compare unknown bits.
+func (x StrictBits) MatchesMask(mask StrictBits) bool {
+	return ((StrictBits_Mask & mask) | x) == x
+}
+
+// ClearMask ensures all flipped bits in the mask are unset.  It does not touch
+// unknown bits.
+func (x StrictBits) ClearMask(mask StrictBits) StrictBits {
+	return (^StrictBits_Mask & x) | (StrictBits_Mask & x & ^mask)
+}
+
 func (x StrictBits) String() string {
 	switch x {
 	case 1:
@@ -116,6 +132,22 @@ func (x FlexibleBits) HasUnknownBits() bool {
 
 func (x FlexibleBits) GetUnknownBits() uint64 {
 	return uint64(^FlexibleBits_Mask & x)
+}
+
+func (x FlexibleBits) InvertKnownBits() FlexibleBits {
+	return (^FlexibleBits_Mask & x) | (FlexibleBits_Mask & ^x)
+}
+
+// MatchesMask validates that all flipped bits in the mask are set.  It does not
+// compare unknown bits.
+func (x FlexibleBits) MatchesMask(mask FlexibleBits) bool {
+	return ((FlexibleBits_Mask & mask) | x) == x
+}
+
+// ClearMask ensures all flipped bits in the mask are unset.  It does not touch
+// unknown bits.
+func (x FlexibleBits) ClearMask(mask FlexibleBits) FlexibleBits {
+	return (^FlexibleBits_Mask & x) | (FlexibleBits_Mask & x & ^mask)
 }
 
 func (x FlexibleBits) String() string {
@@ -816,7 +848,7 @@ const (
 )
 
 type Union1 struct {
-	I_union1Tag `fidl:"x!" fidl_size_v1:"24" fidl_alignment_v1:"8"`
+	I_union1Tag `fidl:"x!" fidl_size_v1:"24" fidl_alignment_v1:"8" fidl_resource:"false"`
 	A           [3]int8    `fidl_ordinal:"1"`
 	B           TestSimple `fidl_ordinal:"2"`
 	D           float32    `fidl_ordinal:"3"`
@@ -873,7 +905,7 @@ const (
 )
 
 type XUnion1 struct {
-	I_xUnion1Tag  `fidl:"x" fidl_size_v1:"24" fidl_alignment_v1:"8"`
+	I_xUnion1Tag  `fidl:"x" fidl_size_v1:"24" fidl_alignment_v1:"8" fidl_resource:"false"`
 	I_unknownData interface{}
 	A             [3]int8    `fidl_ordinal:"1"`
 	B             TestSimple `fidl_ordinal:"2"`
@@ -942,7 +974,7 @@ const (
 )
 
 type XUnion1AsUnion struct {
-	I_xUnion1AsUnionTag `fidl:"x!" fidl_size_v1:"24" fidl_alignment_v1:"8"`
+	I_xUnion1AsUnionTag `fidl:"x!" fidl_size_v1:"24" fidl_alignment_v1:"8" fidl_resource:"false"`
 	A                   [3]int8    `fidl_ordinal:"1"`
 	B                   TestSimple `fidl_ordinal:"2"`
 	D                   float32    `fidl_ordinal:"3"`
@@ -997,7 +1029,7 @@ const (
 )
 
 type UnionInsideUnion struct {
-	I_unionInsideUnionTag `fidl:"x!" fidl_size_v1:"24" fidl_alignment_v1:"8"`
+	I_unionInsideUnionTag `fidl:"x!" fidl_size_v1:"24" fidl_alignment_v1:"8" fidl_resource:"false"`
 	A                     float32        `fidl_ordinal:"1"`
 	B                     XUnion1AsUnion `fidl_ordinal:"2"`
 }
@@ -1041,7 +1073,7 @@ const (
 )
 
 type XUnionInsideXUnion struct {
-	I_xUnionInsideXUnionTag `fidl:"x" fidl_size_v1:"24" fidl_alignment_v1:"8"`
+	I_xUnionInsideXUnionTag `fidl:"x" fidl_size_v1:"24" fidl_alignment_v1:"8" fidl_resource:"false"`
 	I_unknownData           interface{}
 	A                       float32 `fidl_ordinal:"1"`
 	B                       XUnion1 `fidl_ordinal:"2"`
@@ -1096,7 +1128,7 @@ const (
 )
 
 type StrictXUnion1 struct {
-	I_strictXUnion1Tag `fidl:"x!" fidl_size_v1:"24" fidl_alignment_v1:"8"`
+	I_strictXUnion1Tag `fidl:"x!" fidl_size_v1:"24" fidl_alignment_v1:"8" fidl_resource:"false"`
 	A                  [3]int8    `fidl_ordinal:"1"`
 	B                  TestSimple `fidl_ordinal:"2"`
 	D                  float32    `fidl_ordinal:"3"`
@@ -1153,7 +1185,7 @@ const (
 )
 
 type SimpleUnion struct {
-	I_simpleUnionTag `fidl:"x!" fidl_size_v1:"24" fidl_alignment_v1:"8"`
+	I_simpleUnionTag `fidl:"x!" fidl_size_v1:"24" fidl_alignment_v1:"8" fidl_resource:"false"`
 	I32              int32       `fidl_ordinal:"1"`
 	I64              int64       `fidl_ordinal:"2"`
 	S                Int64Struct `fidl_ordinal:"3"`
@@ -1220,7 +1252,7 @@ const (
 )
 
 type IpAddressConfig struct {
-	I_ipAddressConfigTag `fidl:"x!" fidl_size_v1:"24" fidl_alignment_v1:"8"`
+	I_ipAddressConfigTag `fidl:"x!" fidl_size_v1:"24" fidl_alignment_v1:"8" fidl_resource:"false"`
 	PaddingSize24Align4  [6]uint32 `fidl_ordinal:"1"`
 	Dhcp                 bool      `fidl_ordinal:"2"`
 }
@@ -1256,7 +1288,7 @@ func IpAddressConfigWithDhcp(dhcp bool) IpAddressConfig {
 }
 
 type SimpleTable struct {
-	_             struct{} `fidl:"t" fidl_size_v1:"16" fidl_alignment_v1:"8"`
+	_             struct{} `fidl:"t" fidl_size_v1:"16" fidl_alignment_v1:"8" fidl_resource:"false"`
 	I_unknownData interface{}
 	X             int64 `fidl_ordinal:"1"`
 	XPresent      bool
@@ -1321,7 +1353,7 @@ func (u *SimpleTable) GetUnknownData() map[uint64]_bindings.UnknownData {
 }
 
 type OlderSimpleTable struct {
-	_             struct{} `fidl:"t" fidl_size_v1:"16" fidl_alignment_v1:"8"`
+	_             struct{} `fidl:"t" fidl_size_v1:"16" fidl_alignment_v1:"8" fidl_resource:"false"`
 	I_unknownData interface{}
 	X             int64 `fidl_ordinal:"1"`
 	XPresent      bool
@@ -1360,7 +1392,7 @@ func (u *OlderSimpleTable) GetUnknownData() map[uint64]_bindings.UnknownData {
 }
 
 type NewerSimpleTable struct {
-	_             struct{} `fidl:"t" fidl_size_v1:"16" fidl_alignment_v1:"8"`
+	_             struct{} `fidl:"t" fidl_size_v1:"16" fidl_alignment_v1:"8" fidl_resource:"false"`
 	I_unknownData interface{}
 	X             int64 `fidl_ordinal:"1"`
 	XPresent      bool

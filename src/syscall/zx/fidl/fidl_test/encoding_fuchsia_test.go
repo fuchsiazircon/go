@@ -706,8 +706,34 @@ func TestBitsApi(t *testing.T) {
 		t.Errorf(
 			"Got wrong unknown bits: expected %b, was %b", 0b110100, unknownStrict.GetUnknownBits())
 	}
+	if unknownStrict.InvertKnownBits() != 0b110110 {
+		t.Errorf(
+			"Got wrong InvertKnownBits: expected %b, got %b", 0b110110, unknownStrict.InvertKnownBits())
+	}
+	if unknownStrict != unknownStrict.InvertKnownBits().InvertKnownBits() {
+		t.Errorf(
+			"Got wrong double InvertKnownBits: expected %b, got %b", unknownStrict, unknownStrict.InvertKnownBits().InvertKnownBits())
+	}
+	if unknownStrict.MatchesMask(0b110010) {
+		t.Errorf("Matched on unknown bits for MatchesMask")
+	}
+	if !unknownStrict.MatchesMask(0b1) {
+		t.Errorf("Failed to match on known bits for MatchesMask")
+	}
+	if unknownStrict.MatchesMask(0b10) {
+		t.Errorf("Matches on known bits for MatchesMask when it should not")
+	}
+	if unknownStrict != unknownStrict.ClearMask(0b110000) {
+		t.Errorf("Cleared unknown bits for ClearMask")
+	}
+	if unknownStrict.ClearMask(0b1) != bindingstest.StrictBits(0b110100) {
+		t.Errorf("Failed to clear known bits for ClearMask")
+	}
+	if unknownStrict != unknownStrict.ClearMask(0b10) {
+		t.Errorf("Clears known bits for MatchesMask when it should not")
+	}
 
-	knownStrict := unknownStrict & bindingstest.StrictBits_Mask
+	knownStrict := bindingstest.StrictBits(raw) & bindingstest.StrictBits_Mask
 	if knownStrict != bindingstest.StrictBitsOne {
 		t.Errorf("Expected masked value: %b, got %b", bindingstest.StrictBitsOne, knownStrict)
 	}
@@ -719,6 +745,32 @@ func TestBitsApi(t *testing.T) {
 	if unknownFlexible.GetUnknownBits() != 0b110100 {
 		t.Errorf(
 			"Got wrong unknown bits: expected %b, was %b", 0b110100, unknownFlexible.GetUnknownBits())
+	}
+	if unknownStrict.InvertKnownBits() != 0b110110 {
+		t.Errorf(
+			"Got wrong InvertKnownBits: expected %b, got %b", 0b110110, unknownStrict.InvertKnownBits())
+	}
+	if unknownStrict != unknownStrict.InvertKnownBits().InvertKnownBits() {
+		t.Errorf(
+			"Got wrong double InvertKnownBits: expected %b, got %b", unknownStrict, unknownStrict.InvertKnownBits().InvertKnownBits())
+	}
+	if unknownStrict.MatchesMask(0b110010) {
+		t.Errorf("Matched on unknown bits for MatchesMask")
+	}
+	if !unknownStrict.MatchesMask(0b1) {
+		t.Errorf("Failed to match on known bits for MatchesMask")
+	}
+	if unknownStrict.MatchesMask(0b10) {
+		t.Errorf("Matches on known bits for MatchesMask when it should not")
+	}
+	if unknownStrict != unknownStrict.ClearMask(0b110000) {
+		t.Errorf("Cleared unknown bits for ClearMask")
+	}
+	if unknownStrict.ClearMask(0b1) != bindingstest.StrictBits(0b110100) {
+		t.Errorf("Failed to clear known bits for ClearMask")
+	}
+	if unknownStrict != unknownStrict.ClearMask(0b10) {
+		t.Errorf("Clears known bits for MatchesMask when it should not")
 	}
 
 	knownFlexible := unknownFlexible & bindingstest.FlexibleBits_Mask
