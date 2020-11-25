@@ -194,6 +194,20 @@ func (x RecvMsgFlags) GetUnknownBits() uint64 {
 	return uint64(^RecvMsgFlags_Mask & x)
 }
 
+func (x RecvMsgFlags) InvertKnownBits() RecvMsgFlags {
+	return (^RecvMsgFlags_Mask & x) | (RecvMsgFlags_Mask & ^x)
+}
+
+// HasBits validates that all flipped bits in the mask are set.
+func (x RecvMsgFlags) HasBits(mask RecvMsgFlags) bool {
+	return mask|x == x
+}
+
+// ClearBits ensures all flipped bits in the mask are unset.
+func (x RecvMsgFlags) ClearBits(mask RecvMsgFlags) RecvMsgFlags {
+	return ^mask & x
+}
+
 func (x RecvMsgFlags) String() string {
 	switch x {
 	case 2:
@@ -225,6 +239,20 @@ func (x SendMsgFlags) HasUnknownBits() bool {
 
 func (x SendMsgFlags) GetUnknownBits() uint64 {
 	return uint64(^SendMsgFlags_Mask & x)
+}
+
+func (x SendMsgFlags) InvertKnownBits() SendMsgFlags {
+	return (^SendMsgFlags_Mask & x) | (SendMsgFlags_Mask & ^x)
+}
+
+// HasBits validates that all flipped bits in the mask are set.
+func (x SendMsgFlags) HasBits(mask SendMsgFlags) bool {
+	return mask|x == x
+}
+
+// ClearBits ensures all flipped bits in the mask are unset.
+func (x SendMsgFlags) ClearBits(mask SendMsgFlags) SendMsgFlags {
+	return ^mask & x
 }
 
 func (x SendMsgFlags) String() string {
@@ -262,12 +290,121 @@ func (x ShutdownMode) GetUnknownBits() uint64 {
 	return uint64(^ShutdownMode_Mask & x)
 }
 
+func (x ShutdownMode) InvertKnownBits() ShutdownMode {
+	return (^ShutdownMode_Mask & x) | (ShutdownMode_Mask & ^x)
+}
+
+// HasBits validates that all flipped bits in the mask are set.
+func (x ShutdownMode) HasBits(mask ShutdownMode) bool {
+	return mask|x == x
+}
+
+// ClearBits ensures all flipped bits in the mask are unset.
+func (x ShutdownMode) ClearBits(mask ShutdownMode) ShutdownMode {
+	return ^mask & x
+}
+
 func (x ShutdownMode) String() string {
 	switch x {
 	case 1:
 		return "Read"
 	case 2:
 		return "Write"
+	}
+	return "Unknown"
+}
+
+var _ _bindings.Bits = InterfaceFlags(0)
+
+// Bits representing the interface flags as returned by the SIOCGIFFLAGS ioctl
+// operation. These bitmasks are intended to track the C API definition. For
+// example, `InterfaceFlags.UP` corresponds to `IFF_UP`, etc.
+type InterfaceFlags uint16
+
+const (
+	InterfaceFlagsUp           InterfaceFlags = 1
+	InterfaceFlagsBroadcast    InterfaceFlags = 2
+	InterfaceFlagsDebug        InterfaceFlags = 4
+	InterfaceFlagsLoopback     InterfaceFlags = 8
+	InterfaceFlagsPointtopoint InterfaceFlags = 16
+	InterfaceFlagsNotrailers   InterfaceFlags = 32
+	InterfaceFlagsRunning      InterfaceFlags = 64
+	InterfaceFlagsNoarp        InterfaceFlags = 128
+	InterfaceFlagsPromisc      InterfaceFlags = 256
+	InterfaceFlagsAllmulti     InterfaceFlags = 512
+	InterfaceFlagsLeader       InterfaceFlags = 1024
+	InterfaceFlagsFollower     InterfaceFlags = 2048
+	InterfaceFlagsMulticast    InterfaceFlags = 4096
+	InterfaceFlagsPortsel      InterfaceFlags = 8192
+	InterfaceFlagsAutomedia    InterfaceFlags = 16384
+	InterfaceFlagsDynamic      InterfaceFlags = 32768
+	InterfaceFlags_Mask        InterfaceFlags = 65535
+)
+
+func (_ InterfaceFlags) I_BitsMask() InterfaceFlags {
+	return InterfaceFlags_Mask
+}
+
+func (_ InterfaceFlags) I_BitsIsStrict() bool {
+	return true
+}
+
+func (x InterfaceFlags) HasUnknownBits() bool {
+	return x.GetUnknownBits() != 0
+}
+
+func (x InterfaceFlags) GetUnknownBits() uint64 {
+	return uint64(^InterfaceFlags_Mask & x)
+}
+
+func (x InterfaceFlags) InvertKnownBits() InterfaceFlags {
+	return (^InterfaceFlags_Mask & x) | (InterfaceFlags_Mask & ^x)
+}
+
+// HasBits validates that all flipped bits in the mask are set.
+func (x InterfaceFlags) HasBits(mask InterfaceFlags) bool {
+	return mask|x == x
+}
+
+// ClearBits ensures all flipped bits in the mask are unset.
+func (x InterfaceFlags) ClearBits(mask InterfaceFlags) InterfaceFlags {
+	return ^mask & x
+}
+
+func (x InterfaceFlags) String() string {
+	switch x {
+	case 1:
+		return "Up"
+	case 2:
+		return "Broadcast"
+	case 4:
+		return "Debug"
+	case 8:
+		return "Loopback"
+	case 16:
+		return "Pointtopoint"
+	case 32:
+		return "Notrailers"
+	case 64:
+		return "Running"
+	case 128:
+		return "Noarp"
+	case 256:
+		return "Promisc"
+	case 512:
+		return "Allmulti"
+	case 1024:
+		return "Leader"
+	case 2048:
+		return "Follower"
+	case 4096:
+		return "Multicast"
+	case 8192:
+		return "Portsel"
+	case 16384:
+		return "Automedia"
+	case 32768:
+		return "Dynamic"
 	}
 	return "Unknown"
 }
@@ -444,6 +581,17 @@ var _mProviderInterfaceNameToIndexResponse = _bindings.CreateLazyMarshaler(Provi
 
 func (msg *ProviderInterfaceNameToIndexResponse) Marshaler() _bindings.Marshaler {
 	return _mProviderInterfaceNameToIndexResponse
+}
+
+type ProviderInterfaceNameToFlagsResponse struct {
+	_     struct{}       `fidl:"s" fidl_size_v1:"2" fidl_alignment_v1:"2"`
+	Flags InterfaceFlags `fidl_offset_v1:"0"`
+}
+
+var _mProviderInterfaceNameToFlagsResponse = _bindings.CreateLazyMarshaler(ProviderInterfaceNameToFlagsResponse{})
+
+func (msg *ProviderInterfaceNameToFlagsResponse) Marshaler() _bindings.Marshaler {
+	return _mProviderInterfaceNameToFlagsResponse
 }
 
 type Empty struct {
@@ -1412,6 +1560,28 @@ func (msg *providerWithCtxInterfaceNameToIndexResponse) Marshaler() _bindings.Ma
 	return _mproviderWithCtxInterfaceNameToIndexResponse
 }
 
+type providerWithCtxInterfaceNameToFlagsRequest struct {
+	_    struct{} `fidl:"s" fidl_size_v1:"16" fidl_alignment_v1:"8"`
+	Name string   `fidl_offset_v1:"0" fidl_bounds:"15"`
+}
+
+var _mproviderWithCtxInterfaceNameToFlagsRequest = _bindings.CreateLazyMarshaler(providerWithCtxInterfaceNameToFlagsRequest{})
+
+func (msg *providerWithCtxInterfaceNameToFlagsRequest) Marshaler() _bindings.Marshaler {
+	return _mproviderWithCtxInterfaceNameToFlagsRequest
+}
+
+type providerWithCtxInterfaceNameToFlagsResponse struct {
+	_      struct{}                           `fidl:"s" fidl_size_v1:"24" fidl_alignment_v1:"8"`
+	Result ProviderInterfaceNameToFlagsResult `fidl_offset_v1:"0"`
+}
+
+var _mproviderWithCtxInterfaceNameToFlagsResponse = _bindings.CreateLazyMarshaler(providerWithCtxInterfaceNameToFlagsResponse{})
+
+func (msg *providerWithCtxInterfaceNameToFlagsResponse) Marshaler() _bindings.Marshaler {
+	return _mproviderWithCtxInterfaceNameToFlagsResponse
+}
+
 type providerWithCtxGetInterfaceAddressesResponse struct {
 	_          struct{}             `fidl:"s" fidl_size_v1:"16" fidl_alignment_v1:"8"`
 	Interfaces []InterfaceAddresses `fidl_offset_v1:"0" fidl_bounds:""`
@@ -1431,7 +1601,7 @@ const (
 )
 
 type BaseSocketBindResult struct {
-	I_baseSocketBindResultTag `fidl:"x!" fidl_size_v1:"24" fidl_alignment_v1:"8"`
+	I_baseSocketBindResultTag `fidl:"x!" fidl_size_v1:"24" fidl_alignment_v1:"8" fidl_resource:"true"`
 	Response                  BaseSocketBindResponse `fidl_ordinal:"1"`
 	Err                       fuchsiaposix.Errno     `fidl_ordinal:"2"`
 }
@@ -1474,7 +1644,7 @@ const (
 )
 
 type BaseSocketConnectResult struct {
-	I_baseSocketConnectResultTag `fidl:"x!" fidl_size_v1:"24" fidl_alignment_v1:"8"`
+	I_baseSocketConnectResultTag `fidl:"x!" fidl_size_v1:"24" fidl_alignment_v1:"8" fidl_resource:"true"`
 	Response                     BaseSocketConnectResponse `fidl_ordinal:"1"`
 	Err                          fuchsiaposix.Errno        `fidl_ordinal:"2"`
 }
@@ -1517,7 +1687,7 @@ const (
 )
 
 type BaseSocketDisconnectResult struct {
-	I_baseSocketDisconnectResultTag `fidl:"x!" fidl_size_v1:"24" fidl_alignment_v1:"8"`
+	I_baseSocketDisconnectResultTag `fidl:"x!" fidl_size_v1:"24" fidl_alignment_v1:"8" fidl_resource:"true"`
 	Response                        BaseSocketDisconnectResponse `fidl_ordinal:"1"`
 	Err                             fuchsiaposix.Errno           `fidl_ordinal:"2"`
 }
@@ -1560,7 +1730,7 @@ const (
 )
 
 type BaseSocketGetSockNameResult struct {
-	I_baseSocketGetSockNameResultTag `fidl:"x!" fidl_size_v1:"24" fidl_alignment_v1:"8"`
+	I_baseSocketGetSockNameResultTag `fidl:"x!" fidl_size_v1:"24" fidl_alignment_v1:"8" fidl_resource:"true"`
 	Response                         BaseSocketGetSockNameResponse `fidl_ordinal:"1"`
 	Err                              fuchsiaposix.Errno            `fidl_ordinal:"2"`
 }
@@ -1603,7 +1773,7 @@ const (
 )
 
 type BaseSocketGetPeerNameResult struct {
-	I_baseSocketGetPeerNameResultTag `fidl:"x!" fidl_size_v1:"24" fidl_alignment_v1:"8"`
+	I_baseSocketGetPeerNameResultTag `fidl:"x!" fidl_size_v1:"24" fidl_alignment_v1:"8" fidl_resource:"true"`
 	Response                         BaseSocketGetPeerNameResponse `fidl_ordinal:"1"`
 	Err                              fuchsiaposix.Errno            `fidl_ordinal:"2"`
 }
@@ -1646,7 +1816,7 @@ const (
 )
 
 type BaseSocketSetSockOptResult struct {
-	I_baseSocketSetSockOptResultTag `fidl:"x!" fidl_size_v1:"24" fidl_alignment_v1:"8"`
+	I_baseSocketSetSockOptResultTag `fidl:"x!" fidl_size_v1:"24" fidl_alignment_v1:"8" fidl_resource:"true"`
 	Response                        BaseSocketSetSockOptResponse `fidl_ordinal:"1"`
 	Err                             fuchsiaposix.Errno           `fidl_ordinal:"2"`
 }
@@ -1689,7 +1859,7 @@ const (
 )
 
 type BaseSocketGetSockOptResult struct {
-	I_baseSocketGetSockOptResultTag `fidl:"x!" fidl_size_v1:"24" fidl_alignment_v1:"8"`
+	I_baseSocketGetSockOptResultTag `fidl:"x!" fidl_size_v1:"24" fidl_alignment_v1:"8" fidl_resource:"true"`
 	Response                        BaseSocketGetSockOptResponse `fidl_ordinal:"1"`
 	Err                             fuchsiaposix.Errno           `fidl_ordinal:"2"`
 }
@@ -1732,7 +1902,7 @@ const (
 )
 
 type DatagramSocketShutdownResult struct {
-	I_datagramSocketShutdownResultTag `fidl:"x!" fidl_size_v1:"24" fidl_alignment_v1:"8"`
+	I_datagramSocketShutdownResultTag `fidl:"x!" fidl_size_v1:"24" fidl_alignment_v1:"8" fidl_resource:"true"`
 	Response                          DatagramSocketShutdownResponse `fidl_ordinal:"1"`
 	Err                               fuchsiaposix.Errno             `fidl_ordinal:"2"`
 }
@@ -1775,7 +1945,7 @@ const (
 )
 
 type DatagramSocketRecvMsgResult struct {
-	I_datagramSocketRecvMsgResultTag `fidl:"x!" fidl_size_v1:"24" fidl_alignment_v1:"8"`
+	I_datagramSocketRecvMsgResultTag `fidl:"x!" fidl_size_v1:"24" fidl_alignment_v1:"8" fidl_resource:"true"`
 	Response                         DatagramSocketRecvMsgResponse `fidl_ordinal:"1"`
 	Err                              fuchsiaposix.Errno            `fidl_ordinal:"2"`
 }
@@ -1818,7 +1988,7 @@ const (
 )
 
 type DatagramSocketSendMsgResult struct {
-	I_datagramSocketSendMsgResultTag `fidl:"x!" fidl_size_v1:"24" fidl_alignment_v1:"8"`
+	I_datagramSocketSendMsgResultTag `fidl:"x!" fidl_size_v1:"24" fidl_alignment_v1:"8" fidl_resource:"true"`
 	Response                         DatagramSocketSendMsgResponse `fidl_ordinal:"1"`
 	Err                              fuchsiaposix.Errno            `fidl_ordinal:"2"`
 }
@@ -1861,7 +2031,7 @@ const (
 )
 
 type StreamSocketListenResult struct {
-	I_streamSocketListenResultTag `fidl:"x!" fidl_size_v1:"24" fidl_alignment_v1:"8"`
+	I_streamSocketListenResultTag `fidl:"x!" fidl_size_v1:"24" fidl_alignment_v1:"8" fidl_resource:"true"`
 	Response                      StreamSocketListenResponse `fidl_ordinal:"1"`
 	Err                           fuchsiaposix.Errno         `fidl_ordinal:"2"`
 }
@@ -1904,7 +2074,7 @@ const (
 )
 
 type StreamSocketAcceptResult struct {
-	I_streamSocketAcceptResultTag `fidl:"x!" fidl_size_v1:"24" fidl_alignment_v1:"8"`
+	I_streamSocketAcceptResultTag `fidl:"x!" fidl_size_v1:"24" fidl_alignment_v1:"8" fidl_resource:"true"`
 	Response                      StreamSocketAcceptResponse `fidl_ordinal:"1"`
 	Err                           fuchsiaposix.Errno         `fidl_ordinal:"2"`
 }
@@ -1947,7 +2117,7 @@ const (
 )
 
 type ProviderStreamSocketResult struct {
-	I_providerStreamSocketResultTag `fidl:"x!" fidl_size_v1:"24" fidl_alignment_v1:"8"`
+	I_providerStreamSocketResultTag `fidl:"x!" fidl_size_v1:"24" fidl_alignment_v1:"8" fidl_resource:"true"`
 	Response                        ProviderStreamSocketResponse `fidl_ordinal:"1"`
 	Err                             fuchsiaposix.Errno           `fidl_ordinal:"2"`
 }
@@ -1990,7 +2160,7 @@ const (
 )
 
 type ProviderDatagramSocketResult struct {
-	I_providerDatagramSocketResultTag `fidl:"x!" fidl_size_v1:"24" fidl_alignment_v1:"8"`
+	I_providerDatagramSocketResultTag `fidl:"x!" fidl_size_v1:"24" fidl_alignment_v1:"8" fidl_resource:"true"`
 	Response                          ProviderDatagramSocketResponse `fidl_ordinal:"1"`
 	Err                               fuchsiaposix.Errno             `fidl_ordinal:"2"`
 }
@@ -2033,7 +2203,7 @@ const (
 )
 
 type ProviderInterfaceIndexToNameResult struct {
-	I_providerInterfaceIndexToNameResultTag `fidl:"x!" fidl_size_v1:"24" fidl_alignment_v1:"8"`
+	I_providerInterfaceIndexToNameResultTag `fidl:"x!" fidl_size_v1:"24" fidl_alignment_v1:"8" fidl_resource:"true"`
 	Response                                ProviderInterfaceIndexToNameResponse `fidl_ordinal:"1"`
 	Err                                     int32                                `fidl_ordinal:"2"`
 }
@@ -2076,7 +2246,7 @@ const (
 )
 
 type ProviderInterfaceNameToIndexResult struct {
-	I_providerInterfaceNameToIndexResultTag `fidl:"x!" fidl_size_v1:"24" fidl_alignment_v1:"8"`
+	I_providerInterfaceNameToIndexResultTag `fidl:"x!" fidl_size_v1:"24" fidl_alignment_v1:"8" fidl_resource:"true"`
 	Response                                ProviderInterfaceNameToIndexResponse `fidl_ordinal:"1"`
 	Err                                     int32                                `fidl_ordinal:"2"`
 }
@@ -2111,9 +2281,52 @@ func ProviderInterfaceNameToIndexResultWithErr(err int32) ProviderInterfaceNameT
 	return _u
 }
 
+type I_providerInterfaceNameToFlagsResultTag uint64
+
+const (
+	ProviderInterfaceNameToFlagsResultResponse = 1 // 0x00000001
+	ProviderInterfaceNameToFlagsResultErr      = 2 // 0x00000002
+)
+
+type ProviderInterfaceNameToFlagsResult struct {
+	I_providerInterfaceNameToFlagsResultTag `fidl:"x!" fidl_size_v1:"24" fidl_alignment_v1:"8" fidl_resource:"true"`
+	Response                                ProviderInterfaceNameToFlagsResponse `fidl_ordinal:"1"`
+	Err                                     int32                                `fidl_ordinal:"2"`
+}
+
+func (_m *ProviderInterfaceNameToFlagsResult) Which() I_providerInterfaceNameToFlagsResultTag {
+	return _m.I_providerInterfaceNameToFlagsResultTag
+}
+
+func (_m *ProviderInterfaceNameToFlagsResult) Ordinal() uint64 {
+	return uint64(_m.I_providerInterfaceNameToFlagsResultTag)
+}
+
+func (_m *ProviderInterfaceNameToFlagsResult) SetResponse(response ProviderInterfaceNameToFlagsResponse) {
+	_m.I_providerInterfaceNameToFlagsResultTag = ProviderInterfaceNameToFlagsResultResponse
+	_m.Response = response
+}
+
+func ProviderInterfaceNameToFlagsResultWithResponse(response ProviderInterfaceNameToFlagsResponse) ProviderInterfaceNameToFlagsResult {
+	var _u ProviderInterfaceNameToFlagsResult
+	_u.SetResponse(response)
+	return _u
+}
+
+func (_m *ProviderInterfaceNameToFlagsResult) SetErr(err int32) {
+	_m.I_providerInterfaceNameToFlagsResultTag = ProviderInterfaceNameToFlagsResultErr
+	_m.Err = err
+}
+
+func ProviderInterfaceNameToFlagsResultWithErr(err int32) ProviderInterfaceNameToFlagsResult {
+	var _u ProviderInterfaceNameToFlagsResult
+	_u.SetErr(err)
+	return _u
+}
+
 // Ancillary data for sending datagram sockets.
 type SendControlData struct {
-	_             struct{} `fidl:"t" fidl_size_v1:"16" fidl_alignment_v1:"8"`
+	_             struct{} `fidl:"t" fidl_size_v1:"16" fidl_alignment_v1:"8" fidl_resource:"false"`
 	I_unknownData interface{}
 }
 
@@ -2127,7 +2340,7 @@ func (u *SendControlData) GetUnknownData() map[uint64]_bindings.UnknownData {
 
 // Ancillary data for received datagram sockets.
 type RecvControlData struct {
-	_             struct{} `fidl:"t" fidl_size_v1:"16" fidl_alignment_v1:"8"`
+	_             struct{} `fidl:"t" fidl_size_v1:"16" fidl_alignment_v1:"8" fidl_resource:"false"`
 	I_unknownData interface{}
 }
 
@@ -2141,7 +2354,7 @@ func (u *RecvControlData) GetUnknownData() map[uint64]_bindings.UnknownData {
 
 // Holds information about an interface and its addresses.
 type InterfaceAddresses struct {
-	_             struct{} `fidl:"t" fidl_size_v1:"16" fidl_alignment_v1:"8"`
+	_             struct{} `fidl:"t" fidl_size_v1:"16" fidl_alignment_v1:"8" fidl_resource:"false"`
 	I_unknownData interface{}
 	// ID of the interface.
 	Id        uint64 `fidl_ordinal:"1"`
@@ -2151,11 +2364,18 @@ type InterfaceAddresses struct {
 	NamePresent bool
 	// Contains the interface flags, as returned by the SIOCGIFFLAGS ioctl
 	// operation.
+	//
+	// TODO(fxbug.dev/64758): remove this once all clients are transitioned to
+	// use more strongly-typed `interface_flags`.
 	Flags        uint32 `fidl_ordinal:"3"`
 	FlagsPresent bool
 	// All addresses currently assigned to the interface.
 	Addresses        []fuchsianet.Subnet `fidl_bounds:"" fidl_ordinal:"4"`
 	AddressesPresent bool
+	// Contains the interface flags, as returned by the SIOCGIFFLAGS ioctl
+	// operation.
+	InterfaceFlags        InterfaceFlags `fidl_ordinal:"5"`
+	InterfaceFlagsPresent bool
 }
 
 func (u *InterfaceAddresses) SetId(id uint64) {
@@ -2252,6 +2472,30 @@ func (u *InterfaceAddresses) HasAddresses() bool {
 
 func (u *InterfaceAddresses) ClearAddresses() {
 	u.AddressesPresent = false
+}
+
+func (u *InterfaceAddresses) SetInterfaceFlags(interfaceFlags InterfaceFlags) {
+	u.InterfaceFlags = interfaceFlags
+	u.InterfaceFlagsPresent = true
+}
+
+func (u *InterfaceAddresses) GetInterfaceFlags() InterfaceFlags {
+	return u.InterfaceFlags
+}
+
+func (u *InterfaceAddresses) GetInterfaceFlagsWithDefault(_default InterfaceFlags) InterfaceFlags {
+	if !u.HasInterfaceFlags() {
+		return _default
+	}
+	return u.InterfaceFlags
+}
+
+func (u *InterfaceAddresses) HasInterfaceFlags() bool {
+	return u.InterfaceFlagsPresent
+}
+
+func (u *InterfaceAddresses) ClearInterfaceFlags() {
+	u.InterfaceFlagsPresent = false
 }
 
 func (u *InterfaceAddresses) HasUnknownData() bool {
@@ -3789,6 +4033,7 @@ const (
 	ProviderDatagramSocketOrdinal        uint64 = 0x38876c87cf031cb1
 	ProviderInterfaceIndexToNameOrdinal  uint64 = 0x4d59a64fce98272f
 	ProviderInterfaceNameToIndexOrdinal  uint64 = 0x690cd8d2f2d650f8
+	ProviderInterfaceNameToFlagsOrdinal  uint64 = 0x25d0efcdb6671a0b
 	ProviderGetInterfaceAddressesOrdinal uint64 = 0x2e7b9aaf327c870
 )
 
@@ -3838,6 +4083,17 @@ func (p *ProviderWithCtxInterface) InterfaceNameToIndex(ctx_ _bindings.Context, 
 	return resp_.Result, err_
 }
 
+// Looks up an interface by its name and returns its flags. Returns `ZX_ERR_NOT_FOUND` if the
+// specified name doesn't exist.
+func (p *ProviderWithCtxInterface) InterfaceNameToFlags(ctx_ _bindings.Context, name string) (ProviderInterfaceNameToFlagsResult, error) {
+	req_ := &providerWithCtxInterfaceNameToFlagsRequest{
+		Name: name,
+	}
+	resp_ := &providerWithCtxInterfaceNameToFlagsResponse{}
+	err_ := ((*_bindings.ChannelProxy)(p)).Call(ProviderInterfaceNameToFlagsOrdinal, req_, resp_)
+	return resp_.Result, err_
+}
+
 // Requests a list of [`fuchsia.posix.socket.InterfaceAddresses`]
 // describing the network interfaces on the system.
 func (p *ProviderWithCtxInterface) GetInterfaceAddresses(ctx_ _bindings.Context) ([]InterfaceAddresses, error) {
@@ -3859,6 +4115,9 @@ type ProviderWithCtx interface {
 	// Looks up an interface by its name and returns its index. Returns `ZX_ERR_NOT_FOUND` if the
 	// specified name doesn't exist.
 	InterfaceNameToIndex(ctx_ _bindings.Context, name string) (ProviderInterfaceNameToIndexResult, error)
+	// Looks up an interface by its name and returns its flags. Returns `ZX_ERR_NOT_FOUND` if the
+	// specified name doesn't exist.
+	InterfaceNameToFlags(ctx_ _bindings.Context, name string) (ProviderInterfaceNameToFlagsResult, error)
 	// Requests a list of [`fuchsia.posix.socket.InterfaceAddresses`]
 	// describing the network interfaces on the system.
 	GetInterfaceAddresses(ctx_ _bindings.Context) ([]InterfaceAddresses, error)
@@ -3939,6 +4198,19 @@ func (s_ *ProviderWithCtxStub) Dispatch(args_ _bindings.DispatchArgs) (_bindings
 		}
 		result, err_ := s_.Impl.InterfaceNameToIndex(args_.Ctx, in_.Name)
 		out_ := providerWithCtxInterfaceNameToIndexResponse{}
+		out_.Result = result
+		return &out_, true, err_
+	case ProviderInterfaceNameToFlagsOrdinal:
+		in_ := providerWithCtxInterfaceNameToFlagsRequest{}
+		marshalerCtx, ok := _bindings.GetMarshalerContext(args_.Ctx)
+		if !ok {
+			return nil, false, _bindings.ErrMissingMarshalerContext
+		}
+		if _, _, err_ := _bindings.UnmarshalWithContext2(marshalerCtx, args_.Bytes, args_.HandleInfos, &in_); err_ != nil {
+			return nil, false, err_
+		}
+		result, err_ := s_.Impl.InterfaceNameToFlags(args_.Ctx, in_.Name)
+		out_ := providerWithCtxInterfaceNameToFlagsResponse{}
 		out_.Result = result
 		return &out_, true, err_
 	case ProviderGetInterfaceAddressesOrdinal:

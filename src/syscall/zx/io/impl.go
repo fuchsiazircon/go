@@ -1579,7 +1579,7 @@ const (
 //
 // Refer to `Node.Describe()` and `Node.OnOpen()` for usage.
 type NodeInfo struct {
-	I_nodeInfoTag  `fidl:"x!" fidl_size_v1:"24" fidl_alignment_v1:"8"`
+	I_nodeInfoTag  `fidl:"x!" fidl_size_v1:"24" fidl_alignment_v1:"8" fidl_resource:"true"`
 	Service        Service         `fidl_ordinal:"1"`
 	File           FileObject      `fidl_ordinal:"2"`
 	Directory      DirectoryObject `fidl_ordinal:"3"`

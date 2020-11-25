@@ -1183,15 +1183,21 @@ pkg syscall/zx/hardware/ethernet, method (*DeviceWithCtxStub) Dispatch(fidl.Disp
 pkg syscall/zx/hardware/ethernet, method (*Fifos) Marshaler() fidl.Marshaler
 pkg syscall/zx/hardware/ethernet, method (*Info) Marshaler() fidl.Marshaler
 pkg syscall/zx/hardware/ethernet, method (*MacAddress) Marshaler() fidl.Marshaler
+pkg syscall/zx/hardware/ethernet, method (DeviceStatus) ClearBits(DeviceStatus) DeviceStatus
 pkg syscall/zx/hardware/ethernet, method (DeviceStatus) GetUnknownBits() uint64
+pkg syscall/zx/hardware/ethernet, method (DeviceStatus) HasBits(DeviceStatus) bool
 pkg syscall/zx/hardware/ethernet, method (DeviceStatus) HasUnknownBits() bool
 pkg syscall/zx/hardware/ethernet, method (DeviceStatus) I_BitsIsStrict() bool
 pkg syscall/zx/hardware/ethernet, method (DeviceStatus) I_BitsMask() DeviceStatus
+pkg syscall/zx/hardware/ethernet, method (DeviceStatus) InvertKnownBits() DeviceStatus
 pkg syscall/zx/hardware/ethernet, method (DeviceStatus) String() string
+pkg syscall/zx/hardware/ethernet, method (Features) ClearBits(Features) Features
 pkg syscall/zx/hardware/ethernet, method (Features) GetUnknownBits() uint64
+pkg syscall/zx/hardware/ethernet, method (Features) HasBits(Features) bool
 pkg syscall/zx/hardware/ethernet, method (Features) HasUnknownBits() bool
 pkg syscall/zx/hardware/ethernet, method (Features) I_BitsIsStrict() bool
 pkg syscall/zx/hardware/ethernet, method (Features) I_BitsMask() Features
+pkg syscall/zx/hardware/ethernet, method (Features) InvertKnownBits() Features
 pkg syscall/zx/hardware/ethernet, method (Features) String() string
 pkg syscall/zx/hardware/ethernet, type DeviceEventProxy struct
 pkg syscall/zx/hardware/ethernet, type DeviceEventProxy struct, embedded zx.Channel
@@ -1492,10 +1498,13 @@ pkg syscall/zx/hardware/network, method (DeviceClass) IsUnknown() bool
 pkg syscall/zx/hardware/network, method (DeviceClass) String() string
 pkg syscall/zx/hardware/network, method (DeviceWithCtxInterfaceRequest) Name() string
 pkg syscall/zx/hardware/network, method (DeviceWithCtxInterfaceRequest) ToChannel() zx.Channel
+pkg syscall/zx/hardware/network, method (EthernetFeatures) ClearBits(EthernetFeatures) EthernetFeatures
 pkg syscall/zx/hardware/network, method (EthernetFeatures) GetUnknownBits() uint64
+pkg syscall/zx/hardware/network, method (EthernetFeatures) HasBits(EthernetFeatures) bool
 pkg syscall/zx/hardware/network, method (EthernetFeatures) HasUnknownBits() bool
 pkg syscall/zx/hardware/network, method (EthernetFeatures) I_BitsIsStrict() bool
 pkg syscall/zx/hardware/network, method (EthernetFeatures) I_BitsMask() EthernetFeatures
+pkg syscall/zx/hardware/network, method (EthernetFeatures) InvertKnownBits() EthernetFeatures
 pkg syscall/zx/hardware/network, method (EthernetFeatures) String() string
 pkg syscall/zx/hardware/network, method (FrameType) I_EnumIsStrict() bool
 pkg syscall/zx/hardware/network, method (FrameType) I_EnumValues() []FrameType
@@ -1515,34 +1524,49 @@ pkg syscall/zx/hardware/network, method (RxAcceleration) I_EnumIsStrict() bool
 pkg syscall/zx/hardware/network, method (RxAcceleration) I_EnumValues() []RxAcceleration
 pkg syscall/zx/hardware/network, method (RxAcceleration) IsUnknown() bool
 pkg syscall/zx/hardware/network, method (RxAcceleration) String() string
+pkg syscall/zx/hardware/network, method (RxFlags) ClearBits(RxFlags) RxFlags
 pkg syscall/zx/hardware/network, method (RxFlags) GetUnknownBits() uint64
+pkg syscall/zx/hardware/network, method (RxFlags) HasBits(RxFlags) bool
 pkg syscall/zx/hardware/network, method (RxFlags) HasUnknownBits() bool
 pkg syscall/zx/hardware/network, method (RxFlags) I_BitsIsStrict() bool
 pkg syscall/zx/hardware/network, method (RxFlags) I_BitsMask() RxFlags
+pkg syscall/zx/hardware/network, method (RxFlags) InvertKnownBits() RxFlags
 pkg syscall/zx/hardware/network, method (RxFlags) String() string
+pkg syscall/zx/hardware/network, method (SessionFlags) ClearBits(SessionFlags) SessionFlags
 pkg syscall/zx/hardware/network, method (SessionFlags) GetUnknownBits() uint64
+pkg syscall/zx/hardware/network, method (SessionFlags) HasBits(SessionFlags) bool
 pkg syscall/zx/hardware/network, method (SessionFlags) HasUnknownBits() bool
 pkg syscall/zx/hardware/network, method (SessionFlags) I_BitsIsStrict() bool
 pkg syscall/zx/hardware/network, method (SessionFlags) I_BitsMask() SessionFlags
+pkg syscall/zx/hardware/network, method (SessionFlags) InvertKnownBits() SessionFlags
 pkg syscall/zx/hardware/network, method (SessionFlags) String() string
+pkg syscall/zx/hardware/network, method (StatusFlags) ClearBits(StatusFlags) StatusFlags
 pkg syscall/zx/hardware/network, method (StatusFlags) GetUnknownBits() uint64
+pkg syscall/zx/hardware/network, method (StatusFlags) HasBits(StatusFlags) bool
 pkg syscall/zx/hardware/network, method (StatusFlags) HasUnknownBits() bool
 pkg syscall/zx/hardware/network, method (StatusFlags) I_BitsIsStrict() bool
 pkg syscall/zx/hardware/network, method (StatusFlags) I_BitsMask() StatusFlags
+pkg syscall/zx/hardware/network, method (StatusFlags) InvertKnownBits() StatusFlags
 pkg syscall/zx/hardware/network, method (StatusFlags) String() string
 pkg syscall/zx/hardware/network, method (TxAcceleration) I_EnumIsStrict() bool
 pkg syscall/zx/hardware/network, method (TxAcceleration) I_EnumValues() []TxAcceleration
 pkg syscall/zx/hardware/network, method (TxAcceleration) IsUnknown() bool
 pkg syscall/zx/hardware/network, method (TxAcceleration) String() string
+pkg syscall/zx/hardware/network, method (TxFlags) ClearBits(TxFlags) TxFlags
 pkg syscall/zx/hardware/network, method (TxFlags) GetUnknownBits() uint64
+pkg syscall/zx/hardware/network, method (TxFlags) HasBits(TxFlags) bool
 pkg syscall/zx/hardware/network, method (TxFlags) HasUnknownBits() bool
 pkg syscall/zx/hardware/network, method (TxFlags) I_BitsIsStrict() bool
 pkg syscall/zx/hardware/network, method (TxFlags) I_BitsMask() TxFlags
+pkg syscall/zx/hardware/network, method (TxFlags) InvertKnownBits() TxFlags
 pkg syscall/zx/hardware/network, method (TxFlags) String() string
+pkg syscall/zx/hardware/network, method (TxReturnFlags) ClearBits(TxReturnFlags) TxReturnFlags
 pkg syscall/zx/hardware/network, method (TxReturnFlags) GetUnknownBits() uint64
+pkg syscall/zx/hardware/network, method (TxReturnFlags) HasBits(TxReturnFlags) bool
 pkg syscall/zx/hardware/network, method (TxReturnFlags) HasUnknownBits() bool
 pkg syscall/zx/hardware/network, method (TxReturnFlags) I_BitsIsStrict() bool
 pkg syscall/zx/hardware/network, method (TxReturnFlags) I_BitsMask() TxReturnFlags
+pkg syscall/zx/hardware/network, method (TxReturnFlags) InvertKnownBits() TxReturnFlags
 pkg syscall/zx/hardware/network, method (TxReturnFlags) String() string
 pkg syscall/zx/hardware/network, type DeviceClass uint16
 pkg syscall/zx/hardware/network, type DeviceEventProxy struct
@@ -2864,9 +2888,9 @@ pkg syscall/zx/io2, method (*DirectoryWithCtxInterface) ExpectOnConnectionInfo(c
 pkg syscall/zx/io2, method (*DirectoryWithCtxInterface) GetAttributes(context.Context, NodeAttributesQuery) (NodeGetAttributesResult, error)
 pkg syscall/zx/io2, method (*DirectoryWithCtxInterface) GetToken(context.Context) (NodeGetTokenResult, error)
 pkg syscall/zx/io2, method (*DirectoryWithCtxInterface) Handle() *zx.Handle
-pkg syscall/zx/io2, method (*DirectoryWithCtxInterface) Link(context.Context, string, zx.Handle, string) (DirectoryLinkResult, error)
+pkg syscall/zx/io2, method (*DirectoryWithCtxInterface) Link(context.Context, string, zx.Event, string) (DirectoryLinkResult, error)
 pkg syscall/zx/io2, method (*DirectoryWithCtxInterface) Open(context.Context, string, OpenMode, ConnectionOptions, zx.Channel) error
-pkg syscall/zx/io2, method (*DirectoryWithCtxInterface) Rename(context.Context, string, zx.Handle, string) (DirectoryRenameResult, error)
+pkg syscall/zx/io2, method (*DirectoryWithCtxInterface) Rename(context.Context, string, zx.Event, string) (DirectoryRenameResult, error)
 pkg syscall/zx/io2, method (*DirectoryWithCtxInterface) Reopen(context.Context, ConnectionOptions, zx.Channel) error
 pkg syscall/zx/io2, method (*DirectoryWithCtxInterface) Sync(context.Context) (NodeSyncResult, error)
 pkg syscall/zx/io2, method (*DirectoryWithCtxInterface) Unlink(context.Context, string) (DirectoryUnlinkResult, error)
@@ -3095,49 +3119,73 @@ pkg syscall/zx/io2, method (AdvisoryLockType) I_EnumIsStrict() bool
 pkg syscall/zx/io2, method (AdvisoryLockType) I_EnumValues() []AdvisoryLockType
 pkg syscall/zx/io2, method (AdvisoryLockType) IsUnknown() bool
 pkg syscall/zx/io2, method (AdvisoryLockType) String() string
+pkg syscall/zx/io2, method (ConnectionFlags) ClearBits(ConnectionFlags) ConnectionFlags
 pkg syscall/zx/io2, method (ConnectionFlags) GetUnknownBits() uint64
+pkg syscall/zx/io2, method (ConnectionFlags) HasBits(ConnectionFlags) bool
 pkg syscall/zx/io2, method (ConnectionFlags) HasUnknownBits() bool
 pkg syscall/zx/io2, method (ConnectionFlags) I_BitsIsStrict() bool
 pkg syscall/zx/io2, method (ConnectionFlags) I_BitsMask() ConnectionFlags
+pkg syscall/zx/io2, method (ConnectionFlags) InvertKnownBits() ConnectionFlags
 pkg syscall/zx/io2, method (ConnectionFlags) String() string
+pkg syscall/zx/io2, method (ConnectionInfoQuery) ClearBits(ConnectionInfoQuery) ConnectionInfoQuery
 pkg syscall/zx/io2, method (ConnectionInfoQuery) GetUnknownBits() uint64
+pkg syscall/zx/io2, method (ConnectionInfoQuery) HasBits(ConnectionInfoQuery) bool
 pkg syscall/zx/io2, method (ConnectionInfoQuery) HasUnknownBits() bool
 pkg syscall/zx/io2, method (ConnectionInfoQuery) I_BitsIsStrict() bool
 pkg syscall/zx/io2, method (ConnectionInfoQuery) I_BitsMask() ConnectionInfoQuery
+pkg syscall/zx/io2, method (ConnectionInfoQuery) InvertKnownBits() ConnectionInfoQuery
 pkg syscall/zx/io2, method (ConnectionInfoQuery) String() string
+pkg syscall/zx/io2, method (DeviceSignal) ClearBits(DeviceSignal) DeviceSignal
 pkg syscall/zx/io2, method (DeviceSignal) GetUnknownBits() uint64
+pkg syscall/zx/io2, method (DeviceSignal) HasBits(DeviceSignal) bool
 pkg syscall/zx/io2, method (DeviceSignal) HasUnknownBits() bool
 pkg syscall/zx/io2, method (DeviceSignal) I_BitsIsStrict() bool
 pkg syscall/zx/io2, method (DeviceSignal) I_BitsMask() DeviceSignal
+pkg syscall/zx/io2, method (DeviceSignal) InvertKnownBits() DeviceSignal
 pkg syscall/zx/io2, method (DeviceSignal) String() string
+pkg syscall/zx/io2, method (DirectoryWatchMask) ClearBits(DirectoryWatchMask) DirectoryWatchMask
 pkg syscall/zx/io2, method (DirectoryWatchMask) GetUnknownBits() uint64
+pkg syscall/zx/io2, method (DirectoryWatchMask) HasBits(DirectoryWatchMask) bool
 pkg syscall/zx/io2, method (DirectoryWatchMask) HasUnknownBits() bool
 pkg syscall/zx/io2, method (DirectoryWatchMask) I_BitsIsStrict() bool
 pkg syscall/zx/io2, method (DirectoryWatchMask) I_BitsMask() DirectoryWatchMask
+pkg syscall/zx/io2, method (DirectoryWatchMask) InvertKnownBits() DirectoryWatchMask
 pkg syscall/zx/io2, method (DirectoryWatchMask) String() string
+pkg syscall/zx/io2, method (FileSignal) ClearBits(FileSignal) FileSignal
 pkg syscall/zx/io2, method (FileSignal) GetUnknownBits() uint64
+pkg syscall/zx/io2, method (FileSignal) HasBits(FileSignal) bool
 pkg syscall/zx/io2, method (FileSignal) HasUnknownBits() bool
 pkg syscall/zx/io2, method (FileSignal) I_BitsIsStrict() bool
 pkg syscall/zx/io2, method (FileSignal) I_BitsMask() FileSignal
+pkg syscall/zx/io2, method (FileSignal) InvertKnownBits() FileSignal
 pkg syscall/zx/io2, method (FileSignal) String() string
+pkg syscall/zx/io2, method (NodeAttributesQuery) ClearBits(NodeAttributesQuery) NodeAttributesQuery
 pkg syscall/zx/io2, method (NodeAttributesQuery) GetUnknownBits() uint64
+pkg syscall/zx/io2, method (NodeAttributesQuery) HasBits(NodeAttributesQuery) bool
 pkg syscall/zx/io2, method (NodeAttributesQuery) HasUnknownBits() bool
 pkg syscall/zx/io2, method (NodeAttributesQuery) I_BitsIsStrict() bool
 pkg syscall/zx/io2, method (NodeAttributesQuery) I_BitsMask() NodeAttributesQuery
+pkg syscall/zx/io2, method (NodeAttributesQuery) InvertKnownBits() NodeAttributesQuery
 pkg syscall/zx/io2, method (NodeAttributesQuery) String() string
+pkg syscall/zx/io2, method (NodeProtocols) ClearBits(NodeProtocols) NodeProtocols
 pkg syscall/zx/io2, method (NodeProtocols) GetUnknownBits() uint64
+pkg syscall/zx/io2, method (NodeProtocols) HasBits(NodeProtocols) bool
 pkg syscall/zx/io2, method (NodeProtocols) HasUnknownBits() bool
 pkg syscall/zx/io2, method (NodeProtocols) I_BitsIsStrict() bool
 pkg syscall/zx/io2, method (NodeProtocols) I_BitsMask() NodeProtocols
+pkg syscall/zx/io2, method (NodeProtocols) InvertKnownBits() NodeProtocols
 pkg syscall/zx/io2, method (NodeProtocols) String() string
 pkg syscall/zx/io2, method (OpenMode) I_EnumIsStrict() bool
 pkg syscall/zx/io2, method (OpenMode) I_EnumValues() []OpenMode
 pkg syscall/zx/io2, method (OpenMode) IsUnknown() bool
 pkg syscall/zx/io2, method (OpenMode) String() string
+pkg syscall/zx/io2, method (Operations) ClearBits(Operations) Operations
 pkg syscall/zx/io2, method (Operations) GetUnknownBits() uint64
+pkg syscall/zx/io2, method (Operations) HasBits(Operations) bool
 pkg syscall/zx/io2, method (Operations) HasUnknownBits() bool
 pkg syscall/zx/io2, method (Operations) I_BitsIsStrict() bool
 pkg syscall/zx/io2, method (Operations) I_BitsMask() Operations
+pkg syscall/zx/io2, method (Operations) InvertKnownBits() Operations
 pkg syscall/zx/io2, method (Operations) String() string
 pkg syscall/zx/io2, method (RightsResolution) I_EnumIsStrict() bool
 pkg syscall/zx/io2, method (RightsResolution) I_EnumValues() []RightsResolution
@@ -3147,10 +3195,13 @@ pkg syscall/zx/io2, method (SeekOrigin) I_EnumIsStrict() bool
 pkg syscall/zx/io2, method (SeekOrigin) I_EnumValues() []SeekOrigin
 pkg syscall/zx/io2, method (SeekOrigin) IsUnknown() bool
 pkg syscall/zx/io2, method (SeekOrigin) String() string
+pkg syscall/zx/io2, method (VmoFlags) ClearBits(VmoFlags) VmoFlags
 pkg syscall/zx/io2, method (VmoFlags) GetUnknownBits() uint64
+pkg syscall/zx/io2, method (VmoFlags) HasBits(VmoFlags) bool
 pkg syscall/zx/io2, method (VmoFlags) HasUnknownBits() bool
 pkg syscall/zx/io2, method (VmoFlags) I_BitsIsStrict() bool
 pkg syscall/zx/io2, method (VmoFlags) I_BitsMask() VmoFlags
+pkg syscall/zx/io2, method (VmoFlags) InvertKnownBits() VmoFlags
 pkg syscall/zx/io2, method (VmoFlags) String() string
 pkg syscall/zx/io2, type AdvisoryLockRange struct
 pkg syscall/zx/io2, type AdvisoryLockRange struct, Length int64
@@ -3302,9 +3353,9 @@ pkg syscall/zx/io2, type DirectoryWithCtx interface, Describe(context.Context, C
 pkg syscall/zx/io2, type DirectoryWithCtx interface, Enumerate(context.Context, DirectoryEnumerateOptions, DirectoryIteratorWithCtxInterfaceRequest) error
 pkg syscall/zx/io2, type DirectoryWithCtx interface, GetAttributes(context.Context, NodeAttributesQuery) (NodeGetAttributesResult, error)
 pkg syscall/zx/io2, type DirectoryWithCtx interface, GetToken(context.Context) (NodeGetTokenResult, error)
-pkg syscall/zx/io2, type DirectoryWithCtx interface, Link(context.Context, string, zx.Handle, string) (DirectoryLinkResult, error)
+pkg syscall/zx/io2, type DirectoryWithCtx interface, Link(context.Context, string, zx.Event, string) (DirectoryLinkResult, error)
 pkg syscall/zx/io2, type DirectoryWithCtx interface, Open(context.Context, string, OpenMode, ConnectionOptions, zx.Channel) error
-pkg syscall/zx/io2, type DirectoryWithCtx interface, Rename(context.Context, string, zx.Handle, string) (DirectoryRenameResult, error)
+pkg syscall/zx/io2, type DirectoryWithCtx interface, Rename(context.Context, string, zx.Event, string) (DirectoryRenameResult, error)
 pkg syscall/zx/io2, type DirectoryWithCtx interface, Reopen(context.Context, ConnectionOptions, zx.Channel) error
 pkg syscall/zx/io2, type DirectoryWithCtx interface, Sync(context.Context) (NodeSyncResult, error)
 pkg syscall/zx/io2, type DirectoryWithCtx interface, Unlink(context.Context, string) (DirectoryUnlinkResult, error)
@@ -3460,7 +3511,7 @@ pkg syscall/zx/io2, type NodeGetAttributesResult struct, Err int32
 pkg syscall/zx/io2, type NodeGetAttributesResult struct, Response NodeGetAttributesResponse
 pkg syscall/zx/io2, type NodeGetAttributesResult struct, embedded I_nodeGetAttributesResultTag
 pkg syscall/zx/io2, type NodeGetTokenResponse struct
-pkg syscall/zx/io2, type NodeGetTokenResponse struct, Token zx.Handle
+pkg syscall/zx/io2, type NodeGetTokenResponse struct, Token zx.Event
 pkg syscall/zx/io2, type NodeGetTokenResult struct
 pkg syscall/zx/io2, type NodeGetTokenResult struct, Err int32
 pkg syscall/zx/io2, type NodeGetTokenResult struct, Response NodeGetTokenResponse
@@ -3798,12 +3849,20 @@ pkg syscall/zx/net, const LookupIpOptions_Mask = 7
 pkg syscall/zx/net, const LookupIpOptions_Mask LookupIpOptions
 pkg syscall/zx/net, const MaxHostnameSize = 255
 pkg syscall/zx/net, const MaxHostnameSize uint64
+pkg syscall/zx/net, const MaxLookupIps = 256
+pkg syscall/zx/net, const MaxLookupIps uint64
 pkg syscall/zx/net, const NameLookupLookupHostnameOrdinal = 6773037474956398858
 pkg syscall/zx/net, const NameLookupLookupHostnameOrdinal uint64
 pkg syscall/zx/net, const NameLookupLookupHostnameResultErr = 2
 pkg syscall/zx/net, const NameLookupLookupHostnameResultErr ideal-int
 pkg syscall/zx/net, const NameLookupLookupHostnameResultResponse = 1
 pkg syscall/zx/net, const NameLookupLookupHostnameResultResponse ideal-int
+pkg syscall/zx/net, const NameLookupLookupIp2Ordinal = 7893054727488534356
+pkg syscall/zx/net, const NameLookupLookupIp2Ordinal uint64
+pkg syscall/zx/net, const NameLookupLookupIp2ResultErr = 2
+pkg syscall/zx/net, const NameLookupLookupIp2ResultErr ideal-int
+pkg syscall/zx/net, const NameLookupLookupIp2ResultResponse = 1
+pkg syscall/zx/net, const NameLookupLookupIp2ResultResponse ideal-int
 pkg syscall/zx/net, const NameLookupLookupIpOrdinal = 6365675835475431218
 pkg syscall/zx/net, const NameLookupLookupIpOrdinal uint64
 pkg syscall/zx/net, const NameLookupLookupIpResultErr = 2
@@ -3820,6 +3879,8 @@ pkg syscall/zx/net, func IpAddressWithIpv4(Ipv4Address) IpAddress
 pkg syscall/zx/net, func IpAddressWithIpv6(Ipv6Address) IpAddress
 pkg syscall/zx/net, func NameLookupLookupHostnameResultWithErr(LookupError) NameLookupLookupHostnameResult
 pkg syscall/zx/net, func NameLookupLookupHostnameResultWithResponse(NameLookupLookupHostnameResponse) NameLookupLookupHostnameResult
+pkg syscall/zx/net, func NameLookupLookupIp2ResultWithErr(LookupError) NameLookupLookupIp2Result
+pkg syscall/zx/net, func NameLookupLookupIp2ResultWithResponse(NameLookupLookupIp2Response) NameLookupLookupIp2Result
 pkg syscall/zx/net, func NameLookupLookupIpResultWithErr(LookupError) NameLookupLookupIpResult
 pkg syscall/zx/net, func NameLookupLookupIpResultWithResponse(NameLookupLookupIpResponse) NameLookupLookupIpResult
 pkg syscall/zx/net, func NewNameLookupWithCtxInterfaceRequest() (NameLookupWithCtxInterfaceRequest, *NameLookupWithCtxInterface, error)
@@ -3834,6 +3895,30 @@ pkg syscall/zx/net, method (*Ipv4Address) Marshaler() fidl.Marshaler
 pkg syscall/zx/net, method (*Ipv4SocketAddress) Marshaler() fidl.Marshaler
 pkg syscall/zx/net, method (*Ipv6Address) Marshaler() fidl.Marshaler
 pkg syscall/zx/net, method (*Ipv6SocketAddress) Marshaler() fidl.Marshaler
+pkg syscall/zx/net, method (*LookupIpOptions2) ClearIpv4Lookup()
+pkg syscall/zx/net, method (*LookupIpOptions2) ClearIpv6Lookup()
+pkg syscall/zx/net, method (*LookupIpOptions2) ClearSortAddresses()
+pkg syscall/zx/net, method (*LookupIpOptions2) GetIpv4Lookup() bool
+pkg syscall/zx/net, method (*LookupIpOptions2) GetIpv4LookupWithDefault(bool) bool
+pkg syscall/zx/net, method (*LookupIpOptions2) GetIpv6Lookup() bool
+pkg syscall/zx/net, method (*LookupIpOptions2) GetIpv6LookupWithDefault(bool) bool
+pkg syscall/zx/net, method (*LookupIpOptions2) GetSortAddresses() bool
+pkg syscall/zx/net, method (*LookupIpOptions2) GetSortAddressesWithDefault(bool) bool
+pkg syscall/zx/net, method (*LookupIpOptions2) GetUnknownData() map[uint64]fidl.UnknownData
+pkg syscall/zx/net, method (*LookupIpOptions2) HasIpv4Lookup() bool
+pkg syscall/zx/net, method (*LookupIpOptions2) HasIpv6Lookup() bool
+pkg syscall/zx/net, method (*LookupIpOptions2) HasSortAddresses() bool
+pkg syscall/zx/net, method (*LookupIpOptions2) HasUnknownData() bool
+pkg syscall/zx/net, method (*LookupIpOptions2) SetIpv4Lookup(bool)
+pkg syscall/zx/net, method (*LookupIpOptions2) SetIpv6Lookup(bool)
+pkg syscall/zx/net, method (*LookupIpOptions2) SetSortAddresses(bool)
+pkg syscall/zx/net, method (*LookupResult) ClearAddresses()
+pkg syscall/zx/net, method (*LookupResult) GetAddresses() []IpAddress
+pkg syscall/zx/net, method (*LookupResult) GetAddressesWithDefault([]IpAddress) []IpAddress
+pkg syscall/zx/net, method (*LookupResult) GetUnknownData() map[uint64]fidl.UnknownData
+pkg syscall/zx/net, method (*LookupResult) HasAddresses() bool
+pkg syscall/zx/net, method (*LookupResult) HasUnknownData() bool
+pkg syscall/zx/net, method (*LookupResult) SetAddresses([]IpAddress)
 pkg syscall/zx/net, method (*MacAddress) Marshaler() fidl.Marshaler
 pkg syscall/zx/net, method (*NameLookupEventProxy) Handle() *zx.Handle
 pkg syscall/zx/net, method (*NameLookupLookupHostnameResponse) Marshaler() fidl.Marshaler
@@ -3841,6 +3926,11 @@ pkg syscall/zx/net, method (*NameLookupLookupHostnameResult) Ordinal() uint64
 pkg syscall/zx/net, method (*NameLookupLookupHostnameResult) SetErr(LookupError)
 pkg syscall/zx/net, method (*NameLookupLookupHostnameResult) SetResponse(NameLookupLookupHostnameResponse)
 pkg syscall/zx/net, method (*NameLookupLookupHostnameResult) Which() I_nameLookupLookupHostnameResultTag
+pkg syscall/zx/net, method (*NameLookupLookupIp2Response) Marshaler() fidl.Marshaler
+pkg syscall/zx/net, method (*NameLookupLookupIp2Result) Ordinal() uint64
+pkg syscall/zx/net, method (*NameLookupLookupIp2Result) SetErr(LookupError)
+pkg syscall/zx/net, method (*NameLookupLookupIp2Result) SetResponse(NameLookupLookupIp2Response)
+pkg syscall/zx/net, method (*NameLookupLookupIp2Result) Which() I_nameLookupLookupIp2ResultTag
 pkg syscall/zx/net, method (*NameLookupLookupIpResponse) Marshaler() fidl.Marshaler
 pkg syscall/zx/net, method (*NameLookupLookupIpResult) Ordinal() uint64
 pkg syscall/zx/net, method (*NameLookupLookupIpResult) SetErr(LookupError)
@@ -3849,6 +3939,7 @@ pkg syscall/zx/net, method (*NameLookupLookupIpResult) Which() I_nameLookupLooku
 pkg syscall/zx/net, method (*NameLookupWithCtxInterface) Handle() *zx.Handle
 pkg syscall/zx/net, method (*NameLookupWithCtxInterface) LookupHostname(context.Context, IpAddress) (NameLookupLookupHostnameResult, error)
 pkg syscall/zx/net, method (*NameLookupWithCtxInterface) LookupIp(context.Context, string, LookupIpOptions) (NameLookupLookupIpResult, error)
+pkg syscall/zx/net, method (*NameLookupWithCtxInterface) LookupIp2(context.Context, string, LookupIpOptions2) (NameLookupLookupIp2Result, error)
 pkg syscall/zx/net, method (*NameLookupWithCtxInterfaceRequest) Handle() *zx.Handle
 pkg syscall/zx/net, method (*NameLookupWithCtxStub) Dispatch(fidl.DispatchArgs) (fidl.Message, bool, error)
 pkg syscall/zx/net, method (*SocketAddress) Ordinal() uint64
@@ -3860,15 +3951,19 @@ pkg syscall/zx/net, method (LookupError) I_EnumIsStrict() bool
 pkg syscall/zx/net, method (LookupError) I_EnumValues() []LookupError
 pkg syscall/zx/net, method (LookupError) IsUnknown() bool
 pkg syscall/zx/net, method (LookupError) String() string
+pkg syscall/zx/net, method (LookupIpOptions) ClearBits(LookupIpOptions) LookupIpOptions
 pkg syscall/zx/net, method (LookupIpOptions) GetUnknownBits() uint64
+pkg syscall/zx/net, method (LookupIpOptions) HasBits(LookupIpOptions) bool
 pkg syscall/zx/net, method (LookupIpOptions) HasUnknownBits() bool
 pkg syscall/zx/net, method (LookupIpOptions) I_BitsIsStrict() bool
 pkg syscall/zx/net, method (LookupIpOptions) I_BitsMask() LookupIpOptions
+pkg syscall/zx/net, method (LookupIpOptions) InvertKnownBits() LookupIpOptions
 pkg syscall/zx/net, method (LookupIpOptions) String() string
 pkg syscall/zx/net, method (NameLookupWithCtxInterfaceRequest) Name() string
 pkg syscall/zx/net, method (NameLookupWithCtxInterfaceRequest) ToChannel() zx.Channel
 pkg syscall/zx/net, type I_ipAddressTag uint64
 pkg syscall/zx/net, type I_nameLookupLookupHostnameResultTag uint64
+pkg syscall/zx/net, type I_nameLookupLookupIp2ResultTag uint64
 pkg syscall/zx/net, type I_nameLookupLookupIpResultTag uint64
 pkg syscall/zx/net, type I_socketAddressTag uint64
 pkg syscall/zx/net, type IpAddress struct
@@ -3892,6 +3987,18 @@ pkg syscall/zx/net, type Ipv6SocketAddress struct, Port uint16
 pkg syscall/zx/net, type Ipv6SocketAddress struct, ZoneIndex uint64
 pkg syscall/zx/net, type LookupError uint32
 pkg syscall/zx/net, type LookupIpOptions uint8
+pkg syscall/zx/net, type LookupIpOptions2 struct
+pkg syscall/zx/net, type LookupIpOptions2 struct, I_unknownData interface{}
+pkg syscall/zx/net, type LookupIpOptions2 struct, Ipv4Lookup bool
+pkg syscall/zx/net, type LookupIpOptions2 struct, Ipv4LookupPresent bool
+pkg syscall/zx/net, type LookupIpOptions2 struct, Ipv6Lookup bool
+pkg syscall/zx/net, type LookupIpOptions2 struct, Ipv6LookupPresent bool
+pkg syscall/zx/net, type LookupIpOptions2 struct, SortAddresses bool
+pkg syscall/zx/net, type LookupIpOptions2 struct, SortAddressesPresent bool
+pkg syscall/zx/net, type LookupResult struct
+pkg syscall/zx/net, type LookupResult struct, Addresses []IpAddress
+pkg syscall/zx/net, type LookupResult struct, AddressesPresent bool
+pkg syscall/zx/net, type LookupResult struct, I_unknownData interface{}
 pkg syscall/zx/net, type MacAddress struct
 pkg syscall/zx/net, type MacAddress struct, Octets [6]uint8
 pkg syscall/zx/net, type NameLookupEventProxy struct
@@ -3902,15 +4009,22 @@ pkg syscall/zx/net, type NameLookupLookupHostnameResult struct
 pkg syscall/zx/net, type NameLookupLookupHostnameResult struct, Err LookupError
 pkg syscall/zx/net, type NameLookupLookupHostnameResult struct, Response NameLookupLookupHostnameResponse
 pkg syscall/zx/net, type NameLookupLookupHostnameResult struct, embedded I_nameLookupLookupHostnameResultTag
+pkg syscall/zx/net, type NameLookupLookupIp2Response struct
+pkg syscall/zx/net, type NameLookupLookupIp2Response struct, Result LookupResult
+pkg syscall/zx/net, type NameLookupLookupIp2Result struct
+pkg syscall/zx/net, type NameLookupLookupIp2Result struct, Err LookupError
+pkg syscall/zx/net, type NameLookupLookupIp2Result struct, Response NameLookupLookupIp2Response
+pkg syscall/zx/net, type NameLookupLookupIp2Result struct, embedded I_nameLookupLookupIp2ResultTag
 pkg syscall/zx/net, type NameLookupLookupIpResponse struct
 pkg syscall/zx/net, type NameLookupLookupIpResponse struct, Addr IpAddressInfo
 pkg syscall/zx/net, type NameLookupLookupIpResult struct
 pkg syscall/zx/net, type NameLookupLookupIpResult struct, Err LookupError
 pkg syscall/zx/net, type NameLookupLookupIpResult struct, Response NameLookupLookupIpResponse
 pkg syscall/zx/net, type NameLookupLookupIpResult struct, embedded I_nameLookupLookupIpResultTag
-pkg syscall/zx/net, type NameLookupWithCtx interface { LookupHostname, LookupIp }
+pkg syscall/zx/net, type NameLookupWithCtx interface { LookupHostname, LookupIp, LookupIp2 }
 pkg syscall/zx/net, type NameLookupWithCtx interface, LookupHostname(context.Context, IpAddress) (NameLookupLookupHostnameResult, error)
 pkg syscall/zx/net, type NameLookupWithCtx interface, LookupIp(context.Context, string, LookupIpOptions) (NameLookupLookupIpResult, error)
+pkg syscall/zx/net, type NameLookupWithCtx interface, LookupIp2(context.Context, string, LookupIpOptions2) (NameLookupLookupIp2Result, error)
 pkg syscall/zx/net, type NameLookupWithCtxInterface struct
 pkg syscall/zx/net, type NameLookupWithCtxInterface struct, embedded zx.Channel
 pkg syscall/zx/net, type NameLookupWithCtxInterfaceRequest struct
@@ -4951,6 +5065,40 @@ pkg syscall/zx/posix/socket, const DomainIpv4 = 0
 pkg syscall/zx/posix/socket, const DomainIpv4 Domain
 pkg syscall/zx/posix/socket, const DomainIpv6 = 1
 pkg syscall/zx/posix/socket, const DomainIpv6 Domain
+pkg syscall/zx/posix/socket, const InterfaceFlagsAllmulti = 512
+pkg syscall/zx/posix/socket, const InterfaceFlagsAllmulti InterfaceFlags
+pkg syscall/zx/posix/socket, const InterfaceFlagsAutomedia = 16384
+pkg syscall/zx/posix/socket, const InterfaceFlagsAutomedia InterfaceFlags
+pkg syscall/zx/posix/socket, const InterfaceFlagsBroadcast = 2
+pkg syscall/zx/posix/socket, const InterfaceFlagsBroadcast InterfaceFlags
+pkg syscall/zx/posix/socket, const InterfaceFlagsDebug = 4
+pkg syscall/zx/posix/socket, const InterfaceFlagsDebug InterfaceFlags
+pkg syscall/zx/posix/socket, const InterfaceFlagsDynamic = 32768
+pkg syscall/zx/posix/socket, const InterfaceFlagsDynamic InterfaceFlags
+pkg syscall/zx/posix/socket, const InterfaceFlagsFollower = 2048
+pkg syscall/zx/posix/socket, const InterfaceFlagsFollower InterfaceFlags
+pkg syscall/zx/posix/socket, const InterfaceFlagsLeader = 1024
+pkg syscall/zx/posix/socket, const InterfaceFlagsLeader InterfaceFlags
+pkg syscall/zx/posix/socket, const InterfaceFlagsLoopback = 8
+pkg syscall/zx/posix/socket, const InterfaceFlagsLoopback InterfaceFlags
+pkg syscall/zx/posix/socket, const InterfaceFlagsMulticast = 4096
+pkg syscall/zx/posix/socket, const InterfaceFlagsMulticast InterfaceFlags
+pkg syscall/zx/posix/socket, const InterfaceFlagsNoarp = 128
+pkg syscall/zx/posix/socket, const InterfaceFlagsNoarp InterfaceFlags
+pkg syscall/zx/posix/socket, const InterfaceFlagsNotrailers = 32
+pkg syscall/zx/posix/socket, const InterfaceFlagsNotrailers InterfaceFlags
+pkg syscall/zx/posix/socket, const InterfaceFlagsPointtopoint = 16
+pkg syscall/zx/posix/socket, const InterfaceFlagsPointtopoint InterfaceFlags
+pkg syscall/zx/posix/socket, const InterfaceFlagsPortsel = 8192
+pkg syscall/zx/posix/socket, const InterfaceFlagsPortsel InterfaceFlags
+pkg syscall/zx/posix/socket, const InterfaceFlagsPromisc = 256
+pkg syscall/zx/posix/socket, const InterfaceFlagsPromisc InterfaceFlags
+pkg syscall/zx/posix/socket, const InterfaceFlagsRunning = 64
+pkg syscall/zx/posix/socket, const InterfaceFlagsRunning InterfaceFlags
+pkg syscall/zx/posix/socket, const InterfaceFlagsUp = 1
+pkg syscall/zx/posix/socket, const InterfaceFlagsUp InterfaceFlags
+pkg syscall/zx/posix/socket, const InterfaceFlags_Mask = 65535
+pkg syscall/zx/posix/socket, const InterfaceFlags_Mask InterfaceFlags
 pkg syscall/zx/posix/socket, const InterfaceNameLength = 15
 pkg syscall/zx/posix/socket, const InterfaceNameLength uint8
 pkg syscall/zx/posix/socket, const ProviderDatagramSocketOrdinal = 4073343718529375409
@@ -4967,6 +5115,12 @@ pkg syscall/zx/posix/socket, const ProviderInterfaceIndexToNameResultErr = 2
 pkg syscall/zx/posix/socket, const ProviderInterfaceIndexToNameResultErr ideal-int
 pkg syscall/zx/posix/socket, const ProviderInterfaceIndexToNameResultResponse = 1
 pkg syscall/zx/posix/socket, const ProviderInterfaceIndexToNameResultResponse ideal-int
+pkg syscall/zx/posix/socket, const ProviderInterfaceNameToFlagsOrdinal = 2724941441366694411
+pkg syscall/zx/posix/socket, const ProviderInterfaceNameToFlagsOrdinal uint64
+pkg syscall/zx/posix/socket, const ProviderInterfaceNameToFlagsResultErr = 2
+pkg syscall/zx/posix/socket, const ProviderInterfaceNameToFlagsResultErr ideal-int
+pkg syscall/zx/posix/socket, const ProviderInterfaceNameToFlagsResultResponse = 1
+pkg syscall/zx/posix/socket, const ProviderInterfaceNameToFlagsResultResponse ideal-int
 pkg syscall/zx/posix/socket, const ProviderInterfaceNameToIndexOrdinal = 7569663474231824632
 pkg syscall/zx/posix/socket, const ProviderInterfaceNameToIndexOrdinal uint64
 pkg syscall/zx/posix/socket, const ProviderInterfaceNameToIndexResultErr = 2
@@ -5069,6 +5223,8 @@ pkg syscall/zx/posix/socket, func ProviderDatagramSocketResultWithErr(posix.Errn
 pkg syscall/zx/posix/socket, func ProviderDatagramSocketResultWithResponse(ProviderDatagramSocketResponse) ProviderDatagramSocketResult
 pkg syscall/zx/posix/socket, func ProviderInterfaceIndexToNameResultWithErr(int32) ProviderInterfaceIndexToNameResult
 pkg syscall/zx/posix/socket, func ProviderInterfaceIndexToNameResultWithResponse(ProviderInterfaceIndexToNameResponse) ProviderInterfaceIndexToNameResult
+pkg syscall/zx/posix/socket, func ProviderInterfaceNameToFlagsResultWithErr(int32) ProviderInterfaceNameToFlagsResult
+pkg syscall/zx/posix/socket, func ProviderInterfaceNameToFlagsResultWithResponse(ProviderInterfaceNameToFlagsResponse) ProviderInterfaceNameToFlagsResult
 pkg syscall/zx/posix/socket, func ProviderInterfaceNameToIndexResultWithErr(int32) ProviderInterfaceNameToIndexResult
 pkg syscall/zx/posix/socket, func ProviderInterfaceNameToIndexResultWithResponse(ProviderInterfaceNameToIndexResponse) ProviderInterfaceNameToIndexResult
 pkg syscall/zx/posix/socket, func ProviderStreamSocketResultWithErr(posix.Errno) ProviderStreamSocketResult
@@ -5180,6 +5336,7 @@ pkg syscall/zx/posix/socket, method (*Empty) Marshaler() fidl.Marshaler
 pkg syscall/zx/posix/socket, method (*InterfaceAddresses) ClearAddresses()
 pkg syscall/zx/posix/socket, method (*InterfaceAddresses) ClearFlags()
 pkg syscall/zx/posix/socket, method (*InterfaceAddresses) ClearId()
+pkg syscall/zx/posix/socket, method (*InterfaceAddresses) ClearInterfaceFlags()
 pkg syscall/zx/posix/socket, method (*InterfaceAddresses) ClearName()
 pkg syscall/zx/posix/socket, method (*InterfaceAddresses) GetAddresses() []net.Subnet
 pkg syscall/zx/posix/socket, method (*InterfaceAddresses) GetAddressesWithDefault([]net.Subnet) []net.Subnet
@@ -5187,17 +5344,21 @@ pkg syscall/zx/posix/socket, method (*InterfaceAddresses) GetFlags() uint32
 pkg syscall/zx/posix/socket, method (*InterfaceAddresses) GetFlagsWithDefault(uint32) uint32
 pkg syscall/zx/posix/socket, method (*InterfaceAddresses) GetId() uint64
 pkg syscall/zx/posix/socket, method (*InterfaceAddresses) GetIdWithDefault(uint64) uint64
+pkg syscall/zx/posix/socket, method (*InterfaceAddresses) GetInterfaceFlags() InterfaceFlags
+pkg syscall/zx/posix/socket, method (*InterfaceAddresses) GetInterfaceFlagsWithDefault(InterfaceFlags) InterfaceFlags
 pkg syscall/zx/posix/socket, method (*InterfaceAddresses) GetName() string
 pkg syscall/zx/posix/socket, method (*InterfaceAddresses) GetNameWithDefault(string) string
 pkg syscall/zx/posix/socket, method (*InterfaceAddresses) GetUnknownData() map[uint64]fidl.UnknownData
 pkg syscall/zx/posix/socket, method (*InterfaceAddresses) HasAddresses() bool
 pkg syscall/zx/posix/socket, method (*InterfaceAddresses) HasFlags() bool
 pkg syscall/zx/posix/socket, method (*InterfaceAddresses) HasId() bool
+pkg syscall/zx/posix/socket, method (*InterfaceAddresses) HasInterfaceFlags() bool
 pkg syscall/zx/posix/socket, method (*InterfaceAddresses) HasName() bool
 pkg syscall/zx/posix/socket, method (*InterfaceAddresses) HasUnknownData() bool
 pkg syscall/zx/posix/socket, method (*InterfaceAddresses) SetAddresses([]net.Subnet)
 pkg syscall/zx/posix/socket, method (*InterfaceAddresses) SetFlags(uint32)
 pkg syscall/zx/posix/socket, method (*InterfaceAddresses) SetId(uint64)
+pkg syscall/zx/posix/socket, method (*InterfaceAddresses) SetInterfaceFlags(InterfaceFlags)
 pkg syscall/zx/posix/socket, method (*InterfaceAddresses) SetName(string)
 pkg syscall/zx/posix/socket, method (*ProviderDatagramSocketResponse) Marshaler() fidl.Marshaler
 pkg syscall/zx/posix/socket, method (*ProviderDatagramSocketResult) Ordinal() uint64
@@ -5210,6 +5371,11 @@ pkg syscall/zx/posix/socket, method (*ProviderInterfaceIndexToNameResult) Ordina
 pkg syscall/zx/posix/socket, method (*ProviderInterfaceIndexToNameResult) SetErr(int32)
 pkg syscall/zx/posix/socket, method (*ProviderInterfaceIndexToNameResult) SetResponse(ProviderInterfaceIndexToNameResponse)
 pkg syscall/zx/posix/socket, method (*ProviderInterfaceIndexToNameResult) Which() I_providerInterfaceIndexToNameResultTag
+pkg syscall/zx/posix/socket, method (*ProviderInterfaceNameToFlagsResponse) Marshaler() fidl.Marshaler
+pkg syscall/zx/posix/socket, method (*ProviderInterfaceNameToFlagsResult) Ordinal() uint64
+pkg syscall/zx/posix/socket, method (*ProviderInterfaceNameToFlagsResult) SetErr(int32)
+pkg syscall/zx/posix/socket, method (*ProviderInterfaceNameToFlagsResult) SetResponse(ProviderInterfaceNameToFlagsResponse)
+pkg syscall/zx/posix/socket, method (*ProviderInterfaceNameToFlagsResult) Which() I_providerInterfaceNameToFlagsResultTag
 pkg syscall/zx/posix/socket, method (*ProviderInterfaceNameToIndexResponse) Marshaler() fidl.Marshaler
 pkg syscall/zx/posix/socket, method (*ProviderInterfaceNameToIndexResult) Ordinal() uint64
 pkg syscall/zx/posix/socket, method (*ProviderInterfaceNameToIndexResult) SetErr(int32)
@@ -5224,6 +5390,7 @@ pkg syscall/zx/posix/socket, method (*ProviderWithCtxInterface) DatagramSocket(c
 pkg syscall/zx/posix/socket, method (*ProviderWithCtxInterface) GetInterfaceAddresses(context.Context) ([]InterfaceAddresses, error)
 pkg syscall/zx/posix/socket, method (*ProviderWithCtxInterface) Handle() *zx.Handle
 pkg syscall/zx/posix/socket, method (*ProviderWithCtxInterface) InterfaceIndexToName(context.Context, uint64) (ProviderInterfaceIndexToNameResult, error)
+pkg syscall/zx/posix/socket, method (*ProviderWithCtxInterface) InterfaceNameToFlags(context.Context, string) (ProviderInterfaceNameToFlagsResult, error)
 pkg syscall/zx/posix/socket, method (*ProviderWithCtxInterface) InterfaceNameToIndex(context.Context, string) (ProviderInterfaceNameToIndexResult, error)
 pkg syscall/zx/posix/socket, method (*ProviderWithCtxInterface) StreamSocket(context.Context, Domain, StreamSocketProtocol) (ProviderStreamSocketResult, error)
 pkg syscall/zx/posix/socket, method (*ProviderWithCtxInterfaceRequest) Handle() *zx.Handle
@@ -5275,22 +5442,39 @@ pkg syscall/zx/posix/socket, method (Domain) I_EnumIsStrict() bool
 pkg syscall/zx/posix/socket, method (Domain) I_EnumValues() []Domain
 pkg syscall/zx/posix/socket, method (Domain) IsUnknown() bool
 pkg syscall/zx/posix/socket, method (Domain) String() string
+pkg syscall/zx/posix/socket, method (InterfaceFlags) ClearBits(InterfaceFlags) InterfaceFlags
+pkg syscall/zx/posix/socket, method (InterfaceFlags) GetUnknownBits() uint64
+pkg syscall/zx/posix/socket, method (InterfaceFlags) HasBits(InterfaceFlags) bool
+pkg syscall/zx/posix/socket, method (InterfaceFlags) HasUnknownBits() bool
+pkg syscall/zx/posix/socket, method (InterfaceFlags) I_BitsIsStrict() bool
+pkg syscall/zx/posix/socket, method (InterfaceFlags) I_BitsMask() InterfaceFlags
+pkg syscall/zx/posix/socket, method (InterfaceFlags) InvertKnownBits() InterfaceFlags
+pkg syscall/zx/posix/socket, method (InterfaceFlags) String() string
 pkg syscall/zx/posix/socket, method (ProviderWithCtxInterfaceRequest) Name() string
 pkg syscall/zx/posix/socket, method (ProviderWithCtxInterfaceRequest) ToChannel() zx.Channel
+pkg syscall/zx/posix/socket, method (RecvMsgFlags) ClearBits(RecvMsgFlags) RecvMsgFlags
 pkg syscall/zx/posix/socket, method (RecvMsgFlags) GetUnknownBits() uint64
+pkg syscall/zx/posix/socket, method (RecvMsgFlags) HasBits(RecvMsgFlags) bool
 pkg syscall/zx/posix/socket, method (RecvMsgFlags) HasUnknownBits() bool
 pkg syscall/zx/posix/socket, method (RecvMsgFlags) I_BitsIsStrict() bool
 pkg syscall/zx/posix/socket, method (RecvMsgFlags) I_BitsMask() RecvMsgFlags
+pkg syscall/zx/posix/socket, method (RecvMsgFlags) InvertKnownBits() RecvMsgFlags
 pkg syscall/zx/posix/socket, method (RecvMsgFlags) String() string
+pkg syscall/zx/posix/socket, method (SendMsgFlags) ClearBits(SendMsgFlags) SendMsgFlags
 pkg syscall/zx/posix/socket, method (SendMsgFlags) GetUnknownBits() uint64
+pkg syscall/zx/posix/socket, method (SendMsgFlags) HasBits(SendMsgFlags) bool
 pkg syscall/zx/posix/socket, method (SendMsgFlags) HasUnknownBits() bool
 pkg syscall/zx/posix/socket, method (SendMsgFlags) I_BitsIsStrict() bool
 pkg syscall/zx/posix/socket, method (SendMsgFlags) I_BitsMask() SendMsgFlags
+pkg syscall/zx/posix/socket, method (SendMsgFlags) InvertKnownBits() SendMsgFlags
 pkg syscall/zx/posix/socket, method (SendMsgFlags) String() string
+pkg syscall/zx/posix/socket, method (ShutdownMode) ClearBits(ShutdownMode) ShutdownMode
 pkg syscall/zx/posix/socket, method (ShutdownMode) GetUnknownBits() uint64
+pkg syscall/zx/posix/socket, method (ShutdownMode) HasBits(ShutdownMode) bool
 pkg syscall/zx/posix/socket, method (ShutdownMode) HasUnknownBits() bool
 pkg syscall/zx/posix/socket, method (ShutdownMode) I_BitsIsStrict() bool
 pkg syscall/zx/posix/socket, method (ShutdownMode) I_BitsMask() ShutdownMode
+pkg syscall/zx/posix/socket, method (ShutdownMode) InvertKnownBits() ShutdownMode
 pkg syscall/zx/posix/socket, method (ShutdownMode) String() string
 pkg syscall/zx/posix/socket, method (StreamSocketProtocol) I_EnumIsStrict() bool
 pkg syscall/zx/posix/socket, method (StreamSocketProtocol) I_EnumValues() []StreamSocketProtocol
@@ -5422,6 +5606,7 @@ pkg syscall/zx/posix/socket, type I_datagramSocketSendMsgResultTag uint64
 pkg syscall/zx/posix/socket, type I_datagramSocketShutdownResultTag uint64
 pkg syscall/zx/posix/socket, type I_providerDatagramSocketResultTag uint64
 pkg syscall/zx/posix/socket, type I_providerInterfaceIndexToNameResultTag uint64
+pkg syscall/zx/posix/socket, type I_providerInterfaceNameToFlagsResultTag uint64
 pkg syscall/zx/posix/socket, type I_providerInterfaceNameToIndexResultTag uint64
 pkg syscall/zx/posix/socket, type I_providerStreamSocketResultTag uint64
 pkg syscall/zx/posix/socket, type I_streamSocketAcceptResultTag uint64
@@ -5434,8 +5619,11 @@ pkg syscall/zx/posix/socket, type InterfaceAddresses struct, FlagsPresent bool
 pkg syscall/zx/posix/socket, type InterfaceAddresses struct, I_unknownData interface{}
 pkg syscall/zx/posix/socket, type InterfaceAddresses struct, Id uint64
 pkg syscall/zx/posix/socket, type InterfaceAddresses struct, IdPresent bool
+pkg syscall/zx/posix/socket, type InterfaceAddresses struct, InterfaceFlags InterfaceFlags
+pkg syscall/zx/posix/socket, type InterfaceAddresses struct, InterfaceFlagsPresent bool
 pkg syscall/zx/posix/socket, type InterfaceAddresses struct, Name string
 pkg syscall/zx/posix/socket, type InterfaceAddresses struct, NamePresent bool
+pkg syscall/zx/posix/socket, type InterfaceFlags uint16
 pkg syscall/zx/posix/socket, type ProviderDatagramSocketResponse struct
 pkg syscall/zx/posix/socket, type ProviderDatagramSocketResponse struct, S DatagramSocketWithCtxInterface
 pkg syscall/zx/posix/socket, type ProviderDatagramSocketResult struct
@@ -5450,6 +5638,12 @@ pkg syscall/zx/posix/socket, type ProviderInterfaceIndexToNameResult struct
 pkg syscall/zx/posix/socket, type ProviderInterfaceIndexToNameResult struct, Err int32
 pkg syscall/zx/posix/socket, type ProviderInterfaceIndexToNameResult struct, Response ProviderInterfaceIndexToNameResponse
 pkg syscall/zx/posix/socket, type ProviderInterfaceIndexToNameResult struct, embedded I_providerInterfaceIndexToNameResultTag
+pkg syscall/zx/posix/socket, type ProviderInterfaceNameToFlagsResponse struct
+pkg syscall/zx/posix/socket, type ProviderInterfaceNameToFlagsResponse struct, Flags InterfaceFlags
+pkg syscall/zx/posix/socket, type ProviderInterfaceNameToFlagsResult struct
+pkg syscall/zx/posix/socket, type ProviderInterfaceNameToFlagsResult struct, Err int32
+pkg syscall/zx/posix/socket, type ProviderInterfaceNameToFlagsResult struct, Response ProviderInterfaceNameToFlagsResponse
+pkg syscall/zx/posix/socket, type ProviderInterfaceNameToFlagsResult struct, embedded I_providerInterfaceNameToFlagsResultTag
 pkg syscall/zx/posix/socket, type ProviderInterfaceNameToIndexResponse struct
 pkg syscall/zx/posix/socket, type ProviderInterfaceNameToIndexResponse struct, Index uint64
 pkg syscall/zx/posix/socket, type ProviderInterfaceNameToIndexResult struct
@@ -5462,10 +5656,11 @@ pkg syscall/zx/posix/socket, type ProviderStreamSocketResult struct
 pkg syscall/zx/posix/socket, type ProviderStreamSocketResult struct, Err posix.Errno
 pkg syscall/zx/posix/socket, type ProviderStreamSocketResult struct, Response ProviderStreamSocketResponse
 pkg syscall/zx/posix/socket, type ProviderStreamSocketResult struct, embedded I_providerStreamSocketResultTag
-pkg syscall/zx/posix/socket, type ProviderWithCtx interface { DatagramSocket, GetInterfaceAddresses, InterfaceIndexToName, InterfaceNameToIndex, StreamSocket }
+pkg syscall/zx/posix/socket, type ProviderWithCtx interface { DatagramSocket, GetInterfaceAddresses, InterfaceIndexToName, InterfaceNameToFlags, InterfaceNameToIndex, StreamSocket }
 pkg syscall/zx/posix/socket, type ProviderWithCtx interface, DatagramSocket(context.Context, Domain, DatagramSocketProtocol) (ProviderDatagramSocketResult, error)
 pkg syscall/zx/posix/socket, type ProviderWithCtx interface, GetInterfaceAddresses(context.Context) ([]InterfaceAddresses, error)
 pkg syscall/zx/posix/socket, type ProviderWithCtx interface, InterfaceIndexToName(context.Context, uint64) (ProviderInterfaceIndexToNameResult, error)
+pkg syscall/zx/posix/socket, type ProviderWithCtx interface, InterfaceNameToFlags(context.Context, string) (ProviderInterfaceNameToFlagsResult, error)
 pkg syscall/zx/posix/socket, type ProviderWithCtx interface, InterfaceNameToIndex(context.Context, string) (ProviderInterfaceNameToIndexResult, error)
 pkg syscall/zx/posix/socket, type ProviderWithCtx interface, StreamSocket(context.Context, Domain, StreamSocketProtocol) (ProviderStreamSocketResult, error)
 pkg syscall/zx/posix/socket, type ProviderWithCtxInterface struct
