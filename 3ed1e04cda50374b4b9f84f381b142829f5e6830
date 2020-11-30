@@ -56,6 +56,24 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "ffe9e578_b549af2e",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 46415
+      },
+      "writtenOn": "2020-11-30T18:51:49Z",
+      "side": 1,
+      "message": "Reverted back to \"Fixed\"",
+      "parentUuid": "b3f1ce69_9eae66c4",
+      "revId": "3ed1e04cda50374b4b9f84f381b142829f5e6830",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "51a09149_17ed2e76",
         "filename": "/PATCHSET_LEVEL",
         "patchSetId": 1
@@ -103,6 +121,24 @@
       "side": 1,
       "message": "Yeah, regen-fidl will regen the checked in go bindings, whereas the other command will just regenerate the fidlgen goldens. You can simply `fidldev regen` and it will know to do both of these things",
       "parentUuid": "c5fafba3_2a69b7a7",
+      "revId": "3ed1e04cda50374b4b9f84f381b142829f5e6830",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3355aedd_fb49ed5e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 46415
+      },
+      "writtenOn": "2020-11-30T18:51:49Z",
+      "side": 1,
+      "message": "Ack, ty!",
+      "parentUuid": "79663a4e_46876f49",
       "revId": "3ed1e04cda50374b4b9f84f381b142829f5e6830",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
     },
