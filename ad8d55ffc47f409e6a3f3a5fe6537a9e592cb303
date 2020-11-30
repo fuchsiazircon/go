@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "438b133c_1ec759c2",
+        "filename": "src/syscall/zx/fidl/fidl_test/encoding_fuchsia_test.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 709,
+      "author": {
+        "id": 31168
+      },
+      "writtenOn": "2020-11-30T22:06:40Z",
+      "side": 1,
+      "message": "This is a different API than what the spec calls for, and that is implemented in other bindings. Is this intentional?",
+      "range": {
+        "startLine": 709,
+        "startChar": 18,
+        "endLine": 709,
+        "endChar": 33
+      },
+      "revId": "ad8d55ffc47f409e6a3f3a5fe6537a9e592cb303",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    }
+  ]
+}
