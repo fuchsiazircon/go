@@ -38,6 +38,24 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "b3f1ce69_9eae66c4",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 44750
+      },
+      "writtenOn": "2020-11-30T15:47:50Z",
+      "side": 1,
+      "message": "I think the other change should be submitted first",
+      "parentUuid": "70678a5b_1e4555ac",
+      "revId": "3ed1e04cda50374b4b9f84f381b142829f5e6830",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "51a09149_17ed2e76",
         "filename": "/PATCHSET_LEVEL",
         "patchSetId": 1
@@ -67,6 +85,24 @@
       "side": 1,
       "message": "This should be done.  I also ran `./regen-fidl` from inside this directory, which seems to produce different output from `fidldev regen fidlgen_go`.",
       "parentUuid": "51a09149_17ed2e76",
+      "revId": "3ed1e04cda50374b4b9f84f381b142829f5e6830",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "79663a4e_46876f49",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 44750
+      },
+      "writtenOn": "2020-11-30T15:47:50Z",
+      "side": 1,
+      "message": "Yeah, regen-fidl will regen the checked in go bindings, whereas the other command will just regenerate the fidlgen goldens. You can simply `fidldev regen` and it will know to do both of these things",
+      "parentUuid": "c5fafba3_2a69b7a7",
       "revId": "3ed1e04cda50374b4b9f84f381b142829f5e6830",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
     },
