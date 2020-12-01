@@ -22,6 +22,30 @@
       },
       "revId": "ad8d55ffc47f409e6a3f3a5fe6537a9e592cb303",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "212f11fd_1f01e0d0",
+        "filename": "src/syscall/zx/fidl/fidl_test/encoding_fuchsia_test.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 709,
+      "author": {
+        "id": 44750
+      },
+      "writtenOn": "2020-12-01T00:24:22Z",
+      "side": 1,
+      "message": "I missed this, thanks for catching it",
+      "parentUuid": "438b133c_1ec759c2",
+      "range": {
+        "startLine": 709,
+        "startChar": 18,
+        "endLine": 709,
+        "endChar": 33
+      },
+      "revId": "ad8d55ffc47f409e6a3f3a5fe6537a9e592cb303",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
     }
   ]
 }
