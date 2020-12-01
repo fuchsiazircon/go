@@ -811,6 +811,17 @@ type StackAddEthernetInterfaceResult struct {
 	Err                                  Error                             `fidl_ordinal:"2"`
 }
 
+var I_stackAddEthernetInterfaceResultTag_zeroed = StackAddEthernetInterfaceResult{}
+
+func (_m *StackAddEthernetInterfaceResult) reset() {
+	switch _m.I_stackAddEthernetInterfaceResultTag {
+	case 1:
+		_m.Response = I_stackAddEthernetInterfaceResultTag_zeroed.Response
+	case 2:
+		_m.Err = I_stackAddEthernetInterfaceResultTag_zeroed.Err
+	}
+}
+
 func (_m *StackAddEthernetInterfaceResult) Which() I_stackAddEthernetInterfaceResultTag {
 	return _m.I_stackAddEthernetInterfaceResultTag
 }
@@ -820,6 +831,7 @@ func (_m *StackAddEthernetInterfaceResult) Ordinal() uint64 {
 }
 
 func (_m *StackAddEthernetInterfaceResult) SetResponse(response StackAddEthernetInterfaceResponse) {
+	_m.reset()
 	_m.I_stackAddEthernetInterfaceResultTag = StackAddEthernetInterfaceResultResponse
 	_m.Response = response
 }
@@ -831,6 +843,7 @@ func StackAddEthernetInterfaceResultWithResponse(response StackAddEthernetInterf
 }
 
 func (_m *StackAddEthernetInterfaceResult) SetErr(err Error) {
+	_m.reset()
 	_m.I_stackAddEthernetInterfaceResultTag = StackAddEthernetInterfaceResultErr
 	_m.Err = err
 }
@@ -854,6 +867,17 @@ type StackAddInterfaceResult struct {
 	Err                          Error                     `fidl_ordinal:"2"`
 }
 
+var I_stackAddInterfaceResultTag_zeroed = StackAddInterfaceResult{}
+
+func (_m *StackAddInterfaceResult) reset() {
+	switch _m.I_stackAddInterfaceResultTag {
+	case 1:
+		_m.Response = I_stackAddInterfaceResultTag_zeroed.Response
+	case 2:
+		_m.Err = I_stackAddInterfaceResultTag_zeroed.Err
+	}
+}
+
 func (_m *StackAddInterfaceResult) Which() I_stackAddInterfaceResultTag {
 	return _m.I_stackAddInterfaceResultTag
 }
@@ -863,6 +887,7 @@ func (_m *StackAddInterfaceResult) Ordinal() uint64 {
 }
 
 func (_m *StackAddInterfaceResult) SetResponse(response StackAddInterfaceResponse) {
+	_m.reset()
 	_m.I_stackAddInterfaceResultTag = StackAddInterfaceResultResponse
 	_m.Response = response
 }
@@ -874,6 +899,7 @@ func StackAddInterfaceResultWithResponse(response StackAddInterfaceResponse) Sta
 }
 
 func (_m *StackAddInterfaceResult) SetErr(err Error) {
+	_m.reset()
 	_m.I_stackAddInterfaceResultTag = StackAddInterfaceResultErr
 	_m.Err = err
 }
@@ -897,6 +923,17 @@ type StackDelEthernetInterfaceResult struct {
 	Err                                  Error                             `fidl_ordinal:"2"`
 }
 
+var I_stackDelEthernetInterfaceResultTag_zeroed = StackDelEthernetInterfaceResult{}
+
+func (_m *StackDelEthernetInterfaceResult) reset() {
+	switch _m.I_stackDelEthernetInterfaceResultTag {
+	case 1:
+		_m.Response = I_stackDelEthernetInterfaceResultTag_zeroed.Response
+	case 2:
+		_m.Err = I_stackDelEthernetInterfaceResultTag_zeroed.Err
+	}
+}
+
 func (_m *StackDelEthernetInterfaceResult) Which() I_stackDelEthernetInterfaceResultTag {
 	return _m.I_stackDelEthernetInterfaceResultTag
 }
@@ -906,6 +943,7 @@ func (_m *StackDelEthernetInterfaceResult) Ordinal() uint64 {
 }
 
 func (_m *StackDelEthernetInterfaceResult) SetResponse(response StackDelEthernetInterfaceResponse) {
+	_m.reset()
 	_m.I_stackDelEthernetInterfaceResultTag = StackDelEthernetInterfaceResultResponse
 	_m.Response = response
 }
@@ -917,6 +955,7 @@ func StackDelEthernetInterfaceResultWithResponse(response StackDelEthernetInterf
 }
 
 func (_m *StackDelEthernetInterfaceResult) SetErr(err Error) {
+	_m.reset()
 	_m.I_stackDelEthernetInterfaceResultTag = StackDelEthernetInterfaceResultErr
 	_m.Err = err
 }
@@ -940,6 +979,17 @@ type StackGetInterfaceInfoResult struct {
 	Err                              Error                         `fidl_ordinal:"2"`
 }
 
+var I_stackGetInterfaceInfoResultTag_zeroed = StackGetInterfaceInfoResult{}
+
+func (_m *StackGetInterfaceInfoResult) reset() {
+	switch _m.I_stackGetInterfaceInfoResultTag {
+	case 1:
+		_m.Response = I_stackGetInterfaceInfoResultTag_zeroed.Response
+	case 2:
+		_m.Err = I_stackGetInterfaceInfoResultTag_zeroed.Err
+	}
+}
+
 func (_m *StackGetInterfaceInfoResult) Which() I_stackGetInterfaceInfoResultTag {
 	return _m.I_stackGetInterfaceInfoResultTag
 }
@@ -949,6 +999,7 @@ func (_m *StackGetInterfaceInfoResult) Ordinal() uint64 {
 }
 
 func (_m *StackGetInterfaceInfoResult) SetResponse(response StackGetInterfaceInfoResponse) {
+	_m.reset()
 	_m.I_stackGetInterfaceInfoResultTag = StackGetInterfaceInfoResultResponse
 	_m.Response = response
 }
@@ -960,6 +1011,7 @@ func StackGetInterfaceInfoResultWithResponse(response StackGetInterfaceInfoRespo
 }
 
 func (_m *StackGetInterfaceInfoResult) SetErr(err Error) {
+	_m.reset()
 	_m.I_stackGetInterfaceInfoResultTag = StackGetInterfaceInfoResultErr
 	_m.Err = err
 }
@@ -983,6 +1035,17 @@ type StackEnableInterfaceResult struct {
 	Err                             Error                        `fidl_ordinal:"2"`
 }
 
+var I_stackEnableInterfaceResultTag_zeroed = StackEnableInterfaceResult{}
+
+func (_m *StackEnableInterfaceResult) reset() {
+	switch _m.I_stackEnableInterfaceResultTag {
+	case 1:
+		_m.Response = I_stackEnableInterfaceResultTag_zeroed.Response
+	case 2:
+		_m.Err = I_stackEnableInterfaceResultTag_zeroed.Err
+	}
+}
+
 func (_m *StackEnableInterfaceResult) Which() I_stackEnableInterfaceResultTag {
 	return _m.I_stackEnableInterfaceResultTag
 }
@@ -992,6 +1055,7 @@ func (_m *StackEnableInterfaceResult) Ordinal() uint64 {
 }
 
 func (_m *StackEnableInterfaceResult) SetResponse(response StackEnableInterfaceResponse) {
+	_m.reset()
 	_m.I_stackEnableInterfaceResultTag = StackEnableInterfaceResultResponse
 	_m.Response = response
 }
@@ -1003,6 +1067,7 @@ func StackEnableInterfaceResultWithResponse(response StackEnableInterfaceRespons
 }
 
 func (_m *StackEnableInterfaceResult) SetErr(err Error) {
+	_m.reset()
 	_m.I_stackEnableInterfaceResultTag = StackEnableInterfaceResultErr
 	_m.Err = err
 }
@@ -1026,6 +1091,17 @@ type StackDisableInterfaceResult struct {
 	Err                              Error                         `fidl_ordinal:"2"`
 }
 
+var I_stackDisableInterfaceResultTag_zeroed = StackDisableInterfaceResult{}
+
+func (_m *StackDisableInterfaceResult) reset() {
+	switch _m.I_stackDisableInterfaceResultTag {
+	case 1:
+		_m.Response = I_stackDisableInterfaceResultTag_zeroed.Response
+	case 2:
+		_m.Err = I_stackDisableInterfaceResultTag_zeroed.Err
+	}
+}
+
 func (_m *StackDisableInterfaceResult) Which() I_stackDisableInterfaceResultTag {
 	return _m.I_stackDisableInterfaceResultTag
 }
@@ -1035,6 +1111,7 @@ func (_m *StackDisableInterfaceResult) Ordinal() uint64 {
 }
 
 func (_m *StackDisableInterfaceResult) SetResponse(response StackDisableInterfaceResponse) {
+	_m.reset()
 	_m.I_stackDisableInterfaceResultTag = StackDisableInterfaceResultResponse
 	_m.Response = response
 }
@@ -1046,6 +1123,7 @@ func StackDisableInterfaceResultWithResponse(response StackDisableInterfaceRespo
 }
 
 func (_m *StackDisableInterfaceResult) SetErr(err Error) {
+	_m.reset()
 	_m.I_stackDisableInterfaceResultTag = StackDisableInterfaceResultErr
 	_m.Err = err
 }
@@ -1069,6 +1147,17 @@ type StackAddInterfaceAddressResult struct {
 	Err                                 Error                            `fidl_ordinal:"2"`
 }
 
+var I_stackAddInterfaceAddressResultTag_zeroed = StackAddInterfaceAddressResult{}
+
+func (_m *StackAddInterfaceAddressResult) reset() {
+	switch _m.I_stackAddInterfaceAddressResultTag {
+	case 1:
+		_m.Response = I_stackAddInterfaceAddressResultTag_zeroed.Response
+	case 2:
+		_m.Err = I_stackAddInterfaceAddressResultTag_zeroed.Err
+	}
+}
+
 func (_m *StackAddInterfaceAddressResult) Which() I_stackAddInterfaceAddressResultTag {
 	return _m.I_stackAddInterfaceAddressResultTag
 }
@@ -1078,6 +1167,7 @@ func (_m *StackAddInterfaceAddressResult) Ordinal() uint64 {
 }
 
 func (_m *StackAddInterfaceAddressResult) SetResponse(response StackAddInterfaceAddressResponse) {
+	_m.reset()
 	_m.I_stackAddInterfaceAddressResultTag = StackAddInterfaceAddressResultResponse
 	_m.Response = response
 }
@@ -1089,6 +1179,7 @@ func StackAddInterfaceAddressResultWithResponse(response StackAddInterfaceAddres
 }
 
 func (_m *StackAddInterfaceAddressResult) SetErr(err Error) {
+	_m.reset()
 	_m.I_stackAddInterfaceAddressResultTag = StackAddInterfaceAddressResultErr
 	_m.Err = err
 }
@@ -1112,6 +1203,17 @@ type StackDelInterfaceAddressResult struct {
 	Err                                 Error                            `fidl_ordinal:"2"`
 }
 
+var I_stackDelInterfaceAddressResultTag_zeroed = StackDelInterfaceAddressResult{}
+
+func (_m *StackDelInterfaceAddressResult) reset() {
+	switch _m.I_stackDelInterfaceAddressResultTag {
+	case 1:
+		_m.Response = I_stackDelInterfaceAddressResultTag_zeroed.Response
+	case 2:
+		_m.Err = I_stackDelInterfaceAddressResultTag_zeroed.Err
+	}
+}
+
 func (_m *StackDelInterfaceAddressResult) Which() I_stackDelInterfaceAddressResultTag {
 	return _m.I_stackDelInterfaceAddressResultTag
 }
@@ -1121,6 +1223,7 @@ func (_m *StackDelInterfaceAddressResult) Ordinal() uint64 {
 }
 
 func (_m *StackDelInterfaceAddressResult) SetResponse(response StackDelInterfaceAddressResponse) {
+	_m.reset()
 	_m.I_stackDelInterfaceAddressResultTag = StackDelInterfaceAddressResultResponse
 	_m.Response = response
 }
@@ -1132,6 +1235,7 @@ func StackDelInterfaceAddressResultWithResponse(response StackDelInterfaceAddres
 }
 
 func (_m *StackDelInterfaceAddressResult) SetErr(err Error) {
+	_m.reset()
 	_m.I_stackDelInterfaceAddressResultTag = StackDelInterfaceAddressResultErr
 	_m.Err = err
 }
@@ -1155,6 +1259,17 @@ type StackAddForwardingEntryResult struct {
 	Err                                Error                           `fidl_ordinal:"2"`
 }
 
+var I_stackAddForwardingEntryResultTag_zeroed = StackAddForwardingEntryResult{}
+
+func (_m *StackAddForwardingEntryResult) reset() {
+	switch _m.I_stackAddForwardingEntryResultTag {
+	case 1:
+		_m.Response = I_stackAddForwardingEntryResultTag_zeroed.Response
+	case 2:
+		_m.Err = I_stackAddForwardingEntryResultTag_zeroed.Err
+	}
+}
+
 func (_m *StackAddForwardingEntryResult) Which() I_stackAddForwardingEntryResultTag {
 	return _m.I_stackAddForwardingEntryResultTag
 }
@@ -1164,6 +1279,7 @@ func (_m *StackAddForwardingEntryResult) Ordinal() uint64 {
 }
 
 func (_m *StackAddForwardingEntryResult) SetResponse(response StackAddForwardingEntryResponse) {
+	_m.reset()
 	_m.I_stackAddForwardingEntryResultTag = StackAddForwardingEntryResultResponse
 	_m.Response = response
 }
@@ -1175,6 +1291,7 @@ func StackAddForwardingEntryResultWithResponse(response StackAddForwardingEntryR
 }
 
 func (_m *StackAddForwardingEntryResult) SetErr(err Error) {
+	_m.reset()
 	_m.I_stackAddForwardingEntryResultTag = StackAddForwardingEntryResultErr
 	_m.Err = err
 }
@@ -1198,6 +1315,17 @@ type StackDelForwardingEntryResult struct {
 	Err                                Error                           `fidl_ordinal:"2"`
 }
 
+var I_stackDelForwardingEntryResultTag_zeroed = StackDelForwardingEntryResult{}
+
+func (_m *StackDelForwardingEntryResult) reset() {
+	switch _m.I_stackDelForwardingEntryResultTag {
+	case 1:
+		_m.Response = I_stackDelForwardingEntryResultTag_zeroed.Response
+	case 2:
+		_m.Err = I_stackDelForwardingEntryResultTag_zeroed.Err
+	}
+}
+
 func (_m *StackDelForwardingEntryResult) Which() I_stackDelForwardingEntryResultTag {
 	return _m.I_stackDelForwardingEntryResultTag
 }
@@ -1207,6 +1335,7 @@ func (_m *StackDelForwardingEntryResult) Ordinal() uint64 {
 }
 
 func (_m *StackDelForwardingEntryResult) SetResponse(response StackDelForwardingEntryResponse) {
+	_m.reset()
 	_m.I_stackDelForwardingEntryResultTag = StackDelForwardingEntryResultResponse
 	_m.Response = response
 }
@@ -1218,6 +1347,7 @@ func StackDelForwardingEntryResultWithResponse(response StackDelForwardingEntryR
 }
 
 func (_m *StackDelForwardingEntryResult) SetErr(err Error) {
+	_m.reset()
 	_m.I_stackDelForwardingEntryResultTag = StackDelForwardingEntryResultErr
 	_m.Err = err
 }
@@ -1241,6 +1371,17 @@ type StackEnablePacketFilterResult struct {
 	Err                                Error                           `fidl_ordinal:"2"`
 }
 
+var I_stackEnablePacketFilterResultTag_zeroed = StackEnablePacketFilterResult{}
+
+func (_m *StackEnablePacketFilterResult) reset() {
+	switch _m.I_stackEnablePacketFilterResultTag {
+	case 1:
+		_m.Response = I_stackEnablePacketFilterResultTag_zeroed.Response
+	case 2:
+		_m.Err = I_stackEnablePacketFilterResultTag_zeroed.Err
+	}
+}
+
 func (_m *StackEnablePacketFilterResult) Which() I_stackEnablePacketFilterResultTag {
 	return _m.I_stackEnablePacketFilterResultTag
 }
@@ -1250,6 +1391,7 @@ func (_m *StackEnablePacketFilterResult) Ordinal() uint64 {
 }
 
 func (_m *StackEnablePacketFilterResult) SetResponse(response StackEnablePacketFilterResponse) {
+	_m.reset()
 	_m.I_stackEnablePacketFilterResultTag = StackEnablePacketFilterResultResponse
 	_m.Response = response
 }
@@ -1261,6 +1403,7 @@ func StackEnablePacketFilterResultWithResponse(response StackEnablePacketFilterR
 }
 
 func (_m *StackEnablePacketFilterResult) SetErr(err Error) {
+	_m.reset()
 	_m.I_stackEnablePacketFilterResultTag = StackEnablePacketFilterResultErr
 	_m.Err = err
 }
@@ -1284,6 +1427,17 @@ type StackDisablePacketFilterResult struct {
 	Err                                 Error                            `fidl_ordinal:"2"`
 }
 
+var I_stackDisablePacketFilterResultTag_zeroed = StackDisablePacketFilterResult{}
+
+func (_m *StackDisablePacketFilterResult) reset() {
+	switch _m.I_stackDisablePacketFilterResultTag {
+	case 1:
+		_m.Response = I_stackDisablePacketFilterResultTag_zeroed.Response
+	case 2:
+		_m.Err = I_stackDisablePacketFilterResultTag_zeroed.Err
+	}
+}
+
 func (_m *StackDisablePacketFilterResult) Which() I_stackDisablePacketFilterResultTag {
 	return _m.I_stackDisablePacketFilterResultTag
 }
@@ -1293,6 +1447,7 @@ func (_m *StackDisablePacketFilterResult) Ordinal() uint64 {
 }
 
 func (_m *StackDisablePacketFilterResult) SetResponse(response StackDisablePacketFilterResponse) {
+	_m.reset()
 	_m.I_stackDisablePacketFilterResultTag = StackDisablePacketFilterResultResponse
 	_m.Response = response
 }
@@ -1304,6 +1459,7 @@ func StackDisablePacketFilterResultWithResponse(response StackDisablePacketFilte
 }
 
 func (_m *StackDisablePacketFilterResult) SetErr(err Error) {
+	_m.reset()
 	_m.I_stackDisablePacketFilterResultTag = StackDisablePacketFilterResultErr
 	_m.Err = err
 }
@@ -1327,6 +1483,17 @@ type LogSetLogLevelResult struct {
 	Err                       Error                  `fidl_ordinal:"2"`
 }
 
+var I_logSetLogLevelResultTag_zeroed = LogSetLogLevelResult{}
+
+func (_m *LogSetLogLevelResult) reset() {
+	switch _m.I_logSetLogLevelResultTag {
+	case 1:
+		_m.Response = I_logSetLogLevelResultTag_zeroed.Response
+	case 2:
+		_m.Err = I_logSetLogLevelResultTag_zeroed.Err
+	}
+}
+
 func (_m *LogSetLogLevelResult) Which() I_logSetLogLevelResultTag {
 	return _m.I_logSetLogLevelResultTag
 }
@@ -1336,6 +1503,7 @@ func (_m *LogSetLogLevelResult) Ordinal() uint64 {
 }
 
 func (_m *LogSetLogLevelResult) SetResponse(response LogSetLogLevelResponse) {
+	_m.reset()
 	_m.I_logSetLogLevelResultTag = LogSetLogLevelResultResponse
 	_m.Response = response
 }
@@ -1347,6 +1515,7 @@ func LogSetLogLevelResultWithResponse(response LogSetLogLevelResponse) LogSetLog
 }
 
 func (_m *LogSetLogLevelResult) SetErr(err Error) {
+	_m.reset()
 	_m.I_logSetLogLevelResultTag = LogSetLogLevelResultErr
 	_m.Err = err
 }
@@ -1372,6 +1541,19 @@ type InterfaceStatus struct {
 	Administrative       AdministrativeStatus `fidl_ordinal:"3"`
 }
 
+var I_interfaceStatusTag_zeroed = InterfaceStatus{}
+
+func (_m *InterfaceStatus) reset() {
+	switch _m.I_interfaceStatusTag {
+	case 1:
+		_m.Presence = I_interfaceStatusTag_zeroed.Presence
+	case 2:
+		_m.Physical = I_interfaceStatusTag_zeroed.Physical
+	case 3:
+		_m.Administrative = I_interfaceStatusTag_zeroed.Administrative
+	}
+}
+
 func (_m *InterfaceStatus) Which() I_interfaceStatusTag {
 	return _m.I_interfaceStatusTag
 }
@@ -1381,6 +1563,7 @@ func (_m *InterfaceStatus) Ordinal() uint64 {
 }
 
 func (_m *InterfaceStatus) SetPresence(presence PresenceStatus) {
+	_m.reset()
 	_m.I_interfaceStatusTag = InterfaceStatusPresence
 	_m.Presence = presence
 }
@@ -1392,6 +1575,7 @@ func InterfaceStatusWithPresence(presence PresenceStatus) InterfaceStatus {
 }
 
 func (_m *InterfaceStatus) SetPhysical(physical PhysicalStatus) {
+	_m.reset()
 	_m.I_interfaceStatusTag = InterfaceStatusPhysical
 	_m.Physical = physical
 }
@@ -1403,6 +1587,7 @@ func InterfaceStatusWithPhysical(physical PhysicalStatus) InterfaceStatus {
 }
 
 func (_m *InterfaceStatus) SetAdministrative(administrative AdministrativeStatus) {
+	_m.reset()
 	_m.I_interfaceStatusTag = InterfaceStatusAdministrative
 	_m.Administrative = administrative
 }
@@ -1430,6 +1615,17 @@ type ForwardingDestination struct {
 	NextHop fuchsianet.IpAddress `fidl_ordinal:"2"`
 }
 
+var I_forwardingDestinationTag_zeroed = ForwardingDestination{}
+
+func (_m *ForwardingDestination) reset() {
+	switch _m.I_forwardingDestinationTag {
+	case 1:
+		_m.DeviceId = I_forwardingDestinationTag_zeroed.DeviceId
+	case 2:
+		_m.NextHop = I_forwardingDestinationTag_zeroed.NextHop
+	}
+}
+
 func (_m *ForwardingDestination) Which() I_forwardingDestinationTag {
 	return _m.I_forwardingDestinationTag
 }
@@ -1439,6 +1635,7 @@ func (_m *ForwardingDestination) Ordinal() uint64 {
 }
 
 func (_m *ForwardingDestination) SetDeviceId(deviceId uint64) {
+	_m.reset()
 	_m.I_forwardingDestinationTag = ForwardingDestinationDeviceId
 	_m.DeviceId = deviceId
 }
@@ -1450,6 +1647,7 @@ func ForwardingDestinationWithDeviceId(deviceId uint64) ForwardingDestination {
 }
 
 func (_m *ForwardingDestination) SetNextHop(nextHop fuchsianet.IpAddress) {
+	_m.reset()
 	_m.I_forwardingDestinationTag = ForwardingDestinationNextHop
 	_m.NextHop = nextHop
 }
@@ -1477,6 +1675,17 @@ type DeviceDefinition struct {
 	Ethernet EthernetDeviceDefinition `fidl_ordinal:"2"`
 }
 
+var I_deviceDefinitionTag_zeroed = DeviceDefinition{}
+
+func (_m *DeviceDefinition) reset() {
+	switch _m.I_deviceDefinitionTag {
+	case 1:
+		_m.Ip = I_deviceDefinitionTag_zeroed.Ip
+	case 2:
+		_m.Ethernet = I_deviceDefinitionTag_zeroed.Ethernet
+	}
+}
+
 func (_m *DeviceDefinition) Which() I_deviceDefinitionTag {
 	return _m.I_deviceDefinitionTag
 }
@@ -1486,6 +1695,7 @@ func (_m *DeviceDefinition) Ordinal() uint64 {
 }
 
 func (_m *DeviceDefinition) SetIp(ip fuchsiahardwarenetwork.DeviceWithCtxInterface) {
+	_m.reset()
 	_m.I_deviceDefinitionTag = DeviceDefinitionIp
 	_m.Ip = ip
 }
@@ -1497,6 +1707,7 @@ func DeviceDefinitionWithIp(ip fuchsiahardwarenetwork.DeviceWithCtxInterface) De
 }
 
 func (_m *DeviceDefinition) SetEthernet(ethernet EthernetDeviceDefinition) {
+	_m.reset()
 	_m.I_deviceDefinitionTag = DeviceDefinitionEthernet
 	_m.Ethernet = ethernet
 }

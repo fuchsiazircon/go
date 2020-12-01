@@ -401,6 +401,17 @@ type BatchIteratorGetNextResult struct {
 	Err                             ReaderError                  `fidl_ordinal:"2"`
 }
 
+var I_batchIteratorGetNextResultTag_zeroed = BatchIteratorGetNextResult{}
+
+func (_m *BatchIteratorGetNextResult) reset() {
+	switch _m.I_batchIteratorGetNextResultTag {
+	case 1:
+		_m.Response = I_batchIteratorGetNextResultTag_zeroed.Response
+	case 2:
+		_m.Err = I_batchIteratorGetNextResultTag_zeroed.Err
+	}
+}
+
 func (_m *BatchIteratorGetNextResult) Which() I_batchIteratorGetNextResultTag {
 	return _m.I_batchIteratorGetNextResultTag
 }
@@ -410,6 +421,7 @@ func (_m *BatchIteratorGetNextResult) Ordinal() uint64 {
 }
 
 func (_m *BatchIteratorGetNextResult) SetResponse(response BatchIteratorGetNextResponse) {
+	_m.reset()
 	_m.I_batchIteratorGetNextResultTag = BatchIteratorGetNextResultResponse
 	_m.Response = response
 }
@@ -421,6 +433,7 @@ func BatchIteratorGetNextResultWithResponse(response BatchIteratorGetNextRespons
 }
 
 func (_m *BatchIteratorGetNextResult) SetErr(err ReaderError) {
+	_m.reset()
 	_m.I_batchIteratorGetNextResultTag = BatchIteratorGetNextResultErr
 	_m.Err = err
 }
@@ -456,6 +469,19 @@ type SelectorArgument struct {
 	RawSelector string `fidl_bounds:"1024" fidl_ordinal:"2"`
 }
 
+var I_selectorArgumentTag_zeroed = SelectorArgument{}
+
+func (_m *SelectorArgument) reset() {
+	switch _m.I_selectorArgumentTag {
+	case 1:
+		_m.StructuredSelector = I_selectorArgumentTag_zeroed.StructuredSelector
+	case 2:
+		_m.RawSelector = I_selectorArgumentTag_zeroed.RawSelector
+	default:
+		_m.I_unknownData = I_selectorArgumentTag_zeroed.I_unknownData
+	}
+}
+
 func (_m *SelectorArgument) Which() I_selectorArgumentTag {
 	switch _m.I_selectorArgumentTag {
 	case 1:
@@ -472,6 +498,7 @@ func (_m *SelectorArgument) Ordinal() uint64 {
 }
 
 func (_m *SelectorArgument) SetStructuredSelector(structuredSelector Selector) {
+	_m.reset()
 	_m.I_selectorArgumentTag = SelectorArgumentStructuredSelector
 	_m.StructuredSelector = structuredSelector
 }
@@ -483,6 +510,7 @@ func SelectorArgumentWithStructuredSelector(structuredSelector Selector) Selecto
 }
 
 func (_m *SelectorArgument) SetRawSelector(rawSelector string) {
+	_m.reset()
 	_m.I_selectorArgumentTag = SelectorArgumentRawSelector
 	_m.RawSelector = rawSelector
 }
@@ -517,6 +545,19 @@ type FormattedContent struct {
 	Text fuchsiamem.Buffer `fidl_ordinal:"2"`
 }
 
+var I_formattedContentTag_zeroed = FormattedContent{}
+
+func (_m *FormattedContent) reset() {
+	switch _m.I_formattedContentTag {
+	case 1:
+		_m.Json = I_formattedContentTag_zeroed.Json
+	case 2:
+		_m.Text = I_formattedContentTag_zeroed.Text
+	default:
+		_m.I_unknownData = I_formattedContentTag_zeroed.I_unknownData
+	}
+}
+
 func (_m *FormattedContent) Which() I_formattedContentTag {
 	switch _m.I_formattedContentTag {
 	case 1:
@@ -533,6 +574,7 @@ func (_m *FormattedContent) Ordinal() uint64 {
 }
 
 func (_m *FormattedContent) SetJson(json fuchsiamem.Buffer) {
+	_m.reset()
 	_m.I_formattedContentTag = FormattedContentJson
 	_m.Json = json
 }
@@ -544,6 +586,7 @@ func FormattedContentWithJson(json fuchsiamem.Buffer) FormattedContent {
 }
 
 func (_m *FormattedContent) SetText(text fuchsiamem.Buffer) {
+	_m.reset()
 	_m.I_formattedContentTag = FormattedContentText
 	_m.Text = text
 }
@@ -577,6 +620,19 @@ type ClientSelectorConfiguration struct {
 	SelectAll bool `fidl_ordinal:"2"`
 }
 
+var I_clientSelectorConfigurationTag_zeroed = ClientSelectorConfiguration{}
+
+func (_m *ClientSelectorConfiguration) reset() {
+	switch _m.I_clientSelectorConfigurationTag {
+	case 1:
+		_m.Selectors = I_clientSelectorConfigurationTag_zeroed.Selectors
+	case 2:
+		_m.SelectAll = I_clientSelectorConfigurationTag_zeroed.SelectAll
+	default:
+		_m.I_unknownData = I_clientSelectorConfigurationTag_zeroed.I_unknownData
+	}
+}
+
 func (_m *ClientSelectorConfiguration) Which() I_clientSelectorConfigurationTag {
 	switch _m.I_clientSelectorConfigurationTag {
 	case 1:
@@ -593,6 +649,7 @@ func (_m *ClientSelectorConfiguration) Ordinal() uint64 {
 }
 
 func (_m *ClientSelectorConfiguration) SetSelectors(selectors []SelectorArgument) {
+	_m.reset()
 	_m.I_clientSelectorConfigurationTag = ClientSelectorConfigurationSelectors
 	_m.Selectors = selectors
 }
@@ -604,6 +661,7 @@ func ClientSelectorConfigurationWithSelectors(selectors []SelectorArgument) Clie
 }
 
 func (_m *ClientSelectorConfiguration) SetSelectAll(selectAll bool) {
+	_m.reset()
 	_m.I_clientSelectorConfigurationTag = ClientSelectorConfigurationSelectAll
 	_m.SelectAll = selectAll
 }
@@ -651,6 +709,19 @@ type StringSelector struct {
 	ExactMatch string `fidl_bounds:"100" fidl_ordinal:"2"`
 }
 
+var I_stringSelectorTag_zeroed = StringSelector{}
+
+func (_m *StringSelector) reset() {
+	switch _m.I_stringSelectorTag {
+	case 1:
+		_m.StringPattern = I_stringSelectorTag_zeroed.StringPattern
+	case 2:
+		_m.ExactMatch = I_stringSelectorTag_zeroed.ExactMatch
+	default:
+		_m.I_unknownData = I_stringSelectorTag_zeroed.I_unknownData
+	}
+}
+
 func (_m *StringSelector) Which() I_stringSelectorTag {
 	switch _m.I_stringSelectorTag {
 	case 1:
@@ -667,6 +738,7 @@ func (_m *StringSelector) Ordinal() uint64 {
 }
 
 func (_m *StringSelector) SetStringPattern(stringPattern string) {
+	_m.reset()
 	_m.I_stringSelectorTag = StringSelectorStringPattern
 	_m.StringPattern = stringPattern
 }
@@ -678,6 +750,7 @@ func StringSelectorWithStringPattern(stringPattern string) StringSelector {
 }
 
 func (_m *StringSelector) SetExactMatch(exactMatch string) {
+	_m.reset()
 	_m.I_stringSelectorTag = StringSelectorExactMatch
 	_m.ExactMatch = exactMatch
 }
@@ -712,6 +785,19 @@ type TreeSelector struct {
 	PropertySelector PropertySelector `fidl_ordinal:"2"`
 }
 
+var I_treeSelectorTag_zeroed = TreeSelector{}
+
+func (_m *TreeSelector) reset() {
+	switch _m.I_treeSelectorTag {
+	case 1:
+		_m.SubtreeSelector = I_treeSelectorTag_zeroed.SubtreeSelector
+	case 2:
+		_m.PropertySelector = I_treeSelectorTag_zeroed.PropertySelector
+	default:
+		_m.I_unknownData = I_treeSelectorTag_zeroed.I_unknownData
+	}
+}
+
 func (_m *TreeSelector) Which() I_treeSelectorTag {
 	switch _m.I_treeSelectorTag {
 	case 1:
@@ -728,6 +814,7 @@ func (_m *TreeSelector) Ordinal() uint64 {
 }
 
 func (_m *TreeSelector) SetSubtreeSelector(subtreeSelector SubtreeSelector) {
+	_m.reset()
 	_m.I_treeSelectorTag = TreeSelectorSubtreeSelector
 	_m.SubtreeSelector = subtreeSelector
 }
@@ -739,6 +826,7 @@ func TreeSelectorWithSubtreeSelector(subtreeSelector SubtreeSelector) TreeSelect
 }
 
 func (_m *TreeSelector) SetPropertySelector(propertySelector PropertySelector) {
+	_m.reset()
 	_m.I_treeSelectorTag = TreeSelectorPropertySelector
 	_m.PropertySelector = propertySelector
 }
