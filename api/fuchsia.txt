@@ -885,6 +885,12 @@ pkg syscall/zx/diagnostics, type TreeSelector struct, I_unknownData interface{}
 pkg syscall/zx/diagnostics, type TreeSelector struct, PropertySelector PropertySelector
 pkg syscall/zx/diagnostics, type TreeSelector struct, SubtreeSelector SubtreeSelector
 pkg syscall/zx/diagnostics, type TreeSelector struct, embedded I_treeSelectorTag
+pkg syscall/zx/diagnostics, var I_batchIteratorGetNextResultTag_zeroed BatchIteratorGetNextResult
+pkg syscall/zx/diagnostics, var I_clientSelectorConfigurationTag_zeroed ClientSelectorConfiguration
+pkg syscall/zx/diagnostics, var I_formattedContentTag_zeroed FormattedContent
+pkg syscall/zx/diagnostics, var I_selectorArgumentTag_zeroed SelectorArgument
+pkg syscall/zx/diagnostics, var I_stringSelectorTag_zeroed StringSelector
+pkg syscall/zx/diagnostics, var I_treeSelectorTag_zeroed TreeSelector
 pkg syscall/zx/fdio, const HandleTypeFileDescriptor = 48
 pkg syscall/zx/fdio, const HandleTypeFileDescriptor ideal-int
 pkg syscall/zx/fdio, const HandleTypeLogger = 53
@@ -1690,6 +1696,7 @@ pkg syscall/zx/hardware/network, type StatusWatcherWithCtxTransitionalBase struc
 pkg syscall/zx/hardware/network, type TxAcceleration uint8
 pkg syscall/zx/hardware/network, type TxFlags uint32
 pkg syscall/zx/hardware/network, type TxReturnFlags uint32
+pkg syscall/zx/hardware/network, var I_deviceOpenSessionResultTag_zeroed DeviceOpenSessionResult
 pkg syscall/zx/io, const CloneFlagSameRights = 67108864
 pkg syscall/zx/io, const CloneFlagSameRights uint32
 pkg syscall/zx/io, const DeviceSignalError = 134217728
@@ -2286,6 +2293,7 @@ pkg syscall/zx/io, type WatchedEvent struct
 pkg syscall/zx/io, type WatchedEvent struct, Event uint8
 pkg syscall/zx/io, type WatchedEvent struct, Len uint8
 pkg syscall/zx/io, type WatchedEvent struct, Name []uint8
+pkg syscall/zx/io, var I_nodeInfoTag_zeroed NodeInfo
 pkg syscall/zx/io2, const AdvisoryLockTypeRead = 1
 pkg syscall/zx/io2, const AdvisoryLockTypeRead AdvisoryLockType
 pkg syscall/zx/io2, const AdvisoryLockTypeUnlock = 3
@@ -3594,6 +3602,24 @@ pkg syscall/zx/io2, type TtyInfo struct, Event zx.Handle
 pkg syscall/zx/io2, type TtyInfo struct, EventPresent bool
 pkg syscall/zx/io2, type TtyInfo struct, I_unknownData interface{}
 pkg syscall/zx/io2, type VmoFlags uint64
+pkg syscall/zx/io2, var I_advisoryLockingAdvisoryLockResultTag_zeroed AdvisoryLockingAdvisoryLockResult
+pkg syscall/zx/io2, var I_directoryIteratorGetNextResultTag_zeroed DirectoryIteratorGetNextResult
+pkg syscall/zx/io2, var I_directoryLinkResultTag_zeroed DirectoryLinkResult
+pkg syscall/zx/io2, var I_directoryRenameResultTag_zeroed DirectoryRenameResult
+pkg syscall/zx/io2, var I_directoryUnlinkResultTag_zeroed DirectoryUnlinkResult
+pkg syscall/zx/io2, var I_directoryWatchedEventTag_zeroed DirectoryWatchedEvent
+pkg syscall/zx/io2, var I_fileGetMemRangeResultTag_zeroed FileGetMemRangeResult
+pkg syscall/zx/io2, var I_fileReadAtResultTag_zeroed FileReadAtResult
+pkg syscall/zx/io2, var I_fileReadResultTag_zeroed FileReadResult
+pkg syscall/zx/io2, var I_fileResizeResultTag_zeroed FileResizeResult
+pkg syscall/zx/io2, var I_fileSeekResultTag_zeroed FileSeekResult
+pkg syscall/zx/io2, var I_fileWriteAtResultTag_zeroed FileWriteAtResult
+pkg syscall/zx/io2, var I_fileWriteResultTag_zeroed FileWriteResult
+pkg syscall/zx/io2, var I_nodeGetAttributesResultTag_zeroed NodeGetAttributesResult
+pkg syscall/zx/io2, var I_nodeGetTokenResultTag_zeroed NodeGetTokenResult
+pkg syscall/zx/io2, var I_nodeSyncResultTag_zeroed NodeSyncResult
+pkg syscall/zx/io2, var I_nodeUpdateAttributesResultTag_zeroed NodeUpdateAttributesResult
+pkg syscall/zx/io2, var I_representationTag_zeroed Representation
 pkg syscall/zx/logger, const ComponentNamePlaceholderTag = "COMPONENT_NAME"
 pkg syscall/zx/logger, const ComponentNamePlaceholderTag string
 pkg syscall/zx/logger, const LogDumpLogsOrdinal = 5677235824019750106
@@ -3672,7 +3698,7 @@ pkg syscall/zx/logger, const MaxLogSelectors = 5
 pkg syscall/zx/logger, const MaxLogSelectors uint8
 pkg syscall/zx/logger, const MaxTagLenBytes = 63
 pkg syscall/zx/logger, const MaxTagLenBytes uint8
-pkg syscall/zx/logger, const MaxTags = 5
+pkg syscall/zx/logger, const MaxTags = 8
 pkg syscall/zx/logger, const MaxTags uint8
 pkg syscall/zx/logger, const MaxTagsPerLogMessage = 5
 pkg syscall/zx/logger, const MaxTagsPerLogMessage uint8
@@ -3829,6 +3855,7 @@ pkg syscall/zx/mem, type Range struct
 pkg syscall/zx/mem, type Range struct, Offset uint64
 pkg syscall/zx/mem, type Range struct, Size uint64
 pkg syscall/zx/mem, type Range struct, Vmo zx.VMO
+pkg syscall/zx/mem, var I_dataTag_zeroed Data
 pkg syscall/zx/net, const IpAddressIpv4 = 1
 pkg syscall/zx/net, const IpAddressIpv4 ideal-int
 pkg syscall/zx/net, const IpAddressIpv6 = 2
@@ -4041,6 +4068,11 @@ pkg syscall/zx/net, type SocketAddress struct, embedded I_socketAddressTag
 pkg syscall/zx/net, type Subnet struct
 pkg syscall/zx/net, type Subnet struct, Addr IpAddress
 pkg syscall/zx/net, type Subnet struct, PrefixLen uint8
+pkg syscall/zx/net, var I_ipAddressTag_zeroed IpAddress
+pkg syscall/zx/net, var I_nameLookupLookupHostnameResultTag_zeroed NameLookupLookupHostnameResult
+pkg syscall/zx/net, var I_nameLookupLookupIp2ResultTag_zeroed NameLookupLookupIp2Result
+pkg syscall/zx/net, var I_nameLookupLookupIpResultTag_zeroed NameLookupLookupIpResult
+pkg syscall/zx/net, var I_socketAddressTag_zeroed SocketAddress
 pkg syscall/zx/net/name, const DnsServerSourceDhcp = 2
 pkg syscall/zx/net/name, const DnsServerSourceDhcp ideal-int
 pkg syscall/zx/net/name, const DnsServerSourceDhcpv6 = 4
@@ -4184,6 +4216,8 @@ pkg syscall/zx/net/name, type NdpDnsServerSource struct, SourceInterface uint64
 pkg syscall/zx/net/name, type NdpDnsServerSource struct, SourceInterfacePresent bool
 pkg syscall/zx/net/name, type StaticDnsServerSource struct
 pkg syscall/zx/net/name, type StaticDnsServerSource struct, I_unknownData interface{}
+pkg syscall/zx/net/name, var I_dnsServerSourceTag_zeroed DnsServerSource
+pkg syscall/zx/net/name, var I_lookupAdminSetDnsServersResultTag_zeroed LookupAdminSetDnsServersResult
 pkg syscall/zx/net/stack, const AdministrativeStatusDisabled = 1
 pkg syscall/zx/net/stack, const AdministrativeStatusDisabled AdministrativeStatus
 pkg syscall/zx/net/stack, const AdministrativeStatusEnabled = 2
@@ -4676,6 +4710,22 @@ pkg syscall/zx/net/stack, type StackWithCtxInterfaceRequest struct, embedded zx.
 pkg syscall/zx/net/stack, type StackWithCtxStub struct
 pkg syscall/zx/net/stack, type StackWithCtxStub struct, Impl StackWithCtx
 pkg syscall/zx/net/stack, type StackWithCtxTransitionalBase struct
+pkg syscall/zx/net/stack, var I_deviceDefinitionTag_zeroed DeviceDefinition
+pkg syscall/zx/net/stack, var I_forwardingDestinationTag_zeroed ForwardingDestination
+pkg syscall/zx/net/stack, var I_interfaceStatusTag_zeroed InterfaceStatus
+pkg syscall/zx/net/stack, var I_logSetLogLevelResultTag_zeroed LogSetLogLevelResult
+pkg syscall/zx/net/stack, var I_stackAddEthernetInterfaceResultTag_zeroed StackAddEthernetInterfaceResult
+pkg syscall/zx/net/stack, var I_stackAddForwardingEntryResultTag_zeroed StackAddForwardingEntryResult
+pkg syscall/zx/net/stack, var I_stackAddInterfaceAddressResultTag_zeroed StackAddInterfaceAddressResult
+pkg syscall/zx/net/stack, var I_stackAddInterfaceResultTag_zeroed StackAddInterfaceResult
+pkg syscall/zx/net/stack, var I_stackDelEthernetInterfaceResultTag_zeroed StackDelEthernetInterfaceResult
+pkg syscall/zx/net/stack, var I_stackDelForwardingEntryResultTag_zeroed StackDelForwardingEntryResult
+pkg syscall/zx/net/stack, var I_stackDelInterfaceAddressResultTag_zeroed StackDelInterfaceAddressResult
+pkg syscall/zx/net/stack, var I_stackDisableInterfaceResultTag_zeroed StackDisableInterfaceResult
+pkg syscall/zx/net/stack, var I_stackDisablePacketFilterResultTag_zeroed StackDisablePacketFilterResult
+pkg syscall/zx/net/stack, var I_stackEnableInterfaceResultTag_zeroed StackEnableInterfaceResult
+pkg syscall/zx/net/stack, var I_stackEnablePacketFilterResultTag_zeroed StackEnablePacketFilterResult
+pkg syscall/zx/net/stack, var I_stackGetInterfaceInfoResultTag_zeroed StackGetInterfaceInfoResult
 pkg syscall/zx/posix, const Edeadlock = 35
 pkg syscall/zx/posix, const Edeadlock Errno
 pkg syscall/zx/posix, const Enotsup = 95
@@ -5719,3 +5769,20 @@ pkg syscall/zx/posix/socket, type StreamSocketWithCtxInterfaceRequest struct, em
 pkg syscall/zx/posix/socket, type StreamSocketWithCtxStub struct
 pkg syscall/zx/posix/socket, type StreamSocketWithCtxStub struct, Impl StreamSocketWithCtx
 pkg syscall/zx/posix/socket, type StreamSocketWithCtxTransitionalBase struct
+pkg syscall/zx/posix/socket, var I_baseSocketBindResultTag_zeroed BaseSocketBindResult
+pkg syscall/zx/posix/socket, var I_baseSocketConnectResultTag_zeroed BaseSocketConnectResult
+pkg syscall/zx/posix/socket, var I_baseSocketDisconnectResultTag_zeroed BaseSocketDisconnectResult
+pkg syscall/zx/posix/socket, var I_baseSocketGetPeerNameResultTag_zeroed BaseSocketGetPeerNameResult
+pkg syscall/zx/posix/socket, var I_baseSocketGetSockNameResultTag_zeroed BaseSocketGetSockNameResult
+pkg syscall/zx/posix/socket, var I_baseSocketGetSockOptResultTag_zeroed BaseSocketGetSockOptResult
+pkg syscall/zx/posix/socket, var I_baseSocketSetSockOptResultTag_zeroed BaseSocketSetSockOptResult
+pkg syscall/zx/posix/socket, var I_datagramSocketRecvMsgResultTag_zeroed DatagramSocketRecvMsgResult
+pkg syscall/zx/posix/socket, var I_datagramSocketSendMsgResultTag_zeroed DatagramSocketSendMsgResult
+pkg syscall/zx/posix/socket, var I_datagramSocketShutdownResultTag_zeroed DatagramSocketShutdownResult
+pkg syscall/zx/posix/socket, var I_providerDatagramSocketResultTag_zeroed ProviderDatagramSocketResult
+pkg syscall/zx/posix/socket, var I_providerInterfaceIndexToNameResultTag_zeroed ProviderInterfaceIndexToNameResult
+pkg syscall/zx/posix/socket, var I_providerInterfaceNameToFlagsResultTag_zeroed ProviderInterfaceNameToFlagsResult
+pkg syscall/zx/posix/socket, var I_providerInterfaceNameToIndexResultTag_zeroed ProviderInterfaceNameToIndexResult
+pkg syscall/zx/posix/socket, var I_providerStreamSocketResultTag_zeroed ProviderStreamSocketResult
+pkg syscall/zx/posix/socket, var I_streamSocketAcceptResultTag_zeroed StreamSocketAcceptResult
+pkg syscall/zx/posix/socket, var I_streamSocketListenResultTag_zeroed StreamSocketListenResult
