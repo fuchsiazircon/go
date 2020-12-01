@@ -88,6 +88,20 @@ type Data struct {
 	Buffer Buffer `fidl_ordinal:"2"`
 }
 
+func (_m *Data) reset() {
+	switch _m.I_dataTag {
+	case 1:
+		var _zeroed []uint8
+		_m.Bytes = _zeroed
+	case 2:
+		var _zeroed Buffer
+		_m.Buffer = _zeroed
+	default:
+		var _zeroed interface{}
+		_m.I_unknownData = _zeroed
+	}
+}
+
 func (_m *Data) Which() I_dataTag {
 	switch _m.I_dataTag {
 	case 1:
@@ -104,6 +118,7 @@ func (_m *Data) Ordinal() uint64 {
 }
 
 func (_m *Data) SetBytes(bytes []uint8) {
+	_m.reset()
 	_m.I_dataTag = DataBytes
 	_m.Bytes = bytes
 }
@@ -115,6 +130,7 @@ func DataWithBytes(bytes []uint8) Data {
 }
 
 func (_m *Data) SetBuffer(buffer Buffer) {
+	_m.reset()
 	_m.I_dataTag = DataBuffer
 	_m.Buffer = buffer
 }
