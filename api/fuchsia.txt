@@ -3672,7 +3672,7 @@ pkg syscall/zx/logger, const MaxLogSelectors = 5
 pkg syscall/zx/logger, const MaxLogSelectors uint8
 pkg syscall/zx/logger, const MaxTagLenBytes = 63
 pkg syscall/zx/logger, const MaxTagLenBytes uint8
-pkg syscall/zx/logger, const MaxTags = 5
+pkg syscall/zx/logger, const MaxTags = 8
 pkg syscall/zx/logger, const MaxTags uint8
 pkg syscall/zx/logger, const MaxTagsPerLogMessage = 5
 pkg syscall/zx/logger, const MaxTagsPerLogMessage uint8

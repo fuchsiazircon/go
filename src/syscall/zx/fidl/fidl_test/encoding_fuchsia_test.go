@@ -809,6 +809,16 @@ func TestUnionApi(t *testing.T) {
 	if len(data.Handles) != 0 {
 		t.Errorf("Expected empty unknown handles")
 	}
+
+	union.SetD(1.0)
+	if union != bindingstest.XUnion1WithD(1.0) {
+		t.Errorf("Expected modified-in-place union modified from unknown variant and constructed union to be equal")
+	}
+
+	union.SetA([3]int8{0,1,2})
+	if union != bindingstest.XUnion1WithA([3]int8{0,1,2}) {
+		t.Errorf("Expected modified-in-place union modified from known variant and constructed union to be equal")
+	}
 }
 
 func TestTableApi(t *testing.T) {

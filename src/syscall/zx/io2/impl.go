@@ -2194,6 +2194,41 @@ type Representation struct {
 	Tty      TtyInfo      `fidl_ordinal:"9"`
 }
 
+func (_m *Representation) reset() {
+	switch _m.I_representationTag {
+	case 1:
+		var _zeroed ConnectorInfo
+		_m.Connector = _zeroed
+	case 2:
+		var _zeroed DirectoryInfo
+		_m.Directory = _zeroed
+	case 3:
+		var _zeroed FileInfo
+		_m.File = _zeroed
+	case 4:
+		var _zeroed MemoryInfo
+		_m.Memory = _zeroed
+	case 5:
+		var _zeroed PosixSocketInfo
+		_m.PosixSocket = _zeroed
+	case 6:
+		var _zeroed PipeInfo
+		_m.Pipe = _zeroed
+	case 7:
+		var _zeroed DebuglogInfo
+		_m.Debuglog = _zeroed
+	case 8:
+		var _zeroed DeviceInfo
+		_m.Device = _zeroed
+	case 9:
+		var _zeroed TtyInfo
+		_m.Tty = _zeroed
+	default:
+		var _zeroed interface{}
+		_m.I_unknownData = _zeroed
+	}
+}
+
 func (_m *Representation) Which() I_representationTag {
 	switch _m.I_representationTag {
 	case 1:
@@ -2224,6 +2259,7 @@ func (_m *Representation) Ordinal() uint64 {
 }
 
 func (_m *Representation) SetConnector(connector ConnectorInfo) {
+	_m.reset()
 	_m.I_representationTag = RepresentationConnector
 	_m.Connector = connector
 }
@@ -2235,6 +2271,7 @@ func RepresentationWithConnector(connector ConnectorInfo) Representation {
 }
 
 func (_m *Representation) SetDirectory(directory DirectoryInfo) {
+	_m.reset()
 	_m.I_representationTag = RepresentationDirectory
 	_m.Directory = directory
 }
@@ -2246,6 +2283,7 @@ func RepresentationWithDirectory(directory DirectoryInfo) Representation {
 }
 
 func (_m *Representation) SetFile(file FileInfo) {
+	_m.reset()
 	_m.I_representationTag = RepresentationFile
 	_m.File = file
 }
@@ -2257,6 +2295,7 @@ func RepresentationWithFile(file FileInfo) Representation {
 }
 
 func (_m *Representation) SetMemory(memory MemoryInfo) {
+	_m.reset()
 	_m.I_representationTag = RepresentationMemory
 	_m.Memory = memory
 }
@@ -2268,6 +2307,7 @@ func RepresentationWithMemory(memory MemoryInfo) Representation {
 }
 
 func (_m *Representation) SetPosixSocket(posixSocket PosixSocketInfo) {
+	_m.reset()
 	_m.I_representationTag = RepresentationPosixSocket
 	_m.PosixSocket = posixSocket
 }
@@ -2279,6 +2319,7 @@ func RepresentationWithPosixSocket(posixSocket PosixSocketInfo) Representation {
 }
 
 func (_m *Representation) SetPipe(pipe PipeInfo) {
+	_m.reset()
 	_m.I_representationTag = RepresentationPipe
 	_m.Pipe = pipe
 }
@@ -2290,6 +2331,7 @@ func RepresentationWithPipe(pipe PipeInfo) Representation {
 }
 
 func (_m *Representation) SetDebuglog(debuglog DebuglogInfo) {
+	_m.reset()
 	_m.I_representationTag = RepresentationDebuglog
 	_m.Debuglog = debuglog
 }
@@ -2301,6 +2343,7 @@ func RepresentationWithDebuglog(debuglog DebuglogInfo) Representation {
 }
 
 func (_m *Representation) SetDevice(device DeviceInfo) {
+	_m.reset()
 	_m.I_representationTag = RepresentationDevice
 	_m.Device = device
 }
@@ -2312,6 +2355,7 @@ func RepresentationWithDevice(device DeviceInfo) Representation {
 }
 
 func (_m *Representation) SetTty(tty TtyInfo) {
+	_m.reset()
 	_m.I_representationTag = RepresentationTty
 	_m.Tty = tty
 }
@@ -2338,6 +2382,17 @@ type DirectoryUnlinkResult struct {
 	Err                        int32                   `fidl_ordinal:"2"`
 }
 
+func (_m *DirectoryUnlinkResult) reset() {
+	switch _m.I_directoryUnlinkResultTag {
+	case 1:
+		var _zeroed DirectoryUnlinkResponse
+		_m.Response = _zeroed
+	case 2:
+		var _zeroed int32
+		_m.Err = _zeroed
+	}
+}
+
 func (_m *DirectoryUnlinkResult) Which() I_directoryUnlinkResultTag {
 	return _m.I_directoryUnlinkResultTag
 }
@@ -2347,6 +2402,7 @@ func (_m *DirectoryUnlinkResult) Ordinal() uint64 {
 }
 
 func (_m *DirectoryUnlinkResult) SetResponse(response DirectoryUnlinkResponse) {
+	_m.reset()
 	_m.I_directoryUnlinkResultTag = DirectoryUnlinkResultResponse
 	_m.Response = response
 }
@@ -2358,6 +2414,7 @@ func DirectoryUnlinkResultWithResponse(response DirectoryUnlinkResponse) Directo
 }
 
 func (_m *DirectoryUnlinkResult) SetErr(err int32) {
+	_m.reset()
 	_m.I_directoryUnlinkResultTag = DirectoryUnlinkResultErr
 	_m.Err = err
 }
@@ -2381,6 +2438,17 @@ type DirectoryRenameResult struct {
 	Err                        int32                   `fidl_ordinal:"2"`
 }
 
+func (_m *DirectoryRenameResult) reset() {
+	switch _m.I_directoryRenameResultTag {
+	case 1:
+		var _zeroed DirectoryRenameResponse
+		_m.Response = _zeroed
+	case 2:
+		var _zeroed int32
+		_m.Err = _zeroed
+	}
+}
+
 func (_m *DirectoryRenameResult) Which() I_directoryRenameResultTag {
 	return _m.I_directoryRenameResultTag
 }
@@ -2390,6 +2458,7 @@ func (_m *DirectoryRenameResult) Ordinal() uint64 {
 }
 
 func (_m *DirectoryRenameResult) SetResponse(response DirectoryRenameResponse) {
+	_m.reset()
 	_m.I_directoryRenameResultTag = DirectoryRenameResultResponse
 	_m.Response = response
 }
@@ -2401,6 +2470,7 @@ func DirectoryRenameResultWithResponse(response DirectoryRenameResponse) Directo
 }
 
 func (_m *DirectoryRenameResult) SetErr(err int32) {
+	_m.reset()
 	_m.I_directoryRenameResultTag = DirectoryRenameResultErr
 	_m.Err = err
 }
@@ -2424,6 +2494,17 @@ type DirectoryLinkResult struct {
 	Err                      int32                 `fidl_ordinal:"2"`
 }
 
+func (_m *DirectoryLinkResult) reset() {
+	switch _m.I_directoryLinkResultTag {
+	case 1:
+		var _zeroed DirectoryLinkResponse
+		_m.Response = _zeroed
+	case 2:
+		var _zeroed int32
+		_m.Err = _zeroed
+	}
+}
+
 func (_m *DirectoryLinkResult) Which() I_directoryLinkResultTag {
 	return _m.I_directoryLinkResultTag
 }
@@ -2433,6 +2514,7 @@ func (_m *DirectoryLinkResult) Ordinal() uint64 {
 }
 
 func (_m *DirectoryLinkResult) SetResponse(response DirectoryLinkResponse) {
+	_m.reset()
 	_m.I_directoryLinkResultTag = DirectoryLinkResultResponse
 	_m.Response = response
 }
@@ -2444,6 +2526,7 @@ func DirectoryLinkResultWithResponse(response DirectoryLinkResponse) DirectoryLi
 }
 
 func (_m *DirectoryLinkResult) SetErr(err int32) {
+	_m.reset()
 	_m.I_directoryLinkResultTag = DirectoryLinkResultErr
 	_m.Err = err
 }
@@ -2467,6 +2550,17 @@ type DirectoryIteratorGetNextResult struct {
 	Err                                 int32                            `fidl_ordinal:"2"`
 }
 
+func (_m *DirectoryIteratorGetNextResult) reset() {
+	switch _m.I_directoryIteratorGetNextResultTag {
+	case 1:
+		var _zeroed DirectoryIteratorGetNextResponse
+		_m.Response = _zeroed
+	case 2:
+		var _zeroed int32
+		_m.Err = _zeroed
+	}
+}
+
 func (_m *DirectoryIteratorGetNextResult) Which() I_directoryIteratorGetNextResultTag {
 	return _m.I_directoryIteratorGetNextResultTag
 }
@@ -2476,6 +2570,7 @@ func (_m *DirectoryIteratorGetNextResult) Ordinal() uint64 {
 }
 
 func (_m *DirectoryIteratorGetNextResult) SetResponse(response DirectoryIteratorGetNextResponse) {
+	_m.reset()
 	_m.I_directoryIteratorGetNextResultTag = DirectoryIteratorGetNextResultResponse
 	_m.Response = response
 }
@@ -2487,6 +2582,7 @@ func DirectoryIteratorGetNextResultWithResponse(response DirectoryIteratorGetNex
 }
 
 func (_m *DirectoryIteratorGetNextResult) SetErr(err int32) {
+	_m.reset()
 	_m.I_directoryIteratorGetNextResultTag = DirectoryIteratorGetNextResultErr
 	_m.Err = err
 }
@@ -2523,6 +2619,26 @@ type DirectoryWatchedEvent struct {
 	Removed string `fidl_bounds:"255" fidl_ordinal:"4"`
 }
 
+func (_m *DirectoryWatchedEvent) reset() {
+	switch _m.I_directoryWatchedEventTag {
+	case 1:
+		var _zeroed DirectoryEntry
+		_m.Existing = _zeroed
+	case 2:
+		var _zeroed IdleEvent
+		_m.Idle = _zeroed
+	case 3:
+		var _zeroed DirectoryEntry
+		_m.Added = _zeroed
+	case 4:
+		var _zeroed string
+		_m.Removed = _zeroed
+	default:
+		var _zeroed interface{}
+		_m.I_unknownData = _zeroed
+	}
+}
+
 func (_m *DirectoryWatchedEvent) Which() I_directoryWatchedEventTag {
 	switch _m.I_directoryWatchedEventTag {
 	case 1:
@@ -2543,6 +2659,7 @@ func (_m *DirectoryWatchedEvent) Ordinal() uint64 {
 }
 
 func (_m *DirectoryWatchedEvent) SetExisting(existing DirectoryEntry) {
+	_m.reset()
 	_m.I_directoryWatchedEventTag = DirectoryWatchedEventExisting
 	_m.Existing = existing
 }
@@ -2554,6 +2671,7 @@ func DirectoryWatchedEventWithExisting(existing DirectoryEntry) DirectoryWatched
 }
 
 func (_m *DirectoryWatchedEvent) SetIdle(idle IdleEvent) {
+	_m.reset()
 	_m.I_directoryWatchedEventTag = DirectoryWatchedEventIdle
 	_m.Idle = idle
 }
@@ -2565,6 +2683,7 @@ func DirectoryWatchedEventWithIdle(idle IdleEvent) DirectoryWatchedEvent {
 }
 
 func (_m *DirectoryWatchedEvent) SetAdded(added DirectoryEntry) {
+	_m.reset()
 	_m.I_directoryWatchedEventTag = DirectoryWatchedEventAdded
 	_m.Added = added
 }
@@ -2576,6 +2695,7 @@ func DirectoryWatchedEventWithAdded(added DirectoryEntry) DirectoryWatchedEvent 
 }
 
 func (_m *DirectoryWatchedEvent) SetRemoved(removed string) {
+	_m.reset()
 	_m.I_directoryWatchedEventTag = DirectoryWatchedEventRemoved
 	_m.Removed = removed
 }
@@ -2602,6 +2722,17 @@ type FileSeekResult struct {
 	Err                 int32            `fidl_ordinal:"2"`
 }
 
+func (_m *FileSeekResult) reset() {
+	switch _m.I_fileSeekResultTag {
+	case 1:
+		var _zeroed FileSeekResponse
+		_m.Response = _zeroed
+	case 2:
+		var _zeroed int32
+		_m.Err = _zeroed
+	}
+}
+
 func (_m *FileSeekResult) Which() I_fileSeekResultTag {
 	return _m.I_fileSeekResultTag
 }
@@ -2611,6 +2742,7 @@ func (_m *FileSeekResult) Ordinal() uint64 {
 }
 
 func (_m *FileSeekResult) SetResponse(response FileSeekResponse) {
+	_m.reset()
 	_m.I_fileSeekResultTag = FileSeekResultResponse
 	_m.Response = response
 }
@@ -2622,6 +2754,7 @@ func FileSeekResultWithResponse(response FileSeekResponse) FileSeekResult {
 }
 
 func (_m *FileSeekResult) SetErr(err int32) {
+	_m.reset()
 	_m.I_fileSeekResultTag = FileSeekResultErr
 	_m.Err = err
 }
@@ -2645,6 +2778,17 @@ type FileReadResult struct {
 	Err                 int32            `fidl_ordinal:"2"`
 }
 
+func (_m *FileReadResult) reset() {
+	switch _m.I_fileReadResultTag {
+	case 1:
+		var _zeroed FileReadResponse
+		_m.Response = _zeroed
+	case 2:
+		var _zeroed int32
+		_m.Err = _zeroed
+	}
+}
+
 func (_m *FileReadResult) Which() I_fileReadResultTag {
 	return _m.I_fileReadResultTag
 }
@@ -2654,6 +2798,7 @@ func (_m *FileReadResult) Ordinal() uint64 {
 }
 
 func (_m *FileReadResult) SetResponse(response FileReadResponse) {
+	_m.reset()
 	_m.I_fileReadResultTag = FileReadResultResponse
 	_m.Response = response
 }
@@ -2665,6 +2810,7 @@ func FileReadResultWithResponse(response FileReadResponse) FileReadResult {
 }
 
 func (_m *FileReadResult) SetErr(err int32) {
+	_m.reset()
 	_m.I_fileReadResultTag = FileReadResultErr
 	_m.Err = err
 }
@@ -2688,6 +2834,17 @@ type FileWriteResult struct {
 	Err                  int32             `fidl_ordinal:"2"`
 }
 
+func (_m *FileWriteResult) reset() {
+	switch _m.I_fileWriteResultTag {
+	case 1:
+		var _zeroed FileWriteResponse
+		_m.Response = _zeroed
+	case 2:
+		var _zeroed int32
+		_m.Err = _zeroed
+	}
+}
+
 func (_m *FileWriteResult) Which() I_fileWriteResultTag {
 	return _m.I_fileWriteResultTag
 }
@@ -2697,6 +2854,7 @@ func (_m *FileWriteResult) Ordinal() uint64 {
 }
 
 func (_m *FileWriteResult) SetResponse(response FileWriteResponse) {
+	_m.reset()
 	_m.I_fileWriteResultTag = FileWriteResultResponse
 	_m.Response = response
 }
@@ -2708,6 +2866,7 @@ func FileWriteResultWithResponse(response FileWriteResponse) FileWriteResult {
 }
 
 func (_m *FileWriteResult) SetErr(err int32) {
+	_m.reset()
 	_m.I_fileWriteResultTag = FileWriteResultErr
 	_m.Err = err
 }
@@ -2731,6 +2890,17 @@ type FileReadAtResult struct {
 	Err                   int32              `fidl_ordinal:"2"`
 }
 
+func (_m *FileReadAtResult) reset() {
+	switch _m.I_fileReadAtResultTag {
+	case 1:
+		var _zeroed FileReadAtResponse
+		_m.Response = _zeroed
+	case 2:
+		var _zeroed int32
+		_m.Err = _zeroed
+	}
+}
+
 func (_m *FileReadAtResult) Which() I_fileReadAtResultTag {
 	return _m.I_fileReadAtResultTag
 }
@@ -2740,6 +2910,7 @@ func (_m *FileReadAtResult) Ordinal() uint64 {
 }
 
 func (_m *FileReadAtResult) SetResponse(response FileReadAtResponse) {
+	_m.reset()
 	_m.I_fileReadAtResultTag = FileReadAtResultResponse
 	_m.Response = response
 }
@@ -2751,6 +2922,7 @@ func FileReadAtResultWithResponse(response FileReadAtResponse) FileReadAtResult 
 }
 
 func (_m *FileReadAtResult) SetErr(err int32) {
+	_m.reset()
 	_m.I_fileReadAtResultTag = FileReadAtResultErr
 	_m.Err = err
 }
@@ -2774,6 +2946,17 @@ type FileWriteAtResult struct {
 	Err                    int32               `fidl_ordinal:"2"`
 }
 
+func (_m *FileWriteAtResult) reset() {
+	switch _m.I_fileWriteAtResultTag {
+	case 1:
+		var _zeroed FileWriteAtResponse
+		_m.Response = _zeroed
+	case 2:
+		var _zeroed int32
+		_m.Err = _zeroed
+	}
+}
+
 func (_m *FileWriteAtResult) Which() I_fileWriteAtResultTag {
 	return _m.I_fileWriteAtResultTag
 }
@@ -2783,6 +2966,7 @@ func (_m *FileWriteAtResult) Ordinal() uint64 {
 }
 
 func (_m *FileWriteAtResult) SetResponse(response FileWriteAtResponse) {
+	_m.reset()
 	_m.I_fileWriteAtResultTag = FileWriteAtResultResponse
 	_m.Response = response
 }
@@ -2794,6 +2978,7 @@ func FileWriteAtResultWithResponse(response FileWriteAtResponse) FileWriteAtResu
 }
 
 func (_m *FileWriteAtResult) SetErr(err int32) {
+	_m.reset()
 	_m.I_fileWriteAtResultTag = FileWriteAtResultErr
 	_m.Err = err
 }
@@ -2817,6 +3002,17 @@ type FileResizeResult struct {
 	Err                   int32              `fidl_ordinal:"2"`
 }
 
+func (_m *FileResizeResult) reset() {
+	switch _m.I_fileResizeResultTag {
+	case 1:
+		var _zeroed FileResizeResponse
+		_m.Response = _zeroed
+	case 2:
+		var _zeroed int32
+		_m.Err = _zeroed
+	}
+}
+
 func (_m *FileResizeResult) Which() I_fileResizeResultTag {
 	return _m.I_fileResizeResultTag
 }
@@ -2826,6 +3022,7 @@ func (_m *FileResizeResult) Ordinal() uint64 {
 }
 
 func (_m *FileResizeResult) SetResponse(response FileResizeResponse) {
+	_m.reset()
 	_m.I_fileResizeResultTag = FileResizeResultResponse
 	_m.Response = response
 }
@@ -2837,6 +3034,7 @@ func FileResizeResultWithResponse(response FileResizeResponse) FileResizeResult 
 }
 
 func (_m *FileResizeResult) SetErr(err int32) {
+	_m.reset()
 	_m.I_fileResizeResultTag = FileResizeResultErr
 	_m.Err = err
 }
@@ -2860,6 +3058,17 @@ type FileGetMemRangeResult struct {
 	Err                        int32                   `fidl_ordinal:"2"`
 }
 
+func (_m *FileGetMemRangeResult) reset() {
+	switch _m.I_fileGetMemRangeResultTag {
+	case 1:
+		var _zeroed FileGetMemRangeResponse
+		_m.Response = _zeroed
+	case 2:
+		var _zeroed int32
+		_m.Err = _zeroed
+	}
+}
+
 func (_m *FileGetMemRangeResult) Which() I_fileGetMemRangeResultTag {
 	return _m.I_fileGetMemRangeResultTag
 }
@@ -2869,6 +3078,7 @@ func (_m *FileGetMemRangeResult) Ordinal() uint64 {
 }
 
 func (_m *FileGetMemRangeResult) SetResponse(response FileGetMemRangeResponse) {
+	_m.reset()
 	_m.I_fileGetMemRangeResultTag = FileGetMemRangeResultResponse
 	_m.Response = response
 }
@@ -2880,6 +3090,7 @@ func FileGetMemRangeResultWithResponse(response FileGetMemRangeResponse) FileGet
 }
 
 func (_m *FileGetMemRangeResult) SetErr(err int32) {
+	_m.reset()
 	_m.I_fileGetMemRangeResultTag = FileGetMemRangeResultErr
 	_m.Err = err
 }
@@ -2903,6 +3114,17 @@ type AdvisoryLockingAdvisoryLockResult struct {
 	Err                                    int32                               `fidl_ordinal:"2"`
 }
 
+func (_m *AdvisoryLockingAdvisoryLockResult) reset() {
+	switch _m.I_advisoryLockingAdvisoryLockResultTag {
+	case 1:
+		var _zeroed AdvisoryLockingAdvisoryLockResponse
+		_m.Response = _zeroed
+	case 2:
+		var _zeroed int32
+		_m.Err = _zeroed
+	}
+}
+
 func (_m *AdvisoryLockingAdvisoryLockResult) Which() I_advisoryLockingAdvisoryLockResultTag {
 	return _m.I_advisoryLockingAdvisoryLockResultTag
 }
@@ -2912,6 +3134,7 @@ func (_m *AdvisoryLockingAdvisoryLockResult) Ordinal() uint64 {
 }
 
 func (_m *AdvisoryLockingAdvisoryLockResult) SetResponse(response AdvisoryLockingAdvisoryLockResponse) {
+	_m.reset()
 	_m.I_advisoryLockingAdvisoryLockResultTag = AdvisoryLockingAdvisoryLockResultResponse
 	_m.Response = response
 }
@@ -2923,6 +3146,7 @@ func AdvisoryLockingAdvisoryLockResultWithResponse(response AdvisoryLockingAdvis
 }
 
 func (_m *AdvisoryLockingAdvisoryLockResult) SetErr(err int32) {
+	_m.reset()
 	_m.I_advisoryLockingAdvisoryLockResultTag = AdvisoryLockingAdvisoryLockResultErr
 	_m.Err = err
 }
@@ -2946,6 +3170,17 @@ type NodeGetTokenResult struct {
 	Err                     int32                `fidl_ordinal:"2"`
 }
 
+func (_m *NodeGetTokenResult) reset() {
+	switch _m.I_nodeGetTokenResultTag {
+	case 1:
+		var _zeroed NodeGetTokenResponse
+		_m.Response = _zeroed
+	case 2:
+		var _zeroed int32
+		_m.Err = _zeroed
+	}
+}
+
 func (_m *NodeGetTokenResult) Which() I_nodeGetTokenResultTag {
 	return _m.I_nodeGetTokenResultTag
 }
@@ -2955,6 +3190,7 @@ func (_m *NodeGetTokenResult) Ordinal() uint64 {
 }
 
 func (_m *NodeGetTokenResult) SetResponse(response NodeGetTokenResponse) {
+	_m.reset()
 	_m.I_nodeGetTokenResultTag = NodeGetTokenResultResponse
 	_m.Response = response
 }
@@ -2966,6 +3202,7 @@ func NodeGetTokenResultWithResponse(response NodeGetTokenResponse) NodeGetTokenR
 }
 
 func (_m *NodeGetTokenResult) SetErr(err int32) {
+	_m.reset()
 	_m.I_nodeGetTokenResultTag = NodeGetTokenResultErr
 	_m.Err = err
 }
@@ -2989,6 +3226,17 @@ type NodeGetAttributesResult struct {
 	Err                          int32                     `fidl_ordinal:"2"`
 }
 
+func (_m *NodeGetAttributesResult) reset() {
+	switch _m.I_nodeGetAttributesResultTag {
+	case 1:
+		var _zeroed NodeGetAttributesResponse
+		_m.Response = _zeroed
+	case 2:
+		var _zeroed int32
+		_m.Err = _zeroed
+	}
+}
+
 func (_m *NodeGetAttributesResult) Which() I_nodeGetAttributesResultTag {
 	return _m.I_nodeGetAttributesResultTag
 }
@@ -2998,6 +3246,7 @@ func (_m *NodeGetAttributesResult) Ordinal() uint64 {
 }
 
 func (_m *NodeGetAttributesResult) SetResponse(response NodeGetAttributesResponse) {
+	_m.reset()
 	_m.I_nodeGetAttributesResultTag = NodeGetAttributesResultResponse
 	_m.Response = response
 }
@@ -3009,6 +3258,7 @@ func NodeGetAttributesResultWithResponse(response NodeGetAttributesResponse) Nod
 }
 
 func (_m *NodeGetAttributesResult) SetErr(err int32) {
+	_m.reset()
 	_m.I_nodeGetAttributesResultTag = NodeGetAttributesResultErr
 	_m.Err = err
 }
@@ -3032,6 +3282,17 @@ type NodeUpdateAttributesResult struct {
 	Err                             int32                        `fidl_ordinal:"2"`
 }
 
+func (_m *NodeUpdateAttributesResult) reset() {
+	switch _m.I_nodeUpdateAttributesResultTag {
+	case 1:
+		var _zeroed NodeUpdateAttributesResponse
+		_m.Response = _zeroed
+	case 2:
+		var _zeroed int32
+		_m.Err = _zeroed
+	}
+}
+
 func (_m *NodeUpdateAttributesResult) Which() I_nodeUpdateAttributesResultTag {
 	return _m.I_nodeUpdateAttributesResultTag
 }
@@ -3041,6 +3302,7 @@ func (_m *NodeUpdateAttributesResult) Ordinal() uint64 {
 }
 
 func (_m *NodeUpdateAttributesResult) SetResponse(response NodeUpdateAttributesResponse) {
+	_m.reset()
 	_m.I_nodeUpdateAttributesResultTag = NodeUpdateAttributesResultResponse
 	_m.Response = response
 }
@@ -3052,6 +3314,7 @@ func NodeUpdateAttributesResultWithResponse(response NodeUpdateAttributesRespons
 }
 
 func (_m *NodeUpdateAttributesResult) SetErr(err int32) {
+	_m.reset()
 	_m.I_nodeUpdateAttributesResultTag = NodeUpdateAttributesResultErr
 	_m.Err = err
 }
@@ -3075,6 +3338,17 @@ type NodeSyncResult struct {
 	Err                 int32            `fidl_ordinal:"2"`
 }
 
+func (_m *NodeSyncResult) reset() {
+	switch _m.I_nodeSyncResultTag {
+	case 1:
+		var _zeroed NodeSyncResponse
+		_m.Response = _zeroed
+	case 2:
+		var _zeroed int32
+		_m.Err = _zeroed
+	}
+}
+
 func (_m *NodeSyncResult) Which() I_nodeSyncResultTag {
 	return _m.I_nodeSyncResultTag
 }
@@ -3084,6 +3358,7 @@ func (_m *NodeSyncResult) Ordinal() uint64 {
 }
 
 func (_m *NodeSyncResult) SetResponse(response NodeSyncResponse) {
+	_m.reset()
 	_m.I_nodeSyncResultTag = NodeSyncResultResponse
 	_m.Response = response
 }
@@ -3095,6 +3370,7 @@ func NodeSyncResultWithResponse(response NodeSyncResponse) NodeSyncResult {
 }
 
 func (_m *NodeSyncResult) SetErr(err int32) {
+	_m.reset()
 	_m.I_nodeSyncResultTag = NodeSyncResultErr
 	_m.Err = err
 }
