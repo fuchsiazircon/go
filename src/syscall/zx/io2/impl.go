@@ -2194,6 +2194,39 @@ type Representation struct {
 	Tty      TtyInfo      `fidl_ordinal:"9"`
 }
 
+var I_representationTag_zeroed = Representation{}
+
+// reset zeroes out all existing variant data, but does not clear the tag value.
+// This method is meant to be used internally by Set...()-like methods to
+// "reset" the union container back to a fully zeroed state before setting a new
+// variant. Failing to do this will result in newly constructed unions and
+// modified-in-place unions with ostensibly the same variant to fail equality
+// checks.
+func (_m *Representation) reset() {
+	switch _m.I_representationTag {
+	case 1:
+		_m.Connector = I_representationTag_zeroed.Connector
+	case 2:
+		_m.Directory = I_representationTag_zeroed.Directory
+	case 3:
+		_m.File = I_representationTag_zeroed.File
+	case 4:
+		_m.Memory = I_representationTag_zeroed.Memory
+	case 5:
+		_m.PosixSocket = I_representationTag_zeroed.PosixSocket
+	case 6:
+		_m.Pipe = I_representationTag_zeroed.Pipe
+	case 7:
+		_m.Debuglog = I_representationTag_zeroed.Debuglog
+	case 8:
+		_m.Device = I_representationTag_zeroed.Device
+	case 9:
+		_m.Tty = I_representationTag_zeroed.Tty
+	default:
+		_m.I_unknownData = I_representationTag_zeroed.I_unknownData
+	}
+}
+
 func (_m *Representation) Which() I_representationTag {
 	switch _m.I_representationTag {
 	case 1:
@@ -2224,6 +2257,7 @@ func (_m *Representation) Ordinal() uint64 {
 }
 
 func (_m *Representation) SetConnector(connector ConnectorInfo) {
+	_m.reset()
 	_m.I_representationTag = RepresentationConnector
 	_m.Connector = connector
 }
@@ -2235,6 +2269,7 @@ func RepresentationWithConnector(connector ConnectorInfo) Representation {
 }
 
 func (_m *Representation) SetDirectory(directory DirectoryInfo) {
+	_m.reset()
 	_m.I_representationTag = RepresentationDirectory
 	_m.Directory = directory
 }
@@ -2246,6 +2281,7 @@ func RepresentationWithDirectory(directory DirectoryInfo) Representation {
 }
 
 func (_m *Representation) SetFile(file FileInfo) {
+	_m.reset()
 	_m.I_representationTag = RepresentationFile
 	_m.File = file
 }
@@ -2257,6 +2293,7 @@ func RepresentationWithFile(file FileInfo) Representation {
 }
 
 func (_m *Representation) SetMemory(memory MemoryInfo) {
+	_m.reset()
 	_m.I_representationTag = RepresentationMemory
 	_m.Memory = memory
 }
@@ -2268,6 +2305,7 @@ func RepresentationWithMemory(memory MemoryInfo) Representation {
 }
 
 func (_m *Representation) SetPosixSocket(posixSocket PosixSocketInfo) {
+	_m.reset()
 	_m.I_representationTag = RepresentationPosixSocket
 	_m.PosixSocket = posixSocket
 }
@@ -2279,6 +2317,7 @@ func RepresentationWithPosixSocket(posixSocket PosixSocketInfo) Representation {
 }
 
 func (_m *Representation) SetPipe(pipe PipeInfo) {
+	_m.reset()
 	_m.I_representationTag = RepresentationPipe
 	_m.Pipe = pipe
 }
@@ -2290,6 +2329,7 @@ func RepresentationWithPipe(pipe PipeInfo) Representation {
 }
 
 func (_m *Representation) SetDebuglog(debuglog DebuglogInfo) {
+	_m.reset()
 	_m.I_representationTag = RepresentationDebuglog
 	_m.Debuglog = debuglog
 }
@@ -2301,6 +2341,7 @@ func RepresentationWithDebuglog(debuglog DebuglogInfo) Representation {
 }
 
 func (_m *Representation) SetDevice(device DeviceInfo) {
+	_m.reset()
 	_m.I_representationTag = RepresentationDevice
 	_m.Device = device
 }
@@ -2312,6 +2353,7 @@ func RepresentationWithDevice(device DeviceInfo) Representation {
 }
 
 func (_m *Representation) SetTty(tty TtyInfo) {
+	_m.reset()
 	_m.I_representationTag = RepresentationTty
 	_m.Tty = tty
 }
@@ -2338,6 +2380,23 @@ type DirectoryUnlinkResult struct {
 	Err                        int32                   `fidl_ordinal:"2"`
 }
 
+var I_directoryUnlinkResultTag_zeroed = DirectoryUnlinkResult{}
+
+// reset zeroes out all existing variant data, but does not clear the tag value.
+// This method is meant to be used internally by Set...()-like methods to
+// "reset" the union container back to a fully zeroed state before setting a new
+// variant. Failing to do this will result in newly constructed unions and
+// modified-in-place unions with ostensibly the same variant to fail equality
+// checks.
+func (_m *DirectoryUnlinkResult) reset() {
+	switch _m.I_directoryUnlinkResultTag {
+	case 1:
+		_m.Response = I_directoryUnlinkResultTag_zeroed.Response
+	case 2:
+		_m.Err = I_directoryUnlinkResultTag_zeroed.Err
+	}
+}
+
 func (_m *DirectoryUnlinkResult) Which() I_directoryUnlinkResultTag {
 	return _m.I_directoryUnlinkResultTag
 }
@@ -2347,6 +2406,7 @@ func (_m *DirectoryUnlinkResult) Ordinal() uint64 {
 }
 
 func (_m *DirectoryUnlinkResult) SetResponse(response DirectoryUnlinkResponse) {
+	_m.reset()
 	_m.I_directoryUnlinkResultTag = DirectoryUnlinkResultResponse
 	_m.Response = response
 }
@@ -2358,6 +2418,7 @@ func DirectoryUnlinkResultWithResponse(response DirectoryUnlinkResponse) Directo
 }
 
 func (_m *DirectoryUnlinkResult) SetErr(err int32) {
+	_m.reset()
 	_m.I_directoryUnlinkResultTag = DirectoryUnlinkResultErr
 	_m.Err = err
 }
@@ -2381,6 +2442,23 @@ type DirectoryRenameResult struct {
 	Err                        int32                   `fidl_ordinal:"2"`
 }
 
+var I_directoryRenameResultTag_zeroed = DirectoryRenameResult{}
+
+// reset zeroes out all existing variant data, but does not clear the tag value.
+// This method is meant to be used internally by Set...()-like methods to
+// "reset" the union container back to a fully zeroed state before setting a new
+// variant. Failing to do this will result in newly constructed unions and
+// modified-in-place unions with ostensibly the same variant to fail equality
+// checks.
+func (_m *DirectoryRenameResult) reset() {
+	switch _m.I_directoryRenameResultTag {
+	case 1:
+		_m.Response = I_directoryRenameResultTag_zeroed.Response
+	case 2:
+		_m.Err = I_directoryRenameResultTag_zeroed.Err
+	}
+}
+
 func (_m *DirectoryRenameResult) Which() I_directoryRenameResultTag {
 	return _m.I_directoryRenameResultTag
 }
@@ -2390,6 +2468,7 @@ func (_m *DirectoryRenameResult) Ordinal() uint64 {
 }
 
 func (_m *DirectoryRenameResult) SetResponse(response DirectoryRenameResponse) {
+	_m.reset()
 	_m.I_directoryRenameResultTag = DirectoryRenameResultResponse
 	_m.Response = response
 }
@@ -2401,6 +2480,7 @@ func DirectoryRenameResultWithResponse(response DirectoryRenameResponse) Directo
 }
 
 func (_m *DirectoryRenameResult) SetErr(err int32) {
+	_m.reset()
 	_m.I_directoryRenameResultTag = DirectoryRenameResultErr
 	_m.Err = err
 }
@@ -2424,6 +2504,23 @@ type DirectoryLinkResult struct {
 	Err                      int32                 `fidl_ordinal:"2"`
 }
 
+var I_directoryLinkResultTag_zeroed = DirectoryLinkResult{}
+
+// reset zeroes out all existing variant data, but does not clear the tag value.
+// This method is meant to be used internally by Set...()-like methods to
+// "reset" the union container back to a fully zeroed state before setting a new
+// variant. Failing to do this will result in newly constructed unions and
+// modified-in-place unions with ostensibly the same variant to fail equality
+// checks.
+func (_m *DirectoryLinkResult) reset() {
+	switch _m.I_directoryLinkResultTag {
+	case 1:
+		_m.Response = I_directoryLinkResultTag_zeroed.Response
+	case 2:
+		_m.Err = I_directoryLinkResultTag_zeroed.Err
+	}
+}
+
 func (_m *DirectoryLinkResult) Which() I_directoryLinkResultTag {
 	return _m.I_directoryLinkResultTag
 }
@@ -2433,6 +2530,7 @@ func (_m *DirectoryLinkResult) Ordinal() uint64 {
 }
 
 func (_m *DirectoryLinkResult) SetResponse(response DirectoryLinkResponse) {
+	_m.reset()
 	_m.I_directoryLinkResultTag = DirectoryLinkResultResponse
 	_m.Response = response
 }
@@ -2444,6 +2542,7 @@ func DirectoryLinkResultWithResponse(response DirectoryLinkResponse) DirectoryLi
 }
 
 func (_m *DirectoryLinkResult) SetErr(err int32) {
+	_m.reset()
 	_m.I_directoryLinkResultTag = DirectoryLinkResultErr
 	_m.Err = err
 }
@@ -2467,6 +2566,23 @@ type DirectoryIteratorGetNextResult struct {
 	Err                                 int32                            `fidl_ordinal:"2"`
 }
 
+var I_directoryIteratorGetNextResultTag_zeroed = DirectoryIteratorGetNextResult{}
+
+// reset zeroes out all existing variant data, but does not clear the tag value.
+// This method is meant to be used internally by Set...()-like methods to
+// "reset" the union container back to a fully zeroed state before setting a new
+// variant. Failing to do this will result in newly constructed unions and
+// modified-in-place unions with ostensibly the same variant to fail equality
+// checks.
+func (_m *DirectoryIteratorGetNextResult) reset() {
+	switch _m.I_directoryIteratorGetNextResultTag {
+	case 1:
+		_m.Response = I_directoryIteratorGetNextResultTag_zeroed.Response
+	case 2:
+		_m.Err = I_directoryIteratorGetNextResultTag_zeroed.Err
+	}
+}
+
 func (_m *DirectoryIteratorGetNextResult) Which() I_directoryIteratorGetNextResultTag {
 	return _m.I_directoryIteratorGetNextResultTag
 }
@@ -2476,6 +2592,7 @@ func (_m *DirectoryIteratorGetNextResult) Ordinal() uint64 {
 }
 
 func (_m *DirectoryIteratorGetNextResult) SetResponse(response DirectoryIteratorGetNextResponse) {
+	_m.reset()
 	_m.I_directoryIteratorGetNextResultTag = DirectoryIteratorGetNextResultResponse
 	_m.Response = response
 }
@@ -2487,6 +2604,7 @@ func DirectoryIteratorGetNextResultWithResponse(response DirectoryIteratorGetNex
 }
 
 func (_m *DirectoryIteratorGetNextResult) SetErr(err int32) {
+	_m.reset()
 	_m.I_directoryIteratorGetNextResultTag = DirectoryIteratorGetNextResultErr
 	_m.Err = err
 }
@@ -2523,6 +2641,29 @@ type DirectoryWatchedEvent struct {
 	Removed string `fidl_bounds:"255" fidl_ordinal:"4"`
 }
 
+var I_directoryWatchedEventTag_zeroed = DirectoryWatchedEvent{}
+
+// reset zeroes out all existing variant data, but does not clear the tag value.
+// This method is meant to be used internally by Set...()-like methods to
+// "reset" the union container back to a fully zeroed state before setting a new
+// variant. Failing to do this will result in newly constructed unions and
+// modified-in-place unions with ostensibly the same variant to fail equality
+// checks.
+func (_m *DirectoryWatchedEvent) reset() {
+	switch _m.I_directoryWatchedEventTag {
+	case 1:
+		_m.Existing = I_directoryWatchedEventTag_zeroed.Existing
+	case 2:
+		_m.Idle = I_directoryWatchedEventTag_zeroed.Idle
+	case 3:
+		_m.Added = I_directoryWatchedEventTag_zeroed.Added
+	case 4:
+		_m.Removed = I_directoryWatchedEventTag_zeroed.Removed
+	default:
+		_m.I_unknownData = I_directoryWatchedEventTag_zeroed.I_unknownData
+	}
+}
+
 func (_m *DirectoryWatchedEvent) Which() I_directoryWatchedEventTag {
 	switch _m.I_directoryWatchedEventTag {
 	case 1:
@@ -2543,6 +2684,7 @@ func (_m *DirectoryWatchedEvent) Ordinal() uint64 {
 }
 
 func (_m *DirectoryWatchedEvent) SetExisting(existing DirectoryEntry) {
+	_m.reset()
 	_m.I_directoryWatchedEventTag = DirectoryWatchedEventExisting
 	_m.Existing = existing
 }
@@ -2554,6 +2696,7 @@ func DirectoryWatchedEventWithExisting(existing DirectoryEntry) DirectoryWatched
 }
 
 func (_m *DirectoryWatchedEvent) SetIdle(idle IdleEvent) {
+	_m.reset()
 	_m.I_directoryWatchedEventTag = DirectoryWatchedEventIdle
 	_m.Idle = idle
 }
@@ -2565,6 +2708,7 @@ func DirectoryWatchedEventWithIdle(idle IdleEvent) DirectoryWatchedEvent {
 }
 
 func (_m *DirectoryWatchedEvent) SetAdded(added DirectoryEntry) {
+	_m.reset()
 	_m.I_directoryWatchedEventTag = DirectoryWatchedEventAdded
 	_m.Added = added
 }
@@ -2576,6 +2720,7 @@ func DirectoryWatchedEventWithAdded(added DirectoryEntry) DirectoryWatchedEvent 
 }
 
 func (_m *DirectoryWatchedEvent) SetRemoved(removed string) {
+	_m.reset()
 	_m.I_directoryWatchedEventTag = DirectoryWatchedEventRemoved
 	_m.Removed = removed
 }
@@ -2602,6 +2747,23 @@ type FileSeekResult struct {
 	Err                 int32            `fidl_ordinal:"2"`
 }
 
+var I_fileSeekResultTag_zeroed = FileSeekResult{}
+
+// reset zeroes out all existing variant data, but does not clear the tag value.
+// This method is meant to be used internally by Set...()-like methods to
+// "reset" the union container back to a fully zeroed state before setting a new
+// variant. Failing to do this will result in newly constructed unions and
+// modified-in-place unions with ostensibly the same variant to fail equality
+// checks.
+func (_m *FileSeekResult) reset() {
+	switch _m.I_fileSeekResultTag {
+	case 1:
+		_m.Response = I_fileSeekResultTag_zeroed.Response
+	case 2:
+		_m.Err = I_fileSeekResultTag_zeroed.Err
+	}
+}
+
 func (_m *FileSeekResult) Which() I_fileSeekResultTag {
 	return _m.I_fileSeekResultTag
 }
@@ -2611,6 +2773,7 @@ func (_m *FileSeekResult) Ordinal() uint64 {
 }
 
 func (_m *FileSeekResult) SetResponse(response FileSeekResponse) {
+	_m.reset()
 	_m.I_fileSeekResultTag = FileSeekResultResponse
 	_m.Response = response
 }
@@ -2622,6 +2785,7 @@ func FileSeekResultWithResponse(response FileSeekResponse) FileSeekResult {
 }
 
 func (_m *FileSeekResult) SetErr(err int32) {
+	_m.reset()
 	_m.I_fileSeekResultTag = FileSeekResultErr
 	_m.Err = err
 }
@@ -2645,6 +2809,23 @@ type FileReadResult struct {
 	Err                 int32            `fidl_ordinal:"2"`
 }
 
+var I_fileReadResultTag_zeroed = FileReadResult{}
+
+// reset zeroes out all existing variant data, but does not clear the tag value.
+// This method is meant to be used internally by Set...()-like methods to
+// "reset" the union container back to a fully zeroed state before setting a new
+// variant. Failing to do this will result in newly constructed unions and
+// modified-in-place unions with ostensibly the same variant to fail equality
+// checks.
+func (_m *FileReadResult) reset() {
+	switch _m.I_fileReadResultTag {
+	case 1:
+		_m.Response = I_fileReadResultTag_zeroed.Response
+	case 2:
+		_m.Err = I_fileReadResultTag_zeroed.Err
+	}
+}
+
 func (_m *FileReadResult) Which() I_fileReadResultTag {
 	return _m.I_fileReadResultTag
 }
@@ -2654,6 +2835,7 @@ func (_m *FileReadResult) Ordinal() uint64 {
 }
 
 func (_m *FileReadResult) SetResponse(response FileReadResponse) {
+	_m.reset()
 	_m.I_fileReadResultTag = FileReadResultResponse
 	_m.Response = response
 }
@@ -2665,6 +2847,7 @@ func FileReadResultWithResponse(response FileReadResponse) FileReadResult {
 }
 
 func (_m *FileReadResult) SetErr(err int32) {
+	_m.reset()
 	_m.I_fileReadResultTag = FileReadResultErr
 	_m.Err = err
 }
@@ -2688,6 +2871,23 @@ type FileWriteResult struct {
 	Err                  int32             `fidl_ordinal:"2"`
 }
 
+var I_fileWriteResultTag_zeroed = FileWriteResult{}
+
+// reset zeroes out all existing variant data, but does not clear the tag value.
+// This method is meant to be used internally by Set...()-like methods to
+// "reset" the union container back to a fully zeroed state before setting a new
+// variant. Failing to do this will result in newly constructed unions and
+// modified-in-place unions with ostensibly the same variant to fail equality
+// checks.
+func (_m *FileWriteResult) reset() {
+	switch _m.I_fileWriteResultTag {
+	case 1:
+		_m.Response = I_fileWriteResultTag_zeroed.Response
+	case 2:
+		_m.Err = I_fileWriteResultTag_zeroed.Err
+	}
+}
+
 func (_m *FileWriteResult) Which() I_fileWriteResultTag {
 	return _m.I_fileWriteResultTag
 }
@@ -2697,6 +2897,7 @@ func (_m *FileWriteResult) Ordinal() uint64 {
 }
 
 func (_m *FileWriteResult) SetResponse(response FileWriteResponse) {
+	_m.reset()
 	_m.I_fileWriteResultTag = FileWriteResultResponse
 	_m.Response = response
 }
@@ -2708,6 +2909,7 @@ func FileWriteResultWithResponse(response FileWriteResponse) FileWriteResult {
 }
 
 func (_m *FileWriteResult) SetErr(err int32) {
+	_m.reset()
 	_m.I_fileWriteResultTag = FileWriteResultErr
 	_m.Err = err
 }
@@ -2731,6 +2933,23 @@ type FileReadAtResult struct {
 	Err                   int32              `fidl_ordinal:"2"`
 }
 
+var I_fileReadAtResultTag_zeroed = FileReadAtResult{}
+
+// reset zeroes out all existing variant data, but does not clear the tag value.
+// This method is meant to be used internally by Set...()-like methods to
+// "reset" the union container back to a fully zeroed state before setting a new
+// variant. Failing to do this will result in newly constructed unions and
+// modified-in-place unions with ostensibly the same variant to fail equality
+// checks.
+func (_m *FileReadAtResult) reset() {
+	switch _m.I_fileReadAtResultTag {
+	case 1:
+		_m.Response = I_fileReadAtResultTag_zeroed.Response
+	case 2:
+		_m.Err = I_fileReadAtResultTag_zeroed.Err
+	}
+}
+
 func (_m *FileReadAtResult) Which() I_fileReadAtResultTag {
 	return _m.I_fileReadAtResultTag
 }
@@ -2740,6 +2959,7 @@ func (_m *FileReadAtResult) Ordinal() uint64 {
 }
 
 func (_m *FileReadAtResult) SetResponse(response FileReadAtResponse) {
+	_m.reset()
 	_m.I_fileReadAtResultTag = FileReadAtResultResponse
 	_m.Response = response
 }
@@ -2751,6 +2971,7 @@ func FileReadAtResultWithResponse(response FileReadAtResponse) FileReadAtResult 
 }
 
 func (_m *FileReadAtResult) SetErr(err int32) {
+	_m.reset()
 	_m.I_fileReadAtResultTag = FileReadAtResultErr
 	_m.Err = err
 }
@@ -2774,6 +2995,23 @@ type FileWriteAtResult struct {
 	Err                    int32               `fidl_ordinal:"2"`
 }
 
+var I_fileWriteAtResultTag_zeroed = FileWriteAtResult{}
+
+// reset zeroes out all existing variant data, but does not clear the tag value.
+// This method is meant to be used internally by Set...()-like methods to
+// "reset" the union container back to a fully zeroed state before setting a new
+// variant. Failing to do this will result in newly constructed unions and
+// modified-in-place unions with ostensibly the same variant to fail equality
+// checks.
+func (_m *FileWriteAtResult) reset() {
+	switch _m.I_fileWriteAtResultTag {
+	case 1:
+		_m.Response = I_fileWriteAtResultTag_zeroed.Response
+	case 2:
+		_m.Err = I_fileWriteAtResultTag_zeroed.Err
+	}
+}
+
 func (_m *FileWriteAtResult) Which() I_fileWriteAtResultTag {
 	return _m.I_fileWriteAtResultTag
 }
@@ -2783,6 +3021,7 @@ func (_m *FileWriteAtResult) Ordinal() uint64 {
 }
 
 func (_m *FileWriteAtResult) SetResponse(response FileWriteAtResponse) {
+	_m.reset()
 	_m.I_fileWriteAtResultTag = FileWriteAtResultResponse
 	_m.Response = response
 }
@@ -2794,6 +3033,7 @@ func FileWriteAtResultWithResponse(response FileWriteAtResponse) FileWriteAtResu
 }
 
 func (_m *FileWriteAtResult) SetErr(err int32) {
+	_m.reset()
 	_m.I_fileWriteAtResultTag = FileWriteAtResultErr
 	_m.Err = err
 }
@@ -2817,6 +3057,23 @@ type FileResizeResult struct {
 	Err                   int32              `fidl_ordinal:"2"`
 }
 
+var I_fileResizeResultTag_zeroed = FileResizeResult{}
+
+// reset zeroes out all existing variant data, but does not clear the tag value.
+// This method is meant to be used internally by Set...()-like methods to
+// "reset" the union container back to a fully zeroed state before setting a new
+// variant. Failing to do this will result in newly constructed unions and
+// modified-in-place unions with ostensibly the same variant to fail equality
+// checks.
+func (_m *FileResizeResult) reset() {
+	switch _m.I_fileResizeResultTag {
+	case 1:
+		_m.Response = I_fileResizeResultTag_zeroed.Response
+	case 2:
+		_m.Err = I_fileResizeResultTag_zeroed.Err
+	}
+}
+
 func (_m *FileResizeResult) Which() I_fileResizeResultTag {
 	return _m.I_fileResizeResultTag
 }
@@ -2826,6 +3083,7 @@ func (_m *FileResizeResult) Ordinal() uint64 {
 }
 
 func (_m *FileResizeResult) SetResponse(response FileResizeResponse) {
+	_m.reset()
 	_m.I_fileResizeResultTag = FileResizeResultResponse
 	_m.Response = response
 }
@@ -2837,6 +3095,7 @@ func FileResizeResultWithResponse(response FileResizeResponse) FileResizeResult 
 }
 
 func (_m *FileResizeResult) SetErr(err int32) {
+	_m.reset()
 	_m.I_fileResizeResultTag = FileResizeResultErr
 	_m.Err = err
 }
@@ -2860,6 +3119,23 @@ type FileGetMemRangeResult struct {
 	Err                        int32                   `fidl_ordinal:"2"`
 }
 
+var I_fileGetMemRangeResultTag_zeroed = FileGetMemRangeResult{}
+
+// reset zeroes out all existing variant data, but does not clear the tag value.
+// This method is meant to be used internally by Set...()-like methods to
+// "reset" the union container back to a fully zeroed state before setting a new
+// variant. Failing to do this will result in newly constructed unions and
+// modified-in-place unions with ostensibly the same variant to fail equality
+// checks.
+func (_m *FileGetMemRangeResult) reset() {
+	switch _m.I_fileGetMemRangeResultTag {
+	case 1:
+		_m.Response = I_fileGetMemRangeResultTag_zeroed.Response
+	case 2:
+		_m.Err = I_fileGetMemRangeResultTag_zeroed.Err
+	}
+}
+
 func (_m *FileGetMemRangeResult) Which() I_fileGetMemRangeResultTag {
 	return _m.I_fileGetMemRangeResultTag
 }
@@ -2869,6 +3145,7 @@ func (_m *FileGetMemRangeResult) Ordinal() uint64 {
 }
 
 func (_m *FileGetMemRangeResult) SetResponse(response FileGetMemRangeResponse) {
+	_m.reset()
 	_m.I_fileGetMemRangeResultTag = FileGetMemRangeResultResponse
 	_m.Response = response
 }
@@ -2880,6 +3157,7 @@ func FileGetMemRangeResultWithResponse(response FileGetMemRangeResponse) FileGet
 }
 
 func (_m *FileGetMemRangeResult) SetErr(err int32) {
+	_m.reset()
 	_m.I_fileGetMemRangeResultTag = FileGetMemRangeResultErr
 	_m.Err = err
 }
@@ -2903,6 +3181,23 @@ type AdvisoryLockingAdvisoryLockResult struct {
 	Err                                    int32                               `fidl_ordinal:"2"`
 }
 
+var I_advisoryLockingAdvisoryLockResultTag_zeroed = AdvisoryLockingAdvisoryLockResult{}
+
+// reset zeroes out all existing variant data, but does not clear the tag value.
+// This method is meant to be used internally by Set...()-like methods to
+// "reset" the union container back to a fully zeroed state before setting a new
+// variant. Failing to do this will result in newly constructed unions and
+// modified-in-place unions with ostensibly the same variant to fail equality
+// checks.
+func (_m *AdvisoryLockingAdvisoryLockResult) reset() {
+	switch _m.I_advisoryLockingAdvisoryLockResultTag {
+	case 1:
+		_m.Response = I_advisoryLockingAdvisoryLockResultTag_zeroed.Response
+	case 2:
+		_m.Err = I_advisoryLockingAdvisoryLockResultTag_zeroed.Err
+	}
+}
+
 func (_m *AdvisoryLockingAdvisoryLockResult) Which() I_advisoryLockingAdvisoryLockResultTag {
 	return _m.I_advisoryLockingAdvisoryLockResultTag
 }
@@ -2912,6 +3207,7 @@ func (_m *AdvisoryLockingAdvisoryLockResult) Ordinal() uint64 {
 }
 
 func (_m *AdvisoryLockingAdvisoryLockResult) SetResponse(response AdvisoryLockingAdvisoryLockResponse) {
+	_m.reset()
 	_m.I_advisoryLockingAdvisoryLockResultTag = AdvisoryLockingAdvisoryLockResultResponse
 	_m.Response = response
 }
@@ -2923,6 +3219,7 @@ func AdvisoryLockingAdvisoryLockResultWithResponse(response AdvisoryLockingAdvis
 }
 
 func (_m *AdvisoryLockingAdvisoryLockResult) SetErr(err int32) {
+	_m.reset()
 	_m.I_advisoryLockingAdvisoryLockResultTag = AdvisoryLockingAdvisoryLockResultErr
 	_m.Err = err
 }
@@ -2946,6 +3243,23 @@ type NodeGetTokenResult struct {
 	Err                     int32                `fidl_ordinal:"2"`
 }
 
+var I_nodeGetTokenResultTag_zeroed = NodeGetTokenResult{}
+
+// reset zeroes out all existing variant data, but does not clear the tag value.
+// This method is meant to be used internally by Set...()-like methods to
+// "reset" the union container back to a fully zeroed state before setting a new
+// variant. Failing to do this will result in newly constructed unions and
+// modified-in-place unions with ostensibly the same variant to fail equality
+// checks.
+func (_m *NodeGetTokenResult) reset() {
+	switch _m.I_nodeGetTokenResultTag {
+	case 1:
+		_m.Response = I_nodeGetTokenResultTag_zeroed.Response
+	case 2:
+		_m.Err = I_nodeGetTokenResultTag_zeroed.Err
+	}
+}
+
 func (_m *NodeGetTokenResult) Which() I_nodeGetTokenResultTag {
 	return _m.I_nodeGetTokenResultTag
 }
@@ -2955,6 +3269,7 @@ func (_m *NodeGetTokenResult) Ordinal() uint64 {
 }
 
 func (_m *NodeGetTokenResult) SetResponse(response NodeGetTokenResponse) {
+	_m.reset()
 	_m.I_nodeGetTokenResultTag = NodeGetTokenResultResponse
 	_m.Response = response
 }
@@ -2966,6 +3281,7 @@ func NodeGetTokenResultWithResponse(response NodeGetTokenResponse) NodeGetTokenR
 }
 
 func (_m *NodeGetTokenResult) SetErr(err int32) {
+	_m.reset()
 	_m.I_nodeGetTokenResultTag = NodeGetTokenResultErr
 	_m.Err = err
 }
@@ -2989,6 +3305,23 @@ type NodeGetAttributesResult struct {
 	Err                          int32                     `fidl_ordinal:"2"`
 }
 
+var I_nodeGetAttributesResultTag_zeroed = NodeGetAttributesResult{}
+
+// reset zeroes out all existing variant data, but does not clear the tag value.
+// This method is meant to be used internally by Set...()-like methods to
+// "reset" the union container back to a fully zeroed state before setting a new
+// variant. Failing to do this will result in newly constructed unions and
+// modified-in-place unions with ostensibly the same variant to fail equality
+// checks.
+func (_m *NodeGetAttributesResult) reset() {
+	switch _m.I_nodeGetAttributesResultTag {
+	case 1:
+		_m.Response = I_nodeGetAttributesResultTag_zeroed.Response
+	case 2:
+		_m.Err = I_nodeGetAttributesResultTag_zeroed.Err
+	}
+}
+
 func (_m *NodeGetAttributesResult) Which() I_nodeGetAttributesResultTag {
 	return _m.I_nodeGetAttributesResultTag
 }
@@ -2998,6 +3331,7 @@ func (_m *NodeGetAttributesResult) Ordinal() uint64 {
 }
 
 func (_m *NodeGetAttributesResult) SetResponse(response NodeGetAttributesResponse) {
+	_m.reset()
 	_m.I_nodeGetAttributesResultTag = NodeGetAttributesResultResponse
 	_m.Response = response
 }
@@ -3009,6 +3343,7 @@ func NodeGetAttributesResultWithResponse(response NodeGetAttributesResponse) Nod
 }
 
 func (_m *NodeGetAttributesResult) SetErr(err int32) {
+	_m.reset()
 	_m.I_nodeGetAttributesResultTag = NodeGetAttributesResultErr
 	_m.Err = err
 }
@@ -3032,6 +3367,23 @@ type NodeUpdateAttributesResult struct {
 	Err                             int32                        `fidl_ordinal:"2"`
 }
 
+var I_nodeUpdateAttributesResultTag_zeroed = NodeUpdateAttributesResult{}
+
+// reset zeroes out all existing variant data, but does not clear the tag value.
+// This method is meant to be used internally by Set...()-like methods to
+// "reset" the union container back to a fully zeroed state before setting a new
+// variant. Failing to do this will result in newly constructed unions and
+// modified-in-place unions with ostensibly the same variant to fail equality
+// checks.
+func (_m *NodeUpdateAttributesResult) reset() {
+	switch _m.I_nodeUpdateAttributesResultTag {
+	case 1:
+		_m.Response = I_nodeUpdateAttributesResultTag_zeroed.Response
+	case 2:
+		_m.Err = I_nodeUpdateAttributesResultTag_zeroed.Err
+	}
+}
+
 func (_m *NodeUpdateAttributesResult) Which() I_nodeUpdateAttributesResultTag {
 	return _m.I_nodeUpdateAttributesResultTag
 }
@@ -3041,6 +3393,7 @@ func (_m *NodeUpdateAttributesResult) Ordinal() uint64 {
 }
 
 func (_m *NodeUpdateAttributesResult) SetResponse(response NodeUpdateAttributesResponse) {
+	_m.reset()
 	_m.I_nodeUpdateAttributesResultTag = NodeUpdateAttributesResultResponse
 	_m.Response = response
 }
@@ -3052,6 +3405,7 @@ func NodeUpdateAttributesResultWithResponse(response NodeUpdateAttributesRespons
 }
 
 func (_m *NodeUpdateAttributesResult) SetErr(err int32) {
+	_m.reset()
 	_m.I_nodeUpdateAttributesResultTag = NodeUpdateAttributesResultErr
 	_m.Err = err
 }
@@ -3075,6 +3429,23 @@ type NodeSyncResult struct {
 	Err                 int32            `fidl_ordinal:"2"`
 }
 
+var I_nodeSyncResultTag_zeroed = NodeSyncResult{}
+
+// reset zeroes out all existing variant data, but does not clear the tag value.
+// This method is meant to be used internally by Set...()-like methods to
+// "reset" the union container back to a fully zeroed state before setting a new
+// variant. Failing to do this will result in newly constructed unions and
+// modified-in-place unions with ostensibly the same variant to fail equality
+// checks.
+func (_m *NodeSyncResult) reset() {
+	switch _m.I_nodeSyncResultTag {
+	case 1:
+		_m.Response = I_nodeSyncResultTag_zeroed.Response
+	case 2:
+		_m.Err = I_nodeSyncResultTag_zeroed.Err
+	}
+}
+
 func (_m *NodeSyncResult) Which() I_nodeSyncResultTag {
 	return _m.I_nodeSyncResultTag
 }
@@ -3084,6 +3455,7 @@ func (_m *NodeSyncResult) Ordinal() uint64 {
 }
 
 func (_m *NodeSyncResult) SetResponse(response NodeSyncResponse) {
+	_m.reset()
 	_m.I_nodeSyncResultTag = NodeSyncResultResponse
 	_m.Response = response
 }
@@ -3095,6 +3467,7 @@ func NodeSyncResultWithResponse(response NodeSyncResponse) NodeSyncResult {
 }
 
 func (_m *NodeSyncResult) SetErr(err int32) {
+	_m.reset()
 	_m.I_nodeSyncResultTag = NodeSyncResultErr
 	_m.Err = err
 }

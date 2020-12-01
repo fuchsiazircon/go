@@ -850,6 +850,25 @@ type Union1 struct {
 	D           float32    `fidl_ordinal:"3"`
 }
 
+var I_union1Tag_zeroed = Union1{}
+
+// reset zeroes out all existing variant data, but does not clear the tag value.
+// This method is meant to be used internally by Set...()-like methods to
+// "reset" the union container back to a fully zeroed state before setting a new
+// variant. Failing to do this will result in newly constructed unions and
+// modified-in-place unions with ostensibly the same variant to fail equality
+// checks.
+func (_m *Union1) reset() {
+	switch _m.I_union1Tag {
+	case 1:
+		_m.A = I_union1Tag_zeroed.A
+	case 2:
+		_m.B = I_union1Tag_zeroed.B
+	case 3:
+		_m.D = I_union1Tag_zeroed.D
+	}
+}
+
 func (_m *Union1) Which() I_union1Tag {
 	return _m.I_union1Tag
 }
@@ -859,6 +878,7 @@ func (_m *Union1) Ordinal() uint64 {
 }
 
 func (_m *Union1) SetA(a [3]int8) {
+	_m.reset()
 	_m.I_union1Tag = Union1A
 	_m.A = a
 }
@@ -870,6 +890,7 @@ func Union1WithA(a [3]int8) Union1 {
 }
 
 func (_m *Union1) SetB(b TestSimple) {
+	_m.reset()
 	_m.I_union1Tag = Union1B
 	_m.B = b
 }
@@ -881,6 +902,7 @@ func Union1WithB(b TestSimple) Union1 {
 }
 
 func (_m *Union1) SetD(d float32) {
+	_m.reset()
 	_m.I_union1Tag = Union1D
 	_m.D = d
 }
@@ -908,6 +930,27 @@ type XUnion1 struct {
 	D             float32    `fidl_ordinal:"3"`
 }
 
+var I_xUnion1Tag_zeroed = XUnion1{}
+
+// reset zeroes out all existing variant data, but does not clear the tag value.
+// This method is meant to be used internally by Set...()-like methods to
+// "reset" the union container back to a fully zeroed state before setting a new
+// variant. Failing to do this will result in newly constructed unions and
+// modified-in-place unions with ostensibly the same variant to fail equality
+// checks.
+func (_m *XUnion1) reset() {
+	switch _m.I_xUnion1Tag {
+	case 1:
+		_m.A = I_xUnion1Tag_zeroed.A
+	case 2:
+		_m.B = I_xUnion1Tag_zeroed.B
+	case 3:
+		_m.D = I_xUnion1Tag_zeroed.D
+	default:
+		_m.I_unknownData = I_xUnion1Tag_zeroed.I_unknownData
+	}
+}
+
 func (_m *XUnion1) Which() I_xUnion1Tag {
 	switch _m.I_xUnion1Tag {
 	case 1:
@@ -926,6 +969,7 @@ func (_m *XUnion1) Ordinal() uint64 {
 }
 
 func (_m *XUnion1) SetA(a [3]int8) {
+	_m.reset()
 	_m.I_xUnion1Tag = XUnion1A
 	_m.A = a
 }
@@ -937,6 +981,7 @@ func XUnion1WithA(a [3]int8) XUnion1 {
 }
 
 func (_m *XUnion1) SetB(b TestSimple) {
+	_m.reset()
 	_m.I_xUnion1Tag = XUnion1B
 	_m.B = b
 }
@@ -948,6 +993,7 @@ func XUnion1WithB(b TestSimple) XUnion1 {
 }
 
 func (_m *XUnion1) SetD(d float32) {
+	_m.reset()
 	_m.I_xUnion1Tag = XUnion1D
 	_m.D = d
 }
@@ -976,6 +1022,25 @@ type XUnion1AsUnion struct {
 	D                   float32    `fidl_ordinal:"3"`
 }
 
+var I_xUnion1AsUnionTag_zeroed = XUnion1AsUnion{}
+
+// reset zeroes out all existing variant data, but does not clear the tag value.
+// This method is meant to be used internally by Set...()-like methods to
+// "reset" the union container back to a fully zeroed state before setting a new
+// variant. Failing to do this will result in newly constructed unions and
+// modified-in-place unions with ostensibly the same variant to fail equality
+// checks.
+func (_m *XUnion1AsUnion) reset() {
+	switch _m.I_xUnion1AsUnionTag {
+	case 1:
+		_m.A = I_xUnion1AsUnionTag_zeroed.A
+	case 2:
+		_m.B = I_xUnion1AsUnionTag_zeroed.B
+	case 3:
+		_m.D = I_xUnion1AsUnionTag_zeroed.D
+	}
+}
+
 func (_m *XUnion1AsUnion) Which() I_xUnion1AsUnionTag {
 	return _m.I_xUnion1AsUnionTag
 }
@@ -985,6 +1050,7 @@ func (_m *XUnion1AsUnion) Ordinal() uint64 {
 }
 
 func (_m *XUnion1AsUnion) SetA(a [3]int8) {
+	_m.reset()
 	_m.I_xUnion1AsUnionTag = XUnion1AsUnionA
 	_m.A = a
 }
@@ -996,6 +1062,7 @@ func XUnion1AsUnionWithA(a [3]int8) XUnion1AsUnion {
 }
 
 func (_m *XUnion1AsUnion) SetB(b TestSimple) {
+	_m.reset()
 	_m.I_xUnion1AsUnionTag = XUnion1AsUnionB
 	_m.B = b
 }
@@ -1007,6 +1074,7 @@ func XUnion1AsUnionWithB(b TestSimple) XUnion1AsUnion {
 }
 
 func (_m *XUnion1AsUnion) SetD(d float32) {
+	_m.reset()
 	_m.I_xUnion1AsUnionTag = XUnion1AsUnionD
 	_m.D = d
 }
@@ -1030,6 +1098,23 @@ type UnionInsideUnion struct {
 	B                     XUnion1AsUnion `fidl_ordinal:"2"`
 }
 
+var I_unionInsideUnionTag_zeroed = UnionInsideUnion{}
+
+// reset zeroes out all existing variant data, but does not clear the tag value.
+// This method is meant to be used internally by Set...()-like methods to
+// "reset" the union container back to a fully zeroed state before setting a new
+// variant. Failing to do this will result in newly constructed unions and
+// modified-in-place unions with ostensibly the same variant to fail equality
+// checks.
+func (_m *UnionInsideUnion) reset() {
+	switch _m.I_unionInsideUnionTag {
+	case 1:
+		_m.A = I_unionInsideUnionTag_zeroed.A
+	case 2:
+		_m.B = I_unionInsideUnionTag_zeroed.B
+	}
+}
+
 func (_m *UnionInsideUnion) Which() I_unionInsideUnionTag {
 	return _m.I_unionInsideUnionTag
 }
@@ -1039,6 +1124,7 @@ func (_m *UnionInsideUnion) Ordinal() uint64 {
 }
 
 func (_m *UnionInsideUnion) SetA(a float32) {
+	_m.reset()
 	_m.I_unionInsideUnionTag = UnionInsideUnionA
 	_m.A = a
 }
@@ -1050,6 +1136,7 @@ func UnionInsideUnionWithA(a float32) UnionInsideUnion {
 }
 
 func (_m *UnionInsideUnion) SetB(b XUnion1AsUnion) {
+	_m.reset()
 	_m.I_unionInsideUnionTag = UnionInsideUnionB
 	_m.B = b
 }
@@ -1075,6 +1162,25 @@ type XUnionInsideXUnion struct {
 	B                       XUnion1 `fidl_ordinal:"2"`
 }
 
+var I_xUnionInsideXUnionTag_zeroed = XUnionInsideXUnion{}
+
+// reset zeroes out all existing variant data, but does not clear the tag value.
+// This method is meant to be used internally by Set...()-like methods to
+// "reset" the union container back to a fully zeroed state before setting a new
+// variant. Failing to do this will result in newly constructed unions and
+// modified-in-place unions with ostensibly the same variant to fail equality
+// checks.
+func (_m *XUnionInsideXUnion) reset() {
+	switch _m.I_xUnionInsideXUnionTag {
+	case 1:
+		_m.A = I_xUnionInsideXUnionTag_zeroed.A
+	case 2:
+		_m.B = I_xUnionInsideXUnionTag_zeroed.B
+	default:
+		_m.I_unknownData = I_xUnionInsideXUnionTag_zeroed.I_unknownData
+	}
+}
+
 func (_m *XUnionInsideXUnion) Which() I_xUnionInsideXUnionTag {
 	switch _m.I_xUnionInsideXUnionTag {
 	case 1:
@@ -1091,6 +1197,7 @@ func (_m *XUnionInsideXUnion) Ordinal() uint64 {
 }
 
 func (_m *XUnionInsideXUnion) SetA(a float32) {
+	_m.reset()
 	_m.I_xUnionInsideXUnionTag = XUnionInsideXUnionA
 	_m.A = a
 }
@@ -1102,6 +1209,7 @@ func XUnionInsideXUnionWithA(a float32) XUnionInsideXUnion {
 }
 
 func (_m *XUnionInsideXUnion) SetB(b XUnion1) {
+	_m.reset()
 	_m.I_xUnionInsideXUnionTag = XUnionInsideXUnionB
 	_m.B = b
 }
@@ -1130,6 +1238,25 @@ type StrictXUnion1 struct {
 	D                  float32    `fidl_ordinal:"3"`
 }
 
+var I_strictXUnion1Tag_zeroed = StrictXUnion1{}
+
+// reset zeroes out all existing variant data, but does not clear the tag value.
+// This method is meant to be used internally by Set...()-like methods to
+// "reset" the union container back to a fully zeroed state before setting a new
+// variant. Failing to do this will result in newly constructed unions and
+// modified-in-place unions with ostensibly the same variant to fail equality
+// checks.
+func (_m *StrictXUnion1) reset() {
+	switch _m.I_strictXUnion1Tag {
+	case 1:
+		_m.A = I_strictXUnion1Tag_zeroed.A
+	case 2:
+		_m.B = I_strictXUnion1Tag_zeroed.B
+	case 3:
+		_m.D = I_strictXUnion1Tag_zeroed.D
+	}
+}
+
 func (_m *StrictXUnion1) Which() I_strictXUnion1Tag {
 	return _m.I_strictXUnion1Tag
 }
@@ -1139,6 +1266,7 @@ func (_m *StrictXUnion1) Ordinal() uint64 {
 }
 
 func (_m *StrictXUnion1) SetA(a [3]int8) {
+	_m.reset()
 	_m.I_strictXUnion1Tag = StrictXUnion1A
 	_m.A = a
 }
@@ -1150,6 +1278,7 @@ func StrictXUnion1WithA(a [3]int8) StrictXUnion1 {
 }
 
 func (_m *StrictXUnion1) SetB(b TestSimple) {
+	_m.reset()
 	_m.I_strictXUnion1Tag = StrictXUnion1B
 	_m.B = b
 }
@@ -1161,6 +1290,7 @@ func StrictXUnion1WithB(b TestSimple) StrictXUnion1 {
 }
 
 func (_m *StrictXUnion1) SetD(d float32) {
+	_m.reset()
 	_m.I_strictXUnion1Tag = StrictXUnion1D
 	_m.D = d
 }
@@ -1188,6 +1318,27 @@ type SimpleUnion struct {
 	Str              string      `fidl_bounds:"" fidl_ordinal:"4"`
 }
 
+var I_simpleUnionTag_zeroed = SimpleUnion{}
+
+// reset zeroes out all existing variant data, but does not clear the tag value.
+// This method is meant to be used internally by Set...()-like methods to
+// "reset" the union container back to a fully zeroed state before setting a new
+// variant. Failing to do this will result in newly constructed unions and
+// modified-in-place unions with ostensibly the same variant to fail equality
+// checks.
+func (_m *SimpleUnion) reset() {
+	switch _m.I_simpleUnionTag {
+	case 1:
+		_m.I32 = I_simpleUnionTag_zeroed.I32
+	case 2:
+		_m.I64 = I_simpleUnionTag_zeroed.I64
+	case 3:
+		_m.S = I_simpleUnionTag_zeroed.S
+	case 4:
+		_m.Str = I_simpleUnionTag_zeroed.Str
+	}
+}
+
 func (_m *SimpleUnion) Which() I_simpleUnionTag {
 	return _m.I_simpleUnionTag
 }
@@ -1197,6 +1348,7 @@ func (_m *SimpleUnion) Ordinal() uint64 {
 }
 
 func (_m *SimpleUnion) SetI32(i32 int32) {
+	_m.reset()
 	_m.I_simpleUnionTag = SimpleUnionI32
 	_m.I32 = i32
 }
@@ -1208,6 +1360,7 @@ func SimpleUnionWithI32(i32 int32) SimpleUnion {
 }
 
 func (_m *SimpleUnion) SetI64(i64 int64) {
+	_m.reset()
 	_m.I_simpleUnionTag = SimpleUnionI64
 	_m.I64 = i64
 }
@@ -1219,6 +1372,7 @@ func SimpleUnionWithI64(i64 int64) SimpleUnion {
 }
 
 func (_m *SimpleUnion) SetS(s Int64Struct) {
+	_m.reset()
 	_m.I_simpleUnionTag = SimpleUnionS
 	_m.S = s
 }
@@ -1230,6 +1384,7 @@ func SimpleUnionWithS(s Int64Struct) SimpleUnion {
 }
 
 func (_m *SimpleUnion) SetStr(str string) {
+	_m.reset()
 	_m.I_simpleUnionTag = SimpleUnionStr
 	_m.Str = str
 }
@@ -1253,6 +1408,23 @@ type IpAddressConfig struct {
 	Dhcp                 bool      `fidl_ordinal:"2"`
 }
 
+var I_ipAddressConfigTag_zeroed = IpAddressConfig{}
+
+// reset zeroes out all existing variant data, but does not clear the tag value.
+// This method is meant to be used internally by Set...()-like methods to
+// "reset" the union container back to a fully zeroed state before setting a new
+// variant. Failing to do this will result in newly constructed unions and
+// modified-in-place unions with ostensibly the same variant to fail equality
+// checks.
+func (_m *IpAddressConfig) reset() {
+	switch _m.I_ipAddressConfigTag {
+	case 1:
+		_m.PaddingSize24Align4 = I_ipAddressConfigTag_zeroed.PaddingSize24Align4
+	case 2:
+		_m.Dhcp = I_ipAddressConfigTag_zeroed.Dhcp
+	}
+}
+
 func (_m *IpAddressConfig) Which() I_ipAddressConfigTag {
 	return _m.I_ipAddressConfigTag
 }
@@ -1262,6 +1434,7 @@ func (_m *IpAddressConfig) Ordinal() uint64 {
 }
 
 func (_m *IpAddressConfig) SetPaddingSize24Align4(paddingSize24Align4 [6]uint32) {
+	_m.reset()
 	_m.I_ipAddressConfigTag = IpAddressConfigPaddingSize24Align4
 	_m.PaddingSize24Align4 = paddingSize24Align4
 }
@@ -1273,6 +1446,7 @@ func IpAddressConfigWithPaddingSize24Align4(paddingSize24Align4 [6]uint32) IpAdd
 }
 
 func (_m *IpAddressConfig) SetDhcp(dhcp bool) {
+	_m.reset()
 	_m.I_ipAddressConfigTag = IpAddressConfigDhcp
 	_m.Dhcp = dhcp
 }

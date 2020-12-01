@@ -88,6 +88,25 @@ type Data struct {
 	Buffer Buffer `fidl_ordinal:"2"`
 }
 
+var I_dataTag_zeroed = Data{}
+
+// reset zeroes out all existing variant data, but does not clear the tag value.
+// This method is meant to be used internally by Set...()-like methods to
+// "reset" the union container back to a fully zeroed state before setting a new
+// variant. Failing to do this will result in newly constructed unions and
+// modified-in-place unions with ostensibly the same variant to fail equality
+// checks.
+func (_m *Data) reset() {
+	switch _m.I_dataTag {
+	case 1:
+		_m.Bytes = I_dataTag_zeroed.Bytes
+	case 2:
+		_m.Buffer = I_dataTag_zeroed.Buffer
+	default:
+		_m.I_unknownData = I_dataTag_zeroed.I_unknownData
+	}
+}
+
 func (_m *Data) Which() I_dataTag {
 	switch _m.I_dataTag {
 	case 1:
@@ -104,6 +123,7 @@ func (_m *Data) Ordinal() uint64 {
 }
 
 func (_m *Data) SetBytes(bytes []uint8) {
+	_m.reset()
 	_m.I_dataTag = DataBytes
 	_m.Bytes = bytes
 }
@@ -115,6 +135,7 @@ func DataWithBytes(bytes []uint8) Data {
 }
 
 func (_m *Data) SetBuffer(buffer Buffer) {
+	_m.reset()
 	_m.I_dataTag = DataBuffer
 	_m.Buffer = buffer
 }

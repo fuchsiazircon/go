@@ -1606,6 +1606,23 @@ type BaseSocketBindResult struct {
 	Err                       fuchsiaposix.Errno     `fidl_ordinal:"2"`
 }
 
+var I_baseSocketBindResultTag_zeroed = BaseSocketBindResult{}
+
+// reset zeroes out all existing variant data, but does not clear the tag value.
+// This method is meant to be used internally by Set...()-like methods to
+// "reset" the union container back to a fully zeroed state before setting a new
+// variant. Failing to do this will result in newly constructed unions and
+// modified-in-place unions with ostensibly the same variant to fail equality
+// checks.
+func (_m *BaseSocketBindResult) reset() {
+	switch _m.I_baseSocketBindResultTag {
+	case 1:
+		_m.Response = I_baseSocketBindResultTag_zeroed.Response
+	case 2:
+		_m.Err = I_baseSocketBindResultTag_zeroed.Err
+	}
+}
+
 func (_m *BaseSocketBindResult) Which() I_baseSocketBindResultTag {
 	return _m.I_baseSocketBindResultTag
 }
@@ -1615,6 +1632,7 @@ func (_m *BaseSocketBindResult) Ordinal() uint64 {
 }
 
 func (_m *BaseSocketBindResult) SetResponse(response BaseSocketBindResponse) {
+	_m.reset()
 	_m.I_baseSocketBindResultTag = BaseSocketBindResultResponse
 	_m.Response = response
 }
@@ -1626,6 +1644,7 @@ func BaseSocketBindResultWithResponse(response BaseSocketBindResponse) BaseSocke
 }
 
 func (_m *BaseSocketBindResult) SetErr(err fuchsiaposix.Errno) {
+	_m.reset()
 	_m.I_baseSocketBindResultTag = BaseSocketBindResultErr
 	_m.Err = err
 }
@@ -1649,6 +1668,23 @@ type BaseSocketConnectResult struct {
 	Err                          fuchsiaposix.Errno        `fidl_ordinal:"2"`
 }
 
+var I_baseSocketConnectResultTag_zeroed = BaseSocketConnectResult{}
+
+// reset zeroes out all existing variant data, but does not clear the tag value.
+// This method is meant to be used internally by Set...()-like methods to
+// "reset" the union container back to a fully zeroed state before setting a new
+// variant. Failing to do this will result in newly constructed unions and
+// modified-in-place unions with ostensibly the same variant to fail equality
+// checks.
+func (_m *BaseSocketConnectResult) reset() {
+	switch _m.I_baseSocketConnectResultTag {
+	case 1:
+		_m.Response = I_baseSocketConnectResultTag_zeroed.Response
+	case 2:
+		_m.Err = I_baseSocketConnectResultTag_zeroed.Err
+	}
+}
+
 func (_m *BaseSocketConnectResult) Which() I_baseSocketConnectResultTag {
 	return _m.I_baseSocketConnectResultTag
 }
@@ -1658,6 +1694,7 @@ func (_m *BaseSocketConnectResult) Ordinal() uint64 {
 }
 
 func (_m *BaseSocketConnectResult) SetResponse(response BaseSocketConnectResponse) {
+	_m.reset()
 	_m.I_baseSocketConnectResultTag = BaseSocketConnectResultResponse
 	_m.Response = response
 }
@@ -1669,6 +1706,7 @@ func BaseSocketConnectResultWithResponse(response BaseSocketConnectResponse) Bas
 }
 
 func (_m *BaseSocketConnectResult) SetErr(err fuchsiaposix.Errno) {
+	_m.reset()
 	_m.I_baseSocketConnectResultTag = BaseSocketConnectResultErr
 	_m.Err = err
 }
@@ -1692,6 +1730,23 @@ type BaseSocketDisconnectResult struct {
 	Err                             fuchsiaposix.Errno           `fidl_ordinal:"2"`
 }
 
+var I_baseSocketDisconnectResultTag_zeroed = BaseSocketDisconnectResult{}
+
+// reset zeroes out all existing variant data, but does not clear the tag value.
+// This method is meant to be used internally by Set...()-like methods to
+// "reset" the union container back to a fully zeroed state before setting a new
+// variant. Failing to do this will result in newly constructed unions and
+// modified-in-place unions with ostensibly the same variant to fail equality
+// checks.
+func (_m *BaseSocketDisconnectResult) reset() {
+	switch _m.I_baseSocketDisconnectResultTag {
+	case 1:
+		_m.Response = I_baseSocketDisconnectResultTag_zeroed.Response
+	case 2:
+		_m.Err = I_baseSocketDisconnectResultTag_zeroed.Err
+	}
+}
+
 func (_m *BaseSocketDisconnectResult) Which() I_baseSocketDisconnectResultTag {
 	return _m.I_baseSocketDisconnectResultTag
 }
@@ -1701,6 +1756,7 @@ func (_m *BaseSocketDisconnectResult) Ordinal() uint64 {
 }
 
 func (_m *BaseSocketDisconnectResult) SetResponse(response BaseSocketDisconnectResponse) {
+	_m.reset()
 	_m.I_baseSocketDisconnectResultTag = BaseSocketDisconnectResultResponse
 	_m.Response = response
 }
@@ -1712,6 +1768,7 @@ func BaseSocketDisconnectResultWithResponse(response BaseSocketDisconnectRespons
 }
 
 func (_m *BaseSocketDisconnectResult) SetErr(err fuchsiaposix.Errno) {
+	_m.reset()
 	_m.I_baseSocketDisconnectResultTag = BaseSocketDisconnectResultErr
 	_m.Err = err
 }
@@ -1735,6 +1792,23 @@ type BaseSocketGetSockNameResult struct {
 	Err                              fuchsiaposix.Errno            `fidl_ordinal:"2"`
 }
 
+var I_baseSocketGetSockNameResultTag_zeroed = BaseSocketGetSockNameResult{}
+
+// reset zeroes out all existing variant data, but does not clear the tag value.
+// This method is meant to be used internally by Set...()-like methods to
+// "reset" the union container back to a fully zeroed state before setting a new
+// variant. Failing to do this will result in newly constructed unions and
+// modified-in-place unions with ostensibly the same variant to fail equality
+// checks.
+func (_m *BaseSocketGetSockNameResult) reset() {
+	switch _m.I_baseSocketGetSockNameResultTag {
+	case 1:
+		_m.Response = I_baseSocketGetSockNameResultTag_zeroed.Response
+	case 2:
+		_m.Err = I_baseSocketGetSockNameResultTag_zeroed.Err
+	}
+}
+
 func (_m *BaseSocketGetSockNameResult) Which() I_baseSocketGetSockNameResultTag {
 	return _m.I_baseSocketGetSockNameResultTag
 }
@@ -1744,6 +1818,7 @@ func (_m *BaseSocketGetSockNameResult) Ordinal() uint64 {
 }
 
 func (_m *BaseSocketGetSockNameResult) SetResponse(response BaseSocketGetSockNameResponse) {
+	_m.reset()
 	_m.I_baseSocketGetSockNameResultTag = BaseSocketGetSockNameResultResponse
 	_m.Response = response
 }
@@ -1755,6 +1830,7 @@ func BaseSocketGetSockNameResultWithResponse(response BaseSocketGetSockNameRespo
 }
 
 func (_m *BaseSocketGetSockNameResult) SetErr(err fuchsiaposix.Errno) {
+	_m.reset()
 	_m.I_baseSocketGetSockNameResultTag = BaseSocketGetSockNameResultErr
 	_m.Err = err
 }
@@ -1778,6 +1854,23 @@ type BaseSocketGetPeerNameResult struct {
 	Err                              fuchsiaposix.Errno            `fidl_ordinal:"2"`
 }
 
+var I_baseSocketGetPeerNameResultTag_zeroed = BaseSocketGetPeerNameResult{}
+
+// reset zeroes out all existing variant data, but does not clear the tag value.
+// This method is meant to be used internally by Set...()-like methods to
+// "reset" the union container back to a fully zeroed state before setting a new
+// variant. Failing to do this will result in newly constructed unions and
+// modified-in-place unions with ostensibly the same variant to fail equality
+// checks.
+func (_m *BaseSocketGetPeerNameResult) reset() {
+	switch _m.I_baseSocketGetPeerNameResultTag {
+	case 1:
+		_m.Response = I_baseSocketGetPeerNameResultTag_zeroed.Response
+	case 2:
+		_m.Err = I_baseSocketGetPeerNameResultTag_zeroed.Err
+	}
+}
+
 func (_m *BaseSocketGetPeerNameResult) Which() I_baseSocketGetPeerNameResultTag {
 	return _m.I_baseSocketGetPeerNameResultTag
 }
@@ -1787,6 +1880,7 @@ func (_m *BaseSocketGetPeerNameResult) Ordinal() uint64 {
 }
 
 func (_m *BaseSocketGetPeerNameResult) SetResponse(response BaseSocketGetPeerNameResponse) {
+	_m.reset()
 	_m.I_baseSocketGetPeerNameResultTag = BaseSocketGetPeerNameResultResponse
 	_m.Response = response
 }
@@ -1798,6 +1892,7 @@ func BaseSocketGetPeerNameResultWithResponse(response BaseSocketGetPeerNameRespo
 }
 
 func (_m *BaseSocketGetPeerNameResult) SetErr(err fuchsiaposix.Errno) {
+	_m.reset()
 	_m.I_baseSocketGetPeerNameResultTag = BaseSocketGetPeerNameResultErr
 	_m.Err = err
 }
@@ -1821,6 +1916,23 @@ type BaseSocketSetSockOptResult struct {
 	Err                             fuchsiaposix.Errno           `fidl_ordinal:"2"`
 }
 
+var I_baseSocketSetSockOptResultTag_zeroed = BaseSocketSetSockOptResult{}
+
+// reset zeroes out all existing variant data, but does not clear the tag value.
+// This method is meant to be used internally by Set...()-like methods to
+// "reset" the union container back to a fully zeroed state before setting a new
+// variant. Failing to do this will result in newly constructed unions and
+// modified-in-place unions with ostensibly the same variant to fail equality
+// checks.
+func (_m *BaseSocketSetSockOptResult) reset() {
+	switch _m.I_baseSocketSetSockOptResultTag {
+	case 1:
+		_m.Response = I_baseSocketSetSockOptResultTag_zeroed.Response
+	case 2:
+		_m.Err = I_baseSocketSetSockOptResultTag_zeroed.Err
+	}
+}
+
 func (_m *BaseSocketSetSockOptResult) Which() I_baseSocketSetSockOptResultTag {
 	return _m.I_baseSocketSetSockOptResultTag
 }
@@ -1830,6 +1942,7 @@ func (_m *BaseSocketSetSockOptResult) Ordinal() uint64 {
 }
 
 func (_m *BaseSocketSetSockOptResult) SetResponse(response BaseSocketSetSockOptResponse) {
+	_m.reset()
 	_m.I_baseSocketSetSockOptResultTag = BaseSocketSetSockOptResultResponse
 	_m.Response = response
 }
@@ -1841,6 +1954,7 @@ func BaseSocketSetSockOptResultWithResponse(response BaseSocketSetSockOptRespons
 }
 
 func (_m *BaseSocketSetSockOptResult) SetErr(err fuchsiaposix.Errno) {
+	_m.reset()
 	_m.I_baseSocketSetSockOptResultTag = BaseSocketSetSockOptResultErr
 	_m.Err = err
 }
@@ -1864,6 +1978,23 @@ type BaseSocketGetSockOptResult struct {
 	Err                             fuchsiaposix.Errno           `fidl_ordinal:"2"`
 }
 
+var I_baseSocketGetSockOptResultTag_zeroed = BaseSocketGetSockOptResult{}
+
+// reset zeroes out all existing variant data, but does not clear the tag value.
+// This method is meant to be used internally by Set...()-like methods to
+// "reset" the union container back to a fully zeroed state before setting a new
+// variant. Failing to do this will result in newly constructed unions and
+// modified-in-place unions with ostensibly the same variant to fail equality
+// checks.
+func (_m *BaseSocketGetSockOptResult) reset() {
+	switch _m.I_baseSocketGetSockOptResultTag {
+	case 1:
+		_m.Response = I_baseSocketGetSockOptResultTag_zeroed.Response
+	case 2:
+		_m.Err = I_baseSocketGetSockOptResultTag_zeroed.Err
+	}
+}
+
 func (_m *BaseSocketGetSockOptResult) Which() I_baseSocketGetSockOptResultTag {
 	return _m.I_baseSocketGetSockOptResultTag
 }
@@ -1873,6 +2004,7 @@ func (_m *BaseSocketGetSockOptResult) Ordinal() uint64 {
 }
 
 func (_m *BaseSocketGetSockOptResult) SetResponse(response BaseSocketGetSockOptResponse) {
+	_m.reset()
 	_m.I_baseSocketGetSockOptResultTag = BaseSocketGetSockOptResultResponse
 	_m.Response = response
 }
@@ -1884,6 +2016,7 @@ func BaseSocketGetSockOptResultWithResponse(response BaseSocketGetSockOptRespons
 }
 
 func (_m *BaseSocketGetSockOptResult) SetErr(err fuchsiaposix.Errno) {
+	_m.reset()
 	_m.I_baseSocketGetSockOptResultTag = BaseSocketGetSockOptResultErr
 	_m.Err = err
 }
@@ -1907,6 +2040,23 @@ type DatagramSocketShutdownResult struct {
 	Err                               fuchsiaposix.Errno             `fidl_ordinal:"2"`
 }
 
+var I_datagramSocketShutdownResultTag_zeroed = DatagramSocketShutdownResult{}
+
+// reset zeroes out all existing variant data, but does not clear the tag value.
+// This method is meant to be used internally by Set...()-like methods to
+// "reset" the union container back to a fully zeroed state before setting a new
+// variant. Failing to do this will result in newly constructed unions and
+// modified-in-place unions with ostensibly the same variant to fail equality
+// checks.
+func (_m *DatagramSocketShutdownResult) reset() {
+	switch _m.I_datagramSocketShutdownResultTag {
+	case 1:
+		_m.Response = I_datagramSocketShutdownResultTag_zeroed.Response
+	case 2:
+		_m.Err = I_datagramSocketShutdownResultTag_zeroed.Err
+	}
+}
+
 func (_m *DatagramSocketShutdownResult) Which() I_datagramSocketShutdownResultTag {
 	return _m.I_datagramSocketShutdownResultTag
 }
@@ -1916,6 +2066,7 @@ func (_m *DatagramSocketShutdownResult) Ordinal() uint64 {
 }
 
 func (_m *DatagramSocketShutdownResult) SetResponse(response DatagramSocketShutdownResponse) {
+	_m.reset()
 	_m.I_datagramSocketShutdownResultTag = DatagramSocketShutdownResultResponse
 	_m.Response = response
 }
@@ -1927,6 +2078,7 @@ func DatagramSocketShutdownResultWithResponse(response DatagramSocketShutdownRes
 }
 
 func (_m *DatagramSocketShutdownResult) SetErr(err fuchsiaposix.Errno) {
+	_m.reset()
 	_m.I_datagramSocketShutdownResultTag = DatagramSocketShutdownResultErr
 	_m.Err = err
 }
@@ -1950,6 +2102,23 @@ type DatagramSocketRecvMsgResult struct {
 	Err                              fuchsiaposix.Errno            `fidl_ordinal:"2"`
 }
 
+var I_datagramSocketRecvMsgResultTag_zeroed = DatagramSocketRecvMsgResult{}
+
+// reset zeroes out all existing variant data, but does not clear the tag value.
+// This method is meant to be used internally by Set...()-like methods to
+// "reset" the union container back to a fully zeroed state before setting a new
+// variant. Failing to do this will result in newly constructed unions and
+// modified-in-place unions with ostensibly the same variant to fail equality
+// checks.
+func (_m *DatagramSocketRecvMsgResult) reset() {
+	switch _m.I_datagramSocketRecvMsgResultTag {
+	case 1:
+		_m.Response = I_datagramSocketRecvMsgResultTag_zeroed.Response
+	case 2:
+		_m.Err = I_datagramSocketRecvMsgResultTag_zeroed.Err
+	}
+}
+
 func (_m *DatagramSocketRecvMsgResult) Which() I_datagramSocketRecvMsgResultTag {
 	return _m.I_datagramSocketRecvMsgResultTag
 }
@@ -1959,6 +2128,7 @@ func (_m *DatagramSocketRecvMsgResult) Ordinal() uint64 {
 }
 
 func (_m *DatagramSocketRecvMsgResult) SetResponse(response DatagramSocketRecvMsgResponse) {
+	_m.reset()
 	_m.I_datagramSocketRecvMsgResultTag = DatagramSocketRecvMsgResultResponse
 	_m.Response = response
 }
@@ -1970,6 +2140,7 @@ func DatagramSocketRecvMsgResultWithResponse(response DatagramSocketRecvMsgRespo
 }
 
 func (_m *DatagramSocketRecvMsgResult) SetErr(err fuchsiaposix.Errno) {
+	_m.reset()
 	_m.I_datagramSocketRecvMsgResultTag = DatagramSocketRecvMsgResultErr
 	_m.Err = err
 }
@@ -1993,6 +2164,23 @@ type DatagramSocketSendMsgResult struct {
 	Err                              fuchsiaposix.Errno            `fidl_ordinal:"2"`
 }
 
+var I_datagramSocketSendMsgResultTag_zeroed = DatagramSocketSendMsgResult{}
+
+// reset zeroes out all existing variant data, but does not clear the tag value.
+// This method is meant to be used internally by Set...()-like methods to
+// "reset" the union container back to a fully zeroed state before setting a new
+// variant. Failing to do this will result in newly constructed unions and
+// modified-in-place unions with ostensibly the same variant to fail equality
+// checks.
+func (_m *DatagramSocketSendMsgResult) reset() {
+	switch _m.I_datagramSocketSendMsgResultTag {
+	case 1:
+		_m.Response = I_datagramSocketSendMsgResultTag_zeroed.Response
+	case 2:
+		_m.Err = I_datagramSocketSendMsgResultTag_zeroed.Err
+	}
+}
+
 func (_m *DatagramSocketSendMsgResult) Which() I_datagramSocketSendMsgResultTag {
 	return _m.I_datagramSocketSendMsgResultTag
 }
@@ -2002,6 +2190,7 @@ func (_m *DatagramSocketSendMsgResult) Ordinal() uint64 {
 }
 
 func (_m *DatagramSocketSendMsgResult) SetResponse(response DatagramSocketSendMsgResponse) {
+	_m.reset()
 	_m.I_datagramSocketSendMsgResultTag = DatagramSocketSendMsgResultResponse
 	_m.Response = response
 }
@@ -2013,6 +2202,7 @@ func DatagramSocketSendMsgResultWithResponse(response DatagramSocketSendMsgRespo
 }
 
 func (_m *DatagramSocketSendMsgResult) SetErr(err fuchsiaposix.Errno) {
+	_m.reset()
 	_m.I_datagramSocketSendMsgResultTag = DatagramSocketSendMsgResultErr
 	_m.Err = err
 }
@@ -2036,6 +2226,23 @@ type StreamSocketListenResult struct {
 	Err                           fuchsiaposix.Errno         `fidl_ordinal:"2"`
 }
 
+var I_streamSocketListenResultTag_zeroed = StreamSocketListenResult{}
+
+// reset zeroes out all existing variant data, but does not clear the tag value.
+// This method is meant to be used internally by Set...()-like methods to
+// "reset" the union container back to a fully zeroed state before setting a new
+// variant. Failing to do this will result in newly constructed unions and
+// modified-in-place unions with ostensibly the same variant to fail equality
+// checks.
+func (_m *StreamSocketListenResult) reset() {
+	switch _m.I_streamSocketListenResultTag {
+	case 1:
+		_m.Response = I_streamSocketListenResultTag_zeroed.Response
+	case 2:
+		_m.Err = I_streamSocketListenResultTag_zeroed.Err
+	}
+}
+
 func (_m *StreamSocketListenResult) Which() I_streamSocketListenResultTag {
 	return _m.I_streamSocketListenResultTag
 }
@@ -2045,6 +2252,7 @@ func (_m *StreamSocketListenResult) Ordinal() uint64 {
 }
 
 func (_m *StreamSocketListenResult) SetResponse(response StreamSocketListenResponse) {
+	_m.reset()
 	_m.I_streamSocketListenResultTag = StreamSocketListenResultResponse
 	_m.Response = response
 }
@@ -2056,6 +2264,7 @@ func StreamSocketListenResultWithResponse(response StreamSocketListenResponse) S
 }
 
 func (_m *StreamSocketListenResult) SetErr(err fuchsiaposix.Errno) {
+	_m.reset()
 	_m.I_streamSocketListenResultTag = StreamSocketListenResultErr
 	_m.Err = err
 }
@@ -2079,6 +2288,23 @@ type StreamSocketAcceptResult struct {
 	Err                           fuchsiaposix.Errno         `fidl_ordinal:"2"`
 }
 
+var I_streamSocketAcceptResultTag_zeroed = StreamSocketAcceptResult{}
+
+// reset zeroes out all existing variant data, but does not clear the tag value.
+// This method is meant to be used internally by Set...()-like methods to
+// "reset" the union container back to a fully zeroed state before setting a new
+// variant. Failing to do this will result in newly constructed unions and
+// modified-in-place unions with ostensibly the same variant to fail equality
+// checks.
+func (_m *StreamSocketAcceptResult) reset() {
+	switch _m.I_streamSocketAcceptResultTag {
+	case 1:
+		_m.Response = I_streamSocketAcceptResultTag_zeroed.Response
+	case 2:
+		_m.Err = I_streamSocketAcceptResultTag_zeroed.Err
+	}
+}
+
 func (_m *StreamSocketAcceptResult) Which() I_streamSocketAcceptResultTag {
 	return _m.I_streamSocketAcceptResultTag
 }
@@ -2088,6 +2314,7 @@ func (_m *StreamSocketAcceptResult) Ordinal() uint64 {
 }
 
 func (_m *StreamSocketAcceptResult) SetResponse(response StreamSocketAcceptResponse) {
+	_m.reset()
 	_m.I_streamSocketAcceptResultTag = StreamSocketAcceptResultResponse
 	_m.Response = response
 }
@@ -2099,6 +2326,7 @@ func StreamSocketAcceptResultWithResponse(response StreamSocketAcceptResponse) S
 }
 
 func (_m *StreamSocketAcceptResult) SetErr(err fuchsiaposix.Errno) {
+	_m.reset()
 	_m.I_streamSocketAcceptResultTag = StreamSocketAcceptResultErr
 	_m.Err = err
 }
@@ -2122,6 +2350,23 @@ type ProviderStreamSocketResult struct {
 	Err                             fuchsiaposix.Errno           `fidl_ordinal:"2"`
 }
 
+var I_providerStreamSocketResultTag_zeroed = ProviderStreamSocketResult{}
+
+// reset zeroes out all existing variant data, but does not clear the tag value.
+// This method is meant to be used internally by Set...()-like methods to
+// "reset" the union container back to a fully zeroed state before setting a new
+// variant. Failing to do this will result in newly constructed unions and
+// modified-in-place unions with ostensibly the same variant to fail equality
+// checks.
+func (_m *ProviderStreamSocketResult) reset() {
+	switch _m.I_providerStreamSocketResultTag {
+	case 1:
+		_m.Response = I_providerStreamSocketResultTag_zeroed.Response
+	case 2:
+		_m.Err = I_providerStreamSocketResultTag_zeroed.Err
+	}
+}
+
 func (_m *ProviderStreamSocketResult) Which() I_providerStreamSocketResultTag {
 	return _m.I_providerStreamSocketResultTag
 }
@@ -2131,6 +2376,7 @@ func (_m *ProviderStreamSocketResult) Ordinal() uint64 {
 }
 
 func (_m *ProviderStreamSocketResult) SetResponse(response ProviderStreamSocketResponse) {
+	_m.reset()
 	_m.I_providerStreamSocketResultTag = ProviderStreamSocketResultResponse
 	_m.Response = response
 }
@@ -2142,6 +2388,7 @@ func ProviderStreamSocketResultWithResponse(response ProviderStreamSocketRespons
 }
 
 func (_m *ProviderStreamSocketResult) SetErr(err fuchsiaposix.Errno) {
+	_m.reset()
 	_m.I_providerStreamSocketResultTag = ProviderStreamSocketResultErr
 	_m.Err = err
 }
@@ -2165,6 +2412,23 @@ type ProviderDatagramSocketResult struct {
 	Err                               fuchsiaposix.Errno             `fidl_ordinal:"2"`
 }
 
+var I_providerDatagramSocketResultTag_zeroed = ProviderDatagramSocketResult{}
+
+// reset zeroes out all existing variant data, but does not clear the tag value.
+// This method is meant to be used internally by Set...()-like methods to
+// "reset" the union container back to a fully zeroed state before setting a new
+// variant. Failing to do this will result in newly constructed unions and
+// modified-in-place unions with ostensibly the same variant to fail equality
+// checks.
+func (_m *ProviderDatagramSocketResult) reset() {
+	switch _m.I_providerDatagramSocketResultTag {
+	case 1:
+		_m.Response = I_providerDatagramSocketResultTag_zeroed.Response
+	case 2:
+		_m.Err = I_providerDatagramSocketResultTag_zeroed.Err
+	}
+}
+
 func (_m *ProviderDatagramSocketResult) Which() I_providerDatagramSocketResultTag {
 	return _m.I_providerDatagramSocketResultTag
 }
@@ -2174,6 +2438,7 @@ func (_m *ProviderDatagramSocketResult) Ordinal() uint64 {
 }
 
 func (_m *ProviderDatagramSocketResult) SetResponse(response ProviderDatagramSocketResponse) {
+	_m.reset()
 	_m.I_providerDatagramSocketResultTag = ProviderDatagramSocketResultResponse
 	_m.Response = response
 }
@@ -2185,6 +2450,7 @@ func ProviderDatagramSocketResultWithResponse(response ProviderDatagramSocketRes
 }
 
 func (_m *ProviderDatagramSocketResult) SetErr(err fuchsiaposix.Errno) {
+	_m.reset()
 	_m.I_providerDatagramSocketResultTag = ProviderDatagramSocketResultErr
 	_m.Err = err
 }
@@ -2208,6 +2474,23 @@ type ProviderInterfaceIndexToNameResult struct {
 	Err                                     int32                                `fidl_ordinal:"2"`
 }
 
+var I_providerInterfaceIndexToNameResultTag_zeroed = ProviderInterfaceIndexToNameResult{}
+
+// reset zeroes out all existing variant data, but does not clear the tag value.
+// This method is meant to be used internally by Set...()-like methods to
+// "reset" the union container back to a fully zeroed state before setting a new
+// variant. Failing to do this will result in newly constructed unions and
+// modified-in-place unions with ostensibly the same variant to fail equality
+// checks.
+func (_m *ProviderInterfaceIndexToNameResult) reset() {
+	switch _m.I_providerInterfaceIndexToNameResultTag {
+	case 1:
+		_m.Response = I_providerInterfaceIndexToNameResultTag_zeroed.Response
+	case 2:
+		_m.Err = I_providerInterfaceIndexToNameResultTag_zeroed.Err
+	}
+}
+
 func (_m *ProviderInterfaceIndexToNameResult) Which() I_providerInterfaceIndexToNameResultTag {
 	return _m.I_providerInterfaceIndexToNameResultTag
 }
@@ -2217,6 +2500,7 @@ func (_m *ProviderInterfaceIndexToNameResult) Ordinal() uint64 {
 }
 
 func (_m *ProviderInterfaceIndexToNameResult) SetResponse(response ProviderInterfaceIndexToNameResponse) {
+	_m.reset()
 	_m.I_providerInterfaceIndexToNameResultTag = ProviderInterfaceIndexToNameResultResponse
 	_m.Response = response
 }
@@ -2228,6 +2512,7 @@ func ProviderInterfaceIndexToNameResultWithResponse(response ProviderInterfaceIn
 }
 
 func (_m *ProviderInterfaceIndexToNameResult) SetErr(err int32) {
+	_m.reset()
 	_m.I_providerInterfaceIndexToNameResultTag = ProviderInterfaceIndexToNameResultErr
 	_m.Err = err
 }
@@ -2251,6 +2536,23 @@ type ProviderInterfaceNameToIndexResult struct {
 	Err                                     int32                                `fidl_ordinal:"2"`
 }
 
+var I_providerInterfaceNameToIndexResultTag_zeroed = ProviderInterfaceNameToIndexResult{}
+
+// reset zeroes out all existing variant data, but does not clear the tag value.
+// This method is meant to be used internally by Set...()-like methods to
+// "reset" the union container back to a fully zeroed state before setting a new
+// variant. Failing to do this will result in newly constructed unions and
+// modified-in-place unions with ostensibly the same variant to fail equality
+// checks.
+func (_m *ProviderInterfaceNameToIndexResult) reset() {
+	switch _m.I_providerInterfaceNameToIndexResultTag {
+	case 1:
+		_m.Response = I_providerInterfaceNameToIndexResultTag_zeroed.Response
+	case 2:
+		_m.Err = I_providerInterfaceNameToIndexResultTag_zeroed.Err
+	}
+}
+
 func (_m *ProviderInterfaceNameToIndexResult) Which() I_providerInterfaceNameToIndexResultTag {
 	return _m.I_providerInterfaceNameToIndexResultTag
 }
@@ -2260,6 +2562,7 @@ func (_m *ProviderInterfaceNameToIndexResult) Ordinal() uint64 {
 }
 
 func (_m *ProviderInterfaceNameToIndexResult) SetResponse(response ProviderInterfaceNameToIndexResponse) {
+	_m.reset()
 	_m.I_providerInterfaceNameToIndexResultTag = ProviderInterfaceNameToIndexResultResponse
 	_m.Response = response
 }
@@ -2271,6 +2574,7 @@ func ProviderInterfaceNameToIndexResultWithResponse(response ProviderInterfaceNa
 }
 
 func (_m *ProviderInterfaceNameToIndexResult) SetErr(err int32) {
+	_m.reset()
 	_m.I_providerInterfaceNameToIndexResultTag = ProviderInterfaceNameToIndexResultErr
 	_m.Err = err
 }
@@ -2294,6 +2598,23 @@ type ProviderInterfaceNameToFlagsResult struct {
 	Err                                     int32                                `fidl_ordinal:"2"`
 }
 
+var I_providerInterfaceNameToFlagsResultTag_zeroed = ProviderInterfaceNameToFlagsResult{}
+
+// reset zeroes out all existing variant data, but does not clear the tag value.
+// This method is meant to be used internally by Set...()-like methods to
+// "reset" the union container back to a fully zeroed state before setting a new
+// variant. Failing to do this will result in newly constructed unions and
+// modified-in-place unions with ostensibly the same variant to fail equality
+// checks.
+func (_m *ProviderInterfaceNameToFlagsResult) reset() {
+	switch _m.I_providerInterfaceNameToFlagsResultTag {
+	case 1:
+		_m.Response = I_providerInterfaceNameToFlagsResultTag_zeroed.Response
+	case 2:
+		_m.Err = I_providerInterfaceNameToFlagsResultTag_zeroed.Err
+	}
+}
+
 func (_m *ProviderInterfaceNameToFlagsResult) Which() I_providerInterfaceNameToFlagsResultTag {
 	return _m.I_providerInterfaceNameToFlagsResultTag
 }
@@ -2303,6 +2624,7 @@ func (_m *ProviderInterfaceNameToFlagsResult) Ordinal() uint64 {
 }
 
 func (_m *ProviderInterfaceNameToFlagsResult) SetResponse(response ProviderInterfaceNameToFlagsResponse) {
+	_m.reset()
 	_m.I_providerInterfaceNameToFlagsResultTag = ProviderInterfaceNameToFlagsResultResponse
 	_m.Response = response
 }
@@ -2314,6 +2636,7 @@ func ProviderInterfaceNameToFlagsResultWithResponse(response ProviderInterfaceNa
 }
 
 func (_m *ProviderInterfaceNameToFlagsResult) SetErr(err int32) {
+	_m.reset()
 	_m.I_providerInterfaceNameToFlagsResultTag = ProviderInterfaceNameToFlagsResultErr
 	_m.Err = err
 }

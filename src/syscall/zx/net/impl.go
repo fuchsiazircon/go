@@ -370,6 +370,23 @@ type NameLookupLookupIpResult struct {
 	Err                           LookupError                `fidl_ordinal:"2"`
 }
 
+var I_nameLookupLookupIpResultTag_zeroed = NameLookupLookupIpResult{}
+
+// reset zeroes out all existing variant data, but does not clear the tag value.
+// This method is meant to be used internally by Set...()-like methods to
+// "reset" the union container back to a fully zeroed state before setting a new
+// variant. Failing to do this will result in newly constructed unions and
+// modified-in-place unions with ostensibly the same variant to fail equality
+// checks.
+func (_m *NameLookupLookupIpResult) reset() {
+	switch _m.I_nameLookupLookupIpResultTag {
+	case 1:
+		_m.Response = I_nameLookupLookupIpResultTag_zeroed.Response
+	case 2:
+		_m.Err = I_nameLookupLookupIpResultTag_zeroed.Err
+	}
+}
+
 func (_m *NameLookupLookupIpResult) Which() I_nameLookupLookupIpResultTag {
 	return _m.I_nameLookupLookupIpResultTag
 }
@@ -379,6 +396,7 @@ func (_m *NameLookupLookupIpResult) Ordinal() uint64 {
 }
 
 func (_m *NameLookupLookupIpResult) SetResponse(response NameLookupLookupIpResponse) {
+	_m.reset()
 	_m.I_nameLookupLookupIpResultTag = NameLookupLookupIpResultResponse
 	_m.Response = response
 }
@@ -390,6 +408,7 @@ func NameLookupLookupIpResultWithResponse(response NameLookupLookupIpResponse) N
 }
 
 func (_m *NameLookupLookupIpResult) SetErr(err LookupError) {
+	_m.reset()
 	_m.I_nameLookupLookupIpResultTag = NameLookupLookupIpResultErr
 	_m.Err = err
 }
@@ -413,6 +432,23 @@ type NameLookupLookupIp2Result struct {
 	Err                            LookupError                 `fidl_ordinal:"2"`
 }
 
+var I_nameLookupLookupIp2ResultTag_zeroed = NameLookupLookupIp2Result{}
+
+// reset zeroes out all existing variant data, but does not clear the tag value.
+// This method is meant to be used internally by Set...()-like methods to
+// "reset" the union container back to a fully zeroed state before setting a new
+// variant. Failing to do this will result in newly constructed unions and
+// modified-in-place unions with ostensibly the same variant to fail equality
+// checks.
+func (_m *NameLookupLookupIp2Result) reset() {
+	switch _m.I_nameLookupLookupIp2ResultTag {
+	case 1:
+		_m.Response = I_nameLookupLookupIp2ResultTag_zeroed.Response
+	case 2:
+		_m.Err = I_nameLookupLookupIp2ResultTag_zeroed.Err
+	}
+}
+
 func (_m *NameLookupLookupIp2Result) Which() I_nameLookupLookupIp2ResultTag {
 	return _m.I_nameLookupLookupIp2ResultTag
 }
@@ -422,6 +458,7 @@ func (_m *NameLookupLookupIp2Result) Ordinal() uint64 {
 }
 
 func (_m *NameLookupLookupIp2Result) SetResponse(response NameLookupLookupIp2Response) {
+	_m.reset()
 	_m.I_nameLookupLookupIp2ResultTag = NameLookupLookupIp2ResultResponse
 	_m.Response = response
 }
@@ -433,6 +470,7 @@ func NameLookupLookupIp2ResultWithResponse(response NameLookupLookupIp2Response)
 }
 
 func (_m *NameLookupLookupIp2Result) SetErr(err LookupError) {
+	_m.reset()
 	_m.I_nameLookupLookupIp2ResultTag = NameLookupLookupIp2ResultErr
 	_m.Err = err
 }
@@ -456,6 +494,23 @@ type NameLookupLookupHostnameResult struct {
 	Err                                 LookupError                      `fidl_ordinal:"2"`
 }
 
+var I_nameLookupLookupHostnameResultTag_zeroed = NameLookupLookupHostnameResult{}
+
+// reset zeroes out all existing variant data, but does not clear the tag value.
+// This method is meant to be used internally by Set...()-like methods to
+// "reset" the union container back to a fully zeroed state before setting a new
+// variant. Failing to do this will result in newly constructed unions and
+// modified-in-place unions with ostensibly the same variant to fail equality
+// checks.
+func (_m *NameLookupLookupHostnameResult) reset() {
+	switch _m.I_nameLookupLookupHostnameResultTag {
+	case 1:
+		_m.Response = I_nameLookupLookupHostnameResultTag_zeroed.Response
+	case 2:
+		_m.Err = I_nameLookupLookupHostnameResultTag_zeroed.Err
+	}
+}
+
 func (_m *NameLookupLookupHostnameResult) Which() I_nameLookupLookupHostnameResultTag {
 	return _m.I_nameLookupLookupHostnameResultTag
 }
@@ -465,6 +520,7 @@ func (_m *NameLookupLookupHostnameResult) Ordinal() uint64 {
 }
 
 func (_m *NameLookupLookupHostnameResult) SetResponse(response NameLookupLookupHostnameResponse) {
+	_m.reset()
 	_m.I_nameLookupLookupHostnameResultTag = NameLookupLookupHostnameResultResponse
 	_m.Response = response
 }
@@ -476,6 +532,7 @@ func NameLookupLookupHostnameResultWithResponse(response NameLookupLookupHostnam
 }
 
 func (_m *NameLookupLookupHostnameResult) SetErr(err LookupError) {
+	_m.reset()
 	_m.I_nameLookupLookupHostnameResultTag = NameLookupLookupHostnameResultErr
 	_m.Err = err
 }
@@ -500,6 +557,23 @@ type IpAddress struct {
 	Ipv6           Ipv6Address `fidl_ordinal:"2"`
 }
 
+var I_ipAddressTag_zeroed = IpAddress{}
+
+// reset zeroes out all existing variant data, but does not clear the tag value.
+// This method is meant to be used internally by Set...()-like methods to
+// "reset" the union container back to a fully zeroed state before setting a new
+// variant. Failing to do this will result in newly constructed unions and
+// modified-in-place unions with ostensibly the same variant to fail equality
+// checks.
+func (_m *IpAddress) reset() {
+	switch _m.I_ipAddressTag {
+	case 1:
+		_m.Ipv4 = I_ipAddressTag_zeroed.Ipv4
+	case 2:
+		_m.Ipv6 = I_ipAddressTag_zeroed.Ipv6
+	}
+}
+
 func (_m *IpAddress) Which() I_ipAddressTag {
 	return _m.I_ipAddressTag
 }
@@ -509,6 +583,7 @@ func (_m *IpAddress) Ordinal() uint64 {
 }
 
 func (_m *IpAddress) SetIpv4(ipv4 Ipv4Address) {
+	_m.reset()
 	_m.I_ipAddressTag = IpAddressIpv4
 	_m.Ipv4 = ipv4
 }
@@ -520,6 +595,7 @@ func IpAddressWithIpv4(ipv4 Ipv4Address) IpAddress {
 }
 
 func (_m *IpAddress) SetIpv6(ipv6 Ipv6Address) {
+	_m.reset()
 	_m.I_ipAddressTag = IpAddressIpv6
 	_m.Ipv6 = ipv6
 }
@@ -544,6 +620,23 @@ type SocketAddress struct {
 	Ipv6               Ipv6SocketAddress `fidl_ordinal:"2"`
 }
 
+var I_socketAddressTag_zeroed = SocketAddress{}
+
+// reset zeroes out all existing variant data, but does not clear the tag value.
+// This method is meant to be used internally by Set...()-like methods to
+// "reset" the union container back to a fully zeroed state before setting a new
+// variant. Failing to do this will result in newly constructed unions and
+// modified-in-place unions with ostensibly the same variant to fail equality
+// checks.
+func (_m *SocketAddress) reset() {
+	switch _m.I_socketAddressTag {
+	case 1:
+		_m.Ipv4 = I_socketAddressTag_zeroed.Ipv4
+	case 2:
+		_m.Ipv6 = I_socketAddressTag_zeroed.Ipv6
+	}
+}
+
 func (_m *SocketAddress) Which() I_socketAddressTag {
 	return _m.I_socketAddressTag
 }
@@ -553,6 +646,7 @@ func (_m *SocketAddress) Ordinal() uint64 {
 }
 
 func (_m *SocketAddress) SetIpv4(ipv4 Ipv4SocketAddress) {
+	_m.reset()
 	_m.I_socketAddressTag = SocketAddressIpv4
 	_m.Ipv4 = ipv4
 }
@@ -564,6 +658,7 @@ func SocketAddressWithIpv4(ipv4 Ipv4SocketAddress) SocketAddress {
 }
 
 func (_m *SocketAddress) SetIpv6(ipv6 Ipv6SocketAddress) {
+	_m.reset()
 	_m.I_socketAddressTag = SocketAddressIpv6
 	_m.Ipv6 = ipv6
 }

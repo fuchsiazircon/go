@@ -1591,6 +1591,37 @@ type NodeInfo struct {
 	StreamSocket   StreamSocket    `fidl_ordinal:"10"`
 }
 
+var I_nodeInfoTag_zeroed = NodeInfo{}
+
+// reset zeroes out all existing variant data, but does not clear the tag value.
+// This method is meant to be used internally by Set...()-like methods to
+// "reset" the union container back to a fully zeroed state before setting a new
+// variant. Failing to do this will result in newly constructed unions and
+// modified-in-place unions with ostensibly the same variant to fail equality
+// checks.
+func (_m *NodeInfo) reset() {
+	switch _m.I_nodeInfoTag {
+	case 1:
+		_m.Service = I_nodeInfoTag_zeroed.Service
+	case 2:
+		_m.File = I_nodeInfoTag_zeroed.File
+	case 3:
+		_m.Directory = I_nodeInfoTag_zeroed.Directory
+	case 4:
+		_m.Pipe = I_nodeInfoTag_zeroed.Pipe
+	case 5:
+		_m.Vmofile = I_nodeInfoTag_zeroed.Vmofile
+	case 6:
+		_m.Device = I_nodeInfoTag_zeroed.Device
+	case 7:
+		_m.Tty = I_nodeInfoTag_zeroed.Tty
+	case 9:
+		_m.DatagramSocket = I_nodeInfoTag_zeroed.DatagramSocket
+	case 10:
+		_m.StreamSocket = I_nodeInfoTag_zeroed.StreamSocket
+	}
+}
+
 func (_m *NodeInfo) Which() I_nodeInfoTag {
 	return _m.I_nodeInfoTag
 }
@@ -1600,6 +1631,7 @@ func (_m *NodeInfo) Ordinal() uint64 {
 }
 
 func (_m *NodeInfo) SetService(service Service) {
+	_m.reset()
 	_m.I_nodeInfoTag = NodeInfoService
 	_m.Service = service
 }
@@ -1611,6 +1643,7 @@ func NodeInfoWithService(service Service) NodeInfo {
 }
 
 func (_m *NodeInfo) SetFile(file FileObject) {
+	_m.reset()
 	_m.I_nodeInfoTag = NodeInfoFile
 	_m.File = file
 }
@@ -1622,6 +1655,7 @@ func NodeInfoWithFile(file FileObject) NodeInfo {
 }
 
 func (_m *NodeInfo) SetDirectory(directory DirectoryObject) {
+	_m.reset()
 	_m.I_nodeInfoTag = NodeInfoDirectory
 	_m.Directory = directory
 }
@@ -1633,6 +1667,7 @@ func NodeInfoWithDirectory(directory DirectoryObject) NodeInfo {
 }
 
 func (_m *NodeInfo) SetPipe(pipe Pipe) {
+	_m.reset()
 	_m.I_nodeInfoTag = NodeInfoPipe
 	_m.Pipe = pipe
 }
@@ -1644,6 +1679,7 @@ func NodeInfoWithPipe(pipe Pipe) NodeInfo {
 }
 
 func (_m *NodeInfo) SetVmofile(vmofile Vmofile) {
+	_m.reset()
 	_m.I_nodeInfoTag = NodeInfoVmofile
 	_m.Vmofile = vmofile
 }
@@ -1655,6 +1691,7 @@ func NodeInfoWithVmofile(vmofile Vmofile) NodeInfo {
 }
 
 func (_m *NodeInfo) SetDevice(device Device) {
+	_m.reset()
 	_m.I_nodeInfoTag = NodeInfoDevice
 	_m.Device = device
 }
@@ -1666,6 +1703,7 @@ func NodeInfoWithDevice(device Device) NodeInfo {
 }
 
 func (_m *NodeInfo) SetTty(tty Tty) {
+	_m.reset()
 	_m.I_nodeInfoTag = NodeInfoTty
 	_m.Tty = tty
 }
@@ -1677,6 +1715,7 @@ func NodeInfoWithTty(tty Tty) NodeInfo {
 }
 
 func (_m *NodeInfo) SetDatagramSocket(datagramSocket DatagramSocket) {
+	_m.reset()
 	_m.I_nodeInfoTag = NodeInfoDatagramSocket
 	_m.DatagramSocket = datagramSocket
 }
@@ -1688,6 +1727,7 @@ func NodeInfoWithDatagramSocket(datagramSocket DatagramSocket) NodeInfo {
 }
 
 func (_m *NodeInfo) SetStreamSocket(streamSocket StreamSocket) {
+	_m.reset()
 	_m.I_nodeInfoTag = NodeInfoStreamSocket
 	_m.StreamSocket = streamSocket
 }
@@ -2177,7 +2217,8 @@ func (p *FileWithCtxInterface) NodeSetFlags(ctx_ _bindings.Context, flags uint32
 // Reads `count` bytes at the seek offset.
 // The seek offset is moved forward by the number of bytes read.
 //
-// This method requires following rights: `OPEN_RIGHT_READABLE`.
+// This method requires following rights: `OPEN_RIGHT_READABLE`, otherwise returns
+// `ZX_ERR_BAD_HANDLE`.
 func (p *FileWithCtxInterface) Read(ctx_ _bindings.Context, count uint64) (int32, []uint8, error) {
 	req_ := &fileWithCtxReadRequest{
 		Count: count,
@@ -2190,7 +2231,8 @@ func (p *FileWithCtxInterface) Read(ctx_ _bindings.Context, count uint64) (int32
 // Reads `count` bytes at the provided offset.
 // Does not affect the seek offset.
 //
-// This method requires following rights: `OPEN_RIGHT_READABLE`.
+// This method requires following rights: `OPEN_RIGHT_READABLE`, otherwise returns
+// `ZX_ERR_BAD_HANDLE`.
 func (p *FileWithCtxInterface) ReadAt(ctx_ _bindings.Context, count uint64, offset uint64) (int32, []uint8, error) {
 	req_ := &fileWithCtxReadAtRequest{
 		Count:  count,
@@ -2204,7 +2246,8 @@ func (p *FileWithCtxInterface) ReadAt(ctx_ _bindings.Context, count uint64, offs
 // Writes data at the seek offset.
 // The seek offset is moved forward by the number of bytes written.
 //
-// This method requires following rights: `OPEN_RIGHT_WRITABLE`.
+// This method requires following rights: `OPEN_RIGHT_WRITABLE`, otherwise returns
+// `ZX_ERR_BAD_HANDLE`.
 func (p *FileWithCtxInterface) Write(ctx_ _bindings.Context, data []uint8) (int32, uint64, error) {
 	req_ := &fileWithCtxWriteRequest{
 		Data: data,
@@ -2217,7 +2260,8 @@ func (p *FileWithCtxInterface) Write(ctx_ _bindings.Context, data []uint8) (int3
 // Writes data to the provided offset.
 // Does not affect the seek offset.
 //
-// This method requires following rights: `OPEN_RIGHT_WRITABLE`.
+// This method requires following rights: `OPEN_RIGHT_WRITABLE`, otherwise returns
+// `ZX_ERR_BAD_HANDLE`.
 func (p *FileWithCtxInterface) WriteAt(ctx_ _bindings.Context, data []uint8, offset uint64) (int32, uint64, error) {
 	req_ := &fileWithCtxWriteAtRequest{
 		Data:   data,
@@ -2244,7 +2288,8 @@ func (p *FileWithCtxInterface) Seek(ctx_ _bindings.Context, offset int64, start 
 
 // Shrinks the file size to 'length' bytes.
 //
-// This method requires following rights: `OPEN_RIGHT_WRITABLE`.
+// This method requires following rights: `OPEN_RIGHT_WRITABLE`, otherwise returns
+// `ZX_ERR_BAD_HANDLE`.
 func (p *FileWithCtxInterface) Truncate(ctx_ _bindings.Context, length uint64) (int32, error) {
 	req_ := &fileWithCtxTruncateRequest{
 		Length: length,
@@ -2385,22 +2430,26 @@ type FileWithCtx interface {
 	// Reads `count` bytes at the seek offset.
 	// The seek offset is moved forward by the number of bytes read.
 	//
-	// This method requires following rights: `OPEN_RIGHT_READABLE`.
+	// This method requires following rights: `OPEN_RIGHT_READABLE`, otherwise returns
+	// `ZX_ERR_BAD_HANDLE`.
 	Read(ctx_ _bindings.Context, count uint64) (int32, []uint8, error)
 	// Reads `count` bytes at the provided offset.
 	// Does not affect the seek offset.
 	//
-	// This method requires following rights: `OPEN_RIGHT_READABLE`.
+	// This method requires following rights: `OPEN_RIGHT_READABLE`, otherwise returns
+	// `ZX_ERR_BAD_HANDLE`.
 	ReadAt(ctx_ _bindings.Context, count uint64, offset uint64) (int32, []uint8, error)
 	// Writes data at the seek offset.
 	// The seek offset is moved forward by the number of bytes written.
 	//
-	// This method requires following rights: `OPEN_RIGHT_WRITABLE`.
+	// This method requires following rights: `OPEN_RIGHT_WRITABLE`, otherwise returns
+	// `ZX_ERR_BAD_HANDLE`.
 	Write(ctx_ _bindings.Context, data []uint8) (int32, uint64, error)
 	// Writes data to the provided offset.
 	// Does not affect the seek offset.
 	//
-	// This method requires following rights: `OPEN_RIGHT_WRITABLE`.
+	// This method requires following rights: `OPEN_RIGHT_WRITABLE`, otherwise returns
+	// `ZX_ERR_BAD_HANDLE`.
 	WriteAt(ctx_ _bindings.Context, data []uint8, offset uint64) (int32, uint64, error)
 	// Moves the offset at which the next invocation of `Read()` or `Write()` will
 	// occur.
@@ -2409,7 +2458,8 @@ type FileWithCtx interface {
 	Seek(ctx_ _bindings.Context, offset int64, start SeekOrigin) (int32, uint64, error)
 	// Shrinks the file size to 'length' bytes.
 	//
-	// This method requires following rights: `OPEN_RIGHT_WRITABLE`.
+	// This method requires following rights: `OPEN_RIGHT_WRITABLE`, otherwise returns
+	// `ZX_ERR_BAD_HANDLE`.
 	Truncate(ctx_ _bindings.Context, length uint64) (int32, error)
 	// Acquires the `Directory.Open` rights and flags used to access this file.
 	//
