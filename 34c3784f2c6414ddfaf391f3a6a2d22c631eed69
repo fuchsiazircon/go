@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9853e8a2_c5bcb82b",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 44750
+      },
+      "writtenOn": "2020-12-01T16:57:03Z",
+      "side": 1,
+      "message": "Is this solely a mechanical regen? In cases like this it\u0027s useful to mention it, e.g. \"this is a mechanical regen from running `fx exec ...`\"",
+      "revId": "34c3784f2c6414ddfaf391f3a6a2d22c631eed69",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "10ad5729_a30edb18",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 44750
+      },
+      "writtenOn": "2020-12-01T16:57:03Z",
+      "side": 1,
+      "message": "probably \"Fixed\" will be detected properly",
+      "range": {
+        "startLine": 13,
+        "startChar": 0,
+        "endLine": 13,
+        "endChar": 3
+      },
+      "revId": "34c3784f2c6414ddfaf391f3a6a2d22c631eed69",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    }
+  ]
+}
