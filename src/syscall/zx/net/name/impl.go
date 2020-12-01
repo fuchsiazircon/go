@@ -89,6 +89,23 @@ type DnsServerSource struct {
 	Dhcpv6 Dhcpv6DnsServerSource `fidl_ordinal:"4"`
 }
 
+func (_m *DnsServerSource) reset() {
+	switch _m.I_dnsServerSourceTag {
+	case 1:
+		var _zeroed StaticDnsServerSource
+		_m.StaticSource = _zeroed
+	case 2:
+		var _zeroed DhcpDnsServerSource
+		_m.Dhcp = _zeroed
+	case 3:
+		var _zeroed NdpDnsServerSource
+		_m.Ndp = _zeroed
+	case 4:
+		var _zeroed Dhcpv6DnsServerSource
+		_m.Dhcpv6 = _zeroed
+	}
+}
+
 func (_m *DnsServerSource) Which() I_dnsServerSourceTag {
 	return _m.I_dnsServerSourceTag
 }
@@ -98,6 +115,7 @@ func (_m *DnsServerSource) Ordinal() uint64 {
 }
 
 func (_m *DnsServerSource) SetStaticSource(staticSource StaticDnsServerSource) {
+	_m.reset()
 	_m.I_dnsServerSourceTag = DnsServerSourceStaticSource
 	_m.StaticSource = staticSource
 }
@@ -109,6 +127,7 @@ func DnsServerSourceWithStaticSource(staticSource StaticDnsServerSource) DnsServ
 }
 
 func (_m *DnsServerSource) SetDhcp(dhcp DhcpDnsServerSource) {
+	_m.reset()
 	_m.I_dnsServerSourceTag = DnsServerSourceDhcp
 	_m.Dhcp = dhcp
 }
@@ -120,6 +139,7 @@ func DnsServerSourceWithDhcp(dhcp DhcpDnsServerSource) DnsServerSource {
 }
 
 func (_m *DnsServerSource) SetNdp(ndp NdpDnsServerSource) {
+	_m.reset()
 	_m.I_dnsServerSourceTag = DnsServerSourceNdp
 	_m.Ndp = ndp
 }
@@ -131,6 +151,7 @@ func DnsServerSourceWithNdp(ndp NdpDnsServerSource) DnsServerSource {
 }
 
 func (_m *DnsServerSource) SetDhcpv6(dhcpv6 Dhcpv6DnsServerSource) {
+	_m.reset()
 	_m.I_dnsServerSourceTag = DnsServerSourceDhcpv6
 	_m.Dhcpv6 = dhcpv6
 }
@@ -154,6 +175,17 @@ type LookupAdminSetDnsServersResult struct {
 	Err                                 int32                            `fidl_ordinal:"2"`
 }
 
+func (_m *LookupAdminSetDnsServersResult) reset() {
+	switch _m.I_lookupAdminSetDnsServersResultTag {
+	case 1:
+		var _zeroed LookupAdminSetDnsServersResponse
+		_m.Response = _zeroed
+	case 2:
+		var _zeroed int32
+		_m.Err = _zeroed
+	}
+}
+
 func (_m *LookupAdminSetDnsServersResult) Which() I_lookupAdminSetDnsServersResultTag {
 	return _m.I_lookupAdminSetDnsServersResultTag
 }
@@ -163,6 +195,7 @@ func (_m *LookupAdminSetDnsServersResult) Ordinal() uint64 {
 }
 
 func (_m *LookupAdminSetDnsServersResult) SetResponse(response LookupAdminSetDnsServersResponse) {
+	_m.reset()
 	_m.I_lookupAdminSetDnsServersResultTag = LookupAdminSetDnsServersResultResponse
 	_m.Response = response
 }
@@ -174,6 +207,7 @@ func LookupAdminSetDnsServersResultWithResponse(response LookupAdminSetDnsServer
 }
 
 func (_m *LookupAdminSetDnsServersResult) SetErr(err int32) {
+	_m.reset()
 	_m.I_lookupAdminSetDnsServersResultTag = LookupAdminSetDnsServersResultErr
 	_m.Err = err
 }
