@@ -46,6 +46,30 @@
       },
       "revId": "ad8d55ffc47f409e6a3f3a5fe6537a9e592cb303",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "00554d7a_4b95d39d",
+        "filename": "src/syscall/zx/fidl/fidl_test/encoding_fuchsia_test.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 709,
+      "author": {
+        "id": 46415
+      },
+      "writtenOn": "2020-12-01T00:51:11Z",
+      "side": 1,
+      "message": "Will make a follow-on CL fixing this.  Taking a quick look through the other bindings, I see that Dart, Rust, and HLCPP are all able to overload the operator directly (thus, no name to copy).  In the case of Go, does \"InvertBits\" seem good to everyone?",
+      "parentUuid": "212f11fd_1f01e0d0",
+      "range": {
+        "startLine": 709,
+        "startChar": 18,
+        "endLine": 709,
+        "endChar": 33
+      },
+      "revId": "ad8d55ffc47f409e6a3f3a5fe6537a9e592cb303",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
     }
   ]
 }
