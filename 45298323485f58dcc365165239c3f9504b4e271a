@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "49223864_78eb25f9",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 44750
+      },
+      "writtenOn": "2020-12-01T21:30:15Z",
+      "side": 1,
+      "message": "Sorry, meant to comment this on the last PS: could you add a unit test for this as well? I believe that there\u0027s an existing TestUnionApi test in encoding_fuchsia_test.go",
+      "revId": "45298323485f58dcc365165239c3f9504b4e271a",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    }
+  ]
+}
