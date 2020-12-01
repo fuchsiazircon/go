@@ -1134,6 +1134,17 @@ type DeviceOpenSessionResult struct {
 	Err                          int32                     `fidl_ordinal:"2"`
 }
 
+var I_deviceOpenSessionResultTag_zeroed = DeviceOpenSessionResult{}
+
+func (_m *DeviceOpenSessionResult) reset() {
+	switch _m.I_deviceOpenSessionResultTag {
+	case 1:
+		_m.Response = I_deviceOpenSessionResultTag_zeroed.Response
+	case 2:
+		_m.Err = I_deviceOpenSessionResultTag_zeroed.Err
+	}
+}
+
 func (_m *DeviceOpenSessionResult) Which() I_deviceOpenSessionResultTag {
 	return _m.I_deviceOpenSessionResultTag
 }
@@ -1143,6 +1154,7 @@ func (_m *DeviceOpenSessionResult) Ordinal() uint64 {
 }
 
 func (_m *DeviceOpenSessionResult) SetResponse(response DeviceOpenSessionResponse) {
+	_m.reset()
 	_m.I_deviceOpenSessionResultTag = DeviceOpenSessionResultResponse
 	_m.Response = response
 }
@@ -1154,6 +1166,7 @@ func DeviceOpenSessionResultWithResponse(response DeviceOpenSessionResponse) Dev
 }
 
 func (_m *DeviceOpenSessionResult) SetErr(err int32) {
+	_m.reset()
 	_m.I_deviceOpenSessionResultTag = DeviceOpenSessionResultErr
 	_m.Err = err
 }
