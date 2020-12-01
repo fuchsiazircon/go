@@ -18,6 +18,24 @@
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "ac97bbe6_bacb8ae2",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 46415
+      },
+      "writtenOn": "2020-12-01T21:16:42Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "9853e8a2_c5bcb82b",
+      "revId": "34c3784f2c6414ddfaf391f3a6a2d22c631eed69",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "10ad5729_a30edb18",
@@ -31,6 +49,30 @@
       "writtenOn": "2020-12-01T16:57:03Z",
       "side": 1,
       "message": "probably \"Fixed\" will be detected properly",
+      "range": {
+        "startLine": 13,
+        "startChar": 0,
+        "endLine": 13,
+        "endChar": 3
+      },
+      "revId": "34c3784f2c6414ddfaf391f3a6a2d22c631eed69",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c1f00d2c_f08640b0",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 46415
+      },
+      "writtenOn": "2020-12-01T21:16:42Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "10ad5729_a30edb18",
       "range": {
         "startLine": 13,
         "startChar": 0,
