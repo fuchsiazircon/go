@@ -70,6 +70,30 @@
       },
       "revId": "ad8d55ffc47f409e6a3f3a5fe6537a9e592cb303",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "120f7b99_78cd3fb2",
+        "filename": "src/syscall/zx/fidl/fidl_test/encoding_fuchsia_test.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 709,
+      "author": {
+        "id": 31168
+      },
+      "writtenOn": "2020-12-01T02:51:15Z",
+      "side": 1,
+      "message": "InvertBits SGTM\n\nMaybe you can add that name recommendation to the bindings spec as well. For instance, java doesn\u0027t provide operator overloading either, so someone designing bindings for that target language would have the same sort of questions that we are working through here 😊",
+      "parentUuid": "00554d7a_4b95d39d",
+      "range": {
+        "startLine": 709,
+        "startChar": 18,
+        "endLine": 709,
+        "endChar": 33
+      },
+      "revId": "ad8d55ffc47f409e6a3f3a5fe6537a9e592cb303",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
     }
   ]
 }
