@@ -394,8 +394,8 @@ func (x StatusFlags) GetUnknownBits() uint64 {
 	return uint64(^StatusFlags_Mask & x)
 }
 
-func (x StatusFlags) InvertKnownBits() StatusFlags {
-	return (^StatusFlags_Mask & x) | (StatusFlags_Mask & ^x)
+func (x StatusFlags) InvertBits() StatusFlags {
+	return StatusFlags_Mask & ^x
 }
 
 // HasBits validates that all flipped bits in the mask are set.
@@ -446,8 +446,8 @@ func (x EthernetFeatures) GetUnknownBits() uint64 {
 	return uint64(^EthernetFeatures_Mask & x)
 }
 
-func (x EthernetFeatures) InvertKnownBits() EthernetFeatures {
-	return (^EthernetFeatures_Mask & x) | (EthernetFeatures_Mask & ^x)
+func (x EthernetFeatures) InvertBits() EthernetFeatures {
+	return EthernetFeatures_Mask & ^x
 }
 
 // HasBits validates that all flipped bits in the mask are set.
@@ -521,8 +521,8 @@ func (x RxFlags) GetUnknownBits() uint64 {
 	return uint64(^RxFlags_Mask & x)
 }
 
-func (x RxFlags) InvertKnownBits() RxFlags {
-	return (^RxFlags_Mask & x) | (RxFlags_Mask & ^x)
+func (x RxFlags) InvertBits() RxFlags {
+	return RxFlags_Mask & ^x
 }
 
 // HasBits validates that all flipped bits in the mask are set.
@@ -621,8 +621,8 @@ func (x TxFlags) GetUnknownBits() uint64 {
 	return uint64(^TxFlags_Mask & x)
 }
 
-func (x TxFlags) InvertKnownBits() TxFlags {
-	return (^TxFlags_Mask & x) | (TxFlags_Mask & ^x)
+func (x TxFlags) InvertBits() TxFlags {
+	return TxFlags_Mask & ^x
 }
 
 // HasBits validates that all flipped bits in the mask are set.
@@ -703,8 +703,8 @@ func (x TxReturnFlags) GetUnknownBits() uint64 {
 	return uint64(^TxReturnFlags_Mask & x)
 }
 
-func (x TxReturnFlags) InvertKnownBits() TxReturnFlags {
-	return (^TxReturnFlags_Mask & x) | (TxReturnFlags_Mask & ^x)
+func (x TxReturnFlags) InvertBits() TxReturnFlags {
+	return TxReturnFlags_Mask & ^x
 }
 
 // HasBits validates that all flipped bits in the mask are set.
@@ -759,8 +759,8 @@ func (x SessionFlags) GetUnknownBits() uint64 {
 	return uint64(^SessionFlags_Mask & x)
 }
 
-func (x SessionFlags) InvertKnownBits() SessionFlags {
-	return (^SessionFlags_Mask & x) | (SessionFlags_Mask & ^x)
+func (x SessionFlags) InvertBits() SessionFlags {
+	return SessionFlags_Mask & ^x
 }
 
 // HasBits validates that all flipped bits in the mask are set.
