@@ -22,7 +22,7 @@ const (
 	// Default log level used to initialize loggers.
 	LogLevelDefault uint8 = 48
 	// Max number of tags that can be passed to filter by listener.
-	MaxTags uint8 = 5
+	MaxTags uint8 = 8
 	// Max tag length that can be passed to filter by listener.
 	MaxTagLenBytes uint8 = 63
 	// A placeholder tag which indicates to a `LogSink` that the tag should be replaced with
@@ -167,7 +167,7 @@ type LogFilterOptions struct {
 	// Passed tags should not be more than `MAX_TAG_LEN_BYTES` bytes in length
 	// and max tags can be `MAX_TAGS`.
 	// Listener would be discarded if the limit is not followed.
-	Tags []string `fidl_offset_v1:"40" fidl_bounds:"5,63"`
+	Tags []string `fidl_offset_v1:"40" fidl_bounds:"8,63"`
 }
 
 var _mLogFilterOptions = _bindings.CreateLazyMarshaler(LogFilterOptions{})

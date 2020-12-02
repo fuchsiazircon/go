@@ -2177,7 +2177,8 @@ func (p *FileWithCtxInterface) NodeSetFlags(ctx_ _bindings.Context, flags uint32
 // Reads `count` bytes at the seek offset.
 // The seek offset is moved forward by the number of bytes read.
 //
-// This method requires following rights: `OPEN_RIGHT_READABLE`.
+// This method requires following rights: `OPEN_RIGHT_READABLE`, otherwise returns
+// `ZX_ERR_BAD_HANDLE`.
 func (p *FileWithCtxInterface) Read(ctx_ _bindings.Context, count uint64) (int32, []uint8, error) {
 	req_ := &fileWithCtxReadRequest{
 		Count: count,
@@ -2190,7 +2191,8 @@ func (p *FileWithCtxInterface) Read(ctx_ _bindings.Context, count uint64) (int32
 // Reads `count` bytes at the provided offset.
 // Does not affect the seek offset.
 //
-// This method requires following rights: `OPEN_RIGHT_READABLE`.
+// This method requires following rights: `OPEN_RIGHT_READABLE`, otherwise returns
+// `ZX_ERR_BAD_HANDLE`.
 func (p *FileWithCtxInterface) ReadAt(ctx_ _bindings.Context, count uint64, offset uint64) (int32, []uint8, error) {
 	req_ := &fileWithCtxReadAtRequest{
 		Count:  count,
@@ -2204,7 +2206,8 @@ func (p *FileWithCtxInterface) ReadAt(ctx_ _bindings.Context, count uint64, offs
 // Writes data at the seek offset.
 // The seek offset is moved forward by the number of bytes written.
 //
-// This method requires following rights: `OPEN_RIGHT_WRITABLE`.
+// This method requires following rights: `OPEN_RIGHT_WRITABLE`, otherwise returns
+// `ZX_ERR_BAD_HANDLE`.
 func (p *FileWithCtxInterface) Write(ctx_ _bindings.Context, data []uint8) (int32, uint64, error) {
 	req_ := &fileWithCtxWriteRequest{
 		Data: data,
@@ -2217,7 +2220,8 @@ func (p *FileWithCtxInterface) Write(ctx_ _bindings.Context, data []uint8) (int3
 // Writes data to the provided offset.
 // Does not affect the seek offset.
 //
-// This method requires following rights: `OPEN_RIGHT_WRITABLE`.
+// This method requires following rights: `OPEN_RIGHT_WRITABLE`, otherwise returns
+// `ZX_ERR_BAD_HANDLE`.
 func (p *FileWithCtxInterface) WriteAt(ctx_ _bindings.Context, data []uint8, offset uint64) (int32, uint64, error) {
 	req_ := &fileWithCtxWriteAtRequest{
 		Data:   data,
@@ -2244,7 +2248,8 @@ func (p *FileWithCtxInterface) Seek(ctx_ _bindings.Context, offset int64, start 
 
 // Shrinks the file size to 'length' bytes.
 //
-// This method requires following rights: `OPEN_RIGHT_WRITABLE`.
+// This method requires following rights: `OPEN_RIGHT_WRITABLE`, otherwise returns
+// `ZX_ERR_BAD_HANDLE`.
 func (p *FileWithCtxInterface) Truncate(ctx_ _bindings.Context, length uint64) (int32, error) {
 	req_ := &fileWithCtxTruncateRequest{
 		Length: length,
@@ -2385,22 +2390,26 @@ type FileWithCtx interface {
 	// Reads `count` bytes at the seek offset.
 	// The seek offset is moved forward by the number of bytes read.
 	//
-	// This method requires following rights: `OPEN_RIGHT_READABLE`.
+	// This method requires following rights: `OPEN_RIGHT_READABLE`, otherwise returns
+	// `ZX_ERR_BAD_HANDLE`.
 	Read(ctx_ _bindings.Context, count uint64) (int32, []uint8, error)
 	// Reads `count` bytes at the provided offset.
 	// Does not affect the seek offset.
 	//
-	// This method requires following rights: `OPEN_RIGHT_READABLE`.
+	// This method requires following rights: `OPEN_RIGHT_READABLE`, otherwise returns
+	// `ZX_ERR_BAD_HANDLE`.
 	ReadAt(ctx_ _bindings.Context, count uint64, offset uint64) (int32, []uint8, error)
 	// Writes data at the seek offset.
 	// The seek offset is moved forward by the number of bytes written.
 	//
-	// This method requires following rights: `OPEN_RIGHT_WRITABLE`.
+	// This method requires following rights: `OPEN_RIGHT_WRITABLE`, otherwise returns
+	// `ZX_ERR_BAD_HANDLE`.
 	Write(ctx_ _bindings.Context, data []uint8) (int32, uint64, error)
 	// Writes data to the provided offset.
 	// Does not affect the seek offset.
 	//
-	// This method requires following rights: `OPEN_RIGHT_WRITABLE`.
+	// This method requires following rights: `OPEN_RIGHT_WRITABLE`, otherwise returns
+	// `ZX_ERR_BAD_HANDLE`.
 	WriteAt(ctx_ _bindings.Context, data []uint8, offset uint64) (int32, uint64, error)
 	// Moves the offset at which the next invocation of `Read()` or `Write()` will
 	// occur.
@@ -2409,7 +2418,8 @@ type FileWithCtx interface {
 	Seek(ctx_ _bindings.Context, offset int64, start SeekOrigin) (int32, uint64, error)
 	// Shrinks the file size to 'length' bytes.
 	//
-	// This method requires following rights: `OPEN_RIGHT_WRITABLE`.
+	// This method requires following rights: `OPEN_RIGHT_WRITABLE`, otherwise returns
+	// `ZX_ERR_BAD_HANDLE`.
 	Truncate(ctx_ _bindings.Context, length uint64) (int32, error)
 	// Acquires the `Directory.Open` rights and flags used to access this file.
 	//

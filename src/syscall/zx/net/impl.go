@@ -108,8 +108,8 @@ func (x LookupIpOptions) GetUnknownBits() uint64 {
 	return uint64(^LookupIpOptions_Mask & x)
 }
 
-func (x LookupIpOptions) InvertKnownBits() LookupIpOptions {
-	return (^LookupIpOptions_Mask & x) | (LookupIpOptions_Mask & ^x)
+func (x LookupIpOptions) InvertBits() LookupIpOptions {
+	return LookupIpOptions_Mask & ^x
 }
 
 // HasBits validates that all flipped bits in the mask are set.
