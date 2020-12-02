@@ -322,8 +322,8 @@ func (x ConnectionInfoQuery) GetUnknownBits() uint64 {
 	return uint64(^ConnectionInfoQuery_Mask & x)
 }
 
-func (x ConnectionInfoQuery) InvertKnownBits() ConnectionInfoQuery {
-	return (^ConnectionInfoQuery_Mask & x) | (ConnectionInfoQuery_Mask & ^x)
+func (x ConnectionInfoQuery) InvertBits() ConnectionInfoQuery {
+	return ConnectionInfoQuery_Mask & ^x
 }
 
 // HasBits validates that all flipped bits in the mask are set.
@@ -397,8 +397,8 @@ func (x NodeProtocols) GetUnknownBits() uint64 {
 	return uint64(^NodeProtocols_Mask & x)
 }
 
-func (x NodeProtocols) InvertKnownBits() NodeProtocols {
-	return (^NodeProtocols_Mask & x) | (NodeProtocols_Mask & ^x)
+func (x NodeProtocols) InvertBits() NodeProtocols {
+	return NodeProtocols_Mask & ^x
 }
 
 // HasBits validates that all flipped bits in the mask are set.
@@ -464,8 +464,8 @@ func (x ConnectionFlags) GetUnknownBits() uint64 {
 	return uint64(^ConnectionFlags_Mask & x)
 }
 
-func (x ConnectionFlags) InvertKnownBits() ConnectionFlags {
-	return (^ConnectionFlags_Mask & x) | (ConnectionFlags_Mask & ^x)
+func (x ConnectionFlags) InvertBits() ConnectionFlags {
+	return ConnectionFlags_Mask & ^x
 }
 
 // HasBits validates that all flipped bits in the mask are set.
@@ -521,8 +521,8 @@ func (x DeviceSignal) GetUnknownBits() uint64 {
 	return uint64(^DeviceSignal_Mask & x)
 }
 
-func (x DeviceSignal) InvertKnownBits() DeviceSignal {
-	return (^DeviceSignal_Mask & x) | (DeviceSignal_Mask & ^x)
+func (x DeviceSignal) InvertBits() DeviceSignal {
+	return DeviceSignal_Mask & ^x
 }
 
 // HasBits validates that all flipped bits in the mask are set.
@@ -581,8 +581,8 @@ func (x DirectoryWatchMask) GetUnknownBits() uint64 {
 	return uint64(^DirectoryWatchMask_Mask & x)
 }
 
-func (x DirectoryWatchMask) InvertKnownBits() DirectoryWatchMask {
-	return (^DirectoryWatchMask_Mask & x) | (DirectoryWatchMask_Mask & ^x)
+func (x DirectoryWatchMask) InvertBits() DirectoryWatchMask {
+	return DirectoryWatchMask_Mask & ^x
 }
 
 // HasBits validates that all flipped bits in the mask are set.
@@ -638,8 +638,8 @@ func (x VmoFlags) GetUnknownBits() uint64 {
 	return uint64(^VmoFlags_Mask & x)
 }
 
-func (x VmoFlags) InvertKnownBits() VmoFlags {
-	return (^VmoFlags_Mask & x) | (VmoFlags_Mask & ^x)
+func (x VmoFlags) InvertBits() VmoFlags {
+	return VmoFlags_Mask & ^x
 }
 
 // HasBits validates that all flipped bits in the mask are set.
@@ -694,8 +694,8 @@ func (x FileSignal) GetUnknownBits() uint64 {
 	return uint64(^FileSignal_Mask & x)
 }
 
-func (x FileSignal) InvertKnownBits() FileSignal {
-	return (^FileSignal_Mask & x) | (FileSignal_Mask & ^x)
+func (x FileSignal) InvertBits() FileSignal {
+	return FileSignal_Mask & ^x
 }
 
 // HasBits validates that all flipped bits in the mask are set.
@@ -753,8 +753,8 @@ func (x NodeAttributesQuery) GetUnknownBits() uint64 {
 	return uint64(^NodeAttributesQuery_Mask & x)
 }
 
-func (x NodeAttributesQuery) InvertKnownBits() NodeAttributesQuery {
-	return (^NodeAttributesQuery_Mask & x) | (NodeAttributesQuery_Mask & ^x)
+func (x NodeAttributesQuery) InvertBits() NodeAttributesQuery {
+	return NodeAttributesQuery_Mask & ^x
 }
 
 // HasBits validates that all flipped bits in the mask are set.
@@ -827,8 +827,8 @@ func (x Operations) GetUnknownBits() uint64 {
 	return uint64(^Operations_Mask & x)
 }
 
-func (x Operations) InvertKnownBits() Operations {
-	return (^Operations_Mask & x) | (Operations_Mask & ^x)
+func (x Operations) InvertBits() Operations {
+	return Operations_Mask & ^x
 }
 
 // HasBits validates that all flipped bits in the mask are set.
