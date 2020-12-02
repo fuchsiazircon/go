@@ -1191,7 +1191,7 @@ pkg syscall/zx/hardware/ethernet, method (DeviceStatus) HasBits(DeviceStatus) bo
 pkg syscall/zx/hardware/ethernet, method (DeviceStatus) HasUnknownBits() bool
 pkg syscall/zx/hardware/ethernet, method (DeviceStatus) I_BitsIsStrict() bool
 pkg syscall/zx/hardware/ethernet, method (DeviceStatus) I_BitsMask() DeviceStatus
-pkg syscall/zx/hardware/ethernet, method (DeviceStatus) InvertKnownBits() DeviceStatus
+pkg syscall/zx/hardware/ethernet, method (DeviceStatus) InvertBits() DeviceStatus
 pkg syscall/zx/hardware/ethernet, method (DeviceStatus) String() string
 pkg syscall/zx/hardware/ethernet, method (Features) ClearBits(Features) Features
 pkg syscall/zx/hardware/ethernet, method (Features) GetUnknownBits() uint64
@@ -1199,7 +1199,7 @@ pkg syscall/zx/hardware/ethernet, method (Features) HasBits(Features) bool
 pkg syscall/zx/hardware/ethernet, method (Features) HasUnknownBits() bool
 pkg syscall/zx/hardware/ethernet, method (Features) I_BitsIsStrict() bool
 pkg syscall/zx/hardware/ethernet, method (Features) I_BitsMask() Features
-pkg syscall/zx/hardware/ethernet, method (Features) InvertKnownBits() Features
+pkg syscall/zx/hardware/ethernet, method (Features) InvertBits() Features
 pkg syscall/zx/hardware/ethernet, method (Features) String() string
 pkg syscall/zx/hardware/ethernet, type DeviceEventProxy struct
 pkg syscall/zx/hardware/ethernet, type DeviceEventProxy struct, embedded zx.Channel
@@ -1506,7 +1506,7 @@ pkg syscall/zx/hardware/network, method (EthernetFeatures) HasBits(EthernetFeatu
 pkg syscall/zx/hardware/network, method (EthernetFeatures) HasUnknownBits() bool
 pkg syscall/zx/hardware/network, method (EthernetFeatures) I_BitsIsStrict() bool
 pkg syscall/zx/hardware/network, method (EthernetFeatures) I_BitsMask() EthernetFeatures
-pkg syscall/zx/hardware/network, method (EthernetFeatures) InvertKnownBits() EthernetFeatures
+pkg syscall/zx/hardware/network, method (EthernetFeatures) InvertBits() EthernetFeatures
 pkg syscall/zx/hardware/network, method (EthernetFeatures) String() string
 pkg syscall/zx/hardware/network, method (FrameType) I_EnumIsStrict() bool
 pkg syscall/zx/hardware/network, method (FrameType) I_EnumValues() []FrameType
@@ -1532,7 +1532,7 @@ pkg syscall/zx/hardware/network, method (RxFlags) HasBits(RxFlags) bool
 pkg syscall/zx/hardware/network, method (RxFlags) HasUnknownBits() bool
 pkg syscall/zx/hardware/network, method (RxFlags) I_BitsIsStrict() bool
 pkg syscall/zx/hardware/network, method (RxFlags) I_BitsMask() RxFlags
-pkg syscall/zx/hardware/network, method (RxFlags) InvertKnownBits() RxFlags
+pkg syscall/zx/hardware/network, method (RxFlags) InvertBits() RxFlags
 pkg syscall/zx/hardware/network, method (RxFlags) String() string
 pkg syscall/zx/hardware/network, method (SessionFlags) ClearBits(SessionFlags) SessionFlags
 pkg syscall/zx/hardware/network, method (SessionFlags) GetUnknownBits() uint64
@@ -1540,7 +1540,7 @@ pkg syscall/zx/hardware/network, method (SessionFlags) HasBits(SessionFlags) boo
 pkg syscall/zx/hardware/network, method (SessionFlags) HasUnknownBits() bool
 pkg syscall/zx/hardware/network, method (SessionFlags) I_BitsIsStrict() bool
 pkg syscall/zx/hardware/network, method (SessionFlags) I_BitsMask() SessionFlags
-pkg syscall/zx/hardware/network, method (SessionFlags) InvertKnownBits() SessionFlags
+pkg syscall/zx/hardware/network, method (SessionFlags) InvertBits() SessionFlags
 pkg syscall/zx/hardware/network, method (SessionFlags) String() string
 pkg syscall/zx/hardware/network, method (StatusFlags) ClearBits(StatusFlags) StatusFlags
 pkg syscall/zx/hardware/network, method (StatusFlags) GetUnknownBits() uint64
@@ -1548,7 +1548,7 @@ pkg syscall/zx/hardware/network, method (StatusFlags) HasBits(StatusFlags) bool
 pkg syscall/zx/hardware/network, method (StatusFlags) HasUnknownBits() bool
 pkg syscall/zx/hardware/network, method (StatusFlags) I_BitsIsStrict() bool
 pkg syscall/zx/hardware/network, method (StatusFlags) I_BitsMask() StatusFlags
-pkg syscall/zx/hardware/network, method (StatusFlags) InvertKnownBits() StatusFlags
+pkg syscall/zx/hardware/network, method (StatusFlags) InvertBits() StatusFlags
 pkg syscall/zx/hardware/network, method (StatusFlags) String() string
 pkg syscall/zx/hardware/network, method (TxAcceleration) I_EnumIsStrict() bool
 pkg syscall/zx/hardware/network, method (TxAcceleration) I_EnumValues() []TxAcceleration
@@ -1560,7 +1560,7 @@ pkg syscall/zx/hardware/network, method (TxFlags) HasBits(TxFlags) bool
 pkg syscall/zx/hardware/network, method (TxFlags) HasUnknownBits() bool
 pkg syscall/zx/hardware/network, method (TxFlags) I_BitsIsStrict() bool
 pkg syscall/zx/hardware/network, method (TxFlags) I_BitsMask() TxFlags
-pkg syscall/zx/hardware/network, method (TxFlags) InvertKnownBits() TxFlags
+pkg syscall/zx/hardware/network, method (TxFlags) InvertBits() TxFlags
 pkg syscall/zx/hardware/network, method (TxFlags) String() string
 pkg syscall/zx/hardware/network, method (TxReturnFlags) ClearBits(TxReturnFlags) TxReturnFlags
 pkg syscall/zx/hardware/network, method (TxReturnFlags) GetUnknownBits() uint64
@@ -1568,7 +1568,7 @@ pkg syscall/zx/hardware/network, method (TxReturnFlags) HasBits(TxReturnFlags) b
 pkg syscall/zx/hardware/network, method (TxReturnFlags) HasUnknownBits() bool
 pkg syscall/zx/hardware/network, method (TxReturnFlags) I_BitsIsStrict() bool
 pkg syscall/zx/hardware/network, method (TxReturnFlags) I_BitsMask() TxReturnFlags
-pkg syscall/zx/hardware/network, method (TxReturnFlags) InvertKnownBits() TxReturnFlags
+pkg syscall/zx/hardware/network, method (TxReturnFlags) InvertBits() TxReturnFlags
 pkg syscall/zx/hardware/network, method (TxReturnFlags) String() string
 pkg syscall/zx/hardware/network, type DeviceClass uint16
 pkg syscall/zx/hardware/network, type DeviceEventProxy struct
@@ -3127,7 +3127,7 @@ pkg syscall/zx/io2, method (ConnectionFlags) HasBits(ConnectionFlags) bool
 pkg syscall/zx/io2, method (ConnectionFlags) HasUnknownBits() bool
 pkg syscall/zx/io2, method (ConnectionFlags) I_BitsIsStrict() bool
 pkg syscall/zx/io2, method (ConnectionFlags) I_BitsMask() ConnectionFlags
-pkg syscall/zx/io2, method (ConnectionFlags) InvertKnownBits() ConnectionFlags
+pkg syscall/zx/io2, method (ConnectionFlags) InvertBits() ConnectionFlags
 pkg syscall/zx/io2, method (ConnectionFlags) String() string
 pkg syscall/zx/io2, method (ConnectionInfoQuery) ClearBits(ConnectionInfoQuery) ConnectionInfoQuery
 pkg syscall/zx/io2, method (ConnectionInfoQuery) GetUnknownBits() uint64
@@ -3135,7 +3135,7 @@ pkg syscall/zx/io2, method (ConnectionInfoQuery) HasBits(ConnectionInfoQuery) bo
 pkg syscall/zx/io2, method (ConnectionInfoQuery) HasUnknownBits() bool
 pkg syscall/zx/io2, method (ConnectionInfoQuery) I_BitsIsStrict() bool
 pkg syscall/zx/io2, method (ConnectionInfoQuery) I_BitsMask() ConnectionInfoQuery
-pkg syscall/zx/io2, method (ConnectionInfoQuery) InvertKnownBits() ConnectionInfoQuery
+pkg syscall/zx/io2, method (ConnectionInfoQuery) InvertBits() ConnectionInfoQuery
 pkg syscall/zx/io2, method (ConnectionInfoQuery) String() string
 pkg syscall/zx/io2, method (DeviceSignal) ClearBits(DeviceSignal) DeviceSignal
 pkg syscall/zx/io2, method (DeviceSignal) GetUnknownBits() uint64
@@ -3143,7 +3143,7 @@ pkg syscall/zx/io2, method (DeviceSignal) HasBits(DeviceSignal) bool
 pkg syscall/zx/io2, method (DeviceSignal) HasUnknownBits() bool
 pkg syscall/zx/io2, method (DeviceSignal) I_BitsIsStrict() bool
 pkg syscall/zx/io2, method (DeviceSignal) I_BitsMask() DeviceSignal
-pkg syscall/zx/io2, method (DeviceSignal) InvertKnownBits() DeviceSignal
+pkg syscall/zx/io2, method (DeviceSignal) InvertBits() DeviceSignal
 pkg syscall/zx/io2, method (DeviceSignal) String() string
 pkg syscall/zx/io2, method (DirectoryWatchMask) ClearBits(DirectoryWatchMask) DirectoryWatchMask
 pkg syscall/zx/io2, method (DirectoryWatchMask) GetUnknownBits() uint64
@@ -3151,7 +3151,7 @@ pkg syscall/zx/io2, method (DirectoryWatchMask) HasBits(DirectoryWatchMask) bool
 pkg syscall/zx/io2, method (DirectoryWatchMask) HasUnknownBits() bool
 pkg syscall/zx/io2, method (DirectoryWatchMask) I_BitsIsStrict() bool
 pkg syscall/zx/io2, method (DirectoryWatchMask) I_BitsMask() DirectoryWatchMask
-pkg syscall/zx/io2, method (DirectoryWatchMask) InvertKnownBits() DirectoryWatchMask
+pkg syscall/zx/io2, method (DirectoryWatchMask) InvertBits() DirectoryWatchMask
 pkg syscall/zx/io2, method (DirectoryWatchMask) String() string
 pkg syscall/zx/io2, method (FileSignal) ClearBits(FileSignal) FileSignal
 pkg syscall/zx/io2, method (FileSignal) GetUnknownBits() uint64
@@ -3159,7 +3159,7 @@ pkg syscall/zx/io2, method (FileSignal) HasBits(FileSignal) bool
 pkg syscall/zx/io2, method (FileSignal) HasUnknownBits() bool
 pkg syscall/zx/io2, method (FileSignal) I_BitsIsStrict() bool
 pkg syscall/zx/io2, method (FileSignal) I_BitsMask() FileSignal
-pkg syscall/zx/io2, method (FileSignal) InvertKnownBits() FileSignal
+pkg syscall/zx/io2, method (FileSignal) InvertBits() FileSignal
 pkg syscall/zx/io2, method (FileSignal) String() string
 pkg syscall/zx/io2, method (NodeAttributesQuery) ClearBits(NodeAttributesQuery) NodeAttributesQuery
 pkg syscall/zx/io2, method (NodeAttributesQuery) GetUnknownBits() uint64
@@ -3167,7 +3167,7 @@ pkg syscall/zx/io2, method (NodeAttributesQuery) HasBits(NodeAttributesQuery) bo
 pkg syscall/zx/io2, method (NodeAttributesQuery) HasUnknownBits() bool
 pkg syscall/zx/io2, method (NodeAttributesQuery) I_BitsIsStrict() bool
 pkg syscall/zx/io2, method (NodeAttributesQuery) I_BitsMask() NodeAttributesQuery
-pkg syscall/zx/io2, method (NodeAttributesQuery) InvertKnownBits() NodeAttributesQuery
+pkg syscall/zx/io2, method (NodeAttributesQuery) InvertBits() NodeAttributesQuery
 pkg syscall/zx/io2, method (NodeAttributesQuery) String() string
 pkg syscall/zx/io2, method (NodeProtocols) ClearBits(NodeProtocols) NodeProtocols
 pkg syscall/zx/io2, method (NodeProtocols) GetUnknownBits() uint64
@@ -3175,7 +3175,7 @@ pkg syscall/zx/io2, method (NodeProtocols) HasBits(NodeProtocols) bool
 pkg syscall/zx/io2, method (NodeProtocols) HasUnknownBits() bool
 pkg syscall/zx/io2, method (NodeProtocols) I_BitsIsStrict() bool
 pkg syscall/zx/io2, method (NodeProtocols) I_BitsMask() NodeProtocols
-pkg syscall/zx/io2, method (NodeProtocols) InvertKnownBits() NodeProtocols
+pkg syscall/zx/io2, method (NodeProtocols) InvertBits() NodeProtocols
 pkg syscall/zx/io2, method (NodeProtocols) String() string
 pkg syscall/zx/io2, method (OpenMode) I_EnumIsStrict() bool
 pkg syscall/zx/io2, method (OpenMode) I_EnumValues() []OpenMode
@@ -3187,7 +3187,7 @@ pkg syscall/zx/io2, method (Operations) HasBits(Operations) bool
 pkg syscall/zx/io2, method (Operations) HasUnknownBits() bool
 pkg syscall/zx/io2, method (Operations) I_BitsIsStrict() bool
 pkg syscall/zx/io2, method (Operations) I_BitsMask() Operations
-pkg syscall/zx/io2, method (Operations) InvertKnownBits() Operations
+pkg syscall/zx/io2, method (Operations) InvertBits() Operations
 pkg syscall/zx/io2, method (Operations) String() string
 pkg syscall/zx/io2, method (RightsResolution) I_EnumIsStrict() bool
 pkg syscall/zx/io2, method (RightsResolution) I_EnumValues() []RightsResolution
@@ -3203,7 +3203,7 @@ pkg syscall/zx/io2, method (VmoFlags) HasBits(VmoFlags) bool
 pkg syscall/zx/io2, method (VmoFlags) HasUnknownBits() bool
 pkg syscall/zx/io2, method (VmoFlags) I_BitsIsStrict() bool
 pkg syscall/zx/io2, method (VmoFlags) I_BitsMask() VmoFlags
-pkg syscall/zx/io2, method (VmoFlags) InvertKnownBits() VmoFlags
+pkg syscall/zx/io2, method (VmoFlags) InvertBits() VmoFlags
 pkg syscall/zx/io2, method (VmoFlags) String() string
 pkg syscall/zx/io2, type AdvisoryLockRange struct
 pkg syscall/zx/io2, type AdvisoryLockRange struct, Length int64
@@ -3672,7 +3672,7 @@ pkg syscall/zx/logger, const MaxLogSelectors = 5
 pkg syscall/zx/logger, const MaxLogSelectors uint8
 pkg syscall/zx/logger, const MaxTagLenBytes = 63
 pkg syscall/zx/logger, const MaxTagLenBytes uint8
-pkg syscall/zx/logger, const MaxTags = 5
+pkg syscall/zx/logger, const MaxTags = 8
 pkg syscall/zx/logger, const MaxTags uint8
 pkg syscall/zx/logger, const MaxTagsPerLogMessage = 5
 pkg syscall/zx/logger, const MaxTagsPerLogMessage uint8
@@ -3959,7 +3959,7 @@ pkg syscall/zx/net, method (LookupIpOptions) HasBits(LookupIpOptions) bool
 pkg syscall/zx/net, method (LookupIpOptions) HasUnknownBits() bool
 pkg syscall/zx/net, method (LookupIpOptions) I_BitsIsStrict() bool
 pkg syscall/zx/net, method (LookupIpOptions) I_BitsMask() LookupIpOptions
-pkg syscall/zx/net, method (LookupIpOptions) InvertKnownBits() LookupIpOptions
+pkg syscall/zx/net, method (LookupIpOptions) InvertBits() LookupIpOptions
 pkg syscall/zx/net, method (LookupIpOptions) String() string
 pkg syscall/zx/net, method (NameLookupWithCtxInterfaceRequest) Name() string
 pkg syscall/zx/net, method (NameLookupWithCtxInterfaceRequest) ToChannel() zx.Channel
@@ -5450,7 +5450,7 @@ pkg syscall/zx/posix/socket, method (InterfaceFlags) HasBits(InterfaceFlags) boo
 pkg syscall/zx/posix/socket, method (InterfaceFlags) HasUnknownBits() bool
 pkg syscall/zx/posix/socket, method (InterfaceFlags) I_BitsIsStrict() bool
 pkg syscall/zx/posix/socket, method (InterfaceFlags) I_BitsMask() InterfaceFlags
-pkg syscall/zx/posix/socket, method (InterfaceFlags) InvertKnownBits() InterfaceFlags
+pkg syscall/zx/posix/socket, method (InterfaceFlags) InvertBits() InterfaceFlags
 pkg syscall/zx/posix/socket, method (InterfaceFlags) String() string
 pkg syscall/zx/posix/socket, method (ProviderWithCtxInterfaceRequest) Name() string
 pkg syscall/zx/posix/socket, method (ProviderWithCtxInterfaceRequest) ToChannel() zx.Channel
@@ -5460,7 +5460,7 @@ pkg syscall/zx/posix/socket, method (RecvMsgFlags) HasBits(RecvMsgFlags) bool
 pkg syscall/zx/posix/socket, method (RecvMsgFlags) HasUnknownBits() bool
 pkg syscall/zx/posix/socket, method (RecvMsgFlags) I_BitsIsStrict() bool
 pkg syscall/zx/posix/socket, method (RecvMsgFlags) I_BitsMask() RecvMsgFlags
-pkg syscall/zx/posix/socket, method (RecvMsgFlags) InvertKnownBits() RecvMsgFlags
+pkg syscall/zx/posix/socket, method (RecvMsgFlags) InvertBits() RecvMsgFlags
 pkg syscall/zx/posix/socket, method (RecvMsgFlags) String() string
 pkg syscall/zx/posix/socket, method (SendMsgFlags) ClearBits(SendMsgFlags) SendMsgFlags
 pkg syscall/zx/posix/socket, method (SendMsgFlags) GetUnknownBits() uint64
@@ -5468,7 +5468,7 @@ pkg syscall/zx/posix/socket, method (SendMsgFlags) HasBits(SendMsgFlags) bool
 pkg syscall/zx/posix/socket, method (SendMsgFlags) HasUnknownBits() bool
 pkg syscall/zx/posix/socket, method (SendMsgFlags) I_BitsIsStrict() bool
 pkg syscall/zx/posix/socket, method (SendMsgFlags) I_BitsMask() SendMsgFlags
-pkg syscall/zx/posix/socket, method (SendMsgFlags) InvertKnownBits() SendMsgFlags
+pkg syscall/zx/posix/socket, method (SendMsgFlags) InvertBits() SendMsgFlags
 pkg syscall/zx/posix/socket, method (SendMsgFlags) String() string
 pkg syscall/zx/posix/socket, method (ShutdownMode) ClearBits(ShutdownMode) ShutdownMode
 pkg syscall/zx/posix/socket, method (ShutdownMode) GetUnknownBits() uint64
@@ -5476,7 +5476,7 @@ pkg syscall/zx/posix/socket, method (ShutdownMode) HasBits(ShutdownMode) bool
 pkg syscall/zx/posix/socket, method (ShutdownMode) HasUnknownBits() bool
 pkg syscall/zx/posix/socket, method (ShutdownMode) I_BitsIsStrict() bool
 pkg syscall/zx/posix/socket, method (ShutdownMode) I_BitsMask() ShutdownMode
-pkg syscall/zx/posix/socket, method (ShutdownMode) InvertKnownBits() ShutdownMode
+pkg syscall/zx/posix/socket, method (ShutdownMode) InvertBits() ShutdownMode
 pkg syscall/zx/posix/socket, method (ShutdownMode) String() string
 pkg syscall/zx/posix/socket, method (StreamSocketProtocol) I_EnumIsStrict() bool
 pkg syscall/zx/posix/socket, method (StreamSocketProtocol) I_EnumValues() []StreamSocketProtocol

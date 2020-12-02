@@ -194,8 +194,8 @@ func (x RecvMsgFlags) GetUnknownBits() uint64 {
 	return uint64(^RecvMsgFlags_Mask & x)
 }
 
-func (x RecvMsgFlags) InvertKnownBits() RecvMsgFlags {
-	return (^RecvMsgFlags_Mask & x) | (RecvMsgFlags_Mask & ^x)
+func (x RecvMsgFlags) InvertBits() RecvMsgFlags {
+	return RecvMsgFlags_Mask & ^x
 }
 
 // HasBits validates that all flipped bits in the mask are set.
@@ -241,8 +241,8 @@ func (x SendMsgFlags) GetUnknownBits() uint64 {
 	return uint64(^SendMsgFlags_Mask & x)
 }
 
-func (x SendMsgFlags) InvertKnownBits() SendMsgFlags {
-	return (^SendMsgFlags_Mask & x) | (SendMsgFlags_Mask & ^x)
+func (x SendMsgFlags) InvertBits() SendMsgFlags {
+	return SendMsgFlags_Mask & ^x
 }
 
 // HasBits validates that all flipped bits in the mask are set.
@@ -290,8 +290,8 @@ func (x ShutdownMode) GetUnknownBits() uint64 {
 	return uint64(^ShutdownMode_Mask & x)
 }
 
-func (x ShutdownMode) InvertKnownBits() ShutdownMode {
-	return (^ShutdownMode_Mask & x) | (ShutdownMode_Mask & ^x)
+func (x ShutdownMode) InvertBits() ShutdownMode {
+	return ShutdownMode_Mask & ^x
 }
 
 // HasBits validates that all flipped bits in the mask are set.
@@ -357,8 +357,8 @@ func (x InterfaceFlags) GetUnknownBits() uint64 {
 	return uint64(^InterfaceFlags_Mask & x)
 }
 
-func (x InterfaceFlags) InvertKnownBits() InterfaceFlags {
-	return (^InterfaceFlags_Mask & x) | (InterfaceFlags_Mask & ^x)
+func (x InterfaceFlags) InvertBits() InterfaceFlags {
+	return InterfaceFlags_Mask & ^x
 }
 
 // HasBits validates that all flipped bits in the mask are set.
