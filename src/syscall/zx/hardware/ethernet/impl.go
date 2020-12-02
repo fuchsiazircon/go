@@ -50,8 +50,8 @@ func (x Features) GetUnknownBits() uint64 {
 	return uint64(^Features_Mask & x)
 }
 
-func (x Features) InvertKnownBits() Features {
-	return (^Features_Mask & x) | (Features_Mask & ^x)
+func (x Features) InvertBits() Features {
+	return Features_Mask & ^x
 }
 
 // HasBits validates that all flipped bits in the mask are set.
@@ -101,8 +101,8 @@ func (x DeviceStatus) GetUnknownBits() uint64 {
 	return uint64(^DeviceStatus_Mask & x)
 }
 
-func (x DeviceStatus) InvertKnownBits() DeviceStatus {
-	return (^DeviceStatus_Mask & x) | (DeviceStatus_Mask & ^x)
+func (x DeviceStatus) InvertBits() DeviceStatus {
+	return DeviceStatus_Mask & ^x
 }
 
 // HasBits validates that all flipped bits in the mask are set.
