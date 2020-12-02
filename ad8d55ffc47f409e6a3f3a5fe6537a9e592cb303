@@ -94,6 +94,30 @@
       },
       "revId": "ad8d55ffc47f409e6a3f3a5fe6537a9e592cb303",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b604ca3b_81250d25",
+        "filename": "src/syscall/zx/fidl/fidl_test/encoding_fuchsia_test.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 709,
+      "author": {
+        "id": 46415
+      },
+      "writtenOn": "2020-12-02T20:39:55Z",
+      "side": 1,
+      "message": "These proposed changes, including the doc update, are addressed in the chain starting from Ie64a9c917efaffaef3451a393458a53b57df5060.",
+      "parentUuid": "120f7b99_78cd3fb2",
+      "range": {
+        "startLine": 709,
+        "startChar": 18,
+        "endLine": 709,
+        "endChar": 33
+      },
+      "revId": "ad8d55ffc47f409e6a3f3a5fe6537a9e592cb303",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
     }
   ]
 }
