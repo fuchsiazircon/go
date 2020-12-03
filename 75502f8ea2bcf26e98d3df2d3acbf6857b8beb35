@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5a30144b_b8e2fd57",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 46390
+      },
+      "writtenOn": "2020-12-03T21:56:31Z",
+      "side": 1,
+      "message": "I\u0027m seeing build failures with\n\n  host-tools/goroot/src/runtime/proc.go:572:2: undefined: sigsave\n  host-tools/goroot/src/runtime/proc.go:1548:2: undefined: sigsave\n  host-tools/goroot/src/runtime/proc.go:3426:2: undefined: sigsave",
+      "revId": "75502f8ea2bcf26e98d3df2d3acbf6857b8beb35",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    }
+  ]
+}
