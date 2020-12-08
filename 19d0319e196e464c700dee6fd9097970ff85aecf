@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e73fb51b_547d8b22",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 8945
+      },
+      "writtenOn": "2020-12-08T00:00:07Z",
+      "side": 1,
+      "message": "Sending to you, Tamir, since you have recently committed to this repo.",
+      "revId": "19d0319e196e464c700dee6fd9097970ff85aecf",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    }
+  ]
+}
