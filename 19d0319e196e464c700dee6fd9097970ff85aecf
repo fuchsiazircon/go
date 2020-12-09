@@ -51,6 +51,24 @@
       "parentUuid": "2f0b494b_3e16b30f",
       "revId": "19d0319e196e464c700dee6fd9097970ff85aecf",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1edddfd1_c7188bc3",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 8945
+      },
+      "writtenOn": "2020-12-09T15:35:17Z",
+      "side": 1,
+      "message": "By the way, thank you for making the error message simple and actionable!",
+      "parentUuid": "adecdca2_4e1b6d74",
+      "revId": "19d0319e196e464c700dee6fd9097970ff85aecf",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
     }
   ]
 }
