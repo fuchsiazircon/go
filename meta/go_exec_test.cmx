@@ -20,5 +20,8 @@
         "services": [
             "fuchsia.process.Launcher"
         ]
-    }
+    },
+    "include": [
+        "sdk/lib/diagnostics/syslog/client.shard.cmx"
+    ]
 }
