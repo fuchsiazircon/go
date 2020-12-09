@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "417c54bf_04239236",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 36815
+      },
+      "writtenOn": "2020-12-09T01:30:48Z",
+      "side": 1,
+      "message": "Dupe of https://fuchsia-review.googlesource.com/c/third_party/go/+/458396. Closing.",
+      "revId": "915b0ee8f222c9b0a5e54423076329f6f0f06d42",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    }
+  ]
+}
