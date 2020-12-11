@@ -31,6 +31,67 @@ const (
 	isValueType    resourceness = false
 )
 
+// interned is an asynchronous map of type map[reflect.Type]*internedMarshaler.
+// It is a global store of all marshalers that caused cycles when instantiated
+// during marshaler creation.
+//
+// It would technically be possible to include all marshalers in this store,
+// rather than just cycle-causing ones.  This is not done to avoid excessive
+// pointer indirection, which could negatively impact message marshaling
+// performance. Instead, only marshalers that would suffer a pointer lookup
+// anyway (ie, those responsible for cycles) are included in the store.
+var interned = sync.Map{}
+
+// ResetInternedMarshalerStoreDuringTesting does exactly what it says on the
+// tin: it resets the global, internal state of the encode/decode package
+// between test runs.  It should go without saying that this should NEVER be
+// invoked by non-test code, and that doing so will cause lots of BAD THINGS(TM)
+// to happen.
+func ResetInternedMarshalerStoreDuringTesting() {
+	interned = sync.Map{}
+}
+
+// internedMarshaler serves as a future container, holding a reference to a
+// marshaler that may not yet have been built.  Functionality that depends on
+// the resolved marshaler can use the wait() method to block until it is ready.
+type internedMarshaler struct {
+	Marshaler
+	cond *sync.Cond
+}
+
+func newInternedMarshaler() *internedMarshaler {
+	return &internedMarshaler{
+		cond:      sync.NewCond(&sync.Mutex{}),
+		Marshaler: nil,
+	}
+}
+
+// wait accesses the marshaler contained inside the internedMarshaler.  It
+// blocks until the promised marshaler is made available by the firing of the
+// done() method.
+func (i *internedMarshaler) wait() Marshaler {
+	i.cond.L.Lock()
+	defer i.cond.L.Unlock()
+	for i.Marshaler == nil {
+		i.cond.Wait()
+	}
+	return i.Marshaler
+}
+
+// done finalizes the internedMarshaler, allowing all code that depended on it
+// via the wait() method to access the marshaler it promised.
+func (i *internedMarshaler) done(m Marshaler) {
+	i.cond.L.Lock()
+	defer i.cond.L.Unlock()
+	if m == nil {
+		return
+	}
+	if i.Marshaler == nil {
+		i.Marshaler = m
+	}
+	i.cond.Broadcast()
+}
+
 // MustCreateMarshaler is like CreateMarshaler but panics if the sample struct
 // cannot be used to create a marshaler. It simplifies safe initialization of
 // global variables holding marshalers.
@@ -108,7 +169,7 @@ func MarshalWithContext(ctx MarshalerContext, message Message, data []byte, hand
 	// By construction, we know that message is a pointer to a struct since
 	// we only generate pointer receiver methods for top-level messages.
 	// Should one implement the interface differently, and call into this
-	// code, it would fail in an obsure way withing relfection. Just don't do
+	// code, it would fail in an obscure way withing reflection. Just don't do
 	// that.
 	var (
 		v = unsafevalue.ValueOf(message)
@@ -136,7 +197,7 @@ func UnmarshalWithContext2(ctx MarshalerContext, data []byte, handleInfos []zx.H
 	// By construction, we know that message is a pointer to a struct since
 	// we only generate pointer receiver methods for top-level messages.
 	// Should one implement the interface differently, and call into this
-	// code, it would fail in an obsure way withing relfection. Just don't do
+	// code, it would fail in an obscure way withing reflection. Just don't do
 	// that.
 	var (
 		v = unsafevalue.ValueOf(message)
@@ -241,6 +302,10 @@ func isUnknownDataField(fieldName string) bool {
 // Returns true if the go type has the same layout as the FIDL wire format.
 func matchesWireFormatLayout(marshaler Marshaler, typ reflect.Type) bool {
 	switch marshaler := marshaler.(type) {
+	case mCycle, mOptCycle:
+		// We can never be sure about the actual type contained in the cycle
+		// container, so validation is always necessary.
+		return false
 	case mBool:
 		// Need to validate 0, 1.
 		return false
@@ -299,7 +364,65 @@ func matchesWireFormatLayout(marshaler Marshaler, typ reflect.Type) bool {
 	}
 }
 
+// creator tracks the state of the marshaler generation as it descends down the
+// struct.  Specifically, it keeps a count of how many times each type has been
+// encountered.  If on any particular descent a type is encountered for a second
+// time, there is a cycle, and an internedMarshaler will be created for that
+// type to prevent infinite looping during marshaling.
+type creator struct {
+	count   map[reflect.Type]uint32
+	interns map[reflect.Type]*internedMarshaler
+}
+
 func createMarshaler(typ reflect.Type) (Marshaler, error) {
+	c := &creator{
+		count:   map[reflect.Type]uint32{},
+		interns: map[reflect.Type]*internedMarshaler{},
+	}
+	return c.createMarshalerForStruct(typ)
+}
+
+func (c *creator) incrementCycleCounter(typ reflect.Type) (internedMarshaler *internedMarshaler, decrement func(m Marshaler)) {
+	dec := func(m Marshaler) {
+		c.count[typ] -= 1
+		if interner, ok := c.interns[typ]; ok && c.count[typ] == 0 {
+			interner.done(m)
+		}
+	}
+	if c.count[typ] == 0 {
+		c.count[typ] = 1
+		return nil, dec
+	}
+
+	// If we reach this point, we have encountered this type a second time during
+	// this descent, meaning we have a cycle.  Create a new interner to store the
+	// resulting struct instead of continuing marshaler generation.
+	c.count[typ] += 1
+	interner, ok := c.interns[typ]
+	if !ok {
+		interner = newInternedMarshaler()
+		c.interns[typ] = interner
+	}
+	return interner, dec
+}
+
+func (c *creator) createCyclingMarshaler(typ reflect.Type, interner *internedMarshaler) (Marshaler, error) {
+	global, _ := interned.LoadOrStore(typ, interner)
+	c.interns[typ] = global.(*internedMarshaler)
+	return mCycle{
+		interned: c.interns[typ],
+	}, nil
+}
+
+func (c *creator) createMarshalerForStruct(typ reflect.Type) (m Marshaler, e error) {
+	interner, decrement := c.incrementCycleCounter(typ)
+	defer func() {
+		decrement(m)
+	}()
+	if interner != nil {
+		return c.createCyclingMarshaler(typ, interner)
+	}
+
 	// field 0 holds the tag
 	tagField := typ.Field(0)
 	marshalerKind, err := readKindTag(tagField)
@@ -348,7 +471,7 @@ func createMarshaler(typ reflect.Type) (Marshaler, error) {
 			ordinals = append(ordinals, uint64(ordinal))
 		default:
 		}
-		fieldMarshaler, err := createMarshalerForField(field.Type, fieldBounds, handleRights, handleSubtype)
+		fieldMarshaler, err := c.createMarshalerForField(field.Type, fieldBounds, handleRights, handleSubtype)
 		if err != nil {
 			return nil, err
 		}
@@ -626,7 +749,7 @@ func toUint64Map(values reflect.Value) map[uint64]struct{} {
 	return m
 }
 
-func createMarshalerForField(typ reflect.Type, bounds bounds, handleRights zx.Rights, handleSubtype zx.ObjectType) (Marshaler, error) {
+func (c *creator) createMarshalerForField(typ reflect.Type, bounds bounds, handleRights zx.Rights, handleSubtype zx.ObjectType) (m Marshaler, e error) {
 	if isHandleType(typ) {
 		nullable, _ := bounds.pop()
 		return mHandle{nullable: nullable != 0, rights: handleRights, subtype: handleSubtype}, nil
@@ -755,7 +878,7 @@ func createMarshalerForField(typ reflect.Type, bounds bounds, handleRights zx.Ri
 		maxSize, _ := bounds.pop()
 		return mString(maxSize), nil
 	case reflect.Array:
-		elemMarshaler, err := createMarshalerForField(typ.Elem(), bounds, handleRights, handleSubtype)
+		elemMarshaler, err := c.createMarshalerForField(typ.Elem(), bounds, handleRights, handleSubtype)
 		if err != nil {
 			return nil, err
 		}
@@ -767,7 +890,7 @@ func createMarshalerForField(typ reflect.Type, bounds bounds, handleRights zx.Ri
 	case reflect.Slice:
 		maxSize, remainder := bounds.pop()
 		elemTyp := typ.Elem()
-		elemMarshaler, err := createMarshalerForField(elemTyp, remainder, handleRights, handleSubtype)
+		elemMarshaler, err := c.createMarshalerForField(elemTyp, remainder, handleRights, handleSubtype)
 		if err != nil {
 			return nil, err
 		}
@@ -778,19 +901,15 @@ func createMarshalerForField(typ reflect.Type, bounds bounds, handleRights zx.Ri
 			useUnsafeCopy: matchesWireFormatLayout(elemMarshaler, elemTyp),
 		}, nil
 	case reflect.Struct:
-		return createMarshaler(typ)
+		return c.createMarshalerForStruct(typ)
 	case reflect.Ptr:
-		return createOptMarshalerForField(typ.Elem(), bounds, handleRights, handleSubtype)
+		return c.createOptMarshalerForField(typ.Elem(), bounds, handleRights, handleSubtype)
 	default:
 		return nil, errors.New("unable to create field marshaler for " + nicefmt(typ))
 	}
 }
 
-func createOptMarshalerForField(typ reflect.Type, bounds bounds, handleRights zx.Rights, handleSubtype zx.ObjectType) (Marshaler, error) {
-	m, err := createMarshalerForField(typ, bounds, handleRights, handleSubtype)
-	if err != nil {
-		return nil, err
-	}
+func wrapMarshalerWithOptional(m Marshaler, typ reflect.Type) (Marshaler, error) {
 	switch m := m.(type) {
 	case mString:
 		return mOptString(m), nil
@@ -817,6 +936,21 @@ func createOptMarshalerForField(typ reflect.Type, bounds bounds, handleRights zx
 	default:
 		return nil, errors.New("unable to create optional field marshaler for " + nicefmt(typ))
 	}
+}
+
+func (c *creator) createOptMarshalerForField(typ reflect.Type, bounds bounds, handleRights zx.Rights, handleSubtype zx.ObjectType) (Marshaler, error) {
+	m, err := c.createMarshalerForField(typ, bounds, handleRights, handleSubtype)
+	if err != nil {
+		return nil, err
+	}
+
+	if mc, ok := m.(mCycle); ok {
+		return mOptCycle{
+			inner: mc,
+			typ:   typ,
+		}, nil
+	}
+	return wrapMarshalerWithOptional(m, typ)
 }
 
 // Message is implemented by any value that represents a FIDL message.
@@ -870,6 +1004,8 @@ var _ = []Marshaler{
 	mFloat64{},
 	mString(0),
 	mOptString(0),
+	mCycle{},
+	mOptCycle{},
 }
 
 type mField struct {
@@ -2475,6 +2611,70 @@ func (m mOptString) unmarshal(ctx MarshalerContext, in *decoder, offset int, v u
 	default:
 		return newValueError(ErrBadRefEncoding, v)
 	}
+}
+
+// mCycle is slightly different from the other marshalers in that it merely
+// stores a pointer to some other (possibly deferred) marshaler.
+type mCycle struct {
+	interned *internedMarshaler
+}
+
+func (m mCycle) getMarshalSize(ctx MarshalerContext) int {
+	return m.interned.wait().getMarshalSize(ctx)
+}
+
+func (m mCycle) getUnmarshalSize(ctx MarshalerContext) int {
+	return m.interned.wait().getUnmarshalSize(ctx)
+}
+
+func (m mCycle) marshal(ctx MarshalerContext, v unsafevalue.Value, out *encoder, offset int) error {
+	return m.interned.wait().marshal(ctx, v, out, offset)
+}
+
+func (m mCycle) unmarshal(ctx MarshalerContext, in *decoder, offset int, v unsafevalue.Value) error {
+	return m.interned.wait().unmarshal(ctx, in, offset, v)
+}
+
+// mOptCycle behaves slightly differently from the other marshalers, and
+// generates its actual marshaler on the fly during message construction, rather
+// than during the "CreateMarshaler" marshaler generation.  This is because it
+// contains the mCycle type, which references a "deferred" marshaler that is not
+// necessarily known at marshaler generation time.
+type mOptCycle struct {
+	inner mCycle
+	typ   reflect.Type
+}
+
+func (m mOptCycle) getMarshalSize(ctx MarshalerContext) int {
+	resolved, err := wrapMarshalerWithOptional(m.inner.interned.wait(), m.typ)
+	if err != nil {
+		panic(err)
+	}
+	return resolved.getMarshalSize(ctx)
+}
+
+func (m mOptCycle) getUnmarshalSize(ctx MarshalerContext) int {
+	resolved, err := wrapMarshalerWithOptional(m.inner.interned.wait(), m.typ)
+	if err != nil {
+		panic(err)
+	}
+	return resolved.getUnmarshalSize(ctx)
+}
+
+func (m mOptCycle) marshal(ctx MarshalerContext, v unsafevalue.Value, out *encoder, offset int) error {
+	resolved, err := wrapMarshalerWithOptional(m.inner.interned.wait(), m.typ)
+	if err != nil {
+		return err
+	}
+	return resolved.marshal(ctx, v, out, offset)
+}
+
+func (m mOptCycle) unmarshal(ctx MarshalerContext, in *decoder, offset int, v unsafevalue.Value) error {
+	resolved, err := wrapMarshalerWithOptional(m.inner.interned.wait(), m.typ)
+	if err != nil {
+		return err
+	}
+	return resolved.unmarshal(ctx, in, offset, v)
 }
 
 type mHandle struct {
