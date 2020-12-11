@@ -75,6 +75,7 @@ func (ex encodeSuccessCase) check(t *testing.T) {
 			for _, handleInfo := range ex.handleInfos {
 				handleClose(&handleInfo.Handle)
 			}
+			fidl.ResetInternedMarshalerStoreDuringTesting()
 		})
 		defer handlePanic(t)
 		b, hi, err := encode(ex.context, ex.input)
@@ -129,6 +130,7 @@ func (ex decodeSuccessCase) check(t *testing.T) {
 			for _, handleInfo := range ex.handleInfos {
 				handleClose(&handleInfo.Handle)
 			}
+			fidl.ResetInternedMarshalerStoreDuringTesting()
 		})
 		defer handlePanic(t)
 		nbActual, nhActual, output, err := decode(ex.context, reflect.TypeOf(ex.input), ex.bytes, ex.handleInfos)
@@ -185,6 +187,9 @@ type encodeFailureCase struct {
 
 func (ex encodeFailureCase) check(t *testing.T) {
 	t.Run(ex.name, func(t *testing.T) {
+		t.Cleanup(func() {
+			fidl.ResetInternedMarshalerStoreDuringTesting()
+		})
 		defer handlePanic(t)
 		_, _, err := encode(ex.context, ex.input)
 		if err == nil {
@@ -216,6 +221,9 @@ type decodeFailureCase struct {
 
 func (ex decodeFailureCase) check(t *testing.T) {
 	t.Run(ex.name, func(t *testing.T) {
+		t.Cleanup(func() {
+			fidl.ResetInternedMarshalerStoreDuringTesting()
+		})
 		defer handlePanic(t)
 		_, _, _, err := decode(ex.context, ex.valTyp, ex.bytes, ex.handleInfos)
 		if err == nil {

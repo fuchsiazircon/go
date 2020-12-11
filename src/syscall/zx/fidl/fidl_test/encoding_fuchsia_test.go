@@ -125,6 +125,27 @@ func TestEnvelopeInvalidPresence(t *testing.T) {
 	}
 }
 
+// TODO(https://fxbug.dev/7832): We are lacking in negative tests in the conformance suite.
+func TestMultipleMessages(t *testing.T) {
+	input := []byte{
+		0x21, 0xEB, 0x7E, 0x76, 0x00, 0x00, 0x00, 0x00, // ordinal + padding
+		0x08, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, // byte + handle count
+		0xaa, 0xaa, 0xaa, 0xaa, 0xaa, 0xaa, 0xaa, 0xaa, // invalid envelope presence
+		0xef, 0xbe, 0xad, 0xde, 0x11, 0xba, 0x5e, 0xba, // data
+	}
+
+	var message bindingstest.XUnion1Struct
+	_, _, err := fidl.Unmarshal(input, nil, &message)
+	if err == nil {
+		t.Fatalf("Unmarshal() returned nil error")
+	}
+
+	errCode := err.(fidl.ValidationError).Code()
+	if errCode != fidl.ErrBadRefEncoding {
+		t.Fatalf("Unmarshal() returned %d", errCode)
+	}
+}
+
 type example struct {
 	name       string
 	input      fidl.Message
@@ -815,8 +836,8 @@ func TestUnionApi(t *testing.T) {
 		t.Errorf("Expected modified-in-place union modified from unknown variant and constructed union to be equal")
 	}
 
-	union.SetA([3]int8{0,1,2})
-	if union != bindingstest.XUnion1WithA([3]int8{0,1,2}) {
+	union.SetA([3]int8{0, 1, 2})
+	if union != bindingstest.XUnion1WithA([3]int8{0, 1, 2}) {
 		t.Errorf("Expected modified-in-place union modified from known variant and constructed union to be equal")
 	}
 }
