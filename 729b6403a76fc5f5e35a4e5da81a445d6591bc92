@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b65d229c_2a773eee",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 31168
+      },
+      "writtenOn": "2020-12-14T14:23:10Z",
+      "side": 1,
+      "message": "We discussed a simpler alternative. Moving attention set back to you.",
+      "revId": "729b6403a76fc5f5e35a4e5da81a445d6591bc92",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    }
+  ]
+}
