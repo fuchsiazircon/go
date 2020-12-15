@@ -413,6 +413,39 @@ func (msg *EmptyStruct) Marshaler() _bindings.Marshaler {
 	return _mEmptyStruct
 }
 
+type TestRecursiveStruct struct {
+	_ struct{}             `fidl:"s" fidl_size_v1:"8" fidl_alignment_v1:"8"`
+	S *TestRecursiveStruct `fidl_offset_v1:"0"`
+}
+
+var _mTestRecursiveStruct = _bindings.CreateLazyMarshaler(TestRecursiveStruct{})
+
+func (msg *TestRecursiveStruct) Marshaler() _bindings.Marshaler {
+	return _mTestRecursiveStruct
+}
+
+type TestRecursiveVectorStruct struct {
+	_ struct{}                     `fidl:"s" fidl_size_v1:"16" fidl_alignment_v1:"8"`
+	V []*TestRecursiveVectorStruct `fidl_offset_v1:"0" fidl_bounds:""`
+}
+
+var _mTestRecursiveVectorStruct = _bindings.CreateLazyMarshaler(TestRecursiveVectorStruct{})
+
+func (msg *TestRecursiveVectorStruct) Marshaler() _bindings.Marshaler {
+	return _mTestRecursiveVectorStruct
+}
+
+type TestRecursiveUnionStruct struct {
+	_ struct{}                  `fidl:"s" fidl_size_v1:"24" fidl_alignment_v1:"8"`
+	U *TestRecursiveVectorUnion `fidl_offset_v1:"0"`
+}
+
+var _mTestRecursiveUnionStruct = _bindings.CreateLazyMarshaler(TestRecursiveUnionStruct{})
+
+func (msg *TestRecursiveUnionStruct) Marshaler() _bindings.Marshaler {
+	return _mTestRecursiveUnionStruct
+}
+
 type TestUnion1 struct {
 	_ struct{} `fidl:"s" fidl_size_v1:"48" fidl_alignment_v1:"8"`
 	A Union1   `fidl_offset_v1:"0"`
@@ -833,6 +866,77 @@ var _mtest1WithCtxEchoHandleRightsResponse = _bindings.CreateLazyMarshaler(test1
 
 func (msg *test1WithCtxEchoHandleRightsResponse) Marshaler() _bindings.Marshaler {
 	return _mtest1WithCtxEchoHandleRightsResponse
+}
+
+type I_testRecursiveVectorUnionTag uint64
+
+const (
+	TestRecursiveVectorUnion_unknownData = 0 // 0x00000000
+	TestRecursiveVectorUnionA            = 1 // 0x00000001
+	TestRecursiveVectorUnionB            = 2 // 0x00000002
+)
+
+type TestRecursiveVectorUnion struct {
+	I_testRecursiveVectorUnionTag `fidl:"x" fidl_size_v1:"24" fidl_alignment_v1:"8" fidl_resource:"false"`
+	I_unknownData                 interface{}
+	A                             float32                     `fidl_ordinal:"1"`
+	B                             []*TestRecursiveVectorUnion `fidl_bounds:"" fidl_ordinal:"2"`
+}
+
+func (_m *TestRecursiveVectorUnion) reset() {
+	switch _m.I_testRecursiveVectorUnionTag {
+	case 1:
+		var _zeroed float32
+		_m.A = _zeroed
+	case 2:
+		var _zeroed []*TestRecursiveVectorUnion
+		_m.B = _zeroed
+	default:
+		var _zeroed interface{}
+		_m.I_unknownData = _zeroed
+	}
+}
+
+func (_m *TestRecursiveVectorUnion) Which() I_testRecursiveVectorUnionTag {
+	switch _m.I_testRecursiveVectorUnionTag {
+	case 1:
+		return TestRecursiveVectorUnionA
+	case 2:
+		return TestRecursiveVectorUnionB
+	default:
+		return TestRecursiveVectorUnion_unknownData
+	}
+}
+
+func (_m *TestRecursiveVectorUnion) Ordinal() uint64 {
+	return uint64(_m.I_testRecursiveVectorUnionTag)
+}
+
+func (_m *TestRecursiveVectorUnion) SetA(a float32) {
+	_m.reset()
+	_m.I_testRecursiveVectorUnionTag = TestRecursiveVectorUnionA
+	_m.A = a
+}
+
+func TestRecursiveVectorUnionWithA(a float32) TestRecursiveVectorUnion {
+	var _u TestRecursiveVectorUnion
+	_u.SetA(a)
+	return _u
+}
+
+func (_m *TestRecursiveVectorUnion) SetB(b []*TestRecursiveVectorUnion) {
+	_m.reset()
+	_m.I_testRecursiveVectorUnionTag = TestRecursiveVectorUnionB
+	_m.B = b
+}
+
+func TestRecursiveVectorUnionWithB(b []*TestRecursiveVectorUnion) TestRecursiveVectorUnion {
+	var _u TestRecursiveVectorUnion
+	_u.SetB(b)
+	return _u
+}
+func (_m *TestRecursiveVectorUnion) GetUnknownData() _bindings.UnknownData {
+	return _m.I_unknownData.(_bindings.UnknownData)
 }
 
 type I_union1Tag uint64

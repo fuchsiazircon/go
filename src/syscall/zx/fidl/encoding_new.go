@@ -108,7 +108,7 @@ func MarshalWithContext(ctx MarshalerContext, message Message, data []byte, hand
 	// By construction, we know that message is a pointer to a struct since
 	// we only generate pointer receiver methods for top-level messages.
 	// Should one implement the interface differently, and call into this
-	// code, it would fail in an obsure way withing relfection. Just don't do
+	// code, it would fail in an obscure way withing reflection. Just don't do
 	// that.
 	var (
 		v = unsafevalue.ValueOf(message)
@@ -136,7 +136,7 @@ func UnmarshalWithContext2(ctx MarshalerContext, data []byte, handleInfos []zx.H
 	// By construction, we know that message is a pointer to a struct since
 	// we only generate pointer receiver methods for top-level messages.
 	// Should one implement the interface differently, and call into this
-	// code, it would fail in an obsure way withing relfection. Just don't do
+	// code, it would fail in an obscure way withing reflection. Just don't do
 	// that.
 	var (
 		v = unsafevalue.ValueOf(message)
@@ -246,29 +246,32 @@ func matchesWireFormatLayout(marshaler Marshaler, typ reflect.Type) bool {
 		return false
 	case mInt8, mInt16, mInt32, mInt64, mUint8, mUint16, mUint32, mUint64:
 		return true
-	case mEnumOfInt8, mEnumOfInt16, mEnumOfInt32, mEnumOfInt64:
+	case mFloat32, mFloat64:
 		// Need to validate.
 		return false
-	case mEnumOfUint8, mEnumOfUint16, mEnumOfUint32, mEnumOfUint64:
+	case mString, mOptString:
+		return false
+	case mEmptyStruct:
+		// Note: empty struct is 0 or 1 bytes at different times in go.
+		return false
+	case *mEnumOfInt8, *mEnumOfInt16, *mEnumOfInt32, *mEnumOfInt64:
 		// Need to validate.
 		return false
-	case mBitsOfUint8, mBitsOfUint16, mBitsOfUint32, mBitsOfUint64:
+	case *mEnumOfUint8, *mEnumOfUint16, *mEnumOfUint32, *mEnumOfUint64:
 		// Need to validate.
 		return false
-	case mFloat32:
+	case *mBitsOfUint8, *mBitsOfUint16, *mBitsOfUint32, *mBitsOfUint64:
 		// Need to validate.
 		return false
-	case mFloat64:
-		// Need to validate.
-		return false
-	case mArray:
+	case *mArray:
 		return matchesWireFormatLayout(marshaler.Marshaler, typ.Elem())
-	case mStructUnsafeCopy:
-		return true
-	case mStruct:
+	case *mStruct:
 		// Note: In some cases, go structs may be different size than wire format
 		// structs but otherwise identical. It may be possible to change this
 		// logic to allow a partial copy in the future.
+		if marshaler.useUnsafeCopy {
+			return true
+		}
 		if marshaler.size != int(typ.Size()) {
 			return false
 		}
@@ -285,21 +288,33 @@ func matchesWireFormatLayout(marshaler Marshaler, typ reflect.Type) bool {
 			}
 		}
 		return true
-	case mEmptyStruct:
-		// Note: empty struct is 0 or 1 bytes at different times in go.
-		return false
-	case mHandle, mProtocol:
+	case *mHandle, *mProtocol:
 		// Note: In the future, we might instead consider treating handles
 		// like uint32 and decoding in a subsequent step.
 		return false
-	case mXUnion, mOptXUnion, mTable, mVector, mOptVector, mString, mOptString, mPointer:
+	case *mXUnion, *mOptXUnion, *mTable, *mVector, *mOptVector, *mPointer:
 		return false
 	default:
 		panic("unhandledType " + reflect.TypeOf(marshaler).Name() + " for " + typ.String())
 	}
 }
 
+type creator struct {
+	interns map[reflect.Type]Marshaler
+}
+
 func createMarshaler(typ reflect.Type) (Marshaler, error) {
+	c := &creator{
+		interns: map[reflect.Type]Marshaler{},
+	}
+	return c.createMarshalerForStruct(typ)
+}
+
+func (c *creator) createMarshalerForStruct(typ reflect.Type) (m Marshaler, e error) {
+	if seen, ok := c.interns[typ]; ok {
+		return seen, nil
+	}
+
 	// field 0 holds the tag
 	tagField := typ.Field(0)
 	marshalerKind, err := readKindTag(tagField)
@@ -315,9 +330,26 @@ func createMarshaler(typ reflect.Type) (Marshaler, error) {
 		presenceOffsets []uintptr
 	)
 
+	df := dataFields(typ)
+	var out Marshaler
+	switch kind {
+	case structTag:
+		if len(df) == 0 {
+			return mEmptyStruct{}, nil
+		}
+		out = &mStruct{}
+	case xunionTag, strictXunionTag:
+		out = &mXUnion{}
+	case tableTag:
+		out = &mTable{}
+	default:
+		return nil, errors.New("unknown kind tag on " + nicefmt(typ))
+	}
+	c.interns[typ] = out
+
 	// - structs, unions, and xunions have fields one after the other;
 	// - tables have a field, followed by a bool presence indicator, etc.
-	for index, field := range dataFields(typ) {
+	for index, field := range df {
 		if (kind == xunionTag || kind == tableTag) && isUnknownDataField(field.Name) {
 			continue
 		}
@@ -348,7 +380,7 @@ func createMarshaler(typ reflect.Type) (Marshaler, error) {
 			ordinals = append(ordinals, uint64(ordinal))
 		default:
 		}
-		fieldMarshaler, err := createMarshalerForField(field.Type, fieldBounds, handleRights, handleSubtype)
+		fieldMarshaler, err := c.createMarshalerForField(field.Type, fieldBounds, handleRights, handleSubtype)
 		if err != nil {
 			return nil, err
 		}
@@ -364,12 +396,8 @@ func createMarshaler(typ reflect.Type) (Marshaler, error) {
 		return nil, errors.New("error creating marshaller for " + typ.String() + ": " + err.Error())
 	}
 
-	switch kind {
-	case structTag:
-		if len(fields) == 0 {
-			return mEmptyStruct{}, nil
-		}
-
+	switch m := out.(type) {
+	case *mStruct:
 		var structFields []mFieldWithWireOffset
 		for i := 0; i < len(fields); i++ {
 			structFields = append(structFields, mFieldWithWireOffset{
@@ -377,18 +405,12 @@ func createMarshaler(typ reflect.Type) (Marshaler, error) {
 				wireOffset: wireOffsets[i],
 			})
 		}
-		s := mStruct{
-			fields:    structFields,
-			size:      size,
-			alignment: alignment,
-		}
-		if matchesWireFormatLayout(s, typ) {
-			return mStructUnsafeCopy{
-				size: size,
-			}, nil
-		}
-		return s, nil
-	case xunionTag, strictXunionTag:
+		m.fields = structFields
+		m.size = size
+		m.alignment = alignment
+		m.useUnsafeCopy = matchesWireFormatLayout(m, typ)
+		return m, nil
+	case *mXUnion:
 		strictness := strictness(kind == strictXunionTag)
 		isResource, err := readBoolTag(tagField, tagIsResource)
 		if err != nil {
@@ -399,28 +421,27 @@ func createMarshaler(typ reflect.Type) (Marshaler, error) {
 		for i := 0; i < len(fields); i++ {
 			ordinalToFields[ordinals[i]] = fields[i]
 		}
-		return mXUnion{
-			typ:          typ,
-			fields:       ordinalToFields,
-			ordinals:     ordinals,
-			size:         size,
-			alignment:    alignment,
-			strictness:   strictness,
-			resourceness: resourceness(isResource),
-		}, nil
-	case tableTag:
+		m.typ = typ
+		m.fields = ordinalToFields
+		m.ordinals = ordinals
+		m.size = size
+		m.alignment = alignment
+		m.strictness = strictness
+		m.resourceness = resourceness(isResource)
+		return m, nil
+	case *mTable:
 		isResource, err := readBoolTag(tagField, tagIsResource)
 		if err != nil {
 			return nil, errors.New("error creating marshaller for " + typ.String() + ": " + err.Error())
 		}
-		return mTable{
-			fields:          fields,
-			presenceOffsets: presenceOffsets,
-			size:            size,
-			alignment:       alignment,
-			ordinals:        ordinals,
-			resourceness:    resourceness(isResource),
-		}, nil
+
+		m.fields = fields
+		m.presenceOffsets = presenceOffsets
+		m.size = size
+		m.alignment = alignment
+		m.ordinals = ordinals
+		m.resourceness = resourceness(isResource)
+		return m, nil
 	default:
 		return nil, errors.New("unknown kind tag on " + nicefmt(typ))
 	}
@@ -626,15 +647,15 @@ func toUint64Map(values reflect.Value) map[uint64]struct{} {
 	return m
 }
 
-func createMarshalerForField(typ reflect.Type, bounds bounds, handleRights zx.Rights, handleSubtype zx.ObjectType) (Marshaler, error) {
+func (c *creator) createMarshalerForField(typ reflect.Type, bounds bounds, handleRights zx.Rights, handleSubtype zx.ObjectType) (m Marshaler, e error) {
 	if isHandleType(typ) {
 		nullable, _ := bounds.pop()
-		return mHandle{nullable: nullable != 0, rights: handleRights, subtype: handleSubtype}, nil
+		return &mHandle{nullable: nullable != 0, rights: handleRights, subtype: handleSubtype}, nil
 	}
 
 	if typ.ConvertibleTo(proxyType) || typ.ConvertibleTo(interfaceRequestType) {
 		nullable, _ := bounds.pop()
-		return mProtocol{
+		return &mProtocol{
 			nullable: nullable != 0,
 			rights:   ProtocolRights,
 			subtype:  zx.ObjectTypeChannel}, nil
@@ -650,42 +671,42 @@ func createMarshalerForField(typ reflect.Type, bounds bounds, handleRights zx.Ri
 		}
 		switch typ.Kind() {
 		case reflect.Int8:
-			return mEnumOfInt8{
+			return &mEnumOfInt8{
 				isStrict: isStrict,
 				values:   toInt8Map(values),
 			}, nil
 		case reflect.Int16:
-			return mEnumOfInt16{
+			return &mEnumOfInt16{
 				isStrict: isStrict,
 				values:   toInt16Map(values),
 			}, nil
 		case reflect.Int32:
-			return mEnumOfInt32{
+			return &mEnumOfInt32{
 				isStrict: isStrict,
 				values:   toInt32Map(values),
 			}, nil
 		case reflect.Int64:
-			return mEnumOfInt64{
+			return &mEnumOfInt64{
 				isStrict: isStrict,
 				values:   toInt64Map(values),
 			}, nil
 		case reflect.Uint8:
-			return mEnumOfUint8{
+			return &mEnumOfUint8{
 				isStrict: isStrict,
 				values:   toUint8Map(values),
 			}, nil
 		case reflect.Uint16:
-			return mEnumOfUint16{
+			return &mEnumOfUint16{
 				isStrict: isStrict,
 				values:   toUint16Map(values),
 			}, nil
 		case reflect.Uint32:
-			return mEnumOfUint32{
+			return &mEnumOfUint32{
 				isStrict: isStrict,
 				values:   toUint32Map(values),
 			}, nil
 		case reflect.Uint64:
-			return mEnumOfUint64{
+			return &mEnumOfUint64{
 				isStrict: isStrict,
 				values:   toUint64Map(values),
 			}, nil
@@ -704,22 +725,22 @@ func createMarshalerForField(typ reflect.Type, bounds bounds, handleRights zx.Ri
 		}
 		switch typ.Kind() {
 		case reflect.Uint8:
-			return mBitsOfUint8{
+			return &mBitsOfUint8{
 				isStrict: isStrict,
 				mask:     uint8(mask.Uint()),
 			}, nil
 		case reflect.Uint16:
-			return mBitsOfUint16{
+			return &mBitsOfUint16{
 				isStrict: isStrict,
 				mask:     uint16(mask.Uint()),
 			}, nil
 		case reflect.Uint32:
-			return mBitsOfUint32{
+			return &mBitsOfUint32{
 				isStrict: isStrict,
 				mask:     uint32(mask.Uint()),
 			}, nil
 		case reflect.Uint64:
-			return mBitsOfUint64{
+			return &mBitsOfUint64{
 				isStrict: isStrict,
 				mask:     uint64(mask.Uint()),
 			}, nil
@@ -755,11 +776,11 @@ func createMarshalerForField(typ reflect.Type, bounds bounds, handleRights zx.Ri
 		maxSize, _ := bounds.pop()
 		return mString(maxSize), nil
 	case reflect.Array:
-		elemMarshaler, err := createMarshalerForField(typ.Elem(), bounds, handleRights, handleSubtype)
+		elemMarshaler, err := c.createMarshalerForField(typ.Elem(), bounds, handleRights, handleSubtype)
 		if err != nil {
 			return nil, err
 		}
-		return mArray{
+		return &mArray{
 			Marshaler:  elemMarshaler,
 			size:       typ.Len(),
 			rtElemSize: typ.Elem().Size(),
@@ -767,50 +788,50 @@ func createMarshalerForField(typ reflect.Type, bounds bounds, handleRights zx.Ri
 	case reflect.Slice:
 		maxSize, remainder := bounds.pop()
 		elemTyp := typ.Elem()
-		elemMarshaler, err := createMarshalerForField(elemTyp, remainder, handleRights, handleSubtype)
+		elemMarshaler, err := c.createMarshalerForField(elemTyp, remainder, handleRights, handleSubtype)
 		if err != nil {
 			return nil, err
 		}
-		return mVector{
+		return &mVector{
 			Marshaler:     elemMarshaler,
 			maxSize:       maxSize,
 			elemTyp:       elemTyp,
 			useUnsafeCopy: matchesWireFormatLayout(elemMarshaler, elemTyp),
 		}, nil
 	case reflect.Struct:
-		return createMarshaler(typ)
+		return c.createMarshalerForStruct(typ)
 	case reflect.Ptr:
-		return createOptMarshalerForField(typ.Elem(), bounds, handleRights, handleSubtype)
+		return c.createOptMarshalerForField(typ.Elem(), bounds, handleRights, handleSubtype)
 	default:
 		return nil, errors.New("unable to create field marshaler for " + nicefmt(typ))
 	}
 }
 
-func createOptMarshalerForField(typ reflect.Type, bounds bounds, handleRights zx.Rights, handleSubtype zx.ObjectType) (Marshaler, error) {
-	m, err := createMarshalerForField(typ, bounds, handleRights, handleSubtype)
+func (c *creator) createOptMarshalerForField(typ reflect.Type, bounds bounds, handleRights zx.Rights, handleSubtype zx.ObjectType) (Marshaler, error) {
+	m, err := c.createMarshalerForField(typ, bounds, handleRights, handleSubtype)
 	if err != nil {
 		return nil, err
 	}
 	switch m := m.(type) {
 	case mString:
 		return mOptString(m), nil
-	case mVector:
-		return mOptVector{
+	case mEmptyStruct:
+		return &mPointer{
+			Marshaler: m,
+			elemTyp:   typ,
+		}, nil
+	case *mStruct:
+		return &mPointer{
+			Marshaler: m,
+			elemTyp:   typ,
+		}, nil
+	case *mVector:
+		return &mOptVector{
 			mVector:  m,
 			sliceTyp: typ,
 		}, nil
-	case mEmptyStruct:
-		return mPointer{
-			Marshaler: m,
-			elemTyp:   typ,
-		}, nil
-	case mStruct, mStructUnsafeCopy:
-		return mPointer{
-			Marshaler: m,
-			elemTyp:   typ,
-		}, nil
-	case mXUnion:
-		return mOptXUnion{
+	case *mXUnion:
+		return &mOptXUnion{
 			mXUnion: m,
 			typ:     typ,
 		}, nil
@@ -835,16 +856,12 @@ type Marshaler interface {
 
 // Assert various encoders implement the Marshaler interface.
 var _ = []Marshaler{
-	mStruct{},
-	mStructUnsafeCopy{},
-	mEmptyStruct{},
-	mXUnion{},
-	mOptXUnion{},
-	mTable{},
-	mPointer{},
-	mArray{},
-	mVector{},
-	mOptVector{},
+	// Types that are stored as values (strings and FIDL primitives) are stored
+	// in this manner because they take up at most 64 bits of memory on a 64-bit
+	// system, meaning they are no larger than a pointer.  Saving them as
+	// references would increase pointer indirection, without saving any memory.
+	mString(0),
+	mOptString(0),
 	mBool{},
 	mInt8{},
 	mInt16{},
@@ -854,22 +871,29 @@ var _ = []Marshaler{
 	mUint16{},
 	mUint32{},
 	mUint64{},
-	mEnumOfInt8{},
-	mEnumOfInt16{},
-	mEnumOfInt32{},
-	mEnumOfInt64{},
-	mEnumOfUint8{},
-	mEnumOfUint16{},
-	mEnumOfUint32{},
-	mEnumOfUint64{},
-	mBitsOfUint8{},
-	mBitsOfUint16{},
-	mBitsOfUint32{},
-	mBitsOfUint64{},
 	mFloat32{},
 	mFloat64{},
-	mString(0),
-	mOptString(0),
+	mEmptyStruct{},
+	&mStruct{},
+	&mXUnion{},
+	&mOptXUnion{},
+	&mTable{},
+	&mPointer{},
+	&mArray{},
+	&mVector{},
+	&mOptVector{},
+	&mEnumOfInt8{},
+	&mEnumOfInt16{},
+	&mEnumOfInt32{},
+	&mEnumOfInt64{},
+	&mEnumOfUint8{},
+	&mEnumOfUint16{},
+	&mEnumOfUint32{},
+	&mEnumOfUint64{},
+	&mBitsOfUint8{},
+	&mBitsOfUint16{},
+	&mBitsOfUint32{},
+	&mBitsOfUint64{},
 }
 
 type mField struct {
@@ -886,17 +910,30 @@ type mFieldWithWireOffset struct {
 type mStruct struct {
 	fields          []mFieldWithWireOffset
 	size, alignment int
+	useUnsafeCopy   bool
 }
 
-func (m mStruct) getMarshalSize(ctx MarshalerContext) int {
+func (m *mStruct) getMarshalSize(ctx MarshalerContext) int {
 	return m.size
 }
 
-func (m mStruct) getUnmarshalSize(ctx MarshalerContext) int {
+func (m *mStruct) getUnmarshalSize(ctx MarshalerContext) int {
 	return m.size
 }
 
-func (m mStruct) marshal(ctx MarshalerContext, v unsafevalue.Value, out *encoder, offset int) error {
+func (m *mStruct) marshal(ctx MarshalerContext, v unsafevalue.Value, out *encoder, offset int) error {
+	if m.useUnsafeCopy {
+		// Directly copy the object's memory to the buffer.
+		sh := reflect.SliceHeader{
+			Data: uintptr(unsafe.Pointer(v.UnsafeAddr())),
+			Len:  m.size,
+			Cap:  m.size,
+		}
+		s := *(*[]uint8)(unsafe.Pointer(&sh))
+		copy(out.buffer[offset:], s)
+		return nil
+	}
+
 	for _, field := range m.fields {
 		fieldOffset := offset + field.wireOffset
 		if err := field.Marshaler.marshal(ctx, v.StructFieldOffset(field.offset), out, fieldOffset); err != nil {
@@ -906,52 +943,28 @@ func (m mStruct) marshal(ctx MarshalerContext, v unsafevalue.Value, out *encoder
 	return nil
 }
 
-func (m mStruct) unmarshal(ctx MarshalerContext, in *decoder, offset int, v unsafevalue.Value) error {
+func (m *mStruct) unmarshal(ctx MarshalerContext, in *decoder, offset int, v unsafevalue.Value) error {
+	if m.useUnsafeCopy {
+		// Directly copy from the buffer to the object's memory.
+		if len(in.buffer) < offset+m.size {
+			return ErrPayloadTooSmall
+		}
+		sh := reflect.SliceHeader{
+			Data: uintptr(unsafe.Pointer(v.UnsafeAddr())),
+			Len:  m.size,
+			Cap:  m.size,
+		}
+		s := *(*[]uint8)(unsafe.Pointer(&sh))
+		copy(s, in.buffer[offset:])
+		return nil
+	}
+
 	for _, field := range m.fields {
 		fieldOffset := offset + field.wireOffset
 		if err := field.Marshaler.unmarshal(ctx, in, fieldOffset, v.StructFieldOffset(field.offset)); err != nil {
 			return err
 		}
 	}
-	return nil
-}
-
-type mStructUnsafeCopy struct {
-	size int
-}
-
-func (m mStructUnsafeCopy) getMarshalSize(ctx MarshalerContext) int {
-	return m.size
-}
-
-func (m mStructUnsafeCopy) getUnmarshalSize(ctx MarshalerContext) int {
-	return m.size
-}
-
-func (m mStructUnsafeCopy) marshal(ctx MarshalerContext, v unsafevalue.Value, out *encoder, offset int) error {
-	// Directly copy the object's memory to the buffer.
-	sh := reflect.SliceHeader{
-		Data: uintptr(unsafe.Pointer(v.UnsafeAddr())),
-		Len:  m.size,
-		Cap:  m.size,
-	}
-	s := *(*[]uint8)(unsafe.Pointer(&sh))
-	copy(out.buffer[offset:], s)
-	return nil
-}
-
-func (m mStructUnsafeCopy) unmarshal(ctx MarshalerContext, in *decoder, offset int, v unsafevalue.Value) error {
-	// Directly copy from the buffer to the object's memory.
-	if len(in.buffer) < offset+m.size {
-		return ErrPayloadTooSmall
-	}
-	sh := reflect.SliceHeader{
-		Data: uintptr(unsafe.Pointer(v.UnsafeAddr())),
-		Len:  m.size,
-		Cap:  m.size,
-	}
-	s := *(*[]uint8)(unsafe.Pointer(&sh))
-	copy(s, in.buffer[offset:])
 	return nil
 }
 
@@ -995,15 +1008,15 @@ type mXUnion struct {
 	resourceness
 }
 
-func (m mXUnion) getMarshalSize(ctx MarshalerContext) int {
+func (m *mXUnion) getMarshalSize(ctx MarshalerContext) int {
 	return m.size
 }
 
-func (m mXUnion) getUnmarshalSize(ctx MarshalerContext) int {
+func (m *mXUnion) getUnmarshalSize(ctx MarshalerContext) int {
 	return m.size
 }
 
-func (m mXUnion) marshal(ctx MarshalerContext, v unsafevalue.Value, out *encoder, offset int) error {
+func (m *mXUnion) marshal(ctx MarshalerContext, v unsafevalue.Value, out *encoder, offset int) error {
 	var ordinal uint64
 	ordinal = v.StructFieldOffset(0).Uint64()
 	field, ok := m.fields[ordinal]
@@ -1043,11 +1056,11 @@ func (m mXUnion) marshal(ctx MarshalerContext, v unsafevalue.Value, out *encoder
 	return nil
 }
 
-func (m mXUnion) unmarshal(ctx MarshalerContext, in *decoder, offset int, v unsafevalue.Value) error {
+func (m *mXUnion) unmarshal(ctx MarshalerContext, in *decoder, offset int, v unsafevalue.Value) error {
 	return m.unmarshalWithOptSpecified(ctx, in, offset, v, nil)
 }
 
-func (m mXUnion) unmarshalWithOptSpecified(ctx MarshalerContext, in *decoder, offset int, v unsafevalue.Value, typ reflect.Type) error {
+func (m *mXUnion) unmarshalWithOptSpecified(ctx MarshalerContext, in *decoder, offset int, v unsafevalue.Value, typ reflect.Type) error {
 	// Can this envelope be optional? If it can, the type must be provided
 	// in order to reflectively create a pointer container.
 	optAllowed := typ != nil
@@ -1128,19 +1141,19 @@ func (m mXUnion) unmarshalWithOptSpecified(ctx MarshalerContext, in *decoder, of
 }
 
 type mOptXUnion struct {
-	mXUnion
+	*mXUnion
 	typ reflect.Type
 }
 
-func (m mOptXUnion) getMarshalSize(ctx MarshalerContext) int {
+func (m *mOptXUnion) getMarshalSize(ctx MarshalerContext) int {
 	return m.mXUnion.getMarshalSize(ctx)
 }
 
-func (m mOptXUnion) getUnmarshalSize(ctx MarshalerContext) int {
+func (m *mOptXUnion) getUnmarshalSize(ctx MarshalerContext) int {
 	return m.mXUnion.getUnmarshalSize(ctx)
 }
 
-func (m mOptXUnion) marshal(ctx MarshalerContext, v unsafevalue.Value, out *encoder, offset int) error {
+func (m *mOptXUnion) marshal(ctx MarshalerContext, v unsafevalue.Value, out *encoder, offset int) error {
 	if v.PointerIsNil() {
 		out.writeUint64(offset, 0) // ordinal + padding
 		marshalEnvelopeAbsent(out, offset+8)
@@ -1150,7 +1163,7 @@ func (m mOptXUnion) marshal(ctx MarshalerContext, v unsafevalue.Value, out *enco
 	}
 }
 
-func (m mOptXUnion) unmarshal(ctx MarshalerContext, in *decoder, offset int, v unsafevalue.Value) error {
+func (m *mOptXUnion) unmarshal(ctx MarshalerContext, in *decoder, offset int, v unsafevalue.Value) error {
 	return m.unmarshalWithOptSpecified(ctx, in, offset, v, m.typ)
 }
 
@@ -1167,11 +1180,11 @@ type mTable struct {
 	resourceness
 }
 
-func (m mTable) getMarshalSize(ctx MarshalerContext) int {
+func (m *mTable) getMarshalSize(ctx MarshalerContext) int {
 	return m.size
 }
 
-func (m mTable) getUnmarshalSize(ctx MarshalerContext) int {
+func (m *mTable) getUnmarshalSize(ctx MarshalerContext) int {
 	return m.size
 }
 
@@ -1335,7 +1348,7 @@ func closeUnknownFieldHandles(unknownFields map[uint64]UnknownData) {
 	}
 }
 
-func (m mTable) marshal(ctx MarshalerContext, v unsafevalue.Value, out *encoder, offset int) error {
+func (m *mTable) marshal(ctx MarshalerContext, v unsafevalue.Value, out *encoder, offset int) error {
 	var (
 		maxOrdinal   uint64
 		numKnown     = len(m.ordinals)
@@ -1428,7 +1441,7 @@ func (m mTable) marshal(ctx MarshalerContext, v unsafevalue.Value, out *encoder,
 	return nil
 }
 
-func (m mTable) unmarshal(ctx MarshalerContext, in *decoder, offset int, v unsafevalue.Value) error {
+func (m *mTable) unmarshal(ctx MarshalerContext, in *decoder, offset int, v unsafevalue.Value) error {
 	mou := in.readUint64(offset)
 	// uints/ints are only guaranteed to be 32 bit longs.
 	// we use maxOrdinal as an int, so we must make sure that it fits.
@@ -1510,15 +1523,15 @@ type mPointer struct {
 	elemTyp reflect.Type
 }
 
-func (m mPointer) getMarshalSize(ctx MarshalerContext) int {
+func (m *mPointer) getMarshalSize(ctx MarshalerContext) int {
 	return 8
 }
 
-func (m mPointer) getUnmarshalSize(ctx MarshalerContext) int {
+func (m *mPointer) getUnmarshalSize(ctx MarshalerContext) int {
 	return 8
 }
 
-func (m mPointer) marshal(ctx MarshalerContext, v unsafevalue.Value, out *encoder, offset int) error {
+func (m *mPointer) marshal(ctx MarshalerContext, v unsafevalue.Value, out *encoder, offset int) error {
 	// Nil?
 	if v.PointerIsNil() {
 		out.writeUint64(offset, noAlloc)
@@ -1539,7 +1552,7 @@ func (m mPointer) marshal(ctx MarshalerContext, v unsafevalue.Value, out *encode
 	return nil
 }
 
-func (m mPointer) unmarshal(ctx MarshalerContext, in *decoder, offset int, v unsafevalue.Value) error {
+func (m *mPointer) unmarshal(ctx MarshalerContext, in *decoder, offset int, v unsafevalue.Value) error {
 	// Nil?
 	switch ptr := in.readUint64(offset); ptr {
 	case noAlloc:
@@ -1573,19 +1586,19 @@ type mOptUnion struct {
 	mOptXUnion
 }
 
-func (m mOptUnion) getMarshalSize(ctx MarshalerContext) int {
+func (m *mOptUnion) getMarshalSize(ctx MarshalerContext) int {
 	return 24
 }
 
-func (m mOptUnion) getUnmarshalSize(ctx MarshalerContext) int {
+func (m *mOptUnion) getUnmarshalSize(ctx MarshalerContext) int {
 	return 24
 }
 
-func (m mOptUnion) marshal(ctx MarshalerContext, v unsafevalue.Value, out *encoder, offset int) error {
+func (m *mOptUnion) marshal(ctx MarshalerContext, v unsafevalue.Value, out *encoder, offset int) error {
 	return m.mOptXUnion.marshal(ctx, v, out, offset)
 }
 
-func (m mOptUnion) unmarshal(ctx MarshalerContext, in *decoder, offset int, v unsafevalue.Value) error {
+func (m *mOptUnion) unmarshal(ctx MarshalerContext, in *decoder, offset int, v unsafevalue.Value) error {
 	return m.mOptXUnion.unmarshal(ctx, in, offset, v)
 }
 
@@ -1595,14 +1608,14 @@ type mArray struct {
 	size       int
 }
 
-func (m mArray) getMarshalSize(ctx MarshalerContext) int {
+func (m *mArray) getMarshalSize(ctx MarshalerContext) int {
 	return m.size * m.Marshaler.getMarshalSize(ctx)
 }
-func (m mArray) getUnmarshalSize(ctx MarshalerContext) int {
+func (m *mArray) getUnmarshalSize(ctx MarshalerContext) int {
 	return m.size * m.Marshaler.getUnmarshalSize(ctx)
 }
 
-func (m mArray) marshal(ctx MarshalerContext, v unsafevalue.Value, out *encoder, offset int) error {
+func (m *mArray) marshal(ctx MarshalerContext, v unsafevalue.Value, out *encoder, offset int) error {
 	elemSize := m.Marshaler.getMarshalSize(ctx)
 	for i, len := 0, m.size; i < len; i++ {
 		if err := m.Marshaler.marshal(ctx, v.ArrayIndex(m.rtElemSize, i), out, offset+i*elemSize); err != nil {
@@ -1612,7 +1625,7 @@ func (m mArray) marshal(ctx MarshalerContext, v unsafevalue.Value, out *encoder,
 	return nil
 }
 
-func (m mArray) unmarshal(ctx MarshalerContext, in *decoder, offset int, v unsafevalue.Value) error {
+func (m *mArray) unmarshal(ctx MarshalerContext, in *decoder, offset int, v unsafevalue.Value) error {
 	elemSize := m.Marshaler.getUnmarshalSize(ctx)
 	for i, len := 0, m.size; i < len; i++ {
 		if err := m.Marshaler.unmarshal(ctx, in, offset+i*elemSize, v.ArrayIndex(m.rtElemSize, i)); err != nil {
@@ -1629,14 +1642,14 @@ type mVector struct {
 	useUnsafeCopy bool
 }
 
-func (m mVector) getMarshalSize(ctx MarshalerContext) int {
+func (m *mVector) getMarshalSize(ctx MarshalerContext) int {
 	return 16
 }
-func (m mVector) getUnmarshalSize(ctx MarshalerContext) int {
+func (m *mVector) getUnmarshalSize(ctx MarshalerContext) int {
 	return 16
 }
 
-func (m mVector) marshal(ctx MarshalerContext, v unsafevalue.Value, out *encoder, offset int) error {
+func (m *mVector) marshal(ctx MarshalerContext, v unsafevalue.Value, out *encoder, offset int) error {
 	// Bounds check.
 	vLen := v.SliceLen()
 	if m.maxSize < vLen {
@@ -1676,7 +1689,7 @@ func (m mVector) marshal(ctx MarshalerContext, v unsafevalue.Value, out *encoder
 	return nil
 }
 
-func (m mVector) unmarshal(ctx MarshalerContext, in *decoder, offset int, v unsafevalue.Value) error {
+func (m *mVector) unmarshal(ctx MarshalerContext, in *decoder, offset int, v unsafevalue.Value) error {
 	size := in.readUint64(offset)
 	ptr := in.readUint64(offset + 8)
 	switch ptr {
@@ -1689,7 +1702,7 @@ func (m mVector) unmarshal(ctx MarshalerContext, in *decoder, offset int, v unsa
 	}
 }
 
-func (m mVector) unmarshalWithUncheckedSize(ctx MarshalerContext, in *decoder, v unsafevalue.Value, size int) error {
+func (m *mVector) unmarshalWithUncheckedSize(ctx MarshalerContext, in *decoder, v unsafevalue.Value, size int) error {
 	if size < 0 || m.maxSize < size {
 		return newExpectError(ErrVectorTooLong, m.maxSize, size)
 	}
@@ -1725,18 +1738,18 @@ func (m mVector) unmarshalWithUncheckedSize(ctx MarshalerContext, in *decoder, v
 }
 
 type mOptVector struct {
-	mVector
+	*mVector
 	sliceTyp reflect.Type
 }
 
-func (m mOptVector) getMarshalSize(ctx MarshalerContext) int {
+func (m *mOptVector) getMarshalSize(ctx MarshalerContext) int {
 	return 16
 }
-func (m mOptVector) getUnmarshalSize(ctx MarshalerContext) int {
+func (m *mOptVector) getUnmarshalSize(ctx MarshalerContext) int {
 	return 16
 }
 
-func (m mOptVector) marshal(ctx MarshalerContext, v unsafevalue.Value, out *encoder, offset int) error {
+func (m *mOptVector) marshal(ctx MarshalerContext, v unsafevalue.Value, out *encoder, offset int) error {
 	if v.PointerIsNil() {
 		out.writeUint64(offset, 0)
 		out.writeUint64(offset+8, noAlloc)
@@ -1746,7 +1759,7 @@ func (m mOptVector) marshal(ctx MarshalerContext, v unsafevalue.Value, out *enco
 	return m.mVector.marshal(ctx, v.PointerElem(), out, offset)
 }
 
-func (m mOptVector) unmarshal(ctx MarshalerContext, in *decoder, offset int, v unsafevalue.Value) error {
+func (m *mOptVector) unmarshal(ctx MarshalerContext, in *decoder, offset int, v unsafevalue.Value) error {
 	size := in.readUint64(offset)
 	ptr := in.readUint64(offset + 8)
 	switch ptr {
@@ -1947,14 +1960,14 @@ type mEnumOfInt8 struct {
 	values   map[int8]struct{}
 }
 
-func (m mEnumOfInt8) getMarshalSize(ctx MarshalerContext) int {
+func (m *mEnumOfInt8) getMarshalSize(ctx MarshalerContext) int {
 	return 1
 }
-func (m mEnumOfInt8) getUnmarshalSize(ctx MarshalerContext) int {
+func (m *mEnumOfInt8) getUnmarshalSize(ctx MarshalerContext) int {
 	return 1
 }
 
-func (m mEnumOfInt8) marshal(ctx MarshalerContext, v unsafevalue.Value, out *encoder, offset int) error {
+func (m *mEnumOfInt8) marshal(ctx MarshalerContext, v unsafevalue.Value, out *encoder, offset int) error {
 	if m.isStrict {
 		if _, ok := m.values[v.Int8()]; !ok {
 			return newValueError(ErrInvalidEnumValue, v.Int8())
@@ -1964,7 +1977,7 @@ func (m mEnumOfInt8) marshal(ctx MarshalerContext, v unsafevalue.Value, out *enc
 	return nil
 }
 
-func (m mEnumOfInt8) unmarshal(ctx MarshalerContext, in *decoder, offset int, v unsafevalue.Value) error {
+func (m *mEnumOfInt8) unmarshal(ctx MarshalerContext, in *decoder, offset int, v unsafevalue.Value) error {
 	i := int8(in.readUint8(offset))
 	if m.isStrict {
 		if _, ok := m.values[i]; !ok {
@@ -1980,14 +1993,14 @@ type mEnumOfInt16 struct {
 	values   map[int16]struct{}
 }
 
-func (m mEnumOfInt16) getMarshalSize(ctx MarshalerContext) int {
+func (m *mEnumOfInt16) getMarshalSize(ctx MarshalerContext) int {
 	return 2
 }
-func (m mEnumOfInt16) getUnmarshalSize(ctx MarshalerContext) int {
+func (m *mEnumOfInt16) getUnmarshalSize(ctx MarshalerContext) int {
 	return 2
 }
 
-func (m mEnumOfInt16) marshal(ctx MarshalerContext, v unsafevalue.Value, out *encoder, offset int) error {
+func (m *mEnumOfInt16) marshal(ctx MarshalerContext, v unsafevalue.Value, out *encoder, offset int) error {
 	if m.isStrict {
 		if _, ok := m.values[v.Int16()]; !ok {
 			return newValueError(ErrInvalidEnumValue, v.Int16())
@@ -1997,7 +2010,7 @@ func (m mEnumOfInt16) marshal(ctx MarshalerContext, v unsafevalue.Value, out *en
 	return nil
 }
 
-func (m mEnumOfInt16) unmarshal(ctx MarshalerContext, in *decoder, offset int, v unsafevalue.Value) error {
+func (m *mEnumOfInt16) unmarshal(ctx MarshalerContext, in *decoder, offset int, v unsafevalue.Value) error {
 	i := int16(in.readUint16(offset))
 	if m.isStrict {
 		if _, ok := m.values[i]; !ok {
@@ -2013,14 +2026,14 @@ type mEnumOfInt32 struct {
 	values   map[int32]struct{}
 }
 
-func (m mEnumOfInt32) getMarshalSize(ctx MarshalerContext) int {
+func (m *mEnumOfInt32) getMarshalSize(ctx MarshalerContext) int {
 	return 4
 }
-func (m mEnumOfInt32) getUnmarshalSize(ctx MarshalerContext) int {
+func (m *mEnumOfInt32) getUnmarshalSize(ctx MarshalerContext) int {
 	return 4
 }
 
-func (m mEnumOfInt32) marshal(ctx MarshalerContext, v unsafevalue.Value, out *encoder, offset int) error {
+func (m *mEnumOfInt32) marshal(ctx MarshalerContext, v unsafevalue.Value, out *encoder, offset int) error {
 	if m.isStrict {
 		if _, ok := m.values[v.Int32()]; !ok {
 			return newValueError(ErrInvalidEnumValue, v.Int32())
@@ -2030,7 +2043,7 @@ func (m mEnumOfInt32) marshal(ctx MarshalerContext, v unsafevalue.Value, out *en
 	return nil
 }
 
-func (m mEnumOfInt32) unmarshal(ctx MarshalerContext, in *decoder, offset int, v unsafevalue.Value) error {
+func (m *mEnumOfInt32) unmarshal(ctx MarshalerContext, in *decoder, offset int, v unsafevalue.Value) error {
 	i := int32(in.readUint32(offset))
 	if m.isStrict {
 		if _, ok := m.values[i]; !ok {
@@ -2046,14 +2059,14 @@ type mEnumOfInt64 struct {
 	values   map[int64]struct{}
 }
 
-func (m mEnumOfInt64) getMarshalSize(ctx MarshalerContext) int {
+func (m *mEnumOfInt64) getMarshalSize(ctx MarshalerContext) int {
 	return 8
 }
-func (m mEnumOfInt64) getUnmarshalSize(ctx MarshalerContext) int {
+func (m *mEnumOfInt64) getUnmarshalSize(ctx MarshalerContext) int {
 	return 8
 }
 
-func (m mEnumOfInt64) marshal(ctx MarshalerContext, v unsafevalue.Value, out *encoder, offset int) error {
+func (m *mEnumOfInt64) marshal(ctx MarshalerContext, v unsafevalue.Value, out *encoder, offset int) error {
 	if m.isStrict {
 		if _, ok := m.values[v.Int64()]; !ok {
 			return newValueError(ErrInvalidEnumValue, v.Int64())
@@ -2063,7 +2076,7 @@ func (m mEnumOfInt64) marshal(ctx MarshalerContext, v unsafevalue.Value, out *en
 	return nil
 }
 
-func (m mEnumOfInt64) unmarshal(ctx MarshalerContext, in *decoder, offset int, v unsafevalue.Value) error {
+func (m *mEnumOfInt64) unmarshal(ctx MarshalerContext, in *decoder, offset int, v unsafevalue.Value) error {
 	i := int64(in.readUint64(offset))
 	if m.isStrict {
 		if _, ok := m.values[i]; !ok {
@@ -2079,14 +2092,14 @@ type mEnumOfUint8 struct {
 	values   map[uint8]struct{}
 }
 
-func (m mEnumOfUint8) getMarshalSize(ctx MarshalerContext) int {
+func (m *mEnumOfUint8) getMarshalSize(ctx MarshalerContext) int {
 	return 1
 }
-func (m mEnumOfUint8) getUnmarshalSize(ctx MarshalerContext) int {
+func (m *mEnumOfUint8) getUnmarshalSize(ctx MarshalerContext) int {
 	return 1
 }
 
-func (m mEnumOfUint8) marshal(ctx MarshalerContext, v unsafevalue.Value, out *encoder, offset int) error {
+func (m *mEnumOfUint8) marshal(ctx MarshalerContext, v unsafevalue.Value, out *encoder, offset int) error {
 	if m.isStrict {
 		if _, ok := m.values[v.Uint8()]; !ok {
 			return newValueError(ErrInvalidEnumValue, v.Uint8())
@@ -2096,7 +2109,7 @@ func (m mEnumOfUint8) marshal(ctx MarshalerContext, v unsafevalue.Value, out *en
 	return nil
 }
 
-func (m mEnumOfUint8) unmarshal(ctx MarshalerContext, in *decoder, offset int, v unsafevalue.Value) error {
+func (m *mEnumOfUint8) unmarshal(ctx MarshalerContext, in *decoder, offset int, v unsafevalue.Value) error {
 	i := in.readUint8(offset)
 	if m.isStrict {
 		if _, ok := m.values[i]; !ok {
@@ -2112,14 +2125,14 @@ type mEnumOfUint16 struct {
 	values   map[uint16]struct{}
 }
 
-func (m mEnumOfUint16) getMarshalSize(ctx MarshalerContext) int {
+func (m *mEnumOfUint16) getMarshalSize(ctx MarshalerContext) int {
 	return 2
 }
-func (m mEnumOfUint16) getUnmarshalSize(ctx MarshalerContext) int {
+func (m *mEnumOfUint16) getUnmarshalSize(ctx MarshalerContext) int {
 	return 2
 }
 
-func (m mEnumOfUint16) marshal(ctx MarshalerContext, v unsafevalue.Value, out *encoder, offset int) error {
+func (m *mEnumOfUint16) marshal(ctx MarshalerContext, v unsafevalue.Value, out *encoder, offset int) error {
 	if m.isStrict {
 		if _, ok := m.values[v.Uint16()]; !ok {
 			return newValueError(ErrInvalidEnumValue, v.Uint16())
@@ -2129,7 +2142,7 @@ func (m mEnumOfUint16) marshal(ctx MarshalerContext, v unsafevalue.Value, out *e
 	return nil
 }
 
-func (m mEnumOfUint16) unmarshal(ctx MarshalerContext, in *decoder, offset int, v unsafevalue.Value) error {
+func (m *mEnumOfUint16) unmarshal(ctx MarshalerContext, in *decoder, offset int, v unsafevalue.Value) error {
 	i := in.readUint16(offset)
 	if m.isStrict {
 		if _, ok := m.values[i]; !ok {
@@ -2145,14 +2158,14 @@ type mEnumOfUint32 struct {
 	values   map[uint32]struct{}
 }
 
-func (m mEnumOfUint32) getMarshalSize(ctx MarshalerContext) int {
+func (m *mEnumOfUint32) getMarshalSize(ctx MarshalerContext) int {
 	return 4
 }
-func (m mEnumOfUint32) getUnmarshalSize(ctx MarshalerContext) int {
+func (m *mEnumOfUint32) getUnmarshalSize(ctx MarshalerContext) int {
 	return 4
 }
 
-func (m mEnumOfUint32) marshal(ctx MarshalerContext, v unsafevalue.Value, out *encoder, offset int) error {
+func (m *mEnumOfUint32) marshal(ctx MarshalerContext, v unsafevalue.Value, out *encoder, offset int) error {
 	if m.isStrict {
 		if _, ok := m.values[v.Uint32()]; !ok {
 			return newValueError(ErrInvalidEnumValue, v.Uint32())
@@ -2162,7 +2175,7 @@ func (m mEnumOfUint32) marshal(ctx MarshalerContext, v unsafevalue.Value, out *e
 	return nil
 }
 
-func (m mEnumOfUint32) unmarshal(ctx MarshalerContext, in *decoder, offset int, v unsafevalue.Value) error {
+func (m *mEnumOfUint32) unmarshal(ctx MarshalerContext, in *decoder, offset int, v unsafevalue.Value) error {
 	i := in.readUint32(offset)
 	if m.isStrict {
 		if _, ok := m.values[i]; !ok {
@@ -2178,14 +2191,14 @@ type mEnumOfUint64 struct {
 	values   map[uint64]struct{}
 }
 
-func (m mEnumOfUint64) getMarshalSize(ctx MarshalerContext) int {
+func (m *mEnumOfUint64) getMarshalSize(ctx MarshalerContext) int {
 	return 8
 }
-func (m mEnumOfUint64) getUnmarshalSize(ctx MarshalerContext) int {
+func (m *mEnumOfUint64) getUnmarshalSize(ctx MarshalerContext) int {
 	return 8
 }
 
-func (m mEnumOfUint64) marshal(ctx MarshalerContext, v unsafevalue.Value, out *encoder, offset int) error {
+func (m *mEnumOfUint64) marshal(ctx MarshalerContext, v unsafevalue.Value, out *encoder, offset int) error {
 	if m.isStrict {
 		if _, ok := m.values[v.Uint64()]; !ok {
 			return newValueError(ErrInvalidEnumValue, v.Uint64())
@@ -2195,7 +2208,7 @@ func (m mEnumOfUint64) marshal(ctx MarshalerContext, v unsafevalue.Value, out *e
 	return nil
 }
 
-func (m mEnumOfUint64) unmarshal(ctx MarshalerContext, in *decoder, offset int, v unsafevalue.Value) error {
+func (m *mEnumOfUint64) unmarshal(ctx MarshalerContext, in *decoder, offset int, v unsafevalue.Value) error {
 	i := in.readUint64(offset)
 	if m.isStrict {
 		if _, ok := m.values[i]; !ok {
@@ -2211,14 +2224,14 @@ type mBitsOfUint8 struct {
 	mask     uint8
 }
 
-func (m mBitsOfUint8) getMarshalSize(ctx MarshalerContext) int {
+func (m *mBitsOfUint8) getMarshalSize(ctx MarshalerContext) int {
 	return 1
 }
-func (m mBitsOfUint8) getUnmarshalSize(ctx MarshalerContext) int {
+func (m *mBitsOfUint8) getUnmarshalSize(ctx MarshalerContext) int {
 	return 1
 }
 
-func (m mBitsOfUint8) marshal(ctx MarshalerContext, v unsafevalue.Value, out *encoder, offset int) error {
+func (m *mBitsOfUint8) marshal(ctx MarshalerContext, v unsafevalue.Value, out *encoder, offset int) error {
 	if m.isStrict {
 		if (v.Uint8() & m.mask) != v.Uint8() {
 			return newValueError(ErrInvalidBitsValue, v.Uint8())
@@ -2228,7 +2241,7 @@ func (m mBitsOfUint8) marshal(ctx MarshalerContext, v unsafevalue.Value, out *en
 	return nil
 }
 
-func (m mBitsOfUint8) unmarshal(ctx MarshalerContext, in *decoder, offset int, v unsafevalue.Value) error {
+func (m *mBitsOfUint8) unmarshal(ctx MarshalerContext, in *decoder, offset int, v unsafevalue.Value) error {
 	i := in.readUint8(offset)
 	if m.isStrict {
 		if (i & m.mask) != i {
@@ -2244,14 +2257,14 @@ type mBitsOfUint16 struct {
 	mask     uint16
 }
 
-func (m mBitsOfUint16) getMarshalSize(ctx MarshalerContext) int {
+func (m *mBitsOfUint16) getMarshalSize(ctx MarshalerContext) int {
 	return 2
 }
-func (m mBitsOfUint16) getUnmarshalSize(ctx MarshalerContext) int {
+func (m *mBitsOfUint16) getUnmarshalSize(ctx MarshalerContext) int {
 	return 2
 }
 
-func (m mBitsOfUint16) marshal(ctx MarshalerContext, v unsafevalue.Value, out *encoder, offset int) error {
+func (m *mBitsOfUint16) marshal(ctx MarshalerContext, v unsafevalue.Value, out *encoder, offset int) error {
 	if m.isStrict {
 		if (v.Uint16() & m.mask) != v.Uint16() {
 			return newValueError(ErrInvalidBitsValue, v.Uint16())
@@ -2261,7 +2274,7 @@ func (m mBitsOfUint16) marshal(ctx MarshalerContext, v unsafevalue.Value, out *e
 	return nil
 }
 
-func (m mBitsOfUint16) unmarshal(ctx MarshalerContext, in *decoder, offset int, v unsafevalue.Value) error {
+func (m *mBitsOfUint16) unmarshal(ctx MarshalerContext, in *decoder, offset int, v unsafevalue.Value) error {
 	i := in.readUint16(offset)
 	if m.isStrict {
 		if (i & m.mask) != i {
@@ -2277,14 +2290,14 @@ type mBitsOfUint32 struct {
 	mask     uint32
 }
 
-func (m mBitsOfUint32) getMarshalSize(ctx MarshalerContext) int {
+func (m *mBitsOfUint32) getMarshalSize(ctx MarshalerContext) int {
 	return 4
 }
-func (m mBitsOfUint32) getUnmarshalSize(ctx MarshalerContext) int {
+func (m *mBitsOfUint32) getUnmarshalSize(ctx MarshalerContext) int {
 	return 4
 }
 
-func (m mBitsOfUint32) marshal(ctx MarshalerContext, v unsafevalue.Value, out *encoder, offset int) error {
+func (m *mBitsOfUint32) marshal(ctx MarshalerContext, v unsafevalue.Value, out *encoder, offset int) error {
 	if m.isStrict {
 		if (v.Uint32() & m.mask) != v.Uint32() {
 			return newValueError(ErrInvalidBitsValue, v.Uint32())
@@ -2294,7 +2307,7 @@ func (m mBitsOfUint32) marshal(ctx MarshalerContext, v unsafevalue.Value, out *e
 	return nil
 }
 
-func (m mBitsOfUint32) unmarshal(ctx MarshalerContext, in *decoder, offset int, v unsafevalue.Value) error {
+func (m *mBitsOfUint32) unmarshal(ctx MarshalerContext, in *decoder, offset int, v unsafevalue.Value) error {
 	i := in.readUint32(offset)
 	if m.isStrict {
 		if (i & m.mask) != i {
@@ -2310,14 +2323,14 @@ type mBitsOfUint64 struct {
 	mask     uint64
 }
 
-func (m mBitsOfUint64) getMarshalSize(ctx MarshalerContext) int {
+func (m *mBitsOfUint64) getMarshalSize(ctx MarshalerContext) int {
 	return 8
 }
-func (m mBitsOfUint64) getUnmarshalSize(ctx MarshalerContext) int {
+func (m *mBitsOfUint64) getUnmarshalSize(ctx MarshalerContext) int {
 	return 8
 }
 
-func (m mBitsOfUint64) marshal(ctx MarshalerContext, v unsafevalue.Value, out *encoder, offset int) error {
+func (m *mBitsOfUint64) marshal(ctx MarshalerContext, v unsafevalue.Value, out *encoder, offset int) error {
 	if m.isStrict {
 		if (v.Uint64() & m.mask) != v.Uint64() {
 			return newValueError(ErrInvalidBitsValue, v.Uint64())
@@ -2327,7 +2340,7 @@ func (m mBitsOfUint64) marshal(ctx MarshalerContext, v unsafevalue.Value, out *e
 	return nil
 }
 
-func (m mBitsOfUint64) unmarshal(ctx MarshalerContext, in *decoder, offset int, v unsafevalue.Value) error {
+func (m *mBitsOfUint64) unmarshal(ctx MarshalerContext, in *decoder, offset int, v unsafevalue.Value) error {
 	i := in.readUint64(offset)
 	if m.isStrict {
 		if (i & m.mask) != i {
@@ -2483,18 +2496,18 @@ type mHandle struct {
 	subtype  zx.ObjectType
 }
 
-func (m mHandle) getMarshalSize(ctx MarshalerContext) int {
+func (m *mHandle) getMarshalSize(ctx MarshalerContext) int {
 	return 4
 }
-func (m mHandle) getUnmarshalSize(ctx MarshalerContext) int {
+func (m *mHandle) getUnmarshalSize(ctx MarshalerContext) int {
 	return 4
 }
 
-func (m mHandle) isOpt() bool {
+func (m *mHandle) isOpt() bool {
 	return m.nullable
 }
 
-func (m mHandle) marshal(ctx MarshalerContext, v unsafevalue.Value, out *encoder, offset int) error {
+func (m *mHandle) marshal(ctx MarshalerContext, v unsafevalue.Value, out *encoder, offset int) error {
 	// The underlying type of all the handles is a uint32, so we're
 	// safe calling Uint(). This will panic if that is no longer true.
 	raw := zx.Handle(v.Uint32())
@@ -2516,21 +2529,21 @@ func (m mHandle) marshal(ctx MarshalerContext, v unsafevalue.Value, out *encoder
 	return nil
 }
 
-func (m mHandle) requiredRightsArePresent(actual zx.Rights) bool {
+func (m *mHandle) requiredRightsArePresent(actual zx.Rights) bool {
 	if m.rights == zx.RightSameRights {
 		return true
 	}
 	return actual.SupersetOf(m.rights)
 }
 
-func (m mHandle) filterOutUnspecifiedRights(actual zx.Rights) zx.Rights {
+func (m *mHandle) filterOutUnspecifiedRights(actual zx.Rights) zx.Rights {
 	if m.rights == zx.RightSameRights {
 		return actual
 	}
 	return actual & m.rights
 }
 
-func (m mHandle) unmarshal(ctx MarshalerContext, in *decoder, offset int, v unsafevalue.Value) error {
+func (m *mHandle) unmarshal(ctx MarshalerContext, in *decoder, offset int, v unsafevalue.Value) error {
 	h := in.readUint32(offset)
 	switch uint32(h) {
 	case noHandle:
@@ -2576,17 +2589,22 @@ func (m mHandle) unmarshal(ctx MarshalerContext, in *decoder, offset int, v unsa
 // represented by an `InterfaceRequest` whose first field is a `zx.Channel`.
 type mProtocol mHandle
 
-func (m mProtocol) getMarshalSize(ctx MarshalerContext) int {
-	return mHandle(m).getMarshalSize(ctx)
-}
-func (m mProtocol) getUnmarshalSize(ctx MarshalerContext) int {
-	return mHandle(m).getUnmarshalSize(ctx)
+func (m *mProtocol) asHandle() *mHandle {
+	h := mHandle(*m)
+	return &h
 }
 
-func (m mProtocol) marshal(ctx MarshalerContext, v unsafevalue.Value, out *encoder, offset int) error {
-	return mHandle(m).marshal(ctx, v.StructFieldOffset(0), out, offset)
+func (m *mProtocol) getMarshalSize(ctx MarshalerContext) int {
+	return m.asHandle().getMarshalSize(ctx)
+}
+func (m *mProtocol) getUnmarshalSize(ctx MarshalerContext) int {
+	return m.asHandle().getUnmarshalSize(ctx)
 }
 
-func (m mProtocol) unmarshal(ctx MarshalerContext, in *decoder, offset int, v unsafevalue.Value) error {
-	return mHandle(m).unmarshal(ctx, in, offset, v.StructFieldOffset(0))
+func (m *mProtocol) marshal(ctx MarshalerContext, v unsafevalue.Value, out *encoder, offset int) error {
+	return m.asHandle().marshal(ctx, v.StructFieldOffset(0), out, offset)
+}
+
+func (m *mProtocol) unmarshal(ctx MarshalerContext, in *decoder, offset int, v unsafevalue.Value) error {
+	return m.asHandle().unmarshal(ctx, in, offset, v.StructFieldOffset(0))
 }
