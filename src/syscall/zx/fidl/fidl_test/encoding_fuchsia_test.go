@@ -181,6 +181,12 @@ func general() []example {
 				Channel: zx.Channel(zx.HandleInvalid),
 			}),
 		}, 16},
+
+		{"recursive-struct", &bindingstest.TestRecursiveStruct{
+			S: &bindingstest.TestRecursiveStruct{
+				S: &bindingstest.TestRecursiveStruct{},
+			},
+		}, 24},
 	}
 }
 
@@ -815,8 +821,8 @@ func TestUnionApi(t *testing.T) {
 		t.Errorf("Expected modified-in-place union modified from unknown variant and constructed union to be equal")
 	}
 
-	union.SetA([3]int8{0,1,2})
-	if union != bindingstest.XUnion1WithA([3]int8{0,1,2}) {
+	union.SetA([3]int8{0, 1, 2})
+	if union != bindingstest.XUnion1WithA([3]int8{0, 1, 2}) {
 		t.Errorf("Expected modified-in-place union modified from known variant and constructed union to be equal")
 	}
 }
@@ -863,4 +869,48 @@ func TestTableApi(t *testing.T) {
 	if len(data.Handles) != 0 {
 		t.Errorf("Expected empty unknown handles")
 	}
+}
+
+func TestRecursiveVectors(t *testing.T) {
+	successCase{
+		name:    "recursive-vector-struct",
+		context: testCtx,
+		input: &bindingstest.TestRecursiveVectorStruct{
+			V: []*bindingstest.TestRecursiveVectorStruct{
+				{
+					V: []*bindingstest.TestRecursiveVectorStruct{},
+				},
+			},
+		},
+		bytes: []byte{
+			0x01, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00,
+			0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff,
+			0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff,
+			0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00,
+			0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff,
+		},
+	}.check(t)
+
+	a := bindingstest.TestRecursiveVectorUnionWithA(1.0)
+	b := bindingstest.TestRecursiveVectorUnionWithB([]*bindingstest.TestRecursiveVectorUnion{
+		&a,
+	})
+	successCase{
+		name:    "recursive-vector-union",
+		context: testCtx,
+		input: &bindingstest.TestRecursiveUnionStruct{
+			U: &b,
+		},
+		bytes: []byte{
+			0x02, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00,
+			0x30, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00,
+			0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff,
+			0x01, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00,
+			0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff,
+			0x01, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00,
+			0x08, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00,
+			0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff,
+			0x00, 0x00, 0x80, 0x3f, 0x00, 0x00, 0x00, 0x00,
+		},
+	}.check(t)
 }
