@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e52bfd71_42f45a47",
+        "filename": "src/syscall/zx/fidl/encoding_new.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 919,
+      "author": {
+        "id": 31168
+      },
+      "writtenOn": "2020-12-16T15:49:14Z",
+      "side": 0,
+      "message": "Why is that removed?",
+      "revId": "22f77b87c4a1741ab862fc2239921a855352fc37",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    }
+  ]
+}

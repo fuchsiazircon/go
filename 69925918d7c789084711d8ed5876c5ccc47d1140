@@ -1,0 +1,90 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "500abb2f_8716fcab",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 4
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 31168
+      },
+      "writtenOn": "2020-12-16T15:49:14Z",
+      "side": 1,
+      "message": "Even if they may be passed by value at some point, they are always used by reference (because they are used through an interface).\n\nA pointer receiver defined on a value type is also available on a boxed type (but not the reverse).\n\nHere, it would be simpler to move everything to being pointer receivers, and use references to marshalers everywhere.",
+      "range": {
+        "startLine": 12,
+        "startChar": 35,
+        "endLine": 12,
+        "endChar": 68
+      },
+      "revId": "69925918d7c789084711d8ed5876c5ccc47d1140",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "09808ff5_f216b13f",
+        "filename": "src/syscall/zx/fidl/encoding_new.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 249,
+      "author": {
+        "id": 31168
+      },
+      "writtenOn": "2020-12-16T15:49:14Z",
+      "side": 1,
+      "message": "Why the re-ordering?",
+      "revId": "69925918d7c789084711d8ed5876c5ccc47d1140",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1258600f_19bdfa8c",
+        "filename": "src/syscall/zx/fidl/encoding_new.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 650,
+      "author": {
+        "id": 31168
+      },
+      "writtenOn": "2020-12-16T15:49:14Z",
+      "side": 1,
+      "message": "In FIDL code, we never use named returns: these tend to be very confusing, and are bug prone.",
+      "range": {
+        "startLine": 650,
+        "startChar": 129,
+        "endLine": 650,
+        "endChar": 131
+      },
+      "revId": "69925918d7c789084711d8ed5876c5ccc47d1140",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ce127eeb_bd59d20b",
+        "filename": "src/syscall/zx/fidl/encoding_new.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 877,
+      "author": {
+        "id": 31168
+      },
+      "writtenOn": "2020-12-16T15:49:14Z",
+      "side": 1,
+      "message": "prefer `(*mStruct)(nil)`",
+      "range": {
+        "startLine": 877,
+        "startChar": 1,
+        "endLine": 877,
+        "endChar": 11
+      },
+      "revId": "69925918d7c789084711d8ed5876c5ccc47d1140",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    }
+  ]
+}
