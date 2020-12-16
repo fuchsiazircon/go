@@ -116,6 +116,23 @@ struct TestStruct2 {
 struct EmptyStruct {
 };
 
+struct TestRecursiveStruct {
+  TestRecursiveStruct? s;
+};
+
+struct TestRecursiveVectorStruct {
+  vector<TestRecursiveVectorStruct?> v;
+};
+
+flexible union TestRecursiveVectorUnion {
+    1: float32 a;
+    2: vector<TestRecursiveVectorUnion?> b;
+};
+
+struct TestRecursiveUnionStruct {
+  TestRecursiveVectorUnion? u;
+};
+
 union Union1 {
     1: array<int8>:3 a;
     2: TestSimple b;
