@@ -50,6 +50,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "0d19b35b_bac57822",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 4
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 31168
+      },
+      "writtenOn": "2020-12-16T16:18:28Z",
+      "side": 1,
+      "message": "\u003e But if the primitive types were references, wouldn\u0027t the interface box hold a pointer to a pointer, rather than just a pointer to the value directly?\n\nNo, if you have a T \u003c: I, then returning T but using is a I means you actually have a *T. If you return a *T, then no boxing occurs. So you just always end up with *T.\n\n\u003e some types (particularly m[Opt]String) became a bit clumsier\n\nYes, in that case a good pattern is to use a var and return a pointer to the var. Of you could simply change the type to using a struct underneath, so you\u0027d write `\u0026mString{0}`. You can even embed a primitive (https://play.golang.org/p/UyQ24Gaot-g) but I don\u0027t recommend this because it makes confusing -- albeit legal -- field names.",
+      "parentUuid": "7ffe39ab_4e8f1173",
+      "range": {
+        "startLine": 12,
+        "startChar": 35,
+        "endLine": 12,
+        "endChar": 68
+      },
+      "revId": "69925918d7c789084711d8ed5876c5ccc47d1140",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "09808ff5_f216b13f",
         "filename": "src/syscall/zx/fidl/encoding_new.go",
         "patchSetId": 4
@@ -79,6 +103,24 @@
       "side": 1,
       "message": "Figured it would be clearer and less error prone to future users if value types and reference types were kept together.  Can change back if desired, or if we decide to go the \"all references\" way per the comment above.",
       "parentUuid": "09808ff5_f216b13f",
+      "revId": "69925918d7c789084711d8ed5876c5ccc47d1140",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a243a322_42db18ab",
+        "filename": "src/syscall/zx/fidl/encoding_new.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 249,
+      "author": {
+        "id": 31168
+      },
+      "writtenOn": "2020-12-16T16:18:28Z",
+      "side": 1,
+      "message": "Let\u0027s not re-order, and instead change all these things to be references.",
+      "parentUuid": "6d81f63b_7e8eb70f",
       "revId": "69925918d7c789084711d8ed5876c5ccc47d1140",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
     },
