@@ -26,6 +26,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "7ffe39ab_4e8f1173",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 4
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 46415
+      },
+      "writtenOn": "2020-12-16T16:06:22Z",
+      "side": 1,
+      "message": "But if the primitive types were references, wouldn\u0027t the interface box hold a pointer to a pointer, rather than just a pointer to the value directly?\n\nI tried the \"convert everything to references\" solution originally, but some types (particularly m[Opt]String) became a bit clumsier in that formulation, as casting between them and returning them directly became more verbose (ie, return \u0026mString(0) is no longer possible, so you either need a new var each time, or a helper function).\n\nI have no strong preference here - happy to change everything to references going forward.",
+      "parentUuid": "500abb2f_8716fcab",
+      "range": {
+        "startLine": 12,
+        "startChar": 35,
+        "endLine": 12,
+        "endChar": 68
+      },
+      "revId": "69925918d7c789084711d8ed5876c5ccc47d1140",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "09808ff5_f216b13f",
         "filename": "src/syscall/zx/fidl/encoding_new.go",
         "patchSetId": 4
@@ -37,6 +61,24 @@
       "writtenOn": "2020-12-16T15:49:14Z",
       "side": 1,
       "message": "Why the re-ordering?",
+      "revId": "69925918d7c789084711d8ed5876c5ccc47d1140",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6d81f63b_7e8eb70f",
+        "filename": "src/syscall/zx/fidl/encoding_new.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 249,
+      "author": {
+        "id": 46415
+      },
+      "writtenOn": "2020-12-16T16:06:22Z",
+      "side": 1,
+      "message": "Figured it would be clearer and less error prone to future users if value types and reference types were kept together.  Can change back if desired, or if we decide to go the \"all references\" way per the comment above.",
+      "parentUuid": "09808ff5_f216b13f",
       "revId": "69925918d7c789084711d8ed5876c5ccc47d1140",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
     },

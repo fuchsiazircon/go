@@ -16,6 +16,24 @@
       "message": "Why is that removed?",
       "revId": "22f77b87c4a1741ab862fc2239921a855352fc37",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "61b6bc68_58f17d4b",
+        "filename": "src/syscall/zx/fidl/encoding_new.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 919,
+      "author": {
+        "id": 46415
+      },
+      "writtenOn": "2020-12-16T16:06:22Z",
+      "side": 0,
+      "message": "Is is possible for a struct that has a recursive definition to return matchesWireFormatLayout \u003d\u003d true?  If so, this seemed like a simpler solution than managing two pointes (one to the original mStruct in the nested definition, one to the new mStructUnsafeCopy in the top-level).  \n\nBut if matchesWireFormatLayout \u003d\u003d true is never the case for recursive structs, I will change this back.",
+      "parentUuid": "e52bfd71_42f45a47",
+      "revId": "22f77b87c4a1741ab862fc2239921a855352fc37",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
     }
   ]
 }
