@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1cbb845d_ac62fc6d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 7
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 46415
+      },
+      "writtenOn": "2020-12-16T23:14:53Z",
+      "side": 1,
+      "message": "Running perfcompare on this CL indicates that there are no significant performance changes: https://logs.chromium.org/logs/fuchsia/buildbucket/cr-buildbucket.appspot.com/8860732051036621344/+/u/compare_perf_test_results_without_and_with_CL/stdout",
+      "revId": "8bddedaab2b2b951ef7a36741104c819f39a0cf0",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    }
+  ]
+}
