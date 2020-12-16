@@ -70,6 +70,24 @@
       "parentUuid": "170a6ba8_ddd1d8fe",
       "revId": "22f77b87c4a1741ab862fc2239921a855352fc37",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0ec7d679_0549f832",
+        "filename": "src/syscall/zx/fidl/encoding_new.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 919,
+      "author": {
+        "id": 31168
+      },
+      "writtenOn": "2020-12-16T16:48:10Z",
+      "side": 0,
+      "message": "Yes, I missed that since we have to determine the type of a marshaler a priori before the recursive descent, we now have to combine the two marshalers.",
+      "parentUuid": "47311064_cea24b79",
+      "revId": "22f77b87c4a1741ab862fc2239921a855352fc37",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
     }
   ]
 }
