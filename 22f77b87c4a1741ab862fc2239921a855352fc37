@@ -52,6 +52,24 @@
       "parentUuid": "61b6bc68_58f17d4b",
       "revId": "22f77b87c4a1741ab862fc2239921a855352fc37",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "47311064_cea24b79",
+        "filename": "src/syscall/zx/fidl/encoding_new.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 919,
+      "author": {
+        "id": 46415
+      },
+      "writtenOn": "2020-12-16T16:44:48Z",
+      "side": 0,
+      "message": "Pascal and I discussed this in-person, and decided to stick with the solution as is.  I will amend the CL message to explain why this is necessary.",
+      "parentUuid": "170a6ba8_ddd1d8fe",
+      "revId": "22f77b87c4a1741ab862fc2239921a855352fc37",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
     }
   ]
 }
