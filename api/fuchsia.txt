@@ -975,6 +975,8 @@ pkg syscall/zx/fidl, const ErrDuplicateTxidReceived = 31
 pkg syscall/zx/fidl, const ErrDuplicateTxidReceived ErrorCode
 pkg syscall/zx/fidl, const ErrDuplicateTxidWaiting = 32
 pkg syscall/zx/fidl, const ErrDuplicateTxidWaiting ErrorCode
+pkg syscall/zx/fidl, const ErrExceededMaxOutOfLineDepth = 36
+pkg syscall/zx/fidl, const ErrExceededMaxOutOfLineDepth ErrorCode
 pkg syscall/zx/fidl, const ErrIncorrectHandleType = 33
 pkg syscall/zx/fidl, const ErrIncorrectHandleType ErrorCode
 pkg syscall/zx/fidl, const ErrInvalidBitsValue = 18

@@ -118,7 +118,12 @@ func MarshalWithContext(ctx MarshalerContext, message Message, data []byte, hand
 	// Now, let's get the value of s, marshal the header into a starting
 	// buffer, and then marshal the rest of the payload in s.
 	out := &encoder{buffer: data[:0], handleDispositions: handleDispositions[:0]}
-	offset := out.newObject(m.getMarshalSize(ctx))
+	offset, finished, err := out.newObject(m.getMarshalSize(ctx))
+	if err != nil {
+		return 0, 0, err
+	}
+	defer finished(out)
+
 	if err := m.marshal(ctx, v, out, offset); err != nil {
 		return 0, 0, err
 	}
@@ -148,10 +153,13 @@ func UnmarshalWithContext2(ctx MarshalerContext, data []byte, handleInfos []zx.H
 		buffer:      data,
 		handleInfos: handleInfos,
 	}
-	offset, err := in.newObject(m.getUnmarshalSize(ctx))
+
+	offset, finished, err := in.newObject(m.getMarshalSize(ctx))
 	if err != nil {
 		return 0, 0, err
 	}
+	defer finished(in)
+
 	if err := m.unmarshal(ctx, in, offset, v); err != nil {
 		return 0, 0, err
 	}
@@ -1041,12 +1049,15 @@ func (m *mXUnion) marshal(ctx MarshalerContext, v unsafevalue.Value, out *encode
 			closeHandles(unknownData.Handles)
 			return ErrValueTypeHandles
 		}
-		marshalEnvelopeUnknown(
+		err := marshalEnvelopeUnknown(
 			out,
 			offset+8,
 			unknownData.Bytes,
 			unknownData.Handles,
 		)
+		if err != nil {
+			return err
+		}
 		return nil
 	}
 
@@ -1205,7 +1216,13 @@ func (h envelopeHeader) isPresent() bool {
 func marshalEnvelopePresent(ctx MarshalerContext, m Marshaler, v unsafevalue.Value, out *encoder, offset int) error {
 	numHandleDispositions := len(out.handleDispositions)
 	numBytes := len(out.buffer)
-	outOfLineOffset := out.newObject(m.getMarshalSize(ctx))
+
+	outOfLineOffset, finished, err := out.newObject(m.getMarshalSize(ctx))
+	if err != nil {
+		return err
+	}
+	defer finished(out)
+
 	if err := m.marshal(ctx, v, out, outOfLineOffset); err != nil {
 		return err
 	}
@@ -1222,8 +1239,13 @@ func marshalEnvelopeAbsent(out *encoder, offset int) {
 	out.writeUint64(offset+8, noAlloc)
 }
 
-func marshalEnvelopeUnknown(out *encoder, offset int, unknownData []byte, unknownHandles []zx.HandleInfo) {
-	outOfLineOffset := out.newObject(len(unknownData))
+func marshalEnvelopeUnknown(out *encoder, offset int, unknownData []byte, unknownHandles []zx.HandleInfo) error {
+	outOfLineOffset, finished, err := out.newObject(len(unknownData))
+	if err != nil {
+		return err
+	}
+	defer finished(out)
+
 	copy(out.buffer[outOfLineOffset:], unknownData)
 	for _, info := range unknownHandles {
 		out.handleDispositions = append(out.handleDispositions, zx.HandleDisposition{
@@ -1237,6 +1259,7 @@ func marshalEnvelopeUnknown(out *encoder, offset int, unknownData []byte, unknow
 	out.writeUint32(offset, uint32(len(unknownData)))
 	out.writeUint32(offset+4, uint32(len(unknownHandles)))
 	out.writeUint64(offset+8, allocPresent)
+	return nil
 }
 
 type unmarshalEnvelopeMode int
@@ -1296,7 +1319,12 @@ func unmarshalEnvelopeUnknown(in *decoder, offset int) ([]byte, []zx.HandleInfo,
 		in.handleInfos = usedHandles
 	}
 
-	start, err := in.newObject(int(header.byteCount))
+	start, finished, err := in.newObject(int(header.byteCount))
+	if err != nil {
+		return nil, nil, err
+	}
+	defer finished(in)
+
 	if err != nil {
 		return nil, nil, err
 	}
@@ -1306,7 +1334,12 @@ func unmarshalEnvelopeUnknown(in *decoder, offset int) ([]byte, []zx.HandleInfo,
 }
 
 func unmarshalEnvelopeContent(ctx MarshalerContext, header envelopeHeader, m Marshaler, in *decoder, v unsafevalue.Value, mode unmarshalEnvelopeMode) (bool, error) {
-	outOfLineOffset, err := in.newObject(m.getUnmarshalSize(ctx))
+	outOfLineOffset, finished, err := in.newObject(m.getUnmarshalSize(ctx))
+	if err != nil {
+		return false, err
+	}
+	defer finished(in)
+
 	if err != nil {
 		return false, err
 	}
@@ -1402,7 +1435,11 @@ func (m *mTable) marshal(ctx MarshalerContext, v unsafevalue.Value, out *encoder
 	}
 
 	// Encode in the out-of-line object.
-	outOfLineOffset := out.newObject(int(maxOrdinal) * envelopeSize)
+	outOfLineOffset, finished, err := out.newObject(int(maxOrdinal) * envelopeSize)
+	if err != nil {
+		return err
+	}
+	defer finished(out)
 
 	// Envelopes.
 	var (
@@ -1423,12 +1460,15 @@ func (m *mTable) marshal(ctx MarshalerContext, v unsafevalue.Value, out *encoder
 				marshalEnvelopeAbsent(out, envelopeOffset)
 			}
 		} else if unknownField, ok := unknownData[ordinal]; ok {
-			marshalEnvelopeUnknown(
+			err := marshalEnvelopeUnknown(
 				out,
 				envelopeOffset,
 				unknownField.Bytes,
 				unknownField.Handles,
 			)
+			if err != nil {
+				return err
+			}
 		} else {
 			marshalEnvelopeAbsent(out, envelopeOffset)
 		}
@@ -1473,10 +1513,12 @@ func (m *mTable) unmarshal(ctx MarshalerContext, in *decoder, offset int, v unsa
 		index              = 0
 		unknownData map[uint64]UnknownData
 	)
-	outOfLineOffset, err := in.newObject(int(maxOrdinal) * envelopeSize)
+	outOfLineOffset, finished, err := in.newObject(int(maxOrdinal) * envelopeSize)
 	if err != nil {
 		return err
 	}
+	defer finished(in)
+
 	envelopeOffset := outOfLineOffset
 	for ordinal <= maxOrdinal {
 		fieldKnown := index < numKnown && ordinal == m.ordinals[index]
@@ -1544,7 +1586,11 @@ func (m *mPointer) marshal(ctx MarshalerContext, v unsafevalue.Value, out *encod
 	out.writeUint64(offset, allocPresent)
 
 	// Set up the out-of-line space.
-	outOfLineOffset := out.newObject(align(m.Marshaler.getMarshalSize(ctx), 8))
+	outOfLineOffset, finished, err := out.newObject(align(m.Marshaler.getMarshalSize(ctx), 8))
+	if err != nil {
+		return err
+	}
+	defer finished(out)
 
 	// Marshal field.
 	if err := m.Marshaler.marshal(ctx, v.PointerElem(), out, outOfLineOffset); err != nil {
@@ -1570,10 +1616,11 @@ func (m *mPointer) unmarshal(ctx MarshalerContext, in *decoder, offset int, v un
 	v.PointerSetNew(m.elemTyp)
 
 	// Set up the out-of-line space and the head.
-	outOfLineOffset, err := in.newObject(m.Marshaler.getUnmarshalSize(ctx))
+	outOfLineOffset, finished, err := in.newObject(m.Marshaler.getUnmarshalSize(ctx))
 	if err != nil {
 		return err
 	}
+	defer finished(in)
 
 	// Unmarshal field.
 	if err := m.Marshaler.unmarshal(ctx, in, outOfLineOffset, v.PointerElem()); err != nil {
@@ -1668,7 +1715,11 @@ func (m *mVector) marshal(ctx MarshalerContext, v unsafevalue.Value, out *encode
 	}
 
 	// Encode in the out-of-line object.
-	outOfLineOffset := out.newObject(vLen * m.Marshaler.getMarshalSize(ctx))
+	outOfLineOffset, finished, err := out.newObject(vLen * m.Marshaler.getMarshalSize(ctx))
+	if err != nil {
+		return err
+	}
+	defer finished(out)
 
 	// Marshal elements.
 	wireElemSize := m.Marshaler.getMarshalSize(ctx)
@@ -1711,10 +1762,11 @@ func (m *mVector) unmarshalWithUncheckedSize(ctx MarshalerContext, in *decoder, 
 
 	// Unmarshal in the out-of-line object.
 	elemSize := m.Marshaler.getUnmarshalSize(ctx)
-	outOfLineOffset, err := in.newObject(size * elemSize)
+	outOfLineOffset, finished, err := in.newObject(size * elemSize)
 	if err != nil {
 		return err
 	}
+	defer finished(in)
 
 	// Unmarshal elements.
 	if m.useUnsafeCopy {
@@ -2419,9 +2471,13 @@ func (m *mString) marshal(ctx MarshalerContext, v unsafevalue.Value, out *encode
 	out.writeUint64(offset+8, allocPresent)
 
 	// Create a new out-of-line object and write bytes of the string.
-	head := out.newObject(length)
-	copy(out.buffer[head:], s)
+	head, finished, err := out.newObject(length)
+	if err != nil {
+		return err
+	}
+	defer finished(out)
 
+	copy(out.buffer[head:], s)
 	return nil
 }
 
@@ -2442,10 +2498,12 @@ func (m *mString) unmarshalWithUncheckedSize(in *decoder, v unsafevalue.Value, s
 	if maxSize := int(*m); size < 0 || maxSize < size {
 		return newExpectError(ErrStringTooLong, maxSize, size)
 	}
-	start, err := in.newObject(size)
+	start, finished, err := in.newObject(size)
 	if err != nil {
 		return err
 	}
+	defer finished(in)
+
 	s := string(in.buffer[start:][:size])
 	if !utf8.ValidString(s) {
 		return newValueError(ErrStringNotUTF8, v)
