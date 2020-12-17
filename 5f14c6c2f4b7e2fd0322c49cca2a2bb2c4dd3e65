@@ -1,0 +1,55 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2b08ab0f_06ed5757",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 44750
+      },
+      "writtenOn": "2020-12-17T18:31:53Z",
+      "side": 1,
+      "message": "LGTM. cc\u0027ing Benj who I think implemented this in C++/Rust by passing a parameter through instead of mutating state. Benj, was there a specific performance reason for doing it that way?",
+      "revId": "5f14c6c2f4b7e2fd0322c49cca2a2bb2c4dd3e65",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "415e9b67_d541c2a2",
+        "filename": "src/syscall/zx/fidl/encoding.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 99,
+      "author": {
+        "id": 44750
+      },
+      "writtenOn": "2020-12-17T18:31:53Z",
+      "side": 1,
+      "message": "nit: should this be `\u003e\u003d`? e.g. this would evaluate to false when they are equal, and then the increment on l.103 would push us over the max OOL depth",
+      "revId": "5f14c6c2f4b7e2fd0322c49cca2a2bb2c4dd3e65",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d55a18fb_f4f15109",
+        "filename": "src/syscall/zx/fidl/encoding.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 155,
+      "author": {
+        "id": 44750
+      },
+      "writtenOn": "2020-12-17T18:31:53Z",
+      "side": 1,
+      "message": "same here",
+      "revId": "5f14c6c2f4b7e2fd0322c49cca2a2bb2c4dd3e65",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    }
+  ]
+}
