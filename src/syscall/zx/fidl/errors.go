@@ -66,6 +66,7 @@ const (
 	ErrIncorrectHandleType
 	ErrUnspecifiedHandleType
 	ErrValueTypeHandles
+	ErrExceededMaxOutOfLineDepth
 )
 
 var errorCodeNames = []string{
@@ -105,6 +106,7 @@ var errorCodeNames = []string{
 	ErrIncorrectHandleType:         "ErrIncorrectHandleType",
 	ErrUnspecifiedHandleType:       "ErrUnspecifiedHandleType",
 	ErrValueTypeHandles:            "ErrValueTypeHandles",
+	ErrExceededMaxOutOfLineDepth:   "ErrExceededMaxOutOfLineDepth",
 }
 
 func (c ErrorCode) String() string {
@@ -187,6 +189,8 @@ func (e ErrorCode) Error() string {
 		return "handle type is unspecified"
 	case ErrValueTypeHandles:
 		return "cannot encode or decode value type with handles in unknown data"
+	case ErrExceededMaxOutOfLineDepth:
+		return "exceeded maxOutOfLineDepth"
 	default:
 		return e.String()
 	}
