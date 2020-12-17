@@ -154,6 +154,7 @@ func TestRequestWithoutRemotePort(t *testing.T) {
 	}
 }
 
+<<<<<<< HEAD   (60967a [fidl][go] Add support for recursive types in go. [1/2])
 type countingWriter int
 
 func (c *countingWriter) Write(p []byte) (int, error) {
@@ -165,6 +166,8 @@ func (c *countingWriter) WriteString(p string) (int, error) {
 	return len(p), nil
 }
 
+=======
+>>>>>>> BRANCH (2ff33f api: promote next to go1.16)
 func TestResponse(t *testing.T) {
 	var tests = []struct {
 		name   string
