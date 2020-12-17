@@ -37,6 +37,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "c7845ba3_41174116",
+        "filename": "src/syscall/zx/fidl/encoding.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 99,
+      "author": {
+        "id": 46415
+      },
+      "writtenOn": "2020-12-17T18:49:25Z",
+      "side": 1,
+      "message": "Because newObject is invoked to create the first (\"in-line\") object at encoding_new.go#L121, this number is always reflects the OOL depth of the object about to be created.  Ex: when allocating the first OOL object in a message, the outOfLineDepth field is already 1, and is then incremented to 2 at L102.  On the 33rd OOL object e.outOfLineDepth is 33 when the function is invoked.",
+      "parentUuid": "415e9b67_d541c2a2",
+      "revId": "5f14c6c2f4b7e2fd0322c49cca2a2bb2c4dd3e65",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "d55a18fb_f4f15109",
         "filename": "src/syscall/zx/fidl/encoding.go",
         "patchSetId": 1
@@ -48,6 +66,24 @@
       "writtenOn": "2020-12-17T18:31:53Z",
       "side": 1,
       "message": "same here",
+      "revId": "5f14c6c2f4b7e2fd0322c49cca2a2bb2c4dd3e65",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "828d6ac3_326ef0f0",
+        "filename": "src/syscall/zx/fidl/encoding.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 155,
+      "author": {
+        "id": 46415
+      },
+      "writtenOn": "2020-12-17T18:49:25Z",
+      "side": 1,
+      "message": "Same as above.",
+      "parentUuid": "d55a18fb_f4f15109",
       "revId": "5f14c6c2f4b7e2fd0322c49cca2a2bb2c4dd3e65",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
     }
