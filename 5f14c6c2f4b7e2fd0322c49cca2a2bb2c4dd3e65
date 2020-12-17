@@ -55,6 +55,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "02aa481e_95b26a9e",
+        "filename": "src/syscall/zx/fidl/encoding.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 99,
+      "author": {
+        "id": 44750
+      },
+      "writtenOn": "2020-12-17T18:56:30Z",
+      "side": 1,
+      "message": "I see, thanks for the explanation. Would it make sense to update the field comment? \"current object being worked on\" seems to suggest the out of line depth of the object that was just created rather than the next one, though maybe my interpretation isn\u0027t the obvious one?",
+      "parentUuid": "c7845ba3_41174116",
+      "revId": "5f14c6c2f4b7e2fd0322c49cca2a2bb2c4dd3e65",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "d55a18fb_f4f15109",
         "filename": "src/syscall/zx/fidl/encoding.go",
         "patchSetId": 1
