@@ -16,6 +16,86 @@
       "message": "Running perfcompare on this CL indicates that there are no significant performance changes: https://logs.chromium.org/logs/fuchsia/buildbucket/cr-buildbucket.appspot.com/8860732051036621344/+/u/compare_perf_test_results_without_and_with_CL/stdout",
       "revId": "8bddedaab2b2b951ef7a36741104c819f39a0cf0",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e0e6eeff_86cff52e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 7
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 31168
+      },
+      "writtenOn": "2020-12-17T00:13:03Z",
+      "side": 1,
+      "message": "LGTM with a few more things to address before landing",
+      "revId": "8bddedaab2b2b951ef7a36741104c819f39a0cf0",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e013f1e4_f39a2e0e",
+        "filename": "src/syscall/zx/fidl/encoding_new.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 314,
+      "author": {
+        "id": 31168
+      },
+      "writtenOn": "2020-12-17T00:13:03Z",
+      "side": 1,
+      "message": "This in particular",
+      "range": {
+        "startLine": 314,
+        "startChar": 62,
+        "endLine": 314,
+        "endChar": 82
+      },
+      "revId": "8bddedaab2b2b951ef7a36741104c819f39a0cf0",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5be1be19_b0eaa87a",
+        "filename": "src/syscall/zx/fidl/encoding_new.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 400,
+      "author": {
+        "id": 31168
+      },
+      "writtenOn": "2020-12-17T00:13:03Z",
+      "side": 1,
+      "message": "Ha. Note that this `m` is different than the function global `m`, and so while they look the same, they are different. This is an example of why named returns are confusing 😊",
+      "range": {
+        "startLine": 400,
+        "startChar": 8,
+        "endLine": 400,
+        "endChar": 9
+      },
+      "revId": "8bddedaab2b2b951ef7a36741104c819f39a0cf0",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "24faae67_dc741868",
+        "filename": "src/syscall/zx/fidl/encoding_new.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 864,
+      "author": {
+        "id": 31168
+      },
+      "writtenOn": "2020-12-17T00:13:03Z",
+      "side": 1,
+      "message": "One more reason to convert these to be simply struct wrappers, we want to avoid having these fields on the package because we\u0027d like the type check below to be zero cost.",
+      "revId": "8bddedaab2b2b951ef7a36741104c819f39a0cf0",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
     }
   ]
 }
