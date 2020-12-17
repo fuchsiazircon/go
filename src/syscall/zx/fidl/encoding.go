@@ -21,6 +21,10 @@ const (
 	noHandle             = 0
 )
 
+const (
+	maxOutOfLineDepth = 32
+)
+
 var (
 	// TODO(mknyszek): Add support here for process, thread, job, resource,
 	// interrupt, eventpair, fifo, guest, and time once these are actually
@@ -78,15 +82,29 @@ type encoder struct {
 	// the FIDL data structure. They are referenced from within the serialized
 	// data structure in buffer.
 	handleDispositions []zx.HandleDisposition
+
+	// Track the out of line depth of the next object that will be allocated by
+	// the newObject() method.
+	nextOutOfLineObjectDepth uint8
+}
+
+func encoderFinishedWithObject(e *encoder) {
+	e.nextOutOfLineObjectDepth--
 }
 
 // Allocate a new out of line object of the specified size for encoding.
-// Returns the starting offset for the new object in the buffer.
-func (e *encoder) newObject(size int) int {
+// Returns three values: the starting offset of the new object in the buffer,
+// a "finished" function to be called when work on the new object is complete,
+// and an error indicating that a new object could not be allocated.
+func (e *encoder) newObject(size int) (int, func(e *encoder), error) {
+	if e.nextOutOfLineObjectDepth > maxOutOfLineDepth {
+		return 0, encoderFinishedWithObject, newExpectError(ErrExceededMaxOutOfLineDepth, maxOutOfLineDepth, e.nextOutOfLineObjectDepth)
+	}
+	e.nextOutOfLineObjectDepth++
 	size = align(size, 8)
 	start := len(e.buffer)
 	e.buffer = append(e.buffer, make([]byte, size)...)
-	return start
+	return start, encoderFinishedWithObject, nil
 }
 
 // writeUint64 writes a uint64 to the buffer at the next 8-byte aligned position.
@@ -121,17 +139,31 @@ type decoder struct {
 	// handleInfos represents the input untyped handles we're decoding.
 	// These objects contain additional information on rights.
 	handleInfos []zx.HandleInfo
+
+	// Track the out of line depth of the next object that will be allocated by
+	// the newObject() method.
+	nextOutOfLineObjectDepth uint8
+}
+
+func decoderFinishedWithObject(d *decoder) {
+	d.nextOutOfLineObjectDepth--
 }
 
 // Allocate a new out of line object of the specified size for decoding.
-// Returns the starting offset for the new object in the buffer.
-func (d *decoder) newObject(size int) (int, error) {
+// Returns three values: the starting offset of the new object in the buffer,
+// a "finished" function to be called when work on the new object is complete,
+// and an error indicating that a new object could not be allocated.
+func (d *decoder) newObject(size int) (int, func(d *decoder), error) {
+	if d.nextOutOfLineObjectDepth > maxOutOfLineDepth {
+		return 0, decoderFinishedWithObject, newExpectError(ErrExceededMaxOutOfLineDepth, maxOutOfLineDepth, d.nextOutOfLineObjectDepth)
+	}
+	d.nextOutOfLineObjectDepth++
 	start := d.nextObject
 	d.nextObject += align(size, 8)
 	if d.nextObject > len(d.buffer) {
-		return 0, ErrPayloadTooSmall
+		return 0, decoderFinishedWithObject, ErrPayloadTooSmall
 	}
-	return start, nil
+	return start, decoderFinishedWithObject, nil
 }
 
 // readUint64 reads a uint64 from the buffer.
