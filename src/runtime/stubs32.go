@@ -1,3 +1,4 @@
+<<<<<<< HEAD   (60967a [fidl][go] Add support for recursive types in go. [1/2])
 // Copyright 2015 The Go Authors. All rights reserved.
 // Use of this source code is governed by a BSD-style
 // license that can be found in the LICENSE file.
@@ -12,3 +13,5 @@ import "unsafe"
 // are only present on 32 bit systems.
 
 func call16(typ, fn, arg unsafe.Pointer, n, retoffset uint32)
+=======
+>>>>>>> BRANCH (2ff33f api: promote next to go1.16)

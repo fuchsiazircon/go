@@ -252,8 +252,12 @@ func TestTraceSymbolize(t *testing.T) {
 			{trace.EvGoSysCall, []frame{
 				{"syscall.read", 0},
 				{"syscall.Read", 0},
+<<<<<<< HEAD   (60967a [fidl][go] Add support for recursive types in go. [1/2])
 				{"internal/poll.(*FD).Read.func1", 0},
 				{"internal/poll.ignoringEINTR", 0},
+=======
+				{"internal/poll.ignoringEINTRIO", 0},
+>>>>>>> BRANCH (2ff33f api: promote next to go1.16)
 				{"internal/poll.(*FD).Read", 0},
 				{"os.(*File).read", 0},
 				{"os.(*File).Read", 0},

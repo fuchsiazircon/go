@@ -8,7 +8,6 @@ import (
 	"bytes"
 	"errors"
 	"io"
-	"io/ioutil"
 	"net/http"
 	"strings"
 	"testing"
@@ -243,7 +242,7 @@ func TestChildServeCleansUp(t *testing.T) {
 			r *http.Request,
 		) {
 			// block on reading body of request
-			_, err := io.Copy(ioutil.Discard, r.Body)
+			_, err := io.Copy(io.Discard, r.Body)
 			if err != tt.err {
 				t.Errorf("Expected %#v, got %#v", tt.err, err)
 			}
@@ -275,7 +274,7 @@ func TestMalformedParams(t *testing.T) {
 		// end of params
 		1, 4, 0, 1, 0, 0, 0, 0,
 	}
-	rw := rwNopCloser{bytes.NewReader(input), ioutil.Discard}
+	rw := rwNopCloser{bytes.NewReader(input), io.Discard}
 	c := newChild(rw, http.DefaultServeMux)
 	c.serve()
 }
@@ -347,7 +346,10 @@ func TestChildServeReadsEnvVars(t *testing.T) {
 }
 
 func TestResponseWriterSniffsContentType(t *testing.T) {
+<<<<<<< HEAD   (60967a [fidl][go] Add support for recursive types in go. [1/2])
 	t.Skip("this test is flaky, see Issue 41167")
+=======
+>>>>>>> BRANCH (2ff33f api: promote next to go1.16)
 	var tests = []struct {
 		name   string
 		body   string

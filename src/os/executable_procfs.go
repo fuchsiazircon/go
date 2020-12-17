@@ -2,7 +2,11 @@
 // Use of this source code is governed by a BSD-style
 // license that can be found in the LICENSE file.
 
+<<<<<<< HEAD   (60967a [fidl][go] Add support for recursive types in go. [1/2])
 // +build fuchsia linux netbsd dragonfly js,wasm
+=======
+// +build linux netbsd js,wasm
+>>>>>>> BRANCH (2ff33f api: promote next to go1.16)
 
 package os
 
@@ -23,8 +27,6 @@ var executablePath, executablePathErr = func() (string, error) {
 		procfn = "/proc/self/exe"
 	case "netbsd":
 		procfn = "/proc/curproc/exe"
-	case "dragonfly":
-		procfn = "/proc/curproc/file"
 	}
 	return Readlink(procfn)
 }()

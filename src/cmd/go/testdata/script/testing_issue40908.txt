@@ -3,7 +3,15 @@
 
 go test -race testrace
 
+<<<<<<< HEAD   (60967a [fidl][go] Add support for recursive types in go. [1/2])
 -- testrace/race_test.go --
+=======
+-- go.mod --
+module testrace
+
+go 1.16
+-- race_test.go --
+>>>>>>> BRANCH (2ff33f api: promote next to go1.16)
 package testrace
 
 import "testing"

@@ -1,3 +1,4 @@
+<<<<<<< HEAD   (60967a [fidl][go] Add support for recursive types in go. [1/2])
 // Derived from Inferno utils/6l/obj.c and utils/6l/span.c
 // https://bitbucket.org/inferno-os/inferno-os/src/master/utils/6l/obj.c
 // https://bitbucket.org/inferno-os/inferno-os/src/master/utils/6l/span.c
@@ -2499,3 +2500,5 @@ func compressSyms(ctxt *Link, syms []*sym.Symbol) []byte {
 	}
 	return buf.Bytes()
 }
+=======
+>>>>>>> BRANCH (2ff33f api: promote next to go1.16)
