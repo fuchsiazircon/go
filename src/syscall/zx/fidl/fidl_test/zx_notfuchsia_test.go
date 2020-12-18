@@ -27,6 +27,9 @@ func newEvent(uint32) (zx.Event, error) {
 }
 
 func isHandleValid(handle *zx.Handle) bool {
+	if *handle != 0 {
+		return true
+	}
 	return false
 }
 
