@@ -10,8 +10,11 @@ import "syscall/zx"
 
 // Return nil rather than panicking so that tests can use fake handles on non-fuchsia.
 // Tests on non-fuchsia end up calling this because unmarshalers for strict types close
-// handles when they receive unknown data with handles.
-func handleClose(*zx.Handle) error {
+// handles when they receive unknown data with handles.  All handles passed to
+// this method are rendered invalid, so future test assertions can check whether
+// or not they have been "closed."
+func handleClose(handle *zx.Handle) error {
+	*handle = 0
 	return nil
 }
 

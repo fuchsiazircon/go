@@ -115,6 +115,10 @@ type decoder struct {
 	// nextObject is the byte index of the next out-of-line object in buffer.
 	nextObject int
 
+	// nextHandle is the index of the next handleInfo the be popped from the
+	// handleInfos slice.
+	nextHandle int
+
 	// buffer represents the buffer we're decoding from.
 	buffer []byte
 
@@ -132,6 +136,36 @@ func (d *decoder) newObject(size int) (int, error) {
 		return 0, ErrPayloadTooSmall
 	}
 	return start, nil
+}
+
+// countUnclaimedHandles returns the number of remaining unclaimed handles.
+func (d *decoder) countUnclaimedHandles() int {
+	return len(d.handleInfos) - d.nextHandle
+}
+
+// popHandle returned the next handleInfo on the decoder, or an error if there
+// are not enough unclaimed handles available.
+func (d *decoder) popHandle() (zx.HandleInfo, error) {
+	if d.nextHandle >= len(d.handleInfos) {
+		return zx.HandleInfo{}, ErrNotEnoughHandles
+	}
+	handleInfo := d.handleInfos[d.nextHandle]
+	d.nextHandle++
+	return handleInfo, nil
+}
+
+// popHandles returned the next N handleInfos on the decoder, or an error if
+// there are not enough unclaimed handles available.
+func (d *decoder) popHandles(num uint32) ([]zx.HandleInfo, error) {
+	popped := make([]zx.HandleInfo, 0, num)
+	for i := num; i > 0; i-- {
+		handle, err := d.popHandle()
+		if err != nil {
+			return nil, err
+		}
+		popped = append(popped, handle)
+	}
+	return popped, nil
 }
 
 // readUint64 reads a uint64 from the buffer.

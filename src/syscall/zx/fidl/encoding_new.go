@@ -153,9 +153,14 @@ func UnmarshalWithContext2(ctx MarshalerContext, data []byte, handleInfos []zx.H
 		return 0, 0, err
 	}
 	if err := m.unmarshal(ctx, in, offset, v); err != nil {
+		closeHandles(in.handleInfos)
 		return 0, 0, err
 	}
-	return in.nextObject, len(handleInfos) - len(in.handleInfos), nil
+	if in.countUnclaimedHandles() > 0 {
+		closeHandles(in.handleInfos)
+		return 0, 0, newValueError(ErrTooManyHandles, in)
+	}
+	return in.nextObject, len(handleInfos) - in.countUnclaimedHandles(), nil
 }
 
 func UnmarshalWithContext(ctx MarshalerContext, data []byte, handles []zx.Handle, message Message) (int, int, error) {
@@ -1268,7 +1273,7 @@ func unmarshalEnvelopeHeader(in *decoder, offset int) (envelopeHeader, error) {
 		return h, newValueError(ErrBadRefEncoding, h)
 	}
 
-	if h.handleCount > uint32(len(in.handleInfos)) {
+	if h.handleCount > uint32(in.countUnclaimedHandles()) {
 		return h, newValueError(ErrTooManyHandles, h)
 	}
 
@@ -1283,17 +1288,10 @@ func unmarshalEnvelopeUnknown(in *decoder, offset int) ([]byte, []zx.HandleInfo,
 
 	var unknownHandles []zx.HandleInfo
 	if header.handleCount != 0 {
-		// Slice the end off first; in Go, slicing the head is a more conservative
-		// operation than slicing the tail because the tail is allowed to reach
-		// into capacity, but the head may only use length. Slicing the head first
-		// allows the compiler to elide bounds checks on all the subsequent code.
-		//
-		// Even slicing from zero incurs a bounds check, hence the above check.
-		usedHandles := in.handleInfos[header.handleCount:]
-		// The compiler's bounds check elimination is not smart enough to avoid
-		// bounds checks in the loop body without this local variable.
-		unknownHandles = in.handleInfos[:header.handleCount]
-		in.handleInfos = usedHandles
+		unknownHandles, err = in.popHandles(header.handleCount)
+		if err != nil {
+			return nil, nil, err
+		}
 	}
 
 	start, err := in.newObject(int(header.byteCount))
@@ -2557,12 +2555,10 @@ func (m *mHandle) unmarshal(ctx MarshalerContext, in *decoder, offset int, v uns
 		v.SetUint32(uint32(zx.HandleInvalid))
 		return nil
 	case handlePresent:
-		if len(in.handleInfos) == 0 {
-			return ErrNotEnoughHandles
+		handleInfo, err := in.popHandle()
+		if err != nil {
+			return err
 		}
-		handleInfo := in.handleInfos[0]
-		in.handleInfos = in.handleInfos[1:]
-
 		if !m.requiredRightsArePresent(handleInfo.Rights) {
 			return newExpectError(ErrMissingRequiredHandleRights, m.rights, handleInfo.Rights)
 		}
