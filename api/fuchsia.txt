@@ -987,6 +987,10 @@ pkg syscall/zx/fidl, const ErrInvalidEnumValue = 19
 pkg syscall/zx/fidl, const ErrInvalidEnumValue ErrorCode
 pkg syscall/zx/fidl, const ErrInvalidInlineType = 2
 pkg syscall/zx/fidl, const ErrInvalidInlineType ErrorCode
+pkg syscall/zx/fidl, const ErrInvalidNumBytesInEnvelope = 22
+pkg syscall/zx/fidl, const ErrInvalidNumBytesInEnvelope ErrorCode
+pkg syscall/zx/fidl, const ErrInvalidNumHandlesInEnvelope = 23
+pkg syscall/zx/fidl, const ErrInvalidNumHandlesInEnvelope ErrorCode
 pkg syscall/zx/fidl, const ErrInvalidPointerType = 3
 pkg syscall/zx/fidl, const ErrInvalidPointerType ErrorCode
 pkg syscall/zx/fidl, const ErrInvalidUnionTag = 16
@@ -1019,10 +1023,6 @@ pkg syscall/zx/fidl, const ErrUnexpectedNullHandle = 7
 pkg syscall/zx/fidl, const ErrUnexpectedNullHandle ErrorCode
 pkg syscall/zx/fidl, const ErrUnexpectedNullRef = 8
 pkg syscall/zx/fidl, const ErrUnexpectedNullRef ErrorCode
-pkg syscall/zx/fidl, const ErrUnexpectedNumBytes = 22
-pkg syscall/zx/fidl, const ErrUnexpectedNumBytes ErrorCode
-pkg syscall/zx/fidl, const ErrUnexpectedNumHandles = 23
-pkg syscall/zx/fidl, const ErrUnexpectedNumHandles ErrorCode
 pkg syscall/zx/fidl, const ErrUnexpectedOrdinal = 6
 pkg syscall/zx/fidl, const ErrUnexpectedOrdinal ErrorCode
 pkg syscall/zx/fidl, const ErrUnknownMagic = 25
