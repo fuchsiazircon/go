@@ -52,8 +52,8 @@ const (
 	ErrInvalidEnumValue
 	ErrPayloadTooSmall
 	ErrInvalidEmptyStruct
-	ErrUnexpectedNumBytes
-	ErrUnexpectedNumHandles
+	ErrInvalidNumBytesInEnvelope
+	ErrInvalidNumHandlesInEnvelope
 	ErrStringNotUTF8
 	ErrUnknownMagic
 	ErrMissingRequiredHandleRights
@@ -92,8 +92,8 @@ var errorCodeNames = []string{
 	ErrInvalidEnumValue:            "ErrInvalidEnumValue",
 	ErrPayloadTooSmall:             "ErrPayloadTooSmall",
 	ErrInvalidEmptyStruct:          "ErrInvalidEmptyStruct",
-	ErrUnexpectedNumBytes:          "ErrUnexpectedNumBytes",
-	ErrUnexpectedNumHandles:        "ErrUnexpectedNumHandles",
+	ErrInvalidNumBytesInEnvelope:    "ErrInvalidNumBytesInEnvelope",
+	ErrInvalidNumHandlesInEnvelope:  "ErrInvalidNumHandlesInEnvelope",
 	ErrStringNotUTF8:               "ErrStringNotUTF8",
 	ErrUnknownMagic:                "ErrUnknownMagic",
 	ErrMissingRequiredHandleRights: "ErrMissingRequiredHandleRights",
@@ -161,10 +161,10 @@ func (e ErrorCode) Error() string {
 		return "payload too small"
 	case ErrInvalidEmptyStruct:
 		return "invalid empty struct"
-	case ErrUnexpectedNumBytes:
-		return "unexpected num bytes"
-	case ErrUnexpectedNumHandles:
-		return "unexpected num handles"
+	case ErrInvalidNumBytesInEnvelope:
+		return "unexpected num bytes in envelope"
+	case ErrInvalidNumHandlesInEnvelope:
+		return "unexpected num handles in envelope"
 	case ErrStringNotUTF8:
 		return "string is not valid UTF8"
 	case ErrUnknownMagic:

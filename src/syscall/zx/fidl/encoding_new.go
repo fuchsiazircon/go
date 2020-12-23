@@ -1286,13 +1286,16 @@ func unmarshalEnvelopeHeader(in *decoder, offset int) (envelopeHeader, error) {
 	}
 
 	switch h.presence {
-	case allocPresent, noAlloc:
+	case allocPresent:
+	case noAlloc:
+		if h.byteCount != 0 {
+			return h, newValueError(ErrInvalidNumBytesInEnvelope, h.byteCount)
+		}
+		if h.handleCount != 0 {
+			return h, newValueError(ErrInvalidNumHandlesInEnvelope, h.handleCount)
+		}
 	default:
 		return h, newValueError(ErrBadRefEncoding, h)
-	}
-
-	if h.handleCount > uint32(len(in.handleInfos)) {
-		return h, newValueError(ErrTooManyHandles, h)
 	}
 
 	return h, nil
@@ -1305,6 +1308,9 @@ func unmarshalEnvelopeUnknown(in *decoder, offset int) ([]byte, []zx.HandleInfo,
 	}
 
 	var unknownHandles []zx.HandleInfo
+	if header.handleCount > uint32(len(in.handleInfos)) {
+		return nil, nil, newValueError(ErrTooManyHandles, header)
+	}
 	if header.handleCount != 0 {
 		// Slice the end off first; in Go, slicing the head is a more conservative
 		// operation than slicing the tail because the tail is allowed to reach
@@ -1351,6 +1357,8 @@ func unmarshalEnvelopeContent(ctx MarshalerContext, header envelopeHeader, m Mar
 }
 
 func unmarshalEnvelope(ctx MarshalerContext, m Marshaler, in *decoder, offset int, v unsafevalue.Value, mode unmarshalEnvelopeMode) (bool, error) {
+	startingFrom := in.nextObject
+	unclaimedHandles := uint32(len(in.handleInfos))
 	header, err := unmarshalEnvelopeHeader(in, offset)
 	if err != nil {
 		return false, err
@@ -1361,18 +1369,23 @@ func unmarshalEnvelope(ctx MarshalerContext, m Marshaler, in *decoder, offset in
 			return false, newValueError(ErrUnexpectedNullRef, v)
 		}
 
-		if header.byteCount != 0 {
-			return false, newValueError(ErrUnexpectedNumBytes, header.byteCount)
-		}
-
-		if header.handleCount != 0 {
-			return false, newValueError(ErrUnexpectedNumHandles, header.handleCount)
-		}
-
 		return false, nil
 	}
 
-	return unmarshalEnvelopeContent(ctx, header, m, in, v, mode)
+	success, err := unmarshalEnvelopeContent(ctx, header, m, in, v, mode)
+	if err != nil {
+		return false, err
+	}
+
+	consumedHandles := unclaimedHandles - uint32(len(in.handleInfos))
+	consumedBytes := in.nextObject - startingFrom
+	if header.handleCount != consumedHandles {
+		return false, newExpectError(ErrInvalidNumHandlesInEnvelope, header.handleCount, consumedHandles)
+	}
+	if header.byteCount != uint32(consumedBytes) {
+		return false, newExpectError(ErrInvalidNumBytesInEnvelope, header.byteCount, consumedBytes)
+	}
+	return success, nil
 }
 
 // closeUnknownFieldHandles closes all of the handles in the provided map,
