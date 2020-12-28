@@ -70,6 +70,23 @@
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "bbf156c9_fa999cc0",
+        "filename": "src/syscall/zx/fidl/encoding_new.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 1288,
+      "author": {
+        "id": 44750
+      },
+      "writtenOn": "2020-12-28T16:10:34Z",
+      "side": 1,
+      "message": "Just a note, since i don\u0027t think you\u0027re changing the behavior in this CL:\n\nI think this error is wrong: this checks that if the number of handles in the envelope is greater than the number of handles remaining in the message, and if so returns ErrTooManyHandles. We should be able to safely remove this if statement, which will cause this scenario to return ErrTooFewHandles instead, when we try and consume a handle but find that the handleInfos are empty.\n\nErrTooManyHandles is unrelated to the num handles in an envelope header, and should be returned when everything in the message is correct but we end up with some extra handles at the end.\n\nWe should fix this in a separate CL and update the corresponding Go test, adding this comment so I can link it to the corresponding bug.",
+      "revId": "7e44a34889dac90bdf425d35d7a44cfd920212f4",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "05b9034f_fb6ef4cd",
