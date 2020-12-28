@@ -1,0 +1,96 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "31db26e6_7b8d7c00",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 4
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 44750
+      },
+      "writtenOn": "2020-12-28T15:54:28Z",
+      "side": 1,
+      "message": "nit: it\u0027s not super clear what this means, are you referring to making the error enum names match the GIDL error code name more closely (using invalid instead of unexpected)?",
+      "range": {
+        "startLine": 16,
+        "startChar": 26,
+        "endLine": 17,
+        "endChar": 16
+      },
+      "revId": "7e44a34889dac90bdf425d35d7a44cfd920212f4",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "db98e33f_c6ed1c2e",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 4
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 44750
+      },
+      "writtenOn": "2020-12-28T15:54:28Z",
+      "side": 1,
+      "message": "nit: i think you can remove this since you do this in the follow up change?",
+      "range": {
+        "startLine": 17,
+        "startChar": 21,
+        "endLine": 18,
+        "endChar": 10
+      },
+      "revId": "7e44a34889dac90bdf425d35d7a44cfd920212f4",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d93a3920_dbce1a38",
+        "filename": "src/syscall/zx/fidl/encoding_new.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 1268,
+      "author": {
+        "id": 44750
+      },
+      "writtenOn": "2020-12-28T15:54:28Z",
+      "side": 1,
+      "message": "nit: any reason we use !\u003d here and \u003e for handles? (they should both be the same for uint32s right? in which case it might make it more obvious that these checks are doing the same thing by being consistent across the two if statements)",
+      "range": {
+        "startLine": 1268,
+        "startChar": 17,
+        "endLine": 1268,
+        "endChar": 19
+      },
+      "revId": "7e44a34889dac90bdf425d35d7a44cfd920212f4",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "05b9034f_fb6ef4cd",
+        "filename": "src/syscall/zx/fidl/encoding_new.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 1347,
+      "author": {
+        "id": 44750
+      },
+      "writtenOn": "2020-12-28T15:54:28Z",
+      "side": 1,
+      "message": "nit: numConsumed, numUnclaimed to make it clear this is a count and not the handles/bytes themselves? just a personal preference, not sure how pervasive it is to do this",
+      "range": {
+        "startLine": 1347,
+        "startChar": 1,
+        "endLine": 1347,
+        "endChar": 16
+      },
+      "revId": "7e44a34889dac90bdf425d35d7a44cfd920212f4",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    }
+  ]
+}

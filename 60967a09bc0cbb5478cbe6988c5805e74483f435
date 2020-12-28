@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "87025d6c_df859cf2",
+        "filename": "src/syscall/zx/fidl/encoding_new.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 1271,
+      "author": {
+        "id": 44750
+      },
+      "writtenOn": "2020-12-28T15:54:28Z",
+      "side": 0,
+      "message": "just to double check: moving this if statement doesn\u0027t change the behavior?",
+      "revId": "60967a09bc0cbb5478cbe6988c5805e74483f435",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e050b632_951f3186",
+        "filename": "src/syscall/zx/fidl/encoding_new.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 1331,
+      "author": {
+        "id": 44750
+      },
+      "writtenOn": "2020-12-28T15:54:28Z",
+      "side": 0,
+      "message": "same here, moving this if statement doesn\u0027t change the behavior?",
+      "revId": "60967a09bc0cbb5478cbe6988c5805e74483f435",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    }
+  ]
+}
