@@ -24,6 +24,30 @@
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "73dc6761_7659c6c8",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 4
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 46415
+      },
+      "writtenOn": "2020-12-28T18:43:03Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "31db26e6_7b8d7c00",
+      "range": {
+        "startLine": 16,
+        "startChar": 26,
+        "endLine": 17,
+        "endChar": 16
+      },
+      "revId": "7e44a34889dac90bdf425d35d7a44cfd920212f4",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "db98e33f_c6ed1c2e",
@@ -47,6 +71,30 @@
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "7e8b2cb9_dee3df85",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 4
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 46415
+      },
+      "writtenOn": "2020-12-28T18:43:03Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "db98e33f_c6ed1c2e",
+      "range": {
+        "startLine": 17,
+        "startChar": 21,
+        "endLine": 18,
+        "endChar": 10
+      },
+      "revId": "7e44a34889dac90bdf425d35d7a44cfd920212f4",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "d93a3920_dbce1a38",
@@ -60,6 +108,30 @@
       "writtenOn": "2020-12-28T15:54:28Z",
       "side": 1,
       "message": "nit: any reason we use !\u003d here and \u003e for handles? (they should both be the same for uint32s right? in which case it might make it more obvious that these checks are doing the same thing by being consistent across the two if statements)",
+      "range": {
+        "startLine": 1268,
+        "startChar": 17,
+        "endLine": 1268,
+        "endChar": 19
+      },
+      "revId": "7e44a34889dac90bdf425d35d7a44cfd920212f4",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "cf28fb05_ba329c5c",
+        "filename": "src/syscall/zx/fidl/encoding_new.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 1268,
+      "author": {
+        "id": 46415
+      },
+      "writtenOn": "2020-12-28T18:43:03Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d93a3920_dbce1a38",
       "range": {
         "startLine": 1268,
         "startChar": 17,
@@ -100,6 +172,30 @@
       "writtenOn": "2020-12-28T15:54:28Z",
       "side": 1,
       "message": "nit: numConsumed, numUnclaimed to make it clear this is a count and not the handles/bytes themselves? just a personal preference, not sure how pervasive it is to do this",
+      "range": {
+        "startLine": 1347,
+        "startChar": 1,
+        "endLine": 1347,
+        "endChar": 16
+      },
+      "revId": "7e44a34889dac90bdf425d35d7a44cfd920212f4",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8c30b097_0f11c044",
+        "filename": "src/syscall/zx/fidl/encoding_new.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 1347,
+      "author": {
+        "id": 46415
+      },
+      "writtenOn": "2020-12-28T18:43:03Z",
+      "side": 1,
+      "message": "I feel like the fact that we\u0027re doing arithmetic operations on these variables should make it pretty clear that they are numbers?  My reading is that numConsumed/Unclaimed is more confusing (num consumed of what?  bytes, handles, etc.), so the most descriptive var name would be \"numHandles[Consumed|Unclaimed].\" But these variables are already too long by Go standards, so I figured the current configuration is best.",
+      "parentUuid": "05b9034f_fb6ef4cd",
       "range": {
         "startLine": 1347,
         "startChar": 1,

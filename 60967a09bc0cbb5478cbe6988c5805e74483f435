@@ -18,6 +18,24 @@
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "0e90d6f6_e9c7f354",
+        "filename": "src/syscall/zx/fidl/encoding_new.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 1271,
+      "author": {
+        "id": 46415
+      },
+      "writtenOn": "2020-12-28T18:43:03Z",
+      "side": 0,
+      "message": "I believe this statement was erroneous, in that it returned an error when parsing the first envelope of a struct that had multiple resourced envelopes at the same level (example: a vector of envelopes, each of which contains handles).  The new code covers all cases the previous code did, without errorring in this scenario.",
+      "parentUuid": "87025d6c_df859cf2",
+      "revId": "60967a09bc0cbb5478cbe6988c5805e74483f435",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "e050b632_951f3186",
@@ -31,6 +49,24 @@
       "writtenOn": "2020-12-28T15:54:28Z",
       "side": 0,
       "message": "same here, moving this if statement doesn\u0027t change the behavior?",
+      "revId": "60967a09bc0cbb5478cbe6988c5805e74483f435",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ff516748_44e848e8",
+        "filename": "src/syscall/zx/fidl/encoding_new.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 1331,
+      "author": {
+        "id": 46415
+      },
+      "writtenOn": "2020-12-28T18:43:03Z",
+      "side": 0,
+      "message": "I do not believe it does (the check is just done at a different point in the flow), and all tests pass.",
+      "parentUuid": "e050b632_951f3186",
       "revId": "60967a09bc0cbb5478cbe6988c5805e74483f435",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
     }
