@@ -1,0 +1,61 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "61e598c6_709ea41f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 31168
+      },
+      "writtenOn": "2021-01-07T23:31:17Z",
+      "side": 1,
+      "message": "While this has been merged, the approach to take needs to be different. I\u0027m suggesting another path here.",
+      "revId": "e11c4ec01a3f7843703949522365ee8f4b1d39ed",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "78b77a02_eeddcdc7",
+        "filename": "src/syscall/zx/fidl/encoding.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 99,
+      "author": {
+        "id": 31168
+      },
+      "writtenOn": "2021-01-07T23:31:17Z",
+      "side": 1,
+      "message": "Returning a \"finalizer\" of sorts which requires to pass in the object to finalize is an anti-pattern, you\u0027re opening the door to the wrong object being passed in. Instead, functional programming would prefer this being curried, i.e. `func()`.\n\nThis can be done easily in Go by either writing\n```\nfinalizer :\u003d func() {\n    e.nextOutOfLineObjectDepth-- // e is captured\n}\nreturn start, finalizer, nil\n```\n\nor\n\n```\nfunc (e *encoder) encoderFinishedWithObject() {\n    e.nextOutOfLineObjectDepth--\n}\n```\nfollowed by a use\n```\nreturn start, e.nextOutOfLineObjectDepth, nil\n```\n\nSee for instance https://play.golang.org/p/EKGIZd4chsM",
+      "range": {
+        "startLine": 99,
+        "startChar": 44,
+        "endLine": 99,
+        "endChar": 60
+      },
+      "revId": "e11c4ec01a3f7843703949522365ee8f4b1d39ed",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7995b764_a309cf25",
+        "filename": "src/syscall/zx/fidl/encoding_new.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 161,
+      "author": {
+        "id": 31168
+      },
+      "writtenOn": "2021-01-07T23:31:17Z",
+      "side": 1,
+      "message": "This is a fairly costly way to implement this tracking, you are adding multiple finalizers on the stack which must be unrolled as it gets unwinded. Let\u0027s instead modify the `unmarshal` and `marshal` signatures of the `Marshaler` interface to take a depth in addition to the offset. To centralize the checking, rather than sprinkle it in lots of places, an idea is to modify the `newObject` method to take in the current depth, and fail if the new depth would be too big. In places where you call `newObject` to get a new offset (like here), you would then increment the depth when recursing down.",
+      "revId": "e11c4ec01a3f7843703949522365ee8f4b1d39ed",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    }
+  ]
+}
