@@ -308,7 +308,7 @@ const (
 )
 
 const (
-	SignalObject0 = (1 << iota)
+	SignalObject0 = 1 << iota
 	SignalObject1
 	SignalObject2
 	SignalObject3
@@ -400,7 +400,7 @@ const (
 )
 
 const (
-	RightDuplicate = Rights(1 << iota)
+	RightDuplicate Rights = 1 << iota
 	RightTransfer
 	RightRead
 	RightWrite
@@ -462,7 +462,7 @@ const (
 )
 
 const (
-	ObjectTypeNone = ObjectType(iota)
+	ObjectTypeNone ObjectType = iota
 	ObjectTypeProcess
 	ObjectTypeThread
 	ObjectTypeVmo
@@ -494,14 +494,15 @@ const (
 )
 
 const (
-	HandleOpMove      = HandleOp(iota) // 0
-	HandleOpDuplicate                  // 1
+	HandleOpMove      HandleOp = iota // 0
+	HandleOpDuplicate                 // 1
 )
 
 // Options for socket_create
 const (
-	SocketStream   = iota            // 0
-	SocketDatagram = 1 << (iota - 1) // 1
+	SocketStream = iota
+	SocketDatagram
+	SocketPeek = 1 << 3
 )
 
 // Options for socket_write
