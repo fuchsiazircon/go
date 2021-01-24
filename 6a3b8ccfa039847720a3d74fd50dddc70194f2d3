@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c48f5156_371b0221",
+        "filename": "src/syscall/zx/types.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 498,
+      "author": {
+        "id": 36079
+      },
+      "writtenOn": "2021-01-24T07:27:36Z",
+      "side": 1,
+      "message": "personally I\u0027m not a fan of using iota when the consts are defined with actual values in https://cs.opensource.google/fuchsia/fuchsia/+/master:zircon/system/public/zircon/types.h\n\nWDYT? -- feel free to resolve and discuss off this CL since we already use iota",
+      "range": {
+        "startLine": 497,
+        "startChar": 1,
+        "endLine": 498,
+        "endChar": 39
+      },
+      "revId": "6a3b8ccfa039847720a3d74fd50dddc70194f2d3",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1085f070_706ea90e",
+        "filename": "src/syscall/zx/types.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 505,
+      "author": {
+        "id": 36079
+      },
+      "writtenOn": "2021-01-24T07:27:36Z",
+      "side": 1,
+      "message": "Can we move this to a socket_read specific const block?\n\nAccording to https://cs.opensource.google/fuchsia/fuchsia/+/master:zircon/system/public/zircon/types.h;l\u003d333?q\u003dZX_SOCKET_PEEK\u0026sq\u003d\u0026ss\u003dfuchsia%2Ffuchsia, this is only passed to socket_read, not socket_create",
+      "range": {
+        "startLine": 505,
+        "startChar": 1,
+        "endLine": 505,
+        "endChar": 20
+      },
+      "revId": "6a3b8ccfa039847720a3d74fd50dddc70194f2d3",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    }
+  ]
+}
