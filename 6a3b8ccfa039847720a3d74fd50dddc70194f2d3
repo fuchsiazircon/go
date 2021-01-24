@@ -24,6 +24,30 @@
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "df32591e_5245bbd9",
+        "filename": "src/syscall/zx/types.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 498,
+      "author": {
+        "id": 30935
+      },
+      "writtenOn": "2021-01-24T11:08:12Z",
+      "side": 1,
+      "message": "Yeah I don\u0027t disagree -- resolving though because these things are static and I don\u0027t think it\u0027s worth the churn.",
+      "parentUuid": "c48f5156_371b0221",
+      "range": {
+        "startLine": 497,
+        "startChar": 1,
+        "endLine": 498,
+        "endChar": 39
+      },
+      "revId": "6a3b8ccfa039847720a3d74fd50dddc70194f2d3",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "1085f070_706ea90e",
@@ -37,6 +61,30 @@
       "writtenOn": "2021-01-24T07:27:36Z",
       "side": 1,
       "message": "Can we move this to a socket_read specific const block?\n\nAccording to https://cs.opensource.google/fuchsia/fuchsia/+/master:zircon/system/public/zircon/types.h;l\u003d333?q\u003dZX_SOCKET_PEEK\u0026sq\u003d\u0026ss\u003dfuchsia%2Ffuchsia, this is only passed to socket_read, not socket_create",
+      "range": {
+        "startLine": 505,
+        "startChar": 1,
+        "endLine": 505,
+        "endChar": 20
+      },
+      "revId": "6a3b8ccfa039847720a3d74fd50dddc70194f2d3",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "75011f80_d8b287b6",
+        "filename": "src/syscall/zx/types.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 505,
+      "author": {
+        "id": 30935
+      },
+      "writtenOn": "2021-01-24T11:08:12Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1085f070_706ea90e",
       "range": {
         "startLine": 505,
         "startChar": 1,
