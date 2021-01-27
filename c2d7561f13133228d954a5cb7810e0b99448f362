@@ -1,0 +1,136 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c4024d9d_bd22b7ec",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 31168
+      },
+      "writtenOn": "2021-01-27T14:03:52Z",
+      "side": 1,
+      "message": "👍!",
+      "range": {
+        "startLine": 9,
+        "startChar": 7,
+        "endLine": 9,
+        "endChar": 48
+      },
+      "revId": "c2d7561f13133228d954a5cb7810e0b99448f362",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2cfea631_5b9308b8",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 31168
+      },
+      "writtenOn": "2021-01-27T14:03:52Z",
+      "side": 1,
+      "message": "minor change, but LGTM otherwise",
+      "revId": "c2d7561f13133228d954a5cb7810e0b99448f362",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fd879fee_3d5645f2",
+        "filename": "src/syscall/zx/fidl/encoding.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 139,
+      "author": {
+        "id": 31168
+      },
+      "writtenOn": "2021-01-27T14:03:52Z",
+      "side": 1,
+      "message": "We can further simplify, and avoid returning this parameter.\n\nI\u0027ve looked through the various uses of this:\n\n* We use this where it is a constant (`1`)\n* We ignore it\n* In a few places, we actually need to write `depth+1`\n\nThe key driver for this is simpler code. There are also minor performance advantages:\n\n* It reduces the registers used from 3 to 2, which may in some case avoid a spill to cache\n* Because we will use constants in a few places, it may help the compiler do constant folding and inlining better",
+      "range": {
+        "startLine": 139,
+        "startChar": 58,
+        "endLine": 139,
+        "endChar": 62
+      },
+      "revId": "c2d7561f13133228d954a5cb7810e0b99448f362",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "11a4f239_9ce399cf",
+        "filename": "src/syscall/zx/fidl/encoding_new.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 126,
+      "author": {
+        "id": 31168
+      },
+      "writtenOn": "2021-01-27T14:03:52Z",
+      "side": 1,
+      "message": "This will now be a constant, 1.",
+      "range": {
+        "startLine": 126,
+        "startChar": 42,
+        "endLine": 126,
+        "endChar": 47
+      },
+      "revId": "c2d7561f13133228d954a5cb7810e0b99448f362",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0eec9bf8_58a832df",
+        "filename": "src/syscall/zx/fidl/encoding_new.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 1325,
+      "author": {
+        "id": 31168
+      },
+      "writtenOn": "2021-01-27T14:03:52Z",
+      "side": 1,
+      "message": "Example of ignore `newDepth`.",
+      "range": {
+        "startLine": 1325,
+        "startChar": 8,
+        "endLine": 1325,
+        "endChar": 9
+      },
+      "revId": "c2d7561f13133228d954a5cb7810e0b99448f362",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e26b21a2_c6563544",
+        "filename": "src/syscall/zx/fidl/encoding_new.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 1530,
+      "author": {
+        "id": 31168
+      },
+      "writtenOn": "2021-01-27T14:03:52Z",
+      "side": 1,
+      "message": "This will be `depth+1`, which I find is simpler code because it highlights precisely how depth propagation is done.",
+      "range": {
+        "startLine": 1530,
+        "startChar": 84,
+        "endLine": 1530,
+        "endChar": 89
+      },
+      "revId": "c2d7561f13133228d954a5cb7810e0b99448f362",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    }
+  ]
+}
