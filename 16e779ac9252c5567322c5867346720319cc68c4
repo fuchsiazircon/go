@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b578b6ec_11c046da",
+        "filename": "src/syscall/zx/fidl/encoding_new.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 156,
+      "author": {
+        "id": 46415
+      },
+      "writtenOn": "2021-01-27T03:49:32Z",
+      "side": 1,
+      "message": "The other option here would have been something like:\n\noffset, err :\u003d in.newObject(m.getSize(ctx), 0)\nif err !\u003d nil { /*...*/ }\ndepth++;\n\nI feel like the above formulation makes it easier to \"hold it wrong\" and forget to increment depth when calling newObject.  In the current three-return-value setup, users of the newObject() method have to explicitly go out of their way and ignore in the incremented value (ex: a call like \"offset, newDepth, err :\u003d ...\" will fail to compile if I forget to use newDepth).\n\nIf the two-return value design is clearer, I can use that instead.",
+      "range": {
+        "startLine": 156,
+        "startChar": 1,
+        "endLine": 156,
+        "endChar": 61
+      },
+      "revId": "16e779ac9252c5567322c5867346720319cc68c4",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    }
+  ]
+}
