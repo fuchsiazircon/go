@@ -22,6 +22,30 @@
       },
       "revId": "16e779ac9252c5567322c5867346720319cc68c4",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f47c88be_eee0310f",
+        "filename": "src/syscall/zx/fidl/encoding_new.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 156,
+      "author": {
+        "id": 46415
+      },
+      "writtenOn": "2021-01-27T16:25:30Z",
+      "side": 1,
+      "message": "Based on Pascal\u0027s comments, I\u0027ve modified the CL to use the alternative formulation mentioned above.",
+      "parentUuid": "b578b6ec_11c046da",
+      "range": {
+        "startLine": 156,
+        "startChar": 1,
+        "endLine": 156,
+        "endChar": 61
+      },
+      "revId": "16e779ac9252c5567322c5867346720319cc68c4",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
     }
   ]
 }

@@ -64,6 +64,30 @@
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "9f5b521b_70ef949e",
+        "filename": "src/syscall/zx/fidl/encoding.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 139,
+      "author": {
+        "id": 46415
+      },
+      "writtenOn": "2021-01-27T16:25:30Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "fd879fee_3d5645f2",
+      "range": {
+        "startLine": 139,
+        "startChar": 58,
+        "endLine": 139,
+        "endChar": 62
+      },
+      "revId": "c2d7561f13133228d954a5cb7810e0b99448f362",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "11a4f239_9ce399cf",
@@ -77,6 +101,30 @@
       "writtenOn": "2021-01-27T14:03:52Z",
       "side": 1,
       "message": "This will now be a constant, 1.",
+      "range": {
+        "startLine": 126,
+        "startChar": 42,
+        "endLine": 126,
+        "endChar": 47
+      },
+      "revId": "c2d7561f13133228d954a5cb7810e0b99448f362",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3c7917cd_29145fb4",
+        "filename": "src/syscall/zx/fidl/encoding_new.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 126,
+      "author": {
+        "id": 46415
+      },
+      "writtenOn": "2021-01-27T16:25:30Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "11a4f239_9ce399cf",
       "range": {
         "startLine": 126,
         "startChar": 42,
@@ -123,6 +171,30 @@
       "writtenOn": "2021-01-27T14:03:52Z",
       "side": 1,
       "message": "This will be `depth+1`, which I find is simpler code because it highlights precisely how depth propagation is done.",
+      "range": {
+        "startLine": 1530,
+        "startChar": 84,
+        "endLine": 1530,
+        "endChar": 89
+      },
+      "revId": "c2d7561f13133228d954a5cb7810e0b99448f362",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4c2bb9b9_3a1e8937",
+        "filename": "src/syscall/zx/fidl/encoding_new.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 1530,
+      "author": {
+        "id": 46415
+      },
+      "writtenOn": "2021-01-27T16:25:30Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e26b21a2_c6563544",
       "range": {
         "startLine": 1530,
         "startChar": 84,
