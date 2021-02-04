@@ -6,9 +6,14 @@
 package tool
 
 import (
+	"context"
 	"fmt"
 	exec "internal/execabs"
 	"os"
+<<<<<<< HEAD   (9d52e9 [fidl][go] Improve performance of go depth validation code.)
+=======
+	"os/signal"
+>>>>>>> BRANCH (3e0646 [release-branch.go1.16] go1.16rc1)
 	"sort"
 	"strings"
 
@@ -48,7 +53,7 @@ func init() {
 	CmdTool.Flag.BoolVar(&toolN, "n", false, "")
 }
 
-func runTool(cmd *base.Command, args []string) {
+func runTool(ctx context.Context, cmd *base.Command, args []string) {
 	if len(args) == 0 {
 		listTools()
 		return
@@ -84,7 +89,19 @@ func runTool(cmd *base.Command, args []string) {
 		Stdout: os.Stdout,
 		Stderr: os.Stderr,
 	}
-	err := toolCmd.Run()
+	err := toolCmd.Start()
+	if err == nil {
+		c := make(chan os.Signal, 100)
+		signal.Notify(c)
+		go func() {
+			for sig := range c {
+				toolCmd.Process.Signal(sig)
+			}
+		}()
+		err = toolCmd.Wait()
+		signal.Stop(c)
+		close(c)
+	}
 	if err != nil {
 		// Only print about the exit status if the command
 		// didn't even run (not an ExitError) or it didn't exit cleanly

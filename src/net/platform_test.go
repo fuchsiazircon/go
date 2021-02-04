@@ -59,7 +59,11 @@ func testableNetwork(network string) bool {
 		}
 	case "unixpacket":
 		switch runtime.GOOS {
+<<<<<<< HEAD   (9d52e9 [fidl][go] Improve performance of go depth validation code.)
 		case "aix", "android", "darwin", "fuchsia", "plan9", "windows":
+=======
+		case "aix", "android", "darwin", "ios", "plan9", "windows":
+>>>>>>> BRANCH (3e0646 [release-branch.go1.16] go1.16rc1)
 			return false
 		case "netbsd":
 			// It passes on amd64 at least. 386 fails (Issue 22927). arm is unknown.
@@ -82,7 +86,7 @@ func testableNetwork(network string) bool {
 }
 
 func iOS() bool {
-	return runtime.GOOS == "darwin" && runtime.GOARCH == "arm64"
+	return runtime.GOOS == "ios"
 }
 
 // testableAddress reports whether address of network is testable on

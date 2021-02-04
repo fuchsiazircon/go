@@ -3,7 +3,15 @@
 
 go test -race testrace
 
+<<<<<<< HEAD   (9d52e9 [fidl][go] Improve performance of go depth validation code.)
 -- testrace/race_test.go --
+=======
+-- go.mod --
+module testrace
+
+go 1.16
+-- race_test.go --
+>>>>>>> BRANCH (3e0646 [release-branch.go1.16] go1.16rc1)
 package testrace
 
 import "testing"

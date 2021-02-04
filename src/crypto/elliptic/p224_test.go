@@ -83,6 +83,7 @@ func generateLimb(rand *rand.Rand) uint32 {
 
 func (p224FieldElement) Generate(rand *rand.Rand, size int) reflect.Value {
 	return reflect.ValueOf(p224FieldElement{
+<<<<<<< HEAD   (9d52e9 [fidl][go] Improve performance of go depth validation code.)
 		weirdLimbs[rand.Intn(len(weirdLimbs))],
 		weirdLimbs[rand.Intn(len(weirdLimbs))],
 		weirdLimbs[rand.Intn(len(weirdLimbs))],
@@ -91,6 +92,16 @@ func (p224FieldElement) Generate(rand *rand.Rand, size int) reflect.Value {
 		weirdLimbs[rand.Intn(len(weirdLimbs))],
 		weirdLimbs[rand.Intn(len(weirdLimbs))],
 		weirdLimbs[rand.Intn(len(weirdLimbs))],
+=======
+		generateLimb(rand),
+		generateLimb(rand),
+		generateLimb(rand),
+		generateLimb(rand),
+		generateLimb(rand),
+		generateLimb(rand),
+		generateLimb(rand),
+		generateLimb(rand),
+>>>>>>> BRANCH (3e0646 [release-branch.go1.16] go1.16rc1)
 	})
 }
 
