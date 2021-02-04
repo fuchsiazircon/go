@@ -181,6 +181,12 @@ func (d *dir) WriteAt(data []byte, off int64) (int, error) {
 }
 
 func (d *dir) Seek(offset int64, whence int) (int64, error) {
+	if remote := d.vn.remote; remote.IsValid() {
+		return remote.Seek(offset, whence)
+	}
+	if offset == 0 && whence == 0 {
+		return 0, nil
+	}
 	return 0, &zx.Error{Status: zx.ErrNotSupported, Text: "fdio.dir"}
 }
 
@@ -371,10 +377,16 @@ func (d *dir) Unlink(pathname string) error {
 
 // ReadDirents implements FDIO for dir.
 func (d *dir) ReadDirents(max uint64) ([]byte, error) {
-	return nil, &zx.Error{Status: zx.ErrNotSupported, Text: "fdio.ns.dir"}
+	if remote := d.vn.remote; remote.IsValid() {
+		return remote.ReadDirents(max)
+	}
+	return nil, nil
 }
 
 // Rewind implements FDIO for dir.
 func (d *dir) Rewind() error {
-	return &zx.Error{Status: zx.ErrNotSupported, Text: "fdio.ns.dir"}
+	if remote := d.vn.remote; remote.IsValid() {
+		return remote.Rewind()
+	}
+	return nil
 }

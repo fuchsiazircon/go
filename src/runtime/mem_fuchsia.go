@@ -48,14 +48,14 @@ func sys_handle_close(handle uint32) int32
 func sys_vmar_protect(handle uint32, options uint32, addr unsafe.Pointer, len uint64) int32
 
 //go:nosplit
-func sysAlloc(n uintptr, sysStat *uint64) unsafe.Pointer {
+func sysAlloc(n uintptr, sysStat *sysMemStat) unsafe.Pointer {
 	var p unsafe.Pointer
 	sysMmap(unsafe.Pointer(&p), n, permRead|permWrite)
 	if uintptr(p) < 4096 {
 		println("runtime: sysMmap failed n=", n)
 		exit(2)
 	}
-	mSysStatInc(sysStat, n)
+	sysStat.add(int64(n))
 	return p
 }
 
@@ -79,8 +79,8 @@ func sysHugePage(v unsafe.Pointer, n uintptr) {
 }
 
 //go:nosplit
-func sysFree(v unsafe.Pointer, n uintptr, sysStat *uint64) {
-	mSysStatDec(sysStat, n)
+func sysFree(v unsafe.Pointer, n uintptr, sysStat *sysMemStat) {
+	sysStat.add(-int64(n))
 	if status := sys_vmar_unmap(fdioHandles.vmarRootSelf, v, uint64(n)); status != 0 {
 		println("runtime: sys_vmar_unmap failed: ", status)
 		exit(2)
@@ -121,8 +121,8 @@ func sysFault(v unsafe.Pointer, n uintptr) {
 	println("TODO sysFault")
 }
 
-func sysMap(v unsafe.Pointer, n uintptr, sysStat *uint64) {
-	mSysStatInc(sysStat, n)
+func sysMap(v unsafe.Pointer, n uintptr, sysStat *sysMemStat) {
+	sysStat.add(int64(n))
 
 	if status := sys_vmar_protect(fdioHandles.vmarRootSelf, permRead|permWrite, v, uint64(n)); status != 0 {
 		println("runtime: sys_vmar_protect failed: ", status)
