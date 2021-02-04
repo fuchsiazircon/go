@@ -482,7 +482,7 @@ func injectNotDirectoryFlag(flags uint32) uint32 {
 	return flags
 }
 
-func OpenPath(p string, flags int, mode uint32) (f fdio.FDIO, err error) {
+func OpenPath(p string, flags int, mode uint32) (fdio.FDIO, error) {
 	if strings.Contains(p, "\x00") {
 		return nil, EINVAL
 	}
