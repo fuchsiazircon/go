@@ -128,13 +128,15 @@ func (fd *netFD) accept() (*netFD, error) {
 	if err != nil {
 		return nil, err
 	}
-	netfd := newFD(newm, familyToDomain(fd.family), fd.net)
-	if err := netfd.init(); err != nil {
-		fd.Close()
-		return nil, err
+	{
+		fd := newFD(newm, familyToDomain(fd.family), fd.net)
+		if err := fd.init(); err != nil {
+			fd.Close()
+			return nil, err
+		}
+		fd.setAddr(fd.asAddr(addr, nil))
+		return fd, nil
 	}
-	fd.setAddr(fd.asAddr(addr, nil))
-	return netfd, nil
 }
 
 func socketAddrToIpPort(addr net.SocketAddress) (IP, int) {
