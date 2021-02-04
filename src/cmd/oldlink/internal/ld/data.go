@@ -1,3 +1,4 @@
+<<<<<<< HEAD   (9d52e9 [fidl][go] Improve performance of go depth validation code.)
 // Derived from Inferno utils/6l/obj.c and utils/6l/span.c
 // https://bitbucket.org/inferno-os/inferno-os/src/master/utils/6l/obj.c
 // https://bitbucket.org/inferno-os/inferno-os/src/master/utils/6l/span.c
@@ -2499,3 +2500,5 @@ func compressSyms(ctxt *Link, syms []*sym.Symbol) []byte {
 	}
 	return buf.Bytes()
 }
+=======
+>>>>>>> BRANCH (3e0646 [release-branch.go1.16] go1.16rc1)

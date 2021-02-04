@@ -2,13 +2,20 @@
 // Use of this source code is governed by a BSD-style
 // license that can be found in the LICENSE file.
 
+// +build !aix
+// +build !darwin
+// +build !js
+// +build !openbsd
 // +build !plan9
 // +build !solaris
 // +build !windows
+<<<<<<< HEAD   (9d52e9 [fidl][go] Improve performance of go depth validation code.)
 // +build !js
 // +build !darwin
 // +build !fuchsia
 // +build !aix
+=======
+>>>>>>> BRANCH (3e0646 [release-branch.go1.16] go1.16rc1)
 
 package runtime
 
