@@ -4,8 +4,6 @@
 
 package syscall
 
-// +build arm64,fuchsia
-
 type RawSockaddrInet4 struct {
 	Family uint16
 	Port   uint16
