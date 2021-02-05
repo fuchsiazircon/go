@@ -1,3 +1,4 @@
+<<<<<<< HEAD   (53ac1b Rely on files rather than directories)
 // Derived from Inferno utils/6l/obj.c and utils/6l/span.c
 // https://bitbucket.org/inferno-os/inferno-os/src/master/utils/6l/obj.c
 // https://bitbucket.org/inferno-os/inferno-os/src/master/utils/6l/span.c
@@ -2499,3 +2500,5 @@ func compressSyms(ctxt *Link, syms []*sym.Symbol) []byte {
 	}
 	return buf.Bytes()
 }
+=======
+>>>>>>> BRANCH (3e0646 [release-branch.go1.16] go1.16rc1)
