@@ -34,8 +34,14 @@ func TestProxySimple(t *testing.T) {
 	if err != nil {
 		t.Fatal(err)
 	}
-	defer c0.Close()
-	defer c1.Close()
+	defer func() {
+		if err := c0.Close(); err != nil {
+			t.Error(err)
+		}
+		if err := c1.Close(); err != nil {
+			t.Error(err)
+		}
+	}()
 
 	var wg sync.WaitGroup
 	defer wg.Wait()
@@ -59,9 +65,9 @@ func TestCallReturnsError(t *testing.T) {
 	sender := &fidl.ChannelProxy{Channel: c}
 	err := sender.Call(1, &message{}, &message{})
 	if err == nil {
-		t.Fatalf("expected ErrBadHandle error")
+		t.Error("expected ErrBadHandle error")
 	} else if zerr, ok := err.(*zx.Error); !ok || zerr.Status != zx.ErrBadHandle {
-		t.Fatalf("unexpected error: %v", err)
+		t.Errorf("unexpected error: %s", err)
 	}
 }
 
@@ -115,9 +121,9 @@ func TestCall(t *testing.T) {
 		go func() {
 			defer wg.Done()
 			if err := sender.Recv(0, &message{}); err == nil {
-				t.Fatalf("expected ErrPeerClosed")
+				t.Error("expected ErrPeerClosed")
 			} else if zerr, ok := err.(*zx.Error); !ok || zerr.Status != zx.ErrPeerClosed {
-				t.Fatalf("unexpected error: %s", err)
+				t.Errorf("unexpected error: %s", err)
 			}
 		}()
 	}
@@ -139,8 +145,14 @@ func TestRecv(t *testing.T) {
 	if err != nil {
 		t.Fatal(err)
 	}
-	defer c0.Close()
-	defer c1.Close()
+	defer func() {
+		if err := c0.Close(); err != nil {
+			t.Error(err)
+		}
+		if err := c1.Close(); err != nil {
+			t.Error(err)
+		}
+	}()
 
 	const ordinal uint64 = 1
 
@@ -174,9 +186,9 @@ func TestRecvReturnsError(t *testing.T) {
 	sender := &fidl.ChannelProxy{Channel: c}
 	err := sender.Recv(1, &message{})
 	if err == nil {
-		t.Fatalf("expected ErrBadHandle error")
+		t.Error("expected ErrBadHandle error")
 	} else if zerr, ok := err.(*zx.Error); !ok || zerr.Status != zx.ErrBadHandle {
-		t.Fatalf("unexpected error: %v", err)
+		t.Errorf("unexpected error: %s", err)
 	}
 }
 
@@ -185,8 +197,14 @@ func TestMagicNumberSend(t *testing.T) {
 	if err != nil {
 		t.Fatal(err)
 	}
-	defer ch.Close()
-	defer sh.Close()
+	defer func() {
+		if err := ch.Close(); err != nil {
+			t.Error(err)
+		}
+		if err := sh.Close(); err != nil {
+			t.Error(err)
+		}
+	}()
 
 	var msg message
 	client := fidl.ChannelProxy{Channel: ch}
@@ -216,8 +234,15 @@ func TestMagicNumberCheck(t *testing.T) {
 	if err != nil {
 		t.Fatal(err)
 	}
-	defer ch.Close()
-	defer sh.Close()
+	defer func() {
+		if err := ch.Close(); err != nil {
+			t.Error(err)
+		}
+		if err := sh.Close(); err != nil {
+			t.Error(err)
+		}
+	}()
+
 	client := fidl.ChannelProxy{Channel: ch}
 
 	// send an event with an unknown magic number
@@ -258,16 +283,24 @@ func TestConcurrentUseOfChannelProxy(t *testing.T) {
 	if err != nil {
 		t.Fatal(err)
 	}
-	defer clientChan.Close()
-	defer serverChan.Close()
+	defer func() {
+		if err := clientChan.Close(); err != nil {
+			t.Error(err)
+		}
+		if err := serverChan.Close(); err != nil {
+			t.Error(err)
+		}
+	}()
 
 	var wg sync.WaitGroup
+	defer wg.Wait()
+
 	wg.Add(1)
 	go func() {
 		defer wg.Done()
 		for i := 0; i < nMessages; i++ {
 			if err := serve(serverChan); err != nil {
-				t.Fatal(err)
+				t.Error(err)
 			}
 		}
 	}()
@@ -278,7 +311,7 @@ func TestConcurrentUseOfChannelProxy(t *testing.T) {
 		sender := &fidl.ChannelProxy{Channel: serverChan}
 		for i := 0; i < nEvents; i++ {
 			if err := sender.Send(1, &message{}); err != nil {
-				t.Fatal(err)
+				t.Error(err)
 			}
 		}
 	}()
@@ -290,7 +323,7 @@ func TestConcurrentUseOfChannelProxy(t *testing.T) {
 		go func() {
 			defer wg.Done()
 			if err := client.Call(1, &message{}, &message{}); err != nil {
-				t.Fatal(err)
+				t.Error(err)
 			}
 		}()
 	}
@@ -300,12 +333,10 @@ func TestConcurrentUseOfChannelProxy(t *testing.T) {
 		go func() {
 			defer wg.Done()
 			if err := client.Recv(1, &message{}); err != nil {
-				t.Fatal(err)
+				t.Error(err)
 			}
 		}()
 	}
-
-	wg.Wait()
 }
 
 func serve(ch zx.Channel) error {

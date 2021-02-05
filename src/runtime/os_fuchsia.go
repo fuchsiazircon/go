@@ -268,6 +268,10 @@ func unminit() {
 	// TODO
 }
 
+func mdestroy(mp *m) {
+	// TODO
+}
+
 var exceptionError = error(errorString("OS exception"))
 
 func (c *sigctxt) traceback() {
@@ -311,7 +315,7 @@ func libpreinit() {
 }
 
 //go:nosplit
-func sigblock() {
+func sigblock(exiting bool) {
 	// TODO
 }
 

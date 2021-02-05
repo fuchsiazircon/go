@@ -1078,10 +1078,7 @@ pkg syscall/zx/fidl, type Bits interface, GetUnknownBits() uint64
 pkg syscall/zx/fidl, type Bits interface, HasUnknownBits() bool
 pkg syscall/zx/fidl, type ChannelProxy struct
 pkg syscall/zx/fidl, type ChannelProxy struct, embedded zx.Channel
-pkg syscall/zx/fidl, type Context interface { Done, Err, Value }
-pkg syscall/zx/fidl, type Context interface, Done() <-chan struct
-pkg syscall/zx/fidl, type Context interface, Err() error
-pkg syscall/zx/fidl, type Context interface, Value(interface{}) interface{}
+pkg syscall/zx/fidl, type Context = context.Context
 pkg syscall/zx/fidl, type DispatchArgs struct
 pkg syscall/zx/fidl, type DispatchArgs struct, Bytes []uint8
 pkg syscall/zx/fidl, type DispatchArgs struct, Ctx context.Context
