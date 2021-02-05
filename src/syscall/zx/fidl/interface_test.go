@@ -63,11 +63,13 @@ func TestProxySimple(t *testing.T) {
 func TestCallReturnsError(t *testing.T) {
 	var c zx.Channel // Invalid channel.
 	sender := &fidl.ChannelProxy{Channel: c}
-	err := sender.Call(1, &message{}, &message{})
-	if err == nil {
-		t.Error("expected ErrBadHandle error")
-	} else if zerr, ok := err.(*zx.Error); !ok || zerr.Status != zx.ErrBadHandle {
-		t.Errorf("unexpected error: %s", err)
+	switch err := sender.Call(1, &message{}, &message{}).(type) {
+	case *zx.Error:
+		if err.Status != zx.ErrBadHandle {
+			t.Errorf("got sender.Call(...) = %s, want = ErrBadHandle", err.Status)
+		}
+	default:
+		t.Errorf("got sender.Call(...) = %v, want = ErrBadHandle", err)
 	}
 }
 
@@ -184,11 +186,13 @@ func TestRecv(t *testing.T) {
 func TestRecvReturnsError(t *testing.T) {
 	var c zx.Channel // Invalid channel.
 	sender := &fidl.ChannelProxy{Channel: c}
-	err := sender.Recv(1, &message{})
-	if err == nil {
-		t.Error("expected ErrBadHandle error")
-	} else if zerr, ok := err.(*zx.Error); !ok || zerr.Status != zx.ErrBadHandle {
-		t.Errorf("unexpected error: %s", err)
+	switch err := sender.Recv(1, &message{}).(type) {
+	case *zx.Error:
+		if err.Status != zx.ErrBadHandle {
+			t.Errorf("got sender.Recv(...) = %s, want = ErrBadHandle", err.Status)
+		}
+	default:
+		t.Errorf("got sender.Recv(...) = %v, want = ErrBadHandle", err)
 	}
 }
 
@@ -235,8 +239,13 @@ func TestMagicNumberCheck(t *testing.T) {
 		t.Fatal(err)
 	}
 	defer func() {
-		if err := ch.Close(); err != nil {
-			t.Error(err)
+		switch err := ch.Close().(type) {
+		case *zx.Error:
+			if err.Status != zx.ErrBadHandle {
+				t.Errorf("got ch.Close() = %s, want = ErrBadHandle", err.Status)
+			}
+		default:
+			t.Errorf("got ch.Close() = %v, want = ErrBadHandle", err)
 		}
 		if err := sh.Close(); err != nil {
 			t.Error(err)
