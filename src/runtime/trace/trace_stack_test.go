@@ -252,8 +252,12 @@ func TestTraceSymbolize(t *testing.T) {
 			{trace.EvGoSysCall, []frame{
 				{"syscall.read", 0},
 				{"syscall.Read", 0},
+<<<<<<< HEAD   (53ac1b Rely on files rather than directories)
 				{"internal/poll.(*FD).Read.func1", 0},
 				{"internal/poll.ignoringEINTR", 0},
+=======
+				{"internal/poll.ignoringEINTRIO", 0},
+>>>>>>> BRANCH (3e0646 [release-branch.go1.16] go1.16rc1)
 				{"internal/poll.(*FD).Read", 0},
 				{"os.(*File).read", 0},
 				{"os.(*File).Read", 0},

@@ -2,7 +2,11 @@
 // Use of this source code is governed by a BSD-style
 // license that can be found in the LICENSE file.
 
+<<<<<<< HEAD   (53ac1b Rely on files rather than directories)
 // +build fuchsia linux netbsd dragonfly js,wasm
+=======
+// +build linux netbsd js,wasm
+>>>>>>> BRANCH (3e0646 [release-branch.go1.16] go1.16rc1)
 
 package os
 
@@ -23,8 +27,6 @@ var executablePath, executablePathErr = func() (string, error) {
 		procfn = "/proc/self/exe"
 	case "netbsd":
 		procfn = "/proc/curproc/exe"
-	case "dragonfly":
-		procfn = "/proc/curproc/file"
 	}
 	return Readlink(procfn)
 }()

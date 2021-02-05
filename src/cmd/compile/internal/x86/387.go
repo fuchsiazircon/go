@@ -1,3 +1,4 @@
+<<<<<<< HEAD   (53ac1b Rely on files rather than directories)
 // Copyright 2016 The Go Authors. All rights reserved.
 // Use of this source code is governed by a BSD-style
 // license that can be found in the LICENSE file.
@@ -401,3 +402,5 @@ func restoreControlWord(s *gc.SSAGenState) {
 	s.AddrScratch(&p.From)
 	p.From.Offset += 4
 }
+=======
+>>>>>>> BRANCH (3e0646 [release-branch.go1.16] go1.16rc1)

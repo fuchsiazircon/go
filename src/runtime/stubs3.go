@@ -2,12 +2,19 @@
 // Use of this source code is governed by a BSD-style
 // license that can be found in the LICENSE file.
 
+// +build !aix
+// +build !darwin
+// +build !freebsd
+// +build !openbsd
 // +build !plan9
 // +build !solaris
+<<<<<<< HEAD   (53ac1b Rely on files rather than directories)
 // +build !freebsd
 // +build !darwin
 // +build !fuchsia
 // +build !aix
+=======
+>>>>>>> BRANCH (3e0646 [release-branch.go1.16] go1.16rc1)
 
 package runtime
 

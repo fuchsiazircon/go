@@ -154,6 +154,7 @@ func TestRequestWithoutRemotePort(t *testing.T) {
 	}
 }
 
+<<<<<<< HEAD   (53ac1b Rely on files rather than directories)
 type countingWriter int
 
 func (c *countingWriter) Write(p []byte) (int, error) {
@@ -165,6 +166,8 @@ func (c *countingWriter) WriteString(p string) (int, error) {
 	return len(p), nil
 }
 
+=======
+>>>>>>> BRANCH (3e0646 [release-branch.go1.16] go1.16rc1)
 func TestResponse(t *testing.T) {
 	var tests = []struct {
 		name   string

@@ -3,7 +3,15 @@
 
 go test -race testrace
 
+<<<<<<< HEAD   (53ac1b Rely on files rather than directories)
 -- testrace/race_test.go --
+=======
+-- go.mod --
+module testrace
+
+go 1.16
+-- race_test.go --
+>>>>>>> BRANCH (3e0646 [release-branch.go1.16] go1.16rc1)
 package testrace
 
 import "testing"
