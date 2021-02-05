@@ -74,11 +74,9 @@ var sysdir = func() *sysDir {
 	switch runtime.GOOS {
 	case "fuchsia":
 		return &sysDir{
-			"/pkg",
+			"/pkg/test",
 			[]string{
-				"meta",
-				"bin",
-				"lib",
+				"go_os_test",
 			},
 		}
 	case "android":
