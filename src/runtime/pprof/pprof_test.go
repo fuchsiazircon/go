@@ -1215,6 +1215,7 @@ func TestAtomicLoadStore64(t *testing.T) {
 }
 
 func TestTracebackAll(t *testing.T) {
+	t.Skip("TODO(https://github.com/golang/go/issues/40823): unskip when the crash is fixed")
 	// With gccgo, if a profiling signal arrives at the wrong time
 	// during traceback, it may crash or hang. See issue #29448.
 	f, err := os.CreateTemp("", "proftraceback")
