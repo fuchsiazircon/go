@@ -91,7 +91,6 @@ func TestCPUProfile(t *testing.T) {
 }
 
 func TestCPUProfileMultithreaded(t *testing.T) {
-	t.Skip("TODO(https://github.com/golang/go/issues/40823): unskip when the crash is fixed")
 	defer runtime.GOMAXPROCS(runtime.GOMAXPROCS(2))
 	testCPUProfile(t, stackContains, []string{"runtime/pprof.cpuHog1", "runtime/pprof.cpuHog2"}, avoidFunctions(), func(dur time.Duration) {
 		c := make(chan int)
@@ -1162,7 +1161,6 @@ func TestCPUProfileLabel(t *testing.T) {
 }
 
 func TestLabelRace(t *testing.T) {
-	t.Skip("TODO(https://github.com/golang/go/issues/40823): unskip when the crash is fixed")
 	// Test the race detector annotations for synchronization
 	// between settings labels and consuming them from the
 	// profile.
@@ -1215,7 +1213,6 @@ func TestAtomicLoadStore64(t *testing.T) {
 }
 
 func TestTracebackAll(t *testing.T) {
-	t.Skip("TODO(https://github.com/golang/go/issues/40823): unskip when the crash is fixed")
 	// With gccgo, if a profiling signal arrives at the wrong time
 	// during traceback, it may crash or hang. See issue #29448.
 	f, err := os.CreateTemp("", "proftraceback")
