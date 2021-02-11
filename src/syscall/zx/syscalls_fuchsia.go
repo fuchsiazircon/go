@@ -586,6 +586,10 @@ func Sys_system_get_version_string() unsafe.Pointer
 
 //go:noescape
 //go:nosplit
+func Sys_system_get_page_size() uint32
+
+//go:noescape
+//go:nosplit
 func Sys_system_get_physmem() uint64
 
 //go:noescape
