@@ -7,8 +7,8 @@ if [ ! -x "${FUCHSIA_BUILD_DIR}" ]; then
   exit 1
 fi
 
-FIDLC=$( fx get-build-artifacts --expect-one --no-build --name fidlc tools )
-KAZOO=$( fx get-build-artifacts --expect-one --no-build --name kazoo tools )
+FIDLC=$( fx list-build-artifacts --expect-one --name fidlc tools )
+KAZOO=$( fx list-build-artifacts --expect-one --name kazoo tools )
 
 fx ninja -C "${FUCHSIA_BUILD_DIR}" $FIDLC $KAZOO
 

@@ -57,3 +57,7 @@ TEXT runtime·osyield(SB),NOSPLIT,$0
 	MOVD $0, R0
 	BL vdso_zx_nanosleep(SB)
 	RET
+
+TEXT ·publicationBarrier(SB),NOSPLIT|NOFRAME,$0-0
+        B       runtime·armPublicationBarrier(SB)
+
