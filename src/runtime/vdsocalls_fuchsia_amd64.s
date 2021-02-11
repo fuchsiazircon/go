@@ -3320,6 +3320,25 @@ TEXT runtime·vdsoCall_zx_system_get_version_string(SB),NOSPLIT,$8-8
 	MOVQ $0, m_vdsoSP(R14)
 	RET
 
+// func vdsoCall_zx_system_get_page_size() uint32
+TEXT runtime·vdsoCall_zx_system_get_page_size(SB),NOSPLIT,$8-4
+	GO_ARGS
+	NO_LOCAL_POINTERS
+	get_tls(CX)
+	MOVQ g(CX), AX
+	MOVQ g_m(AX), R14
+	PUSHQ R14
+	MOVQ 24(SP), DX
+	MOVQ DX, m_vdsoPC(R14)
+	LEAQ 24(SP), DX
+	MOVQ DX, m_vdsoSP(R14)
+	MOVQ vdso_zx_system_get_page_size(SB), AX
+	CALL AX
+	MOVL AX, ret+0(FP)
+	POPQ R14
+	MOVQ $0, m_vdsoSP(R14)
+	RET
+
 // func vdsoCall_zx_system_get_physmem() uint64
 TEXT runtime·vdsoCall_zx_system_get_physmem(SB),NOSPLIT,$8-8
 	GO_ARGS

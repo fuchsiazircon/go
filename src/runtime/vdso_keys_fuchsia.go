@@ -159,6 +159,7 @@ var vdsoSymbolKeys = []vdsoSymbolKey{
 	{"_zx_system_get_dcache_line_size", 0x2d6d6511, &vdso_zx_system_get_dcache_line_size},
 	{"_zx_system_get_num_cpus", 0x8e92a0c2, &vdso_zx_system_get_num_cpus},
 	{"_zx_system_get_version_string", 0xf2daeaf4, &vdso_zx_system_get_version_string},
+	{"_zx_system_get_page_size", 0x1495920f, &vdso_zx_system_get_page_size},
 	{"_zx_system_get_physmem", 0x5a0e027b, &vdso_zx_system_get_physmem},
 	{"_zx_system_get_features", 0x42682df7, &vdso_zx_system_get_features},
 	{"_zx_system_get_event", 0x7a0b68da, &vdso_zx_system_get_event},
@@ -345,6 +346,7 @@ var vdsoSymbolKeys = []vdsoSymbolKey{
 //go:cgo_import_dynamic vdso_zx_system_get_dcache_line_size zx_system_get_dcache_line_size
 //go:cgo_import_dynamic vdso_zx_system_get_num_cpus zx_system_get_num_cpus
 //go:cgo_import_dynamic vdso_zx_system_get_version_string zx_system_get_version_string
+//go:cgo_import_dynamic vdso_zx_system_get_page_size zx_system_get_page_size
 //go:cgo_import_dynamic vdso_zx_system_get_physmem zx_system_get_physmem
 //go:cgo_import_dynamic vdso_zx_system_get_features zx_system_get_features
 //go:cgo_import_dynamic vdso_zx_system_get_event zx_system_get_event
@@ -530,6 +532,7 @@ var vdsoSymbolKeys = []vdsoSymbolKey{
 //go:linkname vdso_zx_system_get_dcache_line_size vdso_zx_system_get_dcache_line_size
 //go:linkname vdso_zx_system_get_num_cpus vdso_zx_system_get_num_cpus
 //go:linkname vdso_zx_system_get_version_string vdso_zx_system_get_version_string
+//go:linkname vdso_zx_system_get_page_size vdso_zx_system_get_page_size
 //go:linkname vdso_zx_system_get_physmem vdso_zx_system_get_physmem
 //go:linkname vdso_zx_system_get_features vdso_zx_system_get_features
 //go:linkname vdso_zx_system_get_event vdso_zx_system_get_event
@@ -1149,6 +1152,10 @@ func vdsoCall_zx_system_get_version_string() unsafe.Pointer
 
 //go:noescape
 //go:nosplit
+func vdsoCall_zx_system_get_page_size() uint32
+
+//go:noescape
+//go:nosplit
 func vdsoCall_zx_system_get_physmem() uint64
 
 //go:noescape
@@ -1452,6 +1459,7 @@ var (
 	vdso_zx_system_get_dcache_line_size         uintptr
 	vdso_zx_system_get_num_cpus                 uintptr
 	vdso_zx_system_get_version_string           uintptr
+	vdso_zx_system_get_page_size                uintptr
 	vdso_zx_system_get_physmem                  uintptr
 	vdso_zx_system_get_features                 uintptr
 	vdso_zx_system_get_event                    uintptr
