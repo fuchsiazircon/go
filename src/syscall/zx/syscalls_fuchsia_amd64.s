@@ -582,6 +582,10 @@ TEXT ·Sys_system_get_num_cpus(SB),NOSPLIT,$0
 TEXT ·Sys_system_get_version_string(SB),NOSPLIT,$0
 	JMP runtime·vdsoCall_zx_system_get_version_string(SB)
 
+// func Sys_system_get_page_size() uint32
+TEXT ·Sys_system_get_page_size(SB),NOSPLIT,$0
+	JMP runtime·vdsoCall_zx_system_get_page_size(SB)
+
 // func Sys_system_get_physmem() uint64
 TEXT ·Sys_system_get_physmem(SB),NOSPLIT,$0
 	JMP runtime·vdsoCall_zx_system_get_physmem(SB)
