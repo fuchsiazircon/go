@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "24d368a6_793c6958",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 10
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 30867
+      },
+      "writtenOn": "2021-02-12T21:04:50Z",
+      "side": 1,
+      "message": "Heads-up to tamird@, just want to make sure you\u0027re OK with this.",
+      "revId": "6a9c45bffc77907da3ab8d1380b5fa93b59ba414",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    }
+  ]
+}
