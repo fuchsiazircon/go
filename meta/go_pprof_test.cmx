@@ -3,7 +3,7 @@
         "args": [
             "--test.v",
             "--test.timeout",
-            "2m"
+            "5m"
         ],
         "binary": "test/go_pprof_test"
     },
