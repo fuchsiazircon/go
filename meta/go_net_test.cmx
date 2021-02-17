@@ -9,6 +9,7 @@
     },
     "program": {
         "args": [
+            "--test.v",
             "--test.timeout",
             "2m"
         ],
