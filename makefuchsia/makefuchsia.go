@@ -9,18 +9,23 @@ package main
 import (
 	"bytes"
 	"flag"
+	"fmt"
 	"io/ioutil"
 	"log"
 	"os"
 	"os/exec"
 	"path/filepath"
+	"strings"
 	"time"
 )
 
 var (
-	bootstrapGoroot = flag.String("bootstrap-goroot", "", "Path to go root used for bootstrap")
+	cc              = flag.String("cc", "", "Path to C compiler")
+	cxx             = flag.String("cxx", "", "Path to C++ compiler")
 	gocache         = flag.String("gocache", "", "Path to GOCACHE")
 	goroot          = flag.String("goroot", "", "Path to the output GOROOT")
+	gorootBootstrap = flag.String("goroot-bootstrap", "", "Path to go root used for bootstrap")
+	sysroot         = flag.String("sysroot", "", "Path to sysroot")
 
 	depfilePath = flag.String("depfile", "", "depfile to write into")
 	stampPath   = flag.String("stamp-file", "", "Path of a file to create upon completion")
@@ -30,24 +35,40 @@ func main() {
 	log.SetFlags(log.Lshortfile)
 	flag.Parse()
 
-	src := filepath.Join(*goroot, "src")
-
-	abs, err := filepath.Abs(filepath.Join(src, "make.bash"))
-	if err != nil {
-		log.Fatal(err)
+	// Provide the narrowest possible PATH.
+	var path []string
+	for _, bin := range []string{
+		// make.bash uses bash in its shebang.
+		"bash",
+		// make.bash uses uname, which we do not vendor.
+		"uname",
+	} {
+		binPath, err := exec.LookPath(bin)
+		if err != nil {
+			log.Fatalf("exec.LookPath(%s): %s", bin, err)
+		}
+		path = append(path, filepath.Dir(binPath))
 	}
-	cmd := exec.Command(abs)
-	cmd.Dir = src
-	cmd.Env = []string{
-		"PATH=" + os.Getenv("PATH"),
-		"GOROOT_BOOTSTRAP=" + *bootstrapGoroot,
-		"GOCACHE=" + *gocache,
+
+	cmd := exec.Cmd{
+		Path: "make.bash",
+		Env: []string{
+			fmt.Sprintf("CC=%s", *cc),
+			fmt.Sprintf("CXX=%s", *cxx),
+			fmt.Sprintf("CGO_CPPFLAGS=--sysroot=%s", *sysroot),
+			fmt.Sprintf("GOCACHE=%s", *gocache),
+			fmt.Sprintf("GOROOT_BOOTSTRAP=%s", *gorootBootstrap),
+			fmt.Sprintf("PATH=%s", strings.Join(path, ":")),
+		},
+		Dir:    filepath.Join(*goroot, "src"),
+		Stdout: os.Stdout,
+		Stderr: os.Stderr,
 	}
 	if tmp, ok := os.LookupEnv("TMPDIR"); ok {
-		cmd.Env = append(cmd.Env, "TMPDIR=" + tmp)
+		cmd.Env = append(cmd.Env, "TMPDIR="+tmp)
 	}
-	if out, err := cmd.CombinedOutput(); err != nil {
-		log.Fatalf("%s failed: %s\n%s", cmd.Args, err, out)
+	if err := cmd.Run(); err != nil {
+		log.Fatalf("%s failed: %s", cmd.Args, err)
 	}
 
 	var buf bytes.Buffer
@@ -63,24 +84,24 @@ func main() {
 		}
 		return nil
 	}); err != nil {
-		log.Fatal(err)
+		log.Fatalf("filepath.Walk(%s, _): %s", *goroot, err)
 	}
 
 	buf.WriteByte('\n')
 
 	if err := ioutil.WriteFile(*depfilePath, buf.Bytes(), os.ModePerm); err != nil {
-		log.Fatal(err)
+		log.Fatalf("ioutil.WriteFile(%s, _, os.ModePerm): %s", *depfilePath, err)
 	}
 
 	f, err := os.OpenFile(*stampPath, os.O_CREATE|os.O_TRUNC, os.ModePerm)
 	if err != nil {
-		log.Fatal(err)
+		log.Fatalf("os.OpenFile(%s, os.O_CREATE|os.O_TRUNC, os.ModePerm): %s", *stampPath, err)
 	}
 	if err := f.Close(); err != nil {
-		log.Fatal(err)
+		log.Fatalf("%s.Close(): %s", f.Name(), err)
 	}
 	now := time.Now()
 	if err := os.Chtimes(*stampPath, now, now); err != nil {
-		log.Fatal(err)
+		log.Fatalf("os.Chtimes(%[1]s, %[2]s, %[2]s): %[3]s", *stampPath, now, err)
 	}
 }
