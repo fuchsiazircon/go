@@ -19,6 +19,7 @@ import (
 
 var (
 	bootstrapGoroot = flag.String("bootstrap-goroot", "", "Path to go root used for bootstrap")
+	cc              = flag.String("cc", "", "Path to C compiler")
 	gocache         = flag.String("gocache", "", "Path to GOCACHE")
 	goroot          = flag.String("goroot", "", "Path to the output GOROOT")
 
@@ -30,21 +31,23 @@ func main() {
 	log.SetFlags(log.Lshortfile)
 	flag.Parse()
 
-	src := filepath.Join(*goroot, "src")
-
-	abs, err := filepath.Abs(filepath.Join(src, "make.bash"))
+	// make.bash uses uname, which we do not vendor.
+	unamePath, err := exec.LookPath("uname")
 	if err != nil {
 		log.Fatal(err)
 	}
-	cmd := exec.Command(abs)
-	cmd.Dir = src
-	cmd.Env = []string{
-		"PATH=" + os.Getenv("PATH"),
-		"GOROOT_BOOTSTRAP=" + *bootstrapGoroot,
-		"GOCACHE=" + *gocache,
+	cmd := exec.Cmd{
+		Path: "make.bash",
+		Env: []string{
+			"CC=" + *cc,
+			"PATH=" + filepath.Dir(unamePath),
+			"GOROOT_BOOTSTRAP=" + *bootstrapGoroot,
+			"GOCACHE=" + *gocache,
+		},
+		Dir: filepath.Join(*goroot, "src"),
 	}
 	if tmp, ok := os.LookupEnv("TMPDIR"); ok {
-		cmd.Env = append(cmd.Env, "TMPDIR=" + tmp)
+		cmd.Env = append(cmd.Env, "TMPDIR="+tmp)
 	}
 	if out, err := cmd.CombinedOutput(); err != nil {
 		log.Fatalf("%s failed: %s\n%s", cmd.Args, err, out)

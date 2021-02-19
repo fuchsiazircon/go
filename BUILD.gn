@@ -40,6 +40,8 @@ if (current_toolchain == target_toolchain) {
     args = [
       "-bootstrap-goroot",
       rebase_path("//prebuilt/third_party/go/${host_platform}"),
+      "-cc",
+      rebase_path("//prebuilt/third_party/clang/${host_platform}/bin/clang"),
       "-gocache",
       gocache_dir,
       "-goroot",
