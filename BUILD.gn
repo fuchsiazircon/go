@@ -2,11 +2,13 @@
 # Use of this source code is governed by a BSD-style license that can be
 # found in the LICENSE file.
 
+import("//build/config/clang/clang.gni")
+import("//build/config/sysroot.gni")
 import("//build/go/go_test.gni")
 import("//build/host.gni")
 import("//src/sys/build/components.gni")
 
-if (current_toolchain == target_toolchain) {
+if (is_host && current_toolchain == toolchain_variant.base) {
   _go_root = "$host_tools_dir/goroot"
 
   compiled_action("makeroot") {
@@ -17,14 +19,14 @@ if (current_toolchain == target_toolchain) {
 
     tool = "makeroot"
     args = [
-      "-source-goroot",
+      "--source-goroot",
       rebase_path(".", root_build_dir),
-      "-target-goroot",
+      "--target-goroot",
       rebase_path(_go_root, root_build_dir),
 
-      "-depfile",
+      "--depfile",
       rebase_path(depfile, root_build_dir),
-      "-stamp-file",
+      "--stamp-file",
       rebase_path(outputs[0], root_build_dir),
     ]
   }
@@ -38,23 +40,33 @@ if (current_toolchain == target_toolchain) {
 
     tool = "makefuchsia"
     args = [
-      "-bootstrap-goroot",
-      rebase_path("//prebuilt/third_party/go/${host_platform}"),
-      "-gocache",
+      "--cc",
+      rebase_path("${clang_prefix}/clang"),
+      "--cxx",
+      rebase_path("${clang_prefix}/clang++"),
+      "--gocache",
       gocache_dir,
-      "-goroot",
+      "--goroot",
       rebase_path(_go_root, root_build_dir),
+      "--goroot-bootstrap",
+      rebase_path("//prebuilt/third_party/go/${host_platform}"),
+      "--sysroot",
+      rebase_path(sysroot),
 
-      "-depfile",
+      "--depfile",
       rebase_path(depfile, root_build_dir),
-      "-stamp-file",
+      "--stamp-file",
       rebase_path(outputs[0], root_build_dir),
     ]
   }
 }
 
 group("go_runtime") {
-  public_deps = [ ":makefuchsia(${target_toolchain})" ]
+  if (is_host) {
+    public_deps = [ ":makefuchsia(${toolchain_variant.base})" ]
+  } else {
+    public_deps = [ ":$target_name(${host_toolchain})" ]
+  }
 }
 
 go_test("go_exec_test") {
