@@ -16,6 +16,24 @@
       "message": "CXXFLAGS as well?",
       "revId": "463b84c4f4e0e88d9d1ea8452b226bb72fd325d9",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a0754e67_33b32bc4",
+        "filename": "makefuchsia/makefuchsia.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 58,
+      "author": {
+        "id": 9195
+      },
+      "writtenOn": "2021-02-23T19:24:35Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "63c52e09_979b0516",
+      "revId": "463b84c4f4e0e88d9d1ea8452b226bb72fd325d9",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
     }
   ]
 }
