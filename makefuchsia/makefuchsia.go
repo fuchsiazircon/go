@@ -60,15 +60,13 @@ func main() {
 			fmt.Sprintf("GOROOT_BOOTSTRAP=%s", *gorootBootstrap),
 			fmt.Sprintf("PATH=%s", strings.Join(path, ":")),
 		},
-		Dir:    filepath.Join(*goroot, "src"),
-		Stdout: os.Stdout,
-		Stderr: os.Stderr,
+		Dir: filepath.Join(*goroot, "src"),
 	}
 	if tmp, ok := os.LookupEnv("TMPDIR"); ok {
 		cmd.Env = append(cmd.Env, "TMPDIR="+tmp)
 	}
-	if err := cmd.Run(); err != nil {
-		log.Fatalf("%s failed: %s", cmd.Args, err)
+	if out, err := cmd.CombinedOutput(); err != nil {
+		log.Fatalf("%s failed: %s:\n%s", cmd.Args, err, out)
 	}
 
 	var buf bytes.Buffer
