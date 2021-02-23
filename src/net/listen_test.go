@@ -701,6 +701,9 @@ func multicastRIBContains(ip IP) (bool, error) {
 
 // Issue 21856.
 func TestClosingListener(t *testing.T) {
+	if runtime.GOOS == "fuchsia" {
+		t.Skip("closing is asynchronous on Fuchsia")
+	}
 	ln, err := newLocalListener("tcp")
 	if err != nil {
 		t.Fatal(err)
