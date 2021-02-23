@@ -55,7 +55,10 @@ func main() {
 		Env: []string{
 			fmt.Sprintf("CC=%s", *cc),
 			fmt.Sprintf("CXX=%s", *cxx),
+			fmt.Sprintf("CGO_CFLAGS=--sysroot=%s", *sysroot),
 			fmt.Sprintf("CGO_CPPFLAGS=--sysroot=%s", *sysroot),
+			fmt.Sprintf("CGO_CXXFLAGS=--sysroot=%s", *sysroot),
+			fmt.Sprintf("CGO_LDFLAGS=--sysroot=%s", *sysroot),
 			fmt.Sprintf("GOCACHE=%s", *gocache),
 			fmt.Sprintf("GOROOT_BOOTSTRAP=%s", *gorootBootstrap),
 			fmt.Sprintf("PATH=%s", strings.Join(path, ":")),
