@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "63c52e09_979b0516",
+        "filename": "makefuchsia/makefuchsia.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 58,
+      "author": {
+        "id": 30935
+      },
+      "writtenOn": "2021-02-23T19:23:12Z",
+      "side": 1,
+      "message": "CXXFLAGS as well?",
+      "revId": "463b84c4f4e0e88d9d1ea8452b226bb72fd325d9",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    }
+  ]
+}
