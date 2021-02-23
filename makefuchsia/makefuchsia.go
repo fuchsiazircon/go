@@ -55,20 +55,20 @@ func main() {
 		Env: []string{
 			fmt.Sprintf("CC=%s", *cc),
 			fmt.Sprintf("CXX=%s", *cxx),
+			fmt.Sprintf("CGO_CFLAGS=--sysroot=%s", *sysroot),
 			fmt.Sprintf("CGO_CPPFLAGS=--sysroot=%s", *sysroot),
+			fmt.Sprintf("CGO_LDFLAGS=--sysroot=%s", *sysroot),
 			fmt.Sprintf("GOCACHE=%s", *gocache),
 			fmt.Sprintf("GOROOT_BOOTSTRAP=%s", *gorootBootstrap),
 			fmt.Sprintf("PATH=%s", strings.Join(path, ":")),
 		},
 		Dir:    filepath.Join(*goroot, "src"),
-		Stdout: os.Stdout,
-		Stderr: os.Stderr,
 	}
 	if tmp, ok := os.LookupEnv("TMPDIR"); ok {
 		cmd.Env = append(cmd.Env, "TMPDIR="+tmp)
 	}
-	if err := cmd.Run(); err != nil {
-		log.Fatalf("%s failed: %s", cmd.Args, err)
+	if out, err := cmd.CombinedOutput(); err != nil {
+		log.Fatalf("%s failed: %s\n%s", cmd.Args, err, out)
 	}
 
 	var buf bytes.Buffer
