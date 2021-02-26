@@ -745,6 +745,9 @@ func TestListenConfigControl(t *testing.T) {
 			if !testableNetwork(network) {
 				continue
 			}
+			if runtime.GOOS == "fuchsia" {
+				t.Skip("closing is asynchronous on Fuchsia")
+			}
 			ln, err := newLocalListener(network)
 			if err != nil {
 				t.Error(err)
