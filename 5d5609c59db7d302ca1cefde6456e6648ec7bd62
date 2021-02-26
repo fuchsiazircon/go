@@ -16,6 +16,24 @@
       "message": "Let\u0027s see what comes out from the discussion based on https://golang.org/cl/296409 to know if upstream refuses it or not. If they do we\u0027ll likely keep it the toolchain a bit more forked. I think the intree improvements are worth it.",
       "revId": "5d5609c59db7d302ca1cefde6456e6648ec7bd62",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "69ce75d8_e1d92066",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 30935
+      },
+      "writtenOn": "2021-02-26T17:51:11Z",
+      "side": 1,
+      "message": "Upstream is still figuring out what to do. Let\u0027s go ahead and land this and we\u0027ll pick up whatever upstream decides to do at a later stage.",
+      "parentUuid": "fc32deae_0205b648",
+      "revId": "5d5609c59db7d302ca1cefde6456e6648ec7bd62",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
     }
   ]
 }
