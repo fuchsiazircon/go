@@ -14,6 +14,10 @@ func handleClose(*zx.Handle) error {
 	return nil
 }
 
+func handleReplace(handle zx.Handle, rights zx.Rights) (zx.Handle, error) {
+	return handle, nil
+}
+
 func channelClose(*zx.Channel) error {
 	return nil
 }
