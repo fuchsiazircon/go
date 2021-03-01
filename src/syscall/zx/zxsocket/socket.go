@@ -26,6 +26,7 @@ import (
 const (
 	SignalIncoming          = zx.SignalUser0
 	SignalOutgoing          = zx.SignalUser1
+	SignalError             = zx.SignalUser2
 	SignalConnected         = zx.SignalUser3
 	SignalShutdownRead      = zx.SignalUser4
 	SignalShutdownWrite     = zx.SignalUser5
@@ -331,7 +332,7 @@ func (s *DatagramSocket) recvMsg(dataLen uint32) (net.SocketAddress, []byte, err
 				continue
 			}
 			if obs&(SignalShutdownRead|zx.SignalEpairPeerClosed) != 0 {
-				return net.SocketAddress{}, nil, &zx.Error{Status: zx.ErrPeerClosed, Text: "zxsocket.DatagramSocket.RendMsg"}
+				return net.SocketAddress{}, nil, &zx.Error{Status: zx.ErrPeerClosed, Text: "zxsocket.DatagramSocket.RecvMsg"}
 			}
 			panic("unreachable")
 
