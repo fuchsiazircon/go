@@ -26,6 +26,7 @@ import (
 const (
 	SignalIncoming          = zx.SignalUser0
 	SignalOutgoing          = zx.SignalUser1
+	SignalError             = zx.SignalUser2
 	SignalConnected         = zx.SignalUser3
 	SignalShutdownRead      = zx.SignalUser4
 	SignalShutdownWrite     = zx.SignalUser5
