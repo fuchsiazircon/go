@@ -130,7 +130,7 @@ func (ex decodeSuccessCase) check(t *testing.T) {
 				handleClose(&handleInfo.Handle)
 			}
 		})
-		defer handlePanic(t)
+		//defer handlePanic(t)
 		nbActual, nhActual, output, err := decode(ex.context, reflect.TypeOf(ex.input), ex.bytes, ex.handleInfos)
 		if err != nil {
 			t.Fatalf("failed: %s", err)
@@ -246,12 +246,17 @@ func handlePanic(t *testing.T) {
 	}
 }
 
+type handleDef struct {
+	subtype zx.ObjectType
+	rights  zx.Rights
+}
+
 // createHandles returns a list handles where subtype of result[i] == subtypes[i]
-func createHandles(subtypes []zx.ObjectType) []zx.Handle {
+func createHandles(defs []handleDef) []zx.Handle {
 	// calculate the number of handles of each subtype that is needed
 	handleCounts := make(map[zx.ObjectType]int)
-	for _, subtype := range subtypes {
-		handleCounts[subtype]++
+	for _, def := range defs {
+		handleCounts[def.subtype]++
 	}
 
 	// batch create the handles for each subtype. this makes it possible to
@@ -269,10 +274,16 @@ func createHandles(subtypes []zx.ObjectType) []zx.Handle {
 	}
 
 	// rearrange the created handles into the order specified by the input
-	result := make([]zx.Handle, len(subtypes))
-	for i, subtype := range subtypes {
+	result := make([]zx.Handle, len(defs))
+	for i, def := range defs {
+		subtype := def.subtype
 		handleCounts[subtype]--
-		result[i] = handles[subtype][handleCounts[subtype]]
+		var err error
+		handle := handles[subtype][handleCounts[subtype]]
+		result[i], err = handleReplace(handle, def.rights)
+		if err != nil {
+			panic(fmt.Sprintf("Error in handle replace: %v", err))
+		}
 	}
 	return result
 }

@@ -15,8 +15,10 @@ func handleClose(*zx.Handle) error {
 	return nil
 }
 
-func handleReplace(zx.Handle, zx.Rights) (zx.Handle, error) {
-	panic("handle replace only supported on fuchsia")
+func handleReplace(handle zx.Handle, rights zx.Rights) (zx.Handle, error) {
+	// The conformance tests use simulated handles on host, so this
+	// can't panic. Instead, return an invalid handle.
+	return zx.HandleInvalid, nil
 }
 
 func newChannel(uint32) (zx.Channel, zx.Channel, error) {
