@@ -7,6 +7,7 @@ package fidl_test
 import "syscall/zx"
 
 var handleClose = (*zx.Handle).Close
+var handleReplace = (zx.Handle).Replace
 var channelClose = (*zx.Channel).Close
 var newChannel = zx.NewChannel
 var newEvent = zx.NewEvent
