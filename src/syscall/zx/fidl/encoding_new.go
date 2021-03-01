@@ -516,7 +516,7 @@ func containsHandleType(typ reflect.Type) bool {
 	if isHandleType(typ) {
 		return true
 	}
-	if typ.Kind() == reflect.Slice || typ.Kind() == reflect.Ptr {
+	if typ.Kind() == reflect.Slice || typ.Kind() == reflect.Array || typ.Kind() == reflect.Ptr {
 		return containsHandleType(typ.Elem())
 	}
 	return false
@@ -2619,6 +2619,10 @@ func (m *mHandle) unmarshal(ctx MarshalerContext, in *decoder, offset int, depth
 		handleInfo := in.handleInfos[0]
 		in.handleInfos = in.handleInfos[1:]
 
+		if m.subtype != zx.ObjectTypeNone && m.subtype != handleInfo.Type {
+			return newExpectError(ErrIncorrectHandleType, m.subtype, handleInfo.Type)
+		}
+
 		if !m.requiredRightsArePresent(handleInfo.Rights) {
 			return newExpectError(ErrMissingRequiredHandleRights, m.rights, handleInfo.Rights)
 		}
@@ -2630,10 +2634,6 @@ func (m *mHandle) unmarshal(ctx MarshalerContext, in *decoder, offset int, depth
 			if err != nil {
 				return newValueError(ErrUnableToReduceHandleRights, handle)
 			}
-		}
-
-		if m.subtype != zx.ObjectTypeNone && m.subtype != handleInfo.Type {
-			return newExpectError(ErrIncorrectHandleType, m.subtype, handleInfo.Type)
 		}
 
 		v.SetUint32(uint32(handle))
