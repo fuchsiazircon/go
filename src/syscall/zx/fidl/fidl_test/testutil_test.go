@@ -52,10 +52,11 @@ func decode(context fidl.MarshalerContext, typ reflect.Type, b []byte, hi []zx.H
 }
 
 type encodeSuccessCase struct {
-	name        string
-	context     fidl.MarshalerContext
-	input       fidl.Message
-	bytes       []byte
+	name    string
+	context fidl.MarshalerContext
+	input   fidl.Message
+	bytes   []byte
+	// TODO(bprosnitz) This is misnamed and typed.
 	handleInfos []zx.HandleInfo
 	// TODO(fxbug.dev/41920): implement handle rights in GIDL
 	// This parameter is used so that encodeSuccessCases generated from GIDL
@@ -88,24 +89,13 @@ func (ex encodeSuccessCase) check(t *testing.T) {
 			if len(hi) != 0 {
 				t.Fatalf("no handles expected, got %d", len(hi))
 			}
+		} else if len(ex.handleInfos) != len(hi) {
+			t.Fatalf("expected %d handles, but encode outputed %d handles", len(ex.handleInfos), len(hi))
 		} else {
-			if !ex.checkRights && len(ex.handleInfos) == len(hi) {
-				for i := range ex.handleInfos {
-					// If the `hi` type is None, the handle is untyped (defined
-					// like `handle h;` in fidl). In GIDL, the `ex` type is
-					// never None because it reflects the handle's concrete
-					// subtype. Since untyped handles are compatible with all
-					// subtypes, we change the `ex` type to None to force the
-					// equality check below to pass.
-					if hi[i].Type == zx.ObjectTypeNone {
-						ex.handleInfos[i].Type = zx.ObjectTypeNone
-					}
-					ex.handleInfos[i].Rights = zx.RightNone
-					hi[i].Rights = zx.RightNone
+			if ex.checkRights {
+				if !reflect.DeepEqual(ex.handleInfos, hi) {
+					t.Errorf("expected %v, got %v", ex.handleInfos, hi)
 				}
-			}
-			if !reflect.DeepEqual(ex.handleInfos, hi) {
-				t.Errorf("expected %v, got %v", ex.handleInfos, hi)
 			}
 		}
 	})
@@ -149,10 +139,11 @@ func (ex decodeSuccessCase) check(t *testing.T) {
 
 // Represents a success case where both encode and decode should succeed.
 type successCase struct {
-	name        string
-	context     fidl.MarshalerContext
-	input       fidl.Message
-	bytes       []byte
+	name    string
+	context fidl.MarshalerContext
+	input   fidl.Message
+	bytes   []byte
+	// TODO(bprosnitz) This is misnamed and typed.
 	handleInfos []zx.HandleInfo
 	checkRights bool
 }
@@ -246,7 +237,12 @@ func handlePanic(t *testing.T) {
 	}
 }
 
-// createHandles returns a list handles where subtype of result[i] == subtypes[i]
+type handleDef struct {
+	subtype zx.ObjectType
+	rights  zx.Rights
+}
+
+// TODO(bprosnitz) Remove this after migrating to createHandlesFromHandleDef.
 func createHandles(subtypes []zx.ObjectType) []zx.Handle {
 	// calculate the number of handles of each subtype that is needed
 	handleCounts := make(map[zx.ObjectType]int)
@@ -273,6 +269,43 @@ func createHandles(subtypes []zx.ObjectType) []zx.Handle {
 	for i, subtype := range subtypes {
 		handleCounts[subtype]--
 		result[i] = handles[subtype][handleCounts[subtype]]
+	}
+	return result
+}
+
+// createHandlesFromHandleDef returns a list handles where subtype of result[i] == subtypes[i]
+func createHandlesFromHandleDef(defs []handleDef) []zx.Handle {
+	// calculate the number of handles of each subtype that is needed
+	handleCounts := make(map[zx.ObjectType]int)
+	for _, def := range defs {
+		handleCounts[def.subtype]++
+	}
+
+	// batch create the handles for each subtype. this makes it possible to
+	// use both handles of a pair whenever possible
+	handles := make(map[zx.ObjectType][]zx.Handle)
+	for subtype, count := range handleCounts {
+		switch subtype {
+		case zx.ObjectTypeChannel:
+			handles[subtype] = makeChannels(count)
+		case zx.ObjectTypeEvent:
+			handles[subtype] = makeEvents(count)
+		default:
+			panic(fmt.Sprintf("Unsupported handle subtype %d", subtype))
+		}
+	}
+
+	// rearrange the created handles into the order specified by the input
+	result := make([]zx.Handle, len(defs))
+	for i, def := range defs {
+		subtype := def.subtype
+		handleCounts[subtype]--
+		var err error
+		handle := handles[subtype][handleCounts[subtype]]
+		result[i], err = handleReplace(handle, def.rights)
+		if err != nil {
+			panic(fmt.Sprintf("Error in handle replace: %v", err))
+		}
 	}
 	return result
 }
