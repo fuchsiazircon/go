@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "65646f4e_e7aab1be",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 51914
+      },
+      "writtenOn": "2021-03-02T23:08:56Z",
+      "side": 1,
+      "message": "This is used in http://fxrev.dev/494320",
+      "revId": "368f0d6d3cdc8b183482d12bdeee420c3bfced00",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    }
+  ]
+}
