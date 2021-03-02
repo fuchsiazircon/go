@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "212be146_5b4b8acb",
+        "filename": "src/syscall/zx/fidl/fidl_test/testutil_test.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 109,
+      "author": {
+        "id": 45797
+      },
+      "writtenOn": "2021-03-02T19:14:15Z",
+      "side": 1,
+      "message": "It is? I thought:\n\n    encode_success: object -\u003e (bytes, handle dispositions)\n                    disposition type+rights should match FIDL\n\n    decode_success: (bytes, handle infos) -\u003e object\n                    handles embedded in object should be restricted to FIDL\n\n    success:        object \u003c-\u003e (bytes, handles)\n                    encode: do not check dispositions type+rights\n                    decode: use type+rights from handle_defs\n                    hence use infos not dispositions\n\nIf that\u0027s right, I would expect:\n\n    encodeSuccessCase: []zx.HandleInfo -\u003e []zx.HandleDisposition (add TODO comment)\n    decodeSuccessCase: []zx.HandleInfo (leave as is, no comment)\n    successCase:       []zx.HandleInfo (leave as is, no comment)",
+      "range": {
+        "startLine": 108,
+        "startChar": 1,
+        "endLine": 109,
+        "endChar": 28
+      },
+      "revId": "8bf0a89cee8d8972f09b87319a92ef7926cd1994",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "349f969c_95144c7a",
+        "filename": "src/syscall/zx/fidl/fidl_test/testutil_test.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 276,
+      "author": {
+        "id": 45797
+      },
+      "writtenOn": "2021-03-02T19:14:15Z",
+      "side": 1,
+      "message": "comment is from the old function",
+      "range": {
+        "startLine": 276,
+        "startChar": 3,
+        "endLine": 276,
+        "endChar": 81
+      },
+      "revId": "8bf0a89cee8d8972f09b87319a92ef7926cd1994",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    }
+  ]
+}
