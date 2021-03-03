@@ -24,6 +24,30 @@
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "1f8e19d4_1856fdd5",
+        "filename": "src/syscall/zx/fidl/fidl_test/testutil_test.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 109,
+      "author": {
+        "id": 5100
+      },
+      "writtenOn": "2021-03-03T12:51:58Z",
+      "side": 1,
+      "message": "You are right. I also change the comment to say it is misnamed and typed rather than it should necessarily change to handle dispositions. For instance, for successCase it is weird to have an identical handleInfo and handleDisposition on the object.",
+      "parentUuid": "212be146_5b4b8acb",
+      "range": {
+        "startLine": 108,
+        "startChar": 1,
+        "endLine": 109,
+        "endChar": 28
+      },
+      "revId": "8bf0a89cee8d8972f09b87319a92ef7926cd1994",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "349f969c_95144c7a",
@@ -37,6 +61,30 @@
       "writtenOn": "2021-03-02T19:14:15Z",
       "side": 1,
       "message": "comment is from the old function",
+      "range": {
+        "startLine": 276,
+        "startChar": 3,
+        "endLine": 276,
+        "endChar": 81
+      },
+      "revId": "8bf0a89cee8d8972f09b87319a92ef7926cd1994",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "cec7dd8e_9677f5fb",
+        "filename": "src/syscall/zx/fidl/fidl_test/testutil_test.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 276,
+      "author": {
+        "id": 5100
+      },
+      "writtenOn": "2021-03-03T12:51:58Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "349f969c_95144c7a",
       "range": {
         "startLine": 276,
         "startChar": 3,
