@@ -17,7 +17,7 @@ import (
 	"unsafe"
 )
 
-type strictness bool
+type strictness bool 
 
 const (
 	isFlexible strictness = false
