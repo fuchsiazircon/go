@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3c1b4c2c_1d04d2d1",
+        "filename": "src/syscall/zx/fidl/fidl_test/testutil_test.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 136,
+      "author": {
+        "id": 45797
+      },
+      "writtenOn": "2021-03-04T18:50:43Z",
+      "side": 1,
+      "message": "Can you delete this comment?\n\nI feel like infos makes most sense for successCase, since it generates both encode \u0026 decode, but only checks type and rights on decode (and decodeSuccessCase uses infos).",
+      "range": {
+        "startLine": 136,
+        "startChar": 1,
+        "endLine": 136,
+        "endChar": 47
+      },
+      "revId": "2659715ab425efd5083db71fa0e40018a5ebbeb9",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    }
+  ]
+}
