@@ -24,7 +24,7 @@ func makeDefault(typ reflect.Type) fidl.Message {
 // Note: fidl.Marshal uses the provided buffers to encode and works positionally to allow
 // repeated encoding in the same buffer. This function doesn't do that and always starts
 // with an empty buffer so tests do not cover the repeated encoding cases.
-func encode(context fidl.MarshalerContext, input fidl.Message) ([]byte, []zx.HandleInfo, error) {
+func encode(context fidl.MarshalerContext, input fidl.Message) ([]byte, []zx.HandleDisposition, error) {
 	var respb [zx.ChannelMaxMessageBytes]byte
 	for i := range respb {
 		respb[i] = 0xaa
@@ -34,15 +34,7 @@ func encode(context fidl.MarshalerContext, input fidl.Message) ([]byte, []zx.Han
 	if err != nil {
 		return nil, nil, err
 	}
-	var resphi [zx.ChannelMaxMessageHandles]zx.HandleInfo
-	for i := 0; i < nh; i++ {
-		resphi[i] = zx.HandleInfo{
-			Handle: resphd[i].Handle,
-			Rights: resphd[i].Rights,
-			Type:   resphd[i].Type,
-		}
-	}
-	return respb[:nb], resphi[:nh], nil
+	return respb[:nb], resphd[:nh], nil
 }
 
 func decode(context fidl.MarshalerContext, typ reflect.Type, b []byte, hi []zx.HandleInfo) (nb int, nh int, msg fidl.Message, err error) {
@@ -56,9 +48,9 @@ type encodeSuccessCase struct {
 	context fidl.MarshalerContext
 	input   fidl.Message
 	bytes   []byte
-	// TODO(bprosnitz) This is misnamed and typed.
-	handleInfos []zx.HandleInfo
-	// TODO(fxbug.dev/41920): implement handle rights in GIDL
+	// TODO(bprosnitz) Remove this and use handle dispositions.
+	handleInfos        []zx.HandleInfo
+	handleDispositions []zx.HandleDisposition
 	// This parameter is used so that encodeSuccessCases generated from GIDL
 	// ignore handle rights, but manual test cases can still opt to check them.
 	// Setting it to true also enables stricter checking of the subtype (see
@@ -68,33 +60,46 @@ type encodeSuccessCase struct {
 
 func (ex encodeSuccessCase) check(t *testing.T) {
 	t.Run(ex.name+" encode", func(t *testing.T) {
+		if len(ex.handleDispositions) > 0 && len(ex.handleInfos) > 0 {
+			t.Fatalf("only one of HandleDispositions or HandleInfos should be set")
+		}
+		handleDispositions := ex.handleDispositions
+		for _, handleInfo := range ex.handleInfos {
+			handleDispositions = append(handleDispositions, zx.HandleDisposition{
+				Operation: zx.HandleOpMove,
+				Handle:    handleInfo.Handle,
+				Type:      handleInfo.Type,
+				Rights:    handleInfo.Rights,
+				Result:    zx.ErrOk,
+			})
+		}
 		t.Cleanup(func() {
 			if t.Failed() {
 				// encoding failed, so we assume it closed the handles as expected.
 				return
 			}
-			for _, handleInfo := range ex.handleInfos {
-				handleClose(&handleInfo.Handle)
+			for _, HandleDisposition := range handleDispositions {
+				handleClose(&HandleDisposition.Handle)
 			}
 		})
 		defer handlePanic(t)
-		b, hi, err := encode(ex.context, ex.input)
+		b, hd, err := encode(ex.context, ex.input)
 		if err != nil {
 			t.Fatalf("failed: %s", err)
 		}
 		if !bytes.Equal(ex.bytes, b) {
 			t.Fatalf("expected %x, got %x", ex.bytes, b)
 		}
-		if len(ex.handleInfos) == 0 {
-			if len(hi) != 0 {
-				t.Fatalf("no handles expected, got %d", len(hi))
+		if len(handleDispositions) == 0 {
+			if len(hd) != 0 {
+				t.Fatalf("no handles expected, got %d", len(hd))
 			}
-		} else if len(ex.handleInfos) != len(hi) {
-			t.Fatalf("expected %d handles, but encode outputed %d handles", len(ex.handleInfos), len(hi))
+		} else if len(handleDispositions) != len(hd) {
+			t.Fatalf("expected %d handles, but encode outputed %d handles", len(handleDispositions), len(hd))
 		} else {
 			if ex.checkRights {
-				if !reflect.DeepEqual(ex.handleInfos, hi) {
-					t.Errorf("expected %v, got %v", ex.handleInfos, hi)
+				if !reflect.DeepEqual(handleDispositions, hd) {
+					t.Errorf("expected %v, got %v", handleDispositions, hd)
 				}
 			}
 		}
@@ -240,37 +245,6 @@ func handlePanic(t *testing.T) {
 type handleDef struct {
 	subtype zx.ObjectType
 	rights  zx.Rights
-}
-
-// TODO(bprosnitz) Remove this after migrating to createHandlesFromHandleDef.
-func createHandles(subtypes []zx.ObjectType) []zx.Handle {
-	// calculate the number of handles of each subtype that is needed
-	handleCounts := make(map[zx.ObjectType]int)
-	for _, subtype := range subtypes {
-		handleCounts[subtype]++
-	}
-
-	// batch create the handles for each subtype. this makes it possible to
-	// use both handles of a pair whenever possible
-	handles := make(map[zx.ObjectType][]zx.Handle)
-	for subtype, count := range handleCounts {
-		switch subtype {
-		case zx.ObjectTypeChannel:
-			handles[subtype] = makeChannels(count)
-		case zx.ObjectTypeEvent:
-			handles[subtype] = makeEvents(count)
-		default:
-			panic(fmt.Sprintf("Unsupported handle subtype %d", subtype))
-		}
-	}
-
-	// rearrange the created handles into the order specified by the input
-	result := make([]zx.Handle, len(subtypes))
-	for i, subtype := range subtypes {
-		handleCounts[subtype]--
-		result[i] = handles[subtype][handleCounts[subtype]]
-	}
-	return result
 }
 
 // createHandlesFromHandleDef returns a list handles where subtype of result[i] == subtypes[i]
