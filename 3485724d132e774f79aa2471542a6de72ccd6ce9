@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7bf177e7_459aa2bb",
+        "filename": "src/syscall/zx/fidl/fidl_test/testutil_test.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 81,
+      "author": {
+        "id": 45797
+      },
+      "writtenOn": "2021-03-04T18:46:18Z",
+      "side": 1,
+      "message": "nit: local vars usually not capitalized in Go? How about just \"hd\"?",
+      "range": {
+        "startLine": 81,
+        "startChar": 10,
+        "endLine": 81,
+        "endChar": 27
+      },
+      "revId": "3485724d132e774f79aa2471542a6de72ccd6ce9",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    }
+  ]
+}
