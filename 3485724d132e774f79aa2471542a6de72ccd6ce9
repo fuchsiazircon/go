@@ -22,6 +22,30 @@
       },
       "revId": "3485724d132e774f79aa2471542a6de72ccd6ce9",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "25b318c3_de922e25",
+        "filename": "src/syscall/zx/fidl/fidl_test/testutil_test.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 81,
+      "author": {
+        "id": 5100
+      },
+      "writtenOn": "2021-03-04T18:54:02Z",
+      "side": 1,
+      "message": "I think you are right, but given that I sent out a CL to remove this variable prefer to minimize changes if that is ok.",
+      "parentUuid": "7bf177e7_459aa2bb",
+      "range": {
+        "startLine": 81,
+        "startChar": 10,
+        "endLine": 81,
+        "endChar": 27
+      },
+      "revId": "3485724d132e774f79aa2471542a6de72ccd6ce9",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
     }
   ]
 }
