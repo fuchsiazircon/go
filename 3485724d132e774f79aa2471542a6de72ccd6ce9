@@ -46,6 +46,30 @@
       },
       "revId": "3485724d132e774f79aa2471542a6de72ccd6ce9",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1cffae1d_419524cc",
+        "filename": "src/syscall/zx/fidl/fidl_test/testutil_test.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 81,
+      "author": {
+        "id": 45797
+      },
+      "writtenOn": "2021-03-04T19:19:35Z",
+      "side": 1,
+      "message": "It looks like it\u0027s still there in part 3? https://fuchsia-review.googlesource.com/c/third_party/go/+/495919/1/src/syscall/zx/fidl/fidl_test/testutil_test.go#66\n\nBut yeah no need to change this at the bottom of the stack.",
+      "parentUuid": "25b318c3_de922e25",
+      "range": {
+        "startLine": 81,
+        "startChar": 10,
+        "endLine": 81,
+        "endChar": 27
+      },
+      "revId": "3485724d132e774f79aa2471542a6de72ccd6ce9",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
     }
   ]
 }
