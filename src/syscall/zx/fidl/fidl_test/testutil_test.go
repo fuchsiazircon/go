@@ -44,12 +44,10 @@ func decode(context fidl.MarshalerContext, typ reflect.Type, b []byte, hi []zx.H
 }
 
 type encodeSuccessCase struct {
-	name    string
-	context fidl.MarshalerContext
-	input   fidl.Message
-	bytes   []byte
-	// TODO(bprosnitz) Remove this and use handle dispositions.
-	handleInfos        []zx.HandleInfo
+	name               string
+	context            fidl.MarshalerContext
+	input              fidl.Message
+	bytes              []byte
 	handleDispositions []zx.HandleDisposition
 	// This parameter is used so that encodeSuccessCases generated from GIDL
 	// ignore handle rights, but manual test cases can still opt to check them.
@@ -60,25 +58,12 @@ type encodeSuccessCase struct {
 
 func (ex encodeSuccessCase) check(t *testing.T) {
 	t.Run(ex.name+" encode", func(t *testing.T) {
-		if len(ex.handleDispositions) > 0 && len(ex.handleInfos) > 0 {
-			t.Fatalf("only one of HandleDispositions or HandleInfos should be set")
-		}
-		handleDispositions := ex.handleDispositions
-		for _, handleInfo := range ex.handleInfos {
-			handleDispositions = append(handleDispositions, zx.HandleDisposition{
-				Operation: zx.HandleOpMove,
-				Handle:    handleInfo.Handle,
-				Type:      handleInfo.Type,
-				Rights:    handleInfo.Rights,
-				Result:    zx.ErrOk,
-			})
-		}
 		t.Cleanup(func() {
 			if t.Failed() {
 				// encoding failed, so we assume it closed the handles as expected.
 				return
 			}
-			for _, HandleDisposition := range handleDispositions {
+			for _, HandleDisposition := range ex.handleDispositions {
 				handleClose(&HandleDisposition.Handle)
 			}
 		})
@@ -90,16 +75,16 @@ func (ex encodeSuccessCase) check(t *testing.T) {
 		if !bytes.Equal(ex.bytes, b) {
 			t.Fatalf("expected %x, got %x", ex.bytes, b)
 		}
-		if len(handleDispositions) == 0 {
+		if len(ex.handleDispositions) == 0 {
 			if len(hd) != 0 {
 				t.Fatalf("no handles expected, got %d", len(hd))
 			}
-		} else if len(handleDispositions) != len(hd) {
-			t.Fatalf("expected %d handles, but encode outputed %d handles", len(handleDispositions), len(hd))
+		} else if len(ex.handleDispositions) != len(hd) {
+			t.Fatalf("expected %d handles, but encode outputed %d handles", len(ex.handleDispositions), len(hd))
 		} else {
 			if ex.checkRights {
-				if !reflect.DeepEqual(handleDispositions, hd) {
-					t.Errorf("expected %v, got %v", handleDispositions, hd)
+				if !reflect.DeepEqual(ex.handleDispositions, hd) {
+					t.Errorf("expected %v, got %v", ex.handleDispositions, hd)
 				}
 			}
 		}
@@ -154,13 +139,23 @@ type successCase struct {
 }
 
 func (ex successCase) check(t *testing.T) {
+	var handleDispositions []zx.HandleDisposition
+	for _, handleInfo := range ex.handleInfos {
+		handleDispositions = append(handleDispositions, zx.HandleDisposition{
+			Operation: zx.HandleOpMove,
+			Handle:    handleInfo.Handle,
+			Type:      handleInfo.Type,
+			Rights:    handleInfo.Rights,
+			Result:    zx.ErrOk,
+		})
+	}
 	encodeSuccessCase{
-		name:        ex.name,
-		context:     ex.context,
-		input:       ex.input,
-		bytes:       ex.bytes,
-		handleInfos: ex.handleInfos,
-		checkRights: ex.checkRights,
+		name:               ex.name,
+		context:            ex.context,
+		input:              ex.input,
+		bytes:              ex.bytes,
+		handleDispositions: handleDispositions,
+		checkRights:        ex.checkRights,
 	}.check(t)
 	decodeSuccessCase{
 		name:        ex.name,
