@@ -2632,7 +2632,8 @@ func (m *mHandle) unmarshal(ctx MarshalerContext, in *decoder, offset int, depth
 		handle := handleInfo.Handle
 		reducedRights := m.filterOutUnspecifiedRights(handleInfo.Rights)
 		if handleInfo.Rights != reducedRights {
-			handle, err := handleReplace(handle, reducedRights)
+			var err error
+			handle, err = handleReplace(handle, reducedRights)
 			if err != nil {
 				handleClose(&handleInfo.Handle)
 				return newValueError(ErrUnableToReduceHandleRights, handle)
