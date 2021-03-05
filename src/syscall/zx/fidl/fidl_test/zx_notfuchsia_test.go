@@ -6,7 +6,10 @@
 
 package fidl_test
 
-import "syscall/zx"
+import (
+	"fmt"
+	"syscall/zx"
+)
 
 var handleCounter = 0
 
@@ -37,4 +40,11 @@ func isHandleValid(handle *zx.Handle) bool {
 func nextHandle() zx.Handle {
 	handleCounter++
 	return zx.Handle(handleCounter)
+}
+
+func handleEquals(h1, h2 zx.Handle) error {
+	if h1 != h2 {
+		return fmt.Errorf("handle mismatch %d != %d", h1, h2)
+	}
+	return nil
 }
