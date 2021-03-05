@@ -38,3 +38,10 @@ func nextHandle() zx.Handle {
 	handleCounter++
 	return zx.Handle(handleCounter)
 }
+
+func handleEquals(h1, h2 zx.Handle) error {
+	if h1 != h2 {
+		return fmt.Errorf("handle mismatch %d != %d", h1, h2)
+	}
+	return nil
+}
