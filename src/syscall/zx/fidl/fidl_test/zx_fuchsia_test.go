@@ -4,7 +4,10 @@
 
 package fidl_test
 
-import "syscall/zx"
+import (
+	"fmt"
+	"syscall/zx"
+)
 
 var handleClose = (*zx.Handle).Close
 var handleReplace = (zx.Handle).Replace
@@ -12,3 +15,24 @@ var channelClose = (*zx.Channel).Close
 var newChannel = zx.NewChannel
 var newEvent = zx.NewEvent
 var isHandleValid = (*zx.Handle).GetInfoHandleValid
+
+func handleEquals(h1, h2 zx.Handle) error {
+	info1, err := h1.GetInfoHandleBasic()
+	if err != nil {
+		return fmt.Errorf("error getting info for handle %d: %v", h1, err)
+	}
+	info2, err := h2.GetInfoHandleBasic()
+	if err != nil {
+		return fmt.Errorf("error getting info for handle %d: %v", h2, err)
+	}
+	if info1.Koid != info2.Koid {
+		return fmt.Errorf("handle koid mismatch: %d vs %d", info1.Koid, info2.Koid)
+	}
+	if info1.Type != info2.Type {
+		return fmt.Errorf("handle rights mismatch: %d vs %d", info1.Type, info2.Type)
+	}
+	if info1.Rights != info2.Rights {
+		return fmt.Errorf("handle rights mismatch: %d vs %d", info1.Rights, info2.Rights)
+	}
+	return nil
+}
