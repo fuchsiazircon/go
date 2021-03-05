@@ -4,7 +4,9 @@
 
 package fidl_test
 
-import "syscall/zx"
+import (
+	"syscall/zx"
+)
 
 var handleClose = (*zx.Handle).Close
 var handleReplace = (zx.Handle).Replace

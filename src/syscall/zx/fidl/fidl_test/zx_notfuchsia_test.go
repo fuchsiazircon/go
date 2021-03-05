@@ -6,7 +6,9 @@
 
 package fidl_test
 
-import "syscall/zx"
+import (
+	"syscall/zx"
+)
 
 var handleCounter = 0
 
