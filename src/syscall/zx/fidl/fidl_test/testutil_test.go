@@ -115,8 +115,8 @@ func (ex decodeSuccessCase) check(t *testing.T) {
 		if err != nil {
 			t.Fatalf("failed: %s", err)
 		}
-		if !reflect.DeepEqual(ex.input, output) {
-			t.Fatalf("expected: %v, got: %v", ex.input, output)
+		if err := decodedValueDeepEquals(ex.input, output); err != nil {
+			t.Fatalf("expected: %v, got: %v, reason: %v", ex.input, output, err)
 		}
 		if len(ex.bytes) != nbActual {
 			t.Fatalf("num bytes, expected: %d, got: %d", len(ex.bytes), nbActual)
