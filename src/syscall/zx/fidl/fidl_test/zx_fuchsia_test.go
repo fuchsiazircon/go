@@ -17,6 +17,15 @@ var newEvent = zx.NewEvent
 var isHandleValid = (*zx.Handle).GetInfoHandleValid
 
 func handleEquals(h1, h2 zx.Handle) error {
+	if h1 == zx.HandleInvalid {
+		if h2 == zx.HandleInvalid {
+			return nil
+		}
+		return fmt.Errorf("first handle was invalid but second wasn't")
+	}
+	if h2 == zx.HandleInvalid {
+		return fmt.Errorf("first handle was valid but second wasn't")
+	}
 	info1, err := h1.GetInfoHandleBasic()
 	if err != nil {
 		return fmt.Errorf("error getting info for handle %d: %v", h1, err)

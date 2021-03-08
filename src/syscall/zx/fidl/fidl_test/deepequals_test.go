@@ -108,10 +108,12 @@ func getHandlesForDeepEquals(v1, v2 reflect.Value) (zx.Handle, zx.Handle, bool) 
 	if v1.Type() == handleType {
 		return v1.Interface().(zx.Handle), v2.Interface().(zx.Handle), true
 	} else {
-		if m, ok := v1.Type().MethodByName("Handle"); ok {
-			if m.Type.NumIn() == 0 && m.Type.NumOut() == 1 && m.Type.Out(0) == reflect.PtrTo(handleType) {
-				hv1 := v1.MethodByName("Handle").Call(nil)[0].Elem()
-				hv2 := v2.MethodByName("Handle").Call(nil)[0].Elem()
+		typPtr := reflect.PtrTo(v1.Type())
+		if m, ok := typPtr.MethodByName("Handle"); ok {
+			if m.Type.NumIn() == 1 && m.Type.In(0) == typPtr &&
+				m.Type.NumOut() == 1 && m.Type.Out(0) == reflect.PtrTo(handleType) {
+				hv1 := m.Func.Call([]reflect.Value{v1.Addr()})[0].Elem()
+				hv2 := m.Func.Call([]reflect.Value{v2.Addr()})[0].Elem()
 				return hv1.Interface().(zx.Handle), hv2.Interface().(zx.Handle), true
 			}
 		}
