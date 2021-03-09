@@ -159,8 +159,11 @@ type Stat_t struct {
 }
 
 func Getpid() (pid int) {
-	// TODO: is ProcHandle process-wide or OS-wide?
-	return int(zx.ProcHandle)
+	var info zx.InfoHandleBasic
+	if err := zx.ProcHandle.GetInfo(zx.ObjectInfoHandleBasic, unsafe.Pointer(&info), uint(unsafe.Sizeof(info))); err != nil {
+		panic(err)
+	}
+	return int(info.Koid)
 }
 
 func Getppid() (ppid int) {
