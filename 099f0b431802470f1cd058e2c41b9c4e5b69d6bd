@@ -1,0 +1,61 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "74dbf659_460150e6",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 13
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 30935
+      },
+      "writtenOn": "2021-03-09T01:14:07Z",
+      "side": 1,
+      "message": "Bummer you can\u0027t have external dependencies here; go-cmp would have made this utility function logic much simpler :(",
+      "revId": "099f0b431802470f1cd058e2c41b9c4e5b69d6bd",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "218c06b3_81eb79e5",
+        "filename": "src/syscall/zx/fidl/fidl_test/deepequals_test.go",
+        "patchSetId": 13
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 30935
+      },
+      "writtenOn": "2021-03-09T01:14:07Z",
+      "side": 1,
+      "message": "same comment here, it would be good to avoid %v when possible.",
+      "revId": "099f0b431802470f1cd058e2c41b9c4e5b69d6bd",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "07c68a25_0c4a7aa1",
+        "filename": "src/syscall/zx/fidl/fidl_test/testutil_test.go",
+        "patchSetId": 13
+      },
+      "lineNbr": 119,
+      "author": {
+        "id": 30935
+      },
+      "writtenOn": "2021-03-09T01:14:07Z",
+      "side": 1,
+      "message": "is it possible to avoid %v for non-nil values? go vet will run over this and validate the verbs, but not if you use %v.",
+      "range": {
+        "startLine": 119,
+        "startChar": 44,
+        "endLine": 119,
+        "endChar": 46
+      },
+      "revId": "099f0b431802470f1cd058e2c41b9c4e5b69d6bd",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    }
+  ]
+}
