@@ -318,9 +318,6 @@ func TestPacketConnClose(t *testing.T) {
 }
 
 func TestListenCloseListen(t *testing.T) {
-	if runtime.GOOS == "fuchsia" {
-		t.Skip("closing is asynchronous on Fuchsia")
-	}
 	const maxTries = 10
 	for tries := 0; tries < maxTries; tries++ {
 		ln, err := newLocalListener("tcp")
