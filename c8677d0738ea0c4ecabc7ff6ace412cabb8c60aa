@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4bf253c0_506fe075",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5030
+      },
+      "writtenOn": "2021-03-09T23:46:07Z",
+      "side": 1,
+      "message": "LGTM w/ one nit",
+      "revId": "c8677d0738ea0c4ecabc7ff6ace412cabb8c60aa",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cd107130_3b1225ed",
+        "filename": "src/syscall/syscall_fuchsia.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 164,
+      "author": {
+        "id": 5030
+      },
+      "writtenOn": "2021-03-09T23:46:07Z",
+      "side": 1,
+      "message": "It\u0027s technically valid to create a process and not give it a handle to itself, and we have done so in a few places. I believe the rest of the Go runtime today requires a ProcHandle to make progress, but we don\u0027t really need to bake that in here. I think if the proc handle isn\u0027t set, we should just return 0 (which is not a valid koid)",
+      "revId": "c8677d0738ea0c4ecabc7ff6ace412cabb8c60aa",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    }
+  ]
+}
