@@ -12,6 +12,10 @@ import (
 )
 
 func TestTicker(t *testing.T) {
+	if runtime.GOOS == "darwin" {
+		t.Skip("TODO(https://github.com/golang/go/issues/35692): Re-enable")
+	}
+
 	// We want to test that a ticker takes as much time as expected.
 	// Since we don't want the test to run for too long, we don't
 	// want to use lengthy times. This makes the test inherently flaky.
