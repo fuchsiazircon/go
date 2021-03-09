@@ -1,0 +1,96 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5170a5bc_4f384dd8",
+        "filename": "src/syscall/zx/fidl/fidl_test/deepequals_test.go",
+        "patchSetId": 12
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 5100
+      },
+      "writtenOn": "2021-03-09T00:16:08Z",
+      "side": 1,
+      "message": "Returning error instead of bool to give more context",
+      "range": {
+        "startLine": 21,
+        "startChar": 20,
+        "endLine": 21,
+        "endChar": 54
+      },
+      "revId": "3339f329f039622b578bf6105da9c809705b5388",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7afe0652_66bc2951",
+        "filename": "src/syscall/zx/fidl/fidl_test/deepequals_test.go",
+        "patchSetId": 12
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 5100
+      },
+      "writtenOn": "2021-03-09T00:16:08Z",
+      "side": 1,
+      "message": "I tried to implement this case and realized that the change is much more complex than I initially thought. In order to get the fix in, I wanted to send the change without this handled.",
+      "range": {
+        "startLine": 25,
+        "startChar": 2,
+        "endLine": 32,
+        "endChar": 12
+      },
+      "revId": "3339f329f039622b578bf6105da9c809705b5388",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "42aba7ba_67b6591f",
+        "filename": "src/syscall/zx/fidl/fidl_test/deepequals_test.go",
+        "patchSetId": 12
+      },
+      "lineNbr": 95,
+      "author": {
+        "id": 5100
+      },
+      "writtenOn": "2021-03-09T00:16:08Z",
+      "side": 1,
+      "message": "Note: we only need to loop through one because the lengths are checked.",
+      "range": {
+        "startLine": 94,
+        "startChar": 3,
+        "endLine": 95,
+        "endChar": 32
+      },
+      "revId": "3339f329f039622b578bf6105da9c809705b5388",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1b57983b_8719a37c",
+        "filename": "src/syscall/zx/fidl/fidl_test/deepequals_test.go",
+        "patchSetId": 12
+      },
+      "lineNbr": 113,
+      "author": {
+        "id": 5100
+      },
+      "writtenOn": "2021-03-09T00:16:08Z",
+      "side": 1,
+      "message": "There is a similar private method in encoding.go, but this is implemented differently because this style makes it easier to use the returned handles (again: not implemented) and doesn\u0027t require a type definition for each handle type.\n\nIt would probably be better in general if we had an interface ConvertibleToHandle or something like that in zx so it is simple to check.",
+      "range": {
+        "startLine": 113,
+        "startChar": 5,
+        "endLine": 113,
+        "endChar": 13
+      },
+      "revId": "3339f329f039622b578bf6105da9c809705b5388",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    }
+  ]
+}
