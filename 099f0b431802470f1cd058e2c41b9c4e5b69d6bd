@@ -18,6 +18,24 @@
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "7135070c_88ccfd51",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 13
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5100
+      },
+      "writtenOn": "2021-03-09T14:15:14Z",
+      "side": 1,
+      "message": "I see - I had no idea it supported filtering and transforming the value.",
+      "parentUuid": "74dbf659_460150e6",
+      "revId": "099f0b431802470f1cd058e2c41b9c4e5b69d6bd",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "859cd869_7df938f2",
@@ -31,6 +49,30 @@
       "writtenOn": "2021-03-09T02:35:51Z",
       "side": 1,
       "message": "Would be nice to have a few tests for this. Like:\n\n    func TestDecodedValueDeepEqualsTrue(t *testing.T) {\n        type Struct struct { val string }\n        cases :\u003d []interface{}{\n            0,\n            0.0,\n            \"\",\n            \"hi\",\n            []int{},\n            []int{1, 2},\n            [2]int{1, 2},\n            [2]int{1, 2},\n            map[string]int{},\n            map[string]int{\"a\": 1},\n            Struct{val:\"a\"},\n        }\n        for _, val :\u003d range cases {\n            if err :\u003d decodedValueDeepEquals(val, val); err !\u003d nil {\n                t.Errorf(\"expected nil, got: %v\\nval: %v\", err, val)\n            }\n        }\n    }\n\n    func TestDecodedValueDeepEqualsFalse(t *testing.T) {\n        type Struct struct { val string }\n        cases :\u003d []struct{\n            v1, v2 interface{}\n        }{\n            {v1: 0, v2: 1},\n            {v1: 0.0, v2: 1.0},\n            {v1: \"hi\", v2: \"\"},\n            {v1: []int{}, v2: []int{1}},\n            {v1: []int{1, 2}, v2: []int{1}},\n            {v1: [2]int{1, 2}, v2: [2]int{8, 9}},\n            {v1: map[string]int{}, v2: map[string]int{\"a\": 1}},\n            {v1: map[string]int{\"a\": 1}, v2: map[string]int{\"a\": 2}},\n            {v1: Struct{val: \"a\"}, v2: Struct{val: \"b\"}},\n        }\n        for _, ex :\u003d range cases {\n            if err :\u003d decodedValueDeepEquals(ex.v1, ex.v2); err \u003d\u003d nil {\n                t.Errorf(\"expected err, got nil\\nv1: %v\\nv2: %v\", ex.v1, ex.v2)\n            }\n        }\n    }",
+      "range": {
+        "startLine": 15,
+        "startChar": 5,
+        "endLine": 15,
+        "endChar": 27
+      },
+      "revId": "099f0b431802470f1cd058e2c41b9c4e5b69d6bd",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "96ed4ed6_52e458d9",
+        "filename": "src/syscall/zx/fidl/fidl_test/deepequals_test.go",
+        "patchSetId": 13
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 5100
+      },
+      "writtenOn": "2021-03-09T14:15:14Z",
+      "side": 1,
+      "message": "Done - caught one bug with maps.",
+      "parentUuid": "859cd869_7df938f2",
       "range": {
         "startLine": 15,
         "startChar": 5,
@@ -58,6 +100,24 @@
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "ab93253b_b0a8119d",
+        "filename": "src/syscall/zx/fidl/fidl_test/deepequals_test.go",
+        "patchSetId": 13
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 5100
+      },
+      "writtenOn": "2021-03-09T14:15:14Z",
+      "side": 1,
+      "message": "I thought for test code it wouldn\u0027t matter and it was simpler for me to write without bugs from putting in the wrong type, but changed it.",
+      "parentUuid": "218c06b3_81eb79e5",
+      "revId": "099f0b431802470f1cd058e2c41b9c4e5b69d6bd",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "ab84716d_f66eb4a2",
@@ -71,6 +131,30 @@
       "writtenOn": "2021-03-09T02:35:51Z",
       "side": 1,
       "message": "v2 is unused, and for v1 only the result of v1.Type() is used.\nShould the signature instead be isHandle(t reflect.Type) ?",
+      "range": {
+        "startLine": 113,
+        "startChar": 14,
+        "endLine": 113,
+        "endChar": 34
+      },
+      "revId": "099f0b431802470f1cd058e2c41b9c4e5b69d6bd",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3f9ec433_65900783",
+        "filename": "src/syscall/zx/fidl/fidl_test/deepequals_test.go",
+        "patchSetId": 13
+      },
+      "lineNbr": 113,
+      "author": {
+        "id": 5100
+      },
+      "writtenOn": "2021-03-09T14:15:14Z",
+      "side": 1,
+      "message": "Thanks - I changed this function last minute from retrieving the handles to checking if it is a handle and didn\u0027t notice this.",
+      "parentUuid": "ab84716d_f66eb4a2",
       "range": {
         "startLine": 113,
         "startChar": 14,
@@ -104,6 +188,30 @@
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "530cf879_ec956d97",
+        "filename": "src/syscall/zx/fidl/fidl_test/deepequals_test.go",
+        "patchSetId": 13
+      },
+      "lineNbr": 117,
+      "author": {
+        "id": 5100
+      },
+      "writtenOn": "2021-03-09T14:15:14Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "8be6954a_a03f0f7b",
+      "range": {
+        "startLine": 117,
+        "startChar": 2,
+        "endLine": 117,
+        "endChar": 9
+      },
+      "revId": "099f0b431802470f1cd058e2c41b9c4e5b69d6bd",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "07c68a25_0c4a7aa1",
@@ -117,6 +225,30 @@
       "writtenOn": "2021-03-09T01:14:07Z",
       "side": 1,
       "message": "is it possible to avoid %v for non-nil values? go vet will run over this and validate the verbs, but not if you use %v.",
+      "range": {
+        "startLine": 119,
+        "startChar": 44,
+        "endLine": 119,
+        "endChar": 46
+      },
+      "revId": "099f0b431802470f1cd058e2c41b9c4e5b69d6bd",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b1cee906_d117c135",
+        "filename": "src/syscall/zx/fidl/fidl_test/testutil_test.go",
+        "patchSetId": 13
+      },
+      "lineNbr": 119,
+      "author": {
+        "id": 5100
+      },
+      "writtenOn": "2021-03-09T14:15:14Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "07c68a25_0c4a7aa1",
       "range": {
         "startLine": 119,
         "startChar": 44,
