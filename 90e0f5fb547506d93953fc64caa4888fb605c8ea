@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d400a1bb_1c327105",
+        "filename": "src/time/tick_test.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 30935
+      },
+      "writtenOn": "2021-03-09T15:43:30Z",
+      "side": 1,
+      "message": "nit: can you put the whole TODO in here?\n\nt.Skip(\"TODO(https://github.com/golang/go/issues/35692): re-enable\")",
+      "range": {
+        "startLine": 18,
+        "startChar": 9,
+        "endLine": 18,
+        "endChar": 38
+      },
+      "revId": "90e0f5fb547506d93953fc64caa4888fb605c8ea",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    }
+  ]
+}
