@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "bf16563c_4026491a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 46390
+      },
+      "writtenOn": "2021-03-22T17:35:38Z",
+      "side": 1,
+      "message": "Thanks for the proactive +2!",
+      "revId": "5e8f66956af06908d3a34c7cbfbd282fe8753199",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    }
+  ]
+}
