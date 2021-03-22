@@ -140,13 +140,8 @@ fuchsia_test_package("go-stdlib-tests") {
     ":go-pprof-test",
     ":go-zx-test",
     ":go-zxwait-test",
+    ":go-os-test",
   ]
-
-  # TODO(fxbug.dev/72020): Re-enable this test in profile build when it passes
-  # with optimization.
-  if (select_variant + [ "profile" ] - [ "profile" ] == select_variant) {
-    test_components += [ ":go-os-test" ]
-  }
 
   deps = [ "//src/connectivity/network/netstack:component-debug" ]
 

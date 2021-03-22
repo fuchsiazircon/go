@@ -211,6 +211,8 @@ var sfdir = sysdir.name
 var sfname = sysdir.files[0]
 
 func TestStat(t *testing.T) {
+	t.Parallel()
+
 	path := sfdir + "/" + sfname
 	dir, err := Stat(path)
 	if err != nil {
@@ -226,6 +228,8 @@ func TestStat(t *testing.T) {
 }
 
 func TestStatError(t *testing.T) {
+	t.Parallel()
+
 	if runtime.GOOS == "fuchsia" {
 		t.Skip("TODO(dhobsd): fix")
 	}
@@ -265,6 +269,8 @@ func TestStatError(t *testing.T) {
 }
 
 func TestFstat(t *testing.T) {
+	t.Parallel()
+
 	path := sfdir + "/" + sfname
 	file, err1 := Open(path)
 	if err1 != nil {
@@ -285,6 +291,8 @@ func TestFstat(t *testing.T) {
 }
 
 func TestLstat(t *testing.T) {
+	t.Parallel()
+
 	path := sfdir + "/" + sfname
 	dir, err := Lstat(path)
 	if err != nil {
@@ -301,6 +309,8 @@ func TestLstat(t *testing.T) {
 
 // Read with length 0 should not return EOF.
 func TestRead0(t *testing.T) {
+	t.Parallel()
+
 	path := sfdir + "/" + sfname
 	f, err := Open(path)
 	if err != nil {
@@ -322,6 +332,8 @@ func TestRead0(t *testing.T) {
 
 // Reading a closed file should return ErrClosed error
 func TestReadClosed(t *testing.T) {
+	t.Parallel()
+
 	path := sfdir + "/" + sfname
 	file, err := Open(path)
 	if err != nil {
@@ -611,6 +623,8 @@ func smallReaddirnames(file *File, length int, t *testing.T) []string {
 // Check that reading a directory one entry at a time gives the same result
 // as reading it all at once.
 func TestReaddirnamesOneAtATime(t *testing.T) {
+	t.Parallel()
+
 	// big directory that doesn't change often.
 	dir := "/usr/bin"
 	switch runtime.GOOS {
@@ -658,6 +672,8 @@ func TestReaddirnamesOneAtATime(t *testing.T) {
 }
 
 func TestReaddirNValues(t *testing.T) {
+	t.Parallel()
+
 	if testing.Short() {
 		t.Skip("test.short; skipping")
 	}
@@ -1648,6 +1664,8 @@ func TestSeek(t *testing.T) {
 }
 
 func TestSeekError(t *testing.T) {
+	t.Parallel()
+
 	switch runtime.GOOS {
 	case "js", "plan9":
 		t.Skipf("skipping test on %v", runtime.GOOS)
@@ -1698,6 +1716,8 @@ var openErrorTests = []openErrorTest{
 }
 
 func TestOpenError(t *testing.T) {
+	t.Parallel()
+
 	if runtime.GOOS == "fuchsia" {
 		t.Skipf("TODO(smklein): Implement")
 	}
@@ -1741,6 +1761,8 @@ func TestOpenError(t *testing.T) {
 }
 
 func TestOpenNoName(t *testing.T) {
+	t.Parallel()
+
 	f, err := Open("")
 	if err == nil {
 		f.Close()
@@ -1803,6 +1825,8 @@ func testWindowsHostname(t *testing.T, hostname string) {
 }
 
 func TestHostname(t *testing.T) {
+	t.Parallel()
+
 	if runtime.GOOS == "fuchsia" {
 		t.Skipf("TODO(dho): Implement")
 	}
@@ -2401,6 +2425,8 @@ func testKillProcess(t *testing.T, processKiller func(p *Process)) {
 // TestSleep emulates "sleep 1". It is a helper for testKillProcess, so we
 // don't have to rely on an external "sleep" command being available.
 func TestSleep(t *testing.T) {
+	t.Parallel()
+
 	if testing.Short() {
 		t.Skip("Skipping in short mode")
 	}
@@ -2417,6 +2443,8 @@ func TestKillStartProcess(t *testing.T) {
 }
 
 func TestGetppid(t *testing.T) {
+	t.Parallel()
+
 	if runtime.GOOS == "plan9" {
 		// TODO: golang.org/issue/8206
 		t.Skipf("skipping test on plan9; see issue 8206")
@@ -2650,6 +2678,8 @@ func TestDoubleCloseError(t *testing.T) {
 }
 
 func TestUserHomeDir(t *testing.T) {
+	t.Parallel()
+
 	dir, err := UserHomeDir()
 	if dir == "" && err == nil {
 		t.Fatal("UserHomeDir returned an empty string but no error")
@@ -2667,6 +2697,8 @@ func TestUserHomeDir(t *testing.T) {
 }
 
 func TestDirSeek(t *testing.T) {
+	t.Parallel()
+
 	if runtime.GOOS == "windows" {
 		testenv.SkipFlaky(t, 36019)
 	}
@@ -2709,6 +2741,8 @@ func TestDirSeek(t *testing.T) {
 }
 
 func TestReaddirSmallSeek(t *testing.T) {
+	t.Parallel()
+
 	// See issue 37161. Read only one entry from a directory,
 	// seek to the beginning, and read again. We should not see
 	// duplicate entries.
@@ -2786,6 +2820,8 @@ func TestOpenFileKeepsPermissions(t *testing.T) {
 }
 
 func TestDirFS(t *testing.T) {
+	t.Parallel()
+
 	if runtime.GOOS == "fuchsia" {
 		t.Skip("TODO(dhobsd): fix")
 	}
@@ -2855,6 +2891,8 @@ func TestDirFSPathsValid(t *testing.T) {
 }
 
 func TestReadFileProc(t *testing.T) {
+	t.Parallel()
+
 	// Linux files in /proc report 0 size,
 	// but then if ReadFile reads just a single byte at offset 0,
 	// the read at offset 1 returns EOF instead of more data.
