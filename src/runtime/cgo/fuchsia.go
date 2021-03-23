@@ -25,3 +25,9 @@ var _cgo_get_thread_self_handle = &x_cgo_get_thread_self_handle
 //go:linkname _cgo_timespec_get runtime._cgo_timespec_get
 var x_cgo_timespec_get byte
 var _cgo_timespec_get = &x_cgo_timespec_get
+
+//go:cgo_import_static x_cgo_write1
+//go:linkname x_cgo_write1 x_cgo_write1
+//go:linkname _cgo_write1 runtime._cgo_write1
+var x_cgo_write1 byte
+var _cgo_write1 = &x_cgo_write1
