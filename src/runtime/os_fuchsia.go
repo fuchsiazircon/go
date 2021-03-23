@@ -45,17 +45,6 @@ func sys_thread_start(h uint32, pc unsafe.Pointer, stk unsafe.Pointer, mp uintpt
 //go:linkname sys_clock_get_monotonic syscall/zx.Sys_clock_get_monotonic
 func sys_clock_get_monotonic() int64
 
-//go:linkname sys_clock_get syscall/zx.Sys_clock_get
-//go:noescape
-func sys_clock_get(clock_id uint32, out *int64) int32
-
-//go:linkname sys_debuglog_create syscall/zx.Sys_debuglog_create
-//go:noescape
-func sys_debuglog_create(resource uint32, options uint32, out *uint32) int32
-
-//go:linkname sys_debuglog_write syscall/zx.Sys_debuglog_write
-func sys_debuglog_write(handle uint32, options uint32, buffer unsafe.Pointer, buffer_size uint) int32
-
 //go:linkname sys_nanosleep syscall/zx.Sys_nanosleep
 func sys_nanosleep(deadline int64) int32
 
@@ -254,6 +243,7 @@ var (
 	_cgo_get_initial_handles    unsafe.Pointer
 	_cgo_get_thread_self_handle unsafe.Pointer
 	_cgo_timespec_get           unsafe.Pointer
+	_cgo_write1                 unsafe.Pointer
 )
 
 //go:nosplit
@@ -503,54 +493,20 @@ func unixnanotime() int64 {
 	return nanotime()
 }
 
-// #define LOGBUF_MAX (ZX_LOG_RECORD_MAX - sizeof(zx_log_record_t))
-const logBufMax = 224
-
-var logger uint32
-var logBufferArray [logBufMax]byte
-var logBufferN int
+type writeargs struct {
+	fd    uint32
+	buf   uintptr
+	count uint32
+}
 
 //go:nosplit
 func write1(fd uintptr, buf unsafe.Pointer, n int32) int32 {
-	if fd != 1 && fd != 2 {
-		panic("runtime.write(): can not write to non-log fd")
+	w := writeargs{
+		fd:    uint32(fd),
+		buf:   uintptr(buf),
+		count: uint32(n),
 	}
-
-	// This initialization mechanism is not thread-safe, but if the only calls to 'write' with
-	// these file descriptors come from print, they will already be serialized by a lock in
-	// print's implementation.
-	if logger <= 0 {
-		sys_debuglog_create(0, 0, &logger)
-		logBufferN = 0
-	}
-	// Ideally this should panic, but that would go down "blind", which is arguably worse.
-	if logger <= 0 {
-		return -1
-	}
-
-	for i := int32(0); i < n; i++ {
-		c := *(*byte)(unsafe.Pointer(uintptr(buf) + uintptr(i)))
-
-		if c == '\n' {
-			sys_debuglog_write(logger, 0, unsafe.Pointer(&logBufferArray[0]), uint(logBufferN))
-			logBufferN = 0
-			continue
-		}
-
-		if c < ' ' {
-			continue
-		}
-
-		logBufferArray[logBufferN] = c
-		logBufferN++
-
-		if logBufferN == len(logBufferArray) {
-			sys_debuglog_write(logger, 0, unsafe.Pointer(&logBufferArray[0]), uint(logBufferN))
-			logBufferN = 0
-		}
-	}
-
-	return n
+	return asmcgocall(_cgo_write1, unsafe.Pointer(&w))
 }
 
 //go:nosplit

@@ -9,6 +9,7 @@
 #include <pthread.h>
 #include <stdlib.h>
 #include <time.h>
+#include <unistd.h>
 #include <zircon/process.h>
 #include <zircon/processargs.h>
 #include <zircon/threads.h>
@@ -89,3 +90,11 @@ int x_cgo_timespec_get(struct timespec* ts) {
   }
   return 0;
 }
+
+struct writeargs {
+  uint32_t fd;
+  const void* buf;
+  uint32_t count;
+};
+
+int x_cgo_write1(struct writeargs* args) { return write(args->fd, args->buf, args->count); }
