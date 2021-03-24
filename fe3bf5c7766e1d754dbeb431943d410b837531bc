@@ -16,6 +16,24 @@
       "message": "Despite the `Multiply`, this made the Go builders flaky – I\u0027m guessing there\u0027s some subtle difference in timing between the host machines and Fuchsia machines that causes the tests to flake only on host. Can we either revert this or selectively disable parallelism on the test cases that appear to not be safe to run concurrently?\n\nExample: https://ci.chromium.org/p/fuchsia/builders/try/go-x64-mac/b8851968858753952768\n\n  --- FAIL: TestDirFS (0.02s)\n      os_test.go:2855: TestFS found errors:\n          a: fs.Stat: open ./testdata/dirfs/a: no such file or directory\n          a: Open: open ./testdata/dirfs/a: no such file or directory\n          dir: Open: open ./testdata/dirfs/dir: no such file or directory\n  --- FAIL: TestDirSeek (0.02s)\n      os_test.go:2733: listings have different lengths: 1 and 0\n  FAIL\n  FAIL\tos\t1.242s",
       "revId": "fe3bf5c7766e1d754dbeb431943d410b837531bc",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "96b4464f_b9a15f04",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 46390
+      },
+      "writtenOn": "2021-03-24T16:30:53Z",
+      "side": 1,
+      "message": "https://fxrev.dev/506638 should have fixed this, thanks for flagging this and the review there.",
+      "parentUuid": "5ab1eae7_69344e2a",
+      "revId": "fe3bf5c7766e1d754dbeb431943d410b837531bc",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
     }
   ]
 }
