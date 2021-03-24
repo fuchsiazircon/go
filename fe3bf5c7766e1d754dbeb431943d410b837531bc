@@ -34,6 +34,23 @@
       "parentUuid": "5ab1eae7_69344e2a",
       "revId": "fe3bf5c7766e1d754dbeb431943d410b837531bc",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bba092ce_3b445542",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 30935
+      },
+      "writtenOn": "2021-03-24T22:19:29Z",
+      "side": 1,
+      "message": "Can we contribute this change upstream? I see that some of it was reverted in https://fxrev.dev/506638, but the net result could go upstream?",
+      "revId": "fe3bf5c7766e1d754dbeb431943d410b837531bc",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
     }
   ]
 }
