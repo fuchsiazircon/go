@@ -2697,8 +2697,6 @@ func TestUserHomeDir(t *testing.T) {
 }
 
 func TestDirSeek(t *testing.T) {
-	t.Parallel()
-
 	if runtime.GOOS == "windows" {
 		testenv.SkipFlaky(t, 36019)
 	}
@@ -2741,8 +2739,6 @@ func TestDirSeek(t *testing.T) {
 }
 
 func TestReaddirSmallSeek(t *testing.T) {
-	t.Parallel()
-
 	// See issue 37161. Read only one entry from a directory,
 	// seek to the beginning, and read again. We should not see
 	// duplicate entries.
@@ -2820,8 +2816,6 @@ func TestOpenFileKeepsPermissions(t *testing.T) {
 }
 
 func TestDirFS(t *testing.T) {
-	t.Parallel()
-
 	if runtime.GOOS == "fuchsia" {
 		t.Skip("TODO(dhobsd): fix")
 	}
@@ -2857,8 +2851,7 @@ func TestDirFS(t *testing.T) {
 
 	// Test that Open does not accept backslash as separator.
 	d := DirFS(".")
-	_, err := d.Open(`testdata\dirfs`)
-	if err == nil {
+	if _, err := d.Open(`testdata\dirfs`); err == nil {
 		t.Fatalf(`Open testdata\dirfs succeeded`)
 	}
 }
