@@ -24,14 +24,7 @@ func reflectDecodedValueDeepEquals(v1, v2 reflect.Value) error {
 
 	typ := v1.Type()
 	if isHandle(typ) {
-		// TODO(fxbug.dev/71765) Check handle type and rights.
-		// Currently, in decodeSuccess tests, one of the handles is valid (with
-		// replaced rights) and the other is invalid (it came from the same
-		// original handle but was closed by the replace).
-		// It should be possible to check handle rights and type, for instance
-		// by creating different handles in the value with the correct type and
-		// rights and comparing.
-		return nil
+		return handleEquals(toHandle(v1), toHandle(v2))
 	}
 
 	switch v1.Kind() {
@@ -126,6 +119,20 @@ func isHandle(typ reflect.Type) bool {
 	return false
 }
 
+// toHandle converts the value to a handle
+// isHandle(v.Type()) must be true or this will panic.
+func toHandle(v reflect.Value) zx.Handle {
+	if v.Type() == handleType {
+		return v.Interface().(zx.Handle)
+	}
+	if _, ok := reflect.PtrTo(v.Type()).MethodByName("Handle"); ok {
+		nv := reflect.New(v.Type())
+		nv.Elem().Set(v)
+		return *(nv.MethodByName("Handle").Call(nil)[0].Interface().(*zx.Handle))
+	}
+	panic("toHandle called on non-handle type")
+}
+
 func TestDecodedValueDeepEqualsTrue(t *testing.T) {
 	type TestStruct struct {
 		A int
@@ -147,8 +154,6 @@ func TestDecodedValueDeepEqualsTrue(t *testing.T) {
 		map[interface{}]interface{}{"a": 1, 4: "x", nil: 1},
 		TestStruct{A: 1, b: "b", C: "c"},
 		&TestStruct{A: 1, b: "b", C: "c"},
-		zx.Handle(1),
-		zx.Event(1),
 	}
 	for _, val := range vals {
 		if err := decodedValueDeepEquals(val, val); err != nil {
@@ -183,13 +188,9 @@ func TestDecodedValueDeepEqualsFalse(t *testing.T) {
 		{map[interface{}]int{"a": 1}, map[interface{}]int{"a": 2}},
 		{TestStruct{C: "A"}, TestStruct{C: "a"}},
 		{TestStruct{b: "A"}, TestStruct{b: "a"}},
-		// TODO(fxbug.dev/71765) Re-enable when handle rights and type are checked.
-		// {zx.Handle(1), zx.Handle(2)},
-		// {zx.Event(1), zx.Event(2)},
 
 		// Type equality:
 		{uint32(1), uint16(1)},
-		{zx.Handle(1), zx.Event(1)},
 		{[]int{}, []uint{}},
 	}
 	for _, test := range testCases {
