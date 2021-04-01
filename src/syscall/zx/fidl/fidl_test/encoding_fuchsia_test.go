@@ -377,12 +377,21 @@ var emptyStructWithOneInsteadOfZero = []byte{
 
 // TODO(https://fxbug.dev/7832): These should move into the conformance suite too as they captured
 // actual regressions that occurred, which none of the other tests captured.
-func TestAllManualSuccessCases(t *testing.T) {
+
+func TestAddEthernetDeviceRequestEncode(t *testing.T) {
 	// TODO(FIDL-635): Complete conversion.
 	var ipAddressConfig bindingstest.IpAddressConfig
 	ipAddressConfig.SetDhcp(true)
-	successCase{
-		name:    "add-ethernet-device-request",
+
+	ch1, ch2, err := zx.NewChannel(0)
+	if err != nil {
+		t.Fatal(err)
+	}
+	if err := ch2.Close(); err != nil {
+		t.Fatal(err)
+	}
+	encodeSuccessCase{
+		name:    "add-ethernet-device-request-encode",
 		context: testCtx,
 		input: &bindingstest.TestAddEthernetDeviceRequest{
 			TopologicalPath: "@/dev/sys/pci/00:03.0/e1000/ethernet",
@@ -390,7 +399,60 @@ func TestAllManualSuccessCases(t *testing.T) {
 				Name:            "ethp0003",
 				IpAddressConfig: ipAddressConfig,
 			},
-			Device: bindingstest.EthernetDeviceWithCtxInterface{Channel: zx.Channel(0xdeadbeef)},
+			Device: bindingstest.EthernetDeviceWithCtxInterface{Channel: ch1},
+		},
+		bytes: []byte{
+			0x24, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, // topological_path
+			0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff, // topological_path
+			0x08, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, // name
+			0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff, // name
+			0x02, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, // subnet (dhcp variant)
+			0x08, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, // subnet envelope (num bytes/handles)
+			0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff, // subnet envelope (PRESENT)
+			0xff, 0xff, 0xff, 0xff, 0x00, 0x00, 0x00, 0x00, // device (handle present)
+			0x40, 0x2f, 0x64, 0x65, 0x76, 0x2f, 0x73, 0x79, // @/dev/sy
+			0x73, 0x2f, 0x70, 0x63, 0x69, 0x2f, 0x30, 0x30, // s/pci/00
+			0x3a, 0x30, 0x33, 0x2e, 0x30, 0x2f, 0x65, 0x31, // :03.0/e1
+			0x30, 0x30, 0x30, 0x2f, 0x65, 0x74, 0x68, 0x65, // 000/ethe
+			0x72, 0x6e, 0x65, 0x74, 0x00, 0x00, 0x00, 0x00, // rnet
+			0x65, 0x74, 0x68, 0x70, 0x30, 0x30, 0x30, 0x33, // ethp0003
+			0x01, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, // subnet (dhcp data)
+		},
+		handleDispositions: []zx.HandleDisposition{
+			{
+				Operation: zx.HandleOpMove,
+				Handle:    *ch1.Handle(),
+				Rights:    fidl.ProtocolRights,
+				Type:      zx.ObjectTypeChannel,
+				Result:    zx.ErrOk,
+			},
+		},
+		checkRights: true,
+	}.check(t)
+}
+
+func TestAddEthernetDeviceRequestDecode(t *testing.T) {
+	// TODO(FIDL-635): Complete conversion.
+	var ipAddressConfig bindingstest.IpAddressConfig
+	ipAddressConfig.SetDhcp(true)
+
+	ch1, ch2, err := zx.NewChannel(0)
+	if err != nil {
+		t.Fatal(err)
+	}
+	if err := ch2.Close(); err != nil {
+		t.Fatal(err)
+	}
+	decodeSuccessCase{
+		name:    "add-ethernet-device-request-decode",
+		context: testCtx,
+		input: &bindingstest.TestAddEthernetDeviceRequest{
+			TopologicalPath: "@/dev/sys/pci/00:03.0/e1000/ethernet",
+			Config: bindingstest.InterfaceConfig{
+				Name:            "ethp0003",
+				IpAddressConfig: ipAddressConfig,
+			},
+			Device: bindingstest.EthernetDeviceWithCtxInterface{Channel: ch1},
 		},
 		bytes: []byte{
 			0x24, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, // topological_path
@@ -411,15 +473,23 @@ func TestAllManualSuccessCases(t *testing.T) {
 		},
 		handleInfos: []zx.HandleInfo{
 			{
-				Handle: zx.Handle(0xdeadbeef),
+				Handle: *ch1.Handle(),
 				Rights: fidl.ProtocolRights,
 				Type:   zx.ObjectTypeChannel,
 			},
 		},
-		checkRights: true,
 	}.check(t)
+}
 
-	successCase{
+func TestPackageResolverResolveRequestEncode(t *testing.T) {
+	ch1, ch2, err := zx.NewChannel(0)
+	if err != nil {
+		t.Fatal(err)
+	}
+	if err := ch2.Close(); err != nil {
+		t.Fatal(err)
+	}
+	encodeSuccessCase{
 		name:    "package-resolver-resolve-request",
 		context: testCtx,
 		input: &bindingstest.TestPackageResolverResolveRequest{
@@ -429,7 +499,53 @@ func TestAllManualSuccessCases(t *testing.T) {
 				FetchIfAbsent:    true,
 				AllowOldVersions: true,
 			},
-			Dir: bindingstest.EthernetDeviceWithCtxInterfaceRequest{Channel: zx.Channel(0xdeadbeef)},
+			Dir: bindingstest.EthernetDeviceWithCtxInterfaceRequest{Channel: ch1},
+		},
+		bytes: []byte{
+			0x01, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, // package url size
+			0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF, // package url ptr
+			0x01, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, // selectors size
+			0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF, // selectors ptr
+			0x01, 0x01, 0x00, 0x00, // policy struct + padding
+			0xFF, 0xFF, 0xFF, 0xFF, // request handle
+			// out of line data
+			0x61, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00,
+			0x01, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00,
+			0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF,
+			0x61, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00,
+		},
+		handleDispositions: []zx.HandleDisposition{
+			{
+				Operation: zx.HandleOpMove,
+				Handle:    *ch1.Handle(),
+				Rights:    fidl.ProtocolRights,
+				Type:      zx.ObjectTypeChannel,
+				Result:    zx.ErrOk,
+			},
+		},
+		checkRights: true,
+	}.check(t)
+}
+
+func TestPackageResolverResolveRequestDecode(t *testing.T) {
+	ch1, ch2, err := zx.NewChannel(0)
+	if err != nil {
+		t.Fatal(err)
+	}
+	if err := ch2.Close(); err != nil {
+		t.Fatal(err)
+	}
+	decodeSuccessCase{
+		name:    "package-resolver-resolve-request",
+		context: testCtx,
+		input: &bindingstest.TestPackageResolverResolveRequest{
+			PackageUrl: "a",
+			Selectors:  []string{"a"},
+			UpdatePolicy: bindingstest.UpdatePolicy{
+				FetchIfAbsent:    true,
+				AllowOldVersions: true,
+			},
+			Dir: bindingstest.EthernetDeviceWithCtxInterfaceRequest{Channel: ch1},
 		},
 		bytes: []byte{
 			0x01, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, // package url size
@@ -446,12 +562,11 @@ func TestAllManualSuccessCases(t *testing.T) {
 		},
 		handleInfos: []zx.HandleInfo{
 			{
-				Handle: zx.Handle(0xdeadbeef),
+				Handle: *ch1.Handle(),
 				Rights: fidl.ProtocolRights,
 				Type:   zx.ObjectTypeChannel,
 			},
 		},
-		checkRights: true,
 	}.check(t)
 }
 
@@ -652,13 +767,51 @@ func TestFailuresUnmarshalNoHandles(t *testing.T) {
 }
 
 // TODO(https://fxbug.dev/62647): Move to GIDL once we support protocol handles.
-func TestConformanceClientEnd(t *testing.T) {
-	successCase{
+func TestConformanceClientEndEncode(t *testing.T) {
+	ch1, ch2, err := zx.NewChannel(0)
+	if err != nil {
+		t.Fatal(err)
+	}
+	encodeSuccessCase{
 		name:    "handles-clientend",
 		context: testCtx,
 		input: &bindingstest.HasClientEnd{
 			ClientEnd: bindingstest.ExampleProtocolWithCtxInterface(fidl.ChannelProxy{
-				Channel: zx.Channel(0x44332211),
+				Channel: ch1,
+			}),
+		},
+		bytes: []byte{
+			0xff, 0xff, 0xff, 0xff, // handle present
+			0x00, 0x00, 0x00, 0x00, // padding
+		},
+		handleDispositions: []zx.HandleDisposition{
+			{
+				Operation: zx.HandleOpMove,
+				Handle:    *ch1.Handle(),
+				Rights:    fidl.ProtocolRights,
+				Type:      zx.ObjectTypeChannel,
+				Result:    zx.ErrOk,
+			},
+		},
+		checkRights: true,
+	}.check(t)
+	if err := ch2.Close(); err != nil {
+		t.Fatal(err)
+	}
+}
+
+// TODO(https://fxbug.dev/62647): Move to GIDL once we support protocol handles.
+func TestConformanceClientEndDecode(t *testing.T) {
+	ch1, ch2, err := zx.NewChannel(0)
+	if err != nil {
+		t.Fatal(err)
+	}
+	decodeSuccessCase{
+		name:    "handles-clientend",
+		context: testCtx,
+		input: &bindingstest.HasClientEnd{
+			ClientEnd: bindingstest.ExampleProtocolWithCtxInterface(fidl.ChannelProxy{
+				Channel: ch1,
 			}),
 		},
 		bytes: []byte{
@@ -667,23 +820,63 @@ func TestConformanceClientEnd(t *testing.T) {
 		},
 		handleInfos: []zx.HandleInfo{
 			{
-				Handle: zx.Handle(0x44332211),
+				Handle: *ch1.Handle(),
 				Rights: fidl.ProtocolRights,
 				Type:   zx.ObjectTypeChannel,
 			},
 		},
-		checkRights: true,
 	}.check(t)
+	if err := ch2.Close(); err != nil {
+		t.Fatal(err)
+	}
 }
 
 // TODO(https://fxbug.dev/62647): Move to GIDL once we support protocol handles.
-func TestConformanceServerEnd(t *testing.T) {
-	successCase{
+func TestConformanceServerEndEncode(t *testing.T) {
+	ch1, ch2, err := zx.NewChannel(0)
+	if err != nil {
+		t.Fatal(err)
+	}
+	encodeSuccessCase{
 		name:    "handles-serverend",
 		context: testCtx,
 		input: &bindingstest.HasServerEnd{
 			ServerEnd: bindingstest.ExampleProtocolWithCtxInterfaceRequest(fidl.InterfaceRequest{
-				Channel: zx.Channel(0x44332211),
+				Channel: ch1,
+			}),
+		},
+		bytes: []byte{
+			0xff, 0xff, 0xff, 0xff, // handle present
+			0x00, 0x00, 0x00, 0x00, // padding
+		},
+		handleDispositions: []zx.HandleDisposition{
+			{
+				Operation: zx.HandleOpMove,
+				Handle:    *ch1.Handle(),
+				Rights:    fidl.ProtocolRights,
+				Type:      zx.ObjectTypeChannel,
+				Result:    zx.ErrOk,
+			},
+		},
+		checkRights: true,
+	}.check(t)
+	if err := ch2.Close(); err != nil {
+		t.Fatal(err)
+	}
+}
+
+// TODO(https://fxbug.dev/62647): Move to GIDL once we support protocol handles.
+func TestConformanceServerEndDecode(t *testing.T) {
+	ch1, ch2, err := zx.NewChannel(0)
+	if err != nil {
+		t.Fatal(err)
+	}
+	decodeSuccessCase{
+		name:    "handles-serverend",
+		context: testCtx,
+		input: &bindingstest.HasServerEnd{
+			ServerEnd: bindingstest.ExampleProtocolWithCtxInterfaceRequest(fidl.InterfaceRequest{
+				Channel: ch1,
 			}),
 		},
 		bytes: []byte{
@@ -692,13 +885,15 @@ func TestConformanceServerEnd(t *testing.T) {
 		},
 		handleInfos: []zx.HandleInfo{
 			{
-				Handle: zx.Handle(0x44332211),
+				Handle: *ch1.Handle(),
 				Rights: fidl.ProtocolRights,
 				Type:   zx.ObjectTypeChannel,
 			},
 		},
-		checkRights: true,
 	}.check(t)
+	if err := ch2.Close(); err != nil {
+		t.Fatal(err)
+	}
 }
 
 func TestBitsApi(t *testing.T) {
