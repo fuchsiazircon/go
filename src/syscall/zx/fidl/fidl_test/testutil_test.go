@@ -68,7 +68,7 @@ func (ex encodeSuccessCase) check(t *testing.T) {
 			}
 		})
 		defer handlePanic(t)
-		b, hd, err := encode(ex.context, ex.input)
+		b, hds, err := encode(ex.context, ex.input)
 		if err != nil {
 			t.Fatalf("failed: %s", err)
 		}
@@ -76,15 +76,27 @@ func (ex encodeSuccessCase) check(t *testing.T) {
 			t.Fatalf("expected %x, got %x", ex.bytes, b)
 		}
 		if len(ex.handleDispositions) == 0 {
-			if len(hd) != 0 {
-				t.Fatalf("no handles expected, got %d", len(hd))
+			if len(hds) != 0 {
+				t.Fatalf("no handles expected, got %d", len(hds))
 			}
-		} else if len(ex.handleDispositions) != len(hd) {
-			t.Fatalf("expected %d handles, but encode outputed %d handles", len(ex.handleDispositions), len(hd))
+		} else if len(ex.handleDispositions) != len(hds) {
+			t.Fatalf("expected %d handles, but encode outputed %d handles", len(ex.handleDispositions), len(hds))
 		} else {
 			if ex.checkRights {
-				if !reflect.DeepEqual(ex.handleDispositions, hd) {
-					t.Errorf("expected %v, got %v", ex.handleDispositions, hd)
+				for i, hd := range hds {
+					exHd := ex.handleDispositions[i]
+					if hd.Operation != exHd.Operation {
+						t.Errorf("handle disposition operation mismatch: %d vs %d (handles %d and %d)", hd.Operation, exHd.Operation, hd.Handle, exHd.Handle)
+					}
+					if hd.Type != exHd.Type {
+						t.Errorf("handle disposition type mismatch: %d vs %d (handles %d and %d)", hd.Type, exHd.Type, hd.Handle, exHd.Handle)
+					}
+					if hd.Rights != exHd.Rights {
+						t.Errorf("handle disposition rights mismatch: %d vs %d (handles %d and %d)", hd.Rights, exHd.Rights, hd.Handle, exHd.Handle)
+					}
+					if hd.Result != exHd.Result {
+						t.Errorf("handle disposition result mismatch: %d vs %d (handles %d and %d)", hd.Result, exHd.Result, hd.Handle, exHd.Handle)
+					}
 				}
 			}
 		}
