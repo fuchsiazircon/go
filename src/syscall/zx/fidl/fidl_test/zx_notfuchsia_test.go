@@ -38,3 +38,8 @@ func nextHandle() zx.Handle {
 	handleCounter++
 	return zx.Handle(handleCounter)
 }
+
+func handleEquals(h1, h2 zx.Handle) error {
+	// Can't compare handles on host.
+	return nil
+}

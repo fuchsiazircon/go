@@ -377,10 +377,18 @@ var emptyStructWithOneInsteadOfZero = []byte{
 
 // TODO(https://fxbug.dev/7832): These should move into the conformance suite too as they captured
 // actual regressions that occurred, which none of the other tests captured.
-func TestAllManualSuccessCases(t *testing.T) {
+func TestAllManualSuccessCases(t *testing.T) {	
 	// TODO(FIDL-635): Complete conversion.
 	var ipAddressConfig bindingstest.IpAddressConfig
 	ipAddressConfig.SetDhcp(true)
+	ch1, ch2, err := zx.NewChannel(0)
+	if err != nil {
+		t.Fatal(err)
+	}
+	event, err := zx.NewEvent(0)
+	if err != nil {
+		t.Fatal(err)
+	}
 	successCase{
 		name:    "add-ethernet-device-request",
 		context: testCtx,
@@ -390,7 +398,7 @@ func TestAllManualSuccessCases(t *testing.T) {
 				Name:            "ethp0003",
 				IpAddressConfig: ipAddressConfig,
 			},
-			Device: bindingstest.EthernetDeviceWithCtxInterface{Channel: zx.Channel(0xdeadbeef)},
+			Device: bindingstest.EthernetDeviceWithCtxInterface{Channel: ch1},
 		},
 		bytes: []byte{
 			0x24, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, // topological_path
@@ -411,13 +419,22 @@ func TestAllManualSuccessCases(t *testing.T) {
 		},
 		handleInfos: []zx.HandleInfo{
 			{
-				Handle: zx.Handle(0xdeadbeef),
+				Handle: *event.Handle(),
 				Rights: fidl.ProtocolRights,
 				Type:   zx.ObjectTypeChannel,
 			},
 		},
 		checkRights: true,
 	}.check(t)
+	if err := ch1.Close(); err != nil {
+		t.Fatal(err)
+	}
+	if err := ch2.Close(); err != nil {
+		t.Fatal(err)
+	}
+	if err := event.Close(); err != nil {
+		t.Fatal(err)
+	}
 
 	successCase{
 		name:    "package-resolver-resolve-request",
@@ -653,12 +670,20 @@ func TestFailuresUnmarshalNoHandles(t *testing.T) {
 
 // TODO(https://fxbug.dev/62647): Move to GIDL once we support protocol handles.
 func TestConformanceClientEnd(t *testing.T) {
+	ch1, ch2, err := zx.NewChannel(0)
+	if err != nil {
+		t.Fatal(err)
+	}
+	event, err := zx.NewEvent(0)
+	if err != nil {
+		t.Fatal(err)
+	}
 	successCase{
 		name:    "handles-clientend",
 		context: testCtx,
 		input: &bindingstest.HasClientEnd{
 			ClientEnd: bindingstest.ExampleProtocolWithCtxInterface(fidl.ChannelProxy{
-				Channel: zx.Channel(0x44332211),
+				Channel: ch1,
 			}),
 		},
 		bytes: []byte{
@@ -667,23 +692,40 @@ func TestConformanceClientEnd(t *testing.T) {
 		},
 		handleInfos: []zx.HandleInfo{
 			{
-				Handle: zx.Handle(0x44332211),
+				Handle: *event.Handle(),
 				Rights: fidl.ProtocolRights,
 				Type:   zx.ObjectTypeChannel,
 			},
 		},
 		checkRights: true,
 	}.check(t)
+	if err := ch1.Close(); err != nil {
+		t.Fatal(err)
+	}
+	if err := ch2.Close(); err != nil {
+		t.Fatal(err)
+	}
+	if err := event.Close(); err != nil {
+		t.Fatal(err)
+	}
 }
 
 // TODO(https://fxbug.dev/62647): Move to GIDL once we support protocol handles.
 func TestConformanceServerEnd(t *testing.T) {
+	ch1, ch2, err := zx.NewChannel(0)
+	if err != nil {
+		t.Fatal(err)
+	}
+	event, err := zx.NewEvent(0)
+	if err != nil {
+		t.Fatal(err)
+	}
 	successCase{
 		name:    "handles-serverend",
 		context: testCtx,
 		input: &bindingstest.HasServerEnd{
 			ServerEnd: bindingstest.ExampleProtocolWithCtxInterfaceRequest(fidl.InterfaceRequest{
-				Channel: zx.Channel(0x44332211),
+				Channel: ch1,
 			}),
 		},
 		bytes: []byte{
@@ -692,13 +734,22 @@ func TestConformanceServerEnd(t *testing.T) {
 		},
 		handleInfos: []zx.HandleInfo{
 			{
-				Handle: zx.Handle(0x44332211),
+				Handle: *event.Handle(),
 				Rights: fidl.ProtocolRights,
 				Type:   zx.ObjectTypeChannel,
 			},
 		},
 		checkRights: true,
 	}.check(t)
+	if err := ch1.Close(); err != nil {
+		t.Fatal(err)
+	}
+	if err := ch2.Close(); err != nil {
+		t.Fatal(err)
+	}
+	if err := event.Close(); err != nil {
+		t.Fatal(err)
+	}
 }
 
 func TestBitsApi(t *testing.T) {
