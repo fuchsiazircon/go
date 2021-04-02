@@ -118,7 +118,7 @@ pkg syscall/zx, const ObjectInfoJobProcesses = 9
 pkg syscall/zx, const ObjectInfoJobProcesses ideal-int
 pkg syscall/zx, const ObjectInfoKMemStats = 17
 pkg syscall/zx, const ObjectInfoKMemStats ideal-int
-pkg syscall/zx, const ObjectInfoProcess = 3
+pkg syscall/zx, const ObjectInfoProcess = 268435459
 pkg syscall/zx, const ObjectInfoProcess ideal-int
 pkg syscall/zx, const ObjectInfoProcessHandleStats = 21
 pkg syscall/zx, const ObjectInfoProcessHandleStats ideal-int
@@ -202,6 +202,12 @@ pkg syscall/zx, const ObjectTypeVmar = 18
 pkg syscall/zx, const ObjectTypeVmar ObjectType
 pkg syscall/zx, const ObjectTypeVmo = 3
 pkg syscall/zx, const ObjectTypeVmo ObjectType
+pkg syscall/zx, const ProcessInfoFlagDebuggerAttached = 4
+pkg syscall/zx, const ProcessInfoFlagDebuggerAttached ideal-int
+pkg syscall/zx, const ProcessInfoFlagExited = 2
+pkg syscall/zx, const ProcessInfoFlagExited ideal-int
+pkg syscall/zx, const ProcessInfoFlagStarted = 1
+pkg syscall/zx, const ProcessInfoFlagStarted uint32
 pkg syscall/zx, const PropJobMaxHeight = 7
 pkg syscall/zx, const PropJobMaxHeight ideal-int
 pkg syscall/zx, const PropName = 3
