@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c5088b3e_6406c724",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 30867
+      },
+      "writtenOn": "2021-04-02T16:50:44Z",
+      "side": 1,
+      "message": "The runtime uses zx_object_get_info directly as well in src/runtime/os_fuchsia.go; this is used for profiling.",
+      "revId": "827b597be5425f4f070625e81b0f2d30b0ae93ce",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    }
+  ]
+}
