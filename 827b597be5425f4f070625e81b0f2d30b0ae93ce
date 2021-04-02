@@ -52,6 +52,24 @@
       "parentUuid": "a05ef17f_31a060e7",
       "revId": "827b597be5425f4f070625e81b0f2d30b0ae93ce",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "456337d5_a6b1a770",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 23653
+      },
+      "writtenOn": "2021-04-02T17:37:11Z",
+      "side": 1,
+      "message": "Phew - and thanks! Now that you\u0027re here, mind if I promote you to a formal reviewer?\n\n(https://fuchsia-review.googlesource.com/c/fuchsia/+/510478 is the kernel change, for context)",
+      "parentUuid": "6bfefb0b_fbb63291",
+      "revId": "827b597be5425f4f070625e81b0f2d30b0ae93ce",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
     }
   ]
 }
