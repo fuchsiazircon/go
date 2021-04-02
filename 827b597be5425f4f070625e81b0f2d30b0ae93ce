@@ -16,6 +16,24 @@
       "message": "The runtime uses zx_object_get_info directly as well in src/runtime/os_fuchsia.go; this is used for profiling.",
       "revId": "827b597be5425f4f070625e81b0f2d30b0ae93ce",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a05ef17f_31a060e7",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 23653
+      },
+      "writtenOn": "2021-04-02T16:56:54Z",
+      "side": 1,
+      "message": "Hey there!\nThese were the only mentions of any of ObjectProcessInfo/ZX_INFO_PROCESS/zx_info_process_t that I could find.\nI see use of ZX_INFO_THREAD in src/runtime/os_fuchsia.go, but nothing jumps out that\u0027s process related. Do you suspect that there\u0027s more indirect usage that I would have to update? If so, any more pointers on what spellings I should be looking for?",
+      "parentUuid": "c5088b3e_6406c724",
+      "revId": "827b597be5425f4f070625e81b0f2d30b0ae93ce",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
     }
   ]
 }
