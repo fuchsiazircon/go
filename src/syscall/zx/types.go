@@ -436,7 +436,7 @@ const (
 	ObjectInfoHandleNone            = 0
 	ObjectInfoHandleValid           = 1
 	ObjectInfoHandleBasic           = 2
-	ObjectInfoProcess               = 3
+	ObjectInfoProcess               = 3 | (1 << 28)
 	ObjectInfoProcessThreads        = 4
 	ObjectInfoResourceChildren      = 5
 	ObjectInfoResourceRecords       = 6
