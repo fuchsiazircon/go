@@ -436,7 +436,7 @@ const (
 	ObjectInfoHandleNone            = 0
 	ObjectInfoHandleValid           = 1
 	ObjectInfoHandleBasic           = 2
-	ObjectInfoProcess               = 3
+	ObjectInfoProcess               = 3 | (1 << 28)
 	ObjectInfoProcessThreads        = 4
 	ObjectInfoResourceChildren      = 5
 	ObjectInfoResourceRecords       = 6
@@ -459,6 +459,12 @@ const (
 	ObjectInfoSocket                = 22
 	ObjectInfoVMO_V1                = 23 | (0 << 28)
 	ObjectInfoVMO                   = 23 | (1 << 28)
+)
+
+const (
+	ProcessInfoFlagStarted          uint32 = 1 << 0 // ZX_INFO_PROCESS_FLAG_STARTED
+	ProcessInfoFlagExited                  = 1 << 1 // ZX_INFO_PROCESS_FLAG_EXITED
+	ProcessInfoFlagDebuggerAttached        = 1 << 2 // ZX_INFO_PROCESS_FLAG_DEBUGGER_ATTACHED
 )
 
 const (
