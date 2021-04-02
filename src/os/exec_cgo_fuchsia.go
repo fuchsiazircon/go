@@ -181,7 +181,7 @@ func (p *Process) wait() (ps *ProcessState, err error) {
 	if err != nil {
 		return nil, err
 	}
-	procInfo := C.zx_info_process_t{}
+	procInfo := C.zx_info_process_v2_t{}
 	status := zx.Sys_object_get_info(procHandle, zx.ObjectInfoProcess, unsafe.Pointer(&procInfo), C.sizeof_zx_info_process_t, nil, nil)
 	if status != zx.ErrOk {
 		return nil, errors.New("error retrieving process info: " + itoa(int(status)))
