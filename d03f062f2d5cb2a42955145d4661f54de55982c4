@@ -1,0 +1,118 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9e667f84_e3b5ca76",
+        "filename": "src/syscall/zx/fidl/fidl_test/deepequals_fuchsia_test.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 36,
+      "author": {
+        "id": 31168
+      },
+      "writtenOn": "2021-04-02T10:49:02Z",
+      "side": 1,
+      "message": "Maybe `TestDecodedValueDeepEqualsReflexivity`?",
+      "range": {
+        "startLine": 36,
+        "startChar": 9,
+        "endLine": 36,
+        "endChar": 42
+      },
+      "revId": "d03f062f2d5cb2a42955145d4661f54de55982c4",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d5cd1b44_4df8a90d",
+        "filename": "src/syscall/zx/fidl/fidl_test/deepequals_fuchsia_test.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 44,
+      "author": {
+        "id": 31168
+      },
+      "writtenOn": "2021-04-02T10:49:02Z",
+      "side": 1,
+      "message": "What about doing a handle replace, and checking that it too is equal to event1? We don\u0027t seem to be testing that.",
+      "revId": "d03f062f2d5cb2a42955145d4661f54de55982c4",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c4318933_863671d2",
+        "filename": "src/syscall/zx/fidl/fidl_test/deepequals_notfuchsia_test.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 31168
+      },
+      "writtenOn": "2021-04-02T10:49:02Z",
+      "side": 1,
+      "message": "can this panic instead? it shouldn\u0027t be called on host me think",
+      "revId": "d03f062f2d5cb2a42955145d4661f54de55982c4",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "404b4a7b_83d57410",
+        "filename": "src/syscall/zx/fidl/fidl_test/deepequals_test.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 31168
+      },
+      "writtenOn": "2021-04-02T10:49:02Z",
+      "side": 1,
+      "message": "maybe just `return handleEquals(toHandle(v1), toHandle(v2))`?",
+      "revId": "d03f062f2d5cb2a42955145d4661f54de55982c4",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fe8a0c3e_ad12bf2b",
+        "filename": "src/syscall/zx/fidl/fidl_test/encoding_fuchsia_test.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 798,
+      "author": {
+        "id": 31168
+      },
+      "writtenOn": "2021-04-02T10:49:02Z",
+      "side": 1,
+      "message": "nit: why is this one here when the others are right after the channel creation?\n\n(here and below)\n\n---\n\nalso you may want a little helper to get just one channel\n```\nfunc singleChannelEnd(t *testing.T) zx.Handle {\n\tch1, ch2, err :\u003d zx.NewChannel(0)\n\tif err !\u003d nil {\n\t\tt.Fatal(err)\n\t}\n\tif err :\u003d ch2.Close(); err !\u003d nil {\n\t\tt.Fatal(err)\n\t}\n        return ch1\n}\n```",
+      "revId": "d03f062f2d5cb2a42955145d4661f54de55982c4",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1f000544_c8ef377f",
+        "filename": "src/syscall/zx/fidl/fidl_test/testutil_test.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 89,
+      "author": {
+        "id": 31168
+      },
+      "writtenOn": "2021-04-02T10:49:02Z",
+      "side": 1,
+      "message": "Here and in the 3 Errorf below: would it make sense to add the handle number, e.g. \"#3: handle disposition operation mismatch ...\"? It would be hard to know what is wrong otherwise.",
+      "range": {
+        "startLine": 89,
+        "startChar": 15,
+        "endLine": 89,
+        "endChar": 16
+      },
+      "revId": "d03f062f2d5cb2a42955145d4661f54de55982c4",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    }
+  ]
+}
