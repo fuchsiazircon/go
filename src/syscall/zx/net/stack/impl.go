@@ -806,7 +806,7 @@ const (
 )
 
 type StackAddEthernetInterfaceResult struct {
-	I_stackAddEthernetInterfaceResultTag `fidl:"x!" fidl_size_v1:"24" fidl_alignment_v1:"8" fidl_resource:"true"`
+	I_stackAddEthernetInterfaceResultTag `fidl:"x!" fidl_size_v1:"24" fidl_alignment_v1:"8" fidl_resource:"false"`
 	Response                             StackAddEthernetInterfaceResponse `fidl_ordinal:"1"`
 	Err                                  Error                             `fidl_ordinal:"2"`
 }
@@ -862,7 +862,7 @@ const (
 )
 
 type StackAddInterfaceResult struct {
-	I_stackAddInterfaceResultTag `fidl:"x!" fidl_size_v1:"24" fidl_alignment_v1:"8" fidl_resource:"true"`
+	I_stackAddInterfaceResultTag `fidl:"x!" fidl_size_v1:"24" fidl_alignment_v1:"8" fidl_resource:"false"`
 	Response                     StackAddInterfaceResponse `fidl_ordinal:"1"`
 	Err                          Error                     `fidl_ordinal:"2"`
 }
@@ -918,7 +918,7 @@ const (
 )
 
 type StackDelEthernetInterfaceResult struct {
-	I_stackDelEthernetInterfaceResultTag `fidl:"x!" fidl_size_v1:"24" fidl_alignment_v1:"8" fidl_resource:"true"`
+	I_stackDelEthernetInterfaceResultTag `fidl:"x!" fidl_size_v1:"24" fidl_alignment_v1:"8" fidl_resource:"false"`
 	Response                             StackDelEthernetInterfaceResponse `fidl_ordinal:"1"`
 	Err                                  Error                             `fidl_ordinal:"2"`
 }
@@ -974,7 +974,7 @@ const (
 )
 
 type StackGetInterfaceInfoResult struct {
-	I_stackGetInterfaceInfoResultTag `fidl:"x!" fidl_size_v1:"24" fidl_alignment_v1:"8" fidl_resource:"true"`
+	I_stackGetInterfaceInfoResultTag `fidl:"x!" fidl_size_v1:"24" fidl_alignment_v1:"8" fidl_resource:"false"`
 	Response                         StackGetInterfaceInfoResponse `fidl_ordinal:"1"`
 	Err                              Error                         `fidl_ordinal:"2"`
 }
@@ -1030,7 +1030,7 @@ const (
 )
 
 type StackEnableInterfaceResult struct {
-	I_stackEnableInterfaceResultTag `fidl:"x!" fidl_size_v1:"24" fidl_alignment_v1:"8" fidl_resource:"true"`
+	I_stackEnableInterfaceResultTag `fidl:"x!" fidl_size_v1:"24" fidl_alignment_v1:"8" fidl_resource:"false"`
 	Response                        StackEnableInterfaceResponse `fidl_ordinal:"1"`
 	Err                             Error                        `fidl_ordinal:"2"`
 }
@@ -1086,7 +1086,7 @@ const (
 )
 
 type StackDisableInterfaceResult struct {
-	I_stackDisableInterfaceResultTag `fidl:"x!" fidl_size_v1:"24" fidl_alignment_v1:"8" fidl_resource:"true"`
+	I_stackDisableInterfaceResultTag `fidl:"x!" fidl_size_v1:"24" fidl_alignment_v1:"8" fidl_resource:"false"`
 	Response                         StackDisableInterfaceResponse `fidl_ordinal:"1"`
 	Err                              Error                         `fidl_ordinal:"2"`
 }
@@ -1142,7 +1142,7 @@ const (
 )
 
 type StackAddInterfaceAddressResult struct {
-	I_stackAddInterfaceAddressResultTag `fidl:"x!" fidl_size_v1:"24" fidl_alignment_v1:"8" fidl_resource:"true"`
+	I_stackAddInterfaceAddressResultTag `fidl:"x!" fidl_size_v1:"24" fidl_alignment_v1:"8" fidl_resource:"false"`
 	Response                            StackAddInterfaceAddressResponse `fidl_ordinal:"1"`
 	Err                                 Error                            `fidl_ordinal:"2"`
 }
@@ -1198,7 +1198,7 @@ const (
 )
 
 type StackDelInterfaceAddressResult struct {
-	I_stackDelInterfaceAddressResultTag `fidl:"x!" fidl_size_v1:"24" fidl_alignment_v1:"8" fidl_resource:"true"`
+	I_stackDelInterfaceAddressResultTag `fidl:"x!" fidl_size_v1:"24" fidl_alignment_v1:"8" fidl_resource:"false"`
 	Response                            StackDelInterfaceAddressResponse `fidl_ordinal:"1"`
 	Err                                 Error                            `fidl_ordinal:"2"`
 }
@@ -1254,7 +1254,7 @@ const (
 )
 
 type StackAddForwardingEntryResult struct {
-	I_stackAddForwardingEntryResultTag `fidl:"x!" fidl_size_v1:"24" fidl_alignment_v1:"8" fidl_resource:"true"`
+	I_stackAddForwardingEntryResultTag `fidl:"x!" fidl_size_v1:"24" fidl_alignment_v1:"8" fidl_resource:"false"`
 	Response                           StackAddForwardingEntryResponse `fidl_ordinal:"1"`
 	Err                                Error                           `fidl_ordinal:"2"`
 }
@@ -1310,7 +1310,7 @@ const (
 )
 
 type StackDelForwardingEntryResult struct {
-	I_stackDelForwardingEntryResultTag `fidl:"x!" fidl_size_v1:"24" fidl_alignment_v1:"8" fidl_resource:"true"`
+	I_stackDelForwardingEntryResultTag `fidl:"x!" fidl_size_v1:"24" fidl_alignment_v1:"8" fidl_resource:"false"`
 	Response                           StackDelForwardingEntryResponse `fidl_ordinal:"1"`
 	Err                                Error                           `fidl_ordinal:"2"`
 }
@@ -1366,7 +1366,7 @@ const (
 )
 
 type StackEnablePacketFilterResult struct {
-	I_stackEnablePacketFilterResultTag `fidl:"x!" fidl_size_v1:"24" fidl_alignment_v1:"8" fidl_resource:"true"`
+	I_stackEnablePacketFilterResultTag `fidl:"x!" fidl_size_v1:"24" fidl_alignment_v1:"8" fidl_resource:"false"`
 	Response                           StackEnablePacketFilterResponse `fidl_ordinal:"1"`
 	Err                                Error                           `fidl_ordinal:"2"`
 }
@@ -1422,7 +1422,7 @@ const (
 )
 
 type StackDisablePacketFilterResult struct {
-	I_stackDisablePacketFilterResultTag `fidl:"x!" fidl_size_v1:"24" fidl_alignment_v1:"8" fidl_resource:"true"`
+	I_stackDisablePacketFilterResultTag `fidl:"x!" fidl_size_v1:"24" fidl_alignment_v1:"8" fidl_resource:"false"`
 	Response                            StackDisablePacketFilterResponse `fidl_ordinal:"1"`
 	Err                                 Error                            `fidl_ordinal:"2"`
 }
@@ -1478,7 +1478,7 @@ const (
 )
 
 type LogSetLogLevelResult struct {
-	I_logSetLogLevelResultTag `fidl:"x!" fidl_size_v1:"24" fidl_alignment_v1:"8" fidl_resource:"true"`
+	I_logSetLogLevelResultTag `fidl:"x!" fidl_size_v1:"24" fidl_alignment_v1:"8" fidl_resource:"false"`
 	Response                  LogSetLogLevelResponse `fidl_ordinal:"1"`
 	Err                       Error                  `fidl_ordinal:"2"`
 }

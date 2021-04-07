@@ -793,7 +793,7 @@ func (msg *TestUcharEnumVec) Marshaler() _bindings.Marshaler {
 
 type HandleRightsSubtypeTestStruct struct {
 	_ struct{}  `fidl:"s" fidl_size_v1:"16" fidl_alignment_v1:"8"`
-	H []_zx.VMO `fidl_offset_v1:"0" fidl_handle_subtype:"3" fidl_handle_rights:"3" fidl_bounds:",0"`
+	H []_zx.VMO `fidl_offset_v1:"0" fidl_handle_subtype:"3" fidl_handle_rights:"6" fidl_bounds:",0"`
 }
 
 var _mHandleRightsSubtypeTestStruct = _bindings.CreateLazyMarshaler(HandleRightsSubtypeTestStruct{})
