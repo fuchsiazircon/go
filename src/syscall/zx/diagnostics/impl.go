@@ -335,7 +335,7 @@ func (msg *SubtreeSelector) Marshaler() _bindings.Marshaler {
 }
 
 // A selector defining a set of nodes to match, and on those matched nodes a set of named
-// propperties to match.
+// properties to match.
 type PropertySelector struct {
 	_ struct{} `fidl:"s" fidl_size_v1:"40" fidl_alignment_v1:"8"`
 	// A vector of StringSelectors which serve as a pattern matcher
@@ -706,6 +706,10 @@ type StringSelector struct {
 	//   eg: a*b will match any string that starts with a and ends with b.
 	//   eg: a*b*c will match any string that starts with a and ends with c, with `b`
 	//       in the middle.
+	//
+	//   In addition, the "**" literal is treated as a special sequence that may match
+	//   multiple levels in a component selector only. See |ComponentSelector| for
+	//   details.
 	StringPattern string `fidl_bounds:"100" fidl_ordinal:"1"`
 	//  This is a provided string that defines an exact string to match against. No
 	//  characters are treated as special, or carry special syntax.
@@ -890,6 +894,85 @@ func (u *Interest) GetUnknownData() map[uint64]_bindings.UnknownData {
 	return u.I_unknownData.(map[uint64]_bindings.UnknownData)
 }
 
+// Parameters which configure a diagnostics stream's performance properties.
+type PerformanceConfiguration struct {
+	_             struct{} `fidl:"t" fidl_size_v1:"16" fidl_alignment_v1:"8" fidl_resource:"false"`
+	I_unknownData interface{}
+	// Maximum aggregate size of all formatted contents returned by
+	// the batch iterator for a diagnostics stream. If this value is set for a stream
+	// configured in subscribe mode, the stream will terminate when the max size has
+	// been reached.
+	// NOTE: OPTIONAL
+	MaxAggregateContentSizeBytes        uint64 `fidl_ordinal:"1"`
+	MaxAggregateContentSizeBytesPresent bool
+	// Configuration specifying max number of seconds to wait for a single
+	// component to have its diagnostics data "pumped". This value can used
+	// for testing or if you know the component you are interested is in under
+	// heavy load.
+	// If not provided, then PER_COMPONENT_ASYNC_TIMEOUT_SECONDS as defined in
+	// https://fuchsia.googlesource.com/fuchsia/+/refs/heads/master/src/diagnostics/archivist/src/constants.rs
+	// will be used.
+	// NOTE: OPTIONAL
+	BatchRetrievalTimeoutSeconds        int64 `fidl_ordinal:"2"`
+	BatchRetrievalTimeoutSecondsPresent bool
+}
+
+func (u *PerformanceConfiguration) SetMaxAggregateContentSizeBytes(maxAggregateContentSizeBytes uint64) {
+	u.MaxAggregateContentSizeBytes = maxAggregateContentSizeBytes
+	u.MaxAggregateContentSizeBytesPresent = true
+}
+
+func (u *PerformanceConfiguration) GetMaxAggregateContentSizeBytes() uint64 {
+	return u.MaxAggregateContentSizeBytes
+}
+
+func (u *PerformanceConfiguration) GetMaxAggregateContentSizeBytesWithDefault(_default uint64) uint64 {
+	if !u.HasMaxAggregateContentSizeBytes() {
+		return _default
+	}
+	return u.MaxAggregateContentSizeBytes
+}
+
+func (u *PerformanceConfiguration) HasMaxAggregateContentSizeBytes() bool {
+	return u.MaxAggregateContentSizeBytesPresent
+}
+
+func (u *PerformanceConfiguration) ClearMaxAggregateContentSizeBytes() {
+	u.MaxAggregateContentSizeBytesPresent = false
+}
+
+func (u *PerformanceConfiguration) SetBatchRetrievalTimeoutSeconds(batchRetrievalTimeoutSeconds int64) {
+	u.BatchRetrievalTimeoutSeconds = batchRetrievalTimeoutSeconds
+	u.BatchRetrievalTimeoutSecondsPresent = true
+}
+
+func (u *PerformanceConfiguration) GetBatchRetrievalTimeoutSeconds() int64 {
+	return u.BatchRetrievalTimeoutSeconds
+}
+
+func (u *PerformanceConfiguration) GetBatchRetrievalTimeoutSecondsWithDefault(_default int64) int64 {
+	if !u.HasBatchRetrievalTimeoutSeconds() {
+		return _default
+	}
+	return u.BatchRetrievalTimeoutSeconds
+}
+
+func (u *PerformanceConfiguration) HasBatchRetrievalTimeoutSeconds() bool {
+	return u.BatchRetrievalTimeoutSecondsPresent
+}
+
+func (u *PerformanceConfiguration) ClearBatchRetrievalTimeoutSeconds() {
+	u.BatchRetrievalTimeoutSecondsPresent = false
+}
+
+func (u *PerformanceConfiguration) HasUnknownData() bool {
+	return u.I_unknownData != nil
+}
+
+func (u *PerformanceConfiguration) GetUnknownData() map[uint64]_bindings.UnknownData {
+	return u.I_unknownData.(map[uint64]_bindings.UnknownData)
+}
+
 // Parameters needed to configure a stream of diagnostics information.
 type StreamParameters struct {
 	_             struct{} `fidl:"t" fidl_size_v1:"16" fidl_alignment_v1:"8" fidl_resource:"false"`
@@ -919,11 +1002,16 @@ type StreamParameters struct {
 	// component to have its diagnostics data "pumped". This value can used
 	// for testing or if you know the component you are interested is in under
 	// heavy load.
-	// If not provided, then PER_COMPONENT_ASYNC_TIMEOUT_SECONDS as defined
-	// in //src/diagnostics/archivist/src/constants.rs will be used.
+	// If not provided, then PER_COMPONENT_ASYNC_TIMEOUT_SECONDS as defined in
+	// https://fuchsia.googlesource.com/fuchsia/+/refs/heads/master/src/diagnostics/archivist/src/constants.rs
+	// will be used.
 	// NOTE: OPTIONAL
 	BatchRetrievalTimeoutSeconds        int64 `fidl_ordinal:"5"`
 	BatchRetrievalTimeoutSecondsPresent bool
+	// Parameters which configure a diagnostics stream's performance properties.
+	// NOTE: OPTIONAL
+	PerformanceConfiguration        PerformanceConfiguration `fidl_ordinal:"6"`
+	PerformanceConfigurationPresent bool
 }
 
 func (u *StreamParameters) SetDataType(dataType DataType) {
@@ -1046,6 +1134,30 @@ func (u *StreamParameters) ClearBatchRetrievalTimeoutSeconds() {
 	u.BatchRetrievalTimeoutSecondsPresent = false
 }
 
+func (u *StreamParameters) SetPerformanceConfiguration(performanceConfiguration PerformanceConfiguration) {
+	u.PerformanceConfiguration = performanceConfiguration
+	u.PerformanceConfigurationPresent = true
+}
+
+func (u *StreamParameters) GetPerformanceConfiguration() PerformanceConfiguration {
+	return u.PerformanceConfiguration
+}
+
+func (u *StreamParameters) GetPerformanceConfigurationWithDefault(_default PerformanceConfiguration) PerformanceConfiguration {
+	if !u.HasPerformanceConfiguration() {
+		return _default
+	}
+	return u.PerformanceConfiguration
+}
+
+func (u *StreamParameters) HasPerformanceConfiguration() bool {
+	return u.PerformanceConfigurationPresent
+}
+
+func (u *StreamParameters) ClearPerformanceConfiguration() {
+	u.PerformanceConfigurationPresent = false
+}
+
 func (u *StreamParameters) HasUnknownData() bool {
 	return u.I_unknownData != nil
 }
@@ -1059,9 +1171,19 @@ func (u *StreamParameters) GetUnknownData() map[uint64]_bindings.UnknownData {
 //
 // Component selectors support wildcarding, which will glob a single "level" of a
 // component moniker. eg:
-//    hub/*/echo.cmx
-// will match all echo.cmx instances running only in realms directly under hub, but none
+//    core/*/echo
+// will match all echo instances running only in realms directly under core, but none
 // nested further.
+//
+// Component selectors also support a recursive wildcard, which will glob multiple
+// "levels" of a component moniker. eg:
+//    core/**
+// will match all component instances running under core/ and all descendants of it.
+// Note that the wildcard does not select core itself. Clients that wish to choose a
+// subtree including the root should pass two selectors, eg:
+//    core
+//    core/**
+// The recursive wildcard is only allowed as the final segment of the selector.
 type ComponentSelector struct {
 	_             struct{} `fidl:"t" fidl_size_v1:"16" fidl_alignment_v1:"8" fidl_resource:"false"`
 	I_unknownData interface{}
