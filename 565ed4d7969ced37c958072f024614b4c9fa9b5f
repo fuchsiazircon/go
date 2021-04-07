@@ -16,6 +16,24 @@
       "message": "remove this TODO?",
       "revId": "565ed4d7969ced37c958072f024614b4c9fa9b5f",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "008bc6fc_4b133ba3",
+        "filename": "src/syscall/zx/fidl/internal/bindingstest/test.test.fidl",
+        "patchSetId": 10
+      },
+      "lineNbr": 238,
+      "author": {
+        "id": 7766
+      },
+      "writtenOn": "2021-04-07T23:32:45Z",
+      "side": 0,
+      "message": "Oops, thanks.",
+      "parentUuid": "a9e000c6_4ffe7074",
+      "revId": "565ed4d7969ced37c958072f024614b4c9fa9b5f",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
     }
   ]
 }
