@@ -236,7 +236,7 @@ protocol Test1 {
     -> Surprise(string foo);
     // 7 is READ | TRANSFER | DUPLICATE
     // TODO(fxbug.dev/43948) Replace with zx.rights.READ | ...
-    EchoHandleRights(zx.handle:<PORT, 7> h) -> (uint32 rights);
+    EchoHandleRights(zx.handle:<PORT, zx.rights.READ | zx.rights.TRANSFER | zx.rights.DUPLICATE> h) -> (uint32 rights);
 };
 
 protocol ExampleProtocol {};
@@ -374,9 +374,7 @@ struct TestUcharEnumVec {
 };
 
 resource struct HandleRightsSubtypeTestStruct {
-    // 3 is READ | TRANSFER
-    // TODO(fxbug.dev/43948) Replace with zx.rights.READ | ...
-    vector<zx.handle:<VMO, 3>> h;
+    vector<zx.handle:<VMO, zx.rights.READ | zx.rights.TRANSFER>> h;
 };
 
 resource struct PlainHandleTestStruct {
