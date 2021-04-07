@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a9e000c6_4ffe7074",
+        "filename": "src/syscall/zx/fidl/internal/bindingstest/test.test.fidl",
+        "patchSetId": 10
+      },
+      "lineNbr": 238,
+      "author": {
+        "id": 30935
+      },
+      "writtenOn": "2021-04-07T23:31:17Z",
+      "side": 0,
+      "message": "remove this TODO?",
+      "revId": "565ed4d7969ced37c958072f024614b4c9fa9b5f",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    }
+  ]
+}
