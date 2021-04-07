@@ -225,6 +225,16 @@ func (x SeekOrigin) String() string {
 	return "Unknown"
 }
 
+type DirectoryUnlink2Response struct {
+	_ struct{} `fidl:"s" fidl_size_v1:"1" fidl_alignment_v1:"1"`
+}
+
+var _mDirectoryUnlink2Response = _bindings.CreateLazyMarshaler(DirectoryUnlink2Response{})
+
+func (msg *DirectoryUnlink2Response) Marshaler() _bindings.Marshaler {
+	return _mDirectoryUnlink2Response
+}
+
 // The default protocol, interface information must be acquired some
 // other way.
 type Service struct {
@@ -1061,26 +1071,26 @@ func (msg *directoryWithCtxAddInotifyFilterRequest) Marshaler() _bindings.Marsha
 	return _mdirectoryWithCtxAddInotifyFilterRequest
 }
 
-type directoryWithCtxUnlinkRequest struct {
+type directoryWithCtxUnlink2Request struct {
 	_    struct{} `fidl:"s" fidl_size_v1:"16" fidl_alignment_v1:"8"`
-	Path string   `fidl_offset_v1:"0" fidl_bounds:"4096"`
+	Path string   `fidl_offset_v1:"0" fidl_bounds:"4095"`
 }
 
-var _mdirectoryWithCtxUnlinkRequest = _bindings.CreateLazyMarshaler(directoryWithCtxUnlinkRequest{})
+var _mdirectoryWithCtxUnlink2Request = _bindings.CreateLazyMarshaler(directoryWithCtxUnlink2Request{})
 
-func (msg *directoryWithCtxUnlinkRequest) Marshaler() _bindings.Marshaler {
-	return _mdirectoryWithCtxUnlinkRequest
+func (msg *directoryWithCtxUnlink2Request) Marshaler() _bindings.Marshaler {
+	return _mdirectoryWithCtxUnlink2Request
 }
 
-type directoryWithCtxUnlinkResponse struct {
-	_ struct{} `fidl:"s" fidl_size_v1:"8" fidl_alignment_v1:"8"`
-	S int32    `fidl_offset_v1:"0"`
+type directoryWithCtxUnlink2Response struct {
+	_      struct{}               `fidl:"s" fidl_size_v1:"24" fidl_alignment_v1:"8"`
+	Result DirectoryUnlink2Result `fidl_offset_v1:"0"`
 }
 
-var _mdirectoryWithCtxUnlinkResponse = _bindings.CreateLazyMarshaler(directoryWithCtxUnlinkResponse{})
+var _mdirectoryWithCtxUnlink2Response = _bindings.CreateLazyMarshaler(directoryWithCtxUnlink2Response{})
 
-func (msg *directoryWithCtxUnlinkResponse) Marshaler() _bindings.Marshaler {
-	return _mdirectoryWithCtxUnlinkResponse
+func (msg *directoryWithCtxUnlink2Response) Marshaler() _bindings.Marshaler {
+	return _mdirectoryWithCtxUnlink2Response
 }
 
 type directoryWithCtxReadDirentsRequest struct {
@@ -1355,26 +1365,26 @@ func (msg *directoryAdminWithCtxAddInotifyFilterRequest) Marshaler() _bindings.M
 	return _mdirectoryAdminWithCtxAddInotifyFilterRequest
 }
 
-type directoryAdminWithCtxUnlinkRequest struct {
+type directoryAdminWithCtxUnlink2Request struct {
 	_    struct{} `fidl:"s" fidl_size_v1:"16" fidl_alignment_v1:"8"`
-	Path string   `fidl_offset_v1:"0" fidl_bounds:"4096"`
+	Path string   `fidl_offset_v1:"0" fidl_bounds:"4095"`
 }
 
-var _mdirectoryAdminWithCtxUnlinkRequest = _bindings.CreateLazyMarshaler(directoryAdminWithCtxUnlinkRequest{})
+var _mdirectoryAdminWithCtxUnlink2Request = _bindings.CreateLazyMarshaler(directoryAdminWithCtxUnlink2Request{})
 
-func (msg *directoryAdminWithCtxUnlinkRequest) Marshaler() _bindings.Marshaler {
-	return _mdirectoryAdminWithCtxUnlinkRequest
+func (msg *directoryAdminWithCtxUnlink2Request) Marshaler() _bindings.Marshaler {
+	return _mdirectoryAdminWithCtxUnlink2Request
 }
 
-type directoryAdminWithCtxUnlinkResponse struct {
-	_ struct{} `fidl:"s" fidl_size_v1:"8" fidl_alignment_v1:"8"`
-	S int32    `fidl_offset_v1:"0"`
+type directoryAdminWithCtxUnlink2Response struct {
+	_      struct{}               `fidl:"s" fidl_size_v1:"24" fidl_alignment_v1:"8"`
+	Result DirectoryUnlink2Result `fidl_offset_v1:"0"`
 }
 
-var _mdirectoryAdminWithCtxUnlinkResponse = _bindings.CreateLazyMarshaler(directoryAdminWithCtxUnlinkResponse{})
+var _mdirectoryAdminWithCtxUnlink2Response = _bindings.CreateLazyMarshaler(directoryAdminWithCtxUnlink2Response{})
 
-func (msg *directoryAdminWithCtxUnlinkResponse) Marshaler() _bindings.Marshaler {
-	return _mdirectoryAdminWithCtxUnlinkResponse
+func (msg *directoryAdminWithCtxUnlink2Response) Marshaler() _bindings.Marshaler {
+	return _mdirectoryAdminWithCtxUnlink2Response
 }
 
 type directoryAdminWithCtxReadDirentsRequest struct {
@@ -1586,6 +1596,62 @@ var _mdirectoryAdminWithCtxGetDevicePathResponse = _bindings.CreateLazyMarshaler
 
 func (msg *directoryAdminWithCtxGetDevicePathResponse) Marshaler() _bindings.Marshaler {
 	return _mdirectoryAdminWithCtxGetDevicePathResponse
+}
+
+type I_directoryUnlink2ResultTag uint64
+
+const (
+	DirectoryUnlink2ResultResponse = 1 // 0x00000001
+	DirectoryUnlink2ResultErr      = 2 // 0x00000002
+)
+
+type DirectoryUnlink2Result struct {
+	I_directoryUnlink2ResultTag `fidl:"x!" fidl_size_v1:"24" fidl_alignment_v1:"8" fidl_resource:"false"`
+	Response                    DirectoryUnlink2Response `fidl_ordinal:"1"`
+	Err                         int32                    `fidl_ordinal:"2"`
+}
+
+func (_m *DirectoryUnlink2Result) reset() {
+	switch _m.I_directoryUnlink2ResultTag {
+	case 1:
+		var _zeroed DirectoryUnlink2Response
+		_m.Response = _zeroed
+	case 2:
+		var _zeroed int32
+		_m.Err = _zeroed
+	}
+}
+
+func (_m *DirectoryUnlink2Result) Which() I_directoryUnlink2ResultTag {
+	return _m.I_directoryUnlink2ResultTag
+}
+
+func (_m *DirectoryUnlink2Result) Ordinal() uint64 {
+	return uint64(_m.I_directoryUnlink2ResultTag)
+}
+
+func (_m *DirectoryUnlink2Result) SetResponse(response DirectoryUnlink2Response) {
+	_m.reset()
+	_m.I_directoryUnlink2ResultTag = DirectoryUnlink2ResultResponse
+	_m.Response = response
+}
+
+func DirectoryUnlink2ResultWithResponse(response DirectoryUnlink2Response) DirectoryUnlink2Result {
+	var _u DirectoryUnlink2Result
+	_u.SetResponse(response)
+	return _u
+}
+
+func (_m *DirectoryUnlink2Result) SetErr(err int32) {
+	_m.reset()
+	_m.I_directoryUnlink2ResultTag = DirectoryUnlink2ResultErr
+	_m.Err = err
+}
+
+func DirectoryUnlink2ResultWithErr(err int32) DirectoryUnlink2Result {
+	var _u DirectoryUnlink2Result
+	_u.SetErr(err)
+	return _u
 }
 
 type I_nodeInfoTag uint64
@@ -2818,7 +2884,7 @@ const (
 	DirectoryNodeSetFlagsOrdinal     uint64 = 0x5295b76c71fde733
 	DirectoryOpenOrdinal             uint64 = 0x2c5044561d685ec0
 	DirectoryAddInotifyFilterOrdinal uint64 = 0x5bf289cc866b68cb
-	DirectoryUnlinkOrdinal           uint64 = 0x5a0ff90760a8bc23
+	DirectoryUnlink2Ordinal          uint64 = 0x32f27ce3909bacbc
 	DirectoryReadDirentsOrdinal      uint64 = 0x3582806bf27faa0a
 	DirectoryRewindOrdinal           uint64 = 0x16b1202af0f34c71
 	DirectoryGetTokenOrdinal         uint64 = 0x26ae9d18763c8655
@@ -3016,41 +3082,40 @@ func (p *DirectoryWithCtxInterface) AddInotifyFilter(ctx_ _bindings.Context, pat
 	return err_
 }
 
-// Detaches an object from this directory object.
+// Removes a child node from the this directory's list of entries.
 //
-// The underlying object may or may not be deleted after this method
-// completes: although the link will be removed from the containing directory,
+// Note: this does not guarantee that the underlying object is destroyed.
+// Although the link will be removed from the containing directory,
 // objects with multiple references (such as files which are still open)
-// will not actually be destroyed until all references are removed.
+// will not actually be destroyed until all references are closed.
 //
-// If a directory is unlinked while it still has an open reference,
-// it must become read-only, preventing new entries from being created
-// until all references close and the directory is destroyed.
+// + `path` identifies the node to be detached.
+//   If `path` contains multiple segments, then the directory is traversed,
+//   one segment at a time, relative to the directory represented by this
+//   connection.
 //
-// `path` identifies the file which should be detached.
-// If `path` contains multiple segments, separated by "/" characters,
-// then the directory is traversed, one segment at a time, relative to the
-// originally accessed Directory.
-//
-// Returns:
-//   `ZX_ERR_ACCESS_DENIED` if the connection (or the underlying filesystem) does not
-//     allow writable access.
-//   `ZX_ERR_INVALID_ARGS` if `path` contains ".." segments.
-//   `ZX_ERR_NOT_EMPTY` if `path` refers to a non-empty directory.
-//   `ZX_ERR_UNAVAILABLE` if `path` refers to a mount point, containing a remote channel.
-//   `ZX_ERR_UNAVAILABLE` if `path` is ".".
+// * error `ZX_ERR_ACCESS_DENIED` if the connection does not have
+//   [`Rights.WRITE_BYTES`].
+// * error `ZX_ERR_NOT_SUPPORTED` if the underlying filesystem does not
+//   support writing.
+// * error `ZX_ERR_BAD_PATH` if `path` is invalid.
+// * error `ZX_ERR_NOT_EMPTY` if `path` refers to a non-empty directory.
+// * error `ZX_ERR_UNAVAILABLE` if `path` refers to a mount point,
+//   containing a remote channel.
 //
 // Other errors may be returned for filesystem-specific reasons.
 //
-// This method requires following rights: `OPEN_RIGHT_WRITABLE`, otherwise returns
-// `ZX_ERR_BAD_HANDLE`.
-func (p *DirectoryWithCtxInterface) Unlink(ctx_ _bindings.Context, path string) (int32, error) {
-	req_ := &directoryWithCtxUnlinkRequest{
+// This method requires the following rights:
+//
+// * [`Rights.ENUMERATE`]
+// * [`Rights.MODIFY_DIRECTORY`]
+func (p *DirectoryWithCtxInterface) Unlink2(ctx_ _bindings.Context, path string) (DirectoryUnlink2Result, error) {
+	req_ := &directoryWithCtxUnlink2Request{
 		Path: path,
 	}
-	resp_ := &directoryWithCtxUnlinkResponse{}
-	err_ := ((*_bindings.ChannelProxy)(p)).Call(DirectoryUnlinkOrdinal, req_, resp_)
-	return resp_.S, err_
+	resp_ := &directoryWithCtxUnlink2Response{}
+	err_ := ((*_bindings.ChannelProxy)(p)).Call(DirectoryUnlink2Ordinal, req_, resp_)
+	return resp_.Result, err_
 }
 
 // Reads a collection of variably sized dirents into a buffer.
@@ -3286,35 +3351,34 @@ type DirectoryWithCtx interface {
 	//   inotify instance on inotify init.
 	//
 	AddInotifyFilter(ctx_ _bindings.Context, path string, filters fuchsiaio2.InotifyWatchMask, watchDescriptor uint32, socket _zx.Socket) error
-	// Detaches an object from this directory object.
+	// Removes a child node from the this directory's list of entries.
 	//
-	// The underlying object may or may not be deleted after this method
-	// completes: although the link will be removed from the containing directory,
+	// Note: this does not guarantee that the underlying object is destroyed.
+	// Although the link will be removed from the containing directory,
 	// objects with multiple references (such as files which are still open)
-	// will not actually be destroyed until all references are removed.
+	// will not actually be destroyed until all references are closed.
 	//
-	// If a directory is unlinked while it still has an open reference,
-	// it must become read-only, preventing new entries from being created
-	// until all references close and the directory is destroyed.
+	// + `path` identifies the node to be detached.
+	//   If `path` contains multiple segments, then the directory is traversed,
+	//   one segment at a time, relative to the directory represented by this
+	//   connection.
 	//
-	// `path` identifies the file which should be detached.
-	// If `path` contains multiple segments, separated by "/" characters,
-	// then the directory is traversed, one segment at a time, relative to the
-	// originally accessed Directory.
-	//
-	// Returns:
-	//   `ZX_ERR_ACCESS_DENIED` if the connection (or the underlying filesystem) does not
-	//     allow writable access.
-	//   `ZX_ERR_INVALID_ARGS` if `path` contains ".." segments.
-	//   `ZX_ERR_NOT_EMPTY` if `path` refers to a non-empty directory.
-	//   `ZX_ERR_UNAVAILABLE` if `path` refers to a mount point, containing a remote channel.
-	//   `ZX_ERR_UNAVAILABLE` if `path` is ".".
+	// * error `ZX_ERR_ACCESS_DENIED` if the connection does not have
+	//   [`Rights.WRITE_BYTES`].
+	// * error `ZX_ERR_NOT_SUPPORTED` if the underlying filesystem does not
+	//   support writing.
+	// * error `ZX_ERR_BAD_PATH` if `path` is invalid.
+	// * error `ZX_ERR_NOT_EMPTY` if `path` refers to a non-empty directory.
+	// * error `ZX_ERR_UNAVAILABLE` if `path` refers to a mount point,
+	//   containing a remote channel.
 	//
 	// Other errors may be returned for filesystem-specific reasons.
 	//
-	// This method requires following rights: `OPEN_RIGHT_WRITABLE`, otherwise returns
-	// `ZX_ERR_BAD_HANDLE`.
-	Unlink(ctx_ _bindings.Context, path string) (int32, error)
+	// This method requires the following rights:
+	//
+	// * [`Rights.ENUMERATE`]
+	// * [`Rights.MODIFY_DIRECTORY`]
+	Unlink2(ctx_ _bindings.Context, path string) (DirectoryUnlink2Result, error)
 	// Reads a collection of variably sized dirents into a buffer.
 	// The number of dirents in a directory may be very large: akin to
 	// calling read multiple times on a file, directories have a seek
@@ -3500,8 +3564,8 @@ func (s_ *DirectoryWithCtxStub) Dispatch(args_ _bindings.DispatchArgs) (_binding
 		}
 		err_ := s_.Impl.AddInotifyFilter(args_.Ctx, in_.Path, in_.Filters, in_.WatchDescriptor, in_.Socket)
 		return nil, false, err_
-	case DirectoryUnlinkOrdinal:
-		in_ := directoryWithCtxUnlinkRequest{}
+	case DirectoryUnlink2Ordinal:
+		in_ := directoryWithCtxUnlink2Request{}
 		marshalerCtx, ok := _bindings.GetMarshalerContext(args_.Ctx)
 		if !ok {
 			return nil, false, _bindings.ErrMissingMarshalerContext
@@ -3509,9 +3573,9 @@ func (s_ *DirectoryWithCtxStub) Dispatch(args_ _bindings.DispatchArgs) (_binding
 		if _, _, err_ := _bindings.UnmarshalWithContext2(marshalerCtx, args_.Bytes, args_.HandleInfos, &in_); err_ != nil {
 			return nil, false, err_
 		}
-		s, err_ := s_.Impl.Unlink(args_.Ctx, in_.Path)
-		out_ := directoryWithCtxUnlinkResponse{}
-		out_.S = s
+		result, err_ := s_.Impl.Unlink2(args_.Ctx, in_.Path)
+		out_ := directoryWithCtxUnlink2Response{}
+		out_.Result = result
 		return &out_, true, err_
 	case DirectoryReadDirentsOrdinal:
 		in_ := directoryWithCtxReadDirentsRequest{}
@@ -3603,7 +3667,7 @@ const (
 	DirectoryAdminNodeSetFlagsOrdinal     uint64 = 0x5295b76c71fde733
 	DirectoryAdminOpenOrdinal             uint64 = 0x2c5044561d685ec0
 	DirectoryAdminAddInotifyFilterOrdinal uint64 = 0x5bf289cc866b68cb
-	DirectoryAdminUnlinkOrdinal           uint64 = 0x5a0ff90760a8bc23
+	DirectoryAdminUnlink2Ordinal          uint64 = 0x32f27ce3909bacbc
 	DirectoryAdminReadDirentsOrdinal      uint64 = 0x3582806bf27faa0a
 	DirectoryAdminRewindOrdinal           uint64 = 0x16b1202af0f34c71
 	DirectoryAdminGetTokenOrdinal         uint64 = 0x26ae9d18763c8655
@@ -3807,41 +3871,40 @@ func (p *DirectoryAdminWithCtxInterface) AddInotifyFilter(ctx_ _bindings.Context
 	return err_
 }
 
-// Detaches an object from this directory object.
+// Removes a child node from the this directory's list of entries.
 //
-// The underlying object may or may not be deleted after this method
-// completes: although the link will be removed from the containing directory,
+// Note: this does not guarantee that the underlying object is destroyed.
+// Although the link will be removed from the containing directory,
 // objects with multiple references (such as files which are still open)
-// will not actually be destroyed until all references are removed.
+// will not actually be destroyed until all references are closed.
 //
-// If a directory is unlinked while it still has an open reference,
-// it must become read-only, preventing new entries from being created
-// until all references close and the directory is destroyed.
+// + `path` identifies the node to be detached.
+//   If `path` contains multiple segments, then the directory is traversed,
+//   one segment at a time, relative to the directory represented by this
+//   connection.
 //
-// `path` identifies the file which should be detached.
-// If `path` contains multiple segments, separated by "/" characters,
-// then the directory is traversed, one segment at a time, relative to the
-// originally accessed Directory.
-//
-// Returns:
-//   `ZX_ERR_ACCESS_DENIED` if the connection (or the underlying filesystem) does not
-//     allow writable access.
-//   `ZX_ERR_INVALID_ARGS` if `path` contains ".." segments.
-//   `ZX_ERR_NOT_EMPTY` if `path` refers to a non-empty directory.
-//   `ZX_ERR_UNAVAILABLE` if `path` refers to a mount point, containing a remote channel.
-//   `ZX_ERR_UNAVAILABLE` if `path` is ".".
+// * error `ZX_ERR_ACCESS_DENIED` if the connection does not have
+//   [`Rights.WRITE_BYTES`].
+// * error `ZX_ERR_NOT_SUPPORTED` if the underlying filesystem does not
+//   support writing.
+// * error `ZX_ERR_BAD_PATH` if `path` is invalid.
+// * error `ZX_ERR_NOT_EMPTY` if `path` refers to a non-empty directory.
+// * error `ZX_ERR_UNAVAILABLE` if `path` refers to a mount point,
+//   containing a remote channel.
 //
 // Other errors may be returned for filesystem-specific reasons.
 //
-// This method requires following rights: `OPEN_RIGHT_WRITABLE`, otherwise returns
-// `ZX_ERR_BAD_HANDLE`.
-func (p *DirectoryAdminWithCtxInterface) Unlink(ctx_ _bindings.Context, path string) (int32, error) {
-	req_ := &directoryAdminWithCtxUnlinkRequest{
+// This method requires the following rights:
+//
+// * [`Rights.ENUMERATE`]
+// * [`Rights.MODIFY_DIRECTORY`]
+func (p *DirectoryAdminWithCtxInterface) Unlink2(ctx_ _bindings.Context, path string) (DirectoryUnlink2Result, error) {
+	req_ := &directoryAdminWithCtxUnlink2Request{
 		Path: path,
 	}
-	resp_ := &directoryAdminWithCtxUnlinkResponse{}
-	err_ := ((*_bindings.ChannelProxy)(p)).Call(DirectoryAdminUnlinkOrdinal, req_, resp_)
-	return resp_.S, err_
+	resp_ := &directoryAdminWithCtxUnlink2Response{}
+	err_ := ((*_bindings.ChannelProxy)(p)).Call(DirectoryAdminUnlink2Ordinal, req_, resp_)
+	return resp_.Result, err_
 }
 
 // Reads a collection of variably sized dirents into a buffer.
@@ -4138,35 +4201,34 @@ type DirectoryAdminWithCtx interface {
 	//   inotify instance on inotify init.
 	//
 	AddInotifyFilter(ctx_ _bindings.Context, path string, filters fuchsiaio2.InotifyWatchMask, watchDescriptor uint32, socket _zx.Socket) error
-	// Detaches an object from this directory object.
+	// Removes a child node from the this directory's list of entries.
 	//
-	// The underlying object may or may not be deleted after this method
-	// completes: although the link will be removed from the containing directory,
+	// Note: this does not guarantee that the underlying object is destroyed.
+	// Although the link will be removed from the containing directory,
 	// objects with multiple references (such as files which are still open)
-	// will not actually be destroyed until all references are removed.
+	// will not actually be destroyed until all references are closed.
 	//
-	// If a directory is unlinked while it still has an open reference,
-	// it must become read-only, preventing new entries from being created
-	// until all references close and the directory is destroyed.
+	// + `path` identifies the node to be detached.
+	//   If `path` contains multiple segments, then the directory is traversed,
+	//   one segment at a time, relative to the directory represented by this
+	//   connection.
 	//
-	// `path` identifies the file which should be detached.
-	// If `path` contains multiple segments, separated by "/" characters,
-	// then the directory is traversed, one segment at a time, relative to the
-	// originally accessed Directory.
-	//
-	// Returns:
-	//   `ZX_ERR_ACCESS_DENIED` if the connection (or the underlying filesystem) does not
-	//     allow writable access.
-	//   `ZX_ERR_INVALID_ARGS` if `path` contains ".." segments.
-	//   `ZX_ERR_NOT_EMPTY` if `path` refers to a non-empty directory.
-	//   `ZX_ERR_UNAVAILABLE` if `path` refers to a mount point, containing a remote channel.
-	//   `ZX_ERR_UNAVAILABLE` if `path` is ".".
+	// * error `ZX_ERR_ACCESS_DENIED` if the connection does not have
+	//   [`Rights.WRITE_BYTES`].
+	// * error `ZX_ERR_NOT_SUPPORTED` if the underlying filesystem does not
+	//   support writing.
+	// * error `ZX_ERR_BAD_PATH` if `path` is invalid.
+	// * error `ZX_ERR_NOT_EMPTY` if `path` refers to a non-empty directory.
+	// * error `ZX_ERR_UNAVAILABLE` if `path` refers to a mount point,
+	//   containing a remote channel.
 	//
 	// Other errors may be returned for filesystem-specific reasons.
 	//
-	// This method requires following rights: `OPEN_RIGHT_WRITABLE`, otherwise returns
-	// `ZX_ERR_BAD_HANDLE`.
-	Unlink(ctx_ _bindings.Context, path string) (int32, error)
+	// This method requires the following rights:
+	//
+	// * [`Rights.ENUMERATE`]
+	// * [`Rights.MODIFY_DIRECTORY`]
+	Unlink2(ctx_ _bindings.Context, path string) (DirectoryUnlink2Result, error)
 	// Reads a collection of variably sized dirents into a buffer.
 	// The number of dirents in a directory may be very large: akin to
 	// calling read multiple times on a file, directories have a seek
@@ -4370,8 +4432,8 @@ func (s_ *DirectoryAdminWithCtxStub) Dispatch(args_ _bindings.DispatchArgs) (_bi
 		}
 		err_ := s_.Impl.AddInotifyFilter(args_.Ctx, in_.Path, in_.Filters, in_.WatchDescriptor, in_.Socket)
 		return nil, false, err_
-	case DirectoryAdminUnlinkOrdinal:
-		in_ := directoryAdminWithCtxUnlinkRequest{}
+	case DirectoryAdminUnlink2Ordinal:
+		in_ := directoryAdminWithCtxUnlink2Request{}
 		marshalerCtx, ok := _bindings.GetMarshalerContext(args_.Ctx)
 		if !ok {
 			return nil, false, _bindings.ErrMissingMarshalerContext
@@ -4379,9 +4441,9 @@ func (s_ *DirectoryAdminWithCtxStub) Dispatch(args_ _bindings.DispatchArgs) (_bi
 		if _, _, err_ := _bindings.UnmarshalWithContext2(marshalerCtx, args_.Bytes, args_.HandleInfos, &in_); err_ != nil {
 			return nil, false, err_
 		}
-		s, err_ := s_.Impl.Unlink(args_.Ctx, in_.Path)
-		out_ := directoryAdminWithCtxUnlinkResponse{}
-		out_.S = s
+		result, err_ := s_.Impl.Unlink2(args_.Ctx, in_.Path)
+		out_ := directoryAdminWithCtxUnlink2Response{}
+		out_.Result = result
 		return &out_, true, err_
 	case DirectoryAdminReadDirentsOrdinal:
 		in_ := directoryAdminWithCtxReadDirentsRequest{}

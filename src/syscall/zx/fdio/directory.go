@@ -156,10 +156,16 @@ func (d *Directory) Unlink(pathname string) error {
 	err = func() error {
 		parentdir, ok := parent.(*Directory)
 		if !ok {
-			return &zx.Error{Status: zx.ErrNotSupported, Text: "io.directory.Unlink"}
+			return &zx.Error{Status: zx.ErrNotSupported, Text: "io.directory.Unlink2"}
 		}
-		status, err := parentdir.directoryInterface().Unlink(context.Background(), name)
-		return zxStatusToError(status, err, "io.directory.Unlink")
+		status, err := parentdir.directoryInterface().Unlink2(context.Background(), name)
+		if err != nil {
+			return err
+		}
+		if zx.Status(status.Err) != zx.ErrOk {
+			return &zx.Error{Status: zx.Status(status.Err), Text: "io.directory.Unlink2"}
+		}
+		return nil
 	}()
 	return newMultiError(parent.Close(), "closeErr", err, "innerErr")
 }
