@@ -720,6 +720,18 @@ pkg syscall/zx/diagnostics, method (*Interest) GetUnknownData() map[uint64]fidl.
 pkg syscall/zx/diagnostics, method (*Interest) HasMinSeverity() bool
 pkg syscall/zx/diagnostics, method (*Interest) HasUnknownData() bool
 pkg syscall/zx/diagnostics, method (*Interest) SetMinSeverity(Severity)
+pkg syscall/zx/diagnostics, method (*PerformanceConfiguration) ClearBatchRetrievalTimeoutSeconds()
+pkg syscall/zx/diagnostics, method (*PerformanceConfiguration) ClearMaxAggregateContentSizeBytes()
+pkg syscall/zx/diagnostics, method (*PerformanceConfiguration) GetBatchRetrievalTimeoutSeconds() int64
+pkg syscall/zx/diagnostics, method (*PerformanceConfiguration) GetBatchRetrievalTimeoutSecondsWithDefault(int64) int64
+pkg syscall/zx/diagnostics, method (*PerformanceConfiguration) GetMaxAggregateContentSizeBytes() uint64
+pkg syscall/zx/diagnostics, method (*PerformanceConfiguration) GetMaxAggregateContentSizeBytesWithDefault(uint64) uint64
+pkg syscall/zx/diagnostics, method (*PerformanceConfiguration) GetUnknownData() map[uint64]fidl.UnknownData
+pkg syscall/zx/diagnostics, method (*PerformanceConfiguration) HasBatchRetrievalTimeoutSeconds() bool
+pkg syscall/zx/diagnostics, method (*PerformanceConfiguration) HasMaxAggregateContentSizeBytes() bool
+pkg syscall/zx/diagnostics, method (*PerformanceConfiguration) HasUnknownData() bool
+pkg syscall/zx/diagnostics, method (*PerformanceConfiguration) SetBatchRetrievalTimeoutSeconds(int64)
+pkg syscall/zx/diagnostics, method (*PerformanceConfiguration) SetMaxAggregateContentSizeBytes(uint64)
 pkg syscall/zx/diagnostics, method (*PropertySelector) Marshaler() fidl.Marshaler
 pkg syscall/zx/diagnostics, method (*Selector) ClearComponentSelector()
 pkg syscall/zx/diagnostics, method (*Selector) ClearTreeSelector()
@@ -742,6 +754,7 @@ pkg syscall/zx/diagnostics, method (*StreamParameters) ClearBatchRetrievalTimeou
 pkg syscall/zx/diagnostics, method (*StreamParameters) ClearClientSelectorConfiguration()
 pkg syscall/zx/diagnostics, method (*StreamParameters) ClearDataType()
 pkg syscall/zx/diagnostics, method (*StreamParameters) ClearFormat()
+pkg syscall/zx/diagnostics, method (*StreamParameters) ClearPerformanceConfiguration()
 pkg syscall/zx/diagnostics, method (*StreamParameters) ClearStreamMode()
 pkg syscall/zx/diagnostics, method (*StreamParameters) GetBatchRetrievalTimeoutSeconds() int64
 pkg syscall/zx/diagnostics, method (*StreamParameters) GetBatchRetrievalTimeoutSecondsWithDefault(int64) int64
@@ -751,6 +764,8 @@ pkg syscall/zx/diagnostics, method (*StreamParameters) GetDataType() DataType
 pkg syscall/zx/diagnostics, method (*StreamParameters) GetDataTypeWithDefault(DataType) DataType
 pkg syscall/zx/diagnostics, method (*StreamParameters) GetFormat() Format
 pkg syscall/zx/diagnostics, method (*StreamParameters) GetFormatWithDefault(Format) Format
+pkg syscall/zx/diagnostics, method (*StreamParameters) GetPerformanceConfiguration() PerformanceConfiguration
+pkg syscall/zx/diagnostics, method (*StreamParameters) GetPerformanceConfigurationWithDefault(PerformanceConfiguration) PerformanceConfiguration
 pkg syscall/zx/diagnostics, method (*StreamParameters) GetStreamMode() StreamMode
 pkg syscall/zx/diagnostics, method (*StreamParameters) GetStreamModeWithDefault(StreamMode) StreamMode
 pkg syscall/zx/diagnostics, method (*StreamParameters) GetUnknownData() map[uint64]fidl.UnknownData
@@ -758,12 +773,14 @@ pkg syscall/zx/diagnostics, method (*StreamParameters) HasBatchRetrievalTimeoutS
 pkg syscall/zx/diagnostics, method (*StreamParameters) HasClientSelectorConfiguration() bool
 pkg syscall/zx/diagnostics, method (*StreamParameters) HasDataType() bool
 pkg syscall/zx/diagnostics, method (*StreamParameters) HasFormat() bool
+pkg syscall/zx/diagnostics, method (*StreamParameters) HasPerformanceConfiguration() bool
 pkg syscall/zx/diagnostics, method (*StreamParameters) HasStreamMode() bool
 pkg syscall/zx/diagnostics, method (*StreamParameters) HasUnknownData() bool
 pkg syscall/zx/diagnostics, method (*StreamParameters) SetBatchRetrievalTimeoutSeconds(int64)
 pkg syscall/zx/diagnostics, method (*StreamParameters) SetClientSelectorConfiguration(ClientSelectorConfiguration)
 pkg syscall/zx/diagnostics, method (*StreamParameters) SetDataType(DataType)
 pkg syscall/zx/diagnostics, method (*StreamParameters) SetFormat(Format)
+pkg syscall/zx/diagnostics, method (*StreamParameters) SetPerformanceConfiguration(PerformanceConfiguration)
 pkg syscall/zx/diagnostics, method (*StreamParameters) SetStreamMode(StreamMode)
 pkg syscall/zx/diagnostics, method (*StringSelector) GetUnknownData() fidl.UnknownData
 pkg syscall/zx/diagnostics, method (*StringSelector) Ordinal() uint64
@@ -852,6 +869,12 @@ pkg syscall/zx/diagnostics, type Interest struct
 pkg syscall/zx/diagnostics, type Interest struct, I_unknownData interface{}
 pkg syscall/zx/diagnostics, type Interest struct, MinSeverity Severity
 pkg syscall/zx/diagnostics, type Interest struct, MinSeverityPresent bool
+pkg syscall/zx/diagnostics, type PerformanceConfiguration struct
+pkg syscall/zx/diagnostics, type PerformanceConfiguration struct, BatchRetrievalTimeoutSeconds int64
+pkg syscall/zx/diagnostics, type PerformanceConfiguration struct, BatchRetrievalTimeoutSecondsPresent bool
+pkg syscall/zx/diagnostics, type PerformanceConfiguration struct, I_unknownData interface{}
+pkg syscall/zx/diagnostics, type PerformanceConfiguration struct, MaxAggregateContentSizeBytes uint64
+pkg syscall/zx/diagnostics, type PerformanceConfiguration struct, MaxAggregateContentSizeBytesPresent bool
 pkg syscall/zx/diagnostics, type PropertySelector struct
 pkg syscall/zx/diagnostics, type PropertySelector struct, NodePath []StringSelector
 pkg syscall/zx/diagnostics, type PropertySelector struct, TargetProperties StringSelector
@@ -879,6 +902,8 @@ pkg syscall/zx/diagnostics, type StreamParameters struct, DataTypePresent bool
 pkg syscall/zx/diagnostics, type StreamParameters struct, Format Format
 pkg syscall/zx/diagnostics, type StreamParameters struct, FormatPresent bool
 pkg syscall/zx/diagnostics, type StreamParameters struct, I_unknownData interface{}
+pkg syscall/zx/diagnostics, type StreamParameters struct, PerformanceConfiguration PerformanceConfiguration
+pkg syscall/zx/diagnostics, type StreamParameters struct, PerformanceConfigurationPresent bool
 pkg syscall/zx/diagnostics, type StreamParameters struct, StreamMode StreamMode
 pkg syscall/zx/diagnostics, type StreamParameters struct, StreamModePresent bool
 pkg syscall/zx/diagnostics, type StringSelector struct
@@ -1709,6 +1734,10 @@ pkg syscall/zx/io, const DeviceSignalReadable = 16777216
 pkg syscall/zx/io, const DeviceSignalReadable uint32
 pkg syscall/zx/io, const DeviceSignalWritable = 67108864
 pkg syscall/zx/io, const DeviceSignalWritable uint32
+pkg syscall/zx/io, const DirectoryAddInotifyFilterOrdinal = 6625509513336940747
+pkg syscall/zx/io, const DirectoryAddInotifyFilterOrdinal uint64
+pkg syscall/zx/io, const DirectoryAdminAddInotifyFilterOrdinal = 6625509513336940747
+pkg syscall/zx/io, const DirectoryAdminAddInotifyFilterOrdinal uint64
 pkg syscall/zx/io, const DirectoryAdminCloneOrdinal = 6512600400724287855
 pkg syscall/zx/io, const DirectoryAdminCloneOrdinal uint64
 pkg syscall/zx/io, const DirectoryAdminCloseOrdinal = 5983530995951066180
@@ -1997,6 +2026,7 @@ pkg syscall/zx/io, method (*DatagramSocket) Marshaler() fidl.Marshaler
 pkg syscall/zx/io, method (*Device) Marshaler() fidl.Marshaler
 pkg syscall/zx/io, method (*DirectoryAdminEventProxy) Handle() *zx.Handle
 pkg syscall/zx/io, method (*DirectoryAdminEventProxy) OnOpen(int32, *NodeInfo) error
+pkg syscall/zx/io, method (*DirectoryAdminWithCtxInterface) AddInotifyFilter(context.Context, string, io2.InotifyWatchMask, uint32, zx.Socket) error
 pkg syscall/zx/io, method (*DirectoryAdminWithCtxInterface) Clone(context.Context, uint32, NodeWithCtxInterfaceRequest) error
 pkg syscall/zx/io, method (*DirectoryAdminWithCtxInterface) Close(context.Context) (int32, error)
 pkg syscall/zx/io, method (*DirectoryAdminWithCtxInterface) Describe(context.Context) (NodeInfo, error)
@@ -2033,6 +2063,7 @@ pkg syscall/zx/io, method (*DirectoryWatcherWithCtxInterface) Handle() *zx.Handl
 pkg syscall/zx/io, method (*DirectoryWatcherWithCtxInterface) OnEvent(context.Context, []uint8) error
 pkg syscall/zx/io, method (*DirectoryWatcherWithCtxInterfaceRequest) Handle() *zx.Handle
 pkg syscall/zx/io, method (*DirectoryWatcherWithCtxStub) Dispatch(fidl.DispatchArgs) (fidl.Message, bool, error)
+pkg syscall/zx/io, method (*DirectoryWithCtxInterface) AddInotifyFilter(context.Context, string, io2.InotifyWatchMask, uint32, zx.Socket) error
 pkg syscall/zx/io, method (*DirectoryWithCtxInterface) Clone(context.Context, uint32, NodeWithCtxInterfaceRequest) error
 pkg syscall/zx/io, method (*DirectoryWithCtxInterface) Close(context.Context) (int32, error)
 pkg syscall/zx/io, method (*DirectoryWithCtxInterface) Describe(context.Context) (NodeInfo, error)
@@ -2128,7 +2159,8 @@ pkg syscall/zx/io, type Device struct
 pkg syscall/zx/io, type Device struct, Event zx.Handle
 pkg syscall/zx/io, type DirectoryAdminEventProxy struct
 pkg syscall/zx/io, type DirectoryAdminEventProxy struct, embedded zx.Channel
-pkg syscall/zx/io, type DirectoryAdminWithCtx interface { Clone, Close, Describe, GetAttr, GetDevicePath, GetToken, Link, Mount, MountAndCreate, NodeGetFlags, NodeSetFlags, Open, QueryFilesystem, ReadDirents, Rename, Rewind, SetAttr, Sync, Unlink, Unmount, UnmountNode, Watch }
+pkg syscall/zx/io, type DirectoryAdminWithCtx interface { AddInotifyFilter, Clone, Close, Describe, GetAttr, GetDevicePath, GetToken, Link, Mount, MountAndCreate, NodeGetFlags, NodeSetFlags, Open, QueryFilesystem, ReadDirents, Rename, Rewind, SetAttr, Sync, Unlink, Unmount, UnmountNode, Watch }
+pkg syscall/zx/io, type DirectoryAdminWithCtx interface, AddInotifyFilter(context.Context, string, io2.InotifyWatchMask, uint32, zx.Socket) error
 pkg syscall/zx/io, type DirectoryAdminWithCtx interface, Clone(context.Context, uint32, NodeWithCtxInterfaceRequest) error
 pkg syscall/zx/io, type DirectoryAdminWithCtx interface, Close(context.Context) (int32, error)
 pkg syscall/zx/io, type DirectoryAdminWithCtx interface, Describe(context.Context) (NodeInfo, error)
@@ -2172,7 +2204,8 @@ pkg syscall/zx/io, type DirectoryWatcherWithCtxInterfaceRequest struct, embedded
 pkg syscall/zx/io, type DirectoryWatcherWithCtxStub struct
 pkg syscall/zx/io, type DirectoryWatcherWithCtxStub struct, Impl DirectoryWatcherWithCtx
 pkg syscall/zx/io, type DirectoryWatcherWithCtxTransitionalBase struct
-pkg syscall/zx/io, type DirectoryWithCtx interface { Clone, Close, Describe, GetAttr, GetToken, Link, NodeGetFlags, NodeSetFlags, Open, ReadDirents, Rename, Rewind, SetAttr, Sync, Unlink, Watch }
+pkg syscall/zx/io, type DirectoryWithCtx interface { AddInotifyFilter, Clone, Close, Describe, GetAttr, GetToken, Link, NodeGetFlags, NodeSetFlags, Open, ReadDirents, Rename, Rewind, SetAttr, Sync, Unlink, Watch }
+pkg syscall/zx/io, type DirectoryWithCtx interface, AddInotifyFilter(context.Context, string, io2.InotifyWatchMask, uint32, zx.Socket) error
 pkg syscall/zx/io, type DirectoryWithCtx interface, Clone(context.Context, uint32, NodeWithCtxInterfaceRequest) error
 pkg syscall/zx/io, type DirectoryWithCtx interface, Close(context.Context) (int32, error)
 pkg syscall/zx/io, type DirectoryWithCtx interface, Describe(context.Context) (NodeInfo, error)
@@ -2351,6 +2384,8 @@ pkg syscall/zx/io2, const DeviceSignalWritable = 33554432
 pkg syscall/zx/io2, const DeviceSignalWritable DeviceSignal
 pkg syscall/zx/io2, const DeviceSignal_Mask = 520093696
 pkg syscall/zx/io2, const DeviceSignal_Mask DeviceSignal
+pkg syscall/zx/io2, const DirectoryAddInotifyFilterOrdinal = 8953769376668157147
+pkg syscall/zx/io2, const DirectoryAddInotifyFilterOrdinal uint64
 pkg syscall/zx/io2, const DirectoryCloseOrdinal = 3309063910701555048
 pkg syscall/zx/io2, const DirectoryCloseOrdinal uint64
 pkg syscall/zx/io2, const DirectoryDescribeOrdinal = 5380773581678861359
@@ -2485,6 +2520,54 @@ pkg syscall/zx/io2, const FileWriteResultErr = 2
 pkg syscall/zx/io2, const FileWriteResultErr ideal-int
 pkg syscall/zx/io2, const FileWriteResultResponse = 1
 pkg syscall/zx/io2, const FileWriteResultResponse ideal-int
+pkg syscall/zx/io2, const InotifyWatchMaskAccess = 1
+pkg syscall/zx/io2, const InotifyWatchMaskAccess InotifyWatchMask
+pkg syscall/zx/io2, const InotifyWatchMaskAttrib = 4
+pkg syscall/zx/io2, const InotifyWatchMaskAttrib InotifyWatchMask
+pkg syscall/zx/io2, const InotifyWatchMaskClose = 24
+pkg syscall/zx/io2, const InotifyWatchMaskClose InotifyWatchMask
+pkg syscall/zx/io2, const InotifyWatchMaskCloseNowrite = 16
+pkg syscall/zx/io2, const InotifyWatchMaskCloseNowrite InotifyWatchMask
+pkg syscall/zx/io2, const InotifyWatchMaskCloseWrite = 8
+pkg syscall/zx/io2, const InotifyWatchMaskCloseWrite InotifyWatchMask
+pkg syscall/zx/io2, const InotifyWatchMaskCreate = 256
+pkg syscall/zx/io2, const InotifyWatchMaskCreate InotifyWatchMask
+pkg syscall/zx/io2, const InotifyWatchMaskDelete = 512
+pkg syscall/zx/io2, const InotifyWatchMaskDelete InotifyWatchMask
+pkg syscall/zx/io2, const InotifyWatchMaskDeleteSelf = 1024
+pkg syscall/zx/io2, const InotifyWatchMaskDeleteSelf InotifyWatchMask
+pkg syscall/zx/io2, const InotifyWatchMaskDontFollow = 33554432
+pkg syscall/zx/io2, const InotifyWatchMaskDontFollow InotifyWatchMask
+pkg syscall/zx/io2, const InotifyWatchMaskExclUnlink = 67108864
+pkg syscall/zx/io2, const InotifyWatchMaskExclUnlink InotifyWatchMask
+pkg syscall/zx/io2, const InotifyWatchMaskIgnored = 32768
+pkg syscall/zx/io2, const InotifyWatchMaskIgnored InotifyWatchMask
+pkg syscall/zx/io2, const InotifyWatchMaskIsdirectory = 1073741824
+pkg syscall/zx/io2, const InotifyWatchMaskIsdirectory InotifyWatchMask
+pkg syscall/zx/io2, const InotifyWatchMaskMaskAdd = 536870912
+pkg syscall/zx/io2, const InotifyWatchMaskMaskAdd InotifyWatchMask
+pkg syscall/zx/io2, const InotifyWatchMaskMaskCreate = 268435456
+pkg syscall/zx/io2, const InotifyWatchMaskMaskCreate InotifyWatchMask
+pkg syscall/zx/io2, const InotifyWatchMaskModify = 2
+pkg syscall/zx/io2, const InotifyWatchMaskModify InotifyWatchMask
+pkg syscall/zx/io2, const InotifyWatchMaskMove = 192
+pkg syscall/zx/io2, const InotifyWatchMaskMove InotifyWatchMask
+pkg syscall/zx/io2, const InotifyWatchMaskMoveSelf = 2048
+pkg syscall/zx/io2, const InotifyWatchMaskMoveSelf InotifyWatchMask
+pkg syscall/zx/io2, const InotifyWatchMaskMovedFrom = 64
+pkg syscall/zx/io2, const InotifyWatchMaskMovedFrom InotifyWatchMask
+pkg syscall/zx/io2, const InotifyWatchMaskMovedTo = 128
+pkg syscall/zx/io2, const InotifyWatchMaskMovedTo InotifyWatchMask
+pkg syscall/zx/io2, const InotifyWatchMaskOneshot = 2147483648
+pkg syscall/zx/io2, const InotifyWatchMaskOneshot InotifyWatchMask
+pkg syscall/zx/io2, const InotifyWatchMaskOnlydir = 16777216
+pkg syscall/zx/io2, const InotifyWatchMaskOnlydir InotifyWatchMask
+pkg syscall/zx/io2, const InotifyWatchMaskOpen = 32
+pkg syscall/zx/io2, const InotifyWatchMaskOpen InotifyWatchMask
+pkg syscall/zx/io2, const InotifyWatchMaskQOverflow = 16384
+pkg syscall/zx/io2, const InotifyWatchMaskQOverflow InotifyWatchMask
+pkg syscall/zx/io2, const InotifyWatchMaskUnmount = 8192
+pkg syscall/zx/io2, const InotifyWatchMaskUnmount InotifyWatchMask
 pkg syscall/zx/io2, const MaxDirectoryBatchSize = 8192
 pkg syscall/zx/io2, const MaxDirectoryBatchSize uint64
 pkg syscall/zx/io2, const MaxNameLength = 255
@@ -2711,6 +2794,7 @@ pkg syscall/zx/io2, func NewDirectoryIteratorWithCtxInterfaceRequest() (Director
 pkg syscall/zx/io2, func NewDirectoryWatcherWithCtxInterfaceRequest() (DirectoryWatcherWithCtxInterfaceRequest, *DirectoryWatcherWithCtxInterface, error)
 pkg syscall/zx/io2, func NewDirectoryWithCtxInterfaceRequest() (DirectoryWithCtxInterfaceRequest, *DirectoryWithCtxInterface, error)
 pkg syscall/zx/io2, func NewFileWithCtxInterfaceRequest() (FileWithCtxInterfaceRequest, *FileWithCtxInterface, error)
+pkg syscall/zx/io2, func NewInotifierWithCtxInterfaceRequest() (InotifierWithCtxInterfaceRequest, *InotifierWithCtxInterface, error)
 pkg syscall/zx/io2, func NewMemoryWithCtxInterfaceRequest() (MemoryWithCtxInterfaceRequest, *MemoryWithCtxInterface, error)
 pkg syscall/zx/io2, func NewNodeWithCtxInterfaceRequest() (NodeWithCtxInterfaceRequest, *NodeWithCtxInterface, error)
 pkg syscall/zx/io2, func NewPipeWithCtxInterfaceRequest() (PipeWithCtxInterfaceRequest, *PipeWithCtxInterface, error)
@@ -2890,6 +2974,7 @@ pkg syscall/zx/io2, method (*DirectoryWatcherWithCtxInterface) GetNext(context.C
 pkg syscall/zx/io2, method (*DirectoryWatcherWithCtxInterface) Handle() *zx.Handle
 pkg syscall/zx/io2, method (*DirectoryWatcherWithCtxInterfaceRequest) Handle() *zx.Handle
 pkg syscall/zx/io2, method (*DirectoryWatcherWithCtxStub) Dispatch(fidl.DispatchArgs) (fidl.Message, bool, error)
+pkg syscall/zx/io2, method (*DirectoryWithCtxInterface) AddInotifyFilter(context.Context, string, InotifyWatchMask, uint32, zx.Socket) error
 pkg syscall/zx/io2, method (*DirectoryWithCtxInterface) Close(context.Context) error
 pkg syscall/zx/io2, method (*DirectoryWithCtxInterface) Describe(context.Context, ConnectionInfoQuery) (ConnectionInfo, error)
 pkg syscall/zx/io2, method (*DirectoryWithCtxInterface) Enumerate(context.Context, DirectoryEnumerateOptions, DirectoryIteratorWithCtxInterfaceRequest) error
@@ -2982,6 +3067,11 @@ pkg syscall/zx/io2, method (*FileWriteResult) SetErr(int32)
 pkg syscall/zx/io2, method (*FileWriteResult) SetResponse(FileWriteResponse)
 pkg syscall/zx/io2, method (*FileWriteResult) Which() I_fileWriteResultTag
 pkg syscall/zx/io2, method (*IdleEvent) Marshaler() fidl.Marshaler
+pkg syscall/zx/io2, method (*InotifierEventProxy) Handle() *zx.Handle
+pkg syscall/zx/io2, method (*InotifierWithCtxInterface) Handle() *zx.Handle
+pkg syscall/zx/io2, method (*InotifierWithCtxInterfaceRequest) Handle() *zx.Handle
+pkg syscall/zx/io2, method (*InotifierWithCtxStub) Dispatch(fidl.DispatchArgs) (fidl.Message, bool, error)
+pkg syscall/zx/io2, method (*InotifyEvent) Marshaler() fidl.Marshaler
 pkg syscall/zx/io2, method (*MemoryEventProxy) Handle() *zx.Handle
 pkg syscall/zx/io2, method (*MemoryEventProxy) OnConnectionInfo(ConnectionInfo) error
 pkg syscall/zx/io2, method (*MemoryInfo) ClearBuffer()
@@ -3168,6 +3258,10 @@ pkg syscall/zx/io2, method (FileSignal) I_BitsIsStrict() bool
 pkg syscall/zx/io2, method (FileSignal) I_BitsMask() FileSignal
 pkg syscall/zx/io2, method (FileSignal) InvertBits() FileSignal
 pkg syscall/zx/io2, method (FileSignal) String() string
+pkg syscall/zx/io2, method (InotifyWatchMask) I_EnumIsStrict() bool
+pkg syscall/zx/io2, method (InotifyWatchMask) I_EnumValues() []InotifyWatchMask
+pkg syscall/zx/io2, method (InotifyWatchMask) IsUnknown() bool
+pkg syscall/zx/io2, method (InotifyWatchMask) String() string
 pkg syscall/zx/io2, method (NodeAttributesQuery) ClearBits(NodeAttributesQuery) NodeAttributesQuery
 pkg syscall/zx/io2, method (NodeAttributesQuery) GetUnknownBits() uint64
 pkg syscall/zx/io2, method (NodeAttributesQuery) HasBits(NodeAttributesQuery) bool
@@ -3356,7 +3450,8 @@ pkg syscall/zx/io2, type DirectoryWatcherWithCtxInterfaceRequest struct, embedde
 pkg syscall/zx/io2, type DirectoryWatcherWithCtxStub struct
 pkg syscall/zx/io2, type DirectoryWatcherWithCtxStub struct, Impl DirectoryWatcherWithCtx
 pkg syscall/zx/io2, type DirectoryWatcherWithCtxTransitionalBase struct
-pkg syscall/zx/io2, type DirectoryWithCtx interface { Close, Describe, Enumerate, GetAttributes, GetToken, Link, Open, Rename, Reopen, Sync, Unlink, UpdateAttributes, Watch }
+pkg syscall/zx/io2, type DirectoryWithCtx interface { AddInotifyFilter, Close, Describe, Enumerate, GetAttributes, GetToken, Link, Open, Rename, Reopen, Sync, Unlink, UpdateAttributes, Watch }
+pkg syscall/zx/io2, type DirectoryWithCtx interface, AddInotifyFilter(context.Context, string, InotifyWatchMask, uint32, zx.Socket) error
 pkg syscall/zx/io2, type DirectoryWithCtx interface, Close(context.Context) error
 pkg syscall/zx/io2, type DirectoryWithCtx interface, Describe(context.Context, ConnectionInfoQuery) (ConnectionInfo, error)
 pkg syscall/zx/io2, type DirectoryWithCtx interface, Enumerate(context.Context, DirectoryEnumerateOptions, DirectoryIteratorWithCtxInterfaceRequest) error
@@ -3471,6 +3566,23 @@ pkg syscall/zx/io2, type I_nodeSyncResultTag uint64
 pkg syscall/zx/io2, type I_nodeUpdateAttributesResultTag uint64
 pkg syscall/zx/io2, type I_representationTag uint64
 pkg syscall/zx/io2, type IdleEvent struct
+pkg syscall/zx/io2, type InotifierEventProxy struct
+pkg syscall/zx/io2, type InotifierEventProxy struct, embedded zx.Channel
+pkg syscall/zx/io2, type InotifierWithCtx interface {}
+pkg syscall/zx/io2, type InotifierWithCtxInterface struct
+pkg syscall/zx/io2, type InotifierWithCtxInterface struct, embedded zx.Channel
+pkg syscall/zx/io2, type InotifierWithCtxInterfaceRequest struct
+pkg syscall/zx/io2, type InotifierWithCtxInterfaceRequest struct, embedded zx.Channel
+pkg syscall/zx/io2, type InotifierWithCtxStub struct
+pkg syscall/zx/io2, type InotifierWithCtxStub struct, Impl InotifierWithCtx
+pkg syscall/zx/io2, type InotifierWithCtxTransitionalBase struct
+pkg syscall/zx/io2, type InotifyEvent struct
+pkg syscall/zx/io2, type InotifyEvent struct, Cookie uint32
+pkg syscall/zx/io2, type InotifyEvent struct, Filename string
+pkg syscall/zx/io2, type InotifyEvent struct, Len uint32
+pkg syscall/zx/io2, type InotifyEvent struct, Mask InotifyWatchMask
+pkg syscall/zx/io2, type InotifyEvent struct, WatchDescriptor uint32
+pkg syscall/zx/io2, type InotifyWatchMask uint32
 pkg syscall/zx/io2, type MemoryEventProxy struct
 pkg syscall/zx/io2, type MemoryEventProxy struct, embedded zx.Channel
 pkg syscall/zx/io2, type MemoryInfo struct
@@ -3840,6 +3952,10 @@ pkg syscall/zx/net, const IpAddressIpv4 = 1
 pkg syscall/zx/net, const IpAddressIpv4 ideal-int
 pkg syscall/zx/net, const IpAddressIpv6 = 2
 pkg syscall/zx/net, const IpAddressIpv6 ideal-int
+pkg syscall/zx/net, const IpVersionV4 = 1
+pkg syscall/zx/net, const IpVersionV4 IpVersion
+pkg syscall/zx/net, const IpVersionV6 = 2
+pkg syscall/zx/net, const IpVersionV6 IpVersion
 pkg syscall/zx/net, const LookupErrorInternalError = 4
 pkg syscall/zx/net, const LookupErrorInternalError LookupError
 pkg syscall/zx/net, const LookupErrorInvalidArgs = 3
@@ -3956,6 +4072,10 @@ pkg syscall/zx/net, method (*SocketAddress) SetIpv4(Ipv4SocketAddress)
 pkg syscall/zx/net, method (*SocketAddress) SetIpv6(Ipv6SocketAddress)
 pkg syscall/zx/net, method (*SocketAddress) Which() I_socketAddressTag
 pkg syscall/zx/net, method (*Subnet) Marshaler() fidl.Marshaler
+pkg syscall/zx/net, method (IpVersion) I_EnumIsStrict() bool
+pkg syscall/zx/net, method (IpVersion) I_EnumValues() []IpVersion
+pkg syscall/zx/net, method (IpVersion) IsUnknown() bool
+pkg syscall/zx/net, method (IpVersion) String() string
 pkg syscall/zx/net, method (LookupError) I_EnumIsStrict() bool
 pkg syscall/zx/net, method (LookupError) I_EnumValues() []LookupError
 pkg syscall/zx/net, method (LookupError) IsUnknown() bool
@@ -3983,6 +4103,7 @@ pkg syscall/zx/net, type IpAddressInfo struct
 pkg syscall/zx/net, type IpAddressInfo struct, CanonicalName *string
 pkg syscall/zx/net, type IpAddressInfo struct, Ipv4Addrs []Ipv4Address
 pkg syscall/zx/net, type IpAddressInfo struct, Ipv6Addrs []Ipv6Address
+pkg syscall/zx/net, type IpVersion uint32
 pkg syscall/zx/net, type Ipv4Address struct
 pkg syscall/zx/net, type Ipv4Address struct, Addr [4]uint8
 pkg syscall/zx/net, type Ipv4SocketAddress struct

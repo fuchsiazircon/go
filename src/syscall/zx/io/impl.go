@@ -250,7 +250,7 @@ type FileObject struct {
 	// A placeholder for future stream support.
 	//
 	// Currently, servers are required not to send a handle in this field.
-	Stream _zx.Handle `fidl_offset_v1:"4" fidl_handle_subtype:"0" fidl_handle_rights:"2147483648" fidl_bounds:"1"`
+	Stream _zx.Handle `fidl_offset_v1:"4" fidl_handle_subtype:"31" fidl_handle_rights:"2147483648" fidl_bounds:"1"`
 }
 
 var _mFileObject = _bindings.CreateLazyMarshaler(FileObject{})
@@ -1047,6 +1047,20 @@ func (msg *directoryWithCtxOpenRequest) Marshaler() _bindings.Marshaler {
 	return _mdirectoryWithCtxOpenRequest
 }
 
+type directoryWithCtxAddInotifyFilterRequest struct {
+	_               struct{}                    `fidl:"s" fidl_size_v1:"32" fidl_alignment_v1:"8"`
+	Path            string                      `fidl_offset_v1:"0" fidl_bounds:"4095"`
+	Filters         fuchsiaio2.InotifyWatchMask `fidl_offset_v1:"16"`
+	WatchDescriptor uint32                      `fidl_offset_v1:"20"`
+	Socket          _zx.Socket                  `fidl_offset_v1:"24" fidl_handle_subtype:"14" fidl_handle_rights:"2147483648" fidl_bounds:"0"`
+}
+
+var _mdirectoryWithCtxAddInotifyFilterRequest = _bindings.CreateLazyMarshaler(directoryWithCtxAddInotifyFilterRequest{})
+
+func (msg *directoryWithCtxAddInotifyFilterRequest) Marshaler() _bindings.Marshaler {
+	return _mdirectoryWithCtxAddInotifyFilterRequest
+}
+
 type directoryWithCtxUnlinkRequest struct {
 	_    struct{} `fidl:"s" fidl_size_v1:"16" fidl_alignment_v1:"8"`
 	Path string   `fidl_offset_v1:"0" fidl_bounds:"4096"`
@@ -1325,6 +1339,20 @@ var _mdirectoryAdminWithCtxOpenRequest = _bindings.CreateLazyMarshaler(directory
 
 func (msg *directoryAdminWithCtxOpenRequest) Marshaler() _bindings.Marshaler {
 	return _mdirectoryAdminWithCtxOpenRequest
+}
+
+type directoryAdminWithCtxAddInotifyFilterRequest struct {
+	_               struct{}                    `fidl:"s" fidl_size_v1:"32" fidl_alignment_v1:"8"`
+	Path            string                      `fidl_offset_v1:"0" fidl_bounds:"4095"`
+	Filters         fuchsiaio2.InotifyWatchMask `fidl_offset_v1:"16"`
+	WatchDescriptor uint32                      `fidl_offset_v1:"20"`
+	Socket          _zx.Socket                  `fidl_offset_v1:"24" fidl_handle_subtype:"14" fidl_handle_rights:"2147483648" fidl_bounds:"0"`
+}
+
+var _mdirectoryAdminWithCtxAddInotifyFilterRequest = _bindings.CreateLazyMarshaler(directoryAdminWithCtxAddInotifyFilterRequest{})
+
+func (msg *directoryAdminWithCtxAddInotifyFilterRequest) Marshaler() _bindings.Marshaler {
+	return _mdirectoryAdminWithCtxAddInotifyFilterRequest
 }
 
 type directoryAdminWithCtxUnlinkRequest struct {
@@ -1767,7 +1795,8 @@ type NodeWithCtxInterface _bindings.ChannelProxy
 //
 // The `OPEN_RIGHT_*` bits in `flags` request corresponding rights over the resulting
 // cloned object.
-// The cloned object must have rights less than or equal to the original object.
+// The cloned object must have rights less than or equal to the original object, otherwise
+// returns `ZX_ERR_ACCESS_DENIED`.
 // Alternatively, pass `CLONE_FLAG_SAME_RIGHTS` to inherit the rights on the source connection.
 // It is invalid to pass any of the `OPEN_RIGHT_*` flags together with
 // `CLONE_FLAG_SAME_RIGHTS`.
@@ -1835,7 +1864,8 @@ func (p *NodeWithCtxInterface) GetAttr(ctx_ _bindings.Context) (int32, NodeAttri
 // Updates information about the node.
 // `flags` may be any of `NODE_ATTRIBUTE_FLAG_*`.
 //
-// This method requires following rights: `OPEN_RIGHT_WRITABLE`.
+// This method requires following rights: `OPEN_RIGHT_WRITABLE`, otherwise returns
+// `ZX_ERR_BAD_HANDLE`.
 func (p *NodeWithCtxInterface) SetAttr(ctx_ _bindings.Context, flags uint32, attributes NodeAttributes) (int32, error) {
 	req_ := &nodeWithCtxSetAttrRequest{
 		Flags:      flags,
@@ -1890,7 +1920,8 @@ type NodeWithCtx interface {
 	//
 	// The `OPEN_RIGHT_*` bits in `flags` request corresponding rights over the resulting
 	// cloned object.
-	// The cloned object must have rights less than or equal to the original object.
+	// The cloned object must have rights less than or equal to the original object, otherwise
+	// returns `ZX_ERR_ACCESS_DENIED`.
 	// Alternatively, pass `CLONE_FLAG_SAME_RIGHTS` to inherit the rights on the source connection.
 	// It is invalid to pass any of the `OPEN_RIGHT_*` flags together with
 	// `CLONE_FLAG_SAME_RIGHTS`.
@@ -1920,7 +1951,8 @@ type NodeWithCtx interface {
 	// Updates information about the node.
 	// `flags` may be any of `NODE_ATTRIBUTE_FLAG_*`.
 	//
-	// This method requires following rights: `OPEN_RIGHT_WRITABLE`.
+	// This method requires following rights: `OPEN_RIGHT_WRITABLE`, otherwise returns
+	// `ZX_ERR_BAD_HANDLE`.
 	SetAttr(ctx_ _bindings.Context, flags uint32, attributes NodeAttributes) (int32, error)
 	// Acquires the `Directory.Open` rights and flags used to access this file.
 	//
@@ -2108,7 +2140,8 @@ func (p *FileWithCtxInterface) AdvisoryLock(ctx_ _bindings.Context, request fuch
 //
 // The `OPEN_RIGHT_*` bits in `flags` request corresponding rights over the resulting
 // cloned object.
-// The cloned object must have rights less than or equal to the original object.
+// The cloned object must have rights less than or equal to the original object, otherwise
+// returns `ZX_ERR_ACCESS_DENIED`.
 // Alternatively, pass `CLONE_FLAG_SAME_RIGHTS` to inherit the rights on the source connection.
 // It is invalid to pass any of the `OPEN_RIGHT_*` flags together with
 // `CLONE_FLAG_SAME_RIGHTS`.
@@ -2176,7 +2209,8 @@ func (p *FileWithCtxInterface) GetAttr(ctx_ _bindings.Context) (int32, NodeAttri
 // Updates information about the node.
 // `flags` may be any of `NODE_ATTRIBUTE_FLAG_*`.
 //
-// This method requires following rights: `OPEN_RIGHT_WRITABLE`.
+// This method requires following rights: `OPEN_RIGHT_WRITABLE`, otherwise returns
+// `ZX_ERR_BAD_HANDLE`.
 func (p *FileWithCtxInterface) SetAttr(ctx_ _bindings.Context, flags uint32, attributes NodeAttributes) (int32, error) {
 	req_ := &fileWithCtxSetAttrRequest{
 		Flags:      flags,
@@ -2382,7 +2416,8 @@ type FileWithCtx interface {
 	//
 	// The `OPEN_RIGHT_*` bits in `flags` request corresponding rights over the resulting
 	// cloned object.
-	// The cloned object must have rights less than or equal to the original object.
+	// The cloned object must have rights less than or equal to the original object, otherwise
+	// returns `ZX_ERR_ACCESS_DENIED`.
 	// Alternatively, pass `CLONE_FLAG_SAME_RIGHTS` to inherit the rights on the source connection.
 	// It is invalid to pass any of the `OPEN_RIGHT_*` flags together with
 	// `CLONE_FLAG_SAME_RIGHTS`.
@@ -2412,7 +2447,8 @@ type FileWithCtx interface {
 	// Updates information about the node.
 	// `flags` may be any of `NODE_ATTRIBUTE_FLAG_*`.
 	//
-	// This method requires following rights: `OPEN_RIGHT_WRITABLE`.
+	// This method requires following rights: `OPEN_RIGHT_WRITABLE`, otherwise returns
+	// `ZX_ERR_BAD_HANDLE`.
 	SetAttr(ctx_ _bindings.Context, flags uint32, attributes NodeAttributes) (int32, error)
 	// Acquires the `Directory.Open` rights and flags used to access this file.
 	//
@@ -2771,23 +2807,24 @@ func (s_ *DirectoryWatcherWithCtxStub) Dispatch(args_ _bindings.DispatchArgs) (_
 type DirectoryWatcherEventProxy _bindings.ChannelProxy
 
 const (
-	DirectoryCloneOrdinal        uint64 = 0x5a61678f293ce16f
-	DirectoryCloseOrdinal        uint64 = 0x5309c5bd1c33dc44
-	DirectoryDescribeOrdinal     uint64 = 0xffcec215078dea0
-	DirectoryOnOpenOrdinal       uint64 = 0x7fc7bbb1dbfd1972
-	DirectorySyncOrdinal         uint64 = 0x189d88326c18b519
-	DirectoryGetAttrOrdinal      uint64 = 0x78985e216314dafd
-	DirectorySetAttrOrdinal      uint64 = 0x4186c0f40d938f46
-	DirectoryNodeGetFlagsOrdinal uint64 = 0x5b88fffb8eda3aa1
-	DirectoryNodeSetFlagsOrdinal uint64 = 0x5295b76c71fde733
-	DirectoryOpenOrdinal         uint64 = 0x2c5044561d685ec0
-	DirectoryUnlinkOrdinal       uint64 = 0x5a0ff90760a8bc23
-	DirectoryReadDirentsOrdinal  uint64 = 0x3582806bf27faa0a
-	DirectoryRewindOrdinal       uint64 = 0x16b1202af0f34c71
-	DirectoryGetTokenOrdinal     uint64 = 0x26ae9d18763c8655
-	DirectoryRenameOrdinal       uint64 = 0xa8e00a247f3c905
-	DirectoryLinkOrdinal         uint64 = 0x740604c0c7c930e7
-	DirectoryWatchOrdinal        uint64 = 0x5717193a59d66d91
+	DirectoryCloneOrdinal            uint64 = 0x5a61678f293ce16f
+	DirectoryCloseOrdinal            uint64 = 0x5309c5bd1c33dc44
+	DirectoryDescribeOrdinal         uint64 = 0xffcec215078dea0
+	DirectoryOnOpenOrdinal           uint64 = 0x7fc7bbb1dbfd1972
+	DirectorySyncOrdinal             uint64 = 0x189d88326c18b519
+	DirectoryGetAttrOrdinal          uint64 = 0x78985e216314dafd
+	DirectorySetAttrOrdinal          uint64 = 0x4186c0f40d938f46
+	DirectoryNodeGetFlagsOrdinal     uint64 = 0x5b88fffb8eda3aa1
+	DirectoryNodeSetFlagsOrdinal     uint64 = 0x5295b76c71fde733
+	DirectoryOpenOrdinal             uint64 = 0x2c5044561d685ec0
+	DirectoryAddInotifyFilterOrdinal uint64 = 0x5bf289cc866b68cb
+	DirectoryUnlinkOrdinal           uint64 = 0x5a0ff90760a8bc23
+	DirectoryReadDirentsOrdinal      uint64 = 0x3582806bf27faa0a
+	DirectoryRewindOrdinal           uint64 = 0x16b1202af0f34c71
+	DirectoryGetTokenOrdinal         uint64 = 0x26ae9d18763c8655
+	DirectoryRenameOrdinal           uint64 = 0xa8e00a247f3c905
+	DirectoryLinkOrdinal             uint64 = 0x740604c0c7c930e7
+	DirectoryWatchOrdinal            uint64 = 0x5717193a59d66d91
 )
 
 type DirectoryWithCtxInterface _bindings.ChannelProxy
@@ -2806,7 +2843,8 @@ type DirectoryWithCtxInterface _bindings.ChannelProxy
 //
 // The `OPEN_RIGHT_*` bits in `flags` request corresponding rights over the resulting
 // cloned object.
-// The cloned object must have rights less than or equal to the original object.
+// The cloned object must have rights less than or equal to the original object, otherwise
+// returns `ZX_ERR_ACCESS_DENIED`.
 // Alternatively, pass `CLONE_FLAG_SAME_RIGHTS` to inherit the rights on the source connection.
 // It is invalid to pass any of the `OPEN_RIGHT_*` flags together with
 // `CLONE_FLAG_SAME_RIGHTS`.
@@ -2874,7 +2912,8 @@ func (p *DirectoryWithCtxInterface) GetAttr(ctx_ _bindings.Context) (int32, Node
 // Updates information about the node.
 // `flags` may be any of `NODE_ATTRIBUTE_FLAG_*`.
 //
-// This method requires following rights: `OPEN_RIGHT_WRITABLE`.
+// This method requires following rights: `OPEN_RIGHT_WRITABLE`, otherwise returns
+// `ZX_ERR_BAD_HANDLE`.
 func (p *DirectoryWithCtxInterface) SetAttr(ctx_ _bindings.Context, flags uint32, attributes NodeAttributes) (int32, error) {
 	req_ := &directoryWithCtxSetAttrRequest{
 		Flags:      flags,
@@ -2947,6 +2986,36 @@ func (p *DirectoryWithCtxInterface) Open(ctx_ _bindings.Context, flags uint32, m
 	return err_
 }
 
+// Adds a new inotify filter for an object relative to this directory object.
+//
+// + 'filters` is a mask of different inotify events that need to be watched by the server
+//   for a specific file/directory.
+//
+// + `path` may contain multiple segments, separated by "/" characters,
+//   and should never be empty; i.e., "" is an invalid path. Paths should not contain
+//   a leading "/".
+//
+// +`watch_descriptor` is client assigned value to identify a filter.
+//   Server shouldn't trust the client-assigned watch_descriptor. They should just send it
+//   back to the client in the socket.
+//   This value is not used by server, but it is returned back as part of InotifyEvent,
+//   to help the client correlate filters with events on these filters.
+//
+// + `socket` is shared between different filter objects i.e every new filter will
+//   have a different server end of the socket and there will be a single client end per
+//   inotify instance on inotify init.
+//
+func (p *DirectoryWithCtxInterface) AddInotifyFilter(ctx_ _bindings.Context, path string, filters fuchsiaio2.InotifyWatchMask, watchDescriptor uint32, socket _zx.Socket) error {
+	req_ := &directoryWithCtxAddInotifyFilterRequest{
+		Path:            path,
+		Filters:         filters,
+		WatchDescriptor: watchDescriptor,
+		Socket:          socket,
+	}
+	err_ := ((*_bindings.ChannelProxy)(p)).Send(DirectoryAddInotifyFilterOrdinal, req_)
+	return err_
+}
+
 // Detaches an object from this directory object.
 //
 // The underlying object may or may not be deleted after this method
@@ -2973,7 +3042,8 @@ func (p *DirectoryWithCtxInterface) Open(ctx_ _bindings.Context, flags uint32, m
 //
 // Other errors may be returned for filesystem-specific reasons.
 //
-// This method requires following rights: `OPEN_RIGHT_WRITABLE`.
+// This method requires following rights: `OPEN_RIGHT_WRITABLE`, otherwise returns
+// `ZX_ERR_BAD_HANDLE`.
 func (p *DirectoryWithCtxInterface) Unlink(ctx_ _bindings.Context, path string) (int32, error) {
 	req_ := &directoryWithCtxUnlinkRequest{
 		Path: path,
@@ -3027,7 +3097,8 @@ func (p *DirectoryWithCtxInterface) Rewind(ctx_ _bindings.Context) (int32, error
 // Acquires a token to a Directory which can be used to identify
 // access to it at a later point in time.
 //
-// This method requires following rights: `OPEN_RIGHT_WRITABLE`.
+// This method requires following rights: `OPEN_RIGHT_WRITABLE`, otherwise returns
+// `ZX_ERR_BAD_HANDLE`.
 func (p *DirectoryWithCtxInterface) GetToken(ctx_ _bindings.Context) (int32, _zx.Handle, error) {
 	var req_ _bindings.Message
 	resp_ := &directoryWithCtxGetTokenResponse{}
@@ -3042,7 +3113,8 @@ func (p *DirectoryWithCtxInterface) GetToken(ctx_ _bindings.Context) (int32, _zx
 // Returning "/" at the end of either string implies that it must be a
 // directory, or else `ZX_ERR_NOT_DIR` should be returned.
 //
-// This method requires following rights: `OPEN_RIGHT_WRITABLE`.
+// This method requires following rights: `OPEN_RIGHT_WRITABLE`, otherwise returns
+// `ZX_ERR_BAD_HANDLE`.
 func (p *DirectoryWithCtxInterface) Rename(ctx_ _bindings.Context, src string, dstParentToken _zx.Handle, dst string) (int32, error) {
 	req_ := &directoryWithCtxRenameRequest{
 		Src:            src,
@@ -3063,7 +3135,8 @@ func (p *DirectoryWithCtxInterface) Rename(ctx_ _bindings.Context, src string, d
 // `dst` must be a resolved object name. Including "/" in the string will
 // return `ZX_ERR_INVALID_ARGS`.
 //
-// This method requires following rights: `OPEN_RIGHT_WRITABLE`.
+// This method requires following rights: `OPEN_RIGHT_WRITABLE`, otherwise returns
+// `ZX_ERR_BAD_HANDLE`.
 func (p *DirectoryWithCtxInterface) Link(ctx_ _bindings.Context, src string, dstParentToken _zx.Handle, dst string) (int32, error) {
 	req_ := &directoryWithCtxLinkRequest{
 		Src:            src,
@@ -3121,7 +3194,8 @@ type DirectoryWithCtx interface {
 	//
 	// The `OPEN_RIGHT_*` bits in `flags` request corresponding rights over the resulting
 	// cloned object.
-	// The cloned object must have rights less than or equal to the original object.
+	// The cloned object must have rights less than or equal to the original object, otherwise
+	// returns `ZX_ERR_ACCESS_DENIED`.
 	// Alternatively, pass `CLONE_FLAG_SAME_RIGHTS` to inherit the rights on the source connection.
 	// It is invalid to pass any of the `OPEN_RIGHT_*` flags together with
 	// `CLONE_FLAG_SAME_RIGHTS`.
@@ -3151,7 +3225,8 @@ type DirectoryWithCtx interface {
 	// Updates information about the node.
 	// `flags` may be any of `NODE_ATTRIBUTE_FLAG_*`.
 	//
-	// This method requires following rights: `OPEN_RIGHT_WRITABLE`.
+	// This method requires following rights: `OPEN_RIGHT_WRITABLE`, otherwise returns
+	// `ZX_ERR_BAD_HANDLE`.
 	SetAttr(ctx_ _bindings.Context, flags uint32, attributes NodeAttributes) (int32, error)
 	// Acquires the `Directory.Open` rights and flags used to access this file.
 	//
@@ -3191,6 +3266,26 @@ type DirectoryWithCtx interface {
 	// The caller must specify either one or more of the `OPEN_RIGHT_*` flags, or
 	// the `OPEN_FLAG_NODE_REFERENCE` flag.
 	Open(ctx_ _bindings.Context, flags uint32, mode uint32, path string, object NodeWithCtxInterfaceRequest) error
+	// Adds a new inotify filter for an object relative to this directory object.
+	//
+	// + 'filters` is a mask of different inotify events that need to be watched by the server
+	//   for a specific file/directory.
+	//
+	// + `path` may contain multiple segments, separated by "/" characters,
+	//   and should never be empty; i.e., "" is an invalid path. Paths should not contain
+	//   a leading "/".
+	//
+	// +`watch_descriptor` is client assigned value to identify a filter.
+	//   Server shouldn't trust the client-assigned watch_descriptor. They should just send it
+	//   back to the client in the socket.
+	//   This value is not used by server, but it is returned back as part of InotifyEvent,
+	//   to help the client correlate filters with events on these filters.
+	//
+	// + `socket` is shared between different filter objects i.e every new filter will
+	//   have a different server end of the socket and there will be a single client end per
+	//   inotify instance on inotify init.
+	//
+	AddInotifyFilter(ctx_ _bindings.Context, path string, filters fuchsiaio2.InotifyWatchMask, watchDescriptor uint32, socket _zx.Socket) error
 	// Detaches an object from this directory object.
 	//
 	// The underlying object may or may not be deleted after this method
@@ -3217,7 +3312,8 @@ type DirectoryWithCtx interface {
 	//
 	// Other errors may be returned for filesystem-specific reasons.
 	//
-	// This method requires following rights: `OPEN_RIGHT_WRITABLE`.
+	// This method requires following rights: `OPEN_RIGHT_WRITABLE`, otherwise returns
+	// `ZX_ERR_BAD_HANDLE`.
 	Unlink(ctx_ _bindings.Context, path string) (int32, error)
 	// Reads a collection of variably sized dirents into a buffer.
 	// The number of dirents in a directory may be very large: akin to
@@ -3249,7 +3345,8 @@ type DirectoryWithCtx interface {
 	// Acquires a token to a Directory which can be used to identify
 	// access to it at a later point in time.
 	//
-	// This method requires following rights: `OPEN_RIGHT_WRITABLE`.
+	// This method requires following rights: `OPEN_RIGHT_WRITABLE`, otherwise returns
+	// `ZX_ERR_BAD_HANDLE`.
 	GetToken(ctx_ _bindings.Context) (int32, _zx.Handle, error)
 	// Renames an object named src to the name dst, in a directory represented by token.
 	//
@@ -3258,7 +3355,8 @@ type DirectoryWithCtx interface {
 	// Returning "/" at the end of either string implies that it must be a
 	// directory, or else `ZX_ERR_NOT_DIR` should be returned.
 	//
-	// This method requires following rights: `OPEN_RIGHT_WRITABLE`.
+	// This method requires following rights: `OPEN_RIGHT_WRITABLE`, otherwise returns
+	// `ZX_ERR_BAD_HANDLE`.
 	Rename(ctx_ _bindings.Context, src string, dstParentToken _zx.Handle, dst string) (int32, error)
 	// Creates a link to an object named src by the name dst, within a directory represented by
 	// token.
@@ -3269,7 +3367,8 @@ type DirectoryWithCtx interface {
 	// `dst` must be a resolved object name. Including "/" in the string will
 	// return `ZX_ERR_INVALID_ARGS`.
 	//
-	// This method requires following rights: `OPEN_RIGHT_WRITABLE`.
+	// This method requires following rights: `OPEN_RIGHT_WRITABLE`, otherwise returns
+	// `ZX_ERR_BAD_HANDLE`.
 	Link(ctx_ _bindings.Context, src string, dstParentToken _zx.Handle, dst string) (int32, error)
 	// Watches a directory, receiving events of added messages on the
 	// watcher request channel.
@@ -3390,6 +3489,17 @@ func (s_ *DirectoryWithCtxStub) Dispatch(args_ _bindings.DispatchArgs) (_binding
 		}
 		err_ := s_.Impl.Open(args_.Ctx, in_.Flags, in_.Mode, in_.Path, in_.Object)
 		return nil, false, err_
+	case DirectoryAddInotifyFilterOrdinal:
+		in_ := directoryWithCtxAddInotifyFilterRequest{}
+		marshalerCtx, ok := _bindings.GetMarshalerContext(args_.Ctx)
+		if !ok {
+			return nil, false, _bindings.ErrMissingMarshalerContext
+		}
+		if _, _, err_ := _bindings.UnmarshalWithContext2(marshalerCtx, args_.Bytes, args_.HandleInfos, &in_); err_ != nil {
+			return nil, false, err_
+		}
+		err_ := s_.Impl.AddInotifyFilter(args_.Ctx, in_.Path, in_.Filters, in_.WatchDescriptor, in_.Socket)
+		return nil, false, err_
 	case DirectoryUnlinkOrdinal:
 		in_ := directoryWithCtxUnlinkRequest{}
 		marshalerCtx, ok := _bindings.GetMarshalerContext(args_.Ctx)
@@ -3482,29 +3592,30 @@ func (p *DirectoryEventProxy) OnOpen(s int32, info *NodeInfo) error {
 }
 
 const (
-	DirectoryAdminCloneOrdinal           uint64 = 0x5a61678f293ce16f
-	DirectoryAdminCloseOrdinal           uint64 = 0x5309c5bd1c33dc44
-	DirectoryAdminDescribeOrdinal        uint64 = 0xffcec215078dea0
-	DirectoryAdminOnOpenOrdinal          uint64 = 0x7fc7bbb1dbfd1972
-	DirectoryAdminSyncOrdinal            uint64 = 0x189d88326c18b519
-	DirectoryAdminGetAttrOrdinal         uint64 = 0x78985e216314dafd
-	DirectoryAdminSetAttrOrdinal         uint64 = 0x4186c0f40d938f46
-	DirectoryAdminNodeGetFlagsOrdinal    uint64 = 0x5b88fffb8eda3aa1
-	DirectoryAdminNodeSetFlagsOrdinal    uint64 = 0x5295b76c71fde733
-	DirectoryAdminOpenOrdinal            uint64 = 0x2c5044561d685ec0
-	DirectoryAdminUnlinkOrdinal          uint64 = 0x5a0ff90760a8bc23
-	DirectoryAdminReadDirentsOrdinal     uint64 = 0x3582806bf27faa0a
-	DirectoryAdminRewindOrdinal          uint64 = 0x16b1202af0f34c71
-	DirectoryAdminGetTokenOrdinal        uint64 = 0x26ae9d18763c8655
-	DirectoryAdminRenameOrdinal          uint64 = 0xa8e00a247f3c905
-	DirectoryAdminLinkOrdinal            uint64 = 0x740604c0c7c930e7
-	DirectoryAdminWatchOrdinal           uint64 = 0x5717193a59d66d91
-	DirectoryAdminMountOrdinal           uint64 = 0xfa166d1522c27d0
-	DirectoryAdminMountAndCreateOrdinal  uint64 = 0x7bc782242022b3b3
-	DirectoryAdminUnmountOrdinal         uint64 = 0x7da45d654c35c9a4
-	DirectoryAdminUnmountNodeOrdinal     uint64 = 0x26b9d90ebe5f93db
-	DirectoryAdminQueryFilesystemOrdinal uint64 = 0x4a879480f1d7875d
-	DirectoryAdminGetDevicePathOrdinal   uint64 = 0x76f2e3c7331f815b
+	DirectoryAdminCloneOrdinal            uint64 = 0x5a61678f293ce16f
+	DirectoryAdminCloseOrdinal            uint64 = 0x5309c5bd1c33dc44
+	DirectoryAdminDescribeOrdinal         uint64 = 0xffcec215078dea0
+	DirectoryAdminOnOpenOrdinal           uint64 = 0x7fc7bbb1dbfd1972
+	DirectoryAdminSyncOrdinal             uint64 = 0x189d88326c18b519
+	DirectoryAdminGetAttrOrdinal          uint64 = 0x78985e216314dafd
+	DirectoryAdminSetAttrOrdinal          uint64 = 0x4186c0f40d938f46
+	DirectoryAdminNodeGetFlagsOrdinal     uint64 = 0x5b88fffb8eda3aa1
+	DirectoryAdminNodeSetFlagsOrdinal     uint64 = 0x5295b76c71fde733
+	DirectoryAdminOpenOrdinal             uint64 = 0x2c5044561d685ec0
+	DirectoryAdminAddInotifyFilterOrdinal uint64 = 0x5bf289cc866b68cb
+	DirectoryAdminUnlinkOrdinal           uint64 = 0x5a0ff90760a8bc23
+	DirectoryAdminReadDirentsOrdinal      uint64 = 0x3582806bf27faa0a
+	DirectoryAdminRewindOrdinal           uint64 = 0x16b1202af0f34c71
+	DirectoryAdminGetTokenOrdinal         uint64 = 0x26ae9d18763c8655
+	DirectoryAdminRenameOrdinal           uint64 = 0xa8e00a247f3c905
+	DirectoryAdminLinkOrdinal             uint64 = 0x740604c0c7c930e7
+	DirectoryAdminWatchOrdinal            uint64 = 0x5717193a59d66d91
+	DirectoryAdminMountOrdinal            uint64 = 0xfa166d1522c27d0
+	DirectoryAdminMountAndCreateOrdinal   uint64 = 0x7bc782242022b3b3
+	DirectoryAdminUnmountOrdinal          uint64 = 0x7da45d654c35c9a4
+	DirectoryAdminUnmountNodeOrdinal      uint64 = 0x26b9d90ebe5f93db
+	DirectoryAdminQueryFilesystemOrdinal  uint64 = 0x4a879480f1d7875d
+	DirectoryAdminGetDevicePathOrdinal    uint64 = 0x76f2e3c7331f815b
 )
 
 type DirectoryAdminWithCtxInterface _bindings.ChannelProxy
@@ -3523,7 +3634,8 @@ type DirectoryAdminWithCtxInterface _bindings.ChannelProxy
 //
 // The `OPEN_RIGHT_*` bits in `flags` request corresponding rights over the resulting
 // cloned object.
-// The cloned object must have rights less than or equal to the original object.
+// The cloned object must have rights less than or equal to the original object, otherwise
+// returns `ZX_ERR_ACCESS_DENIED`.
 // Alternatively, pass `CLONE_FLAG_SAME_RIGHTS` to inherit the rights on the source connection.
 // It is invalid to pass any of the `OPEN_RIGHT_*` flags together with
 // `CLONE_FLAG_SAME_RIGHTS`.
@@ -3591,7 +3703,8 @@ func (p *DirectoryAdminWithCtxInterface) GetAttr(ctx_ _bindings.Context) (int32,
 // Updates information about the node.
 // `flags` may be any of `NODE_ATTRIBUTE_FLAG_*`.
 //
-// This method requires following rights: `OPEN_RIGHT_WRITABLE`.
+// This method requires following rights: `OPEN_RIGHT_WRITABLE`, otherwise returns
+// `ZX_ERR_BAD_HANDLE`.
 func (p *DirectoryAdminWithCtxInterface) SetAttr(ctx_ _bindings.Context, flags uint32, attributes NodeAttributes) (int32, error) {
 	req_ := &directoryAdminWithCtxSetAttrRequest{
 		Flags:      flags,
@@ -3664,6 +3777,36 @@ func (p *DirectoryAdminWithCtxInterface) Open(ctx_ _bindings.Context, flags uint
 	return err_
 }
 
+// Adds a new inotify filter for an object relative to this directory object.
+//
+// + 'filters` is a mask of different inotify events that need to be watched by the server
+//   for a specific file/directory.
+//
+// + `path` may contain multiple segments, separated by "/" characters,
+//   and should never be empty; i.e., "" is an invalid path. Paths should not contain
+//   a leading "/".
+//
+// +`watch_descriptor` is client assigned value to identify a filter.
+//   Server shouldn't trust the client-assigned watch_descriptor. They should just send it
+//   back to the client in the socket.
+//   This value is not used by server, but it is returned back as part of InotifyEvent,
+//   to help the client correlate filters with events on these filters.
+//
+// + `socket` is shared between different filter objects i.e every new filter will
+//   have a different server end of the socket and there will be a single client end per
+//   inotify instance on inotify init.
+//
+func (p *DirectoryAdminWithCtxInterface) AddInotifyFilter(ctx_ _bindings.Context, path string, filters fuchsiaio2.InotifyWatchMask, watchDescriptor uint32, socket _zx.Socket) error {
+	req_ := &directoryAdminWithCtxAddInotifyFilterRequest{
+		Path:            path,
+		Filters:         filters,
+		WatchDescriptor: watchDescriptor,
+		Socket:          socket,
+	}
+	err_ := ((*_bindings.ChannelProxy)(p)).Send(DirectoryAdminAddInotifyFilterOrdinal, req_)
+	return err_
+}
+
 // Detaches an object from this directory object.
 //
 // The underlying object may or may not be deleted after this method
@@ -3690,7 +3833,8 @@ func (p *DirectoryAdminWithCtxInterface) Open(ctx_ _bindings.Context, flags uint
 //
 // Other errors may be returned for filesystem-specific reasons.
 //
-// This method requires following rights: `OPEN_RIGHT_WRITABLE`.
+// This method requires following rights: `OPEN_RIGHT_WRITABLE`, otherwise returns
+// `ZX_ERR_BAD_HANDLE`.
 func (p *DirectoryAdminWithCtxInterface) Unlink(ctx_ _bindings.Context, path string) (int32, error) {
 	req_ := &directoryAdminWithCtxUnlinkRequest{
 		Path: path,
@@ -3744,7 +3888,8 @@ func (p *DirectoryAdminWithCtxInterface) Rewind(ctx_ _bindings.Context) (int32, 
 // Acquires a token to a Directory which can be used to identify
 // access to it at a later point in time.
 //
-// This method requires following rights: `OPEN_RIGHT_WRITABLE`.
+// This method requires following rights: `OPEN_RIGHT_WRITABLE`, otherwise returns
+// `ZX_ERR_BAD_HANDLE`.
 func (p *DirectoryAdminWithCtxInterface) GetToken(ctx_ _bindings.Context) (int32, _zx.Handle, error) {
 	var req_ _bindings.Message
 	resp_ := &directoryAdminWithCtxGetTokenResponse{}
@@ -3759,7 +3904,8 @@ func (p *DirectoryAdminWithCtxInterface) GetToken(ctx_ _bindings.Context) (int32
 // Returning "/" at the end of either string implies that it must be a
 // directory, or else `ZX_ERR_NOT_DIR` should be returned.
 //
-// This method requires following rights: `OPEN_RIGHT_WRITABLE`.
+// This method requires following rights: `OPEN_RIGHT_WRITABLE`, otherwise returns
+// `ZX_ERR_BAD_HANDLE`.
 func (p *DirectoryAdminWithCtxInterface) Rename(ctx_ _bindings.Context, src string, dstParentToken _zx.Handle, dst string) (int32, error) {
 	req_ := &directoryAdminWithCtxRenameRequest{
 		Src:            src,
@@ -3780,7 +3926,8 @@ func (p *DirectoryAdminWithCtxInterface) Rename(ctx_ _bindings.Context, src stri
 // `dst` must be a resolved object name. Including "/" in the string will
 // return `ZX_ERR_INVALID_ARGS`.
 //
-// This method requires following rights: `OPEN_RIGHT_WRITABLE`.
+// This method requires following rights: `OPEN_RIGHT_WRITABLE`, otherwise returns
+// `ZX_ERR_BAD_HANDLE`.
 func (p *DirectoryAdminWithCtxInterface) Link(ctx_ _bindings.Context, src string, dstParentToken _zx.Handle, dst string) (int32, error) {
 	req_ := &directoryAdminWithCtxLinkRequest{
 		Src:            src,
@@ -3899,7 +4046,8 @@ type DirectoryAdminWithCtx interface {
 	//
 	// The `OPEN_RIGHT_*` bits in `flags` request corresponding rights over the resulting
 	// cloned object.
-	// The cloned object must have rights less than or equal to the original object.
+	// The cloned object must have rights less than or equal to the original object, otherwise
+	// returns `ZX_ERR_ACCESS_DENIED`.
 	// Alternatively, pass `CLONE_FLAG_SAME_RIGHTS` to inherit the rights on the source connection.
 	// It is invalid to pass any of the `OPEN_RIGHT_*` flags together with
 	// `CLONE_FLAG_SAME_RIGHTS`.
@@ -3929,7 +4077,8 @@ type DirectoryAdminWithCtx interface {
 	// Updates information about the node.
 	// `flags` may be any of `NODE_ATTRIBUTE_FLAG_*`.
 	//
-	// This method requires following rights: `OPEN_RIGHT_WRITABLE`.
+	// This method requires following rights: `OPEN_RIGHT_WRITABLE`, otherwise returns
+	// `ZX_ERR_BAD_HANDLE`.
 	SetAttr(ctx_ _bindings.Context, flags uint32, attributes NodeAttributes) (int32, error)
 	// Acquires the `Directory.Open` rights and flags used to access this file.
 	//
@@ -3969,6 +4118,26 @@ type DirectoryAdminWithCtx interface {
 	// The caller must specify either one or more of the `OPEN_RIGHT_*` flags, or
 	// the `OPEN_FLAG_NODE_REFERENCE` flag.
 	Open(ctx_ _bindings.Context, flags uint32, mode uint32, path string, object NodeWithCtxInterfaceRequest) error
+	// Adds a new inotify filter for an object relative to this directory object.
+	//
+	// + 'filters` is a mask of different inotify events that need to be watched by the server
+	//   for a specific file/directory.
+	//
+	// + `path` may contain multiple segments, separated by "/" characters,
+	//   and should never be empty; i.e., "" is an invalid path. Paths should not contain
+	//   a leading "/".
+	//
+	// +`watch_descriptor` is client assigned value to identify a filter.
+	//   Server shouldn't trust the client-assigned watch_descriptor. They should just send it
+	//   back to the client in the socket.
+	//   This value is not used by server, but it is returned back as part of InotifyEvent,
+	//   to help the client correlate filters with events on these filters.
+	//
+	// + `socket` is shared between different filter objects i.e every new filter will
+	//   have a different server end of the socket and there will be a single client end per
+	//   inotify instance on inotify init.
+	//
+	AddInotifyFilter(ctx_ _bindings.Context, path string, filters fuchsiaio2.InotifyWatchMask, watchDescriptor uint32, socket _zx.Socket) error
 	// Detaches an object from this directory object.
 	//
 	// The underlying object may or may not be deleted after this method
@@ -3995,7 +4164,8 @@ type DirectoryAdminWithCtx interface {
 	//
 	// Other errors may be returned for filesystem-specific reasons.
 	//
-	// This method requires following rights: `OPEN_RIGHT_WRITABLE`.
+	// This method requires following rights: `OPEN_RIGHT_WRITABLE`, otherwise returns
+	// `ZX_ERR_BAD_HANDLE`.
 	Unlink(ctx_ _bindings.Context, path string) (int32, error)
 	// Reads a collection of variably sized dirents into a buffer.
 	// The number of dirents in a directory may be very large: akin to
@@ -4027,7 +4197,8 @@ type DirectoryAdminWithCtx interface {
 	// Acquires a token to a Directory which can be used to identify
 	// access to it at a later point in time.
 	//
-	// This method requires following rights: `OPEN_RIGHT_WRITABLE`.
+	// This method requires following rights: `OPEN_RIGHT_WRITABLE`, otherwise returns
+	// `ZX_ERR_BAD_HANDLE`.
 	GetToken(ctx_ _bindings.Context) (int32, _zx.Handle, error)
 	// Renames an object named src to the name dst, in a directory represented by token.
 	//
@@ -4036,7 +4207,8 @@ type DirectoryAdminWithCtx interface {
 	// Returning "/" at the end of either string implies that it must be a
 	// directory, or else `ZX_ERR_NOT_DIR` should be returned.
 	//
-	// This method requires following rights: `OPEN_RIGHT_WRITABLE`.
+	// This method requires following rights: `OPEN_RIGHT_WRITABLE`, otherwise returns
+	// `ZX_ERR_BAD_HANDLE`.
 	Rename(ctx_ _bindings.Context, src string, dstParentToken _zx.Handle, dst string) (int32, error)
 	// Creates a link to an object named src by the name dst, within a directory represented by
 	// token.
@@ -4047,7 +4219,8 @@ type DirectoryAdminWithCtx interface {
 	// `dst` must be a resolved object name. Including "/" in the string will
 	// return `ZX_ERR_INVALID_ARGS`.
 	//
-	// This method requires following rights: `OPEN_RIGHT_WRITABLE`.
+	// This method requires following rights: `OPEN_RIGHT_WRITABLE`, otherwise returns
+	// `ZX_ERR_BAD_HANDLE`.
 	Link(ctx_ _bindings.Context, src string, dstParentToken _zx.Handle, dst string) (int32, error)
 	// Watches a directory, receiving events of added messages on the
 	// watcher request channel.
@@ -4185,6 +4358,17 @@ func (s_ *DirectoryAdminWithCtxStub) Dispatch(args_ _bindings.DispatchArgs) (_bi
 			return nil, false, err_
 		}
 		err_ := s_.Impl.Open(args_.Ctx, in_.Flags, in_.Mode, in_.Path, in_.Object)
+		return nil, false, err_
+	case DirectoryAdminAddInotifyFilterOrdinal:
+		in_ := directoryAdminWithCtxAddInotifyFilterRequest{}
+		marshalerCtx, ok := _bindings.GetMarshalerContext(args_.Ctx)
+		if !ok {
+			return nil, false, _bindings.ErrMissingMarshalerContext
+		}
+		if _, _, err_ := _bindings.UnmarshalWithContext2(marshalerCtx, args_.Bytes, args_.HandleInfos, &in_); err_ != nil {
+			return nil, false, err_
+		}
+		err_ := s_.Impl.AddInotifyFilter(args_.Ctx, in_.Path, in_.Filters, in_.WatchDescriptor, in_.Socket)
 		return nil, false, err_
 	case DirectoryAdminUnlinkOrdinal:
 		in_ := directoryAdminWithCtxUnlinkRequest{}
