@@ -81,6 +81,48 @@ func (x LookupError) String() string {
 	return "Unknown"
 }
 
+var _ _bindings.Enum = IpVersion(0)
+
+// IpVersion is an IP version.
+type IpVersion uint32
+
+const (
+	IpVersionV4 IpVersion = 1
+	IpVersionV6 IpVersion = 2
+)
+
+func (_ IpVersion) I_EnumValues() []IpVersion {
+	return []IpVersion{
+		IpVersionV4,
+		IpVersionV6,
+	}
+}
+
+func (_ IpVersion) I_EnumIsStrict() bool {
+	return true
+}
+
+func (x IpVersion) IsUnknown() bool {
+	switch x {
+	case 1:
+		return true
+	case 2:
+		return true
+	default:
+		return false
+	}
+}
+
+func (x IpVersion) String() string {
+	switch x {
+	case 1:
+		return "V4"
+	case 2:
+		return "V6"
+	}
+	return "Unknown"
+}
+
 var _ _bindings.Bits = LookupIpOptions(0)
 
 type LookupIpOptions uint8
@@ -365,7 +407,7 @@ const (
 )
 
 type NameLookupLookupIpResult struct {
-	I_nameLookupLookupIpResultTag `fidl:"x!" fidl_size_v1:"24" fidl_alignment_v1:"8" fidl_resource:"true"`
+	I_nameLookupLookupIpResultTag `fidl:"x!" fidl_size_v1:"24" fidl_alignment_v1:"8" fidl_resource:"false"`
 	Response                      NameLookupLookupIpResponse `fidl_ordinal:"1"`
 	Err                           LookupError                `fidl_ordinal:"2"`
 }
@@ -421,7 +463,7 @@ const (
 )
 
 type NameLookupLookupIp2Result struct {
-	I_nameLookupLookupIp2ResultTag `fidl:"x!" fidl_size_v1:"24" fidl_alignment_v1:"8" fidl_resource:"true"`
+	I_nameLookupLookupIp2ResultTag `fidl:"x!" fidl_size_v1:"24" fidl_alignment_v1:"8" fidl_resource:"false"`
 	Response                       NameLookupLookupIp2Response `fidl_ordinal:"1"`
 	Err                            LookupError                 `fidl_ordinal:"2"`
 }
@@ -477,7 +519,7 @@ const (
 )
 
 type NameLookupLookupHostnameResult struct {
-	I_nameLookupLookupHostnameResultTag `fidl:"x!" fidl_size_v1:"24" fidl_alignment_v1:"8" fidl_resource:"true"`
+	I_nameLookupLookupHostnameResultTag `fidl:"x!" fidl_size_v1:"24" fidl_alignment_v1:"8" fidl_resource:"false"`
 	Response                            NameLookupLookupHostnameResponse `fidl_ordinal:"1"`
 	Err                                 LookupError                      `fidl_ordinal:"2"`
 }
