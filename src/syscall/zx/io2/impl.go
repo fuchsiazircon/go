@@ -235,6 +235,182 @@ func (x SeekOrigin) String() string {
 	return "Unknown"
 }
 
+var _ _bindings.Enum = InotifyWatchMask(0)
+
+// Used by InotifyAddWatch to indicate the server the events to be watched on.
+// Also used by [`fuchsia.io2/Node.Inotify`] to indicate the types of events
+// that occured on server side, to be notified to clients. See InotifyEvent.
+type InotifyWatchMask uint32
+
+const (
+	InotifyWatchMaskAccess       InotifyWatchMask = 1
+	InotifyWatchMaskModify       InotifyWatchMask = 2
+	InotifyWatchMaskAttrib       InotifyWatchMask = 4
+	InotifyWatchMaskCloseWrite   InotifyWatchMask = 8
+	InotifyWatchMaskCloseNowrite InotifyWatchMask = 16
+	InotifyWatchMaskOpen         InotifyWatchMask = 32
+	InotifyWatchMaskMovedFrom    InotifyWatchMask = 64
+	InotifyWatchMaskMovedTo      InotifyWatchMask = 128
+	InotifyWatchMaskCreate       InotifyWatchMask = 256
+	InotifyWatchMaskDelete       InotifyWatchMask = 512
+	InotifyWatchMaskDeleteSelf   InotifyWatchMask = 1024
+	InotifyWatchMaskMoveSelf     InotifyWatchMask = 2048
+	InotifyWatchMaskUnmount      InotifyWatchMask = 8192
+	InotifyWatchMaskQOverflow    InotifyWatchMask = 16384
+	InotifyWatchMaskIgnored      InotifyWatchMask = 32768
+	InotifyWatchMaskClose        InotifyWatchMask = 24
+	InotifyWatchMaskMove         InotifyWatchMask = 192
+	InotifyWatchMaskOnlydir      InotifyWatchMask = 16777216
+	InotifyWatchMaskDontFollow   InotifyWatchMask = 33554432
+	InotifyWatchMaskExclUnlink   InotifyWatchMask = 67108864
+	InotifyWatchMaskMaskCreate   InotifyWatchMask = 268435456
+	InotifyWatchMaskMaskAdd      InotifyWatchMask = 536870912
+	InotifyWatchMaskIsdirectory  InotifyWatchMask = 1073741824
+	InotifyWatchMaskOneshot      InotifyWatchMask = 2147483648
+)
+
+func (_ InotifyWatchMask) I_EnumValues() []InotifyWatchMask {
+	return []InotifyWatchMask{
+		InotifyWatchMaskAccess,
+		InotifyWatchMaskModify,
+		InotifyWatchMaskAttrib,
+		InotifyWatchMaskCloseWrite,
+		InotifyWatchMaskCloseNowrite,
+		InotifyWatchMaskOpen,
+		InotifyWatchMaskMovedFrom,
+		InotifyWatchMaskMovedTo,
+		InotifyWatchMaskCreate,
+		InotifyWatchMaskDelete,
+		InotifyWatchMaskDeleteSelf,
+		InotifyWatchMaskMoveSelf,
+		InotifyWatchMaskUnmount,
+		InotifyWatchMaskQOverflow,
+		InotifyWatchMaskIgnored,
+		InotifyWatchMaskClose,
+		InotifyWatchMaskMove,
+		InotifyWatchMaskOnlydir,
+		InotifyWatchMaskDontFollow,
+		InotifyWatchMaskExclUnlink,
+		InotifyWatchMaskMaskCreate,
+		InotifyWatchMaskMaskAdd,
+		InotifyWatchMaskIsdirectory,
+		InotifyWatchMaskOneshot,
+	}
+}
+
+func (_ InotifyWatchMask) I_EnumIsStrict() bool {
+	return true
+}
+
+func (x InotifyWatchMask) IsUnknown() bool {
+	switch x {
+	case 1:
+		return true
+	case 2:
+		return true
+	case 4:
+		return true
+	case 8:
+		return true
+	case 16:
+		return true
+	case 32:
+		return true
+	case 64:
+		return true
+	case 128:
+		return true
+	case 256:
+		return true
+	case 512:
+		return true
+	case 1024:
+		return true
+	case 2048:
+		return true
+	case 8192:
+		return true
+	case 16384:
+		return true
+	case 32768:
+		return true
+	case 24:
+		return true
+	case 192:
+		return true
+	case 16777216:
+		return true
+	case 33554432:
+		return true
+	case 67108864:
+		return true
+	case 268435456:
+		return true
+	case 536870912:
+		return true
+	case 1073741824:
+		return true
+	case 2147483648:
+		return true
+	default:
+		return false
+	}
+}
+
+func (x InotifyWatchMask) String() string {
+	switch x {
+	case 1:
+		return "Access"
+	case 2:
+		return "Modify"
+	case 4:
+		return "Attrib"
+	case 8:
+		return "CloseWrite"
+	case 16:
+		return "CloseNowrite"
+	case 32:
+		return "Open"
+	case 64:
+		return "MovedFrom"
+	case 128:
+		return "MovedTo"
+	case 256:
+		return "Create"
+	case 512:
+		return "Delete"
+	case 1024:
+		return "DeleteSelf"
+	case 2048:
+		return "MoveSelf"
+	case 8192:
+		return "Unmount"
+	case 16384:
+		return "QOverflow"
+	case 32768:
+		return "Ignored"
+	case 24:
+		return "Close"
+	case 192:
+		return "Move"
+	case 16777216:
+		return "Onlydir"
+	case 33554432:
+		return "DontFollow"
+	case 67108864:
+		return "ExclUnlink"
+	case 268435456:
+		return "MaskCreate"
+	case 536870912:
+		return "MaskAdd"
+	case 1073741824:
+		return "Isdirectory"
+	case 2147483648:
+		return "Oneshot"
+	}
+	return "Unknown"
+}
+
 var _ _bindings.Enum = AdvisoryLockType(0)
 
 // A type of advisory lock.
@@ -1067,6 +1243,21 @@ func (msg *FileGetMemRangeResponse) Marshaler() _bindings.Marshaler {
 	return _mFileGetMemRangeResponse
 }
 
+type InotifyEvent struct {
+	_               struct{}         `fidl:"s" fidl_size_v1:"32" fidl_alignment_v1:"8"`
+	WatchDescriptor uint32           `fidl_offset_v1:"0"`
+	Mask            InotifyWatchMask `fidl_offset_v1:"4"`
+	Cookie          uint32           `fidl_offset_v1:"8"`
+	Len             uint32           `fidl_offset_v1:"12"`
+	Filename        string           `fidl_offset_v1:"16" fidl_bounds:"4095"`
+}
+
+var _mInotifyEvent = _bindings.CreateLazyMarshaler(InotifyEvent{})
+
+func (msg *InotifyEvent) Marshaler() _bindings.Marshaler {
+	return _mInotifyEvent
+}
+
 type AdvisoryLockingAdvisoryLockResponse struct {
 	_ struct{} `fidl:"s" fidl_size_v1:"1" fidl_alignment_v1:"1"`
 }
@@ -1381,6 +1572,20 @@ var _mdirectoryWithCtxOpenRequest = _bindings.CreateLazyMarshaler(directoryWithC
 
 func (msg *directoryWithCtxOpenRequest) Marshaler() _bindings.Marshaler {
 	return _mdirectoryWithCtxOpenRequest
+}
+
+type directoryWithCtxAddInotifyFilterRequest struct {
+	_               struct{}         `fidl:"s" fidl_size_v1:"32" fidl_alignment_v1:"8"`
+	Path            string           `fidl_offset_v1:"0" fidl_bounds:"4095"`
+	Filters         InotifyWatchMask `fidl_offset_v1:"16"`
+	WatchDescriptor uint32           `fidl_offset_v1:"20"`
+	Socket          _zx.Socket       `fidl_offset_v1:"24" fidl_handle_subtype:"14" fidl_handle_rights:"2147483648" fidl_bounds:"0"`
+}
+
+var _mdirectoryWithCtxAddInotifyFilterRequest = _bindings.CreateLazyMarshaler(directoryWithCtxAddInotifyFilterRequest{})
+
+func (msg *directoryWithCtxAddInotifyFilterRequest) Marshaler() _bindings.Marshaler {
+	return _mdirectoryWithCtxAddInotifyFilterRequest
 }
 
 type directoryWithCtxUnlinkRequest struct {
@@ -2377,7 +2582,7 @@ const (
 )
 
 type DirectoryUnlinkResult struct {
-	I_directoryUnlinkResultTag `fidl:"x!" fidl_size_v1:"24" fidl_alignment_v1:"8" fidl_resource:"true"`
+	I_directoryUnlinkResultTag `fidl:"x!" fidl_size_v1:"24" fidl_alignment_v1:"8" fidl_resource:"false"`
 	Response                   DirectoryUnlinkResponse `fidl_ordinal:"1"`
 	Err                        int32                   `fidl_ordinal:"2"`
 }
@@ -2433,7 +2638,7 @@ const (
 )
 
 type DirectoryRenameResult struct {
-	I_directoryRenameResultTag `fidl:"x!" fidl_size_v1:"24" fidl_alignment_v1:"8" fidl_resource:"true"`
+	I_directoryRenameResultTag `fidl:"x!" fidl_size_v1:"24" fidl_alignment_v1:"8" fidl_resource:"false"`
 	Response                   DirectoryRenameResponse `fidl_ordinal:"1"`
 	Err                        int32                   `fidl_ordinal:"2"`
 }
@@ -2489,7 +2694,7 @@ const (
 )
 
 type DirectoryLinkResult struct {
-	I_directoryLinkResultTag `fidl:"x!" fidl_size_v1:"24" fidl_alignment_v1:"8" fidl_resource:"true"`
+	I_directoryLinkResultTag `fidl:"x!" fidl_size_v1:"24" fidl_alignment_v1:"8" fidl_resource:"false"`
 	Response                 DirectoryLinkResponse `fidl_ordinal:"1"`
 	Err                      int32                 `fidl_ordinal:"2"`
 }
@@ -2545,7 +2750,7 @@ const (
 )
 
 type DirectoryIteratorGetNextResult struct {
-	I_directoryIteratorGetNextResultTag `fidl:"x!" fidl_size_v1:"24" fidl_alignment_v1:"8" fidl_resource:"true"`
+	I_directoryIteratorGetNextResultTag `fidl:"x!" fidl_size_v1:"24" fidl_alignment_v1:"8" fidl_resource:"false"`
 	Response                            DirectoryIteratorGetNextResponse `fidl_ordinal:"1"`
 	Err                                 int32                            `fidl_ordinal:"2"`
 }
@@ -2717,7 +2922,7 @@ const (
 )
 
 type FileSeekResult struct {
-	I_fileSeekResultTag `fidl:"x!" fidl_size_v1:"24" fidl_alignment_v1:"8" fidl_resource:"true"`
+	I_fileSeekResultTag `fidl:"x!" fidl_size_v1:"24" fidl_alignment_v1:"8" fidl_resource:"false"`
 	Response            FileSeekResponse `fidl_ordinal:"1"`
 	Err                 int32            `fidl_ordinal:"2"`
 }
@@ -2773,7 +2978,7 @@ const (
 )
 
 type FileReadResult struct {
-	I_fileReadResultTag `fidl:"x!" fidl_size_v1:"24" fidl_alignment_v1:"8" fidl_resource:"true"`
+	I_fileReadResultTag `fidl:"x!" fidl_size_v1:"24" fidl_alignment_v1:"8" fidl_resource:"false"`
 	Response            FileReadResponse `fidl_ordinal:"1"`
 	Err                 int32            `fidl_ordinal:"2"`
 }
@@ -2829,7 +3034,7 @@ const (
 )
 
 type FileWriteResult struct {
-	I_fileWriteResultTag `fidl:"x!" fidl_size_v1:"24" fidl_alignment_v1:"8" fidl_resource:"true"`
+	I_fileWriteResultTag `fidl:"x!" fidl_size_v1:"24" fidl_alignment_v1:"8" fidl_resource:"false"`
 	Response             FileWriteResponse `fidl_ordinal:"1"`
 	Err                  int32             `fidl_ordinal:"2"`
 }
@@ -2885,7 +3090,7 @@ const (
 )
 
 type FileReadAtResult struct {
-	I_fileReadAtResultTag `fidl:"x!" fidl_size_v1:"24" fidl_alignment_v1:"8" fidl_resource:"true"`
+	I_fileReadAtResultTag `fidl:"x!" fidl_size_v1:"24" fidl_alignment_v1:"8" fidl_resource:"false"`
 	Response              FileReadAtResponse `fidl_ordinal:"1"`
 	Err                   int32              `fidl_ordinal:"2"`
 }
@@ -2941,7 +3146,7 @@ const (
 )
 
 type FileWriteAtResult struct {
-	I_fileWriteAtResultTag `fidl:"x!" fidl_size_v1:"24" fidl_alignment_v1:"8" fidl_resource:"true"`
+	I_fileWriteAtResultTag `fidl:"x!" fidl_size_v1:"24" fidl_alignment_v1:"8" fidl_resource:"false"`
 	Response               FileWriteAtResponse `fidl_ordinal:"1"`
 	Err                    int32               `fidl_ordinal:"2"`
 }
@@ -2997,7 +3202,7 @@ const (
 )
 
 type FileResizeResult struct {
-	I_fileResizeResultTag `fidl:"x!" fidl_size_v1:"24" fidl_alignment_v1:"8" fidl_resource:"true"`
+	I_fileResizeResultTag `fidl:"x!" fidl_size_v1:"24" fidl_alignment_v1:"8" fidl_resource:"false"`
 	Response              FileResizeResponse `fidl_ordinal:"1"`
 	Err                   int32              `fidl_ordinal:"2"`
 }
@@ -3109,7 +3314,7 @@ const (
 )
 
 type AdvisoryLockingAdvisoryLockResult struct {
-	I_advisoryLockingAdvisoryLockResultTag `fidl:"x!" fidl_size_v1:"24" fidl_alignment_v1:"8" fidl_resource:"true"`
+	I_advisoryLockingAdvisoryLockResultTag `fidl:"x!" fidl_size_v1:"24" fidl_alignment_v1:"8" fidl_resource:"false"`
 	Response                               AdvisoryLockingAdvisoryLockResponse `fidl_ordinal:"1"`
 	Err                                    int32                               `fidl_ordinal:"2"`
 }
@@ -3221,7 +3426,7 @@ const (
 )
 
 type NodeGetAttributesResult struct {
-	I_nodeGetAttributesResultTag `fidl:"x!" fidl_size_v1:"24" fidl_alignment_v1:"8" fidl_resource:"true"`
+	I_nodeGetAttributesResultTag `fidl:"x!" fidl_size_v1:"24" fidl_alignment_v1:"8" fidl_resource:"false"`
 	Response                     NodeGetAttributesResponse `fidl_ordinal:"1"`
 	Err                          int32                     `fidl_ordinal:"2"`
 }
@@ -3277,7 +3482,7 @@ const (
 )
 
 type NodeUpdateAttributesResult struct {
-	I_nodeUpdateAttributesResultTag `fidl:"x!" fidl_size_v1:"24" fidl_alignment_v1:"8" fidl_resource:"true"`
+	I_nodeUpdateAttributesResultTag `fidl:"x!" fidl_size_v1:"24" fidl_alignment_v1:"8" fidl_resource:"false"`
 	Response                        NodeUpdateAttributesResponse `fidl_ordinal:"1"`
 	Err                             int32                        `fidl_ordinal:"2"`
 }
@@ -3333,7 +3538,7 @@ const (
 )
 
 type NodeSyncResult struct {
-	I_nodeSyncResultTag `fidl:"x!" fidl_size_v1:"24" fidl_alignment_v1:"8" fidl_resource:"true"`
+	I_nodeSyncResultTag `fidl:"x!" fidl_size_v1:"24" fidl_alignment_v1:"8" fidl_resource:"false"`
 	Response            NodeSyncResponse `fidl_ordinal:"1"`
 	Err                 int32            `fidl_ordinal:"2"`
 }
@@ -4016,7 +4221,7 @@ type FileInfo struct {
 	// Reading and writing the file using the stream object can be up to 20x
 	// faster than reading and writing the file using the Read and Write
 	// operations in the [`fuchsia.io2/File`] protocol.
-	Stream        _zx.Handle `fidl_handle_subtype:"0" fidl_handle_rights:"2147483648" fidl_bounds:"0" fidl_ordinal:"3"`
+	Stream        _zx.Handle `fidl_handle_subtype:"31" fidl_handle_rights:"2147483648" fidl_bounds:"0" fidl_ordinal:"3"`
 	StreamPresent bool
 }
 
@@ -4940,6 +5145,7 @@ const (
 	DirectoryUpdateAttributesOrdinal uint64 = 0x7d59d73f59ba21b5
 	DirectorySyncOrdinal             uint64 = 0xac3a8c1a2e063ad
 	DirectoryOpenOrdinal             uint64 = 0x38473cc20ba23253
+	DirectoryAddInotifyFilterOrdinal uint64 = 0x7c422dcf191384db
 	DirectoryUnlinkOrdinal           uint64 = 0x6c6dd97d65572cdb
 	DirectoryEnumerateOrdinal        uint64 = 0xbe14c8b05a90a63
 	DirectoryRenameOrdinal           uint64 = 0x1fe02df8f70742b7
@@ -5120,6 +5326,44 @@ func (p *DirectoryWithCtxInterface) Open(ctx_ _bindings.Context, path string, mo
 		ObjectRequest: objectRequest,
 	}
 	err_ := ((*_bindings.ChannelProxy)(p)).Send(DirectoryOpenOrdinal, req_)
+	return err_
+}
+
+// Adds a new inotify filter for an object relative to this directory object.
+//
+// + 'filters` is a mask of different inotify events that need to be watched by the server
+//   for a specific file/directory.
+//
+// + `path` may contain multiple segments, separated by "/" characters,
+//   and should never be empty; i.e., "" is an invalid path. Paths should not contain
+//   a leading "/".
+//
+// +`watch_descriptor` is client assigned value to identify a filter.
+//   Server shouldn't trust the client-assigned watch_descriptor. They should just send it
+//   back to the client in the socket.
+//   This value is not used by server, but it is returned back as part of InotifyEvent,
+//   to help the client correlate filters with events on these filters.
+//
+// + `socket` is shared between different filter objects i.e every new filter will
+//   have a different server end of the socket and there will be a single client end per
+//   inotify instance on inotify init.
+//
+// + `controller` is the server end of a channel and is per filter in the vnode so that
+//   we can remove the specific inotify filter when the controller is closed by the server
+//   or the client.
+//
+//   Errors are presented as an epitaph on the `controller` channel.
+// * error `ZX_ERR_ACCESS_DENIED` if the requested rights exceeds
+//   what is allowed.
+// * error `ZX_ERR_BAD_PATH` if `path` is invalid.
+func (p *DirectoryWithCtxInterface) AddInotifyFilter(ctx_ _bindings.Context, path string, filters InotifyWatchMask, watchDescriptor uint32, socket _zx.Socket) error {
+	req_ := &directoryWithCtxAddInotifyFilterRequest{
+		Path:            path,
+		Filters:         filters,
+		WatchDescriptor: watchDescriptor,
+		Socket:          socket,
+	}
+	err_ := ((*_bindings.ChannelProxy)(p)).Send(DirectoryAddInotifyFilterOrdinal, req_)
 	return err_
 }
 
@@ -5352,6 +5596,34 @@ type DirectoryWithCtx interface {
 	//   what is allowed.
 	// * error `ZX_ERR_BAD_PATH` if `path` is invalid.
 	Open(ctx_ _bindings.Context, path string, mode OpenMode, options ConnectionOptions, objectRequest _zx.Channel) error
+	// Adds a new inotify filter for an object relative to this directory object.
+	//
+	// + 'filters` is a mask of different inotify events that need to be watched by the server
+	//   for a specific file/directory.
+	//
+	// + `path` may contain multiple segments, separated by "/" characters,
+	//   and should never be empty; i.e., "" is an invalid path. Paths should not contain
+	//   a leading "/".
+	//
+	// +`watch_descriptor` is client assigned value to identify a filter.
+	//   Server shouldn't trust the client-assigned watch_descriptor. They should just send it
+	//   back to the client in the socket.
+	//   This value is not used by server, but it is returned back as part of InotifyEvent,
+	//   to help the client correlate filters with events on these filters.
+	//
+	// + `socket` is shared between different filter objects i.e every new filter will
+	//   have a different server end of the socket and there will be a single client end per
+	//   inotify instance on inotify init.
+	//
+	// + `controller` is the server end of a channel and is per filter in the vnode so that
+	//   we can remove the specific inotify filter when the controller is closed by the server
+	//   or the client.
+	//
+	//   Errors are presented as an epitaph on the `controller` channel.
+	// * error `ZX_ERR_ACCESS_DENIED` if the requested rights exceeds
+	//   what is allowed.
+	// * error `ZX_ERR_BAD_PATH` if `path` is invalid.
+	AddInotifyFilter(ctx_ _bindings.Context, path string, filters InotifyWatchMask, watchDescriptor uint32, socket _zx.Socket) error
 	// Removes a child node from the this directory's list of entries.
 	//
 	// Note: this does not guarantee that the underlying object is destroyed.
@@ -5515,6 +5787,17 @@ func (s_ *DirectoryWithCtxStub) Dispatch(args_ _bindings.DispatchArgs) (_binding
 			return nil, false, err_
 		}
 		err_ := s_.Impl.Open(args_.Ctx, in_.Path, in_.Mode, in_.Options, in_.ObjectRequest)
+		return nil, false, err_
+	case DirectoryAddInotifyFilterOrdinal:
+		in_ := directoryWithCtxAddInotifyFilterRequest{}
+		marshalerCtx, ok := _bindings.GetMarshalerContext(args_.Ctx)
+		if !ok {
+			return nil, false, _bindings.ErrMissingMarshalerContext
+		}
+		if _, _, err_ := _bindings.UnmarshalWithContext2(marshalerCtx, args_.Bytes, args_.HandleInfos, &in_); err_ != nil {
+			return nil, false, err_
+		}
+		err_ := s_.Impl.AddInotifyFilter(args_.Ctx, in_.Path, in_.Filters, in_.WatchDescriptor, in_.Socket)
 		return nil, false, err_
 	case DirectoryUnlinkOrdinal:
 		in_ := directoryWithCtxUnlinkRequest{}
@@ -6506,6 +6789,38 @@ func (p *FileEventProxy) OnConnectionInfo(info ConnectionInfo) error {
 	}
 	return ((*_bindings.ChannelProxy)(p)).Send(FileOnConnectionInfoOrdinal, event_)
 }
+
+type InotifierWithCtxInterface _bindings.ChannelProxy
+
+// Inotifier implements the linux Inotify functionality.
+// It provides a mechanism for monitoring filesystem
+// events.  Inotify can be used to monitor individual files, or to
+// monitor directories.  When a directory is monitored, inotify will
+// return events for the directory itself, and for files inside the
+// directory.
+type InotifierWithCtx interface {
+}
+
+type InotifierWithCtxTransitionalBase struct{}
+
+type InotifierWithCtxInterfaceRequest _bindings.InterfaceRequest
+
+func NewInotifierWithCtxInterfaceRequest() (InotifierWithCtxInterfaceRequest, *InotifierWithCtxInterface, error) {
+	req, cli, err := _bindings.NewInterfaceRequest()
+	return InotifierWithCtxInterfaceRequest(req), (*InotifierWithCtxInterface)(cli), err
+}
+
+type InotifierWithCtxStub struct {
+	Impl InotifierWithCtx
+}
+
+func (s_ *InotifierWithCtxStub) Dispatch(args_ _bindings.DispatchArgs) (_bindings.Message, bool, error) {
+	switch args_.Ordinal {
+	}
+	return nil, false, _bindings.ErrUnknownOrdinal
+}
+
+type InotifierEventProxy _bindings.ChannelProxy
 
 const (
 	AdvisoryLockingAdvisoryLockOrdinal uint64 = 0x6358e94c468026fa

@@ -1601,7 +1601,7 @@ const (
 )
 
 type BaseSocketBindResult struct {
-	I_baseSocketBindResultTag `fidl:"x!" fidl_size_v1:"24" fidl_alignment_v1:"8" fidl_resource:"true"`
+	I_baseSocketBindResultTag `fidl:"x!" fidl_size_v1:"24" fidl_alignment_v1:"8" fidl_resource:"false"`
 	Response                  BaseSocketBindResponse `fidl_ordinal:"1"`
 	Err                       fuchsiaposix.Errno     `fidl_ordinal:"2"`
 }
@@ -1657,7 +1657,7 @@ const (
 )
 
 type BaseSocketConnectResult struct {
-	I_baseSocketConnectResultTag `fidl:"x!" fidl_size_v1:"24" fidl_alignment_v1:"8" fidl_resource:"true"`
+	I_baseSocketConnectResultTag `fidl:"x!" fidl_size_v1:"24" fidl_alignment_v1:"8" fidl_resource:"false"`
 	Response                     BaseSocketConnectResponse `fidl_ordinal:"1"`
 	Err                          fuchsiaposix.Errno        `fidl_ordinal:"2"`
 }
@@ -1713,7 +1713,7 @@ const (
 )
 
 type BaseSocketDisconnectResult struct {
-	I_baseSocketDisconnectResultTag `fidl:"x!" fidl_size_v1:"24" fidl_alignment_v1:"8" fidl_resource:"true"`
+	I_baseSocketDisconnectResultTag `fidl:"x!" fidl_size_v1:"24" fidl_alignment_v1:"8" fidl_resource:"false"`
 	Response                        BaseSocketDisconnectResponse `fidl_ordinal:"1"`
 	Err                             fuchsiaposix.Errno           `fidl_ordinal:"2"`
 }
@@ -1769,7 +1769,7 @@ const (
 )
 
 type BaseSocketGetSockNameResult struct {
-	I_baseSocketGetSockNameResultTag `fidl:"x!" fidl_size_v1:"24" fidl_alignment_v1:"8" fidl_resource:"true"`
+	I_baseSocketGetSockNameResultTag `fidl:"x!" fidl_size_v1:"24" fidl_alignment_v1:"8" fidl_resource:"false"`
 	Response                         BaseSocketGetSockNameResponse `fidl_ordinal:"1"`
 	Err                              fuchsiaposix.Errno            `fidl_ordinal:"2"`
 }
@@ -1825,7 +1825,7 @@ const (
 )
 
 type BaseSocketGetPeerNameResult struct {
-	I_baseSocketGetPeerNameResultTag `fidl:"x!" fidl_size_v1:"24" fidl_alignment_v1:"8" fidl_resource:"true"`
+	I_baseSocketGetPeerNameResultTag `fidl:"x!" fidl_size_v1:"24" fidl_alignment_v1:"8" fidl_resource:"false"`
 	Response                         BaseSocketGetPeerNameResponse `fidl_ordinal:"1"`
 	Err                              fuchsiaposix.Errno            `fidl_ordinal:"2"`
 }
@@ -1881,7 +1881,7 @@ const (
 )
 
 type BaseSocketSetSockOptResult struct {
-	I_baseSocketSetSockOptResultTag `fidl:"x!" fidl_size_v1:"24" fidl_alignment_v1:"8" fidl_resource:"true"`
+	I_baseSocketSetSockOptResultTag `fidl:"x!" fidl_size_v1:"24" fidl_alignment_v1:"8" fidl_resource:"false"`
 	Response                        BaseSocketSetSockOptResponse `fidl_ordinal:"1"`
 	Err                             fuchsiaposix.Errno           `fidl_ordinal:"2"`
 }
@@ -1937,7 +1937,7 @@ const (
 )
 
 type BaseSocketGetSockOptResult struct {
-	I_baseSocketGetSockOptResultTag `fidl:"x!" fidl_size_v1:"24" fidl_alignment_v1:"8" fidl_resource:"true"`
+	I_baseSocketGetSockOptResultTag `fidl:"x!" fidl_size_v1:"24" fidl_alignment_v1:"8" fidl_resource:"false"`
 	Response                        BaseSocketGetSockOptResponse `fidl_ordinal:"1"`
 	Err                             fuchsiaposix.Errno           `fidl_ordinal:"2"`
 }
@@ -1993,7 +1993,7 @@ const (
 )
 
 type DatagramSocketShutdownResult struct {
-	I_datagramSocketShutdownResultTag `fidl:"x!" fidl_size_v1:"24" fidl_alignment_v1:"8" fidl_resource:"true"`
+	I_datagramSocketShutdownResultTag `fidl:"x!" fidl_size_v1:"24" fidl_alignment_v1:"8" fidl_resource:"false"`
 	Response                          DatagramSocketShutdownResponse `fidl_ordinal:"1"`
 	Err                               fuchsiaposix.Errno             `fidl_ordinal:"2"`
 }
@@ -2049,7 +2049,7 @@ const (
 )
 
 type DatagramSocketRecvMsgResult struct {
-	I_datagramSocketRecvMsgResultTag `fidl:"x!" fidl_size_v1:"24" fidl_alignment_v1:"8" fidl_resource:"true"`
+	I_datagramSocketRecvMsgResultTag `fidl:"x!" fidl_size_v1:"24" fidl_alignment_v1:"8" fidl_resource:"false"`
 	Response                         DatagramSocketRecvMsgResponse `fidl_ordinal:"1"`
 	Err                              fuchsiaposix.Errno            `fidl_ordinal:"2"`
 }
@@ -2105,7 +2105,7 @@ const (
 )
 
 type DatagramSocketSendMsgResult struct {
-	I_datagramSocketSendMsgResultTag `fidl:"x!" fidl_size_v1:"24" fidl_alignment_v1:"8" fidl_resource:"true"`
+	I_datagramSocketSendMsgResultTag `fidl:"x!" fidl_size_v1:"24" fidl_alignment_v1:"8" fidl_resource:"false"`
 	Response                         DatagramSocketSendMsgResponse `fidl_ordinal:"1"`
 	Err                              fuchsiaposix.Errno            `fidl_ordinal:"2"`
 }
@@ -2161,7 +2161,7 @@ const (
 )
 
 type StreamSocketListenResult struct {
-	I_streamSocketListenResultTag `fidl:"x!" fidl_size_v1:"24" fidl_alignment_v1:"8" fidl_resource:"true"`
+	I_streamSocketListenResultTag `fidl:"x!" fidl_size_v1:"24" fidl_alignment_v1:"8" fidl_resource:"false"`
 	Response                      StreamSocketListenResponse `fidl_ordinal:"1"`
 	Err                           fuchsiaposix.Errno         `fidl_ordinal:"2"`
 }
@@ -2385,7 +2385,7 @@ const (
 )
 
 type ProviderInterfaceIndexToNameResult struct {
-	I_providerInterfaceIndexToNameResultTag `fidl:"x!" fidl_size_v1:"24" fidl_alignment_v1:"8" fidl_resource:"true"`
+	I_providerInterfaceIndexToNameResultTag `fidl:"x!" fidl_size_v1:"24" fidl_alignment_v1:"8" fidl_resource:"false"`
 	Response                                ProviderInterfaceIndexToNameResponse `fidl_ordinal:"1"`
 	Err                                     int32                                `fidl_ordinal:"2"`
 }
@@ -2441,7 +2441,7 @@ const (
 )
 
 type ProviderInterfaceNameToIndexResult struct {
-	I_providerInterfaceNameToIndexResultTag `fidl:"x!" fidl_size_v1:"24" fidl_alignment_v1:"8" fidl_resource:"true"`
+	I_providerInterfaceNameToIndexResultTag `fidl:"x!" fidl_size_v1:"24" fidl_alignment_v1:"8" fidl_resource:"false"`
 	Response                                ProviderInterfaceNameToIndexResponse `fidl_ordinal:"1"`
 	Err                                     int32                                `fidl_ordinal:"2"`
 }
@@ -2497,7 +2497,7 @@ const (
 )
 
 type ProviderInterfaceNameToFlagsResult struct {
-	I_providerInterfaceNameToFlagsResultTag `fidl:"x!" fidl_size_v1:"24" fidl_alignment_v1:"8" fidl_resource:"true"`
+	I_providerInterfaceNameToFlagsResultTag `fidl:"x!" fidl_size_v1:"24" fidl_alignment_v1:"8" fidl_resource:"false"`
 	Response                                ProviderInterfaceNameToFlagsResponse `fidl_ordinal:"1"`
 	Err                                     int32                                `fidl_ordinal:"2"`
 }
@@ -2762,7 +2762,8 @@ type BaseSocketWithCtxInterface _bindings.ChannelProxy
 //
 // The `OPEN_RIGHT_*` bits in `flags` request corresponding rights over the resulting
 // cloned object.
-// The cloned object must have rights less than or equal to the original object.
+// The cloned object must have rights less than or equal to the original object, otherwise
+// returns `ZX_ERR_ACCESS_DENIED`.
 // Alternatively, pass `CLONE_FLAG_SAME_RIGHTS` to inherit the rights on the source connection.
 // It is invalid to pass any of the `OPEN_RIGHT_*` flags together with
 // `CLONE_FLAG_SAME_RIGHTS`.
@@ -2830,7 +2831,8 @@ func (p *BaseSocketWithCtxInterface) GetAttr(ctx_ _bindings.Context) (int32, fuc
 // Updates information about the node.
 // `flags` may be any of `NODE_ATTRIBUTE_FLAG_*`.
 //
-// This method requires following rights: `OPEN_RIGHT_WRITABLE`.
+// This method requires following rights: `OPEN_RIGHT_WRITABLE`, otherwise returns
+// `ZX_ERR_BAD_HANDLE`.
 func (p *BaseSocketWithCtxInterface) SetAttr(ctx_ _bindings.Context, flags uint32, attributes fuchsiaio.NodeAttributes) (int32, error) {
 	req_ := &baseSocketWithCtxSetAttrRequest{
 		Flags:      flags,
@@ -2962,7 +2964,8 @@ type BaseSocketWithCtx interface {
 	//
 	// The `OPEN_RIGHT_*` bits in `flags` request corresponding rights over the resulting
 	// cloned object.
-	// The cloned object must have rights less than or equal to the original object.
+	// The cloned object must have rights less than or equal to the original object, otherwise
+	// returns `ZX_ERR_ACCESS_DENIED`.
 	// Alternatively, pass `CLONE_FLAG_SAME_RIGHTS` to inherit the rights on the source connection.
 	// It is invalid to pass any of the `OPEN_RIGHT_*` flags together with
 	// `CLONE_FLAG_SAME_RIGHTS`.
@@ -2992,7 +2995,8 @@ type BaseSocketWithCtx interface {
 	// Updates information about the node.
 	// `flags` may be any of `NODE_ATTRIBUTE_FLAG_*`.
 	//
-	// This method requires following rights: `OPEN_RIGHT_WRITABLE`.
+	// This method requires following rights: `OPEN_RIGHT_WRITABLE`, otherwise returns
+	// `ZX_ERR_BAD_HANDLE`.
 	SetAttr(ctx_ _bindings.Context, flags uint32, attributes fuchsiaio.NodeAttributes) (int32, error)
 	// Acquires the `Directory.Open` rights and flags used to access this file.
 	//
@@ -3229,7 +3233,8 @@ type DatagramSocketWithCtxInterface _bindings.ChannelProxy
 //
 // The `OPEN_RIGHT_*` bits in `flags` request corresponding rights over the resulting
 // cloned object.
-// The cloned object must have rights less than or equal to the original object.
+// The cloned object must have rights less than or equal to the original object, otherwise
+// returns `ZX_ERR_ACCESS_DENIED`.
 // Alternatively, pass `CLONE_FLAG_SAME_RIGHTS` to inherit the rights on the source connection.
 // It is invalid to pass any of the `OPEN_RIGHT_*` flags together with
 // `CLONE_FLAG_SAME_RIGHTS`.
@@ -3297,7 +3302,8 @@ func (p *DatagramSocketWithCtxInterface) GetAttr(ctx_ _bindings.Context) (int32,
 // Updates information about the node.
 // `flags` may be any of `NODE_ATTRIBUTE_FLAG_*`.
 //
-// This method requires following rights: `OPEN_RIGHT_WRITABLE`.
+// This method requires following rights: `OPEN_RIGHT_WRITABLE`, otherwise returns
+// `ZX_ERR_BAD_HANDLE`.
 func (p *DatagramSocketWithCtxInterface) SetAttr(ctx_ _bindings.Context, flags uint32, attributes fuchsiaio.NodeAttributes) (int32, error) {
 	req_ := &datagramSocketWithCtxSetAttrRequest{
 		Flags:      flags,
@@ -3460,7 +3466,8 @@ type DatagramSocketWithCtx interface {
 	//
 	// The `OPEN_RIGHT_*` bits in `flags` request corresponding rights over the resulting
 	// cloned object.
-	// The cloned object must have rights less than or equal to the original object.
+	// The cloned object must have rights less than or equal to the original object, otherwise
+	// returns `ZX_ERR_ACCESS_DENIED`.
 	// Alternatively, pass `CLONE_FLAG_SAME_RIGHTS` to inherit the rights on the source connection.
 	// It is invalid to pass any of the `OPEN_RIGHT_*` flags together with
 	// `CLONE_FLAG_SAME_RIGHTS`.
@@ -3490,7 +3497,8 @@ type DatagramSocketWithCtx interface {
 	// Updates information about the node.
 	// `flags` may be any of `NODE_ATTRIBUTE_FLAG_*`.
 	//
-	// This method requires following rights: `OPEN_RIGHT_WRITABLE`.
+	// This method requires following rights: `OPEN_RIGHT_WRITABLE`, otherwise returns
+	// `ZX_ERR_BAD_HANDLE`.
 	SetAttr(ctx_ _bindings.Context, flags uint32, attributes fuchsiaio.NodeAttributes) (int32, error)
 	// Acquires the `Directory.Open` rights and flags used to access this file.
 	//
@@ -3771,7 +3779,8 @@ type StreamSocketWithCtxInterface _bindings.ChannelProxy
 //
 // The `OPEN_RIGHT_*` bits in `flags` request corresponding rights over the resulting
 // cloned object.
-// The cloned object must have rights less than or equal to the original object.
+// The cloned object must have rights less than or equal to the original object, otherwise
+// returns `ZX_ERR_ACCESS_DENIED`.
 // Alternatively, pass `CLONE_FLAG_SAME_RIGHTS` to inherit the rights on the source connection.
 // It is invalid to pass any of the `OPEN_RIGHT_*` flags together with
 // `CLONE_FLAG_SAME_RIGHTS`.
@@ -3839,7 +3848,8 @@ func (p *StreamSocketWithCtxInterface) GetAttr(ctx_ _bindings.Context) (int32, f
 // Updates information about the node.
 // `flags` may be any of `NODE_ATTRIBUTE_FLAG_*`.
 //
-// This method requires following rights: `OPEN_RIGHT_WRITABLE`.
+// This method requires following rights: `OPEN_RIGHT_WRITABLE`, otherwise returns
+// `ZX_ERR_BAD_HANDLE`.
 func (p *StreamSocketWithCtxInterface) SetAttr(ctx_ _bindings.Context, flags uint32, attributes fuchsiaio.NodeAttributes) (int32, error) {
 	req_ := &streamSocketWithCtxSetAttrRequest{
 		Flags:      flags,
@@ -3989,7 +3999,8 @@ type StreamSocketWithCtx interface {
 	//
 	// The `OPEN_RIGHT_*` bits in `flags` request corresponding rights over the resulting
 	// cloned object.
-	// The cloned object must have rights less than or equal to the original object.
+	// The cloned object must have rights less than or equal to the original object, otherwise
+	// returns `ZX_ERR_ACCESS_DENIED`.
 	// Alternatively, pass `CLONE_FLAG_SAME_RIGHTS` to inherit the rights on the source connection.
 	// It is invalid to pass any of the `OPEN_RIGHT_*` flags together with
 	// `CLONE_FLAG_SAME_RIGHTS`.
@@ -4019,7 +4030,8 @@ type StreamSocketWithCtx interface {
 	// Updates information about the node.
 	// `flags` may be any of `NODE_ATTRIBUTE_FLAG_*`.
 	//
-	// This method requires following rights: `OPEN_RIGHT_WRITABLE`.
+	// This method requires following rights: `OPEN_RIGHT_WRITABLE`, otherwise returns
+	// `ZX_ERR_BAD_HANDLE`.
 	SetAttr(ctx_ _bindings.Context, flags uint32, attributes fuchsiaio.NodeAttributes) (int32, error)
 	// Acquires the `Directory.Open` rights and flags used to access this file.
 	//
