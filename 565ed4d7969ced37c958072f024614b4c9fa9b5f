@@ -87,6 +87,24 @@
       "parentUuid": "3073d392_b9e2caab",
       "revId": "565ed4d7969ced37c958072f024614b4c9fa9b5f",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "273d5ce7_7423a21b",
+        "filename": "src/syscall/zx/fidl/internal/bindingstest/test.test.fidl",
+        "patchSetId": 11
+      },
+      "lineNbr": 377,
+      "author": {
+        "id": 7766
+      },
+      "writtenOn": "2021-04-08T18:37:16Z",
+      "side": 0,
+      "message": "https://fuchsia-review.googlesource.com/c/third_party/go/+/513300 (I couldn\u0027t see any reference to the rights value for the Test1 interface, but updated the other one).",
+      "parentUuid": "6a23231b_cd9cf596",
+      "revId": "565ed4d7969ced37c958072f024614b4c9fa9b5f",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
     }
   ]
 }
