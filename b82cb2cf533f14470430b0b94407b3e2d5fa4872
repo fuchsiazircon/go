@@ -22,6 +22,30 @@
       },
       "revId": "b82cb2cf533f14470430b0b94407b3e2d5fa4872",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d52d7fe3_dc4f2fe7",
+        "filename": "src/syscall/zx/fidl/fidl_test/encoding_fuchsia_test.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 442,
+      "author": {
+        "id": 7766
+      },
+      "writtenOn": "2021-04-08T18:56:08Z",
+      "side": 1,
+      "message": "Eep, sorry, I didn\u0027t realize those were casts. I should probably stop touching go code until I read some more of it.",
+      "parentUuid": "573474c8_130c4783",
+      "range": {
+        "startLine": 442,
+        "startChar": 12,
+        "endLine": 442,
+        "endChar": 21
+      },
+      "revId": "b82cb2cf533f14470430b0b94407b3e2d5fa4872",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
     }
   ]
 }
