@@ -69,6 +69,24 @@
       "parentUuid": "071e4ec0_71ff63ba",
       "revId": "565ed4d7969ced37c958072f024614b4c9fa9b5f",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6a23231b_cd9cf596",
+        "filename": "src/syscall/zx/fidl/internal/bindingstest/test.test.fidl",
+        "patchSetId": 11
+      },
+      "lineNbr": 377,
+      "author": {
+        "id": 30935
+      },
+      "writtenOn": "2021-04-08T17:50:21Z",
+      "side": 0,
+      "message": "Would you mind updating the test to use these constants as well, if they are available? Currently the tests use bare integers.",
+      "parentUuid": "3073d392_b9e2caab",
+      "revId": "565ed4d7969ced37c958072f024614b4c9fa9b5f",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
     }
   ]
 }
