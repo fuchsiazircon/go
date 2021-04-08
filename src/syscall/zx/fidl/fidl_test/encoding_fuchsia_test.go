@@ -5,6 +5,7 @@
 package fidl_test
 
 import (
+	"bytes"
 	"fmt"
 	"reflect"
 	"strings"
@@ -73,14 +74,14 @@ func TestEnvelopeByteCountTooLarge(t *testing.T) {
 
 	var message bindingstest.XUnion1Struct
 	_, _, err := fidl.Unmarshal(input, nil, &message)
-	if err == nil {
-		t.Fatalf("Unmarshal() returned nil error")
+	want := fidl.ErrPayloadTooSmall
+	switch err := err.(type) {
+	case fidl.ValidationError:
+		if err.Code() == want {
+			return
+		}
 	}
-
-	errCode := err.(fidl.ValidationError).Code()
-	if errCode != fidl.ErrPayloadTooSmall {
-		t.Fatalf("Unmarshal() returned %d", errCode)
-	}
+	t.Fatalf("got fidl.Unmarshal(...) = (_, _, %v), want %s", err, want)
 }
 
 // TODO(https://fxbug.dev/7832): We are lacking in negative tests in the conformance suite.
@@ -94,14 +95,14 @@ func TestEnvelopeHandleCountTooLarge(t *testing.T) {
 
 	var message bindingstest.XUnion1Struct
 	_, _, err := fidl.Unmarshal(input, nil, &message)
-	if err == nil {
-		t.Fatalf("Unmarshal() returned nil error")
+	want := fidl.ErrTooManyHandles
+	switch err := err.(type) {
+	case fidl.ValidationError:
+		if err.Code() == want {
+			return
+		}
 	}
-
-	errCode := err.(fidl.ValidationError).Code()
-	if errCode != fidl.ErrTooManyHandles {
-		t.Fatalf("Unmarshal() returned %d", errCode)
-	}
+	t.Fatalf("got fidl.Unmarshal(...) = (_, _, %v), want %s", err, want)
 }
 
 // TODO(https://fxbug.dev/7832): We are lacking in negative tests in the conformance suite.
@@ -115,14 +116,14 @@ func TestEnvelopeInvalidPresence(t *testing.T) {
 
 	var message bindingstest.XUnion1Struct
 	_, _, err := fidl.Unmarshal(input, nil, &message)
-	if err == nil {
-		t.Fatalf("Unmarshal() returned nil error")
+	want := fidl.ErrBadRefEncoding
+	switch err := err.(type) {
+	case fidl.ValidationError:
+		if err.Code() == want {
+			return
+		}
 	}
-
-	errCode := err.(fidl.ValidationError).Code()
-	if errCode != fidl.ErrBadRefEncoding {
-		t.Fatalf("Unmarshal() returned %d", errCode)
-	}
+	t.Fatalf("got fidl.Unmarshal(...) = (_, _, %v), want %s", err, want)
 }
 
 type example struct {
@@ -138,16 +139,26 @@ type example struct {
 func general() []example {
 	vmo, err := zx.NewVMO(10, 0)
 	if err != nil {
-		panic(fmt.Sprintf("failed to create vmo: %v", err))
+		panic(fmt.Sprintf("failed to create vmo: %s", err))
 	}
-	defer vmo.Close()
+	defer func() {
+		if err := vmo.Close(); err != nil {
+			panic(fmt.Sprintf("failed to close vmo: %s", err))
+		}
+	}()
 
 	h0, h1, err := zx.NewChannel(0)
-	defer h0.Close()
-	defer h1.Close()
 	if err != nil {
-		panic(fmt.Sprintf("failed to create vmo: %v", err))
+		panic(fmt.Sprintf("failed to create channel: %s", err))
 	}
+	defer func() {
+		if err := h0.Close(); err != nil {
+			panic(fmt.Sprintf("failed to close channel: %s", err))
+		}
+		if err := h1.Close(); err != nil {
+			panic(fmt.Sprintf("failed to close channel: %s", err))
+		}
+	}()
 
 	st1 := bindingstest.SimpleTable{}
 	st1.SetX(42)
@@ -199,7 +210,7 @@ func check(t *testing.T, input fidl.Message, expectSize int) {
 		t.Fatalf("marshal: failed: %s", err)
 	}
 	if nb != expectSize {
-		t.Fatalf("marshal: expected size %d but got %d: %v", expectSize, nb, respb[:nb])
+		t.Fatalf("marshal: expected size %d but got %d: %s", expectSize, nb, respb[:nb])
 	}
 	var resphi [zx.ChannelMaxMessageHandles]zx.HandleInfo
 	for i := 0; i < nh; i++ {
@@ -215,7 +226,7 @@ func check(t *testing.T, input fidl.Message, expectSize int) {
 		t.Fatalf("unmarshal: failed: %s", err)
 	}
 	if !reflect.DeepEqual(input, output) {
-		t.Fatalf("unmarshal: expected: %v, got: %v", input, output)
+		t.Fatalf("unmarshal: expected: %#v, got: %#v", input, output)
 	}
 	if nb != nbActual {
 		t.Fatalf("unmarshal: num bytes, expected: %d, got: %d", nb, nbActual)
@@ -328,39 +339,6 @@ var allErrorCasesUnmarshal = append(baseErrorCasesUnmarshal, []errorCaseUnmarsha
 	}, fidl.ErrStringTooLong},
 }...)
 
-var simpleTableWithXY = []byte{
-	5, 0, 0, 0, 0, 0, 0, 0, // max ordinal
-	255, 255, 255, 255, 255, 255, 255, 255, // alloc present
-	8, 0, 0, 0, 0, 0, 0, 0, // envelope 1: num bytes / num handles
-	255, 255, 255, 255, 255, 255, 255, 255, // alloc present
-	0, 0, 0, 0, 0, 0, 0, 0, // envelope 2: num bytes / num handles
-	0, 0, 0, 0, 0, 0, 0, 0, // no alloc
-	0, 0, 0, 0, 0, 0, 0, 0, // envelope 3: num bytes / num handles
-	0, 0, 0, 0, 0, 0, 0, 0, // no alloc
-	0, 0, 0, 0, 0, 0, 0, 0, // envelope 4: num bytes / num handles
-	0, 0, 0, 0, 0, 0, 0, 0, // no alloc
-	8, 0, 0, 0, 0, 0, 0, 0, // envelope 5: num bytes / num handles
-	255, 255, 255, 255, 255, 255, 255, 255, // alloc present
-	42, 0, 0, 0, 0, 0, 0, 0, // field X
-	67, 0, 0, 0, 0, 0, 0, 0, // field Y
-}
-
-var simpleTableWithY = []byte{
-	5, 0, 0, 0, 0, 0, 0, 0, // max ordinal
-	255, 255, 255, 255, 255, 255, 255, 255, // alloc present
-	0, 0, 0, 0, 0, 0, 0, 0, // envelope 1: num bytes / num handles
-	0, 0, 0, 0, 0, 0, 0, 0, // no alloc
-	0, 0, 0, 0, 0, 0, 0, 0, // envelope 2: num bytes / num handles
-	0, 0, 0, 0, 0, 0, 0, 0, // no alloc
-	0, 0, 0, 0, 0, 0, 0, 0, // envelope 3: num bytes / num handles
-	0, 0, 0, 0, 0, 0, 0, 0, // no alloc
-	0, 0, 0, 0, 0, 0, 0, 0, // envelope 4: num bytes / num handles
-	0, 0, 0, 0, 0, 0, 0, 0, // no alloc
-	8, 0, 0, 0, 0, 0, 0, 0, // envelope 5: num bytes / num handles
-	255, 255, 255, 255, 255, 255, 255, 255, // alloc present
-	67, 0, 0, 0, 0, 0, 0, 0, // field Y
-}
-
 var emptyStructWithOneInsteadOfZero = []byte{
 	1,                   // empty struct with invalid value of 1 (instead of zero)
 	0, 0, 0, 0, 0, 0, 0, // 7 bytes of padding after empty struct, to align to 64 bits
@@ -459,59 +437,77 @@ func TestHandleRightsMarshalUnmarshal(t *testing.T) {
 		t.Fatalf("unexpected number of handles: want %d, got %d", 1, nh)
 	}
 	if handleDispositions[0].Handle != *input.H[0].Handle() {
-		t.Fatalf("expected handle to match: want %v, got %v", input.H, handleDispositions[0].Handle)
+		t.Fatalf("expected handle to match: want %d, got %d", input.H, handleDispositions[0].Handle)
 	}
-	if handleDispositions[0].Rights != 3 {
-		t.Fatalf("incorrect rights: want %v, got %v", 3, handleDispositions[0].Rights)
+	if want := zx.Rights(3); handleDispositions[0].Rights != want {
+		t.Fatalf("incorrect rights: want %d, got %d", want, handleDispositions[0].Rights)
 	}
-	if handleDispositions[0].Type != 3 {
-		t.Fatalf("incorrect subtype: want %v, got %v", 3, handleDispositions[0].Type)
+	if want := zx.ObjectType(3); handleDispositions[0].Type != want {
+		t.Fatalf("incorrect subtype: want %d, got %d", want, handleDispositions[0].Type)
 	}
 
 	// normal unmarshaling
-	handleInfos := []zx.HandleInfo{
-		{
-			Handle: handleDispositions[0].Handle,
-			Rights: handleDispositions[0].Rights,
-			Type:   handleDispositions[0].Type,
-		},
-	}
-	output := &bindingstest.HandleRightsSubtypeTestStruct{}
-	if _, _, err = fidl.Unmarshal(data, handleInfos, output); err != nil {
-		t.Fatal(err)
-	}
-	if output.H[0] != input.H[0] {
-		t.Fatalf("incorrect handle: want %v, got %v", input.H, output.H)
+	{
+		handleInfos := []zx.HandleInfo{
+			{
+				Handle: handleDispositions[0].Handle,
+				Rights: handleDispositions[0].Rights,
+				Type:   handleDispositions[0].Type,
+			},
+		}
+		output := &bindingstest.HandleRightsSubtypeTestStruct{}
+		if _, _, err := fidl.Unmarshal(data, handleInfos, output); err != nil {
+			t.Fatal(err)
+		}
+		if output.H[0] != input.H[0] {
+			t.Fatalf("incorrect handle: want %d, got %d", input.H, output.H)
+		}
 	}
 
 	// missing required rights
-	handleInfos = []zx.HandleInfo{
-		{
-			Handle: handleDispositions[0].Handle,
-			Rights: 0x1,
-			Type:   handleDispositions[0].Type,
-		},
-	}
-	output = &bindingstest.HandleRightsSubtypeTestStruct{}
-	if _, _, err = fidl.Unmarshal(data, handleInfos, output); err == nil {
-		t.Fatalf("expected error due to missing required rights")
-	} else if err != nil && err.(fidl.ValidationError).Code() != fidl.ErrMissingRequiredHandleRights {
-		t.Fatalf("unexpected error code %v", err)
+	{
+		handleInfos := []zx.HandleInfo{
+			{
+				Handle: handleDispositions[0].Handle,
+				Rights: 0x1,
+				Type:   handleDispositions[0].Type,
+			},
+		}
+		output := &bindingstest.HandleRightsSubtypeTestStruct{}
+		func() {
+			_, _, err := fidl.Unmarshal(data, handleInfos, output)
+			want := fidl.ErrMissingRequiredHandleRights
+			switch err := err.(type) {
+			case fidl.ValidationError:
+				if err.Code() == want {
+					return
+				}
+			}
+			t.Fatalf("got fidl.Unmarshal(...) = (_, _, %v), want %s", want, err)
+		}()
 	}
 
 	// incorrect handle type
-	handleInfos = []zx.HandleInfo{
-		{
-			Handle: handleDispositions[0].Handle,
-			Rights: handleDispositions[0].Rights,
-			Type:   1,
-		},
-	}
-	output = &bindingstest.HandleRightsSubtypeTestStruct{}
-	if _, _, err = fidl.Unmarshal(data, handleInfos, output); err == nil {
-		t.Fatalf("expected error due to incorrect handle type")
-	} else if err != nil && err.(fidl.ValidationError).Code() != fidl.ErrIncorrectHandleType {
-		t.Fatalf("unexpected error code %v", err)
+	{
+		handleInfos := []zx.HandleInfo{
+			{
+				Handle: handleDispositions[0].Handle,
+				Rights: handleDispositions[0].Rights,
+				Type:   1,
+			},
+		}
+		output := &bindingstest.HandleRightsSubtypeTestStruct{}
+		func() {
+			_, _, err := fidl.Unmarshal(data, handleInfos, output)
+			want := fidl.ErrIncorrectHandleType
+			switch err := err.(type) {
+			case fidl.ValidationError:
+				if err.Code() == want {
+					return
+				}
+			}
+			t.Fatalf("got fidl.Unmarshal(...) = (_, _, %v), want %s", want, err)
+		}()
 	}
 }
 
@@ -528,40 +524,44 @@ func TestHandleUncheckedSubtypeMarshalUnmarshal(t *testing.T) {
 		t.Fatalf("unexpected number of handles: want %d, got %d", 1, nh)
 	}
 	if handleDispositions[0].Handle != input.H {
-		t.Fatalf("expected handle to match: want %v, got %v", input.H, handleDispositions[0].Handle)
+		t.Fatalf("expected handle to match: want %d, got %d", input.H, handleDispositions[0].Handle)
 	}
 	if handleDispositions[0].Type != 0 {
-		t.Fatalf("incorrect subtype: want %v, got %v", 0, handleDispositions[0].Type)
+		t.Fatalf("incorrect subtype: want %d, got %d", 0, handleDispositions[0].Type)
 	}
 
 	// normal unmarshaling
-	handleInfos := []zx.HandleInfo{
-		{
-			Handle: handleDispositions[0].Handle,
-			Type:   handleDispositions[0].Type,
-		},
-	}
-	output := &bindingstest.PlainHandleTestStruct{}
-	if _, _, err = fidl.Unmarshal(data, handleInfos, output); err != nil {
-		t.Fatal(err)
-	}
-	if output.H != input.H {
-		t.Fatalf("incorrect handle: want %v, got %v", input.H, output.H)
+	{
+		handleInfos := []zx.HandleInfo{
+			{
+				Handle: handleDispositions[0].Handle,
+				Type:   handleDispositions[0].Type,
+			},
+		}
+		output := &bindingstest.PlainHandleTestStruct{}
+		if _, _, err := fidl.Unmarshal(data, handleInfos, output); err != nil {
+			t.Fatal(err)
+		}
+		if output.H != input.H {
+			t.Fatalf("incorrect handle: want %d, got %d", input.H, output.H)
+		}
 	}
 
 	// unchecked handle type
-	handleInfos = []zx.HandleInfo{
-		{
-			Handle: handleDispositions[0].Handle,
-			Type:   1,
-		},
-	}
-	output = &bindingstest.PlainHandleTestStruct{}
-	if _, _, err = fidl.Unmarshal(data, handleInfos, output); err != nil {
-		t.Fatalf("expected handle of type ZX_OBJ_TYPE_NONE to be unchecked")
-	}
-	if output.H != input.H {
-		t.Fatalf("incorrect handle: want %v, got %v", input.H, output.H)
+	{
+		handleInfos := []zx.HandleInfo{
+			{
+				Handle: handleDispositions[0].Handle,
+				Type:   1,
+			},
+		}
+		output := &bindingstest.PlainHandleTestStruct{}
+		if _, _, err = fidl.Unmarshal(data, handleInfos, output); err != nil {
+			t.Fatalf("expected handle of type ZX_OBJ_TYPE_NONE to be unchecked")
+		}
+		if output.H != input.H {
+			t.Fatalf("incorrect handle: want %d, got %d", input.H, output.H)
+		}
 	}
 }
 
@@ -615,13 +615,13 @@ func TestFailuresMarshal(t *testing.T) {
 			var respb [zx.ChannelMaxMessageBytes]byte
 			var resphd [zx.ChannelMaxMessageHandles]zx.HandleDisposition
 			_, _, err := fidl.MarshalWithContext(testCtx, ex.input, respb[:], resphd[:])
-			validationErr, ok := err.(fidl.ValidationError)
-			if !ok {
-				t.Fatalf("expected ValidationError, was %v", err)
+			switch err := err.(type) {
+			case fidl.ValidationError:
+				if err.Code() == ex.errorCode {
+					return
+				}
 			}
-			if validationErr.Code() != ex.errorCode {
-				t.Fatalf("expected %s, was %s", ex.errorCode, validationErr.Code())
-			}
+			t.Fatalf("got fidl.MarshalWithContext(...) = (_, _, %v), want %s", ex.errorCode, err)
 		})
 	}
 }
@@ -631,13 +631,13 @@ func TestFailuresUnmarshalNoHandles(t *testing.T) {
 	for _, ex := range allErrorCasesUnmarshal {
 		t.Run(ex.name, func(t *testing.T) {
 			_, _, err := fidl.Unmarshal(ex.input, nil, ex.message)
-			validationErr, ok := err.(fidl.ValidationError)
-			if !ok {
-				t.Fatalf("expected ValidationError, was %v", err)
+			switch err := err.(type) {
+			case fidl.ValidationError:
+				if err.Code() == ex.errorCode {
+					return
+				}
 			}
-			if validationErr.Code() != ex.errorCode {
-				t.Fatalf("expected %s, was %s", ex.errorCode, validationErr.Code())
-			}
+			t.Fatalf("got fidl.Unmarshal(...) = (_, _, %v), want %s", ex.errorCode, err)
 		})
 	}
 }
@@ -800,11 +800,11 @@ func TestUnionApi(t *testing.T) {
 	}
 
 	data := union.GetUnknownData()
-	if len(data.Bytes) != 1 || data.Bytes[0] != 51 {
-		t.Errorf("Expected unknown data to be [51], got: %v", data.Bytes)
+	if want := []byte{51}; !bytes.Equal(data.Bytes, want) {
+		t.Errorf("Expected unknown data to be %s, got: %s", want, data.Bytes)
 	}
 	if len(data.Handles) != 0 {
-		t.Errorf("Expected empty unknown handles")
+		t.Errorf("Expected empty unknown handles, got %d", data.Handles)
 	}
 
 	union.SetD(1.0)
@@ -854,8 +854,8 @@ func TestTableApi(t *testing.T) {
 	if !ok {
 		t.Errorf("Expected table to have unknown ordinal 3")
 	}
-	if len(data.Bytes) != 1 || data.Bytes[0] != 51 {
-		t.Errorf("Expected unknown data to be [51], got: %v", data.Bytes)
+	if want := []byte{51}; !bytes.Equal(data.Bytes, want) {
+		t.Errorf("Expected unknown data to be %s, got: %s", want, data.Bytes)
 	}
 	if len(data.Handles) != 0 {
 		t.Errorf("Expected empty unknown handles")
