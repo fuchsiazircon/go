@@ -16,7 +16,7 @@ import (
 
 func makeDefault(typ reflect.Type) fidl.Message {
 	if typ.Kind() != reflect.Ptr || typ.Elem().Kind() != reflect.Struct {
-		panic(fmt.Sprintf("expecting *struct, actual %v", typ))
+		panic(fmt.Sprintf("expecting *struct, actual %s", typ))
 	}
 	return reflect.New(typ.Elem()).Interface().(fidl.Message)
 }
@@ -59,12 +59,10 @@ type encodeSuccessCase struct {
 func (ex encodeSuccessCase) check(t *testing.T) {
 	t.Run(ex.name+" encode", func(t *testing.T) {
 		t.Cleanup(func() {
-			if t.Failed() {
-				// encoding failed, so we assume it closed the handles as expected.
-				return
-			}
 			for _, hd := range ex.handleDispositions {
-				handleClose(&hd.Handle)
+				if err := handleClose(&hd.Handle); err != nil {
+					t.Error(err)
+				}
 			}
 		})
 		b, hd, err := encode(ex.context, ex.input)
@@ -83,7 +81,7 @@ func (ex encodeSuccessCase) check(t *testing.T) {
 		} else {
 			if ex.checkRights {
 				if !reflect.DeepEqual(ex.handleDispositions, hd) {
-					t.Errorf("expected %v, got %v", ex.handleDispositions, hd)
+					t.Errorf("expected %#v, got %#v", ex.handleDispositions, hd)
 				}
 			}
 		}
@@ -101,12 +99,10 @@ type decodeSuccessCase struct {
 func (ex decodeSuccessCase) check(t *testing.T) {
 	t.Run(ex.name+" decode", func(t *testing.T) {
 		t.Cleanup(func() {
-			if t.Failed() {
-				// decoding failed, so we assume it closed the handles as expected.
-				return
-			}
 			for _, handleInfo := range ex.handleInfos {
-				handleClose(&handleInfo.Handle)
+				if err := handleClose(&handleInfo.Handle); err != nil {
+					t.Error(err)
+				}
 			}
 		})
 		nbActual, nhActual, output, err := decode(ex.context, reflect.TypeOf(ex.input), ex.bytes, ex.handleInfos)
@@ -114,7 +110,7 @@ func (ex decodeSuccessCase) check(t *testing.T) {
 			t.Fatalf("failed: %s", err)
 		}
 		if err := decodedValueDeepEquals(ex.input, output); err != nil {
-			t.Fatalf("expected: %v, got: %v, reason: %s", ex.input, output, err)
+			t.Fatalf("expected: %#v, got: %#v, reason: %s", ex.input, output, err)
 		}
 		if len(ex.bytes) != nbActual {
 			t.Fatalf("num bytes, expected: %d, got: %d", len(ex.bytes), nbActual)
@@ -281,7 +277,9 @@ func makeChannels(count int) []zx.Handle {
 			panic(err)
 		}
 		channels[count-1] = zx.Handle(c1)
-		channelClose(&c2)
+		if err := channelClose(&c2); err != nil {
+			panic(err)
+		}
 	}
 
 	return channels
