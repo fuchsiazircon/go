@@ -51,6 +51,24 @@
       "message": "Heh, I shouldn\u0027t have trusted the comment (or actually read the generated diff I guess!)\n\n    TRANSFER \u003d 0x00000002;\n    READ \u003d 0x00000004;\n\nwhich is why the test started failing. I don\u0027t think this particularly matters, so I\u0027ll make it DUPLICATE | TRANSFER which is 3.",
       "revId": "565ed4d7969ced37c958072f024614b4c9fa9b5f",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3073d392_b9e2caab",
+        "filename": "src/syscall/zx/fidl/internal/bindingstest/test.test.fidl",
+        "patchSetId": 11
+      },
+      "lineNbr": 377,
+      "author": {
+        "id": 5100
+      },
+      "writtenOn": "2021-04-08T16:42:34Z",
+      "side": 0,
+      "message": "Yes, it shouldn\u0027t matter much. I guess this is a good example of why the bits definitions are useful!",
+      "parentUuid": "071e4ec0_71ff63ba",
+      "revId": "565ed4d7969ced37c958072f024614b4c9fa9b5f",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
     }
   ]
 }
