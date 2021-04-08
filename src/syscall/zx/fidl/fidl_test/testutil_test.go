@@ -67,7 +67,6 @@ func (ex encodeSuccessCase) check(t *testing.T) {
 				handleClose(&hd.Handle)
 			}
 		})
-		defer handlePanic(t)
 		b, hd, err := encode(ex.context, ex.input)
 		if err != nil {
 			t.Fatalf("failed: %s", err)
@@ -110,7 +109,6 @@ func (ex decodeSuccessCase) check(t *testing.T) {
 				handleClose(&handleInfo.Handle)
 			}
 		})
-		defer handlePanic(t)
 		nbActual, nhActual, output, err := decode(ex.context, reflect.TypeOf(ex.input), ex.bytes, ex.handleInfos)
 		if err != nil {
 			t.Fatalf("failed: %s", err)
@@ -175,7 +173,6 @@ type encodeFailureCase struct {
 
 func (ex encodeFailureCase) check(t *testing.T) {
 	t.Run(ex.name, func(t *testing.T) {
-		defer handlePanic(t)
 		_, _, err := encode(ex.context, ex.input)
 		if err == nil {
 			t.Fatalf("encoding failure %s expected, but no errors were found", ex.code.String())
@@ -206,7 +203,6 @@ type decodeFailureCase struct {
 
 func (ex decodeFailureCase) check(t *testing.T) {
 	t.Run(ex.name, func(t *testing.T) {
-		defer handlePanic(t)
 		_, _, _, err := decode(ex.context, ex.valTyp, ex.bytes, ex.handleInfos)
 		if err == nil {
 			t.Fatalf("decoding failure %s expected, but no errors were found", ex.code.String())
@@ -224,16 +220,6 @@ func (ex decodeFailureCase) check(t *testing.T) {
 			}
 		}
 	})
-}
-
-func handlePanic(t *testing.T) {
-	// When running tests on device, this bubbles up the error on the
-	// console launching the tests, rather than having to look at the
-	// device's kernel logs.
-	if r := recover(); r != nil {
-		t.Fatalf("panic: %s", r)
-		panic(r)
-	}
 }
 
 type handleDef struct {
