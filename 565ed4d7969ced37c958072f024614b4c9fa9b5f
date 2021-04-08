@@ -34,6 +34,23 @@
       "parentUuid": "a9e000c6_4ffe7074",
       "revId": "565ed4d7969ced37c958072f024614b4c9fa9b5f",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "071e4ec0_71ff63ba",
+        "filename": "src/syscall/zx/fidl/internal/bindingstest/test.test.fidl",
+        "patchSetId": 11
+      },
+      "lineNbr": 377,
+      "author": {
+        "id": 7766
+      },
+      "writtenOn": "2021-04-08T16:40:12Z",
+      "side": 0,
+      "message": "Heh, I shouldn\u0027t have trusted the comment (or actually read the generated diff I guess!)\n\n    TRANSFER \u003d 0x00000002;\n    READ \u003d 0x00000004;\n\nwhich is why the test started failing. I don\u0027t think this particularly matters, so I\u0027ll make it DUPLICATE | TRANSFER which is 3.",
+      "revId": "565ed4d7969ced37c958072f024614b4c9fa9b5f",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
     }
   ]
 }
