@@ -192,15 +192,6 @@ func general() []example {
 
 func check(t *testing.T, input fidl.Message, expectSize int) {
 	t.Helper()
-	defer func() {
-		if r := recover(); r != nil {
-			// When running tests on device, this bubbles up the error
-			// on the console launching the tests, rather than having
-			// to look at the device's kernel logs.
-			t.Fatalf("panic: %s", r)
-			panic(r)
-		}
-	}()
 	var respb [zx.ChannelMaxMessageBytes]byte
 	var resphd [zx.ChannelMaxMessageHandles]zx.HandleDisposition
 	nb, nh, err := fidl.MarshalWithContext(testCtx, input, respb[:], resphd[:])
