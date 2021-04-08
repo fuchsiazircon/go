@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "75d4b349_4289747d",
+        "filename": "src/syscall/zx/fidl/fidl_test/encoding_fuchsia_test.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 474,
+      "author": {
+        "id": 30935
+      },
+      "writtenOn": "2021-04-08T18:39:18Z",
+      "side": 1,
+      "message": "this is unfortunate, but I fixed it in https://fuchsia-review.googlesource.com/c/third_party/go/+/512965, which is also giving you a merge conflict here. rebasing should resolve things.",
+      "range": {
+        "startLine": 474,
+        "startChar": 48,
+        "endLine": 474,
+        "endChar": 49
+      },
+      "revId": "6b2c70d0fb22f861f7194bf64b544b74dcc930d9",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    }
+  ]
+}
