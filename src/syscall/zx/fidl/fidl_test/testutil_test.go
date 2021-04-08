@@ -16,7 +16,7 @@ import (
 
 func makeDefault(typ reflect.Type) fidl.Message {
 	if typ.Kind() != reflect.Ptr || typ.Elem().Kind() != reflect.Struct {
-		panic(fmt.Sprintf("expecting *struct, actual %v", typ))
+		panic(fmt.Sprintf("expecting *struct, actual %s", typ))
 	}
 	return reflect.New(typ.Elem()).Interface().(fidl.Message)
 }
@@ -59,12 +59,15 @@ type encodeSuccessCase struct {
 func (ex encodeSuccessCase) check(t *testing.T) {
 	t.Run(ex.name+" encode", func(t *testing.T) {
 		t.Cleanup(func() {
-			if t.Failed() {
-				// encoding failed, so we assume it closed the handles as expected.
-				return
-			}
 			for _, hd := range ex.handleDispositions {
-				handleClose(&hd.Handle)
+				err := handleClose(&hd.Handle)
+				switch err := err.(type) {
+				case *zx.Error:
+					if err.Status == zx.ErrBadHandle {
+						continue
+					}
+				}
+				t.Errorf("got handleClose(_) = %v, want %s", err, zx.ErrBadHandle)
 			}
 		})
 		b, hd, err := encode(ex.context, ex.input)
@@ -83,7 +86,7 @@ func (ex encodeSuccessCase) check(t *testing.T) {
 		} else {
 			if ex.checkRights {
 				if !reflect.DeepEqual(ex.handleDispositions, hd) {
-					t.Errorf("expected %v, got %v", ex.handleDispositions, hd)
+					t.Errorf("expected %#v, got %#v", ex.handleDispositions, hd)
 				}
 			}
 		}
@@ -101,12 +104,15 @@ type decodeSuccessCase struct {
 func (ex decodeSuccessCase) check(t *testing.T) {
 	t.Run(ex.name+" decode", func(t *testing.T) {
 		t.Cleanup(func() {
-			if t.Failed() {
-				// decoding failed, so we assume it closed the handles as expected.
-				return
-			}
 			for _, handleInfo := range ex.handleInfos {
-				handleClose(&handleInfo.Handle)
+				err := handleClose(&handleInfo.Handle)
+				switch err := err.(type) {
+				case *zx.Error:
+					if err.Status == zx.ErrBadHandle {
+						continue
+					}
+				}
+				t.Errorf("got handleClose(_) = %v, want %s", err, zx.ErrBadHandle)
 			}
 		})
 		nbActual, nhActual, output, err := decode(ex.context, reflect.TypeOf(ex.input), ex.bytes, ex.handleInfos)
@@ -114,7 +120,7 @@ func (ex decodeSuccessCase) check(t *testing.T) {
 			t.Fatalf("failed: %s", err)
 		}
 		if err := decodedValueDeepEquals(ex.input, output); err != nil {
-			t.Fatalf("expected: %v, got: %v, reason: %s", ex.input, output, err)
+			t.Fatalf("expected: %#v, got: %#v, reason: %s", ex.input, output, err)
 		}
 		if len(ex.bytes) != nbActual {
 			t.Fatalf("num bytes, expected: %d, got: %d", len(ex.bytes), nbActual)
@@ -161,140 +167,4 @@ func (ex successCase) check(t *testing.T) {
 		bytes:       ex.bytes,
 		handleInfos: ex.handleInfos,
 	}.check(t)
-}
-
-type encodeFailureCase struct {
-	name    string
-	context fidl.MarshalerContext
-	input   fidl.Message
-	code    fidl.ErrorCode
-	handles []zx.Handle
-}
-
-func (ex encodeFailureCase) check(t *testing.T) {
-	t.Run(ex.name, func(t *testing.T) {
-		_, _, err := encode(ex.context, ex.input)
-		if err == nil {
-			t.Fatalf("encoding failure %s expected, but no errors were found", ex.code.String())
-		}
-		fidlError, ok := err.(fidl.ValidationError)
-		if !ok {
-			t.Fatalf("wrong error type: got %T, want fidl.ValidationError", err)
-		}
-		if fidlError.Code() != ex.code {
-			t.Fatalf("wrong error code: got %s, want %s", fidlError.Code().String(), ex.code.String())
-		}
-		for i, handle := range ex.handles {
-			if isHandleValid(&handle) {
-				t.Errorf("failed to close handle at index #%d: %d", i, handle)
-			}
-		}
-	})
-}
-
-type decodeFailureCase struct {
-	name        string
-	context     fidl.MarshalerContext
-	valTyp      reflect.Type
-	bytes       []byte
-	code        fidl.ErrorCode
-	handleInfos []zx.HandleInfo
-}
-
-func (ex decodeFailureCase) check(t *testing.T) {
-	t.Run(ex.name, func(t *testing.T) {
-		_, _, _, err := decode(ex.context, ex.valTyp, ex.bytes, ex.handleInfos)
-		if err == nil {
-			t.Fatalf("decoding failure %s expected, but no errors were found", ex.code.String())
-		}
-		fidlError, ok := err.(fidl.ValidationError)
-		if !ok {
-			t.Fatalf("wrong error type: got %T, want fidl.ValidationError", err)
-		}
-		if fidlError.Code() != ex.code {
-			t.Fatalf("wrong error code: got %s, want %s", fidlError.Code().String(), ex.code.String())
-		}
-		for i, info := range ex.handleInfos {
-			if isHandleValid(&info.Handle) {
-				t.Fatalf("failed to close handle at index #%d: %v", i, info)
-			}
-		}
-	})
-}
-
-type handleDef struct {
-	subtype zx.ObjectType
-	rights  zx.Rights
-}
-
-// createHandlesFromHandleDef returns a list handles where subtype of result[i] == subtypes[i]
-func createHandlesFromHandleDef(defs []handleDef) []zx.Handle {
-	// calculate the number of handles of each subtype that is needed
-	handleCounts := make(map[zx.ObjectType]int)
-	for _, def := range defs {
-		handleCounts[def.subtype]++
-	}
-
-	// batch create the handles for each subtype. this makes it possible to
-	// use both handles of a pair whenever possible
-	handles := make(map[zx.ObjectType][]zx.Handle)
-	for subtype, count := range handleCounts {
-		switch subtype {
-		case zx.ObjectTypeChannel:
-			handles[subtype] = makeChannels(count)
-		case zx.ObjectTypeEvent:
-			handles[subtype] = makeEvents(count)
-		default:
-			panic(fmt.Sprintf("Unsupported handle subtype %d", subtype))
-		}
-	}
-
-	// rearrange the created handles into the order specified by the input
-	result := make([]zx.Handle, len(defs))
-	for i, def := range defs {
-		subtype := def.subtype
-		handleCounts[subtype]--
-		var err error
-		handle := handles[subtype][handleCounts[subtype]]
-		result[i], err = handleReplace(handle, def.rights)
-		if err != nil {
-			panic(fmt.Sprintf("Error in handle replace: %v", err))
-		}
-	}
-	return result
-}
-
-func makeChannels(count int) []zx.Handle {
-	channels := make([]zx.Handle, count)
-	for i := 0; i < count/2; i++ {
-		c1, c2, err := newChannel(0)
-		if err != nil {
-			panic(err)
-		}
-		channels[i*2] = zx.Handle(c1)
-		channels[i*2+1] = zx.Handle(c2)
-	}
-
-	if count%2 == 1 {
-		c1, c2, err := newChannel(0)
-		if err != nil {
-			panic(err)
-		}
-		channels[count-1] = zx.Handle(c1)
-		channelClose(&c2)
-	}
-
-	return channels
-}
-
-func makeEvents(count int) []zx.Handle {
-	events := make([]zx.Handle, count)
-	for i := 0; i < count; i++ {
-		event, err := newEvent(0)
-		if err != nil {
-			panic(err)
-		}
-		events[i] = zx.Handle(event)
-	}
-	return events
 }
