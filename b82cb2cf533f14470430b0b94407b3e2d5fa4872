@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "573474c8_130c4783",
+        "filename": "src/syscall/zx/fidl/fidl_test/encoding_fuchsia_test.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 442,
+      "author": {
+        "id": 30935
+      },
+      "writtenOn": "2021-04-08T18:53:28Z",
+      "side": 1,
+      "message": "remove this cast?",
+      "range": {
+        "startLine": 442,
+        "startChar": 12,
+        "endLine": 442,
+        "endChar": 21
+      },
+      "revId": "b82cb2cf533f14470430b0b94407b3e2d5fa4872",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    }
+  ]
+}
