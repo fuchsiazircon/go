@@ -439,10 +439,10 @@ func TestHandleRightsMarshalUnmarshal(t *testing.T) {
 	if handleDispositions[0].Handle != *input.H[0].Handle() {
 		t.Fatalf("expected handle to match: want %d, got %d", input.H, handleDispositions[0].Handle)
 	}
-	if want := zx.Rights(3); handleDispositions[0].Rights != want {
+	if want := zx.Rights(zx.RightDuplicate | zx.RightTransfer); handleDispositions[0].Rights != want {
 		t.Fatalf("incorrect rights: want %d, got %d", want, handleDispositions[0].Rights)
 	}
-	if want := zx.ObjectType(3); handleDispositions[0].Type != want {
+	if want := zx.ObjectType(zx.ObjectTypeVmo); handleDispositions[0].Type != want {
 		t.Fatalf("incorrect subtype: want %d, got %d", want, handleDispositions[0].Type)
 	}
 
