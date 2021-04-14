@@ -367,12 +367,8 @@ func (d *dir) Unlink(pathname string) error {
 	if !ok {
 		return &zx.Error{Status: zx.ErrNotSupported, Text: "fdio.ns.dir"}
 	}
-	if status, err := parentdir.directoryInterface().Unlink(context.Background(), name); err != nil {
-		return err
-	} else if zx.Status(status) != zx.ErrOk {
-		return &zx.Error{Status: zx.Status(status), Text: "fdio.ns.dir"}
-	}
-	return nil
+	status, err := parentdir.directoryInterface().Unlink2(context.Background(), name)
+	return zxStatusToError(status.Err, err, "fdio.ns.dir")
 }
 
 // ReadDirents implements FDIO for dir.
