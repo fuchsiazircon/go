@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d74c11c7_44c50053",
+        "filename": "src/syscall/zx/fdio/namespace.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 370,
+      "author": {
+        "id": 30935
+      },
+      "writtenOn": "2021-04-15T00:00:19Z",
+      "side": 1,
+      "message": "while you\u0027re here, let\u0027s use zxStatusToError",
+      "revId": "ab4ca24d696f8c85e2e6e20b9ceeb3d63b5861e5",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    }
+  ]
+}
