@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "57155511_6d299567",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 8,
+      "author": {
+        "id": 14161
+      },
+      "writtenOn": "2021-04-15T17:11:20Z",
+      "side": 1,
+      "message": "Is this part of Bug: 65068 or something else?",
+      "revId": "e7ed3b0834ed8ebf54f5b5e062184496465c363a",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    }
+  ]
+}
