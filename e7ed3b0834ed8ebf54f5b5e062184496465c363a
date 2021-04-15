@@ -16,6 +16,24 @@
       "message": "Is this part of Bug: 65068 or something else?",
       "revId": "e7ed3b0834ed8ebf54f5b5e062184496465c363a",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0b9af6ae_f46bd908",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 8,
+      "author": {
+        "id": 24521
+      },
+      "writtenOn": "2021-04-15T17:20:59Z",
+      "side": 1,
+      "message": "Related but not blocking, just a refactor.\nhttps://fuchsia-review.googlesource.com/q/src/sys/build+build/components",
+      "parentUuid": "57155511_6d299567",
+      "revId": "e7ed3b0834ed8ebf54f5b5e062184496465c363a",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
     }
   ]
 }
