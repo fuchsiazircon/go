@@ -5363,8 +5363,7 @@ func (p *DirectoryWithCtxInterface) AddInotifyFilter(ctx_ _bindings.Context, pat
 		WatchDescriptor: watchDescriptor,
 		Socket:          socket,
 	}
-	var resp_ _bindings.Message
-	err_ := ((*_bindings.ChannelProxy)(p)).Call(DirectoryAddInotifyFilterOrdinal, req_, resp_)
+	err_ := ((*_bindings.ChannelProxy)(p)).Send(DirectoryAddInotifyFilterOrdinal, req_)
 	return err_
 }
 
@@ -5799,7 +5798,7 @@ func (s_ *DirectoryWithCtxStub) Dispatch(args_ _bindings.DispatchArgs) (_binding
 			return nil, false, err_
 		}
 		err_ := s_.Impl.AddInotifyFilter(args_.Ctx, in_.Path, in_.Filters, in_.WatchDescriptor, in_.Socket)
-		return nil, true, err_
+		return nil, false, err_
 	case DirectoryUnlinkOrdinal:
 		in_ := directoryWithCtxUnlinkRequest{}
 		marshalerCtx, ok := _bindings.GetMarshalerContext(args_.Ctx)

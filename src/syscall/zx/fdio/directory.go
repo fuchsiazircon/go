@@ -147,7 +147,7 @@ func (d *Directory) Rename(oldpath, newpath string) error {
 	return newMultiError(oldf.Close(), "oldCloseErr", err, "innerErr")
 }
 
-// Unlink unlinks an object at a path under this Directory.
+// Unlink unlinks an object at a pauth under this Directory.
 func (d *Directory) Unlink(pathname string) error {
 	parent, name, err := d.openParent(pathname)
 	if err != nil {
@@ -158,8 +158,8 @@ func (d *Directory) Unlink(pathname string) error {
 		if !ok {
 			return &zx.Error{Status: zx.ErrNotSupported, Text: "io.directory.Unlink"}
 		}
-		status, err := parentdir.directoryInterface().Unlink2(context.Background(), name)
-		return zxStatusToError(status.Err, err, "io.directory.Unlink")
+		status, err := parentdir.directoryInterface().Unlink(context.Background(), name)
+		return zxStatusToError(status, err, "io.directory.Unlink")
 	}()
 	return newMultiError(parent.Close(), "closeErr", err, "innerErr")
 }
