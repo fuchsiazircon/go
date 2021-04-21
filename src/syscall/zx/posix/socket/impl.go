@@ -61,6 +61,66 @@ func (x TcpCongestionControl) String() string {
 	return "Unknown"
 }
 
+var _ _bindings.Enum = TcpCongestionControlState(0)
+
+// TCP congestion control state machine state.
+type TcpCongestionControlState uint32
+
+const (
+	TcpCongestionControlStateOpen                    TcpCongestionControlState = 0
+	TcpCongestionControlStateDisorder                TcpCongestionControlState = 1
+	TcpCongestionControlStateCongestionWindowReduced TcpCongestionControlState = 2
+	TcpCongestionControlStateRecovery                TcpCongestionControlState = 3
+	TcpCongestionControlStateLoss                    TcpCongestionControlState = 4
+)
+
+func (_ TcpCongestionControlState) I_EnumValues() []TcpCongestionControlState {
+	return []TcpCongestionControlState{
+		TcpCongestionControlStateOpen,
+		TcpCongestionControlStateDisorder,
+		TcpCongestionControlStateCongestionWindowReduced,
+		TcpCongestionControlStateRecovery,
+		TcpCongestionControlStateLoss,
+	}
+}
+
+func (_ TcpCongestionControlState) I_EnumIsStrict() bool {
+	return true
+}
+
+func (x TcpCongestionControlState) IsUnknown() bool {
+	switch x {
+	case 0:
+		return true
+	case 1:
+		return true
+	case 2:
+		return true
+	case 3:
+		return true
+	case 4:
+		return true
+	default:
+		return false
+	}
+}
+
+func (x TcpCongestionControlState) String() string {
+	switch x {
+	case 0:
+		return "Open"
+	case 1:
+		return "Disorder"
+	case 2:
+		return "CongestionWindowReduced"
+	case 3:
+		return "Recovery"
+	case 4:
+		return "Loss"
+	}
+	return "Unknown"
+}
+
 var _ _bindings.Enum = Domain(0)
 
 // A socket's domain.
@@ -11457,14 +11517,72 @@ func (u *RecvControlData) GetUnknownData() map[uint64]_bindings.UnknownData {
 	return u.I_unknownData.(map[uint64]_bindings.UnknownData)
 }
 
-// TCP protocol information.
+// TCP protocol state.
 type TcpInfo struct {
-	_                 struct{} `fidl:"t" fidl_size_v1:"16" fidl_alignment_v1:"8" fidl_resource:"false"`
-	I_unknownData     interface{}
-	RttUsec           uint32 `fidl_ordinal:"1"`
-	RttUsecPresent    bool
-	RttVarUsec        uint32 `fidl_ordinal:"2"`
-	RttVarUsecPresent bool
+	_                  struct{} `fidl:"t" fidl_size_v1:"16" fidl_alignment_v1:"8" fidl_resource:"false"`
+	I_unknownData      interface{}
+	CaState            TcpCongestionControlState `fidl_ordinal:"2"`
+	CaStatePresent     bool
+	RtoUsec            uint32 `fidl_ordinal:"11"`
+	RtoUsecPresent     bool
+	RttUsec            uint32 `fidl_ordinal:"26"`
+	RttUsecPresent     bool
+	RttVarUsec         uint32 `fidl_ordinal:"27"`
+	RttVarUsecPresent  bool
+	SndSsthresh        uint32 `fidl_ordinal:"28"`
+	SndSsthreshPresent bool
+	SndCwnd            uint32 `fidl_ordinal:"29"`
+	SndCwndPresent     bool
+	ReorderSeen        bool `fidl_ordinal:"54"`
+	ReorderSeenPresent bool
+}
+
+func (u *TcpInfo) SetCaState(caState TcpCongestionControlState) {
+	u.CaState = caState
+	u.CaStatePresent = true
+}
+
+func (u *TcpInfo) GetCaState() TcpCongestionControlState {
+	return u.CaState
+}
+
+func (u *TcpInfo) GetCaStateWithDefault(_default TcpCongestionControlState) TcpCongestionControlState {
+	if !u.HasCaState() {
+		return _default
+	}
+	return u.CaState
+}
+
+func (u *TcpInfo) HasCaState() bool {
+	return u.CaStatePresent
+}
+
+func (u *TcpInfo) ClearCaState() {
+	u.CaStatePresent = false
+}
+
+func (u *TcpInfo) SetRtoUsec(rtoUsec uint32) {
+	u.RtoUsec = rtoUsec
+	u.RtoUsecPresent = true
+}
+
+func (u *TcpInfo) GetRtoUsec() uint32 {
+	return u.RtoUsec
+}
+
+func (u *TcpInfo) GetRtoUsecWithDefault(_default uint32) uint32 {
+	if !u.HasRtoUsec() {
+		return _default
+	}
+	return u.RtoUsec
+}
+
+func (u *TcpInfo) HasRtoUsec() bool {
+	return u.RtoUsecPresent
+}
+
+func (u *TcpInfo) ClearRtoUsec() {
+	u.RtoUsecPresent = false
 }
 
 func (u *TcpInfo) SetRttUsec(rttUsec uint32) {
@@ -11513,6 +11631,78 @@ func (u *TcpInfo) HasRttVarUsec() bool {
 
 func (u *TcpInfo) ClearRttVarUsec() {
 	u.RttVarUsecPresent = false
+}
+
+func (u *TcpInfo) SetSndSsthresh(sndSsthresh uint32) {
+	u.SndSsthresh = sndSsthresh
+	u.SndSsthreshPresent = true
+}
+
+func (u *TcpInfo) GetSndSsthresh() uint32 {
+	return u.SndSsthresh
+}
+
+func (u *TcpInfo) GetSndSsthreshWithDefault(_default uint32) uint32 {
+	if !u.HasSndSsthresh() {
+		return _default
+	}
+	return u.SndSsthresh
+}
+
+func (u *TcpInfo) HasSndSsthresh() bool {
+	return u.SndSsthreshPresent
+}
+
+func (u *TcpInfo) ClearSndSsthresh() {
+	u.SndSsthreshPresent = false
+}
+
+func (u *TcpInfo) SetSndCwnd(sndCwnd uint32) {
+	u.SndCwnd = sndCwnd
+	u.SndCwndPresent = true
+}
+
+func (u *TcpInfo) GetSndCwnd() uint32 {
+	return u.SndCwnd
+}
+
+func (u *TcpInfo) GetSndCwndWithDefault(_default uint32) uint32 {
+	if !u.HasSndCwnd() {
+		return _default
+	}
+	return u.SndCwnd
+}
+
+func (u *TcpInfo) HasSndCwnd() bool {
+	return u.SndCwndPresent
+}
+
+func (u *TcpInfo) ClearSndCwnd() {
+	u.SndCwndPresent = false
+}
+
+func (u *TcpInfo) SetReorderSeen(reorderSeen bool) {
+	u.ReorderSeen = reorderSeen
+	u.ReorderSeenPresent = true
+}
+
+func (u *TcpInfo) GetReorderSeen() bool {
+	return u.ReorderSeen
+}
+
+func (u *TcpInfo) GetReorderSeenWithDefault(_default bool) bool {
+	if !u.HasReorderSeen() {
+		return _default
+	}
+	return u.ReorderSeen
+}
+
+func (u *TcpInfo) HasReorderSeen() bool {
+	return u.ReorderSeenPresent
+}
+
+func (u *TcpInfo) ClearReorderSeen() {
+	u.ReorderSeenPresent = false
 }
 
 func (u *TcpInfo) HasUnknownData() bool {
