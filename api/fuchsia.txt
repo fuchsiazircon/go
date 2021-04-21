@@ -1776,6 +1776,8 @@ pkg syscall/zx/io, const DirectoryAdminSetAttrOrdinal = 4721673413776871238
 pkg syscall/zx/io, const DirectoryAdminSetAttrOrdinal uint64
 pkg syscall/zx/io, const DirectoryAdminSyncOrdinal = 1773723578397144345
 pkg syscall/zx/io, const DirectoryAdminSyncOrdinal uint64
+pkg syscall/zx/io, const DirectoryAdminUnlink2Ordinal = 8433556716759383021
+pkg syscall/zx/io, const DirectoryAdminUnlink2Ordinal uint64
 pkg syscall/zx/io, const DirectoryAdminUnlinkOrdinal = 6489679398145932323
 pkg syscall/zx/io, const DirectoryAdminUnlinkOrdinal uint64
 pkg syscall/zx/io, const DirectoryAdminUnmountNodeOrdinal = 2790500101479437275
@@ -1814,6 +1816,12 @@ pkg syscall/zx/io, const DirectorySetAttrOrdinal = 4721673413776871238
 pkg syscall/zx/io, const DirectorySetAttrOrdinal uint64
 pkg syscall/zx/io, const DirectorySyncOrdinal = 1773723578397144345
 pkg syscall/zx/io, const DirectorySyncOrdinal uint64
+pkg syscall/zx/io, const DirectoryUnlink2Ordinal = 8433556716759383021
+pkg syscall/zx/io, const DirectoryUnlink2Ordinal uint64
+pkg syscall/zx/io, const DirectoryUnlink2ResultErr = 2
+pkg syscall/zx/io, const DirectoryUnlink2ResultErr ideal-int
+pkg syscall/zx/io, const DirectoryUnlink2ResultResponse = 1
+pkg syscall/zx/io, const DirectoryUnlink2ResultResponse ideal-int
 pkg syscall/zx/io, const DirectoryUnlinkOrdinal = 6489679398145932323
 pkg syscall/zx/io, const DirectoryUnlinkOrdinal uint64
 pkg syscall/zx/io, const DirectoryWatchOrdinal = 6275512344170098065
@@ -2008,6 +2016,8 @@ pkg syscall/zx/io, const WatchMaskIdle = 16
 pkg syscall/zx/io, const WatchMaskIdle uint32
 pkg syscall/zx/io, const WatchMaskRemoved = 4
 pkg syscall/zx/io, const WatchMaskRemoved uint32
+pkg syscall/zx/io, func DirectoryUnlink2ResultWithErr(int32) DirectoryUnlink2Result
+pkg syscall/zx/io, func DirectoryUnlink2ResultWithResponse(DirectoryUnlink2Response) DirectoryUnlink2Result
 pkg syscall/zx/io, func NewDirectoryAdminWithCtxInterfaceRequest() (DirectoryAdminWithCtxInterfaceRequest, *DirectoryAdminWithCtxInterface, error)
 pkg syscall/zx/io, func NewDirectoryWatcherWithCtxInterfaceRequest() (DirectoryWatcherWithCtxInterfaceRequest, *DirectoryWatcherWithCtxInterface, error)
 pkg syscall/zx/io, func NewDirectoryWithCtxInterfaceRequest() (DirectoryWithCtxInterfaceRequest, *DirectoryWithCtxInterface, error)
@@ -2048,6 +2058,7 @@ pkg syscall/zx/io, method (*DirectoryAdminWithCtxInterface) Rewind(context.Conte
 pkg syscall/zx/io, method (*DirectoryAdminWithCtxInterface) SetAttr(context.Context, uint32, NodeAttributes) (int32, error)
 pkg syscall/zx/io, method (*DirectoryAdminWithCtxInterface) Sync(context.Context) (int32, error)
 pkg syscall/zx/io, method (*DirectoryAdminWithCtxInterface) Unlink(context.Context, string) (int32, error)
+pkg syscall/zx/io, method (*DirectoryAdminWithCtxInterface) Unlink2(context.Context, string, io2.UnlinkOptions) (DirectoryUnlink2Result, error)
 pkg syscall/zx/io, method (*DirectoryAdminWithCtxInterface) Unmount(context.Context) (int32, error)
 pkg syscall/zx/io, method (*DirectoryAdminWithCtxInterface) UnmountNode(context.Context) (int32, DirectoryWithCtxInterface, error)
 pkg syscall/zx/io, method (*DirectoryAdminWithCtxInterface) Watch(context.Context, uint32, uint32, zx.Channel) (int32, error)
@@ -2058,6 +2069,11 @@ pkg syscall/zx/io, method (*DirectoryAdminWithCtxTransitionalBase) NodeSetFlags(
 pkg syscall/zx/io, method (*DirectoryEventProxy) Handle() *zx.Handle
 pkg syscall/zx/io, method (*DirectoryEventProxy) OnOpen(int32, *NodeInfo) error
 pkg syscall/zx/io, method (*DirectoryObject) Marshaler() fidl.Marshaler
+pkg syscall/zx/io, method (*DirectoryUnlink2Response) Marshaler() fidl.Marshaler
+pkg syscall/zx/io, method (*DirectoryUnlink2Result) Ordinal() uint64
+pkg syscall/zx/io, method (*DirectoryUnlink2Result) SetErr(int32)
+pkg syscall/zx/io, method (*DirectoryUnlink2Result) SetResponse(DirectoryUnlink2Response)
+pkg syscall/zx/io, method (*DirectoryUnlink2Result) Which() I_directoryUnlink2ResultTag
 pkg syscall/zx/io, method (*DirectoryWatcherEventProxy) Handle() *zx.Handle
 pkg syscall/zx/io, method (*DirectoryWatcherWithCtxInterface) Handle() *zx.Handle
 pkg syscall/zx/io, method (*DirectoryWatcherWithCtxInterface) OnEvent(context.Context, []uint8) error
@@ -2081,6 +2097,7 @@ pkg syscall/zx/io, method (*DirectoryWithCtxInterface) Rewind(context.Context) (
 pkg syscall/zx/io, method (*DirectoryWithCtxInterface) SetAttr(context.Context, uint32, NodeAttributes) (int32, error)
 pkg syscall/zx/io, method (*DirectoryWithCtxInterface) Sync(context.Context) (int32, error)
 pkg syscall/zx/io, method (*DirectoryWithCtxInterface) Unlink(context.Context, string) (int32, error)
+pkg syscall/zx/io, method (*DirectoryWithCtxInterface) Unlink2(context.Context, string, io2.UnlinkOptions) (DirectoryUnlink2Result, error)
 pkg syscall/zx/io, method (*DirectoryWithCtxInterface) Watch(context.Context, uint32, uint32, zx.Channel) (int32, error)
 pkg syscall/zx/io, method (*DirectoryWithCtxInterfaceRequest) Handle() *zx.Handle
 pkg syscall/zx/io, method (*DirectoryWithCtxStub) Dispatch(fidl.DispatchArgs) (fidl.Message, bool, error)
@@ -2159,7 +2176,7 @@ pkg syscall/zx/io, type Device struct
 pkg syscall/zx/io, type Device struct, Event zx.Handle
 pkg syscall/zx/io, type DirectoryAdminEventProxy struct
 pkg syscall/zx/io, type DirectoryAdminEventProxy struct, embedded zx.Channel
-pkg syscall/zx/io, type DirectoryAdminWithCtx interface { AddInotifyFilter, Clone, Close, Describe, GetAttr, GetDevicePath, GetToken, Link, Mount, MountAndCreate, NodeGetFlags, NodeSetFlags, Open, QueryFilesystem, ReadDirents, Rename, Rewind, SetAttr, Sync, Unlink, Unmount, UnmountNode, Watch }
+pkg syscall/zx/io, type DirectoryAdminWithCtx interface { AddInotifyFilter, Clone, Close, Describe, GetAttr, GetDevicePath, GetToken, Link, Mount, MountAndCreate, NodeGetFlags, NodeSetFlags, Open, QueryFilesystem, ReadDirents, Rename, Rewind, SetAttr, Sync, Unlink, Unlink2, Unmount, UnmountNode, Watch }
 pkg syscall/zx/io, type DirectoryAdminWithCtx interface, AddInotifyFilter(context.Context, string, io2.InotifyWatchMask, uint32, zx.Socket) error
 pkg syscall/zx/io, type DirectoryAdminWithCtx interface, Clone(context.Context, uint32, NodeWithCtxInterfaceRequest) error
 pkg syscall/zx/io, type DirectoryAdminWithCtx interface, Close(context.Context) (int32, error)
@@ -2180,6 +2197,7 @@ pkg syscall/zx/io, type DirectoryAdminWithCtx interface, Rewind(context.Context)
 pkg syscall/zx/io, type DirectoryAdminWithCtx interface, SetAttr(context.Context, uint32, NodeAttributes) (int32, error)
 pkg syscall/zx/io, type DirectoryAdminWithCtx interface, Sync(context.Context) (int32, error)
 pkg syscall/zx/io, type DirectoryAdminWithCtx interface, Unlink(context.Context, string) (int32, error)
+pkg syscall/zx/io, type DirectoryAdminWithCtx interface, Unlink2(context.Context, string, io2.UnlinkOptions) (DirectoryUnlink2Result, error)
 pkg syscall/zx/io, type DirectoryAdminWithCtx interface, Unmount(context.Context) (int32, error)
 pkg syscall/zx/io, type DirectoryAdminWithCtx interface, UnmountNode(context.Context) (int32, DirectoryWithCtxInterface, error)
 pkg syscall/zx/io, type DirectoryAdminWithCtx interface, Watch(context.Context, uint32, uint32, zx.Channel) (int32, error)
@@ -2193,6 +2211,11 @@ pkg syscall/zx/io, type DirectoryAdminWithCtxTransitionalBase struct
 pkg syscall/zx/io, type DirectoryEventProxy struct
 pkg syscall/zx/io, type DirectoryEventProxy struct, embedded zx.Channel
 pkg syscall/zx/io, type DirectoryObject struct
+pkg syscall/zx/io, type DirectoryUnlink2Response struct
+pkg syscall/zx/io, type DirectoryUnlink2Result struct
+pkg syscall/zx/io, type DirectoryUnlink2Result struct, Err int32
+pkg syscall/zx/io, type DirectoryUnlink2Result struct, Response DirectoryUnlink2Response
+pkg syscall/zx/io, type DirectoryUnlink2Result struct, embedded I_directoryUnlink2ResultTag
 pkg syscall/zx/io, type DirectoryWatcherEventProxy struct
 pkg syscall/zx/io, type DirectoryWatcherEventProxy struct, embedded zx.Channel
 pkg syscall/zx/io, type DirectoryWatcherWithCtx interface { OnEvent }
@@ -2204,7 +2227,7 @@ pkg syscall/zx/io, type DirectoryWatcherWithCtxInterfaceRequest struct, embedded
 pkg syscall/zx/io, type DirectoryWatcherWithCtxStub struct
 pkg syscall/zx/io, type DirectoryWatcherWithCtxStub struct, Impl DirectoryWatcherWithCtx
 pkg syscall/zx/io, type DirectoryWatcherWithCtxTransitionalBase struct
-pkg syscall/zx/io, type DirectoryWithCtx interface { AddInotifyFilter, Clone, Close, Describe, GetAttr, GetToken, Link, NodeGetFlags, NodeSetFlags, Open, ReadDirents, Rename, Rewind, SetAttr, Sync, Unlink, Watch }
+pkg syscall/zx/io, type DirectoryWithCtx interface { AddInotifyFilter, Clone, Close, Describe, GetAttr, GetToken, Link, NodeGetFlags, NodeSetFlags, Open, ReadDirents, Rename, Rewind, SetAttr, Sync, Unlink, Unlink2, Watch }
 pkg syscall/zx/io, type DirectoryWithCtx interface, AddInotifyFilter(context.Context, string, io2.InotifyWatchMask, uint32, zx.Socket) error
 pkg syscall/zx/io, type DirectoryWithCtx interface, Clone(context.Context, uint32, NodeWithCtxInterfaceRequest) error
 pkg syscall/zx/io, type DirectoryWithCtx interface, Close(context.Context) (int32, error)
@@ -2221,6 +2244,7 @@ pkg syscall/zx/io, type DirectoryWithCtx interface, Rewind(context.Context) (int
 pkg syscall/zx/io, type DirectoryWithCtx interface, SetAttr(context.Context, uint32, NodeAttributes) (int32, error)
 pkg syscall/zx/io, type DirectoryWithCtx interface, Sync(context.Context) (int32, error)
 pkg syscall/zx/io, type DirectoryWithCtx interface, Unlink(context.Context, string) (int32, error)
+pkg syscall/zx/io, type DirectoryWithCtx interface, Unlink2(context.Context, string, io2.UnlinkOptions) (DirectoryUnlink2Result, error)
 pkg syscall/zx/io, type DirectoryWithCtx interface, Watch(context.Context, uint32, uint32, zx.Channel) (int32, error)
 pkg syscall/zx/io, type DirectoryWithCtxInterface struct
 pkg syscall/zx/io, type DirectoryWithCtxInterface struct, embedded zx.Channel
@@ -2272,6 +2296,7 @@ pkg syscall/zx/io, type FilesystemInfo struct, TotalBytes uint64
 pkg syscall/zx/io, type FilesystemInfo struct, TotalNodes uint64
 pkg syscall/zx/io, type FilesystemInfo struct, UsedBytes uint64
 pkg syscall/zx/io, type FilesystemInfo struct, UsedNodes uint64
+pkg syscall/zx/io, type I_directoryUnlink2ResultTag uint64
 pkg syscall/zx/io, type I_nodeInfoTag uint64
 pkg syscall/zx/io, type NodeAttributes struct
 pkg syscall/zx/io, type NodeAttributes struct, ContentSize uint64
@@ -2422,6 +2447,12 @@ pkg syscall/zx/io2, const DirectoryReopenOrdinal = 8365171012830086815
 pkg syscall/zx/io2, const DirectoryReopenOrdinal uint64
 pkg syscall/zx/io2, const DirectorySyncOrdinal = 775649110452626349
 pkg syscall/zx/io2, const DirectorySyncOrdinal uint64
+pkg syscall/zx/io2, const DirectoryUnlink2Ordinal = 392046774408296491
+pkg syscall/zx/io2, const DirectoryUnlink2Ordinal uint64
+pkg syscall/zx/io2, const DirectoryUnlink2ResultErr = 2
+pkg syscall/zx/io2, const DirectoryUnlink2ResultErr ideal-int
+pkg syscall/zx/io2, const DirectoryUnlink2ResultResponse = 1
+pkg syscall/zx/io2, const DirectoryUnlink2ResultResponse ideal-int
 pkg syscall/zx/io2, const DirectoryUnlinkOrdinal = 7813140061152029915
 pkg syscall/zx/io2, const DirectoryUnlinkOrdinal uint64
 pkg syscall/zx/io2, const DirectoryUnlinkResultErr = 2
@@ -2744,6 +2775,10 @@ pkg syscall/zx/io2, const SeekOriginEnd = 2
 pkg syscall/zx/io2, const SeekOriginEnd SeekOrigin
 pkg syscall/zx/io2, const SeekOriginStart = 0
 pkg syscall/zx/io2, const SeekOriginStart SeekOrigin
+pkg syscall/zx/io2, const UnlinkFlagsMustBeDirectory = 1
+pkg syscall/zx/io2, const UnlinkFlagsMustBeDirectory UnlinkFlags
+pkg syscall/zx/io2, const UnlinkFlags_Mask = 1
+pkg syscall/zx/io2, const UnlinkFlags_Mask UnlinkFlags
 pkg syscall/zx/io2, const VmoFlagsExecute = 4
 pkg syscall/zx/io2, const VmoFlagsExecute VmoFlags
 pkg syscall/zx/io2, const VmoFlagsPrivateClone = 65536
@@ -2768,6 +2803,8 @@ pkg syscall/zx/io2, func DirectoryLinkResultWithErr(int32) DirectoryLinkResult
 pkg syscall/zx/io2, func DirectoryLinkResultWithResponse(DirectoryLinkResponse) DirectoryLinkResult
 pkg syscall/zx/io2, func DirectoryRenameResultWithErr(int32) DirectoryRenameResult
 pkg syscall/zx/io2, func DirectoryRenameResultWithResponse(DirectoryRenameResponse) DirectoryRenameResult
+pkg syscall/zx/io2, func DirectoryUnlink2ResultWithErr(int32) DirectoryUnlink2Result
+pkg syscall/zx/io2, func DirectoryUnlink2ResultWithResponse(DirectoryUnlink2Response) DirectoryUnlink2Result
 pkg syscall/zx/io2, func DirectoryUnlinkResultWithErr(int32) DirectoryUnlinkResult
 pkg syscall/zx/io2, func DirectoryUnlinkResultWithResponse(DirectoryUnlinkResponse) DirectoryUnlinkResult
 pkg syscall/zx/io2, func DirectoryWatchedEventWithAdded(DirectoryEntry) DirectoryWatchedEvent
@@ -2955,6 +2992,11 @@ pkg syscall/zx/io2, method (*DirectoryRenameResult) Ordinal() uint64
 pkg syscall/zx/io2, method (*DirectoryRenameResult) SetErr(int32)
 pkg syscall/zx/io2, method (*DirectoryRenameResult) SetResponse(DirectoryRenameResponse)
 pkg syscall/zx/io2, method (*DirectoryRenameResult) Which() I_directoryRenameResultTag
+pkg syscall/zx/io2, method (*DirectoryUnlink2Response) Marshaler() fidl.Marshaler
+pkg syscall/zx/io2, method (*DirectoryUnlink2Result) Ordinal() uint64
+pkg syscall/zx/io2, method (*DirectoryUnlink2Result) SetErr(int32)
+pkg syscall/zx/io2, method (*DirectoryUnlink2Result) SetResponse(DirectoryUnlink2Response)
+pkg syscall/zx/io2, method (*DirectoryUnlink2Result) Which() I_directoryUnlink2ResultTag
 pkg syscall/zx/io2, method (*DirectoryUnlinkResponse) Marshaler() fidl.Marshaler
 pkg syscall/zx/io2, method (*DirectoryUnlinkResult) Ordinal() uint64
 pkg syscall/zx/io2, method (*DirectoryUnlinkResult) SetErr(int32)
@@ -2988,10 +3030,12 @@ pkg syscall/zx/io2, method (*DirectoryWithCtxInterface) Rename(context.Context, 
 pkg syscall/zx/io2, method (*DirectoryWithCtxInterface) Reopen(context.Context, ConnectionOptions, zx.Channel) error
 pkg syscall/zx/io2, method (*DirectoryWithCtxInterface) Sync(context.Context) (NodeSyncResult, error)
 pkg syscall/zx/io2, method (*DirectoryWithCtxInterface) Unlink(context.Context, string) (DirectoryUnlinkResult, error)
+pkg syscall/zx/io2, method (*DirectoryWithCtxInterface) Unlink2(context.Context, string, UnlinkOptions) (DirectoryUnlink2Result, error)
 pkg syscall/zx/io2, method (*DirectoryWithCtxInterface) UpdateAttributes(context.Context, NodeAttributes) (NodeUpdateAttributesResult, error)
 pkg syscall/zx/io2, method (*DirectoryWithCtxInterface) Watch(context.Context, DirectoryWatchMask, DirectoryWatchOptions, DirectoryWatcherWithCtxInterfaceRequest) error
 pkg syscall/zx/io2, method (*DirectoryWithCtxInterfaceRequest) Handle() *zx.Handle
 pkg syscall/zx/io2, method (*DirectoryWithCtxStub) Dispatch(fidl.DispatchArgs) (fidl.Message, bool, error)
+pkg syscall/zx/io2, method (*DirectoryWithCtxTransitionalBase) Unlink2(context.Context, string, UnlinkOptions) (DirectoryUnlink2Result, error)
 pkg syscall/zx/io2, method (*FileEventProxy) Handle() *zx.Handle
 pkg syscall/zx/io2, method (*FileEventProxy) OnConnectionInfo(ConnectionInfo) error
 pkg syscall/zx/io2, method (*FileGetMemRangeResponse) Marshaler() fidl.Marshaler
@@ -3214,6 +3258,13 @@ pkg syscall/zx/io2, method (*TtyInfo) GetUnknownData() map[uint64]fidl.UnknownDa
 pkg syscall/zx/io2, method (*TtyInfo) HasEvent() bool
 pkg syscall/zx/io2, method (*TtyInfo) HasUnknownData() bool
 pkg syscall/zx/io2, method (*TtyInfo) SetEvent(zx.Handle)
+pkg syscall/zx/io2, method (*UnlinkOptions) ClearFlags()
+pkg syscall/zx/io2, method (*UnlinkOptions) GetFlags() UnlinkFlags
+pkg syscall/zx/io2, method (*UnlinkOptions) GetFlagsWithDefault(UnlinkFlags) UnlinkFlags
+pkg syscall/zx/io2, method (*UnlinkOptions) GetUnknownData() map[uint64]fidl.UnknownData
+pkg syscall/zx/io2, method (*UnlinkOptions) HasFlags() bool
+pkg syscall/zx/io2, method (*UnlinkOptions) HasUnknownData() bool
+pkg syscall/zx/io2, method (*UnlinkOptions) SetFlags(UnlinkFlags)
 pkg syscall/zx/io2, method (AdvisoryLockType) I_EnumIsStrict() bool
 pkg syscall/zx/io2, method (AdvisoryLockType) I_EnumValues() []AdvisoryLockType
 pkg syscall/zx/io2, method (AdvisoryLockType) IsUnknown() bool
@@ -3298,6 +3349,14 @@ pkg syscall/zx/io2, method (SeekOrigin) I_EnumIsStrict() bool
 pkg syscall/zx/io2, method (SeekOrigin) I_EnumValues() []SeekOrigin
 pkg syscall/zx/io2, method (SeekOrigin) IsUnknown() bool
 pkg syscall/zx/io2, method (SeekOrigin) String() string
+pkg syscall/zx/io2, method (UnlinkFlags) ClearBits(UnlinkFlags) UnlinkFlags
+pkg syscall/zx/io2, method (UnlinkFlags) GetUnknownBits() uint64
+pkg syscall/zx/io2, method (UnlinkFlags) HasBits(UnlinkFlags) bool
+pkg syscall/zx/io2, method (UnlinkFlags) HasUnknownBits() bool
+pkg syscall/zx/io2, method (UnlinkFlags) I_BitsIsStrict() bool
+pkg syscall/zx/io2, method (UnlinkFlags) I_BitsMask() UnlinkFlags
+pkg syscall/zx/io2, method (UnlinkFlags) InvertBits() UnlinkFlags
+pkg syscall/zx/io2, method (UnlinkFlags) String() string
 pkg syscall/zx/io2, method (VmoFlags) ClearBits(VmoFlags) VmoFlags
 pkg syscall/zx/io2, method (VmoFlags) GetUnknownBits() uint64
 pkg syscall/zx/io2, method (VmoFlags) HasBits(VmoFlags) bool
@@ -3424,6 +3483,11 @@ pkg syscall/zx/io2, type DirectoryRenameResult struct
 pkg syscall/zx/io2, type DirectoryRenameResult struct, Err int32
 pkg syscall/zx/io2, type DirectoryRenameResult struct, Response DirectoryRenameResponse
 pkg syscall/zx/io2, type DirectoryRenameResult struct, embedded I_directoryRenameResultTag
+pkg syscall/zx/io2, type DirectoryUnlink2Response struct
+pkg syscall/zx/io2, type DirectoryUnlink2Result struct
+pkg syscall/zx/io2, type DirectoryUnlink2Result struct, Err int32
+pkg syscall/zx/io2, type DirectoryUnlink2Result struct, Response DirectoryUnlink2Response
+pkg syscall/zx/io2, type DirectoryUnlink2Result struct, embedded I_directoryUnlink2ResultTag
 pkg syscall/zx/io2, type DirectoryUnlinkResponse struct
 pkg syscall/zx/io2, type DirectoryUnlinkResult struct
 pkg syscall/zx/io2, type DirectoryUnlinkResult struct, Err int32
@@ -3450,7 +3514,7 @@ pkg syscall/zx/io2, type DirectoryWatcherWithCtxInterfaceRequest struct, embedde
 pkg syscall/zx/io2, type DirectoryWatcherWithCtxStub struct
 pkg syscall/zx/io2, type DirectoryWatcherWithCtxStub struct, Impl DirectoryWatcherWithCtx
 pkg syscall/zx/io2, type DirectoryWatcherWithCtxTransitionalBase struct
-pkg syscall/zx/io2, type DirectoryWithCtx interface { AddInotifyFilter, Close, Describe, Enumerate, GetAttributes, GetToken, Link, Open, Rename, Reopen, Sync, Unlink, UpdateAttributes, Watch }
+pkg syscall/zx/io2, type DirectoryWithCtx interface { AddInotifyFilter, Close, Describe, Enumerate, GetAttributes, GetToken, Link, Open, Rename, Reopen, Sync, Unlink, Unlink2, UpdateAttributes, Watch }
 pkg syscall/zx/io2, type DirectoryWithCtx interface, AddInotifyFilter(context.Context, string, InotifyWatchMask, uint32, zx.Socket) error
 pkg syscall/zx/io2, type DirectoryWithCtx interface, Close(context.Context) error
 pkg syscall/zx/io2, type DirectoryWithCtx interface, Describe(context.Context, ConnectionInfoQuery) (ConnectionInfo, error)
@@ -3463,6 +3527,7 @@ pkg syscall/zx/io2, type DirectoryWithCtx interface, Rename(context.Context, str
 pkg syscall/zx/io2, type DirectoryWithCtx interface, Reopen(context.Context, ConnectionOptions, zx.Channel) error
 pkg syscall/zx/io2, type DirectoryWithCtx interface, Sync(context.Context) (NodeSyncResult, error)
 pkg syscall/zx/io2, type DirectoryWithCtx interface, Unlink(context.Context, string) (DirectoryUnlinkResult, error)
+pkg syscall/zx/io2, type DirectoryWithCtx interface, Unlink2(context.Context, string, UnlinkOptions) (DirectoryUnlink2Result, error)
 pkg syscall/zx/io2, type DirectoryWithCtx interface, UpdateAttributes(context.Context, NodeAttributes) (NodeUpdateAttributesResult, error)
 pkg syscall/zx/io2, type DirectoryWithCtx interface, Watch(context.Context, DirectoryWatchMask, DirectoryWatchOptions, DirectoryWatcherWithCtxInterfaceRequest) error
 pkg syscall/zx/io2, type DirectoryWithCtxInterface struct
@@ -3551,6 +3616,7 @@ pkg syscall/zx/io2, type I_advisoryLockingAdvisoryLockResultTag uint64
 pkg syscall/zx/io2, type I_directoryIteratorGetNextResultTag uint64
 pkg syscall/zx/io2, type I_directoryLinkResultTag uint64
 pkg syscall/zx/io2, type I_directoryRenameResultTag uint64
+pkg syscall/zx/io2, type I_directoryUnlink2ResultTag uint64
 pkg syscall/zx/io2, type I_directoryUnlinkResultTag uint64
 pkg syscall/zx/io2, type I_directoryWatchedEventTag uint64
 pkg syscall/zx/io2, type I_fileGetMemRangeResultTag uint64
@@ -3712,6 +3778,11 @@ pkg syscall/zx/io2, type TtyInfo struct
 pkg syscall/zx/io2, type TtyInfo struct, Event zx.Handle
 pkg syscall/zx/io2, type TtyInfo struct, EventPresent bool
 pkg syscall/zx/io2, type TtyInfo struct, I_unknownData interface{}
+pkg syscall/zx/io2, type UnlinkFlags uint64
+pkg syscall/zx/io2, type UnlinkOptions struct
+pkg syscall/zx/io2, type UnlinkOptions struct, Flags UnlinkFlags
+pkg syscall/zx/io2, type UnlinkOptions struct, FlagsPresent bool
+pkg syscall/zx/io2, type UnlinkOptions struct, I_unknownData interface{}
 pkg syscall/zx/io2, type VmoFlags uint64
 pkg syscall/zx/logger, const ComponentNamePlaceholderTag = "COMPONENT_NAME"
 pkg syscall/zx/logger, const ComponentNamePlaceholderTag string
@@ -6051,6 +6122,16 @@ pkg syscall/zx/posix/socket, const TcpCongestionControlCubic = 2
 pkg syscall/zx/posix/socket, const TcpCongestionControlCubic TcpCongestionControl
 pkg syscall/zx/posix/socket, const TcpCongestionControlReno = 1
 pkg syscall/zx/posix/socket, const TcpCongestionControlReno TcpCongestionControl
+pkg syscall/zx/posix/socket, const TcpCongestionControlStateCongestionWindowReduced = 2
+pkg syscall/zx/posix/socket, const TcpCongestionControlStateCongestionWindowReduced TcpCongestionControlState
+pkg syscall/zx/posix/socket, const TcpCongestionControlStateDisorder = 1
+pkg syscall/zx/posix/socket, const TcpCongestionControlStateDisorder TcpCongestionControlState
+pkg syscall/zx/posix/socket, const TcpCongestionControlStateLoss = 4
+pkg syscall/zx/posix/socket, const TcpCongestionControlStateLoss TcpCongestionControlState
+pkg syscall/zx/posix/socket, const TcpCongestionControlStateOpen = 0
+pkg syscall/zx/posix/socket, const TcpCongestionControlStateOpen TcpCongestionControlState
+pkg syscall/zx/posix/socket, const TcpCongestionControlStateRecovery = 3
+pkg syscall/zx/posix/socket, const TcpCongestionControlStateRecovery TcpCongestionControlState
 pkg syscall/zx/posix/socket, func BaseSocketAddIpMembershipResultWithErr(posix.Errno) BaseSocketAddIpMembershipResult
 pkg syscall/zx/posix/socket, func BaseSocketAddIpMembershipResultWithResponse(BaseSocketAddIpMembershipResponse) BaseSocketAddIpMembershipResult
 pkg syscall/zx/posix/socket, func BaseSocketAddIpv6MembershipResultWithErr(posix.Errno) BaseSocketAddIpv6MembershipResult
@@ -7076,18 +7157,43 @@ pkg syscall/zx/posix/socket, method (*StreamSocketWithCtxInterfaceRequest) Handl
 pkg syscall/zx/posix/socket, method (*StreamSocketWithCtxStub) Dispatch(fidl.DispatchArgs) (fidl.Message, bool, error)
 pkg syscall/zx/posix/socket, method (*StreamSocketWithCtxTransitionalBase) NodeGetFlags(context.Context) (int32, uint32, error)
 pkg syscall/zx/posix/socket, method (*StreamSocketWithCtxTransitionalBase) NodeSetFlags(context.Context, uint32) (int32, error)
+pkg syscall/zx/posix/socket, method (*TcpInfo) ClearCaState()
+pkg syscall/zx/posix/socket, method (*TcpInfo) ClearReorderSeen()
+pkg syscall/zx/posix/socket, method (*TcpInfo) ClearRtoUsec()
 pkg syscall/zx/posix/socket, method (*TcpInfo) ClearRttUsec()
 pkg syscall/zx/posix/socket, method (*TcpInfo) ClearRttVarUsec()
+pkg syscall/zx/posix/socket, method (*TcpInfo) ClearSndCwnd()
+pkg syscall/zx/posix/socket, method (*TcpInfo) ClearSndSsthresh()
+pkg syscall/zx/posix/socket, method (*TcpInfo) GetCaState() TcpCongestionControlState
+pkg syscall/zx/posix/socket, method (*TcpInfo) GetCaStateWithDefault(TcpCongestionControlState) TcpCongestionControlState
+pkg syscall/zx/posix/socket, method (*TcpInfo) GetReorderSeen() bool
+pkg syscall/zx/posix/socket, method (*TcpInfo) GetReorderSeenWithDefault(bool) bool
+pkg syscall/zx/posix/socket, method (*TcpInfo) GetRtoUsec() uint32
+pkg syscall/zx/posix/socket, method (*TcpInfo) GetRtoUsecWithDefault(uint32) uint32
 pkg syscall/zx/posix/socket, method (*TcpInfo) GetRttUsec() uint32
 pkg syscall/zx/posix/socket, method (*TcpInfo) GetRttUsecWithDefault(uint32) uint32
 pkg syscall/zx/posix/socket, method (*TcpInfo) GetRttVarUsec() uint32
 pkg syscall/zx/posix/socket, method (*TcpInfo) GetRttVarUsecWithDefault(uint32) uint32
+pkg syscall/zx/posix/socket, method (*TcpInfo) GetSndCwnd() uint32
+pkg syscall/zx/posix/socket, method (*TcpInfo) GetSndCwndWithDefault(uint32) uint32
+pkg syscall/zx/posix/socket, method (*TcpInfo) GetSndSsthresh() uint32
+pkg syscall/zx/posix/socket, method (*TcpInfo) GetSndSsthreshWithDefault(uint32) uint32
 pkg syscall/zx/posix/socket, method (*TcpInfo) GetUnknownData() map[uint64]fidl.UnknownData
+pkg syscall/zx/posix/socket, method (*TcpInfo) HasCaState() bool
+pkg syscall/zx/posix/socket, method (*TcpInfo) HasReorderSeen() bool
+pkg syscall/zx/posix/socket, method (*TcpInfo) HasRtoUsec() bool
 pkg syscall/zx/posix/socket, method (*TcpInfo) HasRttUsec() bool
 pkg syscall/zx/posix/socket, method (*TcpInfo) HasRttVarUsec() bool
+pkg syscall/zx/posix/socket, method (*TcpInfo) HasSndCwnd() bool
+pkg syscall/zx/posix/socket, method (*TcpInfo) HasSndSsthresh() bool
 pkg syscall/zx/posix/socket, method (*TcpInfo) HasUnknownData() bool
+pkg syscall/zx/posix/socket, method (*TcpInfo) SetCaState(TcpCongestionControlState)
+pkg syscall/zx/posix/socket, method (*TcpInfo) SetReorderSeen(bool)
+pkg syscall/zx/posix/socket, method (*TcpInfo) SetRtoUsec(uint32)
 pkg syscall/zx/posix/socket, method (*TcpInfo) SetRttUsec(uint32)
 pkg syscall/zx/posix/socket, method (*TcpInfo) SetRttVarUsec(uint32)
+pkg syscall/zx/posix/socket, method (*TcpInfo) SetSndCwnd(uint32)
+pkg syscall/zx/posix/socket, method (*TcpInfo) SetSndSsthresh(uint32)
 pkg syscall/zx/posix/socket, method (DatagramSocketProtocol) I_EnumIsStrict() bool
 pkg syscall/zx/posix/socket, method (DatagramSocketProtocol) I_EnumValues() []DatagramSocketProtocol
 pkg syscall/zx/posix/socket, method (DatagramSocketProtocol) IsUnknown() bool
@@ -7138,6 +7244,10 @@ pkg syscall/zx/posix/socket, method (TcpCongestionControl) I_EnumIsStrict() bool
 pkg syscall/zx/posix/socket, method (TcpCongestionControl) I_EnumValues() []TcpCongestionControl
 pkg syscall/zx/posix/socket, method (TcpCongestionControl) IsUnknown() bool
 pkg syscall/zx/posix/socket, method (TcpCongestionControl) String() string
+pkg syscall/zx/posix/socket, method (TcpCongestionControlState) I_EnumIsStrict() bool
+pkg syscall/zx/posix/socket, method (TcpCongestionControlState) I_EnumValues() []TcpCongestionControlState
+pkg syscall/zx/posix/socket, method (TcpCongestionControlState) IsUnknown() bool
+pkg syscall/zx/posix/socket, method (TcpCongestionControlState) String() string
 pkg syscall/zx/posix/socket, type BaseSocketAddIpMembershipResponse struct
 pkg syscall/zx/posix/socket, type BaseSocketAddIpMembershipResult struct
 pkg syscall/zx/posix/socket, type BaseSocketAddIpMembershipResult struct, Err posix.Errno
@@ -8126,9 +8236,20 @@ pkg syscall/zx/posix/socket, type StreamSocketWithCtxStub struct
 pkg syscall/zx/posix/socket, type StreamSocketWithCtxStub struct, Impl StreamSocketWithCtx
 pkg syscall/zx/posix/socket, type StreamSocketWithCtxTransitionalBase struct
 pkg syscall/zx/posix/socket, type TcpCongestionControl uint32
+pkg syscall/zx/posix/socket, type TcpCongestionControlState uint32
 pkg syscall/zx/posix/socket, type TcpInfo struct
+pkg syscall/zx/posix/socket, type TcpInfo struct, CaState TcpCongestionControlState
+pkg syscall/zx/posix/socket, type TcpInfo struct, CaStatePresent bool
 pkg syscall/zx/posix/socket, type TcpInfo struct, I_unknownData interface{}
+pkg syscall/zx/posix/socket, type TcpInfo struct, ReorderSeen bool
+pkg syscall/zx/posix/socket, type TcpInfo struct, ReorderSeenPresent bool
+pkg syscall/zx/posix/socket, type TcpInfo struct, RtoUsec uint32
+pkg syscall/zx/posix/socket, type TcpInfo struct, RtoUsecPresent bool
 pkg syscall/zx/posix/socket, type TcpInfo struct, RttUsec uint32
 pkg syscall/zx/posix/socket, type TcpInfo struct, RttUsecPresent bool
 pkg syscall/zx/posix/socket, type TcpInfo struct, RttVarUsec uint32
 pkg syscall/zx/posix/socket, type TcpInfo struct, RttVarUsecPresent bool
+pkg syscall/zx/posix/socket, type TcpInfo struct, SndCwnd uint32
+pkg syscall/zx/posix/socket, type TcpInfo struct, SndCwndPresent bool
+pkg syscall/zx/posix/socket, type TcpInfo struct, SndSsthresh uint32
+pkg syscall/zx/posix/socket, type TcpInfo struct, SndSsthreshPresent bool

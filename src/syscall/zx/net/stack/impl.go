@@ -1943,8 +1943,10 @@ func (p *StackWithCtxInterface) GetForwardingTable(ctx_ _bindings.Context) ([]Fo
 	return resp_.Table, err_
 }
 
-// Add a new entry to the forwarding table. If the table already contains an entry with the same
-// subnet, an error is returned. The entry may be deleted using DelForwardingEntry first.
+// Add a new entry to the forwarding table.
+//
+// If the table already contains an entry with the same subnet and destination, an already
+// exists error is returned.
 func (p *StackWithCtxInterface) AddForwardingEntry(ctx_ _bindings.Context, entry ForwardingEntry) (StackAddForwardingEntryResult, error) {
 	req_ := &stackWithCtxAddForwardingEntryRequest{
 		Entry: entry,
@@ -2043,8 +2045,10 @@ type StackWithCtx interface {
 	DelInterfaceAddress(ctx_ _bindings.Context, id uint64, addr fuchsianet.Subnet) (StackDelInterfaceAddressResult, error)
 	// List all the entries in the forwarding table for the network stack.
 	GetForwardingTable(ctx_ _bindings.Context) ([]ForwardingEntry, error)
-	// Add a new entry to the forwarding table. If the table already contains an entry with the same
-	// subnet, an error is returned. The entry may be deleted using DelForwardingEntry first.
+	// Add a new entry to the forwarding table.
+	//
+	// If the table already contains an entry with the same subnet and destination, an already
+	// exists error is returned.
 	AddForwardingEntry(ctx_ _bindings.Context, entry ForwardingEntry) (StackAddForwardingEntryResult, error)
 	// Removes the forwarding entry with the given subnet. This will not affect any overlapping
 	// subnets (superset or subset) so the subnet must exactly match an entry in the forwarding
