@@ -32,6 +32,7 @@ type FDIO interface {
 	Link(oldpath, newpath string) error
 	Rename(oldpath, newpath string) error
 	Unlink(path string) error
+	Rmdir(path string) error
 	ReadDirents(max uint64) ([]byte, error)
 	Rewind() error
 }

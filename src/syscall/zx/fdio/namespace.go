@@ -368,7 +368,22 @@ func (d *dir) Unlink(pathname string) error {
 	if !ok {
 		return &zx.Error{Status: zx.ErrNotSupported, Text: "fdio.ns.dir"}
 	}
-	status, err := parentdir.directoryInterface().Unlink2(context.Background(), name, io2.UnlinkOptions{})
+	status, err := parentdir.directoryInterface().Unlink(context.Background(), name, io2.UnlinkOptions{})
+	return zxStatusToError(status.Err, err, "fdio.ns.dir")
+}
+
+// Rmdir implements FDIO for dir.
+func (d *dir) Rmdir(pathname string) error {
+	parent, name, err := d.openParent(pathname)
+	if err != nil {
+		return err
+	}
+	defer parent.Close()
+	parentdir, ok := parent.(*Directory)
+	if !ok {
+		return &zx.Error{Status: zx.ErrNotSupported, Text: "fdio.ns.dir"}
+	}
+	status, err := parentdir.directoryInterface().Unlink(context.Background(), name, io2.UnlinkOptions{Flags: io2.UnlinkFlagsMustBeDirectory, FlagsPresent: true})
 	return zxStatusToError(status.Err, err, "fdio.ns.dir")
 }
 

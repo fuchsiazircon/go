@@ -225,6 +225,11 @@ func (n *Node) Unlink(path string) error {
 	return &zx.Error{Status: zx.ErrNotSupported, Text: "io.node"}
 }
 
+// Rmdir implements FDIO for Node.
+func (n *Node) Rmdir(path string) error {
+	return &zx.Error{Status: zx.ErrNotSupported, Text: "io.node"}
+}
+
 // ReadDirents implements FDIO for Node.
 func (n *Node) ReadDirents(max uint64) ([]byte, error) {
 	return nil, &zx.Error{Status: zx.ErrNotSupported, Text: "io.node"}

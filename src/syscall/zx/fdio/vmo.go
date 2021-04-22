@@ -150,6 +150,10 @@ func (f *VMOFile) Unlink(path string) error {
 	return &zx.Error{Status: zx.ErrNotSupported, Text: "fdio.VMOFile"}
 }
 
+func (f *VMOFile) Rmdir(path string) error {
+	return &zx.Error{Status: zx.ErrNotSupported, Text: "fdio.VMOFile"}
+}
+
 func (f *VMOFile) ReadDirents(max uint64) ([]byte, error) {
 	return nil, &zx.Error{Status: zx.ErrNotSupported, Text: "fdio.VMOFile"}
 }
