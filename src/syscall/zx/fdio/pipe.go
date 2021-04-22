@@ -156,6 +156,10 @@ func (f *Pipe) Unlink(path string) error {
 	return &zx.Error{Status: zx.ErrNotSupported, Text: "fdio.Pipe"}
 }
 
+func (f *Pipe) Rmdir(path string) error {
+	return &zx.Error{Status: zx.ErrNotSupported, Text: "fdio.Pipe"}
+}
+
 func (f *Pipe) ReadDirents(max uint64) ([]byte, error) {
 	return nil, &zx.Error{Status: zx.ErrNotSupported, Text: "fdio.Pipe"}
 }

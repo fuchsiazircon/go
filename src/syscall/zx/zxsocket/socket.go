@@ -117,6 +117,10 @@ func (*stub) Unlink(string) error {
 	return &zx.Error{Status: zx.ErrNotSupported, Text: "zxsocket.Socket.Unlink"}
 }
 
+func (*stub) Rmdir(string) error {
+	return &zx.Error{Status: zx.ErrNotSupported, Text: "zxsocket.Socket.Rmdir"}
+}
+
 func (*stub) ReadDirents(uint64) ([]byte, error) {
 	return nil, &zx.Error{Status: zx.ErrNotSupported, Text: "zxsocket.Socket.ReadDirents"}
 }

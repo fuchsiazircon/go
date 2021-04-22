@@ -142,6 +142,11 @@ func (f *Logger) Unlink(path string) error {
 	return &zx.Error{Status: zx.ErrNotSupported, Text: "fdio.logger"}
 }
 
+// Rmdir implements FDIO for Logger.
+func (f *Logger) Rmdir(path string) error {
+	return &zx.Error{Status: zx.ErrNotSupported, Text: "fdio.logger"}
+}
+
 // ReadDirents implements FDIO for Logger.
 func (f *Logger) ReadDirents(max uint64) ([]byte, error) {
 	return nil, &zx.Error{Status: zx.ErrNotSupported, Text: "fdio.logger"}

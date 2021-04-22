@@ -159,8 +159,25 @@ func (d *Directory) Unlink(pathname string) error {
 		if !ok {
 			return &zx.Error{Status: zx.ErrNotSupported, Text: "io.directory.Unlink"}
 		}
-		status, err := parentdir.directoryInterface().Unlink2(context.Background(), name, io2.UnlinkOptions{})
+		status, err := parentdir.directoryInterface().Unlink(context.Background(), name, io2.UnlinkOptions{})
 		return zxStatusToError(status.Err, err, "io.directory.Unlink")
+	}()
+	return newMultiError(parent.Close(), "closeErr", err, "innerErr")
+}
+
+// Rmdir unlinks a directory at a path under this Directory.
+func (d *Directory) Rmdir(pathname string) error {
+	parent, name, err := d.openParent(pathname)
+	if err != nil {
+		return err
+	}
+	err = func() error {
+		parentdir, ok := parent.(*Directory)
+		if !ok {
+			return &zx.Error{Status: zx.ErrNotSupported, Text: "io.directory.Rmdir"}
+		}
+		status, err := parentdir.directoryInterface().Unlink(context.Background(), name, io2.UnlinkOptions{Flags: io2.UnlinkFlagsMustBeDirectory, FlagsPresent: true})
+		return zxStatusToError(status.Err, err, "io.directory.Rmdir")
 	}()
 	return newMultiError(parent.Close(), "closeErr", err, "innerErr")
 }

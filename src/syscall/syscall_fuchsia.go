@@ -225,8 +225,9 @@ func Chdir(dir string) (err error) {
 	return nil
 }
 
-func Rmdir(path string) error {
-	return Unlink(path)
+func Rmdir(p string) error {
+	dir, relp := fdioPath(path.Clean(p))
+	return dir.Rmdir(relp)
 }
 
 func Unlink(p string) error {
