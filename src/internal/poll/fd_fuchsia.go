@@ -227,8 +227,13 @@ func (fd *FD) Accept() (zxsocket.Socket, net.SocketAddress, error) {
 			}
 			break
 		}
+
+		// TODO(https://fxbug.dev/75384): Stop using the socket-generic signals
+		// once netstack starts using the new socket-specific signals.
+		const signalsIncoming = zxsocket.SignalIncoming|zxsocket.StreamSignalIncoming
+
 		// TODO: non-blocking support, pass this to the poller
-		obs, err := s.Wait(zxsocket.SignalIncoming|zx.SignalSocketPeerClosed, zx.TimensecInfinite)
+		obs, err := s.Wait(signalsIncoming|zx.SignalSocketPeerClosed, zx.TimensecInfinite)
 		if err != nil {
 			if err, ok := err.(*zx.Error); ok {
 				switch err.Status {
@@ -241,7 +246,7 @@ func (fd *FD) Accept() (zxsocket.Socket, net.SocketAddress, error) {
 		if obs&zx.SignalSocketPeerClosed != 0 {
 			return nil, net.SocketAddress{}, errClosing(fd.isFile)
 		}
-		if obs&zxsocket.SignalIncoming != 0 {
+		if obs&signalsIncoming != 0 {
 			continue
 		}
 		panic("unreachable")
