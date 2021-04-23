@@ -24,6 +24,8 @@ import (
 
 // These constants mirror those defined in fdio/private-socket.h.
 const (
+	// TODO(https://fxbug.dev/75384): Remove these socket-generic signals once
+	// we've transition to only using the stream/datagram-specific signals.
 	SignalIncoming          = zx.SignalUser0
 	SignalOutgoing          = zx.SignalUser1
 	SignalError             = zx.SignalUser2
@@ -32,6 +34,18 @@ const (
 	SignalShutdownWrite     = zx.SignalUser5
 	SignalConnectionRefused = zx.SignalUser6
 	SignalConnectionReset   = zx.SignalUser7
+
+	StreamSignalIncoming          = zx.SignalUser0
+	StreamSignalOutgoing          = zx.SignalUser1
+	StreamSignalConnected         = zx.SignalUser5
+	StreamSignalConnectionRefused = zx.SignalUser6
+	StreamSignalConnectionReset   = zx.SignalUser7
+
+	DatagramSignalIncoming      = zx.SignalUser0
+	DatagramSignalOutgoing      = zx.SignalUser1
+	DatagramSignalShutdownWrite = zx.SignalUser5
+	DatagramSignalShutdownRead  = zx.SignalUser6
+	DatagramSignalError         = zx.SignalUser7
 )
 
 var _ Socket = (*DatagramSocket)(nil)
