@@ -22,6 +22,30 @@
       },
       "revId": "b5ef5c17f2a9d7e09d6c4b6e1aa1428ab355b9b5",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b2b50b76_fb21b2d7",
+        "filename": "src/internal/poll/fd_fuchsia.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 231,
+      "author": {
+        "id": 51914
+      },
+      "writtenOn": "2021-04-26T19:27:06Z",
+      "side": 0,
+      "message": "oops i didn\u0027t mean to do this, fixed",
+      "parentUuid": "4d89461c_1b2ae5be",
+      "range": {
+        "startLine": 231,
+        "startChar": 48,
+        "endLine": 231,
+        "endChar": 70
+      },
+      "revId": "b5ef5c17f2a9d7e09d6c4b6e1aa1428ab355b9b5",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
     }
   ]
 }

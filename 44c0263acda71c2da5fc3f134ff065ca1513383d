@@ -24,6 +24,30 @@
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "da15567e_cdc58b17",
+        "filename": "src/net/ipsock_fuchsia.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 172,
+      "author": {
+        "id": 51914
+      },
+      "writtenOn": "2021-04-26T19:27:06Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c532bcb1_53628dae",
+      "range": {
+        "startLine": 170,
+        "startChar": 0,
+        "endLine": 172,
+        "endChar": 15
+      },
+      "revId": "44c0263acda71c2da5fc3f134ff065ca1513383d",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "3626dce9_5a1a4d52",
@@ -37,6 +61,24 @@
       "writtenOn": "2021-04-26T18:43:26Z",
       "side": 1,
       "message": "am I missing something? why did we skip 2,3,4?\n\n2: Error: applicable to datagram only\n3: Connected: stream only\n4: ShutdownRead: datagram only",
+      "revId": "44c0263acda71c2da5fc3f134ff065ca1513383d",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "877f7d58_d8d41a87",
+        "filename": "src/syscall/zx/zxsocket/socket.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 39,
+      "author": {
+        "id": 51914
+      },
+      "writtenOn": "2021-04-26T19:27:06Z",
+      "side": 1,
+      "message": "we didn\u0027t skip them, we moved them\n\n2,3,4 will be the newly available zircon signals\n\n2 (Error) is moved to 7\n3 (Connected) is moved to 5\n4 (ShutdownRead) is moved to 6\n\nwhat looks wrong to you?",
+      "parentUuid": "3626dce9_5a1a4d52",
       "revId": "44c0263acda71c2da5fc3f134ff065ca1513383d",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
     }
