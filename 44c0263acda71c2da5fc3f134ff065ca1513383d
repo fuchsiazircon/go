@@ -81,6 +81,24 @@
       "parentUuid": "3626dce9_5a1a4d52",
       "revId": "44c0263acda71c2da5fc3f134ff065ca1513383d",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2f6b8dce_1215ba3e",
+        "filename": "src/syscall/zx/zxsocket/socket.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 39,
+      "author": {
+        "id": 30935
+      },
+      "writtenOn": "2021-04-26T22:49:07Z",
+      "side": 1,
+      "message": "Ah, okay.",
+      "parentUuid": "877f7d58_d8d41a87",
+      "revId": "44c0263acda71c2da5fc3f134ff065ca1513383d",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
     }
   ]
 }
