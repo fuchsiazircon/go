@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4d89461c_1b2ae5be",
+        "filename": "src/internal/poll/fd_fuchsia.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 231,
+      "author": {
+        "id": 30935
+      },
+      "writtenOn": "2021-04-26T18:43:26Z",
+      "side": 0,
+      "message": "why did we drop this? this will now deadlock if the socket is closed\n\nditto in ipsock_fuchsia.go",
+      "range": {
+        "startLine": 231,
+        "startChar": 48,
+        "endLine": 231,
+        "endChar": 70
+      },
+      "revId": "b5ef5c17f2a9d7e09d6c4b6e1aa1428ab355b9b5",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    }
+  ]
+}

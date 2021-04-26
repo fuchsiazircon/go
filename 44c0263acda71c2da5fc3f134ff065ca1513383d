@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c532bcb1_53628dae",
+        "filename": "src/net/ipsock_fuchsia.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 172,
+      "author": {
+        "id": 30935
+      },
+      "writtenOn": "2021-04-26T18:43:26Z",
+      "side": 1,
+      "message": "this TODO isn\u0027t right; we should start looking for only the datagram signals as soon as netstack is setting them (i.e. we don\u0027t need to wait for netstack to stop setting the old)\n\nsame for fd_fuchsia",
+      "range": {
+        "startLine": 170,
+        "startChar": 0,
+        "endLine": 172,
+        "endChar": 15
+      },
+      "revId": "44c0263acda71c2da5fc3f134ff065ca1513383d",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3626dce9_5a1a4d52",
+        "filename": "src/syscall/zx/zxsocket/socket.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 39,
+      "author": {
+        "id": 30935
+      },
+      "writtenOn": "2021-04-26T18:43:26Z",
+      "side": 1,
+      "message": "am I missing something? why did we skip 2,3,4?\n\n2: Error: applicable to datagram only\n3: Connected: stream only\n4: ShutdownRead: datagram only",
+      "revId": "44c0263acda71c2da5fc3f134ff065ca1513383d",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    }
+  ]
+}
