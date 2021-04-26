@@ -16,6 +16,24 @@
       "message": "It\u0027s a bit odd that we\u0027re adding these here with no other changes. Have you audited where these signals are used on the application side (i.e. a Go program that interacts with the network) and confirmed that we don\u0027t need to make updates there?",
       "revId": "cc6b5910438ef6f9055cbcfa0e2b7aa6980fc00e",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "21e26260_60d69d4e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 51914
+      },
+      "writtenOn": "2021-04-26T18:38:59Z",
+      "side": 1,
+      "message": "good point\n\ni\u0027ve done some grepping* across every repo in fuchsia, and besides \nfuchsia_posix_socket.go, i only found references to these signals in\n\nthird_party/go/src/internal/poll/fd_fuchsia.go\nthird_party/go/src/syscall/zx/zxsocket/socket.go\n\ni\u0027ve added the new signals there + a TODO\n\nare there external repo i need to check as well?",
+      "parentUuid": "1d859a62_354738c1",
+      "revId": "cc6b5910438ef6f9055cbcfa0e2b7aa6980fc00e",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
     }
   ]
 }
