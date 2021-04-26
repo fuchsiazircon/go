@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1d859a62_354738c1",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 30935
+      },
+      "writtenOn": "2021-04-26T17:17:00Z",
+      "side": 1,
+      "message": "It\u0027s a bit odd that we\u0027re adding these here with no other changes. Have you audited where these signals are used on the application side (i.e. a Go program that interacts with the network) and confirmed that we don\u0027t need to make updates there?",
+      "revId": "cc6b5910438ef6f9055cbcfa0e2b7aa6980fc00e",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    }
+  ]
+}
