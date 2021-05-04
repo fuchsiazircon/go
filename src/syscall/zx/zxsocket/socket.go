@@ -35,17 +35,21 @@ const (
 	SignalConnectionRefused = zx.SignalUser6
 	SignalConnectionReset   = zx.SignalUser7
 
-	StreamSignalIncoming          = zx.SignalUser0
-	StreamSignalOutgoing          = zx.SignalUser1
-	StreamSignalConnected         = zx.SignalUser5
-	StreamSignalConnectionRefused = zx.SignalUser6
-	StreamSignalConnectionReset   = zx.SignalUser7
+	SignalStreamIncoming  = zx.SignalUser0
+	SignalStreamConnected = zx.SignalUser3
 
-	DatagramSignalIncoming      = zx.SignalUser0
-	DatagramSignalOutgoing      = zx.SignalUser1
-	DatagramSignalShutdownWrite = zx.SignalUser5
-	DatagramSignalShutdownRead  = zx.SignalUser6
-	DatagramSignalError         = zx.SignalUser7
+	SignalDatagramIncoming      = zx.SignalUser0
+	SignalDatagramOutgoing      = zx.SignalUser1
+	SignalDatagramError         = zx.SignalUser2
+	SignalDatagramShutdownRead  = zx.SignalUser4
+	SignalDatagramShutdownWrite = zx.SignalUser5
+
+	// TODO(https://fxbug.dev/75717): Remove after ABI transition.
+	SignalStreamConnectionRefused = zx.SignalUser6
+	SignalStreamConnectionReset   = zx.SignalUser7
+
+	// TODO(https://fxbug.dev/76279): Remove after ABI transition.
+	SignalStreamOutgoing = zx.SignalUser1
 )
 
 var _ Socket = (*DatagramSocket)(nil)
@@ -338,14 +342,16 @@ func (s *DatagramSocket) recvMsg(dataLen uint32) (net.SocketAddress, []byte, err
 				return net.SocketAddress{}, nil, err
 			}
 
-			obs, err := zxwait.Wait(s.event, SignalIncoming|SignalShutdownRead|zx.SignalEpairPeerClosed, zx.TimensecInfinite)
+			// TODO(https://fxbug.dev/75384): Stop using the socket-generic signals
+			// once netstack starts using the new socket-specific signals.
+			obs, err := zxwait.Wait(s.event, SignalDatagramIncoming|SignalDatagramShutdownRead|zx.SignalEpairPeerClosed, zx.TimensecInfinite)
 			if err != nil {
 				return net.SocketAddress{}, nil, err
 			}
-			if obs&SignalIncoming != 0 {
+			if obs&SignalDatagramIncoming != 0 {
 				continue
 			}
-			if obs&(SignalShutdownRead|zx.SignalEpairPeerClosed) != 0 {
+			if obs&(SignalDatagramShutdownRead|zx.SignalEpairPeerClosed) != 0 {
 				return net.SocketAddress{}, nil, &zx.Error{Status: zx.ErrPeerClosed, Text: "zxsocket.DatagramSocket.RecvMsg"}
 			}
 			panic("unreachable")
