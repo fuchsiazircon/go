@@ -166,19 +166,14 @@ func dialFuchsia(_ context.Context, netName string, laddr, raddr sockaddr) (*net
 		for i := 0; i < 2; i++ {
 			err = fd.sock.Connect(addr)
 			if sock, ok := fd.sock.(*zxsocket.StreamSocket); ok && err == syscall.EINPROGRESS {
-
-				// TODO(https://fxbug.dev/75384): Stop using the socket-generic signals
-				// once netstack starts using the new socket-specific signals.
-				const signalsOutgoing = zxsocket.SignalOutgoing|zxsocket.StreamSignalOutgoing
-
-				obs, err := sock.Wait(signalsOutgoing|zx.SignalSocketPeerClosed, zx.TimensecInfinite)
+				obs, err := sock.Wait(zxsocket.SignalOutgoing|zx.SignalSocketPeerClosed, zx.TimensecInfinite)
 				if err != nil {
 					return nil, err
 				}
 				switch {
 				case obs&zx.SignalSocketPeerClosed != 0:
 					return nil, &zx.Error{Status: zx.ErrPeerClosed, Text: "zxsocket"}
-				case obs&signalsOutgoing != 0:
+				case obs&zxsocket.SignalOutgoing != 0:
 					// Call connect again to learn the result.
 					continue
 				default:

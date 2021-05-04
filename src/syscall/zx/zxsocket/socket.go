@@ -24,10 +24,11 @@ import (
 
 // These constants mirror those defined in fdio/private-socket.h.
 const (
-	// TODO(https://fxbug.dev/75384): Remove these socket-generic signals once
-	// we've transitioned to only using the stream/datagram-specific signals.
-	SignalIncoming          = zx.SignalUser0
-	SignalOutgoing          = zx.SignalUser1
+	SignalIncoming = zx.SignalUser0
+	SignalOutgoing = zx.SignalUser1
+
+	// TODO(https://fxbug.dev/75384): Remove these signals once we've transitioned
+	// to only using the stream/datagram-specific signals.
 	SignalError             = zx.SignalUser2
 	SignalConnected         = zx.SignalUser3
 	SignalShutdownRead      = zx.SignalUser4
@@ -35,17 +36,13 @@ const (
 	SignalConnectionRefused = zx.SignalUser6
 	SignalConnectionReset   = zx.SignalUser7
 
-	StreamSignalIncoming          = zx.SignalUser0
-	StreamSignalOutgoing          = zx.SignalUser1
-	StreamSignalConnected         = zx.SignalUser5
-	StreamSignalConnectionRefused = zx.SignalUser6
-	StreamSignalConnectionReset   = zx.SignalUser7
+	SignalStreamConnected         = zx.SignalUser5
+	SignalStreamConnectionRefused = zx.SignalUser6
+	SignalStreamConnectionReset   = zx.SignalUser7
 
-	DatagramSignalIncoming      = zx.SignalUser0
-	DatagramSignalOutgoing      = zx.SignalUser1
-	DatagramSignalShutdownWrite = zx.SignalUser5
-	DatagramSignalShutdownRead  = zx.SignalUser6
-	DatagramSignalError         = zx.SignalUser7
+	SignalDatagramShutdownWrite = zx.SignalUser5
+	SignalDatagramShutdownRead  = zx.SignalUser6
+	SignalDatagramError         = zx.SignalUser7
 )
 
 var _ Socket = (*DatagramSocket)(nil)
@@ -338,14 +335,17 @@ func (s *DatagramSocket) recvMsg(dataLen uint32) (net.SocketAddress, []byte, err
 				return net.SocketAddress{}, nil, err
 			}
 
-			obs, err := zxwait.Wait(s.event, SignalIncoming|SignalShutdownRead|zx.SignalEpairPeerClosed, zx.TimensecInfinite)
+			// TODO(https://fxbug.dev/75384): Stop using the socket-generic signals
+			// once netstack starts using the new socket-specific signals.
+			const signalsShutdownRead = SignalShutdownRead | SignalDatagramShutdownRead
+			obs, err := zxwait.Wait(s.event, SignalIncoming|signalsShutdownRead|zx.SignalEpairPeerClosed, zx.TimensecInfinite)
 			if err != nil {
 				return net.SocketAddress{}, nil, err
 			}
 			if obs&SignalIncoming != 0 {
 				continue
 			}
-			if obs&(SignalShutdownRead|zx.SignalEpairPeerClosed) != 0 {
+			if obs&(signalsShutdownRead|zx.SignalEpairPeerClosed) != 0 {
 				return net.SocketAddress{}, nil, &zx.Error{Status: zx.ErrPeerClosed, Text: "zxsocket.DatagramSocket.RecvMsg"}
 			}
 			panic("unreachable")
