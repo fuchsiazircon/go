@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1f38e26f_048bc550",
+        "filename": "src/syscall/zx/zxsocket/socket.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 43888
+      },
+      "writtenOn": "2021-05-05T00:40:34Z",
+      "side": 1,
+      "message": "nit: Can we remove this comment ? I think the name of these signals indicate they are generic already. The way these are interpreted is specific to socket types, not sure we want to say they have the same \"meaning\".",
+      "range": {
+        "startLine": 27,
+        "startChar": 0,
+        "endLine": 28,
+        "endChar": 21
+      },
+      "revId": "8962b1b271f78869b4d25d14aa2763028f326ed3",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    }
+  ]
+}
