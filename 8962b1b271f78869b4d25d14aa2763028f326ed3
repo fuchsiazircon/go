@@ -22,6 +22,30 @@
       },
       "revId": "8962b1b271f78869b4d25d14aa2763028f326ed3",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8e203448_d5696c4b",
+        "filename": "src/syscall/zx/zxsocket/socket.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 51914
+      },
+      "writtenOn": "2021-05-05T02:53:35Z",
+      "side": 1,
+      "message": "done",
+      "parentUuid": "1f38e26f_048bc550",
+      "range": {
+        "startLine": 27,
+        "startChar": 0,
+        "endLine": 28,
+        "endChar": 21
+      },
+      "revId": "8962b1b271f78869b4d25d14aa2763028f326ed3",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
     }
   ]
 }

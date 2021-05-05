@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2e4633ca_0474f1cf",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 51914
+      },
+      "writtenOn": "2021-05-05T02:53:35Z",
+      "side": 1,
+      "message": "Mithun, I added extra updates in this change.\n\ni\u0027ve renamed signal constant names so that they match the new naming you suggested in https://fxrev.dev/516149\n\nin the previous change, I forgot to use the new SignalDatagramShutdownRead in zxsocket.go, where ShutdownRead is used.\n\nThis needs to be reviewed again. Thanks!",
+      "revId": "af93432e8ac76f2e3e1a9b8bc3f9b07a921b55ca",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    }
+  ]
+}
