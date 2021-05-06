@@ -16,51 +16,6 @@ import (
 	fuchsianetname "syscall/zx/net/name"
 )
 
-var _ _bindings.Enum = PresenceStatus(0)
-
-type PresenceStatus uint32
-
-const (
-
-	// The interface is added.
-	PresenceStatusAdded PresenceStatus = 1
-
-	// The interface is removed.
-	PresenceStatusRemoved PresenceStatus = 2
-)
-
-func (_ PresenceStatus) I_EnumValues() []PresenceStatus {
-	return []PresenceStatus{
-		PresenceStatusAdded,
-		PresenceStatusRemoved,
-	}
-}
-
-func (_ PresenceStatus) I_EnumIsStrict() bool {
-	return true
-}
-
-func (x PresenceStatus) IsUnknown() bool {
-	switch x {
-	case 1:
-		return true
-	case 2:
-		return true
-	default:
-		return false
-	}
-}
-
-func (x PresenceStatus) String() string {
-	switch x {
-	case 1:
-		return "Added"
-	case 2:
-		return "Removed"
-	}
-	return "Unknown"
-}
-
 var _ _bindings.Enum = PhysicalStatus(0)
 
 type PhysicalStatus uint32
@@ -422,20 +377,6 @@ func (msg *ForwardingEntry) Marshaler() _bindings.Marshaler {
 	return _mForwardingEntry
 }
 
-type InterfaceStatusChange struct {
-	_ struct{} `fidl:"s" fidl_size_v1:"32" fidl_alignment_v1:"8"`
-	// The opaque identifier of the device that had its status change.
-	Id uint64 `fidl_offset_v1:"0"`
-	// The new status.
-	Status InterfaceStatus `fidl_offset_v1:"8"`
-}
-
-var _mInterfaceStatusChange = _bindings.CreateLazyMarshaler(InterfaceStatusChange{})
-
-func (msg *InterfaceStatusChange) Marshaler() _bindings.Marshaler {
-	return _mInterfaceStatusChange
-}
-
 // An Ethernet device.
 // The provided `network_device` is expected to support `Ethernet` frames.
 // Its MAC address and MAC filtering is controlled by the provided `mac` channel.
@@ -752,17 +693,6 @@ var _mstackWithCtxGetDnsServerWatcherRequest = _bindings.CreateLazyMarshaler(sta
 
 func (msg *stackWithCtxGetDnsServerWatcherRequest) Marshaler() _bindings.Marshaler {
 	return _mstackWithCtxGetDnsServerWatcherRequest
-}
-
-type stackWithCtxOnInterfaceStatusChangeResponse struct {
-	_    struct{}              `fidl:"s" fidl_size_v1:"32" fidl_alignment_v1:"8"`
-	Info InterfaceStatusChange `fidl_offset_v1:"0"`
-}
-
-var _mstackWithCtxOnInterfaceStatusChangeResponse = _bindings.CreateLazyMarshaler(stackWithCtxOnInterfaceStatusChangeResponse{})
-
-func (msg *stackWithCtxOnInterfaceStatusChangeResponse) Marshaler() _bindings.Marshaler {
-	return _mstackWithCtxOnInterfaceStatusChangeResponse
 }
 
 type logWithCtxSetLogLevelRequest struct {
@@ -1526,79 +1456,6 @@ func LogSetLogLevelResultWithErr(err Error) LogSetLogLevelResult {
 	return _u
 }
 
-type I_interfaceStatusTag uint64
-
-const (
-	InterfaceStatusPresence       = 1 // 0x00000001
-	InterfaceStatusPhysical       = 2 // 0x00000002
-	InterfaceStatusAdministrative = 3 // 0x00000003
-)
-
-type InterfaceStatus struct {
-	I_interfaceStatusTag `fidl:"x!" fidl_size_v1:"24" fidl_alignment_v1:"8" fidl_resource:"false"`
-	Presence             PresenceStatus       `fidl_ordinal:"1"`
-	Physical             PhysicalStatus       `fidl_ordinal:"2"`
-	Administrative       AdministrativeStatus `fidl_ordinal:"3"`
-}
-
-func (_m *InterfaceStatus) reset() {
-	switch _m.I_interfaceStatusTag {
-	case 1:
-		var _zeroed PresenceStatus
-		_m.Presence = _zeroed
-	case 2:
-		var _zeroed PhysicalStatus
-		_m.Physical = _zeroed
-	case 3:
-		var _zeroed AdministrativeStatus
-		_m.Administrative = _zeroed
-	}
-}
-
-func (_m *InterfaceStatus) Which() I_interfaceStatusTag {
-	return _m.I_interfaceStatusTag
-}
-
-func (_m *InterfaceStatus) Ordinal() uint64 {
-	return uint64(_m.I_interfaceStatusTag)
-}
-
-func (_m *InterfaceStatus) SetPresence(presence PresenceStatus) {
-	_m.reset()
-	_m.I_interfaceStatusTag = InterfaceStatusPresence
-	_m.Presence = presence
-}
-
-func InterfaceStatusWithPresence(presence PresenceStatus) InterfaceStatus {
-	var _u InterfaceStatus
-	_u.SetPresence(presence)
-	return _u
-}
-
-func (_m *InterfaceStatus) SetPhysical(physical PhysicalStatus) {
-	_m.reset()
-	_m.I_interfaceStatusTag = InterfaceStatusPhysical
-	_m.Physical = physical
-}
-
-func InterfaceStatusWithPhysical(physical PhysicalStatus) InterfaceStatus {
-	var _u InterfaceStatus
-	_u.SetPhysical(physical)
-	return _u
-}
-
-func (_m *InterfaceStatus) SetAdministrative(administrative AdministrativeStatus) {
-	_m.reset()
-	_m.I_interfaceStatusTag = InterfaceStatusAdministrative
-	_m.Administrative = administrative
-}
-
-func InterfaceStatusWithAdministrative(administrative AdministrativeStatus) InterfaceStatus {
-	var _u InterfaceStatus
-	_u.SetAdministrative(administrative)
-	return _u
-}
-
 type I_forwardingDestinationTag uint64
 
 const (
@@ -1817,24 +1674,23 @@ func (u *InterfaceConfig) GetUnknownData() map[uint64]_bindings.UnknownData {
 }
 
 const (
-	StackAddEthernetInterfaceOrdinal    uint64 = 0x5f5733e9cf647a5b
-	StackAddInterfaceOrdinal            uint64 = 0x16c731272a79a2c9
-	StackDelEthernetInterfaceOrdinal    uint64 = 0x1e7f3b1fe503a8eb
-	StackListInterfacesOrdinal          uint64 = 0x7858623a6d268864
-	StackGetInterfaceInfoOrdinal        uint64 = 0x55567267dd660333
-	StackEnableInterfaceOrdinal         uint64 = 0x2723e7e9dabca8f2
-	StackDisableInterfaceOrdinal        uint64 = 0x1703c5cf0b2f4d87
-	StackAddInterfaceAddressOrdinal     uint64 = 0x6c21cb598c262ea3
-	StackDelInterfaceAddressOrdinal     uint64 = 0x73159e96f5537eed
-	StackGetForwardingTableOrdinal      uint64 = 0x6df035986328d2ef
-	StackAddForwardingEntryOrdinal      uint64 = 0x5fe2020877107909
-	StackDelForwardingEntryOrdinal      uint64 = 0x560f3944c4cb51bd
-	StackEnablePacketFilterOrdinal      uint64 = 0x1fbd56c90ca0b19d
-	StackDisablePacketFilterOrdinal     uint64 = 0x40743d436c82c863
-	StackEnableIpForwardingOrdinal      uint64 = 0x28e1915a9b177e6c
-	StackDisableIpForwardingOrdinal     uint64 = 0x477f3f3bb42cf1f4
-	StackGetDnsServerWatcherOrdinal     uint64 = 0x14cf0817fc2cf386
-	StackOnInterfaceStatusChangeOrdinal uint64 = 0x6b4da146f5d921fe
+	StackAddEthernetInterfaceOrdinal uint64 = 0x5f5733e9cf647a5b
+	StackAddInterfaceOrdinal         uint64 = 0x16c731272a79a2c9
+	StackDelEthernetInterfaceOrdinal uint64 = 0x1e7f3b1fe503a8eb
+	StackListInterfacesOrdinal       uint64 = 0x7858623a6d268864
+	StackGetInterfaceInfoOrdinal     uint64 = 0x55567267dd660333
+	StackEnableInterfaceOrdinal      uint64 = 0x2723e7e9dabca8f2
+	StackDisableInterfaceOrdinal     uint64 = 0x1703c5cf0b2f4d87
+	StackAddInterfaceAddressOrdinal  uint64 = 0x6c21cb598c262ea3
+	StackDelInterfaceAddressOrdinal  uint64 = 0x73159e96f5537eed
+	StackGetForwardingTableOrdinal   uint64 = 0x6df035986328d2ef
+	StackAddForwardingEntryOrdinal   uint64 = 0x5fe2020877107909
+	StackDelForwardingEntryOrdinal   uint64 = 0x560f3944c4cb51bd
+	StackEnablePacketFilterOrdinal   uint64 = 0x1fbd56c90ca0b19d
+	StackDisablePacketFilterOrdinal  uint64 = 0x40743d436c82c863
+	StackEnableIpForwardingOrdinal   uint64 = 0x28e1915a9b177e6c
+	StackDisableIpForwardingOrdinal  uint64 = 0x477f3f3bb42cf1f4
+	StackGetDnsServerWatcherOrdinal  uint64 = 0x14cf0817fc2cf386
 )
 
 type StackWithCtxInterface _bindings.ChannelProxy
@@ -2013,13 +1869,6 @@ func (p *StackWithCtxInterface) GetDnsServerWatcher(ctx_ _bindings.Context, watc
 	return err_
 }
 
-// A status change event is triggered whenever an interface's status changes.
-func (p *StackWithCtxInterface) ExpectOnInterfaceStatusChange(ctx_ _bindings.Context) (InterfaceStatusChange, error) {
-	resp_ := &stackWithCtxOnInterfaceStatusChangeResponse{}
-	err_ := ((*_bindings.ChannelProxy)(p)).Recv(StackOnInterfaceStatusChangeOrdinal, resp_)
-	return resp_.Info, err_
-}
-
 type StackWithCtx interface {
 	// Add an Ethernet interface to the network stack. On success, returns the identifier assigned
 	// by the stack for use in subsequent calls.
@@ -2064,7 +1913,6 @@ type StackWithCtx interface {
 	DisableIpForwarding(ctx_ _bindings.Context) error
 	// Get a [`fuchsia.net.name/DnsServerWatcher`].
 	GetDnsServerWatcher(ctx_ _bindings.Context, watcher fuchsianetname.DnsServerWatcherWithCtxInterfaceRequest) error
-	// A status change event is triggered whenever an interface's status changes.
 }
 
 type StackWithCtxTransitionalBase struct{}
@@ -2280,13 +2128,6 @@ func (s_ *StackWithCtxStub) Dispatch(args_ _bindings.DispatchArgs) (_bindings.Me
 }
 
 type StackEventProxy _bindings.ChannelProxy
-
-func (p *StackEventProxy) OnInterfaceStatusChange(info InterfaceStatusChange) error {
-	event_ := &stackWithCtxOnInterfaceStatusChangeResponse{
-		Info: info,
-	}
-	return ((*_bindings.ChannelProxy)(p)).Send(StackOnInterfaceStatusChangeOrdinal, event_)
-}
 
 const (
 	LogSetLogLevelOrdinal   uint64 = 0x5fea0a401ca44550
