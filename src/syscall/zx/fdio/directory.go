@@ -140,8 +140,14 @@ func (d *Directory) Rename(oldpath, newpath string) error {
 			if err != nil {
 				return err
 			}
-			status, err := olddir.directoryInterface().Rename(context.Background(), oldname, token, newname)
-			return zxStatusToError(status, err, "io.directory.Rename")
+			status, err := olddir.directoryInterface().Rename2(
+				context.Background(), oldname, zx.Event(token), newname)
+			if err != nil {
+				return err
+			} else if status.Which() == io.DirectoryRename2ResultErr {
+				return zxStatusToError(status.Err, nil, "io.directory.Rename")
+			}
+			return nil
 		}()
 		return newMultiError(newf.Close(), "newCloseErr", err, "innerErr")
 	}()

@@ -18,31 +18,23 @@ const (
 	MaxDirectoryBatchSize uint64 = 8192
 	// The maximum I/O size that is allowed for read/write operations using
 	// byte vectors.
-	MaxTransferSize uint64 = 8192
+	MaxTransferSize uint64           = 8192
+	CloseAll        InotifyWatchMask = 24
+	Move            InotifyWatchMask = 192
 	// The maximum length, in bytes, of a single filesystem component.
 	MaxNameLength uint64 = 255
 	// The maximum length, in bytes, of a filesystem path.
 	MaxPathLength uint64 = 4095
-	// Right Aliases - Useful constants for commonly used collections of
-	// rights. Currently FIDL doesn't support expressions on assignment so
-	// these cannot be defined. They are left here as documentation.
 	// Alias for directory permission alias r*
-	// CONNECT | ENUMERATE | TRAVERSE | READ_BYTES | GET_ATTRIBUTES
-	RStarDir uint64 = 211
+	RStarDir Operations = 211
 	// Alias for directory permission alias rw*
-	// CONNECT | ENUMERATE | TRAVERSE | READ_BYTES | WRITE_BYTES |
-	// MODIFY_DIRECTORY | GET_ATTRIBUTES | UPDATE_ATTRIBUTES
-	RwStarDir uint64 = 503
+	RwStarDir Operations = 503
 	// Alias for directory permission alias rx*
-	// CONNECT | ENUMERATE | TRAVERSE | READ_BYTES | GET_ATTRIBUTES | EXECUTE
-	RxStarDir uint64 = 219
+	RxStarDir Operations = 219
 	// Alias for directory permission alias w*
-	// CONNECT | ENUMERATE | TRAVERSE | WRITE_BYTES | MODIFY_DIRECTORY |
-	// UPDATE_ATTRIBUTES
-	WStarDir uint64 = 485
+	WStarDir Operations = 485
 	// Alias for directory permission alias x*
-	// CONNECT | ENUMERATE | TRAVERSE | EXECUTE
-	XStarDir uint64 = 201
+	XStarDir Operations = 201
 )
 
 var _ _bindings.Enum = RightsResolution(0)
@@ -231,182 +223,6 @@ func (x SeekOrigin) String() string {
 		return "Current"
 	case 2:
 		return "End"
-	}
-	return "Unknown"
-}
-
-var _ _bindings.Enum = InotifyWatchMask(0)
-
-// Used by InotifyAddWatch to indicate the server the events to be watched on.
-// Also used by [`fuchsia.io2/Node.Inotify`] to indicate the types of events
-// that occured on server side, to be notified to clients. See InotifyEvent.
-type InotifyWatchMask uint32
-
-const (
-	InotifyWatchMaskAccess       InotifyWatchMask = 1
-	InotifyWatchMaskModify       InotifyWatchMask = 2
-	InotifyWatchMaskAttrib       InotifyWatchMask = 4
-	InotifyWatchMaskCloseWrite   InotifyWatchMask = 8
-	InotifyWatchMaskCloseNowrite InotifyWatchMask = 16
-	InotifyWatchMaskOpen         InotifyWatchMask = 32
-	InotifyWatchMaskMovedFrom    InotifyWatchMask = 64
-	InotifyWatchMaskMovedTo      InotifyWatchMask = 128
-	InotifyWatchMaskCreate       InotifyWatchMask = 256
-	InotifyWatchMaskDelete       InotifyWatchMask = 512
-	InotifyWatchMaskDeleteSelf   InotifyWatchMask = 1024
-	InotifyWatchMaskMoveSelf     InotifyWatchMask = 2048
-	InotifyWatchMaskUnmount      InotifyWatchMask = 8192
-	InotifyWatchMaskQOverflow    InotifyWatchMask = 16384
-	InotifyWatchMaskIgnored      InotifyWatchMask = 32768
-	InotifyWatchMaskClose        InotifyWatchMask = 24
-	InotifyWatchMaskMove         InotifyWatchMask = 192
-	InotifyWatchMaskOnlydir      InotifyWatchMask = 16777216
-	InotifyWatchMaskDontFollow   InotifyWatchMask = 33554432
-	InotifyWatchMaskExclUnlink   InotifyWatchMask = 67108864
-	InotifyWatchMaskMaskCreate   InotifyWatchMask = 268435456
-	InotifyWatchMaskMaskAdd      InotifyWatchMask = 536870912
-	InotifyWatchMaskIsdirectory  InotifyWatchMask = 1073741824
-	InotifyWatchMaskOneshot      InotifyWatchMask = 2147483648
-)
-
-func (_ InotifyWatchMask) I_EnumValues() []InotifyWatchMask {
-	return []InotifyWatchMask{
-		InotifyWatchMaskAccess,
-		InotifyWatchMaskModify,
-		InotifyWatchMaskAttrib,
-		InotifyWatchMaskCloseWrite,
-		InotifyWatchMaskCloseNowrite,
-		InotifyWatchMaskOpen,
-		InotifyWatchMaskMovedFrom,
-		InotifyWatchMaskMovedTo,
-		InotifyWatchMaskCreate,
-		InotifyWatchMaskDelete,
-		InotifyWatchMaskDeleteSelf,
-		InotifyWatchMaskMoveSelf,
-		InotifyWatchMaskUnmount,
-		InotifyWatchMaskQOverflow,
-		InotifyWatchMaskIgnored,
-		InotifyWatchMaskClose,
-		InotifyWatchMaskMove,
-		InotifyWatchMaskOnlydir,
-		InotifyWatchMaskDontFollow,
-		InotifyWatchMaskExclUnlink,
-		InotifyWatchMaskMaskCreate,
-		InotifyWatchMaskMaskAdd,
-		InotifyWatchMaskIsdirectory,
-		InotifyWatchMaskOneshot,
-	}
-}
-
-func (_ InotifyWatchMask) I_EnumIsStrict() bool {
-	return true
-}
-
-func (x InotifyWatchMask) IsUnknown() bool {
-	switch x {
-	case 1:
-		return true
-	case 2:
-		return true
-	case 4:
-		return true
-	case 8:
-		return true
-	case 16:
-		return true
-	case 32:
-		return true
-	case 64:
-		return true
-	case 128:
-		return true
-	case 256:
-		return true
-	case 512:
-		return true
-	case 1024:
-		return true
-	case 2048:
-		return true
-	case 8192:
-		return true
-	case 16384:
-		return true
-	case 32768:
-		return true
-	case 24:
-		return true
-	case 192:
-		return true
-	case 16777216:
-		return true
-	case 33554432:
-		return true
-	case 67108864:
-		return true
-	case 268435456:
-		return true
-	case 536870912:
-		return true
-	case 1073741824:
-		return true
-	case 2147483648:
-		return true
-	default:
-		return false
-	}
-}
-
-func (x InotifyWatchMask) String() string {
-	switch x {
-	case 1:
-		return "Access"
-	case 2:
-		return "Modify"
-	case 4:
-		return "Attrib"
-	case 8:
-		return "CloseWrite"
-	case 16:
-		return "CloseNowrite"
-	case 32:
-		return "Open"
-	case 64:
-		return "MovedFrom"
-	case 128:
-		return "MovedTo"
-	case 256:
-		return "Create"
-	case 512:
-		return "Delete"
-	case 1024:
-		return "DeleteSelf"
-	case 2048:
-		return "MoveSelf"
-	case 8192:
-		return "Unmount"
-	case 16384:
-		return "QOverflow"
-	case 32768:
-		return "Ignored"
-	case 24:
-		return "Close"
-	case 192:
-		return "Move"
-	case 16777216:
-		return "Onlydir"
-	case 33554432:
-		return "DontFollow"
-	case 67108864:
-		return "ExclUnlink"
-	case 268435456:
-		return "MaskCreate"
-	case 536870912:
-		return "MaskAdd"
-	case 1073741824:
-		return "Isdirectory"
-	case 2147483648:
-		return "Oneshot"
 	}
 	return "Unknown"
 }
@@ -938,6 +754,119 @@ func (x FileSignal) String() string {
 		return "Readable"
 	case 33554432:
 		return "Writable"
+	}
+	return "Unknown"
+}
+
+var _ _bindings.Bits = InotifyWatchMask(0)
+
+// Used by InotifyAddWatch to indicate the server the events to be watched on.
+// Also used by [`fuchsia.io2/Node.Inotify`] to indicate the types of events
+// that occured on server side, to be notified to clients. See InotifyEvent.
+type InotifyWatchMask uint32
+
+const (
+	InotifyWatchMaskAccess       InotifyWatchMask = 1
+	InotifyWatchMaskModify       InotifyWatchMask = 2
+	InotifyWatchMaskAttrib       InotifyWatchMask = 4
+	InotifyWatchMaskCloseWrite   InotifyWatchMask = 8
+	InotifyWatchMaskCloseNowrite InotifyWatchMask = 16
+	InotifyWatchMaskOpen         InotifyWatchMask = 32
+	InotifyWatchMaskMovedFrom    InotifyWatchMask = 64
+	InotifyWatchMaskMovedTo      InotifyWatchMask = 128
+	InotifyWatchMaskCreate       InotifyWatchMask = 256
+	InotifyWatchMaskDelete       InotifyWatchMask = 512
+	InotifyWatchMaskDeleteSelf   InotifyWatchMask = 1024
+	InotifyWatchMaskMoveSelf     InotifyWatchMask = 2048
+	InotifyWatchMaskUnmount      InotifyWatchMask = 8192
+	InotifyWatchMaskQOverflow    InotifyWatchMask = 16384
+	InotifyWatchMaskIgnored      InotifyWatchMask = 32768
+	InotifyWatchMaskOnlydir      InotifyWatchMask = 16777216
+	InotifyWatchMaskDontFollow   InotifyWatchMask = 33554432
+	InotifyWatchMaskExclUnlink   InotifyWatchMask = 67108864
+	InotifyWatchMaskMaskCreate   InotifyWatchMask = 268435456
+	InotifyWatchMaskMaskAdd      InotifyWatchMask = 536870912
+	InotifyWatchMaskIsdirectory  InotifyWatchMask = 1073741824
+	InotifyWatchMaskOneshot      InotifyWatchMask = 2147483648
+	InotifyWatchMask_Mask        InotifyWatchMask = 4144033791
+)
+
+func (_ InotifyWatchMask) I_BitsMask() InotifyWatchMask {
+	return InotifyWatchMask_Mask
+}
+
+func (_ InotifyWatchMask) I_BitsIsStrict() bool {
+	return true
+}
+
+func (x InotifyWatchMask) HasUnknownBits() bool {
+	return x.GetUnknownBits() != 0
+}
+
+func (x InotifyWatchMask) GetUnknownBits() uint64 {
+	return uint64(^InotifyWatchMask_Mask & x)
+}
+
+func (x InotifyWatchMask) InvertBits() InotifyWatchMask {
+	return InotifyWatchMask_Mask & ^x
+}
+
+// HasBits validates that all flipped bits in the mask are set.
+func (x InotifyWatchMask) HasBits(mask InotifyWatchMask) bool {
+	return mask|x == x
+}
+
+// ClearBits ensures all flipped bits in the mask are unset.
+func (x InotifyWatchMask) ClearBits(mask InotifyWatchMask) InotifyWatchMask {
+	return ^mask & x
+}
+
+func (x InotifyWatchMask) String() string {
+	switch x {
+	case 1:
+		return "Access"
+	case 2:
+		return "Modify"
+	case 4:
+		return "Attrib"
+	case 8:
+		return "CloseWrite"
+	case 16:
+		return "CloseNowrite"
+	case 32:
+		return "Open"
+	case 64:
+		return "MovedFrom"
+	case 128:
+		return "MovedTo"
+	case 256:
+		return "Create"
+	case 512:
+		return "Delete"
+	case 1024:
+		return "DeleteSelf"
+	case 2048:
+		return "MoveSelf"
+	case 8192:
+		return "Unmount"
+	case 16384:
+		return "QOverflow"
+	case 32768:
+		return "Ignored"
+	case 16777216:
+		return "Onlydir"
+	case 33554432:
+		return "DontFollow"
+	case 67108864:
+		return "ExclUnlink"
+	case 268435456:
+		return "MaskCreate"
+	case 536870912:
+		return "MaskAdd"
+	case 1073741824:
+		return "Isdirectory"
+	case 2147483648:
+		return "Oneshot"
 	}
 	return "Unknown"
 }
@@ -1786,28 +1715,6 @@ func (msg *directoryWatcherWithCtxGetNextResponse) Marshaler() _bindings.Marshal
 	return _mdirectoryWatcherWithCtxGetNextResponse
 }
 
-type fileWithCtxAdvisoryLockRequest struct {
-	_       struct{}            `fidl:"s" fidl_size_v1:"16" fidl_alignment_v1:"8"`
-	Request AdvisoryLockRequest `fidl_offset_v1:"0"`
-}
-
-var _mfileWithCtxAdvisoryLockRequest = _bindings.CreateLazyMarshaler(fileWithCtxAdvisoryLockRequest{})
-
-func (msg *fileWithCtxAdvisoryLockRequest) Marshaler() _bindings.Marshaler {
-	return _mfileWithCtxAdvisoryLockRequest
-}
-
-type fileWithCtxAdvisoryLockResponse struct {
-	_      struct{}                          `fidl:"s" fidl_size_v1:"24" fidl_alignment_v1:"8"`
-	Result AdvisoryLockingAdvisoryLockResult `fidl_offset_v1:"0"`
-}
-
-var _mfileWithCtxAdvisoryLockResponse = _bindings.CreateLazyMarshaler(fileWithCtxAdvisoryLockResponse{})
-
-func (msg *fileWithCtxAdvisoryLockResponse) Marshaler() _bindings.Marshaler {
-	return _mfileWithCtxAdvisoryLockResponse
-}
-
 type fileWithCtxReopenRequest struct {
 	_             struct{}          `fidl:"s" fidl_size_v1:"24" fidl_alignment_v1:"8"`
 	Options       ConnectionOptions `fidl_offset_v1:"0"`
@@ -1917,6 +1824,28 @@ var _mfileWithCtxSyncResponse = _bindings.CreateLazyMarshaler(fileWithCtxSyncRes
 
 func (msg *fileWithCtxSyncResponse) Marshaler() _bindings.Marshaler {
 	return _mfileWithCtxSyncResponse
+}
+
+type fileWithCtxAdvisoryLockRequest struct {
+	_       struct{}            `fidl:"s" fidl_size_v1:"16" fidl_alignment_v1:"8"`
+	Request AdvisoryLockRequest `fidl_offset_v1:"0"`
+}
+
+var _mfileWithCtxAdvisoryLockRequest = _bindings.CreateLazyMarshaler(fileWithCtxAdvisoryLockRequest{})
+
+func (msg *fileWithCtxAdvisoryLockRequest) Marshaler() _bindings.Marshaler {
+	return _mfileWithCtxAdvisoryLockRequest
+}
+
+type fileWithCtxAdvisoryLockResponse struct {
+	_      struct{}                          `fidl:"s" fidl_size_v1:"24" fidl_alignment_v1:"8"`
+	Result AdvisoryLockingAdvisoryLockResult `fidl_offset_v1:"0"`
+}
+
+var _mfileWithCtxAdvisoryLockResponse = _bindings.CreateLazyMarshaler(fileWithCtxAdvisoryLockResponse{})
+
+func (msg *fileWithCtxAdvisoryLockResponse) Marshaler() _bindings.Marshaler {
+	return _mfileWithCtxAdvisoryLockResponse
 }
 
 type fileWithCtxSeekRequest struct {
@@ -6221,7 +6150,6 @@ func (s_ *DirectoryWatcherWithCtxStub) Dispatch(args_ _bindings.DispatchArgs) (_
 type DirectoryWatcherEventProxy _bindings.ChannelProxy
 
 const (
-	FileAdvisoryLockOrdinal     uint64 = 0x6358e94c468026fa
 	FileReopenOrdinal           uint64 = 0x74170eb73121c69f
 	FileCloseOrdinal            uint64 = 0x2dec2818386e5d68
 	FileDescribeOrdinal         uint64 = 0x4aac591060c65c2f
@@ -6230,6 +6158,7 @@ const (
 	FileGetAttributesOrdinal    uint64 = 0x675e1e73d076d1e4
 	FileUpdateAttributesOrdinal uint64 = 0x7d59d73f59ba21b5
 	FileSyncOrdinal             uint64 = 0xac3a8c1a2e063ad
+	FileAdvisoryLockOrdinal     uint64 = 0x6358e94c468026fa
 	FileSeekOrdinal             uint64 = 0x6cd7bdfcc294f64e
 	FileReadOrdinal             uint64 = 0x6ab0b2e9f1e01f70
 	FileWriteOrdinal            uint64 = 0x17872fc3d6725e01
@@ -6240,38 +6169,6 @@ const (
 )
 
 type FileWithCtxInterface _bindings.ChannelProxy
-
-// Acquires an advisory lock on the underlying file.
-//
-// The lock lasts until either this connection is closed or
-// this method is called with |AdvisoryLockType.UNLOCK| to release the lock
-// explicitly.
-//
-// Advisory locks are purely advisory. They do not prevent actual read or
-// write operations from occurring on the file, either through this
-// connection or through other connections.
-//
-// This method requires the following rights:
-//
-// * [`Rights.READ_BYTES`] if `request.type` is [`AdvisoryLockType.READ`].
-// * [`Rights.WRITE_BYTES`] if `request.type` is
-//   [`AdvisoryLockType.WRITE`].
-//
-// # Errors
-//
-// * `ZX_ERR_BAD_STATE` The specified type of lock cannot be acquired. For
-//   example, another connection might hold a conflicting lock type.
-// * `ZX_ERR_NOT_SUPPORTED` This file does not support advisory locking.
-// * `ZX_ERR_ACCESS_DENIED` This connection does not have sufficient rights
-//   to acquire the given type of lock.
-func (p *FileWithCtxInterface) AdvisoryLock(ctx_ _bindings.Context, request AdvisoryLockRequest) (AdvisoryLockingAdvisoryLockResult, error) {
-	req_ := &fileWithCtxAdvisoryLockRequest{
-		Request: request,
-	}
-	resp_ := &fileWithCtxAdvisoryLockResponse{}
-	err_ := ((*_bindings.ChannelProxy)(p)).Call(FileAdvisoryLockOrdinal, req_, resp_)
-	return resp_.Result, err_
-}
 
 // Creates another connection to the same node.
 //
@@ -6406,6 +6303,38 @@ func (p *FileWithCtxInterface) Sync(ctx_ _bindings.Context) (NodeSyncResult, err
 	var req_ _bindings.Message
 	resp_ := &fileWithCtxSyncResponse{}
 	err_ := ((*_bindings.ChannelProxy)(p)).Call(FileSyncOrdinal, req_, resp_)
+	return resp_.Result, err_
+}
+
+// Acquires an advisory lock on the underlying file.
+//
+// The lock lasts until either this connection is closed or
+// this method is called with |AdvisoryLockType.UNLOCK| to release the lock
+// explicitly.
+//
+// Advisory locks are purely advisory. They do not prevent actual read or
+// write operations from occurring on the file, either through this
+// connection or through other connections.
+//
+// This method requires the following rights:
+//
+// * [`Rights.READ_BYTES`] if `request.type` is [`AdvisoryLockType.READ`].
+// * [`Rights.WRITE_BYTES`] if `request.type` is
+//   [`AdvisoryLockType.WRITE`].
+//
+// # Errors
+//
+// * `ZX_ERR_BAD_STATE` The specified type of lock cannot be acquired. For
+//   example, another connection might hold a conflicting lock type.
+// * `ZX_ERR_NOT_SUPPORTED` This file does not support advisory locking.
+// * `ZX_ERR_ACCESS_DENIED` This connection does not have sufficient rights
+//   to acquire the given type of lock.
+func (p *FileWithCtxInterface) AdvisoryLock(ctx_ _bindings.Context, request AdvisoryLockRequest) (AdvisoryLockingAdvisoryLockResult, error) {
+	req_ := &fileWithCtxAdvisoryLockRequest{
+		Request: request,
+	}
+	resp_ := &fileWithCtxAdvisoryLockResponse{}
+	err_ := ((*_bindings.ChannelProxy)(p)).Call(FileAdvisoryLockOrdinal, req_, resp_)
 	return resp_.Result, err_
 }
 
@@ -6578,30 +6507,6 @@ func (p *FileWithCtxInterface) GetMemRange(ctx_ _bindings.Context, flags VmoFlag
 // A [`fuchsia.io2/Node`] which contains a sequence of bytes of definite
 // length.
 type FileWithCtx interface {
-	// Acquires an advisory lock on the underlying file.
-	//
-	// The lock lasts until either this connection is closed or
-	// this method is called with |AdvisoryLockType.UNLOCK| to release the lock
-	// explicitly.
-	//
-	// Advisory locks are purely advisory. They do not prevent actual read or
-	// write operations from occurring on the file, either through this
-	// connection or through other connections.
-	//
-	// This method requires the following rights:
-	//
-	// * [`Rights.READ_BYTES`] if `request.type` is [`AdvisoryLockType.READ`].
-	// * [`Rights.WRITE_BYTES`] if `request.type` is
-	//   [`AdvisoryLockType.WRITE`].
-	//
-	// # Errors
-	//
-	// * `ZX_ERR_BAD_STATE` The specified type of lock cannot be acquired. For
-	//   example, another connection might hold a conflicting lock type.
-	// * `ZX_ERR_NOT_SUPPORTED` This file does not support advisory locking.
-	// * `ZX_ERR_ACCESS_DENIED` This connection does not have sufficient rights
-	//   to acquire the given type of lock.
-	AdvisoryLock(ctx_ _bindings.Context, request AdvisoryLockRequest) (AdvisoryLockingAdvisoryLockResult, error)
 	// Creates another connection to the same node.
 	//
 	// + `options` options applicable to both `Open` and `Reopen`,
@@ -6683,6 +6588,30 @@ type FileWithCtx interface {
 	//
 	// This method does not require any rights.
 	Sync(ctx_ _bindings.Context) (NodeSyncResult, error)
+	// Acquires an advisory lock on the underlying file.
+	//
+	// The lock lasts until either this connection is closed or
+	// this method is called with |AdvisoryLockType.UNLOCK| to release the lock
+	// explicitly.
+	//
+	// Advisory locks are purely advisory. They do not prevent actual read or
+	// write operations from occurring on the file, either through this
+	// connection or through other connections.
+	//
+	// This method requires the following rights:
+	//
+	// * [`Rights.READ_BYTES`] if `request.type` is [`AdvisoryLockType.READ`].
+	// * [`Rights.WRITE_BYTES`] if `request.type` is
+	//   [`AdvisoryLockType.WRITE`].
+	//
+	// # Errors
+	//
+	// * `ZX_ERR_BAD_STATE` The specified type of lock cannot be acquired. For
+	//   example, another connection might hold a conflicting lock type.
+	// * `ZX_ERR_NOT_SUPPORTED` This file does not support advisory locking.
+	// * `ZX_ERR_ACCESS_DENIED` This connection does not have sufficient rights
+	//   to acquire the given type of lock.
+	AdvisoryLock(ctx_ _bindings.Context, request AdvisoryLockRequest) (AdvisoryLockingAdvisoryLockResult, error)
 	// Moves the offset at which the next invocation of [`Read`] or [`Write`]
 	// will occur. The seek offset is specific to each file connection.
 	//
@@ -6811,19 +6740,6 @@ type FileWithCtxStub struct {
 
 func (s_ *FileWithCtxStub) Dispatch(args_ _bindings.DispatchArgs) (_bindings.Message, bool, error) {
 	switch args_.Ordinal {
-	case FileAdvisoryLockOrdinal:
-		in_ := fileWithCtxAdvisoryLockRequest{}
-		marshalerCtx, ok := _bindings.GetMarshalerContext(args_.Ctx)
-		if !ok {
-			return nil, false, _bindings.ErrMissingMarshalerContext
-		}
-		if _, _, err_ := _bindings.UnmarshalWithContext2(marshalerCtx, args_.Bytes, args_.HandleInfos, &in_); err_ != nil {
-			return nil, false, err_
-		}
-		result, err_ := s_.Impl.AdvisoryLock(args_.Ctx, in_.Request)
-		out_ := fileWithCtxAdvisoryLockResponse{}
-		out_.Result = result
-		return &out_, true, err_
 	case FileReopenOrdinal:
 		in_ := fileWithCtxReopenRequest{}
 		marshalerCtx, ok := _bindings.GetMarshalerContext(args_.Ctx)
@@ -6885,6 +6801,19 @@ func (s_ *FileWithCtxStub) Dispatch(args_ _bindings.DispatchArgs) (_bindings.Mes
 	case FileSyncOrdinal:
 		result, err_ := s_.Impl.Sync(args_.Ctx)
 		out_ := fileWithCtxSyncResponse{}
+		out_.Result = result
+		return &out_, true, err_
+	case FileAdvisoryLockOrdinal:
+		in_ := fileWithCtxAdvisoryLockRequest{}
+		marshalerCtx, ok := _bindings.GetMarshalerContext(args_.Ctx)
+		if !ok {
+			return nil, false, _bindings.ErrMissingMarshalerContext
+		}
+		if _, _, err_ := _bindings.UnmarshalWithContext2(marshalerCtx, args_.Bytes, args_.HandleInfos, &in_); err_ != nil {
+			return nil, false, err_
+		}
+		result, err_ := s_.Impl.AdvisoryLock(args_.Ctx, in_.Request)
+		out_ := fileWithCtxAdvisoryLockResponse{}
 		out_.Result = result
 		return &out_, true, err_
 	case FileSeekOrdinal:
