@@ -74,10 +74,6 @@ TEXT ·Sys_clock_get(SB),NOSPLIT,$0
 TEXT ·Sys_clock_get_monotonic(SB),NOSPLIT,$0
 	JMP runtime·vdsoCall_zx_clock_get_monotonic(SB)
 
-// func Sys_clock_adjust(handle Handle, clock_id uint32, offset int64) Status
-TEXT ·Sys_clock_adjust(SB),NOSPLIT,$0
-	JMP runtime·vdsoCall_zx_clock_adjust(SB)
-
 // func Sys_clock_get_monotonic_via_kernel() Time
 TEXT ·Sys_clock_get_monotonic_via_kernel(SB),NOSPLIT,$0
 	JMP runtime·vdsoCall_zx_clock_get_monotonic_via_kernel(SB)

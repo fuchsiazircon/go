@@ -857,7 +857,7 @@ type Interest struct {
 	// Minimum desired severity. Components should include records at or
 	// above this severity.
 	//
-	// The default is `INFO`.
+	// If not present, interpreted as Severity.INFO.
 	MinSeverity        Severity `fidl_ordinal:"1"`
 	MinSeverityPresent bool
 }
