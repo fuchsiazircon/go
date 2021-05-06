@@ -235,6 +235,16 @@ func (msg *DirectoryUnlink2Response) Marshaler() _bindings.Marshaler {
 	return _mDirectoryUnlink2Response
 }
 
+type DirectoryRename2Response struct {
+	_ struct{} `fidl:"s" fidl_size_v1:"1" fidl_alignment_v1:"1"`
+}
+
+var _mDirectoryRename2Response = _bindings.CreateLazyMarshaler(DirectoryRename2Response{})
+
+func (msg *DirectoryRename2Response) Marshaler() _bindings.Marshaler {
+	return _mDirectoryRename2Response
+}
+
 // The default protocol, interface information must be acquired some
 // other way.
 type Service struct {
@@ -917,6 +927,28 @@ func (msg *directoryWatcherWithCtxOnEventRequest) Marshaler() _bindings.Marshale
 	return _mdirectoryWatcherWithCtxOnEventRequest
 }
 
+type directoryWithCtxAdvisoryLockRequest struct {
+	_       struct{}                       `fidl:"s" fidl_size_v1:"16" fidl_alignment_v1:"8"`
+	Request fuchsiaio2.AdvisoryLockRequest `fidl_offset_v1:"0"`
+}
+
+var _mdirectoryWithCtxAdvisoryLockRequest = _bindings.CreateLazyMarshaler(directoryWithCtxAdvisoryLockRequest{})
+
+func (msg *directoryWithCtxAdvisoryLockRequest) Marshaler() _bindings.Marshaler {
+	return _mdirectoryWithCtxAdvisoryLockRequest
+}
+
+type directoryWithCtxAdvisoryLockResponse struct {
+	_      struct{}                                     `fidl:"s" fidl_size_v1:"24" fidl_alignment_v1:"8"`
+	Result fuchsiaio2.AdvisoryLockingAdvisoryLockResult `fidl_offset_v1:"0"`
+}
+
+var _mdirectoryWithCtxAdvisoryLockResponse = _bindings.CreateLazyMarshaler(directoryWithCtxAdvisoryLockResponse{})
+
+func (msg *directoryWithCtxAdvisoryLockResponse) Marshaler() _bindings.Marshaler {
+	return _mdirectoryWithCtxAdvisoryLockResponse
+}
+
 type directoryWithCtxCloneRequest struct {
 	_      struct{}                    `fidl:"s" fidl_size_v1:"8" fidl_alignment_v1:"8"`
 	Flags  uint32                      `fidl_offset_v1:"0"`
@@ -1162,28 +1194,28 @@ func (msg *directoryWithCtxGetTokenResponse) Marshaler() _bindings.Marshaler {
 	return _mdirectoryWithCtxGetTokenResponse
 }
 
-type directoryWithCtxRenameRequest struct {
-	_              struct{}   `fidl:"s" fidl_size_v1:"40" fidl_alignment_v1:"8"`
-	Src            string     `fidl_offset_v1:"0" fidl_bounds:"4096"`
-	DstParentToken _zx.Handle `fidl_offset_v1:"16" fidl_handle_subtype:"0" fidl_handle_rights:"2147483648" fidl_bounds:"0"`
-	Dst            string     `fidl_offset_v1:"24" fidl_bounds:"4096"`
+type directoryWithCtxRename2Request struct {
+	_              struct{}  `fidl:"s" fidl_size_v1:"40" fidl_alignment_v1:"8"`
+	Src            string    `fidl_offset_v1:"0" fidl_bounds:"255"`
+	DstParentToken _zx.Event `fidl_offset_v1:"16" fidl_handle_subtype:"5" fidl_handle_rights:"2147483648" fidl_bounds:"0"`
+	Dst            string    `fidl_offset_v1:"24" fidl_bounds:"255"`
 }
 
-var _mdirectoryWithCtxRenameRequest = _bindings.CreateLazyMarshaler(directoryWithCtxRenameRequest{})
+var _mdirectoryWithCtxRename2Request = _bindings.CreateLazyMarshaler(directoryWithCtxRename2Request{})
 
-func (msg *directoryWithCtxRenameRequest) Marshaler() _bindings.Marshaler {
-	return _mdirectoryWithCtxRenameRequest
+func (msg *directoryWithCtxRename2Request) Marshaler() _bindings.Marshaler {
+	return _mdirectoryWithCtxRename2Request
 }
 
-type directoryWithCtxRenameResponse struct {
-	_ struct{} `fidl:"s" fidl_size_v1:"8" fidl_alignment_v1:"8"`
-	S int32    `fidl_offset_v1:"0"`
+type directoryWithCtxRename2Response struct {
+	_      struct{}               `fidl:"s" fidl_size_v1:"24" fidl_alignment_v1:"8"`
+	Result DirectoryRename2Result `fidl_offset_v1:"0"`
 }
 
-var _mdirectoryWithCtxRenameResponse = _bindings.CreateLazyMarshaler(directoryWithCtxRenameResponse{})
+var _mdirectoryWithCtxRename2Response = _bindings.CreateLazyMarshaler(directoryWithCtxRename2Response{})
 
-func (msg *directoryWithCtxRenameResponse) Marshaler() _bindings.Marshaler {
-	return _mdirectoryWithCtxRenameResponse
+func (msg *directoryWithCtxRename2Response) Marshaler() _bindings.Marshaler {
+	return _mdirectoryWithCtxRename2Response
 }
 
 type directoryWithCtxLinkRequest struct {
@@ -1232,6 +1264,28 @@ var _mdirectoryWithCtxWatchResponse = _bindings.CreateLazyMarshaler(directoryWit
 
 func (msg *directoryWithCtxWatchResponse) Marshaler() _bindings.Marshaler {
 	return _mdirectoryWithCtxWatchResponse
+}
+
+type directoryAdminWithCtxAdvisoryLockRequest struct {
+	_       struct{}                       `fidl:"s" fidl_size_v1:"16" fidl_alignment_v1:"8"`
+	Request fuchsiaio2.AdvisoryLockRequest `fidl_offset_v1:"0"`
+}
+
+var _mdirectoryAdminWithCtxAdvisoryLockRequest = _bindings.CreateLazyMarshaler(directoryAdminWithCtxAdvisoryLockRequest{})
+
+func (msg *directoryAdminWithCtxAdvisoryLockRequest) Marshaler() _bindings.Marshaler {
+	return _mdirectoryAdminWithCtxAdvisoryLockRequest
+}
+
+type directoryAdminWithCtxAdvisoryLockResponse struct {
+	_      struct{}                                     `fidl:"s" fidl_size_v1:"24" fidl_alignment_v1:"8"`
+	Result fuchsiaio2.AdvisoryLockingAdvisoryLockResult `fidl_offset_v1:"0"`
+}
+
+var _mdirectoryAdminWithCtxAdvisoryLockResponse = _bindings.CreateLazyMarshaler(directoryAdminWithCtxAdvisoryLockResponse{})
+
+func (msg *directoryAdminWithCtxAdvisoryLockResponse) Marshaler() _bindings.Marshaler {
+	return _mdirectoryAdminWithCtxAdvisoryLockResponse
 }
 
 type directoryAdminWithCtxCloneRequest struct {
@@ -1479,28 +1533,28 @@ func (msg *directoryAdminWithCtxGetTokenResponse) Marshaler() _bindings.Marshale
 	return _mdirectoryAdminWithCtxGetTokenResponse
 }
 
-type directoryAdminWithCtxRenameRequest struct {
-	_              struct{}   `fidl:"s" fidl_size_v1:"40" fidl_alignment_v1:"8"`
-	Src            string     `fidl_offset_v1:"0" fidl_bounds:"4096"`
-	DstParentToken _zx.Handle `fidl_offset_v1:"16" fidl_handle_subtype:"0" fidl_handle_rights:"2147483648" fidl_bounds:"0"`
-	Dst            string     `fidl_offset_v1:"24" fidl_bounds:"4096"`
+type directoryAdminWithCtxRename2Request struct {
+	_              struct{}  `fidl:"s" fidl_size_v1:"40" fidl_alignment_v1:"8"`
+	Src            string    `fidl_offset_v1:"0" fidl_bounds:"255"`
+	DstParentToken _zx.Event `fidl_offset_v1:"16" fidl_handle_subtype:"5" fidl_handle_rights:"2147483648" fidl_bounds:"0"`
+	Dst            string    `fidl_offset_v1:"24" fidl_bounds:"255"`
 }
 
-var _mdirectoryAdminWithCtxRenameRequest = _bindings.CreateLazyMarshaler(directoryAdminWithCtxRenameRequest{})
+var _mdirectoryAdminWithCtxRename2Request = _bindings.CreateLazyMarshaler(directoryAdminWithCtxRename2Request{})
 
-func (msg *directoryAdminWithCtxRenameRequest) Marshaler() _bindings.Marshaler {
-	return _mdirectoryAdminWithCtxRenameRequest
+func (msg *directoryAdminWithCtxRename2Request) Marshaler() _bindings.Marshaler {
+	return _mdirectoryAdminWithCtxRename2Request
 }
 
-type directoryAdminWithCtxRenameResponse struct {
-	_ struct{} `fidl:"s" fidl_size_v1:"8" fidl_alignment_v1:"8"`
-	S int32    `fidl_offset_v1:"0"`
+type directoryAdminWithCtxRename2Response struct {
+	_      struct{}               `fidl:"s" fidl_size_v1:"24" fidl_alignment_v1:"8"`
+	Result DirectoryRename2Result `fidl_offset_v1:"0"`
 }
 
-var _mdirectoryAdminWithCtxRenameResponse = _bindings.CreateLazyMarshaler(directoryAdminWithCtxRenameResponse{})
+var _mdirectoryAdminWithCtxRename2Response = _bindings.CreateLazyMarshaler(directoryAdminWithCtxRename2Response{})
 
-func (msg *directoryAdminWithCtxRenameResponse) Marshaler() _bindings.Marshaler {
-	return _mdirectoryAdminWithCtxRenameResponse
+func (msg *directoryAdminWithCtxRename2Response) Marshaler() _bindings.Marshaler {
+	return _mdirectoryAdminWithCtxRename2Response
 }
 
 type directoryAdminWithCtxLinkRequest struct {
@@ -1696,6 +1750,62 @@ func (_m *DirectoryUnlink2Result) SetErr(err int32) {
 
 func DirectoryUnlink2ResultWithErr(err int32) DirectoryUnlink2Result {
 	var _u DirectoryUnlink2Result
+	_u.SetErr(err)
+	return _u
+}
+
+type I_directoryRename2ResultTag uint64
+
+const (
+	DirectoryRename2ResultResponse = 1 // 0x00000001
+	DirectoryRename2ResultErr      = 2 // 0x00000002
+)
+
+type DirectoryRename2Result struct {
+	I_directoryRename2ResultTag `fidl:"x!" fidl_size_v1:"24" fidl_alignment_v1:"8" fidl_resource:"false"`
+	Response                    DirectoryRename2Response `fidl_ordinal:"1"`
+	Err                         int32                    `fidl_ordinal:"2"`
+}
+
+func (_m *DirectoryRename2Result) reset() {
+	switch _m.I_directoryRename2ResultTag {
+	case 1:
+		var _zeroed DirectoryRename2Response
+		_m.Response = _zeroed
+	case 2:
+		var _zeroed int32
+		_m.Err = _zeroed
+	}
+}
+
+func (_m *DirectoryRename2Result) Which() I_directoryRename2ResultTag {
+	return _m.I_directoryRename2ResultTag
+}
+
+func (_m *DirectoryRename2Result) Ordinal() uint64 {
+	return uint64(_m.I_directoryRename2ResultTag)
+}
+
+func (_m *DirectoryRename2Result) SetResponse(response DirectoryRename2Response) {
+	_m.reset()
+	_m.I_directoryRename2ResultTag = DirectoryRename2ResultResponse
+	_m.Response = response
+}
+
+func DirectoryRename2ResultWithResponse(response DirectoryRename2Response) DirectoryRename2Result {
+	var _u DirectoryRename2Result
+	_u.SetResponse(response)
+	return _u
+}
+
+func (_m *DirectoryRename2Result) SetErr(err int32) {
+	_m.reset()
+	_m.I_directoryRename2ResultTag = DirectoryRename2ResultErr
+	_m.Err = err
+}
+
+func DirectoryRename2ResultWithErr(err int32) DirectoryRename2Result {
+	var _u DirectoryRename2Result
 	_u.SetErr(err)
 	return _u
 }
@@ -2919,6 +3029,7 @@ func (s_ *DirectoryWatcherWithCtxStub) Dispatch(args_ _bindings.DispatchArgs) (_
 type DirectoryWatcherEventProxy _bindings.ChannelProxy
 
 const (
+	DirectoryAdvisoryLockOrdinal     uint64 = 0x6358e94c468026fa
 	DirectoryCloneOrdinal            uint64 = 0x5a61678f293ce16f
 	DirectoryCloseOrdinal            uint64 = 0x5309c5bd1c33dc44
 	DirectoryDescribeOrdinal         uint64 = 0xffcec215078dea0
@@ -2935,12 +3046,44 @@ const (
 	DirectoryReadDirentsOrdinal      uint64 = 0x3582806bf27faa0a
 	DirectoryRewindOrdinal           uint64 = 0x16b1202af0f34c71
 	DirectoryGetTokenOrdinal         uint64 = 0x26ae9d18763c8655
-	DirectoryRenameOrdinal           uint64 = 0xa8e00a247f3c905
+	DirectoryRename2Ordinal          uint64 = 0x7060e7723b9928de
 	DirectoryLinkOrdinal             uint64 = 0x740604c0c7c930e7
 	DirectoryWatchOrdinal            uint64 = 0x5717193a59d66d91
 )
 
 type DirectoryWithCtxInterface _bindings.ChannelProxy
+
+// Acquires an advisory lock on the underlying file.
+//
+// The lock lasts until either this connection is closed or
+// this method is called with |AdvisoryLockType.UNLOCK| to release the lock
+// explicitly.
+//
+// Advisory locks are purely advisory. They do not prevent actual read or
+// write operations from occurring on the file, either through this
+// connection or through other connections.
+//
+// This method requires the following rights:
+//
+// * [`Rights.READ_BYTES`] if `request.type` is [`AdvisoryLockType.READ`].
+// * [`Rights.WRITE_BYTES`] if `request.type` is
+//   [`AdvisoryLockType.WRITE`].
+//
+// # Errors
+//
+// * `ZX_ERR_BAD_STATE` The specified type of lock cannot be acquired. For
+//   example, another connection might hold a conflicting lock type.
+// * `ZX_ERR_NOT_SUPPORTED` This file does not support advisory locking.
+// * `ZX_ERR_ACCESS_DENIED` This connection does not have sufficient rights
+//   to acquire the given type of lock.
+func (p *DirectoryWithCtxInterface) AdvisoryLock(ctx_ _bindings.Context, request fuchsiaio2.AdvisoryLockRequest) (fuchsiaio2.AdvisoryLockingAdvisoryLockResult, error) {
+	req_ := &directoryWithCtxAdvisoryLockRequest{
+		Request: request,
+	}
+	resp_ := &directoryWithCtxAdvisoryLockResponse{}
+	err_ := ((*_bindings.ChannelProxy)(p)).Call(DirectoryAdvisoryLockOrdinal, req_, resp_)
+	return resp_.Result, err_
+}
 
 // Create another connection to the same remote object.
 //
@@ -3254,24 +3397,28 @@ func (p *DirectoryWithCtxInterface) GetToken(ctx_ _bindings.Context) (int32, _zx
 	return resp_.S, resp_.Token, err_
 }
 
-// Renames an object named src to the name dst, in a directory represented by token.
+// Renames a node named `src` to the name `dst`, in a directory represented
+// by `dst_parent_token`.
 //
-// `src/dst` must be resolved object names. Including "/" in any position
-// other than the end of the string will return `ZX_ERR_INVALID_ARGS`.
-// Returning "/" at the end of either string implies that it must be a
-// directory, or else `ZX_ERR_NOT_DIR` should be returned.
+// `src` and `dst` must be valid node names.
+// See [`fuchsia.io2/Name`] for what constitutes a valid name.
 //
-// This method requires following rights: `OPEN_RIGHT_WRITABLE`, otherwise returns
-// `ZX_ERR_BAD_HANDLE`.
-func (p *DirectoryWithCtxInterface) Rename(ctx_ _bindings.Context, src string, dstParentToken _zx.Handle, dst string) (int32, error) {
-	req_ := &directoryWithCtxRenameRequest{
+// This method requires the following rights on both the current
+// connection, and the connection identified by `dst_parent_token`:
+//
+// * [`Rights.ENUMERATE`]
+// * [`Rights.MODIFY_DIRECTORY`]
+//
+// * error `ZX_ERR_INVALID_ARGS` if `src` or `dst` is invalid.
+func (p *DirectoryWithCtxInterface) Rename2(ctx_ _bindings.Context, src string, dstParentToken _zx.Event, dst string) (DirectoryRename2Result, error) {
+	req_ := &directoryWithCtxRename2Request{
 		Src:            src,
 		DstParentToken: dstParentToken,
 		Dst:            dst,
 	}
-	resp_ := &directoryWithCtxRenameResponse{}
-	err_ := ((*_bindings.ChannelProxy)(p)).Call(DirectoryRenameOrdinal, req_, resp_)
-	return resp_.S, err_
+	resp_ := &directoryWithCtxRename2Response{}
+	err_ := ((*_bindings.ChannelProxy)(p)).Call(DirectoryRename2Ordinal, req_, resp_)
+	return resp_.Result, err_
 }
 
 // Creates a link to an object named src by the name dst, within a directory represented by
@@ -3328,6 +3475,30 @@ func (p *DirectoryWithCtxInterface) Watch(ctx_ _bindings.Context, mask uint32, o
 
 // Directory defines a node which is capable of containing other Objects.
 type DirectoryWithCtx interface {
+	// Acquires an advisory lock on the underlying file.
+	//
+	// The lock lasts until either this connection is closed or
+	// this method is called with |AdvisoryLockType.UNLOCK| to release the lock
+	// explicitly.
+	//
+	// Advisory locks are purely advisory. They do not prevent actual read or
+	// write operations from occurring on the file, either through this
+	// connection or through other connections.
+	//
+	// This method requires the following rights:
+	//
+	// * [`Rights.READ_BYTES`] if `request.type` is [`AdvisoryLockType.READ`].
+	// * [`Rights.WRITE_BYTES`] if `request.type` is
+	//   [`AdvisoryLockType.WRITE`].
+	//
+	// # Errors
+	//
+	// * `ZX_ERR_BAD_STATE` The specified type of lock cannot be acquired. For
+	//   example, another connection might hold a conflicting lock type.
+	// * `ZX_ERR_NOT_SUPPORTED` This file does not support advisory locking.
+	// * `ZX_ERR_ACCESS_DENIED` This connection does not have sufficient rights
+	//   to acquire the given type of lock.
+	AdvisoryLock(ctx_ _bindings.Context, request fuchsiaio2.AdvisoryLockRequest) (fuchsiaio2.AdvisoryLockingAdvisoryLockResult, error)
 	// Create another connection to the same remote object.
 	//
 	// `flags` may be any of:
@@ -3521,16 +3692,20 @@ type DirectoryWithCtx interface {
 	// This method requires following rights: `OPEN_RIGHT_WRITABLE`, otherwise returns
 	// `ZX_ERR_BAD_HANDLE`.
 	GetToken(ctx_ _bindings.Context) (int32, _zx.Handle, error)
-	// Renames an object named src to the name dst, in a directory represented by token.
+	// Renames a node named `src` to the name `dst`, in a directory represented
+	// by `dst_parent_token`.
 	//
-	// `src/dst` must be resolved object names. Including "/" in any position
-	// other than the end of the string will return `ZX_ERR_INVALID_ARGS`.
-	// Returning "/" at the end of either string implies that it must be a
-	// directory, or else `ZX_ERR_NOT_DIR` should be returned.
+	// `src` and `dst` must be valid node names.
+	// See [`fuchsia.io2/Name`] for what constitutes a valid name.
 	//
-	// This method requires following rights: `OPEN_RIGHT_WRITABLE`, otherwise returns
-	// `ZX_ERR_BAD_HANDLE`.
-	Rename(ctx_ _bindings.Context, src string, dstParentToken _zx.Handle, dst string) (int32, error)
+	// This method requires the following rights on both the current
+	// connection, and the connection identified by `dst_parent_token`:
+	//
+	// * [`Rights.ENUMERATE`]
+	// * [`Rights.MODIFY_DIRECTORY`]
+	//
+	// * error `ZX_ERR_INVALID_ARGS` if `src` or `dst` is invalid.
+	Rename2(ctx_ _bindings.Context, src string, dstParentToken _zx.Event, dst string) (DirectoryRename2Result, error)
 	// Creates a link to an object named src by the name dst, within a directory represented by
 	// token.
 	//
@@ -3567,6 +3742,9 @@ type DirectoryWithCtx interface {
 
 type DirectoryWithCtxTransitionalBase struct{}
 
+func (_ *DirectoryWithCtxTransitionalBase) AdvisoryLock(ctx_ _bindings.Context, request fuchsiaio2.AdvisoryLockRequest) (fuchsiaio2.AdvisoryLockingAdvisoryLockResult, error) {
+	panic("Not Implemented")
+}
 func (_ *DirectoryWithCtxTransitionalBase) NodeGetFlags(ctx_ _bindings.Context) (int32, uint32, error) {
 	panic("Not Implemented")
 }
@@ -3590,6 +3768,19 @@ type DirectoryWithCtxStub struct {
 
 func (s_ *DirectoryWithCtxStub) Dispatch(args_ _bindings.DispatchArgs) (_bindings.Message, bool, error) {
 	switch args_.Ordinal {
+	case DirectoryAdvisoryLockOrdinal:
+		in_ := directoryWithCtxAdvisoryLockRequest{}
+		marshalerCtx, ok := _bindings.GetMarshalerContext(args_.Ctx)
+		if !ok {
+			return nil, false, _bindings.ErrMissingMarshalerContext
+		}
+		if _, _, err_ := _bindings.UnmarshalWithContext2(marshalerCtx, args_.Bytes, args_.HandleInfos, &in_); err_ != nil {
+			return nil, false, err_
+		}
+		result, err_ := s_.Impl.AdvisoryLock(args_.Ctx, in_.Request)
+		out_ := directoryWithCtxAdvisoryLockResponse{}
+		out_.Result = result
+		return &out_, true, err_
 	case DirectoryCloneOrdinal:
 		in_ := directoryWithCtxCloneRequest{}
 		marshalerCtx, ok := _bindings.GetMarshalerContext(args_.Ctx)
@@ -3727,8 +3918,8 @@ func (s_ *DirectoryWithCtxStub) Dispatch(args_ _bindings.DispatchArgs) (_binding
 		out_.S = s
 		out_.Token = token
 		return &out_, true, err_
-	case DirectoryRenameOrdinal:
-		in_ := directoryWithCtxRenameRequest{}
+	case DirectoryRename2Ordinal:
+		in_ := directoryWithCtxRename2Request{}
 		marshalerCtx, ok := _bindings.GetMarshalerContext(args_.Ctx)
 		if !ok {
 			return nil, false, _bindings.ErrMissingMarshalerContext
@@ -3736,9 +3927,9 @@ func (s_ *DirectoryWithCtxStub) Dispatch(args_ _bindings.DispatchArgs) (_binding
 		if _, _, err_ := _bindings.UnmarshalWithContext2(marshalerCtx, args_.Bytes, args_.HandleInfos, &in_); err_ != nil {
 			return nil, false, err_
 		}
-		s, err_ := s_.Impl.Rename(args_.Ctx, in_.Src, in_.DstParentToken, in_.Dst)
-		out_ := directoryWithCtxRenameResponse{}
-		out_.S = s
+		result, err_ := s_.Impl.Rename2(args_.Ctx, in_.Src, in_.DstParentToken, in_.Dst)
+		out_ := directoryWithCtxRename2Response{}
+		out_.Result = result
 		return &out_, true, err_
 	case DirectoryLinkOrdinal:
 		in_ := directoryWithCtxLinkRequest{}
@@ -3781,6 +3972,7 @@ func (p *DirectoryEventProxy) OnOpen(s int32, info *NodeInfo) error {
 }
 
 const (
+	DirectoryAdminAdvisoryLockOrdinal     uint64 = 0x6358e94c468026fa
 	DirectoryAdminCloneOrdinal            uint64 = 0x5a61678f293ce16f
 	DirectoryAdminCloseOrdinal            uint64 = 0x5309c5bd1c33dc44
 	DirectoryAdminDescribeOrdinal         uint64 = 0xffcec215078dea0
@@ -3797,7 +3989,7 @@ const (
 	DirectoryAdminReadDirentsOrdinal      uint64 = 0x3582806bf27faa0a
 	DirectoryAdminRewindOrdinal           uint64 = 0x16b1202af0f34c71
 	DirectoryAdminGetTokenOrdinal         uint64 = 0x26ae9d18763c8655
-	DirectoryAdminRenameOrdinal           uint64 = 0xa8e00a247f3c905
+	DirectoryAdminRename2Ordinal          uint64 = 0x7060e7723b9928de
 	DirectoryAdminLinkOrdinal             uint64 = 0x740604c0c7c930e7
 	DirectoryAdminWatchOrdinal            uint64 = 0x5717193a59d66d91
 	DirectoryAdminMountOrdinal            uint64 = 0xfa166d1522c27d0
@@ -3809,6 +4001,38 @@ const (
 )
 
 type DirectoryAdminWithCtxInterface _bindings.ChannelProxy
+
+// Acquires an advisory lock on the underlying file.
+//
+// The lock lasts until either this connection is closed or
+// this method is called with |AdvisoryLockType.UNLOCK| to release the lock
+// explicitly.
+//
+// Advisory locks are purely advisory. They do not prevent actual read or
+// write operations from occurring on the file, either through this
+// connection or through other connections.
+//
+// This method requires the following rights:
+//
+// * [`Rights.READ_BYTES`] if `request.type` is [`AdvisoryLockType.READ`].
+// * [`Rights.WRITE_BYTES`] if `request.type` is
+//   [`AdvisoryLockType.WRITE`].
+//
+// # Errors
+//
+// * `ZX_ERR_BAD_STATE` The specified type of lock cannot be acquired. For
+//   example, another connection might hold a conflicting lock type.
+// * `ZX_ERR_NOT_SUPPORTED` This file does not support advisory locking.
+// * `ZX_ERR_ACCESS_DENIED` This connection does not have sufficient rights
+//   to acquire the given type of lock.
+func (p *DirectoryAdminWithCtxInterface) AdvisoryLock(ctx_ _bindings.Context, request fuchsiaio2.AdvisoryLockRequest) (fuchsiaio2.AdvisoryLockingAdvisoryLockResult, error) {
+	req_ := &directoryAdminWithCtxAdvisoryLockRequest{
+		Request: request,
+	}
+	resp_ := &directoryAdminWithCtxAdvisoryLockResponse{}
+	err_ := ((*_bindings.ChannelProxy)(p)).Call(DirectoryAdminAdvisoryLockOrdinal, req_, resp_)
+	return resp_.Result, err_
+}
 
 // Create another connection to the same remote object.
 //
@@ -4122,24 +4346,28 @@ func (p *DirectoryAdminWithCtxInterface) GetToken(ctx_ _bindings.Context) (int32
 	return resp_.S, resp_.Token, err_
 }
 
-// Renames an object named src to the name dst, in a directory represented by token.
+// Renames a node named `src` to the name `dst`, in a directory represented
+// by `dst_parent_token`.
 //
-// `src/dst` must be resolved object names. Including "/" in any position
-// other than the end of the string will return `ZX_ERR_INVALID_ARGS`.
-// Returning "/" at the end of either string implies that it must be a
-// directory, or else `ZX_ERR_NOT_DIR` should be returned.
+// `src` and `dst` must be valid node names.
+// See [`fuchsia.io2/Name`] for what constitutes a valid name.
 //
-// This method requires following rights: `OPEN_RIGHT_WRITABLE`, otherwise returns
-// `ZX_ERR_BAD_HANDLE`.
-func (p *DirectoryAdminWithCtxInterface) Rename(ctx_ _bindings.Context, src string, dstParentToken _zx.Handle, dst string) (int32, error) {
-	req_ := &directoryAdminWithCtxRenameRequest{
+// This method requires the following rights on both the current
+// connection, and the connection identified by `dst_parent_token`:
+//
+// * [`Rights.ENUMERATE`]
+// * [`Rights.MODIFY_DIRECTORY`]
+//
+// * error `ZX_ERR_INVALID_ARGS` if `src` or `dst` is invalid.
+func (p *DirectoryAdminWithCtxInterface) Rename2(ctx_ _bindings.Context, src string, dstParentToken _zx.Event, dst string) (DirectoryRename2Result, error) {
+	req_ := &directoryAdminWithCtxRename2Request{
 		Src:            src,
 		DstParentToken: dstParentToken,
 		Dst:            dst,
 	}
-	resp_ := &directoryAdminWithCtxRenameResponse{}
-	err_ := ((*_bindings.ChannelProxy)(p)).Call(DirectoryAdminRenameOrdinal, req_, resp_)
-	return resp_.S, err_
+	resp_ := &directoryAdminWithCtxRename2Response{}
+	err_ := ((*_bindings.ChannelProxy)(p)).Call(DirectoryAdminRename2Ordinal, req_, resp_)
+	return resp_.Result, err_
 }
 
 // Creates a link to an object named src by the name dst, within a directory represented by
@@ -4257,6 +4485,30 @@ func (p *DirectoryAdminWithCtxInterface) GetDevicePath(ctx_ _bindings.Context) (
 // DirectoryAdmin defines a directory which is capable of handling
 // administrator tasks within the filesystem.
 type DirectoryAdminWithCtx interface {
+	// Acquires an advisory lock on the underlying file.
+	//
+	// The lock lasts until either this connection is closed or
+	// this method is called with |AdvisoryLockType.UNLOCK| to release the lock
+	// explicitly.
+	//
+	// Advisory locks are purely advisory. They do not prevent actual read or
+	// write operations from occurring on the file, either through this
+	// connection or through other connections.
+	//
+	// This method requires the following rights:
+	//
+	// * [`Rights.READ_BYTES`] if `request.type` is [`AdvisoryLockType.READ`].
+	// * [`Rights.WRITE_BYTES`] if `request.type` is
+	//   [`AdvisoryLockType.WRITE`].
+	//
+	// # Errors
+	//
+	// * `ZX_ERR_BAD_STATE` The specified type of lock cannot be acquired. For
+	//   example, another connection might hold a conflicting lock type.
+	// * `ZX_ERR_NOT_SUPPORTED` This file does not support advisory locking.
+	// * `ZX_ERR_ACCESS_DENIED` This connection does not have sufficient rights
+	//   to acquire the given type of lock.
+	AdvisoryLock(ctx_ _bindings.Context, request fuchsiaio2.AdvisoryLockRequest) (fuchsiaio2.AdvisoryLockingAdvisoryLockResult, error)
 	// Create another connection to the same remote object.
 	//
 	// `flags` may be any of:
@@ -4450,16 +4702,20 @@ type DirectoryAdminWithCtx interface {
 	// This method requires following rights: `OPEN_RIGHT_WRITABLE`, otherwise returns
 	// `ZX_ERR_BAD_HANDLE`.
 	GetToken(ctx_ _bindings.Context) (int32, _zx.Handle, error)
-	// Renames an object named src to the name dst, in a directory represented by token.
+	// Renames a node named `src` to the name `dst`, in a directory represented
+	// by `dst_parent_token`.
 	//
-	// `src/dst` must be resolved object names. Including "/" in any position
-	// other than the end of the string will return `ZX_ERR_INVALID_ARGS`.
-	// Returning "/" at the end of either string implies that it must be a
-	// directory, or else `ZX_ERR_NOT_DIR` should be returned.
+	// `src` and `dst` must be valid node names.
+	// See [`fuchsia.io2/Name`] for what constitutes a valid name.
 	//
-	// This method requires following rights: `OPEN_RIGHT_WRITABLE`, otherwise returns
-	// `ZX_ERR_BAD_HANDLE`.
-	Rename(ctx_ _bindings.Context, src string, dstParentToken _zx.Handle, dst string) (int32, error)
+	// This method requires the following rights on both the current
+	// connection, and the connection identified by `dst_parent_token`:
+	//
+	// * [`Rights.ENUMERATE`]
+	// * [`Rights.MODIFY_DIRECTORY`]
+	//
+	// * error `ZX_ERR_INVALID_ARGS` if `src` or `dst` is invalid.
+	Rename2(ctx_ _bindings.Context, src string, dstParentToken _zx.Event, dst string) (DirectoryRename2Result, error)
 	// Creates a link to an object named src by the name dst, within a directory represented by
 	// token.
 	//
@@ -4514,6 +4770,9 @@ type DirectoryAdminWithCtx interface {
 
 type DirectoryAdminWithCtxTransitionalBase struct{}
 
+func (_ *DirectoryAdminWithCtxTransitionalBase) AdvisoryLock(ctx_ _bindings.Context, request fuchsiaio2.AdvisoryLockRequest) (fuchsiaio2.AdvisoryLockingAdvisoryLockResult, error) {
+	panic("Not Implemented")
+}
 func (_ *DirectoryAdminWithCtxTransitionalBase) NodeGetFlags(ctx_ _bindings.Context) (int32, uint32, error) {
 	panic("Not Implemented")
 }
@@ -4537,6 +4796,19 @@ type DirectoryAdminWithCtxStub struct {
 
 func (s_ *DirectoryAdminWithCtxStub) Dispatch(args_ _bindings.DispatchArgs) (_bindings.Message, bool, error) {
 	switch args_.Ordinal {
+	case DirectoryAdminAdvisoryLockOrdinal:
+		in_ := directoryAdminWithCtxAdvisoryLockRequest{}
+		marshalerCtx, ok := _bindings.GetMarshalerContext(args_.Ctx)
+		if !ok {
+			return nil, false, _bindings.ErrMissingMarshalerContext
+		}
+		if _, _, err_ := _bindings.UnmarshalWithContext2(marshalerCtx, args_.Bytes, args_.HandleInfos, &in_); err_ != nil {
+			return nil, false, err_
+		}
+		result, err_ := s_.Impl.AdvisoryLock(args_.Ctx, in_.Request)
+		out_ := directoryAdminWithCtxAdvisoryLockResponse{}
+		out_.Result = result
+		return &out_, true, err_
 	case DirectoryAdminCloneOrdinal:
 		in_ := directoryAdminWithCtxCloneRequest{}
 		marshalerCtx, ok := _bindings.GetMarshalerContext(args_.Ctx)
@@ -4674,8 +4946,8 @@ func (s_ *DirectoryAdminWithCtxStub) Dispatch(args_ _bindings.DispatchArgs) (_bi
 		out_.S = s
 		out_.Token = token
 		return &out_, true, err_
-	case DirectoryAdminRenameOrdinal:
-		in_ := directoryAdminWithCtxRenameRequest{}
+	case DirectoryAdminRename2Ordinal:
+		in_ := directoryAdminWithCtxRename2Request{}
 		marshalerCtx, ok := _bindings.GetMarshalerContext(args_.Ctx)
 		if !ok {
 			return nil, false, _bindings.ErrMissingMarshalerContext
@@ -4683,9 +4955,9 @@ func (s_ *DirectoryAdminWithCtxStub) Dispatch(args_ _bindings.DispatchArgs) (_bi
 		if _, _, err_ := _bindings.UnmarshalWithContext2(marshalerCtx, args_.Bytes, args_.HandleInfos, &in_); err_ != nil {
 			return nil, false, err_
 		}
-		s, err_ := s_.Impl.Rename(args_.Ctx, in_.Src, in_.DstParentToken, in_.Dst)
-		out_ := directoryAdminWithCtxRenameResponse{}
-		out_.S = s
+		result, err_ := s_.Impl.Rename2(args_.Ctx, in_.Src, in_.DstParentToken, in_.Dst)
+		out_ := directoryAdminWithCtxRename2Response{}
+		out_.Result = result
 		return &out_, true, err_
 	case DirectoryAdminLinkOrdinal:
 		in_ := directoryAdminWithCtxLinkRequest{}
