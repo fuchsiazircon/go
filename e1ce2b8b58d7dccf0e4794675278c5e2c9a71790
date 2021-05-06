@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5ede170b_9dbf19a1",
+        "filename": "src/syscall/zx/fdio/directory.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 143,
+      "author": {
+        "id": 47319
+      },
+      "writtenOn": "2021-05-06T21:16:33Z",
+      "side": 1,
+      "message": "It looks to me like some servers (https://osscs.corp.google.com/fuchsia/fuchsia/+/master:src/lib/storage/vfs/cpp/directory_connection.cc;drc\u003dd8485e51ad427e67f7961484c6036628622da96b;l\u003d302) haven\u0027t yet  been switched to support Rename, so this change looks right but only once we\u0027ve fixed all servers to handle Rename2. Presumably you have a CL somewhere that fixes that?",
+      "range": {
+        "startLine": 143,
+        "startChar": 46,
+        "endLine": 143,
+        "endChar": 53
+      },
+      "revId": "e1ce2b8b58d7dccf0e4794675278c5e2c9a71790",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    }
+  ]
+}
