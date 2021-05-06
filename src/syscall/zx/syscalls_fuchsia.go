@@ -78,10 +78,6 @@ func Sys_clock_get_monotonic() Time
 
 //go:noescape
 //go:nosplit
-func Sys_clock_adjust(handle Handle, clock_id uint32, offset int64) Status
-
-//go:noescape
-//go:nosplit
 func Sys_clock_get_monotonic_via_kernel() Time
 
 //go:noescape
