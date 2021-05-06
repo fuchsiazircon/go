@@ -857,7 +857,7 @@ type Interest struct {
 	// Minimum desired severity. Components should include records at or
 	// above this severity.
 	//
-	// The default is `INFO`.
+	// If not present, interpreted as Severity.INFO.
 	MinSeverity        Severity `fidl_ordinal:"1"`
 	MinSeverityPresent bool
 }
@@ -1438,7 +1438,6 @@ type BatchIteratorWithCtxInterface _bindings.ChannelProxy
 //   In the event that a GetNext call fails, that subset of the data hierarchy results is
 //   dropped, but future calls to GetNext will provide new subsets of
 //   FormattedDataHierarchies.
-//
 func (p *BatchIteratorWithCtxInterface) GetNext(ctx_ _bindings.Context) (BatchIteratorGetNextResult, error) {
 	var req_ _bindings.Message
 	resp_ := &batchIteratorWithCtxGetNextResponse{}
@@ -1472,7 +1471,6 @@ type BatchIteratorWithCtx interface {
 	//   In the event that a GetNext call fails, that subset of the data hierarchy results is
 	//   dropped, but future calls to GetNext will provide new subsets of
 	//   FormattedDataHierarchies.
-	//
 	GetNext(ctx_ _bindings.Context) (BatchIteratorGetNextResult, error)
 }
 
