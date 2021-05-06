@@ -22,6 +22,30 @@
       },
       "revId": "e1ce2b8b58d7dccf0e4794675278c5e2c9a71790",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e5f65cc3_83216815",
+        "filename": "src/syscall/zx/fdio/directory.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 143,
+      "author": {
+        "id": 7766
+      },
+      "writtenOn": "2021-05-06T21:42:06Z",
+      "side": 1,
+      "message": "Ah, crud you\u0027re right, thanks. I\u0027ll need to break https://fuchsia-review.googlesource.com/c/fuchsia/+/523298/ up into support-more-of-Rename2 and separately remove-Rename1, I had been thinking I could land it all at once.",
+      "parentUuid": "5ede170b_9dbf19a1",
+      "range": {
+        "startLine": 143,
+        "startChar": 46,
+        "endLine": 143,
+        "endChar": 53
+      },
+      "revId": "e1ce2b8b58d7dccf0e4794675278c5e2c9a71790",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
     }
   ]
 }
