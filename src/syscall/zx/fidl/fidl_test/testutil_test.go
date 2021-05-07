@@ -94,6 +94,7 @@ type decodeSuccessCase struct {
 	input       fidl.Message
 	bytes       []byte
 	handleInfos []zx.HandleInfo
+	equalsExpected func(t *testing.T, value interface{})
 }
 
 func (ex decodeSuccessCase) check(t *testing.T) {
@@ -109,9 +110,7 @@ func (ex decodeSuccessCase) check(t *testing.T) {
 		if err != nil {
 			t.Fatalf("failed: %s", err)
 		}
-		if err := decodedValueDeepEquals(ex.input, output); err != nil {
-			t.Fatalf("expected: %#v, got: %#v, reason: %s", ex.input, output, err)
-		}
+		equalsExpected(output)
 		if len(ex.bytes) != nbActual {
 			t.Fatalf("num bytes, expected: %d, got: %d", len(ex.bytes), nbActual)
 		}
