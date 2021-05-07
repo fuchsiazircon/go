@@ -46,6 +46,30 @@
       },
       "revId": "e1ce2b8b58d7dccf0e4794675278c5e2c9a71790",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "01e2e658_1d9dbab8",
+        "filename": "src/syscall/zx/fdio/directory.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 143,
+      "author": {
+        "id": 47319
+      },
+      "writtenOn": "2021-05-07T01:08:53Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "e5f65cc3_83216815",
+      "range": {
+        "startLine": 143,
+        "startChar": 46,
+        "endLine": 143,
+        "endChar": 53
+      },
+      "revId": "e1ce2b8b58d7dccf0e4794675278c5e2c9a71790",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
     }
   ]
 }
