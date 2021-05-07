@@ -94,6 +94,7 @@ type decodeSuccessCase struct {
 	input       fidl.Message
 	bytes       []byte
 	handleInfos []zx.HandleInfo
+	equalsExpected func(t *testing.T, value interface{})
 }
 
 func (ex decodeSuccessCase) check(t *testing.T) {
