@@ -19,7 +19,7 @@ func handleReplace(handle zx.Handle, rights zx.Rights) (zx.Handle, error) {
 }
 
 func handleGetBasicInfo(handle *zx.Handle) (zx.InfoHandleBasic, error) {
-	return zx.InfoHandleBasic{}, nil
+	panic("shouldn't be called on host")
 }
 
 func channelClose(*zx.Channel) error {
