@@ -18,6 +18,10 @@ func handleReplace(handle zx.Handle, rights zx.Rights) (zx.Handle, error) {
 	return nextHandle(), nil
 }
 
+func handleGetBasicInfo(handle *zx.Handle) (zx.InfoHandleBasic, error) {
+	panic("not supported on host")
+}
+
 func channelClose(*zx.Channel) error {
 	return nil
 }
