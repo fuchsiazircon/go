@@ -89,11 +89,11 @@ func (ex encodeSuccessCase) check(t *testing.T) {
 }
 
 type decodeSuccessCase struct {
-	name        string
-	context     fidl.MarshalerContext
-	input       fidl.Message
-	bytes       []byte
-	handleInfos []zx.HandleInfo
+	name           string
+	context        fidl.MarshalerContext
+	input          fidl.Message
+	bytes          []byte
+	handleInfos    []zx.HandleInfo
 	equalsExpected func(t *testing.T, value interface{})
 }
 
@@ -110,9 +110,7 @@ func (ex decodeSuccessCase) check(t *testing.T) {
 		if err != nil {
 			t.Fatalf("failed: %s", err)
 		}
-		if err := decodedValueDeepEquals(ex.input, output); err != nil {
-			t.Fatalf("expected: %#v, got: %#v, reason: %s", ex.input, output, err)
-		}
+		ex.equalsExpected(t, output)
 		if len(ex.bytes) != nbActual {
 			t.Fatalf("num bytes, expected: %d, got: %d", len(ex.bytes), nbActual)
 		}
