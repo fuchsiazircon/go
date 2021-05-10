@@ -110,7 +110,7 @@ func (ex decodeSuccessCase) check(t *testing.T) {
 		if err != nil {
 			t.Fatalf("failed: %s", err)
 		}
-		equalsExpected(output)
+		ex.equalsExpected(t, output)
 		if len(ex.bytes) != nbActual {
 			t.Fatalf("num bytes, expected: %d, got: %d", len(ex.bytes), nbActual)
 		}

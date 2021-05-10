@@ -15,6 +15,7 @@ func handleClose(h *zx.Handle) error {
 }
 
 var handleReplace = zx.Handle.Replace
+var handleGetBasicInfo = (*zx.Handle).GetInfoHandleBasic
 var channelClose = (*zx.Channel).Close
 var newChannel = zx.NewChannel
 var newEvent = zx.NewEvent
