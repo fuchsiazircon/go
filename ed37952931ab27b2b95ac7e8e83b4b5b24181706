@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c069a8c4_25ca0db8",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 9
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 30935
+      },
+      "writtenOn": "2021-05-12T13:17:10Z",
+      "side": 1,
+      "message": "* You can go ahead and remove all the *usage* of deprecated signals, since third_party/go isn\u0027t in the SDK.\n* We still need to keep the *definitions* of those signals because we\u0027re still signalling them in netstack.\n  * This means renaming them is also a problem.\n  * We need to keep the old names (as aliases to the new names) until we update netstack to use the new names.\n    * We can move the *definitions* of the deprecated signals to netstack itself, so that we don\u0027t need to keep them here at all.",
+      "revId": "ed37952931ab27b2b95ac7e8e83b4b5b24181706",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ca0a87e8_830b899f",
+        "filename": "src/net/ipsock_fuchsia.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 170,
+      "author": {
+        "id": 30935
+      },
+      "writtenOn": "2021-05-12T13:17:10Z",
+      "side": 1,
+      "message": "we can remove this. we don\u0027t need to wait for ABI transition for Go programs; third_party/go isn\u0027t in our SDK.",
+      "range": {
+        "startLine": 170,
+        "startChar": 35,
+        "endLine": 170,
+        "endChar": 55
+      },
+      "revId": "ed37952931ab27b2b95ac7e8e83b4b5b24181706",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    }
+  ]
+}
