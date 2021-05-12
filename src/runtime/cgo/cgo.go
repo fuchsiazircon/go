@@ -27,7 +27,7 @@ package cgo
 // Issue 35247.
 #cgo darwin CFLAGS: -Wno-nullability-completeness
 
-// TODO(INTK-705): Remove darwin CFLAGS hack when we figure out the cause of these failures on Mac
+// TODO(fxbug.dev/27052): Remove darwin CFLAGS hack when we figure out the cause of these failures on Mac
 #cgo !darwin CFLAGS: -Wall -Werror
 #cgo darwin CFLAGS: -Wall -Wno-unused-command-line-argument -Werror
 

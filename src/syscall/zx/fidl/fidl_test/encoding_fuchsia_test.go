@@ -347,7 +347,7 @@ var emptyStructWithOneInsteadOfZero = []byte{
 // TODO(https://fxbug.dev/7832): These should move into the conformance suite too as they captured
 // actual regressions that occurred, which none of the other tests captured.
 func TestAllManualSuccessCases(t *testing.T) {
-	// TODO(FIDL-635): Complete conversion.
+	// TODO(fxbug.dev/7957): Complete conversion.
 	var ipAddressConfig bindingstest.IpAddressConfig
 	ipAddressConfig.SetDhcp(true)
 	successCase{
