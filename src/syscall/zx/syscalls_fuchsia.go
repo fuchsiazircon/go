@@ -70,15 +70,7 @@ func Sys_channel_call_etc(handle Handle, options uint32, deadline Time, args *Ch
 
 //go:noescape
 //go:nosplit
-func Sys_clock_get(clock_id uint32, out *Time) Status
-
-//go:noescape
-//go:nosplit
 func Sys_clock_get_monotonic() Time
-
-//go:noescape
-//go:nosplit
-func Sys_clock_adjust(handle Handle, clock_id uint32, offset int64) Status
 
 //go:noescape
 //go:nosplit
