@@ -18,6 +18,24 @@
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "aad21a3c_a35d1682",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 48504
+      },
+      "writtenOn": "2021-06-01T15:46:14Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1e1a9e39_d2bcf1d9",
+      "revId": "8962493fa8d47fcce4f8b7d6cb894609581ba966",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "24b95da2_1278ec3b",
@@ -31,6 +49,24 @@
       "writtenOn": "2021-06-01T15:44:21Z",
       "side": 1,
       "message": "please add a newline at the end of this file",
+      "revId": "8962493fa8d47fcce4f8b7d6cb894609581ba966",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "38920dcd_a4f68fd8",
+        "filename": "OWNERS",
+        "patchSetId": 3
+      },
+      "lineNbr": 5,
+      "author": {
+        "id": 48504
+      },
+      "writtenOn": "2021-06-01T15:46:14Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "24b95da2_1278ec3b",
       "revId": "8962493fa8d47fcce4f8b7d6cb894609581ba966",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
     }
