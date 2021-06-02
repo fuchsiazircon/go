@@ -16,6 +16,23 @@
       "message": "One challenge is that most of the recent changes were to update the syscalls and other low level things, which neither of all 3 of us handle.\n\nAs such I\u0027d guess mkember@ csuter@ scottmg@ could be better owners.",
       "revId": "df54cd0bf2fd0eb841e41d8acbe791a739e8efeb",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2e56e613_cb2bdebe",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 48504
+      },
+      "writtenOn": "2021-06-02T14:27:44Z",
+      "side": 1,
+      "message": "Attn mkember@ suter@ scottmg@: Checking in if you\u0027d like to be added to OWNERs on //third_party/go - PLMK.",
+      "revId": "df54cd0bf2fd0eb841e41d8acbe791a739e8efeb",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
     }
   ]
 }
