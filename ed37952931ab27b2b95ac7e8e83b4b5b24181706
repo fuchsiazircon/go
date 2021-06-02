@@ -20,6 +20,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "1b67e0fc_c891eb5d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 9
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 51914
+      },
+      "writtenOn": "2021-06-02T15:20:46Z",
+      "side": 1,
+      "message": "i\u0027ve copied the original aliases in netstack\nonce https://fxrev.dev/537561 gets in, we can submit this (unless i\u0027m missing something else?)\n\n(and thanks for catching this!)\n\ni\u0027ll resolve this once https://fxrev.dev/537561 lands.",
+      "parentUuid": "c069a8c4_25ca0db8",
+      "revId": "ed37952931ab27b2b95ac7e8e83b4b5b24181706",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "ca0a87e8_830b899f",
         "filename": "src/net/ipsock_fuchsia.go",
         "patchSetId": 9
@@ -31,6 +49,30 @@
       "writtenOn": "2021-05-12T13:17:10Z",
       "side": 1,
       "message": "we can remove this. we don\u0027t need to wait for ABI transition for Go programs; third_party/go isn\u0027t in our SDK.",
+      "range": {
+        "startLine": 170,
+        "startChar": 35,
+        "endLine": 170,
+        "endChar": 55
+      },
+      "revId": "ed37952931ab27b2b95ac7e8e83b4b5b24181706",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "87814e6e_e7c29ae2",
+        "filename": "src/net/ipsock_fuchsia.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 170,
+      "author": {
+        "id": 51914
+      },
+      "writtenOn": "2021-06-02T15:20:46Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ca0a87e8_830b899f",
       "range": {
         "startLine": 170,
         "startChar": 35,
