@@ -63,7 +63,6 @@ EOF
 }
 
 generate_file {third_party/go/src/syscall/zx/,}fidl/internal/bindingstest \
-  --experimental enable_handle_rights \
   --files zircon/vdso/zx_common.fidl zircon/vdso/rights.fidl
 
 generate_file sdk/fidl/fuchsia.mem mem \

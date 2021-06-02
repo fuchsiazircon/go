@@ -5,7 +5,6 @@
 import("//build/fidl/fidl.gni")
 
 fidl("bindingstest") {
-  experimental_flags = [ "enable_handle_rights" ]
   public_deps = [ "//zircon/vdso/zx" ]
   sources = [ "test.test.fidl" ]
 }
