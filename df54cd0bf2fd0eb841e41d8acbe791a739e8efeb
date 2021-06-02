@@ -50,6 +50,24 @@
       "message": "lgtm either way",
       "revId": "df54cd0bf2fd0eb841e41d8acbe791a739e8efeb",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7dcb6399_598aae86",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 7766
+      },
+      "writtenOn": "2021-06-02T16:10:27Z",
+      "side": 1,
+      "message": "I don\u0027t really know Go very well, but I can be on the hook for bindings if it\u0027s helpful.",
+      "parentUuid": "2e56e613_cb2bdebe",
+      "revId": "df54cd0bf2fd0eb841e41d8acbe791a739e8efeb",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
     }
   ]
 }
