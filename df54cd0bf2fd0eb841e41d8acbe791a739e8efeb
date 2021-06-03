@@ -68,6 +68,24 @@
       "parentUuid": "2e56e613_cb2bdebe",
       "revId": "df54cd0bf2fd0eb841e41d8acbe791a739e8efeb",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6ad70b1b_250b1063",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 31168
+      },
+      "writtenOn": "2021-06-03T18:45:51Z",
+      "side": 1,
+      "message": "Can we keep it to tamird, maruel, and myself please?\n\nWhen Go questions arise, they tend to be routed to us, so it\u0027s best if the OWNERS file reflects this.",
+      "parentUuid": "7dcb6399_598aae86",
+      "revId": "df54cd0bf2fd0eb841e41d8acbe791a739e8efeb",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
     }
   ]
 }
