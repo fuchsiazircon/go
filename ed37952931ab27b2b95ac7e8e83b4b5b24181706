@@ -56,6 +56,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "341e8765_94f67ef3",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 9
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 51914
+      },
+      "writtenOn": "2021-06-03T15:32:58Z",
+      "side": 1,
+      "message": "That makes sense.\n\nAre you sure about only keeping the definitions of signals in third_party/go that are used by third_party/go? I\u0027m worried it will make the code in netstack a bit confusing: we will mix signals defined here (go/) and there (netstack/). And it won\u0027t make it clear that these are all aliases on the same pool of zircon user signals.\n\nWe would end up with code, in netstack, that look like this: (which is odd)\n\nif how\u0026socket.ShutdownModeRead !\u003d 0 {\n  signals |\u003d zxsocket.SignalShutdownRead\n}\nif how\u0026socket.ShutdownModeWrite !\u003d 0 {\n  signals |\u003d SignalShutdownWrite\n}\n\nI would be in favor of keeping *every* signal in third_party/go. WDYT?",
+      "parentUuid": "edbfb4d6_0a064845",
+      "revId": "ed37952931ab27b2b95ac7e8e83b4b5b24181706",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "ca0a87e8_830b899f",
         "filename": "src/net/ipsock_fuchsia.go",
         "patchSetId": 9
