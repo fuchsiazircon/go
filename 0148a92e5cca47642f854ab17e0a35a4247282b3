@@ -18,6 +18,24 @@
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "73999155_83fc02e4",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 14
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 51914
+      },
+      "writtenOn": "2021-06-03T18:59:44Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1eceb8cb_c37ac51c",
+      "revId": "0148a92e5cca47642f854ab17e0a35a4247282b3",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "c840117a_d8e1c8d3",
@@ -41,6 +59,30 @@
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "89db75ed_7653c783",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 14
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 51914
+      },
+      "writtenOn": "2021-06-03T18:59:44Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c840117a_d8e1c8d3",
+      "range": {
+        "startLine": 11,
+        "startChar": 0,
+        "endLine": 12,
+        "endChar": 27
+      },
+      "revId": "0148a92e5cca47642f854ab17e0a35a4247282b3",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "ee6a4b1e_d720e3c2",
@@ -54,6 +96,30 @@
       "writtenOn": "2021-06-03T17:42:38Z",
       "side": 1,
       "message": "can you redefine these in terms of the ones below?",
+      "range": {
+        "startLine": 29,
+        "startChar": 6,
+        "endLine": 37,
+        "endChar": 0
+      },
+      "revId": "0148a92e5cca47642f854ab17e0a35a4247282b3",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7acf4188_2f243878",
+        "filename": "src/syscall/zx/zxsocket/socket.go",
+        "patchSetId": 14
+      },
+      "lineNbr": 37,
+      "author": {
+        "id": 51914
+      },
+      "writtenOn": "2021-06-03T18:59:44Z",
+      "side": 1,
+      "message": "what do you mean?",
+      "parentUuid": "ee6a4b1e_d720e3c2",
       "range": {
         "startLine": 29,
         "startChar": 6,
