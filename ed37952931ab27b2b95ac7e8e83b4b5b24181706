@@ -38,6 +38,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "edbfb4d6_0a064845",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 9
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 30935
+      },
+      "writtenOn": "2021-06-03T14:43:48Z",
+      "side": 1,
+      "message": "I think what I was trying to say is that we should only retain *here* the signals that are used by client code *and* netstack code. That means that certain signals can be deleted from here without replacement, and can live only in fuchsia.git.\n\nThe rest of the signals though should be renamed here without being copied to fuchsia.git. Does that make sense?",
+      "parentUuid": "1b67e0fc_c891eb5d",
+      "revId": "ed37952931ab27b2b95ac7e8e83b4b5b24181706",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "ca0a87e8_830b899f",
         "filename": "src/net/ipsock_fuchsia.go",
         "patchSetId": 9
