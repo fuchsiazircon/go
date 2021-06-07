@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6fd462c9_62a208f4",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 30935
+      },
+      "writtenOn": "2021-06-07T15:14:47Z",
+      "side": 1,
+      "message": "Fixed",
+      "range": {
+        "startLine": 9,
+        "startChar": 0,
+        "endLine": 9,
+        "endChar": 3
+      },
+      "revId": "d8013e0b9e78d921a09932654cab386ba162c11c",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "88935368_8bb8dc8f",
+        "filename": "src/syscall/zx/zxsocket/socket.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 30935
+      },
+      "writtenOn": "2021-06-07T15:14:47Z",
+      "side": 1,
+      "message": "Let\u0027s make this a valid URL https://cs.opensource.google/fuchsia/fuchsia/+/main:sdk/lib/fdio/socket.cc",
+      "revId": "d8013e0b9e78d921a09932654cab386ba162c11c",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    }
+  ]
+}
