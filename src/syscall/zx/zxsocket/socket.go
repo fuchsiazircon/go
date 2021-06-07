@@ -22,19 +22,8 @@ import (
 	"syscall/zx/zxwait"
 )
 
-// These constants mirror those defined in fdio/private-socket.h.
+// These constants mirror those defined in sdk/lib/fdio/socket.cc.
 const (
-	// TODO(https://fxbug.dev/75384): Remove these socket-generic signals once
-	// we've transitioned to only using the stream/datagram-specific signals.
-	SignalIncoming          = zx.SignalUser0
-	SignalOutgoing          = zx.SignalUser1
-	SignalError             = zx.SignalUser2
-	SignalConnected         = zx.SignalUser3
-	SignalShutdownRead      = zx.SignalUser4
-	SignalShutdownWrite     = zx.SignalUser5
-	SignalConnectionRefused = zx.SignalUser6
-	SignalConnectionReset   = zx.SignalUser7
-
 	SignalStreamIncoming  = zx.SignalUser0
 	SignalStreamConnected = zx.SignalUser3
 
