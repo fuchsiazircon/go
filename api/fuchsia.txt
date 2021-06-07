@@ -1283,22 +1283,26 @@ pkg syscall/zx/hardware/network, const DeviceClassWlan = 2
 pkg syscall/zx/hardware/network, const DeviceClassWlan DeviceClass
 pkg syscall/zx/hardware/network, const DeviceGetInfoOrdinal = 4345987561275952982
 pkg syscall/zx/hardware/network, const DeviceGetInfoOrdinal uint64
-pkg syscall/zx/hardware/network, const DeviceGetStatusOrdinal = 4473703101842353389
-pkg syscall/zx/hardware/network, const DeviceGetStatusOrdinal uint64
-pkg syscall/zx/hardware/network, const DeviceGetStatusWatcherOrdinal = 7279952903171608931
-pkg syscall/zx/hardware/network, const DeviceGetStatusWatcherOrdinal uint64
+pkg syscall/zx/hardware/network, const DeviceGetPortOrdinal = 3749956066270225062
+pkg syscall/zx/hardware/network, const DeviceGetPortOrdinal uint64
+pkg syscall/zx/hardware/network, const DeviceGetPortWatcherOrdinal = 1175232559270043404
+pkg syscall/zx/hardware/network, const DeviceGetPortWatcherOrdinal uint64
 pkg syscall/zx/hardware/network, const DeviceInstanceGetDeviceOrdinal = 8598058163296915191
 pkg syscall/zx/hardware/network, const DeviceInstanceGetDeviceOrdinal uint64
-pkg syscall/zx/hardware/network, const DeviceInstanceGetMacAddressingOrdinal = 6079418549123906658
-pkg syscall/zx/hardware/network, const DeviceInstanceGetMacAddressingOrdinal uint64
-pkg syscall/zx/hardware/network, const DeviceName = "fuchsia.hardware.network.Device"
-pkg syscall/zx/hardware/network, const DeviceName ideal-string
 pkg syscall/zx/hardware/network, const DeviceOpenSessionOrdinal = 2707801929272905575
 pkg syscall/zx/hardware/network, const DeviceOpenSessionOrdinal uint64
 pkg syscall/zx/hardware/network, const DeviceOpenSessionResultErr = 2
 pkg syscall/zx/hardware/network, const DeviceOpenSessionResultErr ideal-int
 pkg syscall/zx/hardware/network, const DeviceOpenSessionResultResponse = 1
 pkg syscall/zx/hardware/network, const DeviceOpenSessionResultResponse ideal-int
+pkg syscall/zx/hardware/network, const DevicePortEventAdded = 2
+pkg syscall/zx/hardware/network, const DevicePortEventAdded ideal-int
+pkg syscall/zx/hardware/network, const DevicePortEventExisting = 1
+pkg syscall/zx/hardware/network, const DevicePortEventExisting ideal-int
+pkg syscall/zx/hardware/network, const DevicePortEventIdle = 4
+pkg syscall/zx/hardware/network, const DevicePortEventIdle ideal-int
+pkg syscall/zx/hardware/network, const DevicePortEventRemoved = 3
+pkg syscall/zx/hardware/network, const DevicePortEventRemoved ideal-int
 pkg syscall/zx/hardware/network, const EthernetFeaturesE8021Q = 4
 pkg syscall/zx/hardware/network, const EthernetFeaturesE8021Q EthernetFeatures
 pkg syscall/zx/hardware/network, const EthernetFeaturesE8021QInQ = 8
@@ -1325,8 +1329,6 @@ pkg syscall/zx/hardware/network, const MacAddressingAddMulticastAddressOrdinal =
 pkg syscall/zx/hardware/network, const MacAddressingAddMulticastAddressOrdinal uint64
 pkg syscall/zx/hardware/network, const MacAddressingGetUnicastAddressOrdinal = 3197758227283422910
 pkg syscall/zx/hardware/network, const MacAddressingGetUnicastAddressOrdinal uint64
-pkg syscall/zx/hardware/network, const MacAddressingName = "fuchsia.hardware.network.MacAddressing"
-pkg syscall/zx/hardware/network, const MacAddressingName ideal-string
 pkg syscall/zx/hardware/network, const MacAddressingRemoveMulticastAddressOrdinal = 6763831474300790112
 pkg syscall/zx/hardware/network, const MacAddressingRemoveMulticastAddressOrdinal uint64
 pkg syscall/zx/hardware/network, const MacAddressingSetModeOrdinal = 444021886998005132
@@ -1343,10 +1345,22 @@ pkg syscall/zx/hardware/network, const MaxDescriptorChain = 4
 pkg syscall/zx/hardware/network, const MaxDescriptorChain uint8
 pkg syscall/zx/hardware/network, const MaxFrameTypes = 4
 pkg syscall/zx/hardware/network, const MaxFrameTypes uint32
+pkg syscall/zx/hardware/network, const MaxPorts = 32
+pkg syscall/zx/hardware/network, const MaxPorts uint8
 pkg syscall/zx/hardware/network, const MaxSessionName = 64
 pkg syscall/zx/hardware/network, const MaxSessionName uint32
 pkg syscall/zx/hardware/network, const MaxStatusBuffer = 50
 pkg syscall/zx/hardware/network, const MaxStatusBuffer uint32
+pkg syscall/zx/hardware/network, const PortGetInfoOrdinal = 2840916356794502845
+pkg syscall/zx/hardware/network, const PortGetInfoOrdinal uint64
+pkg syscall/zx/hardware/network, const PortGetMacOrdinal = 3201710345528787190
+pkg syscall/zx/hardware/network, const PortGetMacOrdinal uint64
+pkg syscall/zx/hardware/network, const PortGetStatusOrdinal = 4770830476791931058
+pkg syscall/zx/hardware/network, const PortGetStatusOrdinal uint64
+pkg syscall/zx/hardware/network, const PortGetStatusWatcherOrdinal = 7300645848992176340
+pkg syscall/zx/hardware/network, const PortGetStatusWatcherOrdinal uint64
+pkg syscall/zx/hardware/network, const PortWatcherWatchOrdinal = 4505609858711549278
+pkg syscall/zx/hardware/network, const PortWatcherWatchOrdinal uint64
 pkg syscall/zx/hardware/network, const RxAccelerationValidatedEthernetFcs = 0
 pkg syscall/zx/hardware/network, const RxAccelerationValidatedEthernetFcs RxAcceleration
 pkg syscall/zx/hardware/network, const RxAccelerationValidatedIpv4Checksum = 1
@@ -1395,8 +1409,20 @@ pkg syscall/zx/hardware/network, const RxFlagsRxValidationError = 1073741824
 pkg syscall/zx/hardware/network, const RxFlagsRxValidationError RxFlags
 pkg syscall/zx/hardware/network, const RxFlags_Mask = 3758161919
 pkg syscall/zx/hardware/network, const RxFlags_Mask RxFlags
+pkg syscall/zx/hardware/network, const SessionAttachOrdinal = 2200510900121637753
+pkg syscall/zx/hardware/network, const SessionAttachOrdinal uint64
+pkg syscall/zx/hardware/network, const SessionAttachResultErr = 2
+pkg syscall/zx/hardware/network, const SessionAttachResultErr ideal-int
+pkg syscall/zx/hardware/network, const SessionAttachResultResponse = 1
+pkg syscall/zx/hardware/network, const SessionAttachResultResponse ideal-int
 pkg syscall/zx/hardware/network, const SessionCloseOrdinal = 4124541276668990198
 pkg syscall/zx/hardware/network, const SessionCloseOrdinal uint64
+pkg syscall/zx/hardware/network, const SessionDetachOrdinal = 7549173138887841895
+pkg syscall/zx/hardware/network, const SessionDetachOrdinal uint64
+pkg syscall/zx/hardware/network, const SessionDetachResultErr = 2
+pkg syscall/zx/hardware/network, const SessionDetachResultErr ideal-int
+pkg syscall/zx/hardware/network, const SessionDetachResultResponse = 1
+pkg syscall/zx/hardware/network, const SessionDetachResultResponse ideal-int
 pkg syscall/zx/hardware/network, const SessionFlagsListenTx = 2
 pkg syscall/zx/hardware/network, const SessionFlagsListenTx SessionFlags
 pkg syscall/zx/hardware/network, const SessionFlagsPrimary = 1
@@ -1405,8 +1431,6 @@ pkg syscall/zx/hardware/network, const SessionFlagsReportInvalidRx = 4
 pkg syscall/zx/hardware/network, const SessionFlagsReportInvalidRx SessionFlags
 pkg syscall/zx/hardware/network, const SessionFlags_Mask = 7
 pkg syscall/zx/hardware/network, const SessionFlags_Mask SessionFlags
-pkg syscall/zx/hardware/network, const SessionSetPausedOrdinal = 5061588926438155864
-pkg syscall/zx/hardware/network, const SessionSetPausedOrdinal uint64
 pkg syscall/zx/hardware/network, const StatusFlagsOnline = 1
 pkg syscall/zx/hardware/network, const StatusFlagsOnline StatusFlags
 pkg syscall/zx/hardware/network, const StatusFlags_Mask = 1
@@ -1467,15 +1491,91 @@ pkg syscall/zx/hardware/network, const TxReturnFlags_Mask = 2147483655
 pkg syscall/zx/hardware/network, const TxReturnFlags_Mask TxReturnFlags
 pkg syscall/zx/hardware/network, func DeviceOpenSessionResultWithErr(int32) DeviceOpenSessionResult
 pkg syscall/zx/hardware/network, func DeviceOpenSessionResultWithResponse(DeviceOpenSessionResponse) DeviceOpenSessionResult
+pkg syscall/zx/hardware/network, func DevicePortEventWithAdded(uint8) DevicePortEvent
+pkg syscall/zx/hardware/network, func DevicePortEventWithExisting(uint8) DevicePortEvent
+pkg syscall/zx/hardware/network, func DevicePortEventWithIdle(Empty) DevicePortEvent
+pkg syscall/zx/hardware/network, func DevicePortEventWithRemoved(uint8) DevicePortEvent
 pkg syscall/zx/hardware/network, func NewDeviceInstanceWithCtxInterfaceRequest() (DeviceInstanceWithCtxInterfaceRequest, *DeviceInstanceWithCtxInterface, error)
 pkg syscall/zx/hardware/network, func NewDeviceWithCtxInterfaceRequest() (DeviceWithCtxInterfaceRequest, *DeviceWithCtxInterface, error)
 pkg syscall/zx/hardware/network, func NewMacAddressingWithCtxInterfaceRequest() (MacAddressingWithCtxInterfaceRequest, *MacAddressingWithCtxInterface, error)
+pkg syscall/zx/hardware/network, func NewPortWatcherWithCtxInterfaceRequest() (PortWatcherWithCtxInterfaceRequest, *PortWatcherWithCtxInterface, error)
+pkg syscall/zx/hardware/network, func NewPortWithCtxInterfaceRequest() (PortWithCtxInterfaceRequest, *PortWithCtxInterface, error)
 pkg syscall/zx/hardware/network, func NewSessionWithCtxInterfaceRequest() (SessionWithCtxInterfaceRequest, *SessionWithCtxInterface, error)
 pkg syscall/zx/hardware/network, func NewStatusWatcherWithCtxInterfaceRequest() (StatusWatcherWithCtxInterfaceRequest, *StatusWatcherWithCtxInterface, error)
+pkg syscall/zx/hardware/network, func SessionAttachResultWithErr(int32) SessionAttachResult
+pkg syscall/zx/hardware/network, func SessionAttachResultWithResponse(SessionAttachResponse) SessionAttachResult
+pkg syscall/zx/hardware/network, func SessionDetachResultWithErr(int32) SessionDetachResult
+pkg syscall/zx/hardware/network, func SessionDetachResultWithResponse(SessionDetachResponse) SessionDetachResult
 pkg syscall/zx/hardware/network, method (*DeviceEventProxy) Handle() *zx.Handle
+pkg syscall/zx/hardware/network, method (*DeviceInfo) ClearBufferAlignment()
+pkg syscall/zx/hardware/network, method (*DeviceInfo) ClearDescriptorVersion()
+pkg syscall/zx/hardware/network, method (*DeviceInfo) ClearMaxBufferLength()
+pkg syscall/zx/hardware/network, method (*DeviceInfo) ClearMaxBufferParts()
+pkg syscall/zx/hardware/network, method (*DeviceInfo) ClearMinDescriptorLength()
+pkg syscall/zx/hardware/network, method (*DeviceInfo) ClearMinRxBufferLength()
+pkg syscall/zx/hardware/network, method (*DeviceInfo) ClearMinTxBufferHead()
+pkg syscall/zx/hardware/network, method (*DeviceInfo) ClearMinTxBufferLength()
+pkg syscall/zx/hardware/network, method (*DeviceInfo) ClearMinTxBufferTail()
+pkg syscall/zx/hardware/network, method (*DeviceInfo) ClearRxAccel()
+pkg syscall/zx/hardware/network, method (*DeviceInfo) ClearRxDepth()
+pkg syscall/zx/hardware/network, method (*DeviceInfo) ClearTxAccel()
+pkg syscall/zx/hardware/network, method (*DeviceInfo) ClearTxDepth()
+pkg syscall/zx/hardware/network, method (*DeviceInfo) GetBufferAlignment() uint32
+pkg syscall/zx/hardware/network, method (*DeviceInfo) GetBufferAlignmentWithDefault(uint32) uint32
+pkg syscall/zx/hardware/network, method (*DeviceInfo) GetDescriptorVersion() uint8
+pkg syscall/zx/hardware/network, method (*DeviceInfo) GetDescriptorVersionWithDefault(uint8) uint8
+pkg syscall/zx/hardware/network, method (*DeviceInfo) GetMaxBufferLength() uint32
+pkg syscall/zx/hardware/network, method (*DeviceInfo) GetMaxBufferLengthWithDefault(uint32) uint32
+pkg syscall/zx/hardware/network, method (*DeviceInfo) GetMaxBufferParts() uint8
+pkg syscall/zx/hardware/network, method (*DeviceInfo) GetMaxBufferPartsWithDefault(uint8) uint8
+pkg syscall/zx/hardware/network, method (*DeviceInfo) GetMinDescriptorLength() uint8
+pkg syscall/zx/hardware/network, method (*DeviceInfo) GetMinDescriptorLengthWithDefault(uint8) uint8
+pkg syscall/zx/hardware/network, method (*DeviceInfo) GetMinRxBufferLength() uint32
+pkg syscall/zx/hardware/network, method (*DeviceInfo) GetMinRxBufferLengthWithDefault(uint32) uint32
+pkg syscall/zx/hardware/network, method (*DeviceInfo) GetMinTxBufferHead() uint16
+pkg syscall/zx/hardware/network, method (*DeviceInfo) GetMinTxBufferHeadWithDefault(uint16) uint16
+pkg syscall/zx/hardware/network, method (*DeviceInfo) GetMinTxBufferLength() uint32
+pkg syscall/zx/hardware/network, method (*DeviceInfo) GetMinTxBufferLengthWithDefault(uint32) uint32
+pkg syscall/zx/hardware/network, method (*DeviceInfo) GetMinTxBufferTail() uint16
+pkg syscall/zx/hardware/network, method (*DeviceInfo) GetMinTxBufferTailWithDefault(uint16) uint16
+pkg syscall/zx/hardware/network, method (*DeviceInfo) GetRxAccel() []RxAcceleration
+pkg syscall/zx/hardware/network, method (*DeviceInfo) GetRxAccelWithDefault([]RxAcceleration) []RxAcceleration
+pkg syscall/zx/hardware/network, method (*DeviceInfo) GetRxDepth() uint16
+pkg syscall/zx/hardware/network, method (*DeviceInfo) GetRxDepthWithDefault(uint16) uint16
+pkg syscall/zx/hardware/network, method (*DeviceInfo) GetTxAccel() []TxAcceleration
+pkg syscall/zx/hardware/network, method (*DeviceInfo) GetTxAccelWithDefault([]TxAcceleration) []TxAcceleration
+pkg syscall/zx/hardware/network, method (*DeviceInfo) GetTxDepth() uint16
+pkg syscall/zx/hardware/network, method (*DeviceInfo) GetTxDepthWithDefault(uint16) uint16
+pkg syscall/zx/hardware/network, method (*DeviceInfo) GetUnknownData() map[uint64]fidl.UnknownData
+pkg syscall/zx/hardware/network, method (*DeviceInfo) HasBufferAlignment() bool
+pkg syscall/zx/hardware/network, method (*DeviceInfo) HasDescriptorVersion() bool
+pkg syscall/zx/hardware/network, method (*DeviceInfo) HasMaxBufferLength() bool
+pkg syscall/zx/hardware/network, method (*DeviceInfo) HasMaxBufferParts() bool
+pkg syscall/zx/hardware/network, method (*DeviceInfo) HasMinDescriptorLength() bool
+pkg syscall/zx/hardware/network, method (*DeviceInfo) HasMinRxBufferLength() bool
+pkg syscall/zx/hardware/network, method (*DeviceInfo) HasMinTxBufferHead() bool
+pkg syscall/zx/hardware/network, method (*DeviceInfo) HasMinTxBufferLength() bool
+pkg syscall/zx/hardware/network, method (*DeviceInfo) HasMinTxBufferTail() bool
+pkg syscall/zx/hardware/network, method (*DeviceInfo) HasRxAccel() bool
+pkg syscall/zx/hardware/network, method (*DeviceInfo) HasRxDepth() bool
+pkg syscall/zx/hardware/network, method (*DeviceInfo) HasTxAccel() bool
+pkg syscall/zx/hardware/network, method (*DeviceInfo) HasTxDepth() bool
+pkg syscall/zx/hardware/network, method (*DeviceInfo) HasUnknownData() bool
+pkg syscall/zx/hardware/network, method (*DeviceInfo) SetBufferAlignment(uint32)
+pkg syscall/zx/hardware/network, method (*DeviceInfo) SetDescriptorVersion(uint8)
+pkg syscall/zx/hardware/network, method (*DeviceInfo) SetMaxBufferLength(uint32)
+pkg syscall/zx/hardware/network, method (*DeviceInfo) SetMaxBufferParts(uint8)
+pkg syscall/zx/hardware/network, method (*DeviceInfo) SetMinDescriptorLength(uint8)
+pkg syscall/zx/hardware/network, method (*DeviceInfo) SetMinRxBufferLength(uint32)
+pkg syscall/zx/hardware/network, method (*DeviceInfo) SetMinTxBufferHead(uint16)
+pkg syscall/zx/hardware/network, method (*DeviceInfo) SetMinTxBufferLength(uint32)
+pkg syscall/zx/hardware/network, method (*DeviceInfo) SetMinTxBufferTail(uint16)
+pkg syscall/zx/hardware/network, method (*DeviceInfo) SetRxAccel([]RxAcceleration)
+pkg syscall/zx/hardware/network, method (*DeviceInfo) SetRxDepth(uint16)
+pkg syscall/zx/hardware/network, method (*DeviceInfo) SetTxAccel([]TxAcceleration)
+pkg syscall/zx/hardware/network, method (*DeviceInfo) SetTxDepth(uint16)
 pkg syscall/zx/hardware/network, method (*DeviceInstanceEventProxy) Handle() *zx.Handle
 pkg syscall/zx/hardware/network, method (*DeviceInstanceWithCtxInterface) GetDevice(context.Context, DeviceWithCtxInterfaceRequest) error
-pkg syscall/zx/hardware/network, method (*DeviceInstanceWithCtxInterface) GetMacAddressing(context.Context, MacAddressingWithCtxInterfaceRequest) error
 pkg syscall/zx/hardware/network, method (*DeviceInstanceWithCtxInterface) Handle() *zx.Handle
 pkg syscall/zx/hardware/network, method (*DeviceInstanceWithCtxInterfaceRequest) Handle() *zx.Handle
 pkg syscall/zx/hardware/network, method (*DeviceInstanceWithCtxStub) Dispatch(fidl.DispatchArgs) (fidl.Message, bool, error)
@@ -1484,16 +1584,22 @@ pkg syscall/zx/hardware/network, method (*DeviceOpenSessionResult) Ordinal() uin
 pkg syscall/zx/hardware/network, method (*DeviceOpenSessionResult) SetErr(int32)
 pkg syscall/zx/hardware/network, method (*DeviceOpenSessionResult) SetResponse(DeviceOpenSessionResponse)
 pkg syscall/zx/hardware/network, method (*DeviceOpenSessionResult) Which() I_deviceOpenSessionResultTag
-pkg syscall/zx/hardware/network, method (*DeviceWithCtxInterface) GetInfo(context.Context) (Info, error)
-pkg syscall/zx/hardware/network, method (*DeviceWithCtxInterface) GetStatus(context.Context) (Status, error)
-pkg syscall/zx/hardware/network, method (*DeviceWithCtxInterface) GetStatusWatcher(context.Context, StatusWatcherWithCtxInterfaceRequest, uint32) error
+pkg syscall/zx/hardware/network, method (*DevicePortEvent) Ordinal() uint64
+pkg syscall/zx/hardware/network, method (*DevicePortEvent) SetAdded(uint8)
+pkg syscall/zx/hardware/network, method (*DevicePortEvent) SetExisting(uint8)
+pkg syscall/zx/hardware/network, method (*DevicePortEvent) SetIdle(Empty)
+pkg syscall/zx/hardware/network, method (*DevicePortEvent) SetRemoved(uint8)
+pkg syscall/zx/hardware/network, method (*DevicePortEvent) Which() I_devicePortEventTag
+pkg syscall/zx/hardware/network, method (*DeviceWithCtxInterface) GetInfo(context.Context) (DeviceInfo, error)
+pkg syscall/zx/hardware/network, method (*DeviceWithCtxInterface) GetPort(context.Context, uint8, PortWithCtxInterfaceRequest) error
+pkg syscall/zx/hardware/network, method (*DeviceWithCtxInterface) GetPortWatcher(context.Context, PortWatcherWithCtxInterfaceRequest) error
 pkg syscall/zx/hardware/network, method (*DeviceWithCtxInterface) Handle() *zx.Handle
 pkg syscall/zx/hardware/network, method (*DeviceWithCtxInterface) OpenSession(context.Context, string, SessionInfo) (DeviceOpenSessionResult, error)
 pkg syscall/zx/hardware/network, method (*DeviceWithCtxInterfaceRequest) Handle() *zx.Handle
 pkg syscall/zx/hardware/network, method (*DeviceWithCtxStub) Dispatch(fidl.DispatchArgs) (fidl.Message, bool, error)
+pkg syscall/zx/hardware/network, method (*Empty) Marshaler() fidl.Marshaler
 pkg syscall/zx/hardware/network, method (*Fifos) Marshaler() fidl.Marshaler
 pkg syscall/zx/hardware/network, method (*FrameTypeSupport) Marshaler() fidl.Marshaler
-pkg syscall/zx/hardware/network, method (*Info) Marshaler() fidl.Marshaler
 pkg syscall/zx/hardware/network, method (*MacAddressingEventProxy) Handle() *zx.Handle
 pkg syscall/zx/hardware/network, method (*MacAddressingWithCtxInterface) AddMulticastAddress(context.Context, net.MacAddress) (int32, error)
 pkg syscall/zx/hardware/network, method (*MacAddressingWithCtxInterface) GetUnicastAddress(context.Context) (net.MacAddress, error)
@@ -1502,36 +1608,111 @@ pkg syscall/zx/hardware/network, method (*MacAddressingWithCtxInterface) RemoveM
 pkg syscall/zx/hardware/network, method (*MacAddressingWithCtxInterface) SetMode(context.Context, MacFilterMode) (int32, error)
 pkg syscall/zx/hardware/network, method (*MacAddressingWithCtxInterfaceRequest) Handle() *zx.Handle
 pkg syscall/zx/hardware/network, method (*MacAddressingWithCtxStub) Dispatch(fidl.DispatchArgs) (fidl.Message, bool, error)
+pkg syscall/zx/hardware/network, method (*PortEventProxy) Handle() *zx.Handle
+pkg syscall/zx/hardware/network, method (*PortInfo) ClearClass()
+pkg syscall/zx/hardware/network, method (*PortInfo) ClearId()
+pkg syscall/zx/hardware/network, method (*PortInfo) ClearRxTypes()
+pkg syscall/zx/hardware/network, method (*PortInfo) ClearTxTypes()
+pkg syscall/zx/hardware/network, method (*PortInfo) GetClass() DeviceClass
+pkg syscall/zx/hardware/network, method (*PortInfo) GetClassWithDefault(DeviceClass) DeviceClass
+pkg syscall/zx/hardware/network, method (*PortInfo) GetId() uint8
+pkg syscall/zx/hardware/network, method (*PortInfo) GetIdWithDefault(uint8) uint8
+pkg syscall/zx/hardware/network, method (*PortInfo) GetRxTypes() []FrameType
+pkg syscall/zx/hardware/network, method (*PortInfo) GetRxTypesWithDefault([]FrameType) []FrameType
+pkg syscall/zx/hardware/network, method (*PortInfo) GetTxTypes() []FrameTypeSupport
+pkg syscall/zx/hardware/network, method (*PortInfo) GetTxTypesWithDefault([]FrameTypeSupport) []FrameTypeSupport
+pkg syscall/zx/hardware/network, method (*PortInfo) GetUnknownData() map[uint64]fidl.UnknownData
+pkg syscall/zx/hardware/network, method (*PortInfo) HasClass() bool
+pkg syscall/zx/hardware/network, method (*PortInfo) HasId() bool
+pkg syscall/zx/hardware/network, method (*PortInfo) HasRxTypes() bool
+pkg syscall/zx/hardware/network, method (*PortInfo) HasTxTypes() bool
+pkg syscall/zx/hardware/network, method (*PortInfo) HasUnknownData() bool
+pkg syscall/zx/hardware/network, method (*PortInfo) SetClass(DeviceClass)
+pkg syscall/zx/hardware/network, method (*PortInfo) SetId(uint8)
+pkg syscall/zx/hardware/network, method (*PortInfo) SetRxTypes([]FrameType)
+pkg syscall/zx/hardware/network, method (*PortInfo) SetTxTypes([]FrameTypeSupport)
+pkg syscall/zx/hardware/network, method (*PortStatus) ClearFlags()
+pkg syscall/zx/hardware/network, method (*PortStatus) ClearMtu()
+pkg syscall/zx/hardware/network, method (*PortStatus) GetFlags() StatusFlags
+pkg syscall/zx/hardware/network, method (*PortStatus) GetFlagsWithDefault(StatusFlags) StatusFlags
+pkg syscall/zx/hardware/network, method (*PortStatus) GetMtu() uint32
+pkg syscall/zx/hardware/network, method (*PortStatus) GetMtuWithDefault(uint32) uint32
+pkg syscall/zx/hardware/network, method (*PortStatus) GetUnknownData() map[uint64]fidl.UnknownData
+pkg syscall/zx/hardware/network, method (*PortStatus) HasFlags() bool
+pkg syscall/zx/hardware/network, method (*PortStatus) HasMtu() bool
+pkg syscall/zx/hardware/network, method (*PortStatus) HasUnknownData() bool
+pkg syscall/zx/hardware/network, method (*PortStatus) SetFlags(StatusFlags)
+pkg syscall/zx/hardware/network, method (*PortStatus) SetMtu(uint32)
+pkg syscall/zx/hardware/network, method (*PortWatcherEventProxy) Handle() *zx.Handle
+pkg syscall/zx/hardware/network, method (*PortWatcherWithCtxInterface) Handle() *zx.Handle
+pkg syscall/zx/hardware/network, method (*PortWatcherWithCtxInterface) Watch(context.Context) (DevicePortEvent, error)
+pkg syscall/zx/hardware/network, method (*PortWatcherWithCtxInterfaceRequest) Handle() *zx.Handle
+pkg syscall/zx/hardware/network, method (*PortWatcherWithCtxStub) Dispatch(fidl.DispatchArgs) (fidl.Message, bool, error)
+pkg syscall/zx/hardware/network, method (*PortWithCtxInterface) GetInfo(context.Context) (PortInfo, error)
+pkg syscall/zx/hardware/network, method (*PortWithCtxInterface) GetMac(context.Context, MacAddressingWithCtxInterfaceRequest) error
+pkg syscall/zx/hardware/network, method (*PortWithCtxInterface) GetStatus(context.Context) (PortStatus, error)
+pkg syscall/zx/hardware/network, method (*PortWithCtxInterface) GetStatusWatcher(context.Context, StatusWatcherWithCtxInterfaceRequest, uint32) error
+pkg syscall/zx/hardware/network, method (*PortWithCtxInterface) Handle() *zx.Handle
+pkg syscall/zx/hardware/network, method (*PortWithCtxInterfaceRequest) Handle() *zx.Handle
+pkg syscall/zx/hardware/network, method (*PortWithCtxStub) Dispatch(fidl.DispatchArgs) (fidl.Message, bool, error)
+pkg syscall/zx/hardware/network, method (*SessionAttachResponse) Marshaler() fidl.Marshaler
+pkg syscall/zx/hardware/network, method (*SessionAttachResult) Ordinal() uint64
+pkg syscall/zx/hardware/network, method (*SessionAttachResult) SetErr(int32)
+pkg syscall/zx/hardware/network, method (*SessionAttachResult) SetResponse(SessionAttachResponse)
+pkg syscall/zx/hardware/network, method (*SessionAttachResult) Which() I_sessionAttachResultTag
+pkg syscall/zx/hardware/network, method (*SessionDetachResponse) Marshaler() fidl.Marshaler
+pkg syscall/zx/hardware/network, method (*SessionDetachResult) Ordinal() uint64
+pkg syscall/zx/hardware/network, method (*SessionDetachResult) SetErr(int32)
+pkg syscall/zx/hardware/network, method (*SessionDetachResult) SetResponse(SessionDetachResponse)
+pkg syscall/zx/hardware/network, method (*SessionDetachResult) Which() I_sessionDetachResultTag
 pkg syscall/zx/hardware/network, method (*SessionEventProxy) Handle() *zx.Handle
-pkg syscall/zx/hardware/network, method (*SessionInfo) Marshaler() fidl.Marshaler
+pkg syscall/zx/hardware/network, method (*SessionInfo) ClearData()
+pkg syscall/zx/hardware/network, method (*SessionInfo) ClearDescriptorCount()
+pkg syscall/zx/hardware/network, method (*SessionInfo) ClearDescriptorLength()
+pkg syscall/zx/hardware/network, method (*SessionInfo) ClearDescriptorVersion()
+pkg syscall/zx/hardware/network, method (*SessionInfo) ClearDescriptors()
+pkg syscall/zx/hardware/network, method (*SessionInfo) ClearOptions()
+pkg syscall/zx/hardware/network, method (*SessionInfo) GetData() zx.VMO
+pkg syscall/zx/hardware/network, method (*SessionInfo) GetDataWithDefault(zx.VMO) zx.VMO
+pkg syscall/zx/hardware/network, method (*SessionInfo) GetDescriptorCount() uint16
+pkg syscall/zx/hardware/network, method (*SessionInfo) GetDescriptorCountWithDefault(uint16) uint16
+pkg syscall/zx/hardware/network, method (*SessionInfo) GetDescriptorLength() uint8
+pkg syscall/zx/hardware/network, method (*SessionInfo) GetDescriptorLengthWithDefault(uint8) uint8
+pkg syscall/zx/hardware/network, method (*SessionInfo) GetDescriptorVersion() uint8
+pkg syscall/zx/hardware/network, method (*SessionInfo) GetDescriptorVersionWithDefault(uint8) uint8
+pkg syscall/zx/hardware/network, method (*SessionInfo) GetDescriptors() zx.VMO
+pkg syscall/zx/hardware/network, method (*SessionInfo) GetDescriptorsWithDefault(zx.VMO) zx.VMO
+pkg syscall/zx/hardware/network, method (*SessionInfo) GetOptions() SessionFlags
+pkg syscall/zx/hardware/network, method (*SessionInfo) GetOptionsWithDefault(SessionFlags) SessionFlags
+pkg syscall/zx/hardware/network, method (*SessionInfo) GetUnknownData() map[uint64]fidl.UnknownData
+pkg syscall/zx/hardware/network, method (*SessionInfo) HasData() bool
+pkg syscall/zx/hardware/network, method (*SessionInfo) HasDescriptorCount() bool
+pkg syscall/zx/hardware/network, method (*SessionInfo) HasDescriptorLength() bool
+pkg syscall/zx/hardware/network, method (*SessionInfo) HasDescriptorVersion() bool
+pkg syscall/zx/hardware/network, method (*SessionInfo) HasDescriptors() bool
+pkg syscall/zx/hardware/network, method (*SessionInfo) HasOptions() bool
+pkg syscall/zx/hardware/network, method (*SessionInfo) HasUnknownData() bool
+pkg syscall/zx/hardware/network, method (*SessionInfo) SetData(zx.VMO)
+pkg syscall/zx/hardware/network, method (*SessionInfo) SetDescriptorCount(uint16)
+pkg syscall/zx/hardware/network, method (*SessionInfo) SetDescriptorLength(uint8)
+pkg syscall/zx/hardware/network, method (*SessionInfo) SetDescriptorVersion(uint8)
+pkg syscall/zx/hardware/network, method (*SessionInfo) SetDescriptors(zx.VMO)
+pkg syscall/zx/hardware/network, method (*SessionInfo) SetOptions(SessionFlags)
+pkg syscall/zx/hardware/network, method (*SessionWithCtxInterface) Attach(context.Context, uint8, []FrameType) (SessionAttachResult, error)
 pkg syscall/zx/hardware/network, method (*SessionWithCtxInterface) Close(context.Context) error
+pkg syscall/zx/hardware/network, method (*SessionWithCtxInterface) Detach(context.Context, uint8) (SessionDetachResult, error)
 pkg syscall/zx/hardware/network, method (*SessionWithCtxInterface) Handle() *zx.Handle
-pkg syscall/zx/hardware/network, method (*SessionWithCtxInterface) SetPaused(context.Context, bool) error
 pkg syscall/zx/hardware/network, method (*SessionWithCtxInterfaceRequest) Handle() *zx.Handle
 pkg syscall/zx/hardware/network, method (*SessionWithCtxStub) Dispatch(fidl.DispatchArgs) (fidl.Message, bool, error)
-pkg syscall/zx/hardware/network, method (*Status) ClearFlags()
-pkg syscall/zx/hardware/network, method (*Status) ClearMtu()
-pkg syscall/zx/hardware/network, method (*Status) GetFlags() StatusFlags
-pkg syscall/zx/hardware/network, method (*Status) GetFlagsWithDefault(StatusFlags) StatusFlags
-pkg syscall/zx/hardware/network, method (*Status) GetMtu() uint32
-pkg syscall/zx/hardware/network, method (*Status) GetMtuWithDefault(uint32) uint32
-pkg syscall/zx/hardware/network, method (*Status) GetUnknownData() map[uint64]fidl.UnknownData
-pkg syscall/zx/hardware/network, method (*Status) HasFlags() bool
-pkg syscall/zx/hardware/network, method (*Status) HasMtu() bool
-pkg syscall/zx/hardware/network, method (*Status) HasUnknownData() bool
-pkg syscall/zx/hardware/network, method (*Status) SetFlags(StatusFlags)
-pkg syscall/zx/hardware/network, method (*Status) SetMtu(uint32)
 pkg syscall/zx/hardware/network, method (*StatusWatcherEventProxy) Handle() *zx.Handle
 pkg syscall/zx/hardware/network, method (*StatusWatcherWithCtxInterface) Handle() *zx.Handle
-pkg syscall/zx/hardware/network, method (*StatusWatcherWithCtxInterface) WatchStatus(context.Context) (Status, error)
+pkg syscall/zx/hardware/network, method (*StatusWatcherWithCtxInterface) WatchStatus(context.Context) (PortStatus, error)
 pkg syscall/zx/hardware/network, method (*StatusWatcherWithCtxInterfaceRequest) Handle() *zx.Handle
 pkg syscall/zx/hardware/network, method (*StatusWatcherWithCtxStub) Dispatch(fidl.DispatchArgs) (fidl.Message, bool, error)
 pkg syscall/zx/hardware/network, method (DeviceClass) I_EnumIsStrict() bool
 pkg syscall/zx/hardware/network, method (DeviceClass) I_EnumValues() []DeviceClass
 pkg syscall/zx/hardware/network, method (DeviceClass) IsUnknown() bool
 pkg syscall/zx/hardware/network, method (DeviceClass) String() string
-pkg syscall/zx/hardware/network, method (DeviceWithCtxInterfaceRequest) Name() string
-pkg syscall/zx/hardware/network, method (DeviceWithCtxInterfaceRequest) ToChannel() zx.Channel
 pkg syscall/zx/hardware/network, method (EthernetFeatures) ClearBits(EthernetFeatures) EthernetFeatures
 pkg syscall/zx/hardware/network, method (EthernetFeatures) GetUnknownBits() uint64
 pkg syscall/zx/hardware/network, method (EthernetFeatures) HasBits(EthernetFeatures) bool
@@ -1548,8 +1729,6 @@ pkg syscall/zx/hardware/network, method (InfoType) I_EnumIsStrict() bool
 pkg syscall/zx/hardware/network, method (InfoType) I_EnumValues() []InfoType
 pkg syscall/zx/hardware/network, method (InfoType) IsUnknown() bool
 pkg syscall/zx/hardware/network, method (InfoType) String() string
-pkg syscall/zx/hardware/network, method (MacAddressingWithCtxInterfaceRequest) Name() string
-pkg syscall/zx/hardware/network, method (MacAddressingWithCtxInterfaceRequest) ToChannel() zx.Channel
 pkg syscall/zx/hardware/network, method (MacFilterMode) I_EnumIsStrict() bool
 pkg syscall/zx/hardware/network, method (MacFilterMode) I_EnumValues() []MacFilterMode
 pkg syscall/zx/hardware/network, method (MacFilterMode) IsUnknown() bool
@@ -1605,11 +1784,38 @@ pkg syscall/zx/hardware/network, method (TxReturnFlags) String() string
 pkg syscall/zx/hardware/network, type DeviceClass uint16
 pkg syscall/zx/hardware/network, type DeviceEventProxy struct
 pkg syscall/zx/hardware/network, type DeviceEventProxy struct, embedded zx.Channel
+pkg syscall/zx/hardware/network, type DeviceInfo struct
+pkg syscall/zx/hardware/network, type DeviceInfo struct, BufferAlignment uint32
+pkg syscall/zx/hardware/network, type DeviceInfo struct, BufferAlignmentPresent bool
+pkg syscall/zx/hardware/network, type DeviceInfo struct, DescriptorVersion uint8
+pkg syscall/zx/hardware/network, type DeviceInfo struct, DescriptorVersionPresent bool
+pkg syscall/zx/hardware/network, type DeviceInfo struct, I_unknownData interface{}
+pkg syscall/zx/hardware/network, type DeviceInfo struct, MaxBufferLength uint32
+pkg syscall/zx/hardware/network, type DeviceInfo struct, MaxBufferLengthPresent bool
+pkg syscall/zx/hardware/network, type DeviceInfo struct, MaxBufferParts uint8
+pkg syscall/zx/hardware/network, type DeviceInfo struct, MaxBufferPartsPresent bool
+pkg syscall/zx/hardware/network, type DeviceInfo struct, MinDescriptorLength uint8
+pkg syscall/zx/hardware/network, type DeviceInfo struct, MinDescriptorLengthPresent bool
+pkg syscall/zx/hardware/network, type DeviceInfo struct, MinRxBufferLength uint32
+pkg syscall/zx/hardware/network, type DeviceInfo struct, MinRxBufferLengthPresent bool
+pkg syscall/zx/hardware/network, type DeviceInfo struct, MinTxBufferHead uint16
+pkg syscall/zx/hardware/network, type DeviceInfo struct, MinTxBufferHeadPresent bool
+pkg syscall/zx/hardware/network, type DeviceInfo struct, MinTxBufferLength uint32
+pkg syscall/zx/hardware/network, type DeviceInfo struct, MinTxBufferLengthPresent bool
+pkg syscall/zx/hardware/network, type DeviceInfo struct, MinTxBufferTail uint16
+pkg syscall/zx/hardware/network, type DeviceInfo struct, MinTxBufferTailPresent bool
+pkg syscall/zx/hardware/network, type DeviceInfo struct, RxAccel []RxAcceleration
+pkg syscall/zx/hardware/network, type DeviceInfo struct, RxAccelPresent bool
+pkg syscall/zx/hardware/network, type DeviceInfo struct, RxDepth uint16
+pkg syscall/zx/hardware/network, type DeviceInfo struct, RxDepthPresent bool
+pkg syscall/zx/hardware/network, type DeviceInfo struct, TxAccel []TxAcceleration
+pkg syscall/zx/hardware/network, type DeviceInfo struct, TxAccelPresent bool
+pkg syscall/zx/hardware/network, type DeviceInfo struct, TxDepth uint16
+pkg syscall/zx/hardware/network, type DeviceInfo struct, TxDepthPresent bool
 pkg syscall/zx/hardware/network, type DeviceInstanceEventProxy struct
 pkg syscall/zx/hardware/network, type DeviceInstanceEventProxy struct, embedded zx.Channel
-pkg syscall/zx/hardware/network, type DeviceInstanceWithCtx interface { GetDevice, GetMacAddressing }
+pkg syscall/zx/hardware/network, type DeviceInstanceWithCtx interface { GetDevice }
 pkg syscall/zx/hardware/network, type DeviceInstanceWithCtx interface, GetDevice(context.Context, DeviceWithCtxInterfaceRequest) error
-pkg syscall/zx/hardware/network, type DeviceInstanceWithCtx interface, GetMacAddressing(context.Context, MacAddressingWithCtxInterfaceRequest) error
 pkg syscall/zx/hardware/network, type DeviceInstanceWithCtxInterface struct
 pkg syscall/zx/hardware/network, type DeviceInstanceWithCtxInterface struct, embedded zx.Channel
 pkg syscall/zx/hardware/network, type DeviceInstanceWithCtxInterfaceRequest struct
@@ -1624,10 +1830,16 @@ pkg syscall/zx/hardware/network, type DeviceOpenSessionResult struct
 pkg syscall/zx/hardware/network, type DeviceOpenSessionResult struct, Err int32
 pkg syscall/zx/hardware/network, type DeviceOpenSessionResult struct, Response DeviceOpenSessionResponse
 pkg syscall/zx/hardware/network, type DeviceOpenSessionResult struct, embedded I_deviceOpenSessionResultTag
-pkg syscall/zx/hardware/network, type DeviceWithCtx interface { GetInfo, GetStatus, GetStatusWatcher, OpenSession }
-pkg syscall/zx/hardware/network, type DeviceWithCtx interface, GetInfo(context.Context) (Info, error)
-pkg syscall/zx/hardware/network, type DeviceWithCtx interface, GetStatus(context.Context) (Status, error)
-pkg syscall/zx/hardware/network, type DeviceWithCtx interface, GetStatusWatcher(context.Context, StatusWatcherWithCtxInterfaceRequest, uint32) error
+pkg syscall/zx/hardware/network, type DevicePortEvent struct
+pkg syscall/zx/hardware/network, type DevicePortEvent struct, Added uint8
+pkg syscall/zx/hardware/network, type DevicePortEvent struct, Existing uint8
+pkg syscall/zx/hardware/network, type DevicePortEvent struct, Idle Empty
+pkg syscall/zx/hardware/network, type DevicePortEvent struct, Removed uint8
+pkg syscall/zx/hardware/network, type DevicePortEvent struct, embedded I_devicePortEventTag
+pkg syscall/zx/hardware/network, type DeviceWithCtx interface { GetInfo, GetPort, GetPortWatcher, OpenSession }
+pkg syscall/zx/hardware/network, type DeviceWithCtx interface, GetInfo(context.Context) (DeviceInfo, error)
+pkg syscall/zx/hardware/network, type DeviceWithCtx interface, GetPort(context.Context, uint8, PortWithCtxInterfaceRequest) error
+pkg syscall/zx/hardware/network, type DeviceWithCtx interface, GetPortWatcher(context.Context, PortWatcherWithCtxInterfaceRequest) error
 pkg syscall/zx/hardware/network, type DeviceWithCtx interface, OpenSession(context.Context, string, SessionInfo) (DeviceOpenSessionResult, error)
 pkg syscall/zx/hardware/network, type DeviceWithCtxInterface struct
 pkg syscall/zx/hardware/network, type DeviceWithCtxInterface struct, embedded zx.Channel
@@ -1636,6 +1848,7 @@ pkg syscall/zx/hardware/network, type DeviceWithCtxInterfaceRequest struct, embe
 pkg syscall/zx/hardware/network, type DeviceWithCtxStub struct
 pkg syscall/zx/hardware/network, type DeviceWithCtxStub struct, Impl DeviceWithCtx
 pkg syscall/zx/hardware/network, type DeviceWithCtxTransitionalBase struct
+pkg syscall/zx/hardware/network, type Empty struct
 pkg syscall/zx/hardware/network, type EthernetFeatures uint32
 pkg syscall/zx/hardware/network, type Fifos struct
 pkg syscall/zx/hardware/network, type Fifos struct, Rx zx.Handle
@@ -1646,22 +1859,9 @@ pkg syscall/zx/hardware/network, type FrameTypeSupport struct, Features uint32
 pkg syscall/zx/hardware/network, type FrameTypeSupport struct, SupportedFlags TxFlags
 pkg syscall/zx/hardware/network, type FrameTypeSupport struct, Type FrameType
 pkg syscall/zx/hardware/network, type I_deviceOpenSessionResultTag uint64
-pkg syscall/zx/hardware/network, type Info struct
-pkg syscall/zx/hardware/network, type Info struct, BufferAlignment uint32
-pkg syscall/zx/hardware/network, type Info struct, Class DeviceClass
-pkg syscall/zx/hardware/network, type Info struct, DescriptorVersion uint8
-pkg syscall/zx/hardware/network, type Info struct, MaxBufferLength uint32
-pkg syscall/zx/hardware/network, type Info struct, MinDescriptorLength uint8
-pkg syscall/zx/hardware/network, type Info struct, MinRxBufferLength uint32
-pkg syscall/zx/hardware/network, type Info struct, MinTxBufferHead uint16
-pkg syscall/zx/hardware/network, type Info struct, MinTxBufferLength uint32
-pkg syscall/zx/hardware/network, type Info struct, MinTxBufferTail uint16
-pkg syscall/zx/hardware/network, type Info struct, RxAccel []RxAcceleration
-pkg syscall/zx/hardware/network, type Info struct, RxDepth uint16
-pkg syscall/zx/hardware/network, type Info struct, RxTypes []FrameType
-pkg syscall/zx/hardware/network, type Info struct, TxAccel []TxAcceleration
-pkg syscall/zx/hardware/network, type Info struct, TxDepth uint16
-pkg syscall/zx/hardware/network, type Info struct, TxTypes []FrameTypeSupport
+pkg syscall/zx/hardware/network, type I_devicePortEventTag uint64
+pkg syscall/zx/hardware/network, type I_sessionAttachResultTag uint64
+pkg syscall/zx/hardware/network, type I_sessionDetachResultTag uint64
 pkg syscall/zx/hardware/network, type InfoType uint32
 pkg syscall/zx/hardware/network, type MacAddressingEventProxy struct
 pkg syscall/zx/hardware/network, type MacAddressingEventProxy struct, embedded zx.Channel
@@ -1678,22 +1878,80 @@ pkg syscall/zx/hardware/network, type MacAddressingWithCtxStub struct
 pkg syscall/zx/hardware/network, type MacAddressingWithCtxStub struct, Impl MacAddressingWithCtx
 pkg syscall/zx/hardware/network, type MacAddressingWithCtxTransitionalBase struct
 pkg syscall/zx/hardware/network, type MacFilterMode uint32
+pkg syscall/zx/hardware/network, type PortEventProxy struct
+pkg syscall/zx/hardware/network, type PortEventProxy struct, embedded zx.Channel
+pkg syscall/zx/hardware/network, type PortInfo struct
+pkg syscall/zx/hardware/network, type PortInfo struct, Class DeviceClass
+pkg syscall/zx/hardware/network, type PortInfo struct, ClassPresent bool
+pkg syscall/zx/hardware/network, type PortInfo struct, I_unknownData interface{}
+pkg syscall/zx/hardware/network, type PortInfo struct, Id uint8
+pkg syscall/zx/hardware/network, type PortInfo struct, IdPresent bool
+pkg syscall/zx/hardware/network, type PortInfo struct, RxTypes []FrameType
+pkg syscall/zx/hardware/network, type PortInfo struct, RxTypesPresent bool
+pkg syscall/zx/hardware/network, type PortInfo struct, TxTypes []FrameTypeSupport
+pkg syscall/zx/hardware/network, type PortInfo struct, TxTypesPresent bool
+pkg syscall/zx/hardware/network, type PortStatus struct
+pkg syscall/zx/hardware/network, type PortStatus struct, Flags StatusFlags
+pkg syscall/zx/hardware/network, type PortStatus struct, FlagsPresent bool
+pkg syscall/zx/hardware/network, type PortStatus struct, I_unknownData interface{}
+pkg syscall/zx/hardware/network, type PortStatus struct, Mtu uint32
+pkg syscall/zx/hardware/network, type PortStatus struct, MtuPresent bool
+pkg syscall/zx/hardware/network, type PortWatcherEventProxy struct
+pkg syscall/zx/hardware/network, type PortWatcherEventProxy struct, embedded zx.Channel
+pkg syscall/zx/hardware/network, type PortWatcherWithCtx interface { Watch }
+pkg syscall/zx/hardware/network, type PortWatcherWithCtx interface, Watch(context.Context) (DevicePortEvent, error)
+pkg syscall/zx/hardware/network, type PortWatcherWithCtxInterface struct
+pkg syscall/zx/hardware/network, type PortWatcherWithCtxInterface struct, embedded zx.Channel
+pkg syscall/zx/hardware/network, type PortWatcherWithCtxInterfaceRequest struct
+pkg syscall/zx/hardware/network, type PortWatcherWithCtxInterfaceRequest struct, embedded zx.Channel
+pkg syscall/zx/hardware/network, type PortWatcherWithCtxStub struct
+pkg syscall/zx/hardware/network, type PortWatcherWithCtxStub struct, Impl PortWatcherWithCtx
+pkg syscall/zx/hardware/network, type PortWatcherWithCtxTransitionalBase struct
+pkg syscall/zx/hardware/network, type PortWithCtx interface { GetInfo, GetMac, GetStatus, GetStatusWatcher }
+pkg syscall/zx/hardware/network, type PortWithCtx interface, GetInfo(context.Context) (PortInfo, error)
+pkg syscall/zx/hardware/network, type PortWithCtx interface, GetMac(context.Context, MacAddressingWithCtxInterfaceRequest) error
+pkg syscall/zx/hardware/network, type PortWithCtx interface, GetStatus(context.Context) (PortStatus, error)
+pkg syscall/zx/hardware/network, type PortWithCtx interface, GetStatusWatcher(context.Context, StatusWatcherWithCtxInterfaceRequest, uint32) error
+pkg syscall/zx/hardware/network, type PortWithCtxInterface struct
+pkg syscall/zx/hardware/network, type PortWithCtxInterface struct, embedded zx.Channel
+pkg syscall/zx/hardware/network, type PortWithCtxInterfaceRequest struct
+pkg syscall/zx/hardware/network, type PortWithCtxInterfaceRequest struct, embedded zx.Channel
+pkg syscall/zx/hardware/network, type PortWithCtxStub struct
+pkg syscall/zx/hardware/network, type PortWithCtxStub struct, Impl PortWithCtx
+pkg syscall/zx/hardware/network, type PortWithCtxTransitionalBase struct
 pkg syscall/zx/hardware/network, type RxAcceleration uint8
 pkg syscall/zx/hardware/network, type RxFlags uint32
+pkg syscall/zx/hardware/network, type SessionAttachResponse struct
+pkg syscall/zx/hardware/network, type SessionAttachResult struct
+pkg syscall/zx/hardware/network, type SessionAttachResult struct, Err int32
+pkg syscall/zx/hardware/network, type SessionAttachResult struct, Response SessionAttachResponse
+pkg syscall/zx/hardware/network, type SessionAttachResult struct, embedded I_sessionAttachResultTag
+pkg syscall/zx/hardware/network, type SessionDetachResponse struct
+pkg syscall/zx/hardware/network, type SessionDetachResult struct
+pkg syscall/zx/hardware/network, type SessionDetachResult struct, Err int32
+pkg syscall/zx/hardware/network, type SessionDetachResult struct, Response SessionDetachResponse
+pkg syscall/zx/hardware/network, type SessionDetachResult struct, embedded I_sessionDetachResultTag
 pkg syscall/zx/hardware/network, type SessionEventProxy struct
 pkg syscall/zx/hardware/network, type SessionEventProxy struct, embedded zx.Channel
 pkg syscall/zx/hardware/network, type SessionFlags uint16
 pkg syscall/zx/hardware/network, type SessionInfo struct
 pkg syscall/zx/hardware/network, type SessionInfo struct, Data zx.VMO
+pkg syscall/zx/hardware/network, type SessionInfo struct, DataPresent bool
 pkg syscall/zx/hardware/network, type SessionInfo struct, DescriptorCount uint16
+pkg syscall/zx/hardware/network, type SessionInfo struct, DescriptorCountPresent bool
 pkg syscall/zx/hardware/network, type SessionInfo struct, DescriptorLength uint8
+pkg syscall/zx/hardware/network, type SessionInfo struct, DescriptorLengthPresent bool
 pkg syscall/zx/hardware/network, type SessionInfo struct, DescriptorVersion uint8
+pkg syscall/zx/hardware/network, type SessionInfo struct, DescriptorVersionPresent bool
 pkg syscall/zx/hardware/network, type SessionInfo struct, Descriptors zx.VMO
+pkg syscall/zx/hardware/network, type SessionInfo struct, DescriptorsPresent bool
+pkg syscall/zx/hardware/network, type SessionInfo struct, I_unknownData interface{}
 pkg syscall/zx/hardware/network, type SessionInfo struct, Options SessionFlags
-pkg syscall/zx/hardware/network, type SessionInfo struct, RxFrames []FrameType
-pkg syscall/zx/hardware/network, type SessionWithCtx interface { Close, SetPaused }
+pkg syscall/zx/hardware/network, type SessionInfo struct, OptionsPresent bool
+pkg syscall/zx/hardware/network, type SessionWithCtx interface { Attach, Close, Detach }
+pkg syscall/zx/hardware/network, type SessionWithCtx interface, Attach(context.Context, uint8, []FrameType) (SessionAttachResult, error)
 pkg syscall/zx/hardware/network, type SessionWithCtx interface, Close(context.Context) error
-pkg syscall/zx/hardware/network, type SessionWithCtx interface, SetPaused(context.Context, bool) error
+pkg syscall/zx/hardware/network, type SessionWithCtx interface, Detach(context.Context, uint8) (SessionDetachResult, error)
 pkg syscall/zx/hardware/network, type SessionWithCtxInterface struct
 pkg syscall/zx/hardware/network, type SessionWithCtxInterface struct, embedded zx.Channel
 pkg syscall/zx/hardware/network, type SessionWithCtxInterfaceRequest struct
@@ -1701,17 +1959,11 @@ pkg syscall/zx/hardware/network, type SessionWithCtxInterfaceRequest struct, emb
 pkg syscall/zx/hardware/network, type SessionWithCtxStub struct
 pkg syscall/zx/hardware/network, type SessionWithCtxStub struct, Impl SessionWithCtx
 pkg syscall/zx/hardware/network, type SessionWithCtxTransitionalBase struct
-pkg syscall/zx/hardware/network, type Status struct
-pkg syscall/zx/hardware/network, type Status struct, Flags StatusFlags
-pkg syscall/zx/hardware/network, type Status struct, FlagsPresent bool
-pkg syscall/zx/hardware/network, type Status struct, I_unknownData interface{}
-pkg syscall/zx/hardware/network, type Status struct, Mtu uint32
-pkg syscall/zx/hardware/network, type Status struct, MtuPresent bool
 pkg syscall/zx/hardware/network, type StatusFlags uint32
 pkg syscall/zx/hardware/network, type StatusWatcherEventProxy struct
 pkg syscall/zx/hardware/network, type StatusWatcherEventProxy struct, embedded zx.Channel
 pkg syscall/zx/hardware/network, type StatusWatcherWithCtx interface { WatchStatus }
-pkg syscall/zx/hardware/network, type StatusWatcherWithCtx interface, WatchStatus(context.Context) (Status, error)
+pkg syscall/zx/hardware/network, type StatusWatcherWithCtx interface, WatchStatus(context.Context) (PortStatus, error)
 pkg syscall/zx/hardware/network, type StatusWatcherWithCtxInterface struct
 pkg syscall/zx/hardware/network, type StatusWatcherWithCtxInterface struct, embedded zx.Channel
 pkg syscall/zx/hardware/network, type StatusWatcherWithCtxInterfaceRequest struct
@@ -2083,6 +2335,7 @@ pkg syscall/zx/io, method (*DirectoryAdminWithCtxStub) Dispatch(fidl.DispatchArg
 pkg syscall/zx/io, method (*DirectoryAdminWithCtxTransitionalBase) AdvisoryLock(context.Context, io2.AdvisoryLockRequest) (io2.AdvisoryLockingAdvisoryLockResult, error)
 pkg syscall/zx/io, method (*DirectoryAdminWithCtxTransitionalBase) NodeGetFlags(context.Context) (int32, uint32, error)
 pkg syscall/zx/io, method (*DirectoryAdminWithCtxTransitionalBase) NodeSetFlags(context.Context, uint32) (int32, error)
+pkg syscall/zx/io, method (*DirectoryAdminWithCtxTransitionalBase) Rename(context.Context, string, zx.Handle, string) (int32, error)
 pkg syscall/zx/io, method (*DirectoryAdminWithCtxTransitionalBase) Unlink2(context.Context, string, io2.UnlinkOptions) (DirectoryUnlink2Result, error)
 pkg syscall/zx/io, method (*DirectoryEventProxy) Handle() *zx.Handle
 pkg syscall/zx/io, method (*DirectoryEventProxy) OnOpen(int32, *NodeInfo) error
@@ -2129,6 +2382,7 @@ pkg syscall/zx/io, method (*DirectoryWithCtxStub) Dispatch(fidl.DispatchArgs) (f
 pkg syscall/zx/io, method (*DirectoryWithCtxTransitionalBase) AdvisoryLock(context.Context, io2.AdvisoryLockRequest) (io2.AdvisoryLockingAdvisoryLockResult, error)
 pkg syscall/zx/io, method (*DirectoryWithCtxTransitionalBase) NodeGetFlags(context.Context) (int32, uint32, error)
 pkg syscall/zx/io, method (*DirectoryWithCtxTransitionalBase) NodeSetFlags(context.Context, uint32) (int32, error)
+pkg syscall/zx/io, method (*DirectoryWithCtxTransitionalBase) Rename(context.Context, string, zx.Handle, string) (int32, error)
 pkg syscall/zx/io, method (*DirectoryWithCtxTransitionalBase) Unlink2(context.Context, string, io2.UnlinkOptions) (DirectoryUnlink2Result, error)
 pkg syscall/zx/io, method (*FileEventProxy) Handle() *zx.Handle
 pkg syscall/zx/io, method (*FileEventProxy) OnOpen(int32, *NodeInfo) error
@@ -4548,10 +4802,22 @@ pkg syscall/zx/net/stack, const StackGetInterfaceInfoResultErr = 2
 pkg syscall/zx/net/stack, const StackGetInterfaceInfoResultErr ideal-int
 pkg syscall/zx/net/stack, const StackGetInterfaceInfoResultResponse = 1
 pkg syscall/zx/net/stack, const StackGetInterfaceInfoResultResponse ideal-int
+pkg syscall/zx/net/stack, const StackGetInterfaceIpForwardingOrdinal = 2650870805144406172
+pkg syscall/zx/net/stack, const StackGetInterfaceIpForwardingOrdinal uint64
+pkg syscall/zx/net/stack, const StackGetInterfaceIpForwardingResultErr = 2
+pkg syscall/zx/net/stack, const StackGetInterfaceIpForwardingResultErr ideal-int
+pkg syscall/zx/net/stack, const StackGetInterfaceIpForwardingResultResponse = 1
+pkg syscall/zx/net/stack, const StackGetInterfaceIpForwardingResultResponse ideal-int
 pkg syscall/zx/net/stack, const StackListInterfacesOrdinal = 8671789085580757092
 pkg syscall/zx/net/stack, const StackListInterfacesOrdinal uint64
 pkg syscall/zx/net/stack, const StackName = "fuchsia.net.stack.Stack"
 pkg syscall/zx/net/stack, const StackName ideal-string
+pkg syscall/zx/net/stack, const StackSetInterfaceIpForwardingOrdinal = 8768076537535215817
+pkg syscall/zx/net/stack, const StackSetInterfaceIpForwardingOrdinal uint64
+pkg syscall/zx/net/stack, const StackSetInterfaceIpForwardingResultErr = 2
+pkg syscall/zx/net/stack, const StackSetInterfaceIpForwardingResultErr ideal-int
+pkg syscall/zx/net/stack, const StackSetInterfaceIpForwardingResultResponse = 1
+pkg syscall/zx/net/stack, const StackSetInterfaceIpForwardingResultResponse ideal-int
 pkg syscall/zx/net/stack, func DeviceDefinitionWithEthernet(EthernetDeviceDefinition) DeviceDefinition
 pkg syscall/zx/net/stack, func DeviceDefinitionWithIp(network.DeviceWithCtxInterface) DeviceDefinition
 pkg syscall/zx/net/stack, func ForwardingDestinationWithDeviceId(uint64) ForwardingDestination
@@ -4584,6 +4850,10 @@ pkg syscall/zx/net/stack, func StackEnablePacketFilterResultWithErr(Error) Stack
 pkg syscall/zx/net/stack, func StackEnablePacketFilterResultWithResponse(StackEnablePacketFilterResponse) StackEnablePacketFilterResult
 pkg syscall/zx/net/stack, func StackGetInterfaceInfoResultWithErr(Error) StackGetInterfaceInfoResult
 pkg syscall/zx/net/stack, func StackGetInterfaceInfoResultWithResponse(StackGetInterfaceInfoResponse) StackGetInterfaceInfoResult
+pkg syscall/zx/net/stack, func StackGetInterfaceIpForwardingResultWithErr(Error) StackGetInterfaceIpForwardingResult
+pkg syscall/zx/net/stack, func StackGetInterfaceIpForwardingResultWithResponse(StackGetInterfaceIpForwardingResponse) StackGetInterfaceIpForwardingResult
+pkg syscall/zx/net/stack, func StackSetInterfaceIpForwardingResultWithErr(Error) StackSetInterfaceIpForwardingResult
+pkg syscall/zx/net/stack, func StackSetInterfaceIpForwardingResultWithResponse(StackSetInterfaceIpForwardingResponse) StackSetInterfaceIpForwardingResult
 pkg syscall/zx/net/stack, method (*DeviceDefinition) Ordinal() uint64
 pkg syscall/zx/net/stack, method (*DeviceDefinition) SetEthernet(EthernetDeviceDefinition)
 pkg syscall/zx/net/stack, method (*DeviceDefinition) SetIp(network.DeviceWithCtxInterface)
@@ -4685,6 +4955,16 @@ pkg syscall/zx/net/stack, method (*StackGetInterfaceInfoResult) Ordinal() uint64
 pkg syscall/zx/net/stack, method (*StackGetInterfaceInfoResult) SetErr(Error)
 pkg syscall/zx/net/stack, method (*StackGetInterfaceInfoResult) SetResponse(StackGetInterfaceInfoResponse)
 pkg syscall/zx/net/stack, method (*StackGetInterfaceInfoResult) Which() I_stackGetInterfaceInfoResultTag
+pkg syscall/zx/net/stack, method (*StackGetInterfaceIpForwardingResponse) Marshaler() fidl.Marshaler
+pkg syscall/zx/net/stack, method (*StackGetInterfaceIpForwardingResult) Ordinal() uint64
+pkg syscall/zx/net/stack, method (*StackGetInterfaceIpForwardingResult) SetErr(Error)
+pkg syscall/zx/net/stack, method (*StackGetInterfaceIpForwardingResult) SetResponse(StackGetInterfaceIpForwardingResponse)
+pkg syscall/zx/net/stack, method (*StackGetInterfaceIpForwardingResult) Which() I_stackGetInterfaceIpForwardingResultTag
+pkg syscall/zx/net/stack, method (*StackSetInterfaceIpForwardingResponse) Marshaler() fidl.Marshaler
+pkg syscall/zx/net/stack, method (*StackSetInterfaceIpForwardingResult) Ordinal() uint64
+pkg syscall/zx/net/stack, method (*StackSetInterfaceIpForwardingResult) SetErr(Error)
+pkg syscall/zx/net/stack, method (*StackSetInterfaceIpForwardingResult) SetResponse(StackSetInterfaceIpForwardingResponse)
+pkg syscall/zx/net/stack, method (*StackSetInterfaceIpForwardingResult) Which() I_stackSetInterfaceIpForwardingResultTag
 pkg syscall/zx/net/stack, method (*StackWithCtxInterface) AddEthernetInterface(context.Context, string, ethernet.DeviceWithCtxInterface) (StackAddEthernetInterfaceResult, error)
 pkg syscall/zx/net/stack, method (*StackWithCtxInterface) AddForwardingEntry(context.Context, ForwardingEntry) (StackAddForwardingEntryResult, error)
 pkg syscall/zx/net/stack, method (*StackWithCtxInterface) AddInterface(context.Context, InterfaceConfig, DeviceDefinition) (StackAddInterfaceResult, error)
@@ -4701,8 +4981,10 @@ pkg syscall/zx/net/stack, method (*StackWithCtxInterface) EnablePacketFilter(con
 pkg syscall/zx/net/stack, method (*StackWithCtxInterface) GetDnsServerWatcher(context.Context, name.DnsServerWatcherWithCtxInterfaceRequest) error
 pkg syscall/zx/net/stack, method (*StackWithCtxInterface) GetForwardingTable(context.Context) ([]ForwardingEntry, error)
 pkg syscall/zx/net/stack, method (*StackWithCtxInterface) GetInterfaceInfo(context.Context, uint64) (StackGetInterfaceInfoResult, error)
+pkg syscall/zx/net/stack, method (*StackWithCtxInterface) GetInterfaceIpForwarding(context.Context, uint64, net.IpVersion) (StackGetInterfaceIpForwardingResult, error)
 pkg syscall/zx/net/stack, method (*StackWithCtxInterface) Handle() *zx.Handle
 pkg syscall/zx/net/stack, method (*StackWithCtxInterface) ListInterfaces(context.Context) ([]InterfaceInfo, error)
+pkg syscall/zx/net/stack, method (*StackWithCtxInterface) SetInterfaceIpForwarding(context.Context, uint64, net.IpVersion, bool) (StackSetInterfaceIpForwardingResult, error)
 pkg syscall/zx/net/stack, method (*StackWithCtxInterfaceRequest) Handle() *zx.Handle
 pkg syscall/zx/net/stack, method (*StackWithCtxStub) Dispatch(fidl.DispatchArgs) (fidl.Message, bool, error)
 pkg syscall/zx/net/stack, method (AdministrativeStatus) I_EnumIsStrict() bool
@@ -4752,6 +5034,8 @@ pkg syscall/zx/net/stack, type I_stackDisablePacketFilterResultTag uint64
 pkg syscall/zx/net/stack, type I_stackEnableInterfaceResultTag uint64
 pkg syscall/zx/net/stack, type I_stackEnablePacketFilterResultTag uint64
 pkg syscall/zx/net/stack, type I_stackGetInterfaceInfoResultTag uint64
+pkg syscall/zx/net/stack, type I_stackGetInterfaceIpForwardingResultTag uint64
+pkg syscall/zx/net/stack, type I_stackSetInterfaceIpForwardingResultTag uint64
 pkg syscall/zx/net/stack, type InterfaceConfig struct
 pkg syscall/zx/net/stack, type InterfaceConfig struct, I_unknownData interface{}
 pkg syscall/zx/net/stack, type InterfaceConfig struct, Metric uint32
@@ -4856,7 +5140,18 @@ pkg syscall/zx/net/stack, type StackGetInterfaceInfoResult struct
 pkg syscall/zx/net/stack, type StackGetInterfaceInfoResult struct, Err Error
 pkg syscall/zx/net/stack, type StackGetInterfaceInfoResult struct, Response StackGetInterfaceInfoResponse
 pkg syscall/zx/net/stack, type StackGetInterfaceInfoResult struct, embedded I_stackGetInterfaceInfoResultTag
-pkg syscall/zx/net/stack, type StackWithCtx interface { AddEthernetInterface, AddForwardingEntry, AddInterface, AddInterfaceAddress, DelEthernetInterface, DelForwardingEntry, DelInterfaceAddress, DisableInterface, DisableIpForwarding, DisablePacketFilter, EnableInterface, EnableIpForwarding, EnablePacketFilter, GetDnsServerWatcher, GetForwardingTable, GetInterfaceInfo, ListInterfaces }
+pkg syscall/zx/net/stack, type StackGetInterfaceIpForwardingResponse struct
+pkg syscall/zx/net/stack, type StackGetInterfaceIpForwardingResponse struct, Enabled bool
+pkg syscall/zx/net/stack, type StackGetInterfaceIpForwardingResult struct
+pkg syscall/zx/net/stack, type StackGetInterfaceIpForwardingResult struct, Err Error
+pkg syscall/zx/net/stack, type StackGetInterfaceIpForwardingResult struct, Response StackGetInterfaceIpForwardingResponse
+pkg syscall/zx/net/stack, type StackGetInterfaceIpForwardingResult struct, embedded I_stackGetInterfaceIpForwardingResultTag
+pkg syscall/zx/net/stack, type StackSetInterfaceIpForwardingResponse struct
+pkg syscall/zx/net/stack, type StackSetInterfaceIpForwardingResult struct
+pkg syscall/zx/net/stack, type StackSetInterfaceIpForwardingResult struct, Err Error
+pkg syscall/zx/net/stack, type StackSetInterfaceIpForwardingResult struct, Response StackSetInterfaceIpForwardingResponse
+pkg syscall/zx/net/stack, type StackSetInterfaceIpForwardingResult struct, embedded I_stackSetInterfaceIpForwardingResultTag
+pkg syscall/zx/net/stack, type StackWithCtx interface { AddEthernetInterface, AddForwardingEntry, AddInterface, AddInterfaceAddress, DelEthernetInterface, DelForwardingEntry, DelInterfaceAddress, DisableInterface, DisableIpForwarding, DisablePacketFilter, EnableInterface, EnableIpForwarding, EnablePacketFilter, GetDnsServerWatcher, GetForwardingTable, GetInterfaceInfo, GetInterfaceIpForwarding, ListInterfaces, SetInterfaceIpForwarding }
 pkg syscall/zx/net/stack, type StackWithCtx interface, AddEthernetInterface(context.Context, string, ethernet.DeviceWithCtxInterface) (StackAddEthernetInterfaceResult, error)
 pkg syscall/zx/net/stack, type StackWithCtx interface, AddForwardingEntry(context.Context, ForwardingEntry) (StackAddForwardingEntryResult, error)
 pkg syscall/zx/net/stack, type StackWithCtx interface, AddInterface(context.Context, InterfaceConfig, DeviceDefinition) (StackAddInterfaceResult, error)
@@ -4873,7 +5168,9 @@ pkg syscall/zx/net/stack, type StackWithCtx interface, EnablePacketFilter(contex
 pkg syscall/zx/net/stack, type StackWithCtx interface, GetDnsServerWatcher(context.Context, name.DnsServerWatcherWithCtxInterfaceRequest) error
 pkg syscall/zx/net/stack, type StackWithCtx interface, GetForwardingTable(context.Context) ([]ForwardingEntry, error)
 pkg syscall/zx/net/stack, type StackWithCtx interface, GetInterfaceInfo(context.Context, uint64) (StackGetInterfaceInfoResult, error)
+pkg syscall/zx/net/stack, type StackWithCtx interface, GetInterfaceIpForwarding(context.Context, uint64, net.IpVersion) (StackGetInterfaceIpForwardingResult, error)
 pkg syscall/zx/net/stack, type StackWithCtx interface, ListInterfaces(context.Context) ([]InterfaceInfo, error)
+pkg syscall/zx/net/stack, type StackWithCtx interface, SetInterfaceIpForwarding(context.Context, uint64, net.IpVersion, bool) (StackSetInterfaceIpForwardingResult, error)
 pkg syscall/zx/net/stack, type StackWithCtxInterface struct
 pkg syscall/zx/net/stack, type StackWithCtxInterface struct, embedded zx.Channel
 pkg syscall/zx/net/stack, type StackWithCtxInterfaceRequest struct
@@ -6138,6 +6435,28 @@ pkg syscall/zx/posix/socket, const TcpCongestionControlStateOpen = 0
 pkg syscall/zx/posix/socket, const TcpCongestionControlStateOpen TcpCongestionControlState
 pkg syscall/zx/posix/socket, const TcpCongestionControlStateRecovery = 3
 pkg syscall/zx/posix/socket, const TcpCongestionControlStateRecovery TcpCongestionControlState
+pkg syscall/zx/posix/socket, const TcpStateClose = 7
+pkg syscall/zx/posix/socket, const TcpStateClose TcpState
+pkg syscall/zx/posix/socket, const TcpStateCloseWait = 8
+pkg syscall/zx/posix/socket, const TcpStateCloseWait TcpState
+pkg syscall/zx/posix/socket, const TcpStateClosing = 11
+pkg syscall/zx/posix/socket, const TcpStateClosing TcpState
+pkg syscall/zx/posix/socket, const TcpStateEstablished = 1
+pkg syscall/zx/posix/socket, const TcpStateEstablished TcpState
+pkg syscall/zx/posix/socket, const TcpStateFinWait1 = 4
+pkg syscall/zx/posix/socket, const TcpStateFinWait1 TcpState
+pkg syscall/zx/posix/socket, const TcpStateFinWait2 = 5
+pkg syscall/zx/posix/socket, const TcpStateFinWait2 TcpState
+pkg syscall/zx/posix/socket, const TcpStateLastAck = 9
+pkg syscall/zx/posix/socket, const TcpStateLastAck TcpState
+pkg syscall/zx/posix/socket, const TcpStateListen = 10
+pkg syscall/zx/posix/socket, const TcpStateListen TcpState
+pkg syscall/zx/posix/socket, const TcpStateSynRecv = 3
+pkg syscall/zx/posix/socket, const TcpStateSynRecv TcpState
+pkg syscall/zx/posix/socket, const TcpStateSynSent = 2
+pkg syscall/zx/posix/socket, const TcpStateSynSent TcpState
+pkg syscall/zx/posix/socket, const TcpStateTimeWait = 6
+pkg syscall/zx/posix/socket, const TcpStateTimeWait TcpState
 pkg syscall/zx/posix/socket, func BaseSocketAddIpMembershipResultWithErr(posix.Errno) BaseSocketAddIpMembershipResult
 pkg syscall/zx/posix/socket, func BaseSocketAddIpMembershipResultWithResponse(BaseSocketAddIpMembershipResponse) BaseSocketAddIpMembershipResult
 pkg syscall/zx/posix/socket, func BaseSocketAddIpv6MembershipResultWithErr(posix.Errno) BaseSocketAddIpv6MembershipResult
@@ -7170,6 +7489,7 @@ pkg syscall/zx/posix/socket, method (*TcpInfo) ClearRttUsec()
 pkg syscall/zx/posix/socket, method (*TcpInfo) ClearRttVarUsec()
 pkg syscall/zx/posix/socket, method (*TcpInfo) ClearSndCwnd()
 pkg syscall/zx/posix/socket, method (*TcpInfo) ClearSndSsthresh()
+pkg syscall/zx/posix/socket, method (*TcpInfo) ClearState()
 pkg syscall/zx/posix/socket, method (*TcpInfo) GetCaState() TcpCongestionControlState
 pkg syscall/zx/posix/socket, method (*TcpInfo) GetCaStateWithDefault(TcpCongestionControlState) TcpCongestionControlState
 pkg syscall/zx/posix/socket, method (*TcpInfo) GetReorderSeen() bool
@@ -7184,6 +7504,8 @@ pkg syscall/zx/posix/socket, method (*TcpInfo) GetSndCwnd() uint32
 pkg syscall/zx/posix/socket, method (*TcpInfo) GetSndCwndWithDefault(uint32) uint32
 pkg syscall/zx/posix/socket, method (*TcpInfo) GetSndSsthresh() uint32
 pkg syscall/zx/posix/socket, method (*TcpInfo) GetSndSsthreshWithDefault(uint32) uint32
+pkg syscall/zx/posix/socket, method (*TcpInfo) GetState() TcpState
+pkg syscall/zx/posix/socket, method (*TcpInfo) GetStateWithDefault(TcpState) TcpState
 pkg syscall/zx/posix/socket, method (*TcpInfo) GetUnknownData() map[uint64]fidl.UnknownData
 pkg syscall/zx/posix/socket, method (*TcpInfo) HasCaState() bool
 pkg syscall/zx/posix/socket, method (*TcpInfo) HasReorderSeen() bool
@@ -7192,6 +7514,7 @@ pkg syscall/zx/posix/socket, method (*TcpInfo) HasRttUsec() bool
 pkg syscall/zx/posix/socket, method (*TcpInfo) HasRttVarUsec() bool
 pkg syscall/zx/posix/socket, method (*TcpInfo) HasSndCwnd() bool
 pkg syscall/zx/posix/socket, method (*TcpInfo) HasSndSsthresh() bool
+pkg syscall/zx/posix/socket, method (*TcpInfo) HasState() bool
 pkg syscall/zx/posix/socket, method (*TcpInfo) HasUnknownData() bool
 pkg syscall/zx/posix/socket, method (*TcpInfo) SetCaState(TcpCongestionControlState)
 pkg syscall/zx/posix/socket, method (*TcpInfo) SetReorderSeen(bool)
@@ -7200,6 +7523,7 @@ pkg syscall/zx/posix/socket, method (*TcpInfo) SetRttUsec(uint32)
 pkg syscall/zx/posix/socket, method (*TcpInfo) SetRttVarUsec(uint32)
 pkg syscall/zx/posix/socket, method (*TcpInfo) SetSndCwnd(uint32)
 pkg syscall/zx/posix/socket, method (*TcpInfo) SetSndSsthresh(uint32)
+pkg syscall/zx/posix/socket, method (*TcpInfo) SetState(TcpState)
 pkg syscall/zx/posix/socket, method (DatagramSocketProtocol) I_EnumIsStrict() bool
 pkg syscall/zx/posix/socket, method (DatagramSocketProtocol) I_EnumValues() []DatagramSocketProtocol
 pkg syscall/zx/posix/socket, method (DatagramSocketProtocol) IsUnknown() bool
@@ -7254,6 +7578,10 @@ pkg syscall/zx/posix/socket, method (TcpCongestionControlState) I_EnumIsStrict()
 pkg syscall/zx/posix/socket, method (TcpCongestionControlState) I_EnumValues() []TcpCongestionControlState
 pkg syscall/zx/posix/socket, method (TcpCongestionControlState) IsUnknown() bool
 pkg syscall/zx/posix/socket, method (TcpCongestionControlState) String() string
+pkg syscall/zx/posix/socket, method (TcpState) I_EnumIsStrict() bool
+pkg syscall/zx/posix/socket, method (TcpState) I_EnumValues() []TcpState
+pkg syscall/zx/posix/socket, method (TcpState) IsUnknown() bool
+pkg syscall/zx/posix/socket, method (TcpState) String() string
 pkg syscall/zx/posix/socket, type BaseSocketAddIpMembershipResponse struct
 pkg syscall/zx/posix/socket, type BaseSocketAddIpMembershipResult struct
 pkg syscall/zx/posix/socket, type BaseSocketAddIpMembershipResult struct, Err posix.Errno
@@ -8259,3 +8587,6 @@ pkg syscall/zx/posix/socket, type TcpInfo struct, SndCwnd uint32
 pkg syscall/zx/posix/socket, type TcpInfo struct, SndCwndPresent bool
 pkg syscall/zx/posix/socket, type TcpInfo struct, SndSsthresh uint32
 pkg syscall/zx/posix/socket, type TcpInfo struct, SndSsthreshPresent bool
+pkg syscall/zx/posix/socket, type TcpInfo struct, State TcpState
+pkg syscall/zx/posix/socket, type TcpInfo struct, StatePresent bool
+pkg syscall/zx/posix/socket, type TcpState uint32

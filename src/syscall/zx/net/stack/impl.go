@@ -306,6 +306,27 @@ func (msg *StackDisablePacketFilterResponse) Marshaler() _bindings.Marshaler {
 	return _mStackDisablePacketFilterResponse
 }
 
+type StackGetInterfaceIpForwardingResponse struct {
+	_       struct{} `fidl:"s" fidl_size_v1:"1" fidl_alignment_v1:"1"`
+	Enabled bool     `fidl_offset_v1:"0"`
+}
+
+var _mStackGetInterfaceIpForwardingResponse = _bindings.CreateLazyMarshaler(StackGetInterfaceIpForwardingResponse{})
+
+func (msg *StackGetInterfaceIpForwardingResponse) Marshaler() _bindings.Marshaler {
+	return _mStackGetInterfaceIpForwardingResponse
+}
+
+type StackSetInterfaceIpForwardingResponse struct {
+	_ struct{} `fidl:"s" fidl_size_v1:"1" fidl_alignment_v1:"1"`
+}
+
+var _mStackSetInterfaceIpForwardingResponse = _bindings.CreateLazyMarshaler(StackSetInterfaceIpForwardingResponse{})
+
+func (msg *StackSetInterfaceIpForwardingResponse) Marshaler() _bindings.Marshaler {
+	return _mStackSetInterfaceIpForwardingResponse
+}
+
 type LogSetLogLevelResponse struct {
 	_ struct{} `fidl:"s" fidl_size_v1:"1" fidl_alignment_v1:"1"`
 }
@@ -682,6 +703,53 @@ var _mstackWithCtxDisablePacketFilterResponse = _bindings.CreateLazyMarshaler(st
 
 func (msg *stackWithCtxDisablePacketFilterResponse) Marshaler() _bindings.Marshaler {
 	return _mstackWithCtxDisablePacketFilterResponse
+}
+
+type stackWithCtxGetInterfaceIpForwardingRequest struct {
+	_         struct{}             `fidl:"s" fidl_size_v1:"16" fidl_alignment_v1:"8"`
+	Id        uint64               `fidl_offset_v1:"0"`
+	IpVersion fuchsianet.IpVersion `fidl_offset_v1:"8"`
+}
+
+var _mstackWithCtxGetInterfaceIpForwardingRequest = _bindings.CreateLazyMarshaler(stackWithCtxGetInterfaceIpForwardingRequest{})
+
+func (msg *stackWithCtxGetInterfaceIpForwardingRequest) Marshaler() _bindings.Marshaler {
+	return _mstackWithCtxGetInterfaceIpForwardingRequest
+}
+
+type stackWithCtxGetInterfaceIpForwardingResponse struct {
+	_      struct{}                            `fidl:"s" fidl_size_v1:"24" fidl_alignment_v1:"8"`
+	Result StackGetInterfaceIpForwardingResult `fidl_offset_v1:"0"`
+}
+
+var _mstackWithCtxGetInterfaceIpForwardingResponse = _bindings.CreateLazyMarshaler(stackWithCtxGetInterfaceIpForwardingResponse{})
+
+func (msg *stackWithCtxGetInterfaceIpForwardingResponse) Marshaler() _bindings.Marshaler {
+	return _mstackWithCtxGetInterfaceIpForwardingResponse
+}
+
+type stackWithCtxSetInterfaceIpForwardingRequest struct {
+	_         struct{}             `fidl:"s" fidl_size_v1:"16" fidl_alignment_v1:"8"`
+	Id        uint64               `fidl_offset_v1:"0"`
+	IpVersion fuchsianet.IpVersion `fidl_offset_v1:"8"`
+	Enabled   bool                 `fidl_offset_v1:"12"`
+}
+
+var _mstackWithCtxSetInterfaceIpForwardingRequest = _bindings.CreateLazyMarshaler(stackWithCtxSetInterfaceIpForwardingRequest{})
+
+func (msg *stackWithCtxSetInterfaceIpForwardingRequest) Marshaler() _bindings.Marshaler {
+	return _mstackWithCtxSetInterfaceIpForwardingRequest
+}
+
+type stackWithCtxSetInterfaceIpForwardingResponse struct {
+	_      struct{}                            `fidl:"s" fidl_size_v1:"24" fidl_alignment_v1:"8"`
+	Result StackSetInterfaceIpForwardingResult `fidl_offset_v1:"0"`
+}
+
+var _mstackWithCtxSetInterfaceIpForwardingResponse = _bindings.CreateLazyMarshaler(stackWithCtxSetInterfaceIpForwardingResponse{})
+
+func (msg *stackWithCtxSetInterfaceIpForwardingResponse) Marshaler() _bindings.Marshaler {
+	return _mstackWithCtxSetInterfaceIpForwardingResponse
 }
 
 type stackWithCtxGetDnsServerWatcherRequest struct {
@@ -1400,6 +1468,118 @@ func StackDisablePacketFilterResultWithErr(err Error) StackDisablePacketFilterRe
 	return _u
 }
 
+type I_stackGetInterfaceIpForwardingResultTag uint64
+
+const (
+	StackGetInterfaceIpForwardingResultResponse = 1 // 0x00000001
+	StackGetInterfaceIpForwardingResultErr      = 2 // 0x00000002
+)
+
+type StackGetInterfaceIpForwardingResult struct {
+	I_stackGetInterfaceIpForwardingResultTag `fidl:"x!" fidl_size_v1:"24" fidl_alignment_v1:"8" fidl_resource:"false"`
+	Response                                 StackGetInterfaceIpForwardingResponse `fidl_ordinal:"1"`
+	Err                                      Error                                 `fidl_ordinal:"2"`
+}
+
+func (_m *StackGetInterfaceIpForwardingResult) reset() {
+	switch _m.I_stackGetInterfaceIpForwardingResultTag {
+	case 1:
+		var _zeroed StackGetInterfaceIpForwardingResponse
+		_m.Response = _zeroed
+	case 2:
+		var _zeroed Error
+		_m.Err = _zeroed
+	}
+}
+
+func (_m *StackGetInterfaceIpForwardingResult) Which() I_stackGetInterfaceIpForwardingResultTag {
+	return _m.I_stackGetInterfaceIpForwardingResultTag
+}
+
+func (_m *StackGetInterfaceIpForwardingResult) Ordinal() uint64 {
+	return uint64(_m.I_stackGetInterfaceIpForwardingResultTag)
+}
+
+func (_m *StackGetInterfaceIpForwardingResult) SetResponse(response StackGetInterfaceIpForwardingResponse) {
+	_m.reset()
+	_m.I_stackGetInterfaceIpForwardingResultTag = StackGetInterfaceIpForwardingResultResponse
+	_m.Response = response
+}
+
+func StackGetInterfaceIpForwardingResultWithResponse(response StackGetInterfaceIpForwardingResponse) StackGetInterfaceIpForwardingResult {
+	var _u StackGetInterfaceIpForwardingResult
+	_u.SetResponse(response)
+	return _u
+}
+
+func (_m *StackGetInterfaceIpForwardingResult) SetErr(err Error) {
+	_m.reset()
+	_m.I_stackGetInterfaceIpForwardingResultTag = StackGetInterfaceIpForwardingResultErr
+	_m.Err = err
+}
+
+func StackGetInterfaceIpForwardingResultWithErr(err Error) StackGetInterfaceIpForwardingResult {
+	var _u StackGetInterfaceIpForwardingResult
+	_u.SetErr(err)
+	return _u
+}
+
+type I_stackSetInterfaceIpForwardingResultTag uint64
+
+const (
+	StackSetInterfaceIpForwardingResultResponse = 1 // 0x00000001
+	StackSetInterfaceIpForwardingResultErr      = 2 // 0x00000002
+)
+
+type StackSetInterfaceIpForwardingResult struct {
+	I_stackSetInterfaceIpForwardingResultTag `fidl:"x!" fidl_size_v1:"24" fidl_alignment_v1:"8" fidl_resource:"false"`
+	Response                                 StackSetInterfaceIpForwardingResponse `fidl_ordinal:"1"`
+	Err                                      Error                                 `fidl_ordinal:"2"`
+}
+
+func (_m *StackSetInterfaceIpForwardingResult) reset() {
+	switch _m.I_stackSetInterfaceIpForwardingResultTag {
+	case 1:
+		var _zeroed StackSetInterfaceIpForwardingResponse
+		_m.Response = _zeroed
+	case 2:
+		var _zeroed Error
+		_m.Err = _zeroed
+	}
+}
+
+func (_m *StackSetInterfaceIpForwardingResult) Which() I_stackSetInterfaceIpForwardingResultTag {
+	return _m.I_stackSetInterfaceIpForwardingResultTag
+}
+
+func (_m *StackSetInterfaceIpForwardingResult) Ordinal() uint64 {
+	return uint64(_m.I_stackSetInterfaceIpForwardingResultTag)
+}
+
+func (_m *StackSetInterfaceIpForwardingResult) SetResponse(response StackSetInterfaceIpForwardingResponse) {
+	_m.reset()
+	_m.I_stackSetInterfaceIpForwardingResultTag = StackSetInterfaceIpForwardingResultResponse
+	_m.Response = response
+}
+
+func StackSetInterfaceIpForwardingResultWithResponse(response StackSetInterfaceIpForwardingResponse) StackSetInterfaceIpForwardingResult {
+	var _u StackSetInterfaceIpForwardingResult
+	_u.SetResponse(response)
+	return _u
+}
+
+func (_m *StackSetInterfaceIpForwardingResult) SetErr(err Error) {
+	_m.reset()
+	_m.I_stackSetInterfaceIpForwardingResultTag = StackSetInterfaceIpForwardingResultErr
+	_m.Err = err
+}
+
+func StackSetInterfaceIpForwardingResultWithErr(err Error) StackSetInterfaceIpForwardingResult {
+	var _u StackSetInterfaceIpForwardingResult
+	_u.SetErr(err)
+	return _u
+}
+
 type I_logSetLogLevelResultTag uint64
 
 const (
@@ -1674,23 +1854,25 @@ func (u *InterfaceConfig) GetUnknownData() map[uint64]_bindings.UnknownData {
 }
 
 const (
-	StackAddEthernetInterfaceOrdinal uint64 = 0x5f5733e9cf647a5b
-	StackAddInterfaceOrdinal         uint64 = 0x16c731272a79a2c9
-	StackDelEthernetInterfaceOrdinal uint64 = 0x1e7f3b1fe503a8eb
-	StackListInterfacesOrdinal       uint64 = 0x7858623a6d268864
-	StackGetInterfaceInfoOrdinal     uint64 = 0x55567267dd660333
-	StackEnableInterfaceOrdinal      uint64 = 0x2723e7e9dabca8f2
-	StackDisableInterfaceOrdinal     uint64 = 0x1703c5cf0b2f4d87
-	StackAddInterfaceAddressOrdinal  uint64 = 0x6c21cb598c262ea3
-	StackDelInterfaceAddressOrdinal  uint64 = 0x73159e96f5537eed
-	StackGetForwardingTableOrdinal   uint64 = 0x6df035986328d2ef
-	StackAddForwardingEntryOrdinal   uint64 = 0x5fe2020877107909
-	StackDelForwardingEntryOrdinal   uint64 = 0x560f3944c4cb51bd
-	StackEnablePacketFilterOrdinal   uint64 = 0x1fbd56c90ca0b19d
-	StackDisablePacketFilterOrdinal  uint64 = 0x40743d436c82c863
-	StackEnableIpForwardingOrdinal   uint64 = 0x28e1915a9b177e6c
-	StackDisableIpForwardingOrdinal  uint64 = 0x477f3f3bb42cf1f4
-	StackGetDnsServerWatcherOrdinal  uint64 = 0x14cf0817fc2cf386
+	StackAddEthernetInterfaceOrdinal     uint64 = 0x5f5733e9cf647a5b
+	StackAddInterfaceOrdinal             uint64 = 0x16c731272a79a2c9
+	StackDelEthernetInterfaceOrdinal     uint64 = 0x1e7f3b1fe503a8eb
+	StackListInterfacesOrdinal           uint64 = 0x7858623a6d268864
+	StackGetInterfaceInfoOrdinal         uint64 = 0x55567267dd660333
+	StackEnableInterfaceOrdinal          uint64 = 0x2723e7e9dabca8f2
+	StackDisableInterfaceOrdinal         uint64 = 0x1703c5cf0b2f4d87
+	StackAddInterfaceAddressOrdinal      uint64 = 0x6c21cb598c262ea3
+	StackDelInterfaceAddressOrdinal      uint64 = 0x73159e96f5537eed
+	StackGetForwardingTableOrdinal       uint64 = 0x6df035986328d2ef
+	StackAddForwardingEntryOrdinal       uint64 = 0x5fe2020877107909
+	StackDelForwardingEntryOrdinal       uint64 = 0x560f3944c4cb51bd
+	StackEnablePacketFilterOrdinal       uint64 = 0x1fbd56c90ca0b19d
+	StackDisablePacketFilterOrdinal      uint64 = 0x40743d436c82c863
+	StackEnableIpForwardingOrdinal       uint64 = 0x28e1915a9b177e6c
+	StackDisableIpForwardingOrdinal      uint64 = 0x477f3f3bb42cf1f4
+	StackGetInterfaceIpForwardingOrdinal uint64 = 0x24c9c8f3ce16089c
+	StackSetInterfaceIpForwardingOrdinal uint64 = 0x79ae7727d73938c9
+	StackGetDnsServerWatcherOrdinal      uint64 = 0x14cf0817fc2cf386
 )
 
 type StackWithCtxInterface _bindings.ChannelProxy
@@ -1844,7 +2026,7 @@ func (p *StackWithCtxInterface) DisablePacketFilter(ctx_ _bindings.Context, id u
 	return resp_.Result, err_
 }
 
-// Enable IP Forwarding.
+// Enable IP Forwarding for all interfaces and IP versions.
 func (p *StackWithCtxInterface) EnableIpForwarding(ctx_ _bindings.Context) error {
 	var req_ _bindings.Message
 	var resp_ _bindings.Message
@@ -1852,12 +2034,35 @@ func (p *StackWithCtxInterface) EnableIpForwarding(ctx_ _bindings.Context) error
 	return err_
 }
 
-// Disable IP Forwarding.
+// Disable IP Forwarding for all interfaces and IP versions.
 func (p *StackWithCtxInterface) DisableIpForwarding(ctx_ _bindings.Context) error {
 	var req_ _bindings.Message
 	var resp_ _bindings.Message
 	err_ := ((*_bindings.ChannelProxy)(p)).Call(StackDisableIpForwardingOrdinal, req_, resp_)
 	return err_
+}
+
+// Returns the IP forwarding state for an interface.
+func (p *StackWithCtxInterface) GetInterfaceIpForwarding(ctx_ _bindings.Context, id uint64, ipVersion fuchsianet.IpVersion) (StackGetInterfaceIpForwardingResult, error) {
+	req_ := &stackWithCtxGetInterfaceIpForwardingRequest{
+		Id:        id,
+		IpVersion: ipVersion,
+	}
+	resp_ := &stackWithCtxGetInterfaceIpForwardingResponse{}
+	err_ := ((*_bindings.ChannelProxy)(p)).Call(StackGetInterfaceIpForwardingOrdinal, req_, resp_)
+	return resp_.Result, err_
+}
+
+// Sets the IP forwarding state for an interface.
+func (p *StackWithCtxInterface) SetInterfaceIpForwarding(ctx_ _bindings.Context, id uint64, ipVersion fuchsianet.IpVersion, enabled bool) (StackSetInterfaceIpForwardingResult, error) {
+	req_ := &stackWithCtxSetInterfaceIpForwardingRequest{
+		Id:        id,
+		IpVersion: ipVersion,
+		Enabled:   enabled,
+	}
+	resp_ := &stackWithCtxSetInterfaceIpForwardingResponse{}
+	err_ := ((*_bindings.ChannelProxy)(p)).Call(StackSetInterfaceIpForwardingOrdinal, req_, resp_)
+	return resp_.Result, err_
 }
 
 // Get a [`fuchsia.net.name/DnsServerWatcher`].
@@ -1907,10 +2112,14 @@ type StackWithCtx interface {
 	EnablePacketFilter(ctx_ _bindings.Context, id uint64) (StackEnablePacketFilterResult, error)
 	// Disable the packet filter on a specific interface.
 	DisablePacketFilter(ctx_ _bindings.Context, id uint64) (StackDisablePacketFilterResult, error)
-	// Enable IP Forwarding.
+	// Enable IP Forwarding for all interfaces and IP versions.
 	EnableIpForwarding(ctx_ _bindings.Context) error
-	// Disable IP Forwarding.
+	// Disable IP Forwarding for all interfaces and IP versions.
 	DisableIpForwarding(ctx_ _bindings.Context) error
+	// Returns the IP forwarding state for an interface.
+	GetInterfaceIpForwarding(ctx_ _bindings.Context, id uint64, ipVersion fuchsianet.IpVersion) (StackGetInterfaceIpForwardingResult, error)
+	// Sets the IP forwarding state for an interface.
+	SetInterfaceIpForwarding(ctx_ _bindings.Context, id uint64, ipVersion fuchsianet.IpVersion, enabled bool) (StackSetInterfaceIpForwardingResult, error)
 	// Get a [`fuchsia.net.name/DnsServerWatcher`].
 	GetDnsServerWatcher(ctx_ _bindings.Context, watcher fuchsianetname.DnsServerWatcherWithCtxInterfaceRequest) error
 }
@@ -2112,6 +2321,32 @@ func (s_ *StackWithCtxStub) Dispatch(args_ _bindings.DispatchArgs) (_bindings.Me
 	case StackDisableIpForwardingOrdinal:
 		err_ := s_.Impl.DisableIpForwarding(args_.Ctx)
 		return nil, true, err_
+	case StackGetInterfaceIpForwardingOrdinal:
+		in_ := stackWithCtxGetInterfaceIpForwardingRequest{}
+		marshalerCtx, ok := _bindings.GetMarshalerContext(args_.Ctx)
+		if !ok {
+			return nil, false, _bindings.ErrMissingMarshalerContext
+		}
+		if _, _, err_ := _bindings.UnmarshalWithContext2(marshalerCtx, args_.Bytes, args_.HandleInfos, &in_); err_ != nil {
+			return nil, false, err_
+		}
+		result, err_ := s_.Impl.GetInterfaceIpForwarding(args_.Ctx, in_.Id, in_.IpVersion)
+		out_ := stackWithCtxGetInterfaceIpForwardingResponse{}
+		out_.Result = result
+		return &out_, true, err_
+	case StackSetInterfaceIpForwardingOrdinal:
+		in_ := stackWithCtxSetInterfaceIpForwardingRequest{}
+		marshalerCtx, ok := _bindings.GetMarshalerContext(args_.Ctx)
+		if !ok {
+			return nil, false, _bindings.ErrMissingMarshalerContext
+		}
+		if _, _, err_ := _bindings.UnmarshalWithContext2(marshalerCtx, args_.Bytes, args_.HandleInfos, &in_); err_ != nil {
+			return nil, false, err_
+		}
+		result, err_ := s_.Impl.SetInterfaceIpForwarding(args_.Ctx, in_.Id, in_.IpVersion, in_.Enabled)
+		out_ := stackWithCtxSetInterfaceIpForwardingResponse{}
+		out_.Result = result
+		return &out_, true, err_
 	case StackGetDnsServerWatcherOrdinal:
 		in_ := stackWithCtxGetDnsServerWatcherRequest{}
 		marshalerCtx, ok := _bindings.GetMarshalerContext(args_.Ctx)
