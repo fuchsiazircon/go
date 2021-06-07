@@ -61,6 +61,102 @@ func (x TcpCongestionControl) String() string {
 	return "Unknown"
 }
 
+var _ _bindings.Enum = TcpState(0)
+
+// TCP state machine state.
+type TcpState uint32
+
+const (
+	TcpStateEstablished TcpState = 1
+	TcpStateSynSent     TcpState = 2
+	TcpStateSynRecv     TcpState = 3
+	TcpStateFinWait1    TcpState = 4
+	TcpStateFinWait2    TcpState = 5
+	TcpStateTimeWait    TcpState = 6
+	TcpStateClose       TcpState = 7
+	TcpStateCloseWait   TcpState = 8
+	TcpStateLastAck     TcpState = 9
+	TcpStateListen      TcpState = 10
+	TcpStateClosing     TcpState = 11
+)
+
+func (_ TcpState) I_EnumValues() []TcpState {
+	return []TcpState{
+		TcpStateEstablished,
+		TcpStateSynSent,
+		TcpStateSynRecv,
+		TcpStateFinWait1,
+		TcpStateFinWait2,
+		TcpStateTimeWait,
+		TcpStateClose,
+		TcpStateCloseWait,
+		TcpStateLastAck,
+		TcpStateListen,
+		TcpStateClosing,
+	}
+}
+
+func (_ TcpState) I_EnumIsStrict() bool {
+	return true
+}
+
+func (x TcpState) IsUnknown() bool {
+	switch x {
+	case 1:
+		return true
+	case 2:
+		return true
+	case 3:
+		return true
+	case 4:
+		return true
+	case 5:
+		return true
+	case 6:
+		return true
+	case 7:
+		return true
+	case 8:
+		return true
+	case 9:
+		return true
+	case 10:
+		return true
+	case 11:
+		return true
+	default:
+		return false
+	}
+}
+
+func (x TcpState) String() string {
+	switch x {
+	case 1:
+		return "Established"
+	case 2:
+		return "SynSent"
+	case 3:
+		return "SynRecv"
+	case 4:
+		return "FinWait1"
+	case 5:
+		return "FinWait2"
+	case 6:
+		return "TimeWait"
+	case 7:
+		return "Close"
+	case 8:
+		return "CloseWait"
+	case 9:
+		return "LastAck"
+	case 10:
+		return "Listen"
+	case 11:
+		return "Closing"
+	}
+	return "Unknown"
+}
+
 var _ _bindings.Enum = TcpCongestionControlState(0)
 
 // TCP congestion control state machine state.
@@ -11521,6 +11617,8 @@ func (u *RecvControlData) GetUnknownData() map[uint64]_bindings.UnknownData {
 type TcpInfo struct {
 	_                  struct{} `fidl:"t" fidl_size_v1:"16" fidl_alignment_v1:"8" fidl_resource:"false"`
 	I_unknownData      interface{}
+	State              TcpState `fidl_ordinal:"1"`
+	StatePresent       bool
 	CaState            TcpCongestionControlState `fidl_ordinal:"2"`
 	CaStatePresent     bool
 	RtoUsec            uint32 `fidl_ordinal:"11"`
@@ -11535,6 +11633,30 @@ type TcpInfo struct {
 	SndCwndPresent     bool
 	ReorderSeen        bool `fidl_ordinal:"54"`
 	ReorderSeenPresent bool
+}
+
+func (u *TcpInfo) SetState(state TcpState) {
+	u.State = state
+	u.StatePresent = true
+}
+
+func (u *TcpInfo) GetState() TcpState {
+	return u.State
+}
+
+func (u *TcpInfo) GetStateWithDefault(_default TcpState) TcpState {
+	if !u.HasState() {
+		return _default
+	}
+	return u.State
+}
+
+func (u *TcpInfo) HasState() bool {
+	return u.StatePresent
+}
+
+func (u *TcpInfo) ClearState() {
+	u.StatePresent = false
 }
 
 func (u *TcpInfo) SetCaState(caState TcpCongestionControlState) {

@@ -3831,6 +3831,9 @@ func (_ *DirectoryWithCtxTransitionalBase) AdvisoryLock(ctx_ _bindings.Context, 
 func (_ *DirectoryWithCtxTransitionalBase) Unlink2(ctx_ _bindings.Context, name string, options fuchsiaio2.UnlinkOptions) (DirectoryUnlink2Result, error) {
 	panic("Not Implemented")
 }
+func (_ *DirectoryWithCtxTransitionalBase) Rename(ctx_ _bindings.Context, src string, dstParentToken _zx.Handle, dst string) (int32, error) {
+	panic("Not Implemented")
+}
 
 type DirectoryWithCtxInterfaceRequest _bindings.InterfaceRequest
 
@@ -4899,6 +4902,9 @@ func (_ *DirectoryAdminWithCtxTransitionalBase) AdvisoryLock(ctx_ _bindings.Cont
 	panic("Not Implemented")
 }
 func (_ *DirectoryAdminWithCtxTransitionalBase) Unlink2(ctx_ _bindings.Context, name string, options fuchsiaio2.UnlinkOptions) (DirectoryUnlink2Result, error) {
+	panic("Not Implemented")
+}
+func (_ *DirectoryAdminWithCtxTransitionalBase) Rename(ctx_ _bindings.Context, src string, dstParentToken _zx.Handle, dst string) (int32, error) {
 	panic("Not Implemented")
 }
 
