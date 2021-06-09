@@ -34,10 +34,6 @@ const (
 	SignalDatagramShutdownRead  = zx.SignalUser4
 	SignalDatagramShutdownWrite = zx.SignalUser5
 
-	// TODO(https://fxbug.dev/75717): Remove after ABI transition.
-	SignalStreamConnectionRefused = zx.SignalUser6
-	SignalStreamConnectionReset   = zx.SignalUser7
-
 	// TODO(https://fxbug.dev/76279): Remove after ABI transition.
 	SignalStreamOutgoing = zx.SignalUser1
 )
