@@ -2,7 +2,12 @@
 // Use of this source code is governed by a BSD-style
 // license that can be found in the LICENSE file.
 
+<<<<<<< HEAD   (4edc1c [zxsocket] Remove Signal...{Reset,Refused})
 // +build !cgo netgo fuchsia
+=======
+//go:build !cgo || netgo
+// +build !cgo netgo
+>>>>>>> BRANCH (dc00dc crypto/tls: let HTTP/1.1 clients connect to servers with Nex)
 
 package net
 
