@@ -3,7 +3,8 @@
 // license that can be found in the LICENSE file.
 
 // Test use of raw connections.
-// +build !plan9,!js,!fuchsia
+//go:build !fuchsia && !plan9 && !js
+// +build !fuchsia,!plan9,!js
 
 package os_test
 

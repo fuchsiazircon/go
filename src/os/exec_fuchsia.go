@@ -6,6 +6,7 @@ package os
 
 import (
 	"errors"
+	"internal/itoa"
 	"runtime"
 	"sync/atomic"
 	"syscall/zx"
@@ -28,7 +29,7 @@ func (p *ProcessState) String() string {
 	if p == nil {
 		return "<nil>"
 	}
-	return "exit status " + itoa(p.retCode)
+	return "exit status " + itoa.Itoa(p.retCode)
 }
 
 func (p *ProcessState) ExitCode() int {

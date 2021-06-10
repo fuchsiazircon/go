@@ -27,6 +27,7 @@ import "C"
 
 import (
 	"errors"
+	"internal/itoa"
 	"syscall"
 	"syscall/zx"
 	"syscall/zx/zxwait"
@@ -150,7 +151,7 @@ func fdioStartProcess(name string, argv []string, attr *ProcAttr) (zx.Handle, er
 		&errmsg[0],
 	))
 	if status != zx.ErrOk {
-		return 0, errors.New("fdio_spawn_etc: " + itoa(int(status)) + ": " + charsAsString(errmsg[:]))
+		return 0, errors.New("fdio_spawn_etc: " + itoa.Itoa(int(status)) + ": " + charsAsString(errmsg[:]))
 	}
 	return zx.Handle(h), nil
 }
@@ -170,7 +171,7 @@ func (p *Process) kill() error {
 	procHandle := zx.Handle(p.handle)
 	status := zx.Sys_task_kill(procHandle)
 	if status != zx.ErrOk {
-		return errors.New("kill error: " + itoa(int(status)))
+		return errors.New("kill error: " + itoa.Itoa(int(status)))
 	}
 	return nil
 }
@@ -184,8 +185,7 @@ func (p *Process) wait() (ps *ProcessState, err error) {
 	procInfo := C.zx_info_process_v2_t{}
 	status := zx.Sys_object_get_info(procHandle, zx.ObjectInfoProcess, unsafe.Pointer(&procInfo), C.sizeof_zx_info_process_v2_t, nil, nil)
 	if status != zx.ErrOk {
-		return nil, errors.New("error retrieving process info: " + itoa(int(status)))
+		return nil, errors.New("error retrieving process info: " + itoa.Itoa(int(status)))
 	}
-	defer p.Release()
-	return &ProcessState{int(procInfo.return_code)}, nil
+	return &ProcessState{retCode: int(procInfo.return_code)}, p.Release()
 }
