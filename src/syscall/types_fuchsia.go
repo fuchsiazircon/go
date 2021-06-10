@@ -4,6 +4,8 @@
 
 package syscall
 
+import "internal/itoa"
+
 const (
 	S_ISUID = 0
 	S_ISGID = 0
@@ -13,7 +15,7 @@ const (
 type Errno uintptr
 
 func (e Errno) Error() string {
-	return "errno(" + itoa(int(e)) + ")"
+	return "errno(" + itoa.Itoa(int(e)) + ")"
 }
 
 type Timespec struct {

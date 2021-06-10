@@ -10,6 +10,7 @@ package syscall
 
 import (
 	"errors"
+	"internal/itoa"
 	"io"
 	"path"
 	"strings"
@@ -397,7 +398,7 @@ func init() {
 				return nil, EINVAL
 			}
 		default:
-			println("syscall: unknown handle type for stdio: " + itoa(zx.StdioHandleTypes[i]))
+			println("syscall: unknown handle type for stdio: " + itoa.Itoa(zx.StdioHandleTypes[i]))
 			return nil, EINVAL
 		}
 	}

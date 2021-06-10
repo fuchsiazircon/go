@@ -13,6 +13,11 @@ const nsecInf = int64(0x7FFFFFFFFFFFFFFF)
 
 func osyield()
 
+//go:nosplit
+func osyield_no_g() {
+	osyield()
+}
+
 //go:linkname cputicks syscall/zx.Sys_ticks_get
 func cputicks() int64
 
@@ -519,6 +524,11 @@ func usleep(usec uint32) {
 	sys_nanosleep(sys_deadline_after(int64(usec * 1000)))
 }
 
+//go:nosplit
+func usleep_no_g(usec uint32) {
+	usleep(usec)
+}
+
 func signame(sig uint32) string {
 	return "unknown_sig" // TODO
 }
@@ -596,7 +606,7 @@ func profilem(mp *m, thread uint32) {
 		return
 	}
 
-	if mp.curg != nil {
+	if mp.curg != nil && mp.curg.m != nil {
 		sigprof(r.rPC(), r.rSP(), r.rLR(), mp.curg, mp)
 	} else {
 		sigprofNonGoPC(r.rPC())
