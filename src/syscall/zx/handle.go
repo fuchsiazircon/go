@@ -4,6 +4,8 @@
 
 package zx
 
+import "sync/atomic"
+
 type Socket Handle
 type Event Handle
 type Channel Handle
@@ -32,7 +34,8 @@ func (l *Log) Handle() *Handle {
 }
 
 func (h *Handle) IsValid() bool {
-	return *h > HandleInvalid
+	handle := Handle(atomic.LoadUint32((*uint32)(h)))
+	return handle > HandleInvalid
 }
 
 const (
