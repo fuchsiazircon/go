@@ -471,6 +471,7 @@ pkg syscall/zx, const ZX_RREC_SELF_ROOT ideal-int
 pkg syscall/zx, method (*Channel) Handle() *Handle
 pkg syscall/zx, method (*Event) Handle() *Handle
 pkg syscall/zx, method (*Handle) IsValid() bool
+pkg syscall/zx, method (*Handle) Load() Handle
 pkg syscall/zx, method (*Log) Handle() *Handle
 pkg syscall/zx, method (*Port) Handle() *Handle
 pkg syscall/zx, method (*Rrec) Box() RrecValue
