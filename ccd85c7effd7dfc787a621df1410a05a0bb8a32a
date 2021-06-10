@@ -16,6 +16,24 @@
       "message": "This is OK, but the fact that Handle is an exported type and can be dereferenced willy-nilly is terrible.\n\nCan I interest you in a deeper refactor that makes Handle an opaque struct that holds the actual handle value inside and prevents this kind of abuse?",
       "revId": "ccd85c7effd7dfc787a621df1410a05a0bb8a32a",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "66f18b7f_ead5898e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 51914
+      },
+      "writtenOn": "2021-06-10T21:06:56Z",
+      "side": 1,
+      "message": "yes, i was thinking about this but was worried i was taking it too far.\n\ni\u0027ll ping you when it\u0027s done",
+      "parentUuid": "98f97785_8e67a3ad",
+      "revId": "ccd85c7effd7dfc787a621df1410a05a0bb8a32a",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
     }
   ]
 }
