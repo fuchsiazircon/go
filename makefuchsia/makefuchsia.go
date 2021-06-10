@@ -40,6 +40,8 @@ func main() {
 	for _, bin := range []string{
 		// make.bash uses bash in its shebang.
 		"bash",
+		// make.bash uses git when VERSION is absent (pre-release Go versions).
+		"git",
 		// make.bash uses rm.
 		"rm",
 		// make.bash uses uname, which we do not vendor.
