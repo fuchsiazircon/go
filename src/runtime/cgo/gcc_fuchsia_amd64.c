@@ -47,6 +47,6 @@ threadentry(void *v)
 	free(v);
 	setg_gcc((void*)ts.g);
 
-	crosscall_amd64(ts.fn);
+	crosscall_amd64(ts.fn, setg_gcc, (void*)ts.g);
 	return 0;
 }
