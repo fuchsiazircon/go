@@ -16,6 +16,24 @@
       "message": "Looks like TestRlimit is failing. \n\nhttps://bugs.fuchsia.dev/p/fuchsia/issues/detail?id\u003d78603\n\nI\u0027ll send a CL to skip it.",
       "revId": "998c6cf2c71e3b5c9705a42d0f5818e04269d356",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "aca48e53_f9745b80",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 30935
+      },
+      "writtenOn": "2021-06-11T13:59:54Z",
+      "side": 1,
+      "message": "https://fuchsia-review.googlesource.com/c/third_party/go/+/542081\n\nLooks like you also need to regen the Fuchsia API file.",
+      "parentUuid": "91b210a8_043d3296",
+      "revId": "998c6cf2c71e3b5c9705a42d0f5818e04269d356",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
     }
   ]
 }
