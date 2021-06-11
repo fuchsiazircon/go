@@ -5,8 +5,14 @@
 // Declarations for operating systems implementing time.now
 // indirectly, in terms of walltime and nanotime assembly.
 
+//go:build !faketime && !windows && !(linux && amd64)
+// +build !faketime
 // +build !windows
+<<<<<<< HEAD   (4edc1c [zxsocket] Remove Signal...{Reset,Refused})
 // +build !fuchsia
+=======
+// +build !linux !amd64
+>>>>>>> BRANCH (dc00dc crypto/tls: let HTTP/1.1 clients connect to servers with Nex)
 
 package runtime
 
