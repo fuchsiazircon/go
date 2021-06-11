@@ -2,7 +2,12 @@
 // Use of this source code is governed by a BSD-style
 // license that can be found in the LICENSE file.
 
+<<<<<<< HEAD   (b20679 Skip TestRlimit on macOS bots)
 // +build aix fuchsia js,wasm solaris
+=======
+//go:build aix || (js && wasm) || solaris
+// +build aix js,wasm solaris
+>>>>>>> BRANCH (dc00dc crypto/tls: let HTTP/1.1 clients connect to servers with Nex)
 
 package net
 

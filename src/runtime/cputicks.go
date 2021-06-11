@@ -2,6 +2,7 @@
 // Use of this source code is governed by a BSD-style
 // license that can be found in the LICENSE file.
 
+<<<<<<< HEAD   (b20679 Skip TestRlimit on macOS bots)
 // +build !arm
 // +build !arm64
 // +build !mips64
@@ -10,6 +11,10 @@
 // +build !mipsle
 // +build !wasm
 // +build !fuchsia
+=======
+//go:build !arm && !arm64 && !mips64 && !mips64le && !mips && !mipsle && !wasm
+// +build !arm,!arm64,!mips64,!mips64le,!mips,!mipsle,!wasm
+>>>>>>> BRANCH (dc00dc crypto/tls: let HTTP/1.1 clients connect to servers with Nex)
 
 package runtime
 

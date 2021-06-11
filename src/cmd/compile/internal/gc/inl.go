@@ -1,3 +1,4 @@
+<<<<<<< HEAD   (b20679 Skip TestRlimit on macOS bots)
 // Copyright 2011 The Go Authors. All rights reserved.
 // Use of this source code is governed by a BSD-style
 // license that can be found in the LICENSE file.
@@ -1505,3 +1506,5 @@ func devirtualizeCall(call *Node) {
 		call.Type = ft.Results()
 	}
 }
+=======
+>>>>>>> BRANCH (dc00dc crypto/tls: let HTTP/1.1 clients connect to servers with Nex)

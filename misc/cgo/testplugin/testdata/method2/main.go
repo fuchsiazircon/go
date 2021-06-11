@@ -15,7 +15,11 @@ import (
 
 var t p.T
 
+<<<<<<< HEAD   (b20679 Skip TestRlimit on macOS bots)
 type I interface { M() }
+=======
+type I interface{ M() }
+>>>>>>> BRANCH (dc00dc crypto/tls: let HTTP/1.1 clients connect to servers with Nex)
 
 func main() {
 	pl, err := plugin.Open("method2.so")
