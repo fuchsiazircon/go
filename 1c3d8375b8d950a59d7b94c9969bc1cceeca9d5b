@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4abf37b8_8442dbf1",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 59589
+      },
+      "writtenOn": "2021-06-11T06:15:19Z",
+      "side": 1,
+      "message": "Mind giving some context? What is the motivation for this change?",
+      "revId": "1c3d8375b8d950a59d7b94c9969bc1cceeca9d5b",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    }
+  ]
+}
