@@ -45,6 +45,7 @@ const (
 	FsFlagPosix           = 0x01000000
 	FsFlagNotDirectory    = 0x02000000
 	FsFlagCloneSameRights = 0x04000000
+	FsFlagPosixExecutable = 0x08000000
 
 	FsFlagsAllowedWithPath = FsFlagPath | FsFlagDirectory |
 		FsFlagNotDirectory | FsFlagDescribe
@@ -97,7 +98,7 @@ func FdioFlagsToZxio(flags uint32) (zflags uint32) {
 	zflags |= FsFlagDescribe
 	zflags |= (flags & FdioAlignedFlags)
 	if (zflags & FsFlagPath) == 0 {
-		zflags |= FsFlagPosix
+		zflags |= (FsFlagPosix | FsFlagPosixExecutable)
 	} else {
 		zflags &= FsFlagsAllowedWithPath
 	}

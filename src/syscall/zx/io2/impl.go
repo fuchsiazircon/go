@@ -1564,7 +1564,7 @@ func (msg *directoryWithCtxOpenRequest) Marshaler() _bindings.Marshaler {
 type directoryWithCtxAddInotifyFilterRequest struct {
 	_               struct{}         `fidl:"s" fidl_size_v1:"32" fidl_alignment_v1:"8"`
 	Path            string           `fidl_offset_v1:"0" fidl_bounds:"4095"`
-	Filters         InotifyWatchMask `fidl_offset_v1:"16"`
+	Filter          InotifyWatchMask `fidl_offset_v1:"16"`
 	WatchDescriptor uint32           `fidl_offset_v1:"20"`
 	Socket          _zx.Socket       `fidl_offset_v1:"24" fidl_handle_subtype:"14" fidl_handle_rights:"2147483648" fidl_bounds:"0"`
 }
@@ -5438,7 +5438,7 @@ func (p *DirectoryWithCtxInterface) Open(ctx_ _bindings.Context, path string, mo
 
 // Adds a new inotify filter for an object relative to this directory object.
 //
-// + 'filters` is a mask of different inotify events that need to be watched by the server
+// + 'filter` is a mask of different inotify events that need to be watched by the server
 //   for a specific file/directory.
 //
 // + `path` may contain multiple segments, separated by "/" characters,
@@ -5449,7 +5449,7 @@ func (p *DirectoryWithCtxInterface) Open(ctx_ _bindings.Context, path string, mo
 //   Server shouldn't trust the client-assigned watch_descriptor. They should just send it
 //   back to the client in the socket.
 //   This value is not used by server, but it is returned back as part of InotifyEvent,
-//   to help the client correlate filters with events on these filters.
+//   to help the client correlate filter with events on this filter.
 //
 // + `socket` is shared between different filter objects i.e every new filter will
 //   have a different server end of the socket and there will be a single client end per
@@ -5463,10 +5463,10 @@ func (p *DirectoryWithCtxInterface) Open(ctx_ _bindings.Context, path string, mo
 // * error `ZX_ERR_ACCESS_DENIED` if the requested rights exceeds
 //   what is allowed.
 // * error `ZX_ERR_BAD_PATH` if `path` is invalid.
-func (p *DirectoryWithCtxInterface) AddInotifyFilter(ctx_ _bindings.Context, path string, filters InotifyWatchMask, watchDescriptor uint32, socket _zx.Socket) error {
+func (p *DirectoryWithCtxInterface) AddInotifyFilter(ctx_ _bindings.Context, path string, filter InotifyWatchMask, watchDescriptor uint32, socket _zx.Socket) error {
 	req_ := &directoryWithCtxAddInotifyFilterRequest{
 		Path:            path,
-		Filters:         filters,
+		Filter:          filter,
 		WatchDescriptor: watchDescriptor,
 		Socket:          socket,
 	}
@@ -5713,7 +5713,7 @@ type DirectoryWithCtx interface {
 	Open(ctx_ _bindings.Context, path string, mode OpenMode, options ConnectionOptions, objectRequest _zx.Channel) error
 	// Adds a new inotify filter for an object relative to this directory object.
 	//
-	// + 'filters` is a mask of different inotify events that need to be watched by the server
+	// + 'filter` is a mask of different inotify events that need to be watched by the server
 	//   for a specific file/directory.
 	//
 	// + `path` may contain multiple segments, separated by "/" characters,
@@ -5724,7 +5724,7 @@ type DirectoryWithCtx interface {
 	//   Server shouldn't trust the client-assigned watch_descriptor. They should just send it
 	//   back to the client in the socket.
 	//   This value is not used by server, but it is returned back as part of InotifyEvent,
-	//   to help the client correlate filters with events on these filters.
+	//   to help the client correlate filter with events on this filter.
 	//
 	// + `socket` is shared between different filter objects i.e every new filter will
 	//   have a different server end of the socket and there will be a single client end per
@@ -5738,7 +5738,7 @@ type DirectoryWithCtx interface {
 	// * error `ZX_ERR_ACCESS_DENIED` if the requested rights exceeds
 	//   what is allowed.
 	// * error `ZX_ERR_BAD_PATH` if `path` is invalid.
-	AddInotifyFilter(ctx_ _bindings.Context, path string, filters InotifyWatchMask, watchDescriptor uint32, socket _zx.Socket) error
+	AddInotifyFilter(ctx_ _bindings.Context, path string, filter InotifyWatchMask, watchDescriptor uint32, socket _zx.Socket) error
 	// Removes a child node from the this directory's list of entries.
 	//
 	// Note: this does not guarantee that the underlying object is destroyed.
@@ -5914,7 +5914,7 @@ func (s_ *DirectoryWithCtxStub) Dispatch(args_ _bindings.DispatchArgs) (_binding
 		if _, _, err_ := _bindings.UnmarshalWithContext2(marshalerCtx, args_.Bytes, args_.HandleInfos, &in_); err_ != nil {
 			return nil, false, err_
 		}
-		err_ := s_.Impl.AddInotifyFilter(args_.Ctx, in_.Path, in_.Filters, in_.WatchDescriptor, in_.Socket)
+		err_ := s_.Impl.AddInotifyFilter(args_.Ctx, in_.Path, in_.Filter, in_.WatchDescriptor, in_.Socket)
 		return nil, true, err_
 	case DirectoryUnlinkOrdinal:
 		in_ := directoryWithCtxUnlinkRequest{}

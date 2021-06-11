@@ -176,7 +176,7 @@ func (msg *LogFilterOptions) Marshaler() _bindings.Marshaler {
 	return _mLogFilterOptions
 }
 
-// Conveyance to couple a specified Interest with it's designated target,
+// Conveyance to couple a specified Interest with its designated target,
 // specified via a ComponentSelector.
 type LogInterestSelector struct {
 	_        struct{}                             `fidl:"s" fidl_size_v1:"32" fidl_alignment_v1:"8"`
