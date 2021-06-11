@@ -2,7 +2,12 @@
 // Use of this source code is governed by a BSD-style
 // license that can be found in the LICENSE file.
 
+<<<<<<< HEAD   (4edc1c [zxsocket] Remove Signal...{Reset,Refused})
 // +build fuchsia linux
+=======
+//go:build linux && (amd64 || arm64 || mips64 || mips64le || ppc64 || ppc64le)
+// +build linux
+>>>>>>> BRANCH (dc00dc crypto/tls: let HTTP/1.1 clients connect to servers with Nex)
 // +build amd64 arm64 mips64 mips64le ppc64 ppc64le
 
 package runtime
