@@ -1092,7 +1092,7 @@ func (msg *directoryWithCtxOpenRequest) Marshaler() _bindings.Marshaler {
 type directoryWithCtxAddInotifyFilterRequest struct {
 	_               struct{}                    `fidl:"s" fidl_size_v1:"32" fidl_alignment_v1:"8"`
 	Path            string                      `fidl_offset_v1:"0" fidl_bounds:"4095"`
-	Filters         fuchsiaio2.InotifyWatchMask `fidl_offset_v1:"16"`
+	Filter          fuchsiaio2.InotifyWatchMask `fidl_offset_v1:"16"`
 	WatchDescriptor uint32                      `fidl_offset_v1:"20"`
 	Socket          _zx.Socket                  `fidl_offset_v1:"24" fidl_handle_subtype:"14" fidl_handle_rights:"2147483648" fidl_bounds:"0"`
 }
@@ -1455,7 +1455,7 @@ func (msg *directoryAdminWithCtxOpenRequest) Marshaler() _bindings.Marshaler {
 type directoryAdminWithCtxAddInotifyFilterRequest struct {
 	_               struct{}                    `fidl:"s" fidl_size_v1:"32" fidl_alignment_v1:"8"`
 	Path            string                      `fidl_offset_v1:"0" fidl_bounds:"4095"`
-	Filters         fuchsiaio2.InotifyWatchMask `fidl_offset_v1:"16"`
+	Filter          fuchsiaio2.InotifyWatchMask `fidl_offset_v1:"16"`
 	WatchDescriptor uint32                      `fidl_offset_v1:"20"`
 	Socket          _zx.Socket                  `fidl_offset_v1:"24" fidl_handle_subtype:"14" fidl_handle_rights:"2147483648" fidl_bounds:"0"`
 }
@@ -3293,7 +3293,7 @@ func (p *DirectoryWithCtxInterface) Open(ctx_ _bindings.Context, flags uint32, m
 
 // Adds a new inotify filter for an object relative to this directory object.
 //
-// + 'filters` is a mask of different inotify events that need to be watched by the server
+// + 'filter` is a mask of different inotify events that need to be watched by the server
 //   for a specific file/directory.
 //
 // + `path` may contain multiple segments, separated by "/" characters,
@@ -3304,15 +3304,15 @@ func (p *DirectoryWithCtxInterface) Open(ctx_ _bindings.Context, flags uint32, m
 //   Server shouldn't trust the client-assigned watch_descriptor. They should just send it
 //   back to the client in the socket.
 //   This value is not used by server, but it is returned back as part of InotifyEvent,
-//   to help the client correlate filters with events on these filters.
+//   to help the client correlate filter with events on this filter.
 //
 // + `socket` is shared between different filter objects i.e every new filter will
 //   have a different server end of the socket and there will be a single client end per
 //   inotify instance on inotify init.
-func (p *DirectoryWithCtxInterface) AddInotifyFilter(ctx_ _bindings.Context, path string, filters fuchsiaio2.InotifyWatchMask, watchDescriptor uint32, socket _zx.Socket) error {
+func (p *DirectoryWithCtxInterface) AddInotifyFilter(ctx_ _bindings.Context, path string, filter fuchsiaio2.InotifyWatchMask, watchDescriptor uint32, socket _zx.Socket) error {
 	req_ := &directoryWithCtxAddInotifyFilterRequest{
 		Path:            path,
-		Filters:         filters,
+		Filter:          filter,
 		WatchDescriptor: watchDescriptor,
 		Socket:          socket,
 	}
@@ -3655,7 +3655,7 @@ type DirectoryWithCtx interface {
 	Open(ctx_ _bindings.Context, flags uint32, mode uint32, path string, object NodeWithCtxInterfaceRequest) error
 	// Adds a new inotify filter for an object relative to this directory object.
 	//
-	// + 'filters` is a mask of different inotify events that need to be watched by the server
+	// + 'filter` is a mask of different inotify events that need to be watched by the server
 	//   for a specific file/directory.
 	//
 	// + `path` may contain multiple segments, separated by "/" characters,
@@ -3666,12 +3666,12 @@ type DirectoryWithCtx interface {
 	//   Server shouldn't trust the client-assigned watch_descriptor. They should just send it
 	//   back to the client in the socket.
 	//   This value is not used by server, but it is returned back as part of InotifyEvent,
-	//   to help the client correlate filters with events on these filters.
+	//   to help the client correlate filter with events on this filter.
 	//
 	// + `socket` is shared between different filter objects i.e every new filter will
 	//   have a different server end of the socket and there will be a single client end per
 	//   inotify instance on inotify init.
-	AddInotifyFilter(ctx_ _bindings.Context, path string, filters fuchsiaio2.InotifyWatchMask, watchDescriptor uint32, socket _zx.Socket) error
+	AddInotifyFilter(ctx_ _bindings.Context, path string, filter fuchsiaio2.InotifyWatchMask, watchDescriptor uint32, socket _zx.Socket) error
 	// Detaches an object from this directory object.
 	//
 	// The underlying object may or may not be deleted after this method
@@ -3945,7 +3945,7 @@ func (s_ *DirectoryWithCtxStub) Dispatch(args_ _bindings.DispatchArgs) (_binding
 		if _, _, err_ := _bindings.UnmarshalWithContext2(marshalerCtx, args_.Bytes, args_.HandleInfos, &in_); err_ != nil {
 			return nil, false, err_
 		}
-		err_ := s_.Impl.AddInotifyFilter(args_.Ctx, in_.Path, in_.Filters, in_.WatchDescriptor, in_.Socket)
+		err_ := s_.Impl.AddInotifyFilter(args_.Ctx, in_.Path, in_.Filter, in_.WatchDescriptor, in_.Socket)
 		return nil, true, err_
 	case DirectoryUnlinkOrdinal:
 		in_ := directoryWithCtxUnlinkRequest{}
@@ -4287,7 +4287,7 @@ func (p *DirectoryAdminWithCtxInterface) Open(ctx_ _bindings.Context, flags uint
 
 // Adds a new inotify filter for an object relative to this directory object.
 //
-// + 'filters` is a mask of different inotify events that need to be watched by the server
+// + 'filter` is a mask of different inotify events that need to be watched by the server
 //   for a specific file/directory.
 //
 // + `path` may contain multiple segments, separated by "/" characters,
@@ -4298,15 +4298,15 @@ func (p *DirectoryAdminWithCtxInterface) Open(ctx_ _bindings.Context, flags uint
 //   Server shouldn't trust the client-assigned watch_descriptor. They should just send it
 //   back to the client in the socket.
 //   This value is not used by server, but it is returned back as part of InotifyEvent,
-//   to help the client correlate filters with events on these filters.
+//   to help the client correlate filter with events on this filter.
 //
 // + `socket` is shared between different filter objects i.e every new filter will
 //   have a different server end of the socket and there will be a single client end per
 //   inotify instance on inotify init.
-func (p *DirectoryAdminWithCtxInterface) AddInotifyFilter(ctx_ _bindings.Context, path string, filters fuchsiaio2.InotifyWatchMask, watchDescriptor uint32, socket _zx.Socket) error {
+func (p *DirectoryAdminWithCtxInterface) AddInotifyFilter(ctx_ _bindings.Context, path string, filter fuchsiaio2.InotifyWatchMask, watchDescriptor uint32, socket _zx.Socket) error {
 	req_ := &directoryAdminWithCtxAddInotifyFilterRequest{
 		Path:            path,
-		Filters:         filters,
+		Filter:          filter,
 		WatchDescriptor: watchDescriptor,
 		Socket:          socket,
 	}
@@ -4710,7 +4710,7 @@ type DirectoryAdminWithCtx interface {
 	Open(ctx_ _bindings.Context, flags uint32, mode uint32, path string, object NodeWithCtxInterfaceRequest) error
 	// Adds a new inotify filter for an object relative to this directory object.
 	//
-	// + 'filters` is a mask of different inotify events that need to be watched by the server
+	// + 'filter` is a mask of different inotify events that need to be watched by the server
 	//   for a specific file/directory.
 	//
 	// + `path` may contain multiple segments, separated by "/" characters,
@@ -4721,12 +4721,12 @@ type DirectoryAdminWithCtx interface {
 	//   Server shouldn't trust the client-assigned watch_descriptor. They should just send it
 	//   back to the client in the socket.
 	//   This value is not used by server, but it is returned back as part of InotifyEvent,
-	//   to help the client correlate filters with events on these filters.
+	//   to help the client correlate filter with events on this filter.
 	//
 	// + `socket` is shared between different filter objects i.e every new filter will
 	//   have a different server end of the socket and there will be a single client end per
 	//   inotify instance on inotify init.
-	AddInotifyFilter(ctx_ _bindings.Context, path string, filters fuchsiaio2.InotifyWatchMask, watchDescriptor uint32, socket _zx.Socket) error
+	AddInotifyFilter(ctx_ _bindings.Context, path string, filter fuchsiaio2.InotifyWatchMask, watchDescriptor uint32, socket _zx.Socket) error
 	// Detaches an object from this directory object.
 	//
 	// The underlying object may or may not be deleted after this method
@@ -5018,7 +5018,7 @@ func (s_ *DirectoryAdminWithCtxStub) Dispatch(args_ _bindings.DispatchArgs) (_bi
 		if _, _, err_ := _bindings.UnmarshalWithContext2(marshalerCtx, args_.Bytes, args_.HandleInfos, &in_); err_ != nil {
 			return nil, false, err_
 		}
-		err_ := s_.Impl.AddInotifyFilter(args_.Ctx, in_.Path, in_.Filters, in_.WatchDescriptor, in_.Socket)
+		err_ := s_.Impl.AddInotifyFilter(args_.Ctx, in_.Path, in_.Filter, in_.WatchDescriptor, in_.Socket)
 		return nil, true, err_
 	case DirectoryAdminUnlinkOrdinal:
 		in_ := directoryAdminWithCtxUnlinkRequest{}
