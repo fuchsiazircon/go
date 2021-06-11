@@ -52,6 +52,24 @@
       "parentUuid": "66f18b7f_ead5898e",
       "revId": "ccd85c7effd7dfc787a621df1410a05a0bb8a32a",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e5883f1f_ef7759d3",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 51914
+      },
+      "writtenOn": "2021-06-11T13:29:46Z",
+      "side": 1,
+      "message": "Done\n(note: we\u0027ve agreed offline to go ahead with this commit, and making Handle an opaque struct will be done later)",
+      "parentUuid": "6b81dc20_33efc58b",
+      "revId": "ccd85c7effd7dfc787a621df1410a05a0bb8a32a",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
     }
   ]
 }

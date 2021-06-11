@@ -34,6 +34,24 @@
       "parentUuid": "4abf37b8_8442dbf1",
       "revId": "1c3d8375b8d950a59d7b94c9969bc1cceeca9d5b",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "54f730fa_eba6d4bb",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 51914
+      },
+      "writtenOn": "2021-06-11T13:29:46Z",
+      "side": 1,
+      "message": "we do atomic writes on that type, but we do normal reads: we could be reading the field as it gets written to\n\nto fix this, we now do atomic reads\n\ni\u0027ve also linked the bug which gives more context",
+      "parentUuid": "09647cf0_ea9adef3",
+      "revId": "1c3d8375b8d950a59d7b94c9969bc1cceeca9d5b",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
     }
   ]
 }
