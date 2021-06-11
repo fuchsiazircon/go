@@ -18,6 +18,24 @@
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "0e859c12_6e57dd16",
+        "filename": "VERSION",
+        "patchSetId": 13
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 30935
+      },
+      "writtenOn": "2021-06-11T22:31:01Z",
+      "side": 1,
+      "message": "Because without it Go doesn\u0027t build unless it\u0027s in a git repo, and our CI doesn\u0027t set it up that way. Amended the message.",
+      "parentUuid": "b8e80224_d38bff3f",
+      "revId": "549a7e444c5439ab1c050a65cf59836cb444f0b6",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "88744bfe_fc1d1a88",
@@ -31,6 +49,30 @@
       "writtenOn": "2021-06-11T22:25:58Z",
       "side": 1,
       "message": "Should we have a bug open for this?\n\nAlso for my own education, do we know why?",
+      "range": {
+        "startLine": 2888,
+        "startChar": 2,
+        "endLine": 2888,
+        "endChar": 59
+      },
+      "revId": "549a7e444c5439ab1c050a65cf59836cb444f0b6",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ba0212d0_6001aa2a",
+        "filename": "src/os/os_test.go",
+        "patchSetId": 13
+      },
+      "lineNbr": 2888,
+      "author": {
+        "id": 30935
+      },
+      "writtenOn": "2021-06-11T22:31:01Z",
+      "side": 1,
+      "message": "Eh. Do we care? I don\u0027t know why, probably because we weren\u0027t careful.",
+      "parentUuid": "88744bfe_fc1d1a88",
       "range": {
         "startLine": 2888,
         "startChar": 2,
