@@ -2,10 +2,15 @@
 // Use of this source code is governed by a BSD-style
 // license that can be found in the LICENSE file.
 
+<<<<<<< HEAD   (b20679 Skip TestRlimit on macOS bots)
 // +build !fuchsia
 // +build !js
 // +build !plan9
 // +build !windows
+=======
+//go:build !js && !plan9 && !windows
+// +build !js,!plan9,!windows
+>>>>>>> BRANCH (dc00dc crypto/tls: let HTTP/1.1 clients connect to servers with Nex)
 
 package os_test
 

@@ -29,7 +29,11 @@ go build -n use
 -- go.mod --
 module use
 
+<<<<<<< HEAD   (b20679 Skip TestRlimit on macOS bots)
 go 1.17
+=======
+go 1.16
+>>>>>>> BRANCH (dc00dc crypto/tls: let HTTP/1.1 clients connect to servers with Nex)
 
 require rsc.io/quote v1.5.2
 -- go.sum.tidy --

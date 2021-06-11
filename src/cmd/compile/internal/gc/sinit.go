@@ -1,3 +1,4 @@
+<<<<<<< HEAD   (b20679 Skip TestRlimit on macOS bots)
 // Copyright 2009 The Go Authors. All rights reserved.
 // Use of this source code is governed by a BSD-style
 // license that can be found in the LICENSE file.
@@ -1170,3 +1171,5 @@ func genAsStatic(as *Node) {
 		Fatalf("genAsStatic: rhs %v", as.Right)
 	}
 }
+=======
+>>>>>>> BRANCH (dc00dc crypto/tls: let HTTP/1.1 clients connect to servers with Nex)

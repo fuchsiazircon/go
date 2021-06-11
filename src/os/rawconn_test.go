@@ -3,7 +3,12 @@
 // license that can be found in the LICENSE file.
 
 // Test use of raw connections.
+<<<<<<< HEAD   (b20679 Skip TestRlimit on macOS bots)
 // +build !plan9,!js,!fuchsia
+=======
+//go:build !plan9 && !js
+// +build !plan9,!js
+>>>>>>> BRANCH (dc00dc crypto/tls: let HTTP/1.1 clients connect to servers with Nex)
 
 package os_test
 
