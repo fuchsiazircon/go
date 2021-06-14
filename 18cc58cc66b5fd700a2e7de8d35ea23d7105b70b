@@ -20,6 +20,24 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "1232e5a7_303ee5d4",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 59949
+      },
+      "writtenOn": "2021-06-14T23:48:54Z",
+      "side": 1,
+      "message": "Done - addressed in child commit.  Required by appmgr to actually load applications.",
+      "parentUuid": "6f7cf1c4_c0da625c",
+      "revId": "18cc58cc66b5fd700a2e7de8d35ea23d7105b70b",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "5148ab3f_229eb33c",
         "filename": "/PATCHSET_LEVEL",
         "patchSetId": 3
@@ -48,6 +66,30 @@
       "writtenOn": "2021-06-14T20:44:43Z",
       "side": 1,
       "message": "useless parens, I think?",
+      "range": {
+        "startLine": 101,
+        "startChar": 12,
+        "endLine": 101,
+        "endChar": 13
+      },
+      "revId": "18cc58cc66b5fd700a2e7de8d35ea23d7105b70b",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f58ebc7e_88d41b6f",
+        "filename": "src/syscall/syscall_fuchsia.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 101,
+      "author": {
+        "id": 59949
+      },
+      "writtenOn": "2021-06-14T23:48:54Z",
+      "side": 1,
+      "message": "Done - moved to child commit, but addressed there.",
+      "parentUuid": "4a35da6e_0f0cc76f",
       "range": {
         "startLine": 101,
         "startChar": 12,
