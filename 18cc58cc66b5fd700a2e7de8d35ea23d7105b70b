@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5148ab3f_229eb33c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 14161
+      },
+      "writtenOn": "2021-06-14T20:41:44Z",
+      "side": 1,
+      "message": "I\u0027d prefer if the two changes (regenerating fidl bindings, adding flag) where separate CLs.\n\n+Tamir who understands this code a bit better.\n+Pascal FYI.",
+      "revId": "18cc58cc66b5fd700a2e7de8d35ea23d7105b70b",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f6de8333_8902ab71",
+        "filename": "src/syscall/zx/io/impl.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 97,
+      "author": {
+        "id": 14161
+      },
+      "writtenOn": "2021-06-14T20:41:44Z",
+      "side": 1,
+      "message": "I wonder why this code doesn\u0027t use hex notation since these are bit flags.",
+      "range": {
+        "startLine": 97,
+        "startChar": 34,
+        "endLine": 97,
+        "endChar": 43
+      },
+      "revId": "18cc58cc66b5fd700a2e7de8d35ea23d7105b70b",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    }
+  ]
+}
