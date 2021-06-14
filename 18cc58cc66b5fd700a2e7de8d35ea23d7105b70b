@@ -1,6 +1,23 @@
 {
   "comments": [
     {
+      "unresolved": true,
+      "key": {
+        "uuid": "6f7cf1c4_c0da625c",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 30935
+      },
+      "writtenOn": "2021-06-14T20:44:43Z",
+      "side": 1,
+      "message": "perhaps the bug explains it, but we should have it in the commit message.\n\nWhy is this flag required in the places where you\u0027ve added it?",
+      "revId": "18cc58cc66b5fd700a2e7de8d35ea23d7105b70b",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
       "unresolved": false,
       "key": {
         "uuid": "5148ab3f_229eb33c",
@@ -20,6 +37,29 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "4a35da6e_0f0cc76f",
+        "filename": "src/syscall/syscall_fuchsia.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 101,
+      "author": {
+        "id": 30935
+      },
+      "writtenOn": "2021-06-14T20:44:43Z",
+      "side": 1,
+      "message": "useless parens, I think?",
+      "range": {
+        "startLine": 101,
+        "startChar": 12,
+        "endLine": 101,
+        "endChar": 13
+      },
+      "revId": "18cc58cc66b5fd700a2e7de8d35ea23d7105b70b",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "f6de8333_8902ab71",
         "filename": "src/syscall/zx/io/impl.go",
         "patchSetId": 3
@@ -31,6 +71,30 @@
       "writtenOn": "2021-06-14T20:41:44Z",
       "side": 1,
       "message": "I wonder why this code doesn\u0027t use hex notation since these are bit flags.",
+      "range": {
+        "startLine": 97,
+        "startChar": 34,
+        "endLine": 97,
+        "endChar": 43
+      },
+      "revId": "18cc58cc66b5fd700a2e7de8d35ea23d7105b70b",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5b328bb9_07223913",
+        "filename": "src/syscall/zx/io/impl.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 97,
+      "author": {
+        "id": 30935
+      },
+      "writtenOn": "2021-06-14T20:44:43Z",
+      "side": 1,
+      "message": "Probably because the code generator has %d in it somewhere.",
+      "parentUuid": "f6de8333_8902ab71",
       "range": {
         "startLine": 97,
         "startChar": 34,
