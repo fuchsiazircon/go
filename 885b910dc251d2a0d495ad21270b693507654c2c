@@ -38,6 +38,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "b14c81aa_048318ec",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 30935
+      },
+      "writtenOn": "2021-06-15T20:56:35Z",
+      "side": 1,
+      "message": "Keep in mind that design docs aren\u0027t public, but this code is. We should be friendly to contributors outside of Google by making this commit complete without referencing external docs.",
+      "parentUuid": "534b513f_f4469a45",
+      "revId": "885b910dc251d2a0d495ad21270b693507654c2c",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "5a25ef41_9b9897c7",
         "filename": "src/syscall/syscall_fuchsia.go",
         "patchSetId": 2
