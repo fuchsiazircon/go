@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d1092b3b_c2ba94df",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 59949
+      },
+      "writtenOn": "2021-06-15T23:02:07Z",
+      "side": 1,
+      "message": "Marking as WIP until design has been finalized, and relevant change has been rolled in main repository.",
+      "revId": "a22d13a8acdbd309dd43f45fe23f2abf4378b4fe",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    }
+  ]
+}
