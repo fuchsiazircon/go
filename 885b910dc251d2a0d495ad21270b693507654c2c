@@ -20,6 +20,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "534b513f_f4469a45",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 59949
+      },
+      "writtenOn": "2021-06-15T19:06:27Z",
+      "side": 1,
+      "message": "I\u0027ll be writing a design document in the linked bug which should help clarify some of this.  I\u0027ll also see if it\u0027s possible to keep the flag use limited to the FDIO parts of the code, and update accordingly.",
+      "parentUuid": "318758e3_a9f10d4e",
+      "revId": "885b910dc251d2a0d495ad21270b693507654c2c",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "5a25ef41_9b9897c7",
         "filename": "src/syscall/syscall_fuchsia.go",
         "patchSetId": 2
@@ -31,6 +49,24 @@
       "writtenOn": "2021-06-15T14:39:19Z",
       "side": 1,
       "message": "it isn\u0027t clear to me why here is the correct place for this",
+      "revId": "885b910dc251d2a0d495ad21270b693507654c2c",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "42743080_90d4e610",
+        "filename": "src/syscall/syscall_fuchsia.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 101,
+      "author": {
+        "id": 59949
+      },
+      "writtenOn": "2021-06-15T19:06:27Z",
+      "side": 1,
+      "message": "This function needs to match the FDIO implementation in C (specifically `fdio_flags_to_zxio` in unistd.cc).  In particular, since FDIO provides POSIX-like semantics, we need to ensure both POSIX compatibility flags are specified in order for rights inheritance to work as expected.  I\u0027ll add a comment at the top of this function to make this more clear.\n\nI\u0027ll also see if it\u0027s possible to refactor where the flag is specified, although that may be difficult given the number of cases that rely on this behavior.",
+      "parentUuid": "5a25ef41_9b9897c7",
       "revId": "885b910dc251d2a0d495ad21270b693507654c2c",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
     }
