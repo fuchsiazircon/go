@@ -8,6 +8,7 @@ import("//build/config/sysroot.gni")
 import("//build/go/go_test.gni")
 import("//build/host.gni")
 
+# forcing a rebuild...again?
 if (is_host && current_toolchain == toolchain_variant.base) {
   _go_root = "$host_tools_dir/goroot"
 
