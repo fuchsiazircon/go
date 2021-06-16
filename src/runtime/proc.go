@@ -5408,7 +5408,13 @@ func sysmon() {
 			}
 		}
 		mDoFixup()
-		if GOOS == "netbsd" {
+		switch GOOS {
+		case "fuchsia", "netbsd":
+			// Something broke in go1.17beta1. We don't know what, but this seems to
+			// work around the problem. Probably netpoll_stub is broken. Without
+			// this, we seem `time.AfterFunc(time.Second, f)` call `f` after 10
+			// seconds in rare cases.
+			//
 			// netpoll is responsible for waiting for timer
 			// expiration, so we typically don't have to worry
 			// about starting an M to service timers. (Note that
