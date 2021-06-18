@@ -3260,16 +3260,17 @@ func (p *DirectoryWithCtxInterface) AdvisoryLock(ctx_ _bindings.Context, request
 
 // Opens a new object relative to this directory object.
 //
-// `path` may contain multiple segments, separated by "/" characters,
-// and should never be empty; i.e., "" is an invalid path. Paths should not contain
-// a leading "/".
+// `path` may contain multiple segments, separated by "/" characters, and should never be
+// empty; i.e. "" is an invalid path. A trailing slash implies OPEN_FLAG_DIRECTORY. Components
+// must not be empty (i.e. "foo//bar" is invalid). ".." is disallowed anywhere in the path. "."
+// is only allowed if the path is exactly ".", but not otherwise. A leading '/' is allowed (and
+// is treated the same way as if not present, i.e. "/foo/bar' and "foo/bar" are the same).
 //
 // `flags` may be any of the `OPEN_FLAG_*` and `OPEN_RIGHT_*` values, bitwise ORed together.
 // The `OPEN_FLAG_DESCRIBE` flag may cause an `OnOpen` event to be transmitted
 // on the `object` handle, indicating the type of object opened.
 //
-// If an unknown value is sent for either flags or mode, the connection should
-// be closed.
+// If an unknown value is sent for flags the connection should be closed.
 //
 // `OPEN_RIGHT_*` flags provided in `flags` will restrict access rights on
 // the `object` channel which will be connected to the opened entity.
@@ -3281,6 +3282,14 @@ func (p *DirectoryWithCtxInterface) AdvisoryLock(ctx_ _bindings.Context, request
 //
 // The caller must specify either one or more of the `OPEN_RIGHT_*` flags, or
 // the `OPEN_FLAG_NODE_REFERENCE` flag.
+//
+// `mode` is only used if an object is created and indicates the type of object to be
+// created. An unsupported mode will cause the connection to be closed.
+// The mode type, if set, must always be consistent with the OPEN_FLAG_DIRECTORY and
+// OPEN_FLAG_NOT_DIRECTORY flags, even if an object is not being created. If an object is not
+// being created, `mode` is otherwise ignored. If an object is being created and the mode
+// type is not set, a directory will be created if OPEN_FLAG_DIRECTORY is set (explicitly or
+// implicitly), or otherwise a server chosen object type.
 func (p *DirectoryWithCtxInterface) Open(ctx_ _bindings.Context, flags uint32, mode uint32, path string, object NodeWithCtxInterfaceRequest) error {
 	req_ := &directoryWithCtxOpenRequest{
 		Flags:  flags,
@@ -3632,16 +3641,17 @@ type DirectoryWithCtx interface {
 	AdvisoryLock(ctx_ _bindings.Context, request fuchsiaio2.AdvisoryLockRequest) (fuchsiaio2.AdvisoryLockingAdvisoryLockResult, error)
 	// Opens a new object relative to this directory object.
 	//
-	// `path` may contain multiple segments, separated by "/" characters,
-	// and should never be empty; i.e., "" is an invalid path. Paths should not contain
-	// a leading "/".
+	// `path` may contain multiple segments, separated by "/" characters, and should never be
+	// empty; i.e. "" is an invalid path. A trailing slash implies OPEN_FLAG_DIRECTORY. Components
+	// must not be empty (i.e. "foo//bar" is invalid). ".." is disallowed anywhere in the path. "."
+	// is only allowed if the path is exactly ".", but not otherwise. A leading '/' is allowed (and
+	// is treated the same way as if not present, i.e. "/foo/bar' and "foo/bar" are the same).
 	//
 	// `flags` may be any of the `OPEN_FLAG_*` and `OPEN_RIGHT_*` values, bitwise ORed together.
 	// The `OPEN_FLAG_DESCRIBE` flag may cause an `OnOpen` event to be transmitted
 	// on the `object` handle, indicating the type of object opened.
 	//
-	// If an unknown value is sent for either flags or mode, the connection should
-	// be closed.
+	// If an unknown value is sent for flags the connection should be closed.
 	//
 	// `OPEN_RIGHT_*` flags provided in `flags` will restrict access rights on
 	// the `object` channel which will be connected to the opened entity.
@@ -3653,6 +3663,14 @@ type DirectoryWithCtx interface {
 	//
 	// The caller must specify either one or more of the `OPEN_RIGHT_*` flags, or
 	// the `OPEN_FLAG_NODE_REFERENCE` flag.
+	//
+	// `mode` is only used if an object is created and indicates the type of object to be
+	// created. An unsupported mode will cause the connection to be closed.
+	// The mode type, if set, must always be consistent with the OPEN_FLAG_DIRECTORY and
+	// OPEN_FLAG_NOT_DIRECTORY flags, even if an object is not being created. If an object is not
+	// being created, `mode` is otherwise ignored. If an object is being created and the mode
+	// type is not set, a directory will be created if OPEN_FLAG_DIRECTORY is set (explicitly or
+	// implicitly), or otherwise a server chosen object type.
 	Open(ctx_ _bindings.Context, flags uint32, mode uint32, path string, object NodeWithCtxInterfaceRequest) error
 	// Adds a new inotify filter for an object relative to this directory object.
 	//
@@ -4254,16 +4272,17 @@ func (p *DirectoryAdminWithCtxInterface) AdvisoryLock(ctx_ _bindings.Context, re
 
 // Opens a new object relative to this directory object.
 //
-// `path` may contain multiple segments, separated by "/" characters,
-// and should never be empty; i.e., "" is an invalid path. Paths should not contain
-// a leading "/".
+// `path` may contain multiple segments, separated by "/" characters, and should never be
+// empty; i.e. "" is an invalid path. A trailing slash implies OPEN_FLAG_DIRECTORY. Components
+// must not be empty (i.e. "foo//bar" is invalid). ".." is disallowed anywhere in the path. "."
+// is only allowed if the path is exactly ".", but not otherwise. A leading '/' is allowed (and
+// is treated the same way as if not present, i.e. "/foo/bar' and "foo/bar" are the same).
 //
 // `flags` may be any of the `OPEN_FLAG_*` and `OPEN_RIGHT_*` values, bitwise ORed together.
 // The `OPEN_FLAG_DESCRIBE` flag may cause an `OnOpen` event to be transmitted
 // on the `object` handle, indicating the type of object opened.
 //
-// If an unknown value is sent for either flags or mode, the connection should
-// be closed.
+// If an unknown value is sent for flags the connection should be closed.
 //
 // `OPEN_RIGHT_*` flags provided in `flags` will restrict access rights on
 // the `object` channel which will be connected to the opened entity.
@@ -4275,6 +4294,14 @@ func (p *DirectoryAdminWithCtxInterface) AdvisoryLock(ctx_ _bindings.Context, re
 //
 // The caller must specify either one or more of the `OPEN_RIGHT_*` flags, or
 // the `OPEN_FLAG_NODE_REFERENCE` flag.
+//
+// `mode` is only used if an object is created and indicates the type of object to be
+// created. An unsupported mode will cause the connection to be closed.
+// The mode type, if set, must always be consistent with the OPEN_FLAG_DIRECTORY and
+// OPEN_FLAG_NOT_DIRECTORY flags, even if an object is not being created. If an object is not
+// being created, `mode` is otherwise ignored. If an object is being created and the mode
+// type is not set, a directory will be created if OPEN_FLAG_DIRECTORY is set (explicitly or
+// implicitly), or otherwise a server chosen object type.
 func (p *DirectoryAdminWithCtxInterface) Open(ctx_ _bindings.Context, flags uint32, mode uint32, path string, object NodeWithCtxInterfaceRequest) error {
 	req_ := &directoryAdminWithCtxOpenRequest{
 		Flags:  flags,
@@ -4687,16 +4714,17 @@ type DirectoryAdminWithCtx interface {
 	AdvisoryLock(ctx_ _bindings.Context, request fuchsiaio2.AdvisoryLockRequest) (fuchsiaio2.AdvisoryLockingAdvisoryLockResult, error)
 	// Opens a new object relative to this directory object.
 	//
-	// `path` may contain multiple segments, separated by "/" characters,
-	// and should never be empty; i.e., "" is an invalid path. Paths should not contain
-	// a leading "/".
+	// `path` may contain multiple segments, separated by "/" characters, and should never be
+	// empty; i.e. "" is an invalid path. A trailing slash implies OPEN_FLAG_DIRECTORY. Components
+	// must not be empty (i.e. "foo//bar" is invalid). ".." is disallowed anywhere in the path. "."
+	// is only allowed if the path is exactly ".", but not otherwise. A leading '/' is allowed (and
+	// is treated the same way as if not present, i.e. "/foo/bar' and "foo/bar" are the same).
 	//
 	// `flags` may be any of the `OPEN_FLAG_*` and `OPEN_RIGHT_*` values, bitwise ORed together.
 	// The `OPEN_FLAG_DESCRIBE` flag may cause an `OnOpen` event to be transmitted
 	// on the `object` handle, indicating the type of object opened.
 	//
-	// If an unknown value is sent for either flags or mode, the connection should
-	// be closed.
+	// If an unknown value is sent for flags the connection should be closed.
 	//
 	// `OPEN_RIGHT_*` flags provided in `flags` will restrict access rights on
 	// the `object` channel which will be connected to the opened entity.
@@ -4708,6 +4736,14 @@ type DirectoryAdminWithCtx interface {
 	//
 	// The caller must specify either one or more of the `OPEN_RIGHT_*` flags, or
 	// the `OPEN_FLAG_NODE_REFERENCE` flag.
+	//
+	// `mode` is only used if an object is created and indicates the type of object to be
+	// created. An unsupported mode will cause the connection to be closed.
+	// The mode type, if set, must always be consistent with the OPEN_FLAG_DIRECTORY and
+	// OPEN_FLAG_NOT_DIRECTORY flags, even if an object is not being created. If an object is not
+	// being created, `mode` is otherwise ignored. If an object is being created and the mode
+	// type is not set, a directory will be created if OPEN_FLAG_DIRECTORY is set (explicitly or
+	// implicitly), or otherwise a server chosen object type.
 	Open(ctx_ _bindings.Context, flags uint32, mode uint32, path string, object NodeWithCtxInterfaceRequest) error
 	// Adds a new inotify filter for an object relative to this directory object.
 	//

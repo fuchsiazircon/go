@@ -494,6 +494,10 @@ TEXT ·Sys_socket_read(SB),NOSPLIT,$0
 TEXT ·Sys_socket_shutdown(SB),NOSPLIT,$0
 	JMP runtime·vdsoCall_zx_socket_shutdown(SB)
 
+// func Sys_socket_set_disposition(handle Handle, disposition uint32, disposition_peer uint32) Status
+TEXT ·Sys_socket_set_disposition(SB),NOSPLIT,$0
+	JMP runtime·vdsoCall_zx_socket_set_disposition(SB)
+
 // func Sys_stream_create(options uint32, vmo Handle, seek uint64, out_stream *Handle) Status
 TEXT ·Sys_stream_create(SB),NOSPLIT,$0
 	JMP runtime·vdsoCall_zx_stream_create(SB)
@@ -561,6 +565,22 @@ TEXT ·Sys_syscall_test_wrapper(SB),NOSPLIT,$0
 // func Sys_syscall_test_handle_create(return_value Status, out *Handle) Status
 TEXT ·Sys_syscall_test_handle_create(SB),NOSPLIT,$0
 	JMP runtime·vdsoCall_zx_syscall_test_handle_create(SB)
+
+// func Sys_syscall_test_widening_unsigned_narrow(a uint64, b uint32, c uint16, d uint8) uint64
+TEXT ·Sys_syscall_test_widening_unsigned_narrow(SB),NOSPLIT,$0
+	JMP runtime·vdsoCall_zx_syscall_test_widening_unsigned_narrow(SB)
+
+// func Sys_syscall_test_widening_signed_narrow(a int64, b int32, c int16, d int8) int64
+TEXT ·Sys_syscall_test_widening_signed_narrow(SB),NOSPLIT,$0
+	JMP runtime·vdsoCall_zx_syscall_test_widening_signed_narrow(SB)
+
+// func Sys_syscall_test_widening_unsigned_wide(a uint64, b uint32, c uint16, d uint8) uint64
+TEXT ·Sys_syscall_test_widening_unsigned_wide(SB),NOSPLIT,$0
+	JMP runtime·vdsoCall_zx_syscall_test_widening_unsigned_wide(SB)
+
+// func Sys_syscall_test_widening_signed_wide(a int64, b int32, c int16, d int8) int64
+TEXT ·Sys_syscall_test_widening_signed_wide(SB),NOSPLIT,$0
+	JMP runtime·vdsoCall_zx_syscall_test_widening_signed_wide(SB)
 
 // func Sys_system_get_dcache_line_size() uint32
 TEXT ·Sys_system_get_dcache_line_size(SB),NOSPLIT,$0
