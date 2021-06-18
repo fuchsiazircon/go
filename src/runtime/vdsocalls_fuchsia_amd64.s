@@ -2814,6 +2814,28 @@ TEXT runtime·vdsoCall_zx_socket_shutdown(SB),NOSPLIT,$8-12
 	MOVQ $0, m_vdsoSP(R14)
 	RET
 
+// func vdsoCall_zx_socket_set_disposition(handle uint32, disposition uint32, disposition_peer uint32) int32
+TEXT runtime·vdsoCall_zx_socket_set_disposition(SB),NOSPLIT,$8-20
+	GO_ARGS
+	NO_LOCAL_POINTERS
+	get_tls(CX)
+	MOVQ g(CX), AX
+	MOVQ g_m(AX), R14
+	PUSHQ R14
+	MOVQ 24(SP), DX
+	MOVQ DX, m_vdsoPC(R14)
+	LEAQ 24(SP), DX
+	MOVQ DX, m_vdsoSP(R14)
+	MOVL handle+0(FP), DI
+	MOVL disposition+4(FP), SI
+	MOVL disposition_peer+8(FP), DX
+	MOVQ vdso_zx_socket_set_disposition(SB), AX
+	CALL AX
+	MOVL AX, ret+16(FP)
+	POPQ R14
+	MOVQ $0, m_vdsoSP(R14)
+	RET
+
 // func vdsoCall_zx_stream_create(options uint32, vmo uint32, seek uint64, out_stream unsafe.Pointer) int32
 TEXT runtime·vdsoCall_zx_stream_create(SB),NOSPLIT,$8-28
 	GO_ARGS
@@ -3216,6 +3238,98 @@ TEXT runtime·vdsoCall_zx_syscall_test_handle_create(SB),NOSPLIT,$8-20
 	MOVQ vdso_zx_syscall_test_handle_create(SB), AX
 	CALL AX
 	MOVL AX, ret+16(FP)
+	POPQ R14
+	MOVQ $0, m_vdsoSP(R14)
+	RET
+
+// func vdsoCall_zx_syscall_test_widening_unsigned_narrow(a uint64, b uint32, c uint16, d uint8) uint64
+TEXT runtime·vdsoCall_zx_syscall_test_widening_unsigned_narrow(SB),NOSPLIT,$8-23
+	GO_ARGS
+	NO_LOCAL_POINTERS
+	get_tls(CX)
+	MOVQ g(CX), AX
+	MOVQ g_m(AX), R14
+	PUSHQ R14
+	MOVQ 24(SP), DX
+	MOVQ DX, m_vdsoPC(R14)
+	LEAQ 24(SP), DX
+	MOVQ DX, m_vdsoSP(R14)
+	MOVQ a+0(FP), DI
+	MOVL b+8(FP), SI
+	MOVQ c+12(FP), DX
+	MOVQ d+14(FP), CX
+	MOVQ vdso_zx_syscall_test_widening_unsigned_narrow(SB), AX
+	CALL AX
+	MOVQ AX, ret+15(FP)
+	POPQ R14
+	MOVQ $0, m_vdsoSP(R14)
+	RET
+
+// func vdsoCall_zx_syscall_test_widening_signed_narrow(a int64, b int32, c int16, d int8) int64
+TEXT runtime·vdsoCall_zx_syscall_test_widening_signed_narrow(SB),NOSPLIT,$8-23
+	GO_ARGS
+	NO_LOCAL_POINTERS
+	get_tls(CX)
+	MOVQ g(CX), AX
+	MOVQ g_m(AX), R14
+	PUSHQ R14
+	MOVQ 24(SP), DX
+	MOVQ DX, m_vdsoPC(R14)
+	LEAQ 24(SP), DX
+	MOVQ DX, m_vdsoSP(R14)
+	MOVQ a+0(FP), DI
+	MOVL b+8(FP), SI
+	MOVQ c+12(FP), DX
+	MOVQ d+14(FP), CX
+	MOVQ vdso_zx_syscall_test_widening_signed_narrow(SB), AX
+	CALL AX
+	MOVQ AX, ret+15(FP)
+	POPQ R14
+	MOVQ $0, m_vdsoSP(R14)
+	RET
+
+// func vdsoCall_zx_syscall_test_widening_unsigned_wide(a uint64, b uint32, c uint16, d uint8) uint64
+TEXT runtime·vdsoCall_zx_syscall_test_widening_unsigned_wide(SB),NOSPLIT,$8-23
+	GO_ARGS
+	NO_LOCAL_POINTERS
+	get_tls(CX)
+	MOVQ g(CX), AX
+	MOVQ g_m(AX), R14
+	PUSHQ R14
+	MOVQ 24(SP), DX
+	MOVQ DX, m_vdsoPC(R14)
+	LEAQ 24(SP), DX
+	MOVQ DX, m_vdsoSP(R14)
+	MOVQ a+0(FP), DI
+	MOVL b+8(FP), SI
+	MOVQ c+12(FP), DX
+	MOVQ d+14(FP), CX
+	MOVQ vdso_zx_syscall_test_widening_unsigned_wide(SB), AX
+	CALL AX
+	MOVQ AX, ret+15(FP)
+	POPQ R14
+	MOVQ $0, m_vdsoSP(R14)
+	RET
+
+// func vdsoCall_zx_syscall_test_widening_signed_wide(a int64, b int32, c int16, d int8) int64
+TEXT runtime·vdsoCall_zx_syscall_test_widening_signed_wide(SB),NOSPLIT,$8-23
+	GO_ARGS
+	NO_LOCAL_POINTERS
+	get_tls(CX)
+	MOVQ g(CX), AX
+	MOVQ g_m(AX), R14
+	PUSHQ R14
+	MOVQ 24(SP), DX
+	MOVQ DX, m_vdsoPC(R14)
+	LEAQ 24(SP), DX
+	MOVQ DX, m_vdsoSP(R14)
+	MOVQ a+0(FP), DI
+	MOVL b+8(FP), SI
+	MOVQ c+12(FP), DX
+	MOVQ d+14(FP), CX
+	MOVQ vdso_zx_syscall_test_widening_signed_wide(SB), AX
+	CALL AX
+	MOVQ AX, ret+15(FP)
 	POPQ R14
 	MOVQ $0, m_vdsoSP(R14)
 	RET

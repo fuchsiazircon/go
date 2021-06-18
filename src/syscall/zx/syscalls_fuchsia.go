@@ -498,6 +498,10 @@ func Sys_socket_shutdown(handle Handle, options uint32) Status
 
 //go:noescape
 //go:nosplit
+func Sys_socket_set_disposition(handle Handle, disposition uint32, disposition_peer uint32) Status
+
+//go:noescape
+//go:nosplit
 func Sys_stream_create(options uint32, vmo Handle, seek uint64, out_stream *Handle) Status
 
 //go:noescape
@@ -563,6 +567,22 @@ func Sys_syscall_test_wrapper(a int32, b int32, c int32) Status
 //go:noescape
 //go:nosplit
 func Sys_syscall_test_handle_create(return_value Status, out *Handle) Status
+
+//go:noescape
+//go:nosplit
+func Sys_syscall_test_widening_unsigned_narrow(a uint64, b uint32, c uint16, d uint8) uint64
+
+//go:noescape
+//go:nosplit
+func Sys_syscall_test_widening_signed_narrow(a int64, b int32, c int16, d int8) int64
+
+//go:noescape
+//go:nosplit
+func Sys_syscall_test_widening_unsigned_wide(a uint64, b uint32, c uint16, d uint8) uint64
+
+//go:noescape
+//go:nosplit
+func Sys_syscall_test_widening_signed_wide(a int64, b int32, c int16, d int8) int64
 
 //go:noescape
 //go:nosplit

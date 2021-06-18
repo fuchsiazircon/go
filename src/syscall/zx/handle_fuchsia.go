@@ -95,6 +95,14 @@ func (s *Socket) Shutdown(flags uint32) error {
 	return nil
 }
 
+func (s *Socket) Shutdown(flags uint32) error {
+	status := Sys_socket_shutdown(s.Handle().Load(), flags)
+	if status != ErrOk {
+		return &Error{Status: status, Text: "zx.Socket.Shutdown"}
+	}
+	return nil
+}
+
 func NewSocket(flags uint32) (Socket, Socket, error) {
 	var h0, h1 Handle
 	if status := Sys_socket_create(flags, &h0, &h1); status != ErrOk {
