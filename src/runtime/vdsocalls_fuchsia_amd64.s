@@ -398,27 +398,6 @@ TEXT runtime·vdsoCall_zx_channel_call_etc(SB),NOSPLIT,$8-44
 	MOVQ $0, m_vdsoSP(R14)
 	RET
 
-// func vdsoCall_zx_clock_get(clock_id uint32, out unsafe.Pointer) int32
-TEXT runtime·vdsoCall_zx_clock_get(SB),NOSPLIT,$8-20
-	GO_ARGS
-	NO_LOCAL_POINTERS
-	get_tls(CX)
-	MOVQ g(CX), AX
-	MOVQ g_m(AX), R14
-	PUSHQ R14
-	MOVQ 24(SP), DX
-	MOVQ DX, m_vdsoPC(R14)
-	LEAQ 24(SP), DX
-	MOVQ DX, m_vdsoSP(R14)
-	MOVL clock_id+0(FP), DI
-	MOVQ out+8(FP), SI
-	MOVQ vdso_zx_clock_get(SB), AX
-	CALL AX
-	MOVL AX, ret+16(FP)
-	POPQ R14
-	MOVQ $0, m_vdsoSP(R14)
-	RET
-
 // func vdsoCall_zx_clock_get_monotonic() int64
 TEXT runtime·vdsoCall_zx_clock_get_monotonic(SB),NOSPLIT,$8-8
 	GO_ARGS
@@ -2831,6 +2810,28 @@ TEXT runtime·vdsoCall_zx_socket_shutdown(SB),NOSPLIT,$8-12
 	MOVQ vdso_zx_socket_shutdown(SB), AX
 	CALL AX
 	MOVL AX, ret+8(FP)
+	POPQ R14
+	MOVQ $0, m_vdsoSP(R14)
+	RET
+
+// func vdsoCall_zx_socket_set_disposition(handle uint32, disposition uint32, disposition_peer uint32) int32
+TEXT runtime·vdsoCall_zx_socket_set_disposition(SB),NOSPLIT,$8-20
+	GO_ARGS
+	NO_LOCAL_POINTERS
+	get_tls(CX)
+	MOVQ g(CX), AX
+	MOVQ g_m(AX), R14
+	PUSHQ R14
+	MOVQ 24(SP), DX
+	MOVQ DX, m_vdsoPC(R14)
+	LEAQ 24(SP), DX
+	MOVQ DX, m_vdsoSP(R14)
+	MOVL handle+0(FP), DI
+	MOVL disposition+4(FP), SI
+	MOVL disposition_peer+8(FP), DX
+	MOVQ vdso_zx_socket_set_disposition(SB), AX
+	CALL AX
+	MOVL AX, ret+16(FP)
 	POPQ R14
 	MOVQ $0, m_vdsoSP(R14)
 	RET

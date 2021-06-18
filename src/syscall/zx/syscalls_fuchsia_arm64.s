@@ -66,10 +66,6 @@ TEXT ·Sys_channel_call_etc_finish(SB),NOSPLIT,$0
 TEXT ·Sys_channel_call_etc(SB),NOSPLIT,$0
 	JMP runtime·vdsoCall_zx_channel_call_etc(SB)
 
-// func Sys_clock_get(clock_id uint32, out *Time) Status
-TEXT ·Sys_clock_get(SB),NOSPLIT,$0
-	JMP runtime·vdsoCall_zx_clock_get(SB)
-
 // func Sys_clock_get_monotonic() Time
 TEXT ·Sys_clock_get_monotonic(SB),NOSPLIT,$0
 	JMP runtime·vdsoCall_zx_clock_get_monotonic(SB)
@@ -497,6 +493,10 @@ TEXT ·Sys_socket_read(SB),NOSPLIT,$0
 // func Sys_socket_shutdown(handle Handle, options uint32) Status
 TEXT ·Sys_socket_shutdown(SB),NOSPLIT,$0
 	JMP runtime·vdsoCall_zx_socket_shutdown(SB)
+
+// func Sys_socket_set_disposition(handle Handle, disposition uint32, disposition_peer uint32) Status
+TEXT ·Sys_socket_set_disposition(SB),NOSPLIT,$0
+	JMP runtime·vdsoCall_zx_socket_set_disposition(SB)
 
 // func Sys_stream_create(options uint32, vmo Handle, seek uint64, out_stream *Handle) Status
 TEXT ·Sys_stream_create(SB),NOSPLIT,$0
