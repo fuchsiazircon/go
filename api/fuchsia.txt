@@ -4339,18 +4339,8 @@ pkg syscall/zx/net, const LookupErrorNotFound = 1
 pkg syscall/zx/net, const LookupErrorNotFound LookupError
 pkg syscall/zx/net, const LookupErrorTransient = 2
 pkg syscall/zx/net, const LookupErrorTransient LookupError
-pkg syscall/zx/net, const LookupIpOptionsCnameLookup = 4
-pkg syscall/zx/net, const LookupIpOptionsCnameLookup LookupIpOptions
-pkg syscall/zx/net, const LookupIpOptionsV4Addrs = 1
-pkg syscall/zx/net, const LookupIpOptionsV4Addrs LookupIpOptions
-pkg syscall/zx/net, const LookupIpOptionsV6Addrs = 2
-pkg syscall/zx/net, const LookupIpOptionsV6Addrs LookupIpOptions
-pkg syscall/zx/net, const LookupIpOptions_Mask = 7
-pkg syscall/zx/net, const LookupIpOptions_Mask LookupIpOptions
 pkg syscall/zx/net, const MaxHostnameSize = 255
 pkg syscall/zx/net, const MaxHostnameSize uint64
-pkg syscall/zx/net, const MaxLookupIps = 256
-pkg syscall/zx/net, const MaxLookupIps uint64
 pkg syscall/zx/net, const NameLookupLookupHostnameOrdinal = 6773037474956398858
 pkg syscall/zx/net, const NameLookupLookupHostnameOrdinal uint64
 pkg syscall/zx/net, const NameLookupLookupHostnameResultErr = 2
@@ -4363,12 +4353,6 @@ pkg syscall/zx/net, const NameLookupLookupIp2ResultErr = 2
 pkg syscall/zx/net, const NameLookupLookupIp2ResultErr ideal-int
 pkg syscall/zx/net, const NameLookupLookupIp2ResultResponse = 1
 pkg syscall/zx/net, const NameLookupLookupIp2ResultResponse ideal-int
-pkg syscall/zx/net, const NameLookupLookupIpOrdinal = 6365675835475431218
-pkg syscall/zx/net, const NameLookupLookupIpOrdinal uint64
-pkg syscall/zx/net, const NameLookupLookupIpResultErr = 2
-pkg syscall/zx/net, const NameLookupLookupIpResultErr ideal-int
-pkg syscall/zx/net, const NameLookupLookupIpResultResponse = 1
-pkg syscall/zx/net, const NameLookupLookupIpResultResponse ideal-int
 pkg syscall/zx/net, const NameLookupName = "fuchsia.net.NameLookup"
 pkg syscall/zx/net, const NameLookupName ideal-string
 pkg syscall/zx/net, const SocketAddressIpv4 = 1
@@ -4381,8 +4365,6 @@ pkg syscall/zx/net, func NameLookupLookupHostnameResultWithErr(LookupError) Name
 pkg syscall/zx/net, func NameLookupLookupHostnameResultWithResponse(NameLookupLookupHostnameResponse) NameLookupLookupHostnameResult
 pkg syscall/zx/net, func NameLookupLookupIp2ResultWithErr(LookupError) NameLookupLookupIp2Result
 pkg syscall/zx/net, func NameLookupLookupIp2ResultWithResponse(NameLookupLookupIp2Response) NameLookupLookupIp2Result
-pkg syscall/zx/net, func NameLookupLookupIpResultWithErr(LookupError) NameLookupLookupIpResult
-pkg syscall/zx/net, func NameLookupLookupIpResultWithResponse(NameLookupLookupIpResponse) NameLookupLookupIpResult
 pkg syscall/zx/net, func NewNameLookupWithCtxInterfaceRequest() (NameLookupWithCtxInterfaceRequest, *NameLookupWithCtxInterface, error)
 pkg syscall/zx/net, func SocketAddressWithIpv4(Ipv4SocketAddress) SocketAddress
 pkg syscall/zx/net, func SocketAddressWithIpv6(Ipv6SocketAddress) SocketAddress
@@ -4390,7 +4372,6 @@ pkg syscall/zx/net, method (*IpAddress) Ordinal() uint64
 pkg syscall/zx/net, method (*IpAddress) SetIpv4(Ipv4Address)
 pkg syscall/zx/net, method (*IpAddress) SetIpv6(Ipv6Address)
 pkg syscall/zx/net, method (*IpAddress) Which() I_ipAddressTag
-pkg syscall/zx/net, method (*IpAddressInfo) Marshaler() fidl.Marshaler
 pkg syscall/zx/net, method (*Ipv4Address) Marshaler() fidl.Marshaler
 pkg syscall/zx/net, method (*Ipv4SocketAddress) Marshaler() fidl.Marshaler
 pkg syscall/zx/net, method (*Ipv6Address) Marshaler() fidl.Marshaler
@@ -4431,14 +4412,8 @@ pkg syscall/zx/net, method (*NameLookupLookupIp2Result) Ordinal() uint64
 pkg syscall/zx/net, method (*NameLookupLookupIp2Result) SetErr(LookupError)
 pkg syscall/zx/net, method (*NameLookupLookupIp2Result) SetResponse(NameLookupLookupIp2Response)
 pkg syscall/zx/net, method (*NameLookupLookupIp2Result) Which() I_nameLookupLookupIp2ResultTag
-pkg syscall/zx/net, method (*NameLookupLookupIpResponse) Marshaler() fidl.Marshaler
-pkg syscall/zx/net, method (*NameLookupLookupIpResult) Ordinal() uint64
-pkg syscall/zx/net, method (*NameLookupLookupIpResult) SetErr(LookupError)
-pkg syscall/zx/net, method (*NameLookupLookupIpResult) SetResponse(NameLookupLookupIpResponse)
-pkg syscall/zx/net, method (*NameLookupLookupIpResult) Which() I_nameLookupLookupIpResultTag
 pkg syscall/zx/net, method (*NameLookupWithCtxInterface) Handle() *zx.Handle
 pkg syscall/zx/net, method (*NameLookupWithCtxInterface) LookupHostname(context.Context, IpAddress) (NameLookupLookupHostnameResult, error)
-pkg syscall/zx/net, method (*NameLookupWithCtxInterface) LookupIp(context.Context, string, LookupIpOptions) (NameLookupLookupIpResult, error)
 pkg syscall/zx/net, method (*NameLookupWithCtxInterface) LookupIp2(context.Context, string, LookupIpOptions2) (NameLookupLookupIp2Result, error)
 pkg syscall/zx/net, method (*NameLookupWithCtxInterfaceRequest) Handle() *zx.Handle
 pkg syscall/zx/net, method (*NameLookupWithCtxStub) Dispatch(fidl.DispatchArgs) (fidl.Message, bool, error)
@@ -4455,29 +4430,16 @@ pkg syscall/zx/net, method (LookupError) I_EnumIsStrict() bool
 pkg syscall/zx/net, method (LookupError) I_EnumValues() []LookupError
 pkg syscall/zx/net, method (LookupError) IsUnknown() bool
 pkg syscall/zx/net, method (LookupError) String() string
-pkg syscall/zx/net, method (LookupIpOptions) ClearBits(LookupIpOptions) LookupIpOptions
-pkg syscall/zx/net, method (LookupIpOptions) GetUnknownBits() uint64
-pkg syscall/zx/net, method (LookupIpOptions) HasBits(LookupIpOptions) bool
-pkg syscall/zx/net, method (LookupIpOptions) HasUnknownBits() bool
-pkg syscall/zx/net, method (LookupIpOptions) I_BitsIsStrict() bool
-pkg syscall/zx/net, method (LookupIpOptions) I_BitsMask() LookupIpOptions
-pkg syscall/zx/net, method (LookupIpOptions) InvertBits() LookupIpOptions
-pkg syscall/zx/net, method (LookupIpOptions) String() string
 pkg syscall/zx/net, method (NameLookupWithCtxInterfaceRequest) Name() string
 pkg syscall/zx/net, method (NameLookupWithCtxInterfaceRequest) ToChannel() zx.Channel
 pkg syscall/zx/net, type I_ipAddressTag uint64
 pkg syscall/zx/net, type I_nameLookupLookupHostnameResultTag uint64
 pkg syscall/zx/net, type I_nameLookupLookupIp2ResultTag uint64
-pkg syscall/zx/net, type I_nameLookupLookupIpResultTag uint64
 pkg syscall/zx/net, type I_socketAddressTag uint64
 pkg syscall/zx/net, type IpAddress struct
 pkg syscall/zx/net, type IpAddress struct, Ipv4 Ipv4Address
 pkg syscall/zx/net, type IpAddress struct, Ipv6 Ipv6Address
 pkg syscall/zx/net, type IpAddress struct, embedded I_ipAddressTag
-pkg syscall/zx/net, type IpAddressInfo struct
-pkg syscall/zx/net, type IpAddressInfo struct, CanonicalName *string
-pkg syscall/zx/net, type IpAddressInfo struct, Ipv4Addrs []Ipv4Address
-pkg syscall/zx/net, type IpAddressInfo struct, Ipv6Addrs []Ipv6Address
 pkg syscall/zx/net, type IpVersion uint32
 pkg syscall/zx/net, type Ipv4Address struct
 pkg syscall/zx/net, type Ipv4Address struct, Addr [4]uint8
@@ -4491,7 +4453,6 @@ pkg syscall/zx/net, type Ipv6SocketAddress struct, Address Ipv6Address
 pkg syscall/zx/net, type Ipv6SocketAddress struct, Port uint16
 pkg syscall/zx/net, type Ipv6SocketAddress struct, ZoneIndex uint64
 pkg syscall/zx/net, type LookupError uint32
-pkg syscall/zx/net, type LookupIpOptions uint8
 pkg syscall/zx/net, type LookupIpOptions2 struct
 pkg syscall/zx/net, type LookupIpOptions2 struct, I_unknownData interface{}
 pkg syscall/zx/net, type LookupIpOptions2 struct, Ipv4Lookup bool
@@ -4520,15 +4481,8 @@ pkg syscall/zx/net, type NameLookupLookupIp2Result struct
 pkg syscall/zx/net, type NameLookupLookupIp2Result struct, Err LookupError
 pkg syscall/zx/net, type NameLookupLookupIp2Result struct, Response NameLookupLookupIp2Response
 pkg syscall/zx/net, type NameLookupLookupIp2Result struct, embedded I_nameLookupLookupIp2ResultTag
-pkg syscall/zx/net, type NameLookupLookupIpResponse struct
-pkg syscall/zx/net, type NameLookupLookupIpResponse struct, Addr IpAddressInfo
-pkg syscall/zx/net, type NameLookupLookupIpResult struct
-pkg syscall/zx/net, type NameLookupLookupIpResult struct, Err LookupError
-pkg syscall/zx/net, type NameLookupLookupIpResult struct, Response NameLookupLookupIpResponse
-pkg syscall/zx/net, type NameLookupLookupIpResult struct, embedded I_nameLookupLookupIpResultTag
-pkg syscall/zx/net, type NameLookupWithCtx interface { LookupHostname, LookupIp, LookupIp2 }
+pkg syscall/zx/net, type NameLookupWithCtx interface { LookupHostname, LookupIp2 }
 pkg syscall/zx/net, type NameLookupWithCtx interface, LookupHostname(context.Context, IpAddress) (NameLookupLookupHostnameResult, error)
-pkg syscall/zx/net, type NameLookupWithCtx interface, LookupIp(context.Context, string, LookupIpOptions) (NameLookupLookupIpResult, error)
 pkg syscall/zx/net, type NameLookupWithCtx interface, LookupIp2(context.Context, string, LookupIpOptions2) (NameLookupLookupIp2Result, error)
 pkg syscall/zx/net, type NameLookupWithCtxInterface struct
 pkg syscall/zx/net, type NameLookupWithCtxInterface struct, embedded zx.Channel
@@ -4564,14 +4518,43 @@ pkg syscall/zx/net/name, const LookupAdminSetDnsServersResultErr = 2
 pkg syscall/zx/net/name, const LookupAdminSetDnsServersResultErr ideal-int
 pkg syscall/zx/net/name, const LookupAdminSetDnsServersResultResponse = 1
 pkg syscall/zx/net/name, const LookupAdminSetDnsServersResultResponse ideal-int
+pkg syscall/zx/net/name, const LookupErrorInternalError = 4
+pkg syscall/zx/net/name, const LookupErrorInternalError LookupError
+pkg syscall/zx/net/name, const LookupErrorInvalidArgs = 3
+pkg syscall/zx/net/name, const LookupErrorInvalidArgs LookupError
+pkg syscall/zx/net/name, const LookupErrorNotFound = 1
+pkg syscall/zx/net/name, const LookupErrorNotFound LookupError
+pkg syscall/zx/net/name, const LookupErrorTransient = 2
+pkg syscall/zx/net/name, const LookupErrorTransient LookupError
+pkg syscall/zx/net/name, const LookupLookupHostnameOrdinal = 1965094522514342692
+pkg syscall/zx/net/name, const LookupLookupHostnameOrdinal uint64
+pkg syscall/zx/net/name, const LookupLookupHostnameResultErr = 2
+pkg syscall/zx/net/name, const LookupLookupHostnameResultErr ideal-int
+pkg syscall/zx/net/name, const LookupLookupHostnameResultResponse = 1
+pkg syscall/zx/net/name, const LookupLookupHostnameResultResponse ideal-int
+pkg syscall/zx/net/name, const LookupLookupIpOrdinal = 6423396061567566288
+pkg syscall/zx/net/name, const LookupLookupIpOrdinal uint64
+pkg syscall/zx/net/name, const LookupLookupIpResultErr = 2
+pkg syscall/zx/net/name, const LookupLookupIpResultErr ideal-int
+pkg syscall/zx/net/name, const LookupLookupIpResultResponse = 1
+pkg syscall/zx/net/name, const LookupLookupIpResultResponse ideal-int
+pkg syscall/zx/net/name, const LookupName = "fuchsia.net.name.Lookup"
+pkg syscall/zx/net/name, const LookupName ideal-string
+pkg syscall/zx/net/name, const MaxHostnameSize = 255
+pkg syscall/zx/net/name, const MaxHostnameSize uint64
 pkg syscall/zx/net/name, func DnsServerSourceWithDhcp(DhcpDnsServerSource) DnsServerSource
 pkg syscall/zx/net/name, func DnsServerSourceWithDhcpv6(Dhcpv6DnsServerSource) DnsServerSource
 pkg syscall/zx/net/name, func DnsServerSourceWithNdp(NdpDnsServerSource) DnsServerSource
 pkg syscall/zx/net/name, func DnsServerSourceWithStaticSource(StaticDnsServerSource) DnsServerSource
 pkg syscall/zx/net/name, func LookupAdminSetDnsServersResultWithErr(int32) LookupAdminSetDnsServersResult
 pkg syscall/zx/net/name, func LookupAdminSetDnsServersResultWithResponse(LookupAdminSetDnsServersResponse) LookupAdminSetDnsServersResult
+pkg syscall/zx/net/name, func LookupLookupHostnameResultWithErr(LookupError) LookupLookupHostnameResult
+pkg syscall/zx/net/name, func LookupLookupHostnameResultWithResponse(LookupLookupHostnameResponse) LookupLookupHostnameResult
+pkg syscall/zx/net/name, func LookupLookupIpResultWithErr(LookupError) LookupLookupIpResult
+pkg syscall/zx/net/name, func LookupLookupIpResultWithResponse(LookupLookupIpResponse) LookupLookupIpResult
 pkg syscall/zx/net/name, func NewDnsServerWatcherWithCtxInterfaceRequest() (DnsServerWatcherWithCtxInterfaceRequest, *DnsServerWatcherWithCtxInterface, error)
 pkg syscall/zx/net/name, func NewLookupAdminWithCtxInterfaceRequest() (LookupAdminWithCtxInterfaceRequest, *LookupAdminWithCtxInterface, error)
+pkg syscall/zx/net/name, func NewLookupWithCtxInterfaceRequest() (LookupWithCtxInterfaceRequest, *LookupWithCtxInterface, error)
 pkg syscall/zx/net/name, method (*DhcpDnsServerSource) ClearSourceInterface()
 pkg syscall/zx/net/name, method (*DhcpDnsServerSource) GetSourceInterface() uint64
 pkg syscall/zx/net/name, method (*DhcpDnsServerSource) GetSourceInterfaceWithDefault(uint64) uint64
@@ -4620,6 +4603,46 @@ pkg syscall/zx/net/name, method (*LookupAdminWithCtxInterface) Handle() *zx.Hand
 pkg syscall/zx/net/name, method (*LookupAdminWithCtxInterface) SetDnsServers(context.Context, []net.SocketAddress) (LookupAdminSetDnsServersResult, error)
 pkg syscall/zx/net/name, method (*LookupAdminWithCtxInterfaceRequest) Handle() *zx.Handle
 pkg syscall/zx/net/name, method (*LookupAdminWithCtxStub) Dispatch(fidl.DispatchArgs) (fidl.Message, bool, error)
+pkg syscall/zx/net/name, method (*LookupEventProxy) Handle() *zx.Handle
+pkg syscall/zx/net/name, method (*LookupIpOptions) ClearIpv4Lookup()
+pkg syscall/zx/net/name, method (*LookupIpOptions) ClearIpv6Lookup()
+pkg syscall/zx/net/name, method (*LookupIpOptions) ClearSortAddresses()
+pkg syscall/zx/net/name, method (*LookupIpOptions) GetIpv4Lookup() bool
+pkg syscall/zx/net/name, method (*LookupIpOptions) GetIpv4LookupWithDefault(bool) bool
+pkg syscall/zx/net/name, method (*LookupIpOptions) GetIpv6Lookup() bool
+pkg syscall/zx/net/name, method (*LookupIpOptions) GetIpv6LookupWithDefault(bool) bool
+pkg syscall/zx/net/name, method (*LookupIpOptions) GetSortAddresses() bool
+pkg syscall/zx/net/name, method (*LookupIpOptions) GetSortAddressesWithDefault(bool) bool
+pkg syscall/zx/net/name, method (*LookupIpOptions) GetUnknownData() map[uint64]fidl.UnknownData
+pkg syscall/zx/net/name, method (*LookupIpOptions) HasIpv4Lookup() bool
+pkg syscall/zx/net/name, method (*LookupIpOptions) HasIpv6Lookup() bool
+pkg syscall/zx/net/name, method (*LookupIpOptions) HasSortAddresses() bool
+pkg syscall/zx/net/name, method (*LookupIpOptions) HasUnknownData() bool
+pkg syscall/zx/net/name, method (*LookupIpOptions) SetIpv4Lookup(bool)
+pkg syscall/zx/net/name, method (*LookupIpOptions) SetIpv6Lookup(bool)
+pkg syscall/zx/net/name, method (*LookupIpOptions) SetSortAddresses(bool)
+pkg syscall/zx/net/name, method (*LookupLookupHostnameResponse) Marshaler() fidl.Marshaler
+pkg syscall/zx/net/name, method (*LookupLookupHostnameResult) Ordinal() uint64
+pkg syscall/zx/net/name, method (*LookupLookupHostnameResult) SetErr(LookupError)
+pkg syscall/zx/net/name, method (*LookupLookupHostnameResult) SetResponse(LookupLookupHostnameResponse)
+pkg syscall/zx/net/name, method (*LookupLookupHostnameResult) Which() I_lookupLookupHostnameResultTag
+pkg syscall/zx/net/name, method (*LookupLookupIpResponse) Marshaler() fidl.Marshaler
+pkg syscall/zx/net/name, method (*LookupLookupIpResult) Ordinal() uint64
+pkg syscall/zx/net/name, method (*LookupLookupIpResult) SetErr(LookupError)
+pkg syscall/zx/net/name, method (*LookupLookupIpResult) SetResponse(LookupLookupIpResponse)
+pkg syscall/zx/net/name, method (*LookupLookupIpResult) Which() I_lookupLookupIpResultTag
+pkg syscall/zx/net/name, method (*LookupResult) ClearAddresses()
+pkg syscall/zx/net/name, method (*LookupResult) GetAddresses() []net.IpAddress
+pkg syscall/zx/net/name, method (*LookupResult) GetAddressesWithDefault([]net.IpAddress) []net.IpAddress
+pkg syscall/zx/net/name, method (*LookupResult) GetUnknownData() map[uint64]fidl.UnknownData
+pkg syscall/zx/net/name, method (*LookupResult) HasAddresses() bool
+pkg syscall/zx/net/name, method (*LookupResult) HasUnknownData() bool
+pkg syscall/zx/net/name, method (*LookupResult) SetAddresses([]net.IpAddress)
+pkg syscall/zx/net/name, method (*LookupWithCtxInterface) Handle() *zx.Handle
+pkg syscall/zx/net/name, method (*LookupWithCtxInterface) LookupHostname(context.Context, net.IpAddress) (LookupLookupHostnameResult, error)
+pkg syscall/zx/net/name, method (*LookupWithCtxInterface) LookupIp(context.Context, string, LookupIpOptions) (LookupLookupIpResult, error)
+pkg syscall/zx/net/name, method (*LookupWithCtxInterfaceRequest) Handle() *zx.Handle
+pkg syscall/zx/net/name, method (*LookupWithCtxStub) Dispatch(fidl.DispatchArgs) (fidl.Message, bool, error)
 pkg syscall/zx/net/name, method (*NdpDnsServerSource) ClearSourceInterface()
 pkg syscall/zx/net/name, method (*NdpDnsServerSource) GetSourceInterface() uint64
 pkg syscall/zx/net/name, method (*NdpDnsServerSource) GetSourceInterfaceWithDefault(uint64) uint64
@@ -4631,6 +4654,12 @@ pkg syscall/zx/net/name, method (*StaticDnsServerSource) GetUnknownData() map[ui
 pkg syscall/zx/net/name, method (*StaticDnsServerSource) HasUnknownData() bool
 pkg syscall/zx/net/name, method (LookupAdminWithCtxInterfaceRequest) Name() string
 pkg syscall/zx/net/name, method (LookupAdminWithCtxInterfaceRequest) ToChannel() zx.Channel
+pkg syscall/zx/net/name, method (LookupError) I_EnumIsStrict() bool
+pkg syscall/zx/net/name, method (LookupError) I_EnumValues() []LookupError
+pkg syscall/zx/net/name, method (LookupError) IsUnknown() bool
+pkg syscall/zx/net/name, method (LookupError) String() string
+pkg syscall/zx/net/name, method (LookupWithCtxInterfaceRequest) Name() string
+pkg syscall/zx/net/name, method (LookupWithCtxInterfaceRequest) ToChannel() zx.Channel
 pkg syscall/zx/net/name, type DhcpDnsServerSource struct
 pkg syscall/zx/net/name, type DhcpDnsServerSource struct, I_unknownData interface{}
 pkg syscall/zx/net/name, type DhcpDnsServerSource struct, SourceInterface uint64
@@ -4664,6 +4693,8 @@ pkg syscall/zx/net/name, type DnsServerWatcherWithCtxStub struct, Impl DnsServer
 pkg syscall/zx/net/name, type DnsServerWatcherWithCtxTransitionalBase struct
 pkg syscall/zx/net/name, type I_dnsServerSourceTag uint64
 pkg syscall/zx/net/name, type I_lookupAdminSetDnsServersResultTag uint64
+pkg syscall/zx/net/name, type I_lookupLookupHostnameResultTag uint64
+pkg syscall/zx/net/name, type I_lookupLookupIpResultTag uint64
 pkg syscall/zx/net/name, type LookupAdminEventProxy struct
 pkg syscall/zx/net/name, type LookupAdminEventProxy struct, embedded zx.Channel
 pkg syscall/zx/net/name, type LookupAdminSetDnsServersResponse struct
@@ -4681,6 +4712,43 @@ pkg syscall/zx/net/name, type LookupAdminWithCtxInterfaceRequest struct, embedde
 pkg syscall/zx/net/name, type LookupAdminWithCtxStub struct
 pkg syscall/zx/net/name, type LookupAdminWithCtxStub struct, Impl LookupAdminWithCtx
 pkg syscall/zx/net/name, type LookupAdminWithCtxTransitionalBase struct
+pkg syscall/zx/net/name, type LookupError uint32
+pkg syscall/zx/net/name, type LookupEventProxy struct
+pkg syscall/zx/net/name, type LookupEventProxy struct, embedded zx.Channel
+pkg syscall/zx/net/name, type LookupIpOptions struct
+pkg syscall/zx/net/name, type LookupIpOptions struct, I_unknownData interface{}
+pkg syscall/zx/net/name, type LookupIpOptions struct, Ipv4Lookup bool
+pkg syscall/zx/net/name, type LookupIpOptions struct, Ipv4LookupPresent bool
+pkg syscall/zx/net/name, type LookupIpOptions struct, Ipv6Lookup bool
+pkg syscall/zx/net/name, type LookupIpOptions struct, Ipv6LookupPresent bool
+pkg syscall/zx/net/name, type LookupIpOptions struct, SortAddresses bool
+pkg syscall/zx/net/name, type LookupIpOptions struct, SortAddressesPresent bool
+pkg syscall/zx/net/name, type LookupLookupHostnameResponse struct
+pkg syscall/zx/net/name, type LookupLookupHostnameResponse struct, Hostname string
+pkg syscall/zx/net/name, type LookupLookupHostnameResult struct
+pkg syscall/zx/net/name, type LookupLookupHostnameResult struct, Err LookupError
+pkg syscall/zx/net/name, type LookupLookupHostnameResult struct, Response LookupLookupHostnameResponse
+pkg syscall/zx/net/name, type LookupLookupHostnameResult struct, embedded I_lookupLookupHostnameResultTag
+pkg syscall/zx/net/name, type LookupLookupIpResponse struct
+pkg syscall/zx/net/name, type LookupLookupIpResponse struct, Result LookupResult
+pkg syscall/zx/net/name, type LookupLookupIpResult struct
+pkg syscall/zx/net/name, type LookupLookupIpResult struct, Err LookupError
+pkg syscall/zx/net/name, type LookupLookupIpResult struct, Response LookupLookupIpResponse
+pkg syscall/zx/net/name, type LookupLookupIpResult struct, embedded I_lookupLookupIpResultTag
+pkg syscall/zx/net/name, type LookupResult struct
+pkg syscall/zx/net/name, type LookupResult struct, Addresses []net.IpAddress
+pkg syscall/zx/net/name, type LookupResult struct, AddressesPresent bool
+pkg syscall/zx/net/name, type LookupResult struct, I_unknownData interface{}
+pkg syscall/zx/net/name, type LookupWithCtx interface { LookupHostname, LookupIp }
+pkg syscall/zx/net/name, type LookupWithCtx interface, LookupHostname(context.Context, net.IpAddress) (LookupLookupHostnameResult, error)
+pkg syscall/zx/net/name, type LookupWithCtx interface, LookupIp(context.Context, string, LookupIpOptions) (LookupLookupIpResult, error)
+pkg syscall/zx/net/name, type LookupWithCtxInterface struct
+pkg syscall/zx/net/name, type LookupWithCtxInterface struct, embedded zx.Channel
+pkg syscall/zx/net/name, type LookupWithCtxInterfaceRequest struct
+pkg syscall/zx/net/name, type LookupWithCtxInterfaceRequest struct, embedded zx.Channel
+pkg syscall/zx/net/name, type LookupWithCtxStub struct
+pkg syscall/zx/net/name, type LookupWithCtxStub struct, Impl LookupWithCtx
+pkg syscall/zx/net/name, type LookupWithCtxTransitionalBase struct
 pkg syscall/zx/net/name, type NdpDnsServerSource struct
 pkg syscall/zx/net/name, type NdpDnsServerSource struct, I_unknownData interface{}
 pkg syscall/zx/net/name, type NdpDnsServerSource struct, SourceInterface uint64

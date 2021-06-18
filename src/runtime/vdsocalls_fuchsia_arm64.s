@@ -2288,6 +2288,24 @@ TEXT runtime·vdsoCall_zx_socket_shutdown(SB),NOSPLIT,$0-12
 	MOVD $0, m_vdsoSP(R21)
 	RET
 
+// func vdsoCall_zx_socket_set_disposition(handle uint32, disposition uint32, disposition_peer uint32) int32
+TEXT runtime·vdsoCall_zx_socket_set_disposition(SB),NOSPLIT,$0-20
+	GO_ARGS
+	NO_LOCAL_POINTERS
+	MOVD g_m(g), R21
+	MOVD LR, m_vdsoPC(R21)
+	DMB $0xe
+	MOVD RSP, R20
+	MOVD R20, m_vdsoSP(R21)
+	MOVW handle+0(FP), R0
+	MOVW disposition+4(FP), R1
+	MOVW disposition_peer+8(FP), R2
+	BL vdso_zx_socket_set_disposition(SB)
+	MOVW R0, ret+16(FP)
+	MOVD g_m(g), R21
+	MOVD $0, m_vdsoSP(R21)
+	RET
+
 // func vdsoCall_zx_stream_create(options uint32, vmo uint32, seek uint64, out_stream unsafe.Pointer) int32
 TEXT runtime·vdsoCall_zx_stream_create(SB),NOSPLIT,$0-28
 	GO_ARGS
@@ -2610,6 +2628,82 @@ TEXT runtime·vdsoCall_zx_syscall_test_handle_create(SB),NOSPLIT,$0-20
 	MOVD out+8(FP), R1
 	BL vdso_zx_syscall_test_handle_create(SB)
 	MOVW R0, ret+16(FP)
+	MOVD g_m(g), R21
+	MOVD $0, m_vdsoSP(R21)
+	RET
+
+// func vdsoCall_zx_syscall_test_widening_unsigned_narrow(a uint64, b uint32, c uint16, d uint8) uint64
+TEXT runtime·vdsoCall_zx_syscall_test_widening_unsigned_narrow(SB),NOSPLIT,$0-32
+	GO_ARGS
+	NO_LOCAL_POINTERS
+	MOVD g_m(g), R21
+	MOVD LR, m_vdsoPC(R21)
+	DMB $0xe
+	MOVD RSP, R20
+	MOVD R20, m_vdsoSP(R21)
+	MOVD a+0(FP), R0
+	MOVW b+8(FP), R1
+	MOVD c+12(FP), R2
+	MOVD d+16(FP), R3
+	BL vdso_zx_syscall_test_widening_unsigned_narrow(SB)
+	MOVD R0, ret+24(FP)
+	MOVD g_m(g), R21
+	MOVD $0, m_vdsoSP(R21)
+	RET
+
+// func vdsoCall_zx_syscall_test_widening_signed_narrow(a int64, b int32, c int16, d int8) int64
+TEXT runtime·vdsoCall_zx_syscall_test_widening_signed_narrow(SB),NOSPLIT,$0-32
+	GO_ARGS
+	NO_LOCAL_POINTERS
+	MOVD g_m(g), R21
+	MOVD LR, m_vdsoPC(R21)
+	DMB $0xe
+	MOVD RSP, R20
+	MOVD R20, m_vdsoSP(R21)
+	MOVD a+0(FP), R0
+	MOVW b+8(FP), R1
+	MOVD c+12(FP), R2
+	MOVD d+16(FP), R3
+	BL vdso_zx_syscall_test_widening_signed_narrow(SB)
+	MOVD R0, ret+24(FP)
+	MOVD g_m(g), R21
+	MOVD $0, m_vdsoSP(R21)
+	RET
+
+// func vdsoCall_zx_syscall_test_widening_unsigned_wide(a uint64, b uint32, c uint16, d uint8) uint64
+TEXT runtime·vdsoCall_zx_syscall_test_widening_unsigned_wide(SB),NOSPLIT,$0-32
+	GO_ARGS
+	NO_LOCAL_POINTERS
+	MOVD g_m(g), R21
+	MOVD LR, m_vdsoPC(R21)
+	DMB $0xe
+	MOVD RSP, R20
+	MOVD R20, m_vdsoSP(R21)
+	MOVD a+0(FP), R0
+	MOVW b+8(FP), R1
+	MOVD c+12(FP), R2
+	MOVD d+16(FP), R3
+	BL vdso_zx_syscall_test_widening_unsigned_wide(SB)
+	MOVD R0, ret+24(FP)
+	MOVD g_m(g), R21
+	MOVD $0, m_vdsoSP(R21)
+	RET
+
+// func vdsoCall_zx_syscall_test_widening_signed_wide(a int64, b int32, c int16, d int8) int64
+TEXT runtime·vdsoCall_zx_syscall_test_widening_signed_wide(SB),NOSPLIT,$0-32
+	GO_ARGS
+	NO_LOCAL_POINTERS
+	MOVD g_m(g), R21
+	MOVD LR, m_vdsoPC(R21)
+	DMB $0xe
+	MOVD RSP, R20
+	MOVD R20, m_vdsoSP(R21)
+	MOVD a+0(FP), R0
+	MOVW b+8(FP), R1
+	MOVD c+12(FP), R2
+	MOVD d+16(FP), R3
+	BL vdso_zx_syscall_test_widening_signed_wide(SB)
+	MOVD R0, ret+24(FP)
 	MOVD g_m(g), R21
 	MOVD $0, m_vdsoSP(R21)
 	RET
