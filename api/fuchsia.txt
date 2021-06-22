@@ -5664,12 +5664,6 @@ pkg syscall/zx/posix/socket, const BaseSocketGetSockNameResultErr = 2
 pkg syscall/zx/posix/socket, const BaseSocketGetSockNameResultErr ideal-int
 pkg syscall/zx/posix/socket, const BaseSocketGetSockNameResultResponse = 1
 pkg syscall/zx/posix/socket, const BaseSocketGetSockNameResultResponse ideal-int
-pkg syscall/zx/posix/socket, const BaseSocketGetSockOptOrdinal = 7924918138357155140
-pkg syscall/zx/posix/socket, const BaseSocketGetSockOptOrdinal uint64
-pkg syscall/zx/posix/socket, const BaseSocketGetSockOptResultErr = 2
-pkg syscall/zx/posix/socket, const BaseSocketGetSockOptResultErr ideal-int
-pkg syscall/zx/posix/socket, const BaseSocketGetSockOptResultResponse = 1
-pkg syscall/zx/posix/socket, const BaseSocketGetSockOptResultResponse ideal-int
 pkg syscall/zx/posix/socket, const BaseSocketGetTimestampOrdinal = 5328602765801471271
 pkg syscall/zx/posix/socket, const BaseSocketGetTimestampOrdinal uint64
 pkg syscall/zx/posix/socket, const BaseSocketGetTimestampResultErr = 2
@@ -5822,18 +5816,18 @@ pkg syscall/zx/posix/socket, const BaseSocketSetSendBufferResultErr = 2
 pkg syscall/zx/posix/socket, const BaseSocketSetSendBufferResultErr ideal-int
 pkg syscall/zx/posix/socket, const BaseSocketSetSendBufferResultResponse = 1
 pkg syscall/zx/posix/socket, const BaseSocketSetSendBufferResultResponse ideal-int
-pkg syscall/zx/posix/socket, const BaseSocketSetSockOptOrdinal = 665529441061168881
-pkg syscall/zx/posix/socket, const BaseSocketSetSockOptOrdinal uint64
-pkg syscall/zx/posix/socket, const BaseSocketSetSockOptResultErr = 2
-pkg syscall/zx/posix/socket, const BaseSocketSetSockOptResultErr ideal-int
-pkg syscall/zx/posix/socket, const BaseSocketSetSockOptResultResponse = 1
-pkg syscall/zx/posix/socket, const BaseSocketSetSockOptResultResponse ideal-int
 pkg syscall/zx/posix/socket, const BaseSocketSetTimestampOrdinal = 2908592082776217657
 pkg syscall/zx/posix/socket, const BaseSocketSetTimestampOrdinal uint64
 pkg syscall/zx/posix/socket, const BaseSocketSetTimestampResultErr = 2
 pkg syscall/zx/posix/socket, const BaseSocketSetTimestampResultErr ideal-int
 pkg syscall/zx/posix/socket, const BaseSocketSetTimestampResultResponse = 1
 pkg syscall/zx/posix/socket, const BaseSocketSetTimestampResultResponse ideal-int
+pkg syscall/zx/posix/socket, const BaseSocketShutdown2Ordinal = 6328478384407213627
+pkg syscall/zx/posix/socket, const BaseSocketShutdown2Ordinal uint64
+pkg syscall/zx/posix/socket, const BaseSocketShutdown2ResultErr = 2
+pkg syscall/zx/posix/socket, const BaseSocketShutdown2ResultErr ideal-int
+pkg syscall/zx/posix/socket, const BaseSocketShutdown2ResultResponse = 1
+pkg syscall/zx/posix/socket, const BaseSocketShutdown2ResultResponse ideal-int
 pkg syscall/zx/posix/socket, const BaseSocketSyncOrdinal = 1773723578397144345
 pkg syscall/zx/posix/socket, const BaseSocketSyncOrdinal uint64
 pkg syscall/zx/posix/socket, const DatagramSocketAddIpMembershipOrdinal = 4153706055039272864
@@ -5918,8 +5912,6 @@ pkg syscall/zx/posix/socket, const DatagramSocketGetSendBufferOrdinal = 86934072
 pkg syscall/zx/posix/socket, const DatagramSocketGetSendBufferOrdinal uint64
 pkg syscall/zx/posix/socket, const DatagramSocketGetSockNameOrdinal = 4730495873806049181
 pkg syscall/zx/posix/socket, const DatagramSocketGetSockNameOrdinal uint64
-pkg syscall/zx/posix/socket, const DatagramSocketGetSockOptOrdinal = 7924918138357155140
-pkg syscall/zx/posix/socket, const DatagramSocketGetSockOptOrdinal uint64
 pkg syscall/zx/posix/socket, const DatagramSocketGetTimestampOrdinal = 5328602765801471271
 pkg syscall/zx/posix/socket, const DatagramSocketGetTimestampOrdinal uint64
 pkg syscall/zx/posix/socket, const DatagramSocketNodeGetFlagsOrdinal = 6595803110182632097
@@ -5992,10 +5984,10 @@ pkg syscall/zx/posix/socket, const DatagramSocketSetReusePortOrdinal = 265634792
 pkg syscall/zx/posix/socket, const DatagramSocketSetReusePortOrdinal uint64
 pkg syscall/zx/posix/socket, const DatagramSocketSetSendBufferOrdinal = 8461890084235016816
 pkg syscall/zx/posix/socket, const DatagramSocketSetSendBufferOrdinal uint64
-pkg syscall/zx/posix/socket, const DatagramSocketSetSockOptOrdinal = 665529441061168881
-pkg syscall/zx/posix/socket, const DatagramSocketSetSockOptOrdinal uint64
 pkg syscall/zx/posix/socket, const DatagramSocketSetTimestampOrdinal = 2908592082776217657
 pkg syscall/zx/posix/socket, const DatagramSocketSetTimestampOrdinal uint64
+pkg syscall/zx/posix/socket, const DatagramSocketShutdown2Ordinal = 6328478384407213627
+pkg syscall/zx/posix/socket, const DatagramSocketShutdown2Ordinal uint64
 pkg syscall/zx/posix/socket, const DatagramSocketShutdownOrdinal = 4350574647411923264
 pkg syscall/zx/posix/socket, const DatagramSocketShutdownOrdinal uint64
 pkg syscall/zx/posix/socket, const DatagramSocketShutdownResultErr = 2
@@ -6188,8 +6180,6 @@ pkg syscall/zx/posix/socket, const StreamSocketGetSendBufferOrdinal = 8693407268
 pkg syscall/zx/posix/socket, const StreamSocketGetSendBufferOrdinal uint64
 pkg syscall/zx/posix/socket, const StreamSocketGetSockNameOrdinal = 4730495873806049181
 pkg syscall/zx/posix/socket, const StreamSocketGetSockNameOrdinal uint64
-pkg syscall/zx/posix/socket, const StreamSocketGetSockOptOrdinal = 7924918138357155140
-pkg syscall/zx/posix/socket, const StreamSocketGetSockOptOrdinal uint64
 pkg syscall/zx/posix/socket, const StreamSocketGetTcpCongestionOrdinal = 1288420472382761543
 pkg syscall/zx/posix/socket, const StreamSocketGetTcpCongestionOrdinal uint64
 pkg syscall/zx/posix/socket, const StreamSocketGetTcpCongestionResultErr = 2
@@ -6338,8 +6328,6 @@ pkg syscall/zx/posix/socket, const StreamSocketSetReusePortOrdinal = 26563479230
 pkg syscall/zx/posix/socket, const StreamSocketSetReusePortOrdinal uint64
 pkg syscall/zx/posix/socket, const StreamSocketSetSendBufferOrdinal = 8461890084235016816
 pkg syscall/zx/posix/socket, const StreamSocketSetSendBufferOrdinal uint64
-pkg syscall/zx/posix/socket, const StreamSocketSetSockOptOrdinal = 665529441061168881
-pkg syscall/zx/posix/socket, const StreamSocketSetSockOptOrdinal uint64
 pkg syscall/zx/posix/socket, const StreamSocketSetTcpCongestionOrdinal = 8729320689261576606
 pkg syscall/zx/posix/socket, const StreamSocketSetTcpCongestionOrdinal uint64
 pkg syscall/zx/posix/socket, const StreamSocketSetTcpCongestionResultErr = 2
@@ -6420,6 +6408,8 @@ pkg syscall/zx/posix/socket, const StreamSocketSetTcpWindowClampResultResponse =
 pkg syscall/zx/posix/socket, const StreamSocketSetTcpWindowClampResultResponse ideal-int
 pkg syscall/zx/posix/socket, const StreamSocketSetTimestampOrdinal = 2908592082776217657
 pkg syscall/zx/posix/socket, const StreamSocketSetTimestampOrdinal uint64
+pkg syscall/zx/posix/socket, const StreamSocketShutdown2Ordinal = 6328478384407213627
+pkg syscall/zx/posix/socket, const StreamSocketShutdown2Ordinal uint64
 pkg syscall/zx/posix/socket, const StreamSocketSyncOrdinal = 1773723578397144345
 pkg syscall/zx/posix/socket, const StreamSocketSyncOrdinal uint64
 pkg syscall/zx/posix/socket, const TcpCongestionControlCubic = 2
@@ -6526,8 +6516,6 @@ pkg syscall/zx/posix/socket, func BaseSocketGetSendBufferResultWithErr(posix.Err
 pkg syscall/zx/posix/socket, func BaseSocketGetSendBufferResultWithResponse(BaseSocketGetSendBufferResponse) BaseSocketGetSendBufferResult
 pkg syscall/zx/posix/socket, func BaseSocketGetSockNameResultWithErr(posix.Errno) BaseSocketGetSockNameResult
 pkg syscall/zx/posix/socket, func BaseSocketGetSockNameResultWithResponse(BaseSocketGetSockNameResponse) BaseSocketGetSockNameResult
-pkg syscall/zx/posix/socket, func BaseSocketGetSockOptResultWithErr(posix.Errno) BaseSocketGetSockOptResult
-pkg syscall/zx/posix/socket, func BaseSocketGetSockOptResultWithResponse(BaseSocketGetSockOptResponse) BaseSocketGetSockOptResult
 pkg syscall/zx/posix/socket, func BaseSocketGetTimestampResultWithErr(posix.Errno) BaseSocketGetTimestampResult
 pkg syscall/zx/posix/socket, func BaseSocketGetTimestampResultWithResponse(BaseSocketGetTimestampResponse) BaseSocketGetTimestampResult
 pkg syscall/zx/posix/socket, func BaseSocketSetBindToDeviceResultWithErr(posix.Errno) BaseSocketSetBindToDeviceResult
@@ -6576,10 +6564,10 @@ pkg syscall/zx/posix/socket, func BaseSocketSetReusePortResultWithErr(posix.Errn
 pkg syscall/zx/posix/socket, func BaseSocketSetReusePortResultWithResponse(BaseSocketSetReusePortResponse) BaseSocketSetReusePortResult
 pkg syscall/zx/posix/socket, func BaseSocketSetSendBufferResultWithErr(posix.Errno) BaseSocketSetSendBufferResult
 pkg syscall/zx/posix/socket, func BaseSocketSetSendBufferResultWithResponse(BaseSocketSetSendBufferResponse) BaseSocketSetSendBufferResult
-pkg syscall/zx/posix/socket, func BaseSocketSetSockOptResultWithErr(posix.Errno) BaseSocketSetSockOptResult
-pkg syscall/zx/posix/socket, func BaseSocketSetSockOptResultWithResponse(BaseSocketSetSockOptResponse) BaseSocketSetSockOptResult
 pkg syscall/zx/posix/socket, func BaseSocketSetTimestampResultWithErr(posix.Errno) BaseSocketSetTimestampResult
 pkg syscall/zx/posix/socket, func BaseSocketSetTimestampResultWithResponse(BaseSocketSetTimestampResponse) BaseSocketSetTimestampResult
+pkg syscall/zx/posix/socket, func BaseSocketShutdown2ResultWithErr(posix.Errno) BaseSocketShutdown2Result
+pkg syscall/zx/posix/socket, func BaseSocketShutdown2ResultWithResponse(BaseSocketShutdown2Response) BaseSocketShutdown2Result
 pkg syscall/zx/posix/socket, func DatagramSocketGetInfoResultWithErr(posix.Errno) DatagramSocketGetInfoResult
 pkg syscall/zx/posix/socket, func DatagramSocketGetInfoResultWithResponse(DatagramSocketGetInfoResponse) DatagramSocketGetInfoResult
 pkg syscall/zx/posix/socket, func DatagramSocketRecvMsgResultWithErr(posix.Errno) DatagramSocketRecvMsgResult
@@ -6838,11 +6826,6 @@ pkg syscall/zx/posix/socket, method (*BaseSocketGetSockNameResult) Ordinal() uin
 pkg syscall/zx/posix/socket, method (*BaseSocketGetSockNameResult) SetErr(posix.Errno)
 pkg syscall/zx/posix/socket, method (*BaseSocketGetSockNameResult) SetResponse(BaseSocketGetSockNameResponse)
 pkg syscall/zx/posix/socket, method (*BaseSocketGetSockNameResult) Which() I_baseSocketGetSockNameResultTag
-pkg syscall/zx/posix/socket, method (*BaseSocketGetSockOptResponse) Marshaler() fidl.Marshaler
-pkg syscall/zx/posix/socket, method (*BaseSocketGetSockOptResult) Ordinal() uint64
-pkg syscall/zx/posix/socket, method (*BaseSocketGetSockOptResult) SetErr(posix.Errno)
-pkg syscall/zx/posix/socket, method (*BaseSocketGetSockOptResult) SetResponse(BaseSocketGetSockOptResponse)
-pkg syscall/zx/posix/socket, method (*BaseSocketGetSockOptResult) Which() I_baseSocketGetSockOptResultTag
 pkg syscall/zx/posix/socket, method (*BaseSocketGetTimestampResponse) Marshaler() fidl.Marshaler
 pkg syscall/zx/posix/socket, method (*BaseSocketGetTimestampResult) Ordinal() uint64
 pkg syscall/zx/posix/socket, method (*BaseSocketGetTimestampResult) SetErr(posix.Errno)
@@ -6963,16 +6946,16 @@ pkg syscall/zx/posix/socket, method (*BaseSocketSetSendBufferResult) Ordinal() u
 pkg syscall/zx/posix/socket, method (*BaseSocketSetSendBufferResult) SetErr(posix.Errno)
 pkg syscall/zx/posix/socket, method (*BaseSocketSetSendBufferResult) SetResponse(BaseSocketSetSendBufferResponse)
 pkg syscall/zx/posix/socket, method (*BaseSocketSetSendBufferResult) Which() I_baseSocketSetSendBufferResultTag
-pkg syscall/zx/posix/socket, method (*BaseSocketSetSockOptResponse) Marshaler() fidl.Marshaler
-pkg syscall/zx/posix/socket, method (*BaseSocketSetSockOptResult) Ordinal() uint64
-pkg syscall/zx/posix/socket, method (*BaseSocketSetSockOptResult) SetErr(posix.Errno)
-pkg syscall/zx/posix/socket, method (*BaseSocketSetSockOptResult) SetResponse(BaseSocketSetSockOptResponse)
-pkg syscall/zx/posix/socket, method (*BaseSocketSetSockOptResult) Which() I_baseSocketSetSockOptResultTag
 pkg syscall/zx/posix/socket, method (*BaseSocketSetTimestampResponse) Marshaler() fidl.Marshaler
 pkg syscall/zx/posix/socket, method (*BaseSocketSetTimestampResult) Ordinal() uint64
 pkg syscall/zx/posix/socket, method (*BaseSocketSetTimestampResult) SetErr(posix.Errno)
 pkg syscall/zx/posix/socket, method (*BaseSocketSetTimestampResult) SetResponse(BaseSocketSetTimestampResponse)
 pkg syscall/zx/posix/socket, method (*BaseSocketSetTimestampResult) Which() I_baseSocketSetTimestampResultTag
+pkg syscall/zx/posix/socket, method (*BaseSocketShutdown2Response) Marshaler() fidl.Marshaler
+pkg syscall/zx/posix/socket, method (*BaseSocketShutdown2Result) Ordinal() uint64
+pkg syscall/zx/posix/socket, method (*BaseSocketShutdown2Result) SetErr(posix.Errno)
+pkg syscall/zx/posix/socket, method (*BaseSocketShutdown2Result) SetResponse(BaseSocketShutdown2Response)
+pkg syscall/zx/posix/socket, method (*BaseSocketShutdown2Result) Which() I_baseSocketShutdown2ResultTag
 pkg syscall/zx/posix/socket, method (*BaseSocketWithCtxInterface) AddIpMembership(context.Context, IpMulticastMembership) (BaseSocketAddIpMembershipResult, error)
 pkg syscall/zx/posix/socket, method (*BaseSocketWithCtxInterface) AddIpv6Membership(context.Context, Ipv6MulticastMembership) (BaseSocketAddIpv6MembershipResult, error)
 pkg syscall/zx/posix/socket, method (*BaseSocketWithCtxInterface) Bind(context.Context, net.SocketAddress) (BaseSocketBindResult, error)
@@ -7012,7 +6995,6 @@ pkg syscall/zx/posix/socket, method (*BaseSocketWithCtxInterface) GetReuseAddres
 pkg syscall/zx/posix/socket, method (*BaseSocketWithCtxInterface) GetReusePort(context.Context) (BaseSocketGetReusePortResult, error)
 pkg syscall/zx/posix/socket, method (*BaseSocketWithCtxInterface) GetSendBuffer(context.Context) (BaseSocketGetSendBufferResult, error)
 pkg syscall/zx/posix/socket, method (*BaseSocketWithCtxInterface) GetSockName(context.Context) (BaseSocketGetSockNameResult, error)
-pkg syscall/zx/posix/socket, method (*BaseSocketWithCtxInterface) GetSockOpt(context.Context, int16, int16) (BaseSocketGetSockOptResult, error)
 pkg syscall/zx/posix/socket, method (*BaseSocketWithCtxInterface) GetTimestamp(context.Context) (BaseSocketGetTimestampResult, error)
 pkg syscall/zx/posix/socket, method (*BaseSocketWithCtxInterface) Handle() *zx.Handle
 pkg syscall/zx/posix/socket, method (*BaseSocketWithCtxInterface) NodeGetFlags(context.Context) (int32, uint32, error)
@@ -7041,8 +7023,8 @@ pkg syscall/zx/posix/socket, method (*BaseSocketWithCtxInterface) SetReceiveBuff
 pkg syscall/zx/posix/socket, method (*BaseSocketWithCtxInterface) SetReuseAddress(context.Context, bool) (BaseSocketSetReuseAddressResult, error)
 pkg syscall/zx/posix/socket, method (*BaseSocketWithCtxInterface) SetReusePort(context.Context, bool) (BaseSocketSetReusePortResult, error)
 pkg syscall/zx/posix/socket, method (*BaseSocketWithCtxInterface) SetSendBuffer(context.Context, uint64) (BaseSocketSetSendBufferResult, error)
-pkg syscall/zx/posix/socket, method (*BaseSocketWithCtxInterface) SetSockOpt(context.Context, int16, int16, []uint8) (BaseSocketSetSockOptResult, error)
 pkg syscall/zx/posix/socket, method (*BaseSocketWithCtxInterface) SetTimestamp(context.Context, bool) (BaseSocketSetTimestampResult, error)
+pkg syscall/zx/posix/socket, method (*BaseSocketWithCtxInterface) Shutdown2(context.Context, ShutdownMode) (BaseSocketShutdown2Result, error)
 pkg syscall/zx/posix/socket, method (*BaseSocketWithCtxInterface) Sync(context.Context) (int32, error)
 pkg syscall/zx/posix/socket, method (*BaseSocketWithCtxInterfaceRequest) Handle() *zx.Handle
 pkg syscall/zx/posix/socket, method (*BaseSocketWithCtxStub) Dispatch(fidl.DispatchArgs) (fidl.Message, bool, error)
@@ -7110,7 +7092,6 @@ pkg syscall/zx/posix/socket, method (*DatagramSocketWithCtxInterface) GetReuseAd
 pkg syscall/zx/posix/socket, method (*DatagramSocketWithCtxInterface) GetReusePort(context.Context) (BaseSocketGetReusePortResult, error)
 pkg syscall/zx/posix/socket, method (*DatagramSocketWithCtxInterface) GetSendBuffer(context.Context) (BaseSocketGetSendBufferResult, error)
 pkg syscall/zx/posix/socket, method (*DatagramSocketWithCtxInterface) GetSockName(context.Context) (BaseSocketGetSockNameResult, error)
-pkg syscall/zx/posix/socket, method (*DatagramSocketWithCtxInterface) GetSockOpt(context.Context, int16, int16) (BaseSocketGetSockOptResult, error)
 pkg syscall/zx/posix/socket, method (*DatagramSocketWithCtxInterface) GetTimestamp(context.Context) (BaseSocketGetTimestampResult, error)
 pkg syscall/zx/posix/socket, method (*DatagramSocketWithCtxInterface) Handle() *zx.Handle
 pkg syscall/zx/posix/socket, method (*DatagramSocketWithCtxInterface) NodeGetFlags(context.Context) (int32, uint32, error)
@@ -7141,9 +7122,9 @@ pkg syscall/zx/posix/socket, method (*DatagramSocketWithCtxInterface) SetReceive
 pkg syscall/zx/posix/socket, method (*DatagramSocketWithCtxInterface) SetReuseAddress(context.Context, bool) (BaseSocketSetReuseAddressResult, error)
 pkg syscall/zx/posix/socket, method (*DatagramSocketWithCtxInterface) SetReusePort(context.Context, bool) (BaseSocketSetReusePortResult, error)
 pkg syscall/zx/posix/socket, method (*DatagramSocketWithCtxInterface) SetSendBuffer(context.Context, uint64) (BaseSocketSetSendBufferResult, error)
-pkg syscall/zx/posix/socket, method (*DatagramSocketWithCtxInterface) SetSockOpt(context.Context, int16, int16, []uint8) (BaseSocketSetSockOptResult, error)
 pkg syscall/zx/posix/socket, method (*DatagramSocketWithCtxInterface) SetTimestamp(context.Context, bool) (BaseSocketSetTimestampResult, error)
 pkg syscall/zx/posix/socket, method (*DatagramSocketWithCtxInterface) Shutdown(context.Context, ShutdownMode) (DatagramSocketShutdownResult, error)
+pkg syscall/zx/posix/socket, method (*DatagramSocketWithCtxInterface) Shutdown2(context.Context, ShutdownMode) (BaseSocketShutdown2Result, error)
 pkg syscall/zx/posix/socket, method (*DatagramSocketWithCtxInterface) Sync(context.Context) (int32, error)
 pkg syscall/zx/posix/socket, method (*DatagramSocketWithCtxInterfaceRequest) Handle() *zx.Handle
 pkg syscall/zx/posix/socket, method (*DatagramSocketWithCtxStub) Dispatch(fidl.DispatchArgs) (fidl.Message, bool, error)
@@ -7419,7 +7400,6 @@ pkg syscall/zx/posix/socket, method (*StreamSocketWithCtxInterface) GetReuseAddr
 pkg syscall/zx/posix/socket, method (*StreamSocketWithCtxInterface) GetReusePort(context.Context) (BaseSocketGetReusePortResult, error)
 pkg syscall/zx/posix/socket, method (*StreamSocketWithCtxInterface) GetSendBuffer(context.Context) (BaseSocketGetSendBufferResult, error)
 pkg syscall/zx/posix/socket, method (*StreamSocketWithCtxInterface) GetSockName(context.Context) (BaseSocketGetSockNameResult, error)
-pkg syscall/zx/posix/socket, method (*StreamSocketWithCtxInterface) GetSockOpt(context.Context, int16, int16) (BaseSocketGetSockOptResult, error)
 pkg syscall/zx/posix/socket, method (*StreamSocketWithCtxInterface) GetTcpCongestion(context.Context) (StreamSocketGetTcpCongestionResult, error)
 pkg syscall/zx/posix/socket, method (*StreamSocketWithCtxInterface) GetTcpCork(context.Context) (StreamSocketGetTcpCorkResult, error)
 pkg syscall/zx/posix/socket, method (*StreamSocketWithCtxInterface) GetTcpDeferAccept(context.Context) (StreamSocketGetTcpDeferAcceptResult, error)
@@ -7463,7 +7443,6 @@ pkg syscall/zx/posix/socket, method (*StreamSocketWithCtxInterface) SetReceiveBu
 pkg syscall/zx/posix/socket, method (*StreamSocketWithCtxInterface) SetReuseAddress(context.Context, bool) (BaseSocketSetReuseAddressResult, error)
 pkg syscall/zx/posix/socket, method (*StreamSocketWithCtxInterface) SetReusePort(context.Context, bool) (BaseSocketSetReusePortResult, error)
 pkg syscall/zx/posix/socket, method (*StreamSocketWithCtxInterface) SetSendBuffer(context.Context, uint64) (BaseSocketSetSendBufferResult, error)
-pkg syscall/zx/posix/socket, method (*StreamSocketWithCtxInterface) SetSockOpt(context.Context, int16, int16, []uint8) (BaseSocketSetSockOptResult, error)
 pkg syscall/zx/posix/socket, method (*StreamSocketWithCtxInterface) SetTcpCongestion(context.Context, TcpCongestionControl) (StreamSocketSetTcpCongestionResult, error)
 pkg syscall/zx/posix/socket, method (*StreamSocketWithCtxInterface) SetTcpCork(context.Context, bool) (StreamSocketSetTcpCorkResult, error)
 pkg syscall/zx/posix/socket, method (*StreamSocketWithCtxInterface) SetTcpDeferAccept(context.Context, uint32) (StreamSocketSetTcpDeferAcceptResult, error)
@@ -7478,6 +7457,7 @@ pkg syscall/zx/posix/socket, method (*StreamSocketWithCtxInterface) SetTcpSynCou
 pkg syscall/zx/posix/socket, method (*StreamSocketWithCtxInterface) SetTcpUserTimeout(context.Context, uint32) (StreamSocketSetTcpUserTimeoutResult, error)
 pkg syscall/zx/posix/socket, method (*StreamSocketWithCtxInterface) SetTcpWindowClamp(context.Context, uint32) (StreamSocketSetTcpWindowClampResult, error)
 pkg syscall/zx/posix/socket, method (*StreamSocketWithCtxInterface) SetTimestamp(context.Context, bool) (BaseSocketSetTimestampResult, error)
+pkg syscall/zx/posix/socket, method (*StreamSocketWithCtxInterface) Shutdown2(context.Context, ShutdownMode) (BaseSocketShutdown2Result, error)
 pkg syscall/zx/posix/socket, method (*StreamSocketWithCtxInterface) Sync(context.Context) (int32, error)
 pkg syscall/zx/posix/socket, method (*StreamSocketWithCtxInterfaceRequest) Handle() *zx.Handle
 pkg syscall/zx/posix/socket, method (*StreamSocketWithCtxStub) Dispatch(fidl.DispatchArgs) (fidl.Message, bool, error)
@@ -7782,12 +7762,6 @@ pkg syscall/zx/posix/socket, type BaseSocketGetSockNameResult struct
 pkg syscall/zx/posix/socket, type BaseSocketGetSockNameResult struct, Err posix.Errno
 pkg syscall/zx/posix/socket, type BaseSocketGetSockNameResult struct, Response BaseSocketGetSockNameResponse
 pkg syscall/zx/posix/socket, type BaseSocketGetSockNameResult struct, embedded I_baseSocketGetSockNameResultTag
-pkg syscall/zx/posix/socket, type BaseSocketGetSockOptResponse struct
-pkg syscall/zx/posix/socket, type BaseSocketGetSockOptResponse struct, Optval []uint8
-pkg syscall/zx/posix/socket, type BaseSocketGetSockOptResult struct
-pkg syscall/zx/posix/socket, type BaseSocketGetSockOptResult struct, Err posix.Errno
-pkg syscall/zx/posix/socket, type BaseSocketGetSockOptResult struct, Response BaseSocketGetSockOptResponse
-pkg syscall/zx/posix/socket, type BaseSocketGetSockOptResult struct, embedded I_baseSocketGetSockOptResultTag
 pkg syscall/zx/posix/socket, type BaseSocketGetTimestampResponse struct
 pkg syscall/zx/posix/socket, type BaseSocketGetTimestampResponse struct, Value bool
 pkg syscall/zx/posix/socket, type BaseSocketGetTimestampResult struct
@@ -7909,17 +7883,17 @@ pkg syscall/zx/posix/socket, type BaseSocketSetSendBufferResult struct
 pkg syscall/zx/posix/socket, type BaseSocketSetSendBufferResult struct, Err posix.Errno
 pkg syscall/zx/posix/socket, type BaseSocketSetSendBufferResult struct, Response BaseSocketSetSendBufferResponse
 pkg syscall/zx/posix/socket, type BaseSocketSetSendBufferResult struct, embedded I_baseSocketSetSendBufferResultTag
-pkg syscall/zx/posix/socket, type BaseSocketSetSockOptResponse struct
-pkg syscall/zx/posix/socket, type BaseSocketSetSockOptResult struct
-pkg syscall/zx/posix/socket, type BaseSocketSetSockOptResult struct, Err posix.Errno
-pkg syscall/zx/posix/socket, type BaseSocketSetSockOptResult struct, Response BaseSocketSetSockOptResponse
-pkg syscall/zx/posix/socket, type BaseSocketSetSockOptResult struct, embedded I_baseSocketSetSockOptResultTag
 pkg syscall/zx/posix/socket, type BaseSocketSetTimestampResponse struct
 pkg syscall/zx/posix/socket, type BaseSocketSetTimestampResult struct
 pkg syscall/zx/posix/socket, type BaseSocketSetTimestampResult struct, Err posix.Errno
 pkg syscall/zx/posix/socket, type BaseSocketSetTimestampResult struct, Response BaseSocketSetTimestampResponse
 pkg syscall/zx/posix/socket, type BaseSocketSetTimestampResult struct, embedded I_baseSocketSetTimestampResultTag
-pkg syscall/zx/posix/socket, type BaseSocketWithCtx interface { AddIpMembership, AddIpv6Membership, Bind, Clone, Close, Connect, Describe, Disconnect, DropIpMembership, DropIpv6Membership, GetAcceptConn, GetAttr, GetBindToDevice, GetBroadcast, GetError, GetIpMulticastInterface, GetIpMulticastLoopback, GetIpMulticastTtl, GetIpPacketInfo, GetIpReceiveTypeOfService, GetIpTtl, GetIpTypeOfService, GetIpv6MulticastHops, GetIpv6MulticastInterface, GetIpv6MulticastLoopback, GetIpv6Only, GetIpv6ReceiveTrafficClass, GetIpv6TrafficClass, GetKeepAlive, GetLinger, GetNoCheck, GetOutOfBandInline, GetPeerName, GetReceiveBuffer, GetReuseAddress, GetReusePort, GetSendBuffer, GetSockName, GetSockOpt, GetTimestamp, NodeGetFlags, NodeSetFlags, SetAttr, SetBindToDevice, SetBroadcast, SetIpMulticastInterface, SetIpMulticastLoopback, SetIpMulticastTtl, SetIpPacketInfo, SetIpReceiveTypeOfService, SetIpTtl, SetIpTypeOfService, SetIpv6MulticastHops, SetIpv6MulticastInterface, SetIpv6MulticastLoopback, SetIpv6Only, SetIpv6ReceiveTrafficClass, SetIpv6TrafficClass, SetKeepAlive, SetLinger, SetNoCheck, SetOutOfBandInline, SetReceiveBuffer, SetReuseAddress, SetReusePort, SetSendBuffer, SetSockOpt, SetTimestamp, Sync }
+pkg syscall/zx/posix/socket, type BaseSocketShutdown2Response struct
+pkg syscall/zx/posix/socket, type BaseSocketShutdown2Result struct
+pkg syscall/zx/posix/socket, type BaseSocketShutdown2Result struct, Err posix.Errno
+pkg syscall/zx/posix/socket, type BaseSocketShutdown2Result struct, Response BaseSocketShutdown2Response
+pkg syscall/zx/posix/socket, type BaseSocketShutdown2Result struct, embedded I_baseSocketShutdown2ResultTag
+pkg syscall/zx/posix/socket, type BaseSocketWithCtx interface { AddIpMembership, AddIpv6Membership, Bind, Clone, Close, Connect, Describe, Disconnect, DropIpMembership, DropIpv6Membership, GetAcceptConn, GetAttr, GetBindToDevice, GetBroadcast, GetError, GetIpMulticastInterface, GetIpMulticastLoopback, GetIpMulticastTtl, GetIpPacketInfo, GetIpReceiveTypeOfService, GetIpTtl, GetIpTypeOfService, GetIpv6MulticastHops, GetIpv6MulticastInterface, GetIpv6MulticastLoopback, GetIpv6Only, GetIpv6ReceiveTrafficClass, GetIpv6TrafficClass, GetKeepAlive, GetLinger, GetNoCheck, GetOutOfBandInline, GetPeerName, GetReceiveBuffer, GetReuseAddress, GetReusePort, GetSendBuffer, GetSockName, GetTimestamp, NodeGetFlags, NodeSetFlags, SetAttr, SetBindToDevice, SetBroadcast, SetIpMulticastInterface, SetIpMulticastLoopback, SetIpMulticastTtl, SetIpPacketInfo, SetIpReceiveTypeOfService, SetIpTtl, SetIpTypeOfService, SetIpv6MulticastHops, SetIpv6MulticastInterface, SetIpv6MulticastLoopback, SetIpv6Only, SetIpv6ReceiveTrafficClass, SetIpv6TrafficClass, SetKeepAlive, SetLinger, SetNoCheck, SetOutOfBandInline, SetReceiveBuffer, SetReuseAddress, SetReusePort, SetSendBuffer, SetTimestamp, Shutdown2, Sync }
 pkg syscall/zx/posix/socket, type BaseSocketWithCtx interface, AddIpMembership(context.Context, IpMulticastMembership) (BaseSocketAddIpMembershipResult, error)
 pkg syscall/zx/posix/socket, type BaseSocketWithCtx interface, AddIpv6Membership(context.Context, Ipv6MulticastMembership) (BaseSocketAddIpv6MembershipResult, error)
 pkg syscall/zx/posix/socket, type BaseSocketWithCtx interface, Bind(context.Context, net.SocketAddress) (BaseSocketBindResult, error)
@@ -7958,7 +7932,6 @@ pkg syscall/zx/posix/socket, type BaseSocketWithCtx interface, GetReuseAddress(c
 pkg syscall/zx/posix/socket, type BaseSocketWithCtx interface, GetReusePort(context.Context) (BaseSocketGetReusePortResult, error)
 pkg syscall/zx/posix/socket, type BaseSocketWithCtx interface, GetSendBuffer(context.Context) (BaseSocketGetSendBufferResult, error)
 pkg syscall/zx/posix/socket, type BaseSocketWithCtx interface, GetSockName(context.Context) (BaseSocketGetSockNameResult, error)
-pkg syscall/zx/posix/socket, type BaseSocketWithCtx interface, GetSockOpt(context.Context, int16, int16) (BaseSocketGetSockOptResult, error)
 pkg syscall/zx/posix/socket, type BaseSocketWithCtx interface, GetTimestamp(context.Context) (BaseSocketGetTimestampResult, error)
 pkg syscall/zx/posix/socket, type BaseSocketWithCtx interface, NodeGetFlags(context.Context) (int32, uint32, error)
 pkg syscall/zx/posix/socket, type BaseSocketWithCtx interface, NodeSetFlags(context.Context, uint32) (int32, error)
@@ -7986,8 +7959,8 @@ pkg syscall/zx/posix/socket, type BaseSocketWithCtx interface, SetReceiveBuffer(
 pkg syscall/zx/posix/socket, type BaseSocketWithCtx interface, SetReuseAddress(context.Context, bool) (BaseSocketSetReuseAddressResult, error)
 pkg syscall/zx/posix/socket, type BaseSocketWithCtx interface, SetReusePort(context.Context, bool) (BaseSocketSetReusePortResult, error)
 pkg syscall/zx/posix/socket, type BaseSocketWithCtx interface, SetSendBuffer(context.Context, uint64) (BaseSocketSetSendBufferResult, error)
-pkg syscall/zx/posix/socket, type BaseSocketWithCtx interface, SetSockOpt(context.Context, int16, int16, []uint8) (BaseSocketSetSockOptResult, error)
 pkg syscall/zx/posix/socket, type BaseSocketWithCtx interface, SetTimestamp(context.Context, bool) (BaseSocketSetTimestampResult, error)
+pkg syscall/zx/posix/socket, type BaseSocketWithCtx interface, Shutdown2(context.Context, ShutdownMode) (BaseSocketShutdown2Result, error)
 pkg syscall/zx/posix/socket, type BaseSocketWithCtx interface, Sync(context.Context) (int32, error)
 pkg syscall/zx/posix/socket, type BaseSocketWithCtxInterface struct
 pkg syscall/zx/posix/socket, type BaseSocketWithCtxInterface struct, embedded zx.Channel
@@ -8026,7 +7999,7 @@ pkg syscall/zx/posix/socket, type DatagramSocketShutdownResult struct
 pkg syscall/zx/posix/socket, type DatagramSocketShutdownResult struct, Err posix.Errno
 pkg syscall/zx/posix/socket, type DatagramSocketShutdownResult struct, Response DatagramSocketShutdownResponse
 pkg syscall/zx/posix/socket, type DatagramSocketShutdownResult struct, embedded I_datagramSocketShutdownResultTag
-pkg syscall/zx/posix/socket, type DatagramSocketWithCtx interface { AddIpMembership, AddIpv6Membership, Bind, Clone, Close, Connect, Describe, Disconnect, DropIpMembership, DropIpv6Membership, GetAcceptConn, GetAttr, GetBindToDevice, GetBroadcast, GetError, GetInfo, GetIpMulticastInterface, GetIpMulticastLoopback, GetIpMulticastTtl, GetIpPacketInfo, GetIpReceiveTypeOfService, GetIpTtl, GetIpTypeOfService, GetIpv6MulticastHops, GetIpv6MulticastInterface, GetIpv6MulticastLoopback, GetIpv6Only, GetIpv6ReceiveTrafficClass, GetIpv6TrafficClass, GetKeepAlive, GetLinger, GetNoCheck, GetOutOfBandInline, GetPeerName, GetReceiveBuffer, GetReuseAddress, GetReusePort, GetSendBuffer, GetSockName, GetSockOpt, GetTimestamp, NodeGetFlags, NodeSetFlags, RecvMsg, SendMsg, SetAttr, SetBindToDevice, SetBroadcast, SetIpMulticastInterface, SetIpMulticastLoopback, SetIpMulticastTtl, SetIpPacketInfo, SetIpReceiveTypeOfService, SetIpTtl, SetIpTypeOfService, SetIpv6MulticastHops, SetIpv6MulticastInterface, SetIpv6MulticastLoopback, SetIpv6Only, SetIpv6ReceiveTrafficClass, SetIpv6TrafficClass, SetKeepAlive, SetLinger, SetNoCheck, SetOutOfBandInline, SetReceiveBuffer, SetReuseAddress, SetReusePort, SetSendBuffer, SetSockOpt, SetTimestamp, Shutdown, Sync }
+pkg syscall/zx/posix/socket, type DatagramSocketWithCtx interface { AddIpMembership, AddIpv6Membership, Bind, Clone, Close, Connect, Describe, Disconnect, DropIpMembership, DropIpv6Membership, GetAcceptConn, GetAttr, GetBindToDevice, GetBroadcast, GetError, GetInfo, GetIpMulticastInterface, GetIpMulticastLoopback, GetIpMulticastTtl, GetIpPacketInfo, GetIpReceiveTypeOfService, GetIpTtl, GetIpTypeOfService, GetIpv6MulticastHops, GetIpv6MulticastInterface, GetIpv6MulticastLoopback, GetIpv6Only, GetIpv6ReceiveTrafficClass, GetIpv6TrafficClass, GetKeepAlive, GetLinger, GetNoCheck, GetOutOfBandInline, GetPeerName, GetReceiveBuffer, GetReuseAddress, GetReusePort, GetSendBuffer, GetSockName, GetTimestamp, NodeGetFlags, NodeSetFlags, RecvMsg, SendMsg, SetAttr, SetBindToDevice, SetBroadcast, SetIpMulticastInterface, SetIpMulticastLoopback, SetIpMulticastTtl, SetIpPacketInfo, SetIpReceiveTypeOfService, SetIpTtl, SetIpTypeOfService, SetIpv6MulticastHops, SetIpv6MulticastInterface, SetIpv6MulticastLoopback, SetIpv6Only, SetIpv6ReceiveTrafficClass, SetIpv6TrafficClass, SetKeepAlive, SetLinger, SetNoCheck, SetOutOfBandInline, SetReceiveBuffer, SetReuseAddress, SetReusePort, SetSendBuffer, SetTimestamp, Shutdown, Shutdown2, Sync }
 pkg syscall/zx/posix/socket, type DatagramSocketWithCtx interface, AddIpMembership(context.Context, IpMulticastMembership) (BaseSocketAddIpMembershipResult, error)
 pkg syscall/zx/posix/socket, type DatagramSocketWithCtx interface, AddIpv6Membership(context.Context, Ipv6MulticastMembership) (BaseSocketAddIpv6MembershipResult, error)
 pkg syscall/zx/posix/socket, type DatagramSocketWithCtx interface, Bind(context.Context, net.SocketAddress) (BaseSocketBindResult, error)
@@ -8066,7 +8039,6 @@ pkg syscall/zx/posix/socket, type DatagramSocketWithCtx interface, GetReuseAddre
 pkg syscall/zx/posix/socket, type DatagramSocketWithCtx interface, GetReusePort(context.Context) (BaseSocketGetReusePortResult, error)
 pkg syscall/zx/posix/socket, type DatagramSocketWithCtx interface, GetSendBuffer(context.Context) (BaseSocketGetSendBufferResult, error)
 pkg syscall/zx/posix/socket, type DatagramSocketWithCtx interface, GetSockName(context.Context) (BaseSocketGetSockNameResult, error)
-pkg syscall/zx/posix/socket, type DatagramSocketWithCtx interface, GetSockOpt(context.Context, int16, int16) (BaseSocketGetSockOptResult, error)
 pkg syscall/zx/posix/socket, type DatagramSocketWithCtx interface, GetTimestamp(context.Context) (BaseSocketGetTimestampResult, error)
 pkg syscall/zx/posix/socket, type DatagramSocketWithCtx interface, NodeGetFlags(context.Context) (int32, uint32, error)
 pkg syscall/zx/posix/socket, type DatagramSocketWithCtx interface, NodeSetFlags(context.Context, uint32) (int32, error)
@@ -8096,9 +8068,9 @@ pkg syscall/zx/posix/socket, type DatagramSocketWithCtx interface, SetReceiveBuf
 pkg syscall/zx/posix/socket, type DatagramSocketWithCtx interface, SetReuseAddress(context.Context, bool) (BaseSocketSetReuseAddressResult, error)
 pkg syscall/zx/posix/socket, type DatagramSocketWithCtx interface, SetReusePort(context.Context, bool) (BaseSocketSetReusePortResult, error)
 pkg syscall/zx/posix/socket, type DatagramSocketWithCtx interface, SetSendBuffer(context.Context, uint64) (BaseSocketSetSendBufferResult, error)
-pkg syscall/zx/posix/socket, type DatagramSocketWithCtx interface, SetSockOpt(context.Context, int16, int16, []uint8) (BaseSocketSetSockOptResult, error)
 pkg syscall/zx/posix/socket, type DatagramSocketWithCtx interface, SetTimestamp(context.Context, bool) (BaseSocketSetTimestampResult, error)
 pkg syscall/zx/posix/socket, type DatagramSocketWithCtx interface, Shutdown(context.Context, ShutdownMode) (DatagramSocketShutdownResult, error)
+pkg syscall/zx/posix/socket, type DatagramSocketWithCtx interface, Shutdown2(context.Context, ShutdownMode) (BaseSocketShutdown2Result, error)
 pkg syscall/zx/posix/socket, type DatagramSocketWithCtx interface, Sync(context.Context) (int32, error)
 pkg syscall/zx/posix/socket, type DatagramSocketWithCtxInterface struct
 pkg syscall/zx/posix/socket, type DatagramSocketWithCtxInterface struct, embedded zx.Channel
@@ -8143,7 +8115,6 @@ pkg syscall/zx/posix/socket, type I_baseSocketGetReuseAddressResultTag uint64
 pkg syscall/zx/posix/socket, type I_baseSocketGetReusePortResultTag uint64
 pkg syscall/zx/posix/socket, type I_baseSocketGetSendBufferResultTag uint64
 pkg syscall/zx/posix/socket, type I_baseSocketGetSockNameResultTag uint64
-pkg syscall/zx/posix/socket, type I_baseSocketGetSockOptResultTag uint64
 pkg syscall/zx/posix/socket, type I_baseSocketGetTimestampResultTag uint64
 pkg syscall/zx/posix/socket, type I_baseSocketSetBindToDeviceResultTag uint64
 pkg syscall/zx/posix/socket, type I_baseSocketSetBroadcastResultTag uint64
@@ -8168,8 +8139,8 @@ pkg syscall/zx/posix/socket, type I_baseSocketSetReceiveBufferResultTag uint64
 pkg syscall/zx/posix/socket, type I_baseSocketSetReuseAddressResultTag uint64
 pkg syscall/zx/posix/socket, type I_baseSocketSetReusePortResultTag uint64
 pkg syscall/zx/posix/socket, type I_baseSocketSetSendBufferResultTag uint64
-pkg syscall/zx/posix/socket, type I_baseSocketSetSockOptResultTag uint64
 pkg syscall/zx/posix/socket, type I_baseSocketSetTimestampResultTag uint64
+pkg syscall/zx/posix/socket, type I_baseSocketShutdown2ResultTag uint64
 pkg syscall/zx/posix/socket, type I_datagramSocketGetInfoResultTag uint64
 pkg syscall/zx/posix/socket, type I_datagramSocketRecvMsgResultTag uint64
 pkg syscall/zx/posix/socket, type I_datagramSocketSendMsgResultTag uint64
@@ -8463,7 +8434,7 @@ pkg syscall/zx/posix/socket, type StreamSocketSetTcpWindowClampResult struct
 pkg syscall/zx/posix/socket, type StreamSocketSetTcpWindowClampResult struct, Err posix.Errno
 pkg syscall/zx/posix/socket, type StreamSocketSetTcpWindowClampResult struct, Response StreamSocketSetTcpWindowClampResponse
 pkg syscall/zx/posix/socket, type StreamSocketSetTcpWindowClampResult struct, embedded I_streamSocketSetTcpWindowClampResultTag
-pkg syscall/zx/posix/socket, type StreamSocketWithCtx interface { Accept, AddIpMembership, AddIpv6Membership, Bind, Clone, Close, Connect, Describe, Disconnect, DropIpMembership, DropIpv6Membership, GetAcceptConn, GetAttr, GetBindToDevice, GetBroadcast, GetError, GetInfo, GetIpMulticastInterface, GetIpMulticastLoopback, GetIpMulticastTtl, GetIpPacketInfo, GetIpReceiveTypeOfService, GetIpTtl, GetIpTypeOfService, GetIpv6MulticastHops, GetIpv6MulticastInterface, GetIpv6MulticastLoopback, GetIpv6Only, GetIpv6ReceiveTrafficClass, GetIpv6TrafficClass, GetKeepAlive, GetLinger, GetNoCheck, GetOutOfBandInline, GetPeerName, GetReceiveBuffer, GetReuseAddress, GetReusePort, GetSendBuffer, GetSockName, GetSockOpt, GetTcpCongestion, GetTcpCork, GetTcpDeferAccept, GetTcpInfo, GetTcpKeepAliveCount, GetTcpKeepAliveIdle, GetTcpKeepAliveInterval, GetTcpLinger, GetTcpMaxSegment, GetTcpNoDelay, GetTcpQuickAck, GetTcpSynCount, GetTcpUserTimeout, GetTcpWindowClamp, GetTimestamp, Listen, NodeGetFlags, NodeSetFlags, SetAttr, SetBindToDevice, SetBroadcast, SetIpMulticastInterface, SetIpMulticastLoopback, SetIpMulticastTtl, SetIpPacketInfo, SetIpReceiveTypeOfService, SetIpTtl, SetIpTypeOfService, SetIpv6MulticastHops, SetIpv6MulticastInterface, SetIpv6MulticastLoopback, SetIpv6Only, SetIpv6ReceiveTrafficClass, SetIpv6TrafficClass, SetKeepAlive, SetLinger, SetNoCheck, SetOutOfBandInline, SetReceiveBuffer, SetReuseAddress, SetReusePort, SetSendBuffer, SetSockOpt, SetTcpCongestion, SetTcpCork, SetTcpDeferAccept, SetTcpKeepAliveCount, SetTcpKeepAliveIdle, SetTcpKeepAliveInterval, SetTcpLinger, SetTcpMaxSegment, SetTcpNoDelay, SetTcpQuickAck, SetTcpSynCount, SetTcpUserTimeout, SetTcpWindowClamp, SetTimestamp, Sync }
+pkg syscall/zx/posix/socket, type StreamSocketWithCtx interface { Accept, AddIpMembership, AddIpv6Membership, Bind, Clone, Close, Connect, Describe, Disconnect, DropIpMembership, DropIpv6Membership, GetAcceptConn, GetAttr, GetBindToDevice, GetBroadcast, GetError, GetInfo, GetIpMulticastInterface, GetIpMulticastLoopback, GetIpMulticastTtl, GetIpPacketInfo, GetIpReceiveTypeOfService, GetIpTtl, GetIpTypeOfService, GetIpv6MulticastHops, GetIpv6MulticastInterface, GetIpv6MulticastLoopback, GetIpv6Only, GetIpv6ReceiveTrafficClass, GetIpv6TrafficClass, GetKeepAlive, GetLinger, GetNoCheck, GetOutOfBandInline, GetPeerName, GetReceiveBuffer, GetReuseAddress, GetReusePort, GetSendBuffer, GetSockName, GetTcpCongestion, GetTcpCork, GetTcpDeferAccept, GetTcpInfo, GetTcpKeepAliveCount, GetTcpKeepAliveIdle, GetTcpKeepAliveInterval, GetTcpLinger, GetTcpMaxSegment, GetTcpNoDelay, GetTcpQuickAck, GetTcpSynCount, GetTcpUserTimeout, GetTcpWindowClamp, GetTimestamp, Listen, NodeGetFlags, NodeSetFlags, SetAttr, SetBindToDevice, SetBroadcast, SetIpMulticastInterface, SetIpMulticastLoopback, SetIpMulticastTtl, SetIpPacketInfo, SetIpReceiveTypeOfService, SetIpTtl, SetIpTypeOfService, SetIpv6MulticastHops, SetIpv6MulticastInterface, SetIpv6MulticastLoopback, SetIpv6Only, SetIpv6ReceiveTrafficClass, SetIpv6TrafficClass, SetKeepAlive, SetLinger, SetNoCheck, SetOutOfBandInline, SetReceiveBuffer, SetReuseAddress, SetReusePort, SetSendBuffer, SetTcpCongestion, SetTcpCork, SetTcpDeferAccept, SetTcpKeepAliveCount, SetTcpKeepAliveIdle, SetTcpKeepAliveInterval, SetTcpLinger, SetTcpMaxSegment, SetTcpNoDelay, SetTcpQuickAck, SetTcpSynCount, SetTcpUserTimeout, SetTcpWindowClamp, SetTimestamp, Shutdown2, Sync }
 pkg syscall/zx/posix/socket, type StreamSocketWithCtx interface, Accept(context.Context, bool) (StreamSocketAcceptResult, error)
 pkg syscall/zx/posix/socket, type StreamSocketWithCtx interface, AddIpMembership(context.Context, IpMulticastMembership) (BaseSocketAddIpMembershipResult, error)
 pkg syscall/zx/posix/socket, type StreamSocketWithCtx interface, AddIpv6Membership(context.Context, Ipv6MulticastMembership) (BaseSocketAddIpv6MembershipResult, error)
@@ -8504,7 +8475,6 @@ pkg syscall/zx/posix/socket, type StreamSocketWithCtx interface, GetReuseAddress
 pkg syscall/zx/posix/socket, type StreamSocketWithCtx interface, GetReusePort(context.Context) (BaseSocketGetReusePortResult, error)
 pkg syscall/zx/posix/socket, type StreamSocketWithCtx interface, GetSendBuffer(context.Context) (BaseSocketGetSendBufferResult, error)
 pkg syscall/zx/posix/socket, type StreamSocketWithCtx interface, GetSockName(context.Context) (BaseSocketGetSockNameResult, error)
-pkg syscall/zx/posix/socket, type StreamSocketWithCtx interface, GetSockOpt(context.Context, int16, int16) (BaseSocketGetSockOptResult, error)
 pkg syscall/zx/posix/socket, type StreamSocketWithCtx interface, GetTcpCongestion(context.Context) (StreamSocketGetTcpCongestionResult, error)
 pkg syscall/zx/posix/socket, type StreamSocketWithCtx interface, GetTcpCork(context.Context) (StreamSocketGetTcpCorkResult, error)
 pkg syscall/zx/posix/socket, type StreamSocketWithCtx interface, GetTcpDeferAccept(context.Context) (StreamSocketGetTcpDeferAcceptResult, error)
@@ -8547,7 +8517,6 @@ pkg syscall/zx/posix/socket, type StreamSocketWithCtx interface, SetReceiveBuffe
 pkg syscall/zx/posix/socket, type StreamSocketWithCtx interface, SetReuseAddress(context.Context, bool) (BaseSocketSetReuseAddressResult, error)
 pkg syscall/zx/posix/socket, type StreamSocketWithCtx interface, SetReusePort(context.Context, bool) (BaseSocketSetReusePortResult, error)
 pkg syscall/zx/posix/socket, type StreamSocketWithCtx interface, SetSendBuffer(context.Context, uint64) (BaseSocketSetSendBufferResult, error)
-pkg syscall/zx/posix/socket, type StreamSocketWithCtx interface, SetSockOpt(context.Context, int16, int16, []uint8) (BaseSocketSetSockOptResult, error)
 pkg syscall/zx/posix/socket, type StreamSocketWithCtx interface, SetTcpCongestion(context.Context, TcpCongestionControl) (StreamSocketSetTcpCongestionResult, error)
 pkg syscall/zx/posix/socket, type StreamSocketWithCtx interface, SetTcpCork(context.Context, bool) (StreamSocketSetTcpCorkResult, error)
 pkg syscall/zx/posix/socket, type StreamSocketWithCtx interface, SetTcpDeferAccept(context.Context, uint32) (StreamSocketSetTcpDeferAcceptResult, error)
@@ -8562,6 +8531,7 @@ pkg syscall/zx/posix/socket, type StreamSocketWithCtx interface, SetTcpSynCount(
 pkg syscall/zx/posix/socket, type StreamSocketWithCtx interface, SetTcpUserTimeout(context.Context, uint32) (StreamSocketSetTcpUserTimeoutResult, error)
 pkg syscall/zx/posix/socket, type StreamSocketWithCtx interface, SetTcpWindowClamp(context.Context, uint32) (StreamSocketSetTcpWindowClampResult, error)
 pkg syscall/zx/posix/socket, type StreamSocketWithCtx interface, SetTimestamp(context.Context, bool) (BaseSocketSetTimestampResult, error)
+pkg syscall/zx/posix/socket, type StreamSocketWithCtx interface, Shutdown2(context.Context, ShutdownMode) (BaseSocketShutdown2Result, error)
 pkg syscall/zx/posix/socket, type StreamSocketWithCtx interface, Sync(context.Context) (int32, error)
 pkg syscall/zx/posix/socket, type StreamSocketWithCtxInterface struct
 pkg syscall/zx/posix/socket, type StreamSocketWithCtxInterface struct, embedded zx.Channel
