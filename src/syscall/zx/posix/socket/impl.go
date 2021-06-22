@@ -366,6 +366,57 @@ func (x StreamSocketProtocol) String() string {
 	return "Unknown"
 }
 
+var _ _bindings.Bits = ShutdownMode(0)
+
+// Socket shutdown mode.
+type ShutdownMode uint16
+
+const (
+	ShutdownModeRead  ShutdownMode = 1
+	ShutdownModeWrite ShutdownMode = 2
+	ShutdownMode_Mask ShutdownMode = 3
+)
+
+func (_ ShutdownMode) I_BitsMask() ShutdownMode {
+	return ShutdownMode_Mask
+}
+
+func (_ ShutdownMode) I_BitsIsStrict() bool {
+	return true
+}
+
+func (x ShutdownMode) HasUnknownBits() bool {
+	return x.GetUnknownBits() != 0
+}
+
+func (x ShutdownMode) GetUnknownBits() uint64 {
+	return uint64(^ShutdownMode_Mask & x)
+}
+
+func (x ShutdownMode) InvertBits() ShutdownMode {
+	return ShutdownMode_Mask & ^x
+}
+
+// HasBits validates that all flipped bits in the mask are set.
+func (x ShutdownMode) HasBits(mask ShutdownMode) bool {
+	return mask|x == x
+}
+
+// ClearBits ensures all flipped bits in the mask are unset.
+func (x ShutdownMode) ClearBits(mask ShutdownMode) ShutdownMode {
+	return ^mask & x
+}
+
+func (x ShutdownMode) String() string {
+	switch x {
+	case 1:
+		return "Read"
+	case 2:
+		return "Write"
+	}
+	return "Unknown"
+}
+
 var _ _bindings.Bits = RecvMsgFlags(0)
 
 // Flags controlling RecvMsg behavior.
@@ -457,57 +508,6 @@ func (x SendMsgFlags) String() string {
 	switch x {
 	case 32768:
 		return "Reserved"
-	}
-	return "Unknown"
-}
-
-var _ _bindings.Bits = ShutdownMode(0)
-
-// Socket shutdown mode.
-type ShutdownMode uint16
-
-const (
-	ShutdownModeRead  ShutdownMode = 1
-	ShutdownModeWrite ShutdownMode = 2
-	ShutdownMode_Mask ShutdownMode = 3
-)
-
-func (_ ShutdownMode) I_BitsMask() ShutdownMode {
-	return ShutdownMode_Mask
-}
-
-func (_ ShutdownMode) I_BitsIsStrict() bool {
-	return true
-}
-
-func (x ShutdownMode) HasUnknownBits() bool {
-	return x.GetUnknownBits() != 0
-}
-
-func (x ShutdownMode) GetUnknownBits() uint64 {
-	return uint64(^ShutdownMode_Mask & x)
-}
-
-func (x ShutdownMode) InvertBits() ShutdownMode {
-	return ShutdownMode_Mask & ^x
-}
-
-// HasBits validates that all flipped bits in the mask are set.
-func (x ShutdownMode) HasBits(mask ShutdownMode) bool {
-	return mask|x == x
-}
-
-// ClearBits ensures all flipped bits in the mask are unset.
-func (x ShutdownMode) ClearBits(mask ShutdownMode) ShutdownMode {
-	return ^mask & x
-}
-
-func (x ShutdownMode) String() string {
-	switch x {
-	case 1:
-		return "Read"
-	case 2:
-		return "Write"
 	}
 	return "Unknown"
 }
@@ -659,25 +659,14 @@ func (msg *BaseSocketGetPeerNameResponse) Marshaler() _bindings.Marshaler {
 	return _mBaseSocketGetPeerNameResponse
 }
 
-type BaseSocketSetSockOptResponse struct {
+type BaseSocketShutdown2Response struct {
 	_ struct{} `fidl:"s" fidl_size_v1:"1" fidl_alignment_v1:"1"`
 }
 
-var _mBaseSocketSetSockOptResponse = _bindings.CreateLazyMarshaler(BaseSocketSetSockOptResponse{})
+var _mBaseSocketShutdown2Response = _bindings.CreateLazyMarshaler(BaseSocketShutdown2Response{})
 
-func (msg *BaseSocketSetSockOptResponse) Marshaler() _bindings.Marshaler {
-	return _mBaseSocketSetSockOptResponse
-}
-
-type BaseSocketGetSockOptResponse struct {
-	_      struct{} `fidl:"s" fidl_size_v1:"16" fidl_alignment_v1:"8"`
-	Optval []uint8  `fidl_offset_v1:"0" fidl_bounds:"900"`
-}
-
-var _mBaseSocketGetSockOptResponse = _bindings.CreateLazyMarshaler(BaseSocketGetSockOptResponse{})
-
-func (msg *BaseSocketGetSockOptResponse) Marshaler() _bindings.Marshaler {
-	return _mBaseSocketGetSockOptResponse
+func (msg *BaseSocketShutdown2Response) Marshaler() _bindings.Marshaler {
+	return _mBaseSocketShutdown2Response
 }
 
 type BaseSocketSetReuseAddressResponse struct {
@@ -1911,51 +1900,26 @@ func (msg *baseSocketWithCtxGetPeerNameResponse) Marshaler() _bindings.Marshaler
 	return _mbaseSocketWithCtxGetPeerNameResponse
 }
 
-type baseSocketWithCtxSetSockOptRequest struct {
-	_       struct{} `fidl:"s" fidl_size_v1:"24" fidl_alignment_v1:"8"`
-	Level   int16    `fidl_offset_v1:"0"`
-	Optname int16    `fidl_offset_v1:"2"`
-	Optval  []uint8  `fidl_offset_v1:"8" fidl_bounds:"900"`
+type baseSocketWithCtxShutdown2Request struct {
+	_    struct{}     `fidl:"s" fidl_size_v1:"8" fidl_alignment_v1:"8"`
+	Mode ShutdownMode `fidl_offset_v1:"0"`
 }
 
-var _mbaseSocketWithCtxSetSockOptRequest = _bindings.CreateLazyMarshaler(baseSocketWithCtxSetSockOptRequest{})
+var _mbaseSocketWithCtxShutdown2Request = _bindings.CreateLazyMarshaler(baseSocketWithCtxShutdown2Request{})
 
-func (msg *baseSocketWithCtxSetSockOptRequest) Marshaler() _bindings.Marshaler {
-	return _mbaseSocketWithCtxSetSockOptRequest
+func (msg *baseSocketWithCtxShutdown2Request) Marshaler() _bindings.Marshaler {
+	return _mbaseSocketWithCtxShutdown2Request
 }
 
-type baseSocketWithCtxSetSockOptResponse struct {
-	_      struct{}                   `fidl:"s" fidl_size_v1:"24" fidl_alignment_v1:"8"`
-	Result BaseSocketSetSockOptResult `fidl_offset_v1:"0"`
+type baseSocketWithCtxShutdown2Response struct {
+	_      struct{}                  `fidl:"s" fidl_size_v1:"24" fidl_alignment_v1:"8"`
+	Result BaseSocketShutdown2Result `fidl_offset_v1:"0"`
 }
 
-var _mbaseSocketWithCtxSetSockOptResponse = _bindings.CreateLazyMarshaler(baseSocketWithCtxSetSockOptResponse{})
+var _mbaseSocketWithCtxShutdown2Response = _bindings.CreateLazyMarshaler(baseSocketWithCtxShutdown2Response{})
 
-func (msg *baseSocketWithCtxSetSockOptResponse) Marshaler() _bindings.Marshaler {
-	return _mbaseSocketWithCtxSetSockOptResponse
-}
-
-type baseSocketWithCtxGetSockOptRequest struct {
-	_       struct{} `fidl:"s" fidl_size_v1:"8" fidl_alignment_v1:"8"`
-	Level   int16    `fidl_offset_v1:"0"`
-	Optname int16    `fidl_offset_v1:"2"`
-}
-
-var _mbaseSocketWithCtxGetSockOptRequest = _bindings.CreateLazyMarshaler(baseSocketWithCtxGetSockOptRequest{})
-
-func (msg *baseSocketWithCtxGetSockOptRequest) Marshaler() _bindings.Marshaler {
-	return _mbaseSocketWithCtxGetSockOptRequest
-}
-
-type baseSocketWithCtxGetSockOptResponse struct {
-	_      struct{}                   `fidl:"s" fidl_size_v1:"24" fidl_alignment_v1:"8"`
-	Result BaseSocketGetSockOptResult `fidl_offset_v1:"0"`
-}
-
-var _mbaseSocketWithCtxGetSockOptResponse = _bindings.CreateLazyMarshaler(baseSocketWithCtxGetSockOptResponse{})
-
-func (msg *baseSocketWithCtxGetSockOptResponse) Marshaler() _bindings.Marshaler {
-	return _mbaseSocketWithCtxGetSockOptResponse
+func (msg *baseSocketWithCtxShutdown2Response) Marshaler() _bindings.Marshaler {
+	return _mbaseSocketWithCtxShutdown2Response
 }
 
 type baseSocketWithCtxSetReuseAddressRequest struct {
@@ -3065,51 +3029,26 @@ func (msg *datagramSocketWithCtxGetPeerNameResponse) Marshaler() _bindings.Marsh
 	return _mdatagramSocketWithCtxGetPeerNameResponse
 }
 
-type datagramSocketWithCtxSetSockOptRequest struct {
-	_       struct{} `fidl:"s" fidl_size_v1:"24" fidl_alignment_v1:"8"`
-	Level   int16    `fidl_offset_v1:"0"`
-	Optname int16    `fidl_offset_v1:"2"`
-	Optval  []uint8  `fidl_offset_v1:"8" fidl_bounds:"900"`
+type datagramSocketWithCtxShutdown2Request struct {
+	_    struct{}     `fidl:"s" fidl_size_v1:"8" fidl_alignment_v1:"8"`
+	Mode ShutdownMode `fidl_offset_v1:"0"`
 }
 
-var _mdatagramSocketWithCtxSetSockOptRequest = _bindings.CreateLazyMarshaler(datagramSocketWithCtxSetSockOptRequest{})
+var _mdatagramSocketWithCtxShutdown2Request = _bindings.CreateLazyMarshaler(datagramSocketWithCtxShutdown2Request{})
 
-func (msg *datagramSocketWithCtxSetSockOptRequest) Marshaler() _bindings.Marshaler {
-	return _mdatagramSocketWithCtxSetSockOptRequest
+func (msg *datagramSocketWithCtxShutdown2Request) Marshaler() _bindings.Marshaler {
+	return _mdatagramSocketWithCtxShutdown2Request
 }
 
-type datagramSocketWithCtxSetSockOptResponse struct {
-	_      struct{}                   `fidl:"s" fidl_size_v1:"24" fidl_alignment_v1:"8"`
-	Result BaseSocketSetSockOptResult `fidl_offset_v1:"0"`
+type datagramSocketWithCtxShutdown2Response struct {
+	_      struct{}                  `fidl:"s" fidl_size_v1:"24" fidl_alignment_v1:"8"`
+	Result BaseSocketShutdown2Result `fidl_offset_v1:"0"`
 }
 
-var _mdatagramSocketWithCtxSetSockOptResponse = _bindings.CreateLazyMarshaler(datagramSocketWithCtxSetSockOptResponse{})
+var _mdatagramSocketWithCtxShutdown2Response = _bindings.CreateLazyMarshaler(datagramSocketWithCtxShutdown2Response{})
 
-func (msg *datagramSocketWithCtxSetSockOptResponse) Marshaler() _bindings.Marshaler {
-	return _mdatagramSocketWithCtxSetSockOptResponse
-}
-
-type datagramSocketWithCtxGetSockOptRequest struct {
-	_       struct{} `fidl:"s" fidl_size_v1:"8" fidl_alignment_v1:"8"`
-	Level   int16    `fidl_offset_v1:"0"`
-	Optname int16    `fidl_offset_v1:"2"`
-}
-
-var _mdatagramSocketWithCtxGetSockOptRequest = _bindings.CreateLazyMarshaler(datagramSocketWithCtxGetSockOptRequest{})
-
-func (msg *datagramSocketWithCtxGetSockOptRequest) Marshaler() _bindings.Marshaler {
-	return _mdatagramSocketWithCtxGetSockOptRequest
-}
-
-type datagramSocketWithCtxGetSockOptResponse struct {
-	_      struct{}                   `fidl:"s" fidl_size_v1:"24" fidl_alignment_v1:"8"`
-	Result BaseSocketGetSockOptResult `fidl_offset_v1:"0"`
-}
-
-var _mdatagramSocketWithCtxGetSockOptResponse = _bindings.CreateLazyMarshaler(datagramSocketWithCtxGetSockOptResponse{})
-
-func (msg *datagramSocketWithCtxGetSockOptResponse) Marshaler() _bindings.Marshaler {
-	return _mdatagramSocketWithCtxGetSockOptResponse
+func (msg *datagramSocketWithCtxShutdown2Response) Marshaler() _bindings.Marshaler {
+	return _mdatagramSocketWithCtxShutdown2Response
 }
 
 type datagramSocketWithCtxSetReuseAddressRequest struct {
@@ -4302,51 +4241,26 @@ func (msg *streamSocketWithCtxGetPeerNameResponse) Marshaler() _bindings.Marshal
 	return _mstreamSocketWithCtxGetPeerNameResponse
 }
 
-type streamSocketWithCtxSetSockOptRequest struct {
-	_       struct{} `fidl:"s" fidl_size_v1:"24" fidl_alignment_v1:"8"`
-	Level   int16    `fidl_offset_v1:"0"`
-	Optname int16    `fidl_offset_v1:"2"`
-	Optval  []uint8  `fidl_offset_v1:"8" fidl_bounds:"900"`
+type streamSocketWithCtxShutdown2Request struct {
+	_    struct{}     `fidl:"s" fidl_size_v1:"8" fidl_alignment_v1:"8"`
+	Mode ShutdownMode `fidl_offset_v1:"0"`
 }
 
-var _mstreamSocketWithCtxSetSockOptRequest = _bindings.CreateLazyMarshaler(streamSocketWithCtxSetSockOptRequest{})
+var _mstreamSocketWithCtxShutdown2Request = _bindings.CreateLazyMarshaler(streamSocketWithCtxShutdown2Request{})
 
-func (msg *streamSocketWithCtxSetSockOptRequest) Marshaler() _bindings.Marshaler {
-	return _mstreamSocketWithCtxSetSockOptRequest
+func (msg *streamSocketWithCtxShutdown2Request) Marshaler() _bindings.Marshaler {
+	return _mstreamSocketWithCtxShutdown2Request
 }
 
-type streamSocketWithCtxSetSockOptResponse struct {
-	_      struct{}                   `fidl:"s" fidl_size_v1:"24" fidl_alignment_v1:"8"`
-	Result BaseSocketSetSockOptResult `fidl_offset_v1:"0"`
+type streamSocketWithCtxShutdown2Response struct {
+	_      struct{}                  `fidl:"s" fidl_size_v1:"24" fidl_alignment_v1:"8"`
+	Result BaseSocketShutdown2Result `fidl_offset_v1:"0"`
 }
 
-var _mstreamSocketWithCtxSetSockOptResponse = _bindings.CreateLazyMarshaler(streamSocketWithCtxSetSockOptResponse{})
+var _mstreamSocketWithCtxShutdown2Response = _bindings.CreateLazyMarshaler(streamSocketWithCtxShutdown2Response{})
 
-func (msg *streamSocketWithCtxSetSockOptResponse) Marshaler() _bindings.Marshaler {
-	return _mstreamSocketWithCtxSetSockOptResponse
-}
-
-type streamSocketWithCtxGetSockOptRequest struct {
-	_       struct{} `fidl:"s" fidl_size_v1:"8" fidl_alignment_v1:"8"`
-	Level   int16    `fidl_offset_v1:"0"`
-	Optname int16    `fidl_offset_v1:"2"`
-}
-
-var _mstreamSocketWithCtxGetSockOptRequest = _bindings.CreateLazyMarshaler(streamSocketWithCtxGetSockOptRequest{})
-
-func (msg *streamSocketWithCtxGetSockOptRequest) Marshaler() _bindings.Marshaler {
-	return _mstreamSocketWithCtxGetSockOptRequest
-}
-
-type streamSocketWithCtxGetSockOptResponse struct {
-	_      struct{}                   `fidl:"s" fidl_size_v1:"24" fidl_alignment_v1:"8"`
-	Result BaseSocketGetSockOptResult `fidl_offset_v1:"0"`
-}
-
-var _mstreamSocketWithCtxGetSockOptResponse = _bindings.CreateLazyMarshaler(streamSocketWithCtxGetSockOptResponse{})
-
-func (msg *streamSocketWithCtxGetSockOptResponse) Marshaler() _bindings.Marshaler {
-	return _mstreamSocketWithCtxGetSockOptResponse
+func (msg *streamSocketWithCtxShutdown2Response) Marshaler() _bindings.Marshaler {
+	return _mstreamSocketWithCtxShutdown2Response
 }
 
 type streamSocketWithCtxSetReuseAddressRequest struct {
@@ -6151,23 +6065,23 @@ func BaseSocketGetPeerNameResultWithErr(err fuchsiaposix.Errno) BaseSocketGetPee
 	return _u
 }
 
-type I_baseSocketSetSockOptResultTag uint64
+type I_baseSocketShutdown2ResultTag uint64
 
 const (
-	BaseSocketSetSockOptResultResponse = 1 // 0x00000001
-	BaseSocketSetSockOptResultErr      = 2 // 0x00000002
+	BaseSocketShutdown2ResultResponse = 1 // 0x00000001
+	BaseSocketShutdown2ResultErr      = 2 // 0x00000002
 )
 
-type BaseSocketSetSockOptResult struct {
-	I_baseSocketSetSockOptResultTag `fidl:"x!" fidl_size_v1:"24" fidl_alignment_v1:"8" fidl_resource:"false"`
-	Response                        BaseSocketSetSockOptResponse `fidl_ordinal:"1"`
-	Err                             fuchsiaposix.Errno           `fidl_ordinal:"2"`
+type BaseSocketShutdown2Result struct {
+	I_baseSocketShutdown2ResultTag `fidl:"x!" fidl_size_v1:"24" fidl_alignment_v1:"8" fidl_resource:"false"`
+	Response                       BaseSocketShutdown2Response `fidl_ordinal:"1"`
+	Err                            fuchsiaposix.Errno          `fidl_ordinal:"2"`
 }
 
-func (_m *BaseSocketSetSockOptResult) reset() {
-	switch _m.I_baseSocketSetSockOptResultTag {
+func (_m *BaseSocketShutdown2Result) reset() {
+	switch _m.I_baseSocketShutdown2ResultTag {
 	case 1:
-		var _zeroed BaseSocketSetSockOptResponse
+		var _zeroed BaseSocketShutdown2Response
 		_m.Response = _zeroed
 	case 2:
 		var _zeroed fuchsiaposix.Errno
@@ -6175,90 +6089,34 @@ func (_m *BaseSocketSetSockOptResult) reset() {
 	}
 }
 
-func (_m *BaseSocketSetSockOptResult) Which() I_baseSocketSetSockOptResultTag {
-	return _m.I_baseSocketSetSockOptResultTag
+func (_m *BaseSocketShutdown2Result) Which() I_baseSocketShutdown2ResultTag {
+	return _m.I_baseSocketShutdown2ResultTag
 }
 
-func (_m *BaseSocketSetSockOptResult) Ordinal() uint64 {
-	return uint64(_m.I_baseSocketSetSockOptResultTag)
+func (_m *BaseSocketShutdown2Result) Ordinal() uint64 {
+	return uint64(_m.I_baseSocketShutdown2ResultTag)
 }
 
-func (_m *BaseSocketSetSockOptResult) SetResponse(response BaseSocketSetSockOptResponse) {
+func (_m *BaseSocketShutdown2Result) SetResponse(response BaseSocketShutdown2Response) {
 	_m.reset()
-	_m.I_baseSocketSetSockOptResultTag = BaseSocketSetSockOptResultResponse
+	_m.I_baseSocketShutdown2ResultTag = BaseSocketShutdown2ResultResponse
 	_m.Response = response
 }
 
-func BaseSocketSetSockOptResultWithResponse(response BaseSocketSetSockOptResponse) BaseSocketSetSockOptResult {
-	var _u BaseSocketSetSockOptResult
+func BaseSocketShutdown2ResultWithResponse(response BaseSocketShutdown2Response) BaseSocketShutdown2Result {
+	var _u BaseSocketShutdown2Result
 	_u.SetResponse(response)
 	return _u
 }
 
-func (_m *BaseSocketSetSockOptResult) SetErr(err fuchsiaposix.Errno) {
+func (_m *BaseSocketShutdown2Result) SetErr(err fuchsiaposix.Errno) {
 	_m.reset()
-	_m.I_baseSocketSetSockOptResultTag = BaseSocketSetSockOptResultErr
+	_m.I_baseSocketShutdown2ResultTag = BaseSocketShutdown2ResultErr
 	_m.Err = err
 }
 
-func BaseSocketSetSockOptResultWithErr(err fuchsiaposix.Errno) BaseSocketSetSockOptResult {
-	var _u BaseSocketSetSockOptResult
-	_u.SetErr(err)
-	return _u
-}
-
-type I_baseSocketGetSockOptResultTag uint64
-
-const (
-	BaseSocketGetSockOptResultResponse = 1 // 0x00000001
-	BaseSocketGetSockOptResultErr      = 2 // 0x00000002
-)
-
-type BaseSocketGetSockOptResult struct {
-	I_baseSocketGetSockOptResultTag `fidl:"x!" fidl_size_v1:"24" fidl_alignment_v1:"8" fidl_resource:"false"`
-	Response                        BaseSocketGetSockOptResponse `fidl_ordinal:"1"`
-	Err                             fuchsiaposix.Errno           `fidl_ordinal:"2"`
-}
-
-func (_m *BaseSocketGetSockOptResult) reset() {
-	switch _m.I_baseSocketGetSockOptResultTag {
-	case 1:
-		var _zeroed BaseSocketGetSockOptResponse
-		_m.Response = _zeroed
-	case 2:
-		var _zeroed fuchsiaposix.Errno
-		_m.Err = _zeroed
-	}
-}
-
-func (_m *BaseSocketGetSockOptResult) Which() I_baseSocketGetSockOptResultTag {
-	return _m.I_baseSocketGetSockOptResultTag
-}
-
-func (_m *BaseSocketGetSockOptResult) Ordinal() uint64 {
-	return uint64(_m.I_baseSocketGetSockOptResultTag)
-}
-
-func (_m *BaseSocketGetSockOptResult) SetResponse(response BaseSocketGetSockOptResponse) {
-	_m.reset()
-	_m.I_baseSocketGetSockOptResultTag = BaseSocketGetSockOptResultResponse
-	_m.Response = response
-}
-
-func BaseSocketGetSockOptResultWithResponse(response BaseSocketGetSockOptResponse) BaseSocketGetSockOptResult {
-	var _u BaseSocketGetSockOptResult
-	_u.SetResponse(response)
-	return _u
-}
-
-func (_m *BaseSocketGetSockOptResult) SetErr(err fuchsiaposix.Errno) {
-	_m.reset()
-	_m.I_baseSocketGetSockOptResultTag = BaseSocketGetSockOptResultErr
-	_m.Err = err
-}
-
-func BaseSocketGetSockOptResultWithErr(err fuchsiaposix.Errno) BaseSocketGetSockOptResult {
-	var _u BaseSocketGetSockOptResult
+func BaseSocketShutdown2ResultWithErr(err fuchsiaposix.Errno) BaseSocketShutdown2Result {
+	var _u BaseSocketShutdown2Result
 	_u.SetErr(err)
 	return _u
 }
@@ -12004,8 +11862,7 @@ const (
 	BaseSocketDisconnectOrdinal                 uint64 = 0x20eaedba2e0f70a4
 	BaseSocketGetSockNameOrdinal                uint64 = 0x41a618ef19a91f9d
 	BaseSocketGetPeerNameOrdinal                uint64 = 0x4009d08a4beb5e95
-	BaseSocketSetSockOptOrdinal                 uint64 = 0x93c6f802203e6f1
-	BaseSocketGetSockOptOrdinal                 uint64 = 0x6dfaf70f0ed40544
+	BaseSocketShutdown2Ordinal                  uint64 = 0x57d3458f9754763b
 	BaseSocketSetReuseAddressOrdinal            uint64 = 0x1fd74ee8b9a4a876
 	BaseSocketGetReuseAddressOrdinal            uint64 = 0x67b7206b8d1bc0a5
 	BaseSocketGetErrorOrdinal                   uint64 = 0x5aad39b33e5f6ebb
@@ -12231,26 +12088,13 @@ func (p *BaseSocketWithCtxInterface) GetPeerName(ctx_ _bindings.Context) (BaseSo
 	return resp_.Result, err_
 }
 
-// Sets the value of a socket option.
-func (p *BaseSocketWithCtxInterface) SetSockOpt(ctx_ _bindings.Context, level int16, optname int16, optval []uint8) (BaseSocketSetSockOptResult, error) {
-	req_ := &baseSocketWithCtxSetSockOptRequest{
-		Level:   level,
-		Optname: optname,
-		Optval:  optval,
+// Shuts down part of the socket.
+func (p *BaseSocketWithCtxInterface) Shutdown2(ctx_ _bindings.Context, mode ShutdownMode) (BaseSocketShutdown2Result, error) {
+	req_ := &baseSocketWithCtxShutdown2Request{
+		Mode: mode,
 	}
-	resp_ := &baseSocketWithCtxSetSockOptResponse{}
-	err_ := ((*_bindings.ChannelProxy)(p)).Call(BaseSocketSetSockOptOrdinal, req_, resp_)
-	return resp_.Result, err_
-}
-
-// Retrieves the value of a socket option.
-func (p *BaseSocketWithCtxInterface) GetSockOpt(ctx_ _bindings.Context, level int16, optname int16) (BaseSocketGetSockOptResult, error) {
-	req_ := &baseSocketWithCtxGetSockOptRequest{
-		Level:   level,
-		Optname: optname,
-	}
-	resp_ := &baseSocketWithCtxGetSockOptResponse{}
-	err_ := ((*_bindings.ChannelProxy)(p)).Call(BaseSocketGetSockOptOrdinal, req_, resp_)
+	resp_ := &baseSocketWithCtxShutdown2Response{}
+	err_ := ((*_bindings.ChannelProxy)(p)).Call(BaseSocketShutdown2Ordinal, req_, resp_)
 	return resp_.Result, err_
 }
 
@@ -12829,10 +12673,8 @@ type BaseSocketWithCtx interface {
 	GetSockName(ctx_ _bindings.Context) (BaseSocketGetSockNameResult, error)
 	// Retrieves the remote socket address.
 	GetPeerName(ctx_ _bindings.Context) (BaseSocketGetPeerNameResult, error)
-	// Sets the value of a socket option.
-	SetSockOpt(ctx_ _bindings.Context, level int16, optname int16, optval []uint8) (BaseSocketSetSockOptResult, error)
-	// Retrieves the value of a socket option.
-	GetSockOpt(ctx_ _bindings.Context, level int16, optname int16) (BaseSocketGetSockOptResult, error)
+	// Shuts down part of the socket.
+	Shutdown2(ctx_ _bindings.Context, mode ShutdownMode) (BaseSocketShutdown2Result, error)
 	// Set `SOL_SOCKET` -> `SO_REUSEADDR`.
 	SetReuseAddress(ctx_ _bindings.Context, value bool) (BaseSocketSetReuseAddressResult, error)
 	// Get `SOL_SOCKET` -> `SO_REUSEADDR`.
@@ -13071,8 +12913,8 @@ func (s_ *BaseSocketWithCtxStub) Dispatch(args_ _bindings.DispatchArgs) (_bindin
 		out_ := baseSocketWithCtxGetPeerNameResponse{}
 		out_.Result = result
 		return &out_, true, err_
-	case BaseSocketSetSockOptOrdinal:
-		in_ := baseSocketWithCtxSetSockOptRequest{}
+	case BaseSocketShutdown2Ordinal:
+		in_ := baseSocketWithCtxShutdown2Request{}
 		marshalerCtx, ok := _bindings.GetMarshalerContext(args_.Ctx)
 		if !ok {
 			return nil, false, _bindings.ErrMissingMarshalerContext
@@ -13080,21 +12922,8 @@ func (s_ *BaseSocketWithCtxStub) Dispatch(args_ _bindings.DispatchArgs) (_bindin
 		if _, _, err_ := _bindings.UnmarshalWithContext2(marshalerCtx, args_.Bytes, args_.HandleInfos, &in_); err_ != nil {
 			return nil, false, err_
 		}
-		result, err_ := s_.Impl.SetSockOpt(args_.Ctx, in_.Level, in_.Optname, in_.Optval)
-		out_ := baseSocketWithCtxSetSockOptResponse{}
-		out_.Result = result
-		return &out_, true, err_
-	case BaseSocketGetSockOptOrdinal:
-		in_ := baseSocketWithCtxGetSockOptRequest{}
-		marshalerCtx, ok := _bindings.GetMarshalerContext(args_.Ctx)
-		if !ok {
-			return nil, false, _bindings.ErrMissingMarshalerContext
-		}
-		if _, _, err_ := _bindings.UnmarshalWithContext2(marshalerCtx, args_.Bytes, args_.HandleInfos, &in_); err_ != nil {
-			return nil, false, err_
-		}
-		result, err_ := s_.Impl.GetSockOpt(args_.Ctx, in_.Level, in_.Optname)
-		out_ := baseSocketWithCtxGetSockOptResponse{}
+		result, err_ := s_.Impl.Shutdown2(args_.Ctx, in_.Mode)
+		out_ := baseSocketWithCtxShutdown2Response{}
 		out_.Result = result
 		return &out_, true, err_
 	case BaseSocketSetReuseAddressOrdinal:
@@ -13620,8 +13449,7 @@ const (
 	DatagramSocketDisconnectOrdinal                 uint64 = 0x20eaedba2e0f70a4
 	DatagramSocketGetSockNameOrdinal                uint64 = 0x41a618ef19a91f9d
 	DatagramSocketGetPeerNameOrdinal                uint64 = 0x4009d08a4beb5e95
-	DatagramSocketSetSockOptOrdinal                 uint64 = 0x93c6f802203e6f1
-	DatagramSocketGetSockOptOrdinal                 uint64 = 0x6dfaf70f0ed40544
+	DatagramSocketShutdown2Ordinal                  uint64 = 0x57d3458f9754763b
 	DatagramSocketSetReuseAddressOrdinal            uint64 = 0x1fd74ee8b9a4a876
 	DatagramSocketGetReuseAddressOrdinal            uint64 = 0x67b7206b8d1bc0a5
 	DatagramSocketGetErrorOrdinal                   uint64 = 0x5aad39b33e5f6ebb
@@ -13851,26 +13679,13 @@ func (p *DatagramSocketWithCtxInterface) GetPeerName(ctx_ _bindings.Context) (Ba
 	return resp_.Result, err_
 }
 
-// Sets the value of a socket option.
-func (p *DatagramSocketWithCtxInterface) SetSockOpt(ctx_ _bindings.Context, level int16, optname int16, optval []uint8) (BaseSocketSetSockOptResult, error) {
-	req_ := &datagramSocketWithCtxSetSockOptRequest{
-		Level:   level,
-		Optname: optname,
-		Optval:  optval,
+// Shuts down part of the socket.
+func (p *DatagramSocketWithCtxInterface) Shutdown2(ctx_ _bindings.Context, mode ShutdownMode) (BaseSocketShutdown2Result, error) {
+	req_ := &datagramSocketWithCtxShutdown2Request{
+		Mode: mode,
 	}
-	resp_ := &datagramSocketWithCtxSetSockOptResponse{}
-	err_ := ((*_bindings.ChannelProxy)(p)).Call(DatagramSocketSetSockOptOrdinal, req_, resp_)
-	return resp_.Result, err_
-}
-
-// Retrieves the value of a socket option.
-func (p *DatagramSocketWithCtxInterface) GetSockOpt(ctx_ _bindings.Context, level int16, optname int16) (BaseSocketGetSockOptResult, error) {
-	req_ := &datagramSocketWithCtxGetSockOptRequest{
-		Level:   level,
-		Optname: optname,
-	}
-	resp_ := &datagramSocketWithCtxGetSockOptResponse{}
-	err_ := ((*_bindings.ChannelProxy)(p)).Call(DatagramSocketGetSockOptOrdinal, req_, resp_)
+	resp_ := &datagramSocketWithCtxShutdown2Response{}
+	err_ := ((*_bindings.ChannelProxy)(p)).Call(DatagramSocketShutdown2Ordinal, req_, resp_)
 	return resp_.Result, err_
 }
 
@@ -14488,10 +14303,8 @@ type DatagramSocketWithCtx interface {
 	GetSockName(ctx_ _bindings.Context) (BaseSocketGetSockNameResult, error)
 	// Retrieves the remote socket address.
 	GetPeerName(ctx_ _bindings.Context) (BaseSocketGetPeerNameResult, error)
-	// Sets the value of a socket option.
-	SetSockOpt(ctx_ _bindings.Context, level int16, optname int16, optval []uint8) (BaseSocketSetSockOptResult, error)
-	// Retrieves the value of a socket option.
-	GetSockOpt(ctx_ _bindings.Context, level int16, optname int16) (BaseSocketGetSockOptResult, error)
+	// Shuts down part of the socket.
+	Shutdown2(ctx_ _bindings.Context, mode ShutdownMode) (BaseSocketShutdown2Result, error)
 	// Set `SOL_SOCKET` -> `SO_REUSEADDR`.
 	SetReuseAddress(ctx_ _bindings.Context, value bool) (BaseSocketSetReuseAddressResult, error)
 	// Get `SOL_SOCKET` -> `SO_REUSEADDR`.
@@ -14738,8 +14551,8 @@ func (s_ *DatagramSocketWithCtxStub) Dispatch(args_ _bindings.DispatchArgs) (_bi
 		out_ := datagramSocketWithCtxGetPeerNameResponse{}
 		out_.Result = result
 		return &out_, true, err_
-	case DatagramSocketSetSockOptOrdinal:
-		in_ := datagramSocketWithCtxSetSockOptRequest{}
+	case DatagramSocketShutdown2Ordinal:
+		in_ := datagramSocketWithCtxShutdown2Request{}
 		marshalerCtx, ok := _bindings.GetMarshalerContext(args_.Ctx)
 		if !ok {
 			return nil, false, _bindings.ErrMissingMarshalerContext
@@ -14747,21 +14560,8 @@ func (s_ *DatagramSocketWithCtxStub) Dispatch(args_ _bindings.DispatchArgs) (_bi
 		if _, _, err_ := _bindings.UnmarshalWithContext2(marshalerCtx, args_.Bytes, args_.HandleInfos, &in_); err_ != nil {
 			return nil, false, err_
 		}
-		result, err_ := s_.Impl.SetSockOpt(args_.Ctx, in_.Level, in_.Optname, in_.Optval)
-		out_ := datagramSocketWithCtxSetSockOptResponse{}
-		out_.Result = result
-		return &out_, true, err_
-	case DatagramSocketGetSockOptOrdinal:
-		in_ := datagramSocketWithCtxGetSockOptRequest{}
-		marshalerCtx, ok := _bindings.GetMarshalerContext(args_.Ctx)
-		if !ok {
-			return nil, false, _bindings.ErrMissingMarshalerContext
-		}
-		if _, _, err_ := _bindings.UnmarshalWithContext2(marshalerCtx, args_.Bytes, args_.HandleInfos, &in_); err_ != nil {
-			return nil, false, err_
-		}
-		result, err_ := s_.Impl.GetSockOpt(args_.Ctx, in_.Level, in_.Optname)
-		out_ := datagramSocketWithCtxGetSockOptResponse{}
+		result, err_ := s_.Impl.Shutdown2(args_.Ctx, in_.Mode)
+		out_ := datagramSocketWithCtxShutdown2Response{}
 		out_.Result = result
 		return &out_, true, err_
 	case DatagramSocketSetReuseAddressOrdinal:
@@ -15331,8 +15131,7 @@ const (
 	StreamSocketDisconnectOrdinal                 uint64 = 0x20eaedba2e0f70a4
 	StreamSocketGetSockNameOrdinal                uint64 = 0x41a618ef19a91f9d
 	StreamSocketGetPeerNameOrdinal                uint64 = 0x4009d08a4beb5e95
-	StreamSocketSetSockOptOrdinal                 uint64 = 0x93c6f802203e6f1
-	StreamSocketGetSockOptOrdinal                 uint64 = 0x6dfaf70f0ed40544
+	StreamSocketShutdown2Ordinal                  uint64 = 0x57d3458f9754763b
 	StreamSocketSetReuseAddressOrdinal            uint64 = 0x1fd74ee8b9a4a876
 	StreamSocketGetReuseAddressOrdinal            uint64 = 0x67b7206b8d1bc0a5
 	StreamSocketGetErrorOrdinal                   uint64 = 0x5aad39b33e5f6ebb
@@ -15588,26 +15387,13 @@ func (p *StreamSocketWithCtxInterface) GetPeerName(ctx_ _bindings.Context) (Base
 	return resp_.Result, err_
 }
 
-// Sets the value of a socket option.
-func (p *StreamSocketWithCtxInterface) SetSockOpt(ctx_ _bindings.Context, level int16, optname int16, optval []uint8) (BaseSocketSetSockOptResult, error) {
-	req_ := &streamSocketWithCtxSetSockOptRequest{
-		Level:   level,
-		Optname: optname,
-		Optval:  optval,
+// Shuts down part of the socket.
+func (p *StreamSocketWithCtxInterface) Shutdown2(ctx_ _bindings.Context, mode ShutdownMode) (BaseSocketShutdown2Result, error) {
+	req_ := &streamSocketWithCtxShutdown2Request{
+		Mode: mode,
 	}
-	resp_ := &streamSocketWithCtxSetSockOptResponse{}
-	err_ := ((*_bindings.ChannelProxy)(p)).Call(StreamSocketSetSockOptOrdinal, req_, resp_)
-	return resp_.Result, err_
-}
-
-// Retrieves the value of a socket option.
-func (p *StreamSocketWithCtxInterface) GetSockOpt(ctx_ _bindings.Context, level int16, optname int16) (BaseSocketGetSockOptResult, error) {
-	req_ := &streamSocketWithCtxGetSockOptRequest{
-		Level:   level,
-		Optname: optname,
-	}
-	resp_ := &streamSocketWithCtxGetSockOptResponse{}
-	err_ := ((*_bindings.ChannelProxy)(p)).Call(StreamSocketGetSockOptOrdinal, req_, resp_)
+	resp_ := &streamSocketWithCtxShutdown2Response{}
+	err_ := ((*_bindings.ChannelProxy)(p)).Call(StreamSocketShutdown2Ordinal, req_, resp_)
 	return resp_.Result, err_
 }
 
@@ -16454,10 +16240,8 @@ type StreamSocketWithCtx interface {
 	GetSockName(ctx_ _bindings.Context) (BaseSocketGetSockNameResult, error)
 	// Retrieves the remote socket address.
 	GetPeerName(ctx_ _bindings.Context) (BaseSocketGetPeerNameResult, error)
-	// Sets the value of a socket option.
-	SetSockOpt(ctx_ _bindings.Context, level int16, optname int16, optval []uint8) (BaseSocketSetSockOptResult, error)
-	// Retrieves the value of a socket option.
-	GetSockOpt(ctx_ _bindings.Context, level int16, optname int16) (BaseSocketGetSockOptResult, error)
+	// Shuts down part of the socket.
+	Shutdown2(ctx_ _bindings.Context, mode ShutdownMode) (BaseSocketShutdown2Result, error)
 	// Set `SOL_SOCKET` -> `SO_REUSEADDR`.
 	SetReuseAddress(ctx_ _bindings.Context, value bool) (BaseSocketSetReuseAddressResult, error)
 	// Get `SOL_SOCKET` -> `SO_REUSEADDR`.
@@ -16757,8 +16541,8 @@ func (s_ *StreamSocketWithCtxStub) Dispatch(args_ _bindings.DispatchArgs) (_bind
 		out_ := streamSocketWithCtxGetPeerNameResponse{}
 		out_.Result = result
 		return &out_, true, err_
-	case StreamSocketSetSockOptOrdinal:
-		in_ := streamSocketWithCtxSetSockOptRequest{}
+	case StreamSocketShutdown2Ordinal:
+		in_ := streamSocketWithCtxShutdown2Request{}
 		marshalerCtx, ok := _bindings.GetMarshalerContext(args_.Ctx)
 		if !ok {
 			return nil, false, _bindings.ErrMissingMarshalerContext
@@ -16766,21 +16550,8 @@ func (s_ *StreamSocketWithCtxStub) Dispatch(args_ _bindings.DispatchArgs) (_bind
 		if _, _, err_ := _bindings.UnmarshalWithContext2(marshalerCtx, args_.Bytes, args_.HandleInfos, &in_); err_ != nil {
 			return nil, false, err_
 		}
-		result, err_ := s_.Impl.SetSockOpt(args_.Ctx, in_.Level, in_.Optname, in_.Optval)
-		out_ := streamSocketWithCtxSetSockOptResponse{}
-		out_.Result = result
-		return &out_, true, err_
-	case StreamSocketGetSockOptOrdinal:
-		in_ := streamSocketWithCtxGetSockOptRequest{}
-		marshalerCtx, ok := _bindings.GetMarshalerContext(args_.Ctx)
-		if !ok {
-			return nil, false, _bindings.ErrMissingMarshalerContext
-		}
-		if _, _, err_ := _bindings.UnmarshalWithContext2(marshalerCtx, args_.Bytes, args_.HandleInfos, &in_); err_ != nil {
-			return nil, false, err_
-		}
-		result, err_ := s_.Impl.GetSockOpt(args_.Ctx, in_.Level, in_.Optname)
-		out_ := streamSocketWithCtxGetSockOptResponse{}
+		result, err_ := s_.Impl.Shutdown2(args_.Ctx, in_.Mode)
+		out_ := streamSocketWithCtxShutdown2Response{}
 		out_.Result = result
 		return &out_, true, err_
 	case StreamSocketSetReuseAddressOrdinal:
