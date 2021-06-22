@@ -364,7 +364,7 @@ func (s *DatagramSocket) sendMsg(addr *net.SocketAddress, data []byte) (int, err
 	switch result.Which() {
 	case socket.DatagramSocketSendMsgResultErr:
 		return 0, syscall.Errno(result.Err)
-	case socket.DatagramSocketShutdownResultResponse:
+	case socket.DatagramSocketSendMsgResultResponse:
 		return int(result.Response.Len), nil
 	default:
 		panic("unreachable")
