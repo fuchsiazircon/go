@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5a7ce7ed_d548f8a3",
+        "filename": "src/syscall/zx/zxsocket/socket.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 456,
+      "author": {
+        "id": 32184
+      },
+      "writtenOn": "2021-06-22T14:39:31Z",
+      "side": 1,
+      "message": "nit: I think in other places we were logging the unexpected variant here",
+      "revId": "4ddc803f7b6f4135ab5de27f44f261c703c1340b",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    }
+  ]
+}
