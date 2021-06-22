@@ -30,7 +30,6 @@ var vdsoSymbolKeys = []vdsoSymbolKey{
 	{"_zx_channel_call_etc_noretry", 0xc3a3e7d6, &vdso_zx_channel_call_etc_noretry},
 	{"_zx_channel_call_etc_finish", 0xd3cdf704, &vdso_zx_channel_call_etc_finish},
 	{"_zx_channel_call_etc", 0x8639e344, &vdso_zx_channel_call_etc},
-	{"_zx_clock_get", 0x3fb5d7c0, &vdso_zx_clock_get},
 	{"_zx_clock_get_monotonic", 0xb00e6115, &vdso_zx_clock_get_monotonic},
 	{"_zx_clock_get_monotonic_via_kernel", 0x3dc12b54, &vdso_zx_clock_get_monotonic_via_kernel},
 	{"_zx_clock_create", 0x8d73ce14, &vdso_zx_clock_create},
@@ -216,7 +215,6 @@ var vdsoSymbolKeys = []vdsoSymbolKey{
 //go:cgo_import_dynamic vdso_zx_channel_call_etc_noretry zx_channel_call_etc_noretry
 //go:cgo_import_dynamic vdso_zx_channel_call_etc_finish zx_channel_call_etc_finish
 //go:cgo_import_dynamic vdso_zx_channel_call_etc zx_channel_call_etc
-//go:cgo_import_dynamic vdso_zx_clock_get zx_clock_get
 //go:cgo_import_dynamic vdso_zx_clock_get_monotonic zx_clock_get_monotonic
 //go:cgo_import_dynamic vdso_zx_clock_get_monotonic_via_kernel zx_clock_get_monotonic_via_kernel
 //go:cgo_import_dynamic vdso_zx_clock_create zx_clock_create
@@ -401,7 +399,6 @@ var vdsoSymbolKeys = []vdsoSymbolKey{
 //go:linkname vdso_zx_channel_call_etc_noretry vdso_zx_channel_call_etc_noretry
 //go:linkname vdso_zx_channel_call_etc_finish vdso_zx_channel_call_etc_finish
 //go:linkname vdso_zx_channel_call_etc vdso_zx_channel_call_etc
-//go:linkname vdso_zx_clock_get vdso_zx_clock_get
 //go:linkname vdso_zx_clock_get_monotonic vdso_zx_clock_get_monotonic
 //go:linkname vdso_zx_clock_get_monotonic_via_kernel vdso_zx_clock_get_monotonic_via_kernel
 //go:linkname vdso_zx_clock_create vdso_zx_clock_create
@@ -630,10 +627,6 @@ func vdsoCall_zx_channel_call_etc_finish(deadline int64, args unsafe.Pointer, ac
 //go:noescape
 //go:nosplit
 func vdsoCall_zx_channel_call_etc(handle uint32, options uint32, deadline int64, args unsafe.Pointer, actual_bytes unsafe.Pointer, actual_handles unsafe.Pointer) int32
-
-//go:noescape
-//go:nosplit
-func vdsoCall_zx_clock_get(clock_id uint32, out unsafe.Pointer) int32
 
 //go:noescape
 //go:nosplit
@@ -1323,7 +1316,6 @@ var (
 	vdso_zx_channel_call_etc_noretry            uintptr
 	vdso_zx_channel_call_etc_finish             uintptr
 	vdso_zx_channel_call_etc                    uintptr
-	vdso_zx_clock_get                           uintptr
 	vdso_zx_clock_get_monotonic                 uintptr
 	vdso_zx_clock_get_monotonic_via_kernel      uintptr
 	vdso_zx_clock_create                        uintptr

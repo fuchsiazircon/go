@@ -245,8 +245,7 @@ func (msg *DirectoryRename2Response) Marshaler() _bindings.Marshaler {
 	return _mDirectoryRename2Response
 }
 
-// The default protocol, interface information must be acquired some
-// other way.
+// A [`NodeInfo`] variant.
 type Service struct {
 	_ struct{} `fidl:"s" fidl_size_v1:"1" fidl_alignment_v1:"1"`
 }
@@ -257,7 +256,7 @@ func (msg *Service) Marshaler() _bindings.Marshaler {
 	return _mService
 }
 
-// The object may be cast to interface 'File'.
+// A [`NodeInfo`] variant.
 type FileObject struct {
 	_ struct{} `fidl:"s" fidl_size_v1:"8" fidl_alignment_v1:"4"`
 	// An optional event which transmits information about an object's readability
@@ -279,7 +278,7 @@ func (msg *FileObject) Marshaler() _bindings.Marshaler {
 	return _mFileObject
 }
 
-// The object may be cast to interface 'Directory'.
+// A [`NodeInfo`] variant.
 type DirectoryObject struct {
 	_ struct{} `fidl:"s" fidl_size_v1:"1" fidl_alignment_v1:"1"`
 }
@@ -290,7 +289,7 @@ func (msg *DirectoryObject) Marshaler() _bindings.Marshaler {
 	return _mDirectoryObject
 }
 
-// The object is accompanied by a pipe.
+// A [`NodeInfo`] variant.
 type Pipe struct {
 	_      struct{}   `fidl:"s" fidl_size_v1:"4" fidl_alignment_v1:"4"`
 	Socket _zx.Socket `fidl_offset_v1:"0" fidl_handle_subtype:"14" fidl_handle_rights:"2147483648" fidl_bounds:"0"`
@@ -302,10 +301,7 @@ func (msg *Pipe) Marshaler() _bindings.Marshaler {
 	return _mPipe
 }
 
-// The object is a file which is represented as an immutable VMO.
-// Although a VMO is returned as a part of this structure, this underlying object
-// may represent multiple Vmofiles. To identify the logical portion of the VMO
-// that represents the single file, an offset and length parameter are also supplied.
+// A [`NodeInfo`] variant.
 type Vmofile struct {
 	_ struct{} `fidl:"s" fidl_size_v1:"24" fidl_alignment_v1:"8"`
 	// The VMO which backs this file.
@@ -322,7 +318,7 @@ func (msg *Vmofile) Marshaler() _bindings.Marshaler {
 	return _mVmofile
 }
 
-// The object may be cast to interface 'Device'.
+// A [`NodeInfo`] variant.
 type Device struct {
 	_ struct{} `fidl:"s" fidl_size_v1:"4" fidl_alignment_v1:"4"`
 	// An optional event which transmits information about a device's state.
@@ -337,7 +333,7 @@ func (msg *Device) Marshaler() _bindings.Marshaler {
 	return _mDevice
 }
 
-// The object may be cast to interface 'Tty'
+// A [`NodeInfo`] variant.
 type Tty struct {
 	_     struct{}   `fidl:"s" fidl_size_v1:"4" fidl_alignment_v1:"4"`
 	Event _zx.Handle `fidl_offset_v1:"0" fidl_handle_subtype:"16" fidl_handle_rights:"2147483648" fidl_bounds:"1"`
@@ -349,7 +345,7 @@ func (msg *Tty) Marshaler() _bindings.Marshaler {
 	return _mTty
 }
 
-// The object may be cast to interface [`fuchsia.posix.socket.DatagramSocket`].
+// A [`NodeInfo`] variant.
 type DatagramSocket struct {
 	_ struct{} `fidl:"s" fidl_size_v1:"4" fidl_alignment_v1:"4"`
 	// See [`fuchsia.posix.socket.DatagramSocket`] for details.
@@ -362,7 +358,7 @@ func (msg *DatagramSocket) Marshaler() _bindings.Marshaler {
 	return _mDatagramSocket
 }
 
-// The object may be cast to interface [`fuchsia.posix.socket.StreamSocket`].
+// A [`NodeInfo`] variant.
 type StreamSocket struct {
 	_      struct{}   `fidl:"s" fidl_size_v1:"4" fidl_alignment_v1:"4"`
 	Socket _zx.Socket `fidl_offset_v1:"0" fidl_handle_subtype:"14" fidl_handle_rights:"2147483648" fidl_bounds:"0"`
@@ -1872,21 +1868,26 @@ const (
 	NodeInfoStreamSocket   = 10 // 0x0000000a
 )
 
-// Describes how the connection to an should be handled, as well as
-// how to interpret the optional handle.
+// Connection information.
 //
-// Refer to `Node.Describe()` and `Node.OnOpen()` for usage.
+// Refer to [`Node.Describe`] and [`Node.OnOpen`] for usage.
 type NodeInfo struct {
-	I_nodeInfoTag  `fidl:"x!" fidl_size_v1:"24" fidl_alignment_v1:"8" fidl_resource:"true"`
-	Service        Service         `fidl_ordinal:"1"`
-	File           FileObject      `fidl_ordinal:"2"`
-	Directory      DirectoryObject `fidl_ordinal:"3"`
-	Pipe           Pipe            `fidl_ordinal:"4"`
-	Vmofile        Vmofile         `fidl_ordinal:"5"`
-	Device         Device          `fidl_ordinal:"6"`
-	Tty            Tty             `fidl_ordinal:"7"`
-	DatagramSocket DatagramSocket  `fidl_ordinal:"9"`
-	StreamSocket   StreamSocket    `fidl_ordinal:"10"`
+	I_nodeInfoTag `fidl:"x!" fidl_size_v1:"24" fidl_alignment_v1:"8" fidl_resource:"true"`
+	// No protocol information was supplied by the connection.
+	Service Service `fidl_ordinal:"1"`
+	// The connection composes [`File`].
+	File FileObject `fidl_ordinal:"2"`
+	// The connection composes [`Directory`].
+	Directory DirectoryObject `fidl_ordinal:"3"`
+	Pipe      Pipe            `fidl_ordinal:"4"`
+	// The connection composes [`File`]. Its implementation is backed by a VMO.
+	Vmofile Vmofile `fidl_ordinal:"5"`
+	Device  Device  `fidl_ordinal:"6"`
+	Tty     Tty     `fidl_ordinal:"7"`
+	// The connection composes [`fuchsia.posix.socket/DatagramSocket`].
+	DatagramSocket DatagramSocket `fidl_ordinal:"9"`
+	// The connection composes [`fuchsia.posix.socket/StreamSocket`].
+	StreamSocket StreamSocket `fidl_ordinal:"10"`
 }
 
 func (_m *NodeInfo) reset() {
