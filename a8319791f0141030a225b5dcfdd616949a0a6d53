@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "81aa1c0d_19e07db9",
+        "filename": "regen-api",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 32184
+      },
+      "writtenOn": "2021-06-22T15:55:41Z",
+      "side": 1,
+      "message": "copyright",
+      "revId": "a8319791f0141030a225b5dcfdd616949a0a6d53",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    }
+  ]
+}
