@@ -16,6 +16,24 @@
       "message": "nit: I think in other places we were logging the unexpected variant here",
       "revId": "4ddc803f7b6f4135ab5de27f44f261c703c1340b",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0d7d2b15_16070776",
+        "filename": "src/syscall/zx/zxsocket/socket.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 456,
+      "author": {
+        "id": 30935
+      },
+      "writtenOn": "2021-06-22T15:21:21Z",
+      "side": 1,
+      "message": "Yeah but not in this file and I think we can\u0027t use the fmt package here.",
+      "parentUuid": "5a7ce7ed_d548f8a3",
+      "revId": "4ddc803f7b6f4135ab5de27f44f261c703c1340b",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
     }
   ]
 }
