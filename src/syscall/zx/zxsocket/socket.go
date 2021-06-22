@@ -4,6 +4,7 @@
 
 // Go's distribution tools attempt to compile everything; this file
 // depends on zxwait, which doesn't compile in not-Fuchsia.
+//go:build fuchsia
 // +build fuchsia
 
 package zxsocket
@@ -45,7 +46,7 @@ type Socket interface {
 	Connect(net.SocketAddress) error
 	GetPeerName() (net.SocketAddress, error)
 	GetSockName() (net.SocketAddress, error)
-	SetSockOpt(level int16, optname int16, optval []uint8) error
+	SetKeepAlive(bool) error
 }
 
 // NewSocket creates a new Socket.
@@ -197,15 +198,15 @@ func getSockName(client socket.BaseSocketWithCtx) (net.SocketAddress, error) {
 	}
 }
 
-func setSockOpt(client socket.BaseSocketWithCtx, level int16, optname int16, optval []uint8) error {
-	result, err := client.SetSockOpt(context.Background(), level, optname, optval)
+func setKeepAlive(client socket.BaseSocketWithCtx, keepalive bool) error {
+	result, err := client.SetKeepAlive(context.Background(), keepalive)
 	if err != nil {
 		return err
 	}
 	switch result.Which() {
-	case socket.BaseSocketSetSockOptResultErr:
+	case socket.BaseSocketSetKeepAliveResultErr:
 		return syscall.Errno(result.Err)
-	case socket.BaseSocketSetSockOptResultResponse:
+	case socket.BaseSocketSetKeepAliveResultResponse:
 		return nil
 	default:
 		panic("unreachable")
@@ -308,9 +309,9 @@ func (s *DatagramSocket) GetSockName() (net.SocketAddress, error) {
 	return getSockName(&s.client)
 }
 
-// SetSockOpt implements Socket.
-func (s *DatagramSocket) SetSockOpt(level int16, optname int16, optval []uint8) error {
-	return setSockOpt(&s.client, level, optname, optval)
+// SetKeepAlive implements Socket.
+func (s *DatagramSocket) SetKeepAlive(keepalive bool) error {
+	return setKeepAlive(&s.client, keepalive)
 }
 
 func (s *DatagramSocket) recvMsg(dataLen uint32) (net.SocketAddress, []byte, error) {
@@ -435,9 +436,56 @@ func (s *StreamSocket) GetSockName() (net.SocketAddress, error) {
 	return getSockName(&s.client)
 }
 
-// SetSockOpt implements Socket.
-func (s *StreamSocket) SetSockOpt(level int16, optname int16, optval []uint8) error {
-	return setSockOpt(&s.client, level, optname, optval)
+// SetKeepAlive implements Socket.
+func (s *StreamSocket) SetKeepAlive(keepalive bool) error {
+	return setKeepAlive(&s.client, keepalive)
+}
+
+// SetNoDelay sets the SOL_TCP, TCP_NODELAY socket option.
+func (s *StreamSocket) SetNoDelay(noDelay bool) error {
+	result, err := s.client.SetTcpNoDelay(context.Background(), noDelay)
+	if err != nil {
+		return err
+	}
+	switch result.Which() {
+	case socket.StreamSocketSetTcpNoDelayResultErr:
+		return syscall.Errno(result.Err)
+	case socket.StreamSocketSetTcpNoDelayResultResponse:
+		return nil
+	default:
+		panic("unreachable")
+	}
+}
+
+// SetKeepAlivePeriod sets the SOL_TCP, {TCP_KEEPINTVL,TCP_KEEPIDLE} socket options.
+func (s *StreamSocket) SetKeepAlivePeriod(seconds uint32) error {
+	{
+		result, err := s.client.SetTcpKeepAliveInterval(context.Background(), seconds)
+		if err != nil {
+			return err
+		}
+		switch result.Which() {
+		case socket.StreamSocketSetTcpKeepAliveIntervalResultErr:
+			return syscall.Errno(result.Err)
+		case socket.StreamSocketSetTcpKeepAliveIntervalResultResponse:
+		default:
+			panic("unreachable")
+		}
+	}
+	{
+		result, err := s.client.SetTcpKeepAliveIdle(context.Background(), seconds)
+		if err != nil {
+			return err
+		}
+		switch result.Which() {
+		case socket.StreamSocketSetTcpKeepAliveIdleResultErr:
+			return syscall.Errno(result.Err)
+		case socket.StreamSocketSetTcpKeepAliveIdleResultResponse:
+		default:
+			panic("unreachable")
+		}
+	}
+	return nil
 }
 
 // Accept accepts an incoming connection.

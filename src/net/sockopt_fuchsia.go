@@ -31,11 +31,7 @@ func setWriteBuffer(fd *netFD, bytes int) error {
 }
 
 func setKeepAlive(fd *netFD, keepalive bool) error {
-	b := make([]byte, 4)
-	if keepalive {
-		b[0] = 1
-	}
-	err := fd.sock.SetSockOpt(syscall.SOL_SOCKET, syscall.SO_KEEPALIVE, b)
+	err := fd.sock.SetKeepAlive(keepalive)
 	runtime.KeepAlive(fd)
 	return os.NewSyscallError("setsockopt", err)
 }
