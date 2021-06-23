@@ -2231,6 +2231,10 @@ pkg syscall/zx/io, const OpenFlagNotDirectory = 33554432
 pkg syscall/zx/io, const OpenFlagNotDirectory uint32
 pkg syscall/zx/io, const OpenFlagPosix = 16777216
 pkg syscall/zx/io, const OpenFlagPosix uint32
+pkg syscall/zx/io, const OpenFlagPosixWritable = 134217728
+pkg syscall/zx/io, const OpenFlagPosixWritable uint32
+pkg syscall/zx/io, const OpenFlagPosixExecutable = 268435456
+pkg syscall/zx/io, const OpenFlagPosixExecutable uint32
 pkg syscall/zx/io, const OpenFlagTruncate = 262144
 pkg syscall/zx/io, const OpenFlagTruncate uint32
 pkg syscall/zx/io, const OpenFlagsAllowedWithNodeReference = 46661632

@@ -66,24 +66,44 @@ const (
 	// Requests that an "OnOpen" event is sent to the interface request.
 	// The event will contain a non-null NodeInfo if the open/clone is successful.
 	OpenFlagDescribe uint32 = 8388608
-	// Specify this flag to request POSIX-compatibility. Currently, it affects permission handling.
-	// During Open:
+	// Specify this flag to request POSIX-compatibility with respect to execute and write permissions.
+	// This flag implies OPEN_FLAG_POSIX_WRITABLE and OPEN_FLAG_POSIX_EXECUTABLE.
+	//
+	// Use of this flag is being deprecated, and should be replaced with a combination of
+	// OPEN_FLAG_POSIX_WRITABLE and/or OPEN_FLAG_POSIX_EXECUTABLE.
+	OpenFlagPosix uint32 = 16777216
+	// Specify this flag to request POSIX-compatibility with respect to write permission handling.
+	// Currently, it affects permission handling specifically during Open:
 	// - If the target path is a directory, the rights on the new connection expand to include
 	//   `OPEN_RIGHT_WRITABLE` if and only if the current connection and all intermediate mount points
-	//   are writable, and to include `OPEN_RIGHT_EXECUTABLE` if and only if the current connection and
-	//   all intermediate mount points are executable.
+	//   are writable.
 	// - Otherwise, this flag is ignored. It is an access denied error to request more rights
 	//   than those on the current connection, or any intermediate mount points.
 	//
-	// If the posix compatibility flag is not specified, opening always uses the requested rights,
-	// failing the operation with access denied error if requested rights exceeds the rights attached
-	// to the current connection.
+	// If this flag is omitted, opening always uses the requested rights, failing the operation with
+	// access denied error if requested rights exceeds the rights attached to the current connection.
 	//
 	// If the requesting connection is read-only and the requested rights are read-only, the flag
 	// may be ignored by the server, and is not forwarded downstream. This is an implementation detail,
 	// necessary to enforce hierarchical permissions across mount points, and should have no effect
 	// on the expected behavior for clients.
-	OpenFlagPosix uint32 = 16777216
+	OpenFlagPosixWritable uint32 = 134217728
+	// Specify this flag to request POSIX-compatibility with respect to execute permission handling.
+	// Currently, it affects permission handling specifically during Open:
+	// - If the target path is a directory, the rights on the new connection expand to include
+	//   `OPEN_RIGHT_EXECUTABLE` if and only if the current connection and all intermediate mount
+	//   points are executable.
+	// - Otherwise, this flag is ignored. It is an access denied error to request more rights
+	//   than those on the current connection, or any intermediate mount points.
+	//
+	// If this flag is omitted, opening always uses the requested rights, failing the operation with
+	// access denied error if requested rights exceeds the rights attached to the current connection.
+	//
+	// If the requesting connection is read-only and the requested rights are read-only, the flag
+	// may be ignored by the server, and is not forwarded downstream. This is an implementation detail,
+	// necessary to enforce hierarchical permissions across mount points, and should have no effect
+	// on the expected behavior for clients.
+	OpenFlagPosixExecutable uint32 = 268435456
 	// Assert that the object to be opened is not a directory.
 	// Return an error if the target object is a directory.
 	OpenFlagNotDirectory uint32 = 33554432
@@ -245,8 +265,7 @@ func (msg *DirectoryRename2Response) Marshaler() _bindings.Marshaler {
 	return _mDirectoryRename2Response
 }
 
-// The default protocol, interface information must be acquired some
-// other way.
+// A [`NodeInfo`] variant.
 type Service struct {
 	_ struct{} `fidl:"s" fidl_size_v1:"1" fidl_alignment_v1:"1"`
 }
@@ -257,7 +276,7 @@ func (msg *Service) Marshaler() _bindings.Marshaler {
 	return _mService
 }
 
-// The object may be cast to interface 'File'.
+// A [`NodeInfo`] variant.
 type FileObject struct {
 	_ struct{} `fidl:"s" fidl_size_v1:"8" fidl_alignment_v1:"4"`
 	// An optional event which transmits information about an object's readability
@@ -279,7 +298,7 @@ func (msg *FileObject) Marshaler() _bindings.Marshaler {
 	return _mFileObject
 }
 
-// The object may be cast to interface 'Directory'.
+// A [`NodeInfo`] variant.
 type DirectoryObject struct {
 	_ struct{} `fidl:"s" fidl_size_v1:"1" fidl_alignment_v1:"1"`
 }
@@ -290,7 +309,7 @@ func (msg *DirectoryObject) Marshaler() _bindings.Marshaler {
 	return _mDirectoryObject
 }
 
-// The object is accompanied by a pipe.
+// A [`NodeInfo`] variant.
 type Pipe struct {
 	_      struct{}   `fidl:"s" fidl_size_v1:"4" fidl_alignment_v1:"4"`
 	Socket _zx.Socket `fidl_offset_v1:"0" fidl_handle_subtype:"14" fidl_handle_rights:"2147483648" fidl_bounds:"0"`
@@ -302,10 +321,7 @@ func (msg *Pipe) Marshaler() _bindings.Marshaler {
 	return _mPipe
 }
 
-// The object is a file which is represented as an immutable VMO.
-// Although a VMO is returned as a part of this structure, this underlying object
-// may represent multiple Vmofiles. To identify the logical portion of the VMO
-// that represents the single file, an offset and length parameter are also supplied.
+// A [`NodeInfo`] variant.
 type Vmofile struct {
 	_ struct{} `fidl:"s" fidl_size_v1:"24" fidl_alignment_v1:"8"`
 	// The VMO which backs this file.
@@ -322,7 +338,7 @@ func (msg *Vmofile) Marshaler() _bindings.Marshaler {
 	return _mVmofile
 }
 
-// The object may be cast to interface 'Device'.
+// A [`NodeInfo`] variant.
 type Device struct {
 	_ struct{} `fidl:"s" fidl_size_v1:"4" fidl_alignment_v1:"4"`
 	// An optional event which transmits information about a device's state.
@@ -337,7 +353,7 @@ func (msg *Device) Marshaler() _bindings.Marshaler {
 	return _mDevice
 }
 
-// The object may be cast to interface 'Tty'
+// A [`NodeInfo`] variant.
 type Tty struct {
 	_     struct{}   `fidl:"s" fidl_size_v1:"4" fidl_alignment_v1:"4"`
 	Event _zx.Handle `fidl_offset_v1:"0" fidl_handle_subtype:"16" fidl_handle_rights:"2147483648" fidl_bounds:"1"`
@@ -349,7 +365,7 @@ func (msg *Tty) Marshaler() _bindings.Marshaler {
 	return _mTty
 }
 
-// The object may be cast to interface [`fuchsia.posix.socket.DatagramSocket`].
+// A [`NodeInfo`] variant.
 type DatagramSocket struct {
 	_ struct{} `fidl:"s" fidl_size_v1:"4" fidl_alignment_v1:"4"`
 	// See [`fuchsia.posix.socket.DatagramSocket`] for details.
@@ -362,7 +378,7 @@ func (msg *DatagramSocket) Marshaler() _bindings.Marshaler {
 	return _mDatagramSocket
 }
 
-// The object may be cast to interface [`fuchsia.posix.socket.StreamSocket`].
+// A [`NodeInfo`] variant.
 type StreamSocket struct {
 	_      struct{}   `fidl:"s" fidl_size_v1:"4" fidl_alignment_v1:"4"`
 	Socket _zx.Socket `fidl_offset_v1:"0" fidl_handle_subtype:"14" fidl_handle_rights:"2147483648" fidl_bounds:"0"`
@@ -1872,21 +1888,26 @@ const (
 	NodeInfoStreamSocket   = 10 // 0x0000000a
 )
 
-// Describes how the connection to an should be handled, as well as
-// how to interpret the optional handle.
+// Connection information.
 //
-// Refer to `Node.Describe()` and `Node.OnOpen()` for usage.
+// Refer to [`Node.Describe`] and [`Node.OnOpen`] for usage.
 type NodeInfo struct {
-	I_nodeInfoTag  `fidl:"x!" fidl_size_v1:"24" fidl_alignment_v1:"8" fidl_resource:"true"`
-	Service        Service         `fidl_ordinal:"1"`
-	File           FileObject      `fidl_ordinal:"2"`
-	Directory      DirectoryObject `fidl_ordinal:"3"`
-	Pipe           Pipe            `fidl_ordinal:"4"`
-	Vmofile        Vmofile         `fidl_ordinal:"5"`
-	Device         Device          `fidl_ordinal:"6"`
-	Tty            Tty             `fidl_ordinal:"7"`
-	DatagramSocket DatagramSocket  `fidl_ordinal:"9"`
-	StreamSocket   StreamSocket    `fidl_ordinal:"10"`
+	I_nodeInfoTag `fidl:"x!" fidl_size_v1:"24" fidl_alignment_v1:"8" fidl_resource:"true"`
+	// No protocol information was supplied by the connection.
+	Service Service `fidl_ordinal:"1"`
+	// The connection composes [`File`].
+	File FileObject `fidl_ordinal:"2"`
+	// The connection composes [`Directory`].
+	Directory DirectoryObject `fidl_ordinal:"3"`
+	Pipe      Pipe            `fidl_ordinal:"4"`
+	// The connection composes [`File`]. Its implementation is backed by a VMO.
+	Vmofile Vmofile `fidl_ordinal:"5"`
+	Device  Device  `fidl_ordinal:"6"`
+	Tty     Tty     `fidl_ordinal:"7"`
+	// The connection composes [`fuchsia.posix.socket/DatagramSocket`].
+	DatagramSocket DatagramSocket `fidl_ordinal:"9"`
+	// The connection composes [`fuchsia.posix.socket/StreamSocket`].
+	StreamSocket StreamSocket `fidl_ordinal:"10"`
 }
 
 func (_m *NodeInfo) reset() {
