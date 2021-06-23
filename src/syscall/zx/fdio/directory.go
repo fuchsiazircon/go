@@ -76,7 +76,7 @@ func (d *Directory) openParent(pathname string) (FDIO, string, error) {
 	dirpath, name := pathSplit(pathname)
 	parent, err := d.Open(
 		pathDir(dirpath),
-		io.OpenRightReadable|io.OpenFlagDirectory|io.OpenFlagPosix,
+		io.OpenRightReadable|io.OpenFlagDirectory|io.OpenFlagPosixWritable|io.OpenFlagPosixExecutable,
 		S_IFDIR)
 	if err != nil {
 		return nil, "", err
