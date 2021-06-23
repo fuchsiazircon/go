@@ -66,24 +66,44 @@ const (
 	// Requests that an "OnOpen" event is sent to the interface request.
 	// The event will contain a non-null NodeInfo if the open/clone is successful.
 	OpenFlagDescribe uint32 = 8388608
-	// Specify this flag to request POSIX-compatibility. Currently, it affects permission handling.
-	// During Open:
+	// Specify this flag to request POSIX-compatibility with respect to execute and write permissions.
+	// This flag implies OPEN_FLAG_POSIX_WRITABLE and OPEN_FLAG_POSIX_EXECUTABLE.
+	//
+	// Use of this flag is being deprecated, and should be replaced with a combination of
+	// OPEN_FLAG_POSIX_WRITABLE and/or OPEN_FLAG_POSIX_EXECUTABLE.
+	OpenFlagPosix uint32 = 16777216
+	// Specify this flag to request POSIX-compatibility with respect to write permission handling.
+	// Currently, it affects permission handling specifically during Open:
 	// - If the target path is a directory, the rights on the new connection expand to include
 	//   `OPEN_RIGHT_WRITABLE` if and only if the current connection and all intermediate mount points
-	//   are writable, and to include `OPEN_RIGHT_EXECUTABLE` if and only if the current connection and
-	//   all intermediate mount points are executable.
+	//   are writable.
 	// - Otherwise, this flag is ignored. It is an access denied error to request more rights
 	//   than those on the current connection, or any intermediate mount points.
 	//
-	// If the posix compatibility flag is not specified, opening always uses the requested rights,
-	// failing the operation with access denied error if requested rights exceeds the rights attached
-	// to the current connection.
+	// If this flag is omitted, opening always uses the requested rights, failing the operation with
+	// access denied error if requested rights exceeds the rights attached to the current connection.
 	//
 	// If the requesting connection is read-only and the requested rights are read-only, the flag
 	// may be ignored by the server, and is not forwarded downstream. This is an implementation detail,
 	// necessary to enforce hierarchical permissions across mount points, and should have no effect
 	// on the expected behavior for clients.
-	OpenFlagPosix uint32 = 16777216
+	OpenFlagPosixWritable uint32 = 134217728
+	// Specify this flag to request POSIX-compatibility with respect to execute permission handling.
+	// Currently, it affects permission handling specifically during Open:
+	// - If the target path is a directory, the rights on the new connection expand to include
+	//   `OPEN_RIGHT_EXECUTABLE` if and only if the current connection and all intermediate mount
+	//   points are executable.
+	// - Otherwise, this flag is ignored. It is an access denied error to request more rights
+	//   than those on the current connection, or any intermediate mount points.
+	//
+	// If this flag is omitted, opening always uses the requested rights, failing the operation with
+	// access denied error if requested rights exceeds the rights attached to the current connection.
+	//
+	// If the requesting connection is read-only and the requested rights are read-only, the flag
+	// may be ignored by the server, and is not forwarded downstream. This is an implementation detail,
+	// necessary to enforce hierarchical permissions across mount points, and should have no effect
+	// on the expected behavior for clients.
+	OpenFlagPosixExecutable uint32 = 268435456
 	// Assert that the object to be opened is not a directory.
 	// Return an error if the target object is a directory.
 	OpenFlagNotDirectory uint32 = 33554432
