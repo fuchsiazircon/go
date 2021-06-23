@@ -54,6 +54,24 @@
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "80699d02_e9f1e461",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 59949
+      },
+      "writtenOn": "2021-06-23T22:38:17Z",
+      "side": 1,
+      "message": "Makes sense - I\u0027ve updated both the CL description as well as the relevant comments in fuchsia.io which documents the usage of these new flags (see parent CL), and explicitly marked the old flag as deprecated.  Please do open a new comment if this is still unclear.",
+      "parentUuid": "b14c81aa_048318ec",
+      "revId": "885b910dc251d2a0d495ad21270b693507654c2c",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "5a25ef41_9b9897c7",
@@ -85,6 +103,24 @@
       "side": 1,
       "message": "This function needs to match the FDIO implementation in C (specifically `fdio_flags_to_zxio` in unistd.cc).  In particular, since FDIO provides POSIX-like semantics, we need to ensure both POSIX compatibility flags are specified in order for rights inheritance to work as expected.  I\u0027ll add a comment at the top of this function to make this more clear.\n\nI\u0027ll also see if it\u0027s possible to refactor where the flag is specified, although that may be difficult given the number of cases that rely on this behavior.",
       "parentUuid": "5a25ef41_9b9897c7",
+      "revId": "885b910dc251d2a0d495ad21270b693507654c2c",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c8512346_88f6044d",
+        "filename": "src/syscall/syscall_fuchsia.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 101,
+      "author": {
+        "id": 59949
+      },
+      "writtenOn": "2021-06-23T22:38:17Z",
+      "side": 1,
+      "message": "Please see the new CL description, as well as comments that have been added to this method.  If anything is still unclear, feel free to open a new comment.",
+      "parentUuid": "42743080_90d4e610",
       "revId": "885b910dc251d2a0d495ad21270b693507654c2c",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
     }
