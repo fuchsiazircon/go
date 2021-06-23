@@ -43,9 +43,10 @@ const (
 	FsFlagNoRemote        = 0x00200000
 	FsFlagPath            = 0x00400000
 	FsFlagDescribe        = 0x00800000
-	FsFlagPosix           = 0x01000000
 	FsFlagNotDirectory    = 0x02000000
 	FsFlagCloneSameRights = 0x04000000
+	FsFlagPosixWritable   = 0x08000000
+	FsFlagPosixExecutable = 0x10000000
 
 	FsFlagsAllowedWithPath = FsFlagPath | FsFlagDirectory |
 		FsFlagNotDirectory | FsFlagDescribe
@@ -84,6 +85,8 @@ const (
 	O_TMPFILE   = 0x00004000
 )
 
+// This function must translate the flags exactly as the function fdio_flags_to_zxio
+// in unistd.cc (sdk/lib/fdio/unistd.cc) does.
 func FdioFlagsToZxio(flags uint32) (zflags uint32) {
 	perms := uint32(O_RDONLY | O_WRONLY | O_RDWR)
 	switch flags & perms {
@@ -98,7 +101,9 @@ func FdioFlagsToZxio(flags uint32) (zflags uint32) {
 	zflags |= FsFlagDescribe
 	zflags |= (flags & FdioAlignedFlags)
 	if (zflags & FsFlagPath) == 0 {
-		zflags |= FsFlagPosix
+		// Since this is not opening a Vnode reference, we must specify the exact
+		// rights we wish to inherit for POSIX compatibility.
+		zflags |= FsFlagPosixWritable | FsFlagPosixExecutable
 	} else {
 		zflags &= FsFlagsAllowedWithPath
 	}
