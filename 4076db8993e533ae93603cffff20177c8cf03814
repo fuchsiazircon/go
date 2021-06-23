@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "817970ac_4fcda1e5",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 59949
+      },
+      "writtenOn": "2021-06-23T22:32:13Z",
+      "side": 1,
+      "message": "Requires fxr/542887 to be rolled before submitting.",
+      "revId": "4076db8993e533ae93603cffff20177c8cf03814",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    }
+  ]
+}
