@@ -164,7 +164,7 @@ func UnmarshalWithContext2(ctx MarshalerContext, data []byte, handleInfos []zx.H
 	return in.nextObject, len(handleInfos) - len(in.handleInfos), nil
 }
 
-func UnmarshalWithContext(ctx MarshalerContext, data []byte, handles []zx.Handle, message Message) (int, int, error) {
+func UnmarshalWithContext(ctx MarshalerContext, data []byte, handles []*zx.Handle, message Message) (int, int, error) {
 	resphi := messageHandleInfosPool.Get().([]zx.HandleInfo)
 	defer messageHandleInfosPool.Put(resphi)
 
@@ -1003,7 +1003,7 @@ func (_ *mEmptyStruct) unmarshal(ctx MarshalerContext, in *decoder, offset int, 
 // errors (best effort)
 func closeHandles(handles []zx.HandleInfo) {
 	for i := range handles {
-		_ = handleClose(&handles[i].Handle)
+		_ = handleClose(handles[i].Handle)
 	}
 }
 
@@ -2570,8 +2570,8 @@ func (m *mHandle) isOpt() bool {
 func (m *mHandle) marshal(ctx MarshalerContext, v unsafevalue.Value, out *encoder, offset int, depth int) error {
 	// The underlying type of all the handles is a uint32, so we're
 	// safe calling Uint(). This will panic if that is no longer true.
-	raw := zx.Handle(v.Uint32())
-	if raw == zx.HandleInvalid {
+	raw := zx.NewHandle(v.Uint32())
+	if !raw.IsValid() {
 		if !m.isOpt() {
 			return ErrUnexpectedNullHandle
 		}
@@ -2610,7 +2610,9 @@ func (m *mHandle) unmarshal(ctx MarshalerContext, in *decoder, offset int, depth
 		if !m.isOpt() {
 			return ErrUnexpectedNullHandle
 		}
-		v.SetUint32(uint32(zx.HandleInvalid))
+		handle := zx.NewInvalidHandle()
+		handle.CopyInto((*uint32)(unsafe.Pointer(v.UnsafeAddr())))
+		// v.SetUint32(uint32(0 /* ARTHUR THIS IS WRONG */))
 		return nil
 	case handlePresent:
 		if len(in.handleInfos) == 0 {
@@ -2620,12 +2622,12 @@ func (m *mHandle) unmarshal(ctx MarshalerContext, in *decoder, offset int, depth
 		in.handleInfos = in.handleInfos[1:]
 
 		if m.subtype != zx.ObjectTypeNone && m.subtype != handleInfo.Type {
-			handleClose(&handleInfo.Handle)
+			handleClose(handleInfo.Handle)
 			return newExpectError(ErrIncorrectHandleType, m.subtype, handleInfo.Type)
 		}
 
 		if !m.requiredRightsArePresent(handleInfo.Rights) {
-			handleClose(&handleInfo.Handle)
+			handleClose(handleInfo.Handle)
 			return newExpectError(ErrMissingRequiredHandleRights, m.rights, handleInfo.Rights)
 		}
 
@@ -2635,12 +2637,13 @@ func (m *mHandle) unmarshal(ctx MarshalerContext, in *decoder, offset int, depth
 			var err error
 			handle, err = handleReplace(handle, reducedRights)
 			if err != nil {
-				handleClose(&handleInfo.Handle)
+				handleClose(handleInfo.Handle)
 				return newValueError(ErrUnableToReduceHandleRights, handle)
 			}
 		}
 
-		v.SetUint32(uint32(handle))
+		handle.CopyInto((*uint32)(unsafe.Pointer(v.UnsafeAddr())))
+		// v.SetUint32(uint32(handle)) ARTHUR
 		return nil
 	default:
 		return newValueError(ErrBadHandleEncoding, h)
