@@ -15,10 +15,10 @@ func handleClose(*zx.Handle) error {
 	return nil
 }
 
-func handleReplace(handle zx.Handle, rights zx.Rights) (zx.Handle, error) {
+func handleReplace(handle *zx.Handle, rights zx.Rights) (*zx.Handle, error) {
 	// The conformance tests use simulated handles on host, so this
 	// can't panic. Instead, return an invalid handle.
-	return zx.HandleInvalid, nil
+	return zx.NewInvalidHandle(), nil
 }
 
 func newChannel(uint32) (zx.Channel, zx.Channel, error) {
