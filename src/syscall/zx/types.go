@@ -4,10 +4,11 @@
 
 package zx
 
-import "unsafe"
+import (
+	"unsafe"
+)
 
 type Status int32      // zx_status_t
-type Handle uint32     // zx_handle_t
 type Clock uint32      // zx_clock_t,
 type Time int64        // zx_time_t, nanoseconds
 type Duration int64    // zx_duration_t, nanoseconds
@@ -16,7 +17,31 @@ type Rights uint32     // zx_rights_t
 type Paddr uintptr     // zx_paddr_t
 type Vaddr uintptr     // zx_vaddr_t
 type ObjectType uint32 // zx_obj_type_t
-type HandleOp uint32   // zx_handle_op_t;
+type HandleOp uint32   // zx_handle_op_t
+type handle uint32     // zx_handle_t
+type Handle struct {
+	noCopy
+	h handle
+}
+
+type noCopy struct{}
+
+// Lock implements sync.Locker
+func (*noCopy) Lock() {}
+// Unlock implements sync.Locker
+func (*noCopy) Unlock() {}
+
+func NewHandle(v uint32) *Handle {
+	return &Handle{h: handle(v)}
+}
+
+func NewInvalidHandle() *Handle {
+	return &Handle{h: handleInvalid}
+}
+
+func (h *Handle) CopyInto(v *uint32) {
+	*v = (uint32)(h.h)
+}
 
 func (r Rights) Subtract(targetRights Rights) Rights {
 	if r == RightSameRights || targetRights == RightSameRights {
@@ -42,17 +67,12 @@ func (r Rights) StrictSubsetOf(targetRights Rights) bool {
 }
 
 type WaitItem struct {
-	Handle  Handle
+	Handle  *Handle
 	WaitFor Signals
 	Pending Signals
 } // zx_wait_item_t
 
-const HandleInvalid = Handle(0)
-
-// deprecated name
-const HANDLE_INVALID = Handle(0)
-
-const HandleSize = uint64(unsafe.Sizeof(Handle(0)))
+const handleInvalid = handle(0)
 
 const ZX_MAX_NAME_LEN = 32
 
@@ -209,14 +229,14 @@ type SMCResult struct {
 
 type HandleDisposition struct {
 	Operation HandleOp
-	Handle    Handle
+	Handle    *Handle
 	Type      ObjectType
 	Rights    Rights
 	Result    Status
 }
 
 type HandleInfo struct {
-	Handle Handle
+	Handle *Handle
 	Type   ObjectType
 	Rights Rights
 	Unused uint32
