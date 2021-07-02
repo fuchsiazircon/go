@@ -28,20 +28,20 @@ import (
 // Semantically it is equivalent to calling the WaitOne method on a zx.Handle.
 // However it is not implemented with zx_object_wait_one, instead it uses
 // zx_object_wait_async and a port to wait for signals.
-func Wait(handle zx.Handle, signals zx.Signals, timeout zx.Time) (zx.Signals, error) {
+func Wait(handle *zx.Handle, signals zx.Signals, timeout zx.Time) (zx.Signals, error) {
 	// TODO: support finite timeouts.
 	if timeout != zx.TimensecInfinite {
 		var observed zx.Signals
-		if status := zx.Sys_object_wait_one(handle, signals, timeout, &observed); status != zx.ErrOk {
+		if status := zx.Sys_object_wait_one(handle.h, signals, timeout, &observed); status != zx.ErrOk {
 			return observed, &zx.Error{Status: status, Text: "zxwait.Wait"}
 		}
 		return observed, nil
 	}
 	sysWaiterOnce.Do(sysWaiterInit)
-	return sysWaiter.Wait(handle, signals)
+	return sysWaiter.Wait(handle.h, signals)
 }
 
-func WithRetry(fn func() error, handle zx.Handle, ready, closed zx.Signals) error {
+func WithRetry(fn func() error, handle *zx.Handle, ready, closed zx.Signals) error {
 	signals := ready | closed
 	for {
 		err := fn()
@@ -101,7 +101,7 @@ type waiter struct {
 		free []*waitingG
 		all  []*waitingG
 
-		allByHandle map[zx.Handle]map[*waitingG]struct{}
+		allByHandle map[*zx.Handle]map[*waitingG]struct{}
 	}
 }
 
@@ -111,7 +111,7 @@ func init() {
 		panic(err) // misuse of system call, no useful recovery
 	}
 	sysWaiter.port = port
-	sysWaiter.mu.allByHandle = make(map[zx.Handle]map[*waitingG]struct{})
+	sysWaiter.mu.allByHandle = make(map[*zx.Handle]map[*waitingG]struct{})
 	zx.SetZXWaitCloseFn(sysWaiter.close)
 }
 
@@ -149,7 +149,7 @@ func (w *waiter) dequeue() {
 	}
 }
 
-func (w *waiter) close(handle zx.Handle, cb func(zx.Handle) error) error {
+func (w *waiter) close(handle *zx.Handle, cb func(zx.Handle) error) error {
 	w.mu.Lock()
 	defer w.mu.Unlock()
 	for waiting := range w.mu.allByHandle[handle] {
@@ -173,7 +173,7 @@ func (w *waiter) close(handle zx.Handle, cb func(zx.Handle) error) error {
 // Wait waits for signals on handle.
 //
 // See the package function Wait for more commentary.
-func (w *waiter) Wait(handle zx.Handle, signals zx.Signals) (zx.Signals, error) {
+func (w *waiter) Wait(handle *zx.Handle, signals zx.Signals) (zx.Signals, error) {
 	var waiting *waitingG
 
 	w.mu.Lock()
