@@ -16,6 +16,24 @@
       "message": "Requires fxr/542887 to be rolled before submitting.",
       "revId": "4076db8993e533ae93603cffff20177c8cf03814",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0242e086_c58cbfeb",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 59949
+      },
+      "writtenOn": "2021-07-05T19:50:38Z",
+      "side": 1,
+      "message": "Actually sorry that\u0027s not correct - only requires fxr/542887 when the new constants are used in the child CL (fxr/543221).",
+      "parentUuid": "817970ac_4fcda1e5",
+      "revId": "4076db8993e533ae93603cffff20177c8cf03814",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
     }
   ]
 }
