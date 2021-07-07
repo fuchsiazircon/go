@@ -22,7 +22,7 @@ func handleClose(*zx.Handle) error {
 func handleReplace(handle zx.Handle, rights zx.Rights) (zx.Handle, error) {
 	// The conformance tests use simulated handles on host, so this
 	// can't panic. Instead, return an invalid handle.
-	return zx.HandleInvalid, nil
+	return zx.MakeHandle(0), nil // ARTHUR: this is not ok
 }
 
 func newChannel(uint32) (zx.Channel, zx.Channel, error) {

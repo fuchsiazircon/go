@@ -29,14 +29,14 @@ var (
 	// TODO(mknyszek): Add support here for process, thread, job, resource,
 	// interrupt, eventpair, fifo, guest, and time once these are actually
 	// supported in the Go runtime.
-	handleType           reflect.Type = reflect.TypeOf(zx.Handle(0))
-	channelType                       = reflect.TypeOf(zx.Channel(0))
-	logType                           = reflect.TypeOf(zx.Log(0))
-	portType                          = reflect.TypeOf(zx.Port(0))
-	vmoType                           = reflect.TypeOf(zx.VMO(0))
-	eventType                         = reflect.TypeOf(zx.Event(0))
-	socketType                        = reflect.TypeOf(zx.Socket(0))
-	vmarType                          = reflect.TypeOf(zx.VMAR(0))
+	handleType           reflect.Type = reflect.TypeOf(zx.Handle{})
+	channelType                       = reflect.TypeOf(zx.Channel{})
+	logType                           = reflect.TypeOf(zx.Log{})
+	portType                          = reflect.TypeOf(zx.Port{})
+	vmoType                           = reflect.TypeOf(zx.VMO{})
+	eventType                         = reflect.TypeOf(zx.Event{})
+	socketType                        = reflect.TypeOf(zx.Socket{})
+	vmarType                          = reflect.TypeOf(zx.VMAR{})
 	interfaceRequestType              = reflect.TypeOf(InterfaceRequest{})
 	proxyType                         = reflect.TypeOf(ChannelProxy{})
 )

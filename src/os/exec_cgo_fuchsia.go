@@ -157,7 +157,7 @@ func fdioStartProcess(name string, argv []string, attr *ProcAttr) (zx.Handle, er
 			Text:   "fdio_spawn_etc: " + charsAsString(errmsg[:]),
 		}
 	}
-	return zx.Handle(h), nil
+	return zx.MakeHandle((uint32(h)), nil
 }
 
 func charsAsString(s []C.char) string {

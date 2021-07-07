@@ -10,15 +10,15 @@ import "unsafe"
 
 //go:noescape
 //go:nosplit
-func Sys_bti_create(iommu Handle, options uint32, bti_id uint64, out *Handle) Status
+func Sys_bti_create(iommu uint32, options uint32, bti_id uint64, out *uint32) Status
 
 //go:noescape
 //go:nosplit
-func Sys_bti_pin(handle Handle, options uint32, vmo Handle, offset uint64, size uint64, addrs *Paddr, num_addrs uint, pmt *Handle) Status
+func Sys_bti_pin(handle uint32, options uint32, vmo uint32, offset uint64, size uint64, addrs *Paddr, num_addrs uint, pmt *uint32) Status
 
 //go:noescape
 //go:nosplit
-func Sys_bti_release_quarantine(handle Handle) Status
+func Sys_bti_release_quarantine(handle uint32) Status
 
 //go:noescape
 //go:nosplit
@@ -26,27 +26,27 @@ func Sys_cache_flush(addr unsafe.Pointer, size uint, options uint32) Status
 
 //go:noescape
 //go:nosplit
-func Sys_channel_create(options uint32, out0 *Handle, out1 *Handle) Status
+func Sys_channel_create(options uint32, out0 *uint32, out1 *uint32) Status
 
 //go:noescape
 //go:nosplit
-func Sys_channel_read(handle Handle, options uint32, bytes unsafe.Pointer, handles *Handle, num_bytes uint32, num_handles uint32, actual_bytes *uint32, actual_handles *uint32) Status
+func Sys_channel_read(handle uint32, options uint32, bytes unsafe.Pointer, handles *uint32, num_bytes uint32, num_handles uint32, actual_bytes *uint32, actual_handles *uint32) Status
 
 //go:noescape
 //go:nosplit
-func Sys_channel_read_etc(handle Handle, options uint32, bytes unsafe.Pointer, handles *HandleInfo, num_bytes uint32, num_handles uint32, actual_bytes *uint32, actual_handles *uint32) Status
+func Sys_channel_read_etc(handle uint32, options uint32, bytes unsafe.Pointer, handles *HandleInfo, num_bytes uint32, num_handles uint32, actual_bytes *uint32, actual_handles *uint32) Status
 
 //go:noescape
 //go:nosplit
-func Sys_channel_write(handle Handle, options uint32, bytes unsafe.Pointer, num_bytes uint32, handles *Handle, num_handles uint32) Status
+func Sys_channel_write(handle uint32, options uint32, bytes unsafe.Pointer, num_bytes uint32, handles *uint32, num_handles uint32) Status
 
 //go:noescape
 //go:nosplit
-func Sys_channel_write_etc(handle Handle, options uint32, bytes unsafe.Pointer, num_bytes uint32, handles *HandleDisposition, num_handles uint32) Status
+func Sys_channel_write_etc(handle uint32, options uint32, bytes unsafe.Pointer, num_bytes uint32, handles *HandleDisposition, num_handles uint32) Status
 
 //go:noescape
 //go:nosplit
-func Sys_channel_call_noretry(handle Handle, options uint32, deadline Time, args *ChannelCallArgs, actual_bytes *uint32, actual_handles *uint32) Status
+func Sys_channel_call_noretry(handle uint32, options uint32, deadline Time, args *ChannelCallArgs, actual_bytes *uint32, actual_handles *uint32) Status
 
 //go:noescape
 //go:nosplit
@@ -54,11 +54,11 @@ func Sys_channel_call_finish(deadline Time, args *ChannelCallArgs, actual_bytes 
 
 //go:noescape
 //go:nosplit
-func Sys_channel_call(handle Handle, options uint32, deadline Time, args *ChannelCallArgs, actual_bytes *uint32, actual_handles *uint32) Status
+func Sys_channel_call(handle uint32, options uint32, deadline Time, args *ChannelCallArgs, actual_bytes *uint32, actual_handles *uint32) Status
 
 //go:noescape
 //go:nosplit
-func Sys_channel_call_etc_noretry(handle Handle, options uint32, deadline Time, args *ChannelCallEtcArgs, actual_bytes *uint32, actual_handles *uint32) Status
+func Sys_channel_call_etc_noretry(handle uint32, options uint32, deadline Time, args *ChannelCallEtcArgs, actual_bytes *uint32, actual_handles *uint32) Status
 
 //go:noescape
 //go:nosplit
@@ -66,7 +66,7 @@ func Sys_channel_call_etc_finish(deadline Time, args *ChannelCallEtcArgs, actual
 
 //go:noescape
 //go:nosplit
-func Sys_channel_call_etc(handle Handle, options uint32, deadline Time, args *ChannelCallEtcArgs, actual_bytes *uint32, actual_handles *uint32) Status
+func Sys_channel_call_etc(handle uint32, options uint32, deadline Time, args *ChannelCallEtcArgs, actual_bytes *uint32, actual_handles *uint32) Status
 
 //go:noescape
 //go:nosplit
@@ -78,19 +78,19 @@ func Sys_clock_get_monotonic_via_kernel() Time
 
 //go:noescape
 //go:nosplit
-func Sys_clock_create(options uint64, args unsafe.Pointer, out *Handle) Status
+func Sys_clock_create(options uint64, args unsafe.Pointer, out *uint32) Status
 
 //go:noescape
 //go:nosplit
-func Sys_clock_read(handle Handle, now *Time) Status
+func Sys_clock_read(handle uint32, now *Time) Status
 
 //go:noescape
 //go:nosplit
-func Sys_clock_get_details(handle Handle, options uint64, details unsafe.Pointer) Status
+func Sys_clock_get_details(handle uint32, options uint64, details unsafe.Pointer) Status
 
 //go:noescape
 //go:nosplit
-func Sys_clock_update(handle Handle, options uint64, args unsafe.Pointer) Status
+func Sys_clock_update(handle uint32, options uint64, args unsafe.Pointer) Status
 
 //go:noescape
 //go:nosplit
@@ -106,7 +106,7 @@ func Sys_cprng_add_entropy(buffer unsafe.Pointer, buffer_size uint) Status
 
 //go:noescape
 //go:nosplit
-func Sys_debug_read(handle Handle, buffer *uint8, buffer_size uint, actual *uint) Status
+func Sys_debug_read(handle uint32, buffer *uint8, buffer_size uint, actual *uint) Status
 
 //go:noescape
 //go:nosplit
@@ -114,59 +114,59 @@ func Sys_debug_write(buffer *uint8, buffer_size uint) Status
 
 //go:noescape
 //go:nosplit
-func Sys_debug_send_command(resource Handle, buffer *uint8, buffer_size uint) Status
+func Sys_debug_send_command(resource uint32, buffer *uint8, buffer_size uint) Status
 
 //go:noescape
 //go:nosplit
-func Sys_debuglog_create(resource Handle, options uint32, out *Handle) Status
+func Sys_debuglog_create(resource uint32, options uint32, out *uint32) Status
 
 //go:noescape
 //go:nosplit
-func Sys_debuglog_write(handle Handle, options uint32, buffer unsafe.Pointer, buffer_size uint) Status
+func Sys_debuglog_write(handle uint32, options uint32, buffer unsafe.Pointer, buffer_size uint) Status
 
 //go:noescape
 //go:nosplit
-func Sys_debuglog_read(handle Handle, options uint32, buffer unsafe.Pointer, buffer_size uint) Status
+func Sys_debuglog_read(handle uint32, options uint32, buffer unsafe.Pointer, buffer_size uint) Status
 
 //go:noescape
 //go:nosplit
-func Sys_event_create(options uint32, out *Handle) Status
+func Sys_event_create(options uint32, out *uint32) Status
 
 //go:noescape
 //go:nosplit
-func Sys_eventpair_create(options uint32, out0 *Handle, out1 *Handle) Status
+func Sys_eventpair_create(options uint32, out0 *uint32, out1 *uint32) Status
 
 //go:noescape
 //go:nosplit
-func Sys_exception_get_thread(handle Handle, out *Handle) Status
+func Sys_exception_get_thread(handle uint32, out *uint32) Status
 
 //go:noescape
 //go:nosplit
-func Sys_exception_get_process(handle Handle, out *Handle) Status
+func Sys_exception_get_process(handle uint32, out *uint32) Status
 
 //go:noescape
 //go:nosplit
-func Sys_fifo_create(elem_count uint, elem_size uint, options uint32, out0 *Handle, out1 *Handle) Status
+func Sys_fifo_create(elem_count uint, elem_size uint, options uint32, out0 *uint32, out1 *uint32) Status
 
 //go:noescape
 //go:nosplit
-func Sys_fifo_read(handle Handle, elem_size uint, data unsafe.Pointer, data_size uint, actual_count *uint) Status
+func Sys_fifo_read(handle uint32, elem_size uint, data unsafe.Pointer, data_size uint, actual_count *uint) Status
 
 //go:noescape
 //go:nosplit
-func Sys_fifo_write(handle Handle, elem_size uint, data unsafe.Pointer, count uint, actual_count *uint) Status
+func Sys_fifo_write(handle uint32, elem_size uint, data unsafe.Pointer, count uint, actual_count *uint) Status
 
 //go:noescape
 //go:nosplit
-func Sys_framebuffer_get_info(resource Handle, format *uint32, width *uint32, height *uint32, stride *uint32) Status
+func Sys_framebuffer_get_info(resource uint32, format *uint32, width *uint32, height *uint32, stride *uint32) Status
 
 //go:noescape
 //go:nosplit
-func Sys_framebuffer_set_range(resource Handle, vmo Handle, len uint32, format uint32, width uint32, height uint32, stride uint32) Status
+func Sys_framebuffer_set_range(resource uint32, vmo uint32, len uint32, format uint32, width uint32, height uint32, stride uint32) Status
 
 //go:noescape
 //go:nosplit
-func Sys_futex_wait(value_ptr *int32, current_value int32, new_futex_owner Handle, deadline Time) Status
+func Sys_futex_wait(value_ptr *int32, current_value int32, new_futex_owner uint32, deadline Time) Status
 
 //go:noescape
 //go:nosplit
@@ -174,7 +174,7 @@ func Sys_futex_wake(value_ptr *int32, wake_count uint32) Status
 
 //go:noescape
 //go:nosplit
-func Sys_futex_requeue(value_ptr *int32, wake_count uint32, current_value int32, requeue_ptr *int32, requeue_count uint32, new_requeue_owner Handle) Status
+func Sys_futex_requeue(value_ptr *int32, wake_count uint32, current_value int32, requeue_ptr *int32, requeue_count uint32, new_requeue_owner uint32) Status
 
 //go:noescape
 //go:nosplit
@@ -182,7 +182,7 @@ func Sys_futex_wake_single_owner(value_ptr *int32) Status
 
 //go:noescape
 //go:nosplit
-func Sys_futex_requeue_single_owner(value_ptr *int32, current_value int32, requeue_ptr *int32, requeue_count uint32, new_requeue_owner Handle) Status
+func Sys_futex_requeue_single_owner(value_ptr *int32, current_value int32, requeue_ptr *int32, requeue_count uint32, new_requeue_owner uint32) Status
 
 //go:noescape
 //go:nosplit
@@ -190,91 +190,91 @@ func Sys_futex_get_owner(value_ptr *int32, koid *uint64) Status
 
 //go:noescape
 //go:nosplit
-func Sys_guest_create(resource Handle, options uint32, guest_handle *Handle, vmar_handle *Handle) Status
+func Sys_guest_create(resource uint32, options uint32, guest_handle *uint32, vmar_handle *uint32) Status
 
 //go:noescape
 //go:nosplit
-func Sys_guest_set_trap(handle Handle, kind uint32, addr Vaddr, size uint, port_handle Handle, key uint64) Status
+func Sys_guest_set_trap(handle uint32, kind uint32, addr Vaddr, size uint, port_handle uint32, key uint64) Status
 
 //go:noescape
 //go:nosplit
-func Sys_handle_close(handle Handle) Status
+func Sys_handle_close(handle uint32) Status
 
 //go:noescape
 //go:nosplit
-func Sys_handle_close_many(handles *Handle, num_handles uint) Status
+func Sys_handle_close_many(handles *uint32, num_handles uint) Status
 
 //go:noescape
 //go:nosplit
-func Sys_handle_duplicate(handle Handle, rights Rights, out *Handle) Status
+func Sys_handle_duplicate(handle uint32, rights Rights, out *uint32) Status
 
 //go:noescape
 //go:nosplit
-func Sys_handle_replace(handle Handle, rights Rights, out *Handle) Status
+func Sys_handle_replace(handle uint32, rights Rights, out *uint32) Status
 
 //go:noescape
 //go:nosplit
-func Sys_interrupt_create(src_obj Handle, src_num uint32, options uint32, out_handle *Handle) Status
+func Sys_interrupt_create(src_obj uint32, src_num uint32, options uint32, out_handle *uint32) Status
 
 //go:noescape
 //go:nosplit
-func Sys_interrupt_bind(handle Handle, port_handle Handle, key uint64, options uint32) Status
+func Sys_interrupt_bind(handle uint32, port_handle uint32, key uint64, options uint32) Status
 
 //go:noescape
 //go:nosplit
-func Sys_interrupt_wait(handle Handle, out_timestamp *Time) Status
+func Sys_interrupt_wait(handle uint32, out_timestamp *Time) Status
 
 //go:noescape
 //go:nosplit
-func Sys_interrupt_destroy(handle Handle) Status
+func Sys_interrupt_destroy(handle uint32) Status
 
 //go:noescape
 //go:nosplit
-func Sys_interrupt_ack(handle Handle) Status
+func Sys_interrupt_ack(handle uint32) Status
 
 //go:noescape
 //go:nosplit
-func Sys_interrupt_trigger(handle Handle, options uint32, timestamp Time) Status
+func Sys_interrupt_trigger(handle uint32, options uint32, timestamp Time) Status
 
 //go:noescape
 //go:nosplit
-func Sys_interrupt_bind_vcpu(handle Handle, vcpu Handle, options uint32) Status
+func Sys_interrupt_bind_vcpu(handle uint32, vcpu uint32, options uint32) Status
 
 //go:noescape
 //go:nosplit
-func Sys_iommu_create(resource Handle, typ uint32, desc unsafe.Pointer, desc_size uint, out *Handle) Status
+func Sys_iommu_create(resource uint32, typ uint32, desc unsafe.Pointer, desc_size uint, out *uint32) Status
 
 //go:noescape
 //go:nosplit
-func Sys_ioports_request(resource Handle, io_addr uint16, len uint32) Status
+func Sys_ioports_request(resource uint32, io_addr uint16, len uint32) Status
 
 //go:noescape
 //go:nosplit
-func Sys_ioports_release(resource Handle, io_addr uint16, len uint32) Status
+func Sys_ioports_release(resource uint32, io_addr uint16, len uint32) Status
 
 //go:noescape
 //go:nosplit
-func Sys_job_create(parent_job Handle, options uint32, out *Handle) Status
+func Sys_job_create(parent_job uint32, options uint32, out *uint32) Status
 
 //go:noescape
 //go:nosplit
-func Sys_job_set_policy(handle Handle, options uint32, topic uint32, policy unsafe.Pointer, policy_size uint32) Status
+func Sys_job_set_policy(handle uint32, options uint32, topic uint32, policy unsafe.Pointer, policy_size uint32) Status
 
 //go:noescape
 //go:nosplit
-func Sys_job_set_critical(job Handle, options uint32, process Handle) Status
+func Sys_job_set_critical(job uint32, options uint32, process uint32) Status
 
 //go:noescape
 //go:nosplit
-func Sys_ktrace_read(handle Handle, data unsafe.Pointer, offset uint32, data_size uint, actual *uint) Status
+func Sys_ktrace_read(handle uint32, data unsafe.Pointer, offset uint32, data_size uint, actual *uint) Status
 
 //go:noescape
 //go:nosplit
-func Sys_ktrace_control(handle Handle, action uint32, options uint32, ptr unsafe.Pointer) Status
+func Sys_ktrace_control(handle uint32, action uint32, options uint32, ptr unsafe.Pointer) Status
 
 //go:noescape
 //go:nosplit
-func Sys_ktrace_write(handle Handle, id uint32, arg0 uint32, arg1 uint32) Status
+func Sys_ktrace_write(handle uint32, id uint32, arg0 uint32, arg1 uint32) Status
 
 //go:noescape
 //go:nosplit
@@ -294,11 +294,11 @@ func Sys_deadline_after(nanoseconds Duration) Time
 
 //go:noescape
 //go:nosplit
-func Sys_vmar_unmap_handle_close_thread_exit(vmar_handle Handle, addr Vaddr, size uint, close_handle Handle) Status
+func Sys_vmar_unmap_handle_close_thread_exit(vmar_handle uint32, addr Vaddr, size uint, close_handle uint32) Status
 
 //go:noescape
 //go:nosplit
-func Sys_futex_wake_handle_close_thread_exit(value_ptr *int32, wake_count uint32, new_value int32, close_handle Handle)
+func Sys_futex_wake_handle_close_thread_exit(value_ptr *int32, wake_count uint32, new_value int32, close_handle uint32)
 
 //go:noescape
 //go:nosplit
@@ -306,19 +306,19 @@ func Sys_ticks_get_via_kernel() int64
 
 //go:noescape
 //go:nosplit
-func Sys_msi_allocate(handle Handle, count uint32, out_allocation *Handle) Status
+func Sys_msi_allocate(handle uint32, count uint32, out_allocation *uint32) Status
 
 //go:noescape
 //go:nosplit
-func Sys_msi_create(handle Handle, options uint32, msi_id uint32, vmo Handle, vmo_offset uint, out_interrupt *Handle) Status
+func Sys_msi_create(handle uint32, options uint32, msi_id uint32, vmo uint32, vmo_offset uint, out_interrupt *uint32) Status
 
 //go:noescape
 //go:nosplit
-func Sys_mtrace_control(handle Handle, kind uint32, action uint32, options uint32, ptr unsafe.Pointer, ptr_size uint) Status
+func Sys_mtrace_control(handle uint32, kind uint32, action uint32, options uint32, ptr unsafe.Pointer, ptr_size uint) Status
 
 //go:noescape
 //go:nosplit
-func Sys_object_wait_one(handle Handle, signals Signals, deadline Time, observed *Signals) Status
+func Sys_object_wait_one(handle uint32, signals Signals, deadline Time, observed *Signals) Status
 
 //go:noescape
 //go:nosplit
@@ -326,127 +326,127 @@ func Sys_object_wait_many(items *WaitItem, num_items uint, deadline Time) Status
 
 //go:noescape
 //go:nosplit
-func Sys_object_wait_async(handle Handle, port Handle, key uint64, signals Signals, options uint32) Status
+func Sys_object_wait_async(handle uint32, port uint32, key uint64, signals Signals, options uint32) Status
 
 //go:noescape
 //go:nosplit
-func Sys_object_signal(handle Handle, clear_mask uint32, set_mask uint32) Status
+func Sys_object_signal(handle uint32, clear_mask uint32, set_mask uint32) Status
 
 //go:noescape
 //go:nosplit
-func Sys_object_signal_peer(handle Handle, clear_mask uint32, set_mask uint32) Status
+func Sys_object_signal_peer(handle uint32, clear_mask uint32, set_mask uint32) Status
 
 //go:noescape
 //go:nosplit
-func Sys_object_get_property(handle Handle, property uint32, value unsafe.Pointer, value_size uint) Status
+func Sys_object_get_property(handle uint32, property uint32, value unsafe.Pointer, value_size uint) Status
 
 //go:noescape
 //go:nosplit
-func Sys_object_set_property(handle Handle, property uint32, value unsafe.Pointer, value_size uint) Status
+func Sys_object_set_property(handle uint32, property uint32, value unsafe.Pointer, value_size uint) Status
 
 //go:noescape
 //go:nosplit
-func Sys_object_get_info(handle Handle, topic uint32, buffer unsafe.Pointer, buffer_size uint, actual *uint, avail *uint) Status
+func Sys_object_get_info(handle uint32, topic uint32, buffer unsafe.Pointer, buffer_size uint, actual *uint, avail *uint) Status
 
 //go:noescape
 //go:nosplit
-func Sys_object_get_child(handle Handle, koid uint64, rights Rights, out *Handle) Status
+func Sys_object_get_child(handle uint32, koid uint64, rights Rights, out *uint32) Status
 
 //go:noescape
 //go:nosplit
-func Sys_object_set_profile(handle Handle, profile Handle, options uint32) Status
+func Sys_object_set_profile(handle uint32, profile uint32, options uint32) Status
 
 //go:noescape
 //go:nosplit
-func Sys_pager_create(options uint32, out *Handle) Status
+func Sys_pager_create(options uint32, out *uint32) Status
 
 //go:noescape
 //go:nosplit
-func Sys_pager_create_vmo(pager Handle, options uint32, port Handle, key uint64, size uint64, out *Handle) Status
+func Sys_pager_create_vmo(pager uint32, options uint32, port uint32, key uint64, size uint64, out *uint32) Status
 
 //go:noescape
 //go:nosplit
-func Sys_pager_detach_vmo(pager Handle, vmo Handle) Status
+func Sys_pager_detach_vmo(pager uint32, vmo uint32) Status
 
 //go:noescape
 //go:nosplit
-func Sys_pager_supply_pages(pager Handle, pager_vmo Handle, offset uint64, length uint64, aux_vmo Handle, aux_offset uint64) Status
+func Sys_pager_supply_pages(pager uint32, pager_vmo uint32, offset uint64, length uint64, aux_vmo uint32, aux_offset uint64) Status
 
 //go:noescape
 //go:nosplit
-func Sys_pager_op_range(pager Handle, op uint32, pager_vmo Handle, offset uint64, length uint64, data uint64) Status
+func Sys_pager_op_range(pager uint32, op uint32, pager_vmo uint32, offset uint64, length uint64, data uint64) Status
 
 //go:noescape
 //go:nosplit
-func Sys_pc_firmware_tables(handle Handle, acpi_rsdp *Paddr, smbios *Paddr) Status
+func Sys_pc_firmware_tables(handle uint32, acpi_rsdp *Paddr, smbios *Paddr) Status
 
 //go:noescape
 //go:nosplit
-func Sys_pci_get_nth_device(handle Handle, index uint32, out_info *uintptr, out_handle *Handle) Status
+func Sys_pci_get_nth_device(handle uint32, index uint32, out_info *uintptr, out_handle *uint32) Status
 
 //go:noescape
 //go:nosplit
-func Sys_pci_enable_bus_master(handle Handle, enable uint32) Status
+func Sys_pci_enable_bus_master(handle uint32, enable uint32) Status
 
 //go:noescape
 //go:nosplit
-func Sys_pci_reset_device(handle Handle) Status
+func Sys_pci_reset_device(handle uint32) Status
 
 //go:noescape
 //go:nosplit
-func Sys_pci_config_read(handle Handle, offset uint16, width uint, out_val *uint32) Status
+func Sys_pci_config_read(handle uint32, offset uint16, width uint, out_val *uint32) Status
 
 //go:noescape
 //go:nosplit
-func Sys_pci_config_write(handle Handle, offset uint16, width uint, val uint32) Status
+func Sys_pci_config_write(handle uint32, offset uint16, width uint, val uint32) Status
 
 //go:noescape
 //go:nosplit
-func Sys_pci_cfg_pio_rw(handle Handle, bus uint8, dev uint8, funk uint8, offset uint8, val *uint32, width uint, write uint32) Status
+func Sys_pci_cfg_pio_rw(handle uint32, bus uint8, dev uint8, funk uint8, offset uint8, val *uint32, width uint, write uint32) Status
 
 //go:noescape
 //go:nosplit
-func Sys_pci_get_bar(handle Handle, bar_num uint32, out_bar *uintptr, out_handle *Handle) Status
+func Sys_pci_get_bar(handle uint32, bar_num uint32, out_bar *uintptr, out_handle *uint32) Status
 
 //go:noescape
 //go:nosplit
-func Sys_pci_map_interrupt(handle Handle, which_irq int32, out_handle *Handle) Status
+func Sys_pci_map_interrupt(handle uint32, which_irq int32, out_handle *uint32) Status
 
 //go:noescape
 //go:nosplit
-func Sys_pci_query_irq_mode(handle Handle, mode uint32, out_max_irqs *uint32) Status
+func Sys_pci_query_irq_mode(handle uint32, mode uint32, out_max_irqs *uint32) Status
 
 //go:noescape
 //go:nosplit
-func Sys_pci_set_irq_mode(handle Handle, mode uint32, requested_irq_count uint32) Status
+func Sys_pci_set_irq_mode(handle uint32, mode uint32, requested_irq_count uint32) Status
 
 //go:noescape
 //go:nosplit
-func Sys_pci_init(handle Handle, init_buf *uintptr, len uint32) Status
+func Sys_pci_init(handle uint32, init_buf *uintptr, len uint32) Status
 
 //go:noescape
 //go:nosplit
-func Sys_pci_add_subtract_io_range(handle Handle, mmio uint32, base uint64, len uint64, add uint32) Status
+func Sys_pci_add_subtract_io_range(handle uint32, mmio uint32, base uint64, len uint64, add uint32) Status
 
 //go:noescape
 //go:nosplit
-func Sys_pmt_unpin(handle Handle) Status
+func Sys_pmt_unpin(handle uint32) Status
 
 //go:noescape
 //go:nosplit
-func Sys_port_create(options uint32, out *Handle) Status
+func Sys_port_create(options uint32, out *uint32) Status
 
 //go:noescape
 //go:nosplit
-func Sys_port_queue(handle Handle, packet *int) Status
+func Sys_port_queue(handle uint32, packet *int) Status
 
 //go:noescape
 //go:nosplit
-func Sys_port_wait(handle Handle, deadline Time, packet *int) Status
+func Sys_port_wait(handle uint32, deadline Time, packet *int) Status
 
 //go:noescape
 //go:nosplit
-func Sys_port_cancel(handle Handle, source Handle, key uint64) Status
+func Sys_port_cancel(handle uint32, source uint32, key uint64) Status
 
 //go:noescape
 //go:nosplit
@@ -454,71 +454,71 @@ func Sys_process_exit(retcode int64)
 
 //go:noescape
 //go:nosplit
-func Sys_process_create(job Handle, name *uint8, name_size uint, options uint32, proc_handle *Handle, vmar_handle *Handle) Status
+func Sys_process_create(job uint32, name *uint8, name_size uint, options uint32, proc_handle *uint32, vmar_handle *uint32) Status
 
 //go:noescape
 //go:nosplit
-func Sys_process_start(handle Handle, thread Handle, entry Vaddr, stack Vaddr, arg1 Handle, arg2 uintptr) Status
+func Sys_process_start(handle uint32, thread uint32, entry Vaddr, stack Vaddr, arg1 uint32, arg2 uintptr) Status
 
 //go:noescape
 //go:nosplit
-func Sys_process_read_memory(handle Handle, vaddr Vaddr, buffer unsafe.Pointer, buffer_size uint, actual *uint) Status
+func Sys_process_read_memory(handle uint32, vaddr Vaddr, buffer unsafe.Pointer, buffer_size uint, actual *uint) Status
 
 //go:noescape
 //go:nosplit
-func Sys_process_write_memory(handle Handle, vaddr Vaddr, buffer unsafe.Pointer, buffer_size uint, actual *uint) Status
+func Sys_process_write_memory(handle uint32, vaddr Vaddr, buffer unsafe.Pointer, buffer_size uint, actual *uint) Status
 
 //go:noescape
 //go:nosplit
-func Sys_profile_create(root_job Handle, options uint32, profile *int, out *Handle) Status
+func Sys_profile_create(root_job uint32, options uint32, profile *int, out *uint32) Status
 
 //go:noescape
 //go:nosplit
-func Sys_resource_create(parent_rsrc Handle, options uint32, base uint64, size uint, name *uint8, name_size uint, resource_out *Handle) Status
+func Sys_resource_create(parent_rsrc uint32, options uint32, base uint64, size uint, name *uint8, name_size uint, resource_out *uint32) Status
 
 //go:noescape
 //go:nosplit
-func Sys_smc_call(handle Handle, parameters *SMCParameters, out_smc_result *SMCResult) Status
+func Sys_smc_call(handle uint32, parameters *SMCParameters, out_smc_result *SMCResult) Status
 
 //go:noescape
 //go:nosplit
-func Sys_socket_create(options uint32, out0 *Handle, out1 *Handle) Status
+func Sys_socket_create(options uint32, out0 *uint32, out1 *uint32) Status
 
 //go:noescape
 //go:nosplit
-func Sys_socket_write(handle Handle, options uint32, buffer unsafe.Pointer, buffer_size uint, actual *uint) Status
+func Sys_socket_write(handle uint32, options uint32, buffer unsafe.Pointer, buffer_size uint, actual *uint) Status
 
 //go:noescape
 //go:nosplit
-func Sys_socket_read(handle Handle, options uint32, buffer unsafe.Pointer, buffer_size uint, actual *uint) Status
+func Sys_socket_read(handle uint32, options uint32, buffer unsafe.Pointer, buffer_size uint, actual *uint) Status
 
 //go:noescape
 //go:nosplit
-func Sys_socket_shutdown(handle Handle, options uint32) Status
+func Sys_socket_shutdown(handle uint32, options uint32) Status
 
 //go:noescape
 //go:nosplit
-func Sys_stream_create(options uint32, vmo Handle, seek uint64, out_stream *Handle) Status
+func Sys_stream_create(options uint32, vmo uint32, seek uint64, out_stream *uint32) Status
 
 //go:noescape
 //go:nosplit
-func Sys_stream_writev(handle Handle, options uint32, vector *uintptr, num_vector uint, actual *uint) Status
+func Sys_stream_writev(handle uint32, options uint32, vector *uintptr, num_vector uint, actual *uint) Status
 
 //go:noescape
 //go:nosplit
-func Sys_stream_writev_at(handle Handle, options uint32, offset uint64, vector *uintptr, num_vector uint, actual *uint) Status
+func Sys_stream_writev_at(handle uint32, options uint32, offset uint64, vector *uintptr, num_vector uint, actual *uint) Status
 
 //go:noescape
 //go:nosplit
-func Sys_stream_readv(handle Handle, options uint32, vector *uintptr, num_vector uint, actual *uint) Status
+func Sys_stream_readv(handle uint32, options uint32, vector *uintptr, num_vector uint, actual *uint) Status
 
 //go:noescape
 //go:nosplit
-func Sys_stream_readv_at(handle Handle, options uint32, offset uint64, vector *uintptr, num_vector uint, actual *uint) Status
+func Sys_stream_readv_at(handle uint32, options uint32, offset uint64, vector *uintptr, num_vector uint, actual *uint) Status
 
 //go:noescape
 //go:nosplit
-func Sys_stream_seek(handle Handle, whence uint32, offset int64, out_seek *uint64) Status
+func Sys_stream_seek(handle uint32, whence uint32, offset int64, out_seek *uint64) Status
 
 //go:noescape
 //go:nosplit
@@ -562,7 +562,7 @@ func Sys_syscall_test_wrapper(a int32, b int32, c int32) Status
 
 //go:noescape
 //go:nosplit
-func Sys_syscall_test_handle_create(return_value Status, out *Handle) Status
+func Sys_syscall_test_handle_create(return_value Status, out *uint32) Status
 
 //go:noescape
 //go:nosplit
@@ -590,35 +590,35 @@ func Sys_system_get_features(kind uint32, features *uint32) Status
 
 //go:noescape
 //go:nosplit
-func Sys_system_get_event(root_job Handle, kind uint32, event *Handle) Status
+func Sys_system_get_event(root_job uint32, kind uint32, event *uint32) Status
 
 //go:noescape
 //go:nosplit
-func Sys_system_mexec(resource Handle, kernel_vmo Handle, bootimage_vmo Handle) Status
+func Sys_system_mexec(resource uint32, kernel_vmo uint32, bootimage_vmo uint32) Status
 
 //go:noescape
 //go:nosplit
-func Sys_system_mexec_payload_get(resource Handle, buffer unsafe.Pointer, buffer_size uint) Status
+func Sys_system_mexec_payload_get(resource uint32, buffer unsafe.Pointer, buffer_size uint) Status
 
 //go:noescape
 //go:nosplit
-func Sys_system_powerctl(resource Handle, cmd uint32, arg *int) Status
+func Sys_system_powerctl(resource uint32, cmd uint32, arg *int) Status
 
 //go:noescape
 //go:nosplit
-func Sys_task_suspend(handle Handle, token *Handle) Status
+func Sys_task_suspend(handle uint32, token *uint32) Status
 
 //go:noescape
 //go:nosplit
-func Sys_task_suspend_token(handle Handle, token *Handle) Status
+func Sys_task_suspend_token(handle uint32, token *uint32) Status
 
 //go:noescape
 //go:nosplit
-func Sys_task_create_exception_channel(handle Handle, options uint32, out *Handle) Status
+func Sys_task_create_exception_channel(handle uint32, options uint32, out *uint32) Status
 
 //go:noescape
 //go:nosplit
-func Sys_task_kill(handle Handle) Status
+func Sys_task_kill(handle uint32) Status
 
 //go:noescape
 //go:nosplit
@@ -626,116 +626,116 @@ func Sys_thread_exit()
 
 //go:noescape
 //go:nosplit
-func Sys_thread_create(process Handle, name *uint8, name_size uint, options uint32, out *Handle) Status
+func Sys_thread_create(process uint32, name *uint8, name_size uint, options uint32, out *uint32) Status
 
 //go:noescape
 //go:nosplit
-func Sys_thread_start(handle Handle, thread_entry Vaddr, stack Vaddr, arg1 uintptr, arg2 uintptr) Status
+func Sys_thread_start(handle uint32, thread_entry Vaddr, stack Vaddr, arg1 uintptr, arg2 uintptr) Status
 
 //go:noescape
 //go:nosplit
-func Sys_thread_read_state(handle Handle, kind uint32, buffer unsafe.Pointer, buffer_size uint) Status
+func Sys_thread_read_state(handle uint32, kind uint32, buffer unsafe.Pointer, buffer_size uint) Status
 
 //go:noescape
 //go:nosplit
-func Sys_thread_write_state(handle Handle, kind uint32, buffer unsafe.Pointer, buffer_size uint) Status
+func Sys_thread_write_state(handle uint32, kind uint32, buffer unsafe.Pointer, buffer_size uint) Status
 
 //go:noescape
 //go:nosplit
-func Sys_timer_create(options uint32, clock_id uint32, out *Handle) Status
+func Sys_timer_create(options uint32, clock_id uint32, out *uint32) Status
 
 //go:noescape
 //go:nosplit
-func Sys_timer_set(handle Handle, deadline Time, slack Duration) Status
+func Sys_timer_set(handle uint32, deadline Time, slack Duration) Status
 
 //go:noescape
 //go:nosplit
-func Sys_timer_cancel(handle Handle) Status
+func Sys_timer_cancel(handle uint32) Status
 
 //go:noescape
 //go:nosplit
-func Sys_vcpu_create(guest Handle, options uint32, entry Vaddr, out *Handle) Status
+func Sys_vcpu_create(guest uint32, options uint32, entry Vaddr, out *uint32) Status
 
 //go:noescape
 //go:nosplit
-func Sys_vcpu_resume(handle Handle, packet *int) Status
+func Sys_vcpu_resume(handle uint32, packet *int) Status
 
 //go:noescape
 //go:nosplit
-func Sys_vcpu_interrupt(handle Handle, vector uint32) Status
+func Sys_vcpu_interrupt(handle uint32, vector uint32) Status
 
 //go:noescape
 //go:nosplit
-func Sys_vcpu_read_state(handle Handle, kind uint32, buffer unsafe.Pointer, buffer_size uint) Status
+func Sys_vcpu_read_state(handle uint32, kind uint32, buffer unsafe.Pointer, buffer_size uint) Status
 
 //go:noescape
 //go:nosplit
-func Sys_vcpu_write_state(handle Handle, kind uint32, buffer unsafe.Pointer, buffer_size uint) Status
+func Sys_vcpu_write_state(handle uint32, kind uint32, buffer unsafe.Pointer, buffer_size uint) Status
 
 //go:noescape
 //go:nosplit
-func Sys_vmar_allocate(parent_vmar Handle, options VMFlag, offset uint, size uint, child_vmar *Handle, child_addr *Vaddr) Status
+func Sys_vmar_allocate(parent_vmar uint32, options VMFlag, offset uint, size uint, child_vmar *uint32, child_addr *Vaddr) Status
 
 //go:noescape
 //go:nosplit
-func Sys_vmar_destroy(handle Handle) Status
+func Sys_vmar_destroy(handle uint32) Status
 
 //go:noescape
 //go:nosplit
-func Sys_vmar_map(handle Handle, options VMFlag, vmar_offset uint, vmo Handle, vmo_offset uint64, len uint, mapped_addr *Vaddr) Status
+func Sys_vmar_map(handle uint32, options VMFlag, vmar_offset uint, vmo uint32, vmo_offset uint64, len uint, mapped_addr *Vaddr) Status
 
 //go:noescape
 //go:nosplit
-func Sys_vmar_unmap(handle Handle, addr Vaddr, len uint) Status
+func Sys_vmar_unmap(handle uint32, addr Vaddr, len uint) Status
 
 //go:noescape
 //go:nosplit
-func Sys_vmar_protect(handle Handle, options VMFlag, addr Vaddr, len uint) Status
+func Sys_vmar_protect(handle uint32, options VMFlag, addr Vaddr, len uint) Status
 
 //go:noescape
 //go:nosplit
-func Sys_vmar_op_range(handle Handle, op uint32, address Vaddr, size uint, buffer unsafe.Pointer, buffer_size uint) Status
+func Sys_vmar_op_range(handle uint32, op uint32, address Vaddr, size uint, buffer unsafe.Pointer, buffer_size uint) Status
 
 //go:noescape
 //go:nosplit
-func Sys_vmo_create(size uint64, options uint32, out *Handle) Status
+func Sys_vmo_create(size uint64, options uint32, out *uint32) Status
 
 //go:noescape
 //go:nosplit
-func Sys_vmo_read(handle Handle, buffer unsafe.Pointer, offset uint64, buffer_size uint) Status
+func Sys_vmo_read(handle uint32, buffer unsafe.Pointer, offset uint64, buffer_size uint) Status
 
 //go:noescape
 //go:nosplit
-func Sys_vmo_write(handle Handle, buffer unsafe.Pointer, offset uint64, buffer_size uint) Status
+func Sys_vmo_write(handle uint32, buffer unsafe.Pointer, offset uint64, buffer_size uint) Status
 
 //go:noescape
 //go:nosplit
-func Sys_vmo_get_size(handle Handle, size *uint64) Status
+func Sys_vmo_get_size(handle uint32, size *uint64) Status
 
 //go:noescape
 //go:nosplit
-func Sys_vmo_set_size(handle Handle, size uint64) Status
+func Sys_vmo_set_size(handle uint32, size uint64) Status
 
 //go:noescape
 //go:nosplit
-func Sys_vmo_op_range(handle Handle, op uint32, offset uint64, size uint64, buffer unsafe.Pointer, buffer_size uint) Status
+func Sys_vmo_op_range(handle uint32, op uint32, offset uint64, size uint64, buffer unsafe.Pointer, buffer_size uint) Status
 
 //go:noescape
 //go:nosplit
-func Sys_vmo_create_child(handle Handle, options uint32, offset uint64, size uint64, out *Handle) Status
+func Sys_vmo_create_child(handle uint32, options uint32, offset uint64, size uint64, out *uint32) Status
 
 //go:noescape
 //go:nosplit
-func Sys_vmo_set_cache_policy(handle Handle, cache_policy uint32) Status
+func Sys_vmo_set_cache_policy(handle uint32, cache_policy uint32) Status
 
 //go:noescape
 //go:nosplit
-func Sys_vmo_replace_as_executable(handle Handle, vmex Handle, out *Handle) Status
+func Sys_vmo_replace_as_executable(handle uint32, vmex uint32, out *uint32) Status
 
 //go:noescape
 //go:nosplit
-func Sys_vmo_create_contiguous(bti Handle, size uint, alignment_log2 uint32, out *Handle) Status
+func Sys_vmo_create_contiguous(bti uint32, size uint, alignment_log2 uint32, out *uint32) Status
 
 //go:noescape
 //go:nosplit
-func Sys_vmo_create_physical(resource Handle, paddr Paddr, size uint, out *Handle) Status
+func Sys_vmo_create_physical(resource uint32, paddr Paddr, size uint, out *uint32) Status

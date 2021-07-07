@@ -62,7 +62,8 @@ func (p *ProcessState) userTime() time.Duration {
 
 func (p *Process) release() error {
 	h := atomic.SwapUintptr(&p.handle, uintptr(zx.HandleInvalid))
-	procHandle := zx.Handle(h)
+	procHandle := zx.MakeHandle(uint32(h))
+	// procHandle := zx.Handle(h)
 	if err := procHandle.Close(); err != nil {
 		return err
 	}

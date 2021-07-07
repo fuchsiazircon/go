@@ -7,7 +7,6 @@ package zx
 import "unsafe"
 
 type Status int32      // zx_status_t
-type Handle uint32     // zx_handle_t
 type Clock uint32      // zx_clock_t,
 type Time int64        // zx_time_t, nanoseconds
 type Duration int64    // zx_duration_t, nanoseconds
@@ -17,6 +16,10 @@ type Paddr uintptr     // zx_paddr_t
 type Vaddr uintptr     // zx_vaddr_t
 type ObjectType uint32 // zx_obj_type_t
 type HandleOp uint32   // zx_handle_op_t;
+type handle uint32     // zx_handle_t
+type Handle struct {
+	h uint32             // zx_handle_t
+}
 
 func (r Rights) Subtract(targetRights Rights) Rights {
 	if r == RightSameRights || targetRights == RightSameRights {
@@ -47,12 +50,8 @@ type WaitItem struct {
 	Pending Signals
 } // zx_wait_item_t
 
-const HandleInvalid = Handle(0)
-
-// deprecated name
-const HANDLE_INVALID = Handle(0)
-
-const HandleSize = uint64(unsafe.Sizeof(Handle(0)))
+const handleInvalid = 0
+const HandleInvalid = 0
 
 const ZX_MAX_NAME_LEN = 32
 
@@ -173,9 +172,9 @@ func (*RrecIOPort) rrec() {}
 
 type ChannelCallArgs struct {
 	WriteBytes      unsafe.Pointer
-	WriteHandles    *Handle
+	WriteHandles    *uint32 // ARTHUR: make handle
 	ReadBytes       unsafe.Pointer
-	ReadHandles     *Handle
+	ReadHandles     *uint32 // ARTHUR: make handle
 	WriteNumBytes   uint32
 	WriteNumHandles uint32
 	ReadNumBytes    uint32

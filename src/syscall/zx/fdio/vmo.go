@@ -45,7 +45,9 @@ func (f *VMOFile) Close() error {
 	if err := f.h.Close(); err != nil {
 		return err
 	}
-	f.h = 0
+	// ARTHUR: pretty sure we dont need this, Handle.Close() already
+	// invalidates the handle
+	// f.h = 0
 	return nil
 }
 
