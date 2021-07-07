@@ -27,7 +27,7 @@ func stackClient() (stack.StackWithCtxInterface, error) {
 	stackHandle.mu.Lock()
 	defer stackHandle.mu.Unlock()
 
-	if stackHandle.mu.h == zx.HandleInvalid {
+	if !stackHandle.mu.h.IsValid() {
 		local, remote, err := zx.NewChannel(0)
 		if err != nil {
 			return stack.StackWithCtxInterface{}, err

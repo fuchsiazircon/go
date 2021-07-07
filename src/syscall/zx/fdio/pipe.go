@@ -52,7 +52,7 @@ func (f *Pipe) Close() error {
 	if err := f.s.Close(); err != nil {
 		return err
 	}
-	f.s = zx.Socket(zx.HandleInvalid)
+	f.s = zx.Socket(zx.MakeHandle(zx.HandleInvalid))
 	return nil
 }
 

@@ -8,9 +8,9 @@ import (
 	"errors"
 	"internal/itoa"
 	"runtime"
-	"sync/atomic"
 	"syscall/zx"
 	"time"
+	"unsafe"
 )
 
 type ProcessState struct {
@@ -61,8 +61,11 @@ func (p *ProcessState) userTime() time.Duration {
 }
 
 func (p *Process) release() error {
-	h := atomic.SwapUintptr(&p.handle, uintptr(zx.HandleInvalid))
-	procHandle := zx.Handle(h)
+	procHandle := (*zx.Handle)(unsafe.Pointer(p.handle))
+
+	// h := atomic.SwapUintptr(&p.handle, uintptr(zx.HandleInvalid))
+	// procHandle := zx.MakeHandle(uint32(h))
+	// procHandle := zx.Handle(h)
 	if err := procHandle.Close(); err != nil {
 		return err
 	}
@@ -81,11 +84,12 @@ func findProcess(pid int) (p *Process, err error) {
 
 func startProcess(name string, argv []string, attr *ProcAttr) (p *Process, err error) {
 	h, err := fdioStartProcess(name, argv, attr)
+	procHandle := unsafe.Pointer(&h)
 	if err != nil {
 		return nil, err
 	}
 	pid := 1 // TODO: what does this even mean for us?
-	return newProcess(pid, uintptr(h)), nil
+	return newProcess(pid, uintptr(procHandle)), nil
 }
 
 func hostname() (name string, err error) {

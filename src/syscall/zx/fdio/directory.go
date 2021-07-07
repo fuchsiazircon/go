@@ -30,7 +30,7 @@ func NewDirectoryWithCtx(proxy *io.DirectoryAdminWithCtxInterface) *Directory {
 func (d *Directory) getToken() (zx.Handle, error) {
 	status, token, err := d.directoryInterface().GetToken(context.Background())
 	if err := zxStatusToError(status, err, "io.directory.getToken"); err != nil {
-		return zx.HandleInvalid, err
+		return zx.MakeHandle(zx.HandleInvalid), err
 	}
 	return token, nil
 }

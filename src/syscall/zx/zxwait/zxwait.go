@@ -34,7 +34,7 @@ func Wait(handle zx.Handle, signals zx.Signals, timeout zx.Time) (zx.Signals, er
 	// TODO: support finite timeouts.
 	if timeout != zx.TimensecInfinite {
 		var observed zx.Signals
-		if status := zx.Sys_object_wait_one(handle, signals, timeout, &observed); status != zx.ErrOk {
+		if status := zx.Sys_object_wait_one(0 /* handle */, signals, timeout, &observed); status != zx.ErrOk {
 			return observed, &zx.Error{Status: status, Text: "zxwait.Wait"}
 		}
 		return observed, nil
@@ -169,7 +169,7 @@ func (w *waiter) close(handle zx.Handle, cb func(zx.Handle) error) error {
 	w.mu.Lock()
 	defer w.mu.Unlock()
 	for waiting := range w.mu.allByHandle[handle] {
-		switch status := zx.Sys_port_cancel(zx.Handle(w.port), handle, waiting.key); status {
+		switch status := zx.Sys_port_cancel(0 /* zx.Handle(w.port) */, 0 /* handle */, waiting.key); status {
 		case zx.ErrOk:
 			if err := w.port.Queue(&zx.Packet{
 				Hdr: zx.PacketHeader{
@@ -221,15 +221,21 @@ func (w *waiter) Wait(ctx context.Context, handle zx.Handle, signals zx.Signals)
 				return waiting.obs, nil
 			case <-done:
 				// Context canceled.
-				switch status := zx.Sys_port_cancel(zx.Handle(w.port), handle, waiting.key); status {
-				case zx.ErrOk:
+				err := w.port.Cancel(handle, waiting.key)
+				switch err := err.(type) {
+				case nil:
 					return 0, ctx.Err()
-				case zx.ErrNotFound:
-					// We lost the race.
-					<-ch
-					return waiting.obs, nil
+				case *zx.Error:
+					switch err.Status {
+					case zx.ErrNotFound:
+						// We lost the race.
+						<-ch
+						return waiting.obs, nil
+					default:
+						return 0, err
+					}
 				default:
-					return 0, &zx.Error{Status: status, Text: "zx.Port.Cancel"}
+					panic(err)
 				}
 			}
 		}
