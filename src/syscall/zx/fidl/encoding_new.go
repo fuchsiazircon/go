@@ -2570,8 +2570,8 @@ func (m *mHandle) isOpt() bool {
 func (m *mHandle) marshal(ctx MarshalerContext, v unsafevalue.Value, out *encoder, offset int, depth int) error {
 	// The underlying type of all the handles is a uint32, so we're
 	// safe calling Uint(). This will panic if that is no longer true.
-	raw := zx.Handle(v.Uint32())
-	if raw == zx.HandleInvalid {
+	raw := zx.MakeHandle(v.Uint32())
+	if !raw.IsValid() {
 		if !m.isOpt() {
 			return ErrUnexpectedNullHandle
 		}
@@ -2610,7 +2610,7 @@ func (m *mHandle) unmarshal(ctx MarshalerContext, in *decoder, offset int, depth
 		if !m.isOpt() {
 			return ErrUnexpectedNullHandle
 		}
-		v.SetUint32(uint32(zx.HandleInvalid))
+		v.SetUint32(0) // ARTHUR: this is not ok, we need to make a Handle and copy it into v
 		return nil
 	case handlePresent:
 		if len(in.handleInfos) == 0 {
@@ -2640,7 +2640,7 @@ func (m *mHandle) unmarshal(ctx MarshalerContext, in *decoder, offset int, depth
 			}
 		}
 
-		v.SetUint32(uint32(handle))
+		handle.CopyInto((*uint32)(unsafe.Pointer(v.UnsafeAddr())))
 		return nil
 	default:
 		return newValueError(ErrBadHandleEncoding, h)

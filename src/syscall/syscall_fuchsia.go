@@ -388,7 +388,7 @@ func init() {
 			}
 			switch info.Type {
 			case zx.ObjectTypeChannel:
-				return fdio.NewFileWithCtx(&fidlIo.FileWithCtxInterface{Channel: zx.Channel(zx.StdioHandles[i])}, 0), nil
+				return fdio.NewFileWithCtx(&fidlIo.FileWithCtxInterface{Channel: zx.Channel(zx.StdioHandles[i])}, zx.Event(zx.MakeHandle(zx.HandleInvalid))), nil
 			case zx.ObjectTypeSocket:
 				return fdio.NewPipe(zx.Socket(zx.StdioHandles[i])), nil
 			case zx.ObjectTypeLog:

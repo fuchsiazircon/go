@@ -32,7 +32,7 @@ func Wait(handle zx.Handle, signals zx.Signals, timeout zx.Time) (zx.Signals, er
 	// TODO: support finite timeouts.
 	if timeout != zx.TimensecInfinite {
 		var observed zx.Signals
-		if status := zx.Sys_object_wait_one(handle, signals, timeout, &observed); status != zx.ErrOk {
+		if status := zx.Sys_object_wait_one(0 /* handle */, signals, timeout, &observed); status != zx.ErrOk {
 			return observed, &zx.Error{Status: status, Text: "zxwait.Wait"}
 		}
 		return observed, nil
@@ -153,7 +153,7 @@ func (w *waiter) close(handle zx.Handle, cb func(zx.Handle) error) error {
 	w.mu.Lock()
 	defer w.mu.Unlock()
 	for waiting := range w.mu.allByHandle[handle] {
-		switch status := zx.Sys_port_cancel(zx.Handle(w.port), handle, waiting.key); status {
+		switch status := zx.Sys_port_cancel(0 /* zx.Handle(w.port) */, 0 /* handle */, waiting.key); status {
 		case zx.ErrOk:
 			if err := w.port.Queue(&zx.Packet{Hdr: zx.PacketHeader{
 				Key:  waiting.key,
