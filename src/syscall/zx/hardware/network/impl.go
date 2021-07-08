@@ -790,9 +790,9 @@ func (x SessionFlags) String() string {
 }
 
 type DeviceOpenSessionResponse struct {
-	_       struct{}                `fidl:"s" fidl_size_v1:"12" fidl_alignment_v1:"4"`
-	Session SessionWithCtxInterface `fidl_offset_v1:"0" fidl_handle_subtype:"4"`
-	Fifos   Fifos                   `fidl_offset_v1:"4"`
+	_       struct{}                `fidl:"s" fidl_size_v1:"12" fidl_alignment_v1:"4" fidl_size_v2:"12" fidl_alignment_v2:"4"`
+	Session SessionWithCtxInterface `fidl_offset_v1:"0" fidl_offset_v2:"0" fidl_handle_subtype:"4"`
+	Fifos   Fifos                   `fidl_offset_v1:"4" fidl_offset_v2:"4"`
 }
 
 var _mDeviceOpenSessionResponse = _bindings.CreateLazyMarshaler(DeviceOpenSessionResponse{})
@@ -802,7 +802,7 @@ func (msg *DeviceOpenSessionResponse) Marshaler() _bindings.Marshaler {
 }
 
 type Empty struct {
-	_ struct{} `fidl:"s" fidl_size_v1:"1" fidl_alignment_v1:"1"`
+	_ struct{} `fidl:"s" fidl_size_v1:"1" fidl_alignment_v1:"1" fidl_size_v2:"1" fidl_alignment_v2:"1"`
 }
 
 var _mEmpty = _bindings.CreateLazyMarshaler(Empty{})
@@ -822,13 +822,13 @@ func (msg *Empty) Marshaler() _bindings.Marshaler {
 // that do not perform parsing are encouraged to just use the [`FRAME_FEATURES_RAW`] bit in
 // `features`, which informs the client that all frame features are allowed.
 type FrameTypeSupport struct {
-	_ struct{} `fidl:"s" fidl_size_v1:"12" fidl_alignment_v1:"4"`
+	_ struct{} `fidl:"s" fidl_size_v1:"12" fidl_alignment_v1:"4" fidl_size_v2:"12" fidl_alignment_v2:"4"`
 	// The frame type this support entry refers to.
-	Type FrameType `fidl_offset_v1:"0"`
+	Type FrameType `fidl_offset_v1:"0" fidl_offset_v2:"0"`
 	// The frame type-specific features supported.
-	Features uint32 `fidl_offset_v1:"4"`
+	Features uint32 `fidl_offset_v1:"4" fidl_offset_v2:"4"`
 	// The flags supported for the given frame type.
-	SupportedFlags TxFlags `fidl_offset_v1:"8"`
+	SupportedFlags TxFlags `fidl_offset_v1:"8" fidl_offset_v2:"8"`
 }
 
 var _mFrameTypeSupport = _bindings.CreateLazyMarshaler(FrameTypeSupport{})
@@ -838,7 +838,7 @@ func (msg *FrameTypeSupport) Marshaler() _bindings.Marshaler {
 }
 
 type SessionAttachResponse struct {
-	_ struct{} `fidl:"s" fidl_size_v1:"1" fidl_alignment_v1:"1"`
+	_ struct{} `fidl:"s" fidl_size_v1:"1" fidl_alignment_v1:"1" fidl_size_v2:"1" fidl_alignment_v2:"1"`
 }
 
 var _mSessionAttachResponse = _bindings.CreateLazyMarshaler(SessionAttachResponse{})
@@ -848,7 +848,7 @@ func (msg *SessionAttachResponse) Marshaler() _bindings.Marshaler {
 }
 
 type SessionDetachResponse struct {
-	_ struct{} `fidl:"s" fidl_size_v1:"1" fidl_alignment_v1:"1"`
+	_ struct{} `fidl:"s" fidl_size_v1:"1" fidl_alignment_v1:"1" fidl_size_v2:"1" fidl_alignment_v2:"1"`
 }
 
 var _mSessionDetachResponse = _bindings.CreateLazyMarshaler(SessionDetachResponse{})
@@ -859,16 +859,16 @@ func (msg *SessionDetachResponse) Marshaler() _bindings.Marshaler {
 
 // Data-plane FIFOs.
 type Fifos struct {
-	_ struct{} `fidl:"s" fidl_size_v1:"8" fidl_alignment_v1:"4"`
+	_ struct{} `fidl:"s" fidl_size_v1:"8" fidl_alignment_v1:"4" fidl_size_v2:"8" fidl_alignment_v2:"4"`
 	// Handle for the rx FIFO.
 	//
 	// Clients must write 16-bit descriptor indexes to this FIFO to be able to receive
 	// frames.
-	Rx _zx.Handle `fidl_offset_v1:"0" fidl_handle_subtype:"19" fidl_handle_rights:"2147483648" fidl_bounds:"0"`
+	Rx _zx.Handle `fidl_offset_v1:"0" fidl_offset_v2:"0" fidl_handle_subtype:"19" fidl_handle_rights:"2147483648" fidl_bounds:"0"`
 	// Handle for the tx FIFO.
 	//
 	// Clients write 16-bit descriptor indexes to this FIFO to enqueue outgoing frames.
-	Tx _zx.Handle `fidl_offset_v1:"4" fidl_handle_subtype:"19" fidl_handle_rights:"2147483648" fidl_bounds:"0"`
+	Tx _zx.Handle `fidl_offset_v1:"4" fidl_offset_v2:"4" fidl_handle_subtype:"19" fidl_handle_rights:"2147483648" fidl_bounds:"0"`
 }
 
 var _mFifos = _bindings.CreateLazyMarshaler(Fifos{})
@@ -878,8 +878,8 @@ func (msg *Fifos) Marshaler() _bindings.Marshaler {
 }
 
 type deviceWithCtxGetInfoResponse struct {
-	_    struct{}   `fidl:"s" fidl_size_v1:"16" fidl_alignment_v1:"8"`
-	Info DeviceInfo `fidl_offset_v1:"0"`
+	_    struct{}   `fidl:"s" fidl_size_v1:"16" fidl_alignment_v1:"8" fidl_size_v2:"16" fidl_alignment_v2:"8"`
+	Info DeviceInfo `fidl_offset_v1:"0" fidl_offset_v2:"0"`
 }
 
 var _mdeviceWithCtxGetInfoResponse = _bindings.CreateLazyMarshaler(deviceWithCtxGetInfoResponse{})
@@ -889,9 +889,9 @@ func (msg *deviceWithCtxGetInfoResponse) Marshaler() _bindings.Marshaler {
 }
 
 type deviceWithCtxOpenSessionRequest struct {
-	_           struct{}    `fidl:"s" fidl_size_v1:"32" fidl_alignment_v1:"8"`
-	SessionName string      `fidl_offset_v1:"0" fidl_bounds:"64"`
-	SessionInfo SessionInfo `fidl_offset_v1:"16"`
+	_           struct{}    `fidl:"s" fidl_size_v1:"32" fidl_alignment_v1:"8" fidl_size_v2:"32" fidl_alignment_v2:"8"`
+	SessionName string      `fidl_offset_v1:"0" fidl_offset_v2:"0" fidl_bounds:"64"`
+	SessionInfo SessionInfo `fidl_offset_v1:"16" fidl_offset_v2:"16"`
 }
 
 var _mdeviceWithCtxOpenSessionRequest = _bindings.CreateLazyMarshaler(deviceWithCtxOpenSessionRequest{})
@@ -901,8 +901,8 @@ func (msg *deviceWithCtxOpenSessionRequest) Marshaler() _bindings.Marshaler {
 }
 
 type deviceWithCtxOpenSessionResponse struct {
-	_      struct{}                `fidl:"s" fidl_size_v1:"24" fidl_alignment_v1:"8"`
-	Result DeviceOpenSessionResult `fidl_offset_v1:"0"`
+	_      struct{}                `fidl:"s" fidl_size_v1:"24" fidl_alignment_v1:"8" fidl_size_v2:"16" fidl_alignment_v2:"8"`
+	Result DeviceOpenSessionResult `fidl_offset_v1:"0" fidl_offset_v2:"0"`
 }
 
 var _mdeviceWithCtxOpenSessionResponse = _bindings.CreateLazyMarshaler(deviceWithCtxOpenSessionResponse{})
@@ -912,9 +912,9 @@ func (msg *deviceWithCtxOpenSessionResponse) Marshaler() _bindings.Marshaler {
 }
 
 type deviceWithCtxGetPortRequest struct {
-	_    struct{}                    `fidl:"s" fidl_size_v1:"8" fidl_alignment_v1:"8"`
-	Id   uint8                       `fidl_offset_v1:"0"`
-	Port PortWithCtxInterfaceRequest `fidl_offset_v1:"4" fidl_handle_subtype:"4" fidl_bounds:"0"`
+	_    struct{}                    `fidl:"s" fidl_size_v1:"8" fidl_alignment_v1:"8" fidl_size_v2:"8" fidl_alignment_v2:"8"`
+	Id   uint8                       `fidl_offset_v1:"0" fidl_offset_v2:"0"`
+	Port PortWithCtxInterfaceRequest `fidl_offset_v1:"4" fidl_offset_v2:"4" fidl_handle_subtype:"4" fidl_bounds:"0"`
 }
 
 var _mdeviceWithCtxGetPortRequest = _bindings.CreateLazyMarshaler(deviceWithCtxGetPortRequest{})
@@ -924,8 +924,8 @@ func (msg *deviceWithCtxGetPortRequest) Marshaler() _bindings.Marshaler {
 }
 
 type deviceWithCtxGetPortWatcherRequest struct {
-	_       struct{}                           `fidl:"s" fidl_size_v1:"8" fidl_alignment_v1:"8"`
-	Watcher PortWatcherWithCtxInterfaceRequest `fidl_offset_v1:"0" fidl_handle_subtype:"4" fidl_bounds:"0"`
+	_       struct{}                           `fidl:"s" fidl_size_v1:"8" fidl_alignment_v1:"8" fidl_size_v2:"8" fidl_alignment_v2:"8"`
+	Watcher PortWatcherWithCtxInterfaceRequest `fidl_offset_v1:"0" fidl_offset_v2:"0" fidl_handle_subtype:"4" fidl_bounds:"0"`
 }
 
 var _mdeviceWithCtxGetPortWatcherRequest = _bindings.CreateLazyMarshaler(deviceWithCtxGetPortWatcherRequest{})
@@ -935,8 +935,8 @@ func (msg *deviceWithCtxGetPortWatcherRequest) Marshaler() _bindings.Marshaler {
 }
 
 type portWatcherWithCtxWatchResponse struct {
-	_     struct{}        `fidl:"s" fidl_size_v1:"24" fidl_alignment_v1:"8"`
-	Event DevicePortEvent `fidl_offset_v1:"0"`
+	_     struct{}        `fidl:"s" fidl_size_v1:"24" fidl_alignment_v1:"8" fidl_size_v2:"16" fidl_alignment_v2:"8"`
+	Event DevicePortEvent `fidl_offset_v1:"0" fidl_offset_v2:"0"`
 }
 
 var _mportWatcherWithCtxWatchResponse = _bindings.CreateLazyMarshaler(portWatcherWithCtxWatchResponse{})
@@ -946,8 +946,8 @@ func (msg *portWatcherWithCtxWatchResponse) Marshaler() _bindings.Marshaler {
 }
 
 type deviceInstanceWithCtxGetDeviceRequest struct {
-	_      struct{}                      `fidl:"s" fidl_size_v1:"8" fidl_alignment_v1:"8"`
-	Device DeviceWithCtxInterfaceRequest `fidl_offset_v1:"0" fidl_handle_subtype:"4" fidl_bounds:"0"`
+	_      struct{}                      `fidl:"s" fidl_size_v1:"8" fidl_alignment_v1:"8" fidl_size_v2:"8" fidl_alignment_v2:"8"`
+	Device DeviceWithCtxInterfaceRequest `fidl_offset_v1:"0" fidl_offset_v2:"0" fidl_handle_subtype:"4" fidl_bounds:"0"`
 }
 
 var _mdeviceInstanceWithCtxGetDeviceRequest = _bindings.CreateLazyMarshaler(deviceInstanceWithCtxGetDeviceRequest{})
@@ -957,8 +957,8 @@ func (msg *deviceInstanceWithCtxGetDeviceRequest) Marshaler() _bindings.Marshale
 }
 
 type macAddressingWithCtxGetUnicastAddressResponse struct {
-	_       struct{}              `fidl:"s" fidl_size_v1:"8" fidl_alignment_v1:"8"`
-	Address fuchsianet.MacAddress `fidl_offset_v1:"0"`
+	_       struct{}              `fidl:"s" fidl_size_v1:"8" fidl_alignment_v1:"8" fidl_size_v2:"8" fidl_alignment_v2:"8"`
+	Address fuchsianet.MacAddress `fidl_offset_v1:"0" fidl_offset_v2:"0"`
 }
 
 var _mmacAddressingWithCtxGetUnicastAddressResponse = _bindings.CreateLazyMarshaler(macAddressingWithCtxGetUnicastAddressResponse{})
@@ -968,8 +968,8 @@ func (msg *macAddressingWithCtxGetUnicastAddressResponse) Marshaler() _bindings.
 }
 
 type macAddressingWithCtxSetModeRequest struct {
-	_    struct{}      `fidl:"s" fidl_size_v1:"8" fidl_alignment_v1:"8"`
-	Mode MacFilterMode `fidl_offset_v1:"0"`
+	_    struct{}      `fidl:"s" fidl_size_v1:"8" fidl_alignment_v1:"8" fidl_size_v2:"8" fidl_alignment_v2:"8"`
+	Mode MacFilterMode `fidl_offset_v1:"0" fidl_offset_v2:"0"`
 }
 
 var _mmacAddressingWithCtxSetModeRequest = _bindings.CreateLazyMarshaler(macAddressingWithCtxSetModeRequest{})
@@ -979,8 +979,8 @@ func (msg *macAddressingWithCtxSetModeRequest) Marshaler() _bindings.Marshaler {
 }
 
 type macAddressingWithCtxSetModeResponse struct {
-	_      struct{} `fidl:"s" fidl_size_v1:"8" fidl_alignment_v1:"8"`
-	Status int32    `fidl_offset_v1:"0"`
+	_      struct{} `fidl:"s" fidl_size_v1:"8" fidl_alignment_v1:"8" fidl_size_v2:"8" fidl_alignment_v2:"8"`
+	Status int32    `fidl_offset_v1:"0" fidl_offset_v2:"0"`
 }
 
 var _mmacAddressingWithCtxSetModeResponse = _bindings.CreateLazyMarshaler(macAddressingWithCtxSetModeResponse{})
@@ -990,8 +990,8 @@ func (msg *macAddressingWithCtxSetModeResponse) Marshaler() _bindings.Marshaler 
 }
 
 type macAddressingWithCtxAddMulticastAddressRequest struct {
-	_       struct{}              `fidl:"s" fidl_size_v1:"8" fidl_alignment_v1:"8"`
-	Address fuchsianet.MacAddress `fidl_offset_v1:"0"`
+	_       struct{}              `fidl:"s" fidl_size_v1:"8" fidl_alignment_v1:"8" fidl_size_v2:"8" fidl_alignment_v2:"8"`
+	Address fuchsianet.MacAddress `fidl_offset_v1:"0" fidl_offset_v2:"0"`
 }
 
 var _mmacAddressingWithCtxAddMulticastAddressRequest = _bindings.CreateLazyMarshaler(macAddressingWithCtxAddMulticastAddressRequest{})
@@ -1001,8 +1001,8 @@ func (msg *macAddressingWithCtxAddMulticastAddressRequest) Marshaler() _bindings
 }
 
 type macAddressingWithCtxAddMulticastAddressResponse struct {
-	_      struct{} `fidl:"s" fidl_size_v1:"8" fidl_alignment_v1:"8"`
-	Status int32    `fidl_offset_v1:"0"`
+	_      struct{} `fidl:"s" fidl_size_v1:"8" fidl_alignment_v1:"8" fidl_size_v2:"8" fidl_alignment_v2:"8"`
+	Status int32    `fidl_offset_v1:"0" fidl_offset_v2:"0"`
 }
 
 var _mmacAddressingWithCtxAddMulticastAddressResponse = _bindings.CreateLazyMarshaler(macAddressingWithCtxAddMulticastAddressResponse{})
@@ -1012,8 +1012,8 @@ func (msg *macAddressingWithCtxAddMulticastAddressResponse) Marshaler() _binding
 }
 
 type macAddressingWithCtxRemoveMulticastAddressRequest struct {
-	_       struct{}              `fidl:"s" fidl_size_v1:"8" fidl_alignment_v1:"8"`
-	Address fuchsianet.MacAddress `fidl_offset_v1:"0"`
+	_       struct{}              `fidl:"s" fidl_size_v1:"8" fidl_alignment_v1:"8" fidl_size_v2:"8" fidl_alignment_v2:"8"`
+	Address fuchsianet.MacAddress `fidl_offset_v1:"0" fidl_offset_v2:"0"`
 }
 
 var _mmacAddressingWithCtxRemoveMulticastAddressRequest = _bindings.CreateLazyMarshaler(macAddressingWithCtxRemoveMulticastAddressRequest{})
@@ -1023,8 +1023,8 @@ func (msg *macAddressingWithCtxRemoveMulticastAddressRequest) Marshaler() _bindi
 }
 
 type macAddressingWithCtxRemoveMulticastAddressResponse struct {
-	_      struct{} `fidl:"s" fidl_size_v1:"8" fidl_alignment_v1:"8"`
-	Status int32    `fidl_offset_v1:"0"`
+	_      struct{} `fidl:"s" fidl_size_v1:"8" fidl_alignment_v1:"8" fidl_size_v2:"8" fidl_alignment_v2:"8"`
+	Status int32    `fidl_offset_v1:"0" fidl_offset_v2:"0"`
 }
 
 var _mmacAddressingWithCtxRemoveMulticastAddressResponse = _bindings.CreateLazyMarshaler(macAddressingWithCtxRemoveMulticastAddressResponse{})
@@ -1034,8 +1034,8 @@ func (msg *macAddressingWithCtxRemoveMulticastAddressResponse) Marshaler() _bind
 }
 
 type statusWatcherWithCtxWatchStatusResponse struct {
-	_          struct{}   `fidl:"s" fidl_size_v1:"16" fidl_alignment_v1:"8"`
-	PortStatus PortStatus `fidl_offset_v1:"0"`
+	_          struct{}   `fidl:"s" fidl_size_v1:"16" fidl_alignment_v1:"8" fidl_size_v2:"16" fidl_alignment_v2:"8"`
+	PortStatus PortStatus `fidl_offset_v1:"0" fidl_offset_v2:"0"`
 }
 
 var _mstatusWatcherWithCtxWatchStatusResponse = _bindings.CreateLazyMarshaler(statusWatcherWithCtxWatchStatusResponse{})
@@ -1045,8 +1045,8 @@ func (msg *statusWatcherWithCtxWatchStatusResponse) Marshaler() _bindings.Marsha
 }
 
 type portWithCtxGetInfoResponse struct {
-	_    struct{} `fidl:"s" fidl_size_v1:"16" fidl_alignment_v1:"8"`
-	Info PortInfo `fidl_offset_v1:"0"`
+	_    struct{} `fidl:"s" fidl_size_v1:"16" fidl_alignment_v1:"8" fidl_size_v2:"16" fidl_alignment_v2:"8"`
+	Info PortInfo `fidl_offset_v1:"0" fidl_offset_v2:"0"`
 }
 
 var _mportWithCtxGetInfoResponse = _bindings.CreateLazyMarshaler(portWithCtxGetInfoResponse{})
@@ -1056,8 +1056,8 @@ func (msg *portWithCtxGetInfoResponse) Marshaler() _bindings.Marshaler {
 }
 
 type portWithCtxGetStatusResponse struct {
-	_      struct{}   `fidl:"s" fidl_size_v1:"16" fidl_alignment_v1:"8"`
-	Status PortStatus `fidl_offset_v1:"0"`
+	_      struct{}   `fidl:"s" fidl_size_v1:"16" fidl_alignment_v1:"8" fidl_size_v2:"16" fidl_alignment_v2:"8"`
+	Status PortStatus `fidl_offset_v1:"0" fidl_offset_v2:"0"`
 }
 
 var _mportWithCtxGetStatusResponse = _bindings.CreateLazyMarshaler(portWithCtxGetStatusResponse{})
@@ -1067,9 +1067,9 @@ func (msg *portWithCtxGetStatusResponse) Marshaler() _bindings.Marshaler {
 }
 
 type portWithCtxGetStatusWatcherRequest struct {
-	_       struct{}                             `fidl:"s" fidl_size_v1:"8" fidl_alignment_v1:"8"`
-	Watcher StatusWatcherWithCtxInterfaceRequest `fidl_offset_v1:"0" fidl_handle_subtype:"4" fidl_bounds:"0"`
-	Buffer  uint32                               `fidl_offset_v1:"4"`
+	_       struct{}                             `fidl:"s" fidl_size_v1:"8" fidl_alignment_v1:"8" fidl_size_v2:"8" fidl_alignment_v2:"8"`
+	Watcher StatusWatcherWithCtxInterfaceRequest `fidl_offset_v1:"0" fidl_offset_v2:"0" fidl_handle_subtype:"4" fidl_bounds:"0"`
+	Buffer  uint32                               `fidl_offset_v1:"4" fidl_offset_v2:"4"`
 }
 
 var _mportWithCtxGetStatusWatcherRequest = _bindings.CreateLazyMarshaler(portWithCtxGetStatusWatcherRequest{})
@@ -1079,8 +1079,8 @@ func (msg *portWithCtxGetStatusWatcherRequest) Marshaler() _bindings.Marshaler {
 }
 
 type portWithCtxGetMacRequest struct {
-	_   struct{}                             `fidl:"s" fidl_size_v1:"8" fidl_alignment_v1:"8"`
-	Mac MacAddressingWithCtxInterfaceRequest `fidl_offset_v1:"0" fidl_handle_subtype:"4" fidl_bounds:"0"`
+	_   struct{}                             `fidl:"s" fidl_size_v1:"8" fidl_alignment_v1:"8" fidl_size_v2:"8" fidl_alignment_v2:"8"`
+	Mac MacAddressingWithCtxInterfaceRequest `fidl_offset_v1:"0" fidl_offset_v2:"0" fidl_handle_subtype:"4" fidl_bounds:"0"`
 }
 
 var _mportWithCtxGetMacRequest = _bindings.CreateLazyMarshaler(portWithCtxGetMacRequest{})
@@ -1090,9 +1090,9 @@ func (msg *portWithCtxGetMacRequest) Marshaler() _bindings.Marshaler {
 }
 
 type sessionWithCtxAttachRequest struct {
-	_        struct{}    `fidl:"s" fidl_size_v1:"24" fidl_alignment_v1:"8"`
-	Port     uint8       `fidl_offset_v1:"0"`
-	RxFrames []FrameType `fidl_offset_v1:"8" fidl_bounds:"4"`
+	_        struct{}    `fidl:"s" fidl_size_v1:"24" fidl_alignment_v1:"8" fidl_size_v2:"24" fidl_alignment_v2:"8"`
+	Port     uint8       `fidl_offset_v1:"0" fidl_offset_v2:"0"`
+	RxFrames []FrameType `fidl_offset_v1:"8" fidl_offset_v2:"8" fidl_bounds:"4"`
 }
 
 var _msessionWithCtxAttachRequest = _bindings.CreateLazyMarshaler(sessionWithCtxAttachRequest{})
@@ -1102,8 +1102,8 @@ func (msg *sessionWithCtxAttachRequest) Marshaler() _bindings.Marshaler {
 }
 
 type sessionWithCtxAttachResponse struct {
-	_      struct{}            `fidl:"s" fidl_size_v1:"24" fidl_alignment_v1:"8"`
-	Result SessionAttachResult `fidl_offset_v1:"0"`
+	_      struct{}            `fidl:"s" fidl_size_v1:"24" fidl_alignment_v1:"8" fidl_size_v2:"16" fidl_alignment_v2:"8"`
+	Result SessionAttachResult `fidl_offset_v1:"0" fidl_offset_v2:"0"`
 }
 
 var _msessionWithCtxAttachResponse = _bindings.CreateLazyMarshaler(sessionWithCtxAttachResponse{})
@@ -1113,8 +1113,8 @@ func (msg *sessionWithCtxAttachResponse) Marshaler() _bindings.Marshaler {
 }
 
 type sessionWithCtxDetachRequest struct {
-	_    struct{} `fidl:"s" fidl_size_v1:"8" fidl_alignment_v1:"8"`
-	Port uint8    `fidl_offset_v1:"0"`
+	_    struct{} `fidl:"s" fidl_size_v1:"8" fidl_alignment_v1:"8" fidl_size_v2:"8" fidl_alignment_v2:"8"`
+	Port uint8    `fidl_offset_v1:"0" fidl_offset_v2:"0"`
 }
 
 var _msessionWithCtxDetachRequest = _bindings.CreateLazyMarshaler(sessionWithCtxDetachRequest{})
@@ -1124,8 +1124,8 @@ func (msg *sessionWithCtxDetachRequest) Marshaler() _bindings.Marshaler {
 }
 
 type sessionWithCtxDetachResponse struct {
-	_      struct{}            `fidl:"s" fidl_size_v1:"24" fidl_alignment_v1:"8"`
-	Result SessionDetachResult `fidl_offset_v1:"0"`
+	_      struct{}            `fidl:"s" fidl_size_v1:"24" fidl_alignment_v1:"8" fidl_size_v2:"16" fidl_alignment_v2:"8"`
+	Result SessionDetachResult `fidl_offset_v1:"0" fidl_offset_v2:"0"`
 }
 
 var _msessionWithCtxDetachResponse = _bindings.CreateLazyMarshaler(sessionWithCtxDetachResponse{})
@@ -1142,7 +1142,7 @@ const (
 )
 
 type DeviceOpenSessionResult struct {
-	I_deviceOpenSessionResultTag `fidl:"x!" fidl_size_v1:"24" fidl_alignment_v1:"8" fidl_resource:"true"`
+	I_deviceOpenSessionResultTag `fidl:"x!" fidl_size_v1:"24" fidl_alignment_v1:"8" fidl_size_v2:"16" fidl_alignment_v2:"8" fidl_resource:"true"`
 	Response                     DeviceOpenSessionResponse `fidl_ordinal:"1"`
 	Err                          int32                     `fidl_ordinal:"2"`
 }
@@ -1201,7 +1201,7 @@ const (
 
 // Port creation and destruction events.
 type DevicePortEvent struct {
-	I_devicePortEventTag `fidl:"x!" fidl_size_v1:"24" fidl_alignment_v1:"8" fidl_resource:"false"`
+	I_devicePortEventTag `fidl:"x!" fidl_size_v1:"24" fidl_alignment_v1:"8" fidl_size_v2:"16" fidl_alignment_v2:"8" fidl_resource:"false"`
 	// Port existed when watcher was created.
 	Existing uint8 `fidl_ordinal:"1"`
 	// New port was added to device.
@@ -1293,7 +1293,7 @@ const (
 )
 
 type SessionAttachResult struct {
-	I_sessionAttachResultTag `fidl:"x!" fidl_size_v1:"24" fidl_alignment_v1:"8" fidl_resource:"false"`
+	I_sessionAttachResultTag `fidl:"x!" fidl_size_v1:"24" fidl_alignment_v1:"8" fidl_size_v2:"16" fidl_alignment_v2:"8" fidl_resource:"false"`
 	Response                 SessionAttachResponse `fidl_ordinal:"1"`
 	Err                      int32                 `fidl_ordinal:"2"`
 }
@@ -1349,7 +1349,7 @@ const (
 )
 
 type SessionDetachResult struct {
-	I_sessionDetachResultTag `fidl:"x!" fidl_size_v1:"24" fidl_alignment_v1:"8" fidl_resource:"false"`
+	I_sessionDetachResultTag `fidl:"x!" fidl_size_v1:"24" fidl_alignment_v1:"8" fidl_size_v2:"16" fidl_alignment_v2:"8" fidl_resource:"false"`
 	Response                 SessionDetachResponse `fidl_ordinal:"1"`
 	Err                      int32                 `fidl_ordinal:"2"`
 }
@@ -1399,7 +1399,7 @@ func SessionDetachResultWithErr(err int32) SessionDetachResult {
 
 // Network device information.
 type DeviceInfo struct {
-	_             struct{} `fidl:"t" fidl_size_v1:"16" fidl_alignment_v1:"8" fidl_resource:"false"`
+	_             struct{} `fidl:"t" fidl_size_v1:"16" fidl_alignment_v1:"8" fidl_size_v2:"16" fidl_alignment_v2:"8" fidl_resource:"false"`
 	I_unknownData interface{}
 	// Minimum descriptor length, in 64-bit words. Required.
 	//
@@ -1792,7 +1792,7 @@ func (u *DeviceInfo) GetUnknownData() map[uint64]_bindings.UnknownData {
 
 // Dynamic port information.
 type PortStatus struct {
-	_             struct{} `fidl:"t" fidl_size_v1:"16" fidl_alignment_v1:"8" fidl_resource:"false"`
+	_             struct{} `fidl:"t" fidl_size_v1:"16" fidl_alignment_v1:"8" fidl_size_v2:"16" fidl_alignment_v2:"8" fidl_resource:"false"`
 	I_unknownData interface{}
 	// Port status flags.
 	Flags        StatusFlags `fidl_ordinal:"1"`
@@ -1863,7 +1863,7 @@ func (u *PortStatus) GetUnknownData() map[uint64]_bindings.UnknownData {
 
 // Logical port information.
 type PortInfo struct {
-	_             struct{} `fidl:"t" fidl_size_v1:"16" fidl_alignment_v1:"8" fidl_resource:"false"`
+	_             struct{} `fidl:"t" fidl_size_v1:"16" fidl_alignment_v1:"8" fidl_size_v2:"16" fidl_alignment_v2:"8" fidl_resource:"false"`
 	I_unknownData interface{}
 	// Port's identifier. Required.
 	Id        uint8 `fidl_ordinal:"1"`
@@ -1996,7 +1996,7 @@ func (u *PortInfo) GetUnknownData() map[uint64]_bindings.UnknownData {
 
 // Session configuration.
 type SessionInfo struct {
-	_             struct{} `fidl:"t" fidl_size_v1:"16" fidl_alignment_v1:"8" fidl_resource:"true"`
+	_             struct{} `fidl:"t" fidl_size_v1:"16" fidl_alignment_v1:"8" fidl_size_v2:"16" fidl_alignment_v2:"8" fidl_resource:"true"`
 	I_unknownData interface{}
 	// VMO containing the descriptors. Required.
 	//

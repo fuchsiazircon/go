@@ -19,9 +19,9 @@ import (
 // data. `fuchsia.mem.Buffer` is a standard struct that aggregate the VMO
 // and its size.
 type Buffer struct {
-	_ struct{} `fidl:"s" fidl_size_v1:"16" fidl_alignment_v1:"8"`
+	_ struct{} `fidl:"s" fidl_size_v1:"16" fidl_alignment_v1:"8" fidl_size_v2:"16" fidl_alignment_v2:"8"`
 	// The vmo that contains the buffer.
-	Vmo _zx.VMO `fidl_offset_v1:"0" fidl_handle_subtype:"3" fidl_handle_rights:"2147483648" fidl_bounds:"0"`
+	Vmo _zx.VMO `fidl_offset_v1:"0" fidl_offset_v2:"0" fidl_handle_subtype:"3" fidl_handle_rights:"2147483648" fidl_bounds:"0"`
 	// The number of bytes in the buffer.
 	//
 	// The content of the buffer begin at the start of the VMO and continue
@@ -29,7 +29,7 @@ type Buffer struct {
 	// the beginning of the VMO, use `Range` rather than buffer.
 	//
 	// This size must not be greater than the physical size of the VMO.
-	Size uint64 `fidl_offset_v1:"8"`
+	Size uint64 `fidl_offset_v1:"8" fidl_offset_v2:"8"`
 }
 
 var _mBuffer = _bindings.CreateLazyMarshaler(Buffer{})
@@ -40,15 +40,15 @@ func (msg *Buffer) Marshaler() _bindings.Marshaler {
 
 // A range of bytes within a VMO.
 type Range struct {
-	_ struct{} `fidl:"s" fidl_size_v1:"24" fidl_alignment_v1:"8"`
+	_ struct{} `fidl:"s" fidl_size_v1:"24" fidl_alignment_v1:"8" fidl_size_v2:"24" fidl_alignment_v2:"8"`
 	// The vmo that contains the bytes.
-	Vmo _zx.VMO `fidl_offset_v1:"0" fidl_handle_subtype:"3" fidl_handle_rights:"2147483648" fidl_bounds:"0"`
+	Vmo _zx.VMO `fidl_offset_v1:"0" fidl_offset_v2:"0" fidl_handle_subtype:"3" fidl_handle_rights:"2147483648" fidl_bounds:"0"`
 	// The offset of the first byte within the range relative to the start of
 	// the VMO.
 	//
 	// For example, if `offset` is zero, then the first byte in the range is
 	// the first byte in the VMO.
-	Offset uint64 `fidl_offset_v1:"8"`
+	Offset uint64 `fidl_offset_v1:"8" fidl_offset_v2:"8"`
 	// The number of bytes in the range.
 	//
 	// For example, if the offset is 3 and the size is 2, and the VMO starts
@@ -56,7 +56,7 @@ type Range struct {
 	//
 	// The sum of the offset and the size must not be greater than the
 	// physical size of the VMO.
-	Size uint64 `fidl_offset_v1:"16"`
+	Size uint64 `fidl_offset_v1:"16" fidl_offset_v2:"16"`
 }
 
 var _mRange = _bindings.CreateLazyMarshaler(Range{})
@@ -80,7 +80,7 @@ const (
 // `bytes`) but also need to support arbitrary amounts of data (i.e., which
 // need to be provided out-of-line in a `Buffer`).
 type Data struct {
-	I_dataTag     `fidl:"x" fidl_size_v1:"24" fidl_alignment_v1:"8" fidl_resource:"true"`
+	I_dataTag     `fidl:"x" fidl_size_v1:"24" fidl_alignment_v1:"8" fidl_size_v2:"16" fidl_alignment_v2:"8" fidl_resource:"true"`
 	I_unknownData interface{}
 	// The binary data provided inline in the message.
 	Bytes []uint8 `fidl_bounds:"" fidl_ordinal:"1"`
