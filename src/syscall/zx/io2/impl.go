@@ -1044,7 +1044,7 @@ func (x Operations) String() string {
 // }
 // ```
 type RightsRequest struct {
-	_ struct{} `fidl:"s" fidl_size_v1:"24" fidl_alignment_v1:"8"`
+	_ struct{} `fidl:"s" fidl_size_v1:"24" fidl_alignment_v1:"8" fidl_size_v2:"24" fidl_alignment_v2:"8"`
 	// Sets an upper bound on the resulting rights. The exact rights will
 	// depend on `resolution`.
 	//
@@ -1059,7 +1059,7 @@ type RightsRequest struct {
 	//   `ZX_ERR_ACCESS_DENIED` epitaph.
 	// * Otherwise, the proxy should forward the `Open` call as usual,
 	//   but update `at_most` with the shrunk rights.
-	AtMost Operations `fidl_offset_v1:"0"`
+	AtMost Operations `fidl_offset_v1:"0" fidl_offset_v2:"0"`
 	// Sets a lower bound on the resulting rights. The exact rights will
 	// depend on `resolution`.
 	//
@@ -1081,10 +1081,10 @@ type RightsRequest struct {
 	//
 	// using the superset (`⊃`), proper superset (`⊋`),
 	// and empty set (`{}`) notations.
-	AtLeast Operations `fidl_offset_v1:"8"`
+	AtLeast Operations `fidl_offset_v1:"8" fidl_offset_v2:"8"`
 	// Controls how the rights on the new connection are computed from
 	// `at_most` and `at_least`. See [`fuchsia.io2/RightsResolution`].
-	Resolution RightsResolution `fidl_offset_v1:"16"`
+	Resolution RightsResolution `fidl_offset_v1:"16" fidl_offset_v2:"16"`
 }
 
 var _mRightsRequest = _bindings.CreateLazyMarshaler(RightsRequest{})
@@ -1094,7 +1094,7 @@ func (msg *RightsRequest) Marshaler() _bindings.Marshaler {
 }
 
 type DirectoryUnlinkResponse struct {
-	_ struct{} `fidl:"s" fidl_size_v1:"1" fidl_alignment_v1:"1"`
+	_ struct{} `fidl:"s" fidl_size_v1:"1" fidl_alignment_v1:"1" fidl_size_v2:"1" fidl_alignment_v2:"1"`
 }
 
 var _mDirectoryUnlinkResponse = _bindings.CreateLazyMarshaler(DirectoryUnlinkResponse{})
@@ -1104,7 +1104,7 @@ func (msg *DirectoryUnlinkResponse) Marshaler() _bindings.Marshaler {
 }
 
 type DirectoryUnlink2Response struct {
-	_ struct{} `fidl:"s" fidl_size_v1:"1" fidl_alignment_v1:"1"`
+	_ struct{} `fidl:"s" fidl_size_v1:"1" fidl_alignment_v1:"1" fidl_size_v2:"1" fidl_alignment_v2:"1"`
 }
 
 var _mDirectoryUnlink2Response = _bindings.CreateLazyMarshaler(DirectoryUnlink2Response{})
@@ -1114,7 +1114,7 @@ func (msg *DirectoryUnlink2Response) Marshaler() _bindings.Marshaler {
 }
 
 type DirectoryRenameResponse struct {
-	_ struct{} `fidl:"s" fidl_size_v1:"1" fidl_alignment_v1:"1"`
+	_ struct{} `fidl:"s" fidl_size_v1:"1" fidl_alignment_v1:"1" fidl_size_v2:"1" fidl_alignment_v2:"1"`
 }
 
 var _mDirectoryRenameResponse = _bindings.CreateLazyMarshaler(DirectoryRenameResponse{})
@@ -1124,7 +1124,7 @@ func (msg *DirectoryRenameResponse) Marshaler() _bindings.Marshaler {
 }
 
 type DirectoryLinkResponse struct {
-	_ struct{} `fidl:"s" fidl_size_v1:"1" fidl_alignment_v1:"1"`
+	_ struct{} `fidl:"s" fidl_size_v1:"1" fidl_alignment_v1:"1" fidl_size_v2:"1" fidl_alignment_v2:"1"`
 }
 
 var _mDirectoryLinkResponse = _bindings.CreateLazyMarshaler(DirectoryLinkResponse{})
@@ -1134,8 +1134,8 @@ func (msg *DirectoryLinkResponse) Marshaler() _bindings.Marshaler {
 }
 
 type DirectoryIteratorGetNextResponse struct {
-	_       struct{}         `fidl:"s" fidl_size_v1:"16" fidl_alignment_v1:"8"`
-	Entries []DirectoryEntry `fidl_offset_v1:"0" fidl_bounds:"8192"`
+	_       struct{}         `fidl:"s" fidl_size_v1:"16" fidl_alignment_v1:"8" fidl_size_v2:"16" fidl_alignment_v2:"8"`
+	Entries []DirectoryEntry `fidl_offset_v1:"0" fidl_offset_v2:"0" fidl_bounds:"8192"`
 }
 
 var _mDirectoryIteratorGetNextResponse = _bindings.CreateLazyMarshaler(DirectoryIteratorGetNextResponse{})
@@ -1145,7 +1145,7 @@ func (msg *DirectoryIteratorGetNextResponse) Marshaler() _bindings.Marshaler {
 }
 
 type IdleEvent struct {
-	_ struct{} `fidl:"s" fidl_size_v1:"1" fidl_alignment_v1:"1"`
+	_ struct{} `fidl:"s" fidl_size_v1:"1" fidl_alignment_v1:"1" fidl_size_v2:"1" fidl_alignment_v2:"1"`
 }
 
 var _mIdleEvent = _bindings.CreateLazyMarshaler(IdleEvent{})
@@ -1155,8 +1155,8 @@ func (msg *IdleEvent) Marshaler() _bindings.Marshaler {
 }
 
 type FileSeekResponse struct {
-	_               struct{} `fidl:"s" fidl_size_v1:"8" fidl_alignment_v1:"8"`
-	OffsetFromStart uint64   `fidl_offset_v1:"0"`
+	_               struct{} `fidl:"s" fidl_size_v1:"8" fidl_alignment_v1:"8" fidl_size_v2:"8" fidl_alignment_v2:"8"`
+	OffsetFromStart uint64   `fidl_offset_v1:"0" fidl_offset_v2:"0"`
 }
 
 var _mFileSeekResponse = _bindings.CreateLazyMarshaler(FileSeekResponse{})
@@ -1166,8 +1166,8 @@ func (msg *FileSeekResponse) Marshaler() _bindings.Marshaler {
 }
 
 type FileReadResponse struct {
-	_    struct{} `fidl:"s" fidl_size_v1:"16" fidl_alignment_v1:"8"`
-	Data []uint8  `fidl_offset_v1:"0" fidl_bounds:"8192"`
+	_    struct{} `fidl:"s" fidl_size_v1:"16" fidl_alignment_v1:"8" fidl_size_v2:"16" fidl_alignment_v2:"8"`
+	Data []uint8  `fidl_offset_v1:"0" fidl_offset_v2:"0" fidl_bounds:"8192"`
 }
 
 var _mFileReadResponse = _bindings.CreateLazyMarshaler(FileReadResponse{})
@@ -1177,8 +1177,8 @@ func (msg *FileReadResponse) Marshaler() _bindings.Marshaler {
 }
 
 type FileWriteResponse struct {
-	_           struct{} `fidl:"s" fidl_size_v1:"8" fidl_alignment_v1:"8"`
-	ActualCount uint64   `fidl_offset_v1:"0"`
+	_           struct{} `fidl:"s" fidl_size_v1:"8" fidl_alignment_v1:"8" fidl_size_v2:"8" fidl_alignment_v2:"8"`
+	ActualCount uint64   `fidl_offset_v1:"0" fidl_offset_v2:"0"`
 }
 
 var _mFileWriteResponse = _bindings.CreateLazyMarshaler(FileWriteResponse{})
@@ -1188,8 +1188,8 @@ func (msg *FileWriteResponse) Marshaler() _bindings.Marshaler {
 }
 
 type FileReadAtResponse struct {
-	_    struct{} `fidl:"s" fidl_size_v1:"16" fidl_alignment_v1:"8"`
-	Data []uint8  `fidl_offset_v1:"0" fidl_bounds:"8192"`
+	_    struct{} `fidl:"s" fidl_size_v1:"16" fidl_alignment_v1:"8" fidl_size_v2:"16" fidl_alignment_v2:"8"`
+	Data []uint8  `fidl_offset_v1:"0" fidl_offset_v2:"0" fidl_bounds:"8192"`
 }
 
 var _mFileReadAtResponse = _bindings.CreateLazyMarshaler(FileReadAtResponse{})
@@ -1199,8 +1199,8 @@ func (msg *FileReadAtResponse) Marshaler() _bindings.Marshaler {
 }
 
 type FileWriteAtResponse struct {
-	_           struct{} `fidl:"s" fidl_size_v1:"8" fidl_alignment_v1:"8"`
-	ActualCount uint64   `fidl_offset_v1:"0"`
+	_           struct{} `fidl:"s" fidl_size_v1:"8" fidl_alignment_v1:"8" fidl_size_v2:"8" fidl_alignment_v2:"8"`
+	ActualCount uint64   `fidl_offset_v1:"0" fidl_offset_v2:"0"`
 }
 
 var _mFileWriteAtResponse = _bindings.CreateLazyMarshaler(FileWriteAtResponse{})
@@ -1210,7 +1210,7 @@ func (msg *FileWriteAtResponse) Marshaler() _bindings.Marshaler {
 }
 
 type FileResizeResponse struct {
-	_ struct{} `fidl:"s" fidl_size_v1:"1" fidl_alignment_v1:"1"`
+	_ struct{} `fidl:"s" fidl_size_v1:"1" fidl_alignment_v1:"1" fidl_size_v2:"1" fidl_alignment_v2:"1"`
 }
 
 var _mFileResizeResponse = _bindings.CreateLazyMarshaler(FileResizeResponse{})
@@ -1220,8 +1220,8 @@ func (msg *FileResizeResponse) Marshaler() _bindings.Marshaler {
 }
 
 type FileGetMemRangeResponse struct {
-	_      struct{}         `fidl:"s" fidl_size_v1:"24" fidl_alignment_v1:"8"`
-	Buffer fuchsiamem.Range `fidl_offset_v1:"0"`
+	_      struct{}         `fidl:"s" fidl_size_v1:"24" fidl_alignment_v1:"8" fidl_size_v2:"24" fidl_alignment_v2:"8"`
+	Buffer fuchsiamem.Range `fidl_offset_v1:"0" fidl_offset_v2:"0"`
 }
 
 var _mFileGetMemRangeResponse = _bindings.CreateLazyMarshaler(FileGetMemRangeResponse{})
@@ -1231,12 +1231,12 @@ func (msg *FileGetMemRangeResponse) Marshaler() _bindings.Marshaler {
 }
 
 type InotifyEvent struct {
-	_               struct{}         `fidl:"s" fidl_size_v1:"32" fidl_alignment_v1:"8"`
-	WatchDescriptor uint32           `fidl_offset_v1:"0"`
-	Mask            InotifyWatchMask `fidl_offset_v1:"4"`
-	Cookie          uint32           `fidl_offset_v1:"8"`
-	Len             uint32           `fidl_offset_v1:"12"`
-	Filename        string           `fidl_offset_v1:"16" fidl_bounds:"4095"`
+	_               struct{}         `fidl:"s" fidl_size_v1:"32" fidl_alignment_v1:"8" fidl_size_v2:"32" fidl_alignment_v2:"8"`
+	WatchDescriptor uint32           `fidl_offset_v1:"0" fidl_offset_v2:"0"`
+	Mask            InotifyWatchMask `fidl_offset_v1:"4" fidl_offset_v2:"4"`
+	Cookie          uint32           `fidl_offset_v1:"8" fidl_offset_v2:"8"`
+	Len             uint32           `fidl_offset_v1:"12" fidl_offset_v2:"12"`
+	Filename        string           `fidl_offset_v1:"16" fidl_offset_v2:"16" fidl_bounds:"4095"`
 }
 
 var _mInotifyEvent = _bindings.CreateLazyMarshaler(InotifyEvent{})
@@ -1246,7 +1246,7 @@ func (msg *InotifyEvent) Marshaler() _bindings.Marshaler {
 }
 
 type AdvisoryLockingAdvisoryLockResponse struct {
-	_ struct{} `fidl:"s" fidl_size_v1:"1" fidl_alignment_v1:"1"`
+	_ struct{} `fidl:"s" fidl_size_v1:"1" fidl_alignment_v1:"1" fidl_size_v2:"1" fidl_alignment_v2:"1"`
 }
 
 var _mAdvisoryLockingAdvisoryLockResponse = _bindings.CreateLazyMarshaler(AdvisoryLockingAdvisoryLockResponse{})
@@ -1260,12 +1260,12 @@ func (msg *AdvisoryLockingAdvisoryLockResponse) Marshaler() _bindings.Marshaler 
 // The range can extend beyond the end of the file but cannot extend beyond
 // the beginning of the file.
 type AdvisoryLockRange struct {
-	_ struct{} `fidl:"s" fidl_size_v1:"24" fidl_alignment_v1:"8"`
+	_ struct{} `fidl:"s" fidl_size_v1:"24" fidl_alignment_v1:"8" fidl_size_v2:"24" fidl_alignment_v2:"8"`
 	// The location in the file from which [`offset`] is computed.
-	Origin SeekOrigin `fidl_offset_v1:"0"`
+	Origin SeekOrigin `fidl_offset_v1:"0" fidl_offset_v2:"0"`
 	// The start of the byte range, expressed as an offset from [`origin`].
 	// Cannot be negative if [`origin`] is [`SeekOrigin.START`].
-	Offset int64 `fidl_offset_v1:"8"`
+	Offset int64 `fidl_offset_v1:"8" fidl_offset_v2:"8"`
 	// The length of the byte range in bytes.
 	//
 	// If the length is zero, then the byte range exends until the end of the
@@ -1274,7 +1274,7 @@ type AdvisoryLockRange struct {
 	// If the length is negative, the byte range includes the bytes `offset` +
 	// `length` up to, and including, `offset` - 1, provided this range does
 	// not extend beyond the beginning of the file.
-	Length int64 `fidl_offset_v1:"16"`
+	Length int64 `fidl_offset_v1:"16" fidl_offset_v2:"16"`
 }
 
 var _mAdvisoryLockRange = _bindings.CreateLazyMarshaler(AdvisoryLockRange{})
@@ -1284,8 +1284,8 @@ func (msg *AdvisoryLockRange) Marshaler() _bindings.Marshaler {
 }
 
 type NodeGetTokenResponse struct {
-	_     struct{}  `fidl:"s" fidl_size_v1:"4" fidl_alignment_v1:"4"`
-	Token _zx.Event `fidl_offset_v1:"0" fidl_handle_subtype:"5" fidl_handle_rights:"2147483648" fidl_bounds:"0"`
+	_     struct{}  `fidl:"s" fidl_size_v1:"4" fidl_alignment_v1:"4" fidl_size_v2:"4" fidl_alignment_v2:"4"`
+	Token _zx.Event `fidl_offset_v1:"0" fidl_offset_v2:"0" fidl_handle_subtype:"5" fidl_handle_rights:"2147483648" fidl_bounds:"0"`
 }
 
 var _mNodeGetTokenResponse = _bindings.CreateLazyMarshaler(NodeGetTokenResponse{})
@@ -1295,8 +1295,8 @@ func (msg *NodeGetTokenResponse) Marshaler() _bindings.Marshaler {
 }
 
 type NodeGetAttributesResponse struct {
-	_          struct{}       `fidl:"s" fidl_size_v1:"16" fidl_alignment_v1:"8"`
-	Attributes NodeAttributes `fidl_offset_v1:"0"`
+	_          struct{}       `fidl:"s" fidl_size_v1:"16" fidl_alignment_v1:"8" fidl_size_v2:"16" fidl_alignment_v2:"8"`
+	Attributes NodeAttributes `fidl_offset_v1:"0" fidl_offset_v2:"0"`
 }
 
 var _mNodeGetAttributesResponse = _bindings.CreateLazyMarshaler(NodeGetAttributesResponse{})
@@ -1306,7 +1306,7 @@ func (msg *NodeGetAttributesResponse) Marshaler() _bindings.Marshaler {
 }
 
 type NodeUpdateAttributesResponse struct {
-	_ struct{} `fidl:"s" fidl_size_v1:"1" fidl_alignment_v1:"1"`
+	_ struct{} `fidl:"s" fidl_size_v1:"1" fidl_alignment_v1:"1" fidl_size_v2:"1" fidl_alignment_v2:"1"`
 }
 
 var _mNodeUpdateAttributesResponse = _bindings.CreateLazyMarshaler(NodeUpdateAttributesResponse{})
@@ -1316,7 +1316,7 @@ func (msg *NodeUpdateAttributesResponse) Marshaler() _bindings.Marshaler {
 }
 
 type NodeSyncResponse struct {
-	_ struct{} `fidl:"s" fidl_size_v1:"1" fidl_alignment_v1:"1"`
+	_ struct{} `fidl:"s" fidl_size_v1:"1" fidl_alignment_v1:"1" fidl_size_v2:"1" fidl_alignment_v2:"1"`
 }
 
 var _mNodeSyncResponse = _bindings.CreateLazyMarshaler(NodeSyncResponse{})
@@ -1326,9 +1326,9 @@ func (msg *NodeSyncResponse) Marshaler() _bindings.Marshaler {
 }
 
 type debuglogWithCtxReopenRequest struct {
-	_             struct{}          `fidl:"s" fidl_size_v1:"24" fidl_alignment_v1:"8"`
-	Options       ConnectionOptions `fidl_offset_v1:"0"`
-	ObjectRequest _zx.Channel       `fidl_offset_v1:"16" fidl_handle_subtype:"4" fidl_handle_rights:"2147483648" fidl_bounds:"0"`
+	_             struct{}          `fidl:"s" fidl_size_v1:"24" fidl_alignment_v1:"8" fidl_size_v2:"24" fidl_alignment_v2:"8"`
+	Options       ConnectionOptions `fidl_offset_v1:"0" fidl_offset_v2:"0"`
+	ObjectRequest _zx.Channel       `fidl_offset_v1:"16" fidl_offset_v2:"16" fidl_handle_subtype:"4" fidl_handle_rights:"2147483648" fidl_bounds:"0"`
 }
 
 var _mdebuglogWithCtxReopenRequest = _bindings.CreateLazyMarshaler(debuglogWithCtxReopenRequest{})
@@ -1338,8 +1338,8 @@ func (msg *debuglogWithCtxReopenRequest) Marshaler() _bindings.Marshaler {
 }
 
 type debuglogWithCtxDescribeRequest struct {
-	_     struct{}            `fidl:"s" fidl_size_v1:"8" fidl_alignment_v1:"8"`
-	Query ConnectionInfoQuery `fidl_offset_v1:"0"`
+	_     struct{}            `fidl:"s" fidl_size_v1:"8" fidl_alignment_v1:"8" fidl_size_v2:"8" fidl_alignment_v2:"8"`
+	Query ConnectionInfoQuery `fidl_offset_v1:"0" fidl_offset_v2:"0"`
 }
 
 var _mdebuglogWithCtxDescribeRequest = _bindings.CreateLazyMarshaler(debuglogWithCtxDescribeRequest{})
@@ -1349,8 +1349,8 @@ func (msg *debuglogWithCtxDescribeRequest) Marshaler() _bindings.Marshaler {
 }
 
 type debuglogWithCtxDescribeResponse struct {
-	_    struct{}       `fidl:"s" fidl_size_v1:"16" fidl_alignment_v1:"8"`
-	Info ConnectionInfo `fidl_offset_v1:"0"`
+	_    struct{}       `fidl:"s" fidl_size_v1:"16" fidl_alignment_v1:"8" fidl_size_v2:"16" fidl_alignment_v2:"8"`
+	Info ConnectionInfo `fidl_offset_v1:"0" fidl_offset_v2:"0"`
 }
 
 var _mdebuglogWithCtxDescribeResponse = _bindings.CreateLazyMarshaler(debuglogWithCtxDescribeResponse{})
@@ -1360,8 +1360,8 @@ func (msg *debuglogWithCtxDescribeResponse) Marshaler() _bindings.Marshaler {
 }
 
 type debuglogWithCtxOnConnectionInfoResponse struct {
-	_    struct{}       `fidl:"s" fidl_size_v1:"16" fidl_alignment_v1:"8"`
-	Info ConnectionInfo `fidl_offset_v1:"0"`
+	_    struct{}       `fidl:"s" fidl_size_v1:"16" fidl_alignment_v1:"8" fidl_size_v2:"16" fidl_alignment_v2:"8"`
+	Info ConnectionInfo `fidl_offset_v1:"0" fidl_offset_v2:"0"`
 }
 
 var _mdebuglogWithCtxOnConnectionInfoResponse = _bindings.CreateLazyMarshaler(debuglogWithCtxOnConnectionInfoResponse{})
@@ -1371,8 +1371,8 @@ func (msg *debuglogWithCtxOnConnectionInfoResponse) Marshaler() _bindings.Marsha
 }
 
 type debuglogWithCtxGetTokenResponse struct {
-	_      struct{}           `fidl:"s" fidl_size_v1:"24" fidl_alignment_v1:"8"`
-	Result NodeGetTokenResult `fidl_offset_v1:"0"`
+	_      struct{}           `fidl:"s" fidl_size_v1:"24" fidl_alignment_v1:"8" fidl_size_v2:"16" fidl_alignment_v2:"8"`
+	Result NodeGetTokenResult `fidl_offset_v1:"0" fidl_offset_v2:"0"`
 }
 
 var _mdebuglogWithCtxGetTokenResponse = _bindings.CreateLazyMarshaler(debuglogWithCtxGetTokenResponse{})
@@ -1382,8 +1382,8 @@ func (msg *debuglogWithCtxGetTokenResponse) Marshaler() _bindings.Marshaler {
 }
 
 type debuglogWithCtxGetAttributesRequest struct {
-	_     struct{}            `fidl:"s" fidl_size_v1:"8" fidl_alignment_v1:"8"`
-	Query NodeAttributesQuery `fidl_offset_v1:"0"`
+	_     struct{}            `fidl:"s" fidl_size_v1:"8" fidl_alignment_v1:"8" fidl_size_v2:"8" fidl_alignment_v2:"8"`
+	Query NodeAttributesQuery `fidl_offset_v1:"0" fidl_offset_v2:"0"`
 }
 
 var _mdebuglogWithCtxGetAttributesRequest = _bindings.CreateLazyMarshaler(debuglogWithCtxGetAttributesRequest{})
@@ -1393,8 +1393,8 @@ func (msg *debuglogWithCtxGetAttributesRequest) Marshaler() _bindings.Marshaler 
 }
 
 type debuglogWithCtxGetAttributesResponse struct {
-	_      struct{}                `fidl:"s" fidl_size_v1:"24" fidl_alignment_v1:"8"`
-	Result NodeGetAttributesResult `fidl_offset_v1:"0"`
+	_      struct{}                `fidl:"s" fidl_size_v1:"24" fidl_alignment_v1:"8" fidl_size_v2:"16" fidl_alignment_v2:"8"`
+	Result NodeGetAttributesResult `fidl_offset_v1:"0" fidl_offset_v2:"0"`
 }
 
 var _mdebuglogWithCtxGetAttributesResponse = _bindings.CreateLazyMarshaler(debuglogWithCtxGetAttributesResponse{})
@@ -1404,8 +1404,8 @@ func (msg *debuglogWithCtxGetAttributesResponse) Marshaler() _bindings.Marshaler
 }
 
 type debuglogWithCtxUpdateAttributesRequest struct {
-	_          struct{}       `fidl:"s" fidl_size_v1:"16" fidl_alignment_v1:"8"`
-	Attributes NodeAttributes `fidl_offset_v1:"0"`
+	_          struct{}       `fidl:"s" fidl_size_v1:"16" fidl_alignment_v1:"8" fidl_size_v2:"16" fidl_alignment_v2:"8"`
+	Attributes NodeAttributes `fidl_offset_v1:"0" fidl_offset_v2:"0"`
 }
 
 var _mdebuglogWithCtxUpdateAttributesRequest = _bindings.CreateLazyMarshaler(debuglogWithCtxUpdateAttributesRequest{})
@@ -1415,8 +1415,8 @@ func (msg *debuglogWithCtxUpdateAttributesRequest) Marshaler() _bindings.Marshal
 }
 
 type debuglogWithCtxUpdateAttributesResponse struct {
-	_      struct{}                   `fidl:"s" fidl_size_v1:"24" fidl_alignment_v1:"8"`
-	Result NodeUpdateAttributesResult `fidl_offset_v1:"0"`
+	_      struct{}                   `fidl:"s" fidl_size_v1:"24" fidl_alignment_v1:"8" fidl_size_v2:"16" fidl_alignment_v2:"8"`
+	Result NodeUpdateAttributesResult `fidl_offset_v1:"0" fidl_offset_v2:"0"`
 }
 
 var _mdebuglogWithCtxUpdateAttributesResponse = _bindings.CreateLazyMarshaler(debuglogWithCtxUpdateAttributesResponse{})
@@ -1426,8 +1426,8 @@ func (msg *debuglogWithCtxUpdateAttributesResponse) Marshaler() _bindings.Marsha
 }
 
 type debuglogWithCtxSyncResponse struct {
-	_      struct{}       `fidl:"s" fidl_size_v1:"24" fidl_alignment_v1:"8"`
-	Result NodeSyncResult `fidl_offset_v1:"0"`
+	_      struct{}       `fidl:"s" fidl_size_v1:"24" fidl_alignment_v1:"8" fidl_size_v2:"16" fidl_alignment_v2:"8"`
+	Result NodeSyncResult `fidl_offset_v1:"0" fidl_offset_v2:"0"`
 }
 
 var _mdebuglogWithCtxSyncResponse = _bindings.CreateLazyMarshaler(debuglogWithCtxSyncResponse{})
@@ -1437,9 +1437,9 @@ func (msg *debuglogWithCtxSyncResponse) Marshaler() _bindings.Marshaler {
 }
 
 type directoryWithCtxReopenRequest struct {
-	_             struct{}          `fidl:"s" fidl_size_v1:"24" fidl_alignment_v1:"8"`
-	Options       ConnectionOptions `fidl_offset_v1:"0"`
-	ObjectRequest _zx.Channel       `fidl_offset_v1:"16" fidl_handle_subtype:"4" fidl_handle_rights:"2147483648" fidl_bounds:"0"`
+	_             struct{}          `fidl:"s" fidl_size_v1:"24" fidl_alignment_v1:"8" fidl_size_v2:"24" fidl_alignment_v2:"8"`
+	Options       ConnectionOptions `fidl_offset_v1:"0" fidl_offset_v2:"0"`
+	ObjectRequest _zx.Channel       `fidl_offset_v1:"16" fidl_offset_v2:"16" fidl_handle_subtype:"4" fidl_handle_rights:"2147483648" fidl_bounds:"0"`
 }
 
 var _mdirectoryWithCtxReopenRequest = _bindings.CreateLazyMarshaler(directoryWithCtxReopenRequest{})
@@ -1449,8 +1449,8 @@ func (msg *directoryWithCtxReopenRequest) Marshaler() _bindings.Marshaler {
 }
 
 type directoryWithCtxDescribeRequest struct {
-	_     struct{}            `fidl:"s" fidl_size_v1:"8" fidl_alignment_v1:"8"`
-	Query ConnectionInfoQuery `fidl_offset_v1:"0"`
+	_     struct{}            `fidl:"s" fidl_size_v1:"8" fidl_alignment_v1:"8" fidl_size_v2:"8" fidl_alignment_v2:"8"`
+	Query ConnectionInfoQuery `fidl_offset_v1:"0" fidl_offset_v2:"0"`
 }
 
 var _mdirectoryWithCtxDescribeRequest = _bindings.CreateLazyMarshaler(directoryWithCtxDescribeRequest{})
@@ -1460,8 +1460,8 @@ func (msg *directoryWithCtxDescribeRequest) Marshaler() _bindings.Marshaler {
 }
 
 type directoryWithCtxDescribeResponse struct {
-	_    struct{}       `fidl:"s" fidl_size_v1:"16" fidl_alignment_v1:"8"`
-	Info ConnectionInfo `fidl_offset_v1:"0"`
+	_    struct{}       `fidl:"s" fidl_size_v1:"16" fidl_alignment_v1:"8" fidl_size_v2:"16" fidl_alignment_v2:"8"`
+	Info ConnectionInfo `fidl_offset_v1:"0" fidl_offset_v2:"0"`
 }
 
 var _mdirectoryWithCtxDescribeResponse = _bindings.CreateLazyMarshaler(directoryWithCtxDescribeResponse{})
@@ -1471,8 +1471,8 @@ func (msg *directoryWithCtxDescribeResponse) Marshaler() _bindings.Marshaler {
 }
 
 type directoryWithCtxOnConnectionInfoResponse struct {
-	_    struct{}       `fidl:"s" fidl_size_v1:"16" fidl_alignment_v1:"8"`
-	Info ConnectionInfo `fidl_offset_v1:"0"`
+	_    struct{}       `fidl:"s" fidl_size_v1:"16" fidl_alignment_v1:"8" fidl_size_v2:"16" fidl_alignment_v2:"8"`
+	Info ConnectionInfo `fidl_offset_v1:"0" fidl_offset_v2:"0"`
 }
 
 var _mdirectoryWithCtxOnConnectionInfoResponse = _bindings.CreateLazyMarshaler(directoryWithCtxOnConnectionInfoResponse{})
@@ -1482,8 +1482,8 @@ func (msg *directoryWithCtxOnConnectionInfoResponse) Marshaler() _bindings.Marsh
 }
 
 type directoryWithCtxGetTokenResponse struct {
-	_      struct{}           `fidl:"s" fidl_size_v1:"24" fidl_alignment_v1:"8"`
-	Result NodeGetTokenResult `fidl_offset_v1:"0"`
+	_      struct{}           `fidl:"s" fidl_size_v1:"24" fidl_alignment_v1:"8" fidl_size_v2:"16" fidl_alignment_v2:"8"`
+	Result NodeGetTokenResult `fidl_offset_v1:"0" fidl_offset_v2:"0"`
 }
 
 var _mdirectoryWithCtxGetTokenResponse = _bindings.CreateLazyMarshaler(directoryWithCtxGetTokenResponse{})
@@ -1493,8 +1493,8 @@ func (msg *directoryWithCtxGetTokenResponse) Marshaler() _bindings.Marshaler {
 }
 
 type directoryWithCtxGetAttributesRequest struct {
-	_     struct{}            `fidl:"s" fidl_size_v1:"8" fidl_alignment_v1:"8"`
-	Query NodeAttributesQuery `fidl_offset_v1:"0"`
+	_     struct{}            `fidl:"s" fidl_size_v1:"8" fidl_alignment_v1:"8" fidl_size_v2:"8" fidl_alignment_v2:"8"`
+	Query NodeAttributesQuery `fidl_offset_v1:"0" fidl_offset_v2:"0"`
 }
 
 var _mdirectoryWithCtxGetAttributesRequest = _bindings.CreateLazyMarshaler(directoryWithCtxGetAttributesRequest{})
@@ -1504,8 +1504,8 @@ func (msg *directoryWithCtxGetAttributesRequest) Marshaler() _bindings.Marshaler
 }
 
 type directoryWithCtxGetAttributesResponse struct {
-	_      struct{}                `fidl:"s" fidl_size_v1:"24" fidl_alignment_v1:"8"`
-	Result NodeGetAttributesResult `fidl_offset_v1:"0"`
+	_      struct{}                `fidl:"s" fidl_size_v1:"24" fidl_alignment_v1:"8" fidl_size_v2:"16" fidl_alignment_v2:"8"`
+	Result NodeGetAttributesResult `fidl_offset_v1:"0" fidl_offset_v2:"0"`
 }
 
 var _mdirectoryWithCtxGetAttributesResponse = _bindings.CreateLazyMarshaler(directoryWithCtxGetAttributesResponse{})
@@ -1515,8 +1515,8 @@ func (msg *directoryWithCtxGetAttributesResponse) Marshaler() _bindings.Marshale
 }
 
 type directoryWithCtxUpdateAttributesRequest struct {
-	_          struct{}       `fidl:"s" fidl_size_v1:"16" fidl_alignment_v1:"8"`
-	Attributes NodeAttributes `fidl_offset_v1:"0"`
+	_          struct{}       `fidl:"s" fidl_size_v1:"16" fidl_alignment_v1:"8" fidl_size_v2:"16" fidl_alignment_v2:"8"`
+	Attributes NodeAttributes `fidl_offset_v1:"0" fidl_offset_v2:"0"`
 }
 
 var _mdirectoryWithCtxUpdateAttributesRequest = _bindings.CreateLazyMarshaler(directoryWithCtxUpdateAttributesRequest{})
@@ -1526,8 +1526,8 @@ func (msg *directoryWithCtxUpdateAttributesRequest) Marshaler() _bindings.Marsha
 }
 
 type directoryWithCtxUpdateAttributesResponse struct {
-	_      struct{}                   `fidl:"s" fidl_size_v1:"24" fidl_alignment_v1:"8"`
-	Result NodeUpdateAttributesResult `fidl_offset_v1:"0"`
+	_      struct{}                   `fidl:"s" fidl_size_v1:"24" fidl_alignment_v1:"8" fidl_size_v2:"16" fidl_alignment_v2:"8"`
+	Result NodeUpdateAttributesResult `fidl_offset_v1:"0" fidl_offset_v2:"0"`
 }
 
 var _mdirectoryWithCtxUpdateAttributesResponse = _bindings.CreateLazyMarshaler(directoryWithCtxUpdateAttributesResponse{})
@@ -1537,8 +1537,8 @@ func (msg *directoryWithCtxUpdateAttributesResponse) Marshaler() _bindings.Marsh
 }
 
 type directoryWithCtxSyncResponse struct {
-	_      struct{}       `fidl:"s" fidl_size_v1:"24" fidl_alignment_v1:"8"`
-	Result NodeSyncResult `fidl_offset_v1:"0"`
+	_      struct{}       `fidl:"s" fidl_size_v1:"24" fidl_alignment_v1:"8" fidl_size_v2:"16" fidl_alignment_v2:"8"`
+	Result NodeSyncResult `fidl_offset_v1:"0" fidl_offset_v2:"0"`
 }
 
 var _mdirectoryWithCtxSyncResponse = _bindings.CreateLazyMarshaler(directoryWithCtxSyncResponse{})
@@ -1548,11 +1548,11 @@ func (msg *directoryWithCtxSyncResponse) Marshaler() _bindings.Marshaler {
 }
 
 type directoryWithCtxOpenRequest struct {
-	_             struct{}          `fidl:"s" fidl_size_v1:"48" fidl_alignment_v1:"8"`
-	Path          string            `fidl_offset_v1:"0" fidl_bounds:"4095"`
-	Mode          OpenMode          `fidl_offset_v1:"16"`
-	Options       ConnectionOptions `fidl_offset_v1:"24"`
-	ObjectRequest _zx.Channel       `fidl_offset_v1:"40" fidl_handle_subtype:"4" fidl_handle_rights:"2147483648" fidl_bounds:"0"`
+	_             struct{}          `fidl:"s" fidl_size_v1:"48" fidl_alignment_v1:"8" fidl_size_v2:"48" fidl_alignment_v2:"8"`
+	Path          string            `fidl_offset_v1:"0" fidl_offset_v2:"0" fidl_bounds:"4095"`
+	Mode          OpenMode          `fidl_offset_v1:"16" fidl_offset_v2:"16"`
+	Options       ConnectionOptions `fidl_offset_v1:"24" fidl_offset_v2:"24"`
+	ObjectRequest _zx.Channel       `fidl_offset_v1:"40" fidl_offset_v2:"40" fidl_handle_subtype:"4" fidl_handle_rights:"2147483648" fidl_bounds:"0"`
 }
 
 var _mdirectoryWithCtxOpenRequest = _bindings.CreateLazyMarshaler(directoryWithCtxOpenRequest{})
@@ -1562,11 +1562,11 @@ func (msg *directoryWithCtxOpenRequest) Marshaler() _bindings.Marshaler {
 }
 
 type directoryWithCtxAddInotifyFilterRequest struct {
-	_               struct{}         `fidl:"s" fidl_size_v1:"32" fidl_alignment_v1:"8"`
-	Path            string           `fidl_offset_v1:"0" fidl_bounds:"4095"`
-	Filter          InotifyWatchMask `fidl_offset_v1:"16"`
-	WatchDescriptor uint32           `fidl_offset_v1:"20"`
-	Socket          _zx.Socket       `fidl_offset_v1:"24" fidl_handle_subtype:"14" fidl_handle_rights:"2147483648" fidl_bounds:"0"`
+	_               struct{}         `fidl:"s" fidl_size_v1:"32" fidl_alignment_v1:"8" fidl_size_v2:"32" fidl_alignment_v2:"8"`
+	Path            string           `fidl_offset_v1:"0" fidl_offset_v2:"0" fidl_bounds:"4095"`
+	Filter          InotifyWatchMask `fidl_offset_v1:"16" fidl_offset_v2:"16"`
+	WatchDescriptor uint32           `fidl_offset_v1:"20" fidl_offset_v2:"20"`
+	Socket          _zx.Socket       `fidl_offset_v1:"24" fidl_offset_v2:"24" fidl_handle_subtype:"14" fidl_handle_rights:"2147483648" fidl_bounds:"0"`
 }
 
 var _mdirectoryWithCtxAddInotifyFilterRequest = _bindings.CreateLazyMarshaler(directoryWithCtxAddInotifyFilterRequest{})
@@ -1576,8 +1576,8 @@ func (msg *directoryWithCtxAddInotifyFilterRequest) Marshaler() _bindings.Marsha
 }
 
 type directoryWithCtxUnlinkRequest struct {
-	_    struct{} `fidl:"s" fidl_size_v1:"16" fidl_alignment_v1:"8"`
-	Path string   `fidl_offset_v1:"0" fidl_bounds:"4095"`
+	_    struct{} `fidl:"s" fidl_size_v1:"16" fidl_alignment_v1:"8" fidl_size_v2:"16" fidl_alignment_v2:"8"`
+	Path string   `fidl_offset_v1:"0" fidl_offset_v2:"0" fidl_bounds:"4095"`
 }
 
 var _mdirectoryWithCtxUnlinkRequest = _bindings.CreateLazyMarshaler(directoryWithCtxUnlinkRequest{})
@@ -1587,8 +1587,8 @@ func (msg *directoryWithCtxUnlinkRequest) Marshaler() _bindings.Marshaler {
 }
 
 type directoryWithCtxUnlinkResponse struct {
-	_      struct{}              `fidl:"s" fidl_size_v1:"24" fidl_alignment_v1:"8"`
-	Result DirectoryUnlinkResult `fidl_offset_v1:"0"`
+	_      struct{}              `fidl:"s" fidl_size_v1:"24" fidl_alignment_v1:"8" fidl_size_v2:"16" fidl_alignment_v2:"8"`
+	Result DirectoryUnlinkResult `fidl_offset_v1:"0" fidl_offset_v2:"0"`
 }
 
 var _mdirectoryWithCtxUnlinkResponse = _bindings.CreateLazyMarshaler(directoryWithCtxUnlinkResponse{})
@@ -1598,9 +1598,9 @@ func (msg *directoryWithCtxUnlinkResponse) Marshaler() _bindings.Marshaler {
 }
 
 type directoryWithCtxUnlink2Request struct {
-	_       struct{}      `fidl:"s" fidl_size_v1:"32" fidl_alignment_v1:"8"`
-	Name    string        `fidl_offset_v1:"0" fidl_bounds:"255"`
-	Options UnlinkOptions `fidl_offset_v1:"16"`
+	_       struct{}      `fidl:"s" fidl_size_v1:"32" fidl_alignment_v1:"8" fidl_size_v2:"32" fidl_alignment_v2:"8"`
+	Name    string        `fidl_offset_v1:"0" fidl_offset_v2:"0" fidl_bounds:"255"`
+	Options UnlinkOptions `fidl_offset_v1:"16" fidl_offset_v2:"16"`
 }
 
 var _mdirectoryWithCtxUnlink2Request = _bindings.CreateLazyMarshaler(directoryWithCtxUnlink2Request{})
@@ -1610,8 +1610,8 @@ func (msg *directoryWithCtxUnlink2Request) Marshaler() _bindings.Marshaler {
 }
 
 type directoryWithCtxUnlink2Response struct {
-	_      struct{}               `fidl:"s" fidl_size_v1:"24" fidl_alignment_v1:"8"`
-	Result DirectoryUnlink2Result `fidl_offset_v1:"0"`
+	_      struct{}               `fidl:"s" fidl_size_v1:"24" fidl_alignment_v1:"8" fidl_size_v2:"16" fidl_alignment_v2:"8"`
+	Result DirectoryUnlink2Result `fidl_offset_v1:"0" fidl_offset_v2:"0"`
 }
 
 var _mdirectoryWithCtxUnlink2Response = _bindings.CreateLazyMarshaler(directoryWithCtxUnlink2Response{})
@@ -1621,9 +1621,9 @@ func (msg *directoryWithCtxUnlink2Response) Marshaler() _bindings.Marshaler {
 }
 
 type directoryWithCtxEnumerateRequest struct {
-	_        struct{}                                 `fidl:"s" fidl_size_v1:"24" fidl_alignment_v1:"8"`
-	Options  DirectoryEnumerateOptions                `fidl_offset_v1:"0"`
-	Iterator DirectoryIteratorWithCtxInterfaceRequest `fidl_offset_v1:"16" fidl_handle_subtype:"4" fidl_bounds:"0"`
+	_        struct{}                                 `fidl:"s" fidl_size_v1:"24" fidl_alignment_v1:"8" fidl_size_v2:"24" fidl_alignment_v2:"8"`
+	Options  DirectoryEnumerateOptions                `fidl_offset_v1:"0" fidl_offset_v2:"0"`
+	Iterator DirectoryIteratorWithCtxInterfaceRequest `fidl_offset_v1:"16" fidl_offset_v2:"16" fidl_handle_subtype:"4" fidl_bounds:"0"`
 }
 
 var _mdirectoryWithCtxEnumerateRequest = _bindings.CreateLazyMarshaler(directoryWithCtxEnumerateRequest{})
@@ -1633,10 +1633,10 @@ func (msg *directoryWithCtxEnumerateRequest) Marshaler() _bindings.Marshaler {
 }
 
 type directoryWithCtxRenameRequest struct {
-	_              struct{}  `fidl:"s" fidl_size_v1:"40" fidl_alignment_v1:"8"`
-	Src            string    `fidl_offset_v1:"0" fidl_bounds:"255"`
-	DstParentToken _zx.Event `fidl_offset_v1:"16" fidl_handle_subtype:"5" fidl_handle_rights:"2147483648" fidl_bounds:"0"`
-	Dst            string    `fidl_offset_v1:"24" fidl_bounds:"255"`
+	_              struct{}  `fidl:"s" fidl_size_v1:"40" fidl_alignment_v1:"8" fidl_size_v2:"40" fidl_alignment_v2:"8"`
+	Src            string    `fidl_offset_v1:"0" fidl_offset_v2:"0" fidl_bounds:"255"`
+	DstParentToken _zx.Event `fidl_offset_v1:"16" fidl_offset_v2:"16" fidl_handle_subtype:"5" fidl_handle_rights:"2147483648" fidl_bounds:"0"`
+	Dst            string    `fidl_offset_v1:"24" fidl_offset_v2:"24" fidl_bounds:"255"`
 }
 
 var _mdirectoryWithCtxRenameRequest = _bindings.CreateLazyMarshaler(directoryWithCtxRenameRequest{})
@@ -1646,8 +1646,8 @@ func (msg *directoryWithCtxRenameRequest) Marshaler() _bindings.Marshaler {
 }
 
 type directoryWithCtxRenameResponse struct {
-	_      struct{}              `fidl:"s" fidl_size_v1:"24" fidl_alignment_v1:"8"`
-	Result DirectoryRenameResult `fidl_offset_v1:"0"`
+	_      struct{}              `fidl:"s" fidl_size_v1:"24" fidl_alignment_v1:"8" fidl_size_v2:"16" fidl_alignment_v2:"8"`
+	Result DirectoryRenameResult `fidl_offset_v1:"0" fidl_offset_v2:"0"`
 }
 
 var _mdirectoryWithCtxRenameResponse = _bindings.CreateLazyMarshaler(directoryWithCtxRenameResponse{})
@@ -1657,10 +1657,10 @@ func (msg *directoryWithCtxRenameResponse) Marshaler() _bindings.Marshaler {
 }
 
 type directoryWithCtxLinkRequest struct {
-	_              struct{}  `fidl:"s" fidl_size_v1:"40" fidl_alignment_v1:"8"`
-	Src            string    `fidl_offset_v1:"0" fidl_bounds:"255"`
-	DstParentToken _zx.Event `fidl_offset_v1:"16" fidl_handle_subtype:"5" fidl_handle_rights:"2147483648" fidl_bounds:"0"`
-	Dst            string    `fidl_offset_v1:"24" fidl_bounds:"255"`
+	_              struct{}  `fidl:"s" fidl_size_v1:"40" fidl_alignment_v1:"8" fidl_size_v2:"40" fidl_alignment_v2:"8"`
+	Src            string    `fidl_offset_v1:"0" fidl_offset_v2:"0" fidl_bounds:"255"`
+	DstParentToken _zx.Event `fidl_offset_v1:"16" fidl_offset_v2:"16" fidl_handle_subtype:"5" fidl_handle_rights:"2147483648" fidl_bounds:"0"`
+	Dst            string    `fidl_offset_v1:"24" fidl_offset_v2:"24" fidl_bounds:"255"`
 }
 
 var _mdirectoryWithCtxLinkRequest = _bindings.CreateLazyMarshaler(directoryWithCtxLinkRequest{})
@@ -1670,8 +1670,8 @@ func (msg *directoryWithCtxLinkRequest) Marshaler() _bindings.Marshaler {
 }
 
 type directoryWithCtxLinkResponse struct {
-	_      struct{}            `fidl:"s" fidl_size_v1:"24" fidl_alignment_v1:"8"`
-	Result DirectoryLinkResult `fidl_offset_v1:"0"`
+	_      struct{}            `fidl:"s" fidl_size_v1:"24" fidl_alignment_v1:"8" fidl_size_v2:"16" fidl_alignment_v2:"8"`
+	Result DirectoryLinkResult `fidl_offset_v1:"0" fidl_offset_v2:"0"`
 }
 
 var _mdirectoryWithCtxLinkResponse = _bindings.CreateLazyMarshaler(directoryWithCtxLinkResponse{})
@@ -1681,10 +1681,10 @@ func (msg *directoryWithCtxLinkResponse) Marshaler() _bindings.Marshaler {
 }
 
 type directoryWithCtxWatchRequest struct {
-	_       struct{}                                `fidl:"s" fidl_size_v1:"32" fidl_alignment_v1:"8"`
-	Mask    DirectoryWatchMask                      `fidl_offset_v1:"0"`
-	Options DirectoryWatchOptions                   `fidl_offset_v1:"8"`
-	Watcher DirectoryWatcherWithCtxInterfaceRequest `fidl_offset_v1:"24" fidl_handle_subtype:"4" fidl_bounds:"0"`
+	_       struct{}                                `fidl:"s" fidl_size_v1:"32" fidl_alignment_v1:"8" fidl_size_v2:"32" fidl_alignment_v2:"8"`
+	Mask    DirectoryWatchMask                      `fidl_offset_v1:"0" fidl_offset_v2:"0"`
+	Options DirectoryWatchOptions                   `fidl_offset_v1:"8" fidl_offset_v2:"8"`
+	Watcher DirectoryWatcherWithCtxInterfaceRequest `fidl_offset_v1:"24" fidl_offset_v2:"24" fidl_handle_subtype:"4" fidl_bounds:"0"`
 }
 
 var _mdirectoryWithCtxWatchRequest = _bindings.CreateLazyMarshaler(directoryWithCtxWatchRequest{})
@@ -1694,8 +1694,8 @@ func (msg *directoryWithCtxWatchRequest) Marshaler() _bindings.Marshaler {
 }
 
 type directoryIteratorWithCtxGetNextResponse struct {
-	_      struct{}                       `fidl:"s" fidl_size_v1:"24" fidl_alignment_v1:"8"`
-	Result DirectoryIteratorGetNextResult `fidl_offset_v1:"0"`
+	_      struct{}                       `fidl:"s" fidl_size_v1:"24" fidl_alignment_v1:"8" fidl_size_v2:"16" fidl_alignment_v2:"8"`
+	Result DirectoryIteratorGetNextResult `fidl_offset_v1:"0" fidl_offset_v2:"0"`
 }
 
 var _mdirectoryIteratorWithCtxGetNextResponse = _bindings.CreateLazyMarshaler(directoryIteratorWithCtxGetNextResponse{})
@@ -1705,8 +1705,8 @@ func (msg *directoryIteratorWithCtxGetNextResponse) Marshaler() _bindings.Marsha
 }
 
 type directoryWatcherWithCtxGetNextResponse struct {
-	_      struct{}                `fidl:"s" fidl_size_v1:"16" fidl_alignment_v1:"8"`
-	Events []DirectoryWatchedEvent `fidl_offset_v1:"0" fidl_bounds:"8192"`
+	_      struct{}                `fidl:"s" fidl_size_v1:"16" fidl_alignment_v1:"8" fidl_size_v2:"16" fidl_alignment_v2:"8"`
+	Events []DirectoryWatchedEvent `fidl_offset_v1:"0" fidl_offset_v2:"0" fidl_bounds:"8192"`
 }
 
 var _mdirectoryWatcherWithCtxGetNextResponse = _bindings.CreateLazyMarshaler(directoryWatcherWithCtxGetNextResponse{})
@@ -1716,9 +1716,9 @@ func (msg *directoryWatcherWithCtxGetNextResponse) Marshaler() _bindings.Marshal
 }
 
 type fileWithCtxReopenRequest struct {
-	_             struct{}          `fidl:"s" fidl_size_v1:"24" fidl_alignment_v1:"8"`
-	Options       ConnectionOptions `fidl_offset_v1:"0"`
-	ObjectRequest _zx.Channel       `fidl_offset_v1:"16" fidl_handle_subtype:"4" fidl_handle_rights:"2147483648" fidl_bounds:"0"`
+	_             struct{}          `fidl:"s" fidl_size_v1:"24" fidl_alignment_v1:"8" fidl_size_v2:"24" fidl_alignment_v2:"8"`
+	Options       ConnectionOptions `fidl_offset_v1:"0" fidl_offset_v2:"0"`
+	ObjectRequest _zx.Channel       `fidl_offset_v1:"16" fidl_offset_v2:"16" fidl_handle_subtype:"4" fidl_handle_rights:"2147483648" fidl_bounds:"0"`
 }
 
 var _mfileWithCtxReopenRequest = _bindings.CreateLazyMarshaler(fileWithCtxReopenRequest{})
@@ -1728,8 +1728,8 @@ func (msg *fileWithCtxReopenRequest) Marshaler() _bindings.Marshaler {
 }
 
 type fileWithCtxDescribeRequest struct {
-	_     struct{}            `fidl:"s" fidl_size_v1:"8" fidl_alignment_v1:"8"`
-	Query ConnectionInfoQuery `fidl_offset_v1:"0"`
+	_     struct{}            `fidl:"s" fidl_size_v1:"8" fidl_alignment_v1:"8" fidl_size_v2:"8" fidl_alignment_v2:"8"`
+	Query ConnectionInfoQuery `fidl_offset_v1:"0" fidl_offset_v2:"0"`
 }
 
 var _mfileWithCtxDescribeRequest = _bindings.CreateLazyMarshaler(fileWithCtxDescribeRequest{})
@@ -1739,8 +1739,8 @@ func (msg *fileWithCtxDescribeRequest) Marshaler() _bindings.Marshaler {
 }
 
 type fileWithCtxDescribeResponse struct {
-	_    struct{}       `fidl:"s" fidl_size_v1:"16" fidl_alignment_v1:"8"`
-	Info ConnectionInfo `fidl_offset_v1:"0"`
+	_    struct{}       `fidl:"s" fidl_size_v1:"16" fidl_alignment_v1:"8" fidl_size_v2:"16" fidl_alignment_v2:"8"`
+	Info ConnectionInfo `fidl_offset_v1:"0" fidl_offset_v2:"0"`
 }
 
 var _mfileWithCtxDescribeResponse = _bindings.CreateLazyMarshaler(fileWithCtxDescribeResponse{})
@@ -1750,8 +1750,8 @@ func (msg *fileWithCtxDescribeResponse) Marshaler() _bindings.Marshaler {
 }
 
 type fileWithCtxOnConnectionInfoResponse struct {
-	_    struct{}       `fidl:"s" fidl_size_v1:"16" fidl_alignment_v1:"8"`
-	Info ConnectionInfo `fidl_offset_v1:"0"`
+	_    struct{}       `fidl:"s" fidl_size_v1:"16" fidl_alignment_v1:"8" fidl_size_v2:"16" fidl_alignment_v2:"8"`
+	Info ConnectionInfo `fidl_offset_v1:"0" fidl_offset_v2:"0"`
 }
 
 var _mfileWithCtxOnConnectionInfoResponse = _bindings.CreateLazyMarshaler(fileWithCtxOnConnectionInfoResponse{})
@@ -1761,8 +1761,8 @@ func (msg *fileWithCtxOnConnectionInfoResponse) Marshaler() _bindings.Marshaler 
 }
 
 type fileWithCtxGetTokenResponse struct {
-	_      struct{}           `fidl:"s" fidl_size_v1:"24" fidl_alignment_v1:"8"`
-	Result NodeGetTokenResult `fidl_offset_v1:"0"`
+	_      struct{}           `fidl:"s" fidl_size_v1:"24" fidl_alignment_v1:"8" fidl_size_v2:"16" fidl_alignment_v2:"8"`
+	Result NodeGetTokenResult `fidl_offset_v1:"0" fidl_offset_v2:"0"`
 }
 
 var _mfileWithCtxGetTokenResponse = _bindings.CreateLazyMarshaler(fileWithCtxGetTokenResponse{})
@@ -1772,8 +1772,8 @@ func (msg *fileWithCtxGetTokenResponse) Marshaler() _bindings.Marshaler {
 }
 
 type fileWithCtxGetAttributesRequest struct {
-	_     struct{}            `fidl:"s" fidl_size_v1:"8" fidl_alignment_v1:"8"`
-	Query NodeAttributesQuery `fidl_offset_v1:"0"`
+	_     struct{}            `fidl:"s" fidl_size_v1:"8" fidl_alignment_v1:"8" fidl_size_v2:"8" fidl_alignment_v2:"8"`
+	Query NodeAttributesQuery `fidl_offset_v1:"0" fidl_offset_v2:"0"`
 }
 
 var _mfileWithCtxGetAttributesRequest = _bindings.CreateLazyMarshaler(fileWithCtxGetAttributesRequest{})
@@ -1783,8 +1783,8 @@ func (msg *fileWithCtxGetAttributesRequest) Marshaler() _bindings.Marshaler {
 }
 
 type fileWithCtxGetAttributesResponse struct {
-	_      struct{}                `fidl:"s" fidl_size_v1:"24" fidl_alignment_v1:"8"`
-	Result NodeGetAttributesResult `fidl_offset_v1:"0"`
+	_      struct{}                `fidl:"s" fidl_size_v1:"24" fidl_alignment_v1:"8" fidl_size_v2:"16" fidl_alignment_v2:"8"`
+	Result NodeGetAttributesResult `fidl_offset_v1:"0" fidl_offset_v2:"0"`
 }
 
 var _mfileWithCtxGetAttributesResponse = _bindings.CreateLazyMarshaler(fileWithCtxGetAttributesResponse{})
@@ -1794,8 +1794,8 @@ func (msg *fileWithCtxGetAttributesResponse) Marshaler() _bindings.Marshaler {
 }
 
 type fileWithCtxUpdateAttributesRequest struct {
-	_          struct{}       `fidl:"s" fidl_size_v1:"16" fidl_alignment_v1:"8"`
-	Attributes NodeAttributes `fidl_offset_v1:"0"`
+	_          struct{}       `fidl:"s" fidl_size_v1:"16" fidl_alignment_v1:"8" fidl_size_v2:"16" fidl_alignment_v2:"8"`
+	Attributes NodeAttributes `fidl_offset_v1:"0" fidl_offset_v2:"0"`
 }
 
 var _mfileWithCtxUpdateAttributesRequest = _bindings.CreateLazyMarshaler(fileWithCtxUpdateAttributesRequest{})
@@ -1805,8 +1805,8 @@ func (msg *fileWithCtxUpdateAttributesRequest) Marshaler() _bindings.Marshaler {
 }
 
 type fileWithCtxUpdateAttributesResponse struct {
-	_      struct{}                   `fidl:"s" fidl_size_v1:"24" fidl_alignment_v1:"8"`
-	Result NodeUpdateAttributesResult `fidl_offset_v1:"0"`
+	_      struct{}                   `fidl:"s" fidl_size_v1:"24" fidl_alignment_v1:"8" fidl_size_v2:"16" fidl_alignment_v2:"8"`
+	Result NodeUpdateAttributesResult `fidl_offset_v1:"0" fidl_offset_v2:"0"`
 }
 
 var _mfileWithCtxUpdateAttributesResponse = _bindings.CreateLazyMarshaler(fileWithCtxUpdateAttributesResponse{})
@@ -1816,8 +1816,8 @@ func (msg *fileWithCtxUpdateAttributesResponse) Marshaler() _bindings.Marshaler 
 }
 
 type fileWithCtxSyncResponse struct {
-	_      struct{}       `fidl:"s" fidl_size_v1:"24" fidl_alignment_v1:"8"`
-	Result NodeSyncResult `fidl_offset_v1:"0"`
+	_      struct{}       `fidl:"s" fidl_size_v1:"24" fidl_alignment_v1:"8" fidl_size_v2:"16" fidl_alignment_v2:"8"`
+	Result NodeSyncResult `fidl_offset_v1:"0" fidl_offset_v2:"0"`
 }
 
 var _mfileWithCtxSyncResponse = _bindings.CreateLazyMarshaler(fileWithCtxSyncResponse{})
@@ -1827,8 +1827,8 @@ func (msg *fileWithCtxSyncResponse) Marshaler() _bindings.Marshaler {
 }
 
 type fileWithCtxAdvisoryLockRequest struct {
-	_       struct{}            `fidl:"s" fidl_size_v1:"16" fidl_alignment_v1:"8"`
-	Request AdvisoryLockRequest `fidl_offset_v1:"0"`
+	_       struct{}            `fidl:"s" fidl_size_v1:"16" fidl_alignment_v1:"8" fidl_size_v2:"16" fidl_alignment_v2:"8"`
+	Request AdvisoryLockRequest `fidl_offset_v1:"0" fidl_offset_v2:"0"`
 }
 
 var _mfileWithCtxAdvisoryLockRequest = _bindings.CreateLazyMarshaler(fileWithCtxAdvisoryLockRequest{})
@@ -1838,8 +1838,8 @@ func (msg *fileWithCtxAdvisoryLockRequest) Marshaler() _bindings.Marshaler {
 }
 
 type fileWithCtxAdvisoryLockResponse struct {
-	_      struct{}                          `fidl:"s" fidl_size_v1:"24" fidl_alignment_v1:"8"`
-	Result AdvisoryLockingAdvisoryLockResult `fidl_offset_v1:"0"`
+	_      struct{}                          `fidl:"s" fidl_size_v1:"24" fidl_alignment_v1:"8" fidl_size_v2:"16" fidl_alignment_v2:"8"`
+	Result AdvisoryLockingAdvisoryLockResult `fidl_offset_v1:"0" fidl_offset_v2:"0"`
 }
 
 var _mfileWithCtxAdvisoryLockResponse = _bindings.CreateLazyMarshaler(fileWithCtxAdvisoryLockResponse{})
@@ -1849,9 +1849,9 @@ func (msg *fileWithCtxAdvisoryLockResponse) Marshaler() _bindings.Marshaler {
 }
 
 type fileWithCtxSeekRequest struct {
-	_      struct{}   `fidl:"s" fidl_size_v1:"16" fidl_alignment_v1:"8"`
-	Origin SeekOrigin `fidl_offset_v1:"0"`
-	Offset int64      `fidl_offset_v1:"8"`
+	_      struct{}   `fidl:"s" fidl_size_v1:"16" fidl_alignment_v1:"8" fidl_size_v2:"16" fidl_alignment_v2:"8"`
+	Origin SeekOrigin `fidl_offset_v1:"0" fidl_offset_v2:"0"`
+	Offset int64      `fidl_offset_v1:"8" fidl_offset_v2:"8"`
 }
 
 var _mfileWithCtxSeekRequest = _bindings.CreateLazyMarshaler(fileWithCtxSeekRequest{})
@@ -1861,8 +1861,8 @@ func (msg *fileWithCtxSeekRequest) Marshaler() _bindings.Marshaler {
 }
 
 type fileWithCtxSeekResponse struct {
-	_      struct{}       `fidl:"s" fidl_size_v1:"24" fidl_alignment_v1:"8"`
-	Result FileSeekResult `fidl_offset_v1:"0"`
+	_      struct{}       `fidl:"s" fidl_size_v1:"24" fidl_alignment_v1:"8" fidl_size_v2:"16" fidl_alignment_v2:"8"`
+	Result FileSeekResult `fidl_offset_v1:"0" fidl_offset_v2:"0"`
 }
 
 var _mfileWithCtxSeekResponse = _bindings.CreateLazyMarshaler(fileWithCtxSeekResponse{})
@@ -1872,8 +1872,8 @@ func (msg *fileWithCtxSeekResponse) Marshaler() _bindings.Marshaler {
 }
 
 type fileWithCtxReadRequest struct {
-	_     struct{} `fidl:"s" fidl_size_v1:"8" fidl_alignment_v1:"8"`
-	Count uint64   `fidl_offset_v1:"0"`
+	_     struct{} `fidl:"s" fidl_size_v1:"8" fidl_alignment_v1:"8" fidl_size_v2:"8" fidl_alignment_v2:"8"`
+	Count uint64   `fidl_offset_v1:"0" fidl_offset_v2:"0"`
 }
 
 var _mfileWithCtxReadRequest = _bindings.CreateLazyMarshaler(fileWithCtxReadRequest{})
@@ -1883,8 +1883,8 @@ func (msg *fileWithCtxReadRequest) Marshaler() _bindings.Marshaler {
 }
 
 type fileWithCtxReadResponse struct {
-	_      struct{}       `fidl:"s" fidl_size_v1:"24" fidl_alignment_v1:"8"`
-	Result FileReadResult `fidl_offset_v1:"0"`
+	_      struct{}       `fidl:"s" fidl_size_v1:"24" fidl_alignment_v1:"8" fidl_size_v2:"16" fidl_alignment_v2:"8"`
+	Result FileReadResult `fidl_offset_v1:"0" fidl_offset_v2:"0"`
 }
 
 var _mfileWithCtxReadResponse = _bindings.CreateLazyMarshaler(fileWithCtxReadResponse{})
@@ -1894,8 +1894,8 @@ func (msg *fileWithCtxReadResponse) Marshaler() _bindings.Marshaler {
 }
 
 type fileWithCtxWriteRequest struct {
-	_    struct{} `fidl:"s" fidl_size_v1:"16" fidl_alignment_v1:"8"`
-	Data []uint8  `fidl_offset_v1:"0" fidl_bounds:"8192"`
+	_    struct{} `fidl:"s" fidl_size_v1:"16" fidl_alignment_v1:"8" fidl_size_v2:"16" fidl_alignment_v2:"8"`
+	Data []uint8  `fidl_offset_v1:"0" fidl_offset_v2:"0" fidl_bounds:"8192"`
 }
 
 var _mfileWithCtxWriteRequest = _bindings.CreateLazyMarshaler(fileWithCtxWriteRequest{})
@@ -1905,8 +1905,8 @@ func (msg *fileWithCtxWriteRequest) Marshaler() _bindings.Marshaler {
 }
 
 type fileWithCtxWriteResponse struct {
-	_      struct{}        `fidl:"s" fidl_size_v1:"24" fidl_alignment_v1:"8"`
-	Result FileWriteResult `fidl_offset_v1:"0"`
+	_      struct{}        `fidl:"s" fidl_size_v1:"24" fidl_alignment_v1:"8" fidl_size_v2:"16" fidl_alignment_v2:"8"`
+	Result FileWriteResult `fidl_offset_v1:"0" fidl_offset_v2:"0"`
 }
 
 var _mfileWithCtxWriteResponse = _bindings.CreateLazyMarshaler(fileWithCtxWriteResponse{})
@@ -1916,9 +1916,9 @@ func (msg *fileWithCtxWriteResponse) Marshaler() _bindings.Marshaler {
 }
 
 type fileWithCtxReadAtRequest struct {
-	_      struct{} `fidl:"s" fidl_size_v1:"16" fidl_alignment_v1:"8"`
-	Count  uint64   `fidl_offset_v1:"0"`
-	Offset uint64   `fidl_offset_v1:"8"`
+	_      struct{} `fidl:"s" fidl_size_v1:"16" fidl_alignment_v1:"8" fidl_size_v2:"16" fidl_alignment_v2:"8"`
+	Count  uint64   `fidl_offset_v1:"0" fidl_offset_v2:"0"`
+	Offset uint64   `fidl_offset_v1:"8" fidl_offset_v2:"8"`
 }
 
 var _mfileWithCtxReadAtRequest = _bindings.CreateLazyMarshaler(fileWithCtxReadAtRequest{})
@@ -1928,8 +1928,8 @@ func (msg *fileWithCtxReadAtRequest) Marshaler() _bindings.Marshaler {
 }
 
 type fileWithCtxReadAtResponse struct {
-	_      struct{}         `fidl:"s" fidl_size_v1:"24" fidl_alignment_v1:"8"`
-	Result FileReadAtResult `fidl_offset_v1:"0"`
+	_      struct{}         `fidl:"s" fidl_size_v1:"24" fidl_alignment_v1:"8" fidl_size_v2:"16" fidl_alignment_v2:"8"`
+	Result FileReadAtResult `fidl_offset_v1:"0" fidl_offset_v2:"0"`
 }
 
 var _mfileWithCtxReadAtResponse = _bindings.CreateLazyMarshaler(fileWithCtxReadAtResponse{})
@@ -1939,9 +1939,9 @@ func (msg *fileWithCtxReadAtResponse) Marshaler() _bindings.Marshaler {
 }
 
 type fileWithCtxWriteAtRequest struct {
-	_      struct{} `fidl:"s" fidl_size_v1:"24" fidl_alignment_v1:"8"`
-	Data   []uint8  `fidl_offset_v1:"0" fidl_bounds:"8192"`
-	Offset uint64   `fidl_offset_v1:"16"`
+	_      struct{} `fidl:"s" fidl_size_v1:"24" fidl_alignment_v1:"8" fidl_size_v2:"24" fidl_alignment_v2:"8"`
+	Data   []uint8  `fidl_offset_v1:"0" fidl_offset_v2:"0" fidl_bounds:"8192"`
+	Offset uint64   `fidl_offset_v1:"16" fidl_offset_v2:"16"`
 }
 
 var _mfileWithCtxWriteAtRequest = _bindings.CreateLazyMarshaler(fileWithCtxWriteAtRequest{})
@@ -1951,8 +1951,8 @@ func (msg *fileWithCtxWriteAtRequest) Marshaler() _bindings.Marshaler {
 }
 
 type fileWithCtxWriteAtResponse struct {
-	_      struct{}          `fidl:"s" fidl_size_v1:"24" fidl_alignment_v1:"8"`
-	Result FileWriteAtResult `fidl_offset_v1:"0"`
+	_      struct{}          `fidl:"s" fidl_size_v1:"24" fidl_alignment_v1:"8" fidl_size_v2:"16" fidl_alignment_v2:"8"`
+	Result FileWriteAtResult `fidl_offset_v1:"0" fidl_offset_v2:"0"`
 }
 
 var _mfileWithCtxWriteAtResponse = _bindings.CreateLazyMarshaler(fileWithCtxWriteAtResponse{})
@@ -1962,8 +1962,8 @@ func (msg *fileWithCtxWriteAtResponse) Marshaler() _bindings.Marshaler {
 }
 
 type fileWithCtxResizeRequest struct {
-	_      struct{} `fidl:"s" fidl_size_v1:"8" fidl_alignment_v1:"8"`
-	Length uint64   `fidl_offset_v1:"0"`
+	_      struct{} `fidl:"s" fidl_size_v1:"8" fidl_alignment_v1:"8" fidl_size_v2:"8" fidl_alignment_v2:"8"`
+	Length uint64   `fidl_offset_v1:"0" fidl_offset_v2:"0"`
 }
 
 var _mfileWithCtxResizeRequest = _bindings.CreateLazyMarshaler(fileWithCtxResizeRequest{})
@@ -1973,8 +1973,8 @@ func (msg *fileWithCtxResizeRequest) Marshaler() _bindings.Marshaler {
 }
 
 type fileWithCtxResizeResponse struct {
-	_      struct{}         `fidl:"s" fidl_size_v1:"24" fidl_alignment_v1:"8"`
-	Result FileResizeResult `fidl_offset_v1:"0"`
+	_      struct{}         `fidl:"s" fidl_size_v1:"24" fidl_alignment_v1:"8" fidl_size_v2:"16" fidl_alignment_v2:"8"`
+	Result FileResizeResult `fidl_offset_v1:"0" fidl_offset_v2:"0"`
 }
 
 var _mfileWithCtxResizeResponse = _bindings.CreateLazyMarshaler(fileWithCtxResizeResponse{})
@@ -1984,8 +1984,8 @@ func (msg *fileWithCtxResizeResponse) Marshaler() _bindings.Marshaler {
 }
 
 type fileWithCtxGetMemRangeRequest struct {
-	_     struct{} `fidl:"s" fidl_size_v1:"8" fidl_alignment_v1:"8"`
-	Flags VmoFlags `fidl_offset_v1:"0"`
+	_     struct{} `fidl:"s" fidl_size_v1:"8" fidl_alignment_v1:"8" fidl_size_v2:"8" fidl_alignment_v2:"8"`
+	Flags VmoFlags `fidl_offset_v1:"0" fidl_offset_v2:"0"`
 }
 
 var _mfileWithCtxGetMemRangeRequest = _bindings.CreateLazyMarshaler(fileWithCtxGetMemRangeRequest{})
@@ -1995,8 +1995,8 @@ func (msg *fileWithCtxGetMemRangeRequest) Marshaler() _bindings.Marshaler {
 }
 
 type fileWithCtxGetMemRangeResponse struct {
-	_      struct{}              `fidl:"s" fidl_size_v1:"24" fidl_alignment_v1:"8"`
-	Result FileGetMemRangeResult `fidl_offset_v1:"0"`
+	_      struct{}              `fidl:"s" fidl_size_v1:"24" fidl_alignment_v1:"8" fidl_size_v2:"16" fidl_alignment_v2:"8"`
+	Result FileGetMemRangeResult `fidl_offset_v1:"0" fidl_offset_v2:"0"`
 }
 
 var _mfileWithCtxGetMemRangeResponse = _bindings.CreateLazyMarshaler(fileWithCtxGetMemRangeResponse{})
@@ -2006,8 +2006,8 @@ func (msg *fileWithCtxGetMemRangeResponse) Marshaler() _bindings.Marshaler {
 }
 
 type advisoryLockingWithCtxAdvisoryLockRequest struct {
-	_       struct{}            `fidl:"s" fidl_size_v1:"16" fidl_alignment_v1:"8"`
-	Request AdvisoryLockRequest `fidl_offset_v1:"0"`
+	_       struct{}            `fidl:"s" fidl_size_v1:"16" fidl_alignment_v1:"8" fidl_size_v2:"16" fidl_alignment_v2:"8"`
+	Request AdvisoryLockRequest `fidl_offset_v1:"0" fidl_offset_v2:"0"`
 }
 
 var _madvisoryLockingWithCtxAdvisoryLockRequest = _bindings.CreateLazyMarshaler(advisoryLockingWithCtxAdvisoryLockRequest{})
@@ -2017,8 +2017,8 @@ func (msg *advisoryLockingWithCtxAdvisoryLockRequest) Marshaler() _bindings.Mars
 }
 
 type advisoryLockingWithCtxAdvisoryLockResponse struct {
-	_      struct{}                          `fidl:"s" fidl_size_v1:"24" fidl_alignment_v1:"8"`
-	Result AdvisoryLockingAdvisoryLockResult `fidl_offset_v1:"0"`
+	_      struct{}                          `fidl:"s" fidl_size_v1:"24" fidl_alignment_v1:"8" fidl_size_v2:"16" fidl_alignment_v2:"8"`
+	Result AdvisoryLockingAdvisoryLockResult `fidl_offset_v1:"0" fidl_offset_v2:"0"`
 }
 
 var _madvisoryLockingWithCtxAdvisoryLockResponse = _bindings.CreateLazyMarshaler(advisoryLockingWithCtxAdvisoryLockResponse{})
@@ -2028,9 +2028,9 @@ func (msg *advisoryLockingWithCtxAdvisoryLockResponse) Marshaler() _bindings.Mar
 }
 
 type memoryWithCtxReopenRequest struct {
-	_             struct{}          `fidl:"s" fidl_size_v1:"24" fidl_alignment_v1:"8"`
-	Options       ConnectionOptions `fidl_offset_v1:"0"`
-	ObjectRequest _zx.Channel       `fidl_offset_v1:"16" fidl_handle_subtype:"4" fidl_handle_rights:"2147483648" fidl_bounds:"0"`
+	_             struct{}          `fidl:"s" fidl_size_v1:"24" fidl_alignment_v1:"8" fidl_size_v2:"24" fidl_alignment_v2:"8"`
+	Options       ConnectionOptions `fidl_offset_v1:"0" fidl_offset_v2:"0"`
+	ObjectRequest _zx.Channel       `fidl_offset_v1:"16" fidl_offset_v2:"16" fidl_handle_subtype:"4" fidl_handle_rights:"2147483648" fidl_bounds:"0"`
 }
 
 var _mmemoryWithCtxReopenRequest = _bindings.CreateLazyMarshaler(memoryWithCtxReopenRequest{})
@@ -2040,8 +2040,8 @@ func (msg *memoryWithCtxReopenRequest) Marshaler() _bindings.Marshaler {
 }
 
 type memoryWithCtxDescribeRequest struct {
-	_     struct{}            `fidl:"s" fidl_size_v1:"8" fidl_alignment_v1:"8"`
-	Query ConnectionInfoQuery `fidl_offset_v1:"0"`
+	_     struct{}            `fidl:"s" fidl_size_v1:"8" fidl_alignment_v1:"8" fidl_size_v2:"8" fidl_alignment_v2:"8"`
+	Query ConnectionInfoQuery `fidl_offset_v1:"0" fidl_offset_v2:"0"`
 }
 
 var _mmemoryWithCtxDescribeRequest = _bindings.CreateLazyMarshaler(memoryWithCtxDescribeRequest{})
@@ -2051,8 +2051,8 @@ func (msg *memoryWithCtxDescribeRequest) Marshaler() _bindings.Marshaler {
 }
 
 type memoryWithCtxDescribeResponse struct {
-	_    struct{}       `fidl:"s" fidl_size_v1:"16" fidl_alignment_v1:"8"`
-	Info ConnectionInfo `fidl_offset_v1:"0"`
+	_    struct{}       `fidl:"s" fidl_size_v1:"16" fidl_alignment_v1:"8" fidl_size_v2:"16" fidl_alignment_v2:"8"`
+	Info ConnectionInfo `fidl_offset_v1:"0" fidl_offset_v2:"0"`
 }
 
 var _mmemoryWithCtxDescribeResponse = _bindings.CreateLazyMarshaler(memoryWithCtxDescribeResponse{})
@@ -2062,8 +2062,8 @@ func (msg *memoryWithCtxDescribeResponse) Marshaler() _bindings.Marshaler {
 }
 
 type memoryWithCtxOnConnectionInfoResponse struct {
-	_    struct{}       `fidl:"s" fidl_size_v1:"16" fidl_alignment_v1:"8"`
-	Info ConnectionInfo `fidl_offset_v1:"0"`
+	_    struct{}       `fidl:"s" fidl_size_v1:"16" fidl_alignment_v1:"8" fidl_size_v2:"16" fidl_alignment_v2:"8"`
+	Info ConnectionInfo `fidl_offset_v1:"0" fidl_offset_v2:"0"`
 }
 
 var _mmemoryWithCtxOnConnectionInfoResponse = _bindings.CreateLazyMarshaler(memoryWithCtxOnConnectionInfoResponse{})
@@ -2073,8 +2073,8 @@ func (msg *memoryWithCtxOnConnectionInfoResponse) Marshaler() _bindings.Marshale
 }
 
 type memoryWithCtxGetTokenResponse struct {
-	_      struct{}           `fidl:"s" fidl_size_v1:"24" fidl_alignment_v1:"8"`
-	Result NodeGetTokenResult `fidl_offset_v1:"0"`
+	_      struct{}           `fidl:"s" fidl_size_v1:"24" fidl_alignment_v1:"8" fidl_size_v2:"16" fidl_alignment_v2:"8"`
+	Result NodeGetTokenResult `fidl_offset_v1:"0" fidl_offset_v2:"0"`
 }
 
 var _mmemoryWithCtxGetTokenResponse = _bindings.CreateLazyMarshaler(memoryWithCtxGetTokenResponse{})
@@ -2084,8 +2084,8 @@ func (msg *memoryWithCtxGetTokenResponse) Marshaler() _bindings.Marshaler {
 }
 
 type memoryWithCtxGetAttributesRequest struct {
-	_     struct{}            `fidl:"s" fidl_size_v1:"8" fidl_alignment_v1:"8"`
-	Query NodeAttributesQuery `fidl_offset_v1:"0"`
+	_     struct{}            `fidl:"s" fidl_size_v1:"8" fidl_alignment_v1:"8" fidl_size_v2:"8" fidl_alignment_v2:"8"`
+	Query NodeAttributesQuery `fidl_offset_v1:"0" fidl_offset_v2:"0"`
 }
 
 var _mmemoryWithCtxGetAttributesRequest = _bindings.CreateLazyMarshaler(memoryWithCtxGetAttributesRequest{})
@@ -2095,8 +2095,8 @@ func (msg *memoryWithCtxGetAttributesRequest) Marshaler() _bindings.Marshaler {
 }
 
 type memoryWithCtxGetAttributesResponse struct {
-	_      struct{}                `fidl:"s" fidl_size_v1:"24" fidl_alignment_v1:"8"`
-	Result NodeGetAttributesResult `fidl_offset_v1:"0"`
+	_      struct{}                `fidl:"s" fidl_size_v1:"24" fidl_alignment_v1:"8" fidl_size_v2:"16" fidl_alignment_v2:"8"`
+	Result NodeGetAttributesResult `fidl_offset_v1:"0" fidl_offset_v2:"0"`
 }
 
 var _mmemoryWithCtxGetAttributesResponse = _bindings.CreateLazyMarshaler(memoryWithCtxGetAttributesResponse{})
@@ -2106,8 +2106,8 @@ func (msg *memoryWithCtxGetAttributesResponse) Marshaler() _bindings.Marshaler {
 }
 
 type memoryWithCtxUpdateAttributesRequest struct {
-	_          struct{}       `fidl:"s" fidl_size_v1:"16" fidl_alignment_v1:"8"`
-	Attributes NodeAttributes `fidl_offset_v1:"0"`
+	_          struct{}       `fidl:"s" fidl_size_v1:"16" fidl_alignment_v1:"8" fidl_size_v2:"16" fidl_alignment_v2:"8"`
+	Attributes NodeAttributes `fidl_offset_v1:"0" fidl_offset_v2:"0"`
 }
 
 var _mmemoryWithCtxUpdateAttributesRequest = _bindings.CreateLazyMarshaler(memoryWithCtxUpdateAttributesRequest{})
@@ -2117,8 +2117,8 @@ func (msg *memoryWithCtxUpdateAttributesRequest) Marshaler() _bindings.Marshaler
 }
 
 type memoryWithCtxUpdateAttributesResponse struct {
-	_      struct{}                   `fidl:"s" fidl_size_v1:"24" fidl_alignment_v1:"8"`
-	Result NodeUpdateAttributesResult `fidl_offset_v1:"0"`
+	_      struct{}                   `fidl:"s" fidl_size_v1:"24" fidl_alignment_v1:"8" fidl_size_v2:"16" fidl_alignment_v2:"8"`
+	Result NodeUpdateAttributesResult `fidl_offset_v1:"0" fidl_offset_v2:"0"`
 }
 
 var _mmemoryWithCtxUpdateAttributesResponse = _bindings.CreateLazyMarshaler(memoryWithCtxUpdateAttributesResponse{})
@@ -2128,8 +2128,8 @@ func (msg *memoryWithCtxUpdateAttributesResponse) Marshaler() _bindings.Marshale
 }
 
 type memoryWithCtxSyncResponse struct {
-	_      struct{}       `fidl:"s" fidl_size_v1:"24" fidl_alignment_v1:"8"`
-	Result NodeSyncResult `fidl_offset_v1:"0"`
+	_      struct{}       `fidl:"s" fidl_size_v1:"24" fidl_alignment_v1:"8" fidl_size_v2:"16" fidl_alignment_v2:"8"`
+	Result NodeSyncResult `fidl_offset_v1:"0" fidl_offset_v2:"0"`
 }
 
 var _mmemoryWithCtxSyncResponse = _bindings.CreateLazyMarshaler(memoryWithCtxSyncResponse{})
@@ -2139,9 +2139,9 @@ func (msg *memoryWithCtxSyncResponse) Marshaler() _bindings.Marshaler {
 }
 
 type nodeWithCtxReopenRequest struct {
-	_             struct{}          `fidl:"s" fidl_size_v1:"24" fidl_alignment_v1:"8"`
-	Options       ConnectionOptions `fidl_offset_v1:"0"`
-	ObjectRequest _zx.Channel       `fidl_offset_v1:"16" fidl_handle_subtype:"4" fidl_handle_rights:"2147483648" fidl_bounds:"0"`
+	_             struct{}          `fidl:"s" fidl_size_v1:"24" fidl_alignment_v1:"8" fidl_size_v2:"24" fidl_alignment_v2:"8"`
+	Options       ConnectionOptions `fidl_offset_v1:"0" fidl_offset_v2:"0"`
+	ObjectRequest _zx.Channel       `fidl_offset_v1:"16" fidl_offset_v2:"16" fidl_handle_subtype:"4" fidl_handle_rights:"2147483648" fidl_bounds:"0"`
 }
 
 var _mnodeWithCtxReopenRequest = _bindings.CreateLazyMarshaler(nodeWithCtxReopenRequest{})
@@ -2151,8 +2151,8 @@ func (msg *nodeWithCtxReopenRequest) Marshaler() _bindings.Marshaler {
 }
 
 type nodeWithCtxDescribeRequest struct {
-	_     struct{}            `fidl:"s" fidl_size_v1:"8" fidl_alignment_v1:"8"`
-	Query ConnectionInfoQuery `fidl_offset_v1:"0"`
+	_     struct{}            `fidl:"s" fidl_size_v1:"8" fidl_alignment_v1:"8" fidl_size_v2:"8" fidl_alignment_v2:"8"`
+	Query ConnectionInfoQuery `fidl_offset_v1:"0" fidl_offset_v2:"0"`
 }
 
 var _mnodeWithCtxDescribeRequest = _bindings.CreateLazyMarshaler(nodeWithCtxDescribeRequest{})
@@ -2162,8 +2162,8 @@ func (msg *nodeWithCtxDescribeRequest) Marshaler() _bindings.Marshaler {
 }
 
 type nodeWithCtxDescribeResponse struct {
-	_    struct{}       `fidl:"s" fidl_size_v1:"16" fidl_alignment_v1:"8"`
-	Info ConnectionInfo `fidl_offset_v1:"0"`
+	_    struct{}       `fidl:"s" fidl_size_v1:"16" fidl_alignment_v1:"8" fidl_size_v2:"16" fidl_alignment_v2:"8"`
+	Info ConnectionInfo `fidl_offset_v1:"0" fidl_offset_v2:"0"`
 }
 
 var _mnodeWithCtxDescribeResponse = _bindings.CreateLazyMarshaler(nodeWithCtxDescribeResponse{})
@@ -2173,8 +2173,8 @@ func (msg *nodeWithCtxDescribeResponse) Marshaler() _bindings.Marshaler {
 }
 
 type nodeWithCtxOnConnectionInfoResponse struct {
-	_    struct{}       `fidl:"s" fidl_size_v1:"16" fidl_alignment_v1:"8"`
-	Info ConnectionInfo `fidl_offset_v1:"0"`
+	_    struct{}       `fidl:"s" fidl_size_v1:"16" fidl_alignment_v1:"8" fidl_size_v2:"16" fidl_alignment_v2:"8"`
+	Info ConnectionInfo `fidl_offset_v1:"0" fidl_offset_v2:"0"`
 }
 
 var _mnodeWithCtxOnConnectionInfoResponse = _bindings.CreateLazyMarshaler(nodeWithCtxOnConnectionInfoResponse{})
@@ -2184,8 +2184,8 @@ func (msg *nodeWithCtxOnConnectionInfoResponse) Marshaler() _bindings.Marshaler 
 }
 
 type nodeWithCtxGetTokenResponse struct {
-	_      struct{}           `fidl:"s" fidl_size_v1:"24" fidl_alignment_v1:"8"`
-	Result NodeGetTokenResult `fidl_offset_v1:"0"`
+	_      struct{}           `fidl:"s" fidl_size_v1:"24" fidl_alignment_v1:"8" fidl_size_v2:"16" fidl_alignment_v2:"8"`
+	Result NodeGetTokenResult `fidl_offset_v1:"0" fidl_offset_v2:"0"`
 }
 
 var _mnodeWithCtxGetTokenResponse = _bindings.CreateLazyMarshaler(nodeWithCtxGetTokenResponse{})
@@ -2195,8 +2195,8 @@ func (msg *nodeWithCtxGetTokenResponse) Marshaler() _bindings.Marshaler {
 }
 
 type nodeWithCtxGetAttributesRequest struct {
-	_     struct{}            `fidl:"s" fidl_size_v1:"8" fidl_alignment_v1:"8"`
-	Query NodeAttributesQuery `fidl_offset_v1:"0"`
+	_     struct{}            `fidl:"s" fidl_size_v1:"8" fidl_alignment_v1:"8" fidl_size_v2:"8" fidl_alignment_v2:"8"`
+	Query NodeAttributesQuery `fidl_offset_v1:"0" fidl_offset_v2:"0"`
 }
 
 var _mnodeWithCtxGetAttributesRequest = _bindings.CreateLazyMarshaler(nodeWithCtxGetAttributesRequest{})
@@ -2206,8 +2206,8 @@ func (msg *nodeWithCtxGetAttributesRequest) Marshaler() _bindings.Marshaler {
 }
 
 type nodeWithCtxGetAttributesResponse struct {
-	_      struct{}                `fidl:"s" fidl_size_v1:"24" fidl_alignment_v1:"8"`
-	Result NodeGetAttributesResult `fidl_offset_v1:"0"`
+	_      struct{}                `fidl:"s" fidl_size_v1:"24" fidl_alignment_v1:"8" fidl_size_v2:"16" fidl_alignment_v2:"8"`
+	Result NodeGetAttributesResult `fidl_offset_v1:"0" fidl_offset_v2:"0"`
 }
 
 var _mnodeWithCtxGetAttributesResponse = _bindings.CreateLazyMarshaler(nodeWithCtxGetAttributesResponse{})
@@ -2217,8 +2217,8 @@ func (msg *nodeWithCtxGetAttributesResponse) Marshaler() _bindings.Marshaler {
 }
 
 type nodeWithCtxUpdateAttributesRequest struct {
-	_          struct{}       `fidl:"s" fidl_size_v1:"16" fidl_alignment_v1:"8"`
-	Attributes NodeAttributes `fidl_offset_v1:"0"`
+	_          struct{}       `fidl:"s" fidl_size_v1:"16" fidl_alignment_v1:"8" fidl_size_v2:"16" fidl_alignment_v2:"8"`
+	Attributes NodeAttributes `fidl_offset_v1:"0" fidl_offset_v2:"0"`
 }
 
 var _mnodeWithCtxUpdateAttributesRequest = _bindings.CreateLazyMarshaler(nodeWithCtxUpdateAttributesRequest{})
@@ -2228,8 +2228,8 @@ func (msg *nodeWithCtxUpdateAttributesRequest) Marshaler() _bindings.Marshaler {
 }
 
 type nodeWithCtxUpdateAttributesResponse struct {
-	_      struct{}                   `fidl:"s" fidl_size_v1:"24" fidl_alignment_v1:"8"`
-	Result NodeUpdateAttributesResult `fidl_offset_v1:"0"`
+	_      struct{}                   `fidl:"s" fidl_size_v1:"24" fidl_alignment_v1:"8" fidl_size_v2:"16" fidl_alignment_v2:"8"`
+	Result NodeUpdateAttributesResult `fidl_offset_v1:"0" fidl_offset_v2:"0"`
 }
 
 var _mnodeWithCtxUpdateAttributesResponse = _bindings.CreateLazyMarshaler(nodeWithCtxUpdateAttributesResponse{})
@@ -2239,8 +2239,8 @@ func (msg *nodeWithCtxUpdateAttributesResponse) Marshaler() _bindings.Marshaler 
 }
 
 type nodeWithCtxSyncResponse struct {
-	_      struct{}       `fidl:"s" fidl_size_v1:"24" fidl_alignment_v1:"8"`
-	Result NodeSyncResult `fidl_offset_v1:"0"`
+	_      struct{}       `fidl:"s" fidl_size_v1:"24" fidl_alignment_v1:"8" fidl_size_v2:"16" fidl_alignment_v2:"8"`
+	Result NodeSyncResult `fidl_offset_v1:"0" fidl_offset_v2:"0"`
 }
 
 var _mnodeWithCtxSyncResponse = _bindings.CreateLazyMarshaler(nodeWithCtxSyncResponse{})
@@ -2250,9 +2250,9 @@ func (msg *nodeWithCtxSyncResponse) Marshaler() _bindings.Marshaler {
 }
 
 type pipeWithCtxReopenRequest struct {
-	_             struct{}          `fidl:"s" fidl_size_v1:"24" fidl_alignment_v1:"8"`
-	Options       ConnectionOptions `fidl_offset_v1:"0"`
-	ObjectRequest _zx.Channel       `fidl_offset_v1:"16" fidl_handle_subtype:"4" fidl_handle_rights:"2147483648" fidl_bounds:"0"`
+	_             struct{}          `fidl:"s" fidl_size_v1:"24" fidl_alignment_v1:"8" fidl_size_v2:"24" fidl_alignment_v2:"8"`
+	Options       ConnectionOptions `fidl_offset_v1:"0" fidl_offset_v2:"0"`
+	ObjectRequest _zx.Channel       `fidl_offset_v1:"16" fidl_offset_v2:"16" fidl_handle_subtype:"4" fidl_handle_rights:"2147483648" fidl_bounds:"0"`
 }
 
 var _mpipeWithCtxReopenRequest = _bindings.CreateLazyMarshaler(pipeWithCtxReopenRequest{})
@@ -2262,8 +2262,8 @@ func (msg *pipeWithCtxReopenRequest) Marshaler() _bindings.Marshaler {
 }
 
 type pipeWithCtxDescribeRequest struct {
-	_     struct{}            `fidl:"s" fidl_size_v1:"8" fidl_alignment_v1:"8"`
-	Query ConnectionInfoQuery `fidl_offset_v1:"0"`
+	_     struct{}            `fidl:"s" fidl_size_v1:"8" fidl_alignment_v1:"8" fidl_size_v2:"8" fidl_alignment_v2:"8"`
+	Query ConnectionInfoQuery `fidl_offset_v1:"0" fidl_offset_v2:"0"`
 }
 
 var _mpipeWithCtxDescribeRequest = _bindings.CreateLazyMarshaler(pipeWithCtxDescribeRequest{})
@@ -2273,8 +2273,8 @@ func (msg *pipeWithCtxDescribeRequest) Marshaler() _bindings.Marshaler {
 }
 
 type pipeWithCtxDescribeResponse struct {
-	_    struct{}       `fidl:"s" fidl_size_v1:"16" fidl_alignment_v1:"8"`
-	Info ConnectionInfo `fidl_offset_v1:"0"`
+	_    struct{}       `fidl:"s" fidl_size_v1:"16" fidl_alignment_v1:"8" fidl_size_v2:"16" fidl_alignment_v2:"8"`
+	Info ConnectionInfo `fidl_offset_v1:"0" fidl_offset_v2:"0"`
 }
 
 var _mpipeWithCtxDescribeResponse = _bindings.CreateLazyMarshaler(pipeWithCtxDescribeResponse{})
@@ -2284,8 +2284,8 @@ func (msg *pipeWithCtxDescribeResponse) Marshaler() _bindings.Marshaler {
 }
 
 type pipeWithCtxOnConnectionInfoResponse struct {
-	_    struct{}       `fidl:"s" fidl_size_v1:"16" fidl_alignment_v1:"8"`
-	Info ConnectionInfo `fidl_offset_v1:"0"`
+	_    struct{}       `fidl:"s" fidl_size_v1:"16" fidl_alignment_v1:"8" fidl_size_v2:"16" fidl_alignment_v2:"8"`
+	Info ConnectionInfo `fidl_offset_v1:"0" fidl_offset_v2:"0"`
 }
 
 var _mpipeWithCtxOnConnectionInfoResponse = _bindings.CreateLazyMarshaler(pipeWithCtxOnConnectionInfoResponse{})
@@ -2295,8 +2295,8 @@ func (msg *pipeWithCtxOnConnectionInfoResponse) Marshaler() _bindings.Marshaler 
 }
 
 type pipeWithCtxGetTokenResponse struct {
-	_      struct{}           `fidl:"s" fidl_size_v1:"24" fidl_alignment_v1:"8"`
-	Result NodeGetTokenResult `fidl_offset_v1:"0"`
+	_      struct{}           `fidl:"s" fidl_size_v1:"24" fidl_alignment_v1:"8" fidl_size_v2:"16" fidl_alignment_v2:"8"`
+	Result NodeGetTokenResult `fidl_offset_v1:"0" fidl_offset_v2:"0"`
 }
 
 var _mpipeWithCtxGetTokenResponse = _bindings.CreateLazyMarshaler(pipeWithCtxGetTokenResponse{})
@@ -2306,8 +2306,8 @@ func (msg *pipeWithCtxGetTokenResponse) Marshaler() _bindings.Marshaler {
 }
 
 type pipeWithCtxGetAttributesRequest struct {
-	_     struct{}            `fidl:"s" fidl_size_v1:"8" fidl_alignment_v1:"8"`
-	Query NodeAttributesQuery `fidl_offset_v1:"0"`
+	_     struct{}            `fidl:"s" fidl_size_v1:"8" fidl_alignment_v1:"8" fidl_size_v2:"8" fidl_alignment_v2:"8"`
+	Query NodeAttributesQuery `fidl_offset_v1:"0" fidl_offset_v2:"0"`
 }
 
 var _mpipeWithCtxGetAttributesRequest = _bindings.CreateLazyMarshaler(pipeWithCtxGetAttributesRequest{})
@@ -2317,8 +2317,8 @@ func (msg *pipeWithCtxGetAttributesRequest) Marshaler() _bindings.Marshaler {
 }
 
 type pipeWithCtxGetAttributesResponse struct {
-	_      struct{}                `fidl:"s" fidl_size_v1:"24" fidl_alignment_v1:"8"`
-	Result NodeGetAttributesResult `fidl_offset_v1:"0"`
+	_      struct{}                `fidl:"s" fidl_size_v1:"24" fidl_alignment_v1:"8" fidl_size_v2:"16" fidl_alignment_v2:"8"`
+	Result NodeGetAttributesResult `fidl_offset_v1:"0" fidl_offset_v2:"0"`
 }
 
 var _mpipeWithCtxGetAttributesResponse = _bindings.CreateLazyMarshaler(pipeWithCtxGetAttributesResponse{})
@@ -2328,8 +2328,8 @@ func (msg *pipeWithCtxGetAttributesResponse) Marshaler() _bindings.Marshaler {
 }
 
 type pipeWithCtxUpdateAttributesRequest struct {
-	_          struct{}       `fidl:"s" fidl_size_v1:"16" fidl_alignment_v1:"8"`
-	Attributes NodeAttributes `fidl_offset_v1:"0"`
+	_          struct{}       `fidl:"s" fidl_size_v1:"16" fidl_alignment_v1:"8" fidl_size_v2:"16" fidl_alignment_v2:"8"`
+	Attributes NodeAttributes `fidl_offset_v1:"0" fidl_offset_v2:"0"`
 }
 
 var _mpipeWithCtxUpdateAttributesRequest = _bindings.CreateLazyMarshaler(pipeWithCtxUpdateAttributesRequest{})
@@ -2339,8 +2339,8 @@ func (msg *pipeWithCtxUpdateAttributesRequest) Marshaler() _bindings.Marshaler {
 }
 
 type pipeWithCtxUpdateAttributesResponse struct {
-	_      struct{}                   `fidl:"s" fidl_size_v1:"24" fidl_alignment_v1:"8"`
-	Result NodeUpdateAttributesResult `fidl_offset_v1:"0"`
+	_      struct{}                   `fidl:"s" fidl_size_v1:"24" fidl_alignment_v1:"8" fidl_size_v2:"16" fidl_alignment_v2:"8"`
+	Result NodeUpdateAttributesResult `fidl_offset_v1:"0" fidl_offset_v2:"0"`
 }
 
 var _mpipeWithCtxUpdateAttributesResponse = _bindings.CreateLazyMarshaler(pipeWithCtxUpdateAttributesResponse{})
@@ -2350,8 +2350,8 @@ func (msg *pipeWithCtxUpdateAttributesResponse) Marshaler() _bindings.Marshaler 
 }
 
 type pipeWithCtxSyncResponse struct {
-	_      struct{}       `fidl:"s" fidl_size_v1:"24" fidl_alignment_v1:"8"`
-	Result NodeSyncResult `fidl_offset_v1:"0"`
+	_      struct{}       `fidl:"s" fidl_size_v1:"24" fidl_alignment_v1:"8" fidl_size_v2:"16" fidl_alignment_v2:"8"`
+	Result NodeSyncResult `fidl_offset_v1:"0" fidl_offset_v2:"0"`
 }
 
 var _mpipeWithCtxSyncResponse = _bindings.CreateLazyMarshaler(pipeWithCtxSyncResponse{})
@@ -2389,7 +2389,7 @@ const (
 // The elements have one-to-one correspondence with the members of
 // [`NodeProtocols`].
 type Representation struct {
-	I_representationTag `fidl:"x" fidl_size_v1:"24" fidl_alignment_v1:"8" fidl_resource:"true"`
+	I_representationTag `fidl:"x" fidl_size_v1:"24" fidl_alignment_v1:"8" fidl_size_v2:"16" fidl_alignment_v2:"8" fidl_resource:"true"`
 	I_unknownData       interface{}
 	// See [`NodeProtocols.CONNECTOR`].
 	Connector ConnectorInfo `fidl_ordinal:"1"`
@@ -2592,7 +2592,7 @@ const (
 )
 
 type DirectoryUnlinkResult struct {
-	I_directoryUnlinkResultTag `fidl:"x!" fidl_size_v1:"24" fidl_alignment_v1:"8" fidl_resource:"false"`
+	I_directoryUnlinkResultTag `fidl:"x!" fidl_size_v1:"24" fidl_alignment_v1:"8" fidl_size_v2:"16" fidl_alignment_v2:"8" fidl_resource:"false"`
 	Response                   DirectoryUnlinkResponse `fidl_ordinal:"1"`
 	Err                        int32                   `fidl_ordinal:"2"`
 }
@@ -2648,7 +2648,7 @@ const (
 )
 
 type DirectoryUnlink2Result struct {
-	I_directoryUnlink2ResultTag `fidl:"x!" fidl_size_v1:"24" fidl_alignment_v1:"8" fidl_resource:"false"`
+	I_directoryUnlink2ResultTag `fidl:"x!" fidl_size_v1:"24" fidl_alignment_v1:"8" fidl_size_v2:"16" fidl_alignment_v2:"8" fidl_resource:"false"`
 	Response                    DirectoryUnlink2Response `fidl_ordinal:"1"`
 	Err                         int32                    `fidl_ordinal:"2"`
 }
@@ -2704,7 +2704,7 @@ const (
 )
 
 type DirectoryRenameResult struct {
-	I_directoryRenameResultTag `fidl:"x!" fidl_size_v1:"24" fidl_alignment_v1:"8" fidl_resource:"false"`
+	I_directoryRenameResultTag `fidl:"x!" fidl_size_v1:"24" fidl_alignment_v1:"8" fidl_size_v2:"16" fidl_alignment_v2:"8" fidl_resource:"false"`
 	Response                   DirectoryRenameResponse `fidl_ordinal:"1"`
 	Err                        int32                   `fidl_ordinal:"2"`
 }
@@ -2760,7 +2760,7 @@ const (
 )
 
 type DirectoryLinkResult struct {
-	I_directoryLinkResultTag `fidl:"x!" fidl_size_v1:"24" fidl_alignment_v1:"8" fidl_resource:"false"`
+	I_directoryLinkResultTag `fidl:"x!" fidl_size_v1:"24" fidl_alignment_v1:"8" fidl_size_v2:"16" fidl_alignment_v2:"8" fidl_resource:"false"`
 	Response                 DirectoryLinkResponse `fidl_ordinal:"1"`
 	Err                      int32                 `fidl_ordinal:"2"`
 }
@@ -2816,7 +2816,7 @@ const (
 )
 
 type DirectoryIteratorGetNextResult struct {
-	I_directoryIteratorGetNextResultTag `fidl:"x!" fidl_size_v1:"24" fidl_alignment_v1:"8" fidl_resource:"false"`
+	I_directoryIteratorGetNextResultTag `fidl:"x!" fidl_size_v1:"24" fidl_alignment_v1:"8" fidl_size_v2:"16" fidl_alignment_v2:"8" fidl_resource:"false"`
 	Response                            DirectoryIteratorGetNextResponse `fidl_ordinal:"1"`
 	Err                                 int32                            `fidl_ordinal:"2"`
 }
@@ -2876,7 +2876,7 @@ const (
 
 // Events returned from [`DirectoryWatcher.GetNext`].
 type DirectoryWatchedEvent struct {
-	I_directoryWatchedEventTag `fidl:"x" fidl_size_v1:"24" fidl_alignment_v1:"8" fidl_resource:"false"`
+	I_directoryWatchedEventTag `fidl:"x" fidl_size_v1:"24" fidl_alignment_v1:"8" fidl_size_v2:"16" fidl_alignment_v2:"8" fidl_resource:"false"`
 	I_unknownData              interface{}
 	// Indicates a node already existed in the directory when watching started.
 	Existing DirectoryEntry `fidl_ordinal:"1"`
@@ -2988,7 +2988,7 @@ const (
 )
 
 type FileSeekResult struct {
-	I_fileSeekResultTag `fidl:"x!" fidl_size_v1:"24" fidl_alignment_v1:"8" fidl_resource:"false"`
+	I_fileSeekResultTag `fidl:"x!" fidl_size_v1:"24" fidl_alignment_v1:"8" fidl_size_v2:"16" fidl_alignment_v2:"8" fidl_resource:"false"`
 	Response            FileSeekResponse `fidl_ordinal:"1"`
 	Err                 int32            `fidl_ordinal:"2"`
 }
@@ -3044,7 +3044,7 @@ const (
 )
 
 type FileReadResult struct {
-	I_fileReadResultTag `fidl:"x!" fidl_size_v1:"24" fidl_alignment_v1:"8" fidl_resource:"false"`
+	I_fileReadResultTag `fidl:"x!" fidl_size_v1:"24" fidl_alignment_v1:"8" fidl_size_v2:"16" fidl_alignment_v2:"8" fidl_resource:"false"`
 	Response            FileReadResponse `fidl_ordinal:"1"`
 	Err                 int32            `fidl_ordinal:"2"`
 }
@@ -3100,7 +3100,7 @@ const (
 )
 
 type FileWriteResult struct {
-	I_fileWriteResultTag `fidl:"x!" fidl_size_v1:"24" fidl_alignment_v1:"8" fidl_resource:"false"`
+	I_fileWriteResultTag `fidl:"x!" fidl_size_v1:"24" fidl_alignment_v1:"8" fidl_size_v2:"16" fidl_alignment_v2:"8" fidl_resource:"false"`
 	Response             FileWriteResponse `fidl_ordinal:"1"`
 	Err                  int32             `fidl_ordinal:"2"`
 }
@@ -3156,7 +3156,7 @@ const (
 )
 
 type FileReadAtResult struct {
-	I_fileReadAtResultTag `fidl:"x!" fidl_size_v1:"24" fidl_alignment_v1:"8" fidl_resource:"false"`
+	I_fileReadAtResultTag `fidl:"x!" fidl_size_v1:"24" fidl_alignment_v1:"8" fidl_size_v2:"16" fidl_alignment_v2:"8" fidl_resource:"false"`
 	Response              FileReadAtResponse `fidl_ordinal:"1"`
 	Err                   int32              `fidl_ordinal:"2"`
 }
@@ -3212,7 +3212,7 @@ const (
 )
 
 type FileWriteAtResult struct {
-	I_fileWriteAtResultTag `fidl:"x!" fidl_size_v1:"24" fidl_alignment_v1:"8" fidl_resource:"false"`
+	I_fileWriteAtResultTag `fidl:"x!" fidl_size_v1:"24" fidl_alignment_v1:"8" fidl_size_v2:"16" fidl_alignment_v2:"8" fidl_resource:"false"`
 	Response               FileWriteAtResponse `fidl_ordinal:"1"`
 	Err                    int32               `fidl_ordinal:"2"`
 }
@@ -3268,7 +3268,7 @@ const (
 )
 
 type FileResizeResult struct {
-	I_fileResizeResultTag `fidl:"x!" fidl_size_v1:"24" fidl_alignment_v1:"8" fidl_resource:"false"`
+	I_fileResizeResultTag `fidl:"x!" fidl_size_v1:"24" fidl_alignment_v1:"8" fidl_size_v2:"16" fidl_alignment_v2:"8" fidl_resource:"false"`
 	Response              FileResizeResponse `fidl_ordinal:"1"`
 	Err                   int32              `fidl_ordinal:"2"`
 }
@@ -3324,7 +3324,7 @@ const (
 )
 
 type FileGetMemRangeResult struct {
-	I_fileGetMemRangeResultTag `fidl:"x!" fidl_size_v1:"24" fidl_alignment_v1:"8" fidl_resource:"true"`
+	I_fileGetMemRangeResultTag `fidl:"x!" fidl_size_v1:"24" fidl_alignment_v1:"8" fidl_size_v2:"16" fidl_alignment_v2:"8" fidl_resource:"true"`
 	Response                   FileGetMemRangeResponse `fidl_ordinal:"1"`
 	Err                        int32                   `fidl_ordinal:"2"`
 }
@@ -3380,7 +3380,7 @@ const (
 )
 
 type AdvisoryLockingAdvisoryLockResult struct {
-	I_advisoryLockingAdvisoryLockResultTag `fidl:"x!" fidl_size_v1:"24" fidl_alignment_v1:"8" fidl_resource:"false"`
+	I_advisoryLockingAdvisoryLockResultTag `fidl:"x!" fidl_size_v1:"24" fidl_alignment_v1:"8" fidl_size_v2:"16" fidl_alignment_v2:"8" fidl_resource:"false"`
 	Response                               AdvisoryLockingAdvisoryLockResponse `fidl_ordinal:"1"`
 	Err                                    int32                               `fidl_ordinal:"2"`
 }
@@ -3436,7 +3436,7 @@ const (
 )
 
 type NodeGetTokenResult struct {
-	I_nodeGetTokenResultTag `fidl:"x!" fidl_size_v1:"24" fidl_alignment_v1:"8" fidl_resource:"true"`
+	I_nodeGetTokenResultTag `fidl:"x!" fidl_size_v1:"24" fidl_alignment_v1:"8" fidl_size_v2:"16" fidl_alignment_v2:"8" fidl_resource:"true"`
 	Response                NodeGetTokenResponse `fidl_ordinal:"1"`
 	Err                     int32                `fidl_ordinal:"2"`
 }
@@ -3492,7 +3492,7 @@ const (
 )
 
 type NodeGetAttributesResult struct {
-	I_nodeGetAttributesResultTag `fidl:"x!" fidl_size_v1:"24" fidl_alignment_v1:"8" fidl_resource:"false"`
+	I_nodeGetAttributesResultTag `fidl:"x!" fidl_size_v1:"24" fidl_alignment_v1:"8" fidl_size_v2:"16" fidl_alignment_v2:"8" fidl_resource:"false"`
 	Response                     NodeGetAttributesResponse `fidl_ordinal:"1"`
 	Err                          int32                     `fidl_ordinal:"2"`
 }
@@ -3548,7 +3548,7 @@ const (
 )
 
 type NodeUpdateAttributesResult struct {
-	I_nodeUpdateAttributesResultTag `fidl:"x!" fidl_size_v1:"24" fidl_alignment_v1:"8" fidl_resource:"false"`
+	I_nodeUpdateAttributesResultTag `fidl:"x!" fidl_size_v1:"24" fidl_alignment_v1:"8" fidl_size_v2:"16" fidl_alignment_v2:"8" fidl_resource:"false"`
 	Response                        NodeUpdateAttributesResponse `fidl_ordinal:"1"`
 	Err                             int32                        `fidl_ordinal:"2"`
 }
@@ -3604,7 +3604,7 @@ const (
 )
 
 type NodeSyncResult struct {
-	I_nodeSyncResultTag `fidl:"x!" fidl_size_v1:"24" fidl_alignment_v1:"8" fidl_resource:"false"`
+	I_nodeSyncResultTag `fidl:"x!" fidl_size_v1:"24" fidl_alignment_v1:"8" fidl_size_v2:"16" fidl_alignment_v2:"8" fidl_resource:"false"`
 	Response            NodeSyncResponse `fidl_ordinal:"1"`
 	Err                 int32            `fidl_ordinal:"2"`
 }
@@ -3655,7 +3655,7 @@ func NodeSyncResultWithErr(err int32) NodeSyncResult {
 // Returns run-time information about a node that is specific to the
 // current connection.
 type ConnectionInfo struct {
-	_             struct{} `fidl:"t" fidl_size_v1:"16" fidl_alignment_v1:"8" fidl_resource:"true"`
+	_             struct{} `fidl:"t" fidl_size_v1:"16" fidl_alignment_v1:"8" fidl_size_v2:"16" fidl_alignment_v2:"8" fidl_resource:"true"`
 	I_unknownData interface{}
 	// The active variant corresponds to one of the supported protocols
 	// of the node, and represents the result of the connection-time
@@ -3761,7 +3761,7 @@ func (u *ConnectionInfo) GetUnknownData() map[uint64]_bindings.UnknownData {
 
 // Options for [`Directory.Open`] and [`Node.Reopen`].
 type ConnectionOptions struct {
-	_             struct{} `fidl:"t" fidl_size_v1:"16" fidl_alignment_v1:"8" fidl_resource:"false"`
+	_             struct{} `fidl:"t" fidl_size_v1:"16" fidl_alignment_v1:"8" fidl_size_v2:"16" fidl_alignment_v2:"8" fidl_resource:"false"`
 	I_unknownData interface{}
 	// Flags which can affect the behavior when opening and reopening.
 	// If absent, assumes a default of zero.
@@ -3946,7 +3946,7 @@ func (u *ConnectionOptions) GetUnknownData() map[uint64]_bindings.UnknownData {
 // It supports connecting to arbitrary protocols exported by the filesystem
 // server at a path, including ones that do not compose [`fuchsia.io2/Node`].
 type ConnectorInfo struct {
-	_             struct{} `fidl:"t" fidl_size_v1:"16" fidl_alignment_v1:"8" fidl_resource:"false"`
+	_             struct{} `fidl:"t" fidl_size_v1:"16" fidl_alignment_v1:"8" fidl_size_v2:"16" fidl_alignment_v2:"8" fidl_resource:"false"`
 	I_unknownData interface{}
 }
 
@@ -3962,7 +3962,7 @@ func (u *ConnectorInfo) GetUnknownData() map[uint64]_bindings.UnknownData {
 // The selection of this variant in [`Representation`] implies that the
 // connection speaks the [`fuchsia.io2/Debuglog`] protocol.
 type DebuglogInfo struct {
-	_             struct{} `fidl:"t" fidl_size_v1:"16" fidl_alignment_v1:"8" fidl_resource:"true"`
+	_             struct{} `fidl:"t" fidl_size_v1:"16" fidl_alignment_v1:"8" fidl_size_v2:"16" fidl_alignment_v2:"8" fidl_resource:"true"`
 	I_unknownData interface{}
 	// The backing debuglog kernel object.
 	Debuglog        _zx.Log `fidl_handle_subtype:"12" fidl_handle_rights:"2147483648" fidl_bounds:"0" fidl_ordinal:"1"`
@@ -4003,7 +4003,7 @@ func (u *DebuglogInfo) GetUnknownData() map[uint64]_bindings.UnknownData {
 
 // The object may be cast to the shared interface of devices.
 type DeviceInfo struct {
-	_             struct{} `fidl:"t" fidl_size_v1:"16" fidl_alignment_v1:"8" fidl_resource:"true"`
+	_             struct{} `fidl:"t" fidl_size_v1:"16" fidl_alignment_v1:"8" fidl_size_v2:"16" fidl_alignment_v2:"8" fidl_resource:"true"`
 	I_unknownData interface{}
 	// An optional event which transmits information about a device's state.
 	//
@@ -4046,7 +4046,7 @@ func (u *DeviceInfo) GetUnknownData() map[uint64]_bindings.UnknownData {
 
 // The object may be cast to a Tty interface.
 type TtyInfo struct {
-	_             struct{} `fidl:"t" fidl_size_v1:"16" fidl_alignment_v1:"8" fidl_resource:"true"`
+	_             struct{} `fidl:"t" fidl_size_v1:"16" fidl_alignment_v1:"8" fidl_size_v2:"16" fidl_alignment_v2:"8" fidl_resource:"true"`
 	I_unknownData interface{}
 	// An optional event which transmits information about a device's state.
 	//
@@ -4092,7 +4092,7 @@ func (u *TtyInfo) GetUnknownData() map[uint64]_bindings.UnknownData {
 // If a particular attribute is not applicable or not supported,
 // implementations should leave the corresponding field absent.
 type DirectoryEntry struct {
-	_             struct{} `fidl:"t" fidl_size_v1:"16" fidl_alignment_v1:"8" fidl_resource:"false"`
+	_             struct{} `fidl:"t" fidl_size_v1:"16" fidl_alignment_v1:"8" fidl_size_v2:"16" fidl_alignment_v2:"8" fidl_resource:"false"`
 	I_unknownData interface{}
 	// Name of the node. This field must be present.
 	Name        string `fidl_bounds:"255" fidl_ordinal:"1"`
@@ -4217,7 +4217,7 @@ func (u *DirectoryEntry) GetUnknownData() map[uint64]_bindings.UnknownData {
 // The selection of this variant in [`Representation`] implies that the
 // connection speaks the [`fuchsia.io2/Directory`] protocol.
 type DirectoryInfo struct {
-	_             struct{} `fidl:"t" fidl_size_v1:"16" fidl_alignment_v1:"8" fidl_resource:"false"`
+	_             struct{} `fidl:"t" fidl_size_v1:"16" fidl_alignment_v1:"8" fidl_size_v2:"16" fidl_alignment_v2:"8" fidl_resource:"false"`
 	I_unknownData interface{}
 }
 
@@ -4231,7 +4231,7 @@ func (u *DirectoryInfo) GetUnknownData() map[uint64]_bindings.UnknownData {
 
 // Options for [`Directory.Unlink`].
 type UnlinkOptions struct {
-	_             struct{} `fidl:"t" fidl_size_v1:"16" fidl_alignment_v1:"8" fidl_resource:"false"`
+	_             struct{} `fidl:"t" fidl_size_v1:"16" fidl_alignment_v1:"8" fidl_size_v2:"16" fidl_alignment_v2:"8" fidl_resource:"false"`
 	I_unknownData interface{}
 	Flags         UnlinkFlags `fidl_ordinal:"1"`
 	FlagsPresent  bool
@@ -4271,7 +4271,7 @@ func (u *UnlinkOptions) GetUnknownData() map[uint64]_bindings.UnknownData {
 
 // Options to pass to [`fuchsia.io2/Directory.Enumerate`].
 type DirectoryEnumerateOptions struct {
-	_             struct{} `fidl:"t" fidl_size_v1:"16" fidl_alignment_v1:"8" fidl_resource:"false"`
+	_             struct{} `fidl:"t" fidl_size_v1:"16" fidl_alignment_v1:"8" fidl_size_v2:"16" fidl_alignment_v2:"8" fidl_resource:"false"`
 	I_unknownData interface{}
 }
 
@@ -4284,7 +4284,7 @@ func (u *DirectoryEnumerateOptions) GetUnknownData() map[uint64]_bindings.Unknow
 }
 
 type DirectoryWatchOptions struct {
-	_             struct{} `fidl:"t" fidl_size_v1:"16" fidl_alignment_v1:"8" fidl_resource:"false"`
+	_             struct{} `fidl:"t" fidl_size_v1:"16" fidl_alignment_v1:"8" fidl_size_v2:"16" fidl_alignment_v2:"8" fidl_resource:"false"`
 	I_unknownData interface{}
 }
 
@@ -4300,7 +4300,7 @@ func (u *DirectoryWatchOptions) GetUnknownData() map[uint64]_bindings.UnknownDat
 // The selection of this variant in [`Representation`] implies that the
 // connection speaks the [`fuchsia.io2/File`] protocol.
 type FileInfo struct {
-	_             struct{} `fidl:"t" fidl_size_v1:"16" fidl_alignment_v1:"8" fidl_resource:"true"`
+	_             struct{} `fidl:"t" fidl_size_v1:"16" fidl_alignment_v1:"8" fidl_size_v2:"16" fidl_alignment_v2:"8" fidl_resource:"true"`
 	I_unknownData interface{}
 	// An optional event which transmits information about an object's
 	// readability or writability. This event relays information about the
@@ -4412,7 +4412,7 @@ func (u *FileInfo) GetUnknownData() map[uint64]_bindings.UnknownData {
 }
 
 type AdvisoryLockRequest struct {
-	_             struct{} `fidl:"t" fidl_size_v1:"16" fidl_alignment_v1:"8" fidl_resource:"false"`
+	_             struct{} `fidl:"t" fidl_size_v1:"16" fidl_alignment_v1:"8" fidl_size_v2:"16" fidl_alignment_v2:"8" fidl_resource:"false"`
 	I_unknownData interface{}
 	// The type of lock to be acquired.
 	//
@@ -4519,7 +4519,7 @@ func (u *AdvisoryLockRequest) GetUnknownData() map[uint64]_bindings.UnknownData 
 // The selection of this variant in [`Representation`] implies that the
 // connection speaks the [`fuchsia.io2/Memory`] protocol.
 type MemoryInfo struct {
-	_             struct{} `fidl:"t" fidl_size_v1:"16" fidl_alignment_v1:"8" fidl_resource:"true"`
+	_             struct{} `fidl:"t" fidl_size_v1:"16" fidl_alignment_v1:"8" fidl_size_v2:"16" fidl_alignment_v2:"8" fidl_resource:"true"`
 	I_unknownData interface{}
 	// Although a VMO is returned as a part of this structure, that VMO may
 	// back multiple files. To identify the logical portion of the VMO that
@@ -4577,7 +4577,7 @@ func (u *MemoryInfo) GetUnknownData() map[uint64]_bindings.UnknownData {
 // If a particular attribute is not applicable or not supported,
 // filesystems should leave the corresponding field absent.
 type NodeAttributes struct {
-	_             struct{} `fidl:"t" fidl_size_v1:"16" fidl_alignment_v1:"8" fidl_resource:"false"`
+	_             struct{} `fidl:"t" fidl_size_v1:"16" fidl_alignment_v1:"8" fidl_size_v2:"16" fidl_alignment_v2:"8" fidl_resource:"false"`
 	I_unknownData interface{}
 	// Describes the kinds of representations supported by the node.
 	// Note: This is not the result of the connection-time negotiation,
@@ -4828,7 +4828,7 @@ func (u *NodeAttributes) GetUnknownData() map[uint64]_bindings.UnknownData {
 // The selection of this variant in [`Representation`] implies that the
 // connection speaks the [`fuchsia.io2/Pipe`] protocol.
 type PipeInfo struct {
-	_             struct{} `fidl:"t" fidl_size_v1:"16" fidl_alignment_v1:"8" fidl_resource:"true"`
+	_             struct{} `fidl:"t" fidl_size_v1:"16" fidl_alignment_v1:"8" fidl_size_v2:"16" fidl_alignment_v2:"8" fidl_resource:"true"`
 	I_unknownData interface{}
 	// The backing socket transport for the pipe.
 	// The rights on this socket should correspond to the rights on the
@@ -4873,7 +4873,7 @@ func (u *PipeInfo) GetUnknownData() map[uint64]_bindings.UnknownData {
 // The selection of this variant in [`Representation`] implies that the
 // connection speaks the [`fuchsia.posix.socket/Control`] protocol.
 type PosixSocketInfo struct {
-	_             struct{} `fidl:"t" fidl_size_v1:"16" fidl_alignment_v1:"8" fidl_resource:"true"`
+	_             struct{} `fidl:"t" fidl_size_v1:"16" fidl_alignment_v1:"8" fidl_size_v2:"16" fidl_alignment_v2:"8" fidl_resource:"true"`
 	I_unknownData interface{}
 	// The backing transport for the socket.
 	// The rights on this socket should correspond to the rights on the

@@ -67,7 +67,7 @@ func TestCheckUnmarshalReadSize(t *testing.T) {
 func TestEnvelopeByteCountTooLarge(t *testing.T) {
 	input := []byte{
 		0x21, 0xEB, 0x7E, 0x76, 0x00, 0x00, 0x00, 0x00, // ordinal + padding
-		0xaa, 0xaa, 0xaa, 0xaa, 0x00, 0x00, 0x00, 0x00, // byte + handle count
+		0xa0, 0xaa, 0xaa, 0xaa, 0x00, 0x00, 0x00, 0x00, // byte + handle count
 		0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff, // envelope present
 		0xef, 0xbe, 0xad, 0xde, 0x11, 0xba, 0x5e, 0xba, // data
 	}
@@ -571,7 +571,7 @@ func TestHandleUncheckedSubtypeMarshalUnmarshal(t *testing.T) {
 func TestFailureNullableTable(t *testing.T) {
 	type TestNullableTable struct {
 		_ struct{}                  `fidl:"s"`
-		A *bindingstest.SimpleTable `fidl:"0" fidl_offset_v1:"0"`
+		A *bindingstest.SimpleTable `fidl:"0" fidl_offset_v1:"0" fidl_offset_v2:"0"`
 	}
 	_, err := fidl.CreateMarshaler(TestNullableTable{})
 	if err == nil {

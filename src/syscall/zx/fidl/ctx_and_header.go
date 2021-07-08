@@ -4,9 +4,16 @@
 
 package fidl
 
+var allowV2WireFormatDecoding bool
+
+// Enable V2 wire format decoding for this process.
+func AllowV2WireFormatDecoding() {
+	allowV2WireFormatDecoding = true
+}
+
 const FidlWireFormatMagicNumberInitial = 0x01
 
-const FidlV2WireFormatFlagMask = 0x01
+const FidlV2WireFormatFlagMask = 0x02
 
 // MarshalerContext stores flags to control marshaling/unmarshaling.
 //
@@ -14,6 +21,10 @@ const FidlV2WireFormatFlagMask = 0x01
 // context-dependent behavior for future migrations.
 type MarshalerContext struct {
 	UseV2WireFormat bool
+}
+
+func (ctx MarshalerContext) isV2WireFormatDecodingEnabled() bool {
+	return allowV2WireFormatDecoding && ctx.UseV2WireFormat
 }
 
 // newCtx returns the default context.
@@ -24,11 +35,11 @@ func newCtx() MarshalerContext {
 
 // MessageHeader represents a transactional message header.
 type MessageHeader struct {
-	_       struct{} `fidl:"s" fidl_size_v1:"16" fidl_alignment_v1:"8"`
-	Txid    uint32   `fidl:"0" fidl_offset_v1:"0" fidl_bounds:""`
-	Flags   [3]uint8 `fidl:"4" fidl_offset_v1:"4" fidl_bounds:""`
-	Magic   uint8    `fidl:"7" fidl_offset_v1:"7" fidl_bounds:""`
-	Ordinal uint64   `fidl:"8" fidl_offset_v1:"8" fidl_bounds:""`
+	_       struct{} `fidl:"s" fidl_size_v1:"16" fidl_alignment_v1:"8" fidl_size_v2:"16" fidl_alignment_v2:"8"`
+	Txid    uint32   `fidl:"0" fidl_offset_v1:"0" fidl_offset_v2:"0" fidl_bounds:""`
+	Flags   [3]uint8 `fidl:"4" fidl_offset_v1:"4" fidl_offset_v2:"4" fidl_bounds:""`
+	Magic   uint8    `fidl:"7" fidl_offset_v1:"7" fidl_offset_v2:"7" fidl_bounds:""`
+	Ordinal uint64   `fidl:"8" fidl_offset_v1:"8" fidl_offset_v2:"8" fidl_bounds:""`
 }
 
 func (msg *MessageHeader) IsSupportedVersion() bool {
