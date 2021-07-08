@@ -4,18 +4,22 @@
 
 package fidl
 
-const FidlWireFormatMagicNumberInitial = 1
+const FidlWireFormatMagicNumberInitial = 0x01
+
+const FidlV2WireFormatFlagMask = 0x01
 
 // MarshalerContext stores flags to control marshaling/unmarshaling.
 //
 // This is currently empty. We keep it around to ease the implementation of
 // context-dependent behavior for future migrations.
-type MarshalerContext struct{}
+type MarshalerContext struct {
+	UseV2WireFormat bool
+}
 
 // newCtx returns the default context.
 // During migrations, this controls the default write path.
 func newCtx() MarshalerContext {
-	return MarshalerContext{}
+	return MarshalerContext{UseV2WireFormat: false}
 }
 
 // MessageHeader represents a transactional message header.
@@ -34,7 +38,9 @@ func (msg *MessageHeader) IsSupportedVersion() bool {
 // NewCtx creates a new MarshalerContext for unmarshaling based on msg.Flags.
 // During migrations, this controls dynamic behavior in the read path.
 func (msg *MessageHeader) NewCtx() MarshalerContext {
-	return newCtx()
+	return MarshalerContext{
+		UseV2WireFormat: (msg.Flags[0] & FidlV2WireFormatFlagMask) != 0,
+	}
 }
 
 var mMessageHeader = MustCreateMarshaler(MessageHeader{})
@@ -49,9 +55,12 @@ func (msg *MessageHeader) Marshaler() Marshaler {
 // set based on the MarshalerContext. It is the caller's responsibilty to set
 // the transaction ID and method ordinal
 func (ctx MarshalerContext) NewHeader() MessageHeader {
-	header := MessageHeader{
-		Flags: [3]uint8{0, 0, 0},
+	var flagByte0 uint8
+	if ctx.UseV2WireFormat {
+		flagByte0 = 1
+	}
+	return MessageHeader{
+		Flags: [3]uint8{flagByte0, 0, 0},
 		Magic: FidlWireFormatMagicNumberInitial,
 	}
-	return header
 }
