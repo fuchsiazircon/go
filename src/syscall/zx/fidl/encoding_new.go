@@ -153,7 +153,7 @@ func UnmarshalWithContext2(ctx MarshalerContext, data []byte, handleInfos []zx.H
 		handleInfos: handleInfos,
 	}
 
-	offset, err := in.newObject(m.getMarshalSize(ctx), 0)
+	offset, err := in.newObject(m.getUnmarshalSize(ctx), 0)
 	if err != nil {
 		return 0, 0, err
 	}
@@ -181,8 +181,11 @@ func UnmarshalWithContext(ctx MarshalerContext, data []byte, handles []zx.Handle
 }
 
 const tagSizeV1 = "fidl_size_v1"
+const tagSizeV2 = "fidl_size_v2"
 const tagAlignmentV1 = "fidl_alignment_v1"
+const tagAlignmentV2 = "fidl_alignment_v2"
 const tagOffsetV1 = "fidl_offset_v1"
+const tagOffsetV2 = "fidl_offset_v2"
 const tagHandleRights = "fidl_handle_rights"
 const tagHandleSubtype = "fidl_handle_subtype"
 const tagOrdinal = "fidl_ordinal"
@@ -276,10 +279,16 @@ func matchesWireFormatLayout(marshaler Marshaler, typ reflect.Type) bool {
 		if marshaler.useUnsafeCopy {
 			return true
 		}
-		if marshaler.size != int(typ.Size()) {
+		if marshaler.sizeV1 != int(typ.Size()) {
 			return false
 		}
-		if marshaler.alignment != typ.Align() {
+		if marshaler.sizeV2 != int(typ.Size()) {
+			return false
+		}
+		if marshaler.alignmentV1 != typ.Align() {
+			return false
+		}
+		if marshaler.alignmentV2 != typ.Align() {
 			return false
 		}
 		for i, rField := range dataFields(typ) {
@@ -333,7 +342,8 @@ func (c *creator) createMarshalerForStruct(typ reflect.Type) (Marshaler, error) 
 		kind            = marshalerKind
 		fields          []mField
 		ordinals        []uint64
-		wireOffsets     []int
+		wireOffsetsV1   []int
+		wireOffsetsV2   []int
 		presenceOffsets []uintptr
 	)
 
@@ -377,11 +387,16 @@ func (c *creator) createMarshalerForStruct(typ reflect.Type) (Marshaler, error) 
 		}
 		switch kind {
 		case structTag:
-			offset, err := readIntTag(field, tagOffsetV1)
+			offsetV1, err := readIntTag(field, tagOffsetV1)
 			if err != nil {
 				return nil, err
 			}
-			wireOffsets = append(wireOffsets, offset)
+			wireOffsetsV1 = append(wireOffsetsV1, offsetV1)
+			offsetV2, err := readIntTag(field, tagOffsetV2)
+			if err != nil {
+				return nil, err
+			}
+			wireOffsetsV2 = append(wireOffsetsV2, offsetV2)
 		case xunionTag, strictXunionTag, tableTag:
 			ordinal := readOrdinalTag(field)
 			ordinals = append(ordinals, uint64(ordinal))
@@ -394,11 +409,19 @@ func (c *creator) createMarshalerForStruct(typ reflect.Type) (Marshaler, error) 
 		fields = append(fields, mField{fieldMarshaler, field.Index[0], field.Offset})
 	}
 
-	size, err := readIntTag(tagField, tagSizeV1)
+	sizeV1, err := readIntTag(tagField, tagSizeV1)
 	if err != nil {
 		return nil, errors.New("error creating marshaller for " + typ.String() + ": " + err.Error())
 	}
-	alignment, err := readIntTag(tagField, tagAlignmentV1)
+	sizeV2, err := readIntTag(tagField, tagSizeV2)
+	if err != nil {
+		return nil, errors.New("error creating marshaller for " + typ.String() + ": " + err.Error())
+	}
+	alignmentV1, err := readIntTag(tagField, tagAlignmentV1)
+	if err != nil {
+		return nil, errors.New("error creating marshaller for " + typ.String() + ": " + err.Error())
+	}
+	alignmentV2, err := readIntTag(tagField, tagAlignmentV2)
 	if err != nil {
 		return nil, errors.New("error creating marshaller for " + typ.String() + ": " + err.Error())
 	}
@@ -408,13 +431,16 @@ func (c *creator) createMarshalerForStruct(typ reflect.Type) (Marshaler, error) 
 		var structFields []mFieldWithWireOffset
 		for i := 0; i < len(fields); i++ {
 			structFields = append(structFields, mFieldWithWireOffset{
-				mField:     fields[i],
-				wireOffset: wireOffsets[i],
+				mField:       fields[i],
+				wireOffsetV1: wireOffsetsV1[i],
+				wireOffsetV2: wireOffsetsV2[i],
 			})
 		}
 		m.fields = structFields
-		m.size = size
-		m.alignment = alignment
+		m.sizeV1 = sizeV1
+		m.sizeV2 = sizeV2
+		m.alignmentV1 = alignmentV1
+		m.alignmentV2 = alignmentV2
 		m.useUnsafeCopy = matchesWireFormatLayout(m, typ)
 		if m.useUnsafeCopy {
 			m.fields = nil
@@ -434,8 +460,10 @@ func (c *creator) createMarshalerForStruct(typ reflect.Type) (Marshaler, error) 
 		m.typ = typ
 		m.fields = ordinalToFields
 		m.ordinals = ordinals
-		m.size = size
-		m.alignment = alignment
+		m.sizeV1 = sizeV1
+		m.sizeV2 = sizeV2
+		m.alignmentV1 = alignmentV1
+		m.alignmentV2 = alignmentV2
 		m.strictness = strictness
 		m.resourceness = resourceness(isResource)
 		return m, nil
@@ -444,11 +472,14 @@ func (c *creator) createMarshalerForStruct(typ reflect.Type) (Marshaler, error) 
 		if err != nil {
 			return nil, errors.New("error creating marshaller for " + typ.String() + ": " + err.Error())
 		}
+		if sizeV1 != sizeV2 || alignmentV1 != alignmentV2 {
+			panic("expected table size to be unchanged between v1 and v2")
+		}
 
 		m.fields = fields
 		m.presenceOffsets = presenceOffsets
-		m.size = size
-		m.alignment = alignment
+		m.size = sizeV1
+		m.alignment = alignmentV1
 		m.ordinals = ordinals
 		m.resourceness = resourceness(isResource)
 		return m, nil
@@ -912,21 +943,25 @@ type mField struct {
 
 type mFieldWithWireOffset struct {
 	mField
-	wireOffset int
+	wireOffsetV1 int
+	wireOffsetV2 int
 }
 
 type mStruct struct {
-	fields          []mFieldWithWireOffset
-	size, alignment int
-	useUnsafeCopy   bool
+	fields                                   []mFieldWithWireOffset
+	sizeV1, sizeV2, alignmentV1, alignmentV2 int
+	useUnsafeCopy                            bool
 }
 
 func (m *mStruct) getMarshalSize(ctx MarshalerContext) int {
-	return m.size
+	return m.sizeV1
 }
 
 func (m *mStruct) getUnmarshalSize(ctx MarshalerContext) int {
-	return m.size
+	if ctx.isV2WireFormatDecodingEnabled() {
+		return m.sizeV2
+	}
+	return m.sizeV1
 }
 
 func (m *mStruct) marshal(ctx MarshalerContext, v unsafevalue.Value, out *encoder, offset int, depth int) error {
@@ -934,8 +969,8 @@ func (m *mStruct) marshal(ctx MarshalerContext, v unsafevalue.Value, out *encode
 		// Directly copy the object's memory to the buffer.
 		sh := reflect.SliceHeader{
 			Data: uintptr(unsafe.Pointer(v.UnsafeAddr())),
-			Len:  m.size,
-			Cap:  m.size,
+			Len:  m.sizeV1,
+			Cap:  m.sizeV1,
 		}
 		s := *(*[]uint8)(unsafe.Pointer(&sh))
 		copy(out.buffer[offset:], s)
@@ -943,7 +978,7 @@ func (m *mStruct) marshal(ctx MarshalerContext, v unsafevalue.Value, out *encode
 	}
 
 	for _, field := range m.fields {
-		fieldOffset := offset + field.wireOffset
+		fieldOffset := offset + field.wireOffsetV1
 		if err := field.Marshaler.marshal(ctx, v.StructFieldOffset(field.offset), out, fieldOffset, depth); err != nil {
 			return err
 		}
@@ -953,14 +988,15 @@ func (m *mStruct) marshal(ctx MarshalerContext, v unsafevalue.Value, out *encode
 
 func (m *mStruct) unmarshal(ctx MarshalerContext, in *decoder, offset int, depth int, v unsafevalue.Value) error {
 	if m.useUnsafeCopy {
+		size := m.getUnmarshalSize(ctx)
 		// Directly copy from the buffer to the object's memory.
-		if len(in.buffer) < offset+m.size {
+		if len(in.buffer) < offset+size {
 			return ErrPayloadTooSmall
 		}
 		sh := reflect.SliceHeader{
 			Data: uintptr(unsafe.Pointer(v.UnsafeAddr())),
-			Len:  m.size,
-			Cap:  m.size,
+			Len:  size,
+			Cap:  size,
 		}
 		s := *(*[]uint8)(unsafe.Pointer(&sh))
 		copy(s, in.buffer[offset:])
@@ -968,7 +1004,12 @@ func (m *mStruct) unmarshal(ctx MarshalerContext, in *decoder, offset int, depth
 	}
 
 	for _, field := range m.fields {
-		fieldOffset := offset + field.wireOffset
+		fieldOffset := offset
+		if ctx.isV2WireFormatDecodingEnabled() {
+			fieldOffset += field.wireOffsetV2
+		} else {
+			fieldOffset += field.wireOffsetV1
+		}
 		if err := field.Marshaler.unmarshal(ctx, in, fieldOffset, depth, v.StructFieldOffset(field.offset)); err != nil {
 			return err
 		}
@@ -1008,20 +1049,23 @@ func closeHandles(handles []zx.HandleInfo) {
 }
 
 type mXUnion struct {
-	typ             reflect.Type
-	fields          map[uint64]mField
-	ordinals        []uint64
-	size, alignment int
+	typ                                      reflect.Type
+	fields                                   map[uint64]mField
+	ordinals                                 []uint64
+	sizeV1, sizeV2, alignmentV1, alignmentV2 int
 	strictness
 	resourceness
 }
 
 func (m *mXUnion) getMarshalSize(ctx MarshalerContext) int {
-	return m.size
+	return m.sizeV1
 }
 
 func (m *mXUnion) getUnmarshalSize(ctx MarshalerContext) int {
-	return m.size
+	if ctx.isV2WireFormatDecodingEnabled() {
+		return m.sizeV2
+	}
+	return m.sizeV1
 }
 
 func (m *mXUnion) marshal(ctx MarshalerContext, v unsafevalue.Value, out *encoder, offset int, depth int) error {
@@ -1085,12 +1129,12 @@ func (m *mXUnion) unmarshalWithOptSpecified(ctx MarshalerContext, in *decoder, o
 			return newValueError(ErrInvalidXUnionTag, ordinal)
 		}
 
-		h, err := unmarshalEnvelopeHeader(in, offset+8)
+		h, err := unmarshalEnvelopeHeader(ctx, in, offset+8)
 		if err != nil {
 			return err
 		}
 
-		if h.isPresent() {
+		if h.isPresent(ctx) {
 			return newValueError(ErrInvalidXUnionTag, ordinal)
 		}
 
@@ -1102,7 +1146,7 @@ func (m *mXUnion) unmarshalWithOptSpecified(ctx MarshalerContext, in *decoder, o
 	if !ok {
 		v.StructFieldOffset(0).SetUint64(ordinal)
 
-		bytes, handles, err := unmarshalEnvelopeUnknown(in, offset+8, depth)
+		bytes, handles, err := unmarshalEnvelopeUnknown(ctx, in, offset+8, depth)
 		if err != nil {
 			return err
 		}
@@ -1203,13 +1247,17 @@ func (m *mTable) getUnmarshalSize(ctx MarshalerContext) int {
 const envelopeSize = 16
 
 type envelopeHeader struct {
+	byteValue   []byte
 	byteCount   uint32
 	handleCount uint32
-	presence    uint64
+	isInline    bool
 }
 
-func (h envelopeHeader) isPresent() bool {
-	return h.presence == allocPresent
+func (h envelopeHeader) isPresent(ctx MarshalerContext) bool {
+	if h.isInline {
+		return true
+	}
+	return h.byteCount != 0
 }
 
 func marshalEnvelopePresent(ctx MarshalerContext, m Marshaler, v unsafevalue.Value, out *encoder, offset int, depth int) error {
@@ -1275,31 +1323,59 @@ const (
 	knownMustBePresent
 )
 
-func unmarshalEnvelopeHeader(in *decoder, offset int) (envelopeHeader, error) {
-	h := envelopeHeader{
-		byteCount:   in.readUint32(offset),
-		handleCount: in.readUint32(offset + 4),
-		presence:    in.readUint64(offset + 8),
-	}
+func unmarshalEnvelopeHeader(ctx MarshalerContext, in *decoder, offset int) (envelopeHeader, error) {
+	var h envelopeHeader
+	if ctx.isV2WireFormatDecodingEnabled() {
+		inlineIndicator := in.readUint16(offset + 6)
+		switch inlineIndicator {
+		case 1:
+			h = envelopeHeader{
+				byteValue: []byte{
+					in.readUint8(offset),
+					in.readUint8(offset + 1),
+					in.readUint8(offset + 2),
+					in.readUint8(offset + 3),
+				},
+				handleCount: uint32(in.readUint16(offset + 4)),
+				isInline:    true,
+			}
+		case 0:
+			h = envelopeHeader{
+				byteCount:   in.readUint32(offset),
+				handleCount: uint32(in.readUint16(offset + 4)),
+			}
+		default:
+			return h, newValueError(ErrBadInlineIndicatorEncoding, h)
+		}
 
-	switch h.presence {
-	case allocPresent:
-	case noAlloc:
-		if h.byteCount != 0 {
-			return h, newValueError(ErrInvalidNumBytesInEnvelope, h.byteCount)
+	} else {
+		h = envelopeHeader{
+			byteCount:   in.readUint32(offset),
+			handleCount: in.readUint32(offset + 4),
 		}
-		if h.handleCount != 0 {
-			return h, newValueError(ErrInvalidNumHandlesInEnvelope, h.handleCount)
+		presence := in.readUint64(offset + 8)
+		switch presence {
+		case allocPresent:
+			if h.byteCount == 0 {
+				return h, newValueError(ErrInvalidNumBytesInEnvelope, h.byteCount)
+			}
+		case noAlloc:
+			if h.byteCount != 0 {
+				return h, newValueError(ErrInvalidNumBytesInEnvelope, h.byteCount)
+			}
+			if h.handleCount != 0 {
+				return h, newValueError(ErrInvalidNumHandlesInEnvelope, h.handleCount)
+			}
+		default:
+			return h, newValueError(ErrBadRefEncoding, h)
 		}
-	default:
-		return h, newValueError(ErrBadRefEncoding, h)
 	}
 
 	return h, nil
 }
 
-func unmarshalEnvelopeUnknown(in *decoder, offset int, depth int) ([]byte, []zx.HandleInfo, error) {
-	header, err := unmarshalEnvelopeHeader(in, offset)
+func unmarshalEnvelopeUnknown(ctx MarshalerContext, in *decoder, offset int, depth int) ([]byte, []zx.HandleInfo, error) {
+	header, err := unmarshalEnvelopeHeader(ctx, in, offset)
 	if err != nil {
 		return nil, nil, err
 	}
@@ -1336,6 +1412,23 @@ func unmarshalEnvelopeUnknown(in *decoder, offset int, depth int) ([]byte, []zx.
 }
 
 func unmarshalEnvelopeContent(ctx MarshalerContext, header envelopeHeader, m Marshaler, in *decoder, depth int, v unsafevalue.Value, mode unmarshalEnvelopeMode) (bool, error) {
+	if ctx.isV2WireFormatDecodingEnabled() && header.isInline {
+		// Inline envelope.
+		var innerDecoderHandleInfos []zx.HandleInfo
+		if header.handleCount != 0 {
+			innerDecoderHandleInfos = []zx.HandleInfo{in.handleInfos[0]}
+			in.handleInfos = in.handleInfos[1:]
+		}
+		d := decoder{
+			buffer:      header.byteValue,
+			handleInfos: innerDecoderHandleInfos,
+		}
+		if err := m.unmarshal(ctx, &d, 0, depth+1, v); err != nil {
+			return false, err
+		}
+		return true, nil
+	}
+
 	outOfLineOffset, err := in.newObject(m.getUnmarshalSize(ctx), depth)
 	if err != nil {
 		return false, err
@@ -1351,12 +1444,12 @@ func unmarshalEnvelopeContent(ctx MarshalerContext, header envelopeHeader, m Mar
 func unmarshalEnvelope(ctx MarshalerContext, m Marshaler, in *decoder, offset int, depth int, v unsafevalue.Value, mode unmarshalEnvelopeMode) (bool, error) {
 	startingFrom := in.nextObject
 	unclaimedHandles := uint32(len(in.handleInfos))
-	header, err := unmarshalEnvelopeHeader(in, offset)
+	header, err := unmarshalEnvelopeHeader(ctx, in, offset)
 	if err != nil {
 		return false, err
 	}
 
-	if !header.isPresent() {
+	if !header.isPresent(ctx) {
 		if mode == knownMustBePresent {
 			return false, newValueError(ErrUnexpectedNullRef, v)
 		}
@@ -1533,7 +1626,7 @@ func (m *mTable) unmarshal(ctx MarshalerContext, in *decoder, offset int, depth 
 				v.StructFieldOffset(m.presenceOffsets[index]).SetBool(true)
 			}
 		} else {
-			bytes, handles, err := unmarshalEnvelopeUnknown(in, envelopeOffset, depth+1)
+			bytes, handles, err := unmarshalEnvelopeUnknown(ctx, in, envelopeOffset, depth+1)
 			if err != nil {
 				return err
 			}
@@ -1630,27 +1723,6 @@ func (m *mPointer) unmarshal(ctx MarshalerContext, in *decoder, offset int, dept
 	}
 
 	return nil
-}
-
-type mOptUnion struct {
-	mPointer
-	mOptXUnion
-}
-
-func (m *mOptUnion) getMarshalSize(ctx MarshalerContext) int {
-	return 24
-}
-
-func (m *mOptUnion) getUnmarshalSize(ctx MarshalerContext) int {
-	return 24
-}
-
-func (m *mOptUnion) marshal(ctx MarshalerContext, v unsafevalue.Value, out *encoder, offset int, depth int) error {
-	return m.mOptXUnion.marshal(ctx, v, out, offset, depth)
-}
-
-func (m *mOptUnion) unmarshal(ctx MarshalerContext, in *decoder, offset int, depth int, v unsafevalue.Value) error {
-	return m.mOptXUnion.unmarshal(ctx, in, offset, depth, v)
 }
 
 type mArray struct {
