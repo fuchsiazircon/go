@@ -22,7 +22,7 @@ const (
 	// Default log level used to initialize loggers.
 	LogLevelDefault uint8 = 48
 	// Max number of tags that can be passed to filter by listener.
-	MaxTags uint8 = 8
+	MaxTags uint8 = 16
 	// Max tag length that can be passed to filter by listener.
 	MaxTagLenBytes uint8 = 63
 	// A placeholder tag which indicates to a `LogSink` that the tag should be replaced with
@@ -152,22 +152,22 @@ func (x LogLevelFilter) String() string {
 }
 
 type LogFilterOptions struct {
-	_           struct{} `fidl:"s" fidl_size_v1:"56" fidl_alignment_v1:"8"`
-	FilterByPid bool     `fidl_offset_v1:"0"`
-	Pid         uint64   `fidl_offset_v1:"8"`
-	FilterByTid bool     `fidl_offset_v1:"16"`
-	Tid         uint64   `fidl_offset_v1:"24"`
+	_           struct{} `fidl:"s" fidl_size_v1:"56" fidl_alignment_v1:"8" fidl_size_v2:"56" fidl_alignment_v2:"8"`
+	FilterByPid bool     `fidl_offset_v1:"0" fidl_offset_v2:"0"`
+	Pid         uint64   `fidl_offset_v1:"8" fidl_offset_v2:"8"`
+	FilterByTid bool     `fidl_offset_v1:"16" fidl_offset_v2:"16"`
+	Tid         uint64   `fidl_offset_v1:"24" fidl_offset_v2:"24"`
 	// If more than zero, logs would be filtered based on verbosity and
 	// `min_severity` would be ignored.
-	Verbosity uint8 `fidl_offset_v1:"32"`
+	Verbosity uint8 `fidl_offset_v1:"32" fidl_offset_v2:"32"`
 	// Severity used as threshold to determine logging level.
-	MinSeverity LogLevelFilter `fidl_offset_v1:"33"`
+	MinSeverity LogLevelFilter `fidl_offset_v1:"33" fidl_offset_v2:"33"`
 	// If non-empty, return all messages which contain at least one specified
 	// tag.  If empty, messages will not be filtered by tag.
 	// Passed tags should not be more than `MAX_TAG_LEN_BYTES` bytes in length
 	// and max tags can be `MAX_TAGS`.
 	// Listener would be discarded if the limit is not followed.
-	Tags []string `fidl_offset_v1:"40" fidl_bounds:"8,63"`
+	Tags []string `fidl_offset_v1:"40" fidl_offset_v2:"40" fidl_bounds:"16,63"`
 }
 
 var _mLogFilterOptions = _bindings.CreateLazyMarshaler(LogFilterOptions{})
@@ -179,9 +179,9 @@ func (msg *LogFilterOptions) Marshaler() _bindings.Marshaler {
 // Conveyance to couple a specified Interest with its designated target,
 // specified via a ComponentSelector.
 type LogInterestSelector struct {
-	_        struct{}                             `fidl:"s" fidl_size_v1:"32" fidl_alignment_v1:"8"`
-	Selector fuchsiadiagnostics.ComponentSelector `fidl_offset_v1:"0"`
-	Interest fuchsiadiagnostics.Interest          `fidl_offset_v1:"16"`
+	_        struct{}                             `fidl:"s" fidl_size_v1:"32" fidl_alignment_v1:"8" fidl_size_v2:"32" fidl_alignment_v2:"8"`
+	Selector fuchsiadiagnostics.ComponentSelector `fidl_offset_v1:"0" fidl_offset_v2:"0"`
+	Interest fuchsiadiagnostics.Interest          `fidl_offset_v1:"16" fidl_offset_v2:"16"`
 }
 
 var _mLogInterestSelector = _bindings.CreateLazyMarshaler(LogInterestSelector{})
@@ -191,18 +191,18 @@ func (msg *LogInterestSelector) Marshaler() _bindings.Marshaler {
 }
 
 type LogMessage struct {
-	_   struct{} `fidl:"s" fidl_size_v1:"64" fidl_alignment_v1:"8"`
-	Pid uint64   `fidl_offset_v1:"0"`
-	Tid uint64   `fidl_offset_v1:"8"`
+	_   struct{} `fidl:"s" fidl_size_v1:"64" fidl_alignment_v1:"8" fidl_size_v2:"64" fidl_alignment_v2:"8"`
+	Pid uint64   `fidl_offset_v1:"0" fidl_offset_v2:"0"`
+	Tid uint64   `fidl_offset_v1:"8" fidl_offset_v2:"8"`
 	// https://fuchsia.dev/fuchsia-src/reference/syscalls/clock_get_monotonic.md
-	Time     int64 `fidl_offset_v1:"16"`
-	Severity int32 `fidl_offset_v1:"24"`
+	Time     int64 `fidl_offset_v1:"16" fidl_offset_v2:"16"`
+	Severity int32 `fidl_offset_v1:"24" fidl_offset_v2:"24"`
 	// See //zircon/system/ulib/syslog/include/lib/syslog/wire_format.h. As messages
 	// can be served out of order, this should only be logged if more than last
 	// count.
-	DroppedLogs uint32   `fidl_offset_v1:"28"`
-	Tags        []string `fidl_offset_v1:"32" fidl_bounds:"5,63"`
-	Msg         string   `fidl_offset_v1:"48" fidl_bounds:"32768"`
+	DroppedLogs uint32   `fidl_offset_v1:"28" fidl_offset_v2:"28"`
+	Tags        []string `fidl_offset_v1:"32" fidl_offset_v2:"32" fidl_bounds:"5,63"`
+	Msg         string   `fidl_offset_v1:"48" fidl_offset_v2:"48" fidl_bounds:"32768"`
 }
 
 var _mLogMessage = _bindings.CreateLazyMarshaler(LogMessage{})
@@ -212,9 +212,9 @@ func (msg *LogMessage) Marshaler() _bindings.Marshaler {
 }
 
 type logWithCtxListenRequest struct {
-	_           struct{}                    `fidl:"s" fidl_size_v1:"16" fidl_alignment_v1:"8"`
-	LogListener LogListenerWithCtxInterface `fidl_offset_v1:"0" fidl_handle_subtype:"4"`
-	Options     *LogFilterOptions           `fidl_offset_v1:"8"`
+	_           struct{}                    `fidl:"s" fidl_size_v1:"16" fidl_alignment_v1:"8" fidl_size_v2:"16" fidl_alignment_v2:"8"`
+	LogListener LogListenerWithCtxInterface `fidl_offset_v1:"0" fidl_offset_v2:"0" fidl_handle_subtype:"4"`
+	Options     *LogFilterOptions           `fidl_offset_v1:"8" fidl_offset_v2:"8"`
 }
 
 var _mlogWithCtxListenRequest = _bindings.CreateLazyMarshaler(logWithCtxListenRequest{})
@@ -224,9 +224,9 @@ func (msg *logWithCtxListenRequest) Marshaler() _bindings.Marshaler {
 }
 
 type logWithCtxDumpLogsRequest struct {
-	_           struct{}                    `fidl:"s" fidl_size_v1:"16" fidl_alignment_v1:"8"`
-	LogListener LogListenerWithCtxInterface `fidl_offset_v1:"0" fidl_handle_subtype:"4"`
-	Options     *LogFilterOptions           `fidl_offset_v1:"8"`
+	_           struct{}                    `fidl:"s" fidl_size_v1:"16" fidl_alignment_v1:"8" fidl_size_v2:"16" fidl_alignment_v2:"8"`
+	LogListener LogListenerWithCtxInterface `fidl_offset_v1:"0" fidl_offset_v2:"0" fidl_handle_subtype:"4"`
+	Options     *LogFilterOptions           `fidl_offset_v1:"8" fidl_offset_v2:"8"`
 }
 
 var _mlogWithCtxDumpLogsRequest = _bindings.CreateLazyMarshaler(logWithCtxDumpLogsRequest{})
@@ -236,9 +236,9 @@ func (msg *logWithCtxDumpLogsRequest) Marshaler() _bindings.Marshaler {
 }
 
 type logWithCtxListenSafeRequest struct {
-	_           struct{}                        `fidl:"s" fidl_size_v1:"16" fidl_alignment_v1:"8"`
-	LogListener LogListenerSafeWithCtxInterface `fidl_offset_v1:"0" fidl_handle_subtype:"4"`
-	Options     *LogFilterOptions               `fidl_offset_v1:"8"`
+	_           struct{}                        `fidl:"s" fidl_size_v1:"16" fidl_alignment_v1:"8" fidl_size_v2:"16" fidl_alignment_v2:"8"`
+	LogListener LogListenerSafeWithCtxInterface `fidl_offset_v1:"0" fidl_offset_v2:"0" fidl_handle_subtype:"4"`
+	Options     *LogFilterOptions               `fidl_offset_v1:"8" fidl_offset_v2:"8"`
 }
 
 var _mlogWithCtxListenSafeRequest = _bindings.CreateLazyMarshaler(logWithCtxListenSafeRequest{})
@@ -248,9 +248,9 @@ func (msg *logWithCtxListenSafeRequest) Marshaler() _bindings.Marshaler {
 }
 
 type logWithCtxDumpLogsSafeRequest struct {
-	_           struct{}                        `fidl:"s" fidl_size_v1:"16" fidl_alignment_v1:"8"`
-	LogListener LogListenerSafeWithCtxInterface `fidl_offset_v1:"0" fidl_handle_subtype:"4"`
-	Options     *LogFilterOptions               `fidl_offset_v1:"8"`
+	_           struct{}                        `fidl:"s" fidl_size_v1:"16" fidl_alignment_v1:"8" fidl_size_v2:"16" fidl_alignment_v2:"8"`
+	LogListener LogListenerSafeWithCtxInterface `fidl_offset_v1:"0" fidl_offset_v2:"0" fidl_handle_subtype:"4"`
+	Options     *LogFilterOptions               `fidl_offset_v1:"8" fidl_offset_v2:"8"`
 }
 
 var _mlogWithCtxDumpLogsSafeRequest = _bindings.CreateLazyMarshaler(logWithCtxDumpLogsSafeRequest{})
@@ -260,10 +260,10 @@ func (msg *logWithCtxDumpLogsSafeRequest) Marshaler() _bindings.Marshaler {
 }
 
 type logWithCtxListenSafeWithSelectorsRequest struct {
-	_           struct{}                        `fidl:"s" fidl_size_v1:"32" fidl_alignment_v1:"8"`
-	LogListener LogListenerSafeWithCtxInterface `fidl_offset_v1:"0" fidl_handle_subtype:"4"`
-	Options     *LogFilterOptions               `fidl_offset_v1:"8"`
-	Selectors   []LogInterestSelector           `fidl_offset_v1:"16" fidl_bounds:"5"`
+	_           struct{}                        `fidl:"s" fidl_size_v1:"32" fidl_alignment_v1:"8" fidl_size_v2:"32" fidl_alignment_v2:"8"`
+	LogListener LogListenerSafeWithCtxInterface `fidl_offset_v1:"0" fidl_offset_v2:"0" fidl_handle_subtype:"4"`
+	Options     *LogFilterOptions               `fidl_offset_v1:"8" fidl_offset_v2:"8"`
+	Selectors   []LogInterestSelector           `fidl_offset_v1:"16" fidl_offset_v2:"16" fidl_bounds:"5"`
 }
 
 var _mlogWithCtxListenSafeWithSelectorsRequest = _bindings.CreateLazyMarshaler(logWithCtxListenSafeWithSelectorsRequest{})
@@ -273,8 +273,8 @@ func (msg *logWithCtxListenSafeWithSelectorsRequest) Marshaler() _bindings.Marsh
 }
 
 type logSinkWithCtxConnectRequest struct {
-	_      struct{}   `fidl:"s" fidl_size_v1:"8" fidl_alignment_v1:"8"`
-	Socket _zx.Socket `fidl_offset_v1:"0" fidl_handle_subtype:"14" fidl_handle_rights:"2147483648" fidl_bounds:"0"`
+	_      struct{}   `fidl:"s" fidl_size_v1:"8" fidl_alignment_v1:"8" fidl_size_v2:"8" fidl_alignment_v2:"8"`
+	Socket _zx.Socket `fidl_offset_v1:"0" fidl_offset_v2:"0" fidl_handle_subtype:"14" fidl_handle_rights:"2147483648" fidl_bounds:"0"`
 }
 
 var _mlogSinkWithCtxConnectRequest = _bindings.CreateLazyMarshaler(logSinkWithCtxConnectRequest{})
@@ -284,8 +284,8 @@ func (msg *logSinkWithCtxConnectRequest) Marshaler() _bindings.Marshaler {
 }
 
 type logSinkWithCtxConnectStructuredRequest struct {
-	_      struct{}   `fidl:"s" fidl_size_v1:"8" fidl_alignment_v1:"8"`
-	Socket _zx.Socket `fidl_offset_v1:"0" fidl_handle_subtype:"14" fidl_handle_rights:"2147483648" fidl_bounds:"0"`
+	_      struct{}   `fidl:"s" fidl_size_v1:"8" fidl_alignment_v1:"8" fidl_size_v2:"8" fidl_alignment_v2:"8"`
+	Socket _zx.Socket `fidl_offset_v1:"0" fidl_offset_v2:"0" fidl_handle_subtype:"14" fidl_handle_rights:"2147483648" fidl_bounds:"0"`
 }
 
 var _mlogSinkWithCtxConnectStructuredRequest = _bindings.CreateLazyMarshaler(logSinkWithCtxConnectStructuredRequest{})
@@ -295,8 +295,8 @@ func (msg *logSinkWithCtxConnectStructuredRequest) Marshaler() _bindings.Marshal
 }
 
 type logSinkWithCtxOnRegisterInterestResponse struct {
-	_        struct{}                    `fidl:"s" fidl_size_v1:"16" fidl_alignment_v1:"8"`
-	Interest fuchsiadiagnostics.Interest `fidl_offset_v1:"0"`
+	_        struct{}                    `fidl:"s" fidl_size_v1:"16" fidl_alignment_v1:"8" fidl_size_v2:"16" fidl_alignment_v2:"8"`
+	Interest fuchsiadiagnostics.Interest `fidl_offset_v1:"0" fidl_offset_v2:"0"`
 }
 
 var _mlogSinkWithCtxOnRegisterInterestResponse = _bindings.CreateLazyMarshaler(logSinkWithCtxOnRegisterInterestResponse{})
@@ -306,8 +306,8 @@ func (msg *logSinkWithCtxOnRegisterInterestResponse) Marshaler() _bindings.Marsh
 }
 
 type logSinkWithCtxOnInterestChangedResponse struct {
-	_        struct{}                    `fidl:"s" fidl_size_v1:"16" fidl_alignment_v1:"8"`
-	Interest fuchsiadiagnostics.Interest `fidl_offset_v1:"0"`
+	_        struct{}                    `fidl:"s" fidl_size_v1:"16" fidl_alignment_v1:"8" fidl_size_v2:"16" fidl_alignment_v2:"8"`
+	Interest fuchsiadiagnostics.Interest `fidl_offset_v1:"0" fidl_offset_v2:"0"`
 }
 
 var _mlogSinkWithCtxOnInterestChangedResponse = _bindings.CreateLazyMarshaler(logSinkWithCtxOnInterestChangedResponse{})
@@ -317,8 +317,8 @@ func (msg *logSinkWithCtxOnInterestChangedResponse) Marshaler() _bindings.Marsha
 }
 
 type logListenerWithCtxLogRequest struct {
-	_   struct{}   `fidl:"s" fidl_size_v1:"64" fidl_alignment_v1:"8"`
-	Log LogMessage `fidl_offset_v1:"0"`
+	_   struct{}   `fidl:"s" fidl_size_v1:"64" fidl_alignment_v1:"8" fidl_size_v2:"64" fidl_alignment_v2:"8"`
+	Log LogMessage `fidl_offset_v1:"0" fidl_offset_v2:"0"`
 }
 
 var _mlogListenerWithCtxLogRequest = _bindings.CreateLazyMarshaler(logListenerWithCtxLogRequest{})
@@ -328,8 +328,8 @@ func (msg *logListenerWithCtxLogRequest) Marshaler() _bindings.Marshaler {
 }
 
 type logListenerWithCtxLogManyRequest struct {
-	_   struct{}     `fidl:"s" fidl_size_v1:"16" fidl_alignment_v1:"8"`
-	Log []LogMessage `fidl_offset_v1:"0" fidl_bounds:""`
+	_   struct{}     `fidl:"s" fidl_size_v1:"16" fidl_alignment_v1:"8" fidl_size_v2:"16" fidl_alignment_v2:"8"`
+	Log []LogMessage `fidl_offset_v1:"0" fidl_offset_v2:"0" fidl_bounds:""`
 }
 
 var _mlogListenerWithCtxLogManyRequest = _bindings.CreateLazyMarshaler(logListenerWithCtxLogManyRequest{})
@@ -339,8 +339,8 @@ func (msg *logListenerWithCtxLogManyRequest) Marshaler() _bindings.Marshaler {
 }
 
 type logListenerSafeWithCtxLogRequest struct {
-	_   struct{}   `fidl:"s" fidl_size_v1:"64" fidl_alignment_v1:"8"`
-	Log LogMessage `fidl_offset_v1:"0"`
+	_   struct{}   `fidl:"s" fidl_size_v1:"64" fidl_alignment_v1:"8" fidl_size_v2:"64" fidl_alignment_v2:"8"`
+	Log LogMessage `fidl_offset_v1:"0" fidl_offset_v2:"0"`
 }
 
 var _mlogListenerSafeWithCtxLogRequest = _bindings.CreateLazyMarshaler(logListenerSafeWithCtxLogRequest{})
@@ -350,8 +350,8 @@ func (msg *logListenerSafeWithCtxLogRequest) Marshaler() _bindings.Marshaler {
 }
 
 type logListenerSafeWithCtxLogManyRequest struct {
-	_   struct{}     `fidl:"s" fidl_size_v1:"16" fidl_alignment_v1:"8"`
-	Log []LogMessage `fidl_offset_v1:"0" fidl_bounds:""`
+	_   struct{}     `fidl:"s" fidl_size_v1:"16" fidl_alignment_v1:"8" fidl_size_v2:"16" fidl_alignment_v2:"8"`
+	Log []LogMessage `fidl_offset_v1:"0" fidl_offset_v2:"0" fidl_bounds:""`
 }
 
 var _mlogListenerSafeWithCtxLogManyRequest = _bindings.CreateLazyMarshaler(logListenerSafeWithCtxLogManyRequest{})
