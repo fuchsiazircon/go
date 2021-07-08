@@ -177,8 +177,8 @@ func (x LookupIpOptions) String() string {
 }
 
 type NameLookupLookupIpResponse struct {
-	_    struct{}      `fidl:"s" fidl_size_v1:"48" fidl_alignment_v1:"8"`
-	Addr IpAddressInfo `fidl_offset_v1:"0"`
+	_    struct{}      `fidl:"s" fidl_size_v1:"48" fidl_alignment_v1:"8" fidl_size_v2:"48" fidl_alignment_v2:"8"`
+	Addr IpAddressInfo `fidl_offset_v1:"0" fidl_offset_v2:"0"`
 }
 
 var _mNameLookupLookupIpResponse = _bindings.CreateLazyMarshaler(NameLookupLookupIpResponse{})
@@ -188,8 +188,8 @@ func (msg *NameLookupLookupIpResponse) Marshaler() _bindings.Marshaler {
 }
 
 type NameLookupLookupIp2Response struct {
-	_      struct{}     `fidl:"s" fidl_size_v1:"16" fidl_alignment_v1:"8"`
-	Result LookupResult `fidl_offset_v1:"0"`
+	_      struct{}     `fidl:"s" fidl_size_v1:"16" fidl_alignment_v1:"8" fidl_size_v2:"16" fidl_alignment_v2:"8"`
+	Result LookupResult `fidl_offset_v1:"0" fidl_offset_v2:"0"`
 }
 
 var _mNameLookupLookupIp2Response = _bindings.CreateLazyMarshaler(NameLookupLookupIp2Response{})
@@ -199,8 +199,8 @@ func (msg *NameLookupLookupIp2Response) Marshaler() _bindings.Marshaler {
 }
 
 type NameLookupLookupHostnameResponse struct {
-	_        struct{} `fidl:"s" fidl_size_v1:"16" fidl_alignment_v1:"8"`
-	Hostname string   `fidl_offset_v1:"0" fidl_bounds:"255"`
+	_        struct{} `fidl:"s" fidl_size_v1:"16" fidl_alignment_v1:"8" fidl_size_v2:"16" fidl_alignment_v2:"8"`
+	Hostname string   `fidl_offset_v1:"0" fidl_offset_v2:"0" fidl_bounds:"255"`
 }
 
 var _mNameLookupLookupHostnameResponse = _bindings.CreateLazyMarshaler(NameLookupLookupHostnameResponse{})
@@ -210,13 +210,13 @@ func (msg *NameLookupLookupHostnameResponse) Marshaler() _bindings.Marshaler {
 }
 
 type IpAddressInfo struct {
-	_ struct{} `fidl:"s" fidl_size_v1:"48" fidl_alignment_v1:"8"`
+	_ struct{} `fidl:"s" fidl_size_v1:"48" fidl_alignment_v1:"8" fidl_size_v2:"48" fidl_alignment_v2:"8"`
 	// All of the IPv4 addresses for the requested hostname.
-	Ipv4Addrs []Ipv4Address `fidl_offset_v1:"0" fidl_bounds:"256"`
+	Ipv4Addrs []Ipv4Address `fidl_offset_v1:"0" fidl_offset_v2:"0" fidl_bounds:"256"`
 	// All of the IPv6 addresses for the requested hostname.
-	Ipv6Addrs []Ipv6Address `fidl_offset_v1:"16" fidl_bounds:"256"`
+	Ipv6Addrs []Ipv6Address `fidl_offset_v1:"16" fidl_offset_v2:"16" fidl_bounds:"256"`
 	// The canonical name of the requested hostname (usually the DNS CNAME record, if one exists).
-	CanonicalName *string `fidl_offset_v1:"32" fidl_bounds:"256"`
+	CanonicalName *string `fidl_offset_v1:"32" fidl_offset_v2:"32" fidl_bounds:"256"`
 }
 
 var _mIpAddressInfo = _bindings.CreateLazyMarshaler(IpAddressInfo{})
@@ -228,8 +228,8 @@ func (msg *IpAddressInfo) Marshaler() _bindings.Marshaler {
 // Ipv4Address is expressed in network byte order, so the most significant byte
 // ("127" in the address "127.0.0.1") will be at index 0.
 type Ipv4Address struct {
-	_    struct{} `fidl:"s" fidl_size_v1:"4" fidl_alignment_v1:"1"`
-	Addr [4]uint8 `fidl_offset_v1:"0"`
+	_    struct{} `fidl:"s" fidl_size_v1:"4" fidl_alignment_v1:"1" fidl_size_v2:"4" fidl_alignment_v2:"1"`
+	Addr [4]uint8 `fidl_offset_v1:"0" fidl_offset_v2:"0"`
 }
 
 var _mIpv4Address = _bindings.CreateLazyMarshaler(Ipv4Address{})
@@ -241,8 +241,8 @@ func (msg *Ipv4Address) Marshaler() _bindings.Marshaler {
 // Ipv6Address is expressed in network byte order, so the most significant byte
 // ("ff" in the address "ff02::1") will be at index 0.
 type Ipv6Address struct {
-	_    struct{}  `fidl:"s" fidl_size_v1:"16" fidl_alignment_v1:"1"`
-	Addr [16]uint8 `fidl_offset_v1:"0"`
+	_    struct{}  `fidl:"s" fidl_size_v1:"16" fidl_alignment_v1:"1" fidl_size_v2:"16" fidl_alignment_v2:"1"`
+	Addr [16]uint8 `fidl_offset_v1:"0" fidl_offset_v2:"0"`
 }
 
 var _mIpv6Address = _bindings.CreateLazyMarshaler(Ipv6Address{})
@@ -253,14 +253,14 @@ func (msg *Ipv6Address) Marshaler() _bindings.Marshaler {
 
 // An IP address with its subnet prefix length.
 type Subnet struct {
-	_ struct{} `fidl:"s" fidl_size_v1:"32" fidl_alignment_v1:"8"`
+	_ struct{} `fidl:"s" fidl_size_v1:"32" fidl_alignment_v1:"8" fidl_size_v2:"24" fidl_alignment_v2:"8"`
 	// The Ipv4 or Ipv6 address.
-	Addr IpAddress `fidl_offset_v1:"0"`
+	Addr IpAddress `fidl_offset_v1:"0" fidl_offset_v2:"0"`
 	// The prefix length of the netmask. E.g. for 192.168.1.0/24, the prefix
 	// length is 24, corresponding to a netmask of 255.255.255.0.
 	// For Ipv4, prefix_len must be in the range [0, 32].
 	// For Ipv6, prefix_len must be in the range [0, 128].
-	PrefixLen uint8 `fidl_offset_v1:"24"`
+	PrefixLen uint8 `fidl_offset_v1:"24" fidl_offset_v2:"16"`
 }
 
 var _mSubnet = _bindings.CreateLazyMarshaler(Subnet{})
@@ -271,8 +271,8 @@ func (msg *Subnet) Marshaler() _bindings.Marshaler {
 
 // A MAC address used to identify a network interface on the data link layer within the network.
 type MacAddress struct {
-	_      struct{} `fidl:"s" fidl_size_v1:"6" fidl_alignment_v1:"1"`
-	Octets [6]uint8 `fidl_offset_v1:"0"`
+	_      struct{} `fidl:"s" fidl_size_v1:"6" fidl_alignment_v1:"1" fidl_size_v2:"6" fidl_alignment_v2:"1"`
+	Octets [6]uint8 `fidl_offset_v1:"0" fidl_offset_v2:"0"`
 }
 
 var _mMacAddress = _bindings.CreateLazyMarshaler(MacAddress{})
@@ -287,11 +287,11 @@ func (msg *MacAddress) Marshaler() _bindings.Marshaler {
 //
 // [POSIX specification]: https://pubs.opengroup.org/onlinepubs/9699919799/
 type Ipv4SocketAddress struct {
-	_ struct{} `fidl:"s" fidl_size_v1:"6" fidl_alignment_v1:"2"`
+	_ struct{} `fidl:"s" fidl_size_v1:"6" fidl_alignment_v1:"2" fidl_size_v2:"6" fidl_alignment_v2:"2"`
 	// IPv4 Address.
-	Address Ipv4Address `fidl_offset_v1:"0"`
+	Address Ipv4Address `fidl_offset_v1:"0" fidl_offset_v2:"0"`
 	// Transport-layer port.
-	Port uint16 `fidl_offset_v1:"4"`
+	Port uint16 `fidl_offset_v1:"4" fidl_offset_v2:"4"`
 }
 
 var _mIpv4SocketAddress = _bindings.CreateLazyMarshaler(Ipv4SocketAddress{})
@@ -306,11 +306,11 @@ func (msg *Ipv4SocketAddress) Marshaler() _bindings.Marshaler {
 //
 // [POSIX specification]: https://pubs.opengroup.org/onlinepubs/9699919799/
 type Ipv6SocketAddress struct {
-	_ struct{} `fidl:"s" fidl_size_v1:"32" fidl_alignment_v1:"8"`
+	_ struct{} `fidl:"s" fidl_size_v1:"32" fidl_alignment_v1:"8" fidl_size_v2:"32" fidl_alignment_v2:"8"`
 	// IPv6 Address.
-	Address Ipv6Address `fidl_offset_v1:"0"`
+	Address Ipv6Address `fidl_offset_v1:"0" fidl_offset_v2:"0"`
 	// Transport-layer port.
-	Port uint16 `fidl_offset_v1:"16"`
+	Port uint16 `fidl_offset_v1:"16" fidl_offset_v2:"16"`
 	// Provides a means to identify to which zone a non-global address belongs.
 	//
 	// A node may have interfaces attached to different zones of the same scope, for example
@@ -322,7 +322,7 @@ type Ipv6SocketAddress struct {
 	// See [RFC 4007] for terminology and examples.
 	//
 	// [RFC 4007]: https://tools.ietf.org/html/rfc4007
-	ZoneIndex uint64 `fidl_offset_v1:"24"`
+	ZoneIndex uint64 `fidl_offset_v1:"24" fidl_offset_v2:"24"`
 }
 
 var _mIpv6SocketAddress = _bindings.CreateLazyMarshaler(Ipv6SocketAddress{})
@@ -332,9 +332,9 @@ func (msg *Ipv6SocketAddress) Marshaler() _bindings.Marshaler {
 }
 
 type nameLookupWithCtxLookupIpRequest struct {
-	_        struct{}        `fidl:"s" fidl_size_v1:"24" fidl_alignment_v1:"8"`
-	Hostname string          `fidl_offset_v1:"0" fidl_bounds:"255"`
-	Options  LookupIpOptions `fidl_offset_v1:"16"`
+	_        struct{}        `fidl:"s" fidl_size_v1:"24" fidl_alignment_v1:"8" fidl_size_v2:"24" fidl_alignment_v2:"8"`
+	Hostname string          `fidl_offset_v1:"0" fidl_offset_v2:"0" fidl_bounds:"255"`
+	Options  LookupIpOptions `fidl_offset_v1:"16" fidl_offset_v2:"16"`
 }
 
 var _mnameLookupWithCtxLookupIpRequest = _bindings.CreateLazyMarshaler(nameLookupWithCtxLookupIpRequest{})
@@ -344,8 +344,8 @@ func (msg *nameLookupWithCtxLookupIpRequest) Marshaler() _bindings.Marshaler {
 }
 
 type nameLookupWithCtxLookupIpResponse struct {
-	_      struct{}                 `fidl:"s" fidl_size_v1:"24" fidl_alignment_v1:"8"`
-	Result NameLookupLookupIpResult `fidl_offset_v1:"0"`
+	_      struct{}                 `fidl:"s" fidl_size_v1:"24" fidl_alignment_v1:"8" fidl_size_v2:"16" fidl_alignment_v2:"8"`
+	Result NameLookupLookupIpResult `fidl_offset_v1:"0" fidl_offset_v2:"0"`
 }
 
 var _mnameLookupWithCtxLookupIpResponse = _bindings.CreateLazyMarshaler(nameLookupWithCtxLookupIpResponse{})
@@ -355,9 +355,9 @@ func (msg *nameLookupWithCtxLookupIpResponse) Marshaler() _bindings.Marshaler {
 }
 
 type nameLookupWithCtxLookupIp2Request struct {
-	_        struct{}         `fidl:"s" fidl_size_v1:"32" fidl_alignment_v1:"8"`
-	Hostname string           `fidl_offset_v1:"0" fidl_bounds:"255"`
-	Options  LookupIpOptions2 `fidl_offset_v1:"16"`
+	_        struct{}         `fidl:"s" fidl_size_v1:"32" fidl_alignment_v1:"8" fidl_size_v2:"32" fidl_alignment_v2:"8"`
+	Hostname string           `fidl_offset_v1:"0" fidl_offset_v2:"0" fidl_bounds:"255"`
+	Options  LookupIpOptions2 `fidl_offset_v1:"16" fidl_offset_v2:"16"`
 }
 
 var _mnameLookupWithCtxLookupIp2Request = _bindings.CreateLazyMarshaler(nameLookupWithCtxLookupIp2Request{})
@@ -367,8 +367,8 @@ func (msg *nameLookupWithCtxLookupIp2Request) Marshaler() _bindings.Marshaler {
 }
 
 type nameLookupWithCtxLookupIp2Response struct {
-	_      struct{}                  `fidl:"s" fidl_size_v1:"24" fidl_alignment_v1:"8"`
-	Result NameLookupLookupIp2Result `fidl_offset_v1:"0"`
+	_      struct{}                  `fidl:"s" fidl_size_v1:"24" fidl_alignment_v1:"8" fidl_size_v2:"16" fidl_alignment_v2:"8"`
+	Result NameLookupLookupIp2Result `fidl_offset_v1:"0" fidl_offset_v2:"0"`
 }
 
 var _mnameLookupWithCtxLookupIp2Response = _bindings.CreateLazyMarshaler(nameLookupWithCtxLookupIp2Response{})
@@ -378,8 +378,8 @@ func (msg *nameLookupWithCtxLookupIp2Response) Marshaler() _bindings.Marshaler {
 }
 
 type nameLookupWithCtxLookupHostnameRequest struct {
-	_    struct{}  `fidl:"s" fidl_size_v1:"24" fidl_alignment_v1:"8"`
-	Addr IpAddress `fidl_offset_v1:"0"`
+	_    struct{}  `fidl:"s" fidl_size_v1:"24" fidl_alignment_v1:"8" fidl_size_v2:"16" fidl_alignment_v2:"8"`
+	Addr IpAddress `fidl_offset_v1:"0" fidl_offset_v2:"0"`
 }
 
 var _mnameLookupWithCtxLookupHostnameRequest = _bindings.CreateLazyMarshaler(nameLookupWithCtxLookupHostnameRequest{})
@@ -389,8 +389,8 @@ func (msg *nameLookupWithCtxLookupHostnameRequest) Marshaler() _bindings.Marshal
 }
 
 type nameLookupWithCtxLookupHostnameResponse struct {
-	_      struct{}                       `fidl:"s" fidl_size_v1:"24" fidl_alignment_v1:"8"`
-	Result NameLookupLookupHostnameResult `fidl_offset_v1:"0"`
+	_      struct{}                       `fidl:"s" fidl_size_v1:"24" fidl_alignment_v1:"8" fidl_size_v2:"16" fidl_alignment_v2:"8"`
+	Result NameLookupLookupHostnameResult `fidl_offset_v1:"0" fidl_offset_v2:"0"`
 }
 
 var _mnameLookupWithCtxLookupHostnameResponse = _bindings.CreateLazyMarshaler(nameLookupWithCtxLookupHostnameResponse{})
@@ -407,7 +407,7 @@ const (
 )
 
 type NameLookupLookupIpResult struct {
-	I_nameLookupLookupIpResultTag `fidl:"x!" fidl_size_v1:"24" fidl_alignment_v1:"8" fidl_resource:"false"`
+	I_nameLookupLookupIpResultTag `fidl:"x!" fidl_size_v1:"24" fidl_alignment_v1:"8" fidl_size_v2:"16" fidl_alignment_v2:"8" fidl_resource:"false"`
 	Response                      NameLookupLookupIpResponse `fidl_ordinal:"1"`
 	Err                           LookupError                `fidl_ordinal:"2"`
 }
@@ -463,7 +463,7 @@ const (
 )
 
 type NameLookupLookupIp2Result struct {
-	I_nameLookupLookupIp2ResultTag `fidl:"x!" fidl_size_v1:"24" fidl_alignment_v1:"8" fidl_resource:"false"`
+	I_nameLookupLookupIp2ResultTag `fidl:"x!" fidl_size_v1:"24" fidl_alignment_v1:"8" fidl_size_v2:"16" fidl_alignment_v2:"8" fidl_resource:"false"`
 	Response                       NameLookupLookupIp2Response `fidl_ordinal:"1"`
 	Err                            LookupError                 `fidl_ordinal:"2"`
 }
@@ -519,7 +519,7 @@ const (
 )
 
 type NameLookupLookupHostnameResult struct {
-	I_nameLookupLookupHostnameResultTag `fidl:"x!" fidl_size_v1:"24" fidl_alignment_v1:"8" fidl_resource:"false"`
+	I_nameLookupLookupHostnameResultTag `fidl:"x!" fidl_size_v1:"24" fidl_alignment_v1:"8" fidl_size_v2:"16" fidl_alignment_v2:"8" fidl_resource:"false"`
 	Response                            NameLookupLookupHostnameResponse `fidl_ordinal:"1"`
 	Err                                 LookupError                      `fidl_ordinal:"2"`
 }
@@ -576,7 +576,7 @@ const (
 
 // Represents an IP address that may be either v4 or v6.
 type IpAddress struct {
-	I_ipAddressTag `fidl:"x!" fidl_size_v1:"24" fidl_alignment_v1:"8" fidl_resource:"false"`
+	I_ipAddressTag `fidl:"x!" fidl_size_v1:"24" fidl_alignment_v1:"8" fidl_size_v2:"16" fidl_alignment_v2:"8" fidl_resource:"false"`
 	Ipv4           Ipv4Address `fidl_ordinal:"1"`
 	Ipv6           Ipv6Address `fidl_ordinal:"2"`
 }
@@ -633,7 +633,7 @@ const (
 
 // Represents an IP socket address that may be either v4 or v6.
 type SocketAddress struct {
-	I_socketAddressTag `fidl:"x!" fidl_size_v1:"24" fidl_alignment_v1:"8" fidl_resource:"false"`
+	I_socketAddressTag `fidl:"x!" fidl_size_v1:"24" fidl_alignment_v1:"8" fidl_size_v2:"16" fidl_alignment_v2:"8" fidl_resource:"false"`
 	Ipv4               Ipv4SocketAddress `fidl_ordinal:"1"`
 	Ipv6               Ipv6SocketAddress `fidl_ordinal:"2"`
 }
@@ -683,7 +683,7 @@ func SocketAddressWithIpv6(ipv6 Ipv6SocketAddress) SocketAddress {
 
 // Lookup operation options.
 type LookupIpOptions2 struct {
-	_             struct{} `fidl:"t" fidl_size_v1:"16" fidl_alignment_v1:"8" fidl_resource:"false"`
+	_             struct{} `fidl:"t" fidl_size_v1:"16" fidl_alignment_v1:"8" fidl_size_v2:"16" fidl_alignment_v2:"8" fidl_resource:"false"`
 	I_unknownData interface{}
 	// Include IPv4 results. Defaults to false.
 	Ipv4Lookup        bool `fidl_ordinal:"1"`
@@ -783,7 +783,7 @@ func (u *LookupIpOptions2) GetUnknownData() map[uint64]_bindings.UnknownData {
 
 // The result of a lookup operation.
 type LookupResult struct {
-	_             struct{} `fidl:"t" fidl_size_v1:"16" fidl_alignment_v1:"8" fidl_resource:"false"`
+	_             struct{} `fidl:"t" fidl_size_v1:"16" fidl_alignment_v1:"8" fidl_size_v2:"16" fidl_alignment_v2:"8" fidl_resource:"false"`
 	I_unknownData interface{}
 	// The IP addresses resulting from a lookup.
 	//

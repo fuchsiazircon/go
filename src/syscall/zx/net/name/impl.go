@@ -13,7 +13,7 @@ import (
 )
 
 type LookupAdminSetDnsServersResponse struct {
-	_ struct{} `fidl:"s" fidl_size_v1:"1" fidl_alignment_v1:"1"`
+	_ struct{} `fidl:"s" fidl_size_v1:"1" fidl_alignment_v1:"1" fidl_size_v2:"1" fidl_alignment_v2:"1"`
 }
 
 var _mLookupAdminSetDnsServersResponse = _bindings.CreateLazyMarshaler(LookupAdminSetDnsServersResponse{})
@@ -23,8 +23,8 @@ func (msg *LookupAdminSetDnsServersResponse) Marshaler() _bindings.Marshaler {
 }
 
 type lookupAdminWithCtxSetDnsServersRequest struct {
-	_       struct{}                   `fidl:"s" fidl_size_v1:"16" fidl_alignment_v1:"8"`
-	Servers []fuchsianet.SocketAddress `fidl_offset_v1:"0" fidl_bounds:""`
+	_       struct{}                   `fidl:"s" fidl_size_v1:"16" fidl_alignment_v1:"8" fidl_size_v2:"16" fidl_alignment_v2:"8"`
+	Servers []fuchsianet.SocketAddress `fidl_offset_v1:"0" fidl_offset_v2:"0" fidl_bounds:""`
 }
 
 var _mlookupAdminWithCtxSetDnsServersRequest = _bindings.CreateLazyMarshaler(lookupAdminWithCtxSetDnsServersRequest{})
@@ -34,8 +34,8 @@ func (msg *lookupAdminWithCtxSetDnsServersRequest) Marshaler() _bindings.Marshal
 }
 
 type lookupAdminWithCtxSetDnsServersResponse struct {
-	_      struct{}                       `fidl:"s" fidl_size_v1:"24" fidl_alignment_v1:"8"`
-	Result LookupAdminSetDnsServersResult `fidl_offset_v1:"0"`
+	_      struct{}                       `fidl:"s" fidl_size_v1:"24" fidl_alignment_v1:"8" fidl_size_v2:"16" fidl_alignment_v2:"8"`
+	Result LookupAdminSetDnsServersResult `fidl_offset_v1:"0" fidl_offset_v2:"0"`
 }
 
 var _mlookupAdminWithCtxSetDnsServersResponse = _bindings.CreateLazyMarshaler(lookupAdminWithCtxSetDnsServersResponse{})
@@ -45,8 +45,8 @@ func (msg *lookupAdminWithCtxSetDnsServersResponse) Marshaler() _bindings.Marsha
 }
 
 type lookupAdminWithCtxGetDnsServersResponse struct {
-	_       struct{}                   `fidl:"s" fidl_size_v1:"16" fidl_alignment_v1:"8"`
-	Servers []fuchsianet.SocketAddress `fidl_offset_v1:"0" fidl_bounds:""`
+	_       struct{}                   `fidl:"s" fidl_size_v1:"16" fidl_alignment_v1:"8" fidl_size_v2:"16" fidl_alignment_v2:"8"`
+	Servers []fuchsianet.SocketAddress `fidl_offset_v1:"0" fidl_offset_v2:"0" fidl_bounds:""`
 }
 
 var _mlookupAdminWithCtxGetDnsServersResponse = _bindings.CreateLazyMarshaler(lookupAdminWithCtxGetDnsServersResponse{})
@@ -56,8 +56,8 @@ func (msg *lookupAdminWithCtxGetDnsServersResponse) Marshaler() _bindings.Marsha
 }
 
 type dnsServerWatcherWithCtxWatchServersResponse struct {
-	_       struct{}    `fidl:"s" fidl_size_v1:"16" fidl_alignment_v1:"8"`
-	Servers []DnsServer `fidl_offset_v1:"0" fidl_bounds:""`
+	_       struct{}    `fidl:"s" fidl_size_v1:"16" fidl_alignment_v1:"8" fidl_size_v2:"16" fidl_alignment_v2:"8"`
+	Servers []DnsServer `fidl_offset_v1:"0" fidl_offset_v2:"0" fidl_bounds:""`
 }
 
 var _mdnsServerWatcherWithCtxWatchServersResponse = _bindings.CreateLazyMarshaler(dnsServerWatcherWithCtxWatchServersResponse{})
@@ -77,7 +77,7 @@ const (
 
 // The configuration source for a [`fuchsia.net.name/DnsServer`].
 type DnsServerSource struct {
-	I_dnsServerSourceTag `fidl:"x!" fidl_size_v1:"24" fidl_alignment_v1:"8" fidl_resource:"false"`
+	I_dnsServerSourceTag `fidl:"x!" fidl_size_v1:"24" fidl_alignment_v1:"8" fidl_size_v2:"16" fidl_alignment_v2:"8" fidl_resource:"false"`
 	// The server is statically configured through
 	// [`fuchsia.net.name/LookupAdmin.SetDefaultServers`].
 	StaticSource StaticDnsServerSource `fidl_ordinal:"1"`
@@ -170,7 +170,7 @@ const (
 )
 
 type LookupAdminSetDnsServersResult struct {
-	I_lookupAdminSetDnsServersResultTag `fidl:"x!" fidl_size_v1:"24" fidl_alignment_v1:"8" fidl_resource:"false"`
+	I_lookupAdminSetDnsServersResultTag `fidl:"x!" fidl_size_v1:"24" fidl_alignment_v1:"8" fidl_size_v2:"16" fidl_alignment_v2:"8" fidl_resource:"false"`
 	Response                            LookupAdminSetDnsServersResponse `fidl_ordinal:"1"`
 	Err                                 int32                            `fidl_ordinal:"2"`
 }
@@ -220,7 +220,7 @@ func LookupAdminSetDnsServersResultWithErr(err int32) LookupAdminSetDnsServersRe
 
 // Extra information about statically set DNS servers.
 type StaticDnsServerSource struct {
-	_             struct{} `fidl:"t" fidl_size_v1:"16" fidl_alignment_v1:"8" fidl_resource:"false"`
+	_             struct{} `fidl:"t" fidl_size_v1:"16" fidl_alignment_v1:"8" fidl_size_v2:"16" fidl_alignment_v2:"8" fidl_resource:"false"`
 	I_unknownData interface{}
 }
 
@@ -234,7 +234,7 @@ func (u *StaticDnsServerSource) GetUnknownData() map[uint64]_bindings.UnknownDat
 
 // Extra information about DNS servers discovered through DHCPv4.
 type DhcpDnsServerSource struct {
-	_             struct{} `fidl:"t" fidl_size_v1:"16" fidl_alignment_v1:"8" fidl_resource:"false"`
+	_             struct{} `fidl:"t" fidl_size_v1:"16" fidl_alignment_v1:"8" fidl_size_v2:"16" fidl_alignment_v2:"8" fidl_resource:"false"`
 	I_unknownData interface{}
 	// The interface index over which this server was discovered.
 	SourceInterface        uint64 `fidl_ordinal:"1"`
@@ -275,7 +275,7 @@ func (u *DhcpDnsServerSource) GetUnknownData() map[uint64]_bindings.UnknownData 
 
 // Extra information about DNS servers discovered through NDP.
 type NdpDnsServerSource struct {
-	_             struct{} `fidl:"t" fidl_size_v1:"16" fidl_alignment_v1:"8" fidl_resource:"false"`
+	_             struct{} `fidl:"t" fidl_size_v1:"16" fidl_alignment_v1:"8" fidl_size_v2:"16" fidl_alignment_v2:"8" fidl_resource:"false"`
 	I_unknownData interface{}
 	// The interface index over which this server was discovered.
 	SourceInterface        uint64 `fidl_ordinal:"1"`
@@ -316,7 +316,7 @@ func (u *NdpDnsServerSource) GetUnknownData() map[uint64]_bindings.UnknownData {
 
 // Extra information about DNS servers discovered through DHCPv6.
 type Dhcpv6DnsServerSource struct {
-	_             struct{} `fidl:"t" fidl_size_v1:"16" fidl_alignment_v1:"8" fidl_resource:"false"`
+	_             struct{} `fidl:"t" fidl_size_v1:"16" fidl_alignment_v1:"8" fidl_size_v2:"16" fidl_alignment_v2:"8" fidl_resource:"false"`
 	I_unknownData interface{}
 	// The interface index over which this server was discovered.
 	SourceInterface        uint64 `fidl_ordinal:"1"`
@@ -357,7 +357,7 @@ func (u *Dhcpv6DnsServerSource) GetUnknownData() map[uint64]_bindings.UnknownDat
 
 // A DNS server configuration.
 type DnsServer struct {
-	_             struct{} `fidl:"t" fidl_size_v1:"16" fidl_alignment_v1:"8" fidl_resource:"false"`
+	_             struct{} `fidl:"t" fidl_size_v1:"16" fidl_alignment_v1:"8" fidl_size_v2:"16" fidl_alignment_v2:"8" fidl_resource:"false"`
 	I_unknownData interface{}
 	// The server's address, must be provided.
 	Address        fuchsianet.SocketAddress `fidl_ordinal:"1"`
