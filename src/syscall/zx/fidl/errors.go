@@ -45,6 +45,7 @@ const (
 	ErrBadHandleEncoding
 	ErrNonZeroPadding
 	ErrBadRefEncoding
+	ErrBadInlineIndicatorEncoding
 	ErrStructIsNotPayload
 	ErrInvalidUnionTag
 	ErrInvalidXUnionTag
@@ -85,6 +86,7 @@ var errorCodeNames = []string{
 	ErrNonZeroPadding:              "ErrNonZeroPadding",
 	ErrBadHandleEncoding:           "ErrBadHandleEncoding",
 	ErrBadRefEncoding:              "ErrBadRefEncoding",
+	ErrBadInlineIndicatorEncoding:  "ErrBadInlineIndicatorEncoding",
 	ErrStructIsNotPayload:          "ErrStructIsNotPayload",
 	ErrInvalidUnionTag:             "ErrInvalidUnionTag",
 	ErrInvalidXUnionTag:            "ErrInvalidXUnionTag",
@@ -92,8 +94,8 @@ var errorCodeNames = []string{
 	ErrInvalidEnumValue:            "ErrInvalidEnumValue",
 	ErrPayloadTooSmall:             "ErrPayloadTooSmall",
 	ErrInvalidEmptyStruct:          "ErrInvalidEmptyStruct",
-	ErrInvalidNumBytesInEnvelope:    "ErrInvalidNumBytesInEnvelope",
-	ErrInvalidNumHandlesInEnvelope:  "ErrInvalidNumHandlesInEnvelope",
+	ErrInvalidNumBytesInEnvelope:   "ErrInvalidNumBytesInEnvelope",
+	ErrInvalidNumHandlesInEnvelope: "ErrInvalidNumHandlesInEnvelope",
 	ErrStringNotUTF8:               "ErrStringNotUTF8",
 	ErrUnknownMagic:                "ErrUnknownMagic",
 	ErrMissingRequiredHandleRights: "ErrMissingRequiredHandleRights",
@@ -147,6 +149,8 @@ func (e ErrorCode) Error() string {
 		return "invalid non-zero padding"
 	case ErrBadRefEncoding:
 		return "bad encoding for ref"
+	case ErrBadInlineIndicatorEncoding:
+		return "bad encoding for inline indicator"
 	case ErrStructIsNotPayload:
 		return "golang struct type must implement Payload"
 	case ErrInvalidUnionTag:
