@@ -118,8 +118,6 @@ generate_file sdk/fidl/fuchsia.net.stack net/stack \
   --files sdk/fidl/fuchsia.mem/*.fidl \
   --files sdk/fidl/fuchsia.io2/*.fidl \
   --files sdk/fidl/fuchsia.io/*.fidl \
-  --files sdk/fidl/fuchsia.diagnostics/*.fidl \
-  --files sdk/fidl/fuchsia.logger/*.fidl \
   --files sdk/fidl/fuchsia.net/*.fidl \
   --files sdk/fidl/fuchsia.net.name/*.fidl \
   --files sdk/fidl/fuchsia.hardware.ethernet/*.fidl \

@@ -571,7 +571,7 @@ func TestHandleUncheckedSubtypeMarshalUnmarshal(t *testing.T) {
 func TestFailureNullableTable(t *testing.T) {
 	type TestNullableTable struct {
 		_ struct{}                  `fidl:"s"`
-		A *bindingstest.SimpleTable `fidl:"0" fidl_offset_v1:"0"`
+		A *bindingstest.SimpleTable `fidl:"0" fidl_offset_v1:"0" fidl_offset_v2:"0"`
 	}
 	_, err := fidl.CreateMarshaler(TestNullableTable{})
 	if err == nil {
