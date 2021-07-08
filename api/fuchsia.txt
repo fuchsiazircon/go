@@ -1075,6 +1075,8 @@ pkg syscall/zx/fidl, const ErrVectorTooLong = 4
 pkg syscall/zx/fidl, const ErrVectorTooLong ErrorCode
 pkg syscall/zx/fidl, const FidlWireFormatMagicNumberInitial = 1
 pkg syscall/zx/fidl, const FidlWireFormatMagicNumberInitial ideal-int
+pkg syscall/zx/fidl, const FidlWireFormatMagicNumberV2 = 2
+pkg syscall/zx/fidl, const FidlWireFormatMagicNumberV2 ideal-int
 pkg syscall/zx/fidl, const Invalid = 0
 pkg syscall/zx/fidl, const Invalid ErrorCode
 pkg syscall/zx/fidl, const ProtocolRights = 61454
@@ -1123,6 +1125,7 @@ pkg syscall/zx/fidl, type InterfaceRequest struct
 pkg syscall/zx/fidl, type InterfaceRequest struct, embedded zx.Channel
 pkg syscall/zx/fidl, type Marshaler interface, unexported methods
 pkg syscall/zx/fidl, type MarshalerContext struct
+pkg syscall/zx/fidl, type MarshalerContext struct, Magic uint8
 pkg syscall/zx/fidl, type Message interface { Marshaler }
 pkg syscall/zx/fidl, type Message interface, Marshaler() Marshaler
 pkg syscall/zx/fidl, type MessageHeader struct
