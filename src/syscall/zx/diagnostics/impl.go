@@ -299,8 +299,8 @@ func (x Severity) String() string {
 }
 
 type BatchIteratorGetNextResponse struct {
-	_     struct{}           `fidl:"s" fidl_size_v1:"16" fidl_alignment_v1:"8"`
-	Batch []FormattedContent `fidl_offset_v1:"0" fidl_bounds:"64"`
+	_     struct{}           `fidl:"s" fidl_size_v1:"16" fidl_alignment_v1:"8" fidl_size_v2:"16" fidl_alignment_v2:"8"`
+	Batch []FormattedContent `fidl_offset_v1:"0" fidl_offset_v2:"0" fidl_bounds:"64"`
 }
 
 var _mBatchIteratorGetNextResponse = _bindings.CreateLazyMarshaler(BatchIteratorGetNextResponse{})
@@ -312,7 +312,7 @@ func (msg *BatchIteratorGetNextResponse) Marshaler() _bindings.Marshaler {
 // A selector defining a set of nodes to match, for which the entire subtree including
 // those nodes are selected.
 type SubtreeSelector struct {
-	_ struct{} `fidl:"s" fidl_size_v1:"16" fidl_alignment_v1:"8"`
+	_ struct{} `fidl:"s" fidl_size_v1:"16" fidl_alignment_v1:"8" fidl_size_v2:"16" fidl_alignment_v2:"8"`
 	// A vector of StringSelectors which serve as a pattern matcher
 	//   for paths through a hierarchy of named nodes. Each entry in the vector
 	//   is a selector for a single named node in a data hierarchy. The vector
@@ -325,7 +325,7 @@ type SubtreeSelector struct {
 	// will match all nodes named d which are below some child of node b.
 	//    root/a/b/c*
 	// will match all nodes below b which start with the character "c".
-	NodePath []StringSelector `fidl_offset_v1:"0" fidl_bounds:"100"`
+	NodePath []StringSelector `fidl_offset_v1:"0" fidl_offset_v2:"0" fidl_bounds:"100"`
 }
 
 var _mSubtreeSelector = _bindings.CreateLazyMarshaler(SubtreeSelector{})
@@ -337,7 +337,7 @@ func (msg *SubtreeSelector) Marshaler() _bindings.Marshaler {
 // A selector defining a set of nodes to match, and on those matched nodes a set of named
 // properties to match.
 type PropertySelector struct {
-	_ struct{} `fidl:"s" fidl_size_v1:"40" fidl_alignment_v1:"8"`
+	_ struct{} `fidl:"s" fidl_size_v1:"40" fidl_alignment_v1:"8" fidl_size_v2:"32" fidl_alignment_v2:"8"`
 	// A vector of StringSelectors which serve as a pattern matcher
 	//   for paths through a hierarchy of named nodes. Each entry in the vector
 	//   is a selector for a single named node in a data hierarchy. The vector
@@ -350,13 +350,13 @@ type PropertySelector struct {
 	// will match all nodes named d which are below some child of node b.
 	//    root/a/b/c*
 	// will match all nodes below b which start with the character "c".
-	NodePath []StringSelector `fidl_offset_v1:"0" fidl_bounds:"100"`
+	NodePath []StringSelector `fidl_offset_v1:"0" fidl_offset_v2:"0" fidl_bounds:"100"`
 	// A StringSelector which serves as a pattern matcher for
 	//   string-named properties on a node in a data hierarchy.
 	//
 	// target_properties supports wildcarding, which will match against all properties
 	// on any node matched by node_path.
-	TargetProperties StringSelector `fidl_offset_v1:"16"`
+	TargetProperties StringSelector `fidl_offset_v1:"16" fidl_offset_v2:"16"`
 }
 
 var _mPropertySelector = _bindings.CreateLazyMarshaler(PropertySelector{})
@@ -366,9 +366,9 @@ func (msg *PropertySelector) Marshaler() _bindings.Marshaler {
 }
 
 type archiveAccessorWithCtxStreamDiagnosticsRequest struct {
-	_                struct{}                             `fidl:"s" fidl_size_v1:"24" fidl_alignment_v1:"8"`
-	StreamParameters StreamParameters                     `fidl_offset_v1:"0"`
-	ResultStream     BatchIteratorWithCtxInterfaceRequest `fidl_offset_v1:"16" fidl_handle_subtype:"4" fidl_bounds:"0"`
+	_                struct{}                             `fidl:"s" fidl_size_v1:"24" fidl_alignment_v1:"8" fidl_size_v2:"24" fidl_alignment_v2:"8"`
+	StreamParameters StreamParameters                     `fidl_offset_v1:"0" fidl_offset_v2:"0"`
+	ResultStream     BatchIteratorWithCtxInterfaceRequest `fidl_offset_v1:"16" fidl_offset_v2:"16" fidl_handle_subtype:"4" fidl_bounds:"0"`
 }
 
 var _marchiveAccessorWithCtxStreamDiagnosticsRequest = _bindings.CreateLazyMarshaler(archiveAccessorWithCtxStreamDiagnosticsRequest{})
@@ -378,8 +378,8 @@ func (msg *archiveAccessorWithCtxStreamDiagnosticsRequest) Marshaler() _bindings
 }
 
 type batchIteratorWithCtxGetNextResponse struct {
-	_      struct{}                   `fidl:"s" fidl_size_v1:"24" fidl_alignment_v1:"8"`
-	Result BatchIteratorGetNextResult `fidl_offset_v1:"0"`
+	_      struct{}                   `fidl:"s" fidl_size_v1:"24" fidl_alignment_v1:"8" fidl_size_v2:"16" fidl_alignment_v2:"8"`
+	Result BatchIteratorGetNextResult `fidl_offset_v1:"0" fidl_offset_v2:"0"`
 }
 
 var _mbatchIteratorWithCtxGetNextResponse = _bindings.CreateLazyMarshaler(batchIteratorWithCtxGetNextResponse{})
@@ -396,7 +396,7 @@ const (
 )
 
 type BatchIteratorGetNextResult struct {
-	I_batchIteratorGetNextResultTag `fidl:"x!" fidl_size_v1:"24" fidl_alignment_v1:"8" fidl_resource:"true"`
+	I_batchIteratorGetNextResultTag `fidl:"x!" fidl_size_v1:"24" fidl_alignment_v1:"8" fidl_size_v2:"16" fidl_alignment_v2:"8" fidl_resource:"true"`
 	Response                        BatchIteratorGetNextResponse `fidl_ordinal:"1"`
 	Err                             ReaderError                  `fidl_ordinal:"2"`
 }
@@ -455,7 +455,7 @@ const (
 // Argument used for Archive selectors, can be either the pre-parsed
 // fidl struct or string representation.
 type SelectorArgument struct {
-	I_selectorArgumentTag `fidl:"x" fidl_size_v1:"24" fidl_alignment_v1:"8" fidl_resource:"false"`
+	I_selectorArgumentTag `fidl:"x" fidl_size_v1:"24" fidl_alignment_v1:"8" fidl_size_v2:"16" fidl_alignment_v2:"8" fidl_resource:"false"`
 	I_unknownData         interface{}
 	// A Selector defining a pattern-matcher which selects for components within a hierarchy
 	// and properties in a data hierarchy namespaced by component.
@@ -536,7 +536,7 @@ const (
 // A fidl union containing a complete hierarchy of structured diagnostics
 // data, such that the content can be parsed into a file by itself.
 type FormattedContent struct {
-	I_formattedContentTag `fidl:"x" fidl_size_v1:"24" fidl_alignment_v1:"8" fidl_resource:"true"`
+	I_formattedContentTag `fidl:"x" fidl_size_v1:"24" fidl_alignment_v1:"8" fidl_size_v2:"16" fidl_alignment_v2:"8" fidl_resource:"true"`
 	I_unknownData         interface{}
 	// A diagnostics schema encoded as json.
 	// The VMO will contain up to 1mb of diagnostics data.
@@ -611,7 +611,7 @@ const (
 )
 
 type ClientSelectorConfiguration struct {
-	I_clientSelectorConfigurationTag `fidl:"x" fidl_size_v1:"24" fidl_alignment_v1:"8" fidl_resource:"false"`
+	I_clientSelectorConfigurationTag `fidl:"x" fidl_size_v1:"24" fidl_alignment_v1:"8" fidl_size_v2:"16" fidl_alignment_v2:"8" fidl_resource:"false"`
 	I_unknownData                    interface{}
 	// A vector of [fuchsia.diagnostics/SelectorArgument] which
 	// provide additional filters to scope data streams with. An empty vector is considered
@@ -689,7 +689,7 @@ const (
 // StringSelector is an union defining different ways to describe a pattern to match
 // strings against.
 type StringSelector struct {
-	I_stringSelectorTag `fidl:"x" fidl_size_v1:"24" fidl_alignment_v1:"8" fidl_resource:"false"`
+	I_stringSelectorTag `fidl:"x" fidl_size_v1:"24" fidl_alignment_v1:"8" fidl_size_v2:"16" fidl_alignment_v2:"8" fidl_resource:"false"`
 	I_unknownData       interface{}
 	//   This is a provided string that defines a pattern to
 	//   match against. The parser treats asterisks (*), colons (:) and backslashes
@@ -783,7 +783,7 @@ const (
 // TreeSelector represents a selection request on a hierarchy of named nodes, with
 // named properties on those nodes.
 type TreeSelector struct {
-	I_treeSelectorTag `fidl:"x" fidl_size_v1:"24" fidl_alignment_v1:"8" fidl_resource:"false"`
+	I_treeSelectorTag `fidl:"x" fidl_size_v1:"24" fidl_alignment_v1:"8" fidl_size_v2:"16" fidl_alignment_v2:"8" fidl_resource:"false"`
 	I_unknownData     interface{}
 	// A selector defining a set of nodes to match, for which the entire subtree including
 	// those nodes are selected.
@@ -852,7 +852,7 @@ func (_m *TreeSelector) GetUnknownData() _bindings.UnknownData {
 // Interest expresses the scope of clients' desired diagnostics data,
 // e.g. for filtering messages or controlling their generation.
 type Interest struct {
-	_             struct{} `fidl:"t" fidl_size_v1:"16" fidl_alignment_v1:"8" fidl_resource:"false"`
+	_             struct{} `fidl:"t" fidl_size_v1:"16" fidl_alignment_v1:"8" fidl_size_v2:"16" fidl_alignment_v2:"8" fidl_resource:"false"`
 	I_unknownData interface{}
 	// Minimum desired severity. Components should include records at or
 	// above this severity.
@@ -896,7 +896,7 @@ func (u *Interest) GetUnknownData() map[uint64]_bindings.UnknownData {
 
 // Parameters which configure a diagnostics stream's performance properties.
 type PerformanceConfiguration struct {
-	_             struct{} `fidl:"t" fidl_size_v1:"16" fidl_alignment_v1:"8" fidl_resource:"false"`
+	_             struct{} `fidl:"t" fidl_size_v1:"16" fidl_alignment_v1:"8" fidl_size_v2:"16" fidl_alignment_v2:"8" fidl_resource:"false"`
 	I_unknownData interface{}
 	// Maximum aggregate size of all formatted contents returned by
 	// the batch iterator for a diagnostics stream. If this value is set for a stream
@@ -975,7 +975,7 @@ func (u *PerformanceConfiguration) GetUnknownData() map[uint64]_bindings.Unknown
 
 // Parameters needed to configure a stream of diagnostics information.
 type StreamParameters struct {
-	_             struct{} `fidl:"t" fidl_size_v1:"16" fidl_alignment_v1:"8" fidl_resource:"false"`
+	_             struct{} `fidl:"t" fidl_size_v1:"16" fidl_alignment_v1:"8" fidl_size_v2:"16" fidl_alignment_v2:"8" fidl_resource:"false"`
 	I_unknownData interface{}
 	// A [fuchsia.diagnostics/DataType] that specifies the diagnostics data type
 	// to stream to the client.
@@ -1185,7 +1185,7 @@ func (u *StreamParameters) GetUnknownData() map[uint64]_bindings.UnknownData {
 //    core/**
 // The recursive wildcard is only allowed as the final segment of the selector.
 type ComponentSelector struct {
-	_             struct{} `fidl:"t" fidl_size_v1:"16" fidl_alignment_v1:"8" fidl_resource:"false"`
+	_             struct{} `fidl:"t" fidl_size_v1:"16" fidl_alignment_v1:"8" fidl_size_v2:"16" fidl_alignment_v2:"8" fidl_resource:"false"`
 	I_unknownData interface{}
 	// Vector encoding the a pattern for monikers of components being selected for.
 	// These monikers are child-monikers relative to a "root" hierarchy that the archivist
@@ -1244,7 +1244,7 @@ func (u *ComponentSelector) GetUnknownData() map[uint64]_bindings.UnknownData {
 //    Subtree selection:
 //         realm1/realm2/echo.cmx:root/active_users
 type Selector struct {
-	_             struct{} `fidl:"t" fidl_size_v1:"16" fidl_alignment_v1:"8" fidl_resource:"false"`
+	_             struct{} `fidl:"t" fidl_size_v1:"16" fidl_alignment_v1:"8" fidl_size_v2:"16" fidl_alignment_v2:"8" fidl_resource:"false"`
 	I_unknownData interface{}
 	// The selector defining a pattern of component monikers to match
 	// against.
