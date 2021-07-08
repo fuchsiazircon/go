@@ -25,11 +25,11 @@ func newCtx() MarshalerContext {
 
 // MessageHeader represents a transactional message header.
 type MessageHeader struct {
-	_       struct{} `fidl:"s" fidl_size_v1:"16" fidl_alignment_v1:"8"`
-	Txid    uint32   `fidl:"0" fidl_offset_v1:"0" fidl_bounds:""`
-	Flags   [3]uint8 `fidl:"4" fidl_offset_v1:"4" fidl_bounds:""`
-	Magic   uint8    `fidl:"7" fidl_offset_v1:"7" fidl_bounds:""`
-	Ordinal uint64   `fidl:"8" fidl_offset_v1:"8" fidl_bounds:""`
+	_       struct{} `fidl:"s" fidl_size_v1:"16" fidl_alignment_v1:"8" fidl_size_v2:"16" fidl_alignment_v2:"8"`
+	Txid    uint32   `fidl:"0" fidl_offset_v1:"0" fidl_offset_v2:"0" fidl_bounds:""`
+	Flags   [3]uint8 `fidl:"4" fidl_offset_v1:"4" fidl_offset_v2:"4" fidl_bounds:""`
+	Magic   uint8    `fidl:"7" fidl_offset_v1:"7" fidl_offset_v2:"7" fidl_bounds:""`
+	Ordinal uint64   `fidl:"8" fidl_offset_v1:"8" fidl_offset_v2:"8" fidl_bounds:""`
 }
 
 func (msg *MessageHeader) IsSupportedVersion() bool {
