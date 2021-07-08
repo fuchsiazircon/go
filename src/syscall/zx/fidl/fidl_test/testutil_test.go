@@ -14,6 +14,10 @@ import (
 	"syscall/zx/fidl"
 )
 
+func init() {
+	fidl.AllowV2WireFormatDecoding()
+}
+
 func makeDefault(typ reflect.Type) fidl.Message {
 	if typ.Kind() != reflect.Ptr || typ.Elem().Kind() != reflect.Struct {
 		panic(fmt.Sprintf("expecting *struct, actual %s", typ))
