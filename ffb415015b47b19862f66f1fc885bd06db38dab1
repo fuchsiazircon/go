@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4d81b718_e1c793b1",
+        "filename": "src/syscall/zx/fidl/ctx_and_header.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 45797
+      },
+      "writtenOn": "2021-07-09T03:23:29Z",
+      "side": 1,
+      "message": "As Yifei mentioned, I\u0027m writing a mini RFC to clarify the purpose of magic number and flags. To avoid blocking you, I\u0027d be more comfortable approving this now if you use a boolean in the MarshalerContext, similar to what we did for the union migration (the designated flag bit in the header led to the MarshalerContext having UnionsAsXunions set to true, or something like that).",
+      "range": {
+        "startLine": 15,
+        "startChar": 1,
+        "endLine": 15,
+        "endChar": 6
+      },
+      "revId": "ffb415015b47b19862f66f1fc885bd06db38dab1",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    }
+  ]
+}
