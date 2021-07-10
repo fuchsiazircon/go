@@ -166,6 +166,30 @@
       },
       "revId": "564a8432a698cc5844dab2aab4912e10b70f054f",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "53048be7_debfe1de",
+        "filename": "src/syscall/zx/fidl/ctx_and_header.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 5100
+      },
+      "writtenOn": "2021-07-10T12:36:43Z",
+      "side": 1,
+      "message": "The reasons this feels arbitrary are:\n- This is only on the receive side. We will have a feature flag for the send side no matter what. No actual traffic will be using this. We are talking about a hypothetical situation where someone is able to attack another process and then have that send a v2 packet and then trigger the new logic. I think this is no bigger risk than any other in-progress change we have to the bindings. They are literally triggering like ~10 functions worth of code. We constantly have more than this amount of code in development that hasn\u0027t been thoroughly audited. Further, we have a suite of extensive tests (GIDL) which provide good coverage.\n- We are talking a difference of scale. It will always be exposed for min 6 weeks more likely 10 ish weeks when not used. Why create so much hassle if it takes 20-30 weeks instead? The time cutoff is totally arbitrary which is why I don\u0027t agree with you argument that \"more time is worse\". Obviously more time is worse on the surface, but if 20 weeks is not ok why is 10? It seems like by that argument we should never even have it exposed even that long, but we are mandated to by the rolls. (Also, it will take me ~2 weeks of extra time to set up these flags in each binding and use them.)\n- Outside of the \"time rule\" for deciding when to enable this, you could have a rule around it being prototype code. But when do we decide it isn\u0027t prototype code.  I could put a runtime flag in while the logic is in progress pretty easily, but I would want it enabled when done. This wouldn\u0027t be 6-10 weeks before rollout but 20-30 weeks before rollout. You can think of this as releasing a production version of the receive side code before the send side logic is done. Maybe there will be a bug or two for an uncovered corner case or a constant that needs to change, but we have extensive testing - why is this so much more of a risk than anything else?",
+      "parentUuid": "b842bfd5_0c2963cf",
+      "range": {
+        "startLine": 35,
+        "startChar": 1,
+        "endLine": 35,
+        "endChar": 53
+      },
+      "revId": "564a8432a698cc5844dab2aab4912e10b70f054f",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
     }
   ]
 }
