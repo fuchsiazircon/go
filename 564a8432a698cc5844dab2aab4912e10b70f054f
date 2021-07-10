@@ -118,6 +118,30 @@
       },
       "revId": "564a8432a698cc5844dab2aab4912e10b70f054f",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e48fa457_dd3c37a4",
+        "filename": "src/syscall/zx/fidl/ctx_and_header.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 31447
+      },
+      "writtenOn": "2021-07-10T05:32:52Z",
+      "side": 1,
+      "message": "There are also lots of migrations which are flag protected (one example in our team is the FIDL syntax migration). FWIW, I don\u0027t think comparing migrations with one another serves as a strong guideline, because they\u0027re often very different in nature. We should evaluate each migration from its own context.\n\nHere, migrating to a new wire format strikes me as one of the more risky changes, since it is quite fundamental to Fuchsia.\n\n \n\u003e It however could mean weeks extra in waiting for things to roll [...]\n\nI don\u0027t think it would be that bad in practice. To give a concrete example, suppose we start implementing v2 support in LLCPP/HLCPP. It takes quite some fuzzing and testing to iron out all the rough edges. We\u0027ll be comparing between these two timelines:\n\n  A: Start of V2 support\n  --\u003e In-tree V2 is stable (can read V2)\n  --\u003e Wait for roll\n  --\u003e Start writing V2\n  \n  B: Start of V2 support\n  --\u003e In-tree V2 is stable (can read V2), flip the flag gating reading V2\n  --\u003e Wait for roll\n  --\u003e Start writing V2\n\n\nVersion A is my understanding of the process without the flag. B is with the flag. IIUC, we don\u0027t have to wait to flip the flag in step 2 of B, so the time taken at the end could be similar.\n\nWhat version A _may_ allow us to do is to overlap the roll time with the time it takes to make V2 stable. However, in that case we\u0027ll have binaries in the system with older versions of V2 support (may have bugs or subtle differences) talking to binaries with newer versions of V2 support. I don\u0027t think that\u0027s a worthwhile shortcut this time round, as we are not held against an ABI stability deadline.\n\nDoes my reasoning make sense?",
+      "parentUuid": "e906aff8_4638a0ce",
+      "range": {
+        "startLine": 35,
+        "startChar": 1,
+        "endLine": 35,
+        "endChar": 53
+      },
+      "revId": "564a8432a698cc5844dab2aab4912e10b70f054f",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
     }
   ]
 }
