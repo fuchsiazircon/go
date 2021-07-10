@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1a20f32f_1a3cacac",
+        "filename": "src/syscall/zx/fidl/ctx_and_header.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 45797
+      },
+      "writtenOn": "2021-07-10T00:02:46Z",
+      "side": 1,
+      "message": "As you start experimenting/testing v2, let\u0027s be sure it can\u0027t be used in production yet (i.e. a sender cannot craft a message to use this code yet). For Go we\u0027re fine thanks to this method, checked in interface.go. In other bindings (and when we want to run end-to-end tests), we\u0027ll need a global variable set to true in tests.",
+      "range": {
+        "startLine": 35,
+        "startChar": 1,
+        "endLine": 35,
+        "endChar": 53
+      },
+      "revId": "564a8432a698cc5844dab2aab4912e10b70f054f",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    }
+  ]
+}
