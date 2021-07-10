@@ -142,6 +142,30 @@
       },
       "revId": "564a8432a698cc5844dab2aab4912e10b70f054f",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b842bfd5_0c2963cf",
+        "filename": "src/syscall/zx/fidl/ctx_and_header.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 31447
+      },
+      "writtenOn": "2021-07-10T05:48:13Z",
+      "side": 1,
+      "message": "To clarify, what I\u0027m suggesting is to start prototyping V2 support that is tested by GIDL, but not wired into the production IPC code path. It could be a different runtime flag/build flag, or it could be a different encoder \u0026 decoder that is not used outside of tests. That\u0027s how the FIDL transformers started, for example.",
+      "parentUuid": "e48fa457_dd3c37a4",
+      "range": {
+        "startLine": 35,
+        "startChar": 1,
+        "endLine": 35,
+        "endChar": 53
+      },
+      "revId": "564a8432a698cc5844dab2aab4912e10b70f054f",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
     }
   ]
 }
