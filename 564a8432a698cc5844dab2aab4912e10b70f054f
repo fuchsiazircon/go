@@ -70,6 +70,30 @@
       },
       "revId": "564a8432a698cc5844dab2aab4912e10b70f054f",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3d160494_ffaacd2a",
+        "filename": "src/syscall/zx/fidl/ctx_and_header.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 31447
+      },
+      "writtenOn": "2021-07-10T02:54:30Z",
+      "side": 1,
+      "message": "\u003e things like the compatibility tests that use v2 in actual processes\n\nCorrect. With a much larger GIDL test suite this time round, my hope is that we catch the majority of issues in GIDL (\"at rest\") tests, and only start using compatibility tests as a final smoke test. For example, we could port a few of the data types used in compatibility tests to GIDL, which would largely replicate the coverage.\n\n\u003e no one is actually going to do that\n\nThe exposed experimental v2 logic becomes an attack vector. Because Fuchsia is already running on actual consumer devices, I think this time round the security bar is higher relative to the union-\u003exunion migration.\n\n\u003e If you disable it, then you will need to do an extra roll to enable it before using it.\n\nThat\u0027s the intended effect of this approach. Let\u0027s say we find a bug/adjustment necessary in the v2 wire format implementation. How does one confidently ascertain that a binary/peer contains the bugfix/adjustment? If v2 is always activated, the two peers could be speaking slightly different dialects of the v2 wire format, and misinterpretation ensues.\n\nBy gating the v2 support behind a build/runtime flag, we could test the wire format in GIDL in the meantime without any security/wire format skew concerns. If a binary doesn\u0027t contain the final stabilized v2 support, it would simply reject any v2 message.\n\n\u003e so I don\u0027t think you can avoid a period of time where it is usable before it is fully flipped.\n\nCorrect, I think this is unfortunately the case for Go. But we could minimize the period of time (e.g. after the v2 code is pretty well tested in GIDL).",
+      "parentUuid": "d3e57a93_c13a19fe",
+      "range": {
+        "startLine": 35,
+        "startChar": 1,
+        "endLine": 35,
+        "endChar": 53
+      },
+      "revId": "564a8432a698cc5844dab2aab4912e10b70f054f",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
     }
   ]
 }
