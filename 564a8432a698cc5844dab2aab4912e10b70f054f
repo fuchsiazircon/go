@@ -94,6 +94,30 @@
       },
       "revId": "564a8432a698cc5844dab2aab4912e10b70f054f",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e906aff8_4638a0ce",
+        "filename": "src/syscall/zx/fidl/ctx_and_header.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 5100
+      },
+      "writtenOn": "2021-07-10T04:01:52Z",
+      "side": 1,
+      "message": "I don\u0027t really agree with this. There are tons of partially migrated things in Fuchsia barely any of which are flag protected. This should be no more of a security risk than anything else we do.\n\nIt however could mean weeks extra in waiting for things to roll out because we need to wait until exactly the right moment to turn on the flag and it will definitely lead to a lot of extra development time.\n\nIMO it is a pretty arbitrary decision being applied here vs other places. Even within our team we have tons of ongoing migrations where we go the opposite route.",
+      "parentUuid": "3d160494_ffaacd2a",
+      "range": {
+        "startLine": 35,
+        "startChar": 1,
+        "endLine": 35,
+        "endChar": 53
+      },
+      "revId": "564a8432a698cc5844dab2aab4912e10b70f054f",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
     }
   ]
 }
