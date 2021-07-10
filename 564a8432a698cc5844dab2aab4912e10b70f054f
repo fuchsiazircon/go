@@ -22,6 +22,30 @@
       },
       "revId": "564a8432a698cc5844dab2aab4912e10b70f054f",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8a754fd3_8efeb043",
+        "filename": "src/syscall/zx/fidl/ctx_and_header.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 5100
+      },
+      "writtenOn": "2021-07-10T00:27:35Z",
+      "side": 1,
+      "message": "I think this is hard to do in practice because for instance there are things like the compatibility tests that use v2 in actual processes. Also on the receiving side, you need to send actual v2 bytes and I think it is fine because no one is actually going to do that. If you disable it, then you will need to do an extra roll to enable it before using it - so I don\u0027t think you can avoid a period of time where it is usable before it is fully flipped.\n\nAlso, did you mean to give this a +2? Or do you still have more comments?",
+      "parentUuid": "1a20f32f_1a3cacac",
+      "range": {
+        "startLine": 35,
+        "startChar": 1,
+        "endLine": 35,
+        "endChar": 53
+      },
+      "revId": "564a8432a698cc5844dab2aab4912e10b70f054f",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
     }
   ]
 }
