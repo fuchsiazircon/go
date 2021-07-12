@@ -4,6 +4,7 @@
 
 // Go's distribution tools attempt to compile everything; this file
 // depends on types that don't compile in not-Fuchsia.
+//go:build fuchsia
 // +build fuchsia
 
 // Package zxwait implements a Zircon port waiter compatible with goroutines.
@@ -17,6 +18,7 @@ import (
 	"sync"
 	"sync/atomic"
 	"syscall/zx"
+	"syscall/zx/internal/context"
 	_ "unsafe" // for go:linkname
 )
 
@@ -38,18 +40,35 @@ func Wait(handle zx.Handle, signals zx.Signals, timeout zx.Time) (zx.Signals, er
 		return observed, nil
 	}
 	sysWaiterOnce.Do(sysWaiterInit)
-	return sysWaiter.Wait(handle, signals)
+	return sysWaiter.Wait(context.Background(), handle, signals)
+}
+
+// WaitContext waits for signals on handle.
+//
+// The goroutine that calls WaitContext is parked until a signal is observed or the
+// handle is closed. No OS thread is tied up while WaitContext is blocked.
+//
+// Semantically it is equivalent to calling the WaitOne method on a zx.Handle.
+// However it is not implemented with zx_object_wait_one, instead it uses
+// zx_object_wait_async and a port to wait for signals.
+func WaitContext(ctx context.Context, handle zx.Handle, signals zx.Signals) (zx.Signals, error) {
+	sysWaiterOnce.Do(sysWaiterInit)
+	return sysWaiter.Wait(ctx, handle, signals)
 }
 
 func WithRetry(fn func() error, handle zx.Handle, ready, closed zx.Signals) error {
+	return WithRetryContext(context.Background(), fn, handle, ready, closed)
+}
+
+func WithRetryContext(ctx context.Context, fn func() error, handle zx.Handle, ready, closed zx.Signals) error {
 	signals := ready | closed
 	for {
 		err := fn()
 		if err, ok := err.(*zx.Error); ok && err.Status == zx.ErrShouldWait {
-			obs, err := Wait(
+			obs, err := WaitContext(
+				ctx,
 				handle,
 				signals,
-				zx.TimensecInfinite,
 			)
 			if err != nil {
 				return err
@@ -85,7 +104,8 @@ type waitingG struct {
 
 	g uintptr
 
-	obs zx.Signals
+	status zx.Status
+	obs    zx.Signals
 }
 
 // A waiter is a zircon port that parks goroutines waiting on signals.
@@ -136,8 +156,14 @@ func (w *waiter) dequeue() {
 
 		switch pkt.Hdr.Type {
 		case zx.PortPacketTypeUser:
-			waiting.obs = zx.SignalHandleClosed
+			waiting.status = pkt.Hdr.Status
+			if waiting.status == zx.ErrCanceled {
+				waiting.obs = zx.SignalHandleClosed
+			} else {
+				waiting.obs = 0
+			}
 		default:
+			waiting.status = zx.ErrOk
 			waiting.obs = pkt.Signal().Observed
 		}
 
@@ -150,30 +176,43 @@ func (w *waiter) dequeue() {
 }
 
 func (w *waiter) close(handle zx.Handle, cb func(zx.Handle) error) error {
+	if err := w.cancel(handle, zx.ErrCanceled); err != nil {
+		return err
+	}
+	return cb(handle)
+}
+
+func (w *waiter) cancel(handle zx.Handle, status zx.Status) error {
 	w.mu.Lock()
 	defer w.mu.Unlock()
 	for waiting := range w.mu.allByHandle[handle] {
 		switch status := zx.Sys_port_cancel(zx.Handle(w.port), handle, waiting.key); status {
 		case zx.ErrOk:
-			if err := w.port.Queue(&zx.Packet{Hdr: zx.PacketHeader{
-				Key:  waiting.key,
-				Type: zx.PortPacketTypeUser,
-			}}); err != nil {
-				return err
-			}
 		case zx.ErrNotFound:
 			// Nobody is waiting, no need to notify.
+			continue
 		default:
 			return &zx.Error{Status: status, Text: "zx.Port.Cancel"}
 		}
+
+		if err := w.port.Queue(&zx.Packet{
+			Hdr: zx.PacketHeader{
+				Key:    waiting.key,
+				Type:   zx.PortPacketTypeUser,
+				Status: status,
+			},
+		}); err != nil {
+			return err
+		}
 	}
-	return cb(handle)
+
+	return nil
 }
 
 // Wait waits for signals on handle.
 //
 // See the package function Wait for more commentary.
-func (w *waiter) Wait(handle zx.Handle, signals zx.Signals) (zx.Signals, error) {
+func (w *waiter) Wait(ctx context.Context, handle zx.Handle, signals zx.Signals) (zx.Signals, error) {
 	var waiting *waitingG
 
 	w.mu.Lock()
@@ -212,17 +251,34 @@ func (w *waiter) Wait(handle zx.Handle, signals zx.Signals) (zx.Signals, error) 
 		return 0, err
 	}
 
+	if done := ctx.Done(); done != nil {
+		ch := make(chan struct{})
+		defer close(ch)
+
+		go func() {
+			select {
+			case <-ch:
+			case <-done:
+				if err := w.cancel(handle, zx.ErrTimedOut); err != nil {
+					// Can't do anything with this error.
+				}
+			}
+		}()
+	}
+
 	const waitReasonIOWait = 2
 	const traceEvGoBlockSelect = 24
 	gopark(w.unlockf, waiting, waitReasonIOWait, traceEvGoBlockSelect, 0)
 
-	obs := waiting.obs
-
-	return obs, func() error {
-		if obs == zx.SignalHandleClosed {
-			return &zx.Error{Status: zx.ErrCanceled, Text: "zxwait.Wait"}
+	return waiting.obs, func() error {
+		switch waiting.status {
+		case zx.ErrOk:
+			return nil
+		case zx.ErrTimedOut:
+			return ctx.Err()
+		default:
+			return &zx.Error{Status: waiting.status, Text: "zxwait.Wait"}
 		}
-		return nil
 	}()
 }
 

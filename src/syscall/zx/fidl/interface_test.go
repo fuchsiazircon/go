@@ -4,11 +4,13 @@
 
 // `go mod` ignores file names for the purpose of resolving
 // dependencies, and zxwait doesn't build on not-Fuchsia.
+//go:build fuchsia
 // +build fuchsia
 
 package fidl_test
 
 import (
+	"context"
 	"math/rand"
 	"sync"
 	"syscall/zx"
@@ -162,7 +164,7 @@ func TestRecv(t *testing.T) {
 			defer wg.Done()
 
 			receiver := &fidl.ChannelProxy{Channel: c1}
-			if err := zxwait.WithRetry(func() error {
+			if err := zxwait.WithRetryContext(context.Background(), func() error {
 				return receiver.Recv(ordinal, &message{})
 			}, *receiver.Channel.Handle(), zx.SignalChannelReadable, zx.SignalChannelPeerClosed); err != nil {
 				t.Error(err)
@@ -338,7 +340,7 @@ func serve(ch zx.Channel) error {
 
 	var header fidl.MessageHeader
 	var msg message
-	if err := zxwait.WithRetry(func() error {
+	if err := zxwait.WithRetryContext(context.Background, func() error {
 		nb, _, err := ch.Read(respb[:], nil, 0)
 		if err != nil {
 			return err

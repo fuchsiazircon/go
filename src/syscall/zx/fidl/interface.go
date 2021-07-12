@@ -7,6 +7,7 @@ package fidl
 import (
 	"sync"
 	"syscall/zx"
+	"syscall/zx/internal/context"
 )
 
 // ServiceRequest is an abstraction over a FIDL interface request which is
@@ -142,7 +143,7 @@ func (p *ChannelProxy) send(txid uint32, ordinal uint64, req Message) error {
 	}
 
 	// Write the encoded bytes to the channel.
-	return withRetry(func() error {
+	return withRetryContext(context.Background(), func() error {
 		return channelWriteEtc(&p.Channel, respb[:nb], resphd[:nh], 0)
 	}, *p.Channel.Handle(), zx.SignalChannelWritable, zx.SignalChannelPeerClosed)
 }
@@ -177,7 +178,7 @@ func (res *readResult) consume(ordinal uint64, resp Message) error {
 
 func (p *ChannelProxy) read(header *MessageHeader, poolBytes []byte, poolHandleInfos []zx.HandleInfo) ([]byte, []zx.HandleInfo, error) {
 	var nb, nh uint32
-	if err := withRetry(func() error {
+	if err := withRetryContext(context.Background(), func() error {
 		var err error
 		nb, nh, err = channelReadEtc(&p.Channel, poolBytes[:], poolHandleInfos[:], 0)
 		return err
