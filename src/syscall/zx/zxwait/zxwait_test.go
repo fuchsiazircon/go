@@ -4,11 +4,13 @@
 
 // `go mod` ignores file names for the purpose of resolving
 // dependencies, and zxwait doesn't build on not-Fuchsia.
+//go:build fuchsia
 // +build fuchsia
 
 package zxwait_test
 
 import (
+	"context"
 	"fmt"
 	"runtime"
 	"sync"
@@ -17,7 +19,7 @@ import (
 	"testing"
 )
 
-func TestWaitPreexisting(t *testing.T) {
+func TestWaitContextPreexisting(t *testing.T) {
 	c0, c1, err := zx.NewChannel(0)
 	if err != nil {
 		t.Fatal(err)
@@ -28,7 +30,7 @@ func TestWaitPreexisting(t *testing.T) {
 	}()
 
 	for _, ch := range [...]zx.Channel{c0, c1} {
-		obs, err := zxwait.Wait(*ch.Handle(), zx.SignalChannelWritable, zx.TimensecInfinite)
+		obs, err := zxwait.WaitContext(context.Background(), *ch.Handle(), zx.SignalChannelWritable)
 		if err != nil {
 			t.Fatal(err)
 		}
@@ -43,7 +45,7 @@ type waitResult struct {
 	err error
 }
 
-func TestWait(t *testing.T) {
+func TestWaitContext(t *testing.T) {
 	var pairs [][2]zx.Channel
 	defer func() {
 		for _, pair := range pairs {
@@ -62,7 +64,7 @@ func TestWait(t *testing.T) {
 		pair := [...]zx.Channel{ch1, ch2}
 		pairs = append(pairs, pair)
 		go func() {
-			obs, err := zxwait.Wait(*pair[0].Handle(), zx.SignalChannelReadable, zx.TimensecInfinite)
+			obs, err := zxwait.WaitContext(context.Background(), *pair[0].Handle(), zx.SignalChannelReadable)
 			ch <- waitResult{obs: obs, err: err}
 		}()
 	}
@@ -85,7 +87,50 @@ func TestWait(t *testing.T) {
 	}
 }
 
-func TestWait_LocalClose(t *testing.T) {
+func TestWaitContext_Cancel(t *testing.T) {
+	event, err := zx.NewEvent(0)
+	if err != nil {
+		t.Fatal(err)
+	}
+	defer func() {
+		if err := event.Close(); err != nil {
+			t.Fatal(err)
+		}
+	}()
+
+	ctx, cancel := context.WithCancel(context.Background())
+	defer cancel()
+
+	ch := make(chan waitResult, 100)
+	var wg sync.WaitGroup
+	for i := 0; i < cap(ch)-1; i++ {
+		wg.Add(1)
+		go func() {
+			wg.Done()
+			obs, err := zxwait.WaitContext(ctx, *event.Handle(), 0)
+			ch <- waitResult{obs: obs, err: err}
+		}()
+	}
+	// Wait for all goroutines to be scheduled.
+	wg.Wait()
+	cancel()
+	// Guarantee at least one result happens after cancel.
+	{
+		obs, err := zxwait.WaitContext(ctx, *event.Handle(), 0)
+		ch <- waitResult{obs: obs, err: err}
+	}
+	for i := 0; i < cap(ch); i++ {
+		waitResult := <-ch
+		if got, want := waitResult.obs, zx.Signals(0); got != want {
+			t.Errorf("%d: got obs = %b, want = %b", i, got, want)
+		}
+		if got, want := waitResult.err, context.Canceled; got != want {
+			t.Errorf("%d: got zxwait.WaitContext(<closed handle>) = (_, %s), want = (_, %s)", i, got, want)
+		}
+	}
+}
+
+func TestWaitContext_LocalClose(t *testing.T) {
 	event, err := zx.NewEvent(0)
 	if err != nil {
 		t.Fatal(err)
@@ -99,7 +144,7 @@ func TestWait_LocalClose(t *testing.T) {
 		wg.Add(1)
 		go func() {
 			wg.Done()
-			obs, err := zxwait.Wait(*event.Handle(), 0, zx.TimensecInfinite)
+			obs, err := zxwait.WaitContext(context.Background(), *event.Handle(), 0)
 			ch <- waitResult{obs: obs, err: err}
 		}()
 	}
@@ -110,7 +155,7 @@ func TestWait_LocalClose(t *testing.T) {
 	}
 	// Guarantee at least one result happens after local close.
 	{
-		obs, err := zxwait.Wait(*event.Handle(), 0, zx.TimensecInfinite)
+		obs, err := zxwait.WaitContext(context.Background(), *event.Handle(), 0)
 		ch <- waitResult{obs: obs, err: err}
 	}
 	var badHandle, cancelled int
@@ -136,7 +181,7 @@ func TestWait_LocalClose(t *testing.T) {
 				continue
 			}
 		}
-		t.Errorf("%d: got zxwait.Wait(<closed handle>) = (_, %s), want = (_, %s or %s)", i, err, zx.ErrBadHandle, zx.ErrCanceled)
+		t.Errorf("%d: got zxwait.WaitContext(<closed handle>) = (_, %s), want = (_, %s or %s)", i, err, zx.ErrBadHandle, zx.ErrCanceled)
 	}
 	if badHandle == 0 {
 		t.Errorf("failed to observe post-close condition")
@@ -146,7 +191,7 @@ func TestWait_LocalClose(t *testing.T) {
 	}
 }
 
-func TestWait_LocalCloseRace(t *testing.T) {
+func TestWaitContext_LocalCloseRace(t *testing.T) {
 	var wg sync.WaitGroup
 
 	for i := 0; i < 100; i++ {
@@ -173,13 +218,13 @@ func TestWait_LocalCloseRace(t *testing.T) {
 				// which resets its receiver.
 				go func(event zx.Handle) {
 					ch <- func() error {
-						obs, err := zxwait.Wait(event, zx.SignalUser0, zx.TimensecInfinite)
+						obs, err := zxwait.WaitContext(context.Background(), event, zx.SignalUser0)
 						if err != nil {
 							if err, ok := err.(*zx.Error); ok {
 								switch err.Status {
 								case zx.ErrCanceled:
 									if obs != zx.SignalHandleClosed {
-										return fmt.Errorf("got zxwait.Wait(..., %b, ...) = %b", zx.SignalUser0, obs)
+										return fmt.Errorf("got zxwait.WaitContext(..., %b, ...) = %b", zx.SignalUser0, obs)
 									}
 									fallthrough
 								case zx.ErrBadHandle:
@@ -190,7 +235,7 @@ func TestWait_LocalCloseRace(t *testing.T) {
 							return fmt.Errorf("failed to zxwait: %w", err)
 						}
 						if obs != zx.SignalUser0 {
-							return fmt.Errorf("got zxwait.Wait(..., %b, ...) = %b", zx.SignalUser0, obs)
+							return fmt.Errorf("got zxwait.WaitContext(..., %b, ...) = %b", zx.SignalUser0, obs)
 						}
 						return nil
 					}()
@@ -232,12 +277,12 @@ func TestWait_LocalCloseRace(t *testing.T) {
 					return fmt.Errorf("failed to signal event: %w", err)
 				}
 
-				obs, err := zxwait.Wait(event, zx.SignalUser1, zx.TimensecInfinite)
+				obs, err := zxwait.WaitContext(context.Background(), event, zx.SignalUser1)
 				if err != nil {
 					return fmt.Errorf("failed to zxwait: %w", err)
 				}
 				if obs != zx.SignalUser1 {
-					return fmt.Errorf("got zxwait.Wait(..., %b, ...) = %b", zx.SignalUser1, obs)
+					return fmt.Errorf("got zxwait.WaitContext(..., %b, ...) = %b", zx.SignalUser1, obs)
 				}
 
 				if err := event.Close(); err != nil {
