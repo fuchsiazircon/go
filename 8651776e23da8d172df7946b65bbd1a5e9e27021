@@ -1,0 +1,61 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "663efb03_a3b999b3",
+        "filename": "src/syscall/zx/zxwait/zxwait.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 182,
+      "author": {
+        "id": 32184
+      },
+      "writtenOn": "2021-07-12T21:29:32Z",
+      "side": 1,
+      "message": "nice, want to perhaps leave some breadcrumbs in the form of documentation or code comments so we don\u0027t rely on my memory that this had been a thing in the past?",
+      "revId": "8651776e23da8d172df7946b65bbd1a5e9e27021",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6f4ace47_7e2adfd3",
+        "filename": "src/syscall/zx/zxwait/zxwait.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 258,
+      "author": {
+        "id": 32184
+      },
+      "writtenOn": "2021-07-12T21:29:32Z",
+      "side": 1,
+      "message": "this goroutine is Nasty, but I can\u0027t think of a better idea to be honest.\n\nThe only valid point I can raise is:\n- If zxwait could be taught to signal a channel (`ch` from this scope) instead of signaling a parked goroutine, wouldn\u0027t that be better/faster for the case where we care about contexts? In my head it sounds like at the very least we\u0027d be saving one `go func(){}()`",
+      "revId": "8651776e23da8d172df7946b65bbd1a5e9e27021",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "826b93f2_2f46b72a",
+        "filename": "src/syscall/zx/zxwait/zxwait.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 262,
+      "author": {
+        "id": 32184
+      },
+      "writtenOn": "2021-07-12T21:29:32Z",
+      "side": 1,
+      "message": "do we want to make this contract a bit more explicit with a constant? My understanding is this value has to match what is on line 277",
+      "range": {
+        "startLine": 262,
+        "startChar": 31,
+        "endLine": 262,
+        "endChar": 45
+      },
+      "revId": "8651776e23da8d172df7946b65bbd1a5e9e27021",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    }
+  ]
+}
