@@ -214,6 +214,30 @@
       },
       "revId": "564a8432a698cc5844dab2aab4912e10b70f054f",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "27279a0d_dcf2dcd6",
+        "filename": "src/syscall/zx/fidl/ctx_and_header.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 31447
+      },
+      "writtenOn": "2021-07-12T04:35:42Z",
+      "side": 1,
+      "message": "I think a good criteria for production readiness is conformance testing. For example, we could enrich the current GIDL test suite with the messages used in the compatibility test (IIRC those were particularly tricky during the last migration) and representative entries from FIDL tracing. Thereafter, we could specify the production ready criteria as passing all GIDL test cases. I\u0027m not sure where the 20-30 weeks come from but I agree that a metrics/quality based criteria is better than a time based one.\n\n\u003e Also, it will take me ~2 weeks of extra time to set up these flags in each binding and use them.\n\nPerhaps a less involved approach that achieves similar results is adding a parallel set of functions (e.g. EncodeV2, DecodeV2), and using those in GIDL. We could use the production readiness criteria to decide when to merge those functions back into Encode/Decode.\n\nI think an advantage to this besides security is the flexibility to change: if we find it necessary to make a last-minute adjustment to the wire format, we could do that with confidence that the old behavior would never show up in production. A rule of thumb could be that we\u0027d assume there might be last-minute changes until the relevant wire format RFCs are all accepted.\n\n\u003e I could put a runtime flag in while the logic is in progress pretty easily, but I would want it enabled when done.\n\nSGTM. I think we agree on the general direction but have different thoughts on the criteria of \"done\". Let me know WDYT of the GIDL+RFC based criteria.",
+      "parentUuid": "e61888b7_624445d1",
+      "range": {
+        "startLine": 35,
+        "startChar": 1,
+        "endLine": 35,
+        "endChar": 53
+      },
+      "revId": "564a8432a698cc5844dab2aab4912e10b70f054f",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
     }
   ]
 }
