@@ -4,6 +4,7 @@
 
 // `go mod` ignores file names for the purpose of resolving
 // dependencies, and zxwait doesn't build on not-Fuchsia.
+//go:build fuchsia
 // +build fuchsia
 
 package fidl
@@ -21,4 +22,4 @@ var channelClose = (*zx.Channel).Close
 var channelReadEtc = (*zx.Channel).ReadEtc
 var channelWriteEtc = (*zx.Channel).WriteEtc
 
-var withRetry = zxwait.WithRetry
+var withRetryContext = zxwait.WithRetryContext
