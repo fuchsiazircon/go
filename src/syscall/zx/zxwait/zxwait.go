@@ -4,6 +4,7 @@
 
 // Go's distribution tools attempt to compile everything; this file
 // depends on types that don't compile in not-Fuchsia.
+//go:build fuchsia
 // +build fuchsia
 
 // Package zxwait implements a Zircon port waiter compatible with goroutines.
@@ -17,6 +18,7 @@ import (
 	"sync"
 	"sync/atomic"
 	"syscall/zx"
+	"syscall/zx/internal/context"
 	_ "unsafe" // for go:linkname
 )
 
@@ -38,18 +40,35 @@ func Wait(handle zx.Handle, signals zx.Signals, timeout zx.Time) (zx.Signals, er
 		return observed, nil
 	}
 	sysWaiterOnce.Do(sysWaiterInit)
-	return sysWaiter.Wait(handle, signals)
+	return sysWaiter.Wait(context.Background(), handle, signals)
+}
+
+// WaitContext waits for signals on handle.
+//
+// The goroutine that calls WaitContext is parked until a signal is observed or the
+// handle is closed. No OS thread is tied up while WaitContext is blocked.
+//
+// Semantically it is equivalent to calling the WaitOne method on a zx.Handle.
+// However it is not implemented with zx_object_wait_one, instead it uses
+// zx_object_wait_async and a port to wait for signals.
+func WaitContext(ctx context.Context, handle zx.Handle, signals zx.Signals) (zx.Signals, error) {
+	sysWaiterOnce.Do(sysWaiterInit)
+	return sysWaiter.Wait(ctx, handle, signals)
 }
 
 func WithRetry(fn func() error, handle zx.Handle, ready, closed zx.Signals) error {
+	return WithRetryContext(context.Background(), fn, handle, ready, closed)
+}
+
+func WithRetryContext(ctx context.Context, fn func() error, handle zx.Handle, ready, closed zx.Signals) error {
 	signals := ready | closed
 	for {
 		err := fn()
 		if err, ok := err.(*zx.Error); ok && err.Status == zx.ErrShouldWait {
-			obs, err := Wait(
+			obs, err := WaitContext(
+				ctx,
 				handle,
 				signals,
-				zx.TimensecInfinite,
 			)
 			if err != nil {
 				return err
@@ -85,7 +104,8 @@ type waitingG struct {
 
 	g uintptr
 
-	obs zx.Signals
+	done chan<- struct{}
+	obs  zx.Signals
 }
 
 // A waiter is a zircon port that parks goroutines waiting on signals.
@@ -141,10 +161,14 @@ func (w *waiter) dequeue() {
 			waiting.obs = pkt.Signal().Observed
 		}
 
-		switch g := atomic.SwapUintptr(&waiting.g, 0); g {
-		case 0, preparingG:
-		default:
-			goready(g, 0)
+		if done := waiting.done; done != nil {
+			close(done)
+		} else {
+			switch g := atomic.SwapUintptr(&waiting.g, 0); g {
+			case 0, preparingG:
+			default:
+				goready(g, 0)
+			}
 		}
 	}
 }
@@ -155,10 +179,12 @@ func (w *waiter) close(handle zx.Handle, cb func(zx.Handle) error) error {
 	for waiting := range w.mu.allByHandle[handle] {
 		switch status := zx.Sys_port_cancel(zx.Handle(w.port), handle, waiting.key); status {
 		case zx.ErrOk:
-			if err := w.port.Queue(&zx.Packet{Hdr: zx.PacketHeader{
-				Key:  waiting.key,
-				Type: zx.PortPacketTypeUser,
-			}}); err != nil {
+			if err := w.port.Queue(&zx.Packet{
+				Hdr: zx.PacketHeader{
+					Key:  waiting.key,
+					Type: zx.PortPacketTypeUser,
+				},
+			}); err != nil {
 				return err
 			}
 		case zx.ErrNotFound:
@@ -173,7 +199,7 @@ func (w *waiter) close(handle zx.Handle, cb func(zx.Handle) error) error {
 // Wait waits for signals on handle.
 //
 // See the package function Wait for more commentary.
-func (w *waiter) Wait(handle zx.Handle, signals zx.Signals) (zx.Signals, error) {
+func (w *waiter) Wait(ctx context.Context, handle zx.Handle, signals zx.Signals) (zx.Signals, error) {
 	var waiting *waitingG
 
 	w.mu.Lock()
@@ -191,6 +217,32 @@ func (w *waiter) Wait(handle zx.Handle, signals zx.Signals) (zx.Signals, error) 
 	if !ok {
 		m = make(map[*waitingG]struct{})
 		w.mu.allByHandle[handle] = m
+	}
+	var wait func() (zx.Signals, error)
+	if done := ctx.Done(); done != nil {
+		ch := make(chan struct{})
+		waiting.done = ch
+		wait = func() (zx.Signals, error) {
+			select {
+			case <-ch:
+				// Wait complete.
+				return waiting.obs, nil
+			case <-done:
+				// Context canceled.
+				switch status := zx.Sys_port_cancel(zx.Handle(w.port), handle, waiting.key); status {
+				case zx.ErrOk:
+					return 0, ctx.Err()
+				case zx.ErrNotFound:
+					// We lost the race.
+					<-ch
+					return waiting.obs, nil
+				default:
+					return 0, &zx.Error{Status: status, Text: "zx.Port.Cancel"}
+				}
+			}
+		}
+	} else {
+		waiting.done = nil
 	}
 	m[waiting] = struct{}{}
 	// waiting must be fully initialized before a wakeup in dequeue is possible -
@@ -210,6 +262,10 @@ func (w *waiter) Wait(handle zx.Handle, signals zx.Signals) (zx.Signals, error) 
 
 	if err != nil {
 		return 0, err
+	}
+
+	if wait != nil {
+		return wait()
 	}
 
 	const waitReasonIOWait = 2
