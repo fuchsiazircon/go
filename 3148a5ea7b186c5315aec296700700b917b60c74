@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a96ad1d1_fcdc877c",
+        "filename": "regen-fidl",
+        "patchSetId": 14
+      },
+      "lineNbr": 122,
+      "author": {
+        "id": 45797
+      },
+      "writtenOn": "2021-07-12T23:46:18Z",
+      "side": 0,
+      "message": "Why are these removed?",
+      "range": {
+        "startLine": 121,
+        "startChar": 0,
+        "endLine": 122,
+        "endChar": 42
+      },
+      "revId": "3148a5ea7b186c5315aec296700700b917b60c74",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    }
+  ]
+}

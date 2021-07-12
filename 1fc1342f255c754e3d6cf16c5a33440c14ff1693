@@ -1,0 +1,96 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3a5f1596_1ee22c7a",
+        "filename": "src/syscall/zx/fidl/encoding_new.go",
+        "patchSetId": 14
+      },
+      "lineNbr": 1260,
+      "author": {
+        "id": 45797
+      },
+      "writtenOn": "2021-07-12T23:46:18Z",
+      "side": 1,
+      "message": "From the efficient envelope RFC:\n\n\u003e Presence is represented by a non-zero value in either the size or handle_count field.\n\nSo I think this should be h.byteCount !\u003d 0 || h.handleCount !\u003d 0",
+      "range": {
+        "startLine": 1260,
+        "startChar": 8,
+        "endLine": 1260,
+        "endChar": 24
+      },
+      "revId": "1fc1342f255c754e3d6cf16c5a33440c14ff1693",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1a1ee62b_7ffc1f57",
+        "filename": "src/syscall/zx/fidl/encoding_new.go",
+        "patchSetId": 14
+      },
+      "lineNbr": 1338,
+      "author": {
+        "id": 45797
+      },
+      "writtenOn": "2021-07-12T23:46:18Z",
+      "side": 1,
+      "message": "in.buffer[offset:offset+4] ?\n\nLogically we\u0027re just grabbing 4 bytes here, not decoding integers. E.g. if for some reason we encoded uint8s with an offset, this would lead to subtracting the offset twice when inlined in an envelope.",
+      "range": {
+        "startLine": 1333,
+        "startChar": 15,
+        "endLine": 1338,
+        "endChar": 6
+      },
+      "revId": "1fc1342f255c754e3d6cf16c5a33440c14ff1693",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f8da67f8_aed75855",
+        "filename": "src/syscall/zx/fidl/encoding_new.go",
+        "patchSetId": 14
+      },
+      "lineNbr": 1359,
+      "author": {
+        "id": 45797
+      },
+      "writtenOn": "2021-07-12T23:46:18Z",
+      "side": 1,
+      "message": "Or h.byteCount%8 !\u003d 0, from the efficient envelope RFC:\n\n\u003e The byte size field MUST be validated to be a multiple of 8.\n\nShould check that in the v2 branch as well.",
+      "range": {
+        "startLine": 1359,
+        "startChar": 6,
+        "endLine": 1359,
+        "endChar": 22
+      },
+      "revId": "1fc1342f255c754e3d6cf16c5a33440c14ff1693",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6995d639_63d3c575",
+        "filename": "src/syscall/zx/fidl/encoding_new.go",
+        "patchSetId": 14
+      },
+      "lineNbr": 1418,
+      "author": {
+        "id": 45797
+      },
+      "writtenOn": "2021-07-12T23:46:18Z",
+      "side": 1,
+      "message": "I think we should validate it\u0027s 0 or 1. Otherwise we lose canonical encoding (storing any positive count gets decoded the same).",
+      "range": {
+        "startLine": 1418,
+        "startChar": 5,
+        "endLine": 1418,
+        "endChar": 28
+      },
+      "revId": "1fc1342f255c754e3d6cf16c5a33440c14ff1693",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    }
+  ]
+}
