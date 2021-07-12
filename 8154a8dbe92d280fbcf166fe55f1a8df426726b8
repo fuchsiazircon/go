@@ -16,6 +16,24 @@
       "message": "cb used to be called with the lock held before, it isn\u0027t anymore.\n\nDoes that make a difference?\nWhy was that even a callback for that matter? Was being under lock necessary for correctness there?\n\nAlso, if the lock wasn\u0027t required, why have the callback what\u0027s the form buying us?\n\nEDIT: yeah sounds like it was a thing https://fuchsia-review.googlesource.com/c/third_party/go/+/384658",
       "revId": "8154a8dbe92d280fbcf166fe55f1a8df426726b8",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "fa92dce4_ac5d4d43",
+        "filename": "src/syscall/zx/zxwait/zxwait.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 182,
+      "author": {
+        "id": 30935
+      },
+      "writtenOn": "2021-07-12T21:13:46Z",
+      "side": 1,
+      "message": "Good catch, done.",
+      "parentUuid": "57337b72_135b3bed",
+      "revId": "8154a8dbe92d280fbcf166fe55f1a8df426726b8",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
     }
   ]
 }
