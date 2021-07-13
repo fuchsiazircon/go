@@ -27,6 +27,7 @@ package os
 import "C"
 
 import (
+	"context"
 	"errors"
 	"syscall"
 	"syscall/zx"
@@ -184,7 +185,7 @@ func (p *Process) kill() error {
 
 func (p *Process) wait() (*ProcessState, error) {
 	procHandle := zx.Handle(p.handle)
-	if _, err := zxwait.Wait(procHandle, zx.SignalTaskTerminated, zx.TimensecInfinite); err != nil {
+	if _, err := zxwait.WaitContext(context.Background(), procHandle, zx.SignalTaskTerminated); err != nil {
 		return nil, err
 	}
 	procInfo := C.zx_info_process_t{}

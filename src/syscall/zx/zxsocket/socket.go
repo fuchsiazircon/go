@@ -267,7 +267,7 @@ func closeSocket(client socket.BaseSocketWithCtx, channel *zx.Channel, handle *z
 		}
 		return nil
 	}()
-	_, err.channel.wait = zxwait.Wait(*channel.Handle(), zx.SignalChannelPeerClosed, zx.TimensecInfinite)
+	_, err.channel.wait = zxwait.WaitContext(context.Background(), *channel.Handle(), zx.SignalChannelPeerClosed)
 	err.channel.close = channel.Close()
 	err.handleClose = handle.Close()
 	if err.fidl == nil && err.channel.wait == nil && err.channel.close == nil && err.handleClose == nil {
@@ -326,7 +326,7 @@ func (s *DatagramSocket) recvMsg(dataLen uint32) (net.SocketAddress, []byte, err
 				return net.SocketAddress{}, nil, err
 			}
 
-			obs, err := zxwait.Wait(s.event, SignalDatagramIncoming|SignalDatagramShutdownRead|zx.SignalEpairPeerClosed, zx.TimensecInfinite)
+			obs, err := zxwait.WaitContext(context.Background(), s.event, SignalDatagramIncoming|SignalDatagramShutdownRead|zx.SignalEpairPeerClosed)
 			if err != nil {
 				return net.SocketAddress{}, nil, err
 			}
@@ -526,8 +526,8 @@ func (s *StreamSocket) Listen(backlog int16) error {
 
 // Wait waits on the receiver's socket handle until any of the provided signals
 // are asserted, or until the timeout elapses.
-func (s *StreamSocket) Wait(signals zx.Signals, timeout zx.Time) (zx.Signals, error) {
-	return zxwait.Wait(*s.socket.Handle(), signals, timeout)
+func (s *StreamSocket) Wait(ctx context.Context, signals zx.Signals) (zx.Signals, error) {
+	return zxwait.WaitContext(ctx, *s.socket.Handle(), signals)
 }
 
 // Close implements fdio.FDIO.
@@ -550,7 +550,7 @@ func (s *StreamSocket) Read(data []byte) (int, error) {
 				case zx.ErrPeerClosed:
 					return 0, io.EOF
 				case zx.ErrShouldWait:
-					obs, err := s.Wait(zx.SignalSocketReadable|zx.SignalSocketPeerClosed, zx.TimensecInfinite)
+					obs, err := s.Wait(context.Background(), zx.SignalSocketReadable|zx.SignalSocketPeerClosed)
 					if err != nil {
 						if err, ok := err.(*zx.Error); ok {
 							switch err.Status {
@@ -584,7 +584,7 @@ func (s *StreamSocket) Write(data []byte) (int, error) {
 			if err, ok := err.(*zx.Error); ok {
 				switch err.Status {
 				case zx.ErrShouldWait:
-					obs, err := s.Wait(zx.SignalSocketWritable|zx.SignalSocketPeerClosed|zx.SignalSocketWriteDisabled, zx.TimensecInfinite)
+					obs, err := s.Wait(context.Background(), zx.SignalSocketWritable|zx.SignalSocketPeerClosed|zx.SignalSocketWriteDisabled)
 					if err != nil {
 						return total, err
 					}
