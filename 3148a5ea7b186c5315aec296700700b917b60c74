@@ -22,6 +22,30 @@
       },
       "revId": "3148a5ea7b186c5315aec296700700b917b60c74",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7fc24b27_e0b51373",
+        "filename": "regen-fidl",
+        "patchSetId": 14
+      },
+      "lineNbr": 122,
+      "author": {
+        "id": 5100
+      },
+      "writtenOn": "2021-07-13T12:54:49Z",
+      "side": 0,
+      "message": "The command fails when they are present (an error due to unused file)",
+      "parentUuid": "a96ad1d1_fcdc877c",
+      "range": {
+        "startLine": 121,
+        "startChar": 0,
+        "endLine": 122,
+        "endChar": 42
+      },
+      "revId": "3148a5ea7b186c5315aec296700700b917b60c74",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
     }
   ]
 }

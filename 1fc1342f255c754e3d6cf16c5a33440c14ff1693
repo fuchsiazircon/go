@@ -24,6 +24,30 @@
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "da5f7c5e_866963a1",
+        "filename": "src/syscall/zx/fidl/encoding_new.go",
+        "patchSetId": 14
+      },
+      "lineNbr": 1260,
+      "author": {
+        "id": 5100
+      },
+      "writtenOn": "2021-07-13T12:54:49Z",
+      "side": 1,
+      "message": "Done, but handles without bytes doesn\u0027t actually make sense",
+      "parentUuid": "3a5f1596_1ee22c7a",
+      "range": {
+        "startLine": 1260,
+        "startChar": 8,
+        "endLine": 1260,
+        "endChar": 24
+      },
+      "revId": "1fc1342f255c754e3d6cf16c5a33440c14ff1693",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "1a1ee62b_7ffc1f57",
@@ -47,6 +71,30 @@
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "e7fa348f_cdbbfeae",
+        "filename": "src/syscall/zx/fidl/encoding_new.go",
+        "patchSetId": 14
+      },
+      "lineNbr": 1338,
+      "author": {
+        "id": 5100
+      },
+      "writtenOn": "2021-07-13T12:54:49Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1a1ee62b_7ffc1f57",
+      "range": {
+        "startLine": 1333,
+        "startChar": 15,
+        "endLine": 1338,
+        "endChar": 6
+      },
+      "revId": "1fc1342f255c754e3d6cf16c5a33440c14ff1693",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "f8da67f8_aed75855",
@@ -60,6 +108,30 @@
       "writtenOn": "2021-07-12T23:46:18Z",
       "side": 1,
       "message": "Or h.byteCount%8 !\u003d 0, from the efficient envelope RFC:\n\n\u003e The byte size field MUST be validated to be a multiple of 8.\n\nShould check that in the v2 branch as well.",
+      "range": {
+        "startLine": 1359,
+        "startChar": 6,
+        "endLine": 1359,
+        "endChar": 22
+      },
+      "revId": "1fc1342f255c754e3d6cf16c5a33440c14ff1693",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d0b28785_856a1ce4",
+        "filename": "src/syscall/zx/fidl/encoding_new.go",
+        "patchSetId": 14
+      },
+      "lineNbr": 1359,
+      "author": {
+        "id": 5100
+      },
+      "writtenOn": "2021-07-13T12:54:49Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f8da67f8_aed75855",
       "range": {
         "startLine": 1359,
         "startChar": 6,
