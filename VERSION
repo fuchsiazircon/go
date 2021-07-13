@@ -1,1 +1,5 @@
+<<<<<<< HEAD   (6c3729 Use WaitContext everywhere)
 go1.17beta1
+=======
+go1.17rc1
+>>>>>>> BRANCH (ddfd72 [release-branch.go1.17] go1.17rc1)
