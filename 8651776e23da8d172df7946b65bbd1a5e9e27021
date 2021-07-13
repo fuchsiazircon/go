@@ -18,6 +18,24 @@
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "f44bb7f7_eb86c8e5",
+        "filename": "src/syscall/zx/zxwait/zxwait.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 182,
+      "author": {
+        "id": 30935
+      },
+      "writtenOn": "2021-07-13T00:10:37Z",
+      "side": 1,
+      "message": "Reverted this bit.",
+      "parentUuid": "663efb03_a3b999b3",
+      "revId": "8651776e23da8d172df7946b65bbd1a5e9e27021",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "6f4ace47_7e2adfd3",
@@ -35,6 +53,24 @@
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "02fb6d26_e081d85b",
+        "filename": "src/syscall/zx/zxwait/zxwait.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 258,
+      "author": {
+        "id": 30935
+      },
+      "writtenOn": "2021-07-13T00:10:37Z",
+      "side": 1,
+      "message": "How\u0027s this?",
+      "parentUuid": "6f4ace47_7e2adfd3",
+      "revId": "8651776e23da8d172df7946b65bbd1a5e9e27021",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "826b93f2_2f46b72a",
@@ -48,6 +84,30 @@
       "writtenOn": "2021-07-12T21:29:32Z",
       "side": 1,
       "message": "do we want to make this contract a bit more explicit with a constant? My understanding is this value has to match what is on line 277",
+      "range": {
+        "startLine": 262,
+        "startChar": 31,
+        "endLine": 262,
+        "endChar": 45
+      },
+      "revId": "8651776e23da8d172df7946b65bbd1a5e9e27021",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "21678c1e_ad35ab62",
+        "filename": "src/syscall/zx/zxwait/zxwait.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 262,
+      "author": {
+        "id": 30935
+      },
+      "writtenOn": "2021-07-13T00:10:37Z",
+      "side": 1,
+      "message": "Gone now.",
+      "parentUuid": "826b93f2_2f46b72a",
       "range": {
         "startLine": 262,
         "startChar": 31,
