@@ -2,7 +2,10 @@
 // Use of this source code is governed by a BSD-style
 // license that can be found in the LICENSE file.
 
-//+build fuchsia
+// `go mod` ignores file names for the purpose of resolving
+// dependencies, and zxsocket doesn't build on not-Fuchsia.
+//go:build fuchsia
+// +build fuchsia
 
 package net
 
@@ -166,7 +169,7 @@ func dialFuchsia(_ context.Context, netName string, laddr, raddr sockaddr) (*net
 		for i := 0; i < 2; i++ {
 			err = fd.sock.Connect(addr)
 			if sock, ok := fd.sock.(*zxsocket.StreamSocket); ok && err == syscall.EINPROGRESS {
-				obs, err := sock.Wait(zxsocket.SignalStreamConnected|zx.SignalSocketPeerClosed, zx.TimensecInfinite)
+				obs, err := sock.Wait(context.Background(), zxsocket.SignalStreamConnected|zx.SignalSocketPeerClosed)
 				if err != nil {
 					return nil, err
 				}

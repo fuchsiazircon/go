@@ -4,12 +4,14 @@
 
 // Go's distribution tools attempt to compile everything; this file
 // depends on zxwait, which doesn't compile in not-Fuchsia.
+//go:build fuchsia
 // +build fuchsia
 
 package fdio
 
 import (
 	"syscall/zx"
+	"syscall/zx/internal/context"
 	"syscall/zx/io"
 	"syscall/zx/zxwait"
 )
@@ -30,8 +32,8 @@ func NewPipe(s zx.Socket) *Pipe {
 	return &Pipe{s}
 }
 
-func (f *Pipe) Wait(signals zx.Signals, timeout zx.Time) (observed zx.Signals, err error) {
-	return zxwait.Wait(zx.Handle(f.s), signals, timeout)
+func (f *Pipe) Wait(ctx context.Context, signals zx.Signals) (observed zx.Signals, err error) {
+	return zxwait.WaitContext(ctx, zx.Handle(f.s), signals)
 }
 
 func (f *Pipe) Handles() []zx.Handle {
@@ -75,7 +77,7 @@ func (f *Pipe) Read(data []byte) (int, error) {
 				case zx.ErrPeerClosed:
 					return 0, zx.EOF
 				case zx.ErrShouldWait:
-					pending, err := f.Wait(zx.SignalSocketReadable|zx.SignalSocketPeerClosed, zx.TimensecInfinite)
+					pending, err := f.Wait(context.Background(), zx.SignalSocketReadable|zx.SignalSocketPeerClosed)
 					if err != nil {
 						return 0, err
 					}
@@ -108,7 +110,7 @@ func (f *Pipe) Write(data []byte) (int, error) {
 				case zx.ErrPeerClosed:
 					return 0, zx.EPIPE
 				case zx.ErrShouldWait:
-					pending, err := f.Wait(zx.SignalSocketWritable|zx.SignalSocketPeerClosed, zx.TimensecInfinite)
+					pending, err := f.Wait(context.Background(), zx.SignalSocketWritable|zx.SignalSocketPeerClosed)
 					if err != nil {
 						return 0, err
 					}
