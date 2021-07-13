@@ -22,34 +22,10 @@ import (
 	_ "unsafe" // for go:linkname
 )
 
-// Wait waits for signals on handle.
-//
-// The goroutine that calls Wait is parked until a signal is observed or the
-// handle is closed. No OS thread is tied up while Wait is blocked.
-//
-// Semantically it is equivalent to calling the WaitOne method on a zx.Handle.
-// However it is not implemented with zx_object_wait_one, instead it uses
-// zx_object_wait_async and a port to wait for signals.
-func Wait(handle zx.Handle, signals zx.Signals, timeout zx.Time) (zx.Signals, error) {
-	// TODO: support finite timeouts.
-	if timeout != zx.TimensecInfinite {
-		var observed zx.Signals
-		if status := zx.Sys_object_wait_one(handle, signals, timeout, &observed); status != zx.ErrOk {
-			return observed, &zx.Error{Status: status, Text: "zxwait.Wait"}
-		}
-		return observed, nil
-	}
-	return WaitContext(context.Background(), handle, signals)
-}
-
 // WaitContext waits for signals on handle.
 func WaitContext(ctx context.Context, handle zx.Handle, signals zx.Signals) (zx.Signals, error) {
 	sysWaiterOnce.Do(sysWaiterInit)
 	return sysWaiter.Wait(ctx, handle, signals)
-}
-
-func WithRetry(fn func() error, handle zx.Handle, ready, closed zx.Signals) error {
-	return WithRetryContext(context.Background(), fn, handle, ready, closed)
 }
 
 func WithRetryContext(ctx context.Context, fn func() error, handle zx.Handle, ready, closed zx.Signals) error {
