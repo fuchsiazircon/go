@@ -48,6 +48,30 @@
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "de87db0b_d829123f",
+        "filename": "src/syscall/zx/fidl/encoding_new.go",
+        "patchSetId": 14
+      },
+      "lineNbr": 1260,
+      "author": {
+        "id": 45797
+      },
+      "writtenOn": "2021-07-13T17:24:36Z",
+      "side": 1,
+      "message": "You could also change the RFC to define presence only in terms of byteCount, as I mentioned here:\n\nhttps://fuchsia-review.googlesource.com/c/fuchsia/+/545861/7/docs/contribute/governance/rfcs/0032_efficient_envelopes.md#47\n\nBut then you\u0027d still need to validate that handleCount is zero anyway.",
+      "parentUuid": "da5f7c5e_866963a1",
+      "range": {
+        "startLine": 1260,
+        "startChar": 8,
+        "endLine": 1260,
+        "endChar": 24
+      },
+      "revId": "1fc1342f255c754e3d6cf16c5a33440c14ff1693",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "1a1ee62b_7ffc1f57",
@@ -132,6 +156,30 @@
       "side": 1,
       "message": "Done",
       "parentUuid": "f8da67f8_aed75855",
+      "range": {
+        "startLine": 1359,
+        "startChar": 6,
+        "endLine": 1359,
+        "endChar": 22
+      },
+      "revId": "1fc1342f255c754e3d6cf16c5a33440c14ff1693",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "345d08aa_560a61ca",
+        "filename": "src/syscall/zx/fidl/encoding_new.go",
+        "patchSetId": 14
+      },
+      "lineNbr": 1359,
+      "author": {
+        "id": 45797
+      },
+      "writtenOn": "2021-07-13T17:24:36Z",
+      "side": 1,
+      "message": "Can you check it in the v2 branch too? Or do it at the bottom for both before returning.",
+      "parentUuid": "d0b28785_856a1ce4",
       "range": {
         "startLine": 1359,
         "startChar": 6,
