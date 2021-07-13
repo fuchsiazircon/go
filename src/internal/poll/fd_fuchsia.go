@@ -4,11 +4,13 @@
 
 // `go mod` ignores file names for the purpose of resolving
 // dependencies, and zxsocket doesn't build on not-Fuchsia.
+//go:build fuchsia
 // +build fuchsia
 
 package poll
 
 import (
+	"context"
 	"io"
 	"sync/atomic"
 	"syscall"
@@ -229,7 +231,7 @@ func (fd *FD) Accept() (zxsocket.Socket, net.SocketAddress, error) {
 		}
 
 		// TODO: non-blocking support, pass this to the poller
-		obs, err := s.Wait(zxsocket.SignalStreamIncoming|zx.SignalSocketPeerClosed, zx.TimensecInfinite)
+		obs, err := s.Wait(context.Background(), zxsocket.SignalStreamIncoming|zx.SignalSocketPeerClosed)
 		if err != nil {
 			if err, ok := err.(*zx.Error); ok {
 				switch err.Status {
