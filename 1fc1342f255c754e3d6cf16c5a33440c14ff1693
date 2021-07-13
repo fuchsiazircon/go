@@ -163,6 +163,30 @@
       },
       "revId": "1fc1342f255c754e3d6cf16c5a33440c14ff1693",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "613e6b18_b1179bde",
+        "filename": "src/syscall/zx/fidl/encoding_new.go",
+        "patchSetId": 14
+      },
+      "lineNbr": 1418,
+      "author": {
+        "id": 5100
+      },
+      "writtenOn": "2021-07-13T12:54:57Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "6995d639_63d3c575",
+      "range": {
+        "startLine": 1418,
+        "startChar": 5,
+        "endLine": 1418,
+        "endChar": 28
+      },
+      "revId": "1fc1342f255c754e3d6cf16c5a33440c14ff1693",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
     }
   ]
 }
