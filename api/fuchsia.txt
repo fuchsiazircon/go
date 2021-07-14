@@ -240,6 +240,8 @@ pkg syscall/zx, const RightManageJob = 65536
 pkg syscall/zx, const RightManageJob Rights
 pkg syscall/zx, const RightManageProcess = 131072
 pkg syscall/zx, const RightManageProcess Rights
+pkg syscall/zx, const RightManageSocket = 1048576
+pkg syscall/zx, const RightManageSocket Rights
 pkg syscall/zx, const RightManageThread = 262144
 pkg syscall/zx, const RightManageThread Rights
 pkg syscall/zx, const RightMap = 32
@@ -400,6 +402,10 @@ pkg syscall/zx, const SignalUserAll = 240
 pkg syscall/zx, const SignalUserAll Signals
 pkg syscall/zx, const SocketDatagram = 1
 pkg syscall/zx, const SocketDatagram ideal-int
+pkg syscall/zx, const SocketDispositionWriteDisabled = 1
+pkg syscall/zx, const SocketDispositionWriteDisabled ideal-int
+pkg syscall/zx, const SocketDispositionWriteEnabled = 2
+pkg syscall/zx, const SocketDispositionWriteEnabled ideal-int
 pkg syscall/zx, const SocketPeek = 8
 pkg syscall/zx, const SocketPeek ideal-int
 pkg syscall/zx, const SocketShutdownRead = 2
