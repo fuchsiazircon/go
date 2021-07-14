@@ -52,6 +52,24 @@
       "parentUuid": "05acfce3_b04b1f14",
       "revId": "2a030a27ec69b6cfc2402df447ef5bf2664a5208",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4ad085f3_7564fc46",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 30935
+      },
+      "writtenOn": "2021-07-14T15:51:10Z",
+      "side": 1,
+      "message": "So the only reason we do that in fdio is to test that the old ABI still works, right?\n\nWhy can\u0027t you just call the system call directly in that path in fdio? That code is not live in \"production\", so it\u0027s fine to leave that there until we\u0027re ready to remove the syscall altogether.",
+      "parentUuid": "6d2fb1d8_5476f910",
+      "revId": "2a030a27ec69b6cfc2402df447ef5bf2664a5208",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
     }
   ]
 }
