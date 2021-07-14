@@ -16,6 +16,24 @@
       "message": "We need this to be submitted before https://fxrev.dev/541361 can get in, otherwise the sockets that netstack return with `Describe` can\u0027t use \"set_disposition\" (and that stops us from replacing shutdown in that same change).\n\nHowever this is a bit dirty, because that constant does not exist *yet*. What I can do is simply add the constant in zircon/system/public/zircon/rights.h in a separate commit (but without actually using it yet). I\u0027ll do that tomorrow.",
       "revId": "2a030a27ec69b6cfc2402df447ef5bf2664a5208",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "05acfce3_b04b1f14",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 30935
+      },
+      "writtenOn": "2021-07-14T10:11:15Z",
+      "side": 1,
+      "message": "I\u0027m missing something - the goal is not to allow clients of netstack to change socket dispositive - that\u0027s why we moved shutdown to FIDL, right?",
+      "parentUuid": "1d9aadce_aef4ea6a",
+      "revId": "2a030a27ec69b6cfc2402df447ef5bf2664a5208",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
     }
   ]
 }
