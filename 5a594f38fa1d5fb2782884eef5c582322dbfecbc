@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "707b474f_e5e2547d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 9416
+      },
+      "writtenOn": "2021-07-14T13:22:23Z",
+      "side": 1,
+      "message": "hi, LUCI CQ maintainer here.\n\nYour #2 patchset is so unusual that it hit a codepath we didn\u0027t test for 😊\nI may need ~1-2 hours to fix CQ to process this CL, here is the tracking bug: https://crbug.com/1229177\n\nSince you apparently really need to use merge commit, the only alternative I can propose is just submitting it by hand, bypassing CQ.",
+      "revId": "5a594f38fa1d5fb2782884eef5c582322dbfecbc",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    }
+  ]
+}
