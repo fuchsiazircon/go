@@ -420,6 +420,7 @@ const (
 	RightManageProcess
 	RightManageThread
 	RightApplyPolicy
+	RightManageSocket
 	RightSameRights = Rights(1 << 31)
 	RightNone       = Rights(0)
 )
