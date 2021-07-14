@@ -70,6 +70,24 @@
       "parentUuid": "6d2fb1d8_5476f910",
       "revId": "2a030a27ec69b6cfc2402df447ef5bf2664a5208",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f1fb9d77_065a6d7e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 51914
+      },
+      "writtenOn": "2021-07-14T16:19:33Z",
+      "side": 1,
+      "message": "That\u0027s right. Sounds good will do. I\u0027m abandoning this CL.",
+      "parentUuid": "4ad085f3_7564fc46",
+      "revId": "2a030a27ec69b6cfc2402df447ef5bf2664a5208",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
     }
   ]
 }
