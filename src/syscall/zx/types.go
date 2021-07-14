@@ -500,8 +500,8 @@ const (
 )
 
 const (
-	HandleOpMove      HandleOp = iota // 0
-	HandleOpDuplicate                 // 1
+	HandleOpMove      HandleOp = iota // ZX_HANDLE_OP_MOVE
+	HandleOpDuplicate                 // ZX_HANDLE_OP_DUPLICATE
 )
 
 // Options for socket_create
@@ -516,10 +516,19 @@ const (
 )
 
 // Options for socket_shutdown
+//
+// TODO(https://fxbug.dev/78128): Remove after ABI transition.
 const (
 	_                   = iota // 0
-	SocketShutdownWrite        // 1
-	SocketShutdownRead         // 2
+	SocketShutdownWrite        // ZX_SOCKET_SHUTDOWN_WRITE
+	SocketShutdownRead         // ZX_SOCKET_SHUTDOWN_READ
+)
+
+// Options for socket_set_disposition
+const (
+	_                              = iota // 0
+	SocketDispositionWriteDisabled        // ZX_SOCKET_DISPOSITION_WRITE_DISABLED
+	SocketDispositionWriteEnabled         // ZX_SOCKET_DISPOSITION_WRITE_ENABLED
 )
 
 const (
