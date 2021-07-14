@@ -75,7 +75,6 @@ func TestAllDependencies(t *testing.T) {
 			cmd.Stderr = new(strings.Builder)
 			out, err := cmd.Output()
 			if err != nil {
-				t.Skip("TODO(https://github.com/golang/go/issues/46695): this test fails on ROFS")
 				t.Fatalf("%s: %v\n%s", strings.Join(cmd.Args, " "), err, cmd.Stderr)
 			}
 			if strings.TrimSpace(string(out)) != m.Path {
