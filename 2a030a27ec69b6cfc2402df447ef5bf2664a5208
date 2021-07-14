@@ -34,6 +34,24 @@
       "parentUuid": "1d9aadce_aef4ea6a",
       "revId": "2a030a27ec69b6cfc2402df447ef5bf2664a5208",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6d2fb1d8_5476f910",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 51914
+      },
+      "writtenOn": "2021-07-14T15:37:58Z",
+      "side": 1,
+      "message": "Right... I was trying to do this because in fdio, we still use `zx_socket_shutdown()` when an environment variable is set. That\u0027s how I caught the problem in the first place: I couldn\u0027t replace zx_socket_shutdown because fdio couldn\u0027t use zx_socket_set_disposition.",
+      "parentUuid": "05acfce3_b04b1f14",
+      "revId": "2a030a27ec69b6cfc2402df447ef5bf2664a5208",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
     }
   ]
 }
