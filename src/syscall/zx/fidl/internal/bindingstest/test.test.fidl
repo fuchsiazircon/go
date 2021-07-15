@@ -369,7 +369,7 @@ enum TestUcharEnum : uint8 {
 
 // TODO(pascallouis): Move to GIDL
 struct TestUcharEnumVec {
-    vector<TestUcharEnum:10> values;
+    vector<TestUcharEnum>:10 values;
 };
 
 resource struct HandleRightsSubtypeTestStruct {
