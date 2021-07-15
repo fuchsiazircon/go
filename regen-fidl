@@ -42,7 +42,7 @@ function generate_file {
   copyright_line=$(grep -E "^// Copyright [0-9]+" "${out_file}" || \
     echo "// Copyright $(date +%Y) The Fuchsia Authors. All rights reserved.")
   "${FUCHSIA_BUILD_DIR}"/$FIDLC \
-    --experimental old_syntax_only \
+    --experimental allow_new_syntax \
     --json "${ir_file}" \
     "$@" \
     --files "${source_dir}"/*.fidl
