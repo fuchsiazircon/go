@@ -782,7 +782,7 @@ func (msg *UpdatePolicy) Marshaler() _bindings.Marshaler {
 
 type TestUcharEnumVec struct {
 	_      struct{}        `fidl:"s" fidl_size_v1:"16" fidl_alignment_v1:"8" fidl_size_v2:"16" fidl_alignment_v2:"8"`
-	Values []TestUcharEnum `fidl_offset_v1:"0" fidl_offset_v2:"0" fidl_bounds:""`
+	Values []TestUcharEnum `fidl_offset_v1:"0" fidl_offset_v2:"0" fidl_bounds:"10"`
 }
 
 var _mTestUcharEnumVec = _bindings.CreateLazyMarshaler(TestUcharEnumVec{})
