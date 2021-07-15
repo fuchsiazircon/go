@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "187c184e_1626316a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 46415
+      },
+      "writtenOn": "2021-07-15T23:42:49Z",
+      "side": 1,
+      "message": "Bruno as a reviewer because you were the original author of the line in question, to ensure that I\u0027ve \"interpreted\" it properly.",
+      "revId": "08bf25c09a92f46e4f2e44434ee98b9f8434b910",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    }
+  ]
+}
