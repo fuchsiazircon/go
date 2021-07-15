@@ -1,391 +1,397 @@
 // Copyright 2018 The Go Authors. All rights reserved.
 // Use of this source code is governed by a BSD-style
 // license that can be found in the LICENSE file.
-
-deprecated_syntax;
 library bindingstest;
 
 using zx;
 
-struct TestSimple {
-    int64 x;
+type TestSimple = struct {
+    x int64;
 };
 
-struct TestSimpleBool {
-    bool x;
+type TestSimpleBool = struct {
+    x bool;
 };
 
-struct TestAlignment1 {
-    int8 x;
-    int8 y;
-    uint32 z;
+type TestAlignment1 = struct {
+    x int8;
+    y int8;
+    z uint32;
 };
 
-struct TestAlignment2 {
-    uint32 a;
-    uint32 b;
-    int8 c;
-    int8 d;
-    int8 e;
-    uint8 f;
-    uint32 g;
-    uint16 h;
-    uint16 i;
+type TestAlignment2 = struct {
+    a uint32;
+    b uint32;
+    c int8;
+    d int8;
+    e int8;
+    f uint8;
+    g uint32;
+    h uint16;
+    i uint16;
 };
 
-struct TestFloat1 {
-    float32 a;
+type TestFloat1 = struct {
+    a float32;
 };
 
-struct TestFloat2 {
-    float64 a;
+type TestFloat2 = struct {
+    a float64;
 };
 
-struct TestFloat3 {
-    float32 a;
-    float64 b;
-    uint64 c;
-    float32 d;
+type TestFloat3 = struct {
+    a float32;
+    b float64;
+    c uint64;
+    d float32;
 };
 
-struct TestArray1 {
-    array<int8>:5 a;
+type TestArray1 = struct {
+    a array<int8, 5>;
 };
 
-struct TestArray2 {
-    float64 a;
-    array<float32>:1 b;
+type TestArray2 = struct {
+    a float64;
+    b array<float32, 1>;
 };
 
-struct TestArray3 {
-    int32 a;
-    array<uint16>:3 b;
-    uint64 c;
+type TestArray3 = struct {
+    a int32;
+    b array<uint16, 3>;
+    c uint64;
 };
 
-struct TestArray4 {
-    array<bool>:9 a;
+type TestArray4 = struct {
+    a array<bool, 9>;
 };
 
-struct TestString1 {
-    string a;
-    string? b;
+type TestString1 = struct {
+    a string;
+    b string:optional;
 };
 
-struct TestString2 {
-    array<string>:2 a;
+type TestString2 = struct {
+    a array<string, 2>;
 };
 
-struct TestString3 {
-    array<string:4>:2 a;
-    array<string:4?>:2 b;
+type TestString3 = struct {
+    a array<string:4, 2>;
+    b array<string:<4, optional>, 2>;
 };
 
-struct TestStringWithBound {
-    string:8 a;
+type TestStringWithBound = struct {
+    a string:8;
 };
 
-struct TestOptStringWithBound {
-    string:8? a;
+type TestOptStringWithBound = struct {
+    a string:<8, optional>;
 };
 
-struct TestVector1 {
-    vector<int8> a;
-    vector<int16>? b;
-    vector<int32>:2 c;
-    vector<int64>:2? d;
+type TestVector1 = struct {
+    a vector<int8>;
+    b vector<int16>:optional;
+    c vector<int32>:2;
+    d vector<int64>:<2, optional>;
 };
 
-struct TestVector2 {
-    array<vector<int8>>:2 a;
-    vector<vector<int8>>:2 b;
-    vector<vector<string:5>:2?>:2 c;
+type TestVector2 = struct {
+    a array<vector<int8>, 2>;
+    b vector<vector<int8>>:2;
+    c vector<vector<string:5>:<2, optional>>:2;
 };
 
-struct TestStruct1 {
-    TestSimple a;
-    TestSimple? b;
+type TestStruct1 = struct {
+    a TestSimple;
+    b box<TestSimple>;
 };
 
-struct TestStruct2 {
-    TestArray1 a;
-    TestFloat1 b;
-    TestVector1 c;
-    TestString1? d;
+type TestStruct2 = struct {
+    a TestArray1;
+    b TestFloat1;
+    c TestVector1;
+    d box<TestString1>;
 };
 
-struct EmptyStruct {
+type EmptyStruct = struct {};
+
+type TestRecursiveStruct = struct {
+    s box<TestRecursiveStruct>;
 };
 
-struct TestRecursiveStruct {
-  TestRecursiveStruct? s;
+type TestRecursiveVectorStruct = struct {
+    v vector<box<TestRecursiveVectorStruct>>;
 };
 
-struct TestRecursiveVectorStruct {
-  vector<TestRecursiveVectorStruct?> v;
+type TestRecursiveVectorUnion = flexible union {
+    1: a float32;
+    2: b vector<TestRecursiveVectorUnion:optional>;
 };
 
-flexible union TestRecursiveVectorUnion {
-    1: float32 a;
-    2: vector<TestRecursiveVectorUnion?> b;
+type TestRecursiveUnionStruct = struct {
+    u TestRecursiveVectorUnion:optional;
 };
 
-struct TestRecursiveUnionStruct {
-  TestRecursiveVectorUnion? u;
+type Union1 = strict union {
+    1: a array<int8, 3>;
+    2: b TestSimple;
+    3: d float32;
 };
 
-union Union1 {
-    1: array<int8>:3 a;
-    2: TestSimple b;
-    3: float32 d;
+type TestUnion1 = struct {
+    a Union1;
+    b Union1:optional;
 };
 
-struct TestUnion1 {
-    Union1 a;
-    Union1? b;
+type TestUnion2 = struct {
+    a vector<Union1>;
+    b vector<Union1:optional>;
 };
 
-struct TestUnion2 {
-    vector<Union1> a;
-    vector<Union1?> b;
+type XUnion1 = flexible union {
+    1: a array<int8, 3>;
+    2: b TestSimple;
+    3: d float32;
 };
 
-flexible union XUnion1 {
-    1: array<int8>:3 a;
-    2: TestSimple b;
-    3: float32 d;
+type XUnion1Struct = struct {
+    xu XUnion1;
 };
 
-struct XUnion1Struct {
-    XUnion1 xu;
+type XUnion1AsUnion = strict union {
+    1: a array<int8, 3>;
+    2: b TestSimple;
+    3: d float32;
 };
 
-union XUnion1AsUnion {
-    1: array<int8>:3 a;
-    2: TestSimple b;
-    3: float32 d;
+type XUnion1AsUnionStruct = struct {
+    xuau XUnion1AsUnion;
 };
 
-struct XUnion1AsUnionStruct {
-    XUnion1AsUnion xuau;
+type UnionInsideUnion = strict union {
+    1: a float32;
+    2: b XUnion1AsUnion;
 };
 
-union UnionInsideUnion {
-    1: float32 a;
-    2: XUnion1AsUnion b;
+type UnionInsideUnionStruct = struct {
+    u UnionInsideUnion;
 };
 
-struct UnionInsideUnionStruct {
-    UnionInsideUnion u;
+type XUnionInsideXUnion = flexible union {
+    1: a float32;
+    2: b XUnion1;
 };
 
-flexible union XUnionInsideXUnion {
-    1: float32 a;
-    2: XUnion1 b;
+type XUnionInsideXUnionStruct = struct {
+    u XUnionInsideXUnion;
 };
 
-struct XUnionInsideXUnionStruct {
-    XUnionInsideXUnion u;
+type TestXUnion1 = struct {
+    a XUnion1;
+    b XUnion1:optional;
 };
 
-struct TestXUnion1 {
-    XUnion1 a;
-    XUnion1? b;
+type TestXUnion2 = struct {
+    a vector<XUnion1>;
+    b vector<XUnion1:optional>;
 };
 
-struct TestXUnion2 {
-    vector<XUnion1> a;
-    vector<XUnion1?> b;
+type StrictXUnion1 = strict union {
+    1: a array<int8, 3>;
+    2: b TestSimple;
+    3: d float32;
 };
 
-union StrictXUnion1 {
-    1: array<int8>:3 a;
-    2: TestSimple b;
-    3: float32 d;
+type StrictXUnion1Struct = struct {
+    xu StrictXUnion1;
 };
 
-struct StrictXUnion1Struct {
-    StrictXUnion1 xu;
+type TestStrictXUnion1 = struct {
+    a StrictXUnion1;
+    b StrictXUnion1:optional;
 };
 
-struct TestStrictXUnion1 {
-    StrictXUnion1 a;
-    StrictXUnion1? b;
+type TestStrictXUnion2 = struct {
+    a vector<StrictXUnion1>;
+    b vector<StrictXUnion1:optional>;
 };
 
-struct TestStrictXUnion2 {
-    vector<StrictXUnion1> a;
-    vector<StrictXUnion1?> b;
+type TestHandle1 = resource struct {
+    a zx.handle;
+    b zx.handle:optional;
+    c zx.handle:VMO;
+    d zx.handle:<VMO, optional>;
 };
 
-resource struct TestHandle1 {
-    zx.handle a;
-    zx.handle? b;
-    zx.handle:VMO c;
-    zx.handle:VMO? d;
-};
-
-resource struct TestHandle2 {
-    vector<zx.handle>:1 a;
-    vector<zx.handle:VMO?>:1 b;
+type TestHandle2 = resource struct {
+    a vector<zx.handle>:1;
+    b vector<zx.handle:<VMO, optional>>:1;
 };
 
 protocol Test1 {
-    Echo(string? in) -> (string? out);
+    Echo(struct {
+        in string:optional;
+    }) -> (struct {
+        out string:optional;
+    });
     NoResponse();
     EmptyResponse() -> ();
-    -> Surprise(string foo);
-    EchoHandleRights(zx.handle:<PORT, zx.rights.READ | zx.rights.TRANSFER | zx.rights.DUPLICATE> h) -> (uint32 rights);
+    -> Surprise(struct {
+        foo string;
+    });
+    EchoHandleRights(resource struct {
+        h zx.handle:<PORT, zx.rights.READ | zx.rights.TRANSFER | zx.rights.DUPLICATE>;
+    }) -> (struct {
+        rights uint32;
+    });
 };
 
 protocol ExampleProtocol {};
 
-resource struct HasClientEnd {
-    ExampleProtocol client_end;
+type HasClientEnd = resource struct {
+    client_end client_end:ExampleProtocol;
 };
 
-resource struct HasServerEnd {
-    request<ExampleProtocol> server_end;
+type HasServerEnd = resource struct {
+    server_end server_end:ExampleProtocol;
 };
 
-resource struct TestInterface1 {
-    Test1 a;
-    Test1? b;
-    request<Test1> c;
-    request<Test1>? d;
+type TestInterface1 = resource struct {
+    a client_end:Test1;
+    b client_end:<Test1, optional>;
+    c server_end:Test1;
+    d server_end:<Test1, optional>;
 };
 
-table SimpleTable {
-    1: int64 x;
+type SimpleTable = table {
+    1: x int64;
     2: reserved;
     3: reserved;
     4: reserved;
-    5: int64 y;
+    5: y int64;
 };
 
-struct TestSimpleTable {
-    SimpleTable table;
+type TestSimpleTable = struct {
+    table SimpleTable;
 };
 
 // A variant of SimpleTable that has just the first few fields.
 // Think of this as an older variant of that type!
-table OlderSimpleTable {
-    1: int64 x;
+type OlderSimpleTable = table {
+    1: x int64;
     2: reserved;
 };
 
-struct TestOlderSimpleTable {
-    OlderSimpleTable table;
+type TestOlderSimpleTable = struct {
+    table OlderSimpleTable;
 };
 
 // A variant of SimpleTable that has some additional new fields.
 // Think of this as an newer variant of that type!
-table NewerSimpleTable {
-    1: int64 x;
+type NewerSimpleTable = table {
+    1: x int64;
     2: reserved;
     3: reserved;
     4: reserved;
-    5: int64 y;
-    6: int64 z;
+    5: y int64;
+    6: z int64;
     7: reserved;
 };
 
-struct TestNewerSimpleTable {
-    NewerSimpleTable table;
+type TestNewerSimpleTable = struct {
+    table NewerSimpleTable;
 };
 
-struct TestWithTableAndInt {
-    SimpleTable table;
-    uint64 foo;
+type TestWithTableAndInt = struct {
+    table SimpleTable;
+    foo uint64;
 };
 
-union SimpleUnion {
-    1: int32 i32;
-    2: int64 i64;
-    3: Int64Struct s;
-    4: string str;
+type SimpleUnion = strict union {
+    1: i32 int32;
+    2: i64 int64;
+    3: s Int64Struct;
+    4: str string;
 };
 
-struct Int64Struct {
-    int64 x;
+type Int64Struct = struct {
+    x int64;
 };
 
 // examples from fuchsia world.
 
-const uint64 kMaxBuf = 8192;
+const kMaxBuf uint64 = 8192;
 
-struct TestFuchsiaIoReadAtResponse {
-    zx.status s;
-    vector<uint8>:kMaxBuf data;
+type TestFuchsiaIoReadAtResponse = struct {
+    s zx.status;
+    data vector<uint8>:kMaxBuf;
 };
 
-struct TestFuchsiaIoWriteAtRequest {
-    vector<uint8>:kMaxBuf data;
-    uint64 offset;
+type TestFuchsiaIoWriteAtRequest = struct {
+    data vector<uint8>:kMaxBuf;
+    offset uint64;
 };
 
-struct TestFuchsiaPosixSocketSendMsgRequest {
-    bytes:128 sockaddr;
-    vector<bytes>:MAX data;
-    bytes control;
-    int16 flags;
+type TestFuchsiaPosixSocketSendMsgRequest = struct {
+    sockaddr bytes:128;
+    data vector<bytes>:MAX;
+    control bytes;
+    flags int16;
 };
 
-protocol EthernetDevice {
+protocol EthernetDevice {};
+
+type InterfaceConfig = struct {
+    name string;
+    ip_address_config IpAddressConfig;
 };
 
-struct InterfaceConfig {
-    string name;
-    IpAddressConfig ip_address_config;
+type IpAddressConfig = strict union {
+    1: padding_size_24_align_4 array<uint32, 6>;
+    2: dhcp bool;
 };
 
-union IpAddressConfig {
-    1: array<uint32>:6 padding_size_24_align_4;
-    2: bool dhcp;
+type TestAddEthernetDeviceRequest = resource struct {
+    topological_path string;
+    config InterfaceConfig;
+    device client_end:EthernetDevice;
 };
 
-resource struct TestAddEthernetDeviceRequest {
-    string topological_path;
-    InterfaceConfig config;
-    EthernetDevice device;
+type TestPackageResolverResolveRequest = resource struct {
+    package_url string;
+    selectors vector<string>;
+    update_policy UpdatePolicy;
+    dir server_end:EthernetDevice;
 };
 
-resource struct TestPackageResolverResolveRequest {
-    string package_url;
-    vector<string> selectors;
-    UpdatePolicy update_policy;
-    request<EthernetDevice> dir;
+type UpdatePolicy = struct {
+    fetch_if_absent bool;
+    allow_old_versions bool;
 };
 
-struct UpdatePolicy {
-    bool fetch_if_absent;
-    bool allow_old_versions;
-};
-
-enum TestUcharEnum : uint8 {
+type TestUcharEnum = strict enum : uint8 {
     UcharEnum1 = 1;
     UcharEnum2 = 2;
 };
 
 // TODO(pascallouis): Move to GIDL
-struct TestUcharEnumVec {
-    vector<TestUcharEnum>:10 values;
+type TestUcharEnumVec = struct {
+    values vector<TestUcharEnum>:10;
 };
 
-resource struct HandleRightsSubtypeTestStruct {
-    vector<zx.handle:<VMO, zx.rights.DUPLICATE | zx.rights.TRANSFER>> h;
+type HandleRightsSubtypeTestStruct = resource struct {
+    h vector<zx.handle:<VMO, zx.rights.DUPLICATE | zx.rights.TRANSFER>>;
 };
 
-resource struct PlainHandleTestStruct {
-    zx.handle h;
+type PlainHandleTestStruct = resource struct {
+    h zx.handle;
 };
 
-bits StrictBits {
+type StrictBits = strict bits {
     ONE = 0b01;
     TWO = 0b10;
 };
 
-flexible bits FlexibleBits {
+type FlexibleBits = flexible bits {
     ONE = 0b01;
     TWO = 0b10;
 };
