@@ -16,6 +16,23 @@
       "message": "Bruno as a reviewer because you were the original author of the line in question, to ensure that I\u0027ve \"interpreted\" it properly.",
       "revId": "08bf25c09a92f46e4f2e44434ee98b9f8434b910",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "99cbc5bf_c0e8bc3b",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 32184
+      },
+      "writtenOn": "2021-07-16T00:51:50Z",
+      "side": 1,
+      "message": "Oops my bad. Thanks for the fix.",
+      "revId": "08bf25c09a92f46e4f2e44434ee98b9f8434b910",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
     }
   ]
 }
