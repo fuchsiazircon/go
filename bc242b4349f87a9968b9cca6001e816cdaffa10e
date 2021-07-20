@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "17a26e1b_cf45257a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 59949
+      },
+      "writtenOn": "2021-07-20T22:47:29Z",
+      "side": 1,
+      "message": "If you can, please take another look at this so it can be merged alongside fxr/542887 (that CL has been split up further, so the first topic only covers adding the flags; the old flag will be deprecated in a future CL).",
+      "revId": "bc242b4349f87a9968b9cca6001e816cdaffa10e",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    }
+  ]
+}
