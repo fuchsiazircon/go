@@ -408,10 +408,6 @@ pkg syscall/zx, const SocketDispositionWriteEnabled = 2
 pkg syscall/zx, const SocketDispositionWriteEnabled ideal-int
 pkg syscall/zx, const SocketPeek = 8
 pkg syscall/zx, const SocketPeek ideal-int
-pkg syscall/zx, const SocketShutdownRead = 2
-pkg syscall/zx, const SocketShutdownRead ideal-int
-pkg syscall/zx, const SocketShutdownWrite = 1
-pkg syscall/zx, const SocketShutdownWrite ideal-int
 pkg syscall/zx, const SocketStream = 0
 pkg syscall/zx, const SocketStream ideal-int
 pkg syscall/zx, const TimensecInfinite = 9223372036854775807
