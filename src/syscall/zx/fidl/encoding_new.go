@@ -1184,6 +1184,7 @@ func (m *mXUnion) unmarshalWithOptSpecified(ctx MarshalerContext, in *decoder, o
 		mode = knownMustBePresent
 	}
 
+	// TODO(fxbug.dev/81180) Validate inline size <= 4 if header has inline bit set.
 	isPresent, err := unmarshalEnvelope(ctx, field.Marshaler, in, offset+8, depth, v.StructFieldOffset(field.offset), mode)
 	if err != nil {
 		return err
@@ -1244,7 +1245,12 @@ func (m *mTable) getUnmarshalSize(ctx MarshalerContext) int {
 	return m.size
 }
 
-const envelopeSize = 16
+func envelopeSize(ctx MarshalerContext) int {
+	if ctx.UseV2WireFormat {
+		return 8
+	}
+	return 16
+}
 
 type envelopeHeader struct {
 	byteValue   []byte
@@ -1396,14 +1402,16 @@ func unmarshalEnvelopeUnknown(ctx MarshalerContext, in *decoder, offset int, dep
 		in.handleInfos = usedHandles
 	}
 
+	if header.isInline {
+		unknownData := in.buffer[offset:][:4]
+		return unknownData, unknownHandles, nil
+	}
+
 	start, err := in.newObject(int(header.byteCount), depth)
 	if err != nil {
 		return nil, nil, err
 	}
 
-	if err != nil {
-		return nil, nil, err
-	}
 	unknownData := in.buffer[start:][:header.byteCount]
 
 	return unknownData, unknownHandles, nil
@@ -1534,7 +1542,7 @@ func (m *mTable) marshal(ctx MarshalerContext, v unsafevalue.Value, out *encoder
 	}
 
 	// Encode in the out-of-line object.
-	outOfLineOffset, err := out.newObject(int(maxOrdinal)*envelopeSize, depth)
+	outOfLineOffset, err := out.newObject(int(maxOrdinal)*envelopeSize(ctx), depth)
 	if err != nil {
 		return err
 	}
@@ -1612,7 +1620,7 @@ func (m *mTable) unmarshal(ctx MarshalerContext, in *decoder, offset int, depth 
 		index              = 0
 		unknownData map[uint64]UnknownData
 	)
-	outOfLineOffset, err := in.newObject(int(maxOrdinal)*envelopeSize, depth)
+	outOfLineOffset, err := in.newObject(int(maxOrdinal)*envelopeSize(ctx), depth)
 	if err != nil {
 		return err
 	}
@@ -1621,6 +1629,7 @@ func (m *mTable) unmarshal(ctx MarshalerContext, in *decoder, offset int, depth 
 	for ordinal <= maxOrdinal {
 		fieldKnown := index < numKnown && ordinal == m.ordinals[index]
 		if fieldKnown {
+			// TODO(fxbug.dev/81180) Validate inline size <= 4 if header has inline bit set.
 			if isPresent, err := unmarshalEnvelope(ctx, m.fields[index], in, envelopeOffset, depth+1, v.StructFieldOffset(m.fields[index].offset), knownMayBeAbsent); err != nil {
 				return err
 			} else if isPresent {
@@ -1643,7 +1652,7 @@ func (m *mTable) unmarshal(ctx MarshalerContext, in *decoder, offset int, depth 
 			}
 		}
 		ordinal++
-		envelopeOffset += 16
+		envelopeOffset += envelopeSize(ctx)
 		if fieldKnown {
 			index++
 		}
