@@ -1244,7 +1244,12 @@ func (m *mTable) getUnmarshalSize(ctx MarshalerContext) int {
 	return m.size
 }
 
-const envelopeSize = 16
+func envelopeSize(ctx MarshalerContext) int {
+	if ctx.UseV2WireFormat {
+		return 8
+	}
+	return 16
+}
 
 type envelopeHeader struct {
 	byteValue   []byte
@@ -1534,7 +1539,7 @@ func (m *mTable) marshal(ctx MarshalerContext, v unsafevalue.Value, out *encoder
 	}
 
 	// Encode in the out-of-line object.
-	outOfLineOffset, err := out.newObject(int(maxOrdinal)*envelopeSize, depth)
+	outOfLineOffset, err := out.newObject(int(maxOrdinal)*envelopeSize(ctx), depth)
 	if err != nil {
 		return err
 	}
@@ -1612,7 +1617,7 @@ func (m *mTable) unmarshal(ctx MarshalerContext, in *decoder, offset int, depth 
 		index              = 0
 		unknownData map[uint64]UnknownData
 	)
-	outOfLineOffset, err := in.newObject(int(maxOrdinal)*envelopeSize, depth)
+	outOfLineOffset, err := in.newObject(int(maxOrdinal)*envelopeSize(ctx), depth)
 	if err != nil {
 		return err
 	}
@@ -1643,7 +1648,7 @@ func (m *mTable) unmarshal(ctx MarshalerContext, in *decoder, offset int, depth 
 			}
 		}
 		ordinal++
-		envelopeOffset += 16
+		envelopeOffset += envelopeSize(ctx)
 		if fieldKnown {
 			index++
 		}
