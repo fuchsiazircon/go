@@ -87,15 +87,6 @@ func (s *Socket) Close() error {
 	return s.Handle().Close()
 }
 
-// TODO(https://fxbug.dev/78128): Remove once not used in other petals.
-func (s *Socket) Shutdown(flags uint32) error {
-	status := Sys_socket_shutdown(s.Handle().Load(), flags)
-	if status != ErrOk {
-		return &Error{Status: status, Text: "zx.Socket.Shutdown"}
-	}
-	return nil
-}
-
 func (s *Socket) SetDisposition(disposition, disposition_peer uint32) error {
 	status := Sys_socket_set_disposition(s.Handle().Load(), disposition, disposition_peer)
 	if status != ErrOk {

@@ -516,15 +516,6 @@ const (
 	SocketPeek = 1 << 3
 )
 
-// Options for socket_shutdown
-//
-// TODO(https://fxbug.dev/78128): Remove once not used in other petals.
-const (
-	_                   = iota // 0
-	SocketShutdownWrite        // ZX_SOCKET_SHUTDOWN_WRITE
-	SocketShutdownRead         // ZX_SOCKET_SHUTDOWN_READ
-)
-
 // Options for socket_set_disposition
 const (
 	_                              = iota // 0
