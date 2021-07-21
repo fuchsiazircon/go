@@ -1184,7 +1184,6 @@ func (m *mXUnion) unmarshalWithOptSpecified(ctx MarshalerContext, in *decoder, o
 		mode = knownMustBePresent
 	}
 
-	// TODO(fxbug.dev/81180) Validate inline size <= 4 if header has inline bit set.
 	isPresent, err := unmarshalEnvelope(ctx, field.Marshaler, in, offset+8, depth, v.StructFieldOffset(field.offset), mode)
 	if err != nil {
 		return err
@@ -1425,8 +1424,10 @@ func unmarshalEnvelopeContent(ctx MarshalerContext, header envelopeHeader, m Mar
 			if header.handleCount != 1 {
 				return false, newValueError(ErrInvalidNumHandlesInEnvelope, header.handleCount)
 			}
-			innerDecoderHandleInfos = []zx.HandleInfo{in.handleInfos[0]}
-			in.handleInfos = in.handleInfos[1:]
+			if len(in.handleInfos) > 0 {
+				innerDecoderHandleInfos = []zx.HandleInfo{in.handleInfos[0]}
+				in.handleInfos = in.handleInfos[1:]
+			}
 		}
 		d := decoder{
 			buffer:      header.byteValue,
@@ -1456,6 +1457,11 @@ func unmarshalEnvelope(ctx MarshalerContext, m Marshaler, in *decoder, offset in
 	header, err := unmarshalEnvelopeHeader(ctx, in, offset)
 	if err != nil {
 		return false, err
+	}
+
+	shouldBeInlined := ctx.UseV2WireFormat && m.getUnmarshalSize(ctx) <= 4
+	if header.isInline != shouldBeInlined {
+		return false, newExpectError(ErrInvalidInlineBitValueInEnvelope, header.isInline, shouldBeInlined)
 	}
 
 	if !header.isPresent(ctx) {
@@ -1629,7 +1635,6 @@ func (m *mTable) unmarshal(ctx MarshalerContext, in *decoder, offset int, depth 
 	for ordinal <= maxOrdinal {
 		fieldKnown := index < numKnown && ordinal == m.ordinals[index]
 		if fieldKnown {
-			// TODO(fxbug.dev/81180) Validate inline size <= 4 if header has inline bit set.
 			if isPresent, err := unmarshalEnvelope(ctx, m.fields[index], in, envelopeOffset, depth+1, v.StructFieldOffset(m.fields[index].offset), knownMayBeAbsent); err != nil {
 				return err
 			} else if isPresent {
