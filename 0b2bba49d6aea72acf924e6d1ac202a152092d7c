@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4e5abb03_be9d14e5",
+        "filename": "src/syscall/zx/fidl/encoding_new.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 1187,
+      "author": {
+        "id": 45797
+      },
+      "writtenOn": "2021-07-21T21:45:10Z",
+      "side": 1,
+      "message": "Can this comment (and the one on L1632) go inside unmarshalEnvelope, so that you do it there rather than at all the callsites?",
+      "range": {
+        "startLine": 1187,
+        "startChar": 1,
+        "endLine": 1187,
+        "endChar": 81
+      },
+      "revId": "0b2bba49d6aea72acf924e6d1ac202a152092d7c",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    }
+  ]
+}
