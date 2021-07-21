@@ -6089,8 +6089,6 @@ pkg syscall/zx/posix/socket, const InterfaceFlagsUp = 1
 pkg syscall/zx/posix/socket, const InterfaceFlagsUp InterfaceFlags
 pkg syscall/zx/posix/socket, const InterfaceFlags_Mask = 65535
 pkg syscall/zx/posix/socket, const InterfaceFlags_Mask InterfaceFlags
-pkg syscall/zx/posix/socket, const InterfaceNameLength = 15
-pkg syscall/zx/posix/socket, const InterfaceNameLength uint8
 pkg syscall/zx/posix/socket, const OptionalUint32Unset = 2
 pkg syscall/zx/posix/socket, const OptionalUint32Unset ideal-int
 pkg syscall/zx/posix/socket, const OptionalUint32Value = 1

@@ -14,11 +14,6 @@ import (
 	fuchsiaposix "syscall/zx/posix"
 )
 
-const (
-	// The maximum length of an interface name.
-	InterfaceNameLength uint8 = 15
-)
-
 var _ _bindings.Enum = TcpCongestionControl(0)
 
 // TCP congestion control modes.
