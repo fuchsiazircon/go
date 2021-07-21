@@ -85,11 +85,13 @@ generate_file sdk/fidl/fuchsia.posix posix
 
 generate_file sdk/fidl/fuchsia.posix.socket posix/socket \
   --files zircon/vdso/zx_common.fidl zircon/vdso/rights.fidl \
-  --files sdk/fidl/fuchsia.posix/*.fidl \
-  --files sdk/fidl/fuchsia.net/*.fidl \
   --files sdk/fidl/fuchsia.mem/*.fidl \
   --files sdk/fidl/fuchsia.io2/*.fidl \
-  --files sdk/fidl/fuchsia.io/*.fidl
+  --files sdk/fidl/fuchsia.io/*.fidl \
+  --files sdk/fidl/fuchsia.net/*.fidl \
+  --files sdk/fidl/fuchsia.hardware.network/*.fidl \
+  --files sdk/fidl/fuchsia.net.interfaces/*.fidl \
+  --files sdk/fidl/fuchsia.posix/*.fidl
 
 generate_file sdk/fidl/fuchsia.hardware.ethernet hardware/ethernet \
   --files zircon/vdso/zx_common.fidl zircon/vdso/rights.fidl
@@ -115,13 +117,8 @@ generate_file sdk/fidl/fuchsia.logger logger \
 
 generate_file sdk/fidl/fuchsia.net.stack net/stack \
   --files zircon/vdso/zx_common.fidl zircon/vdso/rights.fidl \
-  --files sdk/fidl/fuchsia.mem/*.fidl \
-  --files sdk/fidl/fuchsia.io2/*.fidl \
-  --files sdk/fidl/fuchsia.io/*.fidl \
   --files sdk/fidl/fuchsia.net/*.fidl \
-  --files sdk/fidl/fuchsia.net.name/*.fidl \
   --files sdk/fidl/fuchsia.hardware.ethernet/*.fidl \
   --files sdk/fidl/fuchsia.hardware.network/*.fidl \
-  --files sdk/fidl/fuchsia.posix/*.fidl \
-  --files sdk/fidl/fuchsia.posix.socket/*.fidl
-
+  --files sdk/fidl/fuchsia.net.interfaces/*.fidl \
+  --files sdk/fidl/fuchsia.net.name/*.fidl
