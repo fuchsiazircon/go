@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a5005af5_e8fc1a88",
+        "filename": "regen-fidl",
+        "patchSetId": 4
+      },
+      "lineNbr": 86,
+      "author": {
+        "id": 30935
+      },
+      "writtenOn": "2021-07-21T22:55:54Z",
+      "side": 0,
+      "message": "how did you decide on this arrangement?\n\nfuchsia.posix.socket depends on:\n\nfuchsia.io\nfuchsia.net\nfuchsia.net.interfaces\nfuchsia.posix\nzircon/vdxo/zx\n\nwhere did net.name and hardware.network come from?\n\nand why did fuchsia.net.stack lose all its dependencies below?",
+      "revId": "aaec3accf653378df6eb0a02be42bf2140860bce",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    }
+  ]
+}
