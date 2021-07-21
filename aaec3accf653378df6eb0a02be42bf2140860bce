@@ -16,6 +16,24 @@
       "message": "how did you decide on this arrangement?\n\nfuchsia.posix.socket depends on:\n\nfuchsia.io\nfuchsia.net\nfuchsia.net.interfaces\nfuchsia.posix\nzircon/vdxo/zx\n\nwhere did net.name and hardware.network come from?\n\nand why did fuchsia.net.stack lose all its dependencies below?",
       "revId": "aaec3accf653378df6eb0a02be42bf2140860bce",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e6e7b414_5d871862",
+        "filename": "regen-fidl",
+        "patchSetId": 4
+      },
+      "lineNbr": 86,
+      "author": {
+        "id": 51914
+      },
+      "writtenOn": "2021-07-21T23:30:15Z",
+      "side": 0,
+      "message": "fuchsia.posix.socket -\u003e fuchsia.net.name:\n* not sure why i put this? removed.\n\n\nfuchsia.posix.socket -\u003e hardware.network:\n* you need to include dependencies of the dependencies... for example:\n* we need `fuchsia.net.interfaces`, which needs `fuchsia.hardware.network`, which needs `fuchsia.net`...\n\n\nfuchsia.net.stack -\u003e:\n* oops i made a mistake here, i think i mistaken this with fuchsia.posix which has zero dependencies. fixed.",
+      "parentUuid": "a5005af5_e8fc1a88",
+      "revId": "aaec3accf653378df6eb0a02be42bf2140860bce",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
     }
   ]
 }
