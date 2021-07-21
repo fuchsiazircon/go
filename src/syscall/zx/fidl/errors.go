@@ -68,47 +68,49 @@ const (
 	ErrUnspecifiedHandleType
 	ErrValueTypeHandles
 	ErrExceededMaxOutOfLineDepth
+	ErrInvalidInlineBitValueInEnvelope
 )
 
 var errorCodeNames = []string{
-	Invalid:                        "Invalid",
-	ErrUnknownOrdinal:              "ErrUnknownOrdinal",
-	ErrInvalidInlineType:           "ErrInvalidInlineType",
-	ErrInvalidPointerType:          "ErrInvalidPointerType",
-	ErrVectorTooLong:               "ErrVectorTooLong",
-	ErrStringTooLong:               "ErrStringTooLong",
-	ErrUnexpectedOrdinal:           "ErrUnexpectedOrdinal",
-	ErrUnexpectedNullHandle:        "ErrUnexpectedNullHandle",
-	ErrUnexpectedNullRef:           "ErrUnexpectedNullRef",
-	ErrInvalidBoolValue:            "ErrInvalidBoolValue",
-	ErrNotEnoughHandles:            "ErrNotEnoughHandles",
-	ErrTooManyHandles:              "ErrTooManyHandles",
-	ErrNonZeroPadding:              "ErrNonZeroPadding",
-	ErrBadHandleEncoding:           "ErrBadHandleEncoding",
-	ErrBadRefEncoding:              "ErrBadRefEncoding",
-	ErrBadInlineIndicatorEncoding:  "ErrBadInlineIndicatorEncoding",
-	ErrStructIsNotPayload:          "ErrStructIsNotPayload",
-	ErrInvalidUnionTag:             "ErrInvalidUnionTag",
-	ErrInvalidXUnionTag:            "ErrInvalidXUnionTag",
-	ErrInvalidBitsValue:            "ErrInvalidBitsValue",
-	ErrInvalidEnumValue:            "ErrInvalidEnumValue",
-	ErrPayloadTooSmall:             "ErrPayloadTooSmall",
-	ErrInvalidEmptyStruct:          "ErrInvalidEmptyStruct",
-	ErrInvalidNumBytesInEnvelope:   "ErrInvalidNumBytesInEnvelope",
-	ErrInvalidNumHandlesInEnvelope: "ErrInvalidNumHandlesInEnvelope",
-	ErrStringNotUTF8:               "ErrStringNotUTF8",
-	ErrUnknownMagic:                "ErrUnknownMagic",
-	ErrMissingRequiredHandleRights: "ErrMissingRequiredHandleRights",
-	ErrUnableToReduceHandleRights:  "ErrUnableToReduceHandleRights",
-	ErrUnspecifiedHandleRights:     "ErrUnspecifiedHandleRights",
-	ErrMissingMarshalerContext:     "ErrMissingMarshalerContext",
-	ErrResponseWithoutRequest:      "ErrResponseWithoutRequest",
-	ErrDuplicateTxidReceived:       "ErrDuplicateTxidReceived",
-	ErrDuplicateTxidWaiting:        "ErrDuplicateTxidWaiting",
-	ErrIncorrectHandleType:         "ErrIncorrectHandleType",
-	ErrUnspecifiedHandleType:       "ErrUnspecifiedHandleType",
-	ErrValueTypeHandles:            "ErrValueTypeHandles",
-	ErrExceededMaxOutOfLineDepth:   "ErrExceededMaxOutOfLineDepth",
+	Invalid:                            "Invalid",
+	ErrUnknownOrdinal:                  "ErrUnknownOrdinal",
+	ErrInvalidInlineType:               "ErrInvalidInlineType",
+	ErrInvalidPointerType:              "ErrInvalidPointerType",
+	ErrVectorTooLong:                   "ErrVectorTooLong",
+	ErrStringTooLong:                   "ErrStringTooLong",
+	ErrUnexpectedOrdinal:               "ErrUnexpectedOrdinal",
+	ErrUnexpectedNullHandle:            "ErrUnexpectedNullHandle",
+	ErrUnexpectedNullRef:               "ErrUnexpectedNullRef",
+	ErrInvalidBoolValue:                "ErrInvalidBoolValue",
+	ErrNotEnoughHandles:                "ErrNotEnoughHandles",
+	ErrTooManyHandles:                  "ErrTooManyHandles",
+	ErrNonZeroPadding:                  "ErrNonZeroPadding",
+	ErrBadHandleEncoding:               "ErrBadHandleEncoding",
+	ErrBadRefEncoding:                  "ErrBadRefEncoding",
+	ErrBadInlineIndicatorEncoding:      "ErrBadInlineIndicatorEncoding",
+	ErrStructIsNotPayload:              "ErrStructIsNotPayload",
+	ErrInvalidUnionTag:                 "ErrInvalidUnionTag",
+	ErrInvalidXUnionTag:                "ErrInvalidXUnionTag",
+	ErrInvalidBitsValue:                "ErrInvalidBitsValue",
+	ErrInvalidEnumValue:                "ErrInvalidEnumValue",
+	ErrPayloadTooSmall:                 "ErrPayloadTooSmall",
+	ErrInvalidEmptyStruct:              "ErrInvalidEmptyStruct",
+	ErrInvalidNumBytesInEnvelope:       "ErrInvalidNumBytesInEnvelope",
+	ErrInvalidNumHandlesInEnvelope:     "ErrInvalidNumHandlesInEnvelope",
+	ErrStringNotUTF8:                   "ErrStringNotUTF8",
+	ErrUnknownMagic:                    "ErrUnknownMagic",
+	ErrMissingRequiredHandleRights:     "ErrMissingRequiredHandleRights",
+	ErrUnableToReduceHandleRights:      "ErrUnableToReduceHandleRights",
+	ErrUnspecifiedHandleRights:         "ErrUnspecifiedHandleRights",
+	ErrMissingMarshalerContext:         "ErrMissingMarshalerContext",
+	ErrResponseWithoutRequest:          "ErrResponseWithoutRequest",
+	ErrDuplicateTxidReceived:           "ErrDuplicateTxidReceived",
+	ErrDuplicateTxidWaiting:            "ErrDuplicateTxidWaiting",
+	ErrIncorrectHandleType:             "ErrIncorrectHandleType",
+	ErrUnspecifiedHandleType:           "ErrUnspecifiedHandleType",
+	ErrValueTypeHandles:                "ErrValueTypeHandles",
+	ErrExceededMaxOutOfLineDepth:       "ErrExceededMaxOutOfLineDepth",
+	ErrInvalidInlineBitValueInEnvelope: "ErrInvalidInlineBitValueInEnvelope",
 }
 
 func (c ErrorCode) String() string {
@@ -195,6 +197,8 @@ func (e ErrorCode) Error() string {
 		return "cannot encode or decode value type with handles in unknown data"
 	case ErrExceededMaxOutOfLineDepth:
 		return "exceeded maxOutOfLineDepth"
+	case ErrInvalidInlineBitValueInEnvelope:
+		return "invalid inline bit value in envelope"
 	default:
 		return e.String()
 	}
