@@ -34,6 +34,24 @@
       "parentUuid": "a5005af5_e8fc1a88",
       "revId": "aaec3accf653378df6eb0a02be42bf2140860bce",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cc4dacb5_76814c0f",
+        "filename": "regen-fidl",
+        "patchSetId": 4
+      },
+      "lineNbr": 86,
+      "author": {
+        "id": 30935
+      },
+      "writtenOn": "2021-07-22T00:15:19Z",
+      "side": 0,
+      "message": "Ok. Can you run the script in this commit as well and check in the result?",
+      "parentUuid": "e6e7b414_5d871862",
+      "revId": "aaec3accf653378df6eb0a02be42bf2140860bce",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
     }
   ]
 }
