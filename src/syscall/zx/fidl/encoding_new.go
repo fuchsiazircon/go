@@ -1424,8 +1424,10 @@ func unmarshalEnvelopeContent(ctx MarshalerContext, header envelopeHeader, m Mar
 			if header.handleCount != 1 {
 				return false, newValueError(ErrInvalidNumHandlesInEnvelope, header.handleCount)
 			}
-			innerDecoderHandleInfos = []zx.HandleInfo{in.handleInfos[0]}
-			in.handleInfos = in.handleInfos[1:]
+			if len(in.handleInfos) > 0 {
+				innerDecoderHandleInfos = []zx.HandleInfo{in.handleInfos[0]}
+				in.handleInfos = in.handleInfos[1:]
+			}
 		}
 		d := decoder{
 			buffer:      header.byteValue,
