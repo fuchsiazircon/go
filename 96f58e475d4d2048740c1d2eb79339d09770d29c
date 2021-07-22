@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d96f64b9_b853ffec",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 30867
+      },
+      "writtenOn": "2021-07-22T10:26:21Z",
+      "side": 1,
+      "message": "Hey Tamir, I think it\u0027s (honestly past) time to skip this test again. I don\u0027t have any new hypotheses or time to spend on it.",
+      "revId": "96f58e475d4d2048740c1d2eb79339d09770d29c",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    }
+  ]
+}
