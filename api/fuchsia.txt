@@ -1087,7 +1087,6 @@ pkg syscall/zx/fidl, const Invalid = 0
 pkg syscall/zx/fidl, const Invalid ErrorCode
 pkg syscall/zx/fidl, const ProtocolRights = 61454
 pkg syscall/zx/fidl, const ProtocolRights zx.Rights
-pkg syscall/zx/fidl, func AllowV2WireFormatDecoding()
 pkg syscall/zx/fidl, func CreateLazyMarshaler(interface{}) Marshaler
 pkg syscall/zx/fidl, func CreateMarshaler(interface{}) (Marshaler, error)
 pkg syscall/zx/fidl, func GetMarshalerContext(context.Context) (MarshalerContext, bool)

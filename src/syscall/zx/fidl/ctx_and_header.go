@@ -4,13 +4,6 @@
 
 package fidl
 
-var allowV2WireFormatDecoding bool
-
-// Enable V2 wire format decoding for this process.
-func AllowV2WireFormatDecoding() {
-	allowV2WireFormatDecoding = true
-}
-
 const FidlWireFormatMagicNumberInitial = 0x01
 
 const FidlV2WireFormatFlagMask = 0x02
@@ -24,7 +17,7 @@ type MarshalerContext struct {
 }
 
 func (ctx MarshalerContext) isV2WireFormatDecodingEnabled() bool {
-	return allowV2WireFormatDecoding && ctx.UseV2WireFormat
+	return ctx.UseV2WireFormat
 }
 
 // newCtx returns the default context.
