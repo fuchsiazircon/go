@@ -21,8 +21,8 @@ type ValidationError interface {
 // Assert that valueError and expectError both implement the ValidationError
 // interface.
 var _ = []ValidationError{
-	valueError{},
 	expectError{},
+	valueError{},
 }
 
 // ErrorCode represents a set of machine-readable error codes each ValidationError
@@ -66,9 +66,9 @@ const (
 	ErrDuplicateTxidWaiting
 	ErrIncorrectHandleType
 	ErrUnspecifiedHandleType
-	ErrValueTypeHandles
 	ErrExceededMaxOutOfLineDepth
 	ErrInvalidInlineBitValueInEnvelope
+	ErrValueTypeHandles
 )
 
 var errorCodeNames = []string{
