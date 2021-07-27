@@ -1429,6 +1429,11 @@ func unmarshalEnvelopeContent(ctx MarshalerContext, header envelopeHeader, m Mar
 				in.handleInfos = in.handleInfos[1:]
 			}
 		}
+		for _, elem := range header.byteValue[m.getUnmarshalSize(ctx):] {
+			if elem != 0 {
+				return false, newValueError(ErrNonZeroPadding, elem)
+			}
+		}
 		d := decoder{
 			buffer:      header.byteValue,
 			handleInfos: innerDecoderHandleInfos,
