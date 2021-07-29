@@ -22,6 +22,30 @@
       },
       "revId": "5b6d11e95f4e69a3c48069fb35e31d0157fa4f50",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9a1416ba_23c398e4",
+        "filename": "src/syscall/zx/fidl/encoding_new.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 1434,
+      "author": {
+        "id": 45797
+      },
+      "writtenOn": "2021-07-29T21:44:59Z",
+      "side": 1,
+      "message": "Ah sorry I wasn\u0027t thinking. It\u0027s always *not* zero. This fine. As discussed in the https://fuchsia-review.googlesource.com/c/fuchsia/+/560804 storing the offset is probably not worth it anyway.",
+      "parentUuid": "aab0b21b_d01be42b",
+      "range": {
+        "startLine": 1434,
+        "startChar": 51,
+        "endLine": 1434,
+        "endChar": 55
+      },
+      "revId": "5b6d11e95f4e69a3c48069fb35e31d0157fa4f50",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
     }
   ]
 }
