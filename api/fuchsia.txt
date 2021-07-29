@@ -1153,6 +1153,7 @@ pkg syscall/zx/fidl, type Stub interface, Dispatch(DispatchArgs) (Message, bool,
 pkg syscall/zx/fidl, type UnknownData struct
 pkg syscall/zx/fidl, type UnknownData struct, Bytes []uint8
 pkg syscall/zx/fidl, type UnknownData struct, Handles []zx.HandleInfo
+pkg syscall/zx/fidl, type UnknownData struct, IsInline bool
 pkg syscall/zx/fidl, type ValidationError interface { Code, Error }
 pkg syscall/zx/fidl, type ValidationError interface, Code() ErrorCode
 pkg syscall/zx/fidl, type ValidationError interface, Error() string
