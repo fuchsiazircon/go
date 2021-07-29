@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "aab0b21b_d01be42b",
+        "filename": "src/syscall/zx/fidl/encoding_new.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 1434,
+      "author": {
+        "id": 45797
+      },
+      "writtenOn": "2021-07-29T20:45:53Z",
+      "side": 1,
+      "message": "This doesn\u0027t seem very useful since it will always be zero. Can you provide the buffer offset instead like Rust does?",
+      "range": {
+        "startLine": 1434,
+        "startChar": 51,
+        "endLine": 1434,
+        "endChar": 55
+      },
+      "revId": "5b6d11e95f4e69a3c48069fb35e31d0157fa4f50",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    }
+  ]
+}
