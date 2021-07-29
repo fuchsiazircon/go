@@ -39,6 +39,7 @@ type Bits interface {
 
 // UnknownData represents the raw bytes and handles of an unknown payload
 type UnknownData struct {
-	Bytes   []byte
-	Handles []zx.HandleInfo
+	IsInline bool
+	Bytes    []byte
+	Handles  []zx.HandleInfo
 }

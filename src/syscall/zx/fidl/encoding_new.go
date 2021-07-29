@@ -954,6 +954,9 @@ type mStruct struct {
 }
 
 func (m *mStruct) getMarshalSize(ctx MarshalerContext) int {
+	if ctx.UseV2WireFormat {
+		return m.sizeV2
+	}
 	return m.sizeV1
 }
 
@@ -1058,6 +1061,9 @@ type mXUnion struct {
 }
 
 func (m *mXUnion) getMarshalSize(ctx MarshalerContext) int {
+	if ctx.UseV2WireFormat {
+		return m.sizeV2
+	}
 	return m.sizeV1
 }
 
@@ -1092,11 +1098,11 @@ func (m *mXUnion) marshal(ctx MarshalerContext, v unsafevalue.Value, out *encode
 			return ErrValueTypeHandles
 		}
 		err := marshalEnvelopeUnknown(
+			ctx,
 			out,
 			offset+8,
 			depth,
-			unknownData.Bytes,
-			unknownData.Handles,
+			unknownData,
 		)
 		if err != nil {
 			return err
@@ -1146,26 +1152,23 @@ func (m *mXUnion) unmarshalWithOptSpecified(ctx MarshalerContext, in *decoder, o
 	if !ok {
 		v.StructFieldOffset(0).SetUint64(ordinal)
 
-		bytes, handles, err := unmarshalEnvelopeUnknown(ctx, in, offset+8, depth)
+		unknownDataItem, err := unmarshalEnvelopeUnknown(ctx, in, offset+8, depth)
 		if err != nil {
 			return err
 		}
 		if m.strictness == isStrict {
-			closeHandles(handles)
+			closeHandles(unknownDataItem.Handles)
 			return newValueError(ErrInvalidXUnionTag, ordinal)
 		}
-		if len(handles) > 0 && m.resourceness == isValueType {
-			closeHandles(handles)
+		if len(unknownDataItem.Handles) > 0 && m.resourceness == isValueType {
+			closeHandles(unknownDataItem.Handles)
 			return ErrValueTypeHandles
 		}
 		fld, ok := m.typ.FieldByName("I_unknownData")
 		if !ok {
 			return errorf("internal error (no unknown field found in flexible union to decode into)")
 		}
-		v.StructFieldOffset(fld.Offset).SetInterface(UnknownData{
-			Bytes:   bytes,
-			Handles: handles,
-		})
+		v.StructFieldOffset(fld.Offset).SetInterface(unknownDataItem)
 		return nil
 	}
 
@@ -1212,7 +1215,7 @@ func (m *mOptXUnion) getUnmarshalSize(ctx MarshalerContext) int {
 func (m *mOptXUnion) marshal(ctx MarshalerContext, v unsafevalue.Value, out *encoder, offset int, depth int) error {
 	if v.PointerIsNil() {
 		out.writeUint64(offset, 0) // ordinal + padding
-		marshalEnvelopeAbsent(out, offset+8)
+		marshalEnvelopeAbsent(ctx, out, offset+8)
 		return nil
 	} else {
 		return m.mXUnion.marshal(ctx, v.PointerElem(), out, offset, depth)
@@ -1267,6 +1270,17 @@ func (h envelopeHeader) isPresent(ctx MarshalerContext) bool {
 
 func marshalEnvelopePresent(ctx MarshalerContext, m Marshaler, v unsafevalue.Value, out *encoder, offset int, depth int) error {
 	numHandleDispositions := len(out.handleDispositions)
+
+	if ctx.UseV2WireFormat && m.getMarshalSize(ctx) <= 4 {
+		if err := m.marshal(ctx, v, out, offset, depth+1); err != nil {
+			return err
+		}
+		numHandleDispositions = len(out.handleDispositions) - numHandleDispositions
+		out.writeUint16(offset+4, uint16(numHandleDispositions))
+		out.writeUint16(offset+6, 1)
+		return nil
+	}
+
 	numBytes := len(out.buffer)
 
 	outOfLineOffset, err := out.newObject(m.getMarshalSize(ctx), depth)
@@ -1279,25 +1293,48 @@ func marshalEnvelopePresent(ctx MarshalerContext, m Marshaler, v unsafevalue.Val
 	}
 	numHandleDispositions = len(out.handleDispositions) - numHandleDispositions
 	numBytes = len(out.buffer) - numBytes
+
+	if ctx.UseV2WireFormat {
+		out.writeUint32(offset, uint32(numBytes))
+		out.writeUint16(offset+4, uint16(numHandleDispositions))
+		return nil
+	}
+
 	out.writeUint32(offset, uint32(numBytes))
 	out.writeUint32(offset+4, uint32(numHandleDispositions))
 	out.writeUint64(offset+8, allocPresent)
 	return nil
 }
 
-func marshalEnvelopeAbsent(out *encoder, offset int) {
-	out.writeUint64(offset, 0) // both numBytes, and numHandleDispositions
-	out.writeUint64(offset+8, noAlloc)
+func marshalEnvelopeAbsent(ctx MarshalerContext, out *encoder, offset int) {
+	if ctx.UseV2WireFormat {
+		out.writeUint64(offset, 0) // zero envelope
+	} else {
+		out.writeUint64(offset, 0) // both numBytes, and numHandleDispositions
+		out.writeUint64(offset+8, noAlloc)
+	}
 }
 
-func marshalEnvelopeUnknown(out *encoder, offset int, depth int, unknownData []byte, unknownHandles []zx.HandleInfo) error {
-	outOfLineOffset, err := out.newObject(len(unknownData), depth)
-	if err != nil {
-		return err
+func marshalEnvelopeUnknown(ctx MarshalerContext, out *encoder, offset int, depth int, unknownData UnknownData) error {
+	if ctx.UseV2WireFormat && unknownData.IsInline {
+		if len(unknownData.Bytes) > 4 {
+			panic("inline envelopes can only hold at most 4 bytes")
+		}
+		copy(out.buffer[offset:], unknownData.Bytes)
+		out.writeUint16(offset+4, uint16(len(unknownData.Handles)))
+		out.writeUint16(offset+6, 1)
+		return nil
+
+	} else {
+		outOfLineOffset, err := out.newObject(len(unknownData.Bytes), depth)
+		if err != nil {
+			return err
+		}
+
+		copy(out.buffer[outOfLineOffset:], unknownData.Bytes)
 	}
 
-	copy(out.buffer[outOfLineOffset:], unknownData)
-	for _, info := range unknownHandles {
+	for _, info := range unknownData.Handles {
 		out.handleDispositions = append(out.handleDispositions, zx.HandleDisposition{
 			Operation: zx.HandleOpMove,
 			Handle:    info.Handle,
@@ -1306,8 +1343,15 @@ func marshalEnvelopeUnknown(out *encoder, offset int, depth int, unknownData []b
 			Result:    zx.ErrOk,
 		})
 	}
-	out.writeUint32(offset, uint32(len(unknownData)))
-	out.writeUint32(offset+4, uint32(len(unknownHandles)))
+
+	if ctx.UseV2WireFormat {
+		out.writeUint32(offset, uint32(len(unknownData.Bytes)))
+		out.writeUint16(offset+4, uint16(len(unknownData.Handles)))
+		return nil
+	}
+
+	out.writeUint32(offset, uint32(len(unknownData.Bytes)))
+	out.writeUint32(offset+4, uint32(len(unknownData.Handles)))
 	out.writeUint64(offset+8, allocPresent)
 	return nil
 }
@@ -1377,15 +1421,15 @@ func unmarshalEnvelopeHeader(ctx MarshalerContext, in *decoder, offset int) (env
 	return h, nil
 }
 
-func unmarshalEnvelopeUnknown(ctx MarshalerContext, in *decoder, offset int, depth int) ([]byte, []zx.HandleInfo, error) {
+func unmarshalEnvelopeUnknown(ctx MarshalerContext, in *decoder, offset int, depth int) (UnknownData, error) {
 	header, err := unmarshalEnvelopeHeader(ctx, in, offset)
 	if err != nil {
-		return nil, nil, err
+		return UnknownData{}, err
 	}
 
 	var unknownHandles []zx.HandleInfo
 	if header.handleCount > uint32(len(in.handleInfos)) {
-		return nil, nil, newValueError(ErrTooManyHandles, header)
+		return UnknownData{}, newValueError(ErrTooManyHandles, header)
 	}
 	if header.handleCount != 0 {
 		// Slice the end off first; in Go, slicing the head is a more conservative
@@ -1402,18 +1446,18 @@ func unmarshalEnvelopeUnknown(ctx MarshalerContext, in *decoder, offset int, dep
 	}
 
 	if header.isInline {
-		unknownData := in.buffer[offset:][:4]
-		return unknownData, unknownHandles, nil
+		unknownBytes := in.buffer[offset:][:4]
+		return UnknownData{IsInline: true, Bytes: unknownBytes, Handles: unknownHandles}, nil
 	}
 
 	start, err := in.newObject(int(header.byteCount), depth)
 	if err != nil {
-		return nil, nil, err
+		return UnknownData{}, err
 	}
 
-	unknownData := in.buffer[start:][:header.byteCount]
+	unknownBytes := in.buffer[start:][:header.byteCount]
 
-	return unknownData, unknownHandles, nil
+	return UnknownData{Bytes: unknownBytes, Handles: unknownHandles}, nil
 }
 
 func unmarshalEnvelopeContent(ctx MarshalerContext, header envelopeHeader, m Marshaler, in *decoder, depth int, v unsafevalue.Value, mode unmarshalEnvelopeMode) (bool, error) {
@@ -1570,21 +1614,21 @@ func (m *mTable) marshal(ctx MarshalerContext, v unsafevalue.Value, out *encoder
 			} else {
 				// This else clause is redundant with the else clause in the top level if statement but
 				// saves a map lookup in the common case (all fields are known)
-				marshalEnvelopeAbsent(out, envelopeOffset)
+				marshalEnvelopeAbsent(ctx, out, envelopeOffset)
 			}
 		} else if unknownField, ok := unknownData[ordinal]; ok {
 			err := marshalEnvelopeUnknown(
+				ctx,
 				out,
 				envelopeOffset,
 				depth+1,
-				unknownField.Bytes,
-				unknownField.Handles,
+				unknownField,
 			)
 			if err != nil {
 				return err
 			}
 		} else {
-			marshalEnvelopeAbsent(out, envelopeOffset)
+			marshalEnvelopeAbsent(ctx, out, envelopeOffset)
 		}
 
 		ordinal++
@@ -1642,19 +1686,16 @@ func (m *mTable) unmarshal(ctx MarshalerContext, in *decoder, offset int, depth 
 				v.StructFieldOffset(m.presenceOffsets[index]).SetBool(true)
 			}
 		} else {
-			bytes, handles, err := unmarshalEnvelopeUnknown(ctx, in, envelopeOffset, depth+1)
+			unknownDataItem, err := unmarshalEnvelopeUnknown(ctx, in, envelopeOffset, depth+1)
 			if err != nil {
 				return err
 			}
-			if len(bytes) > 0 || len(handles) > 0 {
+			if len(unknownDataItem.Bytes) > 0 || len(unknownDataItem.Handles) > 0 {
 				if unknownData == nil {
 					unknownData = make(map[uint64]UnknownData)
 					v.StructFieldOffset(unknownTableDataOffset).SetInterface(unknownData)
 				}
-				unknownData[ordinal] = UnknownData{
-					Bytes:   bytes,
-					Handles: handles,
-				}
+				unknownData[ordinal] = unknownDataItem
 			}
 		}
 		ordinal++
