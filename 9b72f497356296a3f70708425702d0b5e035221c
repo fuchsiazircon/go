@@ -16,6 +16,63 @@
       "message": "zero out the last 2 bytes?",
       "revId": "9b72f497356296a3f70708425702d0b5e035221c",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "17230547_0c8f662e",
+        "filename": "src/syscall/zx/fidl/encoding_new.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 1333,
+      "author": {
+        "id": 45797
+      },
+      "writtenOn": "2021-07-29T22:07:18Z",
+      "side": 1,
+      "message": "nit: unnecessary else",
+      "range": {
+        "startLine": 1333,
+        "startChar": 3,
+        "endLine": 1333,
+        "endChar": 9
+      },
+      "revId": "9b72f497356296a3f70708425702d0b5e035221c",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ce3eef63_3d7a17a4",
+        "filename": "src/syscall/zx/fidl/encoding_new.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 1355,
+      "author": {
+        "id": 45797
+      },
+      "writtenOn": "2021-07-29T22:07:18Z",
+      "side": 1,
+      "message": "zero out the last 2 bytes?",
+      "revId": "9b72f497356296a3f70708425702d0b5e035221c",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a0f23098_7364bd2f",
+        "filename": "src/syscall/zx/fidl/types.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 42,
+      "author": {
+        "id": 45797
+      },
+      "writtenOn": "2021-07-29T22:07:18Z",
+      "side": 1,
+      "message": "Can we keep this unexported, \"isInline\"?\n\nUser code should not care whether something is inlined.",
+      "revId": "9b72f497356296a3f70708425702d0b5e035221c",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
     }
   ]
 }
