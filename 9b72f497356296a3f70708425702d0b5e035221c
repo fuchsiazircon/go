@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "720d4a02_e938c942",
+        "filename": "src/syscall/zx/fidl/encoding_new.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 1305,
+      "author": {
+        "id": 45797
+      },
+      "writtenOn": "2021-07-29T21:57:31Z",
+      "side": 1,
+      "message": "zero out the last 2 bytes?",
+      "revId": "9b72f497356296a3f70708425702d0b5e035221c",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    }
+  ]
+}
