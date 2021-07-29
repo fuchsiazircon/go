@@ -68,7 +68,7 @@ func (msg *MessageHeader) Marshaler() Marshaler {
 func (ctx MarshalerContext) NewHeader() MessageHeader {
 	var flagByte0 uint8
 	if ctx.UseV2WireFormat {
-		flagByte0 = 1
+		flagByte0 = FidlV2WireFormatFlagMask
 	}
 	return MessageHeader{
 		Flags: [3]uint8{flagByte0, 0, 0},
