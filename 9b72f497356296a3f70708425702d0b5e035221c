@@ -18,6 +18,24 @@
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "c2bd980e_6d8e6072",
+        "filename": "src/syscall/zx/fidl/encoding_new.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 1305,
+      "author": {
+        "id": 5100
+      },
+      "writtenOn": "2021-08-02T16:07:16Z",
+      "side": 1,
+      "message": "I did this intentionally because I thought Go\u0027s buffers were already zero but I guess we reuse them",
+      "parentUuid": "720d4a02_e938c942",
+      "revId": "9b72f497356296a3f70708425702d0b5e035221c",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "17230547_0c8f662e",
@@ -31,6 +49,30 @@
       "writtenOn": "2021-07-29T22:07:18Z",
       "side": 1,
       "message": "nit: unnecessary else",
+      "range": {
+        "startLine": 1333,
+        "startChar": 3,
+        "endLine": 1333,
+        "endChar": 9
+      },
+      "revId": "9b72f497356296a3f70708425702d0b5e035221c",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "665f6dac_8e95d47b",
+        "filename": "src/syscall/zx/fidl/encoding_new.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 1333,
+      "author": {
+        "id": 5100
+      },
+      "writtenOn": "2021-08-02T16:07:16Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "17230547_0c8f662e",
       "range": {
         "startLine": 1333,
         "startChar": 3,
@@ -58,6 +100,24 @@
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "8356c88d_3f463b19",
+        "filename": "src/syscall/zx/fidl/encoding_new.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 1355,
+      "author": {
+        "id": 5100
+      },
+      "writtenOn": "2021-08-02T16:07:16Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ce3eef63_3d7a17a4",
+      "revId": "9b72f497356296a3f70708425702d0b5e035221c",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "a0f23098_7364bd2f",
@@ -71,6 +131,24 @@
       "writtenOn": "2021-07-29T22:07:18Z",
       "side": 1,
       "message": "Can we keep this unexported, \"isInline\"?\n\nUser code should not care whether something is inlined.",
+      "revId": "9b72f497356296a3f70708425702d0b5e035221c",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5cf112c1_3fd0d870",
+        "filename": "src/syscall/zx/fidl/types.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 42,
+      "author": {
+        "id": 5100
+      },
+      "writtenOn": "2021-08-02T16:07:16Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a0f23098_7364bd2f",
       "revId": "9b72f497356296a3f70708425702d0b5e035221c",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
     }
