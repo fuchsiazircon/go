@@ -432,12 +432,8 @@ pkg syscall/zx, const VMFlagSpecific = 16
 pkg syscall/zx, const VMFlagSpecific VMFlag
 pkg syscall/zx, const VMFlagSpecificOverwrite = 32
 pkg syscall/zx, const VMFlagSpecificOverwrite VMFlag
-pkg syscall/zx, const VMOChildOptionCopyOnWrite = 16
-pkg syscall/zx, const VMOChildOptionCopyOnWrite ideal-int
 pkg syscall/zx, const VMOChildOptionNoWrite = 32
 pkg syscall/zx, const VMOChildOptionNoWrite ideal-int
-pkg syscall/zx, const VMOChildOptionPrivatePagerCopy = 16
-pkg syscall/zx, const VMOChildOptionPrivatePagerCopy ideal-int
 pkg syscall/zx, const VMOChildOptionResizable = 4
 pkg syscall/zx, const VMOChildOptionResizable ideal-int
 pkg syscall/zx, const VMOChildOptionSlice = 8

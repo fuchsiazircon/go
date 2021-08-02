@@ -574,10 +574,6 @@ const (
 	VMOChildOptionSlice                                 = 1 << 3 // ZX_VMO_CHILD_SLICE
 	VMOChildOptionSnapshotAtLeastOnWrite                = 1 << 4 // ZX_VMO_CHILD_SNAPSHOT_AT_LEAST_ON_WRITE
 
-	// old clone flags on the path to deprecation
-	VMOChildOptionCopyOnWrite      = 1 << 4 // ZX_VMO_CHILD_COPY_ON_WRITE
-	VMOChildOptionPrivatePagerCopy = 1 << 4 // ZX_VMO_CHILD_PRIVATE_PAGER_COPY
-
 	// optional flags
 	VMOChildOptionResizable = 1 << 2 // ZX_VMO_CHILD_RESIZABLE
 	VMOChildOptionNoWrite   = 1 << 5 // ZX_VMO_CHILD_NO_WRITE
