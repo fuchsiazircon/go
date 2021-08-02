@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c77aaf4d_9d0cdd5a",
+        "filename": "api/fuchsia.txt",
+        "patchSetId": 8
+      },
+      "lineNbr": 1156,
+      "author": {
+        "id": 45797
+      },
+      "writtenOn": "2021-08-02T16:14:32Z",
+      "side": 1,
+      "message": "I think you need to remove this now.",
+      "revId": "7c6009aef8e6574a3307a12316e4930985d19236",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    }
+  ]
+}
