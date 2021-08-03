@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ab9e2d26_2a6d7e0a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 14161
+      },
+      "writtenOn": "2021-08-03T14:26:46Z",
+      "side": 1,
+      "message": "I assume there\u0027s a separate CL for //zircon/system/public/zircon/types.h",
+      "revId": "7137a82f11d395b58bc15f25d0c0838f0c1626da",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    }
+  ]
+}
