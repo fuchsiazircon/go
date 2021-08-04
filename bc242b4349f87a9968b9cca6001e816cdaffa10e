@@ -33,6 +33,24 @@
       "message": "Does this need to wait for a new version of the SDK to roll?  The associated FIDL change has been merged in the main repository, wondering if there is any further steps required on my end to update these flags in the Go bindings, or if this change is now good to go.",
       "revId": "bc242b4349f87a9968b9cca6001e816cdaffa10e",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c0cb650a_64714bce",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 30935
+      },
+      "writtenOn": "2021-08-04T23:06:59Z",
+      "side": 1,
+      "message": "No, this repo doesn\u0027t consume the SDK.",
+      "parentUuid": "f3ae9c7b_0ca1b1ff",
+      "revId": "bc242b4349f87a9968b9cca6001e816cdaffa10e",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
     }
   ]
 }
