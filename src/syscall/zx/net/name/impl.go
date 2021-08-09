@@ -55,15 +55,15 @@ func (_ LookupError) I_EnumIsStrict() bool {
 func (x LookupError) IsUnknown() bool {
 	switch x {
 	case 1:
-		return true
-	case 2:
-		return true
-	case 3:
-		return true
-	case 4:
-		return true
-	default:
 		return false
+	case 2:
+		return false
+	case 3:
+		return false
+	case 4:
+		return false
+	default:
+		return true
 	}
 }
 
@@ -678,12 +678,12 @@ type LookupIpOptions struct {
 	I_unknownData interface{}
 	// Include IPv4 results.
 	//
-	// If absent, interpreted as false.
+	// If not set, interpreted as false.
 	Ipv4Lookup        bool `fidl_ordinal:"1"`
 	Ipv4LookupPresent bool
 	// Include IPv6 results.
 	//
-	// If absent, interpreted as false.
+	// If not set, interpreted as false.
 	Ipv6Lookup        bool `fidl_ordinal:"2"`
 	Ipv6LookupPresent bool
 	// Sort addresses in order of preference.
@@ -691,7 +691,7 @@ type LookupIpOptions struct {
 	// It true, Addresses are sorted according to destination address selection described in [RFC
 	// 6724 Section 6](https://tools.ietf.org/html/rfc6724#section-6).
 	//
-	// If absent, interpreted as false.
+	// If not set, interpreted as false.
 	SortAddresses        bool `fidl_ordinal:"3"`
 	SortAddressesPresent bool
 }

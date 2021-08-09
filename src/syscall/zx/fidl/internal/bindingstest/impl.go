@@ -38,11 +38,11 @@ func (_ TestUcharEnum) I_EnumIsStrict() bool {
 func (x TestUcharEnum) IsUnknown() bool {
 	switch x {
 	case 1:
-		return true
-	case 2:
-		return true
-	default:
 		return false
+	case 2:
+		return false
+	default:
+		return true
 	}
 }
 
