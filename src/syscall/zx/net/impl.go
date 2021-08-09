@@ -53,15 +53,15 @@ func (_ LookupError) I_EnumIsStrict() bool {
 func (x LookupError) IsUnknown() bool {
 	switch x {
 	case 1:
-		return true
-	case 2:
-		return true
-	case 3:
-		return true
-	case 4:
-		return true
-	default:
 		return false
+	case 2:
+		return false
+	case 3:
+		return false
+	case 4:
+		return false
+	default:
+		return true
 	}
 }
 
@@ -103,11 +103,11 @@ func (_ IpVersion) I_EnumIsStrict() bool {
 func (x IpVersion) IsUnknown() bool {
 	switch x {
 	case 1:
-		return true
-	case 2:
-		return true
-	default:
 		return false
+	case 2:
+		return false
+	default:
+		return true
 	}
 }
 

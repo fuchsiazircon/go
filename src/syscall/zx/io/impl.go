@@ -223,13 +223,13 @@ func (_ SeekOrigin) I_EnumIsStrict() bool {
 func (x SeekOrigin) IsUnknown() bool {
 	switch x {
 	case 0:
-		return true
-	case 1:
-		return true
-	case 2:
-		return true
-	default:
 		return false
+	case 1:
+		return false
+	case 2:
+		return false
+	default:
+		return true
 	}
 }
 
