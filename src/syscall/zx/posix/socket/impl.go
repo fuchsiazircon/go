@@ -38,11 +38,11 @@ func (_ TcpCongestionControl) I_EnumIsStrict() bool {
 func (x TcpCongestionControl) IsUnknown() bool {
 	switch x {
 	case 1:
-		return true
-	case 2:
-		return true
-	default:
 		return false
+	case 2:
+		return false
+	default:
+		return true
 	}
 }
 
@@ -98,29 +98,29 @@ func (_ TcpState) I_EnumIsStrict() bool {
 func (x TcpState) IsUnknown() bool {
 	switch x {
 	case 1:
-		return true
-	case 2:
-		return true
-	case 3:
-		return true
-	case 4:
-		return true
-	case 5:
-		return true
-	case 6:
-		return true
-	case 7:
-		return true
-	case 8:
-		return true
-	case 9:
-		return true
-	case 10:
-		return true
-	case 11:
-		return true
-	default:
 		return false
+	case 2:
+		return false
+	case 3:
+		return false
+	case 4:
+		return false
+	case 5:
+		return false
+	case 6:
+		return false
+	case 7:
+		return false
+	case 8:
+		return false
+	case 9:
+		return false
+	case 10:
+		return false
+	case 11:
+		return false
+	default:
+		return true
 	}
 }
 
@@ -182,17 +182,17 @@ func (_ TcpCongestionControlState) I_EnumIsStrict() bool {
 func (x TcpCongestionControlState) IsUnknown() bool {
 	switch x {
 	case 0:
-		return true
-	case 1:
-		return true
-	case 2:
-		return true
-	case 3:
-		return true
-	case 4:
-		return true
-	default:
 		return false
+	case 1:
+		return false
+	case 2:
+		return false
+	case 3:
+		return false
+	case 4:
+		return false
+	default:
+		return true
 	}
 }
 
@@ -242,11 +242,11 @@ func (_ Domain) I_EnumIsStrict() bool {
 func (x Domain) IsUnknown() bool {
 	switch x {
 	case 0:
-		return true
-	case 1:
-		return true
-	default:
 		return false
+	case 1:
+		return false
+	default:
+		return true
 	}
 }
 
@@ -299,11 +299,11 @@ func (_ DatagramSocketProtocol) I_EnumIsStrict() bool {
 func (x DatagramSocketProtocol) IsUnknown() bool {
 	switch x {
 	case 1:
-		return true
-	case 2:
-		return true
-	default:
 		return false
+	case 2:
+		return false
+	default:
+		return true
 	}
 }
 
@@ -347,9 +347,9 @@ func (_ StreamSocketProtocol) I_EnumIsStrict() bool {
 func (x StreamSocketProtocol) IsUnknown() bool {
 	switch x {
 	case 0:
-		return true
-	default:
 		return false
+	default:
+		return true
 	}
 }
 
@@ -652,6 +652,16 @@ var _mBaseSocketGetPeerNameResponse = _bindings.CreateLazyMarshaler(BaseSocketGe
 
 func (msg *BaseSocketGetPeerNameResponse) Marshaler() _bindings.Marshaler {
 	return _mBaseSocketGetPeerNameResponse
+}
+
+type BaseSocketShutdownResponse struct {
+	_ struct{} `fidl:"s" fidl_size_v1:"1" fidl_alignment_v1:"1" fidl_size_v2:"1" fidl_alignment_v2:"1"`
+}
+
+var _mBaseSocketShutdownResponse = _bindings.CreateLazyMarshaler(BaseSocketShutdownResponse{})
+
+func (msg *BaseSocketShutdownResponse) Marshaler() _bindings.Marshaler {
+	return _mBaseSocketShutdownResponse
 }
 
 type BaseSocketShutdown2Response struct {
@@ -1228,16 +1238,6 @@ var _mBaseSocketGetIpv6TrafficClassResponse = _bindings.CreateLazyMarshaler(Base
 
 func (msg *BaseSocketGetIpv6TrafficClassResponse) Marshaler() _bindings.Marshaler {
 	return _mBaseSocketGetIpv6TrafficClassResponse
-}
-
-type DatagramSocketShutdownResponse struct {
-	_ struct{} `fidl:"s" fidl_size_v1:"1" fidl_alignment_v1:"1" fidl_size_v2:"1" fidl_alignment_v2:"1"`
-}
-
-var _mDatagramSocketShutdownResponse = _bindings.CreateLazyMarshaler(DatagramSocketShutdownResponse{})
-
-func (msg *DatagramSocketShutdownResponse) Marshaler() _bindings.Marshaler {
-	return _mDatagramSocketShutdownResponse
 }
 
 type DatagramSocketRecvMsgResponse struct {
@@ -1893,6 +1893,28 @@ var _mbaseSocketWithCtxGetPeerNameResponse = _bindings.CreateLazyMarshaler(baseS
 
 func (msg *baseSocketWithCtxGetPeerNameResponse) Marshaler() _bindings.Marshaler {
 	return _mbaseSocketWithCtxGetPeerNameResponse
+}
+
+type baseSocketWithCtxShutdownRequest struct {
+	_    struct{}     `fidl:"s" fidl_size_v1:"8" fidl_alignment_v1:"8" fidl_size_v2:"8" fidl_alignment_v2:"8"`
+	Mode ShutdownMode `fidl_offset_v1:"0" fidl_offset_v2:"0"`
+}
+
+var _mbaseSocketWithCtxShutdownRequest = _bindings.CreateLazyMarshaler(baseSocketWithCtxShutdownRequest{})
+
+func (msg *baseSocketWithCtxShutdownRequest) Marshaler() _bindings.Marshaler {
+	return _mbaseSocketWithCtxShutdownRequest
+}
+
+type baseSocketWithCtxShutdownResponse struct {
+	_      struct{}                 `fidl:"s" fidl_size_v1:"24" fidl_alignment_v1:"8" fidl_size_v2:"16" fidl_alignment_v2:"8"`
+	Result BaseSocketShutdownResult `fidl_offset_v1:"0" fidl_offset_v2:"0"`
+}
+
+var _mbaseSocketWithCtxShutdownResponse = _bindings.CreateLazyMarshaler(baseSocketWithCtxShutdownResponse{})
+
+func (msg *baseSocketWithCtxShutdownResponse) Marshaler() _bindings.Marshaler {
+	return _mbaseSocketWithCtxShutdownResponse
 }
 
 type baseSocketWithCtxShutdown2Request struct {
@@ -3024,6 +3046,28 @@ func (msg *datagramSocketWithCtxGetPeerNameResponse) Marshaler() _bindings.Marsh
 	return _mdatagramSocketWithCtxGetPeerNameResponse
 }
 
+type datagramSocketWithCtxShutdownRequest struct {
+	_    struct{}     `fidl:"s" fidl_size_v1:"8" fidl_alignment_v1:"8" fidl_size_v2:"8" fidl_alignment_v2:"8"`
+	Mode ShutdownMode `fidl_offset_v1:"0" fidl_offset_v2:"0"`
+}
+
+var _mdatagramSocketWithCtxShutdownRequest = _bindings.CreateLazyMarshaler(datagramSocketWithCtxShutdownRequest{})
+
+func (msg *datagramSocketWithCtxShutdownRequest) Marshaler() _bindings.Marshaler {
+	return _mdatagramSocketWithCtxShutdownRequest
+}
+
+type datagramSocketWithCtxShutdownResponse struct {
+	_      struct{}                 `fidl:"s" fidl_size_v1:"24" fidl_alignment_v1:"8" fidl_size_v2:"16" fidl_alignment_v2:"8"`
+	Result BaseSocketShutdownResult `fidl_offset_v1:"0" fidl_offset_v2:"0"`
+}
+
+var _mdatagramSocketWithCtxShutdownResponse = _bindings.CreateLazyMarshaler(datagramSocketWithCtxShutdownResponse{})
+
+func (msg *datagramSocketWithCtxShutdownResponse) Marshaler() _bindings.Marshaler {
+	return _mdatagramSocketWithCtxShutdownResponse
+}
+
 type datagramSocketWithCtxShutdown2Request struct {
 	_    struct{}     `fidl:"s" fidl_size_v1:"8" fidl_alignment_v1:"8" fidl_size_v2:"8" fidl_alignment_v2:"8"`
 	Mode ShutdownMode `fidl_offset_v1:"0" fidl_offset_v2:"0"`
@@ -3950,28 +3994,6 @@ func (msg *datagramSocketWithCtxGetIpv6TrafficClassResponse) Marshaler() _bindin
 	return _mdatagramSocketWithCtxGetIpv6TrafficClassResponse
 }
 
-type datagramSocketWithCtxShutdownRequest struct {
-	_    struct{}     `fidl:"s" fidl_size_v1:"8" fidl_alignment_v1:"8" fidl_size_v2:"8" fidl_alignment_v2:"8"`
-	Mode ShutdownMode `fidl_offset_v1:"0" fidl_offset_v2:"0"`
-}
-
-var _mdatagramSocketWithCtxShutdownRequest = _bindings.CreateLazyMarshaler(datagramSocketWithCtxShutdownRequest{})
-
-func (msg *datagramSocketWithCtxShutdownRequest) Marshaler() _bindings.Marshaler {
-	return _mdatagramSocketWithCtxShutdownRequest
-}
-
-type datagramSocketWithCtxShutdownResponse struct {
-	_      struct{}                     `fidl:"s" fidl_size_v1:"24" fidl_alignment_v1:"8" fidl_size_v2:"16" fidl_alignment_v2:"8"`
-	Result DatagramSocketShutdownResult `fidl_offset_v1:"0" fidl_offset_v2:"0"`
-}
-
-var _mdatagramSocketWithCtxShutdownResponse = _bindings.CreateLazyMarshaler(datagramSocketWithCtxShutdownResponse{})
-
-func (msg *datagramSocketWithCtxShutdownResponse) Marshaler() _bindings.Marshaler {
-	return _mdatagramSocketWithCtxShutdownResponse
-}
-
 type datagramSocketWithCtxRecvMsgRequest struct {
 	_           struct{}     `fidl:"s" fidl_size_v1:"16" fidl_alignment_v1:"8" fidl_size_v2:"16" fidl_alignment_v2:"8"`
 	WantAddr    bool         `fidl_offset_v1:"0" fidl_offset_v2:"0"`
@@ -4234,6 +4256,28 @@ var _mstreamSocketWithCtxGetPeerNameResponse = _bindings.CreateLazyMarshaler(str
 
 func (msg *streamSocketWithCtxGetPeerNameResponse) Marshaler() _bindings.Marshaler {
 	return _mstreamSocketWithCtxGetPeerNameResponse
+}
+
+type streamSocketWithCtxShutdownRequest struct {
+	_    struct{}     `fidl:"s" fidl_size_v1:"8" fidl_alignment_v1:"8" fidl_size_v2:"8" fidl_alignment_v2:"8"`
+	Mode ShutdownMode `fidl_offset_v1:"0" fidl_offset_v2:"0"`
+}
+
+var _mstreamSocketWithCtxShutdownRequest = _bindings.CreateLazyMarshaler(streamSocketWithCtxShutdownRequest{})
+
+func (msg *streamSocketWithCtxShutdownRequest) Marshaler() _bindings.Marshaler {
+	return _mstreamSocketWithCtxShutdownRequest
+}
+
+type streamSocketWithCtxShutdownResponse struct {
+	_      struct{}                 `fidl:"s" fidl_size_v1:"24" fidl_alignment_v1:"8" fidl_size_v2:"16" fidl_alignment_v2:"8"`
+	Result BaseSocketShutdownResult `fidl_offset_v1:"0" fidl_offset_v2:"0"`
+}
+
+var _mstreamSocketWithCtxShutdownResponse = _bindings.CreateLazyMarshaler(streamSocketWithCtxShutdownResponse{})
+
+func (msg *streamSocketWithCtxShutdownResponse) Marshaler() _bindings.Marshaler {
+	return _mstreamSocketWithCtxShutdownResponse
 }
 
 type streamSocketWithCtxShutdown2Request struct {
@@ -6056,6 +6100,62 @@ func (_m *BaseSocketGetPeerNameResult) SetErr(err fuchsiaposix.Errno) {
 
 func BaseSocketGetPeerNameResultWithErr(err fuchsiaposix.Errno) BaseSocketGetPeerNameResult {
 	var _u BaseSocketGetPeerNameResult
+	_u.SetErr(err)
+	return _u
+}
+
+type I_baseSocketShutdownResultTag uint64
+
+const (
+	BaseSocketShutdownResultResponse = 1 // 0x00000001
+	BaseSocketShutdownResultErr      = 2 // 0x00000002
+)
+
+type BaseSocketShutdownResult struct {
+	I_baseSocketShutdownResultTag `fidl:"x!" fidl_size_v1:"24" fidl_alignment_v1:"8" fidl_size_v2:"16" fidl_alignment_v2:"8" fidl_resource:"false"`
+	Response                      BaseSocketShutdownResponse `fidl_ordinal:"1"`
+	Err                           fuchsiaposix.Errno         `fidl_ordinal:"2"`
+}
+
+func (_m *BaseSocketShutdownResult) reset() {
+	switch _m.I_baseSocketShutdownResultTag {
+	case 1:
+		var _zeroed BaseSocketShutdownResponse
+		_m.Response = _zeroed
+	case 2:
+		var _zeroed fuchsiaposix.Errno
+		_m.Err = _zeroed
+	}
+}
+
+func (_m *BaseSocketShutdownResult) Which() I_baseSocketShutdownResultTag {
+	return _m.I_baseSocketShutdownResultTag
+}
+
+func (_m *BaseSocketShutdownResult) Ordinal() uint64 {
+	return uint64(_m.I_baseSocketShutdownResultTag)
+}
+
+func (_m *BaseSocketShutdownResult) SetResponse(response BaseSocketShutdownResponse) {
+	_m.reset()
+	_m.I_baseSocketShutdownResultTag = BaseSocketShutdownResultResponse
+	_m.Response = response
+}
+
+func BaseSocketShutdownResultWithResponse(response BaseSocketShutdownResponse) BaseSocketShutdownResult {
+	var _u BaseSocketShutdownResult
+	_u.SetResponse(response)
+	return _u
+}
+
+func (_m *BaseSocketShutdownResult) SetErr(err fuchsiaposix.Errno) {
+	_m.reset()
+	_m.I_baseSocketShutdownResultTag = BaseSocketShutdownResultErr
+	_m.Err = err
+}
+
+func BaseSocketShutdownResultWithErr(err fuchsiaposix.Errno) BaseSocketShutdownResult {
+	var _u BaseSocketShutdownResult
 	_u.SetErr(err)
 	return _u
 }
@@ -9140,62 +9240,6 @@ func BaseSocketGetIpv6TrafficClassResultWithErr(err fuchsiaposix.Errno) BaseSock
 	return _u
 }
 
-type I_datagramSocketShutdownResultTag uint64
-
-const (
-	DatagramSocketShutdownResultResponse = 1 // 0x00000001
-	DatagramSocketShutdownResultErr      = 2 // 0x00000002
-)
-
-type DatagramSocketShutdownResult struct {
-	I_datagramSocketShutdownResultTag `fidl:"x!" fidl_size_v1:"24" fidl_alignment_v1:"8" fidl_size_v2:"16" fidl_alignment_v2:"8" fidl_resource:"false"`
-	Response                          DatagramSocketShutdownResponse `fidl_ordinal:"1"`
-	Err                               fuchsiaposix.Errno             `fidl_ordinal:"2"`
-}
-
-func (_m *DatagramSocketShutdownResult) reset() {
-	switch _m.I_datagramSocketShutdownResultTag {
-	case 1:
-		var _zeroed DatagramSocketShutdownResponse
-		_m.Response = _zeroed
-	case 2:
-		var _zeroed fuchsiaposix.Errno
-		_m.Err = _zeroed
-	}
-}
-
-func (_m *DatagramSocketShutdownResult) Which() I_datagramSocketShutdownResultTag {
-	return _m.I_datagramSocketShutdownResultTag
-}
-
-func (_m *DatagramSocketShutdownResult) Ordinal() uint64 {
-	return uint64(_m.I_datagramSocketShutdownResultTag)
-}
-
-func (_m *DatagramSocketShutdownResult) SetResponse(response DatagramSocketShutdownResponse) {
-	_m.reset()
-	_m.I_datagramSocketShutdownResultTag = DatagramSocketShutdownResultResponse
-	_m.Response = response
-}
-
-func DatagramSocketShutdownResultWithResponse(response DatagramSocketShutdownResponse) DatagramSocketShutdownResult {
-	var _u DatagramSocketShutdownResult
-	_u.SetResponse(response)
-	return _u
-}
-
-func (_m *DatagramSocketShutdownResult) SetErr(err fuchsiaposix.Errno) {
-	_m.reset()
-	_m.I_datagramSocketShutdownResultTag = DatagramSocketShutdownResultErr
-	_m.Err = err
-}
-
-func DatagramSocketShutdownResultWithErr(err fuchsiaposix.Errno) DatagramSocketShutdownResult {
-	var _u DatagramSocketShutdownResult
-	_u.SetErr(err)
-	return _u
-}
-
 type I_datagramSocketRecvMsgResultTag uint64
 
 const (
@@ -11857,6 +11901,7 @@ const (
 	BaseSocketDisconnectOrdinal                 uint64 = 0x20eaedba2e0f70a4
 	BaseSocketGetSockNameOrdinal                uint64 = 0x41a618ef19a91f9d
 	BaseSocketGetPeerNameOrdinal                uint64 = 0x4009d08a4beb5e95
+	BaseSocketShutdownOrdinal                   uint64 = 0x382080a1d15b2111
 	BaseSocketShutdown2Ordinal                  uint64 = 0x57d3458f9754763b
 	BaseSocketSetReuseAddressOrdinal            uint64 = 0x1fd74ee8b9a4a876
 	BaseSocketGetReuseAddressOrdinal            uint64 = 0x67b7206b8d1bc0a5
@@ -12084,6 +12129,15 @@ func (p *BaseSocketWithCtxInterface) GetPeerName(ctx_ _bindings.Context) (BaseSo
 }
 
 // Shuts down part of the socket.
+func (p *BaseSocketWithCtxInterface) Shutdown(ctx_ _bindings.Context, mode ShutdownMode) (BaseSocketShutdownResult, error) {
+	req_ := &baseSocketWithCtxShutdownRequest{
+		Mode: mode,
+	}
+	resp_ := &baseSocketWithCtxShutdownResponse{}
+	err_ := ((*_bindings.ChannelProxy)(p)).Call(BaseSocketShutdownOrdinal, req_, resp_)
+	return resp_.Result, err_
+}
+
 func (p *BaseSocketWithCtxInterface) Shutdown2(ctx_ _bindings.Context, mode ShutdownMode) (BaseSocketShutdown2Result, error) {
 	req_ := &baseSocketWithCtxShutdown2Request{
 		Mode: mode,
@@ -12669,6 +12723,7 @@ type BaseSocketWithCtx interface {
 	// Retrieves the remote socket address.
 	GetPeerName(ctx_ _bindings.Context) (BaseSocketGetPeerNameResult, error)
 	// Shuts down part of the socket.
+	Shutdown(ctx_ _bindings.Context, mode ShutdownMode) (BaseSocketShutdownResult, error)
 	Shutdown2(ctx_ _bindings.Context, mode ShutdownMode) (BaseSocketShutdown2Result, error)
 	// Set `SOL_SOCKET` -> `SO_REUSEADDR`.
 	SetReuseAddress(ctx_ _bindings.Context, value bool) (BaseSocketSetReuseAddressResult, error)
@@ -12906,6 +12961,19 @@ func (s_ *BaseSocketWithCtxStub) Dispatch(args_ _bindings.DispatchArgs) (_bindin
 	case BaseSocketGetPeerNameOrdinal:
 		result, err_ := s_.Impl.GetPeerName(args_.Ctx)
 		out_ := baseSocketWithCtxGetPeerNameResponse{}
+		out_.Result = result
+		return &out_, true, err_
+	case BaseSocketShutdownOrdinal:
+		in_ := baseSocketWithCtxShutdownRequest{}
+		marshalerCtx, ok := _bindings.GetMarshalerContext(args_.Ctx)
+		if !ok {
+			return nil, false, _bindings.ErrMissingMarshalerContext
+		}
+		if _, _, err_ := _bindings.UnmarshalWithContext2(marshalerCtx, args_.Bytes, args_.HandleInfos, &in_); err_ != nil {
+			return nil, false, err_
+		}
+		result, err_ := s_.Impl.Shutdown(args_.Ctx, in_.Mode)
+		out_ := baseSocketWithCtxShutdownResponse{}
 		out_.Result = result
 		return &out_, true, err_
 	case BaseSocketShutdown2Ordinal:
@@ -13444,6 +13512,7 @@ const (
 	DatagramSocketDisconnectOrdinal                 uint64 = 0x20eaedba2e0f70a4
 	DatagramSocketGetSockNameOrdinal                uint64 = 0x41a618ef19a91f9d
 	DatagramSocketGetPeerNameOrdinal                uint64 = 0x4009d08a4beb5e95
+	DatagramSocketShutdownOrdinal                   uint64 = 0x382080a1d15b2111
 	DatagramSocketShutdown2Ordinal                  uint64 = 0x57d3458f9754763b
 	DatagramSocketSetReuseAddressOrdinal            uint64 = 0x1fd74ee8b9a4a876
 	DatagramSocketGetReuseAddressOrdinal            uint64 = 0x67b7206b8d1bc0a5
@@ -13499,7 +13568,6 @@ const (
 	DatagramSocketGetIpv6ReceiveTrafficClassOrdinal uint64 = 0x1c8433af11cd4596
 	DatagramSocketSetIpv6TrafficClassOrdinal        uint64 = 0x32da0ca485fad782
 	DatagramSocketGetIpv6TrafficClassOrdinal        uint64 = 0x6ca5b9166c8d3cba
-	DatagramSocketShutdownOrdinal                   uint64 = 0x3c6058976bced940
 	DatagramSocketRecvMsgOrdinal                    uint64 = 0x715341bb02f02b7a
 	DatagramSocketSendMsgOrdinal                    uint64 = 0x359b626d62a7f17b
 	DatagramSocketGetInfoOrdinal                    uint64 = 0x6e3122a6b1830c0f
@@ -13675,6 +13743,15 @@ func (p *DatagramSocketWithCtxInterface) GetPeerName(ctx_ _bindings.Context) (Ba
 }
 
 // Shuts down part of the socket.
+func (p *DatagramSocketWithCtxInterface) Shutdown(ctx_ _bindings.Context, mode ShutdownMode) (BaseSocketShutdownResult, error) {
+	req_ := &datagramSocketWithCtxShutdownRequest{
+		Mode: mode,
+	}
+	resp_ := &datagramSocketWithCtxShutdownResponse{}
+	err_ := ((*_bindings.ChannelProxy)(p)).Call(DatagramSocketShutdownOrdinal, req_, resp_)
+	return resp_.Result, err_
+}
+
 func (p *DatagramSocketWithCtxInterface) Shutdown2(ctx_ _bindings.Context, mode ShutdownMode) (BaseSocketShutdown2Result, error) {
 	req_ := &datagramSocketWithCtxShutdown2Request{
 		Mode: mode,
@@ -14175,16 +14252,6 @@ func (p *DatagramSocketWithCtxInterface) GetIpv6TrafficClass(ctx_ _bindings.Cont
 	return resp_.Result, err_
 }
 
-// Shuts down part of the socket.
-func (p *DatagramSocketWithCtxInterface) Shutdown(ctx_ _bindings.Context, mode ShutdownMode) (DatagramSocketShutdownResult, error) {
-	req_ := &datagramSocketWithCtxShutdownRequest{
-		Mode: mode,
-	}
-	resp_ := &datagramSocketWithCtxShutdownResponse{}
-	err_ := ((*_bindings.ChannelProxy)(p)).Call(DatagramSocketShutdownOrdinal, req_, resp_)
-	return resp_.Result, err_
-}
-
 // Receives a message from the socket.
 func (p *DatagramSocketWithCtxInterface) RecvMsg(ctx_ _bindings.Context, wantAddr bool, dataLen uint32, wantControl bool, flags RecvMsgFlags) (DatagramSocketRecvMsgResult, error) {
 	req_ := &datagramSocketWithCtxRecvMsgRequest{
@@ -14299,6 +14366,7 @@ type DatagramSocketWithCtx interface {
 	// Retrieves the remote socket address.
 	GetPeerName(ctx_ _bindings.Context) (BaseSocketGetPeerNameResult, error)
 	// Shuts down part of the socket.
+	Shutdown(ctx_ _bindings.Context, mode ShutdownMode) (BaseSocketShutdownResult, error)
 	Shutdown2(ctx_ _bindings.Context, mode ShutdownMode) (BaseSocketShutdown2Result, error)
 	// Set `SOL_SOCKET` -> `SO_REUSEADDR`.
 	SetReuseAddress(ctx_ _bindings.Context, value bool) (BaseSocketSetReuseAddressResult, error)
@@ -14409,8 +14477,6 @@ type DatagramSocketWithCtx interface {
 	SetIpv6TrafficClass(ctx_ _bindings.Context, value OptionalUint8) (BaseSocketSetIpv6TrafficClassResult, error)
 	// Get `SOL_IPV6` -> `IPV6_TCLASS`.
 	GetIpv6TrafficClass(ctx_ _bindings.Context) (BaseSocketGetIpv6TrafficClassResult, error)
-	// Shuts down part of the socket.
-	Shutdown(ctx_ _bindings.Context, mode ShutdownMode) (DatagramSocketShutdownResult, error)
 	// Receives a message from the socket.
 	RecvMsg(ctx_ _bindings.Context, wantAddr bool, dataLen uint32, wantControl bool, flags RecvMsgFlags) (DatagramSocketRecvMsgResult, error)
 	// Sends a message on the socket.
@@ -14544,6 +14610,19 @@ func (s_ *DatagramSocketWithCtxStub) Dispatch(args_ _bindings.DispatchArgs) (_bi
 	case DatagramSocketGetPeerNameOrdinal:
 		result, err_ := s_.Impl.GetPeerName(args_.Ctx)
 		out_ := datagramSocketWithCtxGetPeerNameResponse{}
+		out_.Result = result
+		return &out_, true, err_
+	case DatagramSocketShutdownOrdinal:
+		in_ := datagramSocketWithCtxShutdownRequest{}
+		marshalerCtx, ok := _bindings.GetMarshalerContext(args_.Ctx)
+		if !ok {
+			return nil, false, _bindings.ErrMissingMarshalerContext
+		}
+		if _, _, err_ := _bindings.UnmarshalWithContext2(marshalerCtx, args_.Bytes, args_.HandleInfos, &in_); err_ != nil {
+			return nil, false, err_
+		}
+		result, err_ := s_.Impl.Shutdown(args_.Ctx, in_.Mode)
+		out_ := datagramSocketWithCtxShutdownResponse{}
 		out_.Result = result
 		return &out_, true, err_
 	case DatagramSocketShutdown2Ordinal:
@@ -15053,19 +15132,6 @@ func (s_ *DatagramSocketWithCtxStub) Dispatch(args_ _bindings.DispatchArgs) (_bi
 		out_ := datagramSocketWithCtxGetIpv6TrafficClassResponse{}
 		out_.Result = result
 		return &out_, true, err_
-	case DatagramSocketShutdownOrdinal:
-		in_ := datagramSocketWithCtxShutdownRequest{}
-		marshalerCtx, ok := _bindings.GetMarshalerContext(args_.Ctx)
-		if !ok {
-			return nil, false, _bindings.ErrMissingMarshalerContext
-		}
-		if _, _, err_ := _bindings.UnmarshalWithContext2(marshalerCtx, args_.Bytes, args_.HandleInfos, &in_); err_ != nil {
-			return nil, false, err_
-		}
-		result, err_ := s_.Impl.Shutdown(args_.Ctx, in_.Mode)
-		out_ := datagramSocketWithCtxShutdownResponse{}
-		out_.Result = result
-		return &out_, true, err_
 	case DatagramSocketRecvMsgOrdinal:
 		in_ := datagramSocketWithCtxRecvMsgRequest{}
 		marshalerCtx, ok := _bindings.GetMarshalerContext(args_.Ctx)
@@ -15126,6 +15192,7 @@ const (
 	StreamSocketDisconnectOrdinal                 uint64 = 0x20eaedba2e0f70a4
 	StreamSocketGetSockNameOrdinal                uint64 = 0x41a618ef19a91f9d
 	StreamSocketGetPeerNameOrdinal                uint64 = 0x4009d08a4beb5e95
+	StreamSocketShutdownOrdinal                   uint64 = 0x382080a1d15b2111
 	StreamSocketShutdown2Ordinal                  uint64 = 0x57d3458f9754763b
 	StreamSocketSetReuseAddressOrdinal            uint64 = 0x1fd74ee8b9a4a876
 	StreamSocketGetReuseAddressOrdinal            uint64 = 0x67b7206b8d1bc0a5
@@ -15383,6 +15450,15 @@ func (p *StreamSocketWithCtxInterface) GetPeerName(ctx_ _bindings.Context) (Base
 }
 
 // Shuts down part of the socket.
+func (p *StreamSocketWithCtxInterface) Shutdown(ctx_ _bindings.Context, mode ShutdownMode) (BaseSocketShutdownResult, error) {
+	req_ := &streamSocketWithCtxShutdownRequest{
+		Mode: mode,
+	}
+	resp_ := &streamSocketWithCtxShutdownResponse{}
+	err_ := ((*_bindings.ChannelProxy)(p)).Call(StreamSocketShutdownOrdinal, req_, resp_)
+	return resp_.Result, err_
+}
+
 func (p *StreamSocketWithCtxInterface) Shutdown2(ctx_ _bindings.Context, mode ShutdownMode) (BaseSocketShutdown2Result, error) {
 	req_ := &streamSocketWithCtxShutdown2Request{
 		Mode: mode,
@@ -16236,6 +16312,7 @@ type StreamSocketWithCtx interface {
 	// Retrieves the remote socket address.
 	GetPeerName(ctx_ _bindings.Context) (BaseSocketGetPeerNameResult, error)
 	// Shuts down part of the socket.
+	Shutdown(ctx_ _bindings.Context, mode ShutdownMode) (BaseSocketShutdownResult, error)
 	Shutdown2(ctx_ _bindings.Context, mode ShutdownMode) (BaseSocketShutdown2Result, error)
 	// Set `SOL_SOCKET` -> `SO_REUSEADDR`.
 	SetReuseAddress(ctx_ _bindings.Context, value bool) (BaseSocketSetReuseAddressResult, error)
@@ -16534,6 +16611,19 @@ func (s_ *StreamSocketWithCtxStub) Dispatch(args_ _bindings.DispatchArgs) (_bind
 	case StreamSocketGetPeerNameOrdinal:
 		result, err_ := s_.Impl.GetPeerName(args_.Ctx)
 		out_ := streamSocketWithCtxGetPeerNameResponse{}
+		out_.Result = result
+		return &out_, true, err_
+	case StreamSocketShutdownOrdinal:
+		in_ := streamSocketWithCtxShutdownRequest{}
+		marshalerCtx, ok := _bindings.GetMarshalerContext(args_.Ctx)
+		if !ok {
+			return nil, false, _bindings.ErrMissingMarshalerContext
+		}
+		if _, _, err_ := _bindings.UnmarshalWithContext2(marshalerCtx, args_.Bytes, args_.HandleInfos, &in_); err_ != nil {
+			return nil, false, err_
+		}
+		result, err_ := s_.Impl.Shutdown(args_.Ctx, in_.Mode)
+		out_ := streamSocketWithCtxShutdownResponse{}
 		out_.Result = result
 		return &out_, true, err_
 	case StreamSocketShutdown2Ordinal:

@@ -89,33 +89,33 @@ func (_ LogLevelFilter) I_EnumIsStrict() bool {
 func (x LogLevelFilter) IsUnknown() bool {
 	switch x {
 	case -1:
-		return true
-	case 0:
-		return true
-	case 1:
-		return true
-	case 2:
-		return true
-	case 3:
-		return true
-	case -127:
-		return true
-	case 16:
-		return true
-	case 32:
-		return true
-	case 48:
-		return true
-	case 64:
-		return true
-	case 80:
-		return true
-	case 96:
-		return true
-	case 127:
-		return true
-	default:
 		return false
+	case 0:
+		return false
+	case 1:
+		return false
+	case 2:
+		return false
+	case 3:
+		return false
+	case -127:
+		return false
+	case 16:
+		return false
+	case 32:
+		return false
+	case 48:
+		return false
+	case 64:
+		return false
+	case 80:
+		return false
+	case 96:
+		return false
+	case 127:
+		return false
+	default:
+		return true
 	}
 }
 

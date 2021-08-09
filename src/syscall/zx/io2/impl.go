@@ -82,11 +82,11 @@ func (_ RightsResolution) I_EnumIsStrict() bool {
 func (x RightsResolution) IsUnknown() bool {
 	switch x {
 	case 1:
-		return true
-	case 2:
-		return true
-	default:
 		return false
+	case 2:
+		return false
+	default:
+		return true
 	}
 }
 
@@ -141,15 +141,15 @@ func (_ OpenMode) I_EnumIsStrict() bool {
 func (x OpenMode) IsUnknown() bool {
 	switch x {
 	case 1:
-		return true
-	case 2:
-		return true
-	case 3:
-		return true
-	case 268435456:
-		return true
-	default:
 		return false
+	case 2:
+		return false
+	case 3:
+		return false
+	case 268435456:
+		return false
+	default:
+		return true
 	}
 }
 
@@ -205,13 +205,13 @@ func (_ SeekOrigin) I_EnumIsStrict() bool {
 func (x SeekOrigin) IsUnknown() bool {
 	switch x {
 	case 0:
-		return true
-	case 1:
-		return true
-	case 2:
-		return true
-	default:
 		return false
+	case 1:
+		return false
+	case 2:
+		return false
+	default:
+		return true
 	}
 }
 
@@ -263,13 +263,13 @@ func (_ AdvisoryLockType) I_EnumIsStrict() bool {
 func (x AdvisoryLockType) IsUnknown() bool {
 	switch x {
 	case 1:
-		return true
-	case 2:
-		return true
-	case 3:
-		return true
-	default:
 		return false
+	case 2:
+		return false
+	case 3:
+		return false
+	default:
+		return true
 	}
 }
 

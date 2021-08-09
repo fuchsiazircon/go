@@ -64,13 +64,13 @@ func (_ FrameType) I_EnumIsStrict() bool {
 func (x FrameType) IsUnknown() bool {
 	switch x {
 	case 1:
-		return true
-	case 2:
-		return true
-	case 3:
-		return true
-	default:
 		return false
+	case 2:
+		return false
+	case 3:
+		return false
+	default:
+		return true
 	}
 }
 
@@ -110,9 +110,9 @@ func (_ InfoType) I_EnumIsStrict() bool {
 func (x InfoType) IsUnknown() bool {
 	switch x {
 	case 0:
-		return true
-	default:
 		return false
+	default:
+		return true
 	}
 }
 
@@ -163,15 +163,15 @@ func (_ RxAcceleration) I_EnumIsStrict() bool {
 func (x RxAcceleration) IsUnknown() bool {
 	switch x {
 	case 0:
-		return true
-	case 1:
-		return true
-	case 2:
-		return true
-	case 3:
-		return true
-	default:
 		return false
+	case 1:
+		return false
+	case 2:
+		return false
+	case 3:
+		return false
+	default:
+		return true
 	}
 }
 
@@ -228,15 +228,15 @@ func (_ TxAcceleration) I_EnumIsStrict() bool {
 func (x TxAcceleration) IsUnknown() bool {
 	switch x {
 	case 0:
-		return true
-	case 1:
-		return true
-	case 2:
-		return true
-	case 3:
-		return true
-	default:
 		return false
+	case 1:
+		return false
+	case 2:
+		return false
+	case 3:
+		return false
+	default:
+		return true
 	}
 }
 
@@ -287,13 +287,13 @@ func (_ MacFilterMode) I_EnumIsStrict() bool {
 func (x MacFilterMode) IsUnknown() bool {
 	switch x {
 	case 0:
-		return true
-	case 1:
-		return true
-	case 2:
-		return true
-	default:
 		return false
+	case 1:
+		return false
+	case 2:
+		return false
+	default:
+		return true
 	}
 }
 
@@ -339,17 +339,17 @@ func (_ DeviceClass) I_EnumIsStrict() bool {
 func (x DeviceClass) IsUnknown() bool {
 	switch x {
 	case 0:
-		return true
-	case 1:
-		return true
-	case 2:
-		return true
-	case 3:
-		return true
-	case 4:
-		return true
-	default:
 		return false
+	case 1:
+		return false
+	case 2:
+		return false
+	case 3:
+		return false
+	case 4:
+		return false
+	default:
+		return true
 	}
 }
 

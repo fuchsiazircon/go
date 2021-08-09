@@ -54,11 +54,11 @@ func (_ Format) I_EnumIsStrict() bool {
 func (x Format) IsUnknown() bool {
 	switch x {
 	case 1:
-		return true
-	case 2:
-		return true
-	default:
 		return false
+	case 2:
+		return false
+	default:
+		return true
 	}
 }
 
@@ -95,9 +95,9 @@ func (_ ReaderError) I_EnumIsStrict() bool {
 func (x ReaderError) IsUnknown() bool {
 	switch x {
 	case 1:
-		return true
-	default:
 		return false
+	default:
+		return true
 	}
 }
 
@@ -145,13 +145,13 @@ func (_ StreamMode) I_EnumIsStrict() bool {
 func (x StreamMode) IsUnknown() bool {
 	switch x {
 	case 1:
-		return true
-	case 2:
-		return true
-	case 3:
-		return true
-	default:
 		return false
+	case 2:
+		return false
+	case 3:
+		return false
+	default:
+		return true
 	}
 }
 
@@ -198,13 +198,13 @@ func (_ DataType) I_EnumIsStrict() bool {
 func (x DataType) IsUnknown() bool {
 	switch x {
 	case 1:
-		return true
-	case 2:
-		return true
-	case 3:
-		return true
-	default:
 		return false
+	case 2:
+		return false
+	case 3:
+		return false
+	default:
+		return true
 	}
 }
 
@@ -264,19 +264,19 @@ func (_ Severity) I_EnumIsStrict() bool {
 func (x Severity) IsUnknown() bool {
 	switch x {
 	case 16:
-		return true
-	case 32:
-		return true
-	case 48:
-		return true
-	case 64:
-		return true
-	case 80:
-		return true
-	case 96:
-		return true
-	default:
 		return false
+	case 32:
+		return false
+	case 48:
+		return false
+	case 64:
+		return false
+	case 80:
+		return false
+	case 96:
+		return false
+	default:
+		return true
 	}
 }
 
