@@ -650,6 +650,7 @@ func growstack(n int) {
 func use(x [8 << 18]byte) {}
 
 func TestBlockProfile(t *testing.T) {
+	t.Skip("TODO(https://github.com/golang/go/issues/37844): known flake")
 	type TestCase struct {
 		name string
 		f    func()
