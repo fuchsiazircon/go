@@ -188,7 +188,7 @@ func (p *ChannelProxy) read(header *MessageHeader, poolBytes []byte, poolHandleI
 	objBytes := poolBytes[:nb]
 	handleInfos := poolHandleInfos[:nh]
 
-	hnb, _, err := Unmarshal(objBytes, nil, header)
+	hnb, _, err := UnmarshalWithContext2(header.NewCtx(), objBytes, nil, header)
 	if err != nil {
 		return nil, nil, err
 	}
