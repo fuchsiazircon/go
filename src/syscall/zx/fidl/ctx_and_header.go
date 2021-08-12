@@ -8,6 +8,11 @@ const FidlWireFormatMagicNumberInitial = 0x01
 
 const FidlV2WireFormatFlagMask = 0x02
 
+var v2EncodeEnabled bool = false
+
+func EnableV2Encode()  { v2EncodeEnabled = true }
+func DisableV2Encode() { v2EncodeEnabled = false }
+
 // MarshalerContext stores flags to control marshaling/unmarshaling.
 //
 // This is currently empty. We keep it around to ease the implementation of
@@ -23,7 +28,7 @@ func (ctx MarshalerContext) isV2WireFormatDecodingEnabled() bool {
 // newCtx returns the default context.
 // During migrations, this controls the default write path.
 func newCtx() MarshalerContext {
-	return MarshalerContext{UseV2WireFormat: false}
+	return MarshalerContext{UseV2WireFormat: v2EncodeEnabled}
 }
 
 // MessageHeader represents a transactional message header.

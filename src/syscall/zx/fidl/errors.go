@@ -234,6 +234,8 @@ func toString(value interface{}) string {
 	}
 	t := reflect.TypeOf(value)
 	switch t.Kind() {
+	case reflect.Bool:
+		return strconv.FormatBool(value.(bool))
 	case reflect.Int, reflect.Int8, reflect.Int16, reflect.Int32, reflect.Int64:
 		return strconv.FormatInt(reflect.ValueOf(value).Int(), 10)
 	case reflect.Uint, reflect.Uint8, reflect.Uint16, reflect.Uint32, reflect.Uint64:

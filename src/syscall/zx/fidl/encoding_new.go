@@ -1398,7 +1398,6 @@ func unmarshalEnvelopeHeader(ctx MarshalerContext, in *decoder, offset int) (env
 		default:
 			return h, newValueError(ErrBadInlineIndicatorEncoding, h)
 		}
-
 	} else {
 		h = envelopeHeader{
 			byteCount:   in.readUint32(offset),
@@ -1518,7 +1517,7 @@ func unmarshalEnvelope(ctx MarshalerContext, m Marshaler, in *decoder, offset in
 
 	shouldBeInlined := ctx.UseV2WireFormat && m.getUnmarshalSize(ctx) <= 4
 	if header.isInline != shouldBeInlined {
-		return false, newExpectError(ErrInvalidInlineBitValueInEnvelope, header.isInline, shouldBeInlined)
+		return false, newExpectError(ErrInvalidInlineBitValueInEnvelope, shouldBeInlined, header.isInline)
 	}
 
 	if !header.isPresent(ctx) {
