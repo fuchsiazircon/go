@@ -1322,24 +1322,6 @@ func marshalEnvelopeAbsent(ctx MarshalerContext, out *encoder, offset int) {
 }
 
 func marshalEnvelopeUnknown(ctx MarshalerContext, out *encoder, offset int, depth int, unknownData UnknownData) error {
-	if ctx.UseV2WireFormat && unknownData.isInline {
-		if len(unknownData.Bytes) > 4 {
-			panic("inline envelopes can only hold at most 4 bytes")
-		}
-		copy(out.buffer[offset:], unknownData.Bytes)
-		out.writeUint16(offset+4, uint16(len(unknownData.Handles)))
-		out.writeUint16(offset+6, 1)
-		return nil
-
-	}
-
-	outOfLineOffset, err := out.newObject(len(unknownData.Bytes), depth)
-	if err != nil {
-		return err
-	}
-
-	copy(out.buffer[outOfLineOffset:], unknownData.Bytes)
-
 	for _, info := range unknownData.Handles {
 		out.handleDispositions = append(out.handleDispositions, zx.HandleDisposition{
 			Operation: zx.HandleOpMove,
@@ -1349,6 +1331,20 @@ func marshalEnvelopeUnknown(ctx MarshalerContext, out *encoder, offset int, dept
 			Result:    zx.ErrOk,
 		})
 	}
+
+	if ctx.UseV2WireFormat && len(unknownData.Bytes) <= 4 {
+		copy(out.buffer[offset:], unknownData.Bytes)
+		out.writeUint16(offset+4, uint16(len(unknownData.Handles)))
+		out.writeUint16(offset+6, 1)
+		return nil
+	}
+
+	outOfLineOffset, err := out.newObject(len(unknownData.Bytes), depth)
+	if err != nil {
+		return err
+	}
+
+	copy(out.buffer[outOfLineOffset:], unknownData.Bytes)
 
 	if ctx.UseV2WireFormat {
 		out.writeUint32(offset, uint32(len(unknownData.Bytes)))
@@ -1454,7 +1450,7 @@ func unmarshalEnvelopeUnknown(ctx MarshalerContext, in *decoder, offset int, dep
 
 	if header.isInline {
 		unknownBytes := in.buffer[offset:][:4]
-		return UnknownData{isInline: true, Bytes: unknownBytes, Handles: unknownHandles}, nil
+		return UnknownData{Bytes: unknownBytes, Handles: unknownHandles}, nil
 	}
 
 	start, err := in.newObject(int(header.byteCount), depth)
