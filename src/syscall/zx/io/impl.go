@@ -390,6 +390,19 @@ func (msg *StreamSocket) Marshaler() _bindings.Marshaler {
 	return _mStreamSocket
 }
 
+// A [`NodeInfo`] variant.
+type RawSocket struct {
+	_ struct{} `fidl:"s" fidl_size_v1:"4" fidl_alignment_v1:"4" fidl_size_v2:"4" fidl_alignment_v2:"4"`
+	// See [`fuchsia.posix.socket.raw.Socket`] for details.
+	Event _zx.Handle `fidl_offset_v1:"0" fidl_offset_v2:"0" fidl_handle_subtype:"16" fidl_handle_rights:"2147483648" fidl_bounds:"0"`
+}
+
+var _mRawSocket = _bindings.CreateLazyMarshaler(RawSocket{})
+
+func (msg *RawSocket) Marshaler() _bindings.Marshaler {
+	return _mRawSocket
+}
+
 // NodeAttributes defines generic information about a filesystem node.
 type NodeAttributes struct {
 	_ struct{} `fidl:"s" fidl_size_v1:"56" fidl_alignment_v1:"8" fidl_size_v2:"56" fidl_alignment_v2:"8"`
@@ -1886,6 +1899,7 @@ const (
 	NodeInfoTty            = 7  // 0x00000007
 	NodeInfoDatagramSocket = 9  // 0x00000009
 	NodeInfoStreamSocket   = 10 // 0x0000000a
+	NodeInfoRawSocket      = 11 // 0x0000000b
 )
 
 // Connection information.
@@ -1908,6 +1922,8 @@ type NodeInfo struct {
 	DatagramSocket DatagramSocket `fidl_ordinal:"9"`
 	// The connection composes [`fuchsia.posix.socket/StreamSocket`].
 	StreamSocket StreamSocket `fidl_ordinal:"10"`
+	// The connection composes [`fuchsia.posix.socket.raw/Socket`].
+	RawSocket RawSocket `fidl_ordinal:"11"`
 }
 
 func (_m *NodeInfo) reset() {
@@ -1939,6 +1955,9 @@ func (_m *NodeInfo) reset() {
 	case 10:
 		var _zeroed StreamSocket
 		_m.StreamSocket = _zeroed
+	case 11:
+		var _zeroed RawSocket
+		_m.RawSocket = _zeroed
 	}
 }
 
@@ -2055,6 +2074,18 @@ func (_m *NodeInfo) SetStreamSocket(streamSocket StreamSocket) {
 func NodeInfoWithStreamSocket(streamSocket StreamSocket) NodeInfo {
 	var _u NodeInfo
 	_u.SetStreamSocket(streamSocket)
+	return _u
+}
+
+func (_m *NodeInfo) SetRawSocket(rawSocket RawSocket) {
+	_m.reset()
+	_m.I_nodeInfoTag = NodeInfoRawSocket
+	_m.RawSocket = rawSocket
+}
+
+func NodeInfoWithRawSocket(rawSocket RawSocket) NodeInfo {
+	var _u NodeInfo
+	_u.SetRawSocket(rawSocket)
 	return _u
 }
 
