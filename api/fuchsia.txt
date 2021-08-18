@@ -1283,10 +1283,12 @@ pkg syscall/zx/hardware/network, const DeviceClassEthernet = 1
 pkg syscall/zx/hardware/network, const DeviceClassEthernet DeviceClass
 pkg syscall/zx/hardware/network, const DeviceClassPpp = 3
 pkg syscall/zx/hardware/network, const DeviceClassPpp DeviceClass
-pkg syscall/zx/hardware/network, const DeviceClassUnknown = 0
-pkg syscall/zx/hardware/network, const DeviceClassUnknown DeviceClass
+pkg syscall/zx/hardware/network, const DeviceClassVirtual = 0
+pkg syscall/zx/hardware/network, const DeviceClassVirtual DeviceClass
 pkg syscall/zx/hardware/network, const DeviceClassWlan = 2
 pkg syscall/zx/hardware/network, const DeviceClassWlan DeviceClass
+pkg syscall/zx/hardware/network, const DeviceClassWlanAp = 5
+pkg syscall/zx/hardware/network, const DeviceClassWlanAp DeviceClass
 pkg syscall/zx/hardware/network, const DeviceGetInfoOrdinal = 4345987561275952982
 pkg syscall/zx/hardware/network, const DeviceGetInfoOrdinal uint64
 pkg syscall/zx/hardware/network, const DeviceGetPortOrdinal = 3749956066270225062
@@ -2200,6 +2202,8 @@ pkg syscall/zx/io, const NodeInfoFile = 2
 pkg syscall/zx/io, const NodeInfoFile ideal-int
 pkg syscall/zx/io, const NodeInfoPipe = 4
 pkg syscall/zx/io, const NodeInfoPipe ideal-int
+pkg syscall/zx/io, const NodeInfoRawSocket = 11
+pkg syscall/zx/io, const NodeInfoRawSocket ideal-int
 pkg syscall/zx/io, const NodeInfoService = 1
 pkg syscall/zx/io, const NodeInfoService ideal-int
 pkg syscall/zx/io, const NodeInfoStreamSocket = 10
@@ -2304,6 +2308,7 @@ pkg syscall/zx/io, func NodeInfoWithDevice(Device) NodeInfo
 pkg syscall/zx/io, func NodeInfoWithDirectory(DirectoryObject) NodeInfo
 pkg syscall/zx/io, func NodeInfoWithFile(FileObject) NodeInfo
 pkg syscall/zx/io, func NodeInfoWithPipe(Pipe) NodeInfo
+pkg syscall/zx/io, func NodeInfoWithRawSocket(RawSocket) NodeInfo
 pkg syscall/zx/io, func NodeInfoWithService(Service) NodeInfo
 pkg syscall/zx/io, func NodeInfoWithStreamSocket(StreamSocket) NodeInfo
 pkg syscall/zx/io, func NodeInfoWithTty(Tty) NodeInfo
@@ -2432,6 +2437,7 @@ pkg syscall/zx/io, method (*NodeInfo) SetDevice(Device)
 pkg syscall/zx/io, method (*NodeInfo) SetDirectory(DirectoryObject)
 pkg syscall/zx/io, method (*NodeInfo) SetFile(FileObject)
 pkg syscall/zx/io, method (*NodeInfo) SetPipe(Pipe)
+pkg syscall/zx/io, method (*NodeInfo) SetRawSocket(RawSocket)
 pkg syscall/zx/io, method (*NodeInfo) SetService(Service)
 pkg syscall/zx/io, method (*NodeInfo) SetStreamSocket(StreamSocket)
 pkg syscall/zx/io, method (*NodeInfo) SetTty(Tty)
@@ -2452,6 +2458,7 @@ pkg syscall/zx/io, method (*NodeWithCtxStub) Dispatch(fidl.DispatchArgs) (fidl.M
 pkg syscall/zx/io, method (*NodeWithCtxTransitionalBase) NodeGetFlags(context.Context) (int32, uint32, error)
 pkg syscall/zx/io, method (*NodeWithCtxTransitionalBase) NodeSetFlags(context.Context, uint32) (int32, error)
 pkg syscall/zx/io, method (*Pipe) Marshaler() fidl.Marshaler
+pkg syscall/zx/io, method (*RawSocket) Marshaler() fidl.Marshaler
 pkg syscall/zx/io, method (*Service) Marshaler() fidl.Marshaler
 pkg syscall/zx/io, method (*StreamSocket) Marshaler() fidl.Marshaler
 pkg syscall/zx/io, method (*Tty) Marshaler() fidl.Marshaler
@@ -2615,6 +2622,7 @@ pkg syscall/zx/io, type NodeInfo struct, Device Device
 pkg syscall/zx/io, type NodeInfo struct, Directory DirectoryObject
 pkg syscall/zx/io, type NodeInfo struct, File FileObject
 pkg syscall/zx/io, type NodeInfo struct, Pipe Pipe
+pkg syscall/zx/io, type NodeInfo struct, RawSocket RawSocket
 pkg syscall/zx/io, type NodeInfo struct, Service Service
 pkg syscall/zx/io, type NodeInfo struct, StreamSocket StreamSocket
 pkg syscall/zx/io, type NodeInfo struct, Tty Tty
@@ -2638,6 +2646,8 @@ pkg syscall/zx/io, type NodeWithCtxStub struct, Impl NodeWithCtx
 pkg syscall/zx/io, type NodeWithCtxTransitionalBase struct
 pkg syscall/zx/io, type Pipe struct
 pkg syscall/zx/io, type Pipe struct, Socket zx.Socket
+pkg syscall/zx/io, type RawSocket struct
+pkg syscall/zx/io, type RawSocket struct, Event zx.Handle
 pkg syscall/zx/io, type SeekOrigin uint32
 pkg syscall/zx/io, type Service struct
 pkg syscall/zx/io, type StreamSocket struct
@@ -4093,8 +4103,6 @@ pkg syscall/zx/io2, type UnlinkOptions struct, I_unknownData interface{}
 pkg syscall/zx/io2, type VmoFlags uint64
 pkg syscall/zx/logger, const ComponentNamePlaceholderTag = "COMPONENT_NAME"
 pkg syscall/zx/logger, const ComponentNamePlaceholderTag string
-pkg syscall/zx/logger, const LogDumpLogsOrdinal = 5677235824019750106
-pkg syscall/zx/logger, const LogDumpLogsOrdinal uint64
 pkg syscall/zx/logger, const LogDumpLogsSafeOrdinal = 1505222195749004569
 pkg syscall/zx/logger, const LogDumpLogsSafeOrdinal uint64
 pkg syscall/zx/logger, const LogLevelDefault = 48
@@ -4125,8 +4133,6 @@ pkg syscall/zx/logger, const LogLevelFilterTrace = 16
 pkg syscall/zx/logger, const LogLevelFilterTrace LogLevelFilter
 pkg syscall/zx/logger, const LogLevelFilterWarn = 64
 pkg syscall/zx/logger, const LogLevelFilterWarn LogLevelFilter
-pkg syscall/zx/logger, const LogListenOrdinal = 5193530230735566936
-pkg syscall/zx/logger, const LogListenOrdinal uint64
 pkg syscall/zx/logger, const LogListenSafeOrdinal = 5643638173917143473
 pkg syscall/zx/logger, const LogListenSafeOrdinal uint64
 pkg syscall/zx/logger, const LogListenSafeWithSelectorsOrdinal = 1960844265602547838
@@ -4206,10 +4212,8 @@ pkg syscall/zx/logger, method (*LogSinkWithCtxInterface) Handle() *zx.Handle
 pkg syscall/zx/logger, method (*LogSinkWithCtxInterfaceRequest) Handle() *zx.Handle
 pkg syscall/zx/logger, method (*LogSinkWithCtxStub) Dispatch(fidl.DispatchArgs) (fidl.Message, bool, error)
 pkg syscall/zx/logger, method (*LogSinkWithCtxTransitionalBase) ConnectStructured(context.Context, zx.Socket) error
-pkg syscall/zx/logger, method (*LogWithCtxInterface) DumpLogs(context.Context, LogListenerWithCtxInterface, *LogFilterOptions) error
 pkg syscall/zx/logger, method (*LogWithCtxInterface) DumpLogsSafe(context.Context, LogListenerSafeWithCtxInterface, *LogFilterOptions) error
 pkg syscall/zx/logger, method (*LogWithCtxInterface) Handle() *zx.Handle
-pkg syscall/zx/logger, method (*LogWithCtxInterface) Listen(context.Context, LogListenerWithCtxInterface, *LogFilterOptions) error
 pkg syscall/zx/logger, method (*LogWithCtxInterface) ListenSafe(context.Context, LogListenerSafeWithCtxInterface, *LogFilterOptions) error
 pkg syscall/zx/logger, method (*LogWithCtxInterface) ListenSafeWithSelectors(context.Context, LogListenerSafeWithCtxInterface, *LogFilterOptions, []LogInterestSelector) error
 pkg syscall/zx/logger, method (*LogWithCtxInterfaceRequest) Handle() *zx.Handle
@@ -4285,10 +4289,8 @@ pkg syscall/zx/logger, type LogSinkWithCtxInterfaceRequest struct, embedded zx.C
 pkg syscall/zx/logger, type LogSinkWithCtxStub struct
 pkg syscall/zx/logger, type LogSinkWithCtxStub struct, Impl LogSinkWithCtx
 pkg syscall/zx/logger, type LogSinkWithCtxTransitionalBase struct
-pkg syscall/zx/logger, type LogWithCtx interface { DumpLogs, DumpLogsSafe, Listen, ListenSafe, ListenSafeWithSelectors }
-pkg syscall/zx/logger, type LogWithCtx interface, DumpLogs(context.Context, LogListenerWithCtxInterface, *LogFilterOptions) error
+pkg syscall/zx/logger, type LogWithCtx interface { DumpLogsSafe, ListenSafe, ListenSafeWithSelectors }
 pkg syscall/zx/logger, type LogWithCtx interface, DumpLogsSafe(context.Context, LogListenerSafeWithCtxInterface, *LogFilterOptions) error
-pkg syscall/zx/logger, type LogWithCtx interface, Listen(context.Context, LogListenerWithCtxInterface, *LogFilterOptions) error
 pkg syscall/zx/logger, type LogWithCtx interface, ListenSafe(context.Context, LogListenerSafeWithCtxInterface, *LogFilterOptions) error
 pkg syscall/zx/logger, type LogWithCtx interface, ListenSafeWithSelectors(context.Context, LogListenerSafeWithCtxInterface, *LogFilterOptions, []LogInterestSelector) error
 pkg syscall/zx/logger, type LogWithCtxInterface struct

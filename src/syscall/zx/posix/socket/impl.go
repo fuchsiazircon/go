@@ -14253,6 +14253,18 @@ func (p *DatagramSocketWithCtxInterface) GetIpv6TrafficClass(ctx_ _bindings.Cont
 }
 
 // Receives a message from the socket.
+//
+// + request `want_addr` request message's source address information to be
+//   returned.
+// + request `data_len` the maximum allowed length of the response data
+//   buffer.
+// + request `want_control` request ancillary data to be returned.
+// + request `flags` flags for the receive request.
+// - response `addr` the message's source address information, if requested.
+// - response `data` the message.
+// - response `control` control messages, if requested.
+// - response `truncated` indicates whether or not the returned message was
+//   truncated.
 func (p *DatagramSocketWithCtxInterface) RecvMsg(ctx_ _bindings.Context, wantAddr bool, dataLen uint32, wantControl bool, flags RecvMsgFlags) (DatagramSocketRecvMsgResult, error) {
 	req_ := &datagramSocketWithCtxRecvMsgRequest{
 		WantAddr:    wantAddr,
@@ -14266,6 +14278,13 @@ func (p *DatagramSocketWithCtxInterface) RecvMsg(ctx_ _bindings.Context, wantAdd
 }
 
 // Sends a message on the socket.
+//
+// + request `addr` the address to send the message to. If unset, will send
+//   to the connected peer.
+// + request `data` the message.
+// + request `control` ancillary data.
+// + request `flags` flags for the send request.
+// - response `len` the number of bytes sent.
 func (p *DatagramSocketWithCtxInterface) SendMsg(ctx_ _bindings.Context, addr *fuchsianet.SocketAddress, data []uint8, control SendControlData, flags SendMsgFlags) (DatagramSocketSendMsgResult, error) {
 	req_ := &datagramSocketWithCtxSendMsgRequest{
 		Addr:    addr,
@@ -14279,6 +14298,9 @@ func (p *DatagramSocketWithCtxInterface) SendMsg(ctx_ _bindings.Context, addr *f
 }
 
 // Retrieves creation information from the socket.
+//
+// - response `domain` the socket's associated domain.
+// - response `proto` the socket's associated protocol.
 func (p *DatagramSocketWithCtxInterface) GetInfo(ctx_ _bindings.Context) (DatagramSocketGetInfoResult, error) {
 	var req_ _bindings.Message
 	resp_ := &datagramSocketWithCtxGetInfoResponse{}
@@ -14478,10 +14500,32 @@ type DatagramSocketWithCtx interface {
 	// Get `SOL_IPV6` -> `IPV6_TCLASS`.
 	GetIpv6TrafficClass(ctx_ _bindings.Context) (BaseSocketGetIpv6TrafficClassResult, error)
 	// Receives a message from the socket.
+	//
+	// + request `want_addr` request message's source address information to be
+	//   returned.
+	// + request `data_len` the maximum allowed length of the response data
+	//   buffer.
+	// + request `want_control` request ancillary data to be returned.
+	// + request `flags` flags for the receive request.
+	// - response `addr` the message's source address information, if requested.
+	// - response `data` the message.
+	// - response `control` control messages, if requested.
+	// - response `truncated` indicates whether or not the returned message was
+	//   truncated.
 	RecvMsg(ctx_ _bindings.Context, wantAddr bool, dataLen uint32, wantControl bool, flags RecvMsgFlags) (DatagramSocketRecvMsgResult, error)
 	// Sends a message on the socket.
+	//
+	// + request `addr` the address to send the message to. If unset, will send
+	//   to the connected peer.
+	// + request `data` the message.
+	// + request `control` ancillary data.
+	// + request `flags` flags for the send request.
+	// - response `len` the number of bytes sent.
 	SendMsg(ctx_ _bindings.Context, addr *fuchsianet.SocketAddress, data []uint8, control SendControlData, flags SendMsgFlags) (DatagramSocketSendMsgResult, error)
 	// Retrieves creation information from the socket.
+	//
+	// - response `domain` the socket's associated domain.
+	// - response `proto` the socket's associated protocol.
 	GetInfo(ctx_ _bindings.Context) (DatagramSocketGetInfoResult, error)
 }
 

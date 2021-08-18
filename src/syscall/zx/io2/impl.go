@@ -6373,6 +6373,8 @@ func (p *FileWithCtxInterface) Seek(ctx_ _bindings.Context, origin SeekOrigin, o
 //   `data` vector.
 //
 // This method requires the [`Rights.READ_BYTES`] right.
+//
+// Returns `ZX_ERR_OUT_OF_RANGE` if `count` is greater than `MAX_TRANSFER_SIZE`.
 func (p *FileWithCtxInterface) Read(ctx_ _bindings.Context, count uint64) (FileReadResult, error) {
 	req_ := &fileWithCtxReadRequest{
 		Count: count,
@@ -6427,6 +6429,8 @@ func (p *FileWithCtxInterface) Write(ctx_ _bindings.Context, data []uint8) (File
 //   `data` vector.
 //
 // This method requires the [`Rights.READ_BYTES`] right.
+//
+// Returns `ZX_ERR_OUT_OF_RANGE` if `count` is greater than `MAX_TRANSFER_SIZE`.
 func (p *FileWithCtxInterface) ReadAt(ctx_ _bindings.Context, count uint64, offset uint64) (FileReadAtResult, error) {
 	req_ := &fileWithCtxReadAtRequest{
 		Count:  count,
@@ -6638,6 +6642,8 @@ type FileWithCtx interface {
 	//   `data` vector.
 	//
 	// This method requires the [`Rights.READ_BYTES`] right.
+	//
+	// Returns `ZX_ERR_OUT_OF_RANGE` if `count` is greater than `MAX_TRANSFER_SIZE`.
 	Read(ctx_ _bindings.Context, count uint64) (FileReadResult, error)
 	// Writes data at the seek offset.
 	// The seek offset is moved forward by the number of bytes written.
@@ -6676,6 +6682,8 @@ type FileWithCtx interface {
 	//   `data` vector.
 	//
 	// This method requires the [`Rights.READ_BYTES`] right.
+	//
+	// Returns `ZX_ERR_OUT_OF_RANGE` if `count` is greater than `MAX_TRANSFER_SIZE`.
 	ReadAt(ctx_ _bindings.Context, count uint64, offset uint64) (FileReadAtResult, error)
 	// Writes data at the provided offset.
 	// Does not affect the seek offset.
