@@ -50,7 +50,7 @@ type Socket interface {
 }
 
 // NewSocket creates a new Socket.
-func NewSocket(base *socket.BaseSocketWithCtxInterface) (Socket, error) {
+func NewSocket(base *socket.BaseNetworkSocketWithCtxInterface) (Socket, error) {
 	info, err := base.Describe(context.Background())
 	if err != nil {
 		return nil, err
@@ -127,7 +127,7 @@ func (*stub) Rewind() error {
 	return &zx.Error{Status: zx.ErrNotSupported, Text: "zxsocket.Socket.Rewind"}
 }
 
-func clone(client socket.BaseSocketWithCtx) (Socket, error) {
+func clone(client socket.BaseNetworkSocketWithCtx) (Socket, error) {
 	req, obj, err := fidlIo.NewNodeWithCtxInterfaceRequest()
 	if err != nil {
 		return nil, err
@@ -135,70 +135,70 @@ func clone(client socket.BaseSocketWithCtx) (Socket, error) {
 	if err := client.Clone(context.Background(), 0, req); err != nil {
 		return nil, err
 	}
-	return NewSocket((*socket.BaseSocketWithCtxInterface)(obj))
+	return NewSocket((*socket.BaseNetworkSocketWithCtxInterface)(obj))
 }
 
-func bind(client socket.BaseSocketWithCtx, addr net.SocketAddress) error {
+func bind(client socket.BaseNetworkSocketWithCtx, addr net.SocketAddress) error {
 	result, err := client.Bind(context.Background(), addr)
 	if err != nil {
 		return err
 	}
 	switch result.Which() {
-	case socket.BaseSocketBindResultErr:
+	case socket.BaseNetworkSocketBindResultErr:
 		return syscall.Errno(result.Err)
-	case socket.BaseSocketBindResultResponse:
+	case socket.BaseNetworkSocketBindResultResponse:
 		return nil
 	default:
 		panic("unreachable")
 	}
 }
 
-func connect(client socket.BaseSocketWithCtx, addr net.SocketAddress) error {
+func connect(client socket.BaseNetworkSocketWithCtx, addr net.SocketAddress) error {
 	result, err := client.Connect(context.Background(), addr)
 	if err != nil {
 		return err
 	}
 	switch result.Which() {
-	case socket.BaseSocketConnectResultErr:
+	case socket.BaseNetworkSocketConnectResultErr:
 		return syscall.Errno(result.Err)
-	case socket.BaseSocketConnectResultResponse:
+	case socket.BaseNetworkSocketConnectResultResponse:
 		return nil
 	default:
 		panic("unreachable")
 	}
 }
 
-func getPeerName(client socket.BaseSocketWithCtx) (net.SocketAddress, error) {
+func getPeerName(client socket.BaseNetworkSocketWithCtx) (net.SocketAddress, error) {
 	result, err := client.GetPeerName(context.Background())
 	if err != nil {
 		return net.SocketAddress{}, err
 	}
 	switch result.Which() {
-	case socket.BaseSocketGetPeerNameResultErr:
+	case socket.BaseNetworkSocketGetPeerNameResultErr:
 		return net.SocketAddress{}, syscall.Errno(result.Err)
-	case socket.BaseSocketGetPeerNameResultResponse:
+	case socket.BaseNetworkSocketGetPeerNameResultResponse:
 		return result.Response.Addr, nil
 	default:
 		panic("unreachable")
 	}
 }
 
-func getSockName(client socket.BaseSocketWithCtx) (net.SocketAddress, error) {
+func getSockName(client socket.BaseNetworkSocketWithCtx) (net.SocketAddress, error) {
 	result, err := client.GetSockName(context.Background())
 	if err != nil {
 		return net.SocketAddress{}, err
 	}
 	switch result.Which() {
-	case socket.BaseSocketGetSockNameResultErr:
+	case socket.BaseNetworkSocketGetSockNameResultErr:
 		return net.SocketAddress{}, syscall.Errno(result.Err)
-	case socket.BaseSocketGetSockNameResultResponse:
+	case socket.BaseNetworkSocketGetSockNameResultResponse:
 		return result.Response.Addr, nil
 	default:
 		panic("unreachable")
 	}
 }
 
-func setKeepAlive(client socket.BaseSocketWithCtx, keepalive bool) error {
+func setKeepAlive(client socket.BaseNetworkSocketWithCtx, keepalive bool) error {
 	result, err := client.SetKeepAlive(context.Background(), keepalive)
 	if err != nil {
 		return err
@@ -255,7 +255,7 @@ func (err *closeError) Error() string {
 	return b.String()
 }
 
-func closeSocket(client socket.BaseSocketWithCtx, channel *zx.Channel, handle *zx.Handle) error {
+func closeSocket(client socket.BaseNetworkSocketWithCtx, channel *zx.Channel, handle *zx.Handle) error {
 	var err closeError
 	err.fidl = func() error {
 		status, err := client.Close(context.Background())
@@ -498,7 +498,7 @@ func (s *StreamSocket) Accept(wantAddr bool) (*StreamSocket, *net.SocketAddress,
 	case socket.StreamSocketAcceptResultErr:
 		return nil, nil, syscall.Errno(result.Err)
 	case socket.StreamSocketAcceptResultResponse:
-		newS, err := NewSocket(&socket.BaseSocketWithCtxInterface{Channel: result.Response.S.Channel})
+		newS, err := NewSocket(&socket.BaseNetworkSocketWithCtxInterface{Channel: result.Response.S.Channel})
 		if err != nil {
 			return nil, nil, err
 		}
