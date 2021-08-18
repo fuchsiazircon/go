@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "35dd578b_f25e1219",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 36079
+      },
+      "writtenOn": "2021-08-18T01:06:04Z",
+      "side": 1,
+      "message": "missing fuchsia.net.stack and fuchsia.hardware.network",
+      "range": {
+        "startLine": 10,
+        "startChar": 0,
+        "endLine": 11,
+        "endChar": 20
+      },
+      "revId": "71c08c9ef553d89b48931cddedd96883e5e116ea",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    }
+  ]
+}
