@@ -211,30 +211,6 @@ func (msg *LogMessage) Marshaler() _bindings.Marshaler {
 	return _mLogMessage
 }
 
-type logWithCtxListenRequest struct {
-	_           struct{}                    `fidl:"s" fidl_size_v1:"16" fidl_alignment_v1:"8" fidl_size_v2:"16" fidl_alignment_v2:"8"`
-	LogListener LogListenerWithCtxInterface `fidl_offset_v1:"0" fidl_offset_v2:"0" fidl_handle_subtype:"4"`
-	Options     *LogFilterOptions           `fidl_offset_v1:"8" fidl_offset_v2:"8"`
-}
-
-var _mlogWithCtxListenRequest = _bindings.CreateLazyMarshaler(logWithCtxListenRequest{})
-
-func (msg *logWithCtxListenRequest) Marshaler() _bindings.Marshaler {
-	return _mlogWithCtxListenRequest
-}
-
-type logWithCtxDumpLogsRequest struct {
-	_           struct{}                    `fidl:"s" fidl_size_v1:"16" fidl_alignment_v1:"8" fidl_size_v2:"16" fidl_alignment_v2:"8"`
-	LogListener LogListenerWithCtxInterface `fidl_offset_v1:"0" fidl_offset_v2:"0" fidl_handle_subtype:"4"`
-	Options     *LogFilterOptions           `fidl_offset_v1:"8" fidl_offset_v2:"8"`
-}
-
-var _mlogWithCtxDumpLogsRequest = _bindings.CreateLazyMarshaler(logWithCtxDumpLogsRequest{})
-
-func (msg *logWithCtxDumpLogsRequest) Marshaler() _bindings.Marshaler {
-	return _mlogWithCtxDumpLogsRequest
-}
-
 type logWithCtxListenSafeRequest struct {
 	_           struct{}                        `fidl:"s" fidl_size_v1:"16" fidl_alignment_v1:"8" fidl_size_v2:"16" fidl_alignment_v2:"8"`
 	LogListener LogListenerSafeWithCtxInterface `fidl_offset_v1:"0" fidl_offset_v2:"0" fidl_handle_subtype:"4"`
@@ -361,32 +337,12 @@ func (msg *logListenerSafeWithCtxLogManyRequest) Marshaler() _bindings.Marshaler
 }
 
 const (
-	LogListenOrdinal                  uint64 = 0x4813203a753ef858
-	LogDumpLogsOrdinal                uint64 = 0x4ec997e714d1bcda
 	LogListenSafeOrdinal              uint64 = 0x4e523b04952a61b1
 	LogDumpLogsSafeOrdinal            uint64 = 0x14e39f9cada72519
 	LogListenSafeWithSelectorsOrdinal uint64 = 0x1b365178771a007e
 )
 
 type LogWithCtxInterface _bindings.ChannelProxy
-
-func (p *LogWithCtxInterface) Listen(ctx_ _bindings.Context, logListener LogListenerWithCtxInterface, options *LogFilterOptions) error {
-	req_ := &logWithCtxListenRequest{
-		LogListener: logListener,
-		Options:     options,
-	}
-	err_ := ((*_bindings.ChannelProxy)(p)).Send(LogListenOrdinal, req_)
-	return err_
-}
-
-func (p *LogWithCtxInterface) DumpLogs(ctx_ _bindings.Context, logListener LogListenerWithCtxInterface, options *LogFilterOptions) error {
-	req_ := &logWithCtxDumpLogsRequest{
-		LogListener: logListener,
-		Options:     options,
-	}
-	err_ := ((*_bindings.ChannelProxy)(p)).Send(LogDumpLogsOrdinal, req_)
-	return err_
-}
 
 // Dumps all cached logs by calling LogMany() in batches followed by Log() for each new log
 // message.
@@ -425,8 +381,6 @@ func (p *LogWithCtxInterface) ListenSafeWithSelectors(ctx_ _bindings.Context, lo
 
 // Interface for LogListenerSafe to register to listen to logs.
 type LogWithCtx interface {
-	Listen(ctx_ _bindings.Context, logListener LogListenerWithCtxInterface, options *LogFilterOptions) error
-	DumpLogs(ctx_ _bindings.Context, logListener LogListenerWithCtxInterface, options *LogFilterOptions) error
 	// Dumps all cached logs by calling LogMany() in batches followed by Log() for each new log
 	// message.
 	// A null `options` indicates no filtering is requested.
@@ -474,28 +428,6 @@ type LogWithCtxStub struct {
 
 func (s_ *LogWithCtxStub) Dispatch(args_ _bindings.DispatchArgs) (_bindings.Message, bool, error) {
 	switch args_.Ordinal {
-	case LogListenOrdinal:
-		in_ := logWithCtxListenRequest{}
-		marshalerCtx, ok := _bindings.GetMarshalerContext(args_.Ctx)
-		if !ok {
-			return nil, false, _bindings.ErrMissingMarshalerContext
-		}
-		if _, _, err_ := _bindings.UnmarshalWithContext2(marshalerCtx, args_.Bytes, args_.HandleInfos, &in_); err_ != nil {
-			return nil, false, err_
-		}
-		err_ := s_.Impl.Listen(args_.Ctx, in_.LogListener, in_.Options)
-		return nil, false, err_
-	case LogDumpLogsOrdinal:
-		in_ := logWithCtxDumpLogsRequest{}
-		marshalerCtx, ok := _bindings.GetMarshalerContext(args_.Ctx)
-		if !ok {
-			return nil, false, _bindings.ErrMissingMarshalerContext
-		}
-		if _, _, err_ := _bindings.UnmarshalWithContext2(marshalerCtx, args_.Bytes, args_.HandleInfos, &in_); err_ != nil {
-			return nil, false, err_
-		}
-		err_ := s_.Impl.DumpLogs(args_.Ctx, in_.LogListener, in_.Options)
-		return nil, false, err_
 	case LogListenSafeOrdinal:
 		in_ := logWithCtxListenSafeRequest{}
 		marshalerCtx, ok := _bindings.GetMarshalerContext(args_.Ctx)
