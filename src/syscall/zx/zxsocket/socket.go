@@ -138,60 +138,60 @@ func clone(client socket.BaseSocketWithCtx) (Socket, error) {
 	return NewSocket((*socket.BaseSocketWithCtxInterface)(obj))
 }
 
-func bind(client socket.BaseSocketWithCtx, addr net.SocketAddress) error {
+func bind(client socket.BaseNetworkSocketWithCtx, addr net.SocketAddress) error {
 	result, err := client.Bind(context.Background(), addr)
 	if err != nil {
 		return err
 	}
 	switch result.Which() {
-	case socket.BaseSocketBindResultErr:
+	case socket.BaseNetworkSocketBindResultErr:
 		return syscall.Errno(result.Err)
-	case socket.BaseSocketBindResultResponse:
+	case socket.BaseNetworkSocketBindResultResponse:
 		return nil
 	default:
 		panic("unreachable")
 	}
 }
 
-func connect(client socket.BaseSocketWithCtx, addr net.SocketAddress) error {
+func connect(client socket.BaseNetworkSocketWithCtx, addr net.SocketAddress) error {
 	result, err := client.Connect(context.Background(), addr)
 	if err != nil {
 		return err
 	}
 	switch result.Which() {
-	case socket.BaseSocketConnectResultErr:
+	case socket.BaseNetworkSocketConnectResultErr:
 		return syscall.Errno(result.Err)
-	case socket.BaseSocketConnectResultResponse:
+	case socket.BaseNetworkSocketConnectResultResponse:
 		return nil
 	default:
 		panic("unreachable")
 	}
 }
 
-func getPeerName(client socket.BaseSocketWithCtx) (net.SocketAddress, error) {
+func getPeerName(client socket.BaseNetworkSocketWithCtx) (net.SocketAddress, error) {
 	result, err := client.GetPeerName(context.Background())
 	if err != nil {
 		return net.SocketAddress{}, err
 	}
 	switch result.Which() {
-	case socket.BaseSocketGetPeerNameResultErr:
+	case socket.BaseNetworkSocketGetPeerNameResultErr:
 		return net.SocketAddress{}, syscall.Errno(result.Err)
-	case socket.BaseSocketGetPeerNameResultResponse:
+	case socket.BaseNetworkSocketGetPeerNameResultResponse:
 		return result.Response.Addr, nil
 	default:
 		panic("unreachable")
 	}
 }
 
-func getSockName(client socket.BaseSocketWithCtx) (net.SocketAddress, error) {
+func getSockName(client socket.BaseNetworkSocketWithCtx) (net.SocketAddress, error) {
 	result, err := client.GetSockName(context.Background())
 	if err != nil {
 		return net.SocketAddress{}, err
 	}
 	switch result.Which() {
-	case socket.BaseSocketGetSockNameResultErr:
+	case socket.BaseNetworkSocketGetSockNameResultErr:
 		return net.SocketAddress{}, syscall.Errno(result.Err)
-	case socket.BaseSocketGetSockNameResultResponse:
+	case socket.BaseNetworkSocketGetSockNameResultResponse:
 		return result.Response.Addr, nil
 	default:
 		panic("unreachable")
