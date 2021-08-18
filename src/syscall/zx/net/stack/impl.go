@@ -389,7 +389,7 @@ func (msg *ForwardingEntry) Marshaler() _bindings.Marshaler {
 
 // An Ethernet device.
 // The provided `network_device` is expected to support `Ethernet` frames.
-// Its MAC address and MAC filtering is controlled by the provided `mac` channel.
+// Its MAC address and MAC filtering is controlled by `mac`.
 type EthernetDeviceDefinition struct {
 	_ struct{} `fidl:"s" fidl_size_v1:"8" fidl_alignment_v1:"4" fidl_size_v2:"8" fidl_alignment_v2:"4"`
 	// The connection to the device's data plane.

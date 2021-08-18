@@ -1030,8 +1030,8 @@ type DnsServerWatcherWithCtxInterface _bindings.ChannelProxy
 // expiration, etc. Callers must repeatedly call `WatchServers` and replace any previously
 // returned `servers` with new ones to avoid using stale or expired entries.
 //
-// It is invalid to call `WatchServers` while a previous call is still pending. Doing so will
-// cause the `DnsServerWatcher` channel to be closed.
+// It is invalid to call this method while a previous call is pending. Doing so will cause the
+// server end of the protocol to be closed.
 //
 // - response `servers` The list of servers to use for DNS resolution, in priority order.
 func (p *DnsServerWatcherWithCtxInterface) WatchServers(ctx_ _bindings.Context) ([]DnsServer, error) {
@@ -1052,8 +1052,8 @@ type DnsServerWatcherWithCtx interface {
 	// expiration, etc. Callers must repeatedly call `WatchServers` and replace any previously
 	// returned `servers` with new ones to avoid using stale or expired entries.
 	//
-	// It is invalid to call `WatchServers` while a previous call is still pending. Doing so will
-	// cause the `DnsServerWatcher` channel to be closed.
+	// It is invalid to call this method while a previous call is pending. Doing so will cause the
+	// server end of the protocol to be closed.
 	//
 	// - response `servers` The list of servers to use for DNS resolution, in priority order.
 	WatchServers(ctx_ _bindings.Context) ([]DnsServer, error)

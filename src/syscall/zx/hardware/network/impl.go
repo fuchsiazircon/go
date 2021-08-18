@@ -312,23 +312,28 @@ func (x MacFilterMode) String() string {
 var _ _bindings.Enum = DeviceClass(0)
 
 // Network device class.
+//
+// *Note*: Device implementers are encouraged to propose additions to this enumeration to avoid
+// using ill-fitting variants if there's not a good match available.
 type DeviceClass uint16
 
 const (
-	DeviceClassUnknown  DeviceClass = 0
+	DeviceClassVirtual  DeviceClass = 0
 	DeviceClassEthernet DeviceClass = 1
 	DeviceClassWlan     DeviceClass = 2
 	DeviceClassPpp      DeviceClass = 3
 	DeviceClassBridge   DeviceClass = 4
+	DeviceClassWlanAp   DeviceClass = 5
 )
 
 func (_ DeviceClass) I_EnumValues() []DeviceClass {
 	return []DeviceClass{
-		DeviceClassUnknown,
+		DeviceClassVirtual,
 		DeviceClassEthernet,
 		DeviceClassWlan,
 		DeviceClassPpp,
 		DeviceClassBridge,
+		DeviceClassWlanAp,
 	}
 }
 
@@ -348,6 +353,8 @@ func (x DeviceClass) IsUnknown() bool {
 		return false
 	case 4:
 		return false
+	case 5:
+		return false
 	default:
 		return true
 	}
@@ -356,7 +363,7 @@ func (x DeviceClass) IsUnknown() bool {
 func (x DeviceClass) String() string {
 	switch x {
 	case 0:
-		return "Unknown"
+		return "Virtual"
 	case 1:
 		return "Ethernet"
 	case 2:
@@ -365,6 +372,8 @@ func (x DeviceClass) String() string {
 		return "Ppp"
 	case 4:
 		return "Bridge"
+	case 5:
+		return "WlanAp"
 	}
 	return "Unknown"
 }
