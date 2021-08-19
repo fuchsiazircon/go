@@ -45,7 +45,7 @@ func MarshalHeaderThenMessage(header *MessageHeader, body Message, data []byte, 
 	if body == nil {
 		return hnb, 0, nil
 	}
-	nb, nh, err := Marshal(body, data[hnb:], handleDispositions)
+	nb, nh, err := MarshalWithContext(header.NewCtx(), body, data[hnb:], handleDispositions)
 	if err != nil {
 		return 0, 0, err
 	}
