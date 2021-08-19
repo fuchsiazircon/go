@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "251412e8_1763980c",
+        "filename": "src/syscall/zx/fidl/encoding_new.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 1506,
+      "author": {
+        "id": 5100
+      },
+      "writtenOn": "2021-08-19T15:39:43Z",
+      "side": 0,
+      "message": "This was done previously, but the comment wasn\u0027t updated",
+      "range": {
+        "startLine": 1506,
+        "startChar": 0,
+        "endLine": 1506,
+        "endChar": 80
+      },
+      "revId": "08436b6f74a8212cd4480cb5a1add7b71b84b622",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    }
+  ]
+}
