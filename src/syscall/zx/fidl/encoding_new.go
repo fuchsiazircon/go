@@ -1503,7 +1503,6 @@ func unmarshalEnvelopeContent(ctx MarshalerContext, header envelopeHeader, m Mar
 	return true, nil
 }
 
-// TODO(fxbug.dev/81180) Validate inline size <= 4 if header has inline bit set.
 func unmarshalEnvelope(ctx MarshalerContext, m Marshaler, in *decoder, offset int, depth int, v unsafevalue.Value, mode unmarshalEnvelopeMode) (bool, error) {
 	startingFrom := in.nextObject
 	unclaimedHandles := uint32(len(in.handleInfos))
