@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e5771b55_0e39359d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 45797
+      },
+      "writtenOn": "2021-08-19T17:06:08Z",
+      "side": 1,
+      "message": "Can we just get rid of the context-less Marshal/Unmarshal functions? Here and in https://fuchsia-review.googlesource.com/c/third_party/go/+/568163 they just seem to cause bugs.",
+      "revId": "1fc829ee4d9e41084c7a8a8d2dcfbc6bd82b6a8c",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    }
+  ]
+}
