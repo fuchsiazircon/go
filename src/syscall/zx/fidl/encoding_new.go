@@ -1259,18 +1259,23 @@ func envelopeSize(ctx MarshalerContext) int {
 	return 16
 }
 
+type envelopeState int
+
+const (
+	emptyEnvelope envelopeState = iota
+	inlineEnvelope
+	outOfLineEnvelope
+)
+
 type envelopeHeader struct {
 	byteValue   []byte
 	byteCount   uint32
 	handleCount uint32
-	isInline    bool
+	state       envelopeState
 }
 
 func (h envelopeHeader) isPresent(ctx MarshalerContext) bool {
-	if h.isInline {
-		return true
-	}
-	return h.byteCount != 0 || h.handleCount != 0
+	return h.state != emptyEnvelope
 }
 
 func marshalEnvelopePresent(ctx MarshalerContext, m Marshaler, v unsafevalue.Value, out *encoder, offset int, depth int) error {
@@ -1384,12 +1389,17 @@ func unmarshalEnvelopeHeader(ctx MarshalerContext, in *decoder, offset int) (env
 			h = envelopeHeader{
 				byteValue:   in.buffer[offset : offset+4],
 				handleCount: uint32(in.readUint16(offset + 4)),
-				isInline:    true,
+				state:       inlineEnvelope,
 			}
 		case 0:
 			h = envelopeHeader{
 				byteCount:   in.readUint32(offset),
 				handleCount: uint32(in.readUint16(offset + 4)),
+			}
+			if h.byteCount == 0 && h.handleCount == 0 {
+				h.state = emptyEnvelope
+			} else {
+				h.state = outOfLineEnvelope
 			}
 		default:
 			return h, newValueError(ErrBadInlineIndicatorEncoding, h)
@@ -1403,10 +1413,12 @@ func unmarshalEnvelopeHeader(ctx MarshalerContext, in *decoder, offset int) (env
 		presence := in.readUint64(offset + 8)
 		switch presence {
 		case allocPresent:
+			h.state = outOfLineEnvelope
 			if h.byteCount == 0 {
 				return h, newValueError(ErrInvalidNumBytesInEnvelope, h.byteCount)
 			}
 		case noAlloc:
+			h.state = emptyEnvelope
 			if h.byteCount != 0 {
 				return h, newValueError(ErrInvalidNumBytesInEnvelope, h.byteCount)
 			}
@@ -1448,7 +1460,7 @@ func unmarshalEnvelopeUnknown(ctx MarshalerContext, in *decoder, offset int, dep
 		in.handleInfos = usedHandles
 	}
 
-	if header.isInline {
+	if header.state == inlineEnvelope {
 		unknownBytes := in.buffer[offset:][:4]
 		return UnknownData{Bytes: unknownBytes, Handles: unknownHandles}, nil
 	}
@@ -1464,7 +1476,7 @@ func unmarshalEnvelopeUnknown(ctx MarshalerContext, in *decoder, offset int, dep
 }
 
 func unmarshalEnvelopeContent(ctx MarshalerContext, header envelopeHeader, m Marshaler, in *decoder, depth int, v unsafevalue.Value, mode unmarshalEnvelopeMode) (bool, error) {
-	if ctx.isV2WireFormatDecodingEnabled() && header.isInline {
+	if ctx.isV2WireFormatDecodingEnabled() && header.state == inlineEnvelope {
 		// Inline envelope.
 		var innerDecoderHandleInfos []zx.HandleInfo
 		if header.handleCount != 0 {
@@ -1511,9 +1523,13 @@ func unmarshalEnvelope(ctx MarshalerContext, m Marshaler, in *decoder, offset in
 		return false, err
 	}
 
-	shouldBeInlined := ctx.UseV2WireFormat && m.getUnmarshalSize(ctx) <= 4
-	if header.isInline != shouldBeInlined {
-		return false, newExpectError(ErrInvalidInlineBitValueInEnvelope, header.isInline, shouldBeInlined)
+	if ctx.UseV2WireFormat {
+		if m.getUnmarshalSize(ctx) > 4 && header.state == inlineEnvelope {
+			return false, newExpectError(ErrInvalidInlineBitValueInEnvelope, header.state, outOfLineEnvelope)
+		}
+		if m.getUnmarshalSize(ctx) <= 4 && header.state == outOfLineEnvelope {
+			return false, newExpectError(ErrInvalidInlineBitValueInEnvelope, header.state, inlineEnvelope)
+		}
 	}
 
 	if !header.isPresent(ctx) {
