@@ -1511,9 +1511,13 @@ func unmarshalEnvelope(ctx MarshalerContext, m Marshaler, in *decoder, offset in
 		return false, err
 	}
 
-	shouldBeInlined := ctx.UseV2WireFormat && m.getUnmarshalSize(ctx) <= 4
-	if header.isInline != shouldBeInlined {
-		return false, newExpectError(ErrInvalidInlineBitValueInEnvelope, header.isInline, shouldBeInlined)
+	if ctx.UseV2WireFormat {
+		if m.getUnmarshalSize(ctx) > 4 && header.isInline {
+			return false, newExpectError(ErrInvalidInlineBitValueInEnvelope, header.isInline, false)
+		}
+		if m.getUnmarshalSize(ctx) <= 4 && !header.isInline && (header.byteCount > 0 || header.handleCount > 0) {
+			return false, newExpectError(ErrInvalidInlineBitValueInEnvelope, header.isInline, true)
+		}
 	}
 
 	if !header.isPresent(ctx) {
