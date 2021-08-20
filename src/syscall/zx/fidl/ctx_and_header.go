@@ -4,9 +4,27 @@
 
 package fidl
 
+import "sync/atomic"
+
 const FidlWireFormatMagicNumberInitial = 0x01
 
 const FidlV2WireFormatFlagMask = 0x02
+
+// Enable wire format v2 until an equal number of MaybeDisableV2ForTesting()
+// have been called.
+func EnableV2ForTesting() {
+	atomic.AddInt32(&countV2Enabled, 1)
+}
+
+// If an equal number of MaybeDisableV2ForTesting() have been called as calls
+// to EnableV2ForTesting(), this will disable use of the v2 wire format.
+func MaybeDisableV2ForTesting() {
+	atomic.AddInt32(&countV2Enabled, -1)
+}
+
+// The number of times EnableV2ForTesting() has been called minus the number
+// of times MaybeDisableV2ForTesting() has been called.
+var countV2Enabled int32
 
 // MarshalerContext stores flags to control marshaling/unmarshaling.
 //
@@ -23,7 +41,7 @@ func (ctx MarshalerContext) isV2WireFormatDecodingEnabled() bool {
 // newCtx returns the default context.
 // During migrations, this controls the default write path.
 func newCtx() MarshalerContext {
-	return MarshalerContext{UseV2WireFormat: false}
+	return MarshalerContext{UseV2WireFormat: atomic.LoadInt32(&countV2Enabled) > 0}
 }
 
 // MessageHeader represents a transactional message header.

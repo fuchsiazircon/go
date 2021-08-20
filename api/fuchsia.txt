@@ -1085,10 +1085,12 @@ pkg syscall/zx/fidl, const ProtocolRights = 61454
 pkg syscall/zx/fidl, const ProtocolRights zx.Rights
 pkg syscall/zx/fidl, func CreateLazyMarshaler(interface{}) Marshaler
 pkg syscall/zx/fidl, func CreateMarshaler(interface{}) (Marshaler, error)
+pkg syscall/zx/fidl, func EnableV2ForTesting()
 pkg syscall/zx/fidl, func GetMarshalerContext(context.Context) (MarshalerContext, bool)
 pkg syscall/zx/fidl, func Marshal(Message, []uint8, []zx.HandleDisposition) (int, int, error)
 pkg syscall/zx/fidl, func MarshalHeaderThenMessage(*MessageHeader, Message, []uint8, []zx.HandleDisposition) (int, int, error)
 pkg syscall/zx/fidl, func MarshalWithContext(MarshalerContext, Message, []uint8, []zx.HandleDisposition) (int, int, error)
+pkg syscall/zx/fidl, func MaybeDisableV2ForTesting()
 pkg syscall/zx/fidl, func MustCreateMarshaler(interface{}) Marshaler
 pkg syscall/zx/fidl, func NewInterfaceRequest() (InterfaceRequest, *ChannelProxy, error)
 pkg syscall/zx/fidl, func Unmarshal([]uint8, []zx.HandleInfo, Message) (int, int, error)
