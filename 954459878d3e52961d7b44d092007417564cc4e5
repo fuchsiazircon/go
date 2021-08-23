@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5a99ba80_99a586ae",
+        "filename": "src/syscall/zx/fidl/encoding_new.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 1513,
+      "author": {
+        "id": 45797
+      },
+      "writtenOn": "2021-08-23T19:16:01Z",
+      "side": 1,
+      "message": "I think this might be easier to understand if we model it as 3 states, that way you don\u0027t need to make an assumption about whether the empty envelope is considered inline or not:\n\n    type envelopeState int\n\n    const (\n        emptyEnvelope envelopeState \u003d iota\n        inlineEnvelope\n        outOfLineEnvelope\n    )\n\n    type envelopeHeader struct {\n        byteValue   []byte\n        byteCount   uint32\n        handleCount uint32\n        state       envelopeState\n    }\n    \nJust an idea, what you have is fine too.",
+      "revId": "954459878d3e52961d7b44d092007417564cc4e5",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    }
+  ]
+}
