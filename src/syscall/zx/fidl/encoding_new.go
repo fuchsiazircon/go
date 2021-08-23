@@ -1277,7 +1277,7 @@ func marshalEnvelopePresent(ctx MarshalerContext, m Marshaler, v unsafevalue.Val
 	numHandleDispositions := len(out.handleDispositions)
 
 	if ctx.UseV2WireFormat && m.getMarshalSize(ctx) <= 4 {
-		if err := m.marshal(ctx, v, out, offset, depth+1); err != nil {
+		if err := m.marshal(ctx, v, out, offset, depth); err != nil {
 			return err
 		}
 		numHandleDispositions = len(out.handleDispositions) - numHandleDispositions
@@ -1485,7 +1485,7 @@ func unmarshalEnvelopeContent(ctx MarshalerContext, header envelopeHeader, m Mar
 			buffer:      header.byteValue,
 			handleInfos: innerDecoderHandleInfos,
 		}
-		if err := m.unmarshal(ctx, &d, 0, depth+1, v); err != nil {
+		if err := m.unmarshal(ctx, &d, 0, depth, v); err != nil {
 			return false, err
 		}
 		return true, nil
