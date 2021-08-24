@@ -25,7 +25,7 @@ func TestMarshalMessageHeader(t *testing.T) {
 		0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF, // method ordinal
 	}
 	var header fidl.MessageHeader
-	hnb, _, err := fidl.Unmarshal(data, nil, &header)
+	hnb, _, err := fidl.UnmarshalWithContext(fidl.NewCtx(), data, nil, &header)
 	if err != nil {
 		t.Fatalf("unmarshal failed: %s", err)
 	}
@@ -53,7 +53,7 @@ func TestCheckUnmarshalReadSize(t *testing.T) {
 	}
 	for _, data := range examples {
 		var message bindingstest.EmptyStruct
-		hnb, _, err := fidl.Unmarshal(data, nil, &message)
+		hnb, _, err := fidl.UnmarshalWithContext(fidl.NewCtx(), data, nil, &message)
 		if err != nil {
 			t.Fatalf("unmarshal failed: %s", err)
 		}
@@ -73,7 +73,7 @@ func TestEnvelopeByteCountTooLarge(t *testing.T) {
 	}
 
 	var message bindingstest.XUnion1Struct
-	_, _, err := fidl.Unmarshal(input, nil, &message)
+	_, _, err := fidl.UnmarshalWithContext(fidl.NewCtx(), input, nil, &message)
 	want := fidl.ErrPayloadTooSmall
 	switch err := err.(type) {
 	case fidl.ValidationError:
@@ -81,7 +81,7 @@ func TestEnvelopeByteCountTooLarge(t *testing.T) {
 			return
 		}
 	}
-	t.Fatalf("got fidl.Unmarshal(...) = (_, _, %v), want %s", err, want)
+	t.Fatalf("got fidl.UnmarshalWithContext(fidl.NewCtx(), ...) = (_, _, %v), want %s", err, want)
 }
 
 // TODO(https://fxbug.dev/7832): We are lacking in negative tests in the conformance suite.
@@ -94,7 +94,7 @@ func TestEnvelopeHandleCountTooLarge(t *testing.T) {
 	}
 
 	var message bindingstest.XUnion1Struct
-	_, _, err := fidl.Unmarshal(input, nil, &message)
+	_, _, err := fidl.UnmarshalWithContext(fidl.NewCtx(), input, nil, &message)
 	want := fidl.ErrTooManyHandles
 	switch err := err.(type) {
 	case fidl.ValidationError:
@@ -102,7 +102,7 @@ func TestEnvelopeHandleCountTooLarge(t *testing.T) {
 			return
 		}
 	}
-	t.Fatalf("got fidl.Unmarshal(...) = (_, _, %v), want %s", err, want)
+	t.Fatalf("got fidl.UnmarshalWithContext(fidl.NewCtx(), ...) = (_, _, %v), want %s", err, want)
 }
 
 // TODO(https://fxbug.dev/7832): We are lacking in negative tests in the conformance suite.
@@ -115,7 +115,7 @@ func TestEnvelopeInvalidPresence(t *testing.T) {
 	}
 
 	var message bindingstest.XUnion1Struct
-	_, _, err := fidl.Unmarshal(input, nil, &message)
+	_, _, err := fidl.UnmarshalWithContext(fidl.NewCtx(), input, nil, &message)
 	want := fidl.ErrBadRefEncoding
 	switch err := err.(type) {
 	case fidl.ValidationError:
@@ -123,7 +123,7 @@ func TestEnvelopeInvalidPresence(t *testing.T) {
 			return
 		}
 	}
-	t.Fatalf("got fidl.Unmarshal(...) = (_, _, %v), want %s", err, want)
+	t.Fatalf("got fidl.UnmarshalWithContext(fidl.NewCtx(), ...) = (_, _, %v), want %s", err, want)
 }
 
 type example struct {
@@ -221,7 +221,7 @@ func check(t *testing.T, input fidl.Message, expectSize int) {
 		}
 	}
 	output := makeDefault(reflect.TypeOf(input))
-	nbActual, nhActual, err := fidl.UnmarshalWithContext2(testCtx, respb[:nb], resphi[:nh], output)
+	nbActual, nhActual, err := fidl.UnmarshalWithContext(testCtx, respb[:nb], resphi[:nh], output)
 	if err != nil {
 		t.Fatalf("unmarshal: failed: %s", err)
 	}
@@ -429,7 +429,7 @@ func TestHandleRightsMarshalUnmarshal(t *testing.T) {
 	data := make([]byte, 1024)
 	handleDispositions := make([]zx.HandleDisposition, 1)
 	input := &bindingstest.HandleRightsSubtypeTestStruct{H: []zx.VMO{5}}
-	_, nh, err := fidl.Marshal(input, data, handleDispositions)
+	_, nh, err := fidl.MarshalWithContext(fidl.NewCtx(), input, data, handleDispositions)
 	if err != nil {
 		t.Fatal(err)
 	}
@@ -456,7 +456,7 @@ func TestHandleRightsMarshalUnmarshal(t *testing.T) {
 			},
 		}
 		output := &bindingstest.HandleRightsSubtypeTestStruct{}
-		if _, _, err := fidl.Unmarshal(data, handleInfos, output); err != nil {
+		if _, _, err := fidl.UnmarshalWithContext(fidl.NewCtx(), data, handleInfos, output); err != nil {
 			t.Fatal(err)
 		}
 		if output.H[0] != input.H[0] {
@@ -475,7 +475,7 @@ func TestHandleRightsMarshalUnmarshal(t *testing.T) {
 		}
 		output := &bindingstest.HandleRightsSubtypeTestStruct{}
 		func() {
-			_, _, err := fidl.Unmarshal(data, handleInfos, output)
+			_, _, err := fidl.UnmarshalWithContext(fidl.NewCtx(), data, handleInfos, output)
 			want := fidl.ErrMissingRequiredHandleRights
 			switch err := err.(type) {
 			case fidl.ValidationError:
@@ -483,7 +483,7 @@ func TestHandleRightsMarshalUnmarshal(t *testing.T) {
 					return
 				}
 			}
-			t.Fatalf("got fidl.Unmarshal(...) = (_, _, %v), want %s", want, err)
+			t.Fatalf("got fidl.UnmarshalWithContext(fidl.NewCtx(), ...) = (_, _, %v), want %s", want, err)
 		}()
 	}
 
@@ -498,7 +498,7 @@ func TestHandleRightsMarshalUnmarshal(t *testing.T) {
 		}
 		output := &bindingstest.HandleRightsSubtypeTestStruct{}
 		func() {
-			_, _, err := fidl.Unmarshal(data, handleInfos, output)
+			_, _, err := fidl.UnmarshalWithContext(fidl.NewCtx(), data, handleInfos, output)
 			want := fidl.ErrIncorrectHandleType
 			switch err := err.(type) {
 			case fidl.ValidationError:
@@ -506,7 +506,7 @@ func TestHandleRightsMarshalUnmarshal(t *testing.T) {
 					return
 				}
 			}
-			t.Fatalf("got fidl.Unmarshal(...) = (_, _, %v), want %s", want, err)
+			t.Fatalf("got fidl.UnmarshalWithContext(fidl.NewCtx(), ...) = (_, _, %v), want %s", want, err)
 		}()
 	}
 }
@@ -516,7 +516,7 @@ func TestHandleUncheckedSubtypeMarshalUnmarshal(t *testing.T) {
 	data := make([]byte, 1024)
 	handleDispositions := make([]zx.HandleDisposition, 1)
 	input := &bindingstest.PlainHandleTestStruct{H: zx.Handle(5)}
-	_, nh, err := fidl.Marshal(input, data, handleDispositions)
+	_, nh, err := fidl.MarshalWithContext(fidl.NewCtx(), input, data, handleDispositions)
 	if err != nil {
 		t.Fatal(err)
 	}
@@ -539,7 +539,7 @@ func TestHandleUncheckedSubtypeMarshalUnmarshal(t *testing.T) {
 			},
 		}
 		output := &bindingstest.PlainHandleTestStruct{}
-		if _, _, err := fidl.Unmarshal(data, handleInfos, output); err != nil {
+		if _, _, err := fidl.UnmarshalWithContext(fidl.NewCtx(), data, handleInfos, output); err != nil {
 			t.Fatal(err)
 		}
 		if output.H != input.H {
@@ -556,7 +556,7 @@ func TestHandleUncheckedSubtypeMarshalUnmarshal(t *testing.T) {
 			},
 		}
 		output := &bindingstest.PlainHandleTestStruct{}
-		if _, _, err = fidl.Unmarshal(data, handleInfos, output); err != nil {
+		if _, _, err = fidl.UnmarshalWithContext(fidl.NewCtx(), data, handleInfos, output); err != nil {
 			t.Fatalf("expected handle of type ZX_OBJ_TYPE_NONE to be unchecked")
 		}
 		if output.H != input.H {
@@ -630,14 +630,14 @@ func TestFailuresMarshal(t *testing.T) {
 func TestFailuresUnmarshalNoHandles(t *testing.T) {
 	for _, ex := range allErrorCasesUnmarshal {
 		t.Run(ex.name, func(t *testing.T) {
-			_, _, err := fidl.Unmarshal(ex.input, nil, ex.message)
+			_, _, err := fidl.UnmarshalWithContext(fidl.NewCtx(), ex.input, nil, ex.message)
 			switch err := err.(type) {
 			case fidl.ValidationError:
 				if err.Code() == ex.errorCode {
 					return
 				}
 			}
-			t.Fatalf("got fidl.Unmarshal(...) = (_, _, %v), want %s", ex.errorCode, err)
+			t.Fatalf("got fidl.UnmarshalWithContext(fidl.NewCtx(), ...) = (_, _, %v), want %s", ex.errorCode, err)
 		})
 	}
 }
