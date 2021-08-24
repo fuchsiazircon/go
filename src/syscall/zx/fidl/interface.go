@@ -126,7 +126,7 @@ func (p *ChannelProxy) Send(ordinal uint64, req Message) error {
 }
 
 func (p *ChannelProxy) send(txid uint32, ordinal uint64, req Message) error {
-	reqHeader := newCtx().NewHeader()
+	reqHeader := NewCtx().NewHeader()
 
 	reqHeader.Txid = txid
 	reqHeader.Ordinal = ordinal
