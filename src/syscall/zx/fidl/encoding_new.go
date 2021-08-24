@@ -100,7 +100,7 @@ func (m *lazyMarshaler) unmarshal(ctx MarshalerContext, in *decoder, offset int,
 
 // Marshal marshals (or encodes) a message into the data and handles slices.
 func Marshal(message Message, data []byte, handleDispositions []zx.HandleDisposition) (int, int, error) {
-	return MarshalWithContext(newCtx(), message, data, handleDispositions)
+	return MarshalWithContext(NewCtx(), message, data, handleDispositions)
 }
 
 // Marshal marshals (or encodes) a message into the data and handles slices.
@@ -132,10 +132,9 @@ func MarshalWithContext(ctx MarshalerContext, message Message, data []byte, hand
 // Unmarshal unmarshals (or decodes) into message using the data and handles
 // slices.
 func Unmarshal(data []byte, handleInfos []zx.HandleInfo, message Message) (int, int, error) {
-	return UnmarshalWithContext2(newCtx(), data, handleInfos, message)
+	return UnmarshalWithContext2(NewCtx(), data, handleInfos, message)
 }
 
-// UnmarshalWithContext2 behaves identically to UnmarshalWithContext but takes a HandleInfo.
 func UnmarshalWithContext2(ctx MarshalerContext, data []byte, handleInfos []zx.HandleInfo, message Message) (int, int, error) {
 	// By construction, we know that message is a pointer to a struct since
 	// we only generate pointer receiver methods for top-level messages.
@@ -164,19 +163,7 @@ func UnmarshalWithContext2(ctx MarshalerContext, data []byte, handleInfos []zx.H
 	return in.nextObject, len(handleInfos) - len(in.handleInfos), nil
 }
 
-func UnmarshalWithContext(ctx MarshalerContext, data []byte, handles []zx.Handle, message Message) (int, int, error) {
-	resphi := messageHandleInfosPool.Get().([]zx.HandleInfo)
-	defer messageHandleInfosPool.Put(resphi)
-
-	handleInfos := resphi[:len(handles)]
-	for i, handle := range handles {
-		handleInfos[i] = zx.HandleInfo{
-			Handle: handle,
-			Type:   zx.ObjectTypeNone,
-			Rights: zx.RightSameRights,
-		}
-	}
-
+func UnmarshalWithContext(ctx MarshalerContext, data []byte, handleInfos []zx.HandleInfo, message Message) (int, int, error) {
 	return UnmarshalWithContext2(ctx, data, handleInfos, message)
 }
 

@@ -20,9 +20,9 @@ func (ctx MarshalerContext) isV2WireFormatDecodingEnabled() bool {
 	return ctx.UseV2WireFormat
 }
 
-// newCtx returns the default context.
+// NewCtx returns the default context.
 // During migrations, this controls the default write path.
-func newCtx() MarshalerContext {
+func NewCtx() MarshalerContext {
 	return MarshalerContext{UseV2WireFormat: false}
 }
 
