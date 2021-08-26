@@ -88,35 +88,13 @@ func TestEnvelopeByteCountTooLarge(t *testing.T) {
 func TestEnvelopeHandleCountTooLarge(t *testing.T) {
 	input := []byte{
 		0x21, 0xEB, 0x7E, 0x76, 0x00, 0x00, 0x00, 0x00, // ordinal + padding
-		0x08, 0x00, 0x00, 0x00, 0xaa, 0xaa, 0xaa, 0xaa, // byte + invalid handle count
-		0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff, // envelope present
+		0x08, 0x00, 0x00, 0x00, 0xaa, 0xaa, 0x00, 0x00, // byte + invalid handle count
 		0xef, 0xbe, 0xad, 0xde, 0x11, 0xba, 0x5e, 0xba, // data
 	}
 
 	var message bindingstest.XUnion1Struct
 	_, _, err := fidl.UnmarshalWithContext(fidl.NewCtx(), input, nil, &message)
 	want := fidl.ErrTooManyHandles
-	switch err := err.(type) {
-	case fidl.ValidationError:
-		if err.Code() == want {
-			return
-		}
-	}
-	t.Fatalf("got fidl.UnmarshalWithContext(fidl.NewCtx(), ...) = (_, _, %v), want %s", err, want)
-}
-
-// TODO(https://fxbug.dev/7832): We are lacking in negative tests in the conformance suite.
-func TestEnvelopeInvalidPresence(t *testing.T) {
-	input := []byte{
-		0x21, 0xEB, 0x7E, 0x76, 0x00, 0x00, 0x00, 0x00, // ordinal + padding
-		0x08, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, // byte + handle count
-		0xaa, 0xaa, 0xaa, 0xaa, 0xaa, 0xaa, 0xaa, 0xaa, // invalid envelope presence
-		0xef, 0xbe, 0xad, 0xde, 0x11, 0xba, 0x5e, 0xba, // data
-	}
-
-	var message bindingstest.XUnion1Struct
-	_, _, err := fidl.UnmarshalWithContext(fidl.NewCtx(), input, nil, &message)
-	want := fidl.ErrBadRefEncoding
 	switch err := err.(type) {
 	case fidl.ValidationError:
 		if err.Code() == want {
