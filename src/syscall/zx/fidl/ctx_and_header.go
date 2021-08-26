@@ -23,7 +23,7 @@ func (ctx MarshalerContext) isV2WireFormatDecodingEnabled() bool {
 // newCtx returns the default context.
 // During migrations, this controls the default write path.
 func newCtx() MarshalerContext {
-	return MarshalerContext{UseV2WireFormat: false}
+	return MarshalerContext{UseV2WireFormat: true}
 }
 
 // MessageHeader represents a transactional message header.
