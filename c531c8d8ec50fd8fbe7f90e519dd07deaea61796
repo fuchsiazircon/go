@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "dafe1271_67a6cdcd",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5345
+      },
+      "writtenOn": "2021-09-01T19:42:10Z",
+      "side": 1,
+      "message": "Note: this succeeds locally, when https://fxrev.dev/576321 is checked out in fuchsia.git, so that needs to land and roll before this will pass.",
+      "revId": "c531c8d8ec50fd8fbe7f90e519dd07deaea61796",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    }
+  ]
+}
