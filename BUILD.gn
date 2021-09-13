@@ -143,7 +143,7 @@ fuchsia_test_package("go-stdlib-tests") {
     ":go-os-test",
   ]
 
-  deps = [ "//src/connectivity/network/netstack:component-debug" ]
+  deps = [ "//src/connectivity/network/netstack:component-debug-transitional" ]
 
   test_specs = {
     environments = [ emu_env ]
