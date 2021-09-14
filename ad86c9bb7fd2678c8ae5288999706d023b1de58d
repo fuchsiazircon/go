@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5d6d9229_6ae062b2",
+        "filename": "BUILD.gn",
+        "patchSetId": 1
+      },
+      "lineNbr": 146,
+      "author": {
+        "id": 32184
+      },
+      "writtenOn": "2021-09-14T13:31:37Z",
+      "side": 1,
+      "message": "Suggestion: we can probably move go-net-test here directly to v2.\nSome of the other tests here use features that I\u0027m not sure how to replicate in CFv2 like fuchsia.process.Launcher and \"boot\" (see https://fuchsia.googlesource.com/third_party/go/+/refs/changes/41/580741/1/meta/go_exec_test.cmx).\n\nWDYT about moving go-net-test to v2 direclty here and leave a TODO under the Go component to migrate the other tests to CFv2, enlisting some CF folks help on how to achieve some of those sandbox features in v2? We don\u0027t *have* to follow up immediately on migrating the other tests, but it\u0027d be nice to have a bug tracking that, maybe mark that as a GoodFirstBug even.",
+      "revId": "ad86c9bb7fd2678c8ae5288999706d023b1de58d",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    }
+  ]
+}
