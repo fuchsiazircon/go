@@ -8,6 +8,10 @@ import("//build/config/sysroot.gni")
 import("//build/go/go_test.gni")
 import("//build/host.gni")
 
+_asan_config = [ "//build/config/sanitizers:asan" ]
+_toolchain_configs = toolchain_variant.configs
+is_asan = _toolchain_configs + _asan_config - _asan_config != _toolchain_configs
+
 if (is_host && current_toolchain == toolchain_variant.base) {
   _go_root = "$host_tools_dir/goroot"
 
@@ -140,8 +144,14 @@ fuchsia_test_package("go-stdlib-tests") {
     ":go-pprof-test",
     ":go-zx-test",
     ":go-zxwait-test",
-    ":go-os-test",
   ]
+
+  # TODO(fxbug.dev/84697) Re-enable on ASAN after FIDL migration is complete.
+  if (!is_asan) {
+    test_components += [
+      ":go-os-test",
+    ]
+  }
 
   deps = [ "//src/connectivity/network/netstack:component-debug" ]
 
