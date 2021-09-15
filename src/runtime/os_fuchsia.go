@@ -72,7 +72,23 @@ func zx_set_vmar_root(h uint32)
 func zx_set_namespace(m map[string]uint32)
 
 type mOS struct {
-	thread uintptr
+	thread     uintptr
+	threadKoid uint64
+}
+
+//go:nosplit
+func getThreadHandle() uintptr {
+	return getg().m.thread
+}
+
+//go:nosplit
+func getThreadKoid() uint64 {
+	return getg().m.threadKoid
+}
+
+//go:nosplit
+func setThreadKoid(koid uint64) {
+	getg().m.threadKoid = koid
 }
 
 type sigset struct{}
