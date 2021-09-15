@@ -72,7 +72,13 @@ func zx_set_vmar_root(h uint32)
 func zx_set_namespace(m map[string]uint32)
 
 type mOS struct {
-	thread uintptr
+	thread     uintptr
+	threadKoid uintptr
+}
+
+//go:nosplit
+func getThreadKoid() uint64 {
+	return uint64(getg().m.threadKoid)
 }
 
 type sigset struct{}
@@ -256,6 +262,15 @@ func minit() {
 	var h uint32
 	asmcgocall(_cgo_get_thread_self_handle, unsafe.Pointer(&h))
 	atomic.Storeuintptr(&getg().m.thread, uintptr(h))
+
+	var info zxInfoHandleBasic
+	var actualSize uint64
+	var availSize uint64
+	if status := vdsoCall_zx_object_get_info(h, ZX_INFO_HANDLE_BASIC, unsafe.Pointer(&info), uint(unsafe.Sizeof(info)), unsafe.Pointer(&actualSize), unsafe.Pointer(&availSize)); status != ZX_OK {
+		println("failed to get the thread koid for tracing", status)
+		return
+	}
+	atomic.Storeuintptr(&getg().m.threadKoid, uintptr(info.koid))
 }
 
 //go:nosplit
@@ -454,6 +469,7 @@ const _NSIG = 65 // TODO
 const (
 	ZX_CLOCK_MONOTONIC           = 0
 	ZX_HANDLE_INVALID            = 0
+	ZX_INFO_HANDLE_BASIC         = uint32(2)
 	ZX_INFO_THREAD               = uint32(10)
 	ZX_OK                        = int32(0)
 	ZX_THREAD_STATE_GENERAL_REGS = uint32(0)
@@ -566,6 +582,15 @@ var (
 
 type zxCpuSet struct {
 	mask [16]uint32
+}
+
+type zxInfoHandleBasic struct {
+	koid         uint64
+	rights       uint32
+	typ          uint32
+	related_koid uint64
+	reserved     uint32
+	padding      [4]uint8
 }
 
 type zxInfoThread struct {
