@@ -72,7 +72,18 @@ func zx_set_vmar_root(h uint32)
 func zx_set_namespace(m map[string]uint32)
 
 type mOS struct {
-	thread uintptr
+	thread     uint32
+	threadKoid uint64
+}
+
+//go:nosplit
+func getThreadHandle() uint32 {
+	return getg().m.thread
+}
+
+//go:nosplit
+func getThreadKoid() uint64 {
+	return getg().m.threadKoid
 }
 
 type sigset struct{}
@@ -255,7 +266,16 @@ var (
 func minit() {
 	var h uint32
 	asmcgocall(_cgo_get_thread_self_handle, unsafe.Pointer(&h))
-	atomic.Storeuintptr(&getg().m.thread, uintptr(h))
+	getg().m.thread = h
+
+	var info zxInfoHandleBasic
+	var actualSize uint64
+	var availSize uint64
+	if status := vdsoCall_zx_object_get_info(h, ZX_INFO_HANDLE_BASIC, unsafe.Pointer(&info), uint(unsafe.Sizeof(info)), unsafe.Pointer(&actualSize), unsafe.Pointer(&availSize)); status != ZX_OK {
+		println("failed to get the thread koid for tracing", status)
+		return
+	}
+	getg().m.threadKoid = info.koid
 }
 
 //go:nosplit
@@ -345,7 +365,7 @@ func newosproc(mp *m) {
 		exit(2)
 	}
 
-	mp.thread = uintptr(h)
+	mp.thread = h
 
 	status = sys_thread_start(h, unsafe.Pointer(funcPC(threadinit)), stk, uintptr(unsafe.Pointer(mp)), 0)
 	if status < 0 {
@@ -454,6 +474,7 @@ const _NSIG = 65 // TODO
 const (
 	ZX_CLOCK_MONOTONIC           = 0
 	ZX_HANDLE_INVALID            = 0
+	ZX_INFO_HANDLE_BASIC         = uint32(2)
 	ZX_INFO_THREAD               = uint32(10)
 	ZX_OK                        = int32(0)
 	ZX_THREAD_STATE_GENERAL_REGS = uint32(0)
@@ -568,6 +589,15 @@ type zxCpuSet struct {
 	mask [16]uint32
 }
 
+type zxInfoHandleBasic struct {
+	koid         uint64
+	rights       uint32
+	typ          uint32
+	related_koid uint64
+	reserved     uint32
+	padding      [4]uint8
+}
+
 type zxInfoThread struct {
 	state                 uint32
 	waitExceptionPortType uint32
@@ -630,7 +660,7 @@ func profileLoop() {
 		// to deal with allocation here.
 		first := (*m)(atomic.Loadp(unsafe.Pointer(&allm)))
 		for mp := first; mp != nil; mp = mp.alllink {
-			thread := uint32(atomic.Loaduintptr(&mp.thread))
+			thread := mp.thread
 			// Do not profile threads blocked on Notes (this includes idle worker threads, idle timer thread,
 			// idle heap scavenger, etc.). Do not profile this thread.
 			if thread == ZX_HANDLE_INVALID || mp.profilehz == 0 || mp.blocked || mp == me {
