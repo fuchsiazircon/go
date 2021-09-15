@@ -75,6 +75,11 @@ type mOS struct {
 	thread uintptr
 }
 
+//go:nosplit
+func getThreadHandle() uintptr {
+	return getg().m.thread
+}
+
 type sigset struct{}
 
 //go:nosplit
