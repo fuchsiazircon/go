@@ -2,7 +2,7 @@
     "program": {
         "args": [
             "--test.timeout",
-            "2m"
+            "3m"
         ],
         "binary": "test/go_os_test"
     },
