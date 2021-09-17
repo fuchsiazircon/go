@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3cfda08a_dad8b516",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 28948
+      },
+      "writtenOn": "2021-09-17T23:05:53Z",
+      "side": 1,
+      "message": "Need to wait for https://fuchsia-review.googlesource.com/c/fuchsia/+/582961 to land first.",
+      "revId": "660a9e34db414c58bdaedeccd14a1b730e449e70",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    }
+  ]
+}
