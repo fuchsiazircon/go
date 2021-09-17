@@ -11,10 +11,8 @@
             "bin",
             "lib"
         ],
-        "dev": [
-            "null"
-        ],
         "features": [
+	    "deprecated-global-dev",
             "isolated-temp"
         ],
         "services": [
