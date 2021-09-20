@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e1430047_bd0cb694",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 30935
+      },
+      "writtenOn": "2021-09-20T15:31:13Z",
+      "side": 1,
+      "message": "I\u0027m pretty sure infrastructure imposes a 5 (or 6?) minute timeout. We don\u0027t want to hit that, because then we won\u0027t get stack traces.",
+      "revId": "713563468be622dc57ca85ec34af53fd5e40eccc",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    }
+  ]
+}
