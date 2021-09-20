@@ -16,6 +16,24 @@
       "message": "I\u0027m pretty sure infrastructure imposes a 5 (or 6?) minute timeout. We don\u0027t want to hit that, because then we won\u0027t get stack traces.",
       "revId": "713563468be622dc57ca85ec34af53fd5e40eccc",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "83b182e2_bbe6d2a3",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5100
+      },
+      "writtenOn": "2021-09-20T21:22:20Z",
+      "side": 1,
+      "message": "It looks like infrastructure has a 6 minute timeout.\n\nhttps://fuchsia-review.googlesource.com/c/fuchsia/+/579501 was submitted and from what I can tell, a 5 minute timeout is now ok so I lowered the limit here.",
+      "parentUuid": "e1430047_bd0cb694",
+      "revId": "713563468be622dc57ca85ec34af53fd5e40eccc",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
     }
   ]
 }
