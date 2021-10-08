@@ -1,0 +1,72 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "aba6c1af_3570cce8",
+        "filename": "src/syscall/zx/trace_helper.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 32184
+      },
+      "writtenOn": "2021-10-08T15:55:18Z",
+      "side": 1,
+      "message": "this doesn\u0027t look necessary? Why is this needed?",
+      "revId": "27804b34c8e3f62588a5452fb21180f0409e9e09",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f4ce8401_123389f9",
+        "filename": "src/syscall/zx/trace_helper.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 32184
+      },
+      "writtenOn": "2021-10-08T15:55:18Z",
+      "side": 1,
+      "message": "is this guaranteed by zircon, if yes can you link a citation in a comment?",
+      "revId": "27804b34c8e3f62588a5452fb21180f0409e9e09",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5f3ef678_3fe7b7ab",
+        "filename": "src/syscall/zx/trace_helper.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 29,
+      "author": {
+        "id": 32184
+      },
+      "writtenOn": "2021-10-08T15:55:18Z",
+      "side": 1,
+      "message": "It looks to me like it wouldn\u0027t be super expensive to do this proactively when the mOS thread is created, instead of lazily here, and you wouldn\u0027t need the locking or the `setThreadKoid` call. wdyt?",
+      "revId": "27804b34c8e3f62588a5452fb21180f0409e9e09",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bd1422ff_40b3d359",
+        "filename": "src/syscall/zx/trace_helper.s",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 32184
+      },
+      "writtenOn": "2021-10-08T15:55:18Z",
+      "side": 1,
+      "message": "I don\u0027t see this pattern being needed anywhere else? Why did you ned this here?",
+      "revId": "27804b34c8e3f62588a5452fb21180f0409e9e09",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    }
+  ]
+}
