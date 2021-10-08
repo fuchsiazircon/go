@@ -18,6 +18,24 @@
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "3ad860d2_3772e05f",
+        "filename": "src/syscall/zx/trace_helper.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 5010
+      },
+      "writtenOn": "2021-10-08T19:34:32Z",
+      "side": 1,
+      "message": "This is a pattern when you use go:linkname.\nThe Go document says go:linkname directive is only enabled if \"unsafe\" is imported.\nhttps://pkg.go.dev/cmd/compile#hdr-Compiler_Directives",
+      "parentUuid": "aba6c1af_3570cce8",
+      "revId": "27804b34c8e3f62588a5452fb21180f0409e9e09",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "f4ce8401_123389f9",
@@ -31,6 +49,24 @@
       "writtenOn": "2021-10-08T15:55:18Z",
       "side": 1,
       "message": "is this guaranteed by zircon, if yes can you link a citation in a comment?",
+      "revId": "27804b34c8e3f62588a5452fb21180f0409e9e09",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f94f670d_0ebf334f",
+        "filename": "src/syscall/zx/trace_helper.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 5010
+      },
+      "writtenOn": "2021-10-08T19:34:32Z",
+      "side": 1,
+      "message": "Yes, it is defined here in zircon: https://fuchsia.googlesource.com/fuchsia/+/refs/heads/main/zircon/system/public/zircon/types.h/#37\n\nI will add it.",
+      "parentUuid": "f4ce8401_123389f9",
       "revId": "27804b34c8e3f62588a5452fb21180f0409e9e09",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
     },
@@ -54,6 +90,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "9fe7c4aa_331900de",
+        "filename": "src/syscall/zx/trace_helper.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 29,
+      "author": {
+        "id": 5010
+      },
+      "writtenOn": "2021-10-08T19:34:32Z",
+      "side": 1,
+      "message": "I agree. That would be definitely simpler. I should probably collect some data how much impact it causes on the thread start-up time.",
+      "parentUuid": "5f3ef678_3fe7b7ab",
+      "revId": "27804b34c8e3f62588a5452fb21180f0409e9e09",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "bd1422ff_40b3d359",
         "filename": "src/syscall/zx/trace_helper.s",
         "patchSetId": 5
@@ -65,6 +119,24 @@
       "writtenOn": "2021-10-08T15:55:18Z",
       "side": 1,
       "message": "I don\u0027t see this pattern being needed anywhere else? Why did you ned this here?",
+      "revId": "27804b34c8e3f62588a5452fb21180f0409e9e09",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "caba1b63_0ef29f94",
+        "filename": "src/syscall/zx/trace_helper.s",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5010
+      },
+      "writtenOn": "2021-10-08T19:34:32Z",
+      "side": 1,
+      "message": "This is a pattern to workaround https://github.com/golang/go/issues/23311 when you use go:linkname. Without an assembly source, the compiler complains about the function declaration without a body.\n\nI see a few examples in our tree:\nhttps://fuchsia.googlesource.com/third_party/go/+/refs/heads/main/src/syscall/zx/fidl/empty.s\nhttps://fuchsia.googlesource.com/third_party/go/+/refs/heads/main/src/vendor/golang.org/x/net/route/empty.s\n\nLooks like the pattern is to name the file `empty.s`.\nActually this directory already has two assembly files so we actually don\u0027t need this empty file. I\u0027ll remove it.",
+      "parentUuid": "bd1422ff_40b3d359",
       "revId": "27804b34c8e3f62588a5452fb21180f0409e9e09",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
     }
