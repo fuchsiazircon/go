@@ -70,6 +70,24 @@
       "parentUuid": "1eec44cb_a2771021",
       "revId": "6fda36ec13f1fe84bcd26430430b0d2c898c9025",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e071dd4b_bd7480f6",
+        "filename": "src/net/timeout_test.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 32184
+      },
+      "writtenOn": "2021-10-12T20:59:18Z",
+      "side": 1,
+      "message": "I mean you could reference the upstream by commit number on your commit message (looks like a cherry pick) and we\u0027re also sure you\u0027d be landing the same thing you did upstream, since that still has to go through code review",
+      "parentUuid": "2b49646d_8c6b16da",
+      "revId": "6fda36ec13f1fe84bcd26430430b0d2c898c9025",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
     }
   ]
 }
