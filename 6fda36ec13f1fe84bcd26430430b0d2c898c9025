@@ -16,6 +16,24 @@
       "message": "Feels like we don\u0027t want to be changing this go code? unless I\u0027m misreading and this is authored by us",
       "revId": "6fda36ec13f1fe84bcd26430430b0d2c898c9025",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "60f198d2_01c08398",
+        "filename": "src/net/timeout_test.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 30935
+      },
+      "writtenOn": "2021-10-12T19:21:21Z",
+      "side": 1,
+      "message": "https://go-review.googlesource.com/c/go/+/355390 for this reason.",
+      "parentUuid": "2a37de9d_124ad3d6",
+      "revId": "6fda36ec13f1fe84bcd26430430b0d2c898c9025",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
     }
   ]
 }
