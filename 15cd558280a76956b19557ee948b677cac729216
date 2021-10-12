@@ -16,6 +16,24 @@
       "message": "Sent upstream as https://go-review.googlesource.com/c/go/+/355449.",
       "revId": "15cd558280a76956b19557ee948b677cac729216",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "126d4192_dba78311",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 32184
+      },
+      "writtenOn": "2021-10-12T20:59:55Z",
+      "side": 1,
+      "message": "Ditto as previous commit, let\u0027s get that in upstream first so we\u0027re absorbing the same thing?",
+      "parentUuid": "9b228531_7c3bdd47",
+      "revId": "15cd558280a76956b19557ee948b677cac729216",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
     }
   ]
 }
