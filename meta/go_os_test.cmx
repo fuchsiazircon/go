@@ -1,6 +1,7 @@
 {
     "program": {
         "args": [
+            "--test.verbose",
             "--test.timeout",
             "5m"
         ],
