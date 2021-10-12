@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9b228531_7c3bdd47",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 30935
+      },
+      "writtenOn": "2021-10-12T20:43:14Z",
+      "side": 1,
+      "message": "Sent upstream as https://go-review.googlesource.com/c/go/+/355449.",
+      "revId": "15cd558280a76956b19557ee948b677cac729216",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    }
+  ]
+}
