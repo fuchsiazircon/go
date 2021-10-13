@@ -34,6 +34,24 @@
       "parentUuid": "aecad900_b9de8195",
       "revId": "037245649890215edaacf6a6b1bca21fb8b677c6",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2a4a6984_e24044d3",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 8
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5010
+      },
+      "writtenOn": "2021-10-13T23:13:30Z",
+      "side": 1,
+      "message": "I have a test in another CL. https://fuchsia-review.googlesource.com/c/fuchsia/+/380353/46/src/connectivity/network/netstack/tracing/cgotest/get_thread_koid_test.go#15\n\nI tried to move it here, but cgo doesn\u0027t seem to work here. I got a build error:\n\"use of cgo in test /home/toshik/fuchsia/out/default/host-tools/goroot/src/syscall/zx/trace_helper_test.go not supported\"",
+      "parentUuid": "9105bc38_682b0e25",
+      "revId": "037245649890215edaacf6a6b1bca21fb8b677c6",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
     }
   ]
 }
