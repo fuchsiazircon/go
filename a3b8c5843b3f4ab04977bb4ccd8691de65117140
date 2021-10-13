@@ -16,6 +16,24 @@
       "message": "can we panic, abort, or print the error here? We should not swallow this failure",
       "revId": "a3b8c5843b3f4ab04977bb4ccd8691de65117140",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f262712f_029649a9",
+        "filename": "src/runtime/os_fuchsia.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 270,
+      "author": {
+        "id": 5010
+      },
+      "writtenOn": "2021-10-13T19:16:46Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "6cb0da07_4b494c46",
+      "revId": "a3b8c5843b3f4ab04977bb4ccd8691de65117140",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
     }
   ]
 }
