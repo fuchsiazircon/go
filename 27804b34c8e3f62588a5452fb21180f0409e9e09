@@ -71,6 +71,24 @@
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "2578ecc0_3408218c",
+        "filename": "src/syscall/zx/trace_helper.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 5010
+      },
+      "writtenOn": "2021-10-13T06:21:21Z",
+      "side": 1,
+      "message": "The definition is not necessary in the new patch set.",
+      "parentUuid": "f94f670d_0ebf334f",
+      "revId": "27804b34c8e3f62588a5452fb21180f0409e9e09",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "5f3ef678_3fe7b7ab",
@@ -102,6 +120,24 @@
       "side": 1,
       "message": "I agree. That would be definitely simpler. I should probably collect some data how much impact it causes on the thread start-up time.",
       "parentUuid": "5f3ef678_3fe7b7ab",
+      "revId": "27804b34c8e3f62588a5452fb21180f0409e9e09",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6447729c_4a5ee527",
+        "filename": "src/syscall/zx/trace_helper.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 29,
+      "author": {
+        "id": 5010
+      },
+      "writtenOn": "2021-10-13T06:21:21Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "9fe7c4aa_331900de",
       "revId": "27804b34c8e3f62588a5452fb21180f0409e9e09",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
     },
