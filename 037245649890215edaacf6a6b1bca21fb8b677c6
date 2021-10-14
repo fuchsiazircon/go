@@ -52,6 +52,24 @@
       "parentUuid": "9105bc38_682b0e25",
       "revId": "037245649890215edaacf6a6b1bca21fb8b677c6",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "76eff633_d39f239f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 8
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5010
+      },
+      "writtenOn": "2021-10-14T18:14:16Z",
+      "side": 1,
+      "message": "Done. I added getThreadHandle() to avoid using cgo.",
+      "parentUuid": "2a4a6984_e24044d3",
+      "revId": "037245649890215edaacf6a6b1bca21fb8b677c6",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
     }
   ]
 }
