@@ -24,6 +24,30 @@
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "422aa9f2_545ed44b",
+        "filename": "src/runtime/os_fuchsia.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 76,
+      "author": {
+        "id": 5010
+      },
+      "writtenOn": "2021-10-14T18:56:45Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "77287a2d_bc1d1bb0",
+      "range": {
+        "startLine": 75,
+        "startChar": 0,
+        "endLine": 76,
+        "endChar": 19
+      },
+      "revId": "7a7398c524903d45df35349fe3f184ace8568b21",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "6440f893_52954407",
@@ -37,6 +61,24 @@
       "writtenOn": "2021-10-14T18:19:01Z",
       "side": 1,
       "message": "can we inline this in the test and t.Fail on the errors instead?",
+      "revId": "7a7398c524903d45df35349fe3f184ace8568b21",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e2ed0f73_3b65020c",
+        "filename": "src/syscall/zx/trace_helper_test.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 5010
+      },
+      "writtenOn": "2021-10-14T18:56:45Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "6440f893_52954407",
       "revId": "7a7398c524903d45df35349fe3f184ace8568b21",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
     }
