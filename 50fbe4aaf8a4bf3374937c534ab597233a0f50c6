@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "66d12026_d05fec2e",
+        "filename": "src/runtime/os_fuchsia.go",
+        "patchSetId": 10
+      },
+      "lineNbr": 368,
+      "author": {
+        "id": 30935
+      },
+      "writtenOn": "2021-10-14T18:58:23Z",
+      "side": 1,
+      "message": "looks like this should be uint32",
+      "range": {
+        "startLine": 368,
+        "startChar": 4,
+        "endLine": 368,
+        "endChar": 10
+      },
+      "revId": "50fbe4aaf8a4bf3374937c534ab597233a0f50c6",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    }
+  ]
+}
