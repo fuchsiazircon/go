@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6440f893_52954407",
+        "filename": "src/syscall/zx/trace_helper_test.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 32184
+      },
+      "writtenOn": "2021-10-14T18:19:01Z",
+      "side": 1,
+      "message": "can we inline this in the test and t.Fail on the errors instead?",
+      "revId": "7a7398c524903d45df35349fe3f184ace8568b21",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    }
+  ]
+}
