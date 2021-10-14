@@ -3,6 +3,29 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "77287a2d_bc1d1bb0",
+        "filename": "src/runtime/os_fuchsia.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 76,
+      "author": {
+        "id": 30935
+      },
+      "writtenOn": "2021-10-14T18:19:31Z",
+      "side": 1,
+      "message": "neither of these are pointers, right? can we make these uint64 or uint, since they are not memory addresses at all?",
+      "range": {
+        "startLine": 75,
+        "startChar": 0,
+        "endLine": 76,
+        "endChar": 19
+      },
+      "revId": "7a7398c524903d45df35349fe3f184ace8568b21",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "6440f893_52954407",
         "filename": "src/syscall/zx/trace_helper_test.go",
         "patchSetId": 9
