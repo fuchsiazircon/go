@@ -2652,6 +2652,7 @@ pkg syscall/zx/io, type WatchedEvent struct
 pkg syscall/zx/io, type WatchedEvent struct, Event uint8
 pkg syscall/zx/io, type WatchedEvent struct, Len uint8
 pkg syscall/zx/io, type WatchedEvent struct, Name []uint8
+pkg syscall/zx/io/admin, type DirectoryAdminWithCtxInterface = io.DirectoryAdminWithCtxInterface
 pkg syscall/zx/io2, const AdvisoryLockTypeRead = 1
 pkg syscall/zx/io2, const AdvisoryLockTypeRead AdvisoryLockType
 pkg syscall/zx/io2, const AdvisoryLockTypeUnlock = 3
