@@ -2,7 +2,7 @@
 // Use of this source code is governed by a BSD-style
 // license that can be found in the LICENSE file.
 
-// TODO: replace with fuchsia.net.NameLookup.
+// TODO: replace with fuchsia.net.name.Lookup.
 
 package net
 

@@ -153,6 +153,7 @@ var vdsoSymbolKeys = []vdsoSymbolKey{
 	{"_zx_syscall_test_6", 0xb62fbce4, &vdso_zx_syscall_test_6},
 	{"_zx_syscall_test_7", 0xb62fbce5, &vdso_zx_syscall_test_7},
 	{"_zx_syscall_test_8", 0xb62fbce6, &vdso_zx_syscall_test_8},
+	{"_zx_syscall_next_1", 0xa83386fe, &vdso_zx_syscall_next_1},
 	{"_zx_syscall_test_wrapper", 0x4d7af9cf, &vdso_zx_syscall_test_wrapper},
 	{"_zx_syscall_test_handle_create", 0xb996e56d, &vdso_zx_syscall_test_handle_create},
 	{"_zx_syscall_test_widening_unsigned_narrow", 0x2b822f37, &vdso_zx_syscall_test_widening_unsigned_narrow},
@@ -166,6 +167,8 @@ var vdsoSymbolKeys = []vdsoSymbolKey{
 	{"_zx_system_get_physmem", 0x5a0e027b, &vdso_zx_system_get_physmem},
 	{"_zx_system_get_features", 0x42682df7, &vdso_zx_system_get_features},
 	{"_zx_system_get_event", 0x7a0b68da, &vdso_zx_system_get_event},
+	{"_zx_system_set_performance_info", 0x17cc1da1, &vdso_zx_system_set_performance_info},
+	{"_zx_system_get_performance_info", 0x85f5f115, &vdso_zx_system_get_performance_info},
 	{"_zx_system_mexec", 0xd142362b, &vdso_zx_system_mexec},
 	{"_zx_system_mexec_payload_get", 0x34bd22b3, &vdso_zx_system_mexec_payload_get},
 	{"_zx_system_powerctl", 0x43f6ae09, &vdso_zx_system_powerctl},
@@ -182,7 +185,8 @@ var vdsoSymbolKeys = []vdsoSymbolKey{
 	{"_zx_timer_set", 0xa2689081, &vdso_zx_timer_set},
 	{"_zx_timer_cancel", 0x9308c91b, &vdso_zx_timer_cancel},
 	{"_zx_vcpu_create", 0x458b1fc6, &vdso_zx_vcpu_create},
-	{"_zx_vcpu_resume", 0x67a54423, &vdso_zx_vcpu_resume},
+	{"_zx_vcpu_enter", 0xa5267710, &vdso_zx_vcpu_enter},
+	{"_zx_vcpu_kick", 0xcc64db4, &vdso_zx_vcpu_kick},
 	{"_zx_vcpu_interrupt", 0x4ddc6df, &vdso_zx_vcpu_interrupt},
 	{"_zx_vcpu_read_state", 0xaa78032e, &vdso_zx_vcpu_read_state},
 	{"_zx_vcpu_write_state", 0xd0006c1d, &vdso_zx_vcpu_write_state},
@@ -343,6 +347,7 @@ var vdsoSymbolKeys = []vdsoSymbolKey{
 //go:cgo_import_dynamic vdso_zx_syscall_test_6 zx_syscall_test_6
 //go:cgo_import_dynamic vdso_zx_syscall_test_7 zx_syscall_test_7
 //go:cgo_import_dynamic vdso_zx_syscall_test_8 zx_syscall_test_8
+//go:cgo_import_dynamic vdso_zx_syscall_next_1 zx_syscall_next_1
 //go:cgo_import_dynamic vdso_zx_syscall_test_wrapper zx_syscall_test_wrapper
 //go:cgo_import_dynamic vdso_zx_syscall_test_handle_create zx_syscall_test_handle_create
 //go:cgo_import_dynamic vdso_zx_syscall_test_widening_unsigned_narrow zx_syscall_test_widening_unsigned_narrow
@@ -356,6 +361,8 @@ var vdsoSymbolKeys = []vdsoSymbolKey{
 //go:cgo_import_dynamic vdso_zx_system_get_physmem zx_system_get_physmem
 //go:cgo_import_dynamic vdso_zx_system_get_features zx_system_get_features
 //go:cgo_import_dynamic vdso_zx_system_get_event zx_system_get_event
+//go:cgo_import_dynamic vdso_zx_system_set_performance_info zx_system_set_performance_info
+//go:cgo_import_dynamic vdso_zx_system_get_performance_info zx_system_get_performance_info
 //go:cgo_import_dynamic vdso_zx_system_mexec zx_system_mexec
 //go:cgo_import_dynamic vdso_zx_system_mexec_payload_get zx_system_mexec_payload_get
 //go:cgo_import_dynamic vdso_zx_system_powerctl zx_system_powerctl
@@ -372,7 +379,8 @@ var vdsoSymbolKeys = []vdsoSymbolKey{
 //go:cgo_import_dynamic vdso_zx_timer_set zx_timer_set
 //go:cgo_import_dynamic vdso_zx_timer_cancel zx_timer_cancel
 //go:cgo_import_dynamic vdso_zx_vcpu_create zx_vcpu_create
-//go:cgo_import_dynamic vdso_zx_vcpu_resume zx_vcpu_resume
+//go:cgo_import_dynamic vdso_zx_vcpu_enter zx_vcpu_enter
+//go:cgo_import_dynamic vdso_zx_vcpu_kick zx_vcpu_kick
 //go:cgo_import_dynamic vdso_zx_vcpu_interrupt zx_vcpu_interrupt
 //go:cgo_import_dynamic vdso_zx_vcpu_read_state zx_vcpu_read_state
 //go:cgo_import_dynamic vdso_zx_vcpu_write_state zx_vcpu_write_state
@@ -532,6 +540,7 @@ var vdsoSymbolKeys = []vdsoSymbolKey{
 //go:linkname vdso_zx_syscall_test_6 vdso_zx_syscall_test_6
 //go:linkname vdso_zx_syscall_test_7 vdso_zx_syscall_test_7
 //go:linkname vdso_zx_syscall_test_8 vdso_zx_syscall_test_8
+//go:linkname vdso_zx_syscall_next_1 vdso_zx_syscall_next_1
 //go:linkname vdso_zx_syscall_test_wrapper vdso_zx_syscall_test_wrapper
 //go:linkname vdso_zx_syscall_test_handle_create vdso_zx_syscall_test_handle_create
 //go:linkname vdso_zx_syscall_test_widening_unsigned_narrow vdso_zx_syscall_test_widening_unsigned_narrow
@@ -545,6 +554,8 @@ var vdsoSymbolKeys = []vdsoSymbolKey{
 //go:linkname vdso_zx_system_get_physmem vdso_zx_system_get_physmem
 //go:linkname vdso_zx_system_get_features vdso_zx_system_get_features
 //go:linkname vdso_zx_system_get_event vdso_zx_system_get_event
+//go:linkname vdso_zx_system_set_performance_info vdso_zx_system_set_performance_info
+//go:linkname vdso_zx_system_get_performance_info vdso_zx_system_get_performance_info
 //go:linkname vdso_zx_system_mexec vdso_zx_system_mexec
 //go:linkname vdso_zx_system_mexec_payload_get vdso_zx_system_mexec_payload_get
 //go:linkname vdso_zx_system_powerctl vdso_zx_system_powerctl
@@ -561,7 +572,8 @@ var vdsoSymbolKeys = []vdsoSymbolKey{
 //go:linkname vdso_zx_timer_set vdso_zx_timer_set
 //go:linkname vdso_zx_timer_cancel vdso_zx_timer_cancel
 //go:linkname vdso_zx_vcpu_create vdso_zx_vcpu_create
-//go:linkname vdso_zx_vcpu_resume vdso_zx_vcpu_resume
+//go:linkname vdso_zx_vcpu_enter vdso_zx_vcpu_enter
+//go:linkname vdso_zx_vcpu_kick vdso_zx_vcpu_kick
 //go:linkname vdso_zx_vcpu_interrupt vdso_zx_vcpu_interrupt
 //go:linkname vdso_zx_vcpu_read_state vdso_zx_vcpu_read_state
 //go:linkname vdso_zx_vcpu_write_state vdso_zx_vcpu_write_state
@@ -1137,6 +1149,10 @@ func vdsoCall_zx_syscall_test_8(a int32, b int32, c int32, d int32, e int32, f i
 
 //go:noescape
 //go:nosplit
+func vdsoCall_zx_syscall_next_1(arg int32) int32
+
+//go:noescape
+//go:nosplit
 func vdsoCall_zx_syscall_test_wrapper(a int32, b int32, c int32) int32
 
 //go:noescape
@@ -1186,6 +1202,14 @@ func vdsoCall_zx_system_get_features(kind uint32, features unsafe.Pointer) int32
 //go:noescape
 //go:nosplit
 func vdsoCall_zx_system_get_event(root_job uint32, kind uint32, event unsafe.Pointer) int32
+
+//go:noescape
+//go:nosplit
+func vdsoCall_zx_system_set_performance_info(resource uint32, topic uint32, info unsafe.Pointer, count uint) int32
+
+//go:noescape
+//go:nosplit
+func vdsoCall_zx_system_get_performance_info(resource uint32, topic uint32, count uint, info unsafe.Pointer, output_count unsafe.Pointer) int32
 
 //go:noescape
 //go:nosplit
@@ -1253,7 +1277,11 @@ func vdsoCall_zx_vcpu_create(guest uint32, options uint32, entry uintptr, out un
 
 //go:noescape
 //go:nosplit
-func vdsoCall_zx_vcpu_resume(handle uint32, packet unsafe.Pointer) int32
+func vdsoCall_zx_vcpu_enter(handle uint32, packet unsafe.Pointer) int32
+
+//go:noescape
+//go:nosplit
+func vdsoCall_zx_vcpu_kick(handle uint32) int32
 
 //go:noescape
 //go:nosplit
@@ -1474,6 +1502,7 @@ var (
 	vdso_zx_syscall_test_6                        uintptr
 	vdso_zx_syscall_test_7                        uintptr
 	vdso_zx_syscall_test_8                        uintptr
+	vdso_zx_syscall_next_1                        uintptr
 	vdso_zx_syscall_test_wrapper                  uintptr
 	vdso_zx_syscall_test_handle_create            uintptr
 	vdso_zx_syscall_test_widening_unsigned_narrow uintptr
@@ -1487,6 +1516,8 @@ var (
 	vdso_zx_system_get_physmem                    uintptr
 	vdso_zx_system_get_features                   uintptr
 	vdso_zx_system_get_event                      uintptr
+	vdso_zx_system_set_performance_info           uintptr
+	vdso_zx_system_get_performance_info           uintptr
 	vdso_zx_system_mexec                          uintptr
 	vdso_zx_system_mexec_payload_get              uintptr
 	vdso_zx_system_powerctl                       uintptr
@@ -1503,7 +1534,8 @@ var (
 	vdso_zx_timer_set                             uintptr
 	vdso_zx_timer_cancel                          uintptr
 	vdso_zx_vcpu_create                           uintptr
-	vdso_zx_vcpu_resume                           uintptr
+	vdso_zx_vcpu_enter                            uintptr
+	vdso_zx_vcpu_kick                             uintptr
 	vdso_zx_vcpu_interrupt                        uintptr
 	vdso_zx_vcpu_read_state                       uintptr
 	vdso_zx_vcpu_write_state                      uintptr
