@@ -16,6 +16,24 @@
       "message": "Surprising build failures here?",
       "revId": "3b8f715163372fca1a68ed511e3543c0dc554ee4",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "fb52482a_52ab4747",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 30935
+      },
+      "writtenOn": "2021-10-20T18:19:21Z",
+      "side": 1,
+      "message": "Yeah, fuchsia.io.DirectoryAdmin moved to its own FIDL library. Done.",
+      "parentUuid": "298563a2_20adfef8",
+      "revId": "3b8f715163372fca1a68ed511e3543c0dc554ee4",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
     }
   ]
 }
