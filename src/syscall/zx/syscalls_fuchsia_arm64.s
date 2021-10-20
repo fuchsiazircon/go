@@ -558,6 +558,10 @@ TEXT ·Sys_syscall_test_7(SB),NOSPLIT,$0
 TEXT ·Sys_syscall_test_8(SB),NOSPLIT,$0
 	JMP runtime·vdsoCall_zx_syscall_test_8(SB)
 
+// func Sys_syscall_next_1(arg int32) Status
+TEXT ·Sys_syscall_next_1(SB),NOSPLIT,$0
+	JMP runtime·vdsoCall_zx_syscall_next_1(SB)
+
 // func Sys_syscall_test_wrapper(a int32, b int32, c int32) Status
 TEXT ·Sys_syscall_test_wrapper(SB),NOSPLIT,$0
 	JMP runtime·vdsoCall_zx_syscall_test_wrapper(SB)
@@ -609,6 +613,14 @@ TEXT ·Sys_system_get_features(SB),NOSPLIT,$0
 // func Sys_system_get_event(root_job Handle, kind uint32, event *Handle) Status
 TEXT ·Sys_system_get_event(SB),NOSPLIT,$0
 	JMP runtime·vdsoCall_zx_system_get_event(SB)
+
+// func Sys_system_set_performance_info(resource Handle, topic uint32, info unsafe.Pointer, count uint) Status
+TEXT ·Sys_system_set_performance_info(SB),NOSPLIT,$0
+	JMP runtime·vdsoCall_zx_system_set_performance_info(SB)
+
+// func Sys_system_get_performance_info(resource Handle, topic uint32, count uint, info unsafe.Pointer, output_count *uint) Status
+TEXT ·Sys_system_get_performance_info(SB),NOSPLIT,$0
+	JMP runtime·vdsoCall_zx_system_get_performance_info(SB)
 
 // func Sys_system_mexec(resource Handle, kernel_vmo Handle, bootimage_vmo Handle) Status
 TEXT ·Sys_system_mexec(SB),NOSPLIT,$0
@@ -674,9 +686,13 @@ TEXT ·Sys_timer_cancel(SB),NOSPLIT,$0
 TEXT ·Sys_vcpu_create(SB),NOSPLIT,$0
 	JMP runtime·vdsoCall_zx_vcpu_create(SB)
 
-// func Sys_vcpu_resume(handle Handle, packet *int) Status
-TEXT ·Sys_vcpu_resume(SB),NOSPLIT,$0
-	JMP runtime·vdsoCall_zx_vcpu_resume(SB)
+// func Sys_vcpu_enter(handle Handle, packet *int) Status
+TEXT ·Sys_vcpu_enter(SB),NOSPLIT,$0
+	JMP runtime·vdsoCall_zx_vcpu_enter(SB)
+
+// func Sys_vcpu_kick(handle Handle) Status
+TEXT ·Sys_vcpu_kick(SB),NOSPLIT,$0
+	JMP runtime·vdsoCall_zx_vcpu_kick(SB)
 
 // func Sys_vcpu_interrupt(handle Handle, vector uint32) Status
 TEXT ·Sys_vcpu_interrupt(SB),NOSPLIT,$0

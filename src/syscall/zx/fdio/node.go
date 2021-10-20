@@ -4,6 +4,7 @@
 
 // Go's distribution tools attempt to compile everything; this file
 // depends on types that don't compile in not-Fuchsia.
+//go:build fuchsia
 // +build fuchsia
 
 package fdio
@@ -13,6 +14,7 @@ import (
 	"syscall/zx/fidl"
 	"syscall/zx/internal/context"
 	"syscall/zx/io"
+	"syscall/zx/io/admin"
 )
 
 func zxStatusToError(status int32, err error, text string) error {
@@ -78,7 +80,7 @@ func nodeFromInfo(info *io.NodeInfo, node *io.NodeWithCtxInterface) (result FDIO
 		// TODO(35068): Figure out the correct representation of info.Device.Event.
 		result = NewFileWithCtx((*io.FileWithCtxInterface)(node), zx.Event(info.Device.Event))
 	case io.NodeInfoDirectory:
-		result = NewDirectoryWithCtx((*io.DirectoryAdminWithCtxInterface)(node))
+		result = NewDirectoryWithCtx((*admin.DirectoryAdminWithCtxInterface)(node))
 	case io.NodeInfoPipe:
 		if err = ((*fidl.ChannelProxy)(node)).Channel.Close(); err != nil {
 			return nil, err
