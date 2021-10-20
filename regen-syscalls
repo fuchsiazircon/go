@@ -16,7 +16,6 @@ KAZOO=$(fx list-build-artifacts --expect-one --name kazoo tools)
 fx ninja -C "$FUCHSIA_BUILD_DIR" "$FIDLC" "$KAZOO"
 
 "$FUCHSIA_BUILD_DIR/$FIDLC" \
-      --experimental allow_new_syntax \
       --json /tmp/syscalls.json \
       --files ../../zircon/vdso/*.fidl
 

@@ -562,6 +562,10 @@ func Sys_syscall_test_8(a int32, b int32, c int32, d int32, e int32, f int32, g_
 
 //go:noescape
 //go:nosplit
+func Sys_syscall_next_1(arg int32) Status
+
+//go:noescape
+//go:nosplit
 func Sys_syscall_test_wrapper(a int32, b int32, c int32) Status
 
 //go:noescape
@@ -611,6 +615,14 @@ func Sys_system_get_features(kind uint32, features *uint32) Status
 //go:noescape
 //go:nosplit
 func Sys_system_get_event(root_job Handle, kind uint32, event *Handle) Status
+
+//go:noescape
+//go:nosplit
+func Sys_system_set_performance_info(resource Handle, topic uint32, info unsafe.Pointer, count uint) Status
+
+//go:noescape
+//go:nosplit
+func Sys_system_get_performance_info(resource Handle, topic uint32, count uint, info unsafe.Pointer, output_count *uint) Status
 
 //go:noescape
 //go:nosplit
@@ -678,7 +690,11 @@ func Sys_vcpu_create(guest Handle, options uint32, entry Vaddr, out *Handle) Sta
 
 //go:noescape
 //go:nosplit
-func Sys_vcpu_resume(handle Handle, packet *int) Status
+func Sys_vcpu_enter(handle Handle, packet *int) Status
+
+//go:noescape
+//go:nosplit
+func Sys_vcpu_kick(handle Handle) Status
 
 //go:noescape
 //go:nosplit

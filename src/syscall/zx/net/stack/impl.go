@@ -15,51 +15,6 @@ import (
 	fuchsianetname "syscall/zx/net/name"
 )
 
-var _ _bindings.Enum = PhysicalStatus(0)
-
-type PhysicalStatus uint32
-
-const (
-
-	// The link is not attached to the medium.
-	PhysicalStatusDown PhysicalStatus = 1
-
-	// The link is attached to the medium.
-	PhysicalStatusUp PhysicalStatus = 2
-)
-
-func (_ PhysicalStatus) I_EnumValues() []PhysicalStatus {
-	return []PhysicalStatus{
-		PhysicalStatusDown,
-		PhysicalStatusUp,
-	}
-}
-
-func (_ PhysicalStatus) I_EnumIsStrict() bool {
-	return true
-}
-
-func (x PhysicalStatus) IsUnknown() bool {
-	switch x {
-	case 1:
-		return false
-	case 2:
-		return false
-	default:
-		return true
-	}
-}
-
-func (x PhysicalStatus) String() string {
-	switch x {
-	case 1:
-		return "Down"
-	case 2:
-		return "Up"
-	}
-	return "Unknown"
-}
-
 var _ _bindings.Enum = AdministrativeStatus(0)
 
 type AdministrativeStatus uint32
@@ -101,6 +56,51 @@ func (x AdministrativeStatus) String() string {
 		return "Disabled"
 	case 2:
 		return "Enabled"
+	}
+	return "Unknown"
+}
+
+var _ _bindings.Enum = PhysicalStatus(0)
+
+type PhysicalStatus uint32
+
+const (
+
+	// The link is not attached to the medium.
+	PhysicalStatusDown PhysicalStatus = 1
+
+	// The link is attached to the medium.
+	PhysicalStatusUp PhysicalStatus = 2
+)
+
+func (_ PhysicalStatus) I_EnumValues() []PhysicalStatus {
+	return []PhysicalStatus{
+		PhysicalStatusDown,
+		PhysicalStatusUp,
+	}
+}
+
+func (_ PhysicalStatus) I_EnumIsStrict() bool {
+	return true
+}
+
+func (x PhysicalStatus) IsUnknown() bool {
+	switch x {
+	case 1:
+		return false
+	case 2:
+		return false
+	default:
+		return true
+	}
+}
+
+func (x PhysicalStatus) String() string {
+	switch x {
+	case 1:
+		return "Down"
+	case 2:
+		return "Up"
 	}
 	return "Unknown"
 }
@@ -191,6 +191,20 @@ var _mStackAddEthernetInterfaceResponse = _bindings.CreateLazyMarshaler(StackAdd
 
 func (msg *StackAddEthernetInterfaceResponse) Marshaler() _bindings.Marshaler {
 	return _mStackAddEthernetInterfaceResponse
+}
+
+type EthernetDeviceDefinition struct {
+	_ struct{} `fidl:"s" fidl_size_v1:"8" fidl_alignment_v1:"4" fidl_size_v2:"8" fidl_alignment_v2:"4"`
+	// The connection to the device's data plane.
+	NetworkDevice fuchsiahardwarenetwork.DeviceWithCtxInterface `fidl_offset_v1:"0" fidl_offset_v2:"0" fidl_handle_subtype:"4"`
+	// The connection to the device's addressing control plane.
+	Mac fuchsiahardwarenetwork.MacAddressingWithCtxInterface `fidl_offset_v1:"4" fidl_offset_v2:"4" fidl_handle_subtype:"4"`
+}
+
+var _mEthernetDeviceDefinition = _bindings.CreateLazyMarshaler(EthernetDeviceDefinition{})
+
+func (msg *EthernetDeviceDefinition) Marshaler() _bindings.Marshaler {
+	return _mEthernetDeviceDefinition
 }
 
 type StackAddInterfaceResponse struct {
@@ -285,26 +299,6 @@ func (msg *StackDelForwardingEntryResponse) Marshaler() _bindings.Marshaler {
 	return _mStackDelForwardingEntryResponse
 }
 
-type StackEnablePacketFilterResponse struct {
-	_ struct{} `fidl:"s" fidl_size_v1:"1" fidl_alignment_v1:"1" fidl_size_v2:"1" fidl_alignment_v2:"1"`
-}
-
-var _mStackEnablePacketFilterResponse = _bindings.CreateLazyMarshaler(StackEnablePacketFilterResponse{})
-
-func (msg *StackEnablePacketFilterResponse) Marshaler() _bindings.Marshaler {
-	return _mStackEnablePacketFilterResponse
-}
-
-type StackDisablePacketFilterResponse struct {
-	_ struct{} `fidl:"s" fidl_size_v1:"1" fidl_alignment_v1:"1" fidl_size_v2:"1" fidl_alignment_v2:"1"`
-}
-
-var _mStackDisablePacketFilterResponse = _bindings.CreateLazyMarshaler(StackDisablePacketFilterResponse{})
-
-func (msg *StackDisablePacketFilterResponse) Marshaler() _bindings.Marshaler {
-	return _mStackDisablePacketFilterResponse
-}
-
 type StackGetInterfaceIpForwardingResponse struct {
 	_       struct{} `fidl:"s" fidl_size_v1:"1" fidl_alignment_v1:"1" fidl_size_v2:"1" fidl_alignment_v2:"1"`
 	Enabled bool     `fidl_offset_v1:"0" fidl_offset_v2:"0"`
@@ -326,31 +320,16 @@ func (msg *StackSetInterfaceIpForwardingResponse) Marshaler() _bindings.Marshale
 	return _mStackSetInterfaceIpForwardingResponse
 }
 
-type InterfaceInfo struct {
-	_ struct{} `fidl:"s" fidl_size_v1:"96" fidl_alignment_v1:"8" fidl_size_v2:"96" fidl_alignment_v2:"8"`
-	// An opaque identifier for the interface, assigned by the stack.
-	// This identifier will never be 0, and will not be reused even if the device is removed and
-	// subsequently re-added. It is not stable across netstack instances.
-	Id uint64 `fidl_offset_v1:"0" fidl_offset_v2:"0"`
-	// All info of an interface except the interface name.
-	Properties InterfaceProperties `fidl_offset_v1:"8" fidl_offset_v2:"8"`
-}
-
-var _mInterfaceInfo = _bindings.CreateLazyMarshaler(InterfaceInfo{})
-
-func (msg *InterfaceInfo) Marshaler() _bindings.Marshaler {
-	return _mInterfaceInfo
-}
-
 type InterfaceProperties struct {
 	_ struct{} `fidl:"s" fidl_size_v1:"88" fidl_alignment_v1:"8" fidl_size_v2:"88" fidl_alignment_v2:"8"`
 	// Human-readable name of the interface. eg. eth001, wlanx35.
 	Name string `fidl_offset_v1:"0" fidl_offset_v2:"0" fidl_bounds:"15"`
-	// The topological path to the device, representing a stable identifier for the interface
-	// hardware.
+	// The topological path to the device, representing a stable identifier
+	// for the interface hardware.
 	Topopath string `fidl_offset_v1:"16" fidl_offset_v2:"16" fidl_bounds:"255"`
-	// An unstable file path corresponding to the interface. Used in watching the creation
-	// and destruction of the interface, or in accessing the interface using netdump.
+	// An unstable file path corresponding to the interface. Used in
+	// watching the creation and destruction of the interface, or in
+	// accessing the interface using netdump.
 	Filepath string `fidl_offset_v1:"32" fidl_offset_v2:"32" fidl_bounds:"255"`
 	// The MAC address of the interface, if available.
 	Mac *fuchsiahardwareethernet.MacAddress `fidl_offset_v1:"48" fidl_offset_v2:"48"`
@@ -372,6 +351,23 @@ func (msg *InterfaceProperties) Marshaler() _bindings.Marshaler {
 	return _mInterfaceProperties
 }
 
+type InterfaceInfo struct {
+	_ struct{} `fidl:"s" fidl_size_v1:"96" fidl_alignment_v1:"8" fidl_size_v2:"96" fidl_alignment_v2:"8"`
+	// An opaque identifier for the interface, assigned by the stack. This
+	// identifier will never be 0, and will not be reused even if the device is
+	// removed and subsequently re-added. It is not stable across netstack
+	// instances.
+	Id uint64 `fidl_offset_v1:"0" fidl_offset_v2:"0"`
+	// All info of an interface except the interface name.
+	Properties InterfaceProperties `fidl_offset_v1:"8" fidl_offset_v2:"8"`
+}
+
+var _mInterfaceInfo = _bindings.CreateLazyMarshaler(InterfaceInfo{})
+
+func (msg *InterfaceInfo) Marshaler() _bindings.Marshaler {
+	return _mInterfaceInfo
+}
+
 // An entry in the forwarding table for the network stack.
 type ForwardingEntry struct {
 	_ struct{} `fidl:"s" fidl_size_v1:"56" fidl_alignment_v1:"8" fidl_size_v2:"40" fidl_alignment_v2:"8"`
@@ -385,23 +381,6 @@ var _mForwardingEntry = _bindings.CreateLazyMarshaler(ForwardingEntry{})
 
 func (msg *ForwardingEntry) Marshaler() _bindings.Marshaler {
 	return _mForwardingEntry
-}
-
-// An Ethernet device.
-// The provided `network_device` is expected to support `Ethernet` frames.
-// Its MAC address and MAC filtering is controlled by `mac`.
-type EthernetDeviceDefinition struct {
-	_ struct{} `fidl:"s" fidl_size_v1:"8" fidl_alignment_v1:"4" fidl_size_v2:"8" fidl_alignment_v2:"4"`
-	// The connection to the device's data plane.
-	NetworkDevice fuchsiahardwarenetwork.DeviceWithCtxInterface `fidl_offset_v1:"0" fidl_offset_v2:"0" fidl_handle_subtype:"4"`
-	// The connection to the device's addressing control plane.
-	Mac fuchsiahardwarenetwork.MacAddressingWithCtxInterface `fidl_offset_v1:"4" fidl_offset_v2:"4" fidl_handle_subtype:"4"`
-}
-
-var _mEthernetDeviceDefinition = _bindings.CreateLazyMarshaler(EthernetDeviceDefinition{})
-
-func (msg *EthernetDeviceDefinition) Marshaler() _bindings.Marshaler {
-	return _mEthernetDeviceDefinition
 }
 
 type stackWithCtxAddEthernetInterfaceRequest struct {
@@ -650,50 +629,6 @@ func (msg *stackWithCtxDelForwardingEntryResponse) Marshaler() _bindings.Marshal
 	return _mstackWithCtxDelForwardingEntryResponse
 }
 
-type stackWithCtxEnablePacketFilterRequest struct {
-	_  struct{} `fidl:"s" fidl_size_v1:"8" fidl_alignment_v1:"8" fidl_size_v2:"8" fidl_alignment_v2:"8"`
-	Id uint64   `fidl_offset_v1:"0" fidl_offset_v2:"0"`
-}
-
-var _mstackWithCtxEnablePacketFilterRequest = _bindings.CreateLazyMarshaler(stackWithCtxEnablePacketFilterRequest{})
-
-func (msg *stackWithCtxEnablePacketFilterRequest) Marshaler() _bindings.Marshaler {
-	return _mstackWithCtxEnablePacketFilterRequest
-}
-
-type stackWithCtxEnablePacketFilterResponse struct {
-	_      struct{}                      `fidl:"s" fidl_size_v1:"24" fidl_alignment_v1:"8" fidl_size_v2:"16" fidl_alignment_v2:"8"`
-	Result StackEnablePacketFilterResult `fidl_offset_v1:"0" fidl_offset_v2:"0"`
-}
-
-var _mstackWithCtxEnablePacketFilterResponse = _bindings.CreateLazyMarshaler(stackWithCtxEnablePacketFilterResponse{})
-
-func (msg *stackWithCtxEnablePacketFilterResponse) Marshaler() _bindings.Marshaler {
-	return _mstackWithCtxEnablePacketFilterResponse
-}
-
-type stackWithCtxDisablePacketFilterRequest struct {
-	_  struct{} `fidl:"s" fidl_size_v1:"8" fidl_alignment_v1:"8" fidl_size_v2:"8" fidl_alignment_v2:"8"`
-	Id uint64   `fidl_offset_v1:"0" fidl_offset_v2:"0"`
-}
-
-var _mstackWithCtxDisablePacketFilterRequest = _bindings.CreateLazyMarshaler(stackWithCtxDisablePacketFilterRequest{})
-
-func (msg *stackWithCtxDisablePacketFilterRequest) Marshaler() _bindings.Marshaler {
-	return _mstackWithCtxDisablePacketFilterRequest
-}
-
-type stackWithCtxDisablePacketFilterResponse struct {
-	_      struct{}                       `fidl:"s" fidl_size_v1:"24" fidl_alignment_v1:"8" fidl_size_v2:"16" fidl_alignment_v2:"8"`
-	Result StackDisablePacketFilterResult `fidl_offset_v1:"0" fidl_offset_v2:"0"`
-}
-
-var _mstackWithCtxDisablePacketFilterResponse = _bindings.CreateLazyMarshaler(stackWithCtxDisablePacketFilterResponse{})
-
-func (msg *stackWithCtxDisablePacketFilterResponse) Marshaler() _bindings.Marshaler {
-	return _mstackWithCtxDisablePacketFilterResponse
-}
-
 type stackWithCtxGetInterfaceIpForwardingRequest struct {
 	_         struct{}             `fidl:"s" fidl_size_v1:"16" fidl_alignment_v1:"8" fidl_size_v2:"16" fidl_alignment_v2:"8"`
 	Id        uint64               `fidl_offset_v1:"0" fidl_offset_v2:"0"`
@@ -816,6 +751,70 @@ func (_m *StackAddEthernetInterfaceResult) SetErr(err Error) {
 func StackAddEthernetInterfaceResultWithErr(err Error) StackAddEthernetInterfaceResult {
 	var _u StackAddEthernetInterfaceResult
 	_u.SetErr(err)
+	return _u
+}
+
+type I_deviceDefinitionTag uint64
+
+const (
+	DeviceDefinitionIp       = 1 // 0x00000001
+	DeviceDefinitionEthernet = 2 // 0x00000002
+)
+
+type DeviceDefinition struct {
+	I_deviceDefinitionTag `fidl:"x!" fidl_size_v1:"24" fidl_alignment_v1:"8" fidl_size_v2:"16" fidl_alignment_v2:"8" fidl_resource:"true"`
+	// A `fuchsia.hardware.network.Device` that exchanges only IP
+	// frames. It either doesn't have a layer 2 or its layer 2 is
+	// irrelevant to the `Stack`.
+	Ip fuchsiahardwarenetwork.DeviceWithCtxInterface `fidl_handle_subtype:"4" fidl_ordinal:"1"`
+	// An Ethernet device.
+	//
+	// The provided `network_device` is expected to support `Ethernet`
+	// frames. Its MAC address and MAC filtering is controlled by
+	// `mac`.
+	Ethernet EthernetDeviceDefinition `fidl_ordinal:"2"`
+}
+
+func (_m *DeviceDefinition) reset() {
+	switch _m.I_deviceDefinitionTag {
+	case 1:
+		var _zeroed fuchsiahardwarenetwork.DeviceWithCtxInterface
+		_m.Ip = _zeroed
+	case 2:
+		var _zeroed EthernetDeviceDefinition
+		_m.Ethernet = _zeroed
+	}
+}
+
+func (_m *DeviceDefinition) Which() I_deviceDefinitionTag {
+	return _m.I_deviceDefinitionTag
+}
+
+func (_m *DeviceDefinition) Ordinal() uint64 {
+	return uint64(_m.I_deviceDefinitionTag)
+}
+
+func (_m *DeviceDefinition) SetIp(ip fuchsiahardwarenetwork.DeviceWithCtxInterface) {
+	_m.reset()
+	_m.I_deviceDefinitionTag = DeviceDefinitionIp
+	_m.Ip = ip
+}
+
+func DeviceDefinitionWithIp(ip fuchsiahardwarenetwork.DeviceWithCtxInterface) DeviceDefinition {
+	var _u DeviceDefinition
+	_u.SetIp(ip)
+	return _u
+}
+
+func (_m *DeviceDefinition) SetEthernet(ethernet EthernetDeviceDefinition) {
+	_m.reset()
+	_m.I_deviceDefinitionTag = DeviceDefinitionEthernet
+	_m.Ethernet = ethernet
+}
+
+func DeviceDefinitionWithEthernet(ethernet EthernetDeviceDefinition) DeviceDefinition {
+	var _u DeviceDefinition
+	_u.SetEthernet(ethernet)
 	return _u
 }
 
@@ -1323,118 +1322,6 @@ func StackDelForwardingEntryResultWithErr(err Error) StackDelForwardingEntryResu
 	return _u
 }
 
-type I_stackEnablePacketFilterResultTag uint64
-
-const (
-	StackEnablePacketFilterResultResponse = 1 // 0x00000001
-	StackEnablePacketFilterResultErr      = 2 // 0x00000002
-)
-
-type StackEnablePacketFilterResult struct {
-	I_stackEnablePacketFilterResultTag `fidl:"x!" fidl_size_v1:"24" fidl_alignment_v1:"8" fidl_size_v2:"16" fidl_alignment_v2:"8" fidl_resource:"false"`
-	Response                           StackEnablePacketFilterResponse `fidl_ordinal:"1"`
-	Err                                Error                           `fidl_ordinal:"2"`
-}
-
-func (_m *StackEnablePacketFilterResult) reset() {
-	switch _m.I_stackEnablePacketFilterResultTag {
-	case 1:
-		var _zeroed StackEnablePacketFilterResponse
-		_m.Response = _zeroed
-	case 2:
-		var _zeroed Error
-		_m.Err = _zeroed
-	}
-}
-
-func (_m *StackEnablePacketFilterResult) Which() I_stackEnablePacketFilterResultTag {
-	return _m.I_stackEnablePacketFilterResultTag
-}
-
-func (_m *StackEnablePacketFilterResult) Ordinal() uint64 {
-	return uint64(_m.I_stackEnablePacketFilterResultTag)
-}
-
-func (_m *StackEnablePacketFilterResult) SetResponse(response StackEnablePacketFilterResponse) {
-	_m.reset()
-	_m.I_stackEnablePacketFilterResultTag = StackEnablePacketFilterResultResponse
-	_m.Response = response
-}
-
-func StackEnablePacketFilterResultWithResponse(response StackEnablePacketFilterResponse) StackEnablePacketFilterResult {
-	var _u StackEnablePacketFilterResult
-	_u.SetResponse(response)
-	return _u
-}
-
-func (_m *StackEnablePacketFilterResult) SetErr(err Error) {
-	_m.reset()
-	_m.I_stackEnablePacketFilterResultTag = StackEnablePacketFilterResultErr
-	_m.Err = err
-}
-
-func StackEnablePacketFilterResultWithErr(err Error) StackEnablePacketFilterResult {
-	var _u StackEnablePacketFilterResult
-	_u.SetErr(err)
-	return _u
-}
-
-type I_stackDisablePacketFilterResultTag uint64
-
-const (
-	StackDisablePacketFilterResultResponse = 1 // 0x00000001
-	StackDisablePacketFilterResultErr      = 2 // 0x00000002
-)
-
-type StackDisablePacketFilterResult struct {
-	I_stackDisablePacketFilterResultTag `fidl:"x!" fidl_size_v1:"24" fidl_alignment_v1:"8" fidl_size_v2:"16" fidl_alignment_v2:"8" fidl_resource:"false"`
-	Response                            StackDisablePacketFilterResponse `fidl_ordinal:"1"`
-	Err                                 Error                            `fidl_ordinal:"2"`
-}
-
-func (_m *StackDisablePacketFilterResult) reset() {
-	switch _m.I_stackDisablePacketFilterResultTag {
-	case 1:
-		var _zeroed StackDisablePacketFilterResponse
-		_m.Response = _zeroed
-	case 2:
-		var _zeroed Error
-		_m.Err = _zeroed
-	}
-}
-
-func (_m *StackDisablePacketFilterResult) Which() I_stackDisablePacketFilterResultTag {
-	return _m.I_stackDisablePacketFilterResultTag
-}
-
-func (_m *StackDisablePacketFilterResult) Ordinal() uint64 {
-	return uint64(_m.I_stackDisablePacketFilterResultTag)
-}
-
-func (_m *StackDisablePacketFilterResult) SetResponse(response StackDisablePacketFilterResponse) {
-	_m.reset()
-	_m.I_stackDisablePacketFilterResultTag = StackDisablePacketFilterResultResponse
-	_m.Response = response
-}
-
-func StackDisablePacketFilterResultWithResponse(response StackDisablePacketFilterResponse) StackDisablePacketFilterResult {
-	var _u StackDisablePacketFilterResult
-	_u.SetResponse(response)
-	return _u
-}
-
-func (_m *StackDisablePacketFilterResult) SetErr(err Error) {
-	_m.reset()
-	_m.I_stackDisablePacketFilterResultTag = StackDisablePacketFilterResultErr
-	_m.Err = err
-}
-
-func StackDisablePacketFilterResultWithErr(err Error) StackDisablePacketFilterResult {
-	var _u StackDisablePacketFilterResult
-	_u.SetErr(err)
-	return _u
-}
-
 type I_stackGetInterfaceIpForwardingResultTag uint64
 
 const (
@@ -1554,13 +1441,13 @@ const (
 	ForwardingDestinationNextHop  = 2 // 0x00000002
 )
 
-// A ForwardingDestination represents either the device that should transmit a packet or the address
-// of the next hop in the route.
 type ForwardingDestination struct {
 	I_forwardingDestinationTag `fidl:"x!" fidl_size_v1:"24" fidl_alignment_v1:"8" fidl_size_v2:"16" fidl_alignment_v2:"8" fidl_resource:"false"`
-	// The opaque identifier of the device to which packets should be forwarded.
+	// The opaque identifier of the device to which packets should be
+	// forwarded.
 	DeviceId uint64 `fidl_ordinal:"1"`
-	// The IP address of the next hop, used to look up the next forwarding entry.
+	// The IP address of the next hop, used to look up the next forwarding
+	// entry.
 	NextHop fuchsianet.IpAddress `fidl_ordinal:"2"`
 }
 
@@ -1607,67 +1494,6 @@ func ForwardingDestinationWithNextHop(nextHop fuchsianet.IpAddress) ForwardingDe
 	return _u
 }
 
-type I_deviceDefinitionTag uint64
-
-const (
-	DeviceDefinitionIp       = 1 // 0x00000001
-	DeviceDefinitionEthernet = 2 // 0x00000002
-)
-
-// Devices that can be used to back a `Stack` interface.
-type DeviceDefinition struct {
-	I_deviceDefinitionTag `fidl:"x!" fidl_size_v1:"24" fidl_alignment_v1:"8" fidl_size_v2:"16" fidl_alignment_v2:"8" fidl_resource:"true"`
-	// A `fuchsia.hardware.network.Device` that exchanges only IP frames. It either doesn't have a
-	// layer 2 or its layer 2 is irrelevant to the `Stack`.
-	Ip fuchsiahardwarenetwork.DeviceWithCtxInterface `fidl_handle_subtype:"4" fidl_ordinal:"1"`
-	// An Ethernet device.
-	Ethernet EthernetDeviceDefinition `fidl_ordinal:"2"`
-}
-
-func (_m *DeviceDefinition) reset() {
-	switch _m.I_deviceDefinitionTag {
-	case 1:
-		var _zeroed fuchsiahardwarenetwork.DeviceWithCtxInterface
-		_m.Ip = _zeroed
-	case 2:
-		var _zeroed EthernetDeviceDefinition
-		_m.Ethernet = _zeroed
-	}
-}
-
-func (_m *DeviceDefinition) Which() I_deviceDefinitionTag {
-	return _m.I_deviceDefinitionTag
-}
-
-func (_m *DeviceDefinition) Ordinal() uint64 {
-	return uint64(_m.I_deviceDefinitionTag)
-}
-
-func (_m *DeviceDefinition) SetIp(ip fuchsiahardwarenetwork.DeviceWithCtxInterface) {
-	_m.reset()
-	_m.I_deviceDefinitionTag = DeviceDefinitionIp
-	_m.Ip = ip
-}
-
-func DeviceDefinitionWithIp(ip fuchsiahardwarenetwork.DeviceWithCtxInterface) DeviceDefinition {
-	var _u DeviceDefinition
-	_u.SetIp(ip)
-	return _u
-}
-
-func (_m *DeviceDefinition) SetEthernet(ethernet EthernetDeviceDefinition) {
-	_m.reset()
-	_m.I_deviceDefinitionTag = DeviceDefinitionEthernet
-	_m.Ethernet = ethernet
-}
-
-func DeviceDefinitionWithEthernet(ethernet EthernetDeviceDefinition) DeviceDefinition {
-	var _u DeviceDefinition
-	_u.SetEthernet(ethernet)
-	return _u
-}
-
-// Base configuration for `Stack` interfaces.
 type InterfaceConfig struct {
 	_             struct{} `fidl:"t" fidl_size_v1:"16" fidl_alignment_v1:"8" fidl_size_v2:"16" fidl_alignment_v2:"8" fidl_resource:"false"`
 	I_unknownData interface{}
@@ -1675,8 +1501,8 @@ type InterfaceConfig struct {
 	// Will be set to a default generic name if not provided.
 	Name        string `fidl_bounds:"15" fidl_ordinal:"1"`
 	NamePresent bool
-	// The topological path to the device, representing a stable identifier for the interface
-	// hardware.
+	// The topological path to the device, representing a stable
+	// identifier for the interface hardware.
 	Topopath        string `fidl_bounds:"255" fidl_ordinal:"2"`
 	TopopathPresent bool
 	// The default metric value used for routes to this interface.
@@ -1777,8 +1603,6 @@ const (
 	StackGetForwardingTableOrdinal       uint64 = 0x6df035986328d2ef
 	StackAddForwardingEntryOrdinal       uint64 = 0x5fe2020877107909
 	StackDelForwardingEntryOrdinal       uint64 = 0x560f3944c4cb51bd
-	StackEnablePacketFilterOrdinal       uint64 = 0x1fbd56c90ca0b19d
-	StackDisablePacketFilterOrdinal      uint64 = 0x40743d436c82c863
 	StackEnableIpForwardingOrdinal       uint64 = 0x28e1915a9b177e6c
 	StackDisableIpForwardingOrdinal      uint64 = 0x477f3f3bb42cf1f4
 	StackGetInterfaceIpForwardingOrdinal uint64 = 0x24c9c8f3ce16089c
@@ -1788,8 +1612,8 @@ const (
 
 type StackWithCtxInterface _bindings.ChannelProxy
 
-// Add an Ethernet interface to the network stack. On success, returns the identifier assigned
-// by the stack for use in subsequent calls.
+// Add an Ethernet interface to the network stack. On success, returns the
+// identifier assigned by the stack for use in subsequent calls.
 func (p *StackWithCtxInterface) AddEthernetInterface(ctx_ _bindings.Context, topologicalPath string, device fuchsiahardwareethernet.DeviceWithCtxInterface) (StackAddEthernetInterfaceResult, error) {
 	req_ := &stackWithCtxAddEthernetInterfaceRequest{
 		TopologicalPath: topologicalPath,
@@ -1800,8 +1624,9 @@ func (p *StackWithCtxInterface) AddEthernetInterface(ctx_ _bindings.Context, top
 	return resp_.Result, err_
 }
 
-// Add a new interface to the network stack backed by the provided `DeviceDefinition`. On
-// success, returns the identifier assigned by the stack for use in subsequent calls.
+// Add a new interface to the network stack backed by the provided
+// `DeviceDefinition`. On success, returns the identifier assigned by the
+// stack for use in subsequent calls.
 func (p *StackWithCtxInterface) AddInterface(ctx_ _bindings.Context, config InterfaceConfig, device DeviceDefinition) (StackAddInterfaceResult, error) {
 	req_ := &stackWithCtxAddInterfaceRequest{
 		Config: config,
@@ -1840,7 +1665,8 @@ func (p *StackWithCtxInterface) GetInterfaceInfo(ctx_ _bindings.Context, id uint
 	return resp_.Result, err_
 }
 
-// Enable the interface. Packets may be processed by the stack after this call is processed.
+// Enable the interface. Packets may be processed by the stack after this
+// call is processed.
 func (p *StackWithCtxInterface) EnableInterface(ctx_ _bindings.Context, id uint64) (StackEnableInterfaceResult, error) {
 	req_ := &stackWithCtxEnableInterfaceRequest{
 		Id: id,
@@ -1850,7 +1676,8 @@ func (p *StackWithCtxInterface) EnableInterface(ctx_ _bindings.Context, id uint6
 	return resp_.Result, err_
 }
 
-// Disable the interface. The stack will no longer process packets after this call.
+// Disable the interface. The stack will no longer process packets after
+// this call.
 func (p *StackWithCtxInterface) DisableInterface(ctx_ _bindings.Context, id uint64) (StackDisableInterfaceResult, error) {
 	req_ := &stackWithCtxDisableInterfaceRequest{
 		Id: id,
@@ -1860,8 +1687,9 @@ func (p *StackWithCtxInterface) DisableInterface(ctx_ _bindings.Context, id uint
 	return resp_.Result, err_
 }
 
-// Add an address to the interface. If the interface already has an address of a given type that
-// does not allow duplicates, this method will return an error.
+// Add an address to the interface. If the interface already has an address
+// of a given type that does not allow duplicates, this method will return
+// an error.
 func (p *StackWithCtxInterface) AddInterfaceAddress(ctx_ _bindings.Context, id uint64, addr fuchsianet.Subnet) (StackAddInterfaceAddressResult, error) {
 	req_ := &stackWithCtxAddInterfaceAddressRequest{
 		Id:   id,
@@ -1872,8 +1700,8 @@ func (p *StackWithCtxInterface) AddInterfaceAddress(ctx_ _bindings.Context, id u
 	return resp_.Result, err_
 }
 
-// Remove the address from the interface. If the address is not assigned to the interface, an
-// error is returned.
+// Remove the address from the interface. If the address is not assigned to
+// the interface, an error is returned.
 func (p *StackWithCtxInterface) DelInterfaceAddress(ctx_ _bindings.Context, id uint64, addr fuchsianet.Subnet) (StackDelInterfaceAddressResult, error) {
 	req_ := &stackWithCtxDelInterfaceAddressRequest{
 		Id:   id,
@@ -1894,8 +1722,8 @@ func (p *StackWithCtxInterface) GetForwardingTable(ctx_ _bindings.Context) ([]Fo
 
 // Add a new entry to the forwarding table.
 //
-// If the table already contains an entry with the same subnet and destination, an already
-// exists error is returned.
+// If the table already contains an entry with the same subnet and
+// destination, an already exists error is returned.
 func (p *StackWithCtxInterface) AddForwardingEntry(ctx_ _bindings.Context, entry ForwardingEntry) (StackAddForwardingEntryResult, error) {
 	req_ := &stackWithCtxAddForwardingEntryRequest{
 		Entry: entry,
@@ -1905,35 +1733,16 @@ func (p *StackWithCtxInterface) AddForwardingEntry(ctx_ _bindings.Context, entry
 	return resp_.Result, err_
 }
 
-// Removes the forwarding entry with the given subnet. This will not affect any overlapping
-// subnets (superset or subset) so the subnet must exactly match an entry in the forwarding
-// table. If no entry for the subnet exists, an error is returned.
+// Removes the forwarding entry with the given subnet. This will not affect
+// any overlapping subnets (superset or subset) so the subnet must exactly
+// match an entry in the forwarding table. If no entry for the subnet
+// exists, an error is returned.
 func (p *StackWithCtxInterface) DelForwardingEntry(ctx_ _bindings.Context, subnet fuchsianet.Subnet) (StackDelForwardingEntryResult, error) {
 	req_ := &stackWithCtxDelForwardingEntryRequest{
 		Subnet: subnet,
 	}
 	resp_ := &stackWithCtxDelForwardingEntryResponse{}
 	err_ := ((*_bindings.ChannelProxy)(p)).Call(StackDelForwardingEntryOrdinal, req_, resp_)
-	return resp_.Result, err_
-}
-
-// Enable the packet filter on a specific interface.
-func (p *StackWithCtxInterface) EnablePacketFilter(ctx_ _bindings.Context, id uint64) (StackEnablePacketFilterResult, error) {
-	req_ := &stackWithCtxEnablePacketFilterRequest{
-		Id: id,
-	}
-	resp_ := &stackWithCtxEnablePacketFilterResponse{}
-	err_ := ((*_bindings.ChannelProxy)(p)).Call(StackEnablePacketFilterOrdinal, req_, resp_)
-	return resp_.Result, err_
-}
-
-// Disable the packet filter on a specific interface.
-func (p *StackWithCtxInterface) DisablePacketFilter(ctx_ _bindings.Context, id uint64) (StackDisablePacketFilterResult, error) {
-	req_ := &stackWithCtxDisablePacketFilterRequest{
-		Id: id,
-	}
-	resp_ := &stackWithCtxDisablePacketFilterResponse{}
-	err_ := ((*_bindings.ChannelProxy)(p)).Call(StackDisablePacketFilterOrdinal, req_, resp_)
 	return resp_.Result, err_
 }
 
@@ -1986,11 +1795,12 @@ func (p *StackWithCtxInterface) GetDnsServerWatcher(ctx_ _bindings.Context, watc
 }
 
 type StackWithCtx interface {
-	// Add an Ethernet interface to the network stack. On success, returns the identifier assigned
-	// by the stack for use in subsequent calls.
+	// Add an Ethernet interface to the network stack. On success, returns the
+	// identifier assigned by the stack for use in subsequent calls.
 	AddEthernetInterface(ctx_ _bindings.Context, topologicalPath string, device fuchsiahardwareethernet.DeviceWithCtxInterface) (StackAddEthernetInterfaceResult, error)
-	// Add a new interface to the network stack backed by the provided `DeviceDefinition`. On
-	// success, returns the identifier assigned by the stack for use in subsequent calls.
+	// Add a new interface to the network stack backed by the provided
+	// `DeviceDefinition`. On success, returns the identifier assigned by the
+	// stack for use in subsequent calls.
 	AddInterface(ctx_ _bindings.Context, config InterfaceConfig, device DeviceDefinition) (StackAddInterfaceResult, error)
 	// Remove an Ethernet interface from the network stack.
 	DelEthernetInterface(ctx_ _bindings.Context, id uint64) (StackDelEthernetInterfaceResult, error)
@@ -1998,31 +1808,31 @@ type StackWithCtx interface {
 	ListInterfaces(ctx_ _bindings.Context) ([]InterfaceInfo, error)
 	// Retrieve info about a specific interface.
 	GetInterfaceInfo(ctx_ _bindings.Context, id uint64) (StackGetInterfaceInfoResult, error)
-	// Enable the interface. Packets may be processed by the stack after this call is processed.
+	// Enable the interface. Packets may be processed by the stack after this
+	// call is processed.
 	EnableInterface(ctx_ _bindings.Context, id uint64) (StackEnableInterfaceResult, error)
-	// Disable the interface. The stack will no longer process packets after this call.
+	// Disable the interface. The stack will no longer process packets after
+	// this call.
 	DisableInterface(ctx_ _bindings.Context, id uint64) (StackDisableInterfaceResult, error)
-	// Add an address to the interface. If the interface already has an address of a given type that
-	// does not allow duplicates, this method will return an error.
+	// Add an address to the interface. If the interface already has an address
+	// of a given type that does not allow duplicates, this method will return
+	// an error.
 	AddInterfaceAddress(ctx_ _bindings.Context, id uint64, addr fuchsianet.Subnet) (StackAddInterfaceAddressResult, error)
-	// Remove the address from the interface. If the address is not assigned to the interface, an
-	// error is returned.
+	// Remove the address from the interface. If the address is not assigned to
+	// the interface, an error is returned.
 	DelInterfaceAddress(ctx_ _bindings.Context, id uint64, addr fuchsianet.Subnet) (StackDelInterfaceAddressResult, error)
 	// List all the entries in the forwarding table for the network stack.
 	GetForwardingTable(ctx_ _bindings.Context) ([]ForwardingEntry, error)
 	// Add a new entry to the forwarding table.
 	//
-	// If the table already contains an entry with the same subnet and destination, an already
-	// exists error is returned.
+	// If the table already contains an entry with the same subnet and
+	// destination, an already exists error is returned.
 	AddForwardingEntry(ctx_ _bindings.Context, entry ForwardingEntry) (StackAddForwardingEntryResult, error)
-	// Removes the forwarding entry with the given subnet. This will not affect any overlapping
-	// subnets (superset or subset) so the subnet must exactly match an entry in the forwarding
-	// table. If no entry for the subnet exists, an error is returned.
+	// Removes the forwarding entry with the given subnet. This will not affect
+	// any overlapping subnets (superset or subset) so the subnet must exactly
+	// match an entry in the forwarding table. If no entry for the subnet
+	// exists, an error is returned.
 	DelForwardingEntry(ctx_ _bindings.Context, subnet fuchsianet.Subnet) (StackDelForwardingEntryResult, error)
-	// Enable the packet filter on a specific interface.
-	EnablePacketFilter(ctx_ _bindings.Context, id uint64) (StackEnablePacketFilterResult, error)
-	// Disable the packet filter on a specific interface.
-	DisablePacketFilter(ctx_ _bindings.Context, id uint64) (StackDisablePacketFilterResult, error)
 	// Enable IP Forwarding for all interfaces and IP versions.
 	EnableIpForwarding(ctx_ _bindings.Context) error
 	// Disable IP Forwarding for all interfaces and IP versions.
@@ -2198,32 +2008,6 @@ func (s_ *StackWithCtxStub) Dispatch(args_ _bindings.DispatchArgs) (_bindings.Me
 		}
 		result, err_ := s_.Impl.DelForwardingEntry(args_.Ctx, in_.Subnet)
 		out_ := stackWithCtxDelForwardingEntryResponse{}
-		out_.Result = result
-		return &out_, true, err_
-	case StackEnablePacketFilterOrdinal:
-		in_ := stackWithCtxEnablePacketFilterRequest{}
-		marshalerCtx, ok := _bindings.GetMarshalerContext(args_.Ctx)
-		if !ok {
-			return nil, false, _bindings.ErrMissingMarshalerContext
-		}
-		if _, _, err_ := _bindings.UnmarshalWithContext(marshalerCtx, args_.Bytes, args_.HandleInfos, &in_); err_ != nil {
-			return nil, false, err_
-		}
-		result, err_ := s_.Impl.EnablePacketFilter(args_.Ctx, in_.Id)
-		out_ := stackWithCtxEnablePacketFilterResponse{}
-		out_.Result = result
-		return &out_, true, err_
-	case StackDisablePacketFilterOrdinal:
-		in_ := stackWithCtxDisablePacketFilterRequest{}
-		marshalerCtx, ok := _bindings.GetMarshalerContext(args_.Ctx)
-		if !ok {
-			return nil, false, _bindings.ErrMissingMarshalerContext
-		}
-		if _, _, err_ := _bindings.UnmarshalWithContext(marshalerCtx, args_.Bytes, args_.HandleInfos, &in_); err_ != nil {
-			return nil, false, err_
-		}
-		result, err_ := s_.Impl.DisablePacketFilter(args_.Ctx, in_.Id)
-		out_ := stackWithCtxDisablePacketFilterResponse{}
 		out_.Result = result
 		return &out_, true, err_
 	case StackEnableIpForwardingOrdinal:

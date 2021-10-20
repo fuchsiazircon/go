@@ -4,6 +4,7 @@
 
 // Go's distribution tools attempt to compile everything; this file
 // depends on types that don't compile in not-Fuchsia.
+//go:build fuchsia
 // +build fuchsia
 
 package fdio
@@ -13,6 +14,7 @@ import (
 	"syscall/zx/fidl"
 	"syscall/zx/internal/context"
 	"syscall/zx/io"
+	"syscall/zx/io/admin"
 	"syscall/zx/io2"
 )
 
@@ -23,7 +25,7 @@ type Directory struct {
 	Node
 }
 
-func NewDirectoryWithCtx(proxy *io.DirectoryAdminWithCtxInterface) *Directory {
+func NewDirectoryWithCtx(proxy *admin.DirectoryAdminWithCtxInterface) *Directory {
 	return &Directory{Node: Node{NodeWithCtxInterface: (*io.NodeWithCtxInterface)(proxy)}}
 }
 
@@ -36,8 +38,8 @@ func (d *Directory) getToken() (zx.Handle, error) {
 }
 
 // directoryInterface returns the underlying DirectoryAdmin FIDL client proxy.
-func (d *Directory) directoryInterface() *io.DirectoryAdminWithCtxInterface {
-	return (*io.DirectoryAdminWithCtxInterface)(d.Node.NodeWithCtxInterface)
+func (d *Directory) directoryInterface() *admin.DirectoryAdminWithCtxInterface {
+	return (*admin.DirectoryAdminWithCtxInterface)(d.Node.NodeWithCtxInterface)
 }
 
 func (d *Directory) Unmount() (int32, error) {

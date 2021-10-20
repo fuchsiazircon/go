@@ -12,11 +12,6 @@ import (
 	fuchsianet "syscall/zx/net"
 )
 
-const (
-	// The maximum length of a hostname, as per [RFC 1035 section 2.3.4](https://tools.ietf.org/html/rfc1035#section-2.3.4).
-	MaxHostnameSize uint64 = 255
-)
-
 var _ _bindings.Enum = LookupError(0)
 
 // Lookup operation errors.
@@ -31,8 +26,8 @@ const (
 	// network or DNS server may be unreachable.
 	LookupErrorTransient LookupError = 2
 
-	// The lookup failed due to an invalid argument (for instance, the hostname was not encoded
-	// correctly, or was too long).
+	// The lookup failed due to an invalid argument (for instance, the hostname
+	// was not encoded correctly, or was too long).
 	LookupErrorInvalidArgs LookupError = 3
 
 	// The lookup failed due to an internal error.
@@ -211,7 +206,6 @@ const (
 	DnsServerSourceDhcpv6       = 4 // 0x00000004
 )
 
-// The configuration source for a [`fuchsia.net.name/DnsServer`].
 type DnsServerSource struct {
 	I_dnsServerSourceTag `fidl:"x!" fidl_size_v1:"24" fidl_alignment_v1:"8" fidl_size_v2:"16" fidl_alignment_v2:"8" fidl_resource:"false"`
 	// The server is statically configured through
@@ -466,7 +460,6 @@ func LookupLookupHostnameResultWithErr(err LookupError) LookupLookupHostnameResu
 	return _u
 }
 
-// Extra information about statically set DNS servers.
 type StaticDnsServerSource struct {
 	_             struct{} `fidl:"t" fidl_size_v1:"16" fidl_alignment_v1:"8" fidl_size_v2:"16" fidl_alignment_v2:"8" fidl_resource:"false"`
 	I_unknownData interface{}
@@ -480,7 +473,6 @@ func (u *StaticDnsServerSource) GetUnknownData() map[uint64]_bindings.UnknownDat
 	return u.I_unknownData.(map[uint64]_bindings.UnknownData)
 }
 
-// Extra information about DNS servers discovered through DHCPv4.
 type DhcpDnsServerSource struct {
 	_             struct{} `fidl:"t" fidl_size_v1:"16" fidl_alignment_v1:"8" fidl_size_v2:"16" fidl_alignment_v2:"8" fidl_resource:"false"`
 	I_unknownData interface{}
@@ -521,7 +513,6 @@ func (u *DhcpDnsServerSource) GetUnknownData() map[uint64]_bindings.UnknownData 
 	return u.I_unknownData.(map[uint64]_bindings.UnknownData)
 }
 
-// Extra information about DNS servers discovered through NDP.
 type NdpDnsServerSource struct {
 	_             struct{} `fidl:"t" fidl_size_v1:"16" fidl_alignment_v1:"8" fidl_size_v2:"16" fidl_alignment_v2:"8" fidl_resource:"false"`
 	I_unknownData interface{}
@@ -562,7 +553,6 @@ func (u *NdpDnsServerSource) GetUnknownData() map[uint64]_bindings.UnknownData {
 	return u.I_unknownData.(map[uint64]_bindings.UnknownData)
 }
 
-// Extra information about DNS servers discovered through DHCPv6.
 type Dhcpv6DnsServerSource struct {
 	_             struct{} `fidl:"t" fidl_size_v1:"16" fidl_alignment_v1:"8" fidl_size_v2:"16" fidl_alignment_v2:"8" fidl_resource:"false"`
 	I_unknownData interface{}
@@ -672,7 +662,6 @@ func (u *DnsServer) GetUnknownData() map[uint64]_bindings.UnknownData {
 	return u.I_unknownData.(map[uint64]_bindings.UnknownData)
 }
 
-// Lookup operation options.
 type LookupIpOptions struct {
 	_             struct{} `fidl:"t" fidl_size_v1:"16" fidl_alignment_v1:"8" fidl_size_v2:"16" fidl_alignment_v2:"8" fidl_resource:"false"`
 	I_unknownData interface{}
@@ -688,8 +677,9 @@ type LookupIpOptions struct {
 	Ipv6LookupPresent bool
 	// Sort addresses in order of preference.
 	//
-	// It true, Addresses are sorted according to destination address selection described in [RFC
-	// 6724 Section 6](https://tools.ietf.org/html/rfc6724#section-6).
+	// It true, Addresses are sorted according to destination address
+	// selection described in
+	// [RFC 6724 Section 6](https://tools.ietf.org/html/rfc6724#section-6).
 	//
 	// If not set, interpreted as false.
 	SortAddresses        bool `fidl_ordinal:"3"`
@@ -776,14 +766,13 @@ func (u *LookupIpOptions) GetUnknownData() map[uint64]_bindings.UnknownData {
 	return u.I_unknownData.(map[uint64]_bindings.UnknownData)
 }
 
-// The result of a lookup operation.
 type LookupResult struct {
 	_             struct{} `fidl:"t" fidl_size_v1:"16" fidl_alignment_v1:"8" fidl_size_v2:"16" fidl_alignment_v2:"8" fidl_resource:"false"`
 	I_unknownData interface{}
 	// The IP addresses resulting from a lookup.
 	//
-	// If sorting was requested, `addresses` is sorted in order of preference, most preferred
-	// destination address first.
+	// If sorting was requested, `addresses` is sorted in order of
+	// preference, most preferred destination address first.
 	Addresses        []fuchsianet.IpAddress `fidl_bounds:"" fidl_ordinal:"1"`
 	AddressesPresent bool
 }
@@ -927,7 +916,8 @@ type LookupWithCtxInterface _bindings.ChannelProxy
 
 // Lookup a list of IP addresses by hostname.
 //
-// If `hostname` is an Internationalized Domain Name, it must be encoded as per RFC 3490.
+// If `hostname` is an Internationalized Domain Name, it must be encoded as
+// per RFC 3490.
 func (p *LookupWithCtxInterface) LookupIp(ctx_ _bindings.Context, hostname string, options LookupIpOptions) (LookupLookupIpResult, error) {
 	req_ := &lookupWithCtxLookupIpRequest{
 		Hostname: hostname,
@@ -952,7 +942,8 @@ func (p *LookupWithCtxInterface) LookupHostname(ctx_ _bindings.Context, addr fuc
 type LookupWithCtx interface {
 	// Lookup a list of IP addresses by hostname.
 	//
-	// If `hostname` is an Internationalized Domain Name, it must be encoded as per RFC 3490.
+	// If `hostname` is an Internationalized Domain Name, it must be encoded as
+	// per RFC 3490.
 	LookupIp(ctx_ _bindings.Context, hostname string, options LookupIpOptions) (LookupLookupIpResult, error)
 	// Look up a hostname by IP address.
 	LookupHostname(ctx_ _bindings.Context, addr fuchsianet.IpAddress) (LookupLookupHostnameResult, error)

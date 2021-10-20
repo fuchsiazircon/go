@@ -1103,16 +1103,6 @@ func (msg *DirectoryUnlinkResponse) Marshaler() _bindings.Marshaler {
 	return _mDirectoryUnlinkResponse
 }
 
-type DirectoryUnlink2Response struct {
-	_ struct{} `fidl:"s" fidl_size_v1:"1" fidl_alignment_v1:"1" fidl_size_v2:"1" fidl_alignment_v2:"1"`
-}
-
-var _mDirectoryUnlink2Response = _bindings.CreateLazyMarshaler(DirectoryUnlink2Response{})
-
-func (msg *DirectoryUnlink2Response) Marshaler() _bindings.Marshaler {
-	return _mDirectoryUnlink2Response
-}
-
 type DirectoryRenameResponse struct {
 	_ struct{} `fidl:"s" fidl_size_v1:"1" fidl_alignment_v1:"1" fidl_size_v2:"1" fidl_alignment_v2:"1"`
 }
@@ -1576,8 +1566,9 @@ func (msg *directoryWithCtxAddInotifyFilterRequest) Marshaler() _bindings.Marsha
 }
 
 type directoryWithCtxUnlinkRequest struct {
-	_    struct{} `fidl:"s" fidl_size_v1:"16" fidl_alignment_v1:"8" fidl_size_v2:"16" fidl_alignment_v2:"8"`
-	Path string   `fidl_offset_v1:"0" fidl_offset_v2:"0" fidl_bounds:"4095"`
+	_       struct{}      `fidl:"s" fidl_size_v1:"32" fidl_alignment_v1:"8" fidl_size_v2:"32" fidl_alignment_v2:"8"`
+	Name    string        `fidl_offset_v1:"0" fidl_offset_v2:"0" fidl_bounds:"255"`
+	Options UnlinkOptions `fidl_offset_v1:"16" fidl_offset_v2:"16"`
 }
 
 var _mdirectoryWithCtxUnlinkRequest = _bindings.CreateLazyMarshaler(directoryWithCtxUnlinkRequest{})
@@ -1595,29 +1586,6 @@ var _mdirectoryWithCtxUnlinkResponse = _bindings.CreateLazyMarshaler(directoryWi
 
 func (msg *directoryWithCtxUnlinkResponse) Marshaler() _bindings.Marshaler {
 	return _mdirectoryWithCtxUnlinkResponse
-}
-
-type directoryWithCtxUnlink2Request struct {
-	_       struct{}      `fidl:"s" fidl_size_v1:"32" fidl_alignment_v1:"8" fidl_size_v2:"32" fidl_alignment_v2:"8"`
-	Name    string        `fidl_offset_v1:"0" fidl_offset_v2:"0" fidl_bounds:"255"`
-	Options UnlinkOptions `fidl_offset_v1:"16" fidl_offset_v2:"16"`
-}
-
-var _mdirectoryWithCtxUnlink2Request = _bindings.CreateLazyMarshaler(directoryWithCtxUnlink2Request{})
-
-func (msg *directoryWithCtxUnlink2Request) Marshaler() _bindings.Marshaler {
-	return _mdirectoryWithCtxUnlink2Request
-}
-
-type directoryWithCtxUnlink2Response struct {
-	_      struct{}               `fidl:"s" fidl_size_v1:"24" fidl_alignment_v1:"8" fidl_size_v2:"16" fidl_alignment_v2:"8"`
-	Result DirectoryUnlink2Result `fidl_offset_v1:"0" fidl_offset_v2:"0"`
-}
-
-var _mdirectoryWithCtxUnlink2Response = _bindings.CreateLazyMarshaler(directoryWithCtxUnlink2Response{})
-
-func (msg *directoryWithCtxUnlink2Response) Marshaler() _bindings.Marshaler {
-	return _mdirectoryWithCtxUnlink2Response
 }
 
 type directoryWithCtxEnumerateRequest struct {
@@ -2636,62 +2604,6 @@ func (_m *DirectoryUnlinkResult) SetErr(err int32) {
 
 func DirectoryUnlinkResultWithErr(err int32) DirectoryUnlinkResult {
 	var _u DirectoryUnlinkResult
-	_u.SetErr(err)
-	return _u
-}
-
-type I_directoryUnlink2ResultTag uint64
-
-const (
-	DirectoryUnlink2ResultResponse = 1 // 0x00000001
-	DirectoryUnlink2ResultErr      = 2 // 0x00000002
-)
-
-type DirectoryUnlink2Result struct {
-	I_directoryUnlink2ResultTag `fidl:"x!" fidl_size_v1:"24" fidl_alignment_v1:"8" fidl_size_v2:"16" fidl_alignment_v2:"8" fidl_resource:"false"`
-	Response                    DirectoryUnlink2Response `fidl_ordinal:"1"`
-	Err                         int32                    `fidl_ordinal:"2"`
-}
-
-func (_m *DirectoryUnlink2Result) reset() {
-	switch _m.I_directoryUnlink2ResultTag {
-	case 1:
-		var _zeroed DirectoryUnlink2Response
-		_m.Response = _zeroed
-	case 2:
-		var _zeroed int32
-		_m.Err = _zeroed
-	}
-}
-
-func (_m *DirectoryUnlink2Result) Which() I_directoryUnlink2ResultTag {
-	return _m.I_directoryUnlink2ResultTag
-}
-
-func (_m *DirectoryUnlink2Result) Ordinal() uint64 {
-	return uint64(_m.I_directoryUnlink2ResultTag)
-}
-
-func (_m *DirectoryUnlink2Result) SetResponse(response DirectoryUnlink2Response) {
-	_m.reset()
-	_m.I_directoryUnlink2ResultTag = DirectoryUnlink2ResultResponse
-	_m.Response = response
-}
-
-func DirectoryUnlink2ResultWithResponse(response DirectoryUnlink2Response) DirectoryUnlink2Result {
-	var _u DirectoryUnlink2Result
-	_u.SetResponse(response)
-	return _u
-}
-
-func (_m *DirectoryUnlink2Result) SetErr(err int32) {
-	_m.reset()
-	_m.I_directoryUnlink2ResultTag = DirectoryUnlink2ResultErr
-	_m.Err = err
-}
-
-func DirectoryUnlink2ResultWithErr(err int32) DirectoryUnlink2Result {
-	var _u DirectoryUnlink2Result
 	_u.SetErr(err)
 	return _u
 }
@@ -5253,7 +5165,6 @@ const (
 	DirectoryOpenOrdinal             uint64 = 0x38473cc20ba23253
 	DirectoryAddInotifyFilterOrdinal uint64 = 0x7c422dcf191384db
 	DirectoryUnlinkOrdinal           uint64 = 0x6c6dd97d65572cdb
-	DirectoryUnlink2Ordinal          uint64 = 0x570d476d3f1b82b
 	DirectoryEnumerateOrdinal        uint64 = 0xbe14c8b05a90a63
 	DirectoryRenameOrdinal           uint64 = 0x1fe02df8f70742b7
 	DirectoryLinkOrdinal             uint64 = 0x42634f09df52fdcc
@@ -5499,22 +5410,13 @@ func (p *DirectoryWithCtxInterface) AddInotifyFilter(ctx_ _bindings.Context, pat
 //
 // * [`Rights.ENUMERATE`]
 // * [`Rights.MODIFY_DIRECTORY`]
-func (p *DirectoryWithCtxInterface) Unlink(ctx_ _bindings.Context, path string) (DirectoryUnlinkResult, error) {
+func (p *DirectoryWithCtxInterface) Unlink(ctx_ _bindings.Context, name string, options UnlinkOptions) (DirectoryUnlinkResult, error) {
 	req_ := &directoryWithCtxUnlinkRequest{
-		Path: path,
-	}
-	resp_ := &directoryWithCtxUnlinkResponse{}
-	err_ := ((*_bindings.ChannelProxy)(p)).Call(DirectoryUnlinkOrdinal, req_, resp_)
-	return resp_.Result, err_
-}
-
-func (p *DirectoryWithCtxInterface) Unlink2(ctx_ _bindings.Context, name string, options UnlinkOptions) (DirectoryUnlink2Result, error) {
-	req_ := &directoryWithCtxUnlink2Request{
 		Name:    name,
 		Options: options,
 	}
-	resp_ := &directoryWithCtxUnlink2Response{}
-	err_ := ((*_bindings.ChannelProxy)(p)).Call(DirectoryUnlink2Ordinal, req_, resp_)
+	resp_ := &directoryWithCtxUnlinkResponse{}
+	err_ := ((*_bindings.ChannelProxy)(p)).Call(DirectoryUnlinkOrdinal, req_, resp_)
 	return resp_.Result, err_
 }
 
@@ -5763,8 +5665,7 @@ type DirectoryWithCtx interface {
 	//
 	// * [`Rights.ENUMERATE`]
 	// * [`Rights.MODIFY_DIRECTORY`]
-	Unlink(ctx_ _bindings.Context, path string) (DirectoryUnlinkResult, error)
-	Unlink2(ctx_ _bindings.Context, name string, options UnlinkOptions) (DirectoryUnlink2Result, error)
+	Unlink(ctx_ _bindings.Context, name string, options UnlinkOptions) (DirectoryUnlinkResult, error)
 	// Initiates a directory listing operation over the input channel,
 	// starting at seek offset 0.
 	//
@@ -5813,10 +5714,6 @@ type DirectoryWithCtx interface {
 }
 
 type DirectoryWithCtxTransitionalBase struct{}
-
-func (_ *DirectoryWithCtxTransitionalBase) Unlink2(ctx_ _bindings.Context, name string, options UnlinkOptions) (DirectoryUnlink2Result, error) {
-	panic("Not Implemented")
-}
 
 type DirectoryWithCtxInterfaceRequest _bindings.InterfaceRequest
 
@@ -5925,21 +5822,8 @@ func (s_ *DirectoryWithCtxStub) Dispatch(args_ _bindings.DispatchArgs) (_binding
 		if _, _, err_ := _bindings.UnmarshalWithContext(marshalerCtx, args_.Bytes, args_.HandleInfos, &in_); err_ != nil {
 			return nil, false, err_
 		}
-		result, err_ := s_.Impl.Unlink(args_.Ctx, in_.Path)
+		result, err_ := s_.Impl.Unlink(args_.Ctx, in_.Name, in_.Options)
 		out_ := directoryWithCtxUnlinkResponse{}
-		out_.Result = result
-		return &out_, true, err_
-	case DirectoryUnlink2Ordinal:
-		in_ := directoryWithCtxUnlink2Request{}
-		marshalerCtx, ok := _bindings.GetMarshalerContext(args_.Ctx)
-		if !ok {
-			return nil, false, _bindings.ErrMissingMarshalerContext
-		}
-		if _, _, err_ := _bindings.UnmarshalWithContext(marshalerCtx, args_.Bytes, args_.HandleInfos, &in_); err_ != nil {
-			return nil, false, err_
-		}
-		result, err_ := s_.Impl.Unlink2(args_.Ctx, in_.Name, in_.Options)
-		out_ := directoryWithCtxUnlink2Response{}
 		out_.Result = result
 		return &out_, true, err_
 	case DirectoryEnumerateOrdinal:
