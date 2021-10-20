@@ -81,6 +81,12 @@ generate_file sdk/fidl/fuchsia.io io \
   --files sdk/fidl/fuchsia.mem/*.fidl \
   --files sdk/fidl/fuchsia.io2/*.fidl
 
+generate_file sdk/fidl/fuchsia.io.admin io/admin \
+  --files zircon/vdso/zx_common.fidl zircon/vdso/rights.fidl \
+  --files sdk/fidl/fuchsia.mem/*.fidl \
+  --files sdk/fidl/fuchsia.io2/*.fidl \
+  --files sdk/fidl/fuchsia.io/*.fidl
+
 generate_file sdk/fidl/fuchsia.posix posix
 
 generate_file sdk/fidl/fuchsia.posix.socket posix/socket \
