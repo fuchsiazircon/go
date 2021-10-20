@@ -19,20 +19,22 @@ const (
 	MaxSessionName uint32 = 64
 	// Maximum number of acceleration flags.
 	//
-	// Each descriptor has 16 bits of space for acceleration flags ([`RxFlags`] and [`TxFlags`]) thus
-	// the maximum number of reported accelerations is 16. Each descriptor reports which accelerations
-	// were applied (`RxFlags`) or are requested (`TxFlags`) by mapping indexes in the vector of
-	// supported accelerations ([`Info.rx_accel`] and ([`Info.tx_accel`]) to bits in the respective
-	// acceleration flags bitfield.
+	// Each descriptor has 16 bits of space for acceleration flags ([`RxFlags`] and
+	// [`TxFlags`]) thus the maximum number of reported accelerations is 16. Each
+	// descriptor reports which accelerations were applied (`RxFlags`) or are
+	// requested (`TxFlags`) by mapping indexes in the vector of supported
+	// accelerations ([`Info.rx_accel`] and ([`Info.tx_accel`]) to bits in the
+	// respective acceleration flags bitfield.
 	MaxAccelFlags uint32 = 16
 	// Blanket definition for raw frames.
 	//
-	// Devices that do not perform any sort of parsing of outbound traffic should define
-	// `FRAME_FEATURES_RAW` in the [`FrameTypeSupport`] entry.
+	// Devices that do not perform any sort of parsing of outbound traffic should
+	// define `FRAME_FEATURES_RAW` in the [`FrameTypeSupport`] entry.
 	FrameFeaturesRaw uint32 = 1
 	// Maximum number of chained descriptors that describe a single frame.
 	MaxDescriptorChain uint8 = 4
-	// The maximum number of status samples that can be buffered by a [`StatusWatcher`].
+	// The maximum number of status samples that can be buffered by a
+	// [`StatusWatcher`].
 	MaxStatusBuffer uint32 = 50
 	// The maximum number of ports attached to a device at a given time.
 	MaxPorts uint8 = 32
@@ -128,8 +130,8 @@ var _ _bindings.Enum = RxAcceleration(0)
 
 // Available rx acceleration features.
 //
-// Features are mapped to the `RX_ACCEL_*` bits in descriptors by the available values reported in
-// [`Info.rx_accel`].
+// Features are mapped to the `RX_ACCEL_*` bits in descriptors by the available
+// values reported in [`Info.rx_accel`].
 type RxAcceleration uint8
 
 const (
@@ -193,22 +195,26 @@ var _ _bindings.Enum = TxAcceleration(0)
 
 // Available tx acceleration features.
 //
-// Features are mapped to the `TX_ACCEL_*` bits in descriptors by the available values reported in
-// [`Info.tx_accel`].
+// Features are mapped to the `TX_ACCEL_*` bits in descriptors by the available
+// values reported in [`Info.tx_accel`].
 type TxAcceleration uint8
 
 const (
 
-	// Request that device calculate the Ethernet Frame Check Sequence and write it in place.
+	// Request that device calculate the Ethernet Frame Check Sequence and
+	// write it in place.
 	TxAccelerationComputeEthernetFcs TxAcceleration = 0
 
-	// Request that the device calculate the IPv4 checksum and write it in place.
+	// Request that the device calculate the IPv4 checksum and write it in
+	// place.
 	TxAccelerationComputeIpv4Checksum TxAcceleration = 1
 
-	// Request that the device calculate the TCP checksum and write it in place.
+	// Request that the device calculate the TCP checksum and write it in
+	// place.
 	TxAccelerationComputeTcpChecksum TxAcceleration = 2
 
-	// Request that the device calculate the UDP checksum and write it in place.
+	// Request that the device calculate the UDP checksum and write it in
+	// place.
 	TxAccelerationComputeUdpChecksum TxAcceleration = 3
 )
 
@@ -261,11 +267,12 @@ type MacFilterMode uint32
 
 const (
 
-	// Device accepts only unicast frames addressed to its own unicast address, or multicast frames
-	// that are part of the multicast address filter list.
+	// Device accepts only unicast frames addressed to its own unicast address,
+	// or multicast frames that are part of the multicast address filter list.
 	MacFilterModeMulticastFilter MacFilterMode = 0
 
-	// Device accepts unicast frames addressed to its own unicast address, or any multicast frames.
+	// Device accepts unicast frames addressed to its own unicast address, or
+	// any multicast frames.
 	MacFilterModeMulticastPromiscuous MacFilterMode = 1
 
 	// Device accepts all frames.
@@ -313,8 +320,9 @@ var _ _bindings.Enum = DeviceClass(0)
 
 // Network device class.
 //
-// *Note*: Device implementers are encouraged to propose additions to this enumeration to avoid
-// using ill-fitting variants if there's not a good match available.
+// *Note*: Device implementers are encouraged to propose additions to this
+// enumeration to avoid using ill-fitting variants if there's not a good match
+// available.
 type DeviceClass uint16
 
 const (
@@ -820,16 +828,19 @@ func (msg *Empty) Marshaler() _bindings.Marshaler {
 	return _mEmpty
 }
 
-// Specifies a frame type and features and supported flags associated with that type.
+// Specifies a frame type and features and supported flags associated with that
+// type.
 //
-// This is used by clients to read the supported frames on the tx path for a given
-// Network Device.
+// This is used by clients to read the supported frames on the tx path for a
+// given Network Device.
 //
-// Some Network Devices may parse outgoing frames to perform frame transformation or specific
-// hardware support. Each frame type has an associated [`FrameTypeSupport.features`] bits
-// enumeration that lists FrameType-specific features that may or may not be supported. Devices
-// that do not perform parsing are encouraged to just use the [`FRAME_FEATURES_RAW`] bit in
-// `features`, which informs the client that all frame features are allowed.
+// Some Network Devices may parse outgoing frames to perform frame
+// transformation or specific hardware support. Each frame type has an
+// associated [`FrameTypeSupport.features`] bits enumeration that lists
+// FrameType-specific features that may or may not be supported. Devices that
+// do not perform parsing are encouraged to just use the [`FRAME_FEATURES_RAW`]
+// bit in `features`, which informs the client that all frame features are
+// allowed.
 type FrameTypeSupport struct {
 	_ struct{} `fidl:"s" fidl_size_v1:"12" fidl_alignment_v1:"4" fidl_size_v2:"12" fidl_alignment_v2:"4"`
 	// The frame type this support entry refers to.
@@ -871,12 +882,13 @@ type Fifos struct {
 	_ struct{} `fidl:"s" fidl_size_v1:"8" fidl_alignment_v1:"4" fidl_size_v2:"8" fidl_alignment_v2:"4"`
 	// Handle for the rx FIFO.
 	//
-	// Clients must write 16-bit descriptor indexes to this FIFO to be able to receive
-	// frames.
+	// Clients must write 16-bit descriptor indexes to this FIFO to be able to
+	// receive frames.
 	Rx _zx.Handle `fidl_offset_v1:"0" fidl_offset_v2:"0" fidl_handle_subtype:"19" fidl_handle_rights:"2147483648" fidl_bounds:"0"`
 	// Handle for the tx FIFO.
 	//
-	// Clients write 16-bit descriptor indexes to this FIFO to enqueue outgoing frames.
+	// Clients write 16-bit descriptor indexes to this FIFO to enqueue outgoing
+	// frames.
 	Tx _zx.Handle `fidl_offset_v1:"4" fidl_offset_v2:"4" fidl_handle_subtype:"19" fidl_handle_rights:"2147483648" fidl_bounds:"0"`
 }
 
@@ -1412,9 +1424,10 @@ type DeviceInfo struct {
 	I_unknownData interface{}
 	// Minimum descriptor length, in 64-bit words. Required.
 	//
-	// The minimum length that each buffer descriptor must have for correct operation with this
-	// device. Devices that support extra frame metadata inform larger minimum descriptor lengths
-	// that reflect the minimum space needed to be able to store frame metadata.
+	// The minimum length that each buffer descriptor must have for correct
+	// operation with this device. Devices that support extra frame metadata
+	// inform larger minimum descriptor lengths that reflect the minimum space
+	// needed to be able to store frame metadata.
 	MinDescriptorLength        uint8 `fidl_ordinal:"1"`
 	MinDescriptorLengthPresent bool
 	// Accepted descriptor version. Required.
@@ -1422,18 +1435,21 @@ type DeviceInfo struct {
 	DescriptorVersionPresent bool
 	// Maximum number of items in rx FIFO (per session). Required.
 	//
-	// `rx_depth` is calculated based on the size of the actual backing hardware rx queue.
+	// `rx_depth` is calculated based on the size of the actual backing
+	// hardware rx queue.
 	RxDepth        uint16 `fidl_ordinal:"3"`
 	RxDepthPresent bool
 	// Maximum number of items in tx FIFO (per session). Required.
 	//
-	// `tx_depth` is calculated based on the size of the actual backing hardware tx queue.
+	// `tx_depth` is calculated based on the size of the actual backing
+	// hardware tx queue.
 	TxDepth        uint16 `fidl_ordinal:"4"`
 	TxDepthPresent bool
 	// Alignment requirement for buffers in the data VMO.
 	//
-	// All buffers in the data VMO *must* be aligned to `buffer_alignment` relative to the start of
-	// the VMO. `buffer_alignment == 0` is never reported. Required.
+	// All buffers in the data VMO *must* be aligned to `buffer_alignment`
+	// relative to the start of the VMO. `buffer_alignment == 0` is never
+	// reported. Required.
 	BufferAlignment        uint32 `fidl_ordinal:"5"`
 	BufferAlignmentPresent bool
 	// Maximum supported length of buffers in the data VMO, in bytes. Required.
@@ -1447,13 +1463,16 @@ type DeviceInfo struct {
 	// This value accounts only for tx payload length, `min_tx_buffer_head` and
 	// `min_tx_buffer_tail` are not part of this value.
 	//
-	// Clients must zero pad outgoing frames to meet the required minimum length.
+	// Clients must zero pad outgoing frames to meet the required minimum
+	// length.
 	MinTxBufferLength        uint32 `fidl_ordinal:"8"`
 	MinTxBufferLengthPresent bool
-	// The number of bytes the device requests be free as `head` space in a tx buffer. Required.
+	// The number of bytes the device requests be free as `head` space in a tx
+	// buffer. Required.
 	MinTxBufferHead        uint16 `fidl_ordinal:"9"`
 	MinTxBufferHeadPresent bool
-	// The amount of bytes the device requests be free as `tail` space in a tx buffer. Required.
+	// The amount of bytes the device requests be free as `tail` space in a tx
+	// buffer. Required.
 	MinTxBufferTail        uint16 `fidl_ordinal:"10"`
 	MinTxBufferTailPresent bool
 	// Maximum descriptor chain length accepted by the device. Required.
@@ -1461,18 +1480,18 @@ type DeviceInfo struct {
 	MaxBufferPartsPresent bool
 	// Available rx acceleration flags for this device.
 	//
-	// `rx_accel` maps the `RX_ACCEL_*` flags in the frame descriptors with semantic acceleration
-	// features described by [`RxAcceleration`]. Position `n` of `rx_accel` conveys the meaning of
-	// the `RX_ACCEL_n` flag.
+	// `rx_accel` maps the `RX_ACCEL_*` flags in the frame descriptors with
+	// semantic acceleration features described by [`RxAcceleration`]. Position
+	// `n` of `rx_accel` conveys the meaning of the `RX_ACCEL_n` flag.
 	//
 	// Interpreted as empty if not provided.
 	RxAccel        []RxAcceleration `fidl_bounds:"16" fidl_ordinal:"12"`
 	RxAccelPresent bool
 	// Available tx acceleration flags for this device.
 	//
-	// `tx_accel` maps the `TX_ACCEL_*` flags in the frame descriptors with semantic acceleration
-	// features described by [`TxAcceleration`]. Position `n` of `tx_accel` conveys the meaning of
-	// the `TX_ACCEL_n` flag.
+	// `tx_accel` maps the `TX_ACCEL_*` flags in the frame descriptors with
+	// semantic acceleration features described by [`TxAcceleration`]. Position
+	// `n` of `tx_accel` conveys the meaning of the `TX_ACCEL_n` flag.
 	//
 	// Interpreted as empty if not provided.
 	TxAccel        []TxAcceleration `fidl_bounds:"16" fidl_ordinal:"13"`
@@ -1808,8 +1827,8 @@ type PortStatus struct {
 	FlagsPresent bool
 	// Maximum transmit unit for this port, in bytes.
 	//
-	// The reported MTU is the size of an entire frame, including any header and trailer bytes for
-	// whatever protocols this port supports.
+	// The reported MTU is the size of an entire frame, including any header
+	// and trailer bytes for whatever protocols this port supports.
 	Mtu        uint32 `fidl_ordinal:"2"`
 	MtuPresent bool
 }
@@ -1882,19 +1901,21 @@ type PortInfo struct {
 	ClassPresent bool
 	// Supported rx frame types on this port. Required.
 	//
-	// Clients may open sessions subscribing to a subset of `rx_types` frame types on this port.
+	// Clients may open sessions subscribing to a subset of `rx_types` frame
+	// types on this port.
 	RxTypes        []FrameType `fidl_bounds:"4" fidl_ordinal:"3"`
 	RxTypesPresent bool
 	// Supported tx frame types on this port. Required.
 	//
-	// Frames destined to this port whose frame type is not in `tx_types` are returned with an
-	// error.
+	// Frames destined to this port whose frame type is not in `tx_types` are
+	// returned with an error.
 	//
-	// Some network devices may need to perform partial frame parsing and serialization and, for
-	// that reason, `tx_types` is a vector of [`FrameTypeSupport`] which includes specific features
-	// per frame type. For example, a device that supports Ethernet frames but needs to convert the
-	// Ethernet header may only support standard Ethernet II frames, and not any "raw" Ethernet
-	// frame.
+	// Some network devices may need to perform partial frame parsing and
+	// serialization and, for that reason, `tx_types` is a vector of
+	// [`FrameTypeSupport`] which includes specific features per frame type.
+	// For example, a device that supports Ethernet frames but needs to convert
+	// the Ethernet header may only support standard Ethernet II frames, and
+	// not any "raw" Ethernet frame.
 	TxTypes        []FrameTypeSupport `fidl_bounds:"4" fidl_ordinal:"4"`
 	TxTypesPresent bool
 }
@@ -2009,13 +2030,14 @@ type SessionInfo struct {
 	I_unknownData interface{}
 	// VMO containing the descriptors. Required.
 	//
-	// 16-bit indices transmitted over the FIFOs index a descriptor in this VMO (byte offset =
-	// descriptor_length * 8 * index).
+	// 16-bit indices transmitted over the FIFOs index a descriptor in this VMO
+	// (byte offset = descriptor_length * 8 * index).
 	Descriptors        _zx.VMO `fidl_handle_subtype:"3" fidl_handle_rights:"2147483648" fidl_bounds:"0" fidl_ordinal:"1"`
 	DescriptorsPresent bool
 	// VMO containing frame data. Required.
 	//
-	// Descriptors contain byte-offsets that are used to index arbitrary regions in `data`.
+	// Descriptors contain byte-offsets that are used to index arbitrary
+	// regions in `data`.
 	Data        _zx.VMO `fidl_handle_subtype:"3" fidl_handle_rights:"2147483648" fidl_bounds:"0" fidl_ordinal:"2"`
 	DataPresent bool
 	// Requested descriptor version. Required.
@@ -2026,14 +2048,15 @@ type SessionInfo struct {
 	DescriptorVersionPresent bool
 	// Descriptor length, in 64-bit words. Required.
 	//
-	// The length of each descriptor in the `descriptors` VMO. This is used as a multiplier to find
-	// byte offsets in `descriptors` given a descriptor index passed through the rx or tx FIFOs.
+	// The length of each descriptor in the `descriptors` VMO. This is used as
+	// a multiplier to find byte offsets in `descriptors` given a descriptor
+	// index passed through the rx or tx FIFOs.
 	DescriptorLength        uint8 `fidl_ordinal:"4"`
 	DescriptorLengthPresent bool
 	// Total number of descriptors that can be used by this session. Required.
 	//
-	// Descriptor indices transferred through either the rx or tx FIFO must be in the range [0,
-	// `descriptor_count`).
+	// Descriptor indices transferred through either the rx or tx FIFO must be
+	// in the range [0, `descriptor_count`).
 	DescriptorCount        uint16 `fidl_ordinal:"5"`
 	DescriptorCountPresent bool
 	// Extra options. Interpreted as empty bitmask if absent.
@@ -2214,15 +2237,16 @@ func (p *DeviceWithCtxInterface) GetInfo(ctx_ _bindings.Context) (DeviceInfo, er
 
 // Opens a new session with the network device.
 //
-// + request `session_name` is used as a debugging label attached to this session.
-// + request `session_info` contains the necessary information to setup the session's data
-// exchange.
+// + request `session_name` is used as a debugging label attached to this
+// session.
+// + request `session_info` contains the necessary information to setup the
+// session's data exchange.
 // - response `session` a handle to control the session.
 // - response `fifos` data-plane FIFOs attached to the session.
-// * error `ZX_ERR_NOT_SUPPORTED` if `session_info` contains not supported frame types or
-// descriptors set up.
-// * error `ZX_ERR_INVALID_ARGS` if `session_info` is missing fields or contains invalid
-// information.
+// * error `ZX_ERR_NOT_SUPPORTED` if `session_info` contains not supported
+// frame types or descriptors set up.
+// * error `ZX_ERR_INVALID_ARGS` if `session_info` is missing fields or
+// contains invalid information.
 func (p *DeviceWithCtxInterface) OpenSession(ctx_ _bindings.Context, sessionName string, sessionInfo SessionInfo) (DeviceOpenSessionResult, error) {
 	req_ := &deviceWithCtxOpenSessionRequest{
 		SessionName: sessionName,
@@ -2238,7 +2262,8 @@ func (p *DeviceWithCtxInterface) OpenSession(ctx_ _bindings.Context, sessionName
 // + request `id` port to connect to.
 // + request `port` server end of port channel.
 //
-// `port` is closed with a `ZX_ERR_NOT_FOUND` epitaph if no port with `id` exists.
+// `port` is closed with a `ZX_ERR_NOT_FOUND` epitaph if no port with `id`
+// exists.
 func (p *DeviceWithCtxInterface) GetPort(ctx_ _bindings.Context, id uint8, port PortWithCtxInterfaceRequest) error {
 	req_ := &deviceWithCtxGetPortRequest{
 		Id:   id,
@@ -2267,22 +2292,24 @@ type DeviceWithCtx interface {
 	GetInfo(ctx_ _bindings.Context) (DeviceInfo, error)
 	// Opens a new session with the network device.
 	//
-	// + request `session_name` is used as a debugging label attached to this session.
-	// + request `session_info` contains the necessary information to setup the session's data
-	// exchange.
+	// + request `session_name` is used as a debugging label attached to this
+	// session.
+	// + request `session_info` contains the necessary information to setup the
+	// session's data exchange.
 	// - response `session` a handle to control the session.
 	// - response `fifos` data-plane FIFOs attached to the session.
-	// * error `ZX_ERR_NOT_SUPPORTED` if `session_info` contains not supported frame types or
-	// descriptors set up.
-	// * error `ZX_ERR_INVALID_ARGS` if `session_info` is missing fields or contains invalid
-	// information.
+	// * error `ZX_ERR_NOT_SUPPORTED` if `session_info` contains not supported
+	// frame types or descriptors set up.
+	// * error `ZX_ERR_INVALID_ARGS` if `session_info` is missing fields or
+	// contains invalid information.
 	OpenSession(ctx_ _bindings.Context, sessionName string, sessionInfo SessionInfo) (DeviceOpenSessionResult, error)
 	// Connects to a port the given `id`.
 	//
 	// + request `id` port to connect to.
 	// + request `port` server end of port channel.
 	//
-	// `port` is closed with a `ZX_ERR_NOT_FOUND` epitaph if no port with `id` exists.
+	// `port` is closed with a `ZX_ERR_NOT_FOUND` epitaph if no port with `id`
+	// exists.
 	GetPort(ctx_ _bindings.Context, id uint8, port PortWithCtxInterfaceRequest) error
 	// Connects a [`PortWatcher`] to this device.
 	//
@@ -2359,15 +2386,16 @@ type PortWatcherWithCtxInterface _bindings.ChannelProxy
 
 // Get the next port event.
 //
-// The first N calls return [`DevicePortEvent.existing`] where N is the number of ports present
-// on the device at the time of the watcher's creation. The next call returns
-// [`DevicePortEvent.idle`] to indicate the end of existing ports. Subsequent calls block until
-// a port is added ([`DevicePortEvent.added`]) or removed ([`DevicePortEvent.removed`]).
+// The first N calls return [`DevicePortEvent.existing`] where N is the
+// number of ports present on the device at the time of the watcher's
+// creation. The next call returns [`DevicePortEvent.idle`] to indicate the
+// end of existing ports. Subsequent calls block until a port is added
+// ([`DevicePortEvent.added`]) or removed ([`DevicePortEvent.removed`]).
 //
-// The server closes the `PortWatcher` channel with `ZX_ERR_CANCELED` if the number of unread
-// events reaches a server-selected limit that is at least two times [`MAX_PORTS`]. Clients are
-// encouraged to maintain a hanging call to `Watch` at all times to avoid triggering this
-// condition.
+// The server closes the `PortWatcher` channel with `ZX_ERR_CANCELED` if
+// the number of unread events reaches a server-selected limit that is at
+// least two times [`MAX_PORTS`]. Clients are encouraged to maintain a
+// hanging call to `Watch` at all times to avoid triggering this condition.
 //
 // - response `event` next port event.
 func (p *PortWatcherWithCtxInterface) Watch(ctx_ _bindings.Context) (DevicePortEvent, error) {
@@ -2381,15 +2409,16 @@ func (p *PortWatcherWithCtxInterface) Watch(ctx_ _bindings.Context) (DevicePortE
 type PortWatcherWithCtx interface {
 	// Get the next port event.
 	//
-	// The first N calls return [`DevicePortEvent.existing`] where N is the number of ports present
-	// on the device at the time of the watcher's creation. The next call returns
-	// [`DevicePortEvent.idle`] to indicate the end of existing ports. Subsequent calls block until
-	// a port is added ([`DevicePortEvent.added`]) or removed ([`DevicePortEvent.removed`]).
+	// The first N calls return [`DevicePortEvent.existing`] where N is the
+	// number of ports present on the device at the time of the watcher's
+	// creation. The next call returns [`DevicePortEvent.idle`] to indicate the
+	// end of existing ports. Subsequent calls block until a port is added
+	// ([`DevicePortEvent.added`]) or removed ([`DevicePortEvent.removed`]).
 	//
-	// The server closes the `PortWatcher` channel with `ZX_ERR_CANCELED` if the number of unread
-	// events reaches a server-selected limit that is at least two times [`MAX_PORTS`]. Clients are
-	// encouraged to maintain a hanging call to `Watch` at all times to avoid triggering this
-	// condition.
+	// The server closes the `PortWatcher` channel with `ZX_ERR_CANCELED` if
+	// the number of unread events reaches a server-selected limit that is at
+	// least two times [`MAX_PORTS`]. Clients are encouraged to maintain a
+	// hanging call to `Watch` at all times to avoid triggering this condition.
 	//
 	// - response `event` next port event.
 	Watch(ctx_ _bindings.Context) (DevicePortEvent, error)
@@ -2489,10 +2518,12 @@ type MacAddressingWithCtxInterface _bindings.ChannelProxy
 
 // Gets the Device's current unicast MAC address.
 //
-// Implementers of this API do not need to return a uniquely identifiable MAC; the unicast
-// address returned is the one that is *currently* in use to filter unicast frames, or that
-// identifies the device on a link it's *currently* on. Users of this API must not rely on the
-// stability or uniqueness of the returned value to identify or disambiguate device instances.
+// Implementers of this API do not need to return a uniquely identifiable
+// MAC; the unicast address returned is the one that is *currently* in use
+// to filter unicast frames, or that identifies the device on a link it's
+// *currently* on. Users of this API must not rely on the stability or
+// uniqueness of the returned value to identify or disambiguate device
+// instances.
 //
 // - response `address` device's unicast MAC address.
 func (p *MacAddressingWithCtxInterface) GetUnicastAddress(ctx_ _bindings.Context) (fuchsianet.MacAddress, error) {
@@ -2504,22 +2535,23 @@ func (p *MacAddressingWithCtxInterface) GetUnicastAddress(ctx_ _bindings.Context
 
 // Sets requested operating mode of this device to `mode`.
 //
-// The requested mode is attached to the current client connection to the device. Because
-// multiple clients can be attached to the same device at once, the mode with the least
-// restrictions is the one actively put into effect into the underlying device implementation.
+// The requested mode is attached to the current client connection to the
+// device. Because multiple clients can be attached to the same device at
+// once, the mode with the least restrictions is the one actively put into
+// effect into the underlying device implementation.
 //
-// If the device does not support the requested mode, but supports a mode that is more open
-// than the requested one, `SetMode` succeeds regardless. Otherwise, if the device only
-// supports *more restrictive* modes than the one requested, `SetMode` returns
-// `ZX_ERR_NOT_SUPPORTED`.
+// If the device does not support the requested mode, but supports a mode
+// that is more open than the requested one, `SetMode` succeeds regardless.
+// Otherwise, if the device only supports *more restrictive* modes than the
+// one requested, `SetMode` returns `ZX_ERR_NOT_SUPPORTED`.
 //
-// Clients must be aware that the resource being accessed is shared, and that the device may be
-// effectively operating at a more open level than the one that was requested (although never
-// at one more restrictive).
+// Clients must be aware that the resource being accessed is shared, and
+// that the device may be effectively operating at a more open level than
+// the one that was requested (although never at one more restrictive).
 //
 // + request `mode` request mode to attach to.
-// - response `status` `ZX_ERR_NOT_SUPPORTED` it the device only supports mode more restrictive
-// than the one requested.
+// - response `status` `ZX_ERR_NOT_SUPPORTED` it the device only supports
+// mode more restrictive than the one requested.
 func (p *MacAddressingWithCtxInterface) SetMode(ctx_ _bindings.Context, mode MacFilterMode) (int32, error) {
 	req_ := &macAddressingWithCtxSetModeRequest{
 		Mode: mode,
@@ -2531,11 +2563,13 @@ func (p *MacAddressingWithCtxInterface) SetMode(ctx_ _bindings.Context, mode Mac
 
 // Adds multicast address to the list of multicast groups.
 //
-// The list of multicast addresses kept is untouched by calls to `SetMode`. If the device's
-// mode is not `MULTICAST_FILTER`, the list of multicast addresses is ignored.
+// The list of multicast addresses kept is untouched by calls to `SetMode`.
+// If the device's mode is not `MULTICAST_FILTER`, the list of multicast
+// addresses is ignored.
 //
 // + request `address` multicast address to add to the list.
-// - response `status` `ZX_ERR_INVALID_ARGS` if `address` is not a multicast address.
+// - response `status` `ZX_ERR_INVALID_ARGS` if `address` is not a
+// multicast address.
 func (p *MacAddressingWithCtxInterface) AddMulticastAddress(ctx_ _bindings.Context, address fuchsianet.MacAddress) (int32, error) {
 	req_ := &macAddressingWithCtxAddMulticastAddressRequest{
 		Address: address,
@@ -2548,7 +2582,8 @@ func (p *MacAddressingWithCtxInterface) AddMulticastAddress(ctx_ _bindings.Conte
 // Removes multicast address from the list of multicast groups.
 //
 // + request `address` multicast address to remove from the list.
-// - response `status` `ZX_ERR_INVALID_ARGS` if `address` is not a multicast address.
+// - response `status` `ZX_ERR_INVALID_ARGS` if `address` is not a
+// multicast address.
 func (p *MacAddressingWithCtxInterface) RemoveMulticastAddress(ctx_ _bindings.Context, address fuchsianet.MacAddress) (int32, error) {
 	req_ := &macAddressingWithCtxRemoveMulticastAddressRequest{
 		Address: address,
@@ -2561,44 +2596,50 @@ func (p *MacAddressingWithCtxInterface) RemoveMulticastAddress(ctx_ _bindings.Co
 type MacAddressingWithCtx interface {
 	// Gets the Device's current unicast MAC address.
 	//
-	// Implementers of this API do not need to return a uniquely identifiable MAC; the unicast
-	// address returned is the one that is *currently* in use to filter unicast frames, or that
-	// identifies the device on a link it's *currently* on. Users of this API must not rely on the
-	// stability or uniqueness of the returned value to identify or disambiguate device instances.
+	// Implementers of this API do not need to return a uniquely identifiable
+	// MAC; the unicast address returned is the one that is *currently* in use
+	// to filter unicast frames, or that identifies the device on a link it's
+	// *currently* on. Users of this API must not rely on the stability or
+	// uniqueness of the returned value to identify or disambiguate device
+	// instances.
 	//
 	// - response `address` device's unicast MAC address.
 	GetUnicastAddress(ctx_ _bindings.Context) (fuchsianet.MacAddress, error)
 	// Sets requested operating mode of this device to `mode`.
 	//
-	// The requested mode is attached to the current client connection to the device. Because
-	// multiple clients can be attached to the same device at once, the mode with the least
-	// restrictions is the one actively put into effect into the underlying device implementation.
+	// The requested mode is attached to the current client connection to the
+	// device. Because multiple clients can be attached to the same device at
+	// once, the mode with the least restrictions is the one actively put into
+	// effect into the underlying device implementation.
 	//
-	// If the device does not support the requested mode, but supports a mode that is more open
-	// than the requested one, `SetMode` succeeds regardless. Otherwise, if the device only
-	// supports *more restrictive* modes than the one requested, `SetMode` returns
-	// `ZX_ERR_NOT_SUPPORTED`.
+	// If the device does not support the requested mode, but supports a mode
+	// that is more open than the requested one, `SetMode` succeeds regardless.
+	// Otherwise, if the device only supports *more restrictive* modes than the
+	// one requested, `SetMode` returns `ZX_ERR_NOT_SUPPORTED`.
 	//
-	// Clients must be aware that the resource being accessed is shared, and that the device may be
-	// effectively operating at a more open level than the one that was requested (although never
-	// at one more restrictive).
+	// Clients must be aware that the resource being accessed is shared, and
+	// that the device may be effectively operating at a more open level than
+	// the one that was requested (although never at one more restrictive).
 	//
 	// + request `mode` request mode to attach to.
-	// - response `status` `ZX_ERR_NOT_SUPPORTED` it the device only supports mode more restrictive
-	// than the one requested.
+	// - response `status` `ZX_ERR_NOT_SUPPORTED` it the device only supports
+	// mode more restrictive than the one requested.
 	SetMode(ctx_ _bindings.Context, mode MacFilterMode) (int32, error)
 	// Adds multicast address to the list of multicast groups.
 	//
-	// The list of multicast addresses kept is untouched by calls to `SetMode`. If the device's
-	// mode is not `MULTICAST_FILTER`, the list of multicast addresses is ignored.
+	// The list of multicast addresses kept is untouched by calls to `SetMode`.
+	// If the device's mode is not `MULTICAST_FILTER`, the list of multicast
+	// addresses is ignored.
 	//
 	// + request `address` multicast address to add to the list.
-	// - response `status` `ZX_ERR_INVALID_ARGS` if `address` is not a multicast address.
+	// - response `status` `ZX_ERR_INVALID_ARGS` if `address` is not a
+	// multicast address.
 	AddMulticastAddress(ctx_ _bindings.Context, address fuchsianet.MacAddress) (int32, error)
 	// Removes multicast address from the list of multicast groups.
 	//
 	// + request `address` multicast address to remove from the list.
-	// - response `status` `ZX_ERR_INVALID_ARGS` if `address` is not a multicast address.
+	// - response `status` `ZX_ERR_INVALID_ARGS` if `address` is not a
+	// multicast address.
 	RemoveMulticastAddress(ctx_ _bindings.Context, address fuchsianet.MacAddress) (int32, error)
 }
 
@@ -2675,13 +2716,13 @@ type StatusWatcherWithCtxInterface _bindings.ChannelProxy
 
 // `WatchStatus` blocks until the port's status has changed.
 //
-// The first call to `WatchStatus` returns immediately with the current port status, subsequent
-// calls complete when the port status differs from the last one that was returned through this
-// `StatusWatcher`.
+// The first call to `WatchStatus` returns immediately with the current
+// port status, subsequent calls complete when the port status differs from
+// the last one that was returned through this `StatusWatcher`.
 //
-// If `StatusWatcher` was created with a buffer value larger than 1, `WatchStatus` may return a
-// queued status change, depending on how many status changed happened since the last call to
-// `WatchStatus`.
+// If `StatusWatcher` was created with a buffer value larger than 1,
+// `WatchStatus` may return a queued status change, depending on how many
+// status changed happened since the last call to `WatchStatus`.
 //
 // - response `device_status` the most recent port status.
 func (p *StatusWatcherWithCtxInterface) WatchStatus(ctx_ _bindings.Context) (PortStatus, error) {
@@ -2695,13 +2736,13 @@ func (p *StatusWatcherWithCtxInterface) WatchStatus(ctx_ _bindings.Context) (Por
 type StatusWatcherWithCtx interface {
 	// `WatchStatus` blocks until the port's status has changed.
 	//
-	// The first call to `WatchStatus` returns immediately with the current port status, subsequent
-	// calls complete when the port status differs from the last one that was returned through this
-	// `StatusWatcher`.
+	// The first call to `WatchStatus` returns immediately with the current
+	// port status, subsequent calls complete when the port status differs from
+	// the last one that was returned through this `StatusWatcher`.
 	//
-	// If `StatusWatcher` was created with a buffer value larger than 1, `WatchStatus` may return a
-	// queued status change, depending on how many status changed happened since the last call to
-	// `WatchStatus`.
+	// If `StatusWatcher` was created with a buffer value larger than 1,
+	// `WatchStatus` may return a queued status change, depending on how many
+	// status changed happened since the last call to `WatchStatus`.
 	//
 	// - response `device_status` the most recent port status.
 	WatchStatus(ctx_ _bindings.Context) (PortStatus, error)
@@ -2765,13 +2806,14 @@ func (p *PortWithCtxInterface) GetStatus(ctx_ _bindings.Context) (PortStatus, er
 // Connects to a [`StatusWatcher`] to observe port status changes.
 //
 // + request `watcher` handle to the status watcher.
-// + request `buffer` the number of status changes that the client requests to be stored by
-// `StatusWatcher`. Values are capped at [`MAX_STATUS_BUFFER`]. A value of 0 or 1 causes the
-// `StatusWatcher` to not keep any buffers on status changed. Clients that need to observe all
-// changes to status (as opposed to only the current state) are encouraged to set a buffer
-// value larger than 1, so that all edges can be observed. If `StatusWatcher`'s internal queue
-// is filled and new status changes occur, the oldest samples will be dropped to make room for
-// new ones.
+// + request `buffer` the number of status changes that the client requests
+// to be stored by `StatusWatcher`. Values are capped at
+// [`MAX_STATUS_BUFFER`]. A value of 0 or 1 causes the `StatusWatcher` to
+// not keep any buffers on status changed. Clients that need to observe all
+// changes to status (as opposed to only the current state) are encouraged
+// to set a buffer value larger than 1, so that all edges can be observed.
+// If `StatusWatcher`'s internal queue is filled and new status changes
+// occur, the oldest samples will be dropped to make room for new ones.
 func (p *PortWithCtxInterface) GetStatusWatcher(ctx_ _bindings.Context, watcher StatusWatcherWithCtxInterfaceRequest, buffer uint32) error {
 	req_ := &portWithCtxGetStatusWatcherRequest{
 		Watcher: watcher,
@@ -2783,8 +2825,8 @@ func (p *PortWithCtxInterface) GetStatusWatcher(ctx_ _bindings.Context, watcher 
 
 // Connects to a [`MacAddressing`] associated with the port.
 //
-// + request `mac` mac handle. Closed with `ZX_ERR_NOT_SUPPORTED` if this port does not support
-// mac addressing.
+// + request `mac` mac handle. Closed with `ZX_ERR_NOT_SUPPORTED` if this
+// port does not support mac addressing.
 func (p *PortWithCtxInterface) GetMac(ctx_ _bindings.Context, mac MacAddressingWithCtxInterfaceRequest) error {
 	req_ := &portWithCtxGetMacRequest{
 		Mac: mac,
@@ -2806,18 +2848,19 @@ type PortWithCtx interface {
 	// Connects to a [`StatusWatcher`] to observe port status changes.
 	//
 	// + request `watcher` handle to the status watcher.
-	// + request `buffer` the number of status changes that the client requests to be stored by
-	// `StatusWatcher`. Values are capped at [`MAX_STATUS_BUFFER`]. A value of 0 or 1 causes the
-	// `StatusWatcher` to not keep any buffers on status changed. Clients that need to observe all
-	// changes to status (as opposed to only the current state) are encouraged to set a buffer
-	// value larger than 1, so that all edges can be observed. If `StatusWatcher`'s internal queue
-	// is filled and new status changes occur, the oldest samples will be dropped to make room for
-	// new ones.
+	// + request `buffer` the number of status changes that the client requests
+	// to be stored by `StatusWatcher`. Values are capped at
+	// [`MAX_STATUS_BUFFER`]. A value of 0 or 1 causes the `StatusWatcher` to
+	// not keep any buffers on status changed. Clients that need to observe all
+	// changes to status (as opposed to only the current state) are encouraged
+	// to set a buffer value larger than 1, so that all edges can be observed.
+	// If `StatusWatcher`'s internal queue is filled and new status changes
+	// occur, the oldest samples will be dropped to make room for new ones.
 	GetStatusWatcher(ctx_ _bindings.Context, watcher StatusWatcherWithCtxInterfaceRequest, buffer uint32) error
 	// Connects to a [`MacAddressing`] associated with the port.
 	//
-	// + request `mac` mac handle. Closed with `ZX_ERR_NOT_SUPPORTED` if this port does not support
-	// mac addressing.
+	// + request `mac` mac handle. Closed with `ZX_ERR_NOT_SUPPORTED` if this
+	// port does not support mac addressing.
 	GetMac(ctx_ _bindings.Context, mac MacAddressingWithCtxInterfaceRequest) error
 }
 
@@ -2884,13 +2927,14 @@ type SessionWithCtxInterface _bindings.ChannelProxy
 
 // Attaches the session to `port`.
 //
-// Once attached, the session starts to receive the subscribed frames over the data FIFOs and
-// it may send frames destined to the specified `port`.
+// Once attached, the session starts to receive the subscribed frames over
+// the data FIFOs and it may send frames destined to the specified `port`.
 //
 // + request `port` port to subscribe to.
-// + request `fx_frames` Frame types of interest on the port.
+// + request `rx_frames` Frame types of interest on the port.
 // * error `ZX_ERR_NOT_FOUND` if `port` is not valid.
-// * error `ZX_ERR_INVALID_ARGS` if `rx_frames` is not a subset of the port's supported frames.
+// * error `ZX_ERR_INVALID_ARGS` if `rx_frames` is not a subset of the
+// port's supported frames.
 // * error `ZX_ERR_ALREADY_BOUND` if `port` is already attached.
 func (p *SessionWithCtxInterface) Attach(ctx_ _bindings.Context, port uint8, rxFrames []FrameType) (SessionAttachResult, error) {
 	req_ := &sessionWithCtxAttachRequest{
@@ -2904,12 +2948,14 @@ func (p *SessionWithCtxInterface) Attach(ctx_ _bindings.Context, port uint8, rxF
 
 // Detaches the session from `port`.
 //
-// Once detached, the session stops receiving frames from `port`. Frames sent to a detached
-// port may be returned with an error. It is not necessary to call `Detach` on ports that are
-// removed from the device, doing so causes `ZX_ERR_NOT_FOUND` to be returned.
+// Once detached, the session stops receiving frames from `port`. Frames
+// sent to a detached port may be returned with an error. It is not
+// necessary to call `Detach` on ports that are removed from the device,
+// doing so causes `ZX_ERR_NOT_FOUND` to be returned.
 //
 // + request `port` port to subscribe to.
-// * error `ZX_ERR_NOT_FOUND` if the session is not currently attached to the port.
+// * error `ZX_ERR_NOT_FOUND` if the session is not currently attached to
+// the port.
 func (p *SessionWithCtxInterface) Detach(ctx_ _bindings.Context, port uint8) (SessionDetachResult, error) {
 	req_ := &sessionWithCtxDetachRequest{
 		Port: port,
@@ -2921,10 +2967,11 @@ func (p *SessionWithCtxInterface) Detach(ctx_ _bindings.Context, port uint8) (Se
 
 // Cleanly closes a session.
 //
-// This will cause the session to send a `ZX_ERR_CANCELLED` epitaph and proceed to close the
-// Session channel. Clients may only assume that they own all the buffers that are currently
-// owned by the session (sent over either the rx or tx FIFOs) once the epitaph is received.
-// Closing the rx or tx FIFO is equivalent to calling `Close`.
+// This will cause the session to send a `ZX_ERR_CANCELLED` epitaph and
+// proceed to close the Session channel. Clients may only assume that they
+// own all the buffers that are currently owned by the session (sent over
+// either the rx or tx FIFOs) once the epitaph is received. Closing the rx
+// or tx FIFO is equivalent to calling `Close`.
 func (p *SessionWithCtxInterface) Close(ctx_ _bindings.Context) error {
 	var req_ _bindings.Message
 	err_ := ((*_bindings.ChannelProxy)(p)).Send(SessionCloseOrdinal, req_)
@@ -2933,50 +2980,61 @@ func (p *SessionWithCtxInterface) Close(ctx_ _bindings.Context) error {
 
 // Represents a session with a Network device.
 //
-// A session has a data plane and a control plane. The `Session` protocol represents the control
-// plane of the session and the FIFOs and VMOs exchanged during the [`Device.OpenSession`] call are
-// the data plane. Lifetime of the session is controlled by a `Session` protocol handle.
+// A session has a data plane and a control plane. The `Session` protocol
+// represents the control plane of the session and the FIFOs and VMOs exchanged
+// during the [`Device.OpenSession`] call are the data plane. Lifetime of the
+// session is controlled by a `Session` protocol handle.
 //
-// Sessions must attach to ports of interest to start receiving and sending data. Sessions are
-// always created with no ports attached.
+// Sessions must attach to ports of interest to start receiving and sending
+// data. Sessions are always created with no ports attached.
 //
-// If a port is destroyed from the underlying device, it is automatically detached from the
-// session.
+// If a port is destroyed from the underlying device, it is automatically
+// detached from the session.
 //
-// The session is closed with an error epitaph if an invalid buffer descriptor is sent over either
-// the tx or rx FIFOs. Invalid descriptors include:
+// Inbound traffic is dispatched to all open sessions. Devices typically
+// operate with a single primary session, see [`SessionFlags.PRIMARY`]. Each
+// additional open session to the same device causes data copy overhead on the
+// device's data path.
+//
+// The session is closed with an error epitaph if an invalid buffer descriptor
+// is sent over either the tx or rx FIFOs. Invalid descriptors include:
 //    - Descriptor index larger than [`SessionInfo.descriptor_count`].
 //    - Descriptor chains larger than [`MAX_DESCRIPTOR_CHAIN`].
 //    - rx buffers smaller than [`Info.min_rx_buffer_length`].
 //    - tx buffers smaller than [`Info.min_tx_buffer_length`].
-//    - tx buffers not respecting [`Info.min_tx_buffer_head`] or [`Info.min_tx_buffer_tail`].
+//    - tx buffers not respecting [`Info.min_tx_buffer_head`] or
+//      [`Info.min_tx_buffer_tail`].
 type SessionWithCtx interface {
 	// Attaches the session to `port`.
 	//
-	// Once attached, the session starts to receive the subscribed frames over the data FIFOs and
-	// it may send frames destined to the specified `port`.
+	// Once attached, the session starts to receive the subscribed frames over
+	// the data FIFOs and it may send frames destined to the specified `port`.
 	//
 	// + request `port` port to subscribe to.
-	// + request `fx_frames` Frame types of interest on the port.
+	// + request `rx_frames` Frame types of interest on the port.
 	// * error `ZX_ERR_NOT_FOUND` if `port` is not valid.
-	// * error `ZX_ERR_INVALID_ARGS` if `rx_frames` is not a subset of the port's supported frames.
+	// * error `ZX_ERR_INVALID_ARGS` if `rx_frames` is not a subset of the
+	// port's supported frames.
 	// * error `ZX_ERR_ALREADY_BOUND` if `port` is already attached.
 	Attach(ctx_ _bindings.Context, port uint8, rxFrames []FrameType) (SessionAttachResult, error)
 	// Detaches the session from `port`.
 	//
-	// Once detached, the session stops receiving frames from `port`. Frames sent to a detached
-	// port may be returned with an error. It is not necessary to call `Detach` on ports that are
-	// removed from the device, doing so causes `ZX_ERR_NOT_FOUND` to be returned.
+	// Once detached, the session stops receiving frames from `port`. Frames
+	// sent to a detached port may be returned with an error. It is not
+	// necessary to call `Detach` on ports that are removed from the device,
+	// doing so causes `ZX_ERR_NOT_FOUND` to be returned.
 	//
 	// + request `port` port to subscribe to.
-	// * error `ZX_ERR_NOT_FOUND` if the session is not currently attached to the port.
+	// * error `ZX_ERR_NOT_FOUND` if the session is not currently attached to
+	// the port.
 	Detach(ctx_ _bindings.Context, port uint8) (SessionDetachResult, error)
 	// Cleanly closes a session.
 	//
-	// This will cause the session to send a `ZX_ERR_CANCELLED` epitaph and proceed to close the
-	// Session channel. Clients may only assume that they own all the buffers that are currently
-	// owned by the session (sent over either the rx or tx FIFOs) once the epitaph is received.
-	// Closing the rx or tx FIFO is equivalent to calling `Close`.
+	// This will cause the session to send a `ZX_ERR_CANCELLED` epitaph and
+	// proceed to close the Session channel. Clients may only assume that they
+	// own all the buffers that are currently owned by the session (sent over
+	// either the rx or tx FIFOs) once the epitaph is received. Closing the rx
+	// or tx FIFO is equivalent to calling `Close`.
 	Close(ctx_ _bindings.Context) error
 }
 

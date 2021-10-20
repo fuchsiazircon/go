@@ -14,20 +14,6 @@ import (
 )
 
 const (
-	// Indicates the file is ready for reading.
-	FileSignalReadable uint32 = 16777216
-	// Indicates the file is ready for writing.
-	FileSignalWritable uint32 = 33554432
-	// Indicates the device is ready for reading.
-	DeviceSignalReadable uint32 = 16777216
-	// Indicates an out-of-band state transition has occurred.
-	DeviceSignalOob uint32 = 33554432
-	// Indicates the device is ready for writing.
-	DeviceSignalWritable uint32 = 67108864
-	// Indicates the device has encountered an error state.
-	DeviceSignalError uint32 = 134217728
-	// Indicates the device has hung up on the current connection.
-	DeviceSignalHangup uint32 = 268435456
 	// Can read from target object.
 	OpenRightReadable uint32 = 1
 	// Can write to target object.
@@ -125,31 +111,10 @@ const (
 	ModeTypeFile        uint32 = 32768
 	ModeTypeSocket      uint32 = 49152
 	ModeTypeService     uint32 = 65536
-	// The maximal buffer size which can be transmitted for buffered operations.
-	// This capacity is currently set somewhat arbitrarily.
-	MaxBuf uint64 = 8192
 	// The maximum length, in bytes, of a filesystem string.
 	MaxPath uint64 = 4096
 	// The maximum length, in bytes, of a single filesystem component.
 	MaxFilename uint64 = 255
-	// The fields of 'attributes' which are used to update the Node are indicated
-	// by the 'flags' argument.
-	NodeAttributeFlagCreationTime     uint32 = 1
-	NodeAttributeFlagModificationTime uint32 = 2
-	// Requests that the VMO be readable.
-	VmoFlagRead uint32 = 1
-	// Requests that the VMO be writable.
-	VmoFlagWrite uint32 = 2
-	// Requests that the VMO be executable.
-	VmoFlagExec uint32 = 4
-	// Require a copy-on-write clone of the underlying VMO.
-	// The request should fail if the VMO is not cloned.
-	// May not be supplied with fuchsia_io_`VMO_FLAG_EXACT`.
-	VmoFlagPrivate uint32 = 65536
-	// Require an exact (non-cloned) handle to the underlying VMO.
-	// The request should fail if a handle to the exact VMO is not returned.
-	// May not be supplied with `VMO_FLAG_PRIVATE`.
-	VmoFlagExact uint32 = 131072
 	// A dirent with an unknown type.
 	DirentTypeUnknown uint8 = 0
 	// A dirent representing a directory object.
@@ -186,25 +151,209 @@ const (
 	// Used by `Directory.Watch`. Requests transmission of `WATCH_EVENT_IDLE`.
 	WatchMaskIdle uint32 = 16
 	// Used by `Directory.Watch`. Requests transmission of all watcher events.
-	WatchMaskAll           uint32 = 31
-	MountCreateFlagReplace uint32 = 1
-	MaxFsNameBuffer        uint64 = 32
+	WatchMaskAll uint32 = 31
+	// The maximum length, in bytes, of a filesystem path.
+	MaxPathLength uint64 = 4095
+	// Indicates the file is ready for reading.
+	FileSignalReadable uint32 = 16777216
+	// Indicates the file is ready for writing.
+	FileSignalWritable uint32 = 33554432
+	// Indicates the device is ready for reading.
+	DeviceSignalReadable uint32 = 16777216
+	// Indicates an out-of-band state transition has occurred.
+	DeviceSignalOob uint32 = 33554432
+	// Indicates the device is ready for writing.
+	DeviceSignalWritable uint32 = 67108864
+	// Indicates the device has encountered an error state.
+	DeviceSignalError uint32 = 134217728
+	// Indicates the device has hung up on the current connection.
+	DeviceSignalHangup uint32 = 268435456
+	// The maximal buffer size which can be transmitted for buffered operations.
+	// This capacity is currently set somewhat arbitrarily.
+	MaxBuf uint64 = 8192
+	// Requests that the VMO be readable.
+	VmoFlagRead uint32 = 1
+	// Requests that the VMO be writable.
+	VmoFlagWrite uint32 = 2
+	// Requests that the VMO be executable.
+	VmoFlagExec uint32 = 4
+	// Require a copy-on-write clone of the underlying VMO.
+	// The request should fail if the VMO is not cloned.
+	// May not be supplied with fuchsia_io_`VMO_FLAG_EXACT`.
+	VmoFlagPrivate uint32 = 65536
+	// Require an exact (non-cloned) handle to the underlying VMO.
+	// The request should fail if a handle to the exact VMO is not returned.
+	// May not be supplied with `VMO_FLAG_PRIVATE`.
+	VmoFlagExact uint32 = 131072
+	// The maximum I/O size that is allowed for read/write operations using
+	// byte vectors.
+	MaxTransferSize uint64 = 8192
+	// The fields of 'attributes' which are used to update the Node are indicated
+	// by the 'flags' argument.
+	NodeAttributeFlagCreationTime     uint32 = 1
+	NodeAttributeFlagModificationTime uint32 = 2
+	// Alias for directory permission alias r*
+	RStarDir Operations = 211
+	// Alias for directory permission alias rw*
+	RwStarDir Operations = 503
+	// Alias for directory permission alias rx*
+	RxStarDir Operations = 219
+	// Alias for directory permission alias w*
+	WStarDir Operations = 485
+	// Alias for directory permission alias x*
+	XStarDir Operations = 201
 )
+
+var _ _bindings.Enum = RightsResolution(0)
+
+// When an `Open`/`Reopen` request reaches its final remote server, it should
+// assign rights on the new connection based on one of these modes.
+type RightsResolution uint32
+
+const (
+
+	// The rights will be the intersection between [`RightsRequest.at_most`]
+	// and the connection where the `Open`/`Reopen` request was received,
+	// closing `object_request` with `ZX_ERR_ACCESS_DENIED` if it is empty.
+	RightsResolutionMaximize RightsResolution = 1
+
+	// The rights will be determined by the following rules:
+	//
+	// * If the negotiated protocol on the new connection is
+	//   [`fuchsia.io2/Directory`], the rules from the `MAXIMIZE` case applies.
+	// * Otherwise, the rights will be [`RightsRequest.at_least`] if it
+	//   does not exceed rights on the current connection.
+	// * Otherwise, `object_request` should be closed with
+	//   `ZX_ERR_ACCESS_DENIED`.
+	//
+	// The motivation for this enum is to facilitate implementing POSIX
+	// compatibility layers. The POSIX file permission model relies on ambient
+	// authority: access control on files are resolved based on the `mode` of
+	// the file, and the current user. There is no concept of hierarchical
+	// permissions. Fuchsia, on the other hand, restricts rights on file
+	// connections to never exceed that of its containing directory connection.
+	RightsResolutionPosix RightsResolution = 2
+)
+
+func (_ RightsResolution) I_EnumValues() []RightsResolution {
+	return []RightsResolution{
+		RightsResolutionMaximize,
+		RightsResolutionPosix,
+	}
+}
+
+func (_ RightsResolution) I_EnumIsStrict() bool {
+	return true
+}
+
+func (x RightsResolution) IsUnknown() bool {
+	switch x {
+	case 1:
+		return false
+	case 2:
+		return false
+	default:
+		return true
+	}
+}
+
+func (x RightsResolution) String() string {
+	switch x {
+	case 1:
+		return "Maximize"
+	case 2:
+		return "Posix"
+	}
+	return "Unknown"
+}
+
+var _ _bindings.Enum = OpenMode(0)
+
+// Options related to node creation during [`Directory.Open`].
+type OpenMode uint32
+
+const (
+
+	// Only succeed if the object exists.
+	OpenModeOpenExisting OpenMode = 1
+
+	// Create the object if it does not exist, otherwise open existing.
+	// The check and the creation are performed in one atomic step.
+	OpenModeMaybeCreate OpenMode = 2
+
+	// Assert that the object does not exist, then create it.
+	// The assertion and creation are performed in one atomic step.
+	OpenModeAlwaysCreate OpenMode = 3
+
+	// If the object is a mount point, open the local directory
+	// instead of forwarding the request. The object must be a directory.
+	//
+	// This option implies the behavior of `OPEN_EXISTING`.
+	OpenModeOpenMountPoint OpenMode = 268435456
+)
+
+func (_ OpenMode) I_EnumValues() []OpenMode {
+	return []OpenMode{
+		OpenModeOpenExisting,
+		OpenModeMaybeCreate,
+		OpenModeAlwaysCreate,
+		OpenModeOpenMountPoint,
+	}
+}
+
+func (_ OpenMode) I_EnumIsStrict() bool {
+	return true
+}
+
+func (x OpenMode) IsUnknown() bool {
+	switch x {
+	case 1:
+		return false
+	case 2:
+		return false
+	case 3:
+		return false
+	case 268435456:
+		return false
+	default:
+		return true
+	}
+}
+
+func (x OpenMode) String() string {
+	switch x {
+	case 1:
+		return "OpenExisting"
+	case 2:
+		return "MaybeCreate"
+	case 3:
+		return "AlwaysCreate"
+	case 268435456:
+		return "OpenMountPoint"
+	}
+	return "Unknown"
+}
 
 var _ _bindings.Enum = SeekOrigin(0)
 
-// Update the Seek offset.
+// The reference point for updating the seek offset. See [`File.Seek`].
+//
+// This enum matches the `zx_stream_seek_origin_t` enum.
 type SeekOrigin uint32
 
 const (
 
 	// Seek from the start of the file.
+	// The seek offset will be set to `offset` bytes.
+	// The seek offset cannot be negative in this case.
 	SeekOriginStart SeekOrigin = 0
 
 	// Seek from the current position in the file.
+	// The seek offset will be the current seek offset plus `offset` bytes.
 	SeekOriginCurrent SeekOrigin = 1
 
 	// Seek from the end of the file.
+	// The seek offset will be the file size plus `offset` bytes.
 	SeekOriginEnd SeekOrigin = 2
 )
 
@@ -245,6 +394,489 @@ func (x SeekOrigin) String() string {
 	return "Unknown"
 }
 
+var _ _bindings.Bits = ConnectionInfoQuery(0)
+
+// Set the relevant bit to one to fetch the corresponding field
+// during [`fuchsia.io2/Node.Describe`].
+type ConnectionInfoQuery uint64
+
+const (
+	ConnectionInfoQueryRepresentation      ConnectionInfoQuery = 1
+	ConnectionInfoQueryRights              ConnectionInfoQuery = 2
+	ConnectionInfoQueryAvailableOperations ConnectionInfoQuery = 4
+	ConnectionInfoQuery_Mask               ConnectionInfoQuery = 7
+)
+
+func (_ ConnectionInfoQuery) I_BitsMask() ConnectionInfoQuery {
+	return ConnectionInfoQuery_Mask
+}
+
+func (_ ConnectionInfoQuery) I_BitsIsStrict() bool {
+	return true
+}
+
+func (x ConnectionInfoQuery) HasUnknownBits() bool {
+	return x.GetUnknownBits() != 0
+}
+
+func (x ConnectionInfoQuery) GetUnknownBits() uint64 {
+	return uint64(^ConnectionInfoQuery_Mask & x)
+}
+
+func (x ConnectionInfoQuery) InvertBits() ConnectionInfoQuery {
+	return ConnectionInfoQuery_Mask & ^x
+}
+
+// HasBits validates that all flipped bits in the mask are set.
+func (x ConnectionInfoQuery) HasBits(mask ConnectionInfoQuery) bool {
+	return mask|x == x
+}
+
+// ClearBits ensures all flipped bits in the mask are unset.
+func (x ConnectionInfoQuery) ClearBits(mask ConnectionInfoQuery) ConnectionInfoQuery {
+	return ^mask & x
+}
+
+func (x ConnectionInfoQuery) String() string {
+	switch x {
+	case 1:
+		return "Representation"
+	case 2:
+		return "Rights"
+	case 4:
+		return "AvailableOperations"
+	}
+	return "Unknown"
+}
+
+var _ _bindings.Bits = NodeProtocols(0)
+
+// A node may have multiple supported representations when opening, even though
+// it may have a fixed underlying identity.
+//
+// Today, a file is accessed via the [`fuchsia.io2/File`] protocol, and sends a
+// [`Representation.FileInfo`] when opened with `GET_CONNECTION_INFO`. However,
+// in the future we might introduce a more sophisticated `FileV2` protocol, or
+// a more efficient `SuperFastFile` backed by a specialized kernel object.
+// New clients can request the more advanced representations by specifying
+// the corresponding bits in [`NodeProtocols`], whereas existing clients
+// would continue to talk to the node via the old representation.
+//
+// [`NodeProtocols`] enables forward-compatibility through a form of protocol
+// negotiation.
+//
+// The elements have one-to-one correspondence with the members of
+// [`Representation`].
+type NodeProtocols uint64
+
+const (
+	NodeProtocolsConnector      NodeProtocols = 1
+	NodeProtocolsDirectory      NodeProtocols = 2
+	NodeProtocolsFile           NodeProtocols = 4
+	NodeProtocolsMemory         NodeProtocols = 8
+	NodeProtocolsPipe           NodeProtocols = 16
+	NodeProtocolsDatagramSocket NodeProtocols = 32
+	NodeProtocolsStreamSocket   NodeProtocols = 64
+	NodeProtocolsRawSocket      NodeProtocols = 128
+	NodeProtocolsDevice         NodeProtocols = 268435456
+	NodeProtocolsTty            NodeProtocols = 536870912
+	NodeProtocols_Mask          NodeProtocols = 805306623
+)
+
+func (_ NodeProtocols) I_BitsMask() NodeProtocols {
+	return NodeProtocols_Mask
+}
+
+func (_ NodeProtocols) I_BitsIsStrict() bool {
+	return true
+}
+
+func (x NodeProtocols) HasUnknownBits() bool {
+	return x.GetUnknownBits() != 0
+}
+
+func (x NodeProtocols) GetUnknownBits() uint64 {
+	return uint64(^NodeProtocols_Mask & x)
+}
+
+func (x NodeProtocols) InvertBits() NodeProtocols {
+	return NodeProtocols_Mask & ^x
+}
+
+// HasBits validates that all flipped bits in the mask are set.
+func (x NodeProtocols) HasBits(mask NodeProtocols) bool {
+	return mask|x == x
+}
+
+// ClearBits ensures all flipped bits in the mask are unset.
+func (x NodeProtocols) ClearBits(mask NodeProtocols) NodeProtocols {
+	return ^mask & x
+}
+
+func (x NodeProtocols) String() string {
+	switch x {
+	case 1:
+		return "Connector"
+	case 2:
+		return "Directory"
+	case 4:
+		return "File"
+	case 8:
+		return "Memory"
+	case 16:
+		return "Pipe"
+	case 32:
+		return "DatagramSocket"
+	case 64:
+		return "StreamSocket"
+	case 128:
+		return "RawSocket"
+	case 268435456:
+		return "Device"
+	case 536870912:
+		return "Tty"
+	}
+	return "Unknown"
+}
+
+var _ _bindings.Bits = ConnectionFlags(0)
+
+// Flags applicable to both [`Directory.Open`] and [`Node.Reopen`].
+type ConnectionFlags uint64
+
+const (
+	ConnectionFlagsGetConnectionInfo ConnectionFlags = 1
+	ConnectionFlagsConnect           ConnectionFlags = 2
+	ConnectionFlagsAppend            ConnectionFlags = 4
+	ConnectionFlagsTruncate          ConnectionFlags = 8
+	ConnectionFlags_Mask             ConnectionFlags = 15
+)
+
+func (_ ConnectionFlags) I_BitsMask() ConnectionFlags {
+	return ConnectionFlags_Mask
+}
+
+func (_ ConnectionFlags) I_BitsIsStrict() bool {
+	return true
+}
+
+func (x ConnectionFlags) HasUnknownBits() bool {
+	return x.GetUnknownBits() != 0
+}
+
+func (x ConnectionFlags) GetUnknownBits() uint64 {
+	return uint64(^ConnectionFlags_Mask & x)
+}
+
+func (x ConnectionFlags) InvertBits() ConnectionFlags {
+	return ConnectionFlags_Mask & ^x
+}
+
+// HasBits validates that all flipped bits in the mask are set.
+func (x ConnectionFlags) HasBits(mask ConnectionFlags) bool {
+	return mask|x == x
+}
+
+// ClearBits ensures all flipped bits in the mask are unset.
+func (x ConnectionFlags) ClearBits(mask ConnectionFlags) ConnectionFlags {
+	return ^mask & x
+}
+
+func (x ConnectionFlags) String() string {
+	switch x {
+	case 1:
+		return "GetConnectionInfo"
+	case 2:
+		return "Connect"
+	case 4:
+		return "Append"
+	case 8:
+		return "Truncate"
+	}
+	return "Unknown"
+}
+
+var _ _bindings.Bits = VmoFlags(0)
+
+type VmoFlags uint64
+
+const (
+	VmoFlagsRead         VmoFlags = 1
+	VmoFlagsWrite        VmoFlags = 2
+	VmoFlagsExecute      VmoFlags = 4
+	VmoFlagsPrivateClone VmoFlags = 65536
+	VmoFlagsSharedBuffer VmoFlags = 131072
+	VmoFlags_Mask        VmoFlags = 196615
+)
+
+func (_ VmoFlags) I_BitsMask() VmoFlags {
+	return VmoFlags_Mask
+}
+
+func (_ VmoFlags) I_BitsIsStrict() bool {
+	return true
+}
+
+func (x VmoFlags) HasUnknownBits() bool {
+	return x.GetUnknownBits() != 0
+}
+
+func (x VmoFlags) GetUnknownBits() uint64 {
+	return uint64(^VmoFlags_Mask & x)
+}
+
+func (x VmoFlags) InvertBits() VmoFlags {
+	return VmoFlags_Mask & ^x
+}
+
+// HasBits validates that all flipped bits in the mask are set.
+func (x VmoFlags) HasBits(mask VmoFlags) bool {
+	return mask|x == x
+}
+
+// ClearBits ensures all flipped bits in the mask are unset.
+func (x VmoFlags) ClearBits(mask VmoFlags) VmoFlags {
+	return ^mask & x
+}
+
+func (x VmoFlags) String() string {
+	switch x {
+	case 1:
+		return "Read"
+	case 2:
+		return "Write"
+	case 4:
+		return "Execute"
+	case 65536:
+		return "PrivateClone"
+	case 131072:
+		return "SharedBuffer"
+	}
+	return "Unknown"
+}
+
+var _ _bindings.Bits = NodeAttributesQuery(0)
+
+// When calling [`Node.GetAttributes`], set the corresponding bit to one
+// to query that particular attribute.
+// The elements here correspond one-to-one with [`NodeAttributes`].
+type NodeAttributesQuery uint64
+
+const (
+	NodeAttributesQueryProtocols        NodeAttributesQuery = 1
+	NodeAttributesQueryAbilities        NodeAttributesQuery = 2
+	NodeAttributesQueryContentSize      NodeAttributesQuery = 4
+	NodeAttributesQueryStorageSize      NodeAttributesQuery = 8
+	NodeAttributesQueryLinkCount        NodeAttributesQuery = 16
+	NodeAttributesQueryCreationTime     NodeAttributesQuery = 32
+	NodeAttributesQueryModificationTime NodeAttributesQuery = 64
+	NodeAttributesQueryId               NodeAttributesQuery = 128
+	NodeAttributesQuery_Mask            NodeAttributesQuery = 255
+)
+
+func (_ NodeAttributesQuery) I_BitsMask() NodeAttributesQuery {
+	return NodeAttributesQuery_Mask
+}
+
+func (_ NodeAttributesQuery) I_BitsIsStrict() bool {
+	return true
+}
+
+func (x NodeAttributesQuery) HasUnknownBits() bool {
+	return x.GetUnknownBits() != 0
+}
+
+func (x NodeAttributesQuery) GetUnknownBits() uint64 {
+	return uint64(^NodeAttributesQuery_Mask & x)
+}
+
+func (x NodeAttributesQuery) InvertBits() NodeAttributesQuery {
+	return NodeAttributesQuery_Mask & ^x
+}
+
+// HasBits validates that all flipped bits in the mask are set.
+func (x NodeAttributesQuery) HasBits(mask NodeAttributesQuery) bool {
+	return mask|x == x
+}
+
+// ClearBits ensures all flipped bits in the mask are unset.
+func (x NodeAttributesQuery) ClearBits(mask NodeAttributesQuery) NodeAttributesQuery {
+	return ^mask & x
+}
+
+func (x NodeAttributesQuery) String() string {
+	switch x {
+	case 1:
+		return "Protocols"
+	case 2:
+		return "Abilities"
+	case 4:
+		return "ContentSize"
+	case 8:
+		return "StorageSize"
+	case 16:
+		return "LinkCount"
+	case 32:
+		return "CreationTime"
+	case 64:
+		return "ModificationTime"
+	case 128:
+		return "Id"
+	}
+	return "Unknown"
+}
+
+var _ _bindings.Bits = Operations(0)
+
+// The common members definition behind [`Rights`] and [`Abilities`].
+// Note that Directory operations are distinct from File operations, with the
+// exception of some common operations (e.g. `GET_ATTRIBUTES`) defined on the
+// underlying [`fuchsia.io2/Node`].
+type Operations uint64
+
+const (
+	OperationsConnect          Operations = 1
+	OperationsReadBytes        Operations = 2
+	OperationsWriteBytes       Operations = 4
+	OperationsExecute          Operations = 8
+	OperationsGetAttributes    Operations = 16
+	OperationsUpdateAttributes Operations = 32
+	OperationsEnumerate        Operations = 64
+	OperationsTraverse         Operations = 128
+	OperationsModifyDirectory  Operations = 256
+	OperationsAdmin            Operations = 72057594037927936
+	Operations_Mask            Operations = 72057594037928447
+)
+
+func (_ Operations) I_BitsMask() Operations {
+	return Operations_Mask
+}
+
+func (_ Operations) I_BitsIsStrict() bool {
+	return true
+}
+
+func (x Operations) HasUnknownBits() bool {
+	return x.GetUnknownBits() != 0
+}
+
+func (x Operations) GetUnknownBits() uint64 {
+	return uint64(^Operations_Mask & x)
+}
+
+func (x Operations) InvertBits() Operations {
+	return Operations_Mask & ^x
+}
+
+// HasBits validates that all flipped bits in the mask are set.
+func (x Operations) HasBits(mask Operations) bool {
+	return mask|x == x
+}
+
+// ClearBits ensures all flipped bits in the mask are unset.
+func (x Operations) ClearBits(mask Operations) Operations {
+	return ^mask & x
+}
+
+func (x Operations) String() string {
+	switch x {
+	case 1:
+		return "Connect"
+	case 2:
+		return "ReadBytes"
+	case 4:
+		return "WriteBytes"
+	case 8:
+		return "Execute"
+	case 16:
+		return "GetAttributes"
+	case 32:
+		return "UpdateAttributes"
+	case 64:
+		return "Enumerate"
+	case 128:
+		return "Traverse"
+	case 256:
+		return "ModifyDirectory"
+	case 72057594037927936:
+		return "Admin"
+	}
+	return "Unknown"
+}
+
+// Options for requesting rights on the new connection. Because opening a
+// new connection may involve multiple hops through directory proxies,
+// we require the client to set an upper bound and lower bound on the
+// rights request, and intermediate proxies to refine these bounds.
+//
+// The rights manipulation should be implemented mechanically
+// without knowledge of any specific rights, and servers should propagate
+// unknown bits members, to gracefully handle future rights extensions.
+//
+// ## Implementation Notes
+//
+// It could be common for a client to request an exact set of rights.
+// We recommend client libraries to define a helper function like follows:
+//
+// ```
+// fn Exact(exact_rights: Rights) -> RightsRequest {
+//     RightsRequest {
+//         at_most: exact_rights,
+//         at_least: exact_rights,
+//         resolution: RightsResolution.MAXIMIZE,
+//     }
+// }
+// ```
+type RightsRequest struct {
+	_ struct{} `fidl:"s" fidl_size_v1:"24" fidl_alignment_v1:"8" fidl_size_v2:"24" fidl_alignment_v2:"8"`
+	// Sets an upper bound on the resulting rights. The exact rights will
+	// depend on `resolution`.
+	//
+	// ## Implementation Notes
+	//
+	// When a directory proxy encounters this variant, it should compute the
+	// intersection between this and the rights on the connection where it
+	// received the request, to shrink the rights.
+	//
+	// * If the intersection is empty, or not a superset of `at_least`,
+	//   the proxy should close `object_request` with the
+	//   `ZX_ERR_ACCESS_DENIED` epitaph.
+	// * Otherwise, the proxy should forward the `Open` call as usual,
+	//   but update `at_most` with the shrunk rights.
+	AtMost Operations `fidl_offset_v1:"0" fidl_offset_v2:"0"`
+	// Sets a lower bound on the resulting rights. The exact rights will
+	// depend on `resolution`.
+	//
+	// + During [`Directory.Open`], you may only specify the same rights as
+	//   what the directory connection already has, or a subset of those.
+	// + During [`Node.Reopen`], similarly, you may only specify the same or
+	//   a subset of rights possessed by the original connection.
+	// + Exceeding those rights causes `object_request` to be closed with a
+	//   `ZX_ERR_ACCESS_DENIED` epitaph.
+	//
+	// Therefore there are these invariants which should be maintained:
+	//
+	// ```
+	// at_most ⊋ {}
+	// at_most ⊃ at_least
+	// rights_on_connection_where_open_is_received ⊋ {}
+	// rights_on_connection_where_open_is_received ⊃ at_least
+	// ```
+	//
+	// using the superset (`⊃`), proper superset (`⊋`),
+	// and empty set (`{}`) notations.
+	AtLeast Operations `fidl_offset_v1:"8" fidl_offset_v2:"8"`
+	// Controls how the rights on the new connection are computed from
+	// `at_most` and `at_least`. See [`fuchsia.io2/RightsResolution`].
+	Resolution RightsResolution `fidl_offset_v1:"16" fidl_offset_v2:"16"`
+}
+
+var _mRightsRequest = _bindings.CreateLazyMarshaler(RightsRequest{})
+
+func (msg *RightsRequest) Marshaler() _bindings.Marshaler {
+	return _mRightsRequest
+}
+
 type DirectoryUnlinkResponse struct {
 	_ struct{} `fidl:"s" fidl_size_v1:"1" fidl_alignment_v1:"1" fidl_size_v2:"1" fidl_alignment_v2:"1"`
 }
@@ -265,7 +897,137 @@ func (msg *DirectoryRename2Response) Marshaler() _bindings.Marshaler {
 	return _mDirectoryRename2Response
 }
 
-// A [`NodeInfo`] variant.
+// WatchedEvent describes events returned from a DirectoryWatcher.
+type WatchedEvent struct {
+	_     struct{} `fidl:"s" fidl_size_v1:"24" fidl_alignment_v1:"8" fidl_size_v2:"24" fidl_alignment_v2:"8"`
+	Event uint8    `fidl_offset_v1:"0" fidl_offset_v2:"0"`
+	Len   uint8    `fidl_offset_v1:"1" fidl_offset_v2:"1"`
+	Name  []uint8  `fidl_offset_v1:"8" fidl_offset_v2:"8" fidl_bounds:"255"`
+}
+
+var _mWatchedEvent = _bindings.CreateLazyMarshaler(WatchedEvent{})
+
+func (msg *WatchedEvent) Marshaler() _bindings.Marshaler {
+	return _mWatchedEvent
+}
+
+type FileRead2Response struct {
+	_    struct{} `fidl:"s" fidl_size_v1:"16" fidl_alignment_v1:"8" fidl_size_v2:"16" fidl_alignment_v2:"8"`
+	Data []uint8  `fidl_offset_v1:"0" fidl_offset_v2:"0" fidl_bounds:"8192"`
+}
+
+var _mFileRead2Response = _bindings.CreateLazyMarshaler(FileRead2Response{})
+
+func (msg *FileRead2Response) Marshaler() _bindings.Marshaler {
+	return _mFileRead2Response
+}
+
+type FileReadAt2Response struct {
+	_    struct{} `fidl:"s" fidl_size_v1:"16" fidl_alignment_v1:"8" fidl_size_v2:"16" fidl_alignment_v2:"8"`
+	Data []uint8  `fidl_offset_v1:"0" fidl_offset_v2:"0" fidl_bounds:"8192"`
+}
+
+var _mFileReadAt2Response = _bindings.CreateLazyMarshaler(FileReadAt2Response{})
+
+func (msg *FileReadAt2Response) Marshaler() _bindings.Marshaler {
+	return _mFileReadAt2Response
+}
+
+type FileWrite2Response struct {
+	_           struct{} `fidl:"s" fidl_size_v1:"8" fidl_alignment_v1:"8" fidl_size_v2:"8" fidl_alignment_v2:"8"`
+	ActualCount uint64   `fidl_offset_v1:"0" fidl_offset_v2:"0"`
+}
+
+var _mFileWrite2Response = _bindings.CreateLazyMarshaler(FileWrite2Response{})
+
+func (msg *FileWrite2Response) Marshaler() _bindings.Marshaler {
+	return _mFileWrite2Response
+}
+
+type FileWriteAt2Response struct {
+	_           struct{} `fidl:"s" fidl_size_v1:"8" fidl_alignment_v1:"8" fidl_size_v2:"8" fidl_alignment_v2:"8"`
+	ActualCount uint64   `fidl_offset_v1:"0" fidl_offset_v2:"0"`
+}
+
+var _mFileWriteAt2Response = _bindings.CreateLazyMarshaler(FileWriteAt2Response{})
+
+func (msg *FileWriteAt2Response) Marshaler() _bindings.Marshaler {
+	return _mFileWriteAt2Response
+}
+
+type FileSeek2Response struct {
+	_               struct{} `fidl:"s" fidl_size_v1:"8" fidl_alignment_v1:"8" fidl_size_v2:"8" fidl_alignment_v2:"8"`
+	OffsetFromStart uint64   `fidl_offset_v1:"0" fidl_offset_v2:"0"`
+}
+
+var _mFileSeek2Response = _bindings.CreateLazyMarshaler(FileSeek2Response{})
+
+func (msg *FileSeek2Response) Marshaler() _bindings.Marshaler {
+	return _mFileSeek2Response
+}
+
+type FileResizeResponse struct {
+	_ struct{} `fidl:"s" fidl_size_v1:"1" fidl_alignment_v1:"1" fidl_size_v2:"1" fidl_alignment_v2:"1"`
+}
+
+var _mFileResizeResponse = _bindings.CreateLazyMarshaler(FileResizeResponse{})
+
+func (msg *FileResizeResponse) Marshaler() _bindings.Marshaler {
+	return _mFileResizeResponse
+}
+
+type FileGetBackingMemoryResponse struct {
+	_   struct{} `fidl:"s" fidl_size_v1:"4" fidl_alignment_v1:"4" fidl_size_v2:"4" fidl_alignment_v2:"4"`
+	Vmo _zx.VMO  `fidl_offset_v1:"0" fidl_offset_v2:"0" fidl_handle_subtype:"3" fidl_handle_rights:"2147483648" fidl_bounds:"0"`
+}
+
+var _mFileGetBackingMemoryResponse = _bindings.CreateLazyMarshaler(FileGetBackingMemoryResponse{})
+
+func (msg *FileGetBackingMemoryResponse) Marshaler() _bindings.Marshaler {
+	return _mFileGetBackingMemoryResponse
+}
+
+type NodeClose2Response struct {
+	_ struct{} `fidl:"s" fidl_size_v1:"1" fidl_alignment_v1:"1" fidl_size_v2:"1" fidl_alignment_v2:"1"`
+}
+
+var _mNodeClose2Response = _bindings.CreateLazyMarshaler(NodeClose2Response{})
+
+func (msg *NodeClose2Response) Marshaler() _bindings.Marshaler {
+	return _mNodeClose2Response
+}
+
+type NodeSync2Response struct {
+	_ struct{} `fidl:"s" fidl_size_v1:"1" fidl_alignment_v1:"1" fidl_size_v2:"1" fidl_alignment_v2:"1"`
+}
+
+var _mNodeSync2Response = _bindings.CreateLazyMarshaler(NodeSync2Response{})
+
+func (msg *NodeSync2Response) Marshaler() _bindings.Marshaler {
+	return _mNodeSync2Response
+}
+
+type NodeGetAttributesResponse struct {
+	_          struct{}        `fidl:"s" fidl_size_v1:"16" fidl_alignment_v1:"8" fidl_size_v2:"16" fidl_alignment_v2:"8"`
+	Attributes NodeAttributes2 `fidl_offset_v1:"0" fidl_offset_v2:"0"`
+}
+
+var _mNodeGetAttributesResponse = _bindings.CreateLazyMarshaler(NodeGetAttributesResponse{})
+
+func (msg *NodeGetAttributesResponse) Marshaler() _bindings.Marshaler {
+	return _mNodeGetAttributesResponse
+}
+
+type NodeUpdateAttributesResponse struct {
+	_ struct{} `fidl:"s" fidl_size_v1:"1" fidl_alignment_v1:"1" fidl_size_v2:"1" fidl_alignment_v2:"1"`
+}
+
+var _mNodeUpdateAttributesResponse = _bindings.CreateLazyMarshaler(NodeUpdateAttributesResponse{})
+
+func (msg *NodeUpdateAttributesResponse) Marshaler() _bindings.Marshaler {
+	return _mNodeUpdateAttributesResponse
+}
+
 type Service struct {
 	_ struct{} `fidl:"s" fidl_size_v1:"1" fidl_alignment_v1:"1" fidl_size_v2:"1" fidl_alignment_v2:"1"`
 }
@@ -276,7 +1038,6 @@ func (msg *Service) Marshaler() _bindings.Marshaler {
 	return _mService
 }
 
-// A [`NodeInfo`] variant.
 type FileObject struct {
 	_ struct{} `fidl:"s" fidl_size_v1:"8" fidl_alignment_v1:"4" fidl_size_v2:"8" fidl_alignment_v2:"4"`
 	// An optional event which transmits information about an object's readability
@@ -298,7 +1059,6 @@ func (msg *FileObject) Marshaler() _bindings.Marshaler {
 	return _mFileObject
 }
 
-// A [`NodeInfo`] variant.
 type DirectoryObject struct {
 	_ struct{} `fidl:"s" fidl_size_v1:"1" fidl_alignment_v1:"1" fidl_size_v2:"1" fidl_alignment_v2:"1"`
 }
@@ -309,7 +1069,6 @@ func (msg *DirectoryObject) Marshaler() _bindings.Marshaler {
 	return _mDirectoryObject
 }
 
-// A [`NodeInfo`] variant.
 type Pipe struct {
 	_      struct{}   `fidl:"s" fidl_size_v1:"4" fidl_alignment_v1:"4" fidl_size_v2:"4" fidl_alignment_v2:"4"`
 	Socket _zx.Socket `fidl_offset_v1:"0" fidl_offset_v2:"0" fidl_handle_subtype:"14" fidl_handle_rights:"2147483648" fidl_bounds:"0"`
@@ -321,7 +1080,6 @@ func (msg *Pipe) Marshaler() _bindings.Marshaler {
 	return _mPipe
 }
 
-// A [`NodeInfo`] variant.
 type Vmofile struct {
 	_ struct{} `fidl:"s" fidl_size_v1:"24" fidl_alignment_v1:"8" fidl_size_v2:"24" fidl_alignment_v2:"8"`
 	// The VMO which backs this file.
@@ -338,7 +1096,6 @@ func (msg *Vmofile) Marshaler() _bindings.Marshaler {
 	return _mVmofile
 }
 
-// A [`NodeInfo`] variant.
 type Device struct {
 	_ struct{} `fidl:"s" fidl_size_v1:"4" fidl_alignment_v1:"4" fidl_size_v2:"4" fidl_alignment_v2:"4"`
 	// An optional event which transmits information about a device's state.
@@ -353,7 +1110,6 @@ func (msg *Device) Marshaler() _bindings.Marshaler {
 	return _mDevice
 }
 
-// A [`NodeInfo`] variant.
 type Tty struct {
 	_     struct{}   `fidl:"s" fidl_size_v1:"4" fidl_alignment_v1:"4" fidl_size_v2:"4" fidl_alignment_v2:"4"`
 	Event _zx.Handle `fidl_offset_v1:"0" fidl_offset_v2:"0" fidl_handle_subtype:"16" fidl_handle_rights:"2147483648" fidl_bounds:"1"`
@@ -365,11 +1121,10 @@ func (msg *Tty) Marshaler() _bindings.Marshaler {
 	return _mTty
 }
 
-// A [`NodeInfo`] variant.
 type DatagramSocket struct {
 	_ struct{} `fidl:"s" fidl_size_v1:"4" fidl_alignment_v1:"4" fidl_size_v2:"4" fidl_alignment_v2:"4"`
 	// See [`fuchsia.posix.socket.DatagramSocket`] for details.
-	Event _zx.Handle `fidl_offset_v1:"0" fidl_offset_v2:"0" fidl_handle_subtype:"16" fidl_handle_rights:"2147483648" fidl_bounds:"0"`
+	Event _zx.Handle `fidl_offset_v1:"0" fidl_offset_v2:"0" fidl_handle_subtype:"16" fidl_handle_rights:"16386" fidl_bounds:"0"`
 }
 
 var _mDatagramSocket = _bindings.CreateLazyMarshaler(DatagramSocket{})
@@ -378,10 +1133,9 @@ func (msg *DatagramSocket) Marshaler() _bindings.Marshaler {
 	return _mDatagramSocket
 }
 
-// A [`NodeInfo`] variant.
 type StreamSocket struct {
 	_      struct{}   `fidl:"s" fidl_size_v1:"4" fidl_alignment_v1:"4" fidl_size_v2:"4" fidl_alignment_v2:"4"`
-	Socket _zx.Socket `fidl_offset_v1:"0" fidl_offset_v2:"0" fidl_handle_subtype:"14" fidl_handle_rights:"2147483648" fidl_bounds:"0"`
+	Socket _zx.Socket `fidl_offset_v1:"0" fidl_offset_v2:"0" fidl_handle_subtype:"14" fidl_handle_rights:"49166" fidl_bounds:"0"`
 }
 
 var _mStreamSocket = _bindings.CreateLazyMarshaler(StreamSocket{})
@@ -390,17 +1144,28 @@ func (msg *StreamSocket) Marshaler() _bindings.Marshaler {
 	return _mStreamSocket
 }
 
-// A [`NodeInfo`] variant.
 type RawSocket struct {
 	_ struct{} `fidl:"s" fidl_size_v1:"4" fidl_alignment_v1:"4" fidl_size_v2:"4" fidl_alignment_v2:"4"`
 	// See [`fuchsia.posix.socket.raw.Socket`] for details.
-	Event _zx.Handle `fidl_offset_v1:"0" fidl_offset_v2:"0" fidl_handle_subtype:"16" fidl_handle_rights:"2147483648" fidl_bounds:"0"`
+	Event _zx.Handle `fidl_offset_v1:"0" fidl_offset_v2:"0" fidl_handle_subtype:"16" fidl_handle_rights:"16386" fidl_bounds:"0"`
 }
 
 var _mRawSocket = _bindings.CreateLazyMarshaler(RawSocket{})
 
 func (msg *RawSocket) Marshaler() _bindings.Marshaler {
 	return _mRawSocket
+}
+
+type PacketSocket struct {
+	_ struct{} `fidl:"s" fidl_size_v1:"4" fidl_alignment_v1:"4" fidl_size_v2:"4" fidl_alignment_v2:"4"`
+	// See [`fuchsia.posix.socket.packet.Socket`] for details.
+	Event _zx.Handle `fidl_offset_v1:"0" fidl_offset_v2:"0" fidl_handle_subtype:"16" fidl_handle_rights:"16386" fidl_bounds:"0"`
+}
+
+var _mPacketSocket = _bindings.CreateLazyMarshaler(PacketSocket{})
+
+func (msg *PacketSocket) Marshaler() _bindings.Marshaler {
+	return _mPacketSocket
 }
 
 // NodeAttributes defines generic information about a filesystem node.
@@ -428,523 +1193,6 @@ func (msg *NodeAttributes) Marshaler() _bindings.Marshaler {
 	return _mNodeAttributes
 }
 
-// WatchedEvent describes events returned from a DirectoryWatcher.
-type WatchedEvent struct {
-	_     struct{} `fidl:"s" fidl_size_v1:"24" fidl_alignment_v1:"8" fidl_size_v2:"24" fidl_alignment_v2:"8"`
-	Event uint8    `fidl_offset_v1:"0" fidl_offset_v2:"0"`
-	Len   uint8    `fidl_offset_v1:"1" fidl_offset_v2:"1"`
-	Name  []uint8  `fidl_offset_v1:"8" fidl_offset_v2:"8" fidl_bounds:"255"`
-}
-
-var _mWatchedEvent = _bindings.CreateLazyMarshaler(WatchedEvent{})
-
-func (msg *WatchedEvent) Marshaler() _bindings.Marshaler {
-	return _mWatchedEvent
-}
-
-type FilesystemInfo struct {
-	_ struct{} `fidl:"s" fidl_size_v1:"96" fidl_alignment_v1:"8" fidl_size_v2:"96" fidl_alignment_v2:"8"`
-	// The number of data bytes which may be stored in a filesystem.
-	TotalBytes uint64 `fidl_offset_v1:"0" fidl_offset_v2:"0"`
-	// The number of data bytes which are in use by the filesystem.
-	UsedBytes uint64 `fidl_offset_v1:"8" fidl_offset_v2:"8"`
-	// The number of nodes which may be stored in the filesystem.
-	TotalNodes uint64 `fidl_offset_v1:"16" fidl_offset_v2:"16"`
-	// The number of nodes used by the filesystem.
-	UsedNodes uint64 `fidl_offset_v1:"24" fidl_offset_v2:"24"`
-	// The amount of space which may be allocated from the underlying
-	// volume manager. If unsupported, this will be zero.
-	FreeSharedPoolBytes uint64 `fidl_offset_v1:"32" fidl_offset_v2:"32"`
-	// A unique identifier for this filesystem instance. Will not be preserved
-	// across reboots.
-	FsId uint64 `fidl_offset_v1:"40" fidl_offset_v2:"40"`
-	// The size of a single filesystem block.
-	BlockSize uint32 `fidl_offset_v1:"48" fidl_offset_v2:"48"`
-	// The maximum length of a filesystem name.
-	MaxFilenameSize uint32 `fidl_offset_v1:"52" fidl_offset_v2:"52"`
-	// A unique identifier for the type of the underlying filesystem.
-	FsType  uint32   `fidl_offset_v1:"56" fidl_offset_v2:"56"`
-	Padding uint32   `fidl_offset_v1:"60" fidl_offset_v2:"60"`
-	Name    [32]int8 `fidl_offset_v1:"64" fidl_offset_v2:"64"`
-}
-
-var _mFilesystemInfo = _bindings.CreateLazyMarshaler(FilesystemInfo{})
-
-func (msg *FilesystemInfo) Marshaler() _bindings.Marshaler {
-	return _mFilesystemInfo
-}
-
-type nodeWithCtxCloneRequest struct {
-	_      struct{}                    `fidl:"s" fidl_size_v1:"8" fidl_alignment_v1:"8" fidl_size_v2:"8" fidl_alignment_v2:"8"`
-	Flags  uint32                      `fidl_offset_v1:"0" fidl_offset_v2:"0"`
-	Object NodeWithCtxInterfaceRequest `fidl_offset_v1:"4" fidl_offset_v2:"4" fidl_handle_subtype:"4" fidl_bounds:"0"`
-}
-
-var _mnodeWithCtxCloneRequest = _bindings.CreateLazyMarshaler(nodeWithCtxCloneRequest{})
-
-func (msg *nodeWithCtxCloneRequest) Marshaler() _bindings.Marshaler {
-	return _mnodeWithCtxCloneRequest
-}
-
-type nodeWithCtxCloseResponse struct {
-	_ struct{} `fidl:"s" fidl_size_v1:"8" fidl_alignment_v1:"8" fidl_size_v2:"8" fidl_alignment_v2:"8"`
-	S int32    `fidl_offset_v1:"0" fidl_offset_v2:"0"`
-}
-
-var _mnodeWithCtxCloseResponse = _bindings.CreateLazyMarshaler(nodeWithCtxCloseResponse{})
-
-func (msg *nodeWithCtxCloseResponse) Marshaler() _bindings.Marshaler {
-	return _mnodeWithCtxCloseResponse
-}
-
-type nodeWithCtxDescribeResponse struct {
-	_    struct{} `fidl:"s" fidl_size_v1:"24" fidl_alignment_v1:"8" fidl_size_v2:"16" fidl_alignment_v2:"8"`
-	Info NodeInfo `fidl_offset_v1:"0" fidl_offset_v2:"0"`
-}
-
-var _mnodeWithCtxDescribeResponse = _bindings.CreateLazyMarshaler(nodeWithCtxDescribeResponse{})
-
-func (msg *nodeWithCtxDescribeResponse) Marshaler() _bindings.Marshaler {
-	return _mnodeWithCtxDescribeResponse
-}
-
-type nodeWithCtxOnOpenResponse struct {
-	_    struct{}  `fidl:"s" fidl_size_v1:"32" fidl_alignment_v1:"8" fidl_size_v2:"24" fidl_alignment_v2:"8"`
-	S    int32     `fidl_offset_v1:"0" fidl_offset_v2:"0"`
-	Info *NodeInfo `fidl_offset_v1:"8" fidl_offset_v2:"8"`
-}
-
-var _mnodeWithCtxOnOpenResponse = _bindings.CreateLazyMarshaler(nodeWithCtxOnOpenResponse{})
-
-func (msg *nodeWithCtxOnOpenResponse) Marshaler() _bindings.Marshaler {
-	return _mnodeWithCtxOnOpenResponse
-}
-
-type nodeWithCtxSyncResponse struct {
-	_ struct{} `fidl:"s" fidl_size_v1:"8" fidl_alignment_v1:"8" fidl_size_v2:"8" fidl_alignment_v2:"8"`
-	S int32    `fidl_offset_v1:"0" fidl_offset_v2:"0"`
-}
-
-var _mnodeWithCtxSyncResponse = _bindings.CreateLazyMarshaler(nodeWithCtxSyncResponse{})
-
-func (msg *nodeWithCtxSyncResponse) Marshaler() _bindings.Marshaler {
-	return _mnodeWithCtxSyncResponse
-}
-
-type nodeWithCtxGetAttrResponse struct {
-	_          struct{}       `fidl:"s" fidl_size_v1:"64" fidl_alignment_v1:"8" fidl_size_v2:"64" fidl_alignment_v2:"8"`
-	S          int32          `fidl_offset_v1:"0" fidl_offset_v2:"0"`
-	Attributes NodeAttributes `fidl_offset_v1:"8" fidl_offset_v2:"8"`
-}
-
-var _mnodeWithCtxGetAttrResponse = _bindings.CreateLazyMarshaler(nodeWithCtxGetAttrResponse{})
-
-func (msg *nodeWithCtxGetAttrResponse) Marshaler() _bindings.Marshaler {
-	return _mnodeWithCtxGetAttrResponse
-}
-
-type nodeWithCtxSetAttrRequest struct {
-	_          struct{}       `fidl:"s" fidl_size_v1:"64" fidl_alignment_v1:"8" fidl_size_v2:"64" fidl_alignment_v2:"8"`
-	Flags      uint32         `fidl_offset_v1:"0" fidl_offset_v2:"0"`
-	Attributes NodeAttributes `fidl_offset_v1:"8" fidl_offset_v2:"8"`
-}
-
-var _mnodeWithCtxSetAttrRequest = _bindings.CreateLazyMarshaler(nodeWithCtxSetAttrRequest{})
-
-func (msg *nodeWithCtxSetAttrRequest) Marshaler() _bindings.Marshaler {
-	return _mnodeWithCtxSetAttrRequest
-}
-
-type nodeWithCtxSetAttrResponse struct {
-	_ struct{} `fidl:"s" fidl_size_v1:"8" fidl_alignment_v1:"8" fidl_size_v2:"8" fidl_alignment_v2:"8"`
-	S int32    `fidl_offset_v1:"0" fidl_offset_v2:"0"`
-}
-
-var _mnodeWithCtxSetAttrResponse = _bindings.CreateLazyMarshaler(nodeWithCtxSetAttrResponse{})
-
-func (msg *nodeWithCtxSetAttrResponse) Marshaler() _bindings.Marshaler {
-	return _mnodeWithCtxSetAttrResponse
-}
-
-type nodeWithCtxNodeGetFlagsResponse struct {
-	_     struct{} `fidl:"s" fidl_size_v1:"8" fidl_alignment_v1:"8" fidl_size_v2:"8" fidl_alignment_v2:"8"`
-	S     int32    `fidl_offset_v1:"0" fidl_offset_v2:"0"`
-	Flags uint32   `fidl_offset_v1:"4" fidl_offset_v2:"4"`
-}
-
-var _mnodeWithCtxNodeGetFlagsResponse = _bindings.CreateLazyMarshaler(nodeWithCtxNodeGetFlagsResponse{})
-
-func (msg *nodeWithCtxNodeGetFlagsResponse) Marshaler() _bindings.Marshaler {
-	return _mnodeWithCtxNodeGetFlagsResponse
-}
-
-type nodeWithCtxNodeSetFlagsRequest struct {
-	_     struct{} `fidl:"s" fidl_size_v1:"8" fidl_alignment_v1:"8" fidl_size_v2:"8" fidl_alignment_v2:"8"`
-	Flags uint32   `fidl_offset_v1:"0" fidl_offset_v2:"0"`
-}
-
-var _mnodeWithCtxNodeSetFlagsRequest = _bindings.CreateLazyMarshaler(nodeWithCtxNodeSetFlagsRequest{})
-
-func (msg *nodeWithCtxNodeSetFlagsRequest) Marshaler() _bindings.Marshaler {
-	return _mnodeWithCtxNodeSetFlagsRequest
-}
-
-type nodeWithCtxNodeSetFlagsResponse struct {
-	_ struct{} `fidl:"s" fidl_size_v1:"8" fidl_alignment_v1:"8" fidl_size_v2:"8" fidl_alignment_v2:"8"`
-	S int32    `fidl_offset_v1:"0" fidl_offset_v2:"0"`
-}
-
-var _mnodeWithCtxNodeSetFlagsResponse = _bindings.CreateLazyMarshaler(nodeWithCtxNodeSetFlagsResponse{})
-
-func (msg *nodeWithCtxNodeSetFlagsResponse) Marshaler() _bindings.Marshaler {
-	return _mnodeWithCtxNodeSetFlagsResponse
-}
-
-type fileWithCtxCloneRequest struct {
-	_      struct{}                    `fidl:"s" fidl_size_v1:"8" fidl_alignment_v1:"8" fidl_size_v2:"8" fidl_alignment_v2:"8"`
-	Flags  uint32                      `fidl_offset_v1:"0" fidl_offset_v2:"0"`
-	Object NodeWithCtxInterfaceRequest `fidl_offset_v1:"4" fidl_offset_v2:"4" fidl_handle_subtype:"4" fidl_bounds:"0"`
-}
-
-var _mfileWithCtxCloneRequest = _bindings.CreateLazyMarshaler(fileWithCtxCloneRequest{})
-
-func (msg *fileWithCtxCloneRequest) Marshaler() _bindings.Marshaler {
-	return _mfileWithCtxCloneRequest
-}
-
-type fileWithCtxCloseResponse struct {
-	_ struct{} `fidl:"s" fidl_size_v1:"8" fidl_alignment_v1:"8" fidl_size_v2:"8" fidl_alignment_v2:"8"`
-	S int32    `fidl_offset_v1:"0" fidl_offset_v2:"0"`
-}
-
-var _mfileWithCtxCloseResponse = _bindings.CreateLazyMarshaler(fileWithCtxCloseResponse{})
-
-func (msg *fileWithCtxCloseResponse) Marshaler() _bindings.Marshaler {
-	return _mfileWithCtxCloseResponse
-}
-
-type fileWithCtxDescribeResponse struct {
-	_    struct{} `fidl:"s" fidl_size_v1:"24" fidl_alignment_v1:"8" fidl_size_v2:"16" fidl_alignment_v2:"8"`
-	Info NodeInfo `fidl_offset_v1:"0" fidl_offset_v2:"0"`
-}
-
-var _mfileWithCtxDescribeResponse = _bindings.CreateLazyMarshaler(fileWithCtxDescribeResponse{})
-
-func (msg *fileWithCtxDescribeResponse) Marshaler() _bindings.Marshaler {
-	return _mfileWithCtxDescribeResponse
-}
-
-type fileWithCtxOnOpenResponse struct {
-	_    struct{}  `fidl:"s" fidl_size_v1:"32" fidl_alignment_v1:"8" fidl_size_v2:"24" fidl_alignment_v2:"8"`
-	S    int32     `fidl_offset_v1:"0" fidl_offset_v2:"0"`
-	Info *NodeInfo `fidl_offset_v1:"8" fidl_offset_v2:"8"`
-}
-
-var _mfileWithCtxOnOpenResponse = _bindings.CreateLazyMarshaler(fileWithCtxOnOpenResponse{})
-
-func (msg *fileWithCtxOnOpenResponse) Marshaler() _bindings.Marshaler {
-	return _mfileWithCtxOnOpenResponse
-}
-
-type fileWithCtxSyncResponse struct {
-	_ struct{} `fidl:"s" fidl_size_v1:"8" fidl_alignment_v1:"8" fidl_size_v2:"8" fidl_alignment_v2:"8"`
-	S int32    `fidl_offset_v1:"0" fidl_offset_v2:"0"`
-}
-
-var _mfileWithCtxSyncResponse = _bindings.CreateLazyMarshaler(fileWithCtxSyncResponse{})
-
-func (msg *fileWithCtxSyncResponse) Marshaler() _bindings.Marshaler {
-	return _mfileWithCtxSyncResponse
-}
-
-type fileWithCtxGetAttrResponse struct {
-	_          struct{}       `fidl:"s" fidl_size_v1:"64" fidl_alignment_v1:"8" fidl_size_v2:"64" fidl_alignment_v2:"8"`
-	S          int32          `fidl_offset_v1:"0" fidl_offset_v2:"0"`
-	Attributes NodeAttributes `fidl_offset_v1:"8" fidl_offset_v2:"8"`
-}
-
-var _mfileWithCtxGetAttrResponse = _bindings.CreateLazyMarshaler(fileWithCtxGetAttrResponse{})
-
-func (msg *fileWithCtxGetAttrResponse) Marshaler() _bindings.Marshaler {
-	return _mfileWithCtxGetAttrResponse
-}
-
-type fileWithCtxSetAttrRequest struct {
-	_          struct{}       `fidl:"s" fidl_size_v1:"64" fidl_alignment_v1:"8" fidl_size_v2:"64" fidl_alignment_v2:"8"`
-	Flags      uint32         `fidl_offset_v1:"0" fidl_offset_v2:"0"`
-	Attributes NodeAttributes `fidl_offset_v1:"8" fidl_offset_v2:"8"`
-}
-
-var _mfileWithCtxSetAttrRequest = _bindings.CreateLazyMarshaler(fileWithCtxSetAttrRequest{})
-
-func (msg *fileWithCtxSetAttrRequest) Marshaler() _bindings.Marshaler {
-	return _mfileWithCtxSetAttrRequest
-}
-
-type fileWithCtxSetAttrResponse struct {
-	_ struct{} `fidl:"s" fidl_size_v1:"8" fidl_alignment_v1:"8" fidl_size_v2:"8" fidl_alignment_v2:"8"`
-	S int32    `fidl_offset_v1:"0" fidl_offset_v2:"0"`
-}
-
-var _mfileWithCtxSetAttrResponse = _bindings.CreateLazyMarshaler(fileWithCtxSetAttrResponse{})
-
-func (msg *fileWithCtxSetAttrResponse) Marshaler() _bindings.Marshaler {
-	return _mfileWithCtxSetAttrResponse
-}
-
-type fileWithCtxNodeGetFlagsResponse struct {
-	_     struct{} `fidl:"s" fidl_size_v1:"8" fidl_alignment_v1:"8" fidl_size_v2:"8" fidl_alignment_v2:"8"`
-	S     int32    `fidl_offset_v1:"0" fidl_offset_v2:"0"`
-	Flags uint32   `fidl_offset_v1:"4" fidl_offset_v2:"4"`
-}
-
-var _mfileWithCtxNodeGetFlagsResponse = _bindings.CreateLazyMarshaler(fileWithCtxNodeGetFlagsResponse{})
-
-func (msg *fileWithCtxNodeGetFlagsResponse) Marshaler() _bindings.Marshaler {
-	return _mfileWithCtxNodeGetFlagsResponse
-}
-
-type fileWithCtxNodeSetFlagsRequest struct {
-	_     struct{} `fidl:"s" fidl_size_v1:"8" fidl_alignment_v1:"8" fidl_size_v2:"8" fidl_alignment_v2:"8"`
-	Flags uint32   `fidl_offset_v1:"0" fidl_offset_v2:"0"`
-}
-
-var _mfileWithCtxNodeSetFlagsRequest = _bindings.CreateLazyMarshaler(fileWithCtxNodeSetFlagsRequest{})
-
-func (msg *fileWithCtxNodeSetFlagsRequest) Marshaler() _bindings.Marshaler {
-	return _mfileWithCtxNodeSetFlagsRequest
-}
-
-type fileWithCtxNodeSetFlagsResponse struct {
-	_ struct{} `fidl:"s" fidl_size_v1:"8" fidl_alignment_v1:"8" fidl_size_v2:"8" fidl_alignment_v2:"8"`
-	S int32    `fidl_offset_v1:"0" fidl_offset_v2:"0"`
-}
-
-var _mfileWithCtxNodeSetFlagsResponse = _bindings.CreateLazyMarshaler(fileWithCtxNodeSetFlagsResponse{})
-
-func (msg *fileWithCtxNodeSetFlagsResponse) Marshaler() _bindings.Marshaler {
-	return _mfileWithCtxNodeSetFlagsResponse
-}
-
-type fileWithCtxAdvisoryLockRequest struct {
-	_       struct{}                       `fidl:"s" fidl_size_v1:"16" fidl_alignment_v1:"8" fidl_size_v2:"16" fidl_alignment_v2:"8"`
-	Request fuchsiaio2.AdvisoryLockRequest `fidl_offset_v1:"0" fidl_offset_v2:"0"`
-}
-
-var _mfileWithCtxAdvisoryLockRequest = _bindings.CreateLazyMarshaler(fileWithCtxAdvisoryLockRequest{})
-
-func (msg *fileWithCtxAdvisoryLockRequest) Marshaler() _bindings.Marshaler {
-	return _mfileWithCtxAdvisoryLockRequest
-}
-
-type fileWithCtxAdvisoryLockResponse struct {
-	_      struct{}                                     `fidl:"s" fidl_size_v1:"24" fidl_alignment_v1:"8" fidl_size_v2:"16" fidl_alignment_v2:"8"`
-	Result fuchsiaio2.AdvisoryLockingAdvisoryLockResult `fidl_offset_v1:"0" fidl_offset_v2:"0"`
-}
-
-var _mfileWithCtxAdvisoryLockResponse = _bindings.CreateLazyMarshaler(fileWithCtxAdvisoryLockResponse{})
-
-func (msg *fileWithCtxAdvisoryLockResponse) Marshaler() _bindings.Marshaler {
-	return _mfileWithCtxAdvisoryLockResponse
-}
-
-type fileWithCtxReadRequest struct {
-	_     struct{} `fidl:"s" fidl_size_v1:"8" fidl_alignment_v1:"8" fidl_size_v2:"8" fidl_alignment_v2:"8"`
-	Count uint64   `fidl_offset_v1:"0" fidl_offset_v2:"0"`
-}
-
-var _mfileWithCtxReadRequest = _bindings.CreateLazyMarshaler(fileWithCtxReadRequest{})
-
-func (msg *fileWithCtxReadRequest) Marshaler() _bindings.Marshaler {
-	return _mfileWithCtxReadRequest
-}
-
-type fileWithCtxReadResponse struct {
-	_    struct{} `fidl:"s" fidl_size_v1:"24" fidl_alignment_v1:"8" fidl_size_v2:"24" fidl_alignment_v2:"8"`
-	S    int32    `fidl_offset_v1:"0" fidl_offset_v2:"0"`
-	Data []uint8  `fidl_offset_v1:"8" fidl_offset_v2:"8" fidl_bounds:"8192"`
-}
-
-var _mfileWithCtxReadResponse = _bindings.CreateLazyMarshaler(fileWithCtxReadResponse{})
-
-func (msg *fileWithCtxReadResponse) Marshaler() _bindings.Marshaler {
-	return _mfileWithCtxReadResponse
-}
-
-type fileWithCtxReadAtRequest struct {
-	_      struct{} `fidl:"s" fidl_size_v1:"16" fidl_alignment_v1:"8" fidl_size_v2:"16" fidl_alignment_v2:"8"`
-	Count  uint64   `fidl_offset_v1:"0" fidl_offset_v2:"0"`
-	Offset uint64   `fidl_offset_v1:"8" fidl_offset_v2:"8"`
-}
-
-var _mfileWithCtxReadAtRequest = _bindings.CreateLazyMarshaler(fileWithCtxReadAtRequest{})
-
-func (msg *fileWithCtxReadAtRequest) Marshaler() _bindings.Marshaler {
-	return _mfileWithCtxReadAtRequest
-}
-
-type fileWithCtxReadAtResponse struct {
-	_    struct{} `fidl:"s" fidl_size_v1:"24" fidl_alignment_v1:"8" fidl_size_v2:"24" fidl_alignment_v2:"8"`
-	S    int32    `fidl_offset_v1:"0" fidl_offset_v2:"0"`
-	Data []uint8  `fidl_offset_v1:"8" fidl_offset_v2:"8" fidl_bounds:"8192"`
-}
-
-var _mfileWithCtxReadAtResponse = _bindings.CreateLazyMarshaler(fileWithCtxReadAtResponse{})
-
-func (msg *fileWithCtxReadAtResponse) Marshaler() _bindings.Marshaler {
-	return _mfileWithCtxReadAtResponse
-}
-
-type fileWithCtxWriteRequest struct {
-	_    struct{} `fidl:"s" fidl_size_v1:"16" fidl_alignment_v1:"8" fidl_size_v2:"16" fidl_alignment_v2:"8"`
-	Data []uint8  `fidl_offset_v1:"0" fidl_offset_v2:"0" fidl_bounds:"8192"`
-}
-
-var _mfileWithCtxWriteRequest = _bindings.CreateLazyMarshaler(fileWithCtxWriteRequest{})
-
-func (msg *fileWithCtxWriteRequest) Marshaler() _bindings.Marshaler {
-	return _mfileWithCtxWriteRequest
-}
-
-type fileWithCtxWriteResponse struct {
-	_      struct{} `fidl:"s" fidl_size_v1:"16" fidl_alignment_v1:"8" fidl_size_v2:"16" fidl_alignment_v2:"8"`
-	S      int32    `fidl_offset_v1:"0" fidl_offset_v2:"0"`
-	Actual uint64   `fidl_offset_v1:"8" fidl_offset_v2:"8"`
-}
-
-var _mfileWithCtxWriteResponse = _bindings.CreateLazyMarshaler(fileWithCtxWriteResponse{})
-
-func (msg *fileWithCtxWriteResponse) Marshaler() _bindings.Marshaler {
-	return _mfileWithCtxWriteResponse
-}
-
-type fileWithCtxWriteAtRequest struct {
-	_      struct{} `fidl:"s" fidl_size_v1:"24" fidl_alignment_v1:"8" fidl_size_v2:"24" fidl_alignment_v2:"8"`
-	Data   []uint8  `fidl_offset_v1:"0" fidl_offset_v2:"0" fidl_bounds:"8192"`
-	Offset uint64   `fidl_offset_v1:"16" fidl_offset_v2:"16"`
-}
-
-var _mfileWithCtxWriteAtRequest = _bindings.CreateLazyMarshaler(fileWithCtxWriteAtRequest{})
-
-func (msg *fileWithCtxWriteAtRequest) Marshaler() _bindings.Marshaler {
-	return _mfileWithCtxWriteAtRequest
-}
-
-type fileWithCtxWriteAtResponse struct {
-	_      struct{} `fidl:"s" fidl_size_v1:"16" fidl_alignment_v1:"8" fidl_size_v2:"16" fidl_alignment_v2:"8"`
-	S      int32    `fidl_offset_v1:"0" fidl_offset_v2:"0"`
-	Actual uint64   `fidl_offset_v1:"8" fidl_offset_v2:"8"`
-}
-
-var _mfileWithCtxWriteAtResponse = _bindings.CreateLazyMarshaler(fileWithCtxWriteAtResponse{})
-
-func (msg *fileWithCtxWriteAtResponse) Marshaler() _bindings.Marshaler {
-	return _mfileWithCtxWriteAtResponse
-}
-
-type fileWithCtxSeekRequest struct {
-	_      struct{}   `fidl:"s" fidl_size_v1:"16" fidl_alignment_v1:"8" fidl_size_v2:"16" fidl_alignment_v2:"8"`
-	Offset int64      `fidl_offset_v1:"0" fidl_offset_v2:"0"`
-	Start  SeekOrigin `fidl_offset_v1:"8" fidl_offset_v2:"8"`
-}
-
-var _mfileWithCtxSeekRequest = _bindings.CreateLazyMarshaler(fileWithCtxSeekRequest{})
-
-func (msg *fileWithCtxSeekRequest) Marshaler() _bindings.Marshaler {
-	return _mfileWithCtxSeekRequest
-}
-
-type fileWithCtxSeekResponse struct {
-	_      struct{} `fidl:"s" fidl_size_v1:"16" fidl_alignment_v1:"8" fidl_size_v2:"16" fidl_alignment_v2:"8"`
-	S      int32    `fidl_offset_v1:"0" fidl_offset_v2:"0"`
-	Offset uint64   `fidl_offset_v1:"8" fidl_offset_v2:"8"`
-}
-
-var _mfileWithCtxSeekResponse = _bindings.CreateLazyMarshaler(fileWithCtxSeekResponse{})
-
-func (msg *fileWithCtxSeekResponse) Marshaler() _bindings.Marshaler {
-	return _mfileWithCtxSeekResponse
-}
-
-type fileWithCtxTruncateRequest struct {
-	_      struct{} `fidl:"s" fidl_size_v1:"8" fidl_alignment_v1:"8" fidl_size_v2:"8" fidl_alignment_v2:"8"`
-	Length uint64   `fidl_offset_v1:"0" fidl_offset_v2:"0"`
-}
-
-var _mfileWithCtxTruncateRequest = _bindings.CreateLazyMarshaler(fileWithCtxTruncateRequest{})
-
-func (msg *fileWithCtxTruncateRequest) Marshaler() _bindings.Marshaler {
-	return _mfileWithCtxTruncateRequest
-}
-
-type fileWithCtxTruncateResponse struct {
-	_ struct{} `fidl:"s" fidl_size_v1:"8" fidl_alignment_v1:"8" fidl_size_v2:"8" fidl_alignment_v2:"8"`
-	S int32    `fidl_offset_v1:"0" fidl_offset_v2:"0"`
-}
-
-var _mfileWithCtxTruncateResponse = _bindings.CreateLazyMarshaler(fileWithCtxTruncateResponse{})
-
-func (msg *fileWithCtxTruncateResponse) Marshaler() _bindings.Marshaler {
-	return _mfileWithCtxTruncateResponse
-}
-
-type fileWithCtxGetFlagsResponse struct {
-	_     struct{} `fidl:"s" fidl_size_v1:"8" fidl_alignment_v1:"8" fidl_size_v2:"8" fidl_alignment_v2:"8"`
-	S     int32    `fidl_offset_v1:"0" fidl_offset_v2:"0"`
-	Flags uint32   `fidl_offset_v1:"4" fidl_offset_v2:"4"`
-}
-
-var _mfileWithCtxGetFlagsResponse = _bindings.CreateLazyMarshaler(fileWithCtxGetFlagsResponse{})
-
-func (msg *fileWithCtxGetFlagsResponse) Marshaler() _bindings.Marshaler {
-	return _mfileWithCtxGetFlagsResponse
-}
-
-type fileWithCtxSetFlagsRequest struct {
-	_     struct{} `fidl:"s" fidl_size_v1:"8" fidl_alignment_v1:"8" fidl_size_v2:"8" fidl_alignment_v2:"8"`
-	Flags uint32   `fidl_offset_v1:"0" fidl_offset_v2:"0"`
-}
-
-var _mfileWithCtxSetFlagsRequest = _bindings.CreateLazyMarshaler(fileWithCtxSetFlagsRequest{})
-
-func (msg *fileWithCtxSetFlagsRequest) Marshaler() _bindings.Marshaler {
-	return _mfileWithCtxSetFlagsRequest
-}
-
-type fileWithCtxSetFlagsResponse struct {
-	_ struct{} `fidl:"s" fidl_size_v1:"8" fidl_alignment_v1:"8" fidl_size_v2:"8" fidl_alignment_v2:"8"`
-	S int32    `fidl_offset_v1:"0" fidl_offset_v2:"0"`
-}
-
-var _mfileWithCtxSetFlagsResponse = _bindings.CreateLazyMarshaler(fileWithCtxSetFlagsResponse{})
-
-func (msg *fileWithCtxSetFlagsResponse) Marshaler() _bindings.Marshaler {
-	return _mfileWithCtxSetFlagsResponse
-}
-
-type fileWithCtxGetBufferRequest struct {
-	_     struct{} `fidl:"s" fidl_size_v1:"8" fidl_alignment_v1:"8" fidl_size_v2:"8" fidl_alignment_v2:"8"`
-	Flags uint32   `fidl_offset_v1:"0" fidl_offset_v2:"0"`
-}
-
-var _mfileWithCtxGetBufferRequest = _bindings.CreateLazyMarshaler(fileWithCtxGetBufferRequest{})
-
-func (msg *fileWithCtxGetBufferRequest) Marshaler() _bindings.Marshaler {
-	return _mfileWithCtxGetBufferRequest
-}
-
-type fileWithCtxGetBufferResponse struct {
-	_      struct{}           `fidl:"s" fidl_size_v1:"16" fidl_alignment_v1:"8" fidl_size_v2:"16" fidl_alignment_v2:"8"`
-	S      int32              `fidl_offset_v1:"0" fidl_offset_v2:"0"`
-	Buffer *fuchsiamem.Buffer `fidl_offset_v1:"8" fidl_offset_v2:"8"`
-}
-
-var _mfileWithCtxGetBufferResponse = _bindings.CreateLazyMarshaler(fileWithCtxGetBufferResponse{})
-
-func (msg *fileWithCtxGetBufferResponse) Marshaler() _bindings.Marshaler {
-	return _mfileWithCtxGetBufferResponse
-}
-
 type directoryWatcherWithCtxOnEventRequest struct {
 	_      struct{} `fidl:"s" fidl_size_v1:"16" fidl_alignment_v1:"8" fidl_size_v2:"16" fidl_alignment_v2:"8"`
 	Events []uint8  `fidl_offset_v1:"0" fidl_offset_v2:"0" fidl_bounds:"8192"`
@@ -968,6 +1216,18 @@ func (msg *directoryWithCtxCloneRequest) Marshaler() _bindings.Marshaler {
 	return _mdirectoryWithCtxCloneRequest
 }
 
+type directoryWithCtxReopenRequest struct {
+	_             struct{}          `fidl:"s" fidl_size_v1:"24" fidl_alignment_v1:"8" fidl_size_v2:"24" fidl_alignment_v2:"8"`
+	Options       ConnectionOptions `fidl_offset_v1:"0" fidl_offset_v2:"0"`
+	ObjectRequest _zx.Channel       `fidl_offset_v1:"16" fidl_offset_v2:"16" fidl_handle_subtype:"4" fidl_handle_rights:"2147483648" fidl_bounds:"0"`
+}
+
+var _mdirectoryWithCtxReopenRequest = _bindings.CreateLazyMarshaler(directoryWithCtxReopenRequest{})
+
+func (msg *directoryWithCtxReopenRequest) Marshaler() _bindings.Marshaler {
+	return _mdirectoryWithCtxReopenRequest
+}
+
 type directoryWithCtxCloseResponse struct {
 	_ struct{} `fidl:"s" fidl_size_v1:"8" fidl_alignment_v1:"8" fidl_size_v2:"8" fidl_alignment_v2:"8"`
 	S int32    `fidl_offset_v1:"0" fidl_offset_v2:"0"`
@@ -979,6 +1239,17 @@ func (msg *directoryWithCtxCloseResponse) Marshaler() _bindings.Marshaler {
 	return _mdirectoryWithCtxCloseResponse
 }
 
+type directoryWithCtxClose2Response struct {
+	_      struct{}         `fidl:"s" fidl_size_v1:"24" fidl_alignment_v1:"8" fidl_size_v2:"16" fidl_alignment_v2:"8"`
+	Result NodeClose2Result `fidl_offset_v1:"0" fidl_offset_v2:"0"`
+}
+
+var _mdirectoryWithCtxClose2Response = _bindings.CreateLazyMarshaler(directoryWithCtxClose2Response{})
+
+func (msg *directoryWithCtxClose2Response) Marshaler() _bindings.Marshaler {
+	return _mdirectoryWithCtxClose2Response
+}
+
 type directoryWithCtxDescribeResponse struct {
 	_    struct{} `fidl:"s" fidl_size_v1:"24" fidl_alignment_v1:"8" fidl_size_v2:"16" fidl_alignment_v2:"8"`
 	Info NodeInfo `fidl_offset_v1:"0" fidl_offset_v2:"0"`
@@ -988,6 +1259,28 @@ var _mdirectoryWithCtxDescribeResponse = _bindings.CreateLazyMarshaler(directory
 
 func (msg *directoryWithCtxDescribeResponse) Marshaler() _bindings.Marshaler {
 	return _mdirectoryWithCtxDescribeResponse
+}
+
+type directoryWithCtxDescribe2Request struct {
+	_     struct{}            `fidl:"s" fidl_size_v1:"8" fidl_alignment_v1:"8" fidl_size_v2:"8" fidl_alignment_v2:"8"`
+	Query ConnectionInfoQuery `fidl_offset_v1:"0" fidl_offset_v2:"0"`
+}
+
+var _mdirectoryWithCtxDescribe2Request = _bindings.CreateLazyMarshaler(directoryWithCtxDescribe2Request{})
+
+func (msg *directoryWithCtxDescribe2Request) Marshaler() _bindings.Marshaler {
+	return _mdirectoryWithCtxDescribe2Request
+}
+
+type directoryWithCtxDescribe2Response struct {
+	_    struct{}       `fidl:"s" fidl_size_v1:"16" fidl_alignment_v1:"8" fidl_size_v2:"16" fidl_alignment_v2:"8"`
+	Info ConnectionInfo `fidl_offset_v1:"0" fidl_offset_v2:"0"`
+}
+
+var _mdirectoryWithCtxDescribe2Response = _bindings.CreateLazyMarshaler(directoryWithCtxDescribe2Response{})
+
+func (msg *directoryWithCtxDescribe2Response) Marshaler() _bindings.Marshaler {
+	return _mdirectoryWithCtxDescribe2Response
 }
 
 type directoryWithCtxOnOpenResponse struct {
@@ -1002,6 +1295,17 @@ func (msg *directoryWithCtxOnOpenResponse) Marshaler() _bindings.Marshaler {
 	return _mdirectoryWithCtxOnOpenResponse
 }
 
+type directoryWithCtxOnConnectionInfoResponse struct {
+	_    struct{}       `fidl:"s" fidl_size_v1:"16" fidl_alignment_v1:"8" fidl_size_v2:"16" fidl_alignment_v2:"8"`
+	Info ConnectionInfo `fidl_offset_v1:"0" fidl_offset_v2:"0"`
+}
+
+var _mdirectoryWithCtxOnConnectionInfoResponse = _bindings.CreateLazyMarshaler(directoryWithCtxOnConnectionInfoResponse{})
+
+func (msg *directoryWithCtxOnConnectionInfoResponse) Marshaler() _bindings.Marshaler {
+	return _mdirectoryWithCtxOnConnectionInfoResponse
+}
+
 type directoryWithCtxSyncResponse struct {
 	_ struct{} `fidl:"s" fidl_size_v1:"8" fidl_alignment_v1:"8" fidl_size_v2:"8" fidl_alignment_v2:"8"`
 	S int32    `fidl_offset_v1:"0" fidl_offset_v2:"0"`
@@ -1011,6 +1315,17 @@ var _mdirectoryWithCtxSyncResponse = _bindings.CreateLazyMarshaler(directoryWith
 
 func (msg *directoryWithCtxSyncResponse) Marshaler() _bindings.Marshaler {
 	return _mdirectoryWithCtxSyncResponse
+}
+
+type directoryWithCtxSync2Response struct {
+	_      struct{}        `fidl:"s" fidl_size_v1:"24" fidl_alignment_v1:"8" fidl_size_v2:"16" fidl_alignment_v2:"8"`
+	Result NodeSync2Result `fidl_offset_v1:"0" fidl_offset_v2:"0"`
+}
+
+var _mdirectoryWithCtxSync2Response = _bindings.CreateLazyMarshaler(directoryWithCtxSync2Response{})
+
+func (msg *directoryWithCtxSync2Response) Marshaler() _bindings.Marshaler {
+	return _mdirectoryWithCtxSync2Response
 }
 
 type directoryWithCtxGetAttrResponse struct {
@@ -1023,6 +1338,28 @@ var _mdirectoryWithCtxGetAttrResponse = _bindings.CreateLazyMarshaler(directoryW
 
 func (msg *directoryWithCtxGetAttrResponse) Marshaler() _bindings.Marshaler {
 	return _mdirectoryWithCtxGetAttrResponse
+}
+
+type directoryWithCtxGetAttributesRequest struct {
+	_     struct{}            `fidl:"s" fidl_size_v1:"8" fidl_alignment_v1:"8" fidl_size_v2:"8" fidl_alignment_v2:"8"`
+	Query NodeAttributesQuery `fidl_offset_v1:"0" fidl_offset_v2:"0"`
+}
+
+var _mdirectoryWithCtxGetAttributesRequest = _bindings.CreateLazyMarshaler(directoryWithCtxGetAttributesRequest{})
+
+func (msg *directoryWithCtxGetAttributesRequest) Marshaler() _bindings.Marshaler {
+	return _mdirectoryWithCtxGetAttributesRequest
+}
+
+type directoryWithCtxGetAttributesResponse struct {
+	_      struct{}                `fidl:"s" fidl_size_v1:"24" fidl_alignment_v1:"8" fidl_size_v2:"16" fidl_alignment_v2:"8"`
+	Result NodeGetAttributesResult `fidl_offset_v1:"0" fidl_offset_v2:"0"`
+}
+
+var _mdirectoryWithCtxGetAttributesResponse = _bindings.CreateLazyMarshaler(directoryWithCtxGetAttributesResponse{})
+
+func (msg *directoryWithCtxGetAttributesResponse) Marshaler() _bindings.Marshaler {
+	return _mdirectoryWithCtxGetAttributesResponse
 }
 
 type directoryWithCtxSetAttrRequest struct {
@@ -1046,6 +1383,28 @@ var _mdirectoryWithCtxSetAttrResponse = _bindings.CreateLazyMarshaler(directoryW
 
 func (msg *directoryWithCtxSetAttrResponse) Marshaler() _bindings.Marshaler {
 	return _mdirectoryWithCtxSetAttrResponse
+}
+
+type directoryWithCtxUpdateAttributesRequest struct {
+	_          struct{}        `fidl:"s" fidl_size_v1:"16" fidl_alignment_v1:"8" fidl_size_v2:"16" fidl_alignment_v2:"8"`
+	Attributes NodeAttributes2 `fidl_offset_v1:"0" fidl_offset_v2:"0"`
+}
+
+var _mdirectoryWithCtxUpdateAttributesRequest = _bindings.CreateLazyMarshaler(directoryWithCtxUpdateAttributesRequest{})
+
+func (msg *directoryWithCtxUpdateAttributesRequest) Marshaler() _bindings.Marshaler {
+	return _mdirectoryWithCtxUpdateAttributesRequest
+}
+
+type directoryWithCtxUpdateAttributesResponse struct {
+	_      struct{}                   `fidl:"s" fidl_size_v1:"24" fidl_alignment_v1:"8" fidl_size_v2:"16" fidl_alignment_v2:"8"`
+	Result NodeUpdateAttributesResult `fidl_offset_v1:"0" fidl_offset_v2:"0"`
+}
+
+var _mdirectoryWithCtxUpdateAttributesResponse = _bindings.CreateLazyMarshaler(directoryWithCtxUpdateAttributesResponse{})
+
+func (msg *directoryWithCtxUpdateAttributesResponse) Marshaler() _bindings.Marshaler {
+	return _mdirectoryWithCtxUpdateAttributesResponse
 }
 
 type directoryWithCtxNodeGetFlagsResponse struct {
@@ -1116,6 +1475,20 @@ var _mdirectoryWithCtxOpenRequest = _bindings.CreateLazyMarshaler(directoryWithC
 
 func (msg *directoryWithCtxOpenRequest) Marshaler() _bindings.Marshaler {
 	return _mdirectoryWithCtxOpenRequest
+}
+
+type directoryWithCtxOpen2Request struct {
+	_             struct{}          `fidl:"s" fidl_size_v1:"48" fidl_alignment_v1:"8" fidl_size_v2:"48" fidl_alignment_v2:"8"`
+	Path          string            `fidl_offset_v1:"0" fidl_offset_v2:"0" fidl_bounds:"4095"`
+	Mode          OpenMode          `fidl_offset_v1:"16" fidl_offset_v2:"16"`
+	Options       ConnectionOptions `fidl_offset_v1:"24" fidl_offset_v2:"24"`
+	ObjectRequest _zx.Channel       `fidl_offset_v1:"40" fidl_offset_v2:"40" fidl_handle_subtype:"4" fidl_handle_rights:"2147483648" fidl_bounds:"0"`
+}
+
+var _mdirectoryWithCtxOpen2Request = _bindings.CreateLazyMarshaler(directoryWithCtxOpen2Request{})
+
+func (msg *directoryWithCtxOpen2Request) Marshaler() _bindings.Marshaler {
+	return _mdirectoryWithCtxOpen2Request
 }
 
 type directoryWithCtxAddInotifyFilterRequest struct {
@@ -1201,30 +1574,6 @@ func (msg *directoryWithCtxGetTokenResponse) Marshaler() _bindings.Marshaler {
 	return _mdirectoryWithCtxGetTokenResponse
 }
 
-type directoryWithCtxRenameRequest struct {
-	_              struct{}   `fidl:"s" fidl_size_v1:"40" fidl_alignment_v1:"8" fidl_size_v2:"40" fidl_alignment_v2:"8"`
-	Src            string     `fidl_offset_v1:"0" fidl_offset_v2:"0" fidl_bounds:"4096"`
-	DstParentToken _zx.Handle `fidl_offset_v1:"16" fidl_offset_v2:"16" fidl_handle_subtype:"0" fidl_handle_rights:"2147483648" fidl_bounds:"0"`
-	Dst            string     `fidl_offset_v1:"24" fidl_offset_v2:"24" fidl_bounds:"4096"`
-}
-
-var _mdirectoryWithCtxRenameRequest = _bindings.CreateLazyMarshaler(directoryWithCtxRenameRequest{})
-
-func (msg *directoryWithCtxRenameRequest) Marshaler() _bindings.Marshaler {
-	return _mdirectoryWithCtxRenameRequest
-}
-
-type directoryWithCtxRenameResponse struct {
-	_ struct{} `fidl:"s" fidl_size_v1:"8" fidl_alignment_v1:"8" fidl_size_v2:"8" fidl_alignment_v2:"8"`
-	S int32    `fidl_offset_v1:"0" fidl_offset_v2:"0"`
-}
-
-var _mdirectoryWithCtxRenameResponse = _bindings.CreateLazyMarshaler(directoryWithCtxRenameResponse{})
-
-func (msg *directoryWithCtxRenameResponse) Marshaler() _bindings.Marshaler {
-	return _mdirectoryWithCtxRenameResponse
-}
-
 type directoryWithCtxRename2Request struct {
 	_              struct{}  `fidl:"s" fidl_size_v1:"40" fidl_alignment_v1:"8" fidl_size_v2:"40" fidl_alignment_v2:"8"`
 	Src            string    `fidl_offset_v1:"0" fidl_offset_v2:"0" fidl_bounds:"255"`
@@ -1251,9 +1600,9 @@ func (msg *directoryWithCtxRename2Response) Marshaler() _bindings.Marshaler {
 
 type directoryWithCtxLinkRequest struct {
 	_              struct{}   `fidl:"s" fidl_size_v1:"40" fidl_alignment_v1:"8" fidl_size_v2:"40" fidl_alignment_v2:"8"`
-	Src            string     `fidl_offset_v1:"0" fidl_offset_v2:"0" fidl_bounds:"4096"`
+	Src            string     `fidl_offset_v1:"0" fidl_offset_v2:"0" fidl_bounds:"255"`
 	DstParentToken _zx.Handle `fidl_offset_v1:"16" fidl_offset_v2:"16" fidl_handle_subtype:"0" fidl_handle_rights:"2147483648" fidl_bounds:"0"`
-	Dst            string     `fidl_offset_v1:"24" fidl_offset_v2:"24" fidl_bounds:"4096"`
+	Dst            string     `fidl_offset_v1:"24" fidl_offset_v2:"24" fidl_bounds:"255"`
 }
 
 var _mdirectoryWithCtxLinkRequest = _bindings.CreateLazyMarshaler(directoryWithCtxLinkRequest{})
@@ -1297,438 +1646,1098 @@ func (msg *directoryWithCtxWatchResponse) Marshaler() _bindings.Marshaler {
 	return _mdirectoryWithCtxWatchResponse
 }
 
-type directoryAdminWithCtxCloneRequest struct {
+type fileWithCtxCloneRequest struct {
 	_      struct{}                    `fidl:"s" fidl_size_v1:"8" fidl_alignment_v1:"8" fidl_size_v2:"8" fidl_alignment_v2:"8"`
 	Flags  uint32                      `fidl_offset_v1:"0" fidl_offset_v2:"0"`
 	Object NodeWithCtxInterfaceRequest `fidl_offset_v1:"4" fidl_offset_v2:"4" fidl_handle_subtype:"4" fidl_bounds:"0"`
 }
 
-var _mdirectoryAdminWithCtxCloneRequest = _bindings.CreateLazyMarshaler(directoryAdminWithCtxCloneRequest{})
+var _mfileWithCtxCloneRequest = _bindings.CreateLazyMarshaler(fileWithCtxCloneRequest{})
 
-func (msg *directoryAdminWithCtxCloneRequest) Marshaler() _bindings.Marshaler {
-	return _mdirectoryAdminWithCtxCloneRequest
+func (msg *fileWithCtxCloneRequest) Marshaler() _bindings.Marshaler {
+	return _mfileWithCtxCloneRequest
 }
 
-type directoryAdminWithCtxCloseResponse struct {
+type fileWithCtxReopenRequest struct {
+	_             struct{}          `fidl:"s" fidl_size_v1:"24" fidl_alignment_v1:"8" fidl_size_v2:"24" fidl_alignment_v2:"8"`
+	Options       ConnectionOptions `fidl_offset_v1:"0" fidl_offset_v2:"0"`
+	ObjectRequest _zx.Channel       `fidl_offset_v1:"16" fidl_offset_v2:"16" fidl_handle_subtype:"4" fidl_handle_rights:"2147483648" fidl_bounds:"0"`
+}
+
+var _mfileWithCtxReopenRequest = _bindings.CreateLazyMarshaler(fileWithCtxReopenRequest{})
+
+func (msg *fileWithCtxReopenRequest) Marshaler() _bindings.Marshaler {
+	return _mfileWithCtxReopenRequest
+}
+
+type fileWithCtxCloseResponse struct {
 	_ struct{} `fidl:"s" fidl_size_v1:"8" fidl_alignment_v1:"8" fidl_size_v2:"8" fidl_alignment_v2:"8"`
 	S int32    `fidl_offset_v1:"0" fidl_offset_v2:"0"`
 }
 
-var _mdirectoryAdminWithCtxCloseResponse = _bindings.CreateLazyMarshaler(directoryAdminWithCtxCloseResponse{})
+var _mfileWithCtxCloseResponse = _bindings.CreateLazyMarshaler(fileWithCtxCloseResponse{})
 
-func (msg *directoryAdminWithCtxCloseResponse) Marshaler() _bindings.Marshaler {
-	return _mdirectoryAdminWithCtxCloseResponse
+func (msg *fileWithCtxCloseResponse) Marshaler() _bindings.Marshaler {
+	return _mfileWithCtxCloseResponse
 }
 
-type directoryAdminWithCtxDescribeResponse struct {
+type fileWithCtxClose2Response struct {
+	_      struct{}         `fidl:"s" fidl_size_v1:"24" fidl_alignment_v1:"8" fidl_size_v2:"16" fidl_alignment_v2:"8"`
+	Result NodeClose2Result `fidl_offset_v1:"0" fidl_offset_v2:"0"`
+}
+
+var _mfileWithCtxClose2Response = _bindings.CreateLazyMarshaler(fileWithCtxClose2Response{})
+
+func (msg *fileWithCtxClose2Response) Marshaler() _bindings.Marshaler {
+	return _mfileWithCtxClose2Response
+}
+
+type fileWithCtxDescribeResponse struct {
 	_    struct{} `fidl:"s" fidl_size_v1:"24" fidl_alignment_v1:"8" fidl_size_v2:"16" fidl_alignment_v2:"8"`
 	Info NodeInfo `fidl_offset_v1:"0" fidl_offset_v2:"0"`
 }
 
-var _mdirectoryAdminWithCtxDescribeResponse = _bindings.CreateLazyMarshaler(directoryAdminWithCtxDescribeResponse{})
+var _mfileWithCtxDescribeResponse = _bindings.CreateLazyMarshaler(fileWithCtxDescribeResponse{})
 
-func (msg *directoryAdminWithCtxDescribeResponse) Marshaler() _bindings.Marshaler {
-	return _mdirectoryAdminWithCtxDescribeResponse
+func (msg *fileWithCtxDescribeResponse) Marshaler() _bindings.Marshaler {
+	return _mfileWithCtxDescribeResponse
 }
 
-type directoryAdminWithCtxOnOpenResponse struct {
+type fileWithCtxDescribe2Request struct {
+	_     struct{}            `fidl:"s" fidl_size_v1:"8" fidl_alignment_v1:"8" fidl_size_v2:"8" fidl_alignment_v2:"8"`
+	Query ConnectionInfoQuery `fidl_offset_v1:"0" fidl_offset_v2:"0"`
+}
+
+var _mfileWithCtxDescribe2Request = _bindings.CreateLazyMarshaler(fileWithCtxDescribe2Request{})
+
+func (msg *fileWithCtxDescribe2Request) Marshaler() _bindings.Marshaler {
+	return _mfileWithCtxDescribe2Request
+}
+
+type fileWithCtxDescribe2Response struct {
+	_    struct{}       `fidl:"s" fidl_size_v1:"16" fidl_alignment_v1:"8" fidl_size_v2:"16" fidl_alignment_v2:"8"`
+	Info ConnectionInfo `fidl_offset_v1:"0" fidl_offset_v2:"0"`
+}
+
+var _mfileWithCtxDescribe2Response = _bindings.CreateLazyMarshaler(fileWithCtxDescribe2Response{})
+
+func (msg *fileWithCtxDescribe2Response) Marshaler() _bindings.Marshaler {
+	return _mfileWithCtxDescribe2Response
+}
+
+type fileWithCtxOnOpenResponse struct {
 	_    struct{}  `fidl:"s" fidl_size_v1:"32" fidl_alignment_v1:"8" fidl_size_v2:"24" fidl_alignment_v2:"8"`
 	S    int32     `fidl_offset_v1:"0" fidl_offset_v2:"0"`
 	Info *NodeInfo `fidl_offset_v1:"8" fidl_offset_v2:"8"`
 }
 
-var _mdirectoryAdminWithCtxOnOpenResponse = _bindings.CreateLazyMarshaler(directoryAdminWithCtxOnOpenResponse{})
+var _mfileWithCtxOnOpenResponse = _bindings.CreateLazyMarshaler(fileWithCtxOnOpenResponse{})
 
-func (msg *directoryAdminWithCtxOnOpenResponse) Marshaler() _bindings.Marshaler {
-	return _mdirectoryAdminWithCtxOnOpenResponse
+func (msg *fileWithCtxOnOpenResponse) Marshaler() _bindings.Marshaler {
+	return _mfileWithCtxOnOpenResponse
 }
 
-type directoryAdminWithCtxSyncResponse struct {
+type fileWithCtxOnConnectionInfoResponse struct {
+	_    struct{}       `fidl:"s" fidl_size_v1:"16" fidl_alignment_v1:"8" fidl_size_v2:"16" fidl_alignment_v2:"8"`
+	Info ConnectionInfo `fidl_offset_v1:"0" fidl_offset_v2:"0"`
+}
+
+var _mfileWithCtxOnConnectionInfoResponse = _bindings.CreateLazyMarshaler(fileWithCtxOnConnectionInfoResponse{})
+
+func (msg *fileWithCtxOnConnectionInfoResponse) Marshaler() _bindings.Marshaler {
+	return _mfileWithCtxOnConnectionInfoResponse
+}
+
+type fileWithCtxSyncResponse struct {
 	_ struct{} `fidl:"s" fidl_size_v1:"8" fidl_alignment_v1:"8" fidl_size_v2:"8" fidl_alignment_v2:"8"`
 	S int32    `fidl_offset_v1:"0" fidl_offset_v2:"0"`
 }
 
-var _mdirectoryAdminWithCtxSyncResponse = _bindings.CreateLazyMarshaler(directoryAdminWithCtxSyncResponse{})
+var _mfileWithCtxSyncResponse = _bindings.CreateLazyMarshaler(fileWithCtxSyncResponse{})
 
-func (msg *directoryAdminWithCtxSyncResponse) Marshaler() _bindings.Marshaler {
-	return _mdirectoryAdminWithCtxSyncResponse
+func (msg *fileWithCtxSyncResponse) Marshaler() _bindings.Marshaler {
+	return _mfileWithCtxSyncResponse
 }
 
-type directoryAdminWithCtxGetAttrResponse struct {
+type fileWithCtxSync2Response struct {
+	_      struct{}        `fidl:"s" fidl_size_v1:"24" fidl_alignment_v1:"8" fidl_size_v2:"16" fidl_alignment_v2:"8"`
+	Result NodeSync2Result `fidl_offset_v1:"0" fidl_offset_v2:"0"`
+}
+
+var _mfileWithCtxSync2Response = _bindings.CreateLazyMarshaler(fileWithCtxSync2Response{})
+
+func (msg *fileWithCtxSync2Response) Marshaler() _bindings.Marshaler {
+	return _mfileWithCtxSync2Response
+}
+
+type fileWithCtxGetAttrResponse struct {
 	_          struct{}       `fidl:"s" fidl_size_v1:"64" fidl_alignment_v1:"8" fidl_size_v2:"64" fidl_alignment_v2:"8"`
 	S          int32          `fidl_offset_v1:"0" fidl_offset_v2:"0"`
 	Attributes NodeAttributes `fidl_offset_v1:"8" fidl_offset_v2:"8"`
 }
 
-var _mdirectoryAdminWithCtxGetAttrResponse = _bindings.CreateLazyMarshaler(directoryAdminWithCtxGetAttrResponse{})
+var _mfileWithCtxGetAttrResponse = _bindings.CreateLazyMarshaler(fileWithCtxGetAttrResponse{})
 
-func (msg *directoryAdminWithCtxGetAttrResponse) Marshaler() _bindings.Marshaler {
-	return _mdirectoryAdminWithCtxGetAttrResponse
+func (msg *fileWithCtxGetAttrResponse) Marshaler() _bindings.Marshaler {
+	return _mfileWithCtxGetAttrResponse
 }
 
-type directoryAdminWithCtxSetAttrRequest struct {
+type fileWithCtxGetAttributesRequest struct {
+	_     struct{}            `fidl:"s" fidl_size_v1:"8" fidl_alignment_v1:"8" fidl_size_v2:"8" fidl_alignment_v2:"8"`
+	Query NodeAttributesQuery `fidl_offset_v1:"0" fidl_offset_v2:"0"`
+}
+
+var _mfileWithCtxGetAttributesRequest = _bindings.CreateLazyMarshaler(fileWithCtxGetAttributesRequest{})
+
+func (msg *fileWithCtxGetAttributesRequest) Marshaler() _bindings.Marshaler {
+	return _mfileWithCtxGetAttributesRequest
+}
+
+type fileWithCtxGetAttributesResponse struct {
+	_      struct{}                `fidl:"s" fidl_size_v1:"24" fidl_alignment_v1:"8" fidl_size_v2:"16" fidl_alignment_v2:"8"`
+	Result NodeGetAttributesResult `fidl_offset_v1:"0" fidl_offset_v2:"0"`
+}
+
+var _mfileWithCtxGetAttributesResponse = _bindings.CreateLazyMarshaler(fileWithCtxGetAttributesResponse{})
+
+func (msg *fileWithCtxGetAttributesResponse) Marshaler() _bindings.Marshaler {
+	return _mfileWithCtxGetAttributesResponse
+}
+
+type fileWithCtxSetAttrRequest struct {
 	_          struct{}       `fidl:"s" fidl_size_v1:"64" fidl_alignment_v1:"8" fidl_size_v2:"64" fidl_alignment_v2:"8"`
 	Flags      uint32         `fidl_offset_v1:"0" fidl_offset_v2:"0"`
 	Attributes NodeAttributes `fidl_offset_v1:"8" fidl_offset_v2:"8"`
 }
 
-var _mdirectoryAdminWithCtxSetAttrRequest = _bindings.CreateLazyMarshaler(directoryAdminWithCtxSetAttrRequest{})
+var _mfileWithCtxSetAttrRequest = _bindings.CreateLazyMarshaler(fileWithCtxSetAttrRequest{})
 
-func (msg *directoryAdminWithCtxSetAttrRequest) Marshaler() _bindings.Marshaler {
-	return _mdirectoryAdminWithCtxSetAttrRequest
+func (msg *fileWithCtxSetAttrRequest) Marshaler() _bindings.Marshaler {
+	return _mfileWithCtxSetAttrRequest
 }
 
-type directoryAdminWithCtxSetAttrResponse struct {
+type fileWithCtxSetAttrResponse struct {
 	_ struct{} `fidl:"s" fidl_size_v1:"8" fidl_alignment_v1:"8" fidl_size_v2:"8" fidl_alignment_v2:"8"`
 	S int32    `fidl_offset_v1:"0" fidl_offset_v2:"0"`
 }
 
-var _mdirectoryAdminWithCtxSetAttrResponse = _bindings.CreateLazyMarshaler(directoryAdminWithCtxSetAttrResponse{})
+var _mfileWithCtxSetAttrResponse = _bindings.CreateLazyMarshaler(fileWithCtxSetAttrResponse{})
 
-func (msg *directoryAdminWithCtxSetAttrResponse) Marshaler() _bindings.Marshaler {
-	return _mdirectoryAdminWithCtxSetAttrResponse
+func (msg *fileWithCtxSetAttrResponse) Marshaler() _bindings.Marshaler {
+	return _mfileWithCtxSetAttrResponse
 }
 
-type directoryAdminWithCtxNodeGetFlagsResponse struct {
+type fileWithCtxUpdateAttributesRequest struct {
+	_          struct{}        `fidl:"s" fidl_size_v1:"16" fidl_alignment_v1:"8" fidl_size_v2:"16" fidl_alignment_v2:"8"`
+	Attributes NodeAttributes2 `fidl_offset_v1:"0" fidl_offset_v2:"0"`
+}
+
+var _mfileWithCtxUpdateAttributesRequest = _bindings.CreateLazyMarshaler(fileWithCtxUpdateAttributesRequest{})
+
+func (msg *fileWithCtxUpdateAttributesRequest) Marshaler() _bindings.Marshaler {
+	return _mfileWithCtxUpdateAttributesRequest
+}
+
+type fileWithCtxUpdateAttributesResponse struct {
+	_      struct{}                   `fidl:"s" fidl_size_v1:"24" fidl_alignment_v1:"8" fidl_size_v2:"16" fidl_alignment_v2:"8"`
+	Result NodeUpdateAttributesResult `fidl_offset_v1:"0" fidl_offset_v2:"0"`
+}
+
+var _mfileWithCtxUpdateAttributesResponse = _bindings.CreateLazyMarshaler(fileWithCtxUpdateAttributesResponse{})
+
+func (msg *fileWithCtxUpdateAttributesResponse) Marshaler() _bindings.Marshaler {
+	return _mfileWithCtxUpdateAttributesResponse
+}
+
+type fileWithCtxNodeGetFlagsResponse struct {
 	_     struct{} `fidl:"s" fidl_size_v1:"8" fidl_alignment_v1:"8" fidl_size_v2:"8" fidl_alignment_v2:"8"`
 	S     int32    `fidl_offset_v1:"0" fidl_offset_v2:"0"`
 	Flags uint32   `fidl_offset_v1:"4" fidl_offset_v2:"4"`
 }
 
-var _mdirectoryAdminWithCtxNodeGetFlagsResponse = _bindings.CreateLazyMarshaler(directoryAdminWithCtxNodeGetFlagsResponse{})
+var _mfileWithCtxNodeGetFlagsResponse = _bindings.CreateLazyMarshaler(fileWithCtxNodeGetFlagsResponse{})
 
-func (msg *directoryAdminWithCtxNodeGetFlagsResponse) Marshaler() _bindings.Marshaler {
-	return _mdirectoryAdminWithCtxNodeGetFlagsResponse
+func (msg *fileWithCtxNodeGetFlagsResponse) Marshaler() _bindings.Marshaler {
+	return _mfileWithCtxNodeGetFlagsResponse
 }
 
-type directoryAdminWithCtxNodeSetFlagsRequest struct {
+type fileWithCtxNodeSetFlagsRequest struct {
 	_     struct{} `fidl:"s" fidl_size_v1:"8" fidl_alignment_v1:"8" fidl_size_v2:"8" fidl_alignment_v2:"8"`
 	Flags uint32   `fidl_offset_v1:"0" fidl_offset_v2:"0"`
 }
 
-var _mdirectoryAdminWithCtxNodeSetFlagsRequest = _bindings.CreateLazyMarshaler(directoryAdminWithCtxNodeSetFlagsRequest{})
+var _mfileWithCtxNodeSetFlagsRequest = _bindings.CreateLazyMarshaler(fileWithCtxNodeSetFlagsRequest{})
 
-func (msg *directoryAdminWithCtxNodeSetFlagsRequest) Marshaler() _bindings.Marshaler {
-	return _mdirectoryAdminWithCtxNodeSetFlagsRequest
+func (msg *fileWithCtxNodeSetFlagsRequest) Marshaler() _bindings.Marshaler {
+	return _mfileWithCtxNodeSetFlagsRequest
 }
 
-type directoryAdminWithCtxNodeSetFlagsResponse struct {
+type fileWithCtxNodeSetFlagsResponse struct {
 	_ struct{} `fidl:"s" fidl_size_v1:"8" fidl_alignment_v1:"8" fidl_size_v2:"8" fidl_alignment_v2:"8"`
 	S int32    `fidl_offset_v1:"0" fidl_offset_v2:"0"`
 }
 
-var _mdirectoryAdminWithCtxNodeSetFlagsResponse = _bindings.CreateLazyMarshaler(directoryAdminWithCtxNodeSetFlagsResponse{})
+var _mfileWithCtxNodeSetFlagsResponse = _bindings.CreateLazyMarshaler(fileWithCtxNodeSetFlagsResponse{})
 
-func (msg *directoryAdminWithCtxNodeSetFlagsResponse) Marshaler() _bindings.Marshaler {
-	return _mdirectoryAdminWithCtxNodeSetFlagsResponse
+func (msg *fileWithCtxNodeSetFlagsResponse) Marshaler() _bindings.Marshaler {
+	return _mfileWithCtxNodeSetFlagsResponse
 }
 
-type directoryAdminWithCtxAdvisoryLockRequest struct {
+type fileWithCtxAdvisoryLockRequest struct {
 	_       struct{}                       `fidl:"s" fidl_size_v1:"16" fidl_alignment_v1:"8" fidl_size_v2:"16" fidl_alignment_v2:"8"`
 	Request fuchsiaio2.AdvisoryLockRequest `fidl_offset_v1:"0" fidl_offset_v2:"0"`
 }
 
-var _mdirectoryAdminWithCtxAdvisoryLockRequest = _bindings.CreateLazyMarshaler(directoryAdminWithCtxAdvisoryLockRequest{})
+var _mfileWithCtxAdvisoryLockRequest = _bindings.CreateLazyMarshaler(fileWithCtxAdvisoryLockRequest{})
 
-func (msg *directoryAdminWithCtxAdvisoryLockRequest) Marshaler() _bindings.Marshaler {
-	return _mdirectoryAdminWithCtxAdvisoryLockRequest
+func (msg *fileWithCtxAdvisoryLockRequest) Marshaler() _bindings.Marshaler {
+	return _mfileWithCtxAdvisoryLockRequest
 }
 
-type directoryAdminWithCtxAdvisoryLockResponse struct {
+type fileWithCtxAdvisoryLockResponse struct {
 	_      struct{}                                     `fidl:"s" fidl_size_v1:"24" fidl_alignment_v1:"8" fidl_size_v2:"16" fidl_alignment_v2:"8"`
 	Result fuchsiaio2.AdvisoryLockingAdvisoryLockResult `fidl_offset_v1:"0" fidl_offset_v2:"0"`
 }
 
-var _mdirectoryAdminWithCtxAdvisoryLockResponse = _bindings.CreateLazyMarshaler(directoryAdminWithCtxAdvisoryLockResponse{})
+var _mfileWithCtxAdvisoryLockResponse = _bindings.CreateLazyMarshaler(fileWithCtxAdvisoryLockResponse{})
 
-func (msg *directoryAdminWithCtxAdvisoryLockResponse) Marshaler() _bindings.Marshaler {
-	return _mdirectoryAdminWithCtxAdvisoryLockResponse
+func (msg *fileWithCtxAdvisoryLockResponse) Marshaler() _bindings.Marshaler {
+	return _mfileWithCtxAdvisoryLockResponse
 }
 
-type directoryAdminWithCtxOpenRequest struct {
-	_      struct{}                    `fidl:"s" fidl_size_v1:"32" fidl_alignment_v1:"8" fidl_size_v2:"32" fidl_alignment_v2:"8"`
-	Flags  uint32                      `fidl_offset_v1:"0" fidl_offset_v2:"0"`
-	Mode   uint32                      `fidl_offset_v1:"4" fidl_offset_v2:"4"`
-	Path   string                      `fidl_offset_v1:"8" fidl_offset_v2:"8" fidl_bounds:"4096"`
-	Object NodeWithCtxInterfaceRequest `fidl_offset_v1:"24" fidl_offset_v2:"24" fidl_handle_subtype:"4" fidl_bounds:"0"`
+type fileWithCtxReadRequest struct {
+	_     struct{} `fidl:"s" fidl_size_v1:"8" fidl_alignment_v1:"8" fidl_size_v2:"8" fidl_alignment_v2:"8"`
+	Count uint64   `fidl_offset_v1:"0" fidl_offset_v2:"0"`
 }
 
-var _mdirectoryAdminWithCtxOpenRequest = _bindings.CreateLazyMarshaler(directoryAdminWithCtxOpenRequest{})
+var _mfileWithCtxReadRequest = _bindings.CreateLazyMarshaler(fileWithCtxReadRequest{})
 
-func (msg *directoryAdminWithCtxOpenRequest) Marshaler() _bindings.Marshaler {
-	return _mdirectoryAdminWithCtxOpenRequest
+func (msg *fileWithCtxReadRequest) Marshaler() _bindings.Marshaler {
+	return _mfileWithCtxReadRequest
 }
 
-type directoryAdminWithCtxAddInotifyFilterRequest struct {
-	_               struct{}                    `fidl:"s" fidl_size_v1:"32" fidl_alignment_v1:"8" fidl_size_v2:"32" fidl_alignment_v2:"8"`
-	Path            string                      `fidl_offset_v1:"0" fidl_offset_v2:"0" fidl_bounds:"4095"`
-	Filter          fuchsiaio2.InotifyWatchMask `fidl_offset_v1:"16" fidl_offset_v2:"16"`
-	WatchDescriptor uint32                      `fidl_offset_v1:"20" fidl_offset_v2:"20"`
-	Socket          _zx.Socket                  `fidl_offset_v1:"24" fidl_offset_v2:"24" fidl_handle_subtype:"14" fidl_handle_rights:"2147483648" fidl_bounds:"0"`
-}
-
-var _mdirectoryAdminWithCtxAddInotifyFilterRequest = _bindings.CreateLazyMarshaler(directoryAdminWithCtxAddInotifyFilterRequest{})
-
-func (msg *directoryAdminWithCtxAddInotifyFilterRequest) Marshaler() _bindings.Marshaler {
-	return _mdirectoryAdminWithCtxAddInotifyFilterRequest
-}
-
-type directoryAdminWithCtxUnlinkRequest struct {
-	_       struct{}                 `fidl:"s" fidl_size_v1:"32" fidl_alignment_v1:"8" fidl_size_v2:"32" fidl_alignment_v2:"8"`
-	Name    string                   `fidl_offset_v1:"0" fidl_offset_v2:"0" fidl_bounds:"255"`
-	Options fuchsiaio2.UnlinkOptions `fidl_offset_v1:"16" fidl_offset_v2:"16"`
-}
-
-var _mdirectoryAdminWithCtxUnlinkRequest = _bindings.CreateLazyMarshaler(directoryAdminWithCtxUnlinkRequest{})
-
-func (msg *directoryAdminWithCtxUnlinkRequest) Marshaler() _bindings.Marshaler {
-	return _mdirectoryAdminWithCtxUnlinkRequest
-}
-
-type directoryAdminWithCtxUnlinkResponse struct {
-	_      struct{}              `fidl:"s" fidl_size_v1:"24" fidl_alignment_v1:"8" fidl_size_v2:"16" fidl_alignment_v2:"8"`
-	Result DirectoryUnlinkResult `fidl_offset_v1:"0" fidl_offset_v2:"0"`
-}
-
-var _mdirectoryAdminWithCtxUnlinkResponse = _bindings.CreateLazyMarshaler(directoryAdminWithCtxUnlinkResponse{})
-
-func (msg *directoryAdminWithCtxUnlinkResponse) Marshaler() _bindings.Marshaler {
-	return _mdirectoryAdminWithCtxUnlinkResponse
-}
-
-type directoryAdminWithCtxReadDirentsRequest struct {
-	_        struct{} `fidl:"s" fidl_size_v1:"8" fidl_alignment_v1:"8" fidl_size_v2:"8" fidl_alignment_v2:"8"`
-	MaxBytes uint64   `fidl_offset_v1:"0" fidl_offset_v2:"0"`
-}
-
-var _mdirectoryAdminWithCtxReadDirentsRequest = _bindings.CreateLazyMarshaler(directoryAdminWithCtxReadDirentsRequest{})
-
-func (msg *directoryAdminWithCtxReadDirentsRequest) Marshaler() _bindings.Marshaler {
-	return _mdirectoryAdminWithCtxReadDirentsRequest
-}
-
-type directoryAdminWithCtxReadDirentsResponse struct {
-	_       struct{} `fidl:"s" fidl_size_v1:"24" fidl_alignment_v1:"8" fidl_size_v2:"24" fidl_alignment_v2:"8"`
-	S       int32    `fidl_offset_v1:"0" fidl_offset_v2:"0"`
-	Dirents []uint8  `fidl_offset_v1:"8" fidl_offset_v2:"8" fidl_bounds:"8192"`
-}
-
-var _mdirectoryAdminWithCtxReadDirentsResponse = _bindings.CreateLazyMarshaler(directoryAdminWithCtxReadDirentsResponse{})
-
-func (msg *directoryAdminWithCtxReadDirentsResponse) Marshaler() _bindings.Marshaler {
-	return _mdirectoryAdminWithCtxReadDirentsResponse
-}
-
-type directoryAdminWithCtxRewindResponse struct {
-	_ struct{} `fidl:"s" fidl_size_v1:"8" fidl_alignment_v1:"8" fidl_size_v2:"8" fidl_alignment_v2:"8"`
-	S int32    `fidl_offset_v1:"0" fidl_offset_v2:"0"`
-}
-
-var _mdirectoryAdminWithCtxRewindResponse = _bindings.CreateLazyMarshaler(directoryAdminWithCtxRewindResponse{})
-
-func (msg *directoryAdminWithCtxRewindResponse) Marshaler() _bindings.Marshaler {
-	return _mdirectoryAdminWithCtxRewindResponse
-}
-
-type directoryAdminWithCtxGetTokenResponse struct {
-	_     struct{}   `fidl:"s" fidl_size_v1:"8" fidl_alignment_v1:"8" fidl_size_v2:"8" fidl_alignment_v2:"8"`
-	S     int32      `fidl_offset_v1:"0" fidl_offset_v2:"0"`
-	Token _zx.Handle `fidl_offset_v1:"4" fidl_offset_v2:"4" fidl_handle_subtype:"0" fidl_handle_rights:"2147483648" fidl_bounds:"1"`
-}
-
-var _mdirectoryAdminWithCtxGetTokenResponse = _bindings.CreateLazyMarshaler(directoryAdminWithCtxGetTokenResponse{})
-
-func (msg *directoryAdminWithCtxGetTokenResponse) Marshaler() _bindings.Marshaler {
-	return _mdirectoryAdminWithCtxGetTokenResponse
-}
-
-type directoryAdminWithCtxRenameRequest struct {
-	_              struct{}   `fidl:"s" fidl_size_v1:"40" fidl_alignment_v1:"8" fidl_size_v2:"40" fidl_alignment_v2:"8"`
-	Src            string     `fidl_offset_v1:"0" fidl_offset_v2:"0" fidl_bounds:"4096"`
-	DstParentToken _zx.Handle `fidl_offset_v1:"16" fidl_offset_v2:"16" fidl_handle_subtype:"0" fidl_handle_rights:"2147483648" fidl_bounds:"0"`
-	Dst            string     `fidl_offset_v1:"24" fidl_offset_v2:"24" fidl_bounds:"4096"`
-}
-
-var _mdirectoryAdminWithCtxRenameRequest = _bindings.CreateLazyMarshaler(directoryAdminWithCtxRenameRequest{})
-
-func (msg *directoryAdminWithCtxRenameRequest) Marshaler() _bindings.Marshaler {
-	return _mdirectoryAdminWithCtxRenameRequest
-}
-
-type directoryAdminWithCtxRenameResponse struct {
-	_ struct{} `fidl:"s" fidl_size_v1:"8" fidl_alignment_v1:"8" fidl_size_v2:"8" fidl_alignment_v2:"8"`
-	S int32    `fidl_offset_v1:"0" fidl_offset_v2:"0"`
-}
-
-var _mdirectoryAdminWithCtxRenameResponse = _bindings.CreateLazyMarshaler(directoryAdminWithCtxRenameResponse{})
-
-func (msg *directoryAdminWithCtxRenameResponse) Marshaler() _bindings.Marshaler {
-	return _mdirectoryAdminWithCtxRenameResponse
-}
-
-type directoryAdminWithCtxRename2Request struct {
-	_              struct{}  `fidl:"s" fidl_size_v1:"40" fidl_alignment_v1:"8" fidl_size_v2:"40" fidl_alignment_v2:"8"`
-	Src            string    `fidl_offset_v1:"0" fidl_offset_v2:"0" fidl_bounds:"255"`
-	DstParentToken _zx.Event `fidl_offset_v1:"16" fidl_offset_v2:"16" fidl_handle_subtype:"5" fidl_handle_rights:"2147483648" fidl_bounds:"0"`
-	Dst            string    `fidl_offset_v1:"24" fidl_offset_v2:"24" fidl_bounds:"255"`
-}
-
-var _mdirectoryAdminWithCtxRename2Request = _bindings.CreateLazyMarshaler(directoryAdminWithCtxRename2Request{})
-
-func (msg *directoryAdminWithCtxRename2Request) Marshaler() _bindings.Marshaler {
-	return _mdirectoryAdminWithCtxRename2Request
-}
-
-type directoryAdminWithCtxRename2Response struct {
-	_      struct{}               `fidl:"s" fidl_size_v1:"24" fidl_alignment_v1:"8" fidl_size_v2:"16" fidl_alignment_v2:"8"`
-	Result DirectoryRename2Result `fidl_offset_v1:"0" fidl_offset_v2:"0"`
-}
-
-var _mdirectoryAdminWithCtxRename2Response = _bindings.CreateLazyMarshaler(directoryAdminWithCtxRename2Response{})
-
-func (msg *directoryAdminWithCtxRename2Response) Marshaler() _bindings.Marshaler {
-	return _mdirectoryAdminWithCtxRename2Response
-}
-
-type directoryAdminWithCtxLinkRequest struct {
-	_              struct{}   `fidl:"s" fidl_size_v1:"40" fidl_alignment_v1:"8" fidl_size_v2:"40" fidl_alignment_v2:"8"`
-	Src            string     `fidl_offset_v1:"0" fidl_offset_v2:"0" fidl_bounds:"4096"`
-	DstParentToken _zx.Handle `fidl_offset_v1:"16" fidl_offset_v2:"16" fidl_handle_subtype:"0" fidl_handle_rights:"2147483648" fidl_bounds:"0"`
-	Dst            string     `fidl_offset_v1:"24" fidl_offset_v2:"24" fidl_bounds:"4096"`
-}
-
-var _mdirectoryAdminWithCtxLinkRequest = _bindings.CreateLazyMarshaler(directoryAdminWithCtxLinkRequest{})
-
-func (msg *directoryAdminWithCtxLinkRequest) Marshaler() _bindings.Marshaler {
-	return _mdirectoryAdminWithCtxLinkRequest
-}
-
-type directoryAdminWithCtxLinkResponse struct {
-	_ struct{} `fidl:"s" fidl_size_v1:"8" fidl_alignment_v1:"8" fidl_size_v2:"8" fidl_alignment_v2:"8"`
-	S int32    `fidl_offset_v1:"0" fidl_offset_v2:"0"`
-}
-
-var _mdirectoryAdminWithCtxLinkResponse = _bindings.CreateLazyMarshaler(directoryAdminWithCtxLinkResponse{})
-
-func (msg *directoryAdminWithCtxLinkResponse) Marshaler() _bindings.Marshaler {
-	return _mdirectoryAdminWithCtxLinkResponse
-}
-
-type directoryAdminWithCtxWatchRequest struct {
-	_       struct{}    `fidl:"s" fidl_size_v1:"16" fidl_alignment_v1:"8" fidl_size_v2:"16" fidl_alignment_v2:"8"`
-	Mask    uint32      `fidl_offset_v1:"0" fidl_offset_v2:"0"`
-	Options uint32      `fidl_offset_v1:"4" fidl_offset_v2:"4"`
-	Watcher _zx.Channel `fidl_offset_v1:"8" fidl_offset_v2:"8" fidl_handle_subtype:"4" fidl_handle_rights:"2147483648" fidl_bounds:"0"`
-}
-
-var _mdirectoryAdminWithCtxWatchRequest = _bindings.CreateLazyMarshaler(directoryAdminWithCtxWatchRequest{})
-
-func (msg *directoryAdminWithCtxWatchRequest) Marshaler() _bindings.Marshaler {
-	return _mdirectoryAdminWithCtxWatchRequest
-}
-
-type directoryAdminWithCtxWatchResponse struct {
-	_ struct{} `fidl:"s" fidl_size_v1:"8" fidl_alignment_v1:"8" fidl_size_v2:"8" fidl_alignment_v2:"8"`
-	S int32    `fidl_offset_v1:"0" fidl_offset_v2:"0"`
-}
-
-var _mdirectoryAdminWithCtxWatchResponse = _bindings.CreateLazyMarshaler(directoryAdminWithCtxWatchResponse{})
-
-func (msg *directoryAdminWithCtxWatchResponse) Marshaler() _bindings.Marshaler {
-	return _mdirectoryAdminWithCtxWatchResponse
-}
-
-type directoryAdminWithCtxMountRequest struct {
-	_      struct{}                  `fidl:"s" fidl_size_v1:"8" fidl_alignment_v1:"8" fidl_size_v2:"8" fidl_alignment_v2:"8"`
-	Remote DirectoryWithCtxInterface `fidl_offset_v1:"0" fidl_offset_v2:"0" fidl_handle_subtype:"4"`
-}
-
-var _mdirectoryAdminWithCtxMountRequest = _bindings.CreateLazyMarshaler(directoryAdminWithCtxMountRequest{})
-
-func (msg *directoryAdminWithCtxMountRequest) Marshaler() _bindings.Marshaler {
-	return _mdirectoryAdminWithCtxMountRequest
-}
-
-type directoryAdminWithCtxMountResponse struct {
-	_ struct{} `fidl:"s" fidl_size_v1:"8" fidl_alignment_v1:"8" fidl_size_v2:"8" fidl_alignment_v2:"8"`
-	S int32    `fidl_offset_v1:"0" fidl_offset_v2:"0"`
-}
-
-var _mdirectoryAdminWithCtxMountResponse = _bindings.CreateLazyMarshaler(directoryAdminWithCtxMountResponse{})
-
-func (msg *directoryAdminWithCtxMountResponse) Marshaler() _bindings.Marshaler {
-	return _mdirectoryAdminWithCtxMountResponse
-}
-
-type directoryAdminWithCtxMountAndCreateRequest struct {
-	_      struct{}                  `fidl:"s" fidl_size_v1:"32" fidl_alignment_v1:"8" fidl_size_v2:"32" fidl_alignment_v2:"8"`
-	Remote DirectoryWithCtxInterface `fidl_offset_v1:"0" fidl_offset_v2:"0" fidl_handle_subtype:"4"`
-	Name   string                    `fidl_offset_v1:"8" fidl_offset_v2:"8" fidl_bounds:"255"`
-	Flags  uint32                    `fidl_offset_v1:"24" fidl_offset_v2:"24"`
-}
-
-var _mdirectoryAdminWithCtxMountAndCreateRequest = _bindings.CreateLazyMarshaler(directoryAdminWithCtxMountAndCreateRequest{})
-
-func (msg *directoryAdminWithCtxMountAndCreateRequest) Marshaler() _bindings.Marshaler {
-	return _mdirectoryAdminWithCtxMountAndCreateRequest
-}
-
-type directoryAdminWithCtxMountAndCreateResponse struct {
-	_ struct{} `fidl:"s" fidl_size_v1:"8" fidl_alignment_v1:"8" fidl_size_v2:"8" fidl_alignment_v2:"8"`
-	S int32    `fidl_offset_v1:"0" fidl_offset_v2:"0"`
-}
-
-var _mdirectoryAdminWithCtxMountAndCreateResponse = _bindings.CreateLazyMarshaler(directoryAdminWithCtxMountAndCreateResponse{})
-
-func (msg *directoryAdminWithCtxMountAndCreateResponse) Marshaler() _bindings.Marshaler {
-	return _mdirectoryAdminWithCtxMountAndCreateResponse
-}
-
-type directoryAdminWithCtxUnmountResponse struct {
-	_ struct{} `fidl:"s" fidl_size_v1:"8" fidl_alignment_v1:"8" fidl_size_v2:"8" fidl_alignment_v2:"8"`
-	S int32    `fidl_offset_v1:"0" fidl_offset_v2:"0"`
-}
-
-var _mdirectoryAdminWithCtxUnmountResponse = _bindings.CreateLazyMarshaler(directoryAdminWithCtxUnmountResponse{})
-
-func (msg *directoryAdminWithCtxUnmountResponse) Marshaler() _bindings.Marshaler {
-	return _mdirectoryAdminWithCtxUnmountResponse
-}
-
-type directoryAdminWithCtxUnmountNodeResponse struct {
-	_      struct{}                  `fidl:"s" fidl_size_v1:"8" fidl_alignment_v1:"8" fidl_size_v2:"8" fidl_alignment_v2:"8"`
-	S      int32                     `fidl_offset_v1:"0" fidl_offset_v2:"0"`
-	Remote DirectoryWithCtxInterface `fidl_offset_v1:"4" fidl_offset_v2:"4" fidl_handle_subtype:"4"`
-}
-
-var _mdirectoryAdminWithCtxUnmountNodeResponse = _bindings.CreateLazyMarshaler(directoryAdminWithCtxUnmountNodeResponse{})
-
-func (msg *directoryAdminWithCtxUnmountNodeResponse) Marshaler() _bindings.Marshaler {
-	return _mdirectoryAdminWithCtxUnmountNodeResponse
-}
-
-type directoryAdminWithCtxQueryFilesystemResponse struct {
-	_    struct{}        `fidl:"s" fidl_size_v1:"16" fidl_alignment_v1:"8" fidl_size_v2:"16" fidl_alignment_v2:"8"`
-	S    int32           `fidl_offset_v1:"0" fidl_offset_v2:"0"`
-	Info *FilesystemInfo `fidl_offset_v1:"8" fidl_offset_v2:"8"`
-}
-
-var _mdirectoryAdminWithCtxQueryFilesystemResponse = _bindings.CreateLazyMarshaler(directoryAdminWithCtxQueryFilesystemResponse{})
-
-func (msg *directoryAdminWithCtxQueryFilesystemResponse) Marshaler() _bindings.Marshaler {
-	return _mdirectoryAdminWithCtxQueryFilesystemResponse
-}
-
-type directoryAdminWithCtxGetDevicePathResponse struct {
+type fileWithCtxReadResponse struct {
 	_    struct{} `fidl:"s" fidl_size_v1:"24" fidl_alignment_v1:"8" fidl_size_v2:"24" fidl_alignment_v2:"8"`
 	S    int32    `fidl_offset_v1:"0" fidl_offset_v2:"0"`
-	Path *string  `fidl_offset_v1:"8" fidl_offset_v2:"8" fidl_bounds:"4096"`
+	Data []uint8  `fidl_offset_v1:"8" fidl_offset_v2:"8" fidl_bounds:"8192"`
 }
 
-var _mdirectoryAdminWithCtxGetDevicePathResponse = _bindings.CreateLazyMarshaler(directoryAdminWithCtxGetDevicePathResponse{})
+var _mfileWithCtxReadResponse = _bindings.CreateLazyMarshaler(fileWithCtxReadResponse{})
 
-func (msg *directoryAdminWithCtxGetDevicePathResponse) Marshaler() _bindings.Marshaler {
-	return _mdirectoryAdminWithCtxGetDevicePathResponse
+func (msg *fileWithCtxReadResponse) Marshaler() _bindings.Marshaler {
+	return _mfileWithCtxReadResponse
+}
+
+type fileWithCtxRead2Request struct {
+	_     struct{} `fidl:"s" fidl_size_v1:"8" fidl_alignment_v1:"8" fidl_size_v2:"8" fidl_alignment_v2:"8"`
+	Count uint64   `fidl_offset_v1:"0" fidl_offset_v2:"0"`
+}
+
+var _mfileWithCtxRead2Request = _bindings.CreateLazyMarshaler(fileWithCtxRead2Request{})
+
+func (msg *fileWithCtxRead2Request) Marshaler() _bindings.Marshaler {
+	return _mfileWithCtxRead2Request
+}
+
+type fileWithCtxRead2Response struct {
+	_      struct{}        `fidl:"s" fidl_size_v1:"24" fidl_alignment_v1:"8" fidl_size_v2:"16" fidl_alignment_v2:"8"`
+	Result FileRead2Result `fidl_offset_v1:"0" fidl_offset_v2:"0"`
+}
+
+var _mfileWithCtxRead2Response = _bindings.CreateLazyMarshaler(fileWithCtxRead2Response{})
+
+func (msg *fileWithCtxRead2Response) Marshaler() _bindings.Marshaler {
+	return _mfileWithCtxRead2Response
+}
+
+type fileWithCtxReadAtRequest struct {
+	_      struct{} `fidl:"s" fidl_size_v1:"16" fidl_alignment_v1:"8" fidl_size_v2:"16" fidl_alignment_v2:"8"`
+	Count  uint64   `fidl_offset_v1:"0" fidl_offset_v2:"0"`
+	Offset uint64   `fidl_offset_v1:"8" fidl_offset_v2:"8"`
+}
+
+var _mfileWithCtxReadAtRequest = _bindings.CreateLazyMarshaler(fileWithCtxReadAtRequest{})
+
+func (msg *fileWithCtxReadAtRequest) Marshaler() _bindings.Marshaler {
+	return _mfileWithCtxReadAtRequest
+}
+
+type fileWithCtxReadAtResponse struct {
+	_    struct{} `fidl:"s" fidl_size_v1:"24" fidl_alignment_v1:"8" fidl_size_v2:"24" fidl_alignment_v2:"8"`
+	S    int32    `fidl_offset_v1:"0" fidl_offset_v2:"0"`
+	Data []uint8  `fidl_offset_v1:"8" fidl_offset_v2:"8" fidl_bounds:"8192"`
+}
+
+var _mfileWithCtxReadAtResponse = _bindings.CreateLazyMarshaler(fileWithCtxReadAtResponse{})
+
+func (msg *fileWithCtxReadAtResponse) Marshaler() _bindings.Marshaler {
+	return _mfileWithCtxReadAtResponse
+}
+
+type fileWithCtxReadAt2Request struct {
+	_      struct{} `fidl:"s" fidl_size_v1:"16" fidl_alignment_v1:"8" fidl_size_v2:"16" fidl_alignment_v2:"8"`
+	Count  uint64   `fidl_offset_v1:"0" fidl_offset_v2:"0"`
+	Offset uint64   `fidl_offset_v1:"8" fidl_offset_v2:"8"`
+}
+
+var _mfileWithCtxReadAt2Request = _bindings.CreateLazyMarshaler(fileWithCtxReadAt2Request{})
+
+func (msg *fileWithCtxReadAt2Request) Marshaler() _bindings.Marshaler {
+	return _mfileWithCtxReadAt2Request
+}
+
+type fileWithCtxReadAt2Response struct {
+	_      struct{}          `fidl:"s" fidl_size_v1:"24" fidl_alignment_v1:"8" fidl_size_v2:"16" fidl_alignment_v2:"8"`
+	Result FileReadAt2Result `fidl_offset_v1:"0" fidl_offset_v2:"0"`
+}
+
+var _mfileWithCtxReadAt2Response = _bindings.CreateLazyMarshaler(fileWithCtxReadAt2Response{})
+
+func (msg *fileWithCtxReadAt2Response) Marshaler() _bindings.Marshaler {
+	return _mfileWithCtxReadAt2Response
+}
+
+type fileWithCtxWriteRequest struct {
+	_    struct{} `fidl:"s" fidl_size_v1:"16" fidl_alignment_v1:"8" fidl_size_v2:"16" fidl_alignment_v2:"8"`
+	Data []uint8  `fidl_offset_v1:"0" fidl_offset_v2:"0" fidl_bounds:"8192"`
+}
+
+var _mfileWithCtxWriteRequest = _bindings.CreateLazyMarshaler(fileWithCtxWriteRequest{})
+
+func (msg *fileWithCtxWriteRequest) Marshaler() _bindings.Marshaler {
+	return _mfileWithCtxWriteRequest
+}
+
+type fileWithCtxWriteResponse struct {
+	_      struct{} `fidl:"s" fidl_size_v1:"16" fidl_alignment_v1:"8" fidl_size_v2:"16" fidl_alignment_v2:"8"`
+	S      int32    `fidl_offset_v1:"0" fidl_offset_v2:"0"`
+	Actual uint64   `fidl_offset_v1:"8" fidl_offset_v2:"8"`
+}
+
+var _mfileWithCtxWriteResponse = _bindings.CreateLazyMarshaler(fileWithCtxWriteResponse{})
+
+func (msg *fileWithCtxWriteResponse) Marshaler() _bindings.Marshaler {
+	return _mfileWithCtxWriteResponse
+}
+
+type fileWithCtxWrite2Request struct {
+	_    struct{} `fidl:"s" fidl_size_v1:"16" fidl_alignment_v1:"8" fidl_size_v2:"16" fidl_alignment_v2:"8"`
+	Data []uint8  `fidl_offset_v1:"0" fidl_offset_v2:"0" fidl_bounds:"8192"`
+}
+
+var _mfileWithCtxWrite2Request = _bindings.CreateLazyMarshaler(fileWithCtxWrite2Request{})
+
+func (msg *fileWithCtxWrite2Request) Marshaler() _bindings.Marshaler {
+	return _mfileWithCtxWrite2Request
+}
+
+type fileWithCtxWrite2Response struct {
+	_      struct{}         `fidl:"s" fidl_size_v1:"24" fidl_alignment_v1:"8" fidl_size_v2:"16" fidl_alignment_v2:"8"`
+	Result FileWrite2Result `fidl_offset_v1:"0" fidl_offset_v2:"0"`
+}
+
+var _mfileWithCtxWrite2Response = _bindings.CreateLazyMarshaler(fileWithCtxWrite2Response{})
+
+func (msg *fileWithCtxWrite2Response) Marshaler() _bindings.Marshaler {
+	return _mfileWithCtxWrite2Response
+}
+
+type fileWithCtxWriteAtRequest struct {
+	_      struct{} `fidl:"s" fidl_size_v1:"24" fidl_alignment_v1:"8" fidl_size_v2:"24" fidl_alignment_v2:"8"`
+	Data   []uint8  `fidl_offset_v1:"0" fidl_offset_v2:"0" fidl_bounds:"8192"`
+	Offset uint64   `fidl_offset_v1:"16" fidl_offset_v2:"16"`
+}
+
+var _mfileWithCtxWriteAtRequest = _bindings.CreateLazyMarshaler(fileWithCtxWriteAtRequest{})
+
+func (msg *fileWithCtxWriteAtRequest) Marshaler() _bindings.Marshaler {
+	return _mfileWithCtxWriteAtRequest
+}
+
+type fileWithCtxWriteAtResponse struct {
+	_      struct{} `fidl:"s" fidl_size_v1:"16" fidl_alignment_v1:"8" fidl_size_v2:"16" fidl_alignment_v2:"8"`
+	S      int32    `fidl_offset_v1:"0" fidl_offset_v2:"0"`
+	Actual uint64   `fidl_offset_v1:"8" fidl_offset_v2:"8"`
+}
+
+var _mfileWithCtxWriteAtResponse = _bindings.CreateLazyMarshaler(fileWithCtxWriteAtResponse{})
+
+func (msg *fileWithCtxWriteAtResponse) Marshaler() _bindings.Marshaler {
+	return _mfileWithCtxWriteAtResponse
+}
+
+type fileWithCtxWriteAt2Request struct {
+	_      struct{} `fidl:"s" fidl_size_v1:"24" fidl_alignment_v1:"8" fidl_size_v2:"24" fidl_alignment_v2:"8"`
+	Data   []uint8  `fidl_offset_v1:"0" fidl_offset_v2:"0" fidl_bounds:"8192"`
+	Offset uint64   `fidl_offset_v1:"16" fidl_offset_v2:"16"`
+}
+
+var _mfileWithCtxWriteAt2Request = _bindings.CreateLazyMarshaler(fileWithCtxWriteAt2Request{})
+
+func (msg *fileWithCtxWriteAt2Request) Marshaler() _bindings.Marshaler {
+	return _mfileWithCtxWriteAt2Request
+}
+
+type fileWithCtxWriteAt2Response struct {
+	_      struct{}           `fidl:"s" fidl_size_v1:"24" fidl_alignment_v1:"8" fidl_size_v2:"16" fidl_alignment_v2:"8"`
+	Result FileWriteAt2Result `fidl_offset_v1:"0" fidl_offset_v2:"0"`
+}
+
+var _mfileWithCtxWriteAt2Response = _bindings.CreateLazyMarshaler(fileWithCtxWriteAt2Response{})
+
+func (msg *fileWithCtxWriteAt2Response) Marshaler() _bindings.Marshaler {
+	return _mfileWithCtxWriteAt2Response
+}
+
+type fileWithCtxSeekRequest struct {
+	_      struct{}   `fidl:"s" fidl_size_v1:"16" fidl_alignment_v1:"8" fidl_size_v2:"16" fidl_alignment_v2:"8"`
+	Offset int64      `fidl_offset_v1:"0" fidl_offset_v2:"0"`
+	Start  SeekOrigin `fidl_offset_v1:"8" fidl_offset_v2:"8"`
+}
+
+var _mfileWithCtxSeekRequest = _bindings.CreateLazyMarshaler(fileWithCtxSeekRequest{})
+
+func (msg *fileWithCtxSeekRequest) Marshaler() _bindings.Marshaler {
+	return _mfileWithCtxSeekRequest
+}
+
+type fileWithCtxSeekResponse struct {
+	_      struct{} `fidl:"s" fidl_size_v1:"16" fidl_alignment_v1:"8" fidl_size_v2:"16" fidl_alignment_v2:"8"`
+	S      int32    `fidl_offset_v1:"0" fidl_offset_v2:"0"`
+	Offset uint64   `fidl_offset_v1:"8" fidl_offset_v2:"8"`
+}
+
+var _mfileWithCtxSeekResponse = _bindings.CreateLazyMarshaler(fileWithCtxSeekResponse{})
+
+func (msg *fileWithCtxSeekResponse) Marshaler() _bindings.Marshaler {
+	return _mfileWithCtxSeekResponse
+}
+
+type fileWithCtxSeek2Request struct {
+	_      struct{}   `fidl:"s" fidl_size_v1:"16" fidl_alignment_v1:"8" fidl_size_v2:"16" fidl_alignment_v2:"8"`
+	Origin SeekOrigin `fidl_offset_v1:"0" fidl_offset_v2:"0"`
+	Offset int64      `fidl_offset_v1:"8" fidl_offset_v2:"8"`
+}
+
+var _mfileWithCtxSeek2Request = _bindings.CreateLazyMarshaler(fileWithCtxSeek2Request{})
+
+func (msg *fileWithCtxSeek2Request) Marshaler() _bindings.Marshaler {
+	return _mfileWithCtxSeek2Request
+}
+
+type fileWithCtxSeek2Response struct {
+	_      struct{}        `fidl:"s" fidl_size_v1:"24" fidl_alignment_v1:"8" fidl_size_v2:"16" fidl_alignment_v2:"8"`
+	Result FileSeek2Result `fidl_offset_v1:"0" fidl_offset_v2:"0"`
+}
+
+var _mfileWithCtxSeek2Response = _bindings.CreateLazyMarshaler(fileWithCtxSeek2Response{})
+
+func (msg *fileWithCtxSeek2Response) Marshaler() _bindings.Marshaler {
+	return _mfileWithCtxSeek2Response
+}
+
+type fileWithCtxTruncateRequest struct {
+	_      struct{} `fidl:"s" fidl_size_v1:"8" fidl_alignment_v1:"8" fidl_size_v2:"8" fidl_alignment_v2:"8"`
+	Length uint64   `fidl_offset_v1:"0" fidl_offset_v2:"0"`
+}
+
+var _mfileWithCtxTruncateRequest = _bindings.CreateLazyMarshaler(fileWithCtxTruncateRequest{})
+
+func (msg *fileWithCtxTruncateRequest) Marshaler() _bindings.Marshaler {
+	return _mfileWithCtxTruncateRequest
+}
+
+type fileWithCtxTruncateResponse struct {
+	_ struct{} `fidl:"s" fidl_size_v1:"8" fidl_alignment_v1:"8" fidl_size_v2:"8" fidl_alignment_v2:"8"`
+	S int32    `fidl_offset_v1:"0" fidl_offset_v2:"0"`
+}
+
+var _mfileWithCtxTruncateResponse = _bindings.CreateLazyMarshaler(fileWithCtxTruncateResponse{})
+
+func (msg *fileWithCtxTruncateResponse) Marshaler() _bindings.Marshaler {
+	return _mfileWithCtxTruncateResponse
+}
+
+type fileWithCtxResizeRequest struct {
+	_      struct{} `fidl:"s" fidl_size_v1:"8" fidl_alignment_v1:"8" fidl_size_v2:"8" fidl_alignment_v2:"8"`
+	Length uint64   `fidl_offset_v1:"0" fidl_offset_v2:"0"`
+}
+
+var _mfileWithCtxResizeRequest = _bindings.CreateLazyMarshaler(fileWithCtxResizeRequest{})
+
+func (msg *fileWithCtxResizeRequest) Marshaler() _bindings.Marshaler {
+	return _mfileWithCtxResizeRequest
+}
+
+type fileWithCtxResizeResponse struct {
+	_      struct{}         `fidl:"s" fidl_size_v1:"24" fidl_alignment_v1:"8" fidl_size_v2:"16" fidl_alignment_v2:"8"`
+	Result FileResizeResult `fidl_offset_v1:"0" fidl_offset_v2:"0"`
+}
+
+var _mfileWithCtxResizeResponse = _bindings.CreateLazyMarshaler(fileWithCtxResizeResponse{})
+
+func (msg *fileWithCtxResizeResponse) Marshaler() _bindings.Marshaler {
+	return _mfileWithCtxResizeResponse
+}
+
+type fileWithCtxGetFlagsResponse struct {
+	_     struct{} `fidl:"s" fidl_size_v1:"8" fidl_alignment_v1:"8" fidl_size_v2:"8" fidl_alignment_v2:"8"`
+	S     int32    `fidl_offset_v1:"0" fidl_offset_v2:"0"`
+	Flags uint32   `fidl_offset_v1:"4" fidl_offset_v2:"4"`
+}
+
+var _mfileWithCtxGetFlagsResponse = _bindings.CreateLazyMarshaler(fileWithCtxGetFlagsResponse{})
+
+func (msg *fileWithCtxGetFlagsResponse) Marshaler() _bindings.Marshaler {
+	return _mfileWithCtxGetFlagsResponse
+}
+
+type fileWithCtxSetFlagsRequest struct {
+	_     struct{} `fidl:"s" fidl_size_v1:"8" fidl_alignment_v1:"8" fidl_size_v2:"8" fidl_alignment_v2:"8"`
+	Flags uint32   `fidl_offset_v1:"0" fidl_offset_v2:"0"`
+}
+
+var _mfileWithCtxSetFlagsRequest = _bindings.CreateLazyMarshaler(fileWithCtxSetFlagsRequest{})
+
+func (msg *fileWithCtxSetFlagsRequest) Marshaler() _bindings.Marshaler {
+	return _mfileWithCtxSetFlagsRequest
+}
+
+type fileWithCtxSetFlagsResponse struct {
+	_ struct{} `fidl:"s" fidl_size_v1:"8" fidl_alignment_v1:"8" fidl_size_v2:"8" fidl_alignment_v2:"8"`
+	S int32    `fidl_offset_v1:"0" fidl_offset_v2:"0"`
+}
+
+var _mfileWithCtxSetFlagsResponse = _bindings.CreateLazyMarshaler(fileWithCtxSetFlagsResponse{})
+
+func (msg *fileWithCtxSetFlagsResponse) Marshaler() _bindings.Marshaler {
+	return _mfileWithCtxSetFlagsResponse
+}
+
+type fileWithCtxGetBufferRequest struct {
+	_     struct{} `fidl:"s" fidl_size_v1:"8" fidl_alignment_v1:"8" fidl_size_v2:"8" fidl_alignment_v2:"8"`
+	Flags uint32   `fidl_offset_v1:"0" fidl_offset_v2:"0"`
+}
+
+var _mfileWithCtxGetBufferRequest = _bindings.CreateLazyMarshaler(fileWithCtxGetBufferRequest{})
+
+func (msg *fileWithCtxGetBufferRequest) Marshaler() _bindings.Marshaler {
+	return _mfileWithCtxGetBufferRequest
+}
+
+type fileWithCtxGetBufferResponse struct {
+	_      struct{}           `fidl:"s" fidl_size_v1:"16" fidl_alignment_v1:"8" fidl_size_v2:"16" fidl_alignment_v2:"8"`
+	S      int32              `fidl_offset_v1:"0" fidl_offset_v2:"0"`
+	Buffer *fuchsiamem.Buffer `fidl_offset_v1:"8" fidl_offset_v2:"8"`
+}
+
+var _mfileWithCtxGetBufferResponse = _bindings.CreateLazyMarshaler(fileWithCtxGetBufferResponse{})
+
+func (msg *fileWithCtxGetBufferResponse) Marshaler() _bindings.Marshaler {
+	return _mfileWithCtxGetBufferResponse
+}
+
+type fileWithCtxGetBackingMemoryRequest struct {
+	_     struct{} `fidl:"s" fidl_size_v1:"8" fidl_alignment_v1:"8" fidl_size_v2:"8" fidl_alignment_v2:"8"`
+	Flags VmoFlags `fidl_offset_v1:"0" fidl_offset_v2:"0"`
+}
+
+var _mfileWithCtxGetBackingMemoryRequest = _bindings.CreateLazyMarshaler(fileWithCtxGetBackingMemoryRequest{})
+
+func (msg *fileWithCtxGetBackingMemoryRequest) Marshaler() _bindings.Marshaler {
+	return _mfileWithCtxGetBackingMemoryRequest
+}
+
+type fileWithCtxGetBackingMemoryResponse struct {
+	_      struct{}                   `fidl:"s" fidl_size_v1:"24" fidl_alignment_v1:"8" fidl_size_v2:"16" fidl_alignment_v2:"8"`
+	Result FileGetBackingMemoryResult `fidl_offset_v1:"0" fidl_offset_v2:"0"`
+}
+
+var _mfileWithCtxGetBackingMemoryResponse = _bindings.CreateLazyMarshaler(fileWithCtxGetBackingMemoryResponse{})
+
+func (msg *fileWithCtxGetBackingMemoryResponse) Marshaler() _bindings.Marshaler {
+	return _mfileWithCtxGetBackingMemoryResponse
+}
+
+type nodeWithCtxCloneRequest struct {
+	_      struct{}                    `fidl:"s" fidl_size_v1:"8" fidl_alignment_v1:"8" fidl_size_v2:"8" fidl_alignment_v2:"8"`
+	Flags  uint32                      `fidl_offset_v1:"0" fidl_offset_v2:"0"`
+	Object NodeWithCtxInterfaceRequest `fidl_offset_v1:"4" fidl_offset_v2:"4" fidl_handle_subtype:"4" fidl_bounds:"0"`
+}
+
+var _mnodeWithCtxCloneRequest = _bindings.CreateLazyMarshaler(nodeWithCtxCloneRequest{})
+
+func (msg *nodeWithCtxCloneRequest) Marshaler() _bindings.Marshaler {
+	return _mnodeWithCtxCloneRequest
+}
+
+type nodeWithCtxReopenRequest struct {
+	_             struct{}          `fidl:"s" fidl_size_v1:"24" fidl_alignment_v1:"8" fidl_size_v2:"24" fidl_alignment_v2:"8"`
+	Options       ConnectionOptions `fidl_offset_v1:"0" fidl_offset_v2:"0"`
+	ObjectRequest _zx.Channel       `fidl_offset_v1:"16" fidl_offset_v2:"16" fidl_handle_subtype:"4" fidl_handle_rights:"2147483648" fidl_bounds:"0"`
+}
+
+var _mnodeWithCtxReopenRequest = _bindings.CreateLazyMarshaler(nodeWithCtxReopenRequest{})
+
+func (msg *nodeWithCtxReopenRequest) Marshaler() _bindings.Marshaler {
+	return _mnodeWithCtxReopenRequest
+}
+
+type nodeWithCtxCloseResponse struct {
+	_ struct{} `fidl:"s" fidl_size_v1:"8" fidl_alignment_v1:"8" fidl_size_v2:"8" fidl_alignment_v2:"8"`
+	S int32    `fidl_offset_v1:"0" fidl_offset_v2:"0"`
+}
+
+var _mnodeWithCtxCloseResponse = _bindings.CreateLazyMarshaler(nodeWithCtxCloseResponse{})
+
+func (msg *nodeWithCtxCloseResponse) Marshaler() _bindings.Marshaler {
+	return _mnodeWithCtxCloseResponse
+}
+
+type nodeWithCtxClose2Response struct {
+	_      struct{}         `fidl:"s" fidl_size_v1:"24" fidl_alignment_v1:"8" fidl_size_v2:"16" fidl_alignment_v2:"8"`
+	Result NodeClose2Result `fidl_offset_v1:"0" fidl_offset_v2:"0"`
+}
+
+var _mnodeWithCtxClose2Response = _bindings.CreateLazyMarshaler(nodeWithCtxClose2Response{})
+
+func (msg *nodeWithCtxClose2Response) Marshaler() _bindings.Marshaler {
+	return _mnodeWithCtxClose2Response
+}
+
+type nodeWithCtxDescribeResponse struct {
+	_    struct{} `fidl:"s" fidl_size_v1:"24" fidl_alignment_v1:"8" fidl_size_v2:"16" fidl_alignment_v2:"8"`
+	Info NodeInfo `fidl_offset_v1:"0" fidl_offset_v2:"0"`
+}
+
+var _mnodeWithCtxDescribeResponse = _bindings.CreateLazyMarshaler(nodeWithCtxDescribeResponse{})
+
+func (msg *nodeWithCtxDescribeResponse) Marshaler() _bindings.Marshaler {
+	return _mnodeWithCtxDescribeResponse
+}
+
+type nodeWithCtxDescribe2Request struct {
+	_     struct{}            `fidl:"s" fidl_size_v1:"8" fidl_alignment_v1:"8" fidl_size_v2:"8" fidl_alignment_v2:"8"`
+	Query ConnectionInfoQuery `fidl_offset_v1:"0" fidl_offset_v2:"0"`
+}
+
+var _mnodeWithCtxDescribe2Request = _bindings.CreateLazyMarshaler(nodeWithCtxDescribe2Request{})
+
+func (msg *nodeWithCtxDescribe2Request) Marshaler() _bindings.Marshaler {
+	return _mnodeWithCtxDescribe2Request
+}
+
+type nodeWithCtxDescribe2Response struct {
+	_    struct{}       `fidl:"s" fidl_size_v1:"16" fidl_alignment_v1:"8" fidl_size_v2:"16" fidl_alignment_v2:"8"`
+	Info ConnectionInfo `fidl_offset_v1:"0" fidl_offset_v2:"0"`
+}
+
+var _mnodeWithCtxDescribe2Response = _bindings.CreateLazyMarshaler(nodeWithCtxDescribe2Response{})
+
+func (msg *nodeWithCtxDescribe2Response) Marshaler() _bindings.Marshaler {
+	return _mnodeWithCtxDescribe2Response
+}
+
+type nodeWithCtxOnOpenResponse struct {
+	_    struct{}  `fidl:"s" fidl_size_v1:"32" fidl_alignment_v1:"8" fidl_size_v2:"24" fidl_alignment_v2:"8"`
+	S    int32     `fidl_offset_v1:"0" fidl_offset_v2:"0"`
+	Info *NodeInfo `fidl_offset_v1:"8" fidl_offset_v2:"8"`
+}
+
+var _mnodeWithCtxOnOpenResponse = _bindings.CreateLazyMarshaler(nodeWithCtxOnOpenResponse{})
+
+func (msg *nodeWithCtxOnOpenResponse) Marshaler() _bindings.Marshaler {
+	return _mnodeWithCtxOnOpenResponse
+}
+
+type nodeWithCtxOnConnectionInfoResponse struct {
+	_    struct{}       `fidl:"s" fidl_size_v1:"16" fidl_alignment_v1:"8" fidl_size_v2:"16" fidl_alignment_v2:"8"`
+	Info ConnectionInfo `fidl_offset_v1:"0" fidl_offset_v2:"0"`
+}
+
+var _mnodeWithCtxOnConnectionInfoResponse = _bindings.CreateLazyMarshaler(nodeWithCtxOnConnectionInfoResponse{})
+
+func (msg *nodeWithCtxOnConnectionInfoResponse) Marshaler() _bindings.Marshaler {
+	return _mnodeWithCtxOnConnectionInfoResponse
+}
+
+type nodeWithCtxSyncResponse struct {
+	_ struct{} `fidl:"s" fidl_size_v1:"8" fidl_alignment_v1:"8" fidl_size_v2:"8" fidl_alignment_v2:"8"`
+	S int32    `fidl_offset_v1:"0" fidl_offset_v2:"0"`
+}
+
+var _mnodeWithCtxSyncResponse = _bindings.CreateLazyMarshaler(nodeWithCtxSyncResponse{})
+
+func (msg *nodeWithCtxSyncResponse) Marshaler() _bindings.Marshaler {
+	return _mnodeWithCtxSyncResponse
+}
+
+type nodeWithCtxSync2Response struct {
+	_      struct{}        `fidl:"s" fidl_size_v1:"24" fidl_alignment_v1:"8" fidl_size_v2:"16" fidl_alignment_v2:"8"`
+	Result NodeSync2Result `fidl_offset_v1:"0" fidl_offset_v2:"0"`
+}
+
+var _mnodeWithCtxSync2Response = _bindings.CreateLazyMarshaler(nodeWithCtxSync2Response{})
+
+func (msg *nodeWithCtxSync2Response) Marshaler() _bindings.Marshaler {
+	return _mnodeWithCtxSync2Response
+}
+
+type nodeWithCtxGetAttrResponse struct {
+	_          struct{}       `fidl:"s" fidl_size_v1:"64" fidl_alignment_v1:"8" fidl_size_v2:"64" fidl_alignment_v2:"8"`
+	S          int32          `fidl_offset_v1:"0" fidl_offset_v2:"0"`
+	Attributes NodeAttributes `fidl_offset_v1:"8" fidl_offset_v2:"8"`
+}
+
+var _mnodeWithCtxGetAttrResponse = _bindings.CreateLazyMarshaler(nodeWithCtxGetAttrResponse{})
+
+func (msg *nodeWithCtxGetAttrResponse) Marshaler() _bindings.Marshaler {
+	return _mnodeWithCtxGetAttrResponse
+}
+
+type nodeWithCtxGetAttributesRequest struct {
+	_     struct{}            `fidl:"s" fidl_size_v1:"8" fidl_alignment_v1:"8" fidl_size_v2:"8" fidl_alignment_v2:"8"`
+	Query NodeAttributesQuery `fidl_offset_v1:"0" fidl_offset_v2:"0"`
+}
+
+var _mnodeWithCtxGetAttributesRequest = _bindings.CreateLazyMarshaler(nodeWithCtxGetAttributesRequest{})
+
+func (msg *nodeWithCtxGetAttributesRequest) Marshaler() _bindings.Marshaler {
+	return _mnodeWithCtxGetAttributesRequest
+}
+
+type nodeWithCtxGetAttributesResponse struct {
+	_      struct{}                `fidl:"s" fidl_size_v1:"24" fidl_alignment_v1:"8" fidl_size_v2:"16" fidl_alignment_v2:"8"`
+	Result NodeGetAttributesResult `fidl_offset_v1:"0" fidl_offset_v2:"0"`
+}
+
+var _mnodeWithCtxGetAttributesResponse = _bindings.CreateLazyMarshaler(nodeWithCtxGetAttributesResponse{})
+
+func (msg *nodeWithCtxGetAttributesResponse) Marshaler() _bindings.Marshaler {
+	return _mnodeWithCtxGetAttributesResponse
+}
+
+type nodeWithCtxSetAttrRequest struct {
+	_          struct{}       `fidl:"s" fidl_size_v1:"64" fidl_alignment_v1:"8" fidl_size_v2:"64" fidl_alignment_v2:"8"`
+	Flags      uint32         `fidl_offset_v1:"0" fidl_offset_v2:"0"`
+	Attributes NodeAttributes `fidl_offset_v1:"8" fidl_offset_v2:"8"`
+}
+
+var _mnodeWithCtxSetAttrRequest = _bindings.CreateLazyMarshaler(nodeWithCtxSetAttrRequest{})
+
+func (msg *nodeWithCtxSetAttrRequest) Marshaler() _bindings.Marshaler {
+	return _mnodeWithCtxSetAttrRequest
+}
+
+type nodeWithCtxSetAttrResponse struct {
+	_ struct{} `fidl:"s" fidl_size_v1:"8" fidl_alignment_v1:"8" fidl_size_v2:"8" fidl_alignment_v2:"8"`
+	S int32    `fidl_offset_v1:"0" fidl_offset_v2:"0"`
+}
+
+var _mnodeWithCtxSetAttrResponse = _bindings.CreateLazyMarshaler(nodeWithCtxSetAttrResponse{})
+
+func (msg *nodeWithCtxSetAttrResponse) Marshaler() _bindings.Marshaler {
+	return _mnodeWithCtxSetAttrResponse
+}
+
+type nodeWithCtxUpdateAttributesRequest struct {
+	_          struct{}        `fidl:"s" fidl_size_v1:"16" fidl_alignment_v1:"8" fidl_size_v2:"16" fidl_alignment_v2:"8"`
+	Attributes NodeAttributes2 `fidl_offset_v1:"0" fidl_offset_v2:"0"`
+}
+
+var _mnodeWithCtxUpdateAttributesRequest = _bindings.CreateLazyMarshaler(nodeWithCtxUpdateAttributesRequest{})
+
+func (msg *nodeWithCtxUpdateAttributesRequest) Marshaler() _bindings.Marshaler {
+	return _mnodeWithCtxUpdateAttributesRequest
+}
+
+type nodeWithCtxUpdateAttributesResponse struct {
+	_      struct{}                   `fidl:"s" fidl_size_v1:"24" fidl_alignment_v1:"8" fidl_size_v2:"16" fidl_alignment_v2:"8"`
+	Result NodeUpdateAttributesResult `fidl_offset_v1:"0" fidl_offset_v2:"0"`
+}
+
+var _mnodeWithCtxUpdateAttributesResponse = _bindings.CreateLazyMarshaler(nodeWithCtxUpdateAttributesResponse{})
+
+func (msg *nodeWithCtxUpdateAttributesResponse) Marshaler() _bindings.Marshaler {
+	return _mnodeWithCtxUpdateAttributesResponse
+}
+
+type nodeWithCtxNodeGetFlagsResponse struct {
+	_     struct{} `fidl:"s" fidl_size_v1:"8" fidl_alignment_v1:"8" fidl_size_v2:"8" fidl_alignment_v2:"8"`
+	S     int32    `fidl_offset_v1:"0" fidl_offset_v2:"0"`
+	Flags uint32   `fidl_offset_v1:"4" fidl_offset_v2:"4"`
+}
+
+var _mnodeWithCtxNodeGetFlagsResponse = _bindings.CreateLazyMarshaler(nodeWithCtxNodeGetFlagsResponse{})
+
+func (msg *nodeWithCtxNodeGetFlagsResponse) Marshaler() _bindings.Marshaler {
+	return _mnodeWithCtxNodeGetFlagsResponse
+}
+
+type nodeWithCtxNodeSetFlagsRequest struct {
+	_     struct{} `fidl:"s" fidl_size_v1:"8" fidl_alignment_v1:"8" fidl_size_v2:"8" fidl_alignment_v2:"8"`
+	Flags uint32   `fidl_offset_v1:"0" fidl_offset_v2:"0"`
+}
+
+var _mnodeWithCtxNodeSetFlagsRequest = _bindings.CreateLazyMarshaler(nodeWithCtxNodeSetFlagsRequest{})
+
+func (msg *nodeWithCtxNodeSetFlagsRequest) Marshaler() _bindings.Marshaler {
+	return _mnodeWithCtxNodeSetFlagsRequest
+}
+
+type nodeWithCtxNodeSetFlagsResponse struct {
+	_ struct{} `fidl:"s" fidl_size_v1:"8" fidl_alignment_v1:"8" fidl_size_v2:"8" fidl_alignment_v2:"8"`
+	S int32    `fidl_offset_v1:"0" fidl_offset_v2:"0"`
+}
+
+var _mnodeWithCtxNodeSetFlagsResponse = _bindings.CreateLazyMarshaler(nodeWithCtxNodeSetFlagsResponse{})
+
+func (msg *nodeWithCtxNodeSetFlagsResponse) Marshaler() _bindings.Marshaler {
+	return _mnodeWithCtxNodeSetFlagsResponse
+}
+
+type I_representationTag uint64
+
+const (
+	Representation_unknownData   = 0  // 0x00000000
+	RepresentationConnector      = 1  // 0x00000001
+	RepresentationDirectory      = 2  // 0x00000002
+	RepresentationFile           = 3  // 0x00000003
+	RepresentationMemory         = 4  // 0x00000004
+	RepresentationPipe           = 5  // 0x00000005
+	RepresentationDevice         = 6  // 0x00000006
+	RepresentationTty            = 7  // 0x00000007
+	RepresentationDatagramSocket = 8  // 0x00000008
+	RepresentationStreamSocket   = 9  // 0x00000009
+	RepresentationRawSocket      = 10 // 0x0000000a
+)
+
+// Describes how the connection should be handled, and provides auxiliary
+// handles and information for the connection where applicable.
+// Refer to [`Node.Describe`] and [`Node.OnConnectionInfo`].
+//
+// If handles are returned which offer alternative ways of access to the node,
+// the rights on the handles should correspond to the rights on the connection.
+//
+// If the client specified more than one protocol in `protocols` during
+// [`Directory.Open`] or [`Node.Reopen`], the [`Representation`] xunion carries
+// additionally the result of the connection-time negotiation via its tag.
+//
+// The elements have one-to-one correspondence with the members of
+// [`NodeProtocols`].
+type Representation struct {
+	I_representationTag `fidl:"x" fidl_size_v1:"24" fidl_alignment_v1:"8" fidl_size_v2:"16" fidl_alignment_v2:"8" fidl_resource:"true"`
+	I_unknownData       interface{}
+	// See [`NodeProtocols.CONNECTOR`].
+	Connector ConnectorInfo `fidl_ordinal:"1"`
+	// See [`NodeProtocols.DIRECTORY`].
+	Directory DirectoryInfo `fidl_ordinal:"2"`
+	// See [`NodeProtocols.FILE`].
+	File FileInfo `fidl_ordinal:"3"`
+	// See [`NodeProtocols.MEMORY`].
+	Memory MemoryInfo `fidl_ordinal:"4"`
+	// See [`NodeProtocols.PIPE`].
+	Pipe   PipeInfo   `fidl_ordinal:"5"`
+	Device DeviceInfo `fidl_ordinal:"6"`
+	Tty    TtyInfo    `fidl_ordinal:"7"`
+	// See [`NodeProtocols.DATAGRAM_SOCKET`].
+	DatagramSocket DatagramSocketInfo `fidl_ordinal:"8"`
+	// See [`NodeProtocols.STREAM_SOCKET`].
+	StreamSocket StreamSocketInfo `fidl_ordinal:"9"`
+	// See [`NodeProtocols.RAW_SOCKET`].
+	RawSocket RawSocketInfo `fidl_ordinal:"10"`
+}
+
+func (_m *Representation) reset() {
+	switch _m.I_representationTag {
+	case 1:
+		var _zeroed ConnectorInfo
+		_m.Connector = _zeroed
+	case 2:
+		var _zeroed DirectoryInfo
+		_m.Directory = _zeroed
+	case 3:
+		var _zeroed FileInfo
+		_m.File = _zeroed
+	case 4:
+		var _zeroed MemoryInfo
+		_m.Memory = _zeroed
+	case 5:
+		var _zeroed PipeInfo
+		_m.Pipe = _zeroed
+	case 6:
+		var _zeroed DeviceInfo
+		_m.Device = _zeroed
+	case 7:
+		var _zeroed TtyInfo
+		_m.Tty = _zeroed
+	case 8:
+		var _zeroed DatagramSocketInfo
+		_m.DatagramSocket = _zeroed
+	case 9:
+		var _zeroed StreamSocketInfo
+		_m.StreamSocket = _zeroed
+	case 10:
+		var _zeroed RawSocketInfo
+		_m.RawSocket = _zeroed
+	default:
+		var _zeroed interface{}
+		_m.I_unknownData = _zeroed
+	}
+}
+
+func (_m *Representation) Which() I_representationTag {
+	switch _m.I_representationTag {
+	case 1:
+		return RepresentationConnector
+	case 2:
+		return RepresentationDirectory
+	case 3:
+		return RepresentationFile
+	case 4:
+		return RepresentationMemory
+	case 5:
+		return RepresentationPipe
+	case 6:
+		return RepresentationDevice
+	case 7:
+		return RepresentationTty
+	case 8:
+		return RepresentationDatagramSocket
+	case 9:
+		return RepresentationStreamSocket
+	case 10:
+		return RepresentationRawSocket
+	default:
+		return Representation_unknownData
+	}
+}
+
+func (_m *Representation) Ordinal() uint64 {
+	return uint64(_m.I_representationTag)
+}
+
+func (_m *Representation) SetConnector(connector ConnectorInfo) {
+	_m.reset()
+	_m.I_representationTag = RepresentationConnector
+	_m.Connector = connector
+}
+
+func RepresentationWithConnector(connector ConnectorInfo) Representation {
+	var _u Representation
+	_u.SetConnector(connector)
+	return _u
+}
+
+func (_m *Representation) SetDirectory(directory DirectoryInfo) {
+	_m.reset()
+	_m.I_representationTag = RepresentationDirectory
+	_m.Directory = directory
+}
+
+func RepresentationWithDirectory(directory DirectoryInfo) Representation {
+	var _u Representation
+	_u.SetDirectory(directory)
+	return _u
+}
+
+func (_m *Representation) SetFile(file FileInfo) {
+	_m.reset()
+	_m.I_representationTag = RepresentationFile
+	_m.File = file
+}
+
+func RepresentationWithFile(file FileInfo) Representation {
+	var _u Representation
+	_u.SetFile(file)
+	return _u
+}
+
+func (_m *Representation) SetMemory(memory MemoryInfo) {
+	_m.reset()
+	_m.I_representationTag = RepresentationMemory
+	_m.Memory = memory
+}
+
+func RepresentationWithMemory(memory MemoryInfo) Representation {
+	var _u Representation
+	_u.SetMemory(memory)
+	return _u
+}
+
+func (_m *Representation) SetPipe(pipe PipeInfo) {
+	_m.reset()
+	_m.I_representationTag = RepresentationPipe
+	_m.Pipe = pipe
+}
+
+func RepresentationWithPipe(pipe PipeInfo) Representation {
+	var _u Representation
+	_u.SetPipe(pipe)
+	return _u
+}
+
+func (_m *Representation) SetDevice(device DeviceInfo) {
+	_m.reset()
+	_m.I_representationTag = RepresentationDevice
+	_m.Device = device
+}
+
+func RepresentationWithDevice(device DeviceInfo) Representation {
+	var _u Representation
+	_u.SetDevice(device)
+	return _u
+}
+
+func (_m *Representation) SetTty(tty TtyInfo) {
+	_m.reset()
+	_m.I_representationTag = RepresentationTty
+	_m.Tty = tty
+}
+
+func RepresentationWithTty(tty TtyInfo) Representation {
+	var _u Representation
+	_u.SetTty(tty)
+	return _u
+}
+
+func (_m *Representation) SetDatagramSocket(datagramSocket DatagramSocketInfo) {
+	_m.reset()
+	_m.I_representationTag = RepresentationDatagramSocket
+	_m.DatagramSocket = datagramSocket
+}
+
+func RepresentationWithDatagramSocket(datagramSocket DatagramSocketInfo) Representation {
+	var _u Representation
+	_u.SetDatagramSocket(datagramSocket)
+	return _u
+}
+
+func (_m *Representation) SetStreamSocket(streamSocket StreamSocketInfo) {
+	_m.reset()
+	_m.I_representationTag = RepresentationStreamSocket
+	_m.StreamSocket = streamSocket
+}
+
+func RepresentationWithStreamSocket(streamSocket StreamSocketInfo) Representation {
+	var _u Representation
+	_u.SetStreamSocket(streamSocket)
+	return _u
+}
+
+func (_m *Representation) SetRawSocket(rawSocket RawSocketInfo) {
+	_m.reset()
+	_m.I_representationTag = RepresentationRawSocket
+	_m.RawSocket = rawSocket
+}
+
+func RepresentationWithRawSocket(rawSocket RawSocketInfo) Representation {
+	var _u Representation
+	_u.SetRawSocket(rawSocket)
+	return _u
+}
+func (_m *Representation) GetUnknownData() _bindings.UnknownData {
+	return _m.I_unknownData.(_bindings.UnknownData)
 }
 
 type I_directoryUnlinkResultTag uint64
@@ -1843,6 +2852,622 @@ func DirectoryRename2ResultWithErr(err int32) DirectoryRename2Result {
 	return _u
 }
 
+type I_fileRead2ResultTag uint64
+
+const (
+	FileRead2ResultResponse = 1 // 0x00000001
+	FileRead2ResultErr      = 2 // 0x00000002
+)
+
+type FileRead2Result struct {
+	I_fileRead2ResultTag `fidl:"x!" fidl_size_v1:"24" fidl_alignment_v1:"8" fidl_size_v2:"16" fidl_alignment_v2:"8" fidl_resource:"false"`
+	Response             FileRead2Response `fidl_ordinal:"1"`
+	Err                  int32             `fidl_ordinal:"2"`
+}
+
+func (_m *FileRead2Result) reset() {
+	switch _m.I_fileRead2ResultTag {
+	case 1:
+		var _zeroed FileRead2Response
+		_m.Response = _zeroed
+	case 2:
+		var _zeroed int32
+		_m.Err = _zeroed
+	}
+}
+
+func (_m *FileRead2Result) Which() I_fileRead2ResultTag {
+	return _m.I_fileRead2ResultTag
+}
+
+func (_m *FileRead2Result) Ordinal() uint64 {
+	return uint64(_m.I_fileRead2ResultTag)
+}
+
+func (_m *FileRead2Result) SetResponse(response FileRead2Response) {
+	_m.reset()
+	_m.I_fileRead2ResultTag = FileRead2ResultResponse
+	_m.Response = response
+}
+
+func FileRead2ResultWithResponse(response FileRead2Response) FileRead2Result {
+	var _u FileRead2Result
+	_u.SetResponse(response)
+	return _u
+}
+
+func (_m *FileRead2Result) SetErr(err int32) {
+	_m.reset()
+	_m.I_fileRead2ResultTag = FileRead2ResultErr
+	_m.Err = err
+}
+
+func FileRead2ResultWithErr(err int32) FileRead2Result {
+	var _u FileRead2Result
+	_u.SetErr(err)
+	return _u
+}
+
+type I_fileReadAt2ResultTag uint64
+
+const (
+	FileReadAt2ResultResponse = 1 // 0x00000001
+	FileReadAt2ResultErr      = 2 // 0x00000002
+)
+
+type FileReadAt2Result struct {
+	I_fileReadAt2ResultTag `fidl:"x!" fidl_size_v1:"24" fidl_alignment_v1:"8" fidl_size_v2:"16" fidl_alignment_v2:"8" fidl_resource:"false"`
+	Response               FileReadAt2Response `fidl_ordinal:"1"`
+	Err                    int32               `fidl_ordinal:"2"`
+}
+
+func (_m *FileReadAt2Result) reset() {
+	switch _m.I_fileReadAt2ResultTag {
+	case 1:
+		var _zeroed FileReadAt2Response
+		_m.Response = _zeroed
+	case 2:
+		var _zeroed int32
+		_m.Err = _zeroed
+	}
+}
+
+func (_m *FileReadAt2Result) Which() I_fileReadAt2ResultTag {
+	return _m.I_fileReadAt2ResultTag
+}
+
+func (_m *FileReadAt2Result) Ordinal() uint64 {
+	return uint64(_m.I_fileReadAt2ResultTag)
+}
+
+func (_m *FileReadAt2Result) SetResponse(response FileReadAt2Response) {
+	_m.reset()
+	_m.I_fileReadAt2ResultTag = FileReadAt2ResultResponse
+	_m.Response = response
+}
+
+func FileReadAt2ResultWithResponse(response FileReadAt2Response) FileReadAt2Result {
+	var _u FileReadAt2Result
+	_u.SetResponse(response)
+	return _u
+}
+
+func (_m *FileReadAt2Result) SetErr(err int32) {
+	_m.reset()
+	_m.I_fileReadAt2ResultTag = FileReadAt2ResultErr
+	_m.Err = err
+}
+
+func FileReadAt2ResultWithErr(err int32) FileReadAt2Result {
+	var _u FileReadAt2Result
+	_u.SetErr(err)
+	return _u
+}
+
+type I_fileWrite2ResultTag uint64
+
+const (
+	FileWrite2ResultResponse = 1 // 0x00000001
+	FileWrite2ResultErr      = 2 // 0x00000002
+)
+
+type FileWrite2Result struct {
+	I_fileWrite2ResultTag `fidl:"x!" fidl_size_v1:"24" fidl_alignment_v1:"8" fidl_size_v2:"16" fidl_alignment_v2:"8" fidl_resource:"false"`
+	Response              FileWrite2Response `fidl_ordinal:"1"`
+	Err                   int32              `fidl_ordinal:"2"`
+}
+
+func (_m *FileWrite2Result) reset() {
+	switch _m.I_fileWrite2ResultTag {
+	case 1:
+		var _zeroed FileWrite2Response
+		_m.Response = _zeroed
+	case 2:
+		var _zeroed int32
+		_m.Err = _zeroed
+	}
+}
+
+func (_m *FileWrite2Result) Which() I_fileWrite2ResultTag {
+	return _m.I_fileWrite2ResultTag
+}
+
+func (_m *FileWrite2Result) Ordinal() uint64 {
+	return uint64(_m.I_fileWrite2ResultTag)
+}
+
+func (_m *FileWrite2Result) SetResponse(response FileWrite2Response) {
+	_m.reset()
+	_m.I_fileWrite2ResultTag = FileWrite2ResultResponse
+	_m.Response = response
+}
+
+func FileWrite2ResultWithResponse(response FileWrite2Response) FileWrite2Result {
+	var _u FileWrite2Result
+	_u.SetResponse(response)
+	return _u
+}
+
+func (_m *FileWrite2Result) SetErr(err int32) {
+	_m.reset()
+	_m.I_fileWrite2ResultTag = FileWrite2ResultErr
+	_m.Err = err
+}
+
+func FileWrite2ResultWithErr(err int32) FileWrite2Result {
+	var _u FileWrite2Result
+	_u.SetErr(err)
+	return _u
+}
+
+type I_fileWriteAt2ResultTag uint64
+
+const (
+	FileWriteAt2ResultResponse = 1 // 0x00000001
+	FileWriteAt2ResultErr      = 2 // 0x00000002
+)
+
+type FileWriteAt2Result struct {
+	I_fileWriteAt2ResultTag `fidl:"x!" fidl_size_v1:"24" fidl_alignment_v1:"8" fidl_size_v2:"16" fidl_alignment_v2:"8" fidl_resource:"false"`
+	Response                FileWriteAt2Response `fidl_ordinal:"1"`
+	Err                     int32                `fidl_ordinal:"2"`
+}
+
+func (_m *FileWriteAt2Result) reset() {
+	switch _m.I_fileWriteAt2ResultTag {
+	case 1:
+		var _zeroed FileWriteAt2Response
+		_m.Response = _zeroed
+	case 2:
+		var _zeroed int32
+		_m.Err = _zeroed
+	}
+}
+
+func (_m *FileWriteAt2Result) Which() I_fileWriteAt2ResultTag {
+	return _m.I_fileWriteAt2ResultTag
+}
+
+func (_m *FileWriteAt2Result) Ordinal() uint64 {
+	return uint64(_m.I_fileWriteAt2ResultTag)
+}
+
+func (_m *FileWriteAt2Result) SetResponse(response FileWriteAt2Response) {
+	_m.reset()
+	_m.I_fileWriteAt2ResultTag = FileWriteAt2ResultResponse
+	_m.Response = response
+}
+
+func FileWriteAt2ResultWithResponse(response FileWriteAt2Response) FileWriteAt2Result {
+	var _u FileWriteAt2Result
+	_u.SetResponse(response)
+	return _u
+}
+
+func (_m *FileWriteAt2Result) SetErr(err int32) {
+	_m.reset()
+	_m.I_fileWriteAt2ResultTag = FileWriteAt2ResultErr
+	_m.Err = err
+}
+
+func FileWriteAt2ResultWithErr(err int32) FileWriteAt2Result {
+	var _u FileWriteAt2Result
+	_u.SetErr(err)
+	return _u
+}
+
+type I_fileSeek2ResultTag uint64
+
+const (
+	FileSeek2ResultResponse = 1 // 0x00000001
+	FileSeek2ResultErr      = 2 // 0x00000002
+)
+
+type FileSeek2Result struct {
+	I_fileSeek2ResultTag `fidl:"x!" fidl_size_v1:"24" fidl_alignment_v1:"8" fidl_size_v2:"16" fidl_alignment_v2:"8" fidl_resource:"false"`
+	Response             FileSeek2Response `fidl_ordinal:"1"`
+	Err                  int32             `fidl_ordinal:"2"`
+}
+
+func (_m *FileSeek2Result) reset() {
+	switch _m.I_fileSeek2ResultTag {
+	case 1:
+		var _zeroed FileSeek2Response
+		_m.Response = _zeroed
+	case 2:
+		var _zeroed int32
+		_m.Err = _zeroed
+	}
+}
+
+func (_m *FileSeek2Result) Which() I_fileSeek2ResultTag {
+	return _m.I_fileSeek2ResultTag
+}
+
+func (_m *FileSeek2Result) Ordinal() uint64 {
+	return uint64(_m.I_fileSeek2ResultTag)
+}
+
+func (_m *FileSeek2Result) SetResponse(response FileSeek2Response) {
+	_m.reset()
+	_m.I_fileSeek2ResultTag = FileSeek2ResultResponse
+	_m.Response = response
+}
+
+func FileSeek2ResultWithResponse(response FileSeek2Response) FileSeek2Result {
+	var _u FileSeek2Result
+	_u.SetResponse(response)
+	return _u
+}
+
+func (_m *FileSeek2Result) SetErr(err int32) {
+	_m.reset()
+	_m.I_fileSeek2ResultTag = FileSeek2ResultErr
+	_m.Err = err
+}
+
+func FileSeek2ResultWithErr(err int32) FileSeek2Result {
+	var _u FileSeek2Result
+	_u.SetErr(err)
+	return _u
+}
+
+type I_fileResizeResultTag uint64
+
+const (
+	FileResizeResultResponse = 1 // 0x00000001
+	FileResizeResultErr      = 2 // 0x00000002
+)
+
+type FileResizeResult struct {
+	I_fileResizeResultTag `fidl:"x!" fidl_size_v1:"24" fidl_alignment_v1:"8" fidl_size_v2:"16" fidl_alignment_v2:"8" fidl_resource:"false"`
+	Response              FileResizeResponse `fidl_ordinal:"1"`
+	Err                   int32              `fidl_ordinal:"2"`
+}
+
+func (_m *FileResizeResult) reset() {
+	switch _m.I_fileResizeResultTag {
+	case 1:
+		var _zeroed FileResizeResponse
+		_m.Response = _zeroed
+	case 2:
+		var _zeroed int32
+		_m.Err = _zeroed
+	}
+}
+
+func (_m *FileResizeResult) Which() I_fileResizeResultTag {
+	return _m.I_fileResizeResultTag
+}
+
+func (_m *FileResizeResult) Ordinal() uint64 {
+	return uint64(_m.I_fileResizeResultTag)
+}
+
+func (_m *FileResizeResult) SetResponse(response FileResizeResponse) {
+	_m.reset()
+	_m.I_fileResizeResultTag = FileResizeResultResponse
+	_m.Response = response
+}
+
+func FileResizeResultWithResponse(response FileResizeResponse) FileResizeResult {
+	var _u FileResizeResult
+	_u.SetResponse(response)
+	return _u
+}
+
+func (_m *FileResizeResult) SetErr(err int32) {
+	_m.reset()
+	_m.I_fileResizeResultTag = FileResizeResultErr
+	_m.Err = err
+}
+
+func FileResizeResultWithErr(err int32) FileResizeResult {
+	var _u FileResizeResult
+	_u.SetErr(err)
+	return _u
+}
+
+type I_fileGetBackingMemoryResultTag uint64
+
+const (
+	FileGetBackingMemoryResultResponse = 1 // 0x00000001
+	FileGetBackingMemoryResultErr      = 2 // 0x00000002
+)
+
+type FileGetBackingMemoryResult struct {
+	I_fileGetBackingMemoryResultTag `fidl:"x!" fidl_size_v1:"24" fidl_alignment_v1:"8" fidl_size_v2:"16" fidl_alignment_v2:"8" fidl_resource:"true"`
+	Response                        FileGetBackingMemoryResponse `fidl_ordinal:"1"`
+	Err                             int32                        `fidl_ordinal:"2"`
+}
+
+func (_m *FileGetBackingMemoryResult) reset() {
+	switch _m.I_fileGetBackingMemoryResultTag {
+	case 1:
+		var _zeroed FileGetBackingMemoryResponse
+		_m.Response = _zeroed
+	case 2:
+		var _zeroed int32
+		_m.Err = _zeroed
+	}
+}
+
+func (_m *FileGetBackingMemoryResult) Which() I_fileGetBackingMemoryResultTag {
+	return _m.I_fileGetBackingMemoryResultTag
+}
+
+func (_m *FileGetBackingMemoryResult) Ordinal() uint64 {
+	return uint64(_m.I_fileGetBackingMemoryResultTag)
+}
+
+func (_m *FileGetBackingMemoryResult) SetResponse(response FileGetBackingMemoryResponse) {
+	_m.reset()
+	_m.I_fileGetBackingMemoryResultTag = FileGetBackingMemoryResultResponse
+	_m.Response = response
+}
+
+func FileGetBackingMemoryResultWithResponse(response FileGetBackingMemoryResponse) FileGetBackingMemoryResult {
+	var _u FileGetBackingMemoryResult
+	_u.SetResponse(response)
+	return _u
+}
+
+func (_m *FileGetBackingMemoryResult) SetErr(err int32) {
+	_m.reset()
+	_m.I_fileGetBackingMemoryResultTag = FileGetBackingMemoryResultErr
+	_m.Err = err
+}
+
+func FileGetBackingMemoryResultWithErr(err int32) FileGetBackingMemoryResult {
+	var _u FileGetBackingMemoryResult
+	_u.SetErr(err)
+	return _u
+}
+
+type I_nodeClose2ResultTag uint64
+
+const (
+	NodeClose2ResultResponse = 1 // 0x00000001
+	NodeClose2ResultErr      = 2 // 0x00000002
+)
+
+type NodeClose2Result struct {
+	I_nodeClose2ResultTag `fidl:"x!" fidl_size_v1:"24" fidl_alignment_v1:"8" fidl_size_v2:"16" fidl_alignment_v2:"8" fidl_resource:"false"`
+	Response              NodeClose2Response `fidl_ordinal:"1"`
+	Err                   int32              `fidl_ordinal:"2"`
+}
+
+func (_m *NodeClose2Result) reset() {
+	switch _m.I_nodeClose2ResultTag {
+	case 1:
+		var _zeroed NodeClose2Response
+		_m.Response = _zeroed
+	case 2:
+		var _zeroed int32
+		_m.Err = _zeroed
+	}
+}
+
+func (_m *NodeClose2Result) Which() I_nodeClose2ResultTag {
+	return _m.I_nodeClose2ResultTag
+}
+
+func (_m *NodeClose2Result) Ordinal() uint64 {
+	return uint64(_m.I_nodeClose2ResultTag)
+}
+
+func (_m *NodeClose2Result) SetResponse(response NodeClose2Response) {
+	_m.reset()
+	_m.I_nodeClose2ResultTag = NodeClose2ResultResponse
+	_m.Response = response
+}
+
+func NodeClose2ResultWithResponse(response NodeClose2Response) NodeClose2Result {
+	var _u NodeClose2Result
+	_u.SetResponse(response)
+	return _u
+}
+
+func (_m *NodeClose2Result) SetErr(err int32) {
+	_m.reset()
+	_m.I_nodeClose2ResultTag = NodeClose2ResultErr
+	_m.Err = err
+}
+
+func NodeClose2ResultWithErr(err int32) NodeClose2Result {
+	var _u NodeClose2Result
+	_u.SetErr(err)
+	return _u
+}
+
+type I_nodeSync2ResultTag uint64
+
+const (
+	NodeSync2ResultResponse = 1 // 0x00000001
+	NodeSync2ResultErr      = 2 // 0x00000002
+)
+
+type NodeSync2Result struct {
+	I_nodeSync2ResultTag `fidl:"x!" fidl_size_v1:"24" fidl_alignment_v1:"8" fidl_size_v2:"16" fidl_alignment_v2:"8" fidl_resource:"false"`
+	Response             NodeSync2Response `fidl_ordinal:"1"`
+	Err                  int32             `fidl_ordinal:"2"`
+}
+
+func (_m *NodeSync2Result) reset() {
+	switch _m.I_nodeSync2ResultTag {
+	case 1:
+		var _zeroed NodeSync2Response
+		_m.Response = _zeroed
+	case 2:
+		var _zeroed int32
+		_m.Err = _zeroed
+	}
+}
+
+func (_m *NodeSync2Result) Which() I_nodeSync2ResultTag {
+	return _m.I_nodeSync2ResultTag
+}
+
+func (_m *NodeSync2Result) Ordinal() uint64 {
+	return uint64(_m.I_nodeSync2ResultTag)
+}
+
+func (_m *NodeSync2Result) SetResponse(response NodeSync2Response) {
+	_m.reset()
+	_m.I_nodeSync2ResultTag = NodeSync2ResultResponse
+	_m.Response = response
+}
+
+func NodeSync2ResultWithResponse(response NodeSync2Response) NodeSync2Result {
+	var _u NodeSync2Result
+	_u.SetResponse(response)
+	return _u
+}
+
+func (_m *NodeSync2Result) SetErr(err int32) {
+	_m.reset()
+	_m.I_nodeSync2ResultTag = NodeSync2ResultErr
+	_m.Err = err
+}
+
+func NodeSync2ResultWithErr(err int32) NodeSync2Result {
+	var _u NodeSync2Result
+	_u.SetErr(err)
+	return _u
+}
+
+type I_nodeGetAttributesResultTag uint64
+
+const (
+	NodeGetAttributesResultResponse = 1 // 0x00000001
+	NodeGetAttributesResultErr      = 2 // 0x00000002
+)
+
+type NodeGetAttributesResult struct {
+	I_nodeGetAttributesResultTag `fidl:"x!" fidl_size_v1:"24" fidl_alignment_v1:"8" fidl_size_v2:"16" fidl_alignment_v2:"8" fidl_resource:"false"`
+	Response                     NodeGetAttributesResponse `fidl_ordinal:"1"`
+	Err                          int32                     `fidl_ordinal:"2"`
+}
+
+func (_m *NodeGetAttributesResult) reset() {
+	switch _m.I_nodeGetAttributesResultTag {
+	case 1:
+		var _zeroed NodeGetAttributesResponse
+		_m.Response = _zeroed
+	case 2:
+		var _zeroed int32
+		_m.Err = _zeroed
+	}
+}
+
+func (_m *NodeGetAttributesResult) Which() I_nodeGetAttributesResultTag {
+	return _m.I_nodeGetAttributesResultTag
+}
+
+func (_m *NodeGetAttributesResult) Ordinal() uint64 {
+	return uint64(_m.I_nodeGetAttributesResultTag)
+}
+
+func (_m *NodeGetAttributesResult) SetResponse(response NodeGetAttributesResponse) {
+	_m.reset()
+	_m.I_nodeGetAttributesResultTag = NodeGetAttributesResultResponse
+	_m.Response = response
+}
+
+func NodeGetAttributesResultWithResponse(response NodeGetAttributesResponse) NodeGetAttributesResult {
+	var _u NodeGetAttributesResult
+	_u.SetResponse(response)
+	return _u
+}
+
+func (_m *NodeGetAttributesResult) SetErr(err int32) {
+	_m.reset()
+	_m.I_nodeGetAttributesResultTag = NodeGetAttributesResultErr
+	_m.Err = err
+}
+
+func NodeGetAttributesResultWithErr(err int32) NodeGetAttributesResult {
+	var _u NodeGetAttributesResult
+	_u.SetErr(err)
+	return _u
+}
+
+type I_nodeUpdateAttributesResultTag uint64
+
+const (
+	NodeUpdateAttributesResultResponse = 1 // 0x00000001
+	NodeUpdateAttributesResultErr      = 2 // 0x00000002
+)
+
+type NodeUpdateAttributesResult struct {
+	I_nodeUpdateAttributesResultTag `fidl:"x!" fidl_size_v1:"24" fidl_alignment_v1:"8" fidl_size_v2:"16" fidl_alignment_v2:"8" fidl_resource:"false"`
+	Response                        NodeUpdateAttributesResponse `fidl_ordinal:"1"`
+	Err                             int32                        `fidl_ordinal:"2"`
+}
+
+func (_m *NodeUpdateAttributesResult) reset() {
+	switch _m.I_nodeUpdateAttributesResultTag {
+	case 1:
+		var _zeroed NodeUpdateAttributesResponse
+		_m.Response = _zeroed
+	case 2:
+		var _zeroed int32
+		_m.Err = _zeroed
+	}
+}
+
+func (_m *NodeUpdateAttributesResult) Which() I_nodeUpdateAttributesResultTag {
+	return _m.I_nodeUpdateAttributesResultTag
+}
+
+func (_m *NodeUpdateAttributesResult) Ordinal() uint64 {
+	return uint64(_m.I_nodeUpdateAttributesResultTag)
+}
+
+func (_m *NodeUpdateAttributesResult) SetResponse(response NodeUpdateAttributesResponse) {
+	_m.reset()
+	_m.I_nodeUpdateAttributesResultTag = NodeUpdateAttributesResultResponse
+	_m.Response = response
+}
+
+func NodeUpdateAttributesResultWithResponse(response NodeUpdateAttributesResponse) NodeUpdateAttributesResult {
+	var _u NodeUpdateAttributesResult
+	_u.SetResponse(response)
+	return _u
+}
+
+func (_m *NodeUpdateAttributesResult) SetErr(err int32) {
+	_m.reset()
+	_m.I_nodeUpdateAttributesResultTag = NodeUpdateAttributesResultErr
+	_m.Err = err
+}
+
+func NodeUpdateAttributesResultWithErr(err int32) NodeUpdateAttributesResult {
+	var _u NodeUpdateAttributesResult
+	_u.SetErr(err)
+	return _u
+}
+
 type I_nodeInfoTag uint64
 
 const (
@@ -1856,6 +3481,7 @@ const (
 	NodeInfoDatagramSocket = 9  // 0x00000009
 	NodeInfoStreamSocket   = 10 // 0x0000000a
 	NodeInfoRawSocket      = 11 // 0x0000000b
+	NodeInfoPacketSocket   = 12 // 0x0000000c
 )
 
 // Connection information.
@@ -1880,6 +3506,8 @@ type NodeInfo struct {
 	StreamSocket StreamSocket `fidl_ordinal:"10"`
 	// The connection composes [`fuchsia.posix.socket.raw/Socket`].
 	RawSocket RawSocket `fidl_ordinal:"11"`
+	// The connection composes [`fuchsia.posix.socket.packet/Socket`].
+	PacketSocket PacketSocket `fidl_ordinal:"12"`
 }
 
 func (_m *NodeInfo) reset() {
@@ -1914,6 +3542,9 @@ func (_m *NodeInfo) reset() {
 	case 11:
 		var _zeroed RawSocket
 		_m.RawSocket = _zeroed
+	case 12:
+		var _zeroed PacketSocket
+		_m.PacketSocket = _zeroed
 	}
 }
 
@@ -2045,999 +3676,1057 @@ func NodeInfoWithRawSocket(rawSocket RawSocket) NodeInfo {
 	return _u
 }
 
-const (
-	NodeCloneOrdinal        uint64 = 0x5a61678f293ce16f
-	NodeCloseOrdinal        uint64 = 0x5309c5bd1c33dc44
-	NodeDescribeOrdinal     uint64 = 0xffcec215078dea0
-	NodeOnOpenOrdinal       uint64 = 0x7fc7bbb1dbfd1972
-	NodeSyncOrdinal         uint64 = 0x189d88326c18b519
-	NodeGetAttrOrdinal      uint64 = 0x78985e216314dafd
-	NodeSetAttrOrdinal      uint64 = 0x4186c0f40d938f46
-	NodeNodeGetFlagsOrdinal uint64 = 0x5b88fffb8eda3aa1
-	NodeNodeSetFlagsOrdinal uint64 = 0x5295b76c71fde733
-)
+func (_m *NodeInfo) SetPacketSocket(packetSocket PacketSocket) {
+	_m.reset()
+	_m.I_nodeInfoTag = NodeInfoPacketSocket
+	_m.PacketSocket = packetSocket
+}
 
-type NodeWithCtxInterface _bindings.ChannelProxy
+func NodeInfoWithPacketSocket(packetSocket PacketSocket) NodeInfo {
+	var _u NodeInfo
+	_u.SetPacketSocket(packetSocket)
+	return _u
+}
 
-// Create another connection to the same remote object.
-//
-// `flags` may be any of:
-//
-// - `OPEN_RIGHT_*`
-// - `OPEN_FLAG_APPEND`
-// - `OPEN_FLAG_NO_REMOTE`
-// - `OPEN_FLAG_DESCRIBE`
-// - `CLONE_FLAG_SAME_RIGHTS`
-//
-// All other flags are ignored.
-//
-// The `OPEN_RIGHT_*` bits in `flags` request corresponding rights over the resulting
-// cloned object.
-// The cloned object must have rights less than or equal to the original object, otherwise
-// returns `ZX_ERR_ACCESS_DENIED`.
-// Alternatively, pass `CLONE_FLAG_SAME_RIGHTS` to inherit the rights on the source connection.
-// It is invalid to pass any of the `OPEN_RIGHT_*` flags together with
-// `CLONE_FLAG_SAME_RIGHTS`.
-func (p *NodeWithCtxInterface) Clone(ctx_ _bindings.Context, flags uint32, object NodeWithCtxInterfaceRequest) error {
-	req_ := &nodeWithCtxCloneRequest{
-		Flags:  flags,
-		Object: object,
+// Returns run-time information about a node that is specific to the
+// current connection.
+type ConnectionInfo struct {
+	_             struct{} `fidl:"t" fidl_size_v1:"16" fidl_alignment_v1:"8" fidl_size_v2:"16" fidl_alignment_v2:"8" fidl_resource:"true"`
+	I_unknownData interface{}
+	// The active variant corresponds to one of the supported protocols
+	// of the node, and represents the result of the connection-time
+	// negotiation. Provides auxiliary handles if applicable.
+	Representation        Representation `fidl_ordinal:"1"`
+	RepresentationPresent bool
+	// Information about the rights possessed by the current connection.
+	// Note: `rights` limits the set of operations allowed on the connection,
+	// but does not guarantee their availability. For example, one may have
+	// the [`Rights.EXECUTE`] right on a file connection, but the file itself
+	// does not have the `EXECUTE` ability, and hence cannot be executed.
+	// See [`ConnectionOptions.rights`].
+	Rights        Operations `fidl_ordinal:"2"`
+	RightsPresent bool
+	// The set of available operations on this channel. It is always the
+	// intersection between the rights possessed by this connection, and the
+	// abilities of the node. The value may be zero in the case of an empty
+	// intersection.
+	// See [`ConnectionOptions.rights`].
+	AvailableOperations        Operations `fidl_ordinal:"3"`
+	AvailableOperationsPresent bool
+}
+
+func (u *ConnectionInfo) SetRepresentation(representation Representation) {
+	u.Representation = representation
+	u.RepresentationPresent = true
+}
+
+func (u *ConnectionInfo) GetRepresentation() Representation {
+	return u.Representation
+}
+
+func (u *ConnectionInfo) GetRepresentationWithDefault(_default Representation) Representation {
+	if !u.HasRepresentation() {
+		return _default
 	}
-	err_ := ((*_bindings.ChannelProxy)(p)).Send(NodeCloneOrdinal, req_)
-	return err_
+	return u.Representation
 }
 
-// Terminates connection with object.
-//
-// This method does not require any rights.
-func (p *NodeWithCtxInterface) Close(ctx_ _bindings.Context) (int32, error) {
-	var req_ _bindings.Message
-	resp_ := &nodeWithCtxCloseResponse{}
-	err_ := ((*_bindings.ChannelProxy)(p)).Call(NodeCloseOrdinal, req_, resp_)
-	return resp_.S, err_
+func (u *ConnectionInfo) HasRepresentation() bool {
+	return u.RepresentationPresent
 }
 
-// Returns extra information about the type of the object.
-// If the `Describe` operation fails, the connection is closed.
-//
-// This method does not require any rights.
-func (p *NodeWithCtxInterface) Describe(ctx_ _bindings.Context) (NodeInfo, error) {
-	var req_ _bindings.Message
-	resp_ := &nodeWithCtxDescribeResponse{}
-	err_ := ((*_bindings.ChannelProxy)(p)).Call(NodeDescribeOrdinal, req_, resp_)
-	return resp_.Info, err_
+func (u *ConnectionInfo) ClearRepresentation() {
+	u.RepresentationPresent = false
 }
 
-// An event produced eagerly by a FIDL server if requested by `OPEN_FLAG_DESCRIBE`.
-//
-// Indicates the success or failure of the open operation, and optionally describes the
-// object. If the status is `ZX_OK`, `info` contains descriptive information about the object
-// (the same as would be returned by `Describe`).
-func (p *NodeWithCtxInterface) ExpectOnOpen(ctx_ _bindings.Context) (int32, *NodeInfo, error) {
-	resp_ := &nodeWithCtxOnOpenResponse{}
-	err_ := ((*_bindings.ChannelProxy)(p)).Recv(NodeOnOpenOrdinal, resp_)
-	return resp_.S, resp_.Info, err_
+func (u *ConnectionInfo) SetRights(rights Operations) {
+	u.Rights = rights
+	u.RightsPresent = true
 }
 
-// Synchronizes updates to the node to the underlying media, if it exists.
-//
-// This method does not require any rights.
-func (p *NodeWithCtxInterface) Sync(ctx_ _bindings.Context) (int32, error) {
-	var req_ _bindings.Message
-	resp_ := &nodeWithCtxSyncResponse{}
-	err_ := ((*_bindings.ChannelProxy)(p)).Call(NodeSyncOrdinal, req_, resp_)
-	return resp_.S, err_
+func (u *ConnectionInfo) GetRights() Operations {
+	return u.Rights
 }
 
-// Acquires information about the node.
-//
-// This method does not require any rights.
-func (p *NodeWithCtxInterface) GetAttr(ctx_ _bindings.Context) (int32, NodeAttributes, error) {
-	var req_ _bindings.Message
-	resp_ := &nodeWithCtxGetAttrResponse{}
-	err_ := ((*_bindings.ChannelProxy)(p)).Call(NodeGetAttrOrdinal, req_, resp_)
-	return resp_.S, resp_.Attributes, err_
-}
-
-// Updates information about the node.
-// `flags` may be any of `NODE_ATTRIBUTE_FLAG_*`.
-//
-// This method requires following rights: `OPEN_RIGHT_WRITABLE`, otherwise returns
-// `ZX_ERR_BAD_HANDLE`.
-func (p *NodeWithCtxInterface) SetAttr(ctx_ _bindings.Context, flags uint32, attributes NodeAttributes) (int32, error) {
-	req_ := &nodeWithCtxSetAttrRequest{
-		Flags:      flags,
-		Attributes: attributes,
+func (u *ConnectionInfo) GetRightsWithDefault(_default Operations) Operations {
+	if !u.HasRights() {
+		return _default
 	}
-	resp_ := &nodeWithCtxSetAttrResponse{}
-	err_ := ((*_bindings.ChannelProxy)(p)).Call(NodeSetAttrOrdinal, req_, resp_)
-	return resp_.S, err_
+	return u.Rights
 }
 
-// Acquires the `Directory.Open` rights and flags used to access this file.
-//
-// This method does not require any rights.
-// This method has the same functionality as GetFlags for File and is
-// meant as an in-progress replacement.
-func (p *NodeWithCtxInterface) NodeGetFlags(ctx_ _bindings.Context) (int32, uint32, error) {
-	var req_ _bindings.Message
-	resp_ := &nodeWithCtxNodeGetFlagsResponse{}
-	err_ := ((*_bindings.ChannelProxy)(p)).Call(NodeNodeGetFlagsOrdinal, req_, resp_)
-	return resp_.S, resp_.Flags, err_
+func (u *ConnectionInfo) HasRights() bool {
+	return u.RightsPresent
 }
 
-// Changes the `Directory.Open` flags used to access the file.
-// Supported flags which can be turned on / off:
-// - `OPEN_FLAG_APPEND`
-//
-// This method does not require any rights.
-// This method has the same functionality as SetFlags for File and is
-// meant as an in-progress replacement.
-func (p *NodeWithCtxInterface) NodeSetFlags(ctx_ _bindings.Context, flags uint32) (int32, error) {
-	req_ := &nodeWithCtxNodeSetFlagsRequest{
-		Flags: flags,
+func (u *ConnectionInfo) ClearRights() {
+	u.RightsPresent = false
+}
+
+func (u *ConnectionInfo) SetAvailableOperations(availableOperations Operations) {
+	u.AvailableOperations = availableOperations
+	u.AvailableOperationsPresent = true
+}
+
+func (u *ConnectionInfo) GetAvailableOperations() Operations {
+	return u.AvailableOperations
+}
+
+func (u *ConnectionInfo) GetAvailableOperationsWithDefault(_default Operations) Operations {
+	if !u.HasAvailableOperations() {
+		return _default
 	}
-	resp_ := &nodeWithCtxNodeSetFlagsResponse{}
-	err_ := ((*_bindings.ChannelProxy)(p)).Call(NodeNodeSetFlagsOrdinal, req_, resp_)
-	return resp_.S, err_
+	return u.AvailableOperations
 }
 
-// Node defines the minimal interface for entities which can be accessed in a filesystem.
-type NodeWithCtx interface {
-	// Create another connection to the same remote object.
-	//
-	// `flags` may be any of:
-	//
-	// - `OPEN_RIGHT_*`
-	// - `OPEN_FLAG_APPEND`
-	// - `OPEN_FLAG_NO_REMOTE`
-	// - `OPEN_FLAG_DESCRIBE`
-	// - `CLONE_FLAG_SAME_RIGHTS`
-	//
-	// All other flags are ignored.
-	//
-	// The `OPEN_RIGHT_*` bits in `flags` request corresponding rights over the resulting
-	// cloned object.
-	// The cloned object must have rights less than or equal to the original object, otherwise
-	// returns `ZX_ERR_ACCESS_DENIED`.
-	// Alternatively, pass `CLONE_FLAG_SAME_RIGHTS` to inherit the rights on the source connection.
-	// It is invalid to pass any of the `OPEN_RIGHT_*` flags together with
-	// `CLONE_FLAG_SAME_RIGHTS`.
-	Clone(ctx_ _bindings.Context, flags uint32, object NodeWithCtxInterfaceRequest) error
-	// Terminates connection with object.
-	//
-	// This method does not require any rights.
-	Close(ctx_ _bindings.Context) (int32, error)
-	// Returns extra information about the type of the object.
-	// If the `Describe` operation fails, the connection is closed.
-	//
-	// This method does not require any rights.
-	Describe(ctx_ _bindings.Context) (NodeInfo, error)
-	// An event produced eagerly by a FIDL server if requested by `OPEN_FLAG_DESCRIBE`.
-	//
-	// Indicates the success or failure of the open operation, and optionally describes the
-	// object. If the status is `ZX_OK`, `info` contains descriptive information about the object
-	// (the same as would be returned by `Describe`).
-	// Synchronizes updates to the node to the underlying media, if it exists.
-	//
-	// This method does not require any rights.
-	Sync(ctx_ _bindings.Context) (int32, error)
-	// Acquires information about the node.
-	//
-	// This method does not require any rights.
-	GetAttr(ctx_ _bindings.Context) (int32, NodeAttributes, error)
-	// Updates information about the node.
-	// `flags` may be any of `NODE_ATTRIBUTE_FLAG_*`.
-	//
-	// This method requires following rights: `OPEN_RIGHT_WRITABLE`, otherwise returns
-	// `ZX_ERR_BAD_HANDLE`.
-	SetAttr(ctx_ _bindings.Context, flags uint32, attributes NodeAttributes) (int32, error)
-	// Acquires the `Directory.Open` rights and flags used to access this file.
-	//
-	// This method does not require any rights.
-	// This method has the same functionality as GetFlags for File and is
-	// meant as an in-progress replacement.
-	NodeGetFlags(ctx_ _bindings.Context) (int32, uint32, error)
-	// Changes the `Directory.Open` flags used to access the file.
-	// Supported flags which can be turned on / off:
-	// - `OPEN_FLAG_APPEND`
-	//
-	// This method does not require any rights.
-	// This method has the same functionality as SetFlags for File and is
-	// meant as an in-progress replacement.
-	NodeSetFlags(ctx_ _bindings.Context, flags uint32) (int32, error)
+func (u *ConnectionInfo) HasAvailableOperations() bool {
+	return u.AvailableOperationsPresent
 }
 
-type NodeWithCtxTransitionalBase struct{}
-
-func (_ *NodeWithCtxTransitionalBase) NodeGetFlags(ctx_ _bindings.Context) (int32, uint32, error) {
-	panic("Not Implemented")
-}
-func (_ *NodeWithCtxTransitionalBase) NodeSetFlags(ctx_ _bindings.Context, flags uint32) (int32, error) {
-	panic("Not Implemented")
+func (u *ConnectionInfo) ClearAvailableOperations() {
+	u.AvailableOperationsPresent = false
 }
 
-type NodeWithCtxInterfaceRequest _bindings.InterfaceRequest
-
-func NewNodeWithCtxInterfaceRequest() (NodeWithCtxInterfaceRequest, *NodeWithCtxInterface, error) {
-	req, cli, err := _bindings.NewInterfaceRequest()
-	return NodeWithCtxInterfaceRequest(req), (*NodeWithCtxInterface)(cli), err
+func (u *ConnectionInfo) HasUnknownData() bool {
+	return u.I_unknownData != nil
 }
 
-type NodeWithCtxStub struct {
-	Impl NodeWithCtx
+func (u *ConnectionInfo) GetUnknownData() map[uint64]_bindings.UnknownData {
+	return u.I_unknownData.(map[uint64]_bindings.UnknownData)
 }
 
-func (s_ *NodeWithCtxStub) Dispatch(args_ _bindings.DispatchArgs) (_bindings.Message, bool, error) {
-	switch args_.Ordinal {
-	case NodeCloneOrdinal:
-		in_ := nodeWithCtxCloneRequest{}
-		marshalerCtx, ok := _bindings.GetMarshalerContext(args_.Ctx)
-		if !ok {
-			return nil, false, _bindings.ErrMissingMarshalerContext
-		}
-		if _, _, err_ := _bindings.UnmarshalWithContext(marshalerCtx, args_.Bytes, args_.HandleInfos, &in_); err_ != nil {
-			return nil, false, err_
-		}
-		err_ := s_.Impl.Clone(args_.Ctx, in_.Flags, in_.Object)
-		return nil, false, err_
-	case NodeCloseOrdinal:
-		s, err_ := s_.Impl.Close(args_.Ctx)
-		out_ := nodeWithCtxCloseResponse{}
-		out_.S = s
-		return &out_, true, err_
-	case NodeDescribeOrdinal:
-		info, err_ := s_.Impl.Describe(args_.Ctx)
-		out_ := nodeWithCtxDescribeResponse{}
-		out_.Info = info
-		return &out_, true, err_
-	case NodeSyncOrdinal:
-		s, err_ := s_.Impl.Sync(args_.Ctx)
-		out_ := nodeWithCtxSyncResponse{}
-		out_.S = s
-		return &out_, true, err_
-	case NodeGetAttrOrdinal:
-		s, attributes, err_ := s_.Impl.GetAttr(args_.Ctx)
-		out_ := nodeWithCtxGetAttrResponse{}
-		out_.S = s
-		out_.Attributes = attributes
-		return &out_, true, err_
-	case NodeSetAttrOrdinal:
-		in_ := nodeWithCtxSetAttrRequest{}
-		marshalerCtx, ok := _bindings.GetMarshalerContext(args_.Ctx)
-		if !ok {
-			return nil, false, _bindings.ErrMissingMarshalerContext
-		}
-		if _, _, err_ := _bindings.UnmarshalWithContext(marshalerCtx, args_.Bytes, args_.HandleInfos, &in_); err_ != nil {
-			return nil, false, err_
-		}
-		s, err_ := s_.Impl.SetAttr(args_.Ctx, in_.Flags, in_.Attributes)
-		out_ := nodeWithCtxSetAttrResponse{}
-		out_.S = s
-		return &out_, true, err_
-	case NodeNodeGetFlagsOrdinal:
-		s, flags, err_ := s_.Impl.NodeGetFlags(args_.Ctx)
-		out_ := nodeWithCtxNodeGetFlagsResponse{}
-		out_.S = s
-		out_.Flags = flags
-		return &out_, true, err_
-	case NodeNodeSetFlagsOrdinal:
-		in_ := nodeWithCtxNodeSetFlagsRequest{}
-		marshalerCtx, ok := _bindings.GetMarshalerContext(args_.Ctx)
-		if !ok {
-			return nil, false, _bindings.ErrMissingMarshalerContext
-		}
-		if _, _, err_ := _bindings.UnmarshalWithContext(marshalerCtx, args_.Bytes, args_.HandleInfos, &in_); err_ != nil {
-			return nil, false, err_
-		}
-		s, err_ := s_.Impl.NodeSetFlags(args_.Ctx, in_.Flags)
-		out_ := nodeWithCtxNodeSetFlagsResponse{}
-		out_.S = s
-		return &out_, true, err_
+// Auxiliary data for the connector representation of a node, used for
+// protocol discovery and connection.
+//
+// It supports connecting to arbitrary protocols exported by the filesystem
+// server at a path, including ones that do not compose [`fuchsia.io2/Node`].
+type ConnectorInfo struct {
+	_             struct{} `fidl:"t" fidl_size_v1:"16" fidl_alignment_v1:"8" fidl_size_v2:"16" fidl_alignment_v2:"8" fidl_resource:"true"`
+	I_unknownData interface{}
+}
+
+func (u *ConnectorInfo) HasUnknownData() bool {
+	return u.I_unknownData != nil
+}
+
+func (u *ConnectorInfo) GetUnknownData() map[uint64]_bindings.UnknownData {
+	return u.I_unknownData.(map[uint64]_bindings.UnknownData)
+}
+
+// Auxiliary data for the directory representation of a node.
+// The selection of this variant in [`Representation`] implies that the
+// connection speaks the [`fuchsia.io2/Directory`] protocol.
+type DirectoryInfo struct {
+	_             struct{} `fidl:"t" fidl_size_v1:"16" fidl_alignment_v1:"8" fidl_size_v2:"16" fidl_alignment_v2:"8" fidl_resource:"true"`
+	I_unknownData interface{}
+}
+
+func (u *DirectoryInfo) HasUnknownData() bool {
+	return u.I_unknownData != nil
+}
+
+func (u *DirectoryInfo) GetUnknownData() map[uint64]_bindings.UnknownData {
+	return u.I_unknownData.(map[uint64]_bindings.UnknownData)
+}
+
+// Auxiliary data for the file representation of a node.
+// The selection of this variant in [`Representation`] implies that the
+// connection speaks the [`fuchsia.io2/File`] protocol.
+type FileInfo struct {
+	_             struct{} `fidl:"t" fidl_size_v1:"16" fidl_alignment_v1:"8" fidl_size_v2:"16" fidl_alignment_v2:"8" fidl_resource:"true"`
+	I_unknownData interface{}
+	// An optional event which transmits information about an object's
+	// readability or writability. This event relays information about the
+	// underlying object, not the capability granted to client: this event
+	// may be signalled "readable" on a connection that does not have
+	// the capability to read.
+	//
+	// This event will be present if the following conditions are met:
+	//
+	// - The `available_operations` on the file connection is not empty.
+	// - The filesystem supports signalling readability/writability events.
+	//
+	// The [`FileSignal`] values may be observed on this event.
+	Observer        _zx.Event `fidl_handle_subtype:"5" fidl_handle_rights:"2147483648" fidl_bounds:"0" fidl_ordinal:"1"`
+	ObserverPresent bool
+	// Returns if the file is opened in append mode.
+	// In append mode, the seek offset is moved to the end before every
+	// write, the two steps performed in an atomic manner.
+	IsAppend        bool `fidl_ordinal:"2"`
+	IsAppendPresent bool
+	// An optional stream object, which can be used to read to and write from
+	// the file.
+	//
+	// Reading and writing the file using the stream object can be up to 20x
+	// faster than reading and writing the file using the Read and Write
+	// operations in the [`fuchsia.io2/File`] protocol.
+	Stream        _zx.Handle `fidl_handle_subtype:"31" fidl_handle_rights:"2147483648" fidl_bounds:"0" fidl_ordinal:"3"`
+	StreamPresent bool
+}
+
+func (u *FileInfo) SetObserver(observer _zx.Event) {
+	u.Observer = observer
+	u.ObserverPresent = true
+}
+
+func (u *FileInfo) GetObserver() _zx.Event {
+	return u.Observer
+}
+
+func (u *FileInfo) GetObserverWithDefault(_default _zx.Event) _zx.Event {
+	if !u.HasObserver() {
+		return _default
 	}
-	return nil, false, _bindings.ErrUnknownOrdinal
+	return u.Observer
 }
 
-type NodeEventProxy _bindings.ChannelProxy
+func (u *FileInfo) HasObserver() bool {
+	return u.ObserverPresent
+}
 
-func (p *NodeEventProxy) OnOpen(s int32, info *NodeInfo) error {
-	event_ := &nodeWithCtxOnOpenResponse{
-		S:    s,
-		Info: info,
+func (u *FileInfo) ClearObserver() {
+	u.ObserverPresent = false
+}
+
+func (u *FileInfo) SetIsAppend(isAppend bool) {
+	u.IsAppend = isAppend
+	u.IsAppendPresent = true
+}
+
+func (u *FileInfo) GetIsAppend() bool {
+	return u.IsAppend
+}
+
+func (u *FileInfo) GetIsAppendWithDefault(_default bool) bool {
+	if !u.HasIsAppend() {
+		return _default
 	}
-	return ((*_bindings.ChannelProxy)(p)).Send(NodeOnOpenOrdinal, event_)
+	return u.IsAppend
 }
 
-const (
-	FileCloneOrdinal        uint64 = 0x5a61678f293ce16f
-	FileCloseOrdinal        uint64 = 0x5309c5bd1c33dc44
-	FileDescribeOrdinal     uint64 = 0xffcec215078dea0
-	FileOnOpenOrdinal       uint64 = 0x7fc7bbb1dbfd1972
-	FileSyncOrdinal         uint64 = 0x189d88326c18b519
-	FileGetAttrOrdinal      uint64 = 0x78985e216314dafd
-	FileSetAttrOrdinal      uint64 = 0x4186c0f40d938f46
-	FileNodeGetFlagsOrdinal uint64 = 0x5b88fffb8eda3aa1
-	FileNodeSetFlagsOrdinal uint64 = 0x5295b76c71fde733
-	FileAdvisoryLockOrdinal uint64 = 0x6358e94c468026fa
-	FileReadOrdinal         uint64 = 0x29b2b7074c95208c
-	FileReadAtOrdinal       uint64 = 0x6527ee3fbc9c5749
-	FileWriteOrdinal        uint64 = 0x3b6432f57914225b
-	FileWriteAtOrdinal      uint64 = 0x4b29e1582ab379e4
-	FileSeekOrdinal         uint64 = 0x324968e9b8a0e394
-	FileTruncateOrdinal     uint64 = 0x5ec8f337359a2ddb
-	FileGetFlagsOrdinal     uint64 = 0x200be82ca523ab96
-	FileSetFlagsOrdinal     uint64 = 0x713f375258671141
-	FileGetBufferOrdinal    uint64 = 0x4b93b8486666d951
-)
+func (u *FileInfo) HasIsAppend() bool {
+	return u.IsAppendPresent
+}
 
-type FileWithCtxInterface _bindings.ChannelProxy
+func (u *FileInfo) ClearIsAppend() {
+	u.IsAppendPresent = false
+}
 
-// Create another connection to the same remote object.
-//
-// `flags` may be any of:
-//
-// - `OPEN_RIGHT_*`
-// - `OPEN_FLAG_APPEND`
-// - `OPEN_FLAG_NO_REMOTE`
-// - `OPEN_FLAG_DESCRIBE`
-// - `CLONE_FLAG_SAME_RIGHTS`
-//
-// All other flags are ignored.
-//
-// The `OPEN_RIGHT_*` bits in `flags` request corresponding rights over the resulting
-// cloned object.
-// The cloned object must have rights less than or equal to the original object, otherwise
-// returns `ZX_ERR_ACCESS_DENIED`.
-// Alternatively, pass `CLONE_FLAG_SAME_RIGHTS` to inherit the rights on the source connection.
-// It is invalid to pass any of the `OPEN_RIGHT_*` flags together with
-// `CLONE_FLAG_SAME_RIGHTS`.
-func (p *FileWithCtxInterface) Clone(ctx_ _bindings.Context, flags uint32, object NodeWithCtxInterfaceRequest) error {
-	req_ := &fileWithCtxCloneRequest{
-		Flags:  flags,
-		Object: object,
+func (u *FileInfo) SetStream(stream _zx.Handle) {
+	u.Stream = stream
+	u.StreamPresent = true
+}
+
+func (u *FileInfo) GetStream() _zx.Handle {
+	return u.Stream
+}
+
+func (u *FileInfo) GetStreamWithDefault(_default _zx.Handle) _zx.Handle {
+	if !u.HasStream() {
+		return _default
 	}
-	err_ := ((*_bindings.ChannelProxy)(p)).Send(FileCloneOrdinal, req_)
-	return err_
+	return u.Stream
 }
 
-// Terminates connection with object.
-//
-// This method does not require any rights.
-func (p *FileWithCtxInterface) Close(ctx_ _bindings.Context) (int32, error) {
-	var req_ _bindings.Message
-	resp_ := &fileWithCtxCloseResponse{}
-	err_ := ((*_bindings.ChannelProxy)(p)).Call(FileCloseOrdinal, req_, resp_)
-	return resp_.S, err_
+func (u *FileInfo) HasStream() bool {
+	return u.StreamPresent
 }
 
-// Returns extra information about the type of the object.
-// If the `Describe` operation fails, the connection is closed.
-//
-// This method does not require any rights.
-func (p *FileWithCtxInterface) Describe(ctx_ _bindings.Context) (NodeInfo, error) {
-	var req_ _bindings.Message
-	resp_ := &fileWithCtxDescribeResponse{}
-	err_ := ((*_bindings.ChannelProxy)(p)).Call(FileDescribeOrdinal, req_, resp_)
-	return resp_.Info, err_
+func (u *FileInfo) ClearStream() {
+	u.StreamPresent = false
 }
 
-// An event produced eagerly by a FIDL server if requested by `OPEN_FLAG_DESCRIBE`.
-//
-// Indicates the success or failure of the open operation, and optionally describes the
-// object. If the status is `ZX_OK`, `info` contains descriptive information about the object
-// (the same as would be returned by `Describe`).
-func (p *FileWithCtxInterface) ExpectOnOpen(ctx_ _bindings.Context) (int32, *NodeInfo, error) {
-	resp_ := &fileWithCtxOnOpenResponse{}
-	err_ := ((*_bindings.ChannelProxy)(p)).Recv(FileOnOpenOrdinal, resp_)
-	return resp_.S, resp_.Info, err_
+func (u *FileInfo) HasUnknownData() bool {
+	return u.I_unknownData != nil
 }
 
-// Synchronizes updates to the node to the underlying media, if it exists.
-//
-// This method does not require any rights.
-func (p *FileWithCtxInterface) Sync(ctx_ _bindings.Context) (int32, error) {
-	var req_ _bindings.Message
-	resp_ := &fileWithCtxSyncResponse{}
-	err_ := ((*_bindings.ChannelProxy)(p)).Call(FileSyncOrdinal, req_, resp_)
-	return resp_.S, err_
+func (u *FileInfo) GetUnknownData() map[uint64]_bindings.UnknownData {
+	return u.I_unknownData.(map[uint64]_bindings.UnknownData)
 }
 
-// Acquires information about the node.
-//
-// This method does not require any rights.
-func (p *FileWithCtxInterface) GetAttr(ctx_ _bindings.Context) (int32, NodeAttributes, error) {
-	var req_ _bindings.Message
-	resp_ := &fileWithCtxGetAttrResponse{}
-	err_ := ((*_bindings.ChannelProxy)(p)).Call(FileGetAttrOrdinal, req_, resp_)
-	return resp_.S, resp_.Attributes, err_
+// Auxiliary data for the memory object representation of a node.
+// The node is a file which is represented as a VMO.
+// The selection of this variant in [`Representation`] implies that the
+// connection speaks the [`fuchsia.io2/Memory`] protocol.
+type MemoryInfo struct {
+	_             struct{} `fidl:"t" fidl_size_v1:"16" fidl_alignment_v1:"8" fidl_size_v2:"16" fidl_alignment_v2:"8" fidl_resource:"true"`
+	I_unknownData interface{}
+	// Although a VMO is returned as a part of this structure, that VMO may
+	// back multiple files. To identify the logical portion of the VMO that
+	// represents the single file, offset and size are also supplied.
+	//
+	// If the range covers the entire VMO (i.e. the offset is zero and the
+	// length matches the size of the VMO), then all clients must receive a
+	// VMO with the same koid. This can be a duplicate of the same underlying
+	// page-aligned VMO.
+	//
+	// The rights on this VMO should correspond to the rights on the
+	// node connection.
+	Buffer        fuchsiamem.Range `fidl_ordinal:"1"`
+	BufferPresent bool
 }
 
-// Updates information about the node.
-// `flags` may be any of `NODE_ATTRIBUTE_FLAG_*`.
-//
-// This method requires following rights: `OPEN_RIGHT_WRITABLE`, otherwise returns
-// `ZX_ERR_BAD_HANDLE`.
-func (p *FileWithCtxInterface) SetAttr(ctx_ _bindings.Context, flags uint32, attributes NodeAttributes) (int32, error) {
-	req_ := &fileWithCtxSetAttrRequest{
-		Flags:      flags,
-		Attributes: attributes,
+func (u *MemoryInfo) SetBuffer(buffer fuchsiamem.Range) {
+	u.Buffer = buffer
+	u.BufferPresent = true
+}
+
+func (u *MemoryInfo) GetBuffer() fuchsiamem.Range {
+	return u.Buffer
+}
+
+func (u *MemoryInfo) GetBufferWithDefault(_default fuchsiamem.Range) fuchsiamem.Range {
+	if !u.HasBuffer() {
+		return _default
 	}
-	resp_ := &fileWithCtxSetAttrResponse{}
-	err_ := ((*_bindings.ChannelProxy)(p)).Call(FileSetAttrOrdinal, req_, resp_)
-	return resp_.S, err_
+	return u.Buffer
 }
 
-// Acquires the `Directory.Open` rights and flags used to access this file.
-//
-// This method does not require any rights.
-// This method has the same functionality as GetFlags for File and is
-// meant as an in-progress replacement.
-func (p *FileWithCtxInterface) NodeGetFlags(ctx_ _bindings.Context) (int32, uint32, error) {
-	var req_ _bindings.Message
-	resp_ := &fileWithCtxNodeGetFlagsResponse{}
-	err_ := ((*_bindings.ChannelProxy)(p)).Call(FileNodeGetFlagsOrdinal, req_, resp_)
-	return resp_.S, resp_.Flags, err_
+func (u *MemoryInfo) HasBuffer() bool {
+	return u.BufferPresent
 }
 
-// Changes the `Directory.Open` flags used to access the file.
-// Supported flags which can be turned on / off:
-// - `OPEN_FLAG_APPEND`
-//
-// This method does not require any rights.
-// This method has the same functionality as SetFlags for File and is
-// meant as an in-progress replacement.
-func (p *FileWithCtxInterface) NodeSetFlags(ctx_ _bindings.Context, flags uint32) (int32, error) {
-	req_ := &fileWithCtxNodeSetFlagsRequest{
-		Flags: flags,
+func (u *MemoryInfo) ClearBuffer() {
+	u.BufferPresent = false
+}
+
+func (u *MemoryInfo) HasUnknownData() bool {
+	return u.I_unknownData != nil
+}
+
+func (u *MemoryInfo) GetUnknownData() map[uint64]_bindings.UnknownData {
+	return u.I_unknownData.(map[uint64]_bindings.UnknownData)
+}
+
+// The pipe representation of a node.
+// A pipe is a data streaming interface, commonly used for standard in/out.
+// There is no universal requirement as to if it is uni- or bi-directional.
+// The selection of this variant in [`Representation`] implies that the
+// connection speaks the [`fuchsia.io2/Pipe`] protocol.
+type PipeInfo struct {
+	_             struct{} `fidl:"t" fidl_size_v1:"16" fidl_alignment_v1:"8" fidl_size_v2:"16" fidl_alignment_v2:"8" fidl_resource:"true"`
+	I_unknownData interface{}
+	// The backing socket transport for the pipe.
+	// The rights on this socket should correspond to the rights on the
+	// node connection.
+	Socket        _zx.Socket `fidl_handle_subtype:"14" fidl_handle_rights:"2147483648" fidl_bounds:"0" fidl_ordinal:"1"`
+	SocketPresent bool
+}
+
+func (u *PipeInfo) SetSocket(socket _zx.Socket) {
+	u.Socket = socket
+	u.SocketPresent = true
+}
+
+func (u *PipeInfo) GetSocket() _zx.Socket {
+	return u.Socket
+}
+
+func (u *PipeInfo) GetSocketWithDefault(_default _zx.Socket) _zx.Socket {
+	if !u.HasSocket() {
+		return _default
 	}
-	resp_ := &fileWithCtxNodeSetFlagsResponse{}
-	err_ := ((*_bindings.ChannelProxy)(p)).Call(FileNodeSetFlagsOrdinal, req_, resp_)
-	return resp_.S, err_
+	return u.Socket
 }
 
-// Acquires an advisory lock on the underlying file.
-//
-// The lock lasts until either this connection is closed or
-// this method is called with |AdvisoryLockType.UNLOCK| to release the lock
-// explicitly.
-//
-// Advisory locks are purely advisory. They do not prevent actual read or
-// write operations from occurring on the file, either through this
-// connection or through other connections.
-//
-// This method requires the following rights:
-//
-// * [`Rights.READ_BYTES`] if `request.type` is [`AdvisoryLockType.READ`].
-// * [`Rights.WRITE_BYTES`] if `request.type` is
-//   [`AdvisoryLockType.WRITE`].
-//
-// # Errors
-//
-// * `ZX_ERR_BAD_STATE` The specified type of lock cannot be acquired. For
-//   example, another connection might hold a conflicting lock type.
-// * `ZX_ERR_NOT_SUPPORTED` This file does not support advisory locking.
-// * `ZX_ERR_ACCESS_DENIED` This connection does not have sufficient rights
-//   to acquire the given type of lock.
-func (p *FileWithCtxInterface) AdvisoryLock(ctx_ _bindings.Context, request fuchsiaio2.AdvisoryLockRequest) (fuchsiaio2.AdvisoryLockingAdvisoryLockResult, error) {
-	req_ := &fileWithCtxAdvisoryLockRequest{
-		Request: request,
+func (u *PipeInfo) HasSocket() bool {
+	return u.SocketPresent
+}
+
+func (u *PipeInfo) ClearSocket() {
+	u.SocketPresent = false
+}
+
+func (u *PipeInfo) HasUnknownData() bool {
+	return u.I_unknownData != nil
+}
+
+func (u *PipeInfo) GetUnknownData() map[uint64]_bindings.UnknownData {
+	return u.I_unknownData.(map[uint64]_bindings.UnknownData)
+}
+
+// The debuglog representation of a node.
+// The selection of this variant in [`Representation`] implies that the
+// connection speaks the [`fuchsia.io2/Debuglog`] protocol.
+type DebuglogInfo struct {
+	_             struct{} `fidl:"t" fidl_size_v1:"16" fidl_alignment_v1:"8" fidl_size_v2:"16" fidl_alignment_v2:"8" fidl_resource:"true"`
+	I_unknownData interface{}
+	// The backing debuglog kernel object.
+	Debuglog        _zx.Log `fidl_handle_subtype:"12" fidl_handle_rights:"2147483648" fidl_bounds:"0" fidl_ordinal:"1"`
+	DebuglogPresent bool
+}
+
+func (u *DebuglogInfo) SetDebuglog(debuglog _zx.Log) {
+	u.Debuglog = debuglog
+	u.DebuglogPresent = true
+}
+
+func (u *DebuglogInfo) GetDebuglog() _zx.Log {
+	return u.Debuglog
+}
+
+func (u *DebuglogInfo) GetDebuglogWithDefault(_default _zx.Log) _zx.Log {
+	if !u.HasDebuglog() {
+		return _default
 	}
-	resp_ := &fileWithCtxAdvisoryLockResponse{}
-	err_ := ((*_bindings.ChannelProxy)(p)).Call(FileAdvisoryLockOrdinal, req_, resp_)
-	return resp_.Result, err_
+	return u.Debuglog
 }
 
-// Reads up to `count` bytes at the seek offset.
-// The seek offset is moved forward by the number of bytes read.
-//
-// This method requires the following rights: `OPEN_RIGHT_READABLE`, otherwise returns
-// `ZX_ERR_BAD_HANDLE`.
-//
-// Returns `ZX_ERR_OUT_OF_RANGE` if `count` is greater than `MAX_BUF`.
-func (p *FileWithCtxInterface) Read(ctx_ _bindings.Context, count uint64) (int32, []uint8, error) {
-	req_ := &fileWithCtxReadRequest{
-		Count: count,
+func (u *DebuglogInfo) HasDebuglog() bool {
+	return u.DebuglogPresent
+}
+
+func (u *DebuglogInfo) ClearDebuglog() {
+	u.DebuglogPresent = false
+}
+
+func (u *DebuglogInfo) HasUnknownData() bool {
+	return u.I_unknownData != nil
+}
+
+func (u *DebuglogInfo) GetUnknownData() map[uint64]_bindings.UnknownData {
+	return u.I_unknownData.(map[uint64]_bindings.UnknownData)
+}
+
+// The object may be cast to the shared interface of devices.
+type DeviceInfo struct {
+	_             struct{} `fidl:"t" fidl_size_v1:"16" fidl_alignment_v1:"8" fidl_size_v2:"16" fidl_alignment_v2:"8" fidl_resource:"true"`
+	I_unknownData interface{}
+	// An optional event which transmits information about a device's state.
+	//
+	// The [`DeviceSignal`] values may be observed on this event.
+	Event        _zx.Handle `fidl_handle_subtype:"16" fidl_handle_rights:"2147483648" fidl_bounds:"0" fidl_ordinal:"1"`
+	EventPresent bool
+}
+
+func (u *DeviceInfo) SetEvent(event _zx.Handle) {
+	u.Event = event
+	u.EventPresent = true
+}
+
+func (u *DeviceInfo) GetEvent() _zx.Handle {
+	return u.Event
+}
+
+func (u *DeviceInfo) GetEventWithDefault(_default _zx.Handle) _zx.Handle {
+	if !u.HasEvent() {
+		return _default
 	}
-	resp_ := &fileWithCtxReadResponse{}
-	err_ := ((*_bindings.ChannelProxy)(p)).Call(FileReadOrdinal, req_, resp_)
-	return resp_.S, resp_.Data, err_
+	return u.Event
 }
 
-// Reads up to `count` bytes at the provided offset.
-// Does not affect the seek offset.
-//
-// This method requires the following rights: `OPEN_RIGHT_READABLE`, otherwise returns
-// `ZX_ERR_BAD_HANDLE`.
-//
-// Returns `ZX_ERR_OUT_OF_RANGE` if `count` is greater than `MAX_BUF`.
-func (p *FileWithCtxInterface) ReadAt(ctx_ _bindings.Context, count uint64, offset uint64) (int32, []uint8, error) {
-	req_ := &fileWithCtxReadAtRequest{
-		Count:  count,
-		Offset: offset,
+func (u *DeviceInfo) HasEvent() bool {
+	return u.EventPresent
+}
+
+func (u *DeviceInfo) ClearEvent() {
+	u.EventPresent = false
+}
+
+func (u *DeviceInfo) HasUnknownData() bool {
+	return u.I_unknownData != nil
+}
+
+func (u *DeviceInfo) GetUnknownData() map[uint64]_bindings.UnknownData {
+	return u.I_unknownData.(map[uint64]_bindings.UnknownData)
+}
+
+// The object may be cast to a Tty interface.
+type TtyInfo struct {
+	_             struct{} `fidl:"t" fidl_size_v1:"16" fidl_alignment_v1:"8" fidl_size_v2:"16" fidl_alignment_v2:"8" fidl_resource:"true"`
+	I_unknownData interface{}
+	// An optional event which transmits information about a device's state.
+	//
+	// The [`DeviceSignal`] values may be observed on this event.
+	Event        _zx.Handle `fidl_handle_subtype:"16" fidl_handle_rights:"2147483648" fidl_bounds:"0" fidl_ordinal:"1"`
+	EventPresent bool
+}
+
+func (u *TtyInfo) SetEvent(event _zx.Handle) {
+	u.Event = event
+	u.EventPresent = true
+}
+
+func (u *TtyInfo) GetEvent() _zx.Handle {
+	return u.Event
+}
+
+func (u *TtyInfo) GetEventWithDefault(_default _zx.Handle) _zx.Handle {
+	if !u.HasEvent() {
+		return _default
 	}
-	resp_ := &fileWithCtxReadAtResponse{}
-	err_ := ((*_bindings.ChannelProxy)(p)).Call(FileReadAtOrdinal, req_, resp_)
-	return resp_.S, resp_.Data, err_
+	return u.Event
 }
 
-// Writes data at the seek offset.
-// The seek offset is moved forward by the number of bytes written.
-//
-// This method requires following rights: `OPEN_RIGHT_WRITABLE`, otherwise returns
-// `ZX_ERR_BAD_HANDLE`.
-func (p *FileWithCtxInterface) Write(ctx_ _bindings.Context, data []uint8) (int32, uint64, error) {
-	req_ := &fileWithCtxWriteRequest{
-		Data: data,
+func (u *TtyInfo) HasEvent() bool {
+	return u.EventPresent
+}
+
+func (u *TtyInfo) ClearEvent() {
+	u.EventPresent = false
+}
+
+func (u *TtyInfo) HasUnknownData() bool {
+	return u.I_unknownData != nil
+}
+
+func (u *TtyInfo) GetUnknownData() map[uint64]_bindings.UnknownData {
+	return u.I_unknownData.(map[uint64]_bindings.UnknownData)
+}
+
+// The connection composes [`fuchsia.posix.socket/DatagramSocket`].
+type DatagramSocketInfo struct {
+	_             struct{} `fidl:"t" fidl_size_v1:"16" fidl_alignment_v1:"8" fidl_size_v2:"16" fidl_alignment_v2:"8" fidl_resource:"true"`
+	I_unknownData interface{}
+	Event         _zx.Handle `fidl_handle_subtype:"16" fidl_handle_rights:"2147483648" fidl_bounds:"0" fidl_ordinal:"1"`
+	EventPresent  bool
+}
+
+func (u *DatagramSocketInfo) SetEvent(event _zx.Handle) {
+	u.Event = event
+	u.EventPresent = true
+}
+
+func (u *DatagramSocketInfo) GetEvent() _zx.Handle {
+	return u.Event
+}
+
+func (u *DatagramSocketInfo) GetEventWithDefault(_default _zx.Handle) _zx.Handle {
+	if !u.HasEvent() {
+		return _default
 	}
-	resp_ := &fileWithCtxWriteResponse{}
-	err_ := ((*_bindings.ChannelProxy)(p)).Call(FileWriteOrdinal, req_, resp_)
-	return resp_.S, resp_.Actual, err_
+	return u.Event
 }
 
-// Writes data to the provided offset.
-// Does not affect the seek offset.
-//
-// This method requires following rights: `OPEN_RIGHT_WRITABLE`, otherwise returns
-// `ZX_ERR_BAD_HANDLE`.
-func (p *FileWithCtxInterface) WriteAt(ctx_ _bindings.Context, data []uint8, offset uint64) (int32, uint64, error) {
-	req_ := &fileWithCtxWriteAtRequest{
-		Data:   data,
-		Offset: offset,
+func (u *DatagramSocketInfo) HasEvent() bool {
+	return u.EventPresent
+}
+
+func (u *DatagramSocketInfo) ClearEvent() {
+	u.EventPresent = false
+}
+
+func (u *DatagramSocketInfo) HasUnknownData() bool {
+	return u.I_unknownData != nil
+}
+
+func (u *DatagramSocketInfo) GetUnknownData() map[uint64]_bindings.UnknownData {
+	return u.I_unknownData.(map[uint64]_bindings.UnknownData)
+}
+
+// The connection composes [`fuchsia.posix.socket/StreamSocket`].
+type StreamSocketInfo struct {
+	_             struct{} `fidl:"t" fidl_size_v1:"16" fidl_alignment_v1:"8" fidl_size_v2:"16" fidl_alignment_v2:"8" fidl_resource:"true"`
+	I_unknownData interface{}
+	Socket        _zx.Socket `fidl_handle_subtype:"14" fidl_handle_rights:"2147483648" fidl_bounds:"0" fidl_ordinal:"1"`
+	SocketPresent bool
+}
+
+func (u *StreamSocketInfo) SetSocket(socket _zx.Socket) {
+	u.Socket = socket
+	u.SocketPresent = true
+}
+
+func (u *StreamSocketInfo) GetSocket() _zx.Socket {
+	return u.Socket
+}
+
+func (u *StreamSocketInfo) GetSocketWithDefault(_default _zx.Socket) _zx.Socket {
+	if !u.HasSocket() {
+		return _default
 	}
-	resp_ := &fileWithCtxWriteAtResponse{}
-	err_ := ((*_bindings.ChannelProxy)(p)).Call(FileWriteAtOrdinal, req_, resp_)
-	return resp_.S, resp_.Actual, err_
+	return u.Socket
 }
 
-// Moves the offset at which the next invocation of `Read()` or `Write()` will
-// occur.
-//
-// This method does not require any rights.
-func (p *FileWithCtxInterface) Seek(ctx_ _bindings.Context, offset int64, start SeekOrigin) (int32, uint64, error) {
-	req_ := &fileWithCtxSeekRequest{
-		Offset: offset,
-		Start:  start,
+func (u *StreamSocketInfo) HasSocket() bool {
+	return u.SocketPresent
+}
+
+func (u *StreamSocketInfo) ClearSocket() {
+	u.SocketPresent = false
+}
+
+func (u *StreamSocketInfo) HasUnknownData() bool {
+	return u.I_unknownData != nil
+}
+
+func (u *StreamSocketInfo) GetUnknownData() map[uint64]_bindings.UnknownData {
+	return u.I_unknownData.(map[uint64]_bindings.UnknownData)
+}
+
+// The connection composes [`fuchsia.posix.socket.raw/Socket`].
+type RawSocketInfo struct {
+	_             struct{} `fidl:"t" fidl_size_v1:"16" fidl_alignment_v1:"8" fidl_size_v2:"16" fidl_alignment_v2:"8" fidl_resource:"true"`
+	I_unknownData interface{}
+	Event         _zx.Handle `fidl_handle_subtype:"16" fidl_handle_rights:"2147483648" fidl_bounds:"0" fidl_ordinal:"1"`
+	EventPresent  bool
+}
+
+func (u *RawSocketInfo) SetEvent(event _zx.Handle) {
+	u.Event = event
+	u.EventPresent = true
+}
+
+func (u *RawSocketInfo) GetEvent() _zx.Handle {
+	return u.Event
+}
+
+func (u *RawSocketInfo) GetEventWithDefault(_default _zx.Handle) _zx.Handle {
+	if !u.HasEvent() {
+		return _default
 	}
-	resp_ := &fileWithCtxSeekResponse{}
-	err_ := ((*_bindings.ChannelProxy)(p)).Call(FileSeekOrdinal, req_, resp_)
-	return resp_.S, resp_.Offset, err_
+	return u.Event
 }
 
-// Shrinks the file size to 'length' bytes.
-//
-// This method requires following rights: `OPEN_RIGHT_WRITABLE`, otherwise returns
-// `ZX_ERR_BAD_HANDLE`.
-func (p *FileWithCtxInterface) Truncate(ctx_ _bindings.Context, length uint64) (int32, error) {
-	req_ := &fileWithCtxTruncateRequest{
-		Length: length,
+func (u *RawSocketInfo) HasEvent() bool {
+	return u.EventPresent
+}
+
+func (u *RawSocketInfo) ClearEvent() {
+	u.EventPresent = false
+}
+
+func (u *RawSocketInfo) HasUnknownData() bool {
+	return u.I_unknownData != nil
+}
+
+func (u *RawSocketInfo) GetUnknownData() map[uint64]_bindings.UnknownData {
+	return u.I_unknownData.(map[uint64]_bindings.UnknownData)
+}
+
+// Options for [`Directory.Open`] and [`Node.Reopen`].
+type ConnectionOptions struct {
+	_             struct{} `fidl:"t" fidl_size_v1:"16" fidl_alignment_v1:"8" fidl_size_v2:"16" fidl_alignment_v2:"8" fidl_resource:"false"`
+	I_unknownData interface{}
+	// Flags which can affect the behavior when opening and reopening.
+	// If absent, assumes a default of zero.
+	Flags        ConnectionFlags `fidl_ordinal:"1"`
+	FlagsPresent bool
+	// Specifies the set of representations accepted by the client, to support
+	// a form of protocol negotiation on the node being opened.
+	// Refer to the definition of [`NodeProtocols`] for more details.
+	// It cannot be zero.
+	//
+	// In addition, clients may assert the type of the object by setting
+	// the protocol corresponding to the expected type:
+	//
+	// * If the caller expected a directory but the node cannot be accessed
+	//   as a directory, the error is `ZX_ERR_NOT_DIR`.
+	// * If the caller expected a file but the node cannot be accessed as a
+	//   file, the error is `ZX_ERR_NOT_FILE`.
+	// * In other mismatched cases, the error is `ZX_ERR_WRONG_TYPE`.
+	//
+	// During [`Directory.Open`], if a new object is to be created, `protocols`
+	// determines the type of object to create; it must be present.
+	// If a valid object type cannot be unambiguously inferred e.g.
+	// both `DIRECTORY` and `FILE` were set, the request must fail.
+	//
+	// During [`Node.Reopen`], clients may specify a different but compatible
+	// `protocols` to do a "protocol upgrade".
+	//
+	// If more than one protocol is present in `protocols`, the resultant
+	// protocol may become any one of them. Clients should specify
+	// [`ConnectionFlags.GET_CONNECTION_INFO`] to receive a
+	// [`Node.OnConnectionInfo`] event, in order to ascertain the protocol.
+	//
+	// If absent, indicates that the caller accepts any type of node, and
+	// the resulting protocol is unspecified.
+	Protocols        NodeProtocols `fidl_ordinal:"2"`
+	ProtocolsPresent bool
+	// Requests rights on the new connection according to the specified rules.
+	// See [`fuchsia.io2/RightsRequest`].
+	//
+	// ## Rights Hierarchy
+	//
+	// Respecting principles of least privileges, rights in general must meet
+	// the following restrictions:
+	//
+	// * A connection must have nonzero rights.
+	// * From the perspective of a client, rights must never increase in a
+	//   derived connection.
+	// * From the perspective of a directory proxy, it must ensure that
+	//   new connections opened through it cannot have more rights than
+	//   the connection where the proxy received the `Open`/`Reopen` call.
+	//
+	// The proper enforcement of the rights hierarchy is a powerful refinement
+	// over the existing access control facilities offered by directory
+	// sandboxing.
+	//
+	// ## Rights Inheritance
+	//
+	// If `rights_request` is absent, inherits at most the rights on the source
+	// connection:
+	//
+	// * During [`Node.Reopen`], the new connection would have the same rights
+	//   as the connection where the `Reopen` call is made.
+	// * During [`Directory.Open`], the rights on the connection would inherit
+	//   from the connection where the `Open` call is made. If the path crosses
+	//   intermediate proxies, a proxy may strip elements from the resulting
+	//   rights if the intermediate connection does not have the corresponding
+	//   rights.
+	//
+	// ## Rights vs Abilities
+	//
+	// The rights on a connection limits the set of operations allowed on that
+	// connection, but does not guarantee their availability, because the
+	// object may not support it. For convenience, clients may query the
+	// [`ConnectionInfo.available_operations`] field on a new connection,
+	// which is the intersection of the rights and abilities and indicates the
+	// guaranteed set of available operations.
+	//
+	// See [`fuchsia.io2/Rights`] and [`fuchsia.io2/Abilities`].
+	//
+	// ## Implementation Notes
+	//
+	// When a directory proxy encounters an absent `rights` field, let `r` be
+	// the rights on the connection where it received this request, the proxy
+	// should fill in this field with the following:
+	//
+	// ```
+	// RightsRequest {
+	//     at_most: r,
+	//     at_least: 0,
+	//     resolution: RightsResolution.MAXIMIZE,
+	// }
+	// ```
+	//
+	// before forwarding the request to the remote party.
+	RightsRequest        RightsRequest `fidl_ordinal:"3"`
+	RightsRequestPresent bool
+}
+
+func (u *ConnectionOptions) SetFlags(flags ConnectionFlags) {
+	u.Flags = flags
+	u.FlagsPresent = true
+}
+
+func (u *ConnectionOptions) GetFlags() ConnectionFlags {
+	return u.Flags
+}
+
+func (u *ConnectionOptions) GetFlagsWithDefault(_default ConnectionFlags) ConnectionFlags {
+	if !u.HasFlags() {
+		return _default
 	}
-	resp_ := &fileWithCtxTruncateResponse{}
-	err_ := ((*_bindings.ChannelProxy)(p)).Call(FileTruncateOrdinal, req_, resp_)
-	return resp_.S, err_
+	return u.Flags
 }
 
-// Acquires the `Directory.Open` rights and flags used to access this file.
-//
-// This method does not require any rights.
-func (p *FileWithCtxInterface) GetFlags(ctx_ _bindings.Context) (int32, uint32, error) {
-	var req_ _bindings.Message
-	resp_ := &fileWithCtxGetFlagsResponse{}
-	err_ := ((*_bindings.ChannelProxy)(p)).Call(FileGetFlagsOrdinal, req_, resp_)
-	return resp_.S, resp_.Flags, err_
+func (u *ConnectionOptions) HasFlags() bool {
+	return u.FlagsPresent
 }
 
-// Changes the `Directory.Open` flags used to access the file.
-// Supported flags which can be turned on / off:
-// - `OPEN_FLAG_APPEND`
-//
-// This method does not require any rights.
-func (p *FileWithCtxInterface) SetFlags(ctx_ _bindings.Context, flags uint32) (int32, error) {
-	req_ := &fileWithCtxSetFlagsRequest{
-		Flags: flags,
+func (u *ConnectionOptions) ClearFlags() {
+	u.FlagsPresent = false
+}
+
+func (u *ConnectionOptions) SetProtocols(protocols NodeProtocols) {
+	u.Protocols = protocols
+	u.ProtocolsPresent = true
+}
+
+func (u *ConnectionOptions) GetProtocols() NodeProtocols {
+	return u.Protocols
+}
+
+func (u *ConnectionOptions) GetProtocolsWithDefault(_default NodeProtocols) NodeProtocols {
+	if !u.HasProtocols() {
+		return _default
 	}
-	resp_ := &fileWithCtxSetFlagsResponse{}
-	err_ := ((*_bindings.ChannelProxy)(p)).Call(FileSetFlagsOrdinal, req_, resp_)
-	return resp_.S, err_
+	return u.Protocols
 }
 
-// Acquires a buffer representing this file, if there is one, with the
-// requested access rights.
-//
-// `flags` may be any of `VMO_FLAG_*`.
-//
-// This method requires following rights:
-//
-// - `OPEN_RIGHT_WRITABLE` if `flags` includes `VMO_FLAG_WRITE`.
-// - `OPEN_RIGHT_READABLE` if `flags` includes `VMO_FLAG_READ` or `VMO_FLAG_EXEC`.
-// - `OPEN_RIGHT_EXECUTABLE` if `flags` includes `VMO_FLAG_EXEC`.
-func (p *FileWithCtxInterface) GetBuffer(ctx_ _bindings.Context, flags uint32) (int32, *fuchsiamem.Buffer, error) {
-	req_ := &fileWithCtxGetBufferRequest{
-		Flags: flags,
+func (u *ConnectionOptions) HasProtocols() bool {
+	return u.ProtocolsPresent
+}
+
+func (u *ConnectionOptions) ClearProtocols() {
+	u.ProtocolsPresent = false
+}
+
+func (u *ConnectionOptions) SetRightsRequest(rightsRequest RightsRequest) {
+	u.RightsRequest = rightsRequest
+	u.RightsRequestPresent = true
+}
+
+func (u *ConnectionOptions) GetRightsRequest() RightsRequest {
+	return u.RightsRequest
+}
+
+func (u *ConnectionOptions) GetRightsRequestWithDefault(_default RightsRequest) RightsRequest {
+	if !u.HasRightsRequest() {
+		return _default
 	}
-	resp_ := &fileWithCtxGetBufferResponse{}
-	err_ := ((*_bindings.ChannelProxy)(p)).Call(FileGetBufferOrdinal, req_, resp_)
-	return resp_.S, resp_.Buffer, err_
+	return u.RightsRequest
 }
 
-// File defines the interface of a node which contains a flat layout of data.
-type FileWithCtx interface {
-	// Create another connection to the same remote object.
-	//
-	// `flags` may be any of:
-	//
-	// - `OPEN_RIGHT_*`
-	// - `OPEN_FLAG_APPEND`
-	// - `OPEN_FLAG_NO_REMOTE`
-	// - `OPEN_FLAG_DESCRIBE`
-	// - `CLONE_FLAG_SAME_RIGHTS`
-	//
-	// All other flags are ignored.
-	//
-	// The `OPEN_RIGHT_*` bits in `flags` request corresponding rights over the resulting
-	// cloned object.
-	// The cloned object must have rights less than or equal to the original object, otherwise
-	// returns `ZX_ERR_ACCESS_DENIED`.
-	// Alternatively, pass `CLONE_FLAG_SAME_RIGHTS` to inherit the rights on the source connection.
-	// It is invalid to pass any of the `OPEN_RIGHT_*` flags together with
-	// `CLONE_FLAG_SAME_RIGHTS`.
-	Clone(ctx_ _bindings.Context, flags uint32, object NodeWithCtxInterfaceRequest) error
-	// Terminates connection with object.
-	//
-	// This method does not require any rights.
-	Close(ctx_ _bindings.Context) (int32, error)
-	// Returns extra information about the type of the object.
-	// If the `Describe` operation fails, the connection is closed.
-	//
-	// This method does not require any rights.
-	Describe(ctx_ _bindings.Context) (NodeInfo, error)
-	// An event produced eagerly by a FIDL server if requested by `OPEN_FLAG_DESCRIBE`.
-	//
-	// Indicates the success or failure of the open operation, and optionally describes the
-	// object. If the status is `ZX_OK`, `info` contains descriptive information about the object
-	// (the same as would be returned by `Describe`).
-	// Synchronizes updates to the node to the underlying media, if it exists.
-	//
-	// This method does not require any rights.
-	Sync(ctx_ _bindings.Context) (int32, error)
-	// Acquires information about the node.
-	//
-	// This method does not require any rights.
-	GetAttr(ctx_ _bindings.Context) (int32, NodeAttributes, error)
-	// Updates information about the node.
-	// `flags` may be any of `NODE_ATTRIBUTE_FLAG_*`.
-	//
-	// This method requires following rights: `OPEN_RIGHT_WRITABLE`, otherwise returns
-	// `ZX_ERR_BAD_HANDLE`.
-	SetAttr(ctx_ _bindings.Context, flags uint32, attributes NodeAttributes) (int32, error)
-	// Acquires the `Directory.Open` rights and flags used to access this file.
-	//
-	// This method does not require any rights.
-	// This method has the same functionality as GetFlags for File and is
-	// meant as an in-progress replacement.
-	NodeGetFlags(ctx_ _bindings.Context) (int32, uint32, error)
-	// Changes the `Directory.Open` flags used to access the file.
-	// Supported flags which can be turned on / off:
-	// - `OPEN_FLAG_APPEND`
-	//
-	// This method does not require any rights.
-	// This method has the same functionality as SetFlags for File and is
-	// meant as an in-progress replacement.
-	NodeSetFlags(ctx_ _bindings.Context, flags uint32) (int32, error)
-	// Acquires an advisory lock on the underlying file.
-	//
-	// The lock lasts until either this connection is closed or
-	// this method is called with |AdvisoryLockType.UNLOCK| to release the lock
-	// explicitly.
-	//
-	// Advisory locks are purely advisory. They do not prevent actual read or
-	// write operations from occurring on the file, either through this
-	// connection or through other connections.
-	//
-	// This method requires the following rights:
-	//
-	// * [`Rights.READ_BYTES`] if `request.type` is [`AdvisoryLockType.READ`].
-	// * [`Rights.WRITE_BYTES`] if `request.type` is
-	//   [`AdvisoryLockType.WRITE`].
-	//
-	// # Errors
-	//
-	// * `ZX_ERR_BAD_STATE` The specified type of lock cannot be acquired. For
-	//   example, another connection might hold a conflicting lock type.
-	// * `ZX_ERR_NOT_SUPPORTED` This file does not support advisory locking.
-	// * `ZX_ERR_ACCESS_DENIED` This connection does not have sufficient rights
-	//   to acquire the given type of lock.
-	AdvisoryLock(ctx_ _bindings.Context, request fuchsiaio2.AdvisoryLockRequest) (fuchsiaio2.AdvisoryLockingAdvisoryLockResult, error)
-	// Reads up to `count` bytes at the seek offset.
-	// The seek offset is moved forward by the number of bytes read.
-	//
-	// This method requires the following rights: `OPEN_RIGHT_READABLE`, otherwise returns
-	// `ZX_ERR_BAD_HANDLE`.
-	//
-	// Returns `ZX_ERR_OUT_OF_RANGE` if `count` is greater than `MAX_BUF`.
-	Read(ctx_ _bindings.Context, count uint64) (int32, []uint8, error)
-	// Reads up to `count` bytes at the provided offset.
-	// Does not affect the seek offset.
-	//
-	// This method requires the following rights: `OPEN_RIGHT_READABLE`, otherwise returns
-	// `ZX_ERR_BAD_HANDLE`.
-	//
-	// Returns `ZX_ERR_OUT_OF_RANGE` if `count` is greater than `MAX_BUF`.
-	ReadAt(ctx_ _bindings.Context, count uint64, offset uint64) (int32, []uint8, error)
-	// Writes data at the seek offset.
-	// The seek offset is moved forward by the number of bytes written.
-	//
-	// This method requires following rights: `OPEN_RIGHT_WRITABLE`, otherwise returns
-	// `ZX_ERR_BAD_HANDLE`.
-	Write(ctx_ _bindings.Context, data []uint8) (int32, uint64, error)
-	// Writes data to the provided offset.
-	// Does not affect the seek offset.
-	//
-	// This method requires following rights: `OPEN_RIGHT_WRITABLE`, otherwise returns
-	// `ZX_ERR_BAD_HANDLE`.
-	WriteAt(ctx_ _bindings.Context, data []uint8, offset uint64) (int32, uint64, error)
-	// Moves the offset at which the next invocation of `Read()` or `Write()` will
-	// occur.
-	//
-	// This method does not require any rights.
-	Seek(ctx_ _bindings.Context, offset int64, start SeekOrigin) (int32, uint64, error)
-	// Shrinks the file size to 'length' bytes.
-	//
-	// This method requires following rights: `OPEN_RIGHT_WRITABLE`, otherwise returns
-	// `ZX_ERR_BAD_HANDLE`.
-	Truncate(ctx_ _bindings.Context, length uint64) (int32, error)
-	// Acquires the `Directory.Open` rights and flags used to access this file.
-	//
-	// This method does not require any rights.
-	GetFlags(ctx_ _bindings.Context) (int32, uint32, error)
-	// Changes the `Directory.Open` flags used to access the file.
-	// Supported flags which can be turned on / off:
-	// - `OPEN_FLAG_APPEND`
-	//
-	// This method does not require any rights.
-	SetFlags(ctx_ _bindings.Context, flags uint32) (int32, error)
-	// Acquires a buffer representing this file, if there is one, with the
-	// requested access rights.
-	//
-	// `flags` may be any of `VMO_FLAG_*`.
-	//
-	// This method requires following rights:
-	//
-	// - `OPEN_RIGHT_WRITABLE` if `flags` includes `VMO_FLAG_WRITE`.
-	// - `OPEN_RIGHT_READABLE` if `flags` includes `VMO_FLAG_READ` or `VMO_FLAG_EXEC`.
-	// - `OPEN_RIGHT_EXECUTABLE` if `flags` includes `VMO_FLAG_EXEC`.
-	GetBuffer(ctx_ _bindings.Context, flags uint32) (int32, *fuchsiamem.Buffer, error)
+func (u *ConnectionOptions) HasRightsRequest() bool {
+	return u.RightsRequestPresent
 }
 
-type FileWithCtxTransitionalBase struct{}
-
-func (_ *FileWithCtxTransitionalBase) NodeGetFlags(ctx_ _bindings.Context) (int32, uint32, error) {
-	panic("Not Implemented")
-}
-func (_ *FileWithCtxTransitionalBase) NodeSetFlags(ctx_ _bindings.Context, flags uint32) (int32, error) {
-	panic("Not Implemented")
-}
-func (_ *FileWithCtxTransitionalBase) AdvisoryLock(ctx_ _bindings.Context, request fuchsiaio2.AdvisoryLockRequest) (fuchsiaio2.AdvisoryLockingAdvisoryLockResult, error) {
-	panic("Not Implemented")
+func (u *ConnectionOptions) ClearRightsRequest() {
+	u.RightsRequestPresent = false
 }
 
-type FileWithCtxInterfaceRequest _bindings.InterfaceRequest
-
-func NewFileWithCtxInterfaceRequest() (FileWithCtxInterfaceRequest, *FileWithCtxInterface, error) {
-	req, cli, err := _bindings.NewInterfaceRequest()
-	return FileWithCtxInterfaceRequest(req), (*FileWithCtxInterface)(cli), err
+func (u *ConnectionOptions) HasUnknownData() bool {
+	return u.I_unknownData != nil
 }
 
-type FileWithCtxStub struct {
-	Impl FileWithCtx
+func (u *ConnectionOptions) GetUnknownData() map[uint64]_bindings.UnknownData {
+	return u.I_unknownData.(map[uint64]_bindings.UnknownData)
 }
 
-func (s_ *FileWithCtxStub) Dispatch(args_ _bindings.DispatchArgs) (_bindings.Message, bool, error) {
-	switch args_.Ordinal {
-	case FileCloneOrdinal:
-		in_ := fileWithCtxCloneRequest{}
-		marshalerCtx, ok := _bindings.GetMarshalerContext(args_.Ctx)
-		if !ok {
-			return nil, false, _bindings.ErrMissingMarshalerContext
-		}
-		if _, _, err_ := _bindings.UnmarshalWithContext(marshalerCtx, args_.Bytes, args_.HandleInfos, &in_); err_ != nil {
-			return nil, false, err_
-		}
-		err_ := s_.Impl.Clone(args_.Ctx, in_.Flags, in_.Object)
-		return nil, false, err_
-	case FileCloseOrdinal:
-		s, err_ := s_.Impl.Close(args_.Ctx)
-		out_ := fileWithCtxCloseResponse{}
-		out_.S = s
-		return &out_, true, err_
-	case FileDescribeOrdinal:
-		info, err_ := s_.Impl.Describe(args_.Ctx)
-		out_ := fileWithCtxDescribeResponse{}
-		out_.Info = info
-		return &out_, true, err_
-	case FileSyncOrdinal:
-		s, err_ := s_.Impl.Sync(args_.Ctx)
-		out_ := fileWithCtxSyncResponse{}
-		out_.S = s
-		return &out_, true, err_
-	case FileGetAttrOrdinal:
-		s, attributes, err_ := s_.Impl.GetAttr(args_.Ctx)
-		out_ := fileWithCtxGetAttrResponse{}
-		out_.S = s
-		out_.Attributes = attributes
-		return &out_, true, err_
-	case FileSetAttrOrdinal:
-		in_ := fileWithCtxSetAttrRequest{}
-		marshalerCtx, ok := _bindings.GetMarshalerContext(args_.Ctx)
-		if !ok {
-			return nil, false, _bindings.ErrMissingMarshalerContext
-		}
-		if _, _, err_ := _bindings.UnmarshalWithContext(marshalerCtx, args_.Bytes, args_.HandleInfos, &in_); err_ != nil {
-			return nil, false, err_
-		}
-		s, err_ := s_.Impl.SetAttr(args_.Ctx, in_.Flags, in_.Attributes)
-		out_ := fileWithCtxSetAttrResponse{}
-		out_.S = s
-		return &out_, true, err_
-	case FileNodeGetFlagsOrdinal:
-		s, flags, err_ := s_.Impl.NodeGetFlags(args_.Ctx)
-		out_ := fileWithCtxNodeGetFlagsResponse{}
-		out_.S = s
-		out_.Flags = flags
-		return &out_, true, err_
-	case FileNodeSetFlagsOrdinal:
-		in_ := fileWithCtxNodeSetFlagsRequest{}
-		marshalerCtx, ok := _bindings.GetMarshalerContext(args_.Ctx)
-		if !ok {
-			return nil, false, _bindings.ErrMissingMarshalerContext
-		}
-		if _, _, err_ := _bindings.UnmarshalWithContext(marshalerCtx, args_.Bytes, args_.HandleInfos, &in_); err_ != nil {
-			return nil, false, err_
-		}
-		s, err_ := s_.Impl.NodeSetFlags(args_.Ctx, in_.Flags)
-		out_ := fileWithCtxNodeSetFlagsResponse{}
-		out_.S = s
-		return &out_, true, err_
-	case FileAdvisoryLockOrdinal:
-		in_ := fileWithCtxAdvisoryLockRequest{}
-		marshalerCtx, ok := _bindings.GetMarshalerContext(args_.Ctx)
-		if !ok {
-			return nil, false, _bindings.ErrMissingMarshalerContext
-		}
-		if _, _, err_ := _bindings.UnmarshalWithContext(marshalerCtx, args_.Bytes, args_.HandleInfos, &in_); err_ != nil {
-			return nil, false, err_
-		}
-		result, err_ := s_.Impl.AdvisoryLock(args_.Ctx, in_.Request)
-		out_ := fileWithCtxAdvisoryLockResponse{}
-		out_.Result = result
-		return &out_, true, err_
-	case FileReadOrdinal:
-		in_ := fileWithCtxReadRequest{}
-		marshalerCtx, ok := _bindings.GetMarshalerContext(args_.Ctx)
-		if !ok {
-			return nil, false, _bindings.ErrMissingMarshalerContext
-		}
-		if _, _, err_ := _bindings.UnmarshalWithContext(marshalerCtx, args_.Bytes, args_.HandleInfos, &in_); err_ != nil {
-			return nil, false, err_
-		}
-		s, data, err_ := s_.Impl.Read(args_.Ctx, in_.Count)
-		out_ := fileWithCtxReadResponse{}
-		out_.S = s
-		out_.Data = data
-		return &out_, true, err_
-	case FileReadAtOrdinal:
-		in_ := fileWithCtxReadAtRequest{}
-		marshalerCtx, ok := _bindings.GetMarshalerContext(args_.Ctx)
-		if !ok {
-			return nil, false, _bindings.ErrMissingMarshalerContext
-		}
-		if _, _, err_ := _bindings.UnmarshalWithContext(marshalerCtx, args_.Bytes, args_.HandleInfos, &in_); err_ != nil {
-			return nil, false, err_
-		}
-		s, data, err_ := s_.Impl.ReadAt(args_.Ctx, in_.Count, in_.Offset)
-		out_ := fileWithCtxReadAtResponse{}
-		out_.S = s
-		out_.Data = data
-		return &out_, true, err_
-	case FileWriteOrdinal:
-		in_ := fileWithCtxWriteRequest{}
-		marshalerCtx, ok := _bindings.GetMarshalerContext(args_.Ctx)
-		if !ok {
-			return nil, false, _bindings.ErrMissingMarshalerContext
-		}
-		if _, _, err_ := _bindings.UnmarshalWithContext(marshalerCtx, args_.Bytes, args_.HandleInfos, &in_); err_ != nil {
-			return nil, false, err_
-		}
-		s, actual, err_ := s_.Impl.Write(args_.Ctx, in_.Data)
-		out_ := fileWithCtxWriteResponse{}
-		out_.S = s
-		out_.Actual = actual
-		return &out_, true, err_
-	case FileWriteAtOrdinal:
-		in_ := fileWithCtxWriteAtRequest{}
-		marshalerCtx, ok := _bindings.GetMarshalerContext(args_.Ctx)
-		if !ok {
-			return nil, false, _bindings.ErrMissingMarshalerContext
-		}
-		if _, _, err_ := _bindings.UnmarshalWithContext(marshalerCtx, args_.Bytes, args_.HandleInfos, &in_); err_ != nil {
-			return nil, false, err_
-		}
-		s, actual, err_ := s_.Impl.WriteAt(args_.Ctx, in_.Data, in_.Offset)
-		out_ := fileWithCtxWriteAtResponse{}
-		out_.S = s
-		out_.Actual = actual
-		return &out_, true, err_
-	case FileSeekOrdinal:
-		in_ := fileWithCtxSeekRequest{}
-		marshalerCtx, ok := _bindings.GetMarshalerContext(args_.Ctx)
-		if !ok {
-			return nil, false, _bindings.ErrMissingMarshalerContext
-		}
-		if _, _, err_ := _bindings.UnmarshalWithContext(marshalerCtx, args_.Bytes, args_.HandleInfos, &in_); err_ != nil {
-			return nil, false, err_
-		}
-		s, offset, err_ := s_.Impl.Seek(args_.Ctx, in_.Offset, in_.Start)
-		out_ := fileWithCtxSeekResponse{}
-		out_.S = s
-		out_.Offset = offset
-		return &out_, true, err_
-	case FileTruncateOrdinal:
-		in_ := fileWithCtxTruncateRequest{}
-		marshalerCtx, ok := _bindings.GetMarshalerContext(args_.Ctx)
-		if !ok {
-			return nil, false, _bindings.ErrMissingMarshalerContext
-		}
-		if _, _, err_ := _bindings.UnmarshalWithContext(marshalerCtx, args_.Bytes, args_.HandleInfos, &in_); err_ != nil {
-			return nil, false, err_
-		}
-		s, err_ := s_.Impl.Truncate(args_.Ctx, in_.Length)
-		out_ := fileWithCtxTruncateResponse{}
-		out_.S = s
-		return &out_, true, err_
-	case FileGetFlagsOrdinal:
-		s, flags, err_ := s_.Impl.GetFlags(args_.Ctx)
-		out_ := fileWithCtxGetFlagsResponse{}
-		out_.S = s
-		out_.Flags = flags
-		return &out_, true, err_
-	case FileSetFlagsOrdinal:
-		in_ := fileWithCtxSetFlagsRequest{}
-		marshalerCtx, ok := _bindings.GetMarshalerContext(args_.Ctx)
-		if !ok {
-			return nil, false, _bindings.ErrMissingMarshalerContext
-		}
-		if _, _, err_ := _bindings.UnmarshalWithContext(marshalerCtx, args_.Bytes, args_.HandleInfos, &in_); err_ != nil {
-			return nil, false, err_
-		}
-		s, err_ := s_.Impl.SetFlags(args_.Ctx, in_.Flags)
-		out_ := fileWithCtxSetFlagsResponse{}
-		out_.S = s
-		return &out_, true, err_
-	case FileGetBufferOrdinal:
-		in_ := fileWithCtxGetBufferRequest{}
-		marshalerCtx, ok := _bindings.GetMarshalerContext(args_.Ctx)
-		if !ok {
-			return nil, false, _bindings.ErrMissingMarshalerContext
-		}
-		if _, _, err_ := _bindings.UnmarshalWithContext(marshalerCtx, args_.Bytes, args_.HandleInfos, &in_); err_ != nil {
-			return nil, false, err_
-		}
-		s, buffer, err_ := s_.Impl.GetBuffer(args_.Ctx, in_.Flags)
-		out_ := fileWithCtxGetBufferResponse{}
-		out_.S = s
-		out_.Buffer = buffer
-		return &out_, true, err_
+// Objective information about a filesystem node.
+// See [`Node.GetAttributes`] and [`Node.UpdateAttributes`].
+//
+// The attributes of a node should be stable, independent of the
+// specific protocol used to access it.
+//
+// If a particular attribute is not applicable or not supported,
+// filesystems should leave the corresponding field absent.
+type NodeAttributes2 struct {
+	_             struct{} `fidl:"t" fidl_size_v1:"16" fidl_alignment_v1:"8" fidl_size_v2:"16" fidl_alignment_v2:"8" fidl_resource:"false"`
+	I_unknownData interface{}
+	// Describes the kinds of representations supported by the node.
+	// Note: This is not the result of the connection-time negotiation,
+	// which is conveyed via `representation`.
+	//
+	// This attribute is read-only.
+	Protocols        NodeProtocols `fidl_ordinal:"1"`
+	ProtocolsPresent bool
+	// Describes the kinds of operations supported by the node.
+	// Note: This is distinct from the rights used at connection time.
+	//
+	// This attribute is read-only.
+	Abilities        Operations `fidl_ordinal:"2"`
+	AbilitiesPresent bool
+	// Node size, in bytes.
+	//
+	// This attribute is read-only.
+	ContentSize        uint64 `fidl_ordinal:"3"`
+	ContentSizePresent bool
+	// Space needed to store the node (possibly larger than size), in bytes.
+	//
+	// This attribute is read-only.
+	StorageSize        uint64 `fidl_ordinal:"4"`
+	StorageSizePresent bool
+	// Number of hard links to the node. It must be at least one.
+	//
+	// This attribute is read-only.
+	LinkCount        uint64 `fidl_ordinal:"5"`
+	LinkCountPresent bool
+	// Time of creation in nanoseconds since the Unix epoch, UTC.
+	// It may be updated manually after creation.
+	CreationTime        uint64 `fidl_ordinal:"6"`
+	CreationTimePresent bool
+	// Time of last modification in nanoseconds since the Unix epoch, UTC.
+	ModificationTime        uint64 `fidl_ordinal:"7"`
+	ModificationTimePresent bool
+	// An ID for the node. See [`fuchsia.io2/Id`].
+	// This `id` should be unique among all entries of a directory.
+	//
+	// This attribute is read-only.
+	Id        uint64 `fidl_ordinal:"8"`
+	IdPresent bool
+}
+
+func (u *NodeAttributes2) SetProtocols(protocols NodeProtocols) {
+	u.Protocols = protocols
+	u.ProtocolsPresent = true
+}
+
+func (u *NodeAttributes2) GetProtocols() NodeProtocols {
+	return u.Protocols
+}
+
+func (u *NodeAttributes2) GetProtocolsWithDefault(_default NodeProtocols) NodeProtocols {
+	if !u.HasProtocols() {
+		return _default
 	}
-	return nil, false, _bindings.ErrUnknownOrdinal
+	return u.Protocols
 }
 
-type FileEventProxy _bindings.ChannelProxy
+func (u *NodeAttributes2) HasProtocols() bool {
+	return u.ProtocolsPresent
+}
 
-func (p *FileEventProxy) OnOpen(s int32, info *NodeInfo) error {
-	event_ := &fileWithCtxOnOpenResponse{
-		S:    s,
-		Info: info,
+func (u *NodeAttributes2) ClearProtocols() {
+	u.ProtocolsPresent = false
+}
+
+func (u *NodeAttributes2) SetAbilities(abilities Operations) {
+	u.Abilities = abilities
+	u.AbilitiesPresent = true
+}
+
+func (u *NodeAttributes2) GetAbilities() Operations {
+	return u.Abilities
+}
+
+func (u *NodeAttributes2) GetAbilitiesWithDefault(_default Operations) Operations {
+	if !u.HasAbilities() {
+		return _default
 	}
-	return ((*_bindings.ChannelProxy)(p)).Send(FileOnOpenOrdinal, event_)
+	return u.Abilities
+}
+
+func (u *NodeAttributes2) HasAbilities() bool {
+	return u.AbilitiesPresent
+}
+
+func (u *NodeAttributes2) ClearAbilities() {
+	u.AbilitiesPresent = false
+}
+
+func (u *NodeAttributes2) SetContentSize(contentSize uint64) {
+	u.ContentSize = contentSize
+	u.ContentSizePresent = true
+}
+
+func (u *NodeAttributes2) GetContentSize() uint64 {
+	return u.ContentSize
+}
+
+func (u *NodeAttributes2) GetContentSizeWithDefault(_default uint64) uint64 {
+	if !u.HasContentSize() {
+		return _default
+	}
+	return u.ContentSize
+}
+
+func (u *NodeAttributes2) HasContentSize() bool {
+	return u.ContentSizePresent
+}
+
+func (u *NodeAttributes2) ClearContentSize() {
+	u.ContentSizePresent = false
+}
+
+func (u *NodeAttributes2) SetStorageSize(storageSize uint64) {
+	u.StorageSize = storageSize
+	u.StorageSizePresent = true
+}
+
+func (u *NodeAttributes2) GetStorageSize() uint64 {
+	return u.StorageSize
+}
+
+func (u *NodeAttributes2) GetStorageSizeWithDefault(_default uint64) uint64 {
+	if !u.HasStorageSize() {
+		return _default
+	}
+	return u.StorageSize
+}
+
+func (u *NodeAttributes2) HasStorageSize() bool {
+	return u.StorageSizePresent
+}
+
+func (u *NodeAttributes2) ClearStorageSize() {
+	u.StorageSizePresent = false
+}
+
+func (u *NodeAttributes2) SetLinkCount(linkCount uint64) {
+	u.LinkCount = linkCount
+	u.LinkCountPresent = true
+}
+
+func (u *NodeAttributes2) GetLinkCount() uint64 {
+	return u.LinkCount
+}
+
+func (u *NodeAttributes2) GetLinkCountWithDefault(_default uint64) uint64 {
+	if !u.HasLinkCount() {
+		return _default
+	}
+	return u.LinkCount
+}
+
+func (u *NodeAttributes2) HasLinkCount() bool {
+	return u.LinkCountPresent
+}
+
+func (u *NodeAttributes2) ClearLinkCount() {
+	u.LinkCountPresent = false
+}
+
+func (u *NodeAttributes2) SetCreationTime(creationTime uint64) {
+	u.CreationTime = creationTime
+	u.CreationTimePresent = true
+}
+
+func (u *NodeAttributes2) GetCreationTime() uint64 {
+	return u.CreationTime
+}
+
+func (u *NodeAttributes2) GetCreationTimeWithDefault(_default uint64) uint64 {
+	if !u.HasCreationTime() {
+		return _default
+	}
+	return u.CreationTime
+}
+
+func (u *NodeAttributes2) HasCreationTime() bool {
+	return u.CreationTimePresent
+}
+
+func (u *NodeAttributes2) ClearCreationTime() {
+	u.CreationTimePresent = false
+}
+
+func (u *NodeAttributes2) SetModificationTime(modificationTime uint64) {
+	u.ModificationTime = modificationTime
+	u.ModificationTimePresent = true
+}
+
+func (u *NodeAttributes2) GetModificationTime() uint64 {
+	return u.ModificationTime
+}
+
+func (u *NodeAttributes2) GetModificationTimeWithDefault(_default uint64) uint64 {
+	if !u.HasModificationTime() {
+		return _default
+	}
+	return u.ModificationTime
+}
+
+func (u *NodeAttributes2) HasModificationTime() bool {
+	return u.ModificationTimePresent
+}
+
+func (u *NodeAttributes2) ClearModificationTime() {
+	u.ModificationTimePresent = false
+}
+
+func (u *NodeAttributes2) SetId(id uint64) {
+	u.Id = id
+	u.IdPresent = true
+}
+
+func (u *NodeAttributes2) GetId() uint64 {
+	return u.Id
+}
+
+func (u *NodeAttributes2) GetIdWithDefault(_default uint64) uint64 {
+	if !u.HasId() {
+		return _default
+	}
+	return u.Id
+}
+
+func (u *NodeAttributes2) HasId() bool {
+	return u.IdPresent
+}
+
+func (u *NodeAttributes2) ClearId() {
+	u.IdPresent = false
+}
+
+func (u *NodeAttributes2) HasUnknownData() bool {
+	return u.I_unknownData != nil
+}
+
+func (u *NodeAttributes2) GetUnknownData() map[uint64]_bindings.UnknownData {
+	return u.I_unknownData.(map[uint64]_bindings.UnknownData)
 }
 
 const (
@@ -3095,29 +4784,49 @@ func (s_ *DirectoryWatcherWithCtxStub) Dispatch(args_ _bindings.DispatchArgs) (_
 type DirectoryWatcherEventProxy _bindings.ChannelProxy
 
 const (
-	DirectoryCloneOrdinal            uint64 = 0x5a61678f293ce16f
-	DirectoryCloseOrdinal            uint64 = 0x5309c5bd1c33dc44
-	DirectoryDescribeOrdinal         uint64 = 0xffcec215078dea0
-	DirectoryOnOpenOrdinal           uint64 = 0x7fc7bbb1dbfd1972
-	DirectorySyncOrdinal             uint64 = 0x189d88326c18b519
-	DirectoryGetAttrOrdinal          uint64 = 0x78985e216314dafd
-	DirectorySetAttrOrdinal          uint64 = 0x4186c0f40d938f46
-	DirectoryNodeGetFlagsOrdinal     uint64 = 0x5b88fffb8eda3aa1
-	DirectoryNodeSetFlagsOrdinal     uint64 = 0x5295b76c71fde733
-	DirectoryAdvisoryLockOrdinal     uint64 = 0x6358e94c468026fa
-	DirectoryOpenOrdinal             uint64 = 0x2c5044561d685ec0
-	DirectoryAddInotifyFilterOrdinal uint64 = 0x5bf289cc866b68cb
-	DirectoryUnlinkOrdinal           uint64 = 0x750a0326a78d7bed
-	DirectoryReadDirentsOrdinal      uint64 = 0x3582806bf27faa0a
-	DirectoryRewindOrdinal           uint64 = 0x16b1202af0f34c71
-	DirectoryGetTokenOrdinal         uint64 = 0x26ae9d18763c8655
-	DirectoryRenameOrdinal           uint64 = 0xa8e00a247f3c905
-	DirectoryRename2Ordinal          uint64 = 0x7060e7723b9928de
-	DirectoryLinkOrdinal             uint64 = 0x740604c0c7c930e7
-	DirectoryWatchOrdinal            uint64 = 0x5717193a59d66d91
+	DirectoryIoToIo2PlaceholderOrdinal uint64 = 0x1acc69abd0a1feca
+	DirectoryCloneOrdinal              uint64 = 0x5a61678f293ce16f
+	DirectoryReopenOrdinal             uint64 = 0x6a849ef281d2baa1
+	DirectoryCloseOrdinal              uint64 = 0x5309c5bd1c33dc44
+	DirectoryClose2Ordinal             uint64 = 0x5ac5d459ad7f657e
+	DirectoryDescribeOrdinal           uint64 = 0xffcec215078dea0
+	DirectoryDescribe2Ordinal          uint64 = 0x5177a24c3bd1230
+	DirectoryOnOpenOrdinal             uint64 = 0x7fc7bbb1dbfd1972
+	DirectoryOnConnectionInfoOrdinal   uint64 = 0x268e886f28aeb83a
+	DirectorySyncOrdinal               uint64 = 0x189d88326c18b519
+	DirectorySync2Ordinal              uint64 = 0x2c5c27ca0ab5dc49
+	DirectoryGetAttrOrdinal            uint64 = 0x78985e216314dafd
+	DirectoryGetAttributesOrdinal      uint64 = 0x3d4396a638ea053b
+	DirectorySetAttrOrdinal            uint64 = 0x4186c0f40d938f46
+	DirectoryUpdateAttributesOrdinal   uint64 = 0x3308c1da5a89bf08
+	DirectoryNodeGetFlagsOrdinal       uint64 = 0x5b88fffb8eda3aa1
+	DirectoryNodeSetFlagsOrdinal       uint64 = 0x5295b76c71fde733
+	DirectoryAdvisoryLockOrdinal       uint64 = 0x6358e94c468026fa
+	DirectoryOpenOrdinal               uint64 = 0x2c5044561d685ec0
+	DirectoryOpen2Ordinal              uint64 = 0x2fbc4fbbff7c54d6
+	DirectoryAddInotifyFilterOrdinal   uint64 = 0x5bf289cc866b68cb
+	DirectoryUnlinkOrdinal             uint64 = 0x750a0326a78d7bed
+	DirectoryReadDirentsOrdinal        uint64 = 0x3582806bf27faa0a
+	DirectoryRewindOrdinal             uint64 = 0x16b1202af0f34c71
+	DirectoryGetTokenOrdinal           uint64 = 0x26ae9d18763c8655
+	DirectoryRename2Ordinal            uint64 = 0x7060e7723b9928de
+	DirectoryLinkOrdinal               uint64 = 0x740604c0c7c930e7
+	DirectoryWatchOrdinal              uint64 = 0x5717193a59d66d91
 )
 
 type DirectoryWithCtxInterface _bindings.ChannelProxy
+
+// This message should never be sent or received.
+//
+// This declaration exists to let keep the Rust bindings compiling as we add and remove
+// transitional elements from the fuchsia.io protocols. Without this declaration, the
+// users of the Rust bindings fail to compile when there aren't any transitional protocol
+// elements.
+func (p *DirectoryWithCtxInterface) IoToIo2Placeholder(ctx_ _bindings.Context) error {
+	var req_ _bindings.Message
+	err_ := ((*_bindings.ChannelProxy)(p)).Send(DirectoryIoToIo2PlaceholderOrdinal, req_)
+	return err_
+}
 
 // Create another connection to the same remote object.
 //
@@ -3147,6 +4856,26 @@ func (p *DirectoryWithCtxInterface) Clone(ctx_ _bindings.Context, flags uint32, 
 	return err_
 }
 
+// Creates another connection to the same node.
+//
+// + `options` options applicable to both `Open` and `Reopen`,
+//   including negotiating protocol and restricting rights.
+//   See [`fuchsia.io2/ConnectionOptions`].
+// + `object_request` is the server end of a channel created for the new
+//   connection. The caller may proceed to send messages on the
+//   corresponding client end right away.
+//
+// For files, the cloned connection and the original connection have
+// independent seek offsets.
+func (p *DirectoryWithCtxInterface) Reopen(ctx_ _bindings.Context, options ConnectionOptions, objectRequest _zx.Channel) error {
+	req_ := &directoryWithCtxReopenRequest{
+		Options:       options,
+		ObjectRequest: objectRequest,
+	}
+	err_ := ((*_bindings.ChannelProxy)(p)).Send(DirectoryReopenOrdinal, req_)
+	return err_
+}
+
 // Terminates connection with object.
 //
 // This method does not require any rights.
@@ -3157,6 +4886,16 @@ func (p *DirectoryWithCtxInterface) Close(ctx_ _bindings.Context) (int32, error)
 	return resp_.S, err_
 }
 
+// Terminates connection with object.
+//
+// This method does not require any rights.
+func (p *DirectoryWithCtxInterface) Close2(ctx_ _bindings.Context) (NodeClose2Result, error) {
+	var req_ _bindings.Message
+	resp_ := &directoryWithCtxClose2Response{}
+	err_ := ((*_bindings.ChannelProxy)(p)).Call(DirectoryClose2Ordinal, req_, resp_)
+	return resp_.Result, err_
+}
+
 // Returns extra information about the type of the object.
 // If the `Describe` operation fails, the connection is closed.
 //
@@ -3165,6 +4904,29 @@ func (p *DirectoryWithCtxInterface) Describe(ctx_ _bindings.Context) (NodeInfo, 
 	var req_ _bindings.Message
 	resp_ := &directoryWithCtxDescribeResponse{}
 	err_ := ((*_bindings.ChannelProxy)(p)).Call(DirectoryDescribeOrdinal, req_, resp_)
+	return resp_.Info, err_
+}
+
+// Returns extra connection information and auxiliary handles.
+//
+// + `query` specifies the fields in `ConnectionInfo` that the caller is
+//   interested in.
+// - `info` see [`fuchsia.io2/ConnectionInfo`] for details on the fields.
+//
+// When all known bits in `query` are set, the return value matches
+// the one from [`OnConnectionInfo`], as if the caller requested that event
+// using [`ConnectionFlags.GET_CONNECTION_INFO`].
+//
+// If the `Describe` operation fails, the connection is closed with the
+// associated error.
+//
+// This method does not require any rights.
+func (p *DirectoryWithCtxInterface) Describe2(ctx_ _bindings.Context, query ConnectionInfoQuery) (ConnectionInfo, error) {
+	req_ := &directoryWithCtxDescribe2Request{
+		Query: query,
+	}
+	resp_ := &directoryWithCtxDescribe2Response{}
+	err_ := ((*_bindings.ChannelProxy)(p)).Call(DirectoryDescribe2Ordinal, req_, resp_)
 	return resp_.Info, err_
 }
 
@@ -3179,6 +4941,21 @@ func (p *DirectoryWithCtxInterface) ExpectOnOpen(ctx_ _bindings.Context) (int32,
 	return resp_.S, resp_.Info, err_
 }
 
+// An event produced eagerly by the server if requested by
+// [`ConnectionFlags.GET_CONNECTION_INFO`]. This event will be the
+// first message from the server, and is sent exactly once.
+//
+// - `info` See [`fuchsia.io2/ConnectionInfo`] for details on the fields.
+//   All members should be present.
+//
+// Different from [`fuchsia.io/OnOpen`], an error during open/reopen is
+// always manifested as an epitaph.
+func (p *DirectoryWithCtxInterface) ExpectOnConnectionInfo(ctx_ _bindings.Context) (ConnectionInfo, error) {
+	resp_ := &directoryWithCtxOnConnectionInfoResponse{}
+	err_ := ((*_bindings.ChannelProxy)(p)).Recv(DirectoryOnConnectionInfoOrdinal, resp_)
+	return resp_.Info, err_
+}
+
 // Synchronizes updates to the node to the underlying media, if it exists.
 //
 // This method does not require any rights.
@@ -3189,6 +4966,22 @@ func (p *DirectoryWithCtxInterface) Sync(ctx_ _bindings.Context) (int32, error) 
 	return resp_.S, err_
 }
 
+// Synchronizes updates to the node to the underlying media, if it exists.
+//
+// This method will return when the filesystem server has flushed the
+// relevant updates to the underlying media, but does not guarantee the
+// underlying media has persisted the information, nor that any information
+// is committed to hardware. Clients may use `Sync` to ensure ordering
+// between operations.
+//
+// This method does not require any rights.
+func (p *DirectoryWithCtxInterface) Sync2(ctx_ _bindings.Context) (NodeSync2Result, error) {
+	var req_ _bindings.Message
+	resp_ := &directoryWithCtxSync2Response{}
+	err_ := ((*_bindings.ChannelProxy)(p)).Call(DirectorySync2Ordinal, req_, resp_)
+	return resp_.Result, err_
+}
+
 // Acquires information about the node.
 //
 // This method does not require any rights.
@@ -3197,6 +4990,25 @@ func (p *DirectoryWithCtxInterface) GetAttr(ctx_ _bindings.Context) (int32, Node
 	resp_ := &directoryWithCtxGetAttrResponse{}
 	err_ := ((*_bindings.ChannelProxy)(p)).Call(DirectoryGetAttrOrdinal, req_, resp_)
 	return resp_.S, resp_.Attributes, err_
+}
+
+// Acquires information about the node.
+//
+// The attributes of a node should be stable, independent of the
+// specific protocol used to access it.
+//
+// + `query` a bit-mask specifying which attributes to fetch. The server
+//   should not return more than necessary.
+// - `attributes` the returned attributes.
+//
+// This method requires the [`Rights.GET_ATTRIBUTES`] right.
+func (p *DirectoryWithCtxInterface) GetAttributes(ctx_ _bindings.Context, query NodeAttributesQuery) (NodeGetAttributesResult, error) {
+	req_ := &directoryWithCtxGetAttributesRequest{
+		Query: query,
+	}
+	resp_ := &directoryWithCtxGetAttributesResponse{}
+	err_ := ((*_bindings.ChannelProxy)(p)).Call(DirectoryGetAttributesOrdinal, req_, resp_)
+	return resp_.Result, err_
 }
 
 // Updates information about the node.
@@ -3212,6 +5024,21 @@ func (p *DirectoryWithCtxInterface) SetAttr(ctx_ _bindings.Context, flags uint32
 	resp_ := &directoryWithCtxSetAttrResponse{}
 	err_ := ((*_bindings.ChannelProxy)(p)).Call(DirectorySetAttrOrdinal, req_, resp_)
 	return resp_.S, err_
+}
+
+// Updates information about the node.
+//
+// + `attributes` the presence of a table field in `attributes` indicates
+// the intent to update the corresponding attribute.
+//
+// This method requires the [`Rights.UPDATE_ATTRIBUTES`] right.
+func (p *DirectoryWithCtxInterface) UpdateAttributes(ctx_ _bindings.Context, attributes NodeAttributes2) (NodeUpdateAttributesResult, error) {
+	req_ := &directoryWithCtxUpdateAttributesRequest{
+		Attributes: attributes,
+	}
+	resp_ := &directoryWithCtxUpdateAttributesResponse{}
+	err_ := ((*_bindings.ChannelProxy)(p)).Call(DirectoryUpdateAttributesOrdinal, req_, resp_)
+	return resp_.Result, err_
 }
 
 // Acquires the `Directory.Open` rights and flags used to access this file.
@@ -3317,6 +5144,44 @@ func (p *DirectoryWithCtxInterface) Open(ctx_ _bindings.Context, flags uint32, m
 	return err_
 }
 
+// Opens or creates a new node relative to this directory node.
+//
+// + `path` identifies the node to open.
+//   If `path` contains multiple segments, then the directory is traversed,
+//   one segment at a time, relative to the directory represented by this
+//   connection.
+//   See [`fuchsia.io2/Path`] for what constitutes a valid path.
+//   To open another connection to the current directory, use
+//   [`fuchsia.io2/Node.Reopen`] instead.
+// + `mode` controls whether to open existing/create new etc.
+// + `options` additional options applicable to both `Open` and `Reopen`,
+//   including negotiating protocol and restricting rights.
+//   See [`fuchsia.io2/ConnectionOptions`].
+// + `object_request` is the server end of a channel created for the new
+//   connection. The caller may proceed to send messages on the
+//   corresponding client end right away.
+//
+// This method requires the following rights on the current connection:
+//
+// * [`Rights.ENUMERATE`]
+// * [`Rights.TRAVERSE`]
+//
+// Errors are presented as an epitaph on the `object_request` channel.
+//
+// * error `ZX_ERR_ACCESS_DENIED` if the requested rights exceeds
+//   what is allowed.
+// * error `ZX_ERR_BAD_PATH` if `path` is invalid.
+func (p *DirectoryWithCtxInterface) Open2(ctx_ _bindings.Context, path string, mode OpenMode, options ConnectionOptions, objectRequest _zx.Channel) error {
+	req_ := &directoryWithCtxOpen2Request{
+		Path:          path,
+		Mode:          mode,
+		Options:       options,
+		ObjectRequest: objectRequest,
+	}
+	err_ := ((*_bindings.ChannelProxy)(p)).Send(DirectoryOpen2Ordinal, req_)
+	return err_
+}
+
 // Adds a new inotify filter for an object relative to this directory object.
 //
 // + 'filter` is a mask of different inotify events that need to be watched by the server
@@ -3385,6 +5250,8 @@ func (p *DirectoryWithCtxInterface) Unlink(ctx_ _bindings.Context, name string, 
 // The number of dirents in a directory may be very large: akin to
 // calling read multiple times on a file, directories have a seek
 // offset which is updated on subsequent calls to ReadDirents.
+// Each call to ReadDirents will only return whole dirent structures,
+// they will not get split across ReadDirent calls.
 //
 // These dirents are of the form:
 // ```
@@ -3432,26 +5299,6 @@ func (p *DirectoryWithCtxInterface) GetToken(ctx_ _bindings.Context) (int32, _zx
 	resp_ := &directoryWithCtxGetTokenResponse{}
 	err_ := ((*_bindings.ChannelProxy)(p)).Call(DirectoryGetTokenOrdinal, req_, resp_)
 	return resp_.S, resp_.Token, err_
-}
-
-// Renames an object named src to the name dst, in a directory represented by token.
-//
-// `src/dst` must be resolved object names. Including "/" in any position
-// other than the end of the string will return `ZX_ERR_INVALID_ARGS`.
-// Returning "/" at the end of either string implies that it must be a
-// directory, or else `ZX_ERR_NOT_DIR` should be returned.
-//
-// This method requires following rights: `OPEN_RIGHT_WRITABLE`, otherwise returns
-// `ZX_ERR_BAD_HANDLE`.
-func (p *DirectoryWithCtxInterface) Rename(ctx_ _bindings.Context, src string, dstParentToken _zx.Handle, dst string) (int32, error) {
-	req_ := &directoryWithCtxRenameRequest{
-		Src:            src,
-		DstParentToken: dstParentToken,
-		Dst:            dst,
-	}
-	resp_ := &directoryWithCtxRenameResponse{}
-	err_ := ((*_bindings.ChannelProxy)(p)).Call(DirectoryRenameOrdinal, req_, resp_)
-	return resp_.S, err_
 }
 
 // Renames a node named `src` to the name `dst`, in a directory represented
@@ -3532,6 +5379,13 @@ func (p *DirectoryWithCtxInterface) Watch(ctx_ _bindings.Context, mask uint32, o
 
 // Directory defines a node which is capable of containing other Objects.
 type DirectoryWithCtx interface {
+	// This message should never be sent or received.
+	//
+	// This declaration exists to let keep the Rust bindings compiling as we add and remove
+	// transitional elements from the fuchsia.io protocols. Without this declaration, the
+	// users of the Rust bindings fail to compile when there aren't any transitional protocol
+	// elements.
+	IoToIo2Placeholder(ctx_ _bindings.Context) error
 	// Create another connection to the same remote object.
 	//
 	// `flags` may be any of:
@@ -3552,34 +5406,102 @@ type DirectoryWithCtx interface {
 	// It is invalid to pass any of the `OPEN_RIGHT_*` flags together with
 	// `CLONE_FLAG_SAME_RIGHTS`.
 	Clone(ctx_ _bindings.Context, flags uint32, object NodeWithCtxInterfaceRequest) error
+	// Creates another connection to the same node.
+	//
+	// + `options` options applicable to both `Open` and `Reopen`,
+	//   including negotiating protocol and restricting rights.
+	//   See [`fuchsia.io2/ConnectionOptions`].
+	// + `object_request` is the server end of a channel created for the new
+	//   connection. The caller may proceed to send messages on the
+	//   corresponding client end right away.
+	//
+	// For files, the cloned connection and the original connection have
+	// independent seek offsets.
+	Reopen(ctx_ _bindings.Context, options ConnectionOptions, objectRequest _zx.Channel) error
 	// Terminates connection with object.
 	//
 	// This method does not require any rights.
 	Close(ctx_ _bindings.Context) (int32, error)
+	// Terminates connection with object.
+	//
+	// This method does not require any rights.
+	Close2(ctx_ _bindings.Context) (NodeClose2Result, error)
 	// Returns extra information about the type of the object.
 	// If the `Describe` operation fails, the connection is closed.
 	//
 	// This method does not require any rights.
 	Describe(ctx_ _bindings.Context) (NodeInfo, error)
+	// Returns extra connection information and auxiliary handles.
+	//
+	// + `query` specifies the fields in `ConnectionInfo` that the caller is
+	//   interested in.
+	// - `info` see [`fuchsia.io2/ConnectionInfo`] for details on the fields.
+	//
+	// When all known bits in `query` are set, the return value matches
+	// the one from [`OnConnectionInfo`], as if the caller requested that event
+	// using [`ConnectionFlags.GET_CONNECTION_INFO`].
+	//
+	// If the `Describe` operation fails, the connection is closed with the
+	// associated error.
+	//
+	// This method does not require any rights.
+	Describe2(ctx_ _bindings.Context, query ConnectionInfoQuery) (ConnectionInfo, error)
 	// An event produced eagerly by a FIDL server if requested by `OPEN_FLAG_DESCRIBE`.
 	//
 	// Indicates the success or failure of the open operation, and optionally describes the
 	// object. If the status is `ZX_OK`, `info` contains descriptive information about the object
 	// (the same as would be returned by `Describe`).
+	// An event produced eagerly by the server if requested by
+	// [`ConnectionFlags.GET_CONNECTION_INFO`]. This event will be the
+	// first message from the server, and is sent exactly once.
+	//
+	// - `info` See [`fuchsia.io2/ConnectionInfo`] for details on the fields.
+	//   All members should be present.
+	//
+	// Different from [`fuchsia.io/OnOpen`], an error during open/reopen is
+	// always manifested as an epitaph.
 	// Synchronizes updates to the node to the underlying media, if it exists.
 	//
 	// This method does not require any rights.
 	Sync(ctx_ _bindings.Context) (int32, error)
+	// Synchronizes updates to the node to the underlying media, if it exists.
+	//
+	// This method will return when the filesystem server has flushed the
+	// relevant updates to the underlying media, but does not guarantee the
+	// underlying media has persisted the information, nor that any information
+	// is committed to hardware. Clients may use `Sync` to ensure ordering
+	// between operations.
+	//
+	// This method does not require any rights.
+	Sync2(ctx_ _bindings.Context) (NodeSync2Result, error)
 	// Acquires information about the node.
 	//
 	// This method does not require any rights.
 	GetAttr(ctx_ _bindings.Context) (int32, NodeAttributes, error)
+	// Acquires information about the node.
+	//
+	// The attributes of a node should be stable, independent of the
+	// specific protocol used to access it.
+	//
+	// + `query` a bit-mask specifying which attributes to fetch. The server
+	//   should not return more than necessary.
+	// - `attributes` the returned attributes.
+	//
+	// This method requires the [`Rights.GET_ATTRIBUTES`] right.
+	GetAttributes(ctx_ _bindings.Context, query NodeAttributesQuery) (NodeGetAttributesResult, error)
 	// Updates information about the node.
 	// `flags` may be any of `NODE_ATTRIBUTE_FLAG_*`.
 	//
 	// This method requires following rights: `OPEN_RIGHT_WRITABLE`, otherwise returns
 	// `ZX_ERR_BAD_HANDLE`.
 	SetAttr(ctx_ _bindings.Context, flags uint32, attributes NodeAttributes) (int32, error)
+	// Updates information about the node.
+	//
+	// + `attributes` the presence of a table field in `attributes` indicates
+	// the intent to update the corresponding attribute.
+	//
+	// This method requires the [`Rights.UPDATE_ATTRIBUTES`] right.
+	UpdateAttributes(ctx_ _bindings.Context, attributes NodeAttributes2) (NodeUpdateAttributesResult, error)
 	// Acquires the `Directory.Open` rights and flags used to access this file.
 	//
 	// This method does not require any rights.
@@ -3651,6 +5573,34 @@ type DirectoryWithCtx interface {
 	// type is not set, a directory will be created if OPEN_FLAG_DIRECTORY is set (explicitly or
 	// implicitly), or otherwise a server chosen object type.
 	Open(ctx_ _bindings.Context, flags uint32, mode uint32, path string, object NodeWithCtxInterfaceRequest) error
+	// Opens or creates a new node relative to this directory node.
+	//
+	// + `path` identifies the node to open.
+	//   If `path` contains multiple segments, then the directory is traversed,
+	//   one segment at a time, relative to the directory represented by this
+	//   connection.
+	//   See [`fuchsia.io2/Path`] for what constitutes a valid path.
+	//   To open another connection to the current directory, use
+	//   [`fuchsia.io2/Node.Reopen`] instead.
+	// + `mode` controls whether to open existing/create new etc.
+	// + `options` additional options applicable to both `Open` and `Reopen`,
+	//   including negotiating protocol and restricting rights.
+	//   See [`fuchsia.io2/ConnectionOptions`].
+	// + `object_request` is the server end of a channel created for the new
+	//   connection. The caller may proceed to send messages on the
+	//   corresponding client end right away.
+	//
+	// This method requires the following rights on the current connection:
+	//
+	// * [`Rights.ENUMERATE`]
+	// * [`Rights.TRAVERSE`]
+	//
+	// Errors are presented as an epitaph on the `object_request` channel.
+	//
+	// * error `ZX_ERR_ACCESS_DENIED` if the requested rights exceeds
+	//   what is allowed.
+	// * error `ZX_ERR_BAD_PATH` if `path` is invalid.
+	Open2(ctx_ _bindings.Context, path string, mode OpenMode, options ConnectionOptions, objectRequest _zx.Channel) error
 	// Adds a new inotify filter for an object relative to this directory object.
 	//
 	// + 'filter` is a mask of different inotify events that need to be watched by the server
@@ -3699,6 +5649,8 @@ type DirectoryWithCtx interface {
 	// The number of dirents in a directory may be very large: akin to
 	// calling read multiple times on a file, directories have a seek
 	// offset which is updated on subsequent calls to ReadDirents.
+	// Each call to ReadDirents will only return whole dirent structures,
+	// they will not get split across ReadDirent calls.
 	//
 	// These dirents are of the form:
 	// ```
@@ -3728,16 +5680,6 @@ type DirectoryWithCtx interface {
 	// This method requires following rights: `OPEN_RIGHT_WRITABLE`, otherwise returns
 	// `ZX_ERR_BAD_HANDLE`.
 	GetToken(ctx_ _bindings.Context) (int32, _zx.Handle, error)
-	// Renames an object named src to the name dst, in a directory represented by token.
-	//
-	// `src/dst` must be resolved object names. Including "/" in any position
-	// other than the end of the string will return `ZX_ERR_INVALID_ARGS`.
-	// Returning "/" at the end of either string implies that it must be a
-	// directory, or else `ZX_ERR_NOT_DIR` should be returned.
-	//
-	// This method requires following rights: `OPEN_RIGHT_WRITABLE`, otherwise returns
-	// `ZX_ERR_BAD_HANDLE`.
-	Rename(ctx_ _bindings.Context, src string, dstParentToken _zx.Handle, dst string) (int32, error)
 	// Renames a node named `src` to the name `dst`, in a directory represented
 	// by `dst_parent_token`.
 	//
@@ -3788,6 +5730,24 @@ type DirectoryWithCtx interface {
 
 type DirectoryWithCtxTransitionalBase struct{}
 
+func (_ *DirectoryWithCtxTransitionalBase) IoToIo2Placeholder(ctx_ _bindings.Context) error {
+	panic("Not Implemented")
+}
+func (_ *DirectoryWithCtxTransitionalBase) Reopen(ctx_ _bindings.Context, options ConnectionOptions, objectRequest _zx.Channel) error {
+	panic("Not Implemented")
+}
+func (_ *DirectoryWithCtxTransitionalBase) Describe2(ctx_ _bindings.Context, query ConnectionInfoQuery) (ConnectionInfo, error) {
+	panic("Not Implemented")
+}
+func (_ *DirectoryWithCtxTransitionalBase) Sync2(ctx_ _bindings.Context) (NodeSync2Result, error) {
+	panic("Not Implemented")
+}
+func (_ *DirectoryWithCtxTransitionalBase) GetAttributes(ctx_ _bindings.Context, query NodeAttributesQuery) (NodeGetAttributesResult, error) {
+	panic("Not Implemented")
+}
+func (_ *DirectoryWithCtxTransitionalBase) UpdateAttributes(ctx_ _bindings.Context, attributes NodeAttributes2) (NodeUpdateAttributesResult, error) {
+	panic("Not Implemented")
+}
 func (_ *DirectoryWithCtxTransitionalBase) NodeGetFlags(ctx_ _bindings.Context) (int32, uint32, error) {
 	panic("Not Implemented")
 }
@@ -3797,10 +5757,7 @@ func (_ *DirectoryWithCtxTransitionalBase) NodeSetFlags(ctx_ _bindings.Context, 
 func (_ *DirectoryWithCtxTransitionalBase) AdvisoryLock(ctx_ _bindings.Context, request fuchsiaio2.AdvisoryLockRequest) (fuchsiaio2.AdvisoryLockingAdvisoryLockResult, error) {
 	panic("Not Implemented")
 }
-func (_ *DirectoryWithCtxTransitionalBase) Unlink(ctx_ _bindings.Context, name string, options fuchsiaio2.UnlinkOptions) (DirectoryUnlinkResult, error) {
-	panic("Not Implemented")
-}
-func (_ *DirectoryWithCtxTransitionalBase) Rename(ctx_ _bindings.Context, src string, dstParentToken _zx.Handle, dst string) (int32, error) {
+func (_ *DirectoryWithCtxTransitionalBase) Open2(ctx_ _bindings.Context, path string, mode OpenMode, options ConnectionOptions, objectRequest _zx.Channel) error {
 	panic("Not Implemented")
 }
 
@@ -3817,6 +5774,9 @@ type DirectoryWithCtxStub struct {
 
 func (s_ *DirectoryWithCtxStub) Dispatch(args_ _bindings.DispatchArgs) (_bindings.Message, bool, error) {
 	switch args_.Ordinal {
+	case DirectoryIoToIo2PlaceholderOrdinal:
+		err_ := s_.Impl.IoToIo2Placeholder(args_.Ctx)
+		return nil, false, err_
 	case DirectoryCloneOrdinal:
 		in_ := directoryWithCtxCloneRequest{}
 		marshalerCtx, ok := _bindings.GetMarshalerContext(args_.Ctx)
@@ -3828,14 +5788,43 @@ func (s_ *DirectoryWithCtxStub) Dispatch(args_ _bindings.DispatchArgs) (_binding
 		}
 		err_ := s_.Impl.Clone(args_.Ctx, in_.Flags, in_.Object)
 		return nil, false, err_
+	case DirectoryReopenOrdinal:
+		in_ := directoryWithCtxReopenRequest{}
+		marshalerCtx, ok := _bindings.GetMarshalerContext(args_.Ctx)
+		if !ok {
+			return nil, false, _bindings.ErrMissingMarshalerContext
+		}
+		if _, _, err_ := _bindings.UnmarshalWithContext(marshalerCtx, args_.Bytes, args_.HandleInfos, &in_); err_ != nil {
+			return nil, false, err_
+		}
+		err_ := s_.Impl.Reopen(args_.Ctx, in_.Options, in_.ObjectRequest)
+		return nil, false, err_
 	case DirectoryCloseOrdinal:
 		s, err_ := s_.Impl.Close(args_.Ctx)
 		out_ := directoryWithCtxCloseResponse{}
 		out_.S = s
 		return &out_, true, err_
+	case DirectoryClose2Ordinal:
+		result, err_ := s_.Impl.Close2(args_.Ctx)
+		out_ := directoryWithCtxClose2Response{}
+		out_.Result = result
+		return &out_, true, err_
 	case DirectoryDescribeOrdinal:
 		info, err_ := s_.Impl.Describe(args_.Ctx)
 		out_ := directoryWithCtxDescribeResponse{}
+		out_.Info = info
+		return &out_, true, err_
+	case DirectoryDescribe2Ordinal:
+		in_ := directoryWithCtxDescribe2Request{}
+		marshalerCtx, ok := _bindings.GetMarshalerContext(args_.Ctx)
+		if !ok {
+			return nil, false, _bindings.ErrMissingMarshalerContext
+		}
+		if _, _, err_ := _bindings.UnmarshalWithContext(marshalerCtx, args_.Bytes, args_.HandleInfos, &in_); err_ != nil {
+			return nil, false, err_
+		}
+		info, err_ := s_.Impl.Describe2(args_.Ctx, in_.Query)
+		out_ := directoryWithCtxDescribe2Response{}
 		out_.Info = info
 		return &out_, true, err_
 	case DirectorySyncOrdinal:
@@ -3843,11 +5832,29 @@ func (s_ *DirectoryWithCtxStub) Dispatch(args_ _bindings.DispatchArgs) (_binding
 		out_ := directoryWithCtxSyncResponse{}
 		out_.S = s
 		return &out_, true, err_
+	case DirectorySync2Ordinal:
+		result, err_ := s_.Impl.Sync2(args_.Ctx)
+		out_ := directoryWithCtxSync2Response{}
+		out_.Result = result
+		return &out_, true, err_
 	case DirectoryGetAttrOrdinal:
 		s, attributes, err_ := s_.Impl.GetAttr(args_.Ctx)
 		out_ := directoryWithCtxGetAttrResponse{}
 		out_.S = s
 		out_.Attributes = attributes
+		return &out_, true, err_
+	case DirectoryGetAttributesOrdinal:
+		in_ := directoryWithCtxGetAttributesRequest{}
+		marshalerCtx, ok := _bindings.GetMarshalerContext(args_.Ctx)
+		if !ok {
+			return nil, false, _bindings.ErrMissingMarshalerContext
+		}
+		if _, _, err_ := _bindings.UnmarshalWithContext(marshalerCtx, args_.Bytes, args_.HandleInfos, &in_); err_ != nil {
+			return nil, false, err_
+		}
+		result, err_ := s_.Impl.GetAttributes(args_.Ctx, in_.Query)
+		out_ := directoryWithCtxGetAttributesResponse{}
+		out_.Result = result
 		return &out_, true, err_
 	case DirectorySetAttrOrdinal:
 		in_ := directoryWithCtxSetAttrRequest{}
@@ -3861,6 +5868,19 @@ func (s_ *DirectoryWithCtxStub) Dispatch(args_ _bindings.DispatchArgs) (_binding
 		s, err_ := s_.Impl.SetAttr(args_.Ctx, in_.Flags, in_.Attributes)
 		out_ := directoryWithCtxSetAttrResponse{}
 		out_.S = s
+		return &out_, true, err_
+	case DirectoryUpdateAttributesOrdinal:
+		in_ := directoryWithCtxUpdateAttributesRequest{}
+		marshalerCtx, ok := _bindings.GetMarshalerContext(args_.Ctx)
+		if !ok {
+			return nil, false, _bindings.ErrMissingMarshalerContext
+		}
+		if _, _, err_ := _bindings.UnmarshalWithContext(marshalerCtx, args_.Bytes, args_.HandleInfos, &in_); err_ != nil {
+			return nil, false, err_
+		}
+		result, err_ := s_.Impl.UpdateAttributes(args_.Ctx, in_.Attributes)
+		out_ := directoryWithCtxUpdateAttributesResponse{}
+		out_.Result = result
 		return &out_, true, err_
 	case DirectoryNodeGetFlagsOrdinal:
 		s, flags, err_ := s_.Impl.NodeGetFlags(args_.Ctx)
@@ -3904,6 +5924,17 @@ func (s_ *DirectoryWithCtxStub) Dispatch(args_ _bindings.DispatchArgs) (_binding
 			return nil, false, err_
 		}
 		err_ := s_.Impl.Open(args_.Ctx, in_.Flags, in_.Mode, in_.Path, in_.Object)
+		return nil, false, err_
+	case DirectoryOpen2Ordinal:
+		in_ := directoryWithCtxOpen2Request{}
+		marshalerCtx, ok := _bindings.GetMarshalerContext(args_.Ctx)
+		if !ok {
+			return nil, false, _bindings.ErrMissingMarshalerContext
+		}
+		if _, _, err_ := _bindings.UnmarshalWithContext(marshalerCtx, args_.Bytes, args_.HandleInfos, &in_); err_ != nil {
+			return nil, false, err_
+		}
+		err_ := s_.Impl.Open2(args_.Ctx, in_.Path, in_.Mode, in_.Options, in_.ObjectRequest)
 		return nil, false, err_
 	case DirectoryAddInotifyFilterOrdinal:
 		in_ := directoryWithCtxAddInotifyFilterRequest{}
@@ -3953,19 +5984,6 @@ func (s_ *DirectoryWithCtxStub) Dispatch(args_ _bindings.DispatchArgs) (_binding
 		out_ := directoryWithCtxGetTokenResponse{}
 		out_.S = s
 		out_.Token = token
-		return &out_, true, err_
-	case DirectoryRenameOrdinal:
-		in_ := directoryWithCtxRenameRequest{}
-		marshalerCtx, ok := _bindings.GetMarshalerContext(args_.Ctx)
-		if !ok {
-			return nil, false, _bindings.ErrMissingMarshalerContext
-		}
-		if _, _, err_ := _bindings.UnmarshalWithContext(marshalerCtx, args_.Bytes, args_.HandleInfos, &in_); err_ != nil {
-			return nil, false, err_
-		}
-		s, err_ := s_.Impl.Rename(args_.Ctx, in_.Src, in_.DstParentToken, in_.Dst)
-		out_ := directoryWithCtxRenameResponse{}
-		out_.S = s
 		return &out_, true, err_
 	case DirectoryRename2Ordinal:
 		in_ := directoryWithCtxRename2Request{}
@@ -4019,37 +6037,63 @@ func (p *DirectoryEventProxy) OnOpen(s int32, info *NodeInfo) error {
 	}
 	return ((*_bindings.ChannelProxy)(p)).Send(DirectoryOnOpenOrdinal, event_)
 }
+func (p *DirectoryEventProxy) OnConnectionInfo(info ConnectionInfo) error {
+	event_ := &directoryWithCtxOnConnectionInfoResponse{
+		Info: info,
+	}
+	return ((*_bindings.ChannelProxy)(p)).Send(DirectoryOnConnectionInfoOrdinal, event_)
+}
 
 const (
-	DirectoryAdminCloneOrdinal            uint64 = 0x5a61678f293ce16f
-	DirectoryAdminCloseOrdinal            uint64 = 0x5309c5bd1c33dc44
-	DirectoryAdminDescribeOrdinal         uint64 = 0xffcec215078dea0
-	DirectoryAdminOnOpenOrdinal           uint64 = 0x7fc7bbb1dbfd1972
-	DirectoryAdminSyncOrdinal             uint64 = 0x189d88326c18b519
-	DirectoryAdminGetAttrOrdinal          uint64 = 0x78985e216314dafd
-	DirectoryAdminSetAttrOrdinal          uint64 = 0x4186c0f40d938f46
-	DirectoryAdminNodeGetFlagsOrdinal     uint64 = 0x5b88fffb8eda3aa1
-	DirectoryAdminNodeSetFlagsOrdinal     uint64 = 0x5295b76c71fde733
-	DirectoryAdminAdvisoryLockOrdinal     uint64 = 0x6358e94c468026fa
-	DirectoryAdminOpenOrdinal             uint64 = 0x2c5044561d685ec0
-	DirectoryAdminAddInotifyFilterOrdinal uint64 = 0x5bf289cc866b68cb
-	DirectoryAdminUnlinkOrdinal           uint64 = 0x750a0326a78d7bed
-	DirectoryAdminReadDirentsOrdinal      uint64 = 0x3582806bf27faa0a
-	DirectoryAdminRewindOrdinal           uint64 = 0x16b1202af0f34c71
-	DirectoryAdminGetTokenOrdinal         uint64 = 0x26ae9d18763c8655
-	DirectoryAdminRenameOrdinal           uint64 = 0xa8e00a247f3c905
-	DirectoryAdminRename2Ordinal          uint64 = 0x7060e7723b9928de
-	DirectoryAdminLinkOrdinal             uint64 = 0x740604c0c7c930e7
-	DirectoryAdminWatchOrdinal            uint64 = 0x5717193a59d66d91
-	DirectoryAdminMountOrdinal            uint64 = 0xfa166d1522c27d0
-	DirectoryAdminMountAndCreateOrdinal   uint64 = 0x7bc782242022b3b3
-	DirectoryAdminUnmountOrdinal          uint64 = 0x7da45d654c35c9a4
-	DirectoryAdminUnmountNodeOrdinal      uint64 = 0x26b9d90ebe5f93db
-	DirectoryAdminQueryFilesystemOrdinal  uint64 = 0x4a879480f1d7875d
-	DirectoryAdminGetDevicePathOrdinal    uint64 = 0x76f2e3c7331f815b
+	FileIoToIo2PlaceholderOrdinal uint64 = 0x1acc69abd0a1feca
+	FileCloneOrdinal              uint64 = 0x5a61678f293ce16f
+	FileReopenOrdinal             uint64 = 0x6a849ef281d2baa1
+	FileCloseOrdinal              uint64 = 0x5309c5bd1c33dc44
+	FileClose2Ordinal             uint64 = 0x5ac5d459ad7f657e
+	FileDescribeOrdinal           uint64 = 0xffcec215078dea0
+	FileDescribe2Ordinal          uint64 = 0x5177a24c3bd1230
+	FileOnOpenOrdinal             uint64 = 0x7fc7bbb1dbfd1972
+	FileOnConnectionInfoOrdinal   uint64 = 0x268e886f28aeb83a
+	FileSyncOrdinal               uint64 = 0x189d88326c18b519
+	FileSync2Ordinal              uint64 = 0x2c5c27ca0ab5dc49
+	FileGetAttrOrdinal            uint64 = 0x78985e216314dafd
+	FileGetAttributesOrdinal      uint64 = 0x3d4396a638ea053b
+	FileSetAttrOrdinal            uint64 = 0x4186c0f40d938f46
+	FileUpdateAttributesOrdinal   uint64 = 0x3308c1da5a89bf08
+	FileNodeGetFlagsOrdinal       uint64 = 0x5b88fffb8eda3aa1
+	FileNodeSetFlagsOrdinal       uint64 = 0x5295b76c71fde733
+	FileAdvisoryLockOrdinal       uint64 = 0x6358e94c468026fa
+	FileReadOrdinal               uint64 = 0x29b2b7074c95208c
+	FileRead2Ordinal              uint64 = 0x57e419a298c8ede
+	FileReadAtOrdinal             uint64 = 0x6527ee3fbc9c5749
+	FileReadAt2Ordinal            uint64 = 0x1607a293a60d723e
+	FileWriteOrdinal              uint64 = 0x3b6432f57914225b
+	FileWrite2Ordinal             uint64 = 0x6a31437832469f82
+	FileWriteAtOrdinal            uint64 = 0x4b29e1582ab379e4
+	FileWriteAt2Ordinal           uint64 = 0x793eefc0045e792b
+	FileSeekOrdinal               uint64 = 0x324968e9b8a0e394
+	FileSeek2Ordinal              uint64 = 0x78079168162c5207
+	FileTruncateOrdinal           uint64 = 0x5ec8f337359a2ddb
+	FileResizeOrdinal             uint64 = 0x2b80825f0535743a
+	FileGetFlagsOrdinal           uint64 = 0x200be82ca523ab96
+	FileSetFlagsOrdinal           uint64 = 0x713f375258671141
+	FileGetBufferOrdinal          uint64 = 0x4b93b8486666d951
+	FileGetBackingMemoryOrdinal   uint64 = 0xa6a9e654cbf62b
 )
 
-type DirectoryAdminWithCtxInterface _bindings.ChannelProxy
+type FileWithCtxInterface _bindings.ChannelProxy
+
+// This message should never be sent or received.
+//
+// This declaration exists to let keep the Rust bindings compiling as we add and remove
+// transitional elements from the fuchsia.io protocols. Without this declaration, the
+// users of the Rust bindings fail to compile when there aren't any transitional protocol
+// elements.
+func (p *FileWithCtxInterface) IoToIo2Placeholder(ctx_ _bindings.Context) error {
+	var req_ _bindings.Message
+	err_ := ((*_bindings.ChannelProxy)(p)).Send(FileIoToIo2PlaceholderOrdinal, req_)
+	return err_
+}
 
 // Create another connection to the same remote object.
 //
@@ -4070,33 +6114,86 @@ type DirectoryAdminWithCtxInterface _bindings.ChannelProxy
 // Alternatively, pass `CLONE_FLAG_SAME_RIGHTS` to inherit the rights on the source connection.
 // It is invalid to pass any of the `OPEN_RIGHT_*` flags together with
 // `CLONE_FLAG_SAME_RIGHTS`.
-func (p *DirectoryAdminWithCtxInterface) Clone(ctx_ _bindings.Context, flags uint32, object NodeWithCtxInterfaceRequest) error {
-	req_ := &directoryAdminWithCtxCloneRequest{
+func (p *FileWithCtxInterface) Clone(ctx_ _bindings.Context, flags uint32, object NodeWithCtxInterfaceRequest) error {
+	req_ := &fileWithCtxCloneRequest{
 		Flags:  flags,
 		Object: object,
 	}
-	err_ := ((*_bindings.ChannelProxy)(p)).Send(DirectoryAdminCloneOrdinal, req_)
+	err_ := ((*_bindings.ChannelProxy)(p)).Send(FileCloneOrdinal, req_)
+	return err_
+}
+
+// Creates another connection to the same node.
+//
+// + `options` options applicable to both `Open` and `Reopen`,
+//   including negotiating protocol and restricting rights.
+//   See [`fuchsia.io2/ConnectionOptions`].
+// + `object_request` is the server end of a channel created for the new
+//   connection. The caller may proceed to send messages on the
+//   corresponding client end right away.
+//
+// For files, the cloned connection and the original connection have
+// independent seek offsets.
+func (p *FileWithCtxInterface) Reopen(ctx_ _bindings.Context, options ConnectionOptions, objectRequest _zx.Channel) error {
+	req_ := &fileWithCtxReopenRequest{
+		Options:       options,
+		ObjectRequest: objectRequest,
+	}
+	err_ := ((*_bindings.ChannelProxy)(p)).Send(FileReopenOrdinal, req_)
 	return err_
 }
 
 // Terminates connection with object.
 //
 // This method does not require any rights.
-func (p *DirectoryAdminWithCtxInterface) Close(ctx_ _bindings.Context) (int32, error) {
+func (p *FileWithCtxInterface) Close(ctx_ _bindings.Context) (int32, error) {
 	var req_ _bindings.Message
-	resp_ := &directoryAdminWithCtxCloseResponse{}
-	err_ := ((*_bindings.ChannelProxy)(p)).Call(DirectoryAdminCloseOrdinal, req_, resp_)
+	resp_ := &fileWithCtxCloseResponse{}
+	err_ := ((*_bindings.ChannelProxy)(p)).Call(FileCloseOrdinal, req_, resp_)
 	return resp_.S, err_
+}
+
+// Terminates connection with object.
+//
+// This method does not require any rights.
+func (p *FileWithCtxInterface) Close2(ctx_ _bindings.Context) (NodeClose2Result, error) {
+	var req_ _bindings.Message
+	resp_ := &fileWithCtxClose2Response{}
+	err_ := ((*_bindings.ChannelProxy)(p)).Call(FileClose2Ordinal, req_, resp_)
+	return resp_.Result, err_
 }
 
 // Returns extra information about the type of the object.
 // If the `Describe` operation fails, the connection is closed.
 //
 // This method does not require any rights.
-func (p *DirectoryAdminWithCtxInterface) Describe(ctx_ _bindings.Context) (NodeInfo, error) {
+func (p *FileWithCtxInterface) Describe(ctx_ _bindings.Context) (NodeInfo, error) {
 	var req_ _bindings.Message
-	resp_ := &directoryAdminWithCtxDescribeResponse{}
-	err_ := ((*_bindings.ChannelProxy)(p)).Call(DirectoryAdminDescribeOrdinal, req_, resp_)
+	resp_ := &fileWithCtxDescribeResponse{}
+	err_ := ((*_bindings.ChannelProxy)(p)).Call(FileDescribeOrdinal, req_, resp_)
+	return resp_.Info, err_
+}
+
+// Returns extra connection information and auxiliary handles.
+//
+// + `query` specifies the fields in `ConnectionInfo` that the caller is
+//   interested in.
+// - `info` see [`fuchsia.io2/ConnectionInfo`] for details on the fields.
+//
+// When all known bits in `query` are set, the return value matches
+// the one from [`OnConnectionInfo`], as if the caller requested that event
+// using [`ConnectionFlags.GET_CONNECTION_INFO`].
+//
+// If the `Describe` operation fails, the connection is closed with the
+// associated error.
+//
+// This method does not require any rights.
+func (p *FileWithCtxInterface) Describe2(ctx_ _bindings.Context, query ConnectionInfoQuery) (ConnectionInfo, error) {
+	req_ := &fileWithCtxDescribe2Request{
+		Query: query,
+	}
+	resp_ := &fileWithCtxDescribe2Response{}
+	err_ := ((*_bindings.ChannelProxy)(p)).Call(FileDescribe2Ordinal, req_, resp_)
 	return resp_.Info, err_
 }
 
@@ -4105,30 +6202,80 @@ func (p *DirectoryAdminWithCtxInterface) Describe(ctx_ _bindings.Context) (NodeI
 // Indicates the success or failure of the open operation, and optionally describes the
 // object. If the status is `ZX_OK`, `info` contains descriptive information about the object
 // (the same as would be returned by `Describe`).
-func (p *DirectoryAdminWithCtxInterface) ExpectOnOpen(ctx_ _bindings.Context) (int32, *NodeInfo, error) {
-	resp_ := &directoryAdminWithCtxOnOpenResponse{}
-	err_ := ((*_bindings.ChannelProxy)(p)).Recv(DirectoryAdminOnOpenOrdinal, resp_)
+func (p *FileWithCtxInterface) ExpectOnOpen(ctx_ _bindings.Context) (int32, *NodeInfo, error) {
+	resp_ := &fileWithCtxOnOpenResponse{}
+	err_ := ((*_bindings.ChannelProxy)(p)).Recv(FileOnOpenOrdinal, resp_)
 	return resp_.S, resp_.Info, err_
+}
+
+// An event produced eagerly by the server if requested by
+// [`ConnectionFlags.GET_CONNECTION_INFO`]. This event will be the
+// first message from the server, and is sent exactly once.
+//
+// - `info` See [`fuchsia.io2/ConnectionInfo`] for details on the fields.
+//   All members should be present.
+//
+// Different from [`fuchsia.io/OnOpen`], an error during open/reopen is
+// always manifested as an epitaph.
+func (p *FileWithCtxInterface) ExpectOnConnectionInfo(ctx_ _bindings.Context) (ConnectionInfo, error) {
+	resp_ := &fileWithCtxOnConnectionInfoResponse{}
+	err_ := ((*_bindings.ChannelProxy)(p)).Recv(FileOnConnectionInfoOrdinal, resp_)
+	return resp_.Info, err_
 }
 
 // Synchronizes updates to the node to the underlying media, if it exists.
 //
 // This method does not require any rights.
-func (p *DirectoryAdminWithCtxInterface) Sync(ctx_ _bindings.Context) (int32, error) {
+func (p *FileWithCtxInterface) Sync(ctx_ _bindings.Context) (int32, error) {
 	var req_ _bindings.Message
-	resp_ := &directoryAdminWithCtxSyncResponse{}
-	err_ := ((*_bindings.ChannelProxy)(p)).Call(DirectoryAdminSyncOrdinal, req_, resp_)
+	resp_ := &fileWithCtxSyncResponse{}
+	err_ := ((*_bindings.ChannelProxy)(p)).Call(FileSyncOrdinal, req_, resp_)
 	return resp_.S, err_
+}
+
+// Synchronizes updates to the node to the underlying media, if it exists.
+//
+// This method will return when the filesystem server has flushed the
+// relevant updates to the underlying media, but does not guarantee the
+// underlying media has persisted the information, nor that any information
+// is committed to hardware. Clients may use `Sync` to ensure ordering
+// between operations.
+//
+// This method does not require any rights.
+func (p *FileWithCtxInterface) Sync2(ctx_ _bindings.Context) (NodeSync2Result, error) {
+	var req_ _bindings.Message
+	resp_ := &fileWithCtxSync2Response{}
+	err_ := ((*_bindings.ChannelProxy)(p)).Call(FileSync2Ordinal, req_, resp_)
+	return resp_.Result, err_
 }
 
 // Acquires information about the node.
 //
 // This method does not require any rights.
-func (p *DirectoryAdminWithCtxInterface) GetAttr(ctx_ _bindings.Context) (int32, NodeAttributes, error) {
+func (p *FileWithCtxInterface) GetAttr(ctx_ _bindings.Context) (int32, NodeAttributes, error) {
 	var req_ _bindings.Message
-	resp_ := &directoryAdminWithCtxGetAttrResponse{}
-	err_ := ((*_bindings.ChannelProxy)(p)).Call(DirectoryAdminGetAttrOrdinal, req_, resp_)
+	resp_ := &fileWithCtxGetAttrResponse{}
+	err_ := ((*_bindings.ChannelProxy)(p)).Call(FileGetAttrOrdinal, req_, resp_)
 	return resp_.S, resp_.Attributes, err_
+}
+
+// Acquires information about the node.
+//
+// The attributes of a node should be stable, independent of the
+// specific protocol used to access it.
+//
+// + `query` a bit-mask specifying which attributes to fetch. The server
+//   should not return more than necessary.
+// - `attributes` the returned attributes.
+//
+// This method requires the [`Rights.GET_ATTRIBUTES`] right.
+func (p *FileWithCtxInterface) GetAttributes(ctx_ _bindings.Context, query NodeAttributesQuery) (NodeGetAttributesResult, error) {
+	req_ := &fileWithCtxGetAttributesRequest{
+		Query: query,
+	}
+	resp_ := &fileWithCtxGetAttributesResponse{}
+	err_ := ((*_bindings.ChannelProxy)(p)).Call(FileGetAttributesOrdinal, req_, resp_)
+	return resp_.Result, err_
 }
 
 // Updates information about the node.
@@ -4136,14 +6283,29 @@ func (p *DirectoryAdminWithCtxInterface) GetAttr(ctx_ _bindings.Context) (int32,
 //
 // This method requires following rights: `OPEN_RIGHT_WRITABLE`, otherwise returns
 // `ZX_ERR_BAD_HANDLE`.
-func (p *DirectoryAdminWithCtxInterface) SetAttr(ctx_ _bindings.Context, flags uint32, attributes NodeAttributes) (int32, error) {
-	req_ := &directoryAdminWithCtxSetAttrRequest{
+func (p *FileWithCtxInterface) SetAttr(ctx_ _bindings.Context, flags uint32, attributes NodeAttributes) (int32, error) {
+	req_ := &fileWithCtxSetAttrRequest{
 		Flags:      flags,
 		Attributes: attributes,
 	}
-	resp_ := &directoryAdminWithCtxSetAttrResponse{}
-	err_ := ((*_bindings.ChannelProxy)(p)).Call(DirectoryAdminSetAttrOrdinal, req_, resp_)
+	resp_ := &fileWithCtxSetAttrResponse{}
+	err_ := ((*_bindings.ChannelProxy)(p)).Call(FileSetAttrOrdinal, req_, resp_)
 	return resp_.S, err_
+}
+
+// Updates information about the node.
+//
+// + `attributes` the presence of a table field in `attributes` indicates
+// the intent to update the corresponding attribute.
+//
+// This method requires the [`Rights.UPDATE_ATTRIBUTES`] right.
+func (p *FileWithCtxInterface) UpdateAttributes(ctx_ _bindings.Context, attributes NodeAttributes2) (NodeUpdateAttributesResult, error) {
+	req_ := &fileWithCtxUpdateAttributesRequest{
+		Attributes: attributes,
+	}
+	resp_ := &fileWithCtxUpdateAttributesResponse{}
+	err_ := ((*_bindings.ChannelProxy)(p)).Call(FileUpdateAttributesOrdinal, req_, resp_)
+	return resp_.Result, err_
 }
 
 // Acquires the `Directory.Open` rights and flags used to access this file.
@@ -4151,10 +6313,10 @@ func (p *DirectoryAdminWithCtxInterface) SetAttr(ctx_ _bindings.Context, flags u
 // This method does not require any rights.
 // This method has the same functionality as GetFlags for File and is
 // meant as an in-progress replacement.
-func (p *DirectoryAdminWithCtxInterface) NodeGetFlags(ctx_ _bindings.Context) (int32, uint32, error) {
+func (p *FileWithCtxInterface) NodeGetFlags(ctx_ _bindings.Context) (int32, uint32, error) {
 	var req_ _bindings.Message
-	resp_ := &directoryAdminWithCtxNodeGetFlagsResponse{}
-	err_ := ((*_bindings.ChannelProxy)(p)).Call(DirectoryAdminNodeGetFlagsOrdinal, req_, resp_)
+	resp_ := &fileWithCtxNodeGetFlagsResponse{}
+	err_ := ((*_bindings.ChannelProxy)(p)).Call(FileNodeGetFlagsOrdinal, req_, resp_)
 	return resp_.S, resp_.Flags, err_
 }
 
@@ -4165,12 +6327,12 @@ func (p *DirectoryAdminWithCtxInterface) NodeGetFlags(ctx_ _bindings.Context) (i
 // This method does not require any rights.
 // This method has the same functionality as SetFlags for File and is
 // meant as an in-progress replacement.
-func (p *DirectoryAdminWithCtxInterface) NodeSetFlags(ctx_ _bindings.Context, flags uint32) (int32, error) {
-	req_ := &directoryAdminWithCtxNodeSetFlagsRequest{
+func (p *FileWithCtxInterface) NodeSetFlags(ctx_ _bindings.Context, flags uint32) (int32, error) {
+	req_ := &fileWithCtxNodeSetFlagsRequest{
 		Flags: flags,
 	}
-	resp_ := &directoryAdminWithCtxNodeSetFlagsResponse{}
-	err_ := ((*_bindings.ChannelProxy)(p)).Call(DirectoryAdminNodeSetFlagsOrdinal, req_, resp_)
+	resp_ := &fileWithCtxNodeSetFlagsResponse{}
+	err_ := ((*_bindings.ChannelProxy)(p)).Call(FileNodeSetFlagsOrdinal, req_, resp_)
 	return resp_.S, err_
 }
 
@@ -4197,334 +6359,326 @@ func (p *DirectoryAdminWithCtxInterface) NodeSetFlags(ctx_ _bindings.Context, fl
 // * `ZX_ERR_NOT_SUPPORTED` This file does not support advisory locking.
 // * `ZX_ERR_ACCESS_DENIED` This connection does not have sufficient rights
 //   to acquire the given type of lock.
-func (p *DirectoryAdminWithCtxInterface) AdvisoryLock(ctx_ _bindings.Context, request fuchsiaio2.AdvisoryLockRequest) (fuchsiaio2.AdvisoryLockingAdvisoryLockResult, error) {
-	req_ := &directoryAdminWithCtxAdvisoryLockRequest{
+func (p *FileWithCtxInterface) AdvisoryLock(ctx_ _bindings.Context, request fuchsiaio2.AdvisoryLockRequest) (fuchsiaio2.AdvisoryLockingAdvisoryLockResult, error) {
+	req_ := &fileWithCtxAdvisoryLockRequest{
 		Request: request,
 	}
-	resp_ := &directoryAdminWithCtxAdvisoryLockResponse{}
-	err_ := ((*_bindings.ChannelProxy)(p)).Call(DirectoryAdminAdvisoryLockOrdinal, req_, resp_)
+	resp_ := &fileWithCtxAdvisoryLockResponse{}
+	err_ := ((*_bindings.ChannelProxy)(p)).Call(FileAdvisoryLockOrdinal, req_, resp_)
 	return resp_.Result, err_
 }
 
-// Opens a new object relative to this directory object.
+// Reads up to `count` bytes at the seek offset.
+// The seek offset is moved forward by the number of bytes read.
 //
-// `path` may contain multiple segments, separated by "/" characters, and should never be
-// empty; i.e. "" is an invalid path. A trailing slash implies OPEN_FLAG_DIRECTORY. Components
-// must not be empty (i.e. "foo//bar" is invalid). ".." is disallowed anywhere in the path. "."
-// is only allowed if the path is exactly ".", but not otherwise. A leading '/' is allowed (and
-// is treated the same way as if not present, i.e. "/foo/bar' and "foo/bar" are the same).
+// This method requires the following rights: `OPEN_RIGHT_READABLE`, otherwise returns
+// `ZX_ERR_BAD_HANDLE`.
 //
-// `flags` may be any of the `OPEN_FLAG_*` and `OPEN_RIGHT_*` values, bitwise ORed together.
-// The `OPEN_FLAG_DESCRIBE` flag may cause an `OnOpen` event to be transmitted
-// on the `object` handle, indicating the type of object opened.
-//
-// If an unknown value is sent for flags the connection should be closed.
-//
-// `OPEN_RIGHT_*` flags provided in `flags` will restrict access rights on
-// the `object` channel which will be connected to the opened entity.
-//
-// Rights are never increased. When you open a nested entity within a directory, you may only
-// request the same rights as what the directory connection already has, or a subset of those.
-// Exceeding those rights causes an access denied error to be transmitted in the
-// `OnOpen` event if applicable, and the `object` connection closed.
-//
-// The caller must specify either one or more of the `OPEN_RIGHT_*` flags, or
-// the `OPEN_FLAG_NODE_REFERENCE` flag.
-//
-// `mode` is only used if an object is created and indicates the type of object to be
-// created. An unsupported mode will cause the connection to be closed.
-// The mode type, if set, must always be consistent with the OPEN_FLAG_DIRECTORY and
-// OPEN_FLAG_NOT_DIRECTORY flags, even if an object is not being created. If an object is not
-// being created, `mode` is otherwise ignored. If an object is being created and the mode
-// type is not set, a directory will be created if OPEN_FLAG_DIRECTORY is set (explicitly or
-// implicitly), or otherwise a server chosen object type.
-func (p *DirectoryAdminWithCtxInterface) Open(ctx_ _bindings.Context, flags uint32, mode uint32, path string, object NodeWithCtxInterfaceRequest) error {
-	req_ := &directoryAdminWithCtxOpenRequest{
-		Flags:  flags,
-		Mode:   mode,
-		Path:   path,
-		Object: object,
+// Returns `ZX_ERR_OUT_OF_RANGE` if `count` is greater than `MAX_BUF`.
+func (p *FileWithCtxInterface) Read(ctx_ _bindings.Context, count uint64) (int32, []uint8, error) {
+	req_ := &fileWithCtxReadRequest{
+		Count: count,
 	}
-	err_ := ((*_bindings.ChannelProxy)(p)).Send(DirectoryAdminOpenOrdinal, req_)
-	return err_
+	resp_ := &fileWithCtxReadResponse{}
+	err_ := ((*_bindings.ChannelProxy)(p)).Call(FileReadOrdinal, req_, resp_)
+	return resp_.S, resp_.Data, err_
 }
 
-// Adds a new inotify filter for an object relative to this directory object.
+// Reads up to 'count' bytes at the seek offset.
+// The seek offset is moved forward by the number of bytes read.
 //
-// + 'filter` is a mask of different inotify events that need to be watched by the server
-//   for a specific file/directory.
+// ## Invariants
 //
-// + `path` may contain multiple segments, separated by "/" characters,
-//   and should never be empty; i.e., "" is an invalid path. Paths should not contain
-//   a leading "/".
+// * The returned `data.length` will never be greater than `count`.
+// * If `data.length` is less than `count`, it means that the seek offset
+//   has reached the end of file as part of this operation.
+// * If `data.length` is zero while `count` is not, it means that the
+//   seek offset is already at or beyond the end of file, and no data could
+//   be read.
+// * If `count` is zero, the server should perform all the checks ensuring
+//   read access without actually read anything, and return an empty
+//   `data` vector.
 //
-// +`watch_descriptor` is client assigned value to identify a filter.
-//   Server shouldn't trust the client-assigned watch_descriptor. They should just send it
-//   back to the client in the socket.
-//   This value is not used by server, but it is returned back as part of InotifyEvent,
-//   to help the client correlate filter with events on this filter.
+// This method requires the [`Rights.READ_BYTES`] right.
 //
-// + `socket` is shared between different filter objects i.e every new filter will
-//   have a different server end of the socket and there will be a single client end per
-//   inotify instance on inotify init.
-func (p *DirectoryAdminWithCtxInterface) AddInotifyFilter(ctx_ _bindings.Context, path string, filter fuchsiaio2.InotifyWatchMask, watchDescriptor uint32, socket _zx.Socket) error {
-	req_ := &directoryAdminWithCtxAddInotifyFilterRequest{
-		Path:            path,
-		Filter:          filter,
-		WatchDescriptor: watchDescriptor,
-		Socket:          socket,
+// Returns `ZX_ERR_OUT_OF_RANGE` if `count` is greater than `MAX_TRANSFER_SIZE`.
+func (p *FileWithCtxInterface) Read2(ctx_ _bindings.Context, count uint64) (FileRead2Result, error) {
+	req_ := &fileWithCtxRead2Request{
+		Count: count,
 	}
-	var resp_ _bindings.Message
-	err_ := ((*_bindings.ChannelProxy)(p)).Call(DirectoryAdminAddInotifyFilterOrdinal, req_, resp_)
-	return err_
+	resp_ := &fileWithCtxRead2Response{}
+	err_ := ((*_bindings.ChannelProxy)(p)).Call(FileRead2Ordinal, req_, resp_)
+	return resp_.Result, err_
 }
 
-// Removes a child node from the this directory's list of entries.
+// Reads up to `count` bytes at the provided offset.
+// Does not affect the seek offset.
 //
-// Note: this does not guarantee that the underlying object is destroyed.
-// Although the link will be removed from the containing directory,
-// objects with multiple references (such as files which are still open)
-// will not actually be destroyed until all references are closed.
+// This method requires the following rights: `OPEN_RIGHT_READABLE`, otherwise returns
+// `ZX_ERR_BAD_HANDLE`.
 //
-// * error `ZX_ERR_ACCESS_DENIED` if the connection does not have
-//   [`Rights.WRITE_BYTES`].
-// * error `ZX_ERR_NOT_SUPPORTED` if the underlying filesystem does not
-//   support writing.
-// * error `ZX_ERR_BAD_PATH` if `name` is invalid.
-// * error `ZX_ERR_NOT_EMPTY` if `name` refers to a non-empty directory.
-// * error `ZX_ERR_UNAVAILABLE` if `name` refers to a mount point,
-//   containing a remote channel.
-// * error `ZX_ERR_NOT_DIR` if the options requested a directory but something other than a
-//     directory was found.
+// Returns `ZX_ERR_OUT_OF_RANGE` if `count` is greater than `MAX_BUF`.
+func (p *FileWithCtxInterface) ReadAt(ctx_ _bindings.Context, count uint64, offset uint64) (int32, []uint8, error) {
+	req_ := &fileWithCtxReadAtRequest{
+		Count:  count,
+		Offset: offset,
+	}
+	resp_ := &fileWithCtxReadAtResponse{}
+	err_ := ((*_bindings.ChannelProxy)(p)).Call(FileReadAtOrdinal, req_, resp_)
+	return resp_.S, resp_.Data, err_
+}
+
+// Reads up to 'count' bytes at the provided offset.
+// Does not affect the seek offset.
 //
-// Other errors may be returned for filesystem-specific reasons.
+// ## Invariants
+//
+// * The returned `data.length` will never be greater than `count`.
+// * If `data.length` is less than `count`, it means that `ReadAt` has hit
+//   the end of file as part of this operation.
+// * If `data.length` is zero while `count` is not, it means that `offset`
+//   is at or past the end of file, and no data can be read.
+// * If `count` is zero, the server should perform all the checks ensuring
+//   read access without actually reading anything, and return an empty
+//   `data` vector.
+//
+// This method requires the [`Rights.READ_BYTES`] right.
+//
+// Returns `ZX_ERR_OUT_OF_RANGE` if `count` is greater than `MAX_TRANSFER_SIZE`.
+func (p *FileWithCtxInterface) ReadAt2(ctx_ _bindings.Context, count uint64, offset uint64) (FileReadAt2Result, error) {
+	req_ := &fileWithCtxReadAt2Request{
+		Count:  count,
+		Offset: offset,
+	}
+	resp_ := &fileWithCtxReadAt2Response{}
+	err_ := ((*_bindings.ChannelProxy)(p)).Call(FileReadAt2Ordinal, req_, resp_)
+	return resp_.Result, err_
+}
+
+// Writes data at the seek offset.
+// The seek offset is moved forward by the number of bytes written.
+//
+// This method requires following rights: `OPEN_RIGHT_WRITABLE`, otherwise returns
+// `ZX_ERR_BAD_HANDLE`.
+func (p *FileWithCtxInterface) Write(ctx_ _bindings.Context, data []uint8) (int32, uint64, error) {
+	req_ := &fileWithCtxWriteRequest{
+		Data: data,
+	}
+	resp_ := &fileWithCtxWriteResponse{}
+	err_ := ((*_bindings.ChannelProxy)(p)).Call(FileWriteOrdinal, req_, resp_)
+	return resp_.S, resp_.Actual, err_
+}
+
+// Writes data at the seek offset.
+// The seek offset is moved forward by the number of bytes written.
+// If the file is in append mode, the seek offset is first set to the end
+// of the file, followed by the write, in one atomic step.
+//
+// The file size may grow if the seek offset plus `data.length` is beyond
+// the current end of file.
+//
+// + request `data` the byte buffer to write to the file.
+// - response `actual_count` the number of bytes written.
+//
+// ## Invariants
+//
+// * The returned `actual_count` will never be greater than `data.length`.
+// * If the server is unable to write all the data due to e.g. not enough
+//   space, `actual_count` may be less than `data.length`.
+// * If `data.length` is zero, the server should perform all the checks
+//   ensuring write access without mutating the file. The seek offset
+//   is still updated if in append mode.
+//
+// This method requires the [`Rights.WRITE_BYTES`] right.
+func (p *FileWithCtxInterface) Write2(ctx_ _bindings.Context, data []uint8) (FileWrite2Result, error) {
+	req_ := &fileWithCtxWrite2Request{
+		Data: data,
+	}
+	resp_ := &fileWithCtxWrite2Response{}
+	err_ := ((*_bindings.ChannelProxy)(p)).Call(FileWrite2Ordinal, req_, resp_)
+	return resp_.Result, err_
+}
+
+// Writes data to the provided offset.
+// Does not affect the seek offset.
+//
+// This method requires following rights: `OPEN_RIGHT_WRITABLE`, otherwise returns
+// `ZX_ERR_BAD_HANDLE`.
+func (p *FileWithCtxInterface) WriteAt(ctx_ _bindings.Context, data []uint8, offset uint64) (int32, uint64, error) {
+	req_ := &fileWithCtxWriteAtRequest{
+		Data:   data,
+		Offset: offset,
+	}
+	resp_ := &fileWithCtxWriteAtResponse{}
+	err_ := ((*_bindings.ChannelProxy)(p)).Call(FileWriteAtOrdinal, req_, resp_)
+	return resp_.S, resp_.Actual, err_
+}
+
+// Writes data at the provided offset.
+// Does not affect the seek offset.
+//
+// The file size may grow if `offset` plus `data.length` is past the
+// current end of file.
+//
+// + request `data` the byte buffer to write to the file.
+// + request `offset` the offset from start of the file to begin writing.
+// - response `actual_count` the number of bytes written.
+//
+// ## Invariants
+//
+// * The returned `actual_count` will never be greater than `data.length`.
+// * If the server is unable to write all the data due to e.g. not enough
+//   space, `actual_count` may be less than `data.length`.
+// * If `data.length` is zero, the server should perform all the checks
+//   ensuring write access without mutating the file.
+//
+// This method requires the [`Rights.WRITE_BYTES`] right.
+func (p *FileWithCtxInterface) WriteAt2(ctx_ _bindings.Context, data []uint8, offset uint64) (FileWriteAt2Result, error) {
+	req_ := &fileWithCtxWriteAt2Request{
+		Data:   data,
+		Offset: offset,
+	}
+	resp_ := &fileWithCtxWriteAt2Response{}
+	err_ := ((*_bindings.ChannelProxy)(p)).Call(FileWriteAt2Ordinal, req_, resp_)
+	return resp_.Result, err_
+}
+
+// Moves the offset at which the next invocation of `Read()` or `Write()` will
+// occur.
+//
+// This method does not require any rights.
+func (p *FileWithCtxInterface) Seek(ctx_ _bindings.Context, offset int64, start SeekOrigin) (int32, uint64, error) {
+	req_ := &fileWithCtxSeekRequest{
+		Offset: offset,
+		Start:  start,
+	}
+	resp_ := &fileWithCtxSeekResponse{}
+	err_ := ((*_bindings.ChannelProxy)(p)).Call(FileSeekOrdinal, req_, resp_)
+	return resp_.S, resp_.Offset, err_
+}
+
+// Moves the offset at which the next invocation of [`Read`] or [`Write`]
+// will occur. The seek offset is specific to each file connection.
+//
+// + request `origin` the reference point where `offset` will be based on.
+// + request `offset` the number of bytes to seek.
+// - response `offset_from_start` the adjusted seek offset, from the start
+//   of the file.
+//
+// This method does not require any rights.
+func (p *FileWithCtxInterface) Seek2(ctx_ _bindings.Context, origin SeekOrigin, offset int64) (FileSeek2Result, error) {
+	req_ := &fileWithCtxSeek2Request{
+		Origin: origin,
+		Offset: offset,
+	}
+	resp_ := &fileWithCtxSeek2Response{}
+	err_ := ((*_bindings.ChannelProxy)(p)).Call(FileSeek2Ordinal, req_, resp_)
+	return resp_.Result, err_
+}
+
+// Shrinks the file size to 'length' bytes.
+//
+// This method requires following rights: `OPEN_RIGHT_WRITABLE`, otherwise returns
+// `ZX_ERR_BAD_HANDLE`.
+func (p *FileWithCtxInterface) Truncate(ctx_ _bindings.Context, length uint64) (int32, error) {
+	req_ := &fileWithCtxTruncateRequest{
+		Length: length,
+	}
+	resp_ := &fileWithCtxTruncateResponse{}
+	err_ := ((*_bindings.ChannelProxy)(p)).Call(FileTruncateOrdinal, req_, resp_)
+	return resp_.S, err_
+}
+
+// Shrinks or grows the file size to 'length' bytes.
+//
+// If file size is reduced by this operation, the extra trailing data'
+// is discarded.
+// If file size is increased by this operation, the extended area appears
+// as if it was zeroed.
+//
+// This method requires the [`Rights.WRITE_BYTES`] right.
+func (p *FileWithCtxInterface) Resize(ctx_ _bindings.Context, length uint64) (FileResizeResult, error) {
+	req_ := &fileWithCtxResizeRequest{
+		Length: length,
+	}
+	resp_ := &fileWithCtxResizeResponse{}
+	err_ := ((*_bindings.ChannelProxy)(p)).Call(FileResizeOrdinal, req_, resp_)
+	return resp_.Result, err_
+}
+
+// Acquires the `Directory.Open` rights and flags used to access this file.
+//
+// This method does not require any rights.
+func (p *FileWithCtxInterface) GetFlags(ctx_ _bindings.Context) (int32, uint32, error) {
+	var req_ _bindings.Message
+	resp_ := &fileWithCtxGetFlagsResponse{}
+	err_ := ((*_bindings.ChannelProxy)(p)).Call(FileGetFlagsOrdinal, req_, resp_)
+	return resp_.S, resp_.Flags, err_
+}
+
+// Changes the `Directory.Open` flags used to access the file.
+// Supported flags which can be turned on / off:
+// - `OPEN_FLAG_APPEND`
+//
+// This method does not require any rights.
+func (p *FileWithCtxInterface) SetFlags(ctx_ _bindings.Context, flags uint32) (int32, error) {
+	req_ := &fileWithCtxSetFlagsRequest{
+		Flags: flags,
+	}
+	resp_ := &fileWithCtxSetFlagsResponse{}
+	err_ := ((*_bindings.ChannelProxy)(p)).Call(FileSetFlagsOrdinal, req_, resp_)
+	return resp_.S, err_
+}
+
+// Acquires a buffer representing this file, if there is one, with the
+// requested access rights.
+//
+// `flags` may be any of `VMO_FLAG_*`.
+//
+// This method requires following rights:
+//
+// - `OPEN_RIGHT_WRITABLE` if `flags` includes `VMO_FLAG_WRITE`.
+// - `OPEN_RIGHT_READABLE` if `flags` includes `VMO_FLAG_READ` or `VMO_FLAG_EXEC`.
+// - `OPEN_RIGHT_EXECUTABLE` if `flags` includes `VMO_FLAG_EXEC`.
+func (p *FileWithCtxInterface) GetBuffer(ctx_ _bindings.Context, flags uint32) (int32, *fuchsiamem.Buffer, error) {
+	req_ := &fileWithCtxGetBufferRequest{
+		Flags: flags,
+	}
+	resp_ := &fileWithCtxGetBufferResponse{}
+	err_ := ((*_bindings.ChannelProxy)(p)).Call(FileGetBufferOrdinal, req_, resp_)
+	return resp_.S, resp_.Buffer, err_
+}
+
+// Acquires a [`zx.handle:VMO`] representing this file, if
+// there is one, with the requested access rights.
+//
+// + request `flags` a [`VmoFlags`] indicating the desired mode of access.
+// - response `vmo` the requested [`zx.handle:VMO`].
+// * error a [`zx.status`] value indicating the failure.
 //
 // This method requires the following rights:
 //
-// * [`Rights.ENUMERATE`]
-// * [`Rights.MODIFY_DIRECTORY`]
-func (p *DirectoryAdminWithCtxInterface) Unlink(ctx_ _bindings.Context, name string, options fuchsiaio2.UnlinkOptions) (DirectoryUnlinkResult, error) {
-	req_ := &directoryAdminWithCtxUnlinkRequest{
-		Name:    name,
-		Options: options,
+// * [`Rights.READ_BYTES`] if `flags` includes [`VmoFlags.READ`].
+// * [`Rights.WRITE_BYTES`] if `flags` includes [`VmoFlags.WRITE`].
+// * [`Rights.EXECUTE`] if `flags` includes [`VmoFlags.EXECUTE`].
+func (p *FileWithCtxInterface) GetBackingMemory(ctx_ _bindings.Context, flags VmoFlags) (FileGetBackingMemoryResult, error) {
+	req_ := &fileWithCtxGetBackingMemoryRequest{
+		Flags: flags,
 	}
-	resp_ := &directoryAdminWithCtxUnlinkResponse{}
-	err_ := ((*_bindings.ChannelProxy)(p)).Call(DirectoryAdminUnlinkOrdinal, req_, resp_)
+	resp_ := &fileWithCtxGetBackingMemoryResponse{}
+	err_ := ((*_bindings.ChannelProxy)(p)).Call(FileGetBackingMemoryOrdinal, req_, resp_)
 	return resp_.Result, err_
 }
 
-// Reads a collection of variably sized dirents into a buffer.
-// The number of dirents in a directory may be very large: akin to
-// calling read multiple times on a file, directories have a seek
-// offset which is updated on subsequent calls to ReadDirents.
-//
-// These dirents are of the form:
-// ```
-// struct dirent {
-//   // Describes the inode of the entry.
-//   uint64 ino;
-//   // Describes the length of the dirent name in bytes.
-//   uint8 size;
-//   // Describes the type of the entry. Aligned with the
-//   // POSIX d_type values. Use `DIRENT_TYPE_*` constants.
-//   uint8 type;
-//   // Unterminated name of entry.
-//   char name[0];
-// }
-// ```
-//
-// This method does not require any rights, since one could always probe for
-// directory contents by triggering name conflicts during file creation.
-func (p *DirectoryAdminWithCtxInterface) ReadDirents(ctx_ _bindings.Context, maxBytes uint64) (int32, []uint8, error) {
-	req_ := &directoryAdminWithCtxReadDirentsRequest{
-		MaxBytes: maxBytes,
-	}
-	resp_ := &directoryAdminWithCtxReadDirentsResponse{}
-	err_ := ((*_bindings.ChannelProxy)(p)).Call(DirectoryAdminReadDirentsOrdinal, req_, resp_)
-	return resp_.S, resp_.Dirents, err_
-}
-
-// Resets the directory seek offset.
-//
-// This method does not require any rights, similar to ReadDirents.
-func (p *DirectoryAdminWithCtxInterface) Rewind(ctx_ _bindings.Context) (int32, error) {
-	var req_ _bindings.Message
-	resp_ := &directoryAdminWithCtxRewindResponse{}
-	err_ := ((*_bindings.ChannelProxy)(p)).Call(DirectoryAdminRewindOrdinal, req_, resp_)
-	return resp_.S, err_
-}
-
-// Acquires a token to a Directory which can be used to identify
-// access to it at a later point in time.
-//
-// This method requires following rights: `OPEN_RIGHT_WRITABLE`, otherwise returns
-// `ZX_ERR_BAD_HANDLE`.
-func (p *DirectoryAdminWithCtxInterface) GetToken(ctx_ _bindings.Context) (int32, _zx.Handle, error) {
-	var req_ _bindings.Message
-	resp_ := &directoryAdminWithCtxGetTokenResponse{}
-	err_ := ((*_bindings.ChannelProxy)(p)).Call(DirectoryAdminGetTokenOrdinal, req_, resp_)
-	return resp_.S, resp_.Token, err_
-}
-
-// Renames an object named src to the name dst, in a directory represented by token.
-//
-// `src/dst` must be resolved object names. Including "/" in any position
-// other than the end of the string will return `ZX_ERR_INVALID_ARGS`.
-// Returning "/" at the end of either string implies that it must be a
-// directory, or else `ZX_ERR_NOT_DIR` should be returned.
-//
-// This method requires following rights: `OPEN_RIGHT_WRITABLE`, otherwise returns
-// `ZX_ERR_BAD_HANDLE`.
-func (p *DirectoryAdminWithCtxInterface) Rename(ctx_ _bindings.Context, src string, dstParentToken _zx.Handle, dst string) (int32, error) {
-	req_ := &directoryAdminWithCtxRenameRequest{
-		Src:            src,
-		DstParentToken: dstParentToken,
-		Dst:            dst,
-	}
-	resp_ := &directoryAdminWithCtxRenameResponse{}
-	err_ := ((*_bindings.ChannelProxy)(p)).Call(DirectoryAdminRenameOrdinal, req_, resp_)
-	return resp_.S, err_
-}
-
-// Renames a node named `src` to the name `dst`, in a directory represented
-// by `dst_parent_token`.
-//
-// `src` and `dst` must be valid node names.
-// See [`fuchsia.io2/Name`] for what constitutes a valid name.
-//
-// This method requires the following rights on both the current
-// connection, and the connection identified by `dst_parent_token`:
-//
-// * [`Rights.ENUMERATE`]
-// * [`Rights.MODIFY_DIRECTORY`]
-//
-// * error `ZX_ERR_INVALID_ARGS` if `src` or `dst` is invalid.
-func (p *DirectoryAdminWithCtxInterface) Rename2(ctx_ _bindings.Context, src string, dstParentToken _zx.Event, dst string) (DirectoryRename2Result, error) {
-	req_ := &directoryAdminWithCtxRename2Request{
-		Src:            src,
-		DstParentToken: dstParentToken,
-		Dst:            dst,
-	}
-	resp_ := &directoryAdminWithCtxRename2Response{}
-	err_ := ((*_bindings.ChannelProxy)(p)).Call(DirectoryAdminRename2Ordinal, req_, resp_)
-	return resp_.Result, err_
-}
-
-// Creates a link to an object named src by the name dst, within a directory represented by
-// token.
-//
-// `src` must be a resolved object name. Including "/" in the string will
-// return `ZX_ERR_INVALID_ARGS`.
-//
-// `dst` must be a resolved object name. Including "/" in the string will
-// return `ZX_ERR_INVALID_ARGS`.
-//
-// This method requires following rights: `OPEN_RIGHT_WRITABLE`, otherwise returns
-// `ZX_ERR_BAD_HANDLE`.
-func (p *DirectoryAdminWithCtxInterface) Link(ctx_ _bindings.Context, src string, dstParentToken _zx.Handle, dst string) (int32, error) {
-	req_ := &directoryAdminWithCtxLinkRequest{
-		Src:            src,
-		DstParentToken: dstParentToken,
-		Dst:            dst,
-	}
-	resp_ := &directoryAdminWithCtxLinkResponse{}
-	err_ := ((*_bindings.ChannelProxy)(p)).Call(DirectoryAdminLinkOrdinal, req_, resp_)
-	return resp_.S, err_
-}
-
-// Watches a directory, receiving events of added messages on the
-// watcher request channel.
-//
-// The `watcher` handle will send messages of the form:
-// ```
-// struct {
-//   uint8 event;
-//   uint8 len;
-//   char name[];
-// };
-// ```
-// Where names are NOT null-terminated.
-//
-// This API is unstable; in the future, watcher will be a `DirectoryWatcher` client.
-//
-// Mask specifies a bitmask of events to observe.
-// Options must be zero; it is reserved.
-//
-// This method does not require any rights, similar to ReadDirents.
-func (p *DirectoryAdminWithCtxInterface) Watch(ctx_ _bindings.Context, mask uint32, options uint32, watcher _zx.Channel) (int32, error) {
-	req_ := &directoryAdminWithCtxWatchRequest{
-		Mask:    mask,
-		Options: options,
-		Watcher: watcher,
-	}
-	resp_ := &directoryAdminWithCtxWatchResponse{}
-	err_ := ((*_bindings.ChannelProxy)(p)).Call(DirectoryAdminWatchOrdinal, req_, resp_)
-	return resp_.S, err_
-}
-
-// Mount a channel representing a remote filesystem onto this directory.
-// All future requests to this node will be forwarded to the remote filesystem.
-// To re-open a node without forwarding to the remote target, the node
-// should be opened with `OPEN_FLAG_NO_REMOTE`.
-func (p *DirectoryAdminWithCtxInterface) Mount(ctx_ _bindings.Context, remote DirectoryWithCtxInterface) (int32, error) {
-	req_ := &directoryAdminWithCtxMountRequest{
-		Remote: remote,
-	}
-	resp_ := &directoryAdminWithCtxMountResponse{}
-	err_ := ((*_bindings.ChannelProxy)(p)).Call(DirectoryAdminMountOrdinal, req_, resp_)
-	return resp_.S, err_
-}
-
-// Atomically create a directory with a provided path, and mount the
-// remote handle to the newly created directory.
-func (p *DirectoryAdminWithCtxInterface) MountAndCreate(ctx_ _bindings.Context, remote DirectoryWithCtxInterface, name string, flags uint32) (int32, error) {
-	req_ := &directoryAdminWithCtxMountAndCreateRequest{
-		Remote: remote,
-		Name:   name,
-		Flags:  flags,
-	}
-	resp_ := &directoryAdminWithCtxMountAndCreateResponse{}
-	err_ := ((*_bindings.ChannelProxy)(p)).Call(DirectoryAdminMountAndCreateOrdinal, req_, resp_)
-	return resp_.S, err_
-}
-
-// Unmount this filesystem. After this function returns successfully,
-// all connections to the filesystem will be terminated.
-func (p *DirectoryAdminWithCtxInterface) Unmount(ctx_ _bindings.Context) (int32, error) {
-	var req_ _bindings.Message
-	resp_ := &directoryAdminWithCtxUnmountResponse{}
-	err_ := ((*_bindings.ChannelProxy)(p)).Call(DirectoryAdminUnmountOrdinal, req_, resp_)
-	return resp_.S, err_
-}
-
-// Detach a node which was previously attached to this directory
-// with Mount.
-func (p *DirectoryAdminWithCtxInterface) UnmountNode(ctx_ _bindings.Context) (int32, DirectoryWithCtxInterface, error) {
-	var req_ _bindings.Message
-	resp_ := &directoryAdminWithCtxUnmountNodeResponse{}
-	err_ := ((*_bindings.ChannelProxy)(p)).Call(DirectoryAdminUnmountNodeOrdinal, req_, resp_)
-	return resp_.S, resp_.Remote, err_
-}
-
-// Query the filesystem for filesystem-specific information.
-func (p *DirectoryAdminWithCtxInterface) QueryFilesystem(ctx_ _bindings.Context) (int32, *FilesystemInfo, error) {
-	var req_ _bindings.Message
-	resp_ := &directoryAdminWithCtxQueryFilesystemResponse{}
-	err_ := ((*_bindings.ChannelProxy)(p)).Call(DirectoryAdminQueryFilesystemOrdinal, req_, resp_)
-	return resp_.S, resp_.Info, err_
-}
-
-// Acquire the path to the device backing this filesystem, if there is one.
-func (p *DirectoryAdminWithCtxInterface) GetDevicePath(ctx_ _bindings.Context) (int32, *string, error) {
-	var req_ _bindings.Message
-	resp_ := &directoryAdminWithCtxGetDevicePathResponse{}
-	err_ := ((*_bindings.ChannelProxy)(p)).Call(DirectoryAdminGetDevicePathOrdinal, req_, resp_)
-	return resp_.S, resp_.Path, err_
-}
-
-// DirectoryAdmin defines a directory which is capable of handling
-// administrator tasks within the filesystem.
-type DirectoryAdminWithCtx interface {
+// File defines the interface of a node which contains a flat layout of data.
+type FileWithCtx interface {
+	// This message should never be sent or received.
+	//
+	// This declaration exists to let keep the Rust bindings compiling as we add and remove
+	// transitional elements from the fuchsia.io protocols. Without this declaration, the
+	// users of the Rust bindings fail to compile when there aren't any transitional protocol
+	// elements.
+	IoToIo2Placeholder(ctx_ _bindings.Context) error
 	// Create another connection to the same remote object.
 	//
 	// `flags` may be any of:
@@ -4545,34 +6699,102 @@ type DirectoryAdminWithCtx interface {
 	// It is invalid to pass any of the `OPEN_RIGHT_*` flags together with
 	// `CLONE_FLAG_SAME_RIGHTS`.
 	Clone(ctx_ _bindings.Context, flags uint32, object NodeWithCtxInterfaceRequest) error
+	// Creates another connection to the same node.
+	//
+	// + `options` options applicable to both `Open` and `Reopen`,
+	//   including negotiating protocol and restricting rights.
+	//   See [`fuchsia.io2/ConnectionOptions`].
+	// + `object_request` is the server end of a channel created for the new
+	//   connection. The caller may proceed to send messages on the
+	//   corresponding client end right away.
+	//
+	// For files, the cloned connection and the original connection have
+	// independent seek offsets.
+	Reopen(ctx_ _bindings.Context, options ConnectionOptions, objectRequest _zx.Channel) error
 	// Terminates connection with object.
 	//
 	// This method does not require any rights.
 	Close(ctx_ _bindings.Context) (int32, error)
+	// Terminates connection with object.
+	//
+	// This method does not require any rights.
+	Close2(ctx_ _bindings.Context) (NodeClose2Result, error)
 	// Returns extra information about the type of the object.
 	// If the `Describe` operation fails, the connection is closed.
 	//
 	// This method does not require any rights.
 	Describe(ctx_ _bindings.Context) (NodeInfo, error)
+	// Returns extra connection information and auxiliary handles.
+	//
+	// + `query` specifies the fields in `ConnectionInfo` that the caller is
+	//   interested in.
+	// - `info` see [`fuchsia.io2/ConnectionInfo`] for details on the fields.
+	//
+	// When all known bits in `query` are set, the return value matches
+	// the one from [`OnConnectionInfo`], as if the caller requested that event
+	// using [`ConnectionFlags.GET_CONNECTION_INFO`].
+	//
+	// If the `Describe` operation fails, the connection is closed with the
+	// associated error.
+	//
+	// This method does not require any rights.
+	Describe2(ctx_ _bindings.Context, query ConnectionInfoQuery) (ConnectionInfo, error)
 	// An event produced eagerly by a FIDL server if requested by `OPEN_FLAG_DESCRIBE`.
 	//
 	// Indicates the success or failure of the open operation, and optionally describes the
 	// object. If the status is `ZX_OK`, `info` contains descriptive information about the object
 	// (the same as would be returned by `Describe`).
+	// An event produced eagerly by the server if requested by
+	// [`ConnectionFlags.GET_CONNECTION_INFO`]. This event will be the
+	// first message from the server, and is sent exactly once.
+	//
+	// - `info` See [`fuchsia.io2/ConnectionInfo`] for details on the fields.
+	//   All members should be present.
+	//
+	// Different from [`fuchsia.io/OnOpen`], an error during open/reopen is
+	// always manifested as an epitaph.
 	// Synchronizes updates to the node to the underlying media, if it exists.
 	//
 	// This method does not require any rights.
 	Sync(ctx_ _bindings.Context) (int32, error)
+	// Synchronizes updates to the node to the underlying media, if it exists.
+	//
+	// This method will return when the filesystem server has flushed the
+	// relevant updates to the underlying media, but does not guarantee the
+	// underlying media has persisted the information, nor that any information
+	// is committed to hardware. Clients may use `Sync` to ensure ordering
+	// between operations.
+	//
+	// This method does not require any rights.
+	Sync2(ctx_ _bindings.Context) (NodeSync2Result, error)
 	// Acquires information about the node.
 	//
 	// This method does not require any rights.
 	GetAttr(ctx_ _bindings.Context) (int32, NodeAttributes, error)
+	// Acquires information about the node.
+	//
+	// The attributes of a node should be stable, independent of the
+	// specific protocol used to access it.
+	//
+	// + `query` a bit-mask specifying which attributes to fetch. The server
+	//   should not return more than necessary.
+	// - `attributes` the returned attributes.
+	//
+	// This method requires the [`Rights.GET_ATTRIBUTES`] right.
+	GetAttributes(ctx_ _bindings.Context, query NodeAttributesQuery) (NodeGetAttributesResult, error)
 	// Updates information about the node.
 	// `flags` may be any of `NODE_ATTRIBUTE_FLAG_*`.
 	//
 	// This method requires following rights: `OPEN_RIGHT_WRITABLE`, otherwise returns
 	// `ZX_ERR_BAD_HANDLE`.
 	SetAttr(ctx_ _bindings.Context, flags uint32, attributes NodeAttributes) (int32, error)
+	// Updates information about the node.
+	//
+	// + `attributes` the presence of a table field in `attributes` indicates
+	// the intent to update the corresponding attribute.
+	//
+	// This method requires the [`Rights.UPDATE_ATTRIBUTES`] right.
+	UpdateAttributes(ctx_ _bindings.Context, attributes NodeAttributes2) (NodeUpdateAttributesResult, error)
 	// Acquires the `Directory.Open` rights and flags used to access this file.
 	//
 	// This method does not require any rights.
@@ -4611,225 +6833,247 @@ type DirectoryAdminWithCtx interface {
 	// * `ZX_ERR_ACCESS_DENIED` This connection does not have sufficient rights
 	//   to acquire the given type of lock.
 	AdvisoryLock(ctx_ _bindings.Context, request fuchsiaio2.AdvisoryLockRequest) (fuchsiaio2.AdvisoryLockingAdvisoryLockResult, error)
-	// Opens a new object relative to this directory object.
+	// Reads up to `count` bytes at the seek offset.
+	// The seek offset is moved forward by the number of bytes read.
 	//
-	// `path` may contain multiple segments, separated by "/" characters, and should never be
-	// empty; i.e. "" is an invalid path. A trailing slash implies OPEN_FLAG_DIRECTORY. Components
-	// must not be empty (i.e. "foo//bar" is invalid). ".." is disallowed anywhere in the path. "."
-	// is only allowed if the path is exactly ".", but not otherwise. A leading '/' is allowed (and
-	// is treated the same way as if not present, i.e. "/foo/bar' and "foo/bar" are the same).
+	// This method requires the following rights: `OPEN_RIGHT_READABLE`, otherwise returns
+	// `ZX_ERR_BAD_HANDLE`.
 	//
-	// `flags` may be any of the `OPEN_FLAG_*` and `OPEN_RIGHT_*` values, bitwise ORed together.
-	// The `OPEN_FLAG_DESCRIBE` flag may cause an `OnOpen` event to be transmitted
-	// on the `object` handle, indicating the type of object opened.
+	// Returns `ZX_ERR_OUT_OF_RANGE` if `count` is greater than `MAX_BUF`.
+	Read(ctx_ _bindings.Context, count uint64) (int32, []uint8, error)
+	// Reads up to 'count' bytes at the seek offset.
+	// The seek offset is moved forward by the number of bytes read.
 	//
-	// If an unknown value is sent for flags the connection should be closed.
+	// ## Invariants
 	//
-	// `OPEN_RIGHT_*` flags provided in `flags` will restrict access rights on
-	// the `object` channel which will be connected to the opened entity.
+	// * The returned `data.length` will never be greater than `count`.
+	// * If `data.length` is less than `count`, it means that the seek offset
+	//   has reached the end of file as part of this operation.
+	// * If `data.length` is zero while `count` is not, it means that the
+	//   seek offset is already at or beyond the end of file, and no data could
+	//   be read.
+	// * If `count` is zero, the server should perform all the checks ensuring
+	//   read access without actually read anything, and return an empty
+	//   `data` vector.
 	//
-	// Rights are never increased. When you open a nested entity within a directory, you may only
-	// request the same rights as what the directory connection already has, or a subset of those.
-	// Exceeding those rights causes an access denied error to be transmitted in the
-	// `OnOpen` event if applicable, and the `object` connection closed.
+	// This method requires the [`Rights.READ_BYTES`] right.
 	//
-	// The caller must specify either one or more of the `OPEN_RIGHT_*` flags, or
-	// the `OPEN_FLAG_NODE_REFERENCE` flag.
+	// Returns `ZX_ERR_OUT_OF_RANGE` if `count` is greater than `MAX_TRANSFER_SIZE`.
+	Read2(ctx_ _bindings.Context, count uint64) (FileRead2Result, error)
+	// Reads up to `count` bytes at the provided offset.
+	// Does not affect the seek offset.
 	//
-	// `mode` is only used if an object is created and indicates the type of object to be
-	// created. An unsupported mode will cause the connection to be closed.
-	// The mode type, if set, must always be consistent with the OPEN_FLAG_DIRECTORY and
-	// OPEN_FLAG_NOT_DIRECTORY flags, even if an object is not being created. If an object is not
-	// being created, `mode` is otherwise ignored. If an object is being created and the mode
-	// type is not set, a directory will be created if OPEN_FLAG_DIRECTORY is set (explicitly or
-	// implicitly), or otherwise a server chosen object type.
-	Open(ctx_ _bindings.Context, flags uint32, mode uint32, path string, object NodeWithCtxInterfaceRequest) error
-	// Adds a new inotify filter for an object relative to this directory object.
+	// This method requires the following rights: `OPEN_RIGHT_READABLE`, otherwise returns
+	// `ZX_ERR_BAD_HANDLE`.
 	//
-	// + 'filter` is a mask of different inotify events that need to be watched by the server
-	//   for a specific file/directory.
+	// Returns `ZX_ERR_OUT_OF_RANGE` if `count` is greater than `MAX_BUF`.
+	ReadAt(ctx_ _bindings.Context, count uint64, offset uint64) (int32, []uint8, error)
+	// Reads up to 'count' bytes at the provided offset.
+	// Does not affect the seek offset.
 	//
-	// + `path` may contain multiple segments, separated by "/" characters,
-	//   and should never be empty; i.e., "" is an invalid path. Paths should not contain
-	//   a leading "/".
+	// ## Invariants
 	//
-	// +`watch_descriptor` is client assigned value to identify a filter.
-	//   Server shouldn't trust the client-assigned watch_descriptor. They should just send it
-	//   back to the client in the socket.
-	//   This value is not used by server, but it is returned back as part of InotifyEvent,
-	//   to help the client correlate filter with events on this filter.
+	// * The returned `data.length` will never be greater than `count`.
+	// * If `data.length` is less than `count`, it means that `ReadAt` has hit
+	//   the end of file as part of this operation.
+	// * If `data.length` is zero while `count` is not, it means that `offset`
+	//   is at or past the end of file, and no data can be read.
+	// * If `count` is zero, the server should perform all the checks ensuring
+	//   read access without actually reading anything, and return an empty
+	//   `data` vector.
 	//
-	// + `socket` is shared between different filter objects i.e every new filter will
-	//   have a different server end of the socket and there will be a single client end per
-	//   inotify instance on inotify init.
-	AddInotifyFilter(ctx_ _bindings.Context, path string, filter fuchsiaio2.InotifyWatchMask, watchDescriptor uint32, socket _zx.Socket) error
-	// Removes a child node from the this directory's list of entries.
+	// This method requires the [`Rights.READ_BYTES`] right.
 	//
-	// Note: this does not guarantee that the underlying object is destroyed.
-	// Although the link will be removed from the containing directory,
-	// objects with multiple references (such as files which are still open)
-	// will not actually be destroyed until all references are closed.
+	// Returns `ZX_ERR_OUT_OF_RANGE` if `count` is greater than `MAX_TRANSFER_SIZE`.
+	ReadAt2(ctx_ _bindings.Context, count uint64, offset uint64) (FileReadAt2Result, error)
+	// Writes data at the seek offset.
+	// The seek offset is moved forward by the number of bytes written.
 	//
-	// * error `ZX_ERR_ACCESS_DENIED` if the connection does not have
-	//   [`Rights.WRITE_BYTES`].
-	// * error `ZX_ERR_NOT_SUPPORTED` if the underlying filesystem does not
-	//   support writing.
-	// * error `ZX_ERR_BAD_PATH` if `name` is invalid.
-	// * error `ZX_ERR_NOT_EMPTY` if `name` refers to a non-empty directory.
-	// * error `ZX_ERR_UNAVAILABLE` if `name` refers to a mount point,
-	//   containing a remote channel.
-	// * error `ZX_ERR_NOT_DIR` if the options requested a directory but something other than a
-	//     directory was found.
+	// This method requires following rights: `OPEN_RIGHT_WRITABLE`, otherwise returns
+	// `ZX_ERR_BAD_HANDLE`.
+	Write(ctx_ _bindings.Context, data []uint8) (int32, uint64, error)
+	// Writes data at the seek offset.
+	// The seek offset is moved forward by the number of bytes written.
+	// If the file is in append mode, the seek offset is first set to the end
+	// of the file, followed by the write, in one atomic step.
 	//
-	// Other errors may be returned for filesystem-specific reasons.
+	// The file size may grow if the seek offset plus `data.length` is beyond
+	// the current end of file.
+	//
+	// + request `data` the byte buffer to write to the file.
+	// - response `actual_count` the number of bytes written.
+	//
+	// ## Invariants
+	//
+	// * The returned `actual_count` will never be greater than `data.length`.
+	// * If the server is unable to write all the data due to e.g. not enough
+	//   space, `actual_count` may be less than `data.length`.
+	// * If `data.length` is zero, the server should perform all the checks
+	//   ensuring write access without mutating the file. The seek offset
+	//   is still updated if in append mode.
+	//
+	// This method requires the [`Rights.WRITE_BYTES`] right.
+	Write2(ctx_ _bindings.Context, data []uint8) (FileWrite2Result, error)
+	// Writes data to the provided offset.
+	// Does not affect the seek offset.
+	//
+	// This method requires following rights: `OPEN_RIGHT_WRITABLE`, otherwise returns
+	// `ZX_ERR_BAD_HANDLE`.
+	WriteAt(ctx_ _bindings.Context, data []uint8, offset uint64) (int32, uint64, error)
+	// Writes data at the provided offset.
+	// Does not affect the seek offset.
+	//
+	// The file size may grow if `offset` plus `data.length` is past the
+	// current end of file.
+	//
+	// + request `data` the byte buffer to write to the file.
+	// + request `offset` the offset from start of the file to begin writing.
+	// - response `actual_count` the number of bytes written.
+	//
+	// ## Invariants
+	//
+	// * The returned `actual_count` will never be greater than `data.length`.
+	// * If the server is unable to write all the data due to e.g. not enough
+	//   space, `actual_count` may be less than `data.length`.
+	// * If `data.length` is zero, the server should perform all the checks
+	//   ensuring write access without mutating the file.
+	//
+	// This method requires the [`Rights.WRITE_BYTES`] right.
+	WriteAt2(ctx_ _bindings.Context, data []uint8, offset uint64) (FileWriteAt2Result, error)
+	// Moves the offset at which the next invocation of `Read()` or `Write()` will
+	// occur.
+	//
+	// This method does not require any rights.
+	Seek(ctx_ _bindings.Context, offset int64, start SeekOrigin) (int32, uint64, error)
+	// Moves the offset at which the next invocation of [`Read`] or [`Write`]
+	// will occur. The seek offset is specific to each file connection.
+	//
+	// + request `origin` the reference point where `offset` will be based on.
+	// + request `offset` the number of bytes to seek.
+	// - response `offset_from_start` the adjusted seek offset, from the start
+	//   of the file.
+	//
+	// This method does not require any rights.
+	Seek2(ctx_ _bindings.Context, origin SeekOrigin, offset int64) (FileSeek2Result, error)
+	// Shrinks the file size to 'length' bytes.
+	//
+	// This method requires following rights: `OPEN_RIGHT_WRITABLE`, otherwise returns
+	// `ZX_ERR_BAD_HANDLE`.
+	Truncate(ctx_ _bindings.Context, length uint64) (int32, error)
+	// Shrinks or grows the file size to 'length' bytes.
+	//
+	// If file size is reduced by this operation, the extra trailing data'
+	// is discarded.
+	// If file size is increased by this operation, the extended area appears
+	// as if it was zeroed.
+	//
+	// This method requires the [`Rights.WRITE_BYTES`] right.
+	Resize(ctx_ _bindings.Context, length uint64) (FileResizeResult, error)
+	// Acquires the `Directory.Open` rights and flags used to access this file.
+	//
+	// This method does not require any rights.
+	GetFlags(ctx_ _bindings.Context) (int32, uint32, error)
+	// Changes the `Directory.Open` flags used to access the file.
+	// Supported flags which can be turned on / off:
+	// - `OPEN_FLAG_APPEND`
+	//
+	// This method does not require any rights.
+	SetFlags(ctx_ _bindings.Context, flags uint32) (int32, error)
+	// Acquires a buffer representing this file, if there is one, with the
+	// requested access rights.
+	//
+	// `flags` may be any of `VMO_FLAG_*`.
+	//
+	// This method requires following rights:
+	//
+	// - `OPEN_RIGHT_WRITABLE` if `flags` includes `VMO_FLAG_WRITE`.
+	// - `OPEN_RIGHT_READABLE` if `flags` includes `VMO_FLAG_READ` or `VMO_FLAG_EXEC`.
+	// - `OPEN_RIGHT_EXECUTABLE` if `flags` includes `VMO_FLAG_EXEC`.
+	GetBuffer(ctx_ _bindings.Context, flags uint32) (int32, *fuchsiamem.Buffer, error)
+	// Acquires a [`zx.handle:VMO`] representing this file, if
+	// there is one, with the requested access rights.
+	//
+	// + request `flags` a [`VmoFlags`] indicating the desired mode of access.
+	// - response `vmo` the requested [`zx.handle:VMO`].
+	// * error a [`zx.status`] value indicating the failure.
 	//
 	// This method requires the following rights:
 	//
-	// * [`Rights.ENUMERATE`]
-	// * [`Rights.MODIFY_DIRECTORY`]
-	Unlink(ctx_ _bindings.Context, name string, options fuchsiaio2.UnlinkOptions) (DirectoryUnlinkResult, error)
-	// Reads a collection of variably sized dirents into a buffer.
-	// The number of dirents in a directory may be very large: akin to
-	// calling read multiple times on a file, directories have a seek
-	// offset which is updated on subsequent calls to ReadDirents.
-	//
-	// These dirents are of the form:
-	// ```
-	// struct dirent {
-	//   // Describes the inode of the entry.
-	//   uint64 ino;
-	//   // Describes the length of the dirent name in bytes.
-	//   uint8 size;
-	//   // Describes the type of the entry. Aligned with the
-	//   // POSIX d_type values. Use `DIRENT_TYPE_*` constants.
-	//   uint8 type;
-	//   // Unterminated name of entry.
-	//   char name[0];
-	// }
-	// ```
-	//
-	// This method does not require any rights, since one could always probe for
-	// directory contents by triggering name conflicts during file creation.
-	ReadDirents(ctx_ _bindings.Context, maxBytes uint64) (int32, []uint8, error)
-	// Resets the directory seek offset.
-	//
-	// This method does not require any rights, similar to ReadDirents.
-	Rewind(ctx_ _bindings.Context) (int32, error)
-	// Acquires a token to a Directory which can be used to identify
-	// access to it at a later point in time.
-	//
-	// This method requires following rights: `OPEN_RIGHT_WRITABLE`, otherwise returns
-	// `ZX_ERR_BAD_HANDLE`.
-	GetToken(ctx_ _bindings.Context) (int32, _zx.Handle, error)
-	// Renames an object named src to the name dst, in a directory represented by token.
-	//
-	// `src/dst` must be resolved object names. Including "/" in any position
-	// other than the end of the string will return `ZX_ERR_INVALID_ARGS`.
-	// Returning "/" at the end of either string implies that it must be a
-	// directory, or else `ZX_ERR_NOT_DIR` should be returned.
-	//
-	// This method requires following rights: `OPEN_RIGHT_WRITABLE`, otherwise returns
-	// `ZX_ERR_BAD_HANDLE`.
-	Rename(ctx_ _bindings.Context, src string, dstParentToken _zx.Handle, dst string) (int32, error)
-	// Renames a node named `src` to the name `dst`, in a directory represented
-	// by `dst_parent_token`.
-	//
-	// `src` and `dst` must be valid node names.
-	// See [`fuchsia.io2/Name`] for what constitutes a valid name.
-	//
-	// This method requires the following rights on both the current
-	// connection, and the connection identified by `dst_parent_token`:
-	//
-	// * [`Rights.ENUMERATE`]
-	// * [`Rights.MODIFY_DIRECTORY`]
-	//
-	// * error `ZX_ERR_INVALID_ARGS` if `src` or `dst` is invalid.
-	Rename2(ctx_ _bindings.Context, src string, dstParentToken _zx.Event, dst string) (DirectoryRename2Result, error)
-	// Creates a link to an object named src by the name dst, within a directory represented by
-	// token.
-	//
-	// `src` must be a resolved object name. Including "/" in the string will
-	// return `ZX_ERR_INVALID_ARGS`.
-	//
-	// `dst` must be a resolved object name. Including "/" in the string will
-	// return `ZX_ERR_INVALID_ARGS`.
-	//
-	// This method requires following rights: `OPEN_RIGHT_WRITABLE`, otherwise returns
-	// `ZX_ERR_BAD_HANDLE`.
-	Link(ctx_ _bindings.Context, src string, dstParentToken _zx.Handle, dst string) (int32, error)
-	// Watches a directory, receiving events of added messages on the
-	// watcher request channel.
-	//
-	// The `watcher` handle will send messages of the form:
-	// ```
-	// struct {
-	//   uint8 event;
-	//   uint8 len;
-	//   char name[];
-	// };
-	// ```
-	// Where names are NOT null-terminated.
-	//
-	// This API is unstable; in the future, watcher will be a `DirectoryWatcher` client.
-	//
-	// Mask specifies a bitmask of events to observe.
-	// Options must be zero; it is reserved.
-	//
-	// This method does not require any rights, similar to ReadDirents.
-	Watch(ctx_ _bindings.Context, mask uint32, options uint32, watcher _zx.Channel) (int32, error)
-	// Mount a channel representing a remote filesystem onto this directory.
-	// All future requests to this node will be forwarded to the remote filesystem.
-	// To re-open a node without forwarding to the remote target, the node
-	// should be opened with `OPEN_FLAG_NO_REMOTE`.
-	Mount(ctx_ _bindings.Context, remote DirectoryWithCtxInterface) (int32, error)
-	// Atomically create a directory with a provided path, and mount the
-	// remote handle to the newly created directory.
-	MountAndCreate(ctx_ _bindings.Context, remote DirectoryWithCtxInterface, name string, flags uint32) (int32, error)
-	// Unmount this filesystem. After this function returns successfully,
-	// all connections to the filesystem will be terminated.
-	Unmount(ctx_ _bindings.Context) (int32, error)
-	// Detach a node which was previously attached to this directory
-	// with Mount.
-	UnmountNode(ctx_ _bindings.Context) (int32, DirectoryWithCtxInterface, error)
-	// Query the filesystem for filesystem-specific information.
-	QueryFilesystem(ctx_ _bindings.Context) (int32, *FilesystemInfo, error)
-	// Acquire the path to the device backing this filesystem, if there is one.
-	GetDevicePath(ctx_ _bindings.Context) (int32, *string, error)
+	// * [`Rights.READ_BYTES`] if `flags` includes [`VmoFlags.READ`].
+	// * [`Rights.WRITE_BYTES`] if `flags` includes [`VmoFlags.WRITE`].
+	// * [`Rights.EXECUTE`] if `flags` includes [`VmoFlags.EXECUTE`].
+	GetBackingMemory(ctx_ _bindings.Context, flags VmoFlags) (FileGetBackingMemoryResult, error)
 }
 
-type DirectoryAdminWithCtxTransitionalBase struct{}
+type FileWithCtxTransitionalBase struct{}
 
-func (_ *DirectoryAdminWithCtxTransitionalBase) NodeGetFlags(ctx_ _bindings.Context) (int32, uint32, error) {
+func (_ *FileWithCtxTransitionalBase) IoToIo2Placeholder(ctx_ _bindings.Context) error {
 	panic("Not Implemented")
 }
-func (_ *DirectoryAdminWithCtxTransitionalBase) NodeSetFlags(ctx_ _bindings.Context, flags uint32) (int32, error) {
+func (_ *FileWithCtxTransitionalBase) Reopen(ctx_ _bindings.Context, options ConnectionOptions, objectRequest _zx.Channel) error {
 	panic("Not Implemented")
 }
-func (_ *DirectoryAdminWithCtxTransitionalBase) AdvisoryLock(ctx_ _bindings.Context, request fuchsiaio2.AdvisoryLockRequest) (fuchsiaio2.AdvisoryLockingAdvisoryLockResult, error) {
+func (_ *FileWithCtxTransitionalBase) Describe2(ctx_ _bindings.Context, query ConnectionInfoQuery) (ConnectionInfo, error) {
 	panic("Not Implemented")
 }
-func (_ *DirectoryAdminWithCtxTransitionalBase) Unlink(ctx_ _bindings.Context, name string, options fuchsiaio2.UnlinkOptions) (DirectoryUnlinkResult, error) {
+func (_ *FileWithCtxTransitionalBase) Sync2(ctx_ _bindings.Context) (NodeSync2Result, error) {
 	panic("Not Implemented")
 }
-func (_ *DirectoryAdminWithCtxTransitionalBase) Rename(ctx_ _bindings.Context, src string, dstParentToken _zx.Handle, dst string) (int32, error) {
+func (_ *FileWithCtxTransitionalBase) GetAttributes(ctx_ _bindings.Context, query NodeAttributesQuery) (NodeGetAttributesResult, error) {
+	panic("Not Implemented")
+}
+func (_ *FileWithCtxTransitionalBase) UpdateAttributes(ctx_ _bindings.Context, attributes NodeAttributes2) (NodeUpdateAttributesResult, error) {
+	panic("Not Implemented")
+}
+func (_ *FileWithCtxTransitionalBase) NodeGetFlags(ctx_ _bindings.Context) (int32, uint32, error) {
+	panic("Not Implemented")
+}
+func (_ *FileWithCtxTransitionalBase) NodeSetFlags(ctx_ _bindings.Context, flags uint32) (int32, error) {
+	panic("Not Implemented")
+}
+func (_ *FileWithCtxTransitionalBase) AdvisoryLock(ctx_ _bindings.Context, request fuchsiaio2.AdvisoryLockRequest) (fuchsiaio2.AdvisoryLockingAdvisoryLockResult, error) {
+	panic("Not Implemented")
+}
+func (_ *FileWithCtxTransitionalBase) Read2(ctx_ _bindings.Context, count uint64) (FileRead2Result, error) {
+	panic("Not Implemented")
+}
+func (_ *FileWithCtxTransitionalBase) ReadAt2(ctx_ _bindings.Context, count uint64, offset uint64) (FileReadAt2Result, error) {
+	panic("Not Implemented")
+}
+func (_ *FileWithCtxTransitionalBase) Write2(ctx_ _bindings.Context, data []uint8) (FileWrite2Result, error) {
+	panic("Not Implemented")
+}
+func (_ *FileWithCtxTransitionalBase) WriteAt2(ctx_ _bindings.Context, data []uint8, offset uint64) (FileWriteAt2Result, error) {
+	panic("Not Implemented")
+}
+func (_ *FileWithCtxTransitionalBase) Seek2(ctx_ _bindings.Context, origin SeekOrigin, offset int64) (FileSeek2Result, error) {
+	panic("Not Implemented")
+}
+func (_ *FileWithCtxTransitionalBase) Resize(ctx_ _bindings.Context, length uint64) (FileResizeResult, error) {
+	panic("Not Implemented")
+}
+func (_ *FileWithCtxTransitionalBase) GetBackingMemory(ctx_ _bindings.Context, flags VmoFlags) (FileGetBackingMemoryResult, error) {
 	panic("Not Implemented")
 }
 
-type DirectoryAdminWithCtxInterfaceRequest _bindings.InterfaceRequest
+type FileWithCtxInterfaceRequest _bindings.InterfaceRequest
 
-func NewDirectoryAdminWithCtxInterfaceRequest() (DirectoryAdminWithCtxInterfaceRequest, *DirectoryAdminWithCtxInterface, error) {
+func NewFileWithCtxInterfaceRequest() (FileWithCtxInterfaceRequest, *FileWithCtxInterface, error) {
 	req, cli, err := _bindings.NewInterfaceRequest()
-	return DirectoryAdminWithCtxInterfaceRequest(req), (*DirectoryAdminWithCtxInterface)(cli), err
+	return FileWithCtxInterfaceRequest(req), (*FileWithCtxInterface)(cli), err
 }
 
-type DirectoryAdminWithCtxStub struct {
-	Impl DirectoryAdminWithCtx
+type FileWithCtxStub struct {
+	Impl FileWithCtx
 }
 
-func (s_ *DirectoryAdminWithCtxStub) Dispatch(args_ _bindings.DispatchArgs) (_bindings.Message, bool, error) {
+func (s_ *FileWithCtxStub) Dispatch(args_ _bindings.DispatchArgs) (_bindings.Message, bool, error) {
 	switch args_.Ordinal {
-	case DirectoryAdminCloneOrdinal:
-		in_ := directoryAdminWithCtxCloneRequest{}
+	case FileIoToIo2PlaceholderOrdinal:
+		err_ := s_.Impl.IoToIo2Placeholder(args_.Ctx)
+		return nil, false, err_
+	case FileCloneOrdinal:
+		in_ := fileWithCtxCloneRequest{}
 		marshalerCtx, ok := _bindings.GetMarshalerContext(args_.Ctx)
 		if !ok {
 			return nil, false, _bindings.ErrMissingMarshalerContext
@@ -4839,29 +7083,76 @@ func (s_ *DirectoryAdminWithCtxStub) Dispatch(args_ _bindings.DispatchArgs) (_bi
 		}
 		err_ := s_.Impl.Clone(args_.Ctx, in_.Flags, in_.Object)
 		return nil, false, err_
-	case DirectoryAdminCloseOrdinal:
+	case FileReopenOrdinal:
+		in_ := fileWithCtxReopenRequest{}
+		marshalerCtx, ok := _bindings.GetMarshalerContext(args_.Ctx)
+		if !ok {
+			return nil, false, _bindings.ErrMissingMarshalerContext
+		}
+		if _, _, err_ := _bindings.UnmarshalWithContext(marshalerCtx, args_.Bytes, args_.HandleInfos, &in_); err_ != nil {
+			return nil, false, err_
+		}
+		err_ := s_.Impl.Reopen(args_.Ctx, in_.Options, in_.ObjectRequest)
+		return nil, false, err_
+	case FileCloseOrdinal:
 		s, err_ := s_.Impl.Close(args_.Ctx)
-		out_ := directoryAdminWithCtxCloseResponse{}
+		out_ := fileWithCtxCloseResponse{}
 		out_.S = s
 		return &out_, true, err_
-	case DirectoryAdminDescribeOrdinal:
+	case FileClose2Ordinal:
+		result, err_ := s_.Impl.Close2(args_.Ctx)
+		out_ := fileWithCtxClose2Response{}
+		out_.Result = result
+		return &out_, true, err_
+	case FileDescribeOrdinal:
 		info, err_ := s_.Impl.Describe(args_.Ctx)
-		out_ := directoryAdminWithCtxDescribeResponse{}
+		out_ := fileWithCtxDescribeResponse{}
 		out_.Info = info
 		return &out_, true, err_
-	case DirectoryAdminSyncOrdinal:
+	case FileDescribe2Ordinal:
+		in_ := fileWithCtxDescribe2Request{}
+		marshalerCtx, ok := _bindings.GetMarshalerContext(args_.Ctx)
+		if !ok {
+			return nil, false, _bindings.ErrMissingMarshalerContext
+		}
+		if _, _, err_ := _bindings.UnmarshalWithContext(marshalerCtx, args_.Bytes, args_.HandleInfos, &in_); err_ != nil {
+			return nil, false, err_
+		}
+		info, err_ := s_.Impl.Describe2(args_.Ctx, in_.Query)
+		out_ := fileWithCtxDescribe2Response{}
+		out_.Info = info
+		return &out_, true, err_
+	case FileSyncOrdinal:
 		s, err_ := s_.Impl.Sync(args_.Ctx)
-		out_ := directoryAdminWithCtxSyncResponse{}
+		out_ := fileWithCtxSyncResponse{}
 		out_.S = s
 		return &out_, true, err_
-	case DirectoryAdminGetAttrOrdinal:
+	case FileSync2Ordinal:
+		result, err_ := s_.Impl.Sync2(args_.Ctx)
+		out_ := fileWithCtxSync2Response{}
+		out_.Result = result
+		return &out_, true, err_
+	case FileGetAttrOrdinal:
 		s, attributes, err_ := s_.Impl.GetAttr(args_.Ctx)
-		out_ := directoryAdminWithCtxGetAttrResponse{}
+		out_ := fileWithCtxGetAttrResponse{}
 		out_.S = s
 		out_.Attributes = attributes
 		return &out_, true, err_
-	case DirectoryAdminSetAttrOrdinal:
-		in_ := directoryAdminWithCtxSetAttrRequest{}
+	case FileGetAttributesOrdinal:
+		in_ := fileWithCtxGetAttributesRequest{}
+		marshalerCtx, ok := _bindings.GetMarshalerContext(args_.Ctx)
+		if !ok {
+			return nil, false, _bindings.ErrMissingMarshalerContext
+		}
+		if _, _, err_ := _bindings.UnmarshalWithContext(marshalerCtx, args_.Bytes, args_.HandleInfos, &in_); err_ != nil {
+			return nil, false, err_
+		}
+		result, err_ := s_.Impl.GetAttributes(args_.Ctx, in_.Query)
+		out_ := fileWithCtxGetAttributesResponse{}
+		out_.Result = result
+		return &out_, true, err_
+	case FileSetAttrOrdinal:
+		in_ := fileWithCtxSetAttrRequest{}
 		marshalerCtx, ok := _bindings.GetMarshalerContext(args_.Ctx)
 		if !ok {
 			return nil, false, _bindings.ErrMissingMarshalerContext
@@ -4870,17 +7161,30 @@ func (s_ *DirectoryAdminWithCtxStub) Dispatch(args_ _bindings.DispatchArgs) (_bi
 			return nil, false, err_
 		}
 		s, err_ := s_.Impl.SetAttr(args_.Ctx, in_.Flags, in_.Attributes)
-		out_ := directoryAdminWithCtxSetAttrResponse{}
+		out_ := fileWithCtxSetAttrResponse{}
 		out_.S = s
 		return &out_, true, err_
-	case DirectoryAdminNodeGetFlagsOrdinal:
+	case FileUpdateAttributesOrdinal:
+		in_ := fileWithCtxUpdateAttributesRequest{}
+		marshalerCtx, ok := _bindings.GetMarshalerContext(args_.Ctx)
+		if !ok {
+			return nil, false, _bindings.ErrMissingMarshalerContext
+		}
+		if _, _, err_ := _bindings.UnmarshalWithContext(marshalerCtx, args_.Bytes, args_.HandleInfos, &in_); err_ != nil {
+			return nil, false, err_
+		}
+		result, err_ := s_.Impl.UpdateAttributes(args_.Ctx, in_.Attributes)
+		out_ := fileWithCtxUpdateAttributesResponse{}
+		out_.Result = result
+		return &out_, true, err_
+	case FileNodeGetFlagsOrdinal:
 		s, flags, err_ := s_.Impl.NodeGetFlags(args_.Ctx)
-		out_ := directoryAdminWithCtxNodeGetFlagsResponse{}
+		out_ := fileWithCtxNodeGetFlagsResponse{}
 		out_.S = s
 		out_.Flags = flags
 		return &out_, true, err_
-	case DirectoryAdminNodeSetFlagsOrdinal:
-		in_ := directoryAdminWithCtxNodeSetFlagsRequest{}
+	case FileNodeSetFlagsOrdinal:
+		in_ := fileWithCtxNodeSetFlagsRequest{}
 		marshalerCtx, ok := _bindings.GetMarshalerContext(args_.Ctx)
 		if !ok {
 			return nil, false, _bindings.ErrMissingMarshalerContext
@@ -4889,11 +7193,11 @@ func (s_ *DirectoryAdminWithCtxStub) Dispatch(args_ _bindings.DispatchArgs) (_bi
 			return nil, false, err_
 		}
 		s, err_ := s_.Impl.NodeSetFlags(args_.Ctx, in_.Flags)
-		out_ := directoryAdminWithCtxNodeSetFlagsResponse{}
+		out_ := fileWithCtxNodeSetFlagsResponse{}
 		out_.S = s
 		return &out_, true, err_
-	case DirectoryAdminAdvisoryLockOrdinal:
-		in_ := directoryAdminWithCtxAdvisoryLockRequest{}
+	case FileAdvisoryLockOrdinal:
+		in_ := fileWithCtxAdvisoryLockRequest{}
 		marshalerCtx, ok := _bindings.GetMarshalerContext(args_.Ctx)
 		if !ok {
 			return nil, false, _bindings.ErrMissingMarshalerContext
@@ -4902,11 +7206,11 @@ func (s_ *DirectoryAdminWithCtxStub) Dispatch(args_ _bindings.DispatchArgs) (_bi
 			return nil, false, err_
 		}
 		result, err_ := s_.Impl.AdvisoryLock(args_.Ctx, in_.Request)
-		out_ := directoryAdminWithCtxAdvisoryLockResponse{}
+		out_ := fileWithCtxAdvisoryLockResponse{}
 		out_.Result = result
 		return &out_, true, err_
-	case DirectoryAdminOpenOrdinal:
-		in_ := directoryAdminWithCtxOpenRequest{}
+	case FileReadOrdinal:
+		in_ := fileWithCtxReadRequest{}
 		marshalerCtx, ok := _bindings.GetMarshalerContext(args_.Ctx)
 		if !ok {
 			return nil, false, _bindings.ErrMissingMarshalerContext
@@ -4914,10 +7218,13 @@ func (s_ *DirectoryAdminWithCtxStub) Dispatch(args_ _bindings.DispatchArgs) (_bi
 		if _, _, err_ := _bindings.UnmarshalWithContext(marshalerCtx, args_.Bytes, args_.HandleInfos, &in_); err_ != nil {
 			return nil, false, err_
 		}
-		err_ := s_.Impl.Open(args_.Ctx, in_.Flags, in_.Mode, in_.Path, in_.Object)
-		return nil, false, err_
-	case DirectoryAdminAddInotifyFilterOrdinal:
-		in_ := directoryAdminWithCtxAddInotifyFilterRequest{}
+		s, data, err_ := s_.Impl.Read(args_.Ctx, in_.Count)
+		out_ := fileWithCtxReadResponse{}
+		out_.S = s
+		out_.Data = data
+		return &out_, true, err_
+	case FileRead2Ordinal:
+		in_ := fileWithCtxRead2Request{}
 		marshalerCtx, ok := _bindings.GetMarshalerContext(args_.Ctx)
 		if !ok {
 			return nil, false, _bindings.ErrMissingMarshalerContext
@@ -4925,23 +7232,12 @@ func (s_ *DirectoryAdminWithCtxStub) Dispatch(args_ _bindings.DispatchArgs) (_bi
 		if _, _, err_ := _bindings.UnmarshalWithContext(marshalerCtx, args_.Bytes, args_.HandleInfos, &in_); err_ != nil {
 			return nil, false, err_
 		}
-		err_ := s_.Impl.AddInotifyFilter(args_.Ctx, in_.Path, in_.Filter, in_.WatchDescriptor, in_.Socket)
-		return nil, true, err_
-	case DirectoryAdminUnlinkOrdinal:
-		in_ := directoryAdminWithCtxUnlinkRequest{}
-		marshalerCtx, ok := _bindings.GetMarshalerContext(args_.Ctx)
-		if !ok {
-			return nil, false, _bindings.ErrMissingMarshalerContext
-		}
-		if _, _, err_ := _bindings.UnmarshalWithContext(marshalerCtx, args_.Bytes, args_.HandleInfos, &in_); err_ != nil {
-			return nil, false, err_
-		}
-		result, err_ := s_.Impl.Unlink(args_.Ctx, in_.Name, in_.Options)
-		out_ := directoryAdminWithCtxUnlinkResponse{}
+		result, err_ := s_.Impl.Read2(args_.Ctx, in_.Count)
+		out_ := fileWithCtxRead2Response{}
 		out_.Result = result
 		return &out_, true, err_
-	case DirectoryAdminReadDirentsOrdinal:
-		in_ := directoryAdminWithCtxReadDirentsRequest{}
+	case FileReadAtOrdinal:
+		in_ := fileWithCtxReadAtRequest{}
 		marshalerCtx, ok := _bindings.GetMarshalerContext(args_.Ctx)
 		if !ok {
 			return nil, false, _bindings.ErrMissingMarshalerContext
@@ -4949,24 +7245,13 @@ func (s_ *DirectoryAdminWithCtxStub) Dispatch(args_ _bindings.DispatchArgs) (_bi
 		if _, _, err_ := _bindings.UnmarshalWithContext(marshalerCtx, args_.Bytes, args_.HandleInfos, &in_); err_ != nil {
 			return nil, false, err_
 		}
-		s, dirents, err_ := s_.Impl.ReadDirents(args_.Ctx, in_.MaxBytes)
-		out_ := directoryAdminWithCtxReadDirentsResponse{}
+		s, data, err_ := s_.Impl.ReadAt(args_.Ctx, in_.Count, in_.Offset)
+		out_ := fileWithCtxReadAtResponse{}
 		out_.S = s
-		out_.Dirents = dirents
+		out_.Data = data
 		return &out_, true, err_
-	case DirectoryAdminRewindOrdinal:
-		s, err_ := s_.Impl.Rewind(args_.Ctx)
-		out_ := directoryAdminWithCtxRewindResponse{}
-		out_.S = s
-		return &out_, true, err_
-	case DirectoryAdminGetTokenOrdinal:
-		s, token, err_ := s_.Impl.GetToken(args_.Ctx)
-		out_ := directoryAdminWithCtxGetTokenResponse{}
-		out_.S = s
-		out_.Token = token
-		return &out_, true, err_
-	case DirectoryAdminRenameOrdinal:
-		in_ := directoryAdminWithCtxRenameRequest{}
+	case FileReadAt2Ordinal:
+		in_ := fileWithCtxReadAt2Request{}
 		marshalerCtx, ok := _bindings.GetMarshalerContext(args_.Ctx)
 		if !ok {
 			return nil, false, _bindings.ErrMissingMarshalerContext
@@ -4974,25 +7259,12 @@ func (s_ *DirectoryAdminWithCtxStub) Dispatch(args_ _bindings.DispatchArgs) (_bi
 		if _, _, err_ := _bindings.UnmarshalWithContext(marshalerCtx, args_.Bytes, args_.HandleInfos, &in_); err_ != nil {
 			return nil, false, err_
 		}
-		s, err_ := s_.Impl.Rename(args_.Ctx, in_.Src, in_.DstParentToken, in_.Dst)
-		out_ := directoryAdminWithCtxRenameResponse{}
-		out_.S = s
-		return &out_, true, err_
-	case DirectoryAdminRename2Ordinal:
-		in_ := directoryAdminWithCtxRename2Request{}
-		marshalerCtx, ok := _bindings.GetMarshalerContext(args_.Ctx)
-		if !ok {
-			return nil, false, _bindings.ErrMissingMarshalerContext
-		}
-		if _, _, err_ := _bindings.UnmarshalWithContext(marshalerCtx, args_.Bytes, args_.HandleInfos, &in_); err_ != nil {
-			return nil, false, err_
-		}
-		result, err_ := s_.Impl.Rename2(args_.Ctx, in_.Src, in_.DstParentToken, in_.Dst)
-		out_ := directoryAdminWithCtxRename2Response{}
+		result, err_ := s_.Impl.ReadAt2(args_.Ctx, in_.Count, in_.Offset)
+		out_ := fileWithCtxReadAt2Response{}
 		out_.Result = result
 		return &out_, true, err_
-	case DirectoryAdminLinkOrdinal:
-		in_ := directoryAdminWithCtxLinkRequest{}
+	case FileWriteOrdinal:
+		in_ := fileWithCtxWriteRequest{}
 		marshalerCtx, ok := _bindings.GetMarshalerContext(args_.Ctx)
 		if !ok {
 			return nil, false, _bindings.ErrMissingMarshalerContext
@@ -5000,12 +7272,13 @@ func (s_ *DirectoryAdminWithCtxStub) Dispatch(args_ _bindings.DispatchArgs) (_bi
 		if _, _, err_ := _bindings.UnmarshalWithContext(marshalerCtx, args_.Bytes, args_.HandleInfos, &in_); err_ != nil {
 			return nil, false, err_
 		}
-		s, err_ := s_.Impl.Link(args_.Ctx, in_.Src, in_.DstParentToken, in_.Dst)
-		out_ := directoryAdminWithCtxLinkResponse{}
+		s, actual, err_ := s_.Impl.Write(args_.Ctx, in_.Data)
+		out_ := fileWithCtxWriteResponse{}
 		out_.S = s
+		out_.Actual = actual
 		return &out_, true, err_
-	case DirectoryAdminWatchOrdinal:
-		in_ := directoryAdminWithCtxWatchRequest{}
+	case FileWrite2Ordinal:
+		in_ := fileWithCtxWrite2Request{}
 		marshalerCtx, ok := _bindings.GetMarshalerContext(args_.Ctx)
 		if !ok {
 			return nil, false, _bindings.ErrMissingMarshalerContext
@@ -5013,12 +7286,12 @@ func (s_ *DirectoryAdminWithCtxStub) Dispatch(args_ _bindings.DispatchArgs) (_bi
 		if _, _, err_ := _bindings.UnmarshalWithContext(marshalerCtx, args_.Bytes, args_.HandleInfos, &in_); err_ != nil {
 			return nil, false, err_
 		}
-		s, err_ := s_.Impl.Watch(args_.Ctx, in_.Mask, in_.Options, in_.Watcher)
-		out_ := directoryAdminWithCtxWatchResponse{}
-		out_.S = s
+		result, err_ := s_.Impl.Write2(args_.Ctx, in_.Data)
+		out_ := fileWithCtxWrite2Response{}
+		out_.Result = result
 		return &out_, true, err_
-	case DirectoryAdminMountOrdinal:
-		in_ := directoryAdminWithCtxMountRequest{}
+	case FileWriteAtOrdinal:
+		in_ := fileWithCtxWriteAtRequest{}
 		marshalerCtx, ok := _bindings.GetMarshalerContext(args_.Ctx)
 		if !ok {
 			return nil, false, _bindings.ErrMissingMarshalerContext
@@ -5026,12 +7299,13 @@ func (s_ *DirectoryAdminWithCtxStub) Dispatch(args_ _bindings.DispatchArgs) (_bi
 		if _, _, err_ := _bindings.UnmarshalWithContext(marshalerCtx, args_.Bytes, args_.HandleInfos, &in_); err_ != nil {
 			return nil, false, err_
 		}
-		s, err_ := s_.Impl.Mount(args_.Ctx, in_.Remote)
-		out_ := directoryAdminWithCtxMountResponse{}
+		s, actual, err_ := s_.Impl.WriteAt(args_.Ctx, in_.Data, in_.Offset)
+		out_ := fileWithCtxWriteAtResponse{}
 		out_.S = s
+		out_.Actual = actual
 		return &out_, true, err_
-	case DirectoryAdminMountAndCreateOrdinal:
-		in_ := directoryAdminWithCtxMountAndCreateRequest{}
+	case FileWriteAt2Ordinal:
+		in_ := fileWithCtxWriteAt2Request{}
 		marshalerCtx, ok := _bindings.GetMarshalerContext(args_.Ctx)
 		if !ok {
 			return nil, false, _bindings.ErrMissingMarshalerContext
@@ -5039,43 +7313,728 @@ func (s_ *DirectoryAdminWithCtxStub) Dispatch(args_ _bindings.DispatchArgs) (_bi
 		if _, _, err_ := _bindings.UnmarshalWithContext(marshalerCtx, args_.Bytes, args_.HandleInfos, &in_); err_ != nil {
 			return nil, false, err_
 		}
-		s, err_ := s_.Impl.MountAndCreate(args_.Ctx, in_.Remote, in_.Name, in_.Flags)
-		out_ := directoryAdminWithCtxMountAndCreateResponse{}
+		result, err_ := s_.Impl.WriteAt2(args_.Ctx, in_.Data, in_.Offset)
+		out_ := fileWithCtxWriteAt2Response{}
+		out_.Result = result
+		return &out_, true, err_
+	case FileSeekOrdinal:
+		in_ := fileWithCtxSeekRequest{}
+		marshalerCtx, ok := _bindings.GetMarshalerContext(args_.Ctx)
+		if !ok {
+			return nil, false, _bindings.ErrMissingMarshalerContext
+		}
+		if _, _, err_ := _bindings.UnmarshalWithContext(marshalerCtx, args_.Bytes, args_.HandleInfos, &in_); err_ != nil {
+			return nil, false, err_
+		}
+		s, offset, err_ := s_.Impl.Seek(args_.Ctx, in_.Offset, in_.Start)
+		out_ := fileWithCtxSeekResponse{}
+		out_.S = s
+		out_.Offset = offset
+		return &out_, true, err_
+	case FileSeek2Ordinal:
+		in_ := fileWithCtxSeek2Request{}
+		marshalerCtx, ok := _bindings.GetMarshalerContext(args_.Ctx)
+		if !ok {
+			return nil, false, _bindings.ErrMissingMarshalerContext
+		}
+		if _, _, err_ := _bindings.UnmarshalWithContext(marshalerCtx, args_.Bytes, args_.HandleInfos, &in_); err_ != nil {
+			return nil, false, err_
+		}
+		result, err_ := s_.Impl.Seek2(args_.Ctx, in_.Origin, in_.Offset)
+		out_ := fileWithCtxSeek2Response{}
+		out_.Result = result
+		return &out_, true, err_
+	case FileTruncateOrdinal:
+		in_ := fileWithCtxTruncateRequest{}
+		marshalerCtx, ok := _bindings.GetMarshalerContext(args_.Ctx)
+		if !ok {
+			return nil, false, _bindings.ErrMissingMarshalerContext
+		}
+		if _, _, err_ := _bindings.UnmarshalWithContext(marshalerCtx, args_.Bytes, args_.HandleInfos, &in_); err_ != nil {
+			return nil, false, err_
+		}
+		s, err_ := s_.Impl.Truncate(args_.Ctx, in_.Length)
+		out_ := fileWithCtxTruncateResponse{}
 		out_.S = s
 		return &out_, true, err_
-	case DirectoryAdminUnmountOrdinal:
-		s, err_ := s_.Impl.Unmount(args_.Ctx)
-		out_ := directoryAdminWithCtxUnmountResponse{}
+	case FileResizeOrdinal:
+		in_ := fileWithCtxResizeRequest{}
+		marshalerCtx, ok := _bindings.GetMarshalerContext(args_.Ctx)
+		if !ok {
+			return nil, false, _bindings.ErrMissingMarshalerContext
+		}
+		if _, _, err_ := _bindings.UnmarshalWithContext(marshalerCtx, args_.Bytes, args_.HandleInfos, &in_); err_ != nil {
+			return nil, false, err_
+		}
+		result, err_ := s_.Impl.Resize(args_.Ctx, in_.Length)
+		out_ := fileWithCtxResizeResponse{}
+		out_.Result = result
+		return &out_, true, err_
+	case FileGetFlagsOrdinal:
+		s, flags, err_ := s_.Impl.GetFlags(args_.Ctx)
+		out_ := fileWithCtxGetFlagsResponse{}
+		out_.S = s
+		out_.Flags = flags
+		return &out_, true, err_
+	case FileSetFlagsOrdinal:
+		in_ := fileWithCtxSetFlagsRequest{}
+		marshalerCtx, ok := _bindings.GetMarshalerContext(args_.Ctx)
+		if !ok {
+			return nil, false, _bindings.ErrMissingMarshalerContext
+		}
+		if _, _, err_ := _bindings.UnmarshalWithContext(marshalerCtx, args_.Bytes, args_.HandleInfos, &in_); err_ != nil {
+			return nil, false, err_
+		}
+		s, err_ := s_.Impl.SetFlags(args_.Ctx, in_.Flags)
+		out_ := fileWithCtxSetFlagsResponse{}
 		out_.S = s
 		return &out_, true, err_
-	case DirectoryAdminUnmountNodeOrdinal:
-		s, remote, err_ := s_.Impl.UnmountNode(args_.Ctx)
-		out_ := directoryAdminWithCtxUnmountNodeResponse{}
+	case FileGetBufferOrdinal:
+		in_ := fileWithCtxGetBufferRequest{}
+		marshalerCtx, ok := _bindings.GetMarshalerContext(args_.Ctx)
+		if !ok {
+			return nil, false, _bindings.ErrMissingMarshalerContext
+		}
+		if _, _, err_ := _bindings.UnmarshalWithContext(marshalerCtx, args_.Bytes, args_.HandleInfos, &in_); err_ != nil {
+			return nil, false, err_
+		}
+		s, buffer, err_ := s_.Impl.GetBuffer(args_.Ctx, in_.Flags)
+		out_ := fileWithCtxGetBufferResponse{}
 		out_.S = s
-		out_.Remote = remote
+		out_.Buffer = buffer
 		return &out_, true, err_
-	case DirectoryAdminQueryFilesystemOrdinal:
-		s, info, err_ := s_.Impl.QueryFilesystem(args_.Ctx)
-		out_ := directoryAdminWithCtxQueryFilesystemResponse{}
-		out_.S = s
-		out_.Info = info
-		return &out_, true, err_
-	case DirectoryAdminGetDevicePathOrdinal:
-		s, path, err_ := s_.Impl.GetDevicePath(args_.Ctx)
-		out_ := directoryAdminWithCtxGetDevicePathResponse{}
-		out_.S = s
-		out_.Path = path
+	case FileGetBackingMemoryOrdinal:
+		in_ := fileWithCtxGetBackingMemoryRequest{}
+		marshalerCtx, ok := _bindings.GetMarshalerContext(args_.Ctx)
+		if !ok {
+			return nil, false, _bindings.ErrMissingMarshalerContext
+		}
+		if _, _, err_ := _bindings.UnmarshalWithContext(marshalerCtx, args_.Bytes, args_.HandleInfos, &in_); err_ != nil {
+			return nil, false, err_
+		}
+		result, err_ := s_.Impl.GetBackingMemory(args_.Ctx, in_.Flags)
+		out_ := fileWithCtxGetBackingMemoryResponse{}
+		out_.Result = result
 		return &out_, true, err_
 	}
 	return nil, false, _bindings.ErrUnknownOrdinal
 }
 
-type DirectoryAdminEventProxy _bindings.ChannelProxy
+type FileEventProxy _bindings.ChannelProxy
 
-func (p *DirectoryAdminEventProxy) OnOpen(s int32, info *NodeInfo) error {
-	event_ := &directoryAdminWithCtxOnOpenResponse{
+func (p *FileEventProxy) OnOpen(s int32, info *NodeInfo) error {
+	event_ := &fileWithCtxOnOpenResponse{
 		S:    s,
 		Info: info,
 	}
-	return ((*_bindings.ChannelProxy)(p)).Send(DirectoryAdminOnOpenOrdinal, event_)
+	return ((*_bindings.ChannelProxy)(p)).Send(FileOnOpenOrdinal, event_)
+}
+func (p *FileEventProxy) OnConnectionInfo(info ConnectionInfo) error {
+	event_ := &fileWithCtxOnConnectionInfoResponse{
+		Info: info,
+	}
+	return ((*_bindings.ChannelProxy)(p)).Send(FileOnConnectionInfoOrdinal, event_)
+}
+
+const (
+	NodeIoToIo2PlaceholderOrdinal uint64 = 0x1acc69abd0a1feca
+	NodeCloneOrdinal              uint64 = 0x5a61678f293ce16f
+	NodeReopenOrdinal             uint64 = 0x6a849ef281d2baa1
+	NodeCloseOrdinal              uint64 = 0x5309c5bd1c33dc44
+	NodeClose2Ordinal             uint64 = 0x5ac5d459ad7f657e
+	NodeDescribeOrdinal           uint64 = 0xffcec215078dea0
+	NodeDescribe2Ordinal          uint64 = 0x5177a24c3bd1230
+	NodeOnOpenOrdinal             uint64 = 0x7fc7bbb1dbfd1972
+	NodeOnConnectionInfoOrdinal   uint64 = 0x268e886f28aeb83a
+	NodeSyncOrdinal               uint64 = 0x189d88326c18b519
+	NodeSync2Ordinal              uint64 = 0x2c5c27ca0ab5dc49
+	NodeGetAttrOrdinal            uint64 = 0x78985e216314dafd
+	NodeGetAttributesOrdinal      uint64 = 0x3d4396a638ea053b
+	NodeSetAttrOrdinal            uint64 = 0x4186c0f40d938f46
+	NodeUpdateAttributesOrdinal   uint64 = 0x3308c1da5a89bf08
+	NodeNodeGetFlagsOrdinal       uint64 = 0x5b88fffb8eda3aa1
+	NodeNodeSetFlagsOrdinal       uint64 = 0x5295b76c71fde733
+)
+
+type NodeWithCtxInterface _bindings.ChannelProxy
+
+// This message should never be sent or received.
+//
+// This declaration exists to let keep the Rust bindings compiling as we add and remove
+// transitional elements from the fuchsia.io protocols. Without this declaration, the
+// users of the Rust bindings fail to compile when there aren't any transitional protocol
+// elements.
+func (p *NodeWithCtxInterface) IoToIo2Placeholder(ctx_ _bindings.Context) error {
+	var req_ _bindings.Message
+	err_ := ((*_bindings.ChannelProxy)(p)).Send(NodeIoToIo2PlaceholderOrdinal, req_)
+	return err_
+}
+
+// Create another connection to the same remote object.
+//
+// `flags` may be any of:
+//
+// - `OPEN_RIGHT_*`
+// - `OPEN_FLAG_APPEND`
+// - `OPEN_FLAG_NO_REMOTE`
+// - `OPEN_FLAG_DESCRIBE`
+// - `CLONE_FLAG_SAME_RIGHTS`
+//
+// All other flags are ignored.
+//
+// The `OPEN_RIGHT_*` bits in `flags` request corresponding rights over the resulting
+// cloned object.
+// The cloned object must have rights less than or equal to the original object, otherwise
+// returns `ZX_ERR_ACCESS_DENIED`.
+// Alternatively, pass `CLONE_FLAG_SAME_RIGHTS` to inherit the rights on the source connection.
+// It is invalid to pass any of the `OPEN_RIGHT_*` flags together with
+// `CLONE_FLAG_SAME_RIGHTS`.
+func (p *NodeWithCtxInterface) Clone(ctx_ _bindings.Context, flags uint32, object NodeWithCtxInterfaceRequest) error {
+	req_ := &nodeWithCtxCloneRequest{
+		Flags:  flags,
+		Object: object,
+	}
+	err_ := ((*_bindings.ChannelProxy)(p)).Send(NodeCloneOrdinal, req_)
+	return err_
+}
+
+// Creates another connection to the same node.
+//
+// + `options` options applicable to both `Open` and `Reopen`,
+//   including negotiating protocol and restricting rights.
+//   See [`fuchsia.io2/ConnectionOptions`].
+// + `object_request` is the server end of a channel created for the new
+//   connection. The caller may proceed to send messages on the
+//   corresponding client end right away.
+//
+// For files, the cloned connection and the original connection have
+// independent seek offsets.
+func (p *NodeWithCtxInterface) Reopen(ctx_ _bindings.Context, options ConnectionOptions, objectRequest _zx.Channel) error {
+	req_ := &nodeWithCtxReopenRequest{
+		Options:       options,
+		ObjectRequest: objectRequest,
+	}
+	err_ := ((*_bindings.ChannelProxy)(p)).Send(NodeReopenOrdinal, req_)
+	return err_
+}
+
+// Terminates connection with object.
+//
+// This method does not require any rights.
+func (p *NodeWithCtxInterface) Close(ctx_ _bindings.Context) (int32, error) {
+	var req_ _bindings.Message
+	resp_ := &nodeWithCtxCloseResponse{}
+	err_ := ((*_bindings.ChannelProxy)(p)).Call(NodeCloseOrdinal, req_, resp_)
+	return resp_.S, err_
+}
+
+// Terminates connection with object.
+//
+// This method does not require any rights.
+func (p *NodeWithCtxInterface) Close2(ctx_ _bindings.Context) (NodeClose2Result, error) {
+	var req_ _bindings.Message
+	resp_ := &nodeWithCtxClose2Response{}
+	err_ := ((*_bindings.ChannelProxy)(p)).Call(NodeClose2Ordinal, req_, resp_)
+	return resp_.Result, err_
+}
+
+// Returns extra information about the type of the object.
+// If the `Describe` operation fails, the connection is closed.
+//
+// This method does not require any rights.
+func (p *NodeWithCtxInterface) Describe(ctx_ _bindings.Context) (NodeInfo, error) {
+	var req_ _bindings.Message
+	resp_ := &nodeWithCtxDescribeResponse{}
+	err_ := ((*_bindings.ChannelProxy)(p)).Call(NodeDescribeOrdinal, req_, resp_)
+	return resp_.Info, err_
+}
+
+// Returns extra connection information and auxiliary handles.
+//
+// + `query` specifies the fields in `ConnectionInfo` that the caller is
+//   interested in.
+// - `info` see [`fuchsia.io2/ConnectionInfo`] for details on the fields.
+//
+// When all known bits in `query` are set, the return value matches
+// the one from [`OnConnectionInfo`], as if the caller requested that event
+// using [`ConnectionFlags.GET_CONNECTION_INFO`].
+//
+// If the `Describe` operation fails, the connection is closed with the
+// associated error.
+//
+// This method does not require any rights.
+func (p *NodeWithCtxInterface) Describe2(ctx_ _bindings.Context, query ConnectionInfoQuery) (ConnectionInfo, error) {
+	req_ := &nodeWithCtxDescribe2Request{
+		Query: query,
+	}
+	resp_ := &nodeWithCtxDescribe2Response{}
+	err_ := ((*_bindings.ChannelProxy)(p)).Call(NodeDescribe2Ordinal, req_, resp_)
+	return resp_.Info, err_
+}
+
+// An event produced eagerly by a FIDL server if requested by `OPEN_FLAG_DESCRIBE`.
+//
+// Indicates the success or failure of the open operation, and optionally describes the
+// object. If the status is `ZX_OK`, `info` contains descriptive information about the object
+// (the same as would be returned by `Describe`).
+func (p *NodeWithCtxInterface) ExpectOnOpen(ctx_ _bindings.Context) (int32, *NodeInfo, error) {
+	resp_ := &nodeWithCtxOnOpenResponse{}
+	err_ := ((*_bindings.ChannelProxy)(p)).Recv(NodeOnOpenOrdinal, resp_)
+	return resp_.S, resp_.Info, err_
+}
+
+// An event produced eagerly by the server if requested by
+// [`ConnectionFlags.GET_CONNECTION_INFO`]. This event will be the
+// first message from the server, and is sent exactly once.
+//
+// - `info` See [`fuchsia.io2/ConnectionInfo`] for details on the fields.
+//   All members should be present.
+//
+// Different from [`fuchsia.io/OnOpen`], an error during open/reopen is
+// always manifested as an epitaph.
+func (p *NodeWithCtxInterface) ExpectOnConnectionInfo(ctx_ _bindings.Context) (ConnectionInfo, error) {
+	resp_ := &nodeWithCtxOnConnectionInfoResponse{}
+	err_ := ((*_bindings.ChannelProxy)(p)).Recv(NodeOnConnectionInfoOrdinal, resp_)
+	return resp_.Info, err_
+}
+
+// Synchronizes updates to the node to the underlying media, if it exists.
+//
+// This method does not require any rights.
+func (p *NodeWithCtxInterface) Sync(ctx_ _bindings.Context) (int32, error) {
+	var req_ _bindings.Message
+	resp_ := &nodeWithCtxSyncResponse{}
+	err_ := ((*_bindings.ChannelProxy)(p)).Call(NodeSyncOrdinal, req_, resp_)
+	return resp_.S, err_
+}
+
+// Synchronizes updates to the node to the underlying media, if it exists.
+//
+// This method will return when the filesystem server has flushed the
+// relevant updates to the underlying media, but does not guarantee the
+// underlying media has persisted the information, nor that any information
+// is committed to hardware. Clients may use `Sync` to ensure ordering
+// between operations.
+//
+// This method does not require any rights.
+func (p *NodeWithCtxInterface) Sync2(ctx_ _bindings.Context) (NodeSync2Result, error) {
+	var req_ _bindings.Message
+	resp_ := &nodeWithCtxSync2Response{}
+	err_ := ((*_bindings.ChannelProxy)(p)).Call(NodeSync2Ordinal, req_, resp_)
+	return resp_.Result, err_
+}
+
+// Acquires information about the node.
+//
+// This method does not require any rights.
+func (p *NodeWithCtxInterface) GetAttr(ctx_ _bindings.Context) (int32, NodeAttributes, error) {
+	var req_ _bindings.Message
+	resp_ := &nodeWithCtxGetAttrResponse{}
+	err_ := ((*_bindings.ChannelProxy)(p)).Call(NodeGetAttrOrdinal, req_, resp_)
+	return resp_.S, resp_.Attributes, err_
+}
+
+// Acquires information about the node.
+//
+// The attributes of a node should be stable, independent of the
+// specific protocol used to access it.
+//
+// + `query` a bit-mask specifying which attributes to fetch. The server
+//   should not return more than necessary.
+// - `attributes` the returned attributes.
+//
+// This method requires the [`Rights.GET_ATTRIBUTES`] right.
+func (p *NodeWithCtxInterface) GetAttributes(ctx_ _bindings.Context, query NodeAttributesQuery) (NodeGetAttributesResult, error) {
+	req_ := &nodeWithCtxGetAttributesRequest{
+		Query: query,
+	}
+	resp_ := &nodeWithCtxGetAttributesResponse{}
+	err_ := ((*_bindings.ChannelProxy)(p)).Call(NodeGetAttributesOrdinal, req_, resp_)
+	return resp_.Result, err_
+}
+
+// Updates information about the node.
+// `flags` may be any of `NODE_ATTRIBUTE_FLAG_*`.
+//
+// This method requires following rights: `OPEN_RIGHT_WRITABLE`, otherwise returns
+// `ZX_ERR_BAD_HANDLE`.
+func (p *NodeWithCtxInterface) SetAttr(ctx_ _bindings.Context, flags uint32, attributes NodeAttributes) (int32, error) {
+	req_ := &nodeWithCtxSetAttrRequest{
+		Flags:      flags,
+		Attributes: attributes,
+	}
+	resp_ := &nodeWithCtxSetAttrResponse{}
+	err_ := ((*_bindings.ChannelProxy)(p)).Call(NodeSetAttrOrdinal, req_, resp_)
+	return resp_.S, err_
+}
+
+// Updates information about the node.
+//
+// + `attributes` the presence of a table field in `attributes` indicates
+// the intent to update the corresponding attribute.
+//
+// This method requires the [`Rights.UPDATE_ATTRIBUTES`] right.
+func (p *NodeWithCtxInterface) UpdateAttributes(ctx_ _bindings.Context, attributes NodeAttributes2) (NodeUpdateAttributesResult, error) {
+	req_ := &nodeWithCtxUpdateAttributesRequest{
+		Attributes: attributes,
+	}
+	resp_ := &nodeWithCtxUpdateAttributesResponse{}
+	err_ := ((*_bindings.ChannelProxy)(p)).Call(NodeUpdateAttributesOrdinal, req_, resp_)
+	return resp_.Result, err_
+}
+
+// Acquires the `Directory.Open` rights and flags used to access this file.
+//
+// This method does not require any rights.
+// This method has the same functionality as GetFlags for File and is
+// meant as an in-progress replacement.
+func (p *NodeWithCtxInterface) NodeGetFlags(ctx_ _bindings.Context) (int32, uint32, error) {
+	var req_ _bindings.Message
+	resp_ := &nodeWithCtxNodeGetFlagsResponse{}
+	err_ := ((*_bindings.ChannelProxy)(p)).Call(NodeNodeGetFlagsOrdinal, req_, resp_)
+	return resp_.S, resp_.Flags, err_
+}
+
+// Changes the `Directory.Open` flags used to access the file.
+// Supported flags which can be turned on / off:
+// - `OPEN_FLAG_APPEND`
+//
+// This method does not require any rights.
+// This method has the same functionality as SetFlags for File and is
+// meant as an in-progress replacement.
+func (p *NodeWithCtxInterface) NodeSetFlags(ctx_ _bindings.Context, flags uint32) (int32, error) {
+	req_ := &nodeWithCtxNodeSetFlagsRequest{
+		Flags: flags,
+	}
+	resp_ := &nodeWithCtxNodeSetFlagsResponse{}
+	err_ := ((*_bindings.ChannelProxy)(p)).Call(NodeNodeSetFlagsOrdinal, req_, resp_)
+	return resp_.S, err_
+}
+
+// Node defines the minimal interface for entities which can be accessed in a filesystem.
+type NodeWithCtx interface {
+	// This message should never be sent or received.
+	//
+	// This declaration exists to let keep the Rust bindings compiling as we add and remove
+	// transitional elements from the fuchsia.io protocols. Without this declaration, the
+	// users of the Rust bindings fail to compile when there aren't any transitional protocol
+	// elements.
+	IoToIo2Placeholder(ctx_ _bindings.Context) error
+	// Create another connection to the same remote object.
+	//
+	// `flags` may be any of:
+	//
+	// - `OPEN_RIGHT_*`
+	// - `OPEN_FLAG_APPEND`
+	// - `OPEN_FLAG_NO_REMOTE`
+	// - `OPEN_FLAG_DESCRIBE`
+	// - `CLONE_FLAG_SAME_RIGHTS`
+	//
+	// All other flags are ignored.
+	//
+	// The `OPEN_RIGHT_*` bits in `flags` request corresponding rights over the resulting
+	// cloned object.
+	// The cloned object must have rights less than or equal to the original object, otherwise
+	// returns `ZX_ERR_ACCESS_DENIED`.
+	// Alternatively, pass `CLONE_FLAG_SAME_RIGHTS` to inherit the rights on the source connection.
+	// It is invalid to pass any of the `OPEN_RIGHT_*` flags together with
+	// `CLONE_FLAG_SAME_RIGHTS`.
+	Clone(ctx_ _bindings.Context, flags uint32, object NodeWithCtxInterfaceRequest) error
+	// Creates another connection to the same node.
+	//
+	// + `options` options applicable to both `Open` and `Reopen`,
+	//   including negotiating protocol and restricting rights.
+	//   See [`fuchsia.io2/ConnectionOptions`].
+	// + `object_request` is the server end of a channel created for the new
+	//   connection. The caller may proceed to send messages on the
+	//   corresponding client end right away.
+	//
+	// For files, the cloned connection and the original connection have
+	// independent seek offsets.
+	Reopen(ctx_ _bindings.Context, options ConnectionOptions, objectRequest _zx.Channel) error
+	// Terminates connection with object.
+	//
+	// This method does not require any rights.
+	Close(ctx_ _bindings.Context) (int32, error)
+	// Terminates connection with object.
+	//
+	// This method does not require any rights.
+	Close2(ctx_ _bindings.Context) (NodeClose2Result, error)
+	// Returns extra information about the type of the object.
+	// If the `Describe` operation fails, the connection is closed.
+	//
+	// This method does not require any rights.
+	Describe(ctx_ _bindings.Context) (NodeInfo, error)
+	// Returns extra connection information and auxiliary handles.
+	//
+	// + `query` specifies the fields in `ConnectionInfo` that the caller is
+	//   interested in.
+	// - `info` see [`fuchsia.io2/ConnectionInfo`] for details on the fields.
+	//
+	// When all known bits in `query` are set, the return value matches
+	// the one from [`OnConnectionInfo`], as if the caller requested that event
+	// using [`ConnectionFlags.GET_CONNECTION_INFO`].
+	//
+	// If the `Describe` operation fails, the connection is closed with the
+	// associated error.
+	//
+	// This method does not require any rights.
+	Describe2(ctx_ _bindings.Context, query ConnectionInfoQuery) (ConnectionInfo, error)
+	// An event produced eagerly by a FIDL server if requested by `OPEN_FLAG_DESCRIBE`.
+	//
+	// Indicates the success or failure of the open operation, and optionally describes the
+	// object. If the status is `ZX_OK`, `info` contains descriptive information about the object
+	// (the same as would be returned by `Describe`).
+	// An event produced eagerly by the server if requested by
+	// [`ConnectionFlags.GET_CONNECTION_INFO`]. This event will be the
+	// first message from the server, and is sent exactly once.
+	//
+	// - `info` See [`fuchsia.io2/ConnectionInfo`] for details on the fields.
+	//   All members should be present.
+	//
+	// Different from [`fuchsia.io/OnOpen`], an error during open/reopen is
+	// always manifested as an epitaph.
+	// Synchronizes updates to the node to the underlying media, if it exists.
+	//
+	// This method does not require any rights.
+	Sync(ctx_ _bindings.Context) (int32, error)
+	// Synchronizes updates to the node to the underlying media, if it exists.
+	//
+	// This method will return when the filesystem server has flushed the
+	// relevant updates to the underlying media, but does not guarantee the
+	// underlying media has persisted the information, nor that any information
+	// is committed to hardware. Clients may use `Sync` to ensure ordering
+	// between operations.
+	//
+	// This method does not require any rights.
+	Sync2(ctx_ _bindings.Context) (NodeSync2Result, error)
+	// Acquires information about the node.
+	//
+	// This method does not require any rights.
+	GetAttr(ctx_ _bindings.Context) (int32, NodeAttributes, error)
+	// Acquires information about the node.
+	//
+	// The attributes of a node should be stable, independent of the
+	// specific protocol used to access it.
+	//
+	// + `query` a bit-mask specifying which attributes to fetch. The server
+	//   should not return more than necessary.
+	// - `attributes` the returned attributes.
+	//
+	// This method requires the [`Rights.GET_ATTRIBUTES`] right.
+	GetAttributes(ctx_ _bindings.Context, query NodeAttributesQuery) (NodeGetAttributesResult, error)
+	// Updates information about the node.
+	// `flags` may be any of `NODE_ATTRIBUTE_FLAG_*`.
+	//
+	// This method requires following rights: `OPEN_RIGHT_WRITABLE`, otherwise returns
+	// `ZX_ERR_BAD_HANDLE`.
+	SetAttr(ctx_ _bindings.Context, flags uint32, attributes NodeAttributes) (int32, error)
+	// Updates information about the node.
+	//
+	// + `attributes` the presence of a table field in `attributes` indicates
+	// the intent to update the corresponding attribute.
+	//
+	// This method requires the [`Rights.UPDATE_ATTRIBUTES`] right.
+	UpdateAttributes(ctx_ _bindings.Context, attributes NodeAttributes2) (NodeUpdateAttributesResult, error)
+	// Acquires the `Directory.Open` rights and flags used to access this file.
+	//
+	// This method does not require any rights.
+	// This method has the same functionality as GetFlags for File and is
+	// meant as an in-progress replacement.
+	NodeGetFlags(ctx_ _bindings.Context) (int32, uint32, error)
+	// Changes the `Directory.Open` flags used to access the file.
+	// Supported flags which can be turned on / off:
+	// - `OPEN_FLAG_APPEND`
+	//
+	// This method does not require any rights.
+	// This method has the same functionality as SetFlags for File and is
+	// meant as an in-progress replacement.
+	NodeSetFlags(ctx_ _bindings.Context, flags uint32) (int32, error)
+}
+
+type NodeWithCtxTransitionalBase struct{}
+
+func (_ *NodeWithCtxTransitionalBase) IoToIo2Placeholder(ctx_ _bindings.Context) error {
+	panic("Not Implemented")
+}
+func (_ *NodeWithCtxTransitionalBase) Reopen(ctx_ _bindings.Context, options ConnectionOptions, objectRequest _zx.Channel) error {
+	panic("Not Implemented")
+}
+func (_ *NodeWithCtxTransitionalBase) Describe2(ctx_ _bindings.Context, query ConnectionInfoQuery) (ConnectionInfo, error) {
+	panic("Not Implemented")
+}
+func (_ *NodeWithCtxTransitionalBase) Sync2(ctx_ _bindings.Context) (NodeSync2Result, error) {
+	panic("Not Implemented")
+}
+func (_ *NodeWithCtxTransitionalBase) GetAttributes(ctx_ _bindings.Context, query NodeAttributesQuery) (NodeGetAttributesResult, error) {
+	panic("Not Implemented")
+}
+func (_ *NodeWithCtxTransitionalBase) UpdateAttributes(ctx_ _bindings.Context, attributes NodeAttributes2) (NodeUpdateAttributesResult, error) {
+	panic("Not Implemented")
+}
+func (_ *NodeWithCtxTransitionalBase) NodeGetFlags(ctx_ _bindings.Context) (int32, uint32, error) {
+	panic("Not Implemented")
+}
+func (_ *NodeWithCtxTransitionalBase) NodeSetFlags(ctx_ _bindings.Context, flags uint32) (int32, error) {
+	panic("Not Implemented")
+}
+
+type NodeWithCtxInterfaceRequest _bindings.InterfaceRequest
+
+func NewNodeWithCtxInterfaceRequest() (NodeWithCtxInterfaceRequest, *NodeWithCtxInterface, error) {
+	req, cli, err := _bindings.NewInterfaceRequest()
+	return NodeWithCtxInterfaceRequest(req), (*NodeWithCtxInterface)(cli), err
+}
+
+type NodeWithCtxStub struct {
+	Impl NodeWithCtx
+}
+
+func (s_ *NodeWithCtxStub) Dispatch(args_ _bindings.DispatchArgs) (_bindings.Message, bool, error) {
+	switch args_.Ordinal {
+	case NodeIoToIo2PlaceholderOrdinal:
+		err_ := s_.Impl.IoToIo2Placeholder(args_.Ctx)
+		return nil, false, err_
+	case NodeCloneOrdinal:
+		in_ := nodeWithCtxCloneRequest{}
+		marshalerCtx, ok := _bindings.GetMarshalerContext(args_.Ctx)
+		if !ok {
+			return nil, false, _bindings.ErrMissingMarshalerContext
+		}
+		if _, _, err_ := _bindings.UnmarshalWithContext(marshalerCtx, args_.Bytes, args_.HandleInfos, &in_); err_ != nil {
+			return nil, false, err_
+		}
+		err_ := s_.Impl.Clone(args_.Ctx, in_.Flags, in_.Object)
+		return nil, false, err_
+	case NodeReopenOrdinal:
+		in_ := nodeWithCtxReopenRequest{}
+		marshalerCtx, ok := _bindings.GetMarshalerContext(args_.Ctx)
+		if !ok {
+			return nil, false, _bindings.ErrMissingMarshalerContext
+		}
+		if _, _, err_ := _bindings.UnmarshalWithContext(marshalerCtx, args_.Bytes, args_.HandleInfos, &in_); err_ != nil {
+			return nil, false, err_
+		}
+		err_ := s_.Impl.Reopen(args_.Ctx, in_.Options, in_.ObjectRequest)
+		return nil, false, err_
+	case NodeCloseOrdinal:
+		s, err_ := s_.Impl.Close(args_.Ctx)
+		out_ := nodeWithCtxCloseResponse{}
+		out_.S = s
+		return &out_, true, err_
+	case NodeClose2Ordinal:
+		result, err_ := s_.Impl.Close2(args_.Ctx)
+		out_ := nodeWithCtxClose2Response{}
+		out_.Result = result
+		return &out_, true, err_
+	case NodeDescribeOrdinal:
+		info, err_ := s_.Impl.Describe(args_.Ctx)
+		out_ := nodeWithCtxDescribeResponse{}
+		out_.Info = info
+		return &out_, true, err_
+	case NodeDescribe2Ordinal:
+		in_ := nodeWithCtxDescribe2Request{}
+		marshalerCtx, ok := _bindings.GetMarshalerContext(args_.Ctx)
+		if !ok {
+			return nil, false, _bindings.ErrMissingMarshalerContext
+		}
+		if _, _, err_ := _bindings.UnmarshalWithContext(marshalerCtx, args_.Bytes, args_.HandleInfos, &in_); err_ != nil {
+			return nil, false, err_
+		}
+		info, err_ := s_.Impl.Describe2(args_.Ctx, in_.Query)
+		out_ := nodeWithCtxDescribe2Response{}
+		out_.Info = info
+		return &out_, true, err_
+	case NodeSyncOrdinal:
+		s, err_ := s_.Impl.Sync(args_.Ctx)
+		out_ := nodeWithCtxSyncResponse{}
+		out_.S = s
+		return &out_, true, err_
+	case NodeSync2Ordinal:
+		result, err_ := s_.Impl.Sync2(args_.Ctx)
+		out_ := nodeWithCtxSync2Response{}
+		out_.Result = result
+		return &out_, true, err_
+	case NodeGetAttrOrdinal:
+		s, attributes, err_ := s_.Impl.GetAttr(args_.Ctx)
+		out_ := nodeWithCtxGetAttrResponse{}
+		out_.S = s
+		out_.Attributes = attributes
+		return &out_, true, err_
+	case NodeGetAttributesOrdinal:
+		in_ := nodeWithCtxGetAttributesRequest{}
+		marshalerCtx, ok := _bindings.GetMarshalerContext(args_.Ctx)
+		if !ok {
+			return nil, false, _bindings.ErrMissingMarshalerContext
+		}
+		if _, _, err_ := _bindings.UnmarshalWithContext(marshalerCtx, args_.Bytes, args_.HandleInfos, &in_); err_ != nil {
+			return nil, false, err_
+		}
+		result, err_ := s_.Impl.GetAttributes(args_.Ctx, in_.Query)
+		out_ := nodeWithCtxGetAttributesResponse{}
+		out_.Result = result
+		return &out_, true, err_
+	case NodeSetAttrOrdinal:
+		in_ := nodeWithCtxSetAttrRequest{}
+		marshalerCtx, ok := _bindings.GetMarshalerContext(args_.Ctx)
+		if !ok {
+			return nil, false, _bindings.ErrMissingMarshalerContext
+		}
+		if _, _, err_ := _bindings.UnmarshalWithContext(marshalerCtx, args_.Bytes, args_.HandleInfos, &in_); err_ != nil {
+			return nil, false, err_
+		}
+		s, err_ := s_.Impl.SetAttr(args_.Ctx, in_.Flags, in_.Attributes)
+		out_ := nodeWithCtxSetAttrResponse{}
+		out_.S = s
+		return &out_, true, err_
+	case NodeUpdateAttributesOrdinal:
+		in_ := nodeWithCtxUpdateAttributesRequest{}
+		marshalerCtx, ok := _bindings.GetMarshalerContext(args_.Ctx)
+		if !ok {
+			return nil, false, _bindings.ErrMissingMarshalerContext
+		}
+		if _, _, err_ := _bindings.UnmarshalWithContext(marshalerCtx, args_.Bytes, args_.HandleInfos, &in_); err_ != nil {
+			return nil, false, err_
+		}
+		result, err_ := s_.Impl.UpdateAttributes(args_.Ctx, in_.Attributes)
+		out_ := nodeWithCtxUpdateAttributesResponse{}
+		out_.Result = result
+		return &out_, true, err_
+	case NodeNodeGetFlagsOrdinal:
+		s, flags, err_ := s_.Impl.NodeGetFlags(args_.Ctx)
+		out_ := nodeWithCtxNodeGetFlagsResponse{}
+		out_.S = s
+		out_.Flags = flags
+		return &out_, true, err_
+	case NodeNodeSetFlagsOrdinal:
+		in_ := nodeWithCtxNodeSetFlagsRequest{}
+		marshalerCtx, ok := _bindings.GetMarshalerContext(args_.Ctx)
+		if !ok {
+			return nil, false, _bindings.ErrMissingMarshalerContext
+		}
+		if _, _, err_ := _bindings.UnmarshalWithContext(marshalerCtx, args_.Bytes, args_.HandleInfos, &in_); err_ != nil {
+			return nil, false, err_
+		}
+		s, err_ := s_.Impl.NodeSetFlags(args_.Ctx, in_.Flags)
+		out_ := nodeWithCtxNodeSetFlagsResponse{}
+		out_.S = s
+		return &out_, true, err_
+	}
+	return nil, false, _bindings.ErrUnknownOrdinal
+}
+
+type NodeEventProxy _bindings.ChannelProxy
+
+func (p *NodeEventProxy) OnOpen(s int32, info *NodeInfo) error {
+	event_ := &nodeWithCtxOnOpenResponse{
+		S:    s,
+		Info: info,
+	}
+	return ((*_bindings.ChannelProxy)(p)).Send(NodeOnOpenOrdinal, event_)
+}
+func (p *NodeEventProxy) OnConnectionInfo(info ConnectionInfo) error {
+	event_ := &nodeWithCtxOnConnectionInfoResponse{
+		Info: info,
+	}
+	return ((*_bindings.ChannelProxy)(p)).Send(NodeOnConnectionInfoOrdinal, event_)
 }

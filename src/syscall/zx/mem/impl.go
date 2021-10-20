@@ -14,10 +14,9 @@ import (
 // A buffer for data whose size is not necessarily a multiple of the page
 // size.
 //
-// VMO objects have a physical size that is always a multiple of the page
-// size. As such, VMO alone cannot serve as a buffer for arbitrarly sized
-// data. `fuchsia.mem.Buffer` is a standard struct that aggregate the VMO
-// and its size.
+// DEPRECATED: This type is superfluous and deprecated. Instead of using this type,
+// use a zx.handle:VMO object and store the size of the contents in the ZX_PROP_VMO_CONTENT_SIZE
+// property.
 type Buffer struct {
 	_ struct{} `fidl:"s" fidl_size_v1:"16" fidl_alignment_v1:"8" fidl_size_v2:"16" fidl_alignment_v2:"8"`
 	// The vmo that contains the buffer.
