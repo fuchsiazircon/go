@@ -5,6 +5,7 @@
 package fidl_test
 
 import (
+	"bytes"
 	"fmt"
 	"reflect"
 	"strings"
@@ -15,26 +16,6 @@ import (
 )
 
 var testCtx fidl.MarshalerContext
-
-func TestMarshalMessageHeader(t *testing.T) {
-	data := []byte{
-		0x12, 0x34, 0x56, 0x78, // txid
-		0xAB, 0xCD, 0xEF, // flags
-		0x01,                                           // magic number
-		0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF, // method ordinal
-	}
-	var header fidl.MessageHeader
-	hnb, _, err := fidl.UnmarshalWithContext(fidl.NewCtx(), data, nil, &header)
-	if err != nil {
-		t.Fatalf("unmarshal failed: %s", err)
-	}
-	if hnb != 16 {
-		t.Fatalf("expected 16 bytes read, was %d", hnb)
-	}
-	if header.Magic != 0x01 {
-		t.Fatalf("expected header txid of 0x01, was %x", header.Magic)
-	}
-}
 
 // TODO(https://fxbug.dev/7832): do we purposefully provide buffers too big in
 // conformance tests to ensure the returned size is properly calculated? If
@@ -60,69 +41,6 @@ func TestCheckUnmarshalReadSize(t *testing.T) {
 			t.Fatalf("expected 8 bytes read, was %d", hnb)
 		}
 	}
-}
-
-// TODO(https://fxbug.dev/7832): We are lacking in negative tests in the conformance suite.
-func TestEnvelopeByteCountTooLarge(t *testing.T) {
-	input := []byte{
-		0x21, 0xEB, 0x7E, 0x76, 0x00, 0x00, 0x00, 0x00, // ordinal + padding
-		0xa0, 0xaa, 0xaa, 0xaa, 0x00, 0x00, 0x00, 0x00, // byte + handle count
-		0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff, // envelope present
-		0xef, 0xbe, 0xad, 0xde, 0x11, 0xba, 0x5e, 0xba, // data
-	}
-
-	var message bindingstest.XUnion1Struct
-	_, _, err := fidl.UnmarshalWithContext(fidl.NewCtx(), input, nil, &message)
-	want := fidl.ErrPayloadTooSmall
-	switch err := err.(type) {
-	case fidl.ValidationError:
-		if err.Code() == want {
-			return
-		}
-	}
-	t.Fatalf("got fidl.UnmarshalWithContext(fidl.NewCtx(), ...) = (_, _, %v), want %s", err, want)
-}
-
-// TODO(https://fxbug.dev/7832): We are lacking in negative tests in the conformance suite.
-func TestEnvelopeHandleCountTooLarge(t *testing.T) {
-	input := []byte{
-		0x21, 0xEB, 0x7E, 0x76, 0x00, 0x00, 0x00, 0x00, // ordinal + padding
-		0x08, 0x00, 0x00, 0x00, 0xaa, 0xaa, 0xaa, 0xaa, // byte + invalid handle count
-		0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff, // envelope present
-		0xef, 0xbe, 0xad, 0xde, 0x11, 0xba, 0x5e, 0xba, // data
-	}
-
-	var message bindingstest.XUnion1Struct
-	_, _, err := fidl.UnmarshalWithContext(fidl.NewCtx(), input, nil, &message)
-	want := fidl.ErrTooManyHandles
-	switch err := err.(type) {
-	case fidl.ValidationError:
-		if err.Code() == want {
-			return
-		}
-	}
-	t.Fatalf("got fidl.UnmarshalWithContext(fidl.NewCtx(), ...) = (_, _, %v), want %s", err, want)
-}
-
-// TODO(https://fxbug.dev/7832): We are lacking in negative tests in the conformance suite.
-func TestEnvelopeInvalidPresence(t *testing.T) {
-	input := []byte{
-		0x21, 0xEB, 0x7E, 0x76, 0x00, 0x00, 0x00, 0x00, // ordinal + padding
-		0x08, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, // byte + handle count
-		0xaa, 0xaa, 0xaa, 0xaa, 0xaa, 0xaa, 0xaa, 0xaa, // invalid envelope presence
-		0xef, 0xbe, 0xad, 0xde, 0x11, 0xba, 0x5e, 0xba, // data
-	}
-
-	var message bindingstest.XUnion1Struct
-	_, _, err := fidl.UnmarshalWithContext(fidl.NewCtx(), input, nil, &message)
-	want := fidl.ErrBadRefEncoding
-	switch err := err.(type) {
-	case fidl.ValidationError:
-		if err.Code() == want {
-			return
-		}
-	}
-	t.Fatalf("got fidl.UnmarshalWithContext(fidl.NewCtx(), ...) = (_, _, %v), want %s", err, want)
 }
 
 type example struct {
@@ -302,41 +220,6 @@ var baseErrorCasesUnmarshal = []errorCaseUnmarshal{
 	{"thirteen-bytes-array-TestStruct2", &bindingstest.TestStruct2{}, make([]byte, 13), fidl.ErrPayloadTooSmall},
 	{"empty-struct-non-zero", &bindingstest.EmptyStruct{}, emptyStructWithOneInsteadOfZero, fidl.ErrInvalidEmptyStruct},
 }
-
-// TODO(https://fxbug.dev/7832): We are lacking in negative tests in the conformance suite.
-var allErrorCasesUnmarshal = append(baseErrorCasesUnmarshal, []errorCaseUnmarshal{
-	{"string-wrong-ptr-no-alloc", &bindingstest.TestStringWithBound{}, []byte{
-		3, 0, 0, 0, 0, 0, 0, 0, // length
-		0, 0, 0, 0, 0, 0, 0, 0, // ptr (no alloc)
-		// no data, unmarshal should fail before
-	}, fidl.ErrUnexpectedNullRef},
-	{"string-wrong-ptr-incorrect", &bindingstest.TestStringWithBound{}, []byte{
-		3, 0, 0, 0, 0, 0, 0, 0, // length
-		0, 0, 0, 0, 0, 0, 0, 1, // ptr (no alloc)
-		// no data, unmarshal should fail before
-	}, fidl.ErrBadRefEncoding},
-	{"string-too-long", &bindingstest.TestStringWithBound{}, []byte{
-		9, 0, 0, 0, 0, 0, 0, 0, // length (too long)
-		0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff, // ptr
-		// no data, unmarshal should fail before
-	}, fidl.ErrStringTooLong},
-	{"string-has-truncated-data", &bindingstest.TestStringWithBound{}, []byte{
-		8, 0, 0, 0, 0, 0, 0, 0, // length
-		0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff, // ptr
-		0x41, 0x72, 0x67, 0x68, 0x68, 0x68, 0x68, // only 7 bytes
-	}, fidl.ErrPayloadTooSmall},
-
-	{"opt-string-wrong-ptr-incorrect", &bindingstest.TestOptStringWithBound{}, []byte{
-		3, 0, 0, 0, 0, 0, 0, 0, // length
-		0, 0, 0, 0, 0, 0, 0, 1, // ptr (no alloc)
-		// no data, unmarshal should fail before
-	}, fidl.ErrBadRefEncoding},
-	{"opt-string-too-long", &bindingstest.TestOptStringWithBound{}, []byte{
-		9, 0, 0, 0, 0, 0, 0, 0, // length (too long)
-		0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff, // ptr
-		// no data, unmarshal should fail before
-	}, fidl.ErrStringTooLong},
-}...)
 
 var emptyStructWithOneInsteadOfZero = []byte{
 	1,                   // empty struct with invalid value of 1 (instead of zero)
@@ -581,66 +464,6 @@ func TestFailureNullableTable(t *testing.T) {
 	}
 }
 
-// TODO(https://fxbug.dev/7832): We are lacking in negative tests in the conformance suite.
-func TestFailuresMarshal(t *testing.T) {
-	v1 := []int64{1, 2, 3}
-	cases := []struct {
-		name      string
-		input     fidl.Message
-		errorCode fidl.ErrorCode
-	}{
-		{"string3-string-too-long", &bindingstest.TestString3{
-			A: [2]string{
-				"too long!", // limit is 4, provided is longer(tm)
-				"g",
-			},
-			B: [2]*string{nil, nil},
-		}, fidl.ErrStringTooLong},
-		{"vector1-C-vector-too-long", &bindingstest.TestVector1{
-			A: []int8{1, 2, 3, 4},
-			B: nil,
-			C: []int32{99, 100, 101}, // limit is 2, provided is 3
-			D: nil,
-		}, fidl.ErrVectorTooLong},
-		{"vector1-D-vector-too-long", &bindingstest.TestVector1{
-			A: []int8{1, 2, 3, 4},
-			B: nil,
-			C: []int32{99},
-			D: &v1, // limit is 2, provided is 3
-		}, fidl.ErrVectorTooLong},
-	}
-	for _, ex := range cases {
-		t.Run(ex.name, func(t *testing.T) {
-			var respb [zx.ChannelMaxMessageBytes]byte
-			var resphd [zx.ChannelMaxMessageHandles]zx.HandleDisposition
-			_, _, err := fidl.MarshalWithContext(testCtx, ex.input, respb[:], resphd[:])
-			switch err := err.(type) {
-			case fidl.ValidationError:
-				if err.Code() == ex.errorCode {
-					return
-				}
-			}
-			t.Fatalf("got fidl.MarshalWithContext(...) = (_, _, %v), want %s", ex.errorCode, err)
-		})
-	}
-}
-
-// TODO(https://fxbug.dev/7832): We are lacking in negative tests in the conformance suite.
-func TestFailuresUnmarshalNoHandles(t *testing.T) {
-	for _, ex := range allErrorCasesUnmarshal {
-		t.Run(ex.name, func(t *testing.T) {
-			_, _, err := fidl.UnmarshalWithContext(fidl.NewCtx(), ex.input, nil, ex.message)
-			switch err := err.(type) {
-			case fidl.ValidationError:
-				if err.Code() == ex.errorCode {
-					return
-				}
-			}
-			t.Fatalf("got fidl.UnmarshalWithContext(fidl.NewCtx(), ...) = (_, _, %v), want %s", ex.errorCode, err)
-		})
-	}
-}
-
 // TODO(https://fxbug.dev/62647): Move to GIDL once we support protocol handles.
 func TestConformanceClientEnd(t *testing.T) {
 	successCase{
@@ -691,46 +514,172 @@ func TestConformanceServerEnd(t *testing.T) {
 	}.check(t)
 }
 
-func TestRecursiveVectors(t *testing.T) {
-	successCase{
-		name:    "recursive-vector-struct",
-		context: testCtx,
-		input: &bindingstest.TestRecursiveVectorStruct{
-			V: []*bindingstest.TestRecursiveVectorStruct{
-				{
-					V: []*bindingstest.TestRecursiveVectorStruct{},
-				},
+func TestBitsApi(t *testing.T) {
+	raw := uint32(0b110101)
+
+	unknownStrict := bindingstest.StrictBits(raw)
+	if !unknownStrict.HasUnknownBits() {
+		t.Error("unknown bits returned false for HasUnknownBits")
+	}
+	if unknownStrict.GetUnknownBits() != 0b110100 {
+		t.Errorf(
+			"Got wrong unknown bits: expected %b, was %b", 0b110100, unknownStrict.GetUnknownBits())
+	}
+	if unknownStrict.InvertBits() != 0b10 {
+		t.Errorf(
+			"Got wrong InvertBits: expected %b, got %b", 0b10, unknownStrict.InvertBits())
+	}
+	if unknownStrict.InvertBits().InvertBits() != 0b1 {
+		t.Errorf(
+			"Got wrong double InvertBits: expected %b, got %b", 0b1, unknownStrict.InvertBits().InvertBits())
+	}
+	if !unknownStrict.HasBits(0b1) {
+		t.Errorf("Failed to match on known bits for HasBits")
+	}
+	if !unknownStrict.HasBits(0b110000) {
+		t.Errorf("Failed to match on unknown bits for HasBits")
+	}
+	if unknownStrict.HasBits(0b10) {
+		t.Errorf("Matched on known bits for HasBits when it should not")
+	}
+	if unknownStrict.HasBits(0b1000) {
+		t.Errorf("Matched on unknown bits for HasBits when it should not")
+	}
+	if unknownStrict.ClearBits(0b1) != bindingstest.StrictBits(0b110100) {
+		t.Errorf("Failed to clear known bits for ClearBits")
+	}
+	if unknownStrict.ClearBits(0b10000) != bindingstest.StrictBits(0b100101) {
+		t.Errorf("Failed to clear unknown bits for ClearBits")
+	}
+	if unknownStrict != unknownStrict.ClearBits(0b10) {
+		t.Errorf("Cleared known bits when it should not")
+	}
+	if unknownStrict != unknownStrict.ClearBits(0b1000) {
+		t.Errorf("Cleared unknown bits when it should not")
+	}
+
+	knownStrict := unknownStrict & bindingstest.StrictBits_Mask
+	if knownStrict != bindingstest.StrictBitsOne {
+		t.Errorf("Expected masked value: %b, got %b", bindingstest.StrictBitsOne, knownStrict)
+	}
+
+	unknownFlexible := bindingstest.FlexibleBits(raw)
+	if !unknownFlexible.HasUnknownBits() {
+		t.Error("unknown bits returned false for HasUnknownBits")
+	}
+	if unknownFlexible.GetUnknownBits() != 0b110100 {
+		t.Errorf(
+			"Got wrong unknown bits: expected %b, was %b", 0b110100, unknownFlexible.GetUnknownBits())
+	}
+	if unknownFlexible.InvertBits() != 0b10 {
+		t.Errorf(
+			"Got wrong InvertBits: expected %b, got %b", 0b10, unknownFlexible.InvertBits())
+	}
+	if unknownFlexible.InvertBits().InvertBits() != 0b1 {
+		t.Errorf(
+			"Got wrong double InvertBits: expected %b, got %b", 0b1, unknownFlexible.InvertBits().InvertBits())
+	}
+	if !unknownFlexible.HasBits(0b1) {
+		t.Errorf("Failed to match on known bits for HasBits")
+	}
+	if !unknownFlexible.HasBits(0b110000) {
+		t.Errorf("Failed to match on unknown bits for HasBits")
+	}
+	if unknownFlexible.HasBits(0b10) {
+		t.Errorf("Matched on known bits for HasBits when it should not")
+	}
+	if unknownFlexible.HasBits(0b1000) {
+		t.Errorf("Matched on unknown bits for HasBits when it should not")
+	}
+	if unknownFlexible.ClearBits(0b1) != bindingstest.FlexibleBits(0b110100) {
+		t.Errorf("Failed to clear known bits for ClearBits")
+	}
+	if unknownFlexible.ClearBits(0b10000) != bindingstest.FlexibleBits(0b100101) {
+		t.Errorf("Failed to clear unknown bits for ClearBits")
+	}
+	if unknownFlexible != unknownFlexible.ClearBits(0b10) {
+		t.Errorf("Cleared known bits when it should not")
+	}
+	if unknownFlexible != unknownFlexible.ClearBits(0b1000) {
+		t.Errorf("Cleared unknown bits when it should not")
+	}
+
+	knownFlexible := unknownFlexible & bindingstest.FlexibleBits_Mask
+	if knownFlexible != bindingstest.FlexibleBitsOne {
+		t.Errorf("Expected masked value: %b, got %b", bindingstest.FlexibleBitsOne, knownFlexible)
+	}
+}
+
+func TestUnionApi(t *testing.T) {
+	union := bindingstest.XUnion1{
+		I_xUnion1Tag: 4,
+		I_unknownData: fidl.UnknownData{
+			Bytes: []byte{51},
+		},
+	}
+	if union.Which() != bindingstest.XUnion1_unknownData {
+		t.Errorf("Expected unknown union to have unknown tag")
+	}
+
+	data := union.GetUnknownData()
+	if want := []byte{51}; !bytes.Equal(data.Bytes, want) {
+		t.Errorf("Expected unknown data to be %s, got: %s", want, data.Bytes)
+	}
+	if len(data.Handles) != 0 {
+		t.Errorf("Expected empty unknown handles, got %d", data.Handles)
+	}
+
+	union.SetD(1.0)
+	if union != bindingstest.XUnion1WithD(1.0) {
+		t.Errorf("Expected modified-in-place union modified from unknown variant and constructed union to be equal")
+	}
+
+	union.SetA([3]int8{0, 1, 2})
+	if union != bindingstest.XUnion1WithA([3]int8{0, 1, 2}) {
+		t.Errorf("Expected modified-in-place union modified from known variant and constructed union to be equal")
+	}
+}
+
+func TestTableApi(t *testing.T) {
+	var emptyTable bindingstest.SimpleTable
+	if emptyTable.HasUnknownData() {
+		t.Errorf("Expected new table to have empty unknown data")
+	}
+
+	table := bindingstest.SimpleTable{
+		I_unknownData: map[uint64]fidl.UnknownData{
+			3: {
+				Bytes: []byte{51},
 			},
 		},
-		bytes: []byte{
-			0x01, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00,
-			0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff,
-			0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff,
-			0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00,
-			0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff,
-		},
-	}.check(t)
+	}
 
-	a := bindingstest.TestRecursiveVectorUnionWithA(1.0)
-	b := bindingstest.TestRecursiveVectorUnionWithB([]*bindingstest.TestRecursiveVectorUnion{
-		&a,
-	})
-	successCase{
-		name:    "recursive-vector-union",
-		context: testCtx,
-		input: &bindingstest.TestRecursiveUnionStruct{
-			U: &b,
-		},
-		bytes: []byte{
-			0x02, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00,
-			0x30, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00,
-			0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff,
-			0x01, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00,
-			0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff,
-			0x01, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00,
-			0x08, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00,
-			0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff,
-			0x00, 0x00, 0x80, 0x3f, 0x00, 0x00, 0x00, 0x00,
-		},
-	}.check(t)
+	table.SetX(5)
+	if !table.HasX() {
+		t.Errorf("Expected X to be set")
+	}
+	if table.GetX() != 5 {
+		t.Errorf("Expected X value 5, got: %d", table.GetX())
+	}
+	if table.HasY() {
+		t.Errorf("Expected Y to be unset")
+	}
+	y := table.GetYWithDefault(13)
+	if y != 13 {
+		t.Errorf("Expected default Y value 13, got: %d", y)
+	}
+	if !table.HasUnknownData() {
+		t.Errorf("Expected table to have unknown data")
+	}
+	unknownData := table.GetUnknownData()
+	data, ok := unknownData[3]
+	if !ok {
+		t.Errorf("Expected table to have unknown ordinal 3")
+	}
+	if want := []byte{51}; !bytes.Equal(data.Bytes, want) {
+		t.Errorf("Expected unknown data to be %s, got: %s", want, data.Bytes)
+	}
+	if len(data.Handles) != 0 {
+		t.Errorf("Expected empty unknown handles")
+	}
 }
