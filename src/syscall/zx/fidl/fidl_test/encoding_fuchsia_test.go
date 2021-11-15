@@ -17,26 +17,6 @@ import (
 
 var testCtx fidl.MarshalerContext
 
-func TestMarshalMessageHeader(t *testing.T) {
-	data := []byte{
-		0x12, 0x34, 0x56, 0x78, // txid
-		0xAB, 0xCD, 0xEF, // flags
-		0x01,                                           // magic number
-		0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF, // method ordinal
-	}
-	var header fidl.MessageHeader
-	hnb, _, err := fidl.UnmarshalWithContext(fidl.NewCtx(), data, nil, &header)
-	if err != nil {
-		t.Fatalf("unmarshal failed: %s", err)
-	}
-	if hnb != 16 {
-		t.Fatalf("expected 16 bytes read, was %d", hnb)
-	}
-	if header.Magic != 0x01 {
-		t.Fatalf("expected header txid of 0x01, was %x", header.Magic)
-	}
-}
-
 // TODO(https://fxbug.dev/7832): do we purposefully provide buffers too big in
 // conformance tests to ensure the returned size is properly calculated? If
 // not, we should keep this sort of testing, or augment the conformance tests.
@@ -61,69 +41,6 @@ func TestCheckUnmarshalReadSize(t *testing.T) {
 			t.Fatalf("expected 8 bytes read, was %d", hnb)
 		}
 	}
-}
-
-// TODO(https://fxbug.dev/7832): We are lacking in negative tests in the conformance suite.
-func TestEnvelopeByteCountTooLarge(t *testing.T) {
-	input := []byte{
-		0x21, 0xEB, 0x7E, 0x76, 0x00, 0x00, 0x00, 0x00, // ordinal + padding
-		0xa0, 0xaa, 0xaa, 0xaa, 0x00, 0x00, 0x00, 0x00, // byte + handle count
-		0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff, // envelope present
-		0xef, 0xbe, 0xad, 0xde, 0x11, 0xba, 0x5e, 0xba, // data
-	}
-
-	var message bindingstest.XUnion1Struct
-	_, _, err := fidl.UnmarshalWithContext(fidl.NewCtx(), input, nil, &message)
-	want := fidl.ErrPayloadTooSmall
-	switch err := err.(type) {
-	case fidl.ValidationError:
-		if err.Code() == want {
-			return
-		}
-	}
-	t.Fatalf("got fidl.UnmarshalWithContext(fidl.NewCtx(), ...) = (_, _, %v), want %s", err, want)
-}
-
-// TODO(https://fxbug.dev/7832): We are lacking in negative tests in the conformance suite.
-func TestEnvelopeHandleCountTooLarge(t *testing.T) {
-	input := []byte{
-		0x21, 0xEB, 0x7E, 0x76, 0x00, 0x00, 0x00, 0x00, // ordinal + padding
-		0x08, 0x00, 0x00, 0x00, 0xaa, 0xaa, 0xaa, 0xaa, // byte + invalid handle count
-		0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff, // envelope present
-		0xef, 0xbe, 0xad, 0xde, 0x11, 0xba, 0x5e, 0xba, // data
-	}
-
-	var message bindingstest.XUnion1Struct
-	_, _, err := fidl.UnmarshalWithContext(fidl.NewCtx(), input, nil, &message)
-	want := fidl.ErrTooManyHandles
-	switch err := err.(type) {
-	case fidl.ValidationError:
-		if err.Code() == want {
-			return
-		}
-	}
-	t.Fatalf("got fidl.UnmarshalWithContext(fidl.NewCtx(), ...) = (_, _, %v), want %s", err, want)
-}
-
-// TODO(https://fxbug.dev/7832): We are lacking in negative tests in the conformance suite.
-func TestEnvelopeInvalidPresence(t *testing.T) {
-	input := []byte{
-		0x21, 0xEB, 0x7E, 0x76, 0x00, 0x00, 0x00, 0x00, // ordinal + padding
-		0x08, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, // byte + handle count
-		0xaa, 0xaa, 0xaa, 0xaa, 0xaa, 0xaa, 0xaa, 0xaa, // invalid envelope presence
-		0xef, 0xbe, 0xad, 0xde, 0x11, 0xba, 0x5e, 0xba, // data
-	}
-
-	var message bindingstest.XUnion1Struct
-	_, _, err := fidl.UnmarshalWithContext(fidl.NewCtx(), input, nil, &message)
-	want := fidl.ErrBadRefEncoding
-	switch err := err.(type) {
-	case fidl.ValidationError:
-		if err.Code() == want {
-			return
-		}
-	}
-	t.Fatalf("got fidl.UnmarshalWithContext(fidl.NewCtx(), ...) = (_, _, %v), want %s", err, want)
 }
 
 type example struct {
@@ -583,50 +500,6 @@ func TestFailureNullableTable(t *testing.T) {
 }
 
 // TODO(https://fxbug.dev/7832): We are lacking in negative tests in the conformance suite.
-func TestFailuresMarshal(t *testing.T) {
-	v1 := []int64{1, 2, 3}
-	cases := []struct {
-		name      string
-		input     fidl.Message
-		errorCode fidl.ErrorCode
-	}{
-		{"string3-string-too-long", &bindingstest.TestString3{
-			A: [2]string{
-				"too long!", // limit is 4, provided is longer(tm)
-				"g",
-			},
-			B: [2]*string{nil, nil},
-		}, fidl.ErrStringTooLong},
-		{"vector1-C-vector-too-long", &bindingstest.TestVector1{
-			A: []int8{1, 2, 3, 4},
-			B: nil,
-			C: []int32{99, 100, 101}, // limit is 2, provided is 3
-			D: nil,
-		}, fidl.ErrVectorTooLong},
-		{"vector1-D-vector-too-long", &bindingstest.TestVector1{
-			A: []int8{1, 2, 3, 4},
-			B: nil,
-			C: []int32{99},
-			D: &v1, // limit is 2, provided is 3
-		}, fidl.ErrVectorTooLong},
-	}
-	for _, ex := range cases {
-		t.Run(ex.name, func(t *testing.T) {
-			var respb [zx.ChannelMaxMessageBytes]byte
-			var resphd [zx.ChannelMaxMessageHandles]zx.HandleDisposition
-			_, _, err := fidl.MarshalWithContext(testCtx, ex.input, respb[:], resphd[:])
-			switch err := err.(type) {
-			case fidl.ValidationError:
-				if err.Code() == ex.errorCode {
-					return
-				}
-			}
-			t.Fatalf("got fidl.MarshalWithContext(...) = (_, _, %v), want %s", ex.errorCode, err)
-		})
-	}
-}
-
-// TODO(https://fxbug.dev/7832): We are lacking in negative tests in the conformance suite.
 func TestFailuresUnmarshalNoHandles(t *testing.T) {
 	for _, ex := range allErrorCasesUnmarshal {
 		t.Run(ex.name, func(t *testing.T) {
@@ -860,48 +733,4 @@ func TestTableApi(t *testing.T) {
 	if len(data.Handles) != 0 {
 		t.Errorf("Expected empty unknown handles")
 	}
-}
-
-func TestRecursiveVectors(t *testing.T) {
-	successCase{
-		name:    "recursive-vector-struct",
-		context: testCtx,
-		input: &bindingstest.TestRecursiveVectorStruct{
-			V: []*bindingstest.TestRecursiveVectorStruct{
-				{
-					V: []*bindingstest.TestRecursiveVectorStruct{},
-				},
-			},
-		},
-		bytes: []byte{
-			0x01, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00,
-			0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff,
-			0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff,
-			0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00,
-			0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff,
-		},
-	}.check(t)
-
-	a := bindingstest.TestRecursiveVectorUnionWithA(1.0)
-	b := bindingstest.TestRecursiveVectorUnionWithB([]*bindingstest.TestRecursiveVectorUnion{
-		&a,
-	})
-	successCase{
-		name:    "recursive-vector-union",
-		context: testCtx,
-		input: &bindingstest.TestRecursiveUnionStruct{
-			U: &b,
-		},
-		bytes: []byte{
-			0x02, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00,
-			0x30, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00,
-			0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff,
-			0x01, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00,
-			0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff,
-			0x01, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00,
-			0x08, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00,
-			0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff,
-			0x00, 0x00, 0x80, 0x3f, 0x00, 0x00, 0x00, 0x00,
-		},
-	}.check(t)
 }
