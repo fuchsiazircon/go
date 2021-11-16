@@ -139,10 +139,16 @@ func (d *decoder) newObject(size, currentDepth int) (int, error) {
 		return 0, newExpectError(ErrExceededMaxOutOfLineDepth, maxOutOfLineDepth, currentDepth+1)
 	}
 	start := d.nextObject
-	d.nextObject += align(size, 8)
-	if d.nextObject > len(d.buffer) {
+	end := start + align(size, 8)
+	if end > len(d.buffer) {
 		return 0, ErrPayloadTooSmall
 	}
+	for i := d.nextObject + size; i < end; i++ {
+		if d.buffer[i] != 0 {
+			return 0, newValueError(ErrNonZeroPadding, d.buffer[i])
+		}
+	}
+	d.nextObject = end
 	return start, nil
 }
 
