@@ -1948,6 +1948,9 @@ func (m *mOptVector) unmarshal(ctx MarshalerContext, in *decoder, offset int, de
 	ptr := in.readUint64(offset + 8)
 	switch ptr {
 	case noAlloc:
+		if size > 0 {
+			return newValueError(ErrUnexpectedNullRef, ptr)
+		}
 		v.PointerSetNil()
 		return nil
 	case allocPresent:
@@ -2669,6 +2672,9 @@ func (m *mOptString) unmarshal(ctx MarshalerContext, in *decoder, offset int, de
 	ptr := in.readUint64(offset + 8)
 	switch ptr {
 	case noAlloc:
+		if size > 0 {
+			return newValueError(ErrUnexpectedNullRef, ptr)
+		}
 		v.PointerSetNil()
 		return nil
 	case allocPresent:
