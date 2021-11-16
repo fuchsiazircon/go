@@ -221,41 +221,6 @@ var baseErrorCasesUnmarshal = []errorCaseUnmarshal{
 	{"empty-struct-non-zero", &bindingstest.EmptyStruct{}, emptyStructWithOneInsteadOfZero, fidl.ErrInvalidEmptyStruct},
 }
 
-// TODO(https://fxbug.dev/7832): We are lacking in negative tests in the conformance suite.
-var allErrorCasesUnmarshal = append(baseErrorCasesUnmarshal, []errorCaseUnmarshal{
-	{"string-wrong-ptr-no-alloc", &bindingstest.TestStringWithBound{}, []byte{
-		3, 0, 0, 0, 0, 0, 0, 0, // length
-		0, 0, 0, 0, 0, 0, 0, 0, // ptr (no alloc)
-		// no data, unmarshal should fail before
-	}, fidl.ErrUnexpectedNullRef},
-	{"string-wrong-ptr-incorrect", &bindingstest.TestStringWithBound{}, []byte{
-		3, 0, 0, 0, 0, 0, 0, 0, // length
-		0, 0, 0, 0, 0, 0, 0, 1, // ptr (no alloc)
-		// no data, unmarshal should fail before
-	}, fidl.ErrBadRefEncoding},
-	{"string-too-long", &bindingstest.TestStringWithBound{}, []byte{
-		9, 0, 0, 0, 0, 0, 0, 0, // length (too long)
-		0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff, // ptr
-		// no data, unmarshal should fail before
-	}, fidl.ErrStringTooLong},
-	{"string-has-truncated-data", &bindingstest.TestStringWithBound{}, []byte{
-		8, 0, 0, 0, 0, 0, 0, 0, // length
-		0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff, // ptr
-		0x41, 0x72, 0x67, 0x68, 0x68, 0x68, 0x68, // only 7 bytes
-	}, fidl.ErrPayloadTooSmall},
-
-	{"opt-string-wrong-ptr-incorrect", &bindingstest.TestOptStringWithBound{}, []byte{
-		3, 0, 0, 0, 0, 0, 0, 0, // length
-		0, 0, 0, 0, 0, 0, 0, 1, // ptr (no alloc)
-		// no data, unmarshal should fail before
-	}, fidl.ErrBadRefEncoding},
-	{"opt-string-too-long", &bindingstest.TestOptStringWithBound{}, []byte{
-		9, 0, 0, 0, 0, 0, 0, 0, // length (too long)
-		0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff, // ptr
-		// no data, unmarshal should fail before
-	}, fidl.ErrStringTooLong},
-}...)
-
 var emptyStructWithOneInsteadOfZero = []byte{
 	1,                   // empty struct with invalid value of 1 (instead of zero)
 	0, 0, 0, 0, 0, 0, 0, // 7 bytes of padding after empty struct, to align to 64 bits
@@ -496,22 +461,6 @@ func TestFailureNullableTable(t *testing.T) {
 	}
 	if !strings.Contains(err.Error(), "optional field marshaler") {
 		t.Fatalf("unexpected error: %s", err.Error())
-	}
-}
-
-// TODO(https://fxbug.dev/7832): We are lacking in negative tests in the conformance suite.
-func TestFailuresUnmarshalNoHandles(t *testing.T) {
-	for _, ex := range allErrorCasesUnmarshal {
-		t.Run(ex.name, func(t *testing.T) {
-			_, _, err := fidl.UnmarshalWithContext(fidl.NewCtx(), ex.input, nil, ex.message)
-			switch err := err.(type) {
-			case fidl.ValidationError:
-				if err.Code() == ex.errorCode {
-					return
-				}
-			}
-			t.Fatalf("got fidl.UnmarshalWithContext(fidl.NewCtx(), ...) = (_, _, %v), want %s", ex.errorCode, err)
-		})
 	}
 }
 
