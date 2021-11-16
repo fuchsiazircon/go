@@ -9,11 +9,12 @@ const FidlWireFormatMagicNumberInitial = 0x01
 const FidlV2WireFormatFlagMask = 0x02
 
 // MarshalerContext stores flags to control marshaling/unmarshaling.
-//
-// This is currently empty. We keep it around to ease the implementation of
-// context-dependent behavior for future migrations.
 type MarshalerContext struct {
 	UseV2WireFormat bool
+	// By default, UnmarshalWithContext checks that all bytes are decoded.
+	// However, when doing multi-step decode such as header before body then this check
+	// needs to be skipped.
+	SkipAllBytesUnmarshaledCheck bool
 }
 
 func (ctx MarshalerContext) isV2WireFormatDecodingEnabled() bool {

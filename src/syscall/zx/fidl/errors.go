@@ -42,6 +42,7 @@ const (
 	ErrInvalidBoolValue
 	ErrNotEnoughHandles
 	ErrTooManyHandles
+	ErrTooManyBytesInMessage
 	ErrBadHandleEncoding
 	ErrNonZeroPadding
 	ErrBadRefEncoding
@@ -84,6 +85,7 @@ var errorCodeNames = []string{
 	ErrInvalidBoolValue:                "ErrInvalidBoolValue",
 	ErrNotEnoughHandles:                "ErrNotEnoughHandles",
 	ErrTooManyHandles:                  "ErrTooManyHandles",
+	ErrTooManyBytesInMessage:           "ErrTooManyBytesInMessage",
 	ErrNonZeroPadding:                  "ErrNonZeroPadding",
 	ErrBadHandleEncoding:               "ErrBadHandleEncoding",
 	ErrBadRefEncoding:                  "ErrBadRefEncoding",
@@ -145,6 +147,8 @@ func (e ErrorCode) Error() string {
 		return "not enough handles"
 	case ErrTooManyHandles:
 		return "too many handles"
+	case ErrTooManyBytesInMessage:
+		return "more bytes were provided than needed for decode"
 	case ErrBadHandleEncoding:
 		return "bad encoding for handle"
 	case ErrNonZeroPadding:
