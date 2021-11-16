@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "52b3dd6c_dbc39a7a",
+        "filename": "src/syscall/zx/fidl/fidl_test/encoding_fuchsia_test.go",
+        "patchSetId": 11
+      },
+      "lineNbr": 168,
+      "author": {
+        "id": 5100
+      },
+      "writtenOn": "2021-11-16T22:05:35Z",
+      "side": 1,
+      "message": "This isn\u0027t new. I\u0027m not sure why it shows up as new in the diff.",
+      "range": {
+        "startLine": 168,
+        "startChar": 5,
+        "endLine": 168,
+        "endChar": 16
+      },
+      "revId": "ef359f93316337bbefa04f1dc4adb387a6e34051",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    }
+  ]
+}
