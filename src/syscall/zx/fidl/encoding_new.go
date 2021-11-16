@@ -151,6 +151,9 @@ func UnmarshalWithContext(ctx MarshalerContext, data []byte, handleInfos []zx.Ha
 	if err := m.unmarshal(ctx, in, offset, 1, v); err != nil {
 		return 0, 0, err
 	}
+	if !ctx.SkipAllBytesUnmarshaledCheck && in.nextObject != len(data) {
+		return 0, 0, ErrTooManyBytesInMessage
+	}
 	return in.nextObject, len(handleInfos) - len(in.handleInfos), nil
 }
 
