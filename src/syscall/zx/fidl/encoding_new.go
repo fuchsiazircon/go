@@ -265,14 +265,25 @@ func matchesWireFormatLayout(marshaler Marshaler, typ reflect.Type) bool {
 		if marshaler.alignmentV2 != typ.Align() {
 			return false
 		}
+		var endOfLast uintptr
 		for i, rField := range dataFields(typ) {
 			field := marshaler.fields[i]
 			if field.offset != rField.Offset {
 				return false
 			}
+			if endOfLast != field.offset {
+				// There is padding.
+				return false
+			}
 			if !matchesWireFormatLayout(field.Marshaler, rField.Type) {
 				return false
 			}
+			// Only need to compute size for one wire format version because previous call ensures
+			// that the fields are identical across all wire format versions.
+			endOfLast = field.offset + uintptr(field.Marshaler.getMarshalSize(MarshalerContext{}))
+		}
+		if endOfLast != typ.Size() {
+			return false
 		}
 		return true
 	case *mEmptyStruct:
@@ -985,15 +996,30 @@ func (m *mStruct) unmarshal(ctx MarshalerContext, in *decoder, offset int, depth
 		return nil
 	}
 
+	endOfLastWire := 0
 	for _, field := range m.fields {
-		fieldOffset := offset
+		var wireOffset int
 		if ctx.isV2WireFormatDecodingEnabled() {
-			fieldOffset += field.wireOffsetV2
+			wireOffset = field.wireOffsetV2
 		} else {
-			fieldOffset += field.wireOffsetV1
+			wireOffset = field.wireOffsetV1
 		}
+
+		fieldOffset := offset + wireOffset
+		for i := offset + endOfLastWire; i < fieldOffset; i++ {
+			if in.buffer[i] != 0 {
+				return newValueError(ErrNonZeroPadding, in.buffer[i])
+			}
+		}
+		endOfLastWire = wireOffset + field.getUnmarshalSize(ctx)
+
 		if err := field.Marshaler.unmarshal(ctx, in, fieldOffset, depth, v.StructFieldOffset(field.offset)); err != nil {
 			return err
+		}
+	}
+	for i := offset + endOfLastWire; i < offset+m.getUnmarshalSize(ctx); i++ {
+		if in.buffer[i] != 0 {
+			return newValueError(ErrNonZeroPadding, in.buffer[i])
 		}
 	}
 	return nil
