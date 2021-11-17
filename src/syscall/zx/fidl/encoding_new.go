@@ -1646,7 +1646,7 @@ func (m *mTable) unmarshal(ctx MarshalerContext, in *decoder, offset int, depth 
 	mou := in.readUint64(offset)
 	// uints/ints are only guaranteed to be 32 bit longs.
 	// we use maxOrdinal as an int, so we must make sure that it fits.
-	if mou > uint64(^uint(0)) {
+	if mou > uint64(^uint32(0)) {
 		return newValueError(ErrUnexpectedOrdinal, v)
 	}
 	maxOrdinal := mou
