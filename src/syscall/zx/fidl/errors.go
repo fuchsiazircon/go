@@ -41,6 +41,7 @@ const (
 	ErrUnexpectedNullRef
 	ErrInvalidBoolValue
 	ErrNotEnoughHandles
+	ErrTooManyBytesInMessage
 	ErrTooManyHandles
 	ErrBadHandleEncoding
 	ErrNonZeroPadding
@@ -83,6 +84,7 @@ var errorCodeNames = []string{
 	ErrUnexpectedNullRef:               "ErrUnexpectedNullRef",
 	ErrInvalidBoolValue:                "ErrInvalidBoolValue",
 	ErrNotEnoughHandles:                "ErrNotEnoughHandles",
+	ErrTooManyBytesInMessage:           "ErrTooManyBytesInMessage",
 	ErrTooManyHandles:                  "ErrTooManyHandles",
 	ErrNonZeroPadding:                  "ErrNonZeroPadding",
 	ErrBadHandleEncoding:               "ErrBadHandleEncoding",

@@ -37,10 +37,10 @@ func encode(context fidl.MarshalerContext, input fidl.Message) ([]byte, []zx.Han
 	return respb[:nb], resphd[:nh], nil
 }
 
-func decode(context fidl.MarshalerContext, typ reflect.Type, b []byte, hi []zx.HandleInfo) (nb int, nh int, msg fidl.Message, err error) {
+func decode(context fidl.MarshalerContext, typ reflect.Type, b []byte, hi []zx.HandleInfo) (msg fidl.Message, err error) {
 	msg = makeDefault(typ)
-	nb, nh, err = fidl.UnmarshalWithContext(context, b, hi, msg)
-	return nb, nh, msg, err
+	err = fidl.Unmarshal(context, b, hi, msg)
+	return msg, err
 }
 
 type encodeSuccessCase struct {
@@ -106,17 +106,11 @@ func (ex decodeSuccessCase) check(t *testing.T) {
 				}
 			}
 		})
-		nbActual, nhActual, output, err := decode(ex.context, reflect.TypeOf(ex.input), ex.bytes, ex.handleInfos)
+		output, err := decode(ex.context, reflect.TypeOf(ex.input), ex.bytes, ex.handleInfos)
 		if err != nil {
 			t.Fatalf("failed: %s", err)
 		}
 		ex.equalsExpected(t, output)
-		if len(ex.bytes) != nbActual {
-			t.Fatalf("num bytes, expected: %d, got: %d", len(ex.bytes), nbActual)
-		}
-		if len(ex.handleInfos) != nhActual {
-			t.Fatalf("num handles, expected: %d, got: %d", len(ex.handleInfos), nhActual)
-		}
 	})
 }
 
@@ -203,7 +197,7 @@ type decodeFailureCase struct {
 
 func (ex decodeFailureCase) check(t *testing.T) {
 	t.Run(ex.name, func(t *testing.T) {
-		_, _, _, err := decode(ex.context, ex.valTyp, ex.bytes, ex.handleInfos)
+		_, err := decode(ex.context, ex.valTyp, ex.bytes, ex.handleInfos)
 		if err == nil {
 			t.Fatalf("decoding failure %s expected, but no errors were found", ex.code.String())
 		}

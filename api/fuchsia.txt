@@ -999,81 +999,83 @@ pkg syscall/zx/fdio, type FDIO interface, Unlink(string) error
 pkg syscall/zx/fdio, type FDIO interface, Write([]uint8) (int, error)
 pkg syscall/zx/fdio, type FDIO interface, WriteAt([]uint8, int64) (int, error)
 pkg syscall/zx/fdio, type Vtype uint32
-pkg syscall/zx/fidl, const ErrBadHandleEncoding = 12
+pkg syscall/zx/fidl, const ErrBadHandleEncoding = 1
 pkg syscall/zx/fidl, const ErrBadHandleEncoding ErrorCode
-pkg syscall/zx/fidl, const ErrBadInlineIndicatorEncoding = 15
+pkg syscall/zx/fidl, const ErrBadInlineIndicatorEncoding = 2
 pkg syscall/zx/fidl, const ErrBadInlineIndicatorEncoding ErrorCode
-pkg syscall/zx/fidl, const ErrBadRefEncoding = 14
+pkg syscall/zx/fidl, const ErrBadRefEncoding = 3
 pkg syscall/zx/fidl, const ErrBadRefEncoding ErrorCode
-pkg syscall/zx/fidl, const ErrDuplicateTxidReceived = 32
+pkg syscall/zx/fidl, const ErrDuplicateTxidReceived = 4
 pkg syscall/zx/fidl, const ErrDuplicateTxidReceived ErrorCode
-pkg syscall/zx/fidl, const ErrDuplicateTxidWaiting = 33
+pkg syscall/zx/fidl, const ErrDuplicateTxidWaiting = 5
 pkg syscall/zx/fidl, const ErrDuplicateTxidWaiting ErrorCode
-pkg syscall/zx/fidl, const ErrExceededMaxOutOfLineDepth = 37
+pkg syscall/zx/fidl, const ErrExceededMaxOutOfLineDepth = 6
 pkg syscall/zx/fidl, const ErrExceededMaxOutOfLineDepth ErrorCode
-pkg syscall/zx/fidl, const ErrIncorrectHandleType = 34
+pkg syscall/zx/fidl, const ErrIncorrectHandleType = 7
 pkg syscall/zx/fidl, const ErrIncorrectHandleType ErrorCode
-pkg syscall/zx/fidl, const ErrInvalidBitsValue = 19
+pkg syscall/zx/fidl, const ErrInvalidBitsValue = 8
 pkg syscall/zx/fidl, const ErrInvalidBitsValue ErrorCode
 pkg syscall/zx/fidl, const ErrInvalidBoolValue = 9
 pkg syscall/zx/fidl, const ErrInvalidBoolValue ErrorCode
-pkg syscall/zx/fidl, const ErrInvalidEmptyStruct = 22
+pkg syscall/zx/fidl, const ErrInvalidEmptyStruct = 10
 pkg syscall/zx/fidl, const ErrInvalidEmptyStruct ErrorCode
-pkg syscall/zx/fidl, const ErrInvalidEnumValue = 20
+pkg syscall/zx/fidl, const ErrInvalidEnumValue = 11
 pkg syscall/zx/fidl, const ErrInvalidEnumValue ErrorCode
-pkg syscall/zx/fidl, const ErrInvalidInlineBitValueInEnvelope = 38
+pkg syscall/zx/fidl, const ErrInvalidInlineBitValueInEnvelope = 12
 pkg syscall/zx/fidl, const ErrInvalidInlineBitValueInEnvelope ErrorCode
-pkg syscall/zx/fidl, const ErrInvalidInlineType = 2
+pkg syscall/zx/fidl, const ErrInvalidInlineType = 13
 pkg syscall/zx/fidl, const ErrInvalidInlineType ErrorCode
-pkg syscall/zx/fidl, const ErrInvalidNumBytesInEnvelope = 23
+pkg syscall/zx/fidl, const ErrInvalidNumBytesInEnvelope = 14
 pkg syscall/zx/fidl, const ErrInvalidNumBytesInEnvelope ErrorCode
-pkg syscall/zx/fidl, const ErrInvalidNumHandlesInEnvelope = 24
+pkg syscall/zx/fidl, const ErrInvalidNumHandlesInEnvelope = 15
 pkg syscall/zx/fidl, const ErrInvalidNumHandlesInEnvelope ErrorCode
-pkg syscall/zx/fidl, const ErrInvalidPointerType = 3
+pkg syscall/zx/fidl, const ErrInvalidPointerType = 16
 pkg syscall/zx/fidl, const ErrInvalidPointerType ErrorCode
 pkg syscall/zx/fidl, const ErrInvalidUnionTag = 17
 pkg syscall/zx/fidl, const ErrInvalidUnionTag ErrorCode
 pkg syscall/zx/fidl, const ErrInvalidXUnionTag = 18
 pkg syscall/zx/fidl, const ErrInvalidXUnionTag ErrorCode
-pkg syscall/zx/fidl, const ErrMissingMarshalerContext = 30
+pkg syscall/zx/fidl, const ErrMissingMarshalerContext = 19
 pkg syscall/zx/fidl, const ErrMissingMarshalerContext ErrorCode
-pkg syscall/zx/fidl, const ErrMissingRequiredHandleRights = 27
+pkg syscall/zx/fidl, const ErrMissingRequiredHandleRights = 20
 pkg syscall/zx/fidl, const ErrMissingRequiredHandleRights ErrorCode
-pkg syscall/zx/fidl, const ErrNonZeroPadding = 13
+pkg syscall/zx/fidl, const ErrNonZeroPadding = 21
 pkg syscall/zx/fidl, const ErrNonZeroPadding ErrorCode
-pkg syscall/zx/fidl, const ErrNotEnoughHandles = 10
+pkg syscall/zx/fidl, const ErrNotEnoughHandles = 22
 pkg syscall/zx/fidl, const ErrNotEnoughHandles ErrorCode
-pkg syscall/zx/fidl, const ErrPayloadTooSmall = 21
+pkg syscall/zx/fidl, const ErrPayloadTooSmall = 23
 pkg syscall/zx/fidl, const ErrPayloadTooSmall ErrorCode
-pkg syscall/zx/fidl, const ErrResponseWithoutRequest = 31
+pkg syscall/zx/fidl, const ErrResponseWithoutRequest = 24
 pkg syscall/zx/fidl, const ErrResponseWithoutRequest ErrorCode
 pkg syscall/zx/fidl, const ErrStringNotUTF8 = 25
 pkg syscall/zx/fidl, const ErrStringNotUTF8 ErrorCode
-pkg syscall/zx/fidl, const ErrStringTooLong = 5
+pkg syscall/zx/fidl, const ErrStringTooLong = 26
 pkg syscall/zx/fidl, const ErrStringTooLong ErrorCode
-pkg syscall/zx/fidl, const ErrStructIsNotPayload = 16
+pkg syscall/zx/fidl, const ErrStructIsNotPayload = 27
 pkg syscall/zx/fidl, const ErrStructIsNotPayload ErrorCode
-pkg syscall/zx/fidl, const ErrTooManyHandles = 11
+pkg syscall/zx/fidl, const ErrTooManyBytesInMessage = 28
+pkg syscall/zx/fidl, const ErrTooManyBytesInMessage ErrorCode
+pkg syscall/zx/fidl, const ErrTooManyHandles = 29
 pkg syscall/zx/fidl, const ErrTooManyHandles ErrorCode
-pkg syscall/zx/fidl, const ErrUnableToReduceHandleRights = 28
+pkg syscall/zx/fidl, const ErrUnableToReduceHandleRights = 30
 pkg syscall/zx/fidl, const ErrUnableToReduceHandleRights ErrorCode
-pkg syscall/zx/fidl, const ErrUnexpectedNullHandle = 7
+pkg syscall/zx/fidl, const ErrUnexpectedNullHandle = 31
 pkg syscall/zx/fidl, const ErrUnexpectedNullHandle ErrorCode
-pkg syscall/zx/fidl, const ErrUnexpectedNullRef = 8
+pkg syscall/zx/fidl, const ErrUnexpectedNullRef = 32
 pkg syscall/zx/fidl, const ErrUnexpectedNullRef ErrorCode
-pkg syscall/zx/fidl, const ErrUnexpectedOrdinal = 6
+pkg syscall/zx/fidl, const ErrUnexpectedOrdinal = 33
 pkg syscall/zx/fidl, const ErrUnexpectedOrdinal ErrorCode
-pkg syscall/zx/fidl, const ErrUnknownMagic = 26
+pkg syscall/zx/fidl, const ErrUnknownMagic = 34
 pkg syscall/zx/fidl, const ErrUnknownMagic ErrorCode
-pkg syscall/zx/fidl, const ErrUnknownOrdinal = 1
+pkg syscall/zx/fidl, const ErrUnknownOrdinal = 35
 pkg syscall/zx/fidl, const ErrUnknownOrdinal ErrorCode
-pkg syscall/zx/fidl, const ErrUnspecifiedHandleRights = 29
+pkg syscall/zx/fidl, const ErrUnspecifiedHandleRights = 36
 pkg syscall/zx/fidl, const ErrUnspecifiedHandleRights ErrorCode
-pkg syscall/zx/fidl, const ErrUnspecifiedHandleType = 35
+pkg syscall/zx/fidl, const ErrUnspecifiedHandleType = 37
 pkg syscall/zx/fidl, const ErrUnspecifiedHandleType ErrorCode
-pkg syscall/zx/fidl, const ErrValueTypeHandles = 36
+pkg syscall/zx/fidl, const ErrValueTypeHandles = 38
 pkg syscall/zx/fidl, const ErrValueTypeHandles ErrorCode
-pkg syscall/zx/fidl, const ErrVectorTooLong = 4
+pkg syscall/zx/fidl, const ErrVectorTooLong = 39
 pkg syscall/zx/fidl, const ErrVectorTooLong ErrorCode
 pkg syscall/zx/fidl, const FidlV2WireFormatFlagMask = 2
 pkg syscall/zx/fidl, const FidlV2WireFormatFlagMask ideal-int
@@ -1093,6 +1095,7 @@ pkg syscall/zx/fidl, func NewCtx() MarshalerContext
 pkg syscall/zx/fidl, func NewInterfaceRequest() (InterfaceRequest, *ChannelProxy, error)
 pkg syscall/zx/fidl, func UnmarshalHeaderThenMessage([]uint8, []zx.HandleInfo, *MessageHeader, Message) error
 pkg syscall/zx/fidl, func UnmarshalWithContext(MarshalerContext, []uint8, []zx.HandleInfo, Message) (int, int, error)
+pkg syscall/zx/fidl, func UnmarshalWithContextAllConsumed(MarshalerContext, []uint8, []zx.HandleInfo, Message) error
 pkg syscall/zx/fidl, func WithMarshalerContext(context.Context, MarshalerContext) context.Context
 pkg syscall/zx/fidl, method (*ChannelProxy) Call(uint64, Message, Message) error
 pkg syscall/zx/fidl, method (*ChannelProxy) Handle() *zx.Handle
