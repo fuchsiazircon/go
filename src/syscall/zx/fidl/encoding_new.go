@@ -1401,6 +1401,9 @@ func unmarshalEnvelopeHeader(ctx MarshalerContext, in *decoder, offset int) (env
 			} else {
 				h.state = outOfLineEnvelope
 			}
+			if h.byteCount%8 != 0 {
+				return h, newValueError(ErrInvalidNumBytesInEnvelope, h.byteCount)
+			}
 		default:
 			return h, newValueError(ErrBadInlineIndicatorEncoding, h)
 		}
@@ -1415,6 +1418,9 @@ func unmarshalEnvelopeHeader(ctx MarshalerContext, in *decoder, offset int) (env
 		case allocPresent:
 			h.state = outOfLineEnvelope
 			if h.byteCount == 0 {
+				return h, newValueError(ErrInvalidNumBytesInEnvelope, h.byteCount)
+			}
+			if h.byteCount%8 != 0 {
 				return h, newValueError(ErrInvalidNumBytesInEnvelope, h.byteCount)
 			}
 		case noAlloc:
