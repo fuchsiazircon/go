@@ -154,6 +154,23 @@ func UnmarshalWithContext(ctx MarshalerContext, data []byte, handleInfos []zx.Ha
 	return in.nextObject, len(handleInfos) - len(in.handleInfos), nil
 }
 
+func UnmarshalWithContextAllConsumed(ctx MarshalerContext, data []byte, handleInfos []zx.HandleInfo, message Message) error {
+	b, h, err := UnmarshalWithContext(ctx, data, handleInfos, message)
+	if err != nil {
+		return err
+	}
+	if b != len(data) {
+		return newExpectError(ErrTooManyBytesInMessage, b, len(data))
+	}
+	if h != len(handleInfos) {
+		for _, handleInfo := range handleInfos {
+			handleClose(&handleInfo.Handle)
+		}
+		return newExpectError(ErrTooManyHandles, h, len(handleInfos))
+	}
+	return nil
+}
+
 const tagSizeV1 = "fidl_size_v1"
 const tagSizeV2 = "fidl_size_v2"
 const tagAlignmentV1 = "fidl_alignment_v1"
