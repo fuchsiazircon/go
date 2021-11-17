@@ -297,7 +297,11 @@ func createMarshaler(typ reflect.Type) (Marshaler, error) {
 	c := &creator{
 		interns: map[reflect.Type]Marshaler{},
 	}
-	return c.createMarshalerForStruct(typ)
+	m, err := c.createMarshalerForStruct(typ)
+	if err != nil {
+		return nil, err
+	}
+	return &mAlignedBlock{m}, nil
 }
 
 func (c *creator) createMarshalerForStruct(typ reflect.Type) (Marshaler, error) {
@@ -834,12 +838,12 @@ func (c *creator) createOptMarshalerForField(typ reflect.Type, bounds bounds, ha
 		return &o, nil
 	case *mEmptyStruct:
 		return &mPointer{
-			Marshaler: m,
+			Marshaler: &mAlignedBlock{m},
 			elemTyp:   typ,
 		}, nil
 	case *mStruct:
 		return &mPointer{
-			Marshaler: m,
+			Marshaler: &mAlignedBlock{m},
 			elemTyp:   typ,
 		}, nil
 	case *mVector:
@@ -907,6 +911,37 @@ var _ = []Marshaler{
 	(*mBitsOfUint16)(nil),
 	(*mBitsOfUint32)(nil),
 	(*mBitsOfUint64)(nil),
+}
+
+// An 8-byte aligned inline or out of line block.
+type mAlignedBlock struct {
+	Marshaler
+}
+
+func (m *mAlignedBlock) getMarshalSize(ctx MarshalerContext) int {
+	return align(m.Marshaler.getMarshalSize(ctx), 8)
+}
+
+func (m *mAlignedBlock) getUnmarshalSize(ctx MarshalerContext) int {
+	return align(m.Marshaler.getUnmarshalSize(ctx), 8)
+}
+
+func (m *mAlignedBlock) marshal(ctx MarshalerContext, v unsafevalue.Value, out *encoder, offset int, depth int) error {
+	return m.Marshaler.marshal(ctx, v, out, offset, depth)
+}
+
+func (m *mAlignedBlock) unmarshal(ctx MarshalerContext, in *decoder, offset int, depth int, v unsafevalue.Value) error {
+	if err := m.Marshaler.unmarshal(ctx, in, offset, depth, v); err != nil {
+		return err
+	}
+	start := in.nextObject
+	end := align(in.nextObject, 8)
+	for i := start; i < end; i++ {
+		if in.buffer[i] != 0 {
+			return newValueError(ErrNonZeroPadding, in.buffer[i])
+		}
+	}
+	return nil
 }
 
 type mField struct {
