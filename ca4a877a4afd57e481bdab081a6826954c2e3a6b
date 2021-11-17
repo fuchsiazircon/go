@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cfe91029_3bf80211",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 6
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 31168
+      },
+      "writtenOn": "2021-11-17T22:06:01Z",
+      "side": 1,
+      "message": "can we use change-id I3b95df82a3a2c39fdab07e6ab7a69f5da6604e2f",
+      "range": {
+        "startLine": 12,
+        "startChar": 0,
+        "endLine": 12,
+        "endChar": 58
+      },
+      "revId": "ca4a877a4afd57e481bdab081a6826954c2e3a6b",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "172ec11d_05620307",
+        "filename": "src/syscall/zx/fidl/encoding_new.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 934,
+      "author": {
+        "id": 31168
+      },
+      "writtenOn": "2021-11-17T22:06:01Z",
+      "side": 1,
+      "message": "Would it be worth pre-calculating the padding ranges to verify?",
+      "revId": "ca4a877a4afd57e481bdab081a6826954c2e3a6b",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    }
+  ]
+}
