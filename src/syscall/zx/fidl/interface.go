@@ -170,7 +170,7 @@ func (res *readResult) consume(ordinal uint64, resp Message) error {
 
 	var err error
 	if resp != nil {
-		_, _, err = UnmarshalWithContext(res.header.NewCtx(), res.objBytes, res.handleInfos, resp)
+		err = Unmarshal(res.header.NewCtx(), res.objBytes, res.handleInfos, resp)
 	}
 
 	return err
@@ -188,15 +188,14 @@ func (p *ChannelProxy) read(header *MessageHeader, poolBytes []byte, poolHandleI
 	objBytes := poolBytes[:nb]
 	handleInfos := poolHandleInfos[:nh]
 
-	hnb, _, err := UnmarshalWithContext(header.NewCtx(), objBytes, nil, header)
+	err := Unmarshal(header.NewCtx(), objBytes[:MessageHeaderSize], nil, header)
 	if err != nil {
 		return nil, nil, err
 	}
-	objBytes = objBytes[hnb:]
 	if !header.IsSupportedVersion() {
 		return nil, nil, ErrUnknownMagic
 	}
-	return objBytes, handleInfos, nil
+	return objBytes[MessageHeaderSize:], handleInfos, nil
 }
 
 func (p *ChannelProxy) recv(txid uint32, ordinal uint64, resp Message) error {
