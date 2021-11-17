@@ -58,15 +58,11 @@ func MarshalHeaderThenMessage(header *MessageHeader, body Message, data []byte, 
 // It unmarshals a `MessageHeader`, optionally followed by a `Message` (body).
 func UnmarshalHeaderThenMessage(data []byte, handleInfos []zx.HandleInfo, header *MessageHeader, body Message) error {
 	ctx := header.NewCtx()
-	hnb, _, err := UnmarshalWithContext(ctx, data, nil, header)
-	if err != nil {
+	if err := UnmarshalWithContextAllConsumed(ctx, data[:MessageHeaderSize], nil, header); err != nil {
 		return err
 	}
 	if body == nil {
 		return nil
 	}
-	if _, _, err := UnmarshalWithContext(ctx, data[hnb:], handleInfos, body); err != nil {
-		return err
-	}
-	return nil
+	return UnmarshalWithContextAllConsumed(ctx, data[MessageHeaderSize:], handleInfos, body)
 }
