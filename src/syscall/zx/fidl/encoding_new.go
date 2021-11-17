@@ -98,7 +98,7 @@ func (m *lazyMarshaler) unmarshal(ctx MarshalerContext, in *decoder, offset int,
 	return m.delegate.unmarshal(ctx, in, offset, depth, v)
 }
 
-// Marshal marshals (or encodes) a message into the data and handles slices.
+// Deprecated in favor of Marshal().
 func MarshalWithContext(ctx MarshalerContext, message Message, data []byte, handleDispositions []zx.HandleDisposition) (int, int, error) {
 	// By construction, we know that message is a pointer to a struct since
 	// we only generate pointer receiver methods for top-level messages.
@@ -124,8 +124,12 @@ func MarshalWithContext(ctx MarshalerContext, message Message, data []byte, hand
 	return len(out.buffer), len(out.handleDispositions), nil
 }
 
-// UnmarshalWithContext unmarshals (or decodes) into message using the data
-// and handle slices.
+// Marshal marshals (or encodes) a message into the data and handles slices.
+func Marshal(ctx MarshalerContext, message Message, data []byte, handleDispositions []zx.HandleDisposition) (int, int, error) {
+	return MarshalWithContext(ctx, message, data, handleDispositions)
+}
+
+// Deprecated in favor of Unmarshal().
 func UnmarshalWithContext(ctx MarshalerContext, data []byte, handleInfos []zx.HandleInfo, message Message) (int, int, error) {
 	// By construction, we know that message is a pointer to a struct since
 	// we only generate pointer receiver methods for top-level messages.
@@ -152,6 +156,38 @@ func UnmarshalWithContext(ctx MarshalerContext, data []byte, handleInfos []zx.Ha
 		return 0, 0, err
 	}
 	return in.nextObject, len(handleInfos) - len(in.handleInfos), nil
+}
+
+// UnmarshalWithContext unmarshals (or decodes) into message using the data and handle slices.
+// Unlike Unmarshal, it does not check that the entire message is consumed.
+func UnmarshalBuffer(ctx MarshalerContext, data []byte, handleInfos []zx.HandleInfo, message Message) (int, int, error) {
+	return UnmarshalWithContext(ctx, data, handleInfos, message)
+}
+
+// Unmarshal unmarshals (or decodes) into message using the data and handle slices.
+func Unmarshal(ctx MarshalerContext, data []byte, handleInfos []zx.HandleInfo, message Message) error {
+	var hasSucceeded bool
+	defer func() {
+		if !hasSucceeded {
+			for _, handleInfo := range handleInfos {
+				handleClose(&handleInfo.Handle)
+			}
+		}
+	}()
+
+	b, h, err := UnmarshalWithContext(ctx, data, handleInfos, message)
+	if err != nil {
+		return err
+	}
+	if b != len(data) {
+		return newExpectError(ErrTooManyBytesInMessage, b, len(data))
+	}
+	if h != len(handleInfos) {
+		return newExpectError(ErrTooManyHandles, h, len(handleInfos))
+	}
+
+	hasSucceeded = true
+	return nil
 }
 
 const tagSizeV1 = "fidl_size_v1"
