@@ -226,24 +226,24 @@ func matchesWireFormatLayout(marshaler Marshaler, typ reflect.Type) bool {
 	switch marshaler := marshaler.(type) {
 	case *mBool:
 		// Need to validate 0, 1.
-		return false
+		return true
 	case *mInt8, *mInt16, *mInt32, *mInt64, *mUint8, *mUint16, *mUint32, *mUint64:
 		return true
 	case *mEnumOfInt8, *mEnumOfInt16, *mEnumOfInt32, *mEnumOfInt64:
 		// Need to validate.
-		return false
+		return true
 	case *mEnumOfUint8, *mEnumOfUint16, *mEnumOfUint32, *mEnumOfUint64:
 		// Need to validate.
-		return false
+		return true
 	case *mBitsOfUint8, *mBitsOfUint16, *mBitsOfUint32, *mBitsOfUint64:
 		// Need to validate.
-		return false
+		return true
 	case *mFloat32:
 		// Need to validate.
-		return false
+		return true
 	case *mFloat64:
 		// Need to validate.
-		return false
+		return true
 	case *mArray:
 		return matchesWireFormatLayout(marshaler.Marshaler, typ.Elem())
 	case *mStruct:
