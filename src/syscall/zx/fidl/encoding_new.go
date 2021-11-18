@@ -1080,6 +1080,9 @@ func (m *mXUnion) getUnmarshalSize(ctx MarshalerContext) int {
 func (m *mXUnion) marshal(ctx MarshalerContext, v unsafevalue.Value, out *encoder, offset int, depth int) error {
 	var ordinal uint64
 	ordinal = v.StructFieldOffset(0).Uint64()
+	if ordinal == 0 {
+		return newValueError(ErrInvalidXUnionTag, ordinal)
+	}
 	field, ok := m.fields[ordinal]
 	out.writeUint64(offset, ordinal)
 	if !ok {
@@ -1134,16 +1137,15 @@ func (m *mXUnion) unmarshalWithOptSpecified(ctx MarshalerContext, in *decoder, o
 
 	// ordinal=0 indicates that there MUST be no envelope.
 	if ordinal == 0 {
-		if !optAllowed {
-			return newValueError(ErrInvalidXUnionTag, ordinal)
-		}
-
 		h, err := unmarshalEnvelopeHeader(ctx, in, offset+8)
 		if err != nil {
 			return err
 		}
 
-		if h.isPresent(ctx) {
+		if !optAllowed && !h.isPresent(ctx) {
+			return newValueError(ErrUnexpectedNullRef, ordinal)
+		}
+		if !optAllowed || h.isPresent(ctx) {
 			return newValueError(ErrInvalidXUnionTag, ordinal)
 		}
 
