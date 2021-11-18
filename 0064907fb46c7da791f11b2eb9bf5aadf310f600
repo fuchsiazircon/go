@@ -1,0 +1,55 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5f30ec50_3e2f6105",
+        "filename": "src/syscall/zx/fidl/encoding_new.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 157,
+      "author": {
+        "id": 31168
+      },
+      "writtenOn": "2021-11-18T22:25:42Z",
+      "side": 1,
+      "message": "Comment for public functions\n\n\"UnmarshalWithContextAllConsumed\" is a tough name to map to what this function doe\n\nthe \"WithContext\" is historical, because we had to move to this in a soft way. we could easily do a migration to have only \"Marshal\" and \"Unmarshal\"\n\nI would think that the default behavior is to validate that all is consumed, and the special behavior is to just (un)marshal in the middle of a buffer\n\nso maybe we should end up with\n\n* Unmarshal : this new function\n* UnmarshalBuffer : what is now called UnmarshalWithContext\n* Marshal : what is now called MarshalWithContext\n\nwdyt?",
+      "revId": "0064907fb46c7da791f11b2eb9bf5aadf310f600",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4c3c3fef_a6932403",
+        "filename": "src/syscall/zx/fidl/encoding_new.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 163,
+      "author": {
+        "id": 31168
+      },
+      "writtenOn": "2021-11-18T22:25:42Z",
+      "side": 1,
+      "message": "we\u0027d likely want to close the handles here too, a safer pattern is to use\n```\nvar hasSucceeded\ndefer func() {\n    if hasSucceeded {\n        return\n    }\n    // do the cleanup task, i.e. close the handles\n}\n```\nand then before the final return in the method\n```\nhasSucceeded \u003d true\nreturn nil\n```\nwith this pattern, it is better to define `hasSucceeded` and mark it true then to use `hasFailed` and mark it false as there are typically less success exit paths, and that doing the cleanup on an exit path (if one forgets to set the var) is much more noticeable",
+      "revId": "0064907fb46c7da791f11b2eb9bf5aadf310f600",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a0154168_80e78890",
+        "filename": "src/syscall/zx/fidl/errors.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 33,
+      "author": {
+        "id": 31168
+      },
+      "writtenOn": "2021-11-18T22:25:42Z",
+      "side": 1,
+      "message": "let\u0027s not reorder please",
+      "revId": "0064907fb46c7da791f11b2eb9bf5aadf310f600",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    }
+  ]
+}
