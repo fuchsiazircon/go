@@ -18,6 +18,24 @@
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "77cdfe9b_dc9fa731",
+        "filename": "src/syscall/zx/fidl/encoding_new.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 157,
+      "author": {
+        "id": 5100
+      },
+      "writtenOn": "2021-11-18T22:45:59Z",
+      "side": 1,
+      "message": "SGTM",
+      "parentUuid": "5f30ec50_3e2f6105",
+      "revId": "0064907fb46c7da791f11b2eb9bf5aadf310f600",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "4c3c3fef_a6932403",
@@ -35,6 +53,42 @@
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "bb99c8eb_b9166ad1",
+        "filename": "src/syscall/zx/fidl/encoding_new.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 163,
+      "author": {
+        "id": 5100
+      },
+      "writtenOn": "2021-11-18T22:45:59Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "4c3c3fef_a6932403",
+      "revId": "0064907fb46c7da791f11b2eb9bf5aadf310f600",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "730bfc8e_c6cf3005",
+        "filename": "src/syscall/zx/fidl/encoding_new.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 163,
+      "author": {
+        "id": 5100
+      },
+      "writtenOn": "2021-11-18T22:45:59Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "4c3c3fef_a6932403",
+      "revId": "0064907fb46c7da791f11b2eb9bf5aadf310f600",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "a0154168_80e78890",
@@ -48,6 +102,24 @@
       "writtenOn": "2021-11-18T22:25:42Z",
       "side": 1,
       "message": "let\u0027s not reorder please",
+      "revId": "0064907fb46c7da791f11b2eb9bf5aadf310f600",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e9a76db1_1a74a2e0",
+        "filename": "src/syscall/zx/fidl/errors.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 33,
+      "author": {
+        "id": 5100
+      },
+      "writtenOn": "2021-11-18T22:45:59Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a0154168_80e78890",
       "revId": "0064907fb46c7da791f11b2eb9bf5aadf310f600",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
     }
