@@ -24,6 +24,30 @@
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "5c7d51ee_98bc8bca",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 6
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 5100
+      },
+      "writtenOn": "2021-11-18T14:11:42Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "cfe91029_3bf80211",
+      "range": {
+        "startLine": 12,
+        "startChar": 0,
+        "endLine": 12,
+        "endChar": 58
+      },
+      "revId": "ca4a877a4afd57e481bdab081a6826954c2e3a6b",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "172ec11d_05620307",
@@ -37,6 +61,24 @@
       "writtenOn": "2021-11-17T22:06:01Z",
       "side": 1,
       "message": "Would it be worth pre-calculating the padding ranges to verify?",
+      "revId": "ca4a877a4afd57e481bdab081a6826954c2e3a6b",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "37e3736b_67d98b8f",
+        "filename": "src/syscall/zx/fidl/encoding_new.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 934,
+      "author": {
+        "id": 5100
+      },
+      "writtenOn": "2021-11-18T14:11:42Z",
+      "side": 1,
+      "message": "I think calculating padding ranges wouldn\u0027t have that much of an effect on performance because it is just a few additions, but it could be helpful if we are able to apply padding masks as is done in C/C++. I\u0027m not sure if this actually would be faster in Go though. It would take more analysis to see - for instance I know that they have specialized logic to turn similar comparisons to what we are doing to memcmp and I\u0027m not sure what is actually being applied.",
+      "parentUuid": "172ec11d_05620307",
       "revId": "ca4a877a4afd57e481bdab081a6826954c2e3a6b",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
     }
