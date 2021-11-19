@@ -58,7 +58,7 @@ func check(t *testing.T, input fidl.Message, expectSize int) {
 	t.Helper()
 	var respb [zx.ChannelMaxMessageBytes]byte
 	var resphd [zx.ChannelMaxMessageHandles]zx.HandleDisposition
-	nb, nh, err := fidl.MarshalWithContext(testCtx, input, respb[:], resphd[:])
+	nb, nh, err := fidl.Marshal(testCtx, input, respb[:], resphd[:])
 	if err != nil {
 		t.Fatalf("marshal: failed: %s", err)
 	}
@@ -74,18 +74,12 @@ func check(t *testing.T, input fidl.Message, expectSize int) {
 		}
 	}
 	output := makeDefault(reflect.TypeOf(input))
-	nbActual, nhActual, err := fidl.UnmarshalWithContext(testCtx, respb[:nb], resphi[:nh], output)
+	err = fidl.Unmarshal(testCtx, respb[:nb], resphi[:nh], output)
 	if err != nil {
 		t.Fatalf("unmarshal: failed: %s", err)
 	}
 	if !reflect.DeepEqual(input, output) {
 		t.Fatalf("unmarshal: expected: %#v, got: %#v", input, output)
-	}
-	if nb != nbActual {
-		t.Fatalf("unmarshal: num bytes, expected: %d, got: %d", nb, nbActual)
-	}
-	if nh != nhActual {
-		t.Fatalf("unmarshal: num handles, expected: %d, got: %d", nh, nhActual)
 	}
 }
 
