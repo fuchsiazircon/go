@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b4e566bb_a499b2fb",
+        "filename": "src/syscall/zx/fidl/encoding_new.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 1649,
+      "author": {
+        "id": 45797
+      },
+      "writtenOn": "2021-11-19T00:46:30Z",
+      "side": 1,
+      "message": "There\u0027s two things going on here:\n\n* Go\u0027s int/uint are 32 or 64 bits depending on the platform.\n* The wire format spec says vector/string lengths are uint32.\n\nYou\u0027ve changed the check to the latter, but the comment is still talking about the former. Could you remove it, or say something like this instead?\n\n    // The wire format requires vector counts to fit in uint32.\n    if mou \u003e math.MaxUint32 {\n\n(For the int issue, we could link to https://fuchsia.dev/fuchsia-src/concepts/architecture/architecture_support saying Fuchsia only supports 64-bit platforms. But there are int(...) casts all over in this file so no point in just adding it in one place.)",
+      "range": {
+        "startLine": 1647,
+        "startChar": 1,
+        "endLine": 1649,
+        "endChar": 30
+      },
+      "revId": "183edd41c28b25ec2d7bd08f41b316359f0ceb0b",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    }
+  ]
+}
